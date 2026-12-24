@@ -213,6 +213,228 @@ $$
 
   最后一行说明同余式 $x^3 \equiv 10 \pmod{3^{12}}$ 有三个解，$16780 = \alpha - 2\cdot 3^{11}$，$193927 = \alpha - 3^{11}$。这是因为 $v_3(\eta) \geq 11$ 时 $(\alpha + \eta)^3 - 10 = 3\alpha^2\eta + 3\alpha\eta^2 + \eta^3$ 被 $3^{12}$ 整除，而 $v_3(\eta) = 11$ 时它恰被 $3^{12}$ 整除，不被 $3^{13}$ 整除。所以另两个解只是模 $3^{12}$ 的近似根，不是任何 $3$ 进根的约化：$|f'(\alpha)|_3 = \frac13 < 1$，模 $p^n$ 的解数不能反映 $p$ 进根的个数。${\mathbb{Q}}_3$ 中 $10$ 的立方根只有 $\alpha$（例 1.49(2)），其模 $3^{12}$ 的约化是 $371074$。
 
+## 第 2 章\quad素数定理、无零点区域与显式公式
+
+### 2.1
+
+由算术基本定理，将 $n$ 唯一分解为 $n = \prod_{i=1}^r p_i^{a_i}$（$p_i$ 互异素数，$a_i \ge 1$；$n=1$ 时空积为 $1$，两边均为 $0$）。因数 $d \mid n$ 中使 $\Lambda(d) \neq 0$ 的恰是素数幂 $d = p_i^k$（$1 \le i \le r,\ 1 \le k \le a_i$），每个贡献 $\ln p_i$。故
+
+$$
+\sum_{d\mid n} \Lambda(d) = \sum_{i=1}^r \sum_{k=1}^{a_i} \ln p_i = \sum_{i=1}^r a_i \ln p_i = \ln\!\left(\prod_{i=1}^r p_i^{a_i}\right) = \ln n.
+$$
+
+对 $\operatorname{Re} s > 1$，Dirichlet 级数 $\zeta(s) = \sum_{m=1}^\infty m^{-s}$ 与 $\sum_{d=1}^\infty \Lambda(d) d^{-s}$（因 $0\le \Lambda(d)\le \ln d$）皆绝对收敛。由 Dirichlet 卷积乘法法则，
+
+$$
+\zeta(s)\sum_{d=1}^\infty \frac{\Lambda(d)}{d^s}
+  = \sum_{n=1}^\infty \frac{1}{n^s}\sum_{d\mid n}\Lambda(d)
+  = \sum_{n=1}^\infty \frac{\ln n}{n^s}
+  = -\zeta'(s).
+$$
+
+又因 Euler 乘积保证 $\zeta(s) \neq 0$（$\operatorname{Re} s > 1$），两边除以 $\zeta(s)$ 即得 $-\zeta'(s)/\zeta(s) = \sum_{n=1}^\infty \Lambda(n) n^{-s}$。再对 $\ln\zeta(s) = -\sum_p \ln(1 - p^{-s})$ 逐项展开 Taylor 级数 $-\ln(1-w) = \sum_{k=1}^\infty w^k/k$（绝对收敛允许重排）：
+
+$$
+\ln\zeta(s) = \sum_p \sum_{k=1}^\infty \frac{1}{k\,p^{ks}}
+  = \sum_p \sum_{k=1}^\infty \frac{\ln p}{k\ln p}\frac{1}{(p^k)^s}
+  = \sum_{n=2}^\infty \frac{\Lambda(n)}{\ln n}\,n^{-s}.
+$$
+
+### 2.2
+
+对任意正整数 $n \ge 1$，若素数 $p$ 满足 $n < p \le 2n$，则 $p$ 整除 $(2n)!$ 但不整除 $n!$，因此 $p \mid \binom{2n}{n} = \frac{(2n)!}{(n!)^2}$。这些素数两两互异，其乘积亦整除 $\binom{2n}{n}$，故
+
+$$
+\exp\bigl(\vartheta(2n) - \vartheta(n)\bigr) = \prod_{n < p \le 2n} p \le \binom{2n}{n} < \sum_{k=0}^{2n}\binom{2n}{k} = 2^{2n}.
+$$
+
+两边取对数即得 $\vartheta(2n) - \vartheta(n) \le (2\ln 2)n$。
+
+下证对一切正整数 $m \ge 1$ 均有 $\vartheta(m) \le (4\ln 2)m$（对实数 $x \ge 1$ 取 $m = \lfloor x\rfloor$ 即得 $\vartheta(x) = \vartheta(m) \le (4\ln 2)m \le (4\ln 2)x$）。对 $m$ 作强归纳：$m=1$ 时 $\vartheta(1)=0$；$m=2$ 时 $\vartheta(2)=\ln 2 \le 8\ln 2$。设结论对一切 $< m$ 的正整数成立（$m \ge 3$）：
+
+- 若 $m = 2n$ 为偶数，由归纳假设 $\vartheta(n) \le (4\ln 2)n$，结合前述不等式得 $\vartheta(2n) \le \vartheta(n) + (2\ln 2)n \le (6\ln 2)n < (4\ln 2)(2n)$。
+- 若 $m = 2n + 1$ 为奇数（$n \ge 1$），注意任意满足 $n+1 < p \le 2n+1$ 的素数均整除 $\binom{2n+1}{n} = \binom{2n+1}{n+1}$；由对称性 $2\binom{2n+1}{n} \le 2^{2n+1}$，即 $\binom{2n+1}{n} \le 2^{2n}$。故 $\vartheta(2n+1) - \vartheta(n+1) \le (2\ln 2)n$。代入归纳假设 $\vartheta(n+1) \le (4\ln 2)(n+1)$ 得
+
+$$
+\vartheta(2n+1) \le (4\ln 2)(n+1) + (2\ln 2)n = (2\ln 2)(3n+2) \le (4\ln 2)(2n+1)
+$$
+
+  （因 $3n+2 \le 4n+2$ 恒成立）。
+
+更精细地，从 $m = 2n$ 处系数 $(6\ln 2)n$ 还可把常数一路压至 $2\ln 2$（利用 $\vartheta(m) \le (2\ln 2)m$ 仅需验证奇数步 $2n+1$：$\binom{2n+1}{n}\le 4^n \implies \vartheta(2n+1) \le \vartheta(n+1) + (2\ln 2)n \le (2\ln 2)(2n+1)$）。
+
+### 2.3
+
+设 $g:[1,\infty)\to[0,\infty)$ 单调非降，且 $I(x) \coloneqq \int_1^x \frac{g(t)-t}{t^2}\,\mathrm{d} t$ 当 $x\to\infty$ 收敛，故对任意 $0 < u < v$，当 $u\to\infty$ 时有 $\int_u^v \frac{g(t)-t}{t^2}\,\mathrm{d} t \to 0$。
+
+**上极限 $\limsup g(x)/x \le 1$**：反设存在 $\alpha > 1$ 与无界序列 $x_k \to \infty$ 使 $g(x_k) \ge \alpha x_k$。因 $g$ 单调非降，对一切 $t \in [x_k, \alpha x_k]$ 都有 $g(t) \ge g(x_k) \ge \alpha x_k$，从而
+
+$$
+\int_{x_k}^{\alpha x_k} \frac{g(t) - t}{t^2}\,\mathrm{d} t
+  \ge \int_{x_k}^{\alpha x_k} \left(\frac{\alpha x_k}{t^2} - \frac{1}{t}\right)\mathrm{d} t
+  = \left[-\frac{\alpha x_k}{t} - \ln t\right]_{x_k}^{\alpha x_k}
+  = \alpha - 1 - \ln\alpha.
+$$
+
+因函数 $\phi(u) = u - 1 - \ln u$ 在 $u > 1$ 上满足 $\phi'(u) = 1 - 1/u > 0$ 且 $\phi(1) = 0$，故 $\alpha - 1 - \ln\alpha > 0$ 为严格正常数，与 $x_k \to \infty$ 时左端趋于 $0$ 矛盾。
+
+**下极限 $\liminf g(x)/x \ge 1$**：反设存在 $\beta \in (0, 1)$ 与无界序列 $x_k \to \infty$ 使 $g(x_k) \le \beta x_k$（取足够大 $k$ 使 $\beta x_k \ge 1$）。对一切 $t \in [\beta x_k, x_k]$ 均有 $g(t) \le g(x_k) \le \beta x_k$，故
+
+$$
+\int_{\beta x_k}^{x_k} \frac{g(t) - t}{t^2}\,\mathrm{d} t
+  \le \int_{\beta x_k}^{x_k} \left(\frac{\beta x_k}{t^2} - \frac{1}{t}\right)\mathrm{d} t
+  = \beta - 1 - \ln\beta = -\phi(\beta) < 0
+$$
+
+（因 $u \in (0,1)$ 时 $\phi'(u) = 1 - 1/u < 0$，故 $\phi(\beta) > \phi(1) = 0$），同样与左端趋于 $0$ 矛盾。合并上下极限得 $\lim_{x\to\infty} g(x)/x = 1$。
+
+**无单调性反例**：令 $g(x) \coloneqq x + x\sin x$（非单调）。注意 $\int_1^\infty \frac{x\sin x}{x^2}\,\mathrm{d} x = \int_1^\infty \frac{\sin x}{x}\,\mathrm{d} x$ 作为广义 Riemann 积分收敛（Dirichlet 判别法），而 $g(x)/x = 1 + \sin x$ 在 $[0, 2]$ 之间永久振荡，极限不存在。这表明单调性假设在从 $\int_1^\infty \frac{g(x)-x}{x^2}\,\mathrm{d} x$ 收敛推出 $g(x)\sim x$ 这一步必不可少。
+
+### 2.4
+
+记 $M(x) \coloneqq \sum_{p\le x}\frac{1}{p} = \ln\ln x + O(1)$（命题 2.8）。
+
+**一阶矩（均值）**：交换求和顺序，
+
+$$
+\sum_{n\le x}\omega(n) = \sum_{n\le x}\sum_{p\mid n} 1 = \sum_{p\le x}\left\lfloor\frac{x}{p}\right\rfloor
+  = x\sum_{p\le x}\frac{1}{p} + O(\pi(x)) = x\ln\ln x + O(x),
+$$
+
+除以 $x$ 即得 $\frac{1}{x}\sum_{n\le x}\omega(n) = \ln\ln x + O(1)$。
+
+**二阶矩与方差（Tur\'an 论证）**：展开 $\omega(n)^2 = \sum_{p\mid n} 1 + \sum_{\substack{p,q\mid n \\ p\neq q}} 1$，同样交换求和次序：
+
+$$
+\sum_{n\le x}\omega(n)^2
+  = \sum_{p\le x}\left\lfloor\frac{x}{p}\right\rfloor + \sum_{\substack{p\neq q \\ pq \le x}}\left\lfloor\frac{x}{pq}\right\rfloor
+  \le x M(x) + x\sum_{\substack{p\neq q \\ p, q \le x}}\frac{1}{pq}
+  \le x M(x) + x M(x)^2.
+$$
+
+于是展开方差和（注意交叉项使用一阶矩准确估计 $\sum_{n\le x}\omega(n) = x M(x) + O(x)$）：
+
+$$
+\begin{aligned}
+\sum_{n\le x}\bigl(\omega(n) - M(x)\bigr)^2
+  &= \sum_{n\le x}\omega(n)^2 - 2M(x)\sum_{n\le x}\omega(n) + \lfloor x\rfloor M(x)^2 \\
+  &\le \bigl(xM(x) + xM(x)^2\bigr) - 2M(x)\bigl(xM(x) + O(x)\bigr) + xM(x)^2 \\
+  &= xM(x) + O\bigl(x M(x)\bigr) = O(x\ln\ln x).
+\end{aligned}
+$$
+
+因 $|M(x) - \ln\ln x| = O(1)$，由 $(a+b)^2\le 2a^2+2b^2$ 得 $\frac{1}{x}\sum_{n\le x}(\omega(n) - \ln\ln x)^2 = O(\ln\ln x)$（更精细的展开显示精确主项恰为 $x\ln\ln x$，由此配合 Chebyshev 不等式立刻推出著名的 Hardy–Ramanujan 正常阶定理：几乎所有 $n$ 均有 $\omega(n) = (1+o(1))\ln\ln n$）。
+
+### 2.5
+
+**(1) 精确值计算**：对于模 $4$ 非主实特征 $\chi_{-4}$，由 Abel 求和判别法其级数在 $s=1$ 处条件收敛：
+
+$$
+L(1, \chi_{-4}) = \sum_{k=0}^\infty \frac{(-1)^k}{2k+1}
+  = \lim_{r\to 1^-} \sum_{k=0}^\infty \frac{(-1)^k r^{2k+1}}{2k+1}
+  = \lim_{r\to 1^-} \arctan r = \frac{\pi}{4}.
+$$
+
+（这里由 Abel 连续性定理保证径向极限等于级数和。）对于模 $3$ 非主实特征 $\chi_{-3}$，同样应用 Abel 定理：
+
+$$
+L(1, \chi_{-3}) = \sum_{k=0}^\infty \left(\frac{1}{3k+1} - \frac{1}{3k+2}\right)
+  = \int_0^1 \sum_{k=0}^\infty (t^{3k} - t^{3k+1})\,\mathrm{d} t
+  = \int_0^1 \frac{1 - t}{1 - t^3}\,\mathrm{d} t
+  = \int_0^1 \frac{\mathrm{d} t}{1 + t + t^2}.
+$$
+
+配方 $1 + t + t^2 = (t + \frac{1}{2})^2 + \frac{3}{4}$ 直接积分：
+
+$$
+L(1, \chi_{-3})
+  = \left[\frac{2}{\sqrt{3}}\arctan\frac{2t+1}{\sqrt{3}}\right]_0^1
+  = \frac{2}{\sqrt{3}}\left(\frac{\pi}{3} - \frac{\pi}{6}\right)
+  = \frac{\pi}{3\sqrt{3}}.
+$$
+
+（其中积分与求和交换顺序因各项非负 $(t^{3k}-t^{3k+1})\ge 0$ 而受单调收敛定理严格保证。）
+
+**(2) 等差数列素数密度**：对 $q=4$，特征群仅有 $\chi_0, \chi_{-4}$ 两元素（$\varphi(4)=2$）。按定理 2.11(2)，因 $L(1+it, \chi_{-4}) \neq 0$（对 $t=0$ 更已直接算出 $\pi/4 > 0$），故
+
+$$
+\vartheta(x; 4, 1) = \frac{\vartheta_{\chi_0}(x) + \vartheta_{\chi_{-4}}(x)}{2},
+  \qquad
+  \vartheta(x; 4, 3) = \frac{\vartheta_{\chi_0}(x) - \vartheta_{\chi_{-4}}(x)}{2}.
+$$
+
+由 Newman 定理知 $\vartheta_{\chi_0}(x)\sim x$ 且 $\vartheta_{\chi_{-4}}(x) = o(x)$，故 $\pi(x;4,1) \sim \pi(x;4,3) \sim \frac{x}{2\ln x}$。对 $q=3$（特征群 $\{\chi_0, \chi_{-3}\}$，$\varphi(3)=2$）完全同理，得 $\pi(x;3,1)\sim\pi(x;3,2)\sim\frac{x}{2\ln x}$。
+
+### 2.6
+
+自包含 Python 程序如下，同时检验 Chebyshev 差值比、$L(1,\chi_{-4}), L(1,\chi_{-3})$ 收敛以及前 $20$ 对非平凡零点重构 $\psi(x) - x$：
+
+```python
+import math
+import numpy as np
+
+# (a) Sieve up to 1e5: compute pi(x), theta(x), psi(x)
+N = 100000
+is_p = np.ones(N + 1, dtype=bool)
+is_p[:2] = False
+for p in range(2, int(N ** 0.5) + 1):
+    if is_p[p]:
+        is_p[p * p :: p] = False
+primes = np.nonzero(is_p)[0]
+
+lam = np.zeros(N + 1, dtype=float)
+theta_inc = np.zeros(N + 1, dtype=float)
+for p in primes:
+    lp = math.log(int(p))
+    theta_inc[p] = lp
+    pk = int(p)
+    while pk <= N:
+        lam[pk] = lp
+        pk *= int(p)
+pi_arr = np.cumsum(is_p)
+theta_arr = np.cumsum(theta_inc)
+psi_arr = np.cumsum(lam)
+
+for exp in (2, 3, 4, 5):
+    x = 10 ** exp
+    ratio = (psi_arr[x] - theta_arr[x]) / (math.sqrt(x) * math.log(x))
+    print(f"(a) x=10^{exp}: pi={pi_arr[x]}, theta={theta_arr[x]:.1f}, "
+          f"psi={psi_arr[x]:.1f}, (psi-theta)/(sqrt(x)ln x)={ratio:.3f}")
+
+# (b) Dirichlet L(1, chi-4) and L(1, chi-3)
+M = 50000
+n_vals = np.arange(1, M + 1)
+chi4 = np.where(n_vals % 2 == 0, 0.0, np.where(n_vals % 4 == 1, 1.0, -1.0))
+chi3 = np.where(n_vals % 3 == 0, 0.0, np.where(n_vals % 3 == 1, 1.0, -1.0))
+l4 = float(np.sum(chi4 / n_vals))
+l3 = float(np.sum(chi3 / n_vals))
+print(f"(b) L(1,chi_-4)={l4:.6f} vs pi/4={math.pi/4:.6f} (err={abs(l4-math.pi/4):.2e})")
+print(f"(b) L(1,chi_-3)={l3:.6f} vs pi/(3sqrt3)={math.pi/(3*math.sqrt(3)):.6f} "
+      f"(err={abs(l3-math.pi/(3*math.sqrt(3))):.2e})")
+
+# (c) First 20 nontrivial zero ordinates of zeta(s)
+gammas = [
+    14.134725, 21.022040, 25.010858, 30.424876, 32.935062,
+    37.586178, 40.918719, 43.327073, 48.005151, 49.773832,
+    52.970321, 56.446248, 59.347044, 60.831779, 65.112544,
+    67.079811, 69.546402, 72.067158, 75.704691, 77.144840,
+]
+xs = np.linspace(20.5, 199.5, 180)
+psi_exact = np.array([psi_arr[int(x)] for x in xs])
+psi_approx = np.zeros_like(xs)
+for i, x in enumerate(xs):
+    osc = sum(2.0 * (x ** 0.5) * (complex(x ** (1j * g)) / complex(0.5, g)).real
+              for g in gammas)
+    psi_approx[i] = x - osc - math.log(2.0 * math.pi) - 0.5 * math.log(1.0 - x ** -2)
+corr = float(np.corrcoef(psi_exact - xs, psi_approx - xs)[0, 1])
+mae = float(np.mean(np.abs(psi_exact - psi_approx)))
+print(f"(c) 20-zero explicit formula on [20,200]: corr={corr:.3f}, MAE={mae:.2f}")
+assert abs(l4 - math.pi / 4) < 1e-4 and abs(l3 - math.pi / (3 * math.sqrt(3))) < 1e-4
+assert corr > 0.7
+```
+
+  **说明**：三项实验均直接验证了本章定理：(a) $|\psi(x)-\vartheta(x)|/(\sqrt{x}\ln x)$ 稳定在 $O(1)$ 有界区间（量级约 $0.2$）；(b) 前 $50000$ 项部分和以约 $10^{-5}$ 精度收敛至解析值 $\pi/4$ 与 $\pi/(3\sqrt{3})$；(c) 仅用前 $20$ 对临界线零点即可显著捕捉 $\psi(x) - x$ 在 $[20,200]$ 上的锯齿跳跃走势。
+
 ## 第 3 章\quad椭圆曲线、模形式与 Langlands 纲领鸟瞰
 
 ### 3.1
@@ -440,7 +662,7 @@ $$
 
   $\bar F(-1) = -1 \ne 0$，故 $x + 1 \nmid \bar F$。由定理 4.1，${\mathbb{Z}}[\alpha]$ 是 $2$-极大与 $3$-极大的。又由 (4.1)，$[{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]^2$ 整除 $108$，其素因子只能是 $2, 3$，所以指数为 $1$，${\mathcal{O}}_K = {\mathbb{Z}}[\alpha]$，$d_K = \operatorname{disc}(f) = -108$。
 
-  **(b)** 友矩阵 $C = C_f$ 的三列为 $e_2, e_3, 2e_1$；$C^2$ 是乘以 $\alpha^2$ 的矩阵。由命题 4.6，$\beta = a + b\alpha + c\alpha^2$ 的乘法矩阵为
+  **(b)** 友矩阵 $C = C_f$ 的三列为 $e_2, e_3, 2e_1$；$C^2$ 是乘以 $\alpha^2$ 的矩阵。由命题 4.7，$\beta = a + b\alpha + c\alpha^2$ 的乘法矩阵为
 
 $$
 M_\beta = aI + bC + cC^2 = \begin{pmatrix} a & 2c & 2b \\ b & a & 2c \\ c & b & a \end{pmatrix},
@@ -465,6 +687,182 @@ $$
 $$
 
     $31$ 完全分裂为三个范数为 $31$ 的素理想。
+
+### 4.2
+
+对增广矩阵 $[A \mid I_3]$ 作初等整行变换：
+
+$$
+\begin{aligned}
+\begin{pmatrix} 2 & 3 & 1 & 1 & 0 & 0 \\ 4 & 1 & 5 & 0 & 1 & 0 \\ 2 & 8 & -2 & 0 & 0 & 1 \end{pmatrix}
+  &\xrightarrow{R_2\leftarrow R_2-2R_1,\ R_3\leftarrow R_3-R_1}
+  \begin{pmatrix} 2 & 3 & 1 & 1 & 0 & 0 \\ 0 & -5 & 3 & -2 & 1 & 0 \\ 0 & 5 & -3 & -1 & 0 & 1 \end{pmatrix} \\
+  &\xrightarrow{R_3\leftarrow R_3+R_2,\ R_2\leftarrow -R_2}
+  \begin{pmatrix} 2 & 3 & 1 & 1 & 0 & 0 \\ 0 & 5 & -3 & 2 & -1 & 0 \\ 0 & 0 & 0 & -3 & 1 & 1 \end{pmatrix}.
+\end{aligned}
+$$
+
+前两行主元列为 $j_1 = 1, j_2 = 2$，且主元正上方元素满足 $0 \le 3 < 5$，第三行为全零行，故行 Hermite 标准形与幺模变换矩阵分别为
+
+$$
+H = \begin{pmatrix} 2 & 3 & 1 \\ 0 & 5 & -3 \\ 0 & 0 & 0 \end{pmatrix},
+  \qquad
+  U = \begin{pmatrix} 1 & 0 & 0 \\ 2 & -1 & 0 \\ -3 & 1 & 1 \end{pmatrix} \in \mathrm{GL}_3({\mathbb{Z}})
+$$
+
+（$\det U = -1$）。因为 $\operatorname{rank} H = 2 < 3$，子格 $L = {\mathbb{Z}}^3 A \subset {\mathbb{Z}}^3$ 并非满秩，指数 $[{\mathbb{Z}}^3 : L] = \infty$。按定理 4.5(2) 逐主元消去：对 $v = (2, 3, 1)$，减去 $1\cdot H_1$ 即得 $(0, 0, 0)$，故 $v \in L$；对 $w = (1, 0, 0)$，第一主元 $2 \nmid 1$，故 $w \notin L$。
+
+### 4.3
+
+$f(x) = x^2 - d$ 的判别式为 $\operatorname{disc}(f) = 4d$。由于 $d$ 无平方因子，任一奇素数 $p$ 均满足 $v_p(4d) \le 1$，故 $p^2 \nmid \operatorname{disc}(f)$；由式 (4.1)，${\mathbb{Z}}[\sqrt{d}]$ 对所有奇素数 $p$ 自动是 $p$-极大的。
+
+现检验 $p = 2$：在 ${\mathbb{F}}_2[x]$ 中 $\bar f(x) = x^2 - \bar d = (x - \bar d)^2$（因 $\bar d \in \{0, 1\}$ 有 $\bar d^2 = \bar d$），取 $g_1(x) = x - \bar d$（$e_1 = 2$）。计算 $F(x) = (f(x) - g_1(x)^2)/2$：
+
+- 若 $d$ 为偶数（$d = 2m$，$m$ 奇因无平方因子），$\bar d = 0, g_1(x) = x$，故 $F(x) = -d/2 = -m$，在 ${\mathbb{F}}_2[x]$ 中 $\bar F = 1$，不被 $x$ 整除，从而 ${\mathbb{Z}}[\sqrt{d}]$ 是 $2$-极大的。
+- 若 $d \equiv 3 \pmod 4$，$\bar d = 1, g_1(x) = x - 1$，故 $F(x) = (2x - 1 - d)/2 = x - (d+1)/2$。因 $4 \mid (d+1)$，$(d+1)/2$ 为偶数，故 $\bar F = x \neq x - 1$（即 $\bar F(1) = 1 \neq 0$），不被 $x - 1$ 整除，从而 ${\mathbb{Z}}[\sqrt{d}]$ 亦是 $2$-极大的。
+- 若 $d \equiv 1 \pmod 4$，$\bar d = 1, g_1(x) = x - 1$，同上 $F(x) = x - (d+1)/2$，但此时 $(d+1)/2$ 为奇数，故 $\bar F = x - 1 = \bar g_1$，被 $\bar g_1$ 整除。按定理 4.1，${\mathbb{Z}}[\sqrt{d}]$ 不是 $2$-极大的。
+
+（注：按注记注 4.3，在 $d\equiv 1\pmod 4$ 时 $\bar T = x - 1$，故 $U(x) = \bar f / \bar T = x - 1$（取整提升 $x + 1$），从而扩大序 ${\mathcal{O}}_1 = {\mathbb{Z}}[\sqrt{d}] + \frac{1+\sqrt{d}}{2}{\mathbb{Z}}[\sqrt{d}] = {\mathbb{Z}} + {\mathbb{Z}}\frac{1+\sqrt{d}}{2}$。其判别式为 $\operatorname{disc}(f)/2^2 = d$，无平方因子，故必有 ${\mathcal{O}}_1 = {\mathcal{O}}_K$。）
+
+### 4.4
+
+**(a)** 在 ${\mathbb{C}}$ 中 $f(x) = x^4 + 4$ 的四个根为 $\pm 1 \pm i$，每个模长均为 $\sqrt{2}$。因此 Mahler 测度为 $M(f) = 1\cdot (\sqrt{2})^4 = 4$，而 $\|f\|_2 = \sqrt{1^2 + 4^2} = \sqrt{17} \approx 4.1231 \ge 4$，精确验证 Landau 不等式 $M(f) \le \|f\|_2$。不可约因子 $g_0(x) = x^2 - 2x + 2$ 的范数为 $\|g_0\|_2 = \sqrt{1 + 4 + 4} = 3$，而 Landau–Mignotte 上界给出 $2^2\|f\|_2 = 4\sqrt{17} \approx 16.492 \ge 3$，留有充裕余量。
+
+**(b)** 对 $f(x) = x^4 + 4$，求导得 $f'(x) = 4x^3$，故 $\operatorname{disc}(f) = (-1)^6 \operatorname{Res}(x^4+4, 4x^3) = 4^4 \cdot 4^3 = 2^{14}$（不被 $3$ 整除，故 $3 \nmid a_4\operatorname{disc}(f)$）。在 ${\mathbb{F}}_3[x]$ 中计算：
+
+$$
+(x^2 - 2x + 2)(x^2 + 2x + 2) \equiv (x^2 + x + 2)(x^2 + 2x + 2) \pmod 3.
+$$
+
+因 $x^2 + x + 2$ 与 $x^2 + 2x + 2$ 在 ${\mathbb{F}}_3$ 上均无根（代入 $0, 1, 2$ 依次得 $2, 1, 2$ 与 $2, 2, 1$），二者均为首一不可约二次多项式且互异。取 $\bar h(x) = x^2 + x + 2$（$d = 2$），设 $h_k(x) = x^2 + c_1 x + c_0 \in {\mathbb{Z}}[x]$ 为其模 $3^k$ 的首一 Hensel 提升（实际上因 $x^2 - 2x + 2$ 精确整除 $f$ 且模 $3$ 同余于 $\bar h$，故 $h_k(x) \equiv x^2 - 2x + 2 \pmod{3^k}$）。对 $m = d = 2$，定理 4.12 中格 $L_2 \subset {\mathbb{Z}}[x]_{\le 2} \cong {\mathbb{Z}}^3$ 的显式 ${\mathbb{Z}}$-基（按列对应 $1, x, x^2$）为
+
+$$
+\{3^k,\ 3^k x,\ h_k(x)\}, \qquad
+  \text{矩阵基 } B_2 = \begin{pmatrix} 3^k & 0 & c_0 \\ 0 & 3^k & c_1 \\ 0 & 0 & 1 \end{pmatrix}.
+$$
+
+显然目标短向量 $g_0 = (2, -2, 1)^\top$ 满足 $g_0 \equiv h_k\pmod{3^k}$，直接落在 $L_2$ 中且范数仅 $\|g_0\|_2 = 3 \ll 3^k$。
+
+### 4.5
+
+已知 $\alpha$ 满足 $\alpha^3 + \alpha^2 - 2\alpha + 8 = 0$ 且 $\beta = (\alpha^2 + \alpha)/2$。首先由 $\beta$ 的定义得 $\alpha^2 = -\alpha + 2\beta \in {\mathcal{O}}$（记 ${\mathcal{O}} = {\mathbb{Z}} + {\mathbb{Z}}\alpha + {\mathbb{Z}}\beta$）。其次：
+
+$$
+\alpha\beta = \frac{\alpha^3 + \alpha^2}{2} = \frac{2\alpha - 8}{2} = \alpha - 4 \in {\mathcal{O}}.
+$$
+
+最后计算 $\beta^2$：
+
+$$
+\begin{aligned}
+\beta^2 &= \frac{\alpha^4 + 2\alpha^3 + \alpha^2}{4}
+           = \frac{(\alpha + 1)(\alpha^3 + \alpha^2)}{4} \\
+          &= \frac{(\alpha + 1)(2\alpha - 8)}{4}
+           = \frac{2\alpha^2 - 6\alpha - 8}{4} \\
+          &= \frac{(-\alpha + 2\beta) - 3\alpha - 4}{2}
+           = \beta - 2\alpha - 2 \in {\mathcal{O}}.
+\end{aligned}
+$$
+
+全部乘积落回 ${\mathcal{O}}$，故 ${\mathcal{O}}$ 为含 $1$ 的子环（进而必为整序；由 $\det\left(\begin{smallmatrix}1&0&0\\0&1&0\\0&1/2&1/2\end{smallmatrix}\right)=1/2$ 得 $\operatorname{disc}({\mathcal{O}}) = \operatorname{disc}(f)\cdot (1/2)^2 = -503$ 无平方因子，故 ${\mathcal{O}} = {\mathcal{O}}_K$）。
+
+模 $2$ 约简得 $A \coloneqq {\mathcal{O}}_K/2{\mathcal{O}}_K$ 中 $\bar\alpha^2 = \bar\alpha,\ \bar\beta^2 = \bar\beta,\ \bar\alpha\bar\beta = \bar\alpha$。对任意元素 $x = a + b\bar\alpha + c\bar\beta \in A$（$a,b,c\in{\mathbb{F}}_2$），因特征为 $2$，
+
+$$
+x^2 = a^2 + b^2\bar\alpha^2 + c^2\bar\beta^2 = a + b\bar\alpha + c\bar\beta = x,
+$$
+
+故全部 $8$ 个元素皆为幂等元，Frobenius 子代数 $\mathcal{B} = A$（维数 $3$，故 $2$ 完全分裂为 $3$ 个剩余次数 $1$ 的素理想）。直接验证以下三个正交本原幂等元：
+
+$$
+e_1 \coloneqq \bar\alpha, \qquad
+  e_2 \coloneqq \bar\beta - \bar\alpha = \bar\beta + \bar\alpha, \qquad
+  e_3 \coloneqq 1 + \bar\beta.
+$$
+
+检查：$e_1 + e_2 + e_3 = 1$；$e_1 e_2 = \bar\alpha\bar\beta + \bar\alpha^2 = \bar\alpha + \bar\alpha = 0$；$e_1 e_3 = \bar\alpha + \bar\alpha\bar\beta = 0$；$e_2 e_3 = (\bar\beta + \bar\alpha)(1 + \bar\beta) = \bar\beta + \bar\beta + \bar\alpha + \bar\alpha = 0$；且 $e_i^2 = e_i$。由此三个极大（素）理想为投射至各分量域 ${\mathbb{F}}_2 e_i$ 的核拉回至 ${\mathcal{O}}_K$：在 $e_1$ 处 $\bar\alpha=1, \bar\beta=1$，在 $e_2$ 处 $\bar\alpha=0, \bar\beta=1$，在 $e_3$ 处 $\bar\alpha=0, \bar\beta=0$，故
+
+$$
+{\mathfrak{P}}_1 = (2, \alpha - 1, \beta - 1), \qquad
+  {\mathfrak{P}}_2 = (2, \alpha, \beta - 1), \qquad
+  {\mathfrak{P}}_3 = (2, \alpha, \beta).
+$$
+
+### 4.6
+
+自包含 Python（SymPy）验证程序如下，依次验证 ${\mathcal{O}}_K$ 判别式 $-503$ 与 $8$ 个幂等元、两个同判别式 $-4027$ 三次域的不同分裂型以及 $f(x)=x^4+4$ 在 $p=3$ 上的 Hensel 提升与格归属：
+
+```python
+import sympy as sp
+
+x = sp.Symbol("x")
+
+# (a) Dedekind cubic OK = Z + Z*alpha + Z*beta, disc = -503, all 8 elems idempotent mod 2
+# Multiplication rules in basis (1, a, b):
+# a*a = -a + 2*b, a*b = a - 4, b*b = b - 2*a - 2
+def mul_ok(u, v):
+    u0, u1, u2 = u
+    v0, v1, v2 = v
+    c0 = u0*v0 + (-4)*(u1*v2 + u2*v1) + (-2)*u2*v2
+    c1 = u0*v1 + u1*v0 + (-1)*u1*v1 + (u1*v2 + u2*v1) + (-2)*u2*v2
+    c2 = u0*v2 + u2*v0 + 2*u1*v1 + u2*v2
+    return (c0, c1, c2)
+
+def tr_ok(u):
+    basis = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
+    return sum(mul_ok(u, basis[i])[i] for i in range(3))
+
+basis = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
+T_mat = sp.Matrix([[tr_ok(mul_ok(bi, bj)) for bj in basis] for bi in basis])
+disc_ok = int(T_mat.det())
+assert disc_ok == -503
+idem_cnt = 0
+for c0 in (0, 1):
+    for c1 in (0, 1):
+        for c2 in (0, 1):
+            sq = tuple(v % 2 for v in mul_ok((c0, c1, c2), (c0, c1, c2)))
+            if sq == (c0, c1, c2):
+                idem_cnt += 1
+assert idem_cnt == 8
+print(f"(a) disc(O_K)={disc_ok}, idempotents in O_K/2O_K = {idem_cnt}/8")
+
+# (b) Companion matrix discriminant check for two non-isomorphic fields of disc -4027
+def disc_companion(coeffs):
+    f = sp.Poly(coeffs, x, domain=sp.ZZ)
+    n = f.degree()
+    res = int(sp.resultant(f, f.diff(), x))
+    return ((-1) ** (n * (n - 1) // 2)) * res
+
+d1 = disc_companion([1, 0, 10, 1])
+d2 = disc_companion([1, 0, -8, 15])
+assert d1 == -4027 and d2 == -4027
+_, fl1 = sp.Poly([1, 0, 10, 1], x, modulus=17).factor_list()
+_, fl2 = sp.Poly([1, 0, -8, 15], x, modulus=17).factor_list()
+print(f"(b) d1={d1}, d2={d2}; mod 17 factor counts: {len(fl1)} vs {len(fl2)}")
+
+# (c) Linear Hensel lift of x2 + x + 2 mod 3 dividing x4 + 4 up to 729
+f4 = sp.Poly(x**4 + 4, x, domain=sp.ZZ)
+g = sp.Poly(x**2 + x + 2, x, domain=sp.ZZ)
+h = sp.Poly(x**2 + 2*x + 2, x, domain=sp.ZZ)
+g_f3 = sp.Poly(g.as_expr(), x, modulus=3)
+h_f3 = sp.Poly(h.as_expr(), x, modulus=3)
+s_0, t_0, gcd_0 = sp.gcdex(g_f3, h_f3)
+assert gcd_0.as_expr() == 1
+mod = 3
+for _ in range(5):
+    e = sp.Poly((f4 - g * h).as_expr(), x, domain=sp.ZZ)
+    e_div = sp.Poly([int(c // mod) for c in e.all_coeffs()], x, modulus=3)
+    dg = sp.rem(t_0 * e_div, g_f3)
+    dh = sp.rem(s_0 * e_div, h_f3)
+    g = sp.Poly((g + mod * sp.Poly([int(c) for c in dg.all_coeffs()], x, domain=sp.ZZ)).as_expr(), x, domain=sp.ZZ)
+    h = sp.Poly((h + mod * sp.Poly([int(c) for c in dh.all_coeffs()], x, domain=sp.ZZ)).as_expr(), x, domain=sp.ZZ)
+    mod *= 3
+g0 = sp.Poly(x**2 - 2*x + 2, x, domain=sp.ZZ)
+assert all(c % mod == 0 for c in (g0 - g).all_coeffs())
+print(f"(c) Hensel lift mod {mod}: g0 in L_2 verified (diff == 0 mod {mod})")
+```
+
+  **说明**：三项数值实验均精确通过：${\mathcal{O}}_K = {\mathbb{Z}}[\alpha,\beta]$ 判别式为 $-503$ 且 ${\mathcal{O}}_K/2{\mathcal{O}}_K$ 中全部 $8$ 元幂等；$f_1, f_2$ 同判别式 $-4027$ 但在模 $17$ 下分别呈现 $1$ 个不可约三次因子与 $3$ 个一次因子；经 Hensel 提升至模 $3^6$，真实整因子 $x^2 - 2x + 2$ 与提升因子精确同余，落入格 $L_2$。
 
 ## 第 5 章\quad素性判定、整数分解与离散对数
 
@@ -638,6 +1036,61 @@ log_3(123456789) mod P = 772453214
 
 算法在 $P=998\,244\,353$ 上快速求得 $116\,195\,171^2 \equiv 2\pmod P$ 与 $3^{772\,453\,214}\equiv 123\,456\,789\pmod P$：尽管群阶接近 $10^9$，因 $P-1=2^{23}\cdot 7\cdot 17$ 高度平滑，Pohlig–Hellman 仅需 $23$ 次二阶子群检验加阶 $7$、$17$ 两次极小 BSGS 便完成了离散对数求解。
 
+### 5.5
+
+对于 $N = 105 = 3\cdot 5\cdot 7$（$r = 3$），由 CRT 映射 $u \mapsto (u\bmod 3,\, u\bmod 5,\, u\bmod 7)$，方程 $u^2 \equiv 1\pmod{105}$ 等价于三个分量各自独立取 $\pm 1$，共 $2^3 = 8$ 个解。逐一计算如下：
+
+$$
+\begin{array}{c|c|cc|c}
+  u\bmod(3,5,7) & u & \gcd(u-1,105) & \gcd(u+1,105) & \text{拆分?} \\ \hline
+  (+1,+1,+1) & 1   & 105 & 1   & \text{平凡} \\
+  (-1,+1,+1) & 71  & 35  & 3   & \text{是} \\
+  (+1,-1,+1) & 64  & 21  & 5   & \text{是} \\
+  (+1,+1,-1) & 76  & 15  & 7   & \text{是} \\
+  (-1,-1,+1) & 29  & 7   & 15  & \text{是} \\
+  (-1,+1,-1) & 41  & 5   & 21  & \text{是} \\
+  (+1,-1,-1) & 34  & 3   & 35  & \text{是} \\
+  (-1,-1,-1) & 104 & 1   & 105 & \text{平凡}
+\end{array}
+$$
+
+$8$ 个解中恰好有 $6$ 个给出非平凡拆分（暴露全部素因子 $3, 5, 7$），比例为 $6/8 = 3/4 = 1 - 2^{-(3-1)}$，与命题 5.9(1) 完全一致。
+
+当 $N = 27 = 3^3$（单奇素数幂，$r = 1$）时，群 ${\mathbb{Z}}_{27}^\times$ 为阶 $18$ 的循环群，方程 $u^2 \equiv 1\pmod{27}$ 仅有平凡解 $u \equiv 1$ 与 $u \equiv 26 \equiv -1\pmod{27}$，对应的 $(\gcd(u-1,27), \gcd(u+1,27))$ 分别为 $(27, 1)$ 与 $(1, 27)$，故平方同余无法产生非平凡分解。
+
+### 5.6
+
+令 $P_L \coloneqq \operatorname{lcm}(1, 2, \dots, L)$。先计算两类 Nair 初等积分（利用 Beta 函数或分部积分归纳）：
+
+$$
+I_M \coloneqq \int_0^1 x^M(1-x)^M\,\mathrm{d} x = \frac{(M!)^2}{(2M+1)!} = \frac{1}{(2M+1)\binom{2M}{M}},
+$$
+
+$$
+J_M \coloneqq \int_0^1 x^{M-1}(1-x)^M\,\mathrm{d} x = \frac{(M-1)!\,M!}{(2M)!} = \frac{1}{M\binom{2M}{M}}.
+$$
+
+展开被积多项式 $x^M(1-x)^M = \sum_{k=0}^M (-1)^k \binom{M}{k} x^{M+k}$，逐项积分得 $I_M = \sum_{k=0}^M \frac{(-1)^k\binom{M}{k}}{M+k+1}$。各项分母均位于 $\{1, \dots, 2M+1\}$ 内而分子为整数，故 $P_{2M+1} I_M$ 是严格正整数，从而 $P_{2M+1} \ge I_M^{-1} = (2M+1)\binom{2M}{M}$。同理 $P_{2M} J_M$ 为正整数，故 $P_{2M} \ge J_M^{-1} = M\binom{2M}{M}$。
+
+现证对一切 $L \ge 7$ 均有 $P_L \ge 2^L$：
+
+- *奇数 $L = 2M + 1$（$M \ge 3$）*：记 $a_M \coloneqq (2M+1)\binom{2M}{M} / 2^{2M+1}$。计算比值：
+
+$$
+\frac{a_{M+1}}{a_M} = \frac{2M+3}{2M+1}\cdot \frac{(2M+2)(2M+1)}{4(M+1)^2} = \frac{2M+3}{2M+2} > 1,
+$$
+
+  故 $a_M$ 严格递增。又 $a_3 = 7\binom{6}{3}/128 = 140/128 > 1$，从而一切 $M \ge 3$ 均满足 $P_{2M+1} \ge (2M+1)\binom{2M}{M} > 2^{2M+1}$。
+- *偶数 $L = 2M$（$M \ge 4$）*：记 $b_M \coloneqq M\binom{2M}{M} / 2^{2M}$。比值为
+
+$$
+\frac{b_{M+1}}{b_M} = \frac{M+1}{M}\cdot \frac{(2M+2)(2M+1)}{4(M+1)^2} = \frac{2M+1}{2M} > 1,
+$$
+
+  故 $b_M$ 严格递增。又 $b_4 = 4\binom{8}{4}/256 = 280/256 > 1$，从而一切 $M \ge 4$ 均满足 $P_{2M} \ge M\binom{2M}{M} > 2^{2M}$。
+
+最后核验引理 5.7：对 $N \ge 3$（$\ell = \lceil\log_2 N\rceil \ge 2$），置 $B \coloneqq \lfloor 4\ell^2\rfloor$ 与 $L \coloneqq \lceil 9\ell^5\rceil \ge 288 \ge 7$。由于 $\sum_{j=1}^B j = \frac{1}{2}B(B+1) \le 8\ell^4 + 2\ell^2$，乘积 $Q = N\prod_{j=1}^B (N^j - 1)$ 严格小于 $N^{8\ell^4 + 2\ell^2 + 1} \le 2^{8\ell^5 + 2\ell^3 + \ell}$；因 $\ell \ge 2$ 时 $2\ell^3 + \ell < \ell^5$（核验：$\ell = 2$ 时 $18 < 32$），故 $Q < 2^{9\ell^5} \le 2^L \le P_L$，与 $P_L \mid Q$ 产生矛盾。
+
 ## 第 6 章\quad欧氏格、Minkowski 定理与 LLL 约简
 
 ### 6.1
@@ -648,7 +1101,7 @@ log_3(123456789) mod P = 772453214
 
 ### 6.2
 
-二维闭圆盘 $K = \overline{B}_2(0, R)$ 关于原点中心对称且紧致凸，面积为 $\operatorname{Vol}(K) = \pi R^2$。由定理 6.2 的紧致情形，只要 $\pi R^2 \ge 2^2 \det(\Lambda) = 4\det(\Lambda)$，即 $R \ge 2\sqrt{\det(\Lambda)/\pi}$，$K$ 中必包含非零格向量。取 $R = 2\sqrt{\det(\Lambda)/\pi}$ 立得
+二维闭圆盘 $K = \overline{B}_2(0, R)$ 关于原点中心对称且紧致凸，面积为 $\operatorname{Vol}(K) = \pi R^2$。由定理 6.3 的紧致情形，只要 $\pi R^2 \ge 2^2 \det(\Lambda) = 4\det(\Lambda)$，即 $R \ge 2\sqrt{\det(\Lambda)/\pi}$，$K$ 中必包含非零格向量。取 $R = 2\sqrt{\det(\Lambda)/\pi}$ 立得
 
 $$
 \lambda_1(\Lambda) \le \frac{2}{\sqrt{\pi}}\sqrt{\det(\Lambda)} \approx 1.1284\,\sqrt{\det(\Lambda)}.
@@ -679,7 +1132,7 @@ $$
 
 ### 6.4
 
-记 $\delta=3/4$，则由定理 6.7(1) 对所有 $1\le i\le j\le n$ 均有 $\|b_i^*\|_2^2 \le 2^{j-i}\|b_j^*\|_2^2$。
+记 $\delta=3/4$，则由定理 6.10(1) 对所有 $1\le i\le j\le n$ 均有 $\|b_i^*\|_2^2 \le 2^{j-i}\|b_j^*\|_2^2$。
 
 **(1)** 将 $b_j$ 按正交基展开为 $b_j = b_j^* + \sum_{i=1}^{j-1} \mu_{j,i} b_i^*$，利用勾股定理与尺寸约简 $|\mu_{j,i}|\le 1/2$：
 
@@ -694,7 +1147,7 @@ $$
 \end{aligned}
 $$
 
-**(2)** 将 (1) 开方并对 $j=1,\dots,n$ 连乘，结合命题 6.4(1) 得正交缺陷界：
+**(2)** 将 (1) 开方并对 $j=1,\dots,n$ 连乘，结合命题 6.5(1) 得正交缺陷界：
 
 $$
 \prod_{j=1}^n \|b_j\|_2
@@ -702,7 +1155,7 @@ $$
   = 2^{n(n-1)/4}\det(\Lambda).
 $$
 
-**(3)** 固定 $1\le j\le n$，取 $j$ 个线性无关的格向量 $v_1,\dots,v_j\in\Lambda$ 满足 $\max_{1\le r\le j}\|v_r\|_2 = \lambda_j(\Lambda)$。将每个 $v_r$ 写作基的整线性组合，记其最大非零系数下标为 $k_r\in\{1,\dots,n\}$。因 $v_1,\dots,v_j$ 线性无关，它们不可能全部落在维数小于 $j$ 的子空间 $\operatorname{span}(b_1,\dots,b_{j-1})$ 中，故必存在某个 $r_0$ 使 $k \coloneqq k_{r_0}\ge j$。由命题 6.4(2) 的正交投影论证，$\|v_{r_0}\|_2 \ge \|b_k^*\|_2$。联立 (1) 与 $k\ge j$ 时的衰减关系 $\|b_j^*\|_2^2 \le 2^{k-j}\|b_k^*\|_2^2$：
+**(3)** 固定 $1\le j\le n$，取 $j$ 个线性无关的格向量 $v_1,\dots,v_j\in\Lambda$ 满足 $\max_{1\le r\le j}\|v_r\|_2 = \lambda_j(\Lambda)$。将每个 $v_r$ 写作基的整线性组合，记其最大非零系数下标为 $k_r\in\{1,\dots,n\}$。因 $v_1,\dots,v_j$ 线性无关，它们不可能全部落在维数小于 $j$ 的子空间 $\operatorname{span}(b_1,\dots,b_{j-1})$ 中，故必存在某个 $r_0$ 使 $k \coloneqq k_{r_0}\ge j$。由命题 6.5(2) 的正交投影论证，$\|v_{r_0}\|_2 \ge \|b_k^*\|_2$。联立 (1) 与 $k\ge j$ 时的衰减关系 $\|b_j^*\|_2^2 \le 2^{k-j}\|b_k^*\|_2^2$：
 
 $$
 \|b_j\|_2^2 \le 2^{j-1}\|b_j^*\|_2^2
@@ -801,3 +1254,583 @@ Babai recovery: raw=4/100, LLL=100/100
 ```
 
 原始下三角倾斜基首列范数达 $304.5$，使后两阶 Gram–Schmidt 正交残量大幅缩小，导致 Babai 逐步舍入区域高度扁平、精确恢复率仅为 $4/100$；经 LLL 约简后基向量变为正交短基（范数 $[3.0, 3.0, 3.0]$），对落在 $[-0.8, 0.8]^3\subset (-1.5, 1.5)^3$ 内的全部 $100$ 组随机扰动均实现 $100/100$ 精确复原。
+
+### 6.6
+
+初始基为 $b_1 = (17, 12)^\top$（$\|b_1\|_2^2 = 433$）、$b_2 = (24, 17)^\top$（$\|b_2\|_2^2 = 865$），行列式 $\det B = 17^2 - 12\cdot 24 = 289 - 288 = 1$（即 $B \in \mathrm{SL}_2({\mathbb{Z}})$，故该格恰为标准整数格 ${\mathbb{Z}}^2$ 的一次强剪切表示）。按定理 6.7 逐步执行：
+
+1. $b_1=(17,12),\ b_2=(24,17)$：$\langle b_1, b_2\rangle = 17\cdot 24 + 12\cdot 17 = 612$，$\mu = \lfloor 612/433\rceil = 1$，更新 $b_2 \gets (7, 5)$（范数平方 $74$）。
+2. 交换得 $b_1=(7,5)$（$74$）、$b_2=(17,12)$（$433$）：$\langle b_1,b_2\rangle = 179$，$\mu = \lfloor 179/74\rceil = 2$，更新 $b_2 \gets (3, 2)$（范数平方 $13$）。
+3. 交换得 $b_1=(3,2)$（$13$）、$b_2=(7,5)$（$74$）：$\langle b_1,b_2\rangle = 31$，$\mu = \lfloor 31/13\rceil = 2$，更新 $b_2 \gets (1, 1)$（范数平方 $2$）。
+4. 交换得 $b_1=(1,1)$（$2$）、$b_2=(3,2)$（$13$）：$\langle b_1,b_2\rangle = 5$，$\mu = \lfloor 5/2\rceil = 2$（此处 $2.5$ 按最近偶整数或 $3$ 均可：若取 $2$ 得 $(1,0)$，若取 $3$ 得 $(0,-1)$，均一步直达正交基。），取 $\mu=2$ 更新 $b_2 \gets (1, 0)$（范数平方 $1$）。
+5. 交换得 $b_1=(1,0)$（$1$）、$b_2=(1,1)$（$2$）：$\langle b_1,b_2\rangle = 1$，$\mu = \lfloor 1/1\rceil = 1$，更新 $b_2 \gets (0, 1)$（范数平方 $1$）。
+6. 此时 $\|b_1\|_2 = \|b_2\|_2 = 1$ 且 $\langle b_1, b_2\rangle = 0$，得 $\mu = 0$，算法终止，输出标准正交基 $u = (1, 0)^\top,\ v = (0, 1)^\top$。
+
+验证：$\|u\|_2 = 1 = \lambda_1({\mathbb{Z}}^2)$，$\|v\|_2 = 1 = \lambda_2({\mathbb{Z}}^2)$，夹角 $\theta = \pi/2 \in [\pi/3, 2\pi/3]$，且 $|\langle u, v\rangle| = 0 \le \frac{1}{2}\|u\|_2^2$。注意到每一步的 $b_1, b_2$ 恰对应 $\sqrt{2}$ 的连分数渐近分数序列（$1/1, 3/2, 7/5, 17/12, 24/17$）反演，揭示了二维 Gauss 约简与 Euclid 算法的同构性。
+
+## 第 7 章\quadMinkowski 第二定理、逐次极小、Siegel 引理与球填充界
+
+### 7.1
+
+设二维满秩格 $\Lambda \subset {\mathbb{R}}^2$ 的最小非零向量长为 $r = \lambda_1(\Lambda)$，取开圆盘 $S \coloneqq B_2(0, r/2)$。任意两个互异点 $x, y \in S$ 均满足 $\|x - y\|_2 < r/2 + r/2 = r = \lambda_1(\Lambda)$，故必有 $x - y \notin \Lambda\setminus\{0\}$。按 Blichfeldt 原理（引理 7.1）的逆否命题，成立
+
+$$
+\operatorname{Vol}(S) = \pi\left(\frac{r}{2}\right)^2 \le \det(\Lambda),
+$$
+
+即密度 $\Delta(\Lambda) = \operatorname{Vol}(S)/\det(\Lambda) \le 1$。正方格 ${\mathbb{Z}}^2$ 的密度为 $\pi(1/2)^2 / 1 = \pi/4 \approx 0.7854$；而二维六角格 $A_2$（基 $b_1=(1,0), b_2=(1/2, \sqrt{3}/2)$）有 $\det(A_2) = \sqrt{3}/2$ 与 $\lambda_1(A_2) = 1$（任意非零组合 $m^2 + mn + n^2 = (m+n/2)^2 + \frac{3}{4}n^2 \ge 1$），从而堆积密度为
+
+$$
+\Delta(A_2) = \frac{\pi(1/2)^2}{\sqrt{3}/2} = \frac{\pi}{2\sqrt{3}} \approx 0.90690 > \frac{\pi}{4}.
+$$
+
+由二维最优 Hermite 界 $\lambda_1(\Lambda)^2 \le \frac{2}{\sqrt{3}}\det(\Lambda)$（定理 6.7）直接导得二维格堆积的精确上界 $\Delta(\Lambda) = \frac{\pi\lambda_1^2}{4\det(\Lambda)} \le \frac{\pi}{2\sqrt{3}}$，六角格 $A_2$ 精确取等。
+
+### 7.2
+
+**(1) 棋盘格 $D_4$**：$D_4 = \{x\in{\mathbb{Z}}^4 : x_1+x_2+x_3+x_4 \equiv 0\pmod 2\}$ 是满射群同态 ${\mathbb{Z}}^4 \to {\mathbb{Z}}/2{\mathbb{Z}}$（各分量求和模 $2$）的核，故指数 $[{\mathbb{Z}}^4 : D_4] = 2$，从而 $\det(D_4) = 2\det({\mathbb{Z}}^4) = 2$（一组基为 $e_1+e_2, e_1-e_2, e_2-e_3, e_3-e_4$）。任意非零 $x \in D_4$ 均满足 $\|x\|_2^2 = \sum x_i^2 \equiv \sum x_i \equiv 0 \pmod 2$，故 $\|x\|_2^2 \ge 2$，即 $\lambda_1(D_4) \ge \sqrt{2}$；向量 $(1, 1, 0, 0) \in D_4$ 取等，故 $\lambda_1(D_4) = \sqrt{2}$。中心密度为
+
+$$
+\delta(D_4) = \frac{(\sqrt{2}/2)^4}{2} = \frac{1/4}{2} = \frac{1}{8}.
+$$
+
+**(2) 根格 $E_8$**：回忆 $E_8 = D_8 \cup (D_8 + h)$，其中 $h = \frac{1}{2}(1,1,1,1,1,1,1,1)$。
+
+- *行列式*：因 $[E_8 : D_8] = 2$ 且 $[{\mathbb{Z}}^8 : D_8] = 2$，得 $\det(E_8) = \det(D_8)/2 = 2/2 = 1$。
+- *偶整格与自对偶性*：对 $x \in D_8$，$\langle x, x\rangle = \sum x_i^2 \equiv \sum x_i \equiv 0 \pmod 2$；对 $x = d + h$（$d \in D_8$），
+
+$$
+\langle d + h, d + h\rangle = \langle d, d\rangle + \sum_{i=1}^8 d_i + \frac{8}{4} \equiv 0 + 0 + 2 \equiv 0 \pmod 2.
+$$
+
+  因 $E_8$ 为偶格（范数平方皆偶），极化恒等式 $\langle x, y\rangle = \frac{1}{2}(\|x+y\|_2^2 - \|x\|_2^2 - \|y\|_2^2)$ 立即保证 $\langle x, y\rangle \in {\mathbb{Z}}$（即 $E_8 \subseteq E_8^*$）。结合 $\det(E_8^*) = \det(E_8)^{-1} = 1 = \det(E_8)$ 得 $[E_8^* : E_8] = 1$，故 $E_8^* = E_8$（偶自对偶幺模格）。
+- *最短向量与中心密度*：因所有非零格点范数平方均为正偶数，必有 $\lambda_1(E_8) \ge \sqrt{2}$；而 $(1, -1, 0, \dots, 0) \in D_8 \subset E_8$ 取等，故 $\lambda_1(E_8) = \sqrt{2}$。中心密度 $\delta(E_8) = (\sqrt{2}/2)^8 / 1 = 1/16$。
+
+### 7.3
+
+**(a)** $\Lambda_5 = {\mathbb{Z}}^5 + h{\mathbb{Z}}$（$h = \frac{1}{2}(1,1,1,1,1)$）显然以 ${\mathbb{Z}}^5$ 为指数 $2$ 子格（因 $2h = (1,1,1,1,1)\in{\mathbb{Z}}^5$ 而 $h\notin{\mathbb{Z}}^5$），故 $\det(\Lambda_5) = \det({\mathbb{Z}}^5)/[\Lambda_5 : {\mathbb{Z}}^5] = 1/2$（显式一组 ${\mathbb{Z}}$-基为 $e_1, e_2, e_3, e_4, h$，上三角行列式恰为 $1/2$）。
+
+**(b) 与 (c)** 任意非零向量 $v \in \Lambda_5\setminus\{0\}$ 必属以下两个陪集之一：
+
+- 若 $v \in {\mathbb{Z}}^5\setminus\{0\}$，则至少有一个整数坐标绝对值 $\ge 1$，故 $\|v\|_2^2 \ge 1$；取等当且仅当恰有一个坐标为 $\pm 1$、其余为 $0$，即 $v \in \{\pm e_1, \dots, \pm e_5\}$。
+- 若 $v \in {\mathbb{Z}}^5 + h$，则五个坐标均为半奇数（$k_i + \frac{1}{2}$，$k_i \in {\mathbb{Z}}$），每个坐标绝对值 $\ge 1/2$，故 $\|v\|_2^2 \ge 5\cdot (1/2)^2 = 5/4 > 1$。
+
+由此立得 $\lambda_1(\Lambda_5) \ge 1$，而 $5$ 个标准基向量 $e_1, \dots, e_5$ 线性无关且均满足 $\|e_i\|_2 = 1$，故 $\lambda_1 = \lambda_2 = \lambda_3 = \lambda_4 = \lambda_5 = 1$。并且满足 $\|v\|_2 = 1$ 的全部向量恰为 $\{\pm e_1, \dots, \pm e_5\}$；从中选出任意 $5$ 个线性无关向量必为 $\{\varepsilon_i e_i\}_{i=1}^5$（$\varepsilon_i \in \{\pm 1\}$），它们张成的子格恰好是 ${\mathbb{Z}}^5$，在 $\Lambda_5$ 中的指数为 $2$，不可能生成全格。
+
+### 7.4
+
+令 $B \coloneqq \bigl\lfloor \bigl(\prod_{i=1}^M L_i\bigr)^{1/(N-M)} \bigr\rfloor \ge 1$，考察整数点集 $Q \coloneqq \{0, 1, \dots, B\}^N$（基数为 $(B+1)^N$）。对任意 $x \in Q$，第 $i$ 个分量 $y_i = \sum_{j=1}^N a_{ij} x_j$ 记 $P_i \coloneqq \sum_{a_{ij}>0} a_{ij}$ 与 $N_i \coloneqq \sum_{a_{ij}<0}(-a_{ij})$，则 $P_i + N_i = L_i$ 且 $-N_i B \le y_i \le P_i B$，故 $y_i$ 最多取 $L_i B + 1$ 个整数值。因此
+
+$$
+|A(Q)| \;\le\; \prod_{i=1}^M (L_i B + 1) \;\le\; \prod_{i=1}^M L_i(B + 1) = (B+1)^M \prod_{i=1}^M L_i
+$$
+
+（这里使用 $L_i \ge 1 \implies L_i B + 1 \le L_i B + L_i = L_i(B+1)$）。另一方面，按 $B$ 的定义有 $B + 1 > \bigl(\prod_{i=1}^M L_i\bigr)^{1/(N-M)}$，即 $(B+1)^{N-M} > \prod_{i=1}^M L_i$。两边乘以 $(B+1)^M$ 得 $|Q| = (B+1)^N > (B+1)^M\prod_{i=1}^M L_i \ge |A(Q)|$。由鸽巢原理存在互异 $x^{(1)}, x^{(2)} \in Q$ 使 $Ax^{(1)} = Ax^{(2)}$，置 $x \coloneqq x^{(1)} - x^{(2)} \in {\mathbb{Z}}^N\setminus\{0\}$ 即得 $Ax = 0$ 与 $\|x\|_\infty \le B \le \bigl(\prod_{i=1}^M L_i\bigr)^{1/(N-M)}$。
+
+**算例对比**：对 $M=1, N=3, A = (1, 1, 100)$，改进界给出 $L_1 = 102$，$\|x\|_\infty \le \lfloor 102^{1/2}\rfloor = 10$；而朴素界给出 $NH = 300$，$\|x\|_\infty \le \lfloor 300^{1/2}\rfloor = 17$，收紧近一半（实际最小非零整解为 $(1, -1, 0)$，高度 $1$）。
+
+### 7.5
+
+定义紧支偶函数 $g(\xi) \coloneqq \bigl(1 - |\xi| + \frac{\sin(2\pi|\xi|)}{2\pi}\bigr)\mathbf{1}_{[-1,1]}(\xi)$。直接验证其逆 Fourier 变换等于 $f(x)$：因 $g$ 为偶函数，对 $x \neq 0, \pm 1$ 分部积分：
+
+$$
+\begin{aligned}
+\int_{-1}^1 g(\xi) e^{2\pi i x \xi}\,\mathrm{d}\xi
+  &= 2\int_0^1 \Bigl(1 - \xi + \frac{\sin(2\pi\xi)}{2\pi}\Bigr)\cos(2\pi x \xi)\,\mathrm{d}\xi.
+\end{aligned}
+$$
+
+先算两项基础积分：
+
+$$
+2\int_0^1 (1-\xi)\cos(2\pi x\xi)\,\mathrm{d}\xi = \frac{1 - \cos(2\pi x)}{2\pi^2 x^2} = \left(\frac{\sin(\pi x)}{\pi x}\right)^2,
+$$
+
+以及利用积化和差 $2\sin(2\pi\xi)\cos(2\pi x\xi) = \sin(2\pi(1+x)\xi) + \sin(2\pi(1-x)\xi)$：
+
+$$
+\begin{aligned}
+\frac{1}{\pi}\int_0^1 \sin(2\pi\xi)\cos(2\pi x\xi)\,\mathrm{d}\xi
+  &= \frac{1}{4\pi^2}\left(\frac{1-\cos(2\pi x)}{1+x} + \frac{1-\cos(2\pi x)}{1-x}\right) \\
+  &= \frac{2\sin^2(\pi x)}{4\pi^2}\cdot \frac{2}{1 - x^2}
+   = \frac{x^2}{1 - x^2}\left(\frac{\sin(\pi x)}{\pi x}\right)^2.
+\end{aligned}
+$$
+
+两项相加恰好合并为
+
+$$
+\left(1 + \frac{x^2}{1 - x^2}\right)\left(\frac{\sin(\pi x)}{\pi x}\right)^2
+  = \frac{1}{1 - x^2}\left(\frac{\sin(\pi x)}{\pi x}\right)^2 = f(x).
+$$
+
+由连续性该式在 $x=0$（值 $1$）及 $x=\pm 1$（值 $0$，因 $\lim_{x\to 1}\frac{\sin^2(\pi x)}{1-x^2} = \lim_{x\to 1}\frac{\pi^2(x-1)^2}{-2(x-1)} = 0$）亦成立。又 $g \in C^1({\mathbb{R}}) \cap L^1({\mathbb{R}})$（在 $\xi = \pm 1$ 处 $g(\pm 1)=0$ 且 $g'(\pm 1) = \mp(1 - \cos 2\pi) = 0$），且 $f(x) = O(x^{-4}) \in L^1({\mathbb{R}})$，由 Fourier 反演定理精确有 $\widehat{f}(\xi) = g(\xi)$（Poisson 求和在 $f, \widehat{f}$ 均具快速衰减 $O((1+|x|)^{-2})$ 时绝对收敛有效）。
+
+逐一核验 Cohn–Elkies 定理 7.9 的三条条件（$r = 1$）：
+
+1. $f(0) = 1$，且 $\widehat{f}(0) = g(0) = 1 > 0$；
+2. 对一切 $|x| \ge 1$，$1 - x^2 \le 0$ 且 $\bigl(\frac{\sin(\pi x)}{\pi x}\bigr)^2 \ge 0$，故 $f(x) \le 0$（并在 $x = \pm 1, \pm 2, \dots$ 全部整数点精确取零）；
+3. 在 $|\xi| \ge 1$ 上 $g(\xi) = 0$；在 $\xi \in [0, 1]$ 上求导得 $g'(\xi) = -1 + \cos(2\pi\xi) = -2\sin^2(\pi\xi) \le 0$，故 $g$ 在 $[0, 1]$ 单调递减至 $g(1) = 0$，结合偶性知处处 $\widehat{f}(\xi) \ge 0$。
+
+由定理 7.9 立得 $\Delta_1 \le \operatorname{Vol}(B_1(1/2)) = 1$，而标准格 ${\mathbb{Z}}$ 达到密度 $1$，故精确证得 $\Delta_1 = 1$。
+
+### 7.6
+
+自包含 Python（NumPy）程序如下：对 $A_2$、$D_3$ 与 $D_4$ 精确搜索原格及对偶格的逐次极小 $\lambda_i$ 与 $\lambda_n(\Lambda^*)$，并用随机网格点近似估计覆盖半径 $\mu(\Lambda)$，全面验证 Minkowski 第二定理与 Banaszczyk 转移不等式：
+
+```python
+import math
+import numpy as np
+
+def find_minima(B, max_coord=3):
+    n = B.shape[1]
+    vecs = []
+    # Enumerate integer coefficient vectors in bounded box
+    grid = np.indices((2 * max_coord + 1,) * n).reshape(n, -1).T - max_coord
+    pts = grid @ B.T
+    norms = np.linalg.norm(pts, axis=1)
+    order = np.argsort(norms)
+    basis_found = []
+    minima = []
+    for idx in order:
+        if norms[idx] < 1e-10:
+            continue
+        v = pts[idx]
+        if not basis_found:
+            basis_found.append(v)
+            minima.append(float(norms[idx]))
+        else:
+            M = np.column_stack(basis_found + [v])
+            if np.linalg.matrix_rank(M, tol=1e-9) > len(basis_found):
+                basis_found.append(v)
+                minima.append(float(norms[idx]))
+        if len(minima) == n:
+            break
+    return minima
+
+def approx_covering_radius(B, n_samples=4000, seed=42):
+    rng = np.random.default_rng(seed)
+    n = B.shape[1]
+    Binv = np.linalg.inv(B)
+    # Draw uniform points in fundamental parallelepiped
+    u = rng.uniform(0.0, 1.0, size=(n_samples, n))
+    pts = u @ B.T
+    # Nearest integer grid neighborhood
+    offs = np.indices((3,) * n).reshape(n, -1).T - 1
+    lat_pts = offs @ B.T
+    best = 0.0
+    for p in pts:
+        d = np.min(np.linalg.norm(lat_pts - p, axis=1))
+        if d > best:
+            best = float(d)
+    return best
+
+def ball_vol(n):
+    return (math.pi ** (n / 2.0)) / math.gamma(n / 2.0 + 1.0)
+
+lattices = {
+    "A2": np.array([[1.0, 0.5], [0.0, math.sqrt(3.0) / 2.0]]),
+    "D3": np.array([[1.0, 1.0, 0.0], [1.0, 0.0, 1.0], [0.0, 1.0, 1.0]]),
+    "D4": np.array([[1.0, 1.0, 0.0, 0.0], [1.0, -1.0, 0.0, 0.0],
+                    [0.0, 1.0, -1.0, 0.0], [0.0, 0.0, 1.0, -1.0]]).T,
+}
+
+for name, B in lattices.items():
+    n = B.shape[0]
+    det = abs(np.linalg.det(B))
+    lam = find_minima(B, max_coord=2)
+    B_dual = np.linalg.inv(B).T
+    lam_d = find_minima(B_dual, max_coord=2)
+    mu = approx_covering_radius(B, n_samples=1500)
+    prod = math.prod(lam) * ball_vol(n)
+    lb = (2.0 ** n / math.factorial(n)) * det
+    ub = (2.0 ** n) * det
+    tr = lam[0] * lam_d[-1]
+    assert lb - 1e-9 <= prod <= ub + 1e-9
+    assert 1.0 - 1e-9 <= tr <= n + 1e-9
+    print(f"{name}: det={det:.4f}, lam1={lam[0]:.4f}, lam_n*={lam_d[-1]:.4f}, "
+          f"lam1*lam_n*={tr:.4f}<=n={n}, mu~{mu:.4f}")
+```
+
+  **说明**：三个经典根格全部严格满足 Minkowski 第二定理双边夹逼界与 Banaszczyk 转移不等式 $1 \le \lambda_1(\Lambda)\lambda_n(\Lambda^*) \le n$（例如 $A_2$ 上 $\lambda_1\lambda_2^* = 2/\sqrt{3} \approx 1.1547$，而 $D_4$ 上 $\lambda_1\lambda_4^* = \sqrt{2}\cdot 1 = \sqrt{2} \approx 1.4142$，均远优于一般上界 $n$）。
+
+## 第 8 章\quad二次型约化、Hasse–Minkowski 局部整体原理与 Siegel 质量公式
+
+### 8.1
+
+按定理 8.2(2)，判别式 $D = -23$ 的约化正定型满足 $1 \le a \le \sqrt{23/3} < 2.77$，故 $a \in \{1, 2\}$，且由 $b^2 \equiv D \equiv 1\pmod 4$ 知 $b$ 为奇数：
+
+- $a = 1$：$|b| \le 1$ 给出 $b = \pm 1$；因 $|b| = a$ 约定 $b \ge 0$，仅取 $b = 1$，$c = (1 + 23)/4 = 6$，得主型 $Q_0(x, y) = x^2 + xy + 6y^2$。
+- $a = 2$：$|b| \le 2$ 给出 $b = \pm 1$；$c = (1 + 23)/8 = 3 > 2$，均满足严格不等式，故同时保留 $Q_1(x, y) = 2x^2 + xy + 3y^2$ 与 $Q_2(x, y) = 2x^2 - xy + 3y^2$。
+
+三型均满足 $\gcd(a, b, c) = 1$，故 $h(-23) = 3$。因 $3$ 为素数，任何 $3$ 阶群均同构于 ${\mathbb{Z}}/3{\mathbb{Z}}$。按定理 8.2(3)，它们对应的 ${\mathcal{O}}_K$-理想（$K = {\mathbb{Q}}(\sqrt{-23})$，${\mathcal{O}}_K = {\mathbb{Z}}[\omega],\ \omega = \frac{1+\sqrt{-23}}{2}$）分别为
+
+$$
+{\mathfrak{a}}_0 = {\mathcal{O}}_K, \qquad
+  {\mathfrak{a}}_1 = \Bigl(2,\, \frac{-1+\sqrt{-23}}{2}\Bigr) = (2, \omega - 1), \qquad
+  {\mathfrak{a}}_2 = \Bigl(2,\, \frac{1+\sqrt{-23}}{2}\Bigr) = (2, \omega).
+$$
+
+由于 ${\mathfrak{a}}_1{\mathfrak{a}}_2 = (4, 2\omega, 2(\omega-1), \omega(\omega-1)) = (4, 2, -6) = (2)$ 为主理想（因 $\omega^2 - \omega + 6 = 0$），故 $[{\mathfrak{a}}_1]$ 与 $[{\mathfrak{a}}_2]$（即约化型 $Q_1$ 与 $Q_2$）在类群 $\operatorname{Cl}({\mathcal{O}}_K) \cong {\mathbb{Z}}/3{\mathbb{Z}}$ 中互为逆元，且 $[{\mathfrak{a}}_1]^2 = [{\mathfrak{a}}_2]$。
+
+### 8.2
+
+方程 $x^2 + y^2 - 3z^2 = 0$ 等价于 $(-1)x^2 + 3z^2 = y^2$，即判定 Hilbert 符号 $(-1, 3)_v$ 在所有位 $v$ 上的取值（由对称性与定义 8.6，亦等同于在 ${\mathbb{Q}}_v$ 上判定 $3$ 是否为 ${\mathbb{Q}}_v(i)$ 的范数）：
+
+- $v = \infty$：因 $3 > 0$，$(-1, 3)_\infty = +1$（如 $(\sqrt{3}, 0, 1)$）。
+- $v = 2$：写 $-1 = 2^0(-1),\ 3 = 2^0(3)$（$\alpha = \beta = 0$），而 $\varepsilon(-1) = \frac{-1-1}{2}\bmod 2 = 1$、$\varepsilon(3) = \frac{3-1}{2}\bmod 2 = 1$，故 $(-1, 3)_2 = (-1)^{1\cdot 1} = -1$（直观验证：若 $x^2+y^2=3z^2$ 有本原整解，模 $4$ 时平方仅取 $0, 1$，左端仅取 $0, 1, 2$ 而右端在 $z$ 奇时为 $3$，迫使 $z$ 偶进而 $x, y$ 偶，矛盾）。
+- $v = 3$：写 $-1 = 3^0(-1),\ 3 = 3^1(1)$，故 $(-1, 3)_3 = \left(\frac{-1}{3}\right)^1 = -1$。
+- 其余奇素数 $p \neq 3$：$\alpha = \beta = 0$，故 $(-1, 3)_p = +1$。
+
+核验互反律：$(-1, 3)_\infty (-1, 3)_2 (-1, 3)_3 = (+1)(-1)(-1) = +1$。由于在 $v = 2$ 与 $v = 3$ 处无非零局部解，故 $x^2 + y^2 - 3z^2 = 0$ 在 ${\mathbb{Q}}$ 上**不存在**非零有理点。
+
+### 8.3
+
+先验证两个模 $2$ 辅助同态性质（对任意奇整数 $u, u' \in {\mathbb{Z}}_2^\times$）：
+
+1. 因 $u, u'$ 为奇数，$(u - 1)(u' - 1) \equiv 0 \pmod 4$，展开得 $uu' - 1 \equiv (u - 1) + (u' - 1) \pmod 4$，除以 $2$ 得 $\varepsilon(uu') \equiv \varepsilon(u) + \varepsilon(u') \pmod 2$。
+2. 因任意奇数的平方均满足 $u^2 \equiv 1 \pmod 8$，故 $(u^2 - 1)(u'^2 - 1) \equiv 0 \pmod{64}$，特别模 $16$ 为零；展开得 $(uu')^2 - 1 \equiv (u^2 - 1) + (u'^2 - 1) \pmod{16}$，除以 $8$ 得 $\omega(uu') \equiv \omega(u) + \omega(u') \pmod 2$。
+
+现设 $a = 2^\alpha u,\ a' = 2^{\alpha'} u',\ b = 2^\beta v$，则 $aa' = 2^{\alpha+\alpha'}(uu')$。直接计算 $(aa', b)_2$ 的指数模 $2$：
+
+$$
+\begin{aligned}
+&\varepsilon(uu')\varepsilon(v) + (\alpha + \alpha')\omega(v) + \beta\omega(uu') \\
+  &\equiv \bigl(\varepsilon(u)\varepsilon(v) + \alpha\omega(v) + \beta\omega(u)\bigr)
+   + \bigl(\varepsilon(u')\varepsilon(v) + \alpha'\omega(v) + \beta\omega(u')\bigr) \pmod 2,
+\end{aligned}
+$$
+
+故 $(aa', b)_2 = (a, b)_2 (a', b)_2$。
+
+再逐一检验 $(2, u)_2 = (-1)^{0 + 1\cdot\omega(u) + 0} = (-1)^{\omega(u)}$ 在模 $8$ 四奇类上的值（$u = 1, 3, 5, 7$）：$u \equiv 1\pmod 8$ 时 $u^2 \equiv 1\pmod{16}$，$\omega = 0$，值 $+1$；$u \equiv 7 \equiv -1\pmod 8$ 时 $u^2 \equiv 49 \equiv 1\pmod{16}$，$\omega = 0$，值 $+1$；$u \equiv 3\pmod 8$ 时 $u^2 \equiv 9\pmod{16}$，$\omega = 1$，值 $-1$；$u \equiv 5\pmod 8$ 时 $u^2 \equiv 25 \equiv 9\pmod{16}$，$\omega = 1$，值 $-1$。因此 $(2, u)_2 = 1 \iff u \equiv \pm 1 \pmod 8$。
+
+### 8.4
+
+**(1) ${\mathbb{Q}}_2$ 局部可解性**：因方程 $x^2 + y^2 + z^2 - nt^2 = 0$ 为齐次的，缩放 $n$ 以平方因子 $4^a$ 不改变可解性，故设 $4 \nmid n$。
+
+- 若 $n \equiv 7 \pmod 8$：反设存在本原 $2$-进整解 $(x, y, z, t) \in {\mathbb{Z}}_2^4$（至少一坐标奇）。若 $t$ 奇，则 $nt^2 \equiv 7\pmod 8$，而三个平方之和模 $8$ 仅取 $\{0,1,2,3,4,5,6\}$（绝不取 $7$），矛盾；若 $t$ 偶，则 $nt^2 \equiv 0$ 或 $4\pmod 8$，而若 $x,y,z$ 中有奇数则三平方和模 $8$ 取 $1,2,3,5,6$（均非 $0,4$；若两奇一偶取 $2$ 或 $6$，一奇两偶取 $1$ 或 $5$，三奇取 $3$），故 $x,y,z$ 亦全偶，违背本原性。因此 $n \equiv 7\pmod 8$ 时在 ${\mathbb{Q}}_2$ 上无解。
+- 若 $4 \nmid n$ 且 $n \not\equiv 7\pmod 8$：则 $n \bmod 8 \in \{1, 2, 3, 5, 6\}$。按模 $8$ 分别取初值并令 $t = 1$：$n\equiv 1\Rightarrow (0,0,1)$；$n\equiv 2\Rightarrow (1,1,0)$；$n\equiv 3\Rightarrow (1,1,1)$；$n\equiv 5\Rightarrow (2,1,0)$；$n\equiv 6\Rightarrow (2,1,1)$。每一组均至少有一个奇坐标（如 $z_0 = 1$ 或 $x_0 = 1$），从而满足 $f(z) = z^2 - (nt^2 - x^2 - y^2) \equiv 0\pmod 8$ 且 $|f'(z_0)|_2 = |2z_0|_2 = 1/2$，$|f(z_0)|_2 \le 1/8 < 1/4 = |f'(z_0)|_2^2$。由 Hensel 引理（第 1 章）立即提升为 ${\mathbb{Z}}_2$ 中精确解。
+
+故 $x^2+y^2+z^2-nt^2 = 0$ 在 ${\mathbb{Q}}_2$ 有非零解当且仅当 $n \neq 4^a(8b+7)$。
+
+**(2) 有理点化整（Davenport–Cassels / Aubry 弦交法）**：设 $Q(x) = x_1^2 + x_2^2 + x_3^2$ 存在有理点 $p = v/m$（$v \in {\mathbb{Z}}^3,\ m \in {\mathbb{Z}}_{>0}$）使 $Q(p) = n$，取使分母 $m$ 最小的一组解。反设 $m > 1$。选取与 $p$ 最近的整点 $q \in {\mathbb{Z}}^3$ 使 $\|p - q\|_\infty \le 1/2$，从而 $r \coloneqq \|p - q\|_2^2 \le 3/4 < 1$（且 $r > 0$ 因 $p \notin {\mathbb{Z}}^3$）。考虑直线 $L(t) = q + t(p - q)$ 与球面 $Q(x) = n$ 的交点：代入得二次方程 $r t^2 + 2\langle q, p-q\rangle t + (Q(q) - n) = 0$。因 $t_1 = 1$ 为一根，由 Vieta 定理另一根为 $t_2 = (Q(q) - n)/r$，对应球面上的新有理点
+
+$$
+p' \coloneqq q + \frac{Q(q) - n}{r}(p - q) = q + \frac{Q(q) - n}{mr}(v - mq).
+$$
+
+记 $m' \coloneqq mr = \frac{\|v - mq\|_2^2}{m} = \frac{m^2 n - 2m\langle v, q\rangle + m^2 Q(q)}{m} = mn - 2\langle v, q\rangle + mQ(q)$。可见 $m'$ 精确为整数，且满足 $0 < m' = mr \le \frac{3}{4}m < m$，同时
+
+$$
+m' p' = m' q + (Q(q) - n)(v - mq) \in {\mathbb{Z}}^3.
+$$
+
+新有理点 $p'$ 满足 $Q(p') = n$ 且分母严格小于 $m$，矛盾。故必有 $m = 1$，即 $p \in {\mathbb{Z}}^3$ 为整解。
+
+### 8.5
+
+对 $E_8$ 格，定理 8.5 已证 $\Theta_{E_8}(\tau)$ 满足 $\Theta_{E_8}(\tau + 1) = \Theta_{E_8}(\tau)$ 与 $\Theta_{E_8}(-1/\tau) = (\tau/i)^{8/2}\Theta_{E_8}(\tau) = \tau^4 \Theta_{E_8}(\tau)$（因 $i^{-4} = 1$）。而且 $\Theta_{E_8}(\tau)$ 在 $\mathbb{H}$ 上全纯，在尖点 $\tau \to i\infty$ 处展开为
+
+$$
+\Theta_{E_8}(\tau) = \sum_{x\in E_8} q^{\|x\|_2^2 / 2} = 1 + r_{E_8}(2) q + r_{E_8}(4) q^2 + r_{E_8}(6) q^3 + \cdots
+$$
+
+（$q = e^{2\pi i \tau}$），在尖点全纯且常数项为 $1$。因此 $\Theta_{E_8} \in M_4(\mathrm{SL}_2({\mathbb{Z}}))$。
+
+由卷六·第 3 章模形式价公式，$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2({\mathbb{Z}})) = 1$，且归一化 Eisenstein 级数 $E_4(\tau) = 1 + 240\sum_{m=1}^\infty \sigma_3(m) q^m$ 亦属 $M_4(\mathrm{SL}_2({\mathbb{Z}}))$ 且常数项为 $1$。故必有恒等式 $\Theta_{E_8}(\tau) = E_4(\tau)$。逐项比较 $q^1, q^2, q^3$ 系数得：
+
+- $r_{E_8}(2) = 240\,\sigma_3(1) = 240\cdot 1^3 = 240$；
+- $r_{E_8}(4) = 240\,\sigma_3(2) = 240\cdot (1^3 + 2^3) = 240\cdot 9 = 2160$；
+- $r_{E_8}(6) = 240\,\sigma_3(3) = 240\cdot (1^3 + 3^3) = 240\cdot 28 = 6720$。
+
+（其中 $r_{E_8}(2) = 240$ 正好与例 7.10 中 $112 + 128 = 240$ 个根向量精确吻合。）
+
+### 8.6
+
+自包含 Python（`fractions` / SymPy）验证程序如下：精确验证 $m_{16}$ 质量等式以及 $E_8\oplus E_8$ 与 $D_{16}^+$ 在范数平方 $2, 4, 6$ 处完全一致的表示数：
+
+```python
+import math
+from fractions import Fraction
+import sympy as sp
+
+# (a) Exact Siegel mass verification at n = 16
+def siegel_mass(n):
+    k = n // 2
+    res = abs(Fraction(sp.bernoulli(k).p, sp.bernoulli(k).q)) / n
+    for j in range(1, k):
+        bj = sp.bernoulli(2 * j)
+        res *= abs(Fraction(bj.p, bj.q)) / (4 * j)
+    return res
+
+w_e8 = 696729600
+aut_e8_sq = 2 * w_e8 * w_e8
+aut_d16_plus = (1 << 15) * math.factorial(16)
+m16 = siegel_mass(16)
+rhs = Fraction(1, aut_e8_sq) + Fraction(1, aut_d16_plus)
+assert m16 == rhs
+print(f"(a) M_16 = {m16}")
+print(f"    1/|Aut(E8^2)| + 1/|Aut(D16+)| matches EXACTLY.")
+
+# (b) Theta series coefficients of E8 sq (= E4 sq) and D16+
+# E4(q) = 1 + 240 times sum of sigma3(m) qm
+def sigma3(m):
+    return sum(d ** 3 for d in range(1, m + 1) if m % d == 0)
+
+e4 = [1] + [240 * sigma3(m) for m in range(1, 5)]
+e4_sq = [sum(e4[i] * e4[m - i] for i in range(m + 1)) for m in range(5)]
+
+# Direct combinatorial count of r(D16+, 2m) for m = 1, 2, 3
+# Integer vecs in D16 or half-integer vecs in D16 + half*ones
+# Half-integer minimum norm sq = 16 * (1/4) = 4
+r_d16p = {2: 0, 4: 0, 6: 0}
+# Integer vectors:
+# norm sq = 2: (+-1, +-1) in 2 of 16 coords
+r_d16p[2] += math.comb(16, 2) * (2 ** 2)
+# norm sq = 4: (+-2) in 1 coord, or (+-1) in 4 coords
+r_d16p[4] += 16 * 2 + math.comb(16, 4) * (2 ** 4)
+# norm sq = 6: (+-2, +-1, +-1) in 3 coords, or (+-1) in 6 coords
+r_d16p[6] += 16 * math.comb(15, 2) * 2 * (2 ** 2) + math.comb(16, 6) * (2 ** 6)
+# Half-integer vectors: sum(y sq) = 8m with y odd and sum(y) = 0 mod 4
+# m=1 (sum = 8): impossible since >= 16
+# m=2 (sum = 16): all y in (+-1), even neg count gives 2 to 15
+r_d16p[4] += 1 << 15
+# m=3 (sum = 24): one |y|=3, fifteen |y|=1; sum(y) = 0 mod 4
+# y0=+3 needs odd neg count k; y0=-3 needs even k; total 16 * 2 to 15
+r_d16p[6] += 16 * (1 << 15)
+
+for m in (1, 2, 3):
+    assert r_d16p[2 * m] == e4_sq[m], (m, r_d16p[2 * m], e4_sq[m])
+    print(f"(b) r(2m={2*m}): E8^2={e4_sq[m]}, D16+={r_d16p[2*m]} (EQUAL)")
+```
+
+  **说明**：程序精确验证了 $m_{16} = \frac{1}{2|W(E_8)|^2} + \frac{1}{2^{15}\cdot 16!}$，并通过纯组合计数印证了这两个非同构 $16$ 维偶幺模格在范数平方 $2, 4, 6$ 处拥有完全相同的表示数（$480, 61920, 1050240$），实证了“$\theta$-级数同谱不同构”现象。
+
+## 第 9 章\quad连分数、Thue–Siegel–Roth 定理、Baker 对数线性型与 Subspace 定理
+
+### 9.1
+
+设 $\alpha = [a_0; a_1, \dots]$ 的渐近分数为 $p_k/q_k$（分母 $1 = q_0 \le q_1 < q_2 < \cdots$）。若 $\alpha$ 为有理数，只需考虑 $q \le q_N$（末端渐近分数即为 $\alpha$ 本身）；不失一般性设 $p/q \neq \alpha$。假设 $p/q$ 不是任何渐近分数，按 $q$ 的大小选取唯一指标 $k \ge 0$ 使 $q_k \le q < q_{k+1}$。
+
+先验证下界：因 $p/q \neq p_k/q_k$ 且二者为整分数，分子 $|p q_k - p_k q| \ge 1$，故
+
+$$
+\left|\frac{p}{q} - \frac{p_k}{q_k}\right| \ge \frac{1}{q q_k}.
+$$
+
+又因为 $\alpha$ 严格介于 $p_k/q_k$ 与 $p_{k+1}/q_{k+1}$ 之间，结合连分数行列式 (9.1) 有
+
+$$
+\left|\alpha - \frac{p_k}{q_k}\right| < \left|\frac{p_{k+1}}{q_{k+1}} - \frac{p_k}{q_k}\right| = \frac{1}{q_k q_{k+1}}.
+$$
+
+现利用 $p/q$ 更靠近 $\alpha$ 的反证法（标准简化：检查 $|q\alpha - p|$ 与 $|q_k\alpha - p_k|$ 的极小性）：因 $q < q_{k+1}$，我们断言必有 $|q\alpha - p| \ge |q_k\alpha - p_k|$。事实上，行列式 $p_{k+1}q_k - p_k q_{k+1} = (-1)^k$ 表明 $(p_k, q_k)$ 与 $(p_{k+1}, q_{k+1})$ 构成 ${\mathbb{Z}}^2$ 的一组基，故唯一存在整数 $u, v$ 使 $p = u p_k + v p_{k+1}$、$q = u q_k + v q_{k+1}$。
+
+- 若 $v = 0$，则 $p = up_k, q = uq_k$，由 $\gcd(p,q)=1$ 得 $u = \pm 1$，故 $p/q = p_k/q_k$，矛盾。
+- 若 $u = 0$，则 $q = |v| q_{k+1} \ge q_{k+1}$，与 $q < q_{k+1}$ 矛盾。
+- 故 $u \neq 0$ 且 $v \neq 0$。因 $0 < q = uq_k + vq_{k+1} < q_{k+1}$，必有 $u, v$ **异号**。另一方面，由连分数交替性，$r_k \coloneqq q_k\alpha - p_k$ 与 $r_{k+1} \coloneqq q_{k+1}\alpha - p_{k+1}$ 亦异号。故 $ur_k$ 与 $vr_{k+1}$ **同号**，从而
+
+$$
+|q\alpha - p| = |u r_k + v r_{k+1}| = |u|\,|r_k| + |v|\,|r_{k+1}| > |r_k| = |q_k\alpha - p_k|.
+$$
+
+联立三角不等式立得：
+
+$$
+\frac{1}{q q_k} \le \left|\frac{p}{q} - \frac{p_k}{q_k}\right|
+  \le \left|\alpha - \frac{p}{q}\right| + \left|\alpha - \frac{p_k}{q_k}\right|
+  = \frac{|q\alpha - p|}{q} + \frac{|q_k\alpha - p_k|}{q_k}
+  < \frac{1}{2q^2} + \frac{|q\alpha - p|}{q_k}
+  < \frac{1}{2q^2} + \frac{1}{2q q_k}.
+$$
+
+移项得 $\frac{1}{2qq_k} < \frac{1}{2q^2}$，即 $q < q_k$，与所选 $q_k \le q$ 矛盾。故 $p/q$ 必为 $\alpha$ 的某个渐近分数。
+
+### 9.2
+
+**无理性**：$L = \sum_{k=1}^\infty 10^{-k!}$ 的小数展开中非零数字 $1$ 位于第 $k!$ 位，相邻两个 $1$ 之间连续 $0$ 的个数为 $(k+1)! - k! - 1 \to \infty$，故小数展开既不有限亦不最终周期，从而 $L$ 为无理数。
+
+**无理度 $\mu(L) = \infty$**：对每个正整数 $n \ge 1$，取截断部分和
+
+$$
+\frac{p_n}{q_n} \coloneqq \sum_{k=1}^n 10^{-k!},
+  \qquad q_n \coloneqq 10^{n!},\qquad p_n \coloneqq 10^{n!}\sum_{k=1}^n 10^{-k!} \in {\mathbb{Z}}.
+$$
+
+（因 $p_n$ 末位为 $1$，故 $\gcd(p_n, 10) = 1$，从而 $\gcd(p_n, q_n) = 1$ 既约。）估计截断误差：
+
+$$
+0 < L - \frac{p_n}{q_n}
+  = \sum_{k=n+1}^\infty 10^{-k!}
+  < 10^{-(n+1)!}\sum_{j=0}^\infty 10^{-j}
+  = \frac{10}{9}\,10^{-(n+1)!}
+  < 2\cdot q_n^{-(n+1)}.
+$$
+
+给定任意正整数 $d \ge 1$，对一切满足 $n \ge d$ 的整数（无穷多个），都有 $2\cdot q_n^{-(n+1)} \le 2\cdot q_n^{-(d+1)} < q_n^{-d}$（因 $q_n = 10^{n!} \ge 10 > 2$）。故不等式 $|L - p_n/q_n| < q_n^{-d}$ 拥有无穷多既约有理数解，即 $\mu(L) = \infty$。若 $L$ 为 $d$ 次代数数，则与定理 9.2 给出的 $\mu(L) \le d$ 矛盾，故 $L$ 必为超越数。
+
+### 9.3
+
+按周期连分数标准迭代 $m_{k+1} = d_k a_k - m_k,\ d_{k+1} = (61 - m_{k+1}^2)/d_k,\ a_{k+1} = \lfloor (7 + m_{k+1})/d_{k+1}\rfloor$（起点 $a_0 = 7, m_0 = 0, d_0 = 1$），依次算得：
+
+- $k=0$: $(m,d,a)=(0,1,7)$；$k=1$: $(7,12,1)$；$k=2$: $(5,3,4)$；$k=3$: $(7,4,3)$；$k=4$: $(5,9,1)$；$k=5$: $(4,5,2)$；
+- $k=6$: $(6,5,2)$；$k=7$: $(4,9,1)$；$k=8$: $(5,4,3)$；$k=9$: $(7,3,4)$；$k=10$: $(5,12,1)$；$k=11$: $(7,1,14)$。
+
+故 $\sqrt{61} = [7;\, \overline{1, 4, 3, 1, 2, 2, 1, 3, 4, 1, 14}]$，周期长度 $L = 11$ 为奇数，且前 $10$ 项 $(1,4,3,1,2,2,1,3,4,1)$ 严格回文对称。
+
+根据 Pell 方程理论，每周期末端 $k = jL - 1$ 处的渐近分数满足 $p_{jL-1}^2 - d q_{jL-1}^2 = (-1)^{jL}$。因 $L = 11$ 为奇数：
+
+- 第一个周期末端 $k = 10$ 处给出的是**负 Pell 方程** $p_{10}^2 - 61 q_{10}^2 = -1$ 的最小正整数解：$(p_{10}, q_{10}) = (29\,718,\ 3\,805)$（直接核验：$29\,718^2 = 883\,159\,524$，$61\cdot 3\,805^2 = 883\,159\,525$，差恰为 $-1$）。
+- 第二个周期末端 $k = 21$ 处才首次给出 $p_{21}^2 - 61 q_{21}^2 = +1$ 的最小正整数解；将 $p_{10} + q_{10}\sqrt{61}$ 平方：
+
+$$
+\begin{aligned}
+x_1 &= p_{10}^2 + 61 q_{10}^2 = 2\cdot 883\,159\,524 + 1 = 1\,766\,319\,049, \\
+    y_1 &= 2 p_{10} q_{10} = 2\cdot 29\,718\cdot 3\,805 = 226\,153\,980.
+\end{aligned}
+$$
+
+由 Legendre 判准，任意满足 $x^2 - 61y^2 = 1$（$x, y \ge 1$）的解均满足 $|\sqrt{61} - x/y| = \frac{1}{y(x + y\sqrt{61})} < \frac{1}{2\sqrt{61} y^2} < \frac{1}{2y^2}$，必为 $\sqrt{61}$ 的渐近分数，故 $(x_1, y_1)$ 确为最小正整数解。
+
+### 9.4
+
+因 $F(x, y) = \sum_{j=0}^d a_j x^{d-j} y^j \in {\mathbb{Z}}[x, y]$ 在 ${\mathbb{Q}}$ 上不可约且次数 $d \ge 3$，有 $a_0 \neq 0$，且一元多项式 $f(t) \coloneqq F(t, 1) = a_0\prod_{i=1}^d (t - \alpha_i)$ 在 ${\mathbb{C}}$ 中有 $d$ 个两两互异的根 $\alpha_1, \dots, \alpha_d$（每个均为次数 $d \ge 3$ 的代数无理数）。
+
+设 $(x, y) \in {\mathbb{Z}}^2$ 为 $F(x, y) = k$ 的解。显然 $y = 0$ 至多有 $2$ 组解，下设 $|y| \ge 1$。除以 $a_0 y^d$ 得
+
+$$
+\prod_{i=1}^d \left|\frac{x}{y} - \alpha_i\right| = \frac{|k|}{|a_0|\,|y|^d}.
+$$
+
+取距 $x/y$ 最近的根 $\alpha_j$（满足 $|x/y - \alpha_j| = \min_i |x/y - \alpha_i|$）。记最小根距 $\delta \coloneqq \min_{i\neq l}|\alpha_i - \alpha_l| > 0$。若 $|y|$ 充分大到满足 $\frac{|k|}{|a_0|\,|y|^d} < (\delta/2)^d$，则必有 $|x/y - \alpha_j| < \delta/2$；进而对一切 $i \neq j$，由三角不等式有
+
+$$
+\left|\frac{x}{y} - \alpha_i\right| \ge |\alpha_i - \alpha_j| - \left|\frac{x}{y} - \alpha_j\right| > \frac{\delta}{2}.
+$$
+
+代回乘积不等式即得
+
+$$
+\left|\frac{x}{y} - \alpha_j\right| < \frac{|k|}{|a_0|(\delta/2)^{d-1}}\cdot \frac{1}{|y|^d} \eqqcolon \frac{C}{|y|^d}.
+$$
+
+若 $\alpha_j \in {\mathbb{C}}\setminus{\mathbb{R}}$ 为非实根，则 $|\frac{x}{y} - \alpha_j| \ge |\operatorname{Im}\alpha_j| > 0$，立刻锁死 $|y|$ 有限；若 $\alpha_j \in {\mathbb{R}}$ 为实代数无理数，因 $d \ge 3$，只要 $|y|$ 充分大到使 $C/|y|^{1/2} < 1$（即 $C|y|^{-d} < |y|^{-2.5}$），便落入 Roth 定理 9.3（取 $\varepsilon = 1/2$）的有限解条件内（即便 $x/y$ 化简后分母 $q \le |y|$，亦有 $|\alpha_j - p/q| < q^{-2.5}$ 且同一既约分数仅对应至多 $2|k|$ 个放大倍）。故每个 $\alpha_j$ 仅贡献有限个 $y$，每个 $y$ 至多对应 $d$ 个 $x$，总整解数必有限。
+
+**特例验证 $x^3 - 2y^3 = k$**：$a_0 = 1,\ d = 3$，唯一实根 $\alpha_1 = \sqrt[3]{2}$，两复根为 $\omega\sqrt[3]{2}, \omega^2\sqrt[3]{2}$，故 $|\operatorname{Im}\alpha_{2,3}| = \frac{\sqrt{3}}{2}\sqrt[3]{2} > 1.09$ 且 $\delta = \sqrt{3}\sqrt[3]{2} \approx 2.182$，得 $|\sqrt[3]{2} - x/y| < \frac{|k|}{1.19 |y|^3} < |y|^{-2.5}$（只要 $|y| > (|k|/1.19)^2$），由 Roth 定理立即推出仅有限整解。
+
+### 9.5
+
+反设 $\pi$ 为代数数，则 $\alpha_1 \coloneqq i\pi$ 为非零代数数，且由 Euler 恒等式有 $e^{\alpha_1} + 1 = 0$。设 $\alpha_1, \alpha_2, \dots, \alpha_d$ 为 $\alpha_1$ 在 ${\mathbb{Q}}$ 上的全部共轭根，故必有乘积方程
+
+$$
+\prod_{j=1}^d (1 + e^{\alpha_j}) = 0.
+$$
+
+将其展开为指数之和：每个非空子集 $S \subseteq [d]$ 对应指数和 $\beta_S \coloneqq \sum_{j\in S} \alpha_j$。剔除其中所有恰好为零的指数 $\beta_S = 0$（它们与空集项 $1$ 合并为一个正整数 $c_0 \ge 1$，因空集贡献 $1 > 0$ 而任何零和项同样贡献 $+1 > 0$），其余非零互异指数记为 $\beta_1, \dots, \beta_m$，得到
+
+$$
+c_0 + \sum_{k=1}^m e^{\beta_k} = 0 \qquad (c_0 \in {\mathbb{Z}}_{>0},\ \beta_k \in {\overline{\mathbb{Q}}}^\times),
+$$
+
+且关键对称性是集合 $\{\beta_1, \dots, \beta_m\}$ 对 $\operatorname{Gal}({\overline{\mathbb{Q}}}/{\mathbb{Q}})$ 完全封闭（故其任意对称多项式均属 ${\mathbb{Q}}$）。
+
+选取共同正整数分母 $a \in {\mathbb{Z}}_{>0}$ 使全部 $a\alpha_j$（从而全部 $a\beta_k$）均为代数整数；特别地，置 $h(x) \coloneqq a^m \prod_{k=1}^m (x - \beta_k) \in {\mathbb{Z}}[x]$，记常数项系数 $b \coloneqq a^m \prod_{k=1}^m (-\beta_k) \in {\mathbb{Z}}\setminus\{0\}$。对充分大的素数 $p$，构造辅助多项式
+
+$$
+f(x) \coloneqq \frac{x^{p-1}\, h(x)^p}{(p - 1)!}
+$$
+
+（次数 $D = mp + p - 1$）与 $F(x) \coloneqq \sum_{j=0}^D f^{(j)}(x)$。与定理 9.5(1) 完全相同，沿着射线 $t \in [0, \beta_k]$ 积分 $\frac{\mathrm{d}}{\mathrm{d} t}(e^{-t}F(t)) = -e^{-t}f(t)$ 并对 $k = 1, \dots, m$ 求和，结合 $c_0 + \sum_{k=1}^m e^{\beta_k} = 0$ 得到
+
+$$
+-\underbrace{\Bigl(c_0 F(0) + \sum_{k=1}^m F(\beta_k)\Bigr)}_{\eqqcolon\, I}
+  = \underbrace{\sum_{k=1}^m e^{\beta_k}\int_0^{\beta_k} e^{-t} f(t)\,\mathrm{d} t}_{\eqqcolon\, J}.
+$$
+
+*整数性与非零性*：因 $h(x) = \prod_{k=1}^m (ax - a\beta_k)$ 中各 $a\beta_k$ 为代数整数，置 $q_k(x) \coloneqq h(x)/(x-\beta_k) = a\prod_{j\neq k}(ax - a\beta_j)$，其任意 $r$ 阶导数在 $\beta_k$ 处含因子 $a^{r+1}$。按 Leibniz 法则展开 $f^{(p+t)}(\beta_k) = p\cdot \frac{(p+t)!}{p!}\bigl(x^{p-1} q_k(x)^p\bigr)^{(t)}\big|_{x=\beta_k}$，因子 $a^p$ 恰好吸收 $x^{p-1}$ 在 $\beta_k$ 处的全部 $a^{-(p-1)}$ 分母并余留正幂 $a^{t+1}$，故 $F(\beta_k) \in p{\mathbb{Z}}[a\beta_k]$。由 $\{\beta_k\}$ 的 Galois 对称性，$\sum_{k=1}^m F(\beta_k)$ 为有理数且属代数整数，因而必是 $p$ 的整数倍。而在 $x = 0$ 处，对 $j \ge p$ 同样有 $p \mid f^{(j)}(0)$，对 $j < p-1$ 为零，仅余 $j = p - 1$ 项 $f^{(p-1)}(0) = h(0)^p = b^p$。故
+
+$$
+I \equiv c_0 b^p \pmod p.
+$$
+
+选取素数 $p > \max(c_0, |b|)$，即有 $p \nmid I$，故 $I \in {\mathbb{Z}}\setminus\{0\}$ 且 $|I| \ge 1$。
+
+*解析界*：记 $M \coloneqq \max_k |\beta_k|$ 与 $H \coloneqq \max_{|t|\le M}|h(t)|$，沿直线段 $t \in [0, \beta_k]$ 估计得
+
+$$
+|J| \le \sum_{k=1}^m e^M \cdot M \cdot \frac{M^{p-1} H^p}{(p - 1)!}
+  = m M e^M \cdot \frac{(MH)^p}{(p - 1)!} \xrightarrow{p\to\infty} 0.
+$$
+
+当素数 $p$ 足够大时 $|J| < 1$，与 $|J| = |I| \ge 1$ 矛盾。因此 $\pi$ 必为超越数。
+
+### 9.6
+
+自包含 Python（`decimal`）高精度脚本如下：扫描 $q \le 10^5$ 内 $\sqrt[3]{2}$ 与 $\pi$ 的全部渐近分数并评估有效逼近品质 $-\ln|\alpha - p/q|/\ln q$：
+
+```python
+from decimal import Decimal, getcontext
+
+getcontext().prec = 80
+
+def atan_inv(n):
+    n2 = Decimal(n * n)
+    term = Decimal(1) / Decimal(n)
+    s, k = term, 1
+    while True:
+        term = -term / n2
+        add = term / Decimal(2 * k + 1)
+        if add == 0:
+            break
+        s += add
+        k += 1
+    return s
+
+pi_val = 4 * (4 * atan_inv(5) - atan_inv(239))
+# Compute cbrt(2) via Newton iteration
+cbrt2 = Decimal("1.26")
+for _ in range(12):
+    cbrt2 = (2 * cbrt2 + Decimal(2) / (cbrt2 * cbrt2)) / 3
+
+def scan_cf(alpha, q_limit=100000):
+    x = alpha
+    p0, p1 = 0, 1
+    q0, q1 = 1, 0
+    best = (0.0, 0, 1, 0)
+    recs = []
+    for _ in range(200):
+        a = int(x)
+        p = a * p1 + p0
+        q = a * q1 + q0
+        if q > q_limit:
+            break
+        err = abs(alpha - Decimal(p) / Decimal(q))
+        if q > 1 and err > 0:
+            mu = float(-err.ln() / Decimal(q).ln())
+            recs.append((a, p, q, mu))
+            if mu > best[0]:
+                best = (mu, p, q, a)
+        p0, p1 = p1, p
+        q0, q1 = q1, q
+        frac = x - a
+        if frac == 0:
+            break
+        x = Decimal(1) / frac
+    return best, recs
+
+for name, val in (("cbrt(2)", cbrt2), ("pi", pi_val)):
+    best, recs = scan_cf(val, 100000)
+    print(f"{name}: #conv={len(recs)}, best p/q={best[1]}/{best[2]} (mu={best[0]:.3f})")
+    top3 = sorted(recs, key=lambda r: -r[3])[:3]
+    for a, p, q, mu in top3:
+        print(f"   p/q={p}/{q}, a_k={a}, mu_eff={mu:.3f}")
+
+# Check pi's famous 355/113 convergent
+err_pi = abs(pi_val - Decimal(355) / Decimal(113))
+mu_pi = float(-err_pi.ln() / Decimal(113).ln())
+assert mu_pi > 3.1
+print(f"pi 355/113 check: err={float(err_pi):.3e}, mu_eff={mu_pi:.3f}")
+```
+
+  **说明**：程序在 $q \le 10^5$ 内清晰再现了代数数与超越数的典型逼近差异：$\sqrt[3]{2}$ 的全部渐近分数品质稳定压在 Roth 极限 $2$ 附近；而 $\pi$ 因出现罕见大偏商 $292$（紧跟 $355/113$ 之后），使 $355/113$ 的有效逼近品质跃升至约 $3.20$（误差仅 $2.67\times 10^{-7}$）。

@@ -14,3 +14,132 @@
   \item 当放宽至 $|e_1|,|e_2|\le 8$ 时，取 $e_1=e_2=8$ 使总和 $e_1+e_2=16$，恰落在 $0$ 与 $32$ 的等距中点（$\|16\|_{64} = \|16-32\|_{64}=16$），任何确定性平局裁决规则均必在 $\mu=0$ 或 $\mu=1$ 之一处出错，故不再具备最坏正确性保证。
 \end{itemize}
 \end{solution}
+
+\begin{solution}[\ref{ex:ch19-2}]
+\textbf{(a)} 设 $x = B z$（$z\in\Z^n$）为 $\Lambda$ 的一般元素。向量 $y\in\R^n$ 满足 $\langle y, Bz\rangle = \langle B^\top y, z\rangle \in \Z$ 对一切 $z\in\Z^n$ 成立，当且仅当 $B^\top y \in \Z^n$（取标准基向量 $z = e_i$ 即得必要性，显然充分），等价于 $y = B^{-\top} w$（$w\in\Z^n$），即 $\Lambda^* = \mathcal{L}(B^{-\top})$。
+
+再次取对偶得 $(\Lambda^*)^* = \mathcal{L}\bigl((B^{-\top})^{-\top}\bigr) = \mathcal{L}(B) = \Lambda$。行列式满足
+\[
+  \det(\Lambda^*) = |\det(B^{-\top})| = |\det(B)|^{-1} = \det(\Lambda)^{-1}.
+\]
+
+\textbf{(b)} 对 $B = \begin{psmallmatrix}2 & 1 \\ 0 & 3\end{psmallmatrix}$，有 $\det(\Lambda) = 6$。计算逆转置：
+\[
+  B^{-1} = \frac{1}{6}\begin{pmatrix}3 & -1 \\ 0 & 2\end{pmatrix} = \begin{pmatrix}1/2 & -1/6 \\ 0 & 1/3\end{pmatrix}
+  \implies B^* \coloneqq B^{-\top} = \begin{pmatrix}1/2 & 0 \\ -1/6 & 1/3\end{pmatrix}.
+\]
+显然 $(B^*)^\top B = B^{-1} B = I_2$（即两基向量两两内积恰为 Kronecker $\delta_{ij}\in\{0,1\}\subset\Z$，故对一切 $z, w\in\Z^2$ 均有 $\langle B^* w, Bz\rangle = w^\top z \in \Z$），且 $\det(\Lambda^*) = \frac{1}{2}\cdot\frac{1}{3} = \frac{1}{6} = \det(\Lambda)^{-1}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-3}]
+\textbf{(a)} 已知 $q = 128$，$q/4 = 32$，$m = 20$，且每个 $|e_i| \le 1$、$x_i\in\{0, 1\}$。由三角不等式得
+\[
+  |\langle e, x\rangle| = \Bigl|\sum_{i=1}^{20} e_i x_i\Bigr| \le \sum_{i=1}^{20} |e_i| \le 20 < 32 = \frac{q}{4}.
+\]
+按定理~\ref{thm:ch20-regev-enc}(1)，任意明文 $\mu\in\{0,1\}$ 与任意随机串 $x\in\{0,1\}^{20}$ 均 $100\%$ 正确解密。
+
+\textbf{(b)} 若 $m = 40$ 且 $|e_i|\le 1$，最坏情况下（如所有 $e_i = 1$ 且 $x_i = 1$）噪声达 $40 > 32$，可能解密失败。但在密码学中 $x_i \stackrel{\$}{\leftarrow}\{0,1\}$ 独立均匀随机（且 $e_i$ 零均值独立），故 $\E[\langle e, x\rangle] = 0$，方差满足
+\[
+  \Var(\langle e, x\rangle) \le \sum_{i=1}^{40} e_i^2 \cdot \Var(x_i) \le 40 \cdot \frac{1}{4} = 10,
+\]
+标准差仅 $\sqrt{10} \approx 3.16$，距界限 $32$ 高达逾 $10$ 个标准差。由 Hoeffding 不等式，越界概率满足 $\Prob[|\langle e, x\rangle| \ge 32] \le 2\exp(-2\cdot 32^2 / 40) = 2e^{-51.2} < 10^{-21}$。因此实际参数设计只需按亚高斯尾界（而非保守最坏界 $\sum|e_i|$）选取 $q$，显著压缩密文尺寸。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-4}]
+\textbf{(a)} 记 $C_\times = C_1\cdot G^{-1}(C_2)\bmod q$，由定理~\ref{thm:ch20-gsw}(1) 有 $t^\top C_\times \equiv \mu_1\mu_2 t^\top G + \bigl(\mu_1 e_2^\top + e_1^\top G^{-1}(C_2)\bigr)\pmod q$。代入 $C_{\mathrm{NAND}} = G - C_\times \bmod q$ 得
+\[
+  t^\top C_{\mathrm{NAND}}
+  \equiv t^\top G - t^\top C_\times
+  \equiv (1 - \mu_1\mu_2)\,t^\top G + \underbrace{\bigl(-\mu_1 e_2^\top - e_1^\top G^{-1}(C_2)\bigr)}_{e_{\mathrm{NAND}}^\top} \pmod q.
+\]
+因为 $\mu_1, \mu_2\in\{0, 1\}$ 时 $1 - \mu_1\mu_2 = \mathrm{NAND}(\mu_1, \mu_2)\in\{0, 1\}$，且 $\|e_{\mathrm{NAND}}\|_\infty \le |\mu_1|\,\|e_2\|_\infty + N\|e_1\|_\infty$。
+
+\textbf{(b)} 考虑深度为 $d$ 的满二叉树 $\mathrm{NAND}$ 电路（$2^d$ 片叶节点各输入噪声 $\le B$ 的新鲜密文）。因每次 $\mathrm{NAND}(C_1, C_2)$ 的左操作数 $C_1$ 是上一层中间密文而非新鲜密文，噪声递推为 $B_k \le B_{k-1} + N B_{k-1} = (N + 1) B_{k-1}$，经 $d$ 层后最坏可达 \textbf{$(N + 1)^d B$}（关于深度 $d$ 呈单指数增长——相比朴素乘积方案的 $B^{2^d}$ 双指数增长仍为决定性改进，因只需取 $\log q = \Theta(d\log N)$ 即可容纳）。反之，若电路呈右侧长链形态（每次左操作数固定为新鲜密文，右操作数累积计算结果），递推为 $B_k \le B_{k-1} + N B$，经 $d$ 步噪声仅按 \textbf{$(dN + 1)B$} 线性累加。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-5}]
+\textbf{(a)} 设签名者已为 $m = (m_1,\dots,m_b)$ 公布 $(x_{1, m_1},\dots,x_{b, m_b})$。若伪造者输出 $m' \neq m$ 的合法签名 $(x'_{1, m'_1},\dots,x'_{b, m'_b})$，则必存在某位置 $i\in[b]$ 使 $m'_i \neq m_i$。由于对第 $i$ 位，$m$ 仅揭露了 $x_{i, m_i}$，从未揭露与 $y_{i, m'_i} = H(x_{i, m'_i})$ 对应的原像 $x_{i, m'_i}$。而合法验证要求 $H(x'_{i, m'_i}) = y_{i, m'_i}$，这意味着伪造者成功为随机输出值 $y_{i, m'_i}$ 找到了原像（即破解了 $H$ 的抗原像性，若在随机预言机中仅查询 $Q$ 次成功概率至多 $Q / 2^\kappa$）。
+
+\textbf{(b)} 设两随机独立消息 $m^{(1)}, m^{(2)}\in\{0,1\}^b$ 在 $k$ 个比特位置上取不同值（$k \sim \mathrm{Binomial}(b, 1/2)$，期望 $\E[k] = b/2$）。在这 $k$ 个差异位上，两次签名先后揭露了 $x_{i, 0}$ 与 $x_{i, 1}$ \textbf{两个}私钥原像；而在其余 $b - k$ 个相同位上则各揭露 $1$ 个。因此伪造者无需任何哈希计算即可自由组合那 $k$ 个位置上的比特，精确伪造出 $2^k$ 条合法消息签名（除已见的 $2$ 条外新增 $2^k - 2$ 条）。其期望数量为
+\[
+  \E[2^k - 2] = \sum_{k=0}^b \binom{b}{k} 2^{-b} 2^k - 2 = \left(\frac{3}{2}\right)^b - 2,
+\]
+随摘要长度 $b$ 呈指数爆炸，故 Lamport 密钥绝不可复用。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-6}]
+下方自包含 Python 程序完成全部三项验证：小工具分解 $G\cdot G^{-1}(M) \equiv M\pmod q$、GSW 全真值表 $\mathrm{NAND}$ 门以及模数切换从 $q=4096$ 压缩至 $p=256$ 后的解密一致性与噪声缩放。
+\begin{pythoncode}
+import numpy as np
+
+rng = np.random.default_rng(7)
+q, n, ell, m = 4096, 3, 12, 16
+N = (n + 1) * ell
+pows = np.array([1 << j for j in range(ell)], dtype=np.int64)
+G = np.kron(np.eye(n + 1, dtype=np.int64), pows) % q
+
+def g_inv(M):
+    Mm = M % q
+    sh = np.arange(ell)[None, :, None]
+    bits = (Mm[:, None, :] >> sh) & 1
+    return bits.reshape(N, M.shape[1]).astype(np.int64)
+
+def circ_dist(v, mod):
+    v = int(v) % mod
+    return min(v, mod - v)
+
+# (a) Exact gadget identity G * Ginv(M) = M (mod q)
+M_test = rng.integers(0, q, size=(n + 1, N), dtype=np.int64)
+assert np.array_equal((G @ g_inv(M_test)) % q, M_test)
+print("(a) Gadget identity G * G^{-1}(M) == M (mod 4096): OK")
+
+# (b) GSW NAND truth table on all (mu1, mu2) in {0,1} pairs
+s = rng.integers(0, q, size=n, dtype=np.int64)
+t = np.append(-s, 1) % q
+Ab = rng.integers(0, q, size=(n, m), dtype=np.int64)
+e0 = rng.integers(-1, 2, size=m, dtype=np.int64)
+A = np.vstack([Ab, (s @ Ab + e0) % q])
+
+def gsw_enc(mu):
+    R = rng.integers(0, 2, size=(m, N), dtype=np.int64)
+    return (mu * G + A @ R) % q
+
+def gsw_dec(C):
+    v = int(t @ C[:, -1]) % q
+    return 0 if circ_dist(v, q) < q // 4 else 1
+
+def gsw_noise(C, mu):
+    diff = (t @ C - mu * (t @ G)) % q
+    sg = np.where(diff > q // 2, diff - q, diff)
+    return int(np.max(np.abs(sg)))
+
+for mu1 in (0, 1):
+    for mu2 in (0, 1):
+        C1, C2 = gsw_enc(mu1), gsw_enc(mu2)
+        Cn = (G - C1 @ g_inv(C2)) % q
+        want = 1 - mu1 * mu2
+        assert gsw_dec(Cn) == want
+        print(f"(b) NAND({mu1},{mu2})={want}, ||e||_inf={gsw_noise(Cn, want)}")
+
+# (c) Modulus switching q=4096 -> p=256 on Regev ciphertext (small secret s)
+p = 256
+s_sm = rng.integers(-2, 3, size=n, dtype=np.int64)
+t_sm = np.append(-s_sm, 1)
+e_sm = rng.integers(-1, 2, size=m, dtype=np.int64)
+A_sm = np.vstack([Ab, (s_sm @ Ab + e_sm) % q])
+for mu in (0, 1):
+    x = rng.integers(0, 2, size=m, dtype=np.int64)
+    c = (A_sm @ x) % q
+    c[-1] = (c[-1] + mu * (q // 2)) % q
+    c_sw = np.rint(c * (p / q)).astype(np.int64) % p
+    vq = int(t_sm @ c) % q
+    vp = int(t_sm @ c_sw) % p
+    dec_q = 0 if circ_dist(vq, q) < q // 4 else 1
+    dec_p = 0 if circ_dist(vp, p) < p // 4 else 1
+    assert dec_q == mu and dec_p == mu
+    err_q = circ_dist(vq - mu * (q // 2), q)
+    err_p = circ_dist(vp - mu * (p // 2), p)
+    print(f"(c) ModSwitch mu={mu}: err_q={err_q} (q=4096) -> err_p={err_p} (p=256)")
+\end{pythoncode}
+  \textbf{说明}：三项断言全部通过；在模数切换实验中，秘密向量取小范数（$\|s\|_1 \le 6$），将密文模数缩小 $16$ 倍（$4096 \to 256$）后，解密比特完全保持正确且绝对噪声同步缩减至个位数。
+\end{solution}

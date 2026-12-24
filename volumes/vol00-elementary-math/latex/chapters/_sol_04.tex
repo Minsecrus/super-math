@@ -1,0 +1,154 @@
+% _sol_04.tex — 第零卷第 4 章参考解答
+
+\section*{第 4 章}
+
+\begin{solution}[4.1]
+  依次做带余除法：
+  \begin{align*}
+    161 &= 1 \cdot 112 + 49, \\
+    112 &= 2 \cdot 49 + 14, \\
+    49  &= 3 \cdot 14 + 7, \\
+    14  &= 2 \cdot 7 + 0.
+  \end{align*}
+  故 $d = \gcd(161, 112) = 7$。从倒数第二式回代：
+  \[
+    7 = 49 - 3 \cdot 14 = 49 - 3(112 - 2 \cdot 49) = 7 \cdot 49 - 3 \cdot 112 = 7(161 - 112) - 3 \cdot 112 = 7 \cdot 161 + (-10) \cdot 112.
+  \]
+  核对：$7 \cdot 161 - 10 \cdot 112 = 1127 - 1120 = 7$，故可取 $(x, y) = (7, -10)$。
+
+  解同余方程 $161x \equiv 21 \pmod{112}$：因 $7 \mid 21$，将 $161 \cdot 7 \equiv 7 \pmod{112}$ 两边乘 $3$ 得特解 $x_0 = 21 \equiv 5 \pmod{16}$；也可直接将原同余式与模同时除以 $7$，等价化为 $23x \equiv 3 \pmod{16}$，即 $7x \equiv 3 \pmod{16}$。因 $7 \cdot 7 = 49 \equiv 1 \pmod{16}$，得 $x \equiv 21 \equiv 5 \pmod{16}$。因此模 $112$ 意义下共有 $7$ 个解：
+  \[
+    x \equiv 5, 21, 37, 53, 69, 85, 101 \pmod{112}.
+  \]
+\end{solution}
+
+\begin{solution}[4.2]
+  模数 $4, 5, 7$ 两两互素，总模 $M = 4 \cdot 5 \cdot 7 = 140$。按 CRT 构造：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $M_1 = 35 \equiv 3 \pmod{4}$，模 $4$ 逆元为 $y_1 = 3$（$3 \cdot 3 = 9 \equiv 1 \pmod{4}$），得 $e_1 = 105$；
+    \item $M_2 = 28 \equiv 3 \pmod{5}$，模 $5$ 逆元为 $y_2 = 2$（$3 \cdot 2 = 6 \equiv 1 \pmod{5}$），得 $e_2 = 56$；
+    \item $M_3 = 20 \equiv 6 \equiv -1 \pmod{7}$，模 $7$ 逆元为 $y_3 = 6$，得 $e_3 = 120$。
+  \end{itemize}
+  组合得
+  \[
+    x \equiv 1 \cdot 105 + 2 \cdot 56 + 3 \cdot 120 = 105 + 112 + 360 = 577 \equiv 17 \pmod{140}.
+  \]
+  核对：$17 \bmod 4 = 1$，$17 \bmod 5 = 2$，$17 \bmod 7 = 3$。
+
+  由积性公式：$\varphi(140) = \varphi(4)\varphi(5)\varphi(7) = 2 \cdot 4 \cdot 6 = 48$。因 $\gcd(3, 140) = 1$，由 Euler 定理 $3^{48} \equiv 1 \pmod{140}$。算指数 $1000 = 20 \cdot 48 + 40$，故 $3^{1000} \equiv 3^{40} \pmod{140}$。利用 CRT 分别求模 $4, 5, 7$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $3^{40} = (3^2)^{20} \equiv 1^{20} = 1 \pmod{4}$；
+    \item $3^{40} = (3^4)^{10} \equiv 1^{10} = 1 \pmod{5}$；
+    \item $3^{40} = (3^6)^6 \cdot 3^4 \equiv 1 \cdot 81 \equiv 4 \pmod{7}$。
+  \end{itemize}
+  套用上面已算出的基数 $e_1 = 105, e_2 = 56, e_3 = 120$：
+  \[
+    3^{1000} \equiv 1 \cdot 105 + 1 \cdot 56 + 4 \cdot 120 = 641 \equiv 81 \pmod{140}.
+  \]
+\end{solution}
+
+\begin{solution}[4.3]
+  \textbf{必要性（$\Rightarrow$）}：若存在 $x$ 使 $x^2 \equiv -1 \pmod{p}$，必有 $p \nmid x$，两边取 $(p - 1)/2$ 次方并由 Fermat 小定理：
+  \[
+    (-1)^{(p-1)/2} \equiv (x^2)^{(p-1)/2} = x^{p-1} \equiv 1 \pmod{p}.
+  \]
+  因 $p$ 为奇素数，$1 \not\equiv -1 \pmod{p}$，所以 $(p - 1)/2$ 必为偶数，即 $p \equiv 1 \pmod{4}$。
+
+  \textbf{充分性（$\Leftarrow$）}：设 $p = 4k + 1$（$k \ge 1$）。将 $(p - 1)!$ 的前 $2k$ 项与后 $2k$ 项对称配对（$j$ 与 $p - j$ 配对），利用 $p - j \equiv -j \pmod{p}$ 与 Wilson 定理：
+  \[
+    -1 \equiv (4k)! = \prod_{j=1}^{2k} j(p - j) \equiv \prod_{j=1}^{2k} (-j^2) = (-1)^{2k}\bigl((2k)!\bigr)^2 = \bigl((2k)!\bigr)^2 \pmod{p}.
+  \]
+  故直接取 $x \coloneqq (2k)!$ 即满足 $x^2 \equiv -1 \pmod{p}$。（例如 $p = 5$ 时 $k = 1$，$x = 2! = 2$，$2^2 = 4 \equiv -1 \pmod{5}$；$p = 13$ 时 $k = 3$，$x = 6! = 720 \equiv 5 \pmod{13}$，$5^2 = 25 \equiv -1 \pmod{13}$。）
+\end{solution}
+
+\begin{solution}[4.4]
+  \begin{enumerate}[leftmargin=2.0em, label=(\alph*)]
+    \item 因为 $29 \equiv 1 \pmod{4}$，由二次互反律不反号：
+    \[
+      \left(\frac{7}{29}\right) = \left(\frac{29}{7}\right) = \left(\frac{1}{7}\right) = 1.
+    \]
+    核验：设 $x^2 \equiv 7 \pmod{29}$，试得 $6^2 = 36 \equiv 7 \pmod{29}$，确实有解。
+
+    \item 因为 $11 \equiv 3 \pmod{4}$ 且 $31 \equiv 3 \pmod{4}$，互反时反号：
+    \[
+      \left(\frac{11}{31}\right) = -\left(\frac{31}{11}\right) = -\left(\frac{9}{11}\right) = -1,
+    \]
+    最后一步因为 $9 = 3^2$ 是平方数，故 $\left(\frac{9}{11}\right) = 1$。核验：$11^{(31-1)/2} = 11^{15} \equiv -1 \pmod{31}$；也可检查模 $31$ 前 $15$ 个平方 $1,4,9,16,25,5,18,2,19,7,28,20,14,10,8$，不含 $11$。
+
+    \item $41$ 为素数，且 $41 \equiv 1 \pmod{8}$（故 $\left(\frac{2}{41}\right) = 1$）与 $41 \equiv 1 \pmod{4}$。按积性展开：
+    \[
+      \left(\frac{14}{41}\right) = \left(\frac{2}{41}\right)\left(\frac{7}{41}\right) = 1 \cdot \left(\frac{41}{7}\right) = \left(\frac{6}{7}\right) = \left(\frac{-1}{7}\right) = (-1)^{(7-1)/2} = -1.
+    \]
+    因此 $x^2 \equiv 14 \pmod{41}$ \textbf{无整数解}。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[4.5]
+  用反证法与良序原理。假设存在正整数三元组满足 $x^4 + y^4 = z^2$，选取使 $z$ 最小的一组解 $(x, y, z)$。
+
+  先说明 $\gcd(x, y) = 1$：若某素数 $p$ 同时整除 $x, y$，则 $p^4 \mid (x^4 + y^4) = z^2$，故 $p^2 \mid z$；于是 $(x/p, y/p, z/p^2)$ 仍是正整数解且 $z/p^2 < z$，与最小性矛盾。
+
+  于是 $(x^2, y^2, z)$ 是一组本原勾股数组。由本原勾股数组参数化，$x^2, y^2$ 必一奇一偶；不妨设 $x$ 奇 $y$ 偶，故存在互素且一奇一偶的正整数 $u > v > 0$ 使
+  \[
+    x^2 = u^2 - v^2, \qquad y^2 = 2uv, \qquad z = u^2 + v^2.
+  \]
+  从第一式得 $x^2 + v^2 = u^2$，且因 $\gcd(u, v) = 1$，三元组 $(x, v, u)$ 再次构成\textbf{本原}勾股数组。又因 $x$ 为奇数，必然 $v$ 为偶数、$u$ 为奇数（$u, v$ 一奇一偶；若 $v$ 奇 $u$ 偶，则 $x^2 = u^2 - v^2 \equiv -1 \pmod{4}$，矛盾）。对 $(x, v, u)$ 第二次应用参数化，存在互素且一奇一偶的正整数 $r > s > 0$ 使得
+  \[
+    x = r^2 - s^2, \qquad v = 2rs, \qquad u = r^2 + s^2.
+  \]
+  代入 $y^2 = 2uv$ 得
+  \[
+    \left(\frac{y}{2}\right)^2 = u \cdot \frac{v}{2} = (r^2 + s^2) \cdot r \cdot s.
+  \]
+  因 $\gcd(r, s) = 1$，整数 $r, s, r^2 + s^2$ \textbf{两两互素}（若素数 $p$ 除 $r$ 与 $r^2 + s^2$，则 $p \mid s^2 \implies p \mid s$，矛盾）。由算术基本定理，三个两两互素的正整数之积是完全平方，则每个因子本身都必须是完全平方：存在正整数 $a, b, c$ 使得
+  \[
+    r = a^2, \qquad s = b^2, \qquad r^2 + s^2 = c^2.
+  \]
+  从而 $a^4 + b^4 = c^2$。然而 $0 < c \le c^2 = r^2 + s^2 = u < u^2 + v^2 = z$，得到严格更小的 $z$，与最小性矛盾。故原方程无正整数解。
+
+  （推论：若 $x^4 + y^4 = w^4$ 有正整数解，取 $z = w^2$ 即得 $x^4 + y^4 = z^2$ 的正整数解，矛盾，这就是 Fermat 大定理的 $n = 4$ 情形。）
+\end{solution}
+
+\begin{solution}[4.6]
+  下面纯 Python 脚本验证 Fermat 小定理、Wilson 定理、寻找模 $997$ 的最小正原根，并计算 Pell 方程 $x^2 - 3y^2 = 1$ 的前 $8$ 组解及其有理逼近误差。
+\begin{pythoncode}
+import math, random
+
+def is_primitive_root(g: int, p: int) -> bool:
+    phi = p - 1
+    # 分解 phi 的素因子
+    n = phi
+    factors = []
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            factors.append(d)
+            while n % d == 0:
+                n //= d
+        d += 1
+    if n > 1:
+        factors.append(n)
+    return all(pow(g, phi // q, p) != 1 for q in factors)
+
+p = 997
+rng = random.Random(2026)
+bases = [rng.randrange(1, p) for _ in range(20)]
+print("Fermat holds:", all(pow(a, p - 1, p) == 1 for a in bases))
+
+fact_mod = 1
+for k in range(2, p):
+    fact_mod = (fact_mod * k) % p
+print("Wilson (p-1)! mod 997 =", fact_mod, "is -1:", fact_mod == p - 1)
+
+g_min = next(g for g in range(2, p) if is_primitive_root(g, p))
+print("Smallest primitive root mod 997:", g_min)
+
+# Pell equation with d = 3, fundamental (2, 1)
+x, y = 2, 1
+for k in range(1, 9):
+    err = abs(x / y - math.sqrt(3.0))
+    print(f"k={k}: ({x}, {y}), x^2-3y^2={x*x - 3*y*y}, |x/y-sqrt(3)|={err:.3e}")
+    x, y = 2 * x + 3 * y, x + 2 * y
+\end{pythoncode}
+  运行结果显示：随机 $20$ 个底数全部满足 Fermat 小定理（\texttt{True}）；$996! \equiv 996 \equiv -1 \pmod{997}$；因为 $996 = 2^2 \cdot 3 \cdot 83$，测试得模 $997$ 最小正原根为 \texttt{7}；Pell 方程前 $8$ 组正整数解全部满足 $x_k^2 - 3y_k^2 = 1$，且比值 $x_k / y_k$ 从 $(2, 1)$ 的误差 $2.68\times 10^{-1}$ 指数级收敛至第 $8$ 组解 $(18817, 10864)$ 的误差 $2.45\times 10^{-9}$。
+\end{solution}

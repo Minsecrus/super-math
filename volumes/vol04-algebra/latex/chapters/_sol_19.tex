@@ -1,0 +1,242 @@
+\section*{第~19 章}
+
+\begin{solution}[19.1]
+  \textbf{(1) $e_2^2$ 的 Schur 展开}。$e_2 = s_{(1,1)}$（两行一列）。按 Littlewood--Richardson 规则（定理~\ref{thm:ch19-lr-sat}）在 $\lambda/(1,1)$ 中填入一个 $1$ 与一个 $2$（权重 $\nu = (1, 1)$），要求行弱增、列严格增且反向读字为格子词（故只能是 $12$，绝不能为 $21$）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\lambda = (2, 2)$：$(1,2)$ 填 $1$、$(2,2)$ 填 $2$，读字 $12$（$1$ 个）；
+    \item $\lambda = (2, 1, 1)$：$(1,2)$ 填 $1$、$(3,1)$ 填 $2$，读字 $12$（$1$ 个）；
+    \item $\lambda = (1, 1, 1, 1)$：$(3,1)$ 填 $1$、$(4,1)$ 填 $2$，读字 $12$（$1$ 个）。
+  \end{itemize}
+  注意 $(2, 2)$ 上方与 $(3, 1)$ 处无法放入 $(1, 1)$，而 $(3, 1)$ 形状需把 $1, 2$ 都置于第 $1$ 行，违背列严格增（$1$ 须在 $2$ 左边则读字成 $21$）。故
+  \[
+    e_2^2 = s_{(2,2)} + s_{(2,1,1)} + s_{(1,1,1,1)}.
+  \]
+  直接展开校验：$(x_1x_2 + x_1x_3 + x_2x_3 + \cdots)^2 = m_{(2,2)} + 2 m_{(2,1,1)} + 6 m_{(1,1,1,1)}$。而 $s_{(2,2)} = m_{(2,2)} + m_{(2,1,1)} + 2 m_{(1,1,1,1)}$，$s_{(2,1,1)} = m_{(2,1,1)} + 3 m_{(1,1,1,1)}$，$s_{(1,1,1,1)} = m_{(1,1,1,1)}$，三者相加恰为 $m_{(2,2)} + 2m_{(2,1,1)} + 6m_{(1,1,1,1)}$（精确吻合）。
+
+  \textbf{(2) $\Gr(2, 4)$ 中的交数}。所有分拆须含于 $2 \times 2$ 矩形。由 Pieri 公式（定理~\ref{thm:ch19-grass-cohom}）：
+  \[
+    \sigma_1^2 = \sigma_{(2)} + \sigma_{(1,1)}, \qquad
+    \sigma_1^3 = \sigma_{(2,1)} + \sigma_{(2,1)} = 2\sigma_{(2,1)}, \qquad
+    \sigma_1^4 = 2\sigma_{(2,2)} = 2[\mathrm{pt}],
+  \]
+  故 $\PP^3$ 中与四条一般位置直线都相交的直线恰有 $2$ 条。对于 $\sigma_{(2)}$（几何上是包含在给定平面 $H \subset \PP^3$ 内的全部直线之集，或者等价地固定点 $\Omega_{(1,1)}$ 为过给定点的直线之集——更准确地说，$\Omega_{(2)}$ 对应与给定平面 $H$ 交于至少 $2$ 维的子空间，即完全落入 $H \subset \PP^3$ 内的直线），在 $2 \times 2$ 矩形内 $\sigma_{(2)}^2 = \sigma_{(2,2)} = [\mathrm{pt}]$（因为 $s_{(2)}^2 = s_{(4)} + s_{(3,1)} + s_{(2,2)}$，前两项超出 $2 \times 2$ 矩形而归零）。几何上，两个一般位置的平面 $H_1, H_2 \subset \PP^3$ 恰好交于唯一一条直线 $H_1 \cap H_2$，因此同时落在两个一般平面上的直线数为 $1$。
+\end{solution}
+
+\begin{solution}[19.2]
+  分拆 $\lambda = (2, 1)$ 是自共轭的，$\lambda' = (2, 1)$。
+
+  \textbf{(1) 第一 Jacobi--Trudi 行列式}：
+  \[
+    \det\begin{pmatrix} h_2 & h_3 \\ h_0 & h_1 \end{pmatrix} = h_2 h_1 - h_3.
+  \]
+  展开为单项对称函数：$h_1 = m_{(1)}$，$h_2 = m_{(2)} + m_{(1,1)}$，$h_3 = m_{(3)} + m_{(2,1)} + m_{(1,1,1)}$。计算乘积
+  \[
+    h_2 h_1 = (m_{(2)} + m_{(1,1)}) m_{(1)} = (m_{(3)} + m_{(2,1)}) + (m_{(2,1)} + 3 m_{(1,1,1)}) = m_{(3)} + 2m_{(2,1)} + 3m_{(1,1,1)}.
+  \]
+  减去 $h_3$ 得 $h_2 h_1 - h_3 = m_{(2,1)} + 2 m_{(1,1,1)}$。
+
+  \textbf{(2) 对偶 Jacobi--Trudi 行列式}：
+  \[
+    \det\begin{pmatrix} e_2 & e_3 \\ e_0 & e_1 \end{pmatrix} = e_2 e_1 - e_3.
+  \]
+  展开：$e_1 = m_{(1)}$，$e_2 = m_{(1,1)}$，$e_3 = m_{(1,1,1)}$，故 $e_2 e_1 = m_{(2,1)} + 3m_{(1,1,1)}$，减去 $e_3$ 同样得到 $m_{(2,1)} + 2 m_{(1,1,1)}$。
+
+  \textbf{(3) SSYT 与 Kostka 数核对}。在形状 $(2, 1)$ 中填入权重 $\mu$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\mu = (3)$：三个 $1$ 必有两格同列，违反列严格增，$K_{(2,1),(3)} = 0$；
+    \item $\mu = (2, 1)$：两个 $1$ 须占第一行 $(1,1),(1,2)$，一个 $2$ 占 $(2,1)$，唯一填法，$K_{(2,1),(2,1)} = 1$；
+    \item $\mu = (1, 1, 1)$：$(1,1)$ 必填 $1$，其余两格可填 $(1,2)=2, (2,1)=3$ 或 $(1,2)=3, (2,1)=2$，共 $2$ 种，$K_{(2,1),(1,1,1)} = 2$。
+  \end{itemize}
+  因此 $s_{(2,1)} = m_{(2,1)} + 2 m_{(1,1,1)}$，与两种 Jacobi--Trudi 行列式完全一致。
+\end{solution}
+
+\begin{solution}[19.3]
+  \textbf{(a)} 对置换 $w \in S_n$，将其置换矩阵记作 $A_w$（满足 $(A_w)_{i, w(i)} = 1$，其余为 $0$）。转置矩阵满足 $A_w^\top = A_{w^{-1}}$。由定理~\ref{thm:ch19-rsk}(2) 的转置对称性，若 $A_w \xleftrightarrow{\mathrm{RSK}} (P, Q)$，则 $A_{w^{-1}} \xleftrightarrow{\mathrm{RSK}} (Q, P)$。由于 RSK 是双射，
+  \[
+    w = w^{-1} \;\Longleftrightarrow\; A_w = A_w^\top \;\Longleftrightarrow\; (P, Q) = (Q, P) \;\Longleftrightarrow\; P = Q.
+  \]
+  置换矩阵对应的表偶 $(P, Q)$ 均含 $1, \dots, n$ 各一次，即均为形状 $\lambda \vdash n$ 的标准 Young 表（SYT）。故 $S_n$ 中的对合与全体大小为 $n$ 的标准 Young 表 $\bigsqcup_{\lambda \vdash n} \operatorname{SYT}(\lambda)$ 一一对应，其个数为 $\sum_{\lambda \vdash n} f^\lambda$。
+
+  以 $n = 3$ 验证：$S_3$ 中有 $1$ 个恒等元与 $3$ 个对换 $(12), (13), (23)$，共 $4$ 个对合。分拆 $\lambda \vdash 3$ 为 $(3), (2,1), (1,1,1)$，钩长公式给出 $f^{(3)} = 1, f^{(2,1)} = 2, f^{(1,1,1)} = 1$，总和 $1 + 2 + 1 = 4$。具体双射：$(123) \mapsto P = \begin{smallmatrix}1&2&3\end{smallmatrix}$；$(132) \mapsto \begin{smallmatrix}1&2\\3\end{smallmatrix}$；$(213) \mapsto \begin{smallmatrix}1&3\\2\end{smallmatrix}$；$(321) \mapsto \begin{smallmatrix}1\\2\\3\end{smallmatrix}$（均为 $P = Q$）。
+
+  \textbf{(b)} 对 $n = 4$，分拆及 $f^\lambda$ 为：$f^{(4)} = 1$，$f^{(3,1)} = 3$，$f^{(2,2)} = 2$，$f^{(2,1,1)} = 3$，$f^{(1,1,1,1)} = 1$，总和 $1 + 3 + 2 + 3 + 1 = 10$。另一方面直接按轮换型计数 $S_4$ 的对合：恒等元 $1$ 个、单个对换 $\binom{4}{2} = 6$ 个、两不相交对换 $\frac{1}{2}\binom{4}{2} = 3$ 个，合计 $1 + 6 + 3 = 10$。
+
+  对一般 $n$，设 $a_n$ 为 $S_n$ 对合数，每个对合分解为若干 $1$-轮换与 $2$-轮换（集合类 $\operatorname{SET}(\mathcal{Z}_1 + \mathcal{Z}_2)$），故其指数生成函数为
+  \[
+    \sum_{n \ge 0} a_n \frac{t^n}{n!} = \exp\!\left(t + \frac{t^2}{2}\right).
+  \]
+  在对称函数侧，将 RSK 限制在对称矩阵 $A = A^\top$ 上：对角元 $a_{ii} \in \Z_{\ge 0}$ 独立贡献 $\prod_i (1 - x_i)^{-1}$，上三角元 $a_{ij} \in \Z_{\ge 0}$（$i < j$）独立贡献 $\prod_{i < j} (1 - x_i x_j)^{-1}$，因此 $\sum_\lambda s_\lambda(x) = \prod_i (1 - x_i)^{-1} \prod_{i < j} (1 - x_i x_j)^{-1}$。取 $x_1^1 x_2^1 \cdots x_n^1$ 的系数：左侧由 $s_\lambda$ 的多线性项即 $\sum_{\lambda \vdash n} f^\lambda$，右侧恰是把 $\{1,\dots,n\}$ 划分为单点（选自 $(1-x_i)^{-1}$）与无序对（选自 $(1-x_ix_j)^{-1}$）的方案数，即 $[t^n/n!]\exp(t + t^2/2) = a_n$。
+\end{solution}
+
+\begin{solution}[19.4]
+  记 $\partial_1(f) = (f - s_1 f)/(x_1 - x_2)$，$\partial_2(f) = (f - s_2 f)/(x_2 - x_3)$，并按单线记法 $w = (w(1), w(2), w(3))$ 右乘 $s_i$ 表示交换位置 $i, i+1$ 的值。从 $\mathfrak{S}_{321} = x_1^2 x_2$ 出发：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\mathfrak{S}_{231} = \partial_1(x_1^2 x_2) = \frac{x_1^2 x_2 - x_2^2 x_1}{x_1 - x_2} = x_1 x_2$；
+    \item $\mathfrak{S}_{312} = \partial_2(x_1^2 x_2) = \frac{x_1^2 x_2 - x_1^2 x_3}{x_2 - x_3} = x_1^2$；
+    \item $\mathfrak{S}_{213} = \partial_2(\mathfrak{S}_{231}) = \partial_2(x_1 x_2) = \frac{x_1 x_2 - x_1 x_3}{x_2 - x_3} = x_1$；
+    \item $\mathfrak{S}_{132} = \partial_1(\mathfrak{S}_{312}) = \partial_1(x_1^2) = \frac{x_1^2 - x_2^2}{x_1 - x_2} = x_1 + x_2$；
+    \item $\mathfrak{S}_{123} = \partial_1(\mathfrak{S}_{213}) = \partial_1(x_1) = 1$。
+  \end{itemize}
+
+  \textbf{(a)} 另一条路径：$\partial_2(\mathfrak{S}_{132}) = \partial_2(x_1 + x_2) = \frac{(x_1 + x_2) - (x_1 + x_3)}{x_2 - x_3} = 1$。因此 $\partial_1 \partial_2 \partial_1(\mathfrak{S}_{321}) = \partial_2 \partial_1 \partial_2(\mathfrak{S}_{321}) = 1$，验证了辫关系在 $\mathfrak{S}_{321}$ 上成立。
+
+  \textbf{(b)} $S_3$ 中 Grassmannian 置换（恰有一个位置满足 $w(k) > w(k+1)$）共有四个：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $213$（$k=1$）：关联分拆 $\lambda = (w(1) - 1) = (1)$，得 $s_{(1)}(x_1) = x_1 = \mathfrak{S}_{213}$；
+    \item $312$（$k=1$）：$\lambda = (3 - 1) = (2)$，得 $s_{(2)}(x_1) = x_1^2 = \mathfrak{S}_{312}$；
+    \item $132$（$k=2$）：$\lambda = (3 - 2, 1 - 1) = (1)$，得 $s_{(1)}(x_1, x_2) = x_1 + x_2 = \mathfrak{S}_{132}$；
+    \item $231$（$k=2$）：$\lambda = (3 - 2, 2 - 1) = (1, 1)$，得 $s_{(1,1)}(x_1, x_2) = x_1 x_2 = \mathfrak{S}_{231}$。
+  \end{itemize}
+  （此外 $123$ 为空分拆 $s_\emptyset = 1$；$321$ 有两个下降位置，非 Grassmannian，其 Schubert 多项式为 $x_1^2 x_2$。）
+
+  \textbf{(c)} 直接计算多项式乘积（无需模去理想甚至已精确相等）：
+  \[
+    \mathfrak{S}_{213} \cdot \mathfrak{S}_{132} = x_1(x_1 + x_2) = x_1^2 + x_1 x_2 = \mathfrak{S}_{312} + \mathfrak{S}_{231}.
+  \]
+  在 $H^*(\mathrm{Fl}(3), \Z)$ 中它给出了两类余维 $1$ 除子的杯积分解，且两项系数均为正整数 $1$。
+\end{solution}
+
+\begin{solution}[19.5]
+  将 $K_4$ 的 $6$ 条边标号为 $0=(12), 1=(13), 2=(14), 3=(23), 4=(24), 5=(34)$。全部 $13$ 个非空真平坦分为三类对称轨道：$6$ 条单边 $e$（秩 $1$）；$4$ 个三角形 $T$（秩 $2$，各含 $3$ 条边，如 $T_1 = \{0, 1, 3\}$）；$3$ 个对边匹配 $M$（秩 $2$，各含 $2$ 条互不相邻的边，如 $M_0 = \{0, 5\}$）。
+
+  \textbf{(a)} 每条边 $e$ 恰含于 $2$ 个三角形与 $1$ 个匹配中（例如 $0$ 含于 $T_1 = \{0,1,3\}$, $T_2 = \{0,2,4\}$ 与 $M_0 = \{0,5\}$）。由度映射公理，若 $e \subsetneq G$（$G$ 为秩 $2$ 平坦），则 $\deg(x_e x_G) = 1$；否则为 $0$。对两条不同的边 $i, j$，线性关系 $\sum_{F \ni i, F \not\ni j} x_F = \sum_{G \ni j, G \not\ni i} x_G$ 两侧同时乘以 $x_H$ 再取度：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 求 $\deg(x_T^2)$：取相邻两边 $i=0, j=1$（公共三角形 $T_1 = \{0,1,3\}$）及 $H = T_1$。左侧含 $i$ 不含 $j$ 且与 $T_1$ 可比的平坦仅单边 $0$；右侧仅单边 $1$。换用 $i=0, j=5$（不相交，无公共三角形，公共匹配 $M_0 = \{0,5\}$）与 $H = T_1$：左侧含 $0$ 不含 $5$ 且与 $T_1$ 可比的平坦为 $0$ 与 $T_1$；右侧含 $5$ 不含 $0$ 且与 $T_1$ 可比的平坦无（因 $5 \notin T_1$）。立得 $\deg((x_0 + x_{T_1}) x_{T_1}) = 0$，即 $1 + \deg(x_{T_1}^2) = 0 \implies \deg(x_T^2) = -1$。
+    \item 求 $\deg(x_M^2)$：取 $i=0, j=1$（$1 \notin M_0$）与 $H = M_0 = \{0,5\}$。左侧含 $0$ 不含 $1$ 且与 $M_0$ 可比的平坦为 $0$ 与 $M_0$；右侧含 $1$ 不含 $0$ 的平坦全与 $M_0$ 不可比。故 $\deg((x_0 + x_{M_0}) x_{M_0}) = 0 \implies \deg(x_M^2) = -1$。
+    \item 求 $\deg(x_e^2)$：取 $i=0, j=5$ 与 $H = \{0\}$。左侧含 $0$ 不含 $5$ 且与 $\{0\}$ 可比的平坦为 $\{0\}, T_1, T_2$；右侧无。故 $\deg((x_0 + x_{T_1} + x_{T_2}) x_0) = 0 \implies \deg(x_0^2) + 1 + 1 = 0 \implies \deg(x_e^2) = -2$。
+  \end{itemize}
+  由 $S_4$ 对称性，对所有边、三角形与匹配皆有 $\deg(x_e^2) = -2, \deg(x_T^2) = -1, \deg(x_M^2) = -1$。
+
+  \textbf{(b)} 取基元 $e_0 = 0$。则 $\alpha = x_0 + x_{T_1} + x_{T_2} + x_{M_0}$，$\beta = \sum_{e \ne 0} x_e + \sum_{T \ne T_1, T_2} x_T + \sum_{M \ne M_0} x_M$。利用 (a) 的数值与 $\alpha$ 不依赖 $e_0$ 选取（将第二个 $\alpha$ 改写为对 $e_5 = 5$ 求和 $\alpha = x_5 + x_{T_3} + x_{T_4} + x_{M_0}$）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\deg(\alpha^2) = \deg\bigl((x_0 + x_{T_1} + x_{T_2} + x_{M_0})(x_5 + x_{T_3} + x_{T_4} + x_{M_0})\bigr) = \deg(x_{M_0}^2) + \deg(x_0 x_{M_0}) + \deg(x_5 x_{M_0}) = -1 + 1 + 1 = 1$（其余两两不可比。）
+    \item $\deg(\alpha \beta)$：在 $\beta$ 中与 $\alpha = x_0 + x_{T_1} + x_{T_2} + x_{M_0}$ 相交的项：与 $x_0$ 可比的边外项无；$x_{T_1}$ 含除 $0$ 外的两条边 $1,3$（贡献 $2$）；$x_{T_2}$ 含 $2,4$（贡献 $2$）；$x_{M_0}$ 含 $5$（贡献 $1$），故 $\deg(\alpha\beta) = 2 + 2 + 1 = 5$。
+    \item $\deg(\beta^2)$：直接计入 $\beta$ 中 $5$ 条边（自交 $5(-2) = -10$）、$2$ 个三角形（自交 $2(-1) = -2$）、$2$ 个匹配（自交 $2(-1) = -2$）及边--平坦包含对数（每三角形含 $3$ 条边 $\subset \beta$，贡献 $2\times 2\times 3 = 12$；每匹配含 $2$ 条边 $\subset \beta$，贡献 $2\times 2\times 2 = 8$），合计 $-10 - 2 - 2 + 12 + 8 = 6$。
+  \end{itemize}
+  三数 $(1, 5, 6)$ 精确匹配 $K_4$ 的约化特征多项式 $\overline{\chi}_{K_4}(t) = \frac{(t-1)(t-2)(t-3)}{t-1} = t^2 - 5t + 6$（且 $5^2 = 25 \ge 6$）。
+
+  \textbf{(c)} 线性关系共有 $5$ 个独立方程（固定边 $0$ 与其余 $5$ 条边作差，它们在单边分量上形成单位子阵，故满秩 $5$），因此 $\dim A^1 = 13 - 5 = 8$。由 (a) 构成的 $8 \times 8$ 对称矩阵 $Q$（在正文第~\ref{sec:ch19ac-code} 节已算出）具有恰好 $1$ 个正特征值与 $7$ 个负特征值（惯性指数 $(1, 7)$）。对任意满足 $Q(\ell, \ell) = \deg(\ell^2) > 0$ 的类 $\ell \in A^1$（例如 $\ell = \sum_F x_F$ 满足 $\deg(\ell^2) = 17 > 0$，或 $\ell = \alpha$ 满足 $\deg(\alpha^2) = 1 > 0$），可将 $A^1$ 作 $Q$-正交直和分解 $A^1 = \R \ell \oplus \ell^\perp$（因为 $Q(\ell, \ell) \ne 0$ 保证 $\ell \notin \ell^\perp$）。由 Sylvester 惯性定理，$Q$ 在 $A^1$ 上的正惯性指数等于在 $\R\ell$ 上（$= 1$）与在 $\ell^\perp$ 上之和；因此 $Q|_{\ell^\perp}$ 的正惯性指数必为 $0$，且因 $Q$ 非退化（无零特征值），$Q|_{\ell^\perp}$ 必严格负定。这正是 $d = 2, k = 1$ 情形下 $(-1)^1 Q(a, a) = -\deg(a^2) > 0$（对一切 $0 \ne a \in P^1 = \ell^\perp$）的 Hodge--Riemann 关系。
+\end{solution}
+
+\begin{solution}[19.6]
+  下面脚本直接扩展第~\ref{sec:ch19ac-code} 节的工具，依次完成 (a) 全排列 LIS/LDS 核验、(b) 按 LR 格子词定义直接枚举 $s_{(2,1)}^2$ 并验证 $\GL_3$ 维数恒等式、(c) 均匀拟阵 $U_{3,5}$ 的 Chow 环构建与 Hodge--Riemann 符号特征验证。
+\begin{pythoncode}
+import bisect, itertools
+from collections import Counter
+import numpy as np
+
+# (a) RSK: LIS = lambda-1 and LDS = lambda-1' for all n <= 6
+def rsk_insert(P, val):
+    P, cur = [list(r) for r in P], val
+    for r, row in enumerate(P):
+        idx = next((j for j, v in enumerate(row) if v > cur), None)
+        if idx is None:
+            row.append(cur); return P
+        cur, row[idx] = row[idx], cur
+    P.append([cur]); return P
+
+def lnds(seq):
+    t = []
+    for v in seq:
+        k = bisect.bisect_left(t, v)
+        (t.append(v) if k == len(t) else t.__setitem__(k, v))
+    return len(t)
+
+n_checked = 0
+for n in range(1, 7):
+    for p in itertools.permutations(range(1, n + 1)):
+        P = []
+        for v in p: P = rsk_insert(P, v)
+        assert len(P[0]) == lnds(p) and len(P) == lnds([-v for v in p])
+        n_checked += 1
+print(f"(a) LIS=lam_1 and LDS=lam_1' verified on {n_checked} perms.")
+
+# (b) Direct LR tableau counter for c**lam(mu, nu)
+def is_lattice(word):
+    cnt = Counter()
+    for v in word:
+        cnt[v] += 1
+        if v > 1 and cnt[v] > cnt[v - 1]: return False
+    return True
+
+def lr_coeff(mu, nu, lam):
+    boxes = [(r, c) for r, L in enumerate(lam)
+             for c in range(mu[r] if r < len(mu) else 0, L)]
+    if len(boxes) != sum(nu): return 0
+    boxes.sort(key=lambda rc: (rc[0], -rc[1]))  # reverse reading order
+    rem, grid, total = list(nu), {}, 0
+    def bt(k, word):
+        nonlocal total
+        if k == len(boxes):
+            if is_lattice(word): total += 1
+            return
+        r, c = boxes[k]
+        for v in range(1, len(rem) + 1):
+            if rem[v - 1] == 0: continue
+            if (r, c + 1) in grid and v > grid[(r, c + 1)]: continue
+            if (r - 1, c) in grid and v <= grid[(r - 1, c)]: continue
+            grid[(r, c)] = v; rem[v - 1] -= 1
+            word.append(v)
+            if is_lattice(word): bt(k + 1, word)
+            word.pop(); rem[v - 1] += 1; del grid[(r, c)]
+    bt(0, [])
+    return total
+
+def partitions(n):
+    out = []
+    def bt(r, m, cur):
+        if r == 0: out.append(tuple(cur)); return
+        for k in range(min(r, m), 0, -1): bt(r - k, k, cur + [k])
+    bt(n, n, []); return out
+
+def s_dim_gl(lam, m):
+    if len(lam) > m: return 0
+    num = den = 1
+    for i, L in enumerate(lam):
+        for j in range(L):
+            leg = sum(1 for r in range(i + 1, len(lam)) if lam[r] > j)
+            num *= m + j - i; den *= (L - j - 1) + leg + 1
+    return num // den
+
+mu = (2, 1)
+terms = {lam: lr_coeff(mu, mu, lam) for lam in partitions(6)
+         if len(lam) >= len(mu) and all(lam[i] >= mu[i] for i in range(len(mu)))}
+terms = {k: v for k, v in terms.items() if v > 0}
+dim_sum = sum(v * s_dim_gl(k, 3) for k, v in terms.items())
+print(f"(b) s_(2,1)^2 = {terms}, GL_3 dim sum = {dim_sum} (expected 64)")
+
+# (c) Chow ring A**1 Hodge-Riemann check for uniform matroid U(3,5)
+flats = [frozenset([i]) for i in range(5)] + [frozenset(c) for c in itertools.combinations(range(5), 2)]
+nf = len(flats)
+A_lin = np.array([
+    [(1 if (0 in F and j not in F) else (-1 if (j in F and 0 not in F) else 0)) for F in flats]
+    for j in range(1, 5)
+], dtype=float)
+key = lambda a, b: (a, b) if a <= b else (b, a)
+vlist = [key(a, b) for a in range(nf) for b in range(a, nf)]
+vidx = {k: i for i, k in enumerate(vlist)}
+rows, rhs = [], []
+for a in range(nf):
+    for b in range(a, nf):
+        if not (flats[a] <= flats[b] or flats[b] <= flats[a]):
+            r = np.zeros(len(vlist)); r[vidx[(a, b)]] = 1.0; rows.append(r); rhs.append(0.0)
+r0 = np.zeros(len(vlist)); r0[vidx[(0, 5)]] = 1.0; rows.append(r0); rhs.append(1.0)
+for i in range(5):
+    for j in range(i + 1, 5):
+        c = {k: (1 if (i in F and j not in F) else (-1 if (j in F and i not in F) else 0))
+             for k, F in enumerate(flats)}
+        for h in range(nf):
+            r = np.zeros(len(vlist))
+            for k, val in c.items():
+                if val: r[vidx[key(k, h)]] += val
+            rows.append(r); rhs.append(0.0)
+sol, *_ = np.linalg.lstsq(np.array(rows), np.array(rhs), rcond=None)
+D = np.zeros((nf, nf))
+for (a, b), idx in vidx.items(): D[a, b] = D[b, a] = sol[idx]
+_, _, Vt = np.linalg.svd(A_lin)
+N = Vt[np.linalg.matrix_rank(A_lin):].T
+eigs = np.sort(np.linalg.eigvalsh(N.T @ D @ N))
+print(f"(c) U_{{3,5}} dim A^1 = {N.shape[1]}, pos={sum(eigs>1e-8)}, neg={sum(eigs<-1e-8)}, eigs={np.round(eigs, 3)}")
+\end{pythoncode}
+  \textbf{说明}：第 (a) 问对 $1! + \cdots + 6! = 873$ 个排列断言均通过；第 (b) 问按逆读字回溯枚举恰输出 $s_{(2,1)}^2$ 的全部 $8$ 项展开（其中 $c^{(3,2,1)}_{(2,1),(2,1)} = 2$，其余为 $1$）及 $\GL_3$ 维数和 $64$；第 (c) 问对 $U_{3,5}$（$5$ 个单点平坦与 $10$ 个二元平坦，共 $15$ 个，$4$ 个独立线性关系，故 $\dim A^1 = 11$）解出精确度矩阵并验证对称配对 $Q$ 在 $A^1$ 上具有恰好 $1$ 个正特征值与 $10$ 个负特征值（且按 $S_5$ 对称性，任意单点 $\deg(x_i^2) = -3$、任意对 $\deg(x_{ij}^2) = -1$）。
+\end{solution}

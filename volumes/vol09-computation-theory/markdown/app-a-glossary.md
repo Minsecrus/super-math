@@ -1,6 +1,6 @@
 # 附录 A 计算理论核心术语中英对照与“定义—复杂度—代码”速查词典
 
-本附录按全卷十编结构汇总计算理论、组合数学、逻辑、复杂性、量子信息与现代密码的核心术语。每一行并列同一概念的三重视角：**数学定义与核心定理**给出严格公理化表述或极值/等价定理；**结构与复杂度刻画**指明所属复杂度类、渐近主项或对偶结构；**Rust / Python 速查与反例**给出可落地实现要点或用以警示直觉误区的典型反例。记号与正文完全一致：$\log$ 默认以 $2$ 为底（形式幂级数中表形式自然对数），$\mathbb{F}_q$ 为有限域，$\ket{\psi}$ 为量子纯态。
+本附录按全卷七编结构（原一阶逻辑、模型论、证明论与集合论术语已解耦迁至卷二·附录 A）汇总计算理论、组合数学、可计算性、复杂性、量子信息与现代密码的核心术语。每一行并列同一概念的三重视角：**数学定义与核心定理**给出严格公理化表述或极值/等价定理；**结构与复杂度刻画**指明所属复杂度类、渐近主项或对偶结构；**Rust / Python 速查与反例**给出可落地实现要点或用以警示直觉误区的典型反例。记号与正文完全一致：$\log$ 默认以 $2$ 为底（形式幂级数中表形式自然对数），$\mathbb{F}_q$ 为有限域，$\ket{\psi}$ 为量子纯态。
 
 ## 第一编：计数组合与解析组合学（第 1–2 章）
 
@@ -120,28 +120,12 @@
 | 差分隐私与组合定理 Differential Privacy / RDP | 相邻库输出概率满足 $e^\varepsilon$ 乘性与 $\delta$ 加性界；Laplace/高斯机制依全局敏感度 $\Delta_1/\Delta_2$ 加噪 | 具后处理不变性、顺序基础与 $\sqrt{k}$ 高级组合及 Rényi 差分隐私（RDP）紧累积 | 过量高精度线性查询会触发 Dinur–Nissim 数据库重构攻击 |
 | FLP 不可能性与 BFT 下界 FLP / Byzantine $3f+1$ | 异步网络容忍 1 个崩溃即无确定性终止共识；拜占庭容错需 $n\ge 3f+1$ | 双价配置归谬证 FLP；三分区裂脑论证证 $3f+1$ 下界 | 部分同步（GST 后）或随机化可绕过 FLP 确定性障碍 |
 
-## 第四编：数理逻辑、证明论与可计算性（第 10–11 章）
+## 第四编：形式语言、自动机与可计算性（第 10 章）
 
 
 
 
-**表 A.8：第四编核心术语速查表之一：数理逻辑、模型论、证明论与集合论（卷二·第 1 章）**
-
-
-| 术语（中文 / English） | 数学定义与核心定理 | 结构与复杂度刻画 | Rust / Python 速查与反例 |
-| --- | --- | --- | --- |
-| 一阶完备性与紧致性 Completeness / Compactness | $T\models\varphi \iff T\vdash\varphi$（Henkin 构造）；有限子集皆可满足 $\Rightarrow T$ 可满足 | Löwenheim–Skolem 推出任意无限理论均有可数模型与非标准算术 | 二阶逻辑丧失紧致性与完备性；语义完备 $\neq$ 理论可判定 |
-| EF 往返博弈与 Ł{}o\'s 超积 EF Games / Ultraproducts | 复写者 $k$ 轮必胜 $\iff$ 量词深度 $\le k$ 一阶等价；Ł{}o\'s 定理：超积满足 $\varphi\iff$ 几乎处处坐标满足 $\varphi$ | EF 博弈专证一阶不可表达性（连通性/奇偶性）；超积直构非标准实数与证紧致性 | 有限局域同构无法捕获全局连通性；非主超滤存在性依赖选择公理 |
-| Morley 范畴性与稳定性 Morley Categoricity / Stability | 可数完全理论若在某不可数基数范畴，则在一切不可数基数皆范畴；Ryll–Nardzewski 刻画 $\aleph_0$-范畴 | 稳定性按类型数分层分类模型；$o$-极小结构（如实闭域 ${\mathbb{R}}$）定义子集仅为有限区间并 | $\mathrm{DLO}$ 仅 $\aleph_0$-范畴而非不可数范畴；$\mathrm{ACF}_0$ 不可数范畴但有 $\aleph_0$ 个可数模型 |
-| 切消定理与量词消去 Cut Elimination / QE | Gentzen 矢列演算中任意证明可消去 Cut 规则（子公式性质）；Presburger/RCF 可消量词 | 切消带来一致性证明与插值定理；`DPLL(T)` 耦合 SAT 与理论求解 | Python 自包含迷你 `DPLL(T)`（差分逻辑负环 + 同余闭包 EUF） |
-| 对角引理与不完备定理 Diagonal Lemma / Gödel | 足够强算术中任意公式 $\psi$ 有不动点 $\theta\leftrightarrow\psi(\ulcorner\theta\urcorner)$ | 一致可枚举扩张必不完备（第一定理）且不可自证一致（第二定理） | Tarski 定理：算术真理谓词不可定义；Löb 定理 $\mathrm{PA}\vdash\mathrm{Pr}(\ulcorner\varphi\urcorner)\to\varphi\Rightarrow\mathrm{PA}\vdash\varphi$ |
-| 序数 $\varepsilon_0$、逆向数学与 $\mathbf{GL}$ Ordinal $\varepsilon_0$ / Reverse Math / GL | Gentzen 用至 $\varepsilon_0$ 无量词超限归纳证 $\mathrm{PA}$ 一致；逆向数学五大系统校准公理强度；Solovay 证 $\mathbf{GL}$ 完备刻画可证性 | $\mathbf{GL}$ 对应有限反自反传递（或传递逆良基）Kripke 框架；$\mathrm{WKL}_0/\mathrm{ACA}_0$ 精确等价经典分析核心定理 | $\mathrm{PA}$ 无法自证至 $\varepsilon_0$ 的超限归纳，印证第二不完备定理序数边界 |
-| 可构造宇宙 $L$ 与 Cohen 力迫 Constructible $L$ / Forcing | Gödel 内模型 $L$ 证 $\mathrm{AC}$ 与 $\mathrm{GCH}$ 相对一致；Cohen 通有扩张 $M[G]$ 证 $\neg\mathrm{CH}$ 与 $\neg\mathrm{AC}$ 相对一致 | 确立连续统假设 $\mathrm{CH}$ 独立于 $\mathrm{ZFC}$；Martin 证所有 Borel 博弈皆决定 | 力迫扩张不增新序数，通过反链条件（c.c.c.）保基数不坍缩 |
-
-
-
-
-**表 A.9：第四编核心术语速查表之二：自动机、程序验证与递归论（第 10 章）**
+**表 A.8：第四编核心术语速查表：自动机、程序验证与递归论（第 10 章）**
 
 
 | 术语（中文 / English） | 数学定义与核心定理 | 结构与复杂度刻画 | Rust / Python 速查与反例 |
@@ -154,12 +138,12 @@
 | BSS 实数机与可计算分析 BSS Model / Computable Analysis | BSS 机以单位代价行实数精确运算（$\mathsf{P}_{\mathbb{R}}$ vs $\mathsf{NP}_{\mathbb{R}}$）；Type-2 可计算分析以无限流编码实数并要求计算必连续 | BSS 下 4 次实多项式零点为 $\mathsf{NP}_{\mathbb{R}}$-完全；Type-2 刻画任意精度数值分析可计算极限 | BSS 中判零 $x=0$ 为一步，而在 Type-2 可计算分析中实数判等不可判定 |
 | Kolmogorov 复杂度 Kolmogorov Complexity | $K(x)=\min\{\|p\|:U(p)=x\}$（至多差加性常数） | 计数论证存在不可压缩串 $K(x)\ge \|x\|$；$K(x)$ 本身不可计算 | 用不可压缩性可直接给出素数无穷的新证明 |
 
-## 第五编：计算复杂度谱系与量子信息（第 12–16 章）
+## 第五编：计算复杂度谱系与量子信息（第 11–15 章）
 
 
 
 
-**表 A.10：第五编核心术语速查表之一：经典时空、并行与电路/参数化下界（第 12–13 章）**
+**表 A.9：第五编核心术语速查表之一：经典时空、并行与电路/参数化下界（第 11–12 章）**
 
 
 | 术语（中文 / English） | 数学定义与核心定理 | 结构与复杂度刻画 | Rust / Python 速查与反例 |
@@ -176,7 +160,7 @@
 
 
 
-**表 A.11：第五编核心术语速查表之二：计数、随机、交互证明与 PCP（第 14–15 章）**
+**表 A.10：第五编核心术语速查表之二：计数、随机、交互证明与 PCP（第 13–14 章）**
 
 
 | 术语（中文 / English） | 数学定义与核心定理 | 结构与复杂度刻画 | Rust / Python 速查与反例 |
@@ -192,7 +176,7 @@
 
 
 
-**表 A.12：第五编核心术语速查表之三：量子信息、量子算法与容错纠错（第 15 章）**
+**表 A.11：第五编核心术语速查表之三：量子信息、量子算法与容错纠错（第 15 章）**
 
 
 | 术语（中文 / English） | 数学定义与核心定理 | 结构与复杂度刻画 | Rust / Python 速查与反例 |
@@ -205,12 +189,12 @@
 | 稳定子码与 Knill–Laflamme Stabilizer Code / QEC | 纠错充要条件 $PE_a^\dagger E_b P = c_{ab}P$；Pauli 阿贝尔子群共同 $+1$ 特征空间 | 7-比特 Steane CSS 码与 2D 表面码同时纠正 $X, Y, Z$ 单比特错 | 经典重复码仅防比特翻转 $X$，无法抵御相位翻转 $Z$ |
 | Gottesman–Knill 与阈值定理 Gottesman–Knill / Threshold | 仅含 Clifford 门 $\{H,S,\mathrm{CNOT}\}$、计算基初态与 Pauli 测量的线路可在 $O(n^2T)$ 经典模拟；$p<p_{\mathrm{th}}$ 时级联压制逻辑错率 $p_L\le c^{-1}(cp)^{2^L}$ | Eastin–Knill 证单靠横截门无法通用，须借魔术态蒸馏补全非 Clifford 门 $T$ 实现通用容错 | 高度纠缠的 Clifford 线路（Bell/GHZ/Steane）本身无法超越经典 $\mathsf{BPP}$ |
 
-## 第六编：代数算法、编码理论与现代密码学（第 17–20 章）
+## 第六编：代数算法、编码理论与现代密码学（第 16–19 章）
 
 
 
 
-**表 A.13：第六编核心术语速查表之一：代数数论算法、信息论与纠错码（第 17–18 章）**
+**表 A.12：第六编核心术语速查表之一：代数数论算法、信息论与纠错码（第 16–17 章）**
 
 
 | 术语（中文 / English） | 数学定义与核心定理 | 结构与复杂度刻画 | Rust / Python 速查与反例 |
@@ -227,7 +211,7 @@
 
 
 
-**表 A.14：第六编核心术语速查表之二：现代密码原语、格密码与后量子前沿（第 19–20 章）**
+**表 A.13：第六编核心术语速查表之二：现代密码原语、格密码与后量子前沿（第 18–19 章）**
 
 
 | 术语（中文 / English） | 数学定义与核心定理 | 结构与复杂度刻画 | Rust / Python 速查与反例 |
@@ -242,3 +226,17 @@
 | LWE 与全同态加密 LWE / GSW FHE | 给定 $(A, As+e\bmod q)$ 与均匀分布不可区分；量子/经典归约至最坏格问题 | GSW 特征向量密文支持不对称乘法噪声增长，自举刷新噪声 | 噪声累计超过 $q/4$ 导致解密失败；Python 追踪 LWE/GSW 噪声演化 |
 | McEliece、SPHINCS+ 与同源 McEliece / SPHINCS+ / Isogeny | Classic McEliece 依托隐藏二元 Goppa 码随机译码困难性；SPHINCS+ 以无状态超树与 FORS 仅靠哈希安全；同源密码依托超奇异曲线图寻路 | 与格并列后量子四大路线：McEliece 公钥大/密文极短，SPHINCS+ 公钥短，SQIsign 签名极短 | SIDH/SIKE 因公开挠点像已被经典多项式攻破，新方案须严格无挠点泄露 |
 | 高级密码原语：ABE、FE 与 iO ABE / FE / iO | ABE 按属性策略解密且抗合谋；FE 仅解密得函数值 $f(x)$；不可区分混淆（iO）使等价同规模电路混淆分布不可区分 | JLS 基于四项标准假设构出 iO，作为密码枢纽可导出 FE、NIZK 与 $\mathsf{PPAD}$ 难解性 | 更强的虚拟黑盒混淆（VBB）对一般电路不可能存在；纯格后量子 iO 仍为前沿难题 |
+
+## 第七编：算术电路与张量复杂度（第 20 章）
+
+
+
+
+**表 A.14：第七编核心术语速查表（第 20 章）**
+
+
+| 术语（中文 / English） | 数学定义与核心定理 | 结构与复杂度刻画 | Python 速查与反例 |
+| --- | --- | --- | --- |
+| Baur–Strassen、VSBR 与移位偏导 Baur–Strassen / VSBR / SPD | 全梯度算术规模 $\le 5s$；次数 $d$、规模 $s$ 电路可压至深度 $O(\log d\log(sd))$；移位偏导秩刻画浅层电路维数 | 支撑齐次深度 $4$ 下界与幂和 $\Omega(n\log d)$ 紧下界 | Python 实测 $\det_3$ 与 $\operatorname{perm}_3$ 的 $\mathrm{SPD}_{1,1}$ 秩分别为 $65$ 与 $77$ |
+| 边界秩与 Schönhage 不等式 Border Rank / Schönhage | $\underline{R}(T)$ 为张量闭包最小秩；$\sum_a q_a P_a^\omega \le R_0$ 由直和三元循环张量积导得 | 给出 $\omega$ 的非平凡上界与激光法理论基石，衔接卷六·第 17–20 章 | $W$-张量 $R(W)=3$ 而 $\underline{R}(W)=2$；Strassen $2\times 2$ 秩 $7$、Laderman $3\times 3$ 秩 $23$ |
+| Mignon–Ressayre 与严格缩短 MR Bound / Strict Shortening | $\mathrm{dc}(\operatorname{perm}_n)\ge n^2/2$ 由 $A=J_n-nE_{nn}$ 处满秩 Hessian 证得；严格缩短将线性投影分离转化为展伸复杂度下界 | 绕开代数自然证明与出现障碍，构成 $\mathsf{VP}\neq\mathsf{VNP}$ 证明架构 | Python 核验 $n=2,3,4,5$ 时 $\operatorname{perm}_n(A)=0$ 且 $\mathrm{rank}\,\mathrm{Hess}=n^2$ |

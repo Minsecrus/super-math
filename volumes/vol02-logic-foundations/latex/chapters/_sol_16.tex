@@ -1,0 +1,163 @@
+% _sol_16.tex — 第二卷第 16 章习题全解
+
+\section*{第~16 章\texorpdfstring{\quad}{ }Lean 4/Mathlib 元理论、策略引擎与 AI 核验}
+
+\begin{solution}[\ref{ex:ch16-1}]
+  在 Lean~4 中，\texttt{decide} 要求可判定命题 \texttt{p} 具有 \texttt{Decidable p} 实例，并通过\textbf{内核自带的归约引擎}将布尔计算 \texttt{decide p} 逐 $\beta\delta\iota$-步化简为 \texttt{true}，最后构造证明项 \texttt{of\_decide\_eq\_true rfl}；整个过程不引入任何额外公理，仅依赖约数千行内核代码。
+
+  相比之下，\texttt{native\_decide} 会把表达式 \texttt{decide p} 编译为原生 C/LLVM 机器码并直接执行，若运行结果返回 \texttt{true}，便以公理形式（旧版为 \texttt{Lean.ofReduceBool}，本书所用版本为每次调用生成的专用公理）强行断言 \texttt{decide p = true}。由此产生的信任链大幅扩张：不仅包含 Lean 编译器前端、代码生成器、优化器、C 编译器与运行时内存系统，甚至若用户先前声明了不安全的 \texttt{@[implemented\_by]} 外部函数替换，便可直接在内核中证出 \texttt{False}（无需任何 \texttt{sorry}）。
+
+  典型示例：对 \texttt{theorem eq\_ok : (17 * 19 == 323) = true := by decide}，\texttt{\#print axioms eq\_ok} 输出空集（零公理）；若改用 \texttt{by native\_decide}，则输出中会多出一条名为 \texttt{eq\_ok.\_native.native\_decide.ax\_1\_1} 的公理（旧版显示为 \texttt{Lean.ofReduceBool}）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-2}]
+  固定定义域类型 $\alpha$、依值余域族 $\beta:\alpha\to\mathrm{Sort}\,v$ 以及两个函数 $f,g:\Pi_{x:\alpha}\beta(x)$，假设逐点相等 $h:\forall x:\alpha,\; f(x)=g(x)$。在函数空间 $F\coloneqq\Pi_{x:\alpha}\beta(x)$ 上定义逐点相等关系：
+  \[
+    R(u, v) \;\coloneqq\; \forall x:\alpha,\; u(x) = v(x).
+  \]
+  构造商类型 $Q\coloneqq\mathrm{Quot}\,R$。定义求值函数 $\mathrm{extApp} : Q \to (\Pi_{x:\alpha}\beta(x))$：
+  \[
+    \mathrm{extApp} \;\coloneqq\; \lambda q.\;\lambda x.\;\mathrm{Quot.lift}\,\bigl(\lambda u.\,u(x)\bigr)\,\bigl(\lambda u\,v\,e.\;e(x)\bigr)\,q.
+  \]
+  检查两项要素：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 证明义务 $\lambda u\,v\,e.\,e(x)$ 类型为 $R(u,v)\to u(x)=v(x)$，直接成立，故 $\mathrm{extApp}$ 合法且满足计算等式 $\mathrm{extApp}(\mathrm{Quot.mk}\,R\,u) \equiv \lambda x.\,u(x) \equiv u$（由 $\eta$-等式）。
+    \item 由公理 \texttt{Quot.sound} 作用于 $h:R(f,g)$，立即得到 $\mathrm{Quot.mk}\,R\,f = \mathrm{Quot.mk}\,R\,g$。
+  \end{enumerate}
+  对两端施加 \texttt{congrArg extApp}，即得
+  \[
+    f \;\equiv\; \mathrm{extApp}(\mathrm{Quot.mk}\,R\,f) \;=\; \mathrm{extApp}(\mathrm{Quot.mk}\,R\,g) \;\equiv\; g.
+  \]
+  全过程仅调用 \texttt{Quot.sound}（附 Lean~4 标准库核心定义 \texttt{Quot.mk}/\texttt{Quot.lift} 及 $\eta$-相等），未使用 \texttt{propext} 或 \texttt{Classical.choice}。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-3}]
+  非直谓命题宇宙 \texttt{Prop} 之所以曾引发历史上的不相容担忧，是因为若允许从 \texttt{Prop} 向 \texttt{Type} 自由作大消去（例如在经典系统里把存在性证明中的见证元直接提取出来），便会与强选择或排中律冲突（如 Coq 早期 Berardi 悖论）。然而在 Lean~4 中，集合论模型清晰验证了 \texttt{Quot.sound}、\texttt{propext}、\texttt{Classical.choice} 与非直谓 \texttt{Prop} 完全相容：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 将 \texttt{Prop}（即 \texttt{Sort 0}）解释为二元集合 $\Omega\coloneqq\{\emptyset, \{\emptyset\}\}$（分别代表假与真），每个命题 $P:\mathrm{Prop}$ 解释为真值 $\llbracket P\rrbracket\in\Omega$；若 $P$ 为真（$\llbracket P\rrbracket=\{\emptyset\}$），则其居民集合只有唯一元素 $\emptyset$（\textbf{证明无关性}天然满足）。
+    \item 非直谓全称量化 $\forall x:A,\,P(x)$ 解释为真值：若对所有 $a\in\llbracket A\rrbracket$ 均有 $\llbracket P(a)\rrbracket=\{\emptyset\}$ 则为 $\{\emptyset\}$，否则为 $\emptyset$；因为不管 $A$ 居于多高的宇宙 $V_{\kappa_u}$，该真值永远仍落入二元集 $\Omega$ 内。
+    \item \textbf{\texttt{propext}}：若 $P\leftrightarrow Q$，则在 $\Omega$ 中二者同为 $\emptyset$ 或同为 $\{\emptyset\}$，故相等。
+    \item \textbf{\texttt{Quot.sound}}：商类型 $\mathrm{Quot}\,r$ 解释为集合 $\llbracket A\rrbracket$ 按 $r$ 生成之等价关系的商集 $\llbracket A\rrbracket/\sim$；因为 \texttt{Quot.lift} 只要求输出函数在等价类上常数，该商映射良定义，且 $r(a,b)\implies [a]=[b]$ 严格成立。
+    \item \textbf{\texttt{Classical.choice}}：$\mathrm{Nonempty}\,A$ 解释为命题“$\llbracket A\rrbracket\neq\emptyset$”；元理论 ZFC 的选择公理给出从非空集合族选取元素的函数 $\mathrm{ch}(\llbracket A\rrbracket)\in\llbracket A\rrbracket$；同时因析取与存在命题禁止向 \texttt{Type} 大消去，且 \texttt{Classical.choice} 只从 \texttt{Nonempty} 抽取某\emph{未指定}元素而非解包任意构造性存在见证，模型绝不出现任何矛盾。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-4}]
+  \textbf{案例 (a)：空集合/弱量化漂移}。AI 自动形式化“存在无穷多个素数”时，常见错误声明为：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 错误版 1：\texttt{theorem inf\_primes : forall n : Nat, exists p, p > n -> Nat.Prime p}（把合取 $\land$ 误写成蕴涵 $\to$。只需取 $p=0$，对所有 $n$ 均有 $0>n$ 为假，蕴涵空真，用 \texttt{omega} 即可直接导出假定理）。
+    \item 错误版 2：\texttt{theorem foo (p : Nat) (h : p < 0) : ...}（前提自相矛盾，空真通过）。
+    \item \textbf{修正版}：\texttt{theorem inf\_primes : forall n : Nat, exists p, p > n /\ Nat.Prime p}（或用 Mathlib 集合无限性 \texttt{Set.Infinite \{p : Nat | Nat.Prime p\}}）。
+  \end{itemize}
+  \textbf{案例 (b)：退化代数实例与类型类失配}。AI 自动形式化“每个有限整环均为域”或“非平凡环中 $1\neq 0$”时，常见错误声明：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 错误版：\texttt{theorem unit\_ne\_zero (R : Type) [CommRing R] : (1 : R) != 0}——漏掉了 \texttt{[Nontrivial R]}（零环中 $1=0$，要么不可证，要么 AI 在误加 \texttt{h : (1 : R) != 0} 后写成同义反复）；另一类错误是在证明目标前私自构造一个单元素群 \texttt{Unit} 的具体实例充当“任意有限群”。
+    \item \textbf{修正版}：显式约束非平凡性与类型类变量绑定：\texttt{theorem finite\_domain\_is\_field (R : Type u) [CommRing R] [IsDomain R] [Finite R] : IsField R}（结论须写成命题 \texttt{IsField R}，而 \texttt{Field R} 是数据，不能作 \texttt{theorem} 的结论；确保 \texttt{R} 是全称泛化参数且含 \texttt{[IsDomain R]}，该实例内置 \texttt{exists\_pair\_ne} 即 $0\neq 1$），并在审计时人工核验全部隐式参数未被局部实例覆盖。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-5}]
+  \textbf{(1) 证明有理 Farkas 引理（Fourier--Motzkin 消元法）}：记不等式组为 $\ell_i(\vec x) \coloneqq \vec a_i^\top \vec x - b_i \le 0$（$i=1,\dots,m$），且每个 $\ell_i$ 为 $\Q$-系数仿射函数。对变元数 $n$ 作归纳，证明：若 $\{\ell_i(\vec x)\le 0\}_{i=1}^m$ 在 $\Q^n$ 中无解，则存在非负有理系数 $y_1,\dots,y_m\in\Q_{\ge 0}$，使得恒等式
+  \[
+    \sum_{i=1}^m y_i \ell_i(\vec x) \;\equiv\; c \quad\text{（常函数，即 } A^\top\vec y = \vec 0\text{）且 } c = -\vec y^\top\vec b > 0,
+  \]
+  从而 $\vec y^\top\vec b < 0$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{基础步 $n=0$}：所有 $\ell_i$ 均为常数 $-b_i$。因系统无解，必存在某个 $i_0$ 使 $-b_{i_0} > 0$（即 $b_{i_0}<0$）。取 $y_{i_0}=1$、其余 $y_i=0$，立得 $\sum_i y_i\ell_i = -b_{i_0} > 0$。
+    \item \emph{归纳步 $n-1\Rightarrow n$}（按末变元 $x_n$ 消元）：按 $x_n$ 系数符号将指标集 $\{1,\dots,m\}$ 划分为三类：$P=\{i : a_{in}>0\}$、$N=\{j : a_{jn}<0\}$、$Z=\{k : a_{kn}=0\}$。将正/负不等式归一化为 $x_n \le u_i(\vec x')$（$i\in P$，其中 $u_i=-\ell_i/a_{in}+x_n$，即 $\ell_i/a_{in} \le 0$）与 $x_n \ge l_j(\vec x')$（$j\in N$，即 $\ell_j/(-a_{jn})\le 0$）。构造消元后的 $(n-1)$-变元系统：保留所有 $k\in Z$ 的 $\ell_k(\vec x')\le 0$，以及对每对 $(i,j)\in P\times N$ 形成非负线性组合
+    \[
+      \widetilde{\ell}_{i,j}(\vec x') \;\coloneqq\; \frac{1}{a_{in}}\ell_i(\vec x) + \frac{1}{-a_{jn}}\ell_j(\vec x) \;\le\; 0
+    \]
+    （其 $x_n$ 系数恰消去为 $0$）。显然新系统在 $\Q^{n-1}$ 上必然无解（否则任一解 $\vec x'$ 满足 $\max_{j\in N} l_j(\vec x') \le \min_{i\in P} u_i(\vec x')$，因 $\Q$ 稠密/有序必可选取 $x_n\in\Q$ 构成原系统之解，矛盾）。
+    应用归纳假设于新系统，得非负有理乘子 $w_k\ge 0$（$k\in Z$）与 $w_{i,j}\ge 0$（$(i,j)\in P\times N$）使 $\sum_{k\in Z} w_k\ell_k + \sum_{i,j} w_{i,j}\widetilde{\ell}_{i,j} \equiv c > 0$。展开 $\widetilde{\ell}_{i,j}$ 即得原不等式的非负有理组合系数 $y_k=w_k,\; y_i=\sum_{j\in N} w_{i,j}/a_{in},\; y_j=\sum_{i\in P} w_{i,j}/(-a_{jn})\ge 0$，满足 $\sum_{i=1}^m y_i\ell_i(\vec x)\equiv c>0$。
+  \end{itemize}
+
+  \textbf{(2) \texttt{linarith} 内核证明项重构}：当目标为反证一组假设 $h_1:\ell_1(\vec x)\le 0,\dots,h_m:\ell_m(\vec x)\le 0$（严格不等式 $<$ 同理）时，外部过程算出证书 $y_1,\dots,y_m\in\Q_{\ge 0}$（常通分转为正整数 $c_i\in\N_{>0}$），然后向 Lean~4 内核仅提交一段极短证明项：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 对每个 $c_i > 0$，由单调性引理证得 $c_i\cdot\ell_i(\vec x)\le 0$，累加得 $h_{\mathrm{sum}} : \sum_{i=1}^m c_i\ell_i(\vec x) \le 0$；
+    \item 由环正规化策略（\texttt{ring}-式等式证明）证得 $h_{\mathrm{id}} : \sum_{i=1}^m c_i\ell_i(\vec x) = C$（其中 $C>0$ 为具体有理常数）；
+    \item 改写得 $C \le 0$，最后由具体常数判定 \texttt{norm\_num} 导出 \texttt{False}。
+  \end{enumerate}
+  可见寻找 $\vec y$ 的复杂运算完全被排除在 TCB 之外，内核只检验线性恒等式与正数非负性。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-6}]
+  下面 Python 脚本实现多文件静态源码扫描与定理依赖有向图传递公理闭包审计器 \texttt{audit\_lean\_project}，精确定位间接引入 \texttt{sorryAx}、自定义 \texttt{axiom} 与 \texttt{native\_decide} 的调用链。
+\begin{pythoncode}
+import re
+from collections import deque
+
+ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
+PATTERNS = {
+    "sorry": r"\bsorry\b",
+    "native_decide": r"\bnative_decide\b",
+    "axiom_decl": r"^\s*axiom\s+(\w+)",
+    "partial_def": r"^\s*partial\s+",
+    "unsafe_def": r"^\s*unsafe\s+",
+}
+
+def find_chain(graph, start, targets):
+    # BFS shortest dependency path from theorem `start` to any disallowed axiom in `targets`
+    q = deque([(start, [start])])
+    seen = {start}
+    while q:
+        node, path = q.popleft()
+        if node in targets:
+            return path
+        for nxt in graph.get(node, []):
+            if nxt not in seen:
+                seen.add(nxt)
+                q.append((nxt, path + [nxt]))
+    return None
+
+def audit_lean_project(files_dict, dep_graph, declared_axioms, targets):
+    reports = []
+    # 1. Static source scan
+    for fname, src in files_dict.items():
+        for lineno, line in enumerate(src.splitlines(), 1):
+            code = line.split("--", 1)[0]
+            for tag, pat in PATTERNS.items():
+                if re.search(pat, code):
+                    reports.append(f"[SRC] {fname}:{lineno}: detected {tag}")
+    # 2. Transitive axiom closure check via BFS
+    disallowed = set(declared_axioms) - ALLOWED
+    for thm in targets:
+        # Collect all reachable axioms
+        bad_found = set()
+        stack = [thm]
+        visited = set()
+        while stack:
+            cur = stack.pop()
+            if cur in visited: continue
+            visited.add(cur)
+            if cur in disallowed:
+                bad_found.add(cur)
+            for nxt in dep_graph.get(cur, []):
+                stack.append(nxt)
+        if bad_found:
+            for ax in sorted(bad_found):
+                chain = find_chain(dep_graph, thm, {ax})
+                reports.append(f"[DEP] {thm}: illegal axiom {ax} via {' -> '.join(chain)}")
+        else:
+            reports.append(f"[OK]  {thm}: axiom closure within whitelist")
+    return reports
+
+files = {
+    "Core.lean": "theorem lem_a : True := by trivial\n",
+    "Helper.lean": "theorem lem_b : 1 + 1 = 2 := by sorry\n",
+    "Main.lean": "theorem target_clean : True := lem_a\ntheorem target_dirty : 1 + 1 = 2 := lem_b\ntheorem target_nd : (3==3)=true := by native_decide\n",
+}
+dep_graph = {
+    "target_clean": ["lem_a"],
+    "lem_a": ["propext"],
+    "target_dirty": ["lem_b"],
+    "lem_b": ["sorryAx"],
+    "target_nd": ["Lean.ofReduceBool"],
+}
+all_axioms = {"propext", "Quot.sound", "Classical.choice", "sorryAx", "Lean.ofReduceBool"}
+
+for line in audit_lean_project(files, dep_graph, all_axioms, ["target_clean", "target_dirty", "target_nd"]):
+    print(line)
+\end{pythoncode}
+  运行结果显示，脚本准确放行 \texttt{target\_clean}，并对 \texttt{target\_dirty} 输出 \texttt{target\_dirty -> lem\_b -> sorryAx} 完整违规调用链，对 \texttt{target\_nd} 输出 \texttt{target\_nd -> Lean.ofReduceBool} 报警。
+\end{solution}

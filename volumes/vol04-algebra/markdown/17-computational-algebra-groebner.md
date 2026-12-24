@@ -290,7 +290,7 @@ $$
 
 ## 17.3 有限域上的多项式分解与微分域算法
 
-数域整基、Dedekind 判据、Round 2、Hermite 标准形、素理想分解与 ${\mathbb{Z}}[x]$ 上 LLL 多项式时间分解算法已整体迁至卷十·第 4 章。
+数域整基、Dedekind 判据、Round 2、Hermite 标准形、素理想分解与 ${\mathbb{Z}}[x]$ 上 LLL 多项式时间分解算法已整体迁至卷六·第 4 章。
 
 ### 17.3.1 有限域上的分解：无平方、不同次与 Berlekamp
 
@@ -361,7 +361,7 @@ $$
 
 步骤 (iv) 在最坏情形下要检查 $2^{r-1}$ 个子集。$x^4 - 10x^2 + 1$（$\sqrt2 + \sqrt3$ 的极小多项式）在 ${\mathbb{Q}}$ 上不可约，但其 Galois 群 $({\mathbb{Z}}/2)^2$ 不含 $4$-轮换，故模每个不整除判别式 $2^{14}\cdot3^2$ 的素数都至少有两个不可约因子（模 $2$、$3$ 时它分别是 $(x + 1)^4$ 与 $(x^2 + 1)^2$）；对 $m$ 个互异素数的平方根之和的极小多项式（次数 $2^m$，Galois 群 $({\mathbb{Z}}/2)^m$），模每个不整除判别式的素数 $p$ 都至少有 $2^{m-1}$ 个因子，重组的代价关于次数是指数的。
 
-（为消除上述指数级重组瓶颈，LLL 多项式时间分解算法见卷十·第 4 章。）
+（为消除上述指数级重组瓶颈，LLL 多项式时间分解算法见卷六·第 4 章。）
 
 ### 17.3.3 微分域与 Risch 符号积分算法
 
@@ -560,8 +560,8 @@ print(f"r=2, q^d=25: failure rate {fails / N:.4f}, exact {1 / 25**2 + (24 / 25)*
 > [!NOTE] 分类账本与跨章联系：计算代数
 > - **理想的完全不变量**。取定单项式序，理想 $I \subseteq k[x_1, \dots, x_n]$ 由其约化 Gröbner 基完全确定（定理 17.22）；$I = J$、$I \subseteq J$、$f \in I$ 都化为正规形计算。标准单项式给出 $S/I$ 的基与 Hilbert 函数，从而给出维数与次数（第 9.3 节）；零维时，交换矩阵族 $(m_{x_1}, \dots, m_{x_n})$ 的联合特征值就是 $V(I)$ 的点（命题 17.29）。$n = 1$ 时不变量是首一的 $\gcd$，线性情形是简化行阶梯形。
 > - **实半代数集**。适配于 $\mathcal F$ 的柱形代数分解把 ${\mathbb{R}}^n$ 按 $\mathcal F$ 的符号条件分类；Tarski–Seidenberg 定理即量词消去，它支撑第 8.3 节的转移原理与 Hilbert 第 17 问题，二次方程的消去实例见卷二·第 1 章，平方和证书的半定规划方法见卷十·第 11 章。
-> - **数域与整数格**。次数与判别式不是数域的完全不变量（见卷十·第 4 章）。素数 $p$ 的分解型由 ${\mathbb{F}}_p$-代数 ${\mathcal{O}}_K/p{\mathcal{O}}_K$ 决定；$p \nmid [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$ 时由 $f \bmod p$ 读出（卷六·第 1.2 节），否则由 Dedekind 判据、Round 2 与行 Hermite 标准形（卷十·第 4 章）求 $p$-极大序与规范整基。
-> - **多项式分解与符号积分**。有限域上无平方多项式的不可约因子个数等于 Berlekamp 子代数的维数 $n - \operatorname{rank}(Q - I)$，不同次分解对应 Frobenius 轮换型（第 7.3、8.1 节）；经 Hensel 提升后，LLL 格基约化将 ${\mathbb{Z}}[x]$ 上的因子重组化为多项式时间算法（卷十·第 4 章）。微分域上，Liouville 定理与 Risch 算法（定理 17.45）延续第 8.1 节的 Picard–Vessiot 框架，将初等函数的不定积分归结为有理函数约化、结式与 Risch 微分方程。
+> - **数域与整数格**。次数与判别式不是数域的完全不变量（见卷六·第 4 章）。素数 $p$ 的分解型由 ${\mathbb{F}}_p$-代数 ${\mathcal{O}}_K/p{\mathcal{O}}_K$ 决定；$p \nmid [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$ 时由 $f \bmod p$ 读出（卷六·第 1.2 节），否则由 Dedekind 判据、Round 2 与行 Hermite 标准形（卷六·第 4 章）求 $p$-极大序与规范整基。
+> - **多项式分解与符号积分**。有限域上无平方多项式的不可约因子个数等于 Berlekamp 子代数的维数 $n - \operatorname{rank}(Q - I)$，不同次分解对应 Frobenius 轮换型（第 7.3、8.1 节）；经 Hensel 提升后，LLL 格基约化将 ${\mathbb{Z}}[x]$ 上的因子重组化为多项式时间算法（卷六·第 4 章）。微分域上，Liouville 定理与 Risch 算法（定理 17.45）延续第 8.1 节的 Picard–Vessiot 框架，将初等函数的不定积分归结为有理函数约化、结式与 Risch 微分方程。
 > - **跨卷接口**。结式与 Bézout 计数见第 11 章；有限域变换、求值码与格基约化分别见卷九·第 16、17、19 章；乘法矩阵的数值特征值计算见卷十·第 2 章。
 
 ## 本章习题
@@ -576,3 +576,5 @@ print(f"r=2, q^d=25: failure rate {fails / N:.4f}, exact {1 / 25**2 + (24 / 25)*
     （乘积判据）设 $f, g \in S$ 非零，$\operatorname{LC}(f) = \operatorname{LC}(g) = 1$，且 $\operatorname{LM}(f)$ 与 $\operatorname{LM}(g)$ 互素。(a) 记 $f = \operatorname{LM}(f) + f'$，$g = \operatorname{LM}(g) + g'$。证明 $S(f, g) = f'g - g'f$，且当 $f', g'$ 都非零时 $f'g$ 与 $g'f$ 的多重次数不同；由此 $S(f, g)$ 关于 $\{f, g\}$ 有标准表示。(b) 设 $f_1, \dots, f_n \in k[x_1, \dots, x_n]$ 关于某个单项式序满足 $\operatorname{LM}(f_i) = x_i^{d_i}$，$d_i \ge 1$。证明 $\{f_1, \dots, f_n\}$ 是 $I = (f_1, \dots, f_n)$ 的 Gröbner 基，且 $\dim_kS/I = d_1\cdots d_n$。(c) 设 $k$ 代数闭，在 (b) 的条件下证明 $V(I)$ 至多有 $d_1\cdots d_n$ 个点。（提示：$V(I)$ 中互异的点给出 $S/I$ 上线性无关的赋值泛函。）
 5. **17.5** **[编程]**
     用 SymPy 实现 Zassenhaus 方法：对首一无平方因子的 $f \in {\mathbb{Z}}[x]$，选取奇素数 $p \nmid \operatorname{disc}(f)$，在 ${\mathbb{F}}_p$ 上分解 $\bar f$（可调用第 17.4 节的不同次分解与等次分解），按定理 17.42 把因子提升到模 $p^k$，使 $p^k$ 大于正文系数界的两倍，再对因子子集重组试除。(a) 对 $x^4 + 1$ 与 $x^4 + 4$ 取 $p = 3$，复现例 17.43。(b) 对 $(x^3 + x + 1)(x^3 - x + 1)(x^2 + 3)$ 与 $x^4 - 10x^2 + 1$ 运行，并与 `sympy.factor_list` 对照。(c) 对 $x^4 - 10x^2 + 1$ 统计每个素数 $p < 200$（$p \nmid \operatorname{disc}$）下模 $p$ 的不可约因子个数，说明重组步骤为何不能省略。
+6. **17.6** **[进阶]**
+    （饱和理想与 Rabinowitsch 消元算法）设 $I \subseteq S = k[x_1, \dots, x_n]$ 为理想，$g \in S$，饱和理想定义为 $I : g^\infty \coloneqq \bigcup_{m \ge 1} (I : g^m)$。(a) 证明在 $S[t]$（$t$ 为新变元）中，$I : g^\infty = (I + (1 - tg)) \cap S$，并说明当 $k$ 代数闭时 $V(I : g^\infty)$ 是 $V(I) \setminus V(g)$ 的 Zariski 闭包（提示：对 (a) 的反包含，在 $h \in (I + (1 - tg)) \cap S$ 的表示中代入 $t = 1/g$ 后去分母）。(b) 证明由于 $S$ 是 Noether 环，升链 $I : g \subseteq I : g^2 \subseteq \cdots$ 必在有限步稳定。(c) 对 $I = (x^2y, xy^2 - x^2) \subseteq k[x, y]$，分别显式计算 $I : x^m$ 与 $I : y^m$（$m = 1, 2, 3$），确定 $I : x^\infty$ 与 $I : y^\infty$，并用 (a) 的消元公式与几何零点集加以验证。

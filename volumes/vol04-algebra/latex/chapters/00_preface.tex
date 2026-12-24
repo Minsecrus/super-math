@@ -22,7 +22,7 @@
   left=9pt, right=9pt, top=6pt, bottom=6pt,
   before skip=0pt, after skip=8pt
 ]
-  \noindent 代数学的内容分布在许多传统分支中：线性代数与群论讲对称，环与模讲结构，域论讲方程，交换代数与代数几何讲多项式方程组的解集，李理论讲连续对称（数论、椭圆曲线与模形式已按 ADR-0001 迁入卷六《超级数论》）。这些分支各有记号与习惯，而它们共用的工具——泛性质、分类不变量、上同调障碍与对偶——往往分散在不同教材中。作为《超级数学》第四卷，本书直接调用第一卷《超级范畴论》的泛性质、伴随、阿贝尔范畴与 Topos 语言，综合 40 部开放获取原著，沿“对称、分类、几何对偶与计算形式化”主线组织为六编 18 章，并为每章配以 Lean 4 形式化与 SymPy 符号计算镜像；全部原典出处与跨卷接口集中于附录~B。
+  \noindent 代数学的内容分布在许多传统分支中：线性代数与群论讲对称，环与模讲结构，域论讲方程，交换代数与代数几何讲多项式方程组的解集，李理论讲连续对称（数论、椭圆曲线与模形式已按 ADR-0001 迁入卷六《超级数论》）。这些分支各有记号与习惯，而它们共用的工具——泛性质、分类不变量、上同调障碍与对偶——往往分散在不同教材中。作为《超级数学》第四卷，本书直接调用第一卷《超级范畴论》的泛性质、伴随、阿贝尔范畴与 Topos 语言，综合 28 部开放获取原著（含第七编 4 部核心原典），沿“对称、分类、几何对偶与计算形式化”主线组织为七编 22 章，并为每章配以 Lean 4 形式化与 SymPy 符号计算镜像；全部原典出处与跨卷接口集中于附录~B。
 \end{tcolorbox}
 
 % --- 中段双栏编辑网格 ---
@@ -38,6 +38,7 @@
   \item \textbf{交换代数与现代代数几何（第~9--12 章）}：融合 \textbf{Gathmann}、\textbf{Milne}（交换代数、平展上同调）、\textbf{The Stacks Project} 与 \textbf{Ravi Vakil}（\emph{The Rising Sea}）；原第~11 章代数数论已迁入卷六。
   \item \textbf{李理论、代数群与量子群（第~13--15 章）}：依托 \textbf{Etingof}（李群与李代数、量子群）与 \textbf{Milne}（李代数与代数群、\emph{Algebraic Groups}）。
   \item \textbf{同伦代数、计算代数与形式化（第~16--18 章）}：汇集 \textbf{Loday--Vallette}（\emph{Algebraic Operads}）与 \textbf{Avigad--Massot}（\emph{Mathematics in Lean}）；原第~18 章椭圆曲线/模形式与数域算法已迁入卷六。
+  \item \textbf{代数组合、丛代数与高阶代数几何（第~19--22 章）}：整合 \textbf{Grinberg--Reiner}（对称函数 Hopf 代数）、\textbf{Fomin--Williams--Zelevinsky}（丛代数）、\textbf{Clausen--Scholze}（凝缩数学）与 \textbf{Mazza--Voevodsky--Weibel}（动机上同调），贯通组合 Hodge 理论、Soergel 双模、高阶 $K$-理论与导出/谱代数几何。
 \end{itemize}
 
 \subsection*{二、四色卡片与每章结构}
@@ -88,7 +89,7 @@
 \vspace{5pt}
 
 % --- 底栏通栏推荐阅读路线表 ---
-\noindent{\normalsize\bfseries\color{PrimaryNavy} 三套推荐阅读路线}\par
+\noindent{\normalsize\bfseries\color{PrimaryNavy} 四套推荐阅读路线}\par
 \vspace{3pt}
 \noindent
 \begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
@@ -97,7 +98,8 @@
   \midrule
   代数主干（全卷主线） & 第 1--5 章 $\to$ 第 7、9 章 $\to$ 第 13 章 & 标准型与二次型、群与表示、环与模、Galois 理论、交换代数与李代数的基本框架 \\
   算术与几何 & 第 5--7 章 $\to$ 第 9--12 章 $\to$ 卷六·第 3 章 & 同调工具、概形与上同调、Weil 猜想及跨卷对接椭圆曲线 \\
-  表示、李理论与形式化 & 第 3--4、6 章 $\to$ 第 13--16 章 $\to$ 第 17--18 章 & 箭图与 Hochschild 上同调、最高权理论、量子群与 Koszul 对偶、Gröbner 基与 Lean 4 形式化 \\
+  表示、李理论与形式化 & 第 3--4、6 章 $\to$ 第 13--16 章 $\to$ 第 17--20 章 & 箭图与 Hochschild 上同调、最高权理论、量子群与 Koszul 对偶、Gröbner 基、Lean 4、代数组合与丛/KL 理论 \\
+  高阶代数几何前沿 & 第 5、11--12、16 章 $\to$ 第 21--22 章 & 高阶 $K$-理论、导出与谱代数几何、凝缩数学、动机上同调与 $\mathbb{A}^1$-同伦论 \\
   \bottomrule
 \end{tabularx}
 

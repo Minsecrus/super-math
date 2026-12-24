@@ -3027,9 +3027,9 @@ Grover M=2 k=1: [0.5, 0.5, -0.5, -0.5] p=0.50
 
 ### 16.1
 
-在 $\mathbb{F}_{17}^\times$（阶 $16$）中计算 $2$ 的幂次：$2^1=2, 2^2=4, 2^4=16\equiv -1\pmod{17}$，进而 $2^8\equiv (-1)^2=1\pmod{17}$。因 $8$ 的真因子仅为 $1,2,4$ 且对应幂次皆不为 $1$，故 $\operatorname{ord}_{17}(2)=8$。于是 $\omega=2^2=4$ 满足 $\omega^2=16\equiv -1\neq 1$ 而 $\omega^4=1$，阶恰为 $4$。
+在 $\mathbb{F}_{17}^\times$（阶 $16$）中计算 $2$ 的幂次：$2^1=2,\ 2^2=4,\ 2^4=16\equiv -1\pmod{17}$，进而 $2^8\equiv (-1)^2=1\pmod{17}$。因 $8$ 的真因子仅为 $1,2,4$ 且对应幂次皆不为 $1$，故 $\operatorname{ord}_{17}(2)=8$。于是 $\omega=2^2=4$ 满足 $\omega^2=16\equiv -1\neq 1$ 而 $\omega^4=1$，阶恰为 $4$。
 
-对向量 $a=(1,2,0,3)$ 按 $\widehat{a}_k=\sum_{j=0}^3 a_j 4^{jk}\bmod 17$（注意 $4^0=1, 4^1=4, 4^2=16\equiv -1, 4^3=13$）逐项求值：
+对向量 $a=(1,2,0,3)$ 按 $\widehat{a}_k=\sum_{j=0}^3 a_j 4^{jk}\bmod 17$（注意 $4^0=1,\ 4^1=4,\ 4^2=16\equiv -1,\ 4^3=13$）逐项求值：
 
 $$
 \begin{aligned}
@@ -3055,6 +3055,183 @@ $$
 $$
 
 故 $u$ 自动落在标准区间 $[0, M-1]$ 内，无需对 $M=p_1 p_2$ 取模。其次验证同余：$u \equiv r_1 + 0 = r_1\pmod{p_1}$；模 $p_2$ 时 $u \equiv r_1 + p_1(r_2 - r_1)p_1^{-1} \equiv r_1 + (r_2 - r_1) = r_2\pmod{p_2}$。由 CRT 唯一性，$u$ 必是所求唯一解。
+
+### 16.3
+
+在 $\mathbb{F}_7^\times$ 中：$3^1=3,\ 3^2=2,\ 3^3=6\equiv -1,\ 3^6\equiv 1\pmod 7$，故 $\zeta=3$ 的阶恰为 $6$，$\omega=\zeta^2=2$ 的阶恰为 $3$。按命题 16.4 准备 $\zeta^{j^2}\bmod 7$（$j=0,1,2$）：$\zeta^0=1,\ \zeta^1=3,\ \zeta^4\equiv 4\pmod 7$；以及 $\zeta^{-d^2}\bmod 7$（$d=0,1,2$）：$\zeta^0=1,\ \zeta^{-1}=5,\ \zeta^{-4}=2\pmod 7$。于是调制序列 $u = (1\cdot 1,\, 2\cdot 3,\, 4\cdot 4)\bmod 7 = (1, 6, 2)$。计算卷积和 $s_k = \sum_{j=0}^2 u_j \zeta^{-(k-j)^2}\bmod 7$ 并乘以 $\zeta^{k^2}\bmod 7$：
+
+$$
+\begin{aligned}
+\widehat{a}_0 &= 1\cdot (1\cdot 1 + 6\cdot 5 + 2\cdot 2) = 1\cdot 35 \equiv 0 \pmod 7, \\
+  \widehat{a}_1 &= 3\cdot (1\cdot 5 + 6\cdot 1 + 2\cdot 5) = 3\cdot 21 \equiv 0 \pmod 7, \\
+  \widehat{a}_2 &= 4\cdot (1\cdot 2 + 6\cdot 5 + 2\cdot 1) = 4\cdot 34 \equiv 4\cdot 6 \equiv 3 \pmod 7.
+\end{aligned}
+$$
+
+直接代入定义核对：$\widehat{a}_0 = 1+2+4=7\equiv 0$；$\widehat{a}_1 = 1 + 2\cdot 2 + 4\cdot 4 = 21\equiv 0$；$\widehat{a}_2 = 1 + 2\cdot 4 + 4\cdot 2 = 17\equiv 3\pmod 7$。两组结果完全一致。
+
+### 16.4
+
+令 $A(X) = 1 - X - X^2$，$B_0(X) = 1$，按 $B_{k+1} = B_k(2 - A B_k)\bmod X^{2^{k+1}}$ 逐步展开：
+
+- $k = 0$（模 $X^2$）：$2 - A B_0 = 1 + X + X^2 \equiv 1 + X\pmod{X^2}$，故 $B_1(X) = 1 + X$。
+- $k = 1$（模 $X^4$）：$A B_1 = (1 - X - X^2)(1 + X) = 1 - 2X^2 - X^3$，故 $2 - A B_1 = 1 + 2X^2 + X^3$，乘以 $B_1 = 1 + X$ 并模 $X^4$ 得
+
+$$
+B_2(X) = (1 + X)(1 + 2X^2 + X^3) \equiv 1 + X + 2X^2 + 3X^3 \pmod{X^4}.
+$$
+- $k = 2$（模 $X^8$）：先算 $A B_2 = (1 - X - X^2)(1 + X + 2X^2 + 3X^3) = 1 - 5X^4 - 3X^5$，于是 $2 - A B_2 = 1 + 5X^4 + 3X^5$。相乘并模 $X^8$ 得
+
+$$
+\begin{aligned}
+B_3(X) &= (1 + X + 2X^2 + 3X^3)(1 + 5X^4 + 3X^5) \bmod X^8 \\
+           &= 1 + X + 2X^2 + 3X^3 + 5X^4 + (5+3)X^5 + (10+3)X^6 + (15+6)X^7 \\
+           &= 1 + X + 2X^2 + 3X^3 + 5X^4 + 8X^5 + 13X^6 + 21X^7,
+\end{aligned}
+$$
+
+  系数恰好为前 $8$ 项 Fibonacci 数 $1, 1, 2, 3, 5, 8, 13, 21$。
+
+### 16.5
+
+因 $A(0) = 1$，记 $H(X) \coloneqq A(X) - 1$（$H(0) = 0$）。在形式幂级数环 $\mathbb{F}[[X]]$（$\mathrm{char}(\mathbb{F}) = 0$ 或 $> n$ 使 $1, 2, \dots, n-1$ 均可逆）上，对常数项为 $1$ 的幂级数 $G$ 可在 $O(M(m))$ 时间内计算截断对数 $\log G \bmod X^m \coloneqq \int_0^X \bigl(G'(t)\cdot G(t)^{-1}\bmod t^{m-1}\bigr)\,\mathrm{d} t$（调用定理 16.9(1) 求 $G^{-1}$）。
+
+置 $G_0(X) \coloneqq 1$，考虑 Newton 迭代：
+
+$$
+G_{k+1}(X) \coloneqq G_k(X)\bigl(1 + H(X) - \log G_k(X)\bigr) \bmod X^{2^{k+1}}
+  \qquad (k = 0, 1, \dots).
+$$
+
+用归纳法证明 $G_k(X) \equiv \exp(H(X))\pmod{X^{2^k}}$：基础步 $k = 0$ 时 $G_0(0) = 1 = \exp(H)(0)$。归纳步设 $G_k = \exp(H) + X^{2^k} E$，即 $G_k \cdot \exp(-H) = 1 + X^{2^k} \tilde E$。两边取形式对数（注意 $\log(1 + u) = u - \frac{u^2}{2} + \cdots$）：
+
+$$
+\log G_k - H = \log(1 + X^{2^k}\tilde E) \equiv X^{2^k}\tilde E \pmod{X^{2^{k+1}}}.
+$$
+
+因此 $1 + H - \log G_k \equiv 1 - X^{2^k}\tilde E \pmod{X^{2^{k+1}}}$，代入迭代式得
+
+$$
+G_{k+1} \equiv \exp(H)\,(1 + X^{2^k}\tilde E)(1 - X^{2^k}\tilde E)
+  = \exp(H)\,(1 - X^{2^{k+1}}\tilde E^2)
+  \equiv \exp(H) \pmod{X^{2^{k+1}}}.
+$$
+
+第 $k$ 步在模 $X^{2^{k+1}}$ 下执行一次 $\log G_k$（耗费一次求逆与一次乘法）和一次乘法，开销 $O(M(2^{k+1}))$。对 $k = 0,\dots,\lceil\log_2 n\rceil - 1$ 求和，因 $M(n)$ 几何增长，总时间复杂度为 $O(M(n)) = O(n\log n)$。
+
+### 16.6
+
+下方自包含 Rust 2021 程序实现原地 NTT、负包裹卷积与 Newton 多项式求逆 `poly_inv`，并完成全部三项断言验证。
+
+```rust
+const MOD: u64 = 998_244_353;
+const PRIMITIVE_ROOT: u64 = 3;
+
+fn mul_mod(a: u64, b: u64) -> u64 { ((a as u128 * b as u128) % MOD as u128) as u64 }
+fn pow_mod(mut a: u64, mut e: u64) -> u64 {
+    let mut r = 1u64;
+    a %= MOD;
+    while e > 0 { if e & 1 == 1 { r = mul_mod(r, a); } a = mul_mod(a, a); e >>= 1; }
+    r
+}
+fn ntt(a: &mut [u64], inv: bool) {
+    let n = a.len();
+    let mut j = 0usize;
+    for i in 1..n {
+        let mut bit = n >> 1;
+        while j & bit != 0 { j ^= bit; bit >>= 1; }
+        j ^= bit;
+        if i < j { a.swap(i, j); }
+    }
+    let mut len = 2usize;
+    while len <= n {
+        let mut wlen = pow_mod(PRIMITIVE_ROOT, (MOD - 1) / len as u64);
+        if inv { wlen = pow_mod(wlen, MOD - 2); }
+        for chunk in a.chunks_exact_mut(len) {
+            let (mut w, half) = (1u64, len / 2);
+            for k in 0..half {
+                let (u, v) = (chunk[k], mul_mod(chunk[k + half], w));
+                chunk[k] = (u + v) % MOD;
+                chunk[k + half] = (u + MOD - v) % MOD;
+                w = mul_mod(w, wlen);
+            }
+        }
+        len <<= 1;
+    }
+    if inv {
+        let inv_n = pow_mod(n as u64, MOD - 2);
+        for x in a.iter_mut() { *x = mul_mod(*x, inv_n); }
+    }
+}
+fn poly_mul(a: &[u64], b: &[u64]) -> Vec<u64> {
+    let sz = (a.len() + b.len() - 1).next_power_of_two();
+    let (mut fa, mut fb) = (vec![0u64; sz], vec![0u64; sz]);
+    fa[..a.len()].copy_from_slice(a);
+    fb[..b.len()].copy_from_slice(b);
+    ntt(&mut fa, false); ntt(&mut fb, false);
+    for i in 0..sz { fa[i] = mul_mod(fa[i], fb[i]); }
+    ntt(&mut fa, true);
+    fa.truncate(a.len() + b.len() - 1);
+    fa
+}
+fn poly_inv(a: &[u64], n: usize) -> Vec<u64> {
+    let mut b = vec![pow_mod(a[0], MOD - 2)];
+    let mut m = 1usize;
+    while m < n {
+        let m2 = m << 1;
+        let alen = a.len().min(m2);
+        let mut t = poly_mul(&a[..alen], &b);
+        t.truncate(m2);
+        for x in t.iter_mut() { *x = if *x == 0 { 0 } else { MOD - *x }; }
+        t[0] = (t[0] + 2) % MOD;
+        b = poly_mul(&b, &t);
+        b.truncate(m2);
+        m = m2;
+    }
+    b.truncate(n);
+    b
+}
+fn negacyclic_mul(a: &[u64], b: &[u64]) -> Vec<u64> {
+    let n = a.len();
+    let psi = pow_mod(PRIMITIVE_ROOT, (MOD - 1) / (2 * n as u64));
+    let inv_psi = pow_mod(psi, MOD - 2);
+    let (mut fa, mut fb, mut p) = (vec![0u64; n], vec![0u64; n], 1u64);
+    for i in 0..n { fa[i] = mul_mod(a[i], p); fb[i] = mul_mod(b[i], p); p = mul_mod(p, psi); }
+    ntt(&mut fa, false); ntt(&mut fb, false);
+    for i in 0..n { fa[i] = mul_mod(fa[i], fb[i]); }
+    ntt(&mut fa, true);
+    let mut ip = 1u64;
+    for i in 0..n { fa[i] = mul_mod(fa[i], ip); ip = mul_mod(ip, inv_psi); }
+    fa
+}
+fn main() {
+    // (a) Fibonacci via 1 / (1 - x - x*x) mod deg 16
+    let fib_src = [1u64, MOD - 1, MOD - 1];
+    let fib = poly_inv(&fib_src, 16);
+    assert_eq!(&fib[..8], &[1, 1, 2, 3, 5, 8, 13, 21]);
+    assert_eq!(fib[15], 987);
+    // (b) Random polynomial inverse check mod deg 16
+    let r: Vec<u64> = (0..16).map(|i| if i == 0 { 1 } else { (i * 1234567 + 89) % MOD }).collect();
+    let rinv = poly_inv(&r, 16);
+    let mut prod = poly_mul(&r, &rinv);
+    prod.truncate(16);
+    let mut expect = vec![0u64; 16]; expect[0] = 1;
+    assert_eq!(prod, expect);
+    // (c) Negacyclic mul n=8 vs naive
+    let a: Vec<u64> = (0..8).map(|i| i * 3 + 1).collect();
+    let b: Vec<u64> = (0..8).map(|i| i * 5 + 2).collect();
+    let mut naive = vec![0u64; 8];
+    for i in 0..8 {
+        for j in 0..8 {
+            let v = mul_mod(a[i], b[j]);
+            if i + j < 8 { naive[i + j] = (naive[i + j] + v) % MOD; }
+            else { naive[i + j - 8] = (naive[i + j - 8] + MOD - v) % MOD; }
+        }
+    }
+    assert_eq!(negacyclic_mul(&a, &b), naive);
+    println!("Fib[0..8]={:?}, Fib[15]={}, negacyclic OK", &fib[..8], fib[15]);
+}
+```
 
 ## 第 17 章\quad信息论、信源/信道编码与现代纠错码
 
@@ -3457,3 +3634,373 @@ $$
 
 - 当 $|e_1|,|e_2|\le 7$ 时，由圆周三角不等式 $\|e_1+e_2\|_{64}\le |e_1|+|e_2|\le 14 < 16$，总噪声距正确中心严格小于 $16$（距错误中心至少 $32-14=18$），故必能 $100\%$ 正确舍入。
 - 当放宽至 $|e_1|,|e_2|\le 8$ 时，取 $e_1=e_2=8$ 使总和 $e_1+e_2=16$，恰落在 $0$ 与 $32$ 的等距中点（$\|16\|_{64} = \|16-32\|_{64}=16$），任何确定性平局裁决规则均必在 $\mu=0$ 或 $\mu=1$ 之一处出错，故不再具备最坏正确性保证。
+
+### 19.2
+
+**(a)** 设 $x = B z$（$z\in{\mathbb{Z}}^n$）为 $\Lambda$ 的一般元素。向量 $y\in{\mathbb{R}}^n$ 满足 $\langle y, Bz\rangle = \langle B^\top y, z\rangle \in {\mathbb{Z}}$ 对一切 $z\in{\mathbb{Z}}^n$ 成立，当且仅当 $B^\top y \in {\mathbb{Z}}^n$（取标准基向量 $z = e_i$ 即得必要性，显然充分），等价于 $y = B^{-\top} w$（$w\in{\mathbb{Z}}^n$），即 $\Lambda^* = \mathcal{L}(B^{-\top})$。
+
+再次取对偶得 $(\Lambda^*)^* = \mathcal{L}\bigl((B^{-\top})^{-\top}\bigr) = \mathcal{L}(B) = \Lambda$。行列式满足
+
+$$
+\det(\Lambda^*) = |\det(B^{-\top})| = |\det(B)|^{-1} = \det(\Lambda)^{-1}.
+$$
+
+**(b)** 对 $B = \left(\begin{smallmatrix}2 & 1 \\ 0 & 3\end{smallmatrix}\right)$，有 $\det(\Lambda) = 6$。计算逆转置：
+
+$$
+B^{-1} = \frac{1}{6}\begin{pmatrix}3 & -1 \\ 0 & 2\end{pmatrix} = \begin{pmatrix}1/2 & -1/6 \\ 0 & 1/3\end{pmatrix}
+  \implies B^* \coloneqq B^{-\top} = \begin{pmatrix}1/2 & 0 \\ -1/6 & 1/3\end{pmatrix}.
+$$
+
+显然 $(B^*)^\top B = B^{-1} B = I_2$（即两基向量两两内积恰为 Kronecker $\delta_{ij}\in\{0,1\}\subset{\mathbb{Z}}$，故对一切 $z, w\in{\mathbb{Z}}^2$ 均有 $\langle B^* w, Bz\rangle = w^\top z \in {\mathbb{Z}}$），且 $\det(\Lambda^*) = \frac{1}{2}\cdot\frac{1}{3} = \frac{1}{6} = \det(\Lambda)^{-1}$。
+
+### 19.3
+
+**(a)** 已知 $q = 128$，$q/4 = 32$，$m = 20$，且每个 $|e_i| \le 1$、$x_i\in\{0, 1\}$。由三角不等式得
+
+$$
+|\langle e, x\rangle| = \Bigl|\sum_{i=1}^{20} e_i x_i\Bigr| \le \sum_{i=1}^{20} |e_i| \le 20 < 32 = \frac{q}{4}.
+$$
+
+按定理 19.5(1)，任意明文 $\mu\in\{0,1\}$ 与任意随机串 $x\in\{0,1\}^{20}$ 均 $100\%$ 正确解密。
+
+**(b)** 若 $m = 40$ 且 $|e_i|\le 1$，最坏情况下（如所有 $e_i = 1$ 且 $x_i = 1$）噪声达 $40 > 32$，可能解密失败。但在密码学中 $x_i \stackrel{@@DOLLAR@@}{\leftarrow}\{0,1\}$ 独立均匀随机（且 $e_i$ 零均值独立），故 $\mathbb{E}[\langle e, x\rangle] = 0$，方差满足
+
+$$
+\operatorname{Var}(\langle e, x\rangle) \le \sum_{i=1}^{40} e_i^2 \cdot \operatorname{Var}(x_i) \le 40 \cdot \frac{1}{4} = 10,
+$$
+
+标准差仅 $\sqrt{10} \approx 3.16$，距界限 $32$ 高达逾 $10$ 个标准差。由 Hoeffding 不等式，越界概率满足 $\mathbb{P}[|\langle e, x\rangle| \ge 32] \le 2\exp(-2\cdot 32^2 / 40) = 2e^{-51.2} < 10^{-21}$。因此实际参数设计只需按亚高斯尾界（而非保守最坏界 $\sum|e_i|$）选取 $q$，显著压缩密文尺寸。
+
+### 19.4
+
+**(a)** 记 $C_\times = C_1\cdot G^{-1}(C_2)\bmod q$，由定理 19.6(1) 有 $t^\top C_\times \equiv \mu_1\mu_2 t^\top G + \bigl(\mu_1 e_2^\top + e_1^\top G^{-1}(C_2)\bigr)\pmod q$。代入 $C_{\mathrm{NAND}} = G - C_\times \bmod q$ 得
+
+$$
+t^\top C_{\mathrm{NAND}}
+  \equiv t^\top G - t^\top C_\times
+  \equiv (1 - \mu_1\mu_2)\,t^\top G + \underbrace{\bigl(-\mu_1 e_2^\top - e_1^\top G^{-1}(C_2)\bigr)}_{e_{\mathrm{NAND}}^\top} \pmod q.
+$$
+
+因为 $\mu_1, \mu_2\in\{0, 1\}$ 时 $1 - \mu_1\mu_2 = \mathrm{NAND}(\mu_1, \mu_2)\in\{0, 1\}$，且 $\|e_{\mathrm{NAND}}\|_\infty \le |\mu_1|\,\|e_2\|_\infty + N\|e_1\|_\infty$。
+
+**(b)** 考虑深度为 $d$ 的满二叉树 $\mathrm{NAND}$ 电路（$2^d$ 片叶节点各输入噪声 $\le B$ 的新鲜密文）。因每次 $\mathrm{NAND}(C_1, C_2)$ 的左操作数 $C_1$ 是上一层中间密文而非新鲜密文，噪声递推为 $B_k \le B_{k-1} + N B_{k-1} = (N + 1) B_{k-1}$，经 $d$ 层后最坏可达 **$(N + 1)^d B$**（关于深度 $d$ 呈单指数增长——相比朴素乘积方案的 $B^{2^d}$ 双指数增长仍为决定性改进，因只需取 $\log q = \Theta(d\log N)$ 即可容纳）。反之，若电路呈右侧长链形态（每次左操作数固定为新鲜密文，右操作数累积计算结果），递推为 $B_k \le B_{k-1} + N B$，经 $d$ 步噪声仅按 **$(dN + 1)B$** 线性累加。
+
+### 19.5
+
+**(a)** 设签名者已为 $m = (m_1,\dots,m_b)$ 公布 $(x_{1, m_1},\dots,x_{b, m_b})$。若伪造者输出 $m' \neq m$ 的合法签名 $(x'_{1, m'_1},\dots,x'_{b, m'_b})$，则必存在某位置 $i\in[b]$ 使 $m'_i \neq m_i$。由于对第 $i$ 位，$m$ 仅揭露了 $x_{i, m_i}$，从未揭露与 $y_{i, m'_i} = H(x_{i, m'_i})$ 对应的原像 $x_{i, m'_i}$。而合法验证要求 $H(x'_{i, m'_i}) = y_{i, m'_i}$，这意味着伪造者成功为随机输出值 $y_{i, m'_i}$ 找到了原像（即破解了 $H$ 的抗原像性，若在随机预言机中仅查询 $Q$ 次成功概率至多 $Q / 2^\kappa$）。
+
+**(b)** 设两随机独立消息 $m^{(1)}, m^{(2)}\in\{0,1\}^b$ 在 $k$ 个比特位置上取不同值（$k \sim \mathrm{Binomial}(b, 1/2)$，期望 $\mathbb{E}[k] = b/2$）。在这 $k$ 个差异位上，两次签名先后揭露了 $x_{i, 0}$ 与 $x_{i, 1}$ **两个**私钥原像；而在其余 $b - k$ 个相同位上则各揭露 $1$ 个。因此伪造者无需任何哈希计算即可自由组合那 $k$ 个位置上的比特，精确伪造出 $2^k$ 条合法消息签名（除已见的 $2$ 条外新增 $2^k - 2$ 条）。其期望数量为
+
+$$
+\mathbb{E}[2^k - 2] = \sum_{k=0}^b \binom{b}{k} 2^{-b} 2^k - 2 = \left(\frac{3}{2}\right)^b - 2,
+$$
+
+随摘要长度 $b$ 呈指数爆炸，故 Lamport 密钥绝不可复用。
+
+### 19.6
+
+下方自包含 Python 程序完成全部三项验证：小工具分解 $G\cdot G^{-1}(M) \equiv M\pmod q$、GSW 全真值表 $\mathrm{NAND}$ 门以及模数切换从 $q=4096$ 压缩至 $p=256$ 后的解密一致性与噪声缩放。
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(7)
+q, n, ell, m = 4096, 3, 12, 16
+N = (n + 1) * ell
+pows = np.array([1 << j for j in range(ell)], dtype=np.int64)
+G = np.kron(np.eye(n + 1, dtype=np.int64), pows) % q
+
+def g_inv(M):
+    Mm = M % q
+    sh = np.arange(ell)[None, :, None]
+    bits = (Mm[:, None, :] >> sh) & 1
+    return bits.reshape(N, M.shape[1]).astype(np.int64)
+
+def circ_dist(v, mod):
+    v = int(v) % mod
+    return min(v, mod - v)
+
+# (a) Exact gadget identity G * Ginv(M) = M (mod q)
+M_test = rng.integers(0, q, size=(n + 1, N), dtype=np.int64)
+assert np.array_equal((G @ g_inv(M_test)) % q, M_test)
+print("(a) Gadget identity G * G^{-1}(M) == M (mod 4096): OK")
+
+# (b) GSW NAND truth table on all (mu1, mu2) in {0,1} pairs
+s = rng.integers(0, q, size=n, dtype=np.int64)
+t = np.append(-s, 1) % q
+Ab = rng.integers(0, q, size=(n, m), dtype=np.int64)
+e0 = rng.integers(-1, 2, size=m, dtype=np.int64)
+A = np.vstack([Ab, (s @ Ab + e0) % q])
+
+def gsw_enc(mu):
+    R = rng.integers(0, 2, size=(m, N), dtype=np.int64)
+    return (mu * G + A @ R) % q
+
+def gsw_dec(C):
+    v = int(t @ C[:, -1]) % q
+    return 0 if circ_dist(v, q) < q // 4 else 1
+
+def gsw_noise(C, mu):
+    diff = (t @ C - mu * (t @ G)) % q
+    sg = np.where(diff > q // 2, diff - q, diff)
+    return int(np.max(np.abs(sg)))
+
+for mu1 in (0, 1):
+    for mu2 in (0, 1):
+        C1, C2 = gsw_enc(mu1), gsw_enc(mu2)
+        Cn = (G - C1 @ g_inv(C2)) % q
+        want = 1 - mu1 * mu2
+        assert gsw_dec(Cn) == want
+        print(f"(b) NAND({mu1},{mu2})={want}, ||e||_inf={gsw_noise(Cn, want)}")
+
+# (c) Modulus switching q=4096 -> p=256 on Regev ciphertext (small secret s)
+p = 256
+s_sm = rng.integers(-2, 3, size=n, dtype=np.int64)
+t_sm = np.append(-s_sm, 1)
+e_sm = rng.integers(-1, 2, size=m, dtype=np.int64)
+A_sm = np.vstack([Ab, (s_sm @ Ab + e_sm) % q])
+for mu in (0, 1):
+    x = rng.integers(0, 2, size=m, dtype=np.int64)
+    c = (A_sm @ x) % q
+    c[-1] = (c[-1] + mu * (q // 2)) % q
+    c_sw = np.rint(c * (p / q)).astype(np.int64) % p
+    vq = int(t_sm @ c) % q
+    vp = int(t_sm @ c_sw) % p
+    dec_q = 0 if circ_dist(vq, q) < q // 4 else 1
+    dec_p = 0 if circ_dist(vp, p) < p // 4 else 1
+    assert dec_q == mu and dec_p == mu
+    err_q = circ_dist(vq - mu * (q // 2), q)
+    err_p = circ_dist(vp - mu * (p // 2), p)
+    print(f"(c) ModSwitch mu={mu}: err_q={err_q} (q=4096) -> err_p={err_p} (p=256)")
+```
+
+  **说明**：三项断言全部通过；在模数切换实验中，秘密向量取小范数（$\|s\|_1 \le 6$），将密文模数缩小 $16$ 倍（$4096 \to 256$）后，解密比特完全保持正确且绝对噪声同步缩减至个位数。
+
+## 第 20 章\quad算术电路下界、矩阵乘法指数与 $\mathsf{VP}$ vs $\mathsf{VNP}$
+
+### 20.1
+
+逐项展开 $7$ 个乘积（简记 $a_{ij}, b_{ij}$）：
+
+$$
+\begin{aligned}
+M_1 &= a_{11}b_{11} + a_{11}b_{22} + a_{22}b_{11} + a_{22}b_{22}, &
+  M_2 &= a_{21}b_{11} + a_{22}b_{11}, \\
+  M_3 &= a_{11}b_{12} - a_{11}b_{22}, &
+  M_4 &= a_{22}b_{21} - a_{22}b_{11}, \\
+  M_5 &= a_{11}b_{22} + a_{12}b_{22}, &
+  M_6 &= a_{21}b_{11} + a_{21}b_{12} - a_{11}b_{11} - a_{11}b_{12}, \\
+  M_7 &= a_{12}b_{21} + a_{12}b_{22} - a_{22}b_{21} - a_{22}b_{22}.
+\end{aligned}
+$$
+
+逐分量核验 $C = AB$：
+
+- $C_{11} = M_1 + M_4 - M_5 + M_7 = a_{11}b_{11} + a_{12}b_{21}$（其余 $a_{11}b_{22}, a_{22}b_{11}, a_{22}b_{22}, a_{22}b_{21}, a_{12}b_{22}$ 全部正负相消）；
+- $C_{12} = M_3 + M_5 = a_{11}b_{12} + a_{12}b_{22}$；
+- $C_{21} = M_2 + M_4 = a_{21}b_{11} + a_{22}b_{21}$；
+- $C_{22} = M_1 - M_2 + M_3 + M_6 = a_{21}b_{12} + a_{22}b_{22}$。
+
+统计加减法次数：计算 $M_1,\dots,M_7$ 的输入组合分别耗费 $2, 1, 1, 1, 1, 2, 2$ 次（共 $10$ 次）；重组 $C_{11}, C_{12}, C_{21}, C_{22}$ 分别耗费 $3, 1, 1, 3$ 次（共 $8$ 次），合计精确为 $18$ 次加减法。
+
+对 $n = 2^k$ 阶分块矩阵，每次递归产生 $7$ 个 $n/2$ 阶子乘法与 $18$ 个 $n/2$ 阶矩阵加减（耗费 $18(n/2)^2 = \frac{9}{2}n^2$），故 $T(n) = 7T(n/2) + c n^2$。展开至底层 $k = \log_2 n$ 得
+
+$$
+T(n) = 7^k T(1) + c n^2 \sum_{j=0}^{k-1} \left(\frac{7}{4}\right)^j
+  = n^{\log_2 7} T(1) + \frac{4}{3} c n^2 \bigl((7/4)^k - 1\bigr)
+  = \Theta\bigl(n^{\log_2 7}\bigr),
+$$
+
+因 $7/4 > 1$ 且 $n^2 (7/4)^{\log_2 n} = n^{\log_2 7}$。
+
+### 20.2
+
+在任意域 $\mathbb{F}$ 上，直接展开多项式恒等式
+
+$$
+(e_0 + \varepsilon e_1)^{\otimes 3} - e_0^{\otimes 3}
+  = \varepsilon(e_0\otimes e_0\otimes e_1 + e_0\otimes e_1\otimes e_0 + e_1\otimes e_0\otimes e_0)
+  + \varepsilon^2(e_0\otimes e_1\otimes e_1 + e_1\otimes e_0\otimes e_1 + e_1\otimes e_1\otimes e_0)
+  + \varepsilon^3 e_1^{\otimes 3}.
+$$
+
+该恒等式的所有系数均为 $1$，**不涉及任何除法或对特征的限制**（即使 $\mathrm{char}(\mathbb{F}) = 2$，一次项 $\varepsilon T$ 的系数仍为 $1 \neq 0$，并且两项符号相差 $-1 = +1$ 依然不消去 $T$）。左端显然为两个纯张量之和（秩 $\le 2$），满足定义 20.6 中 $h = 1$ 的形式逼近条件，故 $\underline{R}(T) \le 2$。另一方面，第一平展映射 $T_{(1)}:(\mathbb{F}^2)^*\to \mathbb{F}^2\otimes \mathbb{F}^2$ 把基泛函 $e_0^*, e_1^*$ 分别映至 $e_0\otimes e_1 + e_1\otimes e_0$ 与 $e_0\otimes e_0$，二者在任意域上均线性无关，故 $2 = \rank(T_{(1)}) \le \underline{R}(T)$，即 $\underline{R}(T) = 2$。
+
+证明 $R(T) = 3$：显然 $R(T) \le 3$。反设 $T = u_1\otimes v_1\otimes w_1 + u_2\otimes v_2\otimes w_2$（在任意域 $\mathbb{F}$ 上）。将 $v_i\otimes w_i$ 视作 $2\times 2$ 秩 $1$ 矩阵，则两个切片矩阵 $S_0 = \left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ 与 $S_1 = \left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)$ 必均落入 $W_2 \coloneqq \operatorname{span}(v_1\otimes w_1, v_2\otimes w_2)$。因 $S_0, S_1$ 线性无关且 $\dim W_2 \le 2$，必有 $W_2 = \operatorname{span}(S_0, S_1)$。于是两个生成元各可写为 $\lambda S_1 + \mu S_0 = \left(\begin{smallmatrix}\lambda & \mu \\ \mu & 0\end{smallmatrix}\right)$ 且须为秩 $1$ 矩阵。计算其行列式得
+
+$$
+\det\begin{pmatrix}\lambda & \mu \\ \mu & 0\end{pmatrix} = -\mu^2 = 0.
+$$
+
+在任意域（含特征 $2$，因域无零因子）中 $-\mu^2 = 0$ 均推出 $\mu = 0$，迫使 $v_1\otimes w_1$ 与 $v_2\otimes w_2$ 都是 $S_1$ 的标量倍，与 $\dim W_2 = 2$ 矛盾。故 $R(T) = 3$。
+
+### 20.3
+
+当 $n=2$ 时，直接计算得
+
+$$
+\det\begin{pmatrix}x_{00} & -x_{01} \\ x_{10} & x_{11}\end{pmatrix}
+  = x_{00}x_{11} - (-x_{01})x_{10}
+  = x_{00}x_{11} + x_{01}x_{10}
+  = \operatorname{perm}_2(x_{00}, x_{01}, x_{10}, x_{11}),
+$$
+
+故 $\mathrm{dc}(\operatorname{perm}_2) = 2$。
+
+对 $n = 3$，反设存在仿射映射 $L:\mathbb{F}^9\to M_3(\mathbb{F})$ 满足 $\operatorname{perm}_3(X) = \det_3(L(X))$。取 $A = \left(\begin{smallmatrix}1&1&1\\1&1&1\\1&1&-2\end{smallmatrix}\right)$：直接展开得 $\operatorname{perm}_3(A) = 1\cdot 2 + 1\cdot 2 + (-2)\cdot 2 = 0$，且 $\frac{\partial\operatorname{perm}_3}{\partial x_{33}}(A) = \operatorname{perm}_2(J_2) = 2 \neq 0$（特征 $0$）。按定理 20.9 的上界论证，因 $\det_3(L(A))=0$ 且 $\nabla\det_3(L(A))\neq 0$，必有 $\rank(L(A)) = 2$，故
+
+$$
+\rank\bigl(\Hess\operatorname{perm}_3(A)\bigr) = \rank\bigl(\Hess\det_3(L(A))\bigr) \le 2\cdot 3 = 6.
+$$
+
+另一方面，计算 $9\times 9$ 矩阵 $H = \Hess\operatorname{perm}_3(A)$（按行主序索引 $(a,b)\in\{1,2,3\}^2$）：当 $a=c$ 或 $b=d$ 时为 $0$；当 $a,c,b,d\le 2$（$a\neq c, b\neq d$）时余下 $1\times 1$ 子阵即 $A_{33}=-2$；其余情形余下 $1\times 1$ 子阵为 $1$。设 $Hv = 0$，直接按定理 20.9 证明核验：
+
+- 第 $(3,3)$ 行：$v_{11}+v_{12}+v_{21}+v_{22} = 0$；
+- 第 $(1,3)$ 与 $(2,3)$ 行：$(v_{21}+v_{22}) + (v_{31}+v_{32}) = 0$ 与 $(v_{11}+v_{12}) + (v_{31}+v_{32}) = 0$，相加并代入首式得 $v_{31}+v_{32}=0$，从而 $v_{11}+v_{12}=v_{21}+v_{22}=0$；
+- 对称地由 $(3,1), (3,2)$ 行得 $v_{13}+v_{23}=0$ 且 $v_{11}+v_{21}=v_{12}+v_{22}=0$；
+- 对 $(a,b)\in\{1,2\}^2$，方程为 $-2v_{ab} + v_{33} - v_{a3} - v_{3b} = 0$。对 $b=1,2$ 求和得 $2(v_{33}-v_{a3}) = 0 \implies v_{13}=v_{23}=v_{33}$；结合 $v_{13}+v_{23}=0$ 得 $v_{33}=v_{13}=v_{23}=0$，对称地 $v_{31}=v_{32}=0$，代回即得 $v_{11}=v_{12}=v_{21}=v_{22}=0$。
+
+故 $\rank(H) = 9 > 6$，矛盾。因此 $\mathrm{dc}(\operatorname{perm}_3) \ge \lceil 9/2\rceil = 5$，特别地不存在任何 $3\times 3$ 仿射投影。
+
+### 20.4
+
+设算术电路 $\Phi$ 以规模 $s$ 计算 $f(x_1,\dots,x_n) = \sum_{i=1}^n x_i^d$（$\mathrm{char}(\mathbb{F}) = 0,\ d \ge 2$）。调用定理 20.1，构造规模至多 $5s$ 的电路 $\Psi$ 同时计算全部一阶偏导 $\partial_{x_i} f = d x_i^{d-1}$（$i=1,\dots,n$）。因 $d\neq 0$，乘以常数 $d^{-1}$ 即同时输出 $g_i(x) \coloneqq x_i^{d-1}$（$i=1,\dots,n$），且乘法门总数 $M \le 5s$。
+
+在代数闭包 $\overline{\mathbb{F}}^n$ 上考虑由 $g(x) = (x_1^{d-1},\dots,x_n^{d-1})$ 定义的参数化映射（或取图簇 $V \coloneqq \{(x_1,\dots,x_n, y_1,\dots,y_n) \mid y_i = g_i(x)\}$）。对于电路的每个乘法门 $u_j = v_j \cdot w_j$（$j=1,\dots,M$），引入辅助变元 $z_j$ 并施加二次多项式方程 $z_j - v_j w_j = 0$（而加法门只是线性替换，不提升代数次数）。因此映射 $g$ 的图像在消去 $z_j$ 后被界定为 $M$ 个二次超曲面的交集之线性投影，由 Bézout 定理知其像集（或图簇 $V$）的次数至多 $2^M$。
+
+另一方面，直接计算映射 $g$ 的纤维/交点次数：在 $y$-空间取一条满足 $c_i \in \overline{\mathbb{F}}^\times$ 的泛型仿射直线 $y_i = t$ 或取 $n$ 个超平面交点——更直接地，将原电路输出 $y_i = x_i^{d-1}$ 与单条泛型线性约束 $\sum_{i=1}^n c_i y_i = 1$（再附加 $n-1$ 条泛型线性方程 $\sum_{i=1}^n a_{k,i} y_i = b_k$）或直接对图簇 $V$ 与 $n$ 个一般超平面 $y_i = \alpha_i$（$\alpha_i \in \overline{\mathbb{F}}^\times$）求交：方程组 $x_i^{d-1} = \alpha_i$（$i=1,\dots,n$）在特征 $0$ 的代数闭域 $\overline{\mathbb{F}}$ 中恰有 $(d-1)^n$ 个互异孤立解。因此图簇 $V$ 的次数 $\deg(V) \ge (d-1)^n$。联立上下界得
+
+$$
+(d - 1)^n \le \deg(V) \le 2^M \le 2^{5s}.
+$$
+
+两端取以 $2$ 为底的对数立得 $s \ge \frac{n}{5}\log_2(d - 1) = \Omega(n\log d)$。
+
+### 20.5
+
+设 $\underline{R}(s\odot\langle p, p, p\rangle) \le r$，即存在次数至多 $h$ 的形式退化逼近证明该直和张量可由 $r$ 个纯张量之和在 $\varepsilon^h$ 阶提取得到。对任意正整数 $N$，取 $N$ 次 Kronecker 张量幂，由直积分配律与 $\langle p, p, p\rangle^{\boxtimes N} \cong \langle p^N, p^N, p^N\rangle$ 得
+
+$$
+\underline{R}\bigl(s^N \odot \langle p^N, p^N, p^N\rangle\bigr) \le r^N,
+$$
+
+且其逼近误差阶不超过 $hN$。记 $T_N(\varepsilon) = \sum_{\alpha=1}^{r^N} u_\alpha(\varepsilon)\otimes v_\alpha(\varepsilon)\otimes w_\alpha(\varepsilon) = \varepsilon^{hN} S_N + O(\varepsilon^{hN+1})$（这里 $S_N = s^N \odot \langle p^N, p^N, p^N\rangle$）。把 $T_N(\varepsilon)$ 视作关于 $\varepsilon$ 的次数至多 $hN$（截断高次项或改用 $\deg\le D_N$ 插值；注意每个纯张量因子次数可经标准化限制为 $hN$，故整体次数至多 $3hN$）的多项式。在任意包含至少 $3hN+1$ 个互异点的域（若底域太小则作次数 $O(\log N)$ 的有限扩域，引入 $\operatorname{poly}(N)$ 倍标量乘法开销）上作 Lagrange 插值，将 $\varepsilon^{hN}$ 的系数表为至多 $3hN + 1$ 个具体赋值 $T_N(\varepsilon_t)$ 的线性组合，于是得到**普通张量秩**上界
+
+$$
+R\bigl(s^N \odot \langle p^N, p^N, p^N\rangle\bigr) \le C_0 N \cdot r^N
+$$
+
+（其中 $C_0$ 仅依赖 $h$ 与底域扩张因子，与 $N$ 无关）。
+
+现任取 $\varepsilon > 0$，由 $\omega$ 定义存在常数 $C_\varepsilon$ 使对一切正整数 $K$ 有 $R(\langle K, K, K\rangle) \le C_\varepsilon K^{\omega + \varepsilon}$。固定 $N$ 并取整数 $K \coloneqq \bigl\lceil (s^N / C_\varepsilon)^{1/(\omega+\varepsilon)}\bigr\rceil$（当 $N$ 足够大时 $K \ge 1$）。对大矩阵乘积 $\langle K p^N, K p^N, K p^N\rangle$ 按 $K\times K$ 个 $p^N\times p^N$ 子块分解：外层采用 $R(\langle K, K, K\rangle) \le C_\varepsilon K^{\omega+\varepsilon}$ 的分解算法，产生至多 $C_\varepsilon K^{\omega+\varepsilon}$ 个互相独立的 $\langle p^N, p^N, p^N\rangle$ 矩阵乘法子任务。将这些独立子任务每 $s^N$ 个打成一批，共需
+
+$$
+B_N \coloneqq \left\lceil \frac{C_\varepsilon K^{\omega + \varepsilon}}{s^N} \right\rceil
+  \le \left\lceil \frac{C_\varepsilon (2 (s^N/C_\varepsilon)^{1/(\omega+\varepsilon)})^{\omega+\varepsilon}}{s^N} \right\rceil
+  \le 2^{\omega + \varepsilon} + 1
+$$
+
+批（注意到这是与 $N$ 无关的常数 $B \coloneqq 2^{\omega+\varepsilon}+1$）。每批消耗至多 $C_0 N r^N$ 次非交换乘法，故总普通秩满足
+
+$$
+R\bigl(\langle K p^N, K p^N, K p^N\rangle\bigr) \le B C_0 N \cdot r^N.
+$$
+
+另一方面，按定义 $R(\langle M, M, M\rangle) \ge \Omega(M^{\omega - \varepsilon})$ 对一切 $M$ 成立，取 $M = K p^N \ge C_\varepsilon^{-1/(\omega+\varepsilon)} s^{N/(\omega+\varepsilon)} p^N$，存在常数 $c_\varepsilon > 0$ 使
+
+$$
+c_\varepsilon \bigl(s^{N/(\omega+\varepsilon)} p^N\bigr)^{\omega - \varepsilon} \le B C_0 N \cdot r^N.
+$$
+
+两端开 $N$ 次方并令 $N \to \infty$（因 $(B C_0 N / c_\varepsilon)^{1/N} \to 1$），得
+
+$$
+s^{\frac{\omega - \varepsilon}{\omega + \varepsilon}} p^{\omega - \varepsilon} \le r.
+$$
+
+最后令 $\varepsilon \to 0^+$，即证 $s\cdot p^\omega \le r$，取对数等价于 $\omega \le \log_p(r/s)$。
+
+### 20.6
+
+下方脚本完成全部三项验证：二阶移位偏导秩、$n=2$ 处 $\det_2$ 与 $\operatorname{perm}_2$ 的全等移位偏导秩，以及中心有限差分校验 Mignon–Ressayre Hessian 矩阵。
+
+```python
+import itertools
+import math
+import numpy as np
+
+def poly_terms(n, is_perm):
+    terms = {}
+    for p in itertools.permutations(range(n)):
+        sgn = 1
+        if not is_perm:
+            inv = sum(1 for i in range(n) for j in range(i+1, n) if p[i] > p[j])
+            sgn = -1 if inv % 2 else 1
+        exp = [0] * (n * n)
+        for i in range(n): exp[i * n + p[i]] += 1
+        terms[tuple(exp)] = terms.get(tuple(exp), 0) + sgn
+    return terms
+
+def deriv(poly, var_idx):
+    out = {}
+    for exp, c in poly.items():
+        if exp[var_idx] > 0:
+            ne = list(exp); ne[var_idx] -= 1
+            out[tuple(ne)] = out.get(tuple(ne), 0) + c * exp[var_idx]
+    return out
+
+def spd_rank(polys, ell, nvars):
+    shifts = [tuple(int(j == i) for j in range(nvars)) for i in range(nvars)] if ell == 1 else [(0,)*nvars]
+    cols, rows = {}, []
+    for p in polys:
+        for sh in shifts:
+            row = {}
+            for exp, c in p.items():
+                if c != 0:
+                    ne = tuple(exp[i] + sh[i] for i in range(nvars))
+                    row[cols.setdefault(ne, len(cols))] = c
+            if row: rows.append(row)
+    M = np.zeros((len(rows), len(cols)))
+    for r, row in enumerate(rows):
+        for ci, c in row.items(): M[r, ci] = c
+    return int(np.linalg.matrix_rank(M))
+
+# (a) n=3 order-2 derivatives and shifted order-2
+for name, isp in (("det_3", False), ("perm_3", True)):
+    P = poly_terms(3, isp)
+    d2 = [deriv(deriv(P, i), j) for i in range(9) for j in range(i, 9)]
+    print(f"(a) {name}: SPD_2_0={spd_rank(d2, 0, 9)}, SPD_2_1={spd_rank(d2, 1, 9)}")
+
+# (b) n=2 det2 vs perm2 identical SPD ranks
+for name, isp in (("det_2", False), ("perm_2", True)):
+    P = poly_terms(2, isp)
+    d1 = [deriv(P, i) for i in range(4)]
+    d2 = [deriv(deriv(P, i), j) for i in range(4) for j in range(i, 4)]
+    print(f"(b) {name}: (1,0)={spd_rank(d1,0,4)}, (1,1)={spd_rank(d1,1,4)}, (2,0)={spd_rank(d2,0,4)}, (2,1)={spd_rank(d2,1,4)}")
+
+# (c) Central finite-difference check of Mignon-Ressayre Hessian
+def eval_perm(M):
+    n = M.shape[0]
+    return sum(math.prod(M[i, p[i]] for i in range(n)) for p in itertools.permutations(range(n)))
+
+for n in (3, 4):
+    A = np.ones((n, n)); A[n-1, n-1] = -(n - 1)
+    H_fd = np.zeros((n*n, n*n))
+    h = 1e-4
+    for p in range(n*n):
+        for q in range(n*n):
+            Ep = np.zeros((n, n)); Ep[p//n, p%n] = h
+            Eq = np.zeros((n, n)); Eq[q//n, q%n] = h
+            H_fd[p, q] = (eval_perm(A+Ep+Eq) - eval_perm(A+Ep-Eq) - eval_perm(A-Ep+Eq) + eval_perm(A-Ep-Eq)) / (4*h*h)
+    H_ex = np.zeros((n*n, n*n))
+    for a in range(n):
+        for b in range(n):
+            for c in range(n):
+                for d in range(n):
+                    if a == c or b == d: continue
+                    H_ex[a*n+b, c*n+d] = -2.0*math.factorial(n-3) if (a<n-1 and c<n-1 and b<n-1 and d<n-1) else float(math.factorial(n-2))
+    print(f"(c) n={n}: max |H_fd - H_ex| = {np.max(np.abs(H_fd - H_ex)):.2e}, rank={np.linalg.matrix_rank(H_ex)}")
+```
+
+  **说明**：对于 $n=2$，$\det_2$ 与 $\operatorname{perm}_2$ 的全部 $(k,\ell)\in\{1,2\}\times\{0,1\}$ 移位偏导秩逐项相同（均为 $4, 10, 1, 4$，因二者仅差单列变号）；对于 $n=3$，二阶偏导空间维度均饱和为 $9$（所有线性元）与 $45$（所有二次单项式），区分力集中在 $(k,\ell)=(1,1)$（$65$ vs $77$）；第 (c) 问中心差分 Hessian 与解析公式在 $n=3, 4$ 处均高度吻合且精确满秩（$9$ 与 $16$）。

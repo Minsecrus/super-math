@@ -34,6 +34,7 @@
 - **Büchi automaton** — Büchi 自动机
 - **Balanced incomplete block design (BIBD)** — 平衡不完全区组设计
 - **Barrington's theorem ($\mathsf{NC}^1=\mathrm{BWBP}$)** — Barrington 定理
+- **Baur–Strassen theorem** — Baur–Strassen 梯度定理
 - **BB84 quantum key distribution** — BB84 量子密钥分发
 - **BBBV query lower bound** — BBBV 量子查询下界
 - **Bilinear pairing** — 双线性配对
@@ -46,6 +47,7 @@
 - **Blossom contraction** — 带花树收缩
 - **BLR linearity test** — BLR 线性测试
 - **Blum–Shub–Smale (BSS) model** — BSS 实数计算模型
+- **Border rank** — 边界秩
 - **BPP, RP, ZPP, and RL classes** — 概率复杂度类 $\mathsf{BPP},\mathsf{RP},\mathsf{ZPP},\mathsf{RL}$
 - **BQP and QMA ($\mathsf{BQP}/\mathsf{QMA}$)** — 量子复杂度类 $\mathsf{BQP}$ 与 $\mathsf{QMA}$
 - **Breadth-first search** — 广度优先搜索
@@ -227,6 +229,7 @@
 - **Maximum cut** — 最大割
 - **McEliece and SPHINCS+ (post-quantum)** — McEliece 与 SPHINCS+ 后量子体制
 - **Metric embedding (Bourgain / FRT)** — 度量嵌入（Bourgain 与 FRT）
+- **Mignon–Ressayre lower bound** — Mignon–Ressayre 积和式下界
 - **Minimum cut** — 最小割
 - **Minimum distance** — 最小距离
 - **Minimum-cost flow** — 最小费用流
@@ -335,6 +338,7 @@
 ## S
 
 - **Savitch's theorem** — Savitch 定理
+- **Schönhage asymptotic sum inequality** — Schönhage 渐近和不等式
 - **Schumacher compression and HSW/LSD capacity** — Schumacher 压缩与 HSW/LSD 容量
 - **Schwartz–Zippel lemma** — Schwartz–Zippel 引理
 - **SDP hyperplane rounding** — 半正定随机超平面舍入
@@ -347,6 +351,7 @@
 - **Shannon entropy** — Shannon 熵
 - **Share** — 份额
 - **Sharp-P ($\sharpP$) complexity class** — 计数复杂度类 $\sharpP$
+- **Shifted partial derivatives** — 移位偏导数
 - **Shearer's inequality** — Shearer 熵不等式
 - **Sigma-protocol ($\Sigma$-protocol)** — $\Sigma$-协议
 - **Singleton and Gilbert–Varshamov bounds** — Singleton 与 GV 界
@@ -367,6 +372,7 @@
 - **Stabilizer** — 稳定子
 - **Stable matching** — 稳定匹配
 - **Streaming sketch (AMS / HLL / Count-Min)** — 流式草图
+- **Strict shortening** — 严格缩短
 - **Strongly connected component** — 强连通分量
 - **Subgame perfect equilibrium (SPE)** — 子博弈精炼均衡
 - **Submodularity** — 次模性
@@ -410,11 +416,13 @@
 
 ## V
 
+- **Valiant–Skyum–Berkowitz–Rackoff (VSBR) depth reduction** — VSBR 深度约化定理
 - **VCG mechanism** — VCG 机制
 - **Vertex cover** — 点覆盖
 - **Virtual value** — 虚拟估值
 - **von Neumann entropy and Holevo bound** — von Neumann 熵与 Holevo 界
 - **VP and VNP ($\mathsf{VP}/\mathsf{VNP}$)** — 代数复杂度类 $\mathsf{VP}$ 与 $\mathsf{VNP}$
+- **VP vs VNP separation ($\mathsf{VP}\neq\mathsf{VNP}$)** — $\mathsf{VP}$ 与 $\mathsf{VNP}$ 分离
 
 ## W
 

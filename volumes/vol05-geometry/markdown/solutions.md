@@ -1,4 +1,4 @@
-# 配套习题全解（第 1–20 章全 120 题）
+# 配套习题全解（第 1–22 章全 132 题）
 
 ## 第 1 章\quad光滑流形、切丛与横截性
 
@@ -4430,3 +4430,485 @@ for lv in [2, 3, 4]:
 - `lv=4 |V|=1026 mean=0.02628 max=0.05595 south=3.08564`
 
 由于闭球面网格上的余切刚度矩阵 $L$ 仅半正定且满足 $L\mathbf{1}=0$，代码固定参考顶点 $0$ 并将求解限制在其余自由顶点上，使约化矩阵 `L[free][:, free]` 成为与源点无关的对称正定可逆矩阵，解出后再整体平移 `phi - phi[src]` 以满足 $\phi(p_0)=0$。随着球面网格每次细分边长 $h$ 减半，全网格平均测地距离误差与最大误差同步减半（稳定一阶线性收敛 $O(h)$），南极点测地距离由 $2.93903 \to 3.03728 \to 3.08564$ 稳步逼近精确大圆距离 $\pi \approx 3.14159$，表明仅需两次稀疏线性求解即可将热核短时渐近转化为实用的全局测地距离求解器。
+
+## 第 21 章
+
+**21.1.** 记万有覆叠映射为 $\pi : {\mathbb{R}}^2 \to {\mathbb{T}}^2 = {\mathbb{R}}^2/{\mathbb{Z}}^2$。因 $J$ 是平移不变的标准复结构，$\pi$ 是局部全纯覆叠映射，从而任何以单连通曲面 $\Sigma$ 为定义域的 $J$-全纯曲线 $u : \Sigma \to {\mathbb{T}}^2$ 均唯一提升为通常全纯函数 $\tilde u : \Sigma \to {\mathbb{C}} \cong {\mathbb{R}}^2$，且每条闭直线 $L_j$ 在 ${\mathbb{R}}^2$ 中的原像是一族彼此平行的等距直线 $\mathcal{L}_j$。
+
+  **(1) 无非常值全纯双角形**。设 $u : \mathbb{D} \to {\mathbb{T}}^2$ 是连接 $x, y \in L_0 \cap L_1$ 的 $J$-全纯双角形，两段边界弧 $\gamma_0, \gamma_1$ 分别映入 $L_0, L_1$。因 $\mathbb{D}$ 单连通，提升 $\tilde u : \mathbb{D} \to {\mathbb{C}}$ 全纯；由 $\gamma_0, \gamma_1$ 连通性，$\tilde u(\gamma_0)$ 必落在 $\mathcal{L}_0$ 中某一条直线 $\ell_0$ 上，而 $\tilde u(\gamma_1)$ 必落在 $\mathcal{L}_1$ 中某一条直线 $\ell_1$ 上。因 $L_0, L_1$ 不平行，欧氏平面中两不平行直线 $\ell_0, \ell_1$ 仅交于唯一一点 $p \in {\mathbb{R}}^2$，迫使两顶点均提升至 $p$（从而 $x = y$），且 $\tilde u(\partial\mathbb{D}) \subseteq \ell_0 \cup \ell_1$。由于 $\tilde\omega = \mathrm{d}(x\,\mathrm{d} y)$ 在 ${\mathbb{R}}^2$ 上恰当，且一维并集 $\ell_0 \cup \ell_1$ 可沿射线收缩至 $p$（从而任何闭 $1$-形式在 $\ell_0 \cup \ell_1$ 上恰当），Stokes 定理给出
+  
+$$
+\int_{\mathbb{D}} u^*\omega = \int_{\partial\mathbb{D}} \tilde u^*(x\,\mathrm{d} y) = 0.
+$$
+
+  由命题 21.2，$E(u) = 0$，即 $u$ 必为常值映射（亦可见 ${\mathbb{C}} \setminus (\ell_0 \cup \ell_1)$ 四个连通分支皆无界，由开映射定理紧致像集 $\tilde u(\mathbb{D})$ 不可能落入任何无界角域内部）。因此 $\mu^1 = 0$。
+
+  **(2) 无非常值全纯圆盘**。若 $u : (\mathbb{D}, \partial\mathbb{D}) \to ({\mathbb{T}}^2, L_0)$ 为 $J$-全纯圆盘，则提升 $\tilde u(\partial\mathbb{D})$ 落入单条直线 $\ell_0 \subset {\mathbb{R}}^2$ 上。直线可缩且 $x\,\mathrm{d} y$ 沿 $\ell_0$ 恰当，同样由 $\int_{\mathbb{D}} u^*\omega = \int_{\partial\mathbb{D}} \tilde u^*(x\,\mathrm{d} y) = 0$ 与命题 21.2 立即推出 $u$ 常值，故 $\mathfrak{m}_0(L_0) = 0$。
+
+**21.2.** 取标准单位球面 $S^2 \subset {\mathbb{R}}^3$，面积形式 $\omega = \sin\theta\,\mathrm{d}\theta \wedge \mathrm{d}\varphi$，总面积为 $\int_0^{2\pi}\int_0^\pi \sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi = 4\pi$。对任意纬圆 $L_\theta = \{z = \cos\theta\}$（$0 < \theta < \pi$），其所切分出的北球帽 $D_+$ 与南球帽 $D_-$ 面积分别为
+  
+$$
+A_+(\theta) = 2\pi(1 - \cos\theta), \qquad A_-(\theta) = 2\pi(1 + \cos\theta),
+$$
+
+  满足 $A_+ + A_- = 4\pi$。由 Riemann 映射定理，过 $L_\theta$ 上任一点恰有 $D_+$ 与 $D_-$ 两个 Maslov-$2$ 全纯圆盘，且二者诱导相反的边界定向 $+L_\theta$ 与 $-L_\theta$；在 $S^1$ 的标准 bounding Spin 结构下，两圆盘同号（各为 $+1$），赋予 holonomy 为 $\zeta \in \mathrm{U}(1)$ 的平坦线丛后给出 Landau–Ginzburg 超势
+  
+$$
+W(\zeta) = \zeta T^{A_+(\theta)} + \zeta^{-1} T^{A_-(\theta)}, \qquad \mathfrak{m}_0(L_\theta, \zeta) = W(\zeta)\cdot \mathbf{1}_{L_\theta}.
+$$
+
+  因 $\mathfrak{m}_0$ 为单元的标量倍，自配对满足 $(\mu^1)^2 = (\mathfrak{m}_0 - \mathfrak{m}_0) = 0$。为计算 $HF^*((L_\theta, \zeta), (L_\theta, \zeta))$，在 $L_\theta$ 上取仅含一个极大值 $q$（对应单元 $\mathbf{1}_{L_\theta}$）与一个极小值 $p$（点类）的 $C^2$-小 Morse 函数进行 Hamiltonian 微扰，此时连接 $p$ 到 $q$ 的两条全纯条带分别扫过北、南两球帽（极限面积为 $A_+$ 与 $A_-$），且在面积趋零极限下须退化为 $S^1$ 的 Morse 微分 $\partial_{\mathrm{Morse}}(p) = q - q = 0$，故二者符号相反：
+  
+$$
+\mu^1(p) = \bigl(\zeta T^{A_+(\theta)} - \zeta^{-1} T^{A_-(\theta)}\bigr)\,q, \qquad \mu^1(q) = 0.
+$$
+
+  **(a) 赤道（$\theta = \pi/2$）**：$\cos(\pi/2) = 0$，故 $A_+ = A_- = 2\pi$，$W(\zeta) = (\zeta + \zeta^{-1})T^{2\pi}$，而
+  
+$$
+\mu^1(p) = (\zeta - \zeta^{-1})\,T^{2\pi}\,q.
+$$
+
+  当且仅当 $\zeta = \zeta^{-1}$，即 $\zeta = \pm 1$（恰对应超势 $W(z) = z + T^{4\pi}/z$ 在 $z = \zeta T^{2\pi}$ 处的两个临界点 $z = \pm T^{2\pi}$）时，$\mu^1 = 0$，从而
+  
+$$
+HF^*\bigl((L_{\pi/2}, \pm 1),\, (L_{\pi/2}, \pm 1)\bigr) \cong H^*(S^1; \Lambda_{\mathrm{Nov}}) \cong \Lambda_{\mathrm{Nov}}^2 \ne 0.
+$$
+
+  此时 $\mathfrak{m}_0 = \pm 2T^{2\pi}\mathbf{1}_L \ne 0$（弱无障碍），且非零 Floer 上同调表明赤道不可被任何 Hamiltonian 同痕移离自身。
+
+  **(b) 非赤道纬圆（$\theta = \pi/3$）**：$\cos(\pi/3) = \frac{1}{2}$，故 $A_+ = \pi,\ A_- = 3\pi$，而
+  
+$$
+\mu^1(p) = \bigl(\zeta T^\pi - \zeta^{-1} T^{3\pi}\bigr)\,q = \zeta T^\pi\bigl(1 - \zeta^{-2} T^{2\pi}\bigr)\,q.
+$$
+
+  对任意 $\zeta \in \mathrm{U}(1)$，因 $T^{2\pi}$ 具有严格正估值 $2\pi > 0$，级数 $(1 - \zeta^{-2} T^{2\pi})^{-1} = \sum_{k=0}^\infty \zeta^{-2k} T^{2k\pi}$ 在 Novikov 域 $\Lambda_{\mathrm{Nov}}$ 内绝对收敛，故 $\zeta T^\pi - \zeta^{-1} T^{3\pi}$ 恒为可逆元。于是 $\mu^1 : \Lambda_{\mathrm{Nov}}\cdot p \to \Lambda_{\mathrm{Nov}}\cdot q$ 为同构，立得 $HF^*((L_{\pi/3}, \zeta), (L_{\pi/3}, \zeta)) = 0$。
+
+  几何上，绕 $x$-轴旋转 $\pi$ 弧度的 $\mathrm{SO}(3)$-等距 $R_x(\pi)$ 由光滑 Hamiltonian $H(x, y, z) = \pi x$ 的时间-$1$ 流生成（故属 $\operatorname{Ham}(S^2, \omega)$）；它把北纬圆 $L_{\pi/3} = \{z = \frac{1}{2}\}$ 映为南纬圆 $L_{2\pi/3} = \{z = -\frac{1}{2}\}$，两者完全不相交，直观印证了 $HF^*(L_{\pi/3}, L_{\pi/3}) = 0$。
+
+**21.3.** 按定义 21.9，约定 $\mu^0 = 0$，约化度数 $\|a\| = |a| - 1$，并注意 $\deg(\mu^m) = 2 - m$（即 $|\mu^2(a_3, a_2)| = |a_3| + |a_2|$）。
+
+  **(1) 展开 $k = 1, 2, 3$ 的 $A_\infty$-关系**：
+  
+- *$k = 1$*（仅 $\ell = 1, j = 0$）：
+    
+$$
+\mu^1(\mu^1(a_1)) = 0.
+$$
+- *$k = 2$*（$(\ell, j) \in \{(2, 0), (1, 0), (1, 1)\}$）：
+    
+$$
+\mu^1(\mu^2(a_2, a_1)) + \mu^2(a_2, \mu^1(a_1)) + (-1)^{\|a_1\|} \mu^2(\mu^1(a_2), a_1) = 0.
+$$
+- *$k = 3$*（共 $6$ 项）：
+    
+$$
+\begin{aligned}
+        &\mu^1(\mu^3(a_3, a_2, a_1))
+        + \mu^2(a_3, \mu^2(a_2, a_1)) + (-1)^{\|a_1\|}\mu^2(\mu^2(a_3, a_2), a_1) \\
+        &+ \mu^3(a_3, a_2, \mu^1(a_1)) + (-1)^{\|a_1\|}\mu^3(a_3, \mu^1(a_2), a_1) \\
+        &+ (-1)^{\|a_1\| + \|a_2\|}\mu^3(\mu^1(a_3), a_2, a_1) = 0.
+      \end{aligned}
+$$
+
+  **(2) 上同调乘积良定义性**。在链层定义 $a_2 \cdot a_1 \coloneqq (-1)^{|a_1|} \mu^2(a_2, a_1)$。若 $\mu^1(a_1) = \mu^1(a_2) = 0$，由 $k = 2$ 关系立即得 $\mu^1(\mu^2(a_2, a_1)) = 0$，故闭元乘积仍闭。若 $a_1 = \mu^1(b_1)$ 且 $\mu^1(a_2) = 0$，在 $k = 2$ 中以 $b_1$ 代入得
+  
+$$
+\mu^2(a_2, \mu^1(b_1)) = -\mu^1(\mu^2(a_2, b_1)) \in \operatorname{im}(\mu^1).
+$$
+
+  若 $a_2 = \mu^1(b_2)$ 且 $\mu^1(a_1) = 0$，在 $k = 2$ 中以 $b_2$ 代入得
+  
+$$
+\mu^2(\mu^1(b_2), a_1) = -(-1)^{\|a_1\|}\mu^1(\mu^2(b_2, a_1)) \in \operatorname{im}(\mu^1).
+$$
+
+  故恰当元在闭元下构成双边理想，$[a_2] \cdot [a_1] \coloneqq (-1)^{|a_1|}[\mu^2(a_2, a_1)]$ 在上同调类上良定义。
+
+  **(3) 严格结合律**。设 $a_1, a_2, a_3$ 皆为闭元（$\mu^1(a_i) = 0$）。此时 $k = 3$ 关系中后三项全为零，得
+  
+$$
+\mu^2(a_3, \mu^2(a_2, a_1)) + (-1)^{\|a_1\|}\mu^2(\mu^2(a_3, a_2), a_1) = -\mu^1(\mu^3(a_3, a_2, a_1)) \in \operatorname{im}(\mu^1).
+$$
+
+  利用 $|\mu^2(a_3, a_2)| = |a_3| + |a_2|$ 展开两组乘积符号：
+  
+$$
+\begin{aligned}
+      a_3 \cdot (a_2 \cdot a_1) &= (-1)^{|a_1|}(-1)^{|a_1|+|a_2|}\mu^2(a_3, \mu^2(a_2, a_1)) = (-1)^{|a_2|}\mu^2(a_3, \mu^2(a_2, a_1)), \\
+      (a_3 \cdot a_2) \cdot a_1 &= (-1)^{|a_2|}(-1)^{|a_1|}\mu^2(\mu^2(a_3, a_2), a_1).
+    \end{aligned}
+$$
+
+  因 $(-1)^{|a_2|} \cdot (-1)^{\|a_1\|} = (-1)^{|a_1| + |a_2| - 1} = -(-1)^{|a_1| + |a_2|}$，两式相减给出
+  
+$$
+\begin{aligned}
+      a_3 \cdot (a_2 \cdot a_1) - (a_3 \cdot a_2) \cdot a_1
+      &= (-1)^{|a_2|}\Bigl[\mu^2(a_3, \mu^2(a_2, a_1)) + (-1)^{\|a_1\|}\mu^2(\mu^2(a_3, a_2), a_1)\Bigr] \\
+      &= (-1)^{|a_2|+1}\mu^1(\mu^3(a_3, a_2, a_1)) \in \operatorname{im}(\mu^1).
+    \end{aligned}
+$$
+
+  因此在 $H^*(\mathcal{F}uk(M))$ 中 $[a_3]\cdot([a_2]\cdot[a_1]) = ([a_3]\cdot[a_2])\cdot[a_1]$ 严格成立。
+
+**21.4.** **(a)** 设 $\Sigma$ 为闭 Riemann 面（$\partial\Sigma = \emptyset$），$u : (\Sigma, j) \to M$ 为 $J$-全纯曲线。由命题 21.2，
+  
+$$
+E(u) = \int_\Sigma u^*\omega = \langle [\omega],\, [u]\rangle.
+$$
+
+  若 $\omega = \mathrm{d}\lambda$ 为恰当形式，由 Stokes 定理（第 3.2 节）得 $\int_\Sigma u^*\omega = \int_\Sigma \mathrm{d}(u^*\lambda) = \int_{\partial\Sigma} u^*\lambda = 0$。更一般地，只要同调类 $[u] = 0 \in H_2(M; {\mathbb{R}})$（或 $\omega|_{\pi_2(M)} = 0$ 且 $\Sigma = S^2$），就有 $\langle [\omega], [u]\rangle = 0$，从而 $E(u) = 0$。再次由命题 21.2 知 $\mathrm{d} u \equiv 0$，故在 $\Sigma$ 的每个连通分量上 $u$ 必为常值映射。
+
+  **(b)** 考虑余切丛 $M = T^*Q$，其典范 Liouville $1$-形式在局部正则坐标 $(q^1, \dots, q^n, p_1, \dots, p_n)$ 下为 $\theta = \sum_{i=1}^n p_i\,\mathrm{d} q^i$，标准辛形式为 $\omega = -\mathrm{d}\theta$（第 8.1 节）。零截面 $Q = \{p = 0\} \subset T^*Q$ 显然满足 $\theta|_Q \equiv 0$。设 $u : (\mathbb{D}, \partial\mathbb{D}) \to (T^*Q, Q)$ 为任意 $J$-全纯圆盘（其中 $J \in \mathcal{J}(T^*Q, \omega)$）。应用命题 21.2 与 Stokes 定理：
+  
+$$
+E(u) = \int_{\mathbb{D}} u^*\omega = -\int_{\mathbb{D}} \mathrm{d}(u^*\theta) = -\int_{\partial\mathbb{D}} u^*(\theta|_Q) = 0.
+$$
+
+  因此 $E(u) = 0$，$u$ 必为常值映射（同样地，任何精确 Lagrangian 子流形 $[\theta|_L] = 0 \in H^1_{\mathrm{dR}}(L)$ 皆满足 $\int_{\mathbb{D}} u^*\omega = -\int_{\partial\mathbb{D}} u^*\theta = 0$，从而 $\mathfrak{m}_0(L) = 0$）。
+
+**21.5.** **(a)** 依次求四条相邻直线在万有覆叠 ${\mathbb{R}}^2$ 中的交点：
+  
+- $L_0 \cap L_1$：$0 = x \implies p_{01} = (0, 0)$；
+- $L_1 \cap L_2$：$x = b \implies p_{12} = (b, b)$；
+- $L_2 \cap L_3$：$b = x + c \implies p_{23} = (b - c, b)$；
+- $L_3 \cap L_0$：$x + c = 0 \implies p_{30} = (-c, 0)$。
+
+  四边向量依次为 $p_{01} - p_{30} = (c, 0)$（沿 $L_0$）、$p_{12} - p_{01} = (b, b)$（沿 $L_1$）、$p_{23} - p_{12} = (-c, 0)$（沿 $L_2$）与 $p_{30} - p_{23} = (-b, -b)$（沿 $L_3$）。这构成底边水平长 $c$、高为 $b$ 的平行四边形，带符号面积为 $\det\left(\begin{smallmatrix} c & b \\ 0 & b \end{smallmatrix}\right) = bc > 0$，表明 $p_{30} \to p_{01} \to p_{12} \to p_{23} \to p_{30}$ 严格逆时针经过 $L_0, L_1, L_2, L_3$。因 $0 < b < c < \frac{1}{2}$，$L_0 \parallel L_2$ 与 $L_1 \parallel L_3$ 在 ${\mathbb{T}}^2$ 上两两不相交，故 $CF^*(L_0, L_2) = 0$ 且 $CF^*(L_1, L_3) = 0$，所有中间 $\mu^2$ 乘积全部为零，只余下不可约 $4$-边形贡献 $\mu^3(p_{23}, p_{12}, p_{01})$。
+
+  **(b)** 固定 $\tilde p_{01} = (0, 0)$ 以消除 ${\mathbb{Z}}^2$ 甲板平移自由度，从而锁定 $L_0 : y = 0$ 与 $L_1 : y = x$。因 $p_{12} \in L_1 \cap L_2$ 与 $p_{30} \in L_3 \cap L_0$ 的像分别为 $(b, b)$ 与 $(-c, 0)$，提升直线 $L_2, L_3$ 必形如 $L_2 : y = b + k$（$k \in {\mathbb{Z}}$）与 $L_3 : y = x + c + n$（$n \in {\mathbb{Z}}$），其四顶点为
+  
+$$
+\tilde p_{01} = (0, 0),\quad \tilde p_{12} = (b + k,\, b + k),\quad
+    \tilde p_{23} = (b + k - c - n,\, b + k),\quad \tilde p_{30} = (-c - n,\, 0).
+$$
+
+  相邻两向量 $\tilde p_{12} - \tilde p_{01} = (b + k, b + k)$ 与 $\tilde p_{01} - \tilde p_{30} = (c + n, 0)$ 给出带符号面积
+  
+$$
+\det\begin{pmatrix} c + n & b + k \\ 0 & b + k \end{pmatrix} = (b + k)(c + n).
+$$
+
+  为使四边形为保持逆时针边界顺序 $L_0, L_1, L_2, L_3$ 的正定向凸平行四边形（此时其共形交比唯一对应 $1$-维模空间 $\mathcal{M}_{0, 4} \cong (0, 1)$ 中的一点，从而 Fredholm 指标为 $0$ 且刚性唯一），必须且只需 $b + k$ 与 $c + n$ **同号**：
+  
+- *第一族（$b + k > 0$ 且 $c + n > 0$）*：因 $0 < b < c < \frac{1}{2}$，等价于 $k \ge 0$ 与 $n \ge 0$，面积为 $(b + k)(c + n)$（首项 $k = n = 0$ 为 $bc$）；
+- *第二族（$b + k < 0$ 且 $c + n < 0$）*：令 $k' = -k \ge 1,\ n' = -n \ge 1$，则 $k' - b > 0, n' - c > 0$，经中心反演后仍保持逆时针边序 $L_0, L_1, L_2, L_3$ 与正定向，面积为 $(k' - b)(n' - c)$（首项为 $(1-b)(1-c)$）。
+
+  （而异号象限 $k \ge 0, n < 0$ 与 $k < 0, n \ge 0$ 给出负面积，为反全纯定向，不计入 $\mu^3$。）对所有刚性平行四边形按面积求和即得
+  
+$$
+\mu^3(p_{23}, p_{12}, p_{01}) = \Biggl(\sum_{k \ge 0,\, n \ge 0} \pm T^{(b+k)(c+n)} + \sum_{k' \ge 1,\, n' \ge 1} \pm T^{(k'-b)(n'-c)}\Biggr)\,p_{30}.
+$$
+
+  在 $H^*(\mathcal{F}uk({\mathbb{T}}^2))$ 中，因 $\mu^2(p_{12}, p_{01}) = 0$ 且 $\mu^2(p_{23}, p_{12}) = 0$，该非零 $\mu^3$ 在上同调层良定义且不依赖于代表元（见 $A_\infty$-关系 $k=3$）；经镜像等价，它精确对应椭圆曲线 $E_\tau$ 上两对 $0$-次与 $1$-次线丛 $\mathrm{Ext}^*$ 序列之间的三重 Massey 乘积。
+
+**21.6.** 下方脚本扩展第 21.4 节的 `mu2_torus` 函数，完成：(a) 对四元组 $(0, 1, 2, 3)$ 在 $10$ 组随机截距下校验 $A_\infty$-结合性误差 $< 10^{-14}$，并在 $\alpha = 1$ 下核验主导最小面积项劈裂等式；(b) 构造 $(0, 2, 5)$ 的 $5 \times 2 \times 3$ 乘积张量并验证四元组 $(0, 1, 2, 5)$ 的结合恒等式。
+
+```python
+import numpy as np
+
+def mu2_torus(m0, b0, m1, b1, m2, b2, alpha=1.0, max_r=25):
+    T = np.exp(-alpha)
+    d01, d12, d02 = m1 - m0, m2 - m1, m2 - m0
+    M = np.zeros((d02, d01, d12))
+    for i01 in range(d01):
+        x01 = -(b0 - b1 - i01) / d01
+        for i12 in range(d12):
+            for r in range(-max_r, max_r + 1):
+                n3 = i01 + i12 + d12 * r
+                x12 = -(b1 + i01 - b2 - n3) / d12
+                area = 0.5 * (d01 * d12 / d02) * (x12 - x01) ** 2
+                M[n3 % d02, i01, i12] += T ** area
+    return M
+
+rng = np.random.default_rng(2026)
+# (a) Random shifts for (0, 1, 2, 3)
+max_err_rand = 0.0
+for _ in range(10):
+    b0, b1, b2, b3 = rng.uniform(0, 1, size=4)
+    M012 = mu2_torus(0, b0, 1, b1, 2, b2)
+    M023 = mu2_torus(0, b0, 2, b2, 3, b3)
+    M123 = mu2_torus(1, b1, 2, b2, 3, b3)
+    M013 = mu2_torus(0, b0, 1, b1, 3, b3)
+    lhs = np.einsum("kji,jlm->klm", M023, M012).reshape(3)
+    rhs = np.einsum("kil,ljm->kjm", M013, M123).reshape(3)
+    max_err_rand = max(max_err_rand, float(np.max(np.abs(lhs - rhs))))
+print(f"(a) 10 random shift trials (0,1,2,3): max err = {max_err_rand:.2e}")
+
+# Verify leading minimal area term matches exact splitting for alpha=1, b=(0, 0.1, 0.2, 0.35)
+b0, b1, b2, b3 = 0.0, 0.1, 0.2, 0.35
+a012 = 0.5 * (1*1/2) * ((b1 - b2) - (b0 - b1))**2
+a023 = 0.5 * (2*1/3) * ((b2 - b3) - (b0 - b2)/2)**2
+a123 = 0.5 * (1*1/2) * ((b2 - b3) - (b1 - b2))**2
+a013 = 0.5 * (1*2/3) * ((b1 - b3)/2 - (b0 - b1))**2
+print(f"    area sum LHS = {a012 + a023:.10f}, RHS = {a123 + a013:.10f}")
+
+# (b) (0, 2, 5) tensor (shape 5x2x3) and associativity for (0, 1, 2, 5)
+b0, b1, b2, b3 = 0.0, 0.17, 0.31, 0.53
+M012 = mu2_torus(0, b0, 1, b1, 2, b2)      # (2, 1, 1)
+M025 = mu2_torus(0, b0, 2, b2, 5, b3)      # (5, 2, 3)
+M125 = mu2_torus(1, b1, 2, b2, 5, b3)      # (4, 1, 3)
+M015 = mu2_torus(0, b0, 1, b1, 5, b3)      # (5, 1, 4)
+lhs_b = np.einsum("kjm,jil->kim", M025, M012).reshape(5, 3)
+rhs_b = np.einsum("kil,ljm->kim", M015, M125).reshape(5, 3)
+print(f"(b) M025 shape = {M025.shape}, (0,1,2,5) max assoc err = {np.max(np.abs(lhs_b - rhs_b)):.2e}")
+```
+
+  **说明**：实测全部 $10$ 组随机截距下 $(0, 1, 2, 3)$ 最大误差为 $1.33 \times 10^{-15} < 10^{-14}$，且三角形劈裂两段面积和严格相等（均为 $0.0008333333$，本质上来自四边形面积的两种三角剖分方式）；第 (b) 问输出 $M_{025}$ 形状为 $(5, 2, 3)$，且 $(0, 1, 2, 5)$ 的 $5 \times 3$ 结合矩阵最大误差为 $6.66 \times 10^{-16}$。
+
+## 第 22 章
+
+**22.1.** **(a)** 对任意 $f, \psi \in C^\infty(S^1) \subset L^2(S^1)$，Leibniz 律给出
+  
+$$
+([D, f]\psi)(\theta) = -i\frac{\mathrm{d}}{\mathrm{d}\theta}\bigl(f(\theta)\psi(\theta)\bigr) + i f(\theta)\psi'(\theta) = -i f'(\theta)\psi(\theta).
+$$
+
+  因此 $[D, f]$ 是乘以连续函数 $-i f'$ 的有界乘法算子。在 $L^2(S^1)$ 上，乘法算子 $M_h$ 的算子范数恰为 $\|h\|_\infty = \sup_{\theta \in S^1}|h(\theta)|$（显见 $\|h\psi\|_2 \le \|h\|_\infty \|\psi\|_2$；反之取支集收缩于 $|h|$ 最大点附近极小邻域内的 $L^2$-单位函数序列即可逼近上确界），故 $\|[D, f]\|_{\mathrm{op}} = \|f'\|_\infty$。
+
+  **(b)** 记圆周较短弧长距离为 $d_{S^1}(\theta_1, \theta_2) \coloneqq \min_{k \in {\mathbb{Z}}} |\theta_1 - \theta_2 + 2\pi k| \in [0, \pi]$。
+
+  *上界 $d_D \le d_{S^1}$*：任取 $f \in C^\infty(S^1, {\mathbb{C}})$ 满足 $\|f'\|_\infty \le 1$。选取实现 $d_{S^1}(\theta_1, \theta_2)$ 的较短弧（不妨设 $\theta_2 = \theta_1 + \ell$，$\ell = d_{S^1}(\theta_1, \theta_2) \in [0, \pi]$），则
+  
+$$
+|f(\theta_2) - f(\theta_1)| = \left|\int_{\theta_1}^{\theta_1 + \ell} f'(t)\,\mathrm{d} t\right| \le \int_{\theta_1}^{\theta_1 + \ell} |f'(t)|\,\mathrm{d} t \le \ell = d_{S^1}(\theta_1, \theta_2).
+$$
+
+  对全部满足 $\|f'\|_\infty \le 1$ 的 $f$ 取上确界即得 $d_D(\operatorname{ev}_{\theta_1}, \operatorname{ev}_{\theta_2}) \le d_{S^1}(\theta_1, \theta_2)$。
+
+  *下界 $d_D \ge d_{S^1}$*：固定 $\theta_1$，考察实值函数 $g(\theta) \coloneqq d_{S^1}(\theta_1, \theta)$（在 $\theta_1$ 与对跖点 $\theta_1 + \pi$ 处有尖角，全局 $1$-Lipschitz，即 $|g(t) - g(s)| \le d_{S^1}(t, s)$）。取非负光滑 $2\pi$-周期卷积核 $\rho_\varepsilon \in C^\infty(S^1)$（$\int_{S^1} \rho_\varepsilon(s)\,\mathrm{d} s = 1$ 且支集含于 $[-\varepsilon, \varepsilon]$），定义 $f_\varepsilon(\theta) \coloneqq (g * \rho_\varepsilon)(\theta) = \int_{S^1} g(\theta - s)\rho_\varepsilon(s)\,\mathrm{d} s \in C^\infty(S^1)$。则对任意 $\theta, h$：
+  
+$$
+|f_\varepsilon(\theta + h) - f_\varepsilon(\theta)| \le \int_{S^1} |g(\theta + h - s) - g(\theta - s)|\,\rho_\varepsilon(s)\,\mathrm{d} s \le |h|,
+$$
+
+  除以 $|h|$ 并令 $h \to 0$ 立得 $\|f'_\varepsilon\|_\infty \le 1$（即 $\|[D, f_\varepsilon]\|_{\mathrm{op}} \le 1$）。此外 $|f_\varepsilon(\theta) - g(\theta)| \le \int_{S^1} d_{S^1}(\theta - s, \theta)\rho_\varepsilon(s)\,\mathrm{d} s \le \varepsilon$，故
+  
+$$
+d_D(\operatorname{ev}_{\theta_1}, \operatorname{ev}_{\theta_2}) \ge |f_\varepsilon(\theta_2) - f_\varepsilon(\theta_1)| \ge |g(\theta_2) - g(\theta_1)| - 2\varepsilon = d_{S^1}(\theta_1, \theta_2) - 2\varepsilon.
+$$
+
+  令 $\varepsilon \to 0^+$ 得 $d_D(\operatorname{ev}_{\theta_1}, \operatorname{ev}_{\theta_2}) \ge d_{S^1}(\theta_1, \theta_2)$，从而 $d_D = d_{S^1}$。
+
+**22.2.** **(a)** 设 $a = \operatorname{diag}(a_1, a_2) \in {\mathbb{C}} \oplus {\mathbb{C}}$，$D = \left(\begin{smallmatrix} 0 & m \\ \bar m & 0 \end{smallmatrix}\right)$。直接矩阵乘法得
+  
+$$
+[D, a] = Da - aD = \begin{pmatrix} 0 & m a_2 \\ \bar m a_1 & 0 \end{pmatrix} - \begin{pmatrix} 0 & m a_1 \\ \bar m a_2 & 0 \end{pmatrix}
+    = \begin{pmatrix} 0 & m(a_2 - a_1) \\ -\bar m(a_2 - a_1) & 0 \end{pmatrix}.
+$$
+
+  计算 $[D, a]^*[D, a] = |m|^2 |a_2 - a_1|^2 I_2$，其最大特征值开方即算子范数：
+  
+$$
+\|[D, a]\|_{\mathrm{op}} = \sqrt{\lambda_{\max}\bigl([D, a]^*[D, a]\bigr)} = |m|\,|a_1 - a_2|.
+$$
+
+  因此条件 $\|[D, a]\|_{\mathrm{op}} \le 1$ 严格等价于 $|a_1 - a_2| \le \frac{1}{|m|}$。对纯态 $\varphi_1(a) = a_1, \varphi_2(a) = a_2$ 取上确界得
+  
+$$
+d_D(\varphi_1, \varphi_2) = \sup_{|a_1 - a_2| \le 1/|m|} |a_1 - a_2| = \frac{1}{|m|}
+$$
+
+  （由 $a = \operatorname{diag}(0, 1/|m|)$ 精确达到）。
+
+  **(b)** 对任意混合态 $\varphi_t = (1 - t)\varphi_1 + t\varphi_2$（$0 \le t \le 1$），有 $\varphi_t(a) = (1 - t)a_1 + t a_2$，故
+  
+$$
+|\varphi_s(a) - \varphi_t(a)| = |s - t|\,|a_1 - a_2|.
+$$
+
+  在 $|a_1 - a_2| \le 1/|m|$ 上取上确界立得 $d_D(\varphi_s, \varphi_t) = \frac{|s - t|}{|m|}$。这表明 ${\mathbb{C}} \oplus {\mathbb{C}}$ 的整个状态空间 $\mathcal{S}({\mathbb{C}} \oplus {\mathbb{C}}) = \{\varphi_t \mid t \in [0, 1]\}$ 在 Connes 度量下被精确等距地实现为欧氏直线中长度为 $1/|m|$ 的闭线段。
+
+**22.3.** **(a)** 记 $\varphi \in \overline{C}^n(\mathcal{A})$ 为归一化上链（凡 $j \ge 1$ 且 $a_j = 1$ 时 $\varphi(a_0, \dots, a_n) = 0$）。在低度数下 $b$ 与 $B = Ns(1 - \lambda) = Ns$ 的显式公式为：
+  
+- $n = 0$：$(b\varphi)(a_0, a_1) = \varphi(a_0 a_1) - \varphi(a_1 a_0)$，$B\varphi = 0$；
+- $n = 1$：$(b\varphi)(a_0, a_1, a_2) = \varphi(a_0 a_1, a_2) - \varphi(a_0, a_1 a_2) + \varphi(a_2 a_0, a_1)$，$(B\varphi)(a_0) = \varphi(1, a_0)$；
+- $n = 2$：$(b\varphi)(a_0, a_1, a_2, a_3) = \varphi(a_0 a_1, a_2, a_3) - \varphi(a_0, a_1 a_2, a_3) + \varphi(a_0, a_1, a_2 a_3) - \varphi(a_3 a_0, a_1, a_2)$，$(B\varphi)(a_0, a_1) = \varphi(1, a_0, a_1) - \varphi(1, a_1, a_0)$。
+
+  检验 $b^2 = 0$（以 $n = 0 \to 2$ 为例）：
+  
+$$
+\begin{aligned}
+      (b^2\varphi)(a_0, a_1, a_2)
+      &= (b\varphi)(a_0 a_1, a_2) - (b\varphi)(a_0, a_1 a_2) + (b\varphi)(a_2 a_0, a_1) \\
+      &= [\varphi(a_0a_1a_2) - \varphi(a_2a_0a_1)] - [\varphi(a_0a_1a_2) - \varphi(a_1a_2a_0)] + [\varphi(a_2a_0a_1) - \varphi(a_1a_2a_0)] = 0
+    \end{aligned}
+$$
+
+  （$n = 1 \to 3$ 展开共 $12$ 项，依乘法结合律两两反号相消）。
+
+  检验 $B^2 = 0$：对 $n = 2 \to 0$，由归一化条件得 $(B^2\varphi)(a_0) = (B\varphi)(1, a_0) = \varphi(1, 1, a_0) - \varphi(1, a_0, 1) = 0$。一般 $n \ge 2$ 时，$B\varphi$ 的每项在第 $0$ 槽均插入了 $1$，再施 $B$ 则该 $1$ 被移至第 $j \ge 1$ 槽而全归零，故 $B^2 = 0$。
+
+  检验 $bB + Bb = 0$：对 $n = 1 \to 1$，
+  
+$$
+\begin{aligned}
+      (bB\varphi)(a_0, a_1) &= (B\varphi)(a_0 a_1) - (B\varphi)(a_1 a_0) = \varphi(1, a_0 a_1) - \varphi(1, a_1 a_0), \\
+      (Bb\varphi)(a_0, a_1) &= (b\varphi)(1, a_0, a_1) - (b\varphi)(1, a_1, a_0) \\
+      &= [\varphi(a_0, a_1) - \varphi(1, a_0 a_1) + \varphi(a_1, a_0)] - [\varphi(a_1, a_0) - \varphi(1, a_1 a_0) + \varphi(a_0, a_1)] \\
+      &= -\varphi(1, a_0 a_1) + \varphi(1, a_1 a_0),
+    \end{aligned}
+$$
+
+  相加为零。对 $n = 2 \to 2$，$(bB\varphi)(a_0, a_1, a_2) = \varphi(1, a_0a_1, a_2) - \varphi(1, a_2, a_0a_1) - \varphi(1, a_0, a_1a_2) + \varphi(1, a_1a_2, a_0) + \varphi(1, a_2a_0, a_1) - \varphi(1, a_1, a_2a_0)$；而
+  
+$$
+(Bb\varphi)(a_0, a_1, a_2) = (b\varphi)(1, a_0, a_1, a_2) + (b\varphi)(1, a_1, a_2, a_0) + (b\varphi)(1, a_2, a_0, a_1),
+$$
+
+  其中 $(b\varphi)(1, x, y, z) = \varphi(x, y, z) - \varphi(1, xy, z) + \varphi(1, x, yz) - \varphi(z, x, y)$，对三个循环排列求和时 $\varphi(x, y, z) - \varphi(z, x, y)$ 首尾相消，余下恰好为 $-(bB\varphi)(a_0, a_1, a_2)$。
+
+  **(b)** 对 $\mathcal{A} = {\mathbb{C}}$，任意 $n \ge 1$ 与 $\varphi \in \overline{C}^n({\mathbb{C}})$ 均满足 $\varphi(a_0, \dots, a_n) = a_0\cdots a_n \varphi(1, 1, \dots, 1) = 0$。故 $\overline{C}^0({\mathbb{C}}) = {\mathbb{C}}$，而对一切 $n \ge 1$ 皆有 $\overline{C}^n({\mathbb{C}}) = 0$。
+
+  在第一象限 $(b, B)$-双复形（$(p, q)$ 处放置 $\overline{C}^{q-p}({\mathbb{C}})$，总度数 $n = p + q$）中，非零项仅出现在对角线 $p = q$ 上（总度数 $n = 2p$ 处为 ${\mathbb{C}}$，一切奇度数处为零），全部微分 $b, B$ 皆为零。因此
+  
+$$
+HC^n({\mathbb{C}}) \cong \begin{cases} {\mathbb{C}}, & n \ge 0 \text{ 为偶数}, \\ 0, & n \text{ 为奇数}, \end{cases}
+$$
+
+  且周期算子 $S : HC^{2k}({\mathbb{C}}) \to HC^{2k+2}({\mathbb{C}})$ 为恒等映射 $\mathrm{id}_{\mathbb{C}}$，取直极限得
+  
+$$
+HP^{\mathrm{ev}}({\mathbb{C}}) \cong {\mathbb{C}}, \qquad HP^{\mathrm{odd}}({\mathbb{C}}) = 0,
+$$
+
+  精确匹配单点空间的 de Rham 上同调 $H^0(\mathrm{pt}) = {\mathbb{C}},\ H^{>0}(\mathrm{pt}) = 0$。
+
+**22.4.** 由关系 $VU = e^{2\pi i\theta} UV$（记 $\lambda = e^{2\pi i\theta}$），对任意周期函数 $h \in C({\mathbb{R}}/{\mathbb{Z}})$ 有 $V h(U) = h(\lambda U) V$（记平移自同构 $\alpha(h)(x) \coloneqq h(x + \theta)$）与 $V^* h(U) = \alpha^{-1}(h)(U) V^*$（平移 $x \mapsto x - \theta$）。
+
+  **(a) 自伴与幂等等价方程**。因 $f, g$ 为实值函数，$f(U)^* = f(U)$、$g(U)^* = g(U)$ 且 $(g(U)V)^* = V^* g(U)$，故
+  
+$$
+e^* = f(U)^* + (g(U)V)^* + (V^* g(U))^* = f(U) + V^* g(U) + g(U) V = e.
+$$
+
+  按 $V$ 的幂次分组展开 $e^2 = (f + gV + V^*g)^2$：
+  
+$$
+\begin{aligned}
+      e^2 &= \bigl(f^2 + gVV^*g + V^*g^2 V\bigr)
+          + \bigl(fgV + gVf\bigr) + \bigl(V^*gf + fV^*g\bigr)
+          + gVgV + V^*gV^*g \\
+          &= \bigl(f^2 + g^2 + \alpha^{-1}(g)^2\bigr)
+          + g\bigl(f + \alpha(f)\bigr) V + V^* g\bigl(f + \alpha(f)\bigr) \\
+          &\quad + g\,\alpha(g)\,V^2 + (V^*)^2 g\,\alpha(g).
+    \end{aligned}
+$$
+
+  对比 $e = f + gV + V^*g$ 中 $V^0, V^{\pm 1}, V^{\pm 2}$ 各分次分量（它们在 $A_\theta$ 中关于 $C(S^1)$ 自由无关），知 $e^2 = e$ 严格等价于三条函数方程：
+  
+1. $f(x)^2 + g(x)^2 + g(x - \theta)^2 = f(x)$；
+2. $g(x)\bigl(f(x) + f(x + \theta) - 1\bigr) = 0$；
+3. $g(x) g(x + \theta) = 0$。
+
+  逐一核验定理 22.9(2) 中所取 $(f, g)$（$0 < \varepsilon < \min(\theta, 1 - \theta)$，使 $[0, \varepsilon]$ 与 $[\theta, \theta + \varepsilon]$ 在 ${\mathbb{R}}/{\mathbb{Z}}$ 上两两不交）：
+  
+- 核验 (iii)：$\operatorname{supp}(g) \subseteq [0, \varepsilon]$，而 $g(x + \theta) \ne 0$ 蕴含 $x \in (1 - \theta, 1 - \theta + \varepsilon)$；因 $\varepsilon < 1 - \theta$ 且 $\theta + \varepsilon < 1$，二区间在 ${\mathbb{R}}/{\mathbb{Z}}$ 上不交，故 $g(x) g(x + \theta) \equiv 0$。
+- 核验 (ii)：仅在 $x \in [0, \varepsilon]$ 上 $g(x)$ 可能非零；此时 $x + \theta \in [\theta, \theta + \varepsilon]$，由定义恰有 $f(x + \theta) = 1 - f(x)$，故 $f(x) + f(x + \theta) - 1 = 0$。
+- 核验 (i)：在 $[0, \varepsilon]$ 上，$g(x - \theta) = 0$ 且 $g(x)^2 = f(x) - f(x)^2$，左端 $= f^2 + (f - f^2) + 0 = f$；在 $[\varepsilon, \theta]$ 上，$f = 1, g(x) = g(x - \theta) = 0$，左端 $= 1 = f$；在 $[\theta, \theta + \varepsilon]$ 上，$g(x) = 0$ 且 $x - \theta \in [0, \varepsilon]$，故 $g(x - \theta)^2 = f(x - \theta)(1 - f(x - \theta)) = (1 - f(x))f(x) = f(x) - f(x)^2$，左端 $= f^2 + 0 + (f - f^2) = f$；在 $[\theta + \varepsilon, 1]$ 上，$f = g(x) = g(x - \theta) = 0$，左端 $= 0 = f$。全部满足。
+
+  **(b) 典范迹计算**。由 $\tau(h(U)V^k) = 0$（$\forall k \ne 0$）与 $\tau(h(U)) = \int_0^1 h(x)\,\mathrm{d} x$ 得
+  
+$$
+\tau(e) = \tau(f(U)) = \int_0^1 f(x)\,\mathrm{d} x = \int_0^\varepsilon f(x)\,\mathrm{d} x + \int_\varepsilon^\theta 1\,\mathrm{d} x + \int_\theta^{\theta + \varepsilon} \bigl(1 - f(x - \theta)\bigr)\,\mathrm{d} x.
+$$
+
+  末项换元 $t = x - \theta$ 化为 $\varepsilon - \int_0^\varepsilon f(t)\,\mathrm{d} t$，与首项精确抵消，故 $\tau(e) = (\theta - \varepsilon) + \varepsilon = \theta$。
+
+**22.5.** 沿用习题 22.4 记号 $\alpha(h)(x) = h(x + \theta)$ 与支集性质（$\operatorname{supp}(g) \subseteq [0, \varepsilon]$，在 $[0, \varepsilon]$ 上 $f(x + \theta) = 1 - f(x)$）。
+
+  **(a) 展开 $\delta_1(e), \delta_2(e)$ 与提取分次项**。由 $\delta_1(h(U)) = h'(U), \delta_1(V) = \delta_1(V^*) = 0$ 与 $\delta_2(h(U)) = 0, \delta_2(V) = 2\pi i V, \delta_2(V^*) = -2\pi i V^*$，立得
+  
+$$
+\delta_1(e) = f' + g' V + V^* g', \qquad
+    \delta_2(e) = 2\pi i\bigl(g V - V^* g\bigr).
+$$
+
+  因 $e$ 仅含 $V^0, V^{\pm 1}$，只需提取 $\frac{1}{2\pi i}[\delta_1(e), \delta_2(e)] = [\delta_1(e),\, gV - V^* g]$ 中 $V^0, V^{+1}, V^{-1}$ 三个分次分量：
+  
+- $V^0$ 分量：$g'V(-V^*g) - (-V^*g)g'V + V^*g'(gV) - gV(V^*g') = 2\bigl(\alpha^{-1}(gg') - gg'\bigr)$；
+- $V^{+1}$ 分量：$f'gV - gVf' = g\bigl(f' - \alpha(f')\bigr)V$；
+- $V^{-1}$ 分量：$-f'V^*g + V^*gf' = V^*g\bigl(f' - \alpha(f')\bigr)$（使用 $f'V^*g = V^*\alpha(f')g$）。
+
+  **(b) 计算典范迹**。将 $e = f + gV + V^*g$ 与上述换位子相乘并取 $V^0$ 分量积分（利用 $\tau(V^* a V) = \tau(a)$ 与 $\tau(a V \cdot V^* b) = \tau(ab)$）：
+  
+$$
+\frac{1}{2\pi i}\,\tau\bigl(e[\delta_1(e), \delta_2(e)]\bigr)
+    = \int_0^1 \Bigl[ 2 f \bigl(\alpha^{-1}(gg') - gg'\bigr)
+      + g^2\bigl(f' - \alpha(f')\bigr)
+      + \alpha^{-1}\!\bigl(g^2(f' - \alpha(f'))\bigr) \Bigr]\,\mathrm{d} x.
+$$
+
+  由 $[0, 1]$ 上积分的平移不变性（$\int_0^1 \alpha^{-1}(H)\,\mathrm{d} x = \int_0^1 H\,\mathrm{d} x$）：
+  
+- 后两项相等，合并为 $2\int_0^1 g^2\bigl(f' - \alpha(f')\bigr)\,\mathrm{d} x$；在 $\operatorname{supp}(g) \subseteq [0, \varepsilon]$ 上有 $f(x + \theta) = 1 - f(x)$，即 $\alpha(f') = -f'$，故合并项等于 $4\int_0^\varepsilon g^2 f'\,\mathrm{d} x$；
+- 第一项结合平移不变性与分部积分（$g(0) = g(\varepsilon) = 0$，边界项为零）：
+    
+$$
+2\int_0^1 \bigl(\alpha(f) - f\bigr)\,gg'\,\mathrm{d} x
+      = \int_0^\varepsilon (1 - 2f)(g^2)'\,\mathrm{d} x
+      = -\int_0^\varepsilon (-2f')g^2\,\mathrm{d} x
+      = 2\int_0^\varepsilon g^2 f'\,\mathrm{d} x.
+$$
+
+  两项相加即得 $\frac{1}{2\pi i}\,\tau\bigl(e[\delta_1(e), \delta_2(e)]\bigr) = 6\int_0^\varepsilon g(x)^2 f'(x)\,\mathrm{d} x$。
+
+  **(c) 精确求值**。代入 $g(x)^2 = f(x) - f(x)^2$ 并作换元 $u = f(x)$（$x$ 从 $0$ 增至 $\varepsilon$ 时 $u$ 从 $0$ 连续升至 $1$）：
+  
+$$
+6\int_0^\varepsilon \bigl(f(x) - f(x)^2\bigr) f'(x)\,\mathrm{d} x
+    = 6\int_0^1 (u - u^2)\,\mathrm{d} u
+    = 6\left[\frac{u^2}{2} - \frac{u^3}{3}\right]_0^1 = 1.
+$$
+
+  该整数仅依赖端点值 $f(0) = 0,\ f(\varepsilon) = 1$，完全独立于光滑过渡轮廓 $f$ 的细节与参数 $\theta$ 的数值，亦与第 22.4 节 Fibonacci 逼近序列输出 $c_1 \to 0.998754 \to 1$ 吻合。
+
+**22.6.** 下方脚本遍历 $q \in \{3, 5, 7\}$ 与全部互素磁通 $1 \le p < q/2$，计算 Harper 哈密顿量各能带的 Fukui–Hatsugai–Suzuki Chern 整数、总和、每个能隙的 TKNN 解 $(r, c_r, d_r)$ 及最小正带隙宽度。
+
+```python
+import math
+import numpy as np
+
+def harper_full(p, q, N=30):
+    ks = np.linspace(0, 2 * np.pi, N, endpoint=False)
+    vecs = np.zeros((N, N, q, q), dtype=complex)
+    vals = np.zeros((N, N, q))
+    for i, kx in enumerate(ks):
+        for j, ky in enumerate(ks):
+            H = np.zeros((q, q), dtype=complex)
+            for m in range(q):
+                H[m, m] = 2.0 * np.cos(ky + 2.0 * np.pi * m * p / q)
+                if m < q - 1: H[m, m + 1] = H[m + 1, m] = 1.0
+                else: H[q - 1, 0], H[0, q - 1] = np.exp(1j * kx), np.exp(-1j * kx)
+            w, v = np.linalg.eigh(H)
+            vals[i, j], vecs[i, j] = w, v
+    bands = []
+    for b in range(q):
+        tot = 0.0
+        for i in range(N):
+            for j in range(N):
+                u00, u10 = vecs[i, j, :, b], vecs[(i+1)%N, j, :, b]
+                u11, u01 = vecs[(i+1)%N, (j+1)%N, :, b], vecs[i, (j+1)%N, :, b]
+                prod = np.vdot(u00, u10) * np.vdot(u10, u11) * np.vdot(u11, u01) * np.vdot(u01, u00)
+                tot += np.angle(prod)
+        bands.append(-round(tot / (2 * np.pi)))
+    assert sum(bands) == 0
+    cum = 0
+    gaps = []
+    for r in range(1, q):
+        cum += bands[r - 1]
+        d = (r - p * cum) // q
+        assert q * d + p * cum == r and abs(cum) < q / 2
+        gap_w = float(vals[:, :, r].min() - vals[:, :, r - 1].max())
+        gaps.append((r, cum, d, round(gap_w, 4)))
+    print(f"p/q={p}/{q}: bands={bands}, sum=0, gaps(r,c,d,width)={gaps}")
+
+for q in (3, 5, 7):
+    for p in range(1, (q + 1) // 2):
+        if math.gcd(p, q) == 1:
+            harper_full(p, q, N=30)
+```
+
+  **说明**：实测全部 $6$ 组磁通均满足全能带 Chern 整数之和为零、$|c_r| < q/2$ 且 $q d_r + p c_r = r$，全部能隙最小带隙宽度严格为正：例如 $1/3$ 的两能隙宽均为 $1.2679$；$1/5$ 为 $1.5537, 0.5201, 0.5201, 1.5537$；$2/5$ 为 $0.1572, 1.5391, 1.5391, 0.1572$；$1/7$ 为 $1.3774, 0.8822, 0.3015, 0.3015, 0.8822, 1.3774$；$2/7$ 为 $0.0203, 1.6490, 0.3941, 0.3941, 1.6490, 0.0203$；$3/7$ 为 $0.2856, 0.1409, 1.5337, 1.5337, 0.1409, 0.2856$（奇数 $q$ 避免 $q/2$ 处 Dirac 点闭合）。

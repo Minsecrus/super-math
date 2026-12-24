@@ -19,6 +19,7 @@
 - **alpha complex** — Alpha 复形
 - **Ambrose–Singer theorem** — Ambrose–Singer 定理
 - **analytic index** — 解析指标
+- **Arnold conjecture** — Arnold 猜想
 - **associated bundle** — 伴随纤维丛
 - **Atiyah–Hirzebruch spectral sequence (AHSS)** — Atiyah–Hirzebruch 谱序列（AHSS）
 - **Atiyah–Patodi–Singer index theorem** — Atiyah–Patodi–Singer 带边指标定理
@@ -27,6 +28,7 @@
 
 ## B
 
+- **Baum–Connes assembly map** — Baum–Connes 装配映射
 - **Berger holonomy classification** — Berger 完整群分类定理
 - **Bianchi identities (Riemannian)** — Bianchi 恒等式（黎曼）
 - **Bianchi identity (principal connection)** — Bianchi 恒等式（主联络）
@@ -70,6 +72,8 @@
 - **complete vector field** — 完备向量场
 - **complex manifold** — 复流形
 - **connection $1$-form** — 联络 $1$-形式
+- **Connes noncommutative distance** — Connes 非交换距离
+- **Connes–Moscovici local index theorem** — Connes–Moscovici 局部指标定理
 - **contact distribution and nonholonomic motion** — 接触分布与非完整运动
 - **contact structure** — 接触结构
 - **convex hull** — 凸包
@@ -82,6 +86,7 @@
 - **curvature $2$-form** — 曲率 $2$-形式
 - **curvature-dimension condition $\mathrm{CD}(K,N)$** — 曲率维数条件 $\mathrm{CD}(K,N)$
 - **CW complex** — CW 复形
+- **cyclic cohomology and Connes–Chern character** — 循环上同调与 Connes–Chern 特征
 
 ## D
 
@@ -98,6 +103,7 @@
 - **Dirac operator** — Dirac 算子
 - **discrete exterior calculus (DEC)** — 离散外微积分（DEC）
 - **discrete Morse theory (Forman)** — Forman 离散 Morse 理论
+- **Dixmier trace** — Dixmier 迹
 - **distribution (tangent subbundle)** — 分布（切子丛）
 - **Dolbeault cohomology** — Dolbeault 上同调
 - **Donaldson–Uhlenbeck–Yau correspondence** — Donaldson–Uhlenbeck–Yau 对应
@@ -128,6 +134,7 @@
 - **Freudenthal suspension theorem** — Freudenthal 悬置定理
 - **Frobenius theorem** — Frobenius 定理
 - **Fuchsian group** — Fuchsian 群
+- **Fukaya $A_\infty$-category** — Fukaya $A_\infty$-范畴
 - **Fukui–Hatsugai–Suzuki lattice Chern number** — Fukui–Hatsugai–Suzuki 格点 Chern 数
 - **fundamental class** — 基本类
 - **fundamental group** — 基本群
@@ -152,6 +159,7 @@
 
 - **hairy ball theorem** — 毛球定理
 - **Hamiltonian Floer homology** — Hamilton Floer 同调
+- **Hamiltonian Floer homology (Floer complex)** — Hamilton Floer 同调（Floer 复形）
 - **Hamiltonian vector field** — Hamilton 向量场
 - **handle attachment** — 句柄附着
 - **hard Lefschetz theorem** — Lefschetz 硬定理
@@ -195,6 +203,7 @@
 
 - **Jacobi field** — Jacobi 场
 - **jet transversality and Whitney singularities** — 射流横截性与 Whitney 奇点
+- **$J$-holomorphic curve and Gromov compactness** — $J$-全纯曲线与 Gromov 紧性
 - **Jones polynomial** — Jones 多项式
 
 ## K
@@ -231,6 +240,7 @@
 
 - **manifold with boundary and induced orientation** — 带边流形与诱导边界定向
 - **Marsden–Weinstein reduction** — Marsden–Weinstein 辛约化
+- **Maslov index and graded Lagrangian** — Maslov 指标与分次拉格朗日子流形
 - **Maurer–Cartan form** — Maurer–Cartan 形式
 - **Mayer–Vietoris sequence (de Rham)** — Mayer–Vietoris 序列（de Rham）
 - **Mayer–Vietoris sequence (homology)** — Mayer–Vietoris 序列（同调）
@@ -250,6 +260,7 @@
 
 - **nerve theorem** — 神经定理
 - **Newlander–Nirenberg theorem** — Newlander–Nirenberg 定理
+- **noncommutative torus $A_\theta$** — 非交换环面 $A_\theta$
 - **normal (Galois) covering** — 正规（Galois）覆叠
 
 ## O
@@ -308,6 +319,7 @@
 - **Sard's theorem** — Sard 定理
 - **Schreier index formula** — Schreier 指标公式
 - **Schwarzschild metric** — Schwarzschild 度规
+- **Seidel exact triangle and Dehn twist** — Seidel 正合三角与广义 Dehn 扭转
 - **second fundamental form** — 第二基本形式
 - **sectional curvature** — 截面曲率
 - **Seifert surface and knot genus** — Seifert 曲面与纽结亏格
@@ -321,6 +333,7 @@
 - **smooth atlas and smooth structure** — 光滑图册与光滑结构
 - **smooth manifold** — 光滑流形
 - **spectrum and $\Omega$-spectrum** — 谱与 $\Omega$-谱
+- **spectral triple** — 谱三元组
 - **spin group $\mathrm{Spin}(n)$** — 旋量群 $\mathrm{Spin}(n)$
 - **spin structure** — $\mathrm{Spin}$ 结构
 - **spin$^c$ structure** — $\mathrm{Spin}^c$ 结构
@@ -349,6 +362,7 @@
 - **transgression formula** — 超越公式（transgression）
 - **transition functions and cocycle condition** — 过渡函数与上循环条件
 - **transversality** — 横截性
+- **twisted complex and mapping cone** — 扭曲复形与映射锥
 
 ## U
 

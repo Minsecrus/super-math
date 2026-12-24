@@ -1,0 +1,151 @@
+% _sol_06.tex — 第零卷第 6 章参考解答
+
+\section*{第 6 章}
+
+\begin{solution}[6.1]
+  依次执行初等行变换：先做 $R_2 \leftarrow R_2 - 2R_1$ 与 $R_3 \leftarrow R_3 - R_1$，得
+  \[
+    \begin{pmatrix} 1 & 2 & 1 & 3 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 1 & 2 \end{pmatrix}.
+  \]
+  再做 $R_3 \leftarrow R_3 - R_2$ 与 $R_1 \leftarrow R_1 - R_2$，得唯一简化行阶梯形：
+  \[
+    \operatorname{RREF}(A) = \begin{pmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+  \]
+  主元列为第 $1, 3$ 列，自由列为第 $2, 4$ 列。因此 $\rank A = 2$，$\dim\ker A = 4 - 2 = 2$。四大基本子空间各取一组基：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{列空间 $C(A)$}（取原矩阵主元列）：$\bigl\{(1, 2, 1)^\top,\; (1, 3, 2)^\top\bigr\}$；
+    \item \textbf{行空间 $C(A^\top)$}（取 RREF 非零行）：$\bigl\{(1, 2, 0, 1)^\top,\; (0, 0, 1, 2)^\top\bigr\}$；
+    \item \textbf{零空间 $N(A)$}（令自由变量 $(x_2, x_4) = (1, 0)$ 与 $(0, 1)$）：$\bigl\{(-2, 1, 0, 0)^\top,\; (-1, 0, -2, 1)^\top\bigr\}$；
+    \item \textbf{左零空间 $N(A^\top)$}（需与 $C(A)$ 两基向量均垂直，解 $y_1 + 2y_2 + y_3 = 0,\; y_1 + 3y_2 + 2y_3 = 0$ 得 $y_2 = -y_3,\; y_1 = y_3$）：$\bigl\{(1, -1, 1)^\top\bigr\}$。
+  \end{itemize}
+  （校验：$(1, -1, 1) A = (0, 0, 0, 0)$，正确。）
+\end{solution}
+
+\begin{solution}[6.2]
+  \textbf{(a)} $\det A = 2 \cdot 2 - 1 \cdot 1 = 3$，故单位正方形被映为面积为 $3$ 的平行四边形（且保持定向）。逆矩阵为
+  \[
+    A^{-1} = \frac{1}{3}\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}.
+  \]
+
+  \textbf{(b)} 求 $P^{-1} = \frac{1}{-2}\begin{pmatrix} -1 & -1 \\ -1 & 1 \end{pmatrix} = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$。直接计算 $AP$ 的两列：$A(1, 1)^\top = (3, 3)^\top = 3(1, 1)^\top$，$A(1, -1)^\top = (1, -1)^\top$，故
+  \[
+    P^{-1} A P = \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}.
+  \]
+  从而
+  \[
+    A^{10} = P \begin{pmatrix} 3^{10} & 0 \\ 0 & 1 \end{pmatrix} P^{-1}
+    = \frac{1}{2}\begin{pmatrix} 3^{10} + 1 & 3^{10} - 1 \\ 3^{10} - 1 & 3^{10} + 1 \end{pmatrix}
+    = \begin{pmatrix} 29525 & 29524 \\ 29524 & 29525 \end{pmatrix}.
+  \]
+  （因为 $3^{10} = 59049$。）
+\end{solution}
+
+\begin{solution}[6.3]
+  按 Gram--Schmidt 公式逐个正交化并单位化：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item $u_1 = v_1 = (1, 1, 0)^\top$，长度 $\|u_1\| = \sqrt{2}$，故
+    \[
+      q_1 = \frac{1}{\sqrt{2}}(1, 1, 0)^\top.
+    \]
+    \item 计算 $q_1^\top v_2 = \frac{1}{\sqrt{2}}(1 \cdot 1 + 1 \cdot 0 + 0 \cdot 1) = \frac{1}{\sqrt{2}}$，于是
+    \[
+      u_2 = v_2 - (q_1^\top v_2) q_1 = (1, 0, 1)^\top - \frac{1}{2}(1, 1, 0)^\top = \left(\frac{1}{2}, -\frac{1}{2}, 1\right)^\top.
+    \]
+    长度 $\|u_2\| = \sqrt{\frac{1}{4} + \frac{1}{4} + 1} = \sqrt{\frac{3}{2}}$，故
+    \[
+      q_2 = \frac{1}{\sqrt{6}}(1, -1, 2)^\top.
+    \]
+    \item 计算 $q_1^\top v_3 = \frac{1}{\sqrt{2}}$ 与 $q_2^\top v_3 = \frac{-1 + 2}{\sqrt{6}} = \frac{1}{\sqrt{6}}$，于是
+    \[
+      u_3 = (0, 1, 1)^\top - \frac{1}{2}(1, 1, 0)^\top - \frac{1}{6}(1, -1, 2)^\top = \left(-\frac{2}{3}, \frac{2}{3}, \frac{2}{3}\right)^\top.
+    \]
+    单位化得
+    \[
+      q_3 = \frac{1}{\sqrt{3}}(-1, 1, 1)^\top.
+    \]
+  \end{enumerate}
+  核验：$q_1^\top q_2 = \frac{1-1}{2\sqrt{3}} = 0$，$q_1^\top q_3 = \frac{-1+1}{\sqrt{6}} = 0$，$q_2^\top q_3 = \frac{-1-1+2}{3\sqrt{2}} = 0$，且 $\|q_1\| = \|q_2\| = \|q_3\| = 1$。
+\end{solution}
+
+\begin{solution}[6.4]
+  \textbf{(a)} 特征方程为
+  \[
+    \det(A - \lambda I) = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2) = 0.
+  \]
+  两特征值为 $\lambda_1 = 5$、$\lambda_2 = 2$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 对 $\lambda_1 = 5$：$A - 5I = \begin{pmatrix} -1 & 1 \\ 2 & -2 \end{pmatrix}$，得特征向量 $v_1 = (1, 1)^\top$；
+    \item 对 $\lambda_2 = 2$：$A - 2I = \begin{pmatrix} 2 & 1 \\ 2 & 1 \end{pmatrix}$，得特征向量 $v_2 = (1, -2)^\top$。
+  \end{itemize}
+  取 $P = \begin{pmatrix} 1 & 1 \\ 1 & -2 \end{pmatrix}$，则 $P^{-1} = \frac{1}{3}\begin{pmatrix} 2 & 1 \\ 1 & -1 \end{pmatrix}$，$\Lambda = \operatorname{diag}(5, 2)$，且 $A = P\Lambda P^{-1}$。因此
+  \[
+    A^n = P \begin{pmatrix} 5^n & 0 \\ 0 & 2^n \end{pmatrix} P^{-1}
+    = \frac{1}{3}\begin{pmatrix} 2 \cdot 5^n + 2^n & 5^n - 2^n \\ 2 \cdot 5^n - 2 \cdot 2^n & 5^n + 2 \cdot 2^n \end{pmatrix}.
+  \]
+  （核验 $n = 0$ 得 $I$，$n = 1$ 得 $\begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$。）
+
+  \textbf{(b)} 用反证法。假设 $A$ 可对角化，则存在可逆阵 $P$ 使 $A = P\Lambda P^{-1}$。因为相似矩阵有相同的特征多项式，而对角阵 $\Lambda$ 的特征根恰为对角元，唯一特征值 $c$ 迫使 $\Lambda = cI$。从而 $A = P(cI)P^{-1} = cPP^{-1} = cI$，与题设 $A \neq cI$ 矛盾。故 $A$ 不可对角化。
+\end{solution}
+
+\begin{solution}[6.5]
+  \textbf{等价环 $(1) \implies (2) \implies (1)$ 与 $(1) \iff (3)$}：
+
+  \textbf{(1) $\implies$ (2)}：取 $(x, y) = (1, 0)$ 立得 $a > 0$。因 $a > 0$，可对二次型配方：
+  \[
+    ax^2 + 2bxy + cy^2 = a\left(x + \frac{b}{a}y\right)^2 + \frac{ac - b^2}{a}\, y^2.
+  \]
+  再取 $(x, y) = (-b/a, 1) \neq (0, 0)$，第一项消失，故 $\frac{ac - b^2}{a} > 0$，乘正数 $a$ 得 $ac - b^2 > 0$。
+
+  \textbf{(2) $\implies$ (1)}：由上述同一配方，因 $a > 0$ 且 $\frac{ac - b^2}{a} > 0$，两平方项之和非负；且仅当 $y = 0$ 与 $x + \frac{b}{a}y = 0$ 同时成立（即 $(x, y) = (0, 0)$）时才为 $0$。
+
+  \textbf{(1) $\iff$ (3)}：由实对称矩阵谱定理，存在正交阵 $Q$ 使 $A = Q\operatorname{diag}(\lambda_1, \lambda_2) Q^\top$。令 $(u, v)^\top = Q^\top (x, y)^\top$（正交变换保持非零性），则 $x^\top A x = \lambda_1 u^2 + \lambda_2 v^2$。该和在 $(u, v) \neq (0, 0)$ 上恒正，显然当且仅当 $\lambda_1 > 0$ 且 $\lambda_2 > 0$。
+
+  \textbf{Rayleigh 商界}：对一般 $n$ 阶实对称阵 $A = Q\Lambda Q^\top$（特征值按 $\lambda_{\min} = \lambda_1 \le \cdots \le \lambda_n = \lambda_{\max}$ 排序），任取 $x \neq 0$ 并令 $y = Q^\top x$。因为正交阵保长度，有 $y^\top y = x^\top Q Q^\top x = x^\top x > 0$，从而
+  \[
+    x^\top A x = y^\top \Lambda y = \sum_{i=1}^n \lambda_i y_i^2.
+  \]
+  用 $\lambda_{\min} \le \lambda_i \le \lambda_{\max}$ 逐项放缩（因 $y_i^2 \ge 0$）：
+  \[
+    \lambda_{\min}\sum_{i=1}^n y_i^2 \le \sum_{i=1}^n \lambda_i y_i^2 \le \lambda_{\max}\sum_{i=1}^n y_i^2.
+  \]
+  两边除以正数 $\sum y_i^2 = x^\top x$ 即得 $\lambda_{\min} \le \frac{x^\top A x}{x^\top x} \le \lambda_{\max}$（在相应特征向量处取等）。
+\end{solution}
+
+\begin{solution}[6.6]
+  下面 Python（NumPy）脚本依次验证秩--零化度定理与子空间正交性、手写 Gram--Schmidt 正交化，以及行列式乘法与迹循环性。
+\begin{pythoncode}
+import numpy as np
+from scipy.linalg import null_space
+
+rng = np.random.default_rng(123)
+# (a) 构造 4x6, rank=3 随机矩阵: U(4x3) @ V(3x6)
+A = rng.normal(size=(4, 3)) @ rng.normal(size=(3, 6))
+r = np.linalg.matrix_rank(A)
+N = null_space(A)
+print(f"rank={r}, nullity={N.shape[1]}, sum={r + N.shape[1]} (n=6)")
+print("max |A @ N|:", f"{np.max(np.abs(A @ N)):.2e}")
+
+# (b) 手写 Gram-Schmidt
+def gram_schmidt(cols):
+    Q = []
+    for v in cols:
+        u = v.astype(float).copy()
+        for q in Q:
+            u -= np.dot(q, v) * q
+        Q.append(u / np.linalg.norm(u))
+    return np.column_stack(Q)
+
+V = rng.normal(size=(4, 4))
+Q = gram_schmidt([V[:, j] for j in range(4)])
+print("GS ||Q^T Q - I||_max:", f"{np.max(np.abs(Q.T @ Q - np.eye(4))):.2e}")
+
+# (c) 20 对随机 5x5 矩阵
+det_err, tr_err = 0.0, 0.0
+for _ in range(20):
+    X, Y = rng.normal(size=(5, 5)), rng.normal(size=(5, 5))
+    det_err = max(det_err, abs(np.linalg.det(X @ Y) - np.linalg.det(X) * np.linalg.det(Y)))
+    tr_err = max(tr_err, abs(np.trace(X @ Y) - np.trace(Y @ X)))
+print(f"max |det(XY)-det(X)det(Y)|={det_err:.2e}, max |tr(XY)-tr(YX)|={tr_err:.2e}")
+\end{pythoncode}
+  运行结果显示：$\rank A = 3$、$\dim N(A) = 3$，两者之和恰为 $6$，且 $\|AN\|_{\max}$ 处于 $10^{-15}$ 量级；手写 Gram--Schmidt 矩阵满足 $\|Q^\top Q - I_4\|_{\max} < 10^{-15}$；全部 $20$ 对随机矩阵满足 $\det(XY) = \det X \det Y$ 与 $\tr(XY) = \tr(YX)$ 至浮点精度。
+\end{solution}

@@ -1,0 +1,151 @@
+% _sol_09.tex — 第零卷第 9 章参考解答
+
+\section*{第 9 章}
+
+\begin{solution}[9.1]
+  将 $(0, 0)$ 代入 $T(x) = Ax + b$ 立得平移向量 $b = (1, 2)^\top$。再代入 $e_1 = (1, 0)^\top$ 与 $e_2 = (0, 1)^\top$ 得 $A$ 的两列：
+  \[
+    A e_1 = (4, 3)^\top - (1, 2)^\top = (3, 1)^\top, \qquad
+    A e_2 = (2, 5)^\top - (1, 2)^\top = (1, 3)^\top.
+  \]
+  故
+  \[
+    T\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} 1 \\ 2 \end{pmatrix}.
+  \]
+  面积缩放倍数为 $|\det A| = |3 \cdot 3 - 1 \cdot 1| = 8$（原三角形面积 $\frac{1}{2}$，新三角形面积为 $4$）。线段 $(0, 0)$--$(1, 0)$ 的中点为 $(\frac{1}{2}, 0)$，其像为 $T(\frac{1}{2}, 0) = (\frac{3}{2} + 1, \frac{1}{2} + 2) = (\frac{5}{2}, \frac{5}{2})$，恰等于两像点 $(1, 2)$ 与 $(4, 3)$ 的中点。
+\end{solution}
+
+\begin{solution}[9.2]
+  圆 $|z - 2| = 1$ 展开为 $|z|^2 - 2z - 2\bar{z} + 3 = 0$。代入 $z = 1/\bar{w}$ 并同乘 $|w|^2 = w\bar{w}$：
+  \[
+    1 - 2w - 2\bar{w} + 3|w|^2 = 0 \;\Longleftrightarrow\; |w|^2 - \frac{2}{3}w - \frac{2}{3}\bar{w} + \frac{1}{3} = 0.
+  \]
+  配方得 $\left|w - \frac{2}{3}\right|^2 = \frac{4}{9} - \frac{1}{3} = \frac{1}{9}$，故像圆为
+  \[
+    \left|w - \frac{2}{3}\right| = \frac{1}{3},
+  \]
+  即圆心为 $\frac{2}{3}$、半径为 $\frac{1}{3}$。
+
+  原圆心 $z = 2$ 的反演点为 $w = \frac{1}{2}$。检查它到新圆心 $\frac{2}{3}$ 的距离：$\left|\frac{1}{2} - \frac{2}{3}\right| = \frac{1}{6} < \frac{1}{3}$，它严格位于像圆\textbf{内部}而非圆心处（因为圆上距原点最近点 $1$ 映为 $1$，最远点 $3$ 映为 $\frac{1}{3}$，像圆直径为 $[\frac{1}{3}, 1]$，其中点恰为 $\frac{2}{3}$）。
+\end{solution}
+
+\begin{solution}[9.3]
+  展开 $|z - z_0|^2 = r^2$ 得
+  \[
+    |z|^2 - \bar{z}_0 z - z_0 \bar{z} + (|z_0|^2 - r^2) = 0.
+  \]
+  记 $k \coloneqq |z_0|^2 - r^2 > 0$（因 $|z_0| > r$，圆不过原点）。代入 $z = 1/\bar{w}$，有 $\bar{z}_0 z = \frac{\bar{z}_0}{\bar{w}} = \frac{\bar{z}_0 w}{|w|^2}$ 与 $z_0 \bar{z} = \frac{z_0}{w} = \frac{z_0 \bar{w}}{|w|^2}$；两边同乘 $|w|^2$ 得
+  \[
+    k|w|^2 - \bar{z}_0 w - z_0 \bar{w} + 1 = 0.
+  \]
+  除以正数 $k$ 并配方：
+  \[
+    |w|^2 - \frac{\bar{z}_0}{k} w - \frac{z_0}{k} \bar{w} + \frac{1}{k} = 0
+    \;\Longleftrightarrow\;
+    \left|w - \frac{z_0}{k}\right|^2 = \frac{|z_0|^2}{k^2} - \frac{1}{k} = \frac{|z_0|^2 - k}{k^2} = \frac{r^2}{k^2}.
+  \]
+  因此像圆是圆心为 $w_0 = \frac{z_0}{|z_0|^2 - r^2}$、半径为 $R' = \frac{r}{|z_0|^2 - r^2}$ 的圆。
+
+  像圆与原圆完全重合（即 $w_0 = z_0$ 且 $R' = r$）当且仅当 $k = |z_0|^2 - r^2 = 1$；按勾股定理 $OT^2 + r^2 = |z_0|^2$（切线长 $OT = 1$），几何上这恰意味着\textbf{原圆 $C$ 与单位反演圆正交}。
+\end{solution}
+
+\begin{solution}[9.4]
+  \textbf{(a)} 设 $T(z) = \frac{az + b}{cz + d}$。由 $T(\infty) = -1$ 得 $\frac{a}{c} = -1$（故 $a = -c$）；由 $T(0) = 1$ 得 $\frac{b}{d} = 1$（故 $b = d$）。取归一化 $c = 1$，则 $T(z) = \frac{-z + d}{z + d}$。再代入 $T(1) = i$：
+  \[
+    \frac{-1 + d}{1 + d} = i \;\Longrightarrow\; -1 + d = i + id \;\Longrightarrow\; d(1 - i) = 1 + i \;\Longrightarrow\; d = \frac{(1 + i)^2}{2} = i.
+  \]
+  于是
+  \[
+    T(z) = \frac{-z + i}{z + i}.
+  \]
+  （核验：$T(0) = \frac{i}{i} = 1$，$T(1) = \frac{-1+i}{1+i} = i$，$T(\infty) = -1$。）
+
+  \textbf{(b)} 对 $S(z) = \frac{z - i}{z + i}$，令 $z = x + iy$（$x, y \in \R$）：
+  \[
+    |z - i|^2 - |z + i|^2 = \bigl(x^2 + (y - 1)^2\bigr) - \bigl(x^2 + (y + 1)^2\bigr) = -4y.
+  \]
+  因此：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 当 $y = \operatorname{Im} z > 0$ 时，$|z - i|^2 < |z + i|^2$，即 $|S(z)| < 1$（且逆变换 $S^{-1}(w) = i\frac{1+w}{1-w}$ 同样将 $|w| < 1$ 映回 $\operatorname{Im} z > 0$，故是双射）；
+    \item 当 $y = 0$（实轴）时，$|z - i| = |z + i|$，故 $|S(z)| = 1$（实轴加上 $\infty$ 映为整个单位圆周，其中 $S(\infty) = 1$）。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[9.5]
+  用三维叉积计算过两点 $p, q$ 的直线 $\ell = p \times q$，再计算交点。首先求出交叉直线：
+  \begin{align*}
+    AB' &= [a, 0, 1] \times [0, b', 1] = [-b', -a, ab'], \\
+    A'B &= [0, a', 1] \times [b, 0, 1] = [a', b, -a'b].
+  \end{align*}
+  求交点 $P = AB' \times A'B$：
+  \[
+    P = \bigl[ab(a' - b'),\; a'b'(a - b),\; aa' - bb'\bigr].
+  \]
+  对称地替换字母得到 $Q = (AC')\cap(A'C)$ 与 $R = (BC')\cap(B'C)$：
+  \begin{align*}
+    Q &= \bigl[ac(a' - c'),\; a'c'(a - c),\; aa' - cc'\bigr], \\
+    R &= \bigl[bc(b' - c'),\; b'c'(b - c),\; bb' - cc'\bigr].
+  \end{align*}
+  验证 $P, Q, R$ 共线等价于证明三阶行列式
+  \[
+    D = \det\begin{pmatrix}
+      ab(a'-b') & a'b'(a-b) & aa'-bb' \\
+      ac(a'-c') & a'c'(a-c) & aa'-cc' \\
+      bc(b'-c') & b'c'(b-c) & bb'-cc'
+    \end{pmatrix} = 0.
+  \]
+  因各点异于 $O$，有 $a, b, c, a', b', c' \neq 0$。将第一列除以 $abc$，第二列除以 $a'b'c'$，等价于验证
+  \[
+    \widetilde{D} = \det\begin{pmatrix}
+      \frac{a'-b'}{c} & \frac{a-b}{c'} & aa'-bb' \\
+      \frac{a'-c'}{b} & \frac{a-c}{b'} & aa'-cc' \\
+      \frac{b'-c'}{a} & \frac{b-c}{a'} & bb'-cc'
+    \end{pmatrix} = 0.
+  \]
+  将第 $1, 2, 3$ 行分别乘以非零系数 $cc'$, $-bb'$, $aa'$ 后相加，逐列检查：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{第一列}：$c'(a'-b') - b'(a'-c') + a'(b'-c') = c'a' - c'b' - b'a' + b'c' + a'b' - a'c' = 0$；
+    \item \textbf{第二列}：$c(a-b) - b(a-c) + a(b-c) = ca - cb - ba + bc + ab - ac = 0$；
+    \item \textbf{第三列}：$cc'(aa'-bb') - bb'(aa'-cc') + aa'(bb'-cc') = aa'cc' - bb'cc' - aa'bb' + bb'cc' + aa'bb' - aa'cc' = 0$。
+  \end{itemize}
+  三列全部精确为零，说明矩阵三行线性相关，故 $\widetilde{D} = 0$，从而 $\det(P, Q, R) = 0$，$P, Q, R$ 三点共线。
+\end{solution}
+
+\begin{solution}[9.6]
+  下面 Python（NumPy）脚本完成 Pappus 三交点共线检验、Cayley 变换映射上半平面到单位圆盘，以及圆反演圆周验证。
+\begin{pythoncode}
+import cmath, math, numpy as np
+
+rng = np.random.default_rng(99)
+
+# (a) 10 组随机 Pappus 构型验证 det(P, Q, R) = 0
+max_det = 0.0
+for _ in range(10):
+    a, b, c, ap, bp, cp = rng.uniform(0.5, 4.0, size=6)
+    A, B, C = np.array([a, 0, 1]), np.array([b, 0, 1]), np.array([c, 0, 1])
+    Ap, Bp, Cp = np.array([0, ap, 1]), np.array([0, bp, 1]), np.array([0, cp, 1])
+    P = np.cross(np.cross(A, Bp), np.cross(Ap, B))
+    Q = np.cross(np.cross(A, Cp), np.cross(Ap, C))
+    R = np.cross(np.cross(B, Cp), np.cross(Bp, C))
+    max_det = max(max_det, abs(float(np.linalg.det(np.vstack([P, Q, R])))))
+print("Pappus max |det(P,Q,R)| (10 trials):", f"{max_det:.2e}")
+
+# (b) Cayley 变换 S(z) = (z - i) / (z + i)
+S = lambda z: (z - 1j) / (z + 1j)
+uhp = rng.uniform(-5, 5, size=20) + 1j * rng.uniform(0.1, 5, size=20)
+real_axis = np.linspace(-10, 10, 10)
+print("UHP all inside unit disk:", all(abs(S(z)) < 1.0 for z in uhp))
+print("real axis max ||S(x)|-1|:", f"{max(abs(abs(S(x)) - 1.0) for x in real_axis):.2e}")
+
+# (c) 单位圆反演圆 |z - 3| = 2 -> 圆心 3/(9-4)=0.6, 半径 2/(9-4)=0.4
+z0, r = 3.0 + 0j, 2.0
+k = abs(z0) ** 2 - r ** 2
+w0_th, R_th = z0 / k, r / k
+thetas = np.linspace(0, 2 * math.pi, 100, endpoint=False)
+pts = [z0 + r * cmath.exp(1j * t) for t in thetas]
+invs = [1.0 / z.conjugate() for z in pts]
+err = max(abs(abs(w - w0_th) - R_th) for w in invs)
+print(f"inv circle center={w0_th}, R={R_th}, max radius err={err:.2e}")
+\end{pythoncode}
+  运行结果显示：$10$ 组随机 Pappus 构型的三交点行列式均处于浮点舍入零量级；$20$ 个上半平面随机点经 Cayley 变换后全部严格落在单位圆盘内，实轴采样点精确落在单位圆周；圆 $|z - 3| = 2$ 上 $100$ 个点的反演像到理论圆心 $0.6$ 的距离误差约为 $10^{-16}$，半径严格等于 $0.4$。
+\end{solution}

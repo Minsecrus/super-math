@@ -1,0 +1,143 @@
+% _sol_08.tex — 第零卷第 8 章参考解答
+
+\section*{第 8 章}
+
+\begin{solution}[8.1]
+  \textbf{(a)} 利用余弦差角与正切和角公式：
+  \begin{align*}
+    \cos 15^\circ &= \cos(45^\circ - 30^\circ) = \cos 45^\circ\cos 30^\circ + \sin 45^\circ\sin 30^\circ \\
+                  &= \frac{\sqrt{2}}{2}\cdot\frac{\sqrt{3}}{2} + \frac{\sqrt{2}}{2}\cdot\frac{1}{2} = \frac{\sqrt{6} + \sqrt{2}}{4}.
+  \end{align*}
+  \[
+    \tan 75^\circ = \tan(45^\circ + 30^\circ) = \frac{1 + \frac{1}{\sqrt{3}}}{1 - \frac{1}{\sqrt{3}}} = \frac{\sqrt{3} + 1}{\sqrt{3} - 1} = \frac{(\sqrt{3} + 1)^2}{2} = 2 + \sqrt{3}.
+  \]
+
+  \textbf{(b)} 令 $u = \frac{\alpha + \beta}{2}$、$v = \frac{\alpha - \beta}{2}$，则 $\alpha = u + v$、$\beta = u - v$。展开正弦和差公式并相加：
+  \begin{align*}
+    \sin\alpha + \sin\beta &= \sin(u + v) + \sin(u - v) \\
+                           &= (\sin u\cos v + \cos u\sin v) + (\sin u\cos v - \cos u\sin v) \\
+                           &= 2\sin u\cos v = 2\sin\frac{\alpha+\beta}{2}\cos\frac{\alpha-\beta}{2}.
+  \end{align*}
+\end{solution}
+
+\begin{solution}[8.2]
+  由余弦定理：
+  \[
+    c^2 = a^2 + b^2 - 2ab\cos 60^\circ = 25 + 49 - 2\cdot 5\cdot 7\cdot\frac{1}{2} = 74 - 35 = 39 \;\Longrightarrow\; c = \sqrt{39}.
+  \]
+  由正弦定理：
+  \[
+    2R = \frac{c}{\sin C} = \frac{\sqrt{39}}{\sqrt{3}/2} = 2\sqrt{13} \;\Longrightarrow\; R = \sqrt{13}.
+  \]
+  面积双重核验：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 正弦公式：$S = \frac{1}{2}\cdot 5\cdot 7\cdot\frac{\sqrt{3}}{2} = \frac{35\sqrt{3}}{4}$；
+    \item Heron 公式：半周长 $s = \frac{12 + \sqrt{39}}{2}$，计算
+    \[
+      s(s - c) = \frac{144 - 39}{4} = \frac{105}{4}, \qquad (s - a)(s - b) = \frac{\sqrt{39} + 2}{2}\cdot\frac{\sqrt{39} - 2}{2} = \frac{39 - 4}{4} = \frac{35}{4}.
+    \]
+    相乘开方：$S = \sqrt{\frac{105\cdot 35}{16}} = \sqrt{\frac{3\cdot 35^2}{16}} = \frac{35\sqrt{3}}{4}$，完全一致。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[8.3]
+  \textbf{(a) 推导标准椭圆方程}：设 $P = (x, y)$，则 $PF = \sqrt{(x - c)^2 + y^2}$，$d(P, \ell) = \left|x - \frac{a^2}{c}\right|$。由 $PF^2 = e^2 d(P, \ell)^2$（$e = c/a$）：
+  \[
+    (x - c)^2 + y^2 = \frac{c^2}{a^2}\left(x - \frac{a^2}{c}\right)^2 = \frac{c^2}{a^2} x^2 - 2cx + a^2.
+  \]
+  两边消去交叉项 $-2cx$ 并整理：
+  \[
+    \left(1 - \frac{c^2}{a^2}\right) x^2 + y^2 = a^2 - c^2.
+  \]
+  令 $b^2 \coloneqq a^2 - c^2 > 0$，则 $\frac{b^2}{a^2} x^2 + y^2 = b^2$，两边同除 $b^2$ 即得 $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$。
+
+  \textbf{(b) 抛物线光学反射}：切线 $y_0 y = 2p(x + x_0)$（隐函数求导 $2yy' = 4p \implies y' = \frac{2p}{y_0}$，代入 $y - y_0 = \frac{2p}{y_0}(x - x_0)$ 并用 $y_0^2 = 4px_0$ 化简即得）令 $y = 0$ 得 $x = -x_0$，即与 $x$ 轴交于 $Q = (-x_0, 0)$。
+
+  比较 $PF$ 与 $QF$：由抛物线定义 $PF = d(P, x = -p) = x_0 + p$；而 $Q = (-x_0, 0)$ 到焦点 $F = (p, 0)$ 的距离也是 $QF = p - (-x_0) = x_0 + p$（因 $x_0 \ge 0, p > 0$）。故 $\triangle PQF$ 为等腰三角形，$\angle QPF = \angle PQF$。又因水平射线（平行于 $x$ 轴向右）与切线 $QP$ 的同位角恰好等于 $\angle PQF$，从而焦点入射光线 $FP$ 与水平反射光线和切线 $QP$ 夹角相等，符合反射定律。
+\end{solution}
+
+\begin{solution}[8.4]
+  \textbf{(a) $xy = 1$}：这里 $A = C = 0,\; B = 1$，故判别式 $B^2 - 4AC = 1 > 0$，为\textbf{双曲型}。由 $\cot 2\theta = 0$ 取逆时针旋转角 $\theta = \frac{\pi}{4}$：
+  \[
+    x = \frac{u - v}{\sqrt{2}}, \qquad y = \frac{u + v}{\sqrt{2}}.
+  \]
+  代入 $xy = 1$ 得 $\frac{u^2 - v^2}{2} = 1$，即标准等轴双曲线方程
+  \[
+    \frac{u^2}{2} - \frac{v^2}{2} = 1.
+  \]
+
+  \textbf{(b) $x^2 - 4xy + 4y^2 - 6x + 12y + 5 = 0$}：这里 $A = 1,\; B = -4,\; C = 4$，故 $B^2 - 4AC = 16 - 16 = 0$，属于\textbf{抛物型}。注意到一次与二次项恰好能整体打包成关于 $t \coloneqq x - 2y$ 的二次式：
+  \[
+    (x - 2y)^2 - 6(x - 2y) + 5 = 0 \;\Longleftrightarrow\; (x - 2y - 1)(x - 2y - 5) = 0.
+  \]
+  这是一个退化情形，表示\textbf{两条平行直线} $x - 2y = 1$ 与 $x - 2y = 5$。若做正交旋转 $u = \frac{x - 2y}{\sqrt{5}},\; v = \frac{2x + y}{\sqrt{5}}$，化为 $5u^2 - 6\sqrt{5}\,u + 5 = 0$，即 $(u - \frac{1}{\sqrt{5}})(u - \sqrt{5}) = 0$。
+\end{solution}
+
+\begin{solution}[8.5]
+  \textbf{(a) Lagrange 恒等式}：直接按坐标展开
+  \[
+    \|u \times v\|^2 = (u_2 v_3 - u_3 v_2)^2 + (u_3 v_1 - u_1 v_3)^2 + (u_1 v_2 - u_2 v_1)^2,
+  \]
+  \[
+    (u \cdot v)^2 = (u_1 v_1 + u_2 v_2 + u_3 v_3)^2.
+  \]
+  相加后交叉项 $-2u_2 u_3 v_2 v_3$ 与 $+2u_2 u_3 v_2 v_3$ 等三对两两完全抵消，恰余
+  \[
+    \sum_{i=1}^3 \sum_{j=1}^3 u_i^2 v_j^2 = (u_1^2 + u_2^2 + u_3^2)(v_1^2 + v_2^2 + v_3^2) = \|u\|^2 \|v\|^2.
+  \]
+
+  \textbf{(b) BAC--CAB 与 Jacobi 恒等式}：按叉积双线性与旋转不变性（右手正交变换保持叉积与点积），若 $v = 0$ 或 $v, w$ 共线则两边同为零。否则取右手标准正交基使 $v = (a, 0, 0)$、$w = (b, c, 0)$，设 $u = (u_1, u_2, u_3)$。先算 $v \times w = (0, 0, ac)$，再算
+  \[
+    u \times (v \times w) = (u_2 ac,\; -u_1 ac,\; 0).
+  \]
+  右边 $(u \cdot w)v - (u \cdot v)w = (u_1 b + u_2 c)(a, 0, 0) - (u_1 a)(b, c, 0) = (u_2 ac,\; -u_1 ac,\; 0)$。两者完全相等。
+
+  将该公式循环轮换三次相加：
+  \[
+    \bigl[(u\cdot w)v - (u\cdot v)w\bigr] + \bigl[(v\cdot u)w - (v\cdot w)u\bigr] + \bigl[(w\cdot v)u - (w\cdot u)v\bigr] = \mathbf{0},
+  \]
+  六项两两抵消，立得 Jacobi 恒等式。
+
+  \textbf{(c) 异面直线距离}：向量 $n \coloneqq v_1 \times v_2 \neq 0$ 同时垂直于 $L_1$ 与 $L_2$，因此公垂线必然平行于 $n$。连接两直线上任意两点 $P_1 \in L_1$ 与 $P_2 \in L_2$ 的向量 $P_2 - P_1$，在公垂线方向 $n / \|n\|$ 上的投影长度恰为两平行平面（各含一条直线且法向为 $n$）的间距，即
+  \[
+    d = \frac{|(P_2 - P_1) \cdot (v_1 \times v_2)|}{\|v_1 \times v_2\|}.
+  \]
+\end{solution}
+
+\begin{solution}[8.6]
+  下面 Python（NumPy）脚本完成二次曲线分类、Jacobi 恒等式测试以及异面直线距离的解析与数值核对。
+\begin{pythoncode}
+import numpy as np
+from scipy.optimize import minimize
+
+def classify_conic(name, A, B, C):
+    disc = B * B - 4 * A * C
+    M = np.array([[A, B / 2], [B / 2, C]], dtype=float)
+    vals, _ = np.linalg.eigh(M)
+    kind = "ellipse" if disc < -1e-12 else ("parabola" if abs(disc) <= 1e-12 else "hyperbola")
+    print(f"{name}: disc={disc:g}, kind={kind}, eigs={np.round(vals, 4)}")
+
+classify_conic("xy=1", 0, 1, 0)
+classify_conic("3x^2+2xy+3y^2=8", 3, 2, 3)
+classify_conic("x^2-2xy+y^2-4x=0", 1, -2, 1)
+
+rng = np.random.default_rng(7)
+max_jac = 0.0
+for _ in range(20):
+    u, v, w = rng.normal(size=(3, 3))
+    j = (np.cross(u, np.cross(v, w))
+         + np.cross(v, np.cross(w, u))
+         + np.cross(w, np.cross(u, v)))
+    max_jac = max(max_jac, float(np.linalg.norm(j)))
+print("max Jacobi norm (20 trials):", f"{max_jac:.2e}")
+
+P1, v1 = np.array([0.0, 0.0, 0.0]), np.array([1.0, 0.0, 0.0])
+P2, v2 = np.array([1.0, 1.0, 2.0]), np.array([0.0, 1.0, 1.0])
+n = np.cross(v1, v2)
+d_exact = abs(np.dot(P2 - P1, n)) / np.linalg.norm(n)
+res = minimize(lambda ts: np.linalg.norm((P1 + ts[0] * v1) - (P2 + ts[1] * v2))**2, [0.0, 0.0])
+d_num = float(np.sqrt(res.fun))
+print(f"skew dist exact={d_exact:.6f}, numeric={d_num:.6f}, 1/sqrt(2)={1/np.sqrt(2):.6f}")
+\end{pythoncode}
+  运行结果显示：三条曲线分别被识别为双曲型（特征值 $-0.5, 0.5$）、椭圆型（特征值 $2, 4$，半轴 $2$ 与 $\sqrt{2}$）与抛物型（特征值 $0, 2$）；全部 $20$ 组 Jacobi 恒等式误差为 $10^{-15}$ 量级；两条异面直线的解析距离与数值最小化结果均等于 $1/\sqrt{2} \approx 0.707107$（于 $t = 1, s = -1.5$ 处达到最近点 $(1, 0, 0)$ 与 $(1, -0.5, 0.5)$）。
+\end{solution}

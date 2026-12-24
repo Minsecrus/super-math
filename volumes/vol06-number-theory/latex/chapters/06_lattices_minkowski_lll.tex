@@ -4,7 +4,13 @@
 \chapter{欧氏格、Minkowski 定理与 LLL 约简}\label{ch:6}
 
 \begin{intuition}[好基、坏基与多项式时间格基约简]
-本章将第~1 章的 Minkowski 凸体定理推广为计算层面的几何数论与格基约简算法：Gram--Schmidt 正交残量控制最短向量下界，LLL 算法通过尺寸约简与 Lov\'asz 交换在多项式时间内输出 $2^{(n-1)/2}$ 近似短基，并直接攻克低密度背包实例（后续 LWE 与全同态加密应用见卷九·第~19 章）。
+本章将第~1 章的 Minkowski 凸体定理推广为计算层面的几何数论与格基约简算法：
+\begin{enumerate}
+  \item 建立欧氏格基的幺模等价刻画、基本体积不变性、Minkowski 第一定理与 Gram--Schmidt 最短向量下界；
+  \item 完整证明二维 Lagrange--Gauss 精确格基约简算法（达到精确 $\lambda_1, \lambda_2$ 与二维 Hermite 常数 $\gamma_2 = 2/\sqrt{3}$）及 Fermat 平方和定理；
+  \item 建立任意维 LLL 约简的 $2^{(n-1)/2}$ 近似界、势能几何衰减终止性与位长控制要点，并剖析三类常见实现陷阱；
+  \item 以 Python 实跑 LLL 格约简与低密度背包破译（后续 LWE 与全同态加密应用见卷九·第~19 章）。
+\end{enumerate}
 \end{intuition}
 
 \section{欧氏格、基本体积、Minkowski 凸体定理与 Gram--Schmidt 正交化}\label{sec:ch20-geometry}
@@ -19,6 +25,13 @@
 
 对 $1\le i\le n$，定义格的第 $i$ 个\term{逐次极小值}（successive minimum）$\lambda_i(\Lambda)$ 为使闭球 $\overline{B}_2(0, r)$ 至少包含 $i$ 个线性无关格向量的最小半径 $r>0$；特别地，$\lambda_1(\Lambda) = \min_{v\in\Lambda\setminus\{0\}} \|v\|_2$ 为非零最短格向量的欧氏长度。给定基 $B$ 求达到 $\|v\|_2 = \lambda_1(\Lambda)$（或至多 $\gamma\lambda_1(\Lambda)$）的非零格向量称为\term{最短向量问题}（$\mathrm{SVP}$ / $\mathrm{SVP}_\gamma$）；另给定目标 $y\in\R^n$ 求距 $y$ 最近的格向量称为最近向量问题（$\mathrm{CVP}$）。
 \end{definition}
+
+\begin{lemma}[基等价与基本体积不变性]\label{lem:ch6-unimodular}
+设 $B, B' \in \GL_n(\R)$。则 $\mathcal{L}(B) = \mathcal{L}(B')$ 当且仅当存在幺模矩阵 $U \in \GL_n(\Z)$（整矩阵且 $\det U = \pm 1$）使 $B' = BU$。此时 $\Vol(\mathcal{P}(B)) = |\det B| = |\det B'| = \Vol(\mathcal{P}(B'))$。
+\end{lemma}
+\begin{proof}
+若 $B' = BU$（$U\in\GL_n(\Z)$），因 $U\Z^n = \Z^n$（$U, U^{-1}$ 皆为整矩阵），立得 $B'\Z^n = BU\Z^n = B\Z^n$，且 $|\det B'| = |\det B|\,|\det U| = |\det B|$。反之，若 $B\Z^n = B'\Z^n$，则 $B'$ 的每一列均为 $B$ 各列的整线性组合，故存在整矩阵 $U \in \Z^{n\times n}$ 使 $B' = BU$；对称地存在整矩阵 $V \in \Z^{n\times n}$ 使 $B = B'V$。联立得 $B = BUV$，因 $B$ 可逆推得 $UV = I_n$，从而 $(\det U)(\det V) = 1$；由于 $\det U, \det V \in \Z$，必有 $\det U = \pm 1$，即 $U \in \GL_n(\Z)$。
+\end{proof}
 
 一个满秩格到底必然包含多短的非零向量？体积鸽笼原理给出了无条件几何上界。
 
@@ -73,6 +86,61 @@
 \begin{example}[Babai 最近平面法与基顺序的几何敏感性]\label{ex:ch20-babai}
 给定基 $B=[b_1,\dots,b_n]$ 与目标点 $y\in\R^n$，\textbf{Babai 最近平面法}从 $i=n$ 逆序降至 $1$，令 $c_i \coloneqq \bigl\lfloor\langle y, b_i^*\rangle / \|b_i^*\|_2^2\bigr\rceil$ 并更新 $y \gets y - c_i b_i$，输出格点 $\sum c_i b_i$（残差满足落在正交砖块 $\sum [-\frac12,\frac12] b_i^*$ 内，误差至多 $\frac12\sqrt{\sum \|b_i^*\|_2^2}$）。考察平面基 $b_1=(2,0), b_2=(1,2)$ 与目标 $y=(0.9, 0.9)$：正交残量 $b_1^*=(2,0), b_2^*=(0,2)$，沿 $b_2^*$ 投影 $0.9/2=0.45\mapsto 0$，沿 $b_1^*$ 投影 $0.45\mapsto 0$，返回原点 $(0,0)$（距离平方 $1.62$）。但格点 $b_2=(1,2)$ 到 $y$ 的距离平方仅为 $0.1^2+1.1^2=1.22 < 1.62$。事实上对整段目标 $(t,t)$（$5/6 < t < 1$），该基序下的最近平面法均会漏掉真正最近点 $(1,2)$；而一旦交换基顺序为 $(b_2, b_1)$，正交残量变为 $(1,2)$ 与 $(8/5,-4/5)$，两步舍入分别得 $0.225\mapsto 0$ 与 $0.54\mapsto 1$，立刻命中精确最近点 $(1,2)$。这说明高效格算法离不开先将基约简至正交残量均衡的良好状态。
 \end{example}
+
+% ----------------------------------------------------------------------------
+\section{二维 Gauss 约简与 Minkowski 几何应用}\label{sec:ch6-gauss-2d}
+% ----------------------------------------------------------------------------
+
+在二维情形，存在一个与 Euclid 辗转相除法完全平行的精确算法，它不仅能求得全局最短非零格向量 $\lambda_1(\Lambda)$，还同时输出达到第二逐次极小值 $\lambda_2(\Lambda)$ 的最优基。
+
+\begin{theorem}[二维 Lagrange--Gauss 精确约简定理]\label{thm:ch6-gauss-2d}\idxtarget{idx:ch6-gauss-reduction}
+给定二维满秩格 $\Lambda = \mathcal{L}(b_1, b_2) \subset \R^2$ 的任意基 $(b_1, b_2)$，反复执行：
+\begin{enumerate}
+  \item 若 $\|b_2\|_2 < \|b_1\|_2$，则交换 $b_1 \leftrightarrow b_2$；
+  \item 计算最近整数 $\mu \coloneqq \bigl\lfloor \langle b_1, b_2\rangle / \|b_1\|_2^2 \bigr\rceil$；若 $\mu = 0$ 则停止输出 $(b_1, b_2)$，否则更新 $b_2 \gets b_2 - \mu b_1$ 并返回第 1 步。
+\end{enumerate}
+算法必在有限步内终止（对整基消耗 $O(\log\max(\|b_1\|_2, \|b_2\|_2))$ 步），且输出基 $(u, v)$ 满足：
+\[
+  \|u\|_2 \le \|v\|_2, \qquad |\langle u, v\rangle| \le \frac{1}{2}\|u\|_2^2,
+  \qquad \|u\|_2 = \lambda_1(\Lambda), \qquad \|v\|_2 = \lambda_2(\Lambda),
+\]
+以及两基向量夹角 $\theta \in [\pi/3, 2\pi/3]$ 和二维最优 Hermite 界 $\lambda_1(\Lambda) \le (4/3)^{1/4}\det(\Lambda)^{1/2}$。
+\end{theorem}
+\begin{proof}
+\textbf{终止性}：每轮更新只作幺模变换，故格 $\Lambda$ 不变。若某轮 $\mu \neq 0$，置 $v' = b_2 - \mu b_1$，记精确投影 $t = \langle b_1, b_2\rangle / \|b_1\|_2^2$，则 $|\mu - t| \le 1/2$ 且 $|\mu| \ge 1$，故 $|t| \ge |\mu| - 1/2 \ge 1/2$。展开范数平方：
+\[
+  \|v'\|_2^2 - \|b_2\|_2^2 = \bigl((\mu - t)^2 - t^2\bigr)\|b_1\|_2^2 \le 0,
+\]
+且若下一轮发生交换，则 $\|v'\|_2 < \|b_1\|_2$ 严格下降。因格离散，闭球 $\overline{B}_2(0, \max(\|b_1\|_2, \|b_2\|_2))$ 仅含有限个格点，而每轮不重复产生严格更短的新向量（仅在 $\|v'\|_2 = \|b_1\|_2$ 时最多最后交换一次即出现 $|\langle u, v\rangle| \le \frac{1}{2}\|u\|_2^2$ 终止），故必有限步终止（实则在严格缩短轮次中每两步范数至少折半，对整基为多项式步数）。
+
+\textbf{最优性}：停止时满足 $\|u\|_2 \le \|v\|_2$ 与 $|\langle u, v\rangle| \le \frac{1}{2}\|u\|_2^2$，故夹角余弦 $|\cos\theta| = \frac{|\langle u,v\rangle|}{\|u\|_2\|v\|_2} \le \frac{\|u\|_2}{2\|v\|_2} \le \frac{1}{2}$，即 $\theta \in [\pi/3, 2\pi/3]$。对任意非零格向量 $w = x u + y v$（$(x,y)\in\Z^2\setminus\{(0,0)\}$）：
+\[
+  \|w\|_2^2 = x^2\|u\|_2^2 + 2xy\langle u,v\rangle + y^2\|v\|_2^2
+  \ge (x^2 - |xy| + y^2)\|u\|_2^2 + y^2\bigl(\|v\|_2^2 - \|u\|_2^2\bigr).
+\]
+因 $x^2 - |xy| + y^2 = (|x| - |y|)^2 + |xy| \ge 1$ 且 $\|v\|_2^2 - \|u\|_2^2 \ge 0$，立即得 $\|w\|_2 \ge \|u\|_2$，故 $\|u\|_2 = \lambda_1(\Lambda)$；进一步只要 $y \neq 0$（即 $w$ 与 $u$ 线性无关）：若 $|y| = 1$，则 $x^2 - |x| \ge 0$（因 $x\in\Z$），故 $\|w\|_2^2 \ge (x^2 - |x|)\|u\|_2^2 + \|v\|_2^2 \ge \|v\|_2^2$；若 $|y| \ge 2$，配方得
+\[
+  \|w\|_2^2 \ge \bigl(|x| - |y|/2\bigr)^2\|u\|_2^2 + y^2\Bigl(\|v\|_2^2 - \frac{1}{4}\|u\|_2^2\Bigr)
+  \ge 4\cdot\frac{3}{4}\|v\|_2^2 = 3\|v\|_2^2 > \|v\|_2^2.
+\]
+因此 $\|v\|_2 = \lambda_2(\Lambda)$。最后由面积公式
+\[
+  \det(\Lambda) = \|u\|_2 \|v\|_2 \sin\theta \ge \|u\|_2^2 \sin(\pi/3) = \frac{\sqrt{3}}{2}\lambda_1(\Lambda)^2,
+\]
+开方即得最优二维 Hermite 界 $\lambda_1(\Lambda) \le (4/3)^{1/4}\det(\Lambda)^{1/2}$（六角正三角格精确取等）。
+\end{proof}
+
+\begin{corollary}[Fermat 平方和定理的 Minkowski 证明]\label{cor:ch6-two-squares}
+任意形如 $p \equiv 1 \pmod 4$ 的奇素数均可表示为两个整数的平方和：$p = a^2 + b^2$（$a, b \in \Z$）。
+\end{corollary}
+\begin{proof}
+因 $p \equiv 1 \pmod 4$，$(p-1)/2$ 为偶数，故 $-1$ 为模 $p$ 的二次剩余（如第~5 章 Euler 准则 $(-1)^{(p-1)/2} = 1$）；选取整数 $r$ 使 $r^2 \equiv -1 \pmod p$。考察二维整格
+\[
+  \Lambda \coloneqq \bigl\{(x, y) \in \Z^2 : y \equiv rx \pmod p\bigr\}
+  = \mathcal{L}\begin{pmatrix} 1 & 0 \\ r & p \end{pmatrix}.
+\]
+显然 $\det(\Lambda) = p$。选取中心对称开圆盘 $K \coloneqq B_2(0, \sqrt{2p})$，其面积为 $\Vol(K) = 2\pi p > 4p = 2^2\det(\Lambda)$。由定理~\ref{thm:ch20-minkowski}，$K$ 内必含非零格点 $(a, b) \in \Lambda\setminus\{0\}$。它同时满足 $0 < a^2 + b^2 < 2p$ 与 $a^2 + b^2 \equiv a^2 + r^2 a^2 = a^2(1 + r^2) \equiv 0 \pmod p$。夹在 $0$ 与 $2p$ 之间的 $p$ 的唯一整数倍恰为 $p$，故 $a^2 + b^2 = p$。
+\end{proof}
 
 % ----------------------------------------------------------------------------
 \section{LLL 格基约简、近似因子与多项式终止性}\label{sec:ch20-lll}
@@ -175,6 +243,18 @@
 其中 $K$ 为大罚权重（如 $K > \sqrt{n}$）。令整数系数向量 $z \coloneqq (x_1,\dots,x_n, 1)^\top$，则目标格向量为 $v \coloneqq Bz = (2x_1-1,\dots,2x_n-1, 0)^\top$，其欧氏长度仅为 $\|v\|_2 = \sqrt{n}$，在末维为零的短向量中明显短于其他格向量。当密度足够低（例如 $d < 0.94$）时，$v$ 以极高概率成为格的最短向量之一，运行 LLL 约简后只需扫描约简基中末位为 $0$ 且前 $n$ 位全为 $\pm 1$ 的短列，即可直接读出全部秘密比特 $x_i = (v_i+1)/2$（见第~\ref{sec:ch6-code-mirror} 节实测）。
 \end{example}
 
+\begin{remark}[LLL 算法中的位长膨胀控制]\label{rem:ch6-lll-bitlen}
+定理~\ref{thm:ch20-lll-poly} 的交换次数界 $S = O(n^2\log M)$ 尚不足以单独保证多项式位运算复杂度：必须同时说明中间有理数 $\mu_{i,j}$ 与 $b_i^*$ 的分子分母位长不会随迭代指数增长。注意到记前缀 Gram 行列式 $d_k^2 = \det(B_k^\top B_k) \in \Z_{>0}$，所有投影系数满足 $d_j^2 \mu_{i,j} \in \Z$ 且正交残量范数平方满足 $d_{i-1}^2 \|b_i^*\|_2^2 = d_i^2 \in \Z$（可用精确无分数 Bareiss 递推维护）；同时由势能单调下降 $d_k(B) \le D(B) \le D(B^{(0)}) \le M^{n(n+1)/2}$，所有中间整数的二进制位长始终受 $O(n^2\log M)$ 严格界定，故 LLL 的总位运算时间为 $O(n^6 \log^3 M)$（或采用快乘法与浮点精控进一步降至 $\widetilde{O}(n^5\log^2 M)$）。
+\end{remark}
+
+\begin{pitfall}[LLL 实现与格密码应用中的三类常见陷阱]
+\begin{enumerate}
+  \item \textbf{松弛参数 $\delta$ 的合法边界}：定理~\ref{thm:ch20-lll-approx} 中的衰减因子 $\alpha = (\delta - 1/4)^{-1}$ 仅在 $\delta \in (1/4, 1)$ 内良好有界。若误取 $\delta \le 1/4$，则 Lov\'asz 条件失去防萎缩力；若取临界值 $\delta = 1$（即 Hermite--Korkine--Zolotarev 的局部精确变体），虽近似因子略优，但标准势能界 $\frac{1}{\log_2(1/\delta)}$ 发散，不再保证多项式时间终止。
+  \item \textbf{双精度浮点 Gram--Schmidt 漂移}：面对第~4 章多项式分解或高维背包格中条目达数百位的基矩阵，直接用 IEEE-754 \texttt{float64} 计算 $\mu_{i,j}$ 会因灾难性抵消导致尺寸约简振荡甚至死循环。工程实现必须采用精确有理数/整系数 Bareiss 算法或高精度自适应浮点（如 fpLLL）。
+  \item \textbf{混淆 Hermite 界与 $\lambda_1$ 界及高密度背包失效}：高维 LLL 仅保证 $\|b_1\|_2 \le 2^{(n-1)/2}\lambda_1(\Lambda)$（如例~\ref{ex:ch20-knapsack} 密度接近 $1$ 时，非目标短格点会淹没 $(2x_i-1, 0)$），因此 LLL 绝不可用于攻破任意高密度子集和或现代数百维 LWE 格难题。
+\end{enumerate}
+\end{pitfall}
+
 % ----------------------------------------------------------------------------
 
 \section{算法镜像：Python LLL 格约简与低密度背包破译}\label{sec:ch6-code-mirror}
@@ -244,6 +324,13 @@ print(f"LLL knapsack recovered: {found_x.tolist()}")
 \end{codemirror}
 
 
+\begin{masterbox}[多维视角与跨卷贯通：从二维 Gauss 到后量子格密码]
+\begin{enumerate}
+  \item \textbf{与数论和计算代数的闭环}：本章承接第~1 章 Minkowski 凸体定理并直接为第~4 章 $\Z[x]$ 多项式时间分解提供核心引擎；Fermat 平方和定理则展现了体积鸽笼原理在古典数论中的简洁力量。
+  \item \textbf{与后续前沿和卷九的接口}：第~7 章将逐次极小 $\lambda_i$ 推进至 Minkowski 第二定理、Siegel 引理与球堆积 Cohn--Elkies 线规界；而 LLL 的指数近似障碍正是卷九·第~19 章后量子格密码（LWE / Ring-LWE / GSW FHE）安全性的现实基石。
+\end{enumerate}
+\end{masterbox}
+
 \begin{exercises}
 
   \item \label{ex:ch6-1}\easy 设对角基 $B=\mathrm{diag}(2,3)$ 与剪切基 $B'=\begin{pmatrix}2 & 6\\ 0 & 3\end{pmatrix}$。证明二者生成同一二维格 $\Lambda$，求出其基本体积 $\det(\Lambda)$ 与最短非零向量长度 $\lambda_1(\Lambda)$；再证明对任意满秩整数格 $\Lambda\subseteq\Z^n$，最短非零向量必然存在（不会出现无限逼近下确界而取不到的情形）。
@@ -251,4 +338,5 @@ print(f"LLL knapsack recovered: {found_x.tolist()}")
   \item \label{ex:ch6-3}\med 设满秩格 $\Lambda=\mathcal{L}(B)\subset\R^n$，证明其对偶格 $\Lambda^* = \mathcal{L}(B^{-\top})$ 且 $\det(\Lambda^*)=\det(\Lambda)^{-1}$；再直接由定义与 Cauchy--Schwarz 不等式证明转移下界 $\lambda_1(\Lambda)\cdot\lambda_n(\Lambda^*) \ge 1$（说明在 $\Z^n$ 上取等），并构造二维反例证明若将 $\lambda_n(\Lambda^*)$ 替换为 $\lambda_1(\Lambda^*)$ 则乘积 $\lambda_1(\Lambda)\cdot\lambda_1(\Lambda^*)$ 可任意趋近于 $0$。
   \item \label{ex:ch6-4}\hard 设 $B=[b_1,\dots,b_n]$ 为满秩格 $\Lambda$ 的 $\delta$-LLL 约简基（取 $\delta=3/4$）。在定理~\ref{thm:ch20-lll-approx} 的基础上进一步证明：(1) 对每个 $1\le j\le n$ 均有 $\|b_j\|_2^2 \le 2^{j-1}\|b_j^*\|_2^2$；(2) 正交缺陷满足 $\prod_{i=1}^n \|b_i\|_2 \le 2^{n(n-1)/4}\det(\Lambda)$；(3) 对全部逐次极小值成立 $\|b_j\|_2 \le 2^{(n-1)/2}\lambda_j(\Lambda)$（$1\le j\le n$）。
   \item \label{ex:ch6-5}\codeex 编写自包含 Python（NumPy）程序，在完整 LLL 约简基础上实现例~\ref{ex:ch20-babai} 的 Babai 最近平面译码算法：构造下三角强倾斜三维整格基 $B=3\begin{pmatrix}1 & 0 & 0\\ 10 & 1 & 0\\ 101 & 10 & 1\end{pmatrix}$（列向量严重失衡，最短向量长仍为 $3$），在 $100$ 次随机实验（固定种子）中向随机格点叠加均方小扰动 $\eta\sim\mathrm{Unif}([-0.8, 0.8]^3)$，对比在原始倾斜基上直接运行 Babai 与先经 LLL 约简再运行 Babai 的精确格点恢复成功率。
+  \item \label{ex:ch6-6}\med 对二维整格基 $b_1 = (17, 12)^\top,\ b_2 = (24, 17)^\top$ 手动逐步执行定理~\ref{thm:ch6-gauss-2d} 的 Lagrange--Gauss 精确约简算法，列出每一步的 $(b_1, b_2)$ 与舍入系数 $\mu$，并验证最终输出的基达到精确 $\lambda_1(\Lambda)$、$\lambda_2(\Lambda)$ 及夹角条件 $\theta\in[\pi/3, 2\pi/3]$（同时说明为何此格在几何上是 $\Z^2$ 的强剪切基）。
 \end{exercises}

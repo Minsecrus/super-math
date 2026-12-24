@@ -1,0 +1,75 @@
+{
+  "mermaid_edges": [
+    { "from": "vol00", "to": "vol01", "label": "集合/映射/商集与证明语法" },
+    { "from": "vol00", "to": "vol03", "label": "微积分与 Taylor/ODE 直观" },
+    { "from": "vol00", "to": "vol04", "label": "多项式、具体线代与同余" },
+    { "from": "vol00", "to": "vol05", "label": "欧氏、向量与射影几何" },
+    { "from": "vol00", "to": "vol09", "label": "计数原理与基础图论" },
+    { "from": "vol01", "to": "vol02", "label": "Topos · CCC/纤维化" },
+    { "from": "vol01", "to": "vol03", "label": "超滤子单子 · Gelfand 对偶" },
+    { "from": "vol01", "to": "vol04", "label": "阿贝尔/导出/模型 · 算畴 · 层" },
+    { "from": "vol01", "to": "vol05", "label": "余楔 Stokes · 覆叠 · 辫幺半/∞-范畴" },
+    { "from": "vol01", "to": "vol09", "label": "类型半环 · λ-演算 · ZX-演算" },
+    { "from": "vol02", "to": "vol04", "label": "ACF/RCF · Lean 4 元理论" },
+    { "from": "vol02", "to": "vol09", "label": "一阶逻辑 · 不完备性 · 可计算性" },
+    { "from": "vol03", "to": "vol05", "label": "多复变 · Sobolev · 热核" },
+    { "from": "vol03", "to": "vol06", "label": "ζ(s)/PNT · 椭圆函数 ℘" },
+    { "from": "vol03", "to": "vol07", "label": "测度 · 遍历 · 鞅与 Itô" },
+    { "from": "vol03", "to": "vol08", "label": "谱论 · PDE · 变分与散射" },
+    { "from": "vol03", "to": "vol10", "label": "Sobolev · 守恒律 · 粘性解" },
+    { "from": "vol04", "to": "vol05", "label": "Clifford · 李代数 · 量子群 · DGA" },
+    { "from": "vol04", "to": "vol06", "label": "Dedekind 整环 · 概形 · 群上同调" },
+    { "from": "vol04", "to": "vol09", "label": "有限域 · 轨道-稳定子 · 算术代数" },
+    { "from": "vol05", "to": "vol08", "label": "辛流形 · 主丛规范场 · TQFT" },
+    { "from": "vol05", "to": "vol10", "label": "黎曼几何 · CD(K,N) 曲率" },
+    { "from": "vol06", "to": "vol09", "label": "素性/分解/DLP · 格约简与 LWE" },
+    { "from": "vol07", "to": "vol10", "label": "高维集中 · MCMC · 统计极小极大" },
+    { "from": "vol09", "to": "vol10", "label": "谱图 Cheeger · #P 采样 · LP/SDP" }
+  ],
+  "volumes": {
+    "vol00-elementary-math": {
+      "published_benchmarks": "桥梁册以开放获取读物为主，暂不绑定特定商业教材；可按需对照 Gilbert Strang（*Introduction to Linear Algebra*）或 Terence Tao（*Analysis I*）。",
+      "code_mirror": "Python（`NumPy` / `SciPy`）。"
+    },
+    "vol01-category-theory": {
+      "published_benchmarks": "Mac Lane（*CWM*, GTM 5）、Mac Lane–Moerdijk、Weibel、Bart Jacobs、Coecke–Kissinger。",
+      "code_mirror": "Haskell（GHC）/ TypeScript。"
+    },
+    "vol02-logic-foundations": {
+      "published_benchmarks": "Enderton（*A Mathematical Introduction to Logic*）、Kunen（*Set Theory*）、Jech（*Set Theory*）、Marker（*Model Theory*）、Kechris（*Classical Descriptive Set Theory*）、Simpson（*Subsystems of Second Order Arithmetic*）、Nederpelt–Geuvers（*Type Theory and Formal Proof*）。",
+      "code_mirror": "Python / Lean 4（`Mathlib`）。"
+    },
+    "vol03-analysis": {
+      "published_benchmarks": "Stein & Shakarchi（*Princeton Lectures in Analysis* I–IV）、Folland、Big Rudin、Munkres、Kelley、Evans & Gariepy（*Measure Theory and Fine Properties of Functions*）、Francesco Maggi（*Sets of Finite Perimeter*）、Otto Forster（*Riemann Surfaces*）、Grafakos（GTM 249–250）、Haïm Brezis、Reed & Simon I–II、Brin & Stuck / Katok & Hasselblatt（*Dynamical Systems*）、Lawrence C. Evans（GSM 19）、Gilbarg & Trudinger、Alberto Bressan（*Hyperbolic Conservation Laws*）、Terence Tao（*Nonlinear Dispersive Equations*）、Hörmander Vol. I、Zworski（*Semiclassical Analysis*, GSM 138）。",
+      "code_mirror": "Python（`NumPy` / `SciPy` / `JAX`）。"
+    },
+    "vol04-algebra": {
+      "published_benchmarks": "Paolo Aluffi（*Algebra: Chapter 0*, GSM 104）、Dummit & Foote、Serge Lang、Bridson & Haefliger（*Metric Spaces of Non-Positive Curvature*）、Fulton & Harris（GTM 129）、Bruce Sagan（*The Symmetric Group*）、Derksen & Weyman（*Quiver Representations*）、Serre（GTM 42）、Davey & Priestley（*Lattices and Order*）、Weibel（*Homological Algebra*）、T.Y. Lam（GSM 67, GTM 131）、Atiyah–Macdonald、David Eisenbud（GTM 150）、Bruns & Herzog（*Cohen–Macaulay Rings*）、Hartshorne（GTM 52）、Bochnak–Coste–Roy（*Real Algebraic Geometry*）、Humphreys（GTM 9）、Brian Hall（GTM 222）、Christian Kassel（GTM 155）、Cox–Little–O'Shea（UTM）。",
+      "code_mirror": "Lean 4（`Mathematics in Lean`、`Formalising Mathematics`、`Mathlib`）+ Python（`SymPy`）。"
+    },
+    "vol05-geometry": {
+      "published_benchmarks": "John M. Lee（GTM 218, 176）、Loring W. Tu（GTM 275）、Milnor（*Topology from the Differentiable Viewpoint*, *Morse Theory*, *h-Cobordism Theorem*）、Bott & Tu（GTM 82）、Peter Petersen（GTM 171）、Burago–Burago–Ivanov（*A Course in Metric Geometry*, GSM 33）、McDuff & Salamon（*Symplectic Topology* & *J-holomorphic Curves*）、Audin & Damian（*Morse Theory and Floer Homology*）、Félix–Halperin–Thomas（GTM 205）、Lickorish（GTM 175）、Thurston（*Three-Dimensional Geometry and Topology*）、Farb & Margalit（*Mapping Class Groups*）、Donaldson & Kronheimer（*The Geometry of Four-Manifolds*）、Milnor & Stasheff、Lawson & Michelsohn（*Spin Geometry*）、Frank Warner（GTM 94）、Daniel Huybrechts / Griffiths & Harris、Berline–Getzler–Vergne、de Berg et al.（*Computational Geometry*）、Alain Connes（*Noncommutative Geometry*）。",
+      "code_mirror": "Python（`NumPy` / `SciPy` / `PyDEC` / `Ripser` / `Gudhi` / `Geomstats`）。"
+    },
+    "vol06-number-theory": {
+      "published_benchmarks": "Neukirch（*Algebraic Number Theory*）、Montgomery & Vaughan（*Multiplicative Number Theory I*）、Iwaniec & Kowalski（*Analytic Number Theory*）、Silverman（GTM 106）、Serre（GTM 67, *A Course in Arithmetic*）、Cohen（*A Course in Computational Algebraic Number Theory*）、Cassels（*An Introduction to the Geometry of Numbers*）、Bürgisser–Clausen–Shokrollahi（*Algebraic Complexity Theory*）。",
+      "code_mirror": "Python（`SymPy` / `NumPy` / `SciPy`）/ Rust / Lean 4。"
+    },
+    "vol07-probability-statistics": {
+      "published_benchmarks": "Le Gall（GTM 274）、Karatzas & Shreve、Bertoin（*Lévy Processes*）、Friz & Hairer（*A Course on Rough Paths*）、Kallenberg（*Foundations of Modern Probability*）、Dembo & Zeitouni（*Large Deviations Techniques and Applications*）、Martin Wainwright（*High-Dimensional Statistics*）、Shun-ichi Amari（*Information Geometry and Its Applications*）、Pearl / Imbens–Rubin（*Causal Inference*）、Seth Sullivant（*Algebraic Statistics*）。",
+      "code_mirror": "Python（`NumPy` / `SciPy` / `JAX` / `Diffrax` / `iisignature`）。"
+    },
+    "vol08-mathematical-physics": {
+      "published_benchmarks": "V.I. Arnol'd（*Mathematical Methods of Classical Mechanics*）、Brian Hall（*Quantum Theory for Mathematicians*）、Glimm & Jaffe（*Quantum Physics*）、Friedli & Velenik（*Statistical Mechanics of Lattice Systems*）、Di Francesco–Mathieu–Sénéchal（*Conformal Field Theory*）、Weinberg（*QFT*）、Mikio Nakahara（*Geometry, Topology and Physics*）。",
+      "code_mirror": "Python（`SciPy` / `JAX`）。"
+    },
+    "vol09-computation-theory": {
+      "published_benchmarks": "Reinhard Diestel（*Graph Theory*）、Alon & Spencer（*The Probabilistic Method*）、Korte & Vygen、James Oxley（*Matroid Theory*）、Nancy Lynch（*Distributed Algorithms*）、Bradley & Manna（*The Calculus of Computation*）、Baier & Katoen（*Principles of Model Checking*）、Neil Immerman（*Descriptive Complexity*）、Jan Krajíček（*Proof Complexity*）、Michael Sipser、Li & Vitányi、Stasys Jukna、Rao & Yehudayoff（*Communication Complexity*）、Cygan et al.（*Parameterized Algorithms*）、von zur Gathen & Gerhard、Cover & Thomas、Katz & Lindell。",
+      "code_mirror": "Rust（`arkworks-rs`、`petgraph`）/ Python（`fpylll`）。"
+    },
+    "vol10-computational-math": {
+      "published_benchmarks": "Trefethen & Bau（*NLA*）、Golub & Van Loan、Tim Davis（*Direct Methods for Sparse Linear Systems*）、Toselli & Widlund（*Domain Decomposition Methods*）、C.T. Kelley、Nicholas Higham、Mallat（*Wavelet Tour*）、Hairer & Wanner（*Solving ODEs I–II*）、Hairer–Lubich–Wanner（*Geometric Numerical Integration*）、Kloeden & Platen、Randall LeVeque（*FVM*）、Rüdiger Verfürth、Rockafellar、Nesterov、Nocedal & Wright、Conforti–Cornuéjols–Zambelli（*Integer Programming*）、Dimitri Bertsekas（*Dynamic Programming and Optimal Control*）、Santambrogio / Villani（*Optimal Transport: Old and New*）。",
+      "code_mirror": "Python（`JAX`、`Optax`、`OTT-JAX`、`SciPy` / `FEniCS`、`PyManopt`）。"
+    }
+  }
+}

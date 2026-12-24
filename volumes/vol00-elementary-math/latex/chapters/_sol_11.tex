@@ -1,0 +1,130 @@
+% _sol_11.tex — 第零卷第 11 章参考解答
+
+\section*{第 11 章}
+
+\begin{solution}[11.1]
+  \begin{enumerate}[leftmargin=2.0em, label=(\alph*)]
+    \item \textbf{比值判别法}：$\frac{a_{n+1}}{a_n} = \frac{n+1}{2n} \to \frac{1}{2} < 1$，且各项为正，故\textbf{绝对收敛}。
+    \item \textbf{积分判别法}：$f(x) = \frac{1}{x\ln x}$ 在 $[2, \infty)$ 上正且递减。反常积分 $\int_2^R \frac{\dd x}{x\ln x} = \ln(\ln R) - \ln(\ln 2) \to +\infty$，故级数\textbf{发散}。
+    \item \textbf{Leibniz 判别法}：$b_n = 1/\sqrt{n}$ 正、递减且趋于 $0$，故原级数收敛；但 $\sum |a_n| = \sum n^{-1/2}$ 为 $p = 1/2 \le 1$ 的 $p$-级数，发散。故\textbf{条件收敛}。
+    \item \textbf{比较判别法}：$\left|\frac{\sin n}{n^2}\right| \le \frac{1}{n^2}$，而 $\sum \frac{1}{n^2}$ 是 $p = 2 > 1$ 的收敛 $p$-级数，故原级数\textbf{绝对收敛}。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[11.2]
+  \textbf{(a)} 代入 $e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + o(x^3)$：
+  \[
+    \lim_{x\to 0}\frac{e^x - 1 - x - x^2/2}{x^3}
+    = \lim_{x\to 0}\frac{x^3/6 + o(x^3)}{x^3} = \frac{1}{6}.
+  \]
+
+  \textbf{(b)} 分别展开至二阶：$\ln(1 + x) = x - \frac{x^2}{2} + o(x^2)$，$\sin x = x + o(x^2)$（其二阶项为 $0$，余项实际为 $-\frac{x^3}{6} + o(x^3)$）。相减得
+  \[
+    \lim_{x\to 0}\frac{\ln(1+x) - \sin x}{x^2}
+    = \lim_{x\to 0}\frac{-x^2/2 + o(x^2)}{x^2} = -\frac{1}{2}.
+  \]
+\end{solution}
+
+\begin{solution}[11.3]
+  \textbf{(a) 逼近 $e$ 的误差界}：对 $f(t) = e^t$ 在 $[0, 1]$ 上应用 Taylor 定理（各阶导数仍为 $e^t$），存在 $\xi \in (0, 1)$ 使
+  \[
+    \left|e - \sum_{k=0}^n \frac{1}{k!}\right| = \frac{e^\xi}{(n + 1)!} < \frac{e^1}{(n + 1)!} < \frac{3}{(n + 1)!}.
+  \]
+  查阶乘：$9! = 362880$，故 $\frac{3}{9!} \approx 8.27\times 10^{-6} > 10^{-6}$；$10! = 3628800$，故 $\frac{3}{10!} \approx 8.27\times 10^{-7} < 10^{-6}$。因此取 $n + 1 = 10$，即最小 $n = 9$。
+
+  \textbf{(b) 重排交错调和级数}：将第 $k$ 组括号（$k = 1, 2, \dots$）内的前两项先合并：
+  \[
+    \frac{1}{2k - 1} - \frac{1}{4k - 2} - \frac{1}{4k}
+    = \frac{1}{4k - 2} - \frac{1}{4k}
+    = \frac{1}{2}\left(\frac{1}{2k - 1} - \frac{1}{2k}\right).
+  \]
+  于是前 $m$ 个括号之和恰好等于原交错调和级数前 $2m$ 项部分和的一半：
+  \[
+    T_{3m} = \frac{1}{2}\sum_{j=1}^{2m}\frac{(-1)^{j-1}}{j} \xrightarrow{m\to\infty} \frac{1}{2}\ln 2.
+  \]
+  又因为每组内部余下部分 $T_{3m+1} - T_{3m} = \frac{1}{2m+1} \to 0$ 与 $T_{3m+2} - T_{3m} = \frac{1}{4m+2} \to 0$，三个子列趋向同一个极限。故整个重排级数收敛于 $\frac{1}{2}\ln 2$。
+\end{solution}
+
+\begin{solution}[11.4]
+  \textbf{(a) 收敛半径与区间}：系数 $a_n = \frac{(-1)^n}{n \cdot 3^n}$，用比值法计算半径：
+  \[
+    R = \lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right| = \lim_{n\to\infty}\frac{(n + 1)\cdot 3}{n} = 3.
+  \]
+  逐个检验端点：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 当 $x = 3$ 时，级数变为 $\sum_{n=1}^\infty \frac{(-1)^n}{n}$，由 Leibniz 判别法\textbf{收敛}（条件收敛）；
+    \item 当 $x = -3$ 时，级数变为 $\sum_{n=1}^\infty \frac{1}{n}$，为调和级数，\textbf{发散}。
+  \end{itemize}
+  因此完整收敛区间为 $(-3, 3]$（左开右闭）。
+
+  \textbf{(b) $\arctan x$ 与 Gregory--Leibniz 公式}：当 $|t| < 1$ 时等比级数给出 $\frac{1}{1 + t^2} = \sum_{n=0}^\infty (-1)^n t^{2n}$。在 $(-1, 1)$ 内逐项从 $0$ 积到 $x$：
+  \[
+    \arctan x = \int_0^x \frac{\dd t}{1 + t^2} = \sum_{n=0}^\infty (-1)^n \frac{x^{2n+1}}{2n + 1}.
+  \]
+  对端点 $x = 1$，将有限等比恒等式 $\frac{1}{1+t^2} = \sum_{n=0}^{N-1}(-1)^n t^{2n} + \frac{(-1)^N t^{2N}}{1+t^2}$ 在 $[0, 1]$ 上积分：余项绝对值不超过 $\int_0^1 t^{2N}\,\dd t = \frac{1}{2N+1} \to 0$，故
+  \[
+    \frac{\pi}{4} = \arctan 1 = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots.
+  \]
+\end{solution}
+
+\begin{solution}[11.5]
+  \textbf{(a) 复指数加法律}：因 $E(z) = \sum_{m=0}^\infty \frac{z^m}{m!}$ 与 $E(w) = \sum_{k=0}^\infty \frac{w^k}{k!}$ 对任意 $z, w \in \C$ 均绝对收敛，可将乘积按总次数 $n = m + k$ 重新分组（Cauchy 乘积定理）并套用二项式定理：
+  \[
+    E(z) E(w)
+    = \sum_{n=0}^\infty \sum_{m=0}^n \frac{z^m}{m!}\frac{w^{n-m}}{(n - m)!}
+    = \sum_{n=0}^\infty \frac{1}{n!}\sum_{m=0}^n \binom{n}{m} z^m w^{n-m}
+    = \sum_{n=0}^\infty \frac{(z + w)^n}{n!}
+    = E(z + w).
+  \]
+
+  \textbf{(b) 非解析光滑函数 $f(x) = e^{-1/x^2}$ ($x \neq 0$), $f(0) = 0$}：
+  由 $e^u > \frac{u^{m+1}}{(m+1)!}$（$u > 0$）得 $0 < u^m e^{-u} < \frac{(m+1)!}{u} \to 0$（$u \to +\infty$）。
+
+  对 $k \ge 0$ 用归纳法证明：当 $x \neq 0$ 时存在多项式 $P_k$ 使 $f^{(k)}(x) = P_k(1/x) e^{-1/x^2}$。$k = 0$ 取 $P_0 \equiv 1$。假设对 $k$ 成立，求导得
+  \[
+    f^{(k+1)}(x) = \left[-P_k'\!\left(\frac{1}{x}\right)\frac{1}{x^2} + P_k\!\left(\frac{1}{x}\right)\frac{2}{x^3}\right] e^{-1/x^2} = P_{k+1}\!\left(\frac{1}{x}\right) e^{-1/x^2},
+  \]
+  其中 $P_{k+1}(t) \coloneqq -t^2 P_k'(t) + 2t^3 P_k(t)$ 仍为多项式。
+
+  再对 $k$ 归纳证 $f^{(k)}(0) = 0$：$k = 0$ 已知。设 $f^{(k)}(0) = 0$，令 $u = 1/h^2 \to +\infty$：
+  \[
+    f^{(k+1)}(0) = \lim_{h\to 0}\frac{f^{(k)}(h) - 0}{h} = \lim_{h\to 0} \frac{1}{h} P_k\!\left(\frac{1}{h}\right) e^{-1/h^2} = 0,
+  \]
+  因为展开后每一单项 $c_r h^{-r} e^{-1/h^2} = \pm c_r u^{r/2} e^{-u} \to 0$。故全部导数在 $0$ 处为零，Taylor 级数恒为 $0$，与 $x \neq 0$ 处的 $f(x) > 0$ 不相等。
+\end{solution}
+
+\begin{solution}[11.6]
+  下面 Python（NumPy）脚本对比 Gregory--Leibniz 与 Machin 公式逼近 $\pi$ 的误差，观察调和常数修正收敛，并对比等距节点与 Chebyshev 节点的 Runge 函数最大插值误差。
+\begin{pythoncode}
+import math, numpy as np
+
+def arctan_series(x, terms):
+    return sum(((-1)**k) * (x**(2*k+1)) / (2*k+1) for k in range(terms))
+
+for m in (10, 1000):
+    pi_gl = 4.0 * arctan_series(1.0, m)
+    print(f"GL ({m:4d} terms): err={abs(pi_gl - math.pi):.2e}")
+for m in (3, 10):
+    pi_ma = 4.0 * (4.0 * arctan_series(1.0 / 5.0, m) - arctan_series(1.0 / 239.0, m))
+    print(f"Machin ({m:2d} terms): err={abs(pi_ma - math.pi):.2e}")
+
+gamma_ref = 0.5772156649015329
+H = 0.0
+targets = {100, 1000, 10000, 100000}
+for k in range(1, 100001):
+    H += 1.0 / k
+    if k in targets:
+        est = H - math.log(k) - 0.5 / k
+        print(f"n={k:6d}: est={est:.10f}, err={abs(est - gamma_ref):.2e}")
+
+f_runge = lambda t: 1.0 / (1.0 + 25.0 * t * t)
+grid = np.linspace(-1.0, 1.0, 401)
+n = 14
+eq_nodes = np.linspace(-1.0, 1.0, n + 1)
+ch_nodes = np.cos((2 * np.arange(n + 1) + 1) * math.pi / (2 * (n + 1)))
+eq_err = float(np.max(np.abs(np.polyval(np.polyfit(eq_nodes, f_runge(eq_nodes), n), grid) - f_runge(grid))))
+ch_err = float(np.max(np.abs(np.polyval(np.polyfit(ch_nodes, f_runge(ch_nodes), n), grid) - f_runge(grid))))
+print(f"n=14 equispaced max_err={eq_err:.4f}, Chebyshev max_err={ch_err:.4f}")
+\end{pythoncode}
+  运行结果显示：Gregory--Leibniz 取到 $1000$ 项误差仍约 $1.00\times 10^{-3}$，而 Machin 公式仅需 $10$ 项便达浮点精度（$1.33\times 10^{-15}$）；修正项 $H_n - \ln n - \frac{1}{2n}$ 以 $O(n^{-2})$ 速率收敛至 $\gamma$（$n = 10^5$ 时误差为 $8.43\times 10^{-12}$）；$n = 14$ 时 Chebyshev 节点将 Runge 最大误差从 $7.1920$ 压低至 $0.0466$。
+\end{solution}

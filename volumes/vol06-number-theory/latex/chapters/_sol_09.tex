@@ -1,0 +1,193 @@
+\section*{第~9 章\texorpdfstring{\quad}{ }连分数、Thue--Siegel--Roth 定理、Baker 对数线性型与 Subspace 定理}
+
+\begin{solution}[\ref{ex:ch9-1}]
+设 $\alpha = [a_0; a_1, \dots]$ 的渐近分数为 $p_k/q_k$（分母 $1 = q_0 \le q_1 < q_2 < \cdots$）。若 $\alpha$ 为有理数，只需考虑 $q \le q_N$（末端渐近分数即为 $\alpha$ 本身）；不失一般性设 $p/q \neq \alpha$。假设 $p/q$ 不是任何渐近分数，按 $q$ 的大小选取唯一指标 $k \ge 0$ 使 $q_k \le q < q_{k+1}$。
+
+先验证下界：因 $p/q \neq p_k/q_k$ 且二者为整分数，分子 $|p q_k - p_k q| \ge 1$，故
+\[
+  \left|\frac{p}{q} - \frac{p_k}{q_k}\right| \ge \frac{1}{q q_k}.
+\]
+又因为 $\alpha$ 严格介于 $p_k/q_k$ 与 $p_{k+1}/q_{k+1}$ 之间，结合连分数行列式 \eqref{eq:ch9-cf-det} 有
+\[
+  \left|\alpha - \frac{p_k}{q_k}\right| < \left|\frac{p_{k+1}}{q_{k+1}} - \frac{p_k}{q_k}\right| = \frac{1}{q_k q_{k+1}}.
+\]
+现利用 $p/q$ 更靠近 $\alpha$ 的反证法（标准简化：检查 $|q\alpha - p|$ 与 $|q_k\alpha - p_k|$ 的极小性）：因 $q < q_{k+1}$，我们断言必有 $|q\alpha - p| \ge |q_k\alpha - p_k|$。事实上，行列式 $p_{k+1}q_k - p_k q_{k+1} = (-1)^k$ 表明 $(p_k, q_k)$ 与 $(p_{k+1}, q_{k+1})$ 构成 $\Z^2$ 的一组基，故唯一存在整数 $u, v$ 使 $p = u p_k + v p_{k+1}$、$q = u q_k + v q_{k+1}$。
+\begin{itemize}[leftmargin=1.6em]
+  \item 若 $v = 0$，则 $p = up_k, q = uq_k$，由 $\gcd(p,q)=1$ 得 $u = \pm 1$，故 $p/q = p_k/q_k$，矛盾。
+  \item 若 $u = 0$，则 $q = |v| q_{k+1} \ge q_{k+1}$，与 $q < q_{k+1}$ 矛盾。
+  \item 故 $u \neq 0$ 且 $v \neq 0$。因 $0 < q = uq_k + vq_{k+1} < q_{k+1}$，必有 $u, v$ \textbf{异号}。另一方面，由连分数交替性，$r_k \coloneqq q_k\alpha - p_k$ 与 $r_{k+1} \coloneqq q_{k+1}\alpha - p_{k+1}$ 亦异号。故 $ur_k$ 与 $vr_{k+1}$ \textbf{同号}，从而
+  \[
+    |q\alpha - p| = |u r_k + v r_{k+1}| = |u|\,|r_k| + |v|\,|r_{k+1}| > |r_k| = |q_k\alpha - p_k|.
+  \]
+\end{itemize}
+联立三角不等式立得：
+\[
+  \frac{1}{q q_k} \le \left|\frac{p}{q} - \frac{p_k}{q_k}\right|
+  \le \left|\alpha - \frac{p}{q}\right| + \left|\alpha - \frac{p_k}{q_k}\right|
+  = \frac{|q\alpha - p|}{q} + \frac{|q_k\alpha - p_k|}{q_k}
+  < \frac{1}{2q^2} + \frac{|q\alpha - p|}{q_k}
+  < \frac{1}{2q^2} + \frac{1}{2q q_k}.
+\]
+移项得 $\frac{1}{2qq_k} < \frac{1}{2q^2}$，即 $q < q_k$，与所选 $q_k \le q$ 矛盾。故 $p/q$ 必为 $\alpha$ 的某个渐近分数。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-2}]
+\textbf{无理性}：$L = \sum_{k=1}^\infty 10^{-k!}$ 的小数展开中非零数字 $1$ 位于第 $k!$ 位，相邻两个 $1$ 之间连续 $0$ 的个数为 $(k+1)! - k! - 1 \to \infty$，故小数展开既不有限亦不最终周期，从而 $L$ 为无理数。
+
+\textbf{无理度 $\mu(L) = \infty$}：对每个正整数 $n \ge 1$，取截断部分和
+\[
+  \frac{p_n}{q_n} \coloneqq \sum_{k=1}^n 10^{-k!},
+  \qquad q_n \coloneqq 10^{n!},\qquad p_n \coloneqq 10^{n!}\sum_{k=1}^n 10^{-k!} \in \Z.
+\]
+（因 $p_n$ 末位为 $1$，故 $\gcd(p_n, 10) = 1$，从而 $\gcd(p_n, q_n) = 1$ 既约。）估计截断误差：
+\[
+  0 < L - \frac{p_n}{q_n}
+  = \sum_{k=n+1}^\infty 10^{-k!}
+  < 10^{-(n+1)!}\sum_{j=0}^\infty 10^{-j}
+  = \frac{10}{9}\,10^{-(n+1)!}
+  < 2\cdot q_n^{-(n+1)}.
+\]
+给定任意正整数 $d \ge 1$，对一切满足 $n \ge d$ 的整数（无穷多个），都有 $2\cdot q_n^{-(n+1)} \le 2\cdot q_n^{-(d+1)} < q_n^{-d}$（因 $q_n = 10^{n!} \ge 10 > 2$）。故不等式 $|L - p_n/q_n| < q_n^{-d}$ 拥有无穷多既约有理数解，即 $\mu(L) = \infty$。若 $L$ 为 $d$ 次代数数，则与定理~\ref{thm:ch9-liouville} 给出的 $\mu(L) \le d$ 矛盾，故 $L$ 必为超越数。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-3}]
+按周期连分数标准迭代 $m_{k+1} = d_k a_k - m_k,\ d_{k+1} = (61 - m_{k+1}^2)/d_k,\ a_{k+1} = \lfloor (7 + m_{k+1})/d_{k+1}\rfloor$（起点 $a_0 = 7, m_0 = 0, d_0 = 1$），依次算得：
+\begin{itemize}[leftmargin=1.6em]
+  \item $k=0$: $(m,d,a)=(0,1,7)$；$k=1$: $(7,12,1)$；$k=2$: $(5,3,4)$；$k=3$: $(7,4,3)$；$k=4$: $(5,9,1)$；$k=5$: $(4,5,2)$；
+  \item $k=6$: $(6,5,2)$；$k=7$: $(4,9,1)$；$k=8$: $(5,4,3)$；$k=9$: $(7,3,4)$；$k=10$: $(5,12,1)$；$k=11$: $(7,1,14)$。
+\end{itemize}
+故 $\sqrt{61} = [7;\, \overline{1, 4, 3, 1, 2, 2, 1, 3, 4, 1, 14}]$，周期长度 $L = 11$ 为奇数，且前 $10$ 项 $(1,4,3,1,2,2,1,3,4,1)$ 严格回文对称。
+
+根据 Pell 方程理论，每周期末端 $k = jL - 1$ 处的渐近分数满足 $p_{jL-1}^2 - d q_{jL-1}^2 = (-1)^{jL}$。因 $L = 11$ 为奇数：
+\begin{itemize}[leftmargin=1.6em]
+  \item 第一个周期末端 $k = 10$ 处给出的是\textbf{负 Pell 方程} $p_{10}^2 - 61 q_{10}^2 = -1$ 的最小正整数解：$(p_{10}, q_{10}) = (29\,718,\ 3\,805)$（直接核验：$29\,718^2 = 883\,159\,524$，$61\cdot 3\,805^2 = 883\,159\,525$，差恰为 $-1$）。
+  \item 第二个周期末端 $k = 21$ 处才首次给出 $p_{21}^2 - 61 q_{21}^2 = +1$ 的最小正整数解；将 $p_{10} + q_{10}\sqrt{61}$ 平方：
+  \begin{align*}
+    x_1 &= p_{10}^2 + 61 q_{10}^2 = 2\cdot 883\,159\,524 + 1 = 1\,766\,319\,049, \\
+    y_1 &= 2 p_{10} q_{10} = 2\cdot 29\,718\cdot 3\,805 = 226\,153\,980.
+  \end{align*}
+\end{itemize}
+由 Legendre 判准，任意满足 $x^2 - 61y^2 = 1$（$x, y \ge 1$）的解均满足 $|\sqrt{61} - x/y| = \frac{1}{y(x + y\sqrt{61})} < \frac{1}{2\sqrt{61} y^2} < \frac{1}{2y^2}$，必为 $\sqrt{61}$ 的渐近分数，故 $(x_1, y_1)$ 确为最小正整数解。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-4}]
+因 $F(x, y) = \sum_{j=0}^d a_j x^{d-j} y^j \in \Z[x, y]$ 在 $\Q$ 上不可约且次数 $d \ge 3$，有 $a_0 \neq 0$，且一元多项式 $f(t) \coloneqq F(t, 1) = a_0\prod_{i=1}^d (t - \alpha_i)$ 在 $\C$ 中有 $d$ 个两两互异的根 $\alpha_1, \dots, \alpha_d$（每个均为次数 $d \ge 3$ 的代数无理数）。
+
+设 $(x, y) \in \Z^2$ 为 $F(x, y) = k$ 的解。显然 $y = 0$ 至多有 $2$ 组解，下设 $|y| \ge 1$。除以 $a_0 y^d$ 得
+\[
+  \prod_{i=1}^d \left|\frac{x}{y} - \alpha_i\right| = \frac{|k|}{|a_0|\,|y|^d}.
+\]
+取距 $x/y$ 最近的根 $\alpha_j$（满足 $|x/y - \alpha_j| = \min_i |x/y - \alpha_i|$）。记最小根距 $\delta \coloneqq \min_{i\neq l}|\alpha_i - \alpha_l| > 0$。若 $|y|$ 充分大到满足 $\frac{|k|}{|a_0|\,|y|^d} < (\delta/2)^d$，则必有 $|x/y - \alpha_j| < \delta/2$；进而对一切 $i \neq j$，由三角不等式有
+\[
+  \left|\frac{x}{y} - \alpha_i\right| \ge |\alpha_i - \alpha_j| - \left|\frac{x}{y} - \alpha_j\right| > \frac{\delta}{2}.
+\]
+代回乘积不等式即得
+\[
+  \left|\frac{x}{y} - \alpha_j\right| < \frac{|k|}{|a_0|(\delta/2)^{d-1}}\cdot \frac{1}{|y|^d} \eqqcolon \frac{C}{|y|^d}.
+\]
+若 $\alpha_j \in \C\setminus\R$ 为非实根，则 $|\frac{x}{y} - \alpha_j| \ge |\operatorname{Im}\alpha_j| > 0$，立刻锁死 $|y|$ 有限；若 $\alpha_j \in \R$ 为实代数无理数，因 $d \ge 3$，只要 $|y|$ 充分大到使 $C/|y|^{1/2} < 1$（即 $C|y|^{-d} < |y|^{-2.5}$），便落入 Roth 定理~\ref{thm:ch9-roth}（取 $\varepsilon = 1/2$）的有限解条件内（即便 $x/y$ 化简后分母 $q \le |y|$，亦有 $|\alpha_j - p/q| < q^{-2.5}$ 且同一既约分数仅对应至多 $2|k|$ 个放大倍）。故每个 $\alpha_j$ 仅贡献有限个 $y$，每个 $y$ 至多对应 $d$ 个 $x$，总整解数必有限。
+
+\textbf{特例验证 $x^3 - 2y^3 = k$}：$a_0 = 1,\ d = 3$，唯一实根 $\alpha_1 = \sqrt[3]{2}$，两复根为 $\omega\sqrt[3]{2}, \omega^2\sqrt[3]{2}$，故 $|\operatorname{Im}\alpha_{2,3}| = \frac{\sqrt{3}}{2}\sqrt[3]{2} > 1.09$ 且 $\delta = \sqrt{3}\sqrt[3]{2} \approx 2.182$，得 $|\sqrt[3]{2} - x/y| < \frac{|k|}{1.19 |y|^3} < |y|^{-2.5}$（只要 $|y| > (|k|/1.19)^2$），由 Roth 定理立即推出仅有限整解。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-5}]
+反设 $\pi$ 为代数数，则 $\alpha_1 \coloneqq i\pi$ 为非零代数数，且由 Euler 恒等式有 $e^{\alpha_1} + 1 = 0$。设 $\alpha_1, \alpha_2, \dots, \alpha_d$ 为 $\alpha_1$ 在 $\Q$ 上的全部共轭根，故必有乘积方程
+\[
+  \prod_{j=1}^d (1 + e^{\alpha_j}) = 0.
+\]
+将其展开为指数之和：每个非空子集 $S \subseteq [d]$ 对应指数和 $\beta_S \coloneqq \sum_{j\in S} \alpha_j$。剔除其中所有恰好为零的指数 $\beta_S = 0$（它们与空集项 $1$ 合并为一个正整数 $c_0 \ge 1$，因空集贡献 $1 > 0$ 而任何零和项同样贡献 $+1 > 0$），其余非零互异指数记为 $\beta_1, \dots, \beta_m$，得到
+\[
+  c_0 + \sum_{k=1}^m e^{\beta_k} = 0 \qquad (c_0 \in \Z_{>0},\ \beta_k \in \Qbar^\times),
+\]
+且关键对称性是集合 $\{\beta_1, \dots, \beta_m\}$ 对 $\Gal(\Qbar/\Q)$ 完全封闭（故其任意对称多项式均属 $\Q$）。
+
+选取共同正整数分母 $a \in \Z_{>0}$ 使全部 $a\alpha_j$（从而全部 $a\beta_k$）均为代数整数；特别地，置 $h(x) \coloneqq a^m \prod_{k=1}^m (x - \beta_k) \in \Z[x]$，记常数项系数 $b \coloneqq a^m \prod_{k=1}^m (-\beta_k) \in \Z\setminus\{0\}$。对充分大的素数 $p$，构造辅助多项式
+\[
+  f(x) \coloneqq \frac{x^{p-1}\, h(x)^p}{(p - 1)!}
+\]
+（次数 $D = mp + p - 1$）与 $F(x) \coloneqq \sum_{j=0}^D f^{(j)}(x)$。与定理~\ref{thm:ch9-hermite-lindemann}(1) 完全相同，沿着射线 $t \in [0, \beta_k]$ 积分 $\frac{\dd}{\dd t}(e^{-t}F(t)) = -e^{-t}f(t)$ 并对 $k = 1, \dots, m$ 求和，结合 $c_0 + \sum_{k=1}^m e^{\beta_k} = 0$ 得到
+\[
+  -\underbrace{\Bigl(c_0 F(0) + \sum_{k=1}^m F(\beta_k)\Bigr)}_{\eqqcolon\, I}
+  = \underbrace{\sum_{k=1}^m e^{\beta_k}\int_0^{\beta_k} e^{-t} f(t)\,\dd t}_{\eqqcolon\, J}.
+\]
+\emph{整数性与非零性}：因 $h(x) = \prod_{k=1}^m (ax - a\beta_k)$ 中各 $a\beta_k$ 为代数整数，置 $q_k(x) \coloneqq h(x)/(x-\beta_k) = a\prod_{j\neq k}(ax - a\beta_j)$，其任意 $r$ 阶导数在 $\beta_k$ 处含因子 $a^{r+1}$。按 Leibniz 法则展开 $f^{(p+t)}(\beta_k) = p\cdot \frac{(p+t)!}{p!}\bigl(x^{p-1} q_k(x)^p\bigr)^{(t)}\big|_{x=\beta_k}$，因子 $a^p$ 恰好吸收 $x^{p-1}$ 在 $\beta_k$ 处的全部 $a^{-(p-1)}$ 分母并余留正幂 $a^{t+1}$，故 $F(\beta_k) \in p\Z[a\beta_k]$。由 $\{\beta_k\}$ 的 Galois 对称性，$\sum_{k=1}^m F(\beta_k)$ 为有理数且属代数整数，因而必是 $p$ 的整数倍。而在 $x = 0$ 处，对 $j \ge p$ 同样有 $p \mid f^{(j)}(0)$，对 $j < p-1$ 为零，仅余 $j = p - 1$ 项 $f^{(p-1)}(0) = h(0)^p = b^p$。故
+\[
+  I \equiv c_0 b^p \pmod p.
+\]
+选取素数 $p > \max(c_0, |b|)$，即有 $p \nmid I$，故 $I \in \Z\setminus\{0\}$ 且 $|I| \ge 1$。
+
+\emph{解析界}：记 $M \coloneqq \max_k |\beta_k|$ 与 $H \coloneqq \max_{|t|\le M}|h(t)|$，沿直线段 $t \in [0, \beta_k]$ 估计得
+\[
+  |J| \le \sum_{k=1}^m e^M \cdot M \cdot \frac{M^{p-1} H^p}{(p - 1)!}
+  = m M e^M \cdot \frac{(MH)^p}{(p - 1)!} \xrightarrow{p\to\infty} 0.
+\]
+当素数 $p$ 足够大时 $|J| < 1$，与 $|J| = |I| \ge 1$ 矛盾。因此 $\pi$ 必为超越数。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-6}]
+自包含 Python（\texttt{decimal}）高精度脚本如下：扫描 $q \le 10^5$ 内 $\sqrt[3]{2}$ 与 $\pi$ 的全部渐近分数并评估有效逼近品质 $-\ln|\alpha - p/q|/\ln q$：
+\begin{pythoncode}
+from decimal import Decimal, getcontext
+
+getcontext().prec = 80
+
+def atan_inv(n):
+    n2 = Decimal(n * n)
+    term = Decimal(1) / Decimal(n)
+    s, k = term, 1
+    while True:
+        term = -term / n2
+        add = term / Decimal(2 * k + 1)
+        if add == 0:
+            break
+        s += add
+        k += 1
+    return s
+
+pi_val = 4 * (4 * atan_inv(5) - atan_inv(239))
+# Compute cbrt(2) via Newton iteration
+cbrt2 = Decimal("1.26")
+for _ in range(12):
+    cbrt2 = (2 * cbrt2 + Decimal(2) / (cbrt2 * cbrt2)) / 3
+
+def scan_cf(alpha, q_limit=100000):
+    x = alpha
+    p0, p1 = 0, 1
+    q0, q1 = 1, 0
+    best = (0.0, 0, 1, 0)
+    recs = []
+    for _ in range(200):
+        a = int(x)
+        p = a * p1 + p0
+        q = a * q1 + q0
+        if q > q_limit:
+            break
+        err = abs(alpha - Decimal(p) / Decimal(q))
+        if q > 1 and err > 0:
+            mu = float(-err.ln() / Decimal(q).ln())
+            recs.append((a, p, q, mu))
+            if mu > best[0]:
+                best = (mu, p, q, a)
+        p0, p1 = p1, p
+        q0, q1 = q1, q
+        frac = x - a
+        if frac == 0:
+            break
+        x = Decimal(1) / frac
+    return best, recs
+
+for name, val in (("cbrt(2)", cbrt2), ("pi", pi_val)):
+    best, recs = scan_cf(val, 100000)
+    print(f"{name}: #conv={len(recs)}, best p/q={best[1]}/{best[2]} (mu={best[0]:.3f})")
+    top3 = sorted(recs, key=lambda r: -r[3])[:3]
+    for a, p, q, mu in top3:
+        print(f"   p/q={p}/{q}, a_k={a}, mu_eff={mu:.3f}")
+
+# Check pi's famous 355/113 convergent
+err_pi = abs(pi_val - Decimal(355) / Decimal(113))
+mu_pi = float(-err_pi.ln() / Decimal(113).ln())
+assert mu_pi > 3.1
+print(f"pi 355/113 check: err={float(err_pi):.3e}, mu_eff={mu_pi:.3f}")
+\end{pythoncode}
+  \textbf{说明}：程序在 $q \le 10^5$ 内清晰再现了代数数与超越数的典型逼近差异：$\sqrt[3]{2}$ 的全部渐近分数品质稳定压在 Roth 极限 $2$ 附近；而 $\pi$ 因出现罕见大偏商 $292$（紧跟 $355/113$ 之后），使 $355/113$ 的有效逼近品质跃升至约 $3.20$（误差仅 $2.67\times 10^{-7}$）。
+\end{solution}

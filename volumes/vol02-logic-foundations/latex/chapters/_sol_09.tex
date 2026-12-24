@@ -1,0 +1,129 @@
+% _sol_09.tex — 第二卷第 9 章习题全解
+
+\section*{第~9 章\texorpdfstring{\quad}{ }Cohen 力迫法、连续统假设独立性与 Martin 公理}
+
+\begin{solution}[\ref{ex:ch9-1}]
+  反设 $G\in M$。考察补集 $D\coloneqq \mathbb{P}\setminus G$。因为 $\mathbb{P}, G\in M$，由分离公理立得 $D\in M$。验证 $D$ 在 $\mathbb{P}$ 中稠密：任取 $p\in\mathbb{P}$，因 $\mathbb{P}$ 无原子，存在 $q_1, q_2\le p$ 使得 $q_1\perp q_2$。由于 $G$ 是滤子，任意两个元素在 $G$ 内必相容，故 $q_1, q_2$ 不可能同时属于 $G$。于是至少有一个 $q_i\in\mathbb{P}\setminus G = D$，且满足 $q_i\le p$。因此 $D\in M$ 确为稠密子集。
+
+  但 $G$ 是 $M$-泛型滤子，故应有 $G\cap D\neq\emptyset$，这与 $D=\mathbb{P}\setminus G$ 直接矛盾。因此 $G\notin M$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-2}]
+  \textbf{(1) 相容性刻画}：设 $p,q\in\mathrm{Fn}(\omega_1,2)$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $p\parallel q$，存在 $r\in\mathrm{Fn}(\omega_1,2)$ 使 $r\le p$ 且 $r\le q$，即 $p\subseteq r$ 且 $q\subseteq r$。对任意 $\alpha\in\operatorname{dom}(p)\cap\operatorname{dom}(q)$，有 $p(\alpha)=r(\alpha)=q(\alpha)$。
+    \item 反之，若 $p,q$ 在公共定义域上取值一致，则集合并 $r\coloneqq p\cup q$ 仍是从有限集 $\operatorname{dom}(p)\cup\operatorname{dom}(q)$ 到 $\{0,1\}$ 的函数，即 $r\in\mathrm{Fn}(\omega_1,2)$，且 $p\subseteq r, q\subseteq r$，即 $r\le p, r\le q$，故 $p\parallel q$。
+  \end{itemize}
+  \textbf{(2) 无原子性}：任给 $p\in\mathrm{Fn}(\omega_1,2)$，由于 $\operatorname{dom}(p)$ 有限而 $\omega_1$ 无限，可任取 $\alpha\in\omega_1\setminus\operatorname{dom}(p)$，构造 $q_0\coloneqq p\cup\{(\alpha,0)\}$ 与 $q_1\coloneqq p\cup\{(\alpha,1)\}$。显有 $q_0, q_1\le p$ 且 $q_0(\alpha)=0\neq 1=q_1(\alpha)$，由 (1) 知 $q_0\perp q_1$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-3}]
+  \textbf{(1) 不添新 $<\kappa$-序列}：设 $\gamma<\kappa$、$A\in M$、$f\in M[G]$ 满足 $f:\gamma\to A$。取名字 $\dot{f}\in M^{\mathbb{P}}$ 与条件 $p\in G$ 使 $p\Vdash^*\text{“}\dot{f}:\check{\gamma}\to\check{A}\text{”}$。以下证明集合
+  \[
+    D \;\coloneqq\; \{q\le p : \exists g\in M\,(g:\gamma\to A \land q\Vdash^*\dot{f}=\check{g})\}
+  \]
+  在 $p$ 下方稠密（于是 $G\cap D\neq\emptyset$，由真理引理得 $f=g\in M$）。
+
+  任取 $r\le p$。在 $M$ 内利用 AC 与 $\mathbb{P}$ 的 $\kappa$-闭性，沿 $\xi<\gamma$ 递归构造递减条件序列 $\{q_\xi\}_{\xi<\gamma}$ 及值序列 $\{a_\xi\}_{\xi<\gamma}\subseteq A$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 令 $q_0'\coloneqq r$；在任意步 $\xi<\gamma$，若 $\xi>0$，由此前序列 $\{q_\eta\}_{\eta<\xi}$ 长度 $|\xi|<\kappa$ 与 $\mathbb{P}$ 的 $\kappa$-闭性，取出一个共同下界 $q_\xi'\in\mathbb{P}$（$\forall\eta<\xi,\,q_\xi'\le q_\eta$）。
+    \item 因 $q_\xi'\le p\Vdash^*\dot{f}(\check{\xi})\in\check{A}$，由力迫关系的定义必存在 $q_\xi\le q_\xi'$ 与 $a_\xi\in A$ 使 $q_\xi\Vdash^*\dot{f}(\check{\xi})=\check{a}_\xi$。
+  \end{itemize}
+  递归完毕后，再由 $\kappa$-闭性与 $\gamma<\kappa$ 取整个序列 $\{q_\xi\}_{\xi<\gamma}$ 的下界 $q\in\mathbb{P}$。在 $M$ 内令 $g\coloneqq\{(\xi,a_\xi):\xi<\gamma\}\in M$；则 $q\le r$ 且对每个 $\xi<\gamma$ 均有 $q\le q_\xi\Vdash^*\dot{f}(\check{\xi})=\check{g}(\check{\xi})$，从而 $q\Vdash^*\dot{f}=\check{g}$。故 $q\in D$。
+
+  \textbf{(2) 基数与共尾性保持}：对任何序数 $\beta\le\kappa$，若 $\gamma<\beta$ 则 $\gamma<\kappa$，故任何在 $M[G]$ 中的函数 $f:\gamma\to\beta$（无论是满射还是共尾映射）事实上都属于 $M$。因此 $\operatorname{cf}^{M[G]}(\beta)=\operatorname{cf}^M(\beta)$ 对一切 $\beta\le\kappa$ 成立，且所有 $\le\kappa$ 的基数（包括 $\kappa$ 本身）在 $M[G]$ 中仍是基数。另一方面，仅靠 $\kappa$-闭性一般\emph{不}保持 $\kappa^+$：例如 L\'evy 坍缩 $\mathrm{Col}(\kappa, \kappa^+)$（从 $\kappa$ 到 $\kappa^+$ 的 $<\kappa$-大小偏函数按逆包含排序）是 $\kappa$-闭的，但会加入从 $\kappa$ 到 $\kappa^+$ 的满射从而将 $\kappa^+$ 坍缩为 $\kappa$（若要同时保持 $\kappa^+$，需另加 $\kappa^+$-c.c. 等链条件）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-4}]
+  定理~\ref{thm:ch9-cohen} 已证 $M[G]\models 2^{\aleph_0}\ge\aleph_2$；现证上界 $2^{\aleph_0}\le\aleph_2$。
+
+  称 $\mathbb{P}$-名字 $\sigma$ 为 $\check{\omega}$ 子集的 \term{Nice Name}，若它形如
+  \[
+    \sigma \;=\; \bigcup_{n\in\omega} \bigl(\{\check{n}\}\times A_n\bigr),
+  \]
+  其中每个 $A_n\subseteq\mathbb{P}$ 都是 $\mathbb{P}$ 中的一个反链。首先证明 $M[G]$ 中任意子集 $X\subseteq\omega$ 均具有某个 Nice Name $\sigma\in M^{\mathbb{P}}$ 使得 $\sigma_G = X$：取任意名字 $\tau\in M^{\mathbb{P}}$ 使 $\tau_G=X$。在 $M$ 内对每个 $n\in\omega$，利用 Zorn 引理选取一个极大反链 $A_n\subseteq\{p\in\mathbb{P} : p\Vdash^*\check{n}\in\tau\}$。按上式构成 Nice Name $\sigma\in M^{\mathbb{P}}$。验证 $\sigma_G = X$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $n\in\sigma_G$，则存在 $p\in G\cap A_n$；由 $A_n$ 定义知 $p\Vdash^*\check{n}\in\tau$，由真理引理得 $n\in\tau_G=X$。
+    \item 反之，若 $n\in X=\tau_G$，则有 $q\in G$ 使 $q\Vdash^*\check{n}\in\tau$。考察 $M$ 内稠密集合 $D_n\coloneqq\{r\in\mathbb{P} : (\exists p\in A_n,\,r\le p) \lor r\Vdash^*\check{n}\notin\tau\}$（任给 $s\in\mathbb{P}$，若无 $r\le s$ 力迫 $\check{n}\in\tau$ 则 $s\Vdash^*\check{n}\notin\tau$；若有 $r'\le s$ 力迫 $\check{n}\in\tau$，由 $A_n$ 极大必有 $p\in A_n$ 与 $r'$ 相容，取共同下界 $r$ 即入 $D_n$）。由泛型性取 $r\in G\cap D_n$；不可能 $r\Vdash^*\check{n}\notin\tau$（与 $q\in G$ 矛盾），故存在 $p\in A_n$ 使 $r\le p$，从而 $p\in G\cap A_n$，即 $n\in\sigma_G$。
+  \end{itemize}
+  现于 $M$ 内估计 $\check{\omega}$ 子集 Nice Name 的总数：由于 $\mathbb{P}=\mathrm{Fn}(\omega_2\times\omega,2)$ 在 $M$ 内满足 c.c.c.，每条反链 $A_n$ 均至多可数，因此反链总数至多 $|\mathbb{P}|^{\aleph_0}$。一个 Nice Name 由函数 $n\mapsto A_n$ 唯一确定，故 Nice Name 总数 $\mathcal{N}$ 在 $M$ 内满足
+  \[
+    |\mathcal{N}|^M \;\le\; \bigl(|\mathbb{P}|^{\aleph_0}\bigr)^{\aleph_0} \;=\; |\mathbb{P}|^{\aleph_0}.
+  \]
+  在 $M\models\mathrm{GCH}$ 下，一方面 $|\mathbb{P}|^M = |\omega_2\times\omega|^M = \aleph_2^M$；另一方面，因 $\operatorname{cf}(\aleph_2)=\aleph_2>\aleph_0$，每个 $\omega$-序列在 $\omega_2$ 中均有界（$\omega_2^{\aleph_0} = \sup_{\alpha<\omega_2}|\alpha|^{\aleph_0} \le \aleph_2\cdot 2^{\aleph_1} = \aleph_2\cdot\aleph_2 = \aleph_2$）。从而 $|\mathcal{N}|^M\le\aleph_2^M$。在 $M[G]$ 中，映射 $\sigma\mapsto\sigma_G$ 将 $\mathcal{N}$ 满射到 $\mathcal{P}^{M[G]}(\omega)$，故 $M[G]\models 2^{\aleph_0}\le|\mathcal{N}|=\aleph_2$（因 c.c.c. 保持 $\aleph_2$）。结合下界得 $M[G]\models 2^{\aleph_0}=\aleph_2$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-5}]
+  \textbf{(a) 无 Suslin 树}：反设存在一棵 Suslin 树 $(T, <_T)$（高度 $\omega_1$，无不可数链、无不可数反链）。先裁剪为\emph{正规}子树 $T'\coloneqq\{t\in T : |\{s\in T : t\le_T s\}|=\aleph_1\}$。验证每个高度 $\alpha<\omega_1$ 在 $T'$ 中非空：由于 $T$ 无不可数反链，其第 $\alpha$ 层 $T_\alpha$ 至多可数；若 $T_\alpha\cap T'=\emptyset$，则 $T$ 中高于 $\alpha$ 层的元素将是可数个可数集合之并（至多可数），与 $T$ 高度 $\omega_1$ 矛盾。同理，任意 $t\in T'$ 在每个更高层 $\beta>\operatorname{ht}(t)$ 必有后继在 $T'$ 中（否则以 $t$ 为根的子树高度可数，因每层可数，总数可数，与 $t\in T'$ 矛盾）。
+
+  定义力迫偏序 $\mathbb{P}\coloneqq(T', \le_{\mathbb{P}})$，其中 $s\le_{\mathbb{P}} t \iff t\le_T s$（越往上条件越强）。验证 $\mathbb{P}$ 满足 c.c.c.：若 $s,t\in T'$ 在 $\mathbb{P}$ 中不相容，则无共同上界，从而在树中不可比较（若 $s\le_T t$ 则 $t$ 即为共同上界），故 $\mathbb{P}$ 的反链恰为 $T'$ 的反链，因而至多可数。
+
+  对每个 $\alpha<\omega_1$，集合 $D_\alpha\coloneqq\{t\in T' : \operatorname{ht}(t)\ge\alpha\}$ 在 $\mathbb{P}$ 中稠密（上述后继性质）。应用 $\mathrm{MA}(\aleph_1)$ 于这 $\aleph_1$ 个稠密子集，得到滤子 $G\subseteq T'$ 与每个 $D_\alpha$ 相交。因为 $G$ 中任两点在 $T'$ 中有共同上界而树的前驱线性有序，故 $G$ 是 $T'$ 的一条链，且命中所有层 $\ge\alpha$，因此 $G$ 是不可数链，与 $T$ 为 Suslin 树矛盾。
+
+  \textbf{(b) $\aleph_1$ 个零测集之并仍零测}：设 $\{N_\alpha\}_{\alpha<\omega_1}$ 为 $\R$ 中一族 Lebesgue 零测集，记 $N\coloneqq\bigcup_{\alpha<\omega_1} N_\alpha$。只需证明对任意 $\varepsilon>0$，存在开集 $U\supseteq N$ 使得 $\lambda(U)\le\varepsilon$（再对 $\varepsilon=1/k$ 取交即知 $N$ 外测度为 $0$）。
+
+  固定 $\varepsilon>0$，定义偏序
+  \[
+    \mathbb{P}_\varepsilon \;\coloneqq\; \{U\subseteq\R : U \text{ 为开集且 } \lambda(U) < \varepsilon\},
+  \]
+  排序为逆包含：$V\le U \iff U\subseteq V$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{验证 c.c.c.}：设 $\{U_\xi\}_{\xi<\omega_1}\subseteq\mathbb{P}_\varepsilon$。对每个 $\xi$，记 $r_\xi\coloneqq\varepsilon-\lambda(U_\xi)>0$。由于 $\R$ 中任意开集都是可数个有理端点开区间之并，可选出一个\emph{有限}有理区间并 $W_\xi\subseteq U_\xi$，使得 $\lambda(U_\xi\setminus W_\xi) < r_\xi/2$。因全部有限有理区间并之集仅\emph{可数}，鸽巢原理给出 $\xi\neq\eta$ 使得 $W_\xi=W_\eta\eqqcolon W$。此时
+    \[
+      \lambda(U_\xi\cup U_\eta) \;\le\; \lambda(W) + \lambda(U_\xi\setminus W) + \lambda(U_\eta\setminus W)
+      \;<\; \lambda(W) + \frac{\varepsilon-\lambda(U_\xi)}{2} + \frac{\varepsilon-\lambda(U_\eta)}{2} \;\le\; \varepsilon
+    \]
+    （末步用了 $\lambda(W)\le\lambda(U_\xi)$ 且 $\lambda(W)\le\lambda(U_\eta)$）。故 $U_\xi\cup U_\eta\in\mathbb{P}_\varepsilon$ 为共同下界，即 $\mathbb{P}_\varepsilon$ 满足 c.c.c.。
+    \item \emph{稠密性与并集测度}：对每个 $\alpha<\omega_1$，定义 $D_\alpha\coloneqq\{U\in\mathbb{P}_\varepsilon : N_\alpha\subseteq U\}$。因 $N_\alpha$ 零测，对任何 $U\in\mathbb{P}_\varepsilon$，取开集 $V\supseteq N_\alpha$ 使 $\lambda(V)<\varepsilon-\lambda(U)$，则 $U\cup V\in D_\alpha$ 且 $U\cup V\le U$，故 $D_\alpha$ 稠密。由 $\mathrm{MA}(\aleph_1)$ 取滤子 $G$ 与一切 $D_\alpha$ 相交，令 $U_G\coloneqq\bigcup G$。显然 $U_G$ 为开集且 $N\subseteq U_G$。对 $U_G$ 的任意紧子集 $K\subseteq U_G$，有限开覆盖给出 $U_1,\dots,U_m\in G$ 覆盖 $K$；因 $G$ 为滤子，存在共同加强 $U\in G$ 满足 $U_1\cup\cdots\cup U_m\subseteq U$，故 $\lambda(K)\le\lambda(U)<\varepsilon$。由 Lebesgue 测度内正则性即得 $\lambda(U_G)=\sup\{\lambda(K):K\subseteq U_G\text{ 紧}\}\le\varepsilon$。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-6}]
+  下面 Python 脚本构造顶 $1$、左支 $a, a_0, a_1$（$a_0, a_1 < a < 1$）、右支 $b < 1$ 的 $5$-元分叉树偏序，枚举全部正则开集组成 $\mathrm{RO}(\mathbb{P})$，检验双重伪补等式 $U^{\perp\perp}=\operatorname{int}(\overline{U})=U$，验证基数为 $2^3=8$（恰好对应三个原子 $\{a_0\},\{a_1\},\{b\}$），并输出全部极大反链。
+\begin{pythoncode}
+from itertools import combinations
+
+nodes = ["1", "a", "b", "a0", "a1"]
+edges = [("a", "1"), ("b", "1"), ("a0", "a"), ("a1", "a")]
+
+le = {(x, x) for x in nodes} | set(edges)
+changed = True
+while changed:
+    changed = False
+    add = {(x, z) for (x, y) in le for (y2, z) in le if y == y2}
+    if not add.issubset(le):
+        le |= add
+        changed = True
+
+def pseudocomp(U):
+    # U to perp = {q : no r <= q belongs to U}
+    return frozenset(q for q in nodes if not any((r, q) in le and r in U for r in nodes))
+
+def is_downset(S):
+    return all(q in S for p in S for q in nodes if (q, p) in le)
+
+ro = []
+for mask in range(1 << len(nodes)):
+    S = frozenset(nodes[i] for i in range(len(nodes)) if (mask >> i) & 1)
+    if is_downset(S) and pseudocomp(pseudocomp(S)) == S:
+        ro.append(S)
+
+print(f"|RO(P)| = {len(ro)} (is power of 2: {len(ro) & (len(ro) - 1) == 0})")
+for u in sorted(ro, key=lambda s: (len(s), sorted(s))):
+    assert pseudocomp(pseudocomp(u)) == u
+    print("  U =", sorted(u), "| U^perp =", sorted(pseudocomp(u)))
+
+# Enumerate all maximal antichains
+def compat(x, y):
+    return any((r, x) in le and (r, y) in le for r in nodes)
+
+max_ac = []
+for k in range(1, len(nodes) + 1):
+    for sub in combinations(nodes, k):
+        if all(not compat(x, y) for x, y in combinations(sub, 2)):
+            if not any(all(not compat(x, z) for x in sub) for z in nodes if z not in sub):
+                max_ac.append(sub)
+print("Maximal antichains:", max_ac)
+\end{pythoncode}
+  输出证实 $|\mathrm{RO}(\mathbb{P})|=8=2^3$（对应布尔代数 $\mathcal{P}(\{a_0,a_1,b\})$，因 $\{a,a_0,a_1\}$ 中 $a$ 处两分叉且 $a_0,a_1,b$ 为三个原子），且全部极大反链为 $\{1\}, \{a, b\}, \{a_0, a_1, b\}$。
+\end{solution}

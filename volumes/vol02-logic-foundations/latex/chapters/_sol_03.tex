@@ -1,0 +1,117 @@
+% _sol_03.tex — 第二卷第 3 章习题全解
+
+\section*{第~3 章\texorpdfstring{\quad}{ }模态、直觉主义与亚结构逻辑}
+
+\begin{solution}[\ref{ex:ch3-1}]
+  \textbf{(1) $\mathbf{S4}$ 有效性}：设 $(W,R)$ 自反且传递，任取赋值 $V$ 与世界 $w\in W$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $w\models\Box p$，因自反性 $wRw$，按 $\Box$ 定义立得 $w\models p$，故 $\mathbf{T}:\Box p\to p$ 有效。
+    \item 若 $w\models\Box p$，为证 $w\models\Box\Box p$，任取 $u$ 使 $wRu$，再任取 $v$ 使 $uRv$；由传递性得 $wRv$，从而 $v\models p$。故 $u\models\Box p$，进而 $w\models\Box\Box p$，故 $\mathbf{4}:\Box p\to\Box\Box p$ 有效。
+  \end{itemize}
+
+  \textbf{(2) 证伪 $\mathbf{5}$ 与 $\mathbf{B}$}：构造 $2$-世界框架 $W=\{0,1\}$、可达关系 $R=\{(0,0),(0,1),(1,1)\}$（显然自反且传递，但不对称也非欧几里得）。取赋值 $V(p)=\{0\}$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 检验 $\mathbf{B}:p\to\Box\Diamond p$ 于世界 $0$：$0\models p$ 成立；但在后继世界 $1$ 处，唯一可达世界是 $1$ 本身且 $1\not\models p$，故 $1\not\models\Diamond p$，从而 $0\not\models\Box\Diamond p$。于是 $\mathbf{B}$ 在世界 $0$ 被证伪。
+    \item 检验 $\mathbf{5}:\Diamond p\to\Box\Diamond p$ 于世界 $0$：因 $0R0$ 且 $0\models p$，有 $0\models\Diamond p$；但同上 $0R1$ 且 $1\not\models\Diamond p$，故 $0\not\models\Box\Diamond p$。于是 $\mathbf{5}$ 同样在世界 $0$ 被证伪。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-2}]
+  \textbf{(1) 证伪排中律 $p\lor\neg p$}：取 $2$-世界偏序链 $W=\{0,1\}$（$0 < 1$，并带自反关系），遗传赋值 $V(p)=\{1\}$。在根世界 $0$ 处：因 $0\notin V(p)$，故 $0\not\Vdash p$；又因 $1\ge 0$ 且 $1\Vdash p$，故 $0\not\Vdash\neg p$。因此 $0\not\Vdash p\lor\neg p$。
+
+  \textbf{(2) 证伪 Peirce 定律 $((p\to q)\to p)\to p$}：仍取同一 $2$-世界链 $0 < 1$，遗传赋值 $V(p)=\{1\}$、$V(q)=\varnothing$。检查世界 $0$ 与 $1$ 上的蕴含 $p\to q$：在世界 $1$，$1\Vdash p$ 而 $1\not\Vdash q$，故 $1\not\Vdash p\to q$；由此亦得 $0\not\Vdash p\to q$。接着检验前件 $(p\to q)\to p$ 在世界 $0$ 的真值：对一切 $u\ge 0$（即 $u=0,1$），前件 $u\Vdash p\to q$ 皆为假，故空真地有 $0\Vdash (p\to q)\to p$。然而 $0\not\Vdash p$，从而 $0\not\Vdash ((p\to q)\to p)\to p$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-3}]
+  \textbf{(1) $\mathbf{GL}$ 框架对应}：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{充分性（传递且逆良基 $\implies \mathcal{F}\models\mathbf{GL}$）}：反设某赋值与世界 $w_0$ 使 $w_0\models\Box(\Box p\to p)$ 却 $w_0\not\models\Box p$。由后者存在 $w_1$ 使 $w_0 R w_1$ 且 $w_1\not\models p$。因 $w_0 R w_1$ 且 $w_0\models\Box(\Box p\to p)$，有 $w_1\models\Box p\to p$；结合 $w_1\not\models p$ 逆否得 $w_1\not\models\Box p$，故存在 $w_2$ 使 $w_1 R w_2$ 且 $w_2\not\models p$。由传递性 $w_0 R w_2$，重复上述过程即构造出无穷上升链 $w_0 R w_1 R w_2 R \cdots$，与逆良基性矛盾。
+    \item \emph{必要性（$\mathcal{F}\models\mathbf{GL} \implies R$ 传递且逆良基）}：(a) 先证\textbf{逆良基}：若存在无穷上升链 $w_0 R w_1 R w_2 R \cdots$，令集合 $S=\{w_n : n\ge 1\}$ 并取赋值 $V(p)=W\setminus S$。对任意世界 $u$ 若 $w_0 R u$：若 $u\notin S$ 则 $u\models p$（自动满足 $\Box p\to p$）；若 $u=w_n\in S$，则其后继 $w_{n+1}\in S$ 不满足 $p$，故 $u\not\models\Box p$（仍满足 $\Box p\to p$）。于是 $w_0\models\Box(\Box p\to p)$，但因 $w_0 R w_1$ 且 $w_1\not\models p$，故 $w_0\not\models\Box p$，矛盾。(b) 再证\textbf{传递}：反设 $wRu, uRv$ 但 $\neg(wRv)$。取赋值 $V(p)=W\setminus\{u,v\}$。检查每个满足 $wRz$ 的世界 $z$：由 $\neg(wRv)$ 知 $z\neq v$；若 $z\neq u$ 则 $z\models p$；若 $z=u$，因 $uRv$ 且 $v\not\models p$，故 $u\not\models\Box p$。因此 $w\models\Box(\Box p\to p)$，却因 $wRu$ 且 $u\not\models p$ 有 $w\not\models\Box p$，矛盾。
+  \end{itemize}
+
+  \textbf{(2) 推导 L\"ob 规则与公理 $\mathbf{4}$}：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{L\"ob 规则}：设 $\mathbf{GL}\vdash\Box\varphi\to\varphi$。应用必然化 $\mathrm{Nec}$ 得 $\mathbf{GL}\vdash\Box(\Box\varphi\to\varphi)$；再与公理 $\mathbf{GL}:\Box(\Box\varphi\to\varphi)\to\Box\varphi$ 用 \texttt{MP} 得 $\mathbf{GL}\vdash\Box\varphi$；最后与前提 $\Box\varphi\to\varphi$ 用 \texttt{MP} 即得 $\mathbf{GL}\vdash\varphi$。
+    \item \emph{公理 $\mathbf{4}:\Box p\to\Box\Box p$}：记辅助公式 $q \coloneqq p \land \Box p$。在 $\mathbf{K}$ 中由分配律得 $\vdash \Box q \to (\Box p\land\Box\Box p)$，特别地 $\vdash \Box q\to\Box p$；由此立得命题重言推论
+    \[
+      \vdash \bigl(p \land \Box q\bigr) \to (p \land \Box p),
+    \]
+    即 $\vdash p \to (\Box q \to q)$。对该式施以 $\mathrm{Nec}$ 与 $\mathbf{K}$ 分配得 $\vdash \Box p \to \Box(\Box q\to q)$。再结合 $\mathbf{GL}$ 公理 $\Box(\Box q\to q)\to\Box q$ 得 $\vdash \Box p \to \Box(p\land\Box p)$，最后由 $\Box$ 对合取分配得 $\vdash \Box p \to \Box\Box p$。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-4}]
+  \textbf{(1) 保持 \texttt{MP}}：按定义 $(A\to B)^N = A^N \to B^N$。若 $A^N$ 与 $(A\to B)^N = A^N\to B^N$ 均在 \textbf{LJ} 中可导，直接应用 \textbf{LJ} 的 \texttt{MP}（或 \textsc{Cut}）即导出 $B^N$。
+
+  \textbf{(2) 翻译排中律 $(A\lor\neg A)^N$}：按定义展开（注意 $(\neg A)^N = A^N\to\bot = \neg A^N$）：
+  \[
+    (A\lor\neg A)^N = \neg\bigl(\neg A^N \land \neg\neg A^N\bigr).
+  \]
+  在 \textbf{LJ} 中，假设 $\neg A^N\land\neg\neg A^N$，由 $(\land\mathrm{E}_1)$ 与 $(\land\mathrm{E}_2)$ 同时得到 $\neg A^N$ 与 $\neg\neg A^N = (\neg A^N\to\bot)$，一步 \texttt{MP} 导出 $\bot$；再经 $(\to\mathrm{I})$（即 $\neg\mathrm{I}$）即证得 $\neg(\neg A^N\land\neg\neg A^N)$（事实上对\emph{任何}直觉主义公式 $X$ 都有 $\vdash_{\mathbf{LJ}}\neg(\neg X\land\neg\neg X)$）。
+
+  \textbf{(3) 翻译双重否定消去 $(\neg\neg A\to A)^N$}：展开为 $\neg\neg A^N \to A^N$。先对公式结构归纳验证引理 $\vdash_{\mathbf{LJ}} \neg\neg X^N \leftrightarrow X^N$（关键情况：原子 $p^N=\neg\neg p$ 用 $\neg\neg\neg\neg p\to\neg\neg p$；合取用 $\neg\neg(X\land Y)\to\neg\neg X\land\neg\neg Y$；蕴含用 $\neg\neg(X\to\neg\neg Y)\to(X\to\neg\neg Y)$；析取与存在直接以 $\neg(\cdots)$ 开头，故满足 $\neg\neg\neg Z\leftrightarrow\neg Z$）。由此对 $X=A$ 即得 $\vdash_{\mathbf{LJ}} \neg\neg A^N\to A^N$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-5}]
+  设 $(\mathcal{M}_1, r_1)$ 与 $(\mathcal{M}_2, r_2)$ 为两不交的带根遗传 Kripke 模型，分别满足 $r_1\not\Vdash A$ 与 $r_2\not\Vdash B$（偏序分别为 $\le_1,\le_2$，赋值为 $V_1,V_2$）。构造新模型 $\mathcal{M}=(W,\le,V)$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $W \coloneqq W_1 \sqcup W_2 \sqcup \{r_0\}$（$r_0$ 为全新根世界）；
+    \item $\le \;\coloneqq\; \le_1 \cup \le_2 \cup \{(r_0, w) : w\in W\}$（两旧分支互不可达，且皆在 $r_0$ 之上）；
+    \item $V(p) \coloneqq V_1(p) \cup V_2(p)$（$r_0$ 不满足任何原子命题）。
+  \end{itemize}
+  \textbf{遗传性检验}：对原子 $p$，若 $w\in V(p)$ 则 $w\in W_i$（$i\in\{1,2\}$）；任何 $u\ge w$ 必仍在 $W_i$ 中且 $w\le_i u$，由 $\mathcal{M}_i$ 遗传性知 $u\in V_i(p)\subseteq V(p)$。
+
+  \textbf{旧世界真值保持引理}：对一切 $w\in W_i$（$i=1,2$）与任意直觉主义公式 $\varphi$，有 $\mathcal{M},w\Vdash\varphi \iff \mathcal{M}_i,w\Vdash\varphi$。证明对 $\varphi$ 结构归纳：因在 $\mathcal{M}$ 中 $w$ 的全部后继 $\{u\in W : w\le u\}$ 恰等于 $\mathcal{M}_i$ 中的后继集 $\{u\in W_i : w\le_i u\}$，原子、$\land,\lor,\to,\neg$ 的每一步均与原模型完全重合。
+
+  \textbf{结论}：特别地 $\mathcal{M},r_1\not\Vdash A$ 且 $\mathcal{M},r_2\not\Vdash B$。因 $r_0\le r_1$ 且力迫关系单调遗传，必有 $\mathcal{M},r_0\not\Vdash A$（否则 $r_1\Vdash A$ 矛盾）；同理因 $r_0\le r_2$ 必有 $\mathcal{M},r_0\not\Vdash B$。于是 $\mathcal{M},r_0\not\Vdash A\lor B$，由可靠性立得 $\not\vdash_{\mathbf{IPC}} A\lor B$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-6}]
+  下面纯 Python 脚本实现 \textbf{MLL} 证明网 Danos--Regnier 切换检验器（每个 $\mathbin{\wp}$ 节点保留与一个前提边的连接，同时删去另一条前提边，再用 DFS 验证所有 $2^{|\mathbin{\wp}|}$ 种切换是否均为单连通无环树）。测试对象包含一张合法证明网 $(A\otimes B)\mathbin{\wp}(A^\perp\mathbin{\wp} B^\perp)$ 与一张将 $\mathbin{\wp}$ 误改写为 $\otimes$ 引发环路的非法结构。
+\begin{pythoncode}
+import itertools
+
+def is_tree(nodes, edges):
+    adj = {u: [] for u in nodes}
+    for u, v in edges:
+        adj[u].append(v)
+        adj[v].append(u)
+    if len(edges) != len(nodes) - 1:
+        return False
+    seen, stack = {nodes[0]}, [nodes[0]]
+    while stack:
+        x = stack.pop()
+        for y in adj[x]:
+            if y not in seen:
+                seen.add(y)
+                stack.append(y)
+    return len(seen) == len(nodes)
+
+def check_danos_regnier(nodes, fixed_edges, par_choices, ax_links):
+    # par-choices: list of ((par-node, left-child), (par-node, right-child))
+    for choice in itertools.product(*par_choices):
+        edges = list(fixed_edges) + list(ax_links) + list(choice)
+        if not is_tree(nodes, edges):
+            return False, choice
+    return True, None
+
+# 合法 MLL 证明网: (A tensor B) par (Aperp par Bperp)
+# 叶: 0:A, 1:B, 2:Aperp, 3:Bperp; 节点: 4:(A tensor B), 5:(Aperp par Bperp), 6:root-par
+nodes_ok = [0, 1, 2, 3, 4, 5, 6]
+ax_ok = [(0, 2), (1, 3)]
+fixed_ok = [(4, 0), (4, 1)]
+pars_ok = [
+    ((5, 2), (5, 3)),
+    ((6, 4), (6, 5)),
+]
+ok1, bad1 = check_danos_regnier(nodes_ok, fixed_ok, pars_ok, ax_ok)
+print("Valid net (A*B) par (Aperp par Bperp):", ok1, "counterexample:", bad1)
+
+# 非法结构: 把节点 5 误改为 tensor, 导致 (4-0-2-5-3-1-4) 形成环
+fixed_bad = [(4, 0), (4, 1), (5, 2), (5, 3)]
+pars_bad = [((6, 4), (6, 5))]
+ok2, bad2 = check_danos_regnier(nodes_ok, fixed_bad, pars_bad, ax_ok)
+print("Invalid net (A*B) par (Aperp * Bperp):", ok2, "failing switch:", bad2)
+\end{pythoncode}
+  运行结果显示：合法证明网在全部 $2^2 = 4$ 种切换下均满足 $|E| = |V| - 1 = 6$ 且单连通（\texttt{True}）；非法结构在仅有的 $2$ 种切换下均出现 $6$-顶点环（\texttt{False}，因为 $7$ 个顶点上保留了 $7$ 条边，图连通但必含环），准确触发了 Danos--Regnier 否决条件。
+\end{solution}

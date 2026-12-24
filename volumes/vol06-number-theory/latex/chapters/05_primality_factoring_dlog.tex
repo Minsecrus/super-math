@@ -120,7 +120,23 @@ Miller--Rabin 检验对素数零误判、对奇合数单侧误判率不超过 $1
 分子后一因子中的 $\ell-1$ 个整数模 $\ell$ 依次同余于 $-1,-2,\dots,-(\ell-1)$，皆不被 $\ell$ 整除，故 $\binom{N}{\ell}$ 的 $\ell$-进赋值恰好为 $e-1$，从而 $\ell^e\nmid \binom{N}{\ell}$。又 $\gcd(a,N)=1$ 保证 $\ell\nmid a^{N-\ell}$，因此 $X^\ell$ 项系数模 $N$ 非零，\eqref{eq:ch17-poly-fermat} 必不成立。
 \end{proof}
 
-直接检验 \eqref{eq:ch17-poly-fermat} 需比较 $N+1$ 个系数，对输入位长 $\ell=\lceil\log_2 N\rceil$ 仍是指数时间。AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检验排除完全幂 $N=a^b$（$b\ge 2$）；(2) 顺序寻找最小整数 $r>1$ 使 $N$ 在 $\Z_r^\times$ 中的乘法阶 $\operatorname{ord}_r(N) > 4\ell^2$（借助素数乘积的 Chebyshev 下界可证必存在满足 $r=O(\ell^5)$ 的好素数 $r$，若途中发现 $1<\gcd(N,r)<N$ 直接判合数）；(3) 将 \eqref{eq:ch17-poly-fermat} 压入小商环 $\Z_N[X]/(X^r-1)$ 中，对 $a=1,2,\dots,\lfloor 2\sqrt{r}\,\ell\rfloor+1$ 逐一用重复平方核验 $(X+a)^N \equiv X^N + a \pmod{X^r-1, N}$。其深刻之处在于反证合数无法全部通过：若合数 $N$ 通过全部同余检查，则商域 $\F_p[X]/(h(X))$（$p\mid N$ 为 $N$ 的任一素因子，$h$ 为 $r$-次分圆多项式的不可约因子）中由 $X+a$ 生成的乘法子群 $G$ 既因大量平移积线性独立而拥有指数下界，又因 Frobenius 自同态与 $N$-次幂诱导的有限倍数组合而受到严格上界约束，二者矛盾迫使 $N$ 必为 $p$ 的幂，与第一步无完全幂冲突。配合快速多项式乘法，AKS 算法在 $\widetilde{O}(\ell^6)$ 确定性时间内判定任意整数的素性。
+直接检验 \eqref{eq:ch17-poly-fermat} 需比较 $N+1$ 个系数，对输入位长 $\ell=\lceil\log_2 N\rceil$ 仍是指数时间。AKS 算法首先需确保存在不太大的好整数 $r$ 使 $N$ 模 $r$ 的乘法阶足够大。
+
+\begin{lemma}[AKS 小阶数寻找界]\label{lem:ch5-aks-order}
+对任意整数 $N \ge 2$（记 $\ell \coloneqq \lceil\log_2 N\rceil$），存在满足 $r \le \max\{7, \lceil 9\ell^5\rceil\} = O(\ell^5)$ 的正整数 $r$，使得要么 $1 < \gcd(N, r) < N$（直接发现非平凡因子），要么 $\gcd(N, r) = 1$ 且 $\ord_r(N) > 4\ell^2$。
+\end{lemma}
+\begin{proof}
+对 $N = 2$（$\ell = 1$）取 $r = 9$ 即有 $\gcd(2,9)=1$ 且 $\ord_9(2) = 6 > 4 = 4\ell^2$；下设 $N \ge 3$（$\ell \ge 2$）。置 $L \coloneqq \lceil 9\ell^5\rceil \ge 288$，记 $P_L \coloneqq \operatorname{lcm}(1, 2, \dots, L)$。由习题~\ref{ex:ch5-6}（Nair 初等积分）知对一切 $L \ge 7$ 均有 $P_L \ge 2^L$。反设对每个 $r \in \{1, \dots, L\}$ 要么 $r\mid N$，要么 $\gcd(N,r)=1$ 且 $\ord_r(N) \le \lfloor 4\ell^2\rfloor$。于是每个 $r \le L$ 皆整除正整数
+\[
+  Q \coloneqq N \cdot \prod_{j=1}^{\lfloor 4\ell^2\rfloor} (N^j - 1)
+  < N^{1 + \frac{1}{2}\lfloor 4\ell^2\rfloor(\lfloor 4\ell^2\rfloor + 1)}
+  \le N^{8\ell^4 + 2\ell^2 + 1}
+  \le 2^{8\ell^5 + 2\ell^3 + \ell}.
+\]
+因 $\ell \ge 2$ 时 $2\ell^3 + \ell \le \frac{1}{2}\ell^5 + \frac{1}{16}\ell^5 < \ell^5$，故 $Q < 2^{9\ell^5} \le 2^L \le P_L$。但另一方面，所有 $r \le L$ 均整除 $Q$ 推出 $P_L \mid Q$，从而 $P_L \le Q < P_L$，矛盾。因此必存在 $r \le L$ 使 $r \nmid N$ 且 $\ord_r(N) > 4\ell^2$（若 $1 < \gcd(N,r) < N$ 则直接暴露合数因子）。
+\end{proof}
+
+AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检验排除完全幂 $N=a^b$（$b\ge 2$）；(2) 顺序寻找最小整数 $r>1$ 使 $N$ 在 $\Z_r^\times$ 中的乘法阶 $\operatorname{ord}_r(N) > 4\ell^2$（借助素数乘积的 Chebyshev 下界可证必存在满足 $r=O(\ell^5)$ 的好素数 $r$，若途中发现 $1<\gcd(N,r)<N$ 直接判合数）；(3) 将 \eqref{eq:ch17-poly-fermat} 压入小商环 $\Z_N[X]/(X^r-1)$ 中，对 $a=1,2,\dots,\lfloor 2\sqrt{r}\,\ell\rfloor+1$ 逐一用重复平方核验 $(X+a)^N \equiv X^N + a \pmod{X^r-1, N}$。其深刻之处在于反证合数无法全部通过：若合数 $N$ 通过全部同余检查，则商域 $\F_p[X]/(h(X))$（$p\mid N$ 为 $N$ 的任一素因子，$h$ 为 $r$-次分圆多项式的不可约因子）中由 $X+a$ 生成的乘法子群 $G$ 既因大量平移积线性独立而拥有指数下界，又因 Frobenius 自同态与 $N$-次幂诱导的有限倍数组合而受到严格上界约束，二者矛盾迫使 $N$ 必为 $p$ 的幂，与第一步无完全幂冲突。配合快速多项式乘法，AKS 算法在 $\widetilde{O}(\ell^6)$ 确定性时间内判定任意整数的素性。
 
 \begin{pitfall}[根阶退化与 Fermat 伪素数的两类常见失误]
 \begin{enumerate}
@@ -186,7 +202,30 @@ Miller--Rabin 检验对素数零误判、对奇合数单侧误判率不超过 $1
 \end{enumerate}
 \end{proposition}
 
-与整数分解并立的另一大数论问题是循环群中的离散对数问题（DLP）：给定阶为 $m$ 的循环群 $G=\langle g\rangle$ 与目标元 $h\in G$，求唯一指数 $x\in\{0,1,\dots,m-1\}$ 使得 $g^x=h$。
+\begin{proposition}[平方同余拆分概率与最优 $L_N\lbrack\alpha,c\rbrack$ 平衡]\label{prop:ch5-congruence-squares}
+\begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+  \item \textbf{（平方同余拆分概率）} 设奇合数 $N = \prod_{i=1}^r p_i^{e_i}$ 含 $r \ge 2$ 个互异奇素因子。给定任一 $v \in \Z_N^\times$，若 $u \in \Z_N^\times$ 在满足 $u^2 \equiv v^2 \pmod N$ 的全部解中均匀随机抽取，则 $1 < \gcd(u - v, N) < N$（即 $u \not\equiv \pm v \pmod N$）的概率恰好为
+  \[
+    \Prob[u \not\equiv \pm v \pmod N] = 1 - 2^{-(r-1)} \ge \frac{1}{2}.
+  \]
+  \item \textbf{（Dickman 亚指数平衡常数）} 设待检平滑整数规模为 $\ln X = (\kappa + o(1))(\ln N)^\beta(\ln\ln N)^{1-\beta}$（$\beta\in(0,1], \kappa > 0$），平滑界取 $\ln B = c_1 (\ln N)^\alpha (\ln\ln N)^{1-\alpha}$，记 Dickman 概率 $\rho(\ln X/\ln B) \approx (\ln X/\ln B)^{-\ln X/\ln B}$。当筛取 $B/\ln B$ 条关系与 $\widetilde{O}(B^2)$ 稀疏线性消元平衡时，最优指数必为 $\alpha = \beta/2$，且最优常数满足 $c_1 = \sqrt{\kappa\beta/2}$、总运行时间为 $L_N[\beta/2, \sqrt{2\kappa\beta}]$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 由 CRT 得群同构 $\Z_N^\times \iso \prod_{i=1}^r \Z_{p_i^{e_i}}^\times$。因每个 $p_i$ 为奇素数，分量群 $\Z_{p_i^{e_i}}^\times$ 是循环群，同余方程 $u_i^2 \equiv v_i^2 \pmod{p_i^{e_i}}$ 恰好有两个解 $u_i \equiv \pm v_i$。从而 $u^2 \equiv v^2 \pmod N$ 恰好有 $2^r$ 个均匀分布的解。其中使 $\gcd(u - v, N) = N$ 的仅有 $u \equiv +v$（全正号），使 $\gcd(u - v, N) = 1$ 的包含且仅包含 $u \equiv -v$（全负号，因 $p_i$ 奇故 $p_i\nmid 2v_i$）。其余 $2^r - 2$ 个解至少有一分量取 $+$ 且有一分量取 $-$，从而 $1 < \gcd(u - v, N) < N$。概率即为 $(2^r - 2)/2^r = 1 - 2^{-(r-1)} \ge 1/2$。
+
+(2) 令 $u \coloneqq \frac{\ln X}{\ln B} = \frac{\kappa}{c_1}(\ln N)^{\beta - \alpha}(\ln\ln N)^{\alpha - \beta}$。取对数有 $\ln u = (\beta - \alpha + o(1))\ln\ln N$，从而
+\[
+  \ln\bigl(\rho(u)^{-1}\bigr) = (1+o(1)) u\ln u
+  = \frac{\kappa(\beta - \alpha)}{c_1}(\ln N)^{\beta-\alpha}(\ln\ln N)^{1-(\beta-\alpha)}.
+\]
+筛取 $O(B)$ 条关系需耗费 $B/\rho(u)$ 次检验，与消元代价 $B^2$ 平衡要求 $\rho(u)^{-1} = B$（至多差多项式因子），即指数匹配 $\beta - \alpha = \alpha \implies \alpha = \beta/2$，且系数匹配 $\frac{\kappa\beta}{2 c_1} = c_1 \implies c_1 = \sqrt{\kappa\beta/2}$。代入总代价 $B^2 = \exp(2\ln B)$ 即得 $L_N[\beta/2, \sqrt{2\kappa\beta}]$（特例：二次筛法 $\beta=1, \kappa=1/2 \implies L_N[1/2, 1]$；指标演算法 $\beta=1, \kappa=1 \implies L_N[1/2, \sqrt{2}]$；在 GNFS 中取 $d = \delta(\ln N/\ln\ln N)^{1/3}$，两侧乘积规模 $\ln X \approx (\frac{2}{\delta} + c_1\delta)(\ln N)^{2/3}(\ln\ln N)^{1/3}$，对 $\delta$ 极小化得 $\delta = \sqrt{2/c_1}$ 及 $\kappa = 2\sqrt{2c_1}$，再由 $\frac{2\sqrt{2c_1}}{3c_1} = c_1$ 解得 $c_1 = (8/9)^{1/3}$ 与总复杂度 $L_N[1/3, 2c_1] = L_N[1/3, (64/9)^{1/3}]$）。
+\end{proof}
+
+与整数分解并立的另一大数论问题是循环群中的离散对数问题（DLP）：
+% ----------------------------------------------------------------------------
+\section{离散对数：BSGS、Pohlig--Hellman 与指标演算法}\label{sec:ch5-dlog}
+% ----------------------------------------------------------------------------给定阶为 $m$ 的循环群 $G=\langle g\rangle$ 与目标元 $h\in G$，求唯一指数 $x\in\{0,1,\dots,m-1\}$ 使得 $g^x=h$。
 
 \begin{theorem}[大步小步法（Baby-Step Giant-Step, BSGS）]\label{thm:ch17-bsgs}\idxtarget{idx:ch17-bsgs}
 设 $G=\langle g\rangle$ 是已知阶 $m$ 的循环群，$h\in G$。令 $b\coloneqq\lceil\sqrt{m}\rceil$，执行如下两阶段算法：
@@ -352,6 +391,13 @@ fn main() {
 \end{codemirror}
 
 
+\begin{masterbox}[多维视角与跨卷贯通：素性、分解、离散对数与密码安全]
+\begin{enumerate}
+  \item \textbf{与卷六代数与算术几何的界面}：第~1 章 Dedekind 整环与第~4 章多项式结式/整基直接驱动 GNFS 双侧平滑筛选；第~3 章椭圆曲线点群 $E(\F_q)$ 因缺乏低高度平滑因子基而免疫于经典指标演算攻击，使 ECDLP 安全参数仅需 $256$ 位。
+  \item \textbf{与卷九计算理论的双向接口}：快速多项式乘法与有限域 NTT 引擎见卷九·第~16 章；基于大整数分解（RSA）、有限域/椭圆曲线离散对数（DH/Schnorr）及抗量子格难题（LWE）的现代密码协议见卷九·第~18--19 章。
+\end{enumerate}
+\end{masterbox}
+
 \begin{exercises}
   \item \label{ex:ch5-1}\easy 证明 $N=1729=7\cdot 13\cdot 19$ 是 Carmichael 数；再取底数 $a=2$ 手动执行 Miller--Rabin 检验（$1728=2^6\cdot 27$），不仅证伪其素性，且从平方链中直接提取 $1729$ 的非平凡因子。
   \item \label{ex:ch5-2}\med 设 $p$ 为奇素数，证明 $\F_p^\times$ 中的二次剩余构成指数为 $2$ 的子群（恰有 $(p-1)/2$ 个非零平方），进而证明 Euler 判别准则 $a^{(p-1)/2}\equiv \left(\frac{a}{p}\right)\pmod p$；最后证明当 $p\equiv 3\pmod 4$ 时 $x=a^{(p+1)/4}$ 确为 $a$ 的平方根，并说明为何该闭式在 $p\equiv 1\pmod 4$ 时失效。
@@ -361,4 +407,6 @@ fn main() {
   \]
   并用该公式分别验算 $N=561$ 与 $N=1729$ 的精确强伪素数个数及比例。
   \item \label{ex:ch5-4}\codeex 编写自包含 Rust 程序：实现定理~\ref{thm:ch17-tonelli-shanks} 的 Tonelli--Shanks 模平方根算法、定理~\ref{thm:ch17-bsgs} 的 BSGS 以及命题~\ref{prop:ch17-pohlig-hellman} 的 Pohlig--Hellman 离散对数算法；在 NTT 素数 $P=998\,244\,353$（$P-1=2^{23}\cdot 7\cdot 17$，原根 $g=3$）上，分别求 $a=2$ 模 $P$ 的平方根与目标 $h=123\,456\,789$ 的离散对数 $x=\log_3 h$，并与直接模幂回代核验。
+  \item \label{ex:ch5-5}\med 对合数 $N = 105 = 3\cdot 5\cdot 7$（$r = 3$）取 $v = 1$，枚举 $\Z_{105}^\times$ 中满足 $u^2 \equiv 1 \pmod{105}$ 的全部 $8$ 个解，逐一计算 $\gcd(u - 1, 105)$ 与 $\gcd(u + 1, 105)$，核验命题~\ref{prop:ch5-congruence-squares}(1) 的拆分概率 $1 - 2^{-(3-1)} = 3/4$；再验证在 $N = 27$（单素数幂 $r = 1$）处平方同余无法产生非平凡分解。
+  \item \label{ex:ch5-6}\hard 利用 Nair 初等积分 $I_M \coloneqq \int_0^1 x^M(1-x)^M\,\dd x$ 证明对一切整数 $L \ge 7$ 均有 $\operatorname{lcm}(1, 2, \dots, L) \ge 2^L$（提示：先证 $I_M = \frac{1}{(2M+1)\binom{2M}{M}}$，再证对任意 $M \ge 1$，积分 $\int_0^1 x^M(1-x)^M\,\dd x$ 乘以 $\operatorname{lcm}(1,\dots,2M+1)$ 为正整数），进而核验引理~\ref{lem:ch5-aks-order} 中 $Q < P_L$ 的界。
 \end{exercises}

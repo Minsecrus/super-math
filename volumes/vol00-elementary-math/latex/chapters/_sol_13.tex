@@ -1,0 +1,153 @@
+% _sol_13.tex — 第零卷第 13 章参考解答
+
+\section*{第 13 章}
+
+\begin{solution}[13.1]
+  \textbf{(a) 积分因子法}：这里 $p(t) = 2$，积分因子 $\mu(t) = e^{\int 2\,\dd t} = e^{2t}$。两边同乘 $e^{2t}$ 得
+  \[
+    (e^{2t} y)' = e^{2t} \cdot e^{-t} = e^t.
+  \]
+  积分得 $e^{2t} y = e^t + C$，故通解为 $y(t) = e^{-t} + C e^{-2t}$。代入 $y(0) = 3$ 得 $1 + C = 3 \implies C = 2$，特解为
+  \[
+    y(t) = e^{-t} + 2e^{-2t}.
+  \]
+
+  \textbf{(b) Newton 冷却}：由 $T(t) = 20 + (90 - 20)e^{-kt} = 20 + 70e^{-kt}$。代入 $t = 10$ 时 $T = 55$：
+  \[
+    55 = 20 + 70e^{-10k} \;\Longrightarrow\; e^{-10k} = \frac{1}{2} \;\Longrightarrow\; k = \frac{\ln 2}{10} \approx 0.0693\;\text{min}^{-1}.
+  \]
+  要降至 $28.75^\circ\mathrm{C}$，解 $28.75 - 20 = 8.75 = 70 e^{-kt}$，即 $e^{-kt} = \frac{8.75}{70} = \frac{1}{8} = \left(\frac{1}{2}\right)^3$。因每过 $10$ 分钟温差减半，总需时间 $t = 3 \times 10 = 30$ 分钟。
+\end{solution}
+
+\begin{solution}[13.2]
+  统一先解特征方程，再用 $y(0) = 1,\; y'(0) = 0$ 定出 $C_1, C_2$：
+  \begin{enumerate}[leftmargin=2.0em, label=(\alph*)]
+    \item \textbf{过阻尼} $r^2 + 5r + 6 = (r + 2)(r + 3) = 0$，通解 $y = C_1 e^{-2t} + C_2 e^{-3t}$。初值：$C_1 + C_2 = 1$、$-2C_1 - 3C_2 = 0$，解得 $C_1 = 3,\; C_2 = -2$，故 $y(t) = 3e^{-2t} - 2e^{-3t}$。
+    \item \textbf{临界阻尼} $r^2 + 4r + 4 = (r + 2)^2 = 0$，通解 $y = (C_1 + C_2 t)e^{-2t}$。初值：$C_1 = 1$、$y'(0) = C_2 - 2C_1 = 0 \implies C_2 = 2$，故 $y(t) = (1 + 2t)e^{-2t}$。
+    \item \textbf{欠阻尼} $r^2 + 2r + 5 = 0$，根为 $r = -1 \pm 2i$，通解 $y = e^{-t}(C_1\cos 2t + C_2\sin 2t)$。初值：$C_1 = 1$、$y'(0) = -C_1 + 2C_2 = 0 \implies C_2 = \frac{1}{2}$，故 $y(t) = e^{-t}\bigl(\cos 2t + \frac{1}{2}\sin 2t\bigr)$。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[13.3]
+  \textbf{(a) Logistic 求解与拐点}：当 $0 < y < K$ 时分离变量并用部分分式积分：
+  \[
+    \int \left(\frac{1}{y} + \frac{1/K}{1 - y/K}\right)\dd y = \int r\,\dd t
+    \;\Longrightarrow\; \ln\frac{y}{K - y} = rt + C_0.
+  \]
+  取指数并代入 $t = 0$ 得 $\frac{y}{K - y} = \frac{y_0}{K - y_0} e^{rt}$。解出 $y$：
+  \[
+    y(t) = \frac{K y_0 e^{rt}}{K - y_0 + y_0 e^{rt}} = \frac{K}{1 + \left(\frac{K}{y_0} - 1\right)e^{-rt}}.
+  \]
+  （$y_0 > K$ 时绝对值 $|\frac{y}{K-y}|$ 去掉后得完全相同的公式，因 $\frac{K}{y_0} - 1 < 0$；$y_0 = K$ 为常值解。）
+
+  对 $y' = ry(1 - y/K)$ 关于 $t$ 再求导得
+  \[
+    y'' = r\!\left(1 - \frac{2y}{K}\right) y'.
+  \]
+  当 $y > 0$ 且 $y \neq K$ 时 $y' \neq 0$，故 $y'' = 0 \iff 1 - \frac{2y}{K} = 0 \iff y = \frac{K}{2}$；且 $y < K/2$ 时 $y'' > 0$（加速上升），$K/2 < y < K$ 时 $y'' < 0$（减速逼近 $K$），确为拐点。
+
+  \textbf{(b) 平衡解稳定性}：记 $f(y) = y(1 - y)(y - 2) = -y^3 + 3y^2 - 2y$，求导得 $f'(y) = -3y^2 + 6y - 2$。逐点检查符号：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $y^* = 0$：$f'(0) = -2 < 0$，\textbf{渐近稳定}（两侧导数分别为正、负）；
+    \item $y^* = 1$：$f'(1) = 1 > 0$，\textbf{不稳定}（左侧下降向 $0$，右侧上升向 $2$）；
+    \item $y^* = 2$：$f'(2) = -2 < 0$，\textbf{渐近稳定}（两侧导数分别为正、负）。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[13.4]
+  \textbf{(a) 非共振情形（$\omega \neq \omega_0$）}：齐次通解为 $C_1\cos(\omega_0 t) + C_2\sin(\omega_0 t)$。猜特解 $y_p = A\cos(\omega t)$ 代入得 $A(\omega_0^2 - \omega^2)\cos(\omega t) = \cos(\omega t)$，故 $A = \frac{1}{\omega_0^2 - \omega^2}$。通解为
+  \[
+    y(t) = C_1\cos(\omega_0 t) + C_2\sin(\omega_0 t) + \frac{\cos(\omega t)}{\omega_0^2 - \omega^2}.
+  \]
+  代入 $y(0) = 0$ 得 $C_1 = -\frac{1}{\omega_0^2 - \omega^2}$；代入 $y'(0) = 0$ 得 $C_2 = 0$。故
+  \[
+    y(t) = \frac{\cos(\omega t) - \cos(\omega_0 t)}{\omega_0^2 - \omega^2}.
+  \]
+  用和差化积 $\cos\alpha - \cos\beta = -2\sin\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}$ 改写为拍频形式：
+  \[
+    y(t) = \frac{2}{\omega_0^2 - \omega^2}\sin\frac{(\omega_0 - \omega)t}{2}\sin\frac{(\omega_0 + \omega)t}{2}.
+  \]
+
+  \textbf{(b) 共振极限（$\omega \to \omega_0$）}：将分母分解为 $(\omega_0 - \omega)(\omega_0 + \omega)$，并用重要极限 $\lim_{u\to 0}\frac{\sin u}{u} = 1$：
+  \[
+    \lim_{\omega\to\omega_0} y(t)
+    = \lim_{\omega\to\omega_0} \frac{t}{\omega_0 + \omega} \cdot \frac{\sin\frac{(\omega_0 - \omega)t}{2}}{\frac{(\omega_0 - \omega)t}{2}} \cdot \sin\frac{(\omega_0 + \omega)t}{2}
+    = \frac{t}{2\omega_0} \cdot 1 \cdot \sin(\omega_0 t) = \frac{t}{2\omega_0}\sin(\omega_0 t).
+  \]
+  直接代回核验：$y_p = \frac{t}{2\omega_0}\sin(\omega_0 t) \implies y_p' = \frac{1}{2\omega_0}\sin(\omega_0 t) + \frac{t}{2}\cos(\omega_0 t) \implies y_p'' = \cos(\omega_0 t) - \frac{\omega_0 t}{2}\sin(\omega_0 t)$，故 $y_p'' + \omega_0^2 y_p = \cos(\omega_0 t)$，且 $y_p(0) = y_p'(0) = 0$，完全吻合。
+\end{solution}
+
+\begin{solution}[13.5]
+  \textbf{(a) 二维线性系统}：矩阵 $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ 的迹 $\tau = 2$，行列式 $\Delta = 1 - 4 = -3 < 0$，故原点为\textbf{鞍点}（不稳定）。解特征方程 $(1 - \lambda)^2 - 4 = 0$ 得：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\lambda_1 = 3$，对应特征向量 $\mathbf{v}_1 = (1, 1)^\top$（不稳定特征直线 $x_2 = x_1$，随 $t \to +\infty$ 指数发散）；
+    \item $\lambda_2 = -1$，对应特征向量 $\mathbf{v}_2 = (1, -1)^\top$（稳定特征直线 $x_2 = -x_1$，随 $t \to +\infty$ 指数趋于原点）。
+  \end{itemize}
+  通解为 $\mathbf{x}(t) = c_1 e^{3t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} + c_2 e^{-t}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$。
+
+  \textbf{(b) Lotka--Volterra 守恒量与极小性}：沿正象限解轨迹 $(x(t), y(t))$ 用链式法则求时间导数：
+  \begin{align*}
+    \frac{\dd}{\dd t} H(x, y)
+    &= \left(\delta - \frac{\gamma}{x}\right)\dot{x} + \left(\beta - \frac{\alpha}{y}\right)\dot{y} \\
+    &= \frac{\delta x - \gamma}{x}\cdot x(\alpha - \beta y) + \frac{\beta y - \alpha}{y}\cdot y(\delta x - \gamma) \\
+    &= (\delta x - \gamma)(\alpha - \beta y) - (\alpha - \beta y)(\delta x - \gamma) \equiv 0.
+  \end{align*}
+  故 $H$ 沿每条轨迹保持恒定。求驻点：$H_x = \delta - \frac{\gamma}{x} = 0$、$H_y = \beta - \frac{\alpha}{y} = 0$，唯一正驻点为 $(x^*, y^*) = (\gamma/\delta, \alpha/\beta)$。计算二阶偏导：
+  \[
+    H_{xx} = \frac{\gamma}{x^2} > 0, \qquad H_{yy} = \frac{\alpha}{y^2} > 0, \qquad H_{xy} = 0.
+  \]
+  因 Hessian 矩阵处处对角且对角元全正（$D = H_{xx} H_{yy} > 0$ 且 $H_{xx} > 0$），$(x^*, y^*)$ 是 $H$ 的严格局部（且因 $H$ 严格凸，为全局）极小点；又因 $(x, y)$ 趋于坐标轴或无穷远时 $H \to +\infty$，故 $H$ 的等高线簇全部围绕平衡点形成闭曲线。
+\end{solution}
+
+\begin{solution}[13.6]
+  下面 Python 脚本对比前向 Euler、辛 Euler 与 RK4 在 $t \in [0, 50]$ 上的能量偏差，并检验 Lotka--Volterra 守恒量 $H(x, y)$ 的数值漂移。
+\begin{pythoncode}
+import math
+
+dt = 0.05
+steps = int(50.0 / dt)
+
+# (a) 简谐振子能量偏差比较
+def max_energy_err(method):
+    x, v = 1.0, 0.0
+    max_e = 0.0
+    for _ in range(steps):
+        if method == "euler":
+            x, v = x + dt * v, v - dt * x
+        elif method == "symplectic":
+            v = v - dt * x
+            x = x + dt * v
+        else:  # RK4
+            f = lambda a, b: (b, -a)
+            k1 = f(x, v)
+            k2 = f(x + 0.5*dt*k1[0], v + 0.5*dt*k1[1])
+            k3 = f(x + 0.5*dt*k2[0], v + 0.5*dt*k2[1])
+            k4 = f(x + dt*k3[0], v + dt*k3[1])
+            x += (dt / 6.0) * (k1[0] + 2*k2[0] + 2*k3[0] + k4[0])
+            v += (dt / 6.0) * (k1[1] + 2*k2[1] + 2*k3[1] + k4[1])
+        max_e = max(max_e, abs(0.5 * (x*x + v*v) - 0.5))
+    return max_e
+
+for m in ("euler", "symplectic", "rk4"):
+    print(f"HO t=50 {m:10s}: max |E-0.5| = {max_energy_err(m):.3e}")
+
+# (b) Lotka-Volterra RK4 守恒量校验
+a, b, g, d = 1.0, 0.5, 0.8, 0.4
+H = lambda x, y: d * x - g * math.log(x) + b * y - a * math.log(y)
+f_lv = lambda x, y: (a * x - b * x * y, d * x * y - g * y)
+x, y = 3.0, 1.0
+H0 = H(x, y)
+max_dH = 0.0
+for _ in range(int(30.0 / 0.02)):
+    h = 0.02
+    k1 = f_lv(x, y)
+    k2 = f_lv(x + 0.5*h*k1[0], y + 0.5*h*k1[1])
+    k3 = f_lv(x + 0.5*h*k2[0], y + 0.5*h*k2[1])
+    k4 = f_lv(x + h*k3[0], y + h*k3[1])
+    x += (h / 6.0) * (k1[0] + 2*k2[0] + 2*k3[0] + k4[0])
+    y += (h / 6.0) * (k1[1] + 2*k2[1] + 2*k3[1] + k4[1])
+    max_dH = max(max_dH, abs(H(x, y) - H0))
+print(f"LV t=30 RK4: H0={H0:.6f}, max |H-H0|={max_dH:.3e}")
+\end{pythoncode}
+  运行结果显示：到 $t = 50$ 时，前向 Euler 的最大能量偏差增长至 $5.572$（原能量仅 $0.5$），辛 Euler 仅在 $0.01282$ 左右有界微幅振荡不发散，而 RK4 最大偏差仅为 $1.085\times 10^{-7}$；Lotka--Volterra 系统经 RK4 积分至 $t = 30$ 后，守恒量 $H(x, y)$ 最大漂移量仅为 $1.472\times 10^{-9}$，印证了闭合周期轨的存在。
+\end{solution}

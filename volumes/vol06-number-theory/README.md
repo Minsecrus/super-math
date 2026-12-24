@@ -1,24 +1,24 @@
 # 第六卷《超级数论》
 
 > **Super Number Theory: Algebraic, Geometric, Analytic, Arithmetic, and Tensor Geometry**  
-> 规格：**六编 20 章**（第 1–6 章已迁入完稿，含 22 道习题与全解；第 7–20 章为详尽 TODO 编写蓝图骨架） · 镜像语言：**Lean 4 / Python (SymPy) / Rust**
+> 规格：**六编 20 章**（第 1–9 章完稿，含 54 道习题与全解；第 10–20 章为详尽 TODO 编写蓝图骨架） · 镜像语言：**Lean 4 / Python (SymPy) / Rust**
 
 ## 编章清单
 
-### 第一编 代数数论、解析数论与算术几何（已迁入）
-- **第 1 章** `01_dedekind_local_fields_number_theory.tex` — Dedekind 整环、局部域与代数数论（配 `_sol_01.tex`）
-- **第 2 章** `02_pnt_zeta_explicit.tex` — 素数定理、无零点区域与显式公式（习题待补）
-- **第 3 章** `03_elliptic_curves_modular_forms_langlands.tex` — 椭圆曲线、模形式与 Langlands 纲领鸟瞰（配 `_sol_03.tex`）
+### 第一编 代数数论、解析数论与算术几何（完稿）
+- **[第 1 章](./markdown/01-dedekind-local-fields-number-theory.md)** `01_dedekind_local_fields_number_theory.tex` — Dedekind 整环、局部域与代数数论（6 题全解 `_sol_01.tex`）
+- **[第 2 章](./markdown/02-pnt-zeta-explicit.md)** `02_pnt_zeta_explicit.tex` — 素数定理、无零点区域、显式公式与 Dirichlet $L$-函数（6 题全解 `_sol_02.tex`）
+- **[第 3 章](./markdown/03-elliptic-curves-modular-forms-langlands.md)** `03_elliptic_curves_modular_forms_langlands.tex` — 椭圆曲线、模形式与 Langlands 纲领鸟瞰（6 题全解 `_sol_03.tex`）
 
-### 第二编 算法数论与几何数论（已迁入）
-- **第 4 章** `04_number_field_algorithms.tex` — 数域算术与多项式时间分解（配 `_sol_04.tex`）
-- **第 5 章** `05_primality_factoring_dlog.tex` — 素性判定、整数分解与离散对数（配 `_sol_05.tex`）
-- **第 6 章** `06_lattices_minkowski_lll.tex` — 欧氏格、Minkowski 定理与 LLL 约简（配 `_sol_06.tex`）
+### 第二编 算法数论与几何数论（完稿）
+- **[第 4 章](./markdown/04-number-field-algorithms.md)** `04_number_field_algorithms.tex` — 数域算术、Dedekind/Round 2、HNF、Landau--Mignotte 与 LLL 多项式时间分解（6 题全解 `_sol_04.tex`）
+- **[第 5 章](./markdown/05-primality-factoring-dlog.md)** `05_primality_factoring_dlog.tex` — 素性判定、整数分解与离散对数（6 题全解 `_sol_05.tex`）
+- **[第 6 章](./markdown/06-lattices-minkowski-lll.md)** `06_lattices_minkowski_lll.tex` — 欧氏格、Minkowski 定理、二维 Gauss 约简与 LLL 约简（6 题全解 `_sol_06.tex`）
 
-### 第三编 几何数论进阶与丢番图逼近
-- **第 7 章** `07_successive_minima_siegel_sphere_packing.tex` — Minkowski 第二定理、逐次极小、Siegel 引理与球填充界（骨架）
-- **第 8 章** `08_quadratic_forms_reduction_local_global.tex` — 二次型约化、Hasse–Minkowski 局部整体原理与 Siegel 质量公式（骨架）
-- **第 9 章** `09_diophantine_approx_roth_baker.tex` — 连分数、Thue–Siegel–Roth 定理、Baker 对数线性型与 Subspace 定理（骨架）
+### 第三编 几何数论进阶与丢番图逼近（完稿）
+- **[第 7 章](./markdown/07-successive-minima-siegel-sphere-packing.md)** `07_successive_minima_siegel_sphere_packing.tex` — Blichfeldt 原理、Minkowski 第二定理、逐次极小、Siegel 引理与 Cohn--Elkies--Viazovska 球填充界（6 题全解 `_sol_07.tex`）
+- **[第 8 章](./markdown/08-quadratic-forms-reduction-local-global.md)** `08_quadratic_forms_reduction_local_global.tex` — 二元/高维二次型约化、Hasse--Minkowski 局部整体原理与 Siegel 质量公式（6 题全解 `_sol_08.tex`）
+- **[第 9 章](./markdown/09-diophantine-approx-roth-baker.md)** `09_diophantine_approx_roth_baker.tex` — 连分数、Hurwitz/Pell、Thue--Siegel--Roth 定理、Schmidt 子空间与 Baker 对数线性型（6 题全解 `_sol_09.tex`）
 
 ### 第四编 代数与解析数论深水区
 - **第 10 章** `10_class_field_theory_adele_tate.tex` — 类域论证明主干、Adèle/Idèle 环与 Tate 学位论文（骨架）

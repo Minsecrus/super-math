@@ -34,13 +34,11 @@
 - **[第 13 章 非凸优化、鞍点博弈、黎曼流形与零阶优化](./markdown/13-nonconvex.md)**：非凸 GD/SGD 驻点率、PL 条件、SVRG 方差缩减与扰动 GD 逃离严格鞍点、双线性博弈外梯度法、Stiefel/Grassmann 黎曼流形优化与零阶/贝叶斯优化 · Python 镜像。
 - **[第 14 章 最优控制、多臂老虎机与强化学习数学](./markdown/14-control.md)**：Pontryagin、HJB、LQR 与离散 Riccati 方程、多臂老虎机（UCB1/Thompson/EXP3）遗憾界、MDP Bellman 压缩性、策略梯度定理与 Baird 死亡三角反例 · Python 镜像。
 
-### 第五编 高维随机、计算推断、最优传输与现代学习理论
-- **[第 15 章 集中不等式、高维几何与随机矩阵](./markdown/15-concentration.md)**：亚高斯/次指数尾界（Hoeffding/Bernstein/McDiarmid）、高斯等周与 Talagrand 凸距离、矩阵 Bernstein、Johnson–Lindenstrauss 引理、Wigner 半圆律与 Marchenko–Pastur 谱极限 · Python 镜像。
-- **[第 16 章 马尔可夫链采样、扩散动力学与变分推断](./markdown/16-sampling.md)**：MCMC 细致平衡与谱隙混合时间、过阻尼/欠阻尼 Langevin（ULA/MALA）、HMC 与对数 Sobolev（LSI）指数衰减、变分推断（ELBO/CAVI）与 JKO Wasserstein 梯度流 · Python 镜像。
-- **[第 17 章 计算最优传输、Wasserstein 几何与扩散生成模型](./markdown/17-transport.md)**：Monge/Kantorovich 对偶与 Brenier 定理、Wasserstein 几何与 Benamou–Brenier 动态公式、对数域 Sinkhorn 缩放与去偏散度、反向 SDE、概率流 ODE 与条件流匹配（CFM） · Python 镜像。
-- **[第 18 章 现代数理统计推断、高维估计与信息几何](./markdown/18-inference.md)**：指数族充分统计量与对数配分凸对偶、Cramér–Rao 下界、Fisher–Rao 信息几何与自然梯度、高维 Lasso 限制特征值（RE）误差界与 James–Stein 收缩 · Python 镜像。
-- **[第 19 章 信息论极小极大下界与统计学习理论](./markdown/19-minimax.md)**：Shannon 熵、$f$-散度、Pinsker 与数据处理不等式、Le Cam/Fano/Assouad 极小极大下界、Rademacher 复杂度、VC 维/Sauer–Shelah 引理与 PAC–Bayes 泛化界 · Python 镜像。
-- **[第 20 章 深度学习与科学机器学习的数学理论](./markdown/20-networks.md)**：神经切线核（NTK）惰性区 vs 平均场 Wasserstein 特征学习与 $\mu$P、双下降与良性过拟合、梯度流最大间隔隐式偏置、PINN 误差分解与 Fourier 神经算子（FNO） · Python 镜像。
+### 第五编 采样、最优传输与现代学习理论
+- （原集中不等式/随机矩阵、现代统计推断/信息几何、极小极大统计下界三章已按 ADR-0001 迁入卷七《超级概率统计》第 4–6 章。）
+- **[第 15 章 马尔可夫链采样、扩散动力学与变分推断](./markdown/15-sampling.md)**：MCMC 细致平衡与谱隙混合时间、过阻尼/欠阻尼 Langevin（ULA/MALA）、HMC 与对数 Sobolev（LSI）指数衰减、变分推断（ELBO/CAVI）、概率图与 Ising/AMP 及 JKO Wasserstein 梯度流 · Python 镜像。
+- **[第 16 章 计算最优传输、Wasserstein 几何与扩散生成模型](./markdown/16-transport.md)**：Monge/Kantorovich 对偶与 Brenier 定理、Wasserstein 几何与 Benamou–Brenier 动态公式、对数域 Sinkhorn 缩放与去偏散度、反向 SDE、概率流 ODE 与条件流匹配（CFM） · Python 镜像。
+- **[第 17 章 深度学习与科学机器学习的数学理论](./markdown/17-networks.md)**：神经切线核（NTK）惰性区 vs 平均场 Wasserstein 特征学习与 $\mu$P、双下降与良性过拟合、梯度流最大间隔隐式偏置、PINN 误差分解与 Fourier 神经算子（FNO） · Python 镜像。
 
 ### 书末附录与索引
 - **[附录 A 核心术语中英对照与“定义—误差/收敛—Python”速查词典](./markdown/app-a-glossary.md)**

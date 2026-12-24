@@ -1,0 +1,331 @@
+% _sol_14.tex — 第二卷第 14 章习题全解
+
+\section*{第~14 章\texorpdfstring{\quad}{ }依值类型论、构造演算与 Curry--Howard--Lambek 对应}
+
+\begin{solution}[\ref{ex:ch14-1}]
+  统一采用基本 $J$-消去子 $J(C, d, a, b, p) : C(a,b,p)$（满足 $J(C,d,a,a,\mathrm{refl}_a)\equiv d(a)$）：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{对称性 $\mathrm{symm}$}：取动机 $C(x,y,p) \coloneqq \mathrm{Id}_A(y,x)$，基例 $d(x) \coloneqq \mathrm{refl}_x : \mathrm{Id}_A(x,x)$。则
+    \[
+      \mathrm{symm}(a,b,p) \;\coloneqq\; J\bigl(\lambda x\,y\,p.\,\mathrm{Id}_A(y,x),\; \lambda x.\,\mathrm{refl}_x,\; a,\; b,\; p\bigr) : \mathrm{Id}_A(b,a).
+    \]
+    检验：$\mathrm{symm}(a,a,\mathrm{refl}_a) \equiv \mathrm{refl}_a$。
+    \item \textbf{传递性 $\mathrm{trans}$}：取动机 $C(x,y,p) \coloneqq \Pi_{z:A}\,\bigl(\mathrm{Id}_A(y,z)\to\mathrm{Id}_A(x,z)\bigr)$，基例 $d(x) \coloneqq \lambda z\,q.\,q : \Pi_{z:A}\,(\mathrm{Id}_A(x,z)\to\mathrm{Id}_A(x,z))$。则
+    \[
+      \mathrm{trans}(a,b,c,p,q) \;\coloneqq\; J(C, d, a, b, p)\,c\,q : \mathrm{Id}_A(a,c).
+    \]
+    检验：$\mathrm{trans}(a,a,c,\mathrm{refl}_a,q) \equiv (\lambda z\,q.\,q)\,c\,q \equiv q$。
+    \item \textbf{函数同余 $\mathrm{ap}_f$}（对 $f:A\to B$）：取动机 $C(x,y,p)\coloneqq\mathrm{Id}_B(f(x),f(y))$，基例 $d(x)\coloneqq\mathrm{refl}_{f(x)}$。则
+    \[
+      \mathrm{ap}_f(a,b,p) \;\coloneqq\; J\bigl(\lambda x\,y\,p.\,\mathrm{Id}_B(f(x),f(y)),\; \lambda x.\,\mathrm{refl}_{f(x)},\; a,\; b,\; p\bigr) : \mathrm{Id}_B(f(a), f(b)).
+    \]
+    检验：$\mathrm{ap}_f(a,a,\mathrm{refl}_a)\equiv\mathrm{refl}_{f(a)}$。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-2}]
+  在 System F 中定义：
+  \begin{align*}
+    \mathrm{CNat} &\coloneqq \forall\alpha.\,(\alpha\to\alpha)\to\alpha\to\alpha, \\
+    c_n &\coloneqq \Lambda\alpha.\,\lambda s:\alpha\to\alpha.\,\lambda z:\alpha.\, s^n(z), \\
+    \mathrm{succ} &\coloneqq \lambda n:\mathrm{CNat}.\,\Lambda\alpha.\,\lambda s.\,\lambda z.\, s\,(n\,\alpha\,s\,z), \\
+    \mathrm{add} &\coloneqq \lambda m:\mathrm{CNat}.\,\lambda n:\mathrm{CNat}.\,\Lambda\alpha.\,\lambda s.\,\lambda z.\, m\,\alpha\,s\,(n\,\alpha\,s\,z).
+  \end{align*}
+  逐步 $\beta$-归约验证 $\mathrm{add}\,c_1\,c_2$：
+  \begin{align*}
+    \mathrm{add}\,c_1\,c_2
+    &\to_\beta^* \Lambda\alpha.\,\lambda s.\,\lambda z.\, c_1\,\alpha\,s\,(c_2\,\alpha\,s\,z) \\
+    &\to_\beta^* \Lambda\alpha.\,\lambda s.\,\lambda z.\, c_1\,\alpha\,s\,(s(s(z))) \\
+    &\to_\beta^* \Lambda\alpha.\,\lambda s.\,\lambda z.\, s(s(s(z))) \;\equiv\; c_3.
+  \end{align*}
+  可见 Church 编码把自然数 $n$ 直接等同为 $n$-次迭代泛函，其归约精确实现加法。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-3}]
+  假设类型 \texttt{Bad} 配有构造子 $\mathrm{mk} : (\mathrm{Bad}\to\mathrm{Empty})\to\mathrm{Bad}$ 及对应模式匹配/消去子 $\mathrm{case}_{\mathrm{Bad}}$（将 \texttt{Bad.mk g} 映射至 $h\,g$）。定义：
+  \[
+    \mathrm{loop} \;\coloneqq\; \lambda b:\mathrm{Bad}.\; \text{match } b \text{ with } \mathrm{mk}(g) \mapsto g\,(\mathrm{mk}\,g) \;:\; \mathrm{Bad}\to\mathrm{Empty}.
+  \]
+  检验类型：\texttt{g} 的类型为 $\mathrm{Bad}\to\mathrm{Empty}$，故 \texttt{mk g : Bad}，应用 \texttt{g (mk g)} 恰好具有类型 \texttt{Empty}（且定义体不含对 \texttt{loop} 的任何显式递归引用）。接下来构造闭合项：
+  \[
+    \mathrm{boom} \;\coloneqq\; \mathrm{loop}\,(\mathrm{mk}\,\mathrm{loop}) \;:\; \mathrm{Empty}.
+  \]
+  系统因此得到空类型 \texttt{Empty} 的闭合居民，逻辑完全破坏。追踪其 $\beta\iota$-归约：
+  \begin{align*}
+    \mathrm{boom} &\;=\; \mathrm{loop}\,(\mathrm{mk}\,\mathrm{loop}) \\
+    &\;\to_\beta\; \text{match } (\mathrm{mk}\,\mathrm{loop}) \text{ with } \mathrm{mk}(g)\mapsto g\,(\mathrm{mk}\,g) \\
+    &\;\to_\iota\; \mathrm{loop}\,(\mathrm{mk}\,\mathrm{loop}) \;=\; \mathrm{boom},
+  \end{align*}
+  陷入无穷自归约循环（无正规形式），直接破坏强正规化与逻辑相容性。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-4}]
+  给定 $h : \Pi_{x:A}\Sigma_{y:B(x)} R(x,y)$，直接利用投影 $\mathrm{fst}$ 与 $\mathrm{snd}$ 构造证明项：
+  \[
+    \mathrm{ac}_{\mathrm{TT}} \;\coloneqq\; \lambda h.\;\Bigl(\lambda x.\,\mathrm{fst}(h\,x),\;\; \lambda x.\,\mathrm{snd}(h\,x)\Bigr).
+  \]
+  逐项验证类型：对任意 $x:A$，有 $h\,x : \Sigma_{y:B(x)} R(x,y)$，故 $\mathrm{fst}(h\,x) : B(x)$，于是 $f \coloneqq \lambda x.\,\mathrm{fst}(h\,x) : \Pi_{x:A} B(x)$；进而 $\mathrm{snd}(h\,x) : R(x, \mathrm{fst}(h\,x)) \equiv R(x, f(x))$（由 $\beta$-归约定义相等），故 $\lambda x.\,\mathrm{snd}(h\,x) : \Pi_{x:A} R(x, f(x))$。因此整个依值对具有目标类型 $\Sigma_{f:\Pi_{x:A} B(x)}\Pi_{x:A} R(x, f(x))$。
+
+  \textbf{与经典选择公理的本质差异}：在 MLTT 中，$\Sigma$-类型是\emph{携带见证信息}的构造性直和，函数 $h$ 已经作为算法确定性地给出每个 $x$ 对应的见证对 $(y, r)$，故 $\mathrm{ac}_{\mathrm{TT}}$ 仅是“拆开再重组”的纯重排操作。而经典数学中的存在量词 $\exists y\,R(x,y)$ 擦除了见证信息（在同伦类型论中对应命题截断 $\|\Sigma_{y:B(x)} R(x,y)\|_{-1}$）：形如 $\Pi_{x:A}\|\Sigma_{y:B(x)} R(x,y)\|_{-1} \to \|\Sigma_{f:\Pi_x B(x)}\Pi_x R(x,f(x))\|_{-1}$ 的原则无法由投影导出（因不能从命题截断消去至一般类型 $B(x)$），才是真正的非构造选择公理。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-5}]
+  \textbf{(1) 群胚模型构造}：令所有封闭类型为小群胚（对象集与可逆态射集构成的小范畴）；上下文 $\Gamma$ 为小群胚；依赖类型 $\Gamma\vdash A$ 解释为（协变）函子 $\llbracket A\rrbracket:\llbracket\Gamma\rrbracket\to\mathbf{Grpd}$（忽略尺寸严格化，在固定 Grothendieck 宇宙内操作）。
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{上下文扩展} $\Gamma.A$：取 Grothendieck 构造（元素为对 $(\gamma, a)$，$a\in\llbracket A\rrbracket(\gamma)$；态射 $(\gamma,a)\to(\gamma',a')$ 为对 $(\theta:\gamma\to\gamma',\, \alpha:A(\theta)(a)\to a')$）。
+    \item \emph{项} $\Gamma\vdash t:A$：解释为投射 $\Gamma.A\to\Gamma$ 的截面函子（把 $\gamma\mapsto(\gamma, t(\gamma))$，对 $\theta:\gamma\to\gamma'$ 给出态射 $t(\theta):A(\theta)(t(\gamma))\to t(\gamma')$）。
+    \item \emph{$\Pi$-类型} $\Pi_{x:A} B(x)$：在每个 $\gamma\in\llbracket\Gamma\rrbracket$ 上取依赖截面群胚（对象为满足 $x\mapsto b(x)\in B(\gamma,x)$ 且对 $\alpha:x\to x'$ 相容的函子，态射为自然变换）；\emph{$\Sigma$-类型} 逐点取 Grothendieck 构造（对象为对 $(a,b)$）。
+    \item \emph{恒等类型} $\mathrm{Id}_A(a,b)$：在 $\gamma$ 上解释为\textbf{离散群胚}，其对象集为态射集 $\operatorname{Hom}_{A(\gamma)}(a(\gamma), b(\gamma))$，无非恒等 $2$-态射；$\mathrm{refl}_a(\gamma) \coloneqq \mathrm{id}_{a(\gamma)}$。
+    \item \emph{$J$-消去子}：给定动机函子 $C$（作用在 $\Gamma.A.A.\mathrm{Id}_A$ 上）与基例 $d(\gamma, x)\in C(\gamma, x, x, \mathrm{id}_x)$，对任意 $p:x\to y$（在 $A(\gamma)$ 中），注意 $(\mathrm{id}_\gamma, \mathrm{id}_x, p)$ 是从 $(\gamma, x, x, \mathrm{id}_x)$ 到 $(\gamma, x, y, p)$ 的合法态射（因为 $p\circ \mathrm{id}_x = p = p\circ\mathrm{id}_x$）。定义 $J(C,d,\gamma,x,y,p) \coloneqq C(\mathrm{id}_\gamma, \mathrm{id}_x, p)(d(\gamma,x))$。当 $p=\mathrm{id}_x$ 时，该态射恰为恒等态射，由函子保恒等立得 $J(C,d,\gamma,x,x,\mathrm{id}_x) = d(\gamma,x)$，精确满足 $\beta$-计算规则。
+  \end{itemize}
+
+  \textbf{(2) UIP 与 K-公理的反例}：取封闭类型 $G\coloneqq B(\Z/2\Z)$——它是一个仅含单个对象 $\star$、态射群为 $\operatorname{Hom}_G(\star,\star) = \{\mathrm{id}_\star, \tau\}$（满足 $\tau\circ\tau = \mathrm{id}_\star$, $\tau\neq\mathrm{id}_\star$）的小群胚。考察类型 $\mathrm{Id}_G(\star,\star)$ 的解释，它是集合 $\{\mathrm{id}_\star, \tau\}$ 上的离散群胚；进而二次恒等类型 $\mathrm{Id}_{\mathrm{Id}_G(\star,\star)}(\tau, \mathrm{id}_\star)$ 的解释是离散群胚中的态射集 $\operatorname{Hom}_{\mathrm{disc}}(\tau, \mathrm{id}_\star) = \emptyset$（因为 $\tau\neq\mathrm{id}_\star$）。
+  若 K-公理（或 UIP）在 MLTT 中可证，则群胚模型必验证 $\forall p:\mathrm{Id}_G(\star,\star),\,\mathrm{Id}(p,\mathrm{refl}_\star)$ 非空，于是代入 $p=\tau$ 得出 $\emptyset$ 中有元素，矛盾。故 K-公理与 UIP 均独立于内涵 MLTT。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-6}]
+  下面 Python 脚本在包含 \texttt{Nat}, \texttt{Id}, \texttt{refl}, \texttt{natRec}, \texttt{J} 的扩展迷你检查器上构造并验证了以下三条定理的完整良类型证明项（每一步均由 \texttt{check} 通过 NbE 判断相等严格校验）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \texttt{add\_zero\_r : forall n, Id Nat (add n 0) n}
+    \item \texttt{add\_succ\_r : forall n m, Id Nat (add n (S m)) (S (add n m))}
+    \item \texttt{add\_comm : forall n m, Id Nat (add n m) (add m n)}
+  \end{itemize}
+\begin{pythoncode}
+# Complete type-checking of add-zero-r, add-succ-r, and add-comm in mini NbE DTT
+class Term: pass
+class Univ(Term):
+    def __init__(self, l): self.l = l
+class Var(Term):
+    def __init__(self, x): self.x = x
+class Pi(Term):
+    def __init__(self, x, dom, cod): self.x, self.dom, self.cod = x, dom, cod
+class Lam(Term):
+    def __init__(self, x, body): self.x, self.body = x, body
+class App(Term):
+    def __init__(self, f, a): self.f, self.a = f, a
+class NatTy(Term): pass
+class Zero(Term): pass
+class Succ(Term):
+    def __init__(self, n): self.n = n
+class NatRec(Term):
+    def __init__(self, m, z, s, n): self.m, self.z, self.s, self.n = m, z, s, n
+class IdTy(Term):
+    def __init__(self, A, a, b): self.A, self.a, self.b = A, a, b
+class Refl(Term):
+    def __init__(self, a): self.a = a
+class JExpr(Term):
+    def __init__(self, m, d, a, b, p): self.m, self.d, self.a, self.b, self.p = m, d, a, b, p
+
+class VUniv:
+    def __init__(self, l): self.l = l
+class VNat: pass
+class VZero: pass
+class VSucc:
+    def __init__(self, n): self.n = n
+class VPi:
+    def __init__(self, x, dom, clo): self.x, self.dom, self.clo = x, dom, clo
+class VLam:
+    def __init__(self, x, clo): self.x, self.clo = x, clo
+class VId:
+    def __init__(self, A, a, b): self.A, self.a, self.b = A, a, b
+class VRefl:
+    def __init__(self, a): self.a = a
+class VNeu:
+    def __init__(self, head, spine=()): self.head, self.spine = head, spine
+
+class Clo:
+    def __init__(self, env, x, body): self.env, self.x, self.body = env, x, body
+    def apply(self, v):
+        e = dict(self.env); e[self.x] = v
+        return ev(e, self.body)
+
+class VClo:
+    def __init__(self, fn): self.fn = fn
+    def apply(self, v): return self.fn(v)
+
+def vapp(f, a):
+    if isinstance(f, VLam): return f.clo.apply(a)
+    if isinstance(f, VNeu): return VNeu(f.head, f.spine + (("app", a),))
+    raise TypeError(f)
+
+def vnr(m, z, s, n):
+    if isinstance(n, VZero): return z
+    if isinstance(n, VSucc): return vapp(vapp(s, n.n), vnr(m, z, s, n.n))
+    if isinstance(n, VNeu): return VNeu(n.head, n.spine + (("nr", m, z, s),))
+    raise TypeError(n)
+
+def vJ(m, d, a, b, p):
+    if isinstance(p, VRefl): return vapp(d, a)
+    if isinstance(p, VNeu): return VNeu(p.head, p.spine + (("J", m, d, a, b, p),))
+    raise TypeError(p)
+
+def ev(env, t):
+    if isinstance(t, Univ): return VUniv(t.l)
+    if isinstance(t, Var): return env[t.x]
+    if isinstance(t, NatTy): return VNat()
+    if isinstance(t, Zero): return VZero()
+    if isinstance(t, Succ): return VSucc(ev(env, t.n))
+    if isinstance(t, Pi): return VPi(t.x, ev(env, t.dom), Clo(env, t.x, t.cod))
+    if isinstance(t, Lam): return VLam(t.x, Clo(env, t.x, t.body))
+    if isinstance(t, App): return vapp(ev(env, t.f), ev(env, t.a))
+    if isinstance(t, NatRec): return vnr(ev(env, t.m), ev(env, t.z), ev(env, t.s), ev(env, t.n))
+    if isinstance(t, IdTy): return VId(ev(env, t.A), ev(env, t.a), ev(env, t.b))
+    if isinstance(t, Refl): return VRefl(ev(env, t.a))
+    if isinstance(t, JExpr):
+        return vJ(ev(env, t.m), ev(env, t.d), ev(env, t.a), ev(env, t.b), ev(env, t.p))
+    raise TypeError(t)
+
+def qt(lvl, v):
+    if isinstance(v, VUniv): return ("U", v.l)
+    if isinstance(v, VNat): return ("Nat",)
+    if isinstance(v, VZero): return ("0",)
+    if isinstance(v, VSucc): return ("S", qt(lvl, v.n))
+    if isinstance(v, VPi):
+        fr = VNeu(lvl)
+        return ("Pi", qt(lvl, v.dom), qt(lvl + 1, v.clo.apply(fr)))
+    if isinstance(v, VLam):
+        fr = VNeu(lvl)
+        return ("Lam", qt(lvl + 1, v.clo.apply(fr)))
+    if isinstance(v, VId): return ("Id", qt(lvl, v.A), qt(lvl, v.a), qt(lvl, v.b))
+    if isinstance(v, VRefl): return ("refl", qt(lvl, v.a))
+    if isinstance(v, VNeu):
+        out = ("v", v.head)
+        for sp in v.spine:
+            if sp[0] == "app": out = ("app", out, qt(lvl, sp[1]))
+            elif sp[0] == "nr": out = ("nr", qt(lvl, sp[1]), qt(lvl, sp[2]), qt(lvl, sp[3]), out)
+            elif sp[0] == "J": out = ("J", qt(lvl, sp[1]), qt(lvl, sp[2]), qt(lvl, sp[3]), qt(lvl, sp[4]), out)
+        return out
+    raise TypeError(v)
+
+def conv(lvl, v1, v2): return qt(lvl, v1) == qt(lvl, v2)
+
+def infer(ctx, env, lvl, t):
+    if isinstance(t, Univ): return VUniv(t.l + 1)
+    if isinstance(t, Var): return ctx[t.x]
+    if isinstance(t, NatTy): return VUniv(0)
+    if isinstance(t, Zero): return VNat()
+    if isinstance(t, Succ): check(ctx, env, lvl, t.n, VNat()); return VNat()
+    if isinstance(t, Pi):
+        u1 = infer(ctx, env, lvl, t.dom); assert isinstance(u1, VUniv)
+        dv = ev(env, t.dom)
+        c2 = dict(ctx); c2[t.x] = dv
+        e2 = dict(env); e2[t.x] = VNeu(lvl)
+        u2 = infer(c2, e2, lvl + 1, t.cod); assert isinstance(u2, VUniv)
+        return VUniv(max(u1.l, u2.l))
+    if isinstance(t, App):
+        ft = infer(ctx, env, lvl, t.f); assert isinstance(ft, VPi)
+        check(ctx, env, lvl, t.a, ft.dom)
+        return ft.clo.apply(ev(env, t.a))
+    if isinstance(t, IdTy):
+        u = infer(ctx, env, lvl, t.A); assert isinstance(u, VUniv)
+        Av = ev(env, t.A)
+        check(ctx, env, lvl, t.a, Av); check(ctx, env, lvl, t.b, Av)
+        return u
+    if isinstance(t, Refl):
+        Av = infer(ctx, env, lvl, t.a); av = ev(env, t.a)
+        return VId(Av, av, av)
+    if isinstance(t, NatRec):
+        check(ctx, env, lvl, t.m, VPi("_", VNat(), VClo(lambda _: VUniv(0))))
+        mv = ev(env, t.m)
+        check(ctx, env, lvl, t.z, vapp(mv, VZero()))
+        st = VPi("k", VNat(), VClo(lambda kv: VPi("_", vapp(mv, kv), VClo(lambda _: vapp(mv, VSucc(kv))))))
+        check(ctx, env, lvl, t.s, st)
+        check(ctx, env, lvl, t.n, VNat())
+        return vapp(mv, ev(env, t.n))
+    if isinstance(t, JExpr):
+        Av = infer(ctx, env, lvl, t.a)
+        check(ctx, env, lvl, t.b, Av)
+        av, bv = ev(env, t.a), ev(env, t.b)
+        check(ctx, env, lvl, t.p, VId(Av, av, bv))
+        m_ty = VPi("x", Av, VClo(lambda xv:
+               VPi("y", Av, VClo(lambda yv:
+               VPi("p", VId(Av, xv, yv), VClo(lambda _: VUniv(0)))))))
+        check(ctx, env, lvl, t.m, m_ty)
+        mv = ev(env, t.m)
+        d_ty = VPi("x", Av, VClo(lambda xv: vapp(vapp(vapp(mv, xv), xv), VRefl(xv))))
+        check(ctx, env, lvl, t.d, d_ty)
+        return vapp(vapp(vapp(mv, av), bv), ev(env, t.p))
+    raise TypeError(t)
+
+def check(ctx, env, lvl, t, exp):
+    if isinstance(t, Lam) and isinstance(exp, VPi):
+        c2 = dict(ctx); c2[t.x] = exp.dom
+        e2 = dict(env); e2[t.x] = VNeu(lvl)
+        check(c2, e2, lvl + 1, t.body, exp.clo.apply(VNeu(lvl)))
+        return
+    if isinstance(t, Refl) and isinstance(exp, VId):
+        check(ctx, env, lvl, t.a, exp.A)
+        av = ev(env, t.a)
+        assert conv(lvl, av, exp.a) and conv(lvl, av, exp.b)
+        return
+    got = infer(ctx, env, lvl, t)
+    assert conv(lvl, got, exp), f"Mismatch: {qt(lvl, got)} != {qt(lvl, exp)}"
+
+# Helpers: ap-S, symm, trans on Nat
+def ap_S(a, b, p):
+    return JExpr(Lam("x", Lam("y", Lam("q", IdTy(NatTy(), Succ(Var("x")), Succ(Var("y")))))),
+                 Lam("x", Refl(Succ(Var("x")))), a, b, p)
+
+def trans_nat(a, b, c, p, q):
+    m = Lam("x", Lam("y", Lam("r", Pi("z", NatTy(), Pi("s", IdTy(NatTy(), Var("y"), Var("z")), IdTy(NatTy(), Var("x"), Var("z")))))))
+    d = Lam("x", Lam("z", Lam("s", Var("s"))))
+    return App(App(JExpr(m, d, a, b, p), c), q)
+
+def symm_nat(a, b, p):
+    m = Lam("x", Lam("y", Lam("r", IdTy(NatTy(), Var("y"), Var("x")))))
+    return JExpr(m, Lam("x", Refl(Var("x"))), a, b, p)
+
+# Build environment with verified add
+add_tm = Lam("n", Lam("m", NatRec(Lam("_", NatTy()), Var("m"), Lam("k", Lam("ih", Succ(Var("ih")))), Var("n"))))
+add_ty = VPi("n", VNat(), VClo(lambda _: VPi("m", VNat(), VClo(lambda _: VNat()))))
+check({}, {}, 0, add_tm, add_ty)
+def ADD(a, b): return App(App(Var("add"), a), b)
+ctx0 = {"add": add_ty}
+env0 = {"add": ev({}, add_tm)}
+
+# 1. add-zero-r : forall n, add n 0 = n
+azr_ty = VPi("n", VNat(), VClo(lambda nv: VId(VNat(), vapp(vapp(env0["add"], nv), VZero()), nv)))
+azr_tm = Lam("n", NatRec(
+    Lam("k", IdTy(NatTy(), ADD(Var("k"), Zero()), Var("k"))),
+    Refl(Zero()),
+    Lam("k", Lam("ih", ap_S(ADD(Var("k"), Zero()), Var("k"), Var("ih")))),
+    Var("n")))
+check(ctx0, env0, 0, azr_tm, azr_ty)
+print("Verified add_zero_r")
+
+# 2. add-succ-r : forall n m, add n (S m) = S (add n m)
+asr_ty = VPi("n", VNat(), VClo(lambda nv: VPi("m", VNat(), VClo(lambda mv:
+    VId(VNat(), vapp(vapp(env0["add"], nv), VSucc(mv)), VSucc(vapp(vapp(env0["add"], nv), mv)))))))
+asr_tm = Lam("n", Lam("m", NatRec(
+    Lam("k", IdTy(NatTy(), ADD(Var("k"), Succ(Var("m"))), Succ(ADD(Var("k"), Var("m"))))),
+    Refl(Succ(Var("m"))),
+    Lam("k", Lam("ih", ap_S(ADD(Var("k"), Succ(Var("m"))), Succ(ADD(Var("k"), Var("m"))), Var("ih")))),
+    Var("n"))))
+check(ctx0, env0, 0, asr_tm, asr_ty)
+print("Verified add_succ_r")
+
+# 3. add-comm : forall n m, add n m = add m n
+ctx1 = dict(ctx0); ctx1["azr"] = azr_ty; ctx1["asr"] = asr_ty
+env1 = dict(env0); env1["azr"] = ev(env0, azr_tm); env1["asr"] = ev(env0, asr_tm)
+ac_ty = VPi("n", VNat(), VClo(lambda nv: VPi("m", VNat(), VClo(lambda mv:
+    VId(VNat(), vapp(vapp(env0["add"], nv), mv), vapp(vapp(env0["add"], mv), nv))))))
+# Induction on n: base add 0 m = m = add m 0 via symm(azr m);
+# step: add (S k) m = S (add k m) = S (add m k) = add m (S k)
+ac_step = Lam("k", Lam("ih",
+    trans_nat(
+        Succ(ADD(Var("k"), Var("m"))),
+        Succ(ADD(Var("m"), Var("k"))),
+        ADD(Var("m"), Succ(Var("k"))),
+        ap_S(ADD(Var("k"), Var("m")), ADD(Var("m"), Var("k")), Var("ih")),
+        symm_nat(ADD(Var("m"), Succ(Var("k"))), Succ(ADD(Var("m"), Var("k"))),
+                 App(App(Var("asr"), Var("m")), Var("k"))))))
+ac_tm = Lam("n", Lam("m", NatRec(
+    Lam("k", IdTy(NatTy(), ADD(Var("k"), Var("m")), ADD(Var("m"), Var("k")))),
+    symm_nat(ADD(Var("m"), Zero()), Var("m"), App(Var("azr"), Var("m"))),
+    ac_step,
+    Var("n"))))
+check(ctx1, env1, 0, ac_tm, ac_ty)
+print("Verified add_comm: forall n m, Id Nat (add n m) (add m n)!")
+\end{pythoncode}
+  运行结果显示，上述全部三条定理（\texttt{add\_zero\_r}、\texttt{add\_succ\_r}、\texttt{add\_comm}）的显式证明项均一次性通过双向类型检查器与 NbE 判断相等校验，完整演示了依值证明助理内核的工作闭环。
+\end{solution}

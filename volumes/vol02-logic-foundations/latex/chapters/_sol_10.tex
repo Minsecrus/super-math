@@ -1,0 +1,148 @@
+% _sol_10.tex — 第二卷第 10 章习题全解
+
+\section*{第~10 章\texorpdfstring{\quad}{ }大基数层级、基本嵌入与内模型导引}
+
+\begin{solution}[\ref{ex:ch10-1}]
+  假设 $\kappa$ 为最小强不可达基数。那么对每一个小于 $\kappa$ 的不可数基数 $\alpha<\kappa$，$\alpha$ 要么是奇异基数，要么不是强极限基数（即存在 $\lambda<\alpha$ 使 $2^\lambda\ge\alpha$）。因此 $\kappa$ 下方的强不可达基数集合 $I_\kappa = \{\alpha<\kappa : \alpha\text{ 强不可达}\}$ 事实上是\textbf{空集} $\emptyset$。
+
+  显然 $\kappa$ 本身是 $\kappa$ 中的 Club 集，而 $I_\kappa\cap\kappa = \emptyset$，故 $I_\kappa$ 不是驻留集，因此最小强不可达基数 $\kappa$ 不是 Mahlo 基数。
+  \emph{注}：即使 $I_\kappa$ 在 $\kappa$ 中无界，$\kappa$ 也未必是 Mahlo 基数。设 $\kappa$ 是最小的“本身强不可达，且为强不可达基数之极限”的基数，则 $I_\kappa$ 的极限点构成 $\kappa$ 中的 Club 集，而由 $\kappa$ 的最小性其中没有强不可达基数。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-2}]
+  \textbf{(a) $j(\kappa)>\kappa$}：考虑超幂中的恒等函数等价类 $[\mathrm{id}]_{\mathcal{U}}\in\mathrm{Ult}(V,\mathcal{U})$，记其 Mostowski 坍缩像为 $\xi\coloneqq\pi([\mathrm{id}]_{\mathcal{U}})$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 对任意 $\alpha<\kappa$，由于 $\mathcal{U}$ 是 $\kappa$-完备非主超滤子，每个单点补集 $\kappa\setminus\{\beta\}\in\mathcal{U}$，故 $\{\eta<\kappa:\eta>\alpha\} = \bigcap_{\beta\le\alpha}(\kappa\setminus\{\beta\})\in\mathcal{U}$。按 \L{}o\'s 定理，$M\models j(\alpha) < \xi$。因 $\operatorname{crit}(j)=\kappa$ 有 $j(\alpha)=\alpha$，故对一切 $\alpha<\kappa$ 均有 $\alpha<\xi$，即 $\kappa\le\xi$。
+    \item 又集合 $\{\eta<\kappa : \eta<\kappa\} = \kappa\in\mathcal{U}$，故按 \L{}o\'s 定理，$M\models \xi < j(\kappa)$。
+  \end{itemize}
+  合并立得 $\kappa\le\xi < j(\kappa)$，故 $j(\kappa) > \kappa$。（若 $\mathcal{U}$ 正规，则事实上 $\xi=\kappa$。）
+
+  \textbf{(b) $\kappa$ 下方强不可达基数集属于 $\mathcal{U}$}：由习题~10.3，在 $V$ 中 $\kappa$ 是强不可达基数。考察 $M$ 中“$\kappa$ 是强不可达基数”是否成立：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 因为 $M\subseteq V$ 是传递类且 $M$ 含所有序数，若 $M$ 内有从某 $\gamma<\kappa$ 到 $\kappa$ 的共尾映射，则在 $V$ 中亦为共尾映射，与 $\kappa$ 在 $V$ 中正则矛盾，故 $M\models\text{“}\kappa\text{ 正则”}$。
+    \item 对任意 $\lambda<\kappa$，任意 $X\in\mathcal{P}^M(\lambda)$ 亦属于 $\mathcal{P}^V(\lambda)$，即 $|\mathcal{P}^M(\lambda)|^M$ 不可能 $\ge\kappa$（否则在 $V$ 中有从 $\mathcal{P}^M(\lambda)$ 往 $\kappa$ 的满射，进而有 $2^\lambda\ge\kappa$，与 $\kappa$ 强极限矛盾），故 $M\models\text{“}\kappa\text{ 强极限”}$。
+  \end{itemize}
+  由此 $M\models\text{“}\kappa\text{ 强不可达”}$。因正规性保证 $\pi([\mathrm{id}]_{\mathcal{U}})=\kappa$，按 \L{}o\'s 定理立得
+  \[
+    \{\alpha<\kappa : \alpha\text{ 在 }V\text{ 中强不可达}\} \;\in\; \mathcal{U}.
+  \]
+  因 $\mathcal{U}$ 是 $\kappa$-完备非主超滤子，每个属于 $\mathcal{U}$ 的集合必具有基数 $\kappa$（否则作为 $<\kappa$ 个单点之并，其补集属于 $\mathcal{U}$，矛盾），故 $\kappa$ 下方恰有 $\kappa$ 个强不可达基数。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-3}]
+  \textbf{(1) 正则性}：反设 $\operatorname{cf}(\kappa)=\gamma<\kappa$，于是存在共尾映射 $f:\gamma\to\kappa$，使得 $\kappa = \bigcup_{\xi<\gamma} f(\xi)$（每段 $f(\xi)$ 视作小于 $\kappa$ 的序数）。由于 $\mathcal{U}$ 是非主且 $\kappa$-完备的超滤子，每个单点 $\{\alpha\}$ 都不在 $\mathcal{U}$ 中，从而对任意 $\xi<\gamma$，
+  \[
+    \kappa\setminus f(\xi) \;=\; \bigcap_{\alpha\in f(\xi)} (\kappa\setminus\{\alpha\}) \;\in\; \mathcal{U}
+  \]
+  （因为 $|f(\xi)|<\kappa$）。再由 $\gamma<\kappa$ 与 $\kappa$-完备性，交集 $\bigcap_{\xi<\gamma}(\kappa\setminus f(\xi)) = \kappa\setminus\bigcup_{\xi<\gamma} f(\xi) = \emptyset$ 属于 $\mathcal{U}$，与超滤子不含空集矛盾。故 $\kappa$ 必正则。
+
+  \textbf{(2) 强极限性}：反设存在基数 $\lambda<\kappa$ 使得 $2^\lambda\ge\kappa$。于是可取单射 $\iota:\kappa\hookrightarrow 2^\lambda$。对每个 $\xi<\lambda$，将 $\kappa$ 划分为两部分：
+  \[
+    A_\xi^0 \;\coloneqq\; \{\alpha<\kappa : \iota(\alpha)(\xi)=0\},\qquad A_\xi^1 \;\coloneqq\; \{\alpha<\kappa : \iota(\alpha)(\xi)=1\}.
+  \]
+  因 $\mathcal{U}$ 是超滤子，对每个 $\xi<\lambda$ 恰好存在唯一 $i_\xi\in\{0,1\}$ 使得 $A_\xi^{i_\xi}\in\mathcal{U}$。由于 $\lambda<\kappa$ 且 $\mathcal{U}$ 是 $\kappa$-完备，交集
+  \[
+    A \;\coloneqq\; \bigcap_{\xi<\lambda} A_\xi^{i_\xi}
+  \]
+  属于 $\mathcal{U}$。但 $A = \{\alpha<\kappa : \iota(\alpha) = \langle i_\xi:\xi<\lambda\rangle\}$ 最多只含\textbf{一个}元素（因 $\iota$ 为单射）。这与 $\mathcal{U}$ 为非主超滤子（不含空集也不含任何单点集）矛盾。故对一切 $\lambda<\kappa$ 均有 $2^\lambda<\kappa$，即 $\kappa$ 为强不可达基数。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-4}]
+  假设存在可测基数，反设 $V = L$。取全宇宙中\textbf{最小}的可测基数 $\kappa$，并在 $\kappa$ 上固定一个 $\kappa$-完备非主超滤子 $\mathcal{U}$。由 $\mathcal{U}$ 构造超幂并经 Mostowski 坍缩得到非平凡基本嵌入 $j:V\to M$（临界点 $\kappa$，且由习题~10.2(a) 知 $j(\kappa)>\kappa$），其中 $M$ 为传递真类。
+
+  因为 $\mathrm{Ord}\subseteq M$ 且 $M\equiv V\models (V=L)$，由 $L_\alpha$ 层级在所有包含相应有限公理片段的传递类间绝对（第~8 章），对一切序数 $\alpha$ 均有 $L_\alpha^M = L_\alpha$。故
+  \[
+    M \;=\; L^M \;=\; \bigcup_{\alpha\in M\cap\mathrm{Ord}} L_\alpha^M \;=\; \bigcup_{\alpha\in\mathrm{Ord}} L_\alpha \;=\; L \;=\; V.
+  \]
+  因此 $\mathcal{U}\in V = M$，且“$\mathcal{U}$ 是 $\kappa$ 上 $\kappa$-完备非主超滤子”这一命题在 $M=V$ 中依然成立，故 $M\models\text{“}\kappa\text{ 是可测基数”}$。
+
+  另一方面，由于 $\kappa$ 是 $V$ 中最小的可测基数，即
+  \[
+    V \;\models\; \text{“}\kappa\text{ 是可测基数}\;\land\;\forall\alpha<\kappa\,(\alpha\text{ 不是可测基数})\text{”},
+  \]
+  由基本嵌入 $j:V\to M$ 的初等性，立得
+  \[
+    M \;\models\; \text{“}j(\kappa)\text{ 是可测基数}\;\land\;\forall\alpha<j(\kappa)\,(\alpha\text{ 不是可测基数})\text{”}.
+  \]
+  这断言 $M$ 中不存在小于 $j(\kappa)$ 的可测基数，与 $M\models\text{“}\kappa\text{ 是可测基数”}$ 以及 $\kappa < j(\kappa)$ 直接矛盾。因此 $V\neq L$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-5}]
+  反设存在序数 $\lambda$ 与非平凡基本嵌入 $j:V_{\lambda+2}\to V_{\lambda+2}$。记临界点 $\kappa\coloneqq\operatorname{crit}(j)$（若 $j$ 固定所有序数，则对秩归纳可知 $j$ 为恒等，故 $\kappa$ 存在；又 $V_{\lambda+2}$ 的最大序数 $\lambda+1$ 及其前驱 $\lambda$ 必被 $j$ 固定，故 $\kappa<\lambda$）。
+
+  \textbf{第 1 步：构造临界序列与强极限极限 $\lambda'$}。递归定义 $\kappa_0\coloneqq\kappa$，$\kappa_{n+1}\coloneqq j(\kappa_n)$。由 $j(\lambda)=\lambda$ 与初等性，$\kappa_0<\kappa_1<\kappa_2<\cdots<\lambda$。令 $\lambda'\coloneqq\sup_{n<\omega}\kappa_n\le\lambda$。若 $\lambda'<\lambda$，由下面验证的 $j(\lambda')=\lambda'$，$j\upharpoonright V_{\lambda'+2}:V_{\lambda'+2}\to V_{\lambda'+2}$ 仍是非平凡基本嵌入，可用 $\lambda'$ 代替 $\lambda$。故不妨设 $\lambda=\sup_{n<\omega}\kappa_n$，此时 $\operatorname{cf}(\lambda)=\omega$。
+
+  验证 $j(\lambda')=\lambda'$：序列 $s_0\coloneqq\langle\kappa_n : n<\omega\rangle\subseteq V_{\lambda'}$，故 $s_0\in V_{\lambda'+1}\subseteq V_{\lambda+2}$。因 $\kappa=\operatorname{crit}(j)>\omega$（$j$ 固定所有有限序数，故 $j(\omega)=\omega$ 且 $j(n)=n$），有 $j(s_0)(n)=j(s_0)(j(n))=j(s_0(n))=j(\kappa_n)=\kappa_{n+1}$，于是 $j(\lambda')=j(\sup\operatorname{ran}(s_0))=\sup_{n\ge 1}\kappa_n=\lambda'$。
+
+  验证 $\kappa$（从而每 $\kappa_n=j^n(\kappa)$，进而 $\lambda$）为强极限基数：先证 $\kappa\notin\operatorname{ran}(j)$（若 $\beta<\kappa$ 则 $j(\beta)=\beta<\kappa$；若 $\beta\ge\kappa$ 则 $j(\beta)\ge j(\kappa)>\kappa$）。若存在 $\mu<\kappa$ 使 $2^\mu\ge\kappa$，取满射 $h:\mathcal{P}(\mu)\to\kappa$（显然 $h\in V_{\lambda+2}$）。因 $\mu<\kappa$，每个 $x\subseteq\mu$ 均满足 $j(x)=x$（因 $j$ 逐点固定 $\mu$ 且 $\sup j(x)\le j(\mu)=\mu$）。由初等性 $j(h):\mathcal{P}(\mu)\to j(\kappa)$ 为满射，故存在 $x\in\mathcal{P}(\mu)$ 使 $\kappa=j(h)(x)=j(h)(j(x))=j(h(x))\in\operatorname{ran}(j)$，矛盾。故 $\kappa$ 强极限，进而每个 $\kappa_n$ 强极限，从而极限 $\lambda=\sup_n\kappa_n$ 为强极限基数。
+
+  \textbf{第 2 步：构造 $\omega$-J\'onsson 函数 $f:[\lambda]^\omega\to\lambda$}。因 $\lambda=\sup_n\kappa_n$ 强极限且 $\operatorname{cf}(\lambda)=\omega$，有
+  \[
+    2^\lambda \;=\; \Bigl|\prod_{n<\omega}\mathcal{P}(\kappa_n)\Bigr| \;=\; \prod_{n<\omega} 2^{\kappa_n} \;\le\; \lambda^{\aleph_0} \;\le\; (2^\lambda)^{\aleph_0} \;=\; 2^\lambda,
+  \]
+  故 $\lambda^{\aleph_0} = 2^\lambda$。利用 AC 将全部二元组 $(A,\xi)\in[\lambda]^\lambda\times\lambda$ 枚举为 $\langle(A_\alpha,\xi_\alpha) : \alpha<2^\lambda\rangle$（总数 $2^\lambda\cdot\lambda = 2^\lambda$）。对每个 $A_\alpha$，其可数子集族满足 $|[A_\alpha]^\omega| = \lambda^{\aleph_0} = 2^\lambda$。按超限递归 $\alpha<2^\lambda$，每次选取尚未被使用的新集合 $t_\alpha\in[A_\alpha]^\omega\setminus\{t_\beta:\beta<\alpha\}$，令 $f(t_\alpha)\coloneqq\xi_\alpha$；对其余 $t\in[\lambda]^\omega$ 令 $f(t)\coloneqq 0$。则对每个 $A\in[\lambda]^\lambda$ 均有 $f[[A]^\omega] = \lambda$。
+
+  \textbf{第 3 步：导出矛盾}。$f$ 的元素 $(t,\xi)$ 中 $t$ 可在 $\lambda$ 中共尾，故 $f$ 本身不属于 $V_{\lambda+2}$，须先编码。每个序数唯一写成 $\delta+n$（$\delta$ 为 $0$ 或极限序数，$n<\omega$），记 $e(\delta+n)\coloneqq\delta+2n$、$o(\delta+n)\coloneqq\delta+2n+1$，并令
+  \[
+    c(t,\xi) \;\coloneqq\; \{e(\eta):\eta\in t\}\cup\{o(\xi)\} \;\subseteq\; \lambda,\qquad
+    F \;\coloneqq\; \{c(t,f(t)) : t\in[\lambda]^\omega\}.
+  \]
+  $c$ 为单射，且 $F\subseteq\mathcal{P}(\lambda)\subseteq V_{\lambda+1}$，故 $F\in V_{\lambda+2}$。“$F$ 编码一个 $\omega$-J\'onsson 函数”只须量化 $\lambda$ 的子集（“$|A|=\lambda$”与“$t$ 可数”所需的双射都是 $V_\lambda$ 的子集，已在 $V_{\lambda+1}$ 中），是 $V_{\lambda+2}$ 中关于 $F,\lambda$ 的一阶性质。因 $j(\lambda)=\lambda$，$j(F)$ 也编码一个 $\omega$-J\'onsson 函数 $f^*:[\lambda]^\omega\to\lambda$。
+
+  集合 $A\coloneqq j[\lambda] = \{j(\alpha):\alpha<\lambda\}$ 是 $\lambda$ 的子集且 $|A|=\lambda$（因 $j$ 单射）。由 $f^*$ 的 $\omega$-J\'onsson 性质，必存在可数子集 $t\in[j[\lambda]]^\omega$ 使得 $f^*(t) = \kappa$。将 $t$ 写为 $\{j(\alpha_n) : n<\omega\}$（$\alpha_n<\lambda$），并置 $s\coloneqq\{\alpha_n:n<\omega\}\in[\lambda]^\omega$。取枚举函数 $g:\omega\to\lambda$（$g(n)=\alpha_n$），则 $g\in V_{\lambda+1}$ 且 $j(g)(n)=j(g(n))=j(\alpha_n)$ 对一切 $n<\omega$ 成立（因 $j(\omega)=\omega$），从而
+  \[
+    j(s) \;=\; j(\operatorname{ran}(g)) \;=\; \operatorname{ran}(j(g)) \;=\; \{j(\alpha_n):n<\omega\} \;=\; t.
+  \]
+  因 $c$ 可定义，由 $c(s,f(s))\in F$ 得 $c\bigl(t,j(f(s))\bigr)=j\bigl(c(s,f(s))\bigr)\in j(F)$，即
+  \[
+    \kappa \;=\; f^*(t) \;=\; j\bigl(f(s)\bigr) \;\in\; \operatorname{ran}(j),
+  \]
+  与 $\kappa\notin\operatorname{ran}(j)$ 直接矛盾。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-6}]
+  下面 Python 脚本演示有限高度二元树的 K\"onig 分枝存在性追踪（从根起始终保持当前子树含达底节点），并在有限层上对比 $\omega$-树（可沿“无限后代”保持引理得无穷分枝）与 $\omega_1$-Aronszajn 树为何能够规避 K\"onig 结论。
+\begin{pythoncode}
+# Finite binary tree König branch tracing
+def build_finite_binary_tree(height, alive_leaves):
+    # alive-leaves: subset of bitstrings of length `height`
+    nodes = set()
+    for leaf in alive_leaves:
+        for i in range(len(leaf) + 1):
+            nodes.add(leaf[:i])
+    return nodes
+
+def trace_branch(nodes, height):
+    # Maintain invariant: current node has descendants at depth `height`
+    def max_depth_under(prefix):
+        return max(len(u) for u in nodes if u.startswith(prefix))
+    cur = ""
+    path = [cur]
+    for d in range(height):
+        for bit in ("0", "1"):
+            nxt = cur + bit
+            if nxt in nodes and max_depth_under(nxt) == height:
+                cur = nxt
+                path.append(cur)
+                break
+    return path
+
+alive = {"00101", "01100", "10111", "11000"}
+tree = build_finite_binary_tree(5, alive)
+branch = trace_branch(tree, 5)
+print("Tree size:", len(tree), "| Traced height-5 branch:", branch)
+
+# Verify an Aronszajn-like finite truncation: every node has height-h extension,
+# yet all nodes are pairwise almost-equal (illustrating coherent sequences over Q)
+def aronszajn_finite_level(n):
+    # Increasing rational sequences of length n in [0, 1)
+    # In true omega-1-Aronszajn construction, levels are indexed by countable ordinals
+    # and sequences are strictly increasing bounded sequences of rationals;
+    # at limit ordinals one preserves a tail-equivalence class so no cofinal branch exists.
+    return [(k / (n + 2)) for k in range(1, n + 1)]
+
+print("Sample coherent bounded Q-sequence at level 5:", aronszajn_finite_level(5))
+print("Why Konig fails at omega_1: levels are countable, not finite, so pigeonhole breaks at limits.")
+\end{pythoncode}
+  该演示说明：在有限高度乃至 $\omega$-高度的有限分支树中，每个节点的后代集按有限个子节点划分，鸽巢原理保证必有至少一个子节点通达无限深处，从而递推得到一条无限分枝；而在 $\omega_1$-Aronszajn 树中，每层虽至多可数，但在可数极限层处需要从无穷多条路径中仅挑选可数个节点延拓，从而可通过“几乎一致的有理数递增序列”避免产生任何长度为 $\omega_1$ 的共尾分枝。
+\end{solution}

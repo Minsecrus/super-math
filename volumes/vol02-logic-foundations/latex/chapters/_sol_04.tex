@@ -1,0 +1,155 @@
+% _sol_04.tex — 第二卷第 4 章习题全解
+
+\section*{第~4 章\texorpdfstring{\quad}{ }模型论基础：紧致性、量词消去与范畴性}
+
+\begin{solution}[\ref{ex:ch4-1}]
+  \textbf{(1) 算术非标准模型}：添入新常元 $c$，考察句子集 $\Gamma\coloneqq\mathrm{Th}(\N,+,\cdot,0,1,<)\cup\{c > \overline{n} : n\in\N\}$（其中 $\overline{n}=S^n(0)$ 由 $1$ 连加 $n$ 次写出）。对任意有限子集 $\Gamma_0\subseteq\Gamma$，设其中出现的 $\overline{n}$ 最大下标为 $N$；在标准模型 $\N$ 中将 $c$ 解释为 $N+1$ 即满足全部 $\Gamma_0$。由一阶紧致性定理，$\Gamma$ 存在模型 $\mathcal{M}$：它满足全部真算术一阶句子，却含大于一切标准自然数 $\overline{n}$ 的无穷大元 $c^{\mathcal{M}}$。
+
+  \textbf{(2) 连通图不可一阶公理化}：反设句子集 $\Sigma$ 的模型恰好为全体连通图（无向图语言 $\{E\}$）。添入两新常元 $a,b$，令 $\delta_n$ 为断言“$a,b$ 间不存在长度恰好为 $n$ 的路径”的一阶句（$\delta_0: a\neq b$，$\delta_1: \neg E(a,b)$，$\delta_n: \neg\exists v_1\cdots v_{n-1}\,(E(a,v_1)\land\cdots\land E(v_{n-1},b))$）。对 $\Gamma=\Sigma\cup\{\delta_n : n\ge 0\}$ 的任意有限子集 $\Gamma_0$（最大下标为 $N$），取长为 $N+1$ 的有限路径图 $P_{N+2}$ 并把 $a,b$ 置于两端点，即满足 $\Gamma_0$。由紧致性得模型 $G\models\Gamma$：在 $G$ 中 $a^G,b^G$ 无任何有限路径相连，故 $G$ 不连通，矛盾。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-2}]
+  反设 $1\notin I\coloneqq(f_1,\dots,f_m)\subseteq\C[x_1,\dots,x_n]$，则 $I$ 为真理想。由 Zorn 引理（Krull 定理）存在极大理想 $\mathfrak{m}\supseteq I$。商环 $F\coloneqq\C[x_1,\dots,x_n]/\mathfrak{m}$ 为含 $\C$ 的域，取其代数闭包 $K\coloneqq\overline{F}$。于是 $\C\subseteq K$ 均为 $\mathrm{ACF}_0$ 的模型。记 $\alpha_i\coloneqq x_i+\mathfrak{m}\in F\subseteq K$，因各 $f_j\in I\subseteq\mathfrak{m}$，在 $K$ 中恰有 $f_j(\alpha_1,\dots,\alpha_n)=0$（$j=1,\dots,m$）。
+
+  考虑以 $\C$ 中全体系数为参数的一阶存在句
+  \[
+    \varphi \coloneqq \exists x_1\cdots\exists x_n\,\bigwedge_{j=1}^m f_j(x_1,\dots,x_n)=0.
+  \]
+  已知 $K\models\varphi$。由于 $\mathrm{ACF}_0$ 具备量词消去，它必\textbf{模型完备}，即子域扩张 $\C\subseteq K$ 必为初等扩张 $\C\preceq K$。故 $\C\models\varphi$，即存在 $(c_1,\dots,c_n)\in\C^n$ 使所有 $f_j(c_1,\dots,c_n)=0$，与题设无共同零点矛盾。因此 $1\in (f_1,\dots,f_m)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-3}]
+  \textbf{(1) $\mathrm{Th}(\Z,<)$ 无 QE}：考察含两自由变元的公式 $\varphi(x,y)\coloneqq \exists z\,(x < z \land z < y)$（即“$x,y$ 之间存在元素”）。在 $\Z$ 中取两对元素 $(0,1)$ 与 $(0,2)$：它们均满足 $x < y$ 且 $x\neq y$，故在语言 $\{<\}$ 中满足完全相同的无量词公式。然而 $\Z\not\models\varphi(0,1)$ 而 $\Z\models\varphi(0,2)$。因此 $\varphi(x,y)$ 不等价于任何无量词公式。
+
+  \textbf{(2) $\mathrm{Th}(\Z,<,S,P,0)$ 有 QE}：任意闭项/多项式型项均化归为 $S^k(x)$ 或 $S^k(0)$（$k\in\Z$，负幂代表 $P^{|k|}$）。单个存在公式 $\exists x\,\psi(x,\vec{y})$ 化为有限合取：含 $x$ 的原子（或其否定）全部可化简为
+  \[
+    x = t_i,\qquad S^k(x) < t_j,\qquad t_\ell < S^k(x)
+  \]
+  （注意到 $\neg(u < v)\equiv (v < u \lor v = u)$ 与 $\neg(u = v)\equiv (u < v \lor v < u)$，且同加偏移 $P^k$ 即可把 $x$ 单独分离至一侧）。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若存在等式 $x = t_i$，直接将全部 $x$ 替换为 $t_i$，量词瞬间消除；
+    \item 否则仅含有限组严格下界 $L_a < x$（$a\in I$）与有限组严格上界 $x < U_b$（$b\in J$）。在离散无端点线性序 $(\Z,<,S,P,0)$ 中：若 $I$ 或 $J$ 为空则存在性恒真（$\top$）；若均非空，存在整数 $x$ 严格夹在所有 $L_a$ 与 $U_b$ 之间，当且仅当每个下界到每个上界至少相距 $2$，即无量词公式 $\bigwedge_{a\in I}\bigwedge_{b\in J} S(L_a) < U_b$。
+  \end{itemize}
+  （注：亦可用引理~\ref{lem:ch4-qe-crit} 检验公共子结构延拓：子结构对 $S,P$ 封闭故含整个 $\Z$-拷贝，任意新 $\Z$-拷贝均可无冲突插入。）
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-4}]
+  设 $(R,0,1,+,-,\cdot,<)$ 为实闭域，$D=\{x\in R : R\models\varphi(x,\vec{a})\}$ 为任意带参数一阶可定义一元子集。由 Tarski--Seidenberg 定理（定理~\ref{thm:ch4-four-qe}(3)），$\varphi(x,\vec{a})$ 等价于无量词公式 $\psi(x,\vec{a})$。将 $\psi(x,\vec{a})$ 化为析取范式（DNF），因有限并仍为有限个点与开区间之并，只需证每个合取枝（原子或其否定之有限合取）定义的集合具有该形式；再因有限交仍封闭于该族，只需证每个\textbf{文字}（单个多项式关系 $p(x)=0,\; p(x)\neq 0,\; p(x)>0,\; p(x)\ge 0$，其中 $p\in R[x]$）定义的集合是有限个点与开区间之并。
+
+  若 $p\equiv 0$，解集为 $\varnothing$ 或 $R=(-\infty,+\infty)$。若 $p$ 为非常数多项式（$\deg p = d\ge 1$），它在有序域 $R$ 中至多有 $d$ 个实根，按序排为 $r_1 < r_2 < \cdots < r_k$（$0\le k\le d$）。这些根将 $R$ 划分为 $k$ 个单点 $\{r_i\}$ 与 $k+1$ 个开区间 $(-\infty,r_1),(r_1,r_2),\dots,(r_k,+\infty)$。因实闭域满足多项式介值定理（零点存在性），$p(x)$ 在每个开区间 $I_j$ 上不可能变号（否则在区间内必有根，矛盾），即符号恒正或恒负。于是 $p(x)=0$ 定义部分单点之并，$p(x)>0$ 定义部分开区间之并（$p(x)\neq 0, p(x)\ge 0$ 同理）。故任意一阶可定义一元子集皆为有限个点与开区间之并。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-5}]
+  固定维数 $n\ge 1$ 与最高总次数 $d\ge 1$。一个多项式映射 $F=(F_1,\dots,F_n):\mathbb{A}^n\to\mathbb{A}^n$（每分量总次数 $\le d$）由有限个系数 $\vec{c}=(c_1,\dots,c_N)$ 唯一确定。
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{写为一阶句子}：断言“不存在反例系数 $\vec{c}$ 使 $F_{\vec{c}}$ 单射却非满射”是环语言 $\{0,1,+,-,\cdot\}$ 中的单个一阶句子：
+    \[
+      \Phi_{n,d} \coloneqq \forall\vec{c}\,\Bigl[\bigl(\forall\vec{x}\,\forall\vec{y}\,(F_{\vec{c}}(\vec{x})=F_{\vec{c}}(\vec{y})\to\vec{x}=\vec{y})\bigr)
+      \;\to\; \bigl(\forall\vec{z}\,\exists\vec{x}\,(F_{\vec{c}}(\vec{x})=\vec{z})\bigr)\Bigr].
+    \]
+    \item \textbf{在每个 $\overline{\F_p}$ 上成立}：设素数 $p$ 给定，任取 $F_{\vec{c}}:\overline{\F_p}^n\to\overline{\F_p}^n$ 单射但非满射，即存在 $\vec{z}_0\in\overline{\F_p}^n$ 不在像中。将 $\vec{c}$ 与 $\vec{z}_0$ 的全部有限个坐标生成 $\F_p$ 上的有限子域 $\F_q$（因 $\overline{\F_p}$ 中每个元素都位于某个有限域 $\F_{p^r}$ 内，有限个元素并入同一有限域 $\F_q$）。此时 $F_{\vec{c}}$ 把有限集 $\F_q^n$ 映回自身，且作为原单射的限制仍为单射。由鸽巢原理，有限集上的单射必满射，故存在 $\vec{x}_0\in\F_q^n\subseteq\overline{\F_p}^n$ 使 $F_{\vec{c}}(\vec{x}_0)=\vec{z}_0$，矛盾。故对每个素数 $p$，有 $\overline{\F_p}\models\Phi_{n,d}$。
+    \item \textbf{传递至 $\C$}：因 $\mathrm{ACF}_p$ 完备，故 $\mathrm{ACF}_p\vdash\Phi_{n,d}$（对一切素数 $p$）。反设 $\mathrm{ACF}_0\not\vdash\Phi_{n,d}$，则由 $\mathrm{ACF}_0$ 完备性，$\mathrm{ACF}_0\vdash\neg\Phi_{n,d}$。$\mathrm{ACF}_0$ 由 $\mathrm{ACF}$ 加上无穷句子集 $\{\chi_p : p\text{ 素数}\}$（$\chi_p$ 为 $p$ 个 $1$ 之和 $\neq 0$）组成，而证明仅用有限条公理，故存在有限素数集 $S$ 使 $\mathrm{ACF}\cup\{\chi_p : p\in S\}\vdash\neg\Phi_{n,d}$。挑选大于 $\max S$ 的素数 $p_0$，则 $\overline{\F_{p_0}}\models\mathrm{ACF}\cup\{\chi_p : p\in S\}$，故 $\overline{\F_{p_0}}\models\neg\Phi_{n,d}$，与 (2) 矛盾。因此 $\mathrm{ACF}_0\vdash\Phi_{n,d}$，特别地 $\C\models\Phi_{n,d}$，即任意单射多项式映射 $\C^n\to\C^n$ 必满射。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-6}]
+  下面纯标准库 Python 脚本对一个 $4$-变量线性不等式系统逐层执行 Fourier--Motzkin 消元并记录规模变化，同时用记忆化极小极大 EF 博弈判定器核验 $r=2$ 与 $r=3$ 的临界阈值。
+\begin{pythoncode}
+from fractions import Fraction
+from functools import lru_cache
+
+def fm_eliminate(ineqs, var_idx):
+    pos, neg, zero = [], [], []
+    for row in ineqs:
+        c = row[var_idx]
+        if c > 0: pos.append(tuple(Fraction(v, c) for v in row))
+        elif c < 0: neg.append(tuple(Fraction(v, -c) for v in row))
+        else: zero.append(tuple(Fraction(v) for v in row))
+    out = [r[:var_idx] + r[var_idx+1:] for r in zero]
+    for nr in neg:
+        for pr in pos:
+            comb = tuple(nr[j] + pr[j] for j in range(len(nr)))
+            out.append(comb[:var_idx] + comb[var_idx+1:])
+    cleaned = []
+    for r in out:
+        if all(v == 0 for v in r[:-1]):
+            if r[-1] < 0:
+                return [(Fraction(0), Fraction(-1))]
+            continue
+        cleaned.append(r)
+    return list(set(cleaned))
+
+# 4 变量系统: 0<=x-i<=2, x1+x2+x3<=4, x2+x3+x4<=4, -x1-x4<=-1, x1-x3<=1
+sys4 = [
+    (-1, 0, 0, 0, 0), (1, 0, 0, 0, 2),
+    (0, -1, 0, 0, 0), (0, 1, 0, 0, 2),
+    (0, 0, -1, 0, 0), (0, 0, 1, 0, 2),
+    (0, 0, 0, -1, 0), (0, 0, 0, 1, 2),
+    (1, 1, 1, 0, 4), (0, 1, 1, 1, 4),
+    (-1, 0, 0, -1, -1), (1, 0, -1, 0, 1),
+]
+cur = sys4
+print(f"Start: {len(cur)} ineqs (4 vars)")
+for step in range(4):
+    cur = fm_eliminate(cur, 0)
+    if cur and len(cur[0]) == 1:
+        print(f"Step {step+1}: scalar check -> {'FEASIBLE' if cur[0][0] >= 0 else 'UNSAT'}")
+    else:
+        print(f"Step {step+1}: {len(cur)} ineqs ({3-step} vars)")
+
+# EF 博弈临界阈值检验 (注意 r=3 在 L-6 vs L-7 规模稍大，优化为仅跟踪当前开区间距离)
+def ef_linord_fast(m, n, r):
+    @lru_cache(maxsize=None)
+    def win(rem, a_pts, b_pts):
+        if rem == 0:
+            return True
+        # 检查所有 Spoiler 走法: 仅需检查每个空区间内距端点至多 2 to (rem-1)-1 与中点代表
+        cap = (1 << (rem - 1)) - 1
+        def rep_choices(pts, lim):
+            ext = (-1,) + pts + (lim,)
+            out = set()
+            for i in range(len(ext) - 1):
+                lo, hi = ext[i] + 1, ext[i + 1] - 1
+                if lo > hi: continue
+                out.add(lo); out.add(hi)
+                for d in range(1, min(cap, hi - lo) + 1):
+                    out.add(lo + d); out.add(hi - d)
+                out.add((lo + hi) // 2)
+            return out
+        # 合法回应须保持顺序一致
+        def resp_ok(pts, x, b_pts_now, y):
+            for pa, pb in zip(pts, b_pts_now):
+                if (x < pa) != (y < pb) or (x == pa) != (y == pb):
+                    return False
+            return True
+        for a in rep_choices(a_pts, m):
+            found = False
+            for b in rep_choices(b_pts, n):
+                if resp_ok(a_pts, a, b_pts, b):
+                    idx = 0
+                    while idx < len(a_pts) and a_pts[idx] < a: idx += 1
+                    na = a_pts[:idx] + (a,) + a_pts[idx:]
+                    nb = b_pts[:idx] + (b,) + b_pts[idx:]
+                    if win(rem - 1, na, nb):
+                        found = True; break
+            if not found: return False
+        for b in rep_choices(b_pts, n):
+            found = False
+            for a in rep_choices(a_pts, m):
+                if resp_ok(a_pts, a, b_pts, b):
+                    idx = 0
+                    while idx < len(a_pts) and a_pts[idx] < a: idx += 1
+                    na = a_pts[:idx] + (a,) + a_pts[idx:]
+                    nb = b_pts[:idx] + (b,) + b_pts[idx:]
+                    if win(rem - 1, na, nb):
+                        found = True; break
+            if not found: return False
+        return True
+    return win(r, (), ())
+
+print("EF_2(L_3, L_4):", ef_linord_fast(3, 4, 2))
+print("EF_3(L_6, L_7):", ef_linord_fast(6, 7, 3))
+print("EF_3(L_7, L_8):", ef_linord_fast(7, 8, 3))
+\end{pythoncode}
+  运行结果确认：Fourier--Motzkin 消元将 $12$ 条 $4$-变量不等式逐步变为 $12\to 12\to 10\to 9\to 0$ 条并判定可行；同时 EF 博弈精确复现了 $2^r - 1$ 临界阈值：$L_3 \equiv_2 L_4$（\texttt{True}），$L_6 \not\equiv_3 L_7$（\texttt{False}），$L_7 \equiv_3 L_8$（\texttt{True}）。
+\end{solution}

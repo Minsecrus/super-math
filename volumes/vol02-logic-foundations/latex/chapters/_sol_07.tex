@@ -1,0 +1,87 @@
+% _sol_07.tex — 第二卷第 7 章习题全解
+
+\section*{第~7 章\texorpdfstring{\quad}{ }超积、\texorpdfstring{\L o\'s}{Los} 定理与非标准分析}
+
+\begin{solution}[\ref{ex:ch7-1}]
+  在环语言 $\mathcal{L}_{\mathrm{ring}}=\{0,1,+,-,\cdot\}$ 中，理论 $\mathrm{ACF}_0$ 的公理包括：有限条域公理、无穷多条“$n$ 次首一多项式必有根”的句子
+  \[
+    \rho_n \;\coloneqq\; \forall a_0\cdots\forall a_{n-1}\,\exists x\,\bigl(x^n + a_{n-1}x^{n-1} + \cdots + a_0 = 0\bigr) \qquad (n\ge 1),
+  \]
+  以及无穷多条特征 $0$ 公理 $\chi_m \coloneqq (\underbrace{1+\dots+1}_{m\text{ 次}} \neq 0)$（$m\ge 2$）。
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{域公理与 $\rho_n$}：对任意素数 $p\in P$，代数闭域 $\overline{\F_p}$ 均满足全部域公理与每条 $\rho_n$。故对应指标集皆为全集 $P\in\mathcal{U}$。由 \L{}o\'s 定理，$K\models\text{域公理}\cup\{\rho_n : n\ge 1\}$。
+    \item \textbf{特征 $0$ 公理 $\chi_m$}：固定任意 $m\ge 2$，使 $\overline{\F_p}\models\chi_m$ 失败的素数仅可能是 $m$ 的素因子（至多\textbf{有限}个）。因 $\mathcal{U}$ 是\textbf{非主超滤子}（包含全部余有限集），集合 $\{p\in P : p\nmid m\} = \{p\in P : \overline{\F_p}\models\chi_m\}$ 属于 $\mathcal{U}$。再由 \L{}o\'s 定理，$K\models\chi_m$（$\forall m\ge 2$）。
+  \end{itemize}
+  综上 $K\models\mathrm{ACF}_0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-2}]
+  \textbf{(1) $\N$ 是 ${}^*\N$ 的外集}：在标准自然数 $\N$ 中，数学归纳法断言：任意满足 $0\in S$ 且 $\forall n\,(n\in S\to n+1\in S)$ 的子集 $S\subseteq\N$ 都等于 $\N$。经迁移原理，对 ${}^*\N$ 的任意\textbf{内集} $S\subseteq {}^*\N$，只要 $0\in S$ 且 $\forall n\in {}^*\N\,(n\in S\to n+1\in S)$，必有 $S = {}^*\N$。
+
+  现在反设 $\N\subseteq {}^*\N$ 是内集。显有 $0\in\N$ 且 $\N$ 对后继 $n\mapsto n+1$ 封闭，由内归纳原则立得 $\N = {}^*\N$，但这与非主超滤子存在无限大元 $\omega=[(1,2,3,\dots)]\in {}^*\N\setminus\N$ 矛盾。故 $\N$ 必为外集。
+
+  \textbf{(2) 溢出原理}：设 $A\subseteq {}^*\N$ 为内集且 $\N\subseteq A$。若结论不成立，则不存在无限大 $\nu\in {}^*\N\setminus\N$ 使 $\{0,1,\dots,\nu\}\subseteq A$。换言之，对任意满足“$\forall k\le x,\; k\in A$”的 $x\in {}^*\N$，必有 $x\in\N$。考察内集
+  \[
+    B \;\coloneqq\; \bigl\{x\in {}^*\N \;\big|\; \forall k\le x,\; k\in A\bigr\}.
+  \]
+  因 $A$ 是内集且 $B$ 由带参一阶公式从 $A$ 定义出，故 $B$ 仍是\textbf{内集}。一方面，因 $\N\subseteq A$ 且标准自然数 $x$ 的一切前驱亦在 $\N$ 中，有 $\N\subseteq B$；另一方面由反设知 $B\subseteq\N$。故 $B = \N$，推出 $\N$ 为内集，与 (1) 矛盾。因此必存在无限大 $\nu\in {}^*\N\setminus\N$ 使 $\{0,1,\dots,\nu\}\subseteq A$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-3}]
+  按非标准刻画，只需证明：对任意 $x, y\in {}^*[a, b]$，只要 $x\approx y$，便有 ${}^*f(x)\approx {}^*f(y)$。
+
+  设 $x, y\in {}^*[a, b]$ 且 $x\approx y$。因 $a\le x\le b$，$x$ 是有限超实数；由命题~\ref{prop:ch7-st} 取其唯一标准部分 $r\coloneqq\operatorname{st}(x)\in\R$。因 $a\le x\le b$ 且 $\operatorname{st}$ 保序，有 $a = \operatorname{st}(a)\le r\le \operatorname{st}(b) = b$，即 $r\in[a,b]$（这正是 $[a,b]$ 紧致的体现）。又由 $y\approx x\approx r$，得 $y$ 同样无限接近同一个标准点 $r\in[a,b]$。
+
+  因为标准函数 $f$ 在点 $r\in[a,b]$ 处连续，应用连续性的非标准刻画（若 $z\in {}^*[a,b]$ 且 $z\approx r$ 则 ${}^*f(z)\approx f(r)$）：
+  \[
+    {}^*f(x) \approx f(r) \qquad\text{且}\qquad {}^*f(y) \approx f(r).
+  \]
+  由无限接近关系 $\approx$ 的对称性与传递性，立得 ${}^*f(x)\approx {}^*f(y)$。故 $f$ 在 $[a,b]$ 上一致连续。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-4}]
+  用反证法。假设开覆盖 $\{U_i\}_{i\in I}$ 不存在任何有限子覆盖。考虑 ${}^*\R$ 中的一族内集 $\{C_i\}_{i\in I}$，其中 $C_i \coloneqq {}^*[a,b] \setminus {}^*U_i$。因假设无有限子覆盖，对任意有限子集 $F\subseteq I$，标准集合 $[a,b]\setminus\bigcup_{i\in F} U_i$ 非空；由迁移原理，有限交 $\bigcap_{i\in F} C_i = {}^*\bigl([a,b]\setminus\bigcup_{i\in F} U_i\bigr)$ 也非空。
+
+  注意一般指标集 $I$ 可能不可数，故在足够饱和（$|I|^+$-饱和，或预先在实数集上用第二可数性/Lindel\"of 性质将 $\{U_i\}$ 约简为可数开子覆盖 $\{U_{i_k}\}_{k<\omega}$）的超实数 ${}^*\R$ 中，直接调用引理~\ref{lem:ch7-overspill}(2) 的 \textbf{$\aleph_1$-饱和性}：对递减非空内集族 $D_m \coloneqq \bigcap_{k=0}^m ({}^*[a,b]\setminus {}^*U_{i_k})$，其交集非空。取出公共点 $x^*\in {}^*[a,b]$，满足对\emph{每个} $k<\omega$ 均有 $x^*\notin {}^*U_{i_k}$。
+
+  由于 $x^*\in {}^*[a,b]$ 有限，令 $r\coloneqq\operatorname{st}(x^*)\in[a,b]$。因为 $\{U_{i_k}\}$ 覆盖 $[a,b]$，必存在某个下标 $k_0$ 使 $r\in U_{i_{k_0}}$。又 $U_{i_{k_0}}$ 为开集，存在标准正实数 $\delta>0$ 使 $(r-\delta, r+\delta)\subseteq U_{i_{k_0}}$。经迁移原理得 ${}^*(r-\delta, r+\delta)\subseteq {}^*U_{i_{k_0}}$。但因 $x^*\approx r$，必有 $r-\delta < x^* < r+\delta$，故 $x^*\in {}^*U_{i_{k_0}}$，矛盾。因此必存在有限子覆盖。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-5}]
+  \textbf{(1) 几乎处处/处处等式与可测性}：任取 $\omega\in\Omega=\{0,1,\dots,H-1\}$，记 $x\coloneqq\omega/H\in {}^*[0,1]$，则 $r\coloneqq\operatorname{st}(x)\in[0,1]$。由于标准函数 $f:[0,1]\to\R$ 在 $r$ 处连续，由 $x\approx r$ 立刻得到 $g(\omega) = {}^*f(x) \approx f(r)$，故 $\operatorname{st}(g(\omega)) = f(\operatorname{st}(\omega/H))$ 处处成立。进一步，对任意实数 $c\in\R$，证明子集 $E_c\coloneqq\{\omega\in\Omega : \operatorname{st}(g(\omega))\le c\}$ Loeb 可测：写
+  \[
+    E_c = \bigcap_{m=1}^\infty \underbrace{\bigl\{\omega\in\Omega : g(\omega) < c + \tfrac{1}{m}\bigr\}}_{\text{内集 } A_m \in \mathcal{A}}.
+  \]
+  因 $L(\mathcal{A})$ 是 $\sigma$-代数且含全部内集，故 $E_c$ 为可数个内集之交，从而 Loeb 可测。
+
+  \textbf{(2) 积分相等}：因为 $f$ 在 $[0,1]$ 上连续，故黎曼可积。对每个标准正整数 $n$，将 $[0,1]$ 均匀分为 $n$ 段，记下黎曼和 $s_n\le\int_0^1 f\le S_n$（上黎曼和），满足 $S_n - s_n \to 0$。记 $M\coloneqq\max|f|$。对标准的 $m\ge 1$，每个长 $1/n$ 的小段所含分点 $k/m$ 的个数与 $m/n$ 至多相差 $1$，故 $m$ 点黎曼和介于 $s_n-\frac{nM}{m}$ 与 $S_n+\frac{nM}{m}$ 之间。经迁移原理对无限大超自然数 $H$ 亦有：
+  \[
+    s_n - \frac{nM}{H} \;\le\; \frac{1}{H}\sum_{k=0}^{H-1} {}^*f\!\left(\frac{k}{H}\right) \;\le\; S_n + \frac{nM}{H} \qquad (\forall n\ge 1),
+  \]
+  其中 $\frac{nM}{H}$ 为无穷小。取标准部分并令 $n\to\infty$，夹逼立得 $\operatorname{st}\!\left(\frac{1}{H}\sum_{k=0}^{H-1} {}^*f(k/H)\right) = \int_0^1 f(x)\,\dd x$。
+
+  另一方面，由于 $f$ 在 $[0,1]$ 上有界（$|f|\le M$），对任意标准 $\varepsilon > 0$，将 $[-M, M]$ 有限剖分为间隔 $<\varepsilon$ 的区间 $I_1,\dots,I_r$（左端点 $y_j$）。令内部集合 $B_j\coloneqq\{\omega\in\Omega : g(\omega)\in {}^*I_j\}\in\mathcal{A}$，则 $\{B_j\}$ 划分 $\Omega$，且在 $B_j$ 上恒有 $|g(\omega)-y_j|<\varepsilon$ 与 $|\operatorname{st}(g(\omega))-y_j|\le\varepsilon$。比较两项积分：
+  \begin{align*}
+    \left|\operatorname{st}\!\left(\frac{1}{H}\sum_{\omega\in\Omega} g(\omega)\right) - \sum_{j=1}^r y_j \mu_L(B_j)\right| &\le \varepsilon, \\
+    \left|\int_\Omega \operatorname{st}(g(\omega))\,\dd\mu_L(\omega) - \sum_{j=1}^r y_j \mu_L(B_j)\right| &\le \varepsilon
+  \end{align*}
+  （此处用到了 $\mu_L(B_j)=\operatorname{st}(|B_j|/H)$）。由 $\varepsilon > 0$ 任意性，立得两者严格相等，全部等于 $\int_0^1 f(x)\,\dd x$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-6}]
+  下面 Python（NumPy）脚本模拟 $5000$ 条 $N=10^4$ 步标度对称随机游走，统计其运行极大值 $M_1$ 的经验尾概率，并与布朗运动反射原理理论值 $\operatorname{erfc}(a/\sqrt{2})$ 对照。
+\begin{pythoncode}
+import math, numpy as np
+
+rng = np.random.default_rng(7)
+N, M = 10000, 5000
+steps = rng.choice([-1.0, 1.0], size=(M, N)) / math.sqrt(N)
+W = np.cumsum(steps, axis=1)
+max_W = np.maximum(0.0, np.max(W, axis=1))
+for a in (0.5, 1.0, 1.5, 2.0):
+    emp = float(np.mean(max_W >= a))
+    theo = math.erfc(a / math.sqrt(2.0))
+    print(f"a={a:.1f}: emp P(M_1>=a)={emp:.4f}, theory erfc(a/sqrt2)={theo:.4f}, err={abs(emp-theo):.4f}")
+\end{pythoncode}
+  运行结果显示：在全部四个阈值 $a\in\{0.5, 1.0, 1.5, 2.0\}$ 上，经验尾概率与反射原理理论值 $\operatorname{erfc}(a/\sqrt{2})$ 高度吻合（误差在 $10^{-2}$ 以内，受 $O(M^{-1/2})$ 采样涨落与 $O(N^{-1/2})$ 离散边界效应共同控制），直观印证了 Anderson 定理。
+\end{solution}

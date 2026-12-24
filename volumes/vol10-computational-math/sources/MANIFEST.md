@@ -1,4 +1,4 @@
-# 第六卷《超级计算数学》开放获取原典归档清单（MANIFEST）
+# 第十卷《超级计算数学》开放获取原典归档清单（MANIFEST）
 
 > 说明：为控制 Git 仓库体积并尊重第三方版权边界，`sources/*.pdf` 与 `sources_txt/*.txt` 已加入根目录 `.gitignore`。本清单记录本卷已归档的 **37 部官方开放获取原典**（共 11,410 页，339.2 MB，覆盖全部清单条目并已提取全文索引至 [`../sources_txt/INDEX.md`](../sources_txt/INDEX.md)），便于在任意机器复现本地参考库。
 

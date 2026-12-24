@@ -65,7 +65,7 @@
 | 第 15 章 单子复合、效应与 $\mathbf{Poly}$ | Beck (1969)；Plotkin–Power / Pretnar；Fong–Spivak Ch. 5–6；Clarke et al.；Niu–Spivak *Poly* | 自由单子代数效应处理器（Haskell）与依值透镜/Moore 机（TS） | Beck 分配律与 `Traversable`、单子变换器与代数效应、Frobenius 蜘蛛与超图、Tambara 模与 $\mathbf{Poly}$ |
 | 第 16 章 纤维化与依值类型论 | Jacobs *Categorical Logic and Type Theory*；Streicher *Fibered Categories*；Dybjer CwF | Haskell GADT 索引向量/$\Sigma$ 对与 TS 超教义/BC 检验器 | 笛卡尔提升与 Grothendieck 构造、超教义与 Lawvere 等词、LCCC 三联伴随 $\Sigma_f\dashv f^*\dashv \Pi_f$ 与 CwF |
 | 第 17 章 局部化、导出与模型范畴 | Gabriel–Zisman；Weibel Ch. 10；Stacks Project Ch. 13；Riehl–Verity App. C；Hovey *Model Categories* | TS 链复形映射锥与拟同构检测器；Haskell Ore 屋顶分式 | 分式演算、导出范畴 $D(\mathcal{A})$ 与三角范畴缺陷、Quillen 模型范畴与弱分解系统、同伦拉回/推出与 Quillen 伴随 |
-| 第 18 章 高阶范畴与同伦类型论 | Riehl–Verity Ch. 1, 9, App. B；Shulman *Framed Bicategories*；Lurie *HTT/HA*；HoTT Book | TS 神经与内外号角分类器；Haskell 路径归纳 $J$ 与输运 | 2-范畴配偶演算与 Eckmann–Hilton、二重范畴与虚拟装备、拟范畴与拉直定理、稳定 $\infty$-范畴与单价公理 |
+| 第 18 章 高阶范畴与同伦类型论 | Riehl–Verity Ch. 1, 9, App. B；Shulman *Framed Bicategories*；Lurie *HTT/HA*；HoTT Book | TS 神经与内外号角分类器；Haskell 路径归纳 $J$ 与输运 | 2-范畴配偶演算与 Eckmann–Hilton、二重范畴与虚拟装备、拟范畴与拉直定理、稳定 $\infty$-范畴与单值公理 |
 
 ## B.3 进阶延伸经典书单与研究路线图
 

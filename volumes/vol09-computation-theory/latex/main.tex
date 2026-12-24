@@ -75,8 +75,8 @@
 \input{chapters/09_games}
 
 % --- 第四编（第 10 章） ---
-\partpage{数理逻辑、证明论与可计算性}{%
-  形式系统以有限符号串刻画无限数学结构，其内部表达力与机械可判定性之间横亘着深刻的逻辑边界。本编先建立一阶逻辑语法语义、Henkin 完备性、紧致性与 L\"owenheim--Skolem 定理，剖析 Gentzen 矢列演算切消、量词消去与 \texttt{DPLL(T)} SMT 架构，进而严格证明对角引理、G\"odel--Rosser 第一/二不完备定理与 Tarski 真理不可定义性；随后沿着自动机与 Chomsky 谱系展开 Myhill--Nerode 最小化、LTL/B\"uchi 模型检验、图灵机通用模拟与 $\lambda$-演算等价性，最终落脚于停机不可判定性、Rice 定理与 Kolmogorov 不可压缩复杂度。%
+\partpage{形式语言、自动机与可计算性}{%
+  形式系统以有限符号串刻画自动机行为与机械可计算边界（一阶逻辑、证明论与 G\"odel 不完备核心已迁入卷二·第~1 章）。本编沿着自动机与 Chomsky 谱系展开 Myhill--Nerode 最小化、LTL/B\"uchi 模型检验、图灵机通用模拟与 $\lambda$-演算等价性，最终落脚于停机不可判定性、Rice 定理与 Kolmogorov 不可压缩复杂度。%
 }
 \input{chapters/10_machines}
 
@@ -92,20 +92,18 @@
 
 % --- 第六编（第 16--19 章） ---
 \partpage{代数算法、编码理论与现代密码学}{%
-  有限域多项式求值、信道噪声容忍与计算困难假设在现代信息安全基础设施中汇流。本编先构建有限域数论变换（NTT）、负包裹卷积、Miller--Rabin 素性检验、AKS 思路与 Pollard-$\rho$/离散对数算法引擎；继而建立 Shannon 熵与信道容量定理、Reed--Solomon 码 Berlekamp--Welch 唯一译码、Sudan 列表译码与 LDPC/Polar 现代纠错码；随后在单向函数与伪随机函数基石上刻画 IND-CPA 安全、交互零知识、$\Sigma$-协议与 R1CS/QAP 简洁证明系统以及 Shamir 门限共享与 Yao 安全多方计算；最后以欧氏格几何、Minkowski 定理、LLL 格基约简、LWE 归约与 GSW 全同态加密收束全卷。%
+  有限域多项式求值、信道噪声容忍与计算困难假设在现代信息安全基础设施中汇流。本编先构建有限域数论变换（NTT）、Bluestein 任意长度变换、负包裹卷积、Garner CRT 与形式幂级数 Newton 求逆/多点求值引擎（素性/分解/离散对数见卷六·第~5 章）；继而建立 Shannon 熵与信道容量定理、Reed--Solomon 码 Berlekamp--Welch 唯一译码、Sudan 列表译码与 LDPC/Polar 现代纠错码；随后在单向函数与伪随机函数基石上刻画 IND-CPA 安全、交互零知识、$\Sigma$-协议与 R1CS/QAP 简洁证明系统以及 Shamir 门限共享与 Yao 安全多方计算；最后以对偶格高斯平滑参数、LWE/Ring-LWE、Regev 公钥加密、GSW 全同态加密与后量子四大路线收束（Minkowski/LLL 见卷六·第~6 章）。%
 }
 \input{chapters/16_ntt}
 \input{chapters/17_coding}
 \input{chapters/18_privacy}
 \input{chapters/19_lattices}
 
-% --- 第七编（第 20 章，ADR-0001 扩充骨架） ---
-\IfFileExists{chapters/20_arithmetic_circuits_tensor_complexity.tex}{%
+% --- 第七编（第 20 章） ---
 \partpage{算术电路与张量复杂度}{%
-  本编为 ADR-0001 规划之计算理论扩充骨架，衔接第~13 章代数复杂度与卷六·第~17--20 章张量渐近谱/算术张量几何，涵盖算术电路深度约化与移位偏导下界、矩阵乘法指数 $\omega$ 与激光法，以及 $\mathsf{VP}$ vs $\mathsf{VNP}$ 分离路线。%
-}%
-\input{chapters/20_arithmetic_circuits_tensor_complexity}%
-}{}
+  本编衔接第~13 章代数复杂度与卷六·第~17--20 章张量渐近谱及算术张量几何，系统建立 Baur--Strassen 梯度定理、VSBR 深度约化、移位偏导维数、张量边界秩与 Sch\"onhage 渐近和不等式，进而证明 Mignon--Ressayre 积和式二次下界并阐明通过严格缩短分离 $\cVP$ 与 $\cVNP$ 的完整架构。%
+}
+\input{chapters/20_arithmetic_circuits_tensor_complexity}
 
 % ============================================================================
 % 附录与书末可点击索引（附录 A/B 宽表用单栏；习题全解独立成册 solutions.tex）

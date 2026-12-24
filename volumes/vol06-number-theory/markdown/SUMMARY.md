@@ -42,7 +42,7 @@
 
 ## 附录与索引
 
-- [附录 A 术语速查词典](./app-a-glossary.md)
+- [附录 A 数论核心术语中英对照速查词典](./app-a-glossary.md)
 - [附录 B 原著蓝本与跨卷接口](./app-b-reading-guide.md)
 - [名词索引（英中对照）](./app-d-index.md)
 

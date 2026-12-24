@@ -4,10 +4,10 @@
 \chapter{原著蓝本定位与跨卷接口溯源表}
 \label{app:c}
 
-本卷遵循“以原典为本、正文纯粹、溯源集中”的编纂原则：正文各章只保留经过统一记号与重新组织的数学内容，所依据的原著全部集中在本附录。全卷九编 20 章综合参考了以下\textbf{二十三部开放获取（Open Access）的微分几何、代数拓扑、辛几何、复几何与计算拓扑原著和讲义}；第二节逐章列出主要依据的原著章节、代码镜像与反例要点，以及与第一至三卷和第十卷的理论接口，便于读者查阅原文。表中未注明出处的少数内容（如 Frobenius 可积性定理、Jones 多项式的状态和、格点规范场与格点 Chern 数、测地距离的热方法）属于相关领域的标准材料，由本卷依统一记号整理。
+本卷遵循“以原典为本、正文纯粹、溯源集中”的编纂原则：正文各章只保留经过统一记号与重新组织的数学内容，所依据的原著全部集中在本附录。全卷六编 22 章综合参考了以下\textbf{二十五部开放获取（Open Access）的微分几何、代数拓扑、辛几何、复几何、非交换几何与计算拓扑原著和讲义}；第二节逐章列出主要依据的原著章节、代码镜像与反例要点，以及与第一至三卷和第十卷的理论接口，便于读者查阅原文。表中未注明出处的少数内容（如 Frobenius 可积性定理、Jones 多项式的状态和、格点规范场与格点 Chern 数、测地距离的热方法）属于相关领域的标准材料，由本卷依统一记号整理。
 
 % ============================================================================
-\section{本卷直接综合的二十三部开放获取原典清单}
+\section{本卷直接综合的二十五部开放获取原典清单}
 \label{sec:appc-primary-sources}
 
 \subsection*{光滑流形与外微积分}
@@ -73,8 +73,15 @@
   \item \textbf{[Dey--Wang CTDA]} Tamal K. Dey \& Yusu Wang，\emph{Computational Topology for Data Analysis}（Purdue 作者主页）——Ch.~1 拓扑与 Morse 函数基础，Ch.~2 单纯复形、神经、\v{C}ech 与 Rips 复形、Delaunay 复形与同调，Ch.~3--4 拓扑持续性、持续图、矩阵约简算法与持续模（第~17、20 章）。
 \end{enumerate}
 
+\subsection*{现代辛拓扑与非交换几何（第 21--22 章）}
+
+\begin{enumerate}[leftmargin=2.2em, itemsep=0.30em, resume]
+  \item \textbf{[Auroux Fukaya]} Denis Auroux，\emph{A Beginner's Introduction to Fukaya Categories}（\texttt{arXiv:1301.7056}）——拉格朗日 Floer 同调、伪全纯条带模空间与 Fukaya $A_\infty$-范畴（第~21 章）。
+  \item \textbf{[Connes NCG]} Alain Connes，\emph{Noncommutative Geometry Year 2000}（\texttt{arXiv:math/0011193}）——谱三元组、非交换距离、循环上同调与局部指标公式（第~22 章）。
+\end{enumerate}
+
 % ============================================================================
-\section{全卷第 1--20 章“百家之长”溯源与跨卷调用矩阵}
+\section{全卷第 1--22 章“百家之长”溯源与跨卷调用矩阵}
 \label{sec:appc-matrix}
 
 \begin{table}[H]
@@ -129,6 +136,20 @@
     第 18 章 复流形、K\"ahler 几何与 Calabi--Yau 流形 & Moroianu KG Part 1--6；Demailly CADG Ch.~I、V--VII；Cannas LSG Ch.~12--15；Figueroa Spin（平行旋量） & Python：Fubini--Study 势、K\"ahler 闭性、Ricci 常数与第一 Chern 类数值验证；Hopf 曲面非 K\"ahler & 调用卷三·第 8 章多复变与卷四·第 13 章 $\fsl_2$ 表示 \\
     第 19 章 Atiyah--Singer 指标定理 & Nicolaescu GM Ch.~9--12；Freed Bordism Lect.~11--12；Moroianu KG Part 5 & Python：连续与离散 Gauss--Bonnet、圆周分次热核超迹；自伴与奇数维情形的零指标 & 调用卷三·第 12 章 Fredholm 理论与卷三·第 16 章热核、卷一·第 13 章超范畴、卷四·第 12 章层上同调 \\
     第 20 章 离散微分几何、计算几何与拓扑数据分析 & Crane DDG Ch.~2、4--6；Dey--Wang CTDA Ch.~1--4 & Python：Delaunay 余切谱与 Bessel 零点对比、自包含 $\mathbb{F}_2$ 持续同调与瓶颈距离；钝角网格的负余切权 & 调用卷四·第 4 章箭图表示（持续模的条形码分解） \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{第六编（第 21--22 章）原著溯源与跨卷接口矩阵}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    本卷章节 & 主要数学原著定位 & 代码镜像与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
+    \midrule
+    第 21 章 现代辛拓扑深入：Floer 同调与 Fukaya $A_\infty$-范畴 & Auroux Fukaya §1--4；Hamiltonian Floer、PSS 同构与 Arnold 猜想按标准文献整理 & Python/NumPy：二维环面 $\T^2$ 仿射 Lagrangian 直线全纯三角形面积、$\mu^2$ 张量与 $\theta$-函数比对、结合律验证（误差 $\le 2\times 10^{-15}$）；$\CP^1$ 赤道 vs 纬圆障碍反例 & 承接本卷第 8、16--19 章、卷一·第 14、17 章与卷四·第 16、20 章；衔接卷八·第 19 章同调镜像对称 \\
+    第 22 章 Connes 非交换几何：谱三元组、循环上同调与 Baum--Connes & Connes NCG；Powers--Rieffel 投射、能隙标号定理与 Harper TKNN 不变量按标准文献整理 & Python/NumPy：两点空间 Connes 距离、Powers--Rieffel 投射幂等性/离散 Chern 数收敛与 Harper 算子 $q d_r + p c_r = r$ 验证；商拓扑坍缩与零次指标非局部反例 & 承接本卷第 16、19 章 Dirac/指标、卷三·第 13 章 $C^*$-代数与卷四·第 6 章循环同调 \\
     \bottomrule
   \end{tabularx}
 \end{table}

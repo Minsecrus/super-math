@@ -28,7 +28,12 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
-$builder  = Join-Path $repoRoot 'shared\tools\build_book.py'
+$builder     = Join-Path $repoRoot 'shared\tools\build_book.py'
+$syncScripts = @(
+  (Join-Path $repoRoot 'shared\tools\sync_preface.py'),
+  (Join-Path $repoRoot 'shared\tools\sync_roadmap.py'),
+  (Join-Path $repoRoot 'shared\tools\sync_sources.py')
+)
 
 if (-not (Test-Path $builder)) {
   throw "未找到整书合订构建引擎: $builder"
@@ -56,6 +61,18 @@ if ($TocText)          { $pyArgs += '--toc-text' }
 if ($SoftGate)         { $pyArgs += '--soft-gate' }
 if ($KeepTemp)         { $pyArgs += '--keep-temp' }
 if ($OutputDir)        { $pyArgs += @('--output-dir', $OutputDir) }
+
+if (-not $TocText) {
+  Write-Host "`n=== 正在同步总前言、README、ROADMAP 与 SOURCES ===" -ForegroundColor Cyan
+  foreach ($s in $syncScripts) {
+    if (Test-Path $s) {
+      & $py $s
+      if ($LASTEXITCODE -ne 0) {
+        throw "文档同步脚本执行失败: $s（退出码 $LASTEXITCODE）"
+      }
+    }
+  }
+}
 
 Write-Host "============================================================" -ForegroundColor Magenta
 Write-Host "  正在构建整本《超级数学》合订本 (volumes=$volArg)" -ForegroundColor Magenta

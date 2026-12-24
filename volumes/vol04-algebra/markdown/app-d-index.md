@@ -8,6 +8,7 @@
 ## A
 
 - **$A_\infty$-algebra** — $A_\infty$-代数
+- **Adiprasito–Huh–Katz Hodge theory for matroids** — 拟阵 Chow 环的 Adiprasito–Huh–Katz Hodge 理论
 - **affine group scheme and affine algebraic group** — 仿射群概形与仿射代数群
 - **algebra structure (`Algebra R A`)** — 代数结构的两种表述
 - **algebraic closure** — 代数闭包
@@ -54,6 +55,7 @@
 - **Čech complex** — Čech 复形
 - **canonical module** — 典范模
 - **Cantor–Zassenhaus algorithm** — Cantor–Zassenhaus 等次分解
+- **Cauchy identity (symmetric functions)** — Cauchy 恒等式（对称函数）
 - **Cartan involution and Cartan decomposition** — Cartan 对合与 Cartan 分解
 - **Cartan matrix and Dynkin diagram** — Cartan 矩阵与 Dynkin 图
 - **Cartan subalgebra** — Cartan 子代数
@@ -72,11 +74,13 @@
 - **Clifford algebra** — Clifford 代数
 - **Clifford's theorem (representations)** — Clifford 定理（表示论）
 - **cluster algebra and quiver mutation** — 丛代数与箭图突变
+- **cluster mutation and exchange matrix** — 丛突变与交换矩阵
 - **coalgebra, bialgebra and Hopf algebra** — 余代数、双代数与 Hopf 代数
 - **Cohen structure theorem** — Cohen 结构定理
 - **Cohen–Macaulay ring and module** — Cohen–Macaulay 环与模
 - **cohomology of ${\mathcal{O}}(d)$ on ${\mathbb{P}}^n$** — ${\mathbb{P}}^n$ 上扭转层的上同调
 - **comodule** — 余模
+- **condensed set and condensed abelian group** — 凝缩集合与凝缩阿贝尔群
 - **constructible number** — 可作图数
 - **cotangent complex** — 余切复形
 - **counting irreducible polynomials over ${\mathbb{F}}_q$** — ${\mathbb{F}}_q$ 上不可约多项式计数
@@ -102,21 +106,26 @@
 - **divisible module** — 可除模
 - **$D$-module and Riemann–Hilbert correspondence** — $D$-模与 Riemann–Hilbert 对应
 - **Dold–Kan correspondence** — Dold–Kan 对应
+- **Dold–Kan correspondence (simplicial modules)** — Dold–Kan 对应（单纯模）
 
 ## E
 
+- **$E_\infty$-ring spectrum** — $E_\infty$-环谱
 - **elementary divisors** — 初等因子
+- **Elias–Williamson Hodge theory (Soergel bimodules)** — Elias–Williamson Hodge 理论（Soergel 双模）
 - **elimination theorem** — 消元定理
 - **Engel's theorem** — Engel 定理
 - **enveloping algebra $A^e$** — 包络代数 $A^e$
 - **Euler form and Tits form** — Euler 型与 Tits 型
 - **exponential map** — 指数映射
 - **extension theorem** — 扩张定理
+- **extremally disconnected profinite set** — 极端不连通射有限集
 
 ## F
 
 - **fiber product of schemes** — 概形的纤维积
 - **finite field ${\mathbb{F}}_{p^n}$** — 有限域
+- **finite-type cluster algebra (Dynkin classification)** — 有限型丛代数（Dynkin 分类）
 - **finite-dimensional representations of ${\mathfrak{sl}}_2$** — ${\mathfrak{sl}}_2$ 的有限维表示
 - **first-order deformation** — 一阶形变
 - **five-term exact sequence** — 五项正合列
@@ -154,6 +163,7 @@
 - **Grassmannian and Plücker coordinates** — Grassmannian 与 Plücker 坐标
 - **Gromov's polynomial growth theorem** — Gromov 多项式增长定理
 - **Grothendieck group $K_0(R)$** — Grothendieck 群 $K_0(R)$
+- **Grothendieck–Witt ring $\mathrm{GW}(k)$** — Grothendieck–Witt 环 $\mathrm{GW}(k)$
 - **Grothendieck topology and étale site** — Grothendieck 拓扑与平展景
 - **Grothendieck–Riemann–Roch theorem** — Grothendieck–Riemann–Roch 定理
 - **group action** — 群作用
@@ -166,6 +176,7 @@
 
 ## H
 
+- **Hall inner product (symmetric functions)** — Hall 内积（对称函数）
 - **Harish-Chandra $({\mathfrak{g}}, K)$-module** — Harish-Chandra $({\mathfrak{g}}, K)$-模
 - **Hasse–Witt invariant and Clifford invariant** — Hasse–Witt 不变量与 Clifford 不变量
 - **Hensel lifting of factorizations** — 因式分解的 Hensel 提升
@@ -218,6 +229,7 @@
 - **Kähler differentials** — Kähler 微分
 - **Kac–Moody algebra and affine Lie algebra** — Kac–Moody 代数与仿射李代数
 - **Kazhdan–Lusztig basis and polynomials** — Kazhdan–Lusztig 基与多项式
+- **Kazhdan–Lusztig polynomial (Hecke basis)** — Kazhdan–Lusztig 多项式（Hecke 基）
 - **Kazhdan's property (T)** — Kazhdan 性质 (T)
 - **Killing form** — Killing 型
 - **Koszul algebra** — Koszul 代数
@@ -232,6 +244,7 @@
 ## L
 
 - **Lasker–Noether primary decomposition** — Lasker–Noether 准素分解
+- **Laurent phenomenon and positivity** — Laurent 现象与正性定理
 - **Lawvere theory** — Lawvere 代数理论
 - **length function and exchange condition** — 长度函数与交换条件
 - **Levi decomposition** — Levi 分解
@@ -242,6 +255,7 @@
 - **Lie's theorem** — Lie 定理
 - **Liouville's theorem and Risch algorithm** — Liouville 初等积分定理与 Risch 算法
 - **Littlewood–Richardson rule** — Littlewood–Richardson 规则
+- **Littlewood–Richardson rule (Schubert calculus)** — Littlewood–Richardson 规则（Schubert 演算）
 - **local cohomology** — 局部上同调
 - **local criterion for flatness** — 平坦性的局部判据
 - **local property** — 局部性质
@@ -254,7 +268,9 @@
 
 - **Mackey formula** — Mackey 公式
 - **Maschke's theorem** — Maschke 定理
+- **matroid Chow ring** — 拟阵 Chow 环
 - **maximal torus theorem** — 极大环面定理
+- **Milnor $K$-theory $K_n^M(F)$** — Milnor $K$-理论
 - **minimal free resolution** — 极小自由分解
 - **minimal polynomial** — 最小多项式
 - **minimal polynomial of an algebraic element** — 代数元的极小多项式
@@ -265,6 +281,7 @@
 - **monomial order** — 单项式序
 - **Mori cone theorem and minimal model program (MMP)** — Mori 锥定理与极小模型纲领
 - **Morita equivalence** — Morita 等价
+- **motivic cohomology and $\mathbb{A}^1$-homotopy** — 动机上同调与 $\mathbb{A}^1$-同伦论
 - **multivariate division algorithm** — 多元带余除法
 
 ## N
@@ -334,12 +351,15 @@
 - **resultant** — 结式
 - **Riemann–Hurwitz formula** — Riemann–Hurwitz 公式
 - **Riemann–Roch theorem** — Riemann–Roch 定理
+- **Robinson–Schensted–Knuth (RSK) correspondence** — RSK 对应
 - **root system and Weyl group** — 根系与 Weyl 群
 
 ## S
 
 - **scalar action classes (`SMul`, `IsScalarTower`)** — 标量作用类
 - **scheme** — 概形
+- **Schubert calculus on Grassmannians** — Grassmannian 上的 Schubert 演算
+- **Schubert polynomial** — Schubert 多项式
 - **Schur complement** — Schur 补
 - **Schur's lemma** — Schur 引理
 - **Schur–Weyl duality** — Schur–Weyl 对偶
@@ -356,6 +376,7 @@
 - **six-functor formalism and Verdier duality** — 六函子形式与 Verdier 对偶
 - **Smith normal form** — Smith 标准型
 - **smooth morphism and étale morphism** — 光滑态射与平展态射
+- **Soergel bimodule and Bott–Samelson bimodule** — Soergel 双模与 Bott–Samelson 双模
 - **solvability by radicals** — 根式可解
 - **solvable and nilpotent Lie algebras** — 可解与幂零李代数
 - **solvable group** — 可解群
@@ -377,6 +398,7 @@
 - **Sylow theorems** — Sylow 定理
 - **Sylvester's law of inertia** — Sylvester 惯性定理
 - **symmetric algebra and exterior algebra** — 对称代数与外代数
+- **symmetric function bases ($e, h, p, m, s$)** — 对称函数基（$e, h, p, m, s$）
 - **symplectic basis** — 辛基
 
 ## T
@@ -418,6 +440,7 @@
 - **Weyl dimension formula** — Weyl 维数公式
 - **Weyl's complete reducibility theorem** — Weyl 完全可约定理
 - **Whitehead group $K_1(R)$ and Milnor $K_2(R)$** — Whitehead 群 $K_1(R)$ 与 Milnor $K_2(R)$
+- **Whitehead lemma and Quillen $+$-/$Q$-construction** — Whitehead 引理与 Quillen $+$-/$Q$-构造
 - **Whitehead's first and second lemmas** — Whitehead 第一与第二引理
 - **Witt cancellation theorem** — Witt 消去定理
 - **Witt ring $W(k)$** — Witt 环

@@ -6,9 +6,9 @@
 > 1. **严格 2-范畴与双范畴**：平行态射 $f, g : a \to b$ 由**2-胞** $\alpha : f \Rightarrow g$ 连接，复合结合律松弛为相干可逆 2-胞；
 > 2. **二重范畴与虚拟装备**：为对象同时保留紧态射（同态/函子）与松态射（跨度/副函子/双模），以二维方框重构形式范畴论；
 > 3. **$(\infty, 1)$-范畴**：借单纯集与内号角填补封装无穷阶同伦相干性，以 $\infty$-宇宙与稳定 $\infty$-范畴解决三角范畴映射锥缺乏函子性的缺陷；
-> 4. **同伦类型论**（HoTT）：将类型诠释为 $\infty$-群胚、等式诠释为路径，借 Voevodsky 的**单价公理**使“等价即相等”成为形式逻辑的内建定理。
+> 4. **同伦类型论**（HoTT）：将类型诠释为 $\infty$-群胚、等式诠释为路径，借 Voevodsky 的**单值公理**使“等价即相等”成为形式逻辑的内建定理。
 >
->   本章先建立 2-范畴与二重范畴的严格演算，再引入 $(\infty, 1)$-范畴的单纯模型与 $\infty$-宇宙框架，最后衔接同伦类型论与单价公理，收束全书的核心主线。
+>   本章先建立 2-范畴与二重范畴的严格演算，再引入 $(\infty, 1)$-范畴的单纯模型与 $\infty$-宇宙框架，最后衔接同伦类型论与单值公理，收束全书的核心主线。
 
 ## 18.1 严格 2-范畴、双范畴与形式范畴论
 
@@ -296,7 +296,7 @@ $\mathbf{qCat}$、$\mathbf{CSS}$、Segal 范畴与笛卡尔纤维化宇宙均满
 
 因为 $\mathcal{C}$ 保留了见证复合为零的同伦 2-胞，余纤维作为同伦推出在可缩选择空间意义下唯一。链复形的导出 $\infty$-范畴 $\mathcal{D}(R)$（其同伦范畴即经典 $D(\mathbf{Mod}_R)$）与代数拓扑的**谱 $\infty$-范畴 $\mathbf{Sp}$**（$\mathcal{S}_*$ 的泛稳定化）是稳定 $\infty$-范畴的两类核心例子。
 
-### 18.4.2 $\infty$-Topos、$\infty$-层、$\infty$-Giraud 刻画与单价对象分类子
+### 18.4.2 $\infty$-Topos、$\infty$-层、$\infty$-Giraud 刻画与单值对象分类子
 
 正如第 11 章将集合论升维为 1-层与 Grothendieck Topos、第 16 章将层升维为满足余圈下降的叠（1-截断），在 $(\infty, 1)$-范畴层面，将层取值于空间 $\infty$-范畴 $\mathcal{S}$（$\infty$-群胚）便得到 Lurie 的**$\infty$-Topos** 理论，并最终闭合第 16 章所预告的“HoTT 与 $\infty$-Topos 语义桥梁”。
 
@@ -321,14 +321,14 @@ $\mathbf{qCat}$、$\mathbf{CSS}$、Segal 范畴与笛卡尔纤维化宇宙均满
 > 2. **余积不交性**：$\mathcal{X}$ 中所有小余积皆不交（对 $i \neq j$ 有 $X_i \times_{\coprod X_k} X_j \simeq \emptyset$）；
 > 3. **群胚对象有效性**：$\mathcal{X}$ 中每个**群胚对象** $U_\bullet : N(\mathbf{\Delta})^{\mathrm{op}} \to \mathcal{X}$ 都是**有效的**——即 $U_\bullet$ 恰为其几何实现（余极限）$U_0 \to |U_\bullet| = \operatorname{colim}_{\mathbf{\Delta}^{\mathrm{op}}} U_\bullet$ 的 \v{C}ech 神经（将 1-Topos 中的有效等价关系升维至 $\infty$-群胚）。
 
-> [!IMPORTANT] 命题 18.23（$\infty$-Topos 中的单价对象分类子 $\mathcal{U}_\kappa$）
+> [!IMPORTANT] 命题 18.23（$\infty$-Topos 中的单值对象分类子 $\mathcal{U}_\kappa$）
 > 在 1-Topos 中，子对象分类子 $\Omega$ 分类单态射（$(-1)$-截断态射）。在任意 $\infty$-Topos $\mathcal{X}$ 中，对每个足够大的正则基数 $\kappa$，存在**对象分类子**（object classifier）$\mathcal{U}_\kappa \in \mathcal{X}$ 连同万有族 $\tilde{\mathcal{U}}_\kappa \to \mathcal{U}_\kappa$，使得对任意对象 $X \in \mathcal{X}$，沿万有族拉回诱导出空间等价：
 >
 > $$
 > \mathrm{Map}_{\mathcal{X}}(X, \mathcal{U}_\kappa) \;\xrightarrow{\;\sim\;}\; (\mathcal{X}/X)^{\simeq}_{\kappa}
 > $$
 >
->   （右端为 $X$ 上相对 $\kappa$-紧态射构成的极大 $\infty$-群胚，即高阶纤维丛/依值类型族）。更重要的是，万有族 $\tilde{\mathcal{U}}_\kappa \to \mathcal{U}_\kappa$ 自动满足**单价性**（univalence）：两个纤维之间的等价空间与底空间 $\mathcal{U}_\kappa$ 上的路径空间等价。由此（取强不可达基数 $\kappa$ 以保证宇宙对 $\Pi$-类型封闭，并结合严格化定理），**每一个 Grothendieck $\infty$-Topos 都是配备单价宇宙的同伦类型论（HoTT）的可靠语义模型**。
+>   （右端为 $X$ 上相对 $\kappa$-紧态射构成的极大 $\infty$-群胚，即高阶纤维丛/依值类型族）。更重要的是，万有族 $\tilde{\mathcal{U}}_\kappa \to \mathcal{U}_\kappa$ 自动满足**单值性**（univalence）：两个纤维之间的等价空间与底空间 $\mathcal{U}_\kappa$ 上的路径空间等价。由此（取强不可达基数 $\kappa$ 以保证宇宙对 $\Pi$-类型封闭，并结合严格化定理），**每一个 Grothendieck $\infty$-Topos 都是配备单值宇宙的同伦类型论（HoTT）的可靠语义模型**。
 
 ### 18.4.3 可表示 $\infty$-范畴、对称幺半 $\infty$-范畴与 $(\infty, n)$-范畴展望
 
@@ -353,7 +353,7 @@ $$
 \operatorname{Fun}^{\otimes}\bigl(\mathbf{Bord}_n^{\mathrm{fr}},\, \mathcal{C}\bigr) \;\simeq\; (\mathcal{C}^{\mathrm{fd}})^{\simeq}.
 $$
 
-### 18.4.4 同伦类型论（HoTT）、单价公理与高阶归纳类型
+### 18.4.4 同伦类型论（HoTT）、单值公理与高阶归纳类型
 
 第 9 章的 Curry–Howard–Lambek 对应打通了简单类型论与笛卡尔闭范畴，第 16 章将依值类型接入纤维化。**同伦类型论**（HoTT）在此基础上更进一步：Martin-Löf 依值类型论中的**等式类型**天然构成 $\infty$-群胚的合成语言。
 
@@ -389,7 +389,7 @@ $$
 
 对宇宙 $\mathcal{U}$ 中任意类型 $A, B : \mathcal{U}$，路径归纳给出典范映射 $\mathrm{idtoeqv}_{A,B} : (A =_{\mathcal{U}} B) \to (A \simeq B)$（$\mathrm{refl}_A \mapsto \mathrm{id}_A$）。
 
-> [!NOTE] 定义 18.28（Voevodsky 单价公理（Univalence Axiom））
+> [!NOTE] 定义 18.28（Voevodsky 单值公理（Univalence Axiom））
 > 对任意 $A, B : \mathcal{U}$，映射 $\mathrm{idtoeqv}_{A, B} : (A =_{\mathcal{U}} B) \to (A \simeq B)$ 本身是**等价**，记其逆为 $\mathrm{ua} : (A \simeq B) \to (A =_{\mathcal{U}} B)$，即 $(A =_{\mathcal{U}} B) \simeq (A \simeq B)$。
 
 由此对任意性质 $P : \mathcal{U} \to \mathcal{U}$ 与等价 $e : A \simeq B$，经由 $\mathrm{transport}^P(\mathrm{ua}(e))$ 立得 $P(A) \simeq P(B)$。**“等价结构不可区分”由此成为形式定理**，等价下不保持的“恶”性质在基础层被自然排除。
@@ -410,26 +410,26 @@ $$
 >
 >   借助高阶归纳类型，每个类型 $A$ 皆可作**$n$-截断** $\|A\|_n$（杀掉所有 $> n$ 维同伦信息，左伴随于 $n$-类型子宇宙包含）；特别地，$\|A\|_{-1}$ 给出直觉主义存在量词，$\|A\|_0$ 给出连通分支集合，从而定义带基点类型的**基本群** $\pi_1(A, a_0) \coloneqq \|\Omega(A, a_0)\|_0$（其中 $\Omega(A, a_0) \coloneqq (a_0 =_A a_0)$），其群乘法由路径串联经 $0$-截断诱导给出。
 
-引入允许同时自由生成点与高阶路径的**高阶归纳类型**（HITs）——以圆周 $S^1$（由点构造子 $\mathrm{base} : S^1$ 与路径构造子 $\mathrm{loop} : \mathrm{base} =_{S^1} \mathrm{base}$ 自由生成）为原型——利用单价公理与编码–解码法，无需实数或点集拓扑即可在纯类型论中严格证明代数拓扑的以下基础定理（对照卷五·第 9 章拓扑证法）：
+引入允许同时自由生成点与高阶路径的**高阶归纳类型**（HITs）——以圆周 $S^1$（由点构造子 $\mathrm{base} : S^1$ 与路径构造子 $\mathrm{loop} : \mathrm{base} =_{S^1} \mathrm{base}$ 自由生成）为原型——利用单值公理与编码–解码法，无需实数或点集拓扑即可在纯类型论中严格证明代数拓扑的以下基础定理（对照卷五·第 9 章拓扑证法）：
 
 > [!IMPORTANT] 定理 18.30（圆周基本群 $\pi_1(S^1) \cong \mathbb{Z}$（Encode–Decode 证明））
-> 在配备单价公理与圆周高阶归纳类型 $S^1$ 的同伦类型论中，成立环路空间类型等价 $\Omega(S^1, \mathrm{base}) \simeq \mathbb{Z}$，且该等价将路径串联映为整数加法，从而诱导基本群的群同构 $\pi_1(S^1, \mathrm{base}) \cong \mathbb{Z}$。
+> 在配备单值公理与圆周高阶归纳类型 $S^1$ 的同伦类型论中，成立环路空间类型等价 $\Omega(S^1, \mathrm{base}) \simeq \mathbb{Z}$，且该等价将路径串联映为整数加法，从而诱导基本群的群同构 $\pi_1(S^1, \mathrm{base}) \cong \mathbb{Z}$。
 
-**编码–解码（Encode–Decode）完整证明.** 1. **构造万有覆叠纤维化 $\mathrm{Code} : S^1 \to \mathcal{U}$**：利用 $S^1$ 的递归原理与单价公理 $\mathrm{ua}$，定义
+**编码–解码（Encode–Decode）完整证明.** 1. **构造万有覆叠纤维化 $\mathrm{Code} : S^1 \to \mathcal{U}$**：利用 $S^1$ 的递归原理与单值公理 $\mathrm{ua}$，定义
     
 $$
 \mathrm{Code}(\mathrm{base}) \coloneqq \mathbb{Z}, \qquad
       \mathrm{ap}_{\mathrm{Code}}(\mathrm{loop}) \coloneqq \mathrm{ua}(\mathrm{succ}_\mathbb{Z}),
 $$
 
-    其中 $\mathrm{succ}_\mathbb{Z} : \mathbb{Z} \xrightarrow{\simeq} \mathbb{Z}$ 为后继等价 $n \mapsto n + 1$。由单价计算律得 $\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}, n) = n + 1$ 与 $\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^{-1}, n) = n - 1$。
+    其中 $\mathrm{succ}_\mathbb{Z} : \mathbb{Z} \xrightarrow{\simeq} \mathbb{Z}$ 为后继等价 $n \mapsto n + 1$。由单值计算律得 $\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}, n) = n + 1$ 与 $\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^{-1}, n) = n - 1$。
 2. **编码映射 $\mathrm{encode}$**：对任意 $x : S^1$，定义绕数计算映射
     
 $$
 \mathrm{encode}_x : (\mathrm{base} =_{S^1} x) \to \mathrm{Code}(x), \qquad
       \mathrm{encode}_x(p) \coloneqq \mathrm{transport}^{\mathrm{Code}}(p, 0).
 $$
-3. **解码映射 $\mathrm{decode}$**：借 $S^1$-归纳构造 $\mathrm{decode}_x : \mathrm{Code}(x) \to (\mathrm{base} =_{S^1} x)$：在 $\mathrm{base}$ 处令 $\mathrm{decode}_{\mathrm{base}}(n) \coloneqq \mathrm{loop}^n$（对 $n \ge 0$ 为 $n$ 次串联 $\mathrm{loop}$，对 $n < 0$ 为 $|n|$ 次串联 $\mathrm{loop}^{-1}$）；沿 $\mathrm{loop}$ 的依值路径相干条件（结合单价公理导出的函数外延性）化为验证对一切 $n : \mathbb{Z}$ 均有 $\mathrm{loop}^{n-1} \cdot \mathrm{loop} = \mathrm{loop}^n$，由串联定义与群胚律直接成立。
+3. **解码映射 $\mathrm{decode}$**：借 $S^1$-归纳构造 $\mathrm{decode}_x : \mathrm{Code}(x) \to (\mathrm{base} =_{S^1} x)$：在 $\mathrm{base}$ 处令 $\mathrm{decode}_{\mathrm{base}}(n) \coloneqq \mathrm{loop}^n$（对 $n \ge 0$ 为 $n$ 次串联 $\mathrm{loop}$，对 $n < 0$ 为 $|n|$ 次串联 $\mathrm{loop}^{-1}$）；沿 $\mathrm{loop}$ 的依值路径相干条件（结合单值公理导出的函数外延性）化为验证对一切 $n : \mathbb{Z}$ 均有 $\mathrm{loop}^{n-1} \cdot \mathrm{loop} = \mathrm{loop}^n$，由串联定义与群胚律直接成立。
 4. **双向互逆**：一方面，欲证 $\prod_{x:S^1}\prod_{p:\mathrm{base}=x} \mathrm{decode}_x(\mathrm{encode}_x(p)) = p$，由**路径归纳 $J$**（定义 18.27）只需检验 $x \equiv \mathrm{base},\, p \equiv \mathrm{refl}_{\mathrm{base}}$，而 $\mathrm{decode}_{\mathrm{base}}(\mathrm{encode}_{\mathrm{base}}(\mathrm{refl})) = \mathrm{decode}_{\mathrm{base}}(0) = \mathrm{refl}$ 平凡成立；另一方面，对任意 $n : \mathbb{Z}$，由整数归纳（$n = 0$ 及 $\pm 1$ 步进）结合 $\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^{\pm 1}, k) = k \pm 1$ 立得 $\mathrm{encode}_{\mathrm{base}}(\mathrm{loop}^n) = n$。
 5. **群同构验证**：在 $\mathrm{base}$ 处固定任意 $m : \mathbb{Z}$，对 $n : \mathbb{Z}$ 施整数归纳验证 $\mathrm{decode}_{\mathrm{base}}(m + n) = \mathrm{decode}_{\mathrm{base}}(m) \cdot \mathrm{decode}_{\mathrm{base}}(n)$。当 $n = 0$ 时，由路径串联右单位律即有 $\mathrm{loop}^m = \mathrm{loop}^m \cdot \mathrm{refl}_{\mathrm{base}}$；利用第 3 步的 $\mathrm{loop}^{k-1} \cdot \mathrm{loop} = \mathrm{loop}^k$（两端右并 $\mathrm{loop}^{-1}$ 即得 $\mathrm{loop}^{k-1} = \mathrm{loop}^k \cdot \mathrm{loop}^{-1}$）与路径串联结合律，归纳步 $n \mapsto n \pm 1$ 立即给出
     
@@ -444,7 +444,7 @@ $$
   故 $(\mathrm{base} =_{S^1} \mathrm{base}) \simeq \mathbb{Z}$ 为保持乘法与单位元的等价；又因 $\mathbb{Z}$ 是 $0$-类型（`hSet`），$0$-截断映射 $\Omega(S^1, \mathrm{base}) \to \|\Omega(S^1, \mathrm{base})\|_0$ 本身已是等价，由此即得群同构 $\pi_1(S^1, \mathrm{base}) = \|\Omega(S^1, \mathrm{base})\|_0 \cong \mathbb{Z}$。 $\blacksquare$
 
 > [!WARNING] 高阶范畴论三大认知陷阱
-> 1. **“恶”性质**（evil）**与等价不变性**：在 2-与 $\infty$-范畴中，**0-胞只谈等价，1-胞只谈可逆 2-胞**。断言“对象恰有 1 个”或“两函子严格相等”皆属等价下不保持的**“恶”性质**（evil）；合法高阶定义必具等价不变性，单价公理则从基础层排除了此类性质。
+> 1. **“恶”性质**（evil）**与等价不变性**：在 2-与 $\infty$-范畴中，**0-胞只谈等价，1-胞只谈可逆 2-胞**。断言“对象恰有 1 个”或“两函子严格相等”皆属等价下不保持的**“恶”性质**（evil）；合法高阶定义必具等价不变性，单值公理则从基础层排除了此类性质。
 > 2. **混淆“双范畴”与“二重范畴”**：双范畴（bicategory）是仅有一类 1-胞与球形 2-胞的弱 2-范畴；二重范畴（double category）同时拥有紧/松两类 1-胞与方形 2-胞。在 $\mathbb{S}\mathbf{pan}$、$\mathbb{C}\mathbf{ospan}$、$\mathbb{P}\mathbf{rof}$ 与 $\mathbb{R}\mathbf{ing}$ 中若退化为双范畴，将丢失紧态射方向与装备结构。
 > 3. **内号角与外号角的本质分野**：$\Lambda^1[2]$ 给定 $f, g$，填补仅给出复合 $h \simeq g \circ f$；而外号角 $\Lambda^0[2]$ 取 $0 \to 1$ 为 $f : x \to y$、$0 \to 2$ 为 $\mathrm{id}_x$，填补必给出左逆 $g$ 使 $g \circ f \simeq \mathrm{id}_x$（$\Lambda^2[2]$ 给出右逆）。故**仅填内号角得 $(\infty, 1)$-范畴，放开外号角则令一切 1-态射可逆而坍缩为 Kan 复形**。
 
@@ -560,7 +560,7 @@ lawAssoc :: Id a b -> Id b c -> Id c d -> Bool
 lawAssoc p q r = concatP (concatP p q) r == concatP p (concatP q r)
 ```
 
-  注：Haskell GADT 隐含 UIP（$K$-公理），使 `Id a a` 仅有 `Refl`；HoTT 舍弃 $K$-公理并引入单价与 HITs，才得以构造如 $\pi_1(S^1) \simeq \mathbb{Z}$ 的高阶同伦群。
+  注：Haskell GADT 隐含 UIP（$K$-公理），使 `Id a a` 仅有 `Refl`；HoTT 舍弃 $K$-公理并引入单值与 HITs，才得以构造如 $\pi_1(S^1) \simeq \mathbb{Z}$ 的高阶同伦群。
 
 ——
 
@@ -570,7 +570,7 @@ lawAssoc p q r = concatP (concatP p q) r == concatP p (concatP q r)
 > 1. **第一维（普遍性与骨架：第 1–5 章）**：以泛性质、函子、自然变换、米田引理与（余）极限透视构造背后的唯一骨架；
 > 2. **第二维（伴随、计算与逻辑：第 6–9 章、第 11 章）**：以伴随、单子/余单子、Kan 扩张、CCC 与 Topos 连接函数式抽象与直觉主义逻辑；
 > 3. **第三维（代数、张量与超范畴：第 10 章、第 12–15 章）**：以阿贝尔范畴、幺半弦图、丰富/超范畴、算畴与 ACT 衔接同调、量子与开放系统；
-> 4. **第四维（纤维化、同伦与高阶：第 16–18 章）**：沿纤维化、依值类型、导出与模型范畴升维，在二重/$\infty$-范畴与单价 HoTT 中将“等价即相等”确立为基本公理。
+> 4. **第四维（纤维化、同伦与高阶：第 16–18 章）**：沿纤维化、依值类型、导出与模型范畴升维，在二重/$\infty$-范畴与单值 HoTT 中将“等价即相等”确立为基本公理。
 >
 >   上述四条主线贯通代数、几何、拓扑、理论物理与程序设计语言，也是后续各卷（分析、代数、几何、计算理论与计算数学）共同使用的结构语言。
 

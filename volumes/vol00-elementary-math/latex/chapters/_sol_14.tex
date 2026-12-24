@@ -1,0 +1,137 @@
+% _sol_14.tex — 第零卷第 14 章参考解答
+
+\section*{第 14 章}
+
+\begin{solution}[14.1]
+  记两次独立阳性结果为 $+_1, +_2$。将第一次检测后的后验概率作为第二次的新先验：$\Prob(D \mid +_1) = \frac{1}{6}$，$\Prob(D^c \mid +_1) = \frac{5}{6}$。再次套用 Bayes 定理：
+  \[
+    \Prob(D \mid +_1, +_2)
+    = \frac{0.99 \cdot \frac{1}{6}}{0.99 \cdot \frac{1}{6} + 0.05 \cdot \frac{5}{6}}
+    = \frac{0.99}{0.99 + 0.25}
+    = \frac{99}{124} \approx 79.84\%.
+  \]
+  （也可一次联合代入：$\frac{0.99^2 \times 0.01}{0.99^2 \times 0.01 + 0.05^2 \times 0.99} = \frac{0.99}{0.99 + 0.25} = \frac{99}{124}$。一次阳性尚不足 $17\%$，连续两次独立阳性才跃升至约 $80\%$。）
+\end{solution}
+
+\begin{solution}[14.2]
+  \textbf{(a) 赠券收集期望}：记集齐全部 $n$ 种赠券的总盒数为 $T = T_1 + T_2 + \cdots + T_n$，其中 $T_k$ 是已经集齐 $k - 1$ 种之后、首次买到第 $k$ 种新赠券所额外购买的盒数。每次购买独立命中“尚未集齐的那 $n - k + 1$ 种”的概率为 $p_k = \frac{n - k + 1}{n}$，故 $T_k \sim \mathrm{Geom}(p_k)$，其期望为 $\E[T_k] = \frac{1}{p_k} = \frac{n}{n - k + 1}$。由期望线性性（倒序重标号 $j = n - k + 1$）：
+  \[
+    \E[T] = \sum_{k=1}^n \E[T_k] = \sum_{k=1}^n \frac{n}{n - k + 1} = n\sum_{j=1}^n \frac{1}{j} = n H_n.
+  \]
+
+  \textbf{(b) 零协方差但不独立}：$X$ 等可能取 $-1, 0, 1$，故 $\E[X] = 0$，且 $X Y = X^3 = X$，从而 $\E[XY] = \E[X] = 0$。于是
+  \[
+    \Cov(X, Y) = \E[XY] - \E[X]\E[Y] = 0 - 0 \cdot \frac{2}{3} = 0.
+  \]
+  然而两者并不独立：例如 $\Prob(X = 0, Y = 1) = 0$，而 $\Prob(X = 0)\Prob(Y = 1) = \frac{1}{3}\cdot\frac{2}{3} = \frac{2}{9} \neq 0$。
+\end{solution}
+
+\begin{solution}[14.3]
+  \textbf{(a) Poisson 极限定理}：将二项概率按因子重排（设 $n > \max(k, \lambda)$）：
+  \begin{align*}
+    \binom{n}{k}\left(\frac{\lambda}{n}\right)^k\left(1 - \frac{\lambda}{n}\right)^{n-k}
+    &= \frac{\lambda^k}{k!} \cdot \frac{n(n - 1)\cdots(n - k + 1)}{n^k} \cdot \left(1 - \frac{\lambda}{n}\right)^n \cdot \left(1 - \frac{\lambda}{n}\right)^{-k}.
+  \end{align*}
+  令 $n \to \infty$，逐项取极限：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\frac{n(n - 1)\cdots(n - k + 1)}{n^k} = \prod_{j=0}^{k-1}\left(1 - \frac{j}{n}\right) \to 1$（固定 $k$ 项有限乘积）；
+    \item $\left(1 - \frac{\lambda}{n}\right)^n \to e^{-\lambda}$；
+    \item $\left(1 - \frac{\lambda}{n}\right)^{-k} \to 1^{-k} = 1$。
+  \end{itemize}
+  三者相乘即得极限 $e^{-\lambda}\frac{\lambda^k}{k!}$。
+
+  \textbf{(b) 指数分布无记忆性}：由密度 $f(x) = \lambda e^{-\lambda x}$（$x \ge 0$）积分得生存函数 $\Prob(T > t) = \int_t^\infty \lambda e^{-\lambda x}\,\dd x = e^{-\lambda t}$。因 $\{T > s + t\} \subseteq \{T > s\}$，条件概率为
+  \[
+    \Prob(T > s + t \mid T > s)
+    = \frac{\Prob(T > s + t)}{\Prob(T > s)}
+    = \frac{e^{-\lambda(s + t)}}{e^{-\lambda s}}
+    = e^{-\lambda t} = \Prob(T > t).
+  \]
+\end{solution}
+
+\begin{solution}[14.4]
+  \textbf{(a) Bessel 修正无偏性}：将 $X_i - \mu = (X_i - \bar{X}) + (\bar{X} - \mu)$ 平方求和：
+  \[
+    \sum_{i=1}^n (X_i - \mu)^2 = \sum_{i=1}^n (X_i - \bar{X})^2 + 2(\bar{X} - \mu)\underbrace{\sum_{i=1}^n (X_i - \bar{X})}_{=\,0} + n(\bar{X} - \mu)^2.
+  \]
+  两边取期望，左端为 $n\sigma^2$；右端末项为 $n\Var(\bar{X}) = n\cdot\frac{\sigma^2}{n} = \sigma^2$。移项得
+  \[
+    \E\!\left[\sum_{i=1}^n (X_i - \bar{X})^2\right] = n\sigma^2 - \sigma^2 = (n - 1)\sigma^2.
+  \]
+  两边除以 $n - 1$（$n \ge 2$）即得 $\E[S^2] = \sigma^2$。
+
+  \textbf{(b) Chebyshev 概率下界}：这里 $\mu = 50,\; \sigma = 4$。事件 $X \in (40, 60)$ 等价于 $|X - 50| < 10 = 2.5\sigma$，即取 $k = 2.5$。由 Chebyshev 不等式：
+  \[
+    \Prob(|X - 50| \ge 10) \le \frac{1}{2.5^2} = \frac{1}{6.25} = 0.16,
+  \]
+  故 $\Prob(40 < X < 60) = 1 - \Prob(|X - 50| \ge 10) \ge 1 - 0.16 = 0.84$（至少 $84\%$）。
+\end{solution}
+
+\begin{solution}[14.5]
+  \textbf{(a) 推导 OLS 估计量}：对 $L(\beta_0, \beta_1) = \sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2$ 分别求偏导并置零：
+  \begin{align*}
+    \frac{\partial L}{\partial \beta_0} &= -2\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i) = 0, \\
+    \frac{\partial L}{\partial \beta_1} &= -2\sum_{i=1}^n x_i(y_i - \beta_0 - \beta_1 x_i) = 0.
+  \end{align*}
+  （这两式恰好就是矩阵正规方程 $M^\top(y - M\hat{\beta}) = 0$ 的两个分量，其中 $M$ 的两列为全 $1$ 向量与 $x$。）由第一式得 $\hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x}$。将其代入第二式：
+  \[
+    \sum_{i=1}^n x_i\bigl[(y_i - \bar{y}) - \hat{\beta}_1(x_i - \bar{x})\bigr] = 0.
+  \]
+  利用 $\sum \bar{x}(y_i - \bar{y}) = 0$ 与 $\sum \bar{x}(x_i - \bar{x}) = 0$，将系数 $x_i$ 中心化为 $(x_i - \bar{x})$，立得
+  \[
+    \hat{\beta}_1 = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^n (x_i - \bar{x})^2} = \frac{s_{xy}}{s_x^2}.
+  \]
+  （$L$ 为关于 $(\beta_0, \beta_1)$ 的凸二次函数，且只要 $x_i$ 不全相等即严格凸，故确为唯一全局极小点。）
+
+  \textbf{(b) 正交分解与 $R^2 = r_{xy}^2$}：注意到 $\hat{y}_i - \bar{y} = \hat{\beta}_1(x_i - \bar{x})$。由上述正规方程两式直接得两条残差正交性：$\sum e_i = 0$ 且 $\sum x_i e_i = 0$，从而 $\sum (\hat{y}_i - \bar{y}) e_i = \hat{\beta}_1 \sum (x_i - \bar{x}) e_i = 0$。展开 $y_i - \bar{y} = (\hat{y}_i - \bar{y}) + e_i$ 并平方求和，交叉项为零：
+  \[
+    \underbrace{\sum_{i=1}^n (y_i - \bar{y})^2}_{\mathrm{SST}}
+    = \underbrace{\sum_{i=1}^n (\hat{y}_i - \bar{y})^2}_{\mathrm{SSR}}
+    + \underbrace{\sum_{i=1}^n e_i^2}_{\mathrm{SSE}}.
+  \]
+  再代入 $\hat{y}_i - \bar{y} = \hat{\beta}_1(x_i - \bar{x})$：
+  \[
+    R^2 = \frac{\mathrm{SSR}}{\mathrm{SST}}
+        = \frac{\hat{\beta}_1^2 \sum(x_i - \bar{x})^2}{\sum(y_i - \bar{y})^2}
+        = \frac{\bigl[\sum(x_i - \bar{x})(y_i - \bar{y})\bigr]^2}{\sum(x_i - \bar{x})^2 \sum(y_i - \bar{y})^2}
+        = r_{xy}^2.
+  \]
+\end{solution}
+
+\begin{solution}[14.6]
+  下面 Python（NumPy）脚本依次模拟 Monty Hall 策略、$n = 10$ 赠券收集期望与指数分布的中心极限定理标准化分布。
+\begin{pythoncode}
+import math, numpy as np
+
+rng = np.random.default_rng(7)
+
+# (a) Monty Hall 模拟 50000 次
+N = 50000
+car = rng.integers(0, 3, size=N)
+pick = rng.integers(0, 3, size=N)
+# 若首次选对则不换赢; 若首次选错则换门必赢 (主持人排除另一只羊)
+stay_win = float(np.mean(pick == car))
+switch_win = float(np.mean(pick != car))
+print(f"Monty Hall: stay={stay_win:.4f} (1/3), switch={switch_win:.4f} (2/3)")
+
+# (b) 赠券收集 n=10, 重复 10000 次
+n_coupons, trials = 10, 10000
+totals = []
+for _ in range(trials):
+    seen = 0
+    draws = 0
+    while seen < (1 << n_coupons) - 1:
+        seen |= 1 << int(rng.integers(0, n_coupons))
+        draws += 1
+    totals.append(draws)
+theory = n_coupons * sum(1.0 / k for k in range(1, n_coupons + 1))
+print(f"Coupon n=10: sim mean={np.mean(totals):.3f}, theory n*H_n={theory:.3f}")
+
+# (c) Exp(1) CLT (m=40, 20000 次)
+samples = rng.exponential(scale=1.0, size=(20000, 40))
+z = (np.mean(samples, axis=1) - 1.0) / (1.0 / math.sqrt(40.0))
+cov95 = float(np.mean(np.abs(z) <= 1.96))
+print(f"Exp(1) CLT: mean={np.mean(z):+.4f}, std={np.std(z):.4f}, P(|z|<=1.96)={cov95:.4f}")
+\end{pythoncode}
+  运行结果显示：Monty Hall 不换胜率稳定在 $0.333$ 附近、换门胜率在 $0.667$ 附近；$n = 10$ 种赠券的平均集齐盒数接近理论值 $10 H_{10} \approx 29.290$；$40$ 个偏斜指数分布样本的标准化均值呈现均值约 $0$、标准差约 $1$、落入 $[-1.96, 1.96]$ 比例约 $0.95$ 的正态特征。
+\end{solution}

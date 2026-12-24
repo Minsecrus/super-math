@@ -159,7 +159,7 @@
 - **homology** — 同调
 - **homotopy levels ($h$-levels) and $n$-truncation** — 同伦层级（$h$-levels）与 $n$-截断
 - **homotopy limit / colimit** — 同伦极限 / 余极限
-- **Homotopy Type Theory / Univalence Axiom** — 同伦类型论与单价公理
+- **Homotopy Type Theory / Univalence Axiom** — 同伦类型论与单值公理
 - **horizontal composition** — 水平复合
 - **hyperdoctrine** — 超教义（Hyperdoctrine）
 - **hypergraph category** — 超图范畴
@@ -221,7 +221,7 @@
 
 ## O
 
-- **object classifier (univalent)** — 单价对象分类子
+- **object classifier (univalent)** — 单值对象分类子
 - **opposite category** — 对偶范畴
 - **orthogonal factorization system (OFS)** — 正交分解系统
 

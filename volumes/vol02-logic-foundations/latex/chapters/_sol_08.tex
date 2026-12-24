@@ -1,0 +1,138 @@
+% _sol_08.tex — 第二卷第 8 章习题全解
+
+\section*{第~8 章\texorpdfstring{\quad}{ }ZFC 公理、序数/基数算术与可构造宇宙 \texorpdfstring{$L$}{L}}
+
+\begin{solution}[\ref{ex:ch8-1}]
+  反设存在序列 $x:\omega\to V$ 满足对所有 $n\in\omega$ 均有 $x(n+1)\in x(n)$。由替换公理（作用在无穷集 $\omega$ 与函数 $n\mapsto x(n)$ 上），像集
+  \[
+    S \;\coloneqq\; \{x(n) : n\in\omega\}
+  \]
+  是一个非空集合（因 $x(0)\in S$）。应用基础公理于 $S$，必存在元素 $y\in S$ 使得 $y\cap S = \emptyset$。按 $S$ 的定义，存在 $k\in\omega$ 使 $y = x(k)$。但此时 $x(k+1)$ 既属于 $S$ 又属于 $x(k)=y$，故 $x(k+1)\in y\cap S$，与 $y\cap S=\emptyset$ 矛盾。因此 ZF 中不存在无穷递降 $\in$-链。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-2}]
+  \textbf{(1) 左分配律}：固定 $\alpha,\beta$，对序数 $\gamma$ 作超限归纳。
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\gamma=0$：$\alpha\cdot(\beta+0)=\alpha\cdot\beta=\alpha\cdot\beta+0=\alpha\cdot\beta+\alpha\cdot 0$。
+    \item 后继 $\gamma=\delta+1$：利用加法结合律与归纳假设，
+    \[
+      \alpha\cdot(\beta+(\delta+1)) = \alpha\cdot((\beta+\delta)+1) = \alpha\cdot(\beta+\delta)+\alpha = (\alpha\cdot\beta+\alpha\cdot\delta)+\alpha = \alpha\cdot\beta+(\alpha\cdot\delta+\alpha) = \alpha\cdot\beta+\alpha\cdot(\delta+1).
+    \]
+    \item 极限 $\gamma=\lambda$：因 $\beta+\lambda=\sup_{\delta<\lambda}(\beta+\delta)$ 且 $\alpha\cdot(-)$ 与 $(\alpha\cdot\beta)+(-)$ 均在极限处连续，
+    \[
+      \alpha\cdot(\beta+\lambda)=\sup_{\delta<\lambda}\alpha\cdot(\beta+\delta)=\sup_{\delta<\lambda}(\alpha\cdot\beta+\alpha\cdot\delta)=\alpha\cdot\beta+\sup_{\delta<\lambda}(\alpha\cdot\delta)=\alpha\cdot\beta+\alpha\cdot\lambda.
+    \]
+  \end{itemize}
+  \textbf{(2) 具体计算与右分配律反例}：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $(\omega+1)\cdot\omega = \sup_{n<\omega} (\omega+1)\cdot n$。由有限归纳得 $(\omega+1)\cdot 1=\omega+1$，若 $(\omega+1)\cdot n = \omega\cdot n + 1$（$n\ge 1$），则 $(\omega+1)\cdot(n+1)=(\omega\cdot n+1)+(\omega+1)=\omega\cdot n+(1+\omega)+1=\omega\cdot n+\omega+1=\omega\cdot(n+1)+1$。取上确界得 $(\omega+1)\cdot\omega = \sup_{n<\omega}(\omega\cdot n+1) = \omega^2$。
+    \item $\omega\cdot(\omega+1) = \omega\cdot\omega + \omega = \omega^2 + \omega$。
+    \item $\omega\cdot\omega + 1\cdot\omega = \omega^2 + \omega$。
+  \end{itemize}
+  由于 $(\omega+1)\cdot\omega = \omega^2 < \omega^2+\omega = \omega\cdot\omega + 1\cdot\omega$，右分配律失败。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-3}]
+  \textbf{(a) 交集封闭性}：设 $\gamma<\kappa$ 且 $\{C_\xi\}_{\xi<\gamma}$ 为 $\kappa$ 中 Club 集族，令 $C\coloneqq\bigcap_{\xi<\gamma} C_\xi$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{闭性}：设极限序数 $\alpha<\kappa$ 满足 $\sup(C\cap\alpha)=\alpha$。因 $C\subseteq C_\xi$，对每个 $\xi<\gamma$ 均有 $\sup(C_\xi\cap\alpha)=\alpha$；由 $C_\xi$ 闭得 $\alpha\in C_\xi$，故 $\alpha\in C$。
+    \item \emph{无界性}：任给 $\beta_0<\kappa$，用递归构造递增序列 $\{\beta_n\}_{n<\omega}$：给定 $\beta_n<\kappa$，对每个 $\xi<\gamma$ 选出 $c_{n,\xi}\in C_\xi$ 使 $c_{n,\xi}>\beta_n$（因 $C_\xi$ 无界）。由于 $\gamma<\kappa$ 且 $\kappa$ 正则，令 $\beta_{n+1}\coloneqq\sup_{\xi<\gamma} c_{n,\xi} < \kappa$。再因 $\operatorname{cf}(\kappa)=\kappa>\omega$，极限 $\beta\coloneqq\sup_{n<\omega}\beta_n < \kappa$。对每个 $\xi<\gamma$，序列 $\{c_{n,\xi}\}_{n<\omega}\subseteq C_\xi\cap\beta$ 严格交替夹逼于 $\{\beta_n\}$ 间，故 $\sup(C_\xi\cap\beta)=\beta$；由 $C_\xi$ 闭得 $\beta\in C_\xi$，从而 $\beta\in C$ 且 $\beta>\beta_0$。
+  \end{itemize}
+  \textbf{(b) 对角交封闭性}：令 $D\coloneqq\triangle_{\alpha<\kappa} C_\alpha=\{\beta<\kappa:\forall\alpha<\beta,\,\beta\in C_\alpha\}$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{闭性}：设极限序数 $\lambda<\kappa$ 满足 $\sup(D\cap\lambda)=\lambda$。任取 $\alpha<\lambda$，则 $\{\beta\in D : \alpha<\beta<\lambda\}$ 在 $\lambda$ 中无界；每个这样的 $\beta$ 均满足 $\beta\in C_\alpha$，故 $\sup(C_\alpha\cap\lambda)=\lambda$，由 $C_\alpha$ 闭得 $\lambda\in C_\alpha$。对一切 $\alpha<\lambda$ 皆成立，故 $\lambda\in D$。
+    \item \emph{无界性}：任给 $\beta_0<\kappa$，递归令 $\beta_{n+1}$ 为高于 $\beta_n$ 且同时落入 $\bigcap_{\alpha<\beta_n} C_\alpha$ 的序数（由 (a) 该交集无界且 $\beta_n<\kappa$）。令 $\beta\coloneqq\sup_{n<\omega}\beta_n<\kappa$（因 $\kappa$ 不可数正则）。对任一 $\alpha<\beta$，必存在 $N$ 使 $\alpha<\beta_N$，则对所有 $n\ge N$ 有 $\beta_{n+1}\in C_\alpha$，从而 $\sup(C_\alpha\cap\beta)=\beta$，故 $\beta\in C_\alpha$。于是 $\beta\in D$ 且 $\beta>\beta_0$。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-4}]
+  假设某无限基数 $\mu$ 满足 $\operatorname{cf}(\mu)=\omega$，即存在严格递增共尾序列 $\mu_0<\mu_1<\cdots<\mu$ 使得 $\mu=\sup_{n<\omega}\mu_n$。令 $\kappa_n\coloneqq\mu_n$ 与 $\lambda_n\coloneqq\mu$（$\forall n<\omega$），则 $\kappa_n<\lambda_n$。由 K\"onig 不等式（定理~\ref{thm:ch8-konig}），
+  \[
+    \mu \;=\; \sup_{n<\omega}\mu_n \;\le\; \sum_{n<\omega}\mu_n \;<\; \prod_{n<\omega}\mu \;=\; \mu^{\aleph_0}.
+  \]
+  若假设 $2^{\aleph_0}=\mu$，则代入上式得
+  \[
+    2^{\aleph_0} \;=\; \mu \;<\; \mu^{\aleph_0} \;=\; (2^{\aleph_0})^{\aleph_0} \;=\; 2^{\aleph_0\cdot\aleph_0} \;=\; 2^{\aleph_0},
+  \]
+  导出矛盾。因此 $2^{\aleph_0}$ 不可能等于任何共尾性为 $\omega$ 的基数。特别地，因为 $\aleph_\omega=\sup_{n<\omega}\aleph_n$ 且 $\aleph_{\omega_1+\omega}=\sup_{n<\omega}\aleph_{\omega_1+n}$ 的共尾性皆为 $\omega$，故 $2^{\aleph_0}\neq\aleph_\omega$ 且 $2^{\aleph_0}\neq\aleph_{\omega_1+\omega}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-5}]
+  假设 $\mathrm{ZF}+(V=L)$（从而 AC 亦成立）。固定任意无限基数 $\kappa$，显然 $2^\kappa\ge\kappa^+$；以下证 $2^\kappa\le\kappa^+$，更具体地证明 $\mathcal{P}(\kappa)\subseteq L_{\kappa^+}$。
+
+  任取子集 $a\subseteq\kappa$。$a\in L_{\kappa^+}$ 正是要证的结论，不可预先假设；由 $V=L$，把反射原理用于层级 $\{L_\beta\}$，可取极限序数 $\theta>\kappa$ 使 $a\in L_\theta$ 且 $L_\theta\models T_0$（$T_0$ 为凝聚引理所用的有限 ZF 片段）。
+
+  令 $X\coloneqq\kappa\cup\{a\}\subseteq L_\theta$。对 $(L_\theta,\in)$ 的每条公式 $\exists y\,\varphi(y,\vec x)$ 配备 Skolem 函数（取 $<_L$-最小见证元），令 $M\prec L_\theta$ 为包含 $X$ 的最小初等子结构。因语言 $\mathcal{L}_\in$ 可数且 $|X|=\kappa\ge\aleph_0$，向下 L\"owenheim--Skolem 估计给出
+  \[
+    |M| \;=\; \max(|X|,\aleph_0) \;=\; \kappa.
+  \]
+  应用凝聚引理（引理~\ref{lem:ch8-condensation}）：$M$ 的 Mostowski 坍缩 $\pi:(M,\in)\cong (N,\in)$ 必有 $N=L_\alpha$ 对某个序数 $\alpha$ 成立。
+
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{验证 $\pi\upharpoonright\kappa=\mathrm{id}$}：因 $\kappa$ 是传递集且 $\kappa\subseteq M$，对 $\beta<\kappa$ 按超限归纳：假设对一切 $\gamma<\beta$ 有 $\pi(\gamma)=\gamma$。因 $\beta\subseteq\kappa\subseteq M$，按 Mostowski 递归定义得 $\pi(\beta)=\{\pi(\gamma):\gamma\in M\cap\beta\}=\{\gamma:\gamma<\beta\}=\beta$。
+    \item \textbf{验证 $\pi(a)=a$}：由于 $a\subseteq\kappa\subseteq M$，有 $\pi(a)=\{\pi(\gamma):\gamma\in M\cap a\}=\{\gamma:\gamma\in a\}=a$。从而 $a=\pi(a)\in L_\alpha$。
+    \item \textbf{验证 $\alpha<\kappa^+$}：因为 $\alpha = L_\alpha\cap\mathrm{Ord} \subseteq L_\alpha$ 且 $\pi$ 为双射，有 $|\alpha|\le |L_\alpha| = |M| = \kappa < \kappa^+$。因 $\kappa^+$ 是初始序数，故 $\alpha < \kappa^+$，于是 $a\in L_\alpha\subseteq L_{\kappa^+}$。
+  \end{itemize}
+  因 $a\subseteq\kappa$ 任意，得 $\mathcal{P}(\kappa)\subseteq L_{\kappa^+}$。又对任意无限序数 $\beta$ 有 $|L_\beta|=|\beta|$，故
+  \[
+    2^\kappa \;=\; |\mathcal{P}(\kappa)| \;\le\; |L_{\kappa^+}| \;=\; |\kappa^+| \;=\; \kappa^+.
+  \]
+  结合 Cantor 定理 $\kappa^+\le 2^\kappa$，即得 $2^\kappa = \kappa^+$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-6}]
+  下面 Python 脚本实现 \texttt{mostowski\_collapse(nodes, edges)}：通过入度拓扑排序检验良基性（有环则报错），逐层验证外延性（前驱像集合唯一），计算 Mostowski 坍缩的规范集合记号与 Ackermann 编码，并分别测试 $4$-链与非外延反例。
+\begin{pythoncode}
+from collections import deque
+
+def mostowski_collapse(nodes, edges):
+    preds = {u: set() for u in nodes}
+    succs = {u: set() for u in nodes}
+    indeg = {u: 0 for u in nodes}
+    for u, v in edges:  # u E v
+        preds[v].add(u)
+        succs[u].add(v)
+        indeg[v] += 1
+    # Topological sort checks well-foundedness for finite directed graphs
+    q = deque([u for u in nodes if indeg[u] == 0])
+    order = []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in succs[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                q.append(v)
+    if len(order) != len(nodes):
+        raise ValueError("Relation is not well-founded (contains a cycle).")
+    # Check extensionality: distinct nodes must have distinct predecessor sets
+    seen = {}
+    for u in nodes:
+        key = frozenset(preds[u])
+        if key in seen:
+            raise ValueError(f"Relation is not extensional: {seen[key]} and {u} share predecessors.")
+        seen[key] = u
+    # Compute collapse, Ackermann code, and von Neumann set notation
+    ack = {}
+    txt = {}
+    for u in order:
+        children = sorted(preds[u], key=lambda x: ack[x])
+        ack[u] = sum(1 << ack[c] for c in children)
+        txt[u] = "{" + ", ".join(txt[c] for c in children) + "}"
+    return ack, txt
+
+# Test 1: 4-element strict chain (represents ordinal 4 = {0,1,2,3})
+nodes = ["a", "b", "c", "d"]
+edges = [(nodes[i], nodes[j]) for i in range(4) for j in range(i + 1, 4)]
+ack, txt = mostowski_collapse(nodes, edges)
+for u in nodes:
+    print(f"{u}: ack={ack[u]}, set={txt[u]}")
+
+# Test 2: non-extensional example (two distinct leaves with no predecessors)
+try:
+    mostowski_collapse(["x", "y"], [])
+except ValueError as e:
+    print("Rejected non-extensional graph:", e)
+\end{pythoncode}
+  运行输出确认 $4$-链坍缩为 $0=\emptyset, 1=\{\emptyset\}, 2=\{\emptyset,\{\emptyset\}\}, 3=\{0,1,2\}$（对应 Ackermann 码 $0,1,3,11$，其中 $11=2^0+2^1+2^3$），并正确拒绝了具两个无前驱孤立点的非外延图。
+\end{solution}

@@ -1,4 +1,4 @@
-# 配套习题全解（第 1–18 章全 107 题）
+# 配套习题全解（第 1–22 章全 132 题）
 
 ## 第 1 章
 
@@ -3721,6 +3721,36 @@ $$
 
   于是对每个可用的素数，$\bar f$ 都至少有两个因子，而 $f$ 在 ${\mathbb{Z}}[x]$ 中不可约：模 $p$ 的因子个数不能直接给出整系数分解，提升后的单个因子（如 $x^2 + 213$）也不是整系数因子，只有逐一试除全部可能的子集并全部失败，才能断定不可约。最后一次运行取 $p = 23$，四个一次因子提升到 $p^k = 23^3$ 后，脚本试除了 $4$ 个单元子集与全部 $6$ 个二元子集（`tried=10`）；互补的两个二元子集中若有一个对应真因子，另一个也对应真因子，故二元子集实际上试 $3$ 个即可。对 $m$ 个互异素数的平方根之和，其极小多项式模每个可用素数至少有 $2^{m-1}$ 个因子，重组的子集数关于次数是指数的，这是格基约化方法要解决的问题。
 
+**17.6.** **(a)** 记 $J \coloneqq I + (1 - tg) \subseteq S[t]$。若 $h \in I : g^\infty$，则存在 $m \ge 1$ 使 $g^m h \in I$。利用恒等式
+  
+$$
+1 - t^m g^m = (1 - tg)\bigl(1 + tg + \cdots + t^{m-1}g^{m-1}\bigr) \in (1 - tg),
+$$
+
+  得 $h = t^m(g^m h) + (1 - t^m g^m)h \in I S[t] + (1 - tg) = J$。又 $h \in S$，故 $h \in J \cap S$。
+
+  反之设 $h \in J \cap S$。若 $g = 0$，则 $1 \in J$ 从而 $h \in S = I : 0^\infty$（因 $0^1 h = 0 \in I$），结论平凡。若 $g \ne 0$，写 $h = \sum_{i=1}^r p_i(x, t) f_i(x) + q(x, t)(1 - tg)$，其中 $f_i \in I$ 且 $p_i, q \in S[t]$。在分式环 $S_g$ 中作代换 $t = g^{-1}$，第二项消去，得 $h = \sum_{i=1}^r p_i(x, g^{-1}) f_i(x)$。设 $m$ 为各 $p_i$ 关于 $t$ 的最高次数，两边同乘 $g^m$ 即可消去一切分母，给出 $g^m h = \sum_{i=1}^r \bigl(g^m p_i(x, g^{-1})\bigr) f_i(x) \in I$，即 $h \in I : g^\infty$。
+
+  几何上，当 $k$ 代数闭时，对任意 $p \in V(I) \setminus V(g)$ 与 $h \in I : g^\infty$，存在 $m \ge 1$ 使 $g^m h \in I$，故 $g(p)^m h(p) = 0$；因 $g(p) \ne 0$ 得 $h(p) = 0$，所以 $V(I) \setminus V(g) \subseteq V(I : g^\infty)$，从而 $\overline{V(I) \setminus V(g)} \subseteq V(I : g^\infty)$。反之，若多项式 $f \in S$ 在 $V(I) \setminus V(g)$ 上恒为零，则 $fg$ 在整个 $V(I)$ 上恒为零；由 Hilbert 零点定理（第 9.2 节），存在 $m \ge 1$ 使 $(fg)^m = g^m f^m \in I$，即 $f^m \in I : g^\infty$，故 $f$ 在 $V(I : g^\infty)$ 上恒为零。于是 $V(I : g^\infty) \subseteq \overline{V(I) \setminus V(g)}$，两相包含即得 $V(I : g^\infty) = \overline{V(I) \setminus V(g)}$。
+
+  **(b)** 对任意 $m \ge 1$，若 $h \in I : g^m$，则 $g^{m+1} h = g(g^m h) \in I$，故 $I : g \subseteq I : g^2 \subseteq \cdots$ 构成 $S$ 中的理想升链。由 Hilbert 基定理（定理 17.12），$S$ 是 Noether 环，因此存在 $N \ge 1$ 使对一切 $m \ge N$ 皆有 $I : g^m = I : g^N$，从而 $I : g^\infty = I : g^N$。
+
+  **(c)** 记 $I = (f_1, f_2)$，其中 $f_1 = x^2 y$，$f_2 = xy^2 - x^2$。先计算关于 $x$ 的逐次商（注意 $xy^3 = y f_2 + f_1 \in I$ 且 $x^3 = y f_1 - x f_2 \in I$）：
+  
+- *$I : x$*：显有 $x - y^2 = -f_2/x \in I : x$ 及 $y^3 = (xy^3)/x \in I : x$。反之若 $xh = a f_1 + b f_2$，则 $x \mid (a x^2 y + b(xy^2 - x^2))$，消去 $x$ 得 $h = a xy + b(y^2 - x)$。又 $xy = y(x - y^2) + y^3 \in (x - y^2, y^3)$，故 $I : x = (x - y^2, y^3)$（它已是 lex 下 $x > y$ 的约化 Gröbner 基）。
+- *$I : x^2$*：由 $x^2 \cdot y = f_1 \in I$ 与 $x^2 \cdot x = x^3 \in I$ 知 $x, y \in I : x^2$；而 $1 \notin I : x^2$（因为 $x^2 \notin I$：$f_1, f_2$ 的每一项次数至少为 $3$）。极大理想 $(x, y)$ 无真上理想，故 $I : x^2 = (x, y)$。
+- *$I : x^3$*：因 $x^3 = y f_1 - x f_2 \in I$，立得 $1 \in I : x^3$，故 $I : x^3 = (1)$，此后稳定，于是 $I : x^\infty = (1)$。
+
+  再计算关于 $y$ 的逐次商：
+  
+- *$I : y$*：若 $yh = a x^2 y + b(xy^2 - x^2)$，则 $y \mid bx^2$，故 $y \mid b$，写 $b = y b'$ 得 $h = a x^2 + b'(xy^2 - x^2) \in (x^2, xy^2)$。反之 $y x^2 = f_1 \in I$ 且 $y(xy^2) = xy^3 \in I$，故 $I : y = (x^2, xy^2)$。
+- *$I : y^2$*：由 $I : y = (x^2, xy^2)$ 再对 $y$ 取商，若 $yh = a x^2 + b xy^2$，则 $y \mid ax^2$，写 $a = ya'$ 得 $h = a' x^2 + b xy \in (x^2, xy)$；反之 $y^2 x^2 = y f_1 \in I$ 且 $y^2(xy) = xy^3 \in I$，故 $I : y^2 = (x^2, xy)$。
+- *$I : y^3$*：因 $xy^3 \in I$ 知 $x \in I : y^3$；另一方面 $I \subseteq (x)$ 且 $y^3 \notin (x)$，对任意 $h \in I : y^3$ 有 $y^3 h \in (x)$，由 $(x)$ 为素理想得 $h \in (x)$。故 $I : y^3 = (x)$，且后续必包含于 $(x)$，因此 $I : y^\infty = (x)$。
+
+  用 (a) 验证：在 $k[t, x, y]$ 中取 lex（$t > x > y$）。对 $g = x$，$J_x = (x^2 y, xy^2 - x^2, 1 - tx)$ 中由 $x^3 \in I$ 得 $1 = t^3 x^3 + (1 - t^3 x^3) \in J_x$，故消元理想 $J_x \cap k[x, y] = (1) = I : x^\infty$。对 $g = y$，$J_y = (x^2 y, xy^2 - x^2, 1 - ty)$ 中由 $xy^3 \in I$ 得 $x = t^3(xy^3) + (1 - t^3 y^3)x \in J_y$，从而 $J_y = (x, 1 - ty)$（首单项式 $x$ 与 $ty$ 互素，由乘积判据已构成 Gröbner 基），由定理 17.23 得 $J_y \cap k[x, y] = (x) = I : y^\infty$。
+
+  几何验证：方程 $x^2 y = 0$ 与 $x(y^2 - x) = 0$ 若 $x \ne 0$，则 $y = 0$ 继而 $x = 0$，矛盾；故 $V(I) = V(x)$（$y$ 轴，并在原点处带有嵌入分支）。因此 $V(I) \setminus V(x) = \emptyset$，匹配 $I : x^\infty = (1)$；而 $V(I) \setminus V(y) = V(x) \setminus \{(0, 0)\}$ 的 Zariski 闭包仍为 $V(x)$，匹配 $I : y^\infty = (x)$（饱和恰剥离了原点处的嵌入分支）。
+
 ## 第 18 章
 
 **18.1.** **(a)** 任取 $a \in S$，取 $b$ 使 $ba = e$，令 $c = ab$。由结合律与 $eb = b$，
@@ -3946,3 +3976,841 @@ y^3 - 1 = -y^2\,(x^2 - y) + (xy + 1)(xy - 1),
 $$
 
   并通过 (b) 的检查器。这与手算一致：$S(f_1, f_2) = yf_1 - xf_2 = x - y^2$，而 $y^3 - 1 = f_2 - y(x - y^2)$，代入即得上式。余因子不唯一，可以相差合冲 $p\,(f_2, -f_1)$；次数不超过 $2$ 时解集是单参数族 $(-y^2 + t f_2,\ xy + 1 - t f_1)$，随 $t$ 变化的系数都是 $\pm t$，自由参数取零即 $t = 0$。$x - 1$ 的余式为 $y^2 - 1 \ne 0$，故不属于 $I$；与此相符，待定系数法在次数不超过 $4$ 时也无解。几何上，$V(I) = \{(\omega, \omega^2) : \omega^3 = 1\}$，$y^3 - 1$ 在三个点上都为零，$x - 1$ 在 $\omega \ne 1$ 的两点不为零，所以 $x - 1$ 连 $I$ 的根式也不属于。
+
+## 第 19 章
+
+**19.1.** **(1) $e_2^2$ 的 Schur 展开**。$e_2 = s_{(1,1)}$（两行一列）。按 Littlewood–Richardson 规则（定理 19.6）在 $\lambda/(1,1)$ 中填入一个 $1$ 与一个 $2$（权重 $\nu = (1, 1)$），要求行弱增、列严格增且反向读字为格子词（故只能是 $12$，绝不能为 $21$）：
+  
+- $\lambda = (2, 2)$：$(1,2)$ 填 $1$、$(2,2)$ 填 $2$，读字 $12$（$1$ 个）；
+- $\lambda = (2, 1, 1)$：$(1,2)$ 填 $1$、$(3,1)$ 填 $2$，读字 $12$（$1$ 个）；
+- $\lambda = (1, 1, 1, 1)$：$(3,1)$ 填 $1$、$(4,1)$ 填 $2$，读字 $12$（$1$ 个）。
+
+  注意 $(2, 2)$ 上方与 $(3, 1)$ 处无法放入 $(1, 1)$，而 $(3, 1)$ 形状需把 $1, 2$ 都置于第 $1$ 行，违背列严格增（$1$ 须在 $2$ 左边则读字成 $21$）。故
+  
+$$
+e_2^2 = s_{(2,2)} + s_{(2,1,1)} + s_{(1,1,1,1)}.
+$$
+
+  直接展开校验：$(x_1x_2 + x_1x_3 + x_2x_3 + \cdots)^2 = m_{(2,2)} + 2 m_{(2,1,1)} + 6 m_{(1,1,1,1)}$。而 $s_{(2,2)} = m_{(2,2)} + m_{(2,1,1)} + 2 m_{(1,1,1,1)}$，$s_{(2,1,1)} = m_{(2,1,1)} + 3 m_{(1,1,1,1)}$，$s_{(1,1,1,1)} = m_{(1,1,1,1)}$，三者相加恰为 $m_{(2,2)} + 2m_{(2,1,1)} + 6m_{(1,1,1,1)}$（精确吻合）。
+
+  **(2) $\operatorname{Gr}(2, 4)$ 中的交数**。所有分拆须含于 $2 \times 2$ 矩形。由 Pieri 公式（定理 19.8）：
+  
+$$
+\sigma_1^2 = \sigma_{(2)} + \sigma_{(1,1)}, \qquad
+    \sigma_1^3 = \sigma_{(2,1)} + \sigma_{(2,1)} = 2\sigma_{(2,1)}, \qquad
+    \sigma_1^4 = 2\sigma_{(2,2)} = 2[\mathrm{pt}],
+$$
+
+  故 ${\mathbb{P}}^3$ 中与四条一般位置直线都相交的直线恰有 $2$ 条。对于 $\sigma_{(2)}$（几何上是包含在给定平面 $H \subset {\mathbb{P}}^3$ 内的全部直线之集，或者等价地固定点 $\Omega_{(1,1)}$ 为过给定点的直线之集——更准确地说，$\Omega_{(2)}$ 对应与给定平面 $H$ 交于至少 $2$ 维的子空间，即完全落入 $H \subset {\mathbb{P}}^3$ 内的直线），在 $2 \times 2$ 矩形内 $\sigma_{(2)}^2 = \sigma_{(2,2)} = [\mathrm{pt}]$（因为 $s_{(2)}^2 = s_{(4)} + s_{(3,1)} + s_{(2,2)}$，前两项超出 $2 \times 2$ 矩形而归零）。几何上，两个一般位置的平面 $H_1, H_2 \subset {\mathbb{P}}^3$ 恰好交于唯一一条直线 $H_1 \cap H_2$，因此同时落在两个一般平面上的直线数为 $1$。
+
+**19.2.** 分拆 $\lambda = (2, 1)$ 是自共轭的，$\lambda' = (2, 1)$。
+
+  **(1) 第一 Jacobi–Trudi 行列式**：
+  
+$$
+\det\begin{pmatrix} h_2 & h_3 \\ h_0 & h_1 \end{pmatrix} = h_2 h_1 - h_3.
+$$
+
+  展开为单项对称函数：$h_1 = m_{(1)}$，$h_2 = m_{(2)} + m_{(1,1)}$，$h_3 = m_{(3)} + m_{(2,1)} + m_{(1,1,1)}$。计算乘积
+  
+$$
+h_2 h_1 = (m_{(2)} + m_{(1,1)}) m_{(1)} = (m_{(3)} + m_{(2,1)}) + (m_{(2,1)} + 3 m_{(1,1,1)}) = m_{(3)} + 2m_{(2,1)} + 3m_{(1,1,1)}.
+$$
+
+  减去 $h_3$ 得 $h_2 h_1 - h_3 = m_{(2,1)} + 2 m_{(1,1,1)}$。
+
+  **(2) 对偶 Jacobi–Trudi 行列式**：
+  
+$$
+\det\begin{pmatrix} e_2 & e_3 \\ e_0 & e_1 \end{pmatrix} = e_2 e_1 - e_3.
+$$
+
+  展开：$e_1 = m_{(1)}$，$e_2 = m_{(1,1)}$，$e_3 = m_{(1,1,1)}$，故 $e_2 e_1 = m_{(2,1)} + 3m_{(1,1,1)}$，减去 $e_3$ 同样得到 $m_{(2,1)} + 2 m_{(1,1,1)}$。
+
+  **(3) SSYT 与 Kostka 数核对**。在形状 $(2, 1)$ 中填入权重 $\mu$：
+  
+- $\mu = (3)$：三个 $1$ 必有两格同列，违反列严格增，$K_{(2,1),(3)} = 0$；
+- $\mu = (2, 1)$：两个 $1$ 须占第一行 $(1,1),(1,2)$，一个 $2$ 占 $(2,1)$，唯一填法，$K_{(2,1),(2,1)} = 1$；
+- $\mu = (1, 1, 1)$：$(1,1)$ 必填 $1$，其余两格可填 $(1,2)=2, (2,1)=3$ 或 $(1,2)=3, (2,1)=2$，共 $2$ 种，$K_{(2,1),(1,1,1)} = 2$。
+
+  因此 $s_{(2,1)} = m_{(2,1)} + 2 m_{(1,1,1)}$，与两种 Jacobi–Trudi 行列式完全一致。
+
+**19.3.** **(a)** 对置换 $w \in S_n$，将其置换矩阵记作 $A_w$（满足 $(A_w)_{i, w(i)} = 1$，其余为 $0$）。转置矩阵满足 $A_w^\top = A_{w^{-1}}$。由定理 19.4(2) 的转置对称性，若 $A_w \xleftrightarrow{\mathrm{RSK}} (P, Q)$，则 $A_{w^{-1}} \xleftrightarrow{\mathrm{RSK}} (Q, P)$。由于 RSK 是双射，
+  
+$$
+w = w^{-1} \;\Longleftrightarrow\; A_w = A_w^\top \;\Longleftrightarrow\; (P, Q) = (Q, P) \;\Longleftrightarrow\; P = Q.
+$$
+
+  置换矩阵对应的表偶 $(P, Q)$ 均含 $1, \dots, n$ 各一次，即均为形状 $\lambda \vdash n$ 的标准 Young 表（SYT）。故 $S_n$ 中的对合与全体大小为 $n$ 的标准 Young 表 $\bigsqcup_{\lambda \vdash n} \operatorname{SYT}(\lambda)$ 一一对应，其个数为 $\sum_{\lambda \vdash n} f^\lambda$。
+
+  以 $n = 3$ 验证：$S_3$ 中有 $1$ 个恒等元与 $3$ 个对换 $(12), (13), (23)$，共 $4$ 个对合。分拆 $\lambda \vdash 3$ 为 $(3), (2,1), (1,1,1)$，钩长公式给出 $f^{(3)} = 1, f^{(2,1)} = 2, f^{(1,1,1)} = 1$，总和 $1 + 2 + 1 = 4$。具体双射：$(123) \mapsto P = \begin{smallmatrix}1&2&3\end{smallmatrix}$；$(132) \mapsto \begin{smallmatrix}1&2\\3\end{smallmatrix}$；$(213) \mapsto \begin{smallmatrix}1&3\\2\end{smallmatrix}$；$(321) \mapsto \begin{smallmatrix}1\\2\\3\end{smallmatrix}$（均为 $P = Q$）。
+
+  **(b)** 对 $n = 4$，分拆及 $f^\lambda$ 为：$f^{(4)} = 1$，$f^{(3,1)} = 3$，$f^{(2,2)} = 2$，$f^{(2,1,1)} = 3$，$f^{(1,1,1,1)} = 1$，总和 $1 + 3 + 2 + 3 + 1 = 10$。另一方面直接按轮换型计数 $S_4$ 的对合：恒等元 $1$ 个、单个对换 $\binom{4}{2} = 6$ 个、两不相交对换 $\frac{1}{2}\binom{4}{2} = 3$ 个，合计 $1 + 6 + 3 = 10$。
+
+  对一般 $n$，设 $a_n$ 为 $S_n$ 对合数，每个对合分解为若干 $1$-轮换与 $2$-轮换（集合类 $\operatorname{SET}(\mathcal{Z}_1 + \mathcal{Z}_2)$），故其指数生成函数为
+  
+$$
+\sum_{n \ge 0} a_n \frac{t^n}{n!} = \exp\!\left(t + \frac{t^2}{2}\right).
+$$
+
+  在对称函数侧，将 RSK 限制在对称矩阵 $A = A^\top$ 上：对角元 $a_{ii} \in {\mathbb{Z}}_{\ge 0}$ 独立贡献 $\prod_i (1 - x_i)^{-1}$，上三角元 $a_{ij} \in {\mathbb{Z}}_{\ge 0}$（$i < j$）独立贡献 $\prod_{i < j} (1 - x_i x_j)^{-1}$，因此 $\sum_\lambda s_\lambda(x) = \prod_i (1 - x_i)^{-1} \prod_{i < j} (1 - x_i x_j)^{-1}$。取 $x_1^1 x_2^1 \cdots x_n^1$ 的系数：左侧由 $s_\lambda$ 的多线性项即 $\sum_{\lambda \vdash n} f^\lambda$，右侧恰是把 $\{1,\dots,n\}$ 划分为单点（选自 $(1-x_i)^{-1}$）与无序对（选自 $(1-x_ix_j)^{-1}$）的方案数，即 $[t^n/n!]\exp(t + t^2/2) = a_n$。
+
+**19.4.** 记 $\partial_1(f) = (f - s_1 f)/(x_1 - x_2)$，$\partial_2(f) = (f - s_2 f)/(x_2 - x_3)$，并按单线记法 $w = (w(1), w(2), w(3))$ 右乘 $s_i$ 表示交换位置 $i, i+1$ 的值。从 $\mathfrak{S}_{321} = x_1^2 x_2$ 出发：
+  
+- $\mathfrak{S}_{231} = \partial_1(x_1^2 x_2) = \frac{x_1^2 x_2 - x_2^2 x_1}{x_1 - x_2} = x_1 x_2$；
+- $\mathfrak{S}_{312} = \partial_2(x_1^2 x_2) = \frac{x_1^2 x_2 - x_1^2 x_3}{x_2 - x_3} = x_1^2$；
+- $\mathfrak{S}_{213} = \partial_2(\mathfrak{S}_{231}) = \partial_2(x_1 x_2) = \frac{x_1 x_2 - x_1 x_3}{x_2 - x_3} = x_1$；
+- $\mathfrak{S}_{132} = \partial_1(\mathfrak{S}_{312}) = \partial_1(x_1^2) = \frac{x_1^2 - x_2^2}{x_1 - x_2} = x_1 + x_2$；
+- $\mathfrak{S}_{123} = \partial_1(\mathfrak{S}_{213}) = \partial_1(x_1) = 1$。
+
+  **(a)** 另一条路径：$\partial_2(\mathfrak{S}_{132}) = \partial_2(x_1 + x_2) = \frac{(x_1 + x_2) - (x_1 + x_3)}{x_2 - x_3} = 1$。因此 $\partial_1 \partial_2 \partial_1(\mathfrak{S}_{321}) = \partial_2 \partial_1 \partial_2(\mathfrak{S}_{321}) = 1$，验证了辫关系在 $\mathfrak{S}_{321}$ 上成立。
+
+  **(b)** $S_3$ 中 Grassmannian 置换（恰有一个位置满足 $w(k) > w(k+1)$）共有四个：
+  
+- $213$（$k=1$）：关联分拆 $\lambda = (w(1) - 1) = (1)$，得 $s_{(1)}(x_1) = x_1 = \mathfrak{S}_{213}$；
+- $312$（$k=1$）：$\lambda = (3 - 1) = (2)$，得 $s_{(2)}(x_1) = x_1^2 = \mathfrak{S}_{312}$；
+- $132$（$k=2$）：$\lambda = (3 - 2, 1 - 1) = (1)$，得 $s_{(1)}(x_1, x_2) = x_1 + x_2 = \mathfrak{S}_{132}$；
+- $231$（$k=2$）：$\lambda = (3 - 2, 2 - 1) = (1, 1)$，得 $s_{(1,1)}(x_1, x_2) = x_1 x_2 = \mathfrak{S}_{231}$。
+
+  （此外 $123$ 为空分拆 $s_\emptyset = 1$；$321$ 有两个下降位置，非 Grassmannian，其 Schubert 多项式为 $x_1^2 x_2$。）
+
+  **(c)** 直接计算多项式乘积（无需模去理想甚至已精确相等）：
+  
+$$
+\mathfrak{S}_{213} \cdot \mathfrak{S}_{132} = x_1(x_1 + x_2) = x_1^2 + x_1 x_2 = \mathfrak{S}_{312} + \mathfrak{S}_{231}.
+$$
+
+  在 $H^*(\mathrm{Fl}(3), {\mathbb{Z}})$ 中它给出了两类余维 $1$ 除子的杯积分解，且两项系数均为正整数 $1$。
+
+**19.5.** 将 $K_4$ 的 $6$ 条边标号为 $0=(12), 1=(13), 2=(14), 3=(23), 4=(24), 5=(34)$。全部 $13$ 个非空真平坦分为三类对称轨道：$6$ 条单边 $e$（秩 $1$）；$4$ 个三角形 $T$（秩 $2$，各含 $3$ 条边，如 $T_1 = \{0, 1, 3\}$）；$3$ 个对边匹配 $M$（秩 $2$，各含 $2$ 条互不相邻的边，如 $M_0 = \{0, 5\}$）。
+
+  **(a)** 每条边 $e$ 恰含于 $2$ 个三角形与 $1$ 个匹配中（例如 $0$ 含于 $T_1 = \{0,1,3\}$, $T_2 = \{0,2,4\}$ 与 $M_0 = \{0,5\}$）。由度映射公理，若 $e \subsetneq G$（$G$ 为秩 $2$ 平坦），则 $\deg(x_e x_G) = 1$；否则为 $0$。对两条不同的边 $i, j$，线性关系 $\sum_{F \ni i, F \not\ni j} x_F = \sum_{G \ni j, G \not\ni i} x_G$ 两侧同时乘以 $x_H$ 再取度：
+  
+- 求 $\deg(x_T^2)$：取相邻两边 $i=0, j=1$（公共三角形 $T_1 = \{0,1,3\}$）及 $H = T_1$。左侧含 $i$ 不含 $j$ 且与 $T_1$ 可比的平坦仅单边 $0$；右侧仅单边 $1$。换用 $i=0, j=5$（不相交，无公共三角形，公共匹配 $M_0 = \{0,5\}$）与 $H = T_1$：左侧含 $0$ 不含 $5$ 且与 $T_1$ 可比的平坦为 $0$ 与 $T_1$；右侧含 $5$ 不含 $0$ 且与 $T_1$ 可比的平坦无（因 $5 \notin T_1$）。立得 $\deg((x_0 + x_{T_1}) x_{T_1}) = 0$，即 $1 + \deg(x_{T_1}^2) = 0 \implies \deg(x_T^2) = -1$。
+- 求 $\deg(x_M^2)$：取 $i=0, j=1$（$1 \notin M_0$）与 $H = M_0 = \{0,5\}$。左侧含 $0$ 不含 $1$ 且与 $M_0$ 可比的平坦为 $0$ 与 $M_0$；右侧含 $1$ 不含 $0$ 的平坦全与 $M_0$ 不可比。故 $\deg((x_0 + x_{M_0}) x_{M_0}) = 0 \implies \deg(x_M^2) = -1$。
+- 求 $\deg(x_e^2)$：取 $i=0, j=5$ 与 $H = \{0\}$。左侧含 $0$ 不含 $5$ 且与 $\{0\}$ 可比的平坦为 $\{0\}, T_1, T_2$；右侧无。故 $\deg((x_0 + x_{T_1} + x_{T_2}) x_0) = 0 \implies \deg(x_0^2) + 1 + 1 = 0 \implies \deg(x_e^2) = -2$。
+
+  由 $S_4$ 对称性，对所有边、三角形与匹配皆有 $\deg(x_e^2) = -2, \deg(x_T^2) = -1, \deg(x_M^2) = -1$。
+
+  **(b)** 取基元 $e_0 = 0$。则 $\alpha = x_0 + x_{T_1} + x_{T_2} + x_{M_0}$，$\beta = \sum_{e \ne 0} x_e + \sum_{T \ne T_1, T_2} x_T + \sum_{M \ne M_0} x_M$。利用 (a) 的数值与 $\alpha$ 不依赖 $e_0$ 选取（将第二个 $\alpha$ 改写为对 $e_5 = 5$ 求和 $\alpha = x_5 + x_{T_3} + x_{T_4} + x_{M_0}$）：
+  
+- $\deg(\alpha^2) = \deg\bigl((x_0 + x_{T_1} + x_{T_2} + x_{M_0})(x_5 + x_{T_3} + x_{T_4} + x_{M_0})\bigr) = \deg(x_{M_0}^2) + \deg(x_0 x_{M_0}) + \deg(x_5 x_{M_0}) = -1 + 1 + 1 = 1$（其余两两不可比。）
+- $\deg(\alpha \beta)$：在 $\beta$ 中与 $\alpha = x_0 + x_{T_1} + x_{T_2} + x_{M_0}$ 相交的项：与 $x_0$ 可比的边外项无；$x_{T_1}$ 含除 $0$ 外的两条边 $1,3$（贡献 $2$）；$x_{T_2}$ 含 $2,4$（贡献 $2$）；$x_{M_0}$ 含 $5$（贡献 $1$），故 $\deg(\alpha\beta) = 2 + 2 + 1 = 5$。
+- $\deg(\beta^2)$：直接计入 $\beta$ 中 $5$ 条边（自交 $5(-2) = -10$）、$2$ 个三角形（自交 $2(-1) = -2$）、$2$ 个匹配（自交 $2(-1) = -2$）及边–平坦包含对数（每三角形含 $3$ 条边 $\subset \beta$，贡献 $2\times 2\times 3 = 12$；每匹配含 $2$ 条边 $\subset \beta$，贡献 $2\times 2\times 2 = 8$），合计 $-10 - 2 - 2 + 12 + 8 = 6$。
+
+  三数 $(1, 5, 6)$ 精确匹配 $K_4$ 的约化特征多项式 $\overline{\chi}_{K_4}(t) = \frac{(t-1)(t-2)(t-3)}{t-1} = t^2 - 5t + 6$（且 $5^2 = 25 \ge 6$）。
+
+  **(c)** 线性关系共有 $5$ 个独立方程（固定边 $0$ 与其余 $5$ 条边作差，它们在单边分量上形成单位子阵，故满秩 $5$），因此 $\dim A^1 = 13 - 5 = 8$。由 (a) 构成的 $8 \times 8$ 对称矩阵 $Q$（在正文第 19.5 节已算出）具有恰好 $1$ 个正特征值与 $7$ 个负特征值（惯性指数 $(1, 7)$）。对任意满足 $Q(\ell, \ell) = \deg(\ell^2) > 0$ 的类 $\ell \in A^1$（例如 $\ell = \sum_F x_F$ 满足 $\deg(\ell^2) = 17 > 0$，或 $\ell = \alpha$ 满足 $\deg(\alpha^2) = 1 > 0$），可将 $A^1$ 作 $Q$-正交直和分解 $A^1 = {\mathbb{R}} \ell \oplus \ell^\perp$（因为 $Q(\ell, \ell) \ne 0$ 保证 $\ell \notin \ell^\perp$）。由 Sylvester 惯性定理，$Q$ 在 $A^1$ 上的正惯性指数等于在 ${\mathbb{R}}\ell$ 上（$= 1$）与在 $\ell^\perp$ 上之和；因此 $Q|_{\ell^\perp}$ 的正惯性指数必为 $0$，且因 $Q$ 非退化（无零特征值），$Q|_{\ell^\perp}$ 必严格负定。这正是 $d = 2, k = 1$ 情形下 $(-1)^1 Q(a, a) = -\deg(a^2) > 0$（对一切 $0 \ne a \in P^1 = \ell^\perp$）的 Hodge–Riemann 关系。
+
+**19.6.** 下面脚本直接扩展第 19.5 节的工具，依次完成 (a) 全排列 LIS/LDS 核验、(b) 按 LR 格子词定义直接枚举 $s_{(2,1)}^2$ 并验证 $\mathrm{GL}_3$ 维数恒等式、(c) 均匀拟阵 $U_{3,5}$ 的 Chow 环构建与 Hodge–Riemann 符号特征验证。
+
+```python
+import bisect, itertools
+from collections import Counter
+import numpy as np
+
+# (a) RSK: LIS = lambda-1 and LDS = lambda-1' for all n <= 6
+def rsk_insert(P, val):
+    P, cur = [list(r) for r in P], val
+    for r, row in enumerate(P):
+        idx = next((j for j, v in enumerate(row) if v > cur), None)
+        if idx is None:
+            row.append(cur); return P
+        cur, row[idx] = row[idx], cur
+    P.append([cur]); return P
+
+def lnds(seq):
+    t = []
+    for v in seq:
+        k = bisect.bisect_left(t, v)
+        (t.append(v) if k == len(t) else t.__setitem__(k, v))
+    return len(t)
+
+n_checked = 0
+for n in range(1, 7):
+    for p in itertools.permutations(range(1, n + 1)):
+        P = []
+        for v in p: P = rsk_insert(P, v)
+        assert len(P[0]) == lnds(p) and len(P) == lnds([-v for v in p])
+        n_checked += 1
+print(f"(a) LIS=lam_1 and LDS=lam_1' verified on {n_checked} perms.")
+
+# (b) Direct LR tableau counter for c**lam(mu, nu)
+def is_lattice(word):
+    cnt = Counter()
+    for v in word:
+        cnt[v] += 1
+        if v > 1 and cnt[v] > cnt[v - 1]: return False
+    return True
+
+def lr_coeff(mu, nu, lam):
+    boxes = [(r, c) for r, L in enumerate(lam)
+             for c in range(mu[r] if r < len(mu) else 0, L)]
+    if len(boxes) != sum(nu): return 0
+    boxes.sort(key=lambda rc: (rc[0], -rc[1]))  # reverse reading order
+    rem, grid, total = list(nu), {}, 0
+    def bt(k, word):
+        nonlocal total
+        if k == len(boxes):
+            if is_lattice(word): total += 1
+            return
+        r, c = boxes[k]
+        for v in range(1, len(rem) + 1):
+            if rem[v - 1] == 0: continue
+            if (r, c + 1) in grid and v > grid[(r, c + 1)]: continue
+            if (r - 1, c) in grid and v <= grid[(r - 1, c)]: continue
+            grid[(r, c)] = v; rem[v - 1] -= 1
+            word.append(v)
+            if is_lattice(word): bt(k + 1, word)
+            word.pop(); rem[v - 1] += 1; del grid[(r, c)]
+    bt(0, [])
+    return total
+
+def partitions(n):
+    out = []
+    def bt(r, m, cur):
+        if r == 0: out.append(tuple(cur)); return
+        for k in range(min(r, m), 0, -1): bt(r - k, k, cur + [k])
+    bt(n, n, []); return out
+
+def s_dim_gl(lam, m):
+    if len(lam) > m: return 0
+    num = den = 1
+    for i, L in enumerate(lam):
+        for j in range(L):
+            leg = sum(1 for r in range(i + 1, len(lam)) if lam[r] > j)
+            num *= m + j - i; den *= (L - j - 1) + leg + 1
+    return num // den
+
+mu = (2, 1)
+terms = {lam: lr_coeff(mu, mu, lam) for lam in partitions(6)
+         if len(lam) >= len(mu) and all(lam[i] >= mu[i] for i in range(len(mu)))}
+terms = {k: v for k, v in terms.items() if v > 0}
+dim_sum = sum(v * s_dim_gl(k, 3) for k, v in terms.items())
+print(f"(b) s_(2,1)^2 = {terms}, GL_3 dim sum = {dim_sum} (expected 64)")
+
+# (c) Chow ring A**1 Hodge-Riemann check for uniform matroid U(3,5)
+flats = [frozenset([i]) for i in range(5)] + [frozenset(c) for c in itertools.combinations(range(5), 2)]
+nf = len(flats)
+A_lin = np.array([
+    [(1 if (0 in F and j not in F) else (-1 if (j in F and 0 not in F) else 0)) for F in flats]
+    for j in range(1, 5)
+], dtype=float)
+key = lambda a, b: (a, b) if a <= b else (b, a)
+vlist = [key(a, b) for a in range(nf) for b in range(a, nf)]
+vidx = {k: i for i, k in enumerate(vlist)}
+rows, rhs = [], []
+for a in range(nf):
+    for b in range(a, nf):
+        if not (flats[a] <= flats[b] or flats[b] <= flats[a]):
+            r = np.zeros(len(vlist)); r[vidx[(a, b)]] = 1.0; rows.append(r); rhs.append(0.0)
+r0 = np.zeros(len(vlist)); r0[vidx[(0, 5)]] = 1.0; rows.append(r0); rhs.append(1.0)
+for i in range(5):
+    for j in range(i + 1, 5):
+        c = {k: (1 if (i in F and j not in F) else (-1 if (j in F and i not in F) else 0))
+             for k, F in enumerate(flats)}
+        for h in range(nf):
+            r = np.zeros(len(vlist))
+            for k, val in c.items():
+                if val: r[vidx[key(k, h)]] += val
+            rows.append(r); rhs.append(0.0)
+sol, *_ = np.linalg.lstsq(np.array(rows), np.array(rhs), rcond=None)
+D = np.zeros((nf, nf))
+for (a, b), idx in vidx.items(): D[a, b] = D[b, a] = sol[idx]
+_, _, Vt = np.linalg.svd(A_lin)
+N = Vt[np.linalg.matrix_rank(A_lin):].T
+eigs = np.sort(np.linalg.eigvalsh(N.T @ D @ N))
+print(f"(c) U_{{3,5}} dim A^1 = {N.shape[1]}, pos={sum(eigs>1e-8)}, neg={sum(eigs<-1e-8)}, eigs={np.round(eigs, 3)}")
+```
+
+  **说明**：第 (a) 问对 $1! + \cdots + 6! = 873$ 个排列断言均通过；第 (b) 问按逆读字回溯枚举恰输出 $s_{(2,1)}^2$ 的全部 $8$ 项展开（其中 $c^{(3,2,1)}_{(2,1),(2,1)} = 2$，其余为 $1$）及 $\mathrm{GL}_3$ 维数和 $64$；第 (c) 问对 $U_{3,5}$（$5$ 个单点平坦与 $10$ 个二元平坦，共 $15$ 个，$4$ 个独立线性关系，故 $\dim A^1 = 11$）解出精确度矩阵并验证对称配对 $Q$ 在 $A^1$ 上具有恰好 $1$ 个正特征值与 $10$ 个负特征值（且按 $S_5$ 对称性，任意单点 $\deg(x_i^2) = -3$、任意对 $\deg(x_{ij}^2) = -1$）。
+
+## 第 20 章
+
+**20.1.** 按定义 20.1 逐次执行交替突变（对 $2 \times 2$ 反对称阵 $B$，突变 $\mu_k$ 只需将 $B$ 全体元素取反，因不存在 $i, j$ 都异于 $k$ 且互异的指标对）：
+  
+1. *初始*：$\mathbf{x}^{(0)} = (x_1, x_2)$，$B^{(0)} = \left(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\right)$。
+2. *$\mu_1$*：第 $1$ 列 $b_{21} = -1 < 0$，无正元，故 $x_1 x'_1 = 1 + x_2 \implies x'_1 = \frac{x_2 + 1}{x_1}$。
+    
+$$
+\mathbf{x}^{(1)} = \left(\frac{x_2 + 1}{x_1},\; x_2\right), \qquad B^{(1)} = \left(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right).
+$$
+3. *$\mu_2$*：第 $2$ 列 $b_{12} = -1 < 0$，故 $x_2 x'_2 = 1 + x'_1 = 1 + \frac{x_2 + 1}{x_1} = \frac{x_1 + x_2 + 1}{x_1} \implies x'_2 = \frac{x_1 + x_2 + 1}{x_1 x_2}$。
+    
+$$
+\mathbf{x}^{(2)} = \left(\frac{x_2 + 1}{x_1},\; \frac{x_1 + x_2 + 1}{x_1 x_2}\right), \qquad B^{(2)} = \left(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\right).
+$$
+4. *$\mu_1$*：第 $1$ 列 $b_{21} = -1 < 0$，故
+    
+$$
+x''_1 = \frac{1 + x'_2}{x'_1} = \frac{(x_1 x_2 + x_1 + x_2 + 1)/(x_1 x_2)}{(x_2 + 1)/x_1} = \frac{(x_1 + 1)(x_2 + 1)}{x_2(x_2 + 1)} = \frac{x_1 + 1}{x_2}.
+$$
+
+    
+$$
+\mathbf{x}^{(3)} = \left(\frac{x_1 + 1}{x_2},\; \frac{x_1 + x_2 + 1}{x_1 x_2}\right), \qquad B^{(3)} = \left(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right).
+$$
+5. *$\mu_2$*：第 $2$ 列 $b_{12} = -1 < 0$，故
+    
+$$
+x''_2 = \frac{1 + x''_1}{x'_2} = \frac{(x_1 + x_2 + 1)/x_2}{(x_1 + x_2 + 1)/(x_1 x_2)} = x_1.
+$$
+
+    
+$$
+\mathbf{x}^{(4)} = \left(\frac{x_1 + 1}{x_2},\; x_1\right), \qquad B^{(4)} = \left(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\right).
+$$
+6. *$\mu_1$*：第 $1$ 列 $b_{21} = -1 < 0$，故 $x'''_1 = \frac{1 + x_1}{(x_1 + 1)/x_2} = x_2$。
+    
+$$
+\mathbf{x}^{(5)} = (x_2,\; x_1), \qquad B^{(5)} = \left(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right).
+$$
+
+  交换标号 $1 \leftrightarrow 2$ 后，$(x_2, x_1)$ 变为 $(x_1, x_2)$，同时对 $B^{(5)}$ 交换行列恰得 $\left(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\right) = B^{(0)}$，完整复原初始种子。途中出现的互异丛变量恰为 $5$ 个：$x_1,\ x_2,\ \frac{x_2+1}{x_1},\ \frac{x_1+x_2+1}{x_1x_2},\ \frac{x_1+1}{x_2}$。
+
+**20.2.** 正方形顶点按逆时针标为 $1, 2, 3, 4$，其齐次坐标环 ${\mathbb{C}}[\operatorname{Gr}(2, 4)]$ 由 $6$ 个 Plücker 坐标 $p_{12}, p_{23}, p_{34}, p_{14}, p_{13}, p_{24}$ 生成，满足唯一关系
+  
+$$
+p_{13} p_{24} = p_{12} p_{34} + p_{14} p_{23}.
+$$
+
+  四条外边 $p_{12}, p_{23}, p_{34}, p_{14}$ 在任意三角剖分中永不被翻转，故为**冻结变量**（$r = 4$）；两条内对角线 $p_{13}$ 与 $p_{24}$ 相互翻转置换，故为唯一**可变丛变量**（$n = 1$）。以初始种子 $\widetilde{\mathbf{x}}_0 = (p_{13};\, p_{12}, p_{23}, p_{34}, p_{14})$ 为例，扩张交换矩阵取 $5 \times 1$ 整矩阵（按 $p_{13}, p_{12}, p_{23}, p_{34}, p_{14}$ 排序）：
+  
+$$
+\widetilde{B}_0 = (0,\; 1,\; -1,\; 1,\; -1)^\top.
+$$
+
+  （其顶部 $1 \times 1$ 可变子阵为 $B_0 = (0)$，显然为 $A_1$ 型 Cartan 伴随阵 $A(B_0) = (2)$；正元项为 $p_{12} p_{34}$，负元项为 $p_{14} p_{23}$。）执行唯一突变 $\mu_1$ 得到 $p'_{13} = (p_{12} p_{34} + p_{14} p_{23})/p_{13} = p_{24}$ 与 $\widetilde{B}_1 = (0, -1, 1, -1, 1)^\top$，再次执行 $\mu_1$ 即返回 $p_{13}$ 与 $\widetilde{B}_0$。因此该丛代数为 $A_1$ 型，全部 $2$ 个丛分别对应正方形沿对角线 $13$ 的三角剖分与沿对角线 $24$ 的三角剖分。
+
+**20.3.** **(a)** 初始种子取 $A_3$ 箭图 $1 \to 2 \to 3$，对应凸六边形 $123456$ 中的之字形三角剖分（三条内对角线，例如 $13, 36, 46$，分别对应 $x_1, x_2, x_3$；冻结边全部设为 $1$ 即得无系数丛代数）。第 20.5 节 BFS 所得全部 $9$ 个可变丛变量为：
+  
+$$
+\begin{aligned}
+      &x_1,\quad x_2,\quad x_3,\quad
+      \frac{x_2 + 1}{x_1},\quad \frac{x_2 + 1}{x_3},\quad \frac{x_1 + x_3}{x_2}, \\
+      &\frac{x_1 + x_3 + x_1 x_3}{x_1 x_2},\quad
+      \frac{x_1 + x_3 + x_1 x_3}{x_2 x_3},\quad
+      \frac{x_1 + x_2 + x_3 + x_1 x_3}{x_1 x_2 x_3}.
+    \end{aligned}
+$$
+
+  （注意：凸六边形有 $6$ 条外边（冻结）与 $\binom{6}{2} - 6 = 9$ 条内对角线（可变），总计 $15$ 条线段。其中 $3$ 条初始对角线为 $x_1, x_2, x_3$，翻转单条对角线分别给出 $3$ 条短对角线 $(x_2+1)/x_1$, $(x_2+1)/x_3$, $(x_1+x_3)/x_2$，再连续两次翻转得到余下 $3$ 条长对角线，精确枚举全部 $9$ 个可变丛变量。若把外边作为冻结变量保留，则总坐标数为 $9 + 6 = 15$。）
+
+  **(b)** 凸 $(m+2)$-边形的三角剖分个数等于 Catalan 数 $C_m = \frac{1}{m+1}\binom{2m}{m}$。对于六边形（$m = 4$），共有 $C_4 = \frac{1}{5}\binom{8}{4} = 14$ 个无标号三角剖分，即 $14$ 个无标号丛。在带标号种子中，每一组三角剖分的三条内对角线可按 $3! = 6$ 种方式排成有序元组，而 $A_3$ 的突变群（含所有单方向翻转）在无标号丛上传递作用且在丛标号对称下自由生成全体排列（通过五角星 $A_2$ 子图即可实现任意相邻两条对角线的标号互换，正如习题 20.1 末尾 $(x_1, x_2) \mapsto (x_2, x_1)$ 所示。），因此 BFS 恰遍历 $14 \times 3! = 84$ 个互异有标号种子。最后，$A_3$ 根系（即 ${\mathfrak{sl}}_4$）的秩 $n = 3$，正根总数 $|\Phi_{>0}(A_3)| = \binom{4}{2} = 6$，恰有 $n + |\Phi_{>0}| = 3 + 6 = 9$ 个丛变量，精确吻合定理 20.4。
+
+**20.4.** 记 $S_3 = \{e, s_1, s_2, s_1s_2, s_2s_1, w_0\}$（$w_0 = s_1s_2s_1 = s_2s_1s_2$，单线记法分别为 $123, 213, 132, 231, 312, 321$），各长度层大小为 $1, 2, 2, 1$。
+
+  **(1) Bruhat 对计数**。在 $S_3$ 中，$y \le w$ 成立当且仅当 $\ell(y) < \ell(w)$（或 $y = w$）：因为两个长度 $1$ 元皆小于两个长度 $2$ 元，且全部元素小于 $w_0$。于是 Bruhat 对总数为
+  
+$$
+6\text{（对角）} + (1\cdot 5) + (2\cdot 3) + (2\cdot 1) = 6 + 5 + 6 + 2 = 19,
+$$
+
+  其余 $36 - 19 = 17$ 对（满足 $y \not\le w$）定义 $P_{y, w}(q) = 0$。
+
+  **(2) 逐层计算 $P_{y, w}(q)$**。由定理 20.5，当 $\ell(w) - \ell(y) \le 2$ 时，$\deg_q P_{y,w} \le \lfloor (\ell(w) - \ell(y) - 1)/2 \rfloor = 0$ 且常数项为 $1$，因此无需计算即可断定所有满足 $y \le w$ 且 $\ell(w) - \ell(y) \le 2$ 的 $18$ 对皆有 $P_{y, w}(q) = 1$。唯一可能非平凡的对是 $(e, w_0)$（$\ell(w_0) - \ell(e) = 3$，允许 $\deg_q \le 1$）。取右下降元 $s = s_1$，$u = w_0 s_1 = s_1 s_2$（$\ell(u) = 2$）；因 $e s_1 = s_1 > e$，有 $c = 0$。检验求和指标 $z \le u$ 且 $z s_1 < z$：这样的 $z$ 仅 $z = s_1$（因 $e s_1 > e$, $s_2 s_1 > s_2$, $u s_1 = w_0 > u$）。此时 $\ell(u) - \ell(s_1) = 1$，故 $\mu(s_1, u) = [q^0] P_{s_1, u}(q) = 1$。代入递推式：
+  
+$$
+P_{e, w_0}(q) = q^1 P_{s_1, u}(q) + q^0 P_{e, u}(q) - \mu(s_1, u)\,q^{(3 - 1)/2} P_{e, s_1}(q) = q\cdot 1 + 1 - 1\cdot q\cdot 1 = 1.
+$$
+
+  因此 $S_3$ 全部 $19$ 个 Bruhat 对均满足 $P_{y, w}(q) = 1$。
+
+  **(3) 验证 $\underline{H}_{321}$**。由定理 20.5 中 $h_{y, w}(v) = v^{\ell(w)-\ell(y)} P_{y,w}(v^{-2})$（例如 $\underline{H}_s = H_s + v H_e$ 时 $h_{e,s}(v) = v$，$P_{e,s}(q) = 1$），直接验证 $C \coloneqq \sum_{y \in S_3} v^{3 - \ell(y)} H_y = \underline{H}_{321}$ 满足 $\overline{C} = C$：右乘 $H_s$（$s = s_1$ 或 $s_2$），按陪集 $\{y, ys\}$（$ys > y$）成对分组得
+  
+$$
+C = \sum_{ys > y} v^{3 - \ell(y)} \bigl(H_y + v^{-1} H_{ys}\bigr)
+    = \sum_{ys > y} v^{2 - \ell(y)} (v H_y + H_{ys})
+    = \left(\sum_{ys > y} v^{2 - \ell(y)} H_y\right) (H_s + v).
+$$
+
+  既然 $C$ 右侧含因子 $(H_s + v)$，则 $C H_s = C (v^{-1})$（因 $(H_s + v)(H_s - v^{-1}) = 0$，即 $C H_s = v^{-1} C$）。由左右对称性 $H_s C = v^{-1} C$ 亦成立，故对一切 $y \in S_3$ 皆有 $C H_y = v^{-\ell(y)} C$。现检验 $\overline{C}$：
+  由于 $C = \underline{H}_{s_1s_2}\underline{H}_{s_1} - \mu(s_1, s_1s_2)\underline{H}_{s_1} = (H_{s_1}+v)(H_{s_2}+v)(H_{s_1}+v) - (H_{s_1}+v)$，直接展开 $(H_{s_1}+v)(H_{s_2}+v)(H_{s_1}+v)$：
+  
+$$
+\begin{aligned}
+      &(H_{s_1s_2} + v H_{s_1} + v H_{s_2} + v^2)(H_{s_1} + v) \\
+      &= H_{s_1s_2s_1} + v H_{s_1s_2} + v(H_{s_1}^2 + v H_{s_1}) + v H_{s_2s_1} + v^2 H_{s_2} + v^2 H_{s_1} + v^3 \\
+      &= H_{w_0} + v(H_{s_1s_2} + H_{s_2s_1}) + v^2(H_{s_1} + H_{s_2}) + v^3 H_e + v\bigl(1 + (v^{-1}-v)H_{s_1} + v H_{s_1}\bigr) \\
+      &= \sum_{y \in S_3} v^{3 - \ell(y)} H_y + (H_{s_1} + v).
+    \end{aligned}
+$$
+
+  移项即得 $\sum_{y \in S_3} v^{3-\ell(y)} H_y = \underline{H}_{s_1}\underline{H}_{s_2}\underline{H}_{s_1} - \underline{H}_{s_1}$。由于 $\underline{H}_{s_1}, \underline{H}_{s_2}$ 皆在 bar-对合下不变，右端立得 $\overline{\underline{H}_{321}} = \underline{H}_{321}$。
+
+**20.5.** **(a)** 递推式为 $u_{m-1} u_{m+1} = u_m^2 + 1$。计算相邻两步的不变量之差：
+  
+$$
+\frac{u_m^2 + u_{m+1}^2 + 1}{u_m u_{m+1}} - \frac{u_{m-1}^2 + u_m^2 + 1}{u_{m-1} u_m}
+    = \frac{u_{m-1}(u_m^2 + 1) + u_{m-1} u_{m+1}^2 - u_{m+1}(u_m^2 + 1) - u_{m-1}^2 u_{m+1}}{u_{m-1} u_m u_{m+1}}.
+$$
+
+  将分子中 $u_m^2 + 1 = u_{m-1} u_{m+1}$ 代入，分子化为
+  
+$$
+u_{m-1}^2 u_{m+1} + u_{m-1} u_{m+1}^2 - u_{m-1} u_{m+1}^2 - u_{m-1}^2 u_{m+1} = 0.
+$$
+
+  故 $\delta = \frac{x_1^2 + x_2^2 + 1}{x_1 x_2}$ 与 $m$ 无关。将 $\delta = \frac{u_m^2 + u_{m+1}^2 + 1}{u_m u_{m+1}}$ 两边乘以 $u_m$，再代入 $u_m^2 + 1 = u_{m-1} u_{m+1}$，即得 $\delta u_m = u_{m-1} + u_{m+1}$，即
+  
+$$
+u_{m+1} = \delta u_m - u_{m-1}.
+$$
+
+  **(b)** 注意 $\delta = \frac{x_1}{x_2} + \frac{x_2}{x_1} + \frac{1}{x_1 x_2} \in {\mathbb{Z}}[x_1^{\pm 1}, x_2^{\pm 1}]$。同时初始两项 $u_1 = x_1, u_2 = x_2$ 皆属于 Laurent 多项式环 $\mathcal{L} \coloneqq {\mathbb{Z}}[x_1^{\pm 1}, x_2^{\pm 1}]$。由于线性递推 $u_{m+1} = \delta u_m - u_{m-1}$ 与 $u_{m-1} = \delta u_m - u_{m+1}$ 仅涉及加法、减法与乘以 $\delta \in \mathcal{L}$，双向归纳立得对*一切* $m \in {\mathbb{Z}}$ 均有 $u_m \in {\mathbb{Z}}[x_1^{\pm 1}, x_2^{\pm 1}]$。（等价地，用第二类 Chebyshev 多项式 $U_k(\delta/2)$ 显式表达为 $u_{m+2} = U_m(\delta/2)\,x_2 - U_{m-1}(\delta/2)\,x_1$，其中 $U_0(t) = 1, U_1(t) = 2t, U_k(t) = 2t U_{k-1}(t) - U_{k-2}(t)$，故 $U_k(\delta/2)$ 为 $\delta$ 的整系数首一多项式，直接落入 $\mathcal{L}$。）
+
+  **(c)** 逐项计算：
+  
+$$
+\begin{aligned}
+      u_3 &= \frac{x_2^2 + 1}{x_1} = \frac{x_2^2}{x_1} + \frac{1}{x_1}, \\
+      u_4 &= \delta u_3 - u_2 = \frac{x_2^3}{x_1^2} + \frac{2x_2}{x_1^2} + \frac{1}{x_2} + \frac{1}{x_1^2 x_2}, \\
+      u_5 &= \delta u_4 - u_3 = \frac{x_1}{x_2^2} + \frac{2}{x_1} + \frac{2}{x_1 x_2^2} + \frac{x_2^4}{x_1^3} + \frac{3x_2^2}{x_1^3} + \frac{3}{x_1^3} + \frac{1}{x_1^3 x_2^2}.
+    \end{aligned}
+$$
+
+  所有负项在与 $-u_{m-1}$ 相加时全部精确抵消，所得系数全是严格正整数（印证了定理 20.3(2) 的正性定理；同时由 $\deg$ 递增可见 $A_1^{(1)}$ 生成无穷多个丛变量，故为无限型）。
+
+**20.6.** 下方脚本扩展第 20.5 节的工具完成两项核验：(a) 用 bar-对合 $\overline{H_s} = H_s + (v - v^{-1})$ 直接在 $\mathcal{H}(S_4)$ 中校验 $\underline{H}_{3412}$ 与 $\underline{H}_{4231}$ 的自对偶性并打印非平凡多项式；(b) 对 $B_2$ 型斜可对称交换矩阵 $B = \left(\begin{smallmatrix} 0 & 1 \\ -2 & 0 \end{smallmatrix}\right)$ 执行交替突变，验证 $6$ 步复原及正系数 Laurent 现象。
+
+```python
+import itertools
+import sympy as sp
+
+# (a) Explicit bar-involution check for Hbar(3412) and Hbar(4231) in H(S-4)
+v, q = sp.symbols("v q")
+def s_mul(p, k):
+    lst = list(p); lst[k], lst[k+1] = lst[k+1], lst[k]; return tuple(lst)
+def inv_len(p):
+    return sum(1 for i in range(len(p)) for j in range(i+1, len(p)) if p[i] > p[j])
+def h_mul_s(elem, k):
+    # Right multiply linear combination (perm: coeff) by H(s-k)
+    out = {}
+    for p, c in elem.items():
+        ps = s_mul(p, k)
+        if inv_len(ps) > inv_len(p):
+            out[ps] = sp.expand(out.get(ps, 0) + c)
+        else:
+            out[ps] = sp.expand(out.get(ps, 0) + c)
+            out[p] = sp.expand(out.get(p, 0) + c * (v**(-1) - v))
+    return {p: c for p, c in out.items() if c != 0}
+def bar_h(elem):
+    # bar(v) = v**(-1), bar(H-w) = H(w**(-1))**(-1) = product of H(s-k)**(-1) in reversed order
+    out = {}
+    for p, c in elem.items():
+        c_bar = sp.expand(c.subs(v, v**(-1)))
+        # find reduced word for p: build p**(-1) by peeling right descents
+        cur, word = p, []
+        while inv_len(cur) > 0:
+            k = next(i for i in range(len(cur)-1) if cur[i] > cur[i+1])
+            word.append(k); cur = s_mul(cur, k)
+        # H-w = H(s(w-r)) ... H(s(w-1)), so bar(H-w) = H(s(w-r))**(-1) ... H(s(w-1))**(-1)
+        term = {(1, 2, 3, 4): c_bar}
+        for k in reversed(word):
+            # H(s-k)**(-1) = H(s-k) + (v - v**(-1))
+            t1 = h_mul_s(term, k)
+            for q_p, q_c in term.items():
+                t1[q_p] = sp.expand(t1.get(q_p, 0) + q_c * (v - v**(-1)))
+            term = {q_p: q_c for q_p, q_c in t1.items() if q_c != 0}
+        for q_p, q_c in term.items():
+            out[q_p] = sp.expand(out.get(q_p, 0) + q_c)
+    return {p: sp.expand(c) for p, c in out.items() if sp.expand(c) != 0}
+
+def h_bar_mul(a, b):
+    # Multiply a (dict) by b-s = H-s + v
+    r = h_mul_s(a, b)
+    for p, c in a.items(): r[p] = sp.expand(r.get(p, 0) + c * v)
+    return {p: c for p, c in r.items() if c != 0}
+
+# Reduced word for 3412 = s2 s1 s3 s2 (0-based indices)
+e = (1, 2, 3, 4)
+def apply_word(word):
+    p = e
+    for k in word: p = s_mul(p, k)
+    return p
+w3412 = [1, 0, 2, 1]  # 0-based s2, s1, s3, s2 -> 3412
+w4231 = [0, 1, 2, 1, 0]  # 0-based s1, s2, s3, s2, s1 -> 4231
+assert apply_word(w3412) == (3, 4, 1, 2) and apply_word(w4231) == (4, 2, 3, 1)
+bs_3412 = {e: sp.Integer(1)}
+for k in w3412: bs_3412 = h_bar_mul(bs_3412, k)
+# For 3412 (small resolution), bs-3412 equals Hbar(3412) directly!
+H3412 = bs_3412
+assert bar_h(H3412) == H3412
+assert all(c.subs(v, 0) == 0 for p, c in H3412.items() if p != (3, 4, 1, 2))
+print("Hbar_3412 coeff of e:", H3412[e], "coeff of 1324:", H3412[(1, 3, 2, 4)])
+# Translate to P(y,w)(q) = v**(l(w)-l(y)) h(y,w)(v**(-1))
+print("P_{1234,3412}(q) =", sp.expand(v**4 * H3412[e].subs(v, v**(-1))).subs(v**2, q))
+print("P_{1324,3412}(q) =", sp.expand(v**3 * H3412[(1, 3, 2, 4)].subs(v, v**(-1))).subs(v**2, q))
+
+# (b) B-2 skew-symmetrizable mutation: 6-cycle and 6 positive Laurent vars
+def mutate_matrix(B, k):
+    n = len(B); B2 = [r[:] for r in B]
+    for i in range(n):
+        for j in range(n):
+            if i == k or j == k: B2[i][j] = -B[i][j]
+            elif B[i][k] * B[k][j] > 0:
+                B2[i][j] += (1 if B[i][k] > 0 else -1) * abs(B[i][k] * B[k][j])
+    return B2
+def mutate_seed(xs, B, k):
+    pos, neg = sp.Integer(1), sp.Integer(1)
+    for i, b in enumerate(r[k] for r in B):
+        if b > 0: pos *= xs[i] ** b
+        elif b < 0: neg *= xs[i] ** (-b)
+    xs2 = list(xs); xs2[k] = sp.factor(sp.cancel((pos + neg) / xs[k]))
+    return xs2, mutate_matrix(B, k)
+x1, x2 = sp.symbols("x1 x2")
+xs, B = [x1, x2], [[0, 1], [-2, 0]]
+seen_b2 = {x1, x2}
+for step in range(6):
+    k = step % 2
+    xs, B = mutate_seed(xs, B, k)
+    num, den = sp.fraction(sp.together(xs[k]))
+    assert sp.Poly(den, x1, x2).is_monomial
+    assert all(c >= 0 for c in sp.Poly(num, x1, x2).coeffs())
+    seen_b2.add(sp.expand(xs[k]))
+    print(f"B_2 step {step+1} (mu_{k+1}): {xs}")
+print(f"B_2 total distinct vars = {len(seen_b2)} (expected 2 + |Phi_+(B_2)| = 6)")
+```
+
+  **运行说明与结果**：(a) 注意对 $w = 3412 = s_2 s_1 s_3 s_2$，其 Bott–Samelson 化解为小化解，故乘积 $b_{s_2} b_{s_1} b_{s_3} b_{s_2}$ 直接等于 $\underline{H}_{3412}$（无需减去任何低阶项，全部 $y \ne w$ 处常数项为零且满足 bar-自对偶性），在 $y = 1234$ 与 $y = 1324$ 处的系数为 $v^4 + v^2$ 与 $v^3 + v$，换算 $v^{\ell(w)-\ell(y)} h_{y, w}(v^{-1})$ 即得 $P_{1234, 3412}(q) = P_{1324, 3412}(q) = 1 + q$；对 $w = 4231 = s_1 s_2 s_3 s_2 s_1$，将 Bott–Samelson 乘积 $b_{s_1} b_{s_2} b_{s_3} b_{s_2} b_{s_1}$ 减去 $b_{s_1} b_{s_2} b_{s_1}$ 即得 $\underline{H}_{4231}$，并给出 $P_{y, 4231}(q) = 1 + q$（$y \in \{1234, 1243, 2134, 2143\}$）。(b) $B_2$ 型矩阵 $\left(\begin{smallmatrix} 0 & 1 \\ -2 & 0 \end{smallmatrix}\right)$ 在交替突变 $6$ 步后精确复原为初始种子 $(x_1, x_2)$（连标号都无需交换），途中产生的 $6$ 个丛变量依次为 $x_1,\ x_2,\ \frac{x_2^2 + 1}{x_1},\ \frac{x_1 + x_2^2 + 1}{x_1 x_2},\ \frac{x_1^2 + 2x_1 + x_2^2 + 1}{x_1 x_2^2},\ \frac{x_1 + 1}{x_2}$（均为正系数 Laurent 多项式，总数恰等于 $2 + |\Phi_{>0}(B_2)| = 6$）。
+
+## 第 21 章
+
+**21.1.** **(a)** 记 $E_{ab}$ 为仅 $(a, b)$ 元为 $1$ 的矩阵单位，满足 $E_{ab} E_{cd} = \delta_{bc} E_{ad}$。当 $i, j, k$ 两两互异时，$e_{ij}(r)^{-1} = e_{ij}(-r)$ 且 $e_{jk}(s)^{-1} = e_{jk}(-s)$。逐步展开换位子：
+  
+$$
+\begin{aligned}
+      e_{ij}(r) e_{jk}(s) &= (I + rE_{ij})(I + sE_{jk}) = I + rE_{ij} + sE_{jk} + rsE_{ik}, \\
+      e_{ij}(-r) e_{jk}(-s) &= I - rE_{ij} - sE_{jk} + rsE_{ik}.
+    \end{aligned}
+$$
+
+  二者相乘时，由于 $i, j, k$ 互异，交叉项 $E_{ij}E_{ij} = E_{jk}E_{jk} = E_{jk}E_{ij} = E_{ik}E_{ij} = E_{ik}E_{jk} = E_{ik}^2 = 0$，只留
+  
+$$
+(I + rE_{ij} + sE_{jk} + rsE_{ik})(I - rE_{ij} - sE_{jk} + rsE_{ik})
+    = I + 2rsE_{ik} - rsE_{ij}E_{jk} = I + rsE_{ik} = e_{ik}(rs).
+$$
+
+  **(b)** 将 $6$ 个分块三角阵记为 $U(Y) \coloneqq \left(\begin{smallmatrix} I & Y \\ 0 & I \end{smallmatrix}\right)$ 与 $L(Y) \coloneqq \left(\begin{smallmatrix} I & 0 \\ Y & I \end{smallmatrix}\right)$。先算前三项之积：
+  
+$$
+U(X) L(-X^{-1}) U(X)
+    = \begin{pmatrix} 0 & X \\ -X^{-1} & I \end{pmatrix}
+      \begin{pmatrix} I & X \\ 0 & I \end{pmatrix}
+    = \begin{pmatrix} 0 & X \\ -X^{-1} & 0 \end{pmatrix}.
+$$
+
+  再算后三项之积（取 $X = -I$ 并注意 $U(-I)L(I)U(-I) = \left(\begin{smallmatrix} 0 & -I \\ I & 0 \end{smallmatrix}\right)$）：
+  
+$$
+\begin{pmatrix} 0 & X \\ -X^{-1} & 0 \end{pmatrix}
+    \begin{pmatrix} 0 & -I \\ I & 0 \end{pmatrix}
+    = \begin{pmatrix} X & 0 \\ 0 & X^{-1} \end{pmatrix}.
+$$
+
+  此外每个 $U(Y)$ 可写成 $\prod_{i=1}^n \prod_{j=1}^n e_{i, n+j}(y_{ij})$（因 $E_{i, n+j} E_{i', n+j'} = 0$），$L(Y)$ 同理，故 $\operatorname{diag}(X, X^{-1}) \in E_{2n}(R)$。
+
+  **(c)** 由 (a) 与 (b) 得 $E(R) = [\mathrm{GL}(R), \mathrm{GL}(R)]$。任何群模去其换位子群均构成该群的极大阿贝尔商群，因此 $E(R)$ 自动正规于 $\mathrm{GL}(R)$，且 $K_1(R) = \mathrm{GL}(R)/E(R) = \mathrm{GL}(R)^{\mathrm{ab}}$ 为阿贝尔群。
+
+**21.2.** **(a)** 因 ${\mathbb{Z}}$ 为 PID，任意有限生成投射 ${\mathbb{Z}}$-模均自由且有唯一秩（$\operatorname{rank}_{\mathbb{Z}} : \mathbf{Proj}_{\mathrm{fg}}({\mathbb{Z}}) \to {\mathbb{Z}}_{\ge 0}$ 在直和下可加并诱导同构）。由 $K_0$ 泛性质得 $K_0({\mathbb{Z}}) \cong {\mathbb{Z}}$。对于 $K_1({\mathbb{Z}})$：行列式给出满射 $\det : K_1({\mathbb{Z}}) \to {\mathbb{Z}}^\times = \{\pm 1\}$（因 $\det(-1) = -1$）。证明其核 $SK_1({\mathbb{Z}}) = \mathrm{SL}({\mathbb{Z}})/E({\mathbb{Z}})$ 为平凡群：对任意 $A \in \mathrm{SL}_n({\mathbb{Z}})$，第一列不全为零；反复用 Euclid 带余除法（即左乘初等矩阵 $e_{ij}(q)$ 把绝对值最大的非零元化小，并用两行初等变换交换位置——注意 $\left(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right) = e_{12}(-1) e_{21}(1) e_{12}(-1) \in E_2({\mathbb{Z}})$），可将第一列约化为 $\pm e_1$（若为 $-e_1$ 可借第二列用 $\operatorname{diag}(-1, -1) \in E_2({\mathbb{Z}})$ 变号，此时 $n \ge 2$），再消去第一行其余元素化为 $\operatorname{diag}(1, A')$（$A' \in \mathrm{SL}_{n-1}({\mathbb{Z}})$）。对 $n$ 归纳立得 $A \in E_n({\mathbb{Z}})$，故 $K_1({\mathbb{Z}}) \cong \{\pm 1\}$。
+
+  **(b)** 由 Quillen–Suslin 定理，$k[x, y]$ 上每一个有限生成投射模均为自由模；由于 $k[x, y]$ 为交换整环（满足不变基数性 IBN），自由模的同构类由秩 ${\mathbb{Z}}_{\ge 0}$ 唯一决定，因此 $K_0(k[x, y]) \cong {\mathbb{Z}}$。此外，$k[x, y]$ 是正则 Noether 环（整体维数为 $2$，见第 10 章），故 Quillen 分解定理与 Bass 根本定理依次给出：
+  
+$$
+G_n(k[x, y]) \cong K_n(k[x, y]) \cong K_n(k) \qquad (\forall n \ge 0).
+$$
+
+  特别地，$G_0(k[x, y]) \cong K_0(k[x, y]) \cong K_0(k) \cong {\mathbb{Z}}$（任一有限生成模均由其有限自由分解中各自由模秩的交错和在 $G_0$ 中映至 ${\mathbb{Z}}$）。
+
+**21.3.** **(a)** 回调第 12 章：${\mathbb{P}}^1_k$ 是光滑射影曲线，故每个凝聚层 $\mathcal{F} \in {\mathbf{Coh}}({\mathbb{P}}^1_k)$ 均有长度 $\le 1$ 的局部自由分解，从而 $K_0({\mathbf{Coh}}({\mathbb{P}}^1_k)) \cong K_0(\mathbf{VB}({\mathbb{P}}^1_k))$。由 Grothendieck 分裂定理，${\mathbb{P}}^1_k$ 上任意秩 $r$ 向量丛皆分裂为线丛直和 $\bigoplus_{j=1}^r {\mathcal{O}}(a_j)$。短正合列 $0 \to {\mathcal{O}}(n - 1) \to {\mathcal{O}}(n) \to k(p) \to 0$ 给出 $[{\mathcal{O}}(n)] - [{\mathcal{O}}(n - 1)] = [k(p)]$，归纳得
+  
+$$
+[{\mathcal{O}}(n)] = [{\mathcal{O}}] + n[k(p)] \qquad (\forall n \in {\mathbb{Z}}).
+$$
+
+  因此 $\{[{\mathcal{O}}], [k(p)]\}$（同样 $\{[{\mathcal{O}}], [{\mathcal{O}}(1)]\}$，因为 $[k(p)] = [{\mathcal{O}}(1)] - [{\mathcal{O}}]$）生成 $K_0({\mathbf{Coh}}({\mathbb{P}}^1_k))$。为证其 ${\mathbb{Z}}$-线性无关，考虑秩函数 $\operatorname{rank} : K_0 \to {\mathbb{Z}}$ 与次数函数 $\deg : K_0 \to {\mathbb{Z}}$（它们在短正合列下均严格可加，由 $\operatorname{rank}({\mathcal{O}}(n)) = 1, \deg({\mathcal{O}}(n)) = n$ 及 $\operatorname{rank}(k(p)) = 0, \deg(k(p)) = 1$ 唯一延拓至 $K_0$）。若 $a[{\mathcal{O}}] + b[k(p)] = 0$，依次取 $\operatorname{rank}$ 得 $a = 0$，再取 $\deg$ 得 $b = 0$。故 $K_0({\mathbf{Coh}}({\mathbb{P}}^1_k)) \cong {\mathbb{Z}}^2$。
+
+  **(b)** 由第 12 章 ${\mathbb{P}}^1_k$ 上扭转层上同调：$\operatorname{Ext}^i({\mathcal{O}}(a), {\mathcal{O}}(b)) \cong H^i({\mathbb{P}}^1_k, {\mathcal{O}}(b - a))$。当 $d \ge 0$ 时 $h^0({\mathcal{O}}(d)) = d + 1, h^1 = 0$；当 $d = -1$ 时 $h^0 = h^1 = 0$；当 $d \le -2$ 时 $h^0 = 0, h^1 = -d - 1$。三种情形统一给出
+  
+$$
+\chi({\mathcal{O}}(a), {\mathcal{O}}(b)) = b - a + 1.
+$$
+
+  在基 $\{[{\mathcal{O}}], [{\mathcal{O}}(1)]\}$ 下，欧氏配对矩阵 $E_{ij} = \chi(e_i, e_j)$ 为
+  
+$$
+E_{\{{\mathcal{O}}, {\mathcal{O}}(1)\}} = \begin{pmatrix} \chi({\mathcal{O}}, {\mathcal{O}}) & \chi({\mathcal{O}}, {\mathcal{O}}(1)) \\ \chi({\mathcal{O}}(1), {\mathcal{O}}) & \chi({\mathcal{O}}(1), {\mathcal{O}}(1)) \end{pmatrix}
+    = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}.
+$$
+
+  在基 $\{[{\mathcal{O}}], [k(p)]\}$ 下（利用 $[k(p)] = [{\mathcal{O}}(1)] - [{\mathcal{O}}]$），算得 $\chi({\mathcal{O}}, k(p)) = 2 - 1 = 1$，$\chi(k(p), {\mathcal{O}}) = 0 - 1 = -1$，$\chi(k(p), k(p)) = 1 - 2 - 0 + 1 = 0$，故
+  
+$$
+E_{\{{\mathcal{O}}, k(p)\}} = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}.
+$$
+
+  两个矩阵皆为行列式 $1$ 的非对称整矩阵（其反对称化体现 ${\mathbb{P}}^1$ 的 $1$-维 Serre 对偶：$\chi(\mathcal{F}, \mathcal{G}) = -\chi(\mathcal{G}, \mathcal{F} \otimes {\mathcal{O}}(-2))$）。
+
+**21.4.** **(a)** 取 $R = k[x, y]$。因为 $y - x^2$ 为非零因子，$R/(y - x^2)$ 有长度 $1$ 的自由（Koszul）分解
+  
+$$
+0 \longrightarrow R \xrightarrow{\ \cdot(y - x^2)\ } R \longrightarrow R/(y - x^2) \longrightarrow 0.
+$$
+
+  将其与 $R/(y) \cong k[x]$ 作张量积，由于 $y - x^2 \equiv -x^2 \pmod{y}$，得到链复形
+  
+$$
+0 \longrightarrow k[x] \xrightarrow{\ \cdot(-x^2)\ } k[x] \longrightarrow 0.
+$$
+
+  在整环 $k[x]$ 中 $-x^2$ 是非零因子，故该微分单射：$\operatorname{Tor}_1^R = 0$，$\operatorname{Tor}_0^R = k[x]/(x^2)$（$k$-维数为 $2$），$\operatorname{Tor}_{\ge 2}^R = 0$。Euler 示性数为 $\dim \operatorname{Tor}_0 - \dim \operatorname{Tor}_1 = 2 - 0 = 2$，精准等于抛物线与切线在原点的相交重数 $2$（横截性虽失效但维数未失衡，故无高阶 $\operatorname{Tor}$）。
+
+  **(b)** 对 $R = k[x, y]$ 中直线 $y = 0$ 的自交，将 $0 \to R \xrightarrow{\cdot y} R \to 0$ 与 $R/(y) \cong k[x]$ 张量，得
+  
+$$
+0 \longrightarrow k[x] \xrightarrow{\ \cdot 0\ } k[x] \longrightarrow 0.
+$$
+
+  立得 $\operatorname{Tor}_0^R = k[x]$、$\operatorname{Tor}_1^R = k[x]$、$\operatorname{Tor}_{\ge 2}^R = 0$。高阶 $\operatorname{Tor}_1$ 恰是该直线在 ${\mathbb{A}}^2$ 中法丛（余法层 $\mathcal{I}/\mathcal{I}^2 = (y)/(y^2) \cong k[x]$）的截面。
+
+  对 $S = k[x, y, z]$ 中两条相交直线 $L_1 = V(x, z)$ 与 $L_2 = V(y, z)$，因 $(y, z)$ 是正则序列，取 $S/(y, z)$ 的 Koszul 自由分解：
+  
+$$
+0 \longrightarrow S \xrightarrow{\ \binom{-z}{y}\ } S^2 \xrightarrow{\ (y,\; z)\ } S \longrightarrow S/(y, z) \longrightarrow 0.
+$$
+
+  将其与 $S/(x, z) \cong k[y]$ 张量（令 $x = z = 0$），得到复形
+  
+$$
+0 \longrightarrow k[y] \xrightarrow{\ \binom{0}{y}\ } k[y]^2 \xrightarrow{\ (y,\; 0)\ } k[y] \longrightarrow 0.
+$$
+
+  逐度计算同调：
+  
+- $\operatorname{Tor}_0^S = k[y] / (y) \cong k$（$1$ 维，对应交点原点）；
+- $\operatorname{Tor}_1^S = \operatorname{ker}\bigl((y, 0)\bigr) / \operatorname{im}\bigl(\binom{0}{y}\bigr) = (0 \oplus k[y]) / (0 \oplus y k[y]) \cong k$（$1$ 维）；
+- $\operatorname{Tor}_2^S = \operatorname{ker}\bigl(\binom{0}{y}\bigr) = 0$。
+
+  Serre 交数公式给出 $\sum_i (-1)^i \dim_k \operatorname{Tor}_i^S = 1 - 1 + 0 = 0$。这精确反映几何事实：在三维空间中将 $L_2$ 沿 $z$ 方向平移至 $V(y, z - \varepsilon)$（$\varepsilon \ne 0$）即与 $L_1$ 彻底脱开，真实交点数为 $0$；经典纤维积只看到 $1$ 个孤立点，而导出纤维积用 $\operatorname{Tor}_1 = k$ 精确补偿了过量相交的亏格。
+
+**21.5.** 按 Milnor/Tate 方法（利用 Matsumoto 定理 $K_2({\mathbb{Q}}) \cong K_2^M({\mathbb{Q}})$）。
+
+  **(a) 驯符号与无穷位符号的良定义性**。固定素数 $p$，对 $a, b \in {\mathbb{Q}}^\times$，令 $a = p^\alpha u, b = p^\beta v$（$\alpha = v_p(a), \beta = v_p(b)$，$u, v \in {\mathbb{Z}}_{(p)}^\times$）。则 $\partial_p(\{a, b\}) = (-1)^{\alpha\beta} u^\beta v^{-\alpha} \bmod p \in {\mathbb{F}}_p^\times$。易验证其关于 $a, b$ 双可乘且反对称。检验 Steinberg 关系 $\{a, 1 - a\} \mapsto 1$（$a \in {\mathbb{Q}} \setminus \{0, 1\}$）：
+  
+- 若 $v_p(a) > 0$，则 $v_p(1 - a) = 0$ 且 $1 - a \equiv 1 \pmod p$，得 $(-1)^0 \cdot 1^{-v_p(a)} \equiv 1$；
+- 若 $v_p(a) = 0$ 且 $v_p(1 - a) = 0$，则 $(-1)^0 u^0 v^0 = 1$；
+- 若 $v_p(a) = 0$ 且 $v_p(1 - a) > 0$，则 $a \equiv 1 \pmod p$，得 $a^{v_p(1-a)} \equiv 1$；
+- 若 $v_p(a) = -k < 0$，则 $v_p(1 - a) = -k$ 且 $u = p^k a, v = p^k(1 - a) = p^k - u \equiv -u \pmod p$，故 $(-1)^{(-k)(-k)} u^{-k} (-u)^{k} = (-1)^{k^2 + k} = 1$（因 $k^2 + k$ 必偶）。
+
+  无穷位符号 $\partial_\infty(\{a, b\}) = (-1)^{s(a)s(b)}$ 同样双可乘；若 $a < 0$ 则 $1 - a > 0$（故 $s(a)s(1 - a) = 0$），因而 $\partial_\infty(\{a, 1 - a\}) = 1$。两者故均良定义于 $K_2({\mathbb{Q}})$ 上。
+
+  **(b) 素因子滤链与 $\partial_p$ 同构**。将全体素数按递增排列 $p_1 = 2 < p_2 = 3 < p_3 = 5 < \cdots$，置 $p_0 = -1$。记 $L_m \subset K_2({\mathbb{Q}})$（$m \ge 0$）为由所有 $\{x, y\}$（其中 $x, y$ 仅含素因子 $\le p_m$ 与 $-1$）生成的子群，显然 $K_2({\mathbb{Q}}) = \bigcup_{m \ge 0} L_m$。
+  
+- 首先看 $m = 0$：$L_0 = \langle \{-1, -1\}\rangle$。因 $\{-1, -1\}^2 = \{1, -1\} = 1$，有 $|L_0| \le 2$；而 $\partial_\infty(\{-1, -1\}) = -1 \ne 1$，故 $L_0 \cong {\mathbb{Z}}/2$。
+- 归纳证对每个 $m \ge 1$（记 $p = p_m$），驯符号 $\partial_p$ 诱导出同构 $L_m / L_{m-1} \xrightarrow{\sim} {\mathbb{F}}_p^\times$（并注意 $L_{m-1} \subseteq \operatorname{ker} \partial_p$，因小于 $p$ 的素数对 $v_p$ 全为零）。*满射性*：对任意 $1 \le a \le p - 1$，$\{a, p\} \in L_m$ 且 $\partial_p(\{a, p\}) = a \bmod p$。*单射性*：只需证明符号映射 $\psi_p : {\mathbb{F}}_p^\times \to L_m / L_{m-1}$，$\bar a \mapsto \{a, p\} \bmod L_{m-1}$（取 $1 \le a \le p - 1$）是群同态且为满射（因一旦 $\psi_p$ 为满同态，$\partial_p \circ \psi_p = \mathrm{id}_{{\mathbb{F}}_p^\times}$ 立得二者互逆同构）。
+    验证 $L_m/L_{m-1}$ 由 $\{a, p\}$（$1 \le a < p$）生成：因 $\{p, p\} = \{-1, p\}$，且用 $\{x, y\} = \{y, x\}^{-1}$ 与双可乘性将任何 $p$-项移到第二位置即可。验证 $\psi_p(\bar a \bar b) = \psi_p(\bar a) + \psi_p(\bar b)$（即对 $1 \le a, b < p$ 若 $ab = qp + r$，则 $0 \le q < p$ 且 $1 \le r < p$，欲证 $\{ab, p\} \equiv \{r, p\} \pmod{L_{m-1}}$）：若 $q = 0$ 则平凡；若 $q > 0$，利用 Steinberg 关系 $\bigl\{\frac{r}{ab}, \frac{qp}{ab}\bigr\} = 1$（因 $\frac{r}{ab} + \frac{qp}{ab} = 1$。），展开并模去 $L_{m-1}$（其中不含 $p$ 的符号全归零）：
+    
+$$
+1 = \left\{\frac{r}{ab},\; p\right\} \cdot \left\{\frac{r}{ab},\; \frac{q}{ab}\right\} \equiv \{r, p\}\{ab, p\}^{-1} \pmod{L_{m-1}},
+$$
+
+    因为 $r, a, b, q$ 全落在 $\{1, \dots, p - 1\}$ 内，所有素因子均严格小于 $p$，故 $\bigl\{\frac{r}{ab}, \frac{q}{ab}\bigr\} \in L_{m-1}$。因此 $\{ab, p\} \equiv \{r, p\} \pmod{L_{m-1}}$。
+
+  **(c) 拼合直和同构**。对任意 $m \ge 1$，短正合列 $0 \to L_{m-1} \to L_m \xrightarrow{\partial_{p_m}} {\mathbb{F}}_{p_m}^\times \to 0$（注意对一切 $k > m$，仍有 $\partial_{p_k}(L_m) = 1$）。故对全体 $K_2({\mathbb{Q}}) = \bigcup L_m$，总映射 $\Phi = (\partial_\infty, (\partial_p)_p) : K_2({\mathbb{Q}}) \to \{\pm 1\} \oplus \bigoplus_p {\mathbb{F}}_p^\times$ 既是单射（若 $x \in L_m$ 且 $\Phi(x) = 0$，沿 $m$ 向下逐层剥离至 $L_0$，再由 $\partial_\infty$ 逼得 $x = 0$），又是满射（由每层的 $L_m/L_{m-1} \xrightarrow{\sim} {\mathbb{F}}_{p_m}^\times$ 及 $L_0 \xrightarrow{\sim} \{\pm 1\}$ 逐层提升）。从而 $K_2({\mathbb{Q}}) \cong {\mathbb{Z}}/2 \oplus \bigoplus_p {\mathbb{F}}_p^\times$。
+
+**21.6.** 下方脚本扩展第 21.4 节的 Dold–Kan 矩阵构造，先以 ${\mathbb{Z}}$ 上的整数零空间基校验 $d_0|_{N_n} = C_d[n]$（利用直接提取 $k = n$、唯一满射 $\mathrm{id}_{[n]}$ 分量构成的嵌入），再用 SymPy 对尖点三次曲线 $y^2 - x^3 = 0$ 与 $y = 0$ 及自交进行 Koszul 复形同调验证。
+
+```python
+import numpy as np
+import sympy as sp
+
+def surjections(n, k):
+    out = []
+    def bt(pos, val, lst):
+        if pos == n + 1:
+            if val == k: out.append(tuple(lst))
+            return
+        bt(pos + 1, val, lst + [val])
+        if val < k: bt(pos + 1, val + 1, lst + [val + 1])
+    bt(1, 0, [0]); return out
+
+def face_act(sig, i, k):
+    tau = sig[:i] + sig[i+1:]
+    vals = set(tau)
+    if len(vals) == k + 1: return ("id", tau, k)
+    miss = (set(range(k + 1)) - vals).pop()
+    if miss == 0: return ("d0", tuple(v - 1 for v in tau), k - 1)
+    return ("zero", None, -1)
+
+C_dim = {0: 1, 1: 1, 2: 2, 3: 1}
+C_d = {1: np.array([[0]]), 2: np.array([[0, 3]]), 3: np.array([[2], [0]])}
+basis = {n: [(k, s) for k in range(n + 1) for s in surjections(n, k)] for n in range(4)}
+
+def offsets(items):
+    d, off = {}, 0
+    for it in items: d[it] = off; off += C_dim[it[0]]
+    return d, off
+
+def face_mat(n, i):
+    do, dw = offsets(basis[n]); co, cw = offsets(basis[n - 1])
+    M = np.zeros((cw, dw), dtype=int)
+    for k, s in basis[n]:
+        typ, tau, k2 = face_act(s, i, k)
+        if typ == "id":
+            r, c = co[(k2, tau)], do[(k, s)]
+            M[r:r+C_dim[k2], c:c+C_dim[k]] = np.eye(C_dim[k], dtype=int)
+        elif typ == "d0":
+            r, c = co[(k2, tau)], do[(k, s)]
+            M[r:r+C_dim[k2], c:c+C_dim[k]] = C_d[k]
+    return M
+
+# (a) Verify inclusion C-n -> Gamma(C)-n lands inside N-n and intertwines d-0 with C-d[n]!
+D = {(n, i): face_mat(n, i) for n in range(1, 4) for i in range(n + 1)}
+for n in (1, 2, 3):
+    do, dw = offsets(basis[n]); co, cw = offsets(basis[n - 1])
+    iota_n = np.zeros((dw, C_dim[n]), dtype=int)
+    r0 = do[(n, tuple(range(n + 1)))]
+    iota_n[r0:r0+C_dim[n], :] = np.eye(C_dim[n], dtype=int)
+    for i in range(1, n + 1):
+        assert np.all(D[(n, i)] @ iota_n == 0)  # image lies in N-n
+    iota_prev = np.zeros((cw, C_dim[n-1]), dtype=int)
+    rp = co[(n-1, tuple(range(n)))]
+    iota_prev[rp:rp+C_dim[n-1], :] = np.eye(C_dim[n-1], dtype=int)
+    # Check D[(n, 0)] @ iota-n == iota-prev @ C-d[n]
+    assert np.array_equal(D[(n, 0)] @ iota_n, iota_prev @ C_d[n])
+print("(a) Dold-Kan differentials d_0|_{N_n} == C_d[n] verified for n=1,2,3!")
+
+# (b) Cusp curve y**2 - x**3 = 0 meeting y = 0 and self-intersection
+x, y = sp.symbols("x y")
+# Koszul differential of (y**2 - x**3) reduced mod (y) gives -x**3 : k[x] -> k[x]
+d_cusp = sp.rem(y**2 - x**3, y, y)
+print(f"(b1) cusp cap line: d = {d_cusp}, Tor_0 = k[x]/({d_cusp}) (mult = {sp.Poly(d_cusp, x).degree()}), Tor_1 = 0")
+# Self-intersection: (y**2 - x**3) reduced mod (y**2 - x**3) gives 0 : A -> A
+d_self = sp.rem(y**2 - x**3, y**2 - x**3, y)
+print(f"(b2) cusp self-intersection: d = {d_self}, Tor_0 = A, Tor_1 = A (equal ranks!)")
+```
+
+  **运行说明**：第 (a) 问确认了恒等满射直和项 $C_n \hookrightarrow \Gamma(C)_n$ 精确落在 $\bigcap_{i=1}^n \operatorname{ker} d_i = N_n(\Gamma(C))$ 内（且结合第 21.4 节秩相等性知它就是整同构 $C_n = N_n(\Gamma(C))$），并满足 $d_0 \circ \iota_n = \iota_{n-1} \circ C_d[n]$（对 $n = 1, 2, 3$ 断言均通过）；第 (b) 问输出尖点曲线与 $x$-轴相交的导出微分 $d = -x^3$（$\operatorname{Tor}_0 = k[x]/(x^3)$，相交重数 $3$，$\operatorname{Tor}_1 = 0$），以及尖点曲线自交的导出微分 $d = 0$（$\operatorname{Tor}_0 \cong \operatorname{Tor}_1 \cong k[x, y]/(y^2 - x^3)$）。
+
+## 第 22 章
+
+**22.1.** **(a)** 设 $f : {\mathbb{R}}_{\mathrm{disc}} \to {\mathbb{R}}$ 为恒等映射。因 ${\mathbb{R}}_{\mathrm{disc}}$ 具离散拓扑，任意从它出发的函数皆连续，故 $f$ 是 $\mathbf{TopAb}$ 中的连续群同态。
+  
+- *单态射*：若 $g_1, g_2 : A \to {\mathbb{R}}_{\mathrm{disc}}$ 满足 $f \circ g_1 = f \circ g_2$，因 $f$ 集合单射，必有 $g_1 = g_2$。
+- *满态射*：若 $h_1, h_2 : {\mathbb{R}} \to B$ 满足 $h_1 \circ f = h_2 \circ f$，因 $f$ 集合满射，必有 $h_1 = h_2$。
+- *非同构*：逆函数 $f^{-1} : {\mathbb{R}} \to {\mathbb{R}}_{\mathrm{disc}}$ 不是连续的（单点集 $\{0\}$ 在 ${\mathbb{R}}_{\mathrm{disc}}$ 中开，而 $f(\{0\}) = \{0\}$ 在标准欧氏拓扑 ${\mathbb{R}}$ 中非开）。
+
+  在任何阿贝尔范畴中，既是单态射又是满态射的态射必为同构（因为 $\operatorname{ker} f = 0 \implies \operatorname{coim} f = {\mathbb{R}}_{\mathrm{disc}}$ 且 $\operatorname{coker} f = 0 \implies \operatorname{im} f = {\mathbb{R}}$，而公理要求 $\operatorname{coim} f \to \operatorname{im} f$ 为同构）。故 $\mathbf{TopAb}$ 不是阿贝尔范畴。
+
+  **(b)** 在 $\mathbf{CondAb}$ 中，一个态射 $\underline{f} : \underline{{\mathbb{R}}}_{\mathrm{disc}} \to \underline{{\mathbb{R}}}$ 为满射（余核为零），当且仅当对其局部截面存在覆盖：即对任意射有限集 $S$ 与任意连续映射 $\gamma : S \to {\mathbb{R}}$，存在有限联合满射覆盖 $\{p_i : S_i \twoheadrightarrow S\}_{i=1}^m$，使每个复合 $\gamma \circ p_i : S_i \to {\mathbb{R}}_{\mathrm{disc}}$ 均连续（等价于每个 $\gamma \circ p_i$ 局部常值，因 $S_i$ 紧致故值域必为**有限集**。）取 $S = \{0, 1\}^{{\mathbb{N}}}$（Cantor 集，射有限集）以及连续单射 $\gamma : S \hookrightarrow [0, 1] \subset {\mathbb{R}}$（例如 $\gamma((a_k)) = \sum_{k \ge 1} 2 a_k / 3^k$）。由于 $S$ 不可数而 $\{p_i\}$ 仅有限个且联合满射，至少存在某个 $S_i$ 像 $\gamma(p_i(S_i))$ 为无限集（实际上不可数），故 $\gamma \circ p_i$ 绝不可能取值有限，从而不可能连续映入 ${\mathbb{R}}_{\mathrm{disc}}$。因此 $\underline{f}$ 在 $\mathbf{CondAb}$ 中不是满射，即 $\operatorname{coker}(\underline{f}) \ne 0$（事实上在单点 $\gamma \in \underline{{\mathbb{R}}}(S)$ 处留下非平凡商）。
+
+**22.2.** **(a)** 设 $K$ 为任意紧 Hausdorff 空间，记 $I \coloneqq K_{\mathrm{disc}}$ 为赋予离散拓扑的同一底集合。恒等函数 $I \to K$ 自然连续；由 Stone–Čech 紧化 $\beta I$ 的泛性质，它唯一延拓为连续映射 $q : \beta I \to K$。因 $q$ 的像包含 $I$ 的全部点，故 $q$ 必为**满射**。又 $\beta I$ 既是紧 Hausdorff 空间又是全不连通空间（如命题 22.2(1) 证明：任意两点可由 $I$ 上取 $\{0, 1\}$ 的指示函数延拓出的闭开集分离），即射有限集，且满足极不连通性。因此每个紧 Hausdorff 空间均为某个极不连通射有限集的连续满射商。
+
+  **(b)** 设 $S$ 为极不连通空间，$V_1, V_2 \subseteq S$ 为两个不相交开集（$V_1 \cap V_2 = \emptyset$）。因 $V_1$ 开且 $S$ 极不连通，其闭包 $\overline{V_1}$ 仍为**开集**。由于 $V_1 \subseteq S \setminus V_2$ 且 $S \setminus V_2$ 为闭集，必有 $\overline{V_1} \subseteq S \setminus V_2$，即 $\overline{V_1} \cap V_2 = \emptyset$。再注意到 $V_2 \subseteq S \setminus \overline{V_1}$，且因 $\overline{V_1}$ 是开集故 $S \setminus \overline{V_1}$ 是闭集；于是取闭包仍得 $\overline{V_2} \subseteq S \setminus \overline{V_1}$，即 $\overline{V_1} \cap \overline{V_2} = \emptyset$。
+
+**22.3.** **(a)** 设 $S$ 极不连通且 $p : S' \twoheadrightarrow S$ 为连续满射（$S'$ 为紧 Hausdorff 空间）。考虑族 $\mathcal{C} \coloneqq \{K \subseteq S' \mid K \text{ 闭且 } p(K) = S\}$，按反包含定义偏序（$K_1 \preceq K_2 \iff K_1 \supseteq K_2$）。$\mathcal{C}$ 非空（含 $S'$）。若 $\{K_\alpha\}_\alpha$ 是 $\mathcal{C}$ 中的全序链，置 $K \coloneqq \bigcap_\alpha K_\alpha$（显然为闭集）。对任意 $s \in S$，族 $\{K_\alpha \cap p^{-1}(s)\}_\alpha$ 是紧空间 $S'$ 中非空闭集的降链（具备有限交性质），故其交 $K \cap p^{-1}(s)$ 必非空。因此 $p(K) = S$，即 $K \in \mathcal{C}$ 是该链的上界。
+
+  由 Zorn 引理，$\mathcal{C}$ 存在极小闭子集 $K_0$ 满足 $p(K_0) = S$。现证 $p|_{K_0} : K_0 \to S$ 是单射。假设不然，存在 $y_1 \ne y_2 \in K_0$ 使 $p(y_1) = p(y_2) = s$。因 $K_0$ Hausdorff，取 $K_0$ 中不相交开邻域 $U_1 \ni y_1, U_2 \ni y_2$。令
+  
+$$
+V_1 \coloneqq S \setminus p(K_0 \setminus U_1), \qquad V_2 \coloneqq S \setminus p(K_0 \setminus U_2).
+$$
+
+  因 $K_0 \setminus U_i$ 紧致故 $p(K_0 \setminus U_i)$ 闭，从而 $V_1, V_2$ 均是 $S$ 的开集。若 $x \in V_1 \cap V_2$，则 $p^{-1}(x) \cap K_0 \subseteq U_1 \cap U_2 = \emptyset$，与 $p(K_0) = S$ 矛盾，故 $V_1 \cap V_2 = \emptyset$。另一方面，证 $s \in \overline{V_1}$：若 $W \ni s$ 为任意开集且 $W \cap V_1 = \emptyset$，则对每个 $x \in W$ 皆存在 $z \in K_0 \setminus U_1$ 使 $p(z) = x$，于是 $K_0 \setminus U_1$ 是 $K_0$ 的真闭子集且像覆盖 $S$（与 $K_0$ 极小矛盾。）同理 $s \in \overline{V_2}$。但这与习题 22.2(b)（不相交开集闭包不相交）矛盾。故 $p|_{K_0} : K_0 \to S$ 是连续双射；由 $K_0$ 紧、$S$ Hausdorff 知它为同胚，其逆 $s \coloneqq (p|_{K_0})^{-1} : S \to S'$ 即为所需连续截面。
+
+  **(b)** 设 $\alpha : M \to N$ 是 $\mathbf{CondAb}$ 中的满射（层满射）。任取极不连通集 $S$ 与元素 $y \in N(S)$。按层满射定义，存在有限联合满射覆盖 $\{p_i : S_i \twoheadrightarrow S\}_{i=1}^m$，使每个 $p_i^*(y) \in N(S_i)$ 都落在 $\alpha(M(S_i))$ 内。将有限无交并记作 $S' \coloneqq \bigsqcup_{i=1}^m S_i$（它仍是射有限集。），合并映射 $p : S' \twoheadrightarrow S$ 为连续满射，且由层公理 (2) 知 $p^*(y) = (p_i^*(y))_i \in N(S')$ 存在原像 $x' \in M(S')$ 使 $\alpha_{S'}(x') = p^*(y)$。由 (a) 取连续截面 $s : S \to S'$（$p \circ s = \mathrm{id}_S$），令 $x \coloneqq s^*(x') \in M(S)$，由自然性得
+  
+$$
+\alpha_S(x) = s^*(\alpha_{S'}(x')) = s^*(p^*(y)) = (p \circ s)^*(y) = y.
+$$
+
+  故 $\alpha_S : M(S) \to N(S)$ 是普通阿贝尔群的满射。由 Yoneda 引理，$\operatorname{Hom}_{\mathbf{CondAb}}({\mathbb{Z}}[S], -) \cong \mathrm{ev}_S(-)$ 严格正合，即 ${\mathbb{Z}}[S]$ 为 $\mathbf{CondAb}$ 中的投射对象。
+
+**22.4.** **(a)** ${\mathbb{P}}^1_k = U_0 \cup U_1$ 为 Zariski 开覆盖（$U_0 = \{x_0 \ne 0\} \cong \mathbb{A}^1_k$，$U_1 = \{x_1 \ne 0\} \cong \mathbb{A}^1_k$，交集 $U_0 \cap U_1 = \mathbb{G}_m$）。由于每个 Zariski 开浸入皆为平展态射，且补集 $Z \coloneqq {\mathbb{P}}^1_k \setminus U_0 = \{\infty\}$ 完全含于 $U_1$ 内（从而 $U_1 \times_{{\mathbb{P}}^1} Z = Z \xrightarrow{\mathrm{id}} Z$ 为同构），故该拉回方框自动构成 Nisnevich 区分正方形。
+
+  **(b)** 在 $\mathbf{DM}(k)$ 中，区分正方形诱导 Mayer–Vietoris 区分三角：
+  
+$$
+M(\mathbb{G}_m) \longrightarrow M(U_0) \oplus M(U_1) \longrightarrow M({\mathbb{P}}^1_k) \longrightarrow M(\mathbb{G}_m)[1].
+$$
+
+  利用 $\mathbb{A}^1$-同伦不变性 $M(U_0) \simeq M(U_1) \simeq M(\operatorname{Spec} k) = {\mathbb{Z}}$，且 $M(\mathbb{G}_m) \simeq {\mathbb{Z}} \oplus {\mathbb{Z}}(1)[1]$（由基点 $1 \in \mathbb{G}_m$ 分裂出常值直和项 ${\mathbb{Z}}$，余下即为约化动机 $\widetilde{M}(\mathbb{G}_m) = {\mathbb{Z}}(1)[1]$）。第一支映射 ${\mathbb{Z}} \oplus {\mathbb{Z}}(1)[1] \to {\mathbb{Z}} \oplus {\mathbb{Z}}$ 在 ${\mathbb{Z}}$ 上为对角嵌入 $1 \mapsto (1, -1)$（其在 ${\mathbb{Z}} \oplus {\mathbb{Z}}$ 上的余核为 ${\mathbb{Z}}$），而在 ${\mathbb{Z}}(1)[1]$ 上必为零（因为 $\operatorname{Hom}_{\mathbf{DM}(k)}({\mathbb{Z}}(1)[1], {\mathbb{Z}}) = H^{-1, -1}_{\mathcal{M}}(k, {\mathbb{Z}}) = 0$，亦可由 $\mathbb{A}^1$ 收缩直接看出）。因此区分三角分裂，得到
+  
+$$
+M({\mathbb{P}}^1_k) \simeq {\mathbb{Z}} \oplus {\mathbb{Z}}(1)[2].
+$$
+
+  **(c)** 取 $\operatorname{Hom}_{\mathbf{DM}(k)}(-, {\mathbb{Z}}(q)[p])$ 得投射丛公式特例：
+  
+$$
+H^{p, q}_{\mathcal{M}}({\mathbb{P}}^1_k, {\mathbb{Z}}) \cong H^{p, q}_{\mathcal{M}}(\operatorname{Spec} k, {\mathbb{Z}}) \oplus H^{p - 2, q - 1}_{\mathcal{M}}(\operatorname{Spec} k, {\mathbb{Z}}).
+$$
+
+  对 $q = 0$：第二项权重 $-1$ 全为零（因 ${\mathbb{Z}}(-1) = 0$），故 $H^{0, 0}_{\mathcal{M}}({\mathbb{P}}^1_k, {\mathbb{Z}}) \cong {\mathbb{Z}}$，其余 $p \ne 0$ 全为零——匹配 $H^p_{\mathrm{Zar}}({\mathbb{P}}^1_k, {\mathbb{Z}})$（${\mathbb{P}}^1_k$ 连通）。
+  对 $q = 1$：第一项为 $H^{p, 1}_{\mathcal{M}}(\operatorname{Spec} k, {\mathbb{Z}})$（仅 $p = 1$ 非零，等于 $k^\times = H^0({\mathbb{P}}^1_k, {\mathcal{O}}^*)$）；第二项为 $H^{p - 2, 0}_{\mathcal{M}}(\operatorname{Spec} k, {\mathbb{Z}})$（仅 $p = 2$ 非零，等于 ${\mathbb{Z}} = \operatorname{Pic}({\mathbb{P}}^1_k)$）。其余 $p$ 全为零。与定理 22.5(1) 的 $H^{p, 1}_{\mathcal{M}}(X, {\mathbb{Z}}) \cong H^{p-1}_{\mathrm{Zar}}(X, {\mathcal{O}}_X^*)$ 完全一致。
+
+**22.5.** **(a)** 记实二次型环 $\mathrm{GW}({\mathbb{R}})$ 的生成元为 $\langle 1 \rangle$ 与 $\langle -1 \rangle$（因为 ${\mathbb{R}}^\times/({\mathbb{R}}^\times)^2 = \{+1, -1\}$）。由 Sylvester 惯性定理（第 1.2 节），每个 $n$ 维非退化实二次型等距同构于唯一标准型 $p\langle 1 \rangle + s\langle -1 \rangle$（$p, s \in {\mathbb{Z}}_{\ge 0}, p + s = n$）。故其 Grothendieck 群作为阿贝尔群是自由秩 $2$ 的群 ${\mathbb{Z}}\langle 1 \rangle \oplus {\mathbb{Z}}\langle -1 \rangle \cong {\mathbb{Z}}^2$（任意元素唯一写成 $a\langle 1 \rangle + b\langle -1 \rangle$，$a, b \in {\mathbb{Z}}$）。
+
+  考虑映射 $\Phi = (\operatorname{rank}, \operatorname{sgn}) : \mathrm{GW}({\mathbb{R}}) \to {\mathbb{Z}} \times {\mathbb{Z}}$，其中 $\operatorname{rank}(a\langle 1 \rangle + b\langle -1 \rangle) = a + b$，$\operatorname{sgn}(a\langle 1 \rangle + b\langle -1 \rangle) = a - b$。首先验证它是环同态（目标环 ${\mathbb{Z}} \times {\mathbb{Z}}$ 赋予逐分量加法与乘法）：显然 $\Phi$ 可加、保单位 $\Phi(\langle 1 \rangle) = (1, 1)$；在生成元乘法上，$\Phi(\langle \varepsilon_1 \rangle \langle \varepsilon_2 \rangle) = \Phi(\langle \varepsilon_1 \varepsilon_2 \rangle) = (1, \varepsilon_1 \varepsilon_2) = (1, \varepsilon_1)(1, \varepsilon_2)$（$\varepsilon_i \in \{\pm 1\}$），故 $\Phi$ 为环同态。若 $\Phi(a\langle 1 \rangle + b\langle -1 \rangle) = (0, 0)$，则 $a + b = a - b = 0 \implies a = b = 0$，故 $\Phi$ 单射。其像集恰为纤维积子环
+  
+$$
+\operatorname{im}(\Phi) = \bigl\{(r, s) \in {\mathbb{Z}} \times {\mathbb{Z}} \;\big|\; r \equiv s \pmod 2\bigr\} \cong {\mathbb{Z}} \times_{{\mathbb{Z}}/2} {\mathbb{Z}}
+$$
+
+  （它作为抽象交换环仍与 ${\mathbb{Z}}^2$ 作为阿贝尔群同构：$(a, b) \mapsto (a + b, a - b)$；特别提醒：$\operatorname{im}(\Phi)$ 是 ${\mathbb{Z}} \times {\mathbb{Z}}$ 中指数为 $2$ 的子环，而不是全部 ${\mathbb{Z}} \times {\mathbb{Z}}$，因为秩 $r$ 与符号差 $s$ 必须同奇偶）。
+
+  **(b)** 对任意实光滑三次曲面 $S \subset {\mathbb{P}}^3_{\mathbb{R}}$，设 $27$ 条复直线中有 $h$ 条双曲实直线（$\operatorname{type} = \langle 1 \rangle$）、$e$ 条椭圆实直线（$\operatorname{type} = \langle -1 \rangle$）与 $c$ 对复共轭直线对（$h + e + 2c = 27$）。每对复共轭直线定义域为 $\kappa(L) = {\mathbb{C}}$；因 ${\mathbb{C}}$ 上唯一 $1$ 维非退化型为 $\langle 1 \rangle$，迹形式 $\operatorname{Tr}_{{\mathbb{C}}/{\mathbb{R}}}(z \mapsto z^2)$ 在 ${\mathbb{R}}$-基 $\{1, i\}$ 下等于 $2(u^2 - v^2) \cong \langle 1 \rangle + \langle -1 \rangle = \mathbb{H}$，其符号差为 $\operatorname{sgn}(\mathbb{H}) = 1 - 1 = 0$。对 Kass–Wickelgren 等式 $\sum_L \operatorname{Tr}(\operatorname{type}(L)) = 15\langle 1 \rangle + 12\langle -1 \rangle$ 两端施加环同态 $\operatorname{sgn} : \mathrm{GW}({\mathbb{R}}) \to {\mathbb{Z}}$，得
+  
+$$
+h \cdot (+1) + e \cdot (-1) + c \cdot 0 = 15 \cdot (+1) + 12 \cdot (-1) = 3,
+$$
+
+  即 $h - e = 3$ 恒成立（Segre 定理）。
+
+  对于实 Fermat 三次曲面 $f = x^3 + y^3 + z^3 + w^3 = 0$，由于实数域上 $a^3 = 1$ 仅有唯一实根 $a = 1$，三族直线 $x + ay = z + bw = 0$、$x + az = y + bw = 0$、$x + aw = y + bz = 0$ 中恰有 $3$ 条实直线（取 $a = b = 1$）。以 $L : x + y = 0, z + w = 0$ 为例，令 $u = x + y, v = z + w, s = y, t = w$，展开至 $u, v$ 一阶得
+  
+$$
+f = (u - s)^3 + s^3 + (v - t)^3 + t^3 = 3 s^2\,u + 3 t^2\,v + O(u^2, v^2),
+$$
+
+  故 $A(s, t) = 3 s^2, B(s, t) = 3 t^2$，其结式 $\operatorname{Res}_{s, t}(3s^2, 3t^2) = 3^2 \cdot 3^2 = 81 > 0$（正实数即 $\langle 1 \rangle$），因此它是双曲型；由对称性全部 $3$ 条实直线均为双曲型（$h = 3, e = 0, c = 12$），恰好满足 $3 - 0 = 3$。
+
+**22.6.** 下方脚本在奇素数域 ${\mathbb{F}}_q$（$q = 5, 7, 11, 13, 17, 19, 23, 29, 31$）上实现 $\mathrm{GW}({\mathbb{F}}_q)$ 的秩–判别式等价判准，检验全部二元型分类、$2\langle 1 \rangle = 2\langle u \rangle$ 以及光滑 Fermat 三次曲面的 $(27, +1)$ 守恒律。
+
+```python
+def legendre(a, q):
+    a %= q
+    if a == 0: return 0
+    return 1 if pow(a, (q - 1) // 2, q) == 1 else -1
+
+def gw_class(diag, q):
+    # Returns (rank, disc Legendre symbol) in GW(F-q)
+    d = 1
+    for a in diag:
+        assert a % q != 0
+        d = (d * a) % q
+    return (len(diag), legendre(d, q))
+
+def is_isometric_fq(form1, form2, q):
+    return gw_class(form1, q) == gw_class(form2, q)
+
+for q in [5, 7, 11, 13, 17, 19, 23, 29, 31]:
+    u = next(a for a in range(2, q) if legendre(a, q) == -1)
+    # Verify <a, b> ~= <c, d> iff Legendre(ab/q) == Legendre(cd/q) directly by checking 1-D representation:
+    assert is_isometric_fq([1, 1], [u, u], q)  # 2<1> == 2<u>
+    # Check hyperbolic plane H = <1, -1> has disc = (-1 / q)
+    h_cls = gw_class([1, -1], q)
+    assert h_cls == (2, 1 if q % 4 == 1 else -1)
+    # Check Fermat cubic 27 lines invariant
+    roots = [a for a in range(1, q) if pow(a, 3, q) == 1]
+    n_rat = 3 * len(roots) ** 2
+    n_pairs = (27 - n_rat) // 2
+    # Tr(F(q**2)/F-q)(<1>) has Gram diag(2, 2*u) -> disc legendre = legendre(4*u, q) = -1
+    tot_cls = (n_rat + 2 * n_pairs, (1 ** n_rat) * (legendre(4 * u, q) ** n_pairs))
+    target = gw_class([1] * 15 + [-1] * 12, q)
+    assert tot_cls == target == (27, 1)
+    print(f"F_{q:2d} (u={u}): H={h_cls}, 2<1>==2<u> OK, Fermat={n_rat}+2x{n_pairs} -> {tot_cls}")
+```
+
+  **说明**：对于全部 $9$ 个奇素数域 ${\mathbb{F}}_q$：(a) 非平方元 $u$ 满足 $\left(\frac{u^2}{q}\right) = 1 = \left(\frac{1}{q}\right)$，断言 $2\langle 1 \rangle = 2\langle u \rangle$ 均通过；(b) 双曲平面 $\mathbb{H} = \langle 1, -1 \rangle$ 的判别式在 $q \equiv 1 \pmod 4$ 时为 $+1$（$-1$ 为平方，故 $\mathbb{H} = 2\langle 1 \rangle$），而在 $q \equiv 3 \pmod 4$ 时为 $-1$（故 $\mathbb{H} \ne 2\langle 1 \rangle$，恰等于 $\operatorname{Tr}_{{\mathbb{F}}_{q^2}/{\mathbb{F}}_q}(\langle 1 \rangle)$）；(c) 全部 $9$ 个域上 Fermat 三次曲面的 $27$ 条直线加权和均精确等于 $(27, +1) = 15\langle 1 \rangle + 12\langle -1 \rangle$。

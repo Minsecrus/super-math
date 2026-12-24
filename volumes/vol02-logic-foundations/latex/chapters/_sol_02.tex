@@ -1,0 +1,143 @@
+% _sol_02.tex — 第二卷第 2 章习题全解
+
+\section*{第~2 章\texorpdfstring{\quad}{ }命题逻辑、自然演绎、矢列演算与切消定理}
+
+\begin{solution}[\ref{ex:ch2-1}]
+  为无限平面图 $G=(V,E)$ 的每个顶点 $v\in V$ 与每种颜色 $c\in\{1,2,3,4\}$ 引入命题变元 $p_{v,c}$，含义为“顶点 $v$ 涂色 $c$”。构造命题公式集合 $\Gamma$：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 对每个 $v\in V$：$\bigvee_{c=1}^4 p_{v,c}$（至少涂一色）；
+    \item 对每个 $v\in V$ 与 $1\le c < d \le 4$：$\neg(p_{v,c}\land p_{v,d})$（至多涂一色）；
+    \item 对每条边 $uv\in E$ 与 $c\in\{1,2,3,4\}$：$\neg(p_{u,c}\land p_{v,c})$（相邻异色）。
+  \end{enumerate}
+  任取 $\Gamma$ 的有限子集 $\Gamma_0$。$\Gamma_0$ 中至多出现有限个顶点，记为有限集 $V_0\subseteq V$。诱导子图 $G[V_0]$ 作为平面图的子图仍无交叉嵌入，是有限平面图。由有限四色定理，$G[V_0]$ 存在合法 $4$-着色 $\chi_0:V_0\to\{1,2,3,4\}$。令赋值 $v(p_{u,c})=1 \iff \chi_0(u)=c$（对 $u\notin V_0$ 任意赋值），则 $v$ 满足 $\Gamma_0$ 全部公式。故 $\Gamma$ 有限可满足。由命题紧致性定理（不必假设 $V$ 可数，因 Tychonoff 定理适用任意基数），$\Gamma$ 存在全局模型 $v^*$；按 $\chi(u)=c \iff v^*(p_{u,c})=1$ 读出，即得整张无限平面图 $G$ 的合法 $4$-着色。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-2}]
+  \textbf{(1) \textsc{Cut} 模拟 \texttt{MP}}：设已有推导 $\Rightarrow A$ 与 $\Rightarrow A\to B$。首先从公理 $A\Rightarrow A$ 与 $B\Rightarrow B$ 应用 $(\to\mathrm{L})$ 推出 $A\to B, A\Rightarrow B$；再依次对 $A\to B$ 与 $A$ 施以 \textsc{Cut}：
+  \[
+    \frac{\Rightarrow A\to B \qquad \dfrac{\Rightarrow A \qquad \dfrac{A\Rightarrow A \quad B\Rightarrow B}{A\to B, A\Rightarrow B}\;(\to\mathrm{L})}{A\to B\Rightarrow B}\;(\mathrm{Cut})}{\Rightarrow B}\;(\mathrm{Cut}).
+  \]
+  （也可直接利用前提 $A\Rightarrow B$ 与 $\Rightarrow A$ 一步 \textsc{Cut} 得 $\Rightarrow B$。）
+
+  \textbf{(2) Peirce 定律的无切 $\mathbf{LK}$ 推导}：注意在以下推导中，关键一步是对右端重复出现的 $P$ 施以\textbf{右收缩规则} $(\mathrm{CR})$（这也解释了为何 Peirce 定律在无右收缩/单结论的直觉主义 \textbf{LJ} 中不可导）：
+  \[
+    \frac{
+      \dfrac{
+        \dfrac{
+          \dfrac{
+            \dfrac{P\Rightarrow P}{P\Rightarrow Q, P}\;(\mathrm{WR})
+          }{\Rightarrow P\to Q, P}\;(\to\mathrm{R})
+          \qquad P\Rightarrow P
+        }{(P\to Q)\to P \Rightarrow P, P}\;(\to\mathrm{L})
+      }{(P\to Q)\to P \Rightarrow P}\;(\mathrm{CR})
+    }{\Rightarrow ((P\to Q)\to P)\to P}\;(\to\mathrm{R}).
+  \]
+  全推导完全无切，仅由两条公理 $P\Rightarrow P$、一次右弱化、一次右收缩与三条蕴含规则组成。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-3}]
+  对无切命题 $\mathbf{LK}$ 推导高度作结构归纳（为避免空集，引入真假常量 $\top,\bot$）。设已得无切推导 $\pi$ 导出 $\Gamma\Rightarrow\Delta$，并任给分区 $(\Gamma_1;\Gamma_2 \Rightarrow \Delta_1;\Delta_2)$。记 $V_1=\mathrm{var}(\Gamma_1\cup\Delta_1)$、$V_2=\mathrm{var}(\Gamma_2\cup\Delta_2)$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{公理情形 $A\Rightarrow A$}：按两侧 $A$ 的归属有 $4$ 种分区：
+    \begin{itemize}[leftmargin=1.3em]
+      \item $A;\varnothing \Rightarrow A;\varnothing$：取 $I = \bot$（$\mathrm{var}=\varnothing$；$A\Rightarrow A,\bot$ 与 $\bot\Rightarrow$ 皆可导）；
+      \item $\varnothing;A \Rightarrow \varnothing;A$：取 $I = \top$（$\Rightarrow\top$ 与 $\top,A\Rightarrow A$ 皆可导）；
+      \item $A;\varnothing \Rightarrow \varnothing;A$：取 $I = A$（$A\in V_1\cap V_2$；$A\Rightarrow A$ 与 $A\Rightarrow A$）；
+      \item $\varnothing;A \Rightarrow A;\varnothing$：取 $I = \neg A$（$A\in V_1\cap V_2$；$\Rightarrow A,\neg A$ 与 $\neg A,A\Rightarrow$）。
+    \end{itemize}
+    \item \textbf{结构规则}：弱化、交换与收缩均不新增变元，直接沿用子推导的插值公式 $I$ 并施以相应结构规则即可。
+    \item \textbf{单前提规则}（如 $(\neg\mathrm{L}),(\to\mathrm{R}),(\land\mathrm{L}_i),(\lor\mathrm{R}_i)$）：沿主公式所在分区边原样继承子推导分区，所得插值公式 $I$ 不变且变元集合不扩大；对原规则另一侧重施同一规则即得所需两推导。
+    \item \textbf{双前提规则}（以 $(\land\mathrm{R})$ 为例，两前提为 $\Gamma\Rightarrow\Delta',A$ 与 $\Gamma\Rightarrow\Delta',B$）：
+      \begin{itemize}[leftmargin=1.3em]
+        \item 若 $A\land B$ 分入右部 $\Delta_1$，分别取分区 $(\Gamma_1;\Gamma_2\Rightarrow\Delta_1',A;\Delta_2)$ 与 $(\Gamma_1;\Gamma_2\Rightarrow\Delta_1',B;\Delta_2)$ 得插值 $I_A,I_B$，则令 $I\coloneqq I_A\lor I_B$（检验：$\Gamma_1\Rightarrow\Delta_1',A,I_A\lor I_B$ 与 $\Gamma_1\Rightarrow\Delta_1',B,I_A\lor I_B$ 由 $(\land\mathrm{R})$ 得 $\Gamma_1\Rightarrow\Delta_1,I_A\lor I_B$；$I_A,\Gamma_2\Rightarrow\Delta_2$ 与 $I_B,\Gamma_2\Rightarrow\Delta_2$ 由 $(\lor\mathrm{L})$ 得 $I_A\lor I_B,\Gamma_2\Rightarrow\Delta_2$）；
+        \item 若 $A\land B$ 分入右部 $\Delta_2$，对称地令 $I\coloneqq I_A\land I_B$。
+      \end{itemize}
+      $(\lor\mathrm{L})$ 与 $(\to\mathrm{L})$ 完全对称（如 $(\to\mathrm{L})$ 中主公式分入 $\Gamma_1$ 时取 $I\coloneqq I_1\lor I_2$，分入 $\Gamma_2$ 时取 $I\coloneqq I_1\land I_2$）。
+  \end{itemize}
+  \textbf{推导出 Craig 插值}：若 $\models A\to B$，由完备性与切消定理存在无切推导导出 $A\Rightarrow B$。取分区 $(A;\varnothing \Rightarrow \varnothing;B)$，即得公式 $I$ 使 $\mathrm{var}(I)\subseteq\mathrm{var}(A)\cap\mathrm{var}(B)$，且 $A\Rightarrow I$ 与 $I\Rightarrow B$ 皆可导；由可靠性得 $\models A\to I$ 与 $\models I\to B$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-4}]
+  假设两前提推导皆无 Mix，且 $A$ 在两侧末步均为主公式，目标结论为 $\Gamma,\Pi_A\Rightarrow\Delta_A,\Lambda$。当 $r=2$ 时，两侧前提中不再含 $A$，下文“若 $A$ 仍出现”的降秩预处理可以跳过，只剩降度的 Mix；一并写出预处理，是为了同时覆盖 $A$ 另有副出现的高秩情形。
+
+  \textbf{(1) 蕴含 $A = B\to C$}：左前提由 $(\to\mathrm{R})$ 从 $\pi_0 : B,\Gamma\Rightarrow\Delta',C$ 推出 $\Gamma\Rightarrow\Delta',A$（记 $\Delta'=\Delta_A$；若 $A$ 在 $\Delta'$ 中仍出现，则先对 $\pi_0$ 与原右前提按 $A$ 作一次\textbf{降秩} Mix，得 $B,\Gamma,\Pi_A\Rightarrow\Delta_A,C,\Lambda$，下记此情形为 $\tilde{\pi}_0$）。右前提由 $(\to\mathrm{L})$ 从 $\sigma_1 : \Pi_1\Rightarrow\Lambda_1,B$ 与 $\sigma_2 : C,\Pi_2\Rightarrow\Lambda_2$ 推出 $A,\Pi_1,\Pi_2\Rightarrow\Lambda_1,\Lambda_2$（若 $A$ 也在 $\Pi_1$ 或 $\Pi_2$ 中出现，先将左前提与 $\sigma_1,\sigma_2$ 各自按 $A$ 作\textbf{降秩} Mix，使残余 $A$ 悉数清除，得 $\tilde{\sigma}_1 : \Gamma,(\Pi_1)_A\Rightarrow\Delta_A,\Lambda_1,B$ 与 $\tilde{\sigma}_2 : C,\Gamma,(\Pi_2)_A\Rightarrow\Delta_A,\Lambda_2$）。
+
+  随后执行两次度数严格下降的 Mix（因为 $d(B) < d(B\to C)$ 且 $d(C) < d(B\to C)$）：
+  \begin{enumerate}[leftmargin=2.0em, label=(\alph*)]
+    \item 对 $\tilde{\sigma}_1$（后件含 $B$）与 $\tilde{\pi}_0$（前件含 $B$）应用 \textbf{度为 $d(B)$ 的 Mix}，导出 $\Gamma,(\Pi_1)_A,\Gamma,\Pi_A\Rightarrow\Delta_A,\Lambda_1,\Delta_A,C,\Lambda$；
+    \item 将上式（后件含 $C$）与 $\tilde{\sigma}_2$（前件含 $C$）应用 \textbf{度为 $d(C)$ 的 Mix}，再经交换与收缩消除重复的 $\Gamma,\Pi_A,\Delta_A,\Lambda$ 项，即得无 Mix 推导 $\Gamma,\Pi_A\Rightarrow\Delta_A,\Lambda$。
+  \end{enumerate}
+
+  \textbf{(2) 否定 $A = \neg B$}：左前提由 $(\neg\mathrm{R})$ 从 $\pi_0 : B,\Gamma\Rightarrow\Delta'$ 推出；右前提由 $(\neg\mathrm{L})$ 从 $\sigma_0 : \Pi'\Rightarrow\Lambda,B$ 推出。若 $\Delta'$ 或 $\Pi'$ 仍含 $A$，先分别对 $\pi_0$ 与原右前提、原左前提与 $\sigma_0$ 各执行一次\textbf{降秩} Mix（因左/右子推导高度严格减少 $1$），得出 $\tilde{\pi}_0 : B,\Gamma,\Pi_A\Rightarrow\Delta_A,\Lambda$ 与 $\tilde{\sigma}_0 : \Gamma,\Pi_A\Rightarrow\Delta_A,\Lambda,B$。最后将 $\tilde{\sigma}_0$（作左前提，后件含 $B$）与 $\tilde{\pi}_0$（作右前提，前件含 $B$）执行一次\textbf{降度} Mix（$d(B) = d(\neg B) - 1 < d(A)$），经收缩与交换即得 $\Gamma,\Pi_A\Rightarrow\Delta_A,\Lambda$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-5}]
+  \textbf{(1) 鸽巢原理 $\mathrm{PHP}_n^{n+1}$ 的证明长度反差}：引入扩展变量（相当于允许在证明中使用定义引理 / \textsc{Cut}）时，可逐层构造“把 $n+1$ 只鸽子归约到 $n$ 只鸽子”的归纳映射：若鸽 $n+1$ 未占洞 $n$，则在前 $n$ 鸽中找占据洞 $n$ 的那只 $i$ 并把它改换至鸽 $n+1$ 所占之洞 $j$，从而将 $n+1\to n$ 的单射压为 $n\to (n-1)$ 的单射。如此仅需 $O(n)$ 轮嵌套引用，每轮为 $O(n^3)$ 条单射子句各推常数步，即可得规模 $O(n^4)$（多项式）的扩展归结 / 带切证明。相反，若禁用辅助定义并限制为树形无切 $\mathbf{LK}$ 或命题归结，由于每次分支仅能固定单个变量 $p_{i,j}$ 而无法复用“子规模鸽巢矛盾”这一归纳谓词，根据 Haken（1985）定理，任何命题归结反驳长度必达 $c^n$（$c>1$，指数级；树形无切更达 $2^{\Omega(n\log n)}$）。
+
+  \textbf{(2) 指数塔压缩机制}：先验证 $A_{k+1}$ 继承两条性质。$A_{k+1}(0)$ 即 $\forall y\,(A_k(y)\to A_k(y+1))$，正是 $A_k$ 的第二条；若 $A_{k+1}(x)$ 成立，则由 $y+2^{x+1}=(y+2^x)+2^x$，连用两次 $A_{k+1}(x)$ 便得 $A_{k+1}(x+1)$。把 $A_k$ 的两条性质作为引理经 \textsc{Cut} 引用，每层只需常数步，故 $O(n)$ 步即得 $A_n(0)$。再逐层取 $y=0$ 下降：$A_{k+1}(t)$ 给出 $A_k(2^t)$，从 $A_n(0)$ 出发 $n$ 步便到达 $A_0(2_n(0))$。
+
+  反之，设 $A_0$ 为谓词符号。由 Herbrand 定理，无切推导只能使用前提 $\forall x\,(A_0(x)\to A_0(x+1))$ 的有限个实例；若缺少 $x=j$（$j<2_n(0)$）的实例，把 $A_0$ 解释为 $\{0,1,\dots,j\}$ 便满足其余全部实例而否定 $A_0(2_n(0))$。故 $x=0,1,\dots,2_n(0)-1$ 的实例缺一不可，无切推导长度至少为 $2_n(0)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-6}]
+  下面纯标准库 Python 脚本实现带重言子句过滤、子句去重与单位传播优先策略的命题归结反驳器，并在 $n=10$ 个变元、三种子句密度 $m/n \in \{2.0, 4.3, 6.0\}$ 的随机 3-SAT 实例上运行统计（每档固定随机种子测试 $5$ 个实例，输出饱和/导出空子句的平均子句数）。
+\begin{pythoncode}
+import random
+
+def is_taut(cl):
+    return any(-l in cl for l in cl)
+
+def resolution_search(clauses, max_clauses=1500):
+    known = set()
+    for c in clauses:
+        fc = frozenset(c)
+        if not fc:
+            return "UNSAT", 1, 0
+        if not is_taut(fc):
+            known.add(fc)
+    steps = 0
+    while len(known) < max_clauses:
+        # 优先选取含单位子句参与归结，否则按长度排序
+        lst = sorted(known, key=len)
+        new = set()
+        found_empty = False
+        for i in range(len(lst)):
+            c1 = lst[i]
+            if len(c1) > 3 and i > 40:
+                continue
+            for j in range(i + 1, len(lst)):
+                c2 = lst[j]
+                if len(c1) + len(c2) > 6 and len(c1) > 1:
+                    continue
+                for lit in c1:
+                    if -lit in c2:
+                        res = (c1 - {lit}) | (c2 - {-lit})
+                        steps += 1
+                        if not res:
+                            return "UNSAT", len(known) + len(new) + 1, steps
+                        if not is_taut(res) and res not in known and len(res) <= 4:
+                            new.add(res)
+                            if len(known) + len(new) >= max_clauses:
+                                return "LIMIT", len(known) + len(new), steps
+        if not new:
+            return "SAT_OR_BOUNDED", len(known), steps
+        known |= new
+    return "LIMIT", len(known), steps
+
+def rand_3sat(n, m, rng):
+    cls = []
+    for _ in range(m):
+        vs = rng.sample(range(1, n + 1), 3)
+        cls.append([v if rng.random() < 0.5 else -v for v in vs])
+    return cls
+
+rng = random.Random(2026)
+for ratio in (2.0, 4.3, 6.0):
+    m = int(round(10 * ratio))
+    stats = [resolution_search(rand_3sat(10, m, rng)) for _ in range(5)]
+    unsat_cnt = sum(1 for st, _, _ in stats if st == "UNSAT")
+    avg_cls = sum(c for _, c, _ in stats) / len(stats)
+    print(f"ratio={ratio:.1f} (m={m:2d}): UNSAT={unsat_cnt}/5, avg_clauses={avg_cls:.1f}")
+\end{pythoncode}
+  运行结果（$n=10$、宽度上界 $4$、子句上限 $1500$、每档 $5$ 个随机种子）显示：在低密度 $m/n=2.0$ 处平均产生 $835.4$ 条子句（均未在预算内推出空子句），而在临界密度 $m/n=4.3$ 与高密度 $m/n=6.0$ 处子句池迅速触及上限 $1500.0$——这正直观暴露了无启发式纯广度饱和归结面对 3-SAT 子句爆炸时的算力瓶颈（对比第~1 章带冲突驱动学习的 CDCL 引擎）。
+\end{solution}

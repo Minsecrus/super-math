@@ -1,0 +1,227 @@
+\section*{第~22 章}
+
+\begin{solution}[22.1]
+  \textbf{(a)} 对任意 $f, \psi \in C^\infty(S^1) \subset L^2(S^1)$，Leibniz 律给出
+  \[
+    ([D, f]\psi)(\theta) = -i\frac{\dd}{\dd\theta}\bigl(f(\theta)\psi(\theta)\bigr) + i f(\theta)\psi'(\theta) = -i f'(\theta)\psi(\theta).
+  \]
+  因此 $[D, f]$ 是乘以连续函数 $-i f'$ 的有界乘法算子。在 $L^2(S^1)$ 上，乘法算子 $M_h$ 的算子范数恰为 $\|h\|_\infty = \sup_{\theta \in S^1}|h(\theta)|$（显见 $\|h\psi\|_2 \le \|h\|_\infty \|\psi\|_2$；反之取支集收缩于 $|h|$ 最大点附近极小邻域内的 $L^2$-单位函数序列即可逼近上确界），故 $\|[D, f]\|_{\mathrm{op}} = \|f'\|_\infty$。
+
+  \textbf{(b)} 记圆周较短弧长距离为 $d_{S^1}(\theta_1, \theta_2) \coloneqq \min_{k \in \Z} |\theta_1 - \theta_2 + 2\pi k| \in [0, \pi]$。
+
+  \emph{上界 $d_D \le d_{S^1}$}：任取 $f \in C^\infty(S^1, \C)$ 满足 $\|f'\|_\infty \le 1$。选取实现 $d_{S^1}(\theta_1, \theta_2)$ 的较短弧（不妨设 $\theta_2 = \theta_1 + \ell$，$\ell = d_{S^1}(\theta_1, \theta_2) \in [0, \pi]$），则
+  \[
+    |f(\theta_2) - f(\theta_1)| = \left|\int_{\theta_1}^{\theta_1 + \ell} f'(t)\,\dd t\right| \le \int_{\theta_1}^{\theta_1 + \ell} |f'(t)|\,\dd t \le \ell = d_{S^1}(\theta_1, \theta_2).
+  \]
+  对全部满足 $\|f'\|_\infty \le 1$ 的 $f$ 取上确界即得 $d_D(\ev_{\theta_1}, \ev_{\theta_2}) \le d_{S^1}(\theta_1, \theta_2)$。
+
+  \emph{下界 $d_D \ge d_{S^1}$}：固定 $\theta_1$，考察实值函数 $g(\theta) \coloneqq d_{S^1}(\theta_1, \theta)$（在 $\theta_1$ 与对跖点 $\theta_1 + \pi$ 处有尖角，全局 $1$-Lipschitz，即 $|g(t) - g(s)| \le d_{S^1}(t, s)$）。取非负光滑 $2\pi$-周期卷积核 $\rho_\varepsilon \in C^\infty(S^1)$（$\int_{S^1} \rho_\varepsilon(s)\,\dd s = 1$ 且支集含于 $[-\varepsilon, \varepsilon]$），定义 $f_\varepsilon(\theta) \coloneqq (g * \rho_\varepsilon)(\theta) = \int_{S^1} g(\theta - s)\rho_\varepsilon(s)\,\dd s \in C^\infty(S^1)$。则对任意 $\theta, h$：
+  \[
+    |f_\varepsilon(\theta + h) - f_\varepsilon(\theta)| \le \int_{S^1} |g(\theta + h - s) - g(\theta - s)|\,\rho_\varepsilon(s)\,\dd s \le |h|,
+  \]
+  除以 $|h|$ 并令 $h \to 0$ 立得 $\|f'_\varepsilon\|_\infty \le 1$（即 $\|[D, f_\varepsilon]\|_{\mathrm{op}} \le 1$）。此外 $|f_\varepsilon(\theta) - g(\theta)| \le \int_{S^1} d_{S^1}(\theta - s, \theta)\rho_\varepsilon(s)\,\dd s \le \varepsilon$，故
+  \[
+    d_D(\ev_{\theta_1}, \ev_{\theta_2}) \ge |f_\varepsilon(\theta_2) - f_\varepsilon(\theta_1)| \ge |g(\theta_2) - g(\theta_1)| - 2\varepsilon = d_{S^1}(\theta_1, \theta_2) - 2\varepsilon.
+  \]
+  令 $\varepsilon \to 0^+$ 得 $d_D(\ev_{\theta_1}, \ev_{\theta_2}) \ge d_{S^1}(\theta_1, \theta_2)$，从而 $d_D = d_{S^1}$。
+\end{solution}
+
+\begin{solution}[22.2]
+  \textbf{(a)} 设 $a = \operatorname{diag}(a_1, a_2) \in \C \oplus \C$，$D = \begin{psmallmatrix} 0 & m \\ \bar m & 0 \end{psmallmatrix}$。直接矩阵乘法得
+  \[
+    [D, a] = Da - aD = \begin{pmatrix} 0 & m a_2 \\ \bar m a_1 & 0 \end{pmatrix} - \begin{pmatrix} 0 & m a_1 \\ \bar m a_2 & 0 \end{pmatrix}
+    = \begin{pmatrix} 0 & m(a_2 - a_1) \\ -\bar m(a_2 - a_1) & 0 \end{pmatrix}.
+  \]
+  计算 $[D, a]^*[D, a] = |m|^2 |a_2 - a_1|^2 I_2$，其最大特征值开方即算子范数：
+  \[
+    \|[D, a]\|_{\mathrm{op}} = \sqrt{\lambda_{\max}\bigl([D, a]^*[D, a]\bigr)} = |m|\,|a_1 - a_2|.
+  \]
+  因此条件 $\|[D, a]\|_{\mathrm{op}} \le 1$ 严格等价于 $|a_1 - a_2| \le \frac{1}{|m|}$。对纯态 $\varphi_1(a) = a_1, \varphi_2(a) = a_2$ 取上确界得
+  \[
+    d_D(\varphi_1, \varphi_2) = \sup_{|a_1 - a_2| \le 1/|m|} |a_1 - a_2| = \frac{1}{|m|}
+  \]
+  （由 $a = \operatorname{diag}(0, 1/|m|)$ 精确达到）。
+
+  \textbf{(b)} 对任意混合态 $\varphi_t = (1 - t)\varphi_1 + t\varphi_2$（$0 \le t \le 1$），有 $\varphi_t(a) = (1 - t)a_1 + t a_2$，故
+  \[
+    |\varphi_s(a) - \varphi_t(a)| = |s - t|\,|a_1 - a_2|.
+  \]
+  在 $|a_1 - a_2| \le 1/|m|$ 上取上确界立得 $d_D(\varphi_s, \varphi_t) = \frac{|s - t|}{|m|}$。这表明 $\C \oplus \C$ 的整个状态空间 $\mathcal{S}(\C \oplus \C) = \{\varphi_t \mid t \in [0, 1]\}$ 在 Connes 度量下被精确等距地实现为欧氏直线中长度为 $1/|m|$ 的闭线段。
+\end{solution}
+
+\begin{solution}[22.3]
+  \textbf{(a)} 记 $\varphi \in \overline{C}^n(\mathcal{A})$ 为归一化上链（凡 $j \ge 1$ 且 $a_j = 1$ 时 $\varphi(a_0, \dots, a_n) = 0$）。在低度数下 $b$ 与 $B = Ns(1 - \lambda) = Ns$ 的显式公式为：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $n = 0$：$(b\varphi)(a_0, a_1) = \varphi(a_0 a_1) - \varphi(a_1 a_0)$，$B\varphi = 0$；
+    \item $n = 1$：$(b\varphi)(a_0, a_1, a_2) = \varphi(a_0 a_1, a_2) - \varphi(a_0, a_1 a_2) + \varphi(a_2 a_0, a_1)$，$(B\varphi)(a_0) = \varphi(1, a_0)$；
+    \item $n = 2$：$(b\varphi)(a_0, a_1, a_2, a_3) = \varphi(a_0 a_1, a_2, a_3) - \varphi(a_0, a_1 a_2, a_3) + \varphi(a_0, a_1, a_2 a_3) - \varphi(a_3 a_0, a_1, a_2)$，$(B\varphi)(a_0, a_1) = \varphi(1, a_0, a_1) - \varphi(1, a_1, a_0)$。
+  \end{itemize}
+  检验 $b^2 = 0$（以 $n = 0 \to 2$ 为例）：
+  \[
+    \begin{aligned}
+      (b^2\varphi)(a_0, a_1, a_2)
+      &= (b\varphi)(a_0 a_1, a_2) - (b\varphi)(a_0, a_1 a_2) + (b\varphi)(a_2 a_0, a_1) \\
+      &= [\varphi(a_0a_1a_2) - \varphi(a_2a_0a_1)] - [\varphi(a_0a_1a_2) - \varphi(a_1a_2a_0)] + [\varphi(a_2a_0a_1) - \varphi(a_1a_2a_0)] = 0
+    \end{aligned}
+  \]
+  （$n = 1 \to 3$ 展开共 $12$ 项，依乘法结合律两两反号相消）。
+
+  检验 $B^2 = 0$：对 $n = 2 \to 0$，由归一化条件得 $(B^2\varphi)(a_0) = (B\varphi)(1, a_0) = \varphi(1, 1, a_0) - \varphi(1, a_0, 1) = 0$。一般 $n \ge 2$ 时，$B\varphi$ 的每项在第 $0$ 槽均插入了 $1$，再施 $B$ 则该 $1$ 被移至第 $j \ge 1$ 槽而全归零，故 $B^2 = 0$。
+
+  检验 $bB + Bb = 0$：对 $n = 1 \to 1$，
+  \[
+    \begin{aligned}
+      (bB\varphi)(a_0, a_1) &= (B\varphi)(a_0 a_1) - (B\varphi)(a_1 a_0) = \varphi(1, a_0 a_1) - \varphi(1, a_1 a_0), \\
+      (Bb\varphi)(a_0, a_1) &= (b\varphi)(1, a_0, a_1) - (b\varphi)(1, a_1, a_0) \\
+      &= [\varphi(a_0, a_1) - \varphi(1, a_0 a_1) + \varphi(a_1, a_0)] - [\varphi(a_1, a_0) - \varphi(1, a_1 a_0) + \varphi(a_0, a_1)] \\
+      &= -\varphi(1, a_0 a_1) + \varphi(1, a_1 a_0),
+    \end{aligned}
+  \]
+  相加为零。对 $n = 2 \to 2$，$(bB\varphi)(a_0, a_1, a_2) = \varphi(1, a_0a_1, a_2) - \varphi(1, a_2, a_0a_1) - \varphi(1, a_0, a_1a_2) + \varphi(1, a_1a_2, a_0) + \varphi(1, a_2a_0, a_1) - \varphi(1, a_1, a_2a_0)$；而
+  \[
+    (Bb\varphi)(a_0, a_1, a_2) = (b\varphi)(1, a_0, a_1, a_2) + (b\varphi)(1, a_1, a_2, a_0) + (b\varphi)(1, a_2, a_0, a_1),
+  \]
+  其中 $(b\varphi)(1, x, y, z) = \varphi(x, y, z) - \varphi(1, xy, z) + \varphi(1, x, yz) - \varphi(z, x, y)$，对三个循环排列求和时 $\varphi(x, y, z) - \varphi(z, x, y)$ 首尾相消，余下恰好为 $-(bB\varphi)(a_0, a_1, a_2)$。
+
+  \textbf{(b)} 对 $\mathcal{A} = \C$，任意 $n \ge 1$ 与 $\varphi \in \overline{C}^n(\C)$ 均满足 $\varphi(a_0, \dots, a_n) = a_0\cdots a_n \varphi(1, 1, \dots, 1) = 0$。故 $\overline{C}^0(\C) = \C$，而对一切 $n \ge 1$ 皆有 $\overline{C}^n(\C) = 0$。
+
+  在第一象限 $(b, B)$-双复形（$(p, q)$ 处放置 $\overline{C}^{q-p}(\C)$，总度数 $n = p + q$）中，非零项仅出现在对角线 $p = q$ 上（总度数 $n = 2p$ 处为 $\C$，一切奇度数处为零），全部微分 $b, B$ 皆为零。因此
+  \[
+    HC^n(\C) \cong \begin{cases} \C, & n \ge 0 \text{ 为偶数}, \\ 0, & n \text{ 为奇数}, \end{cases}
+  \]
+  且周期算子 $S : HC^{2k}(\C) \to HC^{2k+2}(\C)$ 为恒等映射 $\id_\C$，取直极限得
+  \[
+    HP^{\mathrm{ev}}(\C) \cong \C, \qquad HP^{\mathrm{odd}}(\C) = 0,
+  \]
+  精确匹配单点空间的 de Rham 上同调 $H^0(\pt) = \C,\ H^{>0}(\pt) = 0$。
+\end{solution}
+
+\begin{solution}[22.4]
+  由关系 $VU = e^{2\pi i\theta} UV$（记 $\lambda = e^{2\pi i\theta}$），对任意周期函数 $h \in C(\R/\Z)$ 有 $V h(U) = h(\lambda U) V$（记平移自同构 $\alpha(h)(x) \coloneqq h(x + \theta)$）与 $V^* h(U) = \alpha^{-1}(h)(U) V^*$（平移 $x \mapsto x - \theta$）。
+
+  \textbf{(a) 自伴与幂等等价方程}。因 $f, g$ 为实值函数，$f(U)^* = f(U)$、$g(U)^* = g(U)$ 且 $(g(U)V)^* = V^* g(U)$，故
+  \[
+    e^* = f(U)^* + (g(U)V)^* + (V^* g(U))^* = f(U) + V^* g(U) + g(U) V = e.
+  \]
+  按 $V$ 的幂次分组展开 $e^2 = (f + gV + V^*g)^2$：
+  \[
+    \begin{aligned}
+      e^2 &= \bigl(f^2 + gVV^*g + V^*g^2 V\bigr)
+          + \bigl(fgV + gVf\bigr) + \bigl(V^*gf + fV^*g\bigr)
+          + gVgV + V^*gV^*g \\
+          &= \bigl(f^2 + g^2 + \alpha^{-1}(g)^2\bigr)
+          + g\bigl(f + \alpha(f)\bigr) V + V^* g\bigl(f + \alpha(f)\bigr) \\
+          &\quad + g\,\alpha(g)\,V^2 + (V^*)^2 g\,\alpha(g).
+    \end{aligned}
+  \]
+  对比 $e = f + gV + V^*g$ 中 $V^0, V^{\pm 1}, V^{\pm 2}$ 各分次分量（它们在 $A_\theta$ 中关于 $C(S^1)$ 自由无关），知 $e^2 = e$ 严格等价于三条函数方程：
+  \begin{enumerate}[leftmargin=2.0em, label=(\roman*)]
+    \item $f(x)^2 + g(x)^2 + g(x - \theta)^2 = f(x)$；
+    \item $g(x)\bigl(f(x) + f(x + \theta) - 1\bigr) = 0$；
+    \item $g(x) g(x + \theta) = 0$。
+  \end{enumerate}
+  逐一核验定理~\ref{thm:ch22-chern-connes}(2) 中所取 $(f, g)$（$0 < \varepsilon < \min(\theta, 1 - \theta)$，使 $[0, \varepsilon]$ 与 $[\theta, \theta + \varepsilon]$ 在 $\R/\Z$ 上两两不交）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 核验 (iii)：$\supp(g) \subseteq [0, \varepsilon]$，而 $g(x + \theta) \ne 0$ 蕴含 $x \in (1 - \theta, 1 - \theta + \varepsilon)$；因 $\varepsilon < 1 - \theta$ 且 $\theta + \varepsilon < 1$，二区间在 $\R/\Z$ 上不交，故 $g(x) g(x + \theta) \equiv 0$。
+    \item 核验 (ii)：仅在 $x \in [0, \varepsilon]$ 上 $g(x)$ 可能非零；此时 $x + \theta \in [\theta, \theta + \varepsilon]$，由定义恰有 $f(x + \theta) = 1 - f(x)$，故 $f(x) + f(x + \theta) - 1 = 0$。
+    \item 核验 (i)：在 $[0, \varepsilon]$ 上，$g(x - \theta) = 0$ 且 $g(x)^2 = f(x) - f(x)^2$，左端 $= f^2 + (f - f^2) + 0 = f$；在 $[\varepsilon, \theta]$ 上，$f = 1, g(x) = g(x - \theta) = 0$，左端 $= 1 = f$；在 $[\theta, \theta + \varepsilon]$ 上，$g(x) = 0$ 且 $x - \theta \in [0, \varepsilon]$，故 $g(x - \theta)^2 = f(x - \theta)(1 - f(x - \theta)) = (1 - f(x))f(x) = f(x) - f(x)^2$，左端 $= f^2 + 0 + (f - f^2) = f$；在 $[\theta + \varepsilon, 1]$ 上，$f = g(x) = g(x - \theta) = 0$，左端 $= 0 = f$。全部满足。
+  \end{itemize}
+
+  \textbf{(b) 典范迹计算}。由 $\tau(h(U)V^k) = 0$（$\forall k \ne 0$）与 $\tau(h(U)) = \int_0^1 h(x)\,\dd x$ 得
+  \[
+    \tau(e) = \tau(f(U)) = \int_0^1 f(x)\,\dd x = \int_0^\varepsilon f(x)\,\dd x + \int_\varepsilon^\theta 1\,\dd x + \int_\theta^{\theta + \varepsilon} \bigl(1 - f(x - \theta)\bigr)\,\dd x.
+  \]
+  末项换元 $t = x - \theta$ 化为 $\varepsilon - \int_0^\varepsilon f(t)\,\dd t$，与首项精确抵消，故 $\tau(e) = (\theta - \varepsilon) + \varepsilon = \theta$。
+\end{solution}
+
+\begin{solution}[22.5]
+  沿用习题~22.4 记号 $\alpha(h)(x) = h(x + \theta)$ 与支集性质（$\supp(g) \subseteq [0, \varepsilon]$，在 $[0, \varepsilon]$ 上 $f(x + \theta) = 1 - f(x)$）。
+
+  \textbf{(a) 展开 $\delta_1(e), \delta_2(e)$ 与提取分次项}。由 $\delta_1(h(U)) = h'(U), \delta_1(V) = \delta_1(V^*) = 0$ 与 $\delta_2(h(U)) = 0, \delta_2(V) = 2\pi i V, \delta_2(V^*) = -2\pi i V^*$，立得
+  \[
+    \delta_1(e) = f' + g' V + V^* g', \qquad
+    \delta_2(e) = 2\pi i\bigl(g V - V^* g\bigr).
+  \]
+  因 $e$ 仅含 $V^0, V^{\pm 1}$，只需提取 $\frac{1}{2\pi i}[\delta_1(e), \delta_2(e)] = [\delta_1(e),\, gV - V^* g]$ 中 $V^0, V^{+1}, V^{-1}$ 三个分次分量：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $V^0$ 分量：$g'V(-V^*g) - (-V^*g)g'V + V^*g'(gV) - gV(V^*g') = 2\bigl(\alpha^{-1}(gg') - gg'\bigr)$；
+    \item $V^{+1}$ 分量：$f'gV - gVf' = g\bigl(f' - \alpha(f')\bigr)V$；
+    \item $V^{-1}$ 分量：$-f'V^*g + V^*gf' = V^*g\bigl(f' - \alpha(f')\bigr)$（使用 $f'V^*g = V^*\alpha(f')g$）。
+  \end{itemize}
+
+  \textbf{(b) 计算典范迹}。将 $e = f + gV + V^*g$ 与上述换位子相乘并取 $V^0$ 分量积分（利用 $\tau(V^* a V) = \tau(a)$ 与 $\tau(a V \cdot V^* b) = \tau(ab)$）：
+  \[
+    \frac{1}{2\pi i}\,\tau\bigl(e[\delta_1(e), \delta_2(e)]\bigr)
+    = \int_0^1 \Bigl[ 2 f \bigl(\alpha^{-1}(gg') - gg'\bigr)
+      + g^2\bigl(f' - \alpha(f')\bigr)
+      + \alpha^{-1}\!\bigl(g^2(f' - \alpha(f'))\bigr) \Bigr]\,\dd x.
+  \]
+  由 $[0, 1]$ 上积分的平移不变性（$\int_0^1 \alpha^{-1}(H)\,\dd x = \int_0^1 H\,\dd x$）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 后两项相等，合并为 $2\int_0^1 g^2\bigl(f' - \alpha(f')\bigr)\,\dd x$；在 $\supp(g) \subseteq [0, \varepsilon]$ 上有 $f(x + \theta) = 1 - f(x)$，即 $\alpha(f') = -f'$，故合并项等于 $4\int_0^\varepsilon g^2 f'\,\dd x$；
+    \item 第一项结合平移不变性与分部积分（$g(0) = g(\varepsilon) = 0$，边界项为零）：
+    \[
+      2\int_0^1 \bigl(\alpha(f) - f\bigr)\,gg'\,\dd x
+      = \int_0^\varepsilon (1 - 2f)(g^2)'\,\dd x
+      = -\int_0^\varepsilon (-2f')g^2\,\dd x
+      = 2\int_0^\varepsilon g^2 f'\,\dd x.
+    \]
+  \end{itemize}
+  两项相加即得 $\frac{1}{2\pi i}\,\tau\bigl(e[\delta_1(e), \delta_2(e)]\bigr) = 6\int_0^\varepsilon g(x)^2 f'(x)\,\dd x$。
+
+  \textbf{(c) 精确求值}。代入 $g(x)^2 = f(x) - f(x)^2$ 并作换元 $u = f(x)$（$x$ 从 $0$ 增至 $\varepsilon$ 时 $u$ 从 $0$ 连续升至 $1$）：
+  \[
+    6\int_0^\varepsilon \bigl(f(x) - f(x)^2\bigr) f'(x)\,\dd x
+    = 6\int_0^1 (u - u^2)\,\dd u
+    = 6\left[\frac{u^2}{2} - \frac{u^3}{3}\right]_0^1 = 1.
+  \]
+  该整数仅依赖端点值 $f(0) = 0,\ f(\varepsilon) = 1$，完全独立于光滑过渡轮廓 $f$ 的细节与参数 $\theta$ 的数值，亦与第~\ref{sec:ch22-code} 节 Fibonacci 逼近序列输出 $c_1 \to 0.998754 \to 1$ 吻合。
+\end{solution}
+
+\begin{solution}[22.6]
+  下方脚本遍历 $q \in \{3, 5, 7\}$ 与全部互素磁通 $1 \le p < q/2$，计算 Harper 哈密顿量各能带的 Fukui--Hatsugai--Suzuki Chern 整数、总和、每个能隙的 TKNN 解 $(r, c_r, d_r)$ 及最小正带隙宽度。
+\begin{pythoncode}
+import math
+import numpy as np
+
+def harper_full(p, q, N=30):
+    ks = np.linspace(0, 2 * np.pi, N, endpoint=False)
+    vecs = np.zeros((N, N, q, q), dtype=complex)
+    vals = np.zeros((N, N, q))
+    for i, kx in enumerate(ks):
+        for j, ky in enumerate(ks):
+            H = np.zeros((q, q), dtype=complex)
+            for m in range(q):
+                H[m, m] = 2.0 * np.cos(ky + 2.0 * np.pi * m * p / q)
+                if m < q - 1: H[m, m + 1] = H[m + 1, m] = 1.0
+                else: H[q - 1, 0], H[0, q - 1] = np.exp(1j * kx), np.exp(-1j * kx)
+            w, v = np.linalg.eigh(H)
+            vals[i, j], vecs[i, j] = w, v
+    bands = []
+    for b in range(q):
+        tot = 0.0
+        for i in range(N):
+            for j in range(N):
+                u00, u10 = vecs[i, j, :, b], vecs[(i+1)%N, j, :, b]
+                u11, u01 = vecs[(i+1)%N, (j+1)%N, :, b], vecs[i, (j+1)%N, :, b]
+                prod = np.vdot(u00, u10) * np.vdot(u10, u11) * np.vdot(u11, u01) * np.vdot(u01, u00)
+                tot += np.angle(prod)
+        bands.append(-round(tot / (2 * np.pi)))
+    assert sum(bands) == 0
+    cum = 0
+    gaps = []
+    for r in range(1, q):
+        cum += bands[r - 1]
+        d = (r - p * cum) // q
+        assert q * d + p * cum == r and abs(cum) < q / 2
+        gap_w = float(vals[:, :, r].min() - vals[:, :, r - 1].max())
+        gaps.append((r, cum, d, round(gap_w, 4)))
+    print(f"p/q={p}/{q}: bands={bands}, sum=0, gaps(r,c,d,width)={gaps}")
+
+for q in (3, 5, 7):
+    for p in range(1, (q + 1) // 2):
+        if math.gcd(p, q) == 1:
+            harper_full(p, q, N=30)
+\end{pythoncode}
+  \textbf{说明}：实测全部 $6$ 组磁通均满足全能带 Chern 整数之和为零、$|c_r| < q/2$ 且 $q d_r + p c_r = r$，全部能隙最小带隙宽度严格为正：例如 $1/3$ 的两能隙宽均为 $1.2679$；$1/5$ 为 $1.5537, 0.5201, 0.5201, 1.5537$；$2/5$ 为 $0.1572, 1.5391, 1.5391, 0.1572$；$1/7$ 为 $1.3774, 0.8822, 0.3015, 0.3015, 0.8822, 1.3774$；$2/7$ 为 $0.0203, 1.6490, 0.3941, 0.3941, 1.6490, 0.0203$；$3/7$ 为 $0.2856, 0.1409, 1.5337, 1.5337, 0.1409, 0.2856$（奇数 $q$ 避免 $q/2$ 处 Dirac 点闭合）。
+\end{solution}

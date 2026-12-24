@@ -1,6 +1,6 @@
 # 《超级代数学：对称、分类、几何对偶与算术前沿》目录
 
-> 汇集 **J.S. Milne**、**Ravi Vakil**、**Pavel Etingof**、**Keith Conrad**、**Sheldon Axler**、**Andreas Gathmann**、**Jean-Louis Loday & Bruno Vallette**、**William Stein**、**The Stacks Project** 等 40 部开放获取经典原著精华，配备 Lean 4 形式化与 SymPy 符号计算镜像及完整习题全解。
+> 汇集 **J.S. Milne**、**Ravi Vakil**、**Pavel Etingof**、**Keith Conrad**、**Sheldon Axler**、**Andreas Gathmann**、**Jean-Louis Loday & Bruno Vallette**、**William Stein**、**The Stacks Project**、**Grinberg & Reiner**、**Fomin–Williams–Zelevinsky**、**Clausen & Scholze**、**Mazza–Voevodsky–Weibel** 等 28 部开放获取经典原著精华，配备 Lean 4 形式化与 SymPy 符号计算镜像及全 22 章 132 题完整习题全解。
 
 - [前言：对称、分类、几何对偶与算术前沿](./00-preface.md)
 
@@ -21,7 +21,7 @@
 - [第 7 章 域扩张、有限域与 Galois 基本定理](./07-fields-finite-galois.md)
 - [第 8 章 根式可解、Kummer 理论、射有限群与实闭域](./08-solvability-kummer-profinite-real-closed.md)
 
-## 第四编：交换代数、代数数论与现代代数几何
+## 第四编：交换代数与现代代数几何
 
 - [第 9 章 交换代数核心：局部化、准素分解与维数理论](./09-commutative-localization-dimension.md)
 - [第 10 章 同调交换代数：正则序列、深度与 Cohen–Macaulay 环](./10-homological-commutative-cohen-macaulay.md)
@@ -34,11 +34,14 @@
 - [第 14 章 李群、泛包络代数与最高权表示](./14-lie-groups-enveloping-highest-weight.md)
 - [第 15 章 约化代数群、Hopf 代数、Hecke 代数与量子群](./15-reductive-groups-hopf-hecke-quantum.md)
 
-## 第六编：同伦代数、算术几何与计算形式化前沿
+## 第六编：同伦代数、计算代数与形式化前沿
 
 - [第 16 章 同伦代数：DGA、Koszul 对偶与 André–Quillen 同调](./16-homotopical-algebra-dga-koszul.md)
 - [第 17 章 计算代数：Gröbner 基与实半代数算法](./17-computational-algebra-groebner.md)
 - [第 18 章 代数结构的形式化工程与 Lean 4 类型类架构](./18-lean4-typeclass-formalization.md)
+
+## 第七编：代数组合、丛代数与高阶代数几何
+
 - [第 19 章 代数组合：对称函数、Schubert 演算与组合 Hodge 理论](./19-algebraic-combinatorics-symmetric-schubert.md)
 - [第 20 章 丛代数、Kazhdan–Lusztig 理论与 Soergel 双模](./20-cluster-algebras-kl-soergel.md)
 - [第 21 章 代数 K-理论进阶、导出代数几何与谱代数几何](./21-higher-k-theory-derived-spectral-ag.md)

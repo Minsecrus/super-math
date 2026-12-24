@@ -81,8 +81,8 @@
 
 % --- 第四编（第 9--12 章） ---
 \IfFileExists{chapters/09_commutative_localization_dimension.tex}{%
-\partpage{交换代数、代数数论与现代代数几何}{%
-  交换环与几何空间之间存在对偶：多项式环的理想对应仿射簇，素谱把任意交换环转化为几何对象。本编先建立局部化、准素分解、整扩张、Noether 正规化与零点定理以及 Krull 维数理论，再以正则序列、深度与 Cohen--Macaulay 性质给出交换代数的同调刻画；数论部分讨论 Dedekind 整环的理想分解、类群有限性、单位定理与局部域；几何部分从素谱与 $\Proj$ 出发建立概形、除子与 Picard 群，进而讨论层上同调、Serre 对偶、代数曲线的 Riemann--Roch 定理以及平展上同调与 Weil 猜想。%
+\partpage{交换代数与现代代数几何}{%
+  交换环与几何空间之间存在对偶：多项式环的理想对应仿射簇，素谱把任意交换环转化为几何对象。本编先建立局部化、准素分解、整扩张、Noether 正规化与零点定理以及 Krull 维数理论，再以正则序列、深度与 Cohen--Macaulay 性质给出交换代数的同调刻画；几何部分从素谱与 $\Proj$ 出发建立概形、除子与 Picard 群，进而讨论层上同调、Serre 对偶、代数曲线的 Riemann--Roch 定理以及平展上同调与 Weil 猜想（原代数数论章已迁入卷六·第~1 章）。%
 }%
 \input{chapters/09_commutative_localization_dimension}%
 \IfFileExists{chapters/10_homological_commutative_cohen_macaulay.tex}{\input{chapters/10_homological_commutative_cohen_macaulay}}{}%
@@ -102,18 +102,18 @@
 
 % --- 第六编（第 16--18 章） ---
 \IfFileExists{chapters/16_homotopical_algebra_dga_koszul.tex}{%
-\partpage{同伦代数、算术几何与计算形式化前沿}{%
-  本编讨论代数学的三个前沿方向。同伦代数部分以微分分次代数、Bar--Cobar 伴随与 Koszul 对偶处理“只在同伦意义下成立”的代数结构，并引入余切复形与 Andr\'e--Quillen 同调；算术部分讨论椭圆曲线的群律与 Mordell--Weil 定理、模形式与 Hecke 算子，并概述 $L$-函数、$\ell$-进 Galois 表示与 Langlands 纲领；计算部分建立 Gr\"obner 基与 Buchberger 算法、数域与有限域上的基本算法，最后讨论依赖类型论中代数层级的形式化设计与 Lean 4 中的自动化策略。%
+\partpage{同伦代数、计算代数与形式化前沿}{%
+  本编讨论代数学的三个前沿方向。同伦代数部分以微分分次代数、Bar--Cobar 伴随与 Koszul 对偶处理“只在同伦意义下成立”的代数结构，并引入余切复形与 Andr\'e--Quillen 同调；计算部分建立 Gr\"obner 基与 Buchberger 算法、数域与有限域上的基本算法；最后讨论依赖类型论中代数层级的形式化设计与 Lean 4 中的自动化策略（原椭圆曲线、模形式与 Langlands 章已迁入卷六·第~3 章）。%
 }%
 \input{chapters/16_homotopical_algebra_dga_koszul}%
 \IfFileExists{chapters/17_computational_algebra_groebner.tex}{\input{chapters/17_computational_algebra_groebner}}{}%
 \IfFileExists{chapters/18_lean4_typeclass_formalization.tex}{\input{chapters/18_lean4_typeclass_formalization}}{}%
 }{}
 
-% --- 第七编（第 19--22 章，ADR-0001 扩充骨架） ---
+% --- 第七编（第 19--22 章） ---
 \IfFileExists{chapters/19_algebraic_combinatorics_symmetric_schubert.tex}{%
 \partpage{代数组合、丛代数与高阶代数几何}{%
-  本编为 ADR-0001 规划之代数学扩充骨架，衔接对称群表示、箭图、Grassmannian 与同伦代数：涵盖对称函数、RSK、Schubert 演算与拟阵组合 Hodge 理论，丛代数与 Kazhdan--Lusztig/Soergel 双模，高阶代数 $K$-理论、导出与谱代数几何，以及凝缩数学、动机上同调与 $\mathbb{A}^1$-同伦论。%
+  本编衔接对称群表示、箭图、Grassmannian 与同伦代数，展开现代代数学的四条前沿主线：对称函数 Hopf 代数、RSK 双射、Schubert 多项式演算与拟阵 Chow 环的组合 Hodge 理论；Fomin--Zelevinsky 丛代数、Laurent 现象、ADE 分类以及 Kazhdan--Lusztig 多项式与 Soergel 双模；Quillen/Waldhausen 高阶代数 $K$-理论、导出概形、位移辛几何与 $E_\infty$-环谱/$\mathrm{THH}/\mathrm{TC}$ 迹方法；最后以凝缩数学、动机上同调与 $\mathbb{A}^1$-同伦论收束全卷。%
 }%
 \input{chapters/19_algebraic_combinatorics_symmetric_schubert}%
 \IfFileExists{chapters/20_cluster_algebras_kl_soergel.tex}{\input{chapters/20_cluster_algebras_kl_soergel}}{}%

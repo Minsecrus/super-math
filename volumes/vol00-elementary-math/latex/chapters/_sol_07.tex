@@ -1,0 +1,135 @@
+% _sol_07.tex — 第零卷第 7 章参考解答
+
+\section*{第 7 章}
+
+\begin{solution}[7.1]
+  \textbf{必要性（$\Rightarrow$）}：设 $A, B, C, D$ 按顺序共圆。$\angle A$ 是弧 $\widehat{BCD}$ 所对圆周角，等于其圆心角的一半；$\angle C$ 是弧 $\widehat{DAB}$ 所对圆周角，也等于其圆心角的一半。两段弧拼满整个圆周（圆心角之和 $360^\circ$），故 $\angle A + \angle C = \frac{1}{2}\cdot 360^\circ = 180^\circ$。
+
+  \textbf{充分性（$\Leftarrow$）}：设凸四边形满足 $\angle A + \angle C = 180^\circ$；由凸四边形内角和为 $360^\circ$，亦得 $\angle B + \angle D = 180^\circ$。作 $\triangle ABC$ 的外接圆 $\Gamma$。因四边形为凸，射线 $BD$ 先穿过弦 $AC$，再交 $\Gamma$ 于另一点 $D'$，且 $ABCD'$ 顺次共圆，由必要性知 $\angle AD'C = 180^\circ - \angle B = \angle ADC$。假设 $D \neq D'$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $D$ 在 $\Gamma$ 外部，则 $D'$ 严格位于 $\triangle ACD$ 内部。对 $\triangle ADD'$ 与 $\triangle CDD'$ 分别用外角定理再相加，得 $\angle AD'C > \angle ADC$，矛盾。
+    \item 若 $D$ 在 $\Gamma$ 内部，则 $D$ 严格位于 $\triangle ACD'$ 内部，同理得 $\angle ADC > \angle AD'C$，矛盾。
+  \end{itemize}
+  两种情况均矛盾，故 $D$ 必落在 $\Gamma$ 上，四点共圆。
+\end{solution}
+
+\begin{solution}[7.2]
+  取 $O_1 = (0, 0)$、$O_2 = (d, 0)$（$d > R_1 + R_2$）。动点 $P = (x, y)$ 位于根轴上当且仅当等幂：
+  \[
+    (x^2 + y^2) - R_1^2 = (x - d)^2 + y^2 - R_2^2.
+  \]
+  消去 $x^2 + y^2$ 并展开 $(x - d)^2 = x^2 - 2dx + d^2$：
+  \[
+    -R_1^2 = -2dx + d^2 - R_2^2 \;\Longrightarrow\; 2dx = d^2 + R_1^2 - R_2^2.
+  \]
+  解出垂直于 $x$ 轴的直线：
+  \[
+    x = \frac{d^2 + R_1^2 - R_2^2}{2d} = \frac{d}{2} + \frac{R_1^2 - R_2^2}{2d}.
+  \]
+  令 $d_1 = x$ 与 $d_2 = d - x$ 分别为根轴到 $O_1, O_2$ 的有向距离，则 $d_1^2 - d_2^2 = (d_1 - d_2)(d_1 + d_2) = (2x - d)d = R_1^2 - R_2^2$。当 $R_1 > R_2$ 时，$x > d/2$，说明根轴位于连心线中点偏小圆 $O_2$ 一侧，即大圆圆心 $O_1$ 离根轴更远。
+\end{solution}
+
+\begin{solution}[7.3]
+  \textbf{三条中线共点}：设 $D, E, F$ 为 $BC, CA, AB$ 中点，则 $\frac{BD}{DC} = \frac{CE}{EA} = \frac{AF}{FB} = 1$（均为内分点，符号为正），乘积为 $1\cdot 1\cdot 1 = 1$。由 Ceva 定理逆命题，三条中线共点（即重心 $G$）。
+
+  \textbf{三条内角平分线共点}：先证内角平分线定理：设 $AD$ 平分 $\angle A$ 交 $BC$ 于 $D$，记 $D$ 到 $AB, AC$ 的等距为 $h$。用两种方法算面积比：
+  \[
+    \frac{BD}{DC} = \frac{S_{\triangle ABD}}{S_{\triangle ACD}} = \frac{\frac{1}{2} AB \cdot h}{\frac{1}{2} AC \cdot h} = \frac{AB}{AC} = \frac{c}{b}.
+  \]
+  同理 $\frac{CE}{EA} = \frac{a}{c}$、$\frac{AF}{FB} = \frac{b}{a}$。三者连乘为 $\frac{c}{b}\cdot\frac{a}{c}\cdot\frac{b}{a} = 1$，由 Ceva 逆命题得三条内角平分线共点（即内心 $I$）。
+
+  \textbf{Menelaus 数值例子}：取 $A = (0, 3), B = (0, 0), C = (3, 0)$。取直线 $y = 1$：它交 $AB$ 于内分点 $F = (0, 1)$，交 $AC$ 于内分点 $E = (2, 1)$，与 $BC$（$x$ 轴）平行；改取直线 $y = x - 1$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 交 $BC$（$y = 0$）于 $D = (1, 0)$，有 $\frac{\overline{BD}}{\overline{DC}} = \frac{1}{2}$；
+    \item 交 $AC$（$x + y = 3$）于 $E = (2, 1)$，有 $\frac{\overline{CE}}{\overline{EA}} = \frac{1}{2}$；
+    \item 交 $AB$（$x = 0$）延长线于外分点 $F = (0, -1)$，有 $\frac{\overline{AF}}{\overline{FB}} = \frac{-4}{1} = -4$。
+  \end{itemize}
+  三比连乘为 $\frac{1}{2} \cdot \frac{1}{2} \cdot (-4) = -1$，与 Menelaus 定理严格吻合。
+\end{solution}
+
+\begin{solution}[7.4]
+  \textbf{(1) 正三角形结论}：因 $A, B, P, C$ 按顺时针/逆时针依次共圆（$P$ 在劣弧 $\widehat{BC}$ 上），$ABPC$ 为圆内接四边形，对角线为 $PA$ 与 $BC$。由 Ptolemy 定理：
+  \[
+    AB \cdot PC + AC \cdot PB = PA \cdot BC.
+  \]
+  因 $\triangle ABC$ 为正三角形，$AB = BC = CA > 0$，两边约去此公共边长即得 $PC + PB = PA$。
+
+  \textbf{(2) 推导正弦和角公式}：设锐角 $\alpha, \beta$ 满足 $\alpha + \beta < \pi$，作直径为 $AC = 1$ 的圆。在直径两侧各取一点 $B, D$，使 $\angle BAC = \alpha$、$\angle CAD = \beta$。因直径所对圆周角为直角：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 在 $\mathrm{Rt}\triangle ABC$ 中：$BC = \sin\alpha$、$AB = \cos\alpha$；
+    \item 在 $\mathrm{Rt}\triangle ADC$ 中：$CD = \sin\beta$、$AD = \cos\beta$；
+    \item 在 $\triangle ABD$ 中，弦 $BD$ 所对圆周角为 $\angle BAD = \alpha + \beta$，由正弦定理（外接圆直径 $2R = 1$）得 $BD = 1 \cdot \sin(\alpha + \beta) = \sin(\alpha + \beta)$。
+  \end{itemize}
+  对圆内接四边形 $ABCD$ 应用 Ptolemy 定理：$AB \cdot CD + BC \cdot AD = AC \cdot BD$，代入各边长立得
+  \[
+    \cos\alpha\sin\beta + \sin\alpha\cos\beta = 1 \cdot \sin(\alpha + \beta).
+  \]
+\end{solution}
+
+\begin{solution}[7.5]
+  \textbf{(1) 凸球面 $n$-边形面积}：在凸球面 $n$-边形内部任取一点 $P$，用大圆弧将 $P$ 与全部 $n$ 个顶点相连，将多边形剖分为 $n$ 个球面三角形。这 $n$ 个三角形的所有内角总和，等于原 $n$-边形的内角之和 $\sum_{i=1}^n \alpha_i$ 加上顶点 $P$ 处围满一圈的周角 $2\pi$。对每个三角形应用 Girard 定理并求和：
+  \[
+    S = R^2\left[\left(\sum_{i=1}^n \alpha_i + 2\pi\right) - n\pi\right]
+      = R^2\left(\sum_{i=1}^n \alpha_i - (n - 2)\pi\right).
+  \]
+  （亦可用“从单一顶点连 $n - 3$ 条大圆对角线分成 $n - 2$ 个球面三角形”直接累加角盈。）
+
+  \textbf{(2) 导出球面 Euler 公式 $V - E + F = 2$}：将单位球（$R = 1$）密铺为 $F$ 个凸球面多边形（边数分别为 $n_1, \dots, n_F$），共 $V$ 个顶点、$E$ 条大圆棱。将所有面的 Girard 面积公式相加：
+  \[
+    4\pi = \sum_{f=1}^F S_f = \sum_{f=1}^F \left(\sum_{\text{面 } f \text{ 的角}} \alpha - (n_f - 2)\pi\right).
+  \]
+  按两个角度重数：(a) 每个顶点周围的一圈内角之和恰为 $2\pi$，故所有内角总和为 $2\pi V$；(b) 每条大圆棱被两个面共享，故 $\sum_{f=1}^F n_f = 2E$。代入上式得
+  \[
+    4\pi = 2\pi V - 2\pi E + 2\pi F.
+  \]
+  两边除以 $2\pi$，立得 $V - E + F = 2$。
+\end{solution}
+
+\begin{solution}[7.6]
+  下面 Python（NumPy）脚本依次检验 Euler 线、Ptolemy 等式与不等式，以及随机球面三角形的角盈。
+\begin{pythoncode}
+import math, numpy as np
+
+rng = np.random.default_rng(2026)
+
+# (a) 10 个随机三角形 Euler 线
+max_euler_err = 0.0
+for _ in range(10):
+    A, B, C = rng.uniform(-5, 5, size=(3, 2))
+    while abs((B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0])) < 0.5:
+        A, B, C = rng.uniform(-5, 5, size=(3, 2))
+    G = (A + B + C) / 3.0
+    M = np.vstack([2 * (B - A), 2 * (C - A)])
+    rhs = np.array([np.dot(B, B) - np.dot(A, A), np.dot(C, C) - np.dot(A, A)])
+    O = np.linalg.solve(M, rhs)
+    H = A + B + C - 2 * O
+    max_euler_err = max(max_euler_err, float(np.linalg.norm((H - O) - 3 * (G - O))))
+print("max ||OH - 3*OG|| over 10 triangles:", f"{max_euler_err:.2e}")
+
+# (b) Ptolemy 圆内接与扰动
+angs = np.sort(rng.uniform(0, 2 * math.pi, size=4))
+pts = np.column_stack([np.cos(angs), np.sin(angs)])
+def ptolemy_gap(P):
+    d = lambda i, j: float(np.linalg.norm(P[i] - P[j]))
+    return (d(0, 1) * d(2, 3) + d(1, 2) * d(3, 0)) - d(0, 2) * d(1, 3)
+print("cyclic Ptolemy gap:", f"{ptolemy_gap(pts):.2e}")
+pts_out = pts.copy()
+pts_out[0] *= 1.4
+print("non-cyclic Ptolemy gap:", f"{ptolemy_gap(pts_out):.6f}")
+
+# (c) 5 个随机球面三角形
+def sph_angle(u, v, w):
+    n1 = np.cross(u, v); n1 /= np.linalg.norm(n1)
+    n2 = np.cross(u, w); n2 /= np.linalg.norm(n2)
+    return math.acos(float(np.clip(np.dot(n1, n2), -1.0, 1.0)))
+
+for k in range(5):
+    u, v, w = rng.normal(size=(3, 3))
+    u /= np.linalg.norm(u); v /= np.linalg.norm(v); w /= np.linalg.norm(w)
+    if abs(np.linalg.det(np.vstack([u, v, w]))) < 0.1:
+        continue
+    ex = sph_angle(u, v, w) + sph_angle(v, w, u) + sph_angle(w, u, v) - math.pi
+    print(f"sph tri {k+1}: excess = {ex:.6f} > 0 ({ex > 0})")
+\end{pythoncode}
+  运行结果显示：$10$ 个随机三角形的 Euler 线向量关系误差约 $10^{-15}$；圆内接四边形的 Ptolemy 差值为浮点零（约 $10^{-16}$），而将一点径向拉出至 $1.4$ 倍后差值严格为正；所有非退化随机球面三角形的角盈均严格大于 $0$。
+\end{solution}

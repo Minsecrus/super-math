@@ -1,6 +1,6 @@
 # 《超级几何学：流形、曲率、同伦与规范场》目录
 
-> 综合 23 部开放获取几何与拓扑经典原著精华，配备 Python（NumPy / SciPy / DEC / TDA）可运行计算镜像及全 120 题完整解答。
+> 综合 25 部开放获取几何与拓扑经典原著精华，配备 Python（NumPy / SciPy / DEC / TDA）可运行计算镜像及全 22 章 132 题完整解答。
 
 - [前言：流形、曲率、同伦与规范场](./00-preface.md)
 
@@ -38,6 +38,9 @@
 - [第 18 章 复流形、Kähler 几何与 Calabi–Yau 流形](./18-complex-kahler-calabi-yau.md)
 - [第 19 章 整体几何的终极合流：Atiyah–Singer 指标定理](./19-atiyah-singer-index-theorem.md)
 - [第 20 章 离散微分几何、计算几何与拓扑数据分析](./20-discrete-differential-geometry-tda.md)
+
+## 第六编：现代辛拓扑与非交换几何
+
 - [第 21 章 现代辛拓扑深入：Floer 同调、Lagrangian 交截与 Fukaya A∞-范畴](./21-floer-homology-fukaya-categories.md)
 - [第 22 章 Connes 非交换几何：谱三元组、循环上同调与 Baum–Connes 鸟瞰](./22-noncommutative-geometry-spectral-triples.md)
 

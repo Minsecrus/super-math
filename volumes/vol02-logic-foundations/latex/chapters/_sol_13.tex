@@ -1,0 +1,155 @@
+% _sol_13.tex — 第二卷第 13 章习题全解
+
+\section*{第~13 章\texorpdfstring{\quad}{ }图灵度、算术/解析层级与逆向数学五大系统}
+
+\begin{solution}[\ref{ex:ch13-1}]
+  首先构造一对\textbf{两两不交的递归不可分离 c.e. 集合} $A_0, A_1\subseteq\N$：
+  \[
+    A_0 \;\coloneqq\; \{e\in\N : \Phi_e(e)\downarrow = 0\},\qquad
+    A_1 \;\coloneqq\; \{e\in\N : \Phi_e(e)\downarrow = 1\}.
+  \]
+  显然 $A_0, A_1$ 为 c.e. 且 $A_0\cap A_1=\emptyset$。验证无任何可计算集合 $C$ 满足 $A_0\subseteq C$ 且 $C\cap A_1=\emptyset$：反设存在可计算特征函数 $\Phi_{e_0}$ 满足 $x\in A_0\implies\Phi_{e_0}(x)=1$ 且 $x\in A_1\implies\Phi_{e_0}(x)=0$。考察 $x=e_0$：若 $\Phi_{e_0}(e_0)=0$ 则 $e_0\in A_0$，故应得 $\Phi_{e_0}(e_0)=1$，矛盾；若 $\Phi_{e_0}(e_0)=1$ 则 $e_0\in A_1$，故应得 $\Phi_{e_0}(e_0)=0$，矛盾（全函数必停机输出 $0$ 或 $1$）。
+
+  据此定义\textbf{Kleene 树} $T\subseteq 2^{<\omega}$：规定长度为 $n$ 的二元串 $\sigma\in 2^n$ 属于 $T$，当且仅当对所有 $e < n$：
+  \[
+    \bigl(\Phi_{e,n}(e)\downarrow = 0 \implies \sigma(e) = 1\bigr) \;\land\; \bigl(\Phi_{e,n}(e)\downarrow = 1 \implies \sigma(e) = 0\bigr),
+  \]
+  其中 $\Phi_{e,n}(e)\downarrow$ 表示在第 $n$ 步计算内停机。
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{可计算性与树封闭性}：判定 $\sigma\in T$ 只需在有界步数 $n$ 内模拟至多 $n$ 台图灵机，显然可计算（$\Delta^0_1$）；若 $\sigma\in T$，则其任何前缀 $\tau\subset\sigma$ 长度更小、限制更弱，故 $\tau\in T$。
+    \item \emph{无限性}：对任意 $n\in\N$，定义 $\sigma_n(e)=1$ 若 $\Phi_{e,n}(e)\downarrow=0$，否则 $\sigma_n(e)=0$（$e<n$）；因 $A_0\cap A_1=\emptyset$，不会同时出现 $0$ 和 $1$，故 $\sigma_n\in T\cap 2^n$，因此 $T$ 无限。
+    \item \emph{无任何可计算无限路径}：设 $P\in[T]$ 为任意无限路径，将其视作集合 $C\coloneqq\{e\in\N : P(e)=1\}$。若 $e\in A_0$，则存在某步 $n>e$ 使 $\Phi_{e,n}(e)\downarrow=0$，由 $P\upharpoonright n\in T$ 得 $P(e)=1$，即 $e\in C$；同理若 $e\in A_1$，得 $P(e)=0$，即 $e\notin C$。故 $C$ 分离 $A_0$ 与 $A_1$，不可能可计算。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-2}]
+  在 $\mathrm{RCA}_0$ 上，已知任意算术概括均等价于“对每个集合 $X$，任意单射 $f:\N\to\N$（可相对化于 $X$）的值域 $\operatorname{ran}(f)=\{m : \exists k\,(f(k)=m)\}$ 存在”。（原因：将任意 $\Sigma^0_1$ 集 $\{\exists k\,\theta(m,k)\}$ 枚举为单射之值域即可得到图灵跳跃 $X'$，进而迭代获得全部算术集合。）
+
+  给定任意单射 $f:\N\to\N$，在 $\mathrm{RCA}_0$ 中定义递增有界实数序列：
+  \[
+    a_n \;\coloneqq\; \sum_{k=0}^n 2^{-f(k)} \qquad (n\in\N).
+  \]
+  因 $f$ 单射，各项指数互不相同，故 $0 \le a_n \le \sum_{j=0}^\infty 2^{-j} = 2$，且 $\{a_n\}$ 严格递增。由假设的单调有界收敛定理，存在极限实数 $a = \lim_{n\to\infty} a_n \in [0, 2]$。
+
+  下证 $\operatorname{ran}(f)$ 对 $a$ 与 $f$ 是\textbf{$\Delta^0_1$ 可定义的}（从而在 $\mathrm{RCA}_0$ 中存在）：固定任意 $m\in\N$。寻找一个足够大的下标 $N_m\in\N$ 使得 $a - a_{N_m} < 2^{-m}$（由 $\lim a_n = a$ 存在性，可有效搜索出这样的 $N_m$，这是一个全搜索故 $\Delta^0_1$）。断言：
+  \[
+    m\in\operatorname{ran}(f) \iff \exists k\le N_m,\; f(k) = m.
+  \]
+  显然若 $\exists k\le N_m$ 使 $f(k)=m$ 则 $m\in\operatorname{ran}(f)$。反之，若存在 $k > N_m$ 使 $f(k)=m$，则
+  \[
+    a - a_{N_m} \;\ge\; a_k - a_{N_m} \;\ge\; 2^{-f(k)} \;=\; 2^{-m},
+  \]
+  与 $a - a_{N_m} < 2^{-m}$ 直接矛盾。因右侧为有界量词判定式，故 $\operatorname{ran}(f)$ 属于 $\Delta^0_1$ 从而存在。由此得 $\mathrm{ACA}_0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-3}]
+  \textbf{($\Rightarrow$) $\mathrm{WKL}_0\implies$ 连续函数达最大值}：设 $f:[0,1]\to\R$ 连续（以连续码给出，不预设一致连续模）。由 $\mathrm{WKL}_0$ 得 Heine--Borel 紧致性。对每个 $n$，连续码所给出的、使 $f$ 振幅小于 $2^{-n}$ 的有理开区间覆盖 $[0,1]$；搜索一个有限子覆盖，便得 $f$ 的一致连续模。于是在充分细的有理网格上取最大值 $M_k$，误差小于 $2^{-k}$，得到快速 Cauchy 列，其极限 $M=\sup_{x\in[0,1]} f(x)$ 存在。
+
+  若 $M$ 不被达到，则 $f(x)<M$ 处处成立，开集 $U_k=\{x\in[0,1] : f(x)<M-2^{-k}\}$（$k\in\N$）递增地覆盖 $[0,1]$。由有限子覆盖，存在 $K$ 使 $f<M-2^{-K}$ 处处成立，与 $M=\sup f$ 矛盾。故存在 $x^*\in[0,1]$ 使 $f(x^*)=M$。
+
+  \textbf{($\Leftarrow$) 达最大值 $\implies \mathrm{WKL}_0$}：反设某无限二元树 $T\subseteq 2^{<\omega}$ 没有无限路径。通过标准三分 Cantor 集 $\mathcal{C}\subseteq[0,1]$ 将每个节点 $\sigma\in 2^{<\omega}$ 对应闭区间 $J_\sigma\subseteq[0,1]$（长 $3^{-|\sigma|}$）。记极小死胡同族为 $L_T\coloneqq\{\sigma\in 2^{<\omega}\setminus T : \forall\tau\subsetneq\sigma,\,\tau\in T\}$（对应闭区间 $J_\sigma$ 两两不交，且任意同层节点间空隙宽至少 $3^{-|\sigma|}$）。对每个 $\sigma\in L_T$ 构造分段线性隆起函数 $h_\sigma:[0,1]\to[0,4^{-|\sigma|}]$：在 $J_\sigma$ 上恒等于 $4^{-|\sigma|}$，在左右各宽 $\frac{1}{3}\cdot 3^{-|\sigma|}$ 的邻近空隙内线性降至 $0$，其余处为 $0$。令
+  \[
+    g(x) \;\coloneqq\; \operatorname{dist}(x, \mathcal{C}) + \sum_{\sigma\in L_T} h_\sigma(x) \qquad (x\in[0,1]).
+  \]
+  因各 $h_\sigma$ 支撑互不重叠且斜率上界为 $3\cdot(3/4)^{|\sigma|}\to 0$，级数在 $\mathrm{RCA}_0$ 中一致可计算收敛（具备显式连续模），故 $f(x)\coloneqq -g(x)$ 在 $[0,1]$ 上连续。验证 $g(x)>0$ 处处成立：若 $x\notin\mathcal{C}$ 则 $\operatorname{dist}(x,\mathcal{C})>0$；若 $x\in\mathcal{C}$，因 $T$ 无无限路径，$x$ 的二元前缀必命中某个极小死胡同 $\sigma\in L_T$，故 $g(x)\ge h_\sigma(x)=4^{-|\sigma|}>0$。另一方面，因 $T$ 无限，对每个 $n$ 可取 $\tau_n\in T\cap 2^n$，取 $J_{\tau_n}$ 左端点 $y_n\in\mathcal{C}$；则 $\operatorname{dist}(y_n,\mathcal{C})=0$ 且 $y_n$ 所属极小死胡同长度必 $>n$，于是 $0 < g(y_n) \le 4^{-(n+1)}\to 0$。从而 $\sup_{x\in[0,1]} f(x) = 0$ 但处处 $f(x) < 0$，与连续函数达到最大值矛盾。故 $T$ 必有无限路径。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-4}]
+  按优先序 $R_0 > R_1 > R_2 > \cdots$ 记：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $I_k$ 为需求 $R_k$ 在整个构造中\textbf{行动}（把见证元枚举入 $A$ 或 $B$ 并建立约束）的总次数；
+    \item $J_k$ 为需求 $R_k$ 被高优先级需求 $R_j$（$j<k$）\textbf{伤害}的总次数。
+  \end{itemize}
+  \textbf{关键观察}：在 $R_k$ 初始开始时以及每次遭受伤害重置后，直至下一次遭受伤害之前，一旦 $R_k$ 执行了一次行动（枚举其见证元 $x_k$ 并设置约束），该见证元即被标记为“已满足”，除非再次被某个 $j<k$ 伤害，否则 $R_k$ 绝不会再次行动。因此
+  \[
+    I_k \;\le\; J_k + 1.
+  \]
+  又因为只有高优先级需求 $R_j$（$j<k$）的每一次行动才会伤害 $R_k$（最坏情形下每次行动均伤害 $R_k$），故
+  \[
+    J_k \;\le\; \sum_{j=0}^{k-1} I_j.
+  \]
+  对 $k\ge 0$ 作强数学归纳，证明 $I_k \le 2^k$ 且 $J_k \le 2^k - 1$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{基础步 $k=0$}：$R_0$ 无更高优先级需求，故 $J_0 = 0 = 2^0 - 1$，从而 $I_0 \le 0 + 1 = 1 = 2^0$。
+    \item \emph{归纳步}：假设对一切 $j<k$ 均有 $I_j \le 2^j$。则
+    \[
+      J_k \;\le\; \sum_{j=0}^{k-1} I_j \;\le\; \sum_{j=0}^{k-1} 2^j \;=\; 2^k - 1,
+    \]
+    进而 $I_k \le J_k + 1 \le (2^k - 1) + 1 = 2^k$。
+  \end{itemize}
+  由于每个 $J_k$ 有限，存在最后一次伤害阶段 $s_k$；自 $s_k$ 以后 $R_k$ 的见证元 $x_k$（在尚未存在时选取一次即永久固定）和约束 $r_k$ 再也不被更改。故 $R_k$ 最终稳定并获满足：若 $\Phi_e^B(x_k)\downarrow=0$（对 $k=2e$），必在某个阶段 $t>s_k$ 被枚举入 $A$ 并冻结 $B$ 在其查询段（确保最终 $B$ 与 $B_t$ 在查询段一致），故 $\Phi_e^B(x_k)=0\neq 1=A(x_k)$；否则 $x_k\notin A$，故 $A(x_k)=0\neq\Phi_e^B(x_k)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-5}]
+  \textbf{($\Leftarrow$) 素理想存在 $\implies \mathrm{WKL}_0$}：设 $T\subseteq 2^{<\omega}$ 为无限二元树。对 $\sigma\in 2^{<\omega}$，若有 $n>|\sigma|$ 使 $\sigma^\frown 0,\sigma^\frown 1$ 中恰有一个在 $T$ 中有长为 $n$ 的延伸，就说 $\sigma$ \emph{已决}；取最小的这种 $n$ 记为 $n_\sigma$，并把没有延伸的一侧记为 $i_\sigma\in\{0,1\}$（一侧枯竭后不会复活，故 $i_\sigma$ 与 $n$ 的选取无关）。“$\sigma$ 已决”只是 $\Sigma^0_1$ 条件，$\mathrm{RCA}_0$ 未必能判定；下面的环把它藏进幂次。
+
+  对已决的 $\sigma$，令 $q_\sigma\coloneqq(x_\sigma-1)^{n_\sigma}$（$i_\sigma=0$）或 $q_\sigma\coloneqq x_\sigma^{n_\sigma}$（$i_\sigma=1$），并取
+  \[
+    R_T \;\coloneqq\; \Q[x_\sigma : \sigma\in 2^{<\omega}] \big/ \bigl(q_\sigma : \sigma\text{ 已决}\bigr).
+  \]
+  各 $q_\sigma$ 是不同变元的首一多项式，故每个元素有唯一的代表多项式，其中已决的 $x_\sigma$ 次数小于 $n_\sigma$。检验或化简一个多项式时，对其中次数为 $d$ 的 $x_\sigma$ 只需查看是否 $n_\sigma\le d$，这是有界搜索。故 $R_T$ 是 $\mathrm{RCA}_0$ 中存在的可数交换环，且 $1\neq 0$。
+
+  由假设取 $R_T$ 的素理想 $P$。若 $\sigma$ 已决且 $i_\sigma=1$，则 $x_\sigma^{n_\sigma}=0\in P$，故 $x_\sigma\in P$；若 $i_\sigma=0$，则 $x_\sigma-1\in P$，故 $x_\sigma\notin P$。递归定义 $f$：记 $\sigma=f\upharpoonright k$，令 $f(k)=0$ 当且仅当 $x_\sigma\in P$。于是 $\sigma$ 已决时 $f(k)=1-i_\sigma$，总是走向未枯竭的一侧。对 $k$ 归纳证明：$f\upharpoonright k$ 对一切 $n\ge k$ 在 $T$ 中都有长为 $n$ 的延伸（$\Pi^0_1$ 归纳，在 $\mathrm{RCA}_0$ 中可用）。$k=0$ 时由 $T$ 无限得出。设对 $\sigma=f\upharpoonright k$ 成立，若 $\sigma^\frown f(k)$ 没有某个长度 $n$ 的延伸，则另一侧必有，从而 $\sigma$ 已决且 $i_\sigma=f(k)$，矛盾。特别地，每个 $f\upharpoonright k\in T$，即 $f\in[T]$。
+
+  \textbf{($\Rightarrow$) $\mathrm{WKL}_0\implies$ 素理想存在}：设 $R=\{r_0, r_1, \dots\}$ 为可数交换环且 $1\neq 0$。在 $\mathrm{RCA}_0$ 中引入命题变元 $p_r$（意指 $r\in P$）与公理集 $\Gamma$：
+  \[
+    p_0,\quad \neg p_1,\quad p_a\land p_b\to p_{a+b},\quad p_a\to p_{ra},\quad p_{ab}\to p_a\lor p_b \qquad (\forall r,a,b\in R).
+  \]
+  在 $\mathrm{RCA}_0$ 中，命题逻辑紧致性定理等价于 $\mathrm{WKL}_0$：若 $\Gamma$ 的每个有限子集 $\Gamma_0$ 皆可满足，则将所有满足 $\Gamma_0$（限制于前 $n$ 变元）的真值赋值构成一棵无限可计算二元树，由 $\mathrm{WKL}_0$ 抽取的无限路径即给出 $\Gamma$ 的全局真值赋值 $v$，进而 $P\coloneqq\{r\in R : v(p_r)=\top\}$ 即为 $R$ 的真素理想。
+
+  余下验证 $\Gamma$ 的任意有限子集 $\Gamma_0$ 可满足：记 $\Gamma_0$ 提及的有限环元集为 $S=\{s_1,\dots,s_m\}\subseteq R$，并设它们满足的有限条加乘关系对应多项式 $f_1,\dots,f_k\in\Z[x_1,\dots,x_m]$（将 $s_i$ 映射至 $x_i$ 后在 $R$ 内归零），置理想 $J\coloneqq(f_1,\dots,f_k)\subseteq\Z[x_1,\dots,x_m]$。由于存在环同态 $\Z[\vec x]/J \to R$，若 $1\in J$ 则必有 $1=0$ 在 $R$ 中成立，矛盾；故 $1\notin J$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $J\cap\Z = \{0\}$（即 $1\notin J\Q[\vec x]$），由 $\Q$ 上有效 Hilbert 零点定理，存在有限代数扩域 $K/\Q$ 及环同态 $\psi:\Z[\vec x]/J\to K$；
+    \item 若存在正整数 $N\in J\cap\Z$（$N\ge 2$），分解 $N=\prod_i p_i^{e_i}$；必存在某素因子 $p\mid N$ 使 $1\notin J\F_p[\vec x]$（否则对每 $i$ 写 $1-p_i^{e_i}h_i\in J$，乘积得 $N\prod h_i\equiv 1\pmod J$，与 $N\in J$ 矛盾），由 $\F_p$ 上有效零点定理得有限扩域 $K=\F_{p^d}$ 及同态 $\psi:\Z[\vec x]/J\to K$。
+  \end{itemize}
+  在两情形下，$K$ 皆为域（无零因子），故令 $v(p_{s_i})=\top \iff \psi(x_i)=0$（若 $s_i=0$ 强制置 $\top$，$s_i=1$ 强制置 $\bot$）即满足 $\Gamma_0$ 中全部加、乘与素性公式（因 $\ker(\psi)$ 为素理想）。由此 $\Gamma$ 有限可满足，由 $\mathrm{WKL}_0$ 得 $R$ 的素理想。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-6}]
+  下面 Python 脚本构造深度 $d=8$ 的有限 Kleene 树截断（依托合成的有限停机步骤模拟不交 c.e. 集 $A_0, A_1$），统计各层节点数，并演示 Jockusch--Soare 低基定理的“始终进入更大/未枯竭子树”分支选择启发式。
+\begin{pythoncode}
+# Finite truncation of Kleene tree and Low Basis branching heuristic
+# Synthetic disjoint c.e. outputs at step e: 0->forced bit 1, 1->forced bit 0, None->free
+forced_outputs = {
+    0: (2, 0),  # machine 0 halts at step 2 with 0 -> sigma[0] must be 1
+    1: (4, 1),  # machine 1 halts at step 4 with 1 -> sigma[1] must be 0
+    2: (7, 0),  # machine 2 halts at step 7 with 0 -> sigma[2] must be 1
+    4: (6, 1),  # machine 4 halts at step 6 with 1 -> sigma[4] must be 0
+}
+
+def in_kleene_tree(sigma):
+    n = len(sigma)
+    for e in range(n):
+        if e in forced_outputs:
+            t_halt, out = forced_outputs[e]
+            if t_halt <= n:
+                if out == 0 and sigma[e] != "1": return False
+                if out == 1 and sigma[e] != "0": return False
+    return True
+
+depth = 8
+layers = {0: [""]}
+for d in range(1, depth + 1):
+    nxt = []
+    for s in layers[d - 1]:
+        for b in ("0", "1"):
+            cand = s + b
+            if in_kleene_tree(cand):
+                nxt.append(cand)
+    layers[d] = nxt
+
+for d in range(depth + 1):
+    print(f"Level {d}: {len(layers[d]):3d} surviving nodes")
+
+# Low-basis style greedy choice: pick bit that preserves reachability to max depth
+cur = ""
+for d in range(depth):
+    left_ok = any(s.startswith(cur + "0") for s in layers[depth])
+    right_ok = any(s.startswith(cur + "1") for s in layers[depth])
+    # Always prefer 0 (leftmost infinite branch) if reachable, else 1
+    cur += "0" if left_ok else "1"
+    assert left_ok or right_ok
+print("Selected low-basis style path to depth 8:", cur)
+\end{pythoncode}
+  输出显示受停机条件剪枝后，第 $8$ 层仍保留 $16$ 个存活节点，且“优先左支保持达底”策略成功选出满足全部有界停机分离条件的路径（注：在实际 $\omega$-树中，每步调用 $\emptyset'$ 判定左/右子树是否无限可严格将路径的跳跃压低在 $\emptyset'$ 内）。
+\end{solution}

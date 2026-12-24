@@ -1210,16 +1210,17 @@ def write_summary(generated: List[Tuple[str, str]]) -> None:
     lines = [
         "# 《超级代数学：对称、分类、几何对偶与算术前沿》目录",
         "",
-        "> 汇集 **J.S. Milne**、**Ravi Vakil**、**Pavel Etingof**、**Keith Conrad**、**Sheldon Axler**、**Andreas Gathmann**、**Jean-Louis Loday & Bruno Vallette**、**William Stein**、**The Stacks Project** 等 40 部开放获取经典原著精华，配备 Lean 4 形式化与 SymPy 符号计算镜像及完整习题全解。",
+        "> 汇集 **J.S. Milne**、**Ravi Vakil**、**Pavel Etingof**、**Keith Conrad**、**Sheldon Axler**、**Andreas Gathmann**、**Jean-Louis Loday & Bruno Vallette**、**William Stein**、**The Stacks Project**、**Grinberg & Reiner**、**Fomin–Williams–Zelevinsky**、**Clausen & Scholze**、**Mazza–Voevodsky–Weibel** 等 28 部开放获取经典原著精华，配备 Lean 4 形式化与 SymPy 符号计算镜像及全 22 章 132 题完整习题全解。",
         "",
     ]
     part_headers = {
         "01-linear-multilinear-clifford.md": "## 第一编：线性骨架、群论与表示论",
         "04-rings-quivers-lattices.md": "## 第二编：环论、模论、箭图表示与同调代数",
         "07-fields-finite-galois.md": "## 第三编：域扩张、Galois 理论与实代数基础",
-        "09-commutative-localization-dimension.md": "## 第四编：交换代数、代数数论与现代代数几何",
+        "09-commutative-localization-dimension.md": "## 第四编：交换代数与现代代数几何",
         "13-lie-algebras-coxeter-dynkin.md": "## 第五编：李理论、约化代数群与量子对称",
-        "16-homotopical-algebra-dga-koszul.md": "## 第六编：同伦代数、算术几何与计算形式化前沿",
+        "16-homotopical-algebra-dga-koszul.md": "## 第六编：同伦代数、计算代数与形式化前沿",
+        "19-algebraic-combinatorics-symmetric-schubert.md": "## 第七编：代数组合、丛代数与高阶代数几何",
         "app-a-glossary.md": "## 附录与索引",
         "solutions.md": "## 独立配套册",
     }

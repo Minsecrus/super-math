@@ -1,0 +1,190 @@
+\section*{第~2 章\texorpdfstring{\quad}{ }素数定理、无零点区域与显式公式}
+
+\begin{solution}[\ref{ex:ch2-1}]
+由算术基本定理，将 $n$ 唯一分解为 $n = \prod_{i=1}^r p_i^{a_i}$（$p_i$ 互异素数，$a_i \ge 1$；$n=1$ 时空积为 $1$，两边均为 $0$）。因数 $d \mid n$ 中使 $\Lambda(d) \neq 0$ 的恰是素数幂 $d = p_i^k$（$1 \le i \le r,\ 1 \le k \le a_i$），每个贡献 $\ln p_i$。故
+\[
+  \sum_{d\mid n} \Lambda(d) = \sum_{i=1}^r \sum_{k=1}^{a_i} \ln p_i = \sum_{i=1}^r a_i \ln p_i = \ln\!\left(\prod_{i=1}^r p_i^{a_i}\right) = \ln n.
+\]
+对 $\operatorname{Re} s > 1$，Dirichlet 级数 $\zeta(s) = \sum_{m=1}^\infty m^{-s}$ 与 $\sum_{d=1}^\infty \Lambda(d) d^{-s}$（因 $0\le \Lambda(d)\le \ln d$）皆绝对收敛。由 Dirichlet 卷积乘法法则，
+\[
+  \zeta(s)\sum_{d=1}^\infty \frac{\Lambda(d)}{d^s}
+  = \sum_{n=1}^\infty \frac{1}{n^s}\sum_{d\mid n}\Lambda(d)
+  = \sum_{n=1}^\infty \frac{\ln n}{n^s}
+  = -\zeta'(s).
+\]
+又因 Euler 乘积保证 $\zeta(s) \neq 0$（$\operatorname{Re} s > 1$），两边除以 $\zeta(s)$ 即得 $-\zeta'(s)/\zeta(s) = \sum_{n=1}^\infty \Lambda(n) n^{-s}$。再对 $\ln\zeta(s) = -\sum_p \ln(1 - p^{-s})$ 逐项展开 Taylor 级数 $-\ln(1-w) = \sum_{k=1}^\infty w^k/k$（绝对收敛允许重排）：
+\[
+  \ln\zeta(s) = \sum_p \sum_{k=1}^\infty \frac{1}{k\,p^{ks}}
+  = \sum_p \sum_{k=1}^\infty \frac{\ln p}{k\ln p}\frac{1}{(p^k)^s}
+  = \sum_{n=2}^\infty \frac{\Lambda(n)}{\ln n}\,n^{-s}.
+\]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-2}]
+对任意正整数 $n \ge 1$，若素数 $p$ 满足 $n < p \le 2n$，则 $p$ 整除 $(2n)!$ 但不整除 $n!$，因此 $p \mid \binom{2n}{n} = \frac{(2n)!}{(n!)^2}$。这些素数两两互异，其乘积亦整除 $\binom{2n}{n}$，故
+\[
+  \exp\bigl(\vartheta(2n) - \vartheta(n)\bigr) = \prod_{n < p \le 2n} p \le \binom{2n}{n} < \sum_{k=0}^{2n}\binom{2n}{k} = 2^{2n}.
+\]
+两边取对数即得 $\vartheta(2n) - \vartheta(n) \le (2\ln 2)n$。
+
+下证对一切正整数 $m \ge 1$ 均有 $\vartheta(m) \le (4\ln 2)m$（对实数 $x \ge 1$ 取 $m = \lfloor x\rfloor$ 即得 $\vartheta(x) = \vartheta(m) \le (4\ln 2)m \le (4\ln 2)x$）。对 $m$ 作强归纳：$m=1$ 时 $\vartheta(1)=0$；$m=2$ 时 $\vartheta(2)=\ln 2 \le 8\ln 2$。设结论对一切 $< m$ 的正整数成立（$m \ge 3$）：
+\begin{itemize}[leftmargin=1.6em]
+  \item 若 $m = 2n$ 为偶数，由归纳假设 $\vartheta(n) \le (4\ln 2)n$，结合前述不等式得 $\vartheta(2n) \le \vartheta(n) + (2\ln 2)n \le (6\ln 2)n < (4\ln 2)(2n)$。
+  \item 若 $m = 2n + 1$ 为奇数（$n \ge 1$），注意任意满足 $n+1 < p \le 2n+1$ 的素数均整除 $\binom{2n+1}{n} = \binom{2n+1}{n+1}$；由对称性 $2\binom{2n+1}{n} \le 2^{2n+1}$，即 $\binom{2n+1}{n} \le 2^{2n}$。故 $\vartheta(2n+1) - \vartheta(n+1) \le (2\ln 2)n$。代入归纳假设 $\vartheta(n+1) \le (4\ln 2)(n+1)$ 得
+  \[
+    \vartheta(2n+1) \le (4\ln 2)(n+1) + (2\ln 2)n = (2\ln 2)(3n+2) \le (4\ln 2)(2n+1)
+  \]
+  （因 $3n+2 \le 4n+2$ 恒成立）。
+\end{itemize}
+更精细地，从 $m = 2n$ 处系数 $(6\ln 2)n$ 还可把常数一路压至 $2\ln 2$（利用 $\vartheta(m) \le (2\ln 2)m$ 仅需验证奇数步 $2n+1$：$\binom{2n+1}{n}\le 4^n \implies \vartheta(2n+1) \le \vartheta(n+1) + (2\ln 2)n \le (2\ln 2)(2n+1)$）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-3}]
+设 $g:[1,\infty)\to[0,\infty)$ 单调非降，且 $I(x) \coloneqq \int_1^x \frac{g(t)-t}{t^2}\,\dd t$ 当 $x\to\infty$ 收敛，故对任意 $0 < u < v$，当 $u\to\infty$ 时有 $\int_u^v \frac{g(t)-t}{t^2}\,\dd t \to 0$。
+
+\textbf{上极限 $\limsup g(x)/x \le 1$}：反设存在 $\alpha > 1$ 与无界序列 $x_k \to \infty$ 使 $g(x_k) \ge \alpha x_k$。因 $g$ 单调非降，对一切 $t \in [x_k, \alpha x_k]$ 都有 $g(t) \ge g(x_k) \ge \alpha x_k$，从而
+\[
+  \int_{x_k}^{\alpha x_k} \frac{g(t) - t}{t^2}\,\dd t
+  \ge \int_{x_k}^{\alpha x_k} \left(\frac{\alpha x_k}{t^2} - \frac{1}{t}\right)\dd t
+  = \left[-\frac{\alpha x_k}{t} - \ln t\right]_{x_k}^{\alpha x_k}
+  = \alpha - 1 - \ln\alpha.
+\]
+因函数 $\phi(u) = u - 1 - \ln u$ 在 $u > 1$ 上满足 $\phi'(u) = 1 - 1/u > 0$ 且 $\phi(1) = 0$，故 $\alpha - 1 - \ln\alpha > 0$ 为严格正常数，与 $x_k \to \infty$ 时左端趋于 $0$ 矛盾。
+
+\textbf{下极限 $\liminf g(x)/x \ge 1$}：反设存在 $\beta \in (0, 1)$ 与无界序列 $x_k \to \infty$ 使 $g(x_k) \le \beta x_k$（取足够大 $k$ 使 $\beta x_k \ge 1$）。对一切 $t \in [\beta x_k, x_k]$ 均有 $g(t) \le g(x_k) \le \beta x_k$，故
+\[
+  \int_{\beta x_k}^{x_k} \frac{g(t) - t}{t^2}\,\dd t
+  \le \int_{\beta x_k}^{x_k} \left(\frac{\beta x_k}{t^2} - \frac{1}{t}\right)\dd t
+  = \beta - 1 - \ln\beta = -\phi(\beta) < 0
+\]
+（因 $u \in (0,1)$ 时 $\phi'(u) = 1 - 1/u < 0$，故 $\phi(\beta) > \phi(1) = 0$），同样与左端趋于 $0$ 矛盾。合并上下极限得 $\lim_{x\to\infty} g(x)/x = 1$。
+
+\textbf{无单调性反例}：令 $g(x) \coloneqq x + x\sin x$（非单调）。注意 $\int_1^\infty \frac{x\sin x}{x^2}\,\dd x = \int_1^\infty \frac{\sin x}{x}\,\dd x$ 作为广义 Riemann 积分收敛（Dirichlet 判别法），而 $g(x)/x = 1 + \sin x$ 在 $[0, 2]$ 之间永久振荡，极限不存在。这表明单调性假设在从 $\int_1^\infty \frac{g(x)-x}{x^2}\,\dd x$ 收敛推出 $g(x)\sim x$ 这一步必不可少。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-4}]
+记 $M(x) \coloneqq \sum_{p\le x}\frac{1}{p} = \ln\ln x + O(1)$（命题~\ref{prop:ch2-mertens}）。
+
+\textbf{一阶矩（均值）}：交换求和顺序，
+\[
+  \sum_{n\le x}\omega(n) = \sum_{n\le x}\sum_{p\mid n} 1 = \sum_{p\le x}\left\lfloor\frac{x}{p}\right\rfloor
+  = x\sum_{p\le x}\frac{1}{p} + O(\pi(x)) = x\ln\ln x + O(x),
+\]
+除以 $x$ 即得 $\frac{1}{x}\sum_{n\le x}\omega(n) = \ln\ln x + O(1)$。
+
+\textbf{二阶矩与方差（Tur\'an 论证）}：展开 $\omega(n)^2 = \sum_{p\mid n} 1 + \sum_{\substack{p,q\mid n \\ p\neq q}} 1$，同样交换求和次序：
+\[
+  \sum_{n\le x}\omega(n)^2
+  = \sum_{p\le x}\left\lfloor\frac{x}{p}\right\rfloor + \sum_{\substack{p\neq q \\ pq \le x}}\left\lfloor\frac{x}{pq}\right\rfloor
+  \le x M(x) + x\sum_{\substack{p\neq q \\ p, q \le x}}\frac{1}{pq}
+  \le x M(x) + x M(x)^2.
+\]
+于是展开方差和（注意交叉项使用一阶矩准确估计 $\sum_{n\le x}\omega(n) = x M(x) + O(x)$）：
+\begin{align*}
+  \sum_{n\le x}\bigl(\omega(n) - M(x)\bigr)^2
+  &= \sum_{n\le x}\omega(n)^2 - 2M(x)\sum_{n\le x}\omega(n) + \lfloor x\rfloor M(x)^2 \\
+  &\le \bigl(xM(x) + xM(x)^2\bigr) - 2M(x)\bigl(xM(x) + O(x)\bigr) + xM(x)^2 \\
+  &= xM(x) + O\bigl(x M(x)\bigr) = O(x\ln\ln x).
+\end{align*}
+因 $|M(x) - \ln\ln x| = O(1)$，由 $(a+b)^2\le 2a^2+2b^2$ 得 $\frac{1}{x}\sum_{n\le x}(\omega(n) - \ln\ln x)^2 = O(\ln\ln x)$（更精细的展开显示精确主项恰为 $x\ln\ln x$，由此配合 Chebyshev 不等式立刻推出著名的 Hardy--Ramanujan 正常阶定理：几乎所有 $n$ 均有 $\omega(n) = (1+o(1))\ln\ln n$）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-5}]
+\textbf{(1) 精确值计算}：对于模 $4$ 非主实特征 $\chi_{-4}$，由 Abel 求和判别法其级数在 $s=1$ 处条件收敛：
+\[
+  L(1, \chi_{-4}) = \sum_{k=0}^\infty \frac{(-1)^k}{2k+1}
+  = \lim_{r\to 1^-} \sum_{k=0}^\infty \frac{(-1)^k r^{2k+1}}{2k+1}
+  = \lim_{r\to 1^-} \arctan r = \frac{\pi}{4}.
+\]
+（这里由 Abel 连续性定理保证径向极限等于级数和。）对于模 $3$ 非主实特征 $\chi_{-3}$，同样应用 Abel 定理：
+\[
+  L(1, \chi_{-3}) = \sum_{k=0}^\infty \left(\frac{1}{3k+1} - \frac{1}{3k+2}\right)
+  = \int_0^1 \sum_{k=0}^\infty (t^{3k} - t^{3k+1})\,\dd t
+  = \int_0^1 \frac{1 - t}{1 - t^3}\,\dd t
+  = \int_0^1 \frac{\dd t}{1 + t + t^2}.
+\]
+配方 $1 + t + t^2 = (t + \frac{1}{2})^2 + \frac{3}{4}$ 直接积分：
+\[
+  L(1, \chi_{-3})
+  = \left[\frac{2}{\sqrt{3}}\arctan\frac{2t+1}{\sqrt{3}}\right]_0^1
+  = \frac{2}{\sqrt{3}}\left(\frac{\pi}{3} - \frac{\pi}{6}\right)
+  = \frac{\pi}{3\sqrt{3}}.
+\]
+（其中积分与求和交换顺序因各项非负 $(t^{3k}-t^{3k+1})\ge 0$ 而受单调收敛定理严格保证。）
+
+\textbf{(2) 等差数列素数密度}：对 $q=4$，特征群仅有 $\chi_0, \chi_{-4}$ 两元素（$\varphi(4)=2$）。按定理~\ref{thm:ch2-l1-nonzero}(2)，因 $L(1+it, \chi_{-4}) \neq 0$（对 $t=0$ 更已直接算出 $\pi/4 > 0$），故
+\[
+  \vartheta(x; 4, 1) = \frac{\vartheta_{\chi_0}(x) + \vartheta_{\chi_{-4}}(x)}{2},
+  \qquad
+  \vartheta(x; 4, 3) = \frac{\vartheta_{\chi_0}(x) - \vartheta_{\chi_{-4}}(x)}{2}.
+\]
+由 Newman 定理知 $\vartheta_{\chi_0}(x)\sim x$ 且 $\vartheta_{\chi_{-4}}(x) = o(x)$，故 $\pi(x;4,1) \sim \pi(x;4,3) \sim \frac{x}{2\ln x}$。对 $q=3$（特征群 $\{\chi_0, \chi_{-3}\}$，$\varphi(3)=2$）完全同理，得 $\pi(x;3,1)\sim\pi(x;3,2)\sim\frac{x}{2\ln x}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch2-6}]
+自包含 Python 程序如下，同时检验 Chebyshev 差值比、$L(1,\chi_{-4}), L(1,\chi_{-3})$ 收敛以及前 $20$ 对非平凡零点重构 $\psi(x) - x$：
+\begin{pythoncode}
+import math
+import numpy as np
+
+# (a) Sieve up to 1e5: compute pi(x), theta(x), psi(x)
+N = 100000
+is_p = np.ones(N + 1, dtype=bool)
+is_p[:2] = False
+for p in range(2, int(N ** 0.5) + 1):
+    if is_p[p]:
+        is_p[p * p :: p] = False
+primes = np.nonzero(is_p)[0]
+
+lam = np.zeros(N + 1, dtype=float)
+theta_inc = np.zeros(N + 1, dtype=float)
+for p in primes:
+    lp = math.log(int(p))
+    theta_inc[p] = lp
+    pk = int(p)
+    while pk <= N:
+        lam[pk] = lp
+        pk *= int(p)
+pi_arr = np.cumsum(is_p)
+theta_arr = np.cumsum(theta_inc)
+psi_arr = np.cumsum(lam)
+
+for exp in (2, 3, 4, 5):
+    x = 10 ** exp
+    ratio = (psi_arr[x] - theta_arr[x]) / (math.sqrt(x) * math.log(x))
+    print(f"(a) x=10^{exp}: pi={pi_arr[x]}, theta={theta_arr[x]:.1f}, "
+          f"psi={psi_arr[x]:.1f}, (psi-theta)/(sqrt(x)ln x)={ratio:.3f}")
+
+# (b) Dirichlet L(1, chi-4) and L(1, chi-3)
+M = 50000
+n_vals = np.arange(1, M + 1)
+chi4 = np.where(n_vals % 2 == 0, 0.0, np.where(n_vals % 4 == 1, 1.0, -1.0))
+chi3 = np.where(n_vals % 3 == 0, 0.0, np.where(n_vals % 3 == 1, 1.0, -1.0))
+l4 = float(np.sum(chi4 / n_vals))
+l3 = float(np.sum(chi3 / n_vals))
+print(f"(b) L(1,chi_-4)={l4:.6f} vs pi/4={math.pi/4:.6f} (err={abs(l4-math.pi/4):.2e})")
+print(f"(b) L(1,chi_-3)={l3:.6f} vs pi/(3sqrt3)={math.pi/(3*math.sqrt(3)):.6f} "
+      f"(err={abs(l3-math.pi/(3*math.sqrt(3))):.2e})")
+
+# (c) First 20 nontrivial zero ordinates of zeta(s)
+gammas = [
+    14.134725, 21.022040, 25.010858, 30.424876, 32.935062,
+    37.586178, 40.918719, 43.327073, 48.005151, 49.773832,
+    52.970321, 56.446248, 59.347044, 60.831779, 65.112544,
+    67.079811, 69.546402, 72.067158, 75.704691, 77.144840,
+]
+xs = np.linspace(20.5, 199.5, 180)
+psi_exact = np.array([psi_arr[int(x)] for x in xs])
+psi_approx = np.zeros_like(xs)
+for i, x in enumerate(xs):
+    osc = sum(2.0 * (x ** 0.5) * (complex(x ** (1j * g)) / complex(0.5, g)).real
+              for g in gammas)
+    psi_approx[i] = x - osc - math.log(2.0 * math.pi) - 0.5 * math.log(1.0 - x ** -2)
+corr = float(np.corrcoef(psi_exact - xs, psi_approx - xs)[0, 1])
+mae = float(np.mean(np.abs(psi_exact - psi_approx)))
+print(f"(c) 20-zero explicit formula on [20,200]: corr={corr:.3f}, MAE={mae:.2f}")
+assert abs(l4 - math.pi / 4) < 1e-4 and abs(l3 - math.pi / (3 * math.sqrt(3))) < 1e-4
+assert corr > 0.7
+\end{pythoncode}
+  \textbf{说明}：三项实验均直接验证了本章定理：(a) $|\psi(x)-\vartheta(x)|/(\sqrt{x}\ln x)$ 稳定在 $O(1)$ 有界区间（量级约 $0.2$）；(b) 前 $50000$ 项部分和以约 $10^{-5}$ 精度收敛至解析值 $\pi/4$ 与 $\pi/(3\sqrt{3})$；(c) 仅用前 $20$ 对临界线零点即可显著捕捉 $\psi(x) - x$ 在 $[20,200]$ 上的锯齿跳跃走势。
+\end{solution}

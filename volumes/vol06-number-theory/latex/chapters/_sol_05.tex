@@ -164,3 +164,49 @@ log_3(123456789) mod P = 772453214
 \end{verbatim}
 算法在 $P=998\,244\,353$ 上快速求得 $116\,195\,171^2 \equiv 2\pmod P$ 与 $3^{772\,453\,214}\equiv 123\,456\,789\pmod P$：尽管群阶接近 $10^9$，因 $P-1=2^{23}\cdot 7\cdot 17$ 高度平滑，Pohlig--Hellman 仅需 $23$ 次二阶子群检验加阶 $7$、$17$ 两次极小 BSGS 便完成了离散对数求解。
 \end{solution}
+
+\begin{solution}[\ref{ex:ch5-5}]
+对于 $N = 105 = 3\cdot 5\cdot 7$（$r = 3$），由 CRT 映射 $u \mapsto (u\bmod 3,\, u\bmod 5,\, u\bmod 7)$，方程 $u^2 \equiv 1\pmod{105}$ 等价于三个分量各自独立取 $\pm 1$，共 $2^3 = 8$ 个解。逐一计算如下：
+\[
+\begin{array}{c|c|cc|c}
+  u\bmod(3,5,7) & u & \gcd(u-1,105) & \gcd(u+1,105) & \text{拆分?} \\ \hline
+  (+1,+1,+1) & 1   & 105 & 1   & \text{平凡} \\
+  (-1,+1,+1) & 71  & 35  & 3   & \text{是} \\
+  (+1,-1,+1) & 64  & 21  & 5   & \text{是} \\
+  (+1,+1,-1) & 76  & 15  & 7   & \text{是} \\
+  (-1,-1,+1) & 29  & 7   & 15  & \text{是} \\
+  (-1,+1,-1) & 41  & 5   & 21  & \text{是} \\
+  (+1,-1,-1) & 34  & 3   & 35  & \text{是} \\
+  (-1,-1,-1) & 104 & 1   & 105 & \text{平凡}
+\end{array}
+\]
+$8$ 个解中恰好有 $6$ 个给出非平凡拆分（暴露全部素因子 $3, 5, 7$），比例为 $6/8 = 3/4 = 1 - 2^{-(3-1)}$，与命题~\ref{prop:ch5-congruence-squares}(1) 完全一致。
+
+当 $N = 27 = 3^3$（单奇素数幂，$r = 1$）时，群 $\Z_{27}^\times$ 为阶 $18$ 的循环群，方程 $u^2 \equiv 1\pmod{27}$ 仅有平凡解 $u \equiv 1$ 与 $u \equiv 26 \equiv -1\pmod{27}$，对应的 $(\gcd(u-1,27), \gcd(u+1,27))$ 分别为 $(27, 1)$ 与 $(1, 27)$，故平方同余无法产生非平凡分解。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-6}]
+令 $P_L \coloneqq \operatorname{lcm}(1, 2, \dots, L)$。先计算两类 Nair 初等积分（利用 Beta 函数或分部积分归纳）：
+\[
+  I_M \coloneqq \int_0^1 x^M(1-x)^M\,\dd x = \frac{(M!)^2}{(2M+1)!} = \frac{1}{(2M+1)\binom{2M}{M}},
+\]
+\[
+  J_M \coloneqq \int_0^1 x^{M-1}(1-x)^M\,\dd x = \frac{(M-1)!\,M!}{(2M)!} = \frac{1}{M\binom{2M}{M}}.
+\]
+展开被积多项式 $x^M(1-x)^M = \sum_{k=0}^M (-1)^k \binom{M}{k} x^{M+k}$，逐项积分得 $I_M = \sum_{k=0}^M \frac{(-1)^k\binom{M}{k}}{M+k+1}$。各项分母均位于 $\{1, \dots, 2M+1\}$ 内而分子为整数，故 $P_{2M+1} I_M$ 是严格正整数，从而 $P_{2M+1} \ge I_M^{-1} = (2M+1)\binom{2M}{M}$。同理 $P_{2M} J_M$ 为正整数，故 $P_{2M} \ge J_M^{-1} = M\binom{2M}{M}$。
+
+现证对一切 $L \ge 7$ 均有 $P_L \ge 2^L$：
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{奇数 $L = 2M + 1$（$M \ge 3$）}：记 $a_M \coloneqq (2M+1)\binom{2M}{M} / 2^{2M+1}$。计算比值：
+  \[
+    \frac{a_{M+1}}{a_M} = \frac{2M+3}{2M+1}\cdot \frac{(2M+2)(2M+1)}{4(M+1)^2} = \frac{2M+3}{2M+2} > 1,
+  \]
+  故 $a_M$ 严格递增。又 $a_3 = 7\binom{6}{3}/128 = 140/128 > 1$，从而一切 $M \ge 3$ 均满足 $P_{2M+1} \ge (2M+1)\binom{2M}{M} > 2^{2M+1}$。
+  \item \emph{偶数 $L = 2M$（$M \ge 4$）}：记 $b_M \coloneqq M\binom{2M}{M} / 2^{2M}$。比值为
+  \[
+    \frac{b_{M+1}}{b_M} = \frac{M+1}{M}\cdot \frac{(2M+2)(2M+1)}{4(M+1)^2} = \frac{2M+1}{2M} > 1,
+  \]
+  故 $b_M$ 严格递增。又 $b_4 = 4\binom{8}{4}/256 = 280/256 > 1$，从而一切 $M \ge 4$ 均满足 $P_{2M} \ge M\binom{2M}{M} > 2^{2M}$。
+\end{itemize}
+最后核验引理~\ref{lem:ch5-aks-order}：对 $N \ge 3$（$\ell = \lceil\log_2 N\rceil \ge 2$），置 $B \coloneqq \lfloor 4\ell^2\rfloor$ 与 $L \coloneqq \lceil 9\ell^5\rceil \ge 288 \ge 7$。由于 $\sum_{j=1}^B j = \frac{1}{2}B(B+1) \le 8\ell^4 + 2\ell^2$，乘积 $Q = N\prod_{j=1}^B (N^j - 1)$ 严格小于 $N^{8\ell^4 + 2\ell^2 + 1} \le 2^{8\ell^5 + 2\ell^3 + \ell}$；因 $\ell \ge 2$ 时 $2\ell^3 + \ell < \ell^5$（核验：$\ell = 2$ 时 $18 < 32$），故 $Q < 2^{9\ell^5} \le 2^L \le P_L$，与 $P_L \mid Q$ 产生矛盾。
+\end{solution}

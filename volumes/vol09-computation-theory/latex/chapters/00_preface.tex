@@ -22,7 +22,7 @@
   left=9pt, right=9pt, top=6pt, bottom=6pt,
   before skip=0pt, after skip=8pt
 ]
-  \noindent 计算理论研究有限符号、离散结构与资源受限过程所能表达、构造、验证与隐藏的数学边界：同一个组合对象，在生成函数下显露渐近奇点，在谱图与布尔 Fourier 下显露扩张与敏感性，在可计算性与复杂性下划出可判定、可高效求证与可加密的界线（一阶逻辑与不完备性已按 ADR-0001 迁入卷二，数论分解与格基约简已迁入卷六）。本卷沿“\textbf{计数与解析组合 $\to$ 极值概率与谱分析 $\to$ 组合优化与博弈 $\to$ 形式语言与可计算性 $\to$ 复杂度与量子信息 $\to$ 代数编码与现代密码}”组织六编 19 章，综合 29 部开放获取原著，并为每章配以零外部依赖的 Rust 2021 与 Python（NumPy / SciPy）可运行算法镜像。作为《超级数学》第九卷，本书向上调用前卷的类型半环、复分析留数、群环有限域、数论算法与谱理论；全部原典出处与跨卷接口集中于附录~B。
+  \noindent 计算理论研究有限符号、离散结构与资源受限过程所能表达、构造、验证与隐藏的数学边界：同一个组合对象，在生成函数下显露渐近奇点，在谱图与布尔 Fourier 下显露扩张与敏感性，在可计算性与复杂性下划出可判定、可高效求证与可加密的界线（一阶逻辑与不完备性已按 ADR-0001 迁入卷二，数论分解与格基约简已迁入卷六）。本卷沿“\textbf{计数与解析组合 $\to$ 极值概率与谱分析 $\to$ 组合优化与博弈 $\to$ 形式语言与可计算性 $\to$ 复杂度与量子信息 $\to$ 代数编码与现代密码 $\to$ 算术电路与张量复杂度}”组织七编 20 章，综合 29 部开放获取原著，并为每章配以零外部依赖的 Rust 2021 与 Python（NumPy / SciPy）可运行算法镜像。作为《超级数学》第九卷，本书向上调用前卷的类型半环、复分析留数、群环有限域、数论算法与谱理论；全部原典出处与跨卷接口集中于附录~B。
 \end{tcolorbox}
 
 % --- 中段双栏编辑网格 ---
@@ -38,6 +38,7 @@
   \item \textbf{形式语言与可计算性（第~10 章）}：以 \textbf{Boaz Barak}（计算理论导论）为主线（一阶逻辑与 G\"odel 不完备定理已迁入卷二·第~1 章）。
   \item \textbf{复杂度谱系与量子信息（第~11--15 章）}：以 \textbf{Arora--Barak}（计算复杂性）、\textbf{Shpilka--Yehudayoff}（算术电路）、\textbf{Justin Thaler}（交互证明与零知识）、\textbf{Ronald de Wolf}、\textbf{John Watrous} 与 \textbf{Daniel Gottesman}（量子计算、量子信息与纠错）为骨架。
   \item \textbf{代数算法、编码与密码（第~16--19 章）}：综合 \textbf{Guruswami--Rudra--Sudan}（编码理论）、\textbf{Boneh--Shoup}（应用密码学）、\textbf{Evans--Kolesnikov--Rosulek}（安全多方计算）与 \textbf{Oded Regev}/\textbf{Chris Peikert}（LWE 与 FHE；素性/分解/Minkowski/LLL 已迁入卷六）。
+  \item \textbf{算术电路与张量复杂度（第~20 章）}：依托 \textbf{Shpilka--Yehudayoff}（算术电路）与算术复杂性分离前沿文献，贯通深度约化、边界秩、矩阵乘法指数 $\omega$ 与 $\cVP\neq\cVNP$ 严格缩短路线。
 \end{itemize}
 
 \subsection*{二、四色卡片与每章结构}
@@ -98,8 +99,8 @@
   \textbf{读者定位} & \textbf{推荐路径} & \textbf{核心收获} \\
   \midrule
   组合、随机与图论 & 第 1--6 章 $\to$ 第 7--8 章 & 生成函数与奇点渐近、极值与概率相变、布尔 Fourier、谱图扩图、网络流与拟阵 \\
-  逻辑、算法与复杂度 & 第 7--11 章 $\to$ 第 12--15 章 & 近似与博弈均衡、一阶完备与不完备性、图灵机、$\cNP/\cPSPACE/\sharpP$、电路与 PCP \\
-  量子、编码与密码 & 第 1、5、15 章 $\to$ 第 16--20 章 & 量子算法与稳定子纠错、NTT 与数论算法、RS/LDPC/Polar 码、零知识证明与格密码 \\
+  逻辑、算法与复杂度 & 第 7--11 章 $\to$ 第 12--15、20 章 & 近似与博弈均衡、自动机与可计算性、图灵机、$\cNP/\cPSPACE/\sharpP$、算术电路与 PCP \\
+  量子、编码与密码 & 第 1、5、15 章 $\to$ 第 16--19 章 & 量子算法与稳定子纠错、NTT 与多项式算法、RS/LDPC/Polar 码、零知识证明与格密码 \\
   \bottomrule
 \end{tabularx}
 

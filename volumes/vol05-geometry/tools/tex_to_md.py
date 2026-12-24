@@ -1217,7 +1217,7 @@ def write_summary(generated: List[Tuple[str, str]]) -> None:
     lines = [
         "# 《超级几何学：流形、曲率、同伦与规范场》目录",
         "",
-        "> 综合 23 部开放获取几何与拓扑经典原著精华，配备 Python（NumPy / SciPy / DEC / TDA）可运行计算镜像及全 120 题完整解答。",
+        "> 综合 25 部开放获取几何与拓扑经典原著精华，配备 Python（NumPy / SciPy / DEC / TDA）可运行计算镜像及全 22 章 132 题完整解答。",
         "",
     ]
     part_headers = {
@@ -1226,6 +1226,7 @@ def write_summary(generated: List[Tuple[str, str]]) -> None:
         "09-fundamental-group-covering-svk.md": "## 第三编：代数拓扑、同伦论与低维拓扑",
         "14-vector-principal-bundles-classifying.md": "## 第四编：纤维丛、规范场与示性类",
         "17-hodge-morse-theory.md": "## 第五编：整体几何综合与计算几何拓扑",
+        "21-floer-homology-fukaya-categories.md": "## 第六编：现代辛拓扑与非交换几何",
         "app-a-glossary.md": "## 附录与索引",
         "solutions.md": "## 独立配套册",
     }

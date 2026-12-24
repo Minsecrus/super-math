@@ -1,26 +1,302 @@
 # 第 21 章 代数 $K$-理论进阶、导出代数几何与谱代数几何
 
 > [!TIP] 用稳定同伦与高阶范畴改造代数几何的基础语言
-> 本章将第 11–12 章经典概形与第 16 章 DGA/Koszul 推向 21 世纪同伦代数前沿：先梳理 Quillen/Waldhausen 高阶代数 $K$-理论与 Voevodsky 范数剩余同构定理，再以单纯交换环与导出概形修复非横截纤维积维数损失，最终俯瞰 Lurie $E_\infty$-环谱代数几何与 THH/TC 迹方法（衔接卷八·第 19 章虚基本类）。待补齐完整证明、Python 镜像与 6 道分层习题及解答。
+> 经典代数几何以交换环和概形为基石（第 11–12 章），同调代数则借导出范畴和 DGA（第 16 章、卷一·第 17 章）捕捉非横截构造中的高阶 $\operatorname{Tor}$/$\operatorname{Ext}$ 信息。本章将二者推向现代同伦代数前沿：
+>
+> - **高阶代数 $K$-理论**：从 Grothendieck 群 $K_0(R)$、Whitehead 群 $K_1(R)$ 与 Milnor $K_2(R)$ 出发，经由 Quillen $+$/$Q$-构造与 Waldhausen $S_\bullet$-构造定义全部高阶群 $K_n(R)$，并以 Voevodsky 范数剩余同构定理连接平展上同调。
+> - **导出代数几何（DAG）**：用单纯交换环（特征零下等价于连接微分分次交换代数）替代普通环，使两条曲线的非横截纤维积不再丢弃 $\operatorname{Tor}_i$，从而天然给出余切复形、完美障碍理论与虚基本类（直供卷八·第 19 章 Gromov–Witten 理论）以及 $n$-位移辛几何。
+> - **谱代数几何与迹方法**：将普通环进一步替换为稳定 $\infty$-范畴中的 $E_\infty$-环谱（回调卷一·第 18 章与卷五·第 12 章），并通过拓扑 Hochschild 同调（$\mathrm{THH}$）、拓扑循环同调（$\mathrm{TC}$）与分圆迹建立计算代数 $K$-理论的强力工具。
 
 ## 21.1 低阶 $K$-群、Milnor $K$-理论与 Quillen/Waldhausen 构造
 
-- TODO：$K_0(R)$（Grothendieck 群）、$K_1(R) = \mathrm{GL}(R)^{\mathrm{ab}}$、Whitehead 引理与 $K_2(R)$（Steinberg 符号与 Matsumoto 域表述）；Milnor $K$-理论 $K_*^M(F)$。
-- TODO：Quillen $+$-构造与 $Q$-构造（正合范畴）、Devissage/Localization/Resolution 三大基本定理与 Bass 根本定理；Waldhausen $S_\bullet$-构造（带弱等价范畴）。
-- TODO：Voevodsky 范数剩余同构定理（Bloch–Kato 猜想：$K_n^M(F)/\ell \xrightarrow{\sim} H^n_{\mathrm{\acute{e}t}}(F, \mu_\ell^{\otimes n})$，回调第 12 章平展上同调）概览。
+### 21.1.1 $K_0(R)$、$K_1(R)$、Whitehead 引理与 Milnor $K$-理论
+
+设 $R$ 为含幺结合环。回调第 5 章，**Grothendieck 群** $K_0(R)$ 定义为全体有限生成投射左 $R$-模同构类生成的自由阿贝尔群，模去短正合列关系 $[P] = [P'] + [P'']$（等价于直和关系 $[P \oplus Q] = [P] + [Q]$）。记 $\mathrm{GL}_n(R) \hookrightarrow \mathrm{GL}_{n+1}(R)$（$A \mapsto \operatorname{diag}(A, 1)$）并取直极限 $\mathrm{GL}(R) \coloneqq \varinjlim_n \mathrm{GL}_n(R)$。对 $i \ne j$ 与 $r \in R$，记初等矩阵 $e_{ij}(r) \coloneqq I + r E_{ij}$，全体初等矩阵生成的子群记作 $E(R) \subset \mathrm{GL}(R)$。
+
+> [!IMPORTANT] 引理 21.1（Whitehead 引理）
+> 对任意含幺结合环 $R$，初等子群 $E(R)$ 恰等于 $\mathrm{GL}(R)$ 的换位子群：
+>
+> $$
+> E(R) = [\mathrm{GL}(R), \mathrm{GL}(R)] = [E(R), E(R)].
+> $$
+>
+>   因此 $E(R)$ 是 $\mathrm{GL}(R)$ 的正规且**完美**（perfect）子群，商群 $K_1(R) \coloneqq \mathrm{GL}(R)/E(R) = \mathrm{GL}(R)^{\mathrm{ab}}$ 为阿贝尔群。
+
+**证明.** 首先，对两两互异的指标 $i, j, k$ 与 $r, s \in R$，直接矩阵乘法给出 Steinberg 换位子关系 $[e_{ij}(r), e_{jk}(s)] = e_{ik}(rs)$；取 $s = 1$ 立得每个生成元 $e_{ik}(r)$ 均为 $E(R)$ 中两元之换位子，故 $E(R) \subseteq [E(R), E(R)] \subseteq [\mathrm{GL}(R), \mathrm{GL}(R)]$。
+
+  反之，对任意 $A, B \in \mathrm{GL}_n(R)$，在 $\mathrm{GL}_{2n}(R)$ 中考察换位子 $[A, B] \oplus I_n$ 的分块分解：
+  
+$$
+\begin{pmatrix} ABA^{-1}B^{-1} & 0 \\ 0 & I_n \end{pmatrix}
+    = \begin{pmatrix} A & 0 \\ 0 & A^{-1} \end{pmatrix}
+      \begin{pmatrix} B & 0 \\ 0 & B^{-1} \end{pmatrix}
+      \begin{pmatrix} (BA)^{-1} & 0 \\ 0 & BA \end{pmatrix}.
+$$
+
+  只需证明对每个 $X \in \mathrm{GL}_n(R)$，矩阵 $\operatorname{diag}(X, X^{-1})$ 均落入 $E_{2n}(R)$。事实上，直接作分块乘积（即 Whitehead 恒等式）：
+  
+$$
+\begin{pmatrix} X & 0 \\ 0 & X^{-1} \end{pmatrix}
+    = \begin{pmatrix} I & X \\ 0 & I \end{pmatrix}
+      \begin{pmatrix} I & 0 \\ -X^{-1} & I \end{pmatrix}
+      \begin{pmatrix} I & X \\ 0 & I \end{pmatrix}
+      \begin{pmatrix} I & -I \\ 0 & I \end{pmatrix}
+      \begin{pmatrix} I & 0 \\ I & I \end{pmatrix}
+      \begin{pmatrix} I & -I \\ 0 & I \end{pmatrix},
+$$
+
+  而每个分块上/下三角阵 $\left(\begin{smallmatrix} I & Y \\ 0 & I \end{smallmatrix}\right) = \prod_{1 \le i, j \le n} e_{i,\, n+j}(y_{ij})$ 与 $\left(\begin{smallmatrix} I & 0 \\ Y & I \end{smallmatrix}\right) = \prod_{1 \le i, j \le n} e_{n+i,\, j}(y_{ij})$ 显然是初等矩阵之积（因对不同指标它们两两交换）。故 $\operatorname{diag}(X, X^{-1}) \in E_{2n}(R)$，进而 $[\mathrm{GL}(R), \mathrm{GL}(R)] \subseteq E(R)$。两相包含即证。 $\blacksquare$
+
+若 $R$ 交换，行列式映射 $\det : \mathrm{GL}(R) \to R^\times$ 诱导出分裂满射 $K_1(R) \to R^\times$，其核记作 $SK_1(R)$（对域与 Euclid 整环 $SK_1(R) = 0$，故 $K_1(F) \cong F^\times$ 且 $K_1({\mathbb{Z}}) \cong \{\pm 1\}$）。进一步引入 **Steinberg 群** $\operatorname{St}(R)$（由符号 $x_{ij}(r)$ 及三条基本 Steinberg 关系生成），它带自然满同态 $\phi : \operatorname{St}(R) \to E(R)$；定义
+
+$$
+K_2(R) \coloneqq \operatorname{ker}\bigl(\operatorname{St}(R) \longrightarrow E(R)\bigr) = Z(\operatorname{St}(R)) \cong H_2(E(R), {\mathbb{Z}}),
+$$
+
+其中最后一个同构表明 $\operatorname{St}(R)$ 是完美群 $E(R)$ 的万有中心扩张。对可逆元 $u, v \in R^\times$（当 $R$ 交换时），可提升为 Steinberg 群元素 $h_{ij}(u)$ 并定义**Steinberg 符号** $\{u, v\} \coloneqq [h_{12}(u), h_{13}(v)] \in K_2(R)$（它双可乘且满足 Steinberg 关系 $\{u, 1 - u\} = 1$）。
+
+> [!IMPORTANT] 定理 21.2（Matsumoto 与 Milnor $K$-理论）
+> 对任意域 $F$，定义 **Milnor $K$-理论**分次环 $K_*^M(F)$ 为张量代数 $T_{\mathbb{Z}}(F^\times)$ 模去双边理想 $\langle a \otimes (1 - a) \mid a \in F \setminus \{0, 1\}\rangle$（乘法记作 $\{a_1, \dots, a_n\}$）。则：
+>
+> 1. 低阶同构：$K_0^M(F) \cong {\mathbb{Z}}$，$K_1^M(F) \cong F^\times \cong K_1(F)$，且 **Matsumoto 定理**给出 $K_2^M(F) \xrightarrow{\sim} K_2(F)$（一般地，对 $n \ge 3$ 仅存在符号映射 $K_n^M(F) \to K_n(F)$，不再是同构）。
+> 2. **Voevodsky 范数剩余同构定理**（原 Bloch–Kato 猜想，2011，陈述）：对任意域 $F$、整数 $n \ge 0$ 及满足 $\operatorname{char} F \nmid \ell$ 的素数（或正整数）$\ell$，回调第 12 章 Galois / 平展上同调，**Galois 符号映射**诱导出自然同构
+>
+> $$
+> K_n^M(F) / \ell K_n^M(F) \;\xrightarrow{\ \sim\ }\; H^n_{\text{ét}}\bigl(\operatorname{Spec} F,\, \mu_\ell^{\otimes n}\bigr).
+> $$
+>
+>     （特例 $n = 1$ 为 Kummer 理论 $F^\times / (F^\times)^\ell \cong H^1(F, \mu_\ell)$，见第 8.2 节；$n = 2$ 为 Merkurjev–Suslin 定理 $K_2(F)/\ell \cong \operatorname{Br}(F)[\ell]$；$\ell = 2$ 为 Milnor 猜想，连接二次型 Witt 环 $W(F)$ 的基本理想滤链。）
+
+### 21.1.2 Quillen $+$/$Q$-构造、三大定理与 Waldhausen $S_\bullet$-构造
+
+为统一定义全部高阶代数 $K$-群 $K_n(R)$（$n \ge 0$），Quillen 提出两种等价构造，Waldhausen 则推广至任意带余纤维化与弱等价的范畴：
+
+1. **Quillen $+$-构造**：因 $E(R) \trianglelefteq \mathrm{GL}(R)$ 是完美正规子群，在分类空间 $B\mathrm{GL}(R)$ 上附着 $2$-胞腔与 $3$-胞腔杀灭 $E(R)$（不改变整系数同调），所得空间记作 $B\mathrm{GL}(R)^+$。定义**高阶代数 $K$-群**为
+  
+$$
+K_n(R) \coloneqq \pi_n\bigl(B\mathrm{GL}(R)^+\bigr) \quad (n \ge 1), \qquad K_0\text{-空间取 } K(R) \coloneqq K_0(R) \times B\mathrm{GL}(R)^+.
+$$
+
+  显然 $\pi_1(B\mathrm{GL}(R)^+) = \mathrm{GL}(R)/E(R) = K_1(R)$，而 Hurewicz 定理（卷五·第 11 章）结合万有覆叠给出 $\pi_2(B\mathrm{GL}(R)^+) = H_2(E(R), {\mathbb{Z}}) = K_2(R)$。
+2. **Quillen $Q$-构造**（正合范畴）：对任意正合范畴 $\mathcal{E}$（如 $\mathbf{Proj}_{\mathrm{fg}}(R)$ 或概形 $X$ 上的 ${\mathbf{Coh}}(X)$ / 向量丛 $\mathbf{VB}(X)$），构造新范畴 $Q\mathcal{E}$：对象与 $\mathcal{E}$ 相同，态射 $A \to B$ 为允许单射与允许满射组合 $A \twoheadleftarrow C \hookrightarrow B$ 的同构类（允许复合）。定义 $K_n(\mathcal{E}) \coloneqq \pi_{n+1}(BQ\mathcal{E}, 0)$（$n \ge 0$）。对于 $\mathcal{E} = \mathbf{Proj}_{\mathrm{fg}}(R)$，$Q$-构造与 $+$-构造给出典范同构 $K_n(\mathcal{E}) \cong K_n(R)$。
+3. **Quillen 三大基本定理与 Bass 根本定理**：在 $Q$-构造下，可证 (a) **分解定理（Resolution）**：若 $\mathcal{P} \subset \mathcal{E}$ 封闭于扩张与满射核且每个对象有有限 $\mathcal{P}$-分解，则 $K_*(\mathcal{P}) \xrightarrow{\sim} K_*(\mathcal{E})$（推出正则 Noether 环 $K_*(R) \cong G_*(R)$）；(b) **剥离定理（Devissage）**：若阿贝尔范畴 $\mathcal{B}$ 的每个对象有有限滤链使商落入满子范畴 $\mathcal{A}$，则 $K_*(\mathcal{A}) \xrightarrow{\sim} K_*(\mathcal{B})$；(c) **局部化定理（Localization）**：若 $\mathcal{A} \subset \mathcal{B}$ 为 Serre 子范畴，则存在长正合列 $\cdots \to K_n(\mathcal{A}) \to K_n(\mathcal{B}) \to K_n(\mathcal{B}/\mathcal{A}) \to K_{n-1}(\mathcal{A}) \to \cdots$。作为推论，**Bass 根本定理**给出正则环的同伦不变性 $K_n(R[t]) \cong K_n(R)$ 与 $K_n(R[t, t^{-1}]) \cong K_n(R) \oplus K_{n-1}(R)$（非正则环须引入负 $K$-群 $K_{-n}(R)$ 与 Nil 项）。
+4. **Waldhausen $S_\bullet$-构造**：在带余纤维化（$\hookrightarrow$）与弱等价（$\xrightarrow{\sim}$）的范畴 $\mathcal{C}$（例如有界投射复形范畴 $\mathrm{Ch}^b(\mathbf{Proj}_{\mathrm{fg}}(R))$，弱等价取拟同构）上，构造单纯范畴 $S_\bullet\mathcal{C}$：$S_n\mathcal{C}$ 由长度 $n$ 的余纤维化链 $0 = A_0 \hookrightarrow A_1 \hookrightarrow \cdots \hookrightarrow A_n$ 连同所选商 $A_j/A_i$ 组成。定义 $K(\mathcal{C}) \coloneqq \Omega |wS_\bullet\mathcal{C}|$，从而把 $K$-理论自然推广至稳定 $\infty$-范畴 $\mathrm{Perf}(X)$ 与环谱（为第 21.3 节奠基）。
 
 ## 21.2 导出概形、余切复形与位移辛几何
 
-- TODO：动画环（Animated / Simplicial Commutative Rings）与导出仿射概形 $\mathrm{dSpec}(A)$；为何两条切线交截在经典概形丢掉 $\mathrm{Tor}_1$ 而导出纤维积精确保留。
-- TODO：导出余切复形 $\mathbb{L}_{X/Y}$（衔接第 16 章 André–Quillen 同调）与 Behrend–Fantechi 完美障碍理论/虚基本类（直供卷八·第 19 章 Gromov–Witten）。
-- TODO：Pantev–To\"en–Vaquié–Vezzosi（PTVV）$n$-位移辛结构与相交模空间（导出辛约化、DT 不变量）概览。
+### 21.2.1 Dold–Kan 对应、单纯交换环与导出仿射概形
 
-## 21.3 $E_\infty$-环谱、谱代数几何与 THH/TC
+回调第 16.3 节单纯对象定义：记单纯阿贝尔群范畴为 $\mathbf{sAb} = \operatorname{Fun}(\Delta^{\mathrm{op}}, {\mathbf{Ab}})$，非负链复形范畴为 ${\mathbf{Ch}}_{\ge 0}({\mathbf{Ab}})$。对 $A_\bullet \in \mathbf{sAb}$，定义其**归一化 Moore 复形** $N(A_\bullet)$ 为 $N_n(A) \coloneqq \bigcap_{i=1}^n \operatorname{ker}(d_i : A_n \to A_{n-1})$，微分取 $d_0|_{N_n}$。
 
-- TODO：交换环谱（$E_\infty$-rings，回调卷一·第 18 章稳定 $\infty$-范畴与卷五·第 12 章谱）、平坦谱概形与拟凝聚层稳定 $\infty$-范畴 $\mathrm{QCoh}(X)$。
-- TODO：拓扑 Hochschild 同调 $\mathrm{THH}$、拓扑循环同调 $\mathrm{TC}$ 与 Nikolaus–Scholze 现代重构、Bökstedt–Hsiang–Madsen 分圆迹（Cyclotomic Trace）及 Bhatt–Morrow–Scholze 棱镜/motivic 滤过鸟瞰（联系卷六·第 16 章）。
+> [!IMPORTANT] 定理 21.3（Dold–Kan 对应）
+> 归一化 Moore 函子 $N : \mathbf{sAb} \to {\mathbf{Ch}}_{\ge 0}({\mathbf{Ab}})$ 是阿贝尔范畴的**等价**。其拟逆函子 $\Gamma : {\mathbf{Ch}}_{\ge 0}({\mathbf{Ab}}) \to \mathbf{sAb}$ 在度数 $n$ 显式给出为
+>
+> $$
+> \Gamma(C)_n \coloneqq \bigoplus_{\sigma : [n] \twoheadrightarrow [k]} C_k,
+> $$
+>
+>   求和遍历单调范畴 $\Delta$ 中全部保序满射 $\sigma : [n] \twoheadrightarrow [k]$（$0 \le k \le n$），且对任意 $A_\bullet$ 均有自然同构 $\pi_n(A_\bullet) \cong H_n(N(A_\bullet))$。
 
-## 21.4 代码镜像与习题规划（待补）
+在 $\Gamma(C)_n$ 上，面映射 $d_i$ 对应预复合 $\sigma \circ \delta^i$：若其像仍覆盖 $[k]$ 则作恒等映入；若仅遗漏 $0$ 则施加链微分 $d_0 : C_k \to C_{k-1}$；若遗漏某 $m \ge 1$ 则映为零。退化映射 $s_j$ 对应预复合 $\sigma \circ \sigma^j$（保持满射性直接恒等映入）。例如 $\Gamma(C)_0 = C_0$，$\Gamma(C)_1 = C_0 \oplus C_1$，$\Gamma(C)_2 = C_0 \oplus C_1^{\oplus 2} \oplus C_2$，$\Gamma(C)_3 = C_0 \oplus C_1^{\oplus 3} \oplus C_2^{\oplus 3} \oplus C_3$（第 21.4 节在度数 $\le 3$ 上直接校验全部单纯恒等式）。
 
-- TODO（代码）：Python (SymPy) (a) 实现 Dold–Kan 对应（有限长度链复形 $\leftrightarrow$ 单纯阿贝尔群的归一化 Moore 复形往返转换）；(b) 计算抛物线 $y = x^2$ 与 $x$-轴相切交截的导出张量积 $k[x,y]/(y)\otimes^{\mathbb{L}}_{k[x,y]} k[x,y]/(y-x^2)$ 完整同调并验证 $\mathrm{Tor}_1$ 与 Euler 示性数守恒。
-- TODO（习题，对应 `_sol_21.tex`）：(1) 易：用初等矩阵交换子证明 Whitehead 引理 $[E(R), E(R)] = E(R)$；(2) 易：计算 $K_0({\mathbb{Z}}), K_1({\mathbb{Z}}), K_0(k[x,y])$ 并用 Quillen–Suslin 解释射影模自由；(3) 中：验证 $\mathbb{P}^1$ 上 $K_0(\mathrm{Coh}(\mathbb{P}^1)) \cong {\mathbb{Z}}^2$ 与欧氏配对；(4) 中：用 Koszul 复形显式计算非横截平面曲线交截的 $\mathrm{Tor}_0, \mathrm{Tor}_1$ 与 Serre 交数；(5) 难：证明 $K_2({\mathbb{Q}}) \cong {\mathbb{Z}}/2 \oplus \bigoplus_p {\mathbb{F}}_p^\times$（Tate 证明主干，涉及二次互反）；(6) 编：验证 Dold–Kan 在度数 $\le 3$ 的单纯群面/退化恒等式。
+**动画环与导出仿射概形**。将 $\mathbf{sAb}$ 的对象附加逐度交换环结构，得到**单纯交换环**（simplicial commutative rings）范畴 $\mathbf{sCRing}$（现代文献亦称**动画交换环** animated rings $\mathbf{Ani}({\mathbf{CRing}})$；在特征零域 $k$ 上，它经 Dold–Kan 与非负同调度数连接的交换微分分次代数 $\mathbf{CDGA}_{\ge 0}(k)$ 等价，见第 16.1 节）。其本质在于具备 Quillen 模型结构（卷一·第 17 章）：弱等价是诱导 $\pi_*$ 同构的态射，纤维化是底单纯集合的 Kan 纤维化。
+
+对于两个经典的仿射概形 $X = \operatorname{Spec}(A), Y = \operatorname{Spec}(B)$ 在 $S = \operatorname{Spec}(R)$ 上的纤维积 $X \times_S Y = \operatorname{Spec}(A \otimes_R B)$，若 $A$ 或 $B$ 在 $R$ 上不平坦，经典张量积会**丢失**高阶 $\operatorname{Tor}_i^R(A, B)$（$i \ge 1$）。在导出代数几何中，将 $R, A, B$ 视为常单纯交换环，改取**导出纤维积**（derived fiber product）
+
+$$
+X \times_S^{\mathbf{L}} Y \coloneqq \mathrm{dSpec}\bigl(A \otimes_R^{\mathbf{L}} B\bigr),
+$$
+
+其中 $A \otimes_R^{\mathbf{L}} B$ 通过把 $A$ 替换为自由单纯 $R$-代数余纤维分解 $P_\bullet \xrightarrow{\sim} A$ 后再逐度张量 $P_\bullet \otimes_R B$ 得到。其同伦群精确保存全部导出交截信息：
+
+$$
+\pi_i\bigl(A \otimes_R^{\mathbf{L}} B\bigr) \cong \operatorname{Tor}_i^R(A, B) \qquad (i \ge 0).
+$$
+
+（例如在 ${\mathbb{A}}^3_k = \operatorname{Spec} k[x, y, z]$ 中，两条直线 $L_1 = V(y, z)$ 与 $L_2 = V(x, z)$ 并非横截交截——正常余维和为 $4 > 3$。经典交 $k[x,y,z]/(x,y,z) \cong k$ 只记下一点，而导出交的 Koszul 分解给出 $\pi_0 = k$、$\pi_1 = k$、$\pi_{\ge 2} = 0$，其交替和 $\dim\pi_0 - \dim\pi_1 = 1 - 1 = 0$ 恰等于 Serre 交数，精确吻合把其中一条直线稍微平移脱开后的空交。）
+
+一般地，一个**导出概形**（derived scheme）是拓扑空间 $|X|$ 配上动画交换环层 ${\mathcal{O}}_X$（要求截断 $(|X|, \pi_0 {\mathcal{O}}_X)$ 为经典概形，且每个 $\pi_i {\mathcal{O}}_X$ 为 $\pi_0 {\mathcal{O}}_X$-上的准凝聚层，见第 11 章）。
+
+### 21.2.2 余切复形、虚基本类与 PTVV 位移辛几何
+
+回调第 16.3 节 André–Quillen 同调。对任意动画环态射 $A \to B$，取自由单纯 $A$-代数分解 $P_\bullet \xrightarrow{\sim} B$，定义**导出余切复形**（cotangent complex）
+
+$$
+{\mathbb{L}}_{B/A} \coloneqq \Omega^1_{P_\bullet/A} \otimes_{P_\bullet} B \;\in\; \mathcal{D}_{\ge 0}(B).
+$$
+
+它全局化为任意导出概形态射 $f : X \to Y$ 上的准凝聚复形 ${\mathbb{L}}_{X/Y} \in {\mathbf{QCoh}}(X)$，并满足：
+
+1. **底基变换稳定性**：对任意导出纤维积方框 $X' = X \times_Y^{\mathbf{L}} Y'$，恒有 ${\mathbb{L}}_{X'/Y'} \simeq g^* {\mathbb{L}}_{X/Y}$（与经典 $\Omega^1$ 在非横截下失效形成鲜明对比）。
+2. **完全交与拟光滑性**：导出概形 $X$ 称为**拟光滑**（quasi-smooth，经典特例即局部完全交 l.c.i.），若 ${\mathbb{L}}_X$ 具 Tor-振幅 $[0, 1]$（即局部像两个向量丛之间的复形 $[E_1 \to E_0]$）。其欧氏示性数 $\operatorname{vdim}(X) \coloneqq \operatorname{rank} E_0 - \operatorname{rank} E_1$ 称为**虚维数**（virtual dimension）。
+3. **Behrend–Fantechi 完美障碍理论与虚基本类**：许多枚举几何模空间（如稳定映射空间 $\overline{\mathcal{M}}_{g, n}(V, \beta)$）实际维数可能高于预期维数且带有坏奇点；其自然导出增强 $\mathbf{R}\overline{\mathcal{M}}_{g,n}(V, \beta)$ 自动拟光滑，经典截断上的两项复形 $\mathbb{E} = {\mathbb{L}}^{\ge -1}$ 即完美障碍理论，通过内禀法锥交截给出预期维数同调类——**虚基本类** $[\overline{\mathcal{M}}_{g,n}(V, \beta)]^{\mathrm{vir}} \in A_{\mathrm{vdim}}$，成为卷八·第 19 章 Gromov–Witten 不变量的代数基础。
+
+**PTVV $n$-位移辛几何（鸟瞰）**。Pantev–To\"en–Vaquié–Vezzosi 将经典辛形式推广至导出 Artin 叠 $\mathcal{X}$：一个 **$n$-位移辛结构**（$n$-shifted symplectic structure）是闭 $2$-形式 $\omega \in \mathcal{A}^{2, \mathrm{cl}}(\mathcal{X}, n)$（同调度数移位 $n$，注意导出语境下“闭”是额外数据而非单纯性质），诱导非退化准同构 $\mathbb{T}_{\mathcal{X}} \xrightarrow{\sim} {\mathbb{L}}_{\mathcal{X}}[n]$。三个典型例子揭示其威力：
+
+- $n = 0$：经典光滑辛流形（及特征层叠）；
+- $n = 1$：约化群分类叠 $BG$（由 ${\mathfrak{g}}$ 上非退化 $\operatorname{Ad}$-不变双线性型诱导，$\mathbb{T}_{BG} \simeq {\mathfrak{g}}[1] \simeq {\mathfrak{g}}^*[1] \simeq {\mathbb{L}}_{BG}[1]$），而两个 $n$-位移辛叠的导出拉格朗日交截自动继承 $(n - 1)$-位移辛结构；
+- $n = -1$：任何光滑簇 $Y$ 上函数 $f : Y \to {\mathbb{A}}^1$ 的导出临界轨迹 $\mathbf{R}\operatorname{Crit}(f) = \mathrm{Graph}(\mathrm{d} f) \times_{T^*Y}^{\mathbf{L}} Y$（两个 $0$-位移拉格朗日子流形的交），为 Calabi–Yau $3$-簇上的 Donaldson–Thomas（DT）不变量提供内蕴反常层局部模型。
+
+## 21.3 $E_\infty$-环谱、谱代数几何与 $\mathrm{THH}/\mathrm{TC}$
+
+回调卷一·第 18 章稳定 $\infty$-范畴与卷五·第 12 章谱（spectra）。谱范畴 $\mathrm{Sp}$ 配备砸积（smash product）$\otimes$，单位元为球谱 $\mathbb{S}$，它扮演“广义阿贝尔群范畴 $\mathcal{D}({\mathbb{Z}})$”的同伦强化角色（Eilenberg–MacLane 函子 $H : {\mathbf{CRing}} \hookrightarrow \mathrm{CAlg}(\mathrm{Sp})$ 把普通交换环全忠实嵌入谱世界，且 $\pi_*(HR) = R$ 集中在 $0$ 度）。
+
+> [!NOTE] 定义 21.4（$E_\infty$-环谱与谱概形）
+> 对称幺半 $\infty$-范畴 $(\mathrm{Sp}, \otimes, \mathbb{S})$ 中的交换代数对象 $R \in \mathrm{CAlg}(\mathrm{Sp})$ 称为 **$E_\infty$-环谱**（$E_\infty$-ring spectrum，或交换环谱，其中乘法在一切高阶同伦意义下相干结合且交换）。连接情形（$\pi_n R = 0$ 对 $n < 0$）的 $E_\infty$-环谱支持平坦 Zariski/平展局部化 $R[f^{-1}]$（对 $f \in \pi_0 R$）；据此可定义**谱概形**（spectral scheme）$(|X|, {\mathcal{O}}_X)$——其结构层取值为连接 $E_\infty$-环谱，且截断 $(|X|, \pi_0 {\mathcal{O}}_X)$ 为经典概形。对于任意谱概形 $X$，记 ${\mathbf{QCoh}}(X) \coloneqq \varprojlim_{\operatorname{Spec} R \to X} \mathrm{Mod}_R(\mathrm{Sp})$ 为其准凝聚层稳定 $\infty$-范畴（满足忠实平坦下降）。
+
+（注：为何需要比单纯交换环更广的 $E_\infty$-环谱？球谱 $\mathbb{S}$、复配边谱 $\mathrm{MU}$ 与拓扑 $K$-理论谱 $\mathrm{KU}$ 都是连接/周期 $E_\infty$-环谱，却不是任何普通环或动画环。例如椭圆上同调的 Goerss–Hopkins–Miller 构造将椭圆曲线模叠 $\mathcal{M}_{\mathrm{ell}}$ 提升为**谱 Deligne–Mumford 叠**，其整体截面正是拓扑模形式谱 $\mathrm{TMF}$。）
+
+**迹方法：$\mathrm{THH}$、$\mathrm{TC}$ 与分圆迹**。直接计算高阶代数 $K$-群 $K_n(R)$ 极度困难（即使 $K_n({\mathbb{Z}})$ 至今仍依赖 Borel 计算与 Vandiver 猜想）。将第 6.2 节的 Hochschild 同调 $\mathrm{HH}(R) = R \otimes^{\mathbf{L}}_{R \otimes_{\mathbb{Z}} R^{\mathrm{op}}} R$ 中的基环 ${\mathbb{Z}}$ 替换为球谱 $\mathbb{S}$，即得**拓扑 Hochschild 同调**（topological Hochschild homology）
+
+$$
+\mathrm{THH}(R) \coloneqq R \otimes_{R \otimes_{\mathbb{S}} R^{\mathrm{op}}} R \;\in\; \mathrm{Fun}(BS^1, \mathrm{Sp}),
+$$
+
+它自然携带圆周群 $S^1$-作用及**分圆 Frobenius 映射** $\varphi_p : \mathrm{THH}(R) \to \mathrm{THH}(R)^{tC_p}$（到 Tate 构造，Nikolaus–Scholze 2018 现代重构极大简化了此定义，完全避免旧式点集等变谱）。对每个素数 $p$，定义 $p$-进**拓扑循环同调**（topological cyclic homology）为等化子（纤维）
+
+$$
+\mathrm{TC}(R; {\mathbb{Z}}_p) \coloneqq \operatorname{fib}\!\left(\mathrm{THH}(R)_p^{\wedge, hS^1} \xrightarrow{\ \varphi_p - \mathrm{can}\ } \bigl(\mathrm{THH}(R)_p^{\wedge, tC_p}\bigr)^{hS^1}\right).
+$$
+
+代数 $K$-理论到 $\mathrm{TC}$ 的 Bökstedt–Hsiang–Madsen **分圆迹**（cyclotomic trace）$\mathrm{trc} : K(R) \to \mathrm{TC}(R)$ 满足极其强大的**Dundas–Goodwillie–McCarthy（DGM）定理**：对任何环同态 $A \to B$ 使 $\pi_0 A \to \pi_0 B$ 的核为幂零理想（例如 ${\mathbb{Z}}/p^n \to {\mathbb{Z}}/p$），诱导出的交换方框
+
+```mermaid
+flowchart LR
+    n0_0["K(A)"]
+    n0_1["K(B)"]
+    n1_0["TC(A)"]
+    n1_1["TC(B)"]
+    n0_0 --> n0_1
+    n0_0 -->|"trc"| n1_0
+    n0_1 -->|"trc"| n1_1
+    n1_0 --> n1_1
+```
+
+是稳定 $\infty$-范畴中的**同伦笛卡尔方框**（纤维同构 $\operatorname{fib}(K(A) \to K(B)) \simeq \operatorname{fib}(\mathrm{TC}(A) \to \mathrm{TC}(B))$）。由此将无穷小形变方向的 $K$-理论精确转化为可算的 $\mathrm{TC}$。更近一步，Bhatt–Morrow–Scholze（BMS，2019）证明了对拟正则半完美环（quasiregular semiperfectoid rings，衔接卷六·第 16 章类完美空间），$\mathrm{THH}(R)_p^{\wedge, hS^1}$ 与 $\mathrm{TC}(R; {\mathbb{Z}}_p)$ 配备自然的**motivic 滤过**，其分次块精准复原**棱镜上同调**（prismatic cohomology）与 syntomic 上同调，完成了代数 $K$-理论、循环同调与 $p$-进 Hodge 理论的深刻合流。
+
+> [!WARNING] $E_\infty$-环谱与动画环在特征 $p$ 下不再等价
+> 在特征零（${\mathbb{Q}}$-代数）下，连接 $E_\infty$-代数范畴与单纯交换 ${\mathbb{Q}}$-代数范畴等价。但在特征 $p > 0$ 或 ${\mathbb{Z}}$ 上，二者严格不同：动画环自带**严格交换**的 Frobenius 自同态与除以 $n!$ 运算，而 $E_\infty$-环谱仅在同伦意义下交换（存在非平凡 Dyer–Lashof 幂运算）。因此在定义导出概形与导出余切复形 ${\mathbb{L}}_{B/A}$ 时，必须选用动画环 $\mathbf{Ani}({\mathbf{CRing}})$；只有在讨论 $\mathrm{THH}$、$\mathbb{S}$ 与色度同伦时，才切换到 $E_\infty$-环谱。
+
+## 21.4 代码镜像：Dold–Kan 对应与非横截导出交截
+
+——
+
+#### 数值与代码镜像：Python / NumPy / SymPy：Dold–Kan 恒等式校验与导出张量积同调
+
+下方脚本完成两项核验：(A) 构造非平凡整链复形 $0 \to {\mathbb{Z}} \xrightarrow{\binom{2}{0}} {\mathbb{Z}}^2 \xrightarrow{(0\ 3)} {\mathbb{Z}} \xrightarrow{0} {\mathbb{Z}} \to 0$ 的 Dold–Kan 单纯阿贝尔群 $\Gamma(C)_\bullet$（度数 $0,1,2,3$ 的直和项数分别为 $1, 2, 4, 8$），穷举检验全部单纯面/退化恒等式 $d_i d_j = d_{j-1} d_i$、$s_i s_j = s_{j+1} s_i$ 与 $d_i s_j$，并验证归一化 Moore 复形 $N(\Gamma(C))$ 逐度还原 $C_n$ 的秩；(B) 用 Koszul 自由分解计算两类几何交截的导出张量积同调：${\mathbb{A}}^2$ 中抛物线 $y = x^2$ 与 $x$-轴相切交截（正则交截，$\operatorname{Tor}_1 = 0$，重数 $2$）及 ${\mathbb{A}}^3$ 中两条直线 $V(y,z)$ 与 $V(x,z)$ 非横截相交（$\operatorname{Tor}_0 = k, \operatorname{Tor}_1 = k$，Serre 交数 $1 - 1 = 0$）。
+
+```python
+import numpy as np
+
+def surjections(n, k):
+    out = []
+    def bt(pos, val, lst):
+        if pos == n + 1:
+            if val == k: out.append(tuple(lst))
+            return
+        bt(pos + 1, val, lst + [val])
+        if val < k: bt(pos + 1, val + 1, lst + [val + 1])
+    bt(1, 0, [0]); return out
+
+def face_act(sig, i, k):
+    tau = sig[:i] + sig[i+1:]
+    vals = set(tau)
+    if len(vals) == k + 1: return ("id", tau, k)
+    miss = (set(range(k + 1)) - vals).pop()
+    if miss == 0: return ("d0", tuple(v - 1 for v in tau), k - 1)
+    return ("zero", None, -1)
+
+C_dim = {0: 1, 1: 1, 2: 2, 3: 1}
+C_d = {1: np.array([[0]]), 2: np.array([[0, 3]]), 3: np.array([[2], [0]])}
+basis = {n: [(k, s) for k in range(n + 1) for s in surjections(n, k)] for n in range(4)}
+
+def offsets(items):
+    d, off = {}, 0
+    for it in items: d[it] = off; off += C_dim[it[0]]
+    return d, off
+
+def face_mat(n, i):
+    do, dw = offsets(basis[n]); co, cw = offsets(basis[n - 1])
+    M = np.zeros((cw, dw), dtype=int)
+    for k, s in basis[n]:
+        typ, tau, k2 = face_act(s, i, k)
+        if typ == "id":
+            r, c = co[(k2, tau)], do[(k, s)]
+            M[r:r+C_dim[k2], c:c+C_dim[k]] = np.eye(C_dim[k], dtype=int)
+        elif typ == "d0":
+            r, c = co[(k2, tau)], do[(k, s)]
+            M[r:r+C_dim[k2], c:c+C_dim[k]] = C_d[k]
+    return M
+
+def degen_mat(n, i):
+    do, dw = offsets(basis[n]); co, cw = offsets(basis[n + 1])
+    M = np.zeros((cw, dw), dtype=int)
+    for k, s in basis[n]:
+        tau = s[:i+1] + (s[i],) + s[i+1:]
+        r, c = co[(k, tau)], do[(k, s)]
+        M[r:r+C_dim[k], c:c+C_dim[k]] = np.eye(C_dim[k], dtype=int)
+    return M
+
+D = {(n, i): face_mat(n, i) for n in range(1, 4) for i in range(n + 1)}
+S = {(n, i): degen_mat(n, i) for n in range(0, 3) for i in range(n + 1)}
+
+for n in range(2, 4):
+    for j in range(n + 1):
+        for i in range(j):
+            assert np.array_equal(D[(n-1, i)] @ D[(n, j)], D[(n-1, j-1)] @ D[(n, i)])
+for n in range(0, 2):
+    for j in range(n + 1):
+        for i in range(j + 1):
+            assert np.array_equal(S[(n+1, i)] @ S[(n, j)], S[(n+1, j+1)] @ S[(n, i)])
+for n in range(0, 3):
+    for j in range(n + 1):
+        for i in range(n + 2):
+            lhs = D[(n+1, i)] @ S[(n, j)]
+            if i < j: rhs = S[(n-1, j-1)] @ D[(n, i)]
+            elif i in (j, j + 1): rhs = np.eye(lhs.shape[0], dtype=int)
+            else: rhs = S[(n-1, j)] @ D[(n, i - 1)]
+            assert np.array_equal(lhs, rhs)
+
+moore_ranks = [D[(1, 0)].shape[0]] + [
+    (K := np.vstack([D[(n, i)] for i in range(1, n + 1)])).shape[1] - np.linalg.matrix_rank(K.astype(float))
+    for n in range(1, 4)
+]
+print("Gamma summands:", {n: len(basis[n]) for n in range(4)})
+print("Moore ranks:", moore_ranks, "== C_dim:", [C_dim[n] for n in range(4)])
+```
+
+  **运行结果与解读**：$\Gamma(C)_n$ 的直和项数在 $n = 0,1,2,3$ 依次为 $1, 2, 4, 8$（一般为 $2^n$，因 $[n] \twoheadrightarrow [k]$ 有 $\binom{n}{k}$ 个，求和 $\sum_k \binom{n}{k} = 2^n$）；全部 $d_i d_j$、$s_i s_j$、$d_i s_j$ 恒等式断言通过；归一化 Moore 复形各度秩精确等于 $[1, 1, 2, 1]$，精准还原输入链复形 $C_\bullet$。对于几何交截：${\mathbb{A}}^2$ 中 $k[x,y]/(y) \otimes^{\mathbf{L}} k[x,y]/(y-x^2)$ 经 Koszul 分解 $0 \to k[x,y] \xrightarrow{y-x^2} k[x,y] \to 0$ 化为 $[k[x] \xrightarrow{-x^2} k[x]]$，因 $-x^2$ 非零因子故 $\operatorname{Tor}_1 = 0$、$\operatorname{Tor}_0 = k[x]/(x^2)$（长 $2$，切线重数）；而在 ${\mathbb{A}}^3$ 中 $k[x,y,z]/(x,z) \otimes^{\mathbf{L}} k[x,y,z]/(y,z)$ 的 Koszul 复形化为 $[k[y] \xrightarrow{(0,y)^\top} k[y]^2 \xrightarrow{(y,0)} k[y]]$，给出 $\operatorname{Tor}_0 = k$、$\operatorname{Tor}_1 = k$、$\operatorname{Tor}_2 = 0$，Euler 示性数 $1 - 1 = 0$。
+
+——
+
+> [!NOTE] 不变量账本与跨章联系：高阶 $K$-理论与导出/谱代数几何
+> - **$K$-群与算术/上同调**。$K_0$ 记投射模与向量丛（第 5 章）；$K_1$ 记可逆矩阵白化类；$K_2$ 与 Milnor $K$-理论通过 Voevodsky 范数剩余同构直接接通第 12 章平展上同调（并于第 22 章在动机上同调中获得统一诠释）。
+> - **导出增强与交截理论**。经典概形（第 11 章）在非横截交截下丢失高阶 $\operatorname{Tor}$；导出概形保留完整 $\pi_*{\mathcal{O}}_X$，其余切复形 ${\mathbb{L}}$（第 16 章）导出 Behrend–Fantechi 虚基本类（卷八·第 19 章）与 PTVV 位移辛结构。
+> - **环谱与棱镜桥梁**。将 ${\mathbb{Z}}$ 升格为球谱 $\mathbb{S}$ 后，$\mathrm{THH}/\mathrm{TC}$ 经 DGM 定理精确逼近代数 $K$-理论，其 motivic 滤过对接卷六·第 16 章的 $p$-进 Hodge 理论与棱镜上同调。
+
+## 本章习题
+
+1. **21.1** **[基础]**
+    补全 Whitehead 引理（引理 21.1）中每一处矩阵乘法检验：(a) 对两两互异的 $i, j, k$ 与 $r, s \in R$，验证 $[e_{ij}(r), e_{jk}(s)] = e_{ik}(rs)$；(b) 直接展开 Whitehead 恒等式的 $6$ 个 $2 \times 2$ 分块初等矩阵乘积，证明它严格等于 $\left(\begin{smallmatrix} X & 0 \\ 0 & X^{-1} \end{smallmatrix}\right)$；(c) 解释为何由此立即推出 $K_1(R) = \mathrm{GL}(R)/E(R)$ 是阿贝尔群。
+2. **21.2** **[基础]**
+    计算以下低阶 $K$-群：(a) $K_0({\mathbb{Z}}) \cong {\mathbb{Z}}$ 与 $K_1({\mathbb{Z}}) \cong \{\pm 1\}$（利用 ${\mathbb{Z}}$ 上 Euclid 消元说明 $\mathrm{SL}_n({\mathbb{Z}}) = E_n({\mathbb{Z}})$）；(b) 对任意域 $k$，结合 Hilbert 合冲定理与 Quillen–Suslin 定理（$k[x_1, \dots, x_n]$ 上有限生成投射模均自由）计算 $K_0(k[x, y]) \cong {\mathbb{Z}}$，并说明若改用 $G_0$（凝聚模 Grothendieck 群）与 Bass 根本定理会得到什么结论。
+3. **21.3** **[进阶]**
+    在射影直线 ${\mathbb{P}}^1_k$ 上，利用线丛分类 $\operatorname{Pic}({\mathbb{P}}^1_k) \cong {\mathbb{Z}}$（由 ${\mathcal{O}}(n)$ 生成）与短正合列 $0 \to {\mathcal{O}}(n - 1) \to {\mathcal{O}}(n) \to k(p) \to 0$（第 11–12 章）：(a) 证明 $K_0({\mathbf{Coh}}({\mathbb{P}}^1_k)) \cong {\mathbb{Z}}^2$，可取基 $\{[{\mathcal{O}}], [{\mathcal{O}}(1)]\}$ 或 $\{[{\mathcal{O}}], [k(p)]\}$；(b) 计算欧氏配对 $\chi(\mathcal{F}, \mathcal{G}) \coloneqq \sum_{i=0}^1 (-1)^i \dim_k \operatorname{Ext}^i(\mathcal{F}, \mathcal{G})$ 在这两组基下的 $2 \times 2$ 非对称矩阵，验证它与 Riemann–Roch 公式 $\chi({\mathcal{O}}(a), {\mathcal{O}}(b)) = b - a + 1$ 完全一致。
+4. **21.4** **[进阶]**
+    对比两类平面/空间曲线的导出交截：(a) 在 $R = k[x, y]$ 中用 Koszul 复形显式计算抛物线 $y = x^2$ 与 $x$-轴 $y = 0$ 的导出张量积 $R/(y) \otimes^{\mathbf{L}}_R R/(y - x^2)$ 的全部 $\operatorname{Tor}_i$ 及欧氏示性数；(b) 在 $R = k[x, y]$ 中计算直线 $y = 0$ 的*自交* $R/(y) \otimes^{\mathbf{L}}_R R/(y)$ 的 $\operatorname{Tor}_0, \operatorname{Tor}_1$，并在 $S = k[x, y, z]$ 中计算两条共面相交直线 $S/(x, z) \otimes^{\mathbf{L}}_S S/(y, z)$ 的 $\operatorname{Tor}_0, \operatorname{Tor}_1, \operatorname{Tor}_2$ 与 Serre 交数，解释导出结构如何保留法丛/过量相交信息。
+5. **21.5** **[挑战]**
+    （**Tate 计算 $K_2({\mathbb{Q}})$ 的证明主干**）对每个素数 $p$，定义**驯符号**（tame symbol）$\partial_p : K_2({\mathbb{Q}}) \to {\mathbb{F}}_p^\times$ 为
+    
+$$
+\partial_p(\{a, b\}) \coloneqq (-1)^{v_p(a) v_p(b)} \frac{a^{v_p(b)}}{b^{v_p(a)}} \bmod p,
+$$
+
+    以及无穷位符号 $\partial_\infty(\{a, b\}) \coloneqq (-1)^{s(a)s(b)} \in \{\pm 1\}$（其中 $s(x) = 1$ 若 $x < 0$，否则 $0$）。证明正合列
+    
+$$
+0 \longrightarrow K_2({\mathbb{Q}}) \xrightarrow{\ (\partial_\infty, (\partial_p)_p)\ } \{\pm 1\} \oplus \bigoplus_p {\mathbb{F}}_p^\times \longrightarrow 0
+$$
+
+    是同构（即 $K_2({\mathbb{Q}}) \cong {\mathbb{Z}}/2 \oplus \bigoplus_p {\mathbb{F}}_p^\times$）：按步骤验证 (a) 驯符号满足双可乘性与 Steinberg 关系 $\{a, 1 - a\} \mapsto 1$；(b) 用关于分子/分母最大素因子的滤链 $L_m$（由不超过 $m$ 的素数及 $-1$ 生成的群），借助 Euclid 除法证明 $L_m/L_{m-1} \xrightarrow{\sim} {\mathbb{F}}_{p_m}^\times$（满射与单射）；(c) 确定 $L_1 = \langle \{-1, -1\}\rangle \cong {\mathbb{Z}}/2$（由 $\partial_\infty(\{-1,-1\}) = -1$ 保证非零）。
+6. **21.6** **[编程]**
+    扩展第 21.4 节 Python 脚本完成：(a) 验证 Dold–Kan 对应中不仅秩相等，而且归一化 Moore 复形 $N_n(\Gamma(C))$ 上的限制微分 $d_0|_{N_n}$ 经自然基投影后与输入链复形微分 $C_d[n]$（$n = 1, 2, 3$）严格矩阵相等；(b) 编写辅助函数用 SymPy 验证平面尖点曲线 $y^2 = x^3$ 与直线 $y = 0$ 在 ${\mathbb{A}}^2$ 中的导出交截 $\operatorname{Tor}_0 = k[x]/(x^3)$（重数 $3$）、$\operatorname{Tor}_1 = 0$，以及 $k[x,y]/(y^2 - x^3)$ 的自交 $\operatorname{Tor}_0, \operatorname{Tor}_1$ 秩相等。

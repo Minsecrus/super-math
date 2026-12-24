@@ -171,3 +171,33 @@ check(f, 23)
 
   于是对每个可用的素数，$\bar f$ 都至少有两个因子，而 $f$ 在 $\Z[x]$ 中不可约：模 $p$ 的因子个数不能直接给出整系数分解，提升后的单个因子（如 $x^2 + 213$）也不是整系数因子，只有逐一试除全部可能的子集并全部失败，才能断定不可约。最后一次运行取 $p = 23$，四个一次因子提升到 $p^k = 23^3$ 后，脚本试除了 $4$ 个单元子集与全部 $6$ 个二元子集（\texttt{tried=10}）；互补的两个二元子集中若有一个对应真因子，另一个也对应真因子，故二元子集实际上试 $3$ 个即可。对 $m$ 个互异素数的平方根之和，其极小多项式模每个可用素数至少有 $2^{m-1}$ 个因子，重组的子集数关于次数是指数的，这是格基约化方法要解决的问题。
 \end{solution}
+
+\begin{solution}[17.6]
+  \textbf{(a)} 记 $J \coloneqq I + (1 - tg) \subseteq S[t]$。若 $h \in I : g^\infty$，则存在 $m \ge 1$ 使 $g^m h \in I$。利用恒等式
+  \[
+    1 - t^m g^m = (1 - tg)\bigl(1 + tg + \cdots + t^{m-1}g^{m-1}\bigr) \in (1 - tg),
+  \]
+  得 $h = t^m(g^m h) + (1 - t^m g^m)h \in I S[t] + (1 - tg) = J$。又 $h \in S$，故 $h \in J \cap S$。
+
+  反之设 $h \in J \cap S$。若 $g = 0$，则 $1 \in J$ 从而 $h \in S = I : 0^\infty$（因 $0^1 h = 0 \in I$），结论平凡。若 $g \ne 0$，写 $h = \sum_{i=1}^r p_i(x, t) f_i(x) + q(x, t)(1 - tg)$，其中 $f_i \in I$ 且 $p_i, q \in S[t]$。在分式环 $S_g$ 中作代换 $t = g^{-1}$，第二项消去，得 $h = \sum_{i=1}^r p_i(x, g^{-1}) f_i(x)$。设 $m$ 为各 $p_i$ 关于 $t$ 的最高次数，两边同乘 $g^m$ 即可消去一切分母，给出 $g^m h = \sum_{i=1}^r \bigl(g^m p_i(x, g^{-1})\bigr) f_i(x) \in I$，即 $h \in I : g^\infty$。
+
+  几何上，当 $k$ 代数闭时，对任意 $p \in V(I) \setminus V(g)$ 与 $h \in I : g^\infty$，存在 $m \ge 1$ 使 $g^m h \in I$，故 $g(p)^m h(p) = 0$；因 $g(p) \ne 0$ 得 $h(p) = 0$，所以 $V(I) \setminus V(g) \subseteq V(I : g^\infty)$，从而 $\overline{V(I) \setminus V(g)} \subseteq V(I : g^\infty)$。反之，若多项式 $f \in S$ 在 $V(I) \setminus V(g)$ 上恒为零，则 $fg$ 在整个 $V(I)$ 上恒为零；由 Hilbert 零点定理（第~9.2 节），存在 $m \ge 1$ 使 $(fg)^m = g^m f^m \in I$，即 $f^m \in I : g^\infty$，故 $f$ 在 $V(I : g^\infty)$ 上恒为零。于是 $V(I : g^\infty) \subseteq \overline{V(I) \setminus V(g)}$，两相包含即得 $V(I : g^\infty) = \overline{V(I) \setminus V(g)}$。
+
+  \textbf{(b)} 对任意 $m \ge 1$，若 $h \in I : g^m$，则 $g^{m+1} h = g(g^m h) \in I$，故 $I : g \subseteq I : g^2 \subseteq \cdots$ 构成 $S$ 中的理想升链。由 Hilbert 基定理（定理~\ref{thm:ch19-hilbert}），$S$ 是 Noether 环，因此存在 $N \ge 1$ 使对一切 $m \ge N$ 皆有 $I : g^m = I : g^N$，从而 $I : g^\infty = I : g^N$。
+
+  \textbf{(c)} 记 $I = (f_1, f_2)$，其中 $f_1 = x^2 y$，$f_2 = xy^2 - x^2$。先计算关于 $x$ 的逐次商（注意 $xy^3 = y f_2 + f_1 \in I$ 且 $x^3 = y f_1 - x f_2 \in I$）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{$I : x$}：显有 $x - y^2 = -f_2/x \in I : x$ 及 $y^3 = (xy^3)/x \in I : x$。反之若 $xh = a f_1 + b f_2$，则 $x \mid (a x^2 y + b(xy^2 - x^2))$，消去 $x$ 得 $h = a xy + b(y^2 - x)$。又 $xy = y(x - y^2) + y^3 \in (x - y^2, y^3)$，故 $I : x = (x - y^2, y^3)$（它已是 lex 下 $x > y$ 的约化 Gr\"obner 基）。
+    \item \emph{$I : x^2$}：由 $x^2 \cdot y = f_1 \in I$ 与 $x^2 \cdot x = x^3 \in I$ 知 $x, y \in I : x^2$；而 $1 \notin I : x^2$（因为 $x^2 \notin I$：$f_1, f_2$ 的每一项次数至少为 $3$）。极大理想 $(x, y)$ 无真上理想，故 $I : x^2 = (x, y)$。
+    \item \emph{$I : x^3$}：因 $x^3 = y f_1 - x f_2 \in I$，立得 $1 \in I : x^3$，故 $I : x^3 = (1)$，此后稳定，于是 $I : x^\infty = (1)$。
+  \end{itemize}
+  再计算关于 $y$ 的逐次商：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{$I : y$}：若 $yh = a x^2 y + b(xy^2 - x^2)$，则 $y \mid bx^2$，故 $y \mid b$，写 $b = y b'$ 得 $h = a x^2 + b'(xy^2 - x^2) \in (x^2, xy^2)$。反之 $y x^2 = f_1 \in I$ 且 $y(xy^2) = xy^3 \in I$，故 $I : y = (x^2, xy^2)$。
+    \item \emph{$I : y^2$}：由 $I : y = (x^2, xy^2)$ 再对 $y$ 取商，若 $yh = a x^2 + b xy^2$，则 $y \mid ax^2$，写 $a = ya'$ 得 $h = a' x^2 + b xy \in (x^2, xy)$；反之 $y^2 x^2 = y f_1 \in I$ 且 $y^2(xy) = xy^3 \in I$，故 $I : y^2 = (x^2, xy)$。
+    \item \emph{$I : y^3$}：因 $xy^3 \in I$ 知 $x \in I : y^3$；另一方面 $I \subseteq (x)$ 且 $y^3 \notin (x)$，对任意 $h \in I : y^3$ 有 $y^3 h \in (x)$，由 $(x)$ 为素理想得 $h \in (x)$。故 $I : y^3 = (x)$，且后续必包含于 $(x)$，因此 $I : y^\infty = (x)$。
+  \end{itemize}
+  用 (a) 验证：在 $k[t, x, y]$ 中取 lex（$t > x > y$）。对 $g = x$，$J_x = (x^2 y, xy^2 - x^2, 1 - tx)$ 中由 $x^3 \in I$ 得 $1 = t^3 x^3 + (1 - t^3 x^3) \in J_x$，故消元理想 $J_x \cap k[x, y] = (1) = I : x^\infty$。对 $g = y$，$J_y = (x^2 y, xy^2 - x^2, 1 - ty)$ 中由 $xy^3 \in I$ 得 $x = t^3(xy^3) + (1 - t^3 y^3)x \in J_y$，从而 $J_y = (x, 1 - ty)$（首单项式 $x$ 与 $ty$ 互素，由乘积判据已构成 Gr\"obner 基），由定理~\ref{thm:ch19-elimination} 得 $J_y \cap k[x, y] = (x) = I : y^\infty$。
+
+  几何验证：方程 $x^2 y = 0$ 与 $x(y^2 - x) = 0$ 若 $x \ne 0$，则 $y = 0$ 继而 $x = 0$，矛盾；故 $V(I) = V(x)$（$y$ 轴，并在原点处带有嵌入分支）。因此 $V(I) \setminus V(x) = \emptyset$，匹配 $I : x^\infty = (1)$；而 $V(I) \setminus V(y) = V(x) \setminus \{(0, 0)\}$ 的 Zariski 闭包仍为 $V(x)$，匹配 $I : y^\infty = (x)$（饱和恰剥离了原点处的嵌入分支）。
+\end{solution}

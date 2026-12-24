@@ -433,7 +433,7 @@ $$
 > - **第 9 章**（STLC / 命题逻辑） $\longleftrightarrow$ 笛卡尔闭范畴（CCC）：类型不依赖项；
 > - **第 16 章第 3 节**（一阶逻辑） $\longleftrightarrow$ Lawvere 超教义（$\exists_f \dashv f^* \dashv \forall_f$ + Beck–Chevalley）：谓词依赖语境，证明坍缩为偏序关系；
 > - **第 16 章第 4 节**（Martin-Löf 依值类型论） $\longleftrightarrow$ LCCC / 分裂 CwF（$\Sigma_f \dashv f^* \dashv \Pi_f$）：证明升格为纤维态射与截面；
-> - **第 18 章**（同伦类型论 HoTT） $\longleftrightarrow$ $(\infty,1)$-Topos：将 $\mathrm{Id}_A(x,y)$ 视作路径空间，类型对应 $\infty$-群胚，单价公理确立“等价即相等”。
+> - **第 18 章**（同伦类型论 HoTT） $\longleftrightarrow$ $(\infty,1)$-Topos：将 $\mathrm{Id}_A(x,y)$ 视作路径空间，类型对应 $\infty$-群胚，单值公理确立“等价即相等”。
 
 ——
 

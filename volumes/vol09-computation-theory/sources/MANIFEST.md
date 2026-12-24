@@ -1,6 +1,6 @@
-# 第五卷《超级计算理论》开放获取原典归档清单（MANIFEST）
+# 第九卷《超级计算理论》开放获取原典归档清单（MANIFEST）
 
-> 说明：为控制 Git 仓库体积并尊重第三方版权边界，`sources/*.pdf` 与 `sources_txt/*.txt` 已加入根目录 `.gitignore`。本清单记录本卷已归档的 **29 部官方开放获取原典**（共 12,166 页，155.0 MB，覆盖全部清单条目并已提取全文索引至 [`../sources_txt/INDEX.md`](../sources_txt/INDEX.md)），便于在任意机器复现本地参考库。
+> 说明：为控制 Git 仓库体积并尊重第三方版权边界，`sources/*.pdf` 与 `sources_txt/*.txt` 已加入根目录 `.gitignore`。本清单记录本卷已归档的 **30 部官方开放获取原典**（29 部主干 + 1 部 ADR-0001 新增，共 12,196 页，155.20 MB，覆盖全部清单条目并已提取全文索引至 [`../sources_txt/INDEX.md`](../sources_txt/INDEX.md)），便于在任意机器复现本地参考库。
 
 ## 已归档主干原典（29 部）
 

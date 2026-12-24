@@ -1,6 +1,6 @@
 # 附录 A 代数学核心术语中英对照与“数学—Lean 4”速查词典
 
-本附录按全卷十编结构汇总代数学核心术语的中英文名称、关键定义或结论，以及对应的 Lean 4 / Mathlib 名称、SymPy 函数与典型反例，便于阅读文献、检索 Mathlib 或编写符号计算脚本时速查。表中 Lean 名称均以 ASCII 形式给出，SymPy 函数名以 `sympy` 1.14 为准。
+本附录按全卷七编结构（第 1–22 章全部完稿；原代数数论、椭圆曲线与模形式术语已解耦迁至卷六·附录 A）汇总代数学核心术语的中英文名称、关键定义或结论，以及对应的 Lean 4 / Mathlib 名称、SymPy 函数与典型反例，便于阅读文献、检索 Mathlib 或编写符号计算脚本时速查。表中 Lean 名称均以 ASCII 形式给出，SymPy 函数名以 `sympy` 1.14 为准。
 
 ## A.1 第一编：线性骨架、群论与表示论（第 1–3 章）
 
@@ -120,12 +120,12 @@
 | 射有限群与 Krull 拓扑 | Profinite Group / Krull Topology | 无限 Galois 对应只对闭子群成立；$\operatorname{Gal}(\bar{\mathbb{F}}_q/{\mathbb{F}}_q) \cong \hat{\mathbb{Z}}$ | 存在指数有限的非闭子群 |
 | 实闭域与 Hilbert 第 17 问题 | Real Closed Field / Hilbert's 17th Problem | $R$ 实闭 $\iff -1 \notin R^2$ 且 $R(\sqrt{-1})$ 代数闭；半正定多项式是有理函数的平方和 | Motzkin 多项式半正定却非多项式平方和 |
 
-## A.4 第四编：交换代数、代数数论与现代代数几何（第 9–13 章）
+## A.4 第四编：交换代数与现代代数几何（第 9–12 章）
 
   
   
   
-**表 A.6：第四编核心术语与“数学—Lean 4 / SymPy”速查表（上：第 9–11 章）**
+**表 A.6：第四编核心术语与“数学—Lean 4 / SymPy”速查表（上：第 9–10 章）**
 
   
 | 中文术语 | English Term | 数学定义 / 关键结论 | Lean 4 / SymPy 速查与反例提示 |
@@ -140,17 +140,11 @@
 | 正则序列与 Koszul 复形 | Regular Sequence / Koszul Complex | 正则序列的 Koszul 复形是 $A/(x)$ 的自由分解 | SymPy：$(x, y, z)$ 正则而 $(xy, xz)$ 不正则 |
 | 深度与 Auslander–Buchsbaum 公式 | Depth / Auslander–Buchsbaum Formula | $\operatorname{depth} M = \min\{i : \operatorname{Ext}^i(\kappa, M) \ne 0\}$；$\operatorname{pd} M + \operatorname{depth} M = \operatorname{depth} A$ | Hilbert 合冲定理：$\operatorname{gl.dim} k[x_1, \dots, x_n] = n$ |
 | 正则局部环与 Cohen–Macaulay 环 | Regular Local Ring / Cohen–Macaulay Ring | 正则 $\iff \operatorname{gl.dim} < \infty$；CM 即 $\operatorname{depth} = \dim$ | $k[x,y,z,w]/((x,y) \cap (z,w))$ 不是 CM |
-| Dedekind 整环 | Dedekind Domain | Noether、整闭、维数 $1$；非零理想唯一分解为素理想之积 | `IsDedekindDomain`；$6 = 2 \cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5})$ |
-| 类群与单位定理 | Class Group / Unit Theorem | Minkowski 界给出 $h_K < \infty$；${\mathcal{O}}_K^\times \cong \mu_K \times {\mathbb{Z}}^{r+s-1}$ | `ClassGroup`；$\operatorname{Cl}({\mathbb{Q}}(\sqrt{-5})) \cong {\mathbb{Z}}/2$ |
-| 连分数、Roth 与 Lindemann–Weierstrass | Continued Fractions / Roth / Lindemann–Weierstrass | 二次无理数连分数周期；Roth：代数无理数仅有有限个 $\|\alpha - p/q\| < q^{-2-\varepsilon}$；互异代数数 $\alpha_i$ 使 $e^{\alpha_i}$ 在 ${\overline{\mathbb{Q}}}$ 上线性无关 | 推出 $e, \pi$ 超越与化圆为方不可解；Thue 方程仅有有限整数解 |
-| Dedekind–Kummer、Hilbert 分歧与循环型 | Dedekind–Kummer / Hilbert Ramification / Cycle-Type | $1 \to I_{\mathfrak{P}} \to D_{\mathfrak{P}} \to \operatorname{Gal}(\kappa_{\mathfrak{P}}/\kappa_{\mathfrak{p}}) \to 1$，$G_0 \trianglerighteq G_1 \trianglerighteq \cdots$ 刻画驯/野分歧；Dedekind：$f \bmod p$ 因子次数给出 $\operatorname{Frob}_{\mathfrak{P}}$ 轮换型 | SymPy `factor_list(f, modulus=p)`；$D_{\mathfrak{P}}$ 恒可解 |
-| $p$ 进数与 Hensel 引理 | $p$-adic Numbers / Hensel's Lemma | $\|f(a)\|_p < \|f'(a)\|_p^2 \Rightarrow$ Newton 迭代收敛到唯一的根 | `PadicInt`；Selmer 三次型局部可解而整体不可解 |
-| Adèle、Idèle、Tate 论文与 Brauer–Manin | Adèles / Idèles / Tate's Thesis / Brauer–Manin | ${\mathbb{A}}_K = \prod'_v (K_v, {\mathcal{O}}_v)$ 局部紧且 ${\mathbb{A}}_K/K, C_K^1$ 紧；Tate 论文以 Adèle Fourier 分析证 $\zeta_K, L(s,\chi)$ 函数方程；$X(K) \subseteq X({\mathbb{A}}_K)^{\operatorname{Br}}$ | Brauer–Manin 障碍解释 Selmer 曲线局部–整体失效；Skorobogatov 曲面表明障碍未必完全 |
 
   
   
   
-**表 A.7：第四编核心术语与“数学—Lean 4 / SymPy”速查表（下：第 12–13 章）**
+**表 A.7：第四编核心术语与“数学—Lean 4 / SymPy”速查表（下：第 11–12 章）**
 
   
 | 中文术语 | English Term | 数学定义 / 关键结论 | Lean 4 / SymPy 速查与反例提示 |
@@ -168,12 +162,12 @@
 | 六函子形式与 Verdier 对偶 | Six-Functor Formalism / Verdier Duality | $\otimes^{\mathbb{L}}, R\mathcal{H}\!\mathit{om}, f^*, Rf_*, Rf_!, f^!$；$Rf_! \dashv f^!$，$\mathbb{D}_X(\mathcal{F}) = R\mathcal{H}\!\mathit{om}(\mathcal{F}, a^!{\mathbb{Q}}_\ell)$，光滑 $d$ 维簇给出 $H^i_c(X)^\vee \cong H^{2d-i}(X, {\mathbb{Q}}_\ell(d))$ | $\mathbb{D}_X$ 保持的自对偶 $t$-结构之心为反常层范畴 |
 | 模空间、DM 叠与 Artin 叠 | Moduli Space / DM and Artin Stacks | 存在非平凡自同构阻碍精细模空间存在；DM 叠有平展图册（有限惯性群），Artin 叠有光滑图册（代数群惯性） | $\mathcal{M}_g$（$g \ge 2$）为 DM 叠，而 $\mathrm{Bun}_G$ 与 $[X/G]$ 为 Artin 叠 |
 
-## A.5 第五编：李理论、约化代数群与量子对称（第 14–16 章）
+## A.5 第五编：李理论、约化代数群与量子对称（第 13–15 章）
 
   
   
   
-**表 A.8：第五编核心术语与“数学—Lean 4 / SymPy”速查表（上：第 14–15 章）**
+**表 A.8：第五编核心术语与“数学—Lean 4 / SymPy”速查表（上：第 13–14 章）**
 
   
 | 中文术语 | English Term | 数学定义 / 关键结论 | Lean 4 / SymPy 速查与反例提示 |
@@ -212,12 +206,12 @@
 | $D$-模与 Riemann–Hilbert 对应 | $D$-Modules / Riemann–Hilbert Correspondence | 光滑簇上微分算子环层 $\mathcal{D}_X$ 的模；Beilinson–Bernstein 局部化连通 $\mathcal{O}$ 与旗簇 $\mathcal{D}$-模；正则完整 $\mathcal{D}$-模经 $\mathrm{DR}$ 等价于反常层 | 特征簇的维数受 Bernstein 不等式 $\dim \mathrm{Ch}(\mathcal{M}) \ge \dim X$ 控制 |
 | Yang–Baxter 方程与 Jones 多项式 | Yang–Baxter Equation / Jones Polynomial | $R_{12}R_{13}R_{23} = R_{23}R_{13}R_{12}$；辫群表示经 Markov 迹给出纽结不变量 | SymPy 验证 YBE；三叶结 $t + t^3 - t^4$ |
 
-## A.6 第六编：同伦代数、算术几何与计算形式化前沿（第 17–20 章）
+## A.6 第六编：同伦代数、计算代数与形式化前沿（第 16–18 章）
 
   
   
   
-**表 A.10：第六编核心术语与“数学—Lean 4 / SymPy”速查表（上：第 17–18 章）**
+**表 A.10：第六编核心术语与“数学—Lean 4 / SymPy”速查表（上：第 16 章）**
 
   
 | 中文术语 | English Term | 数学定义 / 关键结论 | Lean 4 / SymPy 速查与反例提示 |
@@ -229,17 +223,11 @@
 | 算畴的 Koszul 对偶 | Koszul Duality of Operads | $\mathrm{Com}^! = \mathrm{Lie}$，$\mathrm{Ass}^! = \mathrm{Ass}$ | 卷一·第 14 章算畴 |
 | 余切复形与 André–Quillen 同调 | Cotangent Complex / André–Quillen Homology | $H_0({\mathbb{L}}_{B/A}) = \Omega_{B/A}$；光滑 $\iff {\mathbb{L}}_{B/A}$ 拟同构于投射模 $\Omega_{B/A}$ | 完全交：${\mathbb{L}} \simeq [I/I^2 \to \Omega_P \otimes B]$ |
 | 导出代数几何与导出概形 | Derived Algebraic Geometry / Derived Scheme | 以单纯交换环（特征 $0$ 为 CDGA）替代普通环定义导出仿射概形 $\operatorname{Spec}(A_\bullet)$；导出纤维积保留 $\operatorname{Tor}_i$ 高阶相交信息 | 经典纤维积忽略过量相交，导出结构层 $\pi_i({\mathcal{O}})$ 复原 Serre 交数 |
-| 椭圆曲线群律与 $j$-不变量 | Group Law / $j$-invariant | $E(k) \cong \operatorname{Pic}^0(E)$；$j = 1728 \cdot 4a^3/(4a^3 + 27b^2)$ | $j$ 相同仅说明在 $\bar k$ 上同构（扭曲） |
-| Mordell–Weil 定理与 Hasse 界 | Mordell–Weil Theorem / Hasse Bound | $E(K)$ 有限生成；$\|\#E({\mathbb{F}}_q) - q - 1\| \le 2\sqrt q$ | Python 实现群律并求点的阶 |
-| 阿贝尔簇、复乘与 Faltings 定理 | Abelian Variety / Complex Multiplication / Faltings | 真连通光滑群概形（群律自动交换），复情形为带 Riemann 形式的紧复环面；CM 即 $\operatorname{End}(E) \supsetneq {\mathbb{Z}}$；Faltings：数域上亏格 $g \ge 2$ 曲线仅有有限有理点 | CM 椭圆曲线的 $j$-不变量生成虚二次域的 Hilbert 类域；Faltings 原证依赖 Tate 猜想与 Shafarevich 猜想 |
-| 模形式与 Hecke 算子 | Modular Form / Hecke Operator | 价公式给出 $\dim M_k(\mathrm{SL}_2({\mathbb{Z}}))$；$T_mT_n = \sum_{d \mid (m,n)} d^{k-1}T_{mn/d^2}$ | 权 $2$ 的 Eisenstein 级数不是模形式 |
-| 模性定理与 Langlands 纲领 | Modularity Theorem / Langlands Program | $L(E, s) = L(f, s)$，$f$ 为水平 $N$ 的新形式；$\mathrm{GL}_1$ 情形即 Artin 互反律 | 导子 $11$：$a_p$ 与 $q\prod(1-q^n)^2(1-q^{11n})^2$ 的系数吻合 |
-| Iwasawa、$p$-进 Hodge 与 Shimura 簇 | Iwasawa / $p$-adic Hodge / Shimura Variety | ${\mathbb{Z}}_p$-扩张类群由 $\Lambda \cong {\mathbb{Z}}_p[\![T]\!]$ 模控制，$e_n = \mu p^n + \lambda n + \nu$；Fontaine 周期环与类完美空间倾斜等价；Shimura 簇 $G({\mathbb{Q}})\backslash(X \times G({\mathbb{A}}_{{\mathbb{Q}},f})/K)$ 几何实现 Langlands 对应 | Iwasawa 主猜想将特征理想等同于 $p$-进 $L$-函数；$G = \mathrm{GSp}_{2g}$ 给出 Siegel 模簇 |
 
   
   
   
-**表 A.11：第六编核心术语与“数学—Lean 4 / SymPy”速查表（下：第 19–20 章）**
+**表 A.11：第六编核心术语与“数学—Lean 4 / SymPy”速查表（下：第 17–18 章）**
 
   
 | 中文术语 | English Term | 数学定义 / 关键结论 | Lean 4 / SymPy 速查与反例提示 |
@@ -254,3 +242,23 @@
 | 类型类与代数层级 | Type Class / Algebraic Hierarchy | 结构即依赖记录；实例搜索；`Monoid`、`Group`、`CommRing`、`Field` 逐级扩展 | Lean `class`、`instance`、`extends` |
 | 实例菱形与遗忘继承 | Instance Diamond / Forgetful Inheritance | 两条实例路径须定义相等；把 `nsmul`、`zsmul` 作为结构字段 | `Module R R` 的作用与环乘法定义相等 |
 | 代数自动化策略 | Algebraic Tactics | `ring`：稀疏 Horner 范式与产生证明的规范化；`abel`：整系数线性组合范式；`linear_combination`；`polyrith`：Gröbner 证书 | `decide` 依赖 `Decidable` 实例 |
+
+## A.7 第七编：代数组合、丛代数与高阶代数几何（第 19–22 章）
+
+  
+  
+  
+**表 A.12：第七编核心术语与“数学—SymPy”速查表（第 19–22 章）**
+
+  
+| 中文术语 | English Term | 数学定义 / 关键结论 | SymPy / 组合实现与跨卷接口提示 |
+| --- | --- | --- | --- |
+| 对称函数基与 Hall 内积 | Symmetric Function Bases / Hall Inner Product | $\Lambda = {\mathbb{Z}}[e_1, e_2, \dots]$ 五大基 $m, e, h, p, s$；$\langle h_\lambda, m_\mu\rangle = \langle s_\lambda, s_\mu\rangle = \delta_{\lambda\mu}$；Cauchy 恒等式 $\prod (1 - x_i y_j)^{-1} = \sum s_\lambda(x) s_\lambda(y)$ | 衔接第 3 章 $S_n$ 表示（Frobenius 特征同构）；$s_\lambda = \det(h_{\lambda_i - i + j})$ |
+| RSK 对应与 Schubert 演算 | RSK Correspondence / Schubert Calculus | 非负整矩阵 $\leftrightarrow$ 同形半标准 Young 表对；Grassmannian 上同调基 $\sigma_\lambda \sigma_\mu = \sum c^\nu_{\lambda\mu} \sigma_\nu$；Schubert 多项式 $\mathfrak{S}_w$ | $n \le 6$ 全双射数值检验；$S_3$ Schubert 乘法与 Littlewood–Richardson 系数 |
+| 拟阵 Chow 环与 AHK Hodge 理论 | Matroid Chow Ring / AHK Hodge Theory | $A^*(M) = {\mathbb{R}}[x_F]/(I_{\mathrm{lin}} + I_{\mathrm{quad}})$ 满足 Poincaré 对偶、硬 Lefschetz 与 Hodge–Riemann 关系，推出 Read–Rota 对数凹性 | 均匀拟阵 $U_{3,5}$ 与图拟阵 $M(K_4)$ 特征值符号差检验 |
+| 丛突变、Laurent 现象与 ADE 分类 | Cluster Mutation / Laurent Phenomenon | 种子 $(\mathbf{x}, B)$ 突变满足交换关系；丛变量落入 ${\mathbb{Z}}_{\ge 0}[\mathbf{x}^{\pm 1}]$；有限型连通丛代数恰对应 Dynkin 分类（箭图仅 ADE） | $A_2$ 五周期、$A_3$ 枚举 $84 = 14\times 6$ 有标号种子与 $9$ 个丛变量；$B_2$ 六周期 |
+| KL 多项式与 Soergel 双模 | Kazhdan–Lusztig / Soergel Bimodules | 自对偶基 $\underline{H}_w = H_w + \sum h_{y,w}(v) H_y$，$P_{y,w}(q) = v^{\ell(w)-\ell(y)} h_{y,w}(v^{-1})$；$\operatorname{ch}(B_w) = \underline{H}_w$（Elias–Williamson） | $S_4$ 恰有 $6$ 对非平凡 KL 多项式全等于 $1+q$（对应 $3412, 4231$） |
+| 高阶 $K$-理论与 Whitehead 引理 | Higher $K$-Theory / Whitehead Lemma | $K_1(R) = \mathrm{GL}(R)/E(R)$；$K_2(F)$ 由 Matsumoto 符号刻画；Quillen $+$-与 $Q$-构造给出 $K_n(R)$ | 衔接第 5 章 $K_0/K_1$；Tate 计算 $K_2({\mathbb{Q}})$ 与 Steinberg 符号 |
+| Dold–Kan 与 $E_\infty$-环谱 | Dold–Kan / $E_\infty$-Ring Spectrum | 单纯阿贝尔群与非负链复形等价 $\mathrm{sAb} \simeq \mathrm{Ch}_{\ge 0}({\mathbf{Ab}})$；导出概形与谱概形以 $\mathrm{sCRing}$ 与 $E_\infty$-环谱替代普通环 | 衔接第 16 章同伦代数；Python 校验单纯恒等式与 Moore 复形微商 |
+| 凝缩数学与极端不连通集 | Condensed Mathematics / Extr. Disconnected | $\mathrm{Cond}({\mathbf{Set}})$ 为紧 Hausdorff 空间上的层，由极端不连通射有限集（投射生成元）决定；液态向量空间恢复完备拓扑代数 | 衔接卷一·第 11 章 Topos；${\mathbb{Z}}_5$ Hensel 提升与 $p$-进射有限极限 |
+| 动机上同调与 Grothendieck–Witt 环 | Motivic Cohomology / GW Ring | $\mathbb{A}^1$-同伦论将 $\mathbb{A}^1$ 视为可缩区间；二次型 Grothendieck–Witt 环 $\mathrm{GW}(k)$ 承载 $\mathbb{A}^1$-Euler 示性数与 Bézoutian | 衔接第 1、11–12 章；Fermat 三次曲面 $27$ 条直线 $\mathbb{A}^1$-计数 $15\langle 1\rangle + 12\langle -1\rangle$ |

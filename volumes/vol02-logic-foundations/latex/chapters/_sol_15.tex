@@ -1,0 +1,188 @@
+% _sol_15.tex — 第二卷第 15 章习题全解
+
+\section*{第~15 章\texorpdfstring{\quad}{ }同伦类型论（HoTT）、单值公理与高阶归纳类型}
+
+\begin{solution}[\ref{ex:ch15-1}]
+  \textbf{(a) $\mathrm{isContr}(A)\implies\mathrm{isProp}(A)$}：设 $h=(a, c):\mathrm{isContr}(A)$，其中 $c:\Pi_{x:A}(a=x)$。对任意 $x,y:A$，构造路径 $(c\,x)^{-1}\cdot(c\,y) : x=y$。
+
+  \textbf{(b) $\mathrm{isProp}(A)\implies\mathrm{isSet}(A)$}：设 $h:\Pi_{x,y:A}(x=y)$。为避免路径拼接依赖终点，定义辅助函数 $g(x,y) \coloneqq (h(x,x))^{-1}\cdot h(x,y) : x=y$。对任意 $x,y:A$ 与任意路径 $p:x=y$，我们对 $p$ 作路径归纳（$J$-消去子）证 $p = g(x,y)$：当 $p\equiv\mathrm{refl}_x$ 时，目标化为 $\mathrm{refl}_x = (h(x,x))^{-1}\cdot h(x,x)$，恰由路径左逆律给出。
+  因此对任意两条路径 $p,q:x=y$，均同时满足 $p = g(x,y)$ 与 $q = g(x,y)$，由对称与传递立得 $p = q$（未使用 UIP/K 公理）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-2}]
+  记自由环路空间 $\mathcal{L}(X)\coloneqq\Sigma_{x:X}(x=_X x)$。定义往返映射：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\Phi:(S^1\to X)\to\mathcal{L}(X)$，令 $\Phi(f)\coloneqq\bigl(f(\mathrm{base}),\; \mathrm{ap}_f(\mathrm{loop})\bigr)$；
+    \item $\Psi:\mathcal{L}(X)\to(S^1\to X)$，由 $S^1$ 非依赖递归原理将 $(x,\ell)$ 映射为满足 $\Psi(x,\ell)(\mathrm{base})\equiv x$ 与 $\mathrm{ap}_{\Psi(x,\ell)}(\mathrm{loop})=\ell$ 的函数 $f_{x,\ell}$。
+  \end{itemize}
+  验证互为准逆（由第~15 章等价刻画，准逆即导出等价）：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item $\Phi(\Psi(x,\ell)) = (f_{x,\ell}(\mathrm{base}), \mathrm{ap}_{f_{x,\ell}}(\mathrm{loop})) = (x,\ell)$，直接由 $S^1$-递归计算规则给出。
+    \item 对任意 $f:S^1\to X$，要证 $\Psi(\Phi(f)) = f$，由函数外延性只需对所有 $z:S^1$ 证 $f'(z) = f(z)$（其中 $f'\coloneqq\Psi(f(\mathrm{base}), \mathrm{ap}_f(\mathrm{loop}))$）。施 $S^1$-归纳：在 $\mathrm{base}$ 处有 $f'(\mathrm{base})\equiv f(\mathrm{base})$，取 $\mathrm{refl}_{f(\mathrm{base})}$；沿 $\mathrm{loop}$ 需证 $\mathrm{transport}^{z\mapsto f'(z)=f(z)}(\mathrm{loop}, \mathrm{refl}) = \mathrm{refl}$，其等价条件为 $\mathrm{ap}_{f'}(\mathrm{loop}) = \mathrm{ap}_f(\mathrm{loop})$，而按 $f'$ 定义此等式恰成立。
+  \end{enumerate}
+  故 $(S^1\to X)\simeq\Sigma_{x:X}(x=_X x)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-3}]
+  由单值公理 $\mathrm{UA}$，有等价 $(\mathrm{Bool}=_{\mathcal{U}}\mathrm{Bool})\simeq(\mathrm{Bool}\simeq\mathrm{Bool})$。先分类所有等价 $e=(f,\text{isEq}):\mathrm{Bool}\simeq\mathrm{Bool}$：对 $f(\mathrm{true})$ 与 $f(\mathrm{false})$ 作 $\mathrm{Bool}$ 穷举分析（共 $4$ 种可能）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $f(\mathrm{true})=f(\mathrm{false})=\mathrm{true}$：因 $f$ 是等价（单射），推出 $\mathrm{true}=\mathrm{false}$，导出空类型 $\bot$；
+    \item 若 $f(\mathrm{true})=f(\mathrm{false})=\mathrm{false}$：同理导出 $\bot$；
+    \item 若 $f(\mathrm{true})=\mathrm{true}, f(\mathrm{false})=\mathrm{false}$：由函数外延性及 $\mathrm{isProp}(\mathrm{isEquiv}(f))$ 得 $e = \mathrm{idEquiv}$；
+    \item 若 $f(\mathrm{true})=\mathrm{false}, f(\mathrm{false})=\mathrm{true}$：同理得 $e = \mathrm{notEquiv}$。
+  \end{itemize}
+  于是 $\mathrm{Bool}=_{\mathcal{U}}\mathrm{Bool}$ 中的任意元素皆等于 $\mathrm{refl}_{\mathrm{Bool}} = \mathrm{ua}(\mathrm{idEquiv})$ 或 $\mathrm{ua}(\mathrm{notEquiv})$。二者严格不等：反设 $\mathrm{refl}_{\mathrm{Bool}} = \mathrm{ua}(\mathrm{notEquiv})$，将 $\mathrm{transport}^{\mathrm{id}}(-, \mathrm{true})$ 作用两端，左端得 $\mathrm{true}$，右端由 $\mathrm{UA}$ 计算规则得 $\mathrm{not}(\mathrm{true})\equiv\mathrm{false}$，推出 $\mathrm{true}=\mathrm{false}$，矛盾。
+
+  若 $\mathcal{U}$ 是 $0$-类型（集合），则按定义对任意两路径 $p,q:\mathrm{Bool}=\mathrm{Bool}$ 皆应有 $p=q$，与 $\mathrm{refl}_{\mathrm{Bool}}\neq\mathrm{ua}(\mathrm{notEquiv})$ 直接矛盾。因此 $\neg\mathrm{isSet}(\mathcal{U})$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-4}]
+  回忆 $\mathrm{Code}:S^1\to\mathcal{U}$ 满足 $\mathrm{Code}(\mathrm{base})\equiv\Z$ 与 $\mathrm{ap}_{\mathrm{Code}}(\mathrm{loop})=\mathrm{ua}(\mathrm{succEquiv})$，其中 $\mathrm{succEquiv}(n)=n+1$。因此由 $\mathrm{UA}$ 计算规则有：
+  \[
+    \mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}, n) = n+1,\qquad
+    \mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^{-1}, n) = n-1.
+  \]
+  先定义 $\mathrm{loop}^n : \mathrm{base}=_{S^1}\mathrm{base}$（$n\in\Z$）：$\mathrm{loop}^0\equiv\mathrm{refl}_{\mathrm{base}}$，$\mathrm{loop}^{k+1}\equiv\mathrm{loop}^k\cdot\mathrm{loop}$，$\mathrm{loop}^{-(k+1)}\equiv\mathrm{loop}^{-k}\cdot\mathrm{loop}^{-1}$。按整数情形归纳易验 $\mathrm{loop}^n\cdot\mathrm{loop}=\mathrm{loop}^{n+1}$ 与 $\mathrm{loop}^{n-1}\cdot\mathrm{loop}=\mathrm{loop}^n$（对所有 $n\in\Z$）。
+
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{$\mathrm{decode}$ 的相干性}：需沿 $\mathrm{loop}$ 验证依赖路径等式
+    \[
+      \mathrm{transport}^{x\mapsto \mathrm{Code}(x)\to(\mathrm{base}=x)}\bigl(\mathrm{loop},\; \mathrm{loop}^{(-)}\bigr) \;=\; \mathrm{loop}^{(-)}.
+    \]
+    按函数类型输运公式，左端在 $n\in\Z$ 处等于 $\mathrm{transport}^{\mathrm{base}=-}\bigl(\mathrm{loop},\; \mathrm{loop}^{\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^{-1}, n)}\bigr) = \mathrm{loop}^{n-1}\cdot\mathrm{loop}$。此恰等于 $\mathrm{loop}^n$，再由函数外延性完成相干性检验。
+    \item \textbf{左逆 $\mathrm{decode}(x,\mathrm{encode}(x,p)) = p$}：对路径 $p:\mathrm{base}=x$ 作 $J$-路径归纳。当 $x\equiv\mathrm{base}$ 且 $p\equiv\mathrm{refl}_{\mathrm{base}}$ 时：
+    \[
+      \mathrm{decode}\bigl(\mathrm{base},\; \mathrm{transport}^{\mathrm{Code}}(\mathrm{refl}_{\mathrm{base}}, 0)\bigr)
+      \;\equiv\; \mathrm{decode}(\mathrm{base}, 0) \;\equiv\; \mathrm{loop}^0 \;\equiv\; \mathrm{refl}_{\mathrm{base}}.
+    \]
+    \item \textbf{右逆 $\mathrm{encode}(\mathrm{base},\mathrm{decode}(\mathrm{base},n)) = n$}：即证 $\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^n, 0) = n$。对 $n\in\Z$ 分正负归纳：
+    \begin{itemize}[leftmargin=1.4em]
+      \item $n=0$：$\mathrm{transport}^{\mathrm{Code}}(\mathrm{refl}, 0)\equiv 0$；
+      \item $n=k+1$（$k\ge 0$）：$\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^k\cdot\mathrm{loop}, 0) = \mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}, \mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^k, 0)) = \mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}, k) = k+1$；
+      \item $n=-(k+1)$（$k\ge 0$）：同理利用 $\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^{-1}, m)=m-1$ 归纳得 $-k-1$。
+    \end{itemize}
+  \end{enumerate}
+  综上 $(\mathrm{base}=_{S^1}\mathrm{base}) \simeq \Z$，因 $\Z$ 是 $0$-集合，故 $\pi_1(S^1,\mathrm{base})\simeq\Z$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-5}]
+  \textbf{引理（弱常数函数法）}：若对每个 $x,y:A$ 均存在映射 $f_{x,y}:(x=y)\to(x=y)$ 满足\emph{弱常数性} $\forall p,q:x=y,\; f_{x,y}(p)=f_{x,y}(q)$，则 $\mathrm{isSet}(A)$。
+  \emph{引理证明}：固定 $x:A$，构造辅助函数 $g(x,y,p)\coloneqq (f_{x,x}(\mathrm{refl}_x))^{-1}\cdot f_{x,y}(p) : x=y$。对任意路径 $p:x=y$ 施 $J$-路径归纳：当 $p\equiv\mathrm{refl}_x$ 时，目标化为 $\mathrm{refl}_x = (f_{x,x}(\mathrm{refl}_x))^{-1}\cdot f_{x,x}(\mathrm{refl}_x)$，由路径左逆律成立。于是对任意 $p,q:x=y$：
+  \[
+    p \;=\; (f_{x,x}(\mathrm{refl}_x))^{-1}\cdot f_{x,y}(p)
+      \;=\; (f_{x,x}(\mathrm{refl}_x))^{-1}\cdot f_{x,y}(q)
+      \;=\; q
+  \]
+  （中间等号正用了弱常数性 $f_{x,y}(p)=f_{x,y}(q)$）。
+
+  \textbf{主定理证明}：设 $d:\Pi_{x,y:A}\bigl((x=y)+\neg(x=y)\bigr)$ 为可判定相等证据。对任意 $x,y:A$，按 $d(x,y)$ 定义 $f_{x,y}:(x=y)\to(x=y)$：
+  \[
+    f_{x,y}(p) \;\coloneqq\; \begin{cases}
+      p_0, & \text{若 } d(x,y) = \mathrm{inl}(p_0), \\
+      \mathrm{absurd}(h(p)), & \text{若 } d(x,y) = \mathrm{inr}(h).
+    \end{cases}
+  \]
+  验证弱常数性：固定 $x,y$ 并对 $d(x,y)$ 分两种情形讨论：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $d(x,y)=\mathrm{inl}(p_0)$，则对一切 $p,q:x=y$ 均有 $f_{x,y}(p)\equiv p_0 \equiv f_{x,y}(q)$，取 $\mathrm{refl}_{p_0}$；
+    \item 若 $d(x,y)=\mathrm{inr}(h)$（即 $h:(x=y)\to\bot$），给定任意 $p:x=y$ 立得 $h(p):\bot$，由爆炸原理得一切等式 $f_{x,y}(p)=f_{x,y}(q)$。
+  \end{itemize}
+  调用上述引理即证 $\mathrm{isSet}(A)$（全过程未用任何 K-公理/UIP，纯属内涵 MLTT 定理）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-6}]
+  下面给出基于 \texttt{Type u} 证明相关路径类型 \texttt{Path}（完全不使用 \texttt{Eq}、\texttt{Subsingleton.elim} 或 UIP）的 Lean~4 \texttt{eckmann\_hilton} 与 \texttt{prop\_is\_set} 完整证明（已通过 \texttt{leanprover/lean4:v4.37.0-rc2} 编译核验，零公理依赖），并附 Cubical Agda 风格 $S^1$ 编码--解码对照代码。
+\begin{leancode}
+-- Pure proof-relevant HoTT proof of Eckmann-Hilton + prop->set (no sorry, no UIP, no Eq)
+namespace HoTTProofs
+
+inductive Path {A : Type u} : A -> A -> Type u where
+  | refl (a : A) : Path a a
+
+def Path.symm {A : Type u} {a b : A} : Path a b -> Path b a
+  | .refl _ => .refl _
+
+def Path.trans {A : Type u} {a b c : A} : Path a b -> Path b c -> Path a c
+  | .refl _, q => q
+
+def Path.ap {A : Type u} {B : Type v} (f : A -> B) {a b : A} :
+    Path a b -> Path (f a) (f b)
+  | .refl _ => .refl _
+
+def Path.inv_left {A : Type u} {a b : A} : (p : Path a b) -> Path (.refl b) (p.symm.trans p)
+  | .refl _ => .refl _
+
+def runit {A : Type u} {a b : A} : (r : Path a b) -> Path (Path.trans r (.refl b)) r
+  | .refl _ => .refl _
+
+def lunit {A : Type u} {a b : A} : (r : Path a b) -> Path (Path.trans (.refl a) r) r
+  | .refl _ => .refl _
+
+def nat_r {A : Type u} {a b : A} {r1 r2 : Path a b}
+    (p : Path r1 r2) :
+    Path (Path.trans (Path.symm (runit r1))
+            (Path.trans (Path.ap (fun r => Path.trans r (.refl b)) p) (runit r2))) p := by
+  cases p
+  cases r1
+  exact .refl _
+
+def nat_l {A : Type u} {a b : A} {s1 s2 : Path a b}
+    (q : Path s1 s2) :
+    Path (Path.trans (Path.symm (lunit s1))
+            (Path.trans (Path.ap (fun s => Path.trans (.refl a) s) q) (lunit s2))) q := by
+  cases q
+  cases s1
+  exact .refl _
+
+def interchange {A : Type u} {a b c : A} {r1 r2 : Path a b} {s1 s2 : Path b c}
+    (p : Path r1 r2) (q : Path s1 s2) :
+    Path (Path.trans (Path.ap (fun r => Path.trans r s1) p) (Path.ap (fun s => Path.trans r2 s) q))
+         (Path.trans (Path.ap (fun s => Path.trans r1 s) q) (Path.ap (fun r => Path.trans r s2) p)) := by
+  cases p
+  cases q
+  exact .refl _
+
+def rewrite_comm {A : Type u} {a : A}
+    {x1 x2 y1 y2 : Path (Path.refl a) (Path.refl a)}
+    (hx : Path x1 x2) (hy : Path y1 y2)
+    (h : Path (Path.trans x1 y1) (Path.trans y1 x1)) :
+    Path (Path.trans x2 y2) (Path.trans y2 x2) := by
+  cases hx
+  cases hy
+  exact h
+
+def eckmann_hilton {A : Type u} {a : A}
+    (alpha beta : Path (Path.refl a) (Path.refl a)) :
+    Path (Path.trans alpha beta) (Path.trans beta alpha) :=
+  let ha : Path (Path.ap (fun r => Path.trans r (.refl a)) alpha) alpha :=
+    Path.trans (Path.symm (runit _)) (nat_r alpha)
+  let hb : Path (Path.ap (fun s => Path.trans (.refl a) s) beta) beta :=
+    Path.trans (Path.symm (runit _)) (nat_l beta)
+  rewrite_comm ha hb (interchange alpha beta)
+
+-- Also verify isProp -> isSet without UIP
+def prop_is_set {A : Type u} (h : forall x y : A, Path x y)
+    {x y : A} (p q : Path x y) : Path p q :=
+  let rec aux {z w : A} (r : Path z w) :
+      Path r (Path.trans (Path.symm (h z z)) (h z w)) := by
+    cases r
+    exact Path.inv_left (h _ _)
+  Path.trans (aux p) (Path.symm (aux q))
+
+#print axioms eckmann_hilton
+#print axioms prop_is_set
+
+end HoTTProofs
+\end{leancode}
+  对照 Cubical Agda 风格（此处作伪代码展示区间变元 \texttt{i : I} 与 \texttt{ua} 计算）：
+\begin{leancode}
+-- Cubical Agda style sketch (not Lean syntax; conceptual comparison only)
+-- data S1 where base : S1; loop : base == base
+-- helix : S1 -> Type
+-- helix base = Int
+-- helix (loop i) = ua sucEquiv i
+-- encode (x : S1) (p : base == x) = transp (fun i => helix (p i)) i0 (pos 0)
+-- Under Cubical TT, encode base (loop . loop . loop) reduces strictly to (pos 3)
+\end{leancode}
+  说明：在 Lean~4 中显式定义 \texttt{Type u} 值的归纳路径类型 \texttt{Path} 后，\texttt{cases} 直接对端点与路径作归纳即可给出无 UIP、零公理的 Eckmann--Hilton 与 $\mathrm{isProp}\Rightarrow\mathrm{isSet}$ 证明；而在 Cubical 类型论中，区间变元 \texttt{i : I} 使 \texttt{transp} 沿 \texttt{ua} 直接完成计算归约，恢复了闭自然数项的规范性。
+\end{solution}

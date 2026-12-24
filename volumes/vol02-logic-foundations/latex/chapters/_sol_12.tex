@@ -1,0 +1,185 @@
+% _sol_12.tex — 第二卷第 12 章习题全解
+
+\section*{第~12 章\texorpdfstring{\quad}{ }序数分析、Gentzen 相容性证明与证明挖掘}
+
+\begin{solution}[\ref{ex:ch12-1}]
+  首先通过结构归纳验证两个基本性质（对任意 $b\ge 2$）：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{保持序关系}：若 $0\le m < n$，则 $\sigma_b(m) < \sigma_b(n)$（按最高项指数及其系数作字典序比较，因指数是更小的自然数，归结到递归假设）。
+    \item \textbf{基底提升不改序数}：$\sigma_{b+1}(B_{b\to b+1}(n)) = \sigma_b(n)$。事实上，把遗传 $b$-进制表示 $n = \sum_{i=1}^r c_i b^{e_i}$（$0 < c_i < b$，$e_1>\dots>e_r\ge 0$）的每个底数 $b$ 改为 $b+1$ 后，由于 $c_i < b < b+1$ 且由归纳假设指数 $e_i' = B_{b\to b+1}(e_i)$ 严格递减（$B_{b\to b+1}$ 保严格单调），所得表达恰好就是 $B_{b\to b+1}(n)$ 的合法\textbf{遗传 $(b+1)$-进制表示}；将其中全部 $b+1$ 换回 $\omega$ 并用归纳假设 $\sigma_{b+1}(e_i')=\sigma_b(e_i)$，即得 $\sigma_{b+1}(B_{b\to b+1}(n))=\sigma_b(n)$。
+  \end{enumerate}
+  现设 $n>0$。因 $B_{b\to b+1}(n) \ge n \ge 1$，有 $0 \le B_{b\to b+1}(n)-1 < B_{b\to b+1}(n)$。结合 (1) 与 (2) 立得
+  \[
+    \sigma_{b+1}\bigl(B_{b\to b+1}(n)-1\bigr) \;<\; \sigma_{b+1}\bigl(B_{b\to b+1}(n)\bigr) \;=\; \sigma_b(n).
+  \]
+  因此 Goodstein 序列 $\{a_k\}$ 对应的序数序列 $\alpha_k \coloneqq \sigma_{k+2}(a_k)\in\varepsilon_0$ 在每次 $a_k>0$ 时均严格递降：$\alpha_0 > \alpha_1 > \alpha_2 > \cdots$。由序数 $\varepsilon_0$ 良序性（不存在无穷严格递降链），必存在有限步 $K$ 使得 $\alpha_K=0$，即 $a_K=0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-2}]
+  逐项展开遗传进制表示并执行“底数加 $1$，再减 $1$”：
+  \begin{align*}
+    a_0 &= 3 = 2^1 + 1 && (\text{底 } 2,\; \sigma_2(a_0) = \omega + 1), \\
+    a_1 &= (3^1 + 1) - 1 = 3 = 3^1 && (\text{底 } 3,\; \sigma_3(a_1) = \omega), \\
+    a_2 &= 4^1 - 1 = 3 && (\text{底 } 4,\; \sigma_4(a_2) = 3), \\
+    a_3 &= 3 - 1 = 2 && (\text{底 } 5,\; \sigma_5(a_3) = 2), \\
+    a_4 &= 2 - 1 = 1 && (\text{底 } 6,\; \sigma_6(a_4) = 1), \\
+    a_5 &= 1 - 1 = 0 && (\text{底 } 7,\; \sigma_7(a_5) = 0).
+  \end{align*}
+  完整轨迹为 $3, 3, 3, 2, 1, 0$，共 $6$ 项，在第 $5$ 次迭代后归零。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-3}]
+  先验证 $f_k$ 的三条初等单调性质（对所有 $k\ge 0$ 与 $n\ge 0$）：
+  (i) $n < f_k(n) < f_k(n+1)$（对 $k$ 归纳：$k=0$ 显然；$k\to k+1$ 时 $f_{k+1}(n)=f_k^{n+1}(n) > n$，且 $f_k^{n+1}(n) < f_k^{n+1}(n+1) < f_k^{n+2}(n+1)=f_{k+1}(n+1)$）；
+  (ii) $f_k(n) \le f_{k+1}(n)$（由 $f_k(n)\le f_k^{n+1}(n)$）；
+  (iii) 对一切 $n\ge 1$，有 $f_k^2(n) \le f_{k+1}(n)$（因 $n+1\ge 2$ 且 $f_k(u)>u$）以及 $f_k(n+1) \le f_{k+1}(n)$（因 $n+1\le f_k(n)$，故 $f_k(n+1)\le f_k(f_k(n))=f_k^2(n)\le f_{k+1}(n)$）。
+
+  现对原始递归函数 $g(x_1,\dots,x_r)$ 的生成推导作结构归纳，证明存在 $k\ge 1$ 使对一切 $\vec x\in\N^r$ 均有 $g(\vec x) < f_k(\max(\vec x)+1)$（记 $n\coloneqq\max(\vec x)+1\ge 1$）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{零函数} $Z(x)=0$：$0 < 2x+3 = f_1(x+1)$。
+    \item \textbf{后继函数} $S(x)=x+1$：$x+1 < 2x+3 = f_1(x+1)$。
+    \item \textbf{投影函数} $P^r_i(\vec x)=x_i$：$x_i < \max(\vec x)+1 < f_1(n)$。
+    \item \textbf{复合} $g(\vec x)=h(p_1(\vec x),\dots,p_m(\vec x))$：由归纳假设与 (ii) 选取统一上界下标 $c\ge 1$ 使 $h(\vec y)<f_c(\max(\vec y)+1)$ 与 $p_j(\vec x)<f_c(n)$。因严格不等式给出 $\max_j p_j(\vec x)+1 \le f_c(n)$，故 $g(\vec x) < f_c(f_c(n)) = f_c^2(n) \le f_{c+1}(n)$（由 (iii) 与 $n\ge 1$）。
+    \item \textbf{原始递归} $g(\vec x,0)=h(\vec x)$，$g(\vec x,y+1)=p(\vec x,y,g(\vec x,y))$：取统一上界 $c\ge 1$ 支配 $h$ 与 $p$。对 $y$ 作内层归纳证 $g(\vec x,y) < f_c^{y+1}(\max(\vec x,y)+1)$：$y=0$ 直接由 $h$ 得出；$y\to y+1$ 时，记 $m\coloneqq\max(\vec x,y+1)+1$，由归纳假设得 $g(\vec x,y)+1 \le f_c^{y+1}(\max(\vec x,y)+1) \le f_c^{y+1}(m)$，又 $\max(\vec x,y)+1\le m < f_c^{y+1}(m)$，故
+    \[
+      g(\vec x,y+1) \;<\; f_c\bigl(\max(\vec x,y,g(\vec x,y))+1\bigr) \;\le\; f_c\bigl(f_c^{y+1}(m)\bigr) \;=\; f_c^{y+2}(m).
+    \]
+    最后因 $n=\max(\vec x,y)+1 \ge y+1$，立得 $g(\vec x,y) < f_c^{y+1}(n) \le f_c^n(n) < f_c^{n+1}(n) = f_{c+1}(n)$。
+  \end{itemize}
+  特别地，对任意一元原始递归函数 $g(n)$，选取 $k\ge 1$ 使 $g(n)<f_k(n+1)$。当 $n\ge k$ 时，由 (iii) 与 (ii) 得 $g(n) < f_k(n+1) \le f_{k+1}(n) \le f_{n+1}(n) = f_\omega(n)$。故 $f_\omega$ 渐近支配所有原始递归函数。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-4}]
+  先分别翻译前件 $\varphi\equiv\forall x\,\exists y\,A(x,y)$ 与后件 $\psi\equiv\forall u\,\exists v\,B(u,v)$（$A,B$ 无量词）：
+  \[
+    \varphi^D \;\equiv\; \exists Y\,\forall x\; A\bigl(x, Y(x)\bigr),\qquad
+    \psi^D \;\equiv\; \exists V\,\forall u\; B\bigl(u, V(u)\bigr),
+  \]
+  其中 $Y:\N\to\N$ 与 $V:\N\to\N$ 为一阶函数类型。
+
+  再套用蕴涵式规则 $(\varphi\to\psi)^D \equiv \exists U, X\,\forall y_0, u_0\,\bigl(\varphi_D(y_0, X(y_0, u_0)) \to \psi_D(U(y_0), u_0)\bigr)$，并将见证变量名对齐为 $Y, X, U$，得到：
+  \[
+    \bigl(\varphi\to\psi\bigr)^D \;\equiv\; \exists U, X\;\forall Y, u\;\Bigl(A\bigl(X(Y, u),\, Y(X(Y, u))\bigr) \;\to\; B\bigl(u,\, U(Y)(u)\bigr)\Bigr).
+  \]
+  各泛函的依赖关系与类型签名为：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $U : (\N\to\N)\to(\N\to\N)$（高阶泛函）：给定前件 Skolem 见证函数 $Y$ 与后件挑战参数 $u$，输出后件见证值 $v = U(Y)(u)\in\N$；
+    \item $X : (\N\to\N)\times\N\to\N$（高阶泛函）：给定 $Y$ 与挑战 $u$，输出一个前件反例查询点 $x = X(Y, u)\in\N$；若 $Y$ 在 $x$ 处确实满足 $A(x, Y(x))$，则 $U(Y)(u)$ 必满足 $B(u, U(Y)(u))$。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-5}]
+  先陈述并易证两项无高度损失的\textbf{逆引理}（对规则直接超限归纳）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{$\land$-逆引理}：若 $\vdash^\alpha_\rho \Gamma, \psi_0\land\psi_1$，则对 $j=0,1$ 均有 $\vdash^\alpha_\rho \Gamma, \psi_j$。
+    \item \emph{$\forall$-逆引理}：若 $\vdash^\alpha_\rho \Gamma, \forall x\,\psi(x)$，则对每个 $n\in\N$ 均有 $\vdash^\alpha_\rho \Gamma, \psi(\bar n)$。
+  \end{itemize}
+  （证明均通过对 $\alpha$ 归纳：公理情形 $\psi_0\land\psi_1$ 或 $\forall x\,\psi$ 不是原子文字故 $\Gamma$ 本身已是公理；末步引入目标公式时取对应前提再弱化；末步非目标公式时对前提施归纳假设并重施同规则。）
+
+  现证引理~\ref{lem:ch12-reduction}：假设 $\mathrm{rk}(\varphi)=\rho$，且 $\vdash^\alpha_\rho \Gamma,\varphi$、$\vdash^\beta_\rho \Delta,\neg\varphi$。分两类：
+
+  \textbf{情形 1：$\rho=0$（$\varphi$ 为闭原子文字）}。必有 $\varphi$ 与 $\neg\varphi$ 中恰有一真一假。若 $\varphi$ 为真，则 $\neg\varphi$ 为假；在证明 $\vdash^\beta_0\Delta,\neg\varphi$ 中，$\neg\varphi$ 绝不可能成为公理的真文字，也不是任何逻辑规则的主公式（因无割或仅含原子文字），故直接从整棵树中删除 $\neg\varphi$ 得到 $\vdash^\beta_0\Delta$，经弱化得 $\vdash^{\alpha\#\beta}_0\Gamma,\Delta$（因 $\beta\le\alpha\#\beta$）。若 $\varphi$ 为假，对称删除 $\varphi$ 得 $\vdash^\alpha_0\Gamma$，经弱化得 $\vdash^{\alpha\#\beta}_0\Gamma,\Delta$。
+
+  \textbf{情形 2：$\rho>0$}。$\alpha\#\beta$ 关于 $\alpha,\beta$ 对称，故不妨设 $\varphi$ 是 $\land$-型或 $\forall$-型公式（否则交换 $\varphi$ 与 $\neg\varphi$ 的角色）。对 $\beta$ 作超限归纳：
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{子情形 2a：末步为公理}。因 $\mathrm{rk}(\neg\varphi)=\rho>0$，$\neg\varphi$ 不是文字，故 $\Delta$ 本身含真原子文字，故 $\vdash^{\alpha\#\beta}_\rho\Gamma,\Delta$。
+    \item \emph{子情形 2b：末步不以 $\neg\varphi$ 为主公式}。前提形如 $\vdash^{\beta_i}_\rho \Delta_i, \neg\varphi$（$\beta_i<\beta$）。由归纳假设得 $\vdash^{\alpha\#\beta_i}_\rho \Gamma, \Delta_i$，重施同规则（若是割规则，其割秩仍 $<\rho$）得高度 $\sup_i\bigl((\alpha\#\beta_i)+1\bigr)\le\alpha\#\beta$。
+    \item \emph{子情形 2c：$\varphi=\psi_0\land\psi_1$，$\neg\varphi=\neg\psi_0\lor\neg\psi_1$ 且末步引入 $\neg\varphi$}。前提形如 $\vdash^{\beta_0}_\rho \Delta, \neg\varphi, \neg\psi_j$（$\beta_0<\beta$，已允许保留主公式以涵盖隐式缩并）。先由归纳假设得 $\vdash^{\alpha\#\beta_0}_\rho \Gamma, \Delta, \neg\psi_j$；再由 $\land$-逆引理得 $\vdash^\alpha_\rho \Gamma, \psi_j$（并弱化为 $\Gamma,\Delta,\psi_j$）。因 $\mathrm{rk}(\psi_j) < \mathrm{rk}(\varphi) = \rho$，可执行一次合法的\textbf{割规则}，得高度 $(\alpha\#\beta_0)+1\le\alpha\#\beta$。
+    \item \emph{子情形 2d：$\varphi=\forall x\,\psi(x)$，$\neg\varphi=\exists x\,\neg\psi(x)$ 且末步引入 $\neg\varphi$}。前提为某自然数 $m$ 的 $\vdash^{\beta_0}_\rho \Delta, \neg\varphi, \neg\psi(\bar m)$（$\beta_0<\beta$）。先由归纳假设得 $\vdash^{\alpha\#\beta_0}_\rho \Gamma, \Delta, \neg\psi(\bar m)$；再由 $\forall$-逆引理得 $\vdash^\alpha_\rho \Gamma, \psi(\bar m)$（弱化至 $\Gamma,\Delta,\psi(\bar m)$）。因 $\mathrm{rk}(\psi(\bar m)) < \rho$，执行合法割规则得高度 $(\alpha\#\beta_0)+1 \le \alpha\#\beta$。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-6}]
+  下面 Python 脚本定义含序数高度（使用 CNF 三元组编码）的微型 $\omega$-证明树节点，检查 $\mathrm{TI}(\omega^2)$ 阶梯割节点经过降秩归约与单步切消后的高度上界 $\omega^{\alpha_0}\#\omega^{\alpha_1} < \omega^\alpha$，并验证全部高度不等式。
+\begin{pythoncode}
+# Minimal ordinal-labeled omega-proof cut-elimination height verifier
+def cnf_cmp(a, b):
+    for (ea, ca), (eb, cb) in zip(a, b):
+        c = cnf_cmp(ea, eb)
+        if c != 0: return c
+        if ca != cb: return -1 if ca < cb else 1
+    return -1 if len(a) < len(b) else (1 if len(a) > len(b) else 0)
+
+def cnf_add(a, b):
+    if not a: return b
+    if not b: return a
+    eb0, cb0 = b[0]
+    pre = [t for t in a if cnf_cmp(t[0], eb0) > 0]
+    same = [t[1] for t in a if cnf_cmp(t[0], eb0) == 0]
+    if same:
+        return tuple(pre) + ((eb0, same[0] + cb0),) + b[1:]
+    return tuple(pre) + b
+
+def cnf_nsum(a, b):
+    # Hessenberg natural sum: add coefficients of equal exponents
+    out = list(a)
+    for e, c in b:
+        i = 0
+        while i < len(out) and cnf_cmp(out[i][0], e) > 0: i += 1
+        if i < len(out) and out[i][0] == e: out[i] = (e, out[i][1] + c)
+        else: out.insert(i, (e, c))
+    return tuple(out)
+
+def cnf_omega_pow(a):
+    return ((a, 1),)
+
+def cnf_succ(a):
+    return cnf_add(a, (((), 1),))
+
+def cnf_str(a):
+    if not a: return "0"
+    out = []
+    for e, c in a:
+        if not e: out.append(str(c))
+        else:
+            b = "w" if e == (((), 1),) else f"w^{{{cnf_str(e)}}}"
+            out.append(b if c == 1 else f"{b}*{c}")
+    return " + ".join(out)
+
+class ProofNode:
+    def __init__(self, rule, concl, height, cut_rank=0, children=()):
+        self.rule = rule
+        self.concl = concl
+        self.height = height
+        self.cut_rank = cut_rank
+        self.children = children
+
+def elim_height(node, target_rank):
+    # Check proof tree invariant and compute post-elimination height <= omega to height
+    if node.rule == "axiom":
+        h = cnf_omega_pow(())  # 1
+        assert cnf_cmp(h, cnf_omega_pow(node.height)) <= 0
+        return h
+    ch = [elim_height(c, target_rank) for c in node.children]
+    if node.rule == "cut" and node.cut_rank == target_rank:
+        h = cnf_nsum(ch[0], ch[1])
+    else:
+        m = ch[0]
+        for x in ch[1:]:
+            if cnf_cmp(x, m) > 0: m = x
+        h = cnf_succ(m)
+    bound = cnf_omega_pow(node.height)
+    assert cnf_cmp(h, bound) <= 0, f"Bound failed: {cnf_str(h)} > {cnf_str(bound)}"
+    return h
+
+ZERO = ()
+ONE = (((), 1),)
+W = ((ONE, 1),)
+W2 = ((cnf_add(ONE, ONE), 1),) # omega to 2
+W2_PLUS_1 = cnf_succ(W2)
+W2_PLUS_2 = cnf_succ(W2_PLUS_1)
+
+# Build a miniature TI(omega to 2) ladder with a rank-1 cut
+ax1 = ProofNode("axiom", "true", ZERO)
+step1 = ProofNode("omega", "forall x P(x)", W2, children=(ax1,))
+step2 = ProofNode("exists", "exists x ~P(x)", W2_PLUS_1, children=(ax1,))
+root = ProofNode("cut", "empty", W2_PLUS_2, cut_rank=1, children=(step1, step2))
+
+res_h = elim_height(root, 1)
+print("Original height:", cnf_str(root.height))
+print("Post-elim height:", cnf_str(res_h))
+print("Upper bound w^alpha:", cnf_str(cnf_omega_pow(root.height)))
+print("Strictly <= w^alpha?", cnf_cmp(res_h, cnf_omega_pow(root.height)) <= 0)
+\end{pythoncode}
+  输出确认：原始高度标号为 $\omega^2+2$ 的割节点在消去割秩 $1$ 后，有限截断树实际计算高度为 $4$（对应的理论最坏高度上界为 $\omega^{\omega^2+2}$），严格满足 $\alpha'\le\omega^\alpha$ 不等式。
+\end{solution}

@@ -1,0 +1,138 @@
+\section*{第~8 章\texorpdfstring{\quad}{ }二次型约化、Hasse--Minkowski 局部整体原理与 Siegel 质量公式}
+
+\begin{solution}[\ref{ex:ch8-1}]
+按定理~\ref{thm:ch8-gauss-classno}(2)，判别式 $D = -23$ 的约化正定型满足 $1 \le a \le \sqrt{23/3} < 2.77$，故 $a \in \{1, 2\}$，且由 $b^2 \equiv D \equiv 1\pmod 4$ 知 $b$ 为奇数：
+\begin{itemize}[leftmargin=1.6em]
+  \item $a = 1$：$|b| \le 1$ 给出 $b = \pm 1$；因 $|b| = a$ 约定 $b \ge 0$，仅取 $b = 1$，$c = (1 + 23)/4 = 6$，得主型 $Q_0(x, y) = x^2 + xy + 6y^2$。
+  \item $a = 2$：$|b| \le 2$ 给出 $b = \pm 1$；$c = (1 + 23)/8 = 3 > 2$，均满足严格不等式，故同时保留 $Q_1(x, y) = 2x^2 + xy + 3y^2$ 与 $Q_2(x, y) = 2x^2 - xy + 3y^2$。
+\end{itemize}
+三型均满足 $\gcd(a, b, c) = 1$，故 $h(-23) = 3$。因 $3$ 为素数，任何 $3$ 阶群均同构于 $\Z/3\Z$。按定理~\ref{thm:ch8-gauss-classno}(3)，它们对应的 $\OO_K$-理想（$K = \Q(\sqrt{-23})$，$\OO_K = \Z[\omega],\ \omega = \frac{1+\sqrt{-23}}{2}$）分别为
+\[
+  \fa_0 = \OO_K, \qquad
+  \fa_1 = \Bigl(2,\, \frac{-1+\sqrt{-23}}{2}\Bigr) = (2, \omega - 1), \qquad
+  \fa_2 = \Bigl(2,\, \frac{1+\sqrt{-23}}{2}\Bigr) = (2, \omega).
+\]
+由于 $\fa_1\fa_2 = (4, 2\omega, 2(\omega-1), \omega(\omega-1)) = (4, 2, -6) = (2)$ 为主理想（因 $\omega^2 - \omega + 6 = 0$），故 $[\fa_1]$ 与 $[\fa_2]$（即约化型 $Q_1$ 与 $Q_2$）在类群 $\Cl(\OO_K) \cong \Z/3\Z$ 中互为逆元，且 $[\fa_1]^2 = [\fa_2]$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-2}]
+方程 $x^2 + y^2 - 3z^2 = 0$ 等价于 $(-1)x^2 + 3z^2 = y^2$，即判定 Hilbert 符号 $(-1, 3)_v$ 在所有位 $v$ 上的取值（由对称性与定义~\ref{def:ch8-hilbert}，亦等同于在 $\Q_v$ 上判定 $3$ 是否为 $\Q_v(i)$ 的范数）：
+\begin{itemize}[leftmargin=1.6em]
+  \item $v = \infty$：因 $3 > 0$，$(-1, 3)_\infty = +1$（如 $(\sqrt{3}, 0, 1)$）。
+  \item $v = 2$：写 $-1 = 2^0(-1),\ 3 = 2^0(3)$（$\alpha = \beta = 0$），而 $\varepsilon(-1) = \frac{-1-1}{2}\bmod 2 = 1$、$\varepsilon(3) = \frac{3-1}{2}\bmod 2 = 1$，故 $(-1, 3)_2 = (-1)^{1\cdot 1} = -1$（直观验证：若 $x^2+y^2=3z^2$ 有本原整解，模 $4$ 时平方仅取 $0, 1$，左端仅取 $0, 1, 2$ 而右端在 $z$ 奇时为 $3$，迫使 $z$ 偶进而 $x, y$ 偶，矛盾）。
+  \item $v = 3$：写 $-1 = 3^0(-1),\ 3 = 3^1(1)$，故 $(-1, 3)_3 = \left(\frac{-1}{3}\right)^1 = -1$。
+  \item 其余奇素数 $p \neq 3$：$\alpha = \beta = 0$，故 $(-1, 3)_p = +1$。
+\end{itemize}
+核验互反律：$(-1, 3)_\infty (-1, 3)_2 (-1, 3)_3 = (+1)(-1)(-1) = +1$。由于在 $v = 2$ 与 $v = 3$ 处无非零局部解，故 $x^2 + y^2 - 3z^2 = 0$ 在 $\Q$ 上\textbf{不存在}非零有理点。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-3}]
+先验证两个模 $2$ 辅助同态性质（对任意奇整数 $u, u' \in \Z_2^\times$）：
+\begin{enumerate}[leftmargin=1.6em]
+  \item 因 $u, u'$ 为奇数，$(u - 1)(u' - 1) \equiv 0 \pmod 4$，展开得 $uu' - 1 \equiv (u - 1) + (u' - 1) \pmod 4$，除以 $2$ 得 $\varepsilon(uu') \equiv \varepsilon(u) + \varepsilon(u') \pmod 2$。
+  \item 因任意奇数的平方均满足 $u^2 \equiv 1 \pmod 8$，故 $(u^2 - 1)(u'^2 - 1) \equiv 0 \pmod{64}$，特别模 $16$ 为零；展开得 $(uu')^2 - 1 \equiv (u^2 - 1) + (u'^2 - 1) \pmod{16}$，除以 $8$ 得 $\omega(uu') \equiv \omega(u) + \omega(u') \pmod 2$。
+\end{enumerate}
+现设 $a = 2^\alpha u,\ a' = 2^{\alpha'} u',\ b = 2^\beta v$，则 $aa' = 2^{\alpha+\alpha'}(uu')$。直接计算 $(aa', b)_2$ 的指数模 $2$：
+\begin{align*}
+  &\varepsilon(uu')\varepsilon(v) + (\alpha + \alpha')\omega(v) + \beta\omega(uu') \\
+  &\equiv \bigl(\varepsilon(u)\varepsilon(v) + \alpha\omega(v) + \beta\omega(u)\bigr)
+   + \bigl(\varepsilon(u')\varepsilon(v) + \alpha'\omega(v) + \beta\omega(u')\bigr) \pmod 2,
+\end{align*}
+故 $(aa', b)_2 = (a, b)_2 (a', b)_2$。
+
+再逐一检验 $(2, u)_2 = (-1)^{0 + 1\cdot\omega(u) + 0} = (-1)^{\omega(u)}$ 在模 $8$ 四奇类上的值（$u = 1, 3, 5, 7$）：$u \equiv 1\pmod 8$ 时 $u^2 \equiv 1\pmod{16}$，$\omega = 0$，值 $+1$；$u \equiv 7 \equiv -1\pmod 8$ 时 $u^2 \equiv 49 \equiv 1\pmod{16}$，$\omega = 0$，值 $+1$；$u \equiv 3\pmod 8$ 时 $u^2 \equiv 9\pmod{16}$，$\omega = 1$，值 $-1$；$u \equiv 5\pmod 8$ 时 $u^2 \equiv 25 \equiv 9\pmod{16}$，$\omega = 1$，值 $-1$。因此 $(2, u)_2 = 1 \iff u \equiv \pm 1 \pmod 8$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-4}]
+\textbf{(1) $\Q_2$ 局部可解性}：因方程 $x^2 + y^2 + z^2 - nt^2 = 0$ 为齐次的，缩放 $n$ 以平方因子 $4^a$ 不改变可解性，故设 $4 \nmid n$。
+\begin{itemize}[leftmargin=1.6em]
+  \item 若 $n \equiv 7 \pmod 8$：反设存在本原 $2$-进整解 $(x, y, z, t) \in \Z_2^4$（至少一坐标奇）。若 $t$ 奇，则 $nt^2 \equiv 7\pmod 8$，而三个平方之和模 $8$ 仅取 $\{0,1,2,3,4,5,6\}$（绝不取 $7$），矛盾；若 $t$ 偶，则 $nt^2 \equiv 0$ 或 $4\pmod 8$，而若 $x,y,z$ 中有奇数则三平方和模 $8$ 取 $1,2,3,5,6$（均非 $0,4$；若两奇一偶取 $2$ 或 $6$，一奇两偶取 $1$ 或 $5$，三奇取 $3$），故 $x,y,z$ 亦全偶，违背本原性。因此 $n \equiv 7\pmod 8$ 时在 $\Q_2$ 上无解。
+  \item 若 $4 \nmid n$ 且 $n \not\equiv 7\pmod 8$：则 $n \bmod 8 \in \{1, 2, 3, 5, 6\}$。按模 $8$ 分别取初值并令 $t = 1$：$n\equiv 1\Rightarrow (0,0,1)$；$n\equiv 2\Rightarrow (1,1,0)$；$n\equiv 3\Rightarrow (1,1,1)$；$n\equiv 5\Rightarrow (2,1,0)$；$n\equiv 6\Rightarrow (2,1,1)$。每一组均至少有一个奇坐标（如 $z_0 = 1$ 或 $x_0 = 1$），从而满足 $f(z) = z^2 - (nt^2 - x^2 - y^2) \equiv 0\pmod 8$ 且 $|f'(z_0)|_2 = |2z_0|_2 = 1/2$，$|f(z_0)|_2 \le 1/8 < 1/4 = |f'(z_0)|_2^2$。由 Hensel 引理（第~1 章）立即提升为 $\Z_2$ 中精确解。
+\end{itemize}
+故 $x^2+y^2+z^2-nt^2 = 0$ 在 $\Q_2$ 有非零解当且仅当 $n \neq 4^a(8b+7)$。
+
+\textbf{(2) 有理点化整（Davenport--Cassels / Aubry 弦交法）}：设 $Q(x) = x_1^2 + x_2^2 + x_3^2$ 存在有理点 $p = v/m$（$v \in \Z^3,\ m \in \Z_{>0}$）使 $Q(p) = n$，取使分母 $m$ 最小的一组解。反设 $m > 1$。选取与 $p$ 最近的整点 $q \in \Z^3$ 使 $\|p - q\|_\infty \le 1/2$，从而 $r \coloneqq \|p - q\|_2^2 \le 3/4 < 1$（且 $r > 0$ 因 $p \notin \Z^3$）。考虑直线 $L(t) = q + t(p - q)$ 与球面 $Q(x) = n$ 的交点：代入得二次方程 $r t^2 + 2\langle q, p-q\rangle t + (Q(q) - n) = 0$。因 $t_1 = 1$ 为一根，由 Vieta 定理另一根为 $t_2 = (Q(q) - n)/r$，对应球面上的新有理点
+\[
+  p' \coloneqq q + \frac{Q(q) - n}{r}(p - q) = q + \frac{Q(q) - n}{mr}(v - mq).
+\]
+记 $m' \coloneqq mr = \frac{\|v - mq\|_2^2}{m} = \frac{m^2 n - 2m\langle v, q\rangle + m^2 Q(q)}{m} = mn - 2\langle v, q\rangle + mQ(q)$。可见 $m'$ 精确为整数，且满足 $0 < m' = mr \le \frac{3}{4}m < m$，同时
+\[
+  m' p' = m' q + (Q(q) - n)(v - mq) \in \Z^3.
+\]
+新有理点 $p'$ 满足 $Q(p') = n$ 且分母严格小于 $m$，矛盾。故必有 $m = 1$，即 $p \in \Z^3$ 为整解。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-5}]
+对 $E_8$ 格，定理~\ref{thm:ch8-8-div-n} 已证 $\Theta_{E_8}(\tau)$ 满足 $\Theta_{E_8}(\tau + 1) = \Theta_{E_8}(\tau)$ 与 $\Theta_{E_8}(-1/\tau) = (\tau/i)^{8/2}\Theta_{E_8}(\tau) = \tau^4 \Theta_{E_8}(\tau)$（因 $i^{-4} = 1$）。而且 $\Theta_{E_8}(\tau)$ 在 $\mathbb{H}$ 上全纯，在尖点 $\tau \to i\infty$ 处展开为
+\[
+  \Theta_{E_8}(\tau) = \sum_{x\in E_8} q^{\|x\|_2^2 / 2} = 1 + r_{E_8}(2) q + r_{E_8}(4) q^2 + r_{E_8}(6) q^3 + \cdots
+\]
+（$q = e^{2\pi i \tau}$），在尖点全纯且常数项为 $1$。因此 $\Theta_{E_8} \in M_4(\SL_2(\Z))$。
+
+由卷六·第~3 章模形式价公式，$\dim_\C M_4(\SL_2(\Z)) = 1$，且归一化 Eisenstein 级数 $E_4(\tau) = 1 + 240\sum_{m=1}^\infty \sigma_3(m) q^m$ 亦属 $M_4(\SL_2(\Z))$ 且常数项为 $1$。故必有恒等式 $\Theta_{E_8}(\tau) = E_4(\tau)$。逐项比较 $q^1, q^2, q^3$ 系数得：
+\begin{itemize}[leftmargin=1.6em]
+  \item $r_{E_8}(2) = 240\,\sigma_3(1) = 240\cdot 1^3 = 240$；
+  \item $r_{E_8}(4) = 240\,\sigma_3(2) = 240\cdot (1^3 + 2^3) = 240\cdot 9 = 2160$；
+  \item $r_{E_8}(6) = 240\,\sigma_3(3) = 240\cdot (1^3 + 3^3) = 240\cdot 28 = 6720$。
+\end{itemize}
+（其中 $r_{E_8}(2) = 240$ 正好与例~\ref{ex:ch7-e8-leech} 中 $112 + 128 = 240$ 个根向量精确吻合。）
+\end{solution}
+
+\begin{solution}[\ref{ex:ch8-6}]
+自包含 Python（\texttt{fractions} / SymPy）验证程序如下：精确验证 $m_{16}$ 质量等式以及 $E_8\oplus E_8$ 与 $D_{16}^+$ 在范数平方 $2, 4, 6$ 处完全一致的表示数：
+\begin{pythoncode}
+import math
+from fractions import Fraction
+import sympy as sp
+
+# (a) Exact Siegel mass verification at n = 16
+def siegel_mass(n):
+    k = n // 2
+    res = abs(Fraction(sp.bernoulli(k).p, sp.bernoulli(k).q)) / n
+    for j in range(1, k):
+        bj = sp.bernoulli(2 * j)
+        res *= abs(Fraction(bj.p, bj.q)) / (4 * j)
+    return res
+
+w_e8 = 696729600
+aut_e8_sq = 2 * w_e8 * w_e8
+aut_d16_plus = (1 << 15) * math.factorial(16)
+m16 = siegel_mass(16)
+rhs = Fraction(1, aut_e8_sq) + Fraction(1, aut_d16_plus)
+assert m16 == rhs
+print(f"(a) M_16 = {m16}")
+print(f"    1/|Aut(E8^2)| + 1/|Aut(D16+)| matches EXACTLY.")
+
+# (b) Theta series coefficients of E8 sq (= E4 sq) and D16+
+# E4(q) = 1 + 240 times sum of sigma3(m) qm
+def sigma3(m):
+    return sum(d ** 3 for d in range(1, m + 1) if m % d == 0)
+
+e4 = [1] + [240 * sigma3(m) for m in range(1, 5)]
+e4_sq = [sum(e4[i] * e4[m - i] for i in range(m + 1)) for m in range(5)]
+
+# Direct combinatorial count of r(D16+, 2m) for m = 1, 2, 3
+# Integer vecs in D16 or half-integer vecs in D16 + half*ones
+# Half-integer minimum norm sq = 16 * (1/4) = 4
+r_d16p = {2: 0, 4: 0, 6: 0}
+# Integer vectors:
+# norm sq = 2: (+-1, +-1) in 2 of 16 coords
+r_d16p[2] += math.comb(16, 2) * (2 ** 2)
+# norm sq = 4: (+-2) in 1 coord, or (+-1) in 4 coords
+r_d16p[4] += 16 * 2 + math.comb(16, 4) * (2 ** 4)
+# norm sq = 6: (+-2, +-1, +-1) in 3 coords, or (+-1) in 6 coords
+r_d16p[6] += 16 * math.comb(15, 2) * 2 * (2 ** 2) + math.comb(16, 6) * (2 ** 6)
+# Half-integer vectors: sum(y sq) = 8m with y odd and sum(y) = 0 mod 4
+# m=1 (sum = 8): impossible since >= 16
+# m=2 (sum = 16): all y in (+-1), even neg count gives 2 to 15
+r_d16p[4] += 1 << 15
+# m=3 (sum = 24): one |y|=3, fifteen |y|=1; sum(y) = 0 mod 4
+# y0=+3 needs odd neg count k; y0=-3 needs even k; total 16 * 2 to 15
+r_d16p[6] += 16 * (1 << 15)
+
+for m in (1, 2, 3):
+    assert r_d16p[2 * m] == e4_sq[m], (m, r_d16p[2 * m], e4_sq[m])
+    print(f"(b) r(2m={2*m}): E8^2={e4_sq[m]}, D16+={r_d16p[2*m]} (EQUAL)")
+\end{pythoncode}
+  \textbf{说明}：程序精确验证了 $m_{16} = \frac{1}{2|W(E_8)|^2} + \frac{1}{2^{15}\cdot 16!}$，并通过纯组合计数印证了这两个非同构 $16$ 维偶幺模格在范数平方 $2, 4, 6$ 处拥有完全相同的表示数（$480, 61920, 1050240$），实证了“$\theta$-级数同谱不同构”现象。
+\end{solution}

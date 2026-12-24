@@ -1,0 +1,141 @@
+% _sol_12.tex — 第零卷第 12 章参考解答
+
+\section*{第 12 章}
+
+\begin{solution}[12.1]
+  \textbf{(a)} 计算偏导数：$f_x = 2xy + y e^{xy}$，$f_y = x^2 + x e^{xy}$。代入点 $(1, 0)$：
+  \[
+    f(1, 0) = 0 + 1 = 1, \qquad f_x(1, 0) = 0, \qquad f_y(1, 0) = 1 + 1 = 2.
+  \]
+  因此梯度 $\nabla f(1, 0) = (0, 2)$。切平面方程为
+  \[
+    z - 1 = 0\cdot(x - 1) + 2\cdot(y - 0) \;\Longleftrightarrow\; z = 2y + 1.
+  \]
+
+  \textbf{(b)} 将 $\mathbf{v} = (3, 4)$ 单位化得 $\mathbf{u} = (\frac{3}{5}, \frac{4}{5})$。方向导数为
+  \[
+    D_{\mathbf{u}} f(1, 0) = \nabla f(1, 0) \cdot \mathbf{u} = 0\cdot\frac{3}{5} + 2\cdot\frac{4}{5} = \frac{8}{5}.
+  \]
+  上升最快的单位方向为 $\frac{\nabla f}{\|\nabla f\|} = (0, 1)$，最大变化率为 $\|\nabla f(1, 0)\| = 2$。
+\end{solution}
+
+\begin{solution}[12.2]
+  求一阶偏导并置零：
+  \[
+    f_x = 3x^2 - 3y = 0, \qquad f_y = 3y^2 - 3x = 0.
+  \]
+  从第一式得 $y = x^2$，代入第二式得 $x^4 - x = x(x^3 - 1) = 0$，故实驻点共两个：$(0, 0)$ 与 $(1, 1)$。
+
+  计算二阶偏导：$f_{xx} = 6x$，$f_{yy} = 6y$，$f_{xy} = -3$，故 Hessian 行列式为 $D(x, y) = 36xy - 9$。逐点判定：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 在 $(0, 0)$ 处：$D(0, 0) = -9 < 0$，故为\textbf{鞍点}；
+    \item 在 $(1, 1)$ 处：$D(1, 1) = 36 - 9 = 27 > 0$ 且 $f_{xx}(1, 1) = 6 > 0$，故为严格局部\textbf{极小点}（极小值 $f(1, 1) = -1$）。
+  \end{itemize}
+\end{solution}
+
+\begin{solution}[12.3]
+  设 $g(x, y, z) = \frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$（$x, y, z > 0$）。Lagrange 条件 $\nabla f = \lambda\nabla g$ 给出：
+  \[
+    yz = \frac{2\lambda x}{a^2}, \qquad xz = \frac{2\lambda y}{b^2}, \qquad xy = \frac{2\lambda z}{c^2}.
+  \]
+  将三式分别乘以 $x, y, z$ 得
+  \[
+    xyz = 2\lambda \frac{x^2}{a^2} = 2\lambda \frac{y^2}{b^2} = 2\lambda \frac{z^2}{c^2}.
+  \]
+  三项相加并利用约束 $\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$，得 $3xyz = 2\lambda$，从而 $\frac{x^2}{a^2} = \frac{y^2}{b^2} = \frac{z^2}{c^2} = \frac{1}{3}$。第一卦限唯一候选点为 $(x, y, z) = \bigl(\frac{a}{\sqrt{3}}, \frac{b}{\sqrt{3}}, \frac{c}{\sqrt{3}}\bigr)$，对应最大值为 $\frac{abc}{3\sqrt{3}}$（边界坐标含 $0$ 处 $f = 0$，故确为全局最大值）。
+
+  \textbf{AM--GM 交叉验证}：
+  \[
+    \left(\frac{x^2 y^2 z^2}{a^2 b^2 c^2}\right)^{1/3}
+    \le \frac{1}{3}\left(\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2}\right) = \frac{1}{3}
+    \;\Longrightarrow\; xyz \le \frac{abc}{3\sqrt{3}},
+  \]
+  当且仅当 $\frac{x^2}{a^2} = \frac{y^2}{b^2} = \frac{z^2}{c^2} = \frac{1}{3}$ 时取等。
+\end{solution}
+
+\begin{solution}[12.4]
+  \textbf{(a) 交换积分次序}：原积分区域为 $0 \le x \le 1,\; x \le y \le 1$，等价于 $0 \le y \le 1,\; 0 \le x \le y$。于是
+  \[
+    \int_0^1 \int_x^1 e^{y^2}\,\dd y\,\dd x
+    = \int_0^1 \left(\int_0^y \dd x\right) e^{y^2}\,\dd y
+    = \int_0^1 y e^{y^2}\,\dd y
+    = \left[\frac{1}{2}e^{y^2}\right]_0^1 = \frac{e - 1}{2}.
+  \]
+
+  \textbf{(b) 球坐标 Jacobian 与上半球质量}：直接求偏导列成 $3\times 3$ 矩阵：
+  \[
+    J = \begin{pmatrix}
+      \sin\varphi\cos\theta & \rho\cos\varphi\cos\theta & -\rho\sin\varphi\sin\theta \\
+      \sin\varphi\sin\theta & \rho\cos\varphi\sin\theta & \rho\sin\varphi\cos\theta \\
+      \cos\varphi & -\rho\sin\varphi & 0
+    \end{pmatrix}.
+  \]
+  按第三行展开：
+  \begin{align*}
+    \det J &= \cos\varphi\bigl(\rho^2\sin\varphi\cos\varphi\cos^2\theta + \rho^2\sin\varphi\cos\varphi\sin^2\theta\bigr) \\
+           &\quad + \rho\sin\varphi\bigl(\rho\sin^2\varphi\cos^2\theta + \rho\sin^2\varphi\sin^2\theta\bigr) \\
+           &= \rho^2\sin\varphi\cos^2\varphi + \rho^2\sin^3\varphi = \rho^2\sin\varphi.
+  \end{align*}
+  因 $\rho \ge 0,\; \varphi \in [0, \pi]$，有 $\sin\varphi \ge 0$，故 $|\det J| = \rho^2\sin\varphi$。上半球为 $0 \le \rho \le 1,\; 0 \le \varphi \le \frac{\pi}{2},\; 0 \le \theta \le 2\pi$，密度 $\mu = z = \rho\cos\varphi$，质量为
+  \[
+    M = \int_0^{2\pi}\dd\theta \int_0^{\pi/2}\cos\varphi\sin\varphi\,\dd\varphi \int_0^1 \rho^3\,\dd\rho
+      = 2\pi \cdot \left[\frac{1}{2}\sin^2\varphi\right]_0^{\pi/2} \cdot \frac{1}{4}
+      = 2\pi \cdot \frac{1}{2} \cdot \frac{1}{4} = \frac{\pi}{4}.
+  \]
+\end{solution}
+
+\begin{solution}[12.5]
+  \textbf{(a) 穿孔平面漩涡场}：记 $P = \frac{-y}{x^2+y^2}$，$Q = \frac{x}{x^2+y^2}$。在 $(x, y) \neq (0, 0)$ 上直接求偏导：
+  \[
+    Q_x = \frac{(x^2 + y^2) - x(2x)}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}, \qquad
+    P_y = \frac{-(x^2 + y^2) - (-y)(2y)}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}.
+  \]
+  故 $Q_x - P_y \equiv 0$。沿单位圆 $\mathbf{r}(t) = (\cos t, \sin t)$（$t \in [0, 2\pi]$）逆时针积分，$\mathbf{r}'(t) = (-\sin t, \cos t)$ 且 $\mathbf{F}(\mathbf{r}(t)) = (-\sin t, \cos t)$：
+  \[
+    \oint_{S^1} \mathbf{F}\cdot\dd\mathbf{r} = \int_0^{2\pi} \bigl((-\sin t)^2 + \cos^2 t\bigr)\,\dd t = \int_0^{2\pi} 1\,\dd t = 2\pi \neq 0.
+  \]
+  （这并不违背 Green 定理，因为原点奇点位于圆盘内部，场在整块圆盘上无定义。）
+
+  \textbf{(b) Gauss 散度定理求通量}：计算散度 $\divv\mathbf{G} = 3x^2 + 3y^2 + 3z^2 = 3\rho^2$。由 Gauss 定理并换球坐标：
+  \[
+    \oiint_{S^2} \mathbf{G}\cdot\dd\mathbf{S} = \iiint_{B^3} 3\rho^2\,\dd V
+    = \int_0^{2\pi}\dd\theta \int_0^\pi \sin\varphi\,\dd\varphi \int_0^1 3\rho^4\,\dd\rho
+    = 2\pi \cdot 2 \cdot \frac{3}{5} = \frac{12\pi}{5}.
+  \]
+  \textbf{球面直接验算}：单位球外法向 $\mathbf{n} = (x, y, z)$，故 $\mathbf{G}\cdot\mathbf{n} = x^4 + y^4 + z^4$。亦可用球对称知 $\iint_{S^2} z^4\,\dd S = 2\pi\int_0^\pi \cos^4\varphi\sin\varphi\,\dd\varphi = 2\pi\cdot\frac{2}{5} = \frac{4\pi}{5}$，三项之和恰为 $\frac{12\pi}{5}$。
+\end{solution}
+
+\begin{solution}[12.6]
+  下面 Python（NumPy）脚本分别检验单位圆盘上的 Green 定理、穿孔漩涡场的两种环路积分，以及单位球体积的蒙特卡洛估算。
+\begin{pythoncode}
+import math, numpy as np
+
+# (a) Green on unit disk: F = (-y**3, x**3), curl = 3(x**2 + y**2)
+t = np.linspace(0.0, 2 * math.pi, 4001)
+x, y = np.cos(t), np.sin(t)
+dx, dy = -np.sin(t), np.cos(t)
+circ = float(np.trapezoid((-y**3) * dx + (x**3) * dy, t))
+r = np.linspace(0.0, 1.0, 1001)
+curl_int = 2 * math.pi * float(np.trapezoid(3 * r**3, r))
+print(f"Green disk: circ={circ:.8f}, curl_int={curl_int:.8f}, 3pi/2={1.5*math.pi:.8f}")
+
+# (b) 穿孔漩涡场环量: 圆心 (0,0) vs (2,0)
+def vortex_circ(cx, cy, rad=1.0):
+    s = np.linspace(0.0, 2 * math.pi, 4001)
+    px, py = cx + rad * np.cos(s), cy + rad * np.sin(s)
+    dpx, dpy = -rad * np.sin(s), rad * np.cos(s)
+    denom = px**2 + py**2
+    return float(np.trapezoid((-py / denom) * dpx + (px / denom) * dpy, s))
+
+print(f"vortex around (0,0): {vortex_circ(0.0, 0.0):.8f} (2pi={2*math.pi:.8f})")
+print(f"vortex around (2,0): {vortex_circ(2.0, 0.0):.2e}")
+
+# (c) 蒙特卡洛估计单位球体积
+rng = np.random.default_rng(42)
+pts = rng.uniform(-1.0, 1.0, size=(200000, 3))
+est_vol = 8.0 * float(np.mean(np.sum(pts**2, axis=1) <= 1.0))
+exact_vol = 4.0 * math.pi / 3.0
+print(f"MC ball vol={est_vol:.5f}, exact={exact_vol:.5f}, rel_err={abs(est_vol-exact_vol)/exact_vol:.2e}")
+\end{pythoncode}
+  运行结果显示：单位圆盘 Green 定理左右两端均与 $3\pi/2 \approx 4.71238898$ 吻合（网格误差约 $10^{-5}$ 以内）；漩涡场绕原点的环量等于 $2\pi$，而绕不包围原点的圆周 $(2, 0)$ 环量为浮点零（约 $10^{-16}$）；$200000$ 点蒙特卡洛采样估得单位球体积接近 $4\pi/3 \approx 4.18879$，相对误差在 $10^{-3}$ 量级（按 $O(N^{-1/2})$ 衰减）。
+\end{solution}

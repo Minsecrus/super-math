@@ -1,0 +1,200 @@
+\section*{第~21 章}
+
+\begin{solution}[21.1]
+  \textbf{(a)} 记 $E_{ab}$ 为仅 $(a, b)$ 元为 $1$ 的矩阵单位，满足 $E_{ab} E_{cd} = \delta_{bc} E_{ad}$。当 $i, j, k$ 两两互异时，$e_{ij}(r)^{-1} = e_{ij}(-r)$ 且 $e_{jk}(s)^{-1} = e_{jk}(-s)$。逐步展开换位子：
+  \[
+    \begin{aligned}
+      e_{ij}(r) e_{jk}(s) &= (I + rE_{ij})(I + sE_{jk}) = I + rE_{ij} + sE_{jk} + rsE_{ik}, \\
+      e_{ij}(-r) e_{jk}(-s) &= I - rE_{ij} - sE_{jk} + rsE_{ik}.
+    \end{aligned}
+  \]
+  二者相乘时，由于 $i, j, k$ 互异，交叉项 $E_{ij}E_{ij} = E_{jk}E_{jk} = E_{jk}E_{ij} = E_{ik}E_{ij} = E_{ik}E_{jk} = E_{ik}^2 = 0$，只留
+  \[
+    (I + rE_{ij} + sE_{jk} + rsE_{ik})(I - rE_{ij} - sE_{jk} + rsE_{ik})
+    = I + 2rsE_{ik} - rsE_{ij}E_{jk} = I + rsE_{ik} = e_{ik}(rs).
+  \]
+
+  \textbf{(b)} 将 $6$ 个分块三角阵记为 $U(Y) \coloneqq \begin{psmallmatrix} I & Y \\ 0 & I \end{psmallmatrix}$ 与 $L(Y) \coloneqq \begin{psmallmatrix} I & 0 \\ Y & I \end{psmallmatrix}$。先算前三项之积：
+  \[
+    U(X) L(-X^{-1}) U(X)
+    = \begin{pmatrix} 0 & X \\ -X^{-1} & I \end{pmatrix}
+      \begin{pmatrix} I & X \\ 0 & I \end{pmatrix}
+    = \begin{pmatrix} 0 & X \\ -X^{-1} & 0 \end{pmatrix}.
+  \]
+  再算后三项之积（取 $X = -I$ 并注意 $U(-I)L(I)U(-I) = \begin{psmallmatrix} 0 & -I \\ I & 0 \end{psmallmatrix}$）：
+  \[
+    \begin{pmatrix} 0 & X \\ -X^{-1} & 0 \end{pmatrix}
+    \begin{pmatrix} 0 & -I \\ I & 0 \end{pmatrix}
+    = \begin{pmatrix} X & 0 \\ 0 & X^{-1} \end{pmatrix}.
+  \]
+  此外每个 $U(Y)$ 可写成 $\prod_{i=1}^n \prod_{j=1}^n e_{i, n+j}(y_{ij})$（因 $E_{i, n+j} E_{i', n+j'} = 0$），$L(Y)$ 同理，故 $\operatorname{diag}(X, X^{-1}) \in E_{2n}(R)$。
+
+  \textbf{(c)} 由 (a) 与 (b) 得 $E(R) = [\GL(R), \GL(R)]$。任何群模去其换位子群均构成该群的极大阿贝尔商群，因此 $E(R)$ 自动正规于 $\GL(R)$，且 $K_1(R) = \GL(R)/E(R) = \GL(R)^{\mathrm{ab}}$ 为阿贝尔群。
+\end{solution}
+
+\begin{solution}[21.2]
+  \textbf{(a)} 因 $\Z$ 为 PID，任意有限生成投射 $\Z$-模均自由且有唯一秩（$\rank_\Z : \mathbf{Proj}_{\mathrm{fg}}(\Z) \to \Z_{\ge 0}$ 在直和下可加并诱导同构）。由 $K_0$ 泛性质得 $K_0(\Z) \cong \Z$。对于 $K_1(\Z)$：行列式给出满射 $\det : K_1(\Z) \to \Z^\times = \{\pm 1\}$（因 $\det(-1) = -1$）。证明其核 $SK_1(\Z) = \SL(\Z)/E(\Z)$ 为平凡群：对任意 $A \in \SL_n(\Z)$，第一列不全为零；反复用 Euclid 带余除法（即左乘初等矩阵 $e_{ij}(q)$ 把绝对值最大的非零元化小，并用两行初等变换交换位置——注意 $\begin{psmallmatrix} 0 & -1 \\ 1 & 0 \end{psmallmatrix} = e_{12}(-1) e_{21}(1) e_{12}(-1) \in E_2(\Z)$），可将第一列约化为 $\pm e_1$（若为 $-e_1$ 可借第二列用 $\operatorname{diag}(-1, -1) \in E_2(\Z)$ 变号，此时 $n \ge 2$），再消去第一行其余元素化为 $\operatorname{diag}(1, A')$（$A' \in \SL_{n-1}(\Z)$）。对 $n$ 归纳立得 $A \in E_n(\Z)$，故 $K_1(\Z) \cong \{\pm 1\}$。
+
+  \textbf{(b)} 由 Quillen--Suslin 定理，$k[x, y]$ 上每一个有限生成投射模均为自由模；由于 $k[x, y]$ 为交换整环（满足不变基数性 IBN），自由模的同构类由秩 $\Z_{\ge 0}$ 唯一决定，因此 $K_0(k[x, y]) \cong \Z$。此外，$k[x, y]$ 是正则 Noether 环（整体维数为 $2$，见第~10 章），故 Quillen 分解定理与 Bass 根本定理依次给出：
+  \[
+    G_n(k[x, y]) \cong K_n(k[x, y]) \cong K_n(k) \qquad (\forall n \ge 0).
+  \]
+  特别地，$G_0(k[x, y]) \cong K_0(k[x, y]) \cong K_0(k) \cong \Z$（任一有限生成模均由其有限自由分解中各自由模秩的交错和在 $G_0$ 中映至 $\Z$）。
+\end{solution}
+
+\begin{solution}[21.3]
+  \textbf{(a)} 回调第~12 章：$\PP^1_k$ 是光滑射影曲线，故每个凝聚层 $\mathcal{F} \in \Coh(\PP^1_k)$ 均有长度 $\le 1$ 的局部自由分解，从而 $K_0(\Coh(\PP^1_k)) \cong K_0(\mathbf{VB}(\PP^1_k))$。由 Grothendieck 分裂定理，$\PP^1_k$ 上任意秩 $r$ 向量丛皆分裂为线丛直和 $\bigoplus_{j=1}^r \OO(a_j)$。短正合列 $0 \to \OO(n - 1) \to \OO(n) \to k(p) \to 0$ 给出 $[\OO(n)] - [\OO(n - 1)] = [k(p)]$，归纳得
+  \[
+    [\OO(n)] = [\OO] + n[k(p)] \qquad (\forall n \in \Z).
+  \]
+  因此 $\{[\OO], [k(p)]\}$（同样 $\{[\OO], [\OO(1)]\}$，因为 $[k(p)] = [\OO(1)] - [\OO]$）生成 $K_0(\Coh(\PP^1_k))$。为证其 $\Z$-线性无关，考虑秩函数 $\rank : K_0 \to \Z$ 与次数函数 $\deg : K_0 \to \Z$（它们在短正合列下均严格可加，由 $\rank(\OO(n)) = 1, \deg(\OO(n)) = n$ 及 $\rank(k(p)) = 0, \deg(k(p)) = 1$ 唯一延拓至 $K_0$）。若 $a[\OO] + b[k(p)] = 0$，依次取 $\rank$ 得 $a = 0$，再取 $\deg$ 得 $b = 0$。故 $K_0(\Coh(\PP^1_k)) \cong \Z^2$。
+
+  \textbf{(b)} 由第~12 章 $\PP^1_k$ 上扭转层上同调：$\Ext^i(\OO(a), \OO(b)) \cong H^i(\PP^1_k, \OO(b - a))$。当 $d \ge 0$ 时 $h^0(\OO(d)) = d + 1, h^1 = 0$；当 $d = -1$ 时 $h^0 = h^1 = 0$；当 $d \le -2$ 时 $h^0 = 0, h^1 = -d - 1$。三种情形统一给出
+  \[
+    \chi(\OO(a), \OO(b)) = b - a + 1.
+  \]
+  在基 $\{[\OO], [\OO(1)]\}$ 下，欧氏配对矩阵 $E_{ij} = \chi(e_i, e_j)$ 为
+  \[
+    E_{\{\OO, \OO(1)\}} = \begin{pmatrix} \chi(\OO, \OO) & \chi(\OO, \OO(1)) \\ \chi(\OO(1), \OO) & \chi(\OO(1), \OO(1)) \end{pmatrix}
+    = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}.
+  \]
+  在基 $\{[\OO], [k(p)]\}$ 下（利用 $[k(p)] = [\OO(1)] - [\OO]$），算得 $\chi(\OO, k(p)) = 2 - 1 = 1$，$\chi(k(p), \OO) = 0 - 1 = -1$，$\chi(k(p), k(p)) = 1 - 2 - 0 + 1 = 0$，故
+  \[
+    E_{\{\OO, k(p)\}} = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}.
+  \]
+  两个矩阵皆为行列式 $1$ 的非对称整矩阵（其反对称化体现 $\PP^1$ 的 $1$-维 Serre 对偶：$\chi(\mathcal{F}, \mathcal{G}) = -\chi(\mathcal{G}, \mathcal{F} \otimes \OO(-2))$）。
+\end{solution}
+
+\begin{solution}[21.4]
+  \textbf{(a)} 取 $R = k[x, y]$。因为 $y - x^2$ 为非零因子，$R/(y - x^2)$ 有长度 $1$ 的自由（Koszul）分解
+  \[
+    0 \longrightarrow R \xrightarrow{\ \cdot(y - x^2)\ } R \longrightarrow R/(y - x^2) \longrightarrow 0.
+  \]
+  将其与 $R/(y) \cong k[x]$ 作张量积，由于 $y - x^2 \equiv -x^2 \pmod{y}$，得到链复形
+  \[
+    0 \longrightarrow k[x] \xrightarrow{\ \cdot(-x^2)\ } k[x] \longrightarrow 0.
+  \]
+  在整环 $k[x]$ 中 $-x^2$ 是非零因子，故该微分单射：$\Tor_1^R = 0$，$\Tor_0^R = k[x]/(x^2)$（$k$-维数为 $2$），$\Tor_{\ge 2}^R = 0$。Euler 示性数为 $\dim \Tor_0 - \dim \Tor_1 = 2 - 0 = 2$，精准等于抛物线与切线在原点的相交重数 $2$（横截性虽失效但维数未失衡，故无高阶 $\Tor$）。
+
+  \textbf{(b)} 对 $R = k[x, y]$ 中直线 $y = 0$ 的自交，将 $0 \to R \xrightarrow{\cdot y} R \to 0$ 与 $R/(y) \cong k[x]$ 张量，得
+  \[
+    0 \longrightarrow k[x] \xrightarrow{\ \cdot 0\ } k[x] \longrightarrow 0.
+  \]
+  立得 $\Tor_0^R = k[x]$、$\Tor_1^R = k[x]$、$\Tor_{\ge 2}^R = 0$。高阶 $\Tor_1$ 恰是该直线在 $\A^2$ 中法丛（余法层 $\mathcal{I}/\mathcal{I}^2 = (y)/(y^2) \cong k[x]$）的截面。
+
+  对 $S = k[x, y, z]$ 中两条相交直线 $L_1 = V(x, z)$ 与 $L_2 = V(y, z)$，因 $(y, z)$ 是正则序列，取 $S/(y, z)$ 的 Koszul 自由分解：
+  \[
+    0 \longrightarrow S \xrightarrow{\ \binom{-z}{y}\ } S^2 \xrightarrow{\ (y,\; z)\ } S \longrightarrow S/(y, z) \longrightarrow 0.
+  \]
+  将其与 $S/(x, z) \cong k[y]$ 张量（令 $x = z = 0$），得到复形
+  \[
+    0 \longrightarrow k[y] \xrightarrow{\ \binom{0}{y}\ } k[y]^2 \xrightarrow{\ (y,\; 0)\ } k[y] \longrightarrow 0.
+  \]
+  逐度计算同调：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\Tor_0^S = k[y] / (y) \cong k$（$1$ 维，对应交点原点）；
+    \item $\Tor_1^S = \Ker\bigl((y, 0)\bigr) / \Img\bigl(\binom{0}{y}\bigr) = (0 \oplus k[y]) / (0 \oplus y k[y]) \cong k$（$1$ 维）；
+    \item $\Tor_2^S = \Ker\bigl(\binom{0}{y}\bigr) = 0$。
+  \end{itemize}
+  Serre 交数公式给出 $\sum_i (-1)^i \dim_k \Tor_i^S = 1 - 1 + 0 = 0$。这精确反映几何事实：在三维空间中将 $L_2$ 沿 $z$ 方向平移至 $V(y, z - \varepsilon)$（$\varepsilon \ne 0$）即与 $L_1$ 彻底脱开，真实交点数为 $0$；经典纤维积只看到 $1$ 个孤立点，而导出纤维积用 $\Tor_1 = k$ 精确补偿了过量相交的亏格。
+\end{solution}
+
+\begin{solution}[21.5]
+  按 Milnor/Tate 方法（利用 Matsumoto 定理 $K_2(\Q) \cong K_2^M(\Q)$）。
+
+  \textbf{(a) 驯符号与无穷位符号的良定义性}。固定素数 $p$，对 $a, b \in \Q^\times$，令 $a = p^\alpha u, b = p^\beta v$（$\alpha = v_p(a), \beta = v_p(b)$，$u, v \in \Z_{(p)}^\times$）。则 $\partial_p(\{a, b\}) = (-1)^{\alpha\beta} u^\beta v^{-\alpha} \bmod p \in \F_p^\times$。易验证其关于 $a, b$ 双可乘且反对称。检验 Steinberg 关系 $\{a, 1 - a\} \mapsto 1$（$a \in \Q \setminus \{0, 1\}$）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $v_p(a) > 0$，则 $v_p(1 - a) = 0$ 且 $1 - a \equiv 1 \pmod p$，得 $(-1)^0 \cdot 1^{-v_p(a)} \equiv 1$；
+    \item 若 $v_p(a) = 0$ 且 $v_p(1 - a) = 0$，则 $(-1)^0 u^0 v^0 = 1$；
+    \item 若 $v_p(a) = 0$ 且 $v_p(1 - a) > 0$，则 $a \equiv 1 \pmod p$，得 $a^{v_p(1-a)} \equiv 1$；
+    \item 若 $v_p(a) = -k < 0$，则 $v_p(1 - a) = -k$ 且 $u = p^k a, v = p^k(1 - a) = p^k - u \equiv -u \pmod p$，故 $(-1)^{(-k)(-k)} u^{-k} (-u)^{k} = (-1)^{k^2 + k} = 1$（因 $k^2 + k$ 必偶）。
+  \end{itemize}
+  无穷位符号 $\partial_\infty(\{a, b\}) = (-1)^{s(a)s(b)}$ 同样双可乘；若 $a < 0$ 则 $1 - a > 0$（故 $s(a)s(1 - a) = 0$），因而 $\partial_\infty(\{a, 1 - a\}) = 1$。两者故均良定义于 $K_2(\Q)$ 上。
+
+  \textbf{(b) 素因子滤链与 $\partial_p$ 同构}。将全体素数按递增排列 $p_1 = 2 < p_2 = 3 < p_3 = 5 < \cdots$，置 $p_0 = -1$。记 $L_m \subset K_2(\Q)$（$m \ge 0$）为由所有 $\{x, y\}$（其中 $x, y$ 仅含素因子 $\le p_m$ 与 $-1$）生成的子群，显然 $K_2(\Q) = \bigcup_{m \ge 0} L_m$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 首先看 $m = 0$：$L_0 = \langle \{-1, -1\}\rangle$。因 $\{-1, -1\}^2 = \{1, -1\} = 1$，有 $|L_0| \le 2$；而 $\partial_\infty(\{-1, -1\}) = -1 \ne 1$，故 $L_0 \cong \Z/2$。
+    \item 归纳证对每个 $m \ge 1$（记 $p = p_m$），驯符号 $\partial_p$ 诱导出同构 $L_m / L_{m-1} \xrightarrow{\sim} \F_p^\times$（并注意 $L_{m-1} \subseteq \Ker \partial_p$，因小于 $p$ 的素数对 $v_p$ 全为零）。\emph{满射性}：对任意 $1 \le a \le p - 1$，$\{a, p\} \in L_m$ 且 $\partial_p(\{a, p\}) = a \bmod p$。\emph{单射性}：只需证明符号映射 $\psi_p : \F_p^\times \to L_m / L_{m-1}$，$\bar a \mapsto \{a, p\} \bmod L_{m-1}$（取 $1 \le a \le p - 1$）是群同态且为满射（因一旦 $\psi_p$ 为满同态，$\partial_p \circ \psi_p = \id_{\F_p^\times}$ 立得二者互逆同构）。
+    验证 $L_m/L_{m-1}$ 由 $\{a, p\}$（$1 \le a < p$）生成：因 $\{p, p\} = \{-1, p\}$，且用 $\{x, y\} = \{y, x\}^{-1}$ 与双可乘性将任何 $p$-项移到第二位置即可。验证 $\psi_p(\bar a \bar b) = \psi_p(\bar a) + \psi_p(\bar b)$（即对 $1 \le a, b < p$ 若 $ab = qp + r$，则 $0 \le q < p$ 且 $1 \le r < p$，欲证 $\{ab, p\} \equiv \{r, p\} \pmod{L_{m-1}}$）：若 $q = 0$ 则平凡；若 $q > 0$，利用 Steinberg 关系 $\bigl\{\frac{r}{ab}, \frac{qp}{ab}\bigr\} = 1$（因 $\frac{r}{ab} + \frac{qp}{ab} = 1$。），展开并模去 $L_{m-1}$（其中不含 $p$ 的符号全归零）：
+    \[
+      1 = \left\{\frac{r}{ab},\; p\right\} \cdot \left\{\frac{r}{ab},\; \frac{q}{ab}\right\} \equiv \{r, p\}\{ab, p\}^{-1} \pmod{L_{m-1}},
+    \]
+    因为 $r, a, b, q$ 全落在 $\{1, \dots, p - 1\}$ 内，所有素因子均严格小于 $p$，故 $\bigl\{\frac{r}{ab}, \frac{q}{ab}\bigr\} \in L_{m-1}$。因此 $\{ab, p\} \equiv \{r, p\} \pmod{L_{m-1}}$。
+  \end{itemize}
+
+  \textbf{(c) 拼合直和同构}。对任意 $m \ge 1$，短正合列 $0 \to L_{m-1} \to L_m \xrightarrow{\partial_{p_m}} \F_{p_m}^\times \to 0$（注意对一切 $k > m$，仍有 $\partial_{p_k}(L_m) = 1$）。故对全体 $K_2(\Q) = \bigcup L_m$，总映射 $\Phi = (\partial_\infty, (\partial_p)_p) : K_2(\Q) \to \{\pm 1\} \oplus \bigoplus_p \F_p^\times$ 既是单射（若 $x \in L_m$ 且 $\Phi(x) = 0$，沿 $m$ 向下逐层剥离至 $L_0$，再由 $\partial_\infty$ 逼得 $x = 0$），又是满射（由每层的 $L_m/L_{m-1} \xrightarrow{\sim} \F_{p_m}^\times$ 及 $L_0 \xrightarrow{\sim} \{\pm 1\}$ 逐层提升）。从而 $K_2(\Q) \cong \Z/2 \oplus \bigoplus_p \F_p^\times$。
+\end{solution}
+
+\begin{solution}[21.6]
+  下方脚本扩展第~\ref{sec:ch21-code} 节的 Dold--Kan 矩阵构造，先以 $\Z$ 上的整数零空间基校验 $d_0|_{N_n} = C_d[n]$（利用直接提取 $k = n$、唯一满射 $\id_{[n]}$ 分量构成的嵌入），再用 SymPy 对尖点三次曲线 $y^2 - x^3 = 0$ 与 $y = 0$ 及自交进行 Koszul 复形同调验证。
+\begin{pythoncode}
+import numpy as np
+import sympy as sp
+
+def surjections(n, k):
+    out = []
+    def bt(pos, val, lst):
+        if pos == n + 1:
+            if val == k: out.append(tuple(lst))
+            return
+        bt(pos + 1, val, lst + [val])
+        if val < k: bt(pos + 1, val + 1, lst + [val + 1])
+    bt(1, 0, [0]); return out
+
+def face_act(sig, i, k):
+    tau = sig[:i] + sig[i+1:]
+    vals = set(tau)
+    if len(vals) == k + 1: return ("id", tau, k)
+    miss = (set(range(k + 1)) - vals).pop()
+    if miss == 0: return ("d0", tuple(v - 1 for v in tau), k - 1)
+    return ("zero", None, -1)
+
+C_dim = {0: 1, 1: 1, 2: 2, 3: 1}
+C_d = {1: np.array([[0]]), 2: np.array([[0, 3]]), 3: np.array([[2], [0]])}
+basis = {n: [(k, s) for k in range(n + 1) for s in surjections(n, k)] for n in range(4)}
+
+def offsets(items):
+    d, off = {}, 0
+    for it in items: d[it] = off; off += C_dim[it[0]]
+    return d, off
+
+def face_mat(n, i):
+    do, dw = offsets(basis[n]); co, cw = offsets(basis[n - 1])
+    M = np.zeros((cw, dw), dtype=int)
+    for k, s in basis[n]:
+        typ, tau, k2 = face_act(s, i, k)
+        if typ == "id":
+            r, c = co[(k2, tau)], do[(k, s)]
+            M[r:r+C_dim[k2], c:c+C_dim[k]] = np.eye(C_dim[k], dtype=int)
+        elif typ == "d0":
+            r, c = co[(k2, tau)], do[(k, s)]
+            M[r:r+C_dim[k2], c:c+C_dim[k]] = C_d[k]
+    return M
+
+# (a) Verify inclusion C-n -> Gamma(C)-n lands inside N-n and intertwines d-0 with C-d[n]!
+D = {(n, i): face_mat(n, i) for n in range(1, 4) for i in range(n + 1)}
+for n in (1, 2, 3):
+    do, dw = offsets(basis[n]); co, cw = offsets(basis[n - 1])
+    iota_n = np.zeros((dw, C_dim[n]), dtype=int)
+    r0 = do[(n, tuple(range(n + 1)))]
+    iota_n[r0:r0+C_dim[n], :] = np.eye(C_dim[n], dtype=int)
+    for i in range(1, n + 1):
+        assert np.all(D[(n, i)] @ iota_n == 0)  # image lies in N-n
+    iota_prev = np.zeros((cw, C_dim[n-1]), dtype=int)
+    rp = co[(n-1, tuple(range(n)))]
+    iota_prev[rp:rp+C_dim[n-1], :] = np.eye(C_dim[n-1], dtype=int)
+    # Check D[(n, 0)] @ iota-n == iota-prev @ C-d[n]
+    assert np.array_equal(D[(n, 0)] @ iota_n, iota_prev @ C_d[n])
+print("(a) Dold-Kan differentials d_0|_{N_n} == C_d[n] verified for n=1,2,3!")
+
+# (b) Cusp curve y**2 - x**3 = 0 meeting y = 0 and self-intersection
+x, y = sp.symbols("x y")
+# Koszul differential of (y**2 - x**3) reduced mod (y) gives -x**3 : k[x] -> k[x]
+d_cusp = sp.rem(y**2 - x**3, y, y)
+print(f"(b1) cusp cap line: d = {d_cusp}, Tor_0 = k[x]/({d_cusp}) (mult = {sp.Poly(d_cusp, x).degree()}), Tor_1 = 0")
+# Self-intersection: (y**2 - x**3) reduced mod (y**2 - x**3) gives 0 : A -> A
+d_self = sp.rem(y**2 - x**3, y**2 - x**3, y)
+print(f"(b2) cusp self-intersection: d = {d_self}, Tor_0 = A, Tor_1 = A (equal ranks!)")
+\end{pythoncode}
+  \textbf{运行说明}：第 (a) 问确认了恒等满射直和项 $C_n \hookrightarrow \Gamma(C)_n$ 精确落在 $\bigcap_{i=1}^n \Ker d_i = N_n(\Gamma(C))$ 内（且结合第~\ref{sec:ch21-code} 节秩相等性知它就是整同构 $C_n = N_n(\Gamma(C))$），并满足 $d_0 \circ \iota_n = \iota_{n-1} \circ C_d[n]$（对 $n = 1, 2, 3$ 断言均通过）；第 (b) 问输出尖点曲线与 $x$-轴相交的导出微分 $d = -x^3$（$\Tor_0 = k[x]/(x^3)$，相交重数 $3$，$\Tor_1 = 0$），以及尖点曲线自交的导出微分 $d = 0$（$\Tor_0 \cong \Tor_1 \cong k[x, y]/(y^2 - x^3)$）。
+\end{solution}

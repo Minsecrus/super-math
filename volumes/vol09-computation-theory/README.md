@@ -1,7 +1,7 @@
 # 第九卷《超级计算理论：组合、逻辑、复杂度与现代密码》
 
 > **Super Theory of Computation: Combinatorics, Logic, Complexity, and Cryptography**  
-> 规格：**七编 20 章**（前 19 章迁留完稿，含 105 道习题及全解；第 20 章为 ADR-0001 扩充 TODO 蓝图骨架） · 镜像语言：**Rust 2021 (`std`) / Python (`NumPy` / `SciPy`)** · 状态：**迁移完成（待重编校验）**
+> 规格：**七编 20 章**（全部 20 章完稿，含 120 道习题及全解） · 镜像语言：**Rust 2021 (`std`) / Python (`NumPy` / `SciPy`)** · 状态：**完稿（双册 PDF 与 Markdown 已校验）**
 
 [主书 PDF](./超级计算理论.pdf)　·　[全解 PDF](./超级计算理论_习题全解.pdf)　·　[分卷前言](./markdown/00-preface.md)　·　[阅读目录](./markdown/SUMMARY.md)　·　[习题全解](./markdown/solutions.md)
 
@@ -27,30 +27,30 @@
 - **[第 8 章 拟阵、次模优化、近似算法与在线竞争](./markdown/08-greedy.md)**：拟阵公理、Rado–Edmonds 贪心与 Edmonds 拟阵交极小极大定理、次模函数与 Lovász 延拓、LP/SDP 舍入与原始-对偶法、在线分页与滑雪竞争分析 · Rust/Python 镜像。
 - **[第 9 章 算法博弈论、机制设计与分布式共识导引](./markdown/09-games.md)**：Nash 均衡、$(\lambda,\mu)$-平滑性 PoA、乘法权重无悔收敛至 CCE、VCG 与 Myerson 最优拍卖、Gale–Shapley 稳定匹配、FLP 异步不可能性与 BFT $3f+1$ 下界 · Python 镜像。
 
-### 第四编 数理逻辑、证明论与可计算性
-- **[第 10 章 一阶逻辑、证明论、SMT 与 Gödel 不完备定理](./markdown/10-logic.md)**：一阶语法语义、Henkin 完备性、紧致性与 Löwenheim–Skolem、Gentzen 矢列演算切消与 `DPLL(T)` SMT、对角引理、Gödel–Rosser 不完备定理与 Tarski 定理 · Python 镜像。
-- **[第 11 章 形式语言、时序逻辑、可计算性与 Kolmogorov 复杂度](./markdown/11-machines.md)**：Myhill–Nerode 最小自动机、CFG/PDA、LTL/Büchi 模型检验、通用图灵机与 $\lambda$-演算等价性、停机不可判定、Rice 定理与 Kolmogorov 复杂度 · Rust 镜像。
+### 第四编 形式语言、自动机与可计算性
+- （原一阶逻辑、证明论、SMT 与 Gödel 不完备定理章已按 ADR-0001 迁入卷二《超级逻辑与数学基础》第 1 章。）
+- **[第 10 章 形式语言、时序逻辑、可计算性与 Kolmogorov 复杂度](./markdown/10-machines.md)**：Myhill–Nerode 最小自动机、CFG/PDA、LTL/Büchi 模型检验、通用图灵机与 $\lambda$-演算等价性、停机不可判定、Rice 定理与 Kolmogorov 复杂度 · Rust 镜像。
 
 ### 第五编 计算复杂度谱系与量子信息
-- **[第 12 章 经典时间空间复杂度与描述复杂度](./markdown/12-classes.md)**：时间/空间层级定理、Cook–Levin 与 Fagin 定理、Savitch 定理、Immerman–Szelepcsényi 定理、多项式层级 $\mathsf{PH}$ 与相对化障碍 · Rust CDCL SAT 求解器镜像。
-- **[第 13 章 电路、通信、证明复杂度与细粒度/参数化硬度](./markdown/13-lower.md)**：Shannon 电路下界、Karp–Lipton、Håstad 切换引理与归结鸽笼下界、双人通信矩阵秩与愚弄集、$\mathsf{ETH}/\mathsf{SETH}$ 与树宽 $\mathsf{FPT}$ 动态规划 · Python 镜像。
-- **[第 14 章 计数复杂度与代数复杂度](./markdown/14-counting.md)**：$\#\mathsf{P}$ 与 Valiant 积和式完全性、Toda 定理、FPRAS 近似计数与采样等价、算术电路、Schwartz–Zippel 引理与 $\mathsf{VP}/\mathsf{VNP}$ · Rust/Python 镜像。
-- **[第 15 章 随机复杂度、交互证明与 PCP 定理](./markdown/15-proofs.md)**：$\mathsf{BPP}$ 误差放大、Sipser–Gács–Lautemann 与 Nisan–Wigderson 去随机化、多线性扩张与 Sum-Check、Shamir 定理 $\mathsf{IP}=\mathsf{PSPACE}$ 与 PCP 不可近似性 · Python 镜像。
-- **[第 16 章 量子计算、量子信息论与量子纠错](./markdown/16-quantum.md)**：密度矩阵与 Kraus 信道、CHSH Tsirelson 界与 Holevo 界、QFT/Shor/Grover 与 BBBV 查询下界、不可克隆、Knill–Laflamme 条件与 Steane 稳定子纠错码 · Python 镜像。
+- **[第 11 章 经典时间空间复杂度与描述复杂度](./markdown/11-classes.md)**：时间/空间层级定理、Cook–Levin 与 Fagin 定理、Savitch 定理、Immerman–Szelepcsényi 定理、多项式层级 $\mathsf{PH}$ 与相对化障碍 · Rust CDCL SAT 求解器镜像。
+- **[第 12 章 电路、通信、证明复杂度与细粒度/参数化硬度](./markdown/12-lower.md)**：Shannon 电路下界、Karp–Lipton、Håstad 切换引理与归结鸽笼下界、双人通信矩阵秩与愚弄集、$\mathsf{ETH}/\mathsf{SETH}$ 与树宽 $\mathsf{FPT}$ 动态规划 · Python 镜像。
+- **[第 13 章 计数复杂度与代数复杂度](./markdown/13-counting.md)**：$\#\mathsf{P}$ 与 Valiant 积和式完全性、Toda 定理、FPRAS 近似计数与采样等价、算术电路、Schwartz–Zippel 引理与 $\mathsf{VP}/\mathsf{VNP}$ · Rust/Python 镜像。
+- **[第 14 章 随机复杂度、交互证明与 PCP 定理](./markdown/14-proofs.md)**：$\mathsf{BPP}$ 误差放大、Sipser–Gács–Lautemann 与 Nisan–Wigderson 去随机化、多线性扩张与 Sum-Check、Shamir 定理 $\mathsf{IP}=\mathsf{PSPACE}$ 与 PCP 不可近似性 · Python 镜像。
+- **[第 15 章 量子计算、量子信息论与量子纠错](./markdown/15-quantum.md)**：密度矩阵与 Kraus 信道、CHSH Tsirelson 界与 Holevo 界、QFT/Shor/Grover 与 BBBV 查询下界、不可克隆、Knill–Laflamme 条件与 Steane 稳定子纠错码 · Python 镜像。
 
 ### 第六编 代数算法、编码理论与现代密码学
-- **[第 17 章 代数与数论算法引擎](./markdown/17-ntt.md)**：Cooley–Tukey FFT 与有限域原根 NTT、负包裹卷积与 CRT、Tonelli–Shanks、Miller–Rabin 与 AKS 思路、Pollard-$\rho$ 与离散对数 BSGS/Pohlig–Hellman · Rust 镜像。
-- **[第 18 章 信息论、信源/信道编码与现代纠错码](./markdown/18-coding.md)**：Shannon 熵与信道编码定理、线性码 Hamming/Singleton/GV 界、Reed–Solomon 码 Berlekamp–Welch 与 Sudan 列表译码、LDPC 和积译码与 Polar 极化码 · Python 镜像。
-- **[第 19 章 现代密码学基石、安全多方计算与零知识证明](./markdown/19-privacy.md)**：OWF/PRG/PRF 与 IND-CPA、Goldreich–Levin、交互零知识、Schnorr $\Sigma$-协议、R1CS/QAP 与 KZG/SNARK 骨架、Shamir 门限共享、不经意传输与 Yao 混淆电路 · Python 镜像。
-- **[第 20 章 格几何算法、后量子密码与全同态加密](./markdown/20-lattices.md)**：欧氏格与 Minkowski 凸体定理、LLL 格基约简与多项式终止性、LWE/Ring-LWE、对偶格与高斯平滑参数、GSW 分层全同态加密与自举 · Python 镜像。
+- **[第 16 章 代数与数论算法引擎](./markdown/16-ntt.md)**：Cooley–Tukey FFT 与有限域原根 NTT、Bluestein 任意长度变换、负包裹卷积与 Garner CRT、形式幂级数 Newton 求逆/带余除法与多点求值/插值（素性/分解/离散对数见卷六·第 5 章） · Rust 镜像。
+- **[第 17 章 信息论、信源/信道编码与现代纠错码](./markdown/17-coding.md)**：Shannon 熵与信道编码定理、线性码 Hamming/Singleton/GV 界、Reed–Solomon 码 Berlekamp–Welch 与 Sudan 列表译码、LDPC 和积译码与 Polar 极化码 · Python 镜像。
+- **[第 18 章 现代密码学基石、安全多方计算与零知识证明](./markdown/18-privacy.md)**：OWF/PRG/PRF 与 IND-CPA、Goldreich–Levin、交互零知识、Schnorr $\Sigma$-协议、R1CS/QAP 与 KZG/SNARK 骨架、Shamir 门限共享、不经意传输与 Yao 混淆电路 · Python 镜像。
+- **[第 19 章 格几何算法、后量子密码与全同态加密](./markdown/19-lattices.md)**：对偶格与高斯平滑参数、Banaszczyk 尾界、LWE/Ring-LWE、Regev 公钥加密、GSW 分层全同态加密与模数切换、后量子四大路线与 ABE/FE/iO（Minkowski/LLL 见卷六·第 6 章） · Python 镜像。
 
-### 第七编 算术电路与张量复杂度（ADR-0001 扩充骨架）
-- **第 20 章** `20_arithmetic_circuits_tensor_complexity.tex` — 算术电路下界、矩阵乘法指数与 $\mathsf{VP}$ vs $\mathsf{VNP}$（骨架，联动卷六·第 17–20 章）
+### 第七编 算术电路与张量复杂度
+- **[第 20 章 算术电路下界、矩阵乘法与 $\mathsf{VP}$ vs $\mathsf{VNP}$](./markdown/20-arithmetic-circuits-tensor-complexity.md)**：Baur–Strassen 梯度定理、VSBR 深度约化与移位偏导、Strassen/Laderman 分解、边界秩与 Schönhage 渐近和不等式、Mignon–Ressayre 积和式二次下界与严格缩短分离路线 · Python 镜像。
 
 ### 书末附录与索引
 - **[附录 A 核心术语中英对照与“定义—复杂度—代码”速查词典](./markdown/app-a-glossary.md)**
 - **[附录 B 原著蓝本定位与跨卷接口溯源表](./markdown/app-b-reading-guide.md)**
-- **[名词索引（英中对照，391 条）](./markdown/app-d-index.md)**
+- **[名词索引（英中对照，360 条）](./markdown/app-d-index.md)**
 
 ## 复现构建与真机校验
 从仓库根目录运行以下命令即可完整重编本卷双册 PDF、同步全套 Markdown 并真机实跑全部 40 段 Rust / Python 代码：

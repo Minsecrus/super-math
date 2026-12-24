@@ -1,0 +1,127 @@
+% _sol_05.tex — 第二卷第 5 章习题全解
+
+\section*{第~5 章\texorpdfstring{\quad}{ }类型空间、Morley 秩与稳定理论导引}
+
+\begin{solution}[\ref{ex:ch5-1}]
+  在 $\mathrm{DLO}$ 的可数模型 $(\Q,<)$ 上，为每个无理数 $r\in\R\setminus\Q$ 定义公式集合
+  \[
+    p_r(x) \coloneqq \{q < x : q\in\Q,\; q < r\} \;\cup\; \{x < q' : q'\in\Q,\; q' > r\}.
+  \]
+  \begin{itemize}[leftmargin=1.6em]
+    \item \textbf{一致性}：任意有限子集仅含有限个下界 $q_1,\dots,q_s < r$ 与有限个上界 $q'_1,\dots,q'_t > r$；因 $\max q_i < r < \min q'_j$ 且 $\Q$ 稠密，必存在有理数落在其间满足全部有限公式。
+    \item \textbf{完全性与互异性}：因 $\mathrm{DLO}$ 具量词消去，任一含参数 $\Q$ 的原子公式形如 $x=q, x<q, q<x$，其真值全由 $p_r$ 唯一决定（因 $r$ 为无理数，所有 $x\neq q$ 亦被推出）。若 $r_1 < r_2$ 为两异无理数，取有理数 $q\in(r_1,r_2)$，则 $(x<q)\in p_{r_1}$ 而 $(q<x)\in p_{r_2}$，故 $p_{r_1}\neq p_{r_2}$。
+  \end{itemize}
+  因 $|\R\setminus\Q|=2^{\aleph_0}$，故 $|S_1(\Q)|=2^{\aleph_0}>\aleph_0$（注意还含 $\aleph_0$ 个实现的孤立型及 $\pm\infty$ 两型），故 $\mathrm{DLO}$ 不是 $\omega$-稳定的。同时取公式 $\varphi(x,y)\coloneqq (x < y)$ 与序列 $a_i = b_i = i\in\Q$（$i<\omega$），显有 $(\Q,<)\models\varphi(a_i,b_j)\iff i<j$，直接见证序性质（OP），故 $\mathrm{DLO}$ 不稳定。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-2}]
+  \textbf{(1) 完备性}：任取两可数模型 $\mathcal{M},\mathcal{N}\models T_{\mathrm{eq},2}$。因每个等价类大小恰为 $2$ 且总模型可数无限，二者均恰好由 $\aleph_0$ 个两两不交的 $2$-元等价类组成。将各自等价类按 $\omega$ 编号并在每对内任意双射配对，即得同构 $\mathcal{M}\cong\mathcal{N}$。故 $T_{\mathrm{eq},2}$ 为 $\aleph_0$-范畴且无有限模型，由 \L{}o\'s--Vaught 判准知其完备（且具量词消去：若给 $x\in A$ 补唯一配偶，可将 $E$ 视作固定对合函数）。
+
+  \textbf{(2) $S_1(A)$ 计数}：设有限参数集 $A$ 恰好触及 $m$ 个不同的等价类，其中 $s$ 个等价类已在 $A$ 中完整出现（两个元素全在 $A$ 内），其余 $m-s$ 个等价类各仅含 $1$ 个元素在 $A$ 内。新元素 $x$ 的 $1$-型恰好分为：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 等于 $A$ 中已有某个元素：共 $|A| = m + s$ 个孤立主型（满足 $x=a$）；
+    \item 与那 $m-s$ 个半空类中的某个代表 $b$ 等价但不相等：共 $m-s$ 个孤立主型（满足 $E(x,b)\land x\neq b$）；
+    \item 落在所有 $A$ 所涉类之外的全新等价类中：因全部新类彼此自同构可互换，恰好仅余 $1$ 个完全型 $p_{\mathrm{new}}(x)=\{\neg E(x,a) : a\in A\}$。
+  \end{itemize}
+  相加得 $|S_1(A)| = (m+s) + (m-s) + 1 = 2m + 1$。
+
+  \textbf{(3) Morley 秩与阶}：任意含参公式 $\varphi(x)$ 定义的子集要不仅涉及有限个等价类（有限集，从而 $\mathrm{RM}=0$），要不包含了除有限个外所有等价类（余有限集）。因此无法把 $x=x$ 拆成无限个互斥的无限子集（即不可拆成无限个秩 $\ge 1$ 的互斥集），却可以拆成无限个互斥的 $2$-元类（均秩 $0$）。故 $\mathrm{RM}(x=x)=1$。又因任何两个余有限集必相交，无法拆成 $2$ 个互斥的秩 $1$ 子集，故 $\mathrm{dM}(x=x)=1$（$T_{\mathrm{eq},2}$ 是强极小理论）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-3}]
+  设 $a,b\in D=\delta(\mathbb{M})$，且 $a\in\mathrm{acl}(A\cup\{b\})\setminus\mathrm{acl}(A)$。按 $\mathrm{acl}$ 定义，存在含参数 $A$ 的公式 $\varphi(x,y)$，使得 $\mathbb{M}\models\varphi(a,b)$ 且集合 $\{x\in D : \mathbb{M}\models\varphi(x,b)\}$ 有限；记其确切基数为正整数 $k\ge 1$（同时可将 $\delta(x)\land\delta(y)$ 并入 $\varphi(x,y)$）。
+
+  构造加强公式（限制在 $x$-纤维大小恰等于 $k$ 的那些 $y$ 上）：
+  \[
+    \psi(x, y) \;\coloneqq\; \varphi(x, y) \land \delta(x) \land \delta(y) \land \exists^{=k} z\,\bigl(\varphi(z, y) \land \delta(z)\bigr).
+  \]
+  其中 $\exists^{=k}$ 是普通一阶缩写（恰好存在 $k$ 个互异元素）。显然 $\mathbb{M}\models\psi(a,b)$。现反设 $b\notin\mathrm{acl}(A\cup\{a\})$，则集合 $Y\coloneqq\{y\in D : \mathbb{M}\models\psi(a,y)\}$ 必为\textbf{无限集}。
+
+  因 $D$ 是强极小集且 $Y\subseteq D$ 为含参可定义无限集，其补集 $D\setminus Y$ 必\textbf{有限}。记 $m\coloneqq |D\setminus Y|<\infty$。先考察公式 $\theta(x)\coloneqq \delta(x) \land \exists^{\ge\infty} y\,\psi(x,y)$——由于强极小集中“无限”等价于“余有限”（但须用一阶句表达），利用以下巧思：考虑集合
+  \[
+    B \;\coloneqq\; \bigl\{x\in D \;\big|\; |\{y\in D : \neg\psi(x, y)\}| \le m\bigr\}.
+  \]
+  该条件可由单一不含 $b$ 的 $\mathcal{L}(A)$-公式表达。显然 $a\in B$（因为对 $x=a$，补集大小恰为 $m$）。又因 $a\notin\mathrm{acl}(A)$，$B$ 不可能有限，故由强极小性 $B$ 必在 $D$ 中\textbf{余有限}（从而无限）。
+
+  现在在 $B$ 中任意挑选 $k+1$ 个互不相同的元素 $a_1, a_2, \dots, a_{k+1} \in B$。对每个 $i\in\{1,\dots,k+1\}$，不满足 $\psi(a_i, y)$ 的例外点 $y\in D$ 至多只有 $m$ 个，因此全部例外点总计至多 $(k+1)m$ 个。因为 $D$ 是无限集，必存在某个 $b'\in D$ 避开所有这些例外点，使
+  \[
+    \mathbb{M}\models \bigwedge_{i=1}^{k+1} \psi(a_i, b').
+  \]
+  特别地，由 $\psi(a_1, b')$ 得知集合 $\{x\in D : \mathbb{M}\models\varphi(x, b')\}$ 的大小恰等于 $k$；然而它却同时装入了 $k+1$ 个互异元素 $a_1,\dots,a_{k+1}$，矛盾。故 $Y$ 必有限，即 $b\in\mathrm{acl}(A\cup\{a\})$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-4}]
+  \textbf{(1) 素理想双射}：因 $\mathrm{ACF}_0$ 在环语言 $\{0,1,+,-,\cdot\}$ 上具备量词消去，任一含参数 $K$ 的公式 $\varphi(\vec{x})$ 均等价于有限多项式等式 $f(\vec{x})=0$ 与不等式 $g(\vec{x})\neq 0$（$f,g\in K[\vec{x}]$）的布尔组合。故完全 $n$-型 $p\in S_n(K)$ 由它包含哪些等式原子 $f(\vec{x})=0$ 唯一决定（因 $(g(\vec{x})\neq 0)\in p \iff (g(\vec{x})=0)\notin p$）。记 $I_p\coloneqq\{f\in K[\vec{x}] : (f(\vec{x})=0)\in p\}$。验证 $I_p$ 为素理想：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $0\in I_p$ 且 $1\notin I_p$（一致性）；
+    \item 若 $f,g\in I_p$ 且 $h\in K[\vec{x}]$，则 $f+g=0$ 与 $hf=0$ 均由 $p$ 逻辑推出，故 $I_p$ 为理想；
+    \item 若 $fg\in I_p$，则 $(f(\vec{x})=0 \lor g(\vec{x})=0)\in p$；由完全型对析取的极大性，必有 $f\in I_p$ 或 $g\in I_p$。
+  \end{itemize}
+  反之任意素理想 $\mathfrak{p}\in\mathrm{Spec}(K[\vec{x}])$，在整环商域 $\operatorname{Frac}(K[\vec{x}]/\mathfrak{p})$ 的代数闭包中，$(\bar{x}_1,\dots,\bar{x}_n)$ 的完全型恰好满足 $I_p=\mathfrak{p}$。故 $S_n(K)\leftrightarrow\mathrm{Spec}(K[x_1,\dots,x_n])$ 为自然双射。
+
+  \textbf{(2) $S_1(K)$ 与 Krull 维数直觉}：因为 $K[x]$ 是主理想整环（PID），其全部素理想只有：(a) 极大理想 $(x-c)$（$c\in K$），对应孤立型 $x=c$（仅 $1$ 个实现，故 $\mathrm{RM}=0$）；(b) 零理想 $(0)$，对应唯一超越泛型 $\{f(x)\neq 0 : f\in K[x]\setminus\{0\}\}$（因任意两个非零多项式的零点集之补皆余有限，$\mathrm{RM}=1$）。高维情形下，若素理想 $\mathfrak{p}$ 定义的不可约仿射簇 $V(\mathfrak{p})$ 的 Krull 维数为 $d$，则 $V(\mathfrak{p})$ 可沿超平面切出无穷族互不相交的 $d-1$ 维闭子簇（如 $f(x)=c$, $c\in K$），并按对 $d$ 的归纳即证 $\mathrm{RM}(\mathfrak{p}) = \dim V(\mathfrak{p})$（Zariski 拓扑下不可约闭集对应 $\mathrm{dM}=1$）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-5}]
+  \textbf{第一步：证明 $\mathcal{P}=\mathcal{M}$}。假设 $\mathcal{P}\preceq\mathcal{M}$ 是 $M_0\cup D(\mathcal{M})$ 上的素模型（由 $\omega$-稳定性存在）。由于 $D(\mathcal{M})\subseteq P\subseteq M$，故强极小公式 $\delta(x)$（定义于 $M_0\subseteq P$）在两模型上的实现集合完全相同：$\delta(\mathcal{P}) = D(\mathcal{M}) = \delta(\mathcal{M})$。因 $\delta$ 是无限公式，若 $\mathcal{P}\neq\mathcal{M}$（即 $\mathcal{P}\precneqq\mathcal{M}$），则三元组 $(\mathcal{P},\mathcal{M},\delta)$ 恰好构成 $T$ 的一个 Vaughtian 对，与题设“无 Vaughtian 对”直接矛盾。故必有 $\mathcal{P}=\mathcal{M}$。
+
+  \textbf{第二步：确定不可数模型维数并得出同构}。设 $\mathcal{M},\mathcal{N}\models T$ 是任意两个基数均为不可数基数 $\lambda > \aleph_0$ 的模型。因 $\mathcal{M}_0$ 为 $T$ 的素模型，可将其视为二者的公共初等子结构 $\mathcal{M}_0\preceq\mathcal{M},\mathcal{N}$（$|M_0|=\aleph_0$）。由第一步，$\mathcal{M}$ 是 $M_0\cup D(\mathcal{M})$ 上的素模型，故其基数上界由素模型构造中的 $|M_0\cup D(\mathcal{M})| + |\mathcal{L}|$ 决定：
+  \[
+    \lambda = |M| = \max\bigl(\aleph_0,\, |D(\mathcal{M})|\bigr) \implies |D(\mathcal{M})| = \lambda.
+  \]
+  在强极小集 $D$ 上取相对于 $M_0$ 的预几何独立基 $B_M\subseteq D(\mathcal{M})$。因每个元素落在某个有限子集 $B_0\subseteq B_M$ 加上 $M_0$ 的代数闭包中（每个有限公式仅贡献有限元），故 $|D(\mathcal{M})|\le \max(\aleph_0, |B_M|)$，从而 $|B_M| = \lambda$。同理 $\mathcal{N}$ 中的独立基 $B_N\subseteq D(\mathcal{N})$ 也满足 $|B_N|=\lambda$。
+
+  任取双射 $f:B_M\to B_N$。因为 $B_M,B_N$ 在 $D$ 上是相对 $M_0$ 的 $\mathrm{acl}$-独立集，按强极小集上唯一独立元类型性质（对任一未落入 $\mathrm{acl}(M_0\cup B_0)$ 的 $b\in D$，其完全型 $\mathrm{tp}(b/M_0\cup B_0)$ 均由“$\delta(x)$ 且避开所有 $\mathrm{acl}(M_0\cup B_0)$ 中的有限定义集”唯一确定），映射 $f\cup\mathrm{id}_{M_0}$ 构成初等映射。由 $\mathrm{acl}$ 闭包及素模型的唯一性（向后往返或孤立型延伸），该初等映射延拓为从 $M_0\cup D(\mathcal{M})$ 之素模型 $\mathcal{M}$ 到 $M_0\cup D(\mathcal{N})$ 之素模型 $\mathcal{N}$ 的同构 $\mathcal{M}\cong\mathcal{N}$。故 $T$ 对一切不可数基数 $\lambda$ 均范畴。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch5-6}]
+  下面纯标准库 Python 脚本验证 Paley 图 $P_p$（$p\equiv 1\pmod{4}$ 素数）的 $k$-扩张公理最高阶数，并在 $\F_2^4$ 预几何中随机生成多个极大 $\mathrm{acl}$-独立基验证基数恒等于 $4$。
+\begin{pythoncode}
+import itertools, random
+
+def is_qr(x, p):
+    x %= p
+    return x != 0 and pow(x, (p - 1) // 2, p) == 1
+
+def satisfies_ext(p, k):
+    for S in itertools.combinations(range(p), k):
+        for mask in range(1 << k):
+            if not any(
+                z not in S and all(is_qr(z - S[i], p) == bool((mask >> i) & 1) for i in range(k))
+                for z in range(p)
+            ):
+                return False
+    return True
+
+for p in (5, 13, 17, 29, 37, 41):
+    max_k = 0
+    for k in (1, 2, 3):
+        if satisfies_ext(p, k):
+            max_k = k
+        else:
+            break
+    print(f"Paley({p:2d}): max k-extension satisfied (up to 3) = {max_k}")
+
+# F-2 to 4 极大 acl-独立基基数校验
+def acl_f2(gens):
+    span = {0}
+    for g in gens:
+        span |= {x ^ g for x in span}
+    return span
+
+rng = random.Random(2026)
+sizes = []
+all_vecs = list(range(1, 16))
+for _ in range(20):
+    order = all_vecs[:]
+    rng.shuffle(order)
+    basis, closed = [], {0}
+    for v in order:
+        if v not in closed:
+            basis.append(v)
+            closed = acl_f2(basis)
+    sizes.append(len(basis))
+print("F_2^4 maximal acl-independent basis sizes (20 trials):", set(sizes))
+\end{pythoncode}
+  运行结果显示：$20$ 次随机顺序贪心构造出的 $\F_2^4$ 极大 $\mathrm{acl}$-独立集大小恒为 $\{4\}$，验证了预几何维数的良定义性；同时 Paley 图随素数增大逐步满足更高阶的 Rado 扩张公理：$p=5$ 时最高阶数为 $1$，$p=13,17$ 时为 $2$，$p=29,37,41$ 时达到测试上限 $3$。
+\end{solution}

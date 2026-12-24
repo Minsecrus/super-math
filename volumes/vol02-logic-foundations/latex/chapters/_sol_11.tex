@@ -1,0 +1,128 @@
+% _sol_11.tex — 第二卷第 11 章习题全解
+
+\section*{第~11 章\texorpdfstring{\quad}{ }描述集合论：Borel/射影层级与决定性公理}
+
+\begin{solution}[\ref{ex:ch11-1}]
+  \textbf{($\Leftarrow$)}：设 $T\subseteq\omega^{<\omega}$ 为树，$F=[T]$。取任意 $x\in\omega^\omega\setminus[T]$，按定义存在某个 $n<\omega$ 使 $s\coloneqq x\upharpoonright n\notin T$。此时基本开邻域 $N_s$ 包含 $x$，且对任何 $y\in N_s$ 均有 $y\upharpoonright n=s\notin T$，故 $N_s\cap[T]=\emptyset$。因此 $\omega^\omega\setminus[T]$ 为开集，即 $[T]$ 为闭集。
+
+  \textbf{($\Rightarrow$)}：设 $F\subseteq\omega^\omega$ 为闭集。定义有限前缀集
+  \[
+    T \;\coloneqq\; \{x\upharpoonright n : x\in F,\; n<\omega\} \;\subseteq\; \omega^{<\omega}.
+  \]
+  显见 $T$ 对前缀封闭（是树）且被修剪（每个 $s=x\upharpoonright n\in T$ 均具有延伸 $x\upharpoonright(n+1)\in T$）。验证 $F=[T]$：显然 $F\subseteq[T]$；反之，若 $y\in[T]$，则对每个 $n<\omega$ 均有 $y\upharpoonright n\in T$，按定义存在 $x_n\in F$ 满足 $x_n\upharpoonright n = y\upharpoonright n$。这说明序列 $x_n$ 的每个基本开邻域最终覆盖 $y$，即 $x_n\to y$。因 $F$ 闭，得 $y\in F$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-2}]
+  先证 $A\subseteq\omega^\omega$ 为\textbf{开集}的情形（闭集由交换 I、II 角色并多走一步首招立刻等价归约，或对称给出）。
+
+  反设玩家 I 在 $G(A)$ 中\textbf{没有}必胜策略。称一个偶数长度有限历史 $s\in\omega^{<\omega}$ 为“对 II 安全的”，若玩家 I 从位置 $s$ 出发没有必胜策略。按假设，空序列 $\emptyset$ 对 II 安全。
+
+  构造玩家 II 的策略 $\tau$ 如下：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 设当前已达某个对 II 安全的偶数长位置 $s$，接下来轮到玩家 I 走任一步 $a\in\omega$ 得到奇数长位置 $s^\frown a$。
+    \item 断言：必存在某个回应 $b\in\omega$ 使得 $s^\frown a^\frown b$ 仍对 II 安全。否则，对每个 $b\in\omega$ 均存在 I 从 $s^\frown a^\frown b$ 出发的必胜策略 $\sigma_b$；把它们拼合（I 先走 $a$，若 II 回 $b$ 则按 $\sigma_b$ 行棋），就得到 I 从 $s$ 出发的必胜策略，与 $s$ 对 II 安全矛盾。
+    \item 令 $\tau(s^\frown a)$ 取使 $s^\frown a^\frown b$ 对 II 安全的最小 $b\in\omega$。
+  \end{itemize}
+  验证 $\tau$ 是玩家 II 的必胜策略：任给按照 $\tau$ 进行的一盘完整对局 $x\in\omega^\omega$，其全部偶数前缀 $x\upharpoonright(2n)$ 均对 II 安全。反设 $x\in A$；因 $A$ 是\textbf{开集}，必存在足够大的 $n<\omega$ 使得基本开邻域 $N_{x\upharpoonright(2n)}\subseteq A$。但如此一来，玩家 I 从位置 $x\upharpoonright(2n)$ 出发只需随意出招即可保证最终结果落入 $A$，即拥有必胜策略，与 $x\upharpoonright(2n)$ 对 II 安全矛盾。故 $x\notin A$，即玩家 II 必胜。
+
+  若 $A$ 为闭集，则 $B\coloneqq\omega^\omega\setminus A$ 为开集；假设 II 没有必胜策略，对调上述角色（考虑奇数长位置）即得 I 有必胜策略。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-3}]
+  \textbf{(1) 构造通用解析集}：固定 $\omega^{<\omega}$ 的一个递归双射枚举 $\langle s_k : k<\omega\rangle$（使 $s_k$ 的真前缀总有下标 $<k$）。对每个 $c\in\omega^\omega$，用其特征函数编码一棵树 $T_c\subseteq\omega^{<\omega}\times\omega^{<\omega}$：令双射 $\langle\cdot,\cdot\rangle:\omega^{<\omega}\times\omega^{<\omega}\to\omega$（限制到等长有限序列对）把每个等长对 $(u,v)$ 编码进 $c$ 的比特位，规定 $(u,v)\in T_c \iff \forall i\le|u|,\, c(\langle u\upharpoonright i, v\upharpoonright i\rangle) > 0$。如此，$c\mapsto T_c$ 跑遍 $\omega^{<\omega}\times\omega^{<\omega}$ 上的\textbf{全部}树，且集合
+  \[
+    \widetilde{F} \;\coloneqq\; \bigl\{(c, x, y)\in(\omega^\omega)^3 : \forall n<\omega,\; (x\upharpoonright n, y\upharpoonright n)\in T_c\bigr\}
+  \]
+  是闭集（对每个 $n$，条件 $(x\upharpoonright n, y\upharpoonright n)\in T_c$ 仅依赖有限个坐标，构成既开又闭集，取可数交即为闭集）。定义投影
+  \[
+    U \;\coloneqq\; \bigl\{(c, x)\in\omega^\omega\times\omega^\omega : \exists y\in\omega^\omega,\; (c, x, y)\in\widetilde{F}\bigr\}.
+  \]
+  由于 $U$ 是闭集 $\widetilde{F}$ 的连续投影，故 $U\in\boldsymbol{\Sigma}^1_1(\omega^\omega\times\omega^\omega)$。而对任意非空解析集 $A\in\boldsymbol{\Sigma}^1_1(\omega^\omega)$，写 $A=\operatorname{proj}_1(F)$（$F\subseteq\omega^\omega\times\omega^\omega$ 闭）；由习题~11.1 的二维版本，$F=[T]$ 对某树 $T\subseteq(\omega\times\omega)^{<\omega}$。取编码 $T$ 的 $c_0\in\omega^\omega$（即 $T=T_{c_0}$），即得 $A = \{x : (c_0, x)\in U\} = U_{c_0}$。（空集对应 $c_0=\mathbf{0}$。）
+
+  \textbf{(2) 存在 $\boldsymbol{\Sigma}^1_1\setminus\mathbf{B}$}：考虑对角集 $D\coloneqq\{x\in\omega^\omega : (x,x)\in U\}$。因 $D$ 是解析集 $U$ 在连续映射 $x\mapsto(x,x)$ 下的原像，故 $D\in\boldsymbol{\Sigma}^1_1(\omega^\omega)$。反设 $D$ 是 Borel 集；因 Borel 集对补封闭，$\omega^\omega\setminus D$ 亦为 Borel 集，从而属于 $\boldsymbol{\Sigma}^1_1(\omega^\omega)$。按通用性，存在 $c\in\omega^\omega$ 使得 $\omega^\omega\setminus D = U_c$。代入 $x=c$ 得：
+  \[
+    c\in D \iff (c,c)\in U \iff c\in U_c \iff c\in\omega^\omega\setminus D,
+  \]
+  导出矛盾。因此 $D\in\boldsymbol{\Sigma}^1_1(\omega^\omega)\setminus\mathbf{B}(\omega^\omega)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-4}]
+  \textbf{($\Leftarrow$) $A$ 为来集 $\implies$ II 有必胜策略}：设 $A\supseteq\bigcap_{n<\omega} U_n$，其中每个 $U_n\subseteq\omega^\omega$ 为稠密开集。第 $n$ 轮轮到 II 行棋时，若玩家 I 已给出 $s_{2n}\in\omega^{<\omega}$，因 $U_n$ 稠密，开集 $N_{s_{2n}}\cap U_n$ 非空；再因 $U_n$ 开，存在基本开集 $N_{s_{2n+1}}\subseteq N_{s_{2n}}\cap U_n$（且可取严格延伸 $s_{2n+1}\supsetneq s_{2n}$）。II 按此策略行棋，最终产生的序列 $x=\bigcup_k s_k$ 满足对一切 $n<\omega$ 均有 $x\in N_{s_{2n+1}}\subseteq U_n$，故 $x\in\bigcap_n U_n\subseteq A$，II 必胜。
+
+  \textbf{($\Rightarrow$) II 有必胜策略 $\sigma$ $\implies$ $A$ 为来集}：设 $\sigma$ 为 II 的必胜策略（对 I 任意严格延伸位置 $s$，输出严格延伸 $\sigma(s)\supsetneq s$）。递归构造一列有限序列族 $\{P_n\}_{n<\omega}\subseteq\omega^{<\omega}$ 满足：(i) 每个 $P_n$ 内成员两两不可比较（即对应基本开集两两不交）；(ii) 每个 $t\in P_n$ 均为依据 $\sigma$ 走完 II 的一步后的合法历史；(iii) 开集 $U_n\coloneqq\bigcup_{t\in P_n} N_t$ 在 $\omega^\omega$ 中\textbf{稠密}；(iv) 每个 $t\in P_{n+1}$ 均严格延伸某个 $t'\in P_n$ 且由 I 一步及 II 按 $\sigma$ 回应得到。
+  \begin{itemize}[leftmargin=1.6em]
+    \item $n=0$：将 $\omega^{<\omega}$ 中所有非空序列枚举为 $\{r_k\}_{k<\omega}$。按贪心法遍历 $k$：若 $N_{r_k}$ 与已纳入 $P_0$ 的全部 $N_u$ 均不相交，则将 $\sigma(r_k)$ 纳入 $P_0$。验证 $U_0$ 稠密：任取基本开集 $N_w=N_{r_k}$；若未被跳过则 $N_{\sigma(r_k)}\subseteq N_w\cap U_0$，若被跳过则 $N_w$ 必与此前已入 $P_0$ 的某 $N_u$ 相交。显然 $P_0$ 中成员两两不交。
+    \item $n\to n+1$：对每个 $t\in P_n$，将严格延伸 $t$ 的全部有限序列枚举为 $\{r_k^{(t)}\}_{k<\omega}$，重复上述贪心法在 $N_t$ 内部构造两两不交的 $\{\sigma(r_k^{(t)})\}$ 并汇总为 $P_{n+1}$。同理可证 $U_{n+1}$ 在每个 $N_t$ 中稠密，再因 $U_n$ 稠密得 $U_{n+1}$ 在 $\omega^\omega$ 中稠密。
+  \end{itemize}
+  现取任一点 $x\in\bigcap_{n<\omega} U_n$。由 (i) 与 (iv)，对每个 $n$ 存在\textbf{唯一}的 $t_n\in P_n$ 使 $x\in N_{t_n}$，且构成严格递增历史链 $t_0\subsetneq t_1\subsetneq t_2\subsetneq\cdots$，其每一步跃迁均是由 I 出一步合法延伸并由 II 按 $\sigma$ 作答而成。故 $x=\bigcup_n t_n$ 正是遵循 $\sigma$ 的一局合法对局，因 $\sigma$ 为必胜策略得 $x\in A$。于是 $\bigcap_{n<\omega} U_n\subseteq A$，即 $A$ 是来集。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-5}]
+  \textbf{(a) $\omega$ 与 $\R$ 上无自由超滤子}：先用 AD 证明每个子集 $A\subseteq 2^\omega$ 具有 Baire 性质（把习题~11.4 的 Banach--Mazur 博弈限制在基本开集 $N_s$ 内：若 II 有必胜策略，则 $A$ 在 $N_s$ 中为来集；若 I 有必胜策略且首招为 $t\supseteq s$，则 $A$ 在 $N_t$ 中为贫集。令 $U$ 为所有使 $A$ 在其中为来集的 $N_s$ 之并，便知 $A\triangle U$ 为贫集）。
+
+  反设 $\mathcal{U}$ 是 $\omega$ 上的自由（非主）超滤子。经特征函数双射 $\mathcal{P}(\omega)\cong 2^\omega$ 将 $\mathcal{U}$ 视为 $2^\omega$ 的子集。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 因为 $\mathcal{U}$ 是超滤子，补映射（逐比特翻转）$\Phi:2^\omega\to 2^\omega$（$\Phi(x)_n = 1-x_n$）是 $2^\omega$ 上的同胚，且满足 $\Phi(\mathcal{U}) = 2^\omega\setminus\mathcal{U}$。
+    \item 因为 $\mathcal{U}$ 非主（包含所有余有限集），改动任意有限多个比特不改变是否属于 $\mathcal{U}$；即 $\mathcal{U}$ 是\textbf{尾集}（invariant under finite flips）。
+  \end{itemize}
+  假设 $\mathcal{U}$ 具有 Baire 性质。则 $\mathcal{U}$ 不能既是贫集又是来集（由 Baire 纲定理）。若 $\mathcal{U}$ 是贫集，则同胚像 $2^\omega\setminus\mathcal{U}=\Phi(\mathcal{U})$ 也是贫集，故 $2^\omega=\mathcal{U}\cup(2^\omega\setminus\mathcal{U})$ 为贫集，矛盾。若 $\mathcal{U}$ 不是贫集，则存在某个基本开集 $N_s$ 使 $\mathcal{U}\cap N_s$ 在 $N_s$ 中来集（因 $N_s\setminus\mathcal{U}$ 贫集）；利用仅翻转前 $|s|$ 位的有限同胚可把 $N_s$ 映射为任意同长基本开集 $N_t$ 且保持 $\mathcal{U}$ 不变（因 $\mathcal{U}$ 为尾集），故 $\mathcal{U}$ 在\textbf{所有} $N_t$ 中皆来集，从而 $\mathcal{U}$ 在全空间 $2^\omega$ 来集。此时 $\Phi(\mathcal{U})=2^\omega\setminus\mathcal{U}$ 既应为贫集又因同胚为来集，矛盾。故 $\omega$ 上无自由超滤子。
+
+  现推 $\R$ 上亦无自由超滤子：反设 $\mathcal{V}$ 为 $\R$ 上自由超滤子。分两情形：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若不存在 $n\in\omega$ 使 $[-n,n]\in\mathcal{V}$，令 $g:\R\to\omega$ 为 $g(x)=\lfloor|x|\rfloor$，则前推超滤子 $g_*\mathcal{V}=\{S\subseteq\omega : g^{-1}(S)\in\mathcal{V}\}$ 在 $\omega$ 上非主（否则某 $g^{-1}(\{n\})\subseteq[-n-1,n+1]\in\mathcal{V}$），矛盾。
+    \item 若存在 $[-n_0,n_0]\in\mathcal{V}$，反复二分区间（利用 $\mathcal{V}$ 有限可加）得到一列长度趋于 $0$ 且皆在 $\mathcal{V}$ 中的闭区间 $I_0\supseteq I_1\supseteq\cdots$，交于唯一实数 $r\in\R$。因 $\mathcal{V}$ 非主，有 $\R\setminus\{r\}\in\mathcal{V}$。令 $h:\R\setminus\{r\}\to\omega$ 为 $h(x)=\max(0,\lfloor-\log_2|x-r|\rfloor)$，则 $h_*\mathcal{V}$ 为 $\omega$ 上超滤子且非主（对任意 $m\in\omega$，选取足够小的 $I_k\in\mathcal{V}$ 使直径 $<2^{-(m+1)}$，则 $I_k\cap h^{-1}(\{m\})=\emptyset$），矛盾。
+  \end{itemize}
+
+  \textbf{(b) 无 Vitali 不可测集与全实数集可测性}：先证任意 $A\subseteq\R$ 在 $\mathrm{ZF}+\mathrm{AD}$ 下均具有 Baire 性质（同上由 Banach--Mazur 博弈决定性），据此直接排除 Vitali 集（若 $V\subseteq\R$ 为 $\Q$-陪集代表元集且具 Baire 性质，则 $\R=\bigcup_{q\in\Q}(V+q)$ 使 $V$ 不能贫集，故在某开区间 $I$ 上来集；取足够小非零有理数 $q\neq 0$ 使 $(I\cap(I+q))\neq\emptyset$，则 $V$ 与 $V+q$ 在该开区间内交集来集故非空，与两两不交矛盾）。更进一步，利用 Mycielski--\'Swierczkowski 覆盖博弈（I 逐位给出一点 $x$，II 在第 $n$ 步给出测度至多 $\varepsilon/4^{n+1}$ 的有限区间并 $G_n$，I 胜当且仅当 $x\in A\setminus\bigcup_n G_n$；II 有必胜策略则 $A$ 的外测度至多为 $\varepsilon$，I 有必胜策略则 $A$ 含正测度的可测子集），在 AD 下可将决定性转化为任意 $A\subseteq\R$ 的内外 Lebesgue 测度相等，即全部实数子集皆 Lebesgue 可测（因而在 AD 下不可能存在任何不可测集）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch11-6}]
+  下面 Python 脚本实现一般有限有向树（以节点元组路径表示）的良基环检测与 Kleene--Brouwer 线性序构造，逐对验证传递性、反对称性与“真延伸在前缀之前”性质，并以含环图演示非良基拒检。
+\begin{pythoncode}
+from functools import cmp_to_key
+
+def check_tree_well_founded(adj):
+    # DFS 3-color cycle detection: 0=unvisited, 1=visiting, 2=done
+    color = {u: 0 for u in adj}
+    def dfs(u):
+        color[u] = 1
+        for v in adj.get(u, []):
+            if color.get(v, 0) == 1:
+                return False
+            if color.get(v, 0) == 0 and not dfs(v):
+                return False
+        color[u] = 2
+        return True
+    return all(color[u] != 0 or dfs(u) for u in adj)
+
+def kb_cmp(s, t):
+    if s == t: return 0
+    if len(s) > len(t) and s[:len(t)] == t: return -1
+    if len(t) > len(s) and t[:len(s)] == s: return 1
+    for a, b in zip(s, t):
+        if a != b:
+            return -1 if a < b else 1
+    return 0
+
+nodes = [(), (0,), (1,), (0, 0), (0, 1), (1, 0), (1, 0, 2)]
+# Verify strict total order axioms on nodes
+for a in nodes:
+    for b in nodes:
+        assert kb_cmp(a, b) == -kb_cmp(b, a)  # antisymmetry / skew-symmetry
+        if len(a) > len(b) and a[:len(b)] == b:
+            assert kb_cmp(a, b) == -1         # proper extension precedes prefix
+        for c in nodes:
+            if kb_cmp(a, b) == -1 and kb_cmp(b, c) == -1:
+                assert kb_cmp(a, c) == -1     # transitivity
+
+kb_order = sorted(nodes, key=cmp_to_key(kb_cmp))
+print("KB order verified:", kb_order)
+
+good_adj = {(): [(0,), (1,)], (0,): [(0, 0), (0, 1)], (1,): [(1, 0)], (0, 0): [], (0, 1): [], (1, 0): []}
+bad_adj = dict(good_adj)
+bad_adj[(1, 0)] = [()]  # inject cycle back to root
+print("Good tree well-founded?", check_tree_well_founded(good_adj))
+print("Cyclic graph well-founded?", check_tree_well_founded(bad_adj))
+\end{pythoncode}
+  运行输出确认 Kleene--Brouwer 序排列为 $[(0,0), (0,1), (0,), (1,0,2), (1,0), (1,), ()]$，严格满足反对称性、传递性与真延伸在前公理，且正确检出回边 $(1,0)\to()$ 所导致的非良基环。
+\end{solution}

@@ -1,5 +1,5 @@
 % ============================================================================
-% 00_preface.tex — 第零卷《超级初等数学》前言（骨架）
+% 00_preface.tex — 第零卷《超级初等数学》前言（瑞士网格单页平衡版式）
 % ============================================================================
 \phantomsection
 \addcontentsline{toc}{chapter}{前言}
@@ -14,6 +14,7 @@
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
 \vspace{8pt}
 
+% --- 顶部通栏导语卡片 ---
 \begin{tcolorbox}[
   enhanced,
   colback=SoftNavyBg, colframe=PrimaryNavy,
@@ -21,13 +22,88 @@
   left=9pt, right=9pt, top=6pt, bottom=6pt,
   before skip=0pt, after skip=8pt
 ]
-  \noindent 本卷作为《超级数学》十卷本主系列的\textbf{第零卷（桥梁册）}，面向已接触高中数学、拟过渡至第一至十卷现代体系的读者。本卷聚焦证明语法、基础组合与初等数论、具体线代与几何直观、微积分核心及有限概率，以\textbf{四编 14 章}展开。当前第~1--3 章已完成正文、图示、代码镜像与 18 题完整解答，第~4--14 章与其余解答已搭建骨架，待分阶段补齐。
+  \noindent 本卷是《超级数学》十卷本主系列的\textbf{第零卷（桥梁册）}，面向已具备高中数学基础、准备进入第一至十卷现代体系的读者。从高中计算到抽象定理之间，最常见的断层不是公式数量，而是把具体例子抽象成定义、把几何图像写成严密证明、以及用短小代码验证边界行为的习惯。本卷沿“\textbf{语言、证明与离散热身 $\to$ 初等数论、代数与具体线代 $\to$ 欧氏、解析与射影几何 $\to$ 微积分引擎、初等 ODE 与有限概率}”组织四编 14 章，配齐 84 道分层习题与独立成册的《习题全解》，并为每章附上纯 Python（NumPy / SciPy）可运行代码镜像；全卷采用具体实例先行、关键推导不跳步、几何图像清晰可感的叙述方式，与主系列的逐章跳转矩阵集中列于附录~B。
 \end{tcolorbox}
 
-\subsection*{结构与主卷接口}
-\begin{itemize}[leftmargin=1.5em, itemsep=2.0pt]
-  \item \textbf{第一编（第 1--3 章）}：朴素集合与商集、逻辑与归纳、计数与基础图论 $\longrightarrow$ 卷一、卷二、卷九。
-  \item \textbf{第二编（第 4--6 章）}：初等数论、多项式/复数/不等式、具体线代 $\longrightarrow$ 卷四、卷六、卷十。
-  \item \textbf{第三编（第 7--9 章）}：欧氏几何、三角与解析向量、变换与射影几何 $\longrightarrow$ 卷四、卷五。
-  \item \textbf{第四编（第 10--14 章）}：一元微积分、Taylor 与 Euler 公式、多元/矢量微积分、初等 ODE 与有限概率 $\longrightarrow$ 卷三、卷七、卷八、卷十。
+% --- 中段双栏编辑网格 ---
+\setlength{\columnsep}{7mm}
+\begin{multicols}{2}
+
+\subsection*{一、四编结构与参考来源}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2.0pt]
+  \item \textbf{第一编：语言、证明与离散热身（第~1--3 章）}：朴素集合、映射与商集“粘合”直觉，命题逻辑、量词否定与归纳法，以及计数原理、容斥、鸽巢与基础图论。参考 \textbf{Richard Hammack}（\emph{Book of Proof}）、\textbf{Lehman--Leighton--Meyer}（MIT 6.042J）与 \textbf{Open Logic Project} $\longrightarrow$ 衔接卷一、卷二、卷九。
+  \item \textbf{第二编：初等数论、代数与具体线代（第~4--6 章）}：欧几里得算法、中国剩余定理与二次剩余，多项式、复数旋转与经典不等式，以及高斯消元、有向体积行列式、实对称谱定理与二次型。参考 \textbf{William Stein}、\textbf{Robert A. Beezer} 与 \textbf{Sheldon Axler} $\longrightarrow$ 衔接卷四、卷六、卷十。
+  \item \textbf{第三编：欧氏、解析与射影几何（第~7--9 章）}：公设体系、圆幂、Ceva/Menelaus/Ptolemy 与球面角盈，三角恒等、圆锥曲线统一离心率与空间向量，以及 Klein 变换纲领、圆反演、M\"obius 变换与射影交比 $\longrightarrow$ 衔接卷四、卷五。
+  \item \textbf{第四编：微积分引擎、初等 ODE 与有限概率（第~10--14 章）}：$\varepsilon$-$\delta$ 极限、中值定理与微积分基本定理，Taylor 余项与 Euler 公式，多元微分、Jacobian 与 Green/Gauss/Stokes 定理，常系数二阶 ODE 与相图，以及 Bayes 推断、大数律、中心极限与最小二乘回归。参考 \textbf{Gilbert Strang}（\emph{Calculus}）与 \textbf{OpenIntro Statistics} $\longrightarrow$ 衔接卷三、卷七、卷八、卷十。
 \end{itemize}
+
+\subsection*{二、四色卡片与每章结构}
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.7pt]
+  \item \textbf{墨绿卡片（直观动机卡）}：先摆出可算可画的具体例子（如钟表余数、折纸反射或抛硬币频数），再引出抽象定义。
+  \item \textbf{藏青卡片（定义、定理与证明）}：关键定理给出分步完整的推导，不省略符号变化与边界条件检验。
+  \item \textbf{灰底卡片（Python 代码镜像）}：全部脚本采用纯 Python 或 \texttt{NumPy}/\texttt{SciPy}，短小直观，数值结论均经实际运行核验。
+  \item \textbf{琥珀卡片（反例与边界陷阱）}：标出常见错误直觉（如量词交换、除零与非单调换元、发散级数逐项重排、假相关与 Simpson 悖论）。
+  \item \textbf{藏靛卡片（主卷接口与跨分支视角）}：在每章收束处说明这些初等工具进入主系列后会演化成什么结构。
+  \item \textbf{分层习题与全解}：每章 6 题（\easy{}、\med{}、\hard{}、\codeex{}），完整解答独立成册《\textbf{超级初等数学·习题全解}》。
+\end{enumerate}
+
+\columnbreak
+
+\subsection*{三、记号与约定}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2.0pt]
+  \item \textbf{定义与集合}：定义等号统一写作 $\coloneqq$；常用数集记为 $\N, \Z, \Q, \R, \C$；集合等价关系下的商集记为 $X/{\sim}$，元素 $x$ 的等价类记为 $[x]$。
+  \item \textbf{数论与线代}：最大公因数与最小公倍数记为 $\gcd(a,b)$ 与 $\lcm(a,b)$；张成空间、秩与迹分别记为 $\spanvec$, $\rank$, $\tr$；列向量默认作为矩阵右乘对象。
+  \item \textbf{坐标与微积分}：微元使用正体 $\dd x, \dd y, \dd t$；三维球坐标统一采用数学约定 $(\rho, \varphi, \theta)$，其中 $\varphi \in [0, \pi]$ 为天顶角（与 $z$ 轴正半轴夹角），$\theta \in [0, 2\pi)$ 为方位角，体积元为 $\rho^2 \sin\varphi\,\dd\rho\,\dd\varphi\,\dd\theta$；散度与旋度记为 $\divv, \curl$。
+  \item \textbf{概率与统计}：概率、期望、方差与协方差分别记为 $\Prob$, $\E$, $\Var$, $\Cov$；随机变量用大写字母表示，样本观测值用小写字母表示。
+  \item \textbf{主卷跳转}：正文中径记“卷一·第~$X$ 章”等，具体升级方向见附录~B。
+\end{itemize}
+
+\subsection*{四、贯穿全卷的四大试水标本}
+
+\vspace{2pt}
+\noindent
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{标本} & \textbf{具体对象} & \textbf{复现的数学思想} \\
+  \midrule
+  模 $n$ 钟表 $\Z/n\Z$ & 余数分类与同余环 & 商集粘合、最大公因数、逆元存在性、中国剩余与二次剩余 \\
+  单位圆与球面 & $S^1\subset\R^2$ 与 $S^2\subset\R^3$ & 复数乘法的旋转、三角恒等、反演变换、球面角盈与积分换元 \\
+  小阶实对称矩阵 & $2\times 2$ 与 $3\times 3$ 对称阵 & 行列式有向体积、正交对角化、二次型主轴与相图稳定性 \\
+  抛硬币与随机游走 & 独立 Bernoulli 试验序列 & 组合二项式系数、正态逼近、大数律、中心极限与方差缩放 \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{4pt}
+\subsection*{五、版式与配套}
+
+\noindent 本卷同步输出 \textbf{\LaTeX{} 双栏/单栏矢量 PDF} 与 \textbf{Markdown 电子书}，全卷 14 章正文与 84 道题解均支持交叉跳转；书中全部参考入口整理于 \texttt{sources/MANIFEST.md} 与附录~B。
+
+\end{multicols}
+
+\vspace{1pt}
+\noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
+\vspace{4pt}
+
+% --- 底栏通栏推荐阅读路线表 ---
+\noindent{\normalsize\bfseries\color{PrimaryNavy} 三套推荐阅读路线}\par
+\vspace{2pt}
+\noindent
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{读者定位} & \textbf{推荐路径} & \textbf{核心收获} \\
+  \midrule
+  直通主系列基础 & 第 1--2 章 $\to$ 第 5--6 章 $\to$ 第 10--12、14 章 & 集合与严格证明写法、复数与矩阵几何、一元与多元微积分、概率分布与最小二乘 \\
+  竞赛与理论衔接 & 第 3--5 章 $\to$ 第 7、9 章及各章第 5 题（\hard{}） & 计数图论、同余与二次剩余、经典不等式、欧氏与射影交比、高阶证明训练 \\
+  物理、建模与计算 & 第 6、8 章 $\to$ 第 10--14 章与各章 \codeex{} & 空间向量与旋转、Taylor 近似、环量与通量、二阶振动 ODE 与蒙特卡洛模拟 \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{4pt}
+
+% --- 底部收束卡片 ---
+\begin{masterbox}[从初等计算走向现代数学的三个习惯]
+  阅读本卷时，建议每次遇到新概念都顺手完成三件小事：\textbf{(1) 先代小例子}：在 $n=3,5$、$2\times 2$ 矩阵或低次多项式上把公式算一遍，看清每个符号的实际含义；\textbf{(2) 画图并查边界}：核对分母能否为零、端点是否包含、量词顺序能否互换；\textbf{(3) 试着回讲一步}：合上书把定义与证明思路用自己的短句写下来，再借助代码和习题全解核对细节。
+\end{masterbox}

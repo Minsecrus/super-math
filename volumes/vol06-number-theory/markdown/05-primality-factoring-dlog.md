@@ -121,7 +121,23 @@ $$
 
 分子后一因子中的 $\ell-1$ 个整数模 $\ell$ 依次同余于 $-1,-2,\dots,-(\ell-1)$，皆不被 $\ell$ 整除，故 $\binom{N}{\ell}$ 的 $\ell$-进赋值恰好为 $e-1$，从而 $\ell^e\nmid \binom{N}{\ell}$。又 $\gcd(a,N)=1$ 保证 $\ell\nmid a^{N-\ell}$，因此 $X^\ell$ 项系数模 $N$ 非零，(5.5) 必不成立。 $\blacksquare$
 
-直接检验 (5.5) 需比较 $N+1$ 个系数，对输入位长 $\ell=\lceil\log_2 N\rceil$ 仍是指数时间。AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检验排除完全幂 $N=a^b$（$b\ge 2$）；(2) 顺序寻找最小整数 $r>1$ 使 $N$ 在 ${\mathbb{Z}}_r^\times$ 中的乘法阶 $\operatorname{ord}_r(N) > 4\ell^2$（借助素数乘积的 Chebyshev 下界可证必存在满足 $r=O(\ell^5)$ 的好素数 $r$，若途中发现 $1<\gcd(N,r)<N$ 直接判合数）；(3) 将 (5.5) 压入小商环 ${\mathbb{Z}}_N[X]/(X^r-1)$ 中，对 $a=1,2,\dots,\lfloor 2\sqrt{r}\,\ell\rfloor+1$ 逐一用重复平方核验 $(X+a)^N \equiv X^N + a \pmod{X^r-1, N}$。其深刻之处在于反证合数无法全部通过：若合数 $N$ 通过全部同余检查，则商域 ${\mathbb{F}}_p[X]/(h(X))$（$p\mid N$ 为 $N$ 的任一素因子，$h$ 为 $r$-次分圆多项式的不可约因子）中由 $X+a$ 生成的乘法子群 $G$ 既因大量平移积线性独立而拥有指数下界，又因 Frobenius 自同态与 $N$-次幂诱导的有限倍数组合而受到严格上界约束，二者矛盾迫使 $N$ 必为 $p$ 的幂，与第一步无完全幂冲突。配合快速多项式乘法，AKS 算法在 $\widetilde{O}(\ell^6)$ 确定性时间内判定任意整数的素性。
+直接检验 (5.5) 需比较 $N+1$ 个系数，对输入位长 $\ell=\lceil\log_2 N\rceil$ 仍是指数时间。AKS 算法首先需确保存在不太大的好整数 $r$ 使 $N$ 模 $r$ 的乘法阶足够大。
+
+> [!IMPORTANT] 引理 5.7（AKS 小阶数寻找界）
+> 对任意整数 $N \ge 2$（记 $\ell \coloneqq \lceil\log_2 N\rceil$），存在满足 $r \le \max\{7, \lceil 9\ell^5\rceil\} = O(\ell^5)$ 的正整数 $r$，使得要么 $1 < \gcd(N, r) < N$（直接发现非平凡因子），要么 $\gcd(N, r) = 1$ 且 $\operatorname{ord}_r(N) > 4\ell^2$。
+
+**证明.** 对 $N = 2$（$\ell = 1$）取 $r = 9$ 即有 $\gcd(2,9)=1$ 且 $\operatorname{ord}_9(2) = 6 > 4 = 4\ell^2$；下设 $N \ge 3$（$\ell \ge 2$）。置 $L \coloneqq \lceil 9\ell^5\rceil \ge 288$，记 $P_L \coloneqq \operatorname{lcm}(1, 2, \dots, L)$。由习题 5.6（Nair 初等积分）知对一切 $L \ge 7$ 均有 $P_L \ge 2^L$。反设对每个 $r \in \{1, \dots, L\}$ 要么 $r\mid N$，要么 $\gcd(N,r)=1$ 且 $\operatorname{ord}_r(N) \le \lfloor 4\ell^2\rfloor$。于是每个 $r \le L$ 皆整除正整数
+
+$$
+Q \coloneqq N \cdot \prod_{j=1}^{\lfloor 4\ell^2\rfloor} (N^j - 1)
+  < N^{1 + \frac{1}{2}\lfloor 4\ell^2\rfloor(\lfloor 4\ell^2\rfloor + 1)}
+  \le N^{8\ell^4 + 2\ell^2 + 1}
+  \le 2^{8\ell^5 + 2\ell^3 + \ell}.
+$$
+
+因 $\ell \ge 2$ 时 $2\ell^3 + \ell \le \frac{1}{2}\ell^5 + \frac{1}{16}\ell^5 < \ell^5$，故 $Q < 2^{9\ell^5} \le 2^L \le P_L$。但另一方面，所有 $r \le L$ 均整除 $Q$ 推出 $P_L \mid Q$，从而 $P_L \le Q < P_L$，矛盾。因此必存在 $r \le L$ 使 $r \nmid N$ 且 $\operatorname{ord}_r(N) > 4\ell^2$（若 $1 < \gcd(N,r) < N$ 则直接暴露合数因子）。 $\blacksquare$
+
+AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检验排除完全幂 $N=a^b$（$b\ge 2$）；(2) 顺序寻找最小整数 $r>1$ 使 $N$ 在 ${\mathbb{Z}}_r^\times$ 中的乘法阶 $\operatorname{ord}_r(N) > 4\ell^2$（借助素数乘积的 Chebyshev 下界可证必存在满足 $r=O(\ell^5)$ 的好素数 $r$，若途中发现 $1<\gcd(N,r)<N$ 直接判合数）；(3) 将 (5.5) 压入小商环 ${\mathbb{Z}}_N[X]/(X^r-1)$ 中，对 $a=1,2,\dots,\lfloor 2\sqrt{r}\,\ell\rfloor+1$ 逐一用重复平方核验 $(X+a)^N \equiv X^N + a \pmod{X^r-1, N}$。其深刻之处在于反证合数无法全部通过：若合数 $N$ 通过全部同余检查，则商域 ${\mathbb{F}}_p[X]/(h(X))$（$p\mid N$ 为 $N$ 的任一素因子，$h$ 为 $r$-次分圆多项式的不可约因子）中由 $X+a$ 生成的乘法子群 $G$ 既因大量平移积线性独立而拥有指数下界，又因 Frobenius 自同态与 $N$-次幂诱导的有限倍数组合而受到严格上界约束，二者矛盾迫使 $N$ 必为 $p$ 的幂，与第一步无完全幂冲突。配合快速多项式乘法，AKS 算法在 $\widetilde{O}(\ell^6)$ 确定性时间内判定任意整数的素性。
 
 > [!WARNING] 根阶退化与 Fermat 伪素数的两类常见失误
 > 1. **NTT 仅检验 $\omega^n=1$ 导致变换塌缩**：若对 $n=2^s$ 误取 $\omega=1$（或任何阶严格整除 $n/2$ 的根，如 $n=4$ 时在 ${\mathbb{F}}_{17}$ 中取 $\omega=16=-1$），虽然满足 $\omega^n=1$，却违背本原根条件 $\omega^{n/2}=-1$。此时范德蒙矩阵降秩，例如在 ${\mathbb{F}}_{17}$ 中用 $\omega=-1$ 变换向量 $(1,0,-1,0)$ 得到全零向量 $(0,0,0,0)$，反演完全失效。此外，在卷九·第 16.1 节负包裹卷积命题 的负包裹卷积中，若遗漏最终逐项乘以 $\psi^{-j}$ 的逆扭转，常数项看似正确而高次项全部偏移。
@@ -158,7 +174,7 @@ $$
 
 （$\alpha=0$ 对应多项式时间，$\alpha=1$ 对应全指数时间）。二次筛法的瓶颈在于所筛数值大小始终位于 $N^{1/2}$ 量级，故无法突破 $\alpha=1/2$；而**普通数域筛法**（General Number Field Sieve, GNFS）借助卷六·第 1 章的代数整数环将待检平滑数压缩至 $N^{o(1)}$ 量级，把渐近指数推进至 $\alpha=1/3$。
 
-> [!IMPORTANT] 命题 5.7（普通数域筛法（GNFS）与 $L_N\lbrack 1/3, (64/9)^{1/3}\rbrack$ 亚指数骨架）
+> [!IMPORTANT] 命题 5.8（普通数域筛法（GNFS）与 $L_N\lbrack 1/3, (64/9)^{1/3}\rbrack$ 亚指数骨架）
 > 给定大合数 $N$，普通数域筛法按以下四步在代数数域与有理整数环之间并行筛取双侧平滑关系，其启发式渐近时间复杂度为
 >
 > $$
@@ -192,9 +208,30 @@ $$
 >   （因子 $f'(\theta)^2$ 确保代数平方根落入子环 ${\mathbb{Z}}[\theta]\subseteq\mathcal{O}_K$）。对后式施加同态 $\varphi$，立得模 $N$ 平方同余 $\bigl(f'(m)x\bigr)^2 \equiv \varphi(\beta)^2 \pmod N$，从而由 $\gcd\bigl(f'(m)x - \varphi(\beta), N\bigr)$ 提取 $N$ 的非平凡因子。
 > 4. **渐近平衡**：取平滑界 $\ln B \asymp c_0 (\ln N)^{1/3}(\ln\ln N)^{2/3}$ 并结合 $d\asymp (\frac{3\ln N}{\ln\ln N})^{1/3}$，由 Dickman 平滑概率估计 $\rho(u)\approx u^{-u}$ 平衡筛取足量关系与稀疏 ${\mathbb{F}}_2$ 消元（代价 $\widetilde{O}(B^2)$）两项开销，极小化后恰得常数 $(64/9)^{1/3}$ 与复杂度 (5.6)。
 
-与整数分解并立的另一大数论问题是循环群中的离散对数问题（DLP）：给定阶为 $m$ 的循环群 $G=\langle g\rangle$ 与目标元 $h\in G$，求唯一指数 $x\in\{0,1,\dots,m-1\}$ 使得 $g^x=h$。
+> [!IMPORTANT] 命题 5.9（平方同余拆分概率与最优 $L_N\lbrack\alpha,c\rbrack$ 平衡）
+> 1. **（平方同余拆分概率）** 设奇合数 $N = \prod_{i=1}^r p_i^{e_i}$ 含 $r \ge 2$ 个互异奇素因子。给定任一 $v \in {\mathbb{Z}}_N^\times$，若 $u \in {\mathbb{Z}}_N^\times$ 在满足 $u^2 \equiv v^2 \pmod N$ 的全部解中均匀随机抽取，则 $1 < \gcd(u - v, N) < N$（即 $u \not\equiv \pm v \pmod N$）的概率恰好为
+>
+> $$
+> \mathbb{P}[u \not\equiv \pm v \pmod N] = 1 - 2^{-(r-1)} \ge \frac{1}{2}.
+> $$
+> 2. **（Dickman 亚指数平衡常数）** 设待检平滑整数规模为 $\ln X = (\kappa + o(1))(\ln N)^\beta(\ln\ln N)^{1-\beta}$（$\beta\in(0,1], \kappa > 0$），平滑界取 $\ln B = c_1 (\ln N)^\alpha (\ln\ln N)^{1-\alpha}$，记 Dickman 概率 $\rho(\ln X/\ln B) \approx (\ln X/\ln B)^{-\ln X/\ln B}$。当筛取 $B/\ln B$ 条关系与 $\widetilde{O}(B^2)$ 稀疏线性消元平衡时，最优指数必为 $\alpha = \beta/2$，且最优常数满足 $c_1 = \sqrt{\kappa\beta/2}$、总运行时间为 $L_N[\beta/2, \sqrt{2\kappa\beta}]$。
 
-> [!IMPORTANT] 定理 5.8（大步小步法（Baby-Step Giant-Step, BSGS））
+**证明.** (1) 由 CRT 得群同构 ${\mathbb{Z}}_N^\times \cong \prod_{i=1}^r {\mathbb{Z}}_{p_i^{e_i}}^\times$。因每个 $p_i$ 为奇素数，分量群 ${\mathbb{Z}}_{p_i^{e_i}}^\times$ 是循环群，同余方程 $u_i^2 \equiv v_i^2 \pmod{p_i^{e_i}}$ 恰好有两个解 $u_i \equiv \pm v_i$。从而 $u^2 \equiv v^2 \pmod N$ 恰好有 $2^r$ 个均匀分布的解。其中使 $\gcd(u - v, N) = N$ 的仅有 $u \equiv +v$（全正号），使 $\gcd(u - v, N) = 1$ 的包含且仅包含 $u \equiv -v$（全负号，因 $p_i$ 奇故 $p_i\nmid 2v_i$）。其余 $2^r - 2$ 个解至少有一分量取 $+$ 且有一分量取 $-$，从而 $1 < \gcd(u - v, N) < N$。概率即为 $(2^r - 2)/2^r = 1 - 2^{-(r-1)} \ge 1/2$。
+
+(2) 令 $u \coloneqq \frac{\ln X}{\ln B} = \frac{\kappa}{c_1}(\ln N)^{\beta - \alpha}(\ln\ln N)^{\alpha - \beta}$。取对数有 $\ln u = (\beta - \alpha + o(1))\ln\ln N$，从而
+
+$$
+\ln\bigl(\rho(u)^{-1}\bigr) = (1+o(1)) u\ln u
+  = \frac{\kappa(\beta - \alpha)}{c_1}(\ln N)^{\beta-\alpha}(\ln\ln N)^{1-(\beta-\alpha)}.
+$$
+
+筛取 $O(B)$ 条关系需耗费 $B/\rho(u)$ 次检验，与消元代价 $B^2$ 平衡要求 $\rho(u)^{-1} = B$（至多差多项式因子），即指数匹配 $\beta - \alpha = \alpha \implies \alpha = \beta/2$，且系数匹配 $\frac{\kappa\beta}{2 c_1} = c_1 \implies c_1 = \sqrt{\kappa\beta/2}$。代入总代价 $B^2 = \exp(2\ln B)$ 即得 $L_N[\beta/2, \sqrt{2\kappa\beta}]$（特例：二次筛法 $\beta=1, \kappa=1/2 \implies L_N[1/2, 1]$；指标演算法 $\beta=1, \kappa=1 \implies L_N[1/2, \sqrt{2}]$；在 GNFS 中取 $d = \delta(\ln N/\ln\ln N)^{1/3}$，两侧乘积规模 $\ln X \approx (\frac{2}{\delta} + c_1\delta)(\ln N)^{2/3}(\ln\ln N)^{1/3}$，对 $\delta$ 极小化得 $\delta = \sqrt{2/c_1}$ 及 $\kappa = 2\sqrt{2c_1}$，再由 $\frac{2\sqrt{2c_1}}{3c_1} = c_1$ 解得 $c_1 = (8/9)^{1/3}$ 与总复杂度 $L_N[1/3, 2c_1] = L_N[1/3, (64/9)^{1/3}]$）。 $\blacksquare$
+
+与整数分解并立的另一大数论问题是循环群中的离散对数问题（DLP）：
+
+## 5.3 离散对数：BSGS、Pohlig–Hellman 与指标演算法
+
+> [!IMPORTANT] 定理 5.10（大步小步法（Baby-Step Giant-Step, BSGS））
 > 设 $G=\langle g\rangle$ 是已知阶 $m$ 的循环群，$h\in G$。令 $b\coloneqq\lceil\sqrt{m}\rceil$，执行如下两阶段算法：
 >
 > 1. **小步建表**：计算 $g^0, g^1, \dots, g^{b-1}$，将映射 $g^j \mapsto j$ 存入哈希表 $T$。
@@ -212,7 +249,7 @@ $$
 
 若已知群阶 $m$ 的素因子分解，我们甚至不必直接在 $G$ 中付出 $O(\sqrt{m})$ 代价。
 
-> [!IMPORTANT] 命题 5.9（Pohlig–Hellman 群阶分解归约）
+> [!IMPORTANT] 命题 5.11（Pohlig–Hellman 群阶分解归约）
 > 设循环群 $G=\langle g\rangle$ 的阶有素因子分解 $m = \prod_{k=1}^r q_k^{e_k}$。给定 $h=g^x\in G$，则可通过将问题分解至各素数阶子群求解后再用 CRT 合并，在总计
 >
 > $$
@@ -234,9 +271,9 @@ $$
 u_t^{q^{e-1-t}} = \bigl(g_k^{q^{e-1}}\bigr)^{d_t} = \bar{g}^{d_t}.
 $$
 
-在阶为 $q$ 的子群 $\langle\bar{g}\rangle$ 中调用定理 5.8 的 BSGS 算法，耗时 $O(\sqrt{q})$ 次群乘即唯一确定 $d_t$。每层计算 $u_t^{q^{e-1-t}}$ 需 $O(\log m)$ 次群乘，累计 $e$ 层耗费 $O(e(\log m + \sqrt{q}))$ 次群运算。对全部 $k=1,\dots,r$ 算得同余组 $x\equiv x_k\pmod{q_k^{e_k}}$ 后，由 CRT 唯一合成 $x\bmod m$，即得 (5.7)。 $\blacksquare$
+在阶为 $q$ 的子群 $\langle\bar{g}\rangle$ 中调用定理 5.10 的 BSGS 算法，耗时 $O(\sqrt{q})$ 次群乘即唯一确定 $d_t$。每层计算 $u_t^{q^{e-1-t}}$ 需 $O(\log m)$ 次群乘，累计 $e$ 层耗费 $O(e(\log m + \sqrt{q}))$ 次群运算。对全部 $k=1,\dots,r$ 算得同余组 $x\equiv x_k\pmod{q_k^{e_k}}$ 后，由 CRT 唯一合成 $x\bmod m$，即得 (5.7)。 $\blacksquare$
 
-#### 例 5.10（${\mathbb{F}}_{29}^\times$ 上 BSGS 与 Pohlig–Hellman 的对照计算）
+#### 例 5.12（${\mathbb{F}}_{29}^\times$ 上 BSGS 与 Pohlig–Hellman 的对照计算）
 
 取素数 $p=29$，原根 $g=2$ 生成阶 $m=28=2^2\cdot 7$ 的循环群，求解 $2^x\equiv 18\pmod{29}$。
 
@@ -245,7 +282,7 @@ $$
 
 在仅允许黑盒群运算的通用群模型下，任何离散对数算法都无法突破 $\Omega(\sqrt{m})$ 步（故 BSGS 与 Pollard-$\rho$ 在通用群中已是最优）。然而在具体有限域乘法群 ${\mathbb{F}}_p^\times=\langle g\rangle$ 中，群元素自带整数代表的唯一素因子分解结构；借助与二次筛同源的平滑数线性代数，**指标演算法**（Index Calculus）将有限域离散对数的复杂度从指数级 $O(\sqrt{p})$ 压降至亚指数级 $L_p[1/2, c]$。
 
-> [!IMPORTANT] 命题 5.11（有限域离散对数的指标演算法（Index Calculus））
+> [!IMPORTANT] 命题 5.13（有限域离散对数的指标演算法（Index Calculus））
 > 设 $p$ 为大素数，$g$ 为 ${\mathbb{F}}_p^\times$ 的原根，给定目标 $h\in{\mathbb{F}}_p^\times$。选定平滑界 $B$ 及素因子基 $\mathcal{B}\coloneqq\{p_1,p_2,\dots,p_k\}$（全部不超过 $B$ 的素数），执行如下两阶段算法：
 >
 > 1. **阶段一（构建因子基对数表，与目标 $h$ 无关）**：反复独立随机选取 $r\in\{0,\dots,p-2\}$，将最小正余数 $y\coloneqq g^r\bmod p\in[1,p-1]$ 对 $\mathcal{B}$ 试除。若 $y$ 为 $B$-平滑数，即 $y=\prod_{i=1}^k p_i^{e_i}$，便获得一条模 $p-1$ 的线性同余方程：
@@ -269,7 +306,7 @@ $$
 
 指标演算法的适用范围精确解释了现代公钥密码群的参数差异：在素域乘法群 ${\mathbb{F}}_p^\times$ 中，由于存在 $L_p[1/3, 1.923]$ 亚指数攻击，经典安全级别 $128$ 比特要求模数长达 $3072$ 比特；而在卷六·第 3 章的素数阶椭圆曲线点群 $E({\mathbb{F}}_q)$ 上，由于有理点缺乏类似整数素分解的“低高度平滑因子基”，目前未发现通用的亚指数指标演算攻击，经典最优算法仍停留在 $O(\sqrt{q})$ 通用群界，故仅需 $256$ 位群阶即可达同等经典安全强度。
 
-## 5.3 算法镜像：Rust 64 位 Miller–Rabin 与 Pollard-$\rho$
+## 5.4 算法镜像：Rust 64 位 Miller–Rabin 与 Pollard-$\rho$
 
 ### Rust 确定性 64 位 Miller–Rabin 与 Pollard-$\rho$ 分解
 
@@ -356,6 +393,10 @@ fn main() {
 }
 ```
 
+> [!NOTE] 多维视角与跨卷贯通：素性、分解、离散对数与密码安全
+> 1. **与卷六代数与算术几何的界面**：第 1 章 Dedekind 整环与第 4 章多项式结式/整基直接驱动 GNFS 双侧平滑筛选；第 3 章椭圆曲线点群 $E({\mathbb{F}}_q)$ 因缺乏低高度平滑因子基而免疫于经典指标演算攻击，使 ECDLP 安全参数仅需 $256$ 位。
+> 2. **与卷九计算理论的双向接口**：快速多项式乘法与有限域 NTT 引擎见卷九·第 16 章；基于大整数分解（RSA）、有限域/椭圆曲线离散对数（DH/Schnorr）及抗量子格难题（LWE）的现代密码协议见卷九·第 18–19 章。
+
 ## 本章习题
 
 1. **5.1** **[基础]**  证明 $N=1729=7\cdot 13\cdot 19$ 是 Carmichael 数；再取底数 $a=2$ 手动执行 Miller–Rabin 检验（$1728=2^6\cdot 27$），不仅证伪其素性，且从平方链中直接提取 $1729$ 的非平凡因子。
@@ -367,4 +408,6 @@ $$
 $$
 
   并用该公式分别验算 $N=561$ 与 $N=1729$ 的精确强伪素数个数及比例。
-4. **5.4** **[编程]**  编写自包含 Rust 程序：实现定理 5.1 的 Tonelli–Shanks 模平方根算法、定理 5.8 的 BSGS 以及命题 5.9 的 Pohlig–Hellman 离散对数算法；在 NTT 素数 $P=998\,244\,353$（$P-1=2^{23}\cdot 7\cdot 17$，原根 $g=3$）上，分别求 $a=2$ 模 $P$ 的平方根与目标 $h=123\,456\,789$ 的离散对数 $x=\log_3 h$，并与直接模幂回代核验。
+4. **5.4** **[编程]**  编写自包含 Rust 程序：实现定理 5.1 的 Tonelli–Shanks 模平方根算法、定理 5.10 的 BSGS 以及命题 5.11 的 Pohlig–Hellman 离散对数算法；在 NTT 素数 $P=998\,244\,353$（$P-1=2^{23}\cdot 7\cdot 17$，原根 $g=3$）上，分别求 $a=2$ 模 $P$ 的平方根与目标 $h=123\,456\,789$ 的离散对数 $x=\log_3 h$，并与直接模幂回代核验。
+5. **5.5** **[进阶]**  对合数 $N = 105 = 3\cdot 5\cdot 7$（$r = 3$）取 $v = 1$，枚举 ${\mathbb{Z}}_{105}^\times$ 中满足 $u^2 \equiv 1 \pmod{105}$ 的全部 $8$ 个解，逐一计算 $\gcd(u - 1, 105)$ 与 $\gcd(u + 1, 105)$，核验命题 5.9(1) 的拆分概率 $1 - 2^{-(3-1)} = 3/4$；再验证在 $N = 27$（单素数幂 $r = 1$）处平方同余无法产生非平凡分解。
+6. **5.6** **[挑战]**  利用 Nair 初等积分 $I_M \coloneqq \int_0^1 x^M(1-x)^M\,\mathrm{d} x$ 证明对一切整数 $L \ge 7$ 均有 $\operatorname{lcm}(1, 2, \dots, L) \ge 2^L$（提示：先证 $I_M = \frac{1}{(2M+1)\binom{2M}{M}}$，再证对任意 $M \ge 1$，积分 $\int_0^1 x^M(1-x)^M\,\mathrm{d} x$ 乘以 $\operatorname{lcm}(1,\dots,2M+1)$ 为正整数），进而核验引理 5.7 中 $Q < P_L$ 的界。

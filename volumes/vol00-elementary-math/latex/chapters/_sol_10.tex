@@ -1,0 +1,146 @@
+% _sol_10.tex — 第零卷第 10 章参考解答
+
+\section*{第 10 章}
+
+\begin{solution}[10.1]
+  \textbf{(a) $\varepsilon$-$\delta$ 证明}：任给 $\varepsilon > 0$。我们要控制 $|x^2 - 9| = |x - 3|\,|x + 3| < \varepsilon$。首先约定限制 $\delta \le 1$，则只要 $|x - 3| < \delta$，就有 $2 < x < 4$，从而 $|x + 3| < 7$。因此取
+  \[
+    \delta \coloneqq \min\!\left(1,\; \frac{\varepsilon}{7}\right) > 0.
+  \]
+  当 $0 < |x - 3| < \delta$ 时，
+  \[
+    |x^2 - 9| = |x - 3|\,|x + 3| < \frac{\varepsilon}{7} \cdot 7 = \varepsilon.
+  \]
+  证毕。
+
+  \textbf{(b) 计算极限}：利用半角恒等式 $1 - \cos x = 2\sin^2\frac{x}{2}$：
+  \[
+    \lim_{x\to 0}\frac{1 - \cos x}{x^2}
+    = \lim_{x\to 0}\frac{2\sin^2(x/2)}{4(x/2)^2}
+    = \frac{1}{2}\left(\lim_{u\to 0}\frac{\sin u}{u}\right)^2
+    = \frac{1}{2} \cdot 1^2 = \frac{1}{2}.
+  \]
+\end{solution}
+
+\begin{solution}[10.2]
+  \textbf{(a) 隐函数求导}：对 $x^3 + y^3 = 6xy$ 两边关于 $x$ 求导（视 $y = y(x)$）：
+  \[
+    3x^2 + 3y^2 y' = 6y + 6x y' \;\Longrightarrow\; (y^2 - 2x)y' = 2y - x^2.
+  \]
+  代入点 $(3, 3)$ 得 $(9 - 6)y' = 6 - 9$，即 $3y' = -3$，故斜率 $y' = -1$。切线方程为
+  \[
+    y - 3 = -1\cdot(x - 3) \;\Longleftrightarrow\; x + y = 6.
+  \]
+
+  \textbf{(b) 极限与反例剖析}：当 $x > 1$ 时分子分母同除 $x$：
+  \[
+    \frac{x + \cos x}{x - \sin x} = \frac{1 + \frac{\cos x}{x}}{1 - \frac{\sin x}{x}}.
+  \]
+  因 $|\cos x| \le 1, |\sin x| \le 1$，当 $x \to \infty$ 时 $\frac{\cos x}{x} \to 0$ 且 $\frac{\sin x}{x} \to 0$，故原极限等于 $\frac{1 + 0}{1 - 0} = 1$。若盲目套用 L'H\^opital 法则，导数之比为 $\frac{1 - \sin x}{1 - \cos x}$——分母在 $x = 2k\pi$ 处周期性为零（甚至连“分母导数非零”的条件都违背），且比值在 $[0, +\infty)$ 上剧烈震荡无极限，因此不能使用。
+\end{solution}
+
+\begin{solution}[10.3]
+  \textbf{(a)} 令 $f(x) = e^x - 1 - x$，则 $f'(x) = e^x - 1$。当 $x < 0$ 时 $f'(x) < 0$（递减），当 $x > 0$ 时 $f'(x) > 0$（递增）。因此 $x = 0$ 是全局唯一最小值点，故对所有 $x \in \R$ 有 $f(x) \ge f(0) = 0$，即 $e^x \ge 1 + x$。
+
+  \textbf{(b)} 对 (a) 中的不等式代换 $x \mapsto \ln t$（$t > 0$），立得 $t \ge 1 + \ln t$，即 $\ln t \le t - 1$。（亦可用 $h(x) = x - 1 - \ln x$，$h'(x) = 1 - \frac{1}{x}$ 在 $(0, 1)$ 负、$(1, \infty)$ 正，最小值 $h(1) = 0$。）
+
+  \textbf{(c)} 对 $g(x) = \frac{\sin x}{x}$ 在 $(0, \frac{\pi}{2})$ 求导：
+  \[
+    g'(x) = \frac{x\cos x - \sin x}{x^2}.
+  \]
+  考察分子 $\psi(x) \coloneqq x\cos x - \sin x$：$\psi(0) = 0$，且在 $(0, \frac{\pi}{2})$ 上 $\psi'(x) = \cos x - x\sin x - \cos x = -x\sin x < 0$。故 $\psi(x)$ 严格递减，从而 $\psi(x) < \psi(0) = 0$，即 $g'(x) < 0$。所以 $g(x)$ 在 $(0, \frac{\pi}{2})$ 上严格递减。
+
+  补充连续端点值 $g(0^+) = 1$ 与 $g(\frac{\pi}{2}) = \frac{2}{\pi}$，对任意 $x \in (0, \frac{\pi}{2}]$ 有
+  \[
+    \frac{2}{\pi} \le \frac{\sin x}{x} \le 1 \;\Longrightarrow\; \frac{2}{\pi} x \le \sin x \le x,
+  \]
+  且 $x = 0$ 时两端取等，故 Jordan 不等式在 $[0, \frac{\pi}{2}]$ 上成立。
+\end{solution}
+
+\begin{solution}[10.4]
+  \textbf{(a) 两次分部积分}：
+  \[
+    \int_0^1 x^2 e^x\,\dd x = \bigl[x^2 e^x\bigr]_0^1 - 2\int_0^1 x e^x\,\dd x = e - 2\left(\bigl[x e^x\bigr]_0^1 - \int_0^1 e^x\,\dd x\right) = e - 2\bigl(e - (e - 1)\bigr) = e - 2.
+  \]
+
+  \textbf{(b) 部分分式分解}：分解 $\frac{1}{x(x^2 + 1)} = \frac{A}{x} + \frac{Bx + C}{x^2 + 1}$。通分得 $1 = A(x^2 + 1) + (Bx + C)x$，令 $x = 0$ 得 $A = 1$；再比较 $x^2, x$ 系数得 $A + B = 0 \implies B = -1$、$C = 0$。故
+  \[
+    \int \frac{\dd x}{x^3 + x} = \int \left(\frac{1}{x} - \frac{x}{x^2 + 1}\right)\dd x = \ln|x| - \frac{1}{2}\ln(x^2 + 1) + C = \ln\frac{|x|}{\sqrt{x^2 + 1}} + C.
+  \]
+
+  \textbf{(c) 反常积分}：先用分部积分求原函数（取 $u = \ln x,\; \dd v = x^{-2}\,\dd x,\; v = -x^{-1}$）：
+  \[
+    \int_1^R \frac{\ln x}{x^2}\,\dd x = \left[-\frac{\ln x}{x}\right]_1^R + \int_1^R \frac{\dd x}{x^2} = -\frac{\ln R}{R} + \left(1 - \frac{1}{R}\right).
+  \]
+  当 $R \to \infty$ 时，由 L'H\^opital 法则 $\lim_{R\to\infty}\frac{\ln R}{R} = \lim_{R\to\infty}\frac{1/R}{1} = 0$，且 $1/R \to 0$。故该反常积分收敛，精确值为 $1$。
+\end{solution}
+
+\begin{solution}[10.5]
+  \textbf{(a) 递推与连乘式}：对 $n \ge 2$，将 $\sin^n x = \sin^{n-1} x \cdot \sin x$ 分部积分（取 $u = \sin^{n-1} x,\; \dd v = \sin x\,\dd x,\; v = -\cos x$）：
+  \begin{align*}
+    I_n &= \bigl[-\sin^{n-1} x \cos x\bigr]_0^{\pi/2} + (n - 1)\int_0^{\pi/2} \sin^{n-2} x \cos^2 x\,\dd x \\
+        &= 0 + (n - 1)\int_0^{\pi/2} \sin^{n-2} x (1 - \sin^2 x)\,\dd x \\
+        &= (n - 1)(I_{n-2} - I_n).
+  \end{align*}
+  移项合并得 $n I_n = (n - 1) I_{n-2}$，即 $I_n = \frac{n - 1}{n} I_{n-2}$。初值为 $I_0 = \int_0^{\pi/2} 1\,\dd x = \frac{\pi}{2}$ 与 $I_1 = \int_0^{\pi/2} \sin x\,\dd x = 1$。反复递推得：
+  \[
+    I_{2k} = \frac{(2k - 1)(2k - 3)\cdots 1}{2k(2k - 2)\cdots 2}\cdot\frac{\pi}{2}, \qquad
+    I_{2k+1} = \frac{2k(2k - 2)\cdots 2}{(2k + 1)(2k - 1)\cdots 3}.
+  \]
+
+  \textbf{(b) Wallis 乘积}：在 $[0, \frac{\pi}{2}]$ 上 $0 \le \sin x \le 1$，故 $\sin^{2k+1} x \le \sin^{2k} x \le \sin^{2k-1} x$。积分保持不等号，得 $I_{2k+1} \le I_{2k} \le I_{2k-1}$。全除以正数 $I_{2k+1}$：
+  \[
+    1 \le \frac{I_{2k}}{I_{2k+1}} \le \frac{I_{2k-1}}{I_{2k+1}} = \frac{2k + 1}{2k} = 1 + \frac{1}{2k}.
+  \]
+  当 $k \to \infty$ 时右端趋于 $1$，由夹逼准则知 $\lim_{k\to\infty}\frac{I_{2k}}{I_{2k+1}} = 1$。另一方面直接写出比值：
+  \[
+    \frac{I_{2k}}{I_{2k+1}} = \frac{\pi}{2}\cdot\frac{(2k+1)\bigl[(2k-1)\cdots 1\bigr]^2}{\bigl[2k\cdots 2\bigr]^2}
+    = \frac{\pi}{2}\cdot\frac{2k+1}{1}\cdot\prod_{j=1}^k \frac{(2j-1)^2}{(2j)^2}.
+  \]
+  令它与倒数配对（注意到 $\frac{1}{2k+1}\prod_{j=1}^k \frac{4j^2}{(2j-1)^2} = \prod_{j=1}^k \frac{2j}{2j-1}\cdot\frac{2j}{2j+1} = \prod_{j=1}^k \frac{4j^2}{4j^2 - 1}$）：
+  \[
+    \frac{\pi}{2} = \lim_{k\to\infty} \frac{I_{2k}}{I_{2k+1}} \cdot \prod_{j=1}^k \frac{4j^2}{4j^2 - 1} = \lim_{k\to\infty} \prod_{j=1}^k \frac{4j^2}{4j^2 - 1}.
+  \]
+  （亦即 $\frac{\pi}{2} = \frac{2}{1}\cdot\frac{2}{3}\cdot\frac{4}{3}\cdot\frac{4}{5}\cdot\frac{6}{5}\cdot\frac{6}{7}\cdots$。）
+\end{solution}
+
+\begin{solution}[10.6]
+  下面 Python（NumPy）脚本测量三种数值积分在 $\int_0^1 e^x\,\dd x = e - 1$ 上的经验收敛阶，并绘制（数值打印）中心差分误差随步长 $h$ 减小的 U 形曲线。
+\begin{pythoncode}
+import math, numpy as np
+
+exact_I = math.e - 1.0
+def quad_errors(n):
+    xs = np.linspace(0.0, 1.0, n + 1)
+    h = 1.0 / n
+    ys = np.exp(xs)
+    left = h * np.sum(ys[:-1])
+    trap = h * (0.5 * ys[0] + np.sum(ys[1:-1]) + 0.5 * ys[-1])
+    simp = (h / 3.0) * (ys[0] + 4 * np.sum(ys[1:-1:2]) + 2 * np.sum(ys[2:-2:2]) + ys[-1])
+    return abs(left - exact_I), abs(trap - exact_I), abs(simp - exact_I)
+
+ns = [8, 16, 32, 64]
+errs = [quad_errors(n) for n in ns]
+for i in range(len(ns)):
+    eL, eT, eS = errs[i]
+    if i == 0:
+        print(f"n={ns[i]:2d}: left={eL:.2e}, trap={eT:.2e}, simp={eS:.2e}")
+    else:
+        pL = math.log2(errs[i-1][0] / eL)
+        pT = math.log2(errs[i-1][1] / eT)
+        pS = math.log2(errs[i-1][2] / eS)
+        print(f"n={ns[i]:2d}: left={eL:.2e}(p={pL:.2f}), trap={eT:.2e}(p={pT:.2f}), simp={eS:.2e}(p={pS:.2f})")
+
+x0 = 0.5
+ex_d = math.exp(x0)
+best_h, best_e = None, float("inf")
+for k in range(1, 13):
+    h = 10.0 ** (-k)
+    e = abs((math.exp(x0 + h) - math.exp(x0 - h)) / (2 * h) - ex_d)
+    if e < best_e:
+        best_e, best_h = e, h
+    print(f"h=1e-{k:2d}: err={e:.2e}")
+print(f"Best central-diff h={best_h:.0e} with err={best_e:.2e}")
+\end{pythoncode}
+  运行结果显示：经验收敛阶在 $n = 64$ 处分别稳定逼近左矩形 $p \approx 1.00$、梯形 $p \approx 2.00$、Simpson $p \approx 4.00$（误差达 $10^{-10}$ 量级）；中心差分误差在 $h = 10^{-5}$ 或 $10^{-6}$ 处触底（约 $10^{-11}$，与双精度机器精度 $\varepsilon_{\mathrm{mach}}^{1/3} \approx 6\times 10^{-6}$ 的理论最优步长一致），步长再小误差便因舍入抵消回升。
+\end{solution}

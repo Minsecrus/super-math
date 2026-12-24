@@ -1,6 +1,6 @@
 \section*{第~4 章\texorpdfstring{\quad}{ }数域算术与多项式时间分解}
 
-\begin{solution}[4.1]
+\begin{solution}[\ref{ex:ch4-1}]
   \textbf{(a)} 由 $\disc(x^3 + ax + b) = -4a^3 - 27b^2$ 得 $\disc(f) = -108 = -2^2\cdot3^3$，只需检查 $p = 2, 3$（式~\eqref{eq:ch19-index}）。$p = 2$：$\bar f = x^3$，$g_1 = x$，$e_1 = 3$，$F = (f - x^3)/2 = -1$，$\bar F = 1$ 不被 $x$ 整除。$p = 3$：$\bar f = x^3 + 1 = (x + 1)^3$，$g_1 = x + 1$，
   \[ F = \frac{(x^3 - 2) - (x + 1)^3}{3} = -(x^2 + x + 1), \]
   $\bar F(-1) = -1 \ne 0$，故 $x + 1 \nmid \bar F$。由定理~\ref{thm:ch19-dedekind-criterion}，$\Z[\alpha]$ 是 $2$-极大与 $3$-极大的。又由~\eqref{eq:ch19-index}，$[\OO_K : \Z[\alpha]]^2$ 整除 $108$，其素因子只能是 $2, 3$，所以指数为 $1$，$\OO_K = \Z[\alpha]$，$d_K = \disc(f) = -108$。
@@ -19,4 +19,157 @@
     \[ 31\OO_K = (31, \alpha - 4)(31, \alpha - 7)(31, \alpha - 20), \]
     $31$ 完全分裂为三个范数为 $31$ 的素理想。
   \end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-2}]
+对增广矩阵 $[A \mid I_3]$ 作初等整行变换：
+\begin{align*}
+  \begin{pmatrix} 2 & 3 & 1 & 1 & 0 & 0 \\ 4 & 1 & 5 & 0 & 1 & 0 \\ 2 & 8 & -2 & 0 & 0 & 1 \end{pmatrix}
+  &\xrightarrow{R_2\leftarrow R_2-2R_1,\ R_3\leftarrow R_3-R_1}
+  \begin{pmatrix} 2 & 3 & 1 & 1 & 0 & 0 \\ 0 & -5 & 3 & -2 & 1 & 0 \\ 0 & 5 & -3 & -1 & 0 & 1 \end{pmatrix} \\
+  &\xrightarrow{R_3\leftarrow R_3+R_2,\ R_2\leftarrow -R_2}
+  \begin{pmatrix} 2 & 3 & 1 & 1 & 0 & 0 \\ 0 & 5 & -3 & 2 & -1 & 0 \\ 0 & 0 & 0 & -3 & 1 & 1 \end{pmatrix}.
+\end{align*}
+前两行主元列为 $j_1 = 1, j_2 = 2$，且主元正上方元素满足 $0 \le 3 < 5$，第三行为全零行，故行 Hermite 标准形与幺模变换矩阵分别为
+\[
+  H = \begin{pmatrix} 2 & 3 & 1 \\ 0 & 5 & -3 \\ 0 & 0 & 0 \end{pmatrix},
+  \qquad
+  U = \begin{pmatrix} 1 & 0 & 0 \\ 2 & -1 & 0 \\ -3 & 1 & 1 \end{pmatrix} \in \GL_3(\Z)
+\]
+（$\det U = -1$）。因为 $\rank H = 2 < 3$，子格 $L = \Z^3 A \subset \Z^3$ 并非满秩，指数 $[\Z^3 : L] = \infty$。按定理~\ref{thm:ch19-hnf}(2) 逐主元消去：对 $v = (2, 3, 1)$，减去 $1\cdot H_1$ 即得 $(0, 0, 0)$，故 $v \in L$；对 $w = (1, 0, 0)$，第一主元 $2 \nmid 1$，故 $w \notin L$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-3}]
+$f(x) = x^2 - d$ 的判别式为 $\disc(f) = 4d$。由于 $d$ 无平方因子，任一奇素数 $p$ 均满足 $v_p(4d) \le 1$，故 $p^2 \nmid \disc(f)$；由式~\eqref{eq:ch19-index}，$\Z[\sqrt{d}]$ 对所有奇素数 $p$ 自动是 $p$-极大的。
+
+现检验 $p = 2$：在 $\F_2[x]$ 中 $\bar f(x) = x^2 - \bar d = (x - \bar d)^2$（因 $\bar d \in \{0, 1\}$ 有 $\bar d^2 = \bar d$），取 $g_1(x) = x - \bar d$（$e_1 = 2$）。计算 $F(x) = (f(x) - g_1(x)^2)/2$：
+\begin{itemize}[leftmargin=1.6em]
+  \item 若 $d$ 为偶数（$d = 2m$，$m$ 奇因无平方因子），$\bar d = 0, g_1(x) = x$，故 $F(x) = -d/2 = -m$，在 $\F_2[x]$ 中 $\bar F = 1$，不被 $x$ 整除，从而 $\Z[\sqrt{d}]$ 是 $2$-极大的。
+  \item 若 $d \equiv 3 \pmod 4$，$\bar d = 1, g_1(x) = x - 1$，故 $F(x) = (2x - 1 - d)/2 = x - (d+1)/2$。因 $4 \mid (d+1)$，$(d+1)/2$ 为偶数，故 $\bar F = x \neq x - 1$（即 $\bar F(1) = 1 \neq 0$），不被 $x - 1$ 整除，从而 $\Z[\sqrt{d}]$ 亦是 $2$-极大的。
+  \item 若 $d \equiv 1 \pmod 4$，$\bar d = 1, g_1(x) = x - 1$，同上 $F(x) = x - (d+1)/2$，但此时 $(d+1)/2$ 为奇数，故 $\bar F = x - 1 = \bar g_1$，被 $\bar g_1$ 整除。按定理~\ref{thm:ch19-dedekind-criterion}，$\Z[\sqrt{d}]$ 不是 $2$-极大的。
+\end{itemize}
+（注：按注记~\ref{rem:ch19-round2}，在 $d\equiv 1\pmod 4$ 时 $\bar T = x - 1$，故 $U(x) = \bar f / \bar T = x - 1$（取整提升 $x + 1$），从而扩大序 $\OO_1 = \Z[\sqrt{d}] + \frac{1+\sqrt{d}}{2}\Z[\sqrt{d}] = \Z + \Z\frac{1+\sqrt{d}}{2}$。其判别式为 $\disc(f)/2^2 = d$，无平方因子，故必有 $\OO_1 = \OO_K$。）
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-4}]
+\textbf{(a)} 在 $\C$ 中 $f(x) = x^4 + 4$ 的四个根为 $\pm 1 \pm i$，每个模长均为 $\sqrt{2}$。因此 Mahler 测度为 $M(f) = 1\cdot (\sqrt{2})^4 = 4$，而 $\|f\|_2 = \sqrt{1^2 + 4^2} = \sqrt{17} \approx 4.1231 \ge 4$，精确验证 Landau 不等式 $M(f) \le \|f\|_2$。不可约因子 $g_0(x) = x^2 - 2x + 2$ 的范数为 $\|g_0\|_2 = \sqrt{1 + 4 + 4} = 3$，而 Landau--Mignotte 上界给出 $2^2\|f\|_2 = 4\sqrt{17} \approx 16.492 \ge 3$，留有充裕余量。
+
+\textbf{(b)} 对 $f(x) = x^4 + 4$，求导得 $f'(x) = 4x^3$，故 $\disc(f) = (-1)^6 \operatorname{Res}(x^4+4, 4x^3) = 4^4 \cdot 4^3 = 2^{14}$（不被 $3$ 整除，故 $3 \nmid a_4\disc(f)$）。在 $\F_3[x]$ 中计算：
+\[
+  (x^2 - 2x + 2)(x^2 + 2x + 2) \equiv (x^2 + x + 2)(x^2 + 2x + 2) \pmod 3.
+\]
+因 $x^2 + x + 2$ 与 $x^2 + 2x + 2$ 在 $\F_3$ 上均无根（代入 $0, 1, 2$ 依次得 $2, 1, 2$ 与 $2, 2, 1$），二者均为首一不可约二次多项式且互异。取 $\bar h(x) = x^2 + x + 2$（$d = 2$），设 $h_k(x) = x^2 + c_1 x + c_0 \in \Z[x]$ 为其模 $3^k$ 的首一 Hensel 提升（实际上因 $x^2 - 2x + 2$ 精确整除 $f$ 且模 $3$ 同余于 $\bar h$，故 $h_k(x) \equiv x^2 - 2x + 2 \pmod{3^k}$）。对 $m = d = 2$，定理~\ref{thm:ch19-lll-factoring} 中格 $L_2 \subset \Z[x]_{\le 2} \cong \Z^3$ 的显式 $\Z$-基（按列对应 $1, x, x^2$）为
+\[
+  \{3^k,\ 3^k x,\ h_k(x)\}, \qquad
+  \text{矩阵基 } B_2 = \begin{pmatrix} 3^k & 0 & c_0 \\ 0 & 3^k & c_1 \\ 0 & 0 & 1 \end{pmatrix}.
+\]
+显然目标短向量 $g_0 = (2, -2, 1)^\top$ 满足 $g_0 \equiv h_k\pmod{3^k}$，直接落在 $L_2$ 中且范数仅 $\|g_0\|_2 = 3 \ll 3^k$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-5}]
+已知 $\alpha$ 满足 $\alpha^3 + \alpha^2 - 2\alpha + 8 = 0$ 且 $\beta = (\alpha^2 + \alpha)/2$。首先由 $\beta$ 的定义得 $\alpha^2 = -\alpha + 2\beta \in \OO$（记 $\OO = \Z + \Z\alpha + \Z\beta$）。其次：
+\[
+  \alpha\beta = \frac{\alpha^3 + \alpha^2}{2} = \frac{2\alpha - 8}{2} = \alpha - 4 \in \OO.
+\]
+最后计算 $\beta^2$：
+\begin{align*}
+  \beta^2 &= \frac{\alpha^4 + 2\alpha^3 + \alpha^2}{4}
+           = \frac{(\alpha + 1)(\alpha^3 + \alpha^2)}{4} \\
+          &= \frac{(\alpha + 1)(2\alpha - 8)}{4}
+           = \frac{2\alpha^2 - 6\alpha - 8}{4} \\
+          &= \frac{(-\alpha + 2\beta) - 3\alpha - 4}{2}
+           = \beta - 2\alpha - 2 \in \OO.
+\end{align*}
+全部乘积落回 $\OO$，故 $\OO$ 为含 $1$ 的子环（进而必为整序；由 $\det\begin{psmallmatrix}1&0&0\\0&1&0\\0&1/2&1/2\end{psmallmatrix}=1/2$ 得 $\disc(\OO) = \disc(f)\cdot (1/2)^2 = -503$ 无平方因子，故 $\OO = \OO_K$）。
+
+模 $2$ 约简得 $A \coloneqq \OO_K/2\OO_K$ 中 $\bar\alpha^2 = \bar\alpha,\ \bar\beta^2 = \bar\beta,\ \bar\alpha\bar\beta = \bar\alpha$。对任意元素 $x = a + b\bar\alpha + c\bar\beta \in A$（$a,b,c\in\F_2$），因特征为 $2$，
+\[
+  x^2 = a^2 + b^2\bar\alpha^2 + c^2\bar\beta^2 = a + b\bar\alpha + c\bar\beta = x,
+\]
+故全部 $8$ 个元素皆为幂等元，Frobenius 子代数 $\mathcal{B} = A$（维数 $3$，故 $2$ 完全分裂为 $3$ 个剩余次数 $1$ 的素理想）。直接验证以下三个正交本原幂等元：
+\[
+  e_1 \coloneqq \bar\alpha, \qquad
+  e_2 \coloneqq \bar\beta - \bar\alpha = \bar\beta + \bar\alpha, \qquad
+  e_3 \coloneqq 1 + \bar\beta.
+\]
+检查：$e_1 + e_2 + e_3 = 1$；$e_1 e_2 = \bar\alpha\bar\beta + \bar\alpha^2 = \bar\alpha + \bar\alpha = 0$；$e_1 e_3 = \bar\alpha + \bar\alpha\bar\beta = 0$；$e_2 e_3 = (\bar\beta + \bar\alpha)(1 + \bar\beta) = \bar\beta + \bar\beta + \bar\alpha + \bar\alpha = 0$；且 $e_i^2 = e_i$。由此三个极大（素）理想为投射至各分量域 $\F_2 e_i$ 的核拉回至 $\OO_K$：在 $e_1$ 处 $\bar\alpha=1, \bar\beta=1$，在 $e_2$ 处 $\bar\alpha=0, \bar\beta=1$，在 $e_3$ 处 $\bar\alpha=0, \bar\beta=0$，故
+\[
+  \fP_1 = (2, \alpha - 1, \beta - 1), \qquad
+  \fP_2 = (2, \alpha, \beta - 1), \qquad
+  \fP_3 = (2, \alpha, \beta).
+\]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-6}]
+自包含 Python（SymPy）验证程序如下，依次验证 $\OO_K$ 判别式 $-503$ 与 $8$ 个幂等元、两个同判别式 $-4027$ 三次域的不同分裂型以及 $f(x)=x^4+4$ 在 $p=3$ 上的 Hensel 提升与格归属：
+\begin{pythoncode}
+import sympy as sp
+
+x = sp.Symbol("x")
+
+# (a) Dedekind cubic OK = Z + Z*alpha + Z*beta, disc = -503, all 8 elems idempotent mod 2
+# Multiplication rules in basis (1, a, b):
+# a*a = -a + 2*b, a*b = a - 4, b*b = b - 2*a - 2
+def mul_ok(u, v):
+    u0, u1, u2 = u
+    v0, v1, v2 = v
+    c0 = u0*v0 + (-4)*(u1*v2 + u2*v1) + (-2)*u2*v2
+    c1 = u0*v1 + u1*v0 + (-1)*u1*v1 + (u1*v2 + u2*v1) + (-2)*u2*v2
+    c2 = u0*v2 + u2*v0 + 2*u1*v1 + u2*v2
+    return (c0, c1, c2)
+
+def tr_ok(u):
+    basis = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
+    return sum(mul_ok(u, basis[i])[i] for i in range(3))
+
+basis = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
+T_mat = sp.Matrix([[tr_ok(mul_ok(bi, bj)) for bj in basis] for bi in basis])
+disc_ok = int(T_mat.det())
+assert disc_ok == -503
+idem_cnt = 0
+for c0 in (0, 1):
+    for c1 in (0, 1):
+        for c2 in (0, 1):
+            sq = tuple(v % 2 for v in mul_ok((c0, c1, c2), (c0, c1, c2)))
+            if sq == (c0, c1, c2):
+                idem_cnt += 1
+assert idem_cnt == 8
+print(f"(a) disc(O_K)={disc_ok}, idempotents in O_K/2O_K = {idem_cnt}/8")
+
+# (b) Companion matrix discriminant check for two non-isomorphic fields of disc -4027
+def disc_companion(coeffs):
+    f = sp.Poly(coeffs, x, domain=sp.ZZ)
+    n = f.degree()
+    res = int(sp.resultant(f, f.diff(), x))
+    return ((-1) ** (n * (n - 1) // 2)) * res
+
+d1 = disc_companion([1, 0, 10, 1])
+d2 = disc_companion([1, 0, -8, 15])
+assert d1 == -4027 and d2 == -4027
+_, fl1 = sp.Poly([1, 0, 10, 1], x, modulus=17).factor_list()
+_, fl2 = sp.Poly([1, 0, -8, 15], x, modulus=17).factor_list()
+print(f"(b) d1={d1}, d2={d2}; mod 17 factor counts: {len(fl1)} vs {len(fl2)}")
+
+# (c) Linear Hensel lift of x2 + x + 2 mod 3 dividing x4 + 4 up to 729
+f4 = sp.Poly(x**4 + 4, x, domain=sp.ZZ)
+g = sp.Poly(x**2 + x + 2, x, domain=sp.ZZ)
+h = sp.Poly(x**2 + 2*x + 2, x, domain=sp.ZZ)
+g_f3 = sp.Poly(g.as_expr(), x, modulus=3)
+h_f3 = sp.Poly(h.as_expr(), x, modulus=3)
+s_0, t_0, gcd_0 = sp.gcdex(g_f3, h_f3)
+assert gcd_0.as_expr() == 1
+mod = 3
+for _ in range(5):
+    e = sp.Poly((f4 - g * h).as_expr(), x, domain=sp.ZZ)
+    e_div = sp.Poly([int(c // mod) for c in e.all_coeffs()], x, modulus=3)
+    dg = sp.rem(t_0 * e_div, g_f3)
+    dh = sp.rem(s_0 * e_div, h_f3)
+    g = sp.Poly((g + mod * sp.Poly([int(c) for c in dg.all_coeffs()], x, domain=sp.ZZ)).as_expr(), x, domain=sp.ZZ)
+    h = sp.Poly((h + mod * sp.Poly([int(c) for c in dh.all_coeffs()], x, domain=sp.ZZ)).as_expr(), x, domain=sp.ZZ)
+    mod *= 3
+g0 = sp.Poly(x**2 - 2*x + 2, x, domain=sp.ZZ)
+assert all(c % mod == 0 for c in (g0 - g).all_coeffs())
+print(f"(c) Hensel lift mod {mod}: g0 in L_2 verified (diff == 0 mod {mod})")
+\end{pythoncode}
+  \textbf{说明}：三项数值实验均精确通过：$\OO_K = \Z[\alpha,\beta]$ 判别式为 $-503$ 且 $\OO_K/2\OO_K$ 中全部 $8$ 元幂等；$f_1, f_2$ 同判别式 $-4027$ 但在模 $17$ 下分别呈现 $1$ 个不可约三次因子与 $3$ 个一次因子；经 Hensel 提升至模 $3^6$，真实整因子 $x^2 - 2x + 2$ 与提升因子精确同余，落入格 $L_2$。
 \end{solution}

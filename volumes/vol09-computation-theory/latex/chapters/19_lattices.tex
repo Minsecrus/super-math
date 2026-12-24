@@ -4,10 +4,10 @@
 \chapter{LWE、后量子密码与全同态加密}\label{ch:19}
 
 \begin{intuition}[微小噪声引发的计算相变与同态计算]
-欧氏格、Minkowski 凸体定理、Babai 最近平面法与 LLL 格基约简已归入卷十·第~6 章。本章在此几何地基上建立对偶格高斯平滑理论、带误差学习（LWE / Ring-LWE）、Regev 公钥加密以及 GSW 全同态加密（FHE）。
+欧氏格、Minkowski 凸体定理、Babai 最近平面法与 LLL 格基约简已归入卷六·第~6 章。本章在此几何地基上建立对偶格高斯平滑理论、带误差学习（LWE / Ring-LWE）、Regev 公钥加密以及 GSW 全同态加密（FHE），并鸟瞰后量子密码四大技术路线与 ABE/FE/iO 高级原语。
 \end{intuition}
 
-\section{LWE、全同态加密、多元后量子版图与高级密码原语}\label{sec:ch20-lwe-fhe}
+\section{对偶格、高斯平滑参数与 LWE / Ring-LWE}\label{sec:ch20-lwe-fhe}
 % ----------------------------------------------------------------------------
 
 虽然 LLL 能以 $2^{(n-1)/2}$ 近似因子破解低维或极端结构化格，但在数百维一般格上寻找多项式近似因子 $\gamma=\poly(n)$ 的短向量仍被广泛认为对经典与量子计算机均是指数困难。连接最坏格难题与现代后量子密码的桥梁是对偶格高斯平滑理论与带误差学习问题。
@@ -54,6 +54,22 @@
 \end{definition}
 
 LWE 之所以成为后量子密码标准（如 ML-KEM 与 ML-DSA）的基石，源于其罕见的\textbf{最坏情形到平均情形归约}：当高斯误差率 $\alpha q \ge 2\sqrt{n}$ 时，存在从高维格最坏情形问题 $\mathrm{GapSVP}_{\tilde{O}(n/\alpha)}$ 与 $\mathrm{SIVP}_{\tilde{O}(n/\alpha)}$ 到平均情形 $\mathrm{LWE}_{n,q,\chi}$ 的\textbf{Regev 量子归约}（通过维护对偶格 $\Lambda$ 上不断缩小的离散高斯样本，每轮把 LWE 求解器转化为对偶格 $\Lambda^*$ 的有界距离译码器，再用量子 Fourier 变换将叠加态样本尺度从 $r$ 压至 $r/2$，借平滑参数保证分布近乎理想）；当模数 $q$ 取较大值时，还存在纯经典的归约消除量子步骤。
+
+\begin{lemma}[Banaszczyk 高斯尾界与平滑参数上界]\label{lem:ch19-banaszczyk}
+设 $\Lambda\subset\R^n$ 为满秩格，$s > 0$。则对任意常数 $c \ge \frac{1}{\sqrt{2\pi}}$，落在半径 $c\sqrt{n}\,s$ 闭球之外的离散高斯质量满足指数衰减尾界
+\[
+  \rho_s\bigl(\Lambda \setminus B(0, c\sqrt{n}\,s)\bigr)
+  < \Bigl(c\sqrt{2\pi e}\,e^{-\pi c^2}\Bigr)^n \rho_s(\Lambda).
+\]
+由此推得平滑参数的经典几何上界：对任意 $\varepsilon \in (0, 1)$，只要 $s \ge \frac{\sqrt{n}}{\lambda_1(\Lambda^*)}\cdot\sqrt{\frac{\ln(2n(1+1/\varepsilon))}{\pi}}$（特别地，取 $\varepsilon = 2^{-n}$ 时有 $\eta_{2^{-n}}(\Lambda) \le \sqrt{n}/\lambda_1(\Lambda^*)$，亦可在 Banaszczyk 界下取 $c = \frac{1}{\sqrt{2\pi}}$ 之外的更大常数），均有 $\rho_{1/s}(\Lambda^*\setminus\{0\}) \le \varepsilon$。
+\end{lemma}
+\begin{proof}[证明要点]
+将 $\rho_{1/s}$ 代入尾界并取半径 $r = \lambda_1(\Lambda^*)$（从而 $\Lambda^*\setminus\{0\}$ 全部落于开球 $B(0, r)$ 之外）。取 $s \ge \sqrt{n}/\lambda_1(\Lambda^*)$ 使 $r = c\sqrt{n}/s$ 满足 $c \ge 1$，并注意 $\rho_{1/s}(\Lambda^*) = 1 + \rho_{1/s}(\Lambda^*\setminus\{0\})$；当 $(c\sqrt{2\pi e}\,e^{-\pi c^2})^n \le \frac{\varepsilon}{1+\varepsilon}$ 时（如 $c=1$ 处 $\sqrt{2\pi e}\,e^{-\pi} \approx 0.179 < 1/2$，故 $c=1$ 直接给出 $\eta_{2^{-n}}(\Lambda) \le \sqrt{n}/\lambda_1(\Lambda^*)$），整理即得 $\rho_{1/s}(\Lambda^*\setminus\{0\}) \le \varepsilon$。
+\end{proof}
+
+% ----------------------------------------------------------------------------
+\section{Regev 公钥加密与 GSW 全同态加密}\label{sec:ch19-regev-gsw}
+% ----------------------------------------------------------------------------
 
 基于判别 LWE，构造 IND-CPA 安全公钥加密极其简洁，且解密正确性与语义安全均可完全严格证明。
 
@@ -138,6 +154,21 @@ GSW FHE & $\Z_q^{(n+1)\times N}$ 小工具 & 不对称准线性 & 无（特征�
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{lemma}[模数切换的噪声等比缩放]\label{lem:ch19-modswitch}
+设 $q > p \ge 2$，秘密向量 $s\in\Z^n$ 满足 $\|s\|_1 \le B_s$。给定满足 $\langle c, s\rangle \equiv m + e\pmod q$ 的整数密文 $c\in\Z_q^{n+1}$，置 $c' \coloneqq \lfloor \frac{p}{q} c \rceil \in \Z_p^{n+1}$（逐分量四舍五入至最近整数，若需保留明文奇偶模 $2$ 则取同余类内最近整数）。则舍入误差 $\delta \coloneqq c' - \frac{p}{q} c$ 满足 $\|\delta\|_\infty \le 1/2$（保奇偶时 $\le 1$），从而新密文噪声满足
+\[
+  \bigl|\langle c', s\rangle \bmod p - \tfrac{p}{q}(m + e)\bigr| \le \tfrac{1}{2}\|s\|_1.
+\]
+只要新模数 $p$ 满足 $\frac{p}{q}|e| + \frac{1}{2}\|s\|_1 < p/4$（即把绝对噪声界从 $q$ 尺度等比压缩至 $p$ 尺度而相对信噪比几乎保持），即可在无需秘密密钥的情况下完成模数压缩。
+\end{lemma}
+\begin{proof}
+由定义 $c' = \frac{p}{q} c + \delta$（$\|\delta\|_\infty \le 1/2$），两端与 $s$ 作内积得 $\langle c', s\rangle = \frac{p}{q}\langle c, s\rangle + \langle \delta, s\rangle$。因为 $\langle c, s\rangle = kq + m + e$ 对某整数 $k$ 成立，故 $\langle c', s\rangle = kp + \frac{p}{q}(m+e) + \langle\delta, s\rangle$。模 $p$ 约简精确消去 $kp$，而 H\"older 不等式给出 $|\langle \delta, s\rangle| \le \|\delta\|_\infty \|s\|_1 \le \frac{1}{2}\|s\|_1$，即证结论。
+\end{proof}
+
+% ----------------------------------------------------------------------------
+\section{后量子密码版图与高级密码原语前沿}\label{sec:ch19-pqc-primitives}
+% ----------------------------------------------------------------------------
 
 欧氏格（LWE / Module-LWE）虽已成为后量子密钥封装（ML-KEM）与数字签名（ML-DSA）的主力基石，但为防范单一数学结构出现意外算法突破，后量子密码学在格之外同时发展了三条相互独立的数学路线，构筑了多元化抗量子安全版图。
 
@@ -276,6 +307,18 @@ print(f"GSW chain ||e||_inf (d=0..3): {norms}, NAND(1,1)={gsw_dec(C_nand)}")
 \end{pythoncode}
 \end{codemirror}
 
+\begin{masterbox}[多维视角与跨卷贯通：格几何、平滑对偶与密码原语]
+\begin{enumerate}
+  \item \textbf{与数论几何和调和分析的接口}：Minkowski 凸体定理与 LLL 约简见卷六·第~6 章；定义~\ref{def:ch20-dual-smoothing} 与命题~\ref{prop:ch20-smoothing-flat} 的核心工具是欧氏格上的 Poisson 求和公式（卷三·第~9 章），它把对偶格最短向量下界 $\lambda_1(\Lambda^*)$ 直接转化为原格离散高斯平滑参数上界。
+  \item \textbf{与代数算法和复杂性的接口}：Ring-LWE 的环乘加速依赖第~16 章负包裹 NTT；Regev 公钥加密安全性依托剩余哈希引理与判别 LWE；Classic McEliece 与 SPHINCS+ 分别回调第~17 章纠错码与第~18 章哈希原语，共同构成多元抗量子安全防线。
+\end{enumerate}
+\end{masterbox}
+
 \begin{exercises}
   \item \label{ex:ch19-1}\med 设模数 $q=64$，定义模 $q$ 圆周距离 $\|a\|_q \coloneqq \min_{k\in\Z}|a-kq|$。证明圆周距离满足三角不等式 $\|a+b\|_q \le \|a\|_q + \|b\|_q$；进而判断：当两份 LWE 密文各自的绝对噪声满足 $|e_1|, |e_2|\le 7$ 时，其和能否在最近中心译码下保证无误？若放宽至 $|e_1|,|e_2|\le 8$ 会发生什么？
+  \item \label{ex:ch19-2}\easy 设满秩格 $\Lambda = \mathcal{L}(B) \subset \R^n$（$B\in\GL_n(\R)$）。(a) 证明对偶格满足 $\Lambda^* = \mathcal{L}(B^{-\top})$、$(\Lambda^*)^* = \Lambda$ 与 $\det(\Lambda^*) = \det(\Lambda)^{-1}$；(b) 求二维格基 $B = \begin{psmallmatrix}2 & 1 \\ 0 & 3\end{psmallmatrix}$ 的对偶格基与对偶行列式，并核验 $\langle y, x\rangle \in \Z$。
+  \item \label{ex:ch19-3}\easy 按定理~\ref{thm:ch20-regev-enc} 的 Regev 加密体制，取参数 $q = 128$、样本数 $m = 20$，假定公钥中每个误差项 $|e_i| \le 1$。(a) 证明对任意随机比特向量 $x\in\{0,1\}^m$ 均有 $|\langle e, x\rangle| \le 20 < 32 = q/4$，故解密 $100\%$ 正确；(b) 若 $m$ 增至 $40$ 而误差界仍为 $|e_i| \le 1$，试估算最坏噪声与均匀 $x$ 下的方差，说明为何实际参数选取只需按亚高斯界而非最坏界定 $q$。
+  \item \label{ex:ch19-4}\med 按定理~\ref{thm:ch20-gsw} 的 GSW 方案验证同态门 $\mathrm{NAND}(\mu_1, \mu_2) = 1 - \mu_1\mu_2$：(a) 证明 $C_{\mathrm{NAND}} = G - C_1\cdot G^{-1}(C_2)\bmod q$ 确满足近似左特征方程 $t^\top C_{\mathrm{NAND}} \equiv (1 - \mu_1\mu_2) t^\top G + e_{\mathrm{NAND}}^\top\pmod q$ 并写出 $e_{\mathrm{NAND}}$ 的显式表达式；(b) 推导在仅用同态 $\mathrm{NAND}$ 门构建深度为 $d$ 的\textbf{平衡二叉树}电路时，左结合/右结合顺序下噪声上界增长的差异（对比最坏 $N^d B$ vs 链式 $(dN+1)B$）。
+  \item \label{ex:ch19-5}\hard 设 Lamport 一次性签名使用理想随机预言机模型下的哈希函数 $H:\{0,1\}^\kappa\to\{0,1\}^\kappa$（$\kappa$ 为安全参数），签发一条 $b$ 比特消息 $m$。(a) 证明若攻击者能对另一条不同消息 $m' \neq m$ 伪造合法签名，则至少须在某一位 $i$ 处找到 $H(x'_{i, m'_i}) = y_{i, m'_i}$ 的原像；(b) 若同一个 Lamport 密钥对被误用于签发两条随机不同消息 $m^{(1)}, m^{(2)}$，计算攻击者可直接零哈希调用地伪造多少条新消息（期望意义下），说明“一次性”约束为何不可或缺。
+  \item \label{ex:ch19-6}\codeex 扩展第~\ref{sec:ch19-lwe-code-mirror} 节 Python 代码，完成以下实验：(a) 在 $q = 4096, n = 3$ 下验证二进制小工具分解 $G\cdot G^{-1}(M) \equiv M \pmod q$ 对随机矩阵 $M$ 精确成立；(b) 对全部 $4$ 组真值 $(\mu_1, \mu_2) \in \{0, 1\}^2$ 测试 GSW 的同态 $\mathrm{NAND}$ 门输出与噪声范数 $\|e_{\mathrm{NAND}}\|_\infty$；(c) 实测模数切换（引理~\ref{lem:ch19-modswitch}）将 $q = 4096$ 压缩至 $p = 256$ 后，Regev 密文解密结果保持完全正确且噪声显著下降。
 \end{exercises}
