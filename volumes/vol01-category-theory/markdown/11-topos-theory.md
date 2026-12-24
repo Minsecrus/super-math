@@ -16,17 +16,7 @@
 > [!NOTE] 定义 11.1（子对象分类子）
 > 设 $\mathcal{E}$ 是具有终对象 $1$ 的范畴。$\mathcal{E}$ 中的一个**子对象分类子**（subobject classifier）是一个对象 $\Omega \in \operatorname{Ob}(\mathcal{E})$ 连同一个态射 $\mathrm{true} : 1 \to \Omega$，满足如下泛性质：对 $\mathcal{E}$ 中任意单态射 $m : A \hookrightarrow X$，存在**唯一**态射 $\chi_m : X \to \Omega$（称为 $m$ 的**特征态射**），使得如下方框为拉回图：
 >
-> ```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["1"]
-    n1_0["X"]
-    n1_1["Ω"]
-    n0_0 -->|"!"| n0_1
-    n0_0 -->|"m"| n1_0
-    n0_1 -->|"true"| n1_1
-    n1_0 -.->|"\chi_m"| n1_1
-```
+> ![矢量示意图](./figures/tikz-11eb3b1184.svg)
 
 注意在任意带终对象 $1$ 的范畴中，任何从 $1$ 出发的态射都是单态射，且单态射的拉回一旦存在必仍为单态射。因此，只要 $\mathcal{E}$ 中任意态射 $\chi : X \to \Omega$ 沿 $\mathrm{true} : 1 \to \Omega$ 的拉回皆存在，拉回操作 $\chi \mapsto \chi^*(\mathrm{true})$ 便给出 $X \to \Omega$ 的态射与 $X$ 的子对象之间的一一对应，其中子对象指切片范畴 $\mathcal{E}/X$ 中单态射的同构类。当 $\mathcal{E}$ 具备全部拉回、局部小且良幂时，这一对应便可严格表述为如下米田刻画：
 
@@ -129,15 +119,7 @@ $$
 >
 >   用纯粹的范畴极限语言表述，$F$ 是层当且仅当对每个开覆盖 $U = \bigcup_i U_i$，如下限制图都是 $\mathbf{Set}$ 中的**等化子**：
 >
-> ```mermaid
-flowchart LR
-    n0_0["F(U)"]
-    n0_1["\displaystyle\prod_i ∈ I F(U_i)"]
-    n0_2["\displaystyle\prod_i, j ∈ I F(U_i \cap U_j),"]
-    n0_0 -->|"e"| n0_1
-    n0_1 -->|"d_0"| n0_2
-    n0_1 -->|"d_1"| n0_2
-```
+> ![矢量示意图](./figures/tikz-9b6c10798e.svg)
 >
 >   其中 $e(s) = (s|_{U_i})_i$，$d_0((s_i)) = (s_i|_{U_i \cap U_j})_{i,j}$，$d_1((s_i)) = (s_j|_{U_i \cap U_j})_{i,j}$。层及其间的自然变换构成 $\mathrm{Psh}(X)$ 的满子范畴，记作 $\mathbf{Sh}(X)$。
 

@@ -54,30 +54,7 @@ $$
 
   **第一步（Taylor–Wiles 补丁法证极小情形 $R_\varnothing \cong \mathbb{T}_\varnothing$）**：先限定形变问题 $\mathcal{D}_\varnothing$ 为不在任何额外素数处引入新分歧的极小问题。对每个正整数 $N \ge 1$，借助 Chebotarev 密度定理（第 10 章）选取大小为 $g$（与 $N$ 无关）的辅助素数集 $Q_N$，使每个 $q \in Q_N$ 满足 $q \equiv 1 \pmod{p^N}$ 且 $\bar\rho(\operatorname{Frob}_q)$ 拥有两个互异 $k$-特征值，且由 Poitou–Tate 全局对偶与局部 Euler 示性数公式精确消去对偶 Selmer 群 $H^1_{\mathcal{D}_\varnothing^*}({\mathbb{Q}}, \operatorname{ad}^0\bar\rho(1))$，从而压低扩张形变环 $R_{Q_N}$ 的极小生成元个数至 $g$。在 $Q_N$ 处允许驯分歧使 $R_{Q_N}$ 与 $\mathbb{T}_{Q_N}$ 皆成为群环 ${\mathcal{O}}[\Delta_{Q_N}]$（$\Delta_{Q_N} \cong ({\mathbb{Z}}/p^N{\mathbb{Z}})^g$ 为 $\prod_{q \in Q_N}({\mathbb{Z}}/q{\mathbb{Z}})^\times$ 的 $p$-Sylow 商）上的代数，且模去增广理想 ${\mathfrak{a}}_{Q_N} \coloneqq \ker({\mathcal{O}}[\Delta_{Q_N}] \to {\mathcal{O}})$ 恰好分别降回 $R_\varnothing$ 与 $\mathbb{T}_\varnothing$：
 
-```mermaid
-flowchart LR
-    n0_0["S_∞ = O[[y_1,\dots,y_g]]"]
-    n0_1["R_∞"]
-    n0_2["T_∞"]
-    n1_0["O[Δ_Q_N]"]
-    n1_1["R_Q_N"]
-    n1_2["T_Q_N"]
-    n2_0["O"]
-    n2_1["R_\varnothing"]
-    n2_2["T_\varnothing"]
-    n0_0 --> n0_1
-    n0_0 --> n1_0
-    n0_1 --> n0_2
-    n0_1 --> n1_1
-    n0_2 --> n1_2
-    n1_0 --> n1_1
-    n1_0 --> n2_0
-    n1_1 -->|"φ_Q_N"| n1_2
-    n1_1 --> n2_1
-    n1_2 --> n2_2
-    n2_0 --> n2_1
-    n2_1 -->|"φ_\varnothing"| n2_2
-```
+![矢量示意图](./figures/tikz-52f08c7373.svg)
 
   在模形式一侧，相应模曲线上同调群 $M_{Q_N}$ 作为 ${\mathcal{O}}[\Delta_{Q_N}]$-模是自由的（由 $\Gamma_1(q)$ 覆叠的无不动点作用导出）。令 $N \to \infty$，利用鸽巢抽屉原则（紧性）把有限商 $(R_{Q_N}, \mathbb{T}_{Q_N}, M_{Q_N})$ 沿对角子列“补丁”为极限对象 $(R_\infty, \mathbb{T}_\infty, M_\infty)$，其上 $R_\infty$ 是至多 $g$ 个变量生成的 ${\mathcal{O}}$-代数（故有满射 ${\mathcal{O}}[[x_1,\dots,x_g]] \twoheadrightarrow R_\infty$，得 $\dim R_\infty \le g + 1$），而 $M_\infty$ 是非零有限自由 $S_\infty$-模（$\dim S_\infty = g + 1$）。于是 $\mathrm{depth}_{R_\infty}(M_\infty) \ge \mathrm{depth}_{S_\infty}(M_\infty) = g + 1 \ge \dim R_\infty$。由交换代数的 Auslander–Buchsbaum 公式，必有 $\dim R_\infty = g + 1$、$R_\infty \cong {\mathcal{O}}[[x_1,\dots,x_g]]$ 为正则局部环，且 $M_\infty$ 在 $R_\infty$ 上自由。由于 $R_\infty$ 经 $\mathbb{T}_\infty$ 忠实作用在自由模 $M_\infty$ 上，即得 $R_\infty \cong \mathbb{T}_\infty$。最后两侧同模去 $(y_1, \dots, y_g)$，立得极小情形同构 $R_\varnothing \cong \mathbb{T}_\varnothing$（且为完全交环）。
 
@@ -412,17 +389,7 @@ Iwasawa 理论最核心的桥接在于把上述纯代数对象（类群或 Selme
 
   (2) 对良常约化椭圆曲线，Kato 构造了由模曲线上 Siegel 单位杯积组成的 Beilinson–Kato Zeta 元 Euler 系统，证明了 $X_E({\mathbb{Q}}_\infty)$ 的 $\Lambda$-挠性及单侧整除性 $\mathrm{char}_\Lambda(X_E({\mathbb{Q}}_\infty)) \mid (\mathcal{L}_p(E, T))$；而 Skinner 与 Urban 利用 $\mathrm{U}(2, 2)$ 上的 $p$-进 Hida 族自守形式与 Klingen Eisenstein 级数同余，构造出对应于 $\mathcal{L}_p(E, T)$ 零点的 Selmer 类，从而建立逆整除性完成 (15.12)。主猜想经由 Mazur 控制定理在 $T = 0$ 处的特化直通 BSD 公式的 $p$-进部分：
 
-```mermaid
-flowchart LR
-    n0_0["X_E(Q_∞)"]
-    n0_1["\bigl(L_p(E, T)\bigr)"]
-    n1_0["Sel_p^∞(E/Q)^\vee"]
-    n1_1["\bigl((1 - α_p^-1)^2 L(E, 1)/Ω_E\bigr)"]
-    n0_0 -->|"char_Λ"| n0_1
-    n0_0 -->|"模  T（控制定理）"| n1_0
-    n0_1 -->|"特化  T = 0"| n1_1
-    n1_0 -->|"BSD  p-部分"| n1_1
-```
+![矢量示意图](./figures/tikz-0671867b91.svg)
 
   特别地，若 $L(E, 1) \ne 0$，由上列插值式知 $\mathcal{L}_p(E, 0) \ne 0$，于是 $X_E({\mathbb{Q}}_\infty)/T X_E({\mathbb{Q}}_\infty)$ 有限，控制定理立即推出 $\mathrm{Sel}_{p^\infty}(E/{\mathbb{Q}})$ 有限，且 $|\mathrm{III}(E/{\mathbb{Q}})[p^\infty]|$ 的 $p$-进赋值精确匹配 BSD 公式 (15.4)。 $\blacksquare$
 

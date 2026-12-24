@@ -229,25 +229,7 @@ $$
 > [!IMPORTANT] 命题 20.11（ATG $\to$ Vojta 至 $abc$、有效 Mordell、无 Siegel 零点与 BSD 接口的依赖链）
 > 在以下依赖图中，实箭头表示严格定理蕴含，虚箭头表示附加额外条件或仅控制复杂度子结构的接口：
 >
-> ```mermaid
-flowchart LR
-    n0_0["同步 Ad\`ele 比较"]
-    n0_1["有效截断 Vojta"]
-    n0_2["强 Bombieri--Lang"]
-    n1_0["有效 Mordell"]
-    n1_1["有效 abc（数域/Z）"]
-    n1_2["Szpiro 界"]
-    n2_1["无 Landau--Siegel 零点"]
-    n2_2["弱 BSD 接口"]
-    n0_0 --> n0_1
-    n0_1 --> n1_1
-    n0_1 --> n0_2
-    n1_1 -->|"Belyi"| n1_0
-    n1_1 --> n2_1
-    n1_1 -->|"Frey"| n1_2
-    n1_2 -.->|"导子/III"| n2_2
-    n2_1 -.->|"仍弱于全 ERH"| n2_2
-```
+> ![矢量示意图](./figures/tikz-6cdbafdf85.svg)
 >
 >   具体各节点结论与假设界定如下：
 >

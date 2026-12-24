@@ -309,27 +309,7 @@ LBB 条件直接解释了有限元单元配对的成败与**体积锁死**（vol
 > [!IMPORTANT] 命题 9.10（有限元外微积分（FEEC）与交换离散 de Rham 子复形）
 > 在三维有界 Lipschitz 区域 $\Omega\subset{\mathbb{R}}^3$ 上，微分算子 $\nabla,\ \operatorname{curl},\ \operatorname{div}$ 构成连续 $L^2$ **de Rham 复形**（首行），对应 $0,1,2,3$-次微分形式空间；FEEC 构造协调有限元子空间族 $V_h^0\subset H^1(\Omega)$、$V_h^1\subset H(\operatorname{curl};\Omega)$、$V_h^2\subset H(\operatorname{div};\Omega)$、$V_h^3\subset L^2(\Omega)$ 及有界交换投影算子 $\pi_h^k$，形成如下严格交换的子复形图：
 >
-> ```mermaid
-flowchart LR
-    n0_0["H^1(Ω)"]
-    n0_1["H(curl;Ω)"]
-    n0_2["H(div;Ω)"]
-    n0_3["L^2(Ω)"]
-    n1_0["V_h^0"]
-    n1_1["V_h^1"]
-    n1_2["V_h^2"]
-    n1_3["V_h^3"]
-    n0_0 -->|"\nabla"| n0_1
-    n0_0 -->|"π_h^0"| n1_0
-    n0_1 -->|"curl"| n0_2
-    n0_1 -->|"π_h^1"| n1_1
-    n0_2 -->|"div"| n0_3
-    n0_2 -->|"π_h^2"| n1_2
-    n0_3 -->|"π_h^3"| n1_3
-    n1_0 -->|"\nabla"| n1_1
-    n1_1 -->|"curl"| n1_2
-    n1_2 -->|"div"| n1_3
-```
+> ![矢量示意图](./figures/tikz-b1224ed99f.svg)
 >
 > 在四面体剖分上的最低阶典范实现为：$V_h^0 = \mathbb{P}_1$（Lagrange 节点元，$0$-形式）、$V_h^1 = \mathrm{ND}_0$（**Nédélec 切向连续边元**，$1$-形式）、$V_h^2 = \mathrm{RT}_0$（**Raviart–Thomas 法向连续面元**，$2$-形式）与 $V_h^3 = \mathbb{P}_0^{\mathrm{disc}}$（单元常数体积密度，$3$-形式）。该交换子复形结构带来两项核心性质：(1) 记连续复形为 $(V^\bullet,\mathrm{d})$、离散子复形为 $(V_h^\bullet,\mathrm{d})$，则离散复形满足 $\operatorname{im}(\nabla|_{V_h^0})\subseteq\ker(\operatorname{curl}|_{V_h^1})$ 等正合包含关系，且投影恒等式 $\pi_h^\bullet\circ\iota^\bullet = \mathrm{id}_{V_h^\bullet}$ 蕴含诱导上同调映射 $\iota_*:H^k(V_h^\bullet)\to H^k(V^\bullet)$ 单射、$(\pi_h)_*$ 满射，从而 $\dim H^k(V_h^\bullet)\le b_k$ 绝不滋生伪上同调模态；若 $\pi_h^k$ 进一步对一切非零连续调和形式 $q\in\mathfrak{H}^k \coloneqq \ker(\mathrm{d}^k)\cap\operatorname{im}(\mathrm{d}^{k-1})^\perp$ 满足逼近条件 $\|(I-\pi_h^k)q\|_{L^2} < \|q\|_{L^2}$，特别地对任意协调四面体剖分 $\mathcal{T}_h$ 上与单纯形上链复形同构的上述最低阶 Whitney 复形 $\mathbb{P}_1$–$\mathrm{ND}_0$–$\mathrm{RT}_0$–$\mathbb{P}_0^{\mathrm{disc}}$，则 $(\pi_h)_*:H^k(V^\bullet)\to H^k(V_h^\bullet)$ 为同构，离散上同调精确复现区域的全部拓扑 Betti 数 $b_k$（卷五·第 20 章 DEC 的高阶有限元对应）；(2) 离散 Hodge–Laplace 混合问题与电磁 Maxwell 方程自动满足一致 LBB 稳定，从根本上杜绝标准节点元离散 Maxwell 特征值问题时出现的**伪特征模态**（spurious modes）。
 

@@ -49,15 +49,7 @@ $$
 
   在 $S^1$ 上任取基点 $x_0$，将 $i$ 与 $r$ 视为带基点拓扑空间范畴 $\mathbf{Top}_*$ 中的态射，对其施加基本群函子 $\pi_1 : \mathbf{Top}_* \to \mathbf{Grp}$：
   
-```mermaid
-flowchart LR
-    n0_0["π_1(S^1, x_0)"]
-    n0_1["π_1(D^2, x_0)"]
-    n0_2["π_1(S^1, x_0)."]
-    n0_0 -->|"π_1(i)"| n0_1
-    n0_0 -->|"id_π_1(S^1, x_0)"| n0_2
-    n0_1 -->|"π_1(r)"| n0_2
-```
+![矢量示意图](./figures/tikz-c422038cac.svg)
 
   由函子律，必有 $\pi_1(r) \circ \pi_1(i) = \pi_1(r \circ i) = \pi_1(\mathrm{id}_{S^1}) = \mathrm{id}_{\pi_1(S^1, x_0)}$。然而由代数拓扑知 $\pi_1(S^1, x_0) \cong \mathbb{Z}$，而可缩圆盘满足 $\pi_1(D^2, x_0) \cong \{0\}$。穿过平凡群 $\{0\}$ 的复合群同态 $\mathbb{Z} \to \{0\} \to \mathbb{Z}$ 必为零同态，不可能等于将生成元 $1$ 映至 $1$ 的恒等同态 $\mathrm{id}_\mathbb{Z}$，矛盾。故 $f$ 必有不动点。 $\blacksquare$
 
@@ -106,25 +98,9 @@ $$
 >
 >   当所有分量 $\alpha_A : FA \to GA$ 都是 $\mathcal{D}$ 中的同构时，称 $\alpha$ 为**自然同构**（natural isomorphism），记作 $\alpha : F \cong G$，或称“$FA \cong GA$ 关于 $A$ 自然”。我们也常以紧随其后的球状二维图（globular diagram）表示自然变换：
 
-```mermaid
-flowchart LR
-    n0_0["FA"]
-    n0_1["FA'"]
-    n1_0["GA"]
-    n1_1["GA'"]
-    n0_0 -->|"Ff"| n0_1
-    n0_0 -->|"α_A"| n1_0
-    n0_1 -->|"α_A'"| n1_1
-    n1_0 -->|"Gf"| n1_1
-```
+![矢量示意图](./figures/tikz-a0bdf9fb05.svg)
 
-```mermaid
-flowchart LR
-    n0_0["C"]
-    n0_1["D"]
-    n0_0 -->|"F"| n0_1
-    n0_0 -->|"G"| n0_1
-```
+![矢量示意图](./figures/tikz-38b5405087.svg)
 
 自然变换可以逐分量地**纵向复合**（vertical composition）：若 $\alpha : F \Rightarrow G$ 且 $\beta : G \Rightarrow H$，定义 $(\beta \circ \alpha)_A \coloneqq \beta_A \circ \alpha_A : FA \to HA$；由交换方块的垂直粘贴律，它仍是自然变换。再配上恒等自然变换 $(\mathrm{id}_F)_A = \mathrm{id}_{FA}$，从 $\mathcal{C}$ 到 $\mathcal{D}$ 的全体函子与自然变换便构成**函子范畴**（functor category），记作 $[\mathcal{C}, \mathcal{D}]$ 或 $\operatorname{Fun}(\mathcal{C}, \mathcal{D})$ 或 $\mathcal{D}^{\mathcal{C}}$。据此，第 1 章的“图”现在获得了严格定义：**范畴 $\mathcal{C}$ 中形状为小范畴 $\mathcal{I}$ 的图，即一个函子 $D : \mathcal{I} \to \mathcal{C}$，而图之间的态射即自然变换**。
 
@@ -198,29 +174,9 @@ $$
 >
 >     （等价于 $\beta * \alpha \coloneqq (\beta G) \circ (H\alpha) = (I\alpha) \circ (\beta F)$，两式相等恰由 $\beta$ 在态射 $\alpha_C : FC \to GC$ 处的自然性保证）。
 
-```mermaid
-flowchart LR
-    n0_0["C"]
-    n0_1["D"]
-    n0_2["E"]
-    n0_0 -->|"F"| n0_1
-    n0_0 -->|"G"| n0_1
-    n0_1 -->|"H"| n0_2
-    n0_1 -->|"I"| n0_2
-```
+![矢量示意图](./figures/tikz-7b0b9dfc12.svg)
 
-```mermaid
-flowchart LR
-    n0_0["HFC"]
-    n0_1["HGC"]
-    n1_0["IFC"]
-    n1_1["IGC"]
-    n0_0 -->|"H(α_C)"| n0_1
-    n0_0 -->|"β_FC"| n1_0
-    n0_0 -.->|"(β * α)_C"| n1_1
-    n0_1 -->|"β_GC"| n1_1
-    n1_0 -->|"I(α_C)"| n1_1
-```
+![矢量示意图](./figures/tikz-1c67454e73.svg)
 
 > [!IMPORTANT] 命题 3.11（互换律 / Interchange Law）
 > 给定可同时纵、横复合的自然变换 $\alpha : F \Rightarrow G$、$\gamma : G \Rightarrow P$（$\mathcal{C} \to \mathcal{D}$）以及 $\beta : H \Rightarrow I$、$\delta : I \Rightarrow Q$（$\mathcal{D} \to \mathcal{E}$），则“先纵后横”等于“先横后纵”：
@@ -296,34 +252,9 @@ $$
     再由 $F$ 忠实立得 $G\ell' \circ G\ell = G(\ell' \circ \ell)$。故 $G : \mathcal{D} \to \mathcal{C}$ 是函子。
 4. *构造自然同构 $\eta : \mathrm{id}_{\mathcal{C}} \cong GF$*：对每个 $C \in \mathcal{C}$，因 $F$ 全忠实，存在唯一态射 $\eta_C : C \to GFC$ 满足 $F(\eta_C) = \varepsilon_{FC}^{-1} : FC \xrightarrow{\sim} FGFC$。因为全忠实函子反映同构（见习题 3.3），每个 $\eta_C$ 皆为同构。最后检验 $\eta$ 的自然性：对任意 $f : C \to C'$，考察下方第二矩形——外框两边均等于 $Ff$（因 $\varepsilon_{FC} \circ F\eta_C = \mathrm{id}_{FC}$），右半方块因 $\varepsilon$ 自然而交换，又因 $\varepsilon_{FC'}$ 是同构可左消去，故左半方块必交换，即 $F(\eta_{C'} \circ f) = F(GFf \circ \eta_C)$；再由 $F$ 忠实，立得 $\eta_{C'} \circ f = GFf \circ \eta_C$。\qedhere $\blacksquare$
 
-```mermaid
-flowchart LR
-    n0_0["FGD"]
-    n0_1["D"]
-    n1_0["FGD'"]
-    n1_1["D'"]
-    n0_0 -->|"ε_D \sim"| n0_1
-    n0_0 -->|"F(G\ell)"| n1_0
-    n0_1 -->|"\ell"| n1_1
-    n1_0 -->|"ε_D' \sim"| n1_1
-```
+![矢量示意图](./figures/tikz-26eb0ba4dd.svg)
 
-```mermaid
-flowchart LR
-    n0_0["FC"]
-    n0_1["FGFC"]
-    n0_2["FC"]
-    n1_0["FC'"]
-    n1_1["FGFC'"]
-    n1_2["FC'"]
-    n0_0 -->|"Fη_C"| n0_1
-    n0_0 -->|"Ff"| n1_0
-    n0_1 -->|"ε_FC"| n0_2
-    n0_1 -->|"FGFf"| n1_1
-    n0_2 -->|"Ff"| n1_2
-    n1_0 -->|"Fη_C'"| n1_1
-    n1_1 -->|"ε_FC'"| n1_2
-```
+![矢量示意图](./figures/tikz-cd83ffa663.svg)
 
 #### 例 3.15（范畴等价的典型实例）
 

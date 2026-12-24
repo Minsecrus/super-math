@@ -580,19 +580,7 @@ $$
 
 由于卷积定理将全局积分核 $(K_\ell v_\ell)(x) = \int_\Omega \kappa_\ell(x-y)v_\ell(y)\,\mathrm{d} y$ 转化为频域逐模态矩阵乘 $R_\ell(k)\widehat{v}_\ell(k)$，式 (17.18) 借助快速 Fourier 变换（FFT，第 6 章）仅需 $O(N\log N)$ 复杂度即可捕获全场非局部依赖（如椭圆方程 Green 函数或周期扩散传播子）。其单层频域–空域并行信息流可概括为如下交换图：
 
-```mermaid
-flowchart LR
-    n0_0["v_\ell(x)"]
-    n0_1["\widehatv_\ell(k)"]
-    n0_2["\widehatu_\ell(k)"]
-    n1_0["W_\ell v_\ell(x) + b_\ell"]
-    n1_2["v_\ell+1(x)"]
-    n0_0 -->|"F"| n0_1
-    n0_0 -->|"W_\ell + b_\ell"| n1_0
-    n0_1 -->|"R_\ell(k) ·  (|k|≤ k_\max)"| n0_2
-    n0_2 -->|"F^-1"| n1_2
-    n1_0 -->|"相加并施激活 σ"| n1_2
-```
+![矢量示意图](./figures/tikz-3196e24222.svg)
 
 更重要的是，FNO 的全部参数 $\{P, Q, W_\ell, b_\ell, R_\ell(k)\}_{|k|\le k_{\max}}$ *完全独立于空间离散网格点数 $N$*。因此只需在低分辨率网格（如 $N=32$）上训练一次，即可在推理阶段直接施加于高分辨率网格（如 $N=128$）实现零样本超分辨率预测。
 

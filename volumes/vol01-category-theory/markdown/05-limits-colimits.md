@@ -18,27 +18,11 @@
 > 2. 对每个对象 $c \in \mathcal{C}$，**常值图**（constant diagram） $\Delta c : \mathcal{J} \to \mathcal{C}$ 将 $\mathcal{J}$ 的每个对象映至 $c$、每个态射映至 $\mathrm{id}_c$。这组成了**对角函子**（diagonal functor） $\Delta : \mathcal{C} \to [\mathcal{J}, \mathcal{C}]$（将态射 $f : c \to c'$ 映至常值自然变换 $\Delta f : \Delta c \Rightarrow \Delta c'$）。
 > 3. 图 $D$ 上的一个以 $c \in \mathcal{C}$ 为**顶点**（vertex/apex）的**锥**（cone over $D$），即一个自然变换 $\lambda : \Delta c \Rightarrow D$。展开分量来看，它是一族态射（称为锥的**腿**）$(\lambda_j : c \to D(j))_{j \in \operatorname{Ob}(\mathcal{J})}$，使得对 $\mathcal{J}$ 中任意态射 $u : j \to k$，下方左图交换：
 
-```mermaid
-flowchart LR
-    n0_1["c"]
-    n1_0["D(j)"]
-    n1_2["D(k)"]
-    n0_1 -->|"λ_j"| n1_0
-    n0_1 -->|"λ_k"| n1_2
-    n1_0 -->|"D(u)"| n1_2
-```
+![矢量示意图](./figures/tikz-308761ada3.svg)
 
 对偶地，图 $D$ 下的一个以 $c$ 为底顶点的**余锥**（cocone under $D$）即自然变换 $\mu : D \Rightarrow \Delta c$，由一族态射 $(\mu_j : D(j) \to c)_{j \in \operatorname{Ob}(\mathcal{J})}$ 组成，使得对任意 $u : j \to k$ 满足 $\mu_k \circ D(u) = \mu_j$，即下图交换：
 
-```mermaid
-flowchart LR
-    n0_0["D(j)"]
-    n0_2["D(k)"]
-    n1_1["c"]
-    n0_0 -->|"D(u)"| n0_2
-    n0_0 -->|"μ_j"| n1_1
-    n0_2 -->|"μ_k"| n1_1
-```
+![矢量示意图](./figures/tikz-57c35dcfb4.svg)
 
 把图 $D$ 上所有锥收集起来，就构成**锥范畴** $\operatorname{Cone}(D)$（亦同构于逗号范畴 $\Delta \downarrow D$）：其对象为锥 $(c, \lambda : \Delta c \Rightarrow D)$，从 $(c, \lambda)$ 到 $(c', \lambda')$ 的锥态射是 $\mathcal{C}$ 中态射 $h : c \to c'$ 使得 $\lambda'_j \circ h = \lambda_j$ 对一切 $j \in \mathcal{J}$ 成立（简记 $\lambda' \circ \Delta h = \lambda$）。同时，当 $\mathcal{C}$ 局部小时，记 $\operatorname{Cone}(c, D) \coloneqq [\mathcal{J}, \mathcal{C}](\Delta c, D)$ 为顶点是 $c$ 的所有锥构成的集合，这自然给出一个预层 $\operatorname{Cone}(-, D) : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$（通过前复合 $-\circ \Delta f$ 作用在态射上）。
 
@@ -101,37 +85,9 @@ flowchart LR
 
 余跨度 $X \xrightarrow{s} Z \xleftarrow{t} Y$ 的极限称为**拉回**（pullback）或**纤维积** $X \times_Z Y$，满足下方上图的泛交换方框；对偶地，跨度 $Y \xleftarrow{s} X \xrightarrow{t} Z$ 的余极限称为**推出**（pushout） $Y \sqcup_X Z$，满足下方下图的泛交换方框：
 
-```mermaid
-flowchart LR
-    n0_0["A"]
-    n1_1["X ×_Z Y"]
-    n1_2["Y"]
-    n2_1["X"]
-    n2_2["Z"]
-    n0_0 -->|"f_1"| n2_1
-    n0_0 -->|"f_2"| n1_2
-    n0_0 -.->|"∃! \barf"| n1_1
-    n1_1 -->|"p_2"| n1_2
-    n1_1 -->|"p_1"| n2_1
-    n1_2 -->|"t"| n2_2
-    n2_1 -->|"s"| n2_2
-```
+![矢量示意图](./figures/tikz-0c6f924ac7.svg)
 
-```mermaid
-flowchart LR
-    n0_0["X"]
-    n0_1["Y"]
-    n1_0["Z"]
-    n1_1["Y \sqcup_X Z"]
-    n2_2["B"]
-    n0_0 -->|"s"| n0_1
-    n0_0 -->|"t"| n1_0
-    n0_1 -->|"i_1"| n1_1
-    n0_1 -->|"g_1"| n2_2
-    n1_0 -->|"i_2"| n1_1
-    n1_0 -->|"g_2"| n2_2
-    n1_1 -.->|"∃! \barg"| n2_2
-```
+![矢量示意图](./figures/tikz-affa2249fc.svg)
 
 - **拉回实例**：在 $\mathbf{Set}$ 中，$X \times_Z Y = \{(x,y) \in X\times Y \mid s(x) = t(y)\}$。当 $Z = 1$ 为终对象时，拉回退化为普通积 $X \times Y$；当 $t : Y' \hookrightarrow Z$ 为子集包含时，拉回正是**原像** $s^{-1}(Y')$（若 $s$ 亦为包含，则拉回是**交集** $X \cap Y'$）。在 $\mathbf{Top}$ 中，将覆盖映射 $\rho : \mathbb{R} \to S^1,\; t \mapsto e^{2\pi i t}$ 沿点 $1 : * \to S^1$ 拉回，即得离散纤维 $\mathbb{Z}$。在 $\mathbf{Ab}$ 中，两个非零数乘同态 $n, m : \mathbb{Z} \to \mathbb{Z}$ 的拉回恰由最小公倍数给出。更深刻的是，态射 $f : X \to Y$ 是单态射当且仅当它与自身的拉回方框（核对）顶角为 $(X, \mathrm{id}_X, \mathrm{id}_X)$（见习题 5.2）。
 - **推出实例**：在 $\mathbf{Set}$ 中，$Y \sqcup_X Z = (Y \sqcup Z)/\!\sim$（其中 $s(x) \sim t(x)$）；特别地，两子集沿交集 $Y \cap Z$ 的推出就是并集 $Y \cup Z$。在 $\mathbf{Top}$ 中，将两个圆周沿基点推出得“8 字形”楔和 $S^1 \vee S^1$，再把圆盘 $D^2$ 沿边界循环 $aba^{-1}b^{-1} : S^1 \to S^1 \vee S^1$ 推出，就粘出了环面 $T^2 \cong S^1 \times S^1$。而著名的 Seifert–van Kampen 定理正是说在适当开覆盖条件下，基本群函子 $\pi_1$ 保持拓扑推出为群的融积（推出）。
@@ -177,15 +133,7 @@ flowchart LR
 >
 > 1. 若 $\mathcal{C}$ 具有全部小积与等化子，则 $\mathcal{C}$ 完备（具有全部小极限）。具体地，对任意小图 $D : \mathcal{J} \to \mathcal{C}$，$\lim D$ 可构造为下方平行态射 $s, t$ 的等化子：
 >
-> ```mermaid
-flowchart LR
-    n0_0["L"]
-    n0_1["\displaystyle\prod_j ∈ Ob(J) D(j)"]
-    n0_2["\displaystyle\prod_u : j → k ∈ Mor(J) D(k)"]
-    n0_0 -->|"e"| n0_1
-    n0_1 -->|"s"| n0_2
-    n0_1 -->|"t"| n0_2
-```
+> ![矢量示意图](./figures/tikz-3059b5b0c9.svg)
 >
 >     其中对每条态射 $u : j \to k \in \operatorname{Mor}(\mathcal{J})$，目标积的第 $u$ 分量投影 $\mathrm{pr}_u$ 与 $s, t$ 的复合定义为
 >
@@ -392,22 +340,7 @@ function pullbackJoin<X, Y, Z>(
 1. **5.1** **[基础]** （拉回粘贴引理）
     考察任意范畴中如下由两个相邻交换方框拼成的交换矩形：
     
-```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["B"]
-    n0_2["C"]
-    n1_0["D"]
-    n1_1["E"]
-    n1_2["F"]
-    n0_0 -->|"f"| n0_1
-    n0_0 -->|"u"| n1_0
-    n0_1 -->|"g"| n0_2
-    n0_1 -->|"v"| n1_1
-    n0_2 -->|"w"| n1_2
-    n1_0 -->|"h"| n1_1
-    n1_1 -->|"k"| n1_2
-```
+![矢量示意图](./figures/tikz-d59df713a8.svg)
 
     假设右侧方框是拉回方框。证明：左侧方框是拉回方框，当且仅当外围大矩形是拉回方框。
 2. **5.2** **[基础]** （单态射与拉回）

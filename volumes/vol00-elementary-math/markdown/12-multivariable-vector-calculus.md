@@ -123,8 +123,7 @@ $$
 | Stokes 定理 | 3D 曲面 $S$，右手定则边界 $\partial S$ | $\oint_{\partial S} \mathbf{F}\cdot\mathrm{d}\mathbf{r} = \iint_S (\operatorname{curl}\mathbf{F})\cdot\mathrm{d}\mathbf{S}$ |
 | Gauss 散度定理 | 3D 实体 $\Omega$，外法向边界 $\partial\Omega$ | $\oiint_{\partial\Omega} \mathbf{F}\cdot\mathrm{d}\mathbf{S} = \iiint_\Omega (\operatorname{div}\mathbf{F})\,\mathrm{d} V$ |
 
-
-> *［本处矢量示意图详见配套 PDF 版本］*
+![矢量示意图](./figures/tikz-17bc015622.svg)
 
 **Green 定理证明要点（以矩形 $[a, b] \times [c, d]$ 为例）.** 对右侧拆开两项，各自用一次微积分基本定理：
 

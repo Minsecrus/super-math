@@ -59,6 +59,23 @@
   font-size: 1.04em;
 }
 
+/* TikZ / tikz-cd 矢量示意图：居中自适应，暗黑模式下铺设浅色画布保持线条与配色清晰 */
+.vp-doc img[alt="矢量示意图"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.dark .vp-doc img[alt="矢量示意图"] {
+  background: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
 /* Mermaid 交换图容器 */
 .mermaid-diagram-wrap {
   margin: 1rem 0;
@@ -124,5 +141,6 @@
 @media print {
   .VPNav, .VPSidebar, .VPLocalNav, .VPDocAside, .VPDocFooter { display: none !important }
   .vp-doc { font-size: 11pt }
-  .vp-doc .custom-block, .sm-math-block { break-inside: avoid }
+  .vp-doc .custom-block, .sm-math-block, .vp-doc img[alt="矢量示意图"] { break-inside: avoid }
+  .vp-doc img[alt="矢量示意图"] { border: none; padding: 4px 0 }
 }

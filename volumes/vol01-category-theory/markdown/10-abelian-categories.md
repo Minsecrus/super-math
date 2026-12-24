@@ -67,20 +67,7 @@ $$
 
 **证明.** 假设积 $(z = x \times y, p : z \to x, q : z \to y)$ 存在。利用积的泛性质，分别由态射对 $(\mathrm{id}_x, 0)$ 和 $(0, \mathrm{id}_y)$ 诱导唯一态射 $i : x \to z$ 与 $j : y \to z$，使其满足如下交换关系（对角复合均为零）：
   
-```mermaid
-flowchart LR
-    n0_0["x"]
-    n0_2["x"]
-    n1_1["z"]
-    n2_0["y"]
-    n2_2["y"]
-    n0_0 -->|"id_x"| n0_2
-    n0_0 -->|"i"| n1_1
-    n1_1 -->|"p"| n0_2
-    n1_1 -->|"q"| n2_2
-    n2_0 -->|"id_y"| n2_2
-    n2_0 -->|"j"| n1_1
-```
+![矢量示意图](./figures/tikz-970284bd6a.svg)
 
   即 $p \circ i = \mathrm{id}_x$，$q \circ i = 0$，$p \circ j = 0$，$q \circ j = \mathrm{id}_y$。考察态射 $e = i \circ p + j \circ q : z \to z$，由分配律计算其与投影的复合：
   
@@ -122,23 +109,7 @@ $$
 
   对其作用函子 $F$ 并利用同构 $F(A \oplus A) \cong F(A) \oplus F(A)$ 与 $F(B \oplus B) \cong F(B) \oplus F(B)$，可得交换图
   
-```mermaid
-flowchart LR
-    n0_0["F(A)"]
-    n0_1["F(A ⊕ A)"]
-    n0_2["F(B ⊕ B)"]
-    n0_3["F(B)"]
-    n1_1["F(A) ⊕ F(A)"]
-    n1_2["F(B) ⊕ F(B)"]
-    n0_0 -->|"F(Δ_A)"| n0_1
-    n0_0 -->|"Δ_F(A)"| n1_1
-    n0_1 -->|"F(f ⊕ g)"| n0_2
-    n0_2 -->|"F(\nabla_B)"| n0_3
-    n0_2 -->|"≅"| n1_2
-    n1_1 -->|"≅"| n0_1
-    n1_1 -->|"F(f) ⊕ F(g)"| n1_2
-    n1_2 -->|"\nabla_F(B)"| n0_3
-```
+![矢量示意图](./figures/tikz-ef12ab2942.svg)
 
   其中央方框逐分量验证即交换，左右三角亦由泛性质交换。沿底路复合恰为 $F(f) + F(g)$，故 $F(f + g) = F(f) + F(g)$。 $\blacksquare$
 
@@ -165,21 +136,7 @@ flowchart LR
 
 注意上述定义在 $\mathbf{Mod}_R$ 中与经典代数完全一致：余核是自然投射 $\gamma : y \to y/f(x)$，而 $\gamma$ 的核恰好是子模嵌入 $f(x) \hookrightarrow y$；同时 $\operatorname{coim}(f) = x/\operatorname{ker}(f)$。在任何具备核、余核、像与余像的预加性范畴中，核必为单态射，余核必为满态射，而且由于复合 $\operatorname{ker}(f) \to x \xrightarrow{f} y$ 为零，泛性质诱导出唯一态射 $\operatorname{coim}(f) \to y$；又因 $\operatorname{coim}(f) \to y \to \operatorname{coker}(f)$ 在满态射 $x \to \operatorname{coim}(f)$ 后复合为零，故该态射本身为零，从而唯一分解通过 $\operatorname{im}(f) \to y$。于是我们得到如下**典范分解**：
 
-```mermaid
-flowchart LR
-    n0_0["ker(f)"]
-    n0_1["x"]
-    n0_3["y"]
-    n0_4["coker(f)"]
-    n1_2["coim(f)"]
-    n1_3["im(f)"]
-    n0_0 --> n0_1
-    n0_1 -->|"f"| n0_3
-    n0_1 --> n1_2
-    n0_3 --> n0_4
-    n1_2 -.->|"\barf"| n1_3
-    n1_3 --> n0_4
-```
+![矢量示意图](./figures/tikz-70767f4ee2.svg)
 
 > [!NOTE] 定义 10.8（阿贝尔范畴）
 > 称范畴 $\mathcal{A}$ 为**阿贝尔范畴**（abelian category），如果满足以下三条公理：
@@ -240,17 +197,7 @@ flowchart LR
 
 在证明阿贝尔范畴最核心的“图追踪（diagram chasing）”定理之前，先记下两条辅助结论：一是**拉回保持满态射、推出保持单态射**：若交换方框
 
-```mermaid
-flowchart LR
-    n0_0["w"]
-    n0_1["y"]
-    n1_0["x"]
-    n1_1["z"]
-    n0_0 -->|"f"| n0_1
-    n0_0 -->|"g"| n1_0
-    n0_1 -->|"h"| n1_1
-    n1_0 -->|"k"| n1_1
-```
+![矢量示意图](./figures/tikz-e4e6dc9433.svg)
 
 是笛卡尔方框（拉回）且 $k$ 为满态射，则它同时是余笛卡尔方框（推出）且 $f$ 为满态射（证明只需观察精确刻画 $0 \to w \xrightarrow{(g,f)} x \oplus y \xrightarrow{(k,-h)} z \to 0$ 为短正合列）；二是**无元素的正合性判准**：$x \xrightarrow{f} y \xrightarrow{g} z$（已满足 $gf=0$）正合，当且仅当对任意满足 $g \circ h = 0$ 的广义元素 $h : w \to y$，都存在满态射 $k : v \twoheadrightarrow w$ 与态射 $l : v \to x$ 使得 $h \circ k = f \circ l$。这实质上是用“可局部提升的广义元素”替代集合论中的点。
 
@@ -259,26 +206,7 @@ flowchart LR
 > [!IMPORTANT] 定理 10.13（蛇引理（Snake Lemma））
 > 设 $\mathcal{A}$ 为阿贝尔范畴，给定如下行正合的交换图：
 >
-> ```mermaid
-flowchart LR
-    n0_1["x"]
-    n0_2["y"]
-    n0_3["z"]
-    n0_4["0"]
-    n1_0["0"]
-    n1_1["u"]
-    n1_2["v"]
-    n1_3["w"]
-    n0_1 -->|"f"| n0_2
-    n0_1 -->|"α"| n1_1
-    n0_2 -->|"g"| n0_3
-    n0_2 -->|"β"| n1_2
-    n0_3 --> n0_4
-    n0_3 -->|"γ"| n1_3
-    n1_0 --> n1_1
-    n1_1 -->|"k"| n1_2
-    n1_2 -->|"l"| n1_3
-```
+> ![矢量示意图](./figures/tikz-fbac3960df.svg)
 >
 >   则存在典范的**连接态射**（connecting morphism） $\delta : \operatorname{ker}(\gamma) \to \operatorname{coker}(\alpha)$，使得诱导六项序列
 >
@@ -295,44 +223,7 @@ flowchart LR
   
 1. **构造辅助拉回与推出**：令 $p = y \times_z \operatorname{ker}(\gamma)$（伴随投影 $\pi' : p \to y$ 与 $\pi : p \to \operatorname{ker}(\gamma)$），并令 $q = \operatorname{coker}(\alpha) \amalg_u v$（伴随余投影 $\iota : \operatorname{coker}(\alpha) \to q$ 与 $\iota' : v \to q$）。记 $i : \operatorname{ker}(\gamma) \hookrightarrow z$、$h : \operatorname{ker}(\beta) \hookrightarrow y$、$j : \operatorname{ker}(\pi) \hookrightarrow p$ 为核嵌入，$\pi'' : u \twoheadrightarrow \operatorname{coker}(\alpha)$ 为余核投影。因 $g$ 满且 $k$ 单，由拉回/推出保持满/单性知 $\pi$ 为满态射且 $\iota$ 为单态射，得到如下行正合的扩展交换图：
     
-```mermaid
-flowchart LR
-    n0_0["0"]
-    n0_1["ker(π)"]
-    n0_2["p"]
-    n0_3["ker(γ)"]
-    n0_4["0"]
-    n1_1["x"]
-    n1_2["y"]
-    n1_3["z"]
-    n1_4["0"]
-    n2_0["0"]
-    n2_1["u"]
-    n2_2["v"]
-    n2_3["w"]
-    n3_0["0"]
-    n3_1["coker(α)"]
-    n3_2["q"]
-    n0_0 --> n0_1
-    n0_1 -->|"j"| n0_2
-    n0_2 -->|"π"| n0_3
-    n0_2 -->|"π'"| n1_2
-    n0_3 --> n0_4
-    n0_3 -->|"i"| n1_3
-    n1_1 -->|"f"| n1_2
-    n1_1 -->|"α"| n2_1
-    n1_2 -->|"g"| n1_3
-    n1_2 -->|"β"| n2_2
-    n1_3 --> n1_4
-    n1_3 -->|"γ"| n2_3
-    n2_0 --> n2_1
-    n2_1 -->|"k"| n2_2
-    n2_1 -->|"π''"| n3_1
-    n2_2 -->|"l"| n2_3
-    n2_2 -->|"ι'"| n3_2
-    n3_0 --> n3_1
-    n3_1 -->|"ι"| n3_2
-```
+![矢量示意图](./figures/tikz-746f202ca2.svg)
 2. **唯一构造连接态射 $\delta$**：由于 $l \circ \beta \circ \pi' = \gamma \circ g \circ \pi' = \gamma \circ i \circ \pi = 0$，且第三行正合（$k = \operatorname{ker}(l)$），存在唯一态射 $a : p \to u$ 使 $k \circ a = \beta \circ \pi'$。又因右上拉回方框诱导核同构 $\operatorname{ker}(\pi) \xrightarrow{\cong} \operatorname{ker}(g) = \operatorname{im}(f)$，故存在满态射 $b : x \twoheadrightarrow \operatorname{ker}(\pi)$ 使 $\pi' \circ j \circ b = f$。计算得
     
 $$
@@ -362,32 +253,7 @@ $$
 > [!IMPORTANT] 定理 10.14（四引理与五引理）
 > 设 $\mathcal{A}$ 为阿贝尔范畴，给定如下两行均正合的交换图：
 >
-> ```mermaid
-flowchart LR
-    n0_0["v"]
-    n0_1["w"]
-    n0_2["x"]
-    n0_3["y"]
-    n0_4["z"]
-    n1_0["v'"]
-    n1_1["w'"]
-    n1_2["x'"]
-    n1_3["y'"]
-    n1_4["z'"]
-    n0_0 --> n0_1
-    n0_0 -->|"α"| n1_0
-    n0_1 --> n0_2
-    n0_1 -->|"β"| n1_1
-    n0_2 --> n0_3
-    n0_2 -->|"γ"| n1_2
-    n0_3 --> n0_4
-    n0_3 -->|"δ"| n1_3
-    n0_4 -->|"ε"| n1_4
-    n1_0 --> n1_1
-    n1_1 --> n1_2
-    n1_2 --> n1_3
-    n1_3 --> n1_4
-```
+> ![矢量示意图](./figures/tikz-fbbf555a9d.svg)
 >
 >
 > 1. **四引理（左/右四列）**：若 $\alpha, \gamma$ 满且 $\delta$ 单，则 $\beta$ 满（对偶地，若 $\beta, \delta$ 单且 $\alpha$ 满，则 $\gamma$ 单）。
@@ -397,49 +263,11 @@ flowchart LR
 
   分别将 $v'$ 替换为 $\operatorname{im}(v' \to w')$（不改变 $v \twoheadrightarrow v'$ 的满性）、将 $y$ 替换为 $\operatorname{im}(x \to y)$（不改变 $y \hookrightarrow y'$ 的单性），从而不妨设 $v' \to w'$ 为单态射且 $x \to y$ 为满态射。先对右侧两行正合图
   
-```mermaid
-flowchart LR
-    n0_1["ker(x → y)"]
-    n0_2["x"]
-    n0_3["y"]
-    n0_4["0"]
-    n1_0["0"]
-    n1_1["ker(x' → y')"]
-    n1_2["x'"]
-    n1_3["y'"]
-    n0_1 --> n0_2
-    n0_1 --> n1_1
-    n0_2 --> n0_3
-    n0_2 -->|"γ"| n1_2
-    n0_3 --> n0_4
-    n0_3 -->|"δ"| n1_3
-    n1_0 --> n1_1
-    n1_1 --> n1_2
-    n1_2 --> n1_3
-```
+![矢量示意图](./figures/tikz-9f95e1d9d3.svg)
 
   应用蛇引理，得正合列 $\operatorname{ker}(\delta) \to \operatorname{coker}(\operatorname{ker}(x\to y)\to \operatorname{ker}(x'\to y')) \to \operatorname{coker}(\gamma)$。因 $\delta$ 单且 $\gamma$ 满，两端皆为 $0$，故 $\operatorname{ker}(x \to y) \to \operatorname{ker}(x' \to y')$ 为满态射。再对左侧两行正合图
   
-```mermaid
-flowchart LR
-    n0_1["v"]
-    n0_2["w"]
-    n0_3["ker(x → y)"]
-    n0_4["0"]
-    n1_0["0"]
-    n1_1["v'"]
-    n1_2["w'"]
-    n1_3["ker(x' → y')"]
-    n0_1 --> n0_2
-    n0_1 -->|"α"| n1_1
-    n0_2 --> n0_3
-    n0_2 -->|"β"| n1_2
-    n0_3 --> n0_4
-    n0_3 --> n1_3
-    n1_0 --> n1_1
-    n1_1 --> n1_2
-    n1_2 --> n1_3
-```
+![矢量示意图](./figures/tikz-80e5305d3f.svg)
 
   应用蛇引理，得正合列 $\operatorname{coker}(\alpha) \to \operatorname{coker}(\beta) \to \operatorname{coker}(\operatorname{ker}(x\to y)\to \operatorname{ker}(x'\to y'))$。两端皆为 $0$，故 $\operatorname{coker}(\beta) = 0$，即 $\beta$ 为满态射。
 
@@ -549,47 +377,11 @@ flowchart LR
 > [!IMPORTANT] 定理 10.24（同调长正合列）
 > 设 $0 \to A_\bullet \xrightarrow{f} B_\bullet \xrightarrow{g} C_\bullet \to 0$ 是 $\mathbf{Ch}(\mathcal{A})$ 中的短正合列。则存在自然的连接态射 $\partial_n : H_n(C_\bullet) \to H_{n-1}(A_\bullet)$，将各阶同调拼成长正合列：
 >
-> ```mermaid
-flowchart LR
-    n0_0["·s"]
-    n0_1["H_n(A_\bullet)"]
-    n0_2["H_n(B_\bullet)"]
-    n0_3["H_n(C_\bullet)"]
-    n1_1["H_n-1(A_\bullet)"]
-    n1_2["H_n-1(B_\bullet)"]
-    n1_3["H_n-1(C_\bullet)"]
-    n1_4["·s"]
-    n0_0 --> n0_1
-    n0_1 -->|"H_n(f)"| n0_2
-    n0_2 -->|"H_n(g)"| n0_3
-    n0_3 -->|"\partial_n"| n1_1
-    n1_1 -->|"H_n-1(f)"| n1_2
-    n1_2 -->|"H_n-1(g)"| n1_3
-    n1_3 --> n1_4
-```
+> ![矢量示意图](./figures/tikz-5eabf04c48.svg)
 
 **证明.** 对每个整数 $n$，将边界态射 $d_n$ 诱导到商与核上，构造交换图：
   
-```mermaid
-flowchart LR
-    n0_1["A_n/im(d_n+1^A)"]
-    n0_2["B_n/im(d_n+1^B)"]
-    n0_3["C_n/im(d_n+1^C)"]
-    n0_4["0"]
-    n1_0["0"]
-    n1_1["ker(d_n-1^A)"]
-    n1_2["ker(d_n-1^B)"]
-    n1_3["ker(d_n-1^C)"]
-    n0_1 --> n0_2
-    n0_1 -->|"\bard_n^A"| n1_1
-    n0_2 --> n0_3
-    n0_2 -->|"\bard_n^B"| n1_2
-    n0_3 --> n0_4
-    n0_3 -->|"\bard_n^C"| n1_3
-    n1_0 --> n1_1
-    n1_1 --> n1_2
-    n1_2 --> n1_3
-```
+![矢量示意图](./figures/tikz-6f5bedfb79.svg)
 
   由 $0 \to A_k \to B_k \to C_k \to 0$ 的正合性与蛇引理对 $d_{n+1}, d_{n-1}$ 的初级应用易验上下两行皆正合。仔细观察竖直态射的核与余核：
   
@@ -648,30 +440,7 @@ $$
 > [!IMPORTANT] 命题 10.28（Yoneda $\operatorname{Ext}^1$ 与 Baer 和）
 > 设 $\mathcal{A}$ 为小（或局部小且扩张类为小集的）阿贝尔范畴，$A, C \in \operatorname{Ob}(\mathcal{A})$。称两条短正合列（**扩张**）$\xi_k : 0 \to A \to E_k \to C \to 0$（$k = 1, 2$）**等价**，若存在态射 $\theta : E_1 \to E_2$ 使下交换图成立（由短五引理，$\theta$ 必为同构）：
 >
-> ```mermaid
-flowchart LR
-    n0_0["0"]
-    n0_1["A"]
-    n0_2["E_1"]
-    n0_3["C"]
-    n0_4["0"]
-    n1_0["0"]
-    n1_1["A"]
-    n1_2["E_2"]
-    n1_3["C"]
-    n1_4["0"]
-    n0_0 --> n0_1
-    n0_1 --> n0_2
-    n0_1 --- n1_1
-    n0_2 --> n0_3
-    n0_2 -->|"θ"| n1_2
-    n0_3 --> n0_4
-    n0_3 --- n1_3
-    n1_0 --> n1_1
-    n1_1 --> n1_2
-    n1_2 --> n1_3
-    n1_3 --> n1_4
-```
+> ![矢量示意图](./figures/tikz-358ec64f21.svg)
 >
 >   记等价类集合为 $\operatorname{Ext}^1_{\mathrm{Yon}}(C, A)$。对任意 $f : C' \to C$ 与 $g : A \to A'$，拉回 $f^*\xi$ 与推出 $g_*\xi$ 分别诱导函子作用；给定两扩张 $\xi_1, \xi_2 \in \operatorname{Ext}^1_{\mathrm{Yon}}(C, A)$，定义其**Baer 和**（Baer sum）为
 >
@@ -800,30 +569,7 @@ const hollowTriangle: ChainComplex = {
 1. **10.1** **[基础]**  **阿贝尔范畴中的单/满态射与平衡性**：在任意阿贝尔范畴 $\mathcal{A}$ 中，直接利用预加性与核/余核定义证明：(1) $f : A \to B$ 为单态射，当且仅当对一切 $g : Z \to A$，只要 $f \circ g = 0$ 就有 $g = 0$；(2) 若 $f$ 既是单态射又是满态射，则 $f$ 为同构。
 2. **10.2** **[基础]**  **短五引理**（Short Five Lemma）：设阿贝尔范畴中有如下两行均为短正合列的交换图：
   
-```mermaid
-flowchart LR
-    n0_0["0"]
-    n0_1["A"]
-    n0_2["B"]
-    n0_3["C"]
-    n0_4["0"]
-    n1_0["0"]
-    n1_1["A'"]
-    n1_2["B'"]
-    n1_3["C'"]
-    n1_4["0"]
-    n0_0 --> n0_1
-    n0_1 -->|"f"| n0_2
-    n0_1 -->|"a"| n1_1
-    n0_2 -->|"g"| n0_3
-    n0_2 -->|"b"| n1_2
-    n0_3 --> n0_4
-    n0_3 -->|"c"| n1_3
-    n1_0 --> n1_1
-    n1_1 -->|"f'"| n1_2
-    n1_2 -->|"g'"| n1_3
-    n1_3 --> n1_4
-```
+![矢量示意图](./figures/tikz-3d0b1073c7.svg)
 
   请利用蛇引理证明：若 $a$ 与 $c$ 同时为单态射（或满态射、同构），则 $b$ 也必为单态射（或满态射、同构）。
 3. **10.3** **[进阶]**  **为什么群范畴 $\mathbf{Grp}$ 不是阿贝尔范畴？** 证明：(1) $\mathbf{Grp}$ 中存在零对象、所有核与余核（提示：态射 $f : G \to H$ 的余核是 $H$ 商去 $f(G)$ 在 $H$ 中生成的正规闭包）；(2) 在 $\mathbf{Grp}$ 中并非每个单态射都是某个群同态的核（提示：考察非正规子群的嵌入 $S_2 \hookrightarrow S_3$）。

@@ -133,8 +133,7 @@ $$
 - **仿射逻辑**（affine logic）：保留 $\mathrm{X},\mathrm{W}$ 而撤去收缩 $\mathrm{C}$（每项资源至多用一次，如 Rust 的所有权移动语义）；
 - **Lambek 演算**（非交换线性逻辑）：同时撤去 $\mathrm{X},\mathrm{W},\mathrm{C}$，蕴含分裂为左除 $A\backslash B$ 与右除 $B/A$，广泛用于形式语法与范畴语法分析（语序不可随意交换）。
 
-
-> *［本处矢量示意图详见配套 PDF 版本］*
+![矢量示意图](./figures/tikz-6168551be4.svg)
 
 > [!WARNING] 模态逻辑与直觉主义逻辑中两处常见混淆
 > (1) **混淆 $\mathbf{GL}$ 的“无无穷上升链”与 $\mathbf{S4}$ 传递性**：$\mathbf{GL}$ 框架必须是*反自反*的——只要某个世界出现自环 $wRw$，取 $V(p)=W\setminus\{w\}$，则 $w\models\Box(\Box p\to p)$ 而 $w\not\models\Box p$，Löb 公理即被证伪（自环给出无穷上升链 $wRwRw\cdots$）；

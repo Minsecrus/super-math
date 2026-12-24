@@ -130,15 +130,7 @@ $$
 
 从范畴与泛函分析的视角看，定理 17.4 建立了一个类似于交换 Banach 代数 Gelfand 变换的泛性质图式（记 $\mathcal{S}/\!\sim_{\widetilde{P}}$ 为渐近等价类半环，配以偏序 $\le_{\widetilde{P}}$）：
 
-```mermaid
-flowchart LR
-    n0_0["(S,  +,  ·,  ≤_P)"]
-    n0_1["(S/\!\sim_\widetildeP,  ≤_\widetildeP)"]
-    n1_1["C\bigl(Δ(S, P),  R_≥ 1\bigr)"]
-    n0_0 -->|"π"| n0_1
-    n0_0 -->|"\Phi"| n1_1
-    n0_1 -->|"\overline\Phi"| n1_1
-```
+![矢量示意图](./figures/tikz-7e98286fef.svg)
 
 其中 $\Phi(a)(\phi) \coloneqq \phi(a)$ 为求值同态。定理 17.4(1) 恰好断言 $\overline{\Phi}$ 是**序嵌入**（$a \lesssim_P b \iff \Phi(a) \le \Phi(b)$ 逐点成立），从而将半环的渐近比较无损嵌入紧 Hausdorff 空间上的连续函数半环中。
 

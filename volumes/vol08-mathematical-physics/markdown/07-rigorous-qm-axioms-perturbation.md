@@ -556,20 +556,7 @@ for lam in (0.5, 1.0):
 > [!NOTE] 严格量子力学的算子论与几何分析跨卷图谱
 > 本章以无界自伴算子为枢纽，将量子公理、谱分析、拓扑示性类与随机路径积分贯通为统一结构：
 >
-> ```mermaid
-flowchart LR
-    n0_0["Weyl 关系"]
-    n0_1["自伴  H = H_0 + V"]
-    n0_2["Feynman--Kac 热核"]
-    n1_0["HVZ / CLR 谱结构"]
-    n1_1["Berry 曲率与  c_1"]
-    n1_2["唯一正基态"]
-    n0_0 -->|"Stone--von Neumann"| n0_1
-    n0_1 -->|"Trotter--Kato"| n0_2
-    n0_1 -->|"Kato/Borel/绝热"| n1_1
-    n0_2 -->|"增正性"| n1_2
-    n1_0 -->|"Weyl/Min-Max"| n0_0
-```
+> ![矢量示意图](./figures/tikz-b83f83c358.svg)
 >
 > 在全套体系中：(1) 谱定理与自伴性直接承接卷三·第 12 章，并支撑第 8 章量子散射/Weyl 渐近与第 9 章多体 Hartree–Fock/DFT 理论；(2) 无限自由度下 Stone–von Neumann 定理失效在第 13 章直接演化为 Haag 定理与 Osterwalder–Schrader 重构；(3) Berry 曲率与 Chern 数是卷五·第 16 章主丛示性类在量子态空间的化身，而虚时间路径积分则是卷七·第 3 章布朗运动向算子谱论的精确投射。
 

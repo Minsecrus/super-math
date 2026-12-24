@@ -562,16 +562,7 @@ assert np.min(np.abs(np.angle(r_lo))) < np.min(np.abs(np.angle(r_hi)))
 > [!NOTE] 经典相变理论的数学架构与跨卷坐标
 > 本章建立的经典平衡态统计力学严格体系，由条件相容性、热力学变分、高温解析性与对称性竞争四条主干交织而成：
 >
-> ```mermaid
-flowchart LR
-    n0_0["DLR 规格 γ"]
-    n0_1["Choquet 单纯形 G(γ)"]
-    n1_0["唯一态与解析性"]
-    n1_1["Peierls / MWH / Lee--Yang"]
-    n0_0 -->|"变分原理"| n0_1
-    n0_0 -->|"α<1 / KP"| n1_0
-    n0_1 -->|"对称性竞争"| n1_1
-```
+> ![矢量示意图](./figures/tikz-2e4a5ab91a.svg)
 >
 > 在全套体系中，这一框架与前后多卷紧密衔接：(1) 第 11.1 节的经典 DLR 方程与 Choquet 单纯形分解，恰是第 10 章量子准局域 $C^*$-代数 $\beta$-KMS 平衡态的交换对偶，二者共用纯相即极端态的凸几何框架；(2) 定理 11.4 的比相对熵与 Lanford–Ruelle 变分原理直接对接卷七·第 7 章的 Sanov 大偏差理论，将平衡态刻画为经验场大偏差速率函数的零点集；(3) 第 11.4 节的 Edwards–Sokal 耦合与 Swendsen–Wang 算法依托卷七·第 12 章的 Fortuin–Kasteleyn 随机簇渗流模型与 FKG 单调性；(4) 本章二维连续对称性不可破缺（定理 11.11）将在第 12 章与反射正性及 Fröhlich–Simon–Spencer 红外界形成对照——后者严格确立三维及以上连续对称模型的低温长程有序，并结合 Kramers–Wannier 对偶、Kac–Ward 精确解与 Wilson 重正化群深入临界普适性。
 

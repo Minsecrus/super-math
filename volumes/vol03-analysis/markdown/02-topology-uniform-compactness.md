@@ -232,15 +232,7 @@ $$
 > 1. **Alexandroff 一点紧化（最小紧化）**：设 $X$ 局部紧且 Hausdorff 但非紧。添加单点 $\infty \notin X$ 令 $X^* = X \cup \{\infty\}$，规定开集为 $X$ 的原开集以及形如 $(X \setminus K) \cup \{\infty\}$（$K \subseteq X$ 紧致）的集合。则 $X^*$ 为紧 Hausdorff 空间且 $X$ 在其中稠密（例如 $(\mathbb{R}^n)^* \cong S^n$）。
 > 2. **Stone–Čech 紧化 $\beta X$（最大紧化）**：对任意完全正则 Hausdorff（Tychonoff）空间 $X$，存在紧致 Hausdorff 空间 $\beta X$ 与稠密嵌入 $\eta_X : X \hookrightarrow \beta X$ 满足如下**泛性质**：任意到紧 Hausdorff 空间 $K$ 的连续映射 $f : X \to K$ 均存在*唯一*连续延拓 $\tilde{f} : \beta X \to K$ 使 $\tilde{f} \circ \eta_X = f$（构造：将 $X$ 嵌入 Tychonoff 紧立方体 $[0, 1]^{C_b(X, [0,1])}$ 后取像之闭包）。
 
-```mermaid
-flowchart LR
-    n0_0["X"]
-    n0_1["β X"]
-    n1_1["K ∈ cHaus"]
-    n0_0 -->|"η_X"| n0_1
-    n0_0 -->|"f"| n1_1
-    n0_1 -.->|"∃! \tildef"| n1_1
-```
+![矢量示意图](./figures/tikz-4ab054eaa0.svg)
 
 对照卷一·第 6 章（特殊伴随函子定理 SAFT），Stone–Čech 紧化正是遗忘嵌入 $U : \mathbf{cHaus} \hookrightarrow \mathbf{Top}$ 的左伴随反射子 $\beta \dashv U$；当 $X = \mathbb{N}$（离散拓扑）时，$\beta\mathbb{N}$ 恰为 $\mathbb{N}$ 上全体超滤子的空间，其“无穷远边界” $\beta\mathbb{N} \setminus \mathbb{N}$ 包含 $2^{\mathfrak{c}}$ 个非主超滤子，在广义 Banach 极限与 Ramsey 理论中有重要应用。
 

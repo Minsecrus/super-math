@@ -12,6 +12,7 @@ const SITE_ROOT = path.resolve(__dirname, '..')
 const REPO_ROOT = path.resolve(SITE_ROOT, '..')
 const DOCS_DIR = path.join(SITE_ROOT, 'docs')
 const PUBLIC_PDF_DIR = path.join(DOCS_DIR, 'public', 'pdfs')
+const PUBLIC_FIG_DIR = path.join(DOCS_DIR, 'public', 'figures')
 const SIDEBAR_OUT = path.join(SITE_ROOT, '.vitepress', 'sidebar.generated.json')
 
 const VOLUMES = [
@@ -242,6 +243,26 @@ function parseSummary(summaryText, volKey) {
   return groups
 }
 
+function copyVolumeFigures(vol) {
+  const figSrc = path.join(vol.markdown, 'figures')
+  if (!fs.existsSync(figSrc)) return 0
+  const svgFiles = fs
+    .readdirSync(figSrc)
+    .filter((f) => f.toLowerCase().endsWith('.svg'))
+    .sort()
+  if (svgFiles.length === 0) return 0
+  const destDir = path.join(PUBLIC_FIG_DIR, vol.key)
+  ensureDir(destDir)
+  for (const svg of svgFiles) {
+    fs.copyFileSync(path.join(figSrc, svg), path.join(destDir, svg))
+  }
+  return svgFiles.length
+}
+
+function rewriteFigurePaths(text, volKey) {
+  return text.replace(/!\[([^\]]*)\]\(\.\/figures\/([^)\s]+\.svg)\)/g, `![$1](/figures/${volKey}/$2)`)
+}
+
 function copyVolumePdfs(vol) {
   const volRoot = path.join(REPO_ROOT, 'volumes', vol.dir)
   const pdfFiles = fs
@@ -277,6 +298,7 @@ const chapters = new Map()
 const terms = []
 let activeVolumes = []
 let totalExercises = 0
+let totalFigures = 0
 const read = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')
 const write = (file, data) => fs.writeFileSync(file, data, 'utf8')
 const slug = (n) => `ch${String(n).padStart(2, '0')}`
@@ -389,12 +411,15 @@ function splitSolutions(vol, dir) {
     const title = `第 ${n} 章习题全解`
     const link = `/${vol.key}/solutions/${slug(n)}`
     let count = 0
-    const body = solByCh.get(n).trim().replace(/^(?:\*\*(\d+\.\d+)\.\*\*|###\s+(\d+\.\d+)\b)[ \t]*/gm,
-      (_, num, heading) => {
-        const id = num || heading
-        if (id !== `${n}.${++count}`) throw new Error(`${vol.key} 全解第 ${n} 章题号错位 ${id}`)
-        return `### ${id} {#answer-${count}}\n\n[← 返回原题](${chapter.link}#exercise-${count})\n\n`
-      })
+    const body = rewriteFigurePaths(
+      solByCh.get(n).trim().replace(/^(?:\*\*(\d+\.\d+)\.\*\*|###\s+(\d+\.\d+)\b)[ \t]*/gm,
+        (_, num, heading) => {
+          const id = num || heading
+          if (id !== `${n}.${++count}`) throw new Error(`${vol.key} 全解第 ${n} 章题号错位 ${id}`)
+          return `### ${id} {#answer-${count}}\n\n[← 返回原题](${chapter.link}#exercise-${count})\n\n`
+        }),
+      vol.key
+    )
     write(path.join(solDir, `${slug(n)}.md`), transformMarkdown(`# ${title}\n\n${body}\n`))
     items.set(n, { text: title, link })
     entries.push(`- [${chapter.text}](${link})`)
@@ -417,6 +442,7 @@ function syncVolume(vol, sidebar) {
   const dir = path.join(DOCS_DIR, vol.key)
   ensureDir(dir)
   vol.pdfs = copyVolumePdfs(vol)
+  totalFigures += copyVolumeFigures(vol)
   const nav = {
     text: `${vol.num}《${vol.name}》`,
     items: [
@@ -429,12 +455,14 @@ function syncVolume(vol, sidebar) {
     if (file === 'SUMMARY.md' || file === 'solutions.md') continue
     let raw = read(path.join(vol.markdown, file))
     if (file === '00-preface.md') {
+      raw = raw.replace(/^#\s+前言[^\n]*/, `# ${vol.num} · 前言`)
       raw = raw.replace(/^\{\}\s*\{ 前 言\}\s*\{ PREFACE\}\s*\{\}\s*>\s*/, `# ${vol.num} · 前言\n\n`)
-      raw = raw.replace(/^\{\}\s*\{ 三套推荐阅读路线\}/m, '### 三套推荐阅读路线')
+      raw = raw.replace(/^\{\}\s*\{ ((?:三|四)套推荐阅读路线)\}/m, '### $1')
     }
     if (file === 'app-d-index.md') raw = volumeIndex(vol, raw)
     const n = Number(file.slice(0, 2))
     if (n > 0) raw = withExercises(vol, n, raw)
+    raw = rewriteFigurePaths(raw, vol.key)
     write(path.join(dir, file), transformMarkdown(raw))
   }
 
@@ -529,7 +557,7 @@ function main() {
   syncGuides(books)
   home()
   write(SIDEBAR_OUT, JSON.stringify(sidebar, null, 2) + '\n')
-  console.log(`[sync-docs] ${activeVolumes.length} 卷 ${chapters.size} 章，${totalExercises} 题与解答，${terms.length} 条术语，${crossLinks} 处跨卷链接`)
+  console.log(`[sync-docs] ${activeVolumes.length} 卷 ${chapters.size} 章，${totalExercises} 题与解答，${totalFigures} 幅矢量图，${terms.length} 条术语，${crossLinks} 处跨卷链接`)
 }
 
 main()

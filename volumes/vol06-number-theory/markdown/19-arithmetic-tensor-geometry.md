@@ -249,17 +249,7 @@ $$
 
 下面的交换图概括了局部几何定价、有限位格结构与全局算术高度之间的桥接脉络：
 
-```mermaid
-flowchart LR
-    n0_0["置位整张量  (T;  x)"]
-    n0_1["H(T) \in R"]
-    n1_0["\bigl\(P_v(T),  F_v(T))\bigr\_v \in M_K"]
-    n1_1["\sum_v n_vΔ_v(T) ≤ λ h_F(T)"]
-    n0_0 -->|"几何谱定价"| n0_1
-    n0_0 -->|"逐位局部化  v \in M_K"| n1_0
-    n0_1 -->|"全位加权求和  \sum n_v"| n1_1
-    n1_0 -->|"Ad\`ele 比较  \eqrefeq:ch19-atg-adelic-ineq"| n1_1
-```
+![矢量示意图](./figures/tikz-6938557fc7.svg)
 
 ### 19.2.2 Hodge 滤过、$p$-进 Hodge 滤过与算术传输相容性
 

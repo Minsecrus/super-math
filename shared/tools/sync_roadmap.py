@@ -147,7 +147,7 @@ def get_pdf_pages(vol_dir: Path) -> tuple[int | None, int | None]:
     main_pages = None
     sol_pages = None
     for p in pdfs:
-        if "合订" in p.name:
+        if "合订" in p.name or "单栏" in p.name:
             continue
         with pymupdf.open(p) as doc:
             if "习题" in p.name:

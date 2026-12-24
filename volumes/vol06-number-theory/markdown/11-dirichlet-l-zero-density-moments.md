@@ -120,17 +120,7 @@ $$
 
 上述 Poisson 求和与 Mellin 变换之间的对偶结构可凝练为如下交换图（记 $\mathcal{M}$ 为 Mellin 变换 $g \mapsto \int_0^\infty g(t)t^{(s+\mathfrak{a})/2}\frac{\mathrm{d} t}{t}$）：
 
-```mermaid
-flowchart LR
-    n0_0["\theta(t, \chi)"]
-    n0_1["2Λ(s, \chi)"]
-    n1_0["ε(\chi) t^-\mathfraka-\frac12 \theta(t^-1, \bar\chi)"]
-    n1_1["2ε(\chi) Λ(1 - s, \bar\chi)"]
-    n0_0 -->|"M"| n0_1
-    n0_0 -->|"Poisson"| n1_0
-    n0_1 -->|"s ↦ 1-s"| n1_1
-    n1_0 -->|"M"| n1_1
-```
+![矢量示意图](./figures/tikz-a938f1937a.svg)
 
 在第 10 章的 Adèle 框架下，这一对称性正是 ${\mathbb{A}}_{\mathbb{Q}}$ 上整体 Poisson 求和与局部根数乘积 $\varepsilon(\chi) = \prod_v \varepsilon_v(\chi_v)$ 的经典投影。
 

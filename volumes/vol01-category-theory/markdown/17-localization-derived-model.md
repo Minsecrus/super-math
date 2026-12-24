@@ -15,15 +15,7 @@
 > 1. 对每个 $w \in W$，$\gamma(w)$ 是 $\mathcal{C}[W^{-1}]$ 中的同构；
 > 2. **泛性质**：对任意将 $W$ 映成同构的函子 $F : \mathcal{C} \to \mathcal{D}$，存在在唯一自然同构意义下唯一的 $\bar{F} : \mathcal{C}[W^{-1}] \to \mathcal{D}$ 使 $\bar{F} \circ \gamma \cong F$（即 $\gamma^* : \operatorname{Fun}(\mathcal{C}[W^{-1}], \mathcal{D}) \to \operatorname{Fun}_W(\mathcal{C}, \mathcal{D})$ 为范畴等价；在严格 1-范畴局部化模型中取等号 $\bar{F} \circ \gamma = F$ 且 $\bar{F}$ 严格唯一、$\gamma^*$ 为范畴同构）：
 >
-> ```mermaid
-flowchart LR
-    n0_0["C"]
-    n0_1["C[W^-1]"]
-    n1_1["D"]
-    n0_0 -->|"γ"| n0_1
-    n0_0 -->|"F"| n1_1
-    n0_1 -.->|"∃! \barF"| n1_1
-```
+> ![矢量示意图](./figures/tikz-9a7696224a.svg)
 
 形式上，$\mathcal{C}[W^{-1}]$ 可通过**自由之字形路径**（zig-zags）构造：为每个 $w \in W$ 添入形式逆箭头 $w^{-1}$，取交错链
 
@@ -47,21 +39,7 @@ $$
 > [!IMPORTANT] 定理 17.3（分式演算的屋顶模型）
 > 若 $W$ 容许右分式演算，则 $\mathcal{C}[W^{-1}]$ 中态射 $X \to Y$ 是**屋顶**（roof / span） $X \xleftarrow{s} X' \xrightarrow{f} Y$（$s \in W$）的等价类：$(s_1, f_1) \sim (s_2, f_2)$ 当且仅当存在 $u_1, u_2$ 使 $s_1 u_1 = s_2 u_2 \in W$ 且 $f_1 u_1 = f_2 u_2$。两屋顶 $(s, f)$ 与 $(t, g)$ 的复合由 (RF2) 为 $X' \xrightarrow{f} Y \xleftarrow{t} Y'$ 任选 Ore 方块 $(s', f')$ 给出，即 $(s \circ s',\; g \circ f')$：
 >
-> ```mermaid
-flowchart LR
-    n0_2["X''"]
-    n1_1["X'"]
-    n1_3["Y'"]
-    n2_0["X"]
-    n2_2["Y"]
-    n2_4["Z"]
-    n0_2 -->|"s' ∈ W"| n1_1
-    n0_2 -->|"f'"| n1_3
-    n1_1 -->|"s ∈ W"| n2_0
-    n1_1 -->|"f"| n2_2
-    n1_3 -->|"t ∈ W"| n2_2
-    n1_3 -->|"g"| n2_4
-```
+> ![矢量示意图](./figures/tikz-57ac43e393.svg)
 
 **证明.** 核心在于验证屋顶复合的**良定义性**。先证复合不依赖于 Ore 方块选取：设 $(s'_1, f'_1)$（顶 $X''_1$）与 $(s'_2, f'_2)$（顶 $X''_2$）皆为 $X' \xrightarrow{f} Y \xleftarrow{t} Y'$ 的 Ore 方块（$s'_k \in W$，$f s'_k = t f'_k$）。对 $X''_1 \xrightarrow{s'_1} X' \xleftarrow{s'_2} X''_2$ 用 (RF2) 得 $a : V \to X''_1$（$a \in W$）与 $b : V \to X''_2$ 使 $s'_1 a = s'_2 b$。在 $Y$ 中计算：
   
@@ -112,27 +90,7 @@ $$
 > 2. **旋转公理**：$X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1] \in \Delta$ 当且仅当 $Y \xrightarrow{v} Z \xrightarrow{w} X[1] \xrightarrow{-u[1]} Y[1] \in \Delta$。
 > 3. **态射延拓**：对两特异三角形及满足 $g u = u' f$ 的 $f, g$，**存在**（不必唯一）$h : Z \to Z'$ 使下图交换：
 >
-> ```mermaid
-flowchart LR
-    n0_0["X"]
-    n0_1["Y"]
-    n0_2["Z"]
-    n0_3["X[1] }']"]
-    n1_0["X'"]
-    n1_1["Y'"]
-    n1_2["Z'"]
-    n1_3["X'[1]"]
-    n0_0 -->|"u"| n0_1
-    n0_0 -->|"f"| n1_0
-    n0_1 -->|"v"| n0_2
-    n0_1 -->|"g"| n1_1
-    n0_2 -->|"w"| n0_3
-    n0_2 -.->|"∃  h"| n1_2
-    n0_3 --> n1_3
-    n1_0 -->|"u'"| n1_1
-    n1_1 -->|"v'"| n1_2
-    n1_2 -->|"w'"| n1_3
-```
+> ![矢量示意图](./figures/tikz-47f7b9a9a6.svg)
 > 4. **八面体公理**：给定可复合态射 $X \xrightarrow{u} Y \xrightarrow{v} Z$ 及包住 $u, v, v \circ u$ 的特异三角形（锥为 $Z', X', Y'$），存在特异三角形 $Z' \to Y' \to X' \to Z'[1]$ 使相关兼容方块皆交换（范畴版第三同构定理 $(Z/X)/(Y/X) \cong Z/Y$）。
 
 > [!IMPORTANT] 定理 17.6（上同调函子诱导长正合列）
@@ -152,27 +110,7 @@ flowchart LR
 
   (2) 由 $v \circ u = 0$ 知 $\operatorname{im}(u_*) \subseteq \operatorname{ker}(v_*)$。反向任取 $\beta : W \to Y$ 满足 $v \circ \beta = 0$。将平凡三角形 $W \xrightarrow{\mathrm{id}_W} W \to 0 \to W[1]$ 与原特异三角形各用 (TR2) 向左旋转一次，并对 $v \circ \beta = 0 = 0 \circ (W \to 0)$ 应用 (TR3)：
   
-```mermaid
-flowchart LR
-    n0_0["W"]
-    n0_1["0"]
-    n0_2["W[1] }}']"]
-    n0_3["W[1] }']"]
-    n1_0["Y"]
-    n1_1["Z"]
-    n1_2["X[1] }'']"]
-    n1_3["Y[1]"]
-    n0_0 --> n0_1
-    n0_0 -->|"β"| n1_0
-    n0_1 --> n0_2
-    n0_1 -->|"0"| n1_1
-    n0_2 --> n0_3
-    n0_2 -.->|"∃ \tildeα"| n1_2
-    n0_3 --> n1_3
-    n1_0 -->|"v"| n1_1
-    n1_1 -->|"w"| n1_2
-    n1_2 --> n1_3
-```
+![矢量示意图](./figures/tikz-1282b6bdda.svg)
 
   右格交换给出 $(-u[1]) \circ \tilde{\alpha} = -\beta[1]$，即 $u[1] \circ \tilde{\alpha} = \beta[1]$。因 $[1]$ 为等价，存在唯一 $\alpha : W \to X$ 使 $\alpha[1] = \tilde{\alpha}$ 且 $u \circ \alpha = \beta$，故 $\operatorname{ker}(v_*) \subseteq \operatorname{im}(u_*)$。 $\blacksquare$
 
@@ -269,18 +207,7 @@ flowchart LR
 >
 > 1. 对态射 $i : A \to B$ 与 $p : X \to Y$，若每个实线交换方块都**存在**（*不必唯一*）对角提升 $h : B \to X$ 使 $h i = u$ 且 $p h = v$，称 $i$ 对 $p$ 具**左提升性质**（LLP）、$p$ 对 $i$ 具**右提升性质**（RLP），记作 $i \pitchfork p$：
 >
-> ```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["X"]
-    n1_0["B"]
-    n1_1["Y"]
-    n0_0 -->|"u"| n0_1
-    n0_0 -->|"i"| n1_0
-    n0_1 -->|"p"| n1_1
-    n1_0 -->|"v"| n1_1
-    n1_0 -.->|"∃  h"| n0_1
-```
+> ![矢量示意图](./figures/tikz-5234c28fcd.svg)
 >
 >     （与第 14 章 OFS 的核心区别：OFS 要求 $h$ 唯一，WFS 仅要求存在。）
 > 2. 称态射类对 $(\mathcal{L}, \mathcal{R})$ 为**弱分解系统**（WFS），如果：(a) 每个态射皆可分解为 $p \circ i$（$i \in \mathcal{L}, p \in \mathcal{R}$）；(b) $\mathcal{L} = {}^{\pitchfork}\mathcal{R}$ 且 $\mathcal{R} = \mathcal{L}^{\pitchfork}$（等价于互为提升且均对缩回封闭）。
@@ -339,27 +266,7 @@ flowchart LR
 
   在 $\mathbf{Top}_{\mathrm{Quillen}}$ 中比较两张跨度及其间的逐点弱等价（圆盘 $D^n$ 可缩至单点 $*$）：
   
-```mermaid
-flowchart LR
-    n0_0["D^n"]
-    n0_1["S^n-1"]
-    n0_2["D^n"]
-    n0_3["\xRightarrow colim"]
-    n0_4["S^n"]
-    n1_0["*"]
-    n1_1["S^n-1"]
-    n1_2["*"]
-    n1_3["\xRightarrow colim"]
-    n1_4["*"]
-    n0_0 -->|"\sim"| n1_0
-    n0_1 --> n0_0
-    n0_1 --> n0_2
-    n0_1 -->|"id"| n1_1
-    n0_2 -->|"\sim"| n1_2
-    n0_4 -->|"\not\sim"| n1_4
-    n1_1 --> n1_0
-    n1_1 --> n1_2
-```
+![矢量示意图](./figures/tikz-a3f4279ed3.svg)
 
   上方两圆盘沿边界粘合得球面 $S^n$，下方单点沿 $S^{n-1}$ 推出仍为 $*$。尽管竖直态射全为弱等价，推出映射 $S^n \to *$ 对 $n \ge 1$ 不是弱等价（$\pi_n(S^n) \cong \mathbb{Z} \neq 0$）。原因在于 $S^{n-1} \hookrightarrow D^n$ 是上纤维化，而 $S^{n-1} \to *$ 不是。
 
@@ -375,17 +282,7 @@ flowchart LR
 
   考察 $* \xrightarrow{x_0} X \xleftarrow{x_0} *$。普通拉回仅为单点 $*$；将其改为同伦拉回，用路径空间纤维化 $P_{x_0} X = \{\gamma : [0,1] \to X \mid \gamma(0) = x_0\} \xrightarrow{\operatorname{ev}_1} X$ 替换左侧，则拉回恰为**基点环路空间** $\Omega(X, x_0) = \{\gamma \mid \gamma(0) = \gamma(1) = x_0\}$：
   
-```mermaid
-flowchart LR
-    n0_0["Ω(X, x_0)"]
-    n0_1["P_x_0 X"]
-    n1_0["*"]
-    n1_1["X"]
-    n0_0 --> n0_1
-    n0_0 --> n1_0
-    n0_1 -->|"ev_1 ∈ F"| n1_1
-    n1_0 -->|"x_0"| n1_1
-```
+![矢量示意图](./figures/tikz-90544b8bec.svg)
 
 > [!NOTE] 定义 17.21（Quillen 伴随与 Quillen 等价）
 > 设 $L \dashv R : \mathcal{M} \rightleftarrows \mathcal{N}$ 为模型范畴间的伴随。

@@ -160,17 +160,7 @@ $$
 
 代数 $K$-理论到 $\mathrm{TC}$ 的 Bökstedt–Hsiang–Madsen **分圆迹**（cyclotomic trace）$\mathrm{trc} : K(R) \to \mathrm{TC}(R)$ 满足极其强大的**Dundas–Goodwillie–McCarthy（DGM）定理**：对任何环同态 $A \to B$ 使 $\pi_0 A \to \pi_0 B$ 的核为幂零理想（例如 ${\mathbb{Z}}/p^n \to {\mathbb{Z}}/p$），诱导出的交换方框
 
-```mermaid
-flowchart LR
-    n0_0["K(A)"]
-    n0_1["K(B)"]
-    n1_0["TC(A)"]
-    n1_1["TC(B)"]
-    n0_0 --> n0_1
-    n0_0 -->|"trc"| n1_0
-    n0_1 -->|"trc"| n1_1
-    n1_0 --> n1_1
-```
+![矢量示意图](./figures/tikz-4fac75af42.svg)
 
 是稳定 $\infty$-范畴中的**同伦笛卡尔方框**（纤维同构 $\operatorname{fib}(K(A) \to K(B)) \simeq \operatorname{fib}(\mathrm{TC}(A) \to \mathrm{TC}(B))$）。由此将无穷小形变方向的 $K$-理论精确转化为可算的 $\mathrm{TC}$。更近一步，Bhatt–Morrow–Scholze（BMS，2019）证明了对拟正则半完美环（quasiregular semiperfectoid rings，衔接卷六·第 16 章类完美空间），$\mathrm{THH}(R)_p^{\wedge, hS^1}$ 与 $\mathrm{TC}(R; {\mathbb{Z}}_p)$ 配备自然的**motivic 滤过**，其分次块精准复原**棱镜上同调**（prismatic cohomology）与 syntomic 上同调，完成了代数 $K$-理论、循环同调与 $p$-进 Hodge 理论的深刻合流。
 

@@ -105,24 +105,7 @@ $$
 
 第二步：由 $d_{n-1}\circ d_n=j_{n-2}\circ(\partial_{n-1}\circ j_{n-1})\circ\partial_n=0$ 知 $(C_*^{\mathrm{CW}}(X),d)$ 是链复形。检视长正合列片段：
 
-```mermaid
-flowchart LR
-    n0_0["H_n+1(X^n+1,X^n)"]
-    n0_1["H_n(X^n)"]
-    n0_2["H_n(X^n+1)"]
-    n0_3["0"]
-    n1_1["H_n(X^n,X^n-1)"]
-    n1_2["H_n-1(X^n-1)"]
-    n2_2["H_n-1(X^n-1,X^n-2)"]
-    n0_0 -->|"\partial_n+1"| n0_1
-    n0_0 -->|"d_n+1"| n1_1
-    n0_1 -->|"i_n"| n0_2
-    n0_1 -->|"j_n"| n1_1
-    n0_2 --> n0_3
-    n1_1 -->|"\partial_n"| n1_2
-    n1_1 -->|"d_n"| n2_2
-    n1_2 -->|"j_n-1"| n2_2
-```
+![矢量示意图](./figures/tikz-c61c357f08.svg)
 
 由 (b) 知 $H_n(X^{n-1})=0$ 与 $H_{n-1}(X^{n-2})=0$，故 $j_n$ 与 $j_{n-1}$ 均单射。于是 $H_n(X)\cong H_n(X^{n+1})\cong H_n(X^n)/\operatorname{im}\partial_{n+1}$；借单射 $j_n$ 将 $H_n(X^n)$ 映同构于 $\operatorname{im} j_n=\operatorname{ker}\partial_n=\operatorname{ker}(j_{n-1}\circ\partial_n)=\operatorname{ker} d_n$，同时将 $\operatorname{im}\partial_{n+1}$ 映同构于 $\operatorname{im}(j_n\circ\partial_{n+1})=\operatorname{im} d_{n+1}$。故 $j_n$ 诱导同构 $H_n(X)\xrightarrow{\sim}\operatorname{ker} d_n/\operatorname{im} d_{n+1}$。
 
@@ -478,27 +461,7 @@ $$
 
 **第 2 步**（Mayer–Vietoris 粘合步）：设 $U=V\cup W$（$V,W$ 开），假设 $D_V,D_W,D_{V\cap W}$ 均为同构。对紧集 $K\subseteq V$ 与 $L\subseteq W$，相对上同调 Mayer–Vietoris 序列取关于 $(K,L)$ 的直极限（直极限在阿贝尔群范畴中正合）得紧支上同调的长正合列，并与同调 Mayer–Vietoris 序列构成（至多差符号的）交换梯图：
 
-```mermaid
-flowchart LR
-    n0_0["H^k_c(V\cap W)"]
-    n0_1["H^k_c(V)⊕ H^k_c(W)"]
-    n0_2["H^k_c(U)"]
-    n0_3["H^k+1_c(V\cap W)"]
-    n1_0["H_n-k(V\cap W)"]
-    n1_1["H_n-k(V)⊕ H_n-k(W)"]
-    n1_2["H_n-k(U)"]
-    n1_3["H_n-k-1(V\cap W)"]
-    n0_0 --> n0_1
-    n0_0 -->|"D_V\cap W"| n1_0
-    n0_1 --> n0_2
-    n0_1 -->|"D_V⊕ D_W"| n1_1
-    n0_2 -->|"δ"| n0_3
-    n0_2 -->|"D_U"| n1_2
-    n0_3 -->|"D_V\cap W"| n1_3
-    n1_0 --> n1_1
-    n1_1 --> n1_2
-    n1_2 -->|"\partial_*"| n1_3
-```
+![矢量示意图](./figures/tikz-7b7719450d.svg)
 
 由前两个方格来自帽积投影公式（精确交换）及末格由上链层 $\partial(\varphi\frown\sigma)$ 验证（交换至多差符号 $(-1)^k$），应用五引理（卷一·第 10 章）即得 $D_U$ 为同构。
 
@@ -576,27 +539,7 @@ $$
 
 为证第二族同构，将帽积 $-\frown[M,\partial M]$ 与闭边界的 $-\frown[\partial M]$（由 $\partial_*[M,\partial M]=[\partial M]$ 兼容）作用于空间对 $(M,\partial M)$ 的上同调长正合列与同调长正合列之间，构成（至多差符号的）交换梯图：
 
-```mermaid
-flowchart LR
-    n0_0["H^k(M,\partial M)"]
-    n0_1["H^k(M)"]
-    n0_2["H^k(\partial M)"]
-    n0_3["H^k+1(M,\partial M)"]
-    n1_0["H_n-k(M)"]
-    n1_1["H_n-k(M,\partial M)"]
-    n1_2["H_n-k-1(\partial M)"]
-    n1_3["H_n-k-1(M)"]
-    n0_0 --> n0_1
-    n0_0 -->|"\sim"| n1_0
-    n0_1 --> n0_2
-    n0_1 --> n1_1
-    n0_2 --> n0_3
-    n0_2 -->|"\sim"| n1_2
-    n0_3 -->|"\sim"| n1_3
-    n1_0 --> n1_1
-    n1_1 --> n1_2
-    n1_2 --> n1_3
-```
+![矢量示意图](./figures/tikz-33772720ba.svg)
 
 其中第一、四列为已证第一族同构，第三列为闭流形 $\partial M$ 的 Poincaré 对偶同构。由五引理立得中间竖箭头 $H^k(M;R)\xrightarrow{\sim} H_{n-k}(M,\partial M;R)$ 亦为同构。 $\blacksquare$
 

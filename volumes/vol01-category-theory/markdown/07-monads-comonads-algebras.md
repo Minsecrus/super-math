@@ -21,26 +21,7 @@
 >
 > 使得在自函子范畴 $\operatorname{End}(\mathcal{C}) = \operatorname{Fun}(\mathcal{C}, \mathcal{C})$ 中，如下**结合律方图**与**左右单位律三角图**交换：
 >
-> ```mermaid
-flowchart LR
-    n0_0["T^3"]
-    n0_1["T^2"]
-    n1_0["T^2"]
-    n1_1["T \endtikzcd  \qquad  \begintikzcd[column sep=2.0em, row sep=2.0em] T"]
-    n1_2["T^2"]
-    n1_3["T"]
-    n2_1["T"]
-    n2_2["·"]
-    n0_0 -->|"Tμ"| n0_1
-    n0_0 -->|"μ T"| n1_0
-    n0_1 -->|"μ"| n1_1
-    n1_0 -->|"μ"| n1_1
-    n1_1 -->|"η T"| n1_2
-    n1_1 -->|"id_T"| n2_2
-    n1_2 -->|"μ"| n2_2
-    n1_3 -->|"Tη"| n1_2
-    n1_3 -->|"id_T"| n2_2
-```
+> ![矢量示意图](./figures/tikz-eedb08bf45.svg)
 >
 > 展开到 $\mathcal{C}$ 的任意对象 $X$ 上，即要求 $\mu_X \circ T\mu_X = \mu_X \circ \mu_{TX}$ 且 $\mu_X \circ \eta_{TX} = \mathrm{id}_{TX} = \mu_X \circ T\eta_X$。
 
@@ -80,31 +61,11 @@ $$
 2. **右单位律** $\mu_X \circ T\eta_X = \mathrm{id}_{TX}$：代入定义，左端为 $U\varepsilon_{FX} \circ UF\eta_X = U(\varepsilon_{FX} \circ F\eta_X)$。由伴随的第一条三角恒等式 $(\varepsilon F) \circ (F\eta) = \mathrm{id}_F$，括号内等于 $\mathrm{id}_{FX}$，再由 $U$ 的函子性得 $U(\mathrm{id}_{FX}) = \mathrm{id}_{UFX} = \mathrm{id}_{TX}$。
 3. **结合律** $\mu_X \circ T\mu_X = \mu_X \circ \mu_{TX}$：写出两边在 $X$ 处的分量，我们需要验证下图交换：
   
-```mermaid
-flowchart LR
-    n0_0["UFUFUFX"]
-    n0_1["UFUFX"]
-    n1_0["UFUFX"]
-    n1_1["UFX"]
-    n0_0 -->|"UF(Uε_FX)"| n0_1
-    n0_0 -->|"Uε_FUFX"| n1_0
-    n0_1 -->|"Uε_FX"| n1_1
-    n1_0 -->|"Uε_FX"| n1_1
-```
+![矢量示意图](./figures/tikz-82186bdc83.svg)
 
   考虑自然变换 $\varepsilon \colon FU \Rightarrow \mathrm{id}_{\mathcal{D}}$ 在态射 $\varepsilon_{FX} \colon FUFX \to FX$ 处的自然性方图：
   
-```mermaid
-flowchart LR
-    n0_0["FUFUFX"]
-    n0_1["FUFX"]
-    n1_0["FUFX"]
-    n1_1["FX"]
-    n0_0 -->|"FU(ε_FX)"| n0_1
-    n0_0 -->|"ε_FUFX"| n1_0
-    n0_1 -->|"ε_FX"| n1_1
-    n1_0 -->|"ε_FX"| n1_1
-```
+![矢量示意图](./figures/tikz-bd9d63a188.svg)
 
   该方图由 $\varepsilon$ 的自然性自动交换（实质上两条路径都等于水平复合 $\varepsilon * \varepsilon$ 在 $FX$ 处的分量）。对整个方图左施加函子 $U$，即得上面欲证的结合律方图。 $\blacksquare$
 
@@ -139,16 +100,7 @@ $$
 > - 对象 $A$ 上的恒等态射由单子单位给出：$\mathrm{id}^{\mathrm{kl}}_A \coloneqq \eta_A \colon A \to TA$；
 > - 两个 Kleisli 态射 $f \colon A \to TB$ 与 $g \colon B \to TC$ 的 **Kleisli 复合** $g \circ_{\mathrm{kl}} f \colon A \to TC$ 定义为：
 >
-> ```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["TB"]
-    n0_2["T^2 C"]
-    n0_3["TC."]
-    n0_0 -->|"f"| n0_1
-    n0_1 -->|"Tg"| n0_2
-    n0_2 -->|"μ_C"| n0_3
-```
+> ![矢量示意图](./figures/tikz-e6b1d78541.svg)
 
 > [!IMPORTANT] 命题 7.6（Kleisli 伴随定理）
 > $\mathcal{C}_T$ 构成一个范畴，且存在一对伴随函子 $F_T \dashv U_T$：
@@ -223,36 +175,10 @@ $$
 >
 > - 对象是二元组 $(A, a)$（称为 **$T$-代数**），其中 $A \in \mathcal{C}$ 称为载体，$a \colon TA \to A$ 称为**结构映射（求值映射）**，满足如下单位三角与结合方图交换：
 >
-> ```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["TA"]
-    n1_1["A   \endtikzcd    \qquad    \begintikzcd[column sep=2.2em, row sep=2.0em]   T^2 A"]
-    n1_2["TA"]
-    n2_0["TA"]
-    n2_1["A"]
-    n2_2["·"]
-    n0_0 -->|"η_A"| n0_1
-    n0_0 -->|"id_A"| n1_1
-    n0_1 -->|"a"| n1_1
-    n1_1 -->|"Ta"| n1_2
-    n1_1 -->|"μ_A"| n2_1
-    n1_2 -->|"a"| n2_2
-    n2_0 -->|"a"| n2_1
-```
+> ![矢量示意图](./figures/tikz-3a4062f79d.svg)
 > - 从 $(A, a)$ 到 $(B, b)$ 的态射（**$T$-代数同态**）是 $\mathcal{C}$ 中满足 $f \circ a = b \circ Tf$ 的态射 $f \colon A \to B$：
 >
-> ```mermaid
-flowchart LR
-    n0_0["TA"]
-    n0_1["TB"]
-    n1_0["A"]
-    n1_1["B"]
-    n0_0 -->|"Tf"| n0_1
-    n0_0 -->|"a"| n1_0
-    n0_1 -->|"b"| n1_1
-    n1_0 -->|"f"| n1_1
-```
+> ![矢量示意图](./figures/tikz-e803629b3d.svg)
 >
 > 特别地，对任意对象 $X \in \mathcal{C}$，二元组 $(TX, \mu_X \colon T^2 X \to TX)$ 由单子公理自动成为一个 $T$-代数，称为 $X$ 上的**自由 $T$-代数**（free $T$-algebra）。
 
@@ -286,21 +212,7 @@ flowchart LR
 > [!IMPORTANT] 定理 7.11（比较函子的万有性）
 > 在范畴 $\mathbf{Adj}_T$ 中，Kleisli 伴随 $F_T \dashv U_T$ 是**始对象**，Eilenberg–Moore 伴随 $F^T \dashv U^T$ 是**终对象**。即对任意诱导 $(T, \eta, \mu)$ 的伴随 $F \dashv U \colon \mathcal{D} \to \mathcal{C}$（余单位为 $\varepsilon$），存在唯一的比较函子 $J \colon \mathcal{C}_T \to \mathcal{D}$ 与 $K \colon \mathcal{D} \to \mathcal{C}^T$ 使得下图交换：
 >
-> ```mermaid
-flowchart LR
-    n0_0["C_T"]
-    n0_1["D"]
-    n0_2["C^T"]
-    n1_1["C"]
-    n0_0 -->|"J"| n0_1
-    n0_0 -->|"U_T"| n1_1
-    n0_1 -->|"K"| n0_2
-    n0_1 -->|"U"| n1_1
-    n0_2 -->|"U^T"| n1_1
-    n1_1 -->|"F_T"| n0_0
-    n1_1 -->|"F"| n0_1
-    n1_1 -->|"F^T"| n0_2
-```
+> ![矢量示意图](./figures/tikz-3d5c1a64b2.svg)
 >
 > 此外，复合比较函子 $K \circ J \colon \mathcal{C}_T \to \mathcal{C}^T$ 是**全忠实嵌入**，其本质像恰好由全体自由 $T$-代数构成。
 
@@ -335,15 +247,7 @@ $$
 
 若伴随 $F \dashv U \colon \mathcal{D} \to \mathcal{C}$ 的比较函子 $K \colon \mathcal{D} \to \mathcal{C}^T$ 是**范畴等价**（或同构），则称右伴随 $U$ 是**单子性的**（monadic）（或严格单子性的）。这意味着 $\mathcal{D}$ 完全可以视作 $\mathcal{C}$ 上某种广义代数理论的模型范畴。如何不手算整个 $\mathcal{C}^T$ 就直接判别 $U$ 是否单子性？关键在于观察到任意 $T$-代数 $(A, a)$ 都有一个典范的“自由代数商展示”：
 
-```mermaid
-flowchart LR
-    n0_0["(T^2 A, μ_TA)"]
-    n0_1["(TA, μ_A)"]
-    n0_2["(A, a)"]
-    n0_0 -->|"μ_A"| n0_1
-    n0_0 -->|"Ta"| n0_1
-    n0_1 -->|"a"| n0_2
-```
+![矢量示意图](./figures/tikz-5615709c82.svg)
 
 在底层范畴 $\mathcal{C}$ 中，这个叉图不仅是一个余等化子，而且带有一组截面（$\eta_A \colon A \to TA$ 与 $\eta_{TA} \colon TA \to T^2 A$）构成**分裂余等化子**（split coequalizer）：即形如 $f, g \colon x \rightrightarrows y$ 与 $h \colon y \to z$ 附带截面 $s \colon z \to y$、$t \colon y \to x$ 满足 $hf=hg$、$hs=\mathrm{id}_z$、$gt=\mathrm{id}_y$、$ft=sh$ 的图。分裂余等化子是**绝对余极限**——任何函子都保持它。
 
@@ -421,25 +325,7 @@ $$
 > [!NOTE] 定义 7.16（余单子、余 Kleisli 态射与余代数）
 > 范畴 $\mathcal{C}$ 上的**余单子**（comonad）是 $\mathcal{C}^{\mathrm{op}}$ 上的单子，即三元组 $(W, \varepsilon, \delta)$，包含自函子 $W \colon \mathcal{C} \to \mathcal{C}$、**余单位**（counit / extract） $\varepsilon \colon W \Rightarrow \mathrm{id}_{\mathcal{C}}$ 与**余乘法**（comultiplication / duplicate） $\delta \colon W \Rightarrow W^2$，满足余结合律与左右余单位律：
 >
-> ```mermaid
-flowchart LR
-    n0_0["W"]
-    n0_1["W^2"]
-    n1_0["W^2"]
-    n1_1["W^3 \endtikzcd  \qquad  \begintikzcd[column sep=2.0em, row sep=2.0em] W"]
-    n1_2["W^2"]
-    n1_3["W"]
-    n2_1["W"]
-    n0_0 -->|"δ"| n0_1
-    n0_0 -->|"δ"| n1_0
-    n0_1 -->|"Wδ"| n1_1
-    n1_0 -->|"δ W"| n1_1
-    n1_2 -->|"ε W"| n1_1
-    n1_2 -->|"Wε"| n1_3
-    n2_1 -->|"id_W"| n1_0
-    n2_1 -->|"δ"| n1_1
-    n2_1 -->|"id_W"| n1_2
-```
+> ![矢量示意图](./figures/tikz-33e2a107a0.svg)
 >
 > 换言之，余单子是严格幺半范畴 $\operatorname{End}(\mathcal{C})$ 中的**余幺半群对象**。
 >
@@ -488,22 +374,7 @@ $$
 
 **证明.** 对结构映射 $j \colon FI \to I$ 施加函子 $F$，得到一个新的 $F$-代数 $(FI, Fj \colon F(FI) \to FI)$。由于 $(I, j)$ 是 $\mathbf{Alg}_F$ 中的始对象，存在唯一的 $F$-代数同态 $m \colon (I, j) \to (FI, Fj)$，使下左方图交换。另一方面，下右方图两条路径完全相同从而平凡交换，表明 $j \colon (FI, Fj) \to (I, j)$ 也是一个 $F$-代数同态。将两个方图水平粘贴：
 
-```mermaid
-flowchart LR
-    n0_0["FI"]
-    n0_1["F(FI)"]
-    n0_2["FI"]
-    n1_0["I"]
-    n1_1["FI"]
-    n1_2["I"]
-    n0_0 -->|"Fm"| n0_1
-    n0_0 -->|"j"| n1_0
-    n0_1 -->|"Fj"| n0_2
-    n0_1 -->|"Fj"| n1_1
-    n0_2 -->|"j"| n1_2
-    n1_0 -->|"m"| n1_1
-    n1_1 -->|"j"| n1_2
-```
+![矢量示意图](./figures/tikz-98b95c336f.svg)
 
 外围大矩形表明 $j \circ m \colon (I, j) \to (I, j)$ 是始代数到自身的同态。由始对象的唯一性，它必等于恒等态射：$j \circ m = \mathrm{id}_I$。再看左方图的交换性，利用 $F$ 保持复合与恒等，立即算出：
 

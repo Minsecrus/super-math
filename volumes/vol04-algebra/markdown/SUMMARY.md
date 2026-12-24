@@ -2,7 +2,7 @@
 
 > 汇集 **J.S. Milne**、**Ravi Vakil**、**Pavel Etingof**、**Keith Conrad**、**Sheldon Axler**、**Andreas Gathmann**、**Jean-Louis Loday & Bruno Vallette**、**William Stein**、**The Stacks Project**、**Grinberg & Reiner**、**Fomin–Williams–Zelevinsky**、**Clausen & Scholze**、**Mazza–Voevodsky–Weibel** 等 28 部开放获取经典原著精华，配备 Lean 4 形式化与 SymPy 符号计算镜像及全 22 章 132 题完整习题全解。
 
-- [前言：对称、分类、几何对偶与算术前沿](./00-preface.md)
+- [前言](./00-preface.md)
 
 ## 第一编：线性骨架、群论与表示论
 

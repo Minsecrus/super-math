@@ -322,16 +322,7 @@ $$
 >
 > 1. **（精确上链映射）** 对一切 $t \ge t_0$ 成立 $\mathcal{P}_t \circ \mathrm{d}_t = \delta_{\mathrm{M}} \circ \mathcal{P}_t$，下述复形图严格交换：
 >
-> ```mermaid
-flowchart LR
-    n0_0["(Ω^\bullet(M), d)"]
-    n0_1["(Ω^\bullet(M), d_t)"]
-    n1_0["\bigl(C^\bullet_Morse(M, f), δ_M\bigr)"]
-    n1_1["(F_t^\bullet, d_t)"]
-    n0_0 -->|"\sim e^-tf"| n0_1
-    n1_1 -->|"\iota"| n0_1
-    n1_1 -->|"\sim P_t"| n1_0
-```
+> ![矢量示意图](./figures/tikz-e4f9661038.svg)
 > 2. **（大 $t$ 复形同构）** 当 $t$ 充分大时，$\mathcal{P}_t$ 为线性同构，从而 $\delta_{\mathrm{M}}^2 = 0$ 且 $H^k(C^\bullet_{\mathrm{Morse}}(M, f), \delta_{\mathrm{M}}) \cong H^k(F_t^\bullet, \mathrm{d}_t) \cong H_{\mathrm{dR}}^k(M; {\mathbb{R}})$。
 > 3. **（WKB 隧穿矩阵元渐近公式）** 记 $e_{t,p} \in F_t^k$ 为由投影态 $\Pi_{F_t}\phi_{t,p}$ 经 Löwdin 正交化得到的规范正交基。对任意 $p \in \operatorname{Crit}_k(f)$ 与 $q \in \operatorname{Crit}_{k+1}(f)$，当 $t \to +\infty$ 时有
 >
@@ -535,17 +526,7 @@ print("T2 gaps:", [round(v, 4) for v in gaps_t2], "ratio@t=6:", round(ratios[-1]
 > [!NOTE] 多维视角与跨卷贯通：超对称、Morse 理论与等变局域化的统一架构
 > 本章四大核心机制构成如下闭环结构：
 >
-> ```mermaid
-flowchart LR
-    n0_0["SUSY QM 与 Ind_W"]
-    n0_1["Witten--Morse 谱隙与瞬子"]
-    n1_0["ABBV / DH 与 Mathai--Quillen"]
-    n1_1["拓扑不变量（\chi, H_dR^\bullet, \widehatA）"]
-    n0_0 -->|"d_t = e^-tfd e^tf"| n0_1
-    n0_0 -->|"环路空间  LM"| n1_0
-    n0_1 -->|"梯度流  \dotγ=-\nabla f"| n1_1
-    n1_0 -->|"等变 / 零点局域化"| n1_1
-```
+> ![矢量示意图](./figures/tikz-b62fd531b4.svg)
 >
 > 跨卷与本卷衔接：(1) 超迹与 ${\mathbb{Z}}_2$-分次代数承接卷一·第 13 章；(2) Witten 形变与 Mathai–Quillen 形式把卷五·第 17 章 Morse 理论与卷五·第 19 章 Hodge–Atiyah–Singer 指标定理统一于同一超对称框架；(3) Duistermaat–Heckman 公式深化了卷五·第 8 章辛动量映射的全局几何；(4) 幂零超荷 $Q^2 = 0$ 的上同调筛选机制直接呼应第 16 章规范场论的 BRST 上同调，而等变局域化与超对称基态环结构将成为第 18–19 章拓扑场论、Gromov–Witten 不变量与镜像对称的核心计算引擎。
 

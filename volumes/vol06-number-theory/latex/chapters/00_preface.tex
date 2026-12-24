@@ -1,5 +1,5 @@
 % ============================================================================
-% 00_preface.tex — 第六卷《超级数论》前言（瑞士网格单页平衡版式）
+% 00_preface.tex — 第六卷《超级数论》前言
 % ============================================================================
 \phantomsection
 \addcontentsline{toc}{chapter}{前言}
@@ -22,44 +22,41 @@
   left=8pt, right=8pt, top=5pt, bottom=5pt,
   before skip=0pt, after skip=6pt
 ]
-  \noindent 数论研究离散的整数、数域与算术簇如何同时受控于代数结构、复解析奇点与欧氏几何体积：同一张数域整数环 $\OO_K$，在理想理论与类域论下显露素理想分解与阿贝尔扩张，在 $L$-函数与筛法下显露零点分布与素数间隔，在 Minkowski 嵌入与张量渐近谱下化为欧氏/算术几何并导向高度不等式与有效算法。本卷为 ADR-0001 十卷本架构之《超级数论》，共\textbf{六编 20 章}全部完稿，配齐 \textbf{120 道分层习题与独立《习题全解》}及 Python（SymPy / NumPy / SciPy）/ Rust / Lean~4 代码镜像。全卷原典出处与跨卷接口集中于附录~B。
+  \noindent 数论最迷人也最考验功底之处，在于关于整数的最朴素问题往往必须动用完全不同的数学武器：素理想分解与高次互反律依赖代数结构与类域论，素数分布与间隔依赖复分析与筛法，丢番图方程的有限性依赖欧氏格与算术高度，而现代密码与张量复杂度又把几何数论推向有效算法与算术张量几何。作为《超级数学》第六卷，本书用六编 20 章将代数、解析、算法、几何数论、算术几何与张量渐近谱编织成一张可对照、可计算的知识网络。
 \end{tcolorbox}
 
 % --- 中段双栏编辑网格 ---
 \setlength{\columnsep}{7mm}
 \begin{multicols}{2}
 
-\subsection*{一、六编蓝本与结构脉络}
+\subsection*{一、全卷脉络与主要参考}
 
-\begin{itemize}[leftmargin=1.4em, itemsep=1.2pt]
-  \item \textbf{第一编：代数数论、解析数论与算术几何（第~1--3 章）}：综合 \textbf{J.~S. Milne}、\textbf{K. Conrad}、\textbf{W.~A. Stein} 与 \textbf{E. Frenkel}，贯通 Dedekind 整环与局部域、素数定理与显式公式、椭圆曲线、模形式与 Langlands 纲领鸟瞰。
-  \item \textbf{第二编：算法数论与几何数论（第~4--6 章）}：依托 \textbf{V. Shoup}、\textbf{AKS}、\textbf{O. Regev} 与 \textbf{C. Peikert}，实现 Dedekind/Round~2、HNF 与 LLL 多项式分解，素性判定、分解与离散对数，以及欧氏格、Minkowski 与 Gauss/LLL 约简。
-  \item \textbf{第三编：几何数论进阶与丢番图逼近（第~7--9 章）}：综合 \textbf{Aliev--Henk}、\textbf{P.~L. Clark} 与 \textbf{Cohn--Elkies}，完成逐次极小、Siegel 引理与球填充界，二次型约化、Hasse--Minkowski 与 Siegel 质量公式，以及连分数、Roth、Schmidt 与 Baker 对数线性型。
-  \item \textbf{第四编：代数与解析数论深水区（第~10--13 章）}：依托 \textbf{Milne CFT}、\textbf{Ford--Maynard} 与 \textbf{Granville--Koukoulopoulos--Matom\"aki}，深入局部/整体类域论与 Tate 论文、Dirichlet $L$-函数零点密度与临界线矩、Brun/Selberg/大筛法与 Maynard--Tao 有界素数间隔，以及圆法、Maass 谱分解与 Kuznetsov/Selberg 迹公式。
-  \item \textbf{第五编：算术几何前沿（第~14--16 章）}：综合 \textbf{Milne EC}、\textbf{Chambert-Loir}、\textbf{Greenberg}、\textbf{Jacinto--Williams} 与 \textbf{Scholze}，贯通高度机器、Selmer 下降与 Faltings 定理，$R=\mathbb{T}$ 模性提升、BSD、Arakelov 与 Iwasawa 理论，以及 $p$-进 $L$-函数、Fontaine 周期环、类完美空间、钻石与 Shimura 簇。
-  \item \textbf{第六编：张量渐近谱、欧氏与算术张量几何（第~17--20 章）}：依托 \textbf{Wigderson--Zuiddam}、\textbf{CVZ}、\textbf{Zuiddam} 与 \textbf{OpenAI Math} 系列预印本，构建 Strassen 渐近谱与连通性、欧氏 $\mathrm{CAT}(0)$ 平均宽度定价、算术张量几何（ATG）与 Ad\`ele 比较，以及 Schanuel、Vojta、强 Bombieri--Lang、abc/弱 BSD 依赖链与 Lean~4 审计。
+\begin{itemize}[leftmargin=1.4em, itemsep=1.3pt]
+  \item \textbf{第一编：代数、解析与算术几何基石（第~1--3 章）}：Dedekind 整环与局部域、素数定理与显式公式、椭圆曲线、模形式与 Langlands 纲领鸟瞰。参考 \textbf{J.S. Milne}、\textbf{K. Conrad} 与 \textbf{W. Stein}。
+  \item \textbf{第二编：算法数论与欧氏格（第~4--6 章）}：数域算术与多项式分解算法、素性判定（AKS）与整数分解/离散对数，以及欧氏格、Minkowski 凸体定理与 LLL 约简。参考 \textbf{V. Shoup} 与 \textbf{O. Regev / C. Peikert}。
+  \item \textbf{第三编：几何数论进阶与丢番图逼近（第~7--9 章）}：逐次极小、Siegel 引理与球填充界、二次型约化与 Hasse--Minkowski 局部整体原理，以及连分数、Roth、Schmidt 与 Baker 对数线性型。参考 \textbf{Aliev--Henk}、\textbf{P.L. Clark} 与 \textbf{Cohn--Elkies}。
+  \item \textbf{第四编：类域论、筛法与自守迹公式（第~10--13 章）}：Ad\`ele/Id\`ele 环与 Tate 学位论文、Dirichlet $L$-函数零点密度与矩、Brun/Selberg/大筛法与有界素数间隔，以及圆法与 Selberg/Kuznetsov 迹公式。参考 \textbf{Milne} 与 \textbf{Granville--Koukoulopoulos}。
+  \item \textbf{第五编：算术几何前沿（第~14--16 章）}：Weil/N\'eron--Tate 高度与 Faltings 定理路线、模性提升与 BSD/Arakelov/Iwasawa 理论，以及 $p$-进 $L$-函数、$p$-进 Hodge 理论、类完美空间与 Shimura 簇。参考 \textbf{Chambert-Loir} 与 \textbf{P. Scholze}。
+  \item \textbf{第六编：张量渐近谱与算术张量几何（第~17--20 章）}：Strassen 渐近谱、欧氏张量几何平均宽度定价、算术张量几何（ATG）的 Ad\`ele 比较与斜率滤过，收束于 Schanuel/Vojta/abc 路线与 Lean~4 审计。参考 \textbf{Wigderson--Zuiddam} 等。
 \end{itemize}
 
-\subsection*{二、四色卡片与每章结构}
+\subsection*{二、前置基础与阅读建议}
 
-\begin{enumerate}[leftmargin=1.5em, itemsep=1.1pt]
-  \item \textbf{墨绿卡片（直观动机卡）}：以具体素数、分歧、格密度、椭圆曲线或低阶张量引入理论。
-  \item \textbf{藏青卡片（定义、定理与证明）}：主干定理均给完整证明；跨卷或前沿定理标示证明主干与接口去向。
-  \item \textbf{灰底卡片（多语言代码镜像）}：依主题采用 SymPy、NumPy/SciPy、\texttt{decimal}、Rust 与 Lean~4，全卷可执行脚本均经实跑核验。
-  \item \textbf{琥珀卡片（反例与边界陷阱）}：辨析指标素数、Carmichael 数、Selmer 反例、奇偶性障碍、Siegel 零点、$W$-态与规范漂移等陷阱。
-  \item \textbf{藏靛卡片（多维视角与跨卷贯通）}：显式连通代数、复分析、凸几何、密码学与形式化验证。
-  \item \textbf{分层习题与全解}：全卷 20 章每章 6 题（\easy{}、\med{}、\hard{}、\codeex{}），完整证明与代码独立成册《\textbf{超级数论·习题全解}》（120 题）。
-\end{enumerate}
+\begin{itemize}[leftmargin=1.4em, itemsep=1.3pt]
+  \item \textbf{需要什么基础}：第~1--6 章需初等数论、线性代数及环/域/Galois 基础（卷零第~4--6 章、卷四第~4、7、9 章）；解析章节用到复变留数与 Fourier 变换（卷三第~7--9 章）；第~10--20 章跨度较大，建议按底部专题路线分阶段研读，不必一次通读。
+  \item \textbf{如何用好代码与习题}：算法与算术验算主要用 Python（\texttt{SymPy}/\texttt{NumPy}/\texttt{SciPy}），少量高性能与公理核验片段用 Rust 与 Lean~4；无须预先掌握全部语言。每章末附分层习题，完整解答收于《\textbf{超级数论·习题全解}》。
+  \item \textbf{如何查阅工具附录}：\textbf{附录~A} 提供术语速查，\textbf{附录~B} 整理原典出处与跨卷接口，书末\textbf{名词索引}可直达正文首次定义处。
+\end{itemize}
 
 \columnbreak
 
 \subsection*{三、记号与约定}
 
-\begin{itemize}[leftmargin=1.4em, itemsep=1.2pt]
+\begin{itemize}[leftmargin=1.4em, itemsep=1.4pt]
   \item \textbf{数域与类域论}：整数环 $\OO_K$、判别式 $\disc(K)$、类群 $\Cl(K)$ 与类数 $h_K$；范数与迹 $\Nm_{K/\Q}, \Tr_{K/\Q}$；代数闭包 $\Qbar$，Ad\`ele 环 $\A_K$ 与 Id\`ele 类群 $C_K$，局部赋值 $v_\fp$ 与 Frobenius $\Frob_\fp$。
   \item \textbf{群、格与二次型}：矩阵群 $\GL, \SL, \PGL, \PSL, \SO, \Sp$，有限域 $\F_q$，Galois 群 $\Gal(L/K)$；格行列式 $\det(\Lambda)$、逐次极小 $\lambda_1\le\dots\le\lambda_n$、局部 Hilbert 符号 $(a,b)_v$。
-  \item \textbf{解析、算术与张量}：定义等号 $\coloneqq$；复变量 $s=\sigma+it$，Dirichlet/自守 $L$-函数 $L(s,\chi), L(E,s)$；Weil 与 N\'eron--Tate 高度 $h, \hat{h}$，Arakelov 算术度数 $\widehat{\deg}$；张量渐近谱 $\Delta(\mathcal{T})$、高斯平均宽度 $w_G$ 与复杂度类 $\cP, \cBPP, \poly$。
-  \item \textbf{跨卷调用}：正文径记“卷三·第~$X$ 章”或“卷九·第~$X$ 章”等，明细见附录~B。
+  \item \textbf{解析、高度与张量}：定义等号 $\coloneqq$；复变量 $s=\sigma+it$，Dirichlet 与自守 $L$-函数 $L(s,\chi), L(E,s)$；Weil 与 N\'eron--Tate 高度 $h, \hat{h}$，Arakelov 算术度数 $\widehat{\deg}$；张量渐近谱 $\Delta(\mathcal{T})$、高斯平均宽度 $w_G$ 与复杂度类 $\cP, \cBPP, \poly$。
+  \item \textbf{跨卷指引}：正文径记“卷三·第~$X$ 章”“卷四·第~$Y$ 章”等，接口明细见附录~B。
 \end{itemize}
 
 \subsection*{四、贯穿全卷的六大核心标本}
@@ -68,21 +65,21 @@
 \noindent
 \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
   \toprule
-  \textbf{标本} & \textbf{算术/张量对象} & \textbf{标志性现象} \\
+  \textbf{标本} & \textbf{算术 / 张量对象} & \textbf{标志性现象} \\
   \midrule
   $x^3+x^2-2x+8$ & 非单生三次整数环 & 指标素数 $2\mid[\OO_K:\Z[\alpha]]$ 与 $\F_2^3$ 分裂 \\
-  $561$ 与 $1729$ & Carmichael 合数 & 12 基确定性 Miller--Rabin 破伪 \\
-  $E_8$ 与 $\Lambda_{24}$ & 偶幺模极值欧氏格 & Cohn--Elkies 规划界与 Siegel 质量公式 \\
-  $D=-23,-163$ & 虚二次域与椭圆曲线 & $h(-23)=3$、Hilbert 类域、导子 $11/37/389$ BSD \\
-  容许 $50$-元组 & 素数间隙与圆法 & Maynard--Tao $H_1\le 246$ 与 Kloosterman 统计 \\
-  $W$ 态与 $\langle 2,2,2\rangle$ & 三阶张量与 $abc$ 三元组 & 渐近谱容量、HN 斜率滤过与 $q>1.6$ 极值 \\
+  $561$ 与 $1729$ & Carmichael 伪素数 & 强伪素数陷阱与确定性 Miller--Rabin 破伪 \\
+  $E_8$ 与 $\Lambda_{24}$ & 偶幺模极值欧氏格 & Cohn--Elkies 球填充界与 Siegel 质量公式 \\
+  $D=-23,-163$ & 虚二次域与椭圆曲线 & 类数 $h(-23)=3$、Hilbert 类域与 BSD 数值验算 \\
+  容许 $50$-元组 & 素数间隔与圆法 & 有界素数间隔 $H_1\le 246$ 与 Kloosterman 和 \\
+  $W$ 态与 $\langle 2,2,2\rangle$ & 三阶张量与 $abc$ 例子 & 张量渐近谱、斜率滤过与极值品质因子 \\
   \bottomrule
 \end{tabularx}
 
-\vspace{2pt}
-\subsection*{五、版式与可复现验证}
+\vspace{3pt}
+\subsection*{五、与相邻分卷的衔接}
 
-\noindent 本卷同步输出 \textbf{\LaTeX{} 双栏/单栏矢量 PDF} 与 \textbf{Markdown 电子书}，全卷 20 章正文与 120 题解答全部通过 6 项排版门禁与代码核验（Python 环境使用仓库 \texttt{.venv}），术语词典、原典接口与 192 项英中索引均已完整对齐。
+\noindent 本卷以卷三（复分析）、卷四（代数与概形）为基础；向下第~4--6 章的算法数论与欧氏格直接支撑卷九的密码学、零知识证明与后量子格密码，第~17--20 章的张量渐近谱则与卷九·第~20 章的矩阵乘法指数 $\omega$ 和算术电路复杂度形成双向呼应。
 
 \end{multicols}
 
@@ -91,17 +88,17 @@
 \vspace{3pt}
 
 % --- 底栏通栏推荐阅读路线表 ---
-\noindent{\normalsize\bfseries\color{PrimaryNavy} 四套推荐阅读路线（覆盖全卷第 1--20 章）}\par
+\noindent{\normalsize\bfseries\color{PrimaryNavy} 四套推荐阅读路线}\par
 \vspace{1pt}
 \noindent
 \begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
   \toprule
-  \textbf{读者定位} & \textbf{推荐路径} & \textbf{核心收获} \\
+  \textbf{读者定位} & \textbf{推荐路径} & \textbf{核心收获与可跳过内容} \\
   \midrule
-  代数与解析主干 & 第 1--2 章 $\to$ 第 10--13 章 & Dedekind 整环与局部域、类域论与 Tate 论文、零点密度与筛法、圆法与自守迹公式 \\
-  算术几何与 $p$-进 & 第 1、3 章 $\to$ 第 14--16 章 & 高度机器与 Faltings 定理、$R=\mathbb{T}$ 与 BSD/Arakelov/Iwasawa、$p$-进 $L$-函数、类完美空间与 Shimura 簇 \\
-  算法、格与丢番图 & 第 4--9 章（接卷九·第 16、18--19 章） & HNF 与 LLL 分解、AKS 与 GNFS、Minkowski 第二定理与球填充、Hasse--Minkowski 与 Roth/Baker \\
-  张量谱与 ATG 前沿 & 第 7、9、14 章 $\to$ 第 17--20 章 & Strassen 渐近谱与连通性、欧氏平均宽度定价、Ad\`ele 比较与斜率滤过、Schanuel/Vojta 与 Lean~4 审计 \\
+  代数与解析主干 & 第 1--2 章 $\to$ 第 10--13 章 & Dedekind 环与局部域、类域论与 Tate 论文、零点密度与筛法、圆法与迹公式（可略算法与张量） \\
+  算术几何与 $p$-进 & 第 1、3 章 $\to$ 第 14--16 章 & 高度机器与 Faltings 定理、模性与 BSD/Arakelov/Iwasawa、$p$-进 $L$-函数与类完美空间 \\
+  算法、密码与格 & 第 4--9 章（接卷九·第 16、18--19 章） & HNF 与 LLL 分解、AKS 与整数分解、Minkowski 界与球填充、二次型与丢番图逼近 \\
+  张量谱与 ATG 前沿 & 第 7、9、14 章 $\to$ 第 17--20 章 & Strassen 渐近谱、欧氏张量定价、Ad\`ele 比较与斜率滤过、Vojta/abc 路线与 Lean 审计 \\
   \bottomrule
 \end{tabularx}
 
@@ -109,5 +106,5 @@
 
 % --- 底部收束卡片 ---
 \begin{masterbox}[研习数论的三个核心追问]
-  面对任意算术对象或前沿猜想，建议先做三项追问：\textbf{(1) 局部--整体检验}：结构在 $\R$ 与全部 $\Q_p$ 上的局部信息（Hilbert 符号、Tamagawa 因子、Ad\`ele 滤过）能否拼成整体控制，障碍落在 Brauer--Manin、$\mathrm{III}$ 还是奇偶性？\textbf{(2) 有效性与标度检验}：界是有效的（Baker、LLL、Chabauty、截断 Vojta）还是非有效的（Siegel、Roth），判别式、高度或张量阶数如何增长？\textbf{(3) 小标本实证}：在 $D=-23$、导子 $11/37$ 曲线、$E_8$ 格或 $2\times 2\times 2$ 张量上用代码实算核对分歧、斜率与误差项。
+  面对任意算术对象或猜想，建议先做三项追问：\textbf{(1) 局部--整体检验}：在 $\R$ 与全部 $\Q_p$ 上的局部信息（Hilbert 符号、Tamagawa 因子、Ad\`ele 滤过）能否拼成整体解，障碍落在 Brauer--Manin、Tate--Shafarevich 群还是奇偶性？\textbf{(2) 有效性与增长检验}：所给的界是能算出上界的有效定理（Baker、LLL）还是非有效的存在性结论（Siegel、Roth）？\textbf{(3) 小标本实算}：先在 $D=-23$、导子 $11/37$ 曲线、$E_8$ 格或 $2\times 2\times 2$ 张量上用代码算清分歧与误差。
 \end{masterbox}

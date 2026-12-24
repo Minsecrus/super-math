@@ -157,17 +157,7 @@ $$
 
 上述语法与语义性质之间的对应关系可概括为如下交换图：
 
-```mermaid
-flowchart LR
-    n0_0["Γ\modelsφ"]
-    n0_1["Γ\vdash_LKφ"]
-    n1_0["∃ Γ_0\subseteq_finΓ, Γ_0\modelsφ"]
-    n1_1["Γ_0\vdash_LK\setminus\Cut\φ"]
-    n0_0 -->|"Henkin 完备性"| n0_1
-    n0_0 -->|"紧致性"| n1_0
-    n0_1 -->|"Gentzen 切消"| n1_1
-    n1_0 -->|"子公式展开"| n1_1
-```
+![矢量示意图](./figures/tikz-55f7fea009.svg)
 
 当研究对象从纯逻辑转向具体数学理论 $T$ 时，另一条核心算法路径是将带量词公式等价化简为无量词公式。
 

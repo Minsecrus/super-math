@@ -146,17 +146,7 @@ KdV 与散焦 mKdV 之间由**Miura 变换**（Miura transformation）$u = v^2 +
 
 Bianchi 可置换定理表现为如下交换方图，无需再次求解微分方程即可递归构造多孤子与呼吸子（习题 2.2）：
 
-```mermaid
-flowchart LR
-    n0_0["φ_0"]
-    n0_1["φ_1"]
-    n1_0["φ_2"]
-    n1_1["φ_3"]
-    n0_0 -->|"B_b_1"| n0_1
-    n0_0 -->|"B_b_2"| n1_0
-    n0_1 -->|"B_b_2"| n1_1
-    n1_0 -->|"B_b_1"| n1_1
-```
+![矢量示意图](./figures/tikz-27e20d954e.svg)
 
 ## 2.2 反散射变换（IST）与 Gel'fand–Levitan–Marchenko 方程
 
@@ -202,17 +192,7 @@ $$
 
 反散射变换由此将非线性 KdV 演化嵌入交换图：
 
-```mermaid
-flowchart LR
-    n0_0["u(x,0)"]
-    n0_1["u(x,t)"]
-    n1_0["D(0)"]
-    n1_1["D(t)"]
-    n0_0 -->|"非线性 KdV 流"| n0_1
-    n0_0 -->|"正散射  S"| n1_0
-    n1_0 -->|"线性演化 \eqrefeq:ch2-scatter-evo"| n1_1
-    n1_1 -->|"反散射  S^-1 (GLM)"| n0_1
-```
+![矢量示意图](./figures/tikz-fb063f4744.svg)
 
 ### 2.2.2 GLM 方程、无反射 $N$-孤子与 Deift–Zhou 渐近
 

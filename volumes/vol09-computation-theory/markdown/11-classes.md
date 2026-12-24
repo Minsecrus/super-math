@@ -124,22 +124,7 @@ $$
 
 有了 $\mathrm{3SAT}$ 作为锚点，一张由多项式归约织成的网络便将图论、组合优化与整数算术中的大量核心问题同时锁定为 $\mathsf{NP}$-完全：
 
-```mermaid
-flowchart LR
-    n0_0["SAT"]
-    n0_1["3SAT"]
-    n0_2["CLIQUE"]
-    n0_3["IS"]
-    n0_4["VC"]
-    n1_1["3COL"]
-    n1_2["\mathrmSUBSET-SUM"]
-    n0_0 -->|"≤_p"| n0_1
-    n0_1 -->|"≤_p"| n0_2
-    n0_1 -->|"≤_p"| n1_1
-    n0_1 -->|"≤_p"| n1_2
-    n0_2 -->|"≤_p"| n0_3
-    n0_3 -->|"≤_p"| n0_4
-```
+![矢量示意图](./figures/tikz-11c20fe716.svg)
 
 > [!IMPORTANT] 命题 11.5（经典 $\mathsf{NP}$-完全归约网络）
 > 团问题 $\mathrm{CLIQUE}$、独立集 $\mathrm{IS}$、顶点覆盖 $\mathrm{VC}$ 与图 $3$-着色 $\mathrm{3COL}$ 均是 $\mathsf{NP}$-完全语言。

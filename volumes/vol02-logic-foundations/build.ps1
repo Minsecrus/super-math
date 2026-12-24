@@ -23,8 +23,8 @@ foreach ($cand in $pyCandidates) {
 }
 
 $compactFlag = if ($SingleColumn) { 0 } else { 1 }
-$mainPdfName = if ($SingleColumn) { '超级逻辑与数学基础_单栏精读版.pdf' } else { '超级逻辑与数学基础.pdf' }
-$solPdfName  = if ($SingleColumn) { '超级逻辑与数学基础_习题全解_单栏精读版.pdf' } else { '超级逻辑与数学基础_习题全解.pdf' }
+$mainPdfName = if ($SingleColumn) { '超级逻辑与数学基础_单栏.pdf' } else { '超级逻辑与数学基础.pdf' }
+$solPdfName  = if ($SingleColumn) { '超级逻辑与数学基础_习题全解_单栏.pdf' } else { '超级逻辑与数学基础_习题全解.pdf' }
 $mainInput   = "\def\catcompact{$compactFlag}\input{main.tex}"
 $solInput    = "\def\catcompact{$compactFlag}\input{solutions.tex}"
 

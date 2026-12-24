@@ -125,7 +125,7 @@ def render_markdown(data: dict, stats_map: dict[str, VolumeStats]) -> str:
 
     if todo_ch == 0:
         stats_summary = (
-            f"全部 {total_vols} 个分卷共 **{total_ch} 章、{total_pairs} 道习题与完整解答**已全部完稿。"
+            f"全书 {total_vols} 卷共 **{total_ch} 章**，配套 **{total_pairs} 道习题与完整解答**。"
         )
     else:
         stats_summary = (
@@ -195,7 +195,7 @@ def render_latex(data: dict, stats_map: dict[str, VolumeStats]) -> str:
 
     if todo_ch == 0:
         stats_summary = (
-            f"全部 {total_vols} 个分卷共 {total_ch} 章、{total_pairs} 道习题与完整解答已全部完稿。"
+            f"全书 {total_vols} 卷共 {total_ch} 章，配套 {total_pairs} 道习题与完整解答。"
         )
     else:
         stats_summary = (
@@ -360,7 +360,6 @@ def replace_marker_block(text: str, start: str, end: str, body: str, label: str)
 
 def render_readme_updated(readme_text: str, data: dict, stats_map: dict[str, VolumeStats]) -> str:
     total_vols = len(data["volumes"])
-    active_vols = sum(1 for s in stats_map.values() if s.done_ch > 0)
     total_ch = sum(s.total_ch for s in stats_map.values())
     done_ch = sum(s.done_ch for s in stats_map.values())
     todo_ch = sum(s.todo_ch for s in stats_map.values())
@@ -368,33 +367,43 @@ def render_readme_updated(readme_text: str, data: dict, stats_map: dict[str, Vol
 
     if todo_ch == 0:
         summary = (
-            f"全部 {total_vols} 个分卷共 **{total_ch} 章、{total_pairs} 道习题与完整解答**已全部完稿，"
-            "详见决策记录 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`]"
-            "(./docs/adr/0001-ten-volume-v2-and-compact-typography.md) 与[总前言](./PREFACE.md)。"
+            f"全书共 {total_vols} 卷、**{total_ch} 章、{total_pairs} 道习题与完整解答**，"
+            "可在线阅读，也可按合订本或分卷下载。"
         )
     else:
         summary = (
-            f"当前全部 {total_vols} 个分卷共规划 **{total_ch} 章**"
-            f"（其中 {active_vols} 个分卷已有完稿正文，已完稿 **{done_ch} 章、{total_pairs} 道习题与完整解答**，"
-            f"余 **{todo_ch} 章**为 TODO 蓝图骨架），"
-            "详见决策记录 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`]"
-            "(./docs/adr/0001-ten-volume-v2-and-compact-typography.md) 与[总前言](./PREFACE.md)。"
+            f"全书规划 {total_vols} 卷共 **{total_ch} 章**"
+            f"（已完稿 **{done_ch} 章、{total_pairs} 道习题与完整解答**，"
+            f"其余 **{todo_ch} 章**持续编写中）。"
         )
 
-    rows = [
-        "| 卷次 | 书名 | 章 / 题 | 核心职责 | 代码 / 形式化镜像 | 路径 | 当前状态 |",
-        "| :---: | :--- | :---: | :--- | :--- | :--- | :---: |",
-    ]
+    show_status = todo_ch > 0
+    if show_status:
+        rows = [
+            "| 卷次 | 书名 | 章 / 题 | 主要内容 | 配套语言 | 状态 |",
+            "| :---: | :--- | :---: | :--- | :--- | :---: |",
+        ]
+    else:
+        rows = [
+            "| 卷次 | 书名 | 章 / 题 | 主要内容 | 配套语言 |",
+            "| :---: | :--- | :---: | :--- | :--- |",
+        ]
     for v in data["volumes"]:
         st = stats_map[v["id"]]
         counts = readme_counts_cell(st)
         scope = v.get("short_scope") or v["desc"]
-        status = readme_status_cell(st, is_bridge=v.get("is_bridge", False))
         langs = v["langs"].replace("（", " (").replace("）", ")")
         rel = f"volumes/{v['id']}/"
-        rows.append(
-            f"| **{v['label']}** | **《{v['name']}》** | {counts} | {scope} | {langs} | [`{rel}`](./{rel}) | {status} |"
-        )
+        title_link = f"[**《{v['name']}》**](./{rel})"
+        if show_status:
+            status = readme_status_cell(st, is_bridge=v.get("is_bridge", False))
+            rows.append(
+                f"| **{v['label']}** | {title_link} | {counts} | {scope} | {langs} | {status} |"
+            )
+        else:
+            rows.append(
+                f"| **{v['label']}** | {title_link} | {counts} | {scope} | {langs} |"
+            )
     table = "\n".join(rows)
 
     updated = replace_marker_block(readme_text, SUMMARY_START, SUMMARY_END, summary, "README.md")

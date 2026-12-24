@@ -295,17 +295,7 @@ $$
 
 对态射 $\pi : X \to Y$ 与点 $y \in Y$，$\operatorname{Spec} \kappa(y) \to Y$ 的基变换 $X_y = X \times_Y \operatorname{Spec} \kappa(y)$ 称为 $\pi$ 在 $y$ 上的**概形论纤维**（scheme-theoretic fibre）；其底空间同胚于 $\pi^{-1}(y)$，但它还记录了重数与剩余域扩张。
 
-```mermaid
-flowchart LR
-    n0_0["X_y"]
-    n0_1["X"]
-    n1_0["Spec \kappa(y)"]
-    n1_1["Y"]
-    n0_0 --> n0_1
-    n0_0 --> n1_0
-    n0_1 -->|"π"| n1_1
-    n1_0 --> n1_1
-```
+![矢量示意图](./figures/tikz-4203df812a.svg)
 
 #### 例 11.25（$\operatorname{Spec} {\mathbb{Z}}[i] \to \operatorname{Spec} {\mathbb{Z}}$ 的纤维）
 
@@ -328,18 +318,7 @@ flowchart LR
 > [!IMPORTANT] 定理 11.27（分离性与真性的赋值判据）
 > 设 $f \colon X \to Y$ 为 Noether 概形之间的有限型态射（对分离性可弱化为拟分离）。对任意离散赋值环 $R$（一般非 Noether 情形需取任意赋值环）及其分式域 $K = \operatorname{Frac} R$，考察任意交换图
 >
-> ```mermaid
-flowchart LR
-    n0_0["Spec K"]
-    n0_1["X"]
-    n1_0["Spec R"]
-    n1_1["Y"]
-    n0_0 -->|"g"| n0_1
-    n0_0 --> n1_0
-    n0_1 -->|"f"| n1_1
-    n1_0 -->|"h"| n1_1
-    n1_0 -.->|"\tilde h"| n0_1
-```
+> ![矢量示意图](./figures/tikz-aed6be2e39.svg)
 >
 >
 > 1. **分离性的赋值判据**（valuative criterion of separatedness）：$f$ 分离当且仅当对一切这样的交换图，虚线提升 $\tilde h \colon \operatorname{Spec} R \to X$ 至多存在一个。

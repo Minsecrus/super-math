@@ -412,16 +412,7 @@ $$
 
 Zig-Zag 单步转移可由如下算子复合图直观呈现：两次云内小图游走（$\widetilde{B}$）夹住一次跨云确定性对合交换（$P$），使新图度数恒保持为 $d^2$ 而不随大图度 $D$ 增长：
 
-```mermaid
-flowchart LR
-    n0_0["(v,i)"]
-    n0_1["(v,i')"]
-    n0_2["(w,j')"]
-    n0_3["(w,j)"]
-    n0_0 -->|"\widetildeB (zig)"| n0_1
-    n0_1 -->|"P (跨云)"| n0_2
-    n0_2 -->|"\widetildeB (zag)"| n0_3
-```
+![矢量示意图](./figures/tikz-dcc0d9fff2.svg)
 
 > [!IMPORTANT] 定理 6.19（Zig-Zag 谱扩张界与显式常数度扩图族）
 > 设 $G$ 为 $(N,D,\alpha)$-扩图，$H$ 为 $(D,d,\beta)$-扩图。则 $G\mathbin{\textcircled{z}} H$ 为 $(ND,d^2,\gamma)$-扩图，其中

@@ -77,11 +77,11 @@ class VolumeSpec:
         return self.vol_dir / "build.ps1"
 
     def main_pdf(self, single_column: bool) -> pathlib.Path:
-        suffix = "_单栏精读版.pdf" if single_column else ".pdf"
+        suffix = "_单栏.pdf" if single_column else ".pdf"
         return self.vol_dir / f"{self.name}{suffix}"
 
     def sol_pdf(self, single_column: bool) -> pathlib.Path:
-        suffix = "_习题全解_单栏精读版.pdf" if single_column else "_习题全解.pdf"
+        suffix = "_习题全解_单栏.pdf" if single_column else "_习题全解.pdf"
         return self.vol_dir / f"{self.name}{suffix}"
 
 
@@ -1235,7 +1235,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--single-column",
         action="store_true",
-        help="构建单栏精读版（超级数学_单栏精读版.pdf）",
+        help="构建非紧凑单栏版（超级数学_单栏.pdf）",
     )
     parser.add_argument(
         "--rebuild-volumes",
@@ -1357,17 +1357,17 @@ def main(argv: list[str] | None = None) -> int:
             raise FileNotFoundError(f"缺少配套习题全解：{sol_pdf}")
         bundles.append(VolumeBundle(spec=v, main_pdf=main_pdf, sol_pdf=sol_pdf))
 
-    main_pdf_name = "超级数学_单栏精读版.pdf" if args.single_column else "超级数学.pdf"
-    sol_pdf_name = "超级数学_习题全解_单栏精读版.pdf" if args.single_column else "超级数学_习题全解.pdf"
+    main_pdf_name = "超级数学_单栏.pdf" if args.single_column else "超级数学.pdf"
+    sol_pdf_name = "超级数学_习题全解_单栏.pdf" if args.single_column else "超级数学_习题全解.pdf"
     if args.include_solutions:
         main_pdf_name = main_pdf_name.replace("超级数学", "超级数学_含习题全解")
     main_out = args.output_dir / main_pdf_name
     sol_out = args.output_dir / sol_pdf_name
     toc_out = args.output_dir / (
-        "超级数学_封面与目录_单栏精读版.pdf" if args.single_column else "超级数学_封面与目录.pdf"
+        "超级数学_封面与目录_单栏.pdf" if args.single_column else "超级数学_封面与目录.pdf"
     )
     toc_txt_out = args.output_dir / (
-        "超级数学_详细目录_单栏精读版.txt" if args.single_column else "超级数学_详细目录.txt"
+        "超级数学_详细目录_单栏.txt" if args.single_column else "超级数学_详细目录.txt"
     )
 
     if args.toc_text:

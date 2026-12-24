@@ -23,6 +23,10 @@ from typing import Dict, List, Tuple
 REPO_ROOT = Path(__file__).resolve().parents[2]
 COMMON_MACROS_PATH = REPO_ROOT / "shared" / "latex" / "macros-common.tex"
 
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from render_tikz_svgs import markdown_svg_link, render_diagrams_to_svg, replace_tikz_blocks
+
 ENV_CN_NAMES = {
     "definition": "定义",
     "theorem": "定理",
@@ -767,23 +771,10 @@ def convert_tex(
     math_macros: List[Tuple[str, str]],
     *,
     kind: str = "chapter",
+    collected_tikz: Dict[str, str] | None = None,
 ) -> str:
-    # 1. 处理自定义 Mermaid 覆盖块与全部代码块
+    # 1. 抽离全部代码块
     md_diagram_slots: List[str] = []
-
-    def stash_custom_diagram(m: re.Match) -> str:
-        lines = [re.sub(r"^\s*%\s?", "", ln) for ln in m.group(1).strip().splitlines()]
-        md_diagram_slots.append("\n".join(lines))
-        return f"\n@@MDDIAG{len(md_diagram_slots) - 1}@@\n"
-
-    raw = re.sub(
-        r"%\s*@md-diagram-start\s*\n(.*?)%\s*@md-diagram-end\s*\n"
-        r"(?:\\begin\{(?:tikzpicture|center)\}.*?\\end\{(?:tikzpicture|center)\})?",
-        stash_custom_diagram,
-        raw,
-        flags=re.S,
-    )
-
     code_slots: List[str] = []
 
     def stash_code(lang: str):
@@ -809,13 +800,26 @@ def convert_tex(
             flags=re.S,
         )
 
-    # 2. 去注释
+    # 2. 去注释并提前抽离原始 TikZ / tikzcd（保留完整配色与排版宏，编译为矢量 SVG）
     cleaned_lines = []
     for ln in raw.splitlines():
         if ln.lstrip().startswith("%"):
             continue
         cleaned_lines.append(re.sub(r"(?<!\\)%.*$", "", ln))
     text = "\n".join(cleaned_lines)
+
+    text = re.sub(r"\\begin\{adjustbox\}\{[^{}]*\}", "", text)
+    text = text.replace(r"\end{adjustbox}", "")
+
+    diagram_slots: List[str] = []
+
+    def stash_tikz(fid: str, norm: str) -> str:
+        if collected_tikz is not None:
+            collected_tikz.setdefault(fid, norm)
+        diagram_slots.append(markdown_svg_link(fid))
+        return f"\n@@DIAG{len(diagram_slots) - 1}@@\n"
+
+    text = replace_tikz_blocks(text, stash_tikz, labels=labels)
 
     # 3. 保护带花括号的可选参数（如 \begin{theorem}[{... [x] ...}]）
     def protect_braced_optarg(src: str) -> str:
@@ -842,6 +846,7 @@ def convert_tex(
     text = protect_braced_optarg(text)
 
     # 4. 清理瑞士网格前言与版式修饰命令
+    text = re.sub(r"\\noindent\{\\color\{[^{}]+\}\\rule\{[^{}]+\}\{[^{}]+\}\}\\par", "", text)
     if kind == "preface":
         text = re.sub(
             r"\\noindent\{\\heiti\\fontsize\{[^{}]+\}\{[^{}]+\}\\selectfont\\bfseries\\color\{[^{}]+\}\s*前\\kern[^{}]*言\}.*?\\par",
@@ -862,8 +867,8 @@ def convert_tex(
     text = re.sub(r"\\begin\{multicols\}\{[^{}]*\}(?:\[[^\]]*\])?", "", text)
     text = text.replace(r"\end{multicols}", "")
     text = re.sub(r"\\begingroup|\\endgroup|\\raggedright|\\columnbreak|\\hfill", "", text)
-    text = re.sub(r"\\begin\{tcolorbox\}(?:\[[^\]]*\])?", "\n> ", text)
-    text = text.replace(r"\end{tcolorbox}", "\n")
+    text = re.sub(r"\\begin\{tcolorbox\}(?:\[[^\]]*\])?\s*(?:\\noindent\s*)?", "\n> ", text)
+    text = re.sub(r"\s*\\end\{tcolorbox\}", "\n", text)
     text = re.sub(r"\\rule\{[^{}]+\}\{[^{}]+\}", "", text)
     text = re.sub(r"\\color\{[^{}]+\}", "", text)
     text = re.sub(r"\\fontsize\{[^{}]+\}\{[^{}]+\}\\selectfont", "", text)
@@ -900,28 +905,7 @@ def convert_tex(
 
     text = replace_catindexitem(text)
 
-    # 6. tikzcd -> Mermaid
-    diagram_slots: List[str] = []
-
-    def stash_tikzcd(m: re.Match) -> str:
-        diagram_slots.append(convert_tikzcd_to_mermaid(m.group(1), math_macros))
-        return f"\n@@DIAG{len(diagram_slots) - 1}@@\n"
-
-    text = re.sub(r"\\\[\s*\\begin\{tikzcd\}(.*?)\\end\{tikzcd\}\s*\\\]", stash_tikzcd, text, flags=re.S)
-    text = re.sub(r"\\begin\{tikzcd\}(.*?)\\end\{tikzcd\}", stash_tikzcd, text, flags=re.S)
-
-    # 6b. 矢量 TikZ 示意图在 Markdown 中降级为简洁提示（完整矢量图保留于 PDF 版）
-    def stash_tikzpic(_m: re.Match) -> str:
-        diagram_slots.append("> *［本处矢量示意图详见配套 PDF 版本］*")
-        return f"\n@@DIAG{len(diagram_slots) - 1}@@\n"
-
-    text = re.sub(
-        r"\\begin\{center\}\s*\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}\s*\\end\{center\}",
-        stash_tikzpic,
-        text,
-        flags=re.S,
-    )
-    text = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", stash_tikzpic, text, flags=re.S)
+    # 6. 清理剩余 center 包装器（TikZ / tikzcd 已在步骤 2 转为 SVG 槽位）
     text = re.sub(r"\\(?:begin|end)\{center\}", "\n", text)
 
     # 7. \texorpdfstring 展开（保留数学形式）
@@ -1260,6 +1244,7 @@ def main() -> None:
     total_sols = 0
     answers = [f"# 配套习题全解（第 1–{chapter_count} 章）"]
     added_appendix_group = False
+    collected_tikz: Dict[str, str] = {}
 
     for stem, kind, ch_num, part_title in entries:
         if part_title:
@@ -1274,7 +1259,7 @@ def main() -> None:
         if kind == "appendix" and stem == "app_c_reading_guide":
             slug = "app-b-reading-guide.md"
 
-        md_text = convert_tex(raw, ch_num, labels, math_macros, kind=kind)
+        md_text = convert_tex(raw, ch_num, labels, math_macros, kind=kind, collected_tikz=collected_tikz)
         first_h1 = re.search(r"^#\s+(.+)$", md_text, re.M)
         display_title = first_h1.group(1).strip() if first_h1 else stem
 
@@ -1284,17 +1269,20 @@ def main() -> None:
         if kind == "chapter":
             sol_path = src / f"_sol_{ch_num:02d}.tex"
             if sol_path.exists():
-                sol_md = convert_tex(read(sol_path), ch_num, labels, math_macros, kind="solutions")
+                sol_md = convert_tex(
+                    read(sol_path), ch_num, labels, math_macros, kind="solutions", collected_tikz=collected_tikz
+                )
                 found_sols = re.findall(r"^(?:### |\*\*)(\d+\.\d+)(?:\.\*\*|$)", sol_md, re.M)
                 expected_n = len(re.findall(r"^\d+\.\s+\*\*(?:\d+\.\d+\*\*\s+\*\*)?\[?(?:基础|进阶|挑战|编程)", md_text, re.M))
                 total_sols += len(found_sols)
                 if found_sols:
                     answers.append(sol_md.strip())
 
+    newly_svg, total_svg = render_diagrams_to_svg(volume, collected_tikz, prune=True)
     summary.extend(["", "## 独立配套册", "", "- [配套习题全解](./solutions.md)"])
     validate_and_write(out / "SUMMARY.md", "\n".join(summary) + "\n")
     validate_and_write(out / "solutions.md", "\n\n".join(answers) + "\n")
-    print(f"{title} · {chapter_count} chapters, {total_sols} solutions, {len(labels)} labels -> {out}")
+    print(f"{title} · {chapter_count} chapters, {total_sols} solutions, {total_svg} SVGs ({newly_svg} new), {len(labels)} labels -> {out}")
 
 
 if __name__ == "__main__":

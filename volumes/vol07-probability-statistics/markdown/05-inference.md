@@ -389,13 +389,7 @@ $$
 
 指数族的自然坐标 $\theta$ 与均值坐标 $\eta$ 在对偶平坦流形上构成如下 Legendre 微分同胚结构，并支撑起信息几何中最著名的广义勾股定理：
 
-```mermaid
-flowchart LR
-    n0_0["(\Theta,  \nabla^(+1),  A)"]
-    n0_1["(M^∘,  \nabla^(-1),  A^*)"]
-    n0_0 -->|"\eta = \nabla A(\theta)"| n0_1
-    n0_1 -->|"\theta = \nabla A^*(\eta)"| n0_0
-```
+![矢量示意图](./figures/tikz-e868e6e05e.svg)
 
 > [!IMPORTANT] 推论 5.16（信息几何广义勾股定理与 $m$-投影唯一性）
 > 在最小正则指数族的对偶平坦流形上，对任意三点 $P=p_{\theta_P},\, Q=p_{\theta_Q},\, R=p_{\theta_R}$，恒成立三点恒等式

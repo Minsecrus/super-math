@@ -629,20 +629,7 @@ $$
 
 上述二维共形场论、VOA 表示论、量子群与三维拓扑场论之间的结构映射可汇总为如下交换图示：
 
-```mermaid
-flowchart LR
-    n0_0["有理  C_2-余有限 VOA  V"]
-    n0_1["有限维半单代数  A(V)"]
-    n1_0["Rep(V) （MTC）"]
-    n1_1["融合环  (N_ij^k,  S,  T)"]
-    n2_0["Rep_q(\mathfrakg) 与三维 CS TQFT"]
-    n0_0 -->|"Zhu 函子"| n0_1
-    n0_0 -->|"模范畴"| n1_0
-    n0_1 -->|"顶层双射"| n1_1
-    n1_0 -->|"特征标/Verlinde"| n1_1
-    n1_0 -->|"WZW: Drinfeld--Kohno"| n2_0
-    n2_0 -.->|"Reshetikhin--Turaev"| n1_1
-```
+![矢量示意图](./figures/tikz-c235ab9af2.svg)
 
 ### Virasoro Kac 行列式、奇异向量与 Ising 融合规则符号核验
 

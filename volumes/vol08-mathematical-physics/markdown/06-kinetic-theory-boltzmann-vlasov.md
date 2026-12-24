@@ -567,18 +567,7 @@ assert abs(l2_2[-1] - l2_2[0]) / l2_2[0] < 5e-3
 > [!NOTE] Hilbert 第六问题的多尺度贯通与跨卷坐标
 > 微观、介观与宏观动理学极限构成如下多尺度图谱：
 >
-> ```mermaid
-flowchart LR
-    n0_0["$N$-体 Liouville"]
-    n0_1["Boltzmann"]
-    n0_2["Landau"]
-    n1_0["Vlasov--Poisson"]
-    n1_1["Euler / NSF"]
-    n0_0 -->|"Boltzmann--Grad"| n0_1
-    n0_0 -->|"平均场  1/N"| n1_0
-    n0_1 -->|"放牧碰撞"| n0_2
-    n0_1 -->|"Kn→ 0"| n1_1
-```
+> ![矢量示意图](./figures/tikz-b6bcdc0680.svg)
 >
 > 跨卷坐标：(1) 微观保体积辛流承接第 1 章分析力学，流体极限衔接第 4 章 Euler 与 Navier–Stokes 方程；(2) 第 6.2 节亚热化交换子机制与卷十·第 15 章欠阻尼 Langevin 动力学属于同一退化扩散几何；(3) 第 6.4 节 Dobrušin $W_1$ 稳定性直接依托卷十·第 16 章最优传输与 Kantorovich–Rubinstein 对偶。
 

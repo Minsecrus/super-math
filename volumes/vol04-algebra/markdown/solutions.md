@@ -1244,17 +1244,7 @@ $$
 
 **7.2.** **(a)** 由定理 7.45(4)，${\mathbb{F}}_{64}$ 的子域与 $6$ 的正因子 $1, 2, 3, 6$ 一一对应，即 ${\mathbb{F}}_2, {\mathbb{F}}_4, {\mathbb{F}}_8, {\mathbb{F}}_{64}$，其中 ${\mathbb{F}}_{2^m}$ 是 $\{a : a^{2^m} = a\}$。对同一 ${\mathbb{F}}_{64}$ 中的两个子域，${\mathbb{F}}_{2^a} \subseteq {\mathbb{F}}_{2^b}$ 当且仅当 $a \mid b$（对 ${\mathbb{F}}_{2^b}$ 再用定理 7.45(4)，或见注 7.47）。于是包含关系为 ${\mathbb{F}}_2 \subset {\mathbb{F}}_4 \subset {\mathbb{F}}_{64}$ 与 ${\mathbb{F}}_2 \subset {\mathbb{F}}_8 \subset {\mathbb{F}}_{64}$，${\mathbb{F}}_4$ 与 ${\mathbb{F}}_8$ 互不包含，且 ${\mathbb{F}}_4 \cap {\mathbb{F}}_8$ 在 ${\mathbb{F}}_2$ 上的次数同时整除 $2$ 与 $3$，故 ${\mathbb{F}}_4 \cap {\mathbb{F}}_8 = {\mathbb{F}}_2$。连线上标出相邻两域的扩张次数：
   
-```mermaid
-flowchart LR
-    n0_1["F_64"]
-    n1_0["F_4"]
-    n1_2["F_8"]
-    n2_1["F_2"]
-    n0_1 -->|"3"| n1_0
-    n0_1 -->|"2"| n1_2
-    n1_0 -->|"2"| n2_1
-    n1_2 -->|"3"| n2_1
-```
+![矢量示意图](./figures/tikz-12a685e08b.svg)
 
   **(b)** ${\mathbb{F}}_2(\alpha)$ 是 ${\mathbb{F}}_{64}$ 中包含 $\alpha$ 的最小子域，故 ${\mathbb{F}}_2(\alpha) = {\mathbb{F}}_{64}$ 当且仅当 $\alpha$ 不属于任何真子域。由 (a)，每个真子域都含于 ${\mathbb{F}}_4$ 或 ${\mathbb{F}}_8$，所以所求个数为
   

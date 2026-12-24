@@ -35,15 +35,7 @@ $$
 > [!IMPORTANT] 命题 9.2（泛性质）
 > 设 $\varphi \colon A \to B$ 为环同态且 $\varphi(S) \subseteq B^\times$。则存在唯一的环同态 $\psi \colon S^{-1}A \to B$ 使 $\psi \circ \iota = \varphi$，且 $\psi(a/s) = \varphi(a)\varphi(s)^{-1}$：
 >
-> ```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["S^-1A"]
-    n1_1["B"]
-    n0_0 -->|"ι"| n0_1
-    n0_0 -->|"φ"| n1_1
-    n0_1 -.->|"ψ"| n1_1
-```
+> ![矢量示意图](./figures/tikz-72f8390b91.svg)
 
 **证明.** 唯一性：$\psi(1/s)\varphi(s) = \psi(1/s)\psi(s/1) = 1$，故 $\psi(1/s) = \varphi(s)^{-1}$，从而 $\psi(a/s) = \varphi(a)\varphi(s)^{-1}$。存在性：若 $u(at - bs) = 0$，则 $\varphi(u)\bigl(\varphi(a)\varphi(t) - \varphi(b)\varphi(s)\bigr) = 0$，而 $\varphi(u)$ 可逆，故 $\varphi(a)\varphi(s)^{-1} = \varphi(b)\varphi(t)^{-1}$，$\psi$ 良定义；保持加法与乘法可直接验证。 $\blacksquare$
 

@@ -125,8 +125,7 @@ $$
 Z_n \coloneqq \frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} = \frac{\sum_{i=1}^n X_i - n\mu}{\sigma\sqrt{n}} \xrightarrow{\;d\;} \mathcal{N}(0, 1).
 $$
 
-
-> *［本处矢量示意图详见配套 PDF 版本］*
+![矢量示意图](./figures/tikz-34add6e871.svg)
 
 ### 14.3.2 点估计、置信区间、$p$ 值与一元线性回归
 

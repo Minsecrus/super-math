@@ -18,22 +18,7 @@
 > - 对偶地，$F$ 沿 $K$ 的**右 Kan 扩张**（right Kan extension）是一个二元组 $(\operatorname{Ran}_K F \colon \mathcal{D} \to \mathcal{E},\; \varepsilon \colon \operatorname{Ran}_K F \circ K \Rightarrow F)$，满足：对任意函子 $G \colon \mathcal{D} \to \mathcal{E}$ 及自然变换 $\delta \colon G \circ K \Rightarrow F$，存在**唯一**自然变换 $\beta \colon G \Rightarrow \operatorname{Ran}_K F$ 使得 $\delta = \varepsilon \circ (\beta K)$（即下右粘贴图成立）。
 >
 >
-> ```mermaid
-flowchart LR
-    n0_0["C"]
-    n0_1["E"]
-    n1_0["D       \endtikzcd \quad \begintikzcd[column sep=4.0em, row sep=3.0em] C"]
-    n1_1["E"]
-    n2_0["D"]
-    n0_0 -->|"F"| n0_1
-    n0_0 -->|"K"| n1_0
-    n1_0 -->|"Lan_K F"| n0_1
-    n1_0 -->|"G"| n0_1
-    n1_0 -->|"F"| n1_1
-    n1_0 -->|"K"| n2_0
-    n2_0 -->|"Ran_K F"| n1_1
-    n2_0 -->|"G"| n1_1
-```
+> ![矢量示意图](./figures/tikz-8df2b8f97e.svg)
 
 自然变换 $\eta$ 与 $\varepsilon$ 分别称为左、右 Kan 扩张的**单位**与**余单位**。泛性质等价于对一切 $G \in \operatorname{Fun}(\mathcal{D}, \mathcal{E})$ 存在自然双射：
 
@@ -85,15 +70,7 @@ $$
 
 **第一步（函子性）**：对 $\mathcal{D}$ 中任意态射 $g \colon d \to d'$，后复合给出函子 $g_* \colon (K \downarrow d) \to (K \downarrow d')$，将 $(f \colon Kc \to d)$ 映为 $(gf \colon Kc \to d')$，且 $\Pi_{d'} \circ g_* = \Pi_d$。于是余锥 $\lambda^{d'}$ 沿 $g_*$ 限制成 $F\Pi_d$ 下的一个余锥，由 $\operatorname{Lan}_K F(d)$ 的余极限万有性存在唯一态射 $\operatorname{Lan}_K F(g) \colon \operatorname{Lan}_K F(d) \to \operatorname{Lan}_K F(d')$ 使下图对所有 $(f \colon Kc \to d)$ 交换：
 
-```mermaid
-flowchart LR
-    n0_0["Fc"]
-    n0_1["Lan_K F(d)"]
-    n1_1["Lan_K F(d')"]
-    n0_0 -->|"λ^d_f"| n0_1
-    n0_0 -->|"λ^d'_gf"| n1_1
-    n0_1 -->|"Lan_K F(g)"| n1_1
-```
+![矢量示意图](./figures/tikz-709a4a3761.svg)
 
 万有性的唯一性立刻保证 $\operatorname{Lan}_K F$ 保持恒等与复合，从而是函子。特别地，令 $d = Kc$、$f = \mathrm{id}_{Kc}$、$g = f' \colon Kc \to d'$，得到恢复全部余锥腿的重要恒等式：
 
@@ -151,21 +128,7 @@ $$
 >
 > - 一个**双自然变换**（dinatural transformation） $\alpha \colon P \ddot{\Rightarrow} Q$ 是一族态射 $\{\alpha_c \colon P(c,c) \to Q(c,c)\}_{c \in \mathcal{C}}$，使得对一切态射 $f \colon c \to c'$，如下六边形交换：
 >
-> ```mermaid
-flowchart LR
-    n0_1["P(c, c)"]
-    n0_2["Q(c, c)"]
-    n1_0["P(c', c)"]
-    n1_3["Q(c, c')"]
-    n2_1["P(c', c')"]
-    n2_2["Q(c', c')"]
-    n0_1 -->|"α_c"| n0_2
-    n0_2 -->|"Q(id_c,  f)"| n1_3
-    n1_0 -->|"P(f,  id_c)"| n0_1
-    n1_0 -->|"P(id_c',  f)"| n2_1
-    n2_1 -->|"α_c'"| n2_2
-    n2_2 -->|"Q(f,  id_c')"| n1_3
-```
+> ![矢量示意图](./figures/tikz-5a0c4c2d90.svg)
 > - 取 $P = \Delta D$ 为常值于 $D \in \mathcal{D}$ 的函子，双自然变换 $\omega \colon \Delta D \ddot{\Rightarrow} Q$ 称为 $Q$ 上的**楔**（wedge），即一族态射 $\omega_c \colon D \to Q(c,c)$ 满足对任意 $f \colon c \to c'$ 有 $Q(\mathrm{id}_c, f) \circ \omega_c = Q(f, \mathrm{id}_{c'}) \circ \omega_{c'}$。$Q$ 的**端**（end）是全体楔范畴中的**终楔**，记作带下标的积分符号：
 >
 > $$
@@ -206,17 +169,7 @@ $$
   *验证*：由等化子公式，右端恰好是从 $\prod_c \mathcal{D}(Fc, Gc)$ 中挑出所有满足对一切 $f \colon c \to c'$ 有 $Gf \circ \tau_c = \tau_{c'} \circ Ff$ 的族 $\{\tau_c\}$——这恰好就是自然变换的定义。
 2. **微分几何中的 Stokes 定理即余楔条件**：固定光滑流形 $X$，考虑自然数偏序集 $\mathbb{N}$ 上的两个函子：逆变链复形 $C_\bullet \colon \mathbb{N}^{\mathrm{op}} \to \mathbf{Vect}_{\mathbb{R}}$（$C_n$ 为紧致定向带边 $n$-流形映射 $\phi \colon Y \to X$ 生成的向量空间，态射取边界 $\partial \colon C_{n+1} \to C_n$）以及协变 de Rham 复形 $\Omega^\bullet(X) \colon \mathbb{N} \to \mathbf{Vect}_{\mathbb{R}}$（态射为外微分 $d \colon \Omega^n \to \Omega^{n+1}$）。在双函子 $C_\bullet \otimes \Omega^\bullet(X) \colon \mathbb{N}^{\mathrm{op}} \times \mathbb{N} \to \mathbf{Vect}_{\mathbb{R}}$ 上，定义积分配对 $I_n(\phi \otimes \omega) \coloneqq \int_Y \phi^*\omega \in \mathbb{R}$。检验 $I_\bullet \colon C_\bullet \otimes \Omega^\bullet(X) \ddot{\Rightarrow} \Delta \mathbb{R}$ 为余楔的交换方图：
   
-```mermaid
-flowchart LR
-    n0_0["C_n+1 ⊗ Ω^n(X)"]
-    n0_1["C_n ⊗ Ω^n(X)"]
-    n1_0["C_n+1 ⊗ Ω^n+1(X)"]
-    n1_1["R"]
-    n0_0 -->|"\partial ⊗ id"| n0_1
-    n0_0 -->|"id ⊗ d"| n1_0
-    n0_1 -->|"I_n"| n1_1
-    n1_0 -->|"I_n+1"| n1_1
-```
+![矢量示意图](./figures/tikz-5e72d7d99c.svg)
 
   这个方图交换所表达的正是 $\int_{\partial Y} \phi^*\omega = \int_Y \phi^*(d\omega)$——即 **Stokes 定理**。
 3. **副函子（Profunctor）的复合**：两个副函子 $P \colon \mathcal{C}^{\mathrm{op}} \times \mathcal{D} \to \mathbf{Set}$ 与 $Q \colon \mathcal{D}^{\mathrm{op}} \times \mathcal{E} \to \mathbf{Set}$ 的复合正是通过余端“对中间对象求积分”定义的：$(Q \circ P)(c, e) \coloneqq \int^{d \in \mathcal{D}} P(c, d) \times Q(d, e)$。

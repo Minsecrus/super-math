@@ -248,19 +248,7 @@ $$
 > 3. $M/K$ 是 Galois 扩张当且仅当 $H \trianglelefteq G$；此时限制映射 $G \to \operatorname{Gal}(M/K)$ 是满射，核为 $H$，故 $G/H \cong \operatorname{Gal}(M/K)$；
 > 4. 若 $M_i \leftrightarrow H_i$（$i = 1, 2$），则合成域 $M_1M_2 \leftrightarrow H_1 \cap H_2$，$M_1 \cap M_2 \leftrightarrow \langle H_1, H_2\rangle$。
 
-```mermaid
-flowchart LR
-    n0_0["L"]
-    n0_1["\1\"]
-    n1_0["M }'']"]
-    n1_1["H"]
-    n2_0["K"]
-    n2_1["G"]
-    n0_0 -->|"|H|"| n1_0
-    n0_1 --> n1_1
-    n1_0 --> n2_0
-    n1_1 --> n2_1
-```
+![矢量示意图](./figures/tikz-de62b0d4c2.svg)
 
 **证明.** **双射**。对子群 $H$，由 Artin 定理（推论 7.34），$\operatorname{Gal}(L/L^H) = H$。对中间域 $M$，$L/M$ 是 Galois 扩张（注 7.35），由定理 7.33(c)，$L^{\operatorname{Gal}(L/M)} = M$。两个映射显然都反转包含关系，互逆后即得“当且仅当”。
 
@@ -329,34 +317,7 @@ $$
   
   子域格如下（连线表示包含，自下而上每步次数为 $2$）：${\mathbb{Q}}(\sqrt2)$ 含于 ${\mathbb{Q}}(\theta)$、${\mathbb{Q}}(i\theta)$、${\mathbb{Q}}(\sqrt2, i)$，因为 $\theta^2 = \sqrt2$、$(i\theta)^2 = -\sqrt2$；${\mathbb{Q}}(\sqrt{-2})$ 含于 ${\mathbb{Q}}(\sqrt2, i)$、${\mathbb{Q}}((1 \pm i)\theta)$，因为 $((1 \pm i)\theta)^2 = \pm 2\sqrt{-2}$。
   
-```mermaid
-flowchart LR
-    n0_2["L"]
-    n1_0["Q(θ)"]
-    n1_1["Q(iθ)"]
-    n1_2["Q(\sqrt2, i)"]
-    n1_3["Q((1+i)θ)"]
-    n1_4["Q((1-i)θ)"]
-    n2_1["Q(\sqrt2)"]
-    n2_2["Q(i)"]
-    n2_3["Q(\sqrt-2)"]
-    n3_2["Q"]
-    n0_2 --> n1_0
-    n0_2 --> n1_1
-    n0_2 --> n1_2
-    n0_2 --> n1_3
-    n0_2 --> n1_4
-    n2_1 --> n1_0
-    n2_1 --> n1_1
-    n2_1 --> n1_2
-    n2_2 --> n1_2
-    n2_3 --> n1_2
-    n2_3 --> n1_3
-    n2_3 --> n1_4
-    n3_2 --> n2_1
-    n3_2 --> n2_2
-    n3_2 --> n2_3
-```
+![矢量示意图](./figures/tikz-ea0be9f7f7.svg)
 
   正规子群恰对应 Galois 子扩张。$r\langle s\rangle r^{-1} = \langle r^2 s\rangle$ 与 $r({\mathbb{Q}}(\theta)) = {\mathbb{Q}}(i\theta)$ 相互印证（注 7.38）。$((1+i)\theta)^2 = 2i\sqrt2$，故 $(1+i)\theta$ 的极小多项式是 $x^4 + 8$。
 

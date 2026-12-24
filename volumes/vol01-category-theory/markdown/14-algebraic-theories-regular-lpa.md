@@ -102,17 +102,7 @@ Lawvere 理论依赖笛卡尔积，从而隐含变量**复制**（$\Delta : X \t
 
 算畴复合 $\gamma(g; f_1, f_2)$ 的几何本质一目了然——将子树 $f_1, f_2$ 的树根嫁接到 $g$ 的输入叶子上形成一棵更大的树：
 
-```mermaid
-flowchart TD
-    A1((A1)) --> f1["f1"]
-    A2((A2)) --> f1
-    A3((A3)) --> f2["f2"]
-    A4((A4)) --> f2
-    A5((A5)) --> f2
-    f1 -->|"B1"| g["g"]
-    f2 -->|"B2"| g
-    g --> C((C))
-```
+![矢量示意图](./figures/tikz-afed05ea6d.svg)
 
 > [!IMPORTANT] 命题 14.7（幺半范畴诱导可表多范畴）
 > 任意幺半范畴 $(\mathcal{C}, \otimes, I, \alpha, \lambda, \rho)$ 皆诱导一个底多范畴 $\mathcal{M}_{\mathcal{C}}$：对象与 $\mathcal{C}$ 相同，多态射集为
@@ -148,18 +138,7 @@ $$
 > [!NOTE] 定义 14.9（正交分解系统（OFS））
 > 在范畴 $\mathcal{C}$ 中，称态射 $e : A \to B$ **左正交**于 $m : X \to Y$（记 $e \perp m$），若对任意交换方框 $m \circ u = v \circ e$，皆存在**唯一**对角提升 $d : B \to X$ 使两个三角形同时交换：
 >
-> ```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["X"]
-    n1_0["B"]
-    n1_1["Y"]
-    n0_0 -->|"u"| n0_1
-    n0_0 -->|"e"| n1_0
-    n0_1 -->|"m"| n1_1
-    n1_0 -->|"v"| n1_1
-    n1_0 -.->|"∃!  d"| n0_1
-```
+> ![矢量示意图](./figures/tikz-c7f5aeac78.svg)
 >
 >   称态射类对 $(\mathcal{E}, \mathcal{M})$ 为 $\mathcal{C}$ 上的**正交分解系统**（OFS），若：(1) $\mathcal{E}, \mathcal{M}$ 均含全部同构且各自对复合封闭；(2) 每条态射 $f$ 皆可分解为 $f = m \circ e$（$e \in \mathcal{E},\; m \in \mathcal{M}$）；(3) 对一切 $e \in \mathcal{E},\; m \in \mathcal{M}$ 恒有 $e \perp m$。
 
@@ -188,30 +167,10 @@ flowchart LR
 1. **正交性 $\mathrm{RegEpi} \perp \mathrm{Mono}$**：设 $e : A \twoheadrightarrow B$ 是 $p_1, p_2 : K \rightrightarrows A$ 的余等化子，$m : X \hookrightarrow Y$ 单且 $m \circ u = v \circ e$。则 $m \circ u \circ p_1 = v \circ e \circ p_1 = v \circ e \circ p_2 = m \circ u \circ p_2$；因 $m$ 单得 $u \circ p_1 = u \circ p_2$。由余等化子泛性质得唯一 $d : B \to X$ 使 $d \circ e = u$；又 $m \circ d \circ e = m \circ u = v \circ e$，由 $e$ 满消去 $e$ 即得 $m \circ d = v$。
 2. **像分解存在且 $m$ 单**：给定 $f : A \to B$，取核对 $k_1, k_2 : R_f \rightrightarrows A$ 及其余等化子 $e : A \twoheadrightarrow I$。因 $f \circ k_1 = f \circ k_2$ 得唯一 $m : I \to B$ 使 $f = m \circ e$。为证 $m$ 单，取 $m$ 的核对 $r_1, r_2 : P \rightrightarrows I$，只需证 $r_1 = r_2$。利用正则满态射的拉回稳定性做两次拉回（先沿 $r_1$ 拉回 $e$ 得 $q_1 : Q_1 \twoheadrightarrow P$ 与 $a_1 : Q_1 \to A$，再沿 $r_2 \circ q_1$ 拉回 $e$ 得 $q_2 : Q_2 \twoheadrightarrow Q_1$ 与 $a_2 : Q_2 \to A$）：
     
-```mermaid
-flowchart LR
-    n0_0["Q_1"]
-    n0_1["A"]
-    n1_0["P"]
-    n1_1["I"]
-    n0_0 -->|"a_1"| n0_1
-    n0_0 -->|"q_1"| n1_0
-    n0_1 -->|"e"| n1_1
-    n1_0 -->|"r_1"| n1_1
-```
+![矢量示意图](./figures/tikz-070c7d084f.svg)
 
     
-```mermaid
-flowchart LR
-    n0_0["Q_2"]
-    n0_1["A"]
-    n1_0["Q_1"]
-    n1_1["I"]
-    n0_0 -->|"a_2"| n0_1
-    n0_0 -->|"q_2"| n1_0
-    n0_1 -->|"e"| n1_1
-    n1_0 -->|"r_2 ∘ q_1"| n1_1
-```
+![矢量示意图](./figures/tikz-a57208b808.svg)
 
     于是 $f \circ a_1 \circ q_2 = m \circ e \circ a_1 \circ q_2 = m \circ r_1 \circ q_1 \circ q_2 = m \circ r_2 \circ q_1 \circ q_2 = m \circ e \circ a_2 = f \circ a_2$。由核对 $(R_f, k_1, k_2)$ 的泛性质，存在唯一 $h : Q_2 \to R_f$ 使 $k_1 \circ h = a_1 \circ q_2$ 且 $k_2 \circ h = a_2$。两边左复合 $e$（因 $e \circ k_1 = e \circ k_2$）得
     

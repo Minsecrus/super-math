@@ -130,17 +130,7 @@ $$
 
 由命题 18.2，终点为命题型类的菱形总是可交换的，问题只出在数据上。命题相等不足以修复坏菱形：若定理 $\forall a\,b,\ a \bullet b = a * b$ 是对实例 $i_1$ 陈述的，而目标中的 $\bullet$ 来自 $i_2$，改写在匹配时就会失败；更根本地，项 $h : P(i_1)$ 只有在 $i_1 \equiv i_2$ 时才能直接用作 $P(i_2)$ 的项，否则每次都要沿等式 $i_1 = i_2$ 传送。下图是 ${\mathbb{Z}}$ 上的典型菱形，两条路径分别以 $\mathrm{zsmul}$ 与乘法作为标量乘法。
 
-```mermaid
-flowchart LR
-    n0_1["\mathttCommRing Z"]
-    n1_0["\mathttAddCommGroup Z"]
-    n1_2["\mathttSemiring Z"]
-    n2_1["\mathttModule Z Z"]
-    n0_1 --> n1_0
-    n0_1 --> n1_2
-    n1_0 -->|"\mathttzsmul"| n2_1
-    n1_2 -->|"\mathttmul"| n2_1
-```
+![矢量示意图](./figures/tikz-58a51c65fc.svg)
 
 #### 例 18.14（${\mathbb{N}}$ 在自身上的两种作用）
 

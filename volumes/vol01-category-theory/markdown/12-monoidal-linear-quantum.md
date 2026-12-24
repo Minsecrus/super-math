@@ -17,30 +17,10 @@
 >
 >   满足**五边形公理**（Pentagon Axiom）与**三角形公理**（Triangle Axiom）：
 >
-> ```mermaid
-flowchart LR
-    n0_1["((A ⊗ B) ⊗ C) ⊗ D"]
-    n1_0["(A ⊗ (B ⊗ C)) ⊗ D"]
-    n1_2["(A ⊗ B) ⊗ (C ⊗ D)"]
-    n2_0["A ⊗ ((B ⊗ C) ⊗ D)"]
-    n2_2["A ⊗ (B ⊗ (C ⊗ D))"]
-    n0_1 -->|"α_A,B,C ⊗ id_D"| n1_0
-    n0_1 -->|"α_A⊗ B, C, D"| n1_2
-    n1_0 -->|"α_A, B⊗ C, D"| n2_0
-    n1_2 -->|"α_A, B, C⊗ D"| n2_2
-    n2_0 -->|"id_A ⊗ α_B,C,D"| n2_2
-```
+> ![矢量示意图](./figures/tikz-9bd0ef8d86.svg)
 >
 >
-> ```mermaid
-flowchart LR
-    n0_0["(A ⊗ I) ⊗ B"]
-    n0_2["A ⊗ (I ⊗ B)"]
-    n1_1["A ⊗ B"]
-    n0_0 -->|"α_A,I,B"| n0_2
-    n0_0 -->|"\rho_A ⊗ id_B"| n1_1
-    n0_2 -->|"id_A ⊗ λ_B"| n1_1
-```
+> ![矢量示意图](./figures/tikz-b0d49b6bd8.svg)
 >
 >   若 $\alpha, \lambda, \rho$ 皆为恒等态射，称其为**严格幺半范畴**。若还配备自然同构 $\gamma_{A,B} : A \otimes B \xrightarrow{\cong} B \otimes A$ 满足对合律 $\gamma_{B,A} \circ \gamma_{A,B} = \mathrm{id}_{A \otimes B}$、单位相容 $\lambda_A \circ \gamma_{A,I} = \rho_A$ 与六边形公理（见第 12.4 节），则称为**对称幺半范畴**（SMC）。
 
@@ -87,15 +67,7 @@ $$
 
 化为极简的拓扑直觉：**沿导线左右滑动互不相连的方框，保持拓扑连通性不变，即得完全相等的态射**。
 
-```mermaid
-flowchart LR
-    inA((A)) --> f1["f1"]
-    f1 -->|"B"| g1["g1"]
-    g1 --> outC((C))
-    inD((D)) --> f2["f2"]
-    f2 -->|"E"| g2["g2"]
-    g2 --> outF((F))
-```
+![矢量示意图](./figures/tikz-8e378b6a13.svg)
 
 ## 12.2 幺半函子与 `Applicative` 应用函子
 
@@ -104,43 +76,11 @@ flowchart LR
 > [!NOTE] 定义 12.5（Lax、Oplax、强幺半函子与幺半自然变换）
 > 设 $(\mathcal{C}, \otimes, I, \alpha, \lambda, \rho)$ 与 $(\mathcal{D}, \otimes', I', \alpha', \lambda', \rho')$ 为幺半范畴。一个**Lax 幺半函子** $(F, \phi, \phi_0) : \mathcal{C} \to \mathcal{D}$ 由函子 $F : \mathcal{C} \to \mathcal{D}$、单位态射 $\phi_0 : I' \to F(I)$ 与自然变换族 $\phi_{A,B} : F(A) \otimes' F(B) \to F(A \otimes B)$ 构成，满足结合相干六边形与左右单位相干方块：
 >
-> ```mermaid
-flowchart LR
-    n0_0["(FA ⊗' FB) ⊗' FC"]
-    n0_1["FA ⊗' (FB ⊗' FC)"]
-    n1_0["F(A ⊗ B) ⊗' FC"]
-    n1_1["FA ⊗' F(B ⊗ C)"]
-    n2_0["F((A ⊗ B) ⊗ C)"]
-    n2_1["F(A ⊗ (B ⊗ C))"]
-    n0_0 -->|"α'_FA,FB,FC"| n0_1
-    n0_0 -->|"φ_A,B ⊗' id_FC"| n1_0
-    n0_1 -->|"id_FA ⊗' φ_B,C"| n1_1
-    n1_0 -->|"φ_A⊗ B, C"| n2_0
-    n1_1 -->|"φ_A, B⊗ C"| n2_1
-    n2_0 -->|"F(α_A,B,C)"| n2_1
-```
+> ![矢量示意图](./figures/tikz-4ec67abcf8.svg)
 >
 >
 >
-> ```mermaid
-flowchart LR
-    n0_0["I' ⊗' FA"]
-    n0_1["F(I) ⊗' FA"]
-    n1_0["FA"]
-    n1_1["F(I ⊗ A)    \endtikzcd   \hspace2.2em   \begintikzcd[column sep=3.0em, row sep=1.4em]     FA ⊗' I'"]
-    n1_2["FA ⊗' F(I)"]
-    n2_0["FA"]
-    n2_1["F(A ⊗ I)"]
-    n2_2["·"]
-    n0_0 -->|"φ_0 ⊗' id"| n0_1
-    n0_0 -->|"λ'_FA"| n1_0
-    n0_1 -->|"φ_I,A"| n1_1
-    n1_1 -->|"F(λ_A)"| n1_0
-    n1_1 -->|"id ⊗' φ_0"| n1_2
-    n1_1 -->|"\rho'_FA"| n2_1
-    n1_2 -->|"φ_A,I"| n2_2
-    n2_1 -->|"F(\rho_A)"| n2_0
-```
+> ![矢量示意图](./figures/tikz-3d5847d061.svg)
 >
 >   若 $\phi_0, \phi_{A,B}$ 反向（$F(I) \to I'$、$F(A \otimes B) \to FA \otimes' FB$），称为 **Oplax 幺半函子**；若皆为同构，称为**强幺半函子**；若皆为恒等，称为**严格幺半函子**。对称情形下若满足 $\phi_{B,A} \circ \gamma'_{FA,FB} = F(\gamma_{A,B}) \circ \phi_{A,B}$，则称**对称 Lax 幺半函子**。两个 Lax 幺半函子间的**幺半自然变换** $\tau : F \Rightarrow G$ 要求 $\tau_I \circ \phi_0 = \psi_0$ 与 $\tau_{A\otimes B} \circ \phi_{A,B} = \psi_{A,B} \circ (\tau_A \otimes' \tau_B)$。
 
@@ -348,21 +288,7 @@ Fox 定理直接关联逻辑与类型系统的结构规则：在直觉主义逻�
 > [!NOTE] 定义 12.13（辫幺半范畴）
 > **辫幺半范畴**（braided monoidal category）是配备自然同构族（**编织**）$\sigma_{A,B} : A \otimes B \xrightarrow{\cong} B \otimes A$ 的幺半范畴，满足两条**六边形公理**（Hexagon Axioms）：
 >
-> ```mermaid
-flowchart LR
-    n0_0["(A ⊗ B) ⊗ C"]
-    n0_1["A ⊗ (B ⊗ C)"]
-    n1_0["(B ⊗ A) ⊗ C"]
-    n1_1["(B ⊗ C) ⊗ A"]
-    n2_0["B ⊗ (A ⊗ C)"]
-    n2_1["B ⊗ (C ⊗ A)"]
-    n0_0 -->|"α_A,B,C"| n0_1
-    n0_0 -->|"σ_A,B ⊗ id_C"| n1_0
-    n0_1 -->|"σ_A, B⊗ C"| n1_1
-    n1_0 -->|"α_B,A,C"| n2_0
-    n1_1 -->|"α_B,C,A"| n2_1
-    n2_0 -->|"id_B ⊗ σ_A,C"| n2_1
-```
+> ![矢量示意图](./figures/tikz-d2dfb093ef.svg)
 >
 >   以及对偶六边形公理 $\alpha^{-1}_{C,A,B} \circ \sigma_{A \otimes B, C} \circ \alpha^{-1}_{A,B,C} = (\sigma_{A,C} \otimes \mathrm{id}_B) \circ \alpha^{-1}_{A,C,B} \circ (\mathrm{id}_A \otimes \sigma_{B,C})$。
 
@@ -380,13 +306,7 @@ flowchart LR
 
 紧闭范畴自动闭且 $[A, B] \cong A^* \otimes B$。经典实例包括：**$\mathbf{FdVect}_k$**（$V^* = \operatorname{Hom}_k(V, k)$，$\eta_V(1) = \sum_i e_i \otimes e^i$，$\varepsilon_V(\varphi \otimes v) = \varphi(v)$；注意无穷维 $\mathbf{Vect}_k$ 非紧闭）、**$(\mathbf{Rel}, \times, 1)$**（$X^* = X$，杯帽皆为对角关系），以及 $n$-维**配边范畴 $\mathbf{Cob}_n$**（其到 $\mathbf{FdVect}_k$ 的对称幺半函子即拓扑量子场论 TQFT）。在弦图中，蛇形等式就是把 S 形导线一拉就直：
 
-```mermaid
-flowchart LR
-    inA((A)) --> bend1["杯 η_A (I → A⊗A*)"]
-    bend1 -->|"A*"| bend2["帽 ε_A (A*⊗A → I)"]
-    bend2 --> outA((A))
-    eq["等价于拉直"] --- idA["id_A : A → A"]
-```
+![矢量示意图](./figures/tikz-06c01f306d.svg)
 
 > [!IMPORTANT] 命题 12.15（范畴迹、范畴维数与迹的循环性）
 > 在紧闭范畴 $(\mathcal{C}, \otimes, I, \gamma)$ 中，对任意自态射 $f : A \to A$，定义其**范畴迹** $\operatorname{Tr}(f) \in \mathcal{C}(I, I)$ 与对象**范畴维数** $\dim(A)$ 为：
@@ -567,16 +487,7 @@ Markov 范畴的三类核心模型横跨离散概率、测度概率与计算统�
 
 在弦图中（以黑实心圆点 $\bullet$ 表示复制 $\mathrm{copy}$），贝叶斯反演等式呈现为极直观的对称变形：
 
-```mermaid
-flowchart LR
-    p1["p"] --> c1(("copy_X"))
-    c1 --> outX1((X))
-    c1 --> f1["f"] --> outY1((Y))
-    eq["="]
-    p2["p"] --> f2["f"] --> c2(("copy_Y"))
-    c2 --> fd["f†_p"] --> outX2((X))
-    c2 --> outY2((Y))
-```
+![矢量示意图](./figures/tikz-ee73f9eabe.svg)
 
 在 $\mathbf{FinStoch}$ 中，将上式逐坐标展开即得经典 Bayes 公式 $p(x)\,f(y \mid x) = f^\dagger_p(x \mid y)\,q(y)$；而在满足测度正则条件（如标准 Borel 空间）的 Markov 范畴中，Kolmogorov 零一律、Hewitt–Savage 零一律、de Finetti 可交换性定理与统计决策的 Blackwell–Sherman–Stein 信息量比较定理均可脱离具体测度细节、纯用弦图公理化证明（具体概率分析与贝叶斯计算方法详见卷七·第 1–2 章与卷十·第 15 章与卷七·第 5 章）。
 

@@ -28,11 +28,7 @@
 >
 >   且 $\mathrm{id}_j * \mathrm{id}_f = \mathrm{id}_{jf}$。由 (18.1) 可见水平复合总可由竖直复合与须饰唯一还原：$\gamma * \alpha = (\gamma * g) \cdot (j * \alpha) = (k * \alpha) \cdot (\gamma * f)$。
 >
-> ```mermaid
-flowchart LR
-    a((a)) -->|"f (α⇒g, β⇒h)"| b((b))
-    b -->|"j (γ⇒k, δ⇒l)"| c((c))
-```
+> ![矢量示意图](./figures/tikz-beec0508ad.svg)
 
 原型严格 2-范畴是 $\mathbf{Cat}$（小范畴、函子、自然变换）；此外，$\mathbf{Pos}$（逐点偏序 $f \le g$ 作唯一 2-胞）与丰富范畴的 2-范畴 $\mathbf{Cat}_{\mathcal{V}}$ 均是严格 2-范畴。中四互换律直接导出高阶代数与拓扑中的一条核心结论。
 
@@ -111,13 +107,7 @@ $$
 > $$
 >
 >
-> ```mermaid
-flowchart LR
-    ap1((a')) -->|g| a1((a))
-    ap1 -->|l'| bp1((b'))
-    a1 -->|l| b1((b))
-    bp1 -->|f| b1
-```
+> ![矢量示意图](./figures/tikz-a1b6eb5b87.svg)
 
 **证明.** 首先 $\eta * g r' : g r' \Rightarrow r l g r'$、$r * \alpha * r' : r l g r' \Rightarrow r f l' r'$、$r f * \varepsilon' : r f l' r' \Rightarrow r f$ 依次可复合，故 $\Phi(\alpha)$ 与同理的 $\Psi(\beta)$ 皆良定义。展开 $\Psi(\Phi(\alpha))$：
   
@@ -173,13 +163,7 @@ $$
 > 3. **2-方框**（squares） $\alpha$，填充上底 $p$、下底 $q$、左边 $f$、右边 $g$ 围成的矩形边界，配备严格竖直复合 $\beta \circ \alpha$ 与水平复合 $\alpha \odot \gamma$，满足**二重互换律** $(\beta \odot \delta) \circ (\alpha \odot \gamma) = (\beta \circ \alpha) \odot (\delta \circ \gamma)$。
 >
 >
-> ```mermaid
-flowchart LR
-    A((A)) -.->|"p"| B((B))
-    C((C)) -.->|"q"| D((D))
-    A -->|"f"| C
-    B -->|"g"| D
-```
+> ![矢量示意图](./figures/tikz-b578b8beb2.svg)
 
 在纯数学与应用范畴论（ACT）中，二重范畴往往比双范畴更具表达力：许多数学对象天然具备**两类地位平等的态射**——结构同态（紧态射）与关系/双模/开放连接（松态射）；若仅保留水平双范畴，则会丢失紧态射方向及相关泛性质（见表 18.1）。
 
@@ -244,12 +228,7 @@ flowchart LR
 > [!NOTE] 定义 18.15（拟范畴与 Kan 复形）
 > 设 $\mathcal{C}$ 为单纯集。若对所有 $n \ge 2$ 及**内号角** $0 < k < n$，任意 $\Lambda^k[n] \to \mathcal{C}$ 都**至少存在一个**填补 $\Delta[n] \to \mathcal{C}$（下左图），则称 $\mathcal{C}$ 为**拟范畴**（quasi-category / $\infty$-范畴）；若对所有 $n \ge 2$ 及**全部号角** $0 \le k \le n$（含外号角 $k = 0, n$）均存在填补，则称 $\mathcal{C}$ 为**Kan 复形**（$\infty$-群胚的模型）。
 >
-> ```mermaid
-flowchart LR
-    H["Λ^k[n]"] -->|"给定号角"| C["C"]
-    H -->|"包含"| D["Δ[n]"]
-    D -.->|"存在填补"| C
-```
+> ![矢量示意图](./figures/tikz-d7bbc50c98.svg)
 
 在拟范畴中，填补 $\Lambda^1[2]$ 的底边 $h$ 是候选复合，实心三角形 $\sigma \in \mathcal{C}_2$ 则是见证 $h \simeq g \circ f$ 的 2-胞同伦；高维内号角填补将无穷阶同伦相干性统一编码。对任意拓扑空间 $T$，奇异单纯集 $\mathrm{Sing}(T)_n \coloneqq \operatorname{Hom}_{\mathbf{Top}}(|\Delta^n|, T)$ 皆为 Kan 复形；第 17 章的 Quillen 等价 $|\cdot| : \mathbf{sSet} \dashv \mathbf{Top} : \mathrm{Sing}$ 实现了 Grothendieck 的**同伦假设**（Homotopy Hypothesis）：$\infty$-群胚等价于弱同伦型意义下的拓扑空间。
 

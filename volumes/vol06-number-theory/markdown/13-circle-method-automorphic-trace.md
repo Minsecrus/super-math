@@ -644,17 +644,7 @@ $$
 
 迹公式驱动 **Langlands 函子性猜想**（第 3 章）的核心机制如下图所示：给定 $L$-群同态 ${}^L H \to {}^L G$，若能构造局部测试函数转移 $f_v \mapsto f_v^H$ 使得全部局域素位上的轨道积分（及其内窥稳定化版本，核心障碍即 Ng\^o 证明的基本引理）满足 $O_\gamma(f_v) \leftrightarrow O_{\gamma_H}(f_v^H)$，则 (13.28) 的几何侧匹配立即强制谱侧匹配，从而证明自守表示的函子转移 $\pi_H \mapsto \pi_G$（经典范例包括四元数体 $D^\times$ 与 $\mathrm{GL}_2$ 间的 Jacquet–Langlands 对应、循环基变换以及 Arthur 对经典群自守谱的分类）。
 
-```mermaid
-flowchart LR
-    n0_0["f \in C_c^∞(G(A_F))"]
-    n0_1["\sum_π m_π Trπ(f) = \sum_γ a_γ O_γ(f)"]
-    n1_0["f^H \in C_c^∞(H(A_F))"]
-    n1_1["\sum_σ m_σ Trσ(f^H) = \sum_γ_H a_γ_H O_γ_H(f^H)"]
-    n0_0 -->|"迹展开"| n0_1
-    n0_0 -->|"转移  f_v ↦ f_v^H"| n1_0
-    n0_1 -->|"轨道积分匹配"| n1_1
-    n1_0 -->|"迹展开"| n1_1
-```
+![矢量示意图](./figures/tikz-7fcd5685c6.svg)
 
 > [!WARNING] 圆法与自守谱论中的四类常见误区
 > 1. **误以为圆法可直接解决二素数 Goldbach 猜想**：对 $s=2$，次弧积分满足 $\int_{\mathfrak{m}}|S(\alpha)|^2\,\mathrm{d}\alpha \le \int_0^1|S(\alpha)|^2\,\mathrm{d}\alpha \asymp N\ln N$，已高于主弧量级 $N$；缺少第三个因子 $S(\alpha)$ 来借 $\sup_{\mathfrak{m}}|S(\alpha)|$ 抽取节余，这一解析障碍与第 12 章筛法的奇偶问题本质同源。

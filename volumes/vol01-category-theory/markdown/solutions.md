@@ -226,17 +226,7 @@ $$
 
 完整有向图如下（图中全部 $11$ 条箭头均已标出）：
 
-```mermaid
-flowchart LR
-    n0_0["\textttVoid"]
-    n0_1["\texttt()"]
-    n1_1["\textttBool"]
-    n0_0 -->|"\textttabs\_U"| n0_1
-    n0_0 -->|"\textttabs\_B"| n1_1
-    n0_1 -->|"\textttt"| n1_1
-    n0_1 -->|"\textttf"| n1_1
-    n1_1 -->|"\textttu\_B"| n0_1
-```
+![矢量示意图](./figures/tikz-5b04aaf6e2.svg)
 
 **(b) 布尔幺半群证明与单对象范畴实现及属性测试。**
 
@@ -310,15 +300,7 @@ verifyCategoryLaws(z3AddCat);
 
 **对偶（“映入”型）泛性质陈述**：对任意拓扑空间 $X$ 和任意**集合函数** $f : X \to S$，存在**唯一**的**连续映射** $\bar{f} : X \to I(S)$ 使得 $q \circ \bar{f} = f$（即 $\bar{f}$ 的底层函数恰为 $f$）：
 
-```mermaid
-flowchart LR
-    n0_0["∀ X"]
-    n1_0["I(S)"]
-    n1_1["S"]
-    n0_0 -.->|"∃! 连续 \barf"| n1_0
-    n0_0 -->|"∀ 函数 f"| n1_1
-    n1_0 -->|"q"| n1_1
-```
+![矢量示意图](./figures/tikz-64da744a4f.svg)
 
 **证明**：
 
@@ -374,18 +356,7 @@ $$
 
 **2.3.** **泛性质陈述**：在 $\mathbf{Grp}$ 中，二元组 $(\ker(\theta), \iota)$ 满足 $\theta \circ \iota = \varepsilon \circ \iota$，且对任意群 $A \in \mathbf{Grp}$ 与任意群同态 $f : A \to G$，只要满足 $\theta \circ f = \varepsilon \circ f$，就存在**唯一**群同态 $\bar{f} : A \to \ker(\theta)$ 使得 $\iota \circ \bar{f} = f$（即下方左三角形交换）：
 
-```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["\ker(θ)"]
-    n1_1["G"]
-    n1_2["H"]
-    n0_0 -->|"f"| n1_1
-    n0_0 -.->|"∃! \barf"| n0_1
-    n0_1 -->|"ι"| n1_1
-    n1_1 -->|"θ"| n1_2
-    n1_1 -->|"ε"| n1_2
-```
+![矢量示意图](./figures/tikz-3f6d06221a.svg)
 
 **证明**：
 
@@ -1280,17 +1251,7 @@ $$
 **(b) 单态射的自身拉回刻画。**
 考察恒等交换方框（$f \circ \mathrm{id}_X = f \circ \mathrm{id}_X$）：
 
-```mermaid
-flowchart LR
-    n0_0["X"]
-    n0_1["X"]
-    n1_0["X"]
-    n1_1["Y"]
-    n0_0 -->|"id_X"| n0_1
-    n0_0 -->|"id_X"| n1_0
-    n0_1 -->|"f"| n1_1
-    n1_0 -->|"f"| n1_1
-```
+![矢量示意图](./figures/tikz-383a4a5731.svg)
 
 - ($\Rightarrow$) 设 $f : X \to Y$ 是单态射。任取对象 $W$ 及态射 $h, k : W \rightrightarrows X$ 满足 $f \circ h = f \circ k$。因 $f$ 是单态射，立得 $h = k$。于是取 $m \coloneqq h = k : W \to X$，即满足 $\mathrm{id}_X \circ m = h$ 且 $\mathrm{id}_X \circ m = k$；且任何满足 $\mathrm{id}_X \circ m' = h$ 的态射 $m'$ 必有 $m' = h = m$（唯一性）。故该方框是拉回。
 - ($\Leftarrow$) 设上述方框是拉回。任取 $h, k : W \rightrightarrows X$ 满足 $f \circ h = f \circ k$。由拉回泛性质，存在（唯一）态射 $m : W \to X$ 使得 $\mathrm{id}_X \circ m = h$ 且 $\mathrm{id}_X \circ m = k$，从而 $h = m = k$。故 $f$ 是单态射。
@@ -1312,17 +1273,7 @@ $$
 **第二步：构造平行对 $f, g : A \rightrightarrows B$ 的等化子。**
 由第一步已有二元积 $(B \times B, \pi_1, \pi_2)$，从而由积泛性质定义态射 $\langle f, g \rangle : A \to B \times B$ 与对角态射 $\Delta_B \coloneqq \langle \mathrm{id}_B, \mathrm{id}_B \rangle : B \to B \times B$。作 $\langle f, g \rangle$ 与 $\Delta_B$ 的拉回方框：
 
-```mermaid
-flowchart LR
-    n0_0["E"]
-    n0_1["A"]
-    n1_0["B"]
-    n1_1["B × B"]
-    n0_0 -->|"e"| n0_1
-    n0_0 -->|"q"| n1_0
-    n0_1 -->|"\langle f, g \rangle"| n1_1
-    n1_0 -->|"Δ_B"| n1_1
-```
+![矢量示意图](./figures/tikz-6254fa1c12.svg)
 
 1. **验证 $(E, e)$ 是叉**：对交换方程 $\langle f, g \rangle \circ e = \Delta_B \circ q$ 分别左复合投影 $\pi_1, \pi_2$，得
   
@@ -1649,15 +1600,7 @@ $$
 
 即下方三角形在 $\mathbf{Set}$ 中交换：
 
-```mermaid
-flowchart LR
-    n0_0["D(d, d')"]
-    n0_1["D(FGd, d')"]
-    n1_1["C(Gd, Gd')"]
-    n0_0 -->|"(ε_d)^*"| n0_1
-    n0_0 -->|"G_d, d'"| n1_1
-    n0_1 -->|"\Phi_Gd, d' \sim"| n1_1
-```
+![矢量示意图](./figures/tikz-d3700718ac.svg)
 
 因为垂直箭头 $\Phi_{Gd, d'}$ 是双射，故局部态射集映射 $G_{d, d'}$ 与前复合映射 $(\varepsilon_d)^*$ 具有完全相同的单射性与双射性。
 
@@ -2185,29 +2128,8 @@ $$
 
 1. **唯一提升幺半群结构到 $Q$**：欲使 $h \colon N \to Q$ 成为幺半群同态，单位元被迫唯一取为 $e_Q \coloneqq h(e_N)$。为构造乘法 $m_Q \colon Q \times Q \to Q$，考察下图：
   
-  
-  
-```mermaid
-flowchart LR
-    n0_0["M × M"]
-    n0_1["N × N"]
-    n0_2["Q × Q"]
-    n1_0["M"]
-    n1_1["N"]
-    n1_2["Q"]
-    n0_0 -->|"f × f"| n0_1
-    n0_0 -->|"g × g"| n0_1
-    n0_0 -->|"m_M"| n1_0
-    n0_1 -->|"h × h"| n0_2
-    n0_1 -->|"m_N"| n1_1
-    n0_2 -.->|"∃! m_Q"| n1_2
-    n1_0 -->|"f"| n1_1
-    n1_0 -->|"g"| n1_1
-    n1_1 -->|"h"| n1_2
-```
+![矢量示意图](./figures/tikz-6b93867cdb.svg)
 
-  
-  
   因 $f, g$ 为幺半群同态，有 $f \circ m_M = m_N \circ (f \times f)$ 及 $g \circ m_M = m_N \circ (g \times g)$，从而
   
 $$
@@ -2436,22 +2358,7 @@ $$
 
 验证定义 8.1 的泛性质（对任意范畴 $\mathcal{C}$ 均成立，无需余极限存在性）：任取函子 $G = (X \xrightarrow{u} Y \xrightarrow{v} Z)$ 及自然变换 $\gamma = (\gamma_0, \gamma_2) \colon F \Rightarrow G \circ d^1$，其自然性条件为 $v \circ u \circ \gamma_0 = \gamma_2 \circ f$。欲求自然变换 $\alpha = (\alpha_0, \alpha_1, \alpha_2) \colon L \Rightarrow G$ 满足 $(\alpha d^1) \circ \eta = \gamma$，即要求下图两方框交换且 $\alpha_0 = \gamma_0,\; \alpha_2 = \gamma_2$：
 
-```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["A"]
-    n0_2["B"]
-    n1_0["X"]
-    n1_1["Y"]
-    n1_2["Z"]
-    n0_0 -->|"id_A"| n0_1
-    n0_0 -->|"α_0 = γ_0"| n1_0
-    n0_1 -->|"f"| n0_2
-    n0_1 -.->|"α_1 = u ∘ γ_0"| n1_1
-    n0_2 -->|"α_2 = γ_2"| n1_2
-    n1_0 -->|"u"| n1_1
-    n1_1 -->|"v"| n1_2
-```
+![矢量示意图](./figures/tikz-f8e78b73b8.svg)
 
 - *唯一性*：条件 $(\alpha d^1) \circ \eta = \gamma$ 迫使 $\alpha_0 = \gamma_0,\; \alpha_2 = \gamma_2$；左方框交换迫使 $\alpha_1 = \alpha_1 \circ \mathrm{id}_A = u \circ \alpha_0 = u \circ \gamma_0$。
 - *存在性*：取 $\alpha = (\gamma_0,\; u \circ \gamma_0,\; \gamma_2)$，左方框平凡交换，右方框由 $v \circ \alpha_1 = v \circ u \circ \gamma_0 = \gamma_2 \circ f = \alpha_2 \circ f$ 自动交换。
@@ -3928,16 +3835,7 @@ $$
 
 - **内部复合 $\mathrm{comp}_{A,B,C} : [B, C] \otimes [A, B] \to [A, C]$**：构造如下复合态射
   
-```mermaid
-flowchart LR
-    n0_0["([B,C] ⊗ [A,B]) ⊗ A"]
-    n0_1["[B,C] ⊗ ([A,B] ⊗ A) } ⊗ ev_A,B}']"]
-    n1_0["C"]
-    n1_1["[B,C] ⊗ B"]
-    n0_0 -->|"α"| n0_1
-    n0_1 --> n1_1
-    n1_1 -->|"ev_B,C"| n1_0
-```
+![矢量示意图](./figures/tikz-7d567b4f6c.svg)
 
   对该态射沿伴随 $(- \otimes A) \dashv [A, -]$（取 $X = [B, C] \otimes [A, B]$）取伴随转置，定义
   
@@ -4176,23 +4074,7 @@ $$
 
 最后一步再次由 (H1)（将 $B, C$ 互换）得到。以上三步可直观浓缩为如下交换图（上、下三角形皆由 (H1) 交换，中间方块由 $\sigma$ 自然性交换）：
 
-```mermaid
-flowchart LR
-    n0_1["B ⊗ A ⊗ C"]
-    n1_0["A ⊗ B ⊗ C"]
-    n1_2["B ⊗ C ⊗ A"]
-    n2_0["A ⊗ C ⊗ B"]
-    n2_2["C ⊗ B ⊗ A"]
-    n3_1["C ⊗ A ⊗ B"]
-    n0_1 -->|"id_B ⊗ σ_A,C"| n1_2
-    n1_0 -->|"σ_A,B ⊗ id_C"| n0_1
-    n1_0 -->|"σ_A, B⊗ C"| n1_2
-    n1_0 -->|"id_A ⊗ σ_B,C"| n2_0
-    n1_2 -->|"σ_B,C ⊗ id_A"| n2_2
-    n2_0 -->|"σ_A, C⊗ B"| n2_2
-    n2_0 -->|"σ_A,C ⊗ id_B"| n3_1
-    n3_1 -->|"id_C ⊗ σ_A,B"| n2_2
-```
+![矢量示意图](./figures/tikz-c071e3299a.svg)
 
 （完全对偶地，也可从右端出发，先后应用 (H2)、$\sigma$ 关于 $(\sigma_{A,B}, \mathrm{id}_C)$ 的自然性与再次应用 (H2) 直接推回左端。）这就证明了 Yang–Baxter 方程。
 
@@ -5508,18 +5390,7 @@ $$
 **(1)证明 $\mathcal{E} \cap \mathcal{M} = \mathrm{Iso}(\mathcal{C})$。**
 由定义 14.9 (1)，$\mathcal{E}$ 与 $\mathcal{M}$ 均包含全体同构，故 $\mathrm{Iso}(\mathcal{C}) \subseteq \mathcal{E} \cap \mathcal{M}$。反之，若 $f \colon A \to B$ 同时属于 $\mathcal{E}$ 与 $\mathcal{M}$，则由公理 (3) 有 $f \perp f$。考察交换方框 $f \circ \mathrm{id}_A = \mathrm{id}_B \circ f$：
 
-```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["A"]
-    n1_0["B"]
-    n1_1["B"]
-    n0_0 -->|"id_A"| n0_1
-    n0_0 -->|"f"| n1_0
-    n0_1 -->|"f"| n1_1
-    n1_0 -->|"id_B"| n1_1
-    n1_0 -.->|"∃!  g"| n0_1
-```
+![矢量示意图](./figures/tikz-1745b48406.svg)
 
 由 $f \perp f$ 存在唯一对角态射 $g \colon B \to A$ 满足 $g \circ f = \mathrm{id}_A$ 且 $f \circ g = \mathrm{id}_B$，故 $f \in \mathrm{Iso}(\mathcal{C})$。
 
@@ -5528,18 +5399,7 @@ flowchart LR
 
 - 在交换方框 $m_2 \circ e_2 = m_1 \circ e_1$ 中（左侧 $e_1 \in \mathcal{E}$，右侧 $m_2 \in \mathcal{M}$），由 $e_1 \perp m_2$ 存在**唯一**态射 $\varphi \colon I_1 \to I_2$ 满足 $\varphi \circ e_1 = e_2$ 与 $m_2 \circ \varphi = m_1$：
   
-```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["I_2"]
-    n1_0["I_1"]
-    n1_1["B"]
-    n0_0 -->|"e_2"| n0_1
-    n0_0 -->|"e_1"| n1_0
-    n0_1 -->|"m_2"| n1_1
-    n1_0 -->|"m_1"| n1_1
-    n1_0 -.->|"∃!  φ"| n0_1
-```
+![矢量示意图](./figures/tikz-834ed6d3d2.svg)
 - 对称地，在方框 $m_1 \circ e_1 = m_2 \circ e_2$ 中由 $e_2 \perp m_1$ 存在唯一态射 $\psi \colon I_2 \to I_1$ 满足 $\psi \circ e_2 = e_1$ 与 $m_1 \circ \psi = m_2$。
 - 考察方框 $m_1 \circ e_1 = m_1 \circ e_1$（左侧 $e_1 \in \mathcal{E}$，右侧 $m_1 \in \mathcal{M}$）：复合态射 $\psi \circ \varphi$ 满足
   
@@ -5559,24 +5419,7 @@ $$
 
 现设下图右侧方框为拉回且 $m \in \mathcal{M}$；对任意 $e \colon A \to B$ 属 $\mathcal{E}$ 与交换方框 $m' \circ u = v \circ e$，拼接得外层交换方框：
 
-```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["P"]
-    n0_2["X"]
-    n1_0["B"]
-    n1_1["W"]
-    n1_2["Y"]
-    n0_0 -->|"u"| n0_1
-    n0_0 -->|"e"| n1_0
-    n0_1 -->|"p_X"| n0_2
-    n0_1 -->|"m'"| n1_1
-    n0_2 -->|"m"| n1_2
-    n1_0 -->|"v"| n1_1
-    n1_0 -.->|"d"| n0_1
-    n1_0 -.->|"k"| n0_2
-    n1_1 -->|"g"| n1_2
-```
+![矢量示意图](./figures/tikz-ad1194de1f.svg)
 
 由 $m \circ (p_X \circ u) = g \circ m' \circ u = (g \circ v) \circ e$ 与 $e \perp m$，存在唯一 $k \colon B \to X$ 使 $k \circ e = p_X \circ u$ 且 $m \circ k = g \circ v$。因为 $(P, m', p_X)$ 为拉回且 $g \circ v = m \circ k$，存在唯一 $d \colon B \to P$ 使 $m' \circ d = v$ 且 $p_X \circ d = k$。验证上三角 $d \circ e = u$：
 
@@ -5675,18 +5518,7 @@ $$
 - *包含 $\mathrm{RegEpi} \subseteq {}^\perp\mathrm{Mono}$*：由定理 14.12，$(\mathrm{RegEpi}, \mathrm{Mono})$ 为 OFS，故对一切 $e \in \mathrm{RegEpi}$ 与 $m \in \mathrm{Mono}$ 恒有 $e \perp m$，即 $\mathrm{RegEpi} \subseteq {}^\perp\mathrm{Mono}$。
 - *包含 ${}^\perp\mathrm{Mono} \subseteq \mathrm{RegEpi}$*：任取 $f \colon A \to B$ 满足 $f \in {}^\perp\mathrm{Mono}$。由定理 14.12，作像分解 $f = m \circ e$，其中 $e \colon A \twoheadrightarrow I$ 为正则满态射，$m \colon I \hookrightarrow B$ 为单态射。考察交换方框 $m \circ e = \mathrm{id}_B \circ f$：
   
-```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["I"]
-    n1_0["B"]
-    n1_1["B"]
-    n0_0 -->|"e"| n0_1
-    n0_0 -->|"f"| n1_0
-    n0_1 -->|"m"| n1_1
-    n1_0 -->|"id_B"| n1_1
-    n1_0 -.->|"∃!  d"| n0_1
-```
+![矢量示意图](./figures/tikz-cb5e5cf590.svg)
 
   因 $f \in {}^\perp\mathrm{Mono}$ 且 $m \in \mathrm{Mono}$，由 $f \perp m$ 得唯一对角态射 $d \colon B \to I$ 满足 $d \circ f = e$ 与 $m \circ d = \mathrm{id}_B$。此时
   
@@ -6047,19 +5879,7 @@ $$
 
 两条路径在 $TS(X)$ 中严格一致：
 
-```mermaid
-flowchart LR
-    n0_0["\bigl((x+y),(u+v)\bigr)"]
-    n0_1["\bigl((x)+(y),(u)+(v)\bigr)"]
-    n0_2["\sum_a ∈ \x,y\,  b ∈ \u,v\ \bigl((a),(b)\bigr)"]
-    n1_0["(x+y,  u+v)"]
-    n1_2["(x,u)+(x,v)+(y,u)+(y,v)"]
-    n0_0 -->|"Sλ_X"| n0_1
-    n0_0 -->|"μ^S_TX"| n1_0
-    n0_1 -->|"λ_SX"| n0_2
-    n0_2 -->|"Tμ^S_X"| n1_2
-    n1_0 -->|"λ_X"| n1_2
-```
+![矢量示意图](./figures/tikz-05a8172a28.svg)
 
 一般地，两条乘法五边形分别对应“多因子乘积展开与拼接结合律兼容”以及“$\mathbb{Z}$ 中乘法对加法的分配律与结合律”，故 $\lambda$ 确为 Beck 分配律。
 
@@ -6953,23 +6773,7 @@ $$
 
 任取 $Z \in \mathcal{E}_K$、位于 $w = p(g) : I \to K$ 之上的态射 $g : X \to Z$，以及满足 $v \circ u = w$ 的底态射 $v : J \to K$：
 
-```mermaid
-flowchart LR
-    n0_0["X"]
-    n0_1["u^*(u_!(X))"]
-    n0_2["u^*(v^*(Z))"]
-    n1_1["u_!(X)"]
-    n1_2["v^*(Z)"]
-    n2_2["Z"]
-    n0_0 -->|"η^u_X"| n0_1
-    n0_0 -->|"c"| n1_1
-    n0_1 -->|"\tildeu_u_!(X)"| n1_1
-    n0_1 -->|"u^*(\barh)"| n0_2
-    n0_2 -->|"\tildeu_v^*(Z)"| n1_2
-    n1_1 -.->|"\barh"| n1_2
-    n1_1 -.->|"h"| n2_2
-    n1_2 -->|"\tildev_Z"| n2_2
-```
+![矢量示意图](./figures/tikz-0de232d5c5.svg)
 
 1. 由 $\tilde{v}_Z : v^*(Z) \to Z$ 的笛卡尔性，位于 $v$ 之上的态射 $h : u_!(X) \to Z$ 与竖直态射 $\bar{h} : u_!(X) \to v^*(Z)$ 经 $h = \tilde{v}_Z \circ \bar{h}$ 一一对应。
 2. 由命题 16.2(3)（笛卡尔态射对复合封闭），复合态射
@@ -7081,22 +6885,7 @@ $$
 **第一步：证 $\Sigma_{g'} \circ (f')^* \cong f^* \circ \Sigma_g$（拉回拼接引理）。**
 对任意对象 $q : A \to J'$（属于 $\mathcal{C}/J'$），作 $q$ 沿 $f'$ 的拉回方块（上方方块），与原拉回方块（下方方块）纵向拼接如下：
 
-```mermaid
-flowchart LR
-    n0_0["P"]
-    n0_1["A"]
-    n1_0["I'"]
-    n1_1["J'"]
-    n2_0["I"]
-    n2_1["J"]
-    n0_0 -->|"k"| n0_1
-    n0_0 -->|"p'"| n1_0
-    n0_1 -->|"q"| n1_1
-    n1_0 -->|"f'"| n1_1
-    n1_0 -->|"g'"| n2_0
-    n1_1 -->|"g"| n2_1
-    n2_0 -->|"f"| n2_1
-```
+![矢量示意图](./figures/tikz-62e426dee9.svg)
 
 其中 $(P \xrightarrow{p'} I') = (f')^*(q)$，故 $\Sigma_{g'}((f')^*(q)) = (P \xrightarrow{g' \circ p'} I)$；而 $\Sigma_g(q) = (A \xrightarrow{g \circ q} J)$。下面直接验证外围大矩形是拉回方块（即拉回拼接引理）：
 
@@ -7472,27 +7261,7 @@ $$
 **(2)三角五引理。**
 给定两特异三角形间的态射 $(f, g, h)$：
 
-```mermaid
-flowchart LR
-    n0_0["X"]
-    n0_1["Y"]
-    n0_2["Z"]
-    n0_3["X[1] }']"]
-    n1_0["X'"]
-    n1_1["Y'"]
-    n1_2["Z'"]
-    n1_3["X'[1]"]
-    n0_0 -->|"u"| n0_1
-    n0_0 -->|"f"| n1_0
-    n0_1 -->|"v"| n0_2
-    n0_1 -->|"g"| n1_1
-    n0_2 -->|"w"| n0_3
-    n0_2 -->|"h"| n1_2
-    n0_3 --> n1_3
-    n1_0 -->|"u'"| n1_1
-    n1_1 -->|"v'"| n1_2
-    n1_2 -->|"w'"| n1_3
-```
+![矢量示意图](./figures/tikz-888a8f2e13.svg)
 
 **第一步（归约到 $f, g$ 为同构）**：
 
@@ -7503,32 +7272,7 @@ flowchart LR
 
 **第二步（阿贝尔五引理 + 米田引理）**：设 $f, g$ 为同构，从而 $f[1], g[1]$ 亦为同构。对任意 $W \in \mathcal{T}$ 施加协变上同调函子 $H_W = \operatorname{Hom}_{\mathcal{T}}(W, -) : \mathcal{T} \to \mathbf{Ab}$，得如下五列交换图（上下两行皆为阿贝尔群中的正合列）：
 
-```mermaid
-flowchart LR
-    n0_0["H_W(X)"]
-    n0_1["H_W(Y)"]
-    n0_2["H_W(Z)"]
-    n0_3["H_W(X[1]) )_*}'] _*}'', '≅']"]
-    n0_4["H_W(Y[1]) _*}'', '≅']"]
-    n1_0["H_W(X')"]
-    n1_1["H_W(Y')"]
-    n1_2["H_W(Z')"]
-    n1_3["H_W(X'[1]) )_*}'']"]
-    n1_4["H_W(Y'[1])"]
-    n0_0 -->|"u_*"| n0_1
-    n0_0 -->|"f_* ≅"| n1_0
-    n0_1 -->|"v_*"| n0_2
-    n0_1 -->|"g_* ≅"| n1_1
-    n0_2 -->|"w_*"| n0_3
-    n0_2 -->|"h_*"| n1_2
-    n0_3 --> n0_4
-    n0_3 --> n1_3
-    n0_4 --> n1_4
-    n1_0 -->|"u'_*"| n1_1
-    n1_1 -->|"v'_*"| n1_2
-    n1_2 -->|"w'_*"| n1_3
-    n1_3 --> n1_4
-```
+![矢量示意图](./figures/tikz-47ecd12c5d.svg)
 
 由第 10 章阿贝尔范畴中的经典**五引理**，因左右四条竖直态射 $f_*, g_*, f[1]_*, g[1]_*$ 皆为同构，中间的群同态
 
@@ -7558,25 +7302,7 @@ $$
 
 故 $\pi : P^\bullet \to Q^\bullet$ 是良定义的链映射，对应如下交换图：
 
-```mermaid
-flowchart LR
-    n0_0["0"]
-    n0_1["Z"]
-    n0_2["Z"]
-    n0_3["0"]
-    n1_0["0"]
-    n1_1["0"]
-    n1_2["Z/2Z"]
-    n1_3["0"]
-    n0_0 --> n0_1
-    n0_1 -->|"· 2"| n0_2
-    n0_1 -->|"0"| n1_1
-    n0_2 --> n0_3
-    n0_2 -->|"π^0"| n1_2
-    n1_0 --> n1_1
-    n1_1 --> n1_2
-    n1_2 --> n1_3
-```
+![矢量示意图](./figures/tikz-0460f7e38b.svg)
 
 **(1)$\pi$ 是拟同构，从而在 $D(\mathbf{Ab})$ 中是同构。**
 分别计算两复形的所有上同调群：
@@ -7630,27 +7356,7 @@ $$
 
 考察 $\mathcal{N}$ 与 $\mathcal{M}$ 中的一对提升方块：
 
-```mermaid
-flowchart LR
-    n0_0["L(A)"]
-    n0_1["X"]
-    n1_0["L(B)"]
-    n1_1["Y \endtikzcd \quad$\Longleftrightarrow$\quad \begintikzcd[column sep=2.0em, row sep=1.6em]   A"]
-    n1_2["R(X)"]
-    n2_0["B"]
-    n2_1["R(Y)"]
-    n2_2["·"]
-    n0_0 -->|"u"| n0_1
-    n0_0 -->|"L(i)"| n1_0
-    n0_1 -->|"p"| n1_1
-    n1_0 -->|"v"| n1_1
-    n1_0 -.->|"h"| n0_1
-    n1_1 -->|"\tildeu"| n1_2
-    n1_1 -->|"i"| n2_1
-    n1_2 -->|"R(p)"| n2_2
-    n2_0 -->|"\tildev"| n2_1
-    n2_0 -.->|"\tildeh"| n1_1
-```
+![矢量示意图](./figures/tikz-c6c1bb8e6f.svg)
 
 1. **交换方块的一一对应**：给定任意 $(u : L(A) \to X,\; v : L(B) \to Y)$ 及其转置 $(\tilde{u} : A \to R(X),\; \tilde{v} : B \to R(Y))$，应用自然性转置公式得
   
@@ -7910,42 +7616,7 @@ inspect("f2: P -> Q2", Q2, f2);
 **18.1.** **(1)配偶对应保持水平粘贴：**
 设三对内部伴随 $l_i \dashv r_i$（$l_i : a_i \to b_i$，$r_i : b_i \to a_i$）的单位与余单位分别为 $\eta_i : \mathrm{id}_{a_i} \Rightarrow r_i l_i$ 与 $\varepsilon_i : l_i r_i \Rightarrow \mathrm{id}_{b_i}$（$i = 1, 2, 3$），满足三角恒等式 (18.2)。水平粘贴的两个方框及其配偶方框如下所示：
 
-  
-```mermaid
-flowchart LR
-    n0_0["a_1"]
-    n0_1["a_2"]
-    n0_2["a_3"]
-    n1_0["b_1"]
-    n1_1["b_2"]
-    n1_2["b_3"]
-    n0_0 -->|"g_1"| n0_1
-    n0_0 -->|"l_1"| n1_0
-    n0_1 -->|"g_2"| n0_2
-    n0_1 -->|"l_2"| n1_1
-    n0_2 -->|"l_3"| n1_2
-    n1_0 -->|"f_1"| n1_1
-    n1_1 -->|"f_2"| n1_2
-```
-
-  \;$\xrightarrow{\;\Phi\;}$\;
-  
-```mermaid
-flowchart LR
-    n0_0["a_1"]
-    n0_1["a_2"]
-    n0_2["a_3"]
-    n1_0["b_1"]
-    n1_1["b_2"]
-    n1_2["b_3"]
-    n0_0 -->|"g_1"| n0_1
-    n0_1 -->|"g_2"| n0_2
-    n1_0 -->|"r_1"| n0_0
-    n1_0 -->|"f_1"| n1_1
-    n1_1 -->|"r_2"| n0_1
-    n1_1 -->|"f_2"| n1_2
-    n1_2 -->|"r_3"| n0_2
-```
+![矢量示意图](./figures/tikz-2f490e5fcb.svg)
 
 由定理 18.7，两张方框的配偶 $\Phi(\alpha) : g_1 r_1 \Rightarrow r_2 f_1$ 与 $\Phi(\alpha') : g_2 r_2 \Rightarrow r_3 f_2$ 分别为
 
@@ -8058,23 +7729,7 @@ $$
 
 考察上下拼接的两个交换方框：
 
-  
-```mermaid
-flowchart LR
-    n0_0["P ×_A E"]
-    n0_1["E"]
-    n1_0["P"]
-    n1_1["A"]
-    n2_0["B"]
-    n2_1["C"]
-    n0_0 -->|"π_2 = ε^q_h"| n0_1
-    n0_0 -->|"π_1"| n1_0
-    n0_1 -->|"h"| n1_1
-    n1_0 -->|"q"| n1_1
-    n1_0 -->|"p"| n2_0
-    n1_1 -->|"f"| n2_1
-    n2_0 -->|"g"| n2_1
-```
+![矢量示意图](./figures/tikz-1de74f8afb.svg)
 
 上方框是 $q^*(h)$ 的定义拉回，下方框按题设是已知拉回。由第 5 章的**拉回粘贴引理**，拼接后的外围大矩形亦为余跨度 $B \xrightarrow{g} C \xleftarrow{f \circ h} E$ 的拉回方框。另一方面，$(B \times_C E,\; \pi'_1,\; \pi'_2)$ 正是同一余跨度的拉回；而 $\Phi(\alpha)_h : P \times_A E \to B \times_C E$ 恰好是满足 $\pi'_1 \circ \Phi(\alpha)_h = p \circ \pi_1$ 与 $\pi'_2 \circ \Phi(\alpha)_h = \pi_2$ 的唯一中介态射。由拉回泛性质的唯一性，两个拉回对象之间的唯一中介态射必为 $\mathbf{Set}$ 中的同构（且因 $\pi'_1 \circ \Phi(\alpha)_h = p \circ \pi_1$，它正是切片范畴 $\mathbf{Set}/B$ 中的同构）。因为对所有 $h \in \operatorname{Ob}(\mathbf{Set}/A)$ 均成立，故 Beck–Chevalley 2-胞 $\Phi(\alpha) : \Sigma_p q^* \xRightarrow{\cong} g^* \Sigma_f$ 必为自然同构。（注：此论证仅依赖拉回粘贴引理，对任意具有拉回的范畴 $\mathcal{E}$ 均普遍成立。）
 
@@ -8107,59 +7762,9 @@ $$
 
 按定义 18.11，构造全部四个绑定 2-方框如下（方框内部写出顶点集合上的映射）：
 
-  
-```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["A"]
-    n1_0["A"]
-    n1_1["B"]
-    n0_0 -.->|"1_A"| n0_1
-    n0_0 -->|"id_A"| n1_0
-    n0_1 -->|"f"| n1_1
-    n1_0 -.->|"f_*"| n1_1
-```
+![矢量示意图](./figures/tikz-d8dc29f328.svg)
 
-  
-  
-```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["B"]
-    n1_0["B"]
-    n1_1["B"]
-    n0_0 -.->|"f_*"| n0_1
-    n0_0 -->|"f"| n1_0
-    n0_1 -->|"id_B"| n1_1
-    n1_0 -.->|"1_B"| n1_1
-```
-
-  
-```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_1["A"]
-    n1_0["B"]
-    n1_1["A"]
-    n0_0 -.->|"1_A"| n0_1
-    n0_0 -->|"f"| n1_0
-    n0_1 -->|"id_A"| n1_1
-    n1_0 -.->|"f^*"| n1_1
-```
-
-  
-  
-```mermaid
-flowchart LR
-    n0_0["B"]
-    n0_1["A"]
-    n1_0["B"]
-    n1_1["B"]
-    n0_0 -.->|"f^*"| n0_1
-    n0_0 -->|"id_B"| n1_0
-    n0_1 -->|"f"| n1_1
-    n1_0 -.->|"1_B"| n1_1
-```
+![矢量示意图](./figures/tikz-d3323bd9af.svg)
 
 先核验四张方框均与跨度双腿交换：
 

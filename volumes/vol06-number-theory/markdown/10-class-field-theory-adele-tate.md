@@ -289,19 +289,7 @@ $$
 
 上述非分歧不变量与局部互反映射的相容性由以下交换图概括：
 
-```mermaid
-flowchart LR
-    n0_0["Br(L/K)"]
-    n0_1["H^2(G, L^×)"]
-    n0_2["H^2(G, Z)"]
-    n1_0["\frac1[L:K]Z/Z"]
-    n1_2["Hom(G, Q/Z)"]
-    n0_0 -->|"\sim"| n0_1
-    n0_0 -->|"inv_K"| n1_0
-    n0_1 -->|"ord_L"| n0_2
-    n1_0 -->|"\sim"| n1_2
-    n1_2 -->|"δ"| n0_2
-```
+![矢量示意图](./figures/tikz-b88ecb9aad.svg)
 
 其中基本类 $u_{L/K} \in \operatorname{Br}(L/K)$ 在左侧取不变量 $1/[L:K]$，再通过与 $u_{L/K}$ 的杯积逆向定义 $\operatorname{rec}_{L/K}$。上同调方法优雅地证明了存在性与唯一性，但未给出最大阿贝尔扩张 $K^{\mathrm{ab}}$ 的显式生成元；**Lubin–Tate 理论**通过一维形式群补齐了显式构造。
 
@@ -413,30 +401,7 @@ $$
 
 整体与局部的 Brauer 群及互反映射的关系可汇总为以下交换图：
 
-```mermaid
-flowchart LR
-    n0_0["0"]
-    n0_1["Br(K)"]
-    n0_2["\bigoplus_v Br(K_v)"]
-    n0_3["Q/Z"]
-    n0_4["0"]
-    n1_0["1"]
-    n1_1["K^×"]
-    n1_2["I_K"]
-    n1_3["C_K"]
-    n1_4["1"]
-    n2_2["Gal(K^ab/K)"]
-    n0_0 --> n0_1
-    n0_1 --> n0_2
-    n0_2 -->|"\sum inv_v"| n0_3
-    n0_3 --> n0_4
-    n1_0 --> n1_1
-    n1_1 --> n1_2
-    n1_2 --> n1_3
-    n1_2 -->|"\prod rec_v"| n2_2
-    n1_3 --> n1_4
-    n1_3 -->|"rec_K"| n2_2
-```
+![矢量示意图](./figures/tikz-a407636441.svg)
 
 > [!IMPORTANT] 推论 10.14（Hilbert 类域、主理想定理与全局 Kronecker–Weber 定理）
 > 1. **（Hilbert 类域）**取平凡模 ${\mathfrak{m}} = 1$，对应的射类域 $H/K$ 是 $K$ 的最大处处不分歧阿贝尔扩张（含所有实位不变为复位），称为 **Hilbert 类域**（Hilbert class field）。Artin 映射诱导同构 $\operatorname{Cl}(K) \xrightarrow{\sim} \operatorname{Gal}(H/K)$，且 ${\mathcal{O}}_K$ 的素理想 ${\mathfrak{p}}$ 在 $H$ 中完全分裂当且仅当 ${\mathfrak{p}}$ 为主理想。

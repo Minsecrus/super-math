@@ -12,36 +12,10 @@
 > [!NOTE] 定义 13.1（$\mathcal{V}$-丰富范畴）
 > 一个**$\mathcal{V}$-丰富范畴**（$\mathcal{V}$-category） $\mathcal{C}$ 由以下数据构成：对象类 $\operatorname{Ob}(\mathcal{C})$；对每对对象 $x, y$，一个 $\mathcal{V}$ 中的**态射对象** $\mathcal{C}(x, y) \in \operatorname{Ob}(\mathcal{V})$；对每三元组有**复合态射** $m_{x,y,z} : \mathcal{C}(y, z) \otimes \mathcal{C}(x, y) \to \mathcal{C}(x, z)$，对每个 $x$ 有**单位态射** $j_x : I \to \mathcal{C}(x, x)$，满足结合律五边形与左右单位三角形在 $\mathcal{V}$ 中交换（简记 $C_{ab} = \mathcal{C}(a, b)$）：
 >
-> ```mermaid
-flowchart LR
-    n0_0["(C_zw ⊗ C_yz) ⊗ C_xy"]
-    n0_1["C_zw ⊗ (C_yz ⊗ C_xy)"]
-    n1_0["C_yw ⊗ C_xy"]
-    n1_1["C_zw ⊗ C_xz"]
-    n2_1["C_xw"]
-    n0_0 -->|"α"| n0_1
-    n0_0 -->|"m_y,z,w ⊗ id"| n1_0
-    n0_1 -->|"id ⊗ m_x,y,z"| n1_1
-    n1_0 -->|"m_x,y,w"| n2_1
-    n1_1 -->|"m_x,z,w"| n2_1
-```
+> ![矢量示意图](./figures/tikz-824b1402c0.svg)
 >
 >
-> ```mermaid
-flowchart LR
-    n0_0["I ⊗ C_xy"]
-    n0_1["C_yy ⊗ C_xy"]
-    n1_1["C_xy   \endtikzcd   \qquad   \begintikzcd[column sep=2.0em, row sep=1.8em]     C_xy ⊗ I"]
-    n1_2["C_xy ⊗ C_xx"]
-    n2_1["C_xy"]
-    n2_2["·"]
-    n0_0 -->|"j_y ⊗ id"| n0_1
-    n0_0 -->|"λ"| n1_1
-    n0_1 -->|"m_x,y,y"| n1_1
-    n1_1 -->|"id ⊗ j_x"| n1_2
-    n1_1 -->|"\rho"| n2_2
-    n1_2 -->|"m_x,x,y"| n2_2
-```
+> ![矢量示意图](./figures/tikz-0826b60095.svg)
 
 当 $\mathcal{C}$ 只有一个对象时，定义 13.1 与第 12 章的内部幺半群对象（定义 12.2）完全重合：**单对象 $\mathcal{V}$-范畴就是 $\mathcal{V}$ 中的幺半群对象**。
 
@@ -53,21 +27,7 @@ flowchart LR
 >
 >
 >
-> ```mermaid
-flowchart LR
-    n0_0["C(x, y)"]
-    n0_1["I ⊗ C(x, y)"]
-    n0_2["D(Fy, Gy) ⊗ D(Fx, Fy)"]
-    n1_0["C(x, y) ⊗ I"]
-    n1_1["D(Gx, Gy) ⊗ D(Fx, Gx)"]
-    n1_2["D(Fx, Gy)"]
-    n0_0 -->|"λ^-1"| n0_1
-    n0_0 -->|"\rho^-1"| n1_0
-    n0_1 -->|"α_y ⊗ F_x,y"| n0_2
-    n0_2 -->|"m"| n1_2
-    n1_0 -->|"G_x,y ⊗ α_x"| n1_1
-    n1_1 -->|"m"| n1_2
-```
+> ![矢量示意图](./figures/tikz-e184026a49.svg)
 >
 >
 >
@@ -220,12 +180,7 @@ $$
 
 在**超弦图**中，这一规律表现为明确的几何符号规则：将两个奇态射方框（$|g|=|h|=\bar{1}$）错位滑过彼此的水平高度时，**必须附带负号 $(-1)$**；唯有偶态射可以无符号变化地自由滑动。
 
-```mermaid
-flowchart LR
-    L["左侧超弦图: (id ⊗ g) ∘ (h ⊗ id)<br/>奇态射 h 在左, 奇态射 g 在右"]
-    R["右侧超弦图: (h ⊗ id) ∘ (id ⊗ g)<br/>滑动奇态射越过彼此"]
-    L ---|"= (-1)^{|g||h|} = -1 (当 |g|=|h|=1)"| R
-```
+![矢量示意图](./figures/tikz-884bbe5230.svg)
 
 #### 例 13.12（超代数、奇偶移位函子与紧闭超迹）
 

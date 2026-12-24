@@ -63,44 +63,11 @@ $$
 \ell \circ (g \circ f) = (\ell \circ g) \circ f = (q \circ p) \circ f = q \circ (p \circ f) = q \circ (h \circ k) = (q \circ h) \circ k.
 $$
 
-```mermaid
-flowchart LR
-    n0_0["X"]
-    n0_1["Y"]
-    n1_1["Z"]
-    n0_0 -->|"f"| n0_1
-    n0_0 -->|"h"| n1_1
-    n0_1 -->|"g"| n1_1
-```
+![矢量示意图](./figures/tikz-426b790551.svg)
 
-```mermaid
-flowchart LR
-    n0_0["X"]
-    n0_1["Y"]
-    n1_0["A"]
-    n1_1["B"]
-    n0_0 -->|"f"| n0_1
-    n0_0 -->|"k"| n1_0
-    n0_1 -->|"h"| n1_1
-    n1_0 -->|"g"| n1_1
-```
+![矢量示意图](./figures/tikz-f2d0345f3b.svg)
 
-```mermaid
-flowchart LR
-    n0_0["X"]
-    n0_1["Y"]
-    n0_2["Z"]
-    n1_0["A"]
-    n1_1["B"]
-    n1_2["C"]
-    n0_0 -->|"f"| n0_1
-    n0_0 -->|"k"| n1_0
-    n0_1 -->|"g"| n0_2
-    n0_1 -->|"p"| n1_1
-    n0_2 -->|"\ell"| n1_2
-    n1_0 -->|"h"| n1_1
-    n1_1 -->|"q"| n1_2
-```
+![矢量示意图](./figures/tikz-1670106579.svg)
 
 > [!WARNING] 并非任意“函数族”都能组成范畴，且须注明所在范畴
 > 初学者常误以为随便挑一类带某种性质的函数就能构成范畴。然而，考虑 $\mathbb{R}$ 上的严格凸函数 $f(x) = x^2$ 与 $g(x) = x^2 - 1$：两者都是光滑严格凸函数，但它们的复合
@@ -151,10 +118,7 @@ flowchart LR
 >
 >   特别地，当 $G$ 为群时，$BG$ 是一个**单对象且每条态射皆可逆的范畴**。
 
-```mermaid
-flowchart LR
-    n0_0["\bullet"]
-```
+![矢量示意图](./figures/tikz-5501e9102d.svg)
 
   
   
@@ -206,25 +170,9 @@ flowchart LR
 >     逐分量定义复合 $(f', g') \circ (f, g) = (f' \circ f, g' \circ g)$ 与恒等态射 $\mathrm{id}_{(A,B)} = (\mathrm{id}_A, \mathrm{id}_B)$。
 > 3. **切片范畴**（Slice Categories）：固定对象 $c \in \mathcal{C}$。$c$ **之上的切片范畴** $\mathcal{C}/c$ 以余域为 $c$ 的态射 $f : x \to c$ 为对象，从 $f : x \to c$ 到 $g : y \to c$ 的态射是 $\mathcal{C}$ 中满足 $g \circ h = f$ 的态射 $h : x \to y$（即下方交换三角形）。对偶地，$c$ **之下的余切片范畴** $c/\mathcal{C}$ 以定义域为 $c$ 的态射 $f : c \to x$ 为对象。
 
-```mermaid
-flowchart LR
-    n0_0["x"]
-    n0_2["y"]
-    n1_1["c"]
-    n0_0 -->|"h"| n0_2
-    n0_0 -->|"f"| n1_1
-    n0_2 -->|"g"| n1_1
-```
+![矢量示意图](./figures/tikz-4610feaeed.svg)
 
-```mermaid
-flowchart LR
-    n0_1["c"]
-    n1_0["x"]
-    n1_2["y"]
-    n0_1 -->|"f"| n1_0
-    n0_1 -->|"g"| n1_2
-    n1_0 -->|"h"| n1_2
-```
+![矢量示意图](./figures/tikz-b99cb116b9.svg)
 
 ## 1.3 对偶原理：范畴论的元定理
 
@@ -333,25 +281,9 @@ $$
 
 单态射（$fh = fk \Rightarrow h = k$）与满态射（$hf = kf \Rightarrow h = k$）的测试图分别如下：
 
-```mermaid
-flowchart LR
-    n0_0["W"]
-    n0_1["X"]
-    n0_2["Y"]
-    n0_0 -->|"h"| n0_1
-    n0_0 -->|"k"| n0_1
-    n0_1 -->|"f"| n0_2
-```
+![矢量示意图](./figures/tikz-2e09babbff.svg)
 
-```mermaid
-flowchart LR
-    n0_0["X"]
-    n0_1["Y"]
-    n0_2["Z"]
-    n0_0 -->|"f"| n0_1
-    n0_1 -->|"h"| n0_2
-    n0_1 -->|"k"| n0_2
-```
+![矢量示意图](./figures/tikz-bc05a44322.svg)
 
 > [!IMPORTANT] 命题 1.17（单满态射的基本性质）
 > 在任意范畴 $\mathcal{C}$ 中：

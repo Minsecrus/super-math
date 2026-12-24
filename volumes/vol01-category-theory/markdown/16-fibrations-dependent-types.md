@@ -22,21 +22,7 @@
 >
 > 1. 称位于 $u = p(f) : I \to J$ 之上的态射 $f : X \to Y$ 为**（强）笛卡尔态射**（Cartesian morphism），如果对任意 $Z \in \mathcal{E}$、任意位于 $w = p(g) : K \to J$ 之上的态射 $g : Z \to Y$ 及满足 $u \circ v = w$ 的底态射 $v : K \to I$，存在**唯一**位于 $v$ 之上的态射 $h : Z \to X$ 使 $f \circ h = g$：
 >
-> ```mermaid
-flowchart LR
-    n0_0["Z"]
-    n1_0["X"]
-    n1_1["Y"]
-    n2_0["K"]
-    n3_0["I"]
-    n3_1["J"]
-    n0_0 -->|"g"| n1_1
-    n0_0 -.->|"∃!  h"| n1_0
-    n1_0 -->|"f"| n1_1
-    n2_0 -->|"w"| n3_1
-    n2_0 -->|"v"| n3_0
-    n3_0 -->|"u"| n3_1
-```
+> ![矢量示意图](./figures/tikz-da5dcedf8a.svg)
 >
 >     此时也称 $f$ 是 $u$ 在 $Y$ 处的**笛卡尔提升**（Cartesian lift）。
 > 2. 称 $p : \mathcal{E} \to \mathcal{B}$ 为**Grothendieck 纤维化**（fibration），如果对每个 $Y \in \operatorname{Ob}(\mathcal{E})$ 与每个底态射 $u : I \to p(Y)$，都存在 $u$ 在 $Y$ 处的笛卡尔提升。
@@ -73,23 +59,7 @@ flowchart LR
 
 **证明.** 考察交换方块 $(h, u) : (\alpha : A \to I) \to (\beta : B \to J)$：
   
-```mermaid
-flowchart LR
-    n0_0["C"]
-    n1_0["K"]
-    n1_1["A"]
-    n1_2["B"]
-    n2_1["I"]
-    n2_2["J"]
-    n0_0 -.->|"∃!  k"| n1_1
-    n0_0 -->|"γ"| n1_0
-    n0_0 -->|"g"| n1_2
-    n1_0 -->|"v"| n2_1
-    n1_1 -->|"h"| n1_2
-    n1_1 -->|"α"| n2_1
-    n1_2 -->|"β"| n2_2
-    n2_1 -->|"u"| n2_2
-```
+![矢量示意图](./figures/tikz-88a7866c46.svg)
 
   若该方块是拉回，任给 $\gamma : C \to K$、$(g, w) : \gamma \to \beta$ 与满足 $u \circ v = w$ 的 $v : K \to I$，有 $\beta \circ g = w \circ \gamma = u \circ (v \circ \gamma)$。由拉回泛性质存在唯一 $k : C \to A$ 使 $h \circ k = g$ 且 $\alpha \circ k = v \circ \gamma$，即 $(k, v) : \gamma \to \alpha$ 是唯一位于 $v$ 之上使 $(h, u) \circ (k, v) = (g, w)$ 的态射，故 $(h, u)$ 笛卡尔。
 
@@ -205,17 +175,7 @@ $$
 > $$
 > 3. **Beck–Chevalley 条件**：对 $\mathcal{B}$ 中任意拉回方块
 >
-> ```mermaid
-flowchart LR
-    n0_0["I'"]
-    n0_1["J'"]
-    n1_0["I"]
-    n1_1["J"]
-    n0_0 -->|"f'"| n0_1
-    n0_0 -->|"g'"| n1_0
-    n0_1 -->|"g"| n1_1
-    n1_0 -->|"f"| n1_1
-```
+> ![矢量示意图](./figures/tikz-b0b2fedd32.svg)
 >
 >     量词与重索引严格交换：
 >
@@ -302,17 +262,7 @@ $$
 
   **必要性（$\Rightarrow$）**：设每个 $\mathcal{C}/J$ 笛卡尔闭。给定 $f : I \to J$ 与 $g : A \to I$，视 $g : (f \circ g) \to f$ 为 $\mathcal{C}/J$ 中态射。在 $\mathcal{C}/J$ 中取指数函子 $(-)^f$ 得 $g^f : (f \circ g)^f \to f^f$，并把 $\mathrm{id}_f : 1_J \times_J f \to f$ 柯里化为 $\operatorname{curry}(\mathrm{id}_f) : 1_J \to f^f$。在 $\mathcal{C}/J$ 中作如下拉回方块定义 $\Pi_f(g)$：
   
-```mermaid
-flowchart LR
-    n0_0["Π_f(g)"]
-    n0_1["(f ∘ g)^f"]
-    n1_0["1_J"]
-    n1_1["f^f"]
-    n0_0 --> n0_1
-    n0_0 --> n1_0
-    n0_1 -->|"g^f"| n1_1
-    n1_0 -->|"curry(id_f)"| n1_1
-```
+![矢量示意图](./figures/tikz-da7019bacc.svg)
 
   对任意 $h \in \mathcal{C}/J$，态射 $h \to \Pi_f(g)$ 一一对应于满足 $g^f \circ \tilde{\alpha} = \operatorname{curry}(\mathrm{id}_f) \circ !_h$ 的 $\tilde{\alpha} : h \to (f \circ g)^f$；经反柯里化一一对应于满足 $g \circ \alpha = \pi_2 : h \times_J f \to f$ 的态射 $\alpha : h \times_J f \to (f \circ g)$——恰即 $\mathcal{C}/I$ 中的态射 $f^*(h) \to g$。上述双射自然，故 $f^* \dashv \Pi_f$。 $\blacksquare$
 

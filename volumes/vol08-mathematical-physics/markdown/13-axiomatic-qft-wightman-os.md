@@ -511,21 +511,7 @@ assert abs(cm_tl.imag + 0.5 * j0(m1 * np.sqrt(2.5 ** 2 - 0.5 ** 2))) < 2e-3
 > [!NOTE] 公理化量子场论的框架贯通与跨卷坐标
 > 本章串联起相对论量子场论从闵可夫斯基分布、欧氏测度到算子代数网的三大严格公理柱：
 >
-> ```mermaid
-flowchart LR
-    n0_0["Wightman 分布"]
-    n0_1["CPT / 自旋--统计"]
-    n0_2["Haag--Ruelle / LSZ"]
-    n1_0["OS 欧氏公理"]
-    n1_1["构造性 QFT（第~14 章）"]
-    n1_2["Haag--Kastler 网"]
-    n0_0 -->|"BHW 管域"| n0_1
-    n0_0 -->|"Wick 旋转"| n1_0
-    n0_1 -->|"质量隙"| n0_2
-    n1_0 -->|"OS 重构"| n0_0
-    n1_0 -->|"测度构造"| n1_1
-    n1_2 -->|"Reeh--Schlieder / BW"| n0_2
-```
+> ![矢量示意图](./figures/tikz-a2efa4f516.svg)
 >
 > 在全书体系中，这一架构与多个核心分支深度互文：(1) 算子值缓增分布与 Schwartz 核定理直接承接卷三·第 9 章，Haag–Kastler 代数网与 Tomita–Takesaki 模理论对接卷三·第 13、22 章；(2) Haag 定理与习题 13.5 以最尖锐的形式呈现了第 7 章 Stone–von Neumann 唯一性定理在无限自由度下的失效；(3) Bisognano–Wichmann 定理将 Rindler 楔区模流化为 Lorentz 助推，把 Unruh 热效应纳入第 10 章 KMS 平衡态的一般理论；(4) Osterwalder–Schrader 重构定理则为第 14 章构造性量子场论（$\phi^4_2,\phi^4_3$ 欧氏测度与重正化群）、第 15 章共形场论与顶点算子代数及第 16 章规范场论奠定了严格的公理底盘。
 

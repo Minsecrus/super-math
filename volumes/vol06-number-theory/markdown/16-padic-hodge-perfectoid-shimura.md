@@ -71,15 +71,7 @@ $$
 
 上述三方代数同构可概括为如下交换三角：
 
-```mermaid
-flowchart LR
-    n0_0["D(Z_p, O_L)  }']"]
-    n0_2["O_L[[T]]"]
-    n1_1["Λ(Z_p)  ↦ 1+T}']"]
-    n0_0 -->|"\sim A_μ(T)"| n0_2
-    n0_0 -->|"\sim"| n1_1
-    n1_1 -->|"\sim"| n0_2
-```
+![矢量示意图](./figures/tikz-45161dc7b8.svg)
 
 现在将这台测度机器用于 Riemann $\zeta$-函数与 Dirichlet $L$-函数的负整数特殊值。回忆 Bernoulli 数 $B_k \in {\mathbb{Q}}$ 由生成函数 $\frac{z}{e^z - 1} = \sum_{k=0}^\infty B_k \frac{z^k}{k!}$ 定义（$B_0 = 1, B_1 = -\frac{1}{2}, B_2 = \frac{1}{6}, B_4 = -\frac{1}{30}, B_6 = \frac{1}{42}$），其与 $\zeta$-函数负整数值的关系为 $\zeta(1-k) = -\frac{B_k}{k}$（$k \ge 1$）。对导子为 $N$ 的 Dirichlet 特征标 $\chi$，广义 Bernoulli 数 $B_{k,\chi}$ 由 $\sum_{a=1}^N \frac{\chi(a)\,z e^{az}}{e^{Nz}-1} = \sum_{k=0}^\infty B_{k,\chi}\frac{z^k}{k!}$ 给出，满足 $L(1-k, \chi) = -\frac{B_{k,\chi}}{k}$。对奇素数 $p$，乘法群典范分解为
 
@@ -332,23 +324,7 @@ $$
 
 四类周期环及其附加结构的层次关系由如下交换图刻画：
 
-```mermaid
-flowchart LR
-    n0_0["A_\inf"]
-    n0_1["A_cris"]
-    n0_2["B_cris"]
-    n0_3["B_st"]
-    n0_4["B_dR"]
-    n1_0["O_C_p"]
-    n1_4["B_HT"]
-    n0_0 --> n0_1
-    n0_0 -->|"\theta"| n1_0
-    n0_1 --> n0_2
-    n0_2 -->|"(φ)"| n0_3
-    n0_3 -->|"(φ, N)"| n0_4
-    n0_4 -->|"gr^\bullet"| n1_4
-    n1_0 --> n1_4
-```
+![矢量示意图](./figures/tikz-28e5c9a308.svg)
 
 对上述四个周期环 $B \in \{\mathbf{B}_{\mathrm{HT}}, \mathbf{B}_{\mathrm{dR}}, \mathbf{B}_{\mathrm{st}}, \mathbf{B}_{\mathrm{cris}}\}$（令 $E \coloneqq B^{G_K}$，分别为 $K, K, K_0, K_0$），任意有限维连续 $p$-进 Galois 表示 $V \in {\mathbf{Rep}}_{{\mathbb{Q}}_p}(G_K)$ 均可赋予 $E$-向量空间（附带相应的分次、滤过、$(\varphi, N)$ 结构）
 
@@ -481,22 +457,7 @@ $$
 
 钻石化与无限层 Shimura 簇的核心几何关系可归纳为如下交换图：
 
-```mermaid
-flowchart LR
-    n0_0["S_K^p K_p"]
-    n0_1["S_K^p"]
-    n0_2["F\ell_G,μ"]
-    n1_0["S_K^p K_p^\Diamond"]
-    n1_1["S_K^p^\Diamond"]
-    n1_2["F\ell_G,μ^\Diamond"]
-    n0_0 -->|"(-)^\Diamond"| n1_0
-    n0_1 -->|"pro-\'etale"| n0_0
-    n0_1 -->|"π_HT"| n0_2
-    n0_1 -->|"(-)^\Diamond"| n1_1
-    n0_2 -->|"(-)^\Diamond"| n1_2
-    n1_1 --> n1_0
-    n1_1 --> n1_2
-```
+![矢量示意图](./figures/tikz-e21b086954.svg)
 
 ## 16.4 计算镜像、常见误区与跨卷贯通
 

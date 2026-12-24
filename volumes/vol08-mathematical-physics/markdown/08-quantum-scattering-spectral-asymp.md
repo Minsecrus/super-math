@@ -540,20 +540,7 @@ assert rect_w.max() > 0.85
 > 3. **混淆量子遍历性（QE）与量子唯一遍历性（QUE），或超逾 Ehrenfest 时间外推 Egorov 定理**：QE 仅断言密度为 $1$ 的特征态子列等分布，体育场台球中的弹跳球疤痕例外子列并不违背 QE；而在正 Lyapunov 指数的混沌系统中，Egorov 近似误差随时间指数增长，仅在对数尺度的 Ehrenfest 时间 $t_E \sim \lambda_{\max}^{-1}\ln(1/\hbar)$ 内成立。
 
 > [!NOTE] 散射谱论、共振与半经典渐近的多维结构图谱
-> ```mermaid
-flowchart LR
-    n0_0["自由与交互演化  (H_0, H)"]
-    n0_1["S-矩阵 / Jost  f_\ell(k)"]
-    n0_2["共振极点 / Levinson"]
-    n1_0["经典流  \Phi^t"]
-    n1_1["Weyl 律 / BSM 量子化"]
-    n1_2["Gutzwiller 迹 / QE--QUE"]
-    n0_0 -->|"Ω_\pm / Enss"| n0_1
-    n0_0 -->|"\hbar→ 0"| n1_0
-    n0_1 -->|"解析延拓"| n0_2
-    n1_0 -->|"Op_\hbar^W / Egorov"| n1_1
-    n1_1 -->|"驻相 / 遍历"| n1_2
-```
+> ![矢量示意图](./figures/tikz-3490cbfd0e.svg)
 >
 > 本章在全书体系中起承上启下的枢纽作用：(1) 时变散射与 Mourre 正交换子理论直接建立在第 7 章自伴性、Kato–Rellich 与 HVZ 本质谱定理之上，而 Jost 函数与紧支势预解式亚纯延拓共同深化卷三·第 21 章短程散射共振分析；(2) 半经典 Weyl 量子化与 Egorov 演算是卷三·第 18 章微局部分析在量子动力学中的核心落点，并将第 1 章经典可积环面与混沌 Hamilton 流转译为可检验的量子谱结构；(3) Gutzwiller 周期轨道迹公式在常负曲率双曲曲面上退化为精确的 Selberg 迹公式，与量子唯一遍历性（QUE）一道接入卷六·第 11、13 章自守形式谱论与 $L$-函数解析数论前沿。
 

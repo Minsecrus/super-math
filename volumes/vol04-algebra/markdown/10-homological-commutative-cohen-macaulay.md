@@ -338,17 +338,7 @@ $$
 
   右端映射即 $K \otimes_{A/I} (M/IM) \to F \otimes_{A/I} (M/IM)$，由 $M/IM$ 的 $A/I$-平坦性它是单射，故 $\operatorname{Tor}_1^A(N, M) = 0$。对满足 $I^m N = 0$ 的任意 $A$-模 $N$，沿滤链 $0 = I^m N \subseteq I^{m-1}N \subseteq \cdots \subseteq N$ 对 $m$ 归纳即得 $\operatorname{Tor}_1^A(N, M) = 0$。现设 ${\mathfrak{a}} \subseteq A$ 为任意理想，记 $K_{\mathfrak{a}} \coloneqq \operatorname{ker}({\mathfrak{a}} \otimes_A M \to M)$。对任意 $n \ge 1$，由 Artin–Rees 引理（引理 9.46）存在 $m \ge n$ 使 ${\mathfrak{a}} \cap I^m \subseteq I^n {\mathfrak{a}}$。对短正合列 $0 \to {\mathfrak{a}}/({\mathfrak{a}} \cap I^m) \to A/I^m \to A/({\mathfrak{a}} + I^m) \to 0$ 取 $- \otimes_A M$，由 $\operatorname{Tor}_1^A(A/({\mathfrak{a}} + I^m), M) = 0$ 知 $({\mathfrak{a}}/({\mathfrak{a}} \cap I^m)) \otimes_A M \to M/I^m M$ 为单射。于是在交换图
   
-```mermaid
-flowchart LR
-    n0_0["\mathfraka ⊗_A M"]
-    n0_1["M"]
-    n1_0["(\mathfraka/(\mathfraka \cap I^m)) ⊗_A M"]
-    n1_1["M/I^m M"]
-    n0_0 --> n0_1
-    n0_0 --> n1_0
-    n0_1 --> n1_1
-    n1_0 --> n1_1
-```
+![矢量示意图](./figures/tikz-3c249eab1f.svg)
 
   中，$K_{\mathfrak{a}}$ 落在左竖箭头的核内，后者由右正合性等于 $({\mathfrak{a}} \cap I^m) \otimes_A M$ 在 ${\mathfrak{a}} \otimes_A M$ 中的像，含于 $I^n({\mathfrak{a}} \otimes_A M)$。由于 ${\mathfrak{a}}$ 有限生成，${\mathfrak{a}} \otimes_A M$ 是有限生成 $B$-模，且 $IB \subseteq {\mathfrak{n}}$，由 Krull 交定理（定理 9.47）得 $K_{\mathfrak{a}} \subseteq \bigcap_{n \ge 1} I^n({\mathfrak{a}} \otimes_A M) = 0$。由平坦性的理想判据，$M$ 是平坦 $A$-模。
 
@@ -356,28 +346,7 @@ flowchart LR
 
   (4)$\Rightarrow$(3)：固定 $n \ge 1$，记 $A_n \coloneqq A/I^n$、$M_n \coloneqq M/I^n M$、$J_k \coloneqq I^k/I^n$，需证对一切 $A_n$-模 $N$ 有 $\operatorname{Tor}_1^{A_n}(N, M_n) = 0$。与 (2)$\Rightarrow$(1) 相同，沿 $I^k N$ 滤链只需验证 $N$ 为 $A/I$-模，进而只需验证 $\operatorname{Tor}_1^{A_n}(A/I, M_n) = 0$，它等价于典范满射 $J_1 \otimes_{A_n} M_n \to I M_n$ 为单射。对 $k = n-1, n-2, \dots, 1$ 作递降归纳证明 $\alpha_k \colon J_k \otimes_{A_n} M_n \to I^k M_n$ 为单射：$k = n - 1$ 即由 (4) 给出的同构 $\operatorname{gr}^{n-1}_I(A) \otimes_{A/I} M_1 \xrightarrow{\sim} \operatorname{gr}^{n-1}_I(M)$；一般步考察交换图（顶行张量均在 $A_n$ 上，右列张量在 $A/I$ 上，且 $I^k M_n/I^{k+1}M_n \cong \operatorname{gr}^k_I(M)$）：
   
-```mermaid
-flowchart LR
-    n0_1["J_k+1\!⊗\! M_n"]
-    n0_2["J_k\!⊗\! M_n"]
-    n0_3["gr^k_I(A)\!⊗\! M_1"]
-    n0_4["0"]
-    n1_0["0"]
-    n1_1["I^k+1 M_n"]
-    n1_2["I^k M_n"]
-    n1_3["gr^k_I(M)"]
-    n1_4["0"]
-    n0_1 --> n0_2
-    n0_1 -->|"α_k+1"| n1_1
-    n0_2 --> n0_3
-    n0_2 -->|"α_k"| n1_2
-    n0_3 --> n0_4
-    n0_3 -->|"\sim"| n1_3
-    n1_0 --> n1_1
-    n1_1 --> n1_2
-    n1_2 --> n1_3
-    n1_3 --> n1_4
-```
+![矢量示意图](./figures/tikz-8539757e47.svg)
 
   其中两行均正合。若 $\alpha_k(u) = 0$，则 $u$ 在右端像为零，故来自某 $v \in J_{k+1} \otimes_{A_n} M_n$；此时 $\alpha_{k+1}(v) = 0$，由归纳假设 $v = 0$，从而 $u = 0$。取 $k = 1$ 即得结论。末句因 $A/{\mathfrak{m}} = \kappa$ 为域，任何 $\kappa$-模自动平坦。 $\blacksquare$
 

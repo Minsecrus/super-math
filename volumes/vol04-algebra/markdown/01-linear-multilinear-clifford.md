@@ -450,15 +450,7 @@ $s(q)$ 与正交基的选取无关（可由 Witt 链等价验证，或由 $c(q)$
 > [!NOTE] 定义 1.46（张量积）
 > $R$-模 $M, N$ 的**张量积**（tensor product）是一个 $R$-模 $M \otimes_R N$ 连同双线性映射 $\otimes\colon M \times N \to M \otimes_R N$，使任一双线性映射 $\beta\colon M \times N \to P$ 唯一地经线性映射 $L$ 分解：
 >
-> ```mermaid
-flowchart LR
-    n0_0["M × N"]
-    n0_1["M ⊗_R N"]
-    n1_1["P"]
-    n0_0 -->|"⊗"| n0_1
-    n0_0 -->|"β"| n1_1
-    n0_1 -->|"∃!  L"| n1_1
-```
+> ![矢量示意图](./figures/tikz-f0be76020d.svg)
 
 由泛性质的一般论证（卷一·第 2 章），张量积若存在则在唯一同构下唯一。构造：在以集合 $M \times N$ 为基的自由模 $F$ 中，取由 $(m + m', n) - (m, n) - (m', n)$、$(m, n + n') - (m, n) - (m, n')$、$(rm, n) - r(m, n)$、$(m, rn) - r(m,n)$ 生成的子模 $D$，令 $M \otimes_R N = F/D$，$m \otimes n$ 为 $(m, n)$ 的像。$\beta$ 在 $F$ 上的线性延拓零化 $D$，从而下降到 $F/D$；因 $\{m \otimes n\}$ 张成 $F/D$，下降映射唯一。形如 $m \otimes n$ 的元素称为**纯张量**（pure tensor）；一般元素只是纯张量之和。
 

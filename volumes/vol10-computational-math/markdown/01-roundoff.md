@@ -318,15 +318,7 @@ $$
 
 从微分几何观点（卷五·第 1 章）看，前向模式实现的是切映射推前 $\mathrm{d} f_x:T_x{\mathbb{R}}^n\to T_{f(x)}{\mathbb{R}}^m$，反向模式实现的则是余切映射拉回 $\mathrm{d} f_x^*: T_{f(x)}^*{\mathbb{R}}^m\to T_x^*{\mathbb{R}}^n$，二者通过自然配对构成线性伴随对偶：
 
-```mermaid
-flowchart LR
-    n0_0["T_xR^n"]
-    n0_1["T_yR^m"]
-    n1_0["T_x^*R^n"]
-    n1_1["T_y^*R^m"]
-    n0_0 -->|"JVP:  J_f(x)"| n0_1
-    n1_1 -->|"VJP:  J_f(x)^T"| n1_0
-```
+![矢量示意图](./figures/tikz-2490691cb3.svg)
 
 > [!IMPORTANT] 命题 1.11（前向/反向模式精确性、点积检验与 Hessian 向量积）
 > 在定义 1.10 的计算图设定下（所有原语 $\varphi_k$ 在求值点邻域 $C^1$）：

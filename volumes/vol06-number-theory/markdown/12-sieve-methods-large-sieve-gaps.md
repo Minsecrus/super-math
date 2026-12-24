@@ -480,18 +480,7 @@ $$
 
 当 $MN \asymp x$ 且 $M, N$ 介于合理双线性区间时，$Q$ 最高可取至 $x^{1/2} / (\ln x)^B$ 而不失主项节省，直接确立素数在等差数列中的无条件平均分布水平 $\theta = 1/2$。上述从加性对偶到乘性分布的传递结构可归纳为如下交换图：
 
-```mermaid
-flowchart LR
-    n0_0["\ell^2([N])"]
-    n0_1["\ell^2(X_Q)"]
-    n1_0["\bigoplus_q ≤ Q \ell^2(\widehat(Z/qZ)^×^*)"]
-    n1_1["II 型和 \Longrightarrow BV (\theta = 1/2)"]
-    n0_0 -->|"T (指数和)"| n0_1
-    n0_0 -->|"原特征投影"| n1_0
-    n0_1 -->|"T^* (对偶)"| n0_0
-    n0_1 -->|"Gauss 和 \tau(\overline\chi)"| n1_1
-    n1_0 -->|"Cauchy--Schwarz"| n1_1
-```
+![矢量示意图](./figures/tikz-e5a185a5ac.svg)
 
 此外，Montgomery–Vaughan 经加权改进 (12.12) 还可完全消除推论 12.7 中的 $o(1)$ 项，对一切 $1 \le q < x$ 给出精确无渐近误差的 Brun–Titchmarsh 界 $\pi(x; q, a) \le \frac{2x}{\varphi(q)\ln(x/q)}$。
 

@@ -103,13 +103,7 @@ $$
 
 调用**卷一·第 3 章**的范畴等价语言，交换 Gelfand–Naimark 定理给出了代数与拓扑之间的**逆变范畴等价**（记 $\mathbf{CommC^*_1}$ 为交换幺 $C^*$-代数与保单位 $*$-同态范畴，并纳入退化零代数 $\{0\}$ 作为终对象，其中 $1 = 0$、$\Delta(\{0\}) = \emptyset$，以与始对象 $\emptyset \in \mathbf{cHaus}$ 对应）：
 
-```mermaid
-flowchart LR
-    n0_0["CommC^*_1^op"]
-    n0_1["cHaus"]
-    n0_0 -->|"Δ"| n0_1
-    n0_1 -->|"C(-)"| n0_0
-```
+![矢量示意图](./figures/tikz-92bee0dd27.svg)
 
 其中紧 Hausdorff 空间上的连续映射 $\phi : K_1 \to K_2$ 精确对应拉回 $*$-同态 $\phi^* : C(K_2) \to C(K_1)$，而空集 $\emptyset$ 对应零代数 $\{0\}$、单点空间对应 $\mathbb{C}$、闭子集对应闭理想商、开子集 $U \subseteq K$ 对应闭理想 $C_0(U) \trianglelefteq C(K)$；特别地，局部紧 Hausdorff 空间的稠密开嵌入即紧化对应于本质理想及其单位化扩张，这构成了非交换几何的出发点。
 

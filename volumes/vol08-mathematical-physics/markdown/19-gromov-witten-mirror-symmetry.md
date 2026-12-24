@@ -24,14 +24,7 @@ $$
 
 当一列光滑伪全纯映射 $u_k \colon \Sigma \to X$ 的能量梯度在某点发散时，经尺度重标会在目标空间中“吹出”若干有理球面 $\mathbb{CP}^1$（**泡泡**（bubbling）），源曲线亦可沿闭测地线收缩形成节点。Gromov 紧性定理表明，补入节点曲线与泡泡树后所得的 $\overline{{\mathcal{M}}}_{g,n}(X,\beta)$ 是紧致 Hausdorff 轨形空间（代数几何中的真 Deligne–Mumford 叠），其上配有第 $i$ 个标记点的**赋值态射**（evaluation map）$\operatorname{ev}_i(C,\mathbf{p},u) \coloneqq u(p_i)$ 与（当 $2g-2+n>0$ 时的）**遗忘稳定化态射**（stabilization map）$\pi$：
 
-```mermaid
-flowchart LR
-    n0_0["\overlineM_g,n(X,β)"]
-    n0_1["X^n"]
-    n1_0["\overlineM_g,n"]
-    n0_0 -->|"ev"| n0_1
-    n0_0 -->|"π"| n1_0
-```
+![矢量示意图](./figures/tikz-774ac2b135.svg)
 
 其中 $\operatorname{ev} \coloneqq (\operatorname{ev}_1,\dots,\operatorname{ev}_n)$。
 
@@ -627,22 +620,7 @@ assert [inst[d] for d in range(1, 5)] == [2875, 609250, 317206375, 242467530000]
 > [!NOTE] 镜像对称的四重等价网与全卷跨学科收束
 > 从二维拓扑场论到高阶范畴等价，镜像对称把辛几何、代数几何与数学物理编织成如下对偶图景：
 >
-> ```mermaid
-flowchart LR
-    n0_0["A-型扭曲  σ-模型"]
-    n0_1["B-型扭曲  σ-模型"]
-    n1_0["GW /  QH^*(X) / WDVV"]
-    n1_1["Picard--Fuchs / Jac(W)"]
-    n2_0["D^πFuk(X, ω_C)"]
-    n2_1["D^bCoh(X^\vee) / MF(W)"]
-    n0_0 -->|"镜像外自同构"| n0_1
-    n0_0 -->|"局域化"| n1_0
-    n0_1 -->|"Hodge 变分"| n1_1
-    n1_0 -->|"镜像映射  I ≤ftrightarrow J"| n1_1
-    n1_0 -->|"开弦提升"| n2_0
-    n1_1 -->|"开弦提升"| n2_1
-    n2_0 -->|"Kontsevich HMS"| n2_1
-```
+> ![矢量示意图](./figures/tikz-65a05eb0aa.svg)
 >
 > 跨卷坐标与全卷收束：(1) 虚基本类的完美障碍理论直接调用卷四·第 21 章的导出概形与余切复形，Dubrovin 平坦联络则回响本卷第 2 章可积系统零曲率结构；(2) Calabi–Yau 几何与 Fukaya $A_\infty$-范畴承接卷五·第 18 章与第 21 章，B-侧凝聚层导出范畴衔接卷一·第 17 章三角范畴与导出函子；(3) A/B-型拓扑扭曲与超对称局域化紧扣本卷第 15 章二维共形场论、第 17 章 Witten–Morse 理论以及第 18 章拓扑量子场论，形成现代数学物理的核心汇流点。
 

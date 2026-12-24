@@ -93,29 +93,9 @@ $$
 
 从而配对 $\langle a, b \rangle = \varepsilon(ab)$ 非退化，且 $A$ 自动为有限维。Frobenius 关系 (18.2) 的交换图表述如下：
 
-```mermaid
-flowchart LR
-    n0_0["A ⊗ A"]
-    n0_1["A ⊗ A ⊗ A"]
-    n1_0["A"]
-    n1_1["A ⊗ A"]
-    n0_0 -->|"id_A ⊗ Δ"| n0_1
-    n0_0 -->|"μ"| n1_0
-    n0_1 -->|"μ ⊗ id_A"| n1_1
-    n1_0 -->|"Δ"| n1_1
-```
+![矢量示意图](./figures/tikz-95d8f9e6a4.svg)
 
-```mermaid
-flowchart LR
-    n0_0["A ⊗ A"]
-    n0_1["A ⊗ A ⊗ A"]
-    n1_0["A"]
-    n1_1["A ⊗ A"]
-    n0_0 -->|"Δ ⊗ id_A"| n0_1
-    n0_0 -->|"μ"| n1_0
-    n0_1 -->|"id_A ⊗ μ"| n1_1
-    n1_0 -->|"Δ"| n1_1
-```
+![矢量示意图](./figures/tikz-60b34cd0ad.svg)
 
 > [!IMPORTANT] 定理 18.4（2D TQFT 的 Frobenius 代数分类）
 > 评估函子 $\mathrm{Ev}_{S^1} : Z \mapsto Z(S^1)$ 给出群胚等价
@@ -573,22 +553,7 @@ $$
 
 式 (18.28)–(18.29) 揭示了不同维度 TQFT 之间的统一结构：当 $n = 1$ 时，$\mathrm{SO}(1) = \{1\}$，配边假说退化为有限维向量空间对偶分类（习题 18.5）；当 $n = 2$、$\mathcal{C} = \mathbf{Alg}_{\mathbb{C}}$ 时，$\mathrm{SO}(2)$ 同伦不动点结构把 $2$-可对偶半单代数 $B$ 装备上对称强可分 Frobenius 迹，对应命题 18.6 的状态和模型，且其圆周值 $Z(S^1) = \mathrm{HH}_0(B) \cong Z(B)$ 为半单交换 Frobenius 代数；当 $n = 3$ 时，球面融合范畴 $\mathcal{F}$ 作为 Fusion $3$-范畴中的 $3$-可对偶对象经 Drinfeld 中心生成 Turaev–Viro 理论。各核心数学结构之间的桥梁汇于如下交换图：
 
-```mermaid
-flowchart LR
-    n0_0["Bord_3^or"]
-    n0_1["MTC C"]
-    n0_2["手征 WZW / VOA"]
-    n1_0["Bord_3,2,1,0^fr"]
-    n1_1["K_0(C)⊗ C"]
-    n1_2["纽结与 3-流形不变量"]
-    n0_0 -->|"Chern--Simons"| n0_1
-    n0_0 -->|"扩展至点"| n1_0
-    n0_1 -->|"体--边对应"| n0_2
-    n0_1 -->|"Verlinde  /  S^1 约化"| n1_1
-    n0_2 -->|"模  S, T 特征标"| n1_2
-    n1_0 -->|"配边假说"| n1_1
-    n1_1 -->|"RT 手术 / Jones"| n1_2
-```
+![矢量示意图](./figures/tikz-c965910332.svg)
 
 ### 18.4.2 紧李群规范 TQFT 与三维凝聚态拓扑序
 

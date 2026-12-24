@@ -395,16 +395,7 @@ $$
 
 由乘积测度出发，沿“指示函数 $\to$ 简单函数 $\to$ 非负可测函数 $\to$ $L^1$ 函数”的标准逼近路径，即可得到重积分换序的基本定理：
 
-```mermaid
-flowchart LR
-    n0_0["1_E"]
-    n0_1["简单函数  φ"]
-    n0_2["f ≥ 0 （Tonelli）"]
-    n0_3["f ∈ L^1 （Fubini）"]
-    n0_0 -->|"线性性"| n0_1
-    n0_1 -->|"MCT"| n0_2
-    n0_2 -->|"f=f^+-f^-"| n0_3
-```
+![矢量示意图](./figures/tikz-5e229edf86.svg)
 
 > [!IMPORTANT] 定理 4.19（Tonelli 与 Fubini 换序定理）
 > 设 $(X, \mathcal{F}_1, \mu)$ 与 $(Y, \mathcal{F}_2, \nu)$ 为 $\sigma$-有限测度空间，$f : X \times Y \to [-\infty, \infty]$ 为 $\mathcal{F}_1 \otimes \mathcal{F}_2$-可测函数。

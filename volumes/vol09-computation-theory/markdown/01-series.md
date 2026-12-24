@@ -379,17 +379,7 @@ $$
 
 从结构视角看，P\'olya 定理可概括为权函数空间上的交换图：由颜色权 $w\in R^C$ 先诱导轨道权 $\overline{W}\in R^{C^D/G}$（$\overline{W}(\mathcal{O})\coloneqq W(f)$，$f\in\mathcal{O}$）再对全部轨道求和，与先计算幂和元组 $(p_1,\dots,p_n)\in R^n$ 再代入轮换指标多项式 $Z_G$ 在 $R$ 中严格相等：
 
-```mermaid
-flowchart LR
-    n0_0["R^C"]
-    n0_1["R^C^D/G"]
-    n1_0["R^n"]
-    n1_1["R"]
-    n0_0 -->|"w↦ \overlineW"| n0_1
-    n0_0 -->|"w↦ (p_1,\dots,p_n)"| n1_0
-    n0_1 -->|"\sum_O\in C^D/G"| n1_1
-    n1_0 -->|"Z_G"| n1_1
-```
+![矢量示意图](./figures/tikz-cee7f209ca.svg)
 
 #### 例 1.18（颈链、手链与正方体着色的精确计数）
 

@@ -9,9 +9,11 @@ const root = new URL('https://minsecrus.github.io/super-math/')
 const read = (file) => fs.readFileSync(path.join(dist, file), 'utf8')
 const ids = new Map()
 const links = []
+const images = []
 const pairs = new Map()
 const errors = []
 const pdfs = new Set()
+const svgs = new Set()
 let math = 0
 let answers = 0
 let exercises = 0
@@ -24,14 +26,18 @@ function collect(dir) {
     const html = read(file)
     // Vue SSR 有时只记录组件异常并继续构建。逐页检查实际正文和标题。
     if (file !== '404.html' && !html.includes('<h1')) errors.push(`${file} 缺少页面标题`)
-    if (/katex-error|@@SM_(?:MATH|CODE|ICODE)_\d+@@|\\IfFileExists\{chapters/.test(html)) {
-      errors.push(`${file} 仍有渲染错误或未展开的标记`)
+    if (/katex-error|@@SM_(?:MATH|CODE|ICODE)_\d+@@|\\IfFileExists\{chapters|本处矢量示意图详见配套 PDF 版本/.test(html)) {
+      errors.push(`${file} 仍有渲染错误、占位提示或未展开的标记`)
     }
     math += (html.match(/class="katex"/g) || []).length
     ids.set(file, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])))
     for (const [, href] of html.matchAll(/<a\s[^>]*?\bhref="([^"]+)"/g)) {
       if (/^(?:[a-z]+:|\/\/)/i.test(href)) continue
       links.push({ file, href })
+    }
+    for (const [, src] of html.matchAll(/<img\s[^>]*?\bsrc="([^"]+)"/g)) {
+      if (/^(?:[a-z]+:|\/\/)/i.test(src)) continue
+      images.push({ file, src })
     }
   }
 }
@@ -65,6 +71,25 @@ for (const { file, href } of links) {
   }
   if (target !== file && /^answer-\d+$/.test(hash)) answers++
   if (target !== file && /^exercise-\d+$/.test(hash)) exercises++
+}
+
+for (const { file, src } of images) {
+  const url = new URL(src, new URL(file, root))
+  if (!url.pathname.startsWith(root.pathname)) {
+    errors.push(`${file} → ${src}（图片路径缺少 Pages 前缀）`)
+    continue
+  }
+  const target = decodeURIComponent(url.pathname.slice(root.pathname.length))
+  const full = path.join(dist, target)
+  if (!fs.existsSync(full)) {
+    errors.push(`${file} → ${src}（图片文件不存在）`)
+    continue
+  }
+  if (target.endsWith('.svg') && !svgs.has(target)) {
+    const body = fs.readFileSync(full, 'utf8')
+    if (!body.includes('<svg')) errors.push(`${file} → ${src}（SVG 文件损坏）`)
+    svgs.add(target)
+  }
 }
 
 const chapters = [...ids.keys()].filter((file) => /^vol\d{2}\/(?!00)\d\d-.*\.html$/.test(file))
@@ -110,4 +135,4 @@ if (errors.length) {
   console.error(errors.slice(0, 30).join('\n'))
   throw new Error(`发布检查发现 ${errors.length} 处错误`)
 }
-console.log(`[check-site] ${ids.size} 页，${links.length} 个站内链接，${pdfs.size} 份 PDF，${math} 个公式，${exercises} 组习题与解答双向链接`)
+console.log(`[check-site] ${ids.size} 页，${links.length} 个站内链接，${images.length} 处矢量图引用（${svgs.size} 份独立 SVG），${pdfs.size} 份 PDF，${math} 个公式，${exercises} 组习题与解答双向链接`)

@@ -339,17 +339,7 @@ $F(X)$ 模去全体平方生成的子群后同构于以 $X$ 为基的 ${\mathbb{
 >
 >   它是 ${\mathbf{Grp}}$ 中图表 $G_1 \leftarrow H \to G_2$ 的推出。设 $H \le G$，$\phi \colon H \hookrightarrow G$ 为单同态，**HNN 扩张**（HNN extension）定义为 $G *_\phi = \langle G, t \mid tht^{-1} = \phi(h),\ h \in H\rangle$。
 
-```mermaid
-flowchart LR
-    n0_0["H"]
-    n0_1["G_1"]
-    n1_0["G_2"]
-    n1_1["G_1 *_H G_2"]
-    n0_0 -->|"ι_1"| n0_1
-    n0_0 -->|"ι_2"| n1_0
-    n0_1 --> n1_1
-    n1_0 --> n1_1
-```
+![矢量示意图](./figures/tikz-d8b02044c9.svg)
 
 同一商群公式在 $\iota_i$ 不单时也给出 ${\mathbf{Grp}}$ 中的推出。Seifert–van Kampen 定理（卷五·第 9 章）断言：若空间 $X$ 是道路连通开集 $U, V$ 之并且 $U \cap V$ 道路连通，取基点 $x_0 \in U \cap V$，则 $\pi_1(X) \cong \pi_1(U) *_{\pi_1(U \cap V)} \pi_1(V)$（这里的推出不要求两个映射单）。类似地，若道路连通子空间 $A, B \subseteq Y$ 的包含映射诱导基本群的单射，$f \colon A \to B$ 为同胚，把柱面 $A \times [0, 1]$ 的两端分别沿包含映射与 $f$ 粘到道路连通空间 $Y$ 上，则（适当选取基点与连接道路后）所得空间的基本群是 $\pi_1(Y)$ 关于 $f_*$ 的 HNN 扩张。下面的正规形式定理在两个映射都单时给出推出中元素的具体描述。
 

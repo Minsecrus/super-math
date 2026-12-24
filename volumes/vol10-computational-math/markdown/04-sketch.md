@@ -170,18 +170,7 @@ $$
 
 两阶段随机化 SVD 的数据流与维数压缩过程可概括为如下近似分解图（左-底-右路径复合给出 $\widehat{A}_k = Q(\widetilde{U}_k\widetilde{U}_k^T)B = Q\widetilde{U}_k\Sigma_k V_k^T \approx A$）：
 
-```mermaid
-flowchart LR
-    n0_0["R^n"]
-    n0_1["R^m"]
-    n1_0["R^\ell"]
-    n1_1["R^\ell"]
-    n0_0 -->|"A"| n0_1
-    n0_0 -->|"B = Q^T A"| n1_0
-    n0_1 -->|"Q^T"| n1_1
-    n1_0 -->|"\widetildeU_k\widetildeU_k^T 截断"| n1_1
-    n1_1 -->|"Q"| n0_1
-```
+![矢量示意图](./figures/tikz-5f44fc450d.svg)
 
 #### 例 4.5（无矩阵 Hutchinson 迹估计与平滑器有效自由度）
 

@@ -77,17 +77,7 @@ $$
 >
 > 附带投影 $\tilde f(a, e) = e$，使左方图表交换并在每条纤维 $(f^*E)_a = \{a\}\times E_{f(a)} \xrightarrow{\sim} E_{f(a)}$ 上为线性同构：
 >
-> ```mermaid
-flowchart LR
-    n0_0["f^*E"]
-    n0_1["E"]
-    n1_0["A"]
-    n1_1["B"]
-    n0_0 -->|"\tilde f"| n0_1
-    n0_0 -->|"π'"| n1_0
-    n0_1 -->|"π"| n1_1
-    n1_0 -->|"f"| n1_1
-```
+> ![矢量示意图](./figures/tikz-da32126dd0.svg)
 >
 > 若 $\{g_{\alpha\beta}\}$ 为 $E$ 在覆盖 $\{U_\alpha\}$ 上的过渡函数，则 $\{g_{\alpha\beta}\circ f\}$ 恰为 $f^*E$ 在覆盖 $\{f^{-1}(U_\alpha)\}$ 上的过渡函数。
 

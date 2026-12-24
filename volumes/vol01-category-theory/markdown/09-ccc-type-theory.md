@@ -21,15 +21,7 @@
 > 1. $\mathcal{C}$ 具有所有有限积（即存在终对象 $1$，且任意两对象 $A, B$ 均有二元积 $A \times B$ 及投影 $\pi_1, \pi_2$）；
 > 2. 对任意对象 $A, B \in \mathcal{C}$，存在一个**指数对象**（exponential object，亦称内部 Hom） $B^A$（亦记作 $[A \to B]$ 或 $A \Rightarrow B$）以及**求值态射**（evaluation） $\operatorname{ev}_{A,B} \colon B^A \times A \to B$，满足如下泛性质：对任意对象 $C \in \mathcal{C}$ 及任意态射 $f \colon C \times A \to B$，存在**唯一**态射 $\lambda f = \operatorname{curry}(f) \colon C \to B^A$ 使得下图交换：
 >
-> ```mermaid
-flowchart LR
-    n0_0["C × A"]
-    n0_1["B^A × A"]
-    n1_1["B"]
-    n0_0 -.->|"∃! λ f × id_A"| n0_1
-    n0_0 -->|"f"| n1_1
-    n0_1 -->|"ev_A,B"| n1_1
-```
+> ![矢量示意图](./figures/tikz-8398ac247e.svg)
 >
 > 用伴随函子的语言等价地表述：$\mathcal{C}$ 具有有限积，且对每个对象 $A \in \mathcal{C}$，乘积自函子 $(- \times A) \colon \mathcal{C} \to \mathcal{C}$ 存在右伴随 $(-)^A \colon \mathcal{C} \to \mathcal{C}$：
 >

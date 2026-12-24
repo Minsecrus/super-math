@@ -170,30 +170,7 @@ $$
 
 （其中简记 $H^i(K, M) \coloneqq H^i(G_K, M)$）。此处 $H^1(K, E[m])$ 一般仍是无限群（例如当 $E[2] \subseteq E(K)$ 时，$H^1(K, E[2]) \cong (K^\times/(K^\times)^2)^2$ 无限维），无法直接推出 $E(K)/mE(K)$ 有限。解决办法是引入对全部局部完备化 $K_v$（$v \in M_K$）的限制态射，形成如下全局–局部交换图：
 
-```mermaid
-flowchart LR
-    n0_0["0"]
-    n0_1["E(K)/mE(K)"]
-    n0_2["H^1(K, E[m])"]
-    n0_3["H^1(K, E)[m]"]
-    n0_4["0"]
-    n1_0["0"]
-    n1_1["\prod\limits_v E(K_v)/mE(K_v)"]
-    n1_2["\prod\limits_v H^1(K_v, E[m])"]
-    n1_3["\prod\limits_v H^1(K_v, E)[m]"]
-    n1_4["0"]
-    n0_0 --> n0_1
-    n0_1 -->|"δ"| n0_2
-    n0_1 --> n1_1
-    n0_2 --> n0_3
-    n0_2 -->|"loc"| n1_2
-    n0_3 --> n0_4
-    n0_3 -->|"loc'"| n1_3
-    n1_0 --> n1_1
-    n1_1 -->|"\prod δ_v"| n1_2
-    n1_2 --> n1_3
-    n1_3 --> n1_4
-```
+![矢量示意图](./figures/tikz-bbfd2934bd.svg)
 
 > [!NOTE] 定义 14.8（$m$-Selmer 群与 Tate–Shafarevich 群）
 > 利用上述交换图，定义 $E/K$ 的**$m$-Selmer 群**（$m$-Selmer group）与 **Tate–Shafarevich 群**（Tate–Shafarevich group）分别为：
@@ -298,18 +275,7 @@ $$
 
 **Parshin 覆叠构造与向 Shafarevich 猜想的化归。**对 $C/K$（$g \ge 2$），**Parshin 构造**将每个有理点 $P \in C(K)$ 映至一个仅在 $P$ 上方分歧的有限覆叠 $\pi_P : C_P \to C_L$，使全部 $C_P$ 定义在同一个有限扩张 $L/K$ 上、具一致有界的亏格 $g' \ge 2$，且在统一有限位集 $S' \subset M_L$ 外处处好约化（实现方式是将 $C \hookrightarrow J(C)$ 拉回乘 $2$ 覆叠后再作仅在 $P$ 处单分歧的二次覆叠，并用 Chevalley–Weil 与 Hermite–Minkowski 定理锁死公共域 $L$ 与坏位集 $S'$）。由 de Franchis 有限性定理，同一同构类 $[C_P]$ 至多来自有限个点 $P \in C(K)$。于是 Mordell 猜想化归为 **Shafarevich 猜想**（给定 $L, S', g' \ge 2$，在 $S'$ 外好约化的亏格 $g'$ 曲线仅有限个同构类），再由 Torelli 定理化归为主极化 Abel 簇同构类的有限性：
 
-```mermaid
-flowchart LR
-    n0_0["Faltings 高度有界"]
-    n0_1["同源类内同构类有限"]
-    n1_0["Tate 同态猜想 + 半单性"]
-    n1_1["Shafarevich 猜想"]
-    n1_2["Mordell 猜想"]
-    n0_0 ==> n0_1
-    n0_1 ==> n1_1
-    n1_0 ==> n1_1
-    n1_1 ==>|"Parshin"| n1_2
-```
+![矢量示意图](./figures/tikz-3797eb2bad.svg)
 
 > [!IMPORTANT] 定理 14.15（Faltings 同源高度比较与 Tate 同态定理）
 > 设 $A, B$ 为数域 $K$ 上的 $g$ 维 Abel 簇，取使 $A$ 具半稳定 Néron 模型 $\mathcal{A}/{\mathcal{O}}_K$ 的有限扩张 $L/K$，定义 **Faltings 模高度** $h_F(A) \coloneqq \frac{1}{[L:{\mathbb{Q}}]}\widehat{\deg}(\omega_{\mathcal{A}/{\mathcal{O}}_L})$（其中 $\omega_{\mathcal{A}/{\mathcal{O}}_L} = e^* \Omega^g_{\mathcal{A}/{\mathcal{O}}_L}$ 配以自然 $L^2$ Hermite 度量）。则：

@@ -309,15 +309,7 @@ $$
 > [!IMPORTANT] 定理 21.12（Seidel 正合三角与拉格朗日手术）
 > 设 $S \subset (M, \omega)$ 为 Lagrangian 球面，$L$ 为 $\mathcal{F}uk(M)$ 中的任意对象。则在 $\mathrm{Tw}\,\mathcal{F}uk(M)$ 中存在典范正合三角
 >
-> ```mermaid
-flowchart LR
-    n0_0["HF^*(S, L) ⊗ S"]
-    n0_2["L"]
-    n1_1["τ_S(L) }']"]
-    n0_0 -->|"ev"| n0_2
-    n0_2 --> n1_1
-    n1_1 --> n0_0
-```
+> ![矢量示意图](./figures/tikz-cb1f4f9283.svg)
 >
 >   其中 $\mathrm{ev}$ 为典范求值态射（即 $\tau_S(L)$ 在 $\mathrm{Tw}\,\mathcal{F}uk(M)$ 中拟同构于 $\mathrm{ev}$ 的映射锥）。对任意测试对象 $T$ 应用 $HF^*(T, -)$，立即导出 Seidel 长正合列：
 >

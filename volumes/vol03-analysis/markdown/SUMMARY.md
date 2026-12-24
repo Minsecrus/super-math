@@ -2,7 +2,7 @@
 
 > 汇集 **Sheldon Axler**、**Terence Tao**、**John K. Hunter & Bruno Nachtergaele**、**Allen Hatcher**、**Gerald Teschl**、**Maciej Zworski**、**Rick Durrett**、**Ramon van Handel**、**Leon Simon**、**Martin Hairer** 等 24 部开放获取经典原著精华，配备 Python（NumPy / SciPy / JAX / Diffrax）数值镜像与完整习题全解。
 
-- [前言：正则性、对偶、算子与随机演化](./00-preface.md)
+- [前言](./00-preface.md)
 
 ## 第一编：完备性、拓扑与非线性分析地基
 

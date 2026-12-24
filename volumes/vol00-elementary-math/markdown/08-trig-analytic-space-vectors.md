@@ -138,8 +138,7 @@ $$
 x = \rho\sin\varphi\cos\theta, \qquad y = \rho\sin\varphi\sin\theta, \qquad z = \rho\cos\varphi.
 $$
 
-
-> *［本处矢量示意图详见配套 PDF 版本］*
+![矢量示意图](./figures/tikz-5ed5769eef.svg)
 
 ## 8.4 代码镜像：二次曲线主轴旋转与向量三重积
 

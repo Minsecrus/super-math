@@ -121,26 +121,7 @@ $$
 
 考察 $(n+1)$-骨架 $X^{n+1}=\bigl(\bigvee_\alpha S^n_\alpha\bigr)\cup_{\{\varphi_\beta\}} \bigsqcup_\beta e^{n+1}_\beta$。由胞腔逼近，高于 $n+1$ 维的胞腔不影响 $\pi_n$ 与 $H_n$，故可设 $X=X^{n+1}$。一方面，由切平（同伦切除）定理，商映射诱导同构 $\pi_{n+1}(X,X^n)\xrightarrow{\sim}\pi_{n+1}(X/X^n)\cong\pi_{n+1}(\bigvee_\beta S^{n+1}_\beta)\cong\bigoplus_\beta{\mathbb{Z}}$（利用 $\pi_k(S^k)\cong{\mathbb{Z}}$ 由映射度给出，结合有限楔和嵌入乘积 $\bigvee S^k\hookrightarrow\prod S^k$ 的 $(2k-1)$-连通性）。于是空间对 $(X,X^n)$ 的同伦长正合列尾部与胞腔链复形构成自然交换图：
 
-```mermaid
-flowchart LR
-    n0_0["π_n+1(X,X^n)"]
-    n0_1["π_n(X^n)"]
-    n0_2["π_n(X)"]
-    n0_3["0"]
-    n1_0["H_n+1(X,X^n)"]
-    n1_1["H_n(X^n)"]
-    n1_2["H_n(X)"]
-    n1_3["0"]
-    n0_0 -->|"\partial"| n0_1
-    n0_0 -->|"h_rel \wr"| n1_0
-    n0_1 --> n0_2
-    n0_1 -->|"h \wr"| n1_1
-    n0_2 --> n0_3
-    n0_2 -->|"h"| n1_2
-    n1_0 -->|"d_n+1"| n1_1
-    n1_1 --> n1_2
-    n1_2 --> n1_3
-```
+![矢量示意图](./figures/tikz-00c3fdece7.svg)
 
 其中 $d_{n+1}$ 的矩阵元正是贴附映射经商压扁的映射度，与边界 $\partial$ 在 $\pi_n(S^n)\cong{\mathbb{Z}}$ 下的系数完全一致。因左两列垂直箭头皆为同构，故 $\pi_n(X)\cong\operatorname{coker}\partial\xrightarrow{\sim}\operatorname{coker} d_{n+1}\cong H_n(X)$。对相对形式 (3)，取 CW 逼近后因 $(X,A)$ 是 $(n-1)$-连通且 $A$ 单连通，同伦切除给出 $\pi_i(X,A)\xrightarrow{\sim}\pi_i(X/A)$（$i\le n$），而同调切除给出 $H_i(X,A)\cong\tilde H_i(X/A)$，直接归结为绝对情形 (2)。 $\blacksquare$
 
@@ -233,15 +214,7 @@ $$
 > [!IMPORTANT] 引理 11.12（正合偶的导出偶）
 > 设阿贝尔群与同态构成每个顶点皆正合的三角（**正合偶**）：
 >
-> ```mermaid
-flowchart LR
-    n0_0["A"]
-    n0_2["A"]
-    n1_1["E"]
-    n0_0 -->|"i"| n0_2
-    n0_2 -->|"j"| n1_1
-    n1_1 -->|"k"| n0_0
-```
+> ![矢量示意图](./figures/tikz-ae70bdbc87.svg)
 >
 > 令 $d=j\circ k:E\to E$，则 $d^2=j(kj)k=0$。定义**导出偶** $A'=i(A)$、$E'=\operatorname{ker} d/\operatorname{im} d$，以及 $i'=i|_{A'}$、$j'(ia)=[ja]$、$k'[e]=ke$。则 $(A',E',i',j',k')$ 仍为正合偶。
 

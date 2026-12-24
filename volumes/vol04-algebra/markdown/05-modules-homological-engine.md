@@ -160,17 +160,7 @@ $$
 > [!NOTE] 定义 5.13（投射模）
 > $R$-模 $P$ 称为**投射模**（projective module），若对任意满射 $g\colon M \to N$ 与同态 $f\colon P \to N$，存在 $h\colon P \to M$ 使 $g h = f$：
 >
-> ```mermaid
-flowchart LR
-    n0_1["P"]
-    n1_0["M"]
-    n1_1["N"]
-    n1_2["0"]
-    n0_1 -.->|"h"| n1_0
-    n0_1 -->|"f"| n1_1
-    n1_0 -->|"g"| n1_1
-    n1_1 --> n1_2
-```
+> ![矢量示意图](./figures/tikz-5645594467.svg)
 
 > [!IMPORTANT] 命题 5.14（投射模的等价刻画）
 > 对 $R$-模 $P$，下列条件等价：(a) $P$ 投射；(b) $\operatorname{Hom}_R(P, -)$ 是正合函子；(c) 每个短正合列 $0 \to K \to M \to P \to 0$ 都分裂；(d) $P$ 同构于某个自由模的直和项。
@@ -345,30 +335,7 @@ $M$ 被 $N$ 的**扩张**（extension）是短正合列 $0 \to N \xrightarrow{\a
 
   **从扩张到类。**给定扩张 $E$，由 $P$ 投射取 $g\colon P \to E$ 使 $\beta g = \pi$。则 $\beta g \iota = 0$，故 $g\iota = \alpha f$，$f\colon K \to N$ 唯一：
   
-```mermaid
-flowchart LR
-    n0_0["0"]
-    n0_1["K"]
-    n0_2["P"]
-    n0_3["M"]
-    n0_4["0"]
-    n1_0["0"]
-    n1_1["N"]
-    n1_2["E"]
-    n1_3["M"]
-    n1_4["0"]
-    n0_0 --> n0_1
-    n0_1 -->|"ι"| n0_2
-    n0_1 -->|"f"| n1_1
-    n0_2 -->|"π"| n0_3
-    n0_2 -->|"g"| n1_2
-    n0_3 --> n0_4
-    n0_3 --- n1_3
-    n1_0 --> n1_1
-    n1_1 -->|"α"| n1_2
-    n1_2 -->|"β"| n1_3
-    n1_3 --> n1_4
-```
+![矢量示意图](./figures/tikz-fd568d1f4c.svg)
 
   另取 $g'$，则 $\beta(g' - g) = 0$，$g' - g = \alpha h$，$h\colon P \to N$，相应 $f' - f = h\iota \in \iota^*\operatorname{Hom}(P, N)$。若 $\phi\colon E \to E'$ 是扩张的等价，则 $\phi g$ 是 $E'$ 中的提升，且 $\phi g\iota = \phi\alpha f = \alpha' f$，故等价的扩张给出同一个类。记所得之类为 $\Theta(E) = [f]$。
 

@@ -1,18 +1,18 @@
 % ============================================================================
-% 00_preface.tex — 第四卷《超级代数学》前言（瑞士网格单页平衡版式）
+% 00_preface.tex — 第四卷《超级代数学》前言
 % ============================================================================
 \phantomsection
 \addcontentsline{toc}{chapter}{前言}
 \markboth{前言}{前言}
 
-\vspace*{0.1cm}
+\vspace*{0.08cm}
 \noindent{\color{PrimaryNavy}\rule{\linewidth}{1.6pt}}\par
 \vspace{6pt}
 \noindent{\heiti\fontsize{19}{22}\selectfont\bfseries\color{PrimaryNavy} 前\kern0.25em 言}%
 \hfill{\sffamily\fontsize{9}{11}\selectfont\color{MutedText} PREFACE}\par
 \vspace{4pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
-\vspace{8pt}
+\vspace{7pt}
 
 % --- 顶部通栏导语卡片 ---
 \begin{tcolorbox}[
@@ -20,47 +20,45 @@
   colback=SoftNavyBg, colframe=PrimaryNavy,
   boxrule=0pt, leftrule=2.2pt, arc=0pt,
   left=9pt, right=9pt, top=6pt, bottom=6pt,
-  before skip=0pt, after skip=8pt
+  before skip=0pt, after skip=7pt
 ]
-  \noindent 代数学的内容分布在许多传统分支中：线性代数与群论讲对称，环与模讲结构，域论讲方程，交换代数与代数几何讲多项式方程组的解集，李理论讲连续对称（数论、椭圆曲线与模形式已按 ADR-0001 迁入卷六《超级数论》）。这些分支各有记号与习惯，而它们共用的工具——泛性质、分类不变量、上同调障碍与对偶——往往分散在不同教材中。作为《超级数学》第四卷，本书直接调用第一卷《超级范畴论》的泛性质、伴随、阿贝尔范畴与 Topos 语言，综合 28 部开放获取原著（含第七编 4 部核心原典），沿“对称、分类、几何对偶与计算形式化”主线组织为七编 22 章，并为每章配以 Lean 4 形式化与 SymPy 符号计算镜像；全部原典出处与跨卷接口集中于附录~B。
+  \noindent 代数学的传统教材常把各个分支割裂开来：群论讲对称，环与模讲结构，域论讲方程，交换代数与代数几何讲多项式解集，李理论讲连续对称；而它们真正共享的底层思想——用泛性质刻画构造、用完全不变量做分类、用上同调精确度量“为什么不能拆开”——却散落在不同课程里难以对照。作为《超级数学》第四卷，本书用七编 22 章沿着“\textbf{对称与表示 $\to$ 环模与同调 $\to$ 域与 Galois $\to$ 交换代数与概形 $\to$ 李理论与量子群 $\to$ 同伦、计算与高阶代数几何}”展开连贯叙事。若需专题研习代数数论、椭圆曲线与模形式，请直接参阅卷六《超级数论》。
 \end{tcolorbox}
 
 % --- 中段双栏编辑网格 ---
 \setlength{\columnsep}{7mm}
 \begin{multicols}{2}
 
-\subsection*{一、原著蓝本与结构骨架}
+\subsection*{一、全卷脉络与主要参考}
 
-\begin{itemize}[leftmargin=1.4em, itemsep=2.0pt]
-  \item \textbf{线性骨架、群论与表示论（第~1--3 章）}：以 \textbf{Sheldon Axler}（\emph{Linear Algebra Done Right}）、\textbf{Keith Conrad}（张量积、外幂与 PID 上模讲义）与 \textbf{Pete L. Clark}（二次型与 Witt 理论）处理标准型、二次型与多重线性代数；以 \textbf{J.S. Milne}（\emph{Group Theory}）、\textbf{Belolipetsky--Paula}（几何群论）与 \textbf{Pavel Etingof 等}（表示论导引）处理群作用、自由群与有限群表示。
-  \item \textbf{环、模、箭图与同调（第~4--6 章）}：综合 \textbf{Milne}（交换代数、类域论）、\textbf{Andreas Gathmann}、\textbf{The Stacks Project}、\textbf{Crawley-Boevey}（箭图表示）与 \textbf{Loday--Vallette}（Bar 构造与 Hochschild 复形）。
-  \item \textbf{域论、Galois 理论与实代数（第~7--8 章）}：以 \textbf{Milne}（\emph{Fields and Galois Theory}）与 \textbf{Conrad}（Galois 对应、Hensel 引理）为主干。
-  \item \textbf{交换代数与现代代数几何（第~9--12 章）}：融合 \textbf{Gathmann}、\textbf{Milne}（交换代数、平展上同调）、\textbf{The Stacks Project} 与 \textbf{Ravi Vakil}（\emph{The Rising Sea}）；原第~11 章代数数论已迁入卷六。
-  \item \textbf{李理论、代数群与量子群（第~13--15 章）}：依托 \textbf{Etingof}（李群与李代数、量子群）与 \textbf{Milne}（李代数与代数群、\emph{Algebraic Groups}）。
-  \item \textbf{同伦代数、计算代数与形式化（第~16--18 章）}：汇集 \textbf{Loday--Vallette}（\emph{Algebraic Operads}）与 \textbf{Avigad--Massot}（\emph{Mathematics in Lean}）；原第~18 章椭圆曲线/模形式与数域算法已迁入卷六。
-  \item \textbf{代数组合、丛代数与高阶代数几何（第~19--22 章）}：整合 \textbf{Grinberg--Reiner}（对称函数 Hopf 代数）、\textbf{Fomin--Williams--Zelevinsky}（丛代数）、\textbf{Clausen--Scholze}（凝缩数学）与 \textbf{Mazza--Voevodsky--Weibel}（动机上同调），贯通组合 Hodge 理论、Soergel 双模、高阶 $K$-理论与导出/谱代数几何。
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt]
+  \item \textbf{第一编：线性骨架、群论与表示论（第~1--3 章）}：标准型、二次型与多重线性/Clifford 代数，有限群、自由群与几何群论，以及有限群表示与对称群。参考 \textbf{S. Axler}、\textbf{K. Conrad}、\textbf{J.S. Milne} 与 \textbf{P. Etingof 等}。
+  \item \textbf{第二编：环、模、箭图与同调（第~4--6 章）}：结合环与箭图表示、模论与同调计算引擎、群上同调、Hochschild 上同调与谱序列。参考 \textbf{A. Gathmann}、\textbf{The Stacks Project} 与 \textbf{W. Crawley-Boevey}。
+  \item \textbf{第三编：域扩张、Galois 理论与实代数（第~7--8 章）}：有限域、Galois 基本定理、根式可解、Kummer 理论、射有限群与实闭域。参考 \textbf{Milne} 与 \textbf{Conrad}。
+  \item \textbf{第四编：交换代数与现代代数几何（第~9--12 章）}：局部化、准素分解、维数与 Cohen--Macaulay 环，进入仿射/射影概形、除子、层上同调、平展上同调与代数曲线。参考 \textbf{Gathmann}、\textbf{Milne} 与 \textbf{R. Vakil}。
+  \item \textbf{第五编：李理论、代数群与量子群（第~13--15 章）}：李代数与 Dynkin 分类、李群与最高权表示、约化代数群、Hopf/Hecke 代数与量子群。参考 \textbf{Etingof} 与 \textbf{Milne}。
+  \item \textbf{第六编：同伦代数、计算代数与形式化（第~16--18 章）}：DGA 与 Koszul 对偶、Gr\"obner 基与实半代数算法，以及 Lean~4 代数类型类架构。参考 \textbf{Loday--Vallette} 与 \textbf{Avigad--Massot}。
+  \item \textbf{第七编：代数组合、丛代数与高阶代数几何（第~19--22 章）}：对称函数、组合 Hodge、丛代数与 Soergel 双模、高阶 $K$-理论、导出/谱代数几何、凝缩数学与动机上同调。参考 \textbf{Grinberg--Reiner}、\textbf{FWZ} 与 \textbf{Clausen--Scholze}。
 \end{itemize}
 
-\subsection*{二、四色卡片与每章结构}
+\subsection*{二、前置基础与阅读建议}
 
-\begin{enumerate}[leftmargin=1.5em, itemsep=1.7pt]
-  \item \textbf{墨绿卡片（直觉与试水模型对照）}：章首说明问题与动机，并在下文的三大试水宇宙中对照同一概念。
-  \item \textbf{藏青卡片（定义、定理与证明）}：核心定理给出完整证明；超出篇幅的深刻结论给出精确陈述，并明确标注“证明要点”或“证明从略”。
-  \item \textbf{灰底卡片}（Lean 4 + SymPy 镜像）：Lean 4 代码陈述类型与小定理，SymPy 脚本给出可复现的计算与运行结果。
-  \item \textbf{琥珀与藏靛卡片（误区诊断与不变量账本）}：琥珀卡片收录反例，并指出失效由哪个不变量或障碍类度量；藏靛卡片列出本章分类问题的完全不变量与跨章联系。
-  \item \textbf{分层习题与全解}：每章末配 6 道分层习题（\easy{}、\med{}、\hard{}、\codeex{}），完整解答独立成册《\textbf{超级代数学·习题全解}》。
-\end{enumerate}
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt]
+  \item \textbf{需要什么基础}：阅读第~1--9 章只需具体线性代数、多项式与整数同余基础（见卷零第~4--6 章）；正文偶用卷一的泛性质、伴随或阿贝尔范畴时均标注出处，按需回查即可，无需先通读范畴论。
+  \item \textbf{如何用好代码与习题}：文中配以 \textbf{SymPy} 符号验算（如消元、表示与 Gr\"obner 基）及 \textbf{Lean~4} 形式化示例，用于核对代数结构与公理依赖；不熟悉 Lean 也不妨碍阅读正文证明。每章末配有分层习题，完整解答收于《\textbf{超级代数学·习题全解}》。
+  \item \textbf{如何查阅工具附录}：\textbf{附录~A} 收录术语与 Lean 速查词典，\textbf{附录~B} 汇总原典文献与跨卷接口，书末\textbf{名词索引}可直达正文首次定义处。
+\end{itemize}
 
 \columnbreak
 
 \subsection*{三、记号与约定}
 
-\begin{itemize}[leftmargin=1.4em, itemsep=2.0pt]
-  \item \textbf{环与模}：环含幺、环同态保幺；未加说明时环不必交换，第~9--13 章中环默认交换。模默认为左模。$k$ 表示域，$\bar k$ 为其代数闭包，$\F_q$ 为 $q$ 元有限域。
-  \item \textbf{群与置换}：群作用默认左作用；置换复合从右到左，$(\sigma\tau)(i) = \sigma(\tau(i))$。
+\begin{itemize}[leftmargin=1.4em, itemsep=1.8pt]
+  \item \textbf{环与模}：环默认含幺且环同态保幺；未加说明时环不必交换，第~9--12 章中环默认交换；模默认为左模。$k$ 表域，$\bar k$ 表代数闭包，$\F_q$ 表 $q$ 元有限域。
+  \item \textbf{群与置换}：群作用默认左作用；置换复合自右向左，$(\sigma\tau)(i) = \sigma(\tau(i))$。
   \item \textbf{多重线性与李理论}：Clifford 代数 $\Cliff(V, q)$ 取关系 $v^2 = q(v)$；Cartan 矩阵 $a_{ij} = \langle\alpha_i, \alpha_j^\vee\rangle$；量子数 $[n]_q = (q^n - q^{-n})/(q - q^{-1})$。
-  \item \textbf{算术与几何}：局部环记 $(A, \fm, \kappa)$；Weierstrass 方程在 $\Char k \ne 2, 3$ 时取 $y^2 = x^3 + ax + b$；平展上同调记 $H^i_{\et}(X, \Q_\ell)$。
-  \item \textbf{跨卷调用约定}：凡直接调用第一卷（如张量积泛性质、Kan 扩张、阿贝尔范畴、Topos、辫幺半范畴）或第三卷（如 $\zeta(s)$、$\wp$ 函数）之处，正文以“（见卷一·第 $X$ 章）”标明，不再重复铺陈。
+  \item \textbf{几何与算术}：局部环记 $(A, \fm, \kappa)$；Weierstrass 方程在 $\Char k \ne 2, 3$ 时取 $y^2 = x^3 + ax + b$；平展上同调记 $H^i_{\et}(X, \Q_\ell)$。
+  \item \textbf{跨卷指引}：引用他卷结论时正文径记“卷一·第~$X$ 章”等，具体接口对照见附录~B。
 \end{itemize}
 
 \subsection*{四、贯穿全卷的三大试水宇宙}
@@ -71,41 +69,41 @@
   \toprule
   \textbf{宇宙} & \textbf{结构骨架} & \textbf{标志性现象} \\
   \midrule
-  $\Z$、$\Q(\sqrt d)$ & 整数环与二次域的整数环 & 唯一分解的失效与类群、素数的分裂与分歧、$p$ 进完备化 \\
-  $k[x_1, \dots, x_n]$ & 多项式环与仿射空间 & 零点定理、维数与 Hilbert 多项式、Gröbner 基与消元 \\
+  $\Z$、$\Q(\sqrt d)$ & 整数环与二次整数环 & 唯一分解失效与类群、素数分裂与分歧、$p$-进完备化 \\
+  $k[x_1, \dots, x_n]$ & 多项式环与仿射空间 & 零点定理、维数与 Hilbert 多项式、Gr\"obner 基与消元 \\
   $M_n(k)$、$\GL_n(k)$ & 矩阵代数与一般线性群 & 相似分类、半单性、Bruhat 分解与表示论 \\
   \bottomrule
 \end{tabularx}
 
 \vspace{4pt}
-\subsection*{五、版式与跨卷输出}
+\subsection*{五、与相邻分卷的衔接}
 
-\noindent 本卷同步输出 \textbf{\LaTeX{} 双栏/单栏矢量 PDF} 与 \textbf{Markdown 电子书}，向下为卷五（自由群融积与 Seifert--van Kampen、Clifford 代数与 Spin、李代数、量子群与纽结不变量、DGA 与有理同伦）、卷九（群作用计数、有限域、实闭域判定、代数几何码）与卷十（平方和与半定规划）提供代数工具。
+\noindent 本卷提供的代数工具向下贯穿多个分卷：卷五（Clifford/Spin、李代数、基本群与有理同伦）、卷六（Dedekind 环、Galois 理论、概形与算术几何）、卷八（李表示、量子群与顶点算子代数）、卷九（有限域、编码与算术电路）以及卷十（实半代数与半定规划）。
 
 \end{multicols}
 
-\vspace{2pt}
+\vspace{1pt}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par
-\vspace{5pt}
+\vspace{4pt}
 
 % --- 底栏通栏推荐阅读路线表 ---
 \noindent{\normalsize\bfseries\color{PrimaryNavy} 四套推荐阅读路线}\par
-\vspace{3pt}
+\vspace{2pt}
 \noindent
 \begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
   \toprule
-  \textbf{读者定位} & \textbf{推荐路径} & \textbf{核心收获} \\
+  \textbf{读者定位} & \textbf{推荐路径} & \textbf{核心收获与可跳过内容} \\
   \midrule
-  代数主干（全卷主线） & 第 1--5 章 $\to$ 第 7、9 章 $\to$ 第 13 章 & 标准型与二次型、群与表示、环与模、Galois 理论、交换代数与李代数的基本框架 \\
-  算术与几何 & 第 5--7 章 $\to$ 第 9--12 章 $\to$ 卷六·第 3 章 & 同调工具、概形与上同调、Weil 猜想及跨卷对接椭圆曲线 \\
-  表示、李理论与形式化 & 第 3--4、6 章 $\to$ 第 13--16 章 $\to$ 第 17--20 章 & 箭图与 Hochschild 上同调、最高权理论、量子群与 Koszul 对偶、Gröbner 基、Lean 4、代数组合与丛/KL 理论 \\
+  通用代数主干 & 第 1--5 章 $\to$ 第 7、9、13 章 & 掌握标准型、群表示、环模同调、Galois、交换代数与李代数（首轮可略谱序列与概形） \\
+  代数几何与算术 & 第 5、7 章 $\to$ 第 9--12 章 $\to$ 卷六·第 1、3 章 & 贯通局部化、维数、概形、层与平展上同调，平滑对接数论与算术几何 \\
+  表示、李理论与计算 & 第 3--4、6 章 $\to$ 第 13--20 章 & 箭图与 Hochschild 上同调、最高权、量子群、Koszul 对偶、Gr\"obner 基、Lean~4 与丛代数 \\
   高阶代数几何前沿 & 第 5、11--12、16 章 $\to$ 第 21--22 章 & 高阶 $K$-理论、导出与谱代数几何、凝缩数学、动机上同调与 $\mathbb{A}^1$-同伦论 \\
   \bottomrule
 \end{tabularx}
 
-\vspace{5pt}
+\vspace{4pt}
 
 % --- 底部收束卡片 ---
 \begin{masterbox}[学习代数学的三个常用检验]
-  面对一个新的代数结论，可先做三项检验：\textbf{(1) 试水宇宙检验}：在 $\Z$ 或 $\Q(\sqrt d)$、$k[x_1, \dots, x_n]$ 与 $M_n(k)$ 中各举一例，区分交换与非交换、算术与几何情形；\textbf{(2) 不变量检验}：确认所研究的分类问题的完全不变量是什么，以及它在哪些运算（基变换、扩域、局部化、约化）下保持；\textbf{(3) 障碍检验}：去掉一个假设（代数闭、特征为零、Noether、有限生成、可分）后找出反例，并说明失效由哪个不变量或上同调类度量。
+  面对一个新的代数结论，可先做三项检验：\textbf{(1) 试水宇宙检验}：在 $\Z$ 或 $\Q(\sqrt d)$、$k[x_1, \dots, x_n]$ 与 $M_n(k)$ 中各举一例，区分交换与非交换、算术与几何情形；\textbf{(2) 不变量检验}：确认分类问题的完全不变量是什么，它在基变换、扩域、局部化与约化下如何变化；\textbf{(3) 障碍检验}：撤去一个假设（代数闭、特征为零、Noether、有限生成、可分）构造反例，看清失效由哪个不变量或上同调类度量。
 \end{masterbox}

@@ -15,56 +15,16 @@
 > [!NOTE] 定义 15.1（Beck 分配律（Distributive Law））
 > 单子 $(S, \eta^S, \mu^S)$ 在单子 $(T, \eta^T, \mu^T)$ 上的一个**Beck 分配律**是一条自然变换 $\lambda : ST \Rightarrow TS$，满足如下四张相干交换图（两条单位三角形与两条乘法五边形）：
 >
-> ```mermaid
-flowchart LR
-    n0_1["T"]
-    n1_0["ST"]
-    n1_2["TS"]
-    n0_1 -->|"η^S T"| n1_0
-    n0_1 -->|"T η^S"| n1_2
-    n1_0 -->|"λ"| n1_2
-```
+> ![矢量示意图](./figures/tikz-239e6804b6.svg)
 >
 >
-> ```mermaid
-flowchart LR
-    n0_1["S"]
-    n1_0["ST"]
-    n1_2["TS"]
-    n0_1 -->|"S η^T"| n1_0
-    n0_1 -->|"η^T S"| n1_2
-    n1_0 -->|"λ"| n1_2
-```
+> ![矢量示意图](./figures/tikz-92abc377a5.svg)
 >
 >
-> ```mermaid
-flowchart LR
-    n0_0["SST"]
-    n0_1["STS"]
-    n0_2["TSS"]
-    n1_0["ST"]
-    n1_2["TS"]
-    n0_0 -->|"S λ"| n0_1
-    n0_0 -->|"μ^S T"| n1_0
-    n0_1 -->|"λ S"| n0_2
-    n0_2 -->|"T μ^S"| n1_2
-    n1_0 -->|"λ"| n1_2
-```
+> ![矢量示意图](./figures/tikz-3597138147.svg)
 >
 >
-> ```mermaid
-flowchart LR
-    n0_0["STT"]
-    n0_1["TST"]
-    n0_2["TTS"]
-    n1_0["ST"]
-    n1_2["TS"]
-    n0_0 -->|"λ T"| n0_1
-    n0_0 -->|"S μ^T"| n1_0
-    n0_1 -->|"T λ"| n0_2
-    n0_2 -->|"μ^T S"| n1_2
-    n1_0 -->|"λ"| n1_2
-```
+> ![矢量示意图](./figures/tikz-b9b8b1a6a9.svg)
 
 Beck 分配律同时刻画了复合单子、代数范畴提升与 Kleisli 范畴延拓四种等价结构：
 
@@ -215,15 +175,7 @@ $$
 
 在弦图中，将 $\mu, \eta, \delta, \varepsilon$ 均画作实心黑点，Frobenius 律与特殊律共同给出**蜘蛛融合规则**：
 
-```mermaid
-flowchart LR
-    in1(( )) --> s1((μ/δ))
-    in2(( )) --> s1
-    s1 --> s2((μ/δ))
-    s1 --> s2
-    s2 --> out1(( ))
-    s2 --> out2(( ))
-```
+![矢量示意图](./figures/tikz-b5d9bea0d9.svg)
 
 > [!IMPORTANT] 定理 15.9（蜘蛛定理与 $\mathbf{Cospan}(\mathbf{FinSet})$ 等价定理）
 > 1. **蜘蛛定理**：在配备 SCFM $(X, \mu, \eta, \delta, \varepsilon)$ 的对称幺半范畴中，记 $s_{m,n} : X^{\otimes m} \to X^{\otimes n}$ 为“先以迭代 $\mu$ 将 $m$ 根输入合并成 1 根，再以迭代 $\delta$ 分叉为 $n$ 根输出”的典范 $(m,n)$-蜘蛛（$m=0$ 用 $\eta$，$n=0$ 用 $\varepsilon$）。则任意仅由 $\mu, \eta, \delta, \varepsilon, \gamma, \mathrm{id}_X$ 拼成的**连通弦图**均等于 $s_{m,n}$；特别地，两只蜘蛛只要通过 $p \ge 1$ 根导线相连，便合并为同一只蜘蛛。

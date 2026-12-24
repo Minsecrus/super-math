@@ -40,25 +40,9 @@
 
 第 (2) 条中的两条三角恒等式用分量交换图表示如下（上图在 $\mathcal{D}$ 中，下图在 $\mathcal{C}$ 中）：
 
-```mermaid
-flowchart LR
-    n0_0["Fc"]
-    n0_1["FGFc"]
-    n1_1["Fc"]
-    n0_0 -->|"Fη_c"| n0_1
-    n0_0 -->|"id_Fc"| n1_1
-    n0_1 -->|"ε_Fc"| n1_1
-```
+![矢量示意图](./figures/tikz-2c831be027.svg)
 
-```mermaid
-flowchart LR
-    n0_0["Gd"]
-    n0_1["GFGd"]
-    n1_1["Gd"]
-    n0_0 -->|"η_Gd"| n0_1
-    n0_0 -->|"id_Gd"| n1_1
-    n0_1 -->|"Gε_d"| n1_1
-```
+![矢量示意图](./figures/tikz-599302f700.svg)
 
 这两条三角恒等式有一个直观的几何解读：$\eta_c : c \to GFc$ 位于 $\mathcal{C}$ 中，而 $\varepsilon_d : FGd \to d$ 位于 $\mathcal{D}$ 中，两者无法直接复合；但经 $F$ 或 $G$“翻译”到同一范畴后，$\varepsilon_{Fc}$ 恰是 $F\eta_c$ 的左逆，$\eta_{Gd}$ 恰是 $G\varepsilon_d$ 的右逆——用弦图语言来说，就是将呈 S 形弯曲的弦图拉直。
 
@@ -92,20 +76,7 @@ $$
 
 欲证 $(g^\flat)^\sharp = g$，考察如下交换图（左三角是第一条三角恒等式，右方框是 $\varepsilon$ 的自然性方框）：
 
-```mermaid
-flowchart LR
-    n0_0["Fc"]
-    n0_1["FGFc"]
-    n0_2["FGd"]
-    n1_1["Fc"]
-    n1_2["d"]
-    n0_0 -->|"Fη_c"| n0_1
-    n0_0 -->|"id_Fc"| n1_1
-    n0_1 -->|"FGg"| n0_2
-    n0_1 -->|"ε_Fc"| n1_1
-    n0_2 -->|"ε_d"| n1_2
-    n1_1 -->|"g"| n1_2
-```
+![矢量示意图](./figures/tikz-8c7a1cd4e3.svg)
 
 外围路径立即给出 $(g^\flat)^\sharp = \varepsilon_d \circ F(Gg \circ \eta_c) = \varepsilon_d \circ FGg \circ F\eta_c = g \circ \mathrm{id}_{Fc} = g$。完全对偶地，由 $\eta$ 的自然性与第二条三角恒等式可得 $(f^\sharp)^\flat = G(\varepsilon_d \circ Ff) \circ \eta_c = f$。至于双边自然性，对 $k : d \to d'$ 与 $h : c' \to c$ 直接由函子性与 $\eta$ 自然性算出：
 

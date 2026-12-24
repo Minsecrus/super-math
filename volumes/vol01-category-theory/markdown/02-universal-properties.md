@@ -86,31 +86,9 @@ $$
 > [!NOTE] 定义 2.5（范畴余积 / Coproduct）
 > 设 $X, Y \in \mathcal{C}$。$X$ 与 $Y$ 的一个**（二元）余积**（coproduct）（亦称**和 / sum**）是一个三元组 $(Q, \iota_1, \iota_2)$，其中 $\iota_1 : X \to Q$ 与 $\iota_2 : Y \to Q$ 称为**余投影 / 注入**（injections / coprojections），满足：对任意对象 $B \in \mathcal{C}$ 及任意态射对 $g_1 : X \to B,\; g_2 : Y \to B$，存在**唯一**的态射 $\bar{g} = [g_1, g_2] : Q \to B$ 使得下方余积泛性质图交换（即 $[g_1, g_2] \circ \iota_1 = g_1$ 且 $[g_1, g_2] \circ \iota_2 = g_2$）。常记 $Q$ 为 $X \sqcup Y$ 或 $X + Y$。特别地，**空族的余积恰好就是始对象 $0$**。
 
-```mermaid
-flowchart LR
-    n0_1["A"]
-    n1_0["X"]
-    n1_1["X × Y"]
-    n1_2["Y"]
-    n0_1 -->|"f_1"| n1_0
-    n0_1 -.->|"∃! \langle f_1, f_2 \rangle"| n1_1
-    n0_1 -->|"f_2"| n1_2
-    n1_1 -->|"p_1"| n1_0
-    n1_1 -->|"p_2"| n1_2
-```
+![矢量示意图](./figures/tikz-126367139f.svg)
 
-```mermaid
-flowchart LR
-    n0_0["X"]
-    n0_1["X \sqcup Y"]
-    n0_2["Y"]
-    n1_1["B"]
-    n0_0 -->|"ι_1"| n0_1
-    n0_0 -->|"g_1"| n1_1
-    n0_1 -.->|"∃! \barg"| n1_1
-    n0_2 -->|"ι_2"| n0_1
-    n0_2 -->|"g_2"| n1_1
-```
+![矢量示意图](./figures/tikz-ba1f8a7eae.svg)
 
 > [!IMPORTANT] 定理 2.6（积与余积在唯一同构下唯一）
 > 设 $(P, p_1, p_2)$ 与 $(P', p'_1, p'_2)$ 均为范畴 $\mathcal{C}$ 中对象 $X, Y$ 的积。则存在**唯一**的同构 $u : P \xrightarrow{\sim} P'$ 使得 $p'_1 \circ u = p_1$ 且 $p'_2 \circ u = p_2$。对偶地，任意两个余积之间存在唯一与注入相容的同构。
@@ -171,30 +149,9 @@ $$
 2. **离散拓扑空间 $D(S)$**：赋予集合 $S$ 离散拓扑（所有子集皆开），配恒等函数 $i : S \to D(S)$。则对任意拓扑空间 $X$ 和任意集合函数 $f : S \to X$，存在唯一的*连续映射* $\bar{f} : D(S) \to X$ 使 $\bar{f} \circ i = f$。尽管看似平淡，但对任意满足 $|S| \ge 2$ 的集合，若把离散拓扑换成平庸拓扑 $\{\emptyset, S\}$，以 $X = D(S)$ 和 $f = \mathrm{id}_S$ 为试探即见该性质失效；而在所有情形下，此泛性质都在同胚意义下唯一确定了离散拓扑。
 3. **自由群与多项式环**：整数加群 $\mathbb{Z}$（配生成元 $1$）满足 $\mathbf{Grp}(\mathbb{Z}, G) \cong U(G)$，是单生成元自由群；更一般地，自由群 $F_n$（配生成元 $x_1,\dots,x_n$）满足群同态 $\phi : F_n \to G$ 与 $G$ 中任意 $n$-元组 $(g_1,\dots,g_n)$ 一一对应。而在 $\mathbf{Ring}$ 中，整系数一元多项式环 $\mathbb{Z}[x]$（配元素 $x \in \mathbb{Z}[x]$）是单生成元自由幺环：对任意幺环 $R$ 与任意元素 $r \in R$，存在唯一环同态 $\phi : \mathbb{Z}[x] \to R$ 满足 $\phi(x) = r$（即“把多项式在 $r$ 处求值”）。
 
-```mermaid
-flowchart LR
-    n0_0["S"]
-    n0_1["V"]
-    n1_1["∀ W"]
-    n0_0 -->|"i"| n0_1
-    n0_0 -->|"∀  函数  f"| n1_1
-    n0_1 -.->|"∃!  线性  \barf"| n1_1
-```
+![矢量示意图](./figures/tikz-9a4b209a4e.svg)
 
-```mermaid
-flowchart LR
-    n0_0["1"]
-    n0_1["N"]
-    n0_2["N"]
-    n1_1["X"]
-    n1_2["X"]
-    n0_0 -->|"0"| n0_1
-    n0_0 -->|"x_0"| n1_1
-    n0_1 -->|"s"| n0_2
-    n0_1 -.->|"∃! r"| n1_1
-    n0_2 -.->|"r"| n1_2
-    n1_1 -->|"f"| n1_2
-```
+![矢量示意图](./figures/tikz-7384d865c6.svg)
 
 #### 例 2.9（自然数对象：递归原理的范畴本质）
 
@@ -204,27 +161,9 @@ flowchart LR
 
   设 $U, V$ 为域 $k$ 上的向量空间。映射 $f : U \times V \to W$ 称为**双线性的**（bilinear），若固定任一变元后它对另一变元都是线性的（例如点积 $\mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}$ 或叉积 $\mathbb{R}^3 \times \mathbb{R}^3 \to \mathbb{R}^3$）。$U$ 与 $V$ 的**张量积**（tensor product）是一个向量空间 $T = U \otimes_k V$ 配一条双线性映射 $b : U \times V \to T$（写作 $(u,v) \mapsto u \otimes v$），满足如下泛性质：对任意向量空间 $W$ 和任意双线性映射 $f : U \times V \to W$，存在**唯一**的*线性映射* $\bar{f} : T \to W$ 使得 $\bar{f} \circ b = f$（即将双线性问题归约为线性问题）。
 
-```mermaid
-flowchart LR
-    n0_0["U × V"]
-    n0_1["U ⊗_k V"]
-    n1_1["∀ W"]
-    n0_0 -->|"b"| n0_1
-    n0_0 -->|"∀  双线性  f"| n1_1
-    n0_1 -.->|"∃!  线性  \barf"| n1_1
-```
+![矢量示意图](./figures/tikz-2a7b7b57a4.svg)
 
-```mermaid
-flowchart LR
-    n0_0["U × V"]
-    n0_1["U ⊗_k V"]
-    n1_0["V × U"]
-    n1_1["V ⊗_k U"]
-    n0_0 -->|"b"| n0_1
-    n0_0 -->|"τ"| n1_0
-    n0_1 -.->|"∃! φ"| n1_1
-    n1_0 -->|"b'"| n1_1
-```
+![矢量示意图](./figures/tikz-cbe983813c.svg)
 
 无需选取任何基、甚至无需知道 $U \otimes_k V$ 如何用商空间构造，仅凭泛性质即可直接证明其唯一性与对称性：
 

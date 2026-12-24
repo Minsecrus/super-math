@@ -21,8 +21,13 @@ ROOT = Path(__file__).resolve().parent.parent
 LATEX_DIR = ROOT / "latex" / "chapters"
 MD_DIR = ROOT / "markdown"
 
+SHARED_TOOLS = ROOT.parent.parent / "shared" / "tools"
+if str(SHARED_TOOLS) not in sys.path:
+    sys.path.insert(0, str(SHARED_TOOLS))
+from render_tikz_svgs import markdown_svg_link, render_diagrams_to_svg, replace_tikz_blocks
+
 CHAPTER_SPECS = [
-    ("00_preface.tex", "00-preface.md", None, "前言：为什么要“合成”一本超级范畴论？"),
+    ("00_preface.tex", "00-preface.md", None, "前言"),
     ("01_categories.tex", "01-categories.md", 1, "第 1 章 范畴——从“内部元素”转向“外部关系”"),
     ("02_universal_properties.tex", "02-universal-properties.md", 2, "第 2 章 泛性质——用“最好”来定义一切"),
     ("03_functors_natural_transformations.tex", "03-functors-natural-transformations.md", 3, "第 3 章 函子、自然变换与范畴的等价"),
@@ -811,26 +816,11 @@ def convert_inline_text(text: str, labels: Dict[str, str]) -> str:
     return s
 
 
-def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
+def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str], collected_tikz: Dict[str, str] | None = None) -> str:
     raw = expand_chapter_inputs(tex_path.read_text(encoding="utf-8-sig"))
 
-    # 0. 先处理显式 Markdown 图示覆写 % @md-diagram-start ... % @md-diagram-end
+    # 1. 抽离代码块，避免内部字符被处理（原 @md-diagram 注释块随注释剔除，统一改用原始 TikZ 编译 SVG）
     md_diagram_slots: List[str] = []
-
-    def stash_custom_diagram(m):
-        # 紧随其后的 tikzpicture/tikzcd 若有则一同替换
-        lines = [re.sub(r"^\s*%\s?", "", ln) for ln in m.group(1).strip().splitlines()]
-        md_diagram_slots.append("\n".join(lines))
-        return f"\n@@MDDIAG{len(md_diagram_slots)-1}@@\n"
-
-    raw = re.sub(
-        r"%\s*@md-diagram-start\s*\n(.*?)%\s*@md-diagram-end\s*\n(?:\\begin\{(?:tikzpicture|center)\}.*?\\end\{(?:tikzpicture|center)\})?",
-        stash_custom_diagram,
-        raw,
-        flags=re.S,
-    )
-
-    # 1. 抽离代码块，避免内部字符被处理
     code_slots: List[str] = []
 
     def stash_code(lang: str):
@@ -854,7 +844,33 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
         cleaned_lines.append(ln)
     text = "\n".join(cleaned_lines)
 
-    # 去掉 adjustbox / center / multicols 包装器
+    # 在清除样式命令与 center 前提取全部原始 TikZ / tikzcd 并转成矢量 SVG 槽位
+    text = re.sub(r"\\begin\{adjustbox\}\{[^{}]*\}", "", text)
+    text = text.replace(r"\end{adjustbox}", "")
+    diagram_slots: List[str] = []
+
+    def stash_tikz(fid: str, norm: str) -> str:
+        if collected_tikz is not None:
+            collected_tikz.setdefault(fid, norm)
+        diagram_slots.append(markdown_svg_link(fid))
+        return f"\n@@DIAG{len(diagram_slots)-1}@@\n"
+
+    text = replace_tikz_blocks(text, stash_tikz, labels=labels)
+
+    # 去掉瑞士网格前言标题/分隔线与 center / multicols 包装器
+    text = re.sub(r"\\noindent\{\\color\{[^{}]+\}\\rule\{[^{}]+\}\{[^{}]+\}\}\\par", "", text)
+    if tex_path.name == "00_preface.tex":
+        text = re.sub(
+            r"\\noindent\{\\heiti\\fontsize\{[^{}]+\}\{[^{}]+\}\\selectfont\\bfseries\\color\{[^{}]+\}\s*前\\kern[^{}]*言\}.*?\\par",
+            "",
+            text,
+            flags=re.S,
+        )
+        text = re.sub(
+            r"\\noindent\{\\normalsize\\bfseries\\color\{[^{}]+\}\s*([^{}]+)\}\\par",
+            r"\n### \1\n",
+            text,
+        )
     text = re.sub(r"\\begin\{adjustbox\}\{[^{}]*\}", "", text)
     text = text.replace(r"\end{adjustbox}", "")
     text = re.sub(r"\\begin\{center\}", "", text)
@@ -862,8 +878,8 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
     text = re.sub(r"\\begin\{multicols\}\{[^{}]*\}(?:\[[^\]]*\])?", "", text)
     text = text.replace(r"\end{multicols}", "")
     text = re.sub(r"\\begingroup|\\endgroup|\\raggedright|\\columnbreak|\\hfill", "", text)
-    text = re.sub(r"\\begin\{tcolorbox\}(?:\[[^\]]*\])?", "\n> ", text)
-    text = text.replace(r"\end{tcolorbox}", "\n")
+    text = re.sub(r"\\begin\{tcolorbox\}(?:\[[^\]]*\])?\s*(?:\\noindent\s*)?", "\n> ", text)
+    text = re.sub(r"\s*\\end\{tcolorbox\}", "\n", text)
     text = re.sub(r"\\rule\{[^{}]+\}\{[^{}]+\}", "", text)
     text = re.sub(r"\\color\{[^{}]+\}", "", text)
     text = re.sub(r"\\fontsize\{[^{}]+\}\{[^{}]+\}\\selectfont", "", text)
@@ -893,18 +909,6 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
         return "".join(out)
 
     text = replace_catindexitem(text)
-
-    # 2. 转换 tikzcd -> Mermaid
-    diagram_slots: List[str] = []
-
-    def stash_tikzcd(m):
-        mmd = convert_tikzcd_to_mermaid(m.group(1))
-        diagram_slots.append(mmd)
-        return f"\n@@DIAG{len(diagram_slots)-1}@@\n"
-
-    # 带 \[ ... \] 包裹的 tikzcd
-    text = re.sub(r"\\\[\s*\\begin\{tikzcd\}(.*?)\\end\{tikzcd\}\s*\\\]", stash_tikzcd, text, flags=re.S)
-    text = re.sub(r"\\begin\{tikzcd\}(.*?)\\end\{tikzcd\}", stash_tikzcd, text, flags=re.S)
 
     # 先展开所有 \texorpdfstring{a}{b} -> a（供后续标题与行内正常解析数学）
     def strip_texorpdfstring(src: str) -> str:
@@ -1208,6 +1212,8 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str]) -> str:
         text = text.replace(f"@@CODE{idx}@@", val)
 
     # 清理多余空行
+    if tex_path.name == "00_preface.tex" and not text.lstrip().startswith("# "):
+        text = "# 前言\n\n" + text.lstrip()
     text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
     text = re.sub(r"(?m)^(\d+\. \*\*\d+\.\d+\*\* \*\*\[[^\]]+\]\*\*) +$", r"\1", text)
     return text
@@ -1263,19 +1269,23 @@ def main() -> int:
 
     all_issues: List[str] = []
     generated: List[Tuple[str, str]] = []
+    collected_tikz: Dict[str, str] = {}
 
     for tex_name, md_name, ch_num, display_title in CHAPTER_SPECS:
         tex_path = LATEX_DIR / tex_name
         if not tex_path.exists():
             print(f"[SKIP] 缺少源文件: {tex_name}")
             continue
-        md_text = convert_chapter(tex_path, ch_num, labels)
+        md_text = convert_chapter(tex_path, ch_num, labels, collected_tikz=collected_tikz)
         out_path = MD_DIR / md_name
         out_path.write_text(md_text, encoding="utf-8")
         issues = validate_markdown(out_path, md_text)
         all_issues.extend(issues)
         generated.append((md_name, display_title))
         print(f"[OK] {tex_name} -> markdown/{md_name} ({len(md_text.splitlines())} 行)")
+
+    newly_svg, total_svg = render_diagrams_to_svg(ROOT, collected_tikz, prune=True)
+    print(f"[OK] 已同步 {total_svg} 幅 TikZ 矢量 SVG（本次新编译 {newly_svg} 幅）")
 
     write_summary(generated)
     print(f"[OK] 已生成 markdown/SUMMARY.md（共 {len(generated)} 篇）")

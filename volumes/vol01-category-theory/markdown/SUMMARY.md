@@ -2,7 +2,7 @@
 
 > 汇集 **Tom Leinster**、**Emily Riehl**、**Paolo Perrone**、**Bartosz Milewski**、**Brendan Fong & David I. Spivak**、**Michael Barr & Charles Wells**、**Peter Freyd**、**Fosco Loregian** 等原著精华，附完整原著出处与双重视角习题解答。
 
-- [前言：为什么要“合成”一本超级范畴论？](./00-preface.md)
+- [前言](./00-preface.md)
 
 ## 第一编：范畴的语言与结构思维
 

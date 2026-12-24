@@ -496,17 +496,7 @@ $$
 
 布尔复杂度与代数复杂度之间的结构对偶可概括为如下对照图：
 
-```mermaid
-flowchart LR
-    n0_0["P"]
-    n0_1["NP \subseteq \sharpP"]
-    n1_0["VP (\det)"]
-    n1_1["VNP (perm)"]
-    n0_0 --> n0_1
-    n0_0 -->|"代数化"| n1_0
-    n0_1 -->|"符号求和"| n1_1
-    n1_0 -->|"Valiant 猜想 ≠"| n1_1
-```
+![矢量示意图](./figures/tikz-aba5ac1f76.svg)
 
 值得注意的是，Kabanets–Impagliazzo 定理进一步揭示：若存在确定性多项式时间算法解决 PIT，则必能推导出电路下界（$\operatorname{perm}\notin\mathsf{VP}$ 或 $\mathsf{NEXP}\not\subseteq\mathsf{P}/\mathsf{poly}$），可见“去随机化 PIT”与“证明代数下界”在深层等价。
 

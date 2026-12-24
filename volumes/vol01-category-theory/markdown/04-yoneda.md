@@ -144,17 +144,7 @@ $$
 **第二步：验证 $\Psi(x)$ 确为自然变换。**
 任取 $\mathcal{C}$ 中态射 $g : B' \to B$，需要验证下图交换：
 
-```mermaid
-flowchart LR
-    n0_0["C(B, A)"]
-    n0_1["C(B', A)"]
-    n1_0["X(B)"]
-    n1_1["X(B')"]
-    n0_0 -->|"H_A(g) = -∘ g"| n0_1
-    n0_0 -->|"\Psi(x)_B"| n1_0
-    n0_1 -->|"\Psi(x)_B'"| n1_1
-    n1_0 -->|"Xg"| n1_1
-```
+![矢量示意图](./figures/tikz-94fb7526b2.svg)
 
 对任意 $f \in \mathcal{C}(B, A)$，沿右下方路径计算得 $\Psi(x)_{B'}(f \circ g) = X(f \circ g)(x)$；沿左下方路径计算得 $(Xg)(\Psi(x)_B(f)) = (Xg)((Xf)(x))$。因为 $X : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 是逆变函子，故 $X(f \circ g) = Xg \circ Xf$，两者严格相等。因此 $\Psi(x)$ 是合法的自然变换。
 
@@ -173,17 +163,7 @@ $$
 
     考察 $\alpha$ 关于态射 $f : B \to A$ 的自然性方框：
     
-```mermaid
-flowchart LR
-    n0_0["C(A, A)"]
-    n0_1["C(B, A)"]
-    n1_0["X(A)"]
-    n1_1["X(B)"]
-    n0_0 -->|"H_A(f) = -∘ f"| n0_1
-    n0_0 -->|"α_A"| n1_0
-    n0_1 -->|"α_B"| n1_1
-    n1_0 -->|"Xf"| n1_1
-```
+![矢量示意图](./figures/tikz-c2cdc6c7a8.svg)
 
     将左上角的恒等态射 $\mathrm{id}_A \in \mathcal{C}(A, A)$ 沿两条路径追踪到右下角：上右路径给出 $\alpha_B(\mathrm{id}_A \circ f) = \alpha_B(f)$，左下路径给出 $(Xf)(\alpha_A(\mathrm{id}_A))$。方框交换直接导出上述米田基本恒等式。由此 $\Psi \circ \Phi = \mathrm{id}$，双射性证毕。
 
@@ -192,17 +172,7 @@ flowchart LR
 
 1. **对 $A$ 的自然性**：固定 $X \in [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$，任取态射 $h : B \to A$，它诱导出预层自然变换 $H_h = h_* : H_B \Rightarrow H_A$（后复合 $h \circ -$）。需证下图交换：
     
-```mermaid
-flowchart LR
-    n0_0["[C^op, Set](H_A, X)"]
-    n0_1["[C^op, Set](H_B, X)"]
-    n1_0["X(A)"]
-    n1_1["X(B)"]
-    n0_0 -->|"-∘ H_h"| n0_1
-    n0_0 -->|"\Phi_A,X"| n1_0
-    n0_1 -->|"\Phi_B,X"| n1_1
-    n1_0 -->|"Xh"| n1_1
-```
+![矢量示意图](./figures/tikz-a58367e750.svg)
 
     对任意 $\alpha : H_A \Rightarrow X$，沿上右路径计算：
     
@@ -213,17 +183,7 @@ $$
     沿左下路径计算得 $(Xh)(\Phi_{A,X}(\alpha)) = (Xh)(\alpha_A(\mathrm{id}_A))$。由前述米田基本恒等式（将 $f$ 取作 $h$），两者相等。
 2. **对 $X$ 的自然性**：固定 $A \in \mathcal{C}$，任取预层间自然变换 $\theta : X \Rightarrow X'$，需证下图交换：
     
-```mermaid
-flowchart LR
-    n0_0["[C^op, Set](H_A, X)"]
-    n0_1["[C^op, Set](H_A, X')"]
-    n1_0["X(A)"]
-    n1_1["X'(A)"]
-    n0_0 -->|"θ ∘ -"| n0_1
-    n0_0 -->|"\Phi_A,X"| n1_0
-    n0_1 -->|"\Phi_A,X'"| n1_1
-    n1_0 -->|"θ_A"| n1_1
-```
+![矢量示意图](./figures/tikz-bd629bf7e4.svg)
 
     对任意 $\alpha : H_A \Rightarrow X$，由自然变换的竖直复合定义，立即有
     
@@ -294,17 +254,7 @@ $$
 
 由推论 4.9，表示对象必同构：$V \otimes_k W \cong W \otimes_k V$。进一步地，沿着这条同构链追踪 $\mathrm{id}_{V\otimes_k W}$（米田引理的显式公式）：它先映至泛双线性映射 $\otimes : V\times W \to V\otimes_k W$，再复合换位 $(w,v) \mapsto (v,w)$，最后经 $W\otimes_k V$ 的泛性质唯一诱导线性同构 $\phi : W\otimes_k V \to V\otimes_k W$，使下图交换：
 
-```mermaid
-flowchart LR
-    n0_0["W × V"]
-    n0_1["W ⊗_k V"]
-    n1_0["V × W"]
-    n1_1["V ⊗_k W"]
-    n0_0 -->|"⊗"| n0_1
-    n0_0 -->|"(w,v)↦(v,w)"| n1_0
-    n0_1 -.->|"∃! φ"| n1_1
-    n1_0 -->|"⊗"| n1_1
-```
+![矢量示意图](./figures/tikz-fe7666276f.svg)
 
 由此自动读出 $\phi(w \otimes v) = v \otimes w$。同样的技巧可直接用于证明“伴随函子在自然同构意义下唯一”（见习题 4.5）。
 
