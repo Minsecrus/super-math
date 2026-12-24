@@ -1,0 +1,207 @@
+% ============================================================================
+% 第 13 章习题全解
+% ============================================================================
+\section*{第~13 章\texorpdfstring{\quad}{ }公理化量子场论：Wightman 公理、Osterwalder--Schrader 重构与散射}
+
+\begin{solution}[\ref{ex:ch13-1}]
+由定义，$W_2(z) = \int_{\R^3}\frac{\dd^3\mathbf{p}}{(2\pi)^3 2\omega_{\mathbf{p}}} e^{-i\omega_{\mathbf{p}} z^0 + i\mathbf{p}\cdot\mathbf{z}}$，其中测度 $\dd\mu_m(p) = \frac{\dd^3\mathbf{p}}{(2\pi)^3 2\omega_{\mathbf{p}}}$ 在正时固有 Lorentz 群 $L_+^\uparrow$ 下不变。设 $z = x - y$ 类空，记 $r \coloneqq \sqrt{-z^2} > 0$。因 $L_+^\uparrow$ 在类空双曲面 $\{z^2 = -r^2\}$ 上传递，存在 $\Lambda\in L_+^\uparrow$ 使 $\Lambda z = (0, 0, 0, r)$，故 $W_2(z) = W_2(\Lambda z) = \int_{\R^3}\frac{\dd^3\mathbf{p}}{(2\pi)^3 2\omega_{\mathbf{p}}} e^{i p_3 r}$。作替换 $\mathbf{p}\mapsto -\mathbf{p}$ 得 $W_2(z) = \overline{W_2(z)} = W_2(-z)$，即在一切类空分离下 $W_2(z)$ 取实值且偶对称。于是自由实标量场满足类空微因果性 $[\phi(x), \phi(y)] = (W_2(x-y) - W_2(y-x)) I = 0$（$(x-y)^2 < 0$）。
+
+在球坐标 $(p,\theta,\varphi)$ 中对极角积分（$p = |\mathbf{p}|$）：
+\begin{align*}
+  W_2(z)
+  &= \frac{1}{4\pi^2 r}\int_0^\infty \frac{p\sin(p r)}{\sqrt{p^2+m^2}}\,\dd p
+   = -\frac{1}{4\pi^2 r}\frac{\dd}{\dd r}\int_0^\infty \frac{\cos(p r)}{\sqrt{p^2+m^2}}\,\dd p.
+\end{align*}
+作双曲换元 $p = m\sinh u$（$\dd p/\sqrt{p^2+m^2} = \dd u$），在复 $u$-平面将积分路径沿虚轴上移 $+i\pi/2$ 化为实衰减积分，得修正 Bessel 函数积分表示：
+\[
+  \int_0^\infty \frac{\cos(p r)}{\sqrt{p^2+m^2}}\,\dd p
+  = \int_0^\infty \cos(m r\sinh u)\,\dd u
+  = \int_0^\infty e^{-m r\cosh v}\,\dd v
+  = K_0(m r).
+\]
+再由微分恒等式 $K_0'(s) = -K_1(s)$，最终得类空区域上的精确闭式表达：
+\[
+  W_2(z) = \frac{m}{4\pi^2\sqrt{-z^2}}\,K_1\!\bigl(m\sqrt{-z^2}\bigr) > 0.
+\]
+当 $m r \gg 1$ 时，$K_1(mr) \sim \sqrt{\frac{\pi}{2mr}}\,e^{-mr}$，表明 $W_2(z)$ 在光锥外呈指数衰减且处处严格正值；而在微因果性对易子 $[\phi(x),\phi(y)] = W_2(x-y) - W_2(y-x)$ 中，两个严格正值的类空传播幅因正反粒子路径交换对称而精确相消为零。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-2}]
+利用 Schwinger 参数 $\frac{1}{|p|^2 + m^2} = \int_0^\infty e^{-t(|p|^2+m^2)}\,\dd t$，对 $x\neq 0$ 交换积分顺序并完成二维高斯积分：
+\[
+  G_E(x) = \int_0^\infty e^{-m^2 t}\!\left(\int_{\R^2}\frac{\dd^2 p}{(2\pi)^2} e^{-t|p|^2 + ip\cdot x}\right)\dd t
+  = \int_0^\infty \frac{e^{-m^2 t - |x|^2/(4t)}}{4\pi t}\,\dd t.
+\]
+记 $r \coloneqq |x| > 0$，作变量替换 $t = \frac{r}{2m} e^u$（$u\in\R$，$\frac{\dd t}{t} = \dd u$），得
+\[
+  G_E(x) = \frac{1}{4\pi}\int_{-\infty}^{+\infty} e^{-m r\cosh u}\,\dd u
+  = \frac{1}{2\pi}\int_0^\infty e^{-m r\cosh u}\,\dd u = \frac{1}{2\pi} K_0(m|x|).
+\]
+由 $K_0$ 的渐近展开：(1) 短距 $|x|\to 0^+$ 时，$G_E(x) = -\frac{1}{2\pi}\bigl(\ln\frac{m|x|}{2} + \gamma_E\bigr) + O(|x|^2\ln|x|)$，呈二维对数奇性且属 $L^1_{\mathrm{loc}}(\R^2)\cap L^2(\R^2)$；(2) 长距 $|x|\to\infty$ 时，$G_E(x) \sim (8\pi m|x|)^{-1/2}e^{-m|x|}$，按质量隙 $m$ 指数衰减。
+
+在 $\Sch'(\R^2)$ 中验证 $(-\Delta + m^2)G_E = \delta^{(2)}$：方法一（Fourier 变换），因 $\widehat{G}_E(p) = (|p|^2+m^2)^{-1} \in L^2(\R^2)$，对任意 $\varphi\in\Sch(\R^2)$，由 Plancherel 定理得
+\[
+  \bigl\langle (-\Delta + m^2)G_E,\, \varphi\bigr\rangle
+  = \bigl\langle G_E,\, (-\Delta + m^2)\varphi\bigr\rangle
+  = \int_{\R^2} \frac{|p|^2 + m^2}{|p|^2 + m^2}\widehat{\varphi}(p)\,\frac{\dd^2 p}{(2\pi)^2} = \varphi(0).
+\]
+方法二（实空间挖洞 Green 公式）：在 $r > 0$ 上，$K_0(mr)$ 满足修正 Bessel 方程 $K_0''(s) + s^{-1}K_0'(s) - K_0(s) = 0$，故 $(-\Delta + m^2)G_E = 0$ 逐点成立。对任意 $\varphi\in\Sch(\R^2)$，在区域 $\Omega_\varepsilon \coloneqq \{|x| > \varepsilon\}$（外法向为 $-\partial_r$）上应用 Green 第二恒等式：
+\[
+  \int_{\Omega_\varepsilon} G_E\,(-\Delta + m^2)\varphi\,\dd^2 x
+  = \int_{|x|=\varepsilon}\bigl(-\varphi\,\partial_r G_E + G_E\,\partial_r\varphi\bigr)\,\dd s.
+\]
+当 $\varepsilon\to 0^+$ 时，圆周长为 $2\pi\varepsilon$，$G_E(\varepsilon) = O(\ln\varepsilon)$ 使第二项为 $O(\varepsilon\ln\varepsilon)\to 0$，而 $-\partial_r G_E(\varepsilon) = \frac{m}{2\pi}K_1(m\varepsilon) = \frac{1}{2\pi\varepsilon} + O(\varepsilon\ln\varepsilon)$，故第一项极限恰为 $\varphi(0)$，再次证得 $(-\Delta + m^2)G_E = \delta^{(2)}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-3}]
+记 $\mathcal{E}_+ \coloneqq \bigoplus_{n\ge 0}\Sch_+(\R^{dn})$，半范数 $\norm{\underline{f}}_{\mathrm{OS}} \coloneqq \langle\underline{f},\underline{f}\rangle_{\mathrm{OS}}^{1/2}$，零空间 $\mathcal{N}_+ \coloneqq \{\underline{f}\in\mathcal{E}_+ : \norm{\underline{f}}_{\mathrm{OS}} = 0\}$。对 $t \ge 0$，$(T_t f_n)((\tau_1,\mathbf{x}_1),\dots) \coloneqq f_n((\tau_1-t,\mathbf{x}_1),\dots)$ 将 $\mathcal{E}_+$ 映入自身，满足 $T_0 = I$ 与 $T_s T_t = T_{s+t}$。
+
+\textbf{第一步（对称性）}：对 $f_j\in\Sch_+(\R^{dj})$，直接计算反射得
+\[
+  \bigl(\Theta(T_t f_j)\bigr)((\tau_1,\mathbf{x}_1),\dots)
+  = \overline{f_j((-\tau_j-t,\mathbf{x}_j),\dots)}
+  = (\Theta f_j)\bigl((\tau_1+t,\mathbf{x}_1),\dots\bigr).
+\]
+由公理 (OS1) 欧氏时间平移不变性，对 $S_{j+k}$ 的全部 $j+k$ 个变元整体施加时间平移 $+t$，恰好消去左因子的 $+t$ 并在右因子引入 $T_t$，即 $S_{j+k}(\Theta(T_t f_j)\otimes g_k) = S_{j+k}((\Theta f_j)\otimes T_t g_k)$，故 $\langle T_t\underline{f}, \underline{g}\rangle_{\mathrm{OS}} = \langle\underline{f}, T_t\underline{g}\rangle_{\mathrm{OS}}$。
+
+\textbf{第二步（二进迭代与收缩界）}：固定 $\underline{f}\in\mathcal{E}_+$ 与 $t\ge 0$，记 $a_m \coloneqq \norm{T_{2^m t}\underline{f}}_{\mathrm{OS}}$（$m\ge 0$），$a_{-1}\coloneqq\norm{\underline{f}}_{\mathrm{OS}}$。由第一步对称性与反射正性 (OS2) 蕴含的 Cauchy--Schwarz 不等式，对一切 $k\ge 0$ 有 $a_k^2 = \langle T_{2^k t}\underline{f}, T_{2^k t}\underline{f}\rangle_{\mathrm{OS}} = \langle T_{2^{k-1}t}\underline{f}, T_{2^{k+1}t}\underline{f}\rangle_{\mathrm{OS}} \le a_{k-1} a_{k+1}$（$k=0$ 时取 $a_{-1} a_1$）。由数学归纳法立证对所有 $m\ge 1$ 成立
+\[
+  a_0 \le a_{-1}^{1 - 2^{-m}}\, a_m^{2^{-m}}
+  \qquad\bigl(\text{即 }\norm{T_t\underline{f}}_{\mathrm{OS}} \le \norm{\underline{f}}_{\mathrm{OS}}^{1 - 2^{-m}}\norm{T_{2^m t}\underline{f}}_{\mathrm{OS}}^{2^{-m}}\bigr).
+\]
+利用缓增性 (OS0)：$\underline{f}$ 仅含有限项 $0\le n\le N$，对平移量 $s>0$，权函数满足 $(1+|x+(s,\mathbf{0})|^2)^{a/2}\le 2^{a/2}(1+s^2)^{a/2}(1+|x|^2)^{a/2}$ 而导数范数平移不变，故 $\norm{T_s f_n}_{\Sch, s_0} \le C_1(1+s)^{s_0}\norm{f_n}_{\Sch, s_0}$，从而存在仅依赖 $\underline{f}$ 的常数 $C, M > 0$ 使 $\norm{T_s\underline{f}}_{\mathrm{OS}}^2 \le C(1+s)^M$。代回二进不等式并令 $m\to\infty$，因 $\lim_{m\to\infty}(1+2^m t)^{M\cdot 2^{-m-1}} = 1$，得 $\norm{T_t\underline{f}}_{\mathrm{OS}} \le \norm{\underline{f}}_{\mathrm{OS}}$。
+
+\textbf{第三步（商空间良定义、强连续性与正定生成元）}：若 $\underline{f}\in\mathcal{N}_+$，则 $\norm{T_t\underline{f}}_{\mathrm{OS}} \le \norm{\underline{f}}_{\mathrm{OS}} = 0$，故 $T_t\mathcal{N}_+\subset\mathcal{N}_+$。由此 $P(t)[\underline{f}] \coloneqq [T_t\underline{f}]$ 在 $\mathcal{E}_+/\mathcal{N}_+$ 上良定义且 $\norm{P(t)} \le 1$，唯一延拓为 $\cH_{\mathrm{OS}}$ 上的自伴收缩半群，且 $P(t) = P(t/2)^* P(t/2) \ge 0$。当 $t\to 0^+$ 时在 $\Sch(\R^{dn})$ 中 $T_t f_n\to f_n$，由 $S_{j+k}$ 连续性得 $\langle[\underline{f}], P(t)[\underline{f}]\rangle_{\mathrm{OS}}\to\norm{[\underline{f}]}_{\mathrm{OS}}^2$，结合收缩性
+\[
+  \norm{P(t)[\underline{f}] - [\underline{f}]}_{\mathrm{OS}}^2
+  \le 2\bigl(\norm{[\underline{f}]}_{\mathrm{OS}}^2 - \langle[\underline{f}], P(t)[\underline{f}]\rangle_{\mathrm{OS}}\bigr) \xrightarrow{t\to 0^+} 0.
+\]
+由一致有界性与稠密性知 $P(t)$ 强连续；按自伴收缩半群谱定理，存在唯一正自伴算子 $H \ge 0$ 使 $P(t) = e^{-t H}$（$t\ge 0$）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-4}]
+由 SNAG 谱定理，$U(x) = \int_{\overline{V}_+} e^{i p\cdot x}\,E(\dd p)$，故 $h(x) = \int_{\overline{V}_+} e^{i p\cdot x}\,\dd\mu_{\Psi,\Phi}(p)$，其中复 Borel 测度 $\mu_{\Psi,\Phi}(\Delta) \coloneqq \langle\Psi, E(\Delta)\Phi\rangle$ 满足总变差界 $|\mu_{\Psi,\Phi}|(\overline{V}_+) \le \norm{\Psi}\norm{\Phi} < \infty$。
+
+\textbf{第一步（前管域全纯延拓与边界连续性）}：对 $z = x + i y \in \R^4 + i\overline{V}_+$，因 $p, y \in \overline{V}_+$，有 $p\cdot y = p^0 y^0 - \mathbf{p}\cdot\mathbf{y} \ge |\mathbf{p}|\,|\mathbf{y}| - |\mathbf{p}|\,|\mathbf{y}| = 0$，故 $|e^{i p\cdot z}| = e^{-p\cdot y} \le 1$ 一致成立。定义 $\widetilde{h}(z) \coloneqq \int_{\overline{V}_+} e^{i p\cdot z}\,\dd\mu_{\Psi,\Phi}(p)$。由控制收敛定理，$\widetilde{h}$ 在闭管域 $\R^4 + i\overline{V}_+$ 上有界连续（$|\widetilde{h}(z)| \le \norm{\Psi}\norm{\Phi}$）且边值等于 $h(x)$。对内点 $z = x + iy\in\R^4 + i V_+$，有 $p\cdot y \ge (y^0 - |\mathbf{y}|)p^0 \ge c(y)\sqrt{(p^0)^2 + |\mathbf{p}|^2}$（$c(y) = (y^0 - |\mathbf{y}|)/\sqrt{2} > 0$），故 $p^\mu e^{-p\cdot y}$ 一致有界，由微分号下求导定理（或 Morera 定理）知 $\widetilde{h}$ 在 $\R^4 + i V_+$ 上有界全纯。
+
+\textbf{第二步（沿前光锥复射线的唯一性）}：设 $h$ 在非空开球 $B_\delta(0)\subset\R^4$ 上恒为零。任取 $v\in V_+$ 与 $x_0\in B_\delta(0)$，考察 $g_{x_0,v}(\lambda) \coloneqq \widetilde{h}(x_0 + \lambda v)$（$\operatorname{Im}\lambda \ge 0$）。当 $\operatorname{Im}\lambda > 0$ 时 $\operatorname{Im}(x_0+\lambda v) = (\operatorname{Im}\lambda)v \in V_+$，故 $g_{x_0,v}$ 在上半平面 $\mathbb{H}_+$ 有界全纯、连续至实轴且在实开区间 $(-\varepsilon,\varepsilon)$ 上恒为零。由 Schwarz 反射原理，令下半平面取 $g_{x_0,v}(\lambda) \coloneqq \overline{g_{x_0,v}(\bar{\lambda})}$，由 Morera 定理（拆为上下两半并消去实线段积分）知延拓函数在连通域 $\mathbb{H}_+\cup(-\varepsilon,\varepsilon)\cup\mathbb{H}_-$ 上全纯，且在实开段 $(-\varepsilon,\varepsilon)$ 上为零；按全纯函数唯一性定理，$g_{x_0,v} \equiv 0$，由连续性得 $h(x_0 + t v) = 0$（$\forall t\in\R$）。
+
+对任意 $y\in\R^4$，取 $M > |y^0| + |\mathbf{y}|$，令 $v_1 \coloneqq (M,\mathbf{0}) + y \in V_+$、$v_2 \coloneqq (M,\mathbf{0})\in V_+$，则 $y = v_1 - v_2$。先沿 $v_1$ 方向由上段知 $h$ 在平移开球 $B_\delta(v_1) = B_\delta(0) + v_1$ 上恒为零；再以 $B_\delta(v_1)$ 为初球沿 $v_2\in V_+$ 重复论证，得 $h(x_1 + s v_2) = 0$（$\forall x_1\in B_\delta(v_1),\,s\in\R$）。取 $x_1 = v_1,\,s = -1$ 即得 $h(y) = 0$，故 $h \equiv 0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-5}]
+(1) \textbf{Bogoliubov 变换与 Hilbert--Schmidt 判准}：记 $\omega_j(\mathbf{p}) \coloneqq \sqrt{|\mathbf{p}|^2 + m_j^2}$（$j=1,2$）。由 $t=0$ 模态关系 $\widehat{\phi}(\mathbf{p}) = (2\omega_j)^{-1/2}(a_j(\mathbf{p}) + a_j^\dagger(-\mathbf{p}))$ 与 $\widehat{\pi}(\mathbf{p}) = -i(\omega_j/2)^{1/2}(a_j(\mathbf{p}) - a_j^\dagger(-\mathbf{p}))$，反解 $a_2(\mathbf{p}) = \sqrt{\omega_2/2}\,\widehat{\phi}(\mathbf{p}) + i(2\omega_2)^{-1/2}\widehat{\pi}(\mathbf{p})$ 并代换为 $a_1, a_1^\dagger$，即得 $a_2(\mathbf{p}) = \alpha(\mathbf{p})a_1(\mathbf{p}) + \beta(\mathbf{p})a_1^\dagger(-\mathbf{p})$，其中
+\[
+  \alpha(\mathbf{p}) \coloneqq \frac{1}{2}\!\left(\sqrt{\frac{\omega_2}{\omega_1}} + \sqrt{\frac{\omega_1}{\omega_2}}\right) = \cosh\theta_{\mathbf{p}},
+  \qquad
+  \beta(\mathbf{p}) \coloneqq \frac{1}{2}\!\left(\sqrt{\frac{\omega_2}{\omega_1}} - \sqrt{\frac{\omega_1}{\omega_2}}\right) = \sinh\theta_{\mathbf{p}},
+\]
+满足 $\alpha^2 - \beta^2 = 1$ 及大动量渐近 $\beta(\mathbf{p}) = \frac{m_2^2-m_1^2}{2\sqrt{\omega_1\omega_2}(\omega_1+\omega_2)} \sim \frac{m_2^2-m_1^2}{4|\mathbf{p}|^2}$。在三维有限箱 $[0,L]^3$（$\mathbf{p}\in\frac{2\pi}{L}\Z^3$）中，紫外积分 $\int_{\R^3}|\beta(\mathbf{p})|^2\,\dd^3\mathbf{p} < \infty$ 收敛，故 $\sum_{\mathbf{p}}|\beta(\mathbf{p})|^2 \sim c_0 L^3 < \infty$，按 Shale--Stinespring 定理两表示在有限体积下酉等价，但真空重叠呈体积极速衰减：
+\[
+  |\langle \Omega_1, \Omega_2\rangle|^2
+  = \prod_{\mathbf{p}\in\frac{2\pi}{L}\Z^3} \frac{1}{\cosh\theta_{\mathbf{p}}}
+  = \exp\!\left(-\frac{1}{2}\sum_{\mathbf{p}}\ln\bigl(1 + |\beta(\mathbf{p})|^2\bigr)\right)
+  \sim \exp(-c_1 L^3) \xrightarrow{L\to\infty} 0.
+\]
+而在无限体积 $\R^3$ 中，平移不变算子 $(Bu)(\mathbf{p}) = \beta(\mathbf{p})\overline{u(-\mathbf{p})}$ 的 Hilbert--Schmidt 范数因无限体积因子发散 $\Tr(B^*B) = \Vol(\R^3)\int|\beta(\mathbf{p})|^2\frac{\dd^3\mathbf{p}}{(2\pi)^3} = +\infty$（空间维数 $s\ge 4$ 时连紫外积分亦发散）。
+
+(2) \textbf{无限体积酉不等价性的初等严格证明}：反设存在酉算子 $V : \cH_1\to\cH_2$ 交织等时场与动量，则对一切 Weyl 算子 $W_j(f,g) \coloneqq e^{i(\phi_j(f)+\pi_j(g))}$（实 $f,g\in\Sch(\R^3)$）均有 $V W_1(f,g)V^{-1} = W_2(f,g)$。由正规序化得真空期望值
+\[
+  \gamma_j(f,g) \coloneqq \langle\Omega_j, W_j(f,g)\Omega_j\rangle
+  = \exp\!\left(-\frac{1}{4}\int_{\R^3}\left(\frac{|\widehat{f}(\mathbf{p})|^2}{\omega_j(\mathbf{p})} + \omega_j(\mathbf{p})|\widehat{g}(\mathbf{p})|^2\right)\frac{\dd^3\mathbf{p}}{(2\pi)^3}\right).
+\]
+固定非零实函数 $f\in\Sch(\R^3)$，记平移 $f_{\mathbf{a}}(\mathbf{x}) \coloneqq f(\mathbf{x}-\mathbf{a})$（$\widehat{f}_{\mathbf{a}}(\mathbf{p}) = e^{-i\mathbf{p}\cdot\mathbf{a}}\widehat{f}(\mathbf{p})$）。对任意两相干态 $\Psi_1 = W_1(g_1,g_2)\Omega_1$ 与 $\Psi_2 = W_1(h_1,h_2)\Omega_1$，由 Weyl 关系 $W_1(u)W_1(v) = e^{-\frac{i}{2}\sigma(u,v)}W_1(u+v)$（$\sigma((u_1,u_2),(v_1,v_2)) = \int(u_1 v_2 - u_2 v_1)\,\dd^3\mathbf{x}$）得
+\[
+  \langle \Psi_1, W_1(f_{\mathbf{a}}, 0)\Psi_2\rangle
+  = e^{\frac{i}{2}\sigma((g_1,g_2),(h_1,h_2)) + \frac{i}{2}\int(g_2+h_2)f_{\mathbf{a}}\,\dd^3\mathbf{x}}\,
+    \gamma_1\bigl(h_1 - g_1 + f_{\mathbf{a}},\, h_2 - g_2\bigr).
+\]
+当 $|\mathbf{a}|\to\infty$ 时，$\int(g_2+h_2)f_{\mathbf{a}}\,\dd^3\mathbf{x}\to 0$，且 $\gamma_1$ 指数中的交叉项 $\int \omega_1^{-1}\overline{(\widehat{h}_1-\widehat{g}_1)}\widehat{f}\,e^{-i\mathbf{p}\cdot\mathbf{a}}\frac{\dd^3\mathbf{p}}{(2\pi)^3} \to 0$（Riemann--Lebesgue 引理），故 $\lim_{|\mathbf{a}|\to\infty}\langle\Psi_1, W_1(f_{\mathbf{a}},0)\Psi_2\rangle = \gamma_1(f,0)\langle\Psi_1,\Psi_2\rangle$。由相干态张成稠密及 $\norm{W_1(f_{\mathbf{a}},0)}=1$，推出弱极限 $W_1(f_{\mathbf{a}},0) \xrightarrow{w} \gamma_1(f,0)I_{\cH_1}$。将其作用于单位向量 $\Psi \coloneqq V^{-1}\Omega_2$：一方面极限为 $\gamma_1(f,0)$，另一方面由酉等价与平移不变性恒有 $\langle\Psi, W_1(f_{\mathbf{a}},0)\Psi\rangle = \langle\Omega_2, W_2(f_{\mathbf{a}},0)\Omega_2\rangle = \gamma_2(f,0)$。故 $\gamma_1(f,0) = \gamma_2(f,0)$ 对一切实 $f\in\Sch(\R^3)$ 成立，取对数得
+\[
+  \int_{\R^3}\left(\frac{1}{\sqrt{|\mathbf{p}|^2+m_1^2}} - \frac{1}{\sqrt{|\mathbf{p}|^2+m_2^2}}\right)|\widehat{f}(\mathbf{p})|^2\,\dd^3\mathbf{p} = 0.
+\]
+当 $m_1\neq m_2$ 时括号内严格保号，取任意非零 $f\in\Sch(\R^3)$ 矛盾，证毕两等时 Fock 表示酉不等价。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-6}]
+对 Dirichlet 边界（$\phi_0 = \phi_{N+1} = 0$）的一维格点链 $H = \frac{1}{2}\pi^T\pi + \frac{1}{2}\phi^T K\phi$，势能矩阵为正定三对角矩阵 $K = (2 + m^2)I_N - (S + S^T)$（$S$ 为上移位矩阵），基态高斯关联矩阵为 $X = \frac{1}{2}K^{-1/2}$ 与 $P = \frac{1}{2}K^{1/2}$，满足纯态恒等式 $X P = \frac{1}{4}I_N$。按半链 $A = \{L+1,\dots,2L\}$ 与补集 $B = \{1,\dots,L\}$ 分块，有
+\[
+  X_{AA} P_{AA} + X_{AB} P_{BA} = \frac{1}{4} I_A
+  \implies
+  X_{AA} P_{AA} - \frac{1}{4} I_A = -X_{AB} P_{BA}.
+\]
+对 $X_{AA}$ 谱分解后作相似对称化 $D \coloneqq -X_{AA}^{-1/2} X_{AB} P_{BA} X_{AA}^{1/2}$，其非负特征值 $d_k = \nu_k^2 - \frac{1}{4}$ 无大数相减误差，单粒子纠缠能级直接由 $\epsilon_k = \ln\bigl((\nu_k + \frac{1}{2})^2 / d_k\bigr)$ 高精度给出。对格点 Bisognano--Wichmann 模哈密顿量 $\mathcal{K}_{\mathrm{BW}} = \frac{1}{2}\pi_A^T M_\pi\pi_A + \frac{1}{2}\phi_A^T M_\phi\phi_A$，其简正模频率为 $\epsilon_k^{\mathrm{BW}} = \sqrt{\lambda_k(M_\pi^{1/2} M_\phi M_\pi^{1/2})}$，对应 $\beta = 1$ 热态协方差为
+\begin{align*}
+  X_{\mathrm{BW}}
+  &= M_\pi^{1/2} U_{\mathrm{BW}}\diag\!\left(\frac{1}{2\epsilon_k^{\mathrm{BW}}}\coth\frac{\epsilon_k^{\mathrm{BW}}}{2}\right) U_{\mathrm{BW}}^T M_\pi^{1/2}, \\
+  P_{\mathrm{BW}}
+  &= M_\pi^{-1/2} U_{\mathrm{BW}}\diag\!\left(\frac{\epsilon_k^{\mathrm{BW}}}{2}\coth\frac{\epsilon_k^{\mathrm{BW}}}{2}\right) U_{\mathrm{BW}}^T M_\pi^{-1/2}.
+\end{align*}
+实现与断言校验如下：
+
+\begin{pythoncode}
+import numpy as np
+from scipy.special import ellipk
+
+L, m = 60, 0.15
+N = 2 * L
+
+# 1. 构造 Dirichlet 边界 1D Klein-Gordon 格点链基态关联矩阵
+K = np.diag(np.full(N, 2.0 + m ** 2))
+K -= np.diag(np.ones(N - 1), 1) + np.diag(np.ones(N - 1), -1)
+ev, U = np.linalg.eigh(K)
+X = 0.5 * (U * (1.0 / np.sqrt(ev))) @ U.T
+P = 0.5 * (U * np.sqrt(ev)) @ U.T
+
+# 2. 用分块恒等式精确求解半链纠缠谱 (无浮点相消)
+XA, PA = X[L:, L:], P[L:, L:]
+XAB, PBA = X[L:, :L], P[:L, L:]
+eX, UX = np.linalg.eigh(XA)
+sqX = (UX * np.sqrt(eX)) @ UX.T
+invsqX = (UX * (1.0 / np.sqrt(eX))) @ UX.T
+D = -invsqX @ XAB @ PBA @ sqX
+D = 0.5 * (D + D.T)
+d_eigs = np.linalg.eigvalsh(D)
+nu = np.sqrt(0.25 + np.maximum(d_eigs, 0.0))
+eps_ex = np.log((nu + 0.5) ** 2 / np.maximum(d_eigs, 1e-300))[::-1]
+
+# 解析椭圆积分间隔与奇数倍线性斜坡检验
+k_mod = 2.0 / (2.0 + m ** 2 + m * np.sqrt(4.0 + m ** 2))
+eps0_th = np.pi * ellipk(1.0 - k_mod ** 2) / ellipk(k_mod ** 2)
+n_idx = np.arange(5)
+eps_lin = (2 * n_idx + 1) * eps0_th
+assert np.max(np.abs(eps_ex[:5] - eps_lin) / eps_lin) < 1e-5
+
+# 3. 构造线性斜坡格点 Bisognano-Wichmann 模哈密顿量
+w_site = 2.0 * np.pi * (np.arange(L) + 0.5)
+w_bond = 2.0 * np.pi * np.arange(1, L + 1)
+M_phi = np.diag(w_site * m ** 2)
+for j in range(L - 1):
+    M_phi[j, j] += w_bond[j]
+    M_phi[j + 1, j + 1] += w_bond[j]
+    M_phi[j, j + 1] -= w_bond[j]
+    M_phi[j + 1, j] -= w_bond[j]
+M_phi[L - 1, L - 1] += w_bond[L - 1]
+
+s_pi = np.sqrt(w_site)
+H_sym = (s_pi[:, None] * M_phi) * s_pi[None, :]
+e_bw, U_bw = np.linalg.eigh(H_sym)
+eps_bw = np.sqrt(e_bw)
+
+coth_h = 1.0 / np.tanh(0.5 * eps_bw)
+X_bw = (s_pi[:, None] * U_bw) @ (
+    (0.5 * coth_h / eps_bw)[:, None] * (U_bw.T * s_pi[None, :])
+)
+inv_s = 1.0 / s_pi
+P_bw = (inv_s[:, None] * U_bw) @ (
+    (0.5 * coth_h * eps_bw)[:, None] * (U_bw.T * inv_s[None, :])
+)
+
+rel_spec = np.max(np.abs(eps_bw[:5] - eps_ex[:5]) / eps_ex[:5])
+rel_X = np.max(np.abs(XA - X_bw)) / np.max(np.abs(XA))
+rel_P = np.max(np.abs(PA - P_bw)) / np.max(np.abs(PA))
+assert rel_spec < 3e-3
+assert rel_X < 3e-3 and rel_P < 3e-3
+\end{pythoncode}
+在 $L=60,\,m=0.15$ 处，精确半链单粒子纠缠谱为 $\epsilon_{1..5} \approx (2.4811,\, 7.4432,\, 12.4053,\, 17.3675,\, 22.3296)$，与奇数倍线性律 $(2n-1)\varepsilon_0$（$\varepsilon_0 \approx 2.4811$）的相对偏差低至 $1.6\times 10^{-6}$；线性斜坡格点模哈密顿量 $\mathcal{K}_{\mathrm{BW}}$ 给出的前五阶模能级与精确谱相对误差仅为 $0.14\%$（源于 $O(m^2)$ 格点色散修正），且其 $\beta=1$ 热协方差 $(X_{\mathrm{BW}}, P_{\mathrm{BW}})$ 与精确半链约化态 $(X_A, P_A)$ 的全矩阵最大元素相对偏差分别低于 $0.20\%$ 与 $0.09\%$，直接印证了 Bisognano--Wichmann 定理预言的线性斜坡律。
+\end{solution}

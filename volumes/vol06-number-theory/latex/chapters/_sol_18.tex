@@ -1,0 +1,285 @@
+\section*{第~18 章\texorpdfstring{\quad}{ }欧氏张量几何：凸包平均宽度定价与张量界估计}
+
+\begin{solution}[\ref{ex:ch18-1}]
+(1) \textbf{约化密度矩阵计算}：
+\begin{itemize}[leftmargin=1.6em]
+  \item $\mathrm{GHZ} = |000\rangle+|111\rangle$：$\|\mathrm{GHZ}\|_F^2 = 2$。沿第一指标展开为 $|0\rangle\otimes|00\rangle + |1\rangle\otimes|11\rangle$，两条件态正交且范数平方均为 $1$，故 $\rho_1(\mathrm{GHZ}) = \frac{1}{2}I_2$；由置换对称性，
+  \[
+    \rho_1(\mathrm{GHZ}) = \rho_2(\mathrm{GHZ}) = \rho_3(\mathrm{GHZ}) = \frac{1}{2}I_2.
+  \]
+  \item $W = |100\rangle+|010\rangle+|001\rangle$：$\|W\|_F^2 = 3$。沿第一指标写为 $|0\rangle\otimes(|10\rangle+|01\rangle) + |1\rangle\otimes|00\rangle$，两条件态正交且范数平方分别为 $2$ 与 $1$，由对称性得
+  \[
+    \rho_1(W) = \rho_2(W) = \rho_3(W) = \operatorname{diag}\Bigl(\frac{2}{3},\, \frac{1}{3}\Bigr).
+  \]
+  \item $T_{\mathrm{ss}} = |000\rangle+|111\rangle+|222\rangle+|012\rangle$：$\|T_{\mathrm{ss}}\|_F^2 = 4$。沿第一指标写为 $|0\rangle\otimes(|00\rangle+|12\rangle) + |1\rangle\otimes|11\rangle + |2\rangle\otimes|22\rangle$，三条件态两两正交且范数平方依次为 $2, 1, 1$；同理沿第二、三指标展开得
+  \begin{align*}
+    \rho_1(T_{\mathrm{ss}}) &= \operatorname{diag}\bigl(\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4}\bigr), &
+    \rho_2(T_{\mathrm{ss}}) &= \operatorname{diag}\bigl(\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{1}{4}\bigr), \\
+    \rho_3(T_{\mathrm{ss}}) &= \operatorname{diag}\bigl(\tfrac{1}{4}, \tfrac{1}{4}, \tfrac{1}{2}\bigr).
+  \end{align*}
+\end{itemize}
+
+(2) \textbf{$\mathrm{GHZ}$ 的极稳定性}：因 $\rho_j(\mathrm{GHZ}) = \frac{1}{2}I_2$（$j=1,2,3$），故约化矩映射满足 $\mu(\mathrm{GHZ}) = 0$。由定理~\ref{thm:ch18-etg-kempf-ness}(2)--(3)，$\mathrm{GHZ}$ 在 $\SL_2(\C)^{\times 3}$ 轨道上达到全局极小范数，轨道必闭（即极稳定），且 $\operatorname{cap}(\mathrm{GHZ}) = \|\mathrm{GHZ}\|_F = \sqrt{2}$。
+
+(3) \textbf{$W$ 的不稳定/偏移半稳定与 $T_{\mathrm{ss}}$ 的严格半稳定性}：在无偏移 $\SL_2(\C)^{\times 3}$ 下，取 $g(t) = \operatorname{diag}(t^{-1}, t)^{\otimes 3} \in \SL_2(\C)^{\times 3}$（$t>0$），每一项含两个 $|0\rangle$ 与一个 $|1\rangle$，故 $g(t)\cdot W = t^{-1}W \to 0$（$t\to\infty$），从而 $0\in\overline{\SL_2(\C)^{\times 3}\cdot W}$ 且 $\operatorname{cap}(W) = 0$。
+
+转而考察目标谱 $\lambda^* = (2/3, 1/3)$ 对应的偏移标度范数：对任意 $g = (g_1, g_2, g_3)\in\GL_2(\C)^{\times 3}$，作 QR 分解 $g_j = u_j b_j$，其中 $u_j\in\mathrm{U}(2)$ 且 $b_j = \bigl(\begin{smallmatrix} a_j & c_j \\ 0 & d_j \end{smallmatrix}\bigr)$ 为上三角矩阵。由酉不变性知 $\|g\cdot W\|_F = \|b\cdot W\|_F$，直接展开得
+\[
+  b\cdot W
+  = d_1 a_2 a_3|100\rangle + a_1 d_2 a_3|010\rangle + a_1 a_2 d_3|001\rangle + \gamma|000\rangle
+\]
+（$\gamma = c_1 a_2 a_3 + a_1 c_2 a_3 + a_1 a_2 c_3$）。丢弃正交项 $|\gamma|^2$ 并对前三项应用算术--几何平均不等式（AM--GM）：
+\[
+  \|b\cdot W\|_F^2
+  \ge 3\Bigl(|d_1 a_2 a_3|^2 |a_1 d_2 a_3|^2 |a_1 a_2 d_3|^2\Bigr)^{1/3}
+  = 3\prod_{j=1}^3 |a_j|^{4/3}|d_j|^{2/3}.
+\]
+开方即得 $\|g\cdot W\|_F / \prod_{j=1}^3 |a_j|^{2/3}|d_j|^{1/3} \ge \sqrt{3} = \|W\|_F$（在 $g = I$ 处取等），证明 $W$ 在偏移目标谱 $\lambda^*=(2/3, 1/3)$ 下半稳定。
+
+最后考察 $T_{\mathrm{ss}} \in (\C^3)^{\otimes 3}$：取 $h(t) = \operatorname{diag}(t, t^{-1}, 1)\otimes\operatorname{diag}(1, t, t^{-1})\otimes\operatorname{diag}(t^{-1}, 1, t) \in \SL_3(\C)^{\times 3}$，则 $|000\rangle, |111\rangle, |222\rangle$ 均保持不变，而 $h(t)|012\rangle = t^3|012\rangle$，故 $h(t)\cdot T_{\mathrm{ss}} = \Delta_3 + t^3|012\rangle \to \Delta_3$（$t\to 0$）。因 $\Delta_3$ 满足 $\rho_j(\Delta_3) = I_3/3$ 而极稳定，故闭轨道 $\SL_3(\C)^{\times 3}\cdot\Delta_3$ 含于 $\overline{\SL_3(\C)^{\times 3}\cdot T_{\mathrm{ss}}}$ 且不含零点，从而 $\operatorname{cap}(T_{\mathrm{ss}}) = \operatorname{cap}(\Delta_3) = \sqrt{3} > 0$（半稳定）。然而沿第三指标切片，线性组合 $M(\lambda) = \lambda_0 e_{00} + \lambda_1 e_{11} + \lambda_2(e_{22} + e_{01})$ 当 $\lambda_2\neq 0$ 时秩恒 $\ge 2$，故切片张成空间中仅有两枚线性无关的秩一矩阵（$e_{00}$ 与 $e_{11}$），由此 $\rank(T_{\mathrm{ss}}) = 4 > 3 = \rank(\Delta_3)$。因 $\SL_3(\C)^{\times 3}$ 保持张量秩，故 $\Delta_3 \notin \SL_3(\C)^{\times 3}\cdot T_{\mathrm{ss}}$，轨道不闭，$T_{\mathrm{ss}}$ 严格半稳定而非极稳定。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-2}]
+设 $g = (g_1,\dots,g_d) \sim \mathcal{N}(0, I_d)$。
+
+(1) \textbf{单位欧氏球 $B_2^d$}：支撑函数为 $s_{B_2^d}(g) = \|g\|_2$。使用球坐标（单位球面 $S^{d-1}$ 面积 $\omega_{d-1} = 2\pi^{d/2}/\Gamma(d/2)$）并作代换 $u = r^2/2$（$r\,\dd r = \dd u$）：
+\begin{align*}
+  w_G(B_2^d)
+  &= \frac{1}{(2\pi)^{d/2}}\int_{\R^d} \|x\|_2\,e^{-\|x\|_2^2/2}\,\dd x
+  = \frac{2\pi^{d/2}}{(2\pi)^{d/2}\Gamma(\frac{d}{2})}\int_0^\infty r^d e^{-r^2/2}\,\dd r \\
+  &= \frac{2^{1-d/2}}{\Gamma(\frac{d}{2})}\cdot 2^{(d-1)/2}\int_0^\infty u^{(d-1)/2} e^{-u}\,\dd u
+  = \sqrt{2}\,\frac{\Gamma\bigl(\frac{d+1}{2}\bigr)}{\Gamma\bigl(\frac{d}{2}\bigr)}.
+\end{align*}
+上界直接由 Jensen 不等式给出：$w_G(B_2^d) = \E[\sqrt{\|g\|_2^2}] \le \sqrt{\E\|g\|_2^2} = \sqrt{d}$。为证下界，利用 $\Gamma$ 函数在 $(0,\infty)$ 上的对数凸性（H\"older 不等式）：
+\[
+  \Gamma\Bigl(\frac{d+2}{2}\Bigr)
+  \le \Gamma\Bigl(\frac{d+1}{2}\Bigr)^{1/2}\Gamma\Bigl(\frac{d+3}{2}\Bigr)^{1/2}.
+\]
+代入递推式 $\Gamma(\frac{d+2}{2}) = \frac{d}{2}\Gamma(\frac{d}{2})$ 与 $\Gamma(\frac{d+3}{2}) = \frac{d+1}{2}\Gamma(\frac{d+1}{2})$，平方整理得 $\frac{d^2}{4}\Gamma(\frac{d}{2})^2 \le \frac{d+1}{2}\Gamma(\frac{d+1}{2})^2$，开方即证
+\[
+  \frac{d}{\sqrt{d+1}} \le \sqrt{2}\,\frac{\Gamma\bigl(\frac{d+1}{2}\bigr)}{\Gamma\bigl(\frac{d}{2}\bigr)} = w_G(B_2^d) \le \sqrt{d}.
+\]
+
+(2) \textbf{立方体 $B_\infty^d = [-1,1]^d$}：支撑函数为 $s_{B_\infty^d}(g) = \sum_{i=1}^d |g_i| = \|g\|_1$，而 $\E|g_1| = \frac{2}{\sqrt{2\pi}}\int_0^\infty x e^{-x^2/2}\,\dd x = \sqrt{\frac{2}{\pi}}$，故
+\[
+  w_G(B_\infty^d) = d\sqrt{\frac{2}{\pi}},
+  \qquad W(B_\infty^d) = \sqrt{2\pi}\,w_G(B_\infty^d) = 2d.
+\]
+
+(3) \textbf{$\ell_1$ 球 $B_1^d$ 与极体宽度不等式}：$s_{B_1^d}(g) = \max_{1\le i\le d}|g_i| = \|g\|_\infty$。
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{上界}：对任意 $\beta > 0$，由 Jensen 不等式与并集界得
+  \[
+    e^{\beta w_G(B_1^d)}
+    \le \E e^{\beta\max_i |g_i|}
+    \le \sum_{i=1}^d \E\bigl(e^{\beta g_i} + e^{-\beta g_i}\bigr)
+    = 2d\,e^{\beta^2/2}.
+  \]
+  取对数并令 $\beta = \sqrt{2\ln(2d)}$ 立即得 $w_G(B_1^d) \le \frac{\ln(2d)}{\beta} + \frac{\beta}{2} = \sqrt{2\ln(2d)}$。
+  \item \emph{下界}：记尾概率 $\bar\Phi(t) \coloneqq \int_t^\infty \frac{e^{-u^2/2}}{\sqrt{2\pi}}\,\dd u$。对 $t > 0$，函数 $f(t) \coloneqq \bar\Phi(t) - \frac{t}{t^2+1}\frac{e^{-t^2/2}}{\sqrt{2\pi}}$ 满足 $f(\infty)=0$ 且 $f'(t) = -\frac{2}{(t^2+1)^2}\frac{e^{-t^2/2}}{\sqrt{2\pi}} < 0$，故 Mills 比下界 $\bar\Phi(t) > \frac{t}{t^2+1}\frac{e^{-t^2/2}}{\sqrt{2\pi}}$ 恒成立。由独立性，
+  \[
+    \Prob\bigl(\|g\|_\infty > t\bigr)
+    = 1 - \bigl(1 - 2\bar\Phi(t)\bigr)^d
+    \ge 1 - \exp\bigl(-2d\,\bar\Phi(t)\bigr).
+  \]
+  任取 $\varepsilon \in (0, 1/2)$ 并设 $t_d \coloneqq \sqrt{2(1-\varepsilon)\ln d}$，则 $2d\,\bar\Phi(t_d) \ge \frac{2 t_d}{\sqrt{2\pi}(t_d^2+1)}d^\varepsilon \to \infty$（$d\to\infty$）。由 Markov 不等式，$w_G(B_1^d) \ge t_d\,\Prob(\|g\|_\infty > t_d) = (1+o(1))\sqrt{2(1-\varepsilon)\ln d}$。令 $\varepsilon \downarrow 0$ 并联立上界即证 $w_G(B_1^d) = \sqrt{2\ln d}\,(1+o(1))$。
+  \item \emph{极体宽度不等式}：由逐点不等式 $\|g\|_2^2 = \sum g_i^2 \le \|g\|_\infty\|g\|_1$ 开方取期望，经 Cauchy--Schwarz 得
+  \[
+    w_G(B_2^d) = \E\|g\|_2
+    \le \E\bigl[\sqrt{\|g\|_\infty\|g\|_1}\bigr]
+    \le \sqrt{w_G(B_1^d)\,w_G(B_\infty^d)},
+  \]
+  即 $w_G(B_1^d)\,w_G(B_\infty^d) \ge w_G(B_2^d)^2$（渐近上左端 $\sim \frac{2}{\sqrt{\pi}}d\sqrt{\ln d}$，右端 $\sim d$）。
+\end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-3}]
+记 $U \coloneqq g\cdot T \neq 0$，并定义 $\mathcal{H} = V_1\otimes\cdots\otimes V_k$ 上的 Hermite 算子
+\[
+  A \coloneqq \sum_{j=1}^k I_{V_1}\otimes\cdots\otimes X_j\otimes\cdots\otimes I_{V_k},
+\]
+于是 $e^{tX}g\cdot T = e^{tA}U \eqqcolon v(t)$，且 $N(t) \coloneqq \|v(t)\|_F^2 = \langle v(t), v(t)\rangle_F > 0$。对 $t$ 求导利用 $A^* = A$ 与 $v'(t) = A v(t)$ 得
+\[
+  N'(t) = 2\langle v(t), A v(t)\rangle_F,
+  \qquad
+  N''(t) = 4\langle A v(t), A v(t)\rangle_F = 4\|A v(t)\|_F^2.
+\]
+因此 $\varphi(t) = \ln N(t)$ 的一、二阶导数分别为
+\begin{align*}
+  \varphi'(t) &= \frac{2\langle v(t), A v(t)\rangle_F}{\|v(t)\|_F^2}, \\
+  \varphi''(t) &= \frac{4\bigl(\|A v(t)\|_F^2\|v(t)\|_F^2 - \langle v(t), A v(t)\rangle_F^2\bigr)}{\|v(t)\|_F^4} \ge 0,
+\end{align*}
+其中非负性由 Cauchy--Schwarz 不等式直接保证，故 $\varphi$ 在 $\R$ 上光滑凸。
+
+\textbf{线性与严格凸的精确刻画}：由 Cauchy--Schwarz 取等条件，某点 $t_0\in\R$ 满足 $\varphi''(t_0) = 0$，当且仅当 $A v(t_0)$ 与 $v(t_0)$ 线性相关，即存在实特征值 $\lambda\in\R$ 使 $A v(t_0) = \lambda v(t_0)$。由于 $e^{-t_0 A}$ 与 $A$ 可交换，这等价于 $A U = \lambda U$（与 $t_0$ 无关）。一旦 $A U = \lambda U$，便有 $v(t) = e^{\lambda t}U$ 与 $\varphi(t) = \varphi(0) + 2\lambda t$，此时 $\varphi$ 在整个 $\R$ 上为线性函数（且 $\varphi$ 为常函数当且仅当 $AU = 0$，即 $X$ 属于 $U$ 的稳定子李代数）。反之，若 $U$ 不是 $A$ 的特征向量，则对一切 $t\in\R$ 均有 $\varphi''(t) > 0$，从而 $\varphi$ 严格凸。
+
+\textbf{极小范数点的一阶临界性}：若 $U$ 为轨道 $G_0\cdot T$ 上的极小范数点，则对任意 $X = (X_1,\dots,X_k)\in\bigoplus_j i\,\mathfrak{su}(V_j)$，函数 $\varphi(t) = \ln\|e^{tX}U\|_F^2$ 在 $t=0$ 取得最小值，必满足
+\[
+  0 = \varphi'(0) = 2\sum_{j=1}^k \frac{\langle U, (I\otimes\cdots\otimes X_j\otimes\cdots\otimes I)U\rangle_F}{\|U\|_F^2}
+  = 2\sum_{j=1}^k \Tr\bigl(X_j \rho_j(U)\bigr).
+\]
+由于每个无迹 Hermite 算子 $X_j$ 可独立任取，故 $\rho_j(U)$ 正交于 $i\,\mathfrak{su}(V_j)$，结合 $\Tr(\rho_j(U))=1$ 即推出 $\rho_j(U) = I_{d_j}/d_j$（$\mu(U)=0$）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-4}]
+\textbf{显式上界与高维渐近}：由 Urysohn 不等式 \eqref{eq:ch18-etg-urysohn}，$\Vol_d(K) \le \Vol_d(B_2^d)\bigl(\frac{w_G(K)}{w_G(B_2^d)}\bigr)^d$。代入单位球体积 $\Vol_d(B_2^d) = \frac{\pi^{d/2}}{\Gamma(\frac{d}{2}+1)}$ 与习题~\ref{ex:ch18-2} 中的 $w_G(B_2^d) = \sqrt{2}\,\frac{\Gamma(\frac{d+1}{2})}{\Gamma(\frac{d}{2})}$，得精确显式上界：
+\[
+  \Vol_d(K)
+  \le \frac{\pi^{d/2}}{2^{d/2}\,\Gamma\bigl(\frac{d}{2}+1\bigr)}
+  \left(\frac{\Gamma\bigl(\frac{d}{2}\bigr)}{\Gamma\bigl(\frac{d+1}{2}\bigr)}\right)^d
+  w_G(K)^d.
+\]
+当 $d\to\infty$ 时，由 Stirling 公式 $\Gamma(\frac{d}{2}+1) = \sqrt{\pi d}\bigl(\frac{d}{2e}\bigr)^{d/2}(1+O(d^{-1}))$ 得 $\Vol_d(B_2^d) = \frac{1}{\sqrt{\pi d}}\bigl(\frac{2\pi e}{d}\bigr)^{d/2}(1+O(d^{-1}))$，而由 $w_G(B_2^d) = \sqrt{d}\bigl(1 - \frac{1}{4d} + O(d^{-2})\bigr)$ 得 $w_G(B_2^d)^{-d} = d^{-d/2}e^{1/4}(1+O(d^{-1}))$。两者相乘给出精细渐近
+\[
+  \Vol_d(K)
+  \le \frac{e^{1/4}}{\sqrt{\pi d}}\bigl(1 + O(d^{-1})\bigr)
+  \left(\frac{\sqrt{2\pi e}}{d}\,w_G(K)\right)^d,
+\]
+特别地 $\Vol_d(K)^{1/d} \le \bigl(1 + O(\frac{\ln d}{d})\bigr)\frac{\sqrt{2\pi e}}{d}\,w_G(K)$。
+
+\textbf{应用于三量子比特矩多面体 $\Delta(W) \subset \R^3$}：在 $d=3$ 时，$\Vol_3(B_2^3) = \frac{4\pi}{3}$ 且 $w_G(B_2^3) = 2\sqrt{\frac{2}{\pi}}$，于是 Urysohn 上界化简为
+\[
+  \Vol_3(K) \le \frac{4\pi}{3}\cdot\frac{\pi^{3/2}}{16\sqrt{2}}\,w_G(K)^3
+  = \frac{\pi^{5/2}}{12\sqrt{2}}\,w_G(K)^3.
+\]
+对正四面体 $\Delta(W) = \operatorname{conv}\{(0,0,0), (\frac{1}{2},\frac{1}{2},0), (\frac{1}{2},0,\frac{1}{2}), (0,\frac{1}{2},\frac{1}{2})\}$，其精确体积为
+\[
+  \Vol_3(\Delta(W))
+  = \frac{1}{6}\left|\det\begin{pmatrix}
+    1/2 & 1/2 & 0 \\
+    1/2 & 0 & 1/2 \\
+    0 & 1/2 & 1/2
+  \end{pmatrix}\right|
+  = \frac{1}{24} \approx 0.04167.
+\]
+另一方面，由例~\ref{ex:ch18-etg-triangle-wire}(3) 知其精确高斯平均宽度为 $w_G(\Delta(W)) = \frac{3\arccos(-1/3)}{2\pi^{3/2}} \approx 0.51469$，代入 Urysohn 界得
+\[
+  \Vol_3(\Delta(W))
+  \le \frac{\pi^{5/2}}{12\sqrt{2}}\cdot (0.51469)^3 \approx 0.14054.
+\]
+相比之下，$\Delta(W)$ 的最小外接球以中心 $(\frac{1}{4},\frac{1}{4},\frac{1}{4})$ 为球心、半径 $R = \frac{\sqrt{3}}{4}$，其体积为 $\frac{4\pi}{3}R^3 = \frac{\sqrt{3}\pi}{16} \approx 0.34009$。可见 Urysohn 平均宽度界将外接球粗糙界压缩了逾 $2.4$ 倍，且无需求解多面体的完整顶点数或三角剖分。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-5}]
+\textbf{（泛函形式 $\implies$ 熵形式）} 设随机向量 $X$ 在 $\R^n$ 上有光滑正密度 $p$ 与有限微分熵 $h(X) = -\int_{\R^n} p\ln p\,\dd x$，记 $B_j X$ 在 $\R^{n_j}$ 上的边缘密度为 $p_j$（满足 $\int_{\R^{n_j}} p_j = 1$）。在泛函 Brascamp--Lieb 不等式中取 $f_j \coloneqq p_j$，得归一化常数
+\[
+  Z \coloneqq \int_{\R^n} \prod_{j=1}^m p_j(B_j x)^{c_j}\,\dd x \le C\prod_{j=1}^m \|p_j\|_{L^1}^{c_j} = C.
+\]
+定义辅助概率密度 $q(x) \coloneqq Z^{-1}\prod_{j=1}^m p_j(B_j x)^{c_j}$。由相对熵（KL 散度）非负性 $D_{\mathrm{KL}}(p\|q) = \int_{\R^n} p(x)\ln\frac{p(x)}{q(x)}\,\dd x \ge 0$ 与变量替换 $\int_{\R^n} p(x)\ln p_j(B_j x)\,\dd x = \int_{\R^{n_j}} p_j(y)\ln p_j(y)\,\dd y = -h(B_j X)$，展开得
+\[
+  0 \le -h(X) + \sum_{j=1}^m c_j h(B_j X) + \ln Z \le -h(X) + \sum_{j=1}^m c_j h(B_j X) + \ln C,
+\]
+移项即得熵不等式 $h(X) \le \sum_{j=1}^m c_j h(B_j X) + \ln C$。
+
+\textbf{（熵形式 $\implies$ 泛函形式）} 任取非负可积函数 $f_j \in L^1(\R^{n_j})$。由齐次性可设 $\|f_j\|_{L^1} = 1$，经光滑截断与单调收敛只需对光滑正且快速衰减的密度 $f_j$ 证明 $Z \coloneqq \int_{\R^n}\prod_{j=1}^m f_j(B_j x)^{c_j}\,\dd x \le C$。构造 $\R^n$ 上的概率密度 $p(x) \coloneqq Z^{-1}\prod_{j=1}^m f_j(B_j x)^{c_j}$，记 $X\sim p$，其边缘 $B_j X$ 的密度为 $p_j$。直接计算 $X$ 的微分熵：
+\[
+  h(X) = -\int_{\R^n} p(x)\ln p(x)\,\dd x
+  = \ln Z - \sum_{j=1}^m c_j \int_{\R^{n_j}} p_j(y)\ln f_j(y)\,\dd y.
+\]
+将其代入假设的熵不等式 $h(X) \le \sum_{j=1}^m c_j h(B_j X) + \ln C$，整理得
+\[
+  \ln Z - \ln C
+  \le \sum_{j=1}^m c_j \int_{\R^{n_j}} p_j(y)\ln\frac{f_j(y)}{p_j(y)}\,\dd y
+  = -\sum_{j=1}^m c_j D_{\mathrm{KL}}(p_j \| f_j) \le 0,
+\]
+从而 $Z \le C$，双向等价得证。
+
+\textbf{凸体投影--体积界与 Kempf--Ness 容量}：对紧致凸体 $K\subset\R^n$（$\Vol_n(K)>0$），取 $X$ 为 $K$ 上的均匀分布（由光滑逼近涵盖），则 $h(X) = \ln\Vol_n(K)$；而 $B_j X$ 的支集含于 $B_j K$，由均匀分布在固定支集上极大化微分熵得 $h(B_j X) \le \ln\Vol_{n_j}(B_j K)$。代入熵不等式并取指数立即给出广义 Loomis--Whitney 投影--体积界：
+\[
+  \Vol_n(K) \le C \prod_{j=1}^m \Vol_{n_j}(B_j K)^{c_j}.
+\]
+进一步，若取中心高斯向量 $X \sim \mathcal{N}(0, \Sigma)$（$\Sigma \succ 0$），则 $B_j X \sim \mathcal{N}(0, B_j\Sigma B_j^\top)$；当满足标度条件 $\sum_{j=1}^m c_j n_j = n$ 时，微分熵公式 $h(\mathcal{N}(0,\Sigma)) = \frac{1}{2}\ln\bigl((2\pi e)^n\det\Sigma\bigr)$ 中的常数 $(2\pi e)^n$ 恰好消去，给出
+\[
+  \sup_{\Sigma\succ 0} \frac{\det\Sigma}{\prod_{j=1}^m (\det(B_j\Sigma B_j^\top))^{c_j}} \le C^2,
+\]
+其对偶极值恰是 \eqref{eq:ch18-etg-bl-cap} 中由正定阵元组 $A_j\succ 0$ 定义的广义 Kempf--Ness 张量容量倒数。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch18-6}]
+自包含 Python（\texttt{numpy}）验证脚本如下：对 $\mathrm{GHZ}$、$W$、随机实/复 $2\times 2\times 2$ 张量（含 $\operatorname{Det}(T) < 0$ 实张量）以及 $3\times 3\times 3$ 严格半稳定张量 $T_{\mathrm{ss}} = \Delta_3 + |012\rangle$ 运行量子 Sinkhorn 交替算子缩放，逐项核验边缘收敛误差、容量公式 $\operatorname{cap}(T) = \sqrt{2}\,|\operatorname{Det}(T)|^{1/4}$ 与两类稳定轨道的收敛速率差异：
+\begin{pythoncode}
+import math
+import numpy as np
+
+def mode_marginals(T):
+    n2 = float(np.sum(np.abs(T) ** 2))
+    out = []
+    for axis in range(3):
+        axes = [i for i in range(3) if i != axis]
+        rho = np.tensordot(T, T.conj(), axes=(axes, axes)) / n2
+        out.append(rho)
+    return out
+
+def cayley_hyperdet(T):
+    a, b, c, d = T[0, 0, 0], T[0, 0, 1], T[0, 1, 0], T[0, 1, 1]
+    e, f, g, h = T[1, 0, 0], T[1, 0, 1], T[1, 1, 0], T[1, 1, 1]
+    return (
+        a * a * h * h + b * b * g * g + c * c * f * f + d * d * e * e
+        - 2 * (a * b * g * h + a * c * f * h + a * d * e * h
+               + b * c * f * g + b * d * e * g + c * d * e * f)
+        + 4 * (a * d * f * g + b * c * e * h)
+    )
+
+def sinkhorn_capacity(T, steps=300):
+    X = T.astype(np.complex128).copy()
+    for _ in range(steps):
+        for axis in range(3):
+            n2 = float(np.sum(np.abs(X) ** 2))
+            if n2 < 1e-30:
+                return 0.0, float("inf")
+            rho = mode_marginals(X)[axis]
+            vals, vecs = np.linalg.eigh(rho)
+            vals = np.maximum(vals, 1e-15)
+            inv_s = vecs @ np.diag(vals ** (-0.5)) @ vecs.conj().T
+            det_s = abs(np.linalg.det(inv_s))
+            g = inv_s / (det_s ** (1.0 / X.shape[axis]))
+            X = np.moveaxis(np.tensordot(g, X, axes=([1], [axis])), 0, axis)
+    ms = mode_marginals(X)
+    err = max(float(np.linalg.norm(m - np.eye(m.shape[0]) / m.shape[0])) for m in ms)
+    return float(np.linalg.norm(X)), err
+
+# 1. GHZ and W reference states
+GHZ = np.zeros((2, 2, 2))
+GHZ[0, 0, 0] = GHZ[1, 1, 1] = 1.0
+W = np.zeros((2, 2, 2))
+W[1, 0, 0] = W[0, 1, 0] = W[0, 0, 1] = 1.0
+cap_ghz, err_ghz = sinkhorn_capacity(GHZ, steps=50)
+cap_w, _ = sinkhorn_capacity(W, steps=120)
+assert abs(cap_ghz - math.sqrt(2.0)) < 1e-12 and err_ghz < 1e-12
+assert cap_w < 1e-12
+print(f"GHZ: ||T||={np.linalg.norm(GHZ):.4f}, cap={cap_ghz:.6f}, err={err_ghz:.1e}")
+print(f"W:   ||T||={np.linalg.norm(W):.4f}, cap={cap_w:.2e}")
+
+# 2. Random real (including Det < 0) and complex 2x2x2 tensors
+rng = np.random.default_rng(7)
+neg_det_seen = False
+for k in range(5):
+    T_r = rng.normal(size=(2, 2, 2))
+    hdet = cayley_hyperdet(T_r)
+    if hdet < 0:
+        neg_det_seen = True
+    cap, err = sinkhorn_capacity(T_r, steps=300)
+    exact = math.sqrt(2.0) * (abs(hdet) ** 0.25)
+    assert abs(cap - exact) < 1e-10 and err < 1e-10
+    print(f"Real {k}: Det={hdet:+.4f}, ||T||={np.linalg.norm(T_r):.4f} -> cap={cap:.6f} (exact {exact:.6f})")
+assert neg_det_seen
+
+for k in range(4):
+    T_c = rng.normal(size=(2, 2, 2)) + 1j * rng.normal(size=(2, 2, 2))
+    hdet = cayley_hyperdet(T_c)
+    cap, err = sinkhorn_capacity(T_c, steps=300)
+    exact = math.sqrt(2.0) * (abs(hdet) ** 0.25)
+    assert abs(cap - exact) < 1e-10 and err < 1e-10
+    print(f"Cplx {k}: |Det|={abs(hdet):.4f}, ||T||={np.linalg.norm(T_c):.4f} -> cap={cap:.6f} (err={err:.1e})")
+
+# 3. Strictly semistable 3x3x3 tensor Tss = Delta3 + |012> (sub-exponential decay)
+T_ss = np.zeros((3, 3, 3))
+T_ss[0, 0, 0] = T_ss[1, 1, 1] = T_ss[2, 2, 2] = T_ss[0, 1, 2] = 1.0
+cap_50, err_50 = sinkhorn_capacity(T_ss, steps=50)
+cap_400, err_400 = sinkhorn_capacity(T_ss, steps=400)
+assert cap_400 < cap_50 and abs(cap_400 - math.sqrt(3.0)) < 5e-4
+assert err_400 > 1e-4  # non-closed orbit stays bounded away from 0 at finite steps
+print(f"T_ss (3x3x3): ||T||=2.0 -> step50={cap_50:.5f}, step400={cap_400:.5f} (target sqrt3={math.sqrt(3.0):.5f})")
+\end{pythoncode}
+\textbf{结果分析}：全部随机实/复 $2\times 2\times 2$ 张量（无论 $\operatorname{Det}(T) > 0$ 或 $\operatorname{Det}(T) < 0$）均在百步内以指数速率收敛至边缘误差 $< 10^{-10}$，容量精确吻合 $\sqrt{2}\,|\operatorname{Det}(T)|^{1/4}$；$W$ 态范数迅速衰减至零；而严格半稳定非极稳定张量 $T_{\mathrm{ss}}$ 的范数虽单调逼近理论容量 $\sqrt{3}$，却因轨道不闭而仅呈代数慢收敛，直觉地映照出 Kempf--Ness 几何中极稳定与严格半稳定的本质分野。
+\end{solution}

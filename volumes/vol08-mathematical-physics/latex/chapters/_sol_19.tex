@@ -1,0 +1,260 @@
+% ============================================================================
+% 第 19 章习题全解
+% ============================================================================
+\section*{第~19 章\texorpdfstring{\quad}{ }Gromov--Witten 不变量、量子上同调与同调镜像对称}
+
+\begin{solution}[\ref{ex:ch19-1}]
+$H^*(\mathbb{CP}^n;\C) = \C[H]/(H^{n+1})$ 以 $T_a \coloneqq H^a$（$0\le a \le n$）为齐次基，Poincar\'e 配对及其逆为反对角阵 $g_{ab} = g^{ab} = \delta_{a+b, n}$。记 $\beta = d[\text{line}]$（$d \ge 0$），因 $c_1(T\mathbb{CP}^n) = (n+1)H$，由命题~\ref{prop:ch19-vdim} 得三点虚维数为 $\operatorname{vdim}_\C \overline{\cM}_{0,3}(\mathbb{CP}^n, d) = (n - 3) + (n + 1)d + 3 = n + (n + 1)d$。于是三点 GW 不变量 $\langle H^a, H^b, H^c\rangle_{0,d}^{\mathbb{CP}^n}$（$0\le a,b,c \le n$）的维数选择律为
+\[
+  a + b + c = n + (n + 1)d.
+\]
+因为 $a, b, c \le n$，左端至多为 $3n$。若 $d \ge 2$，右端至少为 $n + 2(n+1) = 3n + 2 > 3n$，无解；故仅 $d = 0$ 与 $d = 1$ 可能非零：
+\begin{enumerate}
+  \item $d = 0$：由点映射公理，$\langle H^a, H^b, H^c\rangle_{0,0}^{\mathbb{CP}^n} = \int_{\mathbb{CP}^n} H^{a+b+c} = \delta_{a+b+c, n}$。
+  \item $d = 1$：维数条件化为 $a + b + c = 2n + 1$。计算 $H \star H^k$（$0 \le k \le n$）：
+  \[
+    H \star H^k = \sum_{d\in\{0,1\}} \sum_{c=0}^n
+    \langle H, H^k, H^c\rangle_{0,d}^{\mathbb{CP}^n}\, q^d H^{n-c}.
+  \]
+  当 $0 \le k < n$ 时，$d=1$ 要求 $1 + k + c = 2n + 1 \implies c = 2n - k > n$，不可能；故仅 $d=0$ 且 $c = n - k - 1$ 存活，得 $H \star H^k = H^{k+1}$。归纳知对一切 $0 \le k \le n$ 恒有 $H^{\star k} = H^k$。
+  \item 当 $k = n$ 时，$d=0$ 要求 $1 + n + c = n$（无解），而 $d=1$ 唯一允许 $c = n$，给出
+  \[
+    H^{\star(n+1)} = H \star H^n = \langle H, H^n, H^n\rangle_{0,1}^{\mathbb{CP}^n}\, q \cdot 1.
+  \]
+  应用除子公理（$\int_{[\text{line}]} H = 1$），得 $\langle H, [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n} = \langle [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n}$。因 $\mathbb{CP}^n$ 为凸簇（$H^1(\mathbb{CP}^1, u^*T\mathbb{CP}^n) = 0$），模空间光滑且经过两个互异点的射影直线唯一存在并横截相交，故 $\langle [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n} = 1$，于是 $H^{\star(n+1)} = q$。
+\end{enumerate}
+由此自然同态 $\C[H, q]/(H^{n+1}-q) \to QH^*(\mathbb{CP}^n)$ 将 $H^k$ 映为基向量 $H^{\star k}$（$0\le k\le n$），必为 $\C[q]$-代数同构；顺便由结合律亦知，当 $a+b+c = 2n+1$ 时 $\langle H^a, H^b, H^c\rangle_{0,1}^{\mathbb{CP}^n} = 1$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-2}]
+将 Kontsevich 递推公式 \eqref{eq:ch19-kontsevich} 记为 $N_d = \sum_{d_1=1}^{d-1} N_{d_1} N_{d-d_1}\, C(d_1, d - d_1)$，其中 $C(d_1, d_2) \coloneqq d_1^2 d_2^2 \binom{3d-4}{3d_1-2} - d_1^3 d_2 \binom{3d-4}{3d_1-1}$（$d = d_1 + d_2$）。以 $N_1 = 1$ 为起点逐项计算：
+\begin{enumerate}
+  \item $d = 2$（$3d - 4 = 2$）：仅 $(1,1)$ 一项，得 $N_2 = N_1^2 \bigl[\binom{2}{1} - \binom{2}{2}\bigr] = 2 - 1 = 1$。
+  \item $d = 3$（$3d - 4 = 5$）：$(d_1, d_2) \in \{(1,2), (2,1)\}$：
+  \begin{align*}
+    C(1,2) &= 4\binom{5}{1} - 2\binom{5}{2} = 0, &
+    C(2,1) &= 4\binom{5}{4} - 8\binom{5}{5} = 12,
+  \end{align*}
+  故 $N_3 = N_1 N_2 \cdot 0 + N_2 N_1 \cdot 12 = 12$。
+  \item $d = 4$（$3d - 4 = 8$）：$(d_1, d_2) \in \{(1,3), (2,2), (3,1)\}$：
+  \begin{align*}
+    C(1,3) &= 9\binom{8}{1} - 3\binom{8}{2} = -12, &
+    C(2,2) &= 16\binom{8}{4} - 16\binom{8}{5} = 224,
+  \end{align*}
+  及 $C(3,1) = 9\binom{8}{7} - 27\binom{8}{8} = 45$，代回求和得 $N_4 = 12(-12) + 224 + 12\cdot 45 = 620$。
+\end{enumerate}
+
+\textbf{经典射影几何意义}：$\mathbb{CP}^2$ 上 $d$ 次齐次多项式构成射影空间 $\PP^{\frac{d(d+3)}{2}}$。(1) $d=1$ 时直线族维数为 $2$，过 $2$ 个一般点唯一确定一条直线，故 $N_1 = 1$；(2) $d=2$ 时圆锥曲线族维数为 $5$，过 $5$ 个一般点唯一确定一条光滑圆锥曲线（光滑二次曲线亏格为 $0$），故 $N_2 = 1$；(3) $d=3$ 时三次曲线族为 $\PP^9$，施加 $8$ 个一般点约束后剩余一条平面三次曲线铅笔 $\PP^1$，一般成员为光滑椭圆曲线，有理三次曲线即铅笔中的奇异节点成员。将 $\mathbb{CP}^2$ 在铅笔的 $9$ 个基点处爆破得到有理椭圆曲面 $\widetilde{\mathbb{CP}^2} \to \PP^1$，其拓扑 Euler 示性数 $\chi(\widetilde{\mathbb{CP}^2}) = 3 + 9 = 12$；因光滑纤维 $\chi(T^2) = 0$ 而每个单节点有理纤维 $\chi = 1$，铅笔中恰有 $12$ 条节点有理三次曲线，故 $N_3 = 12$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-3}]
+由定理~\ref{thm:ch19-pf-yukawa}，五次三维超曲面镜像的基本周期与对数部展开至 $z^2$ 阶为：
+\begin{itemize}[leftmargin=1.5em]
+  \item $n=0$：$a_0 = 1$，$b_0 = 0$；
+  \item $n=1$：$a_1 = \frac{5!}{(1!)^5} = 120$，$b_1 = 120 \cdot 5\,(H_5 - H_1) = 600\bigl(\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+\frac{1}{5}\bigr) = 600\cdot\frac{77}{60} = 770$；
+  \item $n=2$：$a_2 = \frac{10!}{(2!)^5} = \frac{3628800}{32} = 113400$，$b_2 = 113400 \cdot 5\,(H_{10} - H_2) = 567000 \cdot \frac{3601}{2520} = 810225$。
+\end{itemize}
+因此 $\varpi_0(z) = 1 + 120z + 113400z^2 + O(z^3)$，$\widetilde{\varpi}_1(z) = 770z + 810225z^2 + O(z^3)$。作商得
+\begin{align*}
+  r_1(z) \coloneqq \frac{\widetilde{\varpi}_1(z)}{\varpi_0(z)}
+  &= (770z + 810225z^2)(1 - 120z + O(z^2)) \\
+  &= 770z + (810225 - 92400)z^2 + O(z^3) \\
+  &= 770z + 717825z^2 + O(z^3).
+\end{align*}
+于是镜像映射为 $q(z) = z e^{r_1(z)} = z + 770z^2 + O(z^3)$，反解得 $z(q) = q - 770q^2 + O(q^3)$，且
+\[
+  \frac{\dd t}{\dd \ln z} = 1 + z r_1'(z) = 1 + 770z + 1435650z^2 + O(z^3).
+\]
+将式~\eqref{eq:ch19-cdgp} 中的分母展开至 $z^2$ 阶：
+\begin{align*}
+  \varpi_0(z)^2 &= 1 + 240z + (2\cdot 113400 + 120^2)z^2 + O(z^3) = 1 + 240z + 241200z^2 + O(z^3), \\
+  \left(\frac{\dd t}{\dd\ln z}\right)^3 &= 1 + 2310z + (3\cdot 1435650 + 3\cdot 770^2)z^2 + O(z^3) \\
+  &= 1 + 2310z + 6085650z^2 + O(z^3).
+\end{align*}
+将 $\varpi_0(z)^2 (1 - 3125z) (\frac{\dd t}{\dd\ln z})^3$ 相乘至 $z^2$ 阶：
+\begin{itemize}[leftmargin=1.5em]
+  \item $z^1$ 系数：$240 - 3125 + 2310 = -575$；
+  \item $z^2$ 系数：$241200 + 6085650 + 240\cdot 2310 - 3125(240 + 2310) = 6326850 + 554400 - 7968750 = -1087500$。
+\end{itemize}
+求倒数并乘以 $5$：
+\begin{align*}
+  K_{ttt}(z) &= 5\bigl(1 - 575z - 1087500z^2 + O(z^3)\bigr)^{-1} \\
+  &= 5\bigl(1 + 575z + (1087500 + 575^2)z^2 + O(z^3)\bigr) \\
+  &= 5 + 2875z + 7090625z^2 + O(z^3).
+\end{align*}
+代入 $z = q - 770q^2 + O(q^3)$，得
+\[
+  K_{ttt}(q) = 5 + 2875q + (7090625 - 770\cdot 2875)q^2 + O(q^3)
+  = 5 + 2875q + 4876875q^2 + O(q^3).
+\]
+与 $K_{ttt}(q) = 5 + \sum_{d\ge 1} d^3 N_{0,d} q^d$ 逐项比较，得 $N_{0,1} = 2875$ 及 $N_{0,2} = \frac{4876875}{2^3} = \frac{4874000 + 2875}{8} = 609250 + \frac{2875}{8}$。
+
+\textbf{多覆叠解释与 $d=3$ 关系}：一般五次超曲面上的 $n_1 = 2875$ 条孤立直线均以法丛 $\OO(-1)\oplus\OO(-1)$ 刚性嵌入。按 Aspinwall--Morrison 公式，每条直线上的 $2$ 次分支覆叠 $\mathbb{CP}^1 \to \mathbb{CP}^1$ 对 $N_{0,2}$ 贡献 $\frac{1}{2^3} = \frac{1}{8}$，总计贡献 $\frac{2875}{8}$；扣除后余下的 $n_2 = 609250$ 即为真正的不可约光滑圆锥曲线条数。类似地，因 $3$ 为素数，$d=3$ 阶多覆叠仅来自 $2875$ 条直线的 $3$ 重覆叠，故精确关系为 $N_{0,3} = n_3 + \frac{n_1}{3^3} = 317206375 + \frac{2875}{27}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-4}]
+$\mathbb{CP}^2$ 的扇射线 $v_1=(1,0),\, v_2=(0,1),\, v_3=(-1,-1)$ 满足线性关系 $v_1 + v_2 + v_3 = 0$，对应 GLSM 电荷向量 $Q = (1,1,1)$ 与约束 $Y_1 + Y_2 + Y_3 = t$。取 $t_1 = t_2 = 0,\, t_3 = t$、$x \coloneqq e^{-Y_1},\, y \coloneqq e^{-Y_2}$ 与 $q \coloneqq e^{-t}$，式~\eqref{eq:ch19-toric-lg} 给出 $(\C^\times)^2$ 上的镜像 Landau--Ginzburg 超势 $W(x, y) = x + y + \frac{q}{xy}$；其三项恰对应反射多边形 $\Delta^\circ = \operatorname{conv}\{v_1,v_2,v_3\}$ 的顶点（极对偶 $\Delta = \operatorname{conv}\{(-1,-1),(2,-1),(-1,2)\}$ 亦为格多边形）。
+
+\textbf{临界点与非退化性}：令对数偏导为零，$x\partial_x W = x - \frac{q}{xy} = 0$ 且 $y\partial_y W = y - \frac{q}{xy} = 0$。于是 $x = y = \frac{q}{xy}$，即 $x^3 = q$。在 $(\C^\times)^2$（设 $q\neq 0$）上恰有 $3$ 个临界点 $p_k = (\zeta^k q^{1/3}, \zeta^k q^{1/3})$（$k=0,1,2$，$\zeta = e^{2\pi i/3}$），恰等于 $\chi(\mathbb{CP}^2) = 3$。改用对数坐标 $\theta_1 = \ln x,\, \theta_2 = \ln y$（使 $W = e^{\theta_1} + e^{\theta_2} + q e^{-\theta_1-\theta_2}$），计算对数 Hessian 矩阵在临界点 $p_k$（记 $x_k \coloneqq \zeta^k q^{1/3}$）处的取值：
+\[
+  \operatorname{Hess}_{\theta} W(p_k)
+  = \begin{pmatrix} x_k + \frac{q}{x_k^2} & \frac{q}{x_k^2} \\ \frac{q}{x_k^2} & x_k + \frac{q}{x_k^2} \end{pmatrix}
+  = \begin{pmatrix} 2x_k & x_k \\ x_k & 2x_k \end{pmatrix},
+\]
+其行列式 $\det \operatorname{Hess}_\theta W(p_k) = 3 x_k^2 \neq 0$，故三个临界点均非退化。
+
+\textbf{Jacobi 环与 Frobenius 同构}：在 $\mathrm{Jac}(W) = \C[x^{\pm 1}, y^{\pm 1}]/(x - q x^{-1} y^{-1},\; y - q x^{-1} y^{-1})$ 中，理想关系蕴含 $[y] = [x]$、$[x]^3 = q$ 及 $[x^{-1}] = q^{-1}[x]^2$，故所有负幂均被消去，映射 $\varphi \colon QH^*(\mathbb{CP}^2) = \C[H]/(H^3-q) \to \mathrm{Jac}(W)$（由 Kodaira--Spencer 对应 $H \mapsto q\partial_q W = [q/(xy)] = [x]$ 诱导）是 $\C$-代数同构，以 $\{1, [x], [x]^2\}$ 为基。
+
+配以环面全纯体积形式 $\Omega = \frac{\dd x}{x}\wedge\frac{\dd y}{y} = \dd\theta_1 \wedge \dd\theta_2$，Grothendieck 留数配对对非退化临界点化为求和公式：
+\[
+  \eta(f, g) \coloneqq \sum_{k=0}^2 \frac{f(p_k)\, g(p_k)}{\det \operatorname{Hess}_\theta W(p_k)}
+  = \sum_{k=0}^2 \frac{f(x_k, x_k)\, g(x_k, x_k)}{3 x_k^2}.
+\]
+对基元素 $\{[x]^a\}$（$a,b\in\{0,1,2\}$）计算得
+\[
+  \eta\bigl([x]^a, [x]^b\bigr)
+  = \frac{1}{3} q^{(a+b-2)/3} \sum_{k=0}^2 \zeta^{k(a+b-2)}
+  = \begin{cases}
+    1, & a + b = 2, \\
+    0, & a + b \in \{0, 1, 3, 4\},
+  \end{cases}
+\]
+恰与 $\mathbb{CP}^2$ 的 Poincar\'e 配对 $g(H^a, H^b) = \delta_{a+b,2}$ 完全重合。因此 $\varphi \colon (QH^*(\mathbb{CP}^2), g) \xrightarrow{\;\sim\;} (\mathrm{Jac}(W), \eta)$ 为 Frobenius 代数同构。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-5}]
+(1) \textbf{$\Ext$ 维数与交点数核验}：对 $0 \le a < b \le 2$，线丛 $\cL^{\otimes(b-a)}$ 具有严格正度数 $d = b - a \in \{1, 2\}$。在亏格 $g=1$ 的椭圆曲线 $E_\tau^\vee$ 上，由 Serre 对偶（$\omega_{E_\tau^\vee} \cong \OO$），
+\[
+  \Ext^1(\cL^{\otimes a}, \cL^{\otimes b})
+  \cong H^1\bigl(E_\tau^\vee, \cL^{\otimes d}\bigr)
+  \cong H^0\bigl(E_\tau^\vee, \cL^{\otimes(-d)}\bigr)^\vee = 0,
+\]
+因为负度数线丛无非零全纯截面。再由 Riemann--Roch 定理 $\chi(\cL^{\otimes d}) = \deg(\cL^{\otimes d}) + 1 - g = d$，得 $\dim_\C \Ext^0(\cL^{\otimes a}, \cL^{\otimes b}) = \dim_\C H^0(E_\tau^\vee, \cL^{\otimes d}) = d$，即 $\dim\Hom(\OO,\cL)=1$、$\dim\Hom(\cL,\cL^{\otimes 2})=1$、$\dim\Hom(\OO,\cL^{\otimes 2})=2$。
+
+在 A-侧，斜线 $L_a = \{(x, -ax)\bmod\Z^2\}$ 与 $L_b = \{(x, -bx)\bmod\Z^2\}$ 的交点满足 $(b-a)x \in \Z$（$x\in [0,1)$），恰有 $b-a$ 个横向交点：$L_0\cap L_1 = \{(0,0)\}$、$L_1\cap L_2 = \{(0,0)\}$、$L_0\cap L_2 = \{(0,0), (\frac{1}{2},0)\}$。因斜率按 $0 > -1 > -2$ 递减，各交点 Maslov 分次均为 $0$，故 $\dim_\C HF^0(L_a, L_b) = b - a = \dim_\C \Hom(\cL^{\otimes a}, \cL^{\otimes b})$ 且 $HF^1(L_a,L_b)=0$。
+
+(2) \textbf{$\theta$-函数的准周期性}：对 $\vartheta_{m,k}(z,\tau) = \sum_{n\in\Z} \exp\bigl(\pi i \tau k(n+\frac{m}{k})^2 + 2\pi i k(n+\frac{m}{k})z\bigr)$（$k\ge 1,\, m\in\Z/k\Z$）：
+\begin{itemize}[leftmargin=1.5em]
+  \item $z \mapsto z + 1$：因 $k(n + \frac{m}{k}) = kn + m \in \Z$，因子 $e^{2\pi i(kn+m)} = 1$，故 $\vartheta_{m,k}(z+1,\tau) = \vartheta_{m,k}(z,\tau)$。
+  \item $z \mapsto z + \tau$：配方得
+  \begin{align*}
+    &\pi i\tau k\Bigl(n + \tfrac{m}{k}\Bigr)^2 + 2\pi i k\Bigl(n + \tfrac{m}{k}\Bigr)(z + \tau) \\
+    &\quad = \pi i\tau k\Bigl(n + 1 + \tfrac{m}{k}\Bigr)^2 - \pi i k\tau
+      + 2\pi i k\Bigl(n + 1 + \tfrac{m}{k}\Bigr)z - 2\pi i k z.
+  \end{align*}
+  令 $n' = n + 1$ 重新求和，得 $\vartheta_{m,k}(z+\tau, \tau) = e^{-\pi i k\tau - 2\pi i k z}\vartheta_{m,k}(z,\tau)$，恰为 $\cL^{\otimes k}$ 的自守因子，且不同余类 $m \in \{0,\dots,k-1\}$ 的 Fourier 频率彼此不相交，故 $\{\vartheta_{m,k}\}_{m=0}^{k-1}$ 构成 $H^0(E_\tau^\vee, \cL^{\otimes k})$ 的线性无关基。
+\end{itemize}
+
+(3) \textbf{三角形枚举与 $\theta$-恒等式匹配}：对 $m \in \{0,1\}$ 固定 $r_m = (\frac{m}{2}, 0)$ 在 $\R^2$ 中的提升 $A = (\frac{m}{2}, 0)$，过 $A$ 的 $\widetilde{L}_0$ 与 $\widetilde{L}_2^{(m)}$ 分别为 $y = 0$ 与 $y = -2x + m$。在 $\widetilde{L}_0$ 上取 $p_0=(0,0)$ 的全部提升 $B_k = (k, 0)$（$k \in \Z$），过 $B_k$ 的 $\widetilde{L}_1^{(k)}$ 为 $y = -x + k$，它与 $\widetilde{L}_2^{(m)}$ 唯一相交于 $C_k = (m - k, 2k - m) \in \Z^2$（投影为 $q_0$）。由有向面积行列式
+\[
+  \det(B_k - A,\; C_k - A) = \Bigl(k - \tfrac{m}{2}\Bigr)(2k - m) = 2\Bigl(k - \tfrac{m}{2}\Bigr)^2 \ge 0,
+\]
+每个 $k \in \Z$ 均给出唯一逆时针定向（$A\xrightarrow{L_0} B_k \xrightarrow{L_1} C_k \xrightarrow{L_2} A$）的全纯三角形 $\Delta_{k,m}$，面积为 $(k - \frac{m}{2})^2$（$k=m=0$ 退化为常三角形，面积为 $0$）。带入权重 $e^{2\pi i \rho \operatorname{Area}(\Delta_{k,m})}$ 求和得
+\[
+  m_2(q_0, p_0)
+  = \left(\sum_{k\in\Z} e^{2\pi i \rho k^2}\right) r_0
+  + \left(\sum_{k\in\Z} e^{2\pi i \rho(k - 1/2)^2}\right) r_1
+  = \vartheta_{0,2}(0,\rho)\, r_0 + \vartheta_{1,2}(0,\rho)\, r_1.
+\]
+（其中第二个求和令 $r = k - 1$ 化为 $\sum_{r\in\Z} e^{2\pi i\rho(r+1/2)^2} = \vartheta_{1,2}(0,\rho)$。）另一侧，将 $\vartheta_{0,1}(z,\tau)^2 = \sum_{n_1,n_2\in\Z} e^{\pi i\tau(n_1^2+n_2^2) + 2\pi i(n_1+n_2)z}$ 按 $n_1+n_2$ 的奇偶性拆分为 $n_1+n_2 = 2s + m$、$n_1-n_2 = 2r + m$（$m\in\{0,1\},\, r,s\in\Z$），代入恒等式 $n_1^2 + n_2^2 = \frac{1}{2}\bigl((n_1+n_2)^2 + (n_1-n_2)^2\bigr) = 2(s + \frac{m}{2})^2 + 2(r + \frac{m}{2})^2$，即得
+\begin{align*}
+  \vartheta_{0,1}(z,\tau)^2
+  &= \sum_{m\in\{0,1\}} \left(\sum_{r\in\Z} e^{2\pi i\tau(r+m/2)^2}\right) \\
+  &\quad \times \left(\sum_{s\in\Z} e^{2\pi i\tau(s+m/2)^2 + 4\pi i(s+m/2)z}\right) \\
+  &= \vartheta_{0,2}(0,\tau)\vartheta_{0,2}(z,\tau)
+   + \vartheta_{1,2}(0,\tau)\vartheta_{1,2}(z,\tau).
+\end{align*}
+在镜像匹配 $\tau = \rho$ 下，A-侧三角形面积级数与 B-侧截面乘法结构常数逐项吻合。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-6}]
+对于四类光滑单参数加权射影 Calabi--Yau 三维超曲面 $X_d \subset \mathbb{WP}^4_{w_1,\dots,w_5}$（$d = \sum_{i=1}^5 w_i$），经典三次交数为 $\kappa = \frac{d}{\prod_{i=1}^5 w_i}$，基本周期系数 $a_n = \frac{(dn)!}{\prod_{i=1}^5 (w_i n)!}$ 满足递推比值 $\frac{a_{n+1}}{a_n} = c\frac{\prod_{j=1}^4(n+\alpha_j)}{(n+1)^4}$，其中判别常数 $c = \frac{d^d}{\prod_{i=1}^5 w_i^{w_i}}$ 且指标满足 $\sum_{j=1}^4 \alpha_j = 2$（四类情形的 $(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ 依次为 $(\frac{1}{5},\frac{2}{5},\frac{3}{5},\frac{4}{5})$、$(\frac{1}{6},\frac{1}{3},\frac{2}{3},\frac{5}{6})$、$(\frac{1}{8},\frac{3}{8},\frac{5}{8},\frac{7}{8})$、$(\frac{1}{10},\frac{3}{10},\frac{7}{10},\frac{9}{10})$）。由定理~\ref{thm:ch19-pf-yukawa} 同样的 Griffiths 横截性推导，未规范化 Yukawa 耦合统一为 $K_{zzz} = \frac{\kappa}{z^3(1 - cz)}$，对数周期部系数为 $b_n = a_n\bigl(d H_{dn} - \sum_{i=1}^5 w_i H_{w_i n}\bigr)$。以下自包含 Python 程序精确验证全部四类超曲面的 Picard--Fuchs 方程并提取前四阶整数瞬子数：
+
+\begin{pythoncode}
+from fractions import Fraction
+from math import factorial
+import sympy as sp
+
+def smul(A, B, M):
+    return [sum(A[j] * B[k - j] for j in range(k + 1)) for k in range(M)]
+def sinv(A, M):
+    r = [Fraction(1) / A[0]]
+    for k in range(1, M):
+        r.append(-sum(A[j] * r[k - j] for j in range(1, k + 1)) / A[0])
+    return r
+def sexp(A, M):
+    r = [Fraction(1)]
+    for k in range(1, M):
+        r.append(sum(j * A[j] * r[k - j] for j in range(1, k + 1)) / k)
+    return r
+def scomp(A, B, M):
+    r, bp = [Fraction(0)] * M, [Fraction(1)] + [Fraction(0)] * (M - 1)
+    for k in range(M):
+        r = [r[i] + A[k] * bp[i] for i in range(M)]
+        bp = smul(bp, B, M)
+    return r
+def srev(Q, M):
+    Z = [Fraction(0), Fraction(1)] + [Fraction(0)] * (M - 2)
+    for k in range(2, M):
+        Z[k] = -scomp(Q, Z, k + 1)[k]
+    return Z
+
+H = lambda m: sum(Fraction(1, j) for j in range(1, m + 1))
+
+def extract_cy_instantons(weights, alphas, M=5):
+    d = sum(weights)
+    pw, pww = 1, 1
+    for w in weights:
+        pw *= w
+        pww *= w ** w
+    kappa, c_disc = Fraction(d, pw), Fraction(d ** d, pww)
+
+    # 1. Frobenius 周期 $\varpi_0$ 与对数部 $\widetilde{\varpi}_1$
+    w0, w1t = [], []
+    for n in range(M):
+        den = 1
+        for w in weights:
+            den *= factorial(w * n)
+        an = Fraction(factorial(d * n), den)
+        w0.append(an)
+        w1t.append(an * (d * H(d * n) - sum(w * H(w * n) for w in weights)))
+
+    # 2. 用 SymPy 核验四阶 Picard-Fuchs 方程 $\mathcal{L}_{\mathrm{PF}}\varpi_0 = O(z^{M})$
+    z = sp.Symbol("z")
+    th = lambda expr: z * sp.diff(expr, z)
+    f0 = sum(sp.Rational(c.numerator, c.denominator) * z**n for n, c in enumerate(w0))
+    rhs = f0
+    for a in reversed(alphas):
+        rhs = th(rhs) + sp.Rational(a.numerator, a.denominator) * rhs
+    c_sp = sp.Rational(c_disc.numerator, c_disc.denominator)
+    poly = sp.Poly(sp.expand(th(th(th(th(f0)))) - c_sp * z * rhs), z)
+    assert all(poly.coeff_monomial(z**k) == 0 for k in range(M))
+
+    # 3. 镜像映射 $q(z)$、Yukawa 耦合与 Aspinwall-Morrison 剥离
+    r1 = smul(w1t, sinv(w0, M), M)
+    zq = srev([Fraction(0)] + sexp(r1, M)[:-1], M)
+    dt = [Fraction(1)] + [k * r1[k] for k in range(1, M)]
+    disc = [Fraction(1), -c_disc] + [Fraction(0)] * (M - 2)
+    den_s = smul(smul(w0, w0, M), smul(disc, smul(smul(dt, dt, M), dt, M), M), M)
+    Kq = scomp([kappa * x for x in sinv(den_s, M)], zq, M)
+    inst = {}
+    for k in range(1, M):
+        rem = Kq[k] / (k ** 3) - sum(inst[m] / Fraction((k // m) ** 3)
+                                     for m in range(1, k) if k % m == 0)
+        assert rem.denominator == 1
+        inst[k] = rem.numerator
+    return [inst[k] for k in range(1, M)]
+
+cases = [
+    ((1, 1, 1, 1, 1), [Fraction(j, 5) for j in (1, 2, 3, 4)], (2875, 609250)),
+    ((1, 1, 1, 1, 2), [Fraction(j, 6) for j in (1, 2, 4, 5)], (7884, 6028452)),
+    ((1, 1, 1, 1, 4), [Fraction(j, 8) for j in (1, 3, 5, 7)], (29504, 128834912)),
+    ((1, 1, 1, 2, 5), [Fraction(j, 10) for j in (1, 3, 7, 9)], (231200, 12215785600)),
+]
+for weights, alphas, (exp_n1, exp_n2) in cases:
+    assert sum(alphas) == 2
+    ns = extract_cy_instantons(weights, alphas, M=5)
+    assert ns[0] == exp_n1 and ns[1] == exp_n2 and all(v > 0 for v in ns)
+\end{pythoncode}
+程序对全部四类单参数加权射影 Calabi--Yau 三维超曲面均在纯有理算术下通过 Picard--Fuchs 核验，并精确提取出前两阶整数瞬子数：$X_5$ 为 $(2875, 609250)$、$X_6$ 为 $(7884, 6028452)$、$X_8$ 为 $(29504, 128834912)$、$X_{10}$ 为 $(231200, 12215785600)$（且 $n_3, n_4$ 亦全部精确落入正整数）。
+\end{solution}

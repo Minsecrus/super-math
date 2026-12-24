@@ -1,0 +1,203 @@
+% ============================================================================
+% _sol_04.tex — 第 4 章习题全解
+% ============================================================================
+\section*{第~4 章\texorpdfstring{\quad}{ }理想与粘性流体：Euler/Navier--Stokes 方程、涡量与 Onsager 猜想}
+
+\begin{solution}[\ref{ex:ch4-1}]
+  \textbf{(1) 连续涡量守恒律}：因 $\divv u = 0$，~\eqref{eq:ch4-vorticity-2d} 写作 $\partial_t\omega + \divv(u\omega) = 0$。由 $\omega$ 紧支分部积分得 $\frac{\dd\Gamma}{\dd t} = -\int_{\R^2}\divv(u\omega)\,\dd x = 0$ 与 $\frac{\dd Z}{\dd t} = -\frac{1}{2}\int_{\R^2} u \cdot \nabla(\omega^2)\,\dd x = 0$。对一阶矩 $P$ 与角冲量 $I$ 分部积分并代入~\eqref{eq:ch4-bs-2d}：
+  \begin{align*}
+    \frac{\dd P}{\dd t} &= \int_{\R^2} u(x)\omega(x)\,\dd x = \frac{1}{2\pi}\iint_{\R^2 \times \R^2} \frac{(x - y)^\perp}{|x - y|^2}\,\omega(x)\omega(y)\,\dd x\,\dd y = 0, \\
+    \frac{\dd I}{\dd t} &= 2\int_{\R^2} (x \cdot u)\omega\,\dd x = \frac{1}{\pi}\iint_{\R^2 \times \R^2} \frac{x \cdot (x - y)^\perp}{|x - y|^2}\,\omega(x)\omega(y)\,\dd x\,\dd y = 0,
+  \end{align*}
+  其中第一式由 $x \leftrightarrow y$ 反对称性归零，第二式对 $x \leftrightarrow y$ 对称化后分子为 $\frac{1}{2}(x - y)\cdot (x - y)^\perp \equiv 0$。
+
+  \textbf{(2) $N$-点涡正则方程与双涡绕转}：记 $x_j = (q_j, p_j)$，对 $H = -\frac{1}{2\pi}\sum_{1 \le j < k \le N} \Gamma_j \Gamma_k \ln|x_j - x_k|$ 求偏导：
+  \[
+    \frac{\partial H}{\partial p_j} = -\frac{\Gamma_j}{2\pi}\sum_{k \neq j} \Gamma_k \frac{p_j - p_k}{|x_j - x_k|^2} = \Gamma_j \dot{q}_j, \qquad
+    -\frac{\partial H}{\partial q_j} = \frac{\Gamma_j}{2\pi}\sum_{k \neq j} \Gamma_k \frac{q_j - q_k}{|x_j - x_k|^2} = \Gamma_j \dot{p}_j,
+  \]
+  与~\eqref{eq:ch4-point-vortex} 一致。直接求导并利用指标交换 $j \leftrightarrow k$ 对称化：
+  \[
+    \dot{P} = \frac{1}{2\pi}\sum_{j \neq k} \Gamma_j \Gamma_k \frac{(x_j - x_k)^\perp}{|x_j - x_k|^2} = 0, \qquad
+    \dot{I} = \frac{1}{2\pi}\sum_{j \neq k} \Gamma_j \Gamma_k \frac{(x_j - x_k)\cdot(x_j - x_k)^\perp}{|x_j - x_k|^2} = 0.
+  \]
+  当 $N = 2$ 且 $\Gamma_1 = \Gamma_2 = \Gamma$ 时，由 $P$ 守恒取涡心 $\frac{1}{2}(x_1 + x_2) = 0$（$x_2 = -x_1$），由 $I = 2\Gamma|x_1|^2$ 守恒知间距 $d = 2|x_1|$ 恒定，代入~\eqref{eq:ch4-point-vortex} 得 $\dot{x}_1 = \frac{\Gamma}{\pi d^2}\,x_1^\perp$，故两涡以恒定角速度 $\Omega = \frac{\Gamma}{\pi d^2}$ 绕中点匀速圆周运动。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-2}]
+  \textbf{(1) 速度 $1$-形式 Lie 导数与 Kelvin/Helmholtz 守恒律}：对 $\alpha_t = u_i\,\dd x_i$ 应用 Cartan 魔术公式 $\mathcal{L}_u \alpha_t = \iota_u\dd\alpha_t + \dd(\iota_u\alpha_t)$。由 $\iota_u\alpha_t = |u|^2$ 与 $\dd\alpha_t = \partial_i u_j\,\dd x_i \wedge \dd x_j$ 算得 $\iota_u\dd\alpha_t = \bigl((u \cdot \nabla)u_j - \frac{1}{2}\partial_j|u|^2\bigr)\dd x_j$，加 $\dd(|u|^2)$ 得 $\mathcal{L}_u\alpha_t = \bigl((u \cdot \nabla)u_j + \frac{1}{2}\partial_j|u|^2\bigr)\dd x_j$。代入正压 Euler 方程 $\partial_t u + (u \cdot \nabla) u = -\nabla h(\rho)$ 即得
+  \[
+    \partial_t \alpha_t + \mathcal{L}_u \alpha_t = \dd\!\left(\frac{1}{2}|u|^2 - h(\rho)\right).
+  \]
+  由拉回微分公式与外微分交换性，$\frac{\dd}{\dd t}(X_t^*\alpha_t) = X_t^*(\partial_t\alpha_t + \mathcal{L}_u\alpha_t) = \dd\bigl(X_t^*(\frac{1}{2}|u|^2 - h(\rho))\bigr)$。沿闭合曲线 $C_0$ 积分，Stokes 定理给出 Kelvin 环量定理：$\frac{\dd}{\dd t}\oint_{C(t)}\alpha_t = \frac{\dd}{\dd t}\oint_{C_0} X_t^*\alpha_t = 0$。对拉回微分式两端取外微分并由 $\dd^2 = 0$ 得 $\frac{\dd}{\dd t}(X_t^*\beta_t) = 0$，即 $X_t^*\beta_t = \beta_0$。
+
+  \textbf{(2) 三维螺旋度守恒}：由 $\beta_t = \omega_1\,\dd x_2 \wedge \dd x_3 + \omega_2\,\dd x_3 \wedge \dd x_1 + \omega_3\,\dd x_1 \wedge \dd x_2$ 得 $\alpha_t \wedge \beta_t = (u \cdot \omega)\,\dd x_1 \wedge \dd x_2 \wedge \dd x_3$。因 $X_t$ 保定向且 $X_t^*\beta_t = \beta_0$，变量替换得 $\mathcal{H}(t) = \int_{\R^3} X_t^*(\alpha_t \wedge \beta_t) = \int_{\R^3}(X_t^*\alpha_t)\wedge\beta_0$。对 $t$ 求导并利用 $\dd\beta_0 = 0$ 与 $\beta_0$ 紧支性：
+  \begin{align*}
+    \frac{\dd \mathcal{H}}{\dd t}
+    &= \int_{\R^3} \dd\!\left(X_t^*\!\left(\tfrac{1}{2}|u|^2 - p\right)\right) \wedge \beta_0 \\
+    &= \int_{\R^3} \dd\!\left(X_t^*\!\left(\tfrac{1}{2}|u|^2 - p\right)\beta_0\right) = 0,
+  \end{align*}
+  故 $\mathcal{H}(t) \equiv \mathcal{H}(0)$ 严格守恒。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-3}]
+  \textbf{(1) 结构常数与联络}：记 $k \times l \coloneqq k^\perp \cdot l$。由 $(e_k \cdot \nabla)e_l = -\frac{k \times l}{|k|} i\frac{l^\perp}{|l|} e^{i(k+l)\cdot x}$，交换 $k, l$ 相减并由 $k^\perp + l^\perp = (k + l)^\perp$，当 $k + l \neq 0$ 时得 $[e_k, e_l] = -\frac{(k \times l)|k + l|}{|k||l|} e_{k+l} \eqqcolon C_{k,l} e_{k+l}$。由 $(B(e_k, e_l), e_m) = ([e_l, e_m], e_k) = C_{l,m}\delta_{k+l+m,0}$ 仅在 $m = -(k + l)$ 非零，故 $B(e_k, e_l) = C_{l, -(k+l)} e_{k+l} = -\frac{(k \times l)|k|}{|l||k + l|} e_{k+l}$。代入 $\nabla_{e_k} e_l = \frac{1}{2}\bigl([e_k, e_l] - B(e_k, e_l) - B(e_l, e_k)\bigr)$ 并合并 $-|k+l|^2 + |k|^2 - |l|^2 = -2 l\cdot(k+l)$，得
+  \[
+    \nabla_{e_k} e_l = -\frac{(k \times l)\bigl(l \cdot (k + l)\bigr)}{|k||l||k + l|} e_{k+l}.
+  \]
+
+  \textbf{(2) 单模正交对截面曲率}：显然 $B(\xi_k, \xi_k) = B(\xi_l, \xi_l) = 0$。在输出模态 $+(k + l)$ 处（记 $A \coloneqq |k|^2 + |l|^2$，$D \coloneqq 2 k \cdot l$，则 $|k + l|^2 = A + D$ 且 $4(k \times l)^2 = 4|k|^2|l|^2 - D^2$），有 $\alpha_{k+l} = -\frac{(k\times l)|k+l|}{4|k||l|}$、$\delta_{k+l} = \frac{(k\times l)(|l|^2 - |k|^2)}{4|k||l||k+l|}$、$\beta_{k+l} = -\frac{(k\times l)(|k|^2 + |l|^2)}{4|k||l||k+l|}$，其对~\eqref{eq:ch4-arnold-curv} 的贡献为
+  \begin{align*}
+    |\delta_{k+l}|^2 + 2\alpha_{k+l}\beta_{k+l} - 3|\alpha_{k+l}|^2
+    &= \frac{(k \times l)^2}{16|k|^2|l|^2|k + l|^2}\Bigl[(A^2 - 4|k|^2|l|^2) + 2A(A + D) - 3(A + D)^2\Bigr] \\
+    &= \frac{(k \times l)^2}{16|k|^2|l|^2}\left(-\frac{4(k \times l)^2}{|k + l|^2} - 4D\right).
+  \end{align*}
+  模态 $-(k + l)$ 贡献相同；模态 $\pm(k - l)$ 以 $-l$ 代 $l$ 使 $-4D$ 翻号为 $+4D$。四项相加后 $\mp 4D$ 相消，即得式~\eqref{eq:ch4-t2-curv}；等号成立当且仅当 $k \times l = 0$（$l \parallel k$，两平行剪切流交换子为零）。
+
+  \textbf{(3) 一般切方向非正曲率}：仍有 $B(\xi_k, \xi_k) = 0$。对输出模态 $q \in \Z^2 \setminus \{0\}$，仅有 $m_1 \coloneqq q - k$ 与 $m_2 \coloneqq q + k$ 落入 $e_q$。记 $s \coloneqq k \times q$ 与 $\tilde{c}_j \coloneqq c_{m_j}/|m_j|$（$c_0 \coloneqq 0$）。对角项 $\mp 2 k \cdot m$ 在 $q = m \pm k$ 两处相消；模态 $q$ 处 $2\operatorname{Re}(\tilde{c}_1\overline{\tilde{c}_2})$ 的交叉系数由 $|m_1|^2 + |m_2|^2 = 2(|q|^2 + |k|^2)$ 及 $(|m_1|^2 - |k|^2)(|m_2|^2 - |k|^2) = |q|^4 - 4(q\cdot k)^2$ 化为 $\frac{s^2}{8|k|^2|q|^2}\bigl[-(|q|^4 - 4(q\cdot k)^2) - 2|q|^4 - 4|q|^2|k|^2 + 3|q|^4\bigr] = -\frac{s^4}{2|k|^2|q|^2}$。合并对角与交叉项即得完全平方和公式：
+  \[
+    K(\xi_k, v) = -\frac{1}{2}\sum_{q \in \Z^2 \setminus \{0\}} \frac{(k \times q)^4}{|k|^2 |q|^2}\left|\frac{c_{q - k}}{|q - k|} + \frac{c_{q + k}}{|q + k|}\right|^2 \le 0.
+  \]
+  若 $K(\xi_k, v) = 0$，沿等差列 $m + 2nk$ 迭代且由 $v \in L^2$（$\sum |c_m|^2 < \infty$）迫使一切 $k \times m \neq 0$ 的系数 $c_m = 0$，即 $v$ 必平行于 $k^\perp$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-4}]
+  \textbf{(1) 交换子恒等式}：利用 $\int_{\R^3}\rho_\ell(y)\,\dd y = 1$ 与 $u_\ell(x) = \int \rho_\ell(y) u(x - y)\,\dd y$ 展开~\eqref{eq:ch4-cet-id} 右端：
+  \begin{align*}
+    &\int_{\R^3} \rho_\ell(y)\bigl(u(x - y) - u(x)\bigr)\otimes\bigl(u(x - y) - u(x)\bigr)\,\dd y - (u - u_\ell)\otimes(u - u_\ell) \\
+    &= \bigl[(u\otimes u)_\ell - u_\ell\otimes u - u\otimes u_\ell + u\otimes u\bigr] - \bigl[u\otimes u - u\otimes u_\ell - u_\ell\otimes u + u_\ell\otimes u_\ell\bigr]
+    = r_\ell(u, u)(x).
+  \end{align*}
+
+  \textbf{(2) $\alpha > 1/3$ 精细估计}：记 $[u(t)]_{C^\alpha} \coloneqq \sup_{x \neq y}|u(x, t) - u(y, t)| / |x - y|^\alpha$、$M_\alpha \coloneqq \int_{\R^3}\rho(z)|z|^{2\alpha}\,\dd z$ 及 $N_\alpha \coloneqq \int_{\R^3}|\nabla\rho(z)||z|^\alpha\,\dd z$。由 $|u(x, t) - u_\ell(x, t)| \le \ell^\alpha M_{\alpha/2}[u(t)]_{C^\alpha}$ 代入~\eqref{eq:ch4-cet-id} 并取 $L^{3/2}(\T^3)$ 范数（$\Vol(\T^3) = (2\pi)^3$），及对 $\nabla u_\ell(x, t) = \int \nabla\rho_\ell(y)\,\delta_y u(x, t)\,\dd y$ 取 $L^3(\T^3)$ 范数，分别得
+  \[
+    \|r_\ell(u, u)(t)\|_{L^{3/2}} \le (2\pi)^2\bigl(M_\alpha + M_{\alpha/2}^2\bigr)\ell^{2\alpha}[u(t)]_{C^\alpha}^2, \qquad
+    \|\nabla u_\ell(t)\|_{L^3} \le 2\pi N_\alpha \ell^{\alpha - 1}[u(t)]_{C^\alpha}.
+  \]
+  任取 $\phi \in C_c^\infty(0, T)$，以 $\phi(t) u_\ell(x, t)$ 测试磨光方程并应用 H\"older 不等式（$\frac{2}{3} + \frac{1}{3} = 1$）：
+  \[
+    \left|-\frac{1}{2}\int_0^T \phi'(t)\|u_\ell(t)\|_{L^2}^2\,\dd t\right|
+    = \left|\int_0^T \phi(t)\!\int_{\T^3} r_\ell(u, u) : \nabla u_\ell\,\dd x\,\dd t\right|
+    \le C(\rho, \alpha)\|\phi\|_{L^\infty}\,\ell^{3\alpha - 1}\int_0^T [u(t)]_{C^\alpha}^3\,\dd t.
+  \]
+  当 $\alpha > 1/3$ 时令 $\ell \to 0^+$，结合 $u_\ell \to u$ 于 $L^2(\T^3 \times [0, T])$ 得 $\int_0^T \phi'(t)\|u(t)\|_{L^2}^2\,\dd t = 0$，即 $\|u(t)\|_{L^2}^2$ 几乎处处为常数。
+
+  \textbf{(3) 临界指数 $\alpha = 1/3$ 与能流}：记 $\omega_3(\ell) \coloneqq \sup_{|y| \le \ell}\bigl(\int_0^T \|\delta_y u(t)\|_{L^3}^3\,\dd t\bigr)^{1/3}$（设 $\supp\rho \subset B_1(0)$）。由 Minkowski 与 H\"older 不等式得 $\bigl|\int_0^T \phi(t)\Pi_\ell(t)\,\dd t\bigr| \le C(\rho)\|\phi\|_{L^\infty}\ell^{-1}\omega_3(\ell)^3$。当满足小振荡条件 $\omega_3(\ell) = o(\ell^{1/3})$ 时右端仍趋于零，能量守恒；反之在临界 $B^{1/3}_{3,\infty}$ 上 $\Pi_\ell$ 可具 $O(1)$ 非零极限，分布极限 $D(u) \coloneqq \lim_{\ell \to 0^+}(-r_\ell(u, u) : \nabla u_\ell)$ 满足局域能量平衡 $\partial_t(\frac{1}{2}|u|^2) + \divv\bigl((\frac{1}{2}|u|^2 + p)u\bigr) = -D(u)$，其空间均值即三维异常耗散率 $\varepsilon = \lim_{\ell \to 0^+}\langle \Pi_\ell \rangle$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-5}]
+  \textbf{(1) 无散性与边界匹配}：因 $v^\nu = \nabla^\perp\bigl(\varphi(x_2/\delta)\psi^0\bigr)$，恒有 $\divv v^\nu = 0$；由 $\supp\varphi \subset [0, 1)$ 知 $\supp v^\nu \subset \overline{\Gamma_\delta}$。展开分量 $v^\nu_1 = \varphi(x_2/\delta) u^0_1 + \delta^{-1}\varphi'(x_2/\delta)\psi^0$、$v^\nu_2 = \varphi(x_2/\delta) u^0_2$，在 $x_2 = 0$ 处由 $\varphi(0) = 1$、$\varphi'(0) = 0$ 与 $\psi^0|_{x_2=0} = 0$ 立得 $v^\nu|_{x_2=0} = u^0|_{x_2=0}$。
+
+  \textbf{(2) 标度上界}：因 $\psi^0(x_1, 0, t) = 0$，Taylor 展开给出 $|\psi^0| \le x_2 \|u^0_1\|_{L^\infty}$ 与 $\|\psi^0(\cdot, x_2)\|_{L^2_{x_1}} \le x_2\|u^0_1\|_{L^\infty_{x_2} L^2_{x_1}}$。在 $0 \le x_2 \le \delta$ 上有 $\delta^{-1}|\psi^0| \le \|u^0_1\|_{L^\infty}$，故 $\|v^\nu\|_{L^\infty} \lesssim 1$ 与 $\|v^\nu\|_{L^2(\Gamma_\delta)} + \|\partial_t v^\nu\|_{L^2(\Gamma_\delta)} \lesssim \delta^{1/2} \sim \nu^{1/2}$。法向导数 $\partial_2 v^\nu_1 = \delta^{-2}\varphi''(x_2/\delta)\psi^0 + 2\delta^{-1}\varphi'(x_2/\delta)u^0_1 + \varphi(x_2/\delta)\partial_2 u^0_1$ 再用 $|\psi^0| \lesssim x_2 \le \delta$ 均控为 $O(\delta^{-1})$，于是 $\|\nabla v^\nu\|_{L^\infty} \lesssim \delta^{-1}$、$\|\nabla v^\nu\|_{L^2(\Gamma_\delta)} \lesssim \delta^{-1/2} \sim \nu^{-1/2}$ 且 $\|x_2 \nabla v^\nu\|_{L^\infty(\Gamma_\delta)} \lesssim 1$。
+
+  \textbf{(3) 能量差与 Hardy 逐项估计}：以无散测试场 $\phi^\nu \coloneqq u^0 - v^\nu \in H^1_0(\R^2_+)$ 测试 Navier--Stokes 方程，结合 $u^\nu$ 的能量不等式与 $u^0$ 的能量守恒，记 $w^\nu \coloneqq u^\nu - u^0$ 并用 $\langle u^\nu, \nabla p^0\rangle = 0$ 及 $\langle (u^\nu\cdot\nabla)u^0, u^0\rangle = 0$，得
+  \begin{align*}
+    \frac{1}{2}\|w^\nu(t)\|_{L^2}^2 + \nu\int_0^t \|\nabla u^\nu\|_{L^2}^2\,\dd s
+    &\le \frac{1}{2}\|u^\nu_0 - u^0_0\|_{L^2}^2 - \int_0^t \langle (w^\nu\cdot\nabla)u^0, w^\nu\rangle\,\dd s \\
+    &\quad + \sum_{j=1}^5 I_j,
+  \end{align*}
+  其中 $I_1 \coloneqq \langle u^\nu_0, v^\nu_0\rangle - \langle u^\nu(t), v^\nu(t)\rangle$，$I_2 \coloneqq \int_0^t \langle u^\nu, \partial_t v^\nu\rangle\,\dd s$，$I_3 \coloneqq \nu\int_0^t\langle\nabla u^\nu, \nabla u^0\rangle\,\dd s$，$I_4 \coloneqq -\nu\int_0^t\langle\nabla u^\nu, \nabla v^\nu\rangle\,\dd s$，$I_5 \coloneqq \int_0^t\langle(u^\nu\cdot\nabla)v^\nu, u^\nu\rangle\,\dd s$。由全局能量界 $\|u^\nu\|_{L^\infty_t L^2} + \sqrt{\nu}\|\nabla u^\nu\|_{L^2_{t,x}} \le C$ 与 (2) 逐项控制：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $|I_1| + |I_2| \lesssim \|u^\nu\|_{L^\infty_t L^2}(\|v^\nu\|_{L^\infty_t L^2} + T\|\partial_t v^\nu\|_{L^\infty_t L^2}) \lesssim \nu^{1/2} \to 0$；
+    \item $|I_3| \le \nu^{1/2}(\nu\int_0^t\|\nabla u^\nu\|_{L^2}^2\,\dd s)^{1/2}\|\nabla u^0\|_{L^2_{t,x}} \lesssim \nu^{1/2} \to 0$；
+    \item $|I_4| \le (\nu\int_0^t\|\nabla u^\nu\|_{L^2(\Gamma_\delta)}^2\,\dd s)^{1/2}(\nu\int_0^t\|\nabla v^\nu\|_{L^2(\Gamma_\delta)}^2\,\dd s)^{1/2} \lesssim (\nu\int_0^T\|\nabla u^\nu\|_{L^2(\Gamma_\delta)}^2\,\dd s)^{1/2} \to 0$；
+    \item 对 $I_5$，沿 $x_1$ 积分 Hardy 不等式得 $\|u^\nu / x_2\|_{L^2(\Gamma_\delta)} \le 2\|\partial_2 u^\nu\|_{L^2(\Gamma_\delta)}$ 与 $\|u^\nu\|_{L^2(\Gamma_\delta)} \le \delta\|u^\nu/x_2\|_{L^2(\Gamma_\delta)} \le 2 c\nu\|\nabla u^\nu\|_{L^2(\Gamma_\delta)}$，故
+    \begin{align*}
+      |I_5| &\le \int_0^t \|x_2 \nabla v^\nu\|_{L^\infty(\Gamma_\delta)}\left\|\frac{u^\nu}{x_2}\right\|_{L^2(\Gamma_\delta)}\|u^\nu\|_{L^2(\Gamma_\delta)}\,\dd s \\
+      &\lesssim \nu\int_0^T \|\nabla u^\nu\|_{L^2(\Gamma_\delta)}^2\,\dd s \to 0.
+    \end{align*}
+  \end{itemize}
+  记 $\eta(\nu) \coloneqq \|u^\nu_0 - u^0_0\|_{L^2}^2 + 2\sup_{t\in[0,T]}\sum_{j=1}^5|I_j| \to 0$，由 Gronwall 引理即得 $\sup_{t\in[0,T]}\|w^\nu(t)\|_{L^2}^2 \le \eta(\nu) e^{2T\|\nabla u^0\|_{L^\infty}} \to 0$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch4-6}]
+  下方为自包含 Python 伪谱对比脚本，扫描 $\nu \in \{0, 10^{-3}, 5 \times 10^{-3}, 2 \times 10^{-2}\}$ 并断言检验精确能量耗散平衡与拟能选择性衰减：
+\begin{pythoncode}
+import numpy as np
+
+def make_grid(N):
+    kx = np.fft.fftfreq(N, d=1.0 / N)
+    ky = np.fft.rfftfreq(N, d=1.0 / N)
+    KX, KY = np.meshgrid(kx, ky, indexing="ij")
+    K2 = KX**2 + KY**2
+    invK2 = np.zeros_like(K2)
+    invK2[K2 > 0] = 1.0 / K2[K2 > 0]
+    kc = N // 3
+    return KX, KY, K2, invK2, (np.abs(KX) < kc) & (KY < kc)
+
+def rhs_adv(wh, KX, KY, invK2, dl, N):
+    ph = wh * invK2
+    ux = np.fft.irfft2(1j * KY * ph, s=(N, N))
+    uy = np.fft.irfft2(-1j * KX * ph, s=(N, N))
+    wx = np.fft.irfft2(1j * KX * wh, s=(N, N))
+    wy = np.fft.irfft2(1j * KY * wh, s=(N, N))
+    return np.fft.rfft2(-(ux * wx + uy * wy)) * dl
+
+def step_ifrk4(wh, dt, nu, KX, KY, K2, invK2, dl, N):
+    E1 = np.exp(-0.5 * nu * K2 * dt)
+    E2 = E1 * E1
+    f = lambda a: dt * rhs_adv(a, KX, KY, invK2, dl, N)
+    k1 = f(wh)
+    k2 = f(E1 * (wh + 0.5 * k1))
+    k3 = f(E1 * wh + 0.5 * k2)
+    k4 = f(E2 * wh + E1 * k3)
+    return (E2 * wh + (E2 * k1 + 2 * E1 * (k2 + k3) + k4) / 6) * dl
+
+def energy_enstrophy(wh, K2, invK2, N):
+    wt = np.ones_like(K2)
+    wt[:, 1:-1] = 2.0
+    a2 = np.abs(wh)**2 / (N**4)
+    return 0.5 * float(np.sum(wt * a2 * invK2)), 0.5 * float(
+        np.sum(wt * a2)
+    )
+
+def compare_viscosity_decay():
+    N, dt, steps = 64, 0.01, 200
+    KX, KY, K2, invK2, dl = make_grid(N)
+    Km = np.sqrt(K2)
+    rng = np.random.default_rng(2026)
+    wh0 = rng.standard_normal(K2.shape) + 1j * rng.standard_normal(
+        K2.shape
+    )
+    wh0 *= (Km >= 2.0) & (Km <= 5.0)
+    wp0 = np.fft.irfft2(wh0, s=(N, N))
+    wp0 *= 3.0 / np.std(wp0)
+    wh0 = np.fft.rfft2(wp0) * dl
+    E0, Z0 = energy_enstrophy(wh0, K2, invK2, N)
+    keff0 = float(np.sqrt(Z0 / E0))
+    print(f"IC: E0={E0:.4f}, Z0={Z0:.4f}, keff0={keff0:.4f}")
+
+    # 扫描四组运动粘性并监控动能与拟能相对衰减比
+    nus = [0.0, 1e-3, 5e-3, 2e-2]
+    e_r, z_r, s_r = [], [], []
+    for nu in nus:
+        wh = wh0.copy()
+        zs = [Z0]
+        for _ in range(steps):
+            wh = step_ifrk4(wh, dt, nu, KX, KY, K2, invK2, dl, N)
+            zs.append(energy_enstrophy(wh, K2, invK2, N)[1])
+        ET, ZT = energy_enstrophy(wh, K2, invK2, N)
+        trap_z = dt * (0.5 * zs[0] + sum(zs[1:-1]) + 0.5 * zs[-1])
+        bal_err = abs((E0 - ET) - 2.0 * nu * trap_z) / E0
+        er, zr = ET / E0, ZT / Z0
+        sr, keffT = zr / er, float(np.sqrt(ZT / ET))
+        print(f"nu={nu:.1e}: E/E0={er:.4f}, Z/Z0={zr:.4f}, "
+              f"ratio={sr:.4f}, keff={keffT:.3f}, err={bal_err:.2e}")
+        assert bal_err < 1e-4
+        if nu == 0.0:
+            assert abs(er - 1.0) < 1e-4 and abs(zr - 1.0) < 1e-4
+        else:
+            assert zr < er and keffT < keff0
+        e_r.append(er); z_r.append(zr); s_r.append(sr)
+
+    # 验证粘性增大时保持率与选择性衰减比严格单调递减
+    for i in range(len(nus) - 1):
+        assert e_r[i] > e_r[i + 1] and z_r[i] > z_r[i + 1]
+        assert s_r[i] > s_r[i + 1]
+
+if __name__ == "__main__":
+    compare_viscosity_decay()
+\end{pythoncode}
+
+  \textbf{数值结果}：从 $E(0) = 0.4524$、$Z(0) = 4.5000$（$k_{\mathrm{eff}}(0) = 3.1538$）演化至 $T = 2.0$：当 $\nu = 0$ 时 $E(T)/E(0) = Z(T)/Z(0) = 1.0000$（平衡误差 $1.18 \times 10^{-9}$）；当 $\nu$ 取 $10^{-3}, 5 \times 10^{-3}, 2 \times 10^{-2}$ 时，$E(T)/E(0)$ 依次为 $0.9618, 0.8316, 0.5163$，而 $Z(T)/Z(0)$ 更快衰减至 $0.9017, 0.6791, 0.3418$，选择性衰减比依次降至 $0.9375, 0.8166, 0.6620$，有效质心波数向大尺度漂移至 $3.054, 2.850, 2.566$，且所有耗散平衡误差均不超过 $1.22 \times 10^{-6}$。
+\end{solution}

@@ -1,0 +1,276 @@
+% ============================================================================
+% 第 16 章习题全解
+% ============================================================================
+\section*{第~16 章\texorpdfstring{\quad}{ }实验设计、自适应推断与多重假设检验（FDR）}
+
+\begin{solution}[\ref{ex:ch16-1}]
+对 $f(x)=(1,x,x^2)^T$，在三点等权设计 $\xi^* = \frac{1}{3}\delta_{-1}+\frac{1}{3}\delta_0+\frac{1}{3}\delta_1$ 下，由 $f(-1)=(1,-1,1)^T$、$f(0)=(1,0,0)^T$ 与 $f(1)=(1,1,1)^T$ 直接计算信息阵：
+\[
+  M(\xi^*)
+  = \frac{1}{3}\begin{pmatrix}
+    3 & 0 & 2 \\
+    0 & 2 & 0 \\
+    2 & 0 & 2
+  \end{pmatrix}.
+\]
+对 $(1,3)$ 子块 $\frac{1}{3}\bigl(\begin{smallmatrix}3 & 2 \\ 2 & 2\end{smallmatrix}\bigr)$（行列式 $\frac{2}{9}$）与 $(2,2)$ 元 $\frac{2}{3}$ 分别求逆，得
+\[
+  M(\xi^*)^{-1}
+  = \begin{pmatrix}
+    3 & 0 & -3 \\
+    0 & 3/2 & 0 \\
+    -3 & 0 & 9/2
+  \end{pmatrix}.
+\]
+由此计算标准化预测方差函数：
+\begin{align*}
+  d(x, \xi^*)
+  &= f(x)^T M(\xi^*)^{-1} f(x) \\
+  &= 3 + \frac{3}{2}x^2 - 6x^2 + \frac{9}{2}x^4
+   = 3 - \frac{9}{2}x^2(1 - x^2).
+\end{align*}
+对一切 $x\in[-1,1]$ 均有 $x^2(1-x^2)\ge 0$，故 $d(x,\xi^*)\le 3 = p$，且等号成立当且仅当 $x^2(1-x^2)=0$，即 $x\in\{-1, 0, 1\}$。由定理~\ref{thm:ch16-kiefer-wolfowitz}（Kiefer--Wolfowitz 一般等价定理）立知 $\xi^*$ 为 D-最优兼 G-最优设计。
+
+下证唯一性：因 $\phi(M) = -\ln\det M$ 在正定锥 $\mathbb{S}_{++}^3$ 上严格凸，所有 D-最优设计必共享唯一的最优信息阵 $M^* = M(\xi^*)$，从而共享相同的预测方差函数 $d(x, \xi^*)$。再由定理~\ref{thm:ch16-kiefer-wolfowitz} 的支集结论，任何 D-最优设计 $\xi$ 的支集必满足 $\supp(\xi) \subseteq \{x\in[-1,1] : d(x,\xi^*) = 3\} = \{-1, 0, 1\}$。设 $\xi = w_{-1}\delta_{-1} + w_0\delta_0 + w_1\delta_1$（$w_i\ge 0, \sum w_i=1$），记基向量矩阵 $F = [f(-1), f(0), f(1)]$，易算 $\det F = 2$，故 $M(\xi) = F\diag(w_{-1}, w_0, w_1) F^T$ 的行列式为
+\[
+  \det M(\xi) = (\det F)^2 w_{-1} w_0 w_1 = 4 w_{-1} w_0 w_1.
+\]
+由算术--几何平均不等式，其在 $w_{-1}=w_0=w_1=1/3$ 处取得唯一最大值 $4/27$，故 $\xi^*$ 唯一。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-2}]
+(a) 因 $E \ge 0$ 且 $\E_P[E]\le 1$（$\forall P\in\mathcal{P}_0$），由 Markov 不等式立得
+\[
+  \Prob_P\!\left(E \ge \frac{1}{\alpha}\right)
+  \le \alpha\,\E_P[E] \le \alpha,
+  \qquad \forall P\in\mathcal{P}_0.
+\]
+
+(b) 设 $E_1,\dots,E_K$ 为非负适应变量且满足序贯条件有效 $\E_P[E_k\mid\mathcal{F}_{k-1}]\le 1$（独立 e-值是其特例）。由条件期望塔性质自 $k=K$ 逐层迭代：
+\begin{align*}
+  \E_P\!\left[\prod_{k=1}^K E_k\right]
+  &= \E_P\!\left[\left(\prod_{k=1}^{K-1} E_k\right)\E_P[E_K\mid\mathcal{F}_{K-1}]\right] \\
+  &\le \E_P\!\left[\prod_{k=1}^{K-1} E_k\right] \le \cdots \le \E_P[E_1] \le 1,
+\end{align*}
+且非负性显然保持，故乘积仍为 e-值。
+
+(c) 对任意相依结构的 e-值 $E_1,\dots,E_K$ 与非负凸权重 $\sum_{k=1}^K w_k = 1$，显然 $\sum w_k E_k \ge 0$，由期望线性性（不依赖独立性）得
+\[
+  \E_P\!\left[\sum_{k=1}^K w_k E_k\right]
+  = \sum_{k=1}^K w_k\,\E_P[E_k]
+  \le \sum_{k=1}^K w_k = 1,
+\]
+故仍为 e-值。相反，对 $\alpha\in(0, 1/2]$，取 $U\sim\mathrm{Unif}[0,1]$，令 $p_1 \coloneqq U$ 并构造
+\[
+  p_2 \coloneqq \begin{cases}
+    2\alpha - U, & U \in [0, 2\alpha], \\
+    U, & U \in (2\alpha, 1].
+  \end{cases}
+\]
+映射 $u \mapsto 2\alpha - u$ 是 $[0, 2\alpha]$ 上的保测对合双射，故 $p_1, p_2$ 的边缘分布均为精确的 $\mathrm{Unif}[0,1]$。然而当 $U\in[0, 2\alpha]$ 时，算术平均恒等于 $\frac{p_1+p_2}{2} = \frac{U + (2\alpha - U)}{2} = \alpha \le \alpha$，因此
+\[
+  \Prob\!\left(\frac{p_1 + p_2}{2} \le \alpha\right)
+  \ge \Prob(U \le 2\alpha) = 2\alpha > \alpha
+\]
+（事实上等号成立），可见相依 $p$-值取平均可令第一类错误率直接翻倍。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-3}]
+记 $t_k \coloneqq kq/m$（$k=1,\dots,m$），对每个 $i\in\mathcal{H}_0$ 定义分量过程（$r=0,\dots,m-1$）：
+\[
+  N_r^{(i)} \coloneqq \begin{cases}
+    \dfrac{\mathbf{1}_{\{p_i\le t_{m-r}\}}}{F_i(t_{m-r})}, & F_i(t_{m-r}) > 0, \\[4pt]
+    0, & F_i(t_{m-r}) = 0,
+  \end{cases}
+  \qquad N_m^{(i)} \coloneqq 0,
+\]
+从而 $\widetilde{M}_r = \sum_{i\in\mathcal{H}_0} N_r^{(i)}$。记递增滤子 $\widetilde{\mathcal{H}}_r \coloneqq \mathcal{H}_{m-r}$（$r=0,\dots,m-1$），并设 $\widetilde{\mathcal{H}}_m$ 为全 $\sigma$-代数。
+
+\textbf{第一步：$\tau \coloneqq m - k^*$ 为有界停时。}
+对 $r\in\{0,\dots,m-1\}$，令 $k = m-r\in\{1,\dots,m\}$。注意到 $R(t_j) = \sum_{i=1}^m \mathbf{1}_{\{p_i\le t_j\}}$ 对一切 $j\ge k$ 均 $\mathcal{H}_k$-可测。由 $k^* = \max\{j : p_{(j)}\le t_j\} = \max\{j : R(t_j)\ge j\}$（空集取 $0$），有
+\[
+  \{\tau = r\} = \{k^* = k\}
+  = \{R(t_k)\ge k\} \cap \bigcap_{j=k+1}^m \{R(t_j) < j\}
+  \in \mathcal{H}_k = \widetilde{\mathcal{H}}_r,
+\]
+且 $\{\tau = m\} = \{k^*=0\}\in\widetilde{\mathcal{H}}_m$，故 $\tau\in\{0,\dots,m\}$ 为有界 $(\widetilde{\mathcal{H}}_r)$-停时。
+
+\textbf{第二步：$(\widetilde{M}_r)_{r=0}^m$ 为非负超鞅。}
+显然 $N_r^{(i)}\ge 0$ 且 $\widetilde{\mathcal{H}}_r$-可测。对 $r = m-1$，$\E[N_m^{(i)}\mid\widetilde{\mathcal{H}}_{m-1}] = 0 \le N_{m-1}^{(i)}$ 平凡成立。对 $0\le r\le m-2$，令 $k = m-r \ge 2$：若 $F_i(t_{k-1})=0$，则 $N_{r+1}^{(i)} = 0 \le N_r^{(i)}$；若 $F_i(t_{k-1}) > 0$，由分布函数单调性知 $F_i(t_k)\ge F_i(t_{k-1}) > 0$。因 $p_i$ 独立于 $p_{-i}$，事件 $\{p_i\le t_{k-1}\}$ 关于 $\mathcal{H}_k$ 的条件概率仅依赖 $\{p_i\le t_k\}$（若 $p_i > t_k$ 则必有 $p_i > t_{k-1}$；若 $p_i\le t_k$ 则 $p_i$ 不落入任何 $(t_j, t_{j+1}]$ 区间，$j\ge k$），于是
+\[
+  \E\bigl[\mathbf{1}_{\{p_i\le t_{k-1}\}}\mid\mathcal{H}_k\bigr]
+  = \mathbf{1}_{\{p_i\le t_k\}}\,\Prob(p_i\le t_{k-1}\mid p_i\le t_k)
+  = \mathbf{1}_{\{p_i\le t_k\}}\frac{F_i(t_{k-1})}{F_i(t_k)}.
+\]
+两边同除以 $F_i(t_{k-1})$ 得 $\E[N_{r+1}^{(i)}\mid\widetilde{\mathcal{H}}_r] = N_r^{(i)}$。对 $i\in\mathcal{H}_0$ 求和即证 $(\widetilde{M}_r)_{r=0}^m$ 为非负超鞅，且初值期望满足 $\E[\widetilde{M}_0] = \sum_{i\in\mathcal{H}_0}\mathbf{1}_{\{F_i(t_m)>0\}} \le m_0$。
+
+\textbf{第三步：导出 FDR 界与均匀情形精确取等。}
+若 $k^*\ge 1$，由 $k^*$ 极大性必有 $R(t_{k^*}) = k^*$，否则 $p_{(k^*+1)}\le t_{k^*} < t_{k^*+1}$ 矛盾。又对每个 $i\in\mathcal{H}_0$：当 $F_i(t_{k^*})=0$ 时 $\mathbf{1}_{\{p_i\le t_{k^*}\}}=0$ 几乎必然成立；当 $F_i(t_{k^*})>0$ 时由超均匀性 $F_i(t_{k^*})\le t_{k^*}$ 得 $\frac{\mathbf{1}_{\{p_i\le t_{k^*}\}}}{t_{k^*}} \le N_{m-k^*}^{(i)}$。故几乎必然有
+\[
+  \mathrm{FDP}
+  = \mathbf{1}_{\{k^*\ge 1\}}\frac{V(t_{k^*})}{k^*}
+  = \frac{q}{m}\,\mathbf{1}_{\{k^*\ge 1\}}\frac{V(t_{k^*})}{t_{k^*}}
+  \le \frac{q}{m}\widetilde{M}_\tau
+\]
+（$k^*=0$ 时两侧均为 $0$）。由第~2 章 Doob 可选停时定理立得
+\[
+  \mathrm{FDR} = \E[\mathrm{FDP}]
+  \le \frac{q}{m}\E[\widetilde{M}_\tau]
+  \le \frac{q}{m}\E[\widetilde{M}_0]
+  \le \frac{m_0}{m} q.
+\]
+当全部真零 $p_i\sim\mathrm{Unif}[0,1]$ 时，$F_i(t)=t > 0$ 对一切 $t>0$ 成立，上述逐项不等式均为等号（$\mathrm{FDP}=\frac{q}{m}\widetilde{M}_\tau$ 且 $\E[\widetilde{M}_0]=m_0$）；而且在 $\{\tau = m\} = \{k^*=0\}$ 上必有 $R(t_1)=0 \implies V(t_1)=0 \implies \widetilde{M}_{m-1} = 0 = \widetilde{M}_m$，故停止过程 $(\widetilde{M}_{r\wedge\tau})_{r=0}^m$ 在末步无严格下降而是精确鞅，因此 $\mathrm{FDR} = \frac{q}{m}\E[\widetilde{M}_0] = \frac{m_0}{m} q$ 精确成立。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-4}]
+(a) \textbf{允许任意平局的确定性等价关系}：将 $S_{n+1}$ 插入已排序的校准得分 $u_1\le u_2\le\cdots\le u_n$ 后得到全集排序 $v_1\le v_2\le\cdots\le v_{n+1}$。下证 $S_{n+1}\le u_k \iff S_{n+1}\le v_k$：
+\begin{itemize}
+  \item 若 $S_{n+1} > u_k$，则 $S_{n+1}$ 必插入于前 $k$ 个元素 $u_1,\dots,u_k$ 之后，故前 $k$ 个顺序统计量完全不变，即 $v_k = u_k < S_{n+1}$；
+  \item 若 $S_{n+1} \le u_k$，则 $S_{n+1}$ 可插入于某个位次 $j \le k$（当 $S_{n+1}=u_k$ 时可将新拷贝置于不晚于 $u_k$ 的位置），因 $v$ 单调不减，立得 $S_{n+1} = v_j \le v_k$。
+\end{itemize}
+等价关系对任意重值均严格成立。现条件化于全集无序多重集 $\mathcal{M} \coloneqq \{v_1,\dots,v_{n+1}\}$。由 $(S_1,\dots,S_{n+1})$ 的可交换性，给定 $\mathcal{M}$ 后测试得分 $S_{n+1}$ 等概率取到这 $n+1$ 个位置中的任意一个（每个位置概率 $\frac{1}{n+1}$）。注意到索引 $j=1,\dots,k$ 均满足 $v_j \le v_k$，故满足 $v_j\le v_k$ 的位置个数 $N(\mathcal{M}) \coloneqq \#\{j\in\{1,\dots,n+1\} : v_j\le v_k\} \ge k$。因此
+\[
+  \Prob\bigl(S_{n+1}\le u_k \mid \mathcal{M}\bigr)
+  = \Prob\bigl(S_{n+1}\le v_k \mid \mathcal{M}\bigr)
+  = \frac{N(\mathcal{M})}{n+1} \ge \frac{k}{n+1}.
+\]
+对 $\mathcal{M}$ 取全期望并代入 $k = \lceil (n+1)(1-\alpha)\rceil \ge (n+1)(1-\alpha)$，即证 $\Prob(Y_{n+1}\in C(X_{n+1})) = \Prob(S_{n+1}\le u_k) \ge \frac{k}{n+1} \ge 1-\alpha$。
+
+(b) \textbf{连续无平局上界}：当 $S_1,\dots,S_{n+1}$ 几乎必然两两互异时，多重集 $\mathcal{M}$ 中几乎必然有 $v_1 < \cdots < v_k < v_{k+1} < \cdots < v_{n+1}$，故 $N(\mathcal{M}) = k$ 几乎必然成立。代入上式取全期望得精确覆盖率
+\[
+  \Prob\bigl(Y_{n+1}\in C(X_{n+1})\bigr)
+  = \frac{k}{n+1}
+  = \frac{\lceil (n+1)(1-\alpha)\rceil}{n+1}.
+\]
+利用取整基本性质 $\lceil x\rceil < x + 1$（$\forall x\in\R$），即得
+\[
+  \frac{\lceil (n+1)(1-\alpha)\rceil}{n+1}
+  < \frac{(n+1)(1-\alpha) + 1}{n+1}
+  = 1 - \alpha + \frac{1}{n+1}.
+\]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-5}]
+固定步长 $k\in\{1,\dots,m\}$，考查从第 $k$ 位回退至 $k-1$ 位（即剔除幅值排序第 $k$ 的指标 $(k)$）时 $M_k = \frac{V^+(k)}{1+V^-(k)}$ 的条件期望。因 $\mathcal{F}_k$ 包含 $|W|$ 及集合 $\mathcal{H}_0$ 的确定性结构，事件 $\{(k)\in\mathcal{H}_0\}$ 是 $\mathcal{F}_k$-可测的。当 $k=1$ 时 $M_0 = 0 \le M_1$ 平凡成立；以下设 $k\ge 2$ 并分三种情形验证 $\E[M_{k-1}\mid\mathcal{F}_k] \le M_k$：
+
+\textbf{情形 1：$(k)\notin\mathcal{H}_0$（非零特征）。}
+剔除位次 $k$ 不改变任何真零计数，即 $V^+(k-1) = V^+(k)$ 且 $V^-(k-1) = V^-(k)$，故 $M_{k-1} = M_k$，从而 $\E[M_{k-1}\mid\mathcal{F}_k] = M_k$。
+
+\textbf{情形 2：$(k)\in\mathcal{H}_0$ 且 $V^-(k) = 0$。}
+此时前 $k$ 项中的全部真零特征（含 $(k)$ 本身）符号均为正，故必有 $W_{(k)} > 0$，$V^+(k)\ge 1$，剔除 $(k)$ 后得 $V^+(k-1) = V^+(k) - 1$ 且 $V^-(k-1) = 0$。于是
+\[
+  M_{k-1} = \frac{V^+(k) - 1}{1 + 0}
+  < \frac{V^+(k)}{1 + 0} = M_k,
+\]
+故 $\E[M_{k-1}\mid\mathcal{F}_k] < M_k$。
+
+\textbf{情形 3：$(k)\in\mathcal{H}_0$ 且 $V^-(k) \ge 1$。}
+记前 $k$ 项中的真零总数 $N_k \coloneqq V^+(k) + V^-(k) \ge 1$。在给定 $|W|$、非零符号、后段 $\{W_{(r)} : r > k\}$ 以及前 $k$ 项真零正负总数 $(V^+(k), V^-(k))$ 的条件下，因真零符号原本独立同分布于 $\mathrm{Unif}\{-1,+1\}$，这 $N_k$ 个真零指标中恰有 $V^+(k)$ 个取正号的所有 $\binom{N_k}{V^+(k)}$ 种配置等概率出现。因此位次 $k$ 取正号的条件概率为 $\frac{V^+(k)}{N_k}$，取负号的条件概率为 $\frac{V^-(k)}{N_k}$。直接计算条件期望：
+\begin{align*}
+  \E\bigl[M_{k-1}\mid\mathcal{F}_k\bigr]
+  &= \frac{V^+(k)}{N_k}\cdot\frac{V^+(k) - 1}{1 + V^-(k)}
+   + \frac{V^-(k)}{N_k}\cdot\frac{V^+(k)}{V^-(k)} \\
+  &= \frac{V^+(k)}{N_k}\left[\frac{V^+(k) - 1}{1 + V^-(k)} + 1\right] \\
+  &= \frac{V^+(k)}{N_k}\cdot\frac{V^+(k) + V^-(k)}{1 + V^-(k)}
+   = \frac{V^+(k)}{1 + V^-(k)} = M_k.
+\end{align*}
+综合三种情形，$(M_k)_{k=m,\dots,0}$ 为非负倒向超鞅。
+
+最后计算初值期望 $\E[M_m]$。记非零幅值中真零总数为 $N_0 \coloneqq V^+(m) + V^-(m)$（由 $|W|$ 确定）。给定 $N_0$ 后，由独立 Rademacher 对称性知 $V^-(m) \mid N_0 \sim \mathrm{Binomial}(N_0, 1/2)$ 且 $V^+(m) = N_0 - V^-(m)$。与定理~\ref{thm:ch16-bh-by}(3) 的二项逆矩恒等式相同（令 $\lambda = 1/2$）：
+\[
+  \E\bigl[M_m \mid N_0\bigr]
+  = \E\!\left[\frac{N_0 - V^-(m)}{1 + V^-(m)} \,\middle|\, N_0\right]
+  = (N_0+1)\cdot\frac{1 - 2^{-(N_0+1)}}{(N_0+1)/2} - 1
+  = 1 - 2^{-N_0}.
+\]
+两边再取全期望即证 $\E[M_m] = 1 - \E[2^{-N_0}] \le 1$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-6}]
+在 $[-1,1]$ 的 $401$ 点均匀网格上实现混合优化算法：每轮先执行一次基于秩-2 行列式公式精确步长的顶点交换（将权重由最小 $d(x,\xi)$ 支撑点移向全局最大 $d(x,\xi)$ 网格点），再对相邻活跃支撑点执行邻接交换消除集群，最后执行乘性权重更新 $w_i \leftarrow w_i\, d(x_i,\xi)/p$ 精细收敛。自包含验证程序如下：
+
+\begin{pythoncode}
+import numpy as np
+
+grid = np.linspace(-1.0, 1.0, 401)
+for p_dim in (3, 4, 5):
+    F = np.vander(grid, N=p_dim, increasing=True)
+    w = np.zeros(len(grid))
+    # 从非最优内部均匀点出发避免预设答案
+    w[np.linspace(40, 360, p_dim, dtype=int)] = 1.0 / p_dim
+    for _ in range(200):
+        supp = np.where(w > 0.0)[0]
+        M = (F[supp].T * w[supp]) @ F[supp]
+        Minv = np.linalg.inv(M)
+        d_val = np.sum((F @ Minv) * F, axis=1)
+        ip = int(np.argmax(d_val))
+        im = int(supp[np.argmin(d_val[supp])])
+        dp, dm = float(d_val[ip]), float(d_val[im])
+        if dp - p_dim < 1e-8 and p_dim - dm < 1e-8:
+            break
+        # 1. 顶点交换精确步长
+        dpm = float(F[ip] @ Minv @ F[im])
+        denom = 2.0 * (dp * dm - dpm * dpm)
+        if denom <= 1e-15:
+            delta = w[im]
+        else:
+            delta = min(w[im], (dp - dm) / denom)
+        w[ip] += delta
+        w[im] -= delta
+        w[w < 1e-12] = 0.0
+        # 2. 相邻活跃点权重交换
+        supp = np.where(w > 0.0)[0]
+        for k in range(len(supp) - 1):
+            a, b = int(supp[k]), int(supp[k + 1])
+            if w[a] == 0.0 or w[b] == 0.0:
+                continue
+            M = (F[supp].T * w[supp]) @ F[supp]
+            Minv = np.linalg.inv(M)
+            da = float(F[a] @ Minv @ F[a])
+            db = float(F[b] @ Minv @ F[b])
+            dab = float(F[a] @ Minv @ F[b])
+            den = 2.0 * (da * db - dab * dab)
+            if den > 1e-15:
+                st = max(-w[a], min(w[b], (da - db) / den))
+                w[a] += st
+                w[b] -= st
+        w[w < 1e-12] = 0.0
+        # 3. 乘性权重微调
+        supp = np.where(w > 0.0)[0]
+        for _m in range(3):
+            M = (F[supp].T * w[supp]) @ F[supp]
+            Minv = np.linalg.inv(M)
+            ds = np.sum((F[supp] @ Minv) * F[supp], axis=1)
+            w[supp] *= ds / p_dim
+            w[supp] /= w[supp].sum()
+        w[w < 1e-11] = 0.0
+        w /= w.sum()
+    supp = np.where(w > 1e-4)[0]
+    M = (F[supp].T * w[supp]) @ F[supp]
+    Minv = np.linalg.inv(M)
+    d_val = np.sum((F @ Minv) * F, axis=1)
+    max_d = float(np.max(d_val))
+    err = float(np.max(np.abs(d_val[supp] - p_dim)))
+    assert abs(max_d - p_dim) < 1e-5 and err < 1e-5
+    if p_dim == 3:
+        assert np.allclose(grid[supp], [-1.0, 0.0, 1.0])
+        assert np.allclose(w[supp], [1 / 3, 1 / 3, 1 / 3])
+    pts = np.round(grid[supp], 3).tolist()
+    wts = np.round(w[supp], 4).tolist()
+    print(f"p={p_dim}: max_d={max_d:.6f} err={err:.2e}")
+    print(f"  pts={pts} w={wts}")
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+p=3: max_d=3.000000 err=0.00e+00
+  pts=[-1.0, 0.0, 1.0] w=[0.3333, 0.3333, 0.3333]
+p=4: max_d=4.000000 err=7.41e-09
+  pts=[-1.0, -0.45, -0.445, 0.445, 0.45, 1.0]
+  w=[0.25, 0.0975, 0.1525, 0.1525, 0.0975, 0.25]
+p=5: max_d=5.000000 err=1.24e-14
+  pts=[-1.0, -0.655, 0.0, 0.655, 1.0]
+  w=[0.2, 0.2, 0.2, 0.2, 0.2]
+\end{verbatim}
+数值结果高精度印证了 Kiefer--Wolfowitz 等价定理：(1) 当 $p=3,4,5$ 时，最优设计处的最大预测方差均以 $<10^{-8}$ 的精度收敛至参数维数 $p$，且全部正权重支撑点处预测方差与 $p$ 的最大偏差不超过 $7.41\times 10^{-9}$；(2) $p=3$ 精确重现习题~\ref{ex:ch16-1} 的理论唯一解 $\{-1,0,1\}$ 各权 $1/3$；(3) $p=4,5$ 的支撑位置高度吻合连续 Gauss--Lobatto 节点（$p=4$ 理论内点为 $\pm 1/\sqrt{5}\approx \pm 0.4472$，网格解自动将 $0.25$ 质量分配于紧邻两点 $\pm 0.445, \pm 0.450$ 且重心恰为 $\pm 0.4470$；$p=5$ 理论内点为 $0$ 与 $\pm\sqrt{3/7}\approx\pm 0.6547$，五点各权 $0.20$）。
+\end{solution}

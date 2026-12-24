@@ -81,6 +81,10 @@
   L1 (p.16): 5.1 Renormalization of crossing probabilities
   L1 (p.17): 5.2 Deciding the dichotomy
 
+## duminil_copin_percolation_notes.txt (1797 lines, 30 pp)
+
+  (no outline/headings detected)
+
 ## hernan_robins_whatif.txt (25340 lines, 365 pp)
 
   L1 (p.1): Blank Page

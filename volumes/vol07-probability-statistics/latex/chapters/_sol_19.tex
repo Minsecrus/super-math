@@ -1,0 +1,240 @@
+% ============================================================================
+% 第 19 章习题全解
+% ============================================================================
+\section*{第~19 章\texorpdfstring{\quad}{ }代数统计、图模型 Markov 性质与奇异学习理论}
+
+\begin{solution}[\ref{ex:ch19-1}]
+按顺序 $(11, 12, 21, 22)$ 排列 $2\times 2$ 列联表的四个格子，两个行边缘和与两个列边缘和对应的 $4\times 4$ 设计矩阵为
+\[
+  A = \begin{pmatrix}
+    1 & 1 & 0 & 0 \\
+    0 & 0 & 1 & 1 \\
+    1 & 0 & 1 & 0 \\
+    0 & 1 & 0 & 1
+  \end{pmatrix}.
+\]
+显然前两行之和等于后两行之和等于 $\mathbf{1}_4^T$，且前三行线性无关，故 $\rank(A) = 3$，且 $\mathbf{1}_4^T\in\mathrm{row}(A)$。环同态 $\phi_A:\K[p_{11},p_{12},p_{21},p_{22}]\to\K[r_1,r_2,c_1,c_2]$ 由 $\phi_A(p_{ij}) = r_i c_j$ 给出。
+
+直接解齐次线性方程组 $Au = 0$ 得整数核为一维格 $\ker_\Z(A) = \Z\cdot v$，其中 $v = (1,-1,-1,1)^T$（$v^+=(1,0,0,1)^T$，$v^-=(0,1,1,0)^T$）。记 $J \coloneqq \langle p_{11}p_{22} - p_{12}p_{21}\rangle \subseteq I_A = \ker\phi_A$。由定理~\ref{thm:ch19-algstat-diaconis-sturmfels} 证明中的向量空间张成结论，$I_A$ 由所有满足 $Au = Aw$ 的二项式 $p^u - p^w$ 线性张成。对任一此类二项式，必存在整数 $k\in\Z$ 使 $u - w = k v$；不妨设 $k\ge 1$（$k=0$ 平凡，$k<0$ 仅差一负号）。由于 $v^+$ 与 $v^-$ 支集不相交，逐分量取 $\alpha \coloneqq \min(u, w)\in\Z_{\ge 0}^4$，必有 $u = \alpha + k v^+$ 且 $w = \alpha + k v^-$，于是
+\begin{align*}
+  p^u - p^w
+  &= p^\alpha\bigl((p_{11}p_{22})^k - (p_{12}p_{21})^k\bigr) \\
+  &= p^\alpha(p_{11}p_{22} - p_{12}p_{21})\sum_{j=0}^{k-1}(p_{11}p_{22})^{k-1-j}(p_{12}p_{21})^j \in J.
+\end{align*}
+故 $I_A = J = \langle p_{11}p_{22} - p_{12}p_{21}\rangle$。由 Diaconis--Sturmfels 定理，极小 Markov 基仅含单个基本 $2\times 2$ 移动 $\mathcal{B} = \{(1,-1,-1,1)^T\}$（对角格加 $1$、反对角格减 $1$）。
+
+对最大似然度，Birch 方程 $Ap = A\bar{u}$ 与独立方程 $p_{11}p_{22} = p_{12}p_{21}$ 联立（记经验行边缘和 $\bar{u}_{i+}$ 与列边缘和 $\bar{u}_{+j}$）给出唯一解 $\widehat{p}_{ij} = \bar{u}_{i+}\bar{u}_{+j}$（只需验证 $\widehat{p}_{11}+\widehat{p}_{12} = \bar{u}_{1+}(\bar{u}_{+1}+\bar{u}_{+2}) = \bar{u}_{1+}$ 等等，且 $\widehat{p}_{11}\widehat{p}_{22} = \widehat{p}_{12}\widehat{p}_{21}$）。因为 MLE 是数据的唯一有理封闭公式，故 $\mathrm{MLdeg} = 1$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-2}]
+将三元正定协方差阵 $\Sigma\succ 0$ 按 $\{1,2\}$ 与 $\{3\}$ 分块写为
+\[
+  \Sigma = \begin{pmatrix} B & c \\ c^T & \sigma_{33} \end{pmatrix}, \qquad
+  B \coloneqq \begin{pmatrix} \sigma_{11} & \sigma_{12} \\ \sigma_{12} & \sigma_{22} \end{pmatrix}, \quad
+  c \coloneqq \begin{pmatrix} \sigma_{13} \\ \sigma_{23} \end{pmatrix}.
+\]
+由多元正态条件分布公式（或 Schur 补分解），给定 $Z$ 时 $(X,Y)^T$ 的 $2\times 2$ 条件协方差矩阵为
+\begin{align*}
+  \Sigma_{XY\mid Z}
+  &= B - \frac{1}{\sigma_{33}} c c^T \\
+  &= \frac{1}{\sigma_{33}}
+     \begin{pmatrix}
+       \sigma_{11}\sigma_{33} - \sigma_{13}^2 & \sigma_{12}\sigma_{33} - \sigma_{13}\sigma_{23} \\
+       \sigma_{12}\sigma_{33} - \sigma_{13}\sigma_{23} & \sigma_{22}\sigma_{33} - \sigma_{23}^2
+     \end{pmatrix}.
+\end{align*}
+另一方面，按分块矩阵求逆公式，精度矩阵 $\Theta = \Sigma^{-1}$ 的左上 $2\times 2$ 子块 $\Theta_{XY} \coloneqq \bigl(\begin{smallmatrix}\Theta_{11}&\Theta_{12}\\\Theta_{12}&\Theta_{22}\end{smallmatrix}\bigr)$ 恰好等于 Schur 补的逆阵 $\Sigma_{XY\mid Z}^{-1}$。因此对 $2\times 2$ 正定矩阵 $\Theta_{XY}$ 直接求逆得
+\[
+  \Sigma_{XY\mid Z} = \Theta_{XY}^{-1}
+  = \frac{1}{\Theta_{11}\Theta_{22} - \Theta_{12}^2}
+    \begin{pmatrix}
+      \Theta_{22} & -\Theta_{12} \\
+      -\Theta_{12} & \Theta_{11}
+    \end{pmatrix}.
+\]
+因为 $(X,Y)\mid Z$ 服从二元高斯分布，故 $X\perp\!\!\!\perp Y\mid Z$ 当且仅当条件协方差 $(\Sigma_{XY\mid Z})_{12} = 0$。对照上述两个等价表达式的 $(1,2)$ 元（注意 $\sigma_{33} > 0$ 且 $\det\Theta_{XY} = \Theta_{11}\Theta_{22}-\Theta_{12}^2 > 0$），立得
+\[
+  X\perp\!\!\!\perp Y\mid Z
+  \iff \Theta_{12} = 0
+  \iff \sigma_{12}\sigma_{33} - \sigma_{13}\sigma_{23} = 0.
+\]
+进一步代入第二个表达式的对角元与非对角元，即得偏相关系数公式：
+\[
+  \rho_{XY\cdot Z}
+  = \frac{(\Sigma_{XY\mid Z})_{12}}{\sqrt{(\Sigma_{XY\mid Z})_{11}(\Sigma_{XY\mid Z})_{22}}}
+  = \frac{-\Theta_{12}}{\sqrt{\Theta_{22}\Theta_{11}}}.
+\]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-3}]
+(a) 在 $2\times 2\times 2$ 无三阶交互设计矩阵 $A\in\{0,1\}^{12\times 8}$ 中，全部 $12$ 个二维边缘和包含 $1$ 个总和约束、$3$ 个独立一维边缘自由度与 $3$ 个独立二维交互自由度（其余 $5$ 个二维边缘可由总和与一维边缘线性表出），故 $\rank(A) = 7$。由于 $\mathbf{1}_8^T\in\mathrm{row}(A)$，全部 $8$ 个列向量 $a_{ijk}$ 均位于超平面 $\{y\in\R^{12} : y_1+y_2+y_3+y_4 = 1\}$ 内，因此边缘多面体 $P_A = \mathrm{conv}\{a_{ijk}\}$ 的仿射维数为 $\rank(A) - 1 = 6$。
+
+因为 $\dim\ker(A) = 8 - 7 = 1$，列向量间在标量倍意义下存在唯一仿射依赖关系（电路）：
+\[
+  a_{000} + a_{011} + a_{101} + a_{110}
+  = a_{001} + a_{010} + a_{100} + a_{111},
+\]
+即对应奇偶支集 $C_+ \coloneqq \{000,011,101,110\}$ 与 $C_- \coloneqq \{001,010,100,111\}$。任一列向量都不可能表示为其余 $7$ 列的凸组合（因为唯一仿射关系有 $4$ 个正系数与 $4$ 个负系数，不可能仅含 $1$ 个负系数），故全部 $8$ 列均为 $P_A$ 的顶点。由电路多面体结构（$6$ 维空间中 $8$ 个顶点具唯一平衡电路 $C_+\sqcup C_-$），一个真子集 $F\subsetneq\{0,1\}^3$ 为 $P_A$ 的维面（$5$ 维极大真脸）当且仅当其补集恰好从 $C_+$ 与 $C_-$ 各取 $1$ 个顶点，因此共有 $|C_+|\cdot|C_-| = 4\times 4 = 16$ 个维面，每个维面均为由 $6$ 个仿射无关顶点张成的 $5$-单纯形。
+
+(b) 令 $u_{000} = u_{111} = 0$，其余 $6$ 格均取 $1$（$N = 6$，$\bar{u} = u/6$）。直接求和可见：
+\[
+  u_{00+}=u_{0+0}=u_{+00}=u_{11+}=u_{1+1}=u_{+11}=1,
+\]
+其余 $6$ 个二维边缘和（如 $u_{01+}=u_{010}+u_{011}=2$）均等于 $2$，故全部 $12$ 个二维边缘和均严格为正。将 $\bar{u}$ 代入恒等式 \eqref{eq:ch19-algstat-222-facet} 的左端：
+\[
+  (\bar{u}_{00+}+\bar{u}_{0+0}+\bar{u}_{+00}) + (\bar{u}_{11+}+\bar{u}_{1+1}+\bar{u}_{+11}) - 1
+  = \frac{6}{6} - 1 = 0.
+\]
+因此任何满足 $Ap = A\bar{u}$ 的概率分布 $p\in\Delta_7$ 均须满足 $2p_{000} + 2p_{111} = 0$，即 $p_{000}=p_{111}=0$。这说明 $\bar{t} = A\bar{u}$ 落在补集为 $\{000,111\}$（恰分属 $C_+$ 与 $C_-$）的边界维面 $F = \{000,111\}^c$ 的相对内部，而不属于 $\mathrm{relint}(P_A)$。由 Birch 定理（定理~\ref{thm:ch19-algstat-birch}(1)），开模型 $\mathcal{M}_A$ 中不存在 MLE。在扩展闭包 $\overline{\mathcal{M}}_A$ 上，由于 $F$ 的 $6$ 个顶点仿射无关，满足 $Ap = A\bar{u}$ 且支集在 $F$ 内的分布唯一，即 $\widehat{p} = \bar{u}$（$\widehat{p}_{000}=\widehat{p}_{111}=0$，其余 $6$ 格全为 $\frac{1}{6}$）；又 $\widehat{p}$ 显然满足环面方程 $p_{000}p_{011}p_{101}p_{110} = p_{001}p_{010}p_{100}p_{111} = 0$，故由定理~\ref{thm:ch19-algstat-birch}(2) 知 $\widehat{p}=\bar{u}$ 即为 $\overline{\mathcal{M}}_A$ 上的唯一精确 MLE。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-4}]
+因先验 $\varphi\equiv\frac{1}{4}$ 为正定常函数，无须额外消解先验因子，只需在原点 $(0,0)$ 处依次作三次吹胀，使 $K(x,y)=(x^2-y^3)^2$ 与总 Jacobian 行列式同时化为法正交叉单项式形式。
+
+\textbf{第一步（在原点 $(0,0)$ 吹胀）}：以两张标准图卡覆盖：
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{图卡 1a}：$x = x_1 y_1,\; y = y_1$，Jacobian 为 $|y_1|$，代换得 $K = y_1^4(x_1^2 - y_1)^2$。在 $(x_1,y_1)\neq(0,0)$ 处：沿光滑曲线 $y_1 = x_1^2\neq 0$ 局部取坐标 $v = x_1^2 - y_1$ 得 $k=1, h=0$，比值 $\frac{h+1}{2k}=\frac{1}{2}$；沿 $y_1=0, x_1\neq 0$ 得 $2k=4, h=1$，比值 $\frac{1+1}{4}=\frac{1}{2}$。原点 $(x_1,y_1)=(0,0)$ 处两曲线相切，尚非法正交叉，须继续吹胀。
+  \item \emph{图卡 1b}：$x = x_1,\; y = x_1 y_1$，Jacobian 为 $|x_1|$，代换得 $K = x_1^4(1 - x_1 y_1^3)^2$。在例外除子 $x_1 = 0$ 邻域内 $1 - x_1 y_1^3 \neq 0$ 为非零可逆因子，已为法正交叉，指数 $2k_1=4, h_1=1$，比值 $\frac{1+1}{4}=\frac{1}{2}$。
+\end{itemize}
+
+\textbf{第二步（在图卡 1a 的原点 $(x_1,y_1)=(0,0)$ 吹胀）}：
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{图卡 2a}：$x_1 = x_2,\; y_1 = x_2 y_2$，本步 Jacobian 为 $|x_2|$，总 Jacobian 为 $|y_1||x_2| = |x_2^2 y_2|$，代换得
+  \[
+    K = (x_2 y_2)^4 (x_2^2 - x_2 y_2)^2 = x_2^6 y_2^4 (x_2 - y_2)^2.
+  \]
+  在 $(x_2,y_2)=(0,0)$ 处三条直线 $x_2=0, y_2=0, x_2=y_2$ 交于同一点，仍非法正交叉（非原点处三条直线各自给出的比值分别为 $\frac{2+1}{6}=\frac{1}{2}$、$\frac{1+1}{4}=\frac{1}{2}$ 与 $\frac{0+1}{2}=\frac{1}{2}$）。
+  \item \emph{图卡 2b}：$x_1 = x_2 y_2,\; y_1 = y_2$，总 Jacobian 为 $|y_2^2|$，代换得 $K = y_2^6(x_2^2 y_2 - 1)^2$。沿 $y_2=0$ 处 $x_2^2 y_2 - 1\neq 0$，已为法正交叉，指数 $2k=6, h=2$，比值 $\frac{2+1}{6}=\frac{1}{2}$。
+\end{itemize}
+
+\textbf{第三步（在图卡 2a 的原点 $(x_2,y_2)=(0,0)$ 吹胀）}：
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{图卡 3a}：$x_2 = x_3,\; y_2 = x_3 y_3$，本步 Jacobian 为 $|x_3|$，总 Jacobian 为 $|x_2^2 y_2||x_3| = |x_3^4 y_3|$，代换得
+  \[
+    K = x_3^6 (x_3 y_3)^4 (x_3 - x_3 y_3)^2 = x_3^{12} y_3^4 (1 - y_3)^2.
+  \]
+  此时三个除子 $\{x_3=0\}$、$\{y_3=0\}$ 与 $\{y_3=1\}$ 任意交点至多两条横向相交，已全局化为法正交叉形。在交点 $(0,0)$ 处：$x_3$ 的指数为 $2k_1=12, h_1=4$，比值 $\frac{4+1}{12}=\frac{5}{12}$；$y_3$ 的指数为 $2k_2=4, h_2=1$，比值 $\frac{1+1}{4}=\frac{1}{2}$。在交点 $(0,1)$ 处（令 $v=1-y_3$）：$x_3$ 给出 $\frac{5}{12}$，$v$ 给出 $\frac{0+1}{2}=\frac{1}{2}$。
+  \item \emph{图卡 3b}：$x_2 = x_3 y_3,\; y_2 = y_3$，总 Jacobian 为 $|x_3^2 y_3^4|$，代换得 $K = x_3^6 y_3^{12}(x_3 - 1)^2$，同样已全局法正交叉。在交点 $(0,0)$ 处 $x_3$ 给出 $\frac{2+1}{6}=\frac{1}{2}$、$y_3$ 给出 $\frac{4+1}{12}=\frac{5}{12}$；在 $(1,0)$ 处 $(x_3-1)$ 给出 $\frac{1}{2}$、$y_3$ 给出 $\frac{5}{12}$。
+\end{itemize}
+
+汇总全部覆盖图卡，按公式 \eqref{eq:ch19-algstat-rlct-formula} 取极小值得 $\lambda = \min(\frac{5}{12}, \frac{1}{2}) = \frac{5}{12}$；在任意单张图卡的任一交点处至多只有一个坐标达到 $\frac{5}{12}$，故多重数 $m = 1$。对照二维正则值 $\frac{d}{2}=1$，尖点奇点处的低损参数体积按 $t^{5/12}$ 膨胀（远大于正则的 $t^1$），使贝叶斯泛化误差降至 $\E[G_n] = \frac{5}{12n} + o(1/n)$，不及正则模型的一半，且自由能复杂度惩罚为 $\frac{5}{12}\log n$ 而非 BIC 预测的 $\log n$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-5}]
+(a) 记 $J_{\mathcal{B}} \coloneqq \langle p^{v^+} - p^{v^-} : v\in\mathcal{B}\rangle \subseteq I_A = \ker\phi_A$。先证 $I_A$ 作为 $\K$-向量空间由所有满足 $Au = Aw$ 的二项式 $p^u - p^w$ 张成：对任意 $f = \sum_\beta c_\beta p^\beta\in\ker\phi_A$，按 $b = A\beta$ 归并得 $\sum_b\bigl(\sum_{A\beta=b} c_\beta\bigr)t^b = 0$，由于不同 $t^b$ 线性无关，必对每个 $b$ 均有 $\sum_{A\beta=b} c_\beta = 0$；对每个非空项固定 $\beta_b\in\mathcal{F}_A(b)$ 即得 $f = \sum_b\sum_{A\beta=b} c_\beta(p^\beta - p^{\beta_b})$。
+
+\emph{充分性（$J_{\mathcal{B}} = I_A \Rightarrow \mathcal{B}$ 为 Markov 基）}：任取非空纤维 $\mathcal{F}_A(b)$ 中的 $u, w$，因 $Au = Aw$ 有 $p^u - p^w\in I_A = J_{\mathcal{B}}$。将理想生成式展开为单项式线性组合，并按 $A$-分次投影仅保留 $A$-次为 $b$ 的项（每项括号内两个单项式具相同 $A$-次）：
+\[
+  p^u - p^w = \sum_{s=1}^L c_s\, p^{\alpha_s}\bigl(p^{v^{(i_s)+}} - p^{v^{(i_s)-}}\bigr),
+  \qquad c_s\in\K\setminus\{0\},\; \alpha_s\in\Z_{\ge 0}^m.
+\]
+构造以 $\mathcal{F}_A(b)$ 中出现的所有指数向量为顶点、对每个 $s$ 连接 $\alpha_s + v^{(i_s)+}$ 与 $\alpha_s + v^{(i_s)-}$ 的无向图 $H$。因 $\alpha_s, v^{(i_s)\pm}\in\Z_{\ge 0}^m$ 且两者之差为 $v^{(i_s)}\in\mathcal{B}$，$H$ 为 $G_{\mathcal{B}}(b)$ 的子图。设 $C_u$ 为 $H$ 中含 $u$ 的连通分量，若将恒等式两边截断为仅保留指数落入 $C_u$ 的单项式，则右端每条边的两端点要么同在 $C_u$ 内、要么同在 $C_u$ 外，故截断后右端在 $p = (1,\dots,1)$ 处取值为 $0$。若 $w\notin C_u$，截断后左端为 $p^u$，在 $p=(1,\dots,1)$ 处取值为 $1\neq 0$，矛盾。故 $w\in C_u$，即 $G_{\mathcal{B}}(b)$ 连通。
+
+\emph{必要性（$\mathcal{B}$ 为 Markov 基 $\Rightarrow J_{\mathcal{B}} = I_A$）}：按前证张成引理，只需证任意二项式 $p^u - p^w\in I_A$（$Au = Aw = b$）均属 $J_{\mathcal{B}}$。由 $G_{\mathcal{B}}(b)$ 连通，存在 $\mathcal{F}_A(b)$ 内路径 $u = u^{(0)}, u^{(1)},\dots,u^{(L)} = w$ 使每步满足 $u^{(k)} - u^{(k-1)} = \epsilon_k v^{(i_k)}$（$\epsilon_k\in\{\pm 1\}$）。当 $\epsilon_k = +1$ 时，由于 $v^{(i_k)+}$ 与 $v^{(i_k)-}$ 支集不相交，令 $\alpha_k \coloneqq \min(u^{(k-1)}, u^{(k)})\in\Z_{\ge 0}^m$，必有 $u^{(k)} = \alpha_k + v^{(i_k)+}$ 与 $u^{(k-1)} = \alpha_k + v^{(i_k)-}$，故 $p^{u^{(k)}} - p^{u^{(k-1)}} = p^{\alpha_k}(p^{v^{(i_k)+}} - p^{v^{(i_k)-}})\in J_{\mathcal{B}}$；$\epsilon_k=-1$ 同理。裂项求和即得 $p^u - p^w = -\sum_{k=1}^L(p^{u^{(k)}} - p^{u^{(k-1)}})\in J_{\mathcal{B}}$，证毕。
+
+(b) 对 $A = \bigl(\begin{smallmatrix}1&1&1&1\\0&1&2&3\end{smallmatrix}\bigr)$，由 $u_0+u_1+u_2+u_3 = 0$ 与 $u_1+2u_2+3u_3 = 0$ 消去 $u_1, u_2$ 得 $u_1 = -2u_0 + u_3$、$u_2 = u_0 - 2u_3$，故任意 $u\in\ker_\Z(A)$ 唯一表为 $u = u_0 v_1 + u_3 v_2$（$u_0, u_3\in\Z$），即 $\{v_1,v_2\}$ 为 $\ker_\Z(A)$ 的 $\Z$-格基。
+
+考察纤维 $\mathcal{F}_A((2,3)^T)$（满足 $u_0+u_1+u_2+u_3=2$ 且 $u_1+2u_2+3u_3=3$ 的非负整数解）：若 $u_3=1$ 则唯一解为 $u^{(1)}=(1,0,0,1)$；若 $u_3=0$ 则唯一解为 $u^{(2)}=(0,1,1,0)$；$u_3\ge 2$ 无解。检验可见 $(1,0,0,1) \pm v_1$ 与 $(1,0,0,1) \pm v_2$ 均至少含一个负分量，故格基 $\{v_1,v_2\}$ 在 $\mathcal{F}_A((2,3)^T)$ 上无任何合法边，纤维不连通。
+
+从交换代数看，格基对应理想 $J_{\mathrm{lat}} = \langle p_0 p_2 - p_1^2,\; p_1 p_3 - p_2^2\rangle$，而 $u^{(1)}-u^{(2)} = v_1+v_2 = (1,-1,-1,1)$ 对应二次二项式 $g \coloneqq p_0 p_3 - p_1 p_2\in I_A$。由于 $J_{\mathrm{lat}}$ 的二次齐次部分仅由两个生成元线性张成且均不含单项式 $p_0 p_3$，故在多项式环 $\K[p]$ 中 $g\notin J_{\mathrm{lat}}$。但在 Laurent 环 $\K[p^{\pm 1}]$ 中允许乘以负幂（对应允许列联表中间步暂取负值），利用恒等式
+\[
+  p_2(p_0 p_3 - p_1 p_2) = p_3(p_0 p_2 - p_1^2) + p_1(p_1 p_3 - p_2^2) \in J_{\mathrm{lat}}
+\]
+除以 $p_2$ 即知 $g\in J_{\mathrm{lat}}\cdot\K[p^{\pm 1}]$。因此格基仅生成 Laurent 环内的理想，而完整环面理想为 $I_A = \langle p_0 p_2 - p_1^2,\; p_1 p_3 - p_2^2,\; p_0 p_3 - p_1 p_2\rangle$，最小 Markov 基为 $\{v_1, v_2, v_1+v_2\}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-6}]
+在真实零参数点 $w_0 = 0$（真实函数 $f_0\equiv 0$）处，1 隐层 $H=3$ 节点网络 $f(x;w) = \sum_{j=1}^3 a_j\sigma(b_j x)$ 具有 $d = 2H = 6$ 个参数（正则半维数 $d/2 = 3.00$），但在 $w_0 = 0$ 邻域存在高阶权重相消与隐节点置换/缩放奇点（对 $\tanh$ 激活精确理论值 $\lambda = \frac{5}{6}\approx 0.833$）。依据命题~\ref{prop:ch19-algstat-waic-wbic}，在临界逆温度 $\beta_n = 1/\log n$ 附近取 $5$ 组逆温度运行并行局部 Metropolis MCMC，对后验平均负对数似然 $\E_w^{(\beta)}[n L_n(w)]$ 关于 $1/\beta$ 作线性回归即可稳健估计局部 RLCT $\widehat{\lambda}$，并与同维数 $d=6$ 的正交基正则线性回归对照。自包含程序如下：
+
+\begin{pythoncode}
+import numpy as np
+
+rng = np.random.default_rng(1906)
+n, H, sigma = 300, 3, 0.25
+d = 2 * H  # 参数维数 6, 正则半维数为 3.0
+x = rng.normal(0.0, 1.0, size=n)
+y = rng.normal(0.0, sigma, size=n)  # 真实零参数样本
+
+# 同维数正交基正则线性模型作为对照
+raw_phi = np.column_stack([
+    x, x ** 2 - 1.0, np.sin(x), np.cos(x),
+    np.sin(2.0 * x), np.cos(2.0 * x),
+])
+Q, _ = np.linalg.qr(raw_phi)
+Phi = Q * np.sqrt(n)
+
+def wbic_slope_rlct(nll_fn, betas, chains=36,
+                    steps=900, burn=300):
+    W = rng.normal(0.0, 0.15, size=(chains, d))
+    e_nll = []
+    for beta in betas:
+        L_cur = nll_fn(W)
+        lp_cur = -beta * L_cur - 0.125 * np.sum(W ** 2, axis=1)
+        sig = 0.12 / ((n * beta) ** 0.22)
+        buf = []
+        for s in range(steps):
+            prop = W + rng.normal(0.0, sig, size=(chains, d))
+            L_prop = nll_fn(prop)
+            lp_prop = (
+                -beta * L_prop - 0.125 * np.sum(prop ** 2, axis=1)
+            )
+            hit = np.log(rng.uniform(size=chains)) < (
+                lp_prop - lp_cur
+            )
+            W[hit] = prop[hit]
+            L_cur[hit], lp_cur[hit] = L_prop[hit], lp_prop[hit]
+            if s >= burn:
+                buf.append(float(L_cur.mean()))
+        e_nll.append(float(np.mean(buf)))
+    slope, _ = np.polyfit(1.0 / betas, e_nll, 1)
+    return float(slope), float(e_nll[2])
+
+beta_n = 1.0 / np.log(n)
+betas = beta_n * np.array([0.6, 0.8, 1.0, 1.3, 1.7])
+nSn = 0.5 * float(np.sum(y ** 2)) / (sigma ** 2)
+
+def nll_linear(W):
+    pred = W @ Phi.T
+    return 0.5 * np.sum(
+        (y[None, :] - pred) ** 2, axis=1
+    ) / (sigma ** 2)
+
+def make_nn_nll(act_fn):
+    def nll(W):
+        a, b = W[:, :H], W[:, H:]
+        act = act_fn(np.outer(b.ravel(), x).reshape(-1, H, n))
+        pred = np.sum(a[:, :, None] * act, axis=1)
+        return 0.5 * np.sum(
+            (y[None, :] - pred) ** 2, axis=1
+        ) / (sigma ** 2)
+    return nll
+
+lam_reg, wb_reg = wbic_slope_rlct(nll_linear, betas)
+lam_tanh, wb_tanh = wbic_slope_rlct(make_nn_nll(np.tanh), betas)
+lam_relu, wb_relu = wbic_slope_rlct(
+    make_nn_nll(lambda z: np.maximum(z, 0.0)), betas
+)
+
+assert abs(lam_reg - d / 2.0) < 0.45
+assert 0.30 < lam_tanh < 0.5 * (d / 2.0)
+assert 0.30 < lam_relu < 0.5 * (d / 2.0)
+for name, lam, wb in [
+    ('Regular linear', lam_reg, wb_reg),
+    ('1-layer tanh  ', lam_tanh, wb_tanh),
+    ('1-layer ReLU  ', lam_relu, wb_relu),
+]:
+    ex_wb = (wb - nSn) / np.log(n)
+    print(f'{name}: lam_hat={lam:.3f}, '
+          f'(WBIC-nSn)/ln(n)={ex_wb:.3f}')
+print(f'Reference regular d/2={d / 2.0:.2f}')
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+Regular linear: lam_hat=2.968, (WBIC-nSn)/ln(n)=1.975
+1-layer tanh  : lam_hat=0.743, (WBIC-nSn)/ln(n)=0.732
+1-layer ReLU  : lam_hat=0.719, (WBIC-nSn)/ln(n)=0.352
+Reference regular d/2=3.00
+\end{verbatim}
+实验结果鲜明验证了奇异学习理论的核心预言：(1) 同为 $6$ 参数的正交基正则线性模型，WBIC 多逆温度斜率给出 $\widehat{\lambda} = 2.968$，紧贴理论正则值 $d/2 = 3.00$；(2) 1 隐层 $H=3$ 的 $\tanh$ 网络与 $\mathrm{ReLU}$ 网络在真实零参数奇点处的有效学习系数分别仅为 $0.743$（接近精确值 $5/6 \approx 0.833$）与 $0.719$，均严格低于 $d/2 = 3.00$ 不足其四分之一，直接印证了奇异点附近参数冗余显著压缩了贝叶斯自由能与有效泛化复杂度。
+\end{solution}

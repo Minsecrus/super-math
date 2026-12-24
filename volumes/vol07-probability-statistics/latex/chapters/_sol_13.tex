@@ -1,0 +1,253 @@
+% ============================================================================
+% _sol_13.tex — 第 13 章习题全解
+% ============================================================================
+\section*{第~13 章\texorpdfstring{\quad}{ }Schramm--Loewner 演化（SLE）、高斯自由场（GFF）与 Liouville 量子引力}
+
+\begin{solution}[\ref{ex:ch13-1}]
+(a) 当 $W_t \equiv 0$ 时，弦向 Loewner 方程 \eqref{eq:ch13-chordal-loewner} 化为 $\partial_t g_t(z) = \frac{2}{g_t(z)}$，即 $\partial_t\bigl(g_t(z)^2\bigr) = 4$。结合初值 $g_0(z) = z$，立即解得
+\[
+  g_t(z) = \sqrt{z^2 + 4t},
+\]
+其中平方根取在 $\mathbb{H}$ 上保上半平面且满足 $g_t(z) = z + \frac{2t}{z} + O(|z|^{-2})$ 的解析分支。点 $z \in \mathbb{H}$ 在时刻 $t$ 被吞没当且仅当 $z^2 + 4t = 0$，即 $z = 2i\sqrt{t}$。故紧包为垂直狭缝 $K_t = (0, 2i\sqrt{t}]$，生成曲线为垂直射线 $\gamma(t) = 2i\sqrt{t}$。
+
+(b) 当 $W_t = c t$（先设 $c > 0$）时，令 $f_t(z) \coloneqq g_t(z) - c t$，则 $f_0(z) = z$ 且
+\[
+  \partial_t f_t(z) = \frac{2}{f_t(z)} - c = \frac{2 - c f_t(z)}{f_t(z)}.
+\]
+分离变量并作部分分式分解：
+\[
+  \dd t = \frac{f}{2 - c f}\,\dd f = \left(-\frac{1}{c} + \frac{2/c}{2 - c f}\right)\dd f.
+\]
+自初值 $f_0 = z$ 积分至 $f_t$，得隐式共形映射关系：
+\[
+  -\frac{f_t - z}{c} - \frac{2}{c^2}\ln\!\left(\frac{2 - c f_t}{2 - c z}\right) = t
+  \iff \left(1 - \frac{c f_t}{2}\right)e^{c f_t / 2} = \left(1 - \frac{c z}{2}\right)e^{c z / 2 - c^2 t / 2}.
+\]
+轨迹尖端 $z = \gamma(t)$ 恰是在时刻 $t$ 满足 $f_t(z) = 0$ 的点；将 $f_t = 0$ 代入上式，记无量纲复变量 $u \coloneqq \frac{c\gamma(t)}{2} = \xi + i\eta$（$\eta > 0$），得到
+\[
+  (1 - u)\,e^u = e^{c^2 t / 2} > 1.
+\]
+右端为正实数，故左端虚部为零、实部为正。计算虚部条件：
+\[
+  \operatorname{Im}\!\bigl((1 - \xi - i\eta)(\cos\eta + i\sin\eta)\bigr) = (1 - \xi)\sin\eta - \eta\cos\eta = 0.
+\]
+当 $\eta \in (0, \pi)$ 时 $\sin\eta > 0$，解得 $\xi(\eta) = 1 - \eta\cot\eta$。将其代回左端得
+\[
+  1 - \xi - i\eta = \eta(\cot\eta - i) = \frac{\eta}{\sin\eta}\,e^{-i\eta},
+\]
+于是 $(1 - u)e^u = \frac{\eta}{\sin\eta}\,e^{1 - \eta\cot\eta} > 1$（实部确为正且随 $\eta \in (0, \pi)$ 从 $1$ 严格递增至 $+\infty$）。由此获得 $\gamma(t)$ 的显式参数方程（$\eta \in (0, \pi)$）：
+\[
+  \gamma = \frac{2}{c}\bigl(1 - \eta\cot\eta + i\eta\bigr), \qquad
+  t(\eta) = \frac{2}{c^2}\!\left(\ln\frac{\eta}{\sin\eta} + 1 - \eta\cot\eta\right).
+\]
+验证渐近行为：当 $\eta \downarrow 0$ 时，$t(\eta) = \frac{\eta^2}{c^2} + O(\eta^4)$，从而 $\gamma(t) \approx \frac{2}{3}c t + 2i\sqrt{t}$；当 $\eta \uparrow \pi$ 时，$\cot\eta \to -\infty$，$t(\eta) \to +\infty$，$\operatorname{Re}\gamma(t) \to +\infty$，而虚部严格递增趋于水平渐近线 $\operatorname{Im}\gamma(t) = \frac{2\eta}{c} \uparrow \frac{2\pi}{c}$。对 $c < 0$，由镜像对称 $\gamma_c(t) = -\overline{\gamma_{|c|}(t)}$ 立即知曲线向左弯折并趋近水平渐近线 $\operatorname{Im} z = 2\pi / |c|$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-2}]
+固定常数 $\lambda > 0$，对每个 $z \in \mathbb{H}$ 与 $t \ge 0$（满足 $\lambda z \in \mathbb{H}_{\lambda^2 t}$），定义 $\tilde{g}_t(z) \coloneqq \lambda^{-1} g_{\lambda^2 t}(\lambda z)$。逐项核验弦向 Loewner 链的全部条件：
+\begin{enumerate}
+  \item \textbf{初值与归一化}：$\tilde{g}_0(z) = \lambda^{-1} g_0(\lambda z) = z$；当 $z \to \infty$ 时，
+  \[
+    \tilde{g}_t(z) = \lambda^{-1}\!\left(\lambda z + \frac{2\lambda^2 t}{\lambda z} + O(|z|^{-2})\right)
+    = z + \frac{2t}{z} + O(|z|^{-2}),
+  \]
+  故 $\tilde{g}_t$ 是紧 $\mathbb{H}$-包 $\widetilde{K}_t \coloneqq \lambda^{-1} K_{\lambda^2 t}$ 的唯一流体力学共形映射（对应 $\operatorname{hcap}(\widetilde{K}_t) = \lambda^{-2}\operatorname{hcap}(K_{\lambda^2 t}) = 2t$）。
+  \item \textbf{Loewner 微分方程}：应用链式法则与 \eqref{eq:ch13-chordal-loewner}，
+  \[
+    \partial_t \tilde{g}_t(z)
+    = \lambda^{-1} \cdot \lambda^2 \cdot \frac{2}{g_{\lambda^2 t}(\lambda z) - W_{\lambda^2 t}}
+    = \frac{2}{\lambda^{-1} g_{\lambda^2 t}(\lambda z) - \lambda^{-1} W_{\lambda^2 t}}
+    = \frac{2}{\tilde{g}_t(z) - \widetilde{W}_t},
+  \]
+  其中驱动函数为 $\widetilde{W}_t \coloneqq \lambda^{-1} W_{\lambda^2 t}$。
+  \item \textbf{布朗缩放同分布}：当 $W_t = \sqrt{\kappa}\,B_t$ 时，由标准布朗运动的扩散缩放不变性，$(\lambda^{-1} B_{\lambda^2 t})_{t\ge 0} \stackrel{d}{=} (B_t)_{t\ge 0}$，故 $(\widetilde{W}_t)_{t\ge 0} \stackrel{d}{=} (W_t)_{t\ge 0}$。由于 Loewner 微分方程的解映射 $W \mapsto (K_t)_{t\ge 0}$ 是确定性可测映射，立即推出 $(\lambda^{-1} K_{\lambda^2 t})_{t\ge 0} \stackrel{d}{=} (K_t)_{t\ge 0}$。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-3}]
+设 $0 < \varepsilon_2 \le \varepsilon_1 < \dist(z, \partial D)$。首先对任意 $y \in \overline{B(z, \varepsilon_1)}$ 计算内层圆周积分
+\[
+  I(y) \coloneqq \int_{\partial B(z, \varepsilon_1)} G_D(x, y)\,\dd\rho_{z,\varepsilon_1}(x)
+  = \frac{1}{2\pi}\int_0^{2\pi} \Bigl(-\ln|\varepsilon_1 e^{i\theta} - w| + \phi_y(z + \varepsilon_1 e^{i\theta})\Bigr)\dd\theta,
+\]
+其中 $w \coloneqq y - z$ 满足 $|w| \le \varepsilon_1$。分别计算两项：
+\begin{enumerate}
+  \item \textbf{对数奇异项}：对 $|w| < \varepsilon_1$，复函数 $\zeta \mapsto \ln(1 - w/\zeta)$ 在 $|\zeta| > |w|$ 内解析，且在 $\zeta = \varepsilon_1 e^{i\theta}$ 上可展开为一致收敛幂级数 $-\sum_{k=1}^\infty \frac{1}{k}(w/\varepsilon_1)^k e^{-ik\theta}$。由于 $\int_0^{2\pi} e^{-ik\theta}\,\dd\theta = 0$（$k \ge 1$），取实部得
+  \[
+    \frac{1}{2\pi}\int_0^{2\pi} \ln|\varepsilon_1 e^{i\theta} - w|\,\dd\theta
+    = \ln\varepsilon_1 + \operatorname{Re}\!\left(\frac{1}{2\pi}\int_0^{2\pi} \ln\!\left(1 - \frac{w}{\varepsilon_1}e^{-i\theta}\right)\dd\theta\right)
+    = \ln\varepsilon_1.
+  \]
+  当 $|w| = \varepsilon_1$ 时，由对称性与经典积分 $\int_0^{2\pi} \ln|1 - e^{i\theta}|\,\dd\theta = 0$（或令 $r \uparrow 1$ 由控制收敛定理）该等式仍精确成立。
+  \item \textbf{调和补偿项}：由 Green 函数对称性 $G_D(x, y) = G_D(y, x)$ 知 $\phi_y(x) = \phi_x(y)$ 关于 $x \in D$ 调和。应用调和函数的圆周平均值定理，立即得到
+  \[
+    \frac{1}{2\pi}\int_0^{2\pi} \phi_y(z + \varepsilon_1 e^{i\theta})\,\dd\theta = \phi_y(z) = \phi_z(y).
+  \]
+\end{enumerate}
+合并两项，对一切 $y \in \overline{B(z, \varepsilon_1)}$ 恒有 $I(y) = -\ln\varepsilon_1 + \phi_z(y)$。现因 $\varepsilon_2 \le \varepsilon_1$，圆周 $\partial B(z, \varepsilon_2)$ 落入 $\overline{B(z, \varepsilon_1)}$ 内，故可对 $y$ 沿 $\rho_{z, \varepsilon_2}$ 再次积分并利用 $\phi_z(y)$ 的调和性：
+\begin{align*}
+  \Cov\bigl(h_{\varepsilon_1}(z),\, h_{\varepsilon_2}(z)\bigr)
+  &= \int_{\partial B(z, \varepsilon_2)} I(y)\,\dd\rho_{z, \varepsilon_2}(y) \\
+  &= -\ln\varepsilon_1 + \int_{\partial B(z, \varepsilon_2)} \phi_z(y)\,\dd\rho_{z, \varepsilon_2}(y) \\
+  &= -\ln\varepsilon_1 + \phi_z(z) = -\ln\varepsilon_1 + \ln R(z, D).
+\end{align*}
+设 $t_0 = -\ln\varepsilon_0$，令 $B_u \coloneqq h_{e^{-(t_0 + u)}}(z) - h_{e^{-t_0}}(z)$（$u \ge 0$）。$(B_u)_{u\ge 0}$ 是中心连续高斯过程（联合 H\"older 连续修正），满足 $B_0 = 0$，且对任意 $0 \le u_1 \le u_2$，代入上述协方差公式（记 $\varepsilon_j = e^{-(t_0+u_j)}$，有 $\varepsilon_2 \le \varepsilon_1 \le \varepsilon_0$）：
+\begin{align*}
+  \Cov(B_{u_1}, B_{u_2})
+  &= \Cov(h_{\varepsilon_1}, h_{\varepsilon_2}) - \Cov(h_{\varepsilon_1}, h_{\varepsilon_0})
+   - \Cov(h_{\varepsilon_0}, h_{\varepsilon_2}) + \Var(h_{\varepsilon_0}) \\
+  &= (t_0 + u_1) - t_0 - t_0 + t_0 = u_1 = \min(u_1, u_2).
+\end{align*}
+由中心连续高斯过程的有限维分布唯一性，$(B_u)_{u\ge 0}$ 即为标准一维布朗运动。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-4}]
+(a) 在 $t < \tau_A$ 内，$h_t(u)$ 关于 $(t, u)$ 在 $u = W_t$ 附近光滑，且 $W_t = \sqrt{\kappa}\,B_t$ 满足 $\dd\langle W\rangle_t = \kappa\,\dd t$。对 $\widetilde{W}_t = h_t(W_t)$ 应用 It\^o 公式，并代入命题~\ref{prop:ch13-locality-restriction} 证明中导出的 $(\partial_t h_t)(W_t) = -3 h_t''(W_t)$：
+\begin{align*}
+  \dd\widetilde{W}_t
+  &= (\partial_t h_t)(W_t)\,\dd t + h_t'(W_t)\,\dd W_t + \frac{1}{2} h_t''(W_t)\,\dd\langle W\rangle_t \\
+  &= h_t'(W_t)\sqrt{\kappa}\,\dd B_t + \left(\frac{\kappa}{2} - 3\right) h_t''(W_t)\,\dd t.
+\end{align*}
+
+(b) 像包 $\widetilde{K}_t = \Phi_A(K_t)$ 的半平面容量速率为 $\dot{\tilde{a}}(t) = 2 h_t'(W_t)^2 > 0$，因此标准 Loewner 容时重参数化为 $s(t) \coloneqq \frac{1}{2}\tilde{a}(t) = \int_0^t h_u'(W_u)^2\,\dd u$。注意到 $\widetilde{W}_t$ 鞅部分的二次变差精确为
+\[
+  \dd\langle \widetilde{W}\rangle_t = \kappa\,h_t'(W_t)^2\,\dd t = \kappa\,\dd s(t).
+\]
+由 Dambis--Dubins--Schwarz 局部鞅时间变换定理（第~3 章），重参数化后的过程 $\widehat{W}_s \coloneqq \widetilde{W}_{s^{-1}(s)}$ 与 $\sqrt{\kappa}\widetilde{B}_s$ 同分布（即 $\mathrm{SLE}_\kappa$ 满足局域性），当且仅当 $\widetilde{W}_t$ 的漂移项 $\bigl(\frac{\kappa}{2} - 3\bigr) h_t''(W_t)\,\dd t$ 对所有此类紧包 $A$ 恒为零：
+\begin{itemize}[leftmargin=1.5em]
+  \item 若 $\kappa = 6$，系数 $\frac{\kappa}{2} - 3 = 0$，漂移项恒消失，故 $\widehat{W}_s = \sqrt{6}\widetilde{B}_s$ 精确满足局域性；
+  \item 若 $\kappa \neq 6$，只需选取一个使 $h_0''(0) = \Phi_A''(0) \neq 0$ 的紧包 $A$，即可知漂移在 $t = 0$ 附近非零，破坏局部鞅性与局域性。例如取半圆凸起 $A = \{z \in \mathbb{H} : |z - 1| \le r\}$（$0 < r < 1$），其共形映射为 $\Phi_A(z) = z + \frac{r^2}{z - 1} + r^2$，求二阶导数得
+  \[
+    \Phi_A''(z) = \frac{2r^2}{(z - 1)^3} \implies \Phi_A''(0) = -2r^2 \neq 0.
+  \]
+\end{itemize}
+由此证毕：$\mathrm{SLE}_\kappa$ 具有局域性当且仅当 $\kappa = 6$，这与第~12 章三角格临界渗流探索路径在撞击外部边界前仅依赖已探索局部格点颜色的离散局域性完全对应。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-5}]
+以下分上界（对一切 $\gamma > 0$，含 $\gamma > 2$ 为空）与下界（$\gamma \in (0, 2)$）两部分完成证明。由域 Markov 性与紧穷竭，只需在严格内含紧正方形 $K \subset D = (0, 1)^2$ 上证明 $\dim_{\mathcal{H}}(T_\gamma \cap K) = (2 - \gamma^2/2)_+$（且 $\gamma > 2$ 时为空）。
+
+\textbf{第一步（覆盖上界与 $\gamma > 2$ 为空）}：固定任意小量 $\delta > 0$，选取多尺度序列 $r_n \coloneqq n^{-K_0}$（$K_0 > 2/\delta$ 待定足够大）。对每个 $n \ge 1$，将 $K$ 用边长为 $r_n / (\ln n)^2$ 的格点网 $\mathcal{G}_n$ 覆盖，网点数 $|\mathcal{G}_n| \asymp r_n^{-2}(\ln n)^4$。借助圆平均过程的联合连续模（类似 L\'evy 连续模：对任意 $\eta < 1/2$ 与 $\zeta, \varepsilon > 0$，几乎必然存在有限随机常数 $M$ 使 $|h_r(z) - h_s(w)| \le M(\ln\frac{1}{r})^\zeta \frac{(|z-w| + |r-s|)^\eta}{r^{\eta+\varepsilon}}$ 对 $r/s \in [1/2, 2]$ 一致成立），只要 $z \in T_\gamma \cap K$，对充分大 $n$ 必可在距 $z$ 不超过 $r_n / (\ln n)^2$ 的网点 $w \in \mathcal{G}_n$ 处保证 $h_{r_n}(w) \ge (\gamma - \delta)\ln(1/r_n)$。
+
+对单个网点 $w \in \mathcal{G}_n$，因 $h_{r_n}(w) \sim \mathcal{N}(0, \ln(1/r_n) + O(1))$，标准高斯尾界给出
+\[
+  \Prob\Bigl(h_{r_n}(w) \ge (\gamma - \delta)\ln\frac{1}{r_n}\Bigr)
+  \le C\,r_n^{(\gamma - \delta)^2 / 2}.
+\]
+记 $N_n \coloneqq \sum_{w \in \mathcal{G}_n} \mathbf{1}_{\{h_{r_n}(w) \ge (\gamma-\delta)\ln(1/r_n)\}}$，其期望满足
+\[
+  \E[N_n] \le C\,r_n^{-2 + (\gamma - \delta)^2 / 2} (\ln n)^4.
+\]
+\begin{itemize}[leftmargin=1.5em]
+  \item 若 $\gamma > 2$，取 $\delta$ 使 $(\gamma - \delta)^2/2 > 2$，再选 $K_0$ 足够大使 $\sum_{n=1}^\infty \E[N_n] < \infty$。由 Markov 不等式与 Borel--Cantelli 引理，几乎必然仅有有限个 $n$ 满足 $N_n \ge 1$，故 $T_\gamma \cap K = \emptyset$ a.s.。
+  \item 若 $\gamma \in (0, 2]$，对任意维数测试指数 $s > 2 - \frac{(\gamma-\delta)^2}{2}$，用半径 $2 r_n / (\ln n)^2$ 的圆盘覆盖所有坏网点，其 $s$-维 Hausdorff 覆盖和的期望为
+  \[
+    \E\!\left[\sum_{w \text{ 坏}} \left(\frac{2 r_n}{(\ln n)^2}\right)^s\right]
+    \le C'\,r_n^{s - 2 + (\gamma-\delta)^2/2} (\ln n)^{4 - 2s}.
+  \]
+  选 $K_0$ 充分大使幂次 $K_0(s - 2 + (\gamma-\delta)^2/2) > 1$，则该期望关于 $n$ 可和。由 Borel--Cantelli 引理推知 $T_\gamma \cap K$ 的 $s$-维 Hausdorff 测度几乎必然为零。令 $\delta \downarrow 0$ 与 $s \downarrow 2 - \gamma^2/2$，即证 $\dim_{\mathcal{H}}(T_\gamma) \le 2 - \gamma^2/2$ a.s.。
+\end{itemize}
+
+\textbf{第二步（下界：GMC 质量分布原理 / Frostman 能量法）}：设 $\gamma \in (0, 2)$。由定理~\ref{thm:ch13-gmc-existence-cov}，亚临界 Liouville 测度 $\mu_\gamma$ 几乎必然满足 $\mu_\gamma(K) > 0$ 且完全支承于 $\gamma$-厚点集 $T_\gamma$ 上（即 $\mu_\gamma(K \setminus T_\gamma) = 0$）。欲由 Frostman 引理导出 $\dim_{\mathcal{H}}(T_\gamma \cap K) \ge 2 - \gamma^2/2$，只需对任意 $s \in (0, 2 - \gamma^2/2)$ 验证能量积分有限或等价地验证 $\mu_\gamma$ 局部质量对 $\mu_\gamma$-几乎所有点满足 H\"older 指数 $2 - \gamma^2/2$。
+
+直接借 Girsanov 根测度验证局部质量衰减：在以 $\mu_\gamma$ 倾斜的根测度 $\widehat{\Prob}$ 下采样典型点 $Z \in K$，按命题~\ref{prop:ch13-circle-average} 及其 Girsanov 漂移性质，条件场 $h$ 等于一个普通 GFF $\tilde{h}$ 加上对数奇点 $\gamma G_D(Z, \cdot) \approx -\gamma\ln|\cdot - Z|$。考察小圆盘 $B(Z, r)$ 上的量子质量：在尺度 $r$ 处，对数奇点贡献因子 $r^{-\gamma^2}$，同时共形协变律 \eqref{eq:ch13-lqg-coord} 给出背景面积缩放因子 $r^{\gamma Q} = r^{2 + \gamma^2/2}$，两因子相乘得
+\[
+  \mu_\gamma\bigl(B(Z, r)\bigr)
+  \asymp r^{2 + \gamma^2/2 - \gamma^2}\,e^{\gamma \tilde{h}_r(Z)}\,\widetilde{M}_r
+  = r^{2 - \gamma^2/2}\,e^{\gamma \tilde{h}_r(Z)}\,\widetilde{M}_r.
+\]
+由于 $\tilde{h}_r(Z) = o(\ln(1/r))$ a.s.（布朗运动大数律）且 $\ln \widetilde{M}_r = o(\ln(1/r))$，立即有
+\[
+  \lim_{r\downarrow 0} \frac{\ln \mu_\gamma(B(Z, r))}{\ln r} = 2 - \frac{\gamma^2}{2} \qquad \text{$\mu_\gamma$-a.e.}
+\]
+由几何测度论中的质量分布原理（Rogers--Taylor 密度定理，卷三·第~5 章），若非零有限测度 $\mu_\gamma$ 支承于 $T_\gamma \cap K$ 且几乎处处具有局部维数 $2 - \gamma^2/2$，则必有 $\dim_{\mathcal{H}}(T_\gamma \cap K) \ge 2 - \gamma^2/2$ a.s.（若绕开 GMC 亦可在 $L^2$-截断好事件上对满足 $h_{r_n}(w) \approx \gamma\ln(1/r_n)$ 的二进网格计数直接做二阶矩能量估计，利用两点协方差 $G_D(x, y) \approx -\ln|x - y|$ 同样给出 $\E[\iint |x-y|^{-s}\dd\nu_n(x)\dd\nu_n(y)] < \infty$ 对一切 $s < 2 - \gamma^2/2$）。合并上下界即得 $\dim_{\mathcal{H}}(T_\gamma) = 2 - \gamma^2/2$ a.s.。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch13-6}]
+(a) 检验 Joukowsky 映射 $\Phi_{A_r}(z) = (z - 1) + \frac{r^2}{z - 1} + 1 + r^2 = z + \frac{r^2}{z - 1} + r^2$：
+\begin{itemize}[leftmargin=1.5em]
+  \item 在半圆弧 $z = 1 + r e^{i\theta}$（$\theta \in (0, \pi)$）上，$\Phi_{A_r}(z) = 1 + r^2 + 2r\cos\theta \in \R$；
+  \item 对 $z \in \mathbb{H} \setminus A_r$，记 $z - 1 = \rho e^{i\theta}$（$\rho > r, \theta \in (0, \pi)$），则 $\operatorname{Im}\Phi_{A_r}(z) = (\rho - r^2/\rho)\sin\theta > 0$，且为 $\mathbb{H}\setminus A_r \to \mathbb{H}$ 的共形双射；
+  \item 满足归一化 $\Phi_{A_r}(0) = 0$ 与 $\Phi_{A_r}(z) = z + r^2 + O(|z|^{-1})$（$z \to \infty$）。
+\end{itemize}
+求导得 $\Phi_{A_r}'(z) = 1 - \frac{r^2}{(z - 1)^2}$，故 $\Phi_{A_r}'(0) = 1 - r^2$。代入 \eqref{eq:ch13-restriction-58}，立得弦向 $\mathrm{SLE}_{8/3}$ 撞击 $A_r$ 的精确理论概率为
+\[
+  p_{\mathrm{hit}}(r) = 1 - \Phi_{A_r}'(0)^{5/8} = 1 - (1 - r^2)^{5/8}.
+\]
+对 $r \in \{0.50, 0.65, 0.80\}$，精确理论值分别为 $0.1646$、$0.2905$ 与 $0.4719$。
+
+(b) 下面给出自包含 Python 验证程序：采用四段分级时间步长（近原点细步长 $\Delta t = 0.0015$ 精确分辨贴近实轴的掠碰，远端增步至总容时 $T \approx 36.5$ 确保曲线已远离凸起），通过逆狭缝映射生成 $\mathrm{SLE}_{8/3}$ 样本曲线，计算折线段到圆心 $\pm 1$ 的精确最短欧氏距离以利用对称性降低蒙特卡洛方差，并与 $\kappa = 4$ 对比：
+
+\begin{pythoncode}
+import numpy as np
+
+rng = np.random.default_rng(136)
+x0 = 1.0
+# 四段分级容量步长: 近原点加密, 远端延伸至 T = 36.51
+dt_arr = np.concatenate([
+    np.full(140, 0.0015),
+    np.full(100, 0.008),
+    np.full(70, 0.05),
+    np.full(40, 0.80),
+])
+n_st = len(dt_arr)
+
+def hit_probs(kappa, n_tr, radii_list, rng_in):
+    batch = 450
+    md_p = np.empty(n_tr)
+    md_m = np.empty(n_tr)
+    for b0 in range(0, n_tr, batch):
+        b1 = min(b0 + batch, n_tr)
+        nb = b1 - b0
+        dW = rng_in.normal(0.0, 1.0, size=(nb, n_st))
+        dW *= np.sqrt(kappa * dt_arr)[None, :]
+        pts = np.zeros((nb, n_st + 1), dtype=np.complex128)
+        for k in range(n_st - 1, -1, -1):
+            z = pts[:, k + 1:]
+            w = np.sqrt(z * z - 4.0 * dt_arr[k])
+            neg = (w.imag < 0.0) | (
+                (w.imag == 0.0) & (z.real < 0.0)
+            )
+            pts[:, k + 1:] = (
+                np.where(neg, -w, w) + dW[:, k:k + 1]
+            )
+        # 精确计算点 +/-x0 到各折线段的最短距离
+        for sgn, out in ((1.0, md_p), (-1.0, md_m)):
+            a = pts[:, :-1] - sgn * x0
+            b = pts[:, 1:] - sgn * x0
+            ab = b - a
+            ab2 = ab.real ** 2 + ab.imag ** 2
+            dot = -(a.real * ab.real + a.imag * ab.imag)
+            safe = np.where(ab2 > 0.0, ab2, 1.0)
+            s = np.clip(
+                np.where(ab2 > 0.0, dot / safe, 0.0),
+                0.0, 1.0,
+            )
+            out[b0:b1] = np.min(np.abs(a + s * ab), axis=1)
+    return [
+        0.5 * (float(np.mean(md_p <= r))
+               + float(np.mean(md_m <= r)))
+        for r in radii_list
+    ]
+
+radii = (0.50, 0.65, 0.80)
+p83 = hit_probs(8.0 / 3.0, 1800, radii, rng)
+p40 = hit_probs(4.0, 800, radii, rng)
+for r, ph, ph4 in zip(radii, p83, p40):
+    phi_p = 1.0 - (r / x0) ** 2
+    p_th = 1.0 - phi_p ** (5.0 / 8.0)
+    err = abs(ph - p_th)
+    a_hat = np.log(1.0 - ph) / np.log(phi_p)
+    assert err < 0.030 and ph4 > ph + 0.04
+    print(f"r={r:.2f}: p={ph:.4f} th={p_th:.4f} "
+          f"err={err:.4f} a={a_hat:.3f} k4={ph4:.4f}")
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+r=0.50: p=0.1442 th=0.1646 err=0.0204 a=0.541 k4=0.2750
+r=0.65: p=0.2731 th=0.2905 err=0.0174 a=0.581 k4=0.4363
+r=0.80: p=0.4664 th=0.4719 err=0.0055 a=0.615 k4=0.6238
+\end{verbatim}
+实验结果表明：(1) 在 $r = 0.80$ 处，经验撞击概率 $0.4664$ 与共形限制精确值 $0.4719$ 仅相差 $0.0055$，经验限制指数 $\widehat{\alpha} = 0.615$ 紧贴理论值 $5/8 = 0.625$；(2) 随着凸起半径缩小至 $r = 0.50$，有限离散步长（单步狭缝高度 $2\sqrt{\Delta t} \approx 0.077$）对贴近实轴的微小掠碰存在轻微低估偏倚，经验误差为 $0.0204$（继续加密 $\Delta t$ 误差单调趋零）；(3) 相比之下，非限制参数 $\kappa = 4$ 的撞击概率（$0.2750, 0.4363, 0.6238$）系统性高出 $\mathrm{SLE}_{8/3}$ 逾 $13\text{--}16$ 个百分点，直接印证了 $5/8$-共形限制律对 $\kappa = 8/3$ 的唯一刻画。
+\end{solution}

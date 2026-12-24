@@ -1,0 +1,266 @@
+\section*{第~1 章\texorpdfstring{\quad}{ }Lagrange 与 Hamilton 力学、Noether 定理与 Hamilton--Jacobi 理论}
+
+\begin{solution}[\ref{ex:ch1-1}]
+\textbf{一、Frobenius 不可积性检验。}两约束 1-形式为 $\omega_1 = \dd x - R\cos\psi\,\dd\varphi$、$\omega_2 = \dd y - R\sin\psi\,\dd\varphi$，其公共核分布 $\mathcal{D} = \ker\omega_1 \cap \ker\omega_2$ 由两个线性无关向量场张成：
+\[
+  X_1 \coloneqq \frac{\partial}{\partial \psi},
+  \qquad
+  X_2 \coloneqq \frac{\partial}{\partial \varphi} + R\cos\psi\,\frac{\partial}{\partial x} + R\sin\psi\,\frac{\partial}{\partial y}.
+\]
+计算其 Lie 括号得
+\[
+  [X_1, X_2] = -R\sin\psi\,\frac{\partial}{\partial x} + R\cos\psi\,\frac{\partial}{\partial y}.
+\]
+检验约束 1-形式作用：$\omega_1([X_1, X_2]) = -R\sin\psi$、$\omega_2([X_1, X_2]) = R\cos\psi$，二者不可能同时为零（因 $\sin^2\psi + \cos^2\psi = 1$）。故 $[X_1, X_2] \notin \Gamma(\mathcal{D})$，由 Frobenius 定理知分布 $\mathcal{D}$ 处处不可积，约束严格非完整。
+
+\textbf{二、d'Alembert--Lagrange 方程与斜向滚下解。}由命题~\ref{prop:ch1-constraints}(2)，约束系数向量为 $a_1 = (1, 0, -R\cos\psi, 0)$ 与 $a_2 = (0, 1, -R\sin\psi, 0)$，\eqref{eq:ch1-dalembert} 给出
+\begin{align*}
+  m\ddot{x} - mg_\alpha &= \lambda_1, & m\ddot{y} &= \lambda_2, \\
+  I_1\ddot{\varphi} &= -R(\lambda_1\cos\psi + \lambda_2\sin\psi), & I_2\ddot{\psi} &= 0.
+\end{align*}
+由第四式得 $\ddot{\psi} = 0$，即航向角速度恒定。对约束求导得 $\ddot{x} = R\cos\psi\,\ddot{\varphi} - R\sin\psi\,\dot{\psi}\dot{\varphi}$、$\ddot{y} = R\sin\psi\,\ddot{\varphi} + R\cos\psi\,\dot{\psi}\dot{\varphi}$，代入第三式消去 $\lambda_1, \lambda_2$（含 $\dot{\psi}\dot{\varphi}$ 的交叉项严格相消）：
+\[
+  (I_1 + mR^2)\ddot{\varphi} = mg_\alpha R\cos\psi.
+\]
+取常航向角 $\psi(t) \equiv \psi_0$（$\sin\psi_0 \neq 0$）与初速 $\dot{\varphi}(0) = v_0$，则圆盘沿斜线匀加速滚下：
+\[
+  \varphi(t) = v_0 t + \frac{mg_\alpha R\cos\psi_0}{2(I_1 + mR^2)}\,t^2,
+  \quad
+  x(t) = R\cos\psi_0\,\varphi(t),
+  \quad
+  y(t) = R\sin\psi_0\,\varphi(t).
+\]
+
+\textbf{三、vakonomic 方程及矛盾。}对增广拉格朗日量 $\tilde{L} = L + \mu_1(\dot{x} - R\cos\psi\,\dot{\varphi}) + \mu_2(\dot{y} - R\sin\psi\,\dot{\varphi})$ 求自由 Euler--Lagrange 方程，得到：
+\begin{align*}
+  m\ddot{x} - mg_\alpha + \dot{\mu}_1 &= 0, \qquad m\ddot{y} + \dot{\mu}_2 = 0, \\
+  I_1\ddot{\varphi} - \frac{\dd}{\dd t}\bigl(R\mu_1\cos\psi + R\mu_2\sin\psi\bigr) &= 0, \\
+  I_2\ddot{\psi} - R\dot{\varphi}\bigl(\mu_1\sin\psi - \mu_2\cos\psi\bigr) &= 0.
+\end{align*}
+由前两式积分得 $\mu_1(t) = c_1 + mg_\alpha t - m\dot{x}$、$\mu_2(t) = c_2 - m\dot{y}$（$c_1, c_2$ 为常数）。将上述斜向滚下 d'Alembert 解代入（利用无滑条件 $\dot{x}\sin\psi_0 - \dot{y}\cos\psi_0 \equiv 0$），则第四式要求
+\[
+  0 = I_2\ddot{\psi} = R\dot{\varphi}(t)\bigl[(c_1 + mg_\alpha t)\sin\psi_0 - c_2\cos\psi_0\bigr] \qquad (\forall\,t).
+\]
+当 $v_0 \neq 0$ 或 $\cos\psi_0 \neq 0$ 时 $\dot{\varphi}(t) \not\equiv 0$；又因 $g_\alpha > 0$ 且 $\sin\psi_0 \neq 0$，方括号内关于 $t$ 具有非零一次项系数 $mg_\alpha\sin\psi_0$，无论怎样选取积分常数 $c_1, c_2$ 均不可能恒为零。因此该真实物理滚动解不满足 vakonomic 变分方程。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch1-2}]
+对 $N$ 质点封闭系统 $L = \sum_{a=1}^N \frac{1}{2}m_a\dot{\mathbf{r}}_a^2 - V(\{\norm{\mathbf{r}_a - \mathbf{r}_b}\})$，各质点广义动量为 $\mathbf{p}_a = \frac{\partial L}{\partial \dot{\mathbf{r}}_a} = m_a\dot{\mathbf{r}}_a$。逐一检验定理~\ref{thm:ch1-noether} 的准对称条件 \eqref{eq:ch1-quasisym}：
+
+\textbf{(1) 空间旋转对称与总角动量。}任取单位轴向量 $\mathbf{n} \in \R^3$，考察 $\SO(3)$ 单参数子群 $\mathbf{r}_{a,\varepsilon} = \exp(\varepsilon\,\mathbf{n}\times)\mathbf{r}_a$，时间不变（$\tau = 0$）。因旋转正交保内积，$\norm{\dot{\mathbf{r}}_{a,\varepsilon}}^2 = \norm{\dot{\mathbf{r}}_a}^2$ 且 $\norm{\mathbf{r}_{a,\varepsilon} - \mathbf{r}_{b,\varepsilon}} = \norm{\mathbf{r}_a - \mathbf{r}_b}$，故 $L$ 严格不变（$K \equiv 0$）。生成元为 $\eta_a = \mathbf{n}\times\mathbf{r}_a$，由 \eqref{eq:ch1-noether-charge} 得守恒荷
+\[
+  Q_{\mathrm{rot}} = \sum_{a=1}^N \mathbf{p}_a \cdot (\mathbf{n}\times \mathbf{r}_a)
+  = \mathbf{n}\cdot \sum_{a=1}^N (\mathbf{r}_a \times \mathbf{p}_a) = \mathbf{n}\cdot\mathbf{L}.
+\]
+由 $\mathbf{n}$ 的任意性，总角动量 $\mathbf{L} = \sum_{a=1}^N \mathbf{r}_a\times\mathbf{p}_a$ 守恒。
+
+\textbf{(2) 时间平移对称与总能量。}取 $t_\varepsilon = t + \varepsilon$、$\mathbf{r}_{a,\varepsilon}(t_\varepsilon) = \mathbf{r}_a(t)$，故 $\tau = 1,\ \eta_a = 0$。因 $L$ 不显含时间且 $\frac{\dd t_\varepsilon}{\dd t} = 1$，有 $\left.\frac{\dd}{\dd\varepsilon}\right|_0 L = 0$（$K \equiv 0$）。代入 \eqref{eq:ch1-noether-charge} 得守恒荷
+\[
+  Q_{\mathrm{time}} = \sum_{a=1}^N \mathbf{p}_a\cdot (-\dot{\mathbf{r}}_a) + L
+  = -\left(\sum_{a=1}^N \frac{1}{2}m_a\dot{\mathbf{r}}_a^2 + V\right) = -E,
+\]
+故总机械能 $E = T + V$ 守恒。
+
+\textbf{(3) Galilei 助推准对称与质心定律。}任取常速度 $\mathbf{v} \in \R^3$，取 $\tau = 0$ 与 $\mathbf{r}_{a,\varepsilon}(t) = \mathbf{r}_a(t) + \varepsilon\mathbf{v}t$（生成元 $\eta_a = \mathbf{v}t$）。相对位移 $\mathbf{r}_{a,\varepsilon} - \mathbf{r}_{b,\varepsilon}$ 不变，故势能不变，而动能改变量为
+\[
+  \left.\frac{\dd}{\dd\varepsilon}\right|_{\varepsilon=0} L_\varepsilon
+  = \sum_{a=1}^N m_a\dot{\mathbf{r}}_a\cdot\mathbf{v}
+  = \frac{\dd}{\dd t}\!\left(\mathbf{v}\cdot \sum_{a=1}^N m_a\mathbf{r}_a\right)
+  \eqqcolon \frac{\dd K}{\dd t}.
+\]
+令总质量 $M \coloneqq \sum_a m_a$、质心 $\mathbf{R} \coloneqq \frac{1}{M}\sum_a m_a\mathbf{r}_a$ 与总动量 $\mathbf{P} \coloneqq \sum_a \mathbf{p}_a$，则 $K = M\mathbf{v}\cdot\mathbf{R}$。由 \eqref{eq:ch1-noether-charge} 得守恒荷
+\[
+  Q_{\mathrm{boost}} = \sum_{a=1}^N \mathbf{p}_a\cdot (\mathbf{v}t) - M\mathbf{v}\cdot\mathbf{R}
+  = \mathbf{v}\cdot(\mathbf{P}t - M\mathbf{R}).
+\]
+由 $\mathbf{v}$ 任意性，$\mathbf{G} \coloneqq \mathbf{P}t - M\mathbf{R}$ 守恒（等价于质心以常速度 $\mathbf{P}/M$ 匀速直线运动）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch1-3}]
+记 $r_i \coloneqq q^i$，基本括号 $\{r_i, p_j\} = \delta_{ij}$、$\{r_i, r_j\} = \{p_i, p_j\} = 0$。下文重复拉丁指标求和。
+
+\textbf{一、$\{L_i, L_j\}$ 与 $\{L_i, A_j\}$。}写 $L_i = \varepsilon_{iab}r_a p_b$，直接利用 Leibniz 律：
+\begin{align*}
+  \{L_i, r_j\} &= \varepsilon_{iab}r_a\{p_b, r_j\} = -\varepsilon_{iaj}r_a = \varepsilon_{ijk}r_k, \\
+  \{L_i, p_j\} &= \varepsilon_{iab}\{r_a, p_j\}p_b = \varepsilon_{ijb}p_b = \varepsilon_{ijk}p_k.
+\end{align*}
+因此对任意由 $\mathbf{r}, \mathbf{p}$ 构成的向量算符 $\mathbf{V}$（特别包括 $\mathbf{L}$ 与 $\mathbf{A} = \mathbf{p}\times\mathbf{L} - mk\mathbf{r}/r$），因 $r$ 为标量满足 $\{L_i, r\} = 0$ 且叉积对旋转协变，由导子律直接推出
+\[
+  \{L_i, L_j\} = \varepsilon_{ijk}L_k, \qquad \{L_i, A_j\} = \varepsilon_{ijk}A_k.
+\]
+
+\textbf{二、$\{A_i, H\} = 0$ 与模长恒等式。}展开三重矢积得 $A_i = p^2 r_i - (\mathbf{r}\cdot\mathbf{p})p_i - mk\frac{r_i}{r}$。利用 $\{r_i, H\} = \frac{p_i}{m}$、$\{p_i, H\} = -\frac{k r_i}{r^3}$ 及 $\{p^2, H\} = -\frac{2k(\mathbf{r}\cdot\mathbf{p})}{r^3}$、$\{\mathbf{r}\cdot\mathbf{p}, H\} = \frac{p^2}{m} - \frac{k}{r}$、$\{r_i/r, H\} = \frac{p_i}{mr} - \frac{(\mathbf{r}\cdot\mathbf{p})r_i}{mr^3}$，直接汇总：
+\begin{align*}
+  \{A_i, H\}
+  &= -\frac{2k(\mathbf{r}\cdot\mathbf{p})}{r^3}r_i + \frac{p^2}{m}p_i
+   - \Bigl(\frac{p^2}{m} - \frac{k}{r}\Bigr)p_i + \frac{k(\mathbf{r}\cdot\mathbf{p})}{r^3}r_i \\
+  &\quad - mk\Bigl(\frac{p_i}{mr} - \frac{(\mathbf{r}\cdot\mathbf{p})r_i}{mr^3}\Bigr) = 0.
+\end{align*}
+模长平方展开（利用 $\mathbf{p}\perp\mathbf{L}$ 故 $\norm{\mathbf{p}\times\mathbf{L}}^2 = p^2 L^2$ 及 $\mathbf{r}\cdot(\mathbf{p}\times\mathbf{L}) = (\mathbf{r}\times\mathbf{p})\cdot\mathbf{L} = L^2$）：
+\[
+  \norm{\mathbf{A}}^2 = p^2 L^2 - \frac{2mk}{r}L^2 + m^2k^2
+  = 2m\Bigl(\frac{p^2}{2m} - \frac{k}{r}\Bigr)L^2 + m^2k^2
+  = 2mH\norm{\mathbf{L}}^2 + m^2k^2.
+\]
+
+\textbf{三、$\{A_i, A_j\} = -2mH\varepsilon_{ijk}L_k$ 与 $\fso(4)$ 结构。}由旋转协变性，只需验算 $\{A_1, A_2\}$。利用 $A_i = (\mathbf{p}\times\mathbf{L})_i - mk r_i/r$，将括号拆为三部分：
+\begin{enumerate}[leftmargin=1.8em]
+  \item 纯动量--角动量项：对 $U_i \coloneqq p^2 r_i - (\mathbf{r}\cdot\mathbf{p})p_i$，算得 $\{U_1, U_2\} = p^2(p_1 r_2 - p_2 r_1) = -p^2 L_3$（其余交叉项中 $(\mathbf{r}\cdot\mathbf{p})\{p_1, p^2 r_2\} - (\mathbf{r}\cdot\mathbf{p})\{p_2, p^2 r_1\} = 0$ 等依次抵消）。
+  \item 交叉项：$\{U_1, -mk\frac{r_2}{r}\} + \{-mk\frac{r_1}{r}, U_2\} = mk\bigl[\frac{2}{r}(r_1 p_2 - r_2 p_1)\bigr] = \frac{2mk}{r}L_3$（因 $\{p^2 r_1, r_2/r\} = -\frac{2p_2 r_1}{r} + \frac{2(\mathbf{r}\cdot\mathbf{p})r_1 r_2}{r^3}$ 而 $\{(\mathbf{r}\cdot\mathbf{p})p_1, r_2/r\} = -\frac{r_1 p_2}{r} + \frac{(\mathbf{r}\cdot\mathbf{p})r_1 r_2}{r^3} - \frac{r_2 p_1}{r} + \dots$，对下标 $(1, 2)$ 反对称化后全部含 $r_1 r_2$ 项消去，余下 $\frac{2mk}{r}(r_1 p_2 - r_2 p_1) = \frac{2mk}{r}L_3$）。
+  \item 纯坐标项：$\{-mk\frac{r_1}{r}, -mk\frac{r_2}{r}\} = 0$。
+\end{enumerate}
+合并三项即得
+\[
+  \{A_1, A_2\} = -\Bigl(p^2 - \frac{2mk}{r}\Bigr)L_3 = -2mH\,L_3.
+\]
+在固定负能量面 $H = E < 0$ 上，令 $\mathbf{D} \coloneqq (-2mE)^{-1/2}\mathbf{A}$，则 $\{L_i, L_j\} = \varepsilon_{ijk}L_k$、$\{L_i, D_j\} = \varepsilon_{ijk}D_k$、$\{D_i, D_j\} = \varepsilon_{ijk}L_k$。引入左右手生成元 $\mathbf{J}_\pm \coloneqq \frac{1}{2}(\mathbf{L} \pm \mathbf{D})$，立即验证
+\[
+  \{J_{\pm, i}, J_{\pm, j}\} = \varepsilon_{ijk}J_{\pm, k}, \qquad \{J_{+, i}, J_{-, j}\} = 0,
+\]
+故 $(\mathbf{L}, \mathbf{D})$ 张成李代数 $\fso(3)\oplus\fso(3) \cong \fso(4)$（正能量 $E > 0$ 时取 $\mathbf{D} = (2mE)^{-1/2}\mathbf{A}$ 得 Lorentz 代数 $\fso(3, 1)$）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch1-4}]
+二维各向异性谐振子的定态 Hamilton--Jacobi 方程为
+\[
+  \frac{1}{2m}\left(\frac{\partial W}{\partial q_1}\right)^2 + \frac{1}{2}m\omega_1^2 q_1^2
+  + \frac{1}{2m}\left(\frac{\partial W}{\partial q_2}\right)^2 + \frac{1}{2}m\omega_2^2 q_2^2 = E.
+\]
+采用可分离拟设 $W(q_1, q_2; E_1, E_2) = W_1(q_1; E_1) + W_2(q_2; E_2)$（其中 $E_1 + E_2 = E,\ E_k > 0$），每个自由度独立满足
+\[
+  p_k = W_k'(q_k; E_k) = \pm\sqrt{2mE_k - m^2\omega_k^2 q_k^2} \qquad (k = 1, 2).
+\]
+积分即得完备特征函数（取正支并辅以折返点接续）：
+\[
+  W(q_1, q_2; E_1, E_2) = \sum_{k=1}^2 \left[\frac{q_k}{2}\sqrt{2mE_k - m^2\omega_k^2 q_k^2}
+  + \frac{E_k}{\omega_k}\arcsin\!\left(q_k\sqrt{\frac{m\omega_k^2}{2E_k}}\right)\right].
+\]
+沿第 $k$ 个坐标振荡闭路（在 $q_k \in [-a_k, a_k]$，$a_k \coloneqq \sqrt{2E_k/(m\omega_k^2)}$ 往返一周）计算作用量变量：
+\[
+  I_k \coloneqq \frac{1}{2\pi}\oint p_k\,\dd q_k
+  = \frac{1}{\pi}\int_{-a_k}^{a_k} \sqrt{2mE_k - m^2\omega_k^2 q_k^2}\,\dd q_k
+  = \frac{E_k}{\omega_k} \qquad (k = 1, 2).
+\]
+由此得作用量哈密顿量：
+\[
+  H(I_1, I_2) = E_1 + E_2 = \omega_1 I_1 + \omega_2 I_2.
+\]
+将 $E_k = \omega_k I_k$ 回代特征函数得 $W(q_1, q_2; I_1, I_2)$，共轭角变量为
+\[
+  \theta^k = \frac{\partial W}{\partial I_k}
+  = \omega_k\frac{\partial W_k}{\partial E_k}
+  = \arcsin\!\left(\frac{q_k}{\sqrt{2I_k/(m\omega_k)}}\right),
+\]
+反解出标准正则表示：
+\[
+  q_k = \sqrt{\frac{2I_k}{m\omega_k}}\sin\theta^k,
+  \qquad
+  p_k = \sqrt{2m\omega_k I_k}\cos\theta^k \qquad (k = 1, 2),
+\]
+其演化方程为 $\dot{I}_k = 0$、$\dot{\theta}^k = \frac{\partial H}{\partial I_k} = \omega_k$，即 $\theta^k(t) = \omega_k t + \theta_0^k$。
+
+\textbf{轨道闭合与稠密性判据。}轨线在 $\T^2$ 上以斜率 $\omega_2/\omega_1$ 作线性流，投影至位形矩形 $[-a_1, a_1] \times [-a_2, a_2]$（Lissajous 图形）：
+\begin{itemize}[leftmargin=1.6em]
+  \item 当且仅当频率比 $\omega_1/\omega_2 \in \Q$（即存在互素正整数 $r, s$ 使 $r\omega_1 = s\omega_2$）时，在共同周期 $T = 2\pi r/\omega_2 = 2\pi s/\omega_1$ 后两角变量同步回归初始值模 $2\pi$，轨道为\textbf{闭合周期曲线}；
+  \item 当且仅当 $\omega_1/\omega_2 \in \R\setminus\Q$ 时，由 Weyl 环面无理旋转稠密定理，相轨线在 $\T^2$ 上处处稠密，从而位形轨线\textbf{稠密填充}整个矩形区域 $[-a_1, a_1]\times[-a_2, a_2]$。
+\end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch1-5}]
+记三个正常数
+\[
+  a_1 \coloneqq \frac{1}{I_2} - \frac{1}{I_3} > 0, \qquad
+  a_2 \coloneqq \frac{1}{I_1} - \frac{1}{I_3} > 0, \qquad
+  a_3 \coloneqq \frac{1}{I_1} - \frac{1}{I_2} > 0,
+\]
+注意到恒等式 $a_2 = a_1 + a_3$。自由刚体 Euler 方程 \eqref{eq:ch1-euler-rigid} 改写为
+\[
+  \dot{\Pi}_1 = -a_1 \Pi_2 \Pi_3, \qquad
+  \dot{\Pi}_2 = a_2 \Pi_3 \Pi_1, \qquad
+  \dot{\Pi}_3 = -a_3 \Pi_1 \Pi_2.
+\]
+考察通过平衡点 $\Pi_* = (0, \ell, 0)$ 的能量--Casimir 交线，即同时满足 $\Pi_1^2 + \Pi_2^2 + \Pi_3^2 = \ell^2$ 与 $\frac{\Pi_1^2}{I_1} + \frac{\Pi_2^2}{I_2} + \frac{\Pi_3^2}{I_3} = \frac{\ell^2}{I_2}$ 的分界线。两式线性组合消去 $\Pi_2^2$ 得 $a_3\Pi_1^2 = a_1\Pi_3^2$，选取不稳定支
+\[
+  \Pi_1 = -\sqrt{\frac{a_1}{a_3}}\,\Pi_3.
+\]
+结合 $\Pi_1^2 + \Pi_3^2 = \ell^2 - \Pi_2^2$ 与 $a_1 + a_3 = a_2$，得 $\Pi_3^2 = \frac{a_3}{a_2}(\ell^2 - \Pi_2^2)$ 与 $\Pi_1\Pi_3 = -\frac{\sqrt{a_1 a_3}}{a_2}(\ell^2 - \Pi_2^2)$。代入 $\dot{\Pi}_2 = a_2\Pi_3\Pi_1$ 化为一维自治 Riccati 方程：
+\[
+  \dot{\Pi}_2 = -\sqrt{a_1 a_3}\,(\ell^2 - \Pi_2^2).
+\]
+记特征增长率 $\lambda \coloneqq \ell\sqrt{a_1 a_3} = \ell\sqrt{\frac{(I_3 - I_2)(I_2 - I_1)}{I_1 I_2^2 I_3}} > 0$。任取参数 $t_0 > 0$，直接求导验证如下显式函数组精确满足全部三条 Euler 方程：
+\begin{align*}
+  \Pi_1(t) &= -\ell\sqrt{\frac{a_1}{a_2}}\,\operatorname{sech}\!\bigl(\lambda(t - t_0)\bigr), \\
+  \Pi_2(t) &= -\ell\tanh\!\bigl(\lambda(t - t_0)\bigr), \\
+  \Pi_3(t) &= \ell\sqrt{\frac{a_3}{a_2}}\,\operatorname{sech}\!\bigl(\lambda(t - t_0)\bigr).
+\end{align*}
+核验求导：利用 $\frac{\dd}{\dd u}\operatorname{sech} u = -\operatorname{sech} u\tanh u$ 与 $\frac{\dd}{\dd u}\tanh u = \operatorname{sech}^2 u$，有
+\begin{align*}
+  \dot{\Pi}_1 &= \lambda\ell\sqrt{\frac{a_1}{a_2}}\operatorname{sech} u\tanh u
+               = -a_1(-\ell\tanh u)\Bigl(\ell\sqrt{\frac{a_3}{a_2}}\operatorname{sech} u\Bigr) = -a_1\Pi_2\Pi_3, \\
+  \dot{\Pi}_2 &= -\lambda\ell\operatorname{sech}^2 u
+               = a_2\Bigl(\ell\sqrt{\frac{a_3}{a_2}}\operatorname{sech} u\Bigr)\Bigl(-\ell\sqrt{\frac{a_1}{a_2}}\operatorname{sech} u\Bigr) = a_2\Pi_3\Pi_1, \\
+  \dot{\Pi}_3 &= -\lambda\ell\sqrt{\frac{a_3}{a_2}}\operatorname{sech} u\tanh u
+               = -a_3\Bigl(-\ell\sqrt{\frac{a_1}{a_2}}\operatorname{sech} u\Bigr)(-\ell\tanh u) = -a_3\Pi_1\Pi_2,
+\end{align*}
+其中 $u \coloneqq \lambda(t - t_0)$。
+
+\textbf{Lyapunov 不稳定性证毕。}取固定逃逸半径 $\varepsilon_0 \coloneqq \sqrt{2}\,\ell > 0$。对任意给定的 $\delta \in (0, 2\ell)$，在 $t = 0$ 处计算初值到 $\Pi_* = (0, \ell, 0)$ 的距离平方：
+\[
+  \norm{\Pi(0) - \Pi_*}^2 = 2\ell^2\bigl(1 - \tanh(\lambda t_0)\bigr)
+  = \frac{4\ell^2}{e^{2\lambda t_0} + 1}.
+\]
+只要选取足够大的 $t_0 > \frac{1}{2\lambda}\ln\bigl(\frac{4\ell^2}{\delta^2} - 1\bigr)$，便有 $\norm{\Pi(0) - \Pi_*} < \delta$。然而当时间推进至有限时刻 $t = t_0$ 时，$\Pi_2(t_0) = 0$ 而 $\Pi_1(t_0)^2 + \Pi_3(t_0)^2 = \ell^2$，故
+\[
+  \norm{\Pi(t_0) - \Pi_*} = \sqrt{\ell^2 + \ell^2} = \sqrt{2}\,\ell = \varepsilon_0
+\]
+（且随 $t \to +\infty$ 趋近对跖点 $(0, -\ell, 0)$，距 $\Pi_*$ 达 $2\ell$）。这严格否定了 Lyapunov 稳定性定义，并给出 Dzhanibekov 半翻转特征时间标度 $t_0 \sim \frac{1}{\lambda}\ln\frac{2\ell}{\delta}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch1-6}]
+自包含 Python（NumPy）程序如下：在相等力求值代价下，对含慢变频率 $\omega(t) = 1 + 0.5\sin(\varepsilon t)$ 的一维谐振子对比 St\"ormer--Verlet（$h = 0.05$）与 RK4（$h = 0.20$）长达两个慢周期 $T = 4\pi/\varepsilon$ 的作用量绝热不变量保持精度。
+\begin{pythoncode}
+import numpy as np
+
+def omega_fn(t, eps):
+    return 1.0 + 0.5 * np.sin(eps * t)
+
+def run_oscillator(method, eps, h, T):
+    steps = int(round(T / h))
+    q, p, w0 = 1.0, 0.0, omega_fn(0.0, eps)
+    I0 = (0.5 * p * p + 0.5 * (w0 * q) ** 2) / w0
+    max_dI, I_n = 0.0, I0
+    for n in range(steps):
+        t = n * h
+        if method == "verlet":
+            p -= 0.5 * h * (omega_fn(t, eps) ** 2) * q
+            q += h * p
+            p -= 0.5 * h * (omega_fn(t + h, eps) ** 2) * q
+        else:
+            f = lambda tau, qv, pv: (pv, -(omega_fn(tau, eps) ** 2) * qv)
+            k1q, k1p = f(t, q, p)
+            k2q, k2p = f(t + 0.5 * h, q + 0.5 * h * k1q, p + 0.5 * h * k1p)
+            k3q, k3p = f(t + 0.5 * h, q + 0.5 * h * k2q, p + 0.5 * h * k2p)
+            k4q, k4p = f(t + h, q + h * k3q, p + h * k3p)
+            q += (h / 6.0) * (k1q + 2.0 * k2q + 2.0 * k3q + k4q)
+            p += (h / 6.0) * (k1p + 2.0 * k2p + 2.0 * k3p + k4p)
+        w_n = omega_fn(t + h, eps)
+        I_n = (0.5 * p * p + 0.5 * (w_n * q) ** 2) / w_n
+        max_dI = max(max_dI, abs(I_n - I0))
+    return max_dI, abs(I_n - I0)
+
+sv_max, rk_max = [], []
+for eps in (0.02, 0.01, 0.005):
+    T = 4.0 * np.pi / eps
+    m_sv, e_sv = run_oscillator("verlet", eps, h=0.05, T=T)
+    m_rk, e_rk = run_oscillator("rk4", eps, h=0.20, T=T)
+    sv_max.append(m_sv)
+    rk_max.append(m_rk)
+    print(f"eps={eps:.3f} T={T:6.1f} | SV max={m_sv:.3e} end={e_sv:.3e} | "
+          f"RK4 max={m_rk:.3e} end={e_rk:.3e}")
+
+# Verify O(eps) scaling for symplectic Verlet vs secular growth for RK4
+assert sv_max[0] > 1.7 * sv_max[1] and sv_max[1] > 1.7 * sv_max[2]
+assert rk_max[2] > rk_max[1] > rk_max[0] and rk_max[2] > 10.0 * sv_max[2]
+\end{pythoncode}
+\textbf{数值结论}：当慢变参数 $\varepsilon$ 逐次减半（$0.02 \to 0.01 \to 0.005$）而总积分时长 $T = 4\pi/\varepsilon$ 加倍时，辛 St\"ormer--Verlet 格式的最大作用量偏差严格按 $O(\varepsilon)$ 同步减半（约 $4.35\times 10^{-3} \to 2.26\times 10^{-3} \to 1.21\times 10^{-3}$），且终端偏差回落至 $10^{-4}$ 量级；相反，非辛 RK4 格式在单步中引入 $O(h^5)$ 数值耗散，随时间尺度 $T \propto \varepsilon^{-1}$ 单调累积，最大偏差反由 $8.56\times 10^{-3}$ 劣化至 $1.85\times 10^{-2}$（超辛格式逾 $15$ 倍），彻底破坏了理论绝热不变量标度。
+\end{solution}

@@ -1,0 +1,247 @@
+% ============================================================================
+% 第 7 章习题全解
+% ============================================================================
+\section*{第~7 章\texorpdfstring{\quad}{ }完整大偏差理论：Sanov、G\"artner--Ellis 与 Freidlin--Wentzell 原理}
+
+\begin{solution}[\ref{ex:ch7-1}]
+取有限字母表 $\mathcal{X} = \{0, 1\}$ 与参考测度 $\mu = (\frac{1}{2}, \frac{1}{2})$。记样本正面比例 $p_n \coloneqq \frac{1}{n}\sum_{i=1}^n X_i$，则经验测度 $L_n = (1 - p_n, p_n) \in \Delta_1$。对任意 $\nu_p = (1-p, p) \in \Delta_1$，相对熵为
+\[
+  h(p) \coloneqq D_{\KL}(\nu_p \,\|\, \mu)
+  = p\ln(2p) + (1 - p)\ln\bigl(2(1 - p)\bigr).
+\]
+目标事件 $\{p_n \ge \frac{3}{4}\}$ 等价于 $\{L_n \in \Gamma\}$，其中闭集 $\Gamma \coloneqq \{\nu_p : p \in [\frac{3}{4}, 1]\}$，其在单纯形 $\Delta_1$ 相对拓扑中的内部为 $\Gamma^\circ = \{\nu_p : p \in (\frac{3}{4}, 1]\}$。由于 $h'(p) = \ln\frac{p}{1-p} > 0$ 在 $(\frac{1}{2}, 1)$ 上严格为正，$h$ 在 $[\frac{1}{2}, 1]$ 上严格单调递增且连续，故
+\[
+  \inf_{\nu \in \Gamma^\circ} D_{\KL}(\nu \,\|\, \mu)
+  = \inf_{\nu \in \Gamma} D_{\KL}(\nu \,\|\, \mu)
+  = h\!\left(\frac{3}{4}\right)
+  = \frac{3}{4}\ln\!\frac{3}{2} + \frac{1}{4}\ln\!\frac{1}{2}
+  = \frac{3}{4}\ln 3 - \ln 2.
+\]
+由定理~\ref{thm:ch7-sanov}（Sanov 定理）的闭集上界与开集下界夹逼，得精确指数衰减速率：
+\[
+  \lim_{n\to\infty} \frac{1}{n}\ln \Prob\!\left(\frac{1}{n}\sum_{i=1}^n X_i \ge \frac{3}{4}\right)
+  = -\!\left(\frac{3}{4}\ln 3 - \ln 2\right)
+  \approx -0.130812.
+\]
+作为比较，对 $X_i \in [0, 1]$ 应用第~4 章 Hoeffding 不等式（偏差 $t = \frac{1}{4}n$、单变量区间长度 $1$）给出
+\[
+  \Prob\!\left(\frac{1}{n}\sum_{i=1}^n X_i \ge \frac{3}{4}\right)
+  \le \exp\!\left(-2n\left(\frac{1}{4}\right)^2\right)
+  = e^{-0.125 n}.
+\]
+Hoeffding 指数速率 $0.1250$ 严格弱于精确 Sanov 速率 $0.1308$：将 $h(\frac{1}{2} + \delta)$ 在 $\delta = 0$ 处作 Taylor 展开得 $h(\frac{1}{2} + \delta) = 2\delta^2 + \frac{4}{3}\delta^4 + \cdots$，可见 Hoeffding 界仅保留了二阶项 $2\delta^2$，舍去了全部正的高阶项，因而当偏离幅度增大时与精确相对熵速率的差距愈发显著。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-2}]
+\textbf{正向推导}：因 $f : \mathcal{X} \to \mathcal{Y}$ 连续且 $\{\mu_n\}$ 在 $\mathcal{X}$ 上满足良速率函数为 $I$ 的 LDP，直接由定理~\ref{thm:ch7-contraction-dg}(1)（收缩原理）知推送列 $\{\mu_n \circ f^{-1}\}$ 在 $\mathcal{Y}$ 上满足良速率函数为 $J(y) = \inf\{I(x) : f(x) = y\}$ 的 LDP。因为 $f$ 是双射，对每个 $y \in \mathcal{Y}$，纤维 $f^{-1}(\{y\})$ 恰为单点集 $\{f^{-1}(y)\}$，从而
+\[
+  J(y) = I\bigl(f^{-1}(y)\bigr).
+\]
+值得注意的是，即便 $f^{-1}$ 不连续，$J$ 仍自动为良速率函数：对任意 $\alpha \in [0, \infty)$，子水平集满足 $\Psi_J(\alpha) = \{y \in \mathcal{Y} : I(f^{-1}(y)) \le \alpha\} = f(\Psi_I(\alpha))$。由于 $I$ 为良速率函数，$\Psi_I(\alpha)$ 是 $\mathcal{X}$ 中紧集；连续映射 $f$ 将紧集映为 Hausdorff 空间 $\mathcal{Y}$ 中的紧集（从而也是闭集），因此 $J$ 既下半连续又具紧子水平集。
+
+\textbf{逆向失效原因与补充条件}：反之，若仅知 $\{\mu_n \circ f^{-1}\}$ 在 $\mathcal{Y}$ 上满足速率函数为 $J$ 的 LDP，而 $f^{-1}$ 不连续（典型如 $\mathcal{X}, \mathcal{Y}$ 为同一底集但 $\mathcal{X}$ 配更强的拓扑、$f = \id$），则 $\mathcal{X}$ 中存在比 $\mathcal{Y}$ 更多的闭集与开集，$\mathcal{Y}$ 中的闭集上界与开集下界无法自动移植至 $\mathcal{X}$（例如 $\{\mu_n\}$ 在强拓扑 $\mathcal{X}$ 下可能丧失指数紧性）。
+
+补充条件为要求 $\{\mu_n\}$ 在 $\mathcal{X}$ 中\textbf{指数紧}，即\term{逆收缩原理}（inverse contraction principle）。此时对任意紧集 $K \subset \mathcal{X}$，限制映射 $f|_K : K \to f(K)$ 是紧 Hausdorff 空间上的连续双射，故为同胚；由此可直接借 $\mathcal{Y}$ 上的 LDP 导出 $\{\mu_n\}$ 在 $\mathcal{X}$ 上的弱 LDP（速率函数 $I(x) = J(f(x))$），再由命题~\ref{prop:ch7-weak-to-full}(2) 利用指数紧性升级为 $\mathcal{X}$ 上的全 LDP。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-3}]
+(a) 因 $X_1, \dots, X_n \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, 1)$，取速度 $a_n = n$，对任意 $(\lambda_1, \lambda_2) \in \R^2$ 有
+\[
+  \Lambda(\lambda_1, \lambda_2)
+  = \ln \E\bigl[e^{\lambda_1 X_1 + \lambda_2 X_1^2}\bigr]
+  = \ln\!\left(\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty} e^{-\frac{1}{2}(1-2\lambda_2)x^2 + \lambda_1 x}\,\dd x\right).
+\]
+当且仅当 $1 - 2\lambda_2 > 0$（即 $\lambda_2 < \frac{1}{2}$）时积分收敛，配方立得
+\[
+  \Lambda(\lambda_1, \lambda_2) =
+  \begin{cases}
+    -\dfrac{1}{2}\ln(1 - 2\lambda_2) + \dfrac{\lambda_1^2}{2(1 - 2\lambda_2)}, & \lambda_2 < \dfrac{1}{2}, \\[6pt]
+    +\infty, & \lambda_2 \ge \dfrac{1}{2}.
+  \end{cases}
+\]
+于是 $\mathcal{D}_\Lambda = \R \times (-\infty, \frac{1}{2})$ 为开集且 $(0,0) \in \mathcal{D}_\Lambda^\circ$。当 $\lambda_2 \uparrow \frac{1}{2}$ 时 $\Lambda(\lambda_1, \lambda_2) \to +\infty$，故 $\Lambda$ 全局下半连续。验证本性光滑性：(1) $\mathcal{D}_\Lambda^\circ \neq \emptyset$；(2) $\Lambda$ 在 $\mathcal{D}_\Lambda^\circ$ 上光滑可微，梯度为
+\[
+  \nabla \Lambda(\lambda_1, \lambda_2)
+  = \left(\frac{\lambda_1}{1 - 2\lambda_2},\; \frac{1}{1 - 2\lambda_2} + \frac{\lambda_1^2}{(1 - 2\lambda_2)^2}\right);
+\]
+(3) 任取 $\mathcal{D}_\Lambda^\circ$ 中点列 $(\lambda_1^{(k)}, \lambda_2^{(k)}) \to (\bar{\lambda}_1, \frac{1}{2}) \in \partial\mathcal{D}_\Lambda$，第二分量满足 $\partial_{\lambda_2}\Lambda \ge (1 - 2\lambda_2^{(k)})^{-1} \to +\infty$，故 $\|\nabla\Lambda\|_2 \to +\infty$（满足陡峭性）。据定理~\ref{thm:ch7-gartner-ellis}(3)，$\{Z_n\}$ 满足良速率函数为 $\Lambda^*(u, v)$ 的全 LDP。
+
+计算凸共轭 $\Lambda^*(u, v) = \sup_{\lambda_1 \in \R,\; \lambda_2 < 1/2}\bigl(\lambda_1 u + \lambda_2 v + \frac{1}{2}\ln(1 - 2\lambda_2) - \frac{\lambda_1^2}{2(1-2\lambda_2)}\bigr)$：先对 $\lambda_1$ 极小化二次项，驻点为 $\lambda_1^* = u(1 - 2\lambda_2)$，代入化为
+\[
+  \Lambda^*(u, v)
+  = \sup_{\lambda_2 < 1/2}\left(\frac{1}{2}u^2 + \lambda_2(v - u^2) + \frac{1}{2}\ln(1 - 2\lambda_2)\right).
+\]
+若 $v \le u^2$，令 $\lambda_2 \to -\infty$ 即见上确界为 $+\infty$；若 $v > u^2$，求导得 $(v - u^2) - (1 - 2\lambda_2)^{-1} = 0$，即 $1 - 2\lambda_2^* = (v - u^2)^{-1} > 0$（$\lambda_2^* < \frac{1}{2}$），代入即得
+\[
+  \Lambda^*(u, v) =
+  \begin{cases}
+    \dfrac{1}{2}\bigl(v - 1 - \ln(v - u^2)\bigr), & v > u^2, \\[4pt]
+    +\infty, & v \le u^2.
+  \end{cases}
+\]
+
+(b) 由定理~\ref{thm:ch7-contraction-dg}(1)（收缩原理）：
+\begin{enumerate}[leftmargin=1.8em]
+  \item 取连续投影 $f_1(u, v) = v$，则 $\chi_n^2 / n = f_1(Z_n)$ 的良速率函数在 $v \le 0$ 处为 $+\infty$，在 $v > 0$ 处为
+  \[
+    I_{\chi^2}(v)
+    = \inf_{u^2 < v} \frac{1}{2}\bigl(v - 1 - \ln(v - u^2)\bigr)
+    = \frac{1}{2}(v - 1 - \ln v)
+  \]
+  （当且仅当 $u = 0$ 时 $\ln(v - u^2)$ 取最大，从而整体取最小）。
+  \item 取连续映射 $f_2(u, v) = v - u^2$，则经验方差 $\widehat{\sigma}_n^2 = f_2(Z_n)$ 的良速率函数在 $s \le 0$ 处为 $+\infty$，在 $s > 0$ 处令 $v = s + u^2$ 得
+  \[
+    I_{\widehat{\sigma}^2}(s)
+    = \inf_{u \in \R} \Lambda^*(u, s + u^2)
+    = \inf_{u \in \R} \frac{1}{2}\bigl(s + u^2 - 1 - \ln s\bigr)
+    = \frac{1}{2}(s - 1 - \ln s),
+  \]
+  同样在 $u = 0$ 处取最小，与 $\chi_n^2/n$ 具有完全相同的速率函数（源于 $n\widehat{\sigma}_n^2 \sim \chi_{n-1}^2$ 仅损失一个自由度，在速度 $n$ 下指数等价）。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-4}]
+(a) 首先验证 $\nu^* \in \Gamma_a$：直接求期望得
+\[
+  \int_\R x\,\dd\nu^*(x)
+  = \int_\R x\,e^{\theta^* x - \Lambda(\theta^*)}\,\dd\mu(x)
+  = \Lambda'(\theta^*) = a,
+\]
+故 $\nu^* \in \Gamma_a$，且其相对熵恰为
+\[
+  D_{\KL}(\nu^* \,\|\, \mu)
+  = \int_\R \bigl(\theta^* x - \Lambda(\theta^*)\bigr)\,\dd\nu^*(x)
+  = \theta^* a - \Lambda(\theta^*)
+  = \Lambda^*(a)
+\]
+（因 $\Lambda$ 凸且 $\Lambda'(\theta^*) = a$）。现任取 $\nu \in \Gamma_a$ 使 $D_{\KL}(\nu \,\|\, \mu) < \infty$。因为 $\Lambda(\pm\eta) < \infty$（某 $\eta > 0$），由变分公式 \eqref{eq:ch7-dv-kl} 施于 $\pm\eta x$ 的截断极限可知 $\int |x|\,\dd\nu < \infty$。又因 $\nu \ll \mu$ 且密度 $e^{\theta^* x - \Lambda(\theta^*)} > 0$ 处处严格为正，有 $\nu \ll \nu^*$ 及链式法则 $\frac{\dd\nu}{\dd\mu}(x) = \frac{\dd\nu}{\dd\nu^*}(x)\,e^{\theta^* x - \Lambda(\theta^*)}$。代入相对熵定义并利用 $\theta^* > 0$ 与 $\int x\,\dd\nu \ge a$：
+\begin{align*}
+  D_{\KL}(\nu \,\|\, \mu)
+  &= \int_\R \ln\!\left(\frac{\dd\nu}{\dd\nu^*}\right)\dd\nu + \theta^*\int_\R x\,\dd\nu - \Lambda(\theta^*) \\
+  &= D_{\KL}(\nu \,\|\, \nu^*) + \theta^*\int_\R x\,\dd\nu - \Lambda(\theta^*) \\
+  &\ge D_{\KL}(\nu \,\|\, \nu^*) + \theta^* a - \Lambda(\theta^*)
+   = D_{\KL}(\nu \,\|\, \nu^*) + D_{\KL}(\nu^* \,\|\, \mu).
+\end{align*}
+由 Gibbs 不等式 $D_{\KL}(\nu \,\|\, \nu^*) \ge 0$（等号成立当且仅当 $\nu = \nu^*$），即证 $\nu^*$ 是 $D_{\KL}(\cdot\,\|\,\mu)$ 在 $\Gamma_a$ 上的唯一极小点，极小值为 $\Lambda^*(a)$。
+
+(b) 先设 $\mu$ 具有紧支集 $[-M, M]$。此时坐标函数 $x \mapsto x$ 属于 $C_b([-M, M])$，故 $\Gamma_a$ 在 $\mathcal{P}([-M, M])$ 弱拓扑下为闭凸集。由于 $\theta^* \in \mathcal{D}_\Lambda^\circ$ 且 $\Lambda'(\theta^*) = a > \mu_0$，存在比 $\theta^*$ 略大的 $\theta_k \downarrow \theta^*$ 使 $\nu_{\theta_k} \in \Gamma_a^\circ$ 且 $D_{\KL}(\nu_{\theta_k}\,\|\,\mu) = \Lambda^*(\Lambda'(\theta_k)) \to \Lambda^*(a)$，满足正则条件 $\inf_{\Gamma_a^\circ} D_{\KL} = \inf_{\Gamma_a} D_{\KL}$。由命题~\ref{prop:ch7-gibbs-conditioning}(2)（取 $k = 1$）立即得在条件 $\{\bar{X}_n \ge a\}$ 下，$X_1$ 的条件分布弱收敛至唯一 $I$-投影 $\nu^*$。
+
+对满足指数矩条件的一般无界分布 $\mu$，因 $x \mapsto x$ 无界而不具弱连续性，可将 $\mathcal{P}(\R)$ 赋予同时使 $C_b(\R)$ 与线性函数 $x \mapsto x$ 连续的加权弱拓扑（或利用截断变量 $X_i^{(M)} \coloneqq X_i \mathbf{1}_{\{|X_i| \le M\}}$ 结合指数紧性证其满足带线性泛函连续性的 Sanov 原理，再套用与上述完全相同的条件 LDP 与可交换性论证），同样得出 $\Law(X_1 \mid \bar{X}_n \ge a) \Rightarrow \nu^*$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-5}]
+一维梯度系统 $\dd X^\varepsilon_t = -V'(X^\varepsilon_t)\,\dd t + \sqrt{\varepsilon}\,\dd B_t$ 的 Freidlin--Wentzell 作用量为 $I_{[0,T]}(\varphi) = \frac{1}{2}\int_0^T \bigl(\dot{\varphi}(t) + V'(\varphi(t))\bigr)^2\,\dd t$（$\varphi \in H^1([0,T])$）。
+
+\textbf{下界证明}：对任意 $T > 0$ 与任意满足 $\varphi(0) = x_0, \varphi(T) = x_s$ 的 $\varphi \in H^1([0,T])$，直接展开配平方：
+\begin{align*}
+  I_{[0,T]}(\varphi)
+  &= \frac{1}{2}\int_0^T \bigl(\dot{\varphi}(t) - V'(\varphi(t))\bigr)^2\,\dd t + 2\int_0^T V'\bigl(\varphi(t)\bigr)\dot{\varphi}(t)\,\dd t \\
+  &= \frac{1}{2}\int_0^T \bigl(\dot{\varphi}(t) - V'(\varphi(t))\bigr)^2\,\dd t + 2\bigl(V(x_s) - V(x_0)\bigr).
+\end{align*}
+因首项非负，故恒有 $I_{[0,T]}(\varphi) \ge 2\bigl(V(x_s) - V(x_0)\bigr)$，对一切 $T > 0$ 与路径取下确界立得 $Q(x_0, x_s) \ge 2\bigl(V(x_s) - V(x_0)\bigr)$。
+
+\textbf{有限时间不可严格达到}：若存在有限 $T > 0$ 与 $\varphi \in H^1([0,T])$ 使等号成立，则几乎处处满足常微分方程 $\dot{\varphi}(t) = V'(\varphi(t))$ 且 $\varphi(0) = x_0$。因 $V \in C^2(\R)$，$V'$ 局部 Lipschitz 且 $V'(x_0) = 0$，由 ODE 解唯一性必有 $\varphi(t) \equiv x_0$，与 $\varphi(T) = x_s > x_0$ 矛盾。故对任意有限 $T > 0$ 严格有 $I_{[0,T]}(\varphi) > 2\bigl(V(x_s) - V(x_0)\bigr)$。
+
+\textbf{可达上界路径族构造}：取充分小的 $\delta > 0$ 使 $x_0 + \delta < x_s - \delta$，记 $L \coloneqq \max_{x \in [x_0, x_s]} |V''(x)|$。构造三段拼接的 $H^1$ 路径 $\varphi_\delta$：
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{起步段 $[0, 1]$}：以匀速 $\delta$ 从 $x_0$ 移至 $x_0 + \delta$。因 $V'(x_0) = 0$，区间上 $|V'(\varphi_\delta(t))| \le L\delta$，该段作用量至多为 $\frac{1}{2}(\delta + L\delta)^2 = O(\delta^2)$。
+  \item \textbf{异宿攀爬段 $[1, 1 + T_\delta]$}：求解时间反转梯度上升方程 $\dot{\psi} = +V'(\psi)$，初值 $\psi(1) = x_0 + \delta$，直至抵达 $x_s - \delta$。因为在闭区间 $[x_0 + \delta, x_s - \delta]$ 上 $V'(x)$ 连续严格为正，抵达时间
+  \[
+    T_\delta = \int_{x_0 + \delta}^{x_s - \delta} \frac{\dd x}{V'(x)} < +\infty
+  \]
+  有限；在此段上 $\dot{\psi} - V'(\psi) \equiv 0$，作用量精确等于 $2\bigl(V(x_s - \delta) - V(x_0 + \delta)\bigr)$。
+  \item \textbf{收尾段 $[1 + T_\delta, 2 + T_\delta]$}：以匀速 $\delta$ 从 $x_s - \delta$ 移至 $x_s$。因 $V'(x_s) = 0$，该段作用量同样为 $O(\delta^2)$。
+\end{enumerate}
+将三段相加并令 $\delta \downarrow 0$（此时 $T_\delta \to +\infty$），得
+\[
+  Q(x_0, x_s)
+  \le \lim_{\delta \downarrow 0} I_{[0, 2+T_\delta]}(\varphi_\delta)
+  = 2\bigl(V(x_s) - V(x_0)\bigr).
+\]
+合并上下界证毕 $Q(x_0, x_s) = 2\bigl(V(x_s) - V(x_0)\bigr)$，且最小作用量沿时间反转梯度上升异宿轨 $\dot{\varphi} = +V'(\varphi)$ 在 $T \to +\infty$ 极限下渐近实现。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-6}]
+对势函数 $V(x) = \frac{1}{4}(x^2 - 1)^2$，有 $V'(x) = x^3 - x$、$V''(-1) = 2$、$V''(0) = -1$、势垒 $\Delta V = \frac{1}{4}$。在热浴噪声标度 $\dd X^\varepsilon_t = (X^\varepsilon_t - (X^\varepsilon_t)^3)\,\dd t + \sqrt{2\varepsilon}\,\dd B_t$ 下，精确一维后向 ODE 平均首达时间双积分为 $u_\varepsilon(-1) = \frac{1}{\varepsilon}\int_{-1}^1 e^{V(y)/\varepsilon}\bigl(\int_{-\infty}^y e^{-V(z)/\varepsilon}\,\dd z\bigr)\dd y$，而式 \eqref{eq:ch7-kramers-1d} 给出的一阶 Kramers 渐近为 $\E_{-1}[\tau^\varepsilon_{+1}] \sim \pi\sqrt{2}\,e^{0.25/\varepsilon}$。采用批量化二阶 Heun 预测--校正格式模拟的自包含验证代码如下：
+
+\begin{pythoncode}
+import numpy as np
+from scipy.integrate import quad
+from scipy.stats import kstest
+
+rng = np.random.default_rng(706)
+eps_list = (0.10, 0.08, 0.065, 0.055)
+dt = 0.03
+n_traj = 500
+means = []
+last_tau = None
+
+for eps in eps_list:
+    x = np.full(n_traj, -1.0)
+    alive = np.ones(n_traj, dtype=bool)
+    tau = np.zeros(n_traj)
+    sd = np.sqrt(2.0 * eps * dt)
+    step = 0
+    while np.any(alive):
+        idx = np.flatnonzero(alive)
+        xa = x[idx]
+        m = len(idx)
+        dw = sd * rng.normal(size=(16, m))
+        hit_any = np.zeros(m, dtype=bool)
+        hit_step = np.zeros(m, dtype=int)
+        for k in range(16):
+            f1 = xa - xa ** 3
+            xp = xa + f1 * dt + dw[k]
+            xa = xa + 0.5 * (f1 + xp - xp ** 3) * dt + dw[k]
+            newly = (~hit_any) & (xa >= 1.0)
+            if np.any(newly):
+                hit_any[newly] = True
+                hit_step[newly] = step + k + 1
+        step += 16
+        x[idx] = xa
+        if np.any(hit_any):
+            done = idx[hit_any]
+            tau[done] = hit_step[hit_any] * dt
+            alive[done] = False
+    m_tau = float(np.mean(tau))
+    cv = float(np.std(tau, ddof=1) / m_tau)
+    ks_s, _ = kstest(tau / m_tau, "expon")
+    # 对比精确一维后向 ODE 双积分与一阶 Kramers 渐近公式
+    v = lambda u: 0.25 * (u * u - 1.0) ** 2
+    u_ode, _ = quad(
+        lambda y: quad(
+            lambda z: np.exp(-(v(z) - v(y)) / eps), -4.0, y
+        )[0],
+        -1.0, 1.0,
+    )
+    u_ode /= eps
+    kr = np.pi * np.sqrt(2.0) * np.exp(0.25 / eps)
+    assert abs(m_tau - u_ode) / u_ode < 0.12
+    assert 0.85 < cv < 1.15 and ks_s < 0.08
+    means.append(m_tau)
+    last_tau = tau
+    print(
+        f"e={eps:.3f}: E={m_tau:5.1f} ODE={u_ode:5.1f} "
+        f"Kr={kr:5.1f} CV={cv:.2f} KS={ks_s:.2f}"
+    )
+
+# 检验最小噪声下的指数分布直方图误差与 Kramers 对数斜率
+z = last_tau / np.mean(last_tau)
+cnt, ed = np.histogram(z, bins=16, range=(0.0, 4.0), density=True)
+xc = 0.5 * (ed[:-1] + ed[1:])
+l1_exp = float(np.sum(np.abs(cnt - np.exp(-xc)) * np.diff(ed)))
+slope, _ = np.polyfit(1.0 / np.array(eps_list), np.log(means), 1)
+assert abs(slope - 0.25) < 0.025 and l1_exp < 0.15
+print(f"slope={slope:.4f} (dV=0.2500) Exp(1) L1={l1_exp:.3f}")
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+e=0.100: E= 71.0 ODE= 66.3 Kr= 54.1 CV=0.93 KS=0.04
+e=0.080: E=121.9 ODE=120.0 Kr=101.1 CV=0.95 KS=0.04
+e=0.065: E=241.9 ODE=239.0 Kr=208.0 CV=0.96 KS=0.04
+e=0.055: E=487.3 ODE=469.1 Kr=418.5 CV=0.94 KS=0.03
+slope=0.2359 (dV=0.2500) Exp(1) L1=0.090
+\end{verbatim}
+定量结果从三个层面印证了定理~\ref{thm:ch7-quasipotential-kramers}(3)：(1) 各噪声水平下的模拟平均逃逸时间与精确一维后向 ODE 数值解高度吻合（相对误差仅 $1\%$--$7\%$，在 $500$ 条样本的标准误以内），且随 $\varepsilon$ 减小逐步向一阶 Kramers 渐近公式收敛（二者之差源于 Laplace 展开的 $O(\varepsilon)$ 次阶修正）；(2) 在 $\varepsilon = 0.055$ 下，归一化逃逸时间 $\tau^\varepsilon / \widehat{\E}[\tau^\varepsilon]$ 的变异系数为 $0.94$（理论值 $1$）、KS 统计量仅 $0.03$、直方图与 $e^{-z}$ 密度的 $L^1$ 误差为 $0.090$，验证了亚稳态逃逸时间的渐近无记忆指数分布律；(3) 对 $\ln\widehat{\E}[\tau^\varepsilon]$ 关于 $1/\varepsilon$ 的线性回归斜率为 $0.2359$，逼近渐近理论势垒 $\Delta V = 0.2500$（略低约 $5.6\%$ 同样对应有限 $\varepsilon$ 处的次阶修正效应）。
+\end{solution}

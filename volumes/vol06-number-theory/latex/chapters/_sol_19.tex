@@ -1,0 +1,278 @@
+\section*{第~19 章\texorpdfstring{\quad}{ }算术张量几何（ATG）：Ad\`ele 比较与 Hodge 滤过}
+
+\begin{solution}[\ref{ex:ch19-1}]
+  对 $\Q$ 上一维 Hermite 线丛 $\overline{\mathcal{L}} = (\Z, \|\cdot\|)$，取标准整生成元 $s = 1 \in \Z$ 时，$\mathcal{L}/\Z s = 0$，故按定义~\ref{def:ch19-atg-herm-bundle}(3) 得 $\widehat{\deg}(\overline{\mathcal{L}}) = -\ln\|1\|$。
+
+  现将基更换为任意非零有理截面 $s' = q \in \Q^\times$，将其素因子分解写作 $q = \pm \prod_p p^{v_p(q)}$（$v_p(q) \in \Z$，仅有限个素数处非零）。在有限位上，分式理想 $q\Z$ 相对于整格 $\Z$ 的逐位指标和为
+  \[
+    \sum_p \ln[\Z_p : q\Z_p]
+    = \sum_p v_p(q)\ln p
+    = -\sum_p \ln |q|_p,
+  \]
+  其中将 $q = a/b$（$a, b \in \Z\setminus\{0\},\ \gcd(a,b)=1$）视为局部自由模之商时，对 $v_p(q) \ge 0$ 记 $\ln\#(\Z_p/q\Z_p) = v_p(q)\ln p$，对 $v_p(q) < 0$ 记 $-\ln\#(q\Z_p/\Z_p) = v_p(q)\ln p$，合写为 $\ln|a| - \ln|b| = \sum_p v_p(q)\ln p$。在无穷位上，由范数齐次性有 $\|q\| = |q|_\infty \|1\|$，从而
+  \[
+    -\ln\|q\| = -\ln|q|_\infty - \ln\|1\|.
+  \]
+  将有限位与无穷位贡献相加，得到
+  \[
+    \sum_p v_p(q)\ln p - \ln\|q\|
+    = \Bigl(-\sum_p \ln|q|_p - \ln|q|_\infty\Bigr) - \ln\|1\|.
+  \]
+  因此新基下算术度数与 $-\ln\|1\|$ 严格相等，当且仅当 $-\sum_p \ln|q|_p - \ln|q|_\infty = 0$，这恰等价于 $\Q$ 上的绝对值乘积公式 $\prod_{v \in M_\Q} |q|_v = 1$（由算术基本定理 $|q|_\infty = \prod_p p^{v_p(q)} = \prod_p |q|_p^{-1}$ 恒成立）。
+
+  \textbf{推广至任意数域 $K$}：设 $\overline{\mathcal{L}} = (\fa, \{\|\cdot\|_\sigma\})$ 为 $\Spec\OO_K$ 上秩 $1$ Hermite 线丛（$\fa \subset K$ 为非零分式理想）。任取非零截面 $s \in \fa_K^\times$ 并替换为 $s' = \alpha s$（$\alpha \in K^\times$）。在每个有限素理想 $\fp \in M_K^0$ 处，局部指数偏移为 $v_\fp(\alpha)\ln\Nm(\fp) = -\ln|\alpha|_\fp$；在无穷位处，$-\sum_{\sigma\colon K\into\C}\ln\|\alpha s\|_\sigma = -\sum_\sigma\ln|\sigma(\alpha)| - \sum_\sigma\ln\|s\|_\sigma$。两者净偏移量之和为
+  \[
+    -\sum_{\fp \in M_K^0} \ln|\alpha|_\fp - \sum_{\sigma\colon K\into\C}\ln|\sigma(\alpha)| = 0,
+  \]
+  这恰由数域乘积公式~\eqref{eq:ch19-atg-prod} 精确抵消，故 $\widehat{\deg}(\overline{\mathcal{L}})$ 严格不依赖非零有理截面的选取。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-2}]
+  先计算 Gram 矩阵 $G = \begin{pmatrix} 1/4 & 1/4 \\ 1/4 & 17/4 \end{pmatrix}$ 的行列式：
+  \[
+    \det G = \frac{1}{4}\cdot\frac{17}{4} - \left(\frac{1}{4}\right)^2 = \frac{17 - 1}{16} = 1 > 0,
+  \]
+  且 $G_{11} = 1/4 > 0$，故 $G$ 严格正定。由命题~\ref{prop:ch19-atg-deg-props}(1)，$\overline{\mathcal{E}} = (\Z^2, G)$ 的算术度数与总斜率分别为
+  \[
+    \widehat{\deg}(\overline{\mathcal{E}}) = -\frac{1}{2}\ln\det G = 0,
+    \qquad
+    \widehat{\mu}(\overline{\mathcal{E}}) = \frac{0}{2} = 0.
+  \]
+
+  为求最短非零格向量，对任意整向量 $v = (a, b)^\top \in \Z^2$ 配方计算范数平方：
+  \[
+    \|v\|^2
+    = v^\top G v
+    = \frac{1}{4}a^2 + \frac{1}{2}ab + \frac{17}{4}b^2
+    = \frac{1}{4}(a + b)^2 + 4b^2.
+  \]
+  分两种情形讨论非零向量 $v \in \Z^2\setminus\{0\}$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 当 $b = 0$ 时，$a \in \Z\setminus\{0\}$，有 $\|v\|^2 = \frac{1}{4}a^2 \ge \frac{1}{4}$，等号仅在 $v = \pm(1, 0)^\top = \pm e_1$ 处取到，对应最小范数 $\|e_1\| = 1/2$。
+    \item 当 $b \ne 0$ 时，$|b| \ge 1$，有 $\|v\|^2 \ge 4b^2 \ge 4 > 1/4$（此情形极小值 $4$ 在 $(a, b) = \pm(-1, 1)$ 处达到）。
+  \end{itemize}
+
+  任意秩 $1$ 饱和子丛均形如 $\mathcal{F} = \Z v$（$v \in \Z^2$ 本原），其斜率为 $\widehat{\mu}(\overline{\mathcal{F}}) = \widehat{\deg}(\overline{\Z v}) = -\ln\|v\| \le -\ln(1/2) = \ln 2$，且等号唯一在 $\mathcal{E}_1 \coloneqq \Z e_1$ 处取得。因此
+  \[
+    \widehat{\mu}_{\max}(\overline{\mathcal{E}}) = \ln 2 > 0 = \widehat{\mu}(\overline{\mathcal{E}}),
+  \]
+  从而 $\overline{\mathcal{E}}$ \textbf{不是半稳定}的，唯一最大去稳定子丛为 $\mathcal{E}_1 = \Z e_1$。
+
+  考察商丛 $\overline{\mathcal{Q}} \coloneqq \overline{\mathcal{E}}/\overline{\mathcal{E}}_1 \iso \Z \bar e_2$：将 $e_2 = (0, 1)^\top$ 沿 $\R e_1$ 正交分解，投影系数为 $\frac{\langle e_2, e_1\rangle}{\|e_1\|^2} = \frac{1/4}{1/4} = 1$，故正交残余为 $e_2 - e_1 = (-1, 1)^\top$，其商范数平方为 $\|e_2 - e_1\|^2 = 4$，即 $\|\bar e_2\|_{\mathcal{Q}} = 2$，从而
+  \[
+    \widehat{\deg}(\overline{\mathcal{Q}}) = -\ln 2,
+    \qquad
+    \widehat{\deg}(\overline{\mathcal{E}}_1) + \widehat{\deg}(\overline{\mathcal{Q}})
+    = \ln 2 - \ln 2 = 0 = \widehat{\deg}(\overline{\mathcal{E}}).
+  \]
+  综上，$\overline{\mathcal{E}}$ 的 Harder--Narasimhan 滤过为 $0 = \mathcal{E}_0 \subsetneq \Z e_1 \subsetneq \Z^2$，两段斜率为 $\widehat{\mu}_1 = \ln 2 > \widehat{\mu}_2 = -\ln 2$，HN 多边形的全部顶点坐标为 $(0, 0),\ (1, \ln 2),\ (2, 0)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-3}]
+  任取 $K$-向量空间 $\mathcal{E}_K$ 的基 $\{e_1, \dots, e_r\}$ 与 $\mathcal{F}_K$ 的基 $\{f_1, \dots, f_s\}$，按字典序排列积基 $\{e_i \otimes f_j\}_{1\le i\le r,\, 1\le j\le s}$。定义 $K$-线性映射
+  \[
+    \Phi\colon (\det\mathcal{E}_K)^{\otimes s} \otimes_K (\det\mathcal{F}_K)^{\otimes r}
+    \longrightarrow \det(\mathcal{E}_K \otimes_K \mathcal{F}_K)
+  \]
+  使
+  \[
+    \Phi\bigl((e_1\wedge\cdots\wedge e_r)^{\otimes s} \otimes (f_1\wedge\cdots\wedge f_s)^{\otimes r}\bigr)
+    \coloneqq \bigwedge_{i=1}^r \bigwedge_{j=1}^s (e_i \otimes f_j).
+  \]
+  先验证 $\Phi$ 不依赖基的选取（除可能的符号 $\pm 1$，实际上若固定统一字典序则连符号亦唯一不变）：若以矩阵 $A \in \GL_r(K)$ 变换 $\{e_i\}$、以 $B \in \GL_s(K)$ 变换 $\{f_j\}$，则左侧生成元乘以标量 $(\det A)^s (\det B)^r$，而右侧生成元经 Kronecker 积 $A \otimes B$ 变换后乘以 $\det(A \otimes B) = (\det A)^s (\det B)^r$（将 $A\otimes B = (A\otimes I_s)(I_r\otimes B)$ 分别用分块对角行列式即证）。因此 $\Phi$ 为典范 $K$-线性同构。
+
+  下逐位检验 $\Phi$ 是全位等距同构：
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{（有限位 $\fp \in M_K^0$）} 完备离散赋值环 $\OO_{K_\fp}$ 为主理想整环，故无挠有限生成模 $\mathcal{E}_\fp, \mathcal{F}_\fp$ 均为自由 $\OO_{K_\fp}$-模。取 $\mathcal{E}_\fp$ 的 $\OO_{K_\fp}$-基 $\{e_i\}$ 与 $\mathcal{F}_\fp$ 的 $\OO_{K_\fp}$-基 $\{f_j\}$，则 $\{e_i \otimes f_j\}$ 为张量积格 $\mathcal{E}_\fp \otimes_{\OO_{K_\fp}} \mathcal{F}_\fp$ 的 $\OO_{K_\fp}$-基。于是 $\Phi_\fp$ 将 $(\det\mathcal{E}_\fp)^{\otimes s}\otimes_{\OO_{K_\fp}}(\det\mathcal{F}_\fp)^{\otimes r}$ 的整生成元精确映至 $\det(\mathcal{E}_\fp\otimes_{\OO_{K_\fp}}\mathcal{F}_\fp)$ 的整生成元，因而在 $\fp$ 处保持超度量范数（即 $\Phi$ 诱导整模同构 $(\det\mathcal{E})^{\otimes s}\otimes_{\OO_K}(\det\mathcal{F})^{\otimes r} \iso \det(\mathcal{E}\otimes_{\OO_K}\mathcal{F})$）。
+    \item \textbf{（无穷位 $\sigma\colon K \into \C$）} 取 $\mathcal{E}_\sigma$ 的规范正交基 $\{u_1, \dots, u_r\}$ 与 $\mathcal{F}_\sigma$ 的规范正交基 $\{v_1, \dots, v_s\}$。由正交张量积内积的定义 $\langle u_i\otimes v_j,\, u_{i'}\otimes v_{j'}\rangle_\sigma = \delta_{ii'}\delta_{jj'}$，知 $\{u_i\otimes v_j\}$ 为 $\mathcal{E}_\sigma\otimes_\C\mathcal{F}_\sigma$ 的规范正交基。从而左右两侧的纯楔积生成元在各自诱导 Hermite 范数下均具有单位长度 $1$，故 $\Phi_\sigma$ 是复等距同构。
+  \end{enumerate}
+
+  综合有限位与无穷位，$\Phi$ 为 Hermite 线丛的全位等距同构。又对任意 Hermite 线丛 $\overline{\mathcal{L}}_1, \overline{\mathcal{L}}_2$，任取非零截面 $t_1, t_2$ 易见 $\widehat{\deg}(\overline{\mathcal{L}}_1\otimes\overline{\mathcal{L}}_2) = \widehat{\deg}(\overline{\mathcal{L}}_1) + \widehat{\deg}(\overline{\mathcal{L}}_2)$。再结合命题~\ref{prop:ch19-atg-deg-props}(1) 立即推得
+  \begin{align*}
+    \widehat{\deg}(\overline{\mathcal{E}} \otimes \overline{\mathcal{F}})
+    &= \widehat{\deg}\bigl(\det(\overline{\mathcal{E}} \otimes \overline{\mathcal{F}})\bigr)
+    = \widehat{\deg}\bigl((\det\overline{\mathcal{E}})^{\otimes s} \otimes (\det\overline{\mathcal{F}})^{\otimes r}\bigr) \\
+    &= s\,\widehat{\deg}(\det\overline{\mathcal{E}}) + r\,\widehat{\deg}(\det\overline{\mathcal{F}})
+    = s\,\widehat{\deg}(\overline{\mathcal{E}}) + r\,\widehat{\deg}(\overline{\mathcal{F}}).
+  \end{align*}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-4}]
+  将 $\overline{\mathcal{E}} = (\Z^2, \|\cdot\|)$ 等距嵌入标准欧氏平面 $(\R^2, \|\cdot\|_2)$ 为二维格 $L$，其基本域余体积满足 $\operatorname{covol}(L) = e^{-\widehat{\deg}(\overline{\mathcal{E}})}$，单位圆盘 $B = \{x \in \R^2 : \|x\|_2 \le 1\}$ 的面积为 $\Vol(B) = \pi$。记 $N \coloneqq \#(L \cap B)$，则 $h^0(\overline{\mathcal{E}}) = \ln N$。
+
+  \textbf{第一步（利用 Minkowski 第二定理证第一个下界）}：因 $0 \in L \cap B$，平凡有 $N \ge 1$，故 $h^0(\overline{\mathcal{E}}) \ge 0$。取实现逐次极小 $\lambda_1 \le \lambda_2$ 的两个线性无关格向量 $v_1, v_2 \in L$（满足 $\|v_1\| = \lambda_1,\ \|v_2\| = \lambda_2$）。注意对任意非零整向量 $v \in L$ 均有 $\|v\| \ge \lambda_1$，故任意秩 $1$ 饱和子丛 $\Z v$ 的斜率为 $-\ln\|v\| \le -\ln\lambda_1$，从而 $\widehat{\mu}_{\max}(\overline{\mathcal{E}}) = -\ln\lambda_1$（即 $1/\lambda_1 = e^{\widehat{\mu}_{\max}(\overline{\mathcal{E}})}$）。
+
+  先验证初等不等式：对一切非负实数 $x \ge 0$，置 $m = \lfloor x \rfloor \in \Z_{\ge 0}$，必有 $2\lfloor x \rfloor + 1 = 2m + 1 \ge m + 1 > x$。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 考察一维链 $\{k v_1 : k \in \Z,\ |k| \le \lfloor 1/\lambda_1\rfloor\} \subseteq L \cap B$，点数为 $2\lfloor 1/\lambda_1\rfloor + 1 > 1/\lambda_1 = e^{\widehat{\mu}_{\max}(\overline{\mathcal{E}})}$，取对数即得 $h^0(\overline{\mathcal{E}}) \ge \widehat{\mu}_{\max}(\overline{\mathcal{E}})$。
+    \item 考察二维格盒 $\{k_1 v_1 + k_2 v_2 : |k_i| \le \lfloor \frac{1}{2\lambda_i}\rfloor\}$：由三角不等式，其中每个向量满足 $\|k_1 v_1 + k_2 v_2\| \le |k_1|\lambda_1 + |k_2|\lambda_2 \le \frac{1}{2} + \frac{1}{2} = 1$，故全部落入 $L \cap B$；由 $v_1, v_2$ 线性无关，这些格点互异。利用上述初等不等式并代入第~7 章二维 Minkowski 第二定理 $\lambda_1\lambda_2 \le 2^2\frac{\operatorname{covol}(L)}{\Vol(B)} = \frac{4}{\pi}e^{-\widehat{\deg}(\overline{\mathcal{E}})}$, 得到
+    \[
+      N \ge \left(2\left\lfloor\frac{1}{2\lambda_1}\right\rfloor + 1\right)\left(2\left\lfloor\frac{1}{2\lambda_2}\right\rfloor + 1\right)
+      > \frac{1}{4\lambda_1\lambda_2}
+      \ge \frac{\pi}{16}\, e^{\widehat{\deg}(\overline{\mathcal{E}})}.
+    \]
+    两边取自然对数得 $h^0(\overline{\mathcal{E}}) \ge \widehat{\deg}(\overline{\mathcal{E}}) + \ln\frac{\pi}{16}$。综合三式立得目标下界。
+  \end{itemize}
+
+  \textbf{第二步（借 Blichfeldt 体积原理将常数收紧至 $\ln(\pi/4)$）}：考察半缩圆盘 $\frac{1}{2}B$，其面积为 $\Vol(\frac{1}{2}B) = \pi/4$。设 $D \subset \R^2$ 为 $L$ 的基本平行四边形（$\Vol(D) = \operatorname{covol}(L)$）。对示性函数 $\mathbf{1}_{\frac{1}{2}B}$ 沿格平移求和并在 $D$ 上积分，由 Fubini--Tonelli 定理得
+  \[
+    \int_D \#\Bigl((x + L) \cap \frac{1}{2}B\Bigr)\,\dd x
+    = \sum_{w \in L} \int_D \mathbf{1}_{\frac{1}{2}B}(x + w)\,\dd x
+    = \int_{\R^2} \mathbf{1}_{\frac{1}{2}B}(y)\,\dd y
+    = \frac{\pi}{4}.
+  \]
+  由积分中值原理，必存在平移点 $x_0 \in D$ 使有限集 $S \coloneqq (x_0 + L) \cap \frac{1}{2}B$ 的基数满足
+  \[
+    \# S \ge \frac{\pi/4}{\Vol(D)} = \frac{\pi}{4}\, e^{\widehat{\deg}(\overline{\mathcal{E}})}.
+  \]
+  固定一点 $u_0 \in S$（若 $\# S = 0$ 则下界为负平凡成立，事实上 $\frac{\pi}{4}e^{\widehat{\deg}} > 0$ 迫使 $\# S \ge 1$）。对一切 $u \in S$，显然 $u - u_0 \in L$ 且由三角不等式有 $\|u - u_0\| \le \|u\| + \|u_0\| \le \frac{1}{2} + \frac{1}{2} = 1$，故 $u - u_0 \in L \cap B$。因映射 $u \mapsto u - u_0$ 单射，立得 $N \ge \# S \ge \frac{\pi}{4} e^{\widehat{\deg}(\overline{\mathcal{E}})}$，取对数即证 $h^0(\overline{\mathcal{E}}) \ge \widehat{\deg}(\overline{\mathcal{E}}) + \ln\frac{\pi}{4}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-5}]
+  \textbf{(1) 双滤过的公共适配基（Birkhoff--Dedekind 模块格分解）}：因滤过有限且 $V$ 有限维，记 $\mathcal{F}_1^\bullet$ 与 $\mathcal{F}_2^\bullet$ 的全部跳跃点集分别为有限集 $A, B \subset \R$；对任意 $a, b \in \R$ 记 $\mathcal{F}_1^{>a} V \coloneqq \bigcup_{x > a} \mathcal{F}_1^x V$（同理定义 $\mathcal{F}_2^{>b} V$），并定义双分次商
+  \[
+    \operatorname{gr}^{a, b}(V)
+    \coloneqq \frac{\mathcal{F}_1^a V \cap \mathcal{F}_2^b V}{(\mathcal{F}_1^{>a} V \cap \mathcal{F}_2^b V) + (\mathcal{F}_1^a V \cap \mathcal{F}_2^{>b} V)}.
+  \]
+  对每对 $(a, b) \in A \times B$，选取子空间 $V_{a,b} \subseteq \mathcal{F}_1^a V \cap \mathcal{F}_2^b V$ 使其经商映射同构于 $\operatorname{gr}^{a,b}(V)$。
+
+  先对 $(x, y) \in A \times B$ 作双降归纳验证 $\mathcal{F}_1^x V \cap \mathcal{F}_2^y V = \sum_{a\ge x,\, b\ge y} V_{a,b}$：右含于左显然；反之由 $V_{x,y}$ 选取知 $\mathcal{F}_1^x V \cap \mathcal{F}_2^y V = V_{x,y} + (\mathcal{F}_1^{>x} V \cap \mathcal{F}_2^y V) + (\mathcal{F}_1^x V \cap \mathcal{F}_2^{>y} V)$，后两项按归纳假设落入 $\sum_{a\ge x, b\ge y} V_{a,b}$，故等式成立。特别地，$V = \sum_{a, b} V_{a,b}$。
+
+  再核对维数以证直和：固定 $a \in A$，在商空间 $\operatorname{gr}^a_{\mathcal{F}_1} V = \mathcal{F}_1^a V / \mathcal{F}_1^{>a} V$ 上考察 $\mathcal{F}_2^\bullet$ 诱导的滤过。置 $X \coloneqq \mathcal{F}_1^a V \cap \mathcal{F}_2^b V$、$Y \coloneqq \mathcal{F}_1^a V \cap \mathcal{F}_2^{>b} V \subseteq X$、$Z \coloneqq \mathcal{F}_1^{>a} V$，则第二同构定理结合子空间格的\textbf{模律} $X \cap (Y + Z) = Y + (X \cap Z)$ 给出
+  \[
+    \frac{(X + Z)/Z}{(Y + Z)/Z}
+    \iso \frac{X + Z}{Y + Z}
+    \iso \frac{X}{X \cap (Y + Z)}
+    = \frac{X}{Y + (X \cap Z)}
+    = \operatorname{gr}^{a,b}(V).
+  \]
+  由此对全部 $b \in B$ 求和得 $\sum_b \dim V_{a,b} = \dim \operatorname{gr}^a_{\mathcal{F}_1} V$，再对 $a \in A$ 求和得 $\sum_{a,b} \dim V_{a,b} = \dim V$。故 $V = \bigoplus_{a,b} V_{a,b}$ 为直和，且显然 $\mathcal{F}_1^x V = \bigoplus_{a\ge x, b} V_{a,b}$、$\mathcal{F}_2^y V = \bigoplus_{a, b\ge y} V_{a,b}$。在每个 $V_{a,b}$ 中任取一组基并合并，即得同时适配于 $\mathcal{F}_1^\bullet$ 与 $\mathcal{F}_2^\bullet$ 的基 $\{e_1, \dots, e_m\}$（记 $e_i \in V_{a_i, b_i}$）。
+
+  \textbf{(2) 斜率刻画与张量积可加性}：对任意非零向量 $u = \sum_{i=1}^m c_i e_i \in V$，由直和分解立见其滤过阶为 $\ord_{\mathcal{F}_1}(u) = \min\{a_i : c_i \ne 0\}$ 与 $\ord_{\mathcal{F}_2}(u) = \min\{b_i : c_i \ne 0\}$。现设 $U \subseteq V$ 为任意 $d$ 维子空间（$1 \le d \le m$）。将 (1) 应用于 $(U, \mathcal{F}_1|_U, \mathcal{F}_2|_U)$，取 $U$ 的同时适配基 $\{u_1, \dots, u_d\}$，则
+  \[
+    \deg(U) = \sum_{r=1}^d \bigl(\ord_{\mathcal{F}_1}(u_r) + \ord_{\mathcal{F}_2}(u_r)\bigr).
+  \]
+  将 $u_r = \sum_{i=1}^m c_{r, i} e_i$ 写成秩 $d$ 的 $d \times m$ 系数矩阵 $C = (c_{r,i})$，则必存在非零 $d\times d$ 子式；按行列式展开必存在单射 $\iota\colon \{1, \dots, d\} \into \{1, \dots, m\}$ 使每个 $c_{r, \iota(r)} \ne 0$。从而对每个 $r$ 均有 $\ord_{\mathcal{F}_1}(u_r) \le a_{\iota(r)}$ 且 $\ord_{\mathcal{F}_2}(u_r) \le b_{\iota(r)}$。将 $\{a_i + b_i\}_{i=1}^m$ 按降序重排为 $\lambda_1(V) \ge \cdots \ge \lambda_m(V)$，累加即得
+  \[
+    \deg(U)
+    \le \sum_{r=1}^d \bigl(a_{\iota(r)} + b_{\iota(r)}\bigr)
+    \le \sum_{r=1}^d \lambda_r(V)
+    \le d\,\lambda_1(V).
+  \]
+  故 $\mu(U) \le \lambda_1(V)$，且取一维子空间 $k e_{i_{\max}}$ 达到等号，因此 $\mu_{\max}(V) = \max_i(a_i + b_i) = \lambda_1(V)$。对商空间 $Q = V/U$（设 $\dim Q = d$，故 $\dim U = m - d$），因滤过在短正合列上保持分次度数可加性 $\deg(V) = \deg(U) + \deg(Q)$，利用 $\deg(U) \le \sum_{r=1}^{m-d}\lambda_r(V)$ 即得 $\deg(Q) \ge \sum_{r=m-d+1}^m \lambda_r(V) \ge d\,\lambda_m(V)$，且取一维商 $V/\operatorname{span}\{e_i : i \ne i_{\min}\}$ 达等号，故 $\mu_{\min}(V) = \min_i(a_i + b_i) = \lambda_m(V)$。
+
+  最后对 $V$ 取同时适配基 $\{e_i\}$（权 $(a_i, b_i)$），对 $W$ 取同时适配基 $\{f_j\}$（权 $(c_j, d_j)$）。由张量积滤过定义，$(\mathcal{F}_1\otimes\mathcal{G}_1)^x(V\otimes W) = \bigoplus_{a_i+c_j \ge x} k(e_i\otimes f_j)$ 且 $(\mathcal{F}_2\otimes\mathcal{G}_2)^y(V\otimes W) = \bigoplus_{b_i+d_j \ge y} k(e_i\otimes f_j)$，即 $\{e_i \otimes f_j\}$ 是 $V\otimes_k W$ 的同时适配基，权为 $(a_i+c_j,\, b_i+d_j)$。套用前式立得
+  \begin{align*}
+    \mu_{\max}(V\otimes_k W)
+    &= \max_{i,j}\bigl((a_i+b_i) + (c_j+d_j)\bigr)
+    = \mu_{\max}(V) + \mu_{\max}(W), \\
+    \mu_{\min}(V\otimes_k W)
+    &= \min_{i,j}\bigl((a_i+b_i) + (c_j+d_j)\bigr)
+    = \mu_{\min}(V) + \mu_{\min}(W).
+  \end{align*}
+  特别地，若 $V, W$ 均半稳定（即 $\mu_{\max} = \mu_{\min} = \mu$），则 $\mu_{\max}(V\otimes_k W) = \mu(V) + \mu(W) = \mu_{\min}(V\otimes_k W)$，故 $V\otimes_k W$ 亦半稳定。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch19-6}]
+  以下自包含 Python 脚本利用 \texttt{numpy} 与 \texttt{sympy} 的精确整数 Smith 标准型，在固定随机种子下批量生成低秩（$q = 2$）与满秩 $4\times 4$ 整数矩阵及 $2\times 2\times 2$ 低秩整数张量，分别量化 Ad\`ele 局部损耗与 Bost--Chen 秩加强斜率界的紧度差：
+\begin{pythoncode}
+import math
+import numpy as np
+from sympy import Matrix, ZZ
+from sympy.matrices.normalforms import smith_normal_form
+
+rng = np.random.default_rng(2026)
+PRIMES = (2, 3, 5, 7)
+
+def padic_val(n, p):
+    v = 0
+    n = abs(int(n))
+    while n > 0 and n % p == 0:
+        n //= p
+        v += 1
+    return v
+
+def exact_smith_factors(arr):
+    # Compute nonzero invariant factors of integer matrix via SymPy SNF over ZZ
+    S = smith_normal_form(Matrix(arr.tolist()), domain=ZZ)
+    m, n = S.shape
+    return [abs(int(S[i, i])) for i in range(min(m, n)) if S[i, i] != 0]
+
+def analyze_matrix(M, lam=1.0):
+    sf = exact_smith_factors(M)
+    q = len(sf)
+    assert q >= 1
+    frob = float(np.linalg.norm(M.astype(float), "fro"))
+    # (1) Adelic local loss over small primes vs archimedean Frobenius height bound
+    loss_sum = 0.0
+    for p in PRIMES:
+        denom = sum(p ** (-lam * padic_val(d, p)) for d in sf)
+        loss_sum += math.log(q / denom)
+    arch_bound = lam * math.log(frob)
+    assert loss_sum <= arch_bound + 1e-12
+    # (2) Arakelov degree of saturated line LT in standard Zm x Zn
+    g = 0
+    for val in M.reshape(-1):
+        g = math.gcd(g, int(val))
+    M_prim = M // g
+    frob_prim = float(np.linalg.norm(M_prim.astype(float), "fro"))
+    deg_LT = -math.log(frob_prim)
+    naive_bound = 0.0
+    bc_bound = -0.5 * math.log(q)
+    assert deg_LT <= bc_bound + 1e-12
+    return q, loss_sum, arch_bound - loss_sum, deg_LT, naive_bound - deg_LT, bc_bound - deg_LT
+
+def sample_family(kind, trials=12):
+    adelic_gaps, naive_gaps, bc_gaps = [], [], []
+    for _ in range(trials):
+        if kind == "rank2_4x4":
+            U = rng.integers(-3, 4, size=(4, 2))
+            V = rng.integers(-3, 4, size=(2, 4))
+            # Inject controlled 2-adic / 3-adic factor into second column
+            U[:, 1] *= 6
+            M = U @ V
+            if np.linalg.matrix_rank(M) != 2:
+                continue
+        elif kind == "full_4x4":
+            M = rng.integers(-4, 5, size=(4, 4))
+            M[0, :] *= 2
+            M[1, :] *= 3
+            if np.linalg.matrix_rank(M) != 4:
+                continue
+        else:
+            # Low-rank (CP rank 2) 2x2x2 integer tensor flattened to 2x4
+            T = np.zeros((2, 2, 2), dtype=int)
+            for scale in (1, 10):
+                a = rng.integers(-2, 3, size=2)
+                b = rng.integers(-2, 3, size=2)
+                c = rng.integers(-2, 3, size=2)
+                if np.all(a == 0) or np.all(b == 0) or np.all(c == 0):
+                    a = np.array([1, 0])
+                    b = np.array([0, 1])
+                    c = np.array([1, 1])
+                T += scale * np.einsum("i,j,k->ijk", a, b, c)
+            M = T.reshape(2, 4)
+            if np.linalg.matrix_rank(M) == 0:
+                continue
+        _, _, ag, _, ng, bg = analyze_matrix(M, lam=1.0)
+        adelic_gaps.append(ag)
+        naive_gaps.append(ng)
+        bc_gaps.append(bg)
+    assert len(adelic_gaps) > 0
+    print(
+        f"{kind:10s} (n={len(adelic_gaps):2d}): "
+        f"mean(lam*ln||T||F - loss)={np.mean(adelic_gaps):.4f}, "
+        f"mean(naive - deg)={np.mean(naive_gaps):.4f}, "
+        f"mean(BC - deg)={np.mean(bc_gaps):.4f}"
+    )
+
+for fam in ("rank2_4x4", "full_4x4", "tensor_222"):
+    sample_family(fam, trials=12)
+
+# Sharpness test: identity matrix I4 achieves exact equality in Bost-Chen bound
+q_id, _, _, deg_id, ng_id, bg_id = analyze_matrix(np.eye(4, dtype=int), lam=1.0)
+assert q_id == 4 and abs(bg_id) < 1e-12
+print(f"Identity I_4 sharpness: deg={deg_id:.5f}, naive gap={ng_id:.5f}, BC gap={bg_id:.2e}")
+\end{pythoncode}
+  \textbf{说明}：三类样本全部严格满足 Ad\`ele 比较不等式~\eqref{eq:ch19-atg-matrix-comp} 与 Bost--Chen 秩加强斜率界~\eqref{eq:ch19-atg-bost-chen}；引入 $-\frac{1}{2}\ln q$ 修正后，满秩 $4\times 4$ 矩阵的平均斜率界松弛量相比朴素高度界严格收缩 $\frac{1}{2}\ln 4 = \ln 2 \approx 0.6931$，且单位阵 $I_4$ 处 Bost--Chen 紧度差精确归零。
+\end{solution}

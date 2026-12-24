@@ -1,0 +1,257 @@
+% ============================================================================
+% 第 7 章习题全解
+% ============================================================================
+\section*{第~7 章\texorpdfstring{\quad}{ }严格量子力学公理、Weyl 关系与 Kato--Rellich 微扰理论}
+
+\begin{solution}[\ref{ex:ch7-1}]
+\textbf{(1) 有限维矩阵代数情形}：若 $X, P \in M_n(\C)$（$n \ge 1$）满足 $XP - PX = i I_n$，两边取迹并利用迹的循环不变性 $\Tr(XP) = \Tr(PX)$，得
+\[
+  0 = \Tr(XP - PX) = \Tr(i I_n) = i n,
+\]
+与 $n \ge 1$ 矛盾。
+
+\textbf{(2) 一般复 Banach 代数（含 $\mathcal{B}(\cH)$）情形}：设 $\mathcal{A}$ 为含单位元 $I \neq 0$ 的复 Banach 代数，假设存在 $X, P \in \mathcal{A}$ 满足 $[X, P] = i I$。先用数学归纳法证明对一切整数 $n \ge 1$ 成立
+\[
+  [X, P^n] = i n P^{n-1}.
+\]
+当 $n=1$ 时即原假设；若对 $n$ 成立，则由导子律
+\[
+  [X, P^{n+1}] = [X, P^n]P + P^n[X, P] = i n P^n + i P^n = i(n+1)P^n,
+\]
+归纳完成。两端取 Banach 代数范数并利用次乘性，得
+\[
+  n\|P^{n-1}\| = \|X P^n - P^n X\| \le 2\|X\|\|P\|\|P^{n-1}\|,
+  \qquad \forall n \ge 1.
+\]
+分两种情况讨论：若对一切 $n \ge 0$ 均有 $P^n \neq 0$，则消去 $\|P^{n-1}\| > 0$ 得 $n \le 2\|X\|\|P\|$ 对一切 $n \ge 1$ 成立，矛盾；若存在正整数使 $P^n = 0$，取最小此类 $n \ge 1$（因 $P^0 = I \neq 0$），则由 $i n P^{n-1} = [X, P^n] = 0$ 导出 $P^{n-1} = 0$，与 $n$ 的最小性矛盾。故有界表示不存在。
+
+\textbf{(3) 无界算子如何绕开障碍}：在 $L^2(\R)$ 上，$(X\psi)(x) = x\psi(x)$ 与 $(P\psi)(x) = -i\psi'(x)$ 均无界，算子范数 $\|X\| = \|P\| = +\infty$，上述范数不等式右端失去有限上界；且等式 $[X, P] = i I$ 仅在公共不变稠密子空间（如 Schwartz 空间 $\Sch(\R)$）上成立，而非全空间恒等式。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-2}]
+设 $\psi \in H^1(\R^3)$，则自由动能二次型为 $q_0(\psi,\psi) = \|\nabla\psi\|_2^2$。由 Cauchy--Schwarz 不等式与三维 Hardy 不等式 $\bigl\|\frac{\psi}{|x|}\bigr\|_2 \le 2\|\nabla\psi\|_2$，直接估计库仑势二次型：
+\begin{align*}
+  \left|\int_{\R^3}\frac{-Z}{|x|}|\psi(x)|^2\,\dd x\right|
+  &= Z\int_{\R^3}\frac{|\psi(x)|}{|x|}|\psi(x)|\,\dd x
+   \le Z\left\|\frac{\psi}{|x|}\right\|_2 \|\psi\|_2 \\
+  &\le 2Z\|\nabla\psi\|_2\|\psi\|_2.
+\end{align*}
+对任意给定的 $\varepsilon \in (0, 1)$，应用带参数的 Young 不等式 $2ab \le \varepsilon a^2 + \varepsilon^{-1} b^2$，立得
+\[
+  |\beta_V(\psi, \psi)|
+  \le \varepsilon \|\nabla\psi\|_2^2 + \frac{Z^2}{\varepsilon}\|\psi\|_2^2
+  = \varepsilon\,q_0(\psi, \psi) + \frac{Z^2}{\varepsilon}\|\psi\|_2^2.
+\]
+因 $\varepsilon > 0$ 可任意小，故 $V(x) = -Z/|x|$ 相对 $-\Delta$ 的相对形式界为 $0$。
+
+由于 $H_0 = -\Delta \ge 0$ 的形式域为 $\mathcal{Q}(H_0) = H^1(\R^3)$，且上述估计中可取任意 $\varepsilon \in (0,1)$，应用 KLMN 定理（定理~\ref{thm:ch7-klmn}）即知 $H = -\Delta \dot{+} (-Z/|x|)$ 在形式域 $H^1(\R^3)$ 上唯一确定一个下有界自伴算子。为求由 Hardy 不等式直接给出的最佳下界，无需引入 Young 参数 $\varepsilon$，直接配方即可：
+\[
+  \langle\psi, H\psi\rangle
+  \ge \|\nabla\psi\|_2^2 - 2Z\|\nabla\psi\|_2\|\psi\|_2
+  = \bigl(\|\nabla\psi\|_2 - Z\|\psi\|_2\bigr)^2 - Z^2\|\psi\|_2^2
+  \ge -Z^2\|\psi\|_2^2.
+\]
+由此得显式算子下界 $H \ge -Z^2 I$（等价于在 Young 不等式中令 $\varepsilon \to 1^-$）。该下界严格有限且数量级正确，与氢原子精确基态能量 $E_0 = -\frac{Z^2}{4}$（对应归一化基态 $\psi_0(x) = \sqrt{\frac{Z^3}{8\pi}} e^{-Z|x|/2}$）仅差常数因子 $4$，原因在于 Hardy 不等式最优常数 $4$ 在非平方可积函数 $|x|^{-1/2}$ 处趋近，而非指数衰减的基态处取等。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-3}]
+\textbf{(1) 升降算符与离散谱}：在 $\Sch(\R)$ 上直接计算对易子得 $[a, a^\dagger] = \frac{1}{2}[x+\partial_x, x-\partial_x] = I$，且
+\[
+  a^\dagger a = \frac{1}{2}(x - \partial_x)(x + \partial_x)
+  = \frac{1}{2}\bigl(-\partial_x^2 + x^2 - 1\bigr) = H_{\mathrm{osc}} - \frac{1}{2}I,
+\]
+故 $H_{\mathrm{osc}} = a^\dagger a + \frac{1}{2}I \ge \frac{1}{2}I$。基态满足 $a\psi_0 = 0 \iff \psi_0' + x\psi_0 = 0$，唯一归一化实正解为 $\psi_0(x) = \pi^{-1/4} e^{-x^2/2}$，对应 $E_0 = \frac{1}{2}$。定义 $\psi_n \coloneqq (n!)^{-1/2}(a^\dagger)^n\psi_0$（$n \ge 0$），由 $[H_{\mathrm{osc}}, a^\dagger] = a^\dagger$ 得 $H_{\mathrm{osc}}\psi_n = (n+\frac{1}{2})\psi_n$，且由 Hermite 多项式在 $L^2(\R)$ 中的完备性知 $\{\psi_n\}_{n=0}^\infty$ 构成标准正交基，从而 $\sigma(H_{\mathrm{osc}}) = \{n+\frac{1}{2} : n\in\N\}$ 全部为单重离散特征值。
+
+\textbf{(2) Mehler 热核验证}：将 \eqref{eq:ch7-mehler} 写作 $K_t(x,y) = e^{u(t,x,y)}$，其中
+\[
+  u(t,x,y) = -\frac{1}{2}\ln(2\pi\sinh t) - \frac{(x^2+y^2)\cosh t - 2xy}{2\sinh t}.
+\]
+直接求导得 $u_x = -\frac{x\cosh t - y}{\sinh t}$、$u_{xx} = -\frac{\cosh t}{\sinh t}$，以及
+\begin{align*}
+  u_t &= -\frac{\cosh t}{2\sinh t}
+       + \frac{x^2 + y^2 - 2xy\cosh t}{2\sinh^2 t}, \\
+  \frac{1}{2}(u_{xx} + u_x^2 - x^2)
+      &= -\frac{\cosh t}{2\sinh t}
+       + \frac{x^2(\cosh^2 t - \sinh^2 t) + y^2 - 2xy\cosh t}{2\sinh^2 t} = u_t,
+\end{align*}
+故 $(\partial_t + H_{\mathrm{osc}}) K_t(x,y) = 0$。当 $t\to 0^+$ 时，$\sinh t = t + O(t^3)$、$\cosh t = 1 + \frac{t^2}{2} + O(t^4)$，对任意 $\varphi\in C_c^\infty(\R)$ 作变换 $x = y + \sqrt{t}\,w$ 得 $\int_\R K_t(x,y)\varphi(x)\,\dd x \to \int_\R (2\pi)^{-1/2}e^{-w^2/2}\varphi(y)\,\dd w = \varphi(y)$，即 $K_t(\cdot,y)\to\delta_y$。
+
+验证 Chapman--Kolmogorov 卷积律：记 $\alpha \coloneqq \frac{\cosh t}{\sinh t} + \frac{\cosh s}{\sinh s} = \frac{\sinh(t+s)}{\sinh t\sinh s}$ 及 $\beta \coloneqq \frac{x}{\sinh t} + \frac{y}{\sinh s}$，计算高斯积分
+\begin{align*}
+  \int_\R K_t(x,z)K_s(z,y)\,\dd z
+  &= \frac{1}{2\pi\sqrt{\sinh t\sinh s}}
+   \exp\!\left(-\frac{x^2\cosh t}{2\sinh t} - \frac{y^2\cosh s}{2\sinh s}\right) \\
+  &\quad \times \sqrt{\frac{2\pi}{\alpha}}\exp\!\left(\frac{\beta^2}{2\alpha}\right).
+\end{align*}
+前置系数恰为 $(2\pi\sinh(t+s))^{-1/2}$；指数中 $x^2$ 系数为
+\[
+  -\frac{\cosh t}{2\sinh t} + \frac{\sinh s}{2\sinh t\sinh(t+s)}
+  = -\frac{\cosh t\sinh(t+s) - \sinh s}{2\sinh t\sinh(t+s)}
+  = -\frac{\cosh(t+s)}{2\sinh(t+s)},
+\]
+$y^2$ 系数同理，$xy$ 交叉项系数为 $\frac{1}{\sinh(t+s)}$，从而精确等于 $K_{t+s}(x,y)$。
+
+最后，当 $t \to +\infty$ 时，$\sinh t = \frac{1}{2}e^t(1 - e^{-2t})$、$\frac{\cosh t}{\sinh t} = 1 + O(e^{-2t})$、$\frac{1}{\sinh t} = O(e^{-t})$，代入 \eqref{eq:ch7-mehler} 得
+\[
+  K_t(x,y) = e^{-t/2}\cdot \pi^{-1/4}e^{-x^2/2}\cdot \pi^{-1/4}e^{-y^2/2}\,\bigl(1 + O(e^{-t})\bigr)
+  = e^{-E_0 t}\psi_0(x)\psi_0(y) + O(e^{-3t/2}),
+\]
+由此直接读出基态能量 $E_0 = \frac{1}{2}$ 与归一化基态波函数 $\psi_0(x) = \pi^{-1/4}e^{-x^2/2}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-4}]
+\textbf{(1) 自伴性与 HVZ 本质谱}：在定理~\ref{thm:ch7-coulomb-sa} 中取 $N=2$、$M=1$、$R_1=0$、$Z_1=2$，即知 $H_{\mathrm{He}}$ 在 $H^2(\R^6)$ 上自伴、下有界且以 $C_c^\infty(\R^6)$ 为核心。其单电子子哈密顿量（$\mathrm{He}^+$ 离子）为 $H^{(1)} = -\Delta - \frac{2}{|x|}$ 作用在 $L^2(\R^3)$ 上。类氢原子 $-\Delta - \frac{Z}{|x|}$ 的精确能级为 $E_n^{(1)} = -\frac{Z^2}{4n^2}$（$n \ge 1$），对 $Z=2$ 基态能量为 $\Sigma_2 = \inf\sigma(H^{(1)}) = -\frac{2^2}{4} = -1$（对应特征函数 $e^{-|x|}$：直接验算 $(-\Delta - \frac{2}{r})e^{-r} = (-1 + \frac{2}{r} - \frac{2}{r})e^{-r} = -e^{-r}$）。由 HVZ 定理（定理~\ref{thm:ch7-hvz}）立得
+\[
+  \sigma_{\mathrm{ess}}(H_{\mathrm{He}}) = [\Sigma_2, \infty) = [-1, \infty).
+\]
+
+\textbf{(2) 变分上界与束缚态存在性}：写 $\psi_\alpha(x_1, x_2) = \phi_\alpha(x_1)\phi_\alpha(x_2)$，其中 $\phi_\alpha(x) \coloneqq \sqrt{\frac{\alpha^3}{\pi}} e^{-\alpha|x|}$ 满足 $\|\phi_\alpha\|_{L^2(\R^3)}^2 = 4\alpha^3\int_0^\infty r^2 e^{-2\alpha r}\,\dd r = 1$。单电子动能与核吸引期望值分别为
+\begin{align*}
+  \langle\phi_\alpha, -\Delta\phi_\alpha\rangle
+  &= \|\nabla\phi_\alpha\|_2^2 = \alpha^2\|\phi_\alpha\|_2^2 = \alpha^2, \\
+  \left\langle\phi_\alpha, \frac{1}{|x|}\phi_\alpha\right\rangle
+  &= 4\alpha^3\int_0^\infty r e^{-2\alpha r}\,\dd r = \alpha.
+\end{align*}
+对双电子排斥项 $I(\alpha) \coloneqq \iint_{\R^6}\frac{|\phi_\alpha(x_1)|^2 |\phi_\alpha(x_2)|^2}{|x_1 - x_2|}\,\dd x_1\,\dd x_2$，先利用三维球对称牛顿壳层定理求电荷分布 $|\phi_\alpha|^2$ 在半径 $r_1 = |x_1|$ 处产生的静电势：
+\[
+  \Phi_\alpha(r_1)
+  = \frac{4\alpha^3}{r_1}\int_0^{r_1} r_2^2 e^{-2\alpha r_2}\,\dd r_2
+  + 4\alpha^3\int_{r_1}^\infty r_2 e^{-2\alpha r_2}\,\dd r_2
+  = \frac{1 - (1 + \alpha r_1)e^{-2\alpha r_1}}{r_1}.
+\]
+再与 $|\phi_\alpha(x_1)|^2$ 积分，得精确闭式结果：
+\[
+  I(\alpha)
+  = 4\alpha^3\int_0^\infty r_1 e^{-2\alpha r_1}\bigl(1 - (1+\alpha r_1)e^{-2\alpha r_1}\bigr)\,\dd r_1
+  = \alpha\left(1 - \frac{1}{4} - \frac{1}{8}\right) = \frac{5}{8}\alpha.
+\]
+汇总两电子动能、核吸引与排斥项，得变分能量泛函：
+\[
+  E(\alpha) \coloneqq \langle\psi_\alpha, H_{\mathrm{He}}\psi_\alpha\rangle
+  = 2\alpha^2 - 4\alpha + \frac{5}{8}\alpha
+  = 2\alpha^2 - \frac{27}{8}\alpha.
+\]
+令 $E'(\alpha) = 4\alpha - \frac{27}{8} = 0$ 得最优有效核电荷 $\alpha_* = \frac{27}{32}$（反映单电子屏蔽效应），相应极小值为
+\[
+  E(\alpha_*) = -\frac{729}{512} \approx -1.4238 < -1 = \inf\sigma_{\mathrm{ess}}(H_{\mathrm{He}}).
+\]
+由极小--极大原理（定理~\ref{thm:ch7-weyl-minmax}），$\mu_1(H_{\mathrm{He}}) \le E(\alpha_*) < \Sigma_2$，故 $H_{\mathrm{He}}$ 在本质谱阈值 $-1$ 下方至少存在一个离散束缚态。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-5}]
+写分量方程为 $i\dot{c}_1 = \frac{\alpha t}{2}c_1 + \frac{\Delta}{2}c_2$ 与 $i\dot{c}_2 = \frac{\Delta}{2}c_1 - \frac{\alpha t}{2}c_2$。由第一式解出 $c_2 = \frac{2}{\Delta}(i\dot{c}_1 - \frac{\alpha t}{2}c_1)$ 并代入第二式，整理消去 $\dot{c}_1$ 项得
+\[
+  \ddot{c}_1 + \left(\frac{\alpha^2 t^2}{4} + \frac{\Delta^2}{4} + \frac{i\alpha}{2}\right) c_1 = 0.
+\]
+提取振荡相位因子令 $c_1(t) \coloneqq e^{-\frac{i}{4}\alpha t^2} u(t)$，则直接求导得 $c_2(t) = \frac{2}{\Delta} e^{-\frac{i}{4}\alpha t^2} i\dot{u}(t)$，且 $u(t)$ 满足简化的合流超几何型方程：
+\[
+  \ddot{u}(t) - i\alpha t\,\dot{u}(t) + \frac{\Delta^2}{4} u(t) = 0.
+\]
+
+令 $\gamma \coloneqq \frac{\Delta^2}{4\alpha} > 0$，并在复 $s$-平面上沿正虚轴 $+i\R_+$ 置支割线，取辐角支 $\arg s \in (-\frac{3\pi}{2}, \frac{\pi}{2})$。构造 Laplace 围道积分
+\[
+  u(t) \coloneqq \int_{\mathcal{C}} s^{-1 + i\gamma}\exp\!\left(i t s - \frac{i s^2}{2\alpha}\right)\dd s,
+\]
+其中围道 $\mathcal{C}$ 从第二象限无穷远 $\infty e^{-i5\pi/4}$ 出发，在原点下方穿过负虚轴后趋向第四象限无穷远 $\infty e^{-i\pi/4}$。沿两端射线均有 $\operatorname{Re}(-is^2/(2\alpha)) = -|s|^2/(2\alpha) \to -\infty$，故积分及任意阶导数均绝对收敛；将 $\ddot{u} - i\alpha t\dot{u} + \frac{\Delta^2}{4}u$ 写作积分并对 $-i\alpha t\dot{u} = \alpha\int_{\mathcal{C}} s\,f(s)\frac{\dd}{\dd s}(e^{its})\,\dd s$ 分部积分（边界项指数趋零），即验得被积函数满足 $(i\alpha s f' + (i\alpha + \frac{\Delta^2}{4} - s^2)f) \equiv 0$，因此 $u(t)$ 为精确解。同时，微分一次消去奇性因子 $s^{-1}$：
+\[
+  i\dot{u}(t) = -\int_{\mathcal{C}} s^{i\gamma}\exp\!\left(i t s - \frac{i s^2}{2\alpha}\right)\dd s.
+\]
+
+将相位配方写作 $its - \frac{is^2}{2\alpha} = \frac{i}{2}\alpha t^2 - \frac{i}{2\alpha}(s - \alpha t)^2$，唯一鞍点在 $s_0 = \alpha t$，过鞍点的最速下降直线 $\mathcal{C}_{\mathrm{SD}}(t) : s = \alpha t + r e^{-i\pi/4}$（$r\in\R$）与虚轴交于 $s = i\alpha t$。
+\begin{enumerate}
+  \item \textbf{当 $t \to -\infty$ 时}：交点 $i\alpha t$ 位于负虚轴（原点下方），故可将 $\mathcal{C}$ 无阻碍地连续变形为 $\mathcal{C}_{\mathrm{SD}}(t)$ 而不触碰支割线 $+i\R_+$。此时鞍点 $s_0 = \alpha t < 0$ 处 $\arg s_0 = -\pi$，故 $|s_0^{i\gamma}| = e^{\pi\gamma}$。由高斯积分：
+  \begin{align*}
+    u(t) &= O(|t|^{-1}) \longrightarrow 0, \\
+    i\dot{u}(t) &= -\sqrt{2\pi\alpha}\,e^{-i\pi/4} e^{\pi\gamma} (\alpha|t|)^{i\gamma} e^{\frac{i}{2}\alpha t^2}\bigl(1 + o(1)\bigr).
+  \end{align*}
+  故此解精确满足初态 $c_1(-\infty) = 0$ 与 $|c_2(-\infty)| = \frac{2}{\Delta}\sqrt{2\pi\alpha}\,e^{\pi\gamma}$。
+
+  \item \textbf{当 $t \to +\infty$ 时}：交点 $i\alpha t$ 移至正虚轴（支割线上方），将 $\mathcal{C}$ 变形至 $\mathcal{C}_{\mathrm{SD}}(t)$ 必额外分出一个沿支割线 $+i\R_+$ 左侧（$\arg s = -\frac{3\pi}{2}$）下行、绕原点逆时针转回右侧（$\arg s = \frac{\pi}{2}$）上行的 Hankel 围道 $\mathcal{H}$。
+  在 $i\dot{u}(t)$ 中，Hankel 围道上令 $s = i\tau/t$ 知其贡献为 $O(t^{-1})\to 0$，仅余鞍点 $s_0 = \alpha t > 0$（此处 $\arg s_0 = 0$，$|s_0^{i\gamma}| = 1$）的主部：
+  \[
+    i\dot{u}(t) = -\sqrt{2\pi\alpha}\,e^{-i\pi/4}(\alpha t)^{i\gamma} e^{\frac{i}{2}\alpha t^2}\bigl(1 + o(1)\bigr),
+  \]
+  从而 $|c_2(+\infty)| = \frac{2}{\Delta}\sqrt{2\pi\alpha}$。归一化即得非绝热避交跃迁概率：
+  \[
+    P_{\mathrm{LZ}} = \frac{|c_2(+\infty)|^2}{|c_2(-\infty)|^2}
+    = e^{-2\pi\gamma} = \exp\!\left(-\frac{\pi\Delta^2}{2\alpha}\right).
+  \]
+  最后校核另一通道 $c_1(+\infty)$ 的酉守恒：在 $u(t)$ 中，鞍点贡献为 $O(t^{-1})$，主部来自 Hankel 围道 $\mathcal{H}$（令 $s = i\tau/t$ 得 $e^{its}=e^{-\tau}$、$e^{-is^2/(2\alpha)}\to 1$）：
+  \[
+    u_{\mathcal{H}}(t)
+    = \bigl(e^{-\frac{\pi}{2}\gamma} - e^{\frac{3\pi}{2}\gamma}\bigr) t^{-i\gamma}\Gamma(i\gamma)\bigl(1+o(1)\bigr).
+  \]
+  利用余元公式 $|\Gamma(i\gamma)|^2 = \frac{\pi}{\gamma\sinh(\pi\gamma)}$ 与 $\frac{4}{\Delta^2}(2\pi\alpha) = \frac{2\pi}{\gamma}$，算得
+  \[
+    |u_{\mathcal{H}}(+\infty)|^2
+    = 4 e^{\pi\gamma}\sinh^2(\pi\gamma)\frac{\pi}{\gamma\sinh(\pi\gamma)}
+    = \frac{2\pi}{\gamma}\bigl(e^{2\pi\gamma} - 1\bigr),
+  \]
+  故 $|c_1(+\infty)|^2 / |c_2(-\infty)|^2 = 1 - e^{-2\pi\gamma} = 1 - P_{\mathrm{LZ}}$，总概率严格为 $1$。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch7-6}]
+将 $H(k_x, k_y) = \mathbf{d}(k)\cdot\vec{\sigma}$ 记作 $\mathbf{d}(k) = (\sin k_x, \sin k_y, m + \cos k_x + \cos k_y)$，能隙为 $2|\mathbf{d}(k)|$。在四个时间反演不变动量点 $(0,0), (\pi,0), (0,\pi), (\pi,\pi)$ 上，$\sin k_x = \sin k_y = 0$ 且 $\cos k_x + \cos k_y \in \{2, 0, 0, -2\}$，因此能隙恰在 $m \in \{-2, 0, 2\}$ 处闭合。在非奇异区域，记单位矢量 $\hat{d} = \mathbf{d}/|\mathbf{d}|$，由式~\eqref{eq:ch7-berry-curv} 与例~\ref{ex:ch7-eg3} 知基态能带的连续 Berry 曲率为 $F(k_x, k_y) = \frac{1}{2}\hat{d}\cdot(\partial_{k_x}\hat{d}\times\partial_{k_y}\hat{d})$。在离散 $M\times M$ 网格上，Fukui--Hatsugai--Suzuki 格点方法取相邻链变量 $U_\mu(k) \coloneqq \langle\psi_-(k)\vert\psi_-(k+\Delta k_\mu)\rangle$，则每个小方格内的离散 Berry 通量
+\[
+  \widetilde{F}_{ij}
+  = -\arg\Bigl(U_x(i,j)\,U_y(i+1,j)\,U_x(i,j+1)^*\,U_y(i,j)^*\Bigr) \in (-\pi, \pi]
+\]
+严格规范不变，且其总和除以 $2\pi$ 恒精确为整数（无需光滑全局规范）。Python 验证程序如下：
+\begin{pythoncode}
+import numpy as np
+from scipy.linalg import eigh
+
+def d_vec(kx, ky, m):
+    return np.array([np.sin(kx), np.sin(ky), m + np.cos(kx) + np.cos(ky)])
+
+def chern_fhs(m, M=32):
+    ks = np.linspace(0.0, 2.0 * np.pi, M, endpoint=False)
+    psi = np.empty((M, M, 2), dtype=np.complex128)
+    min_gap = np.inf
+    for i, kx in enumerate(ks):
+        for j, ky in enumerate(ks):
+            dx, dy, dz = d_vec(kx, ky, m)
+            H = np.array([[dz, dx - 1j * dy], [dx + 1j * dy, -dz]])
+            vals, vecs = eigh(H)
+            psi[i, j] = vecs[:, 0]
+            min_gap = min(min_gap, float(vals[1] - vals[0]))
+    flux = 0.0
+    for i in range(M):
+        ip = (i + 1) % M
+        for j in range(M):
+            jp = (j + 1) % M
+            u1 = np.vdot(psi[i, j], psi[ip, j])
+            u2 = np.vdot(psi[ip, j], psi[ip, jp])
+            u3 = np.vdot(psi[ip, jp], psi[i, jp])
+            u4 = np.vdot(psi[i, jp], psi[i, j])
+            flux += -np.angle(u1 * u2 * u3 * u4)
+    return flux / (2.0 * np.pi), min_gap
+
+def chern_continuous(m, M=128):
+    ks = np.linspace(0.0, 2.0 * np.pi, M, endpoint=False)
+    dk = 2.0 * np.pi / M
+    kx, ky = np.meshgrid(ks, ks, indexing="ij")
+    d = np.stack([np.sin(kx), np.sin(ky), m + np.cos(kx) + np.cos(ky)], axis=-1)
+    r3 = np.linalg.norm(d, axis=-1) ** 3
+    dkx = np.stack([np.cos(kx), np.zeros_like(kx), -np.sin(kx)], axis=-1)
+    dky = np.stack([np.zeros_like(ky), np.cos(ky), -np.sin(ky)], axis=-1)
+    F = 0.5 * np.sum(d * np.cross(dkx, dky), axis=-1) / r3
+    return float(np.sum(F) * dk * dk / (2.0 * np.pi))
+
+# 1. 验证三类拓扑相的 Chern 数与连续积分一致
+expected = {-1.0: 1, 1.0: -1, 3.0: 0}
+for m, c_exp in expected.items():
+    c_lat, gap = chern_fhs(m, M=32)
+    c_cont = chern_continuous(m, M=128)
+    assert gap > 1.5
+    assert abs(c_lat - c_exp) < 1e-12
+    assert abs(c_cont - c_exp) < 1e-6
+
+# 2. 验证拓扑相变点 m = -2, 0, 2 处能隙严格闭合
+for m_crit in (-2.0, 0.0, 2.0):
+    _, gap_crit = chern_fhs(m_crit, M=32)
+    assert gap_crit < 1e-12
+\end{pythoncode}
+程序结果表明：当 $m\in(-2,0)$ 时 $c_1 = +1$，当 $m\in(0,2)$ 时 $c_1 = -1$，当 $|m|>2$ 时系统为拓扑平庸绝缘体（$c_1 = 0$）；且格点 FHS 算法在仅 $32\times 32$ 粗网格上即达到 $10^{-12}$ 级的精确整数化，在 $m \in \{-2, 0, 2\}$ 处能隙精确闭合，伴随 Chern 数跃变，完整印证了拓扑不变量在绝热能隙保持期间的刚性。
+\end{solution}

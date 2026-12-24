@@ -230,7 +230,15 @@ const KATEX_MACROS: Record<string, string> = {
   '\\Rad': '\\mathfrak{R}',
   '\\VC': '\\operatorname{VC}',
   '\\Regret': '\\operatorname{Regret}',
-  '\\Law': '\\operatorname{Law}'
+  '\\Law': '\\operatorname{Law}',
+  // 第八卷《超级数学物理》扩展宏
+  '\\Cob': '\\mathbf{Cob}',
+  '\\fsu': '\\mathfrak{su}',
+  '\\curl': '\\operatorname{curl}',
+  '\\ch': '\\operatorname{ch}',
+  '\\Td': '\\operatorname{Td}',
+  '\\norm': '\\lVert #1 \\rVert',
+  '\\abs': '\\lvert #1 \\rvert'
 }
 
 for (const name of [

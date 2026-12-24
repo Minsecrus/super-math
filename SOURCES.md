@@ -2,7 +2,7 @@
 
 # 《超级数学》原典参考总库（SOURCES · ADR-0001 v2）
 
-> 本总库按 ADR-0001 v2 最新分卷目录（`vol00`–`vol10`，共 11 个分卷）实时汇总各卷 [`sources/MANIFEST.md`](./volumes/) 中的官方开放获取归档清单（当前共记录 **233 部已归档 OA 原典**、**8 条公开桥梁读物指引**，另标注 **17 条待补录/可选扩展项**），并与人工精选的【出版标杆】与【代码 / 形式化镜像】合并输出。
+> 本总库按 ADR-0001 v2 最新分卷目录（`vol00`–`vol10`，共 11 个分卷）实时汇总各卷 [`sources/MANIFEST.md`](./volumes/) 中的官方开放获取归档清单（当前共记录 **234 部已归档 OA 原典**、**8 条公开桥梁读物指引**，另标注 **16 条待补录/可选扩展项**），并与人工精选的【出版标杆】与【代码 / 形式化镜像】合并输出。
 
 本库严格执行“**双层原典架构**”：
 1. **【OA 可入库】**：作者主页、arXiv、Springer OA、TAC Reprint 或大学课程官方合法免费 PDF，归档至各卷 `sources/` 目录（由各卷 `sources/MANIFEST.md` 索引，`.gitignore` 排除大文件二进制）。
@@ -21,8 +21,8 @@
 | **第三卷** | 《超级分析学》 | [`volumes/vol03-analysis/sources/MANIFEST.md`](./volumes/vol03-analysis/sources/MANIFEST.md) | 28 部（标注页数合计 6,422 pp / 68.5 MB） | 4 项 |
 | **第四卷** | 《超级代数学》 | [`volumes/vol04-algebra/sources/MANIFEST.md`](./volumes/vol04-algebra/sources/MANIFEST.md) | 47 部（标注页数合计 7,478 pp / 61.6 MB） | 2 项 |
 | **第五卷** | 《超级几何学》 | [`volumes/vol05-geometry/sources/MANIFEST.md`](./volumes/vol05-geometry/sources/MANIFEST.md) | 25 部（标注页数合计 5,368 pp / 85.0 MB） | — |
-| **第六卷** | 《超级数论》 | [`volumes/vol06-number-theory/sources/MANIFEST.md`](./volumes/vol06-number-theory/sources/MANIFEST.md) | 22 部（标注页数合计 1,815 pp / 21.0 MB） | 1 项 |
-| **第七卷** | 《超级概率统计》 | [`volumes/vol07-probability-statistics/sources/MANIFEST.md`](./volumes/vol07-probability-statistics/sources/MANIFEST.md) | 10 部（标注页数合计 1,047 pp / 31.8 MB） | 1 项 |
+| **第六卷** | 《超级数论》 | [`volumes/vol06-number-theory/sources/MANIFEST.md`](./volumes/vol06-number-theory/sources/MANIFEST.md) | 22 部（标注页数合计 1,838 pp / 20.3 MB） | 1 项 |
+| **第七卷** | 《超级概率统计》 | [`volumes/vol07-probability-statistics/sources/MANIFEST.md`](./volumes/vol07-probability-statistics/sources/MANIFEST.md) | 11 部（标注页数合计 1,077 pp / 32.8 MB） | — |
 | **第八卷** | 《超级数学物理》 | [`volumes/vol08-mathematical-physics/sources/MANIFEST.md`](./volumes/vol08-mathematical-physics/sources/MANIFEST.md) | 14 部（标注页数合计 2,024 pp / 26.9 MB） | — |
 | **第九卷** | 《超级计算理论》 | [`volumes/vol09-computation-theory/sources/MANIFEST.md`](./volumes/vol09-computation-theory/sources/MANIFEST.md) | 30 部（标注页数合计 12,196 pp / 155.2 MB） | 2 项 |
 | **第十卷** | 《超级计算数学》 | [`volumes/vol10-computational-math/sources/MANIFEST.md`](./volumes/vol10-computational-math/sources/MANIFEST.md) | 37 部（标注页数合计 11,410 pp / 339.2 MB） | — |
@@ -223,7 +223,7 @@
 - **跨卷复用**：另复用已归档原典：`vol04/sources/milne_algebraic_number_theory.pdf`、`milne_class_field_theory.pdf`、`milne_elliptic_curves_1e.pdf`、`milne_modular_forms.pdf`、`stein_modular_forms.pdf`、`frenkel_langlands_program.pdf`、`conrad_*.pdf` 及 `vol09/sources/shoup_ntb.pdf`、`regev_lattices_in_cs.pdf`、`peikert_decade_lattice_crypto.pdf`。
 - **已归档【OA】原典（22 部）**：
   - Iskander Aliev & Martin Henk — *Minkowski's Successive Minima in Convex and Discrete Geometry*（25 pp / 0.49 MB；[`arXiv:2304.00120`](https://arxiv.org/pdf/2304.00120)）
-  - Antoine Chambert-Loir — *Arakelov Geometry, Heights, Equidistribution, and the Bogomolov Conjecture*（6 pp / 1.10 MB；[`arXiv:1903.05388`](https://arxiv.org/pdf/1903.05388)）
+  - Antoine Chambert-Loir — *Arakelov Geometry, Heights, Equidistribution, and the Bogomolov Conjecture*（29 pp / 0.38 MB；[`arXiv:1904.05630`](https://arxiv.org/pdf/1904.05630)）
   - Pete L. Clark — *Abstract Geometry of Numbers: Linear Forms*（38 pp / 0.43 MB；[`arXiv:1405.2119`](https://arxiv.org/pdf/1405.2119)）
   - Henry Cohn & Noam Elkies — *New Upper Bounds on Sphere Packings I*（26 pp / 0.22 MB；[`arXiv:math/0110009`](https://arxiv.org/pdf/math/0110009)）
   - Henry Cohn — *A Conceptual Breakthrough in Sphere Packing*（24 pp / 1.89 MB；[`arXiv:1611.01685`](https://arxiv.org/pdf/1611.01685)）
@@ -253,7 +253,7 @@
 
 - **原典归档清单**：[`volumes/vol07-probability-statistics/sources/MANIFEST.md`](./volumes/vol07-probability-statistics/sources/MANIFEST.md)
 - **跨卷复用**：另复用已归档原典：`vol03/sources/`（Durrett、van Handel、Chevyrev–Kormilitzin、Hairer）及 `vol10/sources/`（Vershynin、Tropp、Tao RMT、Duchi、Levin–Peres、Blei）。
-- **已归档【OA】原典（10 部）**：
+- **已归档【OA】原典（11 部）**：
   - Nathanaël Berestycki — *The Rohde–Schramm Theorem, via the Gaussian Free Field*（17 pp / 0.26 MB；[`arXiv:1703.00682`](https://arxiv.org/pdf/1703.00682)）
   - Ivan Corwin & Alan Hammond — *KPZ Line Ensemble*（96 pp / 1.27 MB；[`arXiv:1312.2600`](https://arxiv.org/pdf/1312.2600)）
   - Ivan Corwin, Jeremy Quastel & Daniel Remenik — *Renormalization Fixed Point of the KPZ Universality Class*（19 pp / 0.27 MB；[`arXiv:1103.3422`](https://arxiv.org/pdf/1103.3422)）
@@ -264,8 +264,7 @@
   - Jonas Peters, Peter Bühlmann & Nicolai Meinshausen — *Causal Inference Using Invariant Prediction*（51 pp / 4.31 MB；[`arXiv:1501.01332`](https://arxiv.org/pdf/1501.01332)）
   - Firas Rassoul-Agha & Timo Seppäläinen — *Process-Level Quenched Large Deviations*（28 pp / 0.42 MB；[`arXiv:0909.0973`](https://arxiv.org/pdf/0909.0973)）
   - Nathanaël Berestycki & Ellen Powell — *Gaussian Free Field and Liouville Quantum Gravity*（376 pp / 12.65 MB；[`arXiv:2404.16642`](https://arxiv.org/pdf/2404.16642)）
-- **待补录 / 可选扩展（1 项）**：
-  - [ ] `duminil_copin_percolation_notes.pdf` — Hugo Duminil-Copin — *Introduction to Bernoulli Percolation*（[UNIGE Author Page](https://www.unige.ch/math/folks/duminil/master.pdf)）：`not a PDF (magic=b'<!DOCTYPE html>\r')`
+  - Hugo Duminil-Copin — *Introduction to Bernoulli Percolation*（30 pp / 1.07 MB；[IHES Author Page](https://www.ihes.fr/~duminil/publi/2017percolation.pdf)）
 - **【出版标杆】**：Le Gall（GTM 274）、Karatzas & Shreve、Bertoin（*Lévy Processes*）、Friz & Hairer（*A Course on Rough Paths*）、Kallenberg（*Foundations of Modern Probability*）、Dembo & Zeitouni（*Large Deviations Techniques and Applications*）、Martin Wainwright（*High-Dimensional Statistics*）、Shun-ichi Amari（*Information Geometry and Its Applications*）、Pearl / Imbens–Rubin（*Causal Inference*）、Seth Sullivant（*Algebraic Statistics*）。
 - **【代码 / 形式化镜像】**：Python（`NumPy` / `SciPy` / `JAX` / `Diffrax` / `iisignature`）。
 

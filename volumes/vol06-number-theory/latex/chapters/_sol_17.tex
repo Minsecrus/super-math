@@ -1,0 +1,205 @@
+\section*{第~17 章\texorpdfstring{\quad}{ }Strassen 张量渐近谱、通用点与连通性理论}
+
+\begin{solution}[\ref{ex:ch17-1}]
+设 $\phi \in \Delta(\mathcal{S})$ 为任意谱点。在任意 Strassen 预序半环中，自然数嵌入元 $\langle r\rangle$ 即 $r$ 个乘法单位元 $\langle 1\rangle$ 之和：$\langle r\rangle = \underbrace{\langle 1\rangle \oplus \cdots \oplus \langle 1\rangle}_{r\text{ 项}}$（在张量半环中即 $\sum_{j=1}^r e_j^{\otimes k}$）。由谱点的规范化条件 $\phi(\langle 1\rangle) = 1$ 与可加性，对 $r \ge 1$ 归纳即得
+\[
+  \phi(\langle r\rangle) = \sum_{j=1}^r \phi(\langle 1\rangle) = r.
+\]
+因此对全体谱点 $\phi \in \Delta(\mathcal{S})$，求值恒等于 $r$，故 $\Delta(\langle r\rangle) = \{r\}$。
+
+进一步由自然数保序嵌入公理（定义~\ref{def:ch17-spec-preorder}(2)）：对任意 $m \in \N_{\ge 1}$，$\langle r\rangle \le \langle m\rangle \iff r \le m$ 且 $\langle m\rangle \le \langle r\rangle \iff m \le r$，故单拷贝秩与次秩立得 $\mathrm{R}(\langle r\rangle) = r$ 与 $\mathrm{Q}(\langle r\rangle) = r$。由于 $\langle r\rangle^{\otimes n} = \langle r^n\rangle$，对一切 $n \ge 1$ 有 $\mathrm{R}(\langle r\rangle^{\otimes n}) = \mathrm{Q}(\langle r\rangle^{\otimes n}) = r^n$，取 $n$ 次方根令 $n \to \infty$ 即证 $\underset{\sim}{\mathrm{R}}(\langle r\rangle) = \underset{\sim}{\mathrm{Q}}(\langle r\rangle) = r$（亦与定理~\ref{thm:ch17-spec-duality} 的 $\max_{\phi\in\Delta}\phi(\langle r\rangle) = \min_{\phi\in\Delta}\phi(\langle r\rangle) = r$ 吻合）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-2}]
+按序验证 Lov\'asz $\vartheta$ 函数的四条谱点公理：
+\begin{enumerate}[leftmargin=1.8em, label=(\arabic*)]
+  \item \textbf{规范化 $\vartheta(\overline{K}_r) = r$}：在空图 $\overline{K}_r$ 上任意两异点均不相邻，故正交规范表示 $\{u_1,\dots,u_r\}$ 两两正交。对任意单位向量 $c$，由 Bessel 不等式有 $\sum_{j=1}^r (c^\top u_j)^2 \le \|c\|^2 = 1$，从而 $\min_j (c^\top u_j)^2 \le 1/r$，即 $\max_j (c^\top u_j)^{-2} \ge r$。取标准正交基 $u_j = e_j$ 与 $c = r^{-1/2}(1,\dots,1)^\top$ 取等，故 $\vartheta(\overline{K}_r) = r$。
+  \item \textbf{单调性 $G \le H \implies \vartheta(G) \le \vartheta(H)$}：设 $f : V(G) \to V(H)$ 为图同态 $\overline{G} \to \overline{H}$，并取实现 $\vartheta(H)$ 的最优正交规范表示 $(\{u_w\}_{w\in V(H)}, c)$。令 $\tilde{u}_v \coloneqq u_{f(v)}$（$v \in V(G)$）。若 $v_1 \neq v_2$ 在 $G$ 中不相邻，则 $\{v_1,v_2\} \in E(\overline{G})$，因 $f$ 是 $\overline{G} \to \overline{H}$ 的同态，必有 $\{f(v_1), f(v_2)\} \in E(\overline{H})$，即 $f(v_1) \neq f(v_2)$ 在 $H$ 中不相邻，从而 $\tilde{u}_{v_1}^\top \tilde{u}_{v_2} = u_{f(v_1)}^\top u_{f(v_2)} = 0$。故 $(\{\tilde{u}_v\}, c)$ 是 $G$ 的合法正交规范表示，于是
+  \[
+    \vartheta(G) \le \max_{v\in V(G)} (c^\top u_{f(v)})^{-2} \le \max_{w\in V(H)} (c^\top u_w)^{-2} = \vartheta(H).
+  \]
+  \item \textbf{乘性 $\vartheta(G\boxtimes H) = \vartheta(G)\vartheta(H)$}：先证次乘性。取 $G, H$ 的最优表示 $(\{u_v\}, c)$ 与 $(\{w_x\}, d)$，在张量积空间中取向量 $u_v \otimes w_x$ 与手柄 $c \otimes d$。若两异点 $(v_1, x_1), (v_2, x_2)$ 在 $G \boxtimes H$ 中不相邻，则必要么 $v_1, v_2$ 在 $G$ 中异且不相邻（$u_{v_1}^\top u_{v_2} = 0$），要么 $x_1, x_2$ 在 $H$ 中异且不相邻（$w_{x_1}^\top w_{x_2} = 0$），故 $(u_{v_1}\otimes w_{x_1})^\top(u_{v_2}\otimes w_{x_2}) = 0$。由此得 $\vartheta(G\boxtimes H) \le \max_{v,x}((c^\top u_v)(d^\top w_x))^{-2} = \vartheta(G)\vartheta(H)$。
+  再证超乘性：取对偶半定规划的最优正半定矩阵 $B_G, B_H$（满足 $\Tr(B_G) = \Tr(B_H) = 1$、边位置为零且 $\Tr(J_G B_G) = \vartheta(G),\ \Tr(J_H B_H) = \vartheta(H)$）。检验 $B \coloneqq B_G \otimes B_H$：显然 $B \succeq 0$ 且 $\Tr(B) = 1$；对强积的任一条边 $\{(v_1,x_1),(v_2,x_2)\} \in E(G\boxtimes H)$，必至少有一坐标构成原图边，故对应因子为零，从而 $B_{(v_1,x_1),(v_2,x_2)} = (B_G)_{v_1 v_2}(B_H)_{x_1 x_2} = 0$。因此 $\vartheta(G\boxtimes H) \ge \Tr((J_G\otimes J_H)(B_G\otimes B_H)) = \vartheta(G)\vartheta(H)$。
+  \item \textbf{加性 $\vartheta(G\sqcup H) = \vartheta(G) + \vartheta(H)$}：记 $\theta_1 \coloneqq \vartheta(G),\ \theta_2 \coloneqq \vartheta(H)$。对次可加性，将 $G, H$ 的最优表示置于正交直和空间中（满足跨图顶点的正交约束），并取单位手柄 $c' \coloneqq \sqrt{\frac{\theta_1}{\theta_1+\theta_2}}(c,0) + \sqrt{\frac{\theta_2}{\theta_1+\theta_2}}(0,d)$，直接验证对一切 $v \in V(G)$ 有 $(c'^\top(u_v,0))^{-2} \le \theta_1+\theta_2$，对 $x \in V(H)$ 亦然，故 $\vartheta(G\sqcup H) \le \theta_1+\theta_2$。
+  对超可加性，取对偶最优阵 $B_G = M_G^2,\ B_H = M_H^2$（$M_G, M_H \succeq 0$），置单位向量 $p_G \coloneqq \theta_1^{-1/2} M_G \mathbf{1}_G$ 与 $p_H \coloneqq \theta_2^{-1/2} M_H \mathbf{1}_H$，在 $V(G)\sqcup V(H)$ 上构造分块矩阵
+  \[
+    C \coloneqq \frac{1}{\theta_1+\theta_2}
+    \begin{pmatrix}
+      \sqrt{\theta_1} M_G & 0 \\
+      0 & \sqrt{\theta_2} M_H
+    \end{pmatrix}
+    \begin{pmatrix}
+      I & p_G p_H^\top \\
+      p_H p_G^\top & I
+    \end{pmatrix}
+    \begin{pmatrix}
+      \sqrt{\theta_1} M_G & 0 \\
+      0 & \sqrt{\theta_2} M_H
+    \end{pmatrix}.
+  \]
+  因 $I - p_G p_G^\top \succeq 0$，由 Schur 补知 $C \succeq 0$；对角块迹之和给出 $\Tr(C) = (\theta_1\Tr B_G + \theta_2\Tr B_H)/(\theta_1+\theta_2) = 1$；且 $G\sqcup H$ 无跨块边，故 $C$ 在全部边位置为零。最后计算
+  \begin{align*}
+    \Tr(J_{G\sqcup H} C)
+    &= \frac{\theta_1 \mathbf{1}_G^\top B_G \mathbf{1}_G + \theta_2 \mathbf{1}_H^\top B_H \mathbf{1}_H}{\theta_1 + \theta_2}
+      + \frac{2\sqrt{\theta_1\theta_2}\,(\mathbf{1}_G^\top M_G p_G)(p_H^\top M_H \mathbf{1}_H)}{\theta_1 + \theta_2} \\
+    &= \frac{\theta_1^2 + \theta_2^2 + 2\theta_1\theta_2}{\theta_1 + \theta_2} = \theta_1 + \theta_2.
+  \end{align*}
+  由此证得 $\vartheta(G\sqcup H) \ge \theta_1+\theta_2$，从而 $\vartheta \in \Delta(\mathcal{G})$。结合定理~\ref{thm:ch17-spec-duality}(3) 与例~\ref{ex:ch17-spec-eg1}(2)，立得 $\Theta(G) = \min_{\phi\in\Delta(\mathcal{G})}\phi(G) \le \vartheta(G)$。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-3}]
+\textbf{(1) 证明 $\mathrm{Q}(W) = 1$。}假设存在线性映射 $A_1, A_2, A_3 : \C^2 \to \C^2$ 使 $(A_1\otimes A_2\otimes A_3)W = \langle 2\rangle = e_0^{\otimes 3} + e_1^{\otimes 3}$。因 $\langle 2\rangle$ 在三条腿上展平秩均为 $2$，每个 $A_i$ 必满射，故 $A_i \in \GL_2(\C)$，即 $W$ 与 $\langle 2\rangle$ 必在 $\GL_2(\C)^{\times 3}$ 轨道下等价。然而考察 $W$ 在第三腿上的两个切片矩阵：
+\[
+  M_0 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix},\qquad
+  M_1 = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}.
+\]
+矩阵束 $\operatorname{span}(M_0, M_1)$ 中唯一（至多差非零标量）的秩 $1$ 矩阵是 $M_1$（因 $\det(\alpha M_0 + \beta M_1) = -\alpha^2 = 0 \iff \alpha = 0$）。与之相反，$\langle 2\rangle$ 的切片空间 $\operatorname{span}(E_{00}, E_{11})$ 含有两个线性无关的秩 $1$ 矩阵 $E_{00}, E_{11}$。由于 $\GL_2(\C)^{\times 3}$ 作用保持切片空间中线性无关秩 $1$ 矩阵的极大个数，$W$ 与 $\langle 2\rangle$ 不等价，矛盾。又由 $W \neq 0$ 知 $\mathrm{Q}(W) \ge 1$，故 $\mathrm{Q}(W) = 1$。
+
+\textbf{(2) 紧性与 $\zeta^{(1/3,1/3,1/3)}(W)$ 计算。}在标准基下，$\operatorname{supp} W = \Phi_2 = \{(0,0,1), (0,1,0), (1,0,0)\}$。取单射权重 $u_1(a)=a,\ u_2(b)=b,\ u_3(c)=c-1$，则对 $\Phi_2$ 中全部三点均有 $u_1(a)+u_2(b)+u_3(c) = 0$，故 $W$ 是紧张量（从而斜交）。由定理~\ref{thm:ch17-spec-support-prop}(4)，对任意 $\theta = (\theta_1,\theta_2,\theta_3) \in \mathcal{P}([3])$，有
+\[
+  \rho^\theta(W) = \max_{\substack{p_1, p_2, p_3 \ge 0 \\ p_1+p_2+p_3=1}} \bigl(\theta_1 h(p_1) + \theta_2 h(p_2) + \theta_3 h(p_3)\bigr),
+\]
+其中 $p_1, p_2, p_3$ 分别赋予 $(1,0,0),(0,1,0),(0,0,1)$，于是第 $i$ 边缘分布恰为 $(1-p_i, p_i)$，熵为 $h(p_i)$。当 $\theta = (1/3,1/3,1/3)$ 时，由二元熵函数 $h$ 的严格凹性与 Jensen 不等式：
+\[
+  \frac{1}{3}\bigl(h(p_1)+h(p_2)+h(p_3)\bigr) \le h\!\left(\frac{p_1+p_2+p_3}{3}\right) = h\!\left(\frac{1}{3}\right) = \log_2 3 - \frac{2}{3},
+\]
+等号在 $p_1 = p_2 = p_3 = 1/3$ 处取得。故 $\zeta^{(1/3,1/3,1/3)}(W) = 2^{h(1/3)} = 3\cdot 2^{-2/3} \approx 1.88988$。进一步，对任意 $\theta \in \mathcal{P}([3])$，代入均匀分布 $p = (1/3,1/3,1/3)$ 均给出 $\rho^\theta(W) \ge (\theta_1+\theta_2+\theta_3)h(1/3) = h(1/3)$，即 $\min_\theta \zeta^\theta(W) = 2^{h(1/3)}$。由定理~\ref{thm:ch17-spec-support-prop}(5) 立得 $\underset{\sim}{\mathrm{Q}}(W) = 2^{h(1/3)} \approx 1.88988 > 1 = \mathrm{Q}(W)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-4}]
+\textbf{(1) 显式 $\GL_3(\F_3)^{\times 3}$ 变换。}注意到 $T_{\mathrm{cap}}$ 是群代数 $\F_3[\Z/3\Z] \cong \F_3[x]/(x^3 - 1)$ 的结构张量（先在第三腿施用下标反演 $c \mapsto -c \pmod 3$ 化为 $\sum_{a+b\equiv c} e_a\otimes e_b\otimes e_c$）。因特征为 $3$，有恒等式 $x^3 - 1 = (x-1)^3$，令 $t \coloneqq x - 1$ 并在前两腿取新基 $f_0 = e_0,\ f_1 = e_1 - e_0,\ f_2 = e_2 + e_1 + e_0$（即 $1, t, t^2$），其在原基下的过渡矩阵为可逆矩阵
+\[
+  P = \begin{pmatrix} 1 & -1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix} \in \GL_3(\F_3) \qquad (\det P = 1).
+\]
+因 $t^a \cdot t^b = t^{a+b}$ 在 $a+b \le 2$ 时成立而在 $a+b \ge 3$ 时为零，在新基（前两腿取对偶基 $(P^{-1})^\top$，第三腿取 $P$ 后再置换指标 $c \mapsto 2 - c$）下，$T_{\mathrm{cap}}$ 精确化为
+\[
+  T_{\Phi_3} = \sum_{\substack{a,b,c \in \{0,1,2\} \\ a+b+c=2}} e_a \otimes e_b \otimes e_c.
+\]
+支集 $\Phi_3 = \{(a,b,c) \in \{0,1,2\}^3 : a+b+c=2\}$ 显然满足单射线性方程 $a + b + (c - 2) = 0$，故 $T_{\Phi_3}$ 是紧张量。
+
+\textbf{(2) Lagrange 乘子法与 Cap Set 界。}对任意概率分布 $P \in \mathcal{P}(\Phi_3)$，记其三个边缘分布为 $P_1, P_2, P_3$。由于 $\Phi_3$ 关于三条腿对称且 $H$ 严格凹，均匀权重 $\theta = (1/3,1/3,1/3)$ 下的最优分布必使三条腿具有相同的边缘分布 $p = (p_0, p_1, p_2)$，并且支集约束 $a + b + c = 2$ 迫使期望满足 $3\sum_{j=0}^2 j p_j = 2$，即
+\[
+  p_0 + p_1 + p_2 = 1,\qquad p_1 + 2p_2 = \frac{2}{3}.
+\]
+在自然对数下对 $-\sum_{j=0}^2 p_j \ln p_j + \lambda(\sum p_j - 1) + \mu(\sum j p_j - 2/3)$ 求驻点，得最大熵指数族 $p_j = \frac{x^j}{1 + x + x^2}$（其中 $x \coloneqq e^\mu > 0$）。代入均值条件 $\frac{x + 2x^2}{1 + x + x^2} = \frac{2}{3}$，化简得二次方程
+\[
+  4x^2 + x - 2 = 0 \implies x^* = \frac{\sqrt{33} - 1}{8} \approx 0.59307.
+\]
+验证存在以 $p$ 为共同边缘的 $\Phi_3$ 上联合分布：将三个 $(0,0,2)$ 型排列各赋予质量 $\alpha \coloneqq p_2 > 0$，将三个 $(0,1,1)$ 型排列各赋予质量 $\beta \coloneqq p_1/2 > 0$。则每条腿的边缘分布依次给出质量 $p_2 = \alpha$、$p_1 = 2\beta$，而在 $0$ 处的边缘质量为 $2\alpha + \beta = 2p_2 + \frac{1}{2}p_1$；因 $p_1 + 2p_2 = 2/3$，有
+\[
+  1 - p_1 - p_2 - \Bigl(2p_2 + \frac{1}{2}p_1\Bigr) = 1 - \frac{3}{2}(p_1 + 2p_2) = 0,
+\]
+故 $2\alpha + \beta = p_0$ 且 $3(\alpha + \beta) = 1$，确为 $\Phi_3$ 上的合法对称联合分布。
+代入熵公式计算 $2^{H(p)}$：
+\[
+  2^{H(p)} = \prod_{j=0}^2 p_j^{-p_j}
+  = \frac{1 + x^* + (x^*)^2}{(x^*)^{p_1 + 2p_2}}
+  = \frac{1 + x^* + (x^*)^2}{(x^*)^{2/3}}
+  = \min_{x > 0} \frac{1 + x + x^2}{x^{2/3}}.
+\]
+将 $4(x^*)^2 = 2 - x^*$ 代入分子分母化简：
+\[
+  \left(\frac{1 + x^* + (x^*)^2}{(x^*)^{2/3}}\right)^3
+  = \frac{(6 + 3x^*)^3}{64 (x^*)^2}
+  = \frac{27(2 + x^*)^3}{16(2 - x^*)}
+  = \frac{27(207 + 33\sqrt{33})}{512},
+\]
+开立方即得精确值 $z(3) = \frac{3(207 + 33\sqrt{33})^{1/3}}{8} \approx 2.7551046$。
+
+最后，由例~\ref{ex:ch17-spec-eg1}(3) 及定理~\ref{thm:ch17-spec-support-prop}(5)（或切片秩渐近上界 $\underset{\sim}{\mathrm{Q}}(T_{\mathrm{cap}}) \le \underset{\sim}{\mathrm{SR}}(T_{\mathrm{cap}}) \le \zeta^{(1/3,1/3,1/3)}(T_{\Phi_3})$），对任意 Cap Set $A \subseteq \F_3^n$ 有 $|A| \le \mathrm{Q}(T_{\mathrm{cap}}^{\otimes n}) \le (z(3) + o(1))^n \le (2.75511 + o(1))^n$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-5}]
+\textbf{(1) $E$ 的紧 Hausdorff 凸性。}对任意 $x \in A$，由阿基米德性存在 $n_x \in \N$ 使 $n_x - x \in T$ 且 $n_x + x \in T$。对任意 $L \in E$，由 $L(T) \ge 0$ 与 $L(1) = 1$ 得 $|L(x)| \le n_x$。故 $E \subseteq \prod_{x\in A}[-n_x, n_x]$。由 Tychonoff 定理，后者在乘积拓扑（即弱$^*$拓扑）下为紧 Hausdorff 空间。又因 $E$ 由线性性 $L(x+y)-L(x)-L(y)=0$、$\Q$-齐次性 $L(qx)-qL(x)=0$、正性 $L(t) \ge 0$（$t\in T$）与 $L(1)=1$ 这些闭条件之交定义，故 $E$ 为紧 Hausdorff 凸子集。
+
+\textbf{(2) Hahn--Banach 分离与 Krein--Milman 极点。}先将 $A$ 扩标量为实向量空间 $V \coloneqq A \otimes_\Q \R$，令 $K \coloneqq \operatorname{cone}_\R(T) \subseteq V$ 为 $T$ 生成的实凸锥。阿基米德条件表明单位元 $1$ 是 $K$ 的代数内点（序单位）：对任意 $v \in V$ 存在 $M > 0$ 使 $M \cdot 1 \pm v \in K$。在局部凸拓扑（最细局部凸拓扑）下，$K$ 具有非空内部 $\operatorname{int}(K) \ni 1$。设 $f + \varepsilon \notin T$（$\varepsilon \in \Q_{>0}$），则 $f + \frac{\varepsilon}{2} \notin \operatorname{int}(K)$（否则存在 $\delta > 0$ 使 $f + \frac{\varepsilon}{2} - \delta \in K$，进而 $f + \varepsilon \in T$，矛盾）。由 Hahn--Banach 几何分离定理（Eidelheit 定理），存在非零实线性泛函 $\tilde{L} : V \to \R$ 使 $\tilde{L}(K) \ge 0$ 且 $\tilde{L}(f + \frac{\varepsilon}{2}) \le 0$。因 $1 \in \operatorname{int}(K)$ 且 $\tilde{L} \neq 0$，必有 $\tilde{L}(1) > 0$（若 $\tilde{L}(1)=0$ 则由 $M\cdot 1 \pm v \in K$ 推得 $\tilde{L} \equiv 0$）。归一化 $L \coloneqq \tilde{L}/\tilde{L}(1)|_A \in E$，即得 $L(f) \le -\frac{\varepsilon}{2} < 0$（特别地 $E$ 非空）。
+因 $L \mapsto L(f)$ 是紧凸集 $E$ 上的连续仿射泛函，其在 $E$ 上的最小值 $m \coloneqq \min_{L\in E} L(f) < 0$ 所对应的面 $F \coloneqq \{L \in E : L(f) = m\}$ 为非空闭极面。由 Krein--Milman 定理，$F$ 至少含有一个极点 $L_0$；极面的极点亦是 $E$ 的极点，故 $L_0 \in \operatorname{ext}(E)$ 且 $L_0(f) = m < 0$。
+
+\textbf{(3) 极点必为代数同态。}任取 $L_0 \in \operatorname{ext}(E)$ 与 $x \in A$。由阿基米德性取 $M \in \N_{\ge 1}$ 使 $M \pm x \in T$，令 $u \coloneqq \frac{x + M}{2M} \in T$，则 $1 - u = \frac{M - x}{2M} \in T$。在 $A$ 上定义两个 $\Q$-线性泛函：
+\[
+  L_1(y) \coloneqq L_0(uy),\qquad L_2(y) \coloneqq L_0\bigl((1 - u)y\bigr).
+\]
+因 $T \cdot T \subseteq T$，对任意 $y \in T$ 均有 $uy, (1-u)y \in T$，故 $L_1(T) \ge 0$ 且 $L_2(T) \ge 0$，且 $L_1 + L_2 = L_0$，记 $t \coloneqq L_1(1) = L_0(u) \in [0, 1]$。分三种情形：
+\begin{itemize}[leftmargin=1.6em]
+  \item 若 $t = 0$：对任意 $y \in A$ 取 $N \in \N$ 使 $N \pm y \in T$，则 $u(N \pm y) \in T \implies |L_0(uy)| \le N L_0(u) = 0 = L_0(u)L_0(y)$；
+  \item 若 $t = 1$：同理 $L_0(1-u) = 0 \implies L_0((1-u)y) = 0 \implies L_0(uy) = L_0(y) = L_0(u)L_0(y)$；
+  \item 若 $0 < t < 1$：则 $t^{-1} L_1 \in E$ 且 $(1-t)^{-1} L_2 \in E$，写成严格凸组合 $L_0 = t(t^{-1} L_1) + (1-t)((1-t)^{-1} L_2)$。由 $L_0$ 为 $E$ 的极点，必有 $t^{-1} L_1 = L_0$，即对一切 $y \in A$ 成立 $L_0(uy) = L_0(u)L_0(y)$。
+\end{itemize}
+由 $x = 2Mu - M$ 立即推出 $L_0(xy) = L_0(x)L_0(y)$ 对一切 $x, y \in A$ 成立，即 $L_0$ 是保 $T$ 的实代数同态。综合 (2)(3) 得 Kadison--Dubois Positivstellensatz：若 $f \in A$ 在全体保 $T$ 实代数同态上非负，则对一切 $\varepsilon \in \Q_{>0}$ 有 $f + \varepsilon \in T$，这正是定理~\ref{thm:ch17-spec-duality} 在交换代数中的凸对偶原型。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-6}]
+自包含 Python（\texttt{numpy}/\texttt{scipy}）脚本如下：先显式构造并验证 $C_5 \boxtimes C_5$ 中大小为 $5$ 的独立集（给出 $\Theta(C_5) \ge \sqrt{5}$），再通过 Lov\'asz 对偶特征值极小化与显式伞状正交规范表示求得 $\vartheta(C_5) = \sqrt{5}$ 与 $\vartheta(C_7) \approx 3.317667$：
+\begin{pythoncode}
+import math
+import numpy as np
+from scipy.optimize import minimize
+
+# (1) Verify size-5 independent set in C5 strong-product C5
+def c5_adj(u, v):
+    d = (u - v) % 5
+    return d == 1 or d == 4
+
+def strong_adj_c5(p, q):
+    if p == q:
+        return False
+    ok0 = (p[0] == q[0]) or c5_adj(p[0], q[0])
+    ok1 = (p[1] == q[1]) or c5_adj(p[1], q[1])
+    return ok0 and ok1
+
+indep_set = [(i, (2 * i) % 5) for i in range(5)]
+for i in range(len(indep_set)):
+    for j in range(i + 1, len(indep_set)):
+        assert not strong_adj_c5(indep_set[i], indep_set[j])
+theta_lower = math.sqrt(len(indep_set))
+print(f"C5 x C5 independent set (size {len(indep_set)}): {indep_set}")
+print(f"Lower bound Theta(C5) >= sqrt(5) = {theta_lower:.10f}")
+
+# (2) Lovasz theta via dual SDP (minimize max eigenvalue of symmetric matrix M)
+def lovasz_theta_sdp(n, edges):
+    def max_eig(y):
+        M = np.ones((n, n), dtype=float)
+        for val, (u, v) in zip(y, edges):
+            M[u, v] = M[v, u] = val
+        return float(np.max(np.linalg.eigvalsh(M)))
+
+    res = minimize(max_eig, np.zeros(len(edges)), method="BFGS")
+    res = minimize(
+        max_eig,
+        res.x,
+        method="Nelder-Mead",
+        options={"xatol": 1e-11, "fatol": 1e-11, "maxiter": 30000},
+    )
+    return float(res.fun), res.x
+
+# (3) Explicit Lovasz umbrella orthonormal representation for C5
+c_vec = np.array([1.0, 0.0, 0.0])
+cos_t = 5.0 ** (-0.25)
+sin_t = math.sqrt(1.0 - cos_t * cos_t)
+umb = []
+for k in range(5):
+    ang = 2.0 * math.pi * k / 5.0
+    v = np.array([cos_t, sin_t * math.cos(ang), sin_t * math.sin(ang)])
+    umb.append(v)
+for i in range(5):
+    assert abs(np.linalg.norm(umb[i]) - 1.0) < 1e-12
+    for j in range(i + 1, 5):
+        if not c5_adj(i, j):
+            assert abs(float(np.dot(umb[i], umb[j]))) < 1e-12
+umb_val = max(1.0 / (float(np.dot(c_vec, u)) ** 2) for u in umb)
+assert abs(umb_val - math.sqrt(5.0)) < 1e-12
+print(f"Explicit C5 umbrella orthonormal repr value = {umb_val:.10f}")
+
+for n in (5, 7):
+    edges = [(i, (i + 1) % n) for i in range(n)]
+    val, _ = lovasz_theta_sdp(n, edges)
+    exact = n * math.cos(math.pi / n) / (1.0 + math.cos(math.pi / n))
+    print(f"C_{n}: SDP theta={val:.10f}, exact={exact:.10f}, err={abs(val - exact):.2e}")
+    assert abs(val - exact) < 1e-4
+
+assert abs(lovasz_theta_sdp(5, [(i, (i + 1) % 5) for i in range(5)])[0] - theta_lower) < 1e-8
+print("Verified: Theta(C5) = Lovasz theta(C5) = sqrt(5).")
+\end{pythoncode}
+\textbf{说明}：对于五元环 $C_5$，下界构造 $\alpha(C_5^{\boxtimes 2}) \ge 5$ 与谱点上界 $\vartheta(C_5) = \sqrt{5}$ 严密夹逼，完整确立 $\Theta(C_5) = \sqrt{5} \approx 2.236068$；而对七元环 $C_7$，对偶特征值极小化精准复现 $\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667$（但 $\Theta(C_7)$ 至今仍为未解难题）。
+\end{solution}

@@ -1,0 +1,226 @@
+\section*{第~10 章\texorpdfstring{\quad}{ }类域论证明主干、Ad\`ele/Id\`ele 环与 Tate 学位论文}
+
+\begin{solution}[\ref{ex:ch10-1}]
+  \textbf{第一步：证明 $\A_\Q = \Q + (\R \times \widehat{\Z})$。}任取 $x = (x_\infty, (x_p)_p) \in \A_\Q$。按限制直积定义，仅有有限多个素数 $p_1, \dots, p_k$ 满足 $x_{p_j} \notin \Z_{p_j}$。对每个 $j \in \{1, \dots, k\}$，由 $p_j$-进展开可将 $x_{p_j}$ 写成 $x_{p_j} = r_j + y_j$，其中 $r_j \in \Z[1/p_j]$（即 $x_{p_j}$ 的主部，形如 $a_j / p_j^{e_j}$，$a_j \in \Z, e_j \ge 1$），而 $y_j \in \Z_{p_j}$。关键在于，对任意异于 $p_j$ 的素数 $\ell$，$p_j$ 在 $\Z_\ell$ 中可逆，故 $r_j \in \Z_\ell$。置有理数 $q \coloneqq \sum_{j=1}^k r_j \in \Q$，则：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 当 $p = p_i$ 时，$x_{p_i} - q = y_i - \sum_{j \neq i} r_j \in \Z_{p_i}$；
+    \item 当 $p \notin \{p_1, \dots, p_k\}$ 时，$x_p \in \Z_p$ 且所有 $r_j \in \Z_p$，故 $x_p - q \in \Z_p$。
+  \end{itemize}
+  因此 $x - q \in \R \times \widehat{\Z}$，即 $x = q + (x - q) \in \Q + (\R \times \widehat{\Z})$。
+
+  \textbf{第二步：证明 $\Q \cap (\R \times \widehat{\Z}) = \Z$ 与商群同构。}显然 $\Z \subseteq \Q \cap (\R \times \widehat{\Z})$。反之，若既约分数 $q = a/b \in \Q$（$b \ge 1, \gcd(a, b) = 1$）满足 $q \in \Z_p$ 对一切素数 $p$ 成立，则对每个整除 $b$ 的素数 $p$ 有 $v_p(a) - v_p(b) \ge 0$，与 $\gcd(a, b) = 1$ 矛盾，故 $b = 1$ 且 $q \in \Z$。由此自然复合映射
+  \[
+    \varphi : \R \times \widehat{\Z} \into \A_\Q \onto \A_\Q/\Q
+  \]
+  是连续满同态，核恰为 $\Q \cap (\R \times \widehat{\Z}) = \Z$。因 $\R \times \widehat{\Z}$ 是 $\A_\Q$ 的开子群，商映射将开集映为开集，故 $\varphi$ 为开映射，诱导拓扑群同构 $(\R \times \widehat{\Z})/\Z \xrightarrow{\sim} \A_\Q/\Q$。
+
+  \textbf{第三步：基本域与体积计算。}考虑子集 $\mathcal{F} \coloneqq [0, 1) \times \widehat{\Z} \subset \R \times \widehat{\Z}$。对任意 $(t, u) \in \R \times \widehat{\Z}$，取 $m \coloneqq \lfloor t \rfloor \in \Z$，则 $(t - m, u - m) \in \mathcal{F}$；若两元 $(t, u), (t', u') \in \mathcal{F}$ 差为对角整数 $(k, k)$（$k \in \Z$），则 $|k| = |t - t'| < 1$ 迫使 $k = 0$。故 $\mathcal{F}$ 是 $(\R \times \widehat{\Z})/\Z$ 的严格可测基本域。在乘积 Haar 测度 $\mu = \mu_\infty \times \prod_p \mu_p$（$\mu_\infty([0, 1)) = 1$，$\mu_p(\Z_p) = 1$）下，直接得
+  \[
+    \Vol(\A_\Q/\Q) = \mu\bigl([0, 1) \times \widehat{\Z}\bigr)
+    = \mu_\infty([0, 1)) \cdot \prod_p \mu_p(\Z_p) = 1.
+  \]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-2}]
+  \textbf{局部 Fourier 变换。}按定义，对 $y \in \Q_p$ 计算
+  \[
+    \widehat{\mathbf{1}}_{\Z_p}(y)
+    = \int_{\Q_p} \mathbf{1}_{\Z_p}(x)\,\psi_p(xy)\,\dd x
+    = \int_{\Z_p} e^{2\pi i \{xy\}_p}\,\dd x.
+  \]
+  分两种情形讨论：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 若 $y \in \Z_p$，则对一切 $x \in \Z_p$ 有 $xy \in \Z_p$，其 $p$-进小数部分 $\{xy\}_p = 0$，故 $\psi_p(xy) = 1$，从而 $\widehat{\mathbf{1}}_{\Z_p}(y) = \int_{\Z_p} 1\,\dd x = \mu_p(\Z_p) = 1$。
+    \item 若 $y \notin \Z_p$，则 $v_p(y) \le -1$，故可取 $x_0 = 1 \in \Z_p$（或使 $v_p(x_0 y) = -1$ 的 $x_0 \in \Z_p$）使 $\{x_0 y\}_p \notin \Z$，从而 $\psi_p(x_0 y) \neq 1$。利用加法群 $\Z_p$ 上 Haar 测度的平移不变性 $x \mapsto x + x_0$，有
+    \[
+      \widehat{\mathbf{1}}_{\Z_p}(y)
+      = \int_{\Z_p} \psi_p((x + x_0)y)\,\dd x
+      = \psi_p(x_0 y)\,\widehat{\mathbf{1}}_{\Z_p}(y),
+    \]
+    因 $1 - \psi_p(x_0 y) \neq 0$，必有 $\widehat{\mathbf{1}}_{\Z_p}(y) = 0$。
+  \end{itemize}
+  综上，$\widehat{\mathbf{1}}_{\Z_p} = \mathbf{1}_{\Z_p}$（再取一次变换仍得 $\mathbf{1}_{\Z_p}$，这也验证了 $\mu_p(\Z_p) = 1$ 确为自对偶测度）。
+
+  \textbf{局部 $\zeta$-积分。}先计算单位群的乘法体积：因 $\Z_p^\times = \Z_p \setminus p\Z_p$ 且 $\mu_p(p\Z_p) = |p|_p \mu_p(\Z_p) = p^{-1}$，得 $\mu_p(\Z_p^\times) = 1 - p^{-1} = \frac{p-1}{p}$。在 $\Z_p^\times$ 上 $|x|_p = 1$，故
+  \[
+    \int_{\Z_p^\times} \dd^\times x
+    = \frac{p}{p-1}\int_{\Z_p^\times} \frac{\dd x}{|x|_p}
+    = \frac{p}{p-1}\cdot \frac{p-1}{p} = 1.
+  \]
+  将 $\Z_p \setminus \{0\}$ 按赋值分解为不相交并 $\bigsqcup_{k=0}^\infty p^k \Z_p^\times$。在每个壳层 $p^k \Z_p^\times$ 上 $|x|_p = p^{-k}$，且由乘法测度的伸缩不变性 $\int_{p^k \Z_p^\times} \dd^\times x = \int_{\Z_p^\times} \dd^\times x = 1$。于是对 $\operatorname{Re} s > 0$（级数绝对收敛），
+  \[
+    Z_p(\mathbf{1}_{\Z_p}, \mathbf{1}, s)
+    = \int_{\Z_p \setminus \{0\}} |x|_p^s\,\dd^\times x
+    = \sum_{k=0}^\infty p^{-ks} \int_{p^k \Z_p^\times} \dd^\times x
+    = \sum_{k=0}^\infty p^{-ks} = \frac{1}{1 - p^{-s}},
+  \]
+  恰好等于 Riemann $\zeta$-函数在素数 $p$ 处的局部 Euler 因子。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-3}]
+  设 $K/\Q$ 为任意有限阿贝尔扩张，记 $p_1, \dots, p_r$ 为在 $K/\Q$ 中分歧的全部有理素数。对每个 $p \in \{p_1, \dots, p_r\}$，取 $K$ 中位于 $p$ 上方的素理想 $\fp$，则完备化 $K_\fp/\Q_p$ 是有限阿贝尔扩张。由局部 Kronecker--Weber 定理（推论~\ref{cor:ch10-local-kw}），存在正整数 $m_p$ 使 $K_\fp \subseteq \Q_p(\zeta_{m_p})$。分解 $m_p = p^{e_p} m'_p$（$p \nmid m'_p$，$e_p \ge 1$），从而
+  \[
+    K_\fp \subseteq \Q_p(\zeta_{p^{e_p}})\cdot \Q_p(\zeta_{m'_p}) \subseteq \Q_p(\zeta_{p^{e_p}})\cdot \Q_p^{\mathrm{un}}.
+  \]
+  定义全局导子候选 $m \coloneqq \prod_{i=1}^r p_i^{e_{p_i}}$，并构造复合阿贝尔扩张 $L \coloneqq K(\zeta_m) = K \cdot \Q(\zeta_m)$。下分析每个素数 $p$ 在 $L/\Q$ 中的惯性群 $I_p(L/\Q) \le \Gal(L/\Q)$：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 若 $p \notin \{p_1, \dots, p_r\}$，则 $p$ 在 $K$ 与 $\Q(\zeta_m)$ 中皆不分歧，故在复合域 $L$ 中亦不分歧，即 $I_p(L/\Q) = 1$。
+    \item 若 $p = p_i$，任取 $L$ 中位于 $p$ 上方的素理想 $\fP$。由于 $m / p^{e_p}$ 与 $p$ 互素，$\Q_p(\zeta_{m/p^{e_p}})/\Q_p$ 非分歧，故
+    \[
+      L_\fP = K_\fp \cdot \Q_p(\zeta_m) \subseteq \Q_p(\zeta_{p^{e_p}})\cdot \Q_p^{\mathrm{un}}.
+    \]
+    取最大非分歧子扩张 $E \coloneqq L_\fP \cap \Q_p^{\mathrm{un}}$，则惯性群 $I_p(L/\Q) \cong \Gal(L_\fP/E)$ 借限制同态嵌入 $\Gal(\Q_p(\zeta_{p^{e_p}})\cdot E / E)$，后者又嵌入 $\Gal(\Q_p(\zeta_{p^{e_p}})/\Q_p)$。因此
+    \[
+      |I_p(L/\Q)| \le \bigl[\Q_p(\zeta_{p^{e_p}}) : \Q_p\bigr] = \varphi(p^{e_p}).
+    \]
+  \end{enumerate}
+  现令 $I \le \Gal(L/\Q)$ 为全部惯性群 $I_{p_1}(L/\Q), \dots, I_{p_r}(L/\Q)$ 生成的子群，记固定域为 $F \coloneqq L^I$。对任意素数 $p$，$I_p(F/\Q)$ 是 $I_p(L/\Q)$ 在 $\Gal(F/\Q) = \Gal(L/\Q)/I$ 中的像，故恒为平凡群；即 $F/\Q$ 在所有有限素数处均不分歧。由 Minkowski 判别式下界定理（$\Q$ 无非平凡处处不分歧有限扩张），必有 $F = \Q$，从而 $I = \Gal(L/\Q)$。因 $\Gal(L/\Q)$ 为阿贝尔群，生成子群的阶满足
+  \[
+    [L : \Q] = |I| \le \prod_{i=1}^r |I_{p_i}(L/\Q)| \le \prod_{i=1}^r \varphi(p_i^{e_{p_i}}) = \varphi(m) = [\Q(\zeta_m) : \Q].
+  \]
+  另一方面显然有 $\Q(\zeta_m) \subseteq L$，比较次数即迫使 $L = \Q(\zeta_m)$，从而 $K \subseteq L = \Q(\zeta_m)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-4}]
+  \textbf{第一步：确定 $\Cl(K)$ 与证明 $H = \Q(\sqrt{-5}, i)$ 为 Hilbert 类域。}因 $-5 \equiv 3 \pmod 4$，整数环 $\OO_K = \Z[\sqrt{-5}]$，判别式 $d_K = -20$。Minkowski 界为 $M_K = \frac{2}{\pi}\sqrt{20} \approx 2.847 < 3$，故每个理想类均包含范数不超过 $2$ 的整理想。$2$ 在 $\OO_K$ 中分歧为 $2\OO_K = \fp_2^2$，其中 $\fp_2 = (2, 1+\sqrt{-5})$，范数 $\Nm(\fp_2) = 2$。若 $\fp_2 = (x + y\sqrt{-5})$ 为主理想，则 $x^2 + 5y^2 = 2$，无整数解；故 $[\fp_2] \neq 1$ 且 $[\fp_2]^2 = [(2)] = 1$，从而 $\Cl(K) \cong \Z/2\Z$（类数 $h_K = 2$）。
+
+  考虑二次扩张 $H = K(i) = \Q(\sqrt{-5}, i)$，其显然为 $K$ 的 $2$ 次阿贝尔扩张。因 $K$ 为虚二次域，无实位，故不存在阿基米德分歧。检验有限位：注意到 $H$ 含三个二次子域 $K = \Q(\sqrt{-5})$（仅 $2, 5$ 分歧）、$F_1 = \Q(i)$（判别式 $-4$，仅 $2$ 分歧）与 $F_2 = \Q(\sqrt{5})$（因 $5 \equiv 1 \pmod 4$，判别式 $5$，仅 $5$ 分歧）。
+  \begin{itemize}[leftmargin=1.6em]
+    \item 素数 $p \neq 2, 5$ 在 $K$ 与 $F_1$ 中均不分歧，故在复合域 $H = K\cdot F_1$ 中不分歧；
+    \item $p = 5$ 在 $F_1 = \Q(i)$ 中不分歧，故 $5$ 在 $H = K \cdot F_1$ 中的分歧指数等于它在 $K/\Q$ 中的分歧指数 $2$，从而 $e_H(\fP/\fp_5) = 2/2 = 1$（不分歧）；
+    \item $p = 2$ 在 $F_2 = \Q(\sqrt{5})$ 中不分歧，故 $2$ 在 $H = K \cdot F_2$ 中的分歧指数等于它在 $K/\Q$ 中的分歧指数 $2$，从而 $e_H(\fP/\fp_2) = 2/2 = 1$（不分歧）。
+  \end{itemize}
+  因此 $H/K$ 是处处不分歧的 $2$ 次阿贝尔扩张。因 $K$ 的 Hilbert 类域次数恰为 $h_K = 2$，故 $H = \Q(\sqrt{-5}, i)$ 即为 $K$ 的 Hilbert 类域，且 $\Gal(H/K) \cong \Cl(K) \cong \Z/2\Z$。
+
+  \textbf{第二步：检验素数 $p = 2, 3, 7, 23$ 的分解与主性。}由推论~\ref{cor:ch10-hcf-pit-kw}(1)，$\OO_K$ 的素理想 $\fp$ 在 $H/K$ 中分裂当且仅当 $\fp$ 为主理想；对 $K$ 中分裂的奇素数 $p \neq 5$，$\fp \mid p$ 为主理想等价于 $p = x^2 + 5y^2$ 有整解（亦等价于 $p$ 在 $F_1 = \Q(i)$ 中分裂，即 $p \equiv 1 \pmod 4$）。逐一核验：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item $p = 2$：在 $K$ 中分歧为 $2\OO_K = \fp_2^2$；因 $x^2 - x - 1 \bmod 2$ 不可约，$2$ 在 $F_2 = \Q(\sqrt{5})$ 中惰性（$f = 2$），故 $\fp_2$ 在 $H/K$ 中\textbf{惰性}（$\fp_2\OO_H$ 为素理想）。匹配：$\fp_2$ 非主理想，且 $2 = x^2 + 5y^2$ 无整解。
+    \item $p = 3$：$\bigl(\frac{-5}{3}\bigr) = \bigl(\frac{1}{3}\bigr) = +1$，故 $3\OO_K = \fp_3\bar{\fp}_3$ 在 $K$ 中\textbf{分裂}（$\fp_3 = (3, 1+\sqrt{-5})$）。因 $3 \equiv 3 \pmod 4$，$3$ 在 $\Q(i)$ 中惰性，故 $\fp_3, \bar{\fp}_3$ 在 $H/K$ 中皆\textbf{惰性}。匹配：$\fp_3$ 非主理想，$3 = x^2 + 5y^2$ 无整解。
+    \item $p = 7$：$\bigl(\frac{-5}{7}\bigr) = \bigl(\frac{2}{7}\bigr) = +1$，故 $7\OO_K = \fp_7\bar{\fp}_7$ 在 $K$ 中\textbf{分裂}（$\fp_7 = (7, 3+\sqrt{-5})$）。因 $7 \equiv 3 \pmod 4$，$7$ 在 $\Q(i)$ 中惰性，故 $\fp_7, \bar{\fp}_7$ 在 $H/K$ 中皆\textbf{惰性}。匹配：$\fp_7$ 非主理想，$7 = x^2 + 5y^2$ 无整解。
+    \item $p = 23$：$\bigl(\frac{-5}{23}\bigr) = \bigl(\frac{18}{23}\bigr) = \bigl(\frac{2}{23}\bigr) = +1$（$8^2 \equiv -5 \pmod{23}$），故 $23\OO_K = \fp_{23}\bar{\fp}_{23}$ 在 $K$ 中\textbf{分裂}（$\fp_{23} = (23, 8+\sqrt{-5})$）。因 $23 \equiv 3 \pmod 4$，$23$ 在 $\Q(i)$ 中惰性，故 $\fp_{23}, \bar{\fp}_{23}$ 在 $H/K$ 中皆\textbf{惰性}。匹配：检验 $y = 0, 1, 2$ 知 $23 - 5y^2 \in \{23, 18, 3\}$ 均非平方，故 $\fp_{23}$ 非主理想（事实上 $\fp_3\fp_{23} = (8+\sqrt{-5})$，确认 $[\fp_{23}] = [\fp_3] \neq 1$）。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-5}]
+  \textbf{第一步：计算 $[\Q_p^\times : (\Q_p^\times)^n]$。}先给出 $\Q_p^\times$ 的乘法群结构：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 当 $p$ 为奇素数时，$\Q_p^\times = p^\Z \times \mu_{p-1}(\Q_p) \times (1 + p\Z_p)$，其中由 $p$-进对数与指数映射（卷六·第~1 章 Hensel 引理或直接幂级数收敛）给出同构 $\ln_p : 1 + p\Z_p \xrightarrow{\sim} p\Z_p \cong \Z_p$。
+    \item 当 $p = 2$ 时，$\Q_2^\times = 2^\Z \times \{\pm 1\} \times (1 + 4\Z_2)$，而 $\ln_2 : 1 + 4\Z_2 \xrightarrow{\sim} 4\Z_2 \cong \Z_2$ 为拓扑群同构。
+  \end{itemize}
+  对所有素数 $p$（含 $p = 2$），均有统一分解 $\Q_p^\times \cong \Z \times \mu(\Q_p) \times \Z_p$，其中 $\mu(\Q_p)$ 是 $\Q_p$ 中的全部单位根构成的有限循环群（奇素数阶为 $p-1$，$p = 2$ 阶为 $2$）。对三个直积因子分别计算 $n$ 次幂商群的阶：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item $[\Z : n\Z] = n$；
+    \item 在有限群 $\mu(\Q_p)$ 上，由正合列 $1 \to \mu_n(\Q_p) \to \mu(\Q_p) \xrightarrow{x \mapsto x^n} \mu(\Q_p) \to \mu(\Q_p)/\mu(\Q_p)^n \to 1$ 立得 $[\mu(\Q_p) : \mu(\Q_p)^n] = |\mu_n(\Q_p)|$；
+    \item 在加法群 $\Z_p$ 中，写 $n = p^k m$（$p \nmid m$），则 $m \in \Z_p^\times$，故 $n\Z_p = p^k \Z_p$，从而 $[\Z_p : n\Z_p] = p^k = |n|_p^{-1}$。
+  \end{enumerate}
+  三者相乘即得对一切素数 $p$ 与正整数 $n \ge 1$ 普遍成立的公式：
+  \[
+    \bigl[\Q_p^\times : (\Q_p^\times)^n\bigr] = \frac{n \cdot |\mu_n(\Q_p)|}{|n|_p}.
+  \]
+  特别当 $n = 2$ 时，奇素数给出 $|\Q_p^\times/(\Q_p^\times)^2| = 4$，$p = 2$ 给出 $|\Q_2^\times/(\Q_2^\times)^2| = 8$。
+
+  \textbf{第二步：$n = 2$ 与 Hilbert 符号核的显式验证。}设 $a \in \Q_p^\times \setminus (\Q_p^\times)^2$，置二次扩张 $L \coloneqq \Q_p(\sqrt{a})$。按 Hilbert 符号定义，$(a, b)_p = 1$ 当且仅当方程 $ax^2 + by^2 = z^2$ 在 $\Q_p$ 中有非零解 $(x, y, z)$。因 $a \notin (\Q_p^\times)^2$，任何非零解必有 $y \neq 0$；除以 $y^2$ 改写为 $b = (z/y)^2 - a(x/y)^2 = \Nm_{L/\Q_p}(z/y + (x/y)\sqrt{a})$。反之任意非零范数 $b = u^2 - av^2$ 均给出非零解 $(v, 1, u)$。因此
+  \[
+    \ker\bigl(b \mapsto (a, b)_p\bigr) = \Nm_{L/\Q_p}(L^\times).
+  \]
+  下证 $b \mapsto (a, b)_p$ 是从 $\Q_p^\times/(\Q_p^\times)^2$ 到 $\{\pm 1\}$ 的非平凡（从而满射）群同态：双线性性由第~8 章 Hilbert 符号的显式公式给出——记 $a = p^\alpha u, b = p^\beta v$（$u, v \in \Z_p^\times$），奇素数时 $(a, b)_p = (-1)^{\alpha\beta\frac{p-1}{2}}\bigl(\frac{u}{p}\bigr)^\beta\bigl(\frac{v}{p}\bigr)^\alpha$；$p = 2$ 时 $(a, b)_2 = (-1)^{\frac{u-1}{2}\frac{v-1}{2} + \alpha\frac{v^2-1}{8} + \beta\frac{u^2-1}{8}}$。对非平凡性分情形构造使 $(a, b)_p = -1$ 的 $b$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $p$ 为奇素数：若 $2 \nmid \alpha$，取非平方单位 $v$ 令 $b = v$，得 $(a, v)_p = (\frac{v}{p})^\alpha = -1$；若 $2 \mid \alpha$，由 $a \notin (\Q_p^\times)^2$ 必有 $(\frac{u}{p}) = -1$，取 $b = p$ 得 $(a, p)_p = (\frac{u}{p}) = -1$。
+    \item $p = 2$：若 $2 \nmid \alpha$，取 $b = 5$（$\frac{5-1}{2}$ 偶而 $\frac{5^2-1}{8} = 3$ 奇），得 $(a, 5)_2 = (-1)^{3\alpha} = -1$；若 $2 \mid \alpha$，由 $a \notin (\Q_2^\times)^2$ 知 $u \not\equiv 1 \pmod 8$：当 $u \equiv 5 \pmod 8$ 时取 $b = 2$ 得 $(a, 2)_2 = (-1)^{\frac{u^2-1}{8}} = -1$；当 $u \equiv 3, 7 \pmod 8$ 时取 $b = -1$ 得 $(a, -1)_2 = (-1)^{\frac{u-1}{2}} = -1$。
+  \end{itemize}
+  因此对每个 $a \notin (\Q_p^\times)^2$，$b \mapsto (a, b)_p$ 皆为满同态，其核 $\Nm_{L/\Q_p}(L^\times)$ 在 $\Q_p^\times$ 中的指数严格等于 $2 = [L : \Q_p]$。又由局部互反律，二次特征 $\chi_a(b) \coloneqq \operatorname{rec}_{\Q_p}(b)(\sqrt{a})/\sqrt{a} \in \{\pm 1\}$ 恰以 $\Nm_{L/\Q_p}(L^\times)$ 为核，而指数 $2$ 子群仅有唯一非平凡二次特征，故 $\chi_a(b) = (a, b)_p$，显式核验了局部类域论的二次情形。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch10-6}]
+  \textbf{由 Tate 积分拆分推导 $L(1, \chi_D)$ 的超指数收敛级数。}对基本判别式 $D$ 对应的本原二次特征 $\chi_D(\cdot) = \bigl(\frac{D}{\cdot}\bigr)$，按定理~\ref{thm:ch10-global-tate}（式~\eqref{eq:ch10-tate-split}）取标准高斯测试函数（偶特征取 $e^{-\pi x^2}$，奇特征取 $x e^{-\pi x^2}$），完备 $L$-函数满足 $\Lambda(s, \chi_D) = \Lambda(1-s, \chi_D)$（因二次特征的局部根数乘积恒为 $+1$）。在 $|x|_{\A_\Q} = 1$（对应经典 $\theta$-函数积分的 $t = 1$）处拆分并代入 $s = 1$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 当 $D < 0$（$\chi_D(-1) = -1$）时，$\Lambda(s, \chi_D) = (|D|/\pi)^{(s+1)/2}\Gamma(\frac{s+1}{2})L(s, \chi_D)$，对应 $\theta$-级数 $\theta_\chi(t) = \sum_{n=1}^\infty \chi_D(n) n e^{-\pi n^2 t/|D|}$ 满足 $\theta_\chi(1/t) = t^{3/2}\theta_\chi(t)$。在 $s = 1$ 处逐项积分 $\frac{|D|}{\pi}L(1, \chi_D) = \int_1^\infty \theta_\chi(t)(1 + t^{-1/2})\,\dd t$，得
+    \[
+      L(1, \chi_D) = \sum_{n=1}^\infty \frac{\chi_D(n)}{n} e^{-\pi n^2/|D|}
+      + \frac{\pi}{\sqrt{|D|}} \sum_{n=1}^\infty \chi_D(n)\,\operatorname{erfc}\!\left(n\sqrt{\frac{\pi}{|D|}}\right).
+    \]
+    \item 当 $D > 0$（$\chi_D(-1) = +1$）时，$\Lambda(s, \chi_D) = (D/\pi)^{s/2}\Gamma(\frac{s}{2})L(s, \chi_D)$，对应 $\theta_\chi(t) = \sum_{n=1}^\infty \chi_D(n) e^{-\pi n^2 t/D}$ 满足 $\theta_\chi(1/t) = t^{1/2}\theta_\chi(t)$。在 $s = 1$ 处逐项积分 $\sqrt{D}\,L(1, \chi_D) = \int_1^\infty \theta_\chi(t)(t^{-1/2} + t^{-1})\,\dd t$，得
+    \[
+      L(1, \chi_D) = \sum_{n=1}^\infty \frac{\chi_D(n)}{n}\,\operatorname{erfc}\!\left(n\sqrt{\frac{\pi}{D}}\right)
+      + \frac{1}{\sqrt{D}} \sum_{n=1}^\infty \chi_D(n)\,E_1\!\left(\frac{\pi n^2}{D}\right),
+    \]
+    其中 $E_1(x) \coloneqq \int_x^\infty t^{-1}e^{-t}\,\dd t$ 为指数积分函数。
+  \end{itemize}
+  两式均以 $e^{-\pi n^2/|D|}$ 速度收敛，仅需 $O(\sqrt{|D|})$ 项即达双精度极限。下面给出自包含 Python 验证脚本：
+\begin{pythoncode}
+import math
+from scipy.special import exp1
+
+def kronecker_symbol(D, n):
+    # Kronecker symbol (D / n) for fundamental discriminant D and n >= 1
+    if n == 1:
+        return 1
+    res = 1
+    while n % 2 == 0:
+        n //= 2
+        if D % 2 == 0:
+            return 0
+        if D % 8 in (3, 5):
+            res = -res
+    a = D % n
+    while a != 0:
+        while a % 2 == 0:
+            a //= 2
+            if n % 8 in (3, 5):
+                res = -res
+        a, n = n, a
+        if a % 4 == 3 and n % 4 == 3:
+            res = -res
+        a %= n
+    return res if n == 1 else 0
+
+def L1_tate_split(D):
+    absD = abs(D)
+    c = math.sqrt(math.pi / absD)
+    n_max = int(math.sqrt(40.0 * absD / math.pi)) + 20
+    total = 0.0
+    if D < 0:
+        scale = math.pi / math.sqrt(absD)
+        for n in range(1, n_max + 1):
+            chi = kronecker_symbol(D, n)
+            if chi != 0:
+                x = n * c
+                total += chi * (math.exp(-x * x) / n + scale * math.erfc(x))
+    else:
+        scale = 1.0 / math.sqrt(absD)
+        for n in range(1, n_max + 1):
+            chi = kronecker_symbol(D, n)
+            if chi != 0:
+                x = n * c
+                total += chi * (math.erfc(x) / n + scale * float(exp1(x * x)))
+    return total
+
+# (1) Imaginary quadratic fields: h = w * sqrt(|D|) * L(1, chi) / (2 * pi)
+imag_cases = [
+    (-3, 1, 6), (-4, 1, 4), (-7, 1, 2), (-8, 1, 2),
+    (-15, 2, 2), (-20, 2, 2), (-23, 3, 2), (-163, 1, 2),
+]
+for D, h_true, w in imag_cases:
+    val = L1_tate_split(D)
+    h_num = w * math.sqrt(-D) * val / (2.0 * math.pi)
+    print(f"D={D:4d}: L(1,chi)={val:.10f}, h_num={h_num:.10f}, h={h_true}")
+    assert abs(h_num - h_true) < 1e-11
+
+# (2) Real quadratic fields: h = sqrt(D) * L(1, chi) / (2 * ln(eps))
+real_cases = [
+    (5, 1, (1.0 + math.sqrt(5.0)) / 2.0),
+    (8, 1, 1.0 + math.sqrt(2.0)),
+    (12, 1, 2.0 + math.sqrt(3.0)),
+    (13, 1, (3.0 + math.sqrt(13.0)) / 2.0),
+    (21, 1, (5.0 + math.sqrt(21.0)) / 2.0),
+    (29, 1, (5.0 + math.sqrt(29.0)) / 2.0),
+    (40, 2, 3.0 + math.sqrt(10.0)),
+]
+for D, h_true, eps in real_cases:
+    val = L1_tate_split(D)
+    h_num = math.sqrt(D) * val / (2.0 * math.log(eps))
+    print(f"D={D:4d}: L(1,chi)={val:.10f}, h_num={h_num:.10f}, h={h_true}")
+    assert abs(h_num - h_true) < 1e-11
+\end{pythoncode}
+  \textbf{说明}：所有 8 个虚二次判别式与 7 个实二次判别式的数值结果均在 $10^{-11}$ 精度内吻合精确类数（包括类数 $3$ 的 $D = -23$、类数 $1$ 的 Heegner 数 $D = -163$，以及类数 $2$ 的实二次域 $D = 40$），直接验证了 Dirichlet 解析类数公式与 Tate 论文拆分机制的一致性。
+\end{solution}

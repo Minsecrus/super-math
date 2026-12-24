@@ -1,0 +1,242 @@
+\section*{第~14 章\texorpdfstring{\quad}{ }高度机器、Mordell--Weil 下降与 Faltings 定理路线}
+
+\begin{solution}[\ref{ex:ch14-1}]
+\textbf{齐次缩放不变性。}设 $P = [x_0 : \cdots : x_n] \in \PP^n(K)$ 且 $\lambda \in K^\times$。按定义~\ref{def:ch14-weil-height}，对每个位 $v \in M_K$ 有 $\max_i |\lambda x_i|_v = |\lambda|_v \max_i |x_i|_v$，代入得
+\begin{align*}
+  h(\lambda P) &= \frac{1}{[K:\Q]} \sum_{v \in M_K} n_v \ln\Bigl(|\lambda|_v \max_{0 \le i \le n} |x_i|_v\Bigr) \\
+  &= \frac{1}{[K:\Q]} \sum_{v \in M_K} n_v \ln|\lambda|_v + h(P) = h(P),
+\end{align*}
+其中最后一步直接用了乘积公式 \eqref{eq:ch14-product-formula}（$\sum_{v \in M_K} n_v \ln|\lambda|_v = 0$）。
+
+\textbf{$K = \Q$ 上的 Northcott 有限性。}对任意 $P \in \PP^n(\Q)$，乘以公共分母并约去最大公因子后可选取本原整代表元 $(a_0, \dots, a_n) \in \Z^{n+1}$ 满足 $\gcd(a_0, \dots, a_n) = 1$（至多差整体符号 $\pm 1$）。于是对每个素数 $p$ 均有至少一个 $a_i$ 不被 $p$ 整除，故 $\max_i |a_i|_p = 1$，而无穷位给出 $\max_i |a_i|_\infty = \max_i |a_i|$。从而
+\[
+  h(P) = \ln \max_{0 \le i \le n} |a_i| \le B \iff |a_i| \le e^B \quad (\forall i = 0, \dots, n).
+\]
+每个整数分量 $a_i$ 至多有 $2\lfloor e^B \rfloor + 1$ 种取值，故满足 $h(P) \le B$ 的有理点个数至多为 $(2\lfloor e^B \rfloor + 1)^{n+1} < \infty$。
+
+\textbf{向有界次数 $[\Q(P):\Q] \le D$ 的推广。}先令某一非零坐标 $x_r = 1$，则对每个 $i \neq r$ 均有 $[\Q(x_i):\Q] \le D$ 与 $h(x_i) \le h(P) \le B$。设 $x_i$ 的首一极小多项式为 $f(T) = \prod_{j=1}^d (T - \alpha_j) = T^d + \sum_{k=1}^d (-1)^k s_k T^{d-k} \in \Q[T]$（$d \le D$）。由基本对称多项式在无穷位的二项式系数估计 $\binom{d}{k} \le 2^d$ 及在有限位的超度量不等式，系数射影点 $P_f = [1 : -s_1 : \cdots : (-1)^d s_d] \in \PP^d(\Q)$ 满足 $H(P_f) \le (2 H(x_i))^d \le (2 e^B)^D$。由已证的 $\PP^d(\Q)$ 有限性，仅存在有限个此类多项式 $f$，从而每个坐标 $x_i$ 与整个点 $P$ 均只有有限种可能。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-2}]
+对 $E : y^2 = f(x) = x^3 - 43x + 166$，计算三次多项式判别式常数：
+\[
+  D = 4(-43)^3 + 27\cdot 166^2 = -318\,028 + 744\,012 = 425\,984 = 2^{15}\cdot 13.
+\]
+按 Nagell--Lutz 定理，任何非零有理挠点 $(x, y) \in E(\Q)_{\mathrm{tors}}$ 满足 $x, y \in \Z$ 且 $y = 0$ 或 $y^2 \mid 2^{15}\cdot 13$，故 $|y| \in \{0, 1, 2, 4, 8, 16, 32, 64, 128\}$。注意到对任意整数 $x$，$x^3 - 43x = x(x^2 - 43)$ 恒为偶数，故 $y^2 = x^3 - 43x + 166$ 必偶，首先排除 $|y| = 1$。逐一检验剩余 $8$ 个值：
+\begin{itemize}[leftmargin=1.6em]
+  \item $y = 0$：$x^3 - 43x + 166 \equiv x^3 - x + 1 \equiv 1 \pmod 3$，无整数根。
+  \item $|y| = 2, 4$：方程为 $x^3 - 43x + 162 = 0$ 与 $x^3 - 43x + 150 = 0$。对 $g_c(x) = x^3 - 43x + c$，极小值点在 $x_0 = \sqrt{43/3} \approx 3.79$ 处，极小值为 $c - \frac{86}{3}\sqrt{43/3} \approx c - 108.5 > 0$（对 $c = 162, 150$），故仅有一个负实根；检验 $g_{162}(-8) = -6 < 0 < g_{162}(-7) = 120$ 与 $g_{150}(-8) = -18 < 0 < g_{150}(-7) = 108$，均无整数根。
+  \item $|y| = 8$：$x^3 - 43x + 102 = (x - 3)(x^2 + 3x - 34) = 0$，二次因子判别式 $145$ 非平方，唯一整数根 $x = 3$，得候选点 $(3, \pm 8)$。
+  \item $|y| = 16$：$x^3 - 43x - 90 = (x + 5)(x^2 - 5x - 18) = 0$，二次因子判别式 $97$ 非平方，唯一整数根 $x = -5$，得候选点 $(-5, \pm 16)$。
+  \item $|y| = 32$：$x^3 - 43x - 858 = (x - 11)(x^2 + 11x + 78) = 0$，二次因子判别式 $-191 < 0$，唯一整数根 $x = 11$，得候选点 $(11, \pm 32)$。
+  \item $|y| = 64$：$g_{-3930}(x) = x^3 - 43x - 3930$ 在负半轴极大值 $< 0$，且 $g_{-3930}(16) = -522 < 0 < g_{-3930}(17) = 252$，无整数根。
+  \item $|y| = 128$：$g_{-16218}(25) = -1668 < 0 < g_{-16218}(26) = 240$，无整数根。
+\end{itemize}
+共得到 $6$ 个有限候选点。取 $P = (3, 8)$ 按弦切群律计算倍数：
+\begin{itemize}[leftmargin=1.6em]
+  \item $2P$：$\lambda = \frac{3\cdot 3^2 - 43}{2\cdot 8} = -1$，$x(2P) = 1 - 6 = -5$，$y(2P) = (-1)(3 - (-5)) - 8 = -16$，即 $2P = (-5, -16)$；
+  \item $3P = P + 2P$：$\lambda = \frac{-16 - 8}{-5 - 3} = 3$，$x(3P) = 9 - 3 - (-5) = 11$，$y(3P) = 3(3 - 11) - 8 = -32$，即 $3P = (11, -32)$；
+  \item $4P = 2(2P)$：$\lambda = \frac{3\cdot 25 - 43}{-32} = -1$，$x(4P) = 1 - (-10) = 11$，$y(4P) = (-1)(-5 - 11) - (-16) = 32$，即 $4P = (11, 32) = -3P$。
+\end{itemize}
+由此 $7P = 3P + 4P = O$，且 $5P = -2P = (-5, 16)$、$6P = -P = (3, -8)$ 恰好穷尽全部 $6$ 个非零候选点。因此 $E(\Q)_{\mathrm{tors}} = \langle (3, 8) \rangle \cong \Z/7\Z$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-3}]
+设 $P = (x, y) \in E(\Q)$ 满足 $2P \neq O$（故 $y \neq 0$，即 $x \neq 0$）。写出 $x = X/Z$，其中 $X, Z \in \Z$、$Z \ge 1$、$\gcd(X, Z) = 1$ 且 $X \neq 0$。记 $M \coloneqq \max(|X|, |Z|) = H_x(P) \ge 1$，并设
+\[
+  F(X, Z) \coloneqq (X^2 - Z^2)^2, \qquad G(X, Z) \coloneqq 4XZ(X^2 + Z^2),
+\]
+则 $x(2P) = F(X, Z)/G(X, Z)$，且记 $g \coloneqq \gcd(F(X, Z), G(X, Z))$ 后有 $H_x(2P) = \frac{1}{g}\max(|F(X, Z)|, |G(X, Z)|)$。
+
+\textbf{上界。}由 $|X|, |Z| \le M$，有 $|F(X, Z)| \le M^4$ 及 $|G(X, Z)| \le 4\cdot M\cdot M\cdot (2M^2) = 8M^4$，而 $g \ge 1$，故
+\[
+  H_x(2P) \le \max(|F|, |G|) \le 8 M^4 = 8 H_x(P)^4 \implies h_x(2P) - 4h_x(P) \le \ln 8.
+\]
+
+\textbf{精确公因子 $g$ 与下界。}先定 $g$：若奇素数 $p \mid F(X, Z)$，则 $p \mid (X^2 - Z^2)$；因 $\gcd(X, Z) = 1$，故 $p \nmid XZ$，且 $X^2 + Z^2 \equiv 2X^2 \not\equiv 0 \pmod p$，从而 $p \nmid G(X, Z)$。于是 $g$ 必为 $2$ 的幂。分奇偶讨论：
+\begin{itemize}[leftmargin=1.6em]
+  \item 若 $X, Z$ 一奇一偶，则 $X^2 - Z^2$ 为奇数，故 $g = 1$；
+  \item 若 $X, Z$ 同为奇数，则 $8 \mid (X^2 - Z^2) \implies 64 \mid F(X, Z)$，同时 $v_2(X) = v_2(Z) = 0$ 且 $X^2 + Z^2 \equiv 2 \pmod 4$，故 $v_2(G(X, Z)) = 2 + 1 = 3$，从而 $g = 8$（注意 $X = \pm Z$ 即 $x = \pm 1$ 不在 $E(\Q)$ 上，因 $\pm 2$ 非有理平方）。
+\end{itemize}
+因此对一切有效点恒有 $g \in \{1, 8\}$，特别地 $g \le 8$。再令 $t \coloneqq \min(|X|, |Z|)/M \in [0, 1]$，则
+\[
+  \frac{\max(|F(X, Z)|, |G(X, Z)|)}{M^4} = \max\bigl((1 - t^2)^2,\; 4t(1 + t^2)\bigr).
+\]
+分段估计：当 $t \in [0, 1/4]$ 时，$(1 - t^2)^2 \ge (15/16)^2 = \frac{225}{256}$；当 $t \in [1/4, 1]$ 时，$4t(1 + t^2) \ge 4\cdot\frac{1}{4}\cdot\frac{17}{16} = \frac{17}{16} > \frac{225}{256}$。故恒有 $\max(|F|, |G|) \ge \frac{225}{256} M^4$。除以 $g \le 8$ 立得
+\[
+  H_x(2P) \ge \frac{225}{2048} H_x(P)^4 \implies h_x(2P) - 4h_x(P) \ge -\ln\!\left(\frac{2048}{225}\right).
+\]
+
+\textbf{典范高度误差界。}记 $C \coloneqq \ln(2048/225) \approx 2.2085$（注意 $\ln 8 \approx 2.0794 < C$，且若 $2P = O$ 即 $P = (0, 0)$ 时亦有 $h_x(2P) = h_x(P) = 0$）。对任意 $P \in E(\Q)$，由定理~\ref{thm:ch14-neron-tate} 证明中的望远镜级数估计得 $|2\widehat{h}(P) - h_x(P)| \le \sum_{n=0}^\infty \frac{C}{4^{n+1}} = \frac{C}{3}$，即
+\[
+  \left|\widehat{h}(P) - \frac{1}{2} h_x(P)\right| \;\le\; \frac{1}{6}\ln\!\left(\frac{2048}{225}\right) \;<\; 0.3681.
+\]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-4}]
+\textbf{第一部分：确定 $E_1(\Q)$。}对 $E_1 : y^2 = x^3 - x = x(x-1)(x+1)$，先用 Nagell--Lutz 定理定挠子群：$D = 4(-1)^3 = -4$，故 $y \in \{0, \pm 1, \pm 2\}$。$y = 0$ 给出三点 $(0, 0), (\pm 1, 0)$；$x^3 - x = 1$ 与 $x^3 - x = 4$ 均无整数根（因 $x^3 - x = (x-1)x(x+1)$ 恒为 $6$ 的倍数，而 $1, 4$ 均不被 $6$ 整除）。故 $E_1(\Q)_{\mathrm{tors}} = E_1(\Q)[2] \cong (\Z/2\Z)^2$。
+
+再由命题~\ref{prop:ch14-complete-2-descent}（$S = \{\infty, 2\}$，$\Q(S,2) = \{\pm 1, \pm 2\}$），$E_1(\Q)[2]$ 在 $\delta$ 下的像为 $4$ 元子群 $H_0 = \{(1,1), (-1,-1), (1,2), (-1,-2)\}$。按例~\ref{ex:ch14-congruent-descent}(1)，$b_3 = \mathrm{sqfree}(b_1 b_2) > 0$ 的实位可解性筛去 $8$ 对元素（如 $(1,-1)$ 与 $(2,-1)$ 对应方程 $z_0^2 + b_1 z_1^2 + |b_3| z_3^2 = 0$ 在 $\R$ 上无非平凡解）；剩余唯一非平凡陪集代表元 $(b_1, b_2, b_3) = (2, 1, 2)$ 对应 $2z_1^2 - z_2^2 = z_0^2$ 与 $2(z_3^2 - z_1^2) = z_0^2$，已在例~\ref{ex:ch14-congruent-descent}(1) 中通过模 $8$ 分析证明无 $\Q_2$-解。于是 $\#\mathrm{Sel}^{(2)}(E_1/\Q) = 4$，由 \eqref{eq:ch14-selmer-exact} 得 $2^{r+2} = \#(E_1(\Q)/2E_1(\Q)) \le 4$，故 $r = 0$。从而 $E_1(\Q) = E_1(\Q)_{\mathrm{tors}} = \{O, (0,0), (1,0), (-1,0)\}$。
+
+\textbf{第二部分：推证 Fermat 方程 $x^4 - y^4 = z^2$ 无非平凡整数解。}反设存在非零整数 $x, y, z$ 使 $x^4 - y^4 = z^2$。两边同除以 $y^4$ 后令 $u \coloneqq (x/y)^2 > 0$、$v \coloneqq x z / y^3 \neq 0$，直接验证：
+\[
+  v^2 = \frac{x^2 z^2}{y^6} = \frac{x^2 (x^4 - y^4)}{y^6} = \left(\frac{x^2}{y^2}\right)^3 - \frac{x^2}{y^2} = u^3 - u.
+\]
+故 $(u, v) \in E_1(\Q)$ 是一个满足 $v \neq 0$ 的有理点，与已证的 $E_1(\Q)$ 中所有有限点均满足 $y = 0$ 矛盾。因此 $x^4 - y^4 = z^2$ 无满足 $xyz \neq 0$ 的整数解。特别地，若 $a^4 + b^4 = c^4$（$abc \neq 0$），则 $c^4 - a^4 = (b^2)^2$ 给出 $x^4 - y^4 = z^2$ 的非平凡解，矛盾，故 $x^4 + y^4 = z^4$ 亦无非平凡整数解。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-5}]
+按定理~\ref{thm:ch14-height-machine} 的构造，将 $h_L$ 先定义于极丰富线丛上，再线性延拓至整个 $\Pic$。分三步证明函子性 $h_{f^* L}(P) = h_L(f(P)) + O(1)$：
+
+\textbf{第一步（辅助引理：同一基点自由线丛的任意两组生成截面给出相差 $O(1)$ 的高度）。}设 $X$ 为光滑射影簇，$M \in \Pic(X)$ 为由全体截面生成的线丛。设 $s_0, \dots, s_m \in H^0(X, M)$ 与 $t_0, \dots, t_k \in H^0(X, M)$ 为两组无公共零点的整体截面，分别诱导态射 $\phi : X \to \PP^m$ 与 $\psi : X \to \PP^k$。任取 $X$ 的极丰富闭嵌入 $\iota : X \into \PP^N$，使 $M \cong \iota^* \OO(d)$（先取 $M$ 本身极丰富，或在嵌入后利用 Serre 消失定理对充分大 $r$ 乘以 $\OO(r)$）。更一般地，直接利用 $X$ 的仿射开覆盖与齐次化：令 $\mathcal{F} \coloneqq \OO_X$，将 $\phi$ 与 $\psi$ 合并为 $(\phi, \psi) : X \to \PP^m \times \PP^k$，在 $X$ 上局部比较 $s_i/t_j$。由于对任意给定 $j$，集合 $U_j \coloneqq \{t_j \neq 0\}$ 覆盖 $X$，考虑每个 $s_i$：在无公共零点的整体截面下，选取一个足够大的幂次 $r$ 使 $\OO_{\PP^m}(1)$ 与 $\OO_{\PP^k}(1)$ 在 $X$ 的固定射影嵌入 $X \subset \PP^N$ 上均由同次（设为 $d$ 次）齐次多项式组 $F_0, \dots, F_m$ 与 $G_0, \dots, G_k$ 表示且各无公共零点于 $X$。由命题~\ref{prop:ch14-morphism-height} 的 Hilbert 零点定理证明（在 $X$ 的齐次坐标环 $K[X_0,\dots,X_N]/I(X)$ 中，理想 $(F_0, \dots, F_m)$ 与 $(G_0, \dots, G_k)$ 均含齐次极大理想的高次幂），对一切 $P \in X(\Qbar)$ 同时有 $h(\phi(P)) = d\,h(\iota(P)) + O(1)$ 与 $h(\psi(P)) = d\,h(\iota(P)) + O(1)$，相减立得 $h(\phi(P)) = h(\psi(P)) + O(1)$。
+
+\textbf{第二步（$L$ 极丰富情形）。}设 $L \in \Pic(Y)$ 极丰富，选闭嵌入 $\iota_Y : Y \into \PP^m$ 使 $L \cong \iota_Y^* \OO_{\PP^m}(1)$，按定义 $h_L(Q) = h(\iota_Y(Q)) + O(1)$。令 $M \coloneqq f^* L = (\iota_Y \circ f)^* \OO_{\PP^m}(1)$，则 $M$ 在 $X$ 上基点自由。在 $X$ 上取极丰富线丛 $A$ 使 $M \otimes A$ 亦极丰富，由 Segre 嵌入 $\sigma : \PP^m \times \PP^r \into \PP^{(m+1)(r+1)-1}$（满足 $h(\sigma(u, v)) = h(u) + h(v)$），态射 $\sigma \circ (\iota_Y \circ f, \iota_A) : X \to \PP^{(m+1)(r+1)-1}$ 由 $M \otimes A$ 的无公共零点截面给出；由第一步引理，其高度与 $M \otimes A$ 的任意极丰富嵌入高度相差 $O(1)$：
+\[
+  h_{M \otimes A}(P) = h\bigl(\sigma(\iota_Y(f(P)), \iota_A(P))\bigr) + O(1) = h_L(f(P)) + h_A(P) + O(1).
+\]
+由 $h_M \coloneqq h_{M \otimes A} - h_A \bmod O(1)$，消去 $h_A(P)$ 立得 $h_M(P) = h_L(f(P)) + O(1)$。
+
+\textbf{第三步（一般 $L \in \Pic(Y)$ 情形）。}任取 $Y$ 上极丰富线丛 $L_1, L_2$ 使 $L \cong L_1 \otimes L_2^{-1}$。则 $f^* L \cong (f^* L_1) \otimes (f^* L_2)^{-1}$。对 $L_1, L_2$ 分别应用第二步并利用高度机器的可加性（定理~\ref{thm:ch14-height-machine}(3)）：
+\[
+  h_{f^* L}(P) = h_{f^* L_1}(P) - h_{f^* L_2}(P) + O(1)
+  = h_{L_1}(f(P)) - h_{L_2}(f(P)) + O(1)
+  = h_L(f(P)) + O(1),
+\]
+函子性得证。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch14-6}]
+自包含 Python 脚本如下：扫描 Mordell 曲线族 $E_k : y^2 = x^3 + k$（$|k| \le 20$）上的小高度有理点，用 Tate--Silverman 局部级数计算 N\'eron--Tate 配对矩阵与特征值（检测线性无关基与椭圆调节子 $R(E_k/\Q)$）：
+\begin{pythoncode}
+import math
+from decimal import Decimal, getcontext
+from fractions import Fraction
+import numpy as np
+
+getcontext().prec = 55
+
+def ec_add(P, Q, b):
+    if P is None or Q is None:
+        return Q if P is None else P
+    x1, y1 = P
+    x2, y2 = Q
+    if x1 == x2:
+        if y1 + y2 == 0:
+            return None
+        lam = (3 * x1 * x1) / (2 * y1)
+    else:
+        lam = (y2 - y1) / (x2 - x1)
+    x3 = lam * lam - x1 - x2
+    return (x3, lam * (x1 - x3) - y1)
+
+def prime_factors(n):
+    n, res, d = abs(n), set(), 2
+    while d * d <= n:
+        while n % d == 0:
+            res.add(d)
+            n //= d
+        d += 1
+    return sorted(res | ({n} if n > 1 else set()))
+
+def is_torsion(P, b):
+    Q = P
+    for _ in range(1, 7):  # Mordell torsion order divides 6
+        if Q is None:
+            return True
+        Q = ec_add(Q, P, b)
+    return False
+
+def canon_h_mordell(P, b, steps=24):
+    if P is None or is_torsion(P, b):
+        return 0.0
+    x = P[0]
+    h0 = 0.5 * math.log(max(abs(x.numerator), x.denominator))
+    X, Z = Decimal(x.numerator), Decimal(x.denominator)
+    m = max(abs(X), abs(Z))
+    X, Z, bD = X / m, Z / m, Decimal(b)
+    arch, w = Decimal(0), Decimal(1) / Decimal(4)
+    for _ in range(steps):
+        X2, Z2 = X * X, Z * Z
+        U = X2 * X2 - 8 * bD * X * Z2 * Z
+        V = 4 * Z * (X2 * X + bD * Z2 * Z)
+        R = max(abs(U), abs(V))
+        arch += w * R.ln()
+        X, Z, w = U / R, V / R, w / 4
+    D = 27 * b * b
+    nonarch = 0.0
+    for p in prime_factors(2 * D):
+        vpD, tmp = 0, 16 * D
+        while tmp % p == 0:
+            vpD, tmp = vpD + 1, tmp // p
+        mod = p ** ((steps + 4) * (2 * vpD + 6) + 20)
+        Xn, Zn, sp, wp = x.numerator % mod, x.denominator % mod, 0.0, 0.25
+        for _ in range(steps):
+            X2, Z2 = (Xn * Xn) % mod, (Zn * Zn) % mod
+            U = (X2 * X2 - 8 * b * Xn * Z2 * Zn) % mod
+            V = (4 * Zn * (X2 * Xn + b * Z2 * Zn)) % mod
+            k, ut, vt = 0, U, V
+            while ut % p == 0 and vt % p == 0:
+                ut, vt, k = ut // p, vt // p, k + 1
+            if k:
+                sp -= wp * k
+                pk = p ** k
+                Xn, Zn = (U // pk) % mod, (V // pk) % mod
+            else:
+                Xn, Zn = U, V
+            wp *= 0.25
+        nonarch += sp * math.log(p)
+    return h0 + 0.5 * (float(arch) + nonarch)
+
+def nt_pair(P, Q, b):
+    return 0.5 * (canon_h_mordell(ec_add(P, Q, b), b) - canon_h_mordell(P, b) - canon_h_mordell(Q, b))
+
+def find_nontorsion(k, max_u=120, max_d=4):
+    pts, seen = [], set()
+    for d in range(1, max_d + 1):
+        d2, d6 = d * d, d ** 6
+        for u in range(-max_u, max_u + 1):
+            if math.gcd(abs(u), d) != 1:
+                continue
+            val = u ** 3 + k * d6
+            if val > 0:
+                s = math.isqrt(val)
+                if s * s == val and Fraction(u, d2) not in seen:
+                    seen.add(Fraction(u, d2))
+                    P = (Fraction(u, d2), Fraction(s, d ** 3))
+                    if not is_torsion(P, k):
+                        pts.append(P)
+    return sorted(pts, key=lambda P: canon_h_mordell(P, k))
+
+def independent_basis(pts, k, tol=1e-6):
+    basis = []
+    for P in pts:
+        cand = basis + [P]
+        G = np.array([[nt_pair(a, b, k) for b in cand] for a in cand])
+        if np.min(np.linalg.eigvalsh(G)) > tol:
+            basis = cand
+    if not basis:
+        return [], 1.0
+    G = np.array([[nt_pair(a, b, k) for b in basis] for a in basis])
+    return basis, float(np.linalg.det(G))
+
+rank2_ks = []
+for k in range(-20, 21):
+    if k == 0:
+        continue
+    basis, reg = independent_basis(find_nontorsion(k)[:8], k)
+    if len(basis) >= 2:
+        rank2_ks.append(k)
+        print(f"k={k:3d}: rank>={len(basis)}, R={reg:.6f}, basis={[(str(P[0]), str(P[1])) for P in basis]}")
+
+assert {-11, 15, 17}.issubset(set(rank2_ks))
+
+# Verify linear dependence of (-2,3), (-1,4), (2,5) on Mordell curve k=17
+P1, P2, P3 = (Fraction(-2), Fraction(3)), (Fraction(-1), Fraction(4)), (Fraction(2), Fraction(5))
+G17 = np.array([[nt_pair(a, b, 17) for b in (P1, P2, P3)] for a in (P1, P2, P3)])
+det17 = float(np.linalg.det(G17))
+assert abs(det17) < 1e-10
+assert ec_add(ec_add(P1, P1, 17), P2, 17) == P3
+print(f"k=17 check: det(G3)={det17:.2e}, 2*(-2,3)+(-1,4)=(2,5)")
+\end{pythoncode}
+\textbf{说明}：程序对 $|k| \le 20$ 内搜索到的非挠有理点逐一装配 Gram 矩阵，按最小特征值正定判据提取线性无关基，确认 $k \in \{-11, 15, 17\}$ 均具有秩 $\ge 2$（其中最小高度基对应的椭圆调节子分别为 $R(E_{-11}/\Q) \approx 0.9093$、$R(E_{15}/\Q) \approx 0.9407$、$R(E_{17}/\Q) \approx 0.0876$），并对 $k = 17$ 上三点 $(-2,3), (-1,4), (2,5)$ 检测到 $3 \times 3$ Gram 行列式为零（精确对应群关系 $2(-2,3) + (-1,4) = (2,5)$）。
+\end{solution}

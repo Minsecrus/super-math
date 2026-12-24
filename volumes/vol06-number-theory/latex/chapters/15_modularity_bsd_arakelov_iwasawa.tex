@@ -1,41 +1,583 @@
 % ============================================================================
-% 15_modularity_bsd_arakelov_iwasawa.tex — 第 15 章 模性、BSD、Arakelov 与 Iwasawa（骨架）
-% 参考归档：greenberg_iwasawa_ec.pdf, chambert_loir_arakelov.pdf
+% 15_modularity_bsd_arakelov_iwasawa.tex — 第 15 章 模性定理、BSD 猜想、Arakelov 几何与 Iwasawa 理论
 % ============================================================================
 \chapter{模性定理、BSD 猜想、Arakelov 几何与 Iwasawa 理论}\label{ch:15}
 
 \begin{intuition}[连接椭圆曲线算术不变量、模形式解析函数与阿基米德交截理论]
-  本章将算术几何推向现代巅峰：以 Mazur 形变环与 Taylor--Wiles $R = \mathbb{T}$ 补丁法勾勒模性提升与费马大定理主干；完整陈述 BSD 猜想并梳理 Gross--Zagier 高度--导数公式与 Kolyvagin Euler 系统证得解析秩 $\le 1$ 情形；建立 Arakelov 算术交截理论（阿基米德位 Green 函数 + 有限位纤维交数，为第~19 章 ATG 筑基）；最后以 Greenberg 讲义展开椭圆曲线与分圆域 Iwasawa 理论与主猜想。待补齐完整证明、Python 镜像与 6 道分层习题及解答。
+  本章将第~3 章与第~14 章的椭圆曲线与高度理论推向现代算术几何的四条主干，分别在 Galois 表示、解析 $L$-函数、阿基米德交截与分圆塔上建立定量桥梁：
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{模性提升与费马大定理}：借助 Mazur 泛形变环 $R$ 与 Hecke 代数 $\mathbb{T}$，以 Wiles 数值判准与 Taylor--Wiles 辅助素数补丁法证明 $R \iso \mathbb{T}$，再联合 Langlands--Tunnell 基例、Frey--Hellegouarch 曲线与 Ribet 降水平定理收束费马大定理；
+    \item \textbf{BSD 猜想与 Euler 系统}：精确表述 Birch--Swinnerton-Dyer（BSD）定量公式与局部 Tamagawa 因子，通过 Heegner 点、Gross--Zagier 高度--导数公式与 Kolyvagin 上同调 Euler 系统证明解析秩 $\le 1$ 时的秩等式与 $\mathrm{III}$ 有限性；
+    \item \textbf{Arakelov 几何与算术交截}：以无穷位 Hermite 度量与容许 Green 函数完备化算术曲面，建立对称双线性算术交截、算术 Riemann--Roch 与算术 Hodge 指标定理，为第~19 章算术张量几何提供度规框架；
+    \item \textbf{Iwasawa 理论与主猜想}：在分圆 $\Z_p$-扩张塔上用 Iwasawa 代数 $\Lambda = \Z_p[[T]]$ 刻画类群增长公式 $|A_n| = p^{\mu p^n + \lambda n + \nu}$，并阐明分圆与良常约化椭圆曲线的 Iwasawa 主猜想及其计算镜像。
+  \end{enumerate}
 \end{intuition}
 
+% ============================================================================
 \section{Galois 形变、\texorpdfstring{$R=\mathbb{T}$}{R=T} 模性提升与费马大定理}\label{sec:ch15-modularity}
-\begin{itemize}[leftmargin=1.6em]
-  \item TODO：Mazur 泛形变环 $R$（极小/半稳定条件）、Hecke 代数 $\mathbb{T}$ 与泛模提升同态 $R \twoheadrightarrow \mathbb{T}$。
-  \item TODO：Wiles 数值判准（$\eta$-不变量与 K\"ahler 微分）、Taylor--Wiles 辅助素数补丁法（Patching）证 $R \cong \mathbb{T}$；Langlands--Tunnell 可解 $A_4$ 模性基例与 Frey--Hellegouarch 曲线 + Ribet 降水平定理收束费马大定理（FLT）。
-  \item TODO：Serre 模性猜想（Khare--Wintenberger）与 Sato--Tate 猜想（Taylor 等）概述。
-\end{itemize}
+% ============================================================================
 
-\section{BSD 猜想、Gross--Zagier 与 Kolyvagin Euler 系统}\label{sec:ch15-bsd}
-\begin{itemize}[leftmargin=1.6em]
-  \item TODO：Birch--Swinnerton-Dyer（BSD）完整精确定量公式（首项 $\frac{L^{(r)}(E,1)}{r!} = \frac{\Omega_E \cdot \mathrm{Reg}_E \cdot \prod_p c_p \cdot |\mathrm{III}|}{|E(\Q)_{\mathrm{tors}}|^2}$）与 Tate--N\'eron 局部 Tamagawa 因子计算。
-  \item TODO：Heegner 点构造（模参数化 $X_0(N) \to E$ 与复乘点迹）、Gross--Zagier 公式 $L'(E/K, 1) = c \cdot \widehat{h}(P_K)$ 与 Kolyvagin 上同调 Euler 系统（一举证明解析秩 $r_{\mathrm{an}} \in \{0, 1\} \implies r_{\mathrm{alg}} = r_{\mathrm{an}}$ 且 $|\mathrm{III}| < \infty$）。
-  \item TODO：Bhargava--Shankar 平均秩上界（$\le 0.885$）与正比例椭圆曲线满足 BSD 概览。
-\end{itemize}
+承接第~3 章，设 $E/\Q$ 为导子 $N$ 的椭圆曲线，$p$ 为奇素数，$S$ 为包含 $p$ 与 $N$ 全部素因子的有限素数集，$G_{\Q, S} \coloneqq \Gal(\Q_S/\Q)$ 为在 $S$ 外非分歧的最大扩张的 Galois 群。$E$ 的 $p$-进 Tate 模 $T_p E \iso \Z_p^2$ 诱导连续表示 $\rho_{E,p}\colon G_{\Q,S} \to \GL_2(\Z_p)$，其模 $p$ 约化 $\bar\rho_{E,p}\colon G_{\Q,S} \to \GL_2(\F_p)$ 称为\term{剩余表示}（residual representation）。由 Weil 配对，$\det\rho_{E,p} = \chi_p$（$p$-进分圆特征），特别对复共轭 $c \in G_{\Q,S}$ 有 $\det\bar\rho_{E,p}(c) = -1$，即 $\bar\rho_{E,p}$ 是\textbf{奇表示}。证明 $E$ 为模曲线等价于证明 $\rho_{E,p}$ 源自权 $2$ 尖点新形式；模性提升纲领的核心策略是从已知模性的剩余表示 $\bar\rho$ 出发，将模性沿局部完备环逐层“提升”至全体满足局部条件的 $p$-进形变。
 
-\section{Arakelov 几何与算术交截}\label{sec:ch15-arakelov}
-\begin{itemize}[leftmargin=1.6em]
-  \item TODO：算术曲线 $\operatorname{Spec}\mathcal{O}_K$ 的阿基米德完备化、Hermite 线丛、容许 Green 函数与 Arakelov 算术除子群 $\widehat{\mathrm{Pic}}(\mathcal{X})$。
-  \item TODO：算术交截配对（对称双线性）、算术 Riemann--Roch 定理（Faltings/Gillet--Soul\'e）、Hodge 指标定理与算术 Bogomolov--Miyaoka--Yau 猜想（直连第~19 章 ATG Arakelov 度规！）。
-\end{itemize}
+\subsection{Mazur 泛形变环与 Hecke 代数}
 
-\section{Iwasawa 理论与主猜想}\label{sec:ch15-iwasawa}
-\begin{itemize}[leftmargin=1.6em]
-  \item TODO：分圆 $\Z_p$-扩张 $K_\infty/K$、Iwasawa 代数 $\Lambda = \Z_p[[T]]$ 结构定理与 $\mu, \lambda, \nu$ 增长公式 $|A_n|_p = p^{\mu p^n + \lambda n + \nu}$。
-  \item TODO：Mazur--Wiles 分圆主猜想（特征理想 = Stickelberger/$p$-进 $L$-函数理想）与椭圆曲线良常约化 Selmer 群 Iwasawa 主猜想（Kato 整除性 + Skinner--Urban 逆整除）。
-\end{itemize}
+固定奇素数 $p$、有限扩张 $K/\Q_p$ 的整数环 $\OO$（极大理想为 $\varpi\OO$，剩余域 $k = \OO/\varpi\OO$ 为 $\F_p$ 的有限扩张），记 $\mathcal{C}_{\OO}$ 为带剩余域 $k$ 的完备局部 Noether $\OO$-代数范畴（态射为保持剩余域的局部 $\OO$-代数同态）。
 
-\section{代码镜像与习题规划（待补）}\label{sec:ch15-plan}
-\begin{itemize}[leftmargin=1.6em]
-  \item TODO（代码）：Python (NumPy/SciPy) (a) 对经典秩 0（11a1）、秩 1（37a1）、秩 2（389a1）椭圆曲线计算截断 $L(E, 1), L'(E, 1), L''(E, 1)$（Dokchitser 指数衰减级数），对照调节子/实周期/Tamagawa 乘积反推出 $|\mathrm{III}|$；(b) 计算 $p$-正则性/非正则素数（如 $p=37$）及 Bernoulli 数分子 $\bmod p$ 验证 Herbrand--Ribet/Iwasawa $\lambda$-不变量。
-  \item TODO（习题，对应 \texttt{\_sol\_15.tex}）：(1) 易：验证 $p=37$ 整除 $B_{32}$ 分子从而为最小非正则素数；(2) 易：计算 $E = 11a1$ 的 Tamagawa 因子与挠群阶（$5$）；(3) 中：验证 $37a1$ 的 $L(E, 1) = 0$ 并数值逼近 $L'(E,1)/\Omega_E \approx \widehat{h}((0,0))$；(4) 中：用 Weierstrass 预备定理证明 $\Z_p[[T]]$ 中任意非零元素可唯一分解为 $p^\mu \cdot \text{区分多项式} \cdot \text{单位}$；(5) 难：证明 Frey 曲线 $y^2 = x(x-a^p)(x+b^p)$ 在 $p\ge 5$ 时半稳定且模 $p$ 判别式为 $p$-次幂乘 $16$；(6) 编：验证 $p \le 100$ 下非正则素数 $(37, 59, 67)$ 与 $\Z[\zeta_p]$ 类群 $p$-部分指标。
-\end{itemize}
+\begin{definition}[Galois 形变函子与 Mazur 泛形变环]\label{def:ch15-deformation}\idxtarget{idx:ch15-deformation-ring}
+  设连续剩余表示 $\bar\rho\colon G_{\Q,S} \to \GL_2(k)$ 绝对不可约（即 $\End_{k[G_{\Q,S}]}(\bar\rho) = k$）。对 $A \in \mathcal{C}_{\OO}$，称连续同态 $\rho\colon G_{\Q,S} \to \GL_2(A)$ 为 $\bar\rho$ 的一个\term{提升}（lifting），若 $\rho \bmod \fm_A = \bar\rho$。两个提升 $\rho_1, \rho_2$ 称为\term{严格等价}（strictly equivalent），若存在矩阵 $M \in \ker(\GL_2(A) \to \GL_2(k))$ 使 $\rho_1 = M \rho_2 M^{-1}$。一个严格等价类称为 $\bar\rho$ 到 $A$ 的\term{形变}（deformation）。
+
+  对给定局部条件族 $\mathcal{D} = \{\mathcal{D}_v\}_{v \in S}$（例如固定行列式 $\det\rho = \chi_p$、在 $p$ 处有限平坦或寻常、在 $q \in S\setminus\{p\}$ 处满足半稳定/极小分歧条件），定义形变函子 $\mathrm{Def}_{\mathcal{D}}\colon \mathcal{C}_{\OO} \to \Set$ 将 $A$ 映为满足 $\mathcal{D}$ 的形变集合。由 Schlessinger 判准，当 $\bar\rho$ 绝对不可约且 $\mathcal{D}_v$ 可表时，$\mathrm{Def}_{\mathcal{D}}$ 由唯一的完备局部 Noether $\OO$-代数 $R_{\mathcal{D}} \in \mathcal{C}_{\OO}$ 与\term{泛形变}（universal deformation）$\rho_{\mathcal{D}}^{\mathrm{univ}}\colon G_{\Q,S} \to \GL_2(R_{\mathcal{D}})$ 所表出，称 $R_{\mathcal{D}}$ 为 \term{Mazur 泛形变环}（universal deformation ring）。
+\end{definition}
+
+形变理论的无穷小结构由 Galois 上同调（卷四·第~6 章）完全控制。取对偶数环 $k[\varepsilon]/(\varepsilon^2)$，任何到 $k[\varepsilon]$ 的提升皆写作 $\rho(g) = (1 + \varepsilon c(g))\bar\rho(g)$，其中 $c\colon G_{\Q,S} \to \operatorname{ad}\bar\rho = \End_k(\bar\rho)$ 为连续 $1$-上循环；固定行列式将 $c$ 限制在无迹子模 $\operatorname{ad}^0\bar\rho \subset \operatorname{ad}\bar\rho$ 内，而严格等价恰好模去 $1$-上边缘。于是 Zariski 切空间同构于带局部条件 $\mathcal{D}$ 的伴随 Selmer 群：
+\begin{equation}\label{eq:ch15-tangent}
+  \Hom_{\mathcal{C}_{\OO}}\!\bigl(R_{\mathcal{D}},\, k[\varepsilon]\bigr)
+  \iso \bigl(\fm_{R_{\mathcal{D}}}/(\varpi, \fm_{R_{\mathcal{D}}}^2)\bigr)^\vee
+  \iso H^1_{\mathcal{D}}\!\bigl(G_{\Q,S},\, \operatorname{ad}^0\bar\rho\bigr).
+\end{equation}
+
+现在转向模形式一侧。设 $\bar\rho$ 是\textbf{模的}（即源自水平 $N(\bar\rho)$ 的权 $2$ 尖点本征形式 $f_0$ 模 $\varpi$）。对给定半稳定分歧集合 $\Sigma \supseteq S$，令 $\mathbb{T}_{\mathcal{D}}$ 为作用在相应水平 $N_\Sigma$、权 $2$ 尖点形式空间上的约化 $\OO$-系 Hecke 代数在对应于 $\bar\rho$ 的极大理想 $\fm$ 处的完备化。借助 Shimura--Deligne Galois 表示构造与 Eichler--Shimura 关系（$\tr\rho(\Frob_\ell) = T_\ell$，$\det\rho(\Frob_\ell) = \ell$，对 $\ell \nmid N_\Sigma p$），存在连续\term{模形变} $\rho_{\mathbb{T}}\colon G_{\Q,S} \to \GL_2(\mathbb{T}_{\mathcal{D}})$ 满足局部条件 $\mathcal{D}$。由 $R_{\mathcal{D}}$ 的泛性，唯一存在 $\mathcal{C}_{\OO}$ 中的态射
+\begin{equation}\label{eq:ch15-r-to-t}
+  \varphi_{\mathcal{D}}\colon R_{\mathcal{D}} \longrightarrow \mathbb{T}_{\mathcal{D}},
+  \qquad \varphi_{\mathcal{D}} \circ \rho_{\mathcal{D}}^{\mathrm{univ}} \sim \rho_{\mathbb{T}}.
+\end{equation}
+由于 $\mathbb{T}_{\mathcal{D}}$ 由全部良素数处的 Hecke 算子 $T_\ell = \tr\rho_{\mathbb{T}}(\Frob_\ell)$ 拓扑生成，且 $\tr\rho_{\mathcal{D}}^{\mathrm{univ}}(\Frob_\ell) \in R_{\mathcal{D}}$，态射 $\varphi_{\mathcal{D}}$ 自动是\textbf{满射}。于是，“每个满足 $\mathcal{D}$ 的 $p$-进形变皆模”这一算术断言便转化为交换代数命题：满同态 $\varphi_{\mathcal{D}}\colon R_{\mathcal{D}} \onto \mathbb{T}_{\mathcal{D}}$ 是\textbf{同构}。
+
+\subsection{Wiles 数值判准与 Taylor--Wiles 补丁法}
+
+为检验 $\varphi\colon R \onto \mathbb{T}$ 是否同构，Wiles 建立了一条纯交换代数的数值判准，将环同构归结为余切空间大小与同余模大小的不等式；而为在“极小分歧”情形验证此不等式（或直接证 $R \iso \mathbb{T}$），Taylor--Wiles 发明了辅助素数补丁法。
+
+设 $\pi\colon \mathbb{T} \onto \OO$ 为对应于某个权 $2$ 新形式 $f$ 的增广同态，记 $\fp_{\mathbb{T}} \coloneqq \ker\pi$ 与 $\fp_R \coloneqq \ker(\pi\circ\varphi)$。定义\term{余切模} $\Phi_R \coloneqq \fp_R / \fp_R^2 \iso \Omega_{R/\OO} \otimes_R \OO$ 与\term{同余理想} $\eta_{\mathbb{T}} \coloneqq \pi\bigl(\mathrm{Ann}_{\mathbb{T}}(\fp_{\mathbb{T}})\bigr) \subseteq \OO$；后者度量新形式 $f$ 与同水平空间中其余新形式之间的同余深度。
+
+\begin{theorem}[Wiles 数值判准与 \texorpdfstring{$R=\mathbb{T}$}{R=T} 模性提升定理]\label{thm:ch15-r-equals-t}\idxtarget{idx:ch15-modularity-lifting}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{（Wiles--Lenstra 数值判准）} 设 $\varphi\colon R \onto \mathbb{T}$ 为 $\mathcal{C}_{\OO}$ 中满同态，$\pi\colon \mathbb{T} \onto \OO$ 为局部增广同态。假设 $\mathbb{T}$ 作为有限平坦 $\OO$-模是自由的，$\eta_{\mathbb{T}} \ne 0$，且 $|\Phi_R| \le |\OO/\eta_{\mathbb{T}}|$。则 $\varphi\colon R \iso \mathbb{T}$ 是同构，二者皆为完备局部完全交环，且等号 $|\Phi_R| = |\OO/\eta_{\mathbb{T}}|$ 成立。
+    \item \textbf{（半稳定模性提升定理）} 设 $p \ge 3$ 为奇素数，$\bar\rho\colon G_{\Q,S} \to \GL_2(k)$ 为奇的模剩余表示，其限制 $\bar\rho|_{G_{\Q(\sqrt{(-1)^{(p-1)/2}p})}}$ 绝对不可约。设 $\rho\colon G_{\Q,S} \to \GL_2(\OO)$ 为 $\bar\rho$ 的提升，满足 $\det\rho = \chi_p$，在 $p$ 处为半稳定（有限平坦或寻常）表示，且在每个 $q \in S\setminus\{p\}$ 处为半稳定。则对对应形变问题 $\mathcal{D}$ 有 $R_{\mathcal{D}} \iso \mathbb{T}_{\mathcal{D}}$，从而 $\rho$ 必源自某个权 $2$ 尖点新形式。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[证明要点]
+  (1) 先将 $R$ 替换为带 $g$ 个生成元的幂级数环商 $A = \OO[[X_1, \dots, X_g]]/I$，利用 Fitting 理想与 $\eta_{\mathbb{T}}$ 对 $\OO$-挠模长度的控制，证明对任意完备交环 $B$ 与满射 $R \onto \mathbb{T}$ 恒有 $|\Phi_R| \ge |\Phi_{\mathbb{T}}| \ge |\OO/\eta_{\mathbb{T}}|$；反过来当 $|\Phi_R| \le |\OO/\eta_{\mathbb{T}}|$ 时，诱导的切映射与 Fitting 理想长度同时取等，迫使 $\ker\varphi = 0$ 且 $I$ 由正则序列生成，故 $R \iso \mathbb{T}$ 为完全交环。
+
+  (2) 分“极小情形”与“一般半稳定情形”两步推进。
+
+  \textbf{第一步（Taylor--Wiles 补丁法证极小情形 $R_\varnothing \iso \mathbb{T}_\varnothing$）}：先限定形变问题 $\mathcal{D}_\varnothing$ 为不在任何额外素数处引入新分歧的极小问题。对每个正整数 $N \ge 1$，借助 Chebotarev 密度定理（第~10 章）选取大小为 $g$（与 $N$ 无关）的辅助素数集 $Q_N$，使每个 $q \in Q_N$ 满足 $q \equiv 1 \pmod{p^N}$ 且 $\bar\rho(\Frob_q)$ 拥有两个互异 $k$-特征值，且由 Poitou--Tate 全局对偶与局部 Euler 示性数公式精确消去对偶 Selmer 群 $H^1_{\mathcal{D}_\varnothing^*}(\Q, \operatorname{ad}^0\bar\rho(1))$，从而压低扩张形变环 $R_{Q_N}$ 的极小生成元个数至 $g$。在 $Q_N$ 处允许驯分歧使 $R_{Q_N}$ 与 $\mathbb{T}_{Q_N}$ 皆成为群环 $\OO[\Delta_{Q_N}]$（$\Delta_{Q_N} \iso (\Z/p^N\Z)^g$ 为 $\prod_{q \in Q_N}(\Z/q\Z)^\times$ 的 $p$-Sylow 商）上的代数，且模去增广理想 $\fa_{Q_N} \coloneqq \ker(\OO[\Delta_{Q_N}] \to \OO)$ 恰好分别降回 $R_\varnothing$ 与 $\mathbb{T}_\varnothing$：
+  \[
+    \begin{tikzcd}[column sep=2.2em, row sep=1.7em]
+      S_\infty = \OO{[[y_1,\dots,y_g]]} \ar[r] \ar[d, two heads]
+        & R_\infty \ar[r, two heads] \ar[d, two heads]
+        & \mathbb{T}_\infty \ar[d, two heads] \\
+      \OO[\Delta_{Q_N}] \ar[r] \ar[d, two heads]
+        & R_{Q_N} \ar[r, two heads, "{\varphi_{Q_N}}"] \ar[d, two heads]
+        & \mathbb{T}_{Q_N} \ar[d, two heads] \\
+      \OO \ar[r] & R_\varnothing \ar[r, two heads, "{\varphi_\varnothing}"] & \mathbb{T}_\varnothing
+    \end{tikzcd}
+  \]
+  在模形式一侧，相应模曲线上同调群 $M_{Q_N}$ 作为 $\OO[\Delta_{Q_N}]$-模是自由的（由 $\Gamma_1(q)$ 覆叠的无不动点作用导出）。令 $N \to \infty$，利用鸽巢抽屉原则（紧性）把有限商 $(R_{Q_N}, \mathbb{T}_{Q_N}, M_{Q_N})$ 沿对角子列“补丁”为极限对象 $(R_\infty, \mathbb{T}_\infty, M_\infty)$，其上 $R_\infty$ 是至多 $g$ 个变量生成的 $\OO$-代数（故有满射 $\OO[[x_1,\dots,x_g]] \onto R_\infty$，得 $\dim R_\infty \le g + 1$），而 $M_\infty$ 是非零有限自由 $S_\infty$-模（$\dim S_\infty = g + 1$）。于是 $\mathrm{depth}_{R_\infty}(M_\infty) \ge \mathrm{depth}_{S_\infty}(M_\infty) = g + 1 \ge \dim R_\infty$。由交换代数的 Auslander--Buchsbaum 公式，必有 $\dim R_\infty = g + 1$、$R_\infty \iso \OO[[x_1,\dots,x_g]]$ 为正则局部环，且 $M_\infty$ 在 $R_\infty$ 上自由。由于 $R_\infty$ 经 $\mathbb{T}_\infty$ 忠实作用在自由模 $M_\infty$ 上，即得 $R_\infty \iso \mathbb{T}_\infty$。最后两侧同模去 $(y_1, \dots, y_g)$，立得极小情形同构 $R_\varnothing \iso \mathbb{T}_\varnothing$（且为完全交环）。
+
+  \textbf{第二步（水平提升与数值判准推至一般 $\Sigma$）}：放宽至有限半稳定素数集 $\Sigma$ 时，每增一个素数 $q \in \Sigma$，由局部 Galois 上同调计算可知 $|\Phi_{R_{\Sigma}}| / |\Phi_{R_\varnothing}| \le \prod_{q \in \Sigma} |(q^2 - 1)(\tr\rho(\Frob_q)^2 - (q+1)^2)|_p^{-1}$；另一方面，Ribet 水平提升定理与 Ihara 引理给出同余理想的精确增长 $|\OO/\eta_{\mathbb{T}_\Sigma}| / |\OO/\eta_{\mathbb{T}_\varnothing}|$ 至少达到同一乘积。由极小情形等式 $|\Phi_{R_\varnothing}| = |\OO/\eta_{\mathbb{T}_\varnothing}|$ 推出 $|\Phi_{R_\Sigma}| \le |\OO/\eta_{\mathbb{T}_\Sigma}|$，再调用 (1) 便完成全部半稳定情形的 $R_\Sigma \iso \mathbb{T}_\Sigma$。
+\end{proof}
+
+\subsection{费马大定理、Serre 猜想与 Sato--Tate 猜想}
+
+欲将定理~\ref{thm:ch15-r-equals-t} 运用于椭圆曲线 $E/\Q$，尚需确认初始剩余表示 $\bar\rho_{E,p}$ 自身是模的。当 $p = 3$ 时，射影群 $\PGL_2(\F_3) \iso S_4$ 是可解群，并且 $\GL_2(\F_3)$ 可忠实嵌入 $\GL_2(\C)$（提升为八面体复表示）。\textbf{Langlands--Tunnell 定理}（基于循环基变换与 $A_4/S_4$ 可解自守诱导）证明了任意奇不可约复表示 $\rho\colon G_\Q \to \GL_2(\C)$（若射影像为 $A_4$ 或 $S_4$）均源自权 $1$ 尖点本征形式；将其与权 $1$ Eisenstein 级数模 $3$ 相乘即提升为权 $2$ 模形式，从而保证一切奇不可约 $\bar\rho\colon G_\Q \to \GL_2(\F_3)$ 皆为模的。
+
+\begin{theorem}[模性定理、降水平定理与费马大定理]\label{thm:ch15-flt}\idxtarget{idx:ch15-ribets-theorem}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{（模性定理）} $\Q$ 上每条半稳定椭圆曲线 $E$ 均为模曲线（即存在导子 $N = N(E)$ 的权 $2$ 尖点新形式 $f \in S_2(\Gamma_0(N))$ 使 $L(E, s) = L(f, s)$）；进一步地，完全模性定理（移除了半稳定限制）对 $\Q$ 上全部椭圆曲线成立。
+    \item \textbf{（Ribet 降水平定理）} 设 $p \ge 3$ 为奇素数，$\bar\rho\colon G_\Q \to \GL_2(\F_p)$ 绝对不可约且源自水平 $Nq$（$q \nmid N$ 为素数）的权 $2$ 尖点新形式。若 $q \ne p$ 且 $\bar\rho$ 在 $q$ 处非分歧，或者 $q = p$ 且 $\bar\rho|_{G_{\Q_p}}$ 有限平坦，则 $\bar\rho$ 亦源自水平 $N$ 的权 $2$ 尖点新形式。
+    \item \textbf{（费马大定理）} 对任意整数 $n \ge 3$，不定方程 $x^n + y^n = z^n$ 不存在满足 $xyz \ne 0$ 的整数解。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  我们先简述 (1) 的 $3$--$5$ 切换机制，再由 (1) 与 (2) 严格导出 (3)。
+
+  对半稳定椭圆曲线 $E/\Q$，先检验 $\bar\rho_{E,3}$。若 $\bar\rho_{E,3}|_{G_{\Q(\sqrt{-3})}}$ 绝对不可约，则由 Langlands--Tunnell 定理知 $\bar\rho_{E,3}$ 模，直接由定理~\ref{thm:ch15-r-equals-t}(2) 推出 $\rho_{E,3}$ 从而 $E$ 模。若 $\bar\rho_{E,3}$ 可约（或诱导自 $\Q(\sqrt{-3})$），则 $\bar\rho_{E,5}$ 必不可约（否则 $E$ 经同源会有 $15$ 阶有理子群，与半稳定情形结合 Mazur 有理同源分类不符；仅有极少数例外可直接检验）。此时构造扭曲模曲线 $X_E(5)$（参数化满足 $E'[5] \iso E[5]$ 为带辛配对的 $G_\Q$-模的椭圆曲线 $E'$）；它亏格为 $0$ 且带有一个有理点 $[E]$，故 $X_E(5) \iso \PP^1_\Q$ 拥有稠密有理点。借 Hilbert 不可约性定理在 $X_E(5)(\Q)$ 中挑出半稳定曲线 $E'$，使 $\bar\rho_{E',3}$ 绝对不可约且 $\bar\rho_{E',5} \iso \bar\rho_{E,5}$。先对 $E'$ 用 $p=3$ 情形证得 $E'$ 模，故 $\bar\rho_{E',5} \iso \bar\rho_{E,5}$ 模，再对 $E$ 与 $p=5$ 调用定理~\ref{thm:ch15-r-equals-t}(2) 即得 $E$ 模。
+
+  现证 (3)：任意 $n \ge 3$ 必被 $4$ 或某个奇素数 $p \ge 3$ 整除；$n = 4$ 与 $n = 3$ 分别由 Fermat 无穷下降法（第~14 章）与 Euler 在 $\Z[\zeta_3]$ 中的唯一分解证毕，故只需设 $n = p \ge 5$ 为奇素数。反设存在两两互素的非零整数 $a, b, c$ 满足 $a^p + b^p + c^p = 0$。三数中恰有一偶数，适当重排并变号使 $2 \mid b$ 且 $a \equiv -1 \pmod 4$。构造 \term{Frey--Hellegouarch 曲线}（Frey--Hellegouarch curve）
+  \[
+    E_{a,b,c}\colon\; y^2 = x(x - a^p)(x + b^p).
+  \]
+  由习题~\ref{ex:ch15-5}，经变换 $x = 4X,\ y = 8Y + 4X$ 得到全局极小整模型，其不变量为 $c_4 = a^{2p} + a^p b^p + b^{2p}$ 与 $\Delta_{\min} = 2^{-8}(abc)^{2p}$，在一切素数 $q$ 处均有 $v_q(c_4) = 0$，故 $E_{a,b,c}$ 在全部素数处半稳定，导子 $N = \prod_{q \mid abc} q$ 无平方因子且为偶数。进一步地，因 $E_{a,b,c}$ 具有完全有理 $2$-挠且半稳定，由 Mazur 有理同源定理（$\Q$ 上半稳定椭圆曲线不存在 $p \ge 5$ 阶有理同源，否则产生满 $2p$ 阶同源或矛盾的局部挠结构）可证 $\bar\rho_{E,p}\colon G_\Q \to \GL_2(\F_p)$ 必绝对不可约。同时，对任意坏素数 $q \ne 2, p$，由于 $p \mid v_q(\Delta_{\min}) = 2p v_q(abc)$，由 Tate 曲线一致化知 $\bar\rho_{E,p}$ 在 $q$ 处非分歧；在 $q = p$ 处同理有限平坦。
+
+  依据 (1)，半稳定曲线 $E_{a,b,c}$ 模，故 $\bar\rho_{E,p}$ 源自水平 $N$ 的权 $2$ 新形式。反复对 $N$ 的每个奇素因子 $q \mid N$ 调用 Ribet 降水平定理 (2)，将水平逐步剥离至仅剩素因子 $2$，从而断言 $\bar\rho_{E,p}$ 源自 $S_2(\Gamma_0(2))$ 中的某个权 $2$ 尖点新形式。然而模曲线 $X_0(2)$ 亏格为 $0$，即 $\dim_\C S_2(\Gamma_0(2)) = 0$，不存在非零尖点形式，矛盾。故费马大定理成立。
+\end{proof}
+
+\begin{remark}[Serre 模性猜想与 Sato--Tate 猜想]\label{rem:ch15-serre-st}
+  $R = \mathbb{T}$ 补丁法催生了两项深远进展：(1) \textbf{Serre 模性猜想}（Khare--Wintenberger 证明）断言任意奇绝对不可约表示 $\bar\rho\colon G_\Q \to \GL_2(\overline{\F}_p)$ 皆源自精确预测的极小水平 $N(\bar\rho)$ 与权 $k(\bar\rho)$ 的尖点本征形式；其证明通过把 $\bar\rho$ 提升为特征零相容族、在多素数间切换并用模性提升与降水平对水平及权作双向归纳。(2) \textbf{Sato--Tate 猜想}（由 Taylor、Clozel、Harris、Barnet-Lamb、Geraghty 等完成）证明对 $\Q$（乃至全实域）上无复乘的椭圆曲线 $E$，归一化 Frobenius 迹 $\cos\theta_p \coloneqq a_p/(2\sqrt{p}) \in [-1, 1]$ 在 $\theta_p \in [0, \pi]$ 上按测度 $\frac{2}{\pi}\sin^2\theta\,\dd\theta$ 等分布；核心步骤是借助潜在自守性与高维 $\GL_n$ 补丁法确立全体对称幂 $L$-函数 $L(\Sym^m E, s)$ 在 $\operatorname{Re}(s) \ge 1$ 上的解析非零性。
+\end{remark}
+
+% ============================================================================
+\section{BSD 猜想、Gross--Zagier 公式与 Kolyvagin Euler 系统}\label{sec:ch15-bsd}
+% ============================================================================
+
+由模性定理，对 $\Q$ 上任意导子为 $N$ 的椭圆曲线 $E$，其 Hasse--Weil $L$-函数 $L(E, s) = \sum_{n=1}^\infty a_n n^{-s} = \prod_p L_p(p^{-s})^{-1}$（$\operatorname{Re}(s) > 3/2$）可延拓为整函数，且完备化函数 $\Lambda(E, s) \coloneqq (\sqrt{N}/(2\pi))^s \Gamma(s) L(E, s)$ 满足函数方程
+\begin{equation}\label{eq:ch15-func-eq}
+  \Lambda(E, s) = w_E\, \Lambda(E, 2 - s), \qquad w_E \in \{+1, -1\}.
+\end{equation}
+由此，中心点 $s = 1$ 处解析阶 $r_{\mathrm{an}} \coloneqq \ord_{s=1} L(E, s)$ 与函数方程符号满足奇偶关系 $(-1)^{r_{\mathrm{an}}} = w_E$。
+
+\subsection{Birch--Swinnerton-Dyer 精确定量猜想与局部 Tamagawa 因子}
+
+取 $E/\Q$ 的全局极小 Weierstrass 模型 $y^2 + a_1 xy + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6$，其全局极小不变微分为 $\omega_E \coloneqq \frac{\dd x}{2y + a_1 x + a_3}$。定义\term{实周期}（real period）为在整个实轨迹（包含全部连通分支）上的积分 $\Omega_E \coloneqq \int_{E(\R)} |\omega_E| = c_\infty \omega_+$，其中 $\omega_+ > 0$ 为单位连通分支 $E(\R)^0$ 的基本实周期，当 $\Delta < 0$ 时 $c_\infty = 1$，当 $\Delta > 0$ 时 $c_\infty = 2$。记第~14 章引入的 N\'eron--Tate 典范高度为 $\widehat{h}(P) \coloneqq \lim_{k\to\infty} 4^{-k} h(x(2^k P))$（二倍规范化，使对称双线性配对为 $\langle P, Q \rangle \coloneqq \frac{1}{2}(\widehat{h}(P+Q) - \widehat{h}(P) - \widehat{h}(Q))$ 且 $\langle P, P \rangle = \widehat{h}(P)$）。若 $P_1, \dots, P_r$ 为自由商群 $E(\Q)/E(\Q)_{\mathrm{tors}}$ 的一组 $\Z$-基（$r = r_{\mathrm{alg}} \coloneqq \rank_\Z E(\Q)$），定义\term{椭圆曲线调节子}（elliptic regulator）$\mathrm{Reg}_E \coloneqq \det(\langle P_i, P_j \rangle)_{1\le i,j\le r}$（$r = 0$ 时约定 $\mathrm{Reg}_E = 1$）。
+
+\begin{definition}[局部 Tamagawa 因子与 BSD 精确定量猜想]\label{def:ch15-bsd}\idxtarget{idx:ch15-bsd-conjecture}
+  对每个素数 $p$，记 $E^0(\Q_p) \subseteq E(\Q_p)$ 为模 $p$ 约化落入极小模型光滑轨迹上的点构成的子群，定义 $p$ 处的\term{局部 Tamagawa 因子}（Tamagawa number）为有限指数
+  \[
+    c_p \coloneqq \bigl[E(\Q_p) : E^0(\Q_p)\bigr] = \#\Phi_p(\F_p),
+  \]
+  其中 $\Phi_p$ 为 $E$ 的 N\'eron 模型在 $\F_p$ 上特殊纤维的连通分支群（良约化时 $c_p = 1$）。
+
+  \textbf{Birch--Swinnerton-Dyer（BSD）猜想}断言：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{（弱 BSD / 秩等式）} $r_{\mathrm{an}} = \ord_{s=1} L(E, s) = \rank_\Z E(\Q) = r_{\mathrm{alg}}$；
+    \item \textbf{（强 BSD / 首项精确定量公式）} Tate--Shafarevich 群 $\mathrm{III}(E/\Q)$ 有限，且 Taylor 展开首项系数满足
+    \begin{equation}\label{eq:ch15-bsd-formula}
+      \frac{L^{(r)}(E, 1)}{r!}
+      = \frac{\Omega_E \cdot \mathrm{Reg}_E \cdot \bigl(\prod_{p \mid N} c_p\bigr) \cdot |\mathrm{III}(E/\Q)|}{|E(\Q)_{\mathrm{tors}}|^2}.
+    \end{equation}
+  \end{enumerate}
+\end{definition}
+
+从测度论看，公式~\eqref{eq:ch15-bsd-formula} 具有清晰的局部--整体结构：在良素数 $p$ 处 $\int_{E(\Q_p)} |\omega_E|_p = \#\widetilde{E}(\F_p)/p = L_p(p^{-1})$，在坏素数处该积分恰为 $c_p \cdot \#\widetilde{E}^{\mathrm{ns}}(\F_p)/p = c_p L_p(p^{-1})$，故将 $L(E, s)$ 除以 $\Omega_E \prod_{p \mid N} c_p$ 恰是把所有局部 Tamagawa 体积归一，使余下的有理数纯由整体算术不变量 $\mathrm{Reg}_E$、$|\mathrm{III}|$ 与 $|E(\Q)_{\mathrm{tors}}|^2$ 决定。
+
+\begin{proposition}[Tate--N\'eron 局部 Tamagawa 因子与 Cassels 同源不变性]\label{prop:ch15-tamagawa}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 若极小模型在坏素数 $p$ 处具乘性约化（Kodaira 型 $\mathrm{I}_n$，$n = v_p(\Delta) \ge 1$）：当切线在 $\F_p$ 上分裂（\textbf{分裂乘性约化}，$a_p = +1$）时，分支群 $\Phi_p(\F_p) \iso \Z/n\Z$，故 $c_p = n$；当切线在 $\F_{p^2}$ 上方分裂（\textbf{非分裂乘性约化}，$a_p = -1$）时，$c_p = 2$（若 $2 \mid n$）或 $c_p = 1$（若 $2 \nmid n$）。加性约化（$a_p = 0$）时 $c_p \le 4$，具体为 $\mathrm{II}$ 型 $c_p = 1$、$\mathrm{III}$ 型 $c_p = 2$、$\mathrm{IV}$ 型 $c_p \in \{1, 3\}$、$\mathrm{I}_n^*$ 型 $c_p \in \{1, 2, 4\}$。
+    \item \textbf{（Cassels 同源不变性）} 若 $\psi\colon E_1 \to E_2$ 为 $\Q$-同源，则 $L(E_1, s) = L(E_2, s)$，且精确定量 BSD 公式~\eqref{eq:ch15-bsd-formula} 对 $E_1$ 成立当且仅当对 $E_2$ 成立。
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}[证明要点]
+  (1) 乘性约化情形由 Tate $p$-进曲线一致化直接读出：对分裂乘性约化，$E(\Q_p) \iso \Q_p^\times / q_E^{\Z}$ 且 $v_p(q_E) = n = v_p(\Delta)$；子群 $E^0(\Q_p)$ 对应单位群 $\Z_p^\times$，于是赋值映射诱导同构 $E(\Q_p)/E^0(\Q_p) \iso \Z/n\Z$，得 $c_p = n$。非分裂情形为未分歧二次扭曲，Galois 群 $\Gal(\Q_{p^2}/\Q_p)$ 在分支群 $\Z/n\Z$ 上以取负作用，不动点子群阶恰为 $\gcd(2, n)$。加性情形由 Tate 算法逐次爆破奇点读出分支群与 Frobenius 作用即可。
+
+  (2) 同源诱导 Tate 模有理同构 $V_\ell E_1 \iso V_\ell E_2$，故 $L$-函数相等且 $\rank E_1(\Q) = \rank E_2(\Q)$。设 $\hat\psi\colon E_2 \to E_1$ 为对偶同源。考察 $\psi$ 诱导的 Mordell--Weil 群、$\mathrm{III}$ 群与局部群上的正合列（蛇引理），再结合 Poitou--Tate 局部--整体对偶与微分拉回常数 $\psi^*\omega_{E_2} = \alpha \omega_{E_1}$，可证由 $\Omega_E \cdot \mathrm{Reg}_E \cdot \prod_p c_p \cdot |\mathrm{III}| / |E(\Q)_{\mathrm{tors}}|^2$ 构成的整体比值在同源下各项缩放因子精确相消，比值保持为 $1$。
+\end{proof}
+
+\begin{example}[导子 $11$ 同源族与秩 $0, 1, 2$ 典范曲线]\label{ex:ch15-bsd-curves}
+  考察三条经典极小曲线及一对 $5$-同源曲线的 BSD 数值结构（精确数值检验见第~\ref{sec:ch15-iwasawa} 节计算镜像）：
+  \begin{enumerate}[leftmargin=1.8em, label=(\arabic*)]
+    \item \textbf{导子 $11$ 同源族（秩 $0$）}：模曲线 $X_0(11)$ 对应曲线 $11\mathrm{a}1\colon y^2 + y = x^3 - x^2 - 10x - 20$，其 $\Delta = -11^5$（分裂乘性 $\mathrm{I}_5$），故 $c_{11} = 5$，$|E(\Q)_{\mathrm{tors}}| = 5$，$\Omega_{11\mathrm{a}1} \approx 1.269209$，且 $L(E, 1)/\Omega_{11\mathrm{a}1} = \frac{1}{5} = \frac{5 \cdot 1}{5^2}$。与其 $5$-同源的曲线 $11\mathrm{a}3\colon y^2 + y = x^3 - x^2$（第~3 章算例）则有 $\Delta = -11$（$\mathrm{I}_1$），故 $c_{11} = 1$、$|E(\Q)_{\mathrm{tors}}| = 5$、$\Omega_{11\mathrm{a}3} = 5\Omega_{11\mathrm{a}1} \approx 6.346047$，$L(E, 1)/\Omega_{11\mathrm{a}3} = \frac{1}{25} = \frac{1 \cdot 1}{5^2}$。两者单个因子 $\Omega_E, c_{11}$ 均改变 $5$ 倍，而 BSD 右端完全不变，直观见证 Cassels 同源不变性。
+    \item \textbf{最小秩 $1$ 曲线 $37\mathrm{a}1$}：$y^2 + y = x^3 - x$，$\Delta = 37$（非分裂乘性 $\mathrm{I}_1$，$a_{37} = -1$，$w_E = -1$），故 $c_{37} = 1$，$|E(\Q)_{\mathrm{tors}}| = 1$，$E(\Q) = \Z\cdot(0,0)$；实轨迹有两支（$\Omega_E \approx 5.986917$），$\widehat{h}((0,0)) \approx 0.05111141$，与 $L'(E, 1)/\Omega_E$ 吻合（给出 $|\mathrm{III}| = 1$）。
+    \item \textbf{最小秩 $2$ 曲线 $389\mathrm{a}1$}：$y^2 + y = x^3 + x^2 - 2x$，$\Delta = 389$（分裂乘性 $\mathrm{I}_1$，$a_{389} = +1$，$w_E = +1$），$c_{389} = 1$，$|E(\Q)_{\mathrm{tors}}| = 1$，生成元 $P_1 = (-1, 1)$ 与 $P_2 = (0, 0)$ 的调节子 $\mathrm{Reg}_E \approx 0.15246018$，实周期 $\Omega_E \approx 4.980425$，同样给出 $\frac{1}{2}L''(E, 1)/(\Omega_E \mathrm{Reg}_E) = 1$。
+  \end{enumerate}
+\end{example}
+
+\subsection{Heegner 点、Gross--Zagier 公式与 Kolyvagin Euler 系统}
+
+由模性定理，每条导子为 $N$ 的椭圆曲线 $E/\Q$ 皆容许非恒定\term{模参数化}（modular parametrization）$\phi\colon X_0(N) \to E$（取强 Weil 曲线使 $\phi$ 不经由非平凡同源分解）。选取判别式 $D < -4$ 的虚二次域 $K = \Q(\sqrt{D})$ 满足 \term{Heegner 条件}（Heegner hypothesis）：$N$ 的每个素因子均在 $K$ 中分裂。于是存在理想 $\mathcal{N} \subset \OO_K$ 使 $\OO_K/\mathcal{N} \iso \Z/N\Z$。对每个与 $N$ 互素的正整数 $n$，记 $\OO_n \coloneqq \Z + n\OO_K$ 为导子 $n$ 的序，令 $\mathcal{N}_n \coloneqq \mathcal{N} \cap \OO_n$，则复同源 $\C/\OO_n \to \C/\mathcal{N}_n^{-1}$ 具循环 $N$-核，从而定义模曲线上的复乘点 $x_n \in X_0(N)(H_n)$（由复乘类域论，该点定义在导子 $n$ 的环类域 $H_n/K$ 上）。经由模参数化得 $y_n \coloneqq \phi(x_n) \in E(H_n)$；特别地，当 $n = 1$（$H_1$ 为 $K$ 的 Hilbert 类域）时，作迹得 \term{Heegner 点}（Heegner point）
+\[
+  P_K \coloneqq \Tr_{H_1/K}(y_1) = \sum_{\sigma \in \Gal(H_1/K)} \sigma(y_1) \in E(K).
+\]
+在 $K$ 上基变换后的 $L$-函数按二次特征 $\chi_D$ 分解为 $L(E/K, s) = L(E/\Q, s)\, L(E^D/\Q, s)$，其中 $E^D$ 为 $E$ 的二次扭曲；由 Heegner 条件可算出函数方程符号 $w_{E/K} = -1$，故恒有 $L(E/K, 1) = 0$。
+
+\begin{theorem}[Gross--Zagier 高度--导数公式]\label{thm:ch15-gross-zagier}\idxtarget{idx:ch15-gross-zagier}
+  设 $E/\Q$ 导子为 $N$，$f \in S_2(\Gamma_0(N))$ 为对应规范化新形式，$\phi\colon X_0(N) \to E$ 为强模参数化（Manin 常数 $c_\phi \in \Z_{>0}$），虚二次域 $K$（判别式 $D < -4$，$u_K \coloneqq |\OO_K^\times|/2 = 1$）满足 Heegner 条件。则
+  \begin{equation}\label{eq:ch15-gross-zagier}
+    L'(E/K, 1)
+    = \frac{8\pi^2 (f, f)_{\Gamma_0(N)}}{\sqrt{|D|}} \cdot \frac{\widehat{h}_K(P_K)}{\deg(\phi)\, c_\phi^2},
+  \end{equation}
+  其中 $(f, f)_{\Gamma_0(N)} = \iint_{\Gamma_0(N)\backslash\mathfrak{H}} |f(z)|^2\,\dd x\,\dd y$ 为 Petersson 内积，$\widehat{h}_K(P_K)$ 为 $K$ 上规范化 N\'eron--Tate 高度。特别地，$L'(E/K, 1) \ne 0$ 当且仅当 Heegner 点 $P_K \in E(K)$ 为无限阶点。
+\end{theorem}
+
+Gross--Zagier 公式的证明通过把等式两端都分解为全纯核函数（Poincar\'e 级数与 Rankin--Selberg 卷积）的 Fourier 系数，再与 Arakelov 算术曲面 $X_0(N)$ 上复乘除子的有限位交数（Gross 局部交数公式）和无穷位 Green 函数值逐项比对而得。将公式~\eqref{eq:ch15-gross-zagier} 与 Kolyvagin 的上同调 Euler 系统合流，便获得了 BSD 猜想迄今最强的无条件结果。
+
+\begin{theorem}[Kolyvagin Euler 系统与解析秩 \texorpdfstring{$\le 1$}{<=1} 的 BSD 定理]\label{thm:ch15-kolyvagin}\idxtarget{idx:ch15-kolyvagin-euler-system}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{（Kolyvagin 定理）} 若在满足 Heegner 条件的虚二次域 $K$ 上，Heegner 点 $P_K \in E(K)$ 具有无限阶，则 $\rank_\Z E(K) = 1$ 且 $|\mathrm{III}(E/K)| < \infty$。
+    \item \textbf{（解析秩 $\le 1$ 情形的 BSD）} 对 $\Q$ 上任意椭圆曲线 $E$，若 $r_{\mathrm{an}}(E/\Q) \in \{0, 1\}$，则必有 $r_{\mathrm{alg}}(E/\Q) = r_{\mathrm{an}}(E/\Q)$ 且 $|\mathrm{III}(E/\Q)| < \infty$。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[证明要点]
+  (1) 固定大素数幂 $M = p^k$，称不整除 $NDp$ 且在 $K$ 中惰性的素数 $\ell$ 为 \term{Kolyvagin 素数}，若 $M \mid (\ell + 1)$ 且 $M \mid a_\ell$。对无平方因子的 Kolyvagin 素数乘积 $n$，环类域塔 $H_n/H_1$ 具循环局部 Galois 群 $G_\ell \coloneqq \Gal(H_\ell/H_1) = \langle\sigma_\ell\rangle$（阶 $\ell+1$），且 Heegner 点满足 \term{Euler 系统相容关系}：
+  \[
+    \Tr_{H_{n\ell}/H_n}(y_{n\ell}) = a_\ell\, y_n,
+    \qquad y_{n\ell} \equiv \Frob_\lambda(y_n) \pmod{\lambda}
+  \]
+  （其中 $\lambda \mid \ell$ 为 $H_{n\ell}$ 中素理想）。定义 Kolyvagin 导数算子 $D_\ell \coloneqq \sum_{i=1}^\ell i\,\sigma_\ell^i \in \Z[G_\ell]$ 与 $D_n \coloneqq \prod_{\ell \mid n} D_\ell$。由 $(\sigma_\ell - 1) D_\ell = (\ell + 1) - \Tr_{G_\ell}$ 及 $M \mid (\ell + 1, a_\ell)$，易验证 $P_n \coloneqq \Tr_{H_n/K_n}(D_n y_n)$ 模 $M E(H_n)$ 在 $\Gal(H_n/K)$ 下不变（$K_n \subset H_n$ 对应 $\Gal(H_1/K)$ 的极大不动子域）。经 Kummer 序列与通胀--限制同构，每个 $P_n$ 诱导出全局上同调类 $c(n) \in H^1(K, E[M])$，它在 $\ell \nmid n$ 处局部落入 Kummer 像内，而在 $\ell \mid n$ 处的奇异投影由前一层 $c(n/\ell)$ 的局部值精确决定。
+
+  任取 Selmer 类 $s \in \mathrm{Sel}^{(M)}(E/K)$。由局部 Tate 对偶与类域论 Brauer 群互反律，对任意 $n$ 均有 $\sum_{v} \operatorname{inv}_v \langle s, c(n) \rangle_v = 0$，且仅 $v \mid n$ 处可非零。当 $P_K$ 无限阶时，$c(1) \ne 0$；借 Chebotarev 密度定理反复选取单个或成对 Kolyvagin 素数 $\ell$ 使 $s$ 在 $\ell$ 处的局部限制非退化，迫使所有与 $P_K$ 线性无关的 Selmer 类在互反律下逐层消零，从而在复共轭本征空间上压制 $\mathrm{Sel}^{(p^\infty)}(E/K)$ 的余秩至 $1$（并给出 $|\mathrm{III}(E/K)[p^\infty]|$ 由 $[E(K) : \Z P_K]$ 控制的一致上界，进而 $|\mathrm{III}(E/K)| < \infty$）。
+
+  (2) 利用非零二次扭曲存在性定理（Bump--Friedberg--Hoffstein 与 Murty--Murty）：当 $r_{\mathrm{an}}(E/\Q) = 0$（即 $L(E, 1) \ne 0$）时，存在满足 Heegner 条件的虚二次域 $K$ 使 $\ord_{s=1} L(E^D/\Q, s) = 1$；当 $r_{\mathrm{an}}(E/\Q) = 1$ 时，存在满足 Heegner 条件的 $K$ 使 $L(E^D/\Q, 1) \ne 0$。两种情形皆有 $L'(E/K, 1) \ne 0$。由定理~\ref{thm:ch15-gross-zagier} 知 $P_K$ 无限阶，由 (1) 知 $\rank E(K) = 1$ 且 $|\mathrm{III}(E/K)| < \infty$。最后按复共轭在 $E(K) \otimes \Q = (E(\Q)\otimes\Q) \oplus (E^D(\Q)\otimes\Q)$ 上的特征值 $\pm 1$（由 Atkin--Lehner 符号 $-w_E$ 决定 $P_K$ 落入哪一特征空间）拆解，即在 $r_{\mathrm{an}} = 0$ 时得 $\rank E(\Q) = 0$、在 $r_{\mathrm{an}} = 1$ 时得 $\rank E(\Q) = 1$，且 $|\mathrm{III}(E/\Q)| < \infty$。
+\end{proof}
+
+\begin{remark}[Bhargava--Shankar 平均秩上界与正比例 BSD]\label{rem:ch15-bhargava-shankar}
+  对解析秩 $r_{\mathrm{an}} \ge 2$ 尚无一般性无条件 BSD 定理，但算术统计方面取得重大突破。将全部有理椭圆曲线 $E_{A,B}\colon y^2 = x^3 + Ax + B$ 按朴素高度 $\max(4|A|^3, 27B^2)$ 排序，Bhargava 与 Shankar 借几何数论（第~7 章格点计数与轨道参数化）把 $n$-Selmer 群（$n = 2, 3, 4, 5$）等价类对应为二元四次型、三元三次型、一对四元二次型及 $5\times 5$ 反对称矩阵对的整轨道，精确算出平均阶 $\operatorname{Avg}_E |\mathrm{Sel}^{(n)}(E/\Q)| = \sigma_1(n)$（依次为 $3, 4, 5, 6$）。由 $|\mathrm{Sel}^{(5)}| \ge 5^{r_{\mathrm{alg}}}$ 及凹凸估计立得有理椭圆曲线平均代数秩严格小于 $0.885$；再结合 $p$-进 BSD 逆定理（Skinner 与张伟的 $p$-进 Gross--Zagier/Kolyvagin 逆定理），证得超过 $66\%$ 的正比例有理椭圆曲线满足 BSD 秩等式。
+\end{remark}
+
+% ============================================================================
+\section{Arakelov 几何与算术交截理论}\label{sec:ch15-arakelov}
+% ============================================================================
+
+在数域 $K$ 上，代数几何中的紧曲线模型对应 Dedekind 谱 $B \coloneqq \Spec \OO_K$，但非紧的仿射谱缺少“无穷远点”，致使主除子的有限位度数之和 $\sum_\fp v_\fp(f)\log\Nm(\fp)$ 不为零。Arakelov 的洞见是将 $K$ 的全部阿基米德嵌入 $\sigma\colon K \into \C$ 并入底空间构成完备算术曲线 $\overline{B}$，把每个代数线丛装备上无穷位光滑 Hermite 度量，从而把第~1 章的绝对值乘积公式升格为严密的算术交截理论。
+
+\subsection{算术曲线完备化、Hermite 线丛与算术除子群}
+
+\begin{definition}[Hermite 线丛、算术度数与算术 Picard 群]\label{def:ch15-arakelov-pic}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 设 $\mathcal{M}$ 为 $\Spec \OO_K$ 上的秩 $1$ 局部自由层（分式理想），为每个嵌入 $\sigma\colon K \into \C$ 赋予复共轭不变的 Hermite 范数 $\|\cdot\|_\sigma$ 于 $\mathcal{M}\otimes_{\OO_K,\sigma}\C$，称二元组 $\overline{\mathcal{M}} = (\mathcal{M}, \{\|\cdot\|_\sigma\})$ 为 \term{Hermite 线丛}（Hermitian line bundle）。任取非零截面 $s \in \mathcal{M}\setminus\{0\}$，定义其\term{算术度数}（arithmetic degree）为
+    \begin{equation}\label{eq:ch15-arith-deg}
+      \widehat{\deg}(\overline{\mathcal{M}})
+      \coloneqq \log\#(\mathcal{M}/\OO_K s)
+      - \sum_{\sigma\colon K \into \C} \log\|s\|_\sigma.
+    \end{equation}
+    若将 $s$ 换为 $a s$（$a \in K^\times$），由乘积公式 $\sum_\fp v_\fp(a)\log\Nm(\fp) + \sum_\sigma \log|\sigma(a)| = 0$，算术度数严格不依赖截面选取。
+    \item 设 $\pi\colon \mathcal{X} \to \Spec \OO_K$ 为射影平坦 $\OO_K$-概形（特别关注正则二维\term{算术曲面}）。赋予复解析空间 $\mathcal{X}(\C) = \bigsqcup_\sigma \mathcal{X}_\sigma(\C)$ 上带复共轭 $F_\infty$-不变光滑 Hermite 度量的线丛 $\overline{\mathcal{L}} = (\mathcal{L}, \|\cdot\|)$ 的等距同构类在张量积下构成\term{算术 Picard 群}（arithmetic Picard group）$\widehat{\Pic}(\mathcal{X})$，满足正合列
+    \begin{equation}\label{eq:ch15-pic-hat-exact}
+      \Gamma(\mathcal{X}, \OO_{\mathcal{X}}^\times)
+      \longrightarrow C^\infty(\mathcal{X}(\C), \R)^{F_\infty}
+      \longrightarrow \widehat{\Pic}(\mathcal{X})
+      \longrightarrow \Pic(\mathcal{X}) \longrightarrow 0,
+    \end{equation}
+    其中左态射送 $u \mapsto (-\log|u|_\sigma)_\sigma$，中间态射送 $\phi \mapsto (\OO_{\mathcal{X}}, e^{-\phi}|\cdot|)$，右态射遗忘度量。
+    \item 在亏格 $g \ge 1$ 的正则算术曲面 $\mathcal{X} \to \Spec \OO_K$ 上，对每个无穷位 $\sigma$ 固定\term{Arakelov 规范体积形式} $\mu_\sigma \coloneqq \frac{i}{2g}\sum_{j=1}^g \omega_j \wedge \bar\omega_j$（其中 $\{\omega_j\}$ 为 $H^0(\mathcal{X}_\sigma(\C), \Omega^1)$ 关于内积 $\frac{i}{2}\int \alpha\wedge\bar\beta$ 的规范正交基）。对任意除子 $D$，存在唯一的\term{容许 Green 函数}（admissible Green function）$g_{D,\sigma}\colon \mathcal{X}_\sigma(\C)\setminus\operatorname{supp}(D_\sigma) \to \R$，它在 $D_\sigma$ 处具 $-\log|z|^2$ 型对数奇点，满足流方程与归一化条件
+    \begin{equation}\label{eq:ch15-green}
+      \frac{\partial\bar\partial}{\pi i}\, g_{D,\sigma} + \delta_{D_\sigma}
+      = (\deg D_\sigma)\,\mu_\sigma,
+      \qquad \int_{\mathcal{X}_\sigma(\C)} g_{D,\sigma}\,\mu_\sigma = 0.
+    \end{equation}
+    带容许 Green 函数的对偶 $\widehat{D} = (D, \{g_{D,\sigma}\})$ 称为\term{容许 Arakelov 除子}，其与主算术除子 $\widehat{\divv}(f) \coloneqq (\divv(f), \{-\log|\sigma(f)|^2\})$ 之商构成容许算术类群 $\widehat{\Pic}_{\mathrm{Ar}}(\mathcal{X}) \subset \widehat{\Pic}(\mathcal{X})$。
+  \end{enumerate}
+\end{definition}
+
+\subsection{算术交截配对、算术 Riemann--Roch 与 Hodge 指标定理}
+
+\begin{theorem}[Arakelov 算术交截与高维 Gillet--Soul\'e 算术度数]\label{thm:ch15-arakelov-int}\idxtarget{idx:ch15-arakelov-intersection}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item 在正则算术曲面 $\mathcal{X} \to \Spec \OO_K$ 上，存在唯一的对称双线性配对 $\langle\cdot, \cdot\rangle\colon \widehat{\Pic}(\mathcal{X}) \times \widehat{\Pic}(\mathcal{X}) \to \R$，使任意两个无公共分支的算术除子 $\widehat{D}_1 = (D_1, g_1)$ 与 $\widehat{D}_2 = (D_2, g_2)$ 满足
+    \begin{equation}\label{eq:ch15-arakelov-pair}
+      \langle \widehat{D}_1, \widehat{D}_2 \rangle
+      = \sum_{\fp \in \Spec \OO_K} (D_1 \cdot D_2)_\fp \log\Nm(\fp)
+      + \frac{1}{2}\sum_{\sigma\colon K\into\C} g_{1,\sigma}(D_{2,\sigma}),
+    \end{equation}
+    其中 $(D_1 \cdot D_2)_\fp$ 为有限纤维上的经典局部交数，$g_{1,\sigma}(D_{2,\sigma})$ 为 $g_{1,\sigma}$ 在零维复循环 $D_{2,\sigma}$ 上的线性求值（对带垂直无穷位分量 $\alpha_\sigma \mathcal{X}_\sigma$ 的除子则补加 $\alpha_\sigma \deg(D_{2,\sigma})$）。
+    \item \textbf{（高维 Gillet--Soul\'e 递推算术度数）} 设 $\mathcal{X}$ 为 $n$ 维射影平坦 $\Z$-概形，$\overline{\mathcal{L}}_1, \dots, \overline{\mathcal{L}}_n \in \widehat{\Pic}(\mathcal{X})$。对 $0 \le d \le n$，存在唯一关于 $\overline{\mathcal{L}}_j$ 对称多重线性的映射 $\widehat{\deg}(\widehat{c}_1(\overline{\mathcal{L}}_1)\cdots\widehat{c}_1(\overline{\mathcal{L}}_d)\mid \cdot)\colon Z_d(\mathcal{X}) \to \R$，由零维闭点 $\widehat{\deg}(z) = \log\#\kappa(z)$ 与递推关系（对任意 $d$ 维整闭子概形 $Z$ 及 $\mathcal{L}_d^{\otimes m}|_Z$ 的非零有理截面 $s$）
+    \begin{align*}
+      m\,\widehat{\deg}\bigl(\widehat{c}_1(\overline{\mathcal{L}}_1)\cdots\widehat{c}_1(\overline{\mathcal{L}}_d)\mid Z\bigr)
+      &= \widehat{\deg}\bigl(\widehat{c}_1(\overline{\mathcal{L}}_1)\cdots\widehat{c}_1(\overline{\mathcal{L}}_{d-1})\mid \divv(s)\bigr) \\
+      &\quad + \int_{Z(\C)} (-\log\|s\|)\, c_1(\overline{\mathcal{L}}_1)\wedge\cdots\wedge c_1(\overline{\mathcal{L}}_{d-1})
+    \end{align*}
+    唯一确定（其中 $c_1(\overline{\mathcal{L}}) = \frac{\partial\bar\partial}{\pi i}(-\log\|s\|)$ 为曲率 $(1,1)$-形式）。特别地，对一般纤维上的 $d$ 维子簇 $Z_\Q \subset \mathcal{X}_\Q$（Zariski 闭包记为 $Z$），其\term{算术高度}
+    \[
+      h_{\overline{\mathcal{L}}}(Z_\Q)
+      \coloneqq \frac{\widehat{\deg}\bigl(\widehat{c}_1(\overline{\mathcal{L}})^{d+1}\mid Z\bigr)}{(d + 1)\,\deg_{\mathcal{L}_\Q}(Z_\Q)}
+    \]
+    在零维点处严格化为第~14 章 Weil 高度的精确代表元，并在 Abel 簇赋予平移不变曲率度量时严格化为 N\'eron--Tate 典范高度。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[证明要点]
+  核心在于验证配对~\eqref{eq:ch15-arakelov-pair} 对主算术除子 $\widehat{\divv}(f)$ 恒为零从而下降到 $\widehat{\Pic}(\mathcal{X})$。设 $D$ 为水平整曲线（即闭点 $P \in \mathcal{X}_K(\Qbar)$ 的 Zariski 闭包，设 $P \in \mathcal{X}_K(K)$ 简化记号），且 $f$ 在 $D$ 上无零极点。一方面，由有限位交数的局部定义，$(D \cdot \divv(f))_\fp = v_\fp(f(P))$；另一方面，无穷位处 $-\frac{1}{2}\log|\sigma(f(P))|^2 = -\log|\sigma(f(P))|$。两者相加恰为
+  \[
+    \sum_\fp v_\fp(f(P))\log\Nm(\fp) - \sum_\sigma \log|\sigma(f(P))| = 0,
+  \]
+  恰好由数域 $K$ 上的乘积公式精确抵消。若 $D$ 为垂直有限纤维分量 $F_\fp$，则有限位交数之和 $(F_\fp \cdot \divv(f))_\fp = 0$ 而无穷位无贡献；至于对称性，在复纤维上由 Green 恒等式结合流方程~\eqref{eq:ch15-green} 与归一化条件得 $g_{1,\sigma}(D_{2,\sigma}) = g_{2,\sigma}(D_{1,\sigma})$。高维递推的对称性与良定性类似，利用 Deligne 配对与 Poincar\'e--Lelong 方程 $\frac{\partial\bar\partial}{\pi i}(-\log\|s\|^2) = c_1(\overline{\mathcal{L}}) - \delta_{\divv(s)}$ 对维数 $d$ 归纳即得。
+\end{proof}
+
+\begin{example}[射影直线 $\PP^1_\Z$ 上 Fubini--Study 线丛的算术自交]\label{ex:ch15-arakelov-p1}
+  在 $\mathcal{X} = \PP^1_\Z$ 上为 $\OO(1)$ 赋予 Fubini--Study 度量：对线性型 $s_f = a_0 X_0 + a_1 X_1$，令 $\|s_f\|([x_0 : x_1]) \coloneqq |a_0 x_0 + a_1 x_1| / \sqrt{|x_0|^2 + |x_1|^2}$。取截面 $s = X_0$，其零除子为水平截面 $H_0 = \{[0 : 1]\} \iso \Spec\Z$。按定理~\ref{thm:ch15-arakelov-int}(2) 递推：在 $H_0$ 上取非零截面 $X_1$，其范数 $\|X_1\|([0:1]) = 1$ 且无有限素因子，故 $\widehat{\deg}(\overline{\OO}(1)|_{H_0}) = 0$。在仿射图卡 $z = x_1/x_0 \in \C$ 上，有 $-\log\|X_0\| = \frac{1}{2}\log(1 + |z|^2)$ 与曲率形式 $c_1(\overline{\OO}(1)) = \frac{i}{2\pi}\frac{\dd z \wedge \dd\bar z}{(1 + |z|^2)^2}$。化为极坐标算得
+  \[
+    \widehat{\deg}\bigl(\widehat{c}_1(\overline{\OO}(1))^2 \mid \PP^1_\Z\bigr)
+    = \int_0^\infty \frac{1}{2}\log(1 + r^2)\,\frac{2r\,\dd r}{(1 + r^2)^2}
+    = \frac{1}{2}\int_1^\infty \frac{\log u}{u^2}\,\dd u = \frac{1}{2}.
+  \]
+  由此立得 $\PP^1_\Q$ 的 Fubini--Study 算术高度 $h_{\overline{\OO}(1)}(\PP^1_\Q) = \frac{1}{2 \cdot 1}\cdot\frac{1}{2} = \frac{1}{4}$；而对既约有理点 $P = [a : b] \in \PP^1(\Q)$（$\gcd(a,b)=1$），其闭包算术度数恰为 $\widehat{\deg}(\overline{\OO}(1)|_{\overline{P}}) = \frac{1}{2}\log(a^2 + b^2)$，严格等于欧氏 $L^2$-对数高度。
+\end{example}
+
+\begin{theorem}[算术 Riemann--Roch、算术 Hodge 指标定理与算术 Miyaoka--Yau 猜想]\label{thm:ch15-arr-hodge}\idxtarget{idx:ch15-arithmetic-riemann-roch}
+  设 $\pi\colon \mathcal{X} \to \Spec \OO_K$ 为亏格 $g \ge 1$ 的半稳定正则算术曲面，相对对偶化层 $\omega_{\mathcal{X}/\OO_K}$ 配以容许 Arakelov 度量。对容许 Hermite 线丛 $\overline{\mathcal{L}}$，定义其\term{算术 Euler 示性数} $\chi_{\mathrm{Ar}}(\overline{\mathcal{L}}) \coloneqq \widehat{\deg}(\det R\pi_*\overline{\mathcal{L}})$（行列式上同调配 Quillen 解析挠率度量，记 Faltings 局部奇异与解析不变量分别为 $\delta_{\mathrm{fin}}(\mathcal{X})$ 与 $\delta_\infty(\mathcal{X})$）。则：
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{（Faltings 算术 Riemann--Roch 与 Noether 公式）}
+    \begin{align*}
+      \chi_{\mathrm{Ar}}(\overline{\mathcal{L}})
+      &= \frac{1}{2}\bigl\langle \overline{\mathcal{L}},\, \overline{\mathcal{L}} \otimes \overline{\omega}_{\mathcal{X}/\OO_K}^{-1} \bigr\rangle
+      + \chi_{\mathrm{Ar}}(\overline{\OO}_{\mathcal{X}}), \\
+      12\,\chi_{\mathrm{Ar}}(\overline{\OO}_{\mathcal{X}})
+      &= \langle \overline{\omega}_{\mathcal{X}/\OO_K},\, \overline{\omega}_{\mathcal{X}/\OO_K} \rangle
+      + \delta_{\mathrm{fin}}(\mathcal{X}) + \delta_\infty(\mathcal{X})
+      - 4g[K:\Q]\log(2\pi).
+    \end{align*}
+    高维情形下，Gillet--Soul\'e 算术 Riemann--Roch 定理将其推广为 $\widehat{\deg}\bigl(\widehat{c}_1(\det R\pi_*\overline{\mathcal{E}})\bigr) = \widehat{\deg}\bigl(\pi_*[\widehat{\operatorname{ch}}(\overline{\mathcal{E}})\,\widehat{\operatorname{Td}}(\overline{T}_{\mathcal{X}/\Z})]\bigr) + \text{解析挠率修正项}$。
+    \item \textbf{（Faltings--Hriljac 算术 Hodge 指标定理）} 若算术除子 $\widehat{D}$ 在一般纤维上度数为 $0$ 且与每个垂直有限纤维分量正交，则
+    \[
+      \langle \widehat{D}, \widehat{D} \rangle
+      = -2[K:\Q]\,\widehat{h}_{\mathrm{NT}}(D_K) \le 0,
+    \]
+    等号成立当且仅当 $D_K$ 在 $\mathrm{Jac}(\mathcal{X}_K)$ 中为挠类（等价于 $\widehat{D}$ 在 $\widehat{\Pic}(\mathcal{X})\otimes\Q$ 中为垂直无穷位常除子）。
+    \item \textbf{（算术 Bogomolov--Miyaoka--Yau 猜想）} 对亏格 $g \ge 2$ 的半稳定算术曲面，猜想存在仅依赖 $g$ 的常数使 $\langle \overline{\omega}_{\mathcal{X}/\OO_K}, \overline{\omega}_{\mathcal{X}/\OO_K} \rangle$ 受判别式与分歧项的线性界控制（类比复代数曲面不等式 $c_1^2 \le 3 c_2$）。该猜想与椭圆曲线有效 Szpiro 猜想及数论 $abc$ 猜想紧密等价；而通过把 Hermite 线丛推广为高维 Hermite 向量丛并定义斜率 $\widehat{\mu}(\overline{\mathcal{E}}) \coloneqq \widehat{\deg}(\overline{\mathcal{E}})/\rank(\mathcal{E})$ 与 Harder--Narasimhan 滤过，Arakelov 度规直接构成了第~19 章算术张量几何的底层工具。
+  \end{enumerate}
+\end{theorem}
+
+% ============================================================================
+\section{Iwasawa 理论、主猜想与计算镜像}\label{sec:ch15-iwasawa}
+% ============================================================================
+
+Iwasawa 理论的核心思想是“上升至无限塔以看清有限层”：与其孤立地研究单个底域 $K$ 的理想类群或 Selmer 群，不如将它们沿一条 $\Z_p$-扩张塔整体打包为一个完备局部环 $\Lambda$ 上的有限生成模，用结构定理刻画其渐近增长，再通过主猜想将其特征多项式与 $p$-进 $L$-函数逐项等同。
+
+\subsection{\texorpdfstring{分圆 $\Z_p$-扩张、Iwasawa 代数与增长定理}{分圆 Zp-扩张、Iwasawa 代数与增长定理}}
+
+\begin{definition}[分圆 $\Z_p$-扩张与 Iwasawa 代数]\label{def:ch15-iwasawa-alg}\idxtarget{idx:ch15-iwasawa-algebra}
+  设 $p$ 为素数，$K$ 为数域。记 $\mu_{p^\infty}$ 为全部 $p$-幂次单位根。因 $\Gal(\Q(\mu_{p^\infty})/\Q) \iso \Z_p^\times \iso \Delta \times \Z_p$（$p$ 奇时 $\Delta \iso (\Z/p\Z)^\times$，$p=2$ 时 $\Delta \iso \{\pm 1\}$），在 $K(\mu_{p^\infty})$ 中存在唯一子域 $K_\infty = \bigcup_{n=0}^\infty K_n$ 使 $\Gamma \coloneqq \Gal(K_\infty/K) \iso \Z_p$（且 $[K_n : K] = p^n$），称 $K_\infty/K$ 为 $K$ 的\term{分圆 $\Z_p$-扩张}（cyclotomic $\Z_p$-extension）。定义\term{Iwasawa 代数}（Iwasawa algebra）为完备群环
+  \[
+    \Lambda \coloneqq \Z_p[[\Gamma]] \coloneqq \varprojlim_{n} \Z_p[\Gal(K_n/K)].
+  \]
+  固定拓扑生成元 $\gamma \in \Gamma$，映射 $\gamma \mapsto 1 + T$ 诱导连续环同构 $\Lambda \iso \Z_p[[T]]$（完备二维正则局部唯一分解整环，极大理想为 $\fm = (p, T)$）。
+\end{definition}
+
+\begin{theorem}[Weierstrass 预备定理与有限生成 $\Lambda$-模结构定理]\label{thm:ch15-lambda-struct}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{（Weierstrass 预备定理）} 任意非零幂级数 $f(T) \in \Z_p[[T]]$ 可唯一分解为
+    \[
+      f(T) = p^\mu\, P(T)\, u(T),
+    \]
+    其中 $\mu = \mu(f) \in \Z_{\ge 0}$，$u(T) \in \Z_p[[T]]^\times$ 为可逆元，$P(T) = T^\lambda + c_{\lambda-1}T^{\lambda-1} + \cdots + c_0 \in \Z_p[T]$（$p \mid c_i$）为\term{区分多项式}（distinguished polynomial），称 $\lambda(f) \coloneqq \deg P(T)$（完整证明见习题~\ref{ex:ch15-4}）。
+    \item \textbf{（$\Lambda$-模结构定理）} 对任意有限生成 $\Lambda$-模 $M$，存在唯一非负整数 $r$ 及有限个 $p$-幂与不可约区分多项式幂，使得存在\term{伪同构}（pseudo-isomorphism，即核与余核均为有限阿贝尔群的 $\Lambda$-同态）
+    \[
+      M \;\sim\; \Lambda^r \oplus \bigoplus_{i=1}^s \Lambda/(p^{\mu_i}) \oplus \bigoplus_{j=1}^t \Lambda/\bigl(f_j(T)^{e_j}\bigr).
+    \]
+    当 $M$ 为 $\Lambda$-挠模（$r = 0$）时，定义其\term{特征理想}（characteristic ideal）$\mathrm{char}_\Lambda(M) \coloneqq \bigl(\prod_{i=1}^s p^{\mu_i}\prod_{j=1}^t f_j(T)^{e_j}\bigr) \subseteq \Lambda$，以及 \term{Iwasawa 不变量} $\mu(M) \coloneqq \sum_{i=1}^s \mu_i$ 与 $\lambda(M) \coloneqq \sum_{j=1}^t e_j \deg f_j$。
+  \end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Iwasawa 类群增长公式]\label{thm:ch15-iwasawa-growth}
+  设 $K_\infty/K$ 为数域 $K$ 的任意 $\Z_p$-扩张，$A_n \coloneqq \Cl(K_n)[p^\infty]$ 为第 $n$ 层理想类群的 $p$-Sylow 子群，记 $|A_n| = p^{e_n}$。则存在仅依赖 $K_\infty/K$ 的整数 $\mu \ge 0,\ \lambda \ge 0,\ \nu \in \Z$，使对一切充分大的 $n$ 均有
+  \begin{equation}\label{eq:ch15-iwasawa-growth}
+    e_n = \mu\, p^n + \lambda\, n + \nu.
+  \end{equation}
+  特别地，当 $K/\Q$ 为有限 Abel 扩张且 $K_\infty/K$ 为分圆 $\Z_p$-扩张时，\textbf{Ferrero--Washington 定理}断言 $\mu = 0$。
+\end{theorem}
+
+\begin{proof}
+  我们给出最核心情形——$K$ 上方仅有唯一素理想 $\fp \mid p$ 且 $\fp$ 在 $K_\infty/K$ 中完全分歧（例如 $K = \Q(\zeta_p)$ 及其分圆塔）——的完整证明。对每个 $n \ge 0$，令 $L_n$ 为 $K_n$ 的最大非分歧 Abel $p$-扩张（$p$-Hilbert 类域），记 $L_\infty \coloneqq \bigcup_{n\ge 0} L_n$ 与 $X \coloneqq \Gal(L_\infty/K_\infty)$。由整体类域论（第~10 章），$A_n \iso \Gal(L_n/K_n)$，且 $G \coloneqq \Gal(L_\infty/K)$ 借共轭作用赋予 $X$ 连续 $\Lambda$-模结构（$T \cdot x = \tilde\gamma x \tilde\gamma^{-1} - x$）。
+
+  因唯一素理想 $\fp$ 在 $K_\infty/K$ 中完全分歧而 $L_\infty/K_\infty$ 处处非分歧，$\fp$ 在 $G$ 中的惯性子群 $I$ 与 $X$ 平凡相交且满射到 $\Gamma = \Gal(K_\infty/K)$，从而 $G = X \rtimes I$ 且可取提升 $\tilde\gamma \in I$ 对应 $\gamma \in \Gamma$。对任意 $n \ge 0$，令 $\Gamma_n \coloneqq \Gal(K_\infty/K_n) = \overline{\langle\gamma^{p^n}\rangle}$ 并记 $\omega_n(T) \coloneqq (1 + T)^{p^n} - 1 \in \Lambda$。在子群 $G_n \coloneqq \Gal(L_\infty/K_n) = X \rtimes \overline{\langle\tilde\gamma^{p^n}\rangle}$ 中，换位子群恰为 $[G_n, G_n] = (\gamma^{p^n} - 1)X = \omega_n(T) X$；故 $L_\infty/K_n$ 的最大 Abel 子扩张对应的 Galois 群是 $(X/\omega_n X) \times \Gamma_n$。再因惯性群 $\overline{\langle\tilde\gamma^{p^n}\rangle}$ 精确刻画唯一分歧素理想的分歧部分，商掉该惯性群即得最大非分歧 Abel $p$-扩张的 Galois 群：
+  \[
+    A_n \iso \Gal(L_n/K_n) \iso X / \omega_n(T) X \qquad (\forall\, n \ge 0).
+  \]
+
+  取 $n = 0$ 得 $X/TX \iso A_0$ 为有限群，故 $X/\fm X = X/(p, T)X$ 有限。由完备局部环 $\Lambda$ 上的拓扑 Nakayama 引理，可知 $X$ 为有限生成 $\Lambda$-模。又若 $X$ 含自由项 $\Lambda$，则商 $\Lambda/\omega_n\Lambda \iso \Z_p^{p^n}$ 为无限群，与类数有限（$|A_n| < \infty$）矛盾，故 $X$ 必为 $\Lambda$-挠模。由定理~\ref{thm:ch15-lambda-struct}(2)，存在伪同构 $X \sim E \coloneqq \bigoplus_{i=1}^s \Lambda/(p^{\mu_i}) \oplus \bigoplus_{j=1}^t \Lambda/(f_j^{e_j})$。
+
+  现逐项计算 $|E/\omega_n E|$（令 $n$ 充分大）：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 对项 $\Lambda/(p^m)$：因 $\omega_n(T)$ 为 $p^n$ 次区分多项式，Weierstrass 除法给出 $\Lambda/\omega_n\Lambda \iso \Z_p^{p^n}$，故 $\Lambda/(p^m, \omega_n) \iso (\Z/p^m\Z)^{p^n}$，其 $p$-进阶指数恰为 $m\, p^n$。
+    \item 对项 $\Lambda/(P)$（其中 $P = f_j^{e_j}$ 为 $d = e_j\deg f_j$ 次区分多项式）：由 Weierstrass 除法，$\Lambda/(P) \iso \Z_p^d$。记 $p^{n+1}$ 次分圆多项式 $\nu_{n+1, n}(T) \coloneqq \omega_{n+1}(T)/\omega_n(T) = \sum_{k=0}^{p-1}(1+T)^{k p^n}$。注意到在 $\Lambda/(P)$ 中 $T^d \in p\,\Lambda/(P)$；取 $n_0$ 使 $p^{n_0} \ge d$，则对一切 $n \ge n_0$，在 $\Lambda/(P)$ 中有 $(1+T)^{p^n} \equiv 1 \pmod{p\,\Lambda/(P)}$，进一步按二项式展开易见 $\nu_{n+1,n}(T) \equiv p \pmod{p\fm}$。因此存在单位 $u_n \in (\Lambda/(P))^\times$ 使 $\nu_{n+1,n}(T) = p u_n$。只要 $\omega_n(T)$ 在 $\Lambda/(P)$ 中非零因子（否则 $A_n$ 将无限，已排除），短正合列立即给出
+    \[
+      \bigl|\Lambda/(P, \omega_{n+1})\bigr|
+      = \bigl|\Lambda/(P, \omega_n)\bigr| \cdot \bigl|\Lambda/(P, p)\bigr|
+      = p^d\,\bigl|\Lambda/(P, \omega_n)\bigr| \quad (n \ge n_0),
+    \]
+    递推即得 $\ord_p |\Lambda/(P, \omega_n)| = d\, n + c_P$。
+  \end{itemize}
+  累加全部直和项，得到 $\ord_p |E/\omega_n E| = \mu(X)\, p^n + \lambda(X)\, n + \nu_E$。最后检查伪同构 $0 \to K_1 \to X \to E \to K_2 \to 0$（$K_1, K_2$ 有限）：由蛇引理，$|X/\omega_n X|$ 与 $|E/\omega_n E|$ 之比仅依赖 $|K_i[\omega_n]|$ 与 $|K_i/\omega_n K_i|$；因 $K_1, K_2$ 有限且 $\omega_n \in \fm^n$ 当 $n \gg 0$ 时完全零化 $K_1, K_2$，此比值对充分大的 $n$ 稳定为常数，并入 $\nu$ 即证公式~\eqref{eq:ch15-iwasawa-growth}。（若 $K$ 上方存在多个素理想整除 $p$，只需对 $n \ge n_0$ 用所有 $p$ 上素理想的惯性群生成的子模 $Y \subset X$ 替换，满足 $A_n \iso X/\nu_{n, n_0} Y$，同套结构论证仍导出~\eqref{eq:ch15-iwasawa-growth}。）
+\end{proof}
+
+\subsection{分圆与椭圆曲线 Iwasawa 主猜想}
+
+Iwasawa 理论最核心的桥接在于把上述纯代数对象（类群或 Selmer 群的 $\Lambda$-特征理想）与纯解析对象（插值临界 $L$-值的 $p$-进 $L$-函数）严格等同起来。
+
+\begin{theorem}[分圆与椭圆曲线 Iwasawa 主猜想]\label{thm:ch15-main-conjecture}\idxtarget{idx:ch15-iwasawa-main-conjecture}
+  \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
+    \item \textbf{（Mazur--Wiles 分圆主猜想）} 设 $p$ 为奇素数，$K = \Q(\zeta_p)$，$K_\infty = \Q(\mu_{p^\infty})$，$\Delta = \Gal(K/\Q)$，$\omega\colon \Delta \to \Z_p^\times$ 为 Teichm\"uller 特征（满足 $\omega(a) \equiv a \pmod p$）。记 $X_\infty = \varprojlim A_n$，按幂等元拆分为特征空间 $X_\infty = \bigoplus_{i=0}^{p-2} X_\infty^{(\omega^i)}$。对每个奇数 $i \in \{3, 5, \dots, p-2\}$，有理想等式
+    \begin{equation}\label{eq:ch15-cyc-mc}
+      \mathrm{char}_\Lambda\bigl(X_\infty^{(\omega^i)}\bigr)
+      = \bigl(G_p(T, \omega^{1-i})\bigr),
+    \end{equation}
+    其中 $G_p(T, \omega^{1-i}) \in \Lambda$ 为 Kubota--Leopoldt $p$-进 $L$-函数对应的 Iwasawa 幂级数（在 $T = \kappa(\gamma)^s - 1$ 处插值 $L_p(1-k, \omega^{1-i}) = -(1 - p^{k-1})\frac{B_k}{k}$，$k \equiv 1 - i \pmod{p-1}$），并与 Stickelberger 理想在有限层类群上的零化相容。由此立得 \textbf{Herbrand--Ribet 定理}：$A(\Q(\zeta_p))^{(\omega^i)} \ne 0$ 当且仅当 $p \mid \operatorname{num}(B_{p-i})$。
+    \item \textbf{（椭圆曲线良常约化 Iwasawa 主猜想）} 设 $E/\Q$ 在奇素数 $p$ 处具有\term{良常约化}（good ordinary reduction，即 $p \nmid N$ 且 $p \nmid a_p$），记 $\alpha_p \in \Z_p^\times$ 为 $X^2 - a_p X + p$ 的单位根，$\mathrm{Sel}_{p^\infty}(E/\Q_\infty)$ 为分圆 $\Z_p$-扩张上的 $p$-准素 Selmer 群，$X_E(\Q_\infty) \coloneqq \Hom_{\mathrm{cont}}(\mathrm{Sel}_{p^\infty}(E/\Q_\infty), \Q_p/\Z_p)$ 为其 Pontryagin 对偶。则：
+    \begin{itemize}[leftmargin=1.6em]
+      \item \textbf{（Mazur 控制定理）} 自然限制同态 $\mathrm{Sel}_{p^\infty}(E/\Q_n) \to \mathrm{Sel}_{p^\infty}(E/\Q_\infty)^{\Gamma_n}$ 具有关于 $n$ 一致有界的有限核与余核；
+      \item \textbf{（Kato--Rohrlich 余挠定理）} $X_E(\Q_\infty)$ 为有限生成挠 $\Lambda$-模；
+      \item \textbf{（主猜想等式，Kato 与 Skinner--Urban）} 在 $\bar\rho_{E,p}$ 不可约及温和局部条件下，代数特征理想精确等于 Mazur--Tate--Teitelbaum $p$-进 $L$-函数理想：
+      \begin{equation}\label{eq:ch15-ec-mc}
+        \mathrm{char}_\Lambda\bigl(X_E(\Q_\infty)\bigr)
+        = \bigl(\mathcal{L}_p(E, T)\bigr),
+      \end{equation}
+      其中 $\mathcal{L}_p(E, T) \in \Lambda$ 满足插值公式 $\mathcal{L}_p(E, 0) = (1 - \alpha_p^{-1})^2 L(E, 1)/\Omega_E$。
+    \end{itemize}
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[证明要点与结构桥梁]
+  (1) 分圆主猜想先由解析类数公式确定全部奇特征空间乘积的 $\Lambda$-特征理想阶与 $p$-进 $L$-函数乘积相等，故只需对每个分支证得一侧整除性；Mazur 与 Wiles 借助模曲线 $X_1(p^n)$ 雅可比上的尖点形式与 Eisenstein 理想同余构造出足够大的非分歧 $p$-扩张以控制下界（后又可由 Kolyvagin--Rubin 分圆单位 Euler 系统给出更直接的证明）。
+
+  (2) 对良常约化椭圆曲线，Kato 构造了由模曲线上 Siegel 单位杯积组成的 Beilinson--Kato Zeta 元 Euler 系统，证明了 $X_E(\Q_\infty)$ 的 $\Lambda$-挠性及单侧整除性 $\mathrm{char}_\Lambda(X_E(\Q_\infty)) \mid (\mathcal{L}_p(E, T))$；而 Skinner 与 Urban 利用 $\mathrm{U}(2, 2)$ 上的 $p$-进 Hida 族自守形式与 Klingen Eisenstein 级数同余，构造出对应于 $\mathcal{L}_p(E, T)$ 零点的 Selmer 类，从而建立逆整除性完成~\eqref{eq:ch15-ec-mc}。主猜想经由 Mazur 控制定理在 $T = 0$ 处的特化直通 BSD 公式的 $p$-进部分：
+  \[
+    \begin{tikzcd}[column sep=2.2em, row sep=1.8em]
+      X_E(\Q_\infty) \ar[r, "{\mathrm{char}_\Lambda}"] \ar[d, "{\text{模 } T\text{（控制定理）}}"']
+        & \bigl(\mathcal{L}_p(E, T)\bigr) \ar[d, "{\text{特化 } T = 0}"] \\
+      \mathrm{Sel}_{p^\infty}(E/\Q)^\vee \ar[r, "{\text{BSD } p\text{-部分}}"']
+        & \bigl((1 - \alpha_p^{-1})^2 L(E, 1)/\Omega_E\bigr)
+    \end{tikzcd}
+  \]
+  特别地，若 $L(E, 1) \ne 0$，由上列插值式知 $\mathcal{L}_p(E, 0) \ne 0$，于是 $X_E(\Q_\infty)/T X_E(\Q_\infty)$ 有限，控制定理立即推出 $\mathrm{Sel}_{p^\infty}(E/\Q)$ 有限，且 $|\mathrm{III}(E/\Q)[p^\infty]|$ 的 $p$-进赋值精确匹配 BSD 公式~\eqref{eq:ch15-bsd-formula}。
+\end{proof}
+
+\begin{example}[最小非正则素数 $p = 37$ 与分圆类群]\label{ex:ch15-irregular-37}
+  若奇素数 $p$ 整除 $h(\Q(\zeta_p))$（等价于 Kummer 判准：存在偶数 $2 \le 2k \le p - 3$ 使 $p \mid \operatorname{num}(B_{2k})$），称 $p$ 为\term{非正则素数}（irregular prime），满足该整除关系的偶指标个数称为\term{非正则指标} $i(p)$。对一切奇素数 $p < 37$ 均为正则素数，故 $A(\Q(\zeta_p)) = 0$ 且分圆塔不变量 $\lambda = \mu = 0$。当 $p = 37$ 时，直接算得
+  \[
+    B_{32} = -\frac{7\,709\,321\,041\,217}{510},
+    \qquad 7\,709\,321\,041\,217 = 37 \times 208\,360\,028\,141,
+  \]
+  故 $37 \mid \operatorname{num}(B_{32})$ 且这是 $2 \le 2k \le 34$ 中唯一被 $37$ 整除的项（$i(37) = 1$）。由定理~\ref{thm:ch15-main-conjecture}(1)，对应 $i = 37 - 32 = 5$ 的特征空间 $A(\Q(\zeta_{37}))^{(\omega^5)} \iso \Z/37\Z$ 非平凡，$p$-进幂级数 $G_{37}(T, \omega^{32})$ 具有唯一一次区分因子，给出 $\Q(\zeta_{37})_\infty/\Q(\zeta_{37})$ 的不变量 $\mu = 0,\ \lambda = 1$（从而 $|A_n| = 37^{n+1}$）。
+\end{example}
+
+\subsection{计算镜像：\texorpdfstring{BSD $L$-导数与非正则素数}{BSD L-导数与非正则素数}}
+
+对导子为 $N$ 的模块化椭圆曲线 $E$，利用函数方程~\eqref{eq:ch15-func-eq} 的 Mellin 变换截断（Dokchitser 指数衰减级数，记 $x_n \coloneqq 2\pi n/\sqrt{N}$），各阶中心导数均可高效精确计算：
+\begin{align*}
+  L(E, 1) &= 2\sum_{n=1}^\infty \frac{a_n}{n}\, e^{-x_n} && (w_E = +1), \\
+  L'(E, 1) &= 2\sum_{n=1}^\infty \frac{a_n}{n}\, E_1(x_n) && (w_E = -1), \\
+  \frac{L''(E, 1)}{2!} &= 2\sum_{n=1}^\infty \frac{a_n}{n}\int_1^\infty \frac{\ln t}{t}\, e^{-x_n t}\,\dd t && (w_E = +1,\ L(E,1) = 0),
+\end{align*}
+其中 $E_1(x) = \int_x^\infty t^{-1} e^{-t}\,\dd t$ 为指数积分。下述自包含脚本同时完成：(1) 对秩 $0$（$11\mathrm{a}1$）、秩 $1$（$37\mathrm{a}1$）与秩 $2$（$389\mathrm{a}1$）三条曲线实时数点生成 $a_n$，由算术--几何平均（AGM）计算实周期 $\Omega_E$，用射影加倍归一化计算典范高度与调节子，反推 $|\mathrm{III}(E/\Q)| = 1$；(2) 用精确有理数计算 Bernoulli 数分子以检验 $p < 60$ 内的全部非正则素数。
+
+\begin{codemirror}[Python (\texttt{numpy}/\texttt{scipy}/\texttt{fractions})：BSD 数值反推与非正则素数检验]
+\begin{pythoncode}
+import math
+from fractions import Fraction
+import numpy as np
+from scipy.special import exp1
+from scipy.integrate import quad
+
+def b_invs(c):
+    a1, a2, a3, a4, a6 = c
+    b2, b4, b6 = a1*a1 + 4*a2, 2*a4 + a1*a3, a3*a3 + 4*a6
+    b8 = a1*a1*a6 + 4*a2*a6 - a1*a3*a4 + a2*a3*a3 - a4*a4
+    return b2, b4, b6, b8
+
+def dirichlet_an(c, N, bad_ap, lim):
+    a1, a2, a3, a4, a6 = c
+    spf = list(range(lim + 1))
+    for i in range(2, math.isqrt(lim) + 1):
+        if spf[i] == i:
+            for j in range(i * i, lim + 1, i):
+                if spf[j] == j:
+                    spf[j] = i
+    a = [0] * (lim + 1)
+    a[1] = 1
+    for p in range(2, lim + 1):
+        if spf[p] != p:
+            continue
+        if p in bad_ap:
+            ap = bad_ap[p]
+        else:
+            pts = 1
+            for x in range(p):
+                rhs = (x*x*x + a2*x*x + a4*x + a6) % p
+                b = (a1*x + a3) % p
+                if p == 2:
+                    pts += sum((y*y + b*y - rhs) % 2 == 0 for y in (0, 1))
+                else:
+                    d = (b*b + 4*rhs) % p
+                    pts += 1 if d == 0 else (2 if pow(d, (p-1)//2, p) == 1 else 0)
+            ap = p + 1 - pts
+        a[p], pk = ap, p * p
+        while pk <= lim:
+            a[pk] = a[pk//p]*ap if N % p == 0 else ap*a[pk//p] - p*a[pk//(p*p)]
+            pk *= p
+    for n in range(2, lim + 1):
+        p, m, pk = spf[n], n, 1
+        while m % p == 0:
+            m //= p
+            pk *= p
+        if m > 1:
+            a[n] = a[pk] * a[m]
+    return a
+
+def real_period(c):
+    b2, b4, b6, _ = b_invs(c)
+    roots = np.roots([4.0, b2, 2.0 * b4, b6])
+    rr = sorted(r.real for r in roots if abs(r.imag) < 1e-10)
+    if len(rr) == 3:
+        u, v = math.sqrt(rr[2] - rr[0]), math.sqrt(rr[2] - rr[1])
+    else:
+        al = [r for r in roots if abs(r.imag) >= 1e-10][0]
+        rad = abs(rr[0] - al)
+        u, v = 2.0 * math.sqrt(rad), math.sqrt(2.0 * rad + 2.0 * (rr[0] - al.real))
+    for _ in range(25):
+        u, v = 0.5 * (u + v), math.sqrt(u * v)
+    return 2.0 * math.pi / u
+
+def can_height(c, x_frac, steps=20):
+    b2, b4, b6, b8 = map(float, b_invs(c))
+    u, v = float(x_frac.numerator), float(x_frac.denominator)
+    M = max(abs(u), abs(v))
+    X, Z, h = u / M, v / M, math.log(M)
+    for k in range(1, steps + 1):
+        X2, Z2 = X * X, Z * Z
+        Xn = X2*X2 - b4*X2*Z2 - 2*b6*X*Z2*Z - b8*Z2*Z2
+        Zn = 4*X2*X*Z + b2*X2*Z2 + 2*b4*X*Z2*Z + b6*Z2*Z2
+        m = max(abs(Xn), abs(Zn))
+        h += math.log(m) / (4 ** k)
+        X, Z = Xn / m, Zn / m
+    return h
+
+# (a) BSD inference for 11a1 (r=0), 37a1 (r=1), 389a1 (r=2)
+c11, c37, c389 = (0, -1, 1, -10, -20), (0, 0, 1, -1, 0), (0, 1, 1, -2, 0)
+a11 = dirichlet_an(c11, 11, {11: 1}, 250)
+L0 = 2.0 * sum((a11[n]/n) * math.exp(-2*math.pi*n / math.sqrt(11)) for n in range(1, 251))
+om11 = real_period(c11)
+sha11 = (L0 * 25.0) / (om11 * 5.0)
+assert abs(sha11 - 1.0) < 1e-8
+print(f"11a1 (r=0): L(E,1)={L0:.8f}, Omega={om11:.8f}, Sha={sha11:.6f}")
+
+a37 = dirichlet_an(c37, 37, {37: -1}, 400)
+L1 = 2.0 * sum((a37[n]/n) * float(exp1(2*math.pi*n / math.sqrt(37))) for n in range(1, 401))
+om37, reg37 = real_period(c37), can_height(c37, Fraction(0))
+sha37 = L1 / (om37 * reg37)
+assert abs(sha37 - 1.0) < 1e-8
+print(f"37a1 (r=1): L1={L1:.8f}, Omega={om37:.8f}, Reg={reg37:.8f}, Sha={sha37:.6f}")
+
+a389 = dirichlet_an(c389, 389, {389: 1}, 450)
+G2 = lambda x: 0.0 if x > 32 else quad(
+    lambda t: math.log(t)/t * math.exp(-x*t), 1.0, np.inf, epsabs=1e-11)[0]
+L2h = 2.0 * sum((a389[n]/n) * G2(2*math.pi*n / math.sqrt(389)) for n in range(1, 451))
+om389 = real_period(c389)
+# Generators P1=(-1,1), P2=(0,0) give P1+P2=(1,0) on 389a1
+h1, h2, h12 = (can_height(c389, Fraction(x)) for x in (-1, 0, 1))
+reg389 = h1 * h2 - (0.5 * (h12 - h1 - h2)) ** 2
+sha389 = L2h / (om389 * reg389)
+assert abs(sha389 - 1.0) < 1e-7
+print(f"389a1 (r=2): L2/2={L2h:.8f}, Omega={om389:.8f}, Reg={reg389:.8f}, Sha={sha389:.6f}")
+
+# (b) Bernoulli numbers and irregular primes p < 60
+B = [Fraction(1)] + [Fraction(0)] * 59
+for m in range(1, 60):
+    B[m] = -sum(math.comb(m + 1, k) * B[k] for k in range(m)) / (m + 1)
+irreg = [
+    (p, [k for k in range(2, p - 2, 2) if B[k].numerator % p == 0])
+    for p in range(3, 60, 2)
+    if all(p % d != 0 for d in range(2, math.isqrt(p) + 1))
+]
+irreg = [(p, ks) for p, ks in irreg if ks]
+assert irreg == [(37, [32]), (59, [44])]
+print("Irregular primes < 60:", irreg)
+\end{pythoncode}
+\end{codemirror}
+
+\begin{pitfall}[模性、BSD、Arakelov 与 Iwasawa 理论中的常见误区]
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{混淆同源曲线的 BSD 单项因子与实周期分支数}：同源曲线 $11\mathrm{a}1$ 与 $11\mathrm{a}3$ 共享完全相同的 $L(E, s)$，但 $c_{11}$ 与 $\Omega_E$ 各自不同，仅整体乘积保持不变；此外 $\Delta > 0$ 时 $E(\R)$ 有两个连通分支（如 $37\mathrm{a}1$ 与 $389\mathrm{a}1$），$\Omega_E = 2\omega_+$，若误用单分支周期 $\omega_+$ 会使反推的 $|\mathrm{III}|$ 出现因子 $2$ 偏差。
+    \item \textbf{误将 Gross--Zagier--Kolyvagin 外推至解析秩 $r_{\mathrm{an}} \ge 2$}：当 $r_{\mathrm{an}}(E/\Q) \ge 2$ 时，对任意满足 Heegner 条件的虚二次域 $K$ 均有 $\ord_{s=1} L(E/K, s) \ge 2$，从而 $L'(E/K, 1) = 0$，导致 Heegner 点 $P_K$ 恒为挠点，Kolyvagin Euler 系统无非平凡初始类启动。
+    \item \textbf{忽视超奇异约化对 Iwasawa 理论的改变}：Mazur 控制定理与 $X_E(\Q_\infty)$ 的 $\Lambda$-挠性依赖 $p$ 处良常约化（$p \nmid a_p$）；在超奇异约化（$p \mid a_p$）时，古典 $\mathrm{Sel}_{p^\infty}(E/\Q_\infty)$ 具正 $\Lambda$-余秩，必须改用 Kobayashi 符号 Selmer 群 $\mathrm{Sel}^{\pm}$ 与双 $p$-进 $L$-函数。
+    \item \textbf{忽略 Arakelov 交截对无穷位度量的依赖}：与纯代数交截不同，Arakelov 算术自交数随复纤维上的 Hermite 度量改变；仅当选取容许 Arakelov 度量或 Abel 簇平移不变曲率度量时，算术自交才与 N\'eron--Tate 高度严格成比例。
+  \end{enumerate}
+\end{pitfall}
+
+\begin{masterbox}[多维视角与跨卷贯通：算术几何主干与后续章节接口]
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{向前回环}：第~1 章 Dedekind 整环与乘积公式、第~3 章椭圆曲线与模形式、第~10 章类域论以及第~14 章 Weil/N\'eron--Tate 高度与 Selmer/$\mathrm{III}$ 群在本章四节中全面汇合，将定性有限性提升为精确的环同构、中心导数公式与特征理想等式。
+    \item \textbf{向后输出}：本章的 Galois 形变与 $p$-进 $L$-函数将直接转入第~16 章的 $p$-进 Hodge 理论、类完美空间与 Shimura 簇；本章的 Hermite 线丛、Arakelov 算术度数与算术 Miyaoka--Yau 路线则为第~19 章算术张量几何（ATG）的 Ad\`ele 度量与 Harder--Narasimhan 斜率滤过，以及第~20 章的 Schanuel/Vojta/$abc$/弱 BSD 路线奠定基础。
+  \end{enumerate}
+\end{masterbox}
+
+\begin{exercises}
+  \item \label{ex:ch15-1}\easy 证明 $p = 37$ 是最小非正则素数：计算（或用模 $37$ 递推核验）$B_{32} = -\frac{7\,709\,321\,041\,217}{510}$ 的分子被 $37$ 整除，并说明对一切奇素数 $3 \le p < 37$ 及偶数 $2 \le 2k \le p - 3$ 均有 $p \nmid \operatorname{num}(B_{2k})$（给出 $p \le 13$ 的显式 $B_{2k}$ 核验与 Von Staudt--Clausen 定理对分母的控制）。
+  \item \label{ex:ch15-2}\easy 考虑导子 $11$ 的模椭圆曲线 $E = 11\mathrm{a}1\colon y^2 + y = x^3 - x^2 - 10x - 20$。计算其 Weierstrass 不变量 $b_2, b_4, b_6, b_8, c_4, c_6$ 与判别式 $\Delta = -11^5$，由命题~\ref{prop:ch15-tamagawa} 确定其在 $p = 11$ 处的约化类型与 Tamagawa 因子 $c_{11} = 5$，并用良素数 $p = 2, 3$ 处的约化点数上界结合显式有理点 $(5, 5)$ 证明 $E(\Q)_{\mathrm{tors}} \iso \Z/5\Z$。
+  \item \label{ex:ch15-3}\med 对秩 $1$ 椭圆曲线 $E = 37\mathrm{a}1\colon y^2 + y = x^3 - x$，检验其判别式 $\Delta = 37$ 与非分裂乘性约化（$a_{37} = -1$），由局部根数导出函数方程符号 $w_E = -1$ 从而 $L(E, 1) = 0$；再从完备化函数 $\Lambda(E, s)$ 的 Mellin 积分推导一阶导数级数 $L'(E, 1) = 2\sum_{n=1}^\infty \frac{a_n}{n} E_1(2\pi n/\sqrt{37})$，结合生成元 $P = (0, 0)$ 与实周期 $\Omega_E$ 给出 $L'(E, 1)/\Omega_E = \widehat{h}(P)$ 的数值核验要点。
+  \item \label{ex:ch15-4}\med 证明 $\Z_p[[T]]$ 上的\textbf{Weierstrass 除法定理与预备定理}（定理~\ref{thm:ch15-lambda-struct}(1)）：先证对任意 $f = \sum_{n=0}^\infty a_n T^n \in \Z_p[[T]]$（$p \nmid f$，$\lambda \coloneqq \min\{n : p \nmid a_n\}$）与任意 $g \in \Z_p[[T]]$，唯一存在 $q \in \Z_p[[T]]$ 与次数 $< \lambda$ 的多项式 $r \in \Z_p[T]$ 使 $g = q f + r$（提示：定义投影算子 $\alpha, \tau$ 并将问题化为 Banach/$\fm$-进完备空间上的收缩映射）；由此取 $g = T^\lambda$ 导出唯一分解 $f = P u$，进而证明任意非零幂级数唯一分解为 $p^\mu P(T) u(T)$。
+  \item \label{ex:ch15-5}\hard 设奇素数 $p \ge 5$，两两互素非零整数 $a, b, c$ 满足 $a^p + b^p + c^p = 0$，且 $2 \mid b,\ a \equiv -1 \pmod 4$。对 Frey--Hellegouarch 曲线 $E\colon y^2 = x(x - a^p)(x + b^p)$：(1) 证明初始模型判别式为 $\Delta_0 = 16(abc)^{2p}$；(2) 作坐标变换 $x = 4X,\ y = 8Y + 4X$，验证所得整 Weierstrass 模型具不变量 $c_4 = a^{2p} + a^p b^p + b^{2p}$ 与 $\Delta_{\min} = 2^{-8}(abc)^{2p}$；(3) 证明对一切素数 $q$（含 $q = 2$）均有 $v_q(c_4) = 0$，从而该模型全局极小且 $E$ 处处半稳定；(4) 说明为何剩模表示 $\bar\rho_{E,p}$ 在 $q \ne 2, p$ 处非分歧并在 $p$ 处有限平坦。
+  \item \label{ex:ch15-6}\codeex 编写自包含 Python 程序：用精确有理数递推算出全部偶数指标 Bernoulli 数 $B_{2k}$（$2 \le 2k \le 96$），扫描全部奇素数 $p \le 100$，找出全部非正则素数 $(37, 59, 67)$ 及其对应的偶指标集合 $\{2k : p \mid \operatorname{num}(B_{2k})\}$ 与非正则指标 $i(p)$，打印每个非正则素数在 $\Cl(\Q(\zeta_p))[p^\infty]$ 中对应的 Herbrand--Ribet 非平凡特征分支 $\omega^{p - 2k}$，并由 Kummer 判准与分圆主猜想输出类群 $p$-部分阶下界与 Iwasawa $\lambda$-不变量下界。
+\end{exercises}

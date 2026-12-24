@@ -1,0 +1,260 @@
+% ============================================================================
+% _sol_09.tex — 第 9 章习题全解
+% ============================================================================
+\section*{第~9 章\texorpdfstring{\quad}{ }L\'evy 过程、Dirichlet 型与奇异 SPDE 正则性结构}
+
+\begin{solution}[\ref{ex:ch9-1}]
+  首先验证 $(C_t)_{t \ge 0} \coloneqq (B_{\tau_t})_{t \ge 0}$ 为 L\'evy 过程：因 $\tau_0 = 0$ 且 $B_0 = 0$，故 $C_0 = 0$ a.s.；$B$ 轨道连续而 $\tau$ 轨道非降且 c\`adl\`ag，复合轨道 $t \mapsto B_{\tau_t}$ 仍为 c\`adl\`ag。对任意 $0 = t_0 < t_1 < \dots < t_m$，在给定 $\sigma(\tau_s : s \ge 0)$ 条件下，增量 $C_{t_j} - C_{t_{j-1}} = B_{\tau_{t_j}} - B_{\tau_{t_{j-1}}}$ 相互条件独立且分别服从 $\mathcal{N}(0, \tau_{t_j} - \tau_{t_{j-1}})$。取任意实数 $\theta_1, \dots, \theta_m$，利用塔性质与 $\tau$ 的独立平稳增量：
+  \begin{align*}
+    \E\!\left[\exp\!\left(i\sum_{j=1}^m \theta_j (C_{t_j} - C_{t_{j-1}})\right)\right]
+    &= \E\!\left[\prod_{j=1}^m \exp\!\left(-\frac{1}{2}\theta_j^2 (\tau_{t_j} - \tau_{t_{j-1}})\right)\right] \\
+    &= \prod_{j=1}^m \exp\!\left(-(t_j - t_{j-1})\sqrt{2 \cdot \frac{1}{2}\theta_j^2}\right) \\
+    &= \prod_{j=1}^m e^{-(t_j - t_{j-1})|\theta_j|}.
+  \end{align*}
+  上式不仅证明了 $(C_t)$ 具有独立平稳增量与随机连续性（$\lim_{h\downarrow 0} e^{-h|\theta|} = 1$），而且精确给出特征函数 $\E[e^{i\theta C_t}] = e^{-t|\theta|}$，即特征指数 $\psi(\theta) = -|\theta|$，故 $C$ 为标准对称 Cauchy 过程。
+
+  因 $e^{-t|\theta|} \in L^1(\R)$（$t > 0$），由 Fourier 逆转公式立得概率密度：
+  \[
+    f_{C_t}(x) = \frac{1}{2\pi}\int_{-\infty}^\infty e^{-i\theta x - t|\theta|}\,\dd\theta
+    = \frac{1}{\pi}\operatorname{Re}\!\int_0^\infty e^{-(t + ix)\theta}\,\dd\theta
+    = \frac{t}{\pi(t^2 + x^2)}.
+  \]
+  当 $t = 1$ 时，$f_{C_1}(x) = \frac{1}{\pi(1 + x^2)}$。因为 $|x|^p (1 + x^2)^{-1} \sim |x|^{p - 2}$（$|x| \to \infty$），绝对矩积分 $\E[|C_1|^p] = \frac{2}{\pi}\int_0^\infty \frac{x^p}{1 + x^2}\,\dd x$ 收敛当且仅当 $p - 2 < -1$，即 $p \in (-1, 1)$（对正指数 $p > 0$ 为 $0 < p < 1$）；特别地，均值与方差均不存在。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-2}]
+  按方程~\eqref{eq:ch9-lk} 的标准截断约定 $\mathbf{1}_{|x|<1}$ 逐一计算三元组 $(b, \sigma^2, \nu)$：
+
+  (a) \textbf{标准 Poisson 过程}（速率 $\lambda > 0$）：$X_t \sim \mathrm{Pois}(\lambda t)$，直接求和得
+  \[
+    \E[e^{i\theta X_t}] = \sum_{n=0}^\infty e^{-\lambda t}\frac{(\lambda t)^n}{n!} e^{i\theta n}
+    = \exp\!\bigl(t\lambda(e^{i\theta} - 1)\bigr),
+  \]
+  故 $\psi(\theta) = \lambda(e^{i\theta} - 1)$。因唯一跳跃幅度 $x = 1$ 落在 $|x| \ge 1$ 区域，截断项 $i\theta x\,\mathbf{1}_{|x|<1}$ 为零，从而三元组为 $(b, \sigma^2, \nu) = (0, 0, \lambda\delta_1)$。此时 $\int(1 \wedge x^2)\,\nu(\dd x) = \lambda < \infty$，且 $\int_{|x|<1}|x|\,\nu(\dd x) = 0 < \infty$，为有限活动、有限变差过程。
+
+  (b) \textbf{复合 Poisson 过程}（速率 $\lambda > 0$，跳幅分布 $\mu_Y$）：不失一般性设 $\mu_Y(\{0\}) = 0$（零跳不改变路径），由条件期望得 $\psi(\theta) = \lambda\int_{\R\setminus\{0\}}(e^{i\theta x} - 1)\,\mu_Y(\dd x)$。改写为方程~\eqref{eq:ch9-lk} 形式：
+  \[
+    \psi(\theta) = i\theta\left(\lambda\int_{0 < |x| < 1} x\,\mu_Y(\dd x)\right)
+    + \int_{\R\setminus\{0\}} \bigl(e^{i\theta x} - 1 - i\theta x\,\mathbf{1}_{|x|<1}\bigr)\,\lambda\mu_Y(\dd x).
+  \]
+  故三元组为 $\sigma^2 = 0$、$\nu = \lambda\mu_Y|_{\R\setminus\{0\}}$、$b = \lambda\int_{0 < |x| < 1} x\,\mu_Y(\dd x)$。显然 $\int(1 \wedge x^2)\,\nu(\dd x) \le \lambda < \infty$ 与 $\int_{|x|<1}|x|\,\nu(\dd x) \le \lambda < \infty$，同样有限活动且有限变差。
+
+  (c) \textbf{Gamma 过程}（参数 $\alpha, \beta > 0$）：由 Gamma 分布特征函数 $\E[e^{i\theta X_t}] = (1 - i\theta/\beta)^{-\alpha t}$，得 $\psi(\theta) = -\alpha\ln(1 - i\theta/\beta)$（取主值分支）。为将其写成 L\'evy--Khintchine 积分，考虑函数 $g(\theta) \coloneqq \int_0^\infty (e^{i\theta x} - 1)\frac{e^{-\beta x}}{x}\,\dd x$。因被积函数对 $\theta$ 的导数受 $e^{-\beta x} \in L^1(0,\infty)$ 控制，积分号下求导得
+  \[
+    g'(\theta) = i\int_0^\infty e^{-(\beta - i\theta)x}\,\dd x = \frac{i}{\beta - i\theta}
+    = \frac{\dd}{\dd\theta}\bigl[-\ln(1 - i\theta/\beta)\bigr],
+  \]
+  且 $g(0) = 0$，故 $\psi(\theta) = \alpha\int_0^\infty (e^{i\theta x} - 1)\frac{e^{-\beta x}}{x}\,\dd x$。由此读出三元组：$\sigma^2 = 0$，L\'evy 测度 $\nu(\dd x) = \alpha x^{-1} e^{-\beta x}\mathbf{1}_{(0,\infty)}(x)\,\dd x$，截断漂移 $b = \alpha\int_0^1 e^{-\beta x}\,\dd x = \frac{\alpha}{\beta}(1 - e^{-\beta})$。检验可积条件：
+  \[
+    \int_0^1 x\,\nu(\dd x) = \alpha\int_0^1 e^{-\beta x}\,\dd x < \infty, \qquad
+    \int_1^\infty 1\,\nu(\dd x) \le \alpha\int_1^\infty e^{-\beta x}\,\dd x < \infty,
+  \]
+  故 $\int(1\wedge x^2)\,\nu(\dd x) < \infty$ 且 $\int_{|x|<1}|x|\,\nu(\dd x) < \infty$。值得注意的是，尽管 $\nu((0,\infty)) = \infty$（任意正时间段内均有无穷多次正小跳），Gamma 过程仍具有有限变差，是一个纯跳跃下属过程（Laplace 指数 $\Phi(\lambda) = \alpha\ln(1 + \lambda/\beta)$）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-3}]
+  对任意 $u \in \Sch(\R^d)$，按给定 Fourier 约定，Plancherel 定理为 $\int_{\R^d} |f(x)|^2\,\dd x = (2\pi)^{-d}\int_{\R^d} |\widehat{f}(\xi)|^2\,\dd\xi$。令平移差分 $f_h(x) \coloneqq u(x + h) - u(x)$，则 $\widehat{f_h}(\xi) = (e^{i\xi\cdot h} - 1)\widehat{u}(\xi)$，且 $|e^{i\xi\cdot h} - 1|^2 = 2\bigl(1 - \cos(\xi\cdot h)\bigr)$。令 $y = x + h$ 并应用 Tonelli 定理与 Plancherel 定理：
+  \begin{align*}
+    \frac{1}{2}\iint_{\R^d \times \R^d} \frac{(u(x) - u(y))^2}{|x - y|^{d+\alpha}}\,\dd x\,\dd y
+    &= \frac{1}{2}\int_{\R^d} \frac{\dd h}{|h|^{d+\alpha}}\int_{\R^d} |u(x + h) - u(x)|^2\,\dd x \\
+    &= \frac{1}{(2\pi)^d}\int_{\R^d} |\widehat{u}(\xi)|^2 I(\xi)\,\dd\xi,
+  \end{align*}
+  其中 $I(\xi) \coloneqq \int_{\R^d} \frac{1 - \cos(\xi\cdot h)}{|h|^{d+\alpha}}\,\dd h$。对非零 $\xi \in \R^d$，借旋转不变性与伸缩变换 $z = |\xi| h$ 得 $I(\xi) = |\xi|^\alpha I(e_1)$，其中 $e_1 = (1, 0, \dots, 0)$。
+
+  为显式计算 $I(e_1)$，代入提示中的 Schwinger 参数恒等式并交换积分次序（被积函数非负）：
+  \begin{align*}
+    I(e_1)
+    &= \frac{1}{\Gamma\bigl(\frac{d+\alpha}{2}\bigr)} \int_0^\infty t^{\frac{d+\alpha}{2} - 1}
+       \left(\int_{\R^d} (1 - \cos z_1) e^{-t|z|^2}\,\dd z\right)\dd t.
+  \end{align*}
+  由高斯积分公式 $\int_{\R^d} e^{-t|z|^2}\,\dd z = (\pi/t)^{d/2}$ 与 $\int_\R \cos(z_1) e^{-t z_1^2}\,\dd z_1 = (\pi/t)^{1/2} e^{-1/(4t)}$，内层积分恰为 $(\pi/t)^{d/2}(1 - e^{-1/(4t)})$。代入并作变量代换 $s = \frac{1}{4t}$（$\dd t = -\frac{\dd s}{4s^2}$）：
+  \begin{align*}
+    I(e_1)
+    &= \frac{\pi^{d/2}}{\Gamma\bigl(\frac{d+\alpha}{2}\bigr)} \int_0^\infty t^{\frac{\alpha}{2} - 1}\bigl(1 - e^{-1/(4t)}\bigr)\,\dd t \\
+    &= \frac{\pi^{d/2} 2^{-\alpha}}{\Gamma\bigl(\frac{d+\alpha}{2}\bigr)} \int_0^\infty s^{-\frac{\alpha}{2} - 1}\bigl(1 - e^{-s}\bigr)\,\dd s.
+  \end{align*}
+  由于 $\alpha \in (0, 2)$，对最后积分作一次分部积分（边界项 $s^{-\alpha/2}(1 - e^{-s})$ 在 $s \to 0^+$ 时为 $O(s^{1 - \alpha/2}) \to 0$，在 $s \to \infty$ 时为 $O(s^{-\alpha/2}) \to 0$）：
+  \[
+    \int_0^\infty s^{-\frac{\alpha}{2} - 1}(1 - e^{-s})\,\dd s
+    = \frac{2}{\alpha}\int_0^\infty s^{-\frac{\alpha}{2}} e^{-s}\,\dd s
+    = \frac{2}{\alpha}\Gamma\!\left(1 - \frac{\alpha}{2}\right).
+  \]
+  从而 $I(e_1) = \frac{\pi^{d/2}\Gamma(1 - \alpha/2)}{\alpha 2^{\alpha - 1}\Gamma((d+\alpha)/2)}$。令 $c_{d,\alpha} \coloneqq I(e_1)^{-1} = \frac{\alpha 2^{\alpha - 1}\Gamma((d+\alpha)/2)}{\pi^{d/2}\Gamma(1 - \alpha/2)}$，即有
+  \[
+    \frac{c_{d,\alpha}}{2}\iint_{\R^d\times\R^d} \frac{(u(x)-u(y))^2}{|x-y|^{d+\alpha}}\,\dd x\,\dd y
+    = \frac{1}{(2\pi)^d}\int_{\R^d} |\xi|^\alpha |\widehat{u}(\xi)|^2\,\dd\xi
+    = \bigl\langle (-\Delta)^{\alpha/2} u,\, u\bigr\rangle_{L^2}.
+  \]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-4}]
+  (a) 记 $\sigma_k^2 \coloneqq (4\pi^2 |k|^2 + m^2)^{-1}$。因 $\E[\xi_k \overline{\xi_\ell}] = \delta_{k\ell}$ 且 $X_N(0) = \sum_{|k| \le N} \sigma_k \xi_k$ 为实值高斯变量，直接计算方差：
+  \[
+    C_N = \E\bigl[X_N(0)^2\bigr] = \sum_{k \in \Z^2,\, |k| \le N} \frac{1}{4\pi^2 |k|^2 + m^2}.
+  \]
+  用平面极坐标积分比较格点求和：对 $|k| \ge 1$，将单位正方形 $Q_k = k + [-\frac{1}{2}, \frac{1}{2})^2$ 上的函数 $g(y) \coloneqq (4\pi^2 |y|^2 + m^2)^{-1}$ 与 $g(k)$ 比较，由中值定理 $|g(y) - g(k)| \lesssim (1 + |k|)^{-3}$（其在 $\Z^2$ 上绝对可和），故
+  \begin{align*}
+    C_N &= \int_{|y| \le N} \frac{\dd y}{4\pi^2 |y|^2 + m^2} + O(1) \\
+        &= \int_0^N \frac{2\pi r\,\dd r}{4\pi^2 r^2 + m^2} + O(1)
+         = \frac{1}{4\pi}\ln\!\left(1 + \frac{4\pi^2 N^2}{m^2}\right) + O(1)
+         = \frac{1}{2\pi}\ln N + O(1).
+  \end{align*}
+  故 $C_N = \Theta(\ln N) \to \infty$。特别地，$\E[\langle X_N^2, 1\rangle] = C_N \to \infty$，说明不减常数时 $X_N^2$ 在分布意义下发散。
+
+  (b) 记 $\widehat{X}_k \coloneqq \sigma_k \xi_k$，则 $\E[\widehat{X}_k \widehat{X}_\ell] = \delta_{k+\ell,0}\,\sigma_k^2$。展开 Wick 平方的 Fourier 系数：
+  \[
+    \widehat{:\!X_N^2\!:}(n) = \sum_{\substack{k + \ell = n \\ |k|, |\ell| \le N}} \Bigl(\widehat{X}_k \widehat{X}_\ell - \E[\widehat{X}_k \widehat{X}_\ell]\Bigr), \qquad n \in \Z^2.
+  \]
+  对零均值复高斯变量应用 Isserlis--Wick 公式，$\Cov(\widehat{X}_k \widehat{X}_\ell, \widehat{X}_{k'}\widehat{X}_{\ell'}) = \sigma_k^2 \sigma_\ell^2(\delta_{k,k'}\delta_{\ell,\ell'} + \delta_{k,\ell'}\delta_{\ell,k'})$。对所有满足 $M < \max(|k|, |\ell|) \le N$（设 $N > M$）的指标求和，得差分的 $n$ 阶频谱方差：
+  \[
+    \E\bigl[\bigl|\widehat{:\!X_N^2\!:}(n) - \widehat{:\!X_M^2\!:}(n)\bigr|^2\bigr]
+    = 2\sum_{\substack{k + \ell = n \\ M < \max(|k|, |\ell|) \le N}} \sigma_k^2 \sigma_\ell^2.
+  \]
+  下面证明全和 $S(n) \coloneqq \sum_{k \in \Z^2} \sigma_k^2 \sigma_{n - k}^2$ 满足 $S(n) \lesssim \frac{\ln(2 + |n|)}{1 + |n|^2}$：当 $n = 0$ 时 $\sum_k (4\pi^2|k|^2 + m^2)^{-2} < \infty$；当 $|n| \ge 1$ 时将求和拆成三区：(i) $|k| \le |n|/2$ 时 $|n - k| \ge |n|/2$，故该部分受控于 $|n|^{-2}\sum_{|k| \le |n|/2} (1 + |k|^2)^{-1} \lesssim \frac{\ln(2 + |n|)}{|n|^2}$；(ii) $|n - k| \le |n|/2$ 由对称性具相同界；(iii) $|k| > |n|/2$ 且 $|n - k| > |n|/2$ 时，由 Cauchy--Schwarz 或分片比较受控于 $\sum_{|k| > |n|/2} |k|^{-4} \lesssim |n|^{-2}$。
+
+  于是对任意 $\varepsilon > 0$，级数
+  \[
+    \sum_{n \in \Z^2} (1 + |n|^2)^{-\varepsilon}\,S(n)
+    \lesssim \sum_{n \in \Z^2} \frac{\ln(2 + |n|)}{(1 + |n|^2)^{1 + \varepsilon}} < \infty
+  \]
+  收敛（二维极坐标下 $\int_1^\infty r^{-1 - 2\varepsilon}\ln r\,\dd r < \infty$）。由于对每个固定 $n$，截断尾和 $2\sum_{k+\ell=n,\, \max(|k|,|\ell|)>M} \sigma_k^2 \sigma_\ell^2 \to 0$（$M \to \infty$）且被 $2 S(n)$ 一致控制，由控制收敛定理得
+  \[
+    \E\Bigl[\bigl\|:\!X_N^2\!: - :\!X_M^2\!:\bigr\|_{H^{-\varepsilon}(\T^2)}^2\Bigr]
+    = \sum_{n \in \Z^2} (1 + |n|^2)^{-\varepsilon} \E\bigl[\bigl|\widehat{:\!X_N^2\!:}(n) - \widehat{:\!X_M^2\!:}(n)\bigr|^2\bigr]
+    \xrightarrow{M, N \to \infty} 0,
+  \]
+  故 $\{:\!X_N^2\!:\}$ 在 $L^2(\Omega; H^{-\varepsilon}(\T^2))$ 中 Cauchy 收敛于良定义的随机分布。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-5}]
+  (a) 在 $d$ 维空间配抛物标度 $\mathfrak{s} = (2, 1, \dots, 1)$ 下，有效抛物维数为 $|\mathfrak{s}| = d + 2$。由命题~\ref{prop:ch9-she-subcrit}(1)，对任意极小 $\kappa > 0$：
+  \begin{itemize}[leftmargin=1.6em]
+    \item 时空白噪声 $\Xi$（对应 $\xi$）的齐次度为 $|\Xi| = -\frac{d+2}{2} - \kappa$；
+    \item 线性解 $\mathcal{I}(\Xi)$（对应 $\Psi = (\partial_t - \Delta)^{-1}\xi$）提升 $2$ 阶，齐次度为 $|\mathcal{I}(\Xi)| = 1 - \frac{d}{2} - \kappa$；
+    \item 空间梯度 $\mathcal{I}'(\Xi)$（对应 $\grad\Psi$）降 $1$ 阶，齐次度为 $|\mathcal{I}'(\Xi)| = -\frac{d}{2} - \kappa$；
+    \item 二次非线性驱动项 $(\mathcal{I}'(\Xi))^2$（对应 $|\grad\Psi|^2$）的齐次度为 $-d - 2\kappa$。
+  \end{itemize}
+
+  (b) \textbf{视角一（微观抛物重标度）}：令 $h_\lambda(t, x) \coloneqq \lambda^{-\alpha} h(\lambda^2 t, \lambda x)$（$\lambda \downarrow 0$），则 $(\partial_t - \Delta)h_\lambda = \lambda^{2 - \alpha}[(\partial_t - \Delta)h](\lambda^2 t, \lambda x)$，且 $\grad h(\lambda^2 t, \lambda x) = \lambda^{\alpha - 1}\grad h_\lambda(t, x)$。代入 KPZ 方程并记重标度白噪声 $\xi_\lambda(t, x) \coloneqq \lambda^{(d+2)/2}\xi(\lambda^2 t, \lambda x) \stackrel{d}{=} \xi$：
+  \[
+    (\partial_t - \Delta) h_\lambda
+    = \lambda^{2 - \alpha + 2(\alpha - 1)}|\grad h_\lambda|^2 + \lambda^{2 - \alpha - (d+2)/2}\xi_\lambda.
+  \]
+  令噪声前幂次为零得 $\alpha = 1 - \frac{d}{2}$，此时非线性项前的标度因子为 $\lambda^\alpha = \lambda^{1 - d/2}$。因此当 $\lambda \downarrow 0$ 时：
+  \begin{itemize}[leftmargin=1.6em]
+    \item $d = 1$：标度盈余 $\delta = 1 - \frac{1}{2} = \frac{1}{2} > 0$，非线性项在小尺度严格衰减，满足局部亚临界条件；
+    \item $d = 2$：标度盈余 $\delta = 1 - \frac{2}{2} = 0$，非线性项与线性扩散及噪声具有完全相同的标度，处于精确临界状态。
+  \end{itemize}
+  \textbf{视角二（正则性结构树展开齐次度增量）}：在抽象不动点 $H = \mathcal{I}((\grad H)^2 + \Xi) + \cdots$ 中，用任意子节点 $\mathcal{I}'(\tau_1)\mathcal{I}'(\tau_2)$ 替换一个噪声叶节点 $\Xi$（等价于将方程展开深入一步），若每增加一次二元树分叉（新添两个边 $\mathcal{I}'$ 与一个叶 $\Xi$），齐次度变化量为
+  \[
+    \Delta_{\mathrm{tree}} = |\mathcal{I}'(\Xi)^2| - |\Xi|
+    = (-d - 2\kappa) - \left(-\frac{d+2}{2} - \kappa\right)
+    = 1 - \frac{d}{2} - \kappa.
+  \]
+  当 $d = 1$ 且取 $\kappa < \frac{1}{2}$ 时，$\Delta_{\mathrm{tree}} = \frac{1}{2} - \kappa > 0$，故任意给定阈值 $\gamma$ 以下仅存在有限个树符号，模型空间各齐次层有限维且 $A$ 无聚点。反之当 $d = 2$ 时，形式齐次度增量 $1 - \frac{d}{2} = 0$（计入 $-\kappa$ 甚至为 $-\kappa < 0$），沿链条 $\Xi \to (\mathcal{I}'(\Xi))^2 \to \mathcal{I}'(\Xi)\mathcal{I}'((\mathcal{I}'(\Xi))^2) \to \cdots$ 生成无穷多个齐次度均为 $-2$（或向 $-\infty$ 漂移）的树符号，破坏了 $A$ 下有界且每层有限维的正则性结构基石。
+
+  (c) 在 $d = 1$ 中，记 $|\Xi| = -\frac{3}{2} - \kappa$、$|\mathcal{I}'(\Xi)| = -\frac{1}{2} - \kappa$（$\mathcal{I}'$ 提升齐次度 $+1$）。按齐次度从小到大，1D KPZ 方程右端 $(\partial_x h)^2 + \Xi$ 展开出的前四个负齐次度核心树符号依次为：
+  \begin{enumerate}[leftmargin=1.8em]
+    \item $\Xi$：齐次度 $-\frac{3}{2} - \kappa$；
+    \item $\bigl(\mathcal{I}'(\Xi)\bigr)^2$：齐次度 $-1 - 2\kappa$；
+    \item $\mathcal{I}'(\Xi)\,\mathcal{I}'\bigl((\mathcal{I}'(\Xi))^2\bigr)$（与单因子项 $\mathcal{I}'(\Xi)$ 同级）：齐次度 $-\frac{1}{2} - 3\kappa$（单因子 $\mathcal{I}'(\Xi)$ 为 $-\frac{1}{2} - \kappa$）；
+    \item $\bigl(\mathcal{I}'((\mathcal{I}'(\Xi))^2)\bigr)^2$ 与 $\mathcal{I}'(\Xi)\,\mathcal{I}'\bigl(\mathcal{I}'(\Xi)\,\mathcal{I}'((\mathcal{I}'(\Xi))^2)\bigr)$：齐次度均为 $-4\kappa$。
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch9-6}]
+  对 $\alpha = 1/2, \beta = 1$，取 $B_{\alpha,\beta} = \alpha^{-1}\arctan(\beta\tan(\frac{\pi\alpha}{2})) = \frac{\pi}{2}$ 与 $S_{\alpha,\beta} = (1 + \beta^2\tan^2(\frac{\pi\alpha}{2}))^{1/(2\alpha)} = 2$，一般 CMS 抽样公式对 $t = 1$ 生成 $1/2$-稳定下属过程变量 $\tau_1$，其精确分布与标准布朗运动首达水平 $1$ 的首达时 $T_1 \stackrel{d}{=} 1/Z^2$ 完全一致。在一维布朗路径模拟中，若相邻网格点均满足 $b_0, b_1 < 1$，步内布朗桥越过水平 $1$ 的精确概率为 $\exp\bigl(-2(1 - b_0)(1 - b_1)/\Delta t\bigr)$，加入该修正可消除离散网格对首达时的系统高估。自包含验证程序如下：
+
+\begin{pythoncode}
+import numpy as np
+from scipy import stats
+
+rng = np.random.default_rng(96)
+t_lev, M_cms = 1.0, 80000
+
+# (a) CMS 算法抽取 beta=1 的 1/2-稳定下属过程样本
+al, be = 0.5, 1.0
+B_ab = np.arctan(be * np.tan(0.5 * np.pi * al)) / al
+S_ab = (1.0 + (be * np.tan(0.5 * np.pi * al)) ** 2) ** (
+    0.5 / al
+)
+U = rng.uniform(-0.5 * np.pi, 0.5 * np.pi, size=M_cms)
+W = rng.exponential(1.0, size=M_cms)
+p1 = np.sin(al * (U + B_ab)) / (np.cos(U) ** (1.0 / al))
+p2 = (np.cos(U - al * (U + B_ab)) / W) ** ((1.0 - al) / al)
+tau_cms = (t_lev ** 2) * S_ab * p1 * p2
+
+def levy_cdf(s):
+    return 2.0 * (1.0 - stats.norm.cdf(t_lev / np.sqrt(s)))
+
+def levy_pdf(s):
+    c0 = t_lev / np.sqrt(2.0 * np.pi * (s ** 3))
+    return c0 * np.exp(-0.5 * (t_lev ** 2) / s)
+
+ks_cms = stats.kstest(tau_cms, levy_cdf)
+cnt, ed = np.histogram(tau_cms, bins=40, range=(0.1, 6.0))
+emp_pdf = cnt / (M_cms * np.diff(ed))
+xc = 0.5 * (ed[:-1] + ed[1:])
+l1_cms = float(np.sum(np.abs(emp_pdf - levy_pdf(xc))
+                      * np.diff(ed)))
+assert ks_cms.statistic < 0.01 and l1_cms < 0.03
+print(f"CMS 1/2-stable: KS={ks_cms.statistic:.4f} "
+      f"(p={ks_cms.pvalue:.3f}) L1={l1_cms:.4f}")
+
+# (b) 一维布朗运动首达水平 1 的首达时 (含布朗桥步内越界修正)
+M_bm, dt_bm, T_max = 15000, 0.005, 40.0
+n_bm = int(T_max / dt_bm)
+hits = np.full(M_bm, np.inf)
+B = np.zeros(M_bm)
+alive = np.ones(M_bm, dtype=bool)
+sq_dt = np.sqrt(dt_bm)
+for k in range(n_bm):
+    idx = np.flatnonzero(alive)
+    if idx.size == 0:
+        break
+    b0 = B[idx]
+    b1 = b0 + rng.normal(0.0, sq_dt, size=idx.size)
+    crossed = b1 >= t_lev
+    sub = ~crossed
+    if np.any(sub):
+        p_br = np.exp(-2.0 * (t_lev - b0[sub])
+                      * (t_lev - b1[sub]) / dt_bm)
+        br_hit = rng.random(size=p_br.size) < p_br
+        c_idx = idx[crossed]
+        b_idx = idx[sub][br_hit]
+        if c_idx.size > 0:
+            hits[c_idx] = (k + 0.5) * dt_bm
+            alive[c_idx] = False
+        if b_idx.size > 0:
+            hits[b_idx] = (k + 0.5) * dt_bm
+            alive[b_idx] = False
+    else:
+        hits[idx] = (k + 0.5) * dt_bm
+        alive[idx] = False
+    B[idx] = b1
+
+s_grid = np.array([0.25, 0.5, 1.0, 2.0, 5.0, 15.0, 35.0])
+emp_cdf = np.array([np.mean(hits <= s) for s in s_grid])
+th_cdf = levy_cdf(s_grid)
+max_err = float(np.max(np.abs(emp_cdf - th_cdf)))
+assert max_err < 0.015
+print(f"BM hit: max_CDF_err={max_err:.4f} "
+      f"P(T<=1)={emp_cdf[2]:.4f} (th={th_cdf[2]:.4f})")
+
+# (c) 独立布朗从属变换验证 Cauchy 分布 (呼应习题 9.1)
+Z = rng.normal(size=M_cms)
+C = np.sqrt(tau_cms) * Z
+ks_c = stats.kstest(C, stats.cauchy.cdf)
+assert ks_c.statistic < 0.01
+print(f"Subord BM -> Cauchy: KS={ks_c.statistic:.4f} "
+      f"(p={ks_c.pvalue:.3f})")
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+CMS 1/2-stable: KS=0.0028 (p=0.557) L1=0.0143
+BM hit: max_CDF_err=0.0064 P(T<=1)=0.3169 (th=0.3173)
+Subord BM -> Cauchy: KS=0.0019 (p=0.933)
+\end{verbatim}
+实验精确验证了三者等价性：(1) CMS 生成的 $80{,}000$ 个 $1/2$-稳定下属过程样本与精确 L\'evy 分布的 KS 统计量仅为 $0.0028$（$p = 0.557$），直方图与 L\'evy 密度在 $[0.1, 6.0]$ 上的 $L^1$ 误差仅为 $0.0143$；(2) $15{,}000$ 条布朗路径经步内桥修正后的首达时经验分布函数在跨度超过两百倍的 $7$ 个测试点上与 L\'evy 分布函数最大绝对误差仅 $0.0064$（$P(T_1 \le 1) = 0.3169$ 紧贴理论值 $0.3173$）；(3) 独立正态变量按 $\sqrt{\tau_1}$ 缩放后与标准 Cauchy 分布的 KS 统计量为 $0.0019$（$p = 0.933$），数值上直观印证了习题~\ref{ex:ch9-1} 的从属表示。
+\end{solution}

@@ -182,6 +182,11 @@ function transformMarkdown(raw) {
   // 旧版转换器将引文内的 tabular 输出成了用 $$ 包裹的 Markdown 表格。
   text = text.replace(/^> \$\$\r?\n>\r?\n> (\|[^\n]*\n(?:\|[^\n]*\n)+)>\r?\n> \$\$/gm,
     (_, table) => table.trimEnd().replace(/^/gm, '> '))
+  // 卷二第 5 章非分叉符号在 TeX 展开后含内嵌 $ 与 \hss，在切分行内公式前改写为 KaTeX 兼容记号。
+  text = text.replace(
+    /\\mathop\{\\mathchoice\{\\displaystyle\\kern 5\.7pt\\hbox to 0pt\{\\hss\$\\mid\$\\hss\}[\s\S]*?\\kern 3pt\}\}/g,
+    '\\mathrel{\\mathop{\\perp\\!\\!\\!\\perp}}'
+  )
   text = convertGithubAlertsToContainers(text)
   text = text.replace(
     /^([ \t]*)\$\$\s+(\$\\blacksquare\$)\s*$/gm,

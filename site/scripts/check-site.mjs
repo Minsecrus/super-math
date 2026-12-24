@@ -90,15 +90,15 @@ for (const [key, cnt] of pairs) {
     }
   }
 }
-if (chapters.length !== 123 || answers !== 714 || exercises !== answers) {
-  errors.push(`${chapters.length} 章与 ${answers} 条解答链接、${exercises} 条习题链接不匹配（预期 123 章、714 对）`)
+if (chapters.length !== 209 || answers !== 1254 || exercises !== answers) {
+  errors.push(`${chapters.length} 章与 ${answers} 条解答链接、${exercises} 条习题链接不匹配（预期 209 章、1254 对）`)
 }
 // 站点同步从现有文件生成下载列表，须另外检查整册缺失的情况。
 for (const name of ['超级数学', '超级数学_习题全解', '超级数学_含习题全解']) {
   const file = 'pdfs/book/' + name + '.pdf'
   if (!pdfs.has(file)) errors.push('缺少合订本下载入口 ' + file)
 }
-for (const i of [1, 2, 3, 4, 5, 6, 7, 9, 10]) {
+for (const i of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
   const tag = String(i).padStart(2, '0')
   const files = [...pdfs].filter((f) => f.startsWith('pdfs/vol' + tag + '/'))
   const main = files.find((f) => !f.includes('_'))

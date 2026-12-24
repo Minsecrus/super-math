@@ -1,0 +1,247 @@
+\section*{第~16 章\texorpdfstring{\quad}{ }\texorpdfstring{$p$}{p}-进 \texorpdfstring{$L$}{L}-函数、\texorpdfstring{$p$}{p}-进 Hodge 理论、类完美空间与 Shimura 簇}
+
+\begin{solution}[\ref{ex:ch16-1}]
+\textbf{情形 $p = 5$ 的直接核验}：由 Bernoulli 数 $B_2 = \frac{1}{6}$ 与 $B_6 = \frac{1}{42}$，直接算出
+\[
+  \frac{B_2}{2} = \frac{1}{12}, \qquad \frac{B_6}{6} = \frac{1}{252}.
+\]
+因 $12 \equiv 2 \pmod 5$ 且 $252 = 50\cdot 5 + 2 \equiv 2 \pmod 5$，两者在 $\Z_5$ 中的模 $5$ 逆元皆为 $3$，从而
+\[
+  \frac{B_2}{2} \equiv 3 \equiv \frac{B_6}{6} \pmod 5.
+\]
+代入 Euler 因子 $(1 - 5^{k-1})$ 与 $\zeta(1-k) = -\frac{B_k}{k}$：
+\begin{align*}
+  (1 - 5)\zeta(-1) &= -(1 - 5)\frac{1}{12} = \frac{1}{3} \equiv 2 \pmod 5, \\
+  (1 - 5^5)\zeta(-5) &= -(1 - 3125)\frac{1}{252} = \frac{781}{63} \equiv \frac{1}{3} \equiv 2 \pmod 5,
+\end{align*}
+二者模 $5$ 严格同余（且事实上在 $\Z_5$ 中 $\frac{781}{63} - \frac{1}{3} = \frac{760}{63} = \frac{5\cdot 152}{63}$，恰有 $v_5 = 1$）。
+
+\textbf{一般奇素数 $p$ 的 Kummer 同余条件}：由定理~\ref{thm:ch16-kubota-leopoldt}(2)，若正偶数 $k, k' \ge 2$ 满足 $(p-1) \nmid k$ 且 $k \equiv k' \pmod{(p-1)p^m}$（其中 $m \ge 0$），则
+\[
+  (1 - p^{k-1})\zeta(1 - k) \equiv (1 - p^{k'-1})\zeta(1 - k') \pmod{p^{m+1}}
+\]
+（当 $m = 0$ 且 $k, k' \ge 2$ 时因 $p^{k-1} \equiv 0 \pmod p$，退化为经典同余 $\frac{B_k}{k} \equiv \frac{B_{k'}}{k'} \pmod p$）。
+
+\textbf{为何必须排除 $(p-1) \mid k$}：一方面，由 von Staudt--Clausen 定理，$B_k + \sum_{(q-1)\mid k} \frac{1}{q} \in \Z$（求和遍历素数 $q$）；当 $(p-1) \mid k$ 时 $v_p(B_k) = -1$，故 $(1-p^{k-1})\zeta(1-k) = -(1-p^{k-1})\frac{B_k}{k}$ 的 $p$-进赋值为 $-1 - v_p(k) < 0$，不再属于 $\Z_p$（例如 $p = 5$ 时 $\frac{B_4}{4} = -\frac{1}{120}$，分母含因子 $5$）。另一方面，在 Mazur 测度证明 \eqref{eq:ch16-mazur-moment} 中，需除以平滑因子 $1 - c^k$；若 $(p-1) \mid k$，则对任意 $p \nmid c$ 均有 $c^k \equiv 1 \pmod p$，使 $1 - c^k$ 落入 $p\Z_p$ 不再可逆，这在解析侧恰对应 $\zeta_p(s)$ 在 $s = 1$ 处的一阶极点。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-2}]
+\textbf{引理（同余提升）}：对任意 $a, b \in \OO_{\C_p}$ 与 $r \ge 1$，若 $a \equiv b \pmod{p^r}$，则 $a^p \equiv b^p \pmod{p^{r+1}}$。事实上，写 $a = b + p^r u$（$u \in \OO_{\C_p}$），由二项式展开
+\[
+  a^p - b^p = \sum_{j=1}^{p-1} \binom{p}{j} b^{p-j} p^{jr} u^j + p^{pr} u^p.
+\]
+由于对 $1 \le j \le p-1$ 有 $p \mid \binom{p}{j}$ 且 $jr \ge r$，又 $pr \ge r + 1$（$p \ge 2, r \ge 1$），故每一项均被 $p^{r+1}$ 整除。
+
+\textbf{收敛性与相容性}：设 $x = (x^{(n)}), y = (y^{(n)}) \in \varprojlim_{z\mapsto z^p}\OO_{\C_p}$。对固定 $n \ge 0$ 与任意 $m \ge 0$，因 $(x^{(n+m+1)})^p = x^{(n+m)}$、$(y^{(n+m+1)})^p = y^{(n+m)}$，展开 $(x^{(n+m+1)} + y^{(n+m+1)})^p$ 得
+\[
+  \bigl(x^{(n+m+1)} + y^{(n+m+1)}\bigr)^p \equiv x^{(n+m)} + y^{(n+m)} \pmod p.
+\]
+反复应用上述引理 $m$ 次，即得
+\[
+  \bigl(x^{(n+m+1)} + y^{(n+m+1)}\bigr)^{p^{m+1}} \equiv \bigl(x^{(n+m)} + y^{(n+m)}\bigr)^{p^m} \pmod{p^{m+1}}.
+\]
+由此序列 $s_{n, m} \coloneqq (x^{(n+m)} + y^{(n+m)})^{p^m}$ 是 $\OO_{\C_p}$ 中的 Cauchy 列；由 $\OO_{\C_p}$ 的 $p$-进完备性知极限 $(x+y)^{(n)} \coloneqq \lim_{m\to\infty} s_{n,m}$ 存在。再取 $p$ 次幂：
+\[
+  \bigl((x+y)^{(n+1)}\bigr)^p = \lim_{m\to\infty} \bigl(x^{(n+1+m)} + y^{(n+1+m)}\bigr)^{p^{m+1}} = (x+y)^{(n)},
+\]
+故 $x + y \in \varprojlim_{z\mapsto z^p}\OO_{\C_p}$ 良定义。
+
+\textbf{与 $\OO_{\C_p}^\flat = \varprojlim_{z\mapsto z^p}\OO_{\C_p}/p$ 的环同构与特征 $p$}：考虑自然逐分量模 $p$ 映射 $\pi : \varprojlim_{z\mapsto z^p}\OO_{\C_p} \to \varprojlim_{z\mapsto z^p}\OO_{\C_p}/p$。显然 $\pi(xy) = \pi(x)\pi(y)$；又对任意 $m \ge 0$，上面同余表明 $(x+y)^{(n)} \equiv x^{(n)} + y^{(n)} \pmod p$，故 $\pi(x+y) = \pi(x) + \pi(y)$。反过来，任给 $\bar{x} = (\bar{x}_n)_{n\ge 0} \in \varprojlim_{z\mapsto z^p}\OO_{\C_p}/p$，在 $\OO_{\C_p}$ 中任取代表元 $\tilde{x}_n$（满足 $\tilde{x}_{n+1}^p \equiv \tilde{x}_n \pmod p$），由同一引理知 $\tilde{x}_{n+m}^{p^m}$ 当 $m \to \infty$ 时收敛于与代表元选取无关的极限 $x^{(n)} \in \OO_{\C_p}$，构成 $\pi$ 的双边逆。由于目标环 $\varprojlim \OO_{\C_p}/p$ 是特征 $p$ 交换环，经双射 $\pi$ 传输结构即证 $\varprojlim \OO_{\C_p}$ 关于该加法与逐分量乘法构成特征 $p$ 交换环（特别地，$p \cdot x$ 的第 $n$ 坐标为 $\lim_{m\to\infty}(p x^{(n+m)})^{p^m} = \lim_{m\to\infty} p^{p^m} x^{(n)} = 0$）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-3}]
+\textbf{多项式 Mahler 展开的有限终止性}：对单项式 $g(x) = x^k$（$k \ge 1$），有
+\[
+  (\Delta g)(x) = (x + 1)^k - x^k = \sum_{j=0}^{k-1} \binom{k}{j} x^j,
+\]
+这是次数严格下降至 $k - 1$ 的多项式；常多项式经 $\Delta$ 作用后为零。由线性性并对次数 $d$ 作归纳，对任意 $f(x) = \sum_{j=0}^d c_j x^j \in L[x]$ 均有 $\deg(\Delta^n f) \le d - n$（$0 \le n \le d$），且对一切 $n > d$ 恒有 $\Delta^n f \equiv 0$，从而 $a_n(f) = (\Delta^n f)(0) = 0$（$n > d$）。又多项式 $f(x)$ 与 $\sum_{n=0}^d (\Delta^n f)(0)\binom{x}{n}$ 次数均不超过 $d$，且在 $d + 1$ 个互异整数点 $x = 0, 1, \dots, d$ 上取相同值（由 $E^k = (1+\Delta)^k$），故二者作为多项式在 $L[x]$ 中恒等。
+
+\textbf{一般连续函数的等距性}：设 $f \in C(\Z_p, L)$，由定理~\ref{thm:ch16-mahler-amice}(1) 有绝对一致收敛展开 $f(x) = \sum_{n=0}^\infty a_n(f)\binom{x}{n}$，其中 $a_n(f) = (\Delta^n f)(0) = \sum_{j=0}^n (-1)^{n-j}\binom{n}{j}f(j)$。分两向验证：
+\begin{enumerate}[leftmargin=1.8em, label=(\arabic*)]
+  \item \emph{上界 $\|f\|_\infty \le \sup_{n \ge 0} |a_n(f)|_p$}：对任意 $x \in \Z_p$，因 $\binom{x}{n} \in \Z_p$ 有 $|\binom{x}{n}|_p \le 1$；由非阿基米德强三角不等式得
+  \[
+    |f(x)|_p = \left|\sum_{n=0}^\infty a_n(f)\binom{x}{n}\right|_p
+    \le \sup_{n \ge 0} \left|a_n(f)\binom{x}{n}\right|_p
+    \le \sup_{n \ge 0} |a_n(f)|_p,
+  \]
+  对 $x \in \Z_p$ 取上确界即得 $\|f\|_\infty \le \sup_{n\ge 0} |a_n(f)|_p$。
+  \item \emph{下界 $\sup_{n \ge 0} |a_n(f)|_p \le \|f\|_\infty$}：对每个 $n \ge 0$，因 $(-1)^{n-j}\binom{n}{j} \in \Z$ 的 $p$-进绝对值不超过 $1$，再次使用强三角不等式得
+  \[
+    |a_n(f)|_p = \left|\sum_{j=0}^n (-1)^{n-j}\binom{n}{j}f(j)\right|_p
+    \le \max_{0 \le j \le n} |f(j)|_p \le \|f\|_\infty.
+  \]
+  对 $n \ge 0$ 取上确界即得 $\sup_{n \ge 0} |a_n(f)|_p \le \|f\|_\infty$。
+\end{enumerate}
+综合两向不等式即证 $\|f\|_\infty = \sup_{n \ge 0} |(\Delta^n f)(0)|_p$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-4}]
+固定相容 $p$-幂单位根序列 $\varepsilon = (1, \zeta_p, \zeta_{p^2}, \dots) \in \OO_{\C_p}^\flat$。首先验证 $t \coloneqq \log([\varepsilon]) = \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}([\varepsilon] - 1)^n$ 属于 $A_{\mathrm{cris}} \subset \mathbf{B}_{\mathrm{cris}}$ 并计算 $G_{\Q_p}$ 与 $\varphi$ 的作用：
+\begin{enumerate}[leftmargin=1.8em, label=(\arabic*)]
+  \item \textbf{$t \in A_{\mathrm{cris}}$}：因 $\theta([\varepsilon] - 1) = \varepsilon^\sharp - 1 = 1 - 1 = 0$，故 $[\varepsilon] - 1 \in \ker\theta = (\xi)$。在除幂环 $A_{\mathrm{cris}}$ 中，$\frac{([\varepsilon]-1)^n}{n} = (n-1)!\,\frac{([\varepsilon]-1)^n}{n!} \in (n-1)!\,A_{\mathrm{cris}}$，随着 $n \to \infty$ 有 $v_p((n-1)!) \to \infty$，故级数 $p$-进收敛于 $A_{\mathrm{cris}}$ 中。
+  \item \textbf{Galois 作用 $g(t) = \chi_{\mathrm{cyc}}(g)\,t$}：对任意 $g \in G_{\Q_p}$，按分圆特征标定义有 $g(\zeta_{p^m}) = \zeta_{p^m}^{\chi_{\mathrm{cyc}}(g)}$（对一切 $m \ge 1$）。若 $c = \chi_{\mathrm{cyc}}(g) \in \Z_p^\times$，则 $g(\varepsilon) = \varepsilon^c$（当 $c$ 为正整数时逐坐标即得；一般 $c \in \Z_p^\times$ 由连续性延拓），从而在 $A_{\inf}$ 中 $g([\varepsilon]) = [\varepsilon]^c$。代入对数级数并利用连续性与形式恒等式 $\log((1+u)^c) = c\log(1+u)$ 得
+  \[
+    g(t) = \log\bigl(g([\varepsilon])\bigr) = \log\bigl([\varepsilon]^{\chi_{\mathrm{cyc}}(g)}\bigr) = \chi_{\mathrm{cyc}}(g)\,t.
+  \]
+  \item \textbf{Frobenius 作用 $\varphi(t) = pt$}：因 $A_{\inf}$ 上 Frobenius 满足 $\varphi([\varepsilon]) = [\varepsilon^p] = [\varepsilon]^p$，代入对数即得 $\varphi(t) = \log([\varepsilon]^p) = p\log([\varepsilon]) = pt$。
+  \item \textbf{晶态性与 $D_{\mathrm{cris}}(\Q_p(1))$}：设 $e_1$ 为 $\Q_p(1)$ 的基向量，满足 $g(e_1) = \chi_{\mathrm{cyc}}(g)\,e_1$。考虑元素 $v_0 \coloneqq t^{-1} \otimes e_1 \in \mathbf{B}_{\mathrm{cris}} \otimes_{\Q_p} \Q_p(1)$。对任意 $g \in G_{\Q_p}$ 有
+  \[
+    g(v_0) = g(t)^{-1} \otimes g(e_1) = \bigl(\chi_{\mathrm{cyc}}(g)^{-1} t^{-1}\bigr) \otimes \bigl(\chi_{\mathrm{cyc}}(g) e_1\bigr) = v_0.
+  \]
+  故 $v_0 \in D_{\mathrm{cris}}(\Q_p(1)) = (\mathbf{B}_{\mathrm{cris}} \otimes_{\Q_p} \Q_p(1))^{G_{\Q_p}}$ 非零；结合维数界 $\dim_{\Q_p} D_{\mathrm{cris}}(\Q_p(1)) \le 1$ 得 $D_{\mathrm{cris}}(\Q_p(1)) = \Q_p \cdot v_0$，等号成立，因而 $\Q_p(1)$ 为晶态表示。
+  \item \textbf{滤过 $\varphi$-模与 Hodge--Tate 权}：Frobenius 在 $v_0$ 上的作用为 $\varphi(v_0) = \varphi(t)^{-1} \otimes e_1 = p^{-1} t^{-1} \otimes e_1 = p^{-1} v_0$（故 Newton 斜率为 $-1$）。在 $\mathbf{B}_{\mathrm{dR}}$ 的滤过 $\mathrm{Fil}^r \mathbf{B}_{\mathrm{dR}} = t^r \mathbf{B}_{\mathrm{dR}}^+$ 下，$t^{-1} \in \mathrm{Fil}^{-1}\mathbf{B}_{\mathrm{dR}} \setminus \mathrm{Fil}^0\mathbf{B}_{\mathrm{dR}}$，故
+  \[
+    \mathrm{Fil}^r D_{\mathrm{cris}}(\Q_p(1)) = \begin{cases} \Q_p v_0, & r \le -1, \\ 0, & r \ge 0. \end{cases}
+  \]
+  滤过唯一跳跃位于 $r = -1$，按本章约定（$\C_p(1)$ 之权为 $+1$）其 Hodge--Tate 权为 $+1$（若按滤过跳跃下标约定则记作 $-1$）。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-5}]
+记有限层 $K_n \coloneqq \Q_p(\zeta_{p^n})$（$n \ge 1$），$\OO_{K_n} = \Z_p[\zeta_{p^n}]$，以及 $K_\infty \coloneqq \bigcup_{n \ge 1} K_n$，其完备化为 $K = \widehat{K_\infty}$。分三步证明：
+
+\textbf{第一步：$K$ 是类完美域}。核验定义~\ref{def:ch16-perfectoid}(1) 的三条公理：
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{非离散赋值与 $|p|_K < 1$}：规范化赋值 $v_p(p) = 1$（即 $|p|_K = p^{-1} < 1$）。对每个 $n \ge 1$，$\zeta_{p^n} - 1$ 是分圆多项式 $\Phi_{p^n}(1+X)$（Eisenstein 多项式，次数 $\varphi(p^n) = (p-1)p^{n-1}$）的根，故 $v_p(\zeta_{p^n} - 1) = \frac{1}{(p-1)p^{n-1}} \to 0$，值群含全体 $\frac{1}{(p-1)p^{n-1}}\Z$，非离散。
+  \item \emph{Frobenius $\Phi : \OO_K/p \to \OO_K/p$ 满射}：由于 $\OO_{K_\infty} = \bigcup_{n\ge 1}\OO_{K_n}$ 在 $\OO_K$ 中稠密，只需验证任意 $a \in \OO_{K_n}$ 模 $p$ 均属于 $\Phi(\OO_{K_{n+1}}/p)$。写 $a = \sum_{j=0}^{m} c_j \zeta_{p^n}^j$（$c_j \in \Z_p$），取 $b \coloneqq \sum_{j=0}^{m} c_j \zeta_{p^{n+1}}^j \in \OO_{K_{n+1}}$。由 Fermat 小定理 $c_j^p \equiv c_j \pmod p$ 及 $\zeta_{p^{n+1}}^p = \zeta_{p^n}$，立得
+  \[
+    b^p \equiv \sum_{j=0}^m c_j^p \zeta_{p^{n+1}}^{pj} \equiv \sum_{j=0}^m c_j \zeta_{p^n}^j = a \pmod p.
+  \]
+  故 $\Phi$ 满射，从而 $K$ 为类完美域。
+\end{itemize}
+
+\textbf{第二步：伪一致化元与模 $\varpi$ 同构}。取 $\varepsilon \coloneqq (1, \zeta_p, \zeta_{p^2}, \dots) \in \OO_K^\flat$，令 $t \coloneqq \varepsilon - 1 \in \OO_K^\flat$。因 $\OO_K^\flat$ 是特征 $p$ 完美环，对每个 $n \ge 1$ 有唯一 $p^n$ 次根 $t^{1/p^n} = \varepsilon^{1/p^n} - 1$，其中 $\varepsilon^{1/p^n} = (\zeta_{p^n}, \zeta_{p^{n+1}}, \dots)$。由倾斜加法定义，取伪一致化元 $\varpi^\flat \coloneqq t^{1/p} = \varepsilon^{1/p} - 1$，其逆倾斜像 $\varpi \coloneqq (\varpi^\flat)^\sharp = \lim_{m\to\infty}(\zeta_{p^{m+1}} - 1)^{p^m} \in \OO_K$ 满足
+\[
+  v_p(\varpi) = \lim_{m\to\infty} p^m \cdot v_p(\zeta_{p^{m+1}} - 1) = \lim_{m\to\infty} \frac{p^m}{(p-1)p^m} = \frac{1}{p-1} = v_p(\zeta_p - 1).
+\]
+特别地，$\varpi\OO_K = (\zeta_p - 1)\OO_K$，且 $(\zeta_p - 1) \mid p$ 于 $\OO_K$ 中（因 $p = u(\zeta_p - 1)^{p-1}$，$u \in \OO_{K_1}^\times$，而 $p - 1 \ge 1$）。于是对每个 $n \ge 1$，$\OO_{K_n} = \OO_{K_1}[\zeta_{p^n} - 1]$ 模 $(\zeta_p - 1)$ 后满足 $p \equiv 0$ 与 $(\zeta_{p^n} - 1)^{p^{n-1}} \equiv \zeta_p - 1 \equiv 0$，且 $\OO_{K_1}/(\zeta_p - 1) \cong \F_p$，给出环同构
+\[
+  \OO_{K_n}/(\zeta_p - 1) \;\cong\; \F_p[X]/(X^{p^{n-1}}), \qquad X \longmapsto \zeta_{p^n} - 1.
+\]
+又由 $(t^{1/p^n})^\sharp = \lim_{m\to\infty}(\zeta_{p^{n+m}} - 1)^{p^m} \equiv \zeta_{p^n} - 1 \pmod p$（从而模 $\zeta_p - 1$ 同余），可见自然连续环同态 $\iota : \F_p[[t^{1/p^\infty}]]^\wedge \to \OO_K^\flat$（此处完备化为 $t^{1/p}$-进完备化）在模 $t^{1/p}$ 后恰诱导出同构
+\[
+  \F_p[t^{1/p^\infty}]/(t^{1/p}) \;\xrightarrow{\;\sim\;}\; \bigcup_{n\ge 1} \OO_{K_n}/(\zeta_p - 1)
+  = \OO_K/\varpi \;\cong\; \OO_K^\flat/t^{1/p}.
+\]
+
+\textbf{第三步：完备化提升与分式域同构}。由于源环 $\F_p[[t^{1/p^\infty}]]^\wedge$ 与目标环 $\OO_K^\flat$ 均无 $t^{1/p}$-挠且关于 $t^{1/p}$-进拓扑完备，模 $t^{1/p}$ 为同构立即蕴含 $\iota : \F_p[[t^{1/p^\infty}]]^\wedge \xrightarrow{\sim} \OO_K^\flat$ 本身为拓扑环同构。最后两端同反转伪一致化元 $t$，即得拓扑域同构
+\[
+  K^\flat = \OO_K^\flat[t^{-1}] \;\cong\; \F_p((t^{1/p^\infty}))^\wedge.
+\]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch16-6}]
+自包含 Python 程序如下：实现 $\Q_5$ 与二次扩域 $\Q_5(\sqrt{5})$ 上的 $p$-进对数 $\log_5(1+5x)$，计算 Kubota--Leopoldt 插值表 $L_5(1-k, \omega^2)$（含 $k = 4\cdot 5^m$ 逼近 $s = 1$ 与 $k \equiv 2 \pmod 4$ 验证 Kummer 同余），并与 Leopoldt 类数公式 $\frac{2\log_5(\varepsilon)}{\sqrt{5}}$ 及 Mazur 测度部分和作三重交叉核验：
+\begin{pythoncode}
+from fractions import Fraction
+import sympy as sp
+
+P = 5
+
+def frac_mod_pn(q, prec):
+    mod = P ** prec
+    assert q.denominator % P != 0
+    return (q.numerator * pow(q.denominator, -1, mod)) % mod
+
+def base5_digits(val, prec):
+    return [(val // (P ** i)) % P for i in range(prec)]
+
+# (1) 5-adic logarithm log5(1 + 5*x) in Q5 and in Q5(sqrt(5))
+def log5_scalar(x_frac, terms=20):
+    # Computes log5(1 + 5*x) as exact Fraction
+    z = 5 * x_frac
+    s, zp = Fraction(0), Fraction(1)
+    for n in range(1, terms + 1):
+        zp *= z
+        s += (zp / n) if (n % 2 == 1) else (-zp / n)
+    return s
+
+def q5_mul(u, v):
+    return (u[0] * v[0] + 5 * u[1] * v[1], u[0] * v[1] + u[1] * v[0])
+
+def log5_quad(x_pair, terms=22):
+    # Computes log5(1 + 5*(a + b*sqrt(5))) in Q(sqrt(5))
+    z = (5 * x_pair[0], 5 * x_pair[1])
+    s = (Fraction(0), Fraction(0))
+    zp = (Fraction(1), Fraction(0))
+    for n in range(1, terms + 1):
+        zp = q5_mul(zp, z)
+        sgn = 1 if (n % 2 == 1) else -1
+        s = (s[0] + sgn * zp[0] / n, s[1] + sgn * zp[1] / n)
+    return s
+
+# Sanity check: log5((1+5)*(1+10)) == log5(1+5) + log5(1+10) mod 5**12
+prec_chk = 12
+# (1+5)*(1+10) = 66 = 1 + 5*13
+lhs = frac_mod_pn(log5_scalar(Fraction(13)), prec_chk)
+rhs = frac_mod_pn(log5_scalar(Fraction(1)) + log5_scalar(Fraction(2)), prec_chk)
+assert lhs == rhs
+print(f"log5 homomorphism check mod 5**{prec_chk}: OK ({lhs})")
+
+# (2) Kubota-Leopoldt interpolation table for L5(1 - k, omega2)
+chi5 = {1: 1, 2: -1, 3: -1, 4: 1}
+x_sym = sp.Symbol("x")
+
+def L5_omega2_at_1_minus_k(k):
+    if k % 4 == 0:
+        Bk = sp.bernoulli(k, x_sym)
+        s = sp.Rational(0)
+        for a, val in chi5.items():
+            s += val * Bk.subs(x_sym, sp.Rational(a, 5))
+        B_chi = sp.Rational(5 ** (k - 1)) * s
+        q = -B_chi / k
+        return Fraction(int(q.p), int(q.q))
+    if k % 4 == 2:
+        Bk = sp.bernoulli(k)
+        q = -(1 - sp.Rational(5 ** (k - 1))) * Bk / k
+        return Fraction(int(q.p), int(q.q))
+    return Fraction(0)
+
+PREC = 7
+print("Interpolation table for L5(1 - k, omega2) (base-5 digits):")
+vals_0 = {}
+for k in (4, 20, 100):
+    v = frac_mod_pn(L5_omega2_at_1_minus_k(k), PREC)
+    vals_0[k] = v
+    print(f"  k={k:3d} (s={1-k:4d}): digits={base5_digits(v, PREC)}")
+
+vals_2 = {}
+for k in (2, 6, 22, 102):
+    v = frac_mod_pn(L5_omega2_at_1_minus_k(k), PREC)
+    vals_2[k] = v
+    print(f"  k={k:3d} (s={1-k:4d}): digits={base5_digits(v, PREC)}")
+
+# Verify Kummer congruences mod 5, 5**2, 5**3
+assert (vals_2[6] - vals_2[2]) % 5 == 0
+assert (vals_2[22] - vals_2[2]) % 25 == 0
+assert (vals_2[102] - vals_2[2]) % 125 == 0
+
+# (3) Three-way verification of L5(1, omega2)
+# Method A: Leopoldt formula 2*log5(eps)/sqrt(5) with -eps**10 = 1 + 5*(-25 - 11*sqrt(5))/2
+log_neg_eps10 = log5_quad((Fraction(-25, 2), Fraction(-11, 2)), terms=22)
+# log5(eps) = log5(-eps**10)/10, so 2*log5(eps)/sqrt(5) = (sqrt5 coeff) / 5
+L1_leop = frac_mod_pn(log_neg_eps10[1] / 5, PREC)
+
+# Method B: Check interpolation convergence L5(1 - 4*5**m, omega2) == L1 mod 5**(m+1)
+for m, k in ((0, 4), (1, 20), (2, 100)):
+    assert (vals_0[k] - L1_leop) % (5 ** (m + 1)) == 0
+
+# Method C: Mazur measure partial sum at level n = 5
+n_lvl = 5
+mod5 = 5 ** n_lvl
+inv2 = pow(2, -1, mod5)
+maz_sum = 0
+for a in range(1, mod5):
+    if a % 5 == 0:
+        continue
+    b = (inv2 * a) % mod5
+    mu_a = ((2 * b - a) // mod5 - inv2) % mod5
+    maz_sum = (maz_sum + chi5[a % 5] * pow(a, -1, mod5) * mu_a) % mod5
+L1_mazur = (maz_sum * inv2) % mod5
+assert L1_mazur == L1_leop % mod5
+
+print(f"Leopoldt L5(1, omega2) digits: {base5_digits(L1_leop, PREC)}")
+print(f"Mazur    L5(1, omega2) mod 5**5: {base5_digits(L1_mazur, n_lvl)} (exact match)")
+\end{pythoncode}
+  \textbf{说明}：程序同时以三种独立路径算出 $L_5(1, \omega^2) = 2 + 1\cdot 5 + 2\cdot 5^2 + 4\cdot 5^3 + 1\cdot 5^4 + 2\cdot 5^5 + 1\cdot 5^6 + O(5^7)$：(1) Leopoldt $p$-进类数公式借 $-\varepsilon^{10} = 1 + 5\bigl(-\frac{25+11\sqrt{5}}{2}\bigr)$ 直接调用 $\log_5(1+5x)$；(2) 插值点 $k = 4, 20, 100$ 依次在模 $5, 5^2, 5^3$ 下精确逼近 $L_5(1, \omega^2)$；(3) Mazur 测度在第 $5$ 层分划上的 Riemann 和与 Leopoldt 值在模 $5^5$ 下逐位吻合。
+\end{solution}

@@ -1,0 +1,226 @@
+\section*{第~15 章\texorpdfstring{\quad}{ }模性定理、BSD 猜想、Arakelov 几何与 Iwasawa 理论}
+
+\begin{solution}[\ref{ex:ch15-1}]
+由 Bernoulli 数的标准递推公式 $\sum_{j=0}^m \binom{m+1}{j} B_j = 0$（初值 $B_0 = 1$）与 \textbf{Von Staudt--Clausen 定理}，对任意正偶数 $2k \ge 2$，有
+\[
+  B_{2k} + \sum_{\substack{q\text{ 素数}\\ (q-1)\mid 2k}} \frac{1}{q} \in \Z,
+\]
+从而 $B_{2k}$ 既约分数的分母恰为无平方因子乘积 $\prod_{(q-1)\mid 2k} q$。特别地，若 $p$ 为奇素数且 $2 \le 2k \le p - 3$，则 $p - 1 \nmid 2k$，故 $p$ 绝不整除 $B_{2k}$ 的分母，即 $B_{2k} \in \Z_{(p)}$；于是 $p \mid \operatorname{num}(B_{2k})$ 当且仅当 $B_{2k} \equiv 0 \pmod p$ 在局部环 $\Z_{(p)}$ 中成立。
+
+先列出前八个偶数指标 Bernoulli 数：
+\begin{align*}
+  B_2 &= \frac{1}{6},\qquad B_4 = -\frac{1}{30},\qquad B_6 = \frac{1}{42},\qquad B_8 = -\frac{1}{30}, \\
+  B_{10} &= \frac{5}{66},\qquad B_{12} = -\frac{691}{2730},\qquad B_{14} = \frac{7}{6},\qquad B_{16} = -\frac{3617}{510}.
+\end{align*}
+对于 $p \in \{3, 5, 7, 11, 13\}$，需要检验的范围 $2 \le 2k \le p - 3$ 至多只涉及 $B_2, \dots, B_{10}$，其分子依次为 $1, -1, 1, -1, 5$，均不能被对应奇素数 $p$ 整除（$p = 5$ 时范围为空）。进一步借助精确递推（或模 $p$ 递推）逐一核验 $p \in \{17, 19, 23, 29, 31\}$（详见习题~\ref{ex:ch15-6} 的精确计算脚本），例如 $p = 17$ 时需检 $2k \le 14$，其中 $\operatorname{num}(B_{12}) = -691 \equiv 6 \pmod{17}$、$\operatorname{num}(B_{14}) = 7 \not\equiv 0 \pmod{17}$；全部奇素数 $3 \le p < 37$ 均满足对一切 $2 \le 2k \le p - 3$ 有 $p \nmid \operatorname{num}(B_{2k})$，故全为正则素数。
+
+当 $p = 37$ 时，对 $2k = 32 \le 34$，由 Von Staudt--Clausen 定理知使 $(q-1) \mid 32$ 的素数恰为 $q \in \{2, 3, 5, 17\}$，其积为 $2\cdot 3\cdot 5\cdot 17 = 510$；精确递推给出
+\[
+  B_{32} = -\frac{7\,709\,321\,041\,217}{510}.
+\]
+作带余除法（或按 $37 \mid 111$ 逐段约化）直接验证：
+\[
+  7\,709\,321\,041\,217 = 37 \times 208\,360\,028\,141,
+\]
+余数为 $0$，即 $37 \mid \operatorname{num}(B_{32})$。因此 $p = 37$ 确为最小非正则素数。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-2}]
+曲线 $E = 11\mathrm{a}1\colon y^2 + y = x^3 - x^2 - 10x - 20$ 的 Weierstrass 系数为 $(a_1, a_2, a_3, a_4, a_6) = (0, -1, 1, -10, -20)$。按标准公式（第~3 章定义）依次算出：
+\begin{align*}
+  b_2 &= a_1^2 + 4a_2 = -4, &
+  b_4 &= 2a_4 + a_1 a_3 = -20, \\
+  b_6 &= a_3^2 + 4a_6 = -79, &
+  b_8 &= a_2 a_3^2 + 4a_2 a_6 - a_4^2 = -21, \\
+  c_4 &= b_2^2 - 24b_4 = 496, &
+  c_6 &= -b_2^3 + 36b_2 b_4 - 216b_6 = 20\,008,
+\end{align*}
+判别式为
+\[
+  \Delta = -b_2^2 b_8 - 8b_4^3 - 27b_6^2 + 9b_2 b_4 b_6 = -161\,051 = -11^5.
+\]
+
+\textbf{约化类型与 Tamagawa 因子}：由于 $\Delta = -11^5$ 仅含素因子 $11$，故 $E$ 在一切素数 $p \ne 11$ 处均具良约化（$c_p = 1$）。在 $p = 11$ 处，$496 = 11\times 45 + 1 \equiv 1 \pmod{11}$，故 $v_{11}(c_4) = 0$ 而 $v_{11}(\Delta) = 5$。由此该方程是全局极小模型，且在 $p = 11$ 处具 Kodaira 型 $\mathrm{I}_5$ 的乘性约化。再判断分裂性：在 $\F_{11}$ 中计算
+\[
+  -\frac{c_6}{c_4} \equiv -\frac{20\,008}{496} \equiv -\frac{10}{1} \equiv 1 = 1^2 \pmod{11},
+\]
+它在 $\F_{11}^\times$ 中是平方元，故奇点处两条切线定义在 $\F_{11}$ 上，为\textbf{分裂乘性约化}（$a_{11} = +1$）。由命题~\ref{prop:ch15-tamagawa}(1)，得 $c_{11} = v_{11}(\Delta) = 5$。
+
+\textbf{确定有理挠群 $E(\Q)_{\mathrm{tors}}$}：在良约化素数 $p = 2, 3$ 处直接枚举 $\F_p$ 上仿射解加无穷远点 $O$：
+\begin{itemize}[leftmargin=1.6em]
+  \item 模 $2$：$y^2 + y \equiv x^3 + x^2 \pmod 2$，当 $x \in \{0, 1\}$ 时右端均为 $0$，而 $y \in \{0, 1\}$ 均使左端为 $0$，故有 $4$ 个仿射点，加上 $O$ 得 $\#\widetilde{E}(\F_2) = 5$；
+  \item 模 $3$：$y^2 + y \equiv x^3 - x^2 - x + 1 = (x-1)^2(x+1) \pmod 3$，分别代入 $x = 0, 1, 2$ 得右端 $1, 0, 0$，方程 $y^2 + y \equiv 1$ 无解、$y^2 + y \equiv 0$ 有 $2$ 解（$y = 0, 2$），故有 $4$ 个仿射点，加上 $O$ 得 $\#\widetilde{E}(\F_3) = 5$。
+\end{itemize}
+由挠点在良素数处的约化单射性（$E(\Q)_{\mathrm{tors}}$ 中阶与 $p$ 互素的部分单射入 $\widetilde{E}(\F_p)$）：由 $p = 2$ 知挠群奇阶部分整除 $5$，由 $p = 3$ 知挠群与 $3$ 互素部分（含 $2$-准素部分）整除 $5$；合起来即得 $|E(\Q)_{\mathrm{tors}}| \mid 5$。
+
+另一方面，直接检验 $P \coloneqq (5, 5)$ 满足 $5^2 + 5 = 30 = 5^3 - 5^2 - 50 - 20$，故 $P \in E(\Q)$。利用群律递推算出
+\[
+  P = (5, 5),\quad 2P = (16, -61),\quad 3P = (16, 60),\quad 4P = (5, -6) = -P,
+\]
+故 $5P = O$，即 $P$ 的阶恰为 $5$。结合 $|E(\Q)_{\mathrm{tors}}| \mid 5$，立得 $E(\Q)_{\mathrm{tors}} = \langle(5, 5)\rangle \iso \Z/5\Z$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-3}]
+曲线 $E = 37\mathrm{a}1\colon y^2 + y = x^3 - x$ 具有系数 $(0, 0, 1, -1, 0)$，算得 $b_2 = 0,\ b_4 = -2,\ b_6 = 1,\ b_8 = -1$，故
+\[
+  c_4 = 48,\qquad c_6 = -216,\qquad \Delta = -8(-2)^3 - 27(1)^2 = 37.
+\]
+在唯一坏素数 $p = 37$ 处，$v_{37}(c_4) = 0$ 且 $v_{37}(\Delta) = 1$，为全局极小模型且具 $\mathrm{I}_1$ 型乘性约化（$c_{37} = 1$）。检验分裂性：在 $\F_{37}$ 中 $-\frac{c_6}{c_4} = \frac{216}{48} = \frac{9}{2} \equiv 23 \pmod{37}$。由二次互反律计算 Legendre 符号：
+\[
+  \left(\frac{23}{37}\right) = \left(\frac{37}{23}\right) = \left(\frac{14}{23}\right)
+  = \left(\frac{2}{23}\right)\left(\frac{7}{23}\right)
+  = (+1)\cdot\Bigl(-\left(\frac{23}{7}\right)\Bigr) = -\left(\frac{2}{7}\right) = -1,
+\]
+故 $E$ 在 $p = 37$ 处为\textbf{非分裂乘性约化}，从而 $a_{37} = -1$。对素数导子 $N = 37$ 的乘性约化曲线，局部根数为 $w_{37} = -a_{37} = +1$，结合阿基米德局部根数 $w_\infty = -1$，全局函数方程符号为 $w_E = w_\infty w_{37} = -1$。代入函数方程~\eqref{eq:ch15-func-eq}：$\Lambda(E, s) = -\Lambda(E, 2 - s)$，令 $s = 1$ 得 $\Lambda(E, 1) = 0$，由于 $\Gamma(1) = 1$，即证 $L(E, 1) = 0$。
+
+\textbf{推导 $L'(E, 1)$ 的指数积分级数}：设 $f(z) = \sum_{n=1}^\infty a_n e^{2\pi i n z} \in S_2(\Gamma_0(37))$ 为对应新形式，由 Fricke 对合变换 $f(i/(Ny)) = -w_E N y^2 f(iy) = N y^2 f(iy)$（$N = 37$）。对 Mellin 积分在 $t = 1/\sqrt{N}$ 处分段，并对 $(0, 1/\sqrt{N})$ 作换元 $t = 1/(Nu)$（置 $y = \sqrt{N}t$ 与 $x_n \coloneqq 2\pi n/\sqrt{N}$），得到对一切 $s \in \C$ 绝对收敛的积分表示：
+\[
+  \Lambda(E, s)
+  = \left(\frac{\sqrt{N}}{2\pi}\right)^s \Gamma(s)\, L(E, s)
+  = \int_1^\infty \bigl(y^{s-1} - y^{1-s}\bigr)\sum_{n=1}^\infty a_n e^{-x_n y}\,\dd y.
+\]
+对 $s$ 求导并令 $s = 1$：因 $L(E, 1) = 0$，左侧导数恰为 $\frac{\sqrt{N}}{2\pi} L'(E, 1)$；右侧由 $\frac{\dd}{\dd s}(y^{s-1} - y^{1-s})\big|_{s=1} = 2\ln y$ 及逐项分部积分
+\[
+  \int_1^\infty (\ln y)\, e^{-x_n y}\,\dd y
+  = \left[-\frac{\ln y}{x_n} e^{-x_n y}\right]_1^\infty
+  + \frac{1}{x_n}\int_1^\infty \frac{e^{-x_n y}}{y}\,\dd y
+  = \frac{E_1(x_n)}{x_n},
+\]
+整理并消去因子 $\frac{\sqrt{N}}{2\pi}$ 即得
+\[
+  L'(E, 1) = 2\sum_{n=1}^\infty \frac{a_n}{n}\, E_1\!\left(\frac{2\pi n}{\sqrt{37}}\right).
+\]
+
+\textbf{数值核验要点}：在 $37\mathrm{a}1$ 上易检 $\#\widetilde{E}(\F_2) = 5,\ \#\widetilde{E}(\F_3) = 7$，故 $|E(\Q)_{\mathrm{tors}}| \mid \gcd(5, 7) = 1$（挠群平凡）。因 $\Delta = 37 > 0$，$4x^3 - 4x + 1 = 0$ 有三个实根，$E(\R)$ 有两个连通分支，AGM 计算实周期给出 $\Omega_E = 2\omega_+ \approx 5.98691729$；截取前 $400$ 项级数算得 $L'(E, 1) \approx 0.30599977$，比值 $L'(E, 1)/\Omega_E \approx 0.05111141$；由点 $P = (0, 0)$（其 $2P = (1, 0),\ 3P = (-1, -1)$ 无限阶）通过射影加倍序列算得 $\widehat{h}(P) \approx 0.05111141$（见第~\ref{sec:ch15-iwasawa} 节代码镜像输出），与 $L'(E, 1)/\Omega_E$ 吻合至小数点后 $8$ 位以上，确认 $|\mathrm{III}(E/\Q)| = 1$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-4}]
+\textbf{第一步（Weierstrass 除法定理）}：固定 $f(T) = \sum_{n=0}^\infty a_n T^n \in \Z_p[[T]]$ 满足 $p \nmid f$，记 $\lambda \coloneqq \min\{n \ge 0 : p \nmid a_n\}$。对任意幂级数 $h(T) = \sum_{n=0}^\infty b_n T^n \in \Z_p[[T]]$，定义截断与移位两个 $\Z_p$-线性算子：
+\[
+  \alpha(h) \coloneqq \sum_{n=0}^{\lambda - 1} b_n T^n \in \Z_p[T],
+  \qquad \tau(h) \coloneqq \sum_{n=\lambda}^{\infty} b_n T^{n - \lambda} \in \Z_p[[T]],
+\]
+使 $h = \alpha(h) + T^\lambda \tau(h)$。由 $\lambda$ 的定义，$\alpha(f) \in p\Z_p[T]$，且 $\tau(f)$ 的常数项为 $a_\lambda \in \Z_p^\times$，故 $\tau(f)$ 是 $\Z_p[[T]]$ 中的可逆元（单位）。
+
+给定 $g \in \Z_p[[T]]$，寻找 $q \in \Z_p[[T]]$ 与次数 $< \lambda$ 的多项式 $r \in \Z_p[T]$ 满足 $g = qf + r$，等价于要求 $\tau(g) = \tau(qf)$ 且 $r = \alpha(g - qf)$。注意到
+\[
+  \tau(qf) = \tau\bigl(q\alpha(f) + q T^\lambda \tau(f)\bigr)
+  = \tau\bigl(q\alpha(f)\bigr) + q\tau(f).
+\]
+在 $\Z_p[[T]]$ 上定义 $\Z_p$-线性算子 $S(h) \coloneqq -\tau(h\alpha(f))\,\tau(f)^{-1}$，则条件 $\tau(qf) = \tau(g)$ 改写为
+\[
+  (I - S)(q) = \tau(g)\,\tau(f)^{-1}.
+\]
+因 $\alpha(f) \in p\Z_p[T]$，对一切 $h \in \Z_p[[T]]$ 有 $S(h) \in p\Z_p[[T]]$，递归得 $S^k(\Z_p[[T]]) \subseteq p^k\Z_p[[T]]$。由于 $\Z_p[[T]]$ 关于 $p$-进拓扑完备且分离（$\bigcap_{k\ge 0} p^k\Z_p[[T]] = \{0\}$），Neumann 级数
+\[
+  q \coloneqq \sum_{k=0}^\infty S^k\bigl(\tau(g)\,\tau(f)^{-1}\bigr) \in \Z_p[[T]]
+\]
+逐系数在 $\Z_p$ 中收敛，且满足 $(I - S)(q) = \tau(g)\tau(f)^{-1}$。若另有一解 $q'$，则 $(I - S)(q - q') = 0 \implies q - q' = S^k(q - q') \in p^k\Z_p[[T]]$ 对一切 $k \ge 1$ 成立，故 $q = q'$，随之 $r = \alpha(g - qf)$ 亦唯一。
+
+\textbf{第二步（Weierstrass 预备定理）}：对 $g = T^\lambda$ 应用上述除法定理，存在唯一的 $q \in \Z_p[[T]]$ 与次数 $< \lambda$ 的 $r \in \Z_p[T]$ 使
+\[
+  T^\lambda = q f + r.
+\]
+模 $p$ 约化（记 $\bar h \coloneqq h \bmod p \in \F_p[[T]]$），由于 $\bar f = T^\lambda \overline{\tau(f)}$ 且 $\overline{\tau(f)} \in \F_p[[T]]^\times$，得 $T^\lambda = T^\lambda \bar q\,\overline{\tau(f)} + \bar r$。比较次数 $< \lambda$ 的项迫使 $\bar r = 0$（即 $r \in p\Z_p[T]$），再消去 $T^\lambda$ 得 $\bar q\,\overline{\tau(f)} = 1$，故 $\bar q(0) \ne 0$，即 $q \in \Z_p[[T]]^\times$。令 $P(T) \coloneqq T^\lambda - r(T)$（首一、次数 $\lambda$、低次系数全在 $p\Z_p$ 中的区分多项式）及 $u(T) \coloneqq q(T)^{-1} \in \Z_p[[T]]^\times$，即得分解 $f = P u$。若 $f = P_1 u_1$ 为另一同类分解，则 $T^\lambda = u_1^{-1} f + (T^\lambda - P_1)$ 且 $\deg(T^\lambda - P_1) < \lambda$，由除法唯一性立得 $u_1^{-1} = q$（即 $u_1 = u$）且 $P_1 = P$。
+
+\textbf{第三步（一般非零元素）}：对任意非零 $g \in \Z_p[[T]]$，取全部系数 $p$-进赋值的最小值 $\mu \coloneqq \min_n v_p(b_n) \in \Z_{\ge 0}$，写作 $g = p^\mu f$，则 $p \nmid f$；对 $f$ 施行第二步即得唯一分解 $g = p^\mu P(T) u(T)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-5}]
+记 $A \coloneqq a^p,\ B \coloneqq b^p,\ C \coloneqq c^p$，满足 $A + B + C = 0$ 且两两互素。由 $p \ge 5$ 为奇素数、$2 \mid b$ 与 $a \equiv -1 \pmod 4$，可知 $32 \mid B$ 且 $A \equiv -1 \pmod 4$。
+
+\textbf{(1) 初始模型判别式}：曲线 $E\colon y^2 = x(x - A)(x + B)$ 的三次右端根为 $e_1 = 0,\ e_2 = A,\ e_3 = -B$，其判别式为
+\[
+  \Delta_0 = 16\prod_{1 \le i < j \le 3} (e_i - e_j)^2
+  = 16\, A^2 (-B)^2 (A + B)^2
+  = 16 (ABC)^2 = 16 (abc)^{2p}.
+\]
+
+\textbf{(2) 坐标变换与极小不变量}：令 $x = 4X,\ y = 8Y + 4X$（变换缩放因子 $u = 2$），代入方程得
+\[
+  64Y^2 + 64XY + 16X^2 = 64X^3 + 16(B - A)X^2 - 4ABX.
+\]
+两端同除以 $64$ 并移项化简：
+\[
+  Y^2 + XY = X^3 + \frac{B - A - 1}{4} X^2 - \frac{AB}{16} X.
+\]
+因 $32 \mid B$ 且 $A \equiv -1 \pmod 4$，有 $B - A - 1 \equiv 0 - (-1) - 1 = 0 \pmod 4$ 及 $16 \mid AB$，故各系数 $(a_1, a_2, a_3, a_4, a_6) = (1, \frac{B-A-1}{4}, 0, -\frac{AB}{16}, 0)$ 均为整数。直接计算 Weierstrass 不变量：
+\begin{align*}
+  b_2 &= 1 + (B - A - 1) = B - A, \qquad b_4 = -\frac{AB}{8}, \qquad b_6 = 0, \\
+  b_8 &= -a_4^2 = -\frac{A^2 B^2}{256}, \qquad c_4 = b_2^2 - 24b_4 = A^2 + AB + B^2,
+\end{align*}
+以及
+\[
+  \Delta_{\min} = -b_2^2 b_8 - 8b_4^3
+  = \frac{A^2 B^2}{256}\bigl((B - A)^2 + 4AB\bigr)
+  = \frac{A^2 B^2 (A + B)^2}{256}
+  = 2^{-8}(abc)^{2p}
+\]
+（亦可由 $\Delta_{\min} = u^{-12}\Delta_0 = 2^{-12}\cdot 16(abc)^{2p} = 2^{-8}(abc)^{2p}$ 直接验证）。
+
+\textbf{(3) 全局极小性与处处半稳定性}：检查 $v_q(c_4)$ 对全部素数 $q$ 的取值：
+\begin{itemize}[leftmargin=1.6em]
+  \item 若 $q = 2$：因 $2 \mid B$ 而 $A$ 奇，有 $c_4 = A^2 + AB + B^2 \equiv 1 \pmod 2$，故 $v_2(c_4) = 0$；同时 $v_2(\Delta_{\min}) = 2p\, v_2(b) - 8 \ge 2\cdot 5 - 8 = 2 > 0$。
+  \item 若 $q$ 为奇素数且 $q \mid abc$：由 $a, b, c$ 两两互素，$q$ 恰整除 $A, B, A + B = -C$ 三者之一。当 $q \mid A$ 时 $c_4 \equiv B^2 \not\equiv 0 \pmod q$；当 $q \mid B$ 时 $c_4 \equiv A^2 \not\equiv 0 \pmod q$；当 $q \mid (A + B)$ 时 $B \equiv -A \pmod q$，故 $c_4 \equiv A^2 - A^2 + A^2 = A^2 \not\equiv 0 \pmod q$。因此 $v_q(c_4) = 0$。
+\end{itemize}
+由于对一切素数 $q$ 均有 $v_q(c_4) = 0 < 4$，该整模型不可再作 $u$-约简，必为全局极小模型；并且在每个坏素数 $q \mid \Delta_{\min}$（即 $q \mid abc$，必含 $q = 2$）处皆满足 $v_q(c_4) = 0$ 且 $v_q(\Delta_{\min}) > 0$，故 $E$ 在每个坏素数处均具乘性约化，即 $E$ 处处半稳定，导子为无平方因子偶数 $N(E) = \prod_{q \mid abc} q$。
+
+\textbf{(4) 剩模表示 $\bar\rho_{E,p}$ 的局部行为}：
+\begin{itemize}[leftmargin=1.6em]
+  \item 对 $q \notin \{2, p\}$：若 $q \nmid abc$，则 $E$ 在 $q$ 处良约化，故 $\bar\rho_{E,p}$ 在 $q$ 处非分歧；若 $q \mid abc$，则 $E/\Q_q$ 具乘性约化，由 Tate 曲线一致化有 $E(\overline{\Q}_q) \iso \overline{\Q}_q^\times / q_E^{\Z}$（至多经未分歧二次扭曲），其中周期参数满足 $v_q(q_E) = v_q(\Delta_{\min}) = 2p\, v_q(abc)$。因 $p \mid v_q(q_E)$，在最大非分歧扩张 $\Q_q^{\mathrm{ur}}$ 上 $q_E$ 的 $p$ 次根仍落入 $\Q_q^{\mathrm{ur}}$（只差一个单位的 $p$ 次根，因 $q \ne p$ 亦非分歧），故 $\Q_q^{\mathrm{ur}}(E[p]) = \Q_q^{\mathrm{ur}}(\mu_p, q_E^{1/p}) = \Q_q^{\mathrm{ur}}$，即 $\bar\rho_{E,p}$ 在 $q$ 处非分歧。
+  \item 对 $q = p$：若 $p \nmid abc$，则 $E$ 在 $p$ 处良约化，N\'eron 模型在 $\Z_p$ 上的 $p$-挠有限平坦群概形直接见证 $\bar\rho_{E,p}|_{G_{\Q_p}}$ 有限平坦；若 $p \mid abc$，仍由乘性约化与 $p \mid v_p(q_E) = 2p\, v_p(abc)$，据 Tate 曲线有限平坦判准（在 $\Q_p^{\mathrm{ur}}$ 上 $\mu_p \into E[p] \onto \Z/p\Z$ 的扩张类由 $q_E \bmod (\Q_p^{\mathrm{ur}\times})^p$ 决定，且 $v_p(q_E) \equiv 0 \pmod p$ 使之可延拓为 $\Z_p$ 上有限平坦群概形），可知 $\bar\rho_{E,p}|_{G_{\Q_p}}$ 仍有限平坦。
+\end{itemize}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch15-6}]
+自包含 Python 程序如下：利用 \texttt{fractions.Fraction} 精确递推 Bernoulli 数 $B_{2k}$，逐一检验 $p \le 100$ 的奇素数并输出非正则指标、Herbrand--Ribet 特征分支以及类群与 Iwasawa $\lambda$-不变量下界：
+\begin{pythoncode}
+import math
+from fractions import Fraction
+
+def bernoulli_exact(nmax):
+    B = [Fraction(0)] * (nmax + 1)
+    B[0] = Fraction(1)
+    for m in range(1, nmax + 1):
+        s = sum(math.comb(m + 1, j) * B[j] for j in range(m))
+        B[m] = -s / (m + 1)
+    return B
+
+def is_prime(n):
+    if n < 2:
+        return False
+    return all(n % d != 0 for d in range(2, math.isqrt(n) + 1))
+
+B = bernoulli_exact(98)
+# Verify B(32) numerator divisibility by 37
+assert B[32] == Fraction(-7709321041217, 510)
+assert B[32].numerator % 37 == 0
+
+irregular = []
+regular = []
+for p in range(3, 101, 2):
+    if not is_prime(p):
+        continue
+    hits = []
+    for k in range(2, p - 2, 2):
+        # Von Staudt-Clausen ensures p does not divide denom(B(k))
+        assert B[k].denominator % p != 0
+        if B[k].numerator % p == 0:
+            hits.append(k)
+    if hits:
+        irregular.append((p, hits))
+        idx = len(hits)
+        eigs = [p - k for k in hits]
+        print(
+            f"Irregular p={p:2d}: 2k={hits}, i(p)={idx}, "
+            f"HR=omega^{eigs}, |A_0|>={p ** idx}, lambda>={idx}"
+        )
+    else:
+        regular.append(p)
+
+assert irregular == [(37, [32]), (59, [44]), (67, [58])]
+assert len(regular) == 21
+print(f"Summary (odd p <= 100): {len(regular)} regular, {len(irregular)} irregular")
+\end{pythoncode}
+  \textbf{说明}：在全部 $24$ 个不超过 $100$ 的奇素数中，恰有 $21$ 个正则素数（对应的分圆类群 $p$-部分平凡，且分圆 $\Z_p$-扩张满足 $\mu = \lambda = 0$）与 $3$ 个非正则素数：$p = 37$（$2k = 32$，非平凡分支 $\omega^5$）、$p = 59$（$2k = 44$，非平凡分支 $\omega^{15}$）及 $p = 67$（$2k = 58$，非平凡分支 $\omega^9$），各自非正则指标均为 $i(p) = 1$，从而满足 $|A(\Q(\zeta_p))| \ge p$ 且分圆 Iwasawa 不变量 $\lambda \ge 1$（由 Ferrero--Washington 定理均有 $\mu = 0$）。
+\end{solution}

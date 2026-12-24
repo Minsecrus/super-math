@@ -1,0 +1,241 @@
+% ============================================================================
+% _sol_12.tex — 第 12 章习题全解
+% ============================================================================
+\section*{第~12 章\texorpdfstring{\quad}{ }渗流理论、FKG/BK 不等式、随机簇模型与临界指数}
+
+\begin{solution}[\ref{ex:ch12-1}]
+  \textbf{下界 $p_c(\Z^2) \ge \frac{1}{3}$}：设 $\Omega_n$ 为 $\Z^2$ 上从原点出发、长度为 $n$ 的自回避路径集合。第一步有 $4$ 个方向可选，此后每步不得立刻原路折返，故至多有 $3$ 种选择，由此 $|\Omega_n| \le 4\cdot 3^{n-1}$。若 $0\leftrightarrow\infty$，则对任意 $n\ge 1$ 必存在 $\gamma\in\Omega_n$ 全部由开放边构成。由并界与边独立性，
+  \[
+    \theta(p)
+    \le \sum_{\gamma\in\Omega_n}\Prob_p(\gamma\text{ 全开放})
+    = |\Omega_n|\,p^n
+    \le 4 p\,(3p)^{n-1}.
+  \]
+  当 $p < \frac{1}{3}$ 时有 $3p < 1$，令 $n\to\infty$ 即得 $\theta(p) = 0$，从而 $p_c(\Z^2) \ge \frac{1}{3}$。
+
+  \textbf{上界 $p_c(\Z^2) \le \frac{2}{3}$}：任取 $p > \frac{2}{3}$，令 $r \coloneqq 3(1-p) < 1$。考虑对偶格 $(\Z^2)^* = \Z^2 + (\frac{1}{2},\frac{1}{2})$ 上的对偶构型 $\omega^*_{e^*} = 1 - \omega_e \sim \Prob_{1-p}$。对正整数 $M\ge 1$，定义递增事件 $F_M \coloneqq \{\omega_e = 1,\;\forall e\in E(\Lambda_M)\}$ 以及 $G_M \coloneqq \{\text{在 }E(\Z^2)^*\setminus E(\Lambda_M)^*\text{ 中不存在包围 }\Lambda_M\text{ 的对偶开放简单闭回路}\}$。显然 $F_M$ 仅依赖 $E(\Lambda_M)$ 内的边，而 $G_M$ 仅依赖 $E(\Z^2)\setminus E(\Lambda_M)$ 中的边，故两事件相互独立；且当 $F_M\cap G_M$ 发生时，$\Lambda_M$ 连通为一个整体且无法被任何有限关闭边轮廓隔离，从而 $0\leftrightarrow\infty$。
+
+  下界估计 $\Prob_p(G_M)$：任意包围 $\Lambda_M = [-M,M]^2$ 的对偶简单闭回路 $\gamma^*$ 长度为偶数 $k\ge 4(2M+1) = 8M+4$。取 $\gamma^*$ 与正半横轴相交的最右一条对偶竖边 $e_m^* = \{(m+\frac{1}{2},-\frac{1}{2}),(m+\frac{1}{2},\frac{1}{2})\}$，必有 $m\ge M$；又因 $\gamma^*$ 同时包围 $(-M,0)$ 与 $(m,0)$ 且纵跨至少 $2M+1$，其周长满足 $k\ge 2(m+M+1)+2(2M+1) > 2m$，故 $m\in\{M,M+1,\dots,\lfloor k/2\rfloor\}$ 至多有 $k/2$ 种选择。从 $(m+\frac{1}{2},-\frac{1}{2})$ 向上跨过 $e_m^*$ 到 $(m+\frac{1}{2},\frac{1}{2})$ 后，接下来的 $k-2$ 步无立刻折返至多各有 $3$ 种选择，最后一步须回到起点（至多 $1$ 种选择）。因此长为 $k$ 的此类对偶回路至多有 $\frac{k}{2}\cdot 3^{k-2}$ 条，每条全在 $\omega^*$ 中开放的概率为 $(1-p)^k$。由并界，
+  \[
+    \Prob_p(G_M^c)
+    \le \sum_{\substack{k\ge 8M+4\\ k\text{ 为偶数}}}\frac{k}{2}\,3^{k-2}(1-p)^k
+    \le \frac{1}{18}\sum_{k=8M+4}^\infty k\,r^k.
+  \]
+  因为 $r < 1$，级数 $\sum_{k=1}^\infty k r^k$ 收敛，故可选取足够大的 $M$ 使 $\Prob_p(G_M^c) \le \frac{1}{2}$，即 $\Prob_p(G_M) \ge \frac{1}{2}$。由独立性立得
+  \[
+    \theta(p) \ge \Prob_p(F_M \cap G_M) = p^{|E(\Lambda_M)|}\,\Prob_p(G_M) \ge \frac{1}{2}p^{|E(\Lambda_M)|} > 0,
+  \]
+  从而 $p_c(\Z^2) \le p$。由 $p > \frac{2}{3}$ 的任意性即证 $p_c(\Z^2) \le \frac{2}{3}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-2}]
+  在矩形 $R_n = \{0,1,\dots,n\}\times\{0,1,\dots,n-1\}$ 中，左边界 $L_n = \{0\}\times\{0,\dots,n-1\}$ 与右边界 $R'_n = \{n\}\times\{0,\dots,n-1\}$ 内部的竖直边均不改变 $L_n$ 与 $R'_n$ 之间的连通性。删去这些边界竖边后，有效边集 $E(R_n)$ 恰好由以下两类边组成：
+  \begin{enumerate}
+    \item $n^2$ 条水平边：$\{(i,j),(i+1,j)\}$（$0\le i\le n-1$，$0\le j\le n-1$）；
+    \item $(n-1)^2$ 条内部竖直边：$\{(i,j),(i,j+1)\}$（$1\le i\le n-1$，$0\le j\le n-2$）。
+  \end{enumerate}
+  取 $E(R_n)$ 中每条边的对偶边，构成对偶图 $R_n^*$ 的边集 $E^*(R_n)$：
+  \begin{enumerate}
+    \item $n^2$ 条竖直对偶边：$\{(i+\frac{1}{2}, j-\frac{1}{2}),(i+\frac{1}{2}, j+\frac{1}{2})\}$（$0\le i\le n-1$，$0\le j\le n-1$）；
+    \item $(n-1)^2$ 条内部水平对偶边：$\{(i-\frac{1}{2}, j+\frac{1}{2}),(i+\frac{1}{2}, j+\frac{1}{2})\}$（$1\le i\le n-1$，$0\le j\le n-2$）。
+  \end{enumerate}
+  可见 $R_n^*$ 恰是以顶边 $\{i+\frac{1}{2} : 0\le i\le n-1\}\times\{n-\frac{1}{2}\}$ 与底边 $\{i+\frac{1}{2} : 0\le i\le n-1\}\times\{-\frac{1}{2}\}$ 为上下边界的对偶近正方形，经绕中心顺时针旋转 $\pi/2$ 后与原图 $(R_n, E(R_n))$ 精确同构，且左右穿越 $H_n$ 对应于对偶图上的上下穿越 $V_n^*$。
+
+  下证 $H_n$ 与 $V_n^*$ 互斥且穷尽整个构型空间：
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{互斥性}：若同时存在 $R_n$ 内的原开放左右路径 $\gamma$ 与 $R_n^*$ 内的对偶开放上下路径 $\gamma^*$，由平面 Jordan 曲线定理，两条折线必在某对正交相交的边 $(e,e^*)$ 处相交，但这要求 $\omega_e = 1$ 与 $\omega^*_{e^*} = 1-\omega_e = 1$ 同时成立，矛盾。
+    \item \textbf{穷尽性}：若 $H_n$ 不发生，记 $K$ 为 $R_n$ 中在 $\omega$ 下与左边界 $L_n$ 连通的全部顶点集合，则 $K\cap R'_n = \emptyset$。考察 $K$ 在平面上的外部边边界（即所有一端在 $K$ 内、另一端在 $R_n\setminus K$ 内的边），这些边在 $\omega$ 中必全关闭，故其对偶边全在 $\omega^*$ 中开放，并构成将 $K$ 与 $R'_n$ 隔开的连通对偶轮廓，其中必含一条连接 $R_n^*$ 顶边与底边的开放对偶路径，即 $V_n^*$ 发生。
+  \end{itemize}
+  因此 $H_n \sqcup V_n^* = \Omega$。由于 $\omega\sim\Prob_p$ 时 $\omega^*\sim\Prob_{1-p}$ 且图旋转同构，故 $\Prob_p(V_n^*) = \Prob_{1-p}(H_n)$，从而 $\Prob_p(H_n) + \Prob_{1-p}(H_n) = 1$。代入 $p = \frac{1}{2}$ 立得 $\Prob_{1/2}(H_n) = \frac{1}{2}$。
+
+  \textbf{正方形 $[0,n]^2$ 边界细节}：若改用正方形 $[0,n]^2$，删去左右边界竖边后含 $n(n+1)$ 条水平边与 $n(n-1)$ 条内部竖边，其对偶图有 $n(n+1)$ 条竖边与 $n(n-1)$ 条横边——经旋转 $\pi/2$ 后对应矩形 $[0,n+1]\times[0,n-1]$ 的水平穿越（跨距比原正方形宽 $1$ 格、高少 $1$ 格），不再与 $[0,n]^2$ 自身同构。因 $[0,n]^2$ 严格包含 $R_n$，事实上恒有 $\Prob_{1/2}(H([0,n]^2)) > \frac{1}{2}$（如 $n=1$ 时原事件概率为 $1-(1/2)^2 = \frac{3}{4}$，对偶为两条串联边概率 $\frac{1}{4}$），仅在 $n\to\infty$ 的标度极限中趋于 $\frac{1}{2}$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-3}]
+  先对仅依赖有限条边 $e_1,\dots,e_n$ 的有界递增函数 $f,g:\{0,1\}^n\to\R$ 对 $n$ 施数学归纳法证明 $\E_p[fg]\ge\E_p[f]\E_p[g]$。
+
+  \textbf{基础步（$n=1$）}：设 $X,Y$ 独立同分布于 $\mathrm{Bernoulli}(p)$。由于 $f,g$ 递增，对任意 $x,y\in\{0,1\}$ 恒有 $(f(x)-f(y))(g(x)-g(y)) \ge 0$。取期望并展开即得
+  \[
+    0 \le \E\bigl[(f(X)-f(Y))(g(X)-g(Y))\bigr]
+    = 2\bigl(\E[f(X)g(X)] - \E[f(X)]\E[g(X)]\bigr),
+  \]
+  故 $\E_p[fg] \ge \E_p[f]\E_p[g]$。
+
+  \textbf{归纳步}：假设命题对 $n-1$（$n\ge 2$）成立。记 $\omega' = (\omega_1,\dots,\omega_{n-1})$，令
+  \[
+    \tilde{f}(\omega') \coloneqq \E_p[f(\omega',\omega_n)\mid\omega']
+    = p f(\omega',1) + (1-p) f(\omega',0),
+  \]
+  类似定义 $\tilde{g}(\omega')$。验证单调性：若 $\omega'\le \eta'$，则 $(\omega',1)\le(\eta',1)$ 且 $(\omega',0)\le(\eta',0)$；因 $f$ 递增且 $p,1-p\ge 0$，必有
+  \[
+    \tilde{f}(\omega') = p f(\omega',1) + (1-p) f(\omega',0)
+    \le p f(\eta',1) + (1-p) f(\eta',0) = \tilde{f}(\eta'),
+  \]
+  故 $\tilde{f},\tilde{g}$ 均为仅依赖 $n-1$ 条边的有界递增函数。固定 $\omega'$，映射 $\omega_n\mapsto f(\omega',\omega_n)$ 与 $\omega_n\mapsto g(\omega',\omega_n)$ 为单变量递增函数，由 $n=1$ 情形立得
+  \[
+    \E_p[f g\mid\omega'] \ge \tilde{f}(\omega')\,\tilde{g}(\omega').
+  \]
+  再对 $\omega'$ 取期望并应用 $n-1$ 步归纳假设于 $\tilde{f},\tilde{g}$：
+  \[
+    \E_p[fg] = \E_p\bigl[\E_p[fg\mid\omega']\bigr]
+    \ge \E_p[\tilde{f}\tilde{g}]
+    \ge \E_p[\tilde{f}]\,\E_p[\tilde{g}]
+    = \E_p[f]\,\E_p[g],
+  \]
+  完成有限边情形归纳。
+
+  \textbf{推广至无穷边集}：枚举 $E(\Z^d) = \{e_1,e_2,\dots\}$，令 $\mathcal{F}_n = \sigma(\omega_{e_1},\dots,\omega_{e_n})$，定义有界 Doob 鞅 $f_n \coloneqq \E_p[f\mid\mathcal{F}_n]$ 与 $g_n \coloneqq \E_p[g\mid\mathcal{F}_n]$。由独立性，对 $\omega^{(n)}\le\eta^{(n)}$ 可通过固定剩余坐标 $\tilde\omega$ 逐点验证 $f(\omega^{(n)},\tilde\omega)\le f(\eta^{(n)},\tilde\omega)$ 再对 $\tilde\omega$ 积分，故 $f_n,g_n$ 仍是仅依赖前 $n$ 条边的有界递增函数，从而对每个 $n$ 有 $\E_p[f_n g_n]\ge\E_p[f_n]\E_p[g_n]$。因为 $\bigvee_n\mathcal{F}_n = \mathcal{F}$ 且 $f,g$ 有界，由 L\'evy 鞅收敛定理（第~2 章）及控制收敛定理，$f_n\to f$、$g_n\to g$ 在 $L^2(\Prob_p)$ 中收敛，故
+  \[
+    \E_p[fg] = \lim_{n\to\infty}\E_p[f_n g_n]
+    \ge \lim_{n\to\infty}\E_p[f_n]\E_p[g_n]
+    = \E_p[f]\E_p[g].
+  \]
+  \textbf{递减事件正关联}：若 $A,B$ 为递减事件，则 $A^c,B^c$ 为递增事件，令 $f = 1 - \mathbf{1}_A = \mathbf{1}_{A^c}$、$g = 1 - \mathbf{1}_B = \mathbf{1}_{B^c}$，代入不等式得
+  \[
+    \Prob_p(A\cap B) = \E_p[(1-f)(1-g)] = 1 - \E_p[f] - \E_p[g] + \E_p[fg]
+    \ge (1-\E_p[f])(1-\E_p[g]) = \Prob_p(A)\Prob_p(B).
+  \]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-4}]
+  \textbf{(1) 证明 $\Prob_p(N_\infty = \infty) = 1 \implies \Prob_p(T_0) > 0$}：对任意整数 $m\ge 4$，记 $K_m$ 为限制构型 $\omega|_{E(\Z^2)\setminus E_m}$ 中与 $\partial\Lambda_m$ 相交的不同无穷开放团簇个数。删去有限边集 $E_m$ 不会减少无穷团簇总数，且每个无穷团簇最终必与大盒 $\Lambda_m$ 相交，故在 $\{N_\infty=\infty\}$ 上几乎必然有 $K_m\to\infty$（$m\to\infty$）。选取 $m\ge 4$ 足够大使 $\Prob_p(K_m \ge 15) \ge \frac{1}{2}$。
+
+  记 $C_{\mathrm{cor}}\subset\partial\Lambda_m$ 为与四个角点 $(\pm m,\pm m)$ 之 $\ell_1$ 距离不超过 $1$ 的 $12$ 个边界顶点。当事件 $\{K_m\ge 15\}$ 发生时，为 $K_m$ 个不同的外部无穷团簇各任选一个边界代表点，剔除落入 $C_{\mathrm{cor}}$ 的至多 $12$ 个点后，必仍余至少 $3$ 个顶点 $u,v,w\in\partial\Lambda_m\setminus C_{\mathrm{cor}}$ 分属三个互不相交的外部无穷团簇（可按字典序唯一选定）。由于 $u,v,w\notin C_{\mathrm{cor}}$，它们向内一步的唯一邻点 $u',v',w'\in\partial\Lambda_{m-1}$ 互不相同且均非 $\Lambda_{m-1}$ 的角点。
+
+  断言在 $\Lambda_{m-1}$ 中存在三条除原点 $0$ 外两两顶点不相交的路径分别连接 $0$ 与 $u',v',w'$。按 Menger 定理，只需验证任意不含 $0$ 的二元顶点集 $S\subset\Lambda_{m-1}\setminus\{0\}$（$|S|\le 2$）均无法阻断 $0$ 至 $\{u',v',w'\}$ 的全部路径：
+  \begin{itemize}[leftmargin=1.5em]
+    \item 若 $|S\cap\partial\Lambda_{m-1}| = 2$，则 $S\cap\Lambda_{m-2} = \emptyset$；此时 $u',v',w'$ 中至少一点（如 $u'$）不在 $S$ 中，且因其非角点，其向内一步邻点 $u''\in\Lambda_{m-2}$ 在完整的 $\Lambda_{m-2}$ 内与 $0$ 连通，从而 $0$ 可避开 $S$ 抵达 $u'$。
+    \item 若 $|S\cap\partial\Lambda_{m-1}| \le 1$，则圈 $\partial\Lambda_{m-1}$ 删去至多一点后仍连通，且包含 $\{u',v',w'\}$ 中至少两点；又从 $0$ 沿四条坐标轴出发抵达 $\partial\Lambda_{m-1}$ 的四条射线除原点外互不相交，因 $|S|\le 2$，至少两条射线避开 $S$ 抵达连通的 $\partial\Lambda_{m-1}\setminus S$，从而连通至 $\{u',v',w'\}$。
+  \end{itemize}
+  由 Menger 定理即得三条所需内部点不相交路径，再分别接上互不相交的三条外伸边 $u'u,v'v,w'w$，即得 $\Lambda_m$ 内仅在原点相交且仅于 $u,v,w$ 触及 $\partial\Lambda_m$ 的三条路径 $\gamma_1,\gamma_2,\gamma_3$（可按字典序唯一确定为 $\omega|_{E(\Z^2)\setminus E_m}$ 的可测函数）。定义在 $E_m$ 上仅打开 $\gamma_1\cup\gamma_2\cup\gamma_3$ 之边并关闭 $E_m$ 中其余全部边的构型，该事件发生时 $0$ 必为三分叉点（删去 $0$ 后三支分别连向三个在外部互不相连的无穷团簇），且条件于任意 $\omega|_{E(\Z^2)\setminus E_m}\in\{K_m\ge 15\}$，该特定有限构型的条件概率不低于 $[\min(p,1-p)]^{|E_m|} \ge [p(1-p)]^{|E_m|}$。由此得
+  \[
+    \Prob_p(T_0) \ge \frac{1}{2}\,[p(1-p)]^{|E_m|} > 0.
+  \]
+
+  \textbf{(2) 确定性森林修剪界 $|T\cap\Lambda_{n-1}| \le |\partial\Lambda_n|$}：固定 $n\ge 2$ 与构型 $\omega$，记 $T\cap\Lambda_{n-1}$ 为落在 $\Lambda_{n-1}$ 内的三分叉点集合。对有限子图 $G_0 \coloneqq (\Lambda_n, \omega|_{E_n})$ 执行两步修剪：
+  \begin{enumerate}
+    \item \textbf{破圈}：若图中尚存在圈，任选圈上一条边删去，直至得到 $G_0$ 的生成森林 $F$（保持 $G_0$ 的所有连通分量不变）。考察任意三分叉点 $x\in T\cap\Lambda_{n-1}$：在 $\Z^2\setminus\{x\}$ 中有至少三个不同无穷开放团簇 $C_1,C_2,C_3$ 与 $x$ 相邻，它们均须触及 $\partial\Lambda_n$，且在 $\Lambda_n\setminus\{x\}$ 中彼此完全不连通。故 $G_0$ 中不存在同时经过 $C_i$ 与 $C_j$（$i\neq j$）的圈，因此破圈后 $F$ 中仍保留从 $x$ 出发、分别经 $C_1,C_2,C_3$ 抵达 $\partial\Lambda_n$ 的三条互不相交支路。
+    \item \textbf{剪叶}：反复删去所有不落在 $\partial\Lambda_n$ 上的度为 $1$ 的顶点及其关联边（同时丢弃孤立点），直至所得森林 $\tilde{F}$ 的全部度为 $1$ 的叶顶点均位于 $\partial\Lambda_n$。因连接 $x\in T\cap\Lambda_{n-1}$ 与 $\partial\Lambda_n$ 的简单路径不含 $\Lambda_{n-1}$ 内的叶顶点，修剪不会切断上述三条支路，故每个 $x\in T\cap\Lambda_{n-1}$ 在 $\tilde{F}$ 中仍满足 $\deg_{\tilde{F}}(x)\ge 3$。
+  \end{enumerate}
+  若 $T\cap\Lambda_{n-1}=\emptyset$ 则界显然成立；否则 $\tilde{F}$ 非空，设其有 $c\ge 1$ 个连通分支（树），记 $V_k$ 为 $\tilde{F}$ 中度为 $k$ 的顶点集（$k\ge 1$）。由森林边数公式 $|E(\tilde{F})| = \sum_{k\ge 1}|V_k| - c$ 及握手引理 $\sum_{k\ge 1} k|V_k| = 2|E(\tilde{F})|$，整理得
+  \[
+    \sum_{k\ge 3}(k - 2)|V_k| = |V_1| - 2c \implies |T\cap\Lambda_{n-1}| \le \sum_{k\ge 3}|V_k| < |V_1| \le |\partial\Lambda_n|.
+  \]
+  取期望并利用平移不变性：$\Prob_p(T_0) = \frac{\E_p[|T\cap\Lambda_{n-1}|]}{|\Lambda_{n-1}|} \le \frac{8n}{(2n-1)^2}\xrightarrow{n\to\infty} 0$，与 (1) 中 $\Prob_p(T_0)>0$ 矛盾，故 $\Prob_p(N_\infty = \infty)=0$。结合正文排除 $2\le N_\infty<\infty$ 的粘合论证，即证 $\Prob_p(N_\infty\le 1)=1$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-5}]
+  \textbf{(1) 锋利相变差分不等式与平均场下界}：记 $\theta_n(p) \coloneqq \Prob_p(0\leftrightarrow\partial\Lambda_n)$ 及随机顶点集 $\mathcal{S} \coloneqq \{z\in\Lambda_n : z\not\leftrightarrow\partial\Lambda_n\text{ 于 }\Lambda_n\text{ 内}\}$。由 Margulis--Russo 公式 \eqref{eq:ch12-russo} 与 $\mathrm{Piv}_e$ 独立于 $\omega_e$，
+  \[
+    \theta_n'(p)
+    = \sum_{e\in E_n}\Prob_p\bigl(\mathrm{Piv}_e(0\leftrightarrow\partial\Lambda_n)\bigr)
+    = \frac{1}{1-p}\sum_{e\in E_n}\Prob_p\bigl(\omega_e = 0,\;\mathrm{Piv}_e(0\leftrightarrow\partial\Lambda_n)\bigr).
+  \]
+  无向边 $e=\{x,y\}\in E_n$ 同时关闭且关键，当且仅当 $0\in\mathcal{S}$ 且 $e$ 的两端恰好一端（记作 $x$）在 $\mathcal{S}$ 内与 $0$ 连通（因不触及 $\partial\Lambda_n$，连通路径必全位于 $\mathcal{S}$ 中）、另一端 $y\notin\mathcal{S}$（因与 $\partial\Lambda_n$ 连通，迫使 $e$ 必关闭），即 $(x,y)\in\Delta\mathcal{S}$ 唯一确定。按 $\mathcal{S}$ 的取值 $S\subseteq\Lambda_n\setminus\partial\Lambda_n$（含 $0$）分解：事件 $\{\mathcal{S}=S\}$ 仅取决于 $\Lambda_n\setminus S$ 内部的边及 $\Delta S$ 上的关闭边，与仅依赖两端皆在 $S$ 内之边的事件 $\{0\xleftrightarrow{S} x\}$ 独立。由此
+  \begin{align*}
+    \theta_n'(p)
+    &= \frac{1}{1-p}\sum_{\substack{S\subseteq\Lambda_n\setminus\partial\Lambda_n\\ 0\in S}}
+       \sum_{(x,y)\in\Delta S}\Prob_p\bigl(0\xleftrightarrow{S} x\bigr)\,\Prob_p(\mathcal{S}=S) \\
+    &= \frac{1}{p(1-p)}\sum_{\substack{S\subseteq\Lambda_n\setminus\partial\Lambda_n\\ 0\in S}}
+       \varphi_p(S)\,\Prob_p(\mathcal{S}=S) \\
+    &\ge \frac{1}{p(1-p)}\Bigl(\inf_{0\in S\subseteq\Lambda_n\setminus\partial\Lambda_n}\varphi_p(S)\Bigr)
+       \Prob_p(0\in\mathcal{S}).
+  \end{align*}
+  注意到 $\{0\in\mathcal{S}\} = \{0\not\leftrightarrow\partial\Lambda_n\}$，即得所求差分不等式。
+
+  若 $p > \tilde{p}_c$，则对任意 $q\in(\tilde{p}_c, p]$ 均有 $\inf_{0\in S\subseteq\Lambda_n\setminus\partial\Lambda_n}\varphi_q(S)\ge 1$，故
+  \[
+    \frac{\theta_n'(q)}{1-\theta_n(q)} \ge \frac{1}{q(1-q)}
+    \iff \frac{\dd}{\dd q}\ln\frac{1}{1-\theta_n(q)} \ge \frac{\dd}{\dd q}\ln\frac{q}{1-q}.
+  \]
+  在 $[\tilde{p}_c, p]$ 上积分并利用 $\theta_n(\tilde{p}_c)\ge 0$ 得 $\frac{1}{1-\theta_n(p)} \ge \frac{p(1-\tilde{p}_c)}{\tilde{p}_c(1-p)}$，解出 $\theta_n(p) \ge \frac{p-\tilde{p}_c}{p(1-\tilde{p}_c)}$；令 $n\to\infty$ 即得 $\theta(p)\ge\frac{p-\tilde{p}_c}{p(1-\tilde{p}_c)}$。
+
+  \textbf{(2) 直接磁化率上界}：设 $0\in S$ 为有限集且 $\varphi_p(S) < 1$。对固定 $n\ge 1$，定义有限量
+  \[
+    M_n \coloneqq \max_{x\in\Lambda_n}\sum_{y\in\Lambda_n}\Prob_p\bigl(x\xleftrightarrow{\Lambda_n} y\bigr).
+  \]
+  任取 $x\in\Lambda_n$ 并令平移集 $S_x \coloneqq x + S$。将和式拆为 $y\in\Lambda_n\cap S_x$ 与 $y\in\Lambda_n\setminus S_x$ 两部分：前一部分至多有 $|S|$ 项，每项不超过 $1$，故和不超过 $|S|$；对后一部分中的任意 $y\in\Lambda_n\setminus S_x$，任何从 $x$ 到 $y$ 的 $\Lambda_n$ 内自回避开放路径必经某条首次离开 $S_x$ 的边 $(u,v)\in\Delta S_x$（满足 $v\in\Lambda_n$），从而拆成三个互斥发生事件 $\{x\xleftrightarrow{S_x} u\}\circ\{\omega_{uv}=1\}\circ\{v\xleftrightarrow{\Lambda_n} y\}$。应用 BK 不等式 \eqref{eq:ch12-bk} 并对 $y\in\Lambda_n\setminus S_x$ 求和：
+  \begin{align*}
+    \sum_{y\in\Lambda_n}\Prob_p\bigl(x\xleftrightarrow{\Lambda_n} y\bigr)
+    &\le |S| + p\sum_{\substack{(u,v)\in\Delta S_x\\ v\in\Lambda_n}}\Prob_p\bigl(x\xleftrightarrow{S_x} u\bigr)
+       \sum_{y\in\Lambda_n}\Prob_p\bigl(v\xleftrightarrow{\Lambda_n} y\bigr) \\
+    &\le |S| + \left(p\sum_{(u,v)\in\Delta S_x}\Prob_p\bigl(x\xleftrightarrow{S_x} u\bigr)\right) M_n
+     = |S| + \varphi_p(S)\,M_n,
+  \end{align*}
+  其中最后一步用到了平移不变性 $\varphi_p(S_x) = \varphi_p(S)$。对左端关于 $x\in\Lambda_n$ 取极大值，得 $M_n \le |S| + \varphi_p(S)\,M_n$，移项即证
+  \[
+    \sum_{y\in\Lambda_n}\Prob_p\bigl(0\xleftrightarrow{\Lambda_n} y\bigr)
+    \le M_n \le \frac{|S|}{1 - \varphi_p(S)}.
+  \]
+  令 $n\to\infty$ 由单调收敛定理得 $\chi(p) \le \frac{|S|}{1-\varphi_p(S)} < \infty$。该论证仅用到图传递性与 BK 不等式，完全不依赖 $|\partial\Lambda_n|$ 的多项式增长，故同样适用于指数增长的传递图（如正则树与非顺从 Cayley 图）。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch12-6}]
+  根据命题~\ref{prop:ch12-edwards-sokal} 的 Edwards--Sokal 耦合，Swendsen--Wang 算法的每步迭代由两步交替构成：(1) 给定自旋构型 $\sigma$，对所有同色相邻边以概率 $p$ 独立激活开放键，异色边关闭；(2) 提取开放键图的连通分支，为每个分支独立等概率赋予 $\{0,\dots,q-1\}$ 中的一种颜色。在二维方格上，精确临界点为 $p_c(q) = \frac{\sqrt{q}}{1+\sqrt{q}}$。自包含验证程序如下：
+
+\begin{pythoncode}
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+
+rng = np.random.default_rng(126)
+
+def sw_run(L, q, p, n_burn, n_meas, ordered, rng):
+    N = L * L
+    idx = np.arange(N).reshape(L, L)
+    eu = np.concatenate([idx.ravel(), idx.ravel()])
+    ev = np.concatenate([np.roll(idx, -1, 1).ravel(),
+                         np.roll(idx, -1, 0).ravel()])
+    m_e = len(eu)
+    if ordered:
+        spins = np.zeros(N, dtype=np.int32)
+    else:
+        spins = rng.integers(0, q, size=N, dtype=np.int32)
+    mags = []
+    for step in range(n_burn + n_meas):
+        # 1. 仅在同色边上以概率 p 独立开放键
+        same = (spins[eu] == spins[ev])
+        bond = same & (rng.random(m_e) < p)
+        ones = np.ones(int(bond.sum()), dtype=np.int8)
+        adj = coo_matrix((ones, (eu[bond], ev[bond])),
+                         shape=(N, N))
+        # 2. 对每个随机簇独立均匀重着色
+        nc, lab = connected_components(adj, directed=False)
+        cols = rng.integers(0, q, size=nc, dtype=np.int32)
+        spins = cols[lab]
+        if step >= n_burn:
+            cnt = np.bincount(spins, minlength=q)
+            mags.append((q * cnt.max() / N - 1.0) / (q - 1.0))
+    return float(np.mean(mags))
+
+L = 40
+gaps = {}
+for q in (2, 3, 5, 10):
+    pc = np.sqrt(q) / (1.0 + np.sqrt(q))
+    m_lo = sw_run(L, q, pc - 0.03, 60, 80, False, rng)
+    m_dis = sw_run(L, q, pc, 100, 150, False, rng)
+    m_ord = sw_run(L, q, pc, 100, 150, True, rng)
+    m_hi = sw_run(L, q, pc + 0.03, 60, 80, True, rng)
+    gap = m_ord - m_dis
+    gaps[q] = gap
+    assert m_lo < 0.25 and m_hi > 0.85
+    print(f"q={q:2d} pc={pc:.4f}: lo={m_lo:.3f} hi={m_hi:.3f}")
+    print(f"  pc dis={m_dis:.3f} ord={m_ord:.3f} gap={gap:+.3f}")
+
+assert abs(gaps[2]) < 0.12 and abs(gaps[3]) < 0.12
+assert gaps[10] > 0.70
+\end{pythoncode}
+
+  \textbf{实际运行输出与解读}：
+\begin{verbatim}
+q= 2 pc=0.5858: lo=0.226 hi=0.859
+  pc dis=0.629 ord=0.616 gap=-0.013
+q= 3 pc=0.6340: lo=0.099 hi=0.902
+  pc dis=0.698 ord=0.627 gap=-0.070
+q= 5 pc=0.6910: lo=0.064 hi=0.924
+  pc dis=0.558 ord=0.773 gap=+0.215
+q=10 pc=0.7597: lo=0.034 hi=0.968
+  pc dis=0.116 ord=0.877 gap=+0.761
+\end{verbatim}
+  数值结果与定理~\ref{thm:ch12-fk-criticality} 及例~\ref{ex:ch12-q5-weak-first-order} 高度吻合：(1) 对 $q=2, 3$（连续相变区 $1\le q\le 4$），在 $p_c(q)$ 处无序与有序初态均迅速混合至同一有限尺度分布（初态差仅 $-0.013$ 与 $-0.070$），且跨越 $p_c\pm 0.03$ 的过渡相对平缓；(2) 对 $q=5$（刚跨过 Baxter 阈值 $q_c(2)=4$ 的弱一级相变），$p_c\pm 0.03$ 过渡已显著变陡（$0.064\to 0.924$），且在 $p_c(5)\approx 0.6910$ 处出现初步慢混合滞后（差值 $+0.215$），但由于其真实临界关联长度高达 $\xi(p_c,5)\approx 2512 \gg L=40$，仍远未展现完全分离的双峰；(3) 作为强一级相变参照的 $q=10$（$\xi(p_c,10)\approx 10.6 < L=40$），在 $p_c(10)\approx 0.7597$ 处无序初态滞留于 $0.116$ 而有序初态锁定于 $0.877$，呈现出高达 $+0.761$ 的相共存滞后跳变，直接印证了临界点处 $\phi_{p_c,q}^0 \neq \phi_{p_c,q}^1$。
+\end{solution}

@@ -2,7 +2,7 @@
 
 # 《超级数学》全系列知识点蓝图与进度总表（ROADMAP · ADR-0001 v2）
 
-> **出版体例与架构**：采用瑞士网格双栏 XeLaTeX 排版（`7pt / \linespread{1.14}`，见 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`](./docs/adr/0001-ten-volume-v2-and-compact-typography.md)），十卷本核心配第零卷桥梁册，共 **11 个分卷**（10 卷已有完稿正文），规划 **209 章**（已完稿 **166 章、996 道习题与完整解答**，余 **43 章**为 TODO 蓝图骨架）。当前已构建分卷 PDF 合计主书 **878 页** + 配套《习题全解》**225 页**。全书统一采用 **5 种镜像语言**（Haskell / TypeScript / Lean 4 / Rust / Python）。
+> **出版体例与架构**：采用瑞士网格双栏 XeLaTeX 排版（`7pt / \linespread{1.14}`，见 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`](./docs/adr/0001-ten-volume-v2-and-compact-typography.md)），十卷本核心配第零卷桥梁册，共 **11 个分卷**，共 **209 章、1254 道习题与完整解答**（全系列已完稿）。当前已构建分卷 PDF 合计主书 **1062 页** + 配套《习题全解》**289 页**。全书统一采用 **5 种镜像语言**（Haskell / TypeScript / Lean 4 / Rust / Python）。
 
 ---
 
@@ -16,9 +16,9 @@
 | **第三卷** | 《超级分析学》 | 6 编 22 章（已完稿，132 题） | 104 页 + 22 页全解 | Python (NumPy / SciPy / JAX) | [`volumes/vol03-analysis/`](./volumes/vol03-analysis/) |
 | **第四卷** | 《超级代数学》 | 7 编 22 章（已完稿，132 题） | 135 页 + 35 页全解 | Lean 4 / SymPy | [`volumes/vol04-algebra/`](./volumes/vol04-algebra/) |
 | **第五卷** | 《超级几何学》 | 6 编 22 章（已完稿，132 题） | 122 页 + 27 页全解 | Python (NumPy / SciPy) | [`volumes/vol05-geometry/`](./volumes/vol05-geometry/) |
-| **第六卷** | 《超级数论》 | 6 编 9/20 章（54 题，余 11 骨架） | 53 页 + 13 页全解 | Python / SymPy / Rust / Lean 4 | [`volumes/vol06-number-theory/`](./volumes/vol06-number-theory/) |
-| **第七卷** | 《超级概率统计》 | 5 编 6/19 章（36 题，余 13 骨架） | 56 页 + 8 页全解 | Python (NumPy / SciPy / JAX) | [`volumes/vol07-probability-statistics/`](./volumes/vol07-probability-statistics/) |
-| **第八卷** | 《超级数学物理》 | 5 编 19 章（骨架待写） | 25 页 + 2 页全解 | Python (SciPy / JAX) | [`volumes/vol08-mathematical-physics/`](./volumes/vol08-mathematical-physics/) |
+| **第六卷** | 《超级数论》 | 6 编 20 章（已完稿，120 题） | 105 页 + 30 页全解 | Python / SymPy / Rust / Lean 4 | [`volumes/vol06-number-theory/`](./volumes/vol06-number-theory/) |
+| **第七卷** | 《超级概率统计》 | 5 编 19 章（已完稿，114 题） | 114 页 + 28 页全解 | Python (NumPy / SciPy / JAX) | [`volumes/vol07-probability-statistics/`](./volumes/vol07-probability-statistics/) |
+| **第八卷** | 《超级数学物理》 | 5 编 19 章（已完稿，114 题） | 99 页 + 29 页全解 | Python (SciPy / JAX) | [`volumes/vol08-mathematical-physics/`](./volumes/vol08-mathematical-physics/) |
 | **第九卷** | 《超级计算理论》 | 7 编 20 章（已完稿，120 题） | 115 页 + 23 页全解 | Rust / Python | [`volumes/vol09-computation-theory/`](./volumes/vol09-computation-theory/) |
 | **第十卷** | 《超级计算数学》 | 5 编 17 章（已完稿，102 题） | 105 页 + 21 页全解 | Python (NumPy / SciPy / JAX) | [`volumes/vol10-computational-math/`](./volumes/vol10-computational-math/) |
 
@@ -34,9 +34,9 @@ flowchart TB
   VOL03["第三卷《超级分析学》<br/>22 章完稿"]
   VOL04["第四卷《超级代数学》<br/>22 章完稿"]
   VOL05["第五卷《超级几何学》<br/>22 章完稿"]
-  VOL06["第六卷《超级数论》<br/>9/20 章完稿"]
-  VOL07["第七卷《超级概率统计》<br/>6/19 章完稿"]
-  VOL08["第八卷《超级数学物理》<br/>19 章骨架"]
+  VOL06["第六卷《超级数论》<br/>20 章完稿"]
+  VOL07["第七卷《超级概率统计》<br/>19 章完稿"]
+  VOL08["第八卷《超级数学物理》<br/>19 章完稿"]
   VOL09["第九卷《超级计算理论》<br/>20 章完稿"]
   VOL10["第十卷《超级计算数学》<br/>17 章完稿"]
   VOL00 -->|"集合/映射/商集与证明语法"| VOL01
@@ -245,7 +245,7 @@ flowchart TB
   - [第 21 章 现代辛拓扑深入：Floer 同调、Lagrangian 交截与 Fukaya $A_\infty$-范畴](./volumes/vol05-geometry/markdown/21-floer-homology-fukaya-categories.md)（6 题）
   - [第 22 章 Connes 非交换几何：谱三元组、循环上同调与 Baum–Connes 鸟瞰](./volumes/vol05-geometry/markdown/22-noncommutative-geometry-spectral-triples.md)（6 题）
 
-## 第六卷：《超级数论》（完稿 9/20 章 · 53 页 + 13 页全解 · 6 编 20 章）
+## 第六卷：《超级数论》（已完稿 · 105 页 + 30 页全解 · 6 编 20 章）
 
 > 配套镜像：**Python / SymPy / Rust / Lean 4** · 入口：[`volumes/vol06-number-theory/README.md`](./volumes/vol06-number-theory/README.md) · 原典：[`volumes/vol06-number-theory/sources/MANIFEST.md`](./volumes/vol06-number-theory/sources/MANIFEST.md)
 
@@ -261,22 +261,22 @@ flowchart TB
   - [第 7 章 Minkowski 第二定理、逐次极小、Siegel 引理与球填充界](./volumes/vol06-number-theory/markdown/07-successive-minima-siegel-sphere-packing.md)（6 题）
   - [第 8 章 二次型约化、Hasse–Minkowski 局部整体原理与 Siegel 质量公式](./volumes/vol06-number-theory/markdown/08-quadratic-forms-reduction-local-global.md)（6 题）
   - [第 9 章 连分数、Thue–Siegel–Roth 定理、Baker 对数线性型与 Subspace 定理](./volumes/vol06-number-theory/markdown/09-diophantine-approx-roth-baker.md)（6 题）
-- **代数与解析数论深水区**（骨架待写）
-  - 第 10 章 类域论证明主干、Adèle/Idèle 环与 Tate 学位论文（TODO 骨架）
-  - 第 11 章 Dirichlet $L$-函数、零点密度估计与临界线矩问题（TODO 骨架）
-  - 第 12 章 筛法理论：Brun 筛、Selberg 筛、大筛法与素数间隔（TODO 骨架）
-  - 第 13 章 Hardy–Littlewood 圆法、自守形式谱论与 Selberg/Arthur 迹公式入门（TODO 骨架）
-- **算术几何前沿**（骨架待写）
-  - 第 14 章 高度机器、Mordell–Weil 下降与 Faltings 定理路线（TODO 骨架）
-  - 第 15 章 模性定理、BSD 猜想、Arakelov 几何与 Iwasawa 理论（TODO 骨架）
-  - 第 16 章 $p$-进 $L$-函数、$p$-进 Hodge 理论、类完美空间与 Shimura 簇（TODO 骨架）
-- **张量渐近谱、欧氏与算术张量几何**（骨架待写）
-  - 第 17 章 Strassen 张量渐近谱、通用点与连通性理论（TODO 骨架）
-  - 第 18 章 欧氏张量几何：凸包平均宽度定价与张量界估计（TODO 骨架）
-  - 第 19 章 算术张量几何（ATG）：Adèle 比较与 Hodge 滤过（TODO 骨架）
-  - 第 20 章 算术张量几何应用：Schanuel、Vojta、abc/弱 BSD 路线与 Lean 4 核验（TODO 骨架）
+- **代数与解析数论深水区**
+  - [第 10 章 类域论证明主干、Adèle/Idèle 环与 Tate 学位论文](./volumes/vol06-number-theory/markdown/10-class-field-theory-adele-tate.md)（6 题）
+  - [第 11 章 Dirichlet $L$-函数、零点密度估计与临界线矩问题](./volumes/vol06-number-theory/markdown/11-dirichlet-l-zero-density-moments.md)（6 题）
+  - [第 12 章 筛法理论：Brun 筛、Selberg 筛、大筛法与素数间隔](./volumes/vol06-number-theory/markdown/12-sieve-methods-large-sieve-gaps.md)（6 题）
+  - [第 13 章 Hardy–Littlewood 圆法、自守形式谱论与 Selberg/Arthur 迹公式入门](./volumes/vol06-number-theory/markdown/13-circle-method-automorphic-trace.md)（6 题）
+- **算术几何前沿**
+  - [第 14 章 高度机器、Mordell–Weil 下降与 Faltings 定理路线](./volumes/vol06-number-theory/markdown/14-heights-mordell-weil-faltings.md)（6 题）
+  - [第 15 章 模性定理、BSD 猜想、Arakelov 几何与 Iwasawa 理论](./volumes/vol06-number-theory/markdown/15-modularity-bsd-arakelov-iwasawa.md)（6 题）
+  - [第 16 章 $p$-进 $L$-函数、$p$-进 Hodge 理论、类完美空间与 Shimura 簇](./volumes/vol06-number-theory/markdown/16-padic-hodge-perfectoid-shimura.md)（6 题）
+- **张量渐近谱、欧氏与算术张量几何**
+  - [第 17 章 Strassen 张量渐近谱、通用点与连通性理论](./volumes/vol06-number-theory/markdown/17-asymptotic-spectrum-of-tensors.md)（6 题）
+  - [第 18 章 欧氏张量几何：凸包平均宽度定价与张量界估计](./volumes/vol06-number-theory/markdown/18-euclidean-tensor-geometry.md)（6 题）
+  - [第 19 章 算术张量几何（ATG）：Adèle 比较与 Hodge 滤过](./volumes/vol06-number-theory/markdown/19-arithmetic-tensor-geometry.md)（6 题）
+  - [第 20 章 算术张量几何应用：Schanuel、Vojta、abc/弱 BSD 路线与 Lean 4 核验](./volumes/vol06-number-theory/markdown/20-atg-schanuel-vojta-lean4.md)（6 题）
 
-## 第七卷：《超级概率统计》（完稿 6/19 章 · 56 页 + 8 页全解 · 5 编 19 章）
+## 第七卷：《超级概率统计》（已完稿 · 114 页 + 28 页全解 · 5 编 19 章）
 
 > 配套镜像：**Python（NumPy / SciPy / JAX）** · 入口：[`volumes/vol07-probability-statistics/README.md`](./volumes/vol07-probability-statistics/README.md) · 原典：[`volumes/vol07-probability-statistics/sources/MANIFEST.md`](./volumes/vol07-probability-statistics/sources/MANIFEST.md)
 
@@ -288,51 +288,51 @@ flowchart TB
   - [第 4 章 集中不等式、高维几何与随机矩阵](./volumes/vol07-probability-statistics/markdown/04-concentration.md)（6 题）
   - [第 5 章 现代数理统计推断、高维估计与信息几何](./volumes/vol07-probability-statistics/markdown/05-inference.md)（6 题）
   - [第 6 章 信息论极小极大下界与统计学习理论](./volumes/vol07-probability-statistics/markdown/06-minimax.md)（6 题）
-- **大偏差、随机过程进阶与随机几何**（骨架待写）
-  - 第 7 章 完整大偏差理论：Sanov、Gärtner–Ellis 与 Freidlin–Wentzell 原理（TODO 骨架）
-  - 第 8 章 分枝过程、Kingman 合并过程与可逆 Markov 链截断（TODO 骨架）
-  - 第 9 章 Lévy 过程、Dirichlet 型与奇异 SPDE 正则性结构（TODO 骨架）
-  - 第 10 章 点过程、行列式点过程（DPP）与随机几何（TODO 骨架）
-- **临界相变、随机矩阵进阶与统计物理概率**（骨架待写）
-  - 第 11 章 随机矩阵进阶：BBP 相变、Tracy–Widom 律与自由概率接口（TODO 骨架）
-  - 第 12 章 渗流理论、FKG/BK 不等式、随机簇模型与临界指数（TODO 骨架）
-  - 第 13 章 Schramm–Loewner 演化（SLE）、高斯自由场（GFF）与 Liouville 量子引力（TODO 骨架）
-  - 第 14 章 KPZ 普适类与自旋玻璃：SK 模型与 Parisi 公式（TODO 骨架）
-- **现代数理统计扩展**（骨架待写）
-  - 第 15 章 因果推断：潜在结果框架、结构因果图与不变预测（TODO 骨架）
-  - 第 16 章 实验设计、自适应推断与多重假设检验（FDR）（TODO 骨架）
-  - 第 17 章 时间序列分析：ARMA/GARCH、谱密度与状态空间滤波（TODO 骨架）
-  - 第 18 章 生存分析、鞅残差估计与非参数贝叶斯（Dirichlet 过程）（TODO 骨架）
-  - 第 19 章 代数统计、图模型 Markov 性质与奇异学习理论（TODO 骨架）
+- **大偏差、随机过程进阶与随机几何**
+  - [第 7 章 完整大偏差理论：Sanov、Gärtner–Ellis 与 Freidlin–Wentzell 原理](./volumes/vol07-probability-statistics/markdown/07-large-deviations-sanov-fw.md)（6 题）
+  - [第 8 章 分枝过程、Kingman 合并过程与可逆 Markov 链截断](./volumes/vol07-probability-statistics/markdown/08-branching-coalescents-markov-mix.md)（6 题）
+  - [第 9 章 Lévy 过程、Dirichlet 型与奇异 SPDE 正则性结构](./volumes/vol07-probability-statistics/markdown/09-levy-dirichlet-forms-spde.md)（6 题）
+  - [第 10 章 点过程、行列式点过程（DPP）与随机几何](./volumes/vol07-probability-statistics/markdown/10-point-processes-stochastic-geometry.md)（6 题）
+- **临界相变、随机矩阵进阶与统计物理概率**
+  - [第 11 章 随机矩阵进阶：BBP 相变、Tracy–Widom 律与自由概率接口](./volumes/vol07-probability-statistics/markdown/11-rmt-bbp-tracy-widom-free.md)（6 题）
+  - [第 12 章 渗流理论、FKG/BK 不等式、随机簇模型与临界指数](./volumes/vol07-probability-statistics/markdown/12-percolation-fk-criticality.md)（6 题）
+  - [第 13 章 Schramm–Loewner 演化（SLE）、高斯自由场（GFF）与 Liouville 量子引力](./volumes/vol07-probability-statistics/markdown/13-sle-gff-lqg.md)（6 题）
+  - [第 14 章 KPZ 普适类与自旋玻璃：SK 模型与 Parisi 公式](./volumes/vol07-probability-statistics/markdown/14-kpz-spin-glasses-parisi.md)（6 题）
+- **现代数理统计扩展**
+  - [第 15 章 因果推断：潜在结果框架、结构因果图与不变预测](./volumes/vol07-probability-statistics/markdown/15-causal-inference-potential-outcomes.md)（6 题）
+  - [第 16 章 实验设计、自适应推断与多重假设检验（FDR）](./volumes/vol07-probability-statistics/markdown/16-experimental-design-multiple-testing.md)（6 题）
+  - [第 17 章 时间序列分析：ARMA/GARCH、谱密度与状态空间滤波](./volumes/vol07-probability-statistics/markdown/17-time-series-state-space-spectral.md)（6 题）
+  - [第 18 章 生存分析、鞅残差估计与非参数贝叶斯（Dirichlet 过程）](./volumes/vol07-probability-statistics/markdown/18-survival-analysis-nonparametric-bayes.md)（6 题）
+  - [第 19 章 代数统计、图模型 Markov 性质与奇异学习理论](./volumes/vol07-probability-statistics/markdown/19-algebraic-statistics-graphical-models.md)（6 题）
 
-## 第八卷：《超级数学物理》（骨架待写 · 25 页 + 2 页全解 · 5 编 19 章）
+## 第八卷：《超级数学物理》（已完稿 · 99 页 + 29 页全解 · 5 编 19 章）
 
 > 配套镜像：**Python（SciPy / JAX）** · 入口：[`volumes/vol08-mathematical-physics/README.md`](./volumes/vol08-mathematical-physics/README.md) · 原典：[`volumes/vol08-mathematical-physics/sources/MANIFEST.md`](./volumes/vol08-mathematical-physics/sources/MANIFEST.md)
 
-- **分析力学与可积系统**（骨架待写）
-  - 第 1 章 Lagrange 与 Hamilton 力学、Noether 定理与 Hamilton–Jacobi 理论（TODO 骨架）
-  - 第 2 章 经典可积系统：Lax 对、反散射法与孤子方程（TODO 骨架）
-  - 第 3 章 量子可积系统：Bethe 拟设、转让矩阵与 Yangian 代数（TODO 骨架）
-- **流体力学、连续介质与动理学**（骨架待写）
-  - 第 4 章 理想与粘性流体：Euler/Navier–Stokes 方程、涡量与 Onsager 猜想（TODO 骨架）
-  - 第 5 章 连续介质力学与弹性理论：应力张量、本构律与守恒律（TODO 骨架）
-  - 第 6 章 动理学理论：Boltzmann/Landau/Vlasov 方程与 H-定理（TODO 骨架）
-- **严格量子力学与量子统计**（骨架待写）
-  - 第 7 章 严格量子力学公理、Weyl 关系与 Kato–Rellich 微扰理论（TODO 骨架）
-  - 第 8 章 量子散射理论：波算子、S-矩阵与半经典渐近（TODO 骨架）
-  - 第 9 章 量子多体系统、Hartree–Fock 近似与密度泛函理论（DFT）（TODO 骨架）
-  - 第 10 章 量子统计力学、$C^*$-代数表述与 KMS 平衡态（TODO 骨架）
-- **统计力学、相变与量子场论**（骨架待写）
-  - 第 11 章 经典统计力学：Gibbs 测度、DLR 方程与相变存在性（TODO 骨架）
-  - 第 12 章 Ising/Potts 格点模型、反射正性与重正化群（RG）（TODO 骨架）
-  - 第 13 章 公理化量子场论：Wightman 公理、Osterwalder–Schrader 重构与散射（TODO 骨架）
-  - 第 14 章 微扰量子场论、重正化与构造场论（$\phi^4_2 / \phi^4_3$）导引（TODO 骨架）
-  - 第 15 章 二维共形场论（CFT）、Virasoro 表示与顶点算子代数（VOA）（TODO 骨架）
-- **几何与拓扑物理**（骨架待写）
-  - 第 16 章 规范场论几何：Yang–Mills 量子化、BRST 上同调与手征反常（TODO 骨架）
-  - 第 17 章 超对称量子力学与 Witten–Morse 理论（TODO 骨架）
-  - 第 18 章 Chern–Simons 理论、拓扑量子场论（TQFT）与配边假说（TODO 骨架）
-  - 第 19 章 Gromov–Witten 不变量、量子上同调与同调镜像对称（TODO 骨架）
+- **分析力学与可积系统**
+  - [第 1 章 Lagrange 与 Hamilton 力学、Noether 定理与 Hamilton–Jacobi 理论](./volumes/vol08-mathematical-physics/markdown/01-analytical-mechanics-noether-hj.md)（6 题）
+  - [第 2 章 经典可积系统：Lax 对、反散射法与孤子方程](./volumes/vol08-mathematical-physics/markdown/02-classical-integrable-lax-solitons.md)（6 题）
+  - [第 3 章 量子可积系统：Bethe 拟设、转让矩阵与 Yangian 代数](./volumes/vol08-mathematical-physics/markdown/03-quantum-integrable-bethe-yangian.md)（6 题）
+- **流体力学、连续介质与动理学**
+  - [第 4 章 理想与粘性流体：Euler/Navier–Stokes 方程、涡量与 Onsager 猜想](./volumes/vol08-mathematical-physics/markdown/04-incompressible-fluids-euler-ns.md)（6 题）
+  - [第 5 章 连续介质力学与弹性理论：应力张量、本构律与守恒律](./volumes/vol08-mathematical-physics/markdown/05-elasticity-continuum-mechanics.md)（6 题）
+  - [第 6 章 动理学理论：Boltzmann/Landau/Vlasov 方程与 H-定理](./volumes/vol08-mathematical-physics/markdown/06-kinetic-theory-boltzmann-vlasov.md)（6 题）
+- **严格量子力学与量子统计**
+  - [第 7 章 严格量子力学公理、Weyl 关系与 Kato–Rellich 微扰理论](./volumes/vol08-mathematical-physics/markdown/07-rigorous-qm-axioms-perturbation.md)（6 题）
+  - [第 8 章 量子散射理论：波算子、S-矩阵与半经典渐近](./volumes/vol08-mathematical-physics/markdown/08-quantum-scattering-spectral-asymp.md)（6 题）
+  - [第 9 章 量子多体系统、Hartree–Fock 近似与密度泛函理论（DFT）](./volumes/vol08-mathematical-physics/markdown/09-many-body-hf-dft.md)（6 题）
+  - [第 10 章 量子统计力学、$C^*$-代数表述与 KMS 平衡态](./volumes/vol08-mathematical-physics/markdown/10-quantum-stat-mech-kms.md)（6 题）
+- **统计力学、相变与量子场论**
+  - [第 11 章 经典统计力学：Gibbs 测度、DLR 方程与相变存在性](./volumes/vol08-mathematical-physics/markdown/11-gibbs-measures-phase-transitions.md)（6 题）
+  - [第 12 章 Ising/Potts 格点模型、反射正性与重正化群（RG）](./volumes/vol08-mathematical-physics/markdown/12-ising-potts-renormalization-group.md)（6 题）
+  - [第 13 章 公理化量子场论：Wightman 公理、Osterwalder–Schrader 重构与散射](./volumes/vol08-mathematical-physics/markdown/13-axiomatic-qft-wightman-os.md)（6 题）
+  - [第 14 章 微扰量子场论、重正化与构造场论（$\phi^4_2 / \phi^4_3$）导引](./volumes/vol08-mathematical-physics/markdown/14-perturbative-rg-constructive-qft.md)（6 题）
+  - [第 15 章 二维共形场论（CFT）、Virasoro 表示与顶点算子代数（VOA）](./volumes/vol08-mathematical-physics/markdown/15-cft-vertex-operator-algebras.md)（6 题）
+- **几何与拓扑物理**
+  - [第 16 章 规范场论几何：Yang–Mills 量子化、BRST 上同调与手征反常](./volumes/vol08-mathematical-physics/markdown/16-gauge-theory-brst-anomalies.md)（6 题）
+  - [第 17 章 超对称量子力学与 Witten–Morse 理论](./volumes/vol08-mathematical-physics/markdown/17-witten-morse-supersymmetry.md)（6 题）
+  - [第 18 章 Chern–Simons 理论、拓扑量子场论（TQFT）与配边假说](./volumes/vol08-mathematical-physics/markdown/18-chern-simons-tqft-cobordism.md)（6 题）
+  - [第 19 章 Gromov–Witten 不变量、量子上同调与同调镜像对称](./volumes/vol08-mathematical-physics/markdown/19-gromov-witten-mirror-symmetry.md)（6 题）
 
 ## 第九卷：《超级计算理论》（已完稿 · 115 页 + 23 页全解 · 7 编 20 章）
 

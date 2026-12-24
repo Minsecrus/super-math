@@ -18,6 +18,4 @@
 | `peters_invariant_causal.pdf` | Jonas Peters, Peter Bühlmann & Nicolai Meinshausen — *Causal Inference Using Invariant Prediction* | 51 pp / 4.31 MB | [`arXiv:1501.01332`](https://arxiv.org/pdf/1501.01332) |
 | `rassoul_agha_seppalainen_ldp.pdf` | Firas Rassoul-Agha & Timo Seppäläinen — *Process-Level Quenched Large Deviations* | 28 pp / 0.42 MB | [`arXiv:0909.0973`](https://arxiv.org/pdf/0909.0973) |
 | `berestycki_powell_gff_lqg.pdf` | Nathanaël Berestycki & Ellen Powell — *Gaussian Free Field and Liouville Quantum Gravity* | 376 pp / 12.65 MB | [`arXiv:2404.16642`](https://arxiv.org/pdf/2404.16642) |
-
-### 下载未成功 / 待手动补录
-- [ ] `duminil_copin_percolation_notes.pdf` — Hugo Duminil-Copin — *Introduction to Bernoulli Percolation*（[UNIGE Author Page](https://www.unige.ch/math/folks/duminil/master.pdf)）：`not a PDF (magic=b'<!DOCTYPE html>\r')`
+| `duminil_copin_percolation_notes.pdf` | Hugo Duminil-Copin — *Introduction to Bernoulli Percolation* | 30 pp / 1.07 MB | [IHES Author Page](https://www.ihes.fr/~duminil/publi/2017percolation.pdf) |

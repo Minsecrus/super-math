@@ -1,0 +1,255 @@
+% ============================================================================
+% 第 17 章习题全解
+% ============================================================================
+\section*{第~17 章\texorpdfstring{\quad}{ }时间序列分析：ARMA/GARCH、谱密度与状态空间滤波}
+
+\begin{solution}[\ref{ex:ch17-1}]
+记自回归多项式 $\phi(z)=1-\phi z$、移动平均多项式 $\theta(z)=1+\theta z$。其唯一根分别为 $z_\phi=1/\phi$（$\phi\neq 0$）与 $z_\theta=-1/\theta$（$\theta\neq 0$）。条件 $\phi+\theta\neq 0$ 保证两多项式无公根。由命题~\ref{prop:ch17-arma-causal-yw}(1)，因果性要求 $|z_\phi|>1\iff|\phi|<1$，可逆性要求 $|z_\theta|>1\iff|\theta|<1$，故因果可逆参数域为
+\[
+  \mathcal{D} = \bigl\{(\phi,\theta)\in(-1,1)^2 : \phi + \theta \neq 0\bigr\}.
+\]
+当 $|\phi|<1$ 时，将传递函数在闭单位圆盘上展开为幂级数：
+\[
+  \psi(z) = \frac{1+\theta z}{1-\phi z}
+  = (1+\theta z)\sum_{k=0}^{\infty}\phi^k z^k
+  = 1 + (\phi+\theta)\sum_{j=1}^{\infty}\phi^{j-1} z^j,
+\]
+故 $\mathrm{MA}(\infty)$ 展开系数为 $\psi_0 = 1$、$\psi_j = (\phi+\theta)\phi^{j-1}$（$j\ge 1$）。
+
+由 $X_t = \sum_{j=0}^\infty \psi_j Z_{t-j}$ 与白噪声正交性直接计算自协方差：
+\begin{align*}
+  \gamma(0) &= \sigma^2\sum_{j=0}^{\infty}\psi_j^2
+  = \sigma^2\!\left(1 + \frac{(\phi+\theta)^2}{1-\phi^2}\right)
+  = \sigma^2\frac{1 + 2\phi\theta + \theta^2}{1 - \phi^2}, \\
+  \gamma(1) &= \sigma^2\sum_{j=0}^{\infty}\psi_j\psi_{j+1}
+  = \sigma^2\!\left((\phi+\theta) + \frac{\phi(\phi+\theta)^2}{1-\phi^2}\right)
+  = \sigma^2\frac{(\phi+\theta)(1+\phi\theta)}{1-\phi^2}.
+\end{align*}
+对任意 $h\ge 2$，将 $X_t - \phi X_{t-1} = Z_t + \theta Z_{t-1}$ 两边乘以 $X_{t-h}$ 并取期望，由因果性知 $Z_t, Z_{t-1}$ 均与 $X_{t-h}$ 正交，故 $\gamma(h)-\phi\gamma(h-1)=0$。归纳并利用偶对称性 $\gamma(-h)=\gamma(h)$ 得
+\[
+  \gamma(h) = \sigma^2\frac{(\phi+\theta)(1+\phi\theta)}{1-\phi^2}\,\phi^{|h|-1}
+  \qquad (|h|\ge 1).
+\]
+最后由有理谱密度公式 \eqref{eq:ch17-arma-spec}，对任意 $\omega\in[-\pi,\pi]$ 有
+\[
+  f(\omega) = \frac{\sigma^2}{2\pi}\frac{|1+\theta e^{-i\omega}|^2}{|1-\phi e^{-i\omega}|^2}
+  = \frac{\sigma^2}{2\pi}\frac{1 + 2\theta\cos\omega + \theta^2}{1 - 2\phi\cos\omega + \phi^2}.
+\]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-2}]
+记 $a_t\coloneqq\alpha_1\eta_t^2+\beta_1\ge 0$，则 $\{a_t\}$ 独立同分布，且 $\E[a_t]=\alpha_1\E[\eta_t^2]+\beta_1=\alpha_1+\beta_1$，条件方差满足 $\sigma_t^2=\omega + a_{t-1}\sigma_{t-1}^2$。
+
+(a) \textbf{必要性}：设 $\{X_t\}$ 为有限二阶矩宽平稳解，记 $v\coloneqq\E[X_t^2]=\E[\sigma_t^2]\in(0,\infty)$。因非预期性保证 $a_{t-1}$ 与 $\sigma_{t-1}^2$ 独立，对递推式取期望得 $v = \omega + (\alpha_1+\beta_1)v$，即 $(1-\alpha_1-\beta_1)v = \omega > 0$，必有 $\alpha_1+\beta_1 < 1$ 且 $v = \frac{\omega}{1-\alpha_1-\beta_1}$。
+
+\textbf{充分性}：若 $\alpha_1+\beta_1 < 1$，构造非负级数
+\[
+  \sigma_t^2 \coloneqq \omega\!\left(1 + \sum_{k=1}^{\infty}\prod_{j=1}^{k} a_{t-j}\right).
+\]
+由独立性与 Tonelli 单调收敛定理，
+\[
+  \E[\sigma_t^2]
+  = \omega\!\left(1 + \sum_{k=1}^{\infty}(\alpha_1+\beta_1)^k\right)
+  = \frac{\omega}{1 - \alpha_1 - \beta_1} < \infty.
+\]
+故级数几乎必然收敛，显然满足 $\sigma_t^2 = \omega + a_{t-1}\sigma_{t-1}^2$ 且为 $\{\eta_s:s\le t-1\}$ 的可测函数。令 $X_t\coloneqq\sigma_t\eta_t$，则 $\E[X_t]=\E[\sigma_t]\E[\eta_t]=0$，$\E[X_t^2]=\E[\sigma_t^2]=\frac{\omega}{1-\alpha_1-\beta_1}<\infty$；对任意 $h\ge 1$，由塔性质 $\Cov(X_t,X_{t-h})=\E\bigl[X_{t-h}\sigma_t\E[\eta_t\mid\mathcal{F}_{t-1}]\bigr]=0$，故 $\{X_t\}$ 为宽平稳过程。
+
+(b) 当 $\eta_0\sim\mathcal{N}(0,1)$ 且 $\alpha_1>0$、$\alpha_1+\beta_1=1$ 时，随机变量 $a_0=\alpha_1\eta_0^2+\beta_1 > 0$ a.s. 且非常数（$\eta_0^2\sim\chi_1^2$）。由于函数 $x\mapsto\ln x$ 在 $(0,\infty)$ 上严格凹，且 $\E[|\ln a_0|]<\infty$，应用严格 Jensen 不等式即得
+\[
+  \gamma_L = \E\bigl[\ln(\alpha_1\eta_0^2 + \beta_1)\bigr]
+  < \ln\E\bigl[\alpha_1\eta_0^2 + \beta_1\bigr]
+  = \ln(\alpha_1 + \beta_1) = 0.
+\]
+按定理~\ref{thm:ch17-garch-bougerol-kesten}(2)，由强大数律 $\frac{1}{k}\sum_{j=1}^k\ln a_{t-j}\to\gamma_L<0$ a.s.，级数 $\sigma_t^2 = \omega\bigl(1+\sum_{k=1}^\infty\prod_{j=1}^k a_{t-j}\bigr)$ 仍几乎必然收敛，给出唯一非预期严平稳遍历解；然而由 (a) 的必要性可知任意平稳解均无法具有有限二阶矩，实际上 $\E[X_t^2]=\omega\sum_{k=0}^\infty 1^k = +\infty$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-3}]
+记 $m\coloneqq\lfloor(n-1)/2\rfloor$，对每个 $1\le k\le m$ 定义余弦与正弦线性变换
+\[
+  C_k \coloneqq \sqrt{\frac{2}{n}}\sum_{t=1}^{n} Z_t\cos(t\omega_k), \qquad
+  S_k \coloneqq \sqrt{\frac{2}{n}}\sum_{t=1}^{n} Z_t\sin(t\omega_k),
+\]
+其中 $\omega_k=2\pi k/n\in(0,\pi)$。直接展开复模平方得
+\[
+  I_n(\omega_k)
+  = \frac{1}{2\pi n}\left[\left(\sum_{t=1}^n Z_t\cos(t\omega_k)\right)^2
+    + \left(\sum_{t=1}^n Z_t\sin(t\omega_k)\right)^2\right]
+  = \frac{1}{4\pi}\bigl(C_k^2 + S_k^2\bigr).
+\]
+验证变换向量族的正交归一性：对任意不被 $n$ 整除的整数 $r$，等比求和给出 $\sum_{t=1}^n e^{i 2\pi r t/n}=0$，取实部与虚部得 $\sum_{t=1}^n\cos(2\pi rt/n)=0$ 与 $\sum_{t=1}^n\sin(2\pi rt/n)=0$。对任意 $1\le j,k\le m$，因 $2\le j+k\le 2m\le n-1$，故 $j+k$ 绝不被 $n$ 整除；而 $|j-k|\le m-1<n$ 被 $n$ 整除当且仅当 $j=k$。应用积化和差恒等式：
+\begin{align*}
+  \frac{2}{n}\sum_{t=1}^{n}\cos(t\omega_j)\cos(t\omega_k)
+  &= \frac{1}{n}\sum_{t=1}^{n}\bigl[\cos(t\omega_{j-k})+\cos(t\omega_{j+k})\bigr] = \delta_{jk}, \\
+  \frac{2}{n}\sum_{t=1}^{n}\sin(t\omega_j)\sin(t\omega_k)
+  &= \frac{1}{n}\sum_{t=1}^{n}\bigl[\cos(t\omega_{j-k})-\cos(t\omega_{j+k})\bigr] = \delta_{jk}, \\
+  \frac{2}{n}\sum_{t=1}^{n}\cos(t\omega_j)\sin(t\omega_k)
+  &= \frac{1}{n}\sum_{t=1}^{n}\bigl[\sin(t\omega_{j+k})-\sin(t\omega_{j-k})\bigr] = 0.
+\end{align*}
+因此 $2m$ 个行向量 $u_k\coloneqq\sqrt{\frac{2}{n}}(\cos(t\omega_k))_{t=1}^n$ 与 $v_k\coloneqq\sqrt{\frac{2}{n}}(\sin(t\omega_k))_{t=1}^n$ 在 $\R^n$ 中两两正交归一。由于 $Z=(Z_1,\dots,Z_n)^\top\sim\mathcal{N}(0,\sigma^2 I_n)$，线性像 $(C_1,S_1,\dots,C_m,S_m)^\top$ 联合高斯，均值为 $0$ 且协方差阵为 $\sigma^2 I_{2m}$，故全部 $2m$ 个随机变量精确独立同分布于 $\mathcal{N}(0,\sigma^2)$。
+
+由此立得：随机变量 $I_n(\omega_1),\dots,I_n(\omega_m)$ 精确相互独立，且对每个 $k$ 有 $(C_k^2+S_k^2)/\sigma^2\sim\chi_2^2=\mathrm{Exp}(1/2)$，从而
+\[
+  I_n(\omega_k) = \frac{\sigma^2}{4\pi}\frac{C_k^2+S_k^2}{\sigma^2}
+  \sim \frac{\sigma^2}{2\pi}\mathrm{Exp}(1) = f_Z(\omega_k)\,\mathrm{Exp}(1).
+\]
+对任意样本量 $n$，均有 $\E[I_n(\omega_k)]=f_Z(\omega_k)$ 而方差恒为 $\Var(I_n(\omega_k))=f_Z(\omega_k)^2>0$，不随 $n\to\infty$ 趋于 $0$；且 $\Prob(|I_n(\omega_k)-f_Z(\omega_k)|>\frac{1}{2}f_Z(\omega_k)) = 1 - e^{-1/2} + e^{-3/2} \approx 0.617$ 恒定为正，直接证伪了依概率收敛性。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-4}]
+$\mathrm{MA}(1)$ 过程 $X_t=Z_t+\theta Z_{t-1}$ 的谱密度为 $f(\omega)=\frac{\sigma^2}{2\pi}|1+\theta e^{-i\omega}|^2$（$\omega\in[-\pi,\pi]$），无奇异谱测度。由 Szeg\H{o}--Kolmogorov 公式 \eqref{eq:ch17-szego-kolmogorov}，
+\[
+  \sigma_\infty^2
+  = 2\pi\exp\!\left(\frac{1}{2\pi}\int_{-\pi}^{\pi}\ln f(\omega)\,\dd\omega\right)
+  = \sigma^2\exp\bigl(2 J(\theta)\bigr),
+\]
+其中 $J(\theta)\coloneqq\frac{1}{2\pi}\int_{-\pi}^\pi\ln|1+\theta e^{i\omega}|\,\dd\omega$（由变量代换 $\omega\mapsto-\omega$ 与偶性相等）。按 $|\theta|$ 分类计算 $J(\theta)$：
+\begin{enumerate}
+  \item \textbf{$|\theta|<1$}：全纯函数 $g(z)\coloneqq 1+\theta z$ 在闭单位圆盘 $|z|\le 1$ 上无零点，故 $\ln|1+\theta z|$ 在包含闭单位圆盘的开区域上调和。由调和函数平均值性质（卷三·第~7 章），$J(\theta)=\ln|g(0)|=\ln 1 = 0$。
+  \item \textbf{$|\theta|>1$}：在单位圆周上恒有 $|1+\theta e^{i\omega}|=|\theta|\cdot|e^{i\omega}|\cdot|1+\theta^{-1}e^{-i\omega}|=|\theta|\cdot|1+\theta^{-1}e^{-i\omega}|$。因 $|\theta^{-1}|<1$，应用情形 (1) 立得
+  \[
+    J(\theta) = \ln|\theta| + J(\theta^{-1}) = \ln|\theta|.
+  \]
+  \item \textbf{$|\theta|=1$}：对称性化为 $\theta=1$，此时 $|1+e^{i\omega}|=2|\cos(\omega/2)|$，故
+  \[
+    J(\pm 1) = \ln 2 + \frac{2}{\pi}\int_0^{\pi/2}\ln(\cos u)\,\dd u.
+  \]
+  记 $I\coloneqq\int_0^{\pi/2}\ln(\cos u)\,\dd u=\int_0^{\pi/2}\ln(\sin u)\,\dd u$，相加得 $2I=\int_0^{\pi/2}\ln\bigl(\frac{1}{2}\sin 2u\bigr)\,\dd u = -\frac{\pi}{2}\ln 2 + \frac{1}{2}\int_0^\pi\ln(\sin v)\,\dd v = -\frac{\pi}{2}\ln 2 + I$，解出 $I=-\frac{\pi}{2}\ln 2$，代入即得 $J(\pm 1)=\ln 2-\ln 2=0$。
+\end{enumerate}
+综合三情形均有 $J(\theta)=\ln\max(1,|\theta|)$，代入公式立得
+\[
+  \sigma_\infty^2 = \sigma^2\exp\bigl(2\ln\max(1,|\theta|)\bigr) = \sigma^2\max(1,\theta^2).
+\]
+\textbf{最小相解释}：当 $|\theta|>1$ 时，原表示 $X_t=Z_t+\theta Z_{t-1}$ 不可逆，$Z_{t-1}$ 无法表示为过去观测 $\{X_s:s\le t-1\}$ 的线性极限（实则 $Z_{t-1}$ 依赖未来观测），故基于过去 $\mathcal{H}_{t-1}$ 的线性预测无法消除 $\theta Z_{t-1}$ 误差。按例~\ref{ex:ch17-arma-identifiability}，具有相同自协方差的唯一可逆（最小相）Wold 表示为 $X_t=\widetilde{Z}_t+\theta^{-1}\widetilde{Z}_{t-1}$，其创新 $\widetilde{Z}_t\in\mathcal{H}_t$ 满足 $\Var(\widetilde{Z}_t)=\sigma^2\theta^2$，这正是最小一步线性预测误差方差。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-5}]
+定义阶梯过程 $B_n(s)\coloneqq\frac{1}{\sigma\sqrt{n}}X_{\lfloor ns\rfloor}$（$s\in[0,1]$）。由 Donsker 函数型中心极限定理，$B_n\Rightarrow B$ 于 $D[0,1]$。
+
+(b)（先证 $n(\widehat{\rho}_n-1)$ 以供 (a) 使用）由精确恒等式 $X_t^2-X_{t-1}^2=(X_{t-1}+Z_t)^2-X_{t-1}^2=2X_{t-1}Z_t+Z_t^2$ 对 $t=1,\dots,n$ 求和，注意到 $X_0=0$：
+\[
+  \frac{1}{\sigma^2 n}\sum_{t=1}^{n} X_{t-1}Z_t
+  = \frac{1}{2}\left(\frac{X_n}{\sigma\sqrt{n}}\right)^2 - \frac{1}{2n\sigma^2}\sum_{t=1}^{n} Z_t^2
+  = \frac{1}{2}B_n(1)^2 - \frac{1}{2n\sigma^2}\sum_{t=1}^{n} Z_t^2.
+\]
+又因在区间 $s\in[\frac{t-1}{n},\frac{t}{n})$ 上 $\lfloor ns\rfloor=t-1$，故精确成立
+\[
+  \frac{1}{\sigma^2 n^2}\sum_{t=1}^{n} X_{t-1}^2
+  = \sum_{t=1}^{n}\int_{(t-1)/n}^{t/n} B_n(s)^2\,\dd s
+  = \int_0^1 B_n(s)^2\,\dd s.
+\]
+由弱大数律 $\frac{1}{n\sigma^2}\sum_{t=1}^n Z_t^2\xrightarrow{\Prob} 1$，结合 Slutsky 定理及连续映射 $x\mapsto\bigl(\frac{1}{2}x(1)^2,\ \int_0^1 x(s)^2\,\dd s\bigr)$ 在 $D[0,1]$ 上的连续性（$B$ 几乎必然连续），得联合弱收敛
+\[
+  \left(\frac{1}{\sigma^2 n}\sum_{t=1}^{n} X_{t-1}Z_t,\;
+        \frac{1}{\sigma^2 n^2}\sum_{t=1}^{n} X_{t-1}^2\right)
+  \xrightarrow{\;d\;}
+  \left(\frac{1}{2}\bigl(B(1)^2-1\bigr),\;
+        \int_0^1 B(s)^2\,\dd s\right).
+\]
+因 $\Prob\bigl(\int_0^1 B(s)^2\,\dd s > 0\bigr)=1$ 且 It\^o 公式给出 $\frac{1}{2}(B(1)^2-1)=\int_0^1 B(s)\,\dd B(s)$，连续映射立得
+\[
+  n(\widehat{\rho}_n - 1)
+  = \frac{\frac{1}{\sigma^2 n}\sum_{t=1}^n X_{t-1}Z_t}{\frac{1}{\sigma^2 n^2}\sum_{t=1}^n X_{t-1}^2}
+  \xrightarrow{\;d\;}
+  \frac{\int_0^1 B(s)\,\dd B(s)}{\int_0^1 B(s)^2\,\dd s}.
+\]
+
+(a) 展开残差方差 $\widehat{\sigma}_n^2=\frac{1}{n}\sum_{t=1}^n\bigl(Z_t-(\widehat{\rho}_n-1)X_{t-1}\bigr)^2$：
+\[
+  \widehat{\sigma}_n^2
+  = \frac{1}{n}\sum_{t=1}^{n} Z_t^2
+    - 2(\widehat{\rho}_n-1)\frac{1}{n}\sum_{t=1}^{n} X_{t-1}Z_t
+    + (\widehat{\rho}_n-1)^2\frac{1}{n}\sum_{t=1}^{n} X_{t-1}^2.
+\]
+由 (b) 已证 $\widehat{\rho}_n-1=O_p(n^{-1})$、$\frac{1}{n}\sum X_{t-1}Z_t=O_p(1)$、$\frac{1}{n}\sum X_{t-1}^2=O_p(n)$，故后两项均为 $O_p(n^{-1})\xrightarrow{\Prob}0$；而首项由大数律依概率收敛于 $\sigma^2$，从而 $\widehat{\sigma}_n^2\xrightarrow{\Prob}\sigma^2$。再由 Slutsky 定理立即得 $t$-统计量极限：
+\[
+  t_n = \frac{\sigma}{\widehat{\sigma}_n}\cdot
+    \frac{\frac{1}{\sigma^2 n}\sum_{t=1}^n X_{t-1}Z_t}{\bigl(\frac{1}{\sigma^2 n^2}\sum_{t=1}^n X_{t-1}^2\bigr)^{1/2}}
+  \xrightarrow{\;d\;}
+  \frac{\int_0^1 B(s)\,\dd B(s)}{\bigl(\int_0^1 B(s)^2\,\dd s\bigr)^{1/2}}.
+\]
+
+(c) 当回归加入截距项 $X_t=\alpha+\rho X_{t-1}+Z_t$ 时，由 Frisch--Waugh--Lovell 投影定理，OLS 斜率估计等价于将 $X_{t-1}$ 替换为去均值序列 $X_{t-1}-\bar{X}_{-1}$，其中 $\bar{X}_{-1}\coloneqq\frac{1}{n}\sum_{t=1}^n X_{t-1}=\sigma\sqrt{n}\int_0^1 B_n(u)\,\dd u$。于是分母化为
+\[
+  \frac{1}{\sigma^2 n^2}\sum_{t=1}^{n}(X_{t-1}-\bar{X}_{-1})^2
+  = \int_0^1\left(B_n(s)-\int_0^1 B_n(u)\,\dd u\right)^2\dd s
+  \xrightarrow{\;d\;} \int_0^1 B_\mu(s)^2\,\dd s,
+\]
+分子化为（利用 $\sum_{t=1}^n Z_t=X_n$）
+\begin{align*}
+  \frac{1}{\sigma^2 n}\sum_{t=1}^{n}(X_{t-1}-\bar{X}_{-1})Z_t
+  &= \frac{1}{\sigma^2 n}\sum_{t=1}^{n} X_{t-1}Z_t
+     - \left(\int_0^1 B_n(u)\,\dd u\right) B_n(1) \\
+  &\xrightarrow{\;d\;} \int_0^1 B(s)\,\dd B(s)
+     - \left(\int_0^1 B(u)\,\dd u\right) B(1)
+   = \int_0^1 B_\mu(s)\,\dd B(s),
+\end{align*}
+同理 $\widehat{\sigma}_n^2\xrightarrow{\Prob}\sigma^2$，故极限中 $B(s)$ 整体替换为 $B_\mu(s)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-6}]
+自包含 Monte Carlo 验证程序如下（同步检验独立随机游走伪回归、一阶差分回归与协整回归）：
+
+\begin{pythoncode}
+import numpy as np
+
+rng = np.random.default_rng(176)
+trials = 500
+
+def ols_stats(x, y):
+    xc = x - x.mean(axis=1, keepdims=True)
+    yc = y - y.mean(axis=1, keepdims=True)
+    sxx = np.sum(xc * xc, axis=1)
+    syy = np.sum(yc * yc, axis=1)
+    sxy = np.sum(xc * yc, axis=1)
+    beta = sxy / sxx
+    r2 = (sxy * sxy) / (sxx * syy)
+    resid = yc - beta[:, None] * xc
+    s2 = np.sum(resid * resid, axis=1) / (x.shape[1] - 2)
+    tval = beta / np.sqrt(s2 / sxx)
+    return beta, r2, tval
+
+rej_prev = 0.0
+coint_scaled = []
+for n in (100, 400, 1600):
+    X = np.cumsum(rng.normal(size=(trials, n)), axis=1)
+    Y = np.cumsum(rng.normal(size=(trials, n)), axis=1)
+    # 1. 独立随机游走伪回归
+    _, r2, tval = ols_stats(X, Y)
+    rej = float(np.mean(np.abs(tval) > 1.96))
+    t_norm = float(np.mean(np.abs(tval)) / np.sqrt(n))
+    r2_med = float(np.median(r2))
+    assert rej > rej_prev and r2_med > 0.14
+    assert 0.25 < t_norm < 0.70
+    rej_prev = rej
+    # 2. 一阶差分回归 (恢复正常 0.05 显著水平)
+    _, _, td = ols_stats(np.diff(X, axis=1),
+                         np.diff(Y, axis=1))
+    rej_d = float(np.mean(np.abs(td) > 1.96))
+    assert 0.02 < rej_d < 0.09
+    # 3. 协整回归 (AR(1) 误差, 超一致收敛)
+    eps = np.zeros((trials, n))
+    en = rng.normal(size=(trials, n))
+    for k in range(1, n):
+        eps[:, k] = 0.5 * eps[:, k - 1] + en[:, k]
+    bc, _, _ = ols_stats(X, 2.0 * X + eps)
+    rmse_c = float(np.sqrt(np.mean((bc - 2.0) ** 2)))
+    coint_scaled.append(n * rmse_c)
+    print(f"n={n:4d}: R2_med={r2_med:.3f} rej={rej:.3f} "
+          f"|t|/sqrt(n)={t_norm:.3f}")
+    print(f"  diff_rej={rej_d:.3f} coint_nRMSE={n*rmse_c:.2f}")
+
+assert rej_prev > 0.85
+assert max(coint_scaled) / min(coint_scaled) < 1.5
+\end{pythoncode}
+
+\textbf{实际运行输出与解读}：
+\begin{verbatim}
+n= 100: R2_med=0.172 rej=0.762 |t|/sqrt(n)=0.564
+  diff_rej=0.058 coint_nRMSE=6.01
+n= 400: R2_med=0.175 rej=0.884 |t|/sqrt(n)=0.552
+  diff_rej=0.034 coint_nRMSE=6.92
+n=1600: R2_med=0.174 rej=0.928 |t|/sqrt(n)=0.587
+  diff_rej=0.040 coint_nRMSE=6.22
+\end{verbatim}
+实验结果精确印证了命题~\ref{prop:ch17-cointegration}：(1) 两条完全独立的随机游走直接回归时，决定系数中位数稳定在 $0.172$--$0.175$ 而不趋于 $0$，归一化统计量 $|t_{\widehat{\beta}}|/\sqrt{n}$ 稳定在 $0.55$--$0.59$ 证实 $|t_{\widehat{\beta}}|=O_p(\sqrt{n})$ 发散，导致虚假拒绝率随 $n$ 从 $76.2\%$ 攀升至 $92.8\%$；(2) 作一阶差分后拒绝率恢复至名义 $5\%$ 水平附近（$3.4\%$--$5.8\%$）；(3) 当两序列存在真实协整关系 $Y_t=2X_t+\varepsilon_t$ 时，$n\cdot\mathrm{RMSE}(\widehat{\beta})$ 稳定在 $6.0$--$6.9$，直接验证了斜率估计的超一致 $O(n^{-1})$ 收敛速率。
+\end{solution}

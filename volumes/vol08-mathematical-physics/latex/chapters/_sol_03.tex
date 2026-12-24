@@ -1,0 +1,188 @@
+\section*{第~3 章\texorpdfstring{\quad}{ }量子可积系统：Bethe 拟设、转让矩阵与 Yangian 代数}
+
+\begin{solution}[\ref{ex:ch3-1}]
+  在 $\End(V_1 \otimes V_2 \otimes V_3)$ 中直接展开 $R_{12}(u-v) R_{13}(u) R_{23}(v)$ 与 $R_{23}(v) R_{13}(u) R_{12}(u-v)$（$R(w) = wI + iP$）：
+  \begin{align*}
+    \text{LHS}
+    &= (u-v)uv\, I + i\bigl(uv P_{12} + (u-v)v P_{13} + (u-v)u P_{23}\bigr) \\
+    &\quad - \bigl(v P_{12}P_{13} + u P_{12}P_{23} + (u-v)P_{13}P_{23}\bigr) - i P_{12}P_{13}P_{23}, \\
+    \text{RHS}
+    &= (u-v)uv\, I + i\bigl(uv P_{12} + (u-v)v P_{13} + (u-v)u P_{23}\bigr) \\
+    &\quad - \bigl(v P_{23}P_{13} + u P_{23}P_{12} + (u-v)P_{13}P_{12}\bigr) - i P_{23}P_{13}P_{12}.
+  \end{align*}
+  $I$ 项与 $O(i)$ 一次置换项两端相同。记 $3$-循环置换 $C_+(x\otimes y\otimes z) = y\otimes z\otimes x$ 与 $C_-(x\otimes y\otimes z) = z\otimes x\otimes y$，在 $S_3$ 中验证有 $P_{12}P_{13} = P_{13}P_{23} = P_{23}P_{12} = C_+$、$P_{12}P_{23} = P_{23}P_{13} = P_{13}P_{12} = C_-$ 及 $P_{12}P_{13}P_{23} = P_{23}P_{13}P_{12} = P_{13}$。代入二次置换项：
+  \begin{align*}
+    v P_{12}P_{13} + u P_{12}P_{23} + (u-v)P_{13}P_{23} &= u(C_+ + C_-), \\
+    v P_{23}P_{13} + u P_{23}P_{12} + (u-v)P_{13}P_{12} &= u(C_+ + C_-).
+  \end{align*}
+  三次项亦同为 $-iP_{13}$，故 $\text{LHS} = \text{RHS}$。正则性 $R(0) = iP$ 直接可见；由 $R_{21}(-u) = P R_{12}(-u) P = -uI + iP$ 及 $P^2 = I$，得幺正性 $R_{12}(u) R_{21}(-u) = (uI + iP)(-uI + iP) = -(u^2 + 1)I$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-2}]
+  在 $u = 0$ 处 $L_{a,n}(0) = iP_{a,n}$、$L'_{a,n}(0) = I_{a,n}$。将 $P_{a,1}\cdots P_{a,L}$ 自右向左作用于基矢 $\ket{s}_a\ket{\alpha_1}_1\cdots\ket{\alpha_L}_L$：
+  \[
+    P_{a,1}\cdots P_{a,L}\bigl(\ket{s}_a\ket{\alpha_1}_1\cdots\ket{\alpha_L}_L\bigr)
+    = \ket{\alpha_1}_a\ket{\alpha_2}_1\cdots\ket{\alpha_L}_{L-1}\ket{s}_L.
+  \]
+  对辅助空间 $a$ 取偏迹（仅 $s = \alpha_1$ 非零），得 $t(0)\ket{\alpha_1,\dots,\alpha_L} = i^L \ket{\alpha_2,\dots,\alpha_L,\alpha_1} = i^L U_L\ket{\alpha_1,\dots,\alpha_L}$，其中 $U_L$ 为左循环移位算子。
+
+  求导得 $t'(0) = i^{L-1}\sum_{n=1}^{L} \Tr_a(P_{a,1}\cdots P_{a,n-1} I_{a,n} P_{a,n+1}\cdots P_{a,L})$。于第 $n$ 项插入 $P_{a,n}^2 = I_{a,n}$：当 $2 \le n \le L$ 时利用 $P_{a,n-1} P_{a,n} = P_{n-1,n} P_{a,n-1}$ 并将不含下标 $a$ 的 $P_{n-1,n}$ 移出偏迹，得
+  \[
+    \Tr_a\bigl(P_{a,1}\cdots P_{a,n-1} P_{a,n} P_{a,n}\cdots P_{a,L}\bigr)
+    = P_{n-1,n}\Tr_a(P_{a,1}\cdots P_{a,L}) = P_{n-1,n} U_L;
+  \]
+  当 $n = 1$ 时由迹循环不变性将 $P_{a,L}$ 移至最左端，由 $P_{a,L} P_{a,1} = P_{L,1} P_{a,L}$ 得 $P_{L,1} U_L$。求和得 $t'(0) = i^{L-1}\bigl(\sum_{n=1}^L P_{n,n+1}\bigr) U_L$（$L+1 \equiv 1$）。因 $[t(u), t(0)] = 0$，$t'(0)$ 与 $t(0)^{-1} = i^{-L} U_L^{-1}$ 对易，于是
+  \[
+    \left. i\frac{\dd}{\dd u}\ln t(u)\right|_{u=0}
+    = i\, t'(0) t(0)^{-1}
+    = i\cdot i^{L-1}\Bigl(\sum_{n=1}^{L} P_{n,n+1}\Bigr) U_L \cdot i^{-L} U_L^{-1}
+    = \sum_{n=1}^{L} P_{n,n+1}.
+  \]
+  代入 $P_{n,n+1} = \frac{1}{2}I + 2\sum_\alpha S_n^\alpha S_{n+1}^\alpha$（$S_n^\alpha = \frac{1}{2}\sigma_n^\alpha$），即得周期 Heisenberg XXX 链哈密顿量 $H_{\mathrm{XXX}} = \sum_{n=1}^L \sum_\alpha S_n^\alpha S_{n+1}^\alpha = \frac{i}{2}\left.\frac{\dd}{\dd u}\ln t(u)\right|_{u=0} - \frac{L}{4}I$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-3}]
+  \textbf{(1) 散射矩阵与周期 Bethe 方程}：记 $H' \coloneqq H_{\mathrm{XXX}} - \frac{L}{4}I = \frac{1}{2}\sum_{m=1}^L (P_{m,m+1} - I)$。在 $\cH_2$ 中取拟设 $\psi(n_1, n_2) = A_{12} e^{i(p_1 n_1 + p_2 n_2)} + A_{21} e^{i(p_2 n_1 + p_1 n_2)}$（$1 \le n_1 < n_2 \le L$）。当 $n_2 > n_1 + 1$ 时四项相邻跃迁自动给出特征值 $\Delta E = -(1 - \cos p_1) - (1 - \cos p_2)$。当 $n_2 = n_1 + 1$ 时因 $(P_{n_1,n_1+1} - I)\ket{n_1, n_1+1} = 0$，缺失两项跃迁，特征方程成立的充要条件是接触条件 $\psi(n, n) + \psi(n+1, n+1) - 2\psi(n, n+1) = 0$。代入拟设并约去 $e^{i(p_1+p_2)n}$ 得
+  \[
+    A_{12}\bigl(1 + e^{i(p_1+p_2)} - 2e^{ip_2}\bigr) + A_{21}\bigl(1 + e^{i(p_1+p_2)} - 2e^{ip_1}\bigr) = 0,
+  \]
+  故两体散射矩阵为 $S(p_2, p_1) = \frac{A_{21}}{A_{12}} = -\frac{1 + e^{i(p_1+p_2)} - 2e^{ip_2}}{1 + e^{i(p_1+p_2)} - 2e^{ip_1}}$。周期边界条件 $\psi(n_2, n_1 + L) = \psi(n_1, n_2)$ 要求 $A_{21} e^{ip_1 L} = A_{12}$ 与 $A_{12} e^{ip_2 L} = A_{21}$，即 $e^{ip_1 L} = S(p_2, p_1)^{-1}$、$e^{ip_2 L} = S(p_2, p_1)$；经快度替换 $e^{ip_j} = \frac{\lambda_j + i/2}{\lambda_j - i/2}$ 化简即得~\eqref{eq:ch3-bae-2}。
+
+  \textbf{(2) 两磁振子束缚态}：取 $L \to \infty$、$p_{1,2} = \frac{P}{2} \pm i\kappa$（$\kappa > 0$）。记相对距离 $r = n_2 - n_1 > 0$，拟设两项分别为 $e^{i\frac{P}{2}(n_1+n_2) + \kappa r}$ 与 $e^{i\frac{P}{2}(n_1+n_2) - \kappa r}$。波函数在 $r \to +\infty$ 衰减要求发散支系数 $A_{12} = 0$（$A_{21} \neq 0$），代入接触条件得
+  \[
+    1 + e^{i(p_1+p_2)} - 2e^{ip_1} = 0
+    \iff e^{i\frac{P}{2} - \kappa} = e^{i\frac{P}{2}}\cos\frac{P}{2},
+  \]
+  对 $P \in (0, \pi)$ 有 $e^{-\kappa} = \cos\frac{P}{2} \in (0, 1)$，从而 $\cosh\kappa = \frac{1}{2}\bigl(\cos\frac{P}{2} + (\cos\frac{P}{2})^{-1}\bigr)$（对 $P \in (\pi, 2\pi)$ 取 $|\cos\frac{P}{2}|$ 并作 $\pi$ 平移，结果同）。计算激发能量：
+  \begin{align*}
+    \Delta E_2(P) &= -(1 - \cos p_1) - (1 - \cos p_2) = -2 + 2\cos\frac{P}{2}\cosh\kappa \\
+                  &= -2 + \cos^2\frac{P}{2} + 1 = -\sin^2\frac{P}{2} = -\frac{1}{2}(1 - \cos P).
+  \end{align*}
+  在快度变量中，$A_{12} = 0$ 即 $\lambda_2 - \lambda_1 = i$（2-弦 $\lambda_{1,2} = \lambda_0 \mp \frac{i}{2}$，$\lambda_0 = \frac{1}{2}\cot\frac{P}{2} \in \R$），直接验证 $-\frac{1/2}{\lambda_1^2 + 1/4} - \frac{1/2}{\lambda_2^2 + 1/4} = -\frac{1}{\lambda_0^2 + 1} = -\frac{1}{2}(1 - \cos P)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-4}]
+  令 $f(x, y) \coloneqq \frac{x - y - i}{x - y}$、$\tilde{f}(x, y) \coloneqq \frac{x - y + i}{x - y}$ 与 $g(x, y) \coloneqq \frac{i}{x - y}$。由引理~\ref{lem:ch3-abcd-comm}，$[B(x), B(y)] = 0$，$A(x)B(y) = f(x, y) B(y)A(x) + g(x, y) B(x)A(y)$，$D(x)B(y) = \tilde{f}(x, y) B(y)D(x) - g(x, y) B(x)D(y)$。
+
+  依次将 $A(u)$ 推过 $B(u_1), B(u_2)$ 并利用 $A(x)\ket{\Omega} = \alpha(x)\ket{\Omega}$ 与 $B(u_1)B(u) = B(u)B(u_1)$：
+  \begin{align*}
+    A(u) B(u_1) B(u_2)\ket{\Omega}
+    &= f(u, u_1) f(u, u_2)\alpha(u) B(u_1) B(u_2)\ket{\Omega} \\
+    &\quad + g(u, u_1) f(u_1, u_2)\alpha(u_1) B(u) B(u_2)\ket{\Omega} \\
+    &\quad + \bigl(f(u, u_1) g(u, u_2) + g(u, u_1) g(u_1, u_2)\bigr)\alpha(u_2) B(u) B(u_1)\ket{\Omega}.
+  \end{align*}
+  化简末项括号内的有理函数和：
+  \begin{align*}
+    f(u, u_1) g(u, u_2) + g(u, u_1) g(u_1, u_2)
+    &= \frac{i\bigl((u - u_1 - i)(u_1 - u_2) + i(u - u_2)\bigr)}{(u - u_1)(u - u_2)(u_1 - u_2)} \\
+    &= \frac{i(u - u_1)(u_1 - u_2 + i)}{(u - u_1)(u - u_2)(u_1 - u_2)} \\
+    &= \frac{i}{u - u_2}\frac{u_2 - u_1 - i}{u_2 - u_1}
+     = g(u, u_2) f(u_2, u_1).
+  \end{align*}
+  平行地计算 $D(u) B(u_1) B(u_2)\ket{\Omega}$（利用 $D(x)\ket{\Omega} = \delta(x)\ket{\Omega}$）：
+  \begin{align*}
+    D(u) B(u_1) B(u_2)\ket{\Omega}
+    &= \tilde{f}(u, u_1)\tilde{f}(u, u_2)\delta(u) B(u_1) B(u_2)\ket{\Omega} \\
+    &\quad - g(u, u_1)\tilde{f}(u_1, u_2)\delta(u_1) B(u) B(u_2)\ket{\Omega} \\
+    &\quad + \bigl(-\tilde{f}(u, u_1) g(u, u_2) + g(u, u_1) g(u_1, u_2)\bigr)\delta(u_2) B(u) B(u_1)\ket{\Omega}.
+  \end{align*}
+  末项括号化简为
+  \begin{align*}
+    -\tilde{f}(u, u_1) g(u, u_2) + g(u, u_1) g(u_1, u_2)
+    &= \frac{-i\bigl((u - u_1 + i)(u_1 - u_2) - i(u - u_2)\bigr)}{(u - u_1)(u - u_2)(u_1 - u_2)} \\
+    &= \frac{-i(u - u_1)(u_1 - u_2 - i)}{(u - u_1)(u - u_2)(u_1 - u_2)}
+     = -g(u, u_2)\tilde{f}(u_2, u_1).
+  \end{align*}
+  两式相加得 $t(u) B(u_1) B(u_2)\ket{\Omega}$。令 $B(u)B(u_2)\ket{\Omega}$ 与 $B(u)B(u_1)\ket{\Omega}$ 的系数分别为零，约去 $\frac{i}{u-u_j}$ 与分母 $u_1 - u_2$ 即独立导出 $M = 2$ Bethe 方程：
+  \[
+    \frac{\alpha(u_1)}{\delta(u_1)} = \frac{u_1 - u_2 + i}{u_1 - u_2 - i},
+    \qquad
+    \frac{\alpha(u_2)}{\delta(u_2)} = \frac{u_2 - u_1 + i}{u_2 - u_1 - i},
+  \]
+  以及转移矩阵特征值 $\Lambda(u) = (u+i)^L f(u, u_1) f(u, u_2) + u^L \tilde{f}(u, u_1)\tilde{f}(u, u_2)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-5}]
+  \textbf{(1) 推导 Hulth\'en 积分方程}：在偶链长反铁磁基态扇区 $M = L/2$，实根 $\{\lambda_1 < \dots < \lambda_M\}$ 满足对数 Bethe 方程~\eqref{eq:ch3-log-bae}，紧排量子数 $I_{j+1} - I_j = 1$。定义计数函数
+  \[
+    x_L(\lambda) \coloneqq \frac{1}{\pi}\arctan(2\lambda) - \frac{1}{\pi L}\sum_{k=1}^{M}\arctan(\lambda - \lambda_k),
+  \]
+  则 $x_L(\lambda_j) = I_j / L$，且热力学极限根密度 $\rho_0(\lambda) \coloneqq \lim_{L \to \infty} x_L'(\lambda)$ 满足 $\frac{1}{L}\sum_{k=1}^M f(\lambda_k) \to \int_{-\infty}^\infty f(\mu)\rho_0(\mu)\,\dd\mu$。对 $x_L(\lambda)$ 微分并取 $L \to \infty$，利用 $\frac{\dd}{\dd\lambda}\frac{1}{\pi}\arctan(2\lambda) = a_1(\lambda)$ 与 $\frac{\dd}{\dd\lambda}\frac{1}{\pi}\arctan(\lambda) = a_2(\lambda)$，即得 $\rho_0(\lambda) + \int_{-\infty}^{\infty} a_2(\lambda - \mu)\rho_0(\mu)\,\dd\mu = a_1(\lambda)$。
+
+  \textbf{(2) Fourier 变换求解与归一化}：定义 $\widehat{f}(k) \coloneqq \int_{-\infty}^\infty e^{-ik\lambda} f(\lambda)\,\dd\lambda$。对任意 $a > 0$，据 $k$ 的符号在下或上半平面闭合围道并拾取极点 $\lambda = \mp i a$ 留数，得 $\int_{-\infty}^\infty e^{-ik\lambda}\frac{a}{\pi(\lambda^2 + a^2)}\,\dd\lambda = e^{-a|k|}$。取 $a = \frac{1}{2}, 1$ 得 $\widehat{a}_1(k) = e^{-|k|/2}$、$\widehat{a}_2(k) = e^{-|k|}$。经卷积定理，$(1 + e^{-|k|})\widehat{\rho}_0(k) = e^{-|k|/2}$，故 $\widehat{\rho}_0(k) = \frac{1}{2\cosh(k/2)}$。零频值立证归一化 $\int_{-\infty}^\infty \rho_0(\lambda)\,\dd\lambda = \widehat{\rho}_0(0) = \frac{1}{2}$。对逆变换 $\rho_0(\lambda) = \frac{1}{2\pi}\int_{-\infty}^\infty \frac{e^{ik\lambda}}{2\cosh(k/2)}\,\dd k$ 沿高度 $2\pi i$ 的矩形围道应用留数定理（上边与底边之比为 $-e^{-2\pi\lambda}$，围道内唯一单极点 $k = \pi i$ 留数为 $\frac{e^{-\pi\lambda}}{i}$），得 $(1 + e^{-2\pi\lambda})\rho_0(\lambda) = e^{-\pi\lambda}$，即 $\rho_0(\lambda) = \frac{1}{2\cosh(\pi\lambda)}$。
+
+  \textbf{(3) Plancherel 恒等式求基态能量密度}：因 $a_1, \rho_0 \in L^2(\R)$ 为实偶函数，由~\eqref{eq:ch3-energy-mom} 与 Plancherel 恒等式得
+  \begin{align*}
+    e_0 &= \frac{1}{4} - \pi \int_{-\infty}^{\infty} a_1(\lambda)\rho_0(\lambda)\,\dd\lambda
+         = \frac{1}{4} - \frac{1}{2}\int_{-\infty}^{\infty} \widehat{a}_1(k)\widehat{\rho}_0(k)\,\dd k \\
+        &= \frac{1}{4} - \int_{0}^{\infty} \frac{e^{-k}}{1 + e^{-k}}\,\dd k
+         = \frac{1}{4} - \Bigl[-\ln(1 + e^{-k})\Bigr]_{0}^{\infty} = \frac{1}{4} - \ln 2 \approx -0.44314718.
+  \end{align*}
+\end{solution}
+
+\begin{solution}[\ref{ex:ch3-6}]
+  下面给出自包含 Python 验证程序，对 $L = 8, M = 4$ 求解基态 Bethe 根并与精确对角化核对，同时跨 $L = 4, 6, 8, 10, 12$ 检验有限尺度标度：
+\begin{pythoncode}
+import numpy as np
+
+def build_xxx_sector(L: int, M: int) -> np.ndarray:
+    # 在固定磁化扇区 M 中直接构造周期 XXX 哈密顿量
+    states = [s for s in range(1 << L) if bin(s).count("1") == M]
+    pos = {s: idx for idx, s in enumerate(states)}
+    H = np.zeros((len(states), len(states)), dtype=np.float64)
+    for col, s in enumerate(states):
+        for n in range(L):
+            bn, bm = 1 << (L - 1 - n), 1 << (L - 1 - (n + 1) % L)
+            if bool(s & bn) == bool(s & bm):
+                H[col, col] += 0.25
+            else:
+                H[col, col] -= 0.25
+                H[pos[s ^ bn ^ bm], col] += 0.5
+    return H
+
+def solve_gs_bethe(L: int) -> tuple[np.ndarray, float]:
+    # 用带精确 Gaudin 雅可比矩阵的 Newton 法解反铁磁基态 Bethe 方程
+    M = L // 2
+    I_arr = np.arange(-0.5 * (M - 1), 0.5 * (M - 1) + 0.5, 1.0)
+    lam = 0.5 * np.tan(np.pi * I_arr / L)
+    for _ in range(30):
+        diff = lam[:, None] - lam[None, :]
+        F = (2.0 * L * np.arctan(2.0 * lam)
+             - np.sum(2.0 * np.arctan(diff), axis=1) - 2.0 * np.pi * I_arr)
+        if np.max(np.abs(F)) < 1e-14:
+            break
+        K = 2.0 / (diff * diff + 1.0)
+        np.fill_diagonal(K, 0.0)
+        J = np.diag(L / (lam * lam + 0.25) - np.sum(K, axis=1)) + K
+        lam = lam - np.linalg.solve(J, F)
+    assert np.max(np.abs(F)) < 1e-13
+    return lam, 0.25 * L - float(np.sum(0.5 / (lam * lam + 0.25)))
+
+def main() -> None:
+    e_inf, cft_c = 0.25 - np.log(2.0), -(np.pi ** 2) / 12.0
+    lam8, E0_ba = solve_gs_bethe(8)
+    E0_ed = float(np.linalg.eigvalsh(build_xxx_sector(8, 4))[0])
+    assert abs(E0_ba - E0_ed) < 1e-12 and np.max(np.abs(lam8 + lam8[::-1])) < 1e-13
+
+    # 校验有理乘积形式 Bethe 方程残差
+    for j in range(4):
+        lhs = ((lam8[j] + 0.5j) / (lam8[j] - 0.5j)) ** 8
+        rhs = np.prod([(lam8[j] - lam8[k] + 1j) / (lam8[j] - lam8[k] - 1j)
+                       for k in range(4) if k != j])
+        assert abs(lhs - rhs) < 1e-12
+
+    print("L=8 roots:", np.round(lam8, 8).tolist())
+    print(f"L=8 E0_BA={E0_ba:.12f}, E0_ED={E0_ed:.12f}, err={-E0_ba/8 + e_inf:.6e}")
+    scaled = []
+    for L in (4, 6, 8, 10, 12):
+        _, E0 = solve_gs_bethe(L)
+        s_val = L * L * (E0 / L - e_inf)
+        scaled.append(s_val)
+        print(f"L={L:2d}: E0/L={E0/L:.8f}, L^2*dev={s_val:.4f}")
+    assert abs(scaled[-1] - cft_c) < 0.02
+
+if __name__ == "__main__":
+    main()
+\end{pythoncode}
+  数值结果表明：对 $L = 8, M = 4$，4 个对称实 Bethe 根为 $\lambda_{1,4} = \mp 0.52501210$、$\lambda_{2,3} = \mp 0.12947295$，基态能量 $E_0 = -3.651093408937$，与 $70 \times 70$ 精确对角化误差低于 $10^{-14}$；$-E_0 / 8 = 0.4563866761$ 与热力学极限 $\ln 2 - \frac{1}{4} = 0.4431471806$ 之差为 $1.32395 \times 10^{-2}$。跨 $L = 4, 6, 8, 10, 12$，修正量 $L^2\bigl(E_0(L)/L - (\frac{1}{4} - \ln 2)\bigr)$ 依次取 $-0.9096, -0.8634, -0.8473, -0.8397, -0.8355$，稳定收敛于 $c = 1, v_s = \frac{\pi}{2}$ 的共形场论预测 $-\frac{\pi^2}{12} \approx -0.8225$。
+\end{solution}

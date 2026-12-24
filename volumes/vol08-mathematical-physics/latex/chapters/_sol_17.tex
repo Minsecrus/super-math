@@ -1,0 +1,220 @@
+\section*{第~17 章\texorpdfstring{\quad}{ }超对称量子力学与 Witten--Morse 理论}
+
+\begin{solution}[\ref{ex:ch17-1}]
+\textbf{(1) 一般超势的零模存在性与 Witten 指标。}由定义~\ref{def:ch17-susyqm} 与定理~\ref{thm:ch17-pairing}(1)，$\psi = (\psi_+, \psi_-)^\top \in \ker H$ 当且仅当 $A\psi_+ = 0$ 且 $A^*\psi_- = 0$，即一阶常微分方程
+\[
+  \psi_+'(x) + W(x)\psi_+(x) = 0,
+  \qquad
+  -\psi_-'(x) + W(x)\psi_-(x) = 0.
+\]
+记原函数 $h(x) \coloneqq \int_0^x W(s)\,\dd s$，两方程在 $\R$ 上的唯一通解为
+\[
+  \psi_+(x) = C_+ e^{-h(x)}, \qquad \psi_-(x) = C_- e^{+h(x)} \qquad (C_\pm \in \C).
+\]
+因 $W(\pm\infty) \in [-\infty, +\infty]\setminus\{0\}$，存在常数 $M, \delta > 0$，使得对一切 $x \ge M$ 有 $\sgn(W(+\infty))\,W(x) \ge \delta$，对一切 $x \le -M$ 有 $\sgn(W(-\infty))\,W(x) \ge \delta$。于是：
+\begin{itemize}[leftmargin=1.8em]
+  \item 当 $W(+\infty) > 0$ 且 $W(-\infty) < 0$ 时，$h(x) \ge \delta\abs{x} - C$，故 $e^{-h(x)} \le e^{C - \delta\abs{x}} \in L^2(\R)$ 而 $e^{+h(x)} \notin L^2(\R)$，得 $\dim\ker H_+ = 1$、$\dim\ker H_- = 0$，从而 $\Ind_W(H) = +1$；
+  \item 当 $W(+\infty) < 0$ 且 $W(-\infty) > 0$ 时，$h(x) \le -\delta\abs{x} + C$，故 $e^{+h(x)} \in L^2(\R)$ 而 $e^{-h(x)} \notin L^2(\R)$，得 $\dim\ker H_+ = 0$、$\dim\ker H_- = 1$，从而 $\Ind_W(H) = -1$；
+  \item 当 $W(+\infty)$ 与 $W(-\infty)$ 同号时，$h(x)$ 在 $x \to +\infty$ 与 $x \to -\infty$ 两端符号相反且线性以上增长，导致 $e^{-h(x)}$ 与 $e^{+h(x)}$ 各有一端指数发散，均不属于 $L^2(\R)$，故 $\dim\ker H_+ = \dim\ker H_- = 0$，$\Ind_W(H) = 0$。
+\end{itemize}
+综合上述三种情形，$H$ 存在可归一化零能基态当且仅当 $W(+\infty)$ 与 $W(-\infty)$ 异号，且统一成立
+\[
+  \Ind_W(H) = \dim\ker H_+ - \dim\ker H_- = \frac{1}{2}\bigl(\sgn W(+\infty) - \sgn W(-\infty)\bigr).
+\]
+
+\textbf{(2) 谐振子显式谱配对与偶次超势破缺。}对 $W(x) = \omega x$（$\omega > 0$），$H_\pm = -\frac{\dd^2}{\dd x^2} + \omega^2 x^2 \mp \omega$。设 $H_n(\xi) = (-1)^n e^{\xi^2}\frac{\dd^n}{\dd\xi^n}e^{-\xi^2}$ 为第 $n$ 阶 Hermite 多项式，令归一化谐振子特征函数为
+\[
+  \varphi_n(x) \coloneqq \left(\frac{\omega}{\pi}\right)^{1/4}\frac{1}{\sqrt{2^n n!}}\,H_n(\sqrt{\omega}\,x)\,e^{-\omega x^2/2} \qquad (n \in \Z_{\ge 0}).
+\]
+由阶梯关系 $A\varphi_0 = 0$、$A\varphi_n = \sqrt{2n\omega}\,\varphi_{n-1}$（$n \ge 1$）与 $A^*\varphi_{n-1} = \sqrt{2n\omega}\,\varphi_n$，直接算得：
+\begin{align*}
+  H_+\varphi_n &= 2n\omega\,\varphi_n \quad (n = 0, 1, 2, \dots), \\
+  H_-\varphi_m &= 2(m + 1)\omega\,\varphi_m \quad (m = 0, 1, 2, \dots).
+\end{align*}
+可见 $\varphi_0$ 为 $H_+$ 的唯一零模（$E_0^+ = 0$），而对每个 $n \ge 1$，正能级 $E = 2n\omega$ 下的玻色态 $\varphi_n \in \ker(H_+ - 2n\omega)$ 与费米态 $\varphi_{n-1} \in \ker(H_- - 2n\omega)$ 经酉映射 $(2n\omega)^{-1/2}A$ 严格配对。相反，对 $W(x) = \omega x^2 + c$（$\omega > 0$），因 $W(+\infty) = W(-\infty) = +\infty$ 同号，由 (1) 知 $\ker H_+ = \ker H_- = \{0\}$；又 $W(x)^2 \to +\infty$ 保证 $H_\pm$ 具有纯离散谱，故基态能量 $E_0 > 0$，发生超对称自发破缺。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-2}]
+\textbf{(1) 算子显式表达式。}在 $(S^1, \dd\theta^2)$ 上，任意 $0$-形式为光滑周期函数 $u(\theta)$，任意 $1$-形式写作 $v(\theta)\,\dd\theta$，Hodge 星算子满足 $\star 1 = \dd\theta$、$\star(\dd\theta) = 1$，从而 $\dd u = u'(\theta)\,\dd\theta$、$\dd^*(v\,\dd\theta) = -v'(\theta)$。由 \eqref{eq:ch17-dt} 得
+\begin{align*}
+  \dd_t u &= \bigl(u'(\theta) + t f'(\theta) u(\theta)\bigr)\,\dd\theta, \\
+  \dd_t^*(v\,\dd\theta) &= -v'(\theta) + t f'(\theta) v(\theta).
+\end{align*}
+据此计算 Witten 拉普拉斯算子 $\Delta_t^{(0)} = \dd_t^*\dd_t$ 与 $\Delta_t^{(1)} = \dd_t\dd_t^*$：
+\begin{align*}
+  \Delta_t^{(0)} u &= \bigl(-\partial_\theta + t f'\bigr)\bigl(\partial_\theta + t f'\bigr)u
+                    = -u'' + \bigl(t^2(f')^2 - t f''\bigr)u, \\
+  \Delta_t^{(1)}(v\,\dd\theta) &= \Bigl(\bigl(\partial_\theta + t f'\bigr)\bigl(-\partial_\theta + t f'\bigr)v\Bigr)\,\dd\theta
+                    = \Bigl(-v'' + \bigl(t^2(f')^2 + t f''\bigr)v\Bigr)\,\dd\theta.
+\end{align*}
+这与命题~\ref{prop:ch17-bochner}(2) 的一般公式完全一致（在 $1$ 维情形 $L_f|_{\Omega^0} = -f''$、$L_f|_{\Omega^1} = +f''$）。
+
+\textbf{(2) 调和基底与 $f(\theta) = \cos\theta$ 的 Laplace 渐近。}由定理~\ref{thm:ch17-pairing}(1)，$u \in \ker\Delta_t^{(0)} \iff \dd_t u = 0 \iff (e^{tf}u)' = 0$，故 $u(\theta) = C_0 e^{-t f(\theta)}$；同理 $v\,\dd\theta \in \ker\Delta_t^{(1)} \iff \dd_t^*(v\,\dd\theta) = 0 \iff (e^{-tf}v)' = 0$，故 $v(\theta) = C_1 e^{+t f(\theta)}$。因为 $S^1$ 紧致且 $f$ 周期光滑，两解自动属于 $L^2(S^1)$，归一化调和基底为
+\[
+  \omega_{t,0}(\theta) = Z_0(t)^{-1/2} e^{-t f(\theta)},
+  \qquad
+  \omega_{t,1}(\theta) = Z_1(t)^{-1/2} e^{+t f(\theta)}\,\dd\theta,
+\]
+其中 $Z_0(t) \coloneqq \int_0^{2\pi} e^{-2tf(\theta)}\,\dd\theta$、$Z_1(t) \coloneqq \int_0^{2\pi} e^{+2tf(\theta)}\,\dd\theta$。当 $f(\theta) = \cos\theta$ 时，$-2f(\theta)$ 在极小值 $\theta = \pi$ 处取唯一极大值 $+2$（且 $-2f(\theta) = 2 - (\theta - \pi)^2 + O((\theta-\pi)^4)$），由 Laplace 方法得
+\[
+  Z_0(t) = e^{2t}\int_{-\infty}^{+\infty} e^{-t u^2}\,\dd u\cdot\bigl(1 + O(t^{-1})\bigr)
+         = \sqrt{\frac{\pi}{t}}\,e^{2t}\bigl(1 + O(t^{-1})\bigr),
+\]
+同理 $Z_1(t) = \sqrt{\frac{\pi}{t}}\,e^{2t}(1 + O(t^{-1}))$（极大值在 $\theta = 0$，且 $2\cos\theta = 2 - \theta^2 + O(\theta^4)$）。代回归一化基底，在临界点附近呈现精确的高斯局域化主项：
+\begin{align*}
+  \omega_{t,0}(\theta) &\sim \left(\frac{t}{\pi}\right)^{1/4} e^{-t(\theta - \pi)^2/2} \quad (\theta \approx \pi), \\
+  \omega_{t,1}(\theta) &\sim \left(\frac{t}{\pi}\right)^{1/4} e^{-t\theta^2/2}\,\dd\theta \quad (\theta \approx 0),
+\end{align*}
+恰与引理~\ref{lem:ch17-oscillator} 中指标 $\mu = 0$ 与 $\mu = 1$ 的局部谐振子零模重合。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-3}]
+\textbf{(1) 形变复形的上同调不变性。}定义光滑形式上的乘法映射 $T_t : \Omega^k(M) \to \Omega^k(M)$，$T_t(\omega) \coloneqq e^{-tf}\omega$。对任意 $\omega \in \Omega^k(M)$，有
+\[
+  \dd_t(T_t\omega) = e^{-tf}\dd\bigl(e^{tf} e^{-tf}\omega\bigr) = e^{-tf}\dd\omega = T_t(\dd\omega),
+\]
+即 $T_t \circ \dd = \dd_t \circ T_t$。由于 $f \in C^\infty(M, \R)$，$T_{-t}(\eta) = e^{tf}\eta$ 是 $T_t$ 的双边逆映射且同样光滑，故 $T_t$ 是上链复形同构 $(\Omega^\bullet(M), \dd) \xrightarrow{\sim} (\Omega^\bullet(M), \dd_t)$。它在每阶诱导线性同构 $H_{\mathrm{dR}}^k(M; \R) \xrightarrow{\sim} H^k(\Omega^\bullet(M), \dd_t)$。
+
+\textbf{(2) Witten--Hodge 分解与 $\dim\ker\Delta_t^{(k)}$ 的 $t$-无关性。}由命题~\ref{prop:ch17-bochner}(2)，$\Delta_t^{(k)} = \Delta^{(k)} + t^2\abs{\dd f}_g^2 + t L_f$ 与 Hodge 拉普拉斯算子 $\Delta^{(k)}$ 仅相差零阶光滑对称丛自同态，因而具有相同的二阶主象征 $\sigma_2(\Delta_t^{(k)})(x, \xi) = \abs{\xi}_g^2\,\id$。作为闭黎曼流形上的对称二阶椭圆微分算子，$\Delta_t^{(k)}$ 在 $L^2\Omega^k(M)$ 上本质自伴，具有紧预解式、有限维光滑核 $\ker\Delta_t^{(k)} \subset \Omega^k(M)$，且谱为离散无界正序列 $0 \le \lambda_0 \le \lambda_1 \le \cdots \to +\infty$（椭圆正则性与 Fredholm 择一性见卷五·第~19 章）。特别地，$0$ 为 $\Spec(\Delta_t^{(k)})$ 中的孤立点，存在有界 Green 算子 $G_t^{(k)} : (\ker\Delta_t^{(k)})^\perp \to (\ker\Delta_t^{(k)})^\perp$（并将光滑形式映为光滑形式）满足 $\Delta_t^{(k)} G_t^{(k)} = \id - \Pi_0$。对任意 $\omega \in \Omega^k(M)$，记 $\omega_0 \coloneqq \Pi_0\omega \in \ker\Delta_t^{(k)}$，则
+\[
+  \omega = \omega_0 + \dd_t\bigl(\dd_t^* G_t^{(k)}(\omega - \omega_0)\bigr)
+         + \dd_t^*\bigl(\dd_t G_t^{(k)}(\omega - \omega_0)\bigr).
+\]
+由于 $\langle \dd_t\alpha, \dd_t^*\beta\rangle = \langle \dd_t^2\alpha, \beta\rangle = 0$ 且 $\ker\Delta_t^{(k)} = \ker\dd_t \cap \ker\dd_t^*$ 与 $\Img\dd_t$、$\Img\dd_t^*$ 均正交，上述三项给出光滑形式的正交直和分解 $\Omega^k(M) = \ker\Delta_t^{(k)} \oplus \Img\dd_t \oplus \Img\dd_t^*$。若 $\omega \in \ker\dd_t$，则上式第三项 $\dd_t^*\eta$ 满足 $\norm{\dd_t^*\eta}^2 = \langle \dd_t\omega, \eta\rangle = 0$，故 $\ker\dd_t = \ker\Delta_t^{(k)} \oplus \Img\dd_t$。结合 (1) 即证
+\[
+  \dim\ker\Delta_t^{(k)} = \dim\bigl(\ker\dd_t / \Img\dd_t\bigr)
+  = \dim H^k(\Omega^\bullet(M), \dd_t) = \dim H_{\mathrm{dR}}^k(M; \R) = b_k(M),
+\]
+对一切 $t \in \R$ 与 $f \in C^\infty(M, \R)$ 严格不变。
+
+\textbf{(3) Witten 指标的 $(\beta, t)$-双无关性。}由 Weyl 渐近律（$\lambda_j \sim C j^{2/n}$），对一切 $\beta > 0$，热算子 $e^{-\beta\Delta_t}$ 属于迹类。应用定理~\ref{thm:ch17-index-inv}(1) 及 (2) 的结论即得
+\[
+  \Tr\bigl((-1)^F e^{-\beta\Delta_t}\bigr)
+  = \sum_{k=0}^n (-1)^k \dim\ker\Delta_t^{(k)}
+  = \sum_{k=0}^n (-1)^k b_k(M) = \chi(M),
+\]
+与 $\beta > 0$ 和 $t \in \R$ 均无关。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-4}]
+\textbf{(1) 动量映射与等变闭性检验。}对 $\omega = \sin\theta\,\dd\theta\wedge\dd\varphi$ 与 $X = \partial_\varphi$，按内乘定义（$\iota_{\partial_\varphi}(\dd\theta) = 0$、$\iota_{\partial_\varphi}(\dd\varphi) = 1$）：
+\[
+  \iota_X\omega = -\sin\theta\,\dd\theta = \dd(\cos\theta) = \dd H,
+\]
+其中 $H(\theta, \varphi) = \cos\theta$。同时 $\mathcal{L}_X\omega = \dd(\iota_X\omega) + \iota_X(\dd\omega) = \dd^2 H + 0 = 0$ 且 $\mathcal{L}_X H = \partial_\varphi(\cos\theta) = 0$，故 $\omega, H$ 均 $S^1$-不变。直接作用等变外微分：
+\begin{align*}
+  \dd_X(\omega + H) &= (\dd - \iota_X)(\omega + H) = \dd\omega - \iota_X\omega + \dd H = 0, \\
+  \dd_{uX}(e^{\omega + uH}) &= e^{\omega + uH}\bigl(\dd\omega - u\,\iota_X\omega + u\,\dd H\bigr) = 0,
+\end{align*}
+可见 $\alpha$ 与 $\alpha_u$ 均严格等变闭。
+
+\textbf{(2) 南北极正定向旋转权。}球面 $S^2$ 的标准定向由面积形式 $\omega = \sin\theta\,\dd\theta\wedge\dd\varphi$ 确定。
+\begin{itemize}[leftmargin=1.8em]
+  \item 在北极 $N$（$\theta = 0$）附近取测地法坐标 $x = \theta\cos\varphi, y = \theta\sin\varphi$，算得 $\dd x\wedge\dd y = \theta\,\dd\theta\wedge\dd\varphi$，与 $\omega$ 同定向；此时 $X = \partial_\varphi = -y\partial_x + x\partial_y$，故 $L_N(\partial_x) = [X, \partial_x]|_N = -\partial_y$、$L_N(\partial_y) = +\partial_x$，在正定向基 $(\partial_x, \partial_y)$ 下矩阵为 $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$，旋转权 $w(N) = +1$。
+  \item 在南极 $S$（$\theta = \pi$）附近置 $\rho \coloneqq \pi - \theta > 0$，为保持与 $\sin\theta\,\dd\theta\wedge\dd\varphi = -\rho\,\dd\rho\wedge\dd\varphi$ 同定向，取正定向坐标 $\tilde{x} = \rho\cos\varphi, \tilde{y} = -\rho\sin\varphi$（核验 $\dd\tilde{x}\wedge\dd\tilde{y} = -\rho\,\dd\rho\wedge\dd\varphi = +\rho\,\dd\theta\wedge\dd\varphi$）。在此坐标中 $X = \partial_\varphi = -\rho\sin\varphi\,\partial_{\tilde{x}} - \rho\cos\varphi\,\partial_{\tilde{y}} = \tilde{y}\partial_{\tilde{x}} - \tilde{x}\partial_{\tilde{y}} = -(-\tilde{y}\partial_{\tilde{x}} + \tilde{x}\partial_{\tilde{y}})$，矩阵为 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$，旋转权 $w(S) = -1$。
+\end{itemize}
+
+\textbf{(3) ABBV 面积计算与 Duistermaat--Heckman 验证。}对 $\alpha = \omega + H$（最高次分量为 $\omega$，$0$-形式分量为 $H$，$m = 1$）应用定理~\ref{thm:ch17-abbv}：
+\[
+  \operatorname{Area}(S^2) = \int_{S^2} \omega
+  = 2\pi\left(\frac{H(N)}{w(N)} + \frac{H(S)}{w(S)}\right)
+  = 2\pi\left(\frac{1}{+1} + \frac{-1}{-1}\right) = 4\pi.
+\]
+对 $\alpha_u = e^{\omega + uH}$ 应用推论~\ref{cor:ch17-dh}（$H(N) = 1, H(S) = -1$）：
+\[
+  \int_{S^2} e^{u\cos\theta}\,\omega
+  = \frac{2\pi}{u}\left(\frac{e^{u}}{+1} + \frac{e^{-u}}{-1}\right)
+  = \frac{2\pi}{u}\bigl(e^u - e^{-u}\bigr).
+\]
+直接球坐标积分核验：$\int_0^{2\pi}\dd\varphi\int_0^\pi e^{u\cos\theta}\sin\theta\,\dd\theta = 2\pi\int_{-1}^1 e^{uz}\,\dd z = \frac{2\pi}{u}(e^u - e^{-u})$，二者完全一致；令 $u \to 0$ 得 $\lim_{u\to 0}\frac{2\pi}{u}(2u + O(u^3)) = 4\pi = \operatorname{Area}(S^2)$。
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-5}]
+\textbf{(1) 临界点与显式瞬子解。}梯度为 $\nabla f(x, y) = \bigl(x(x^2 - 1),\, y\bigr)$，Hessian 矩阵为 $\Hess f(x, y) = \diag(3x^2 - 1, 1)$。故 $f$ 共有三个非退化临界点：
+\begin{itemize}[leftmargin=1.8em]
+  \item 两局部极小值 $p_\pm = (\pm 1, 0)$：$f(p_\pm) = 0$，$\Hess f(p_\pm) = \diag(2, 1)$，Morse 指标 $\mu(p_\pm) = 0$；
+  \item 单鞍点 $q = (0, 0)$：$f(q) = \frac{1}{4}$，$\Hess f(q) = \diag(-1, 1)$，Morse 指标 $\mu(q) = 1$。
+\end{itemize}
+负梯度流方程为 $\dot{x} = -x(x^2 - 1) = x(1 - x^2)$、$\dot{y} = -y$（对重标时间 $u = t\tau$）。因 $y(u) = y_0 e^{-u}$ 在 $u \to -\infty$ 收敛至 $0$ 必有 $y_0 \equiv 0$，故所有连接 $q$ 与 $p_\pm$ 的瞬子严格落在 $x$ 轴上。分离变量积分 $\frac{\dd x}{x(1 - x^2)} = \bigl(\frac{1}{x} + \frac{x}{1 - x^2}\bigr)\dd x = \dd u$，得 $\frac{x^2}{1 - x^2} = C e^{2u}$（$C > 0$）。取时间平移代表 $C = 1$（即 $x(0) = \pm 1/\sqrt{2}$），得到两条精确瞬子轨线：
+\[
+  \gamma_\pm(u) = \Bigl(\pm (1 + e^{-2u})^{-1/2},\ 0\Bigr) \qquad (u \in \R),
+\]
+满足 $\lim_{u\to-\infty}\gamma_\pm(u) = (0, 0) = q$ 与 $\lim_{u\to+\infty}\gamma_\pm(u) = (\pm 1, 0) = p_\pm$。
+
+\textbf{(2) 横截性、瞬子符号与 Morse 上同调。}易见各稳定与不稳定流形为：$W^u(p_\pm) = \{p_\pm\}$、$W^s(p_+) = \{x > 0\}$、$W^s(p_-) = \{x < 0\}$、$W^u(q) = (-1, 1)\times\{0\}$、$W^s(q) = \{0\}\times\R$。显然 $W^u(q) \pitchfork W^s(q)$（切空间 $\R\partial_x \oplus \R\partial_y = \R^2$），且在开半平面 $W^s(p_\pm)$ 内横截性自动成立，故 $(f, g_{\mathrm{Eucl}})$ 满足 Morse--Smale 条件。
+
+选定 $0$ 维不稳定空间定向 $\mathfrak{o}_{p_\pm} = +1$ 与 $1$ 维不稳定空间定向 $\mathfrak{o}_q = +\partial_x$。沿 $\gamma_+$，$-\nabla f(\gamma_+) = x(1 - x^2)\partial_x$ 与 $+\partial_x$ 同向，故 $\varepsilon(\gamma_+) = +1$；沿 $\gamma_-$，$x < 0$ 使 $-\nabla f(\gamma_-)$ 与 $+\partial_x$ 反向，故 $\varepsilon(\gamma_-) = -1$。由 \eqref{eq:ch17-msw-coboundary}，Morse 上边缘算子为
+\[
+  \delta_{\mathrm{M}}\ket{p_+} = +\ket{q}, \qquad \delta_{\mathrm{M}}\ket{p_-} = -\ket{q}.
+\]
+因此 $\ker\delta_{\mathrm{M}}^0 = \operatorname{span}\{\ket{p_+} + \ket{p_-}\}$（维数 $1$），$\Img\delta_{\mathrm{M}}^0 = \operatorname{span}\{\ket{q}\} = C^1_{\mathrm{Morse}}$，从而 $H^0_{\mathrm{Morse}} \cong \R$、$H^1_{\mathrm{Morse}} = H^2_{\mathrm{Morse}} = 0$，与 $\R^2$ 的上同调完全吻合。
+
+\textbf{(3) 欧氏作用量、WKB 矩阵元与特征值劈裂。}由命题~\ref{prop:ch17-bogomolnyi}，单瞬子欧氏作用量精确等于
+\[
+  S_E[\gamma_\pm] = t\bigl(f(q) - f(p_\pm)\bigr) = \frac{t}{4}.
+\]
+记 $f_1(x) \coloneqq \frac{1}{4}(x^2 - 1)^2$，因 $f(x, y) = f_1(x) + \frac{1}{2}y^2$ 分离变量，$y$ 方向在唯一归一化零模 $\psi_{0,y}(y) = (t/\pi)^{1/4} e^{-ty^2/2}$ 上解耦。在 $x$ 方向，由 $f_1''(\pm 1) = 2$、$f_1''(0) = -1$ 及引理~\ref{lem:ch17-oscillator}，在临界点附近的归一化 WKB 试探态为
+\[
+  \phi_{t,p_\pm}(x, y) = \chi_\pm(x)\left(\frac{2t}{\pi}\right)^{1/4} e^{-t f_1(x)}\psi_{0,y}(y),
+  \quad
+  \phi_{t,q}(x, y) = \left(\frac{t}{\pi}\right)^{1/4} e^{t(f_1(x) - 1/4)}\psi_{0,y}(y)\,\dd x,
+\]
+其中光滑截断 $\chi_+(x)$ 在 $x > \delta$ 恒为 $1$、在 $x < -\delta$ 恒为 $0$，而 $\chi_-(x) \coloneqq 1 - \chi_+(x)$。利用 $\dd_t(e^{-tf_1}\psi_{0,y}) = 0$，得 $\dd_t\phi_{t,p_\pm} = \chi_\pm'(x)(2t/\pi)^{1/4}e^{-tf_1}\psi_{0,y}\,\dd x$。与 $\phi_{t,q}$ 作内积（$y$ 积分归一化为 $1$，且 $\int_{-\delta}^\delta \chi_\pm'(x)\,\dd x = \pm 1$），得到 WKB 隧穿矩阵元：
+\[
+  \langle \dd_t\phi_{t,p_\pm}, \phi_{t,q}\rangle
+  = \pm \left(\frac{2t^2}{\pi^2}\right)^{1/4} e^{-t/4}\bigl(1 + O(t^{-1})\bigr)
+  = \pm \frac{2^{1/4}\sqrt{t}}{\sqrt{\pi}}\,e^{-t/4}\bigl(1 + O(t^{-1})\bigr).
+\]
+转到对称与反对称正交基 $\phi_{\mathrm{sym}} \coloneqq \frac{1}{\sqrt{2}}(\phi_{t,p_+} + \phi_{t,p_-})$、$\phi_{\mathrm{anti}} \coloneqq \frac{1}{\sqrt{2}}(\phi_{t,p_+} - \phi_{t,p_-})$：前者对应精确零模 $e^{-tf}$（矩阵元严格抵消为零），后者满足 $\langle \dd_t\phi_{\mathrm{anti}}, \phi_{t,q}\rangle = \frac{2^{3/4}\sqrt{t}}{\sqrt{\pi}}e^{-t/4}(1 + O(t^{-1}))$。取模平方即得 $\Delta_t^{(0)}$ 第一正特征值（亦为 $\Delta_t^{(1)}$ 最低特征值）的精确渐近劈裂阶：
+\[
+  \lambda_1(t) = \frac{2\sqrt{2}\,t}{\pi}\,e^{-t/2}\bigl(1 + O(t^{-1})\bigr) \qquad (t \to +\infty).
+\]
+\end{solution}
+
+\begin{solution}[\ref{ex:ch17-6}]
+自包含 Python（NumPy/SciPy）程序如下：在奇数网格 $N = 95$ 上构造一阶与二阶 Fourier 谱微分矩阵 $D_1, D_2$，同时以因子化超对称格式与直接 Witten--Bochner 格式验证 $S^1$ 上两种 Morse 函数的能级配对、Witten 指标恒为零以及双井隧穿指数衰减。
+\begin{pythoncode}
+import numpy as np
+from scipy.linalg import eigvalsh
+
+N = 95
+th = np.linspace(0.0, 2.0 * np.pi, N, endpoint=False)
+k = np.fft.fftfreq(N, d=1.0 / N)
+I_mat = np.eye(N)
+D1 = np.fft.ifft(1j * k[:, None] * np.fft.fft(I_mat, axis=0), axis=0).real
+D2 = np.fft.ifft(-(k ** 2)[:, None] * np.fft.fft(I_mat, axis=0), axis=0).real
+
+def verify_circle(name, fp, fpp):
+    max_wi_fac, max_wi_boch, max_pair = 0.0, 0.0, 0.0
+    lam1_hist = []
+    for t in (0.0, 1.0, 3.0, 6.0, 10.0):
+        # (a) Factorized SUSY discretization
+        Dt = D1 + t * np.diag(fp)
+        e0_f, e1_f = eigvalsh(Dt.T @ Dt), eigvalsh(Dt @ Dt.T)
+        # (b) Direct Witten-Bochner discretization
+        H0 = -D2 + np.diag((t * fp) ** 2 - t * fpp)
+        H1 = -D2 + np.diag((t * fp) ** 2 + t * fpp)
+        e0_b, e1_b = eigvalsh(H0), eigvalsh(H1)
+        assert abs(e0_b[0]) < 1e-10 and abs(e1_b[0]) < 1e-10
+        max_pair = max(max_pair, float(np.max(np.abs(e0_b[:20] - e1_b[:20]))))
+        lam1_hist.append(float(e0_b[1]))
+        for beta in (0.05, 0.2, 1.0, 5.0):
+            wi_f = abs(float(np.sum(np.exp(-beta * e0_f) - np.exp(-beta * e1_f))))
+            wi_b = abs(float(np.sum(np.exp(-beta * e0_b) - np.exp(-beta * e1_b))))
+            max_wi_fac = max(max_wi_fac, wi_f)
+            max_wi_boch = max(max_wi_boch, wi_b)
+    print(f"{name}: fac={max_wi_fac:.2e}, boch={max_wi_boch:.2e}, pair={max_pair:.2e}")
+    assert max_wi_fac < 1e-10 and max_wi_boch < 1e-10 and max_pair < 1e-10
+    return lam1_hist
+
+h1 = verify_circle("cos(th)", -np.sin(th), -np.cos(th))
+h2 = verify_circle(
+    "cos(2th)+0.4sin(th)",
+    -2.0 * np.sin(2.0 * th) + 0.4 * np.cos(th),
+    -4.0 * np.cos(2.0 * th) - 0.4 * np.sin(th),
+)
+# Perfect Morse function gap grows linearly; double-well lam1 decays exponentially
+assert h1[-1] > 19.0 and h2[2] < 1e-3 and h2[3] < 1e-7
+\end{pythoncode}
+\textbf{数值结论}：在全部 $(t, \beta)$ 组合与两种离散化下，圆周 $S^1$ 的 Witten 指标最大绝对偏差均不超过 $2\times 10^{-11}$，且直接 Bochner 离散化前 $20$ 个特征值的玻色--费米配对误差低于 $2\times 10^{-12}$，精确印证 $\Ind_W(\Delta_t) = \chi(S^1) = 0$。对完备函数 $f_1(\theta) = \cos\theta$，第一激发能级从 $1.00$ 单调增长至 $t = 10$ 处的 $19.48$；对非对称双井函数 $f_2(\theta) = \cos(2\theta) + 0.4\sin\theta$，次低能级在 $t = 3, 6$ 分别指数衰减至 $10^{-4}$ 与 $10^{-8}$ 以下，但在玻色与费米扇区严格等值并相互抵消，不改变零指标。
+\end{solution}
