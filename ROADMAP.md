@@ -2,7 +2,7 @@
 
 # 《超级数学》全系列知识点蓝图与进度总表（ROADMAP · ADR-0001 v2）
 
-> **出版体例与架构**：采用瑞士网格双栏 XeLaTeX 排版（`7pt / \linespread{1.14}`，见 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`](./docs/adr/0001-ten-volume-v2-and-compact-typography.md)），十卷本核心配第零卷桥梁册，共 **11 个分卷**，共 **209 章、1254 道习题与完整解答**（全系列已完稿）。当前已构建分卷 PDF 合计主书 **1062 页** + 配套《习题全解》**289 页**。全书统一采用 **5 种配套语言**（Haskell / TypeScript / Lean 4 / Rust / Python）。
+> **出版体例与架构**：采用瑞士网格双栏 XeLaTeX 排版（`6pt / \linespread{1.08}`，见 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`](./docs/adr/0001-ten-volume-v2-and-compact-typography.md)），十卷本核心配第零卷桥梁册，共 **11 个分卷**，共 **209 章、1254 道习题与完整解答**（全系列已完稿）。当前已构建分卷 PDF 合计主书 **761 页** + 配套《习题全解》**234 页**。全书统一采用 **5 种配套语言**（Haskell / TypeScript / Lean 4 / Rust / Python）。
 
 ---
 
@@ -10,17 +10,17 @@
 
 | 卷次 | 书名 | 编 / 章进度 | 双栏版篇幅 | 配套代码实现与形式化 | 目录 |
 | :---: | :--- | :---: | :---: | :--- | :--- |
-| **第零卷** | 《超级初等数学》 | 4 编 14 章（桥梁册，完稿，84 题） | 37 页 + 13 页全解 | Python | [`volumes/vol00-elementary-math/`](./volumes/vol00-elementary-math/) |
-| **第一卷** | 《超级范畴论》 | 5 编 18 章（已完稿，108 题） | 82 页 + 44 页全解 | Haskell / TypeScript | [`volumes/vol01-category-theory/`](./volumes/vol01-category-theory/) |
-| **第二卷** | 《超级逻辑与数学基础》 | 5 编 16 章（已完稿，96 题） | 44 页 + 17 页全解 | Python / Lean 4 | [`volumes/vol02-logic-foundations/`](./volumes/vol02-logic-foundations/) |
-| **第三卷** | 《超级分析学》 | 6 编 22 章（已完稿，132 题） | 104 页 + 22 页全解 | Python (NumPy / SciPy / JAX) | [`volumes/vol03-analysis/`](./volumes/vol03-analysis/) |
-| **第四卷** | 《超级代数学》 | 7 编 22 章（已完稿，132 题） | 135 页 + 35 页全解 | Lean 4 / SymPy | [`volumes/vol04-algebra/`](./volumes/vol04-algebra/) |
-| **第五卷** | 《超级几何学》 | 6 编 22 章（已完稿，132 题） | 122 页 + 27 页全解 | Python (NumPy / SciPy) | [`volumes/vol05-geometry/`](./volumes/vol05-geometry/) |
-| **第六卷** | 《超级数论》 | 6 编 20 章（已完稿，120 题） | 105 页 + 30 页全解 | Python / SymPy / Rust / Lean 4 | [`volumes/vol06-number-theory/`](./volumes/vol06-number-theory/) |
-| **第七卷** | 《超级概率统计》 | 5 编 19 章（已完稿，114 题） | 114 页 + 28 页全解 | Python (NumPy / SciPy / JAX) | [`volumes/vol07-probability-statistics/`](./volumes/vol07-probability-statistics/) |
-| **第八卷** | 《超级数学物理》 | 5 编 19 章（已完稿，114 题） | 99 页 + 29 页全解 | Python (SciPy / JAX) | [`volumes/vol08-mathematical-physics/`](./volumes/vol08-mathematical-physics/) |
-| **第九卷** | 《超级计算理论》 | 7 编 20 章（已完稿，120 题） | 115 页 + 23 页全解 | Rust / Python | [`volumes/vol09-computation-theory/`](./volumes/vol09-computation-theory/) |
-| **第十卷** | 《超级计算数学》 | 5 编 17 章（已完稿，102 题） | 105 页 + 21 页全解 | Python (NumPy / SciPy / JAX) | [`volumes/vol10-computational-math/`](./volumes/vol10-computational-math/) |
+| **第零卷** | 《超级初等数学》 | 4 编 14 章（桥梁册，完稿，84 题） | 26 页 + 11 页全解 | Python | [`volumes/vol00-elementary-math/`](./volumes/vol00-elementary-math/) |
+| **第一卷** | 《超级范畴论》 | 5 编 18 章（已完稿，108 题） | 60 页 + 34 页全解 | Haskell / TypeScript | [`volumes/vol01-category-theory/`](./volumes/vol01-category-theory/) |
+| **第二卷** | 《超级逻辑与数学基础》 | 5 编 16 章（已完稿，96 题） | 31 页 + 15 页全解 | Python / Lean 4 | [`volumes/vol02-logic-foundations/`](./volumes/vol02-logic-foundations/) |
+| **第三卷** | 《超级分析学》 | 6 编 22 章（已完稿，132 题） | 72 页 + 18 页全解 | Python (NumPy / SciPy / JAX) | [`volumes/vol03-analysis/`](./volumes/vol03-analysis/) |
+| **第四卷** | 《超级代数学》 | 7 编 22 章（已完稿，132 题） | 100 页 + 28 页全解 | Lean 4 / SymPy | [`volumes/vol04-algebra/`](./volumes/vol04-algebra/) |
+| **第五卷** | 《超级几何学》 | 6 编 22 章（已完稿，132 题） | 87 页 + 22 页全解 | Python (NumPy / SciPy) | [`volumes/vol05-geometry/`](./volumes/vol05-geometry/) |
+| **第六卷** | 《超级数论》 | 6 编 20 章（已完稿，120 题） | 74 页 + 24 页全解 | Python / SymPy / Rust / Lean 4 | [`volumes/vol06-number-theory/`](./volumes/vol06-number-theory/) |
+| **第七卷** | 《超级概率统计》 | 5 编 19 章（已完稿，114 题） | 81 页 + 22 页全解 | Python (NumPy / SciPy / JAX) | [`volumes/vol07-probability-statistics/`](./volumes/vol07-probability-statistics/) |
+| **第八卷** | 《超级数学物理》 | 5 编 19 章（已完稿，114 题） | 72 页 + 23 页全解 | Python (SciPy / JAX) | [`volumes/vol08-mathematical-physics/`](./volumes/vol08-mathematical-physics/) |
+| **第九卷** | 《超级计算理论》 | 7 编 20 章（已完稿，120 题） | 82 页 + 20 页全解 | Rust / Python | [`volumes/vol09-computation-theory/`](./volumes/vol09-computation-theory/) |
+| **第十卷** | 《超级计算数学》 | 5 编 17 章（已完稿，102 题） | 76 页 + 17 页全解 | Python (NumPy / SciPy / JAX) | [`volumes/vol10-computational-math/`](./volumes/vol10-computational-math/) |
 
 ---
 
@@ -68,7 +68,7 @@ flowchart TB
 
 ---
 
-## 第零卷：《超级初等数学》（桥梁册完稿 · 37 页 + 13 页全解 · 4 编 14 章）
+## 第零卷：《超级初等数学》（桥梁册完稿 · 26 页 + 11 页全解 · 4 编 14 章）
 
 > 配套代码：**Python** · 入口：[`volumes/vol00-elementary-math/README.md`](./volumes/vol00-elementary-math/README.md) · 原典：[`volumes/vol00-elementary-math/sources/MANIFEST.md`](./volumes/vol00-elementary-math/sources/MANIFEST.md)
 
@@ -91,7 +91,7 @@ flowchart TB
   - [第 13 章 初等常微分方程与建模原型](./volumes/vol00-elementary-math/markdown/13-elementary-odes-modeling.md)（6 题）
   - [第 14 章 有限概率、分布与基础统计直觉](./volumes/vol00-elementary-math/markdown/14-finite-probability-statistics.md)（6 题）
 
-## 第一卷：《超级范畴论》（已完稿 · 82 页 + 44 页全解 · 5 编 18 章）
+## 第一卷：《超级范畴论》（已完稿 · 60 页 + 34 页全解 · 5 编 18 章）
 
 > 配套代码：**Haskell / TypeScript** · 入口：[`volumes/vol01-category-theory/README.md`](./volumes/vol01-category-theory/README.md) · 原典：[`volumes/vol01-category-theory/sources/MANIFEST.md`](./volumes/vol01-category-theory/sources/MANIFEST.md)
 
@@ -119,7 +119,7 @@ flowchart TB
   - [第 17 章 范畴局部化、导出范畴、三角范畴与模型范畴](./volumes/vol01-category-theory/markdown/17-localization-derived-model.md)（6 题）
   - [第 18 章 高阶范畴论与同伦类型论——2-范畴、二重范畴与 $(\infty, 1)$-范畴](./volumes/vol01-category-theory/markdown/18-higher-categories-hott.md)（6 题）
 
-## 第二卷：《超级逻辑与数学基础》（已完稿 · 44 页 + 17 页全解 · 5 编 16 章）
+## 第二卷：《超级逻辑与数学基础》（已完稿 · 31 页 + 15 页全解 · 5 编 16 章）
 
 > 配套代码：**Python / Lean 4** · 入口：[`volumes/vol02-logic-foundations/README.md`](./volumes/vol02-logic-foundations/README.md) · 原典：[`volumes/vol02-logic-foundations/sources/MANIFEST.md`](./volumes/vol02-logic-foundations/sources/MANIFEST.md)
 
@@ -145,7 +145,7 @@ flowchart TB
   - [第 15 章 同伦类型论（HoTT）、单值公理与高阶归纳类型](./volumes/vol02-logic-foundations/markdown/15-homotopy-type-theory-univalence.md)（6 题）
   - [第 16 章 Lean 4/Mathlib 元理论、策略引擎与 AI 形式化证明校验](./volumes/vol02-logic-foundations/markdown/16-lean4-mathlib-ai-verification.md)（6 题）
 
-## 第三卷：《超级分析学》（已完稿 · 104 页 + 22 页全解 · 6 编 22 章）
+## 第三卷：《超级分析学》（已完稿 · 72 页 + 18 页全解 · 6 编 22 章）
 
 > 配套代码：**Python（NumPy / SciPy / JAX）** · 入口：[`volumes/vol03-analysis/README.md`](./volumes/vol03-analysis/README.md) · 原典：[`volumes/vol03-analysis/sources/MANIFEST.md`](./volumes/vol03-analysis/sources/MANIFEST.md)
 
@@ -178,7 +178,7 @@ flowchart TB
   - [第 21 章 散射理论、共振与反问题](./volumes/vol03-analysis/markdown/21-scattering-resonances-inverse-problems.md)（6 题）
   - [第 22 章 算子代数进阶：因子分类、Jones 次因子与自由概率](./volumes/vol03-analysis/markdown/22-subfactors-free-probability.md)（6 题）
 
-## 第四卷：《超级代数学》（已完稿 · 135 页 + 35 页全解 · 7 编 22 章）
+## 第四卷：《超级代数学》（已完稿 · 100 页 + 28 页全解 · 7 编 22 章）
 
 > 配套代码：**Lean 4 / SymPy** · 入口：[`volumes/vol04-algebra/README.md`](./volumes/vol04-algebra/README.md) · 原典：[`volumes/vol04-algebra/sources/MANIFEST.md`](./volumes/vol04-algebra/sources/MANIFEST.md)
 
@@ -212,7 +212,7 @@ flowchart TB
   - [第 21 章 代数 $K$-理论进阶、导出代数几何与谱代数几何](./volumes/vol04-algebra/markdown/21-higher-k-theory-derived-spectral-ag.md)（6 题）
   - [第 22 章 凝缩数学、动机上同调与 $\mathbb{A}^1$-同伦论导引](./volumes/vol04-algebra/markdown/22-condensed-math-motivic-a1.md)（6 题）
 
-## 第五卷：《超级几何学》（已完稿 · 122 页 + 27 页全解 · 6 编 22 章）
+## 第五卷：《超级几何学》（已完稿 · 87 页 + 22 页全解 · 6 编 22 章）
 
 > 配套代码：**Python（NumPy / SciPy）** · 入口：[`volumes/vol05-geometry/README.md`](./volumes/vol05-geometry/README.md) · 原典：[`volumes/vol05-geometry/sources/MANIFEST.md`](./volumes/vol05-geometry/sources/MANIFEST.md)
 
@@ -245,7 +245,7 @@ flowchart TB
   - [第 21 章 现代辛拓扑深入：Floer 同调、Lagrangian 交截与 Fukaya $A_\infty$-范畴](./volumes/vol05-geometry/markdown/21-floer-homology-fukaya-categories.md)（6 题）
   - [第 22 章 Connes 非交换几何：谱三元组、循环上同调与 Baum–Connes 鸟瞰](./volumes/vol05-geometry/markdown/22-noncommutative-geometry-spectral-triples.md)（6 题）
 
-## 第六卷：《超级数论》（已完稿 · 105 页 + 30 页全解 · 6 编 20 章）
+## 第六卷：《超级数论》（已完稿 · 74 页 + 24 页全解 · 6 编 20 章）
 
 > 配套代码：**Python / SymPy / Rust / Lean 4** · 入口：[`volumes/vol06-number-theory/README.md`](./volumes/vol06-number-theory/README.md) · 原典：[`volumes/vol06-number-theory/sources/MANIFEST.md`](./volumes/vol06-number-theory/sources/MANIFEST.md)
 
@@ -276,7 +276,7 @@ flowchart TB
   - [第 19 章 算术张量几何（ATG）：Adèle 比较与 Hodge 滤过](./volumes/vol06-number-theory/markdown/19-arithmetic-tensor-geometry.md)（6 题）
   - [第 20 章 算术张量几何应用：Schanuel、Vojta、abc/弱 BSD 路线与 Lean 4 核验](./volumes/vol06-number-theory/markdown/20-atg-schanuel-vojta-lean4.md)（6 题）
 
-## 第七卷：《超级概率统计》（已完稿 · 114 页 + 28 页全解 · 5 编 19 章）
+## 第七卷：《超级概率统计》（已完稿 · 81 页 + 22 页全解 · 5 编 19 章）
 
 > 配套代码：**Python（NumPy / SciPy / JAX）** · 入口：[`volumes/vol07-probability-statistics/README.md`](./volumes/vol07-probability-statistics/README.md) · 原典：[`volumes/vol07-probability-statistics/sources/MANIFEST.md`](./volumes/vol07-probability-statistics/sources/MANIFEST.md)
 
@@ -305,7 +305,7 @@ flowchart TB
   - [第 18 章 生存分析、鞅残差估计与非参数贝叶斯（Dirichlet 过程）](./volumes/vol07-probability-statistics/markdown/18-survival-analysis-nonparametric-bayes.md)（6 题）
   - [第 19 章 代数统计、图模型 Markov 性质与奇异学习理论](./volumes/vol07-probability-statistics/markdown/19-algebraic-statistics-graphical-models.md)（6 题）
 
-## 第八卷：《超级数学物理》（已完稿 · 99 页 + 29 页全解 · 5 编 19 章）
+## 第八卷：《超级数学物理》（已完稿 · 72 页 + 23 页全解 · 5 编 19 章）
 
 > 配套代码：**Python（SciPy / JAX）** · 入口：[`volumes/vol08-mathematical-physics/README.md`](./volumes/vol08-mathematical-physics/README.md) · 原典：[`volumes/vol08-mathematical-physics/sources/MANIFEST.md`](./volumes/vol08-mathematical-physics/sources/MANIFEST.md)
 
@@ -334,7 +334,7 @@ flowchart TB
   - [第 18 章 Chern–Simons 理论、拓扑量子场论（TQFT）与配边假说](./volumes/vol08-mathematical-physics/markdown/18-chern-simons-tqft-cobordism.md)（6 题）
   - [第 19 章 Gromov–Witten 不变量、量子上同调与同调镜像对称](./volumes/vol08-mathematical-physics/markdown/19-gromov-witten-mirror-symmetry.md)（6 题）
 
-## 第九卷：《超级计算理论》（已完稿 · 115 页 + 23 页全解 · 7 编 20 章）
+## 第九卷：《超级计算理论》（已完稿 · 82 页 + 20 页全解 · 7 编 20 章）
 
 > 配套代码：**Rust / Python** · 入口：[`volumes/vol09-computation-theory/README.md`](./volumes/vol09-computation-theory/README.md) · 原典：[`volumes/vol09-computation-theory/sources/MANIFEST.md`](./volumes/vol09-computation-theory/sources/MANIFEST.md)
 
@@ -366,7 +366,7 @@ flowchart TB
 - **算术电路与张量复杂度**
   - [第 20 章 算术电路下界、矩阵乘法指数与 $\mathsf{VP}$ vs $\mathsf{VNP}$](./volumes/vol09-computation-theory/markdown/20-arithmetic-circuits-tensor-complexity.md)（6 题）
 
-## 第十卷：《超级计算数学》（已完稿 · 105 页 + 21 页全解 · 5 编 17 章）
+## 第十卷：《超级计算数学》（已完稿 · 76 页 + 17 页全解 · 5 编 17 章）
 
 > 配套代码：**Python（NumPy / SciPy / JAX）** · 入口：[`volumes/vol10-computational-math/README.md`](./volumes/vol10-computational-math/README.md) · 原典：[`volumes/vol10-computational-math/sources/MANIFEST.md`](./volumes/vol10-computational-math/sources/MANIFEST.md)
 

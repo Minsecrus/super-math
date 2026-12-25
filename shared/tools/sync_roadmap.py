@@ -188,7 +188,7 @@ def render_roadmap(preface_data: dict, sources_data: dict) -> str:
         "",
         "# 《超级数学》全系列知识点蓝图与进度总表（ROADMAP · ADR-0001 v2）",
         "",
-        "> **出版体例与架构**：采用瑞士网格双栏 XeLaTeX 排版（`7pt / \\linespread{1.14}`，见 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`](./docs/adr/0001-ten-volume-v2-and-compact-typography.md)），"
+        "> **出版体例与架构**：采用瑞士网格双栏 XeLaTeX 排版（`6pt / \\linespread{1.08}`，见 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`](./docs/adr/0001-ten-volume-v2-and-compact-typography.md)），"
         + (
             f"十卷本核心配第零卷桥梁册，共 **{total_vols} 个分卷**，共 **{total_ch} 章、{total_pairs} 道习题与完整解答**（全系列已完稿）。"
             if todo_ch == 0

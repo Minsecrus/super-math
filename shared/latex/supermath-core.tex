@@ -13,7 +13,7 @@
   \fi
 \fi
 \ifnum\catcompact=1
-  \usepackage[fontsize=7pt]{scrextend}
+  \usepackage[fontsize=6pt]{scrextend}
   \usepackage[
     a4paper,
     top=1.35cm,
@@ -38,11 +38,42 @@
   ]{geometry}
 \fi
 
-% --- 现代中英文字体配置（Noto Serif/Sans CJK SC + 霞鹜文楷 + Libertinus） ---
+% --- 现代中英文字体配置（Noto Serif/Sans CJK SC + 霞鹜文楷 + Libertinus + Maple Mono） ---
 \usepackage{fontspec}
 \setmainfont{Libertinus Serif}
 \setsansfont{Libertinus Sans}
-\setmonofont{Libertinus Mono}[Scale=0.90]
+\makeatletter
+\IfFileExists{../../../shared/latex/fonts/MapleMono-Regular.ttf}{%
+  \def\sm@monofontpath{../../../shared/latex/fonts/}%
+}{%
+  \IfFileExists{../../shared/latex/fonts/MapleMono-Regular.ttf}{%
+    \def\sm@monofontpath{../../shared/latex/fonts/}%
+  }{%
+    \IfFileExists{../fonts/MapleMono-Regular.ttf}{%
+      \def\sm@monofontpath{../fonts/}%
+    }{%
+      \IfFileExists{fonts/MapleMono-Regular.ttf}{%
+        \def\sm@monofontpath{fonts/}%
+      }{%
+        \def\sm@monofontpath{}%
+      }%
+    }%
+  }%
+}
+\if\relax\detokenize{\sm@monofontpath}\relax
+  \setmonofont{Libertinus Mono}[Scale=0.90]%
+\else
+  \setmonofont{MapleMono}[
+    Path = \sm@monofontpath,
+    Extension = .ttf,
+    UprightFont = *-Regular,
+    BoldFont = *-Bold,
+    ItalicFont = *-Italic,
+    BoldItalicFont = *-BoldItalic,
+    Scale = 0.84
+  ]%
+\fi
+\makeatother
 
 \setCJKmainfont{Noto Serif CJK SC}[
   BoldFont = Noto Serif CJK SC Bold,
@@ -52,7 +83,7 @@
 \setCJKsansfont{Noto Sans CJK SC}[
   BoldFont = Noto Sans CJK SC Bold
 ]
-\setCJKmonofont{Noto Sans CJK SC}[Scale=0.90]
+\setCJKmonofont{Noto Sans CJK SC}[Scale=0.86]
 \setCJKfamilyfont{zhsong}{Noto Serif CJK SC}[BoldFont = Noto Serif CJK SC Bold]
 \setCJKfamilyfont{zhhei}{Noto Sans CJK SC}[BoldFont = Noto Sans CJK SC Bold]
 \setCJKfamilyfont{zhkai}{LXGW WenKai}[BoldFont = LXGW WenKai Medium]
@@ -228,14 +259,39 @@
   row sep=1.8em
 }
 
+% --- 前言字号保护（紧凑版正文 6pt 时，总前言与各卷前言仍保持原 7pt / 1.14 行距） ---
+\newcommand{\smPrefaceBegin}{%
+  \begingroup
+  \ifnum\catcompact=1\relax
+    \changefontsizes{7pt}%
+    \linespread{1.14}\selectfont
+  \fi
+}
+\newcommand{\smPrefaceEnd}{\endgroup}
+
 % --- 段落与列表（双模自适应） ---
 \ifnum\catcompact=1
-  \linespread{1.14}
+  \linespread{1.08}
   \setlength{\parskip}{1.2pt plus 0.8pt minus 0.4pt}
   \setlength{\parindent}{2\ccwd}
   \setlength{\emergencystretch}{2.5em}
   \usepackage{enumitem}
   \setlist{itemsep=1.2pt, parsep=0.3pt, topsep=2pt, partopsep=0pt}
+  \makeatletter
+  \newcommand{\sm@setcompactdisplayskip}{%
+    \setlength\abovedisplayskip{1pt plus 0.5pt minus 0.5pt}%
+    \setlength\belowdisplayskip{1pt plus 0.5pt minus 0.5pt}%
+    \setlength\abovedisplayshortskip{0pt plus 0.5pt}%
+    \setlength\belowdisplayshortskip{1pt plus 0.5pt minus 0.5pt}%
+  }
+  \g@addto@macro\normalsize{\sm@setcompactdisplayskip}
+  \g@addto@macro\small{\sm@setcompactdisplayskip}
+  \g@addto@macro\footnotesize{\sm@setcompactdisplayskip}
+  \AtBeginDocument{%
+    \sm@setcompactdisplayskip
+    \setlength\jot{1pt}%
+  }
+  \makeatother
 \else
   \linespread{1.24}
   \setlength{\parskip}{2.8pt plus 1.0pt minus 0.4pt}
@@ -290,6 +346,13 @@
   \global\@catpendingparttrue
 }
 \newcommand{\cat@renderpartbanner}[2]{%
+  \ifnum\catcompact=1\relax
+    \def\cat@pb@lr{6pt}\def\cat@pb@top{4pt}\def\cat@pb@bot{4.5pt}\def\cat@pb@after{5pt}%
+    \let\cat@pb@titlefont\normalsize
+  \else
+    \def\cat@pb@lr{10pt}\def\cat@pb@top{5pt}\def\cat@pb@bot{6pt}\def\cat@pb@after{8pt}%
+    \let\cat@pb@titlefont\large
+  \fi
   \begin{tcolorbox}[
     enhanced,
     colback=SoftNavyBg,
@@ -300,21 +363,65 @@
     leftrule=0pt,
     rightrule=0pt,
     arc=0pt,
-    left=10pt, right=10pt, top=5pt, bottom=6pt,
-    before skip=0pt, after skip=8pt
+    left=\cat@pb@lr, right=\cat@pb@lr, top=\cat@pb@top, bottom=\cat@pb@bot,
+    before skip=0pt, after skip=\cat@pb@after
   ]
     {\centering
       {\small\bfseries\color{MutedText} 第\,\chinese{part}\,编}%
-      \hspace{0.7em}{\color{PrimaryNavy!45}\textbar}\hspace{0.7em}%
-      {\large\bfseries\color{PrimaryNavy} #1}\par}
-    \vspace{4pt}
+      \hspace{0.6em}{\color{PrimaryNavy!45}\textbar}\hspace{0.6em}%
+      {\cat@pb@titlefont\bfseries\color{PrimaryNavy} #1}\par}
+    \vspace{3.5pt}
     {\color{RuleGray}\hrule height 0.4pt}
-    \vspace{4.5pt}
-    {\setlength{\parindent}{2\ccwd}\linespread{1.14}\selectfont
+    \vspace{4pt}
+    {\setlength{\parindent}{2\ccwd}\ifnum\catcompact=1\linespread{1.08}\else\linespread{1.18}\fi\selectfont
       \indent #2\par}
   \end{tcolorbox}%
 }
+\newcommand{\cat@compact@chapter}{\@dblarg\cat@compact@chapter@impl}
+\def\cat@compact@chapter@impl[#1]#2{%
+  \par
+  \ifnum\value{chapter}>0\relax
+    \addvspace{11pt plus 4pt minus 2pt}%
+  \fi
+  \if@catpendingpart
+    \needspace{12\baselineskip}%
+    \global\@catpendingpartfalse
+    \refstepcounter{part}%
+    \phantomsection
+    \addcontentsline{toc}{part}{第\chinese{part}编\texorpdfstring{\quad}{ }\@catparttitle}%
+    \cat@renderpartbanner{\@catparttitle}{\@catpartintro}%
+  \else
+    \needspace{6\baselineskip}%
+  \fi
+  \refstepcounter{chapter}%
+  \addcontentsline{toc}{chapter}{\protect\numberline{\CTEXthechapter\hspace{.3em}}#1}%
+  \chaptermark{#1}%
+  \addtocontents{lof}{\protect\addvspace{6\p@}}%
+  \addtocontents{lot}{\protect\addvspace{6\p@}}%
+  \noindent{\color{PrimaryNavy}\rule{\linewidth}{1.0pt}}\par\nopagebreak\vspace{2.5pt}%
+  {\centering\large\bfseries\color{PrimaryNavy}\CTEXthechapter\quad #2\par}\nopagebreak\vspace{2pt}%
+  \noindent{\color{RuleGray}\rule{\linewidth}{0.4pt}}\par\nopagebreak\vspace{5pt}%
+  \@afterindentfalse\@afterheading
+}
+\newcommand{\cat@dispatch@chapter}{%
+  \ifnum\catcompact=1
+    \if@twocolumn
+      \if@mainmatter
+        \let\cat@next\cat@compact@chapter
+      \else
+        \let\cat@next\cat@orig@chaptercmd
+      \fi
+    \else
+      \let\cat@next\cat@orig@chaptercmd
+    \fi
+  \else
+    \let\cat@next\cat@orig@chaptercmd
+  \fi
+  \cat@next
+}
 \AtBeginDocument{%
+  \let\cat@orig@chaptercmd\chapter
+  \def\chapter{\@ifstar{\cat@orig@chaptercmd*}{\cat@dispatch@chapter}}%
   \let\cat@orig@chapter\@chapter
   \def\@chapter[#1]#2{%
     \if@catpendingpart
@@ -609,7 +716,7 @@
   \par\needspace{5\baselineskip}\addvspace{7pt}%
   \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par\nopagebreak
   \vspace{2pt}\noindent\phantomsection\addcontentsline{toc}{section}{本章习题}{\small\bfseries\color{AccentIndigo}本章习题}\par\nopagebreak
-  \vspace{1.5pt}\footnotesize
+  \vspace{1.5pt}\ifnum\catcompact=1\small\else\footnotesize\fi
   \begin{enumerate}[label=\textbf{\thechapter.\arabic*}, leftmargin=2.2em, itemsep=2pt, parsep=0.5pt]%
 }{%
   \end{enumerate}%
@@ -618,8 +725,13 @@
 
 % --- 代码高亮配置（全系列配套代码语言：Haskell / TypeScript / Python / Lean 4 / Rust） ---
 \usepackage{listings}
+\ifnum\catcompact=1\relax
+  \newcommand{\smCodeBasicStyle}{\ttfamily\footnotesize}
+\else
+  \newcommand{\smCodeBasicStyle}{\ttfamily\scriptsize}
+\fi
 \lstset{
-  basicstyle=\ttfamily\scriptsize,
+  basicstyle=\smCodeBasicStyle,
   backgroundcolor=\color{white},
   frame=single,
   rulecolor=\color{RuleGray},

@@ -275,6 +275,9 @@ def render_latex(data: dict, stats_map: dict[str, VolumeStats]) -> str:
 \ifnum\catcompact=0
   \linespread{{1.22}}\selectfont
   \setlength{{\parskip}}{{2.6pt plus 0.8pt minus 0.4pt}}
+\else
+  \changefontsizes{{7pt}}%
+  \linespread{{1.14}}\selectfont
 \fi
 
 % --- 顶部导语卡片 ---
