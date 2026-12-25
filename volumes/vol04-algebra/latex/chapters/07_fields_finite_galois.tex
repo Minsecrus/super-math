@@ -69,7 +69,7 @@
 \end{example}
 
 \begin{example}[正则表示：域元素作为矩阵]\label{ex:ch7-regular}
-  设 $[L:K] = n$，$\alpha \in L$，$f = m_{\alpha,K}$，$d = \deg f$，$e = [L:K(\alpha)]$。乘法映射 $m_\alpha : y \mapsto \alpha y$ 是 $L$ 上的 $K$-线性变换，选定基后成为 $M_n(K)$ 中的矩阵，$\alpha \mapsto m_\alpha$ 是单的 $K$-代数同态 $L \into M_n(K)$。取 $K(\alpha)$ 的基 $1, \alpha, \dots, \alpha^{d-1}$ 与 $L$ 的 $K(\alpha)$-基 $l_1, \dots, l_e$，由塔定律 $\{\alpha^i l_j\}$ 是 $L$ 的 $K$-基；在此基下 $m_\alpha$ 由 $e$ 个相同的对角块组成，每块都是 $f$ 的友矩阵 $C_f$。因此 $m_\alpha$ 的特征多项式为 $f^{e}$，其迹与行列式就是 $L/K$ 的迹 $\Tr_{L/K}(\alpha)$ 与范数 $\Nm_{L/K}(\alpha)$（卷六·第~1 章、第~17.3 节）。例如在 $\Q(i)$ 的基 $1, i$ 下，$m_i$ 就是导言中的矩阵 $J$。
+  设 $[L:K] = n$，$\alpha \in L$，$f = m_{\alpha,K}$，$d = \deg f$，$e = [L:K(\alpha)]$。乘法映射 $m_\alpha : y \mapsto \alpha y$ 是 $L$ 上的 $K$-线性变换，选定基后成为 $M_n(K)$ 中的矩阵，$\alpha \mapsto m_\alpha$ 是单的 $K$-代数同态 $L \into M_n(K)$。取 $K(\alpha)$ 的基 $1, \alpha, \dots, \alpha^{d-1}$ 与 $L$ 的 $K(\alpha)$-基 $l_1, \dots, l_e$，由塔定律 $\{\alpha^i l_j\}$ 是 $L$ 的 $K$-基；在此基下 $m_\alpha$ 由 $e$ 个相同的对角块组成，每块都是 $f$ 的友矩阵 $C_f$。因此 $m_\alpha$ 的特征多项式为 $f^{e}$，其迹与行列式就是 $L/K$ 的迹 $\Tr_{L/K}(\alpha)$ 与范数 $\Nm_{L/K}(\alpha)$（卷六第~1 章、第~17.3 节）。例如在 $\Q(i)$ 的基 $1, i$ 下，$m_i$ 就是导言中的矩阵 $J$。
 \end{example}
 
 \begin{proposition}[单扩张上同态的延拓]\label{prop:ch7-extend}
@@ -498,7 +498,7 @@
   \[
     \textstyle\sum_{d \mid n}\mu(d)\,g(n/d) = \sum_{e \mid n} h(e) \sum_{d \mid n/e}\mu(d) = h(n);
   \]
-  取 $h(d) = dN_q(d)$、$g(n) = q^n$ 即得~\eqref{eq:ch7-mobius}（此处经典 Möbius 反演可推广至一般偏序集的关联代数，见卷九·第~1 章）。
+  取 $h(d) = dN_q(d)$、$g(n) = q^n$ 即得~\eqref{eq:ch7-mobius}（此处经典 Möbius 反演可推广至一般偏序集的关联代数，见卷九第~1 章）。
 \end{proof}
 
 \begin{corollary}\label{cor:ch7-count}
@@ -564,7 +564,7 @@
 \end{proof}
 
 \begin{remark}\label{rem:ch7-frobenius-p}
-  在 $\F_q(\zeta)/\F_q$ 上 $\Frob_q(\zeta) = \zeta^q$，即命题~\ref{prop:ch7-cyclo-char} 中的 $\chi(\Frob_q) = q \bmod n$，其像是 $\langle q\rangle \subseteq (\Z/n)^\times$。对 $K = \Q$ 与素数 $p \nmid n$，把 $\Z[\zeta_n]$ 对 $p$ 上方的一个素理想作约化，剩余域上的 Frobenius 提升为 $\Gal(\Q(\zeta_n)/\Q)$ 中满足 $\chi(\sigma_p) = p$ 的元素 $\sigma_p$；$\Phi_n$ 模 $p$ 的分解型 $(d, \dots, d)$ 正是 $\sigma_p$ 在根集上的轨道型。这是卷六·第~1 章素理想分解与 Frobenius 元的原型。
+  在 $\F_q(\zeta)/\F_q$ 上 $\Frob_q(\zeta) = \zeta^q$，即命题~\ref{prop:ch7-cyclo-char} 中的 $\chi(\Frob_q) = q \bmod n$，其像是 $\langle q\rangle \subseteq (\Z/n)^\times$。对 $K = \Q$ 与素数 $p \nmid n$，把 $\Z[\zeta_n]$ 对 $p$ 上方的一个素理想作约化，剩余域上的 Frobenius 提升为 $\Gal(\Q(\zeta_n)/\Q)$ 中满足 $\chi(\sigma_p) = p$ 的元素 $\sigma_p$；$\Phi_n$ 模 $p$ 的分解型 $(d, \dots, d)$ 正是 $\sigma_p$ 在根集上的轨道型。这是卷六第~1 章素理想分解与 Frobenius 元的原型。
 \end{remark}
 
 \begin{example}\label{ex:ch7-cyclo-mod}
@@ -572,11 +572,11 @@
 \end{example}
 
 \begin{pitfall}[模每个素数都可约，不推出在 $\Q$ 上可约]
-  若首一的 $f \in \Z[x]$ 模某个素数不可约，则它在 $\Q$ 上不可约；反之不成立。$\Phi_8 = x^4 + 1$ 在 $\Q$ 上不可约（定理~\ref{thm:ch7-cyclo-irred}），却模每个素数都可约：$p = 2$ 时 $x^4 + 1 = (x+1)^4$；$p$ 为奇素数时，$(\Z/8)^\times \cong \Z/2 \times \Z/2$ 中没有 $4$ 阶元，$\ord_8(p) \le 2$，由定理~\ref{thm:ch7-cyclo-mod}，$\Phi_8$ 分解为次数不超过 $2$ 的因子。障碍在于 Galois 群的结构：若 $f$ 模 $p$ 不可约，则 $f \bmod p$ 可分（有限域完全），$p$ 不整除判别式，此时 $f \bmod p$ 的分解型等于一个 Frobenius 元在根集上的轨道型（卷六·第~1 章），而 Frobenius 元生成循环子群；若 Galois 群中没有在根集上作为 $\deg f$-轮换的元素，$f$ 就模任何素数都可约。$x^4 - 10x^2 + 1$（Galois 群为 $\Z/2 \times \Z/2$，例~\ref{ex:ch7-biquadratic}）是同类的例子。
+  若首一的 $f \in \Z[x]$ 模某个素数不可约，则它在 $\Q$ 上不可约；反之不成立。$\Phi_8 = x^4 + 1$ 在 $\Q$ 上不可约（定理~\ref{thm:ch7-cyclo-irred}），却模每个素数都可约：$p = 2$ 时 $x^4 + 1 = (x+1)^4$；$p$ 为奇素数时，$(\Z/8)^\times \cong \Z/2 \times \Z/2$ 中没有 $4$ 阶元，$\ord_8(p) \le 2$，由定理~\ref{thm:ch7-cyclo-mod}，$\Phi_8$ 分解为次数不超过 $2$ 的因子。障碍在于 Galois 群的结构：若 $f$ 模 $p$ 不可约，则 $f \bmod p$ 可分（有限域完全），$p$ 不整除判别式，此时 $f \bmod p$ 的分解型等于一个 Frobenius 元在根集上的轨道型（卷六第~1 章），而 Frobenius 元生成循环子群；若 Galois 群中没有在根集上作为 $\deg f$-轮换的元素，$f$ 就模任何素数都可约。$x^4 - 10x^2 + 1$（Galois 群为 $\Z/2 \times \Z/2$，例~\ref{ex:ch7-biquadratic}）是同类的例子。
 \end{pitfall}
 
 % ============================================================================
-\section{形式化与符号镜像}\label{sec:ch7-code}
+\section{形式化与符号计算}\label{sec:ch7-code}
 % ============================================================================
 
 \subsection{Lean 4：中间域格与 Galois 对应}
@@ -675,7 +675,7 @@ print("odd primes p < 200 with Phi_8 irreducible mod p:", bad)
     \item \textbf{完全不变量}。有限域由元素个数 $q = p^n$ 完全分类；在固定的 $\overline{\F}_p$ 中 $\F_{p^m} \subseteq \F_{p^n} \iff m \mid n$，$\F_q$ 的 $n$ 次扩张唯一，Galois 群为 $\langle\Frob_q\rangle \cong \Z/n$。代数闭域由特征与在素域上的超越次数完全分类。有限生成扩张的超越次数就是几何维数（第~9.3 节）。
     \item \textbf{Galois 对应}。有限 Galois 扩张 $L/K$ 的中间域格与 $\Gal(L/K)$ 的子群格反序同构；$K$-同构的中间域对应共轭子群，Galois 子扩张对应正规子群。对一般有限扩张 $|\Aut(L/K)| \le [L:K]$，等号成立当且仅当 $L/K$ 是 Galois 扩张；偏差来自不正规（以正规闭包补救）与不可分（由不可分次数度量，无法补救）。
     \item \textbf{分圆与 Frobenius}。$\Gal(\Q(\zeta_n)/\Q) \cong (\Z/n)^\times$；对素数 $p \nmid n$，$\Phi_n$ 模 $p$ 的分解型由 $\ord_n(p)$ 决定。计数公式 $\sum_{d\mid n} dN_q(d) = q^n$ 是 $x^{q^n} - x$ 分解的直接推论。
-    \item \textbf{跨章接口}。根式可解、Kummer 与 Artin--Schreier 理论、Hilbert 定理 90、无限 Galois 理论与 $\Gal(\overline{\F}_q/\F_q) \cong \widehat\Z$ 见第~8 章；数域、素理想分解与 Frobenius 元见卷六·第~1 章；平展代数与 Galois 集合的对应见第~12.3 节；有限域上多项式的无平方分解、不同次分解与等次分解见第~17.3 节；有限域上的数论变换见卷九·第~16 章。BCH 码中的分圆陪集与 Reed--Solomon 码的多项式求值构造见卷九·第~17 章。
+    \item \textbf{跨章接口}。根式可解、Kummer 与 Artin--Schreier 理论、Hilbert 定理 90、无限 Galois 理论与 $\Gal(\overline{\F}_q/\F_q) \cong \widehat\Z$ 见第~8 章；数域、素理想分解与 Frobenius 元见卷六第~1 章；平展代数与 Galois 集合的对应见第~12.3 节；有限域上多项式的无平方分解、不同次分解与等次分解见第~17.3 节；有限域上的数论变换见卷九第~16 章。BCH 码中的分圆陪集与 Reed--Solomon 码的多项式求值构造见卷九第~17 章。
   \end{itemize}
 \end{masterbox}
 

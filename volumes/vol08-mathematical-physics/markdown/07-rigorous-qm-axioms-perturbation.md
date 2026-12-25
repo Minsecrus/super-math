@@ -1,13 +1,13 @@
 # 第 7 章 严格量子力学公理、Weyl 关系与 Kato–Rellich 微扰理论
 
 > [!TIP] 在 Hilbert 空间无界自伴算子谱框架下严格建立量子动力学
-> 经典力学在辛流形上以光滑函数刻画可观测量（卷八·第 1 章），量子力学则将其替换为可分复 Hilbert 空间 ${\mathcal{H}}$ 上的无界自伴算子。这一跨越带来的核心数学困难在于定义域：正则位置与动量算子 $X, P$ 不可能同时有界，乘积与交换子 $[X, P] = i\hbar I$ 仅在稠密子空间上良定义，而对称算子与自伴算子之间的鸿沟直接决定时间演化酉群 $e^{-itH/\hbar}$ 是否存在且唯一。
+> 经典力学在辛流形上以光滑函数刻画可观测量（卷八第 1 章），量子力学则将其替换为可分复 Hilbert 空间 ${\mathcal{H}}$ 上的无界自伴算子。这一跨越带来的核心数学困难在于定义域：正则位置与动量算子 $X, P$ 不可能同时有界，乘积与交换子 $[X, P] = i\hbar I$ 仅在稠密子空间上良定义，而对称算子与自伴算子之间的鸿沟直接决定时间演化酉群 $e^{-itH/\hbar}$ 是否存在且唯一。
 >
-> 本章承接卷三·第 12 章的无界自伴算子谱定理与 Stone 单参数酉群定理，沿四条主线建立严格量子力学的算子论基石：(1) 以密度算子、POVM 广义测量与 Gleason 定理夯实量子公理，并用 Weyl 酉关系取代无穷小对易关系，完整证明有限自由度下的 Stone–von Neumann 唯一性定理；(2) 建立 Kato–Rellich 与 KLMN 微扰定理，严格证明三维氢原子及多电子分子库仑哈密顿量的本质自伴性与下有界性，并借 Weyl 判准、极小–极大原理、CLR 束缚态上界与 HVZ 定理刻画多体谱结构；(3) 区分收敛的 Kato 解析微扰与发散的四次非谐振子微扰，引入 Watson–Nevanlinna 意义下的 Borel 重求和，并在绝热演化中导出 Berry 曲率与 Chern 数；(4) 通过 Lie–Trotter–Kato 乘积公式将虚时间热半群 $e^{-tH}$ 严格改写为 Wiener 测度上的 Feynman–Kac 路径积分，进而证明 Mehler 热核与基态严格正性。
+> 本章承接卷三第 12 章的无界自伴算子谱定理与 Stone 单参数酉群定理，沿四条主线建立严格量子力学的算子论基石：(1) 以密度算子、POVM 广义测量与 Gleason 定理夯实量子公理，并用 Weyl 酉关系取代无穷小对易关系，完整证明有限自由度下的 Stone–von Neumann 唯一性定理；(2) 建立 Kato–Rellich 与 KLMN 微扰定理，严格证明三维氢原子及多电子分子库仑哈密顿量的本质自伴性与下有界性，并借 Weyl 判准、极小–极大原理、CLR 束缚态上界与 HVZ 定理刻画多体谱结构；(3) 区分收敛的 Kato 解析微扰与发散的四次非谐振子微扰，引入 Watson–Nevanlinna 意义下的 Borel 重求和，并在绝热演化中导出 Berry 曲率与 Chern 数；(4) 通过 Lie–Trotter–Kato 乘积公式将虚时间热半群 $e^{-tH}$ 严格改写为 Wiener 测度上的 Feynman–Kac 路径积分，进而证明 Mehler 热核与基态严格正性。
 
 ## 7.1 量子公理、CCR/Weyl 关系与 Stone–von Neumann 定理
 
-设 ${\mathcal{H}}$ 为可分复 Hilbert 空间，内积 $\langle \cdot, \cdot\rangle$ 对第一变量共轭线性、对第二变量线性。记 $\mathcal{B}({\mathcal{H}})$ 为有界线性算子代数，$\mathcal{S}_1({\mathcal{H}})$ 为迹类算子理想。由卷三·第 12 章谱定理，每个自伴算子 $A$ 唯一对应 $\mathcal{B}({\mathbb{R}})$ 上的投影值测度（PVM）$E_A$，满足 $A = \int_{\mathbb{R}} \lambda\,\mathrm{d} E_A(\lambda)$。
+设 ${\mathcal{H}}$ 为可分复 Hilbert 空间，内积 $\langle \cdot, \cdot\rangle$ 对第一变量共轭线性、对第二变量线性。记 $\mathcal{B}({\mathcal{H}})$ 为有界线性算子代数，$\mathcal{S}_1({\mathcal{H}})$ 为迹类算子理想。由卷三第 12 章谱定理，每个自伴算子 $A$ 唯一对应 $\mathcal{B}({\mathbb{R}})$ 上的投影值测度（PVM）$E_A$，满足 $A = \int_{\mathbb{R}} \lambda\,\mathrm{d} E_A(\lambda)$。
 
 > [!NOTE] 定义 7.1（量子态、POVM 广义测量与 Gleason 定理）
 > 严格量子力学的运动学与统计公理由下列对象构成：
@@ -390,7 +390,7 @@ $$
 >     F \coloneqq \mathrm{d} A = i\operatorname{Tr}(P\,\mathrm{d} P \wedge \mathrm{d} P). \tag{7.21}
 > $$
 >
->   当 $M$ 为闭定向二维流形时，特征线丛 $L\to M$ 的第一 Chern 数（卷五·第 16 章 Chern–Weil 理论）为拓扑整数不变量：
+>   当 $M$ 为闭定向二维流形时，特征线丛 $L\to M$ 的第一 Chern 数（卷五第 16 章 Chern–Weil 理论）为拓扑整数不变量：
 >
 > $$
 > c_1(L) = \frac{1}{2\pi}\int_M F = \frac{i}{2\pi}\int_M \operatorname{Tr}(P\,\mathrm{d} P \wedge \mathrm{d} P) \in {\mathbb{Z}}. \tag{7.22}
@@ -423,7 +423,7 @@ $$
 
 ## 7.4 Trotter–Kato 公式与虚时间 Feynman–Kac 路径积分
 
-实时间 Feynman 路径积分因振荡相位在路径空间上无复值可数可加测度；作 Wick 旋转 $t\mapsto -it$ 进入虚时间后，热半群 $e^{-tH}$ 可借乘积公式与布朗运动 Wiener 测度（卷七·第 3 章）严格化。
+实时间 Feynman 路径积分因振荡相位在路径空间上无复值可数可加测度；作 Wick 旋转 $t\mapsto -it$ 进入虚时间后，热半群 $e^{-tH}$ 可借乘积公式与布朗运动 Wiener 测度（卷七第 3 章）严格化。
 
 > [!IMPORTANT] 定理 7.17（Lie–Trotter–Kato 乘积公式与 Feynman–Kac 路径积分）
 > 1. **Trotter–Kato 乘积公式**：设 $A, B$ 为下有界自伴算子，且 $A+B$ 在 $\operatorname{dom}(A)\cap\operatorname{dom}(B)$ 上本质自伴（闭包仍记 $A+B$）。则对一切 $t \ge 0$ 成立强算子极限
@@ -435,7 +435,7 @@ $$
 > $$
 >
 >   （当 $A, B \ge 0$ 且 $\mathcal{Q}(A)\cap\mathcal{Q}(B)$ 稠密时，Kato 推广表明上式对形式和 $A\dot{+}B$ 亦成立。）
-> 2. **Feynman–Kac 表示**：设 $H_0 = -\frac{1}{2}\Delta$ 作用在 $L^2({\mathbb{R}}^d)$ 上，实值势 $V \in C_b({\mathbb{R}}^d)$（或更一般下有界 Kato 类势），$H = H_0 + V$。记 $(B_s)_{s\ge 0}$ 为从 $x\in{\mathbb{R}}^d$ 出发的标准 $d$ 维布朗运动（对应 Wiener 期望 $\mathbb{E}_x$，卷七·第 3 章）。则对任意 $\psi \in L^2({\mathbb{R}}^d)$ 与 $t > 0$，几乎处处成立
+> 2. **Feynman–Kac 表示**：设 $H_0 = -\frac{1}{2}\Delta$ 作用在 $L^2({\mathbb{R}}^d)$ 上，实值势 $V \in C_b({\mathbb{R}}^d)$（或更一般下有界 Kato 类势），$H = H_0 + V$。记 $(B_s)_{s\ge 0}$ 为从 $x\in{\mathbb{R}}^d$ 出发的标准 $d$ 维布朗运动（对应 Wiener 期望 $\mathbb{E}_x$，卷七第 3 章）。则对任意 $\psi \in L^2({\mathbb{R}}^d)$ 与 $t > 0$，几乎处处成立
 >
 > $$
 > \bigl(e^{-tH}\psi\bigr)(x)
@@ -558,7 +558,7 @@ for lam in (0.5, 1.0):
 >
 > ![矢量示意图](./figures/tikz-b83f83c358.svg)
 >
-> 在全套体系中：(1) 谱定理与自伴性直接承接卷三·第 12 章，并支撑第 8 章量子散射/Weyl 渐近与第 9 章多体 Hartree–Fock/DFT 理论；(2) 无限自由度下 Stone–von Neumann 定理失效在第 13 章直接演化为 Haag 定理与 Osterwalder–Schrader 重构；(3) Berry 曲率与 Chern 数是卷五·第 16 章主丛示性类在量子态空间的化身，而虚时间路径积分则是卷七·第 3 章布朗运动向算子谱论的精确投射。
+> 在全套体系中：(1) 谱定理与自伴性直接承接卷三第 12 章，并支撑第 8 章量子散射/Weyl 渐近与第 9 章多体 Hartree–Fock/DFT 理论；(2) 无限自由度下 Stone–von Neumann 定理失效在第 13 章直接演化为 Haag 定理与 Osterwalder–Schrader 重构；(3) Berry 曲率与 Chern 数是卷五第 16 章主丛示性类在量子态空间的化身，而虚时间路径积分则是卷七第 3 章布朗运动向算子谱论的精确投射。
 
 ## 本章习题
 

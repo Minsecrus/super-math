@@ -165,7 +165,7 @@ $$
 
 ## 2.2 奇异值分解、最佳低秩逼近与特征值伪谱病态性
 
-相比依赖方阵与相似不变性的特征值分解，奇异值分解适用于任意长宽的实或复矩阵，直接刻画矩阵在欧氏几何下的主轴拉伸与低秩结构（有限维矩阵 SVD 亦是卷三·第 12 章习题 12.3 中紧算子奇异值分解的特例）。
+相比依赖方阵与相似不变性的特征值分解，奇异值分解适用于任意长宽的实或复矩阵，直接刻画矩阵在欧氏几何下的主轴拉伸与低秩结构（有限维矩阵 SVD 亦是卷三第 12 章习题 12.3 中紧算子奇异值分解的特例）。
 
 > [!NOTE] 定义 2.7（奇异值分解、Moore–Penrose 伪逆与数值秩）
 > 设 $A\in{\mathbb{R}}^{m\times n}$，记 $p\coloneqq\min(m,n)$。存在正交矩阵 $U=[u_1,\dots,u_m]\in{\mathbb{R}}^{m\times m}$、$V=[v_1,\dots,v_n]\in{\mathbb{R}}^{n\times n}$ 以及对角矩阵 $\Sigma=\operatorname{diag}(\sigma_1,\dots,\sigma_p)\in{\mathbb{R}}^{m\times n}$（满足 $\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_p\ge 0$），使得
@@ -210,7 +210,7 @@ $$
 \sigma_i(A - B) \ge \sigma_{i+k}(A). \tag{2.6}
 $$
 
-回忆 Courant–Fischer 极小极大原理（卷九·第 6 章）：$\sigma_i(M) = \min_{\dim S = n-i+1}\max_{x\in S,\,\|x\|_2=1}\|Mx\|_2$。对 $M = A-B$，任取维数为 $n-i+1$ 的子空间 $S\subseteq{\mathbb{R}}^n$，考虑交子空间 $S_0 \coloneqq S\cap \ker(B)$，其维数满足 $\dim S_0 \ge (n-i+1) + (n-k) - n = n - (i+k) + 1$。由于对所有 $x\in S_0$ 皆有 $Bx=0$，再由极小极大原理立得
+回忆 Courant–Fischer 极小极大原理（卷九第 6 章）：$\sigma_i(M) = \min_{\dim S = n-i+1}\max_{x\in S,\,\|x\|_2=1}\|Mx\|_2$。对 $M = A-B$，任取维数为 $n-i+1$ 的子空间 $S\subseteq{\mathbb{R}}^n$，考虑交子空间 $S_0 \coloneqq S\cap \ker(B)$，其维数满足 $\dim S_0 \ge (n-i+1) + (n-k) - n = n - (i+k) + 1$。由于对所有 $x\in S_0$ 皆有 $Bx=0$，再由极小极大原理立得
 
 $$
 \max_{\substack{x\in S\\ \|x\|_2=1}} \|(A-B)x\|_2
@@ -229,7 +229,7 @@ $$
 
 从而证得 (2.5)。 $\blacksquare$
 
-转向方阵特征值问题 $Ax=\lambda x$（$A\in{\mathbb{C}}^{n\times n}$）。由 Abel–Ruffini 定理（卷四·第 8 章），$n\ge 5$ 时不存在有限步根式求根算法，因此任意通用特征值求解器本质上必为迭代算法。数值上应避免求特征多项式系数（见下例），而直接通过正交/酉相似变换将矩阵收敛至上三角形态。
+转向方阵特征值问题 $Ax=\lambda x$（$A\in{\mathbb{C}}^{n\times n}$）。由 Abel–Ruffini 定理（卷四第 8 章），$n\ge 5$ 时不存在有限步根式求根算法，因此任意通用特征值求解器本质上必为迭代算法。数值上应避免求特征多项式系数（见下例），而直接通过正交/酉相似变换将矩阵收敛至上三角形态。
 
 > [!NOTE] 定义 2.9（Schur 分解、Hessenberg 约化与带位移 QR 迭代）
 > 1. 任意方阵 $A\in{\mathbb{C}}^{n\times n}$ 均存在**Schur 分解** $A = Q T Q^*$，其中 $Q$ 酉、$T$ 上三角且主对角元为 $A$ 的全部特征值。若 $A\in{\mathbb{R}}^{n\times n}$，则存在实正交阵 $Q$ 使 $A = Q T Q^T$ 为**实 Schur 形**，其主对角由 $1\times 1$ 块（实特征值）与 $2\times 2$ 块（共轭复特征值对）构成。
@@ -437,7 +437,7 @@ $$
 > $$
 > \|x_{k+1} - x^*\|_2 \le \beta L\,\|x_k - x^*\|_2^2, \qquad \forall k\ge 0. \tag{2.14}
 > $$
-> 2. **Newton–Kantorovich 半局部定理**：若仅在初值 $x_0$ 处已知 $J_F(x_0)$ 可逆，$\|J_F(x_0)^{-1}\|_2\le\beta_0$，首步步长 $\|J_F(x_0)^{-1}F(x_0)\|_2\le \eta_0$，且无量纲判据 $h_0 \coloneqq \beta_0 L \eta_0 \le \frac{1}{2}$，定义无奇点半径 $r_- \coloneqq \frac{2\eta_0}{1+\sqrt{1-2h_0}}$；当 $h_0 > 0$ 时它等价于 $\frac{1-\sqrt{1-2h_0}}{h_0}\eta_0$，而当 $L=0$ 或 $\eta_0=0$ 导致 $h_0=0$ 时则直接给出 $r_- = \eta_0$。只要 $\overline{B}_{r_-}(x_0)\subseteq U$，则无需预先假设根存在，Newton 迭代即保证良定义并收敛至 $\overline{B}_{r_-}(x_0)$ 内的唯一根 $x^*$，满足初值界 $\|x_0 - x^*\|_2 \le r_- \le 2\eta_0$ 以及对一切 $k\ge 1$ 成立的先验误差界 $\|x_k - x^*\|_2 \le \frac{(2h_0)^{2^k - 1}}{2^{k-1}}\eta_0$（该半局部判据与卷三·第 3 章压缩映射及 Newton 迭代代码镜像相互印证）。
+> 2. **Newton–Kantorovich 半局部定理**：若仅在初值 $x_0$ 处已知 $J_F(x_0)$ 可逆，$\|J_F(x_0)^{-1}\|_2\le\beta_0$，首步步长 $\|J_F(x_0)^{-1}F(x_0)\|_2\le \eta_0$，且无量纲判据 $h_0 \coloneqq \beta_0 L \eta_0 \le \frac{1}{2}$，定义无奇点半径 $r_- \coloneqq \frac{2\eta_0}{1+\sqrt{1-2h_0}}$；当 $h_0 > 0$ 时它等价于 $\frac{1-\sqrt{1-2h_0}}{h_0}\eta_0$，而当 $L=0$ 或 $\eta_0=0$ 导致 $h_0=0$ 时则直接给出 $r_- = \eta_0$。只要 $\overline{B}_{r_-}(x_0)\subseteq U$，则无需预先假设根存在，Newton 迭代即保证良定义并收敛至 $\overline{B}_{r_-}(x_0)$ 内的唯一根 $x^*$，满足初值界 $\|x_0 - x^*\|_2 \le r_- \le 2\eta_0$ 以及对一切 $k\ge 1$ 成立的先验误差界 $\|x_k - x^*\|_2 \le \frac{(2h_0)^{2^k - 1}}{2^{k-1}}\eta_0$（该半局部判据与卷三第 3 章压缩映射及 Newton 迭代代码相互印证）。
 
 **证明.** 证明 (1)。记误差 $e_k \coloneqq x_k - x^*$，对 $k$ 归纳证明 $\|e_k\|_2 \le \delta$ 且 (2.14) 成立。初始步 $\|e_0\|_2 \le \delta$ 已知。设第 $k$ 步满足 $\|e_k\|_2\le\delta$。首先由 Lipschitz 条件得
 
@@ -549,7 +549,7 @@ $$
 > [!WARNING] 重根退化与大残差线性化陷阱
 > 定理 2.18 的二次收敛高度依赖 $J_F(x^*)$ 非奇异。若方程存在重根（如 $f(x)=(x-1)^2=0$），Newton 迭代化为 $x_{k+1}-1 = \frac{1}{2}(x_k-1)$，退化为因子 $1/2$ 的线性收敛，且在浮点下因根附近函数值平坦，精度极限从 $O(u)$ 恶化至 $O(\sqrt{u})\approx 10^{-8}$。同理，在非线性最小二乘中，仅当残差很小（模型与数据高度吻合）时 Gauss–Newton / LM 才呈现超线性收敛；若观测噪声导致大残差，忽略 $\sum_i r_i \nabla^2 r_i$ 会使收敛退化为线性，此时应改用拟 Newton 法（第 12 章）或精确二阶 Hessian 方法。
 
-## 2.4 数值镜像：手写 Householder QR、位移 Hessenberg QR 与 LM 求解器
+## 2.4 数值实验：手写 Householder QR、位移 Hessenberg QR 与 LM 求解器
 
 本节用纯 Python（NumPy / SciPy）构建三合一数值实验，逐项验证本章的核心分解与算法机制（工业生产中稠密分解由 `LAPACK` 分块 BLAS-3 内核执行，非线性最小二乘由 `scipy.optimize.least_squares` 封装）：
 
@@ -734,9 +734,9 @@ LM fit: [2.5021, 0.4496, 3.1989, 0.4015]
 > [!NOTE] 多维视角与跨卷贯通：正交不变量、局部线性化与高维延拓
 > 稠密矩阵分解与非线性求解是第十卷的核心计算基础，向前承接代数与分析，向后支撑稀疏、随机与优化算法：
 >
-> 1. **代数与几何接口**：Householder/Givens 正交群作用对应卷四·第 1 章的欧氏等距群 $O(n)$；定理 2.8 的 SVD 低秩分解则是双边正交坐标下的极值几何刻画。
+> 1. **代数与几何接口**：Householder/Givens 正交群作用对应卷四第 1 章的欧氏等距群 $O(n)$；定理 2.8 的 SVD 低秩分解则是双边正交坐标下的极值几何刻画。
 > 2. **稀疏与随机化接口**：定义 2.9 的 Hessenberg 约化将在第 3 章通过 Arnoldi/Lanczos 迭代延拓到百万维稀疏矩阵的 Krylov 子空间；Eckart–Young 截断界则是第 4 章随机化 SVD 与张量列车误差评估的精确基准。
-> 3. **优化与可微编程接口**：定理 2.18 的 Newton–Kantorovich 论证是卷三·第 3 章 Banach 压缩定理的二阶深化；式 (2.17) 的 Levenberg–Marquardt 阻尼思想直接演化为第 12 章的拟 Newton 曲率近似、卷七·第 5 章的 Fisher–Rao 自然梯度（KL 信赖域最速下降）以及第 17 章的神经网络梯度流分析。
+> 3. **优化与可微编程接口**：定理 2.18 的 Newton–Kantorovich 论证是卷三第 3 章 Banach 压缩定理的二阶深化；式 (2.17) 的 Levenberg–Marquardt 阻尼思想直接演化为第 12 章的拟 Newton 曲率近似、卷七第 5 章的 Fisher–Rao 自然梯度（KL 信赖域最速下降）以及第 17 章的神经网络梯度流分析。
 
 ## 本章习题
 

@@ -205,7 +205,7 @@
 
 \begin{proof}
   (1) 因 $\sum_{k=0}^\infty \|B^k\| \le \sum_{k=0}^\infty \|B\|^k = (1-\|B\|)^{-1} < \infty$，完备空间 $\mathcal{B}(X, X)$ 中绝对收敛级数必收敛于某算子 $S$。直接乘开 $(I - B)\sum_{k=0}^N B^k = I - B^{N+1} \to I$，左右皆同，故 $S = (I - B)^{-1}$。
-  (2) 写 $A + H = A(I + A^{-1}H)$。因 $\|{-A^{-1}H}\| \le \|A^{-1}\|\,\|H\| < 1$，由 (1) 知 $I + A^{-1}H$ 可逆，故 $(A+H)^{-1} = (I + A^{-1}H)^{-1} A^{-1} = A^{-1} - A^{-1} H A^{-1} + O(\|H\|^2)$，同时给出连续性与 Fr\'echet 导数。（本引理的有限维矩阵扰动版本与条件数分析见卷十·第~1--2 章。）
+  (2) 写 $A + H = A(I + A^{-1}H)$。因 $\|{-A^{-1}H}\| \le \|A^{-1}\|\,\|H\| < 1$，由 (1) 知 $I + A^{-1}H$ 可逆，故 $(A+H)^{-1} = (I + A^{-1}H)^{-1} A^{-1} = A^{-1} - A^{-1} H A^{-1} + O(\|H\|^2)$，同时给出连续性与 Fr\'echet 导数。（本引理的有限维矩阵扰动版本与条件数分析见卷十第~1--2 章。）
 \end{proof}
 
 \begin{theorem}[Banach 空间反函数定理]\label{thm:ch3-ift}
@@ -254,7 +254,7 @@
   \[
     F(x, y) = 0 \iff y = g(x),
   \]
-  且导数满足\textbf{隐式微分公式}（直供卷十·第~1、9 章的隐式微分和伴随灵敏度分析）：
+  且导数满足\textbf{隐式微分公式}（直供卷十第~1、9 章的隐式微分和伴随灵敏度分析）：
   \[
     Dg(x) = -\bigl[D_y F(x, g(x))\bigr]^{-1} \circ D_x F(x, g(x)).
   \]
@@ -279,10 +279,10 @@
   \]
 \end{theorem}
 
-\noindent \textbf{证明要点}：不妨设 $x_0 = 0,\, F(0) = 0$ 且 $DF(0)$ 左上 $r \times r$ 子块可逆。将坐标拆分 $x = (x', x'') \in \R^r \times \R^{n-r}$、$F = (F', F'') \in \R^r \times \R^{m-r}$。先对 $(x', x'') \mapsto (F'(x', x''), x'')$ 应用反函数定理将其拉直为 $\widetilde{F}(u', u'') = (u', h(u', u''))$。由于 $\operatorname{rank} D\widetilde{F} \equiv r$ 而左上块已是 $I_r$，迫使 $\frac{\partial h}{\partial u''} \equiv 0$，即在凸邻域上 $h$ 仅依赖 $u'$。最后令 $\psi(y', y'') = (y', y'' - h(y'))$ 即消去 $h$。此定理的流形光滑版本（浸入、淹没与正则子流形理论）详见卷五·第~1 章。
+\noindent \textbf{证明要点}：不妨设 $x_0 = 0,\, F(0) = 0$ 且 $DF(0)$ 左上 $r \times r$ 子块可逆。将坐标拆分 $x = (x', x'') \in \R^r \times \R^{n-r}$、$F = (F', F'') \in \R^r \times \R^{m-r}$。先对 $(x', x'') \mapsto (F'(x', x''), x'')$ 应用反函数定理将其拉直为 $\widetilde{F}(u', u'') = (u', h(u', u''))$。由于 $\operatorname{rank} D\widetilde{F} \equiv r$ 而左上块已是 $I_r$，迫使 $\frac{\partial h}{\partial u''} \equiv 0$，即在凸邻域上 $h$ 仅依赖 $u'$。最后令 $\psi(y', y'') = (y', y'' - h(y'))$ 即消去 $h$。此定理的流形光滑版本（浸入、淹没与正则子流形理论）详见卷五第~1 章。
 
 % ============================================================================
-\section{数值镜像：不动点收缩率与 Newton--Kantorovich 收敛域}\label{sec:ch3-code}
+\section{数值实验：不动点收缩率与 Newton--Kantorovich 收敛域}\label{sec:ch3-code}
 % ============================================================================
 
 反函数定理证明中所用的固定斜率迭代 $G_y(x) = x + [DF(x_0)]^{-1}(y - F(x))$（简化 Newton 法）呈现\textbf{线性收敛}；若在每一步动态更新导数逆 $[DF(x_k)]^{-1}$，便得到 \textbf{Newton--Kantorovich 迭代} $x_{k+1} = x_k - [DF(x_k)]^{-1} F(x_k)$，在满秩解附近具有\textbf{局部二次收敛}（每步有效数字大致翻倍）。
@@ -358,7 +358,7 @@ if __name__ == "__main__":
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{硬分析与定量算法视角}：Banach 压缩映射不仅证明存在唯一性，更给出显式几何收敛速率与 Bielecki 指数加权范数技巧；Neumann 级数则把线性扰动的定量逆界直接注入反函数定理。
     \item \textbf{软分析与拓扑度视角}：当压缩性缺失时，Schauder 投影把无穷维紧凸映射化归为有限维 Brouwer 定理，而 Leray--Schauder 择一将非线性 PDE 的存在性问题转化为建立一致先验估计。
-    \item \textbf{几何与优化接口（卷五·第~1 章 / 卷十·第~1、9 章）}：Fr\'echet 微分、隐函数微分公式 $Dg = -(D_y F)^{-1} D_x F$ 与常秩定理直接应用于流形几何的正则子流形刻画，以及科学计算中的隐式自动微分与伴随灵敏度法。
+    \item \textbf{几何与优化接口（卷五第~1 章 / 卷十第~1、9 章）}：Fr\'echet 微分、隐函数微分公式 $Dg = -(D_y F)^{-1} D_x F$ 与常秩定理直接应用于流形几何的正则子流形刻画，以及科学计算中的隐式自动微分与伴随灵敏度法。
   \end{itemize}
 \end{masterbox}
 

@@ -6,7 +6,7 @@
 \begin{intuition}[计数、分解与几何：群论的三个层次]
   群论在本章要回答三类问题。第一类是\emph{计数}：群 $G$ 作用于集合 $X$ 时，轨道长度整除 $|G|$；$p$-群作用时，不动点个数与 $|X|$ 模 $p$ 同余，由此仅凭 $|G|$ 的素因子分解就能迫使某些子群存在、彼此共轭并且个数受到约束，这就是 Sylow 理论。第二类是\emph{分解}：有限群可以沿合成列拆成单群因子，Jordan--H\"older 定理保证因子与拆法无关；但由这些因子重新组合成群的方式并不唯一，它由群扩张描述；当正规子群交换时，给定作用下的扩张由第~6.1 节的 $H^2$ 分类。第三类是\emph{无限群的表示与比较}：自由群与展示 $\langle S \mid R\rangle$ 用生成元与关系写出群，而几何群论把有限生成群看作度量空间（Cayley 图），在拟等距意义下研究它。
 
-  三大试水宇宙中处处可见这些结构。算术方面，$\SL_2(\Z)$ 以整系数线性替换作用于二元二次型 $ax^2 + bxy + cy^2$；对负的基本判别式 $D$，判别式为 $D$ 的本原正定型只有有限多个轨道，个数等于 $\Q(\sqrt D)$ 的类数（卷六·第~1 章）。$\SL_2(\Z)$ 本身既含秩 $2$ 的自由子群，又分解为自由融积 $\Z/4 *_{\Z/2} \Z/6$。几何方面，$S_n$ 置换 $k[x_1, \dots, x_n]$ 的变量，单项式的轨道和构成对称多项式的基，所以 $d$ 次对称多项式空间的维数等于 $d$ 次单项式的轨道数；多项式的 Galois 群是 $S_n$ 的子群（第~7 章）。非交换线性方面，$\GL_n(k)$ 在 $M_n(k)$ 上的共轭作用的轨道就是相似类（由有理标准型分类，见第~1.1 节与第~5.1 节）；当 $k = \F_q$（$q = p^f$）时，对角元为 $1$ 的上三角矩阵群 $U_n$ 是 $\GL_n(\F_q)$ 的一个 Sylow $p$-子群，上三角群 $B_n = U_n \rtimes T_n$ 是可解群与半直积的原型。
+  三大试水宇宙中处处可见这些结构。算术方面，$\SL_2(\Z)$ 以整系数线性替换作用于二元二次型 $ax^2 + bxy + cy^2$；对负的基本判别式 $D$，判别式为 $D$ 的本原正定型只有有限多个轨道，个数等于 $\Q(\sqrt D)$ 的类数（卷六第~1 章）。$\SL_2(\Z)$ 本身既含秩 $2$ 的自由子群，又分解为自由融积 $\Z/4 *_{\Z/2} \Z/6$。几何方面，$S_n$ 置换 $k[x_1, \dots, x_n]$ 的变量，单项式的轨道和构成对称多项式的基，所以 $d$ 次对称多项式空间的维数等于 $d$ 次单项式的轨道数；多项式的 Galois 群是 $S_n$ 的子群（第~7 章）。非交换线性方面，$\GL_n(k)$ 在 $M_n(k)$ 上的共轭作用的轨道就是相似类（由有理标准型分类，见第~1.1 节与第~5.1 节）；当 $k = \F_q$（$q = p^f$）时，对角元为 $1$ 的上三角矩阵群 $U_n$ 是 $\GL_n(\F_q)$ 的一个 Sylow $p$-子群，上三角群 $B_n = U_n \rtimes T_n$ 是可解群与半直积的原型。
 \end{intuition}
 
 % ============================================================================
@@ -41,7 +41,7 @@
   \[
     \tfrac{1}{12}\bigl(3^6 + 2\cdot 3 + 2\cdot 3^2 + 3^3 + 3 \cdot 3^4 + 3\cdot 3^3\bigr) = \tfrac{1104}{12} = 92 .
   \]
-  把 $3^{c(g)}$ 换成按轮换型记录的单项式，便得到 Pólya 计数中的循环指标（见卷九·第~1 章）。
+  把 $3^{c(g)}$ 换成按轮换型记录的单项式，便得到 Pólya 计数中的循环指标（见卷九第~1 章）。
 \end{example}
 
 \subsection{\texorpdfstring{类方程、$p$-群与 Cauchy 定理}{类方程、p-群与 Cauchy 定理}}
@@ -317,7 +317,7 @@ Jordan--H\"older 定理（定理~\ref{thm:ch2-jordan-holder}）将有限群拆�
 \subsection{自由群、Nielsen--Schreier 定理与群展示}
 
 \begin{definition}[自由群]\label{def:ch2-free-group}
-  \idxtarget{idx:ch2-free-group}设 $X$ 为集合。群 $F(X)$ 连同映射 $\iota \colon X \to F(X)$ 称为 $X$ 上的\textbf{自由群}（free group），若对任意群 $G$ 与映射 $\varphi \colon X \to G$，存在唯一同态 $\Phi \colon F(X) \to G$ 使 $\Phi \circ \iota = \varphi$。换言之，$\Hom_{\Grp}(F(X), G) \cong \Hom_{\Set}(X, UG)$ 对 $X$ 与 $G$ 自然，自由函子 $F$ 是遗忘函子 $U \colon \Grp \to \Set$ 的左伴随（卷一·第~6 章）。
+  \idxtarget{idx:ch2-free-group}设 $X$ 为集合。群 $F(X)$ 连同映射 $\iota \colon X \to F(X)$ 称为 $X$ 上的\textbf{自由群}（free group），若对任意群 $G$ 与映射 $\varphi \colon X \to G$，存在唯一同态 $\Phi \colon F(X) \to G$ 使 $\Phi \circ \iota = \varphi$。换言之，$\Hom_{\Grp}(F(X), G) \cong \Hom_{\Set}(X, UG)$ 对 $X$ 与 $G$ 自然，自由函子 $F$ 是遗忘函子 $U \colon \Grp \to \Set$ 的左伴随（卷一第~6 章）。
 \end{definition}
 
 由泛性质，自由群在唯一同构意义下唯一。构造如下：令 $X^{-1} = \{x^{-1} \mid x \in X\}$ 为一组新符号，\textbf{字}（word）是字母表 $X \sqcup X^{-1}$ 上的有限序列；不含相邻的 $xx^{-1}$ 或 $x^{-1}x$ 的字称为\textbf{既约字}（reduced word）。删去或插入这样一对字母生成字之间的等价关系 $\sim$。
@@ -343,7 +343,7 @@ $F(X)$ 模去全体平方生成的子群后同构于以 $X$ 为基的 $\F_2$-向
   自由群的子群都是自由群。若 $F$ 是秩 $n$ 的自由群，$H \le F$ 且 $[F : H] = i < \infty$，则 $H$ 是秩为 $1 + i(n - 1)$ 的自由群。
 \end{theorem}
 \begin{proof}[证明要点]
-  关键刻画是：群自由当且仅当它能自由且无边反转地作用于一棵树。$F = F(X)$ 关于 $X \sqcup X^{-1}$ 的 Cayley 图（第~\ref{subsec:ch2-cayley} 小节，$X$ 无限时同样定义）是 $2|X|$ 正则树 $T$，$F$ 以左乘自由地作用于 $T$，子群 $H$ 亦然。反方向：若 $H$ 自由作用于树 $T$，用 Zorn 引理取一棵与每个 $H$-轨道恰交于一个顶点的子树 $T_0$，把各平移 $hT_0$ 收缩为点；连接 $T_0$ 与其他平移的边给出 $H$ 的生成元，树中路径的唯一性保证它们之间没有非平凡关系。若 $[F : H] = i$，商图 $H\backslash T$ 有 $i$ 个顶点与 $in$ 条边，$H$ 同构于这个连通有限图的基本群，即秩为 $in - i + 1$ 的自由群。借助圆束覆叠空间给出的拓扑证法见卷五·第~9 章（习题~9.5）。
+  关键刻画是：群自由当且仅当它能自由且无边反转地作用于一棵树。$F = F(X)$ 关于 $X \sqcup X^{-1}$ 的 Cayley 图（第~\ref{subsec:ch2-cayley} 小节，$X$ 无限时同样定义）是 $2|X|$ 正则树 $T$，$F$ 以左乘自由地作用于 $T$，子群 $H$ 亦然。反方向：若 $H$ 自由作用于树 $T$，用 Zorn 引理取一棵与每个 $H$-轨道恰交于一个顶点的子树 $T_0$，把各平移 $hT_0$ 收缩为点；连接 $T_0$ 与其他平移的边给出 $H$ 的生成元，树中路径的唯一性保证它们之间没有非平凡关系。若 $[F : H] = i$，商图 $H\backslash T$ 有 $i$ 个顶点与 $in$ 条边，$H$ 同构于这个连通有限图的基本群，即秩为 $in - i + 1$ 的自由群。借助圆束覆叠空间给出的拓扑证法见卷五第~9 章（习题~9.5）。
 \end{proof}
 \begin{definition}[群展示]\label{def:ch2-presentation}
   \idxtarget{idx:ch2-group-presentation}设 $S$ 为集合，$R \subseteq F(S)$，$\langle\!\langle R\rangle\!\rangle$ 为 $R$ 在 $F(S)$ 中的正规闭包。称 $\langle S \mid R\rangle = F(S)/\langle\!\langle R\rangle\!\rangle$ 为以 $S$ 为生成元、$R$ 为\textbf{定义关系}（defining relations）的\textbf{群展示}（group presentation）；$S$ 与 $R$ 都有限时称为有限展示。
@@ -352,7 +352,7 @@ $F(X)$ 模去全体平方生成的子群后同构于以 $X$ 为基的 $\F_2$-向
 由自由群与商群的泛性质立得 \textbf{von Dyck 定理}：若映射 $\varphi \colon S \to H$ 使 $R$ 中每个字在 $H$ 中取值为 $1$，则 $\varphi$ 唯一地延拓为同态 $\langle S \mid R\rangle \to H$。每个群都有展示：取 $S = G$，$R$ 为 $F(G) \to G$ 的核。
 
 \begin{example}[常见展示]\label{ex:ch2-presentations}
-  (1) $\langle r, s \mid r^n, s^2, (sr)^2\rangle \cong D_n$：二面体群中的旋转与翻转满足这些关系，由 von Dyck 定理得到到 $D_n$ 的满同态；关系 $sr = r^{-1}s$ 使左边每个元素可写成 $r^i s^j$（$0 \le i < n$，$j \in \{0, 1\}$），故左边的阶至多为 $2n$，满同态是同构。(2) $\Z^2 = \langle a, b \mid aba^{-1}b^{-1}\rangle$；亏格 $g$ 闭可定向曲面的基本群为 $\langle a_1, b_1, \dots, a_g, b_g \mid [a_1, b_1]\cdots[a_g, b_g]\rangle$（卷五·第~9 章）。(3) Baumslag--Solitar 群 $\mathrm{BS}(1, 2) = \langle a, t \mid tat^{-1}a^{-2}\rangle \cong \Z[\tfrac12] \rtimes \Z$，其中 $t$ 以乘 $2$ 作用。(4) Coxeter 群 $\langle s_1, \dots, s_r \mid (s_i s_j)^{m_{ij}}\rangle$（$m_{ii} = 1$），$r = 2$、$m_{12} = n$ 时即 $D_n$，一般理论见第~13.3 节。
+  (1) $\langle r, s \mid r^n, s^2, (sr)^2\rangle \cong D_n$：二面体群中的旋转与翻转满足这些关系，由 von Dyck 定理得到到 $D_n$ 的满同态；关系 $sr = r^{-1}s$ 使左边每个元素可写成 $r^i s^j$（$0 \le i < n$，$j \in \{0, 1\}$），故左边的阶至多为 $2n$，满同态是同构。(2) $\Z^2 = \langle a, b \mid aba^{-1}b^{-1}\rangle$；亏格 $g$ 闭可定向曲面的基本群为 $\langle a_1, b_1, \dots, a_g, b_g \mid [a_1, b_1]\cdots[a_g, b_g]\rangle$（卷五第~9 章）。(3) Baumslag--Solitar 群 $\mathrm{BS}(1, 2) = \langle a, t \mid tat^{-1}a^{-2}\rangle \cong \Z[\tfrac12] \rtimes \Z$，其中 $t$ 以乘 $2$ 作用。(4) Coxeter 群 $\langle s_1, \dots, s_r \mid (s_i s_j)^{m_{ij}}\rangle$（$m_{ii} = 1$），$r = 2$、$m_{12} = n$ 时即 $D_n$，一般理论见第~13.3 节。
 \end{example}
 
 用展示给出的群往往难以计算。\textbf{字问题}（word problem）问：是否有算法判定一个字在 $\langle S \mid R\rangle$ 中是否等于 $1$。对自由群答案是肯定的（化为既约字即可）；但 Novikov 与 Boone 构造了字问题不可判定的有限展示群，而且群是否平凡、是否有限等性质都没有一般的判定算法。第~\ref{subsec:ch2-hyperbolic} 小节的双曲群构成字问题可由 Dehn 算法解决的一大类群。
@@ -374,7 +374,7 @@ $F(X)$ 模去全体平方生成的子群后同构于以 $X$ 为基的 $\F_2$-向
   \end{tikzcd}
 \]
 
-同一商群公式在 $\iota_i$ 不单时也给出 $\Grp$ 中的推出。Seifert--van Kampen 定理（卷五·第~9 章）断言：若空间 $X$ 是道路连通开集 $U, V$ 之并且 $U \cap V$ 道路连通，取基点 $x_0 \in U \cap V$，则 $\pi_1(X) \cong \pi_1(U) *_{\pi_1(U \cap V)} \pi_1(V)$（这里的推出不要求两个映射单）。类似地，若道路连通子空间 $A, B \subseteq Y$ 的包含映射诱导基本群的单射，$f \colon A \to B$ 为同胚，把柱面 $A \times [0, 1]$ 的两端分别沿包含映射与 $f$ 粘到道路连通空间 $Y$ 上，则（适当选取基点与连接道路后）所得空间的基本群是 $\pi_1(Y)$ 关于 $f_*$ 的 HNN 扩张。下面的正规形式定理在两个映射都单时给出推出中元素的具体描述。
+同一商群公式在 $\iota_i$ 不单时也给出 $\Grp$ 中的推出。Seifert--van Kampen 定理（卷五第~9 章）断言：若空间 $X$ 是道路连通开集 $U, V$ 之并且 $U \cap V$ 道路连通，取基点 $x_0 \in U \cap V$，则 $\pi_1(X) \cong \pi_1(U) *_{\pi_1(U \cap V)} \pi_1(V)$（这里的推出不要求两个映射单）。类似地，若道路连通子空间 $A, B \subseteq Y$ 的包含映射诱导基本群的单射，$f \colon A \to B$ 为同胚，把柱面 $A \times [0, 1]$ 的两端分别沿包含映射与 $f$ 粘到道路连通空间 $Y$ 上，则（适当选取基点与连接道路后）所得空间的基本群是 $\pi_1(Y)$ 关于 $f_*$ 的 HNN 扩张。下面的正规形式定理在两个映射都单时给出推出中元素的具体描述。
 
 \begin{theorem}[正规形式与 Britton 引理]\label{thm:ch2-normal-form}
   (1) 在 $G_1 *_H G_2$ 中取 $H$ 在 $G_i$ 中含 $1$ 的右陪集代表系 $T_i$，则每个元素可唯一地写成 $h\, t_1 t_2 \cdots t_n$，其中 $h \in H$，$t_j \in T_{i_j} \setminus \{1\}$ 且相邻的 $t_j$ 来自不同因子。特别地，$G_i \to G_1 *_H G_2$ 是单射；若 $n \ge 1$，$g_j \in G_{i_j} \setminus H$ 且 $i_j \ne i_{j+1}$，则 $g_1 \cdots g_n \ne 1$。(2)（Britton 引理）在 $G *_\phi$ 中，若 $n \ge 1$ 且 $g_0 t^{\varepsilon_1} g_1 \cdots t^{\varepsilon_n} g_n = 1$（$g_j \in G$，$\varepsilon_j = \pm 1$），则它含有片段 $t g_j t^{-1}$（$g_j \in H$）或 $t^{-1} g_j t$（$g_j \in \phi(H)$）。特别地，$G \to G *_\phi$ 是单射。
@@ -488,7 +488,7 @@ $F(X)$ 模去全体平方生成的子群后同构于以 $X$ 为基的 $\F_2$-向
   当 $G = \langle S \rangle$ 有限生成时，这等价于 Cayley 图中存在有限顶点集序列 $(F_n)$ 使边边界与体积之比 $|\partial_S F_n|/|F_n| \to 0$。
 \end{theorem}
 \begin{proof}[证明要点]
-  充分性：对每个有限集 $K \subseteq G$ 与 $\varepsilon > 0$ 取对应的 Følner 集 $F_{K,\varepsilon}$，定义有界函数空间 $\ell^\infty(G)$ 上的状态 $m_{K,\varepsilon}(f) \coloneqq |F_{K,\varepsilon}|^{-1}\sum_{x \in F_{K,\varepsilon}} f(x)$。由 Banach--Alaoglu 定理（卷三·第~11 章），该网在弱-$*$ 紧单位球中存在极限点 $m$。对任意 $g \in K$ 与 $f \in \ell^\infty(G)$，$|m_{K,\varepsilon}(g\cdot f) - m_{K,\varepsilon}(f)| \le \|f\|_\infty |g^{-1}F_{K,\varepsilon} \triangle F_{K,\varepsilon}|/|F_{K,\varepsilon}| < \varepsilon \|f\|_\infty$，取极限即得左不变均值 $m$。必要性由 Hahn--Banach 分离定理将均值逼近为 $\ell^1(G)$ 中的几乎不变概率分布，再用层饼分解（coarea 公式）从水平集取出 Følner 集。
+  充分性：对每个有限集 $K \subseteq G$ 与 $\varepsilon > 0$ 取对应的 Følner 集 $F_{K,\varepsilon}$，定义有界函数空间 $\ell^\infty(G)$ 上的状态 $m_{K,\varepsilon}(f) \coloneqq |F_{K,\varepsilon}|^{-1}\sum_{x \in F_{K,\varepsilon}} f(x)$。由 Banach--Alaoglu 定理（卷三第~11 章），该网在弱-$*$ 紧单位球中存在极限点 $m$。对任意 $g \in K$ 与 $f \in \ell^\infty(G)$，$|m_{K,\varepsilon}(g\cdot f) - m_{K,\varepsilon}(f)| \le \|f\|_\infty |g^{-1}F_{K,\varepsilon} \triangle F_{K,\varepsilon}|/|F_{K,\varepsilon}| < \varepsilon \|f\|_\infty$，取极限即得左不变均值 $m$。必要性由 Hahn--Banach 分离定理将均值逼近为 $\ell^1(G)$ 中的几乎不变概率分布，再用层饼分解（coarea 公式）从水平集取出 Følner 集。
 \end{proof}
 
 有限群、交换群（在 $\Z^d$ 中取方盒 $F_N = [-N, N]^d$ 即得 $|\partial F_N|/|F_N| = O(N^{-1}) \to 0$）都是顺从群；顺从性对子群、商群、群扩张与定向并封闭，故全部可解群皆顺从。相反，自由群 $F_2 = F(a, b)$ 不顺从：按既约字首字母将 $F_2$ 划分为 $\{1\} \sqcup W(a) \sqcup W(a^{-1}) \sqcup W(b) \sqcup W(b^{-1})$，因 $W(a) \sqcup a W(a^{-1}) = F_2$ 与 $W(b) \sqcup b W(b^{-1}) = F_2$，若存在左不变概率测度 $\mu$，则 $1 = \mu(F_2) \ge \mu(W(a)) + \mu(W(a^{-1})) + \mu(W(b)) + \mu(W(b^{-1})) = 2\mu(F_2) = 2$，矛盾。这一矛盾分解亦是 Banach--Tarski 分球悖论的群论内核（$F_2 \into \SO(3)$）。
@@ -534,7 +534,7 @@ $F(X)$ 模去全体平方生成的子群后同构于以 $X$ 为基的 $\F_2$-向
 Tits 择一定理的证明先考察 $G$ 的 Zariski 闭包 $\overline{G}$ 及其有限指数的单位连通分支 $\overline{G}^\circ$：若 $\overline{G}^\circ$ 可解，则 $G \cap \overline{G}^\circ$ 构成 $G$ 的有限指数可解子群，故 $G$ 几乎可解；若 $\overline{G}^\circ$ 不可解，则将 $G$ 换为有限指数子群 $G \cap \overline{G}^\circ$ 并模去可解根基化归至连通半单情形，再通过恰当的局部域完备化在射影空间上寻找一对邻近变换（proximal elements），借乒乓引理（引理~\ref{lem:ch2-ping-pong}，推广例~\ref{ex:ch2-sanov}）生成 $F_2$。结合顺从性推论可知：有限生成线性群顺从当且仅当它几乎可解；而在非线性的无限群中，存在既不顺从亦不含 $F_2$ 的群（如 Ol'shanskii 构造的 Tarski 怪兽群）。
 
 % ============================================================================
-\section{形式化与符号镜像}\label{sec:ch2-code}
+\section{形式化与符号计算}\label{sec:ch2-code}
 % ============================================================================
 
 \subsection{Lean 4：Sylow 定理、轨道--稳定子与字约化}
@@ -633,11 +633,11 @@ print("A^2 =", mul(A, A), "B^3 =", mul(mul(B, B), B))
 
 \begin{masterbox}[分类不变量账本与跨章联系]
   \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{$G$-集与转移}：传递 $G$-集在同构意义下由稳定子的共轭类完全分类（$X \cong G/\Stab(x)$），有限 $G$-集是传递 $G$-集的不交并；轨道个数由 Burnside 引理计算，其加权形式即 Pólya 计数（卷九·第~1 章）。陪集作用上的平均导出转移同态 $V_{G \to H} \colon G \to H^{\mathrm{ab}}$ 与 Burnside 正规 $p$-补定理，也是第~6.1 节群同调转移（Tate 上同调限制）映射的低次原型。置换表示的特征标是第~3 章特征标理论的第一批例子。
+    \item \textbf{$G$-集与转移}：传递 $G$-集在同构意义下由稳定子的共轭类完全分类（$X \cong G/\Stab(x)$），有限 $G$-集是传递 $G$-集的不交并；轨道个数由 Burnside 引理计算，其加权形式即 Pólya 计数（卷九第~1 章）。陪集作用上的平均导出转移同态 $V_{G \to H} \colon G \to H^{\mathrm{ab}}$ 与 Burnside 正规 $p$-补定理，也是第~6.1 节群同调转移（Tate 上同调限制）映射的低次原型。置换表示的特征标是第~3 章特征标理论的第一批例子。
     \item \textbf{有限群与单群分类}：合成因子（计重数）是有限群的不变量（Jordan--H\"older），有限单群分类定理（CFSG）将其归结为素数阶循环群、交错群 $A_n$（$n \ge 5$）、16 族 Lie 型单群（含 Tits 群）与 26 个散在群。$N$ 交换时，给定作用下的扩张由 $H^2(Q, N)$ 完全分类（第~6.1 节）；有限交换群由初等因子完全分类（第~5.1 节）；有限幂零群恰是 $p$-群的直积；互素阶扩张总分裂（Schur--Zassenhaus）。
     \item \textbf{可解性}：有限群可解当且仅当合成因子都是素数阶循环群，这正是多项式根式可解的群论条件（第~8.1 节）；李代数中的可解与幂零见第~13.1 节。
-    \item \textbf{自由群与展示}：自由函子左伴随于遗忘函子（卷一·第~6 章）；自由群由秩分类，子群仍自由，有限指数时秩由 Schreier 公式给出；有限展示群的字问题一般不可判定；Coxeter 展示见第~13.3 节。
-    \item \textbf{无限群的几何与大尺度二分}：有限生成群的拟等距类是几何群论的基本对象，双曲性、增长型与顺从性都是拟等距不变量。自由融积与 HNN 扩张对应树上的作用（Bass--Serre），与 Seifert--van Kampen 定理（卷五·第~9 章）相互印证；顺从性（Følner 判据）与 Kazhdan 性质 (T) 互相对立，Gromov 定理将多项式增长刻画为几乎幂零，Tits 择一定理将有限生成线性群二分为几乎可解与含 $F_2$ 两类。
+    \item \textbf{自由群与展示}：自由函子左伴随于遗忘函子（卷一第~6 章）；自由群由秩分类，子群仍自由，有限指数时秩由 Schreier 公式给出；有限展示群的字问题一般不可判定；Coxeter 展示见第~13.3 节。
+    \item \textbf{无限群的几何与大尺度二分}：有限生成群的拟等距类是几何群论的基本对象，双曲性、增长型与顺从性都是拟等距不变量。自由融积与 HNN 扩张对应树上的作用（Bass--Serre），与 Seifert--van Kampen 定理（卷五第~9 章）相互印证；顺从性（Følner 判据）与 Kazhdan 性质 (T) 互相对立，Gromov 定理将多项式增长刻画为几乎幂零，Tits 择一定理将有限生成线性群二分为几乎可解与含 $F_2$ 两类。
   \end{itemize}
 \end{masterbox}
 

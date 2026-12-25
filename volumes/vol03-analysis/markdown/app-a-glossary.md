@@ -1,6 +1,6 @@
 # 附录 A 分析学核心术语中英对照与“不等式–代码”速查词典
 
-本附录按全卷十编结构系统汇总现代分析学核心术语、关键定量不等式与 Python（`NumPy`/`SciPy`/`JAX`）数值镜像及典型反例，便于阅读文献、核查标度条件或编写数值仿真时随时速查。
+本附录按全卷十编结构系统汇总现代分析学核心术语、关键定量不等式与 Python（`NumPy`/`SciPy`/`JAX`）数值实验及典型反例，便于阅读文献、核查标度条件或编写数值仿真时随时速查。
 
 ## A.1 第一编：完备性、拓扑与非线性分析地基（第 1–3 章）
 
@@ -10,7 +10,7 @@
 **表 A.1：第一编核心术语与分析–数值速查表（第 1–3 章）**
 
   
-| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值镜像与反例提示 |
+| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值实验与反例提示 |
 | --- | --- | --- | --- |
 | 选择公理 / Zorn 引理 | Axiom of Choice / Zorn's Lemma | 非空偏序集每条链有上界 $\implies$ 存在极大元；等价于良序定理 | 软分析非构造引擎；须防空集与仅检可数链陷阱 |
 | Archimedean 性质 | Archimedean Property | $\forall x \in F,\,\exists n\in\mathbb{N},\, n>x$；实数七大完备等价环的前提 | 非 Archimedean 域 $\mathbb{R}((t))$ 打破 Cauchy 与序完备等价 |
@@ -37,14 +37,14 @@
 **表 A.2：第二编前半核心术语与分析–数值速查表（第 4–5 章）**
 
   
-| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值镜像与反例提示 |  |
+| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值实验与反例提示 |  |
 | --- | --- | --- | --- | --- |
 | Carathéodory 外测度扩张 | Carathéodory Extension | 切分准则 $\mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E)$ 筛出完备测度空间 | Vitali 集证明不可将平移不变可数可加测度扩至 $\mathcal{P}(\mathbb{R})$ |  |
 | 三大收敛定理 | MCT / Fatou / DCT | 单调递增保极限、非负下极限不等式、$L^1$ 控制保证极限与积分交换 | $n\mathbf{1}_{(0,1/n)}$ 给出 Fatou 严格不等号 $0 < 1$ |  |
-| Vitali 收敛与一致可积 | Vitali Convergence / UI | 有限测度上 $L^1$ 收敛 $\iff$ 依测度收敛且一致可积（并满足紧尾） | $n\mathbf{1}_{(0,1/n)}$ 依测度趋零但非 UI；衔接卷七·第 2 章 UI 鞅 |  |
+| Vitali 收敛与一致可积 | Vitali Convergence / UI | 有限测度上 $L^1$ 收敛 $\iff$ 依测度收敛且一致可积（并满足紧尾） | $n\mathbf{1}_{(0,1/n)}$ 依测度趋零但非 UI；衔接卷七第 2 章 UI 鞅 |  |
 | Egorov 与 Lusin 定理 | Egorov \ | Lusin Theorems | 有限测度下逐点收敛近乎一致、可测函数近乎紧集连续 | 无限测度 $\mathbf{1}_{[n,n+1]}$ 破坏 Egorov；Dirichlet 挖 $\mathbb{Q}$ 后连续 |
 | Fubini–Tonelli 定理 | Fubini–Tonelli Theorem | $\sigma$-有限乘积空间上非负或 $L^1$ 函数可交换累次积分 | $(x^2-y^2)/(x^2+y^2)^2$ 在 $[0,1]^2$ 换序给出 $\pm\pi/4$（$L^1$ 发散） |  |
-| Kolmogorov 扩张定理 | Kolmogorov Extension Thm. | Polish 空间上满足置换与边缘相容的有限维分布族诱导唯一路径空间测度 | 构造一般随机过程与高斯场；须另验轨道连续性（卷七·第 3 章） |  |
+| Kolmogorov 扩张定理 | Kolmogorov Extension Thm. | Polish 空间上满足置换与边缘相容的有限维分布族诱导唯一路径空间测度 | 构造一般随机过程与高斯场；须另验轨道连续性（卷七第 3 章） |  |
 | Hahn–Jordan 分解 | Hahn–Jordan Decomposition | 符号测度切分正负集 $\nu=\nu^+-\nu^-$，全变差 $\|\nu\|=\nu^++\nu^-$ | 离散经验测度与连续测度全变差恒为 $2$，须用弱收敛 |  |
 | Radon–Nikodym 分解 | Radon–Nikodym–Lebesgue | $\nu=\nu_a+\nu_s$（$\nu_a\ll\mu,\nu_s\perp\mu$），由 Hilbert 正交投影导出密度 | Cantor 魔鬼测度 $\mu_\varphi$ 是无原子的纯奇异连续测度 |  |
 | Besicovitch 覆盖与微分 | Besicovitch Covering / Diff. | $\mathbb{R}^n$ 闭球族拆为 $N(n)$ 族不交子族；任意两 Radon 测度几乎处处可微 | 不依赖加倍性质，较 Vitali 覆盖适用更广的奇异测度 |  |
@@ -61,7 +61,7 @@
 **表 A.3：第二编后半核心术语与分析–数值速查表（第 6 章）**
 
   
-| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值镜像与反例提示 |  |
+| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值实验与反例提示 |  |
 | --- | --- | --- | --- | --- |
 | Young 卷积与 Hardy 不等式 | Young Conv. / Hardy Ineq. | $\frac{1}{p}+\frac{1}{q}=1+\frac{1}{r}$ 得 $\\|f*g\\|_r\le\\|f\\|_p\\|g\\|_q$；$\\|Hf\\|_p\le\frac{p}{p-1}\\|f\\|_p$ | 高维梯度 Hardy 常数 $\frac{p}{d-p}$（$\\|u/\|x\|\\|_p\le\frac{p}{d-p}\\|\nabla u\\|_p$）；标度失配随伸缩 $\lambda$ 爆破 |  |
 | Prékopa–Leindler / B–M | Prékopa–Leindler / B–M | 对数凹函数乘积积分界导出 Brunn–Minkowski $\|A+B\|^{1/d}\ge\|A\|^{1/d}+\|B\|^{1/d}$ | 一步推出几何等周不等式；反推对数凹测度的集中现象 |  |
@@ -80,7 +80,7 @@
 **表 A.4：第三编前半核心术语与分析–数值速查表（第 7–8 章）**
 
   
-| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值镜像与反例提示 |  |
+| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值实验与反例提示 |  |
 | --- | --- | --- | --- | --- |
 | Cauchy–Riemann 方程 | Cauchy–Riemann Equations | $\partial_{\bar z} f=0 \iff u_x=v_y, u_y=-v_x$；实 Jacobian 即伸缩+旋转 | 反例 $\bar{z}^2$ 仅在 $0$ 复可微不全纯；$\sqrt{\|xy\|}$ 满足 CR 却不可微 |  |
 | Cauchy 积分公式 | Cauchy Integral Formula | $f^{(n)}(z)=\frac{n!}{2\pi i}\oint \frac{f(\zeta)}{(\zeta-z)^{n+1}}\,\mathrm{d}\zeta$；触发解析性、Cauchy 估计与 Liouville | 复圆周梯形求积对解析函数呈 $O(\rho^{-N})$ 指数收敛 |  |
@@ -94,9 +94,9 @@
 | 全纯 Hardy $H^p(\mathbb{D})$ | Holomorphic Hardy $H^p(\mathbb{D})$ | $\sup_{r<1}\\|f(re^{i\theta})\\|_{L^p}<\infty$；Blaschke 积 $\times$ 奇异内函数 $\times$ 外函数 | Fatou 径向边界极限几乎处处存在；$H^2(\mathbb{D})$ 由非负 Fourier 系数刻画 |  |
 | Euler $\Gamma$ 与 Riemann $\zeta$ | Euler Gamma \ | Riemann Zeta | $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$；$\xi(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)=\xi(1-s)$ | Borwein 加速 $\eta(s)$ 追踪临界线前 5 零点；$1/\Gamma$ 为整函数 |
 | PNT 与 von Mangoldt 公式 | PNT \ | von Mangoldt Expl. | $\zeta(1+it)\neq 0$ 推 $\pi(x)\sim x/\ln x$；$\psi(x)=x-\sum_\rho \frac{x^\rho}{\rho}-\ln 2\pi-\dots$ | de la Vallée Poussin 无零点区给出 $O(x e^{-c\sqrt{\ln x}})$ 余项 |
-| Weierstrass $\wp$ 函数 | Weierstrass $\wp$-Function | 双周期偶亚纯函数满足 $(\wp')^2=4\wp^3-g_2\wp-g_3$，嵌入 $\mathbb{C}/\Lambda \hookrightarrow \mathbb{CP}^2$ | 对称格截断消去奇次尾项达 $O(M^{-2})$ 残差；直连卷六·第 3 章 |  |
+| Weierstrass $\wp$ 函数 | Weierstrass $\wp$-Function | 双周期偶亚纯函数满足 $(\wp')^2=4\wp^3-g_2\wp-g_3$，嵌入 $\mathbb{C}/\Lambda \hookrightarrow \mathbb{CP}^2$ | 对称格截断消去奇次尾项达 $O(M^{-2})$ 残差；直连卷六第 3 章 |  |
 | Hartogs 延拓现象 | Hartogs Extension Phenom. | $n\ge 2$ 时多圆盘特征边界维数仅 $n$；孤立奇点与紧洞自动全纯可去 | 由 Hartogs 图 Cauchy 积分及紧支 $\overline{\partial}$-方程两种路径证毕 |  |
-| PSH、伪凸与 Hörmander $L^2$ | PSH / Hörmander $L^2$ $\overline{\partial}$ | 复 Hessian $\partial\overline{\partial}\varphi\ge c I$ 控权 $e^{-\varphi}$ 下 $\overline{\partial}u=f$ 的 $L^2$ 极小范数解 | 伪凸域 $\iff$ 全纯域（Levi 问题）；直连卷五·第 18 章复几何 |  |
+| PSH、伪凸与 Hörmander $L^2$ | PSH / Hörmander $L^2$ $\overline{\partial}$ | 复 Hessian $\partial\overline{\partial}\varphi\ge c I$ 控权 $e^{-\varphi}$ 下 $\overline{\partial}u=f$ 的 $L^2$ 极小范数解 | 伪凸域 $\iff$ 全纯域（Levi 问题）；直连卷五第 18 章复几何 |  |
 
   
   
@@ -104,12 +104,12 @@
 **表 A.5：第三编后半核心术语与分析–数值速查表（第 9–10 章）**
 
   
-| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值镜像与反例提示 |  |
+| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值实验与反例提示 |  |
 | --- | --- | --- | --- | --- |
 | Dirichlet 核与 Fejér 核 | Dirichlet \ | Fejér Kernels | $\\|D_N\\|_{L^1(\mathbb{T})} = \frac{4}{\pi^2}\ln N + O(1)$ 变号发散；$F_N \ge 0 \implies \sigma_N f \to f$ | 方波 Gibbs 过冲 $8.95\%$ vs Fejér 零过冲；$C(\mathbb{T})$ 残差发散 |
 | Schwartz 空间与 Plancherel | Schwartz Space \ | Plancherel | $\widehat{f}(\xi)=\int f(x)e^{-2\pi i x\cdot\xi}\,\mathrm{d} x$ 下 $\\|\widehat{f}\\|_{L^2}=\\|f\\|_{L^2}$、$\mathcal{F}^4=\mathrm{id}$ | 反例 $e^{-x^2}\sin(e^{x^2})\notin\mathcal{S}$；FFT 守恒精度 $10^{-16}$ |
 | Poisson 求和公式 | Poisson Summation Formula | $\sum_{k\in\mathbb{Z}^n} f(x+k)=\sum_{m\in\mathbb{Z}^n}\widehat{f}(m)e^{2\pi i m\cdot x}$ | 导出 $\theta$ 变换与 $\zeta(s)$ 方程；小 $t$ 频域求和指数加速 |  |
-| Haar、Pontryagin 与 Bochner | Haar / Pontryagin / Bochner | LCA 群唯一平移不变 Haar 测度；$\widehat{\widehat{G}}\cong G$；正定函数 $\iff$ 有限正测度变换 | 统一 $\mathbb{R}^n, \mathbb{T}^n, \mathbb{Z}^n, \mathbb{Z}/N\mathbb{Z}$ 调和分析；Bochner 直供卷七·第 1 章特征函数 |  |
+| Haar、Pontryagin 与 Bochner | Haar / Pontryagin / Bochner | LCA 群唯一平移不变 Haar 测度；$\widehat{\widehat{G}}\cong G$；正定函数 $\iff$ 有限正测度变换 | 统一 $\mathbb{R}^n, \mathbb{T}^n, \mathbb{Z}^n, \mathbb{Z}/N\mathbb{Z}$ 调和分析；Bochner 直供卷七第 1 章特征函数 |  |
 | 缓增分布与基本解 | Tempered Dist. \ | Green Fn. | $-\Delta G=\delta$：$n\ge 3$ 为 $\frac{\|x\|^{2-n}}{(n-2)\|S^{n-1}\|}$，$n=2$ 为 $-\frac{1}{2\pi}\ln\|x\|$ | $e^x\cos(e^x)\in\mathcal{S}'$ vs $e^{\|x\|^2}\notin\mathcal{S}'$；主值 $\widehat{\operatorname{p.v.}(1/x)}=-i\pi\operatorname{sgn}\xi$ |
 | Paley–Wiener 与不确定性 | Paley–Wiener \ | Heisenberg | $\\|x f\\|_{L^2}\\|\xi\widehat{f}\\|_{L^2}\ge\frac{1}{4\pi}\\|f\\|_{L^2}^2$；紧支 $\iff$ 指数型整函数 | 高斯波包唯一取等（比值 $1.0000$）；非零函数与变换不可同紧支 |
 | Vitali 覆盖与极大函数 | Vitali \ | HL Maximal Fn. | 贪心 $3B$ 抽不交子族；$Mf$ 弱 $(1,1)$ 界 $3^n/\lambda$ 及 $1<p\le\infty$ 强有界 | $Mf\ge c\|x\|^{-n}\notin L^1(\mathbb{R}^n)$；直接导出 Lebesgue 微分定理 |
@@ -117,7 +117,7 @@
 | C–Z 奇异积分算子 | Calder\'on–Zygmund Operator | $L^2$ 有界 + Hörmander 核条件 $\implies$ 弱 $(1,1)$ 与强 $L^p$（$1<p<\infty$） | 借 Marcinkiewicz 插值 + $T^*$ 对偶；端点 $p=1,\infty$ 失效 |  |
 | Hilbert 与 Riesz 变换 | Hilbert \ | Riesz Transforms | $\widehat{Hf}=-i\operatorname{sgn}(\xi)\widehat{f}$，$\widehat{R_j f}=-i\frac{\xi_j}{\|\xi\|}\widehat{f}$；$\partial_j\partial_k u=-R_j R_k\Delta u$ | 交错半网格主值卷积误差 $6.5\times 10^{-6}$；2D Riesz 验 Hessian 等距 |
 | Littlewood–Paley 与乘子 | L–P \ | Mikhlin–Hörmander | 平方函数 $Sf\asymp\\|f\\|_{L^p}$；$\|\partial^\alpha m\|\le B\|\xi\|^{-\|\alpha\|}$（$\|\alpha\|\le\lfloor n/2\rfloor+1$）$\Rightarrow L^p$ 有界 | 球盘指示乘子在 $n\ge 2, p\neq 2$ 失界（Fefferman 反例） |
-| Besov、T–L 与 Bony 仿积 | Besov / T–L / Bony Paraprod. | $B^s_{p,q}, F^s_{p,q}$ 统一 Hölder/Sobolev；$fg = T_f g + T_g f + R(f,g)$ | 谐振项 $R(f,g)$ 要求 $s_1+s_2>0$，直指卷七·第 3 章奇异 SPDE 障碍 |  |
+| Besov、T–L 与 Bony 仿积 | Besov / T–L / Bony Paraprod. | $B^s_{p,q}, F^s_{p,q}$ 统一 Hölder/Sobolev；$fg = T_f g + T_g f + R(f,g)$ | 谐振项 $R(f,g)$ 要求 $s_1+s_2>0$，直指卷七第 3 章奇异 SPDE 障碍 |  |
 | Hardy $H^1$ 与 $\mathrm{BMO}$ 对偶 | Real $H^1$ \ | $\mathrm{BMO}$ Duality | $\\|f\\|_{\mathrm{BMO}}=\sup_Q \frac{1}{\|Q\|}\int_Q\|f-f_Q\|$；John–Nirenberg 指数尾；$(H^1)^*\cong\mathrm{BMO}$ | $\ln\|x\|\in\mathrm{BMO}\setminus L^\infty$，而 $\operatorname{sgn}(x)\ln\|x\|\notin\mathrm{BMO}$ |
 | van der Corput 与稳相法 | van der Corput \ | Stat. Phase | $\|\phi^{(k)}\|\ge 1 \implies O(\lambda^{-1/k})$；非退化驻点主项 $O(\lambda^{-n/2})$ | 数值斜率 $-0.5036$ 与 Airy $R^{-1/4}$ 包络验证；直推色散衰减 |
 
@@ -129,7 +129,7 @@
 **表 A.6：第四编前半核心术语与分析–数值速查表（第 11 章）**
 
   
-| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值镜像与反例提示 |
+| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值实验与反例提示 |
 | --- | --- | --- | --- |
 | Hahn–Banach 延拓与分离 | Hahn–Banach Theorem | 次线性支配延拓（实/复）与凸集超平面严格分离；$J:X\hookrightarrow X^{**}$ 等距 | Hamel 基构造无穷维不连续泛函反例；Banach 广义极限 |
 | 一致有界性 / 开映射 / 闭图像 | UBP / Open Mapping / CGT | Baire 纲三大推论：逐点有界 $\Rightarrow$ 一致有界；满射开映射；闭图像 $\iff$ 有界 | $\\|D_N\\|_{L^1}\sim\ln N$ 致 Fourier 发散；Hellinger–Toeplitz 定理 |
@@ -146,15 +146,15 @@
 **表 A.7：第四编后半核心术语与分析–数值速查表（第 12–13 章）**
 
   
-| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值镜像与反例提示 |  |
+| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值实验与反例提示 |  |
 | --- | --- | --- | --- | --- |
 | 正交投影与 Riesz 表示 | Orthog. Proj. \ | Riesz Rep. | 平行四边形法则给出闭凸集唯一最佳逼近；$H^*\cong H$ 共轭等距 | $C([0,1])$ 与 $\ell^p$（$p\neq 2$）违背平行四边形法则 |
-| 紧算子谱与 Fredholm 指标 | Compact Spectral / Fredholm | $Kx=\sum\lambda_n\langle e_n,x\rangle e_n$；$\operatorname{ind}(T)=\dim\ker T-\dim\operatorname{coker} T$ | 单边移位 $\operatorname{ind}(S^k)=-k$；直供卷五·第 19 章指标定理 |  |
+| 紧算子谱与 Fredholm 指标 | Compact Spectral / Fredholm | $Kx=\sum\lambda_n\langle e_n,x\rangle e_n$；$\operatorname{ind}(T)=\dim\ker T-\dim\operatorname{coker} T$ | 单边移位 $\operatorname{ind}(S^k)=-k$；直供卷五第 19 章指标定理 |  |
 | Schatten 理想与 Fredholm 阵式 | Schatten $\mathcal{S}_p$ \ | Fredholm Det. | $\\|T\\|_{\mathcal{S}_p}=(\sum s_n(T)^p)^{1/p}$；$\mathcal{S}_1$ 迹类定义 $\operatorname{Tr}$ 与 $\det(I+T)$ | $\mathcal{S}_2$ 即 Hilbert–Schmidt 积分核；$\det(I+T)\neq 0 \iff I+T$ 可逆 |
 | 无界自伴与亏指数 | Unbounded Self-Adjoint | $T=T^*$ 须定义域严等；$n_\pm=\dim\ker(T^*\mp iI)$ 分类自伴扩张 | $-i\frac{\mathrm{d}}{\mathrm{d} x}$ 四种边条件陷阱：半轴无自伴扩张 |  |
 | Kato–Rellich 与 Friedrichs | Kato–Rellich / Friedrichs | 相对界 $a<1$ 对称微扰保自伴与下界；下半有界对称算子二次型典范扩张 | 证三维氢原子 $-\Delta - Z/\|x\|$ 在 $H^2(\mathbb{R}^3)$ 自伴；Dirichlet $-\Delta_D$ |  |
 | 谱测度与 Stone 酉群 | Spectral Thm. \ | Stone's Thm. | $T=\int\lambda\,\mathrm{d} E(\lambda)$（Cayley 变换）；强连续酉群 $U(t)=e^{-itH}$ | 非正规 Toeplitz 伪谱剧烈敏感（$10^{15}$）vs 谐振子酉演化守恒 |
-| Weyl 本质谱与极小–极大 | Weyl Ess. Spec. / Min-Max | 预解差紧 $\implies \sigma_{\mathrm{ess}}(B)=\sigma_{\mathrm{ess}}(A)$；Courant–Fischer 变分刻画 $\lambda_n$ | 氢原子本质谱恒为 $[0,\infty)$；算子序 $A\le B\Rightarrow\mu_n(A)\le\mu_n(B)$ \\     Gelfand–Mazur 与谱半径 & Gelfand–Mazur / Spec. Rad. & 复 Banach 除环 $\cong \mathbb{C}$；$r(a)=\lim\\|a^n\\|^{1/n}$ & 交换 $\ell^1(\mathbb{Z})$ 极大理想空间 $S^1$ 推出 Wiener $1/f$ 定理 \\     交换 Gelfand–Naimark & Comm. Gelfand–Naimark & 交换幺 $C^*$-代数 $A\cong C(\Delta(A))$；$\mathbf{CommC^*_1}^{\mathrm{op}} \simeq \mathbf{cHaus}$ & 连续函数演算 $C(\sigma(a))\cong C^*(1,a)$；调用卷一·第 3 章 \\     态与 GNS 表示构造 & State & GNS Construction & 商去左核 $N_\omega=\{a\mid\omega(a^*a)=0\}$ 得循环表示 $\omega(a)=\langle\Omega,\pi(a)\Omega\rangle$ & $M_3(\mathbb{C})$ 数值 GNS 验证 $\dim\mathcal{H}_\omega=3\operatorname{rank}(\rho)$ 与态纯化 \\     算子拓扑与双交换子 & SOT/WOT & Double Comm. & 含 $I$ 之 $*$-代数 $M=M'' \iff$ SOT/WOT 闭；Kaplansky 单位球稠密 & $(S^*)^n\to 0$（SOT）而 $S^n\not\to 0$（SOT）警示对合不连续 \\     Murray–von Neumann 因子 & Factor Classification & 中心 $Z(M)=\mathbb{C} I$ 按投影等价与迹分 $\mathrm{I}_n/\mathrm{I}_\infty/\mathrm{II}_1/\mathrm{II}_\infty/\mathrm{III}$ & CAR 闭包得 $\mathrm{II}_1$ 连续维数 $[0,1]$（连卷五·第 13 章） \\ |  |
+| Weyl 本质谱与极小–极大 | Weyl Ess. Spec. / Min-Max | 预解差紧 $\implies \sigma_{\mathrm{ess}}(B)=\sigma_{\mathrm{ess}}(A)$；Courant–Fischer 变分刻画 $\lambda_n$ | 氢原子本质谱恒为 $[0,\infty)$；算子序 $A\le B\Rightarrow\mu_n(A)\le\mu_n(B)$ \\     Gelfand–Mazur 与谱半径 & Gelfand–Mazur / Spec. Rad. & 复 Banach 除环 $\cong \mathbb{C}$；$r(a)=\lim\\|a^n\\|^{1/n}$ & 交换 $\ell^1(\mathbb{Z})$ 极大理想空间 $S^1$ 推出 Wiener $1/f$ 定理 \\     交换 Gelfand–Naimark & Comm. Gelfand–Naimark & 交换幺 $C^*$-代数 $A\cong C(\Delta(A))$；$\mathbf{CommC^*_1}^{\mathrm{op}} \simeq \mathbf{cHaus}$ & 连续函数演算 $C(\sigma(a))\cong C^*(1,a)$；调用卷一第 3 章 \\     态与 GNS 表示构造 & State & GNS Construction & 商去左核 $N_\omega=\{a\mid\omega(a^*a)=0\}$ 得循环表示 $\omega(a)=\langle\Omega,\pi(a)\Omega\rangle$ & $M_3(\mathbb{C})$ 数值 GNS 验证 $\dim\mathcal{H}_\omega=3\operatorname{rank}(\rho)$ 与态纯化 \\     算子拓扑与双交换子 & SOT/WOT & Double Comm. & 含 $I$ 之 $*$-代数 $M=M'' \iff$ SOT/WOT 闭；Kaplansky 单位球稠密 & $(S^*)^n\to 0$（SOT）而 $S^n\not\to 0$（SOT）警示对合不连续 \\     Murray–von Neumann 因子 & Factor Classification & 中心 $Z(M)=\mathbb{C} I$ 按投影等价与迹分 $\mathrm{I}_n/\mathrm{I}_\infty/\mathrm{II}_1/\mathrm{II}_\infty/\mathrm{III}$ & CAR 闭包得 $\mathrm{II}_1$ 连续维数 $[0,1]$（连卷五第 13 章） \\ |  |
 
 ## A.5 第五编：动力系统、变分法、PDE 与微局部分析（第 14–18 章）
 
@@ -164,14 +164,14 @@
 **表 A.8：第五编前半核心术语与分析–数值速查表（第 14–15 章）**
 
   
-| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值镜像与反例提示 |  |
+| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值实验与反例提示 |  |
 | --- | --- | --- | --- | --- |
 | Grönwall、Liouville 与 Floquet | Grönwall / Liouville / Floquet | 积分/微分指数界；$\det\Phi=\det\Phi_0 e^{\int\operatorname{tr}A}$；周期阵 $\Phi=P(t)e^{tB}$ | 冻结特征值全负反例仍指数爆破；Mathieu 单值阵判稳 |  |
 | 正则 Sturm–Liouville 谱 | Sturm–Liouville Theory | $-(pu')'+qu=\lambda wu$ 借 Green 核化为紧自伴算子得完备正交谱 | 衔接第 12 章紧算子谱，预告高维椭圆特征值展开 |  |
 | Hartman–Grobman 与不变流形 | Hartman–Grobman / Manifolds | 双曲平衡点局部流拓扑共轭于 $e^{tA}$；切空间劈裂 $W^s, W^u, W^c$ | $x'=-x^2, y'=-y$ 展现无穷多 $C^\infty$ 中心流形 |  |
 | Lyapunov、P–B 与 Hopf | Lyapunov / P–B / Hopf | 正定 $V$ 与 $\dot{V}\le 0$ 证稳定；平面 P–B 排 2D 混沌；Hopf 生极限环 | Van der Pol 极限环振幅 $2.0086$；吸引不等于 Lyapunov 稳定 |  |
 | WKB 与 Poincaré–Dulac | WKB / Poincaré–Dulac | 边界层与 $Q^{-1/4}e^{\pm\frac{i}{\varepsilon}\int\sqrt{Q}}$；无共振解析系统可形式线性化 | 转向点 $Q=0$ 需 Airy 函数连接；共振单体 $\lambda_j=m\cdot\lambda$ 保留 |  |
-| Smale 马蹄、Anosov 与 KAM | Horseshoe / Anosov / KAM | 移位 $(\Sigma_2,\sigma)$ 共轭混沌；猫映射 $\chi=\ln\frac{3+\sqrt{5}}{2}$；Diophantine 保环面 | Lorenz Benettin QR 算得 $\chi_1\approx 0.903$；呼应卷五·第 8 章 |  |
+| Smale 马蹄、Anosov 与 KAM | Horseshoe / Anosov / KAM | 移位 $(\Sigma_2,\sigma)$ 共轭混沌；猫映射 $\chi=\ln\frac{3+\sqrt{5}}{2}$；Diophantine 保环面 | Lorenz Benettin QR 算得 $\chi_1\approx 0.903$；呼应卷五第 8 章 |  |
 | 弱导数与 Sobolev 迹 | Weak Deriv. \ | Trace Thm. | $\int u D^\alpha\varphi=(-1)^{\|\alpha\|}\int (D^\alpha u)\varphi$；$T:W^{1,p}\to L^p(\partial\Omega)$ | $\|x\|\in W^{1,\infty}$ 而阶跃不可弱微；$L^1$ 边界赋值无界反例 |
 | GNS、Morrey 与 Rellich | GNS / Morrey / Rellich–Kondr. | $p^*=\frac{np}{n-p}$；$p<n\Rightarrow L^{p^*}$，$p>n\Rightarrow C^{0,1-n/p}$；$W^{1,p}\subset\subset L^q$（$q<p^*$） | 临界 $W^{1,n}\not\hookrightarrow L^\infty$；3D 临界泡在 $L^6$ 守恒而紧性失效 |  |
 | 分数阶 Sobolev 与 Besov | Fractional $H^s, W^{s,p}$ / Besov | $\\|\langle\xi\rangle^s\widehat{u}\\|_2$ 与 Gagliardo 半范数；迹映射 $H^1(\Omega)\to H^{1/2}(\partial\Omega)$ 满射 | 标度维数 $s - n/p$ 决定嵌入；双指标细化至第 10 章 $B^s_{p,q}$ |  |
@@ -185,14 +185,14 @@
 **表 A.9：第五编后半核心术语与分析–数值速查表（第 16–18 章）**
 
   
-| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值镜像与反例提示 |  |
+| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值实验与反例提示 |  |
 | --- | --- | --- | --- | --- |
 | Lax–Milgram 与椭圆正则 | Lax–Milgram \ | DGNM Reg. | 强制双线性型唯一弱解；差分商 $H^2$、Schauder $C^{2,\alpha}$、DGNM $C^\alpha$ | 间断系数 $a\in\{1,4\}$ 弱解 $u'$ 跳 4 倍却保持连续 |
 | 椭圆强极值、Hopf 与 Harnack | Strong Max / Hopf / Harnack | 内点取极值必常；边界极大值处外法导数严格正；$\sup_{B_r}u\le C\inf_{B_r}u$ | 抛物 Harnack 须带时间滞后 $t_1<t_2$；直连 Li–Yau 微分 Harnack |  |
 | 双曲有限传播与 Huygens | Finite Speed \ | Huygens | 光锥局部能量 $e'(t)\le 0$ 证有限速度 $c$；3D 无尾迹 vs 2D 有尾迹 | 1D 跳蛙 $\nu=1$ 精配光锥，$\nu=1.05$ 违背 CFL 指数失稳 |
-| 热核与 Hille–Yosida 半群 | Heat Kernel \ | Hille–Yosida | $K_t=(4\pi t)^{-n/2}e^{-\|x\|^2/(4t)}$ 瞬时平滑；$\\|(\lambda I-A)^{-1}\\|\le\lambda^{-1}$ | 逆热方程 $k=20$ 误差放大 $7.2\times 10^6$ 倍；连卷七·第 1 章 Feller |
-| Rankine–Hugoniot 与熵解 | Rankine–Hugoniot / Kruzhkov | $s[u]=[f(u)]$；Kruzhkov $\eta_k=\|u-k\|$ 熵不等式导出 $L^1$ 压缩唯一性 | 仅 RH 允许膨胀激波；Godunov 格式收敛至唯一熵解（卷十·第 8 章） |  |
-| Crandall–Lions 粘性解 | Viscosity Solution | 在 $u-\varphi$ 局部极值点处用 $D\varphi$ 代 $Du$ 检验；双变量加倍证比较原理 | 淘汰程函方程倒尖角 $\|x\|-1$ 伪解；Hopf–Lax 连卷七·第 3 章控制 |  |
+| 热核与 Hille–Yosida 半群 | Heat Kernel \ | Hille–Yosida | $K_t=(4\pi t)^{-n/2}e^{-\|x\|^2/(4t)}$ 瞬时平滑；$\\|(\lambda I-A)^{-1}\\|\le\lambda^{-1}$ | 逆热方程 $k=20$ 误差放大 $7.2\times 10^6$ 倍；连卷七第 1 章 Feller |
+| Rankine–Hugoniot 与熵解 | Rankine–Hugoniot / Kruzhkov | $s[u]=[f(u)]$；Kruzhkov $\eta_k=\|u-k\|$ 熵不等式导出 $L^1$ 压缩唯一性 | 仅 RH 允许膨胀激波；Godunov 格式收敛至唯一熵解（卷十第 8 章） |  |
+| Crandall–Lions 粘性解 | Viscosity Solution | 在 $u-\varphi$ 局部极值点处用 $D\varphi$ 代 $Du$ 检验；双变量加倍证比较原理 | 淘汰程函方程倒尖角 $\|x\|-1$ 伪解；Hopf–Lax 连卷七第 3 章控制 |  |
 | ABP、K–S 与 Evans–Krylov | ABP / Krylov–Safonov / E–K | 上接触集 $L^n$ 界；非散度 $C^{0,\alpha}$ Harnack；凸凹 $F(D^2u)=0$ 的 $C^{2,\alpha}$ 正则 | 突破散度结构限制，奠定 HJB 与 Monge–Ampère 经典正则性 |  |
 | 障碍问题与自由边界 | Obstacle \ | Free Boundary | $\min(-\Delta u, u-\psi)=0$；变分不等式分出重合集与非重合集，交界为自由边界 $\Gamma$ | 跨界 $\Delta u$ 跳跃使最佳正则性封顶 $C^{1,1}_{\mathrm{loc}}$；对应美式期权 |
 | Strichartz 估计与 Leray–Hopf | Strichartz / Leray–Hopf | 可容许对 $\frac{2}{q}+\frac{n}{r}=\frac{n}{2}$ 混合时空估计；3D NS 全局能量弱解 | 分裂步长 Fourier 保模求解 NLS 孤子；3D NS 能量超临界 |  |
@@ -205,10 +205,10 @@
   
   
   
-**表 A.10：第六编核心术语与分析–数值速查表（第 19–22 章；原概率/鞅/随机分析术语已随正文迁至卷七·第 1–3 章）**
+**表 A.10：第六编核心术语与分析–数值速查表（第 19–22 章；原概率/鞅/随机分析术语已随正文迁至卷七第 1–3 章）**
 
   
-| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值镜像与反例提示 |
+| 中文术语 | English Term | 数学定义 / 关键定量核心 | 数值实验与反例提示 |
 | --- | --- | --- | --- |
 | Birkhoff 遍历与混合层级 | Ergodic / Mixing | $\frac{1}{N}\sum f\circ T^n\to\mathbb{E}[f\mid\mathcal{I}]$；强混合 $\Rightarrow$ 弱混合 $\Rightarrow$ 遍历 | 无理旋转遍历但不弱混合；Arnold 猫映射指数混合 |
 | KS 熵与 Ornstein 同构 | KS Entropy / Ornstein | $h_\mu(T)=\sup_{\mathcal{P}}\lim \frac{1}{n}H_\mu(\mathcal{P}_0^{n-1})$；Bernoulli 同构 $\iff h_\mu$ 相等 | Furstenberg 多重复现等价于 Szemerédi 定理 |

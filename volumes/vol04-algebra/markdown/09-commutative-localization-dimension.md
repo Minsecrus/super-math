@@ -39,7 +39,7 @@ $$
 
 **证明.** 唯一性：$\psi(1/s)\varphi(s) = \psi(1/s)\psi(s/1) = 1$，故 $\psi(1/s) = \varphi(s)^{-1}$，从而 $\psi(a/s) = \varphi(a)\varphi(s)^{-1}$。存在性：若 $u(at - bs) = 0$，则 $\varphi(u)\bigl(\varphi(a)\varphi(t) - \varphi(b)\varphi(s)\bigr) = 0$，而 $\varphi(u)$ 可逆，故 $\varphi(a)\varphi(s)^{-1} = \varphi(b)\varphi(t)^{-1}$，$\psi$ 良定义；保持加法与乘法可直接验证。 $\blacksquare$
 
-用范畴语言说，$\iota$ 是“$A$ 上使 $S$ 中元素都可逆的代数”所成范畴的始对象。在模的层次上，$S^{-1}A$-模恰是 $S$ 中每个元素都作用为自同构的 $A$-模，而 $M \mapsto S^{-1}M$ 是这一全子范畴的包含函子的左伴随（见卷一·第 6 章）。
+用范畴语言说，$\iota$ 是“$A$ 上使 $S$ 中元素都可逆的代数”所成范畴的始对象。在模的层次上，$S^{-1}A$-模恰是 $S$ 中每个元素都作用为自同构的 $A$-模，而 $M \mapsto S^{-1}M$ 是这一全子范畴的包含函子的左伴随（见卷一第 6 章）。
 
 > [!IMPORTANT] 命题 9.3（局部化的正合性）
 > (1) $S^{-1}M \cong S^{-1}A \otimes_A M$，对应为 $m/s \leftrightarrow (1/s) \otimes m$。
@@ -421,7 +421,7 @@ $$
 
 **证明要点.** 先证等特征情形中系数域 $k$ 给出满射与正则同构。设 ${\mathfrak{m}} = (a_1, \dots, a_n)$。由 $A$ 的完备性，每个形式幂级数 $\sum_\alpha c_\alpha x^\alpha \in k[\![x_1, \dots, x_n]\!]$ 的部分和在 $A$ 中构成 ${\mathfrak{m}}$-进 Cauchy 列，收敛到唯一元素，从而定义连续环同态 $\varphi \colon R \coloneqq k[\![x_1, \dots, x_n]\!] \to A$，$x_i \mapsto a_i$。因 $k \xrightarrow{\sim} \kappa$ 且 $a_i$ 生成 ${\mathfrak{m}}/{\mathfrak{m}}^2$，诱导的分次同态 $\operatorname{gr}_{(x)}(R) \to \operatorname{gr}_{\mathfrak{m}}(A)$ 在 $0$ 次与 $1$ 次为满射，从而在一切次数为满射。对任意 $b \in A$，逐阶取齐次提升 $f_j \in (x)^j \subseteq R$ 使 $b - \varphi(\sum_{j=0}^m f_j) \in {\mathfrak{m}}^{m+1}$，则 $f = \sum_{j \ge 0} f_j \in R$ 满足 $b - \varphi(f) \in \bigcap_m {\mathfrak{m}}^m = 0$（定理 9.47），故 $\varphi$ 为满射。若 $A$ 为 $d$ 维正则局部环，可取 $n = d$。此时 $R = k[\![x_1, \dots, x_d]\!]$ 是 $d$ 维整环（维数由下节定理 9.53 给出）；若 $\operatorname{ker} \varphi \neq 0$，则 $\dim A = \dim(R/\operatorname{ker} \varphi) < d$，矛盾，故 $\varphi$ 是同构。
 
-  系数域的存在性在 $\operatorname{char} \kappa = 0$ 时由 Zorn 引理与 Hensel 提升得到：取 $A$ 中极大子域 $k$（含 ${\mathbb{Q}}$）；若 $k \subsetneq \kappa$，任取 $\bar\alpha \in \kappa \setminus k$。若 $\bar\alpha$ 在 $k$ 上超越，任取提升 $\alpha \in A$，则 $k[\alpha]$ 的非零元不在 ${\mathfrak{m}}$ 中因而可逆，得更大子域 $k(\alpha)$，矛盾；若 $\bar\alpha$ 在 $k$ 上代数，其极小多项式 $f \in k[t]$ 在 $\operatorname{char} \kappa = 0$ 下可分，故 $f'(\bar\alpha) \neq 0$，由 Newton 迭代（卷六·第 1.3 节 Hensel 引理）可唯一提升为 $f$ 在 $A$ 中的根 $\alpha$，得更大子域 $k(\alpha)$，矛盾。等特征 $p > 0$ 与混合特征的情形需构造 $p$-基提升或 Cohen 环（完全剩余域情形由 $p$ 次幂序列的极限 $x \mapsto \lim_{r \to \infty} \tilde x_r^{p^r}$ 得到乘法代表元），细节从略；$C[\![x_1, \dots, x_n]\!]$ 的正则性来自 $p, x_1, \dots, x_n$ 为极大理想的极小生成元且个数等于维数 $n + 1$。 $\blacksquare$
+  系数域的存在性在 $\operatorname{char} \kappa = 0$ 时由 Zorn 引理与 Hensel 提升得到：取 $A$ 中极大子域 $k$（含 ${\mathbb{Q}}$）；若 $k \subsetneq \kappa$，任取 $\bar\alpha \in \kappa \setminus k$。若 $\bar\alpha$ 在 $k$ 上超越，任取提升 $\alpha \in A$，则 $k[\alpha]$ 的非零元不在 ${\mathfrak{m}}$ 中因而可逆，得更大子域 $k(\alpha)$，矛盾；若 $\bar\alpha$ 在 $k$ 上代数，其极小多项式 $f \in k[t]$ 在 $\operatorname{char} \kappa = 0$ 下可分，故 $f'(\bar\alpha) \neq 0$，由 Newton 迭代（卷六第 1.3 节 Hensel 引理）可唯一提升为 $f$ 在 $A$ 中的根 $\alpha$，得更大子域 $k(\alpha)$，矛盾。等特征 $p > 0$ 与混合特征的情形需构造 $p$-基提升或 Cohen 环（完全剩余域情形由 $p$ 次幂序列的极限 $x \mapsto \lim_{r \to \infty} \tilde x_r^{p^r}$ 得到乘法代表元），细节从略；$C[\![x_1, \dots, x_n]\!]$ 的正则性来自 $p, x_1, \dots, x_n$ 为极大理想的极小生成元且个数等于维数 $n + 1$。 $\blacksquare$
 
 ### 9.3.4 Hilbert–Samuel 函数与维数定理
 
@@ -464,7 +464,7 @@ $$
 
   (1) $A = k[x_1, \dots, x_n]_{(x)}$：$\ell(A/{\mathfrak{m}}^s)$ 等于次数小于 $s$ 的单项式个数 $\binom{s+n-1}{n}$，故 $d = n$、$e = 1$，$A$ 是正则局部环。(2) 对 $R = k[x,y]_{(x,y)}$ 与 $0 \neq f \in (x,y)$，设 $f$ 的最低次齐次部分 $f_*$ 的次数为 $e$。$\operatorname{gr}_{\mathfrak{m}}(R) = k[x,y]$ 是整环，故 $(f)$ 的首项理想由 $f_*$ 生成，$\operatorname{gr}_{\mathfrak{m}}(R/(f)) \cong k[x,y]/(f_*)$。对结点 $f = y^2 - x^2 - x^3$，$f_* = y^2 - x^2$，故 $B = R/(f)$ 满足 $\dim_k {\mathfrak{m}}^t B/{\mathfrak{m}}^{t+1}B = 2$（$t \ge 1$），$\ell(B/{\mathfrak{m}}^sB) = 2s - 1$，$d = 1$、$e(B) = 2$，而 $\dim_k {\mathfrak{m}} B/{\mathfrak{m}}^2B = 2 > 1$：原点是奇点。$\operatorname{char} k \neq 2$ 时 $f_* = (y - x)(y + x)$，重数 $2$ 对应过原点的两个分支。尖点的情形见习题 9.4。
 
-## 9.4 形式化与符号镜像
+## 9.4 形式化与符号计算
 
 ### 9.4.1 Lean 4：局部化、Noether 环与 Hilbert 基定理
 
@@ -472,7 +472,7 @@ Mathlib 中 `IsNoetherianRing R` 表示“$R$ 作为自身的模是 Noether 模�
 
 ——
 
-#### 数值与代码镜像：Lean 4：Hilbert 基定理与局部化的泛性质
+#### Lean 4：Hilbert 基定理与局部化的泛性质
 
 ```lean
 import Mathlib
@@ -514,7 +514,7 @@ example (R S : Type) [CommRing R] [CommRing S] (M : Submonoid R)
 
 ——
 
-#### 数值与代码镜像：SymPy：Hilbert 函数、维数与次数
+#### SymPy：Hilbert 函数、维数与次数
 
 ```python
 from itertools import combinations_with_replacement
@@ -554,10 +554,10 @@ report("twisted cubic", [x*z - y**2, y*w - z**2, x*w - y*z], (x, y, z, w))
 ——
 
 > [!NOTE] 分类不变量账本与跨章联系
-> - **理想的分解**：Noether 环中理想 $I$ 的 $\operatorname{Ass}_A(A/I)$（有限集）与孤立准素分支由 $I$ 唯一确定，嵌入分支不唯一（定理 9.19、定理 9.20）。在 Dedekind 整环中非零准素理想是素理想的幂，准素分解成为理想的唯一素分解（见卷六·第 1 章）。
+> - **理想的分解**：Noether 环中理想 $I$ 的 $\operatorname{Ass}_A(A/I)$（有限集）与孤立准素分支由 $I$ 唯一确定，嵌入分支不唯一（定理 9.19、定理 9.20）。在 Dedekind 整环中非零准素理想是素理想的幂，准素分解成为理想的唯一素分解（见卷六第 1 章）。
 > - **局部不变量**：Noether 局部环 $(A, {\mathfrak{m}}, \kappa)$ 的 $\dim A = d(A) = \delta(A)$、嵌入维数 $\dim_\kappa {\mathfrak{m}}/{\mathfrak{m}}^2$、重数 $e(A)$ 与整个 Hilbert–Samuel 多项式，在完备化下不变。$\dim A = \dim_\kappa {\mathfrak{m}}/{\mathfrak{m}}^2$ 刻画正则局部环，Cohen 结构定理将完备 Noether 局部环归结为完备正则局部环（等特征情形即形式幂级数环）的商；其同调刻画与深度、Cohen–Macaulay 性质见第 10 章。
 > - **整体不变量**：域上有限生成整环的维数等于超越次数，等于 Noether 正规化中多项式环的变量个数，也等于每条极大素理想链的长度；分次代数的 Hilbert 多项式记录维数、次数与算术亏格。
-> - **跨章接口**：局部化的泛性质是伴随函子的实例（卷一·第 6 章）；素谱、嵌入点与 Jacobson 性质的几何解释见第 11 章；Hilbert 函数与准素分解的算法基于 Gröbner 基（第 17 章）。正则点处 Krull 维数等于切空间维数 $\dim_\kappa ({\mathfrak{m}}/{\mathfrak{m}}^2)^\vee$，与光滑流形的维数概念相对应（卷五·第 1 章）。
+> - **跨章接口**：局部化的泛性质是伴随函子的实例（卷一第 6 章）；素谱、嵌入点与 Jacobson 性质的几何解释见第 11 章；Hilbert 函数与准素分解的算法基于 Gröbner 基（第 17 章）。正则点处 Krull 维数等于切空间维数 $\dim_\kappa ({\mathfrak{m}}/{\mathfrak{m}}^2)^\vee$，与光滑流形的维数概念相对应（卷五第 1 章）。
 
 ## 本章习题
 

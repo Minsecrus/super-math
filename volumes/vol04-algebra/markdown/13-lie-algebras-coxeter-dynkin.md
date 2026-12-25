@@ -369,7 +369,7 @@ Cartan 矩阵在同时重排行列的意义下与 $\Delta$ 的选取无关（不
 
 **证明要点.** 前三组关系来自 $\alpha_j(h_i)=\langle\alpha_j,\alpha_i^\vee\rangle=a_{ji}$ 与 $\alpha_i-\alpha_j\notin\Phi$。Serre 关系：$\alpha_j$ 处的 $\alpha_i$-根串有 $r=0$，由引理 13.32，$q=-a_{ji}$，故 $\alpha_j+(1-a_{ji})\alpha_i\notin\Phi$。生成性：对正根按高度归纳并用定理 13.33(5) 与定理 13.28(5)。存在性：先取不含 Serre 关系的李代数 $\tilde{\mathfrak{g}}$，证明其正、负部分是由 $e_i$、$f_i$ 生成的自由李代数（在 $f_i$ 生成的张量代数与 $U({\mathfrak{h}})$ 的张量积上构造 $\tilde{\mathfrak{g}}$ 的表示）；Serre 关系生成的理想只位于正负部分；商 ${\mathfrak{g}}(A)$ 中 $\operatorname{ad} e_i,\operatorname{ad} f_i$ 局部幂零，于是权集在 $W$ 下不变，非零权空间的权只能是根或 $0$，得有限维；连通性给出单性。唯一性：复半单李代数 ${\mathfrak{g}}$ 由上述 $e_i,f_i,h_i$ 生成且满足这些关系，故是 ${\mathfrak{g}}(A)$ 的商；两者维数都等于 $r+|\Phi|$，从而同构。 $\blacksquare$
 
-例如 ${\mathfrak{sl}}_3$ 中 $e_1=E_{12}$、$e_2=E_{23}$、$h_1=E_{11}-E_{22}$、$h_2=E_{22}-E_{33}$：$[e_1,e_2]=E_{13}\neq0$，而 $[e_1,[e_1,e_2]]=[E_{12},E_{13}]=0$，与 $1-a_{21}=2$ 吻合。复半单李代数的紧实形式及相应紧李群（如 $\mathfrak{su}(n)$ 与 $\mathrm{SU}(n)$、${\mathfrak{so}}(n)$ 与 $\mathrm{Spin}(n)$）留待第 14 章与卷五·第 15–16 章。
+例如 ${\mathfrak{sl}}_3$ 中 $e_1=E_{12}$、$e_2=E_{23}$、$h_1=E_{11}-E_{22}$、$h_2=E_{22}-E_{33}$：$[e_1,e_2]=E_{13}\neq0$，而 $[e_1,[e_1,e_2]]=[E_{12},E_{13}]=0$，与 $1-a_{21}=2$ 吻合。复半单李代数的紧实形式及相应紧李群（如 $\mathfrak{su}(n)$ 与 $\mathrm{SU}(n)$、${\mathfrak{so}}(n)$ 与 $\mathrm{Spin}(n)$）留待第 14 章与卷五第 15–16 章。
 
 ### 13.3.4 Coxeter 群、长度函数与交换条件
 
@@ -446,7 +446,7 @@ Cartan 矩阵在同时重排行列的意义下与 $\Delta$ 的选取无关（不
 
 #### 例 13.44（${\mathfrak{sl}}_n({\mathbb{R}})$ 与 $\mathrm{SL}_n({\mathbb{R}})$ 的分解）
 
-  在 ${\mathfrak{g}} = {\mathfrak{sl}}_n({\mathbb{R}})$ 上取 Cartan 对合 $\theta(X) = -X^{\mathsf T}$，则 $\mathfrak{k} = {\mathfrak{so}}(n)$（反对称阵），$\mathfrak{p}$ 为迹零对称阵；取 $\mathfrak{a}$ 为迹零实对角阵，$\mathfrak{n}$ 为严格上三角阵。相应的群分解 $\mathrm{SL}_n({\mathbb{R}}) = \mathrm{SO}(n) \cdot A \cdot N$ 正是线性代数中对可逆矩阵列向量作 Gram–Schmidt 正交化得到的 $QR$ 分解（将上三角阵拆为正对角阵与单位上三角阵之积）。特别地，当 $n = 2$ 时，$K = \mathrm{SO}(2)$，$G/K \cong \mathbb{H} = \{\tau \in {\mathbb{C}} : \operatorname{Im}\tau > 0\}$ 为上半平面；这一分解是第 14.3 节 $\mathrm{SL}_2({\mathbb{R}})$ 表示与卷六·第 3.2 节模形式分析的共同基础。
+  在 ${\mathfrak{g}} = {\mathfrak{sl}}_n({\mathbb{R}})$ 上取 Cartan 对合 $\theta(X) = -X^{\mathsf T}$，则 $\mathfrak{k} = {\mathfrak{so}}(n)$（反对称阵），$\mathfrak{p}$ 为迹零对称阵；取 $\mathfrak{a}$ 为迹零实对角阵，$\mathfrak{n}$ 为严格上三角阵。相应的群分解 $\mathrm{SL}_n({\mathbb{R}}) = \mathrm{SO}(n) \cdot A \cdot N$ 正是线性代数中对可逆矩阵列向量作 Gram–Schmidt 正交化得到的 $QR$ 分解（将上三角阵拆为正对角阵与单位上三角阵之积）。特别地，当 $n = 2$ 时，$K = \mathrm{SO}(2)$，$G/K \cong \mathbb{H} = \{\tau \in {\mathbb{C}} : \operatorname{Im}\tau > 0\}$ 为上半平面；这一分解是第 14.3 节 $\mathrm{SL}_2({\mathbb{R}})$ 表示与卷六第 3.2 节模形式分析的共同基础。
 
 ### 13.3.6 Kac–Moody 代数、仿射李代数与 Virasoro 代数
 
@@ -471,7 +471,7 @@ $$
 [x \otimes t^m, y \otimes t^n] = [x, y] \otimes t^{m+n} + m\,\delta_{m+n,0}\,(x, y)\,K
 $$
 
-  给出。$\widehat{{\mathfrak{g}}}$ 的 Cartan 子代数为 $\widehat{{\mathfrak{h}}} = {\mathfrak{h}} \oplus {\mathbb{C}} K \oplus {\mathbb{C}} d$，根系由实根 $\{\alpha + n\delta : \alpha \in \Phi, n \in {\mathbb{Z}}\}$ 与重数为 $\operatorname{rank}{\mathfrak{g}}$ 的虚根 $\{n\delta : n \in {\mathbb{Z}} \setminus \{0\}\}$ 组成（$\delta(d) = 1, \delta({\mathfrak{h}} \oplus {\mathbb{C}} K) = 0$），增补单根 $\alpha_0 = \delta - \theta$ 后恰对应仿射 Dynkin 图 $\tilde X_r$（如 $\widehat{{\mathfrak{sl}}}_2$ 对应 $\tilde A_1$，广义 Cartan 矩阵为 $\left(\begin{smallmatrix}2 & -2 \\ -2 & 2\end{smallmatrix}\right)$）。仿射 Weyl 群为 $W_{\mathrm{aff}} = W \ltimes Q^\vee$，Weyl–Kac 分母公式给出 Dedekind $\eta$ 函数的乘积展开与 Macdonald 恒等式（衔接卷六·第 3.2 节模形式）。
+  给出。$\widehat{{\mathfrak{g}}}$ 的 Cartan 子代数为 $\widehat{{\mathfrak{h}}} = {\mathfrak{h}} \oplus {\mathbb{C}} K \oplus {\mathbb{C}} d$，根系由实根 $\{\alpha + n\delta : \alpha \in \Phi, n \in {\mathbb{Z}}\}$ 与重数为 $\operatorname{rank}{\mathfrak{g}}$ 的虚根 $\{n\delta : n \in {\mathbb{Z}} \setminus \{0\}\}$ 组成（$\delta(d) = 1, \delta({\mathfrak{h}} \oplus {\mathbb{C}} K) = 0$），增补单根 $\alpha_0 = \delta - \theta$ 后恰对应仿射 Dynkin 图 $\tilde X_r$（如 $\widehat{{\mathfrak{sl}}}_2$ 对应 $\tilde A_1$，广义 Cartan 矩阵为 $\left(\begin{smallmatrix}2 & -2 \\ -2 & 2\end{smallmatrix}\right)$）。仿射 Weyl 群为 $W_{\mathrm{aff}} = W \ltimes Q^\vee$，Weyl–Kac 分母公式给出 Dedekind $\eta$ 函数的乘积展开与 Macdonald 恒等式（衔接卷六第 3.2 节模形式）。
 
 与环路代数密切伴生的是圆周微分同胚的无穷小对称代数。复环面 ${\mathbb{C}}^\times$ 上的多项式向量场构成 **Witt 代数** $\mathfrak{w} \coloneqq \operatorname{Der}({\mathbb{C}}[t, t^{-1}]) = \bigoplus_{n \in {\mathbb{Z}}} {\mathbb{C}} L_n$，其中 $L_n = -t^{n+1}\frac{d}{dt}$，满足 $[L_m, L_n] = (m - n)L_{m+n}$。可以计算 $H^2(\mathfrak{w}, {\mathbb{C}}) \cong {\mathbb{C}}$，其唯一的非平凡中心扩张即 **Virasoro 代数**（Virasoro algebra）：
 
@@ -485,7 +485,7 @@ $$
 
 在 $\widehat{{\mathfrak{g}}}$ 的非临界水平（中心元 $K$ 作用为纯量 $k \neq -h^\vee$，$h^\vee$ 为对偶 Coxeter 数）最高权表示上，**Sugawara 构造**由正规序二次表达式自然构造出 $\mathrm{Vir}$ 的作用，其中心荷（$c$ 的特征值）为 $c = k\dim{\mathfrak{g}}/(k + h^\vee)$；这一联系构成了二维共形场论与顶点算子代数的代数支柱。
 
-## 13.4 符号镜像：由 Cartan 矩阵生成根系与 Weyl 群
+## 13.4 符号计算：由 Cartan 矩阵生成根系与 Weyl 群
 
 ### 13.4.1 根串算法与 SymPy 实现
 
@@ -493,7 +493,7 @@ $$
 
 ——
 
-#### 数值与代码镜像：Python / SymPy：由 Cartan 矩阵生成正根并计算 Weyl 群阶
+#### Python / SymPy：由 Cartan 矩阵生成正根并计算 Weyl 群阶
 
 脚本采用本章约定 $a_{ij}=\langle\alpha_i,\alpha_j^\vee\rangle$ 与通行的顶点编号（$B_2$ 中 $\alpha_1$ 长，$G_2$ 中 $\alpha_1$ 短，$D_4$ 中心为 $2$，$E_8$ 为链 $1$–$3$–$4$–$5$–$6$–$7$–$8$ 并在 $4$ 处接 $2$），输出行列式、正根数、最高根系数、Weyl 群阶，并对秩不超过 $4$ 的情形用正则权轨道核对。
 
@@ -575,7 +575,7 @@ print("E8 chain", orbit_chain(cartan("E8")))
 
 ——
 
-#### 数值与代码镜像：Lean 4：在核心语言中验证 ${\mathfrak{sl}}_2$ 的结构常数
+#### Lean 4：在核心语言中验证 ${\mathfrak{sl}}_2$ 的结构常数
 
 为不依赖库的具体接口名，下面在 Lean 4 核心语言中自定义 $2\times2$ 整数矩阵、乘法与换位子，并以三条定理陈述 (13.1)。各定理的两边都是不含变量的闭项，证明思路是让 `decide` 借助派生的可判定相等性对两边逐分量求值比较。
 
@@ -619,7 +619,7 @@ theorem sl2_ef : br sl2E sl2F = sl2H := by decide
 > - **可解部分、上同调与推广**：一般李代数由 Levi 分解约化为根基、Levi 子代数及其作用；Chevalley–Eilenberg 上同调与 Whitehead 第一、第二引理（$H^1 = H^2 = 0$）统一刻画 Weyl 完全可约性与 Levi 分裂，而 $H^2$ 的非零类导出仿射 Kac–Moody 代数 $\widehat{\mathfrak{g}}$ 与 Virasoro 代数的中心扩张；实半单李代数则由 Cartan 分解 ${\mathfrak{g}} = \mathfrak{k} \oplus \mathfrak{p}$ 与 Iwasawa 分解 $G = KAN$ 掌控。
 > - **ADE 的再现**：单边 Dynkin 图 $A_n,D_n,E_6,E_7,E_8$ 同时分类有限表示型箭图（第 4.2 节 Gabriel 定理，不可分解表示对应正根），其判据是同一个二次型的正定性。
 > - **长度函数的去向**：$\ell(w)$ 给出 $\mathrm{GL}_n$ 的 Bruhat 分解计数 $|\mathrm{GL}_n({\mathbb{F}}_q)|=|B|\sum_{w\in S_n}q^{\ell(w)}$（第 15.1 节）；Coxeter 展示的二次形变给出 Hecke 代数，Serre 关系的 $q$-形变给出量子群 $U_q({\mathfrak{g}})$（第 15.3 节）。
-> - **几何与物理接口**：Casimir 元在 $U({\mathfrak{g}})$ 中居中心（第 14.2 节），紧李群 $\mathrm{SU}(n)$、$\mathrm{Spin}(n)$ 作为规范群与旋量结构出现于卷五·第 15–16 章；$B_n,D_n$ 的旋量表示来自 Clifford 代数（第 1.3 节）。
+> - **几何与物理接口**：Casimir 元在 $U({\mathfrak{g}})$ 中居中心（第 14.2 节），紧李群 $\mathrm{SU}(n)$、$\mathrm{Spin}(n)$ 作为规范群与旋量结构出现于卷五第 15–16 章；$B_n,D_n$ 的旋量表示来自 Clifford 代数（第 1.3 节）。
 
 ## 本章习题
 

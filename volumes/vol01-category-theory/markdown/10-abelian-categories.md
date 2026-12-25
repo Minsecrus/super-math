@@ -317,7 +317,7 @@ $$
 判定一个对象是否为内射对象，理论上需检验**所有**单态射 $A \hookrightarrow B$ 的延拓性；Baer 判准将其大幅约简为仅需检验生成元 $G$（在 $\mathbf{Mod}_R$ 中即左理想 $I \subseteq R$）的子对象。
 
 > [!IMPORTANT] 命题 10.17（Baer 判准（模范畴与 Grothendieck 范畴版））
-> 1. **模范畴版**：左 $R$-模 $E \in \mathbf{Mod}_R$ 是内射模，**当且仅当**对 $R$ 的每个左理想 $I \subseteq R$，任意 $R$-模同态 $\varphi : I \to E$ 都可延拓为同态 $\tilde{\varphi} : R \to E$（亦见卷四·第 5 章）。特别地，当 $R$ 为主理想整环（如 $R = \mathbb{Z}$）时，$E$ 是内射模当且仅当 $E$ 是**可除模**（对一切非零 $r \in R$ 与 $e \in E$ 存在 $x \in E$ 使 $rx = e$），由此立知 $\mathbb{Q}$ 与 $\mathbb{Q}/\mathbb{Z}$ 都是内射 $\mathbb{Z}$-模。
+> 1. **模范畴版**：左 $R$-模 $E \in \mathbf{Mod}_R$ 是内射模，**当且仅当**对 $R$ 的每个左理想 $I \subseteq R$，任意 $R$-模同态 $\varphi : I \to E$ 都可延拓为同态 $\tilde{\varphi} : R \to E$（亦见卷四第 5 章）。特别地，当 $R$ 为主理想整环（如 $R = \mathbb{Z}$）时，$E$ 是内射模当且仅当 $E$ 是**可除模**（对一切非零 $r \in R$ 与 $e \in E$ 存在 $x \in E$ 使 $rx = e$），由此立知 $\mathbb{Q}$ 与 $\mathbb{Q}/\mathbb{Z}$ 都是内射 $\mathbb{Z}$-模。
 > 2. **Grothendieck 范畴版**：设 $\mathcal{A}$ 为带生成元 $G$ 的 Grothendieck 阿贝尔范畴。则对象 $E \in \mathcal{A}$ 为内射对象，当且仅当对 $G$ 的每个子对象 $U \hookrightarrow G$，任意态射 $U \to E$ 皆可延拓至 $G \to E$。
 
 **证明.** 必要性平凡。证 (2) 的充分性（取 $\mathcal{A} = \mathbf{Mod}_R,\, G = R$ 即得 (1)）：设 $A \hookrightarrow B$ 为任意单态射，$f : A \to E$ 为任意态射。考察由子对象 $A \subseteq A' \subseteq B$ 与延拓 $f' : A' \to E$（满足 $f'|_A = f$）构成的偏序集 $\mathcal{P}$。对 $\mathcal{P}$ 中任意全序链 $\{(A_\alpha, f_\alpha)\}$，由 (AB5) 知并集 $A' = \sum_\alpha A_\alpha = \operatorname{colim}_\alpha A_\alpha \hookrightarrow B$ 仍是子对象且 $(f_\alpha)$ 唯一粘合为 $f' : A' \to E$。由 Zorn 引理取极大元 $(M, g)$，断言 $M = B$。若 $M \subsetneq B$，因 $G$ 是生成元，存在态射 $u : G \to B$ 使 $\operatorname{im}(u) \not\subseteq M$。令 $U \coloneqq u^{-1}(M) = G \times_B M \hookrightarrow G$，由假设态射 $g \circ (u|_U) : U \to E$ 可延拓为 $h : G \to E$。由于 $M + \operatorname{im}(u) \cong (M \oplus G)/\operatorname{ker}((i_M, u))$，且在拉回核 $\operatorname{ker}((i_M, u)) \cong U$（以 $(u|_U, -j_U)$ 嵌入 $M \oplus G$）上满足 $g \circ (u|_U) - h|_U = 0$，态射对 $(g, h)$ 诱导良定义延拓 $\tilde{g} : M + \operatorname{im}(u) \to E$，与 $(M, g)$ 的极大性矛盾。故 $M = B$，$E$ 内射。 $\blacksquare$
@@ -474,7 +474,7 @@ $$
 
 ——
 
-#### 代码与类型镜像：加性结构、线性映射与有限链复形同调的计算实现
+#### 加性结构、线性映射与有限链复形同调的计算实现
 
 尽管编程语言中的通用类型范畴 $\mathbf{Hask}$ 并非加性范畴，但我们完全可以在其中精确建模**有限维向量空间范畴 $\mathbf{FdVect}_\mathbb{Q}$ 及其链复形 $\mathbf{Ch}(\mathbf{FdVect}_\mathbb{Q})$**：对象是维度 $n$，态射是矩阵，直和是块对角矩阵，而同调维数（Betti 数 $b_k = \dim H_k = \dim\operatorname{ker}(d_k) - \dim\operatorname{im}(d_{k+1})$）可通过有理数域上的高斯消元秩公式精确计算，从而用程序直接算出几何形状在各维度的空洞个数。
 
@@ -575,4 +575,4 @@ const hollowTriangle: ChainComplex = {
 3. **10.3** **[进阶]**  **为什么群范畴 $\mathbf{Grp}$ 不是阿贝尔范畴？** 证明：(1) $\mathbf{Grp}$ 中存在零对象、所有核与余核（提示：态射 $f : G \to H$ 的余核是 $H$ 商去 $f(G)$ 在 $H$ 中生成的正规闭包）；(2) 在 $\mathbf{Grp}$ 中并非每个单态射都是某个群同态的核（提示：考察非正规子群的嵌入 $S_2 \hookrightarrow S_3$）。
 4. **10.4** **[进阶]**  **显式计算 $\operatorname{Tor}$ 与 $\operatorname{Ext}$**：对正整数 $m, n$，利用 $\mathbb{Z}/m\mathbb{Z}$ 在 $\mathbb{Z}$ 上的投射分解 $0 \to \mathbb{Z} \xrightarrow{\cdot m} \mathbb{Z} \to \mathbb{Z}/m\mathbb{Z} \to 0$，计算所有次数 $i \ge 0$ 的 $\operatorname{Tor}_i^\mathbb{Z}(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z})$ 与 $\operatorname{Ext}_\mathbb{Z}^i(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z})$，并验证当 $i \ge 2$ 时两者皆为零。
 5. **10.5** **[挑战]**  **同调长正合列证明的完整细节**：在定理 10.24 的证明中，给出短正合列 $0 \to A_\bullet \to B_\bullet \to C_\bullet \to 0$ 后，请严格证明辅助图中的上下两行 $A_n/\operatorname{im}(d_{n+1}^A) \to B_n/\operatorname{im}(d_{n+1}^B) \to C_n/\operatorname{im}(d_{n+1}^C) \to 0$ 与 $0 \to \operatorname{ker}(d_{n-1}^A) \to \operatorname{ker}(d_{n-1}^B) \to \operatorname{ker}(d_{n-1}^C)$ 都是正合列，从而使蛇引理的适用前提完全闭合。
-6. **10.6** **[编程]**  **编程验证二维球面的同调（$S^2$）**：基于本章代码镜像中的 Haskell 或 TypeScript 链复形结构，构造空心四面体表面（4 个顶点、6 条定向边、4 个定向三角形面）的边界矩阵 $d_1, d_2$，编程验证 $d_1 \circ d_2 = 0$，并计算其 Betti 数 $(b_0, b_1, b_2)$，确认输出为 $(1, 0, 1)$（对应 1 个连通分支、0 个一维环洞、1 个二维空腔）。
+6. **10.6** **[编程]**  **编程验证二维球面的同调（$S^2$）**：基于本章代码中的 Haskell 或 TypeScript 链复形结构，构造空心四面体表面（4 个顶点、6 条定向边、4 个定向三角形面）的边界矩阵 $d_1, d_2$，编程验证 $d_1 \circ d_2 = 0$，并计算其 Betti 数 $(b_0, b_1, b_2)$，确认输出为 $(1, 0, 1)$（对应 1 个连通分支、0 个一维环洞、1 个二维空腔）。

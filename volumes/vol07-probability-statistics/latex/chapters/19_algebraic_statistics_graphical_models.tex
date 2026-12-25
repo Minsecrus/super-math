@@ -6,7 +6,7 @@
 \begin{intuition}[用交换代数、环面理想与奇点消解刻画统计模型]
 经典参数统计推断（第~5 章）依托两条隐含假设：参数空间局部同胚于欧氏开集，且真值处 Fisher 信息阵严格正定。一旦进入高维列联表、条件独立图模型、隐变量混合、低秩矩阵分解与神经网络，这两条前提同时动摇：模型不再是光滑流形，而是由多项式方程与不等式截出的实半代数集；参数对称性与节点退化导致 Fisher 信息阵奇异，经典极大似然渐近正态性与 AIC/BIC 复杂度惩罚不再成立。
 
-本章将第~5--6 章、第~15 章的概率统计主线与卷四·第~9、17 章的交换代数及计算代数几何工具汇合，循三条轴线展开：
+本章将第~5--6 章、第~15 章的概率统计主线与卷四第~9、17 章的交换代数及计算代数几何工具汇合，循三条轴线展开：
 \begin{enumerate}
   \item \textbf{离散指数族、环面簇与 Markov 基}：将对数线性模型识别为设计矩阵 $A$ 生成的环面簇，以凸对偶证明 Birch 极大似然存在唯一性定理，刻画最大似然度（ML degree），并完整证明连接离散条件采样与交换代数的 Diaconis--Sturmfels 基本定理；
   \item \textbf{图模型条件独立性与潜变量可识别性}：以 M\"obius 反演证明无向图 Hammersley--Clifford 定理，借条件独立理想的准素分解揭示隐含约束与奇异点集，建立高斯精度阵零结构、潜变量消元理想、系统发育压平秩不变量与 Kruskal 张量唯一性；
@@ -116,7 +116,7 @@ Birch 定理给出的是实单纯形内的唯一正实解，但若改以代数�
 $\epsilon_k = -1$ 时同理差一负号仍属 $J_{\mathcal{B}}$。沿路径裂项求和得 $p^u - p^w = -\sum_{k=1}^L (p^{u^{(k)}} - p^{u^{(k-1)}}) \in J_{\mathcal{B}}$，证毕。
 \end{proof}
 
-依据 Hilbert 基定理（卷四·第~9 章），环面理想 $I_A$ 必有限生成，从而任意离散对数线性模型均存在有限 Markov 基，且可借助卷四·第~17 章的 Gr\"obner 基消元算法（在 $\K[t_1,\dots,t_d,p_1,\dots,p_m]$ 中消去辅助变元 $t$）自动求出。
+依据 Hilbert 基定理（卷四第~9 章），环面理想 $I_A$ 必有限生成，从而任意离散对数线性模型均存在有限 Markov 基，且可借助卷四第~17 章的 Gr\"obner 基消元算法（在 $\K[t_1,\dots,t_d,p_1,\dots,p_m]$ 中消去辅助变元 $t$）自动求出。
 
 \begin{remark}[整数核格基与 Markov 基的本质区别]\label{rem:ch19-algstat-lattice-vs-markov}
 仅找到 $\ker_\Z(A)$ 的一组 $\Z$-格基并不足以保证纤维连通。例如三次有理正规曲线对应的 $2\times 4$ 矩阵 $A = \bigl(\begin{smallmatrix}1&1&1&1\\0&1&2&3\end{smallmatrix}\bigr)$，其整数核 $\ker_\Z(A)$ 由 $v_1=(1,-2,1,0)$ 与 $v_2=(0,1,-2,1)$ 生成；然而在纤维 $b=(2,3)^T$ 中仅含两张表 $(1,0,0,1)$ 与 $(0,1,1,0)$，任一表加上 $\pm v_1, \pm v_2$ 均产生负分量。代数根源在于格基仅在 Laurent 环 $\K[p^{\pm 1}]$ 中生成理想（如 $p_2(p_0 p_3 - p_1 p_2) = p_3(p_0 p_2 - p_1^2) + p_1(p_1 p_3 - p_2^2)$ 须除以单项式 $p_2$），而禁止负频数要求理想生成必须在多项式环 $\K[p]$ 内完成，因而必须补入 $v_1+v_2=(1,-1,-1,1)$ 对应的二次二项式 $p_0 p_3 - p_1 p_2$。
@@ -131,7 +131,7 @@ $\epsilon_k = -1$ 时同理差一负号仍属 $J_{\mathcal{B}}$。沿路径裂�
   \]
   生成 $I_A$。任何单切片平面 $2\times 2$ 移动（如 $k=0$ 层的 $p_{000}p_{110}-p_{010}p_{100}$）都会破坏 $u_{ij+}$ 边缘和，故无法在纤维内行走；唯有 $4$ 阶循环移动 $\pm v^*$ 连通一切纤维。
   \item \textbf{最大似然度 $\mathrm{MLdeg} = 3$}：固定全部二维边缘和后，$p_{ijk}$ 仅余一维自由度 $p_{ijk} = m_{ijk} + (-1)^{i+j+k} x$，代入 $I_A$ 的四次方程时首项 $x^4$ 精确抵消，余下系数为 $N = \sum u_{ijk}\neq 0$ 的三次方程，故 $\mathrm{MLdeg} = 3$，MLE 无有理封闭解。
-  \item \textbf{全正边缘和下的 Birch 边界失效}：取列联表 $u_{000}=u_{111}=0$、其余 $6$ 格全为 $1$（总样本量 $N=6$）。尽管全部 $12$ 个二维边缘和均严格为正（取值 $1$ 或 $2$），对任意 $p\in\Delta_7$ 恒有线性恒等式
+  \item \textbf{全正边缘和下的 Birch 边界失效}：取列联表 $u_{000}=u_{111}=0$、其余 $6$ 格全为 $1$（总样本量 $N=6$）。尽管全部 $12$ 个二维边缘和均严格为正（取值 $1$ 或 $2$），但对任意 $p\in\Delta_7$ 恒有线性恒等式
   \begin{equation}\label{eq:ch19-algstat-222-facet}
     (p_{00+}+p_{0+0}+p_{+00}) + (p_{11+}+p_{1+1}+p_{+11}) - 1 = 2p_{000} + 2p_{111} \ge 0.
   \end{equation}
@@ -185,7 +185,7 @@ $(2)\Rightarrow(3)$：固定参考状态 $x^* = (x_v^*)_{v\in V}\in\mathcal{X}$�
 于是每一项对数均为 $0$，即 $\phi_S(x) \equiv 0$。将剩余所有团对应的 $\exp(\phi_S(x))$ 各自归入一个包含 $S$ 的极大团 $C\in\mathcal{C}(G)$（并将常数 $p(x^*)$ 吸收进任一团因子），即得正团因子分解。
 \end{proof}
 
-若放弃严格正性条件 $p>0$，Hammersley--Clifford 定理不再成立，此时条件独立理想 $I_{\mathcal{C}}$ 的\term{准素分解}（primary decomposition，卷四·第~9 章）不仅分离出主图模型分支与边界退化分支，还能揭示纯概率推理容易忽略的非直觉隐含约束与模型奇异点。
+若放弃严格正性条件 $p>0$，Hammersley--Clifford 定理不再成立，此时条件独立理想 $I_{\mathcal{C}}$ 的\term{准素分解}（primary decomposition，卷四第~9 章）不仅分离出主图模型分支与边界退化分支，还能揭示纯概率推理容易忽略的非直觉隐含约束与模型奇异点。
 
 \begin{proposition}[高斯图模型的偏相关与逆协方差阵零结构]\label{prop:ch19-algstat-ggm}\idxtarget{idx:ch19-algstat-gaussian-gm}
 设 $X = (X_1,\dots,X_p)^T\sim\mathcal{N}_p(\mu,\Sigma)$ 且协方差阵 $\Sigma\succ 0$，记精度矩阵（逆协方差阵）$\Theta \coloneqq \Sigma^{-1} = (\theta_{ij})$。则：
@@ -237,7 +237,7 @@ $(2)\Rightarrow(3)$：固定参考状态 $x^* = (x_v^*)_{v\in V}\in\mathcal{X}$�
 
 \begin{proposition}[潜变量消元理想与系统发育压平秩不变量]\label{prop:ch19-algstat-latent-elim}
 \begin{enumerate}
-  \item \textbf{消元理想}：设离散向量 $(X_O, X_H)$ 的完整模型不变量理想为 $I\subseteq\R[p_{x_O, x_H}]$，引入观测概率变元 $q_{x_O}$ 并构造理想 $J \coloneqq I + \bigl\langle q_{x_O} - \sum_{x_H} p_{x_O, x_H} \bigr\rangle$，则消元理想 $J\cap\R[q_{x_O}]$ 给出边缘观测模型的全体多项式不变量（可用卷四·第~17 章 Gr\"obner 基计算；高斯情形直接取 $I\cap\R[\mu_O,\Sigma_{OO}]$）。
+  \item \textbf{消元理想}：设离散向量 $(X_O, X_H)$ 的完整模型不变量理想为 $I\subseteq\R[p_{x_O, x_H}]$，引入观测概率变元 $q_{x_O}$ 并构造理想 $J \coloneqq I + \bigl\langle q_{x_O} - \sum_{x_H} p_{x_O, x_H} \bigr\rangle$，则消元理想 $J\cap\R[q_{x_O}]$ 给出边缘观测模型的全体多项式不变量（可用卷四第~17 章 Gr\"obner 基计算；高斯情形直接取 $I\cap\R[\mu_O,\Sigma_{OO}]$）。
   \item \textbf{系统发育树压平秩定理（Allman--Rhodes）}：设 $T$ 为带叶子集合 $L$ 的系统发育树，所有内部节点对应取值于 $[k]$ 的隐藏 Markov 状态，沿有向边按转移矩阵演化。对 $T$ 的任意内部边 $e$ 诱导的叶子二划分 $L = A\sqcup B$，将观测联合概率张量 $P\in\R^{\prod_{v\in L} m_v}$ 按 $A$ 指标为行、$B$ 指标为列展开成\term{压平矩阵}（flattening matrix）$\mathrm{Flat}_{A\mid B}(P)$，则必有
   \begin{equation}\label{eq:ch19-algstat-flattening}
     \rank\bigl(\mathrm{Flat}_{A\mid B}(P)\bigr) \le k,
@@ -272,7 +272,7 @@ $(2)\Rightarrow(3)$：固定参考状态 $x^* = (x_v^*)_{v\in V}\in\mathcal{X}$�
 从观测分布反推潜变量参数是否唯一（可识别性）时，二元观测矩阵分解 $P = M^{(1)}\diag(\pi)(M^{(2)})^T$ 因任意可逆变换 $M^{(1)}R, M^{(2)}R^{-T}$ 而严重不可识别；但一旦将观测视图增至三个（如三步隐 Markov 链或三星形混合树），高阶张量分解的刚性立即恢复全局可识别性。
 
 \begin{theorem}[Kruskal 张量唯一分解定理与潜变量可识别性]\label{thm:ch19-algstat-kruskal}\idxtarget{idx:ch19-algstat-kruskal-uniqueness}
-对矩阵 $M\in\R^{m\times r}$，定义其\term{Kruskal 秩}（Kruskal rank）$k_M$ 为最大整数 $k$，使 $M$ 的任意 $k$ 列线性无关。设三阶张量（衔接卷十·第~4 章张量 CP 分解）
+对矩阵 $M\in\R^{m\times r}$，定义其\term{Kruskal 秩}（Kruskal rank）$k_M$ 为最大整数 $k$，使 $M$ 的任意 $k$ 列线性无关。设三阶张量（衔接卷十第~4 章张量 CP 分解）
 \[
   \mathcal{T} = \sum_{s=1}^r a_s \otimes b_s \otimes c_s \in \R^{m_1\times m_2\times m_3},
 \]
@@ -421,7 +421,7 @@ $(2)\Rightarrow(3)$：固定参考状态 $x^* = (x_v^*)_{v\in V}\in\mathcal{X}$�
 \end{pitfall}
 
 % ----------------------------------------------------------------------------
-\section{计算镜像：环面纤维连通性与奇异自由能标度}\label{sec:ch19-algstat-code}
+\section{数值实验：环面纤维连通性与奇异自由能标度}\label{sec:ch19-algstat-code}
 % ----------------------------------------------------------------------------
 
 本节编写自包含 Python 程序（调用 SymPy、NumPy 与 NetworkX）分两部分验证本章核心代数与奇异学习结论：
@@ -576,9 +576,9 @@ LowRank RLCT: est=1.0211 (exact=1.0000, d/2=2.50)
 \begin{masterbox}[多维视角与跨卷贯通：交换代数、图结构与深度学习奇异几何]
 本章作为全卷收束，将概率统计、交换代数与计算理论三条主线贯通于同一几何视野：
 \begin{enumerate}
-  \item \textbf{交换代数与组合几何接口}：环面理想、准素分解与消元理想直接调用卷四·第~9 章（局部化与准素分解）与卷四·第~17 章（Gr\"obner 基与计算代数几何）；Birch 定理把第~5 章指数族的 Legendre--Bregman 凸对偶（卷十·第~11 章）推广为边缘多面体面格上的边界极大似然分类。
-  \item \textbf{因果推断与高阶张量接口}：无向图 Hammersley--Clifford 定理与 DAG 条件独立理想直接衔接第~15 章结构因果模型与 $d$-分离；Kruskal 张量唯一性（衔接卷十·第~4 章张量低秩分解）打破了矩阵因子分解的旋转不可识别瓶颈，成为潜变量谱估计与系统发育树重构的核心基石。
-  \item \textbf{统计学习与深度学习接口}：Watanabe 奇异学习理论回应了第~6 章经典一致收敛与维数计数在过参数化模型上的局限，以 Hironaka 奇点消解与 RLCT 解释为何深层网络在大量冗余权重下仍具低有效复杂度，并为卷十·第~15 章局部 MCMC 采样与卷十·第~17 章深度学习相变及发展可解释性提供严密的贝叶斯几何语言。
+  \item \textbf{交换代数与组合几何接口}：环面理想、准素分解与消元理想直接调用卷四第~9 章（局部化与准素分解）与卷四第~17 章（Gr\"obner 基与计算代数几何）；Birch 定理把第~5 章指数族的 Legendre--Bregman 凸对偶（卷十第~11 章）推广为边缘多面体面格上的边界极大似然分类。
+  \item \textbf{因果推断与高阶张量接口}：无向图 Hammersley--Clifford 定理与 DAG 条件独立理想直接衔接第~15 章结构因果模型与 $d$-分离；Kruskal 张量唯一性（衔接卷十第~4 章张量低秩分解）打破了矩阵因子分解的旋转不可识别瓶颈，成为潜变量谱估计与系统发育树重构的核心基石。
+  \item \textbf{统计学习与深度学习接口}：Watanabe 奇异学习理论回应了第~6 章经典一致收敛与维数计数在过参数化模型上的局限，以 Hironaka 奇点消解与 RLCT 解释为何深层网络在大量冗余权重下仍具低有效复杂度，并为卷十第~15 章局部 MCMC 采样与卷十第~17 章深度学习相变及发展可解释性提供严密的贝叶斯几何语言。
 \end{enumerate}
 \end{masterbox}
 

@@ -5,7 +5,7 @@
 >
 > - **伪全纯曲线与 Gromov 紧性**：借助与辛形式 $\omega$ 相容的近复结构 $J$，Cauchy–Riemann 方程 $\bar{\partial}_J u = 0$ 的解满足“Dirichlet 能量等于辛面积”恒等式；结合椭圆正则性、单调性引理与奇点移去定理，一致能量有界的曲线序列在 Gromov 拓扑下仅通过球面或圆盘气泡退化而紧致化。
 > - **Hamiltonian 与 Lagrangian Floer 同调**：在可缩环路空间或两条横截 Lagrangian 子流形的路径空间上，辛作用泛函的 $L^2$-负梯度流恰为带微扰伪全纯圆柱或条带方程。Hamiltonian 情形（半正流形）中球面气泡具余维 $\ge 2$，不破坏 $\partial^2 = 0$，经 PSS 同构得出 $HF^*(M, H) \cong QH^*(M)$ 与 Arnold 猜想；Lagrangian 情形中余维 $1$ 圆盘气泡生成曲率障碍 $\mathfrak{m}_0$，须引入弱无障碍条件或 FOOO 边界形变消去障碍。
-> - **Fukaya $A_\infty$-范畴与正合三角**：计数带面积权重 $T^{\omega(u)}$ 的刚性伪全纯 $(k+1)$-边形得到高阶运算 $\mu^k$，Stasheff 结合多面体边界分解自动给出 $A_\infty$-关系（呼应卷一·第 14、17 章与卷四·第 16、20 章）；经扭曲复形与映射锥可将拉格朗日球面 Dehn 扭转表达为精确三角。在二维辛环面 ${\mathbb{T}}^2$ 上，乘积 $\mu^2$ 显式给出带特征的 Jacobi $\theta$-函数，直接通往卷八·第 19 章同调镜像对称。
+> - **Fukaya $A_\infty$-范畴与正合三角**：计数带面积权重 $T^{\omega(u)}$ 的刚性伪全纯 $(k+1)$-边形得到高阶运算 $\mu^k$，Stasheff 结合多面体边界分解自动给出 $A_\infty$-关系（呼应卷一第 14、17 章与卷四第 16、20 章）；经扭曲复形与映射锥可将拉格朗日球面 Dehn 扭转表达为精确三角。在二维辛环面 ${\mathbb{T}}^2$ 上，乘积 $\mu^2$ 显式给出带特征的 Jacobi $\theta$-函数，直接通往卷八第 19 章同调镜像对称。
 
 ## 21.1 伪全纯曲线、能量恒等式与 Gromov 紧性
 
@@ -83,13 +83,13 @@ $$
 >       \sum_\alpha [u_{\infty, \alpha}] = [u_\nu].
 > $$
 
-**证明要点.** **(1)** 方程 $\partial_s u + J(u)\partial_t u = 0$ 的主符号恰为标准 Cauchy–Riemann 算子（椭圆，回调卷三·第 16 章）；因 $p > 2$ 时 $W^{1,p}$ 在二维为 Banach 代数，$J(u) \in W^{1,p}$ 保证对微分作自举（bootstrapping）迭代提升至 $W^{k, p}$ 对一切 $k \ge 1$，由 Sobolev 嵌入即得 $C^\infty$。
+**证明要点.** **(1)** 方程 $\partial_s u + J(u)\partial_t u = 0$ 的主符号恰为标准 Cauchy–Riemann 算子（椭圆，回调卷三第 16 章）；因 $p > 2$ 时 $W^{1,p}$ 在二维为 Banach 代数，$J(u) \in W^{1,p}$ 保证对微分作自举（bootstrapping）迭代提升至 $W^{k, p}$ 对一切 $k \ge 1$，由 Sobolev 嵌入即得 $C^\infty$。
 
   **(2)** 改用圆柱坐标 $z = e^{-(s+it)}$（$s \in [0, \infty)$），有限能量等价于 $\int_0^\infty \int_{S^1} |\partial_s u|^2\,\mathrm{d} t\,\mathrm{d} s < \infty$。结合 $\varepsilon$-正则性估计（能量小于某阈值 $\varepsilon_0$ 的球上导数一致受控于 $C\sqrt{E}$），当 $s \to \infty$ 时尾部能量趋零迫使 $|\partial_s u(s, t)| \le C \sqrt{E([s-1, s+1]\times S^1)} \to 0$，由等周不等式推出指数衰减 $|\mathrm{d} u(s, t)| \le C e^{-\delta s}$（$\delta \in (0, 1)$），转回圆盘坐标即得 $u \in W^{1, p}(\mathbb{D})$（$p > 2$），再调用 (1) 得原点光滑。
 
-  **(3)** 若 $|\mathrm{d} u_\nu|$ 一致有界，由 Arzelà–Ascoli 定理（卷三·第 2 章）与椭圆先验估计立得 $C^\infty$ 收敛子列。若 $M_\nu \coloneqq \sup_{\Sigma_\nu} |\mathrm{d} u_\nu| = |\mathrm{d} u_\nu(z_\nu)| \to \infty$，在爆破点 $z_\nu$ 按尺度 $\varepsilon_\nu = M_\nu^{-1} \to 0$ 作重标度 $\tilde u_\nu(w) \coloneqq u_\nu(z_\nu + \varepsilon_\nu w)$（若 $z_\nu$ 到边界距离 $d_\nu$ 满足 $d_\nu/\varepsilon_\nu \to \infty$ 则定义域扩充为 ${\mathbb{C}}$，若 $d_\nu/\varepsilon_\nu$ 有界则扩充为上半平面 $\mathbb{H}_+$）。重标度后 $|\mathrm{d} \tilde u_\nu| \le 1$、$|\mathrm{d} \tilde u_\nu(0)| = 1$ 且因能量共形不变而保持 $E(\tilde u_\nu) \le E_0$。抽取紧致一致收敛极限 $\tilde u : {\mathbb{C}} \to M$（或 $\mathbb{H}_+ \to (M, L)$），其非常值（$|\mathrm{d} \tilde u(0)| = 1$）且有限能量；由 (2) 移去无穷远奇点即得非常值 $J$-全纯球面（$S^2 = {\mathbb{C}} \cup \{\infty\}$）或圆盘（$\mathbb{D} \cong \mathbb{H}_+ \cup \{\infty\}$）。由引理 21.3，每个气泡至少带走能量 $\hbar > 0$，故爆破过程至多迭代 $\lfloor E_0/\hbar \rfloor$ 次即终止。同时若定义域共形类退化（颈部拉长），有限能量与指数衰减确保相邻分支在节点处连续拼接并守恒总能量与同调类。 $\blacksquare$
+  **(3)** 若 $|\mathrm{d} u_\nu|$ 一致有界，由 Arzelà–Ascoli 定理（卷三第 2 章）与椭圆先验估计立得 $C^\infty$ 收敛子列。若 $M_\nu \coloneqq \sup_{\Sigma_\nu} |\mathrm{d} u_\nu| = |\mathrm{d} u_\nu(z_\nu)| \to \infty$，在爆破点 $z_\nu$ 按尺度 $\varepsilon_\nu = M_\nu^{-1} \to 0$ 作重标度 $\tilde u_\nu(w) \coloneqq u_\nu(z_\nu + \varepsilon_\nu w)$（若 $z_\nu$ 到边界距离 $d_\nu$ 满足 $d_\nu/\varepsilon_\nu \to \infty$ 则定义域扩充为 ${\mathbb{C}}$，若 $d_\nu/\varepsilon_\nu$ 有界则扩充为上半平面 $\mathbb{H}_+$）。重标度后 $|\mathrm{d} \tilde u_\nu| \le 1$、$|\mathrm{d} \tilde u_\nu(0)| = 1$ 且因能量共形不变而保持 $E(\tilde u_\nu) \le E_0$。抽取紧致一致收敛极限 $\tilde u : {\mathbb{C}} \to M$（或 $\mathbb{H}_+ \to (M, L)$），其非常值（$|\mathrm{d} \tilde u(0)| = 1$）且有限能量；由 (2) 移去无穷远奇点即得非常值 $J$-全纯球面（$S^2 = {\mathbb{C}} \cup \{\infty\}$）或圆盘（$\mathbb{D} \cong \mathbb{H}_+ \cup \{\infty\}$）。由引理 21.3，每个气泡至少带走能量 $\hbar > 0$，故爆破过程至多迭代 $\lfloor E_0/\hbar \rfloor$ 次即终止。同时若定义域共形类退化（颈部拉长），有限能量与指数衰减确保相邻分支在节点处连续拼接并守恒总能量与同调类。 $\blacksquare$
 
-**线性化 Fredholm 算子与一般 $J$ 横截性**。将 $\bar{\partial}_J$ 在解 $u$ 处线性化（使用 $g_J$ 的 Levi-Civita 联络或任意无挠联络 $\nabla$），得到一阶实线性 Cauchy–Riemann 型算子 $D_u : W^{1, p}(\Sigma, u^*TM) \to L^p(\Sigma, \Omega^{0,1}_\Sigma \otimes u^*TM)$，写成 $D_u\xi = (\nabla\xi)^{0,1} + \frac{1}{2}(\nabla_\xi J) \circ \mathrm{d} u \circ j$。因主符号与标准 $\bar{\partial}$ 相同，$D_u$ 是 Fredholm 算子（卷三·第 12 章）。由第 19 章 Riemann–Roch 指标定理：
+**线性化 Fredholm 算子与一般 $J$ 横截性**。将 $\bar{\partial}_J$ 在解 $u$ 处线性化（使用 $g_J$ 的 Levi-Civita 联络或任意无挠联络 $\nabla$），得到一阶实线性 Cauchy–Riemann 型算子 $D_u : W^{1, p}(\Sigma, u^*TM) \to L^p(\Sigma, \Omega^{0,1}_\Sigma \otimes u^*TM)$，写成 $D_u\xi = (\nabla\xi)^{0,1} + \frac{1}{2}(\nabla_\xi J) \circ \mathrm{d} u \circ j$。因主符号与标准 $\bar{\partial}$ 相同，$D_u$ 是 Fredholm 算子（卷三第 12 章）。由第 19 章 Riemann–Roch 指标定理：
 
 - 若 $\Sigma$ 为亏格 $g$ 的闭 Riemann 面，则实指标为
   
@@ -98,7 +98,7 @@ $$
 $$
 - 若 $\Sigma = \mathbb{D}$ 且边界条件为 $u(\partial\mathbb{D}) \subset L$，则实指标由边界 Lagrangian 子空间环路 $t \mapsto T_{u(e^{it})} L \subset u^*TM$ 的 **Maslov 指标** $\mu(u) \in {\mathbb{Z}}$ 给出：$\operatorname{ind}_{\mathbb{R}}(D_u) = n + \mu(u)$。
 
-若曲线 $u$ 是**单曲线**（somewhere injective，即存在内点 $z_0$ 使 $\mathrm{d} u(z_0) \ne 0$ 且 $u^{-1}(u(z_0)) = \{z_0\}$），则由 Sard–Smale 定理（无限维版本，回调第 1.3 节），对 Baire 第二纲意义下一般 $J \in \mathcal{J}(M, \omega)$，$D_u$ 处处满射（横截正则），故模空间成为维数等于 $\operatorname{ind}_{\mathbb{R}}(D_u)$ 的光滑流形。然而，**多覆叠球面**（如 $u = v \circ \varphi$，其中 $\deg\varphi = m \ge 2$ 且 $c_1(v) < 0$）破坏一般 $J$ 横截性，因为其预期维数 $2n + 2m c_1(v)$ 可能远低于底曲线 $v$ 所在模空间的维数 $2n + 2c_1(v)$；此时需借半正条件规避，或采用 Kuranishi 结构 / 虚拟基本循环（virtual perturbation）定义计数。
+若曲线 $u$ 是**单曲线**（somewhere injective，即存在内点 $z_0$ 使 $\mathrm{d} u(z_0) \ne 0$ 且 $u^{-1}(u(z_0)) = \{z_0\}$），则由 Sard–Smale 定理（无限维版本，回调第 1.3 节），对 Baire 第二纲意义下一般 $J \in \mathcal{J}(M, \omega)$，$D_u$ 处处满射（横截正则），故模空间成为维数等于 $\operatorname{ind}_{\mathbb{R}}(D_u)$ 的光滑流形。然而**多覆叠球面**（如 $u = v \circ \varphi$，其中 $\deg\varphi = m \ge 2$ 且 $c_1(v) < 0$）破坏一般 $J$ 横截性，因为其预期维数 $2n + 2m c_1(v)$ 可能远低于底曲线 $v$ 所在模空间的维数 $2n + 2c_1(v)$；此时需借半正条件规避，或采用 Kuranishi 结构 / 虚拟基本循环（virtual perturbation）定义计数。
 
 ## 21.2 Hamiltonian 与 Lagrangian Floer 同调及障碍曲率
 
@@ -191,7 +191,7 @@ $$
 > \mathrm{PSS} : QH^*(M; \Lambda_{\mathrm{Nov}}) \;\xrightarrow{\ \sim\ }\; HF^*(M; \Lambda_{\mathrm{Nov}}),
 > $$
 >
->     其中 $QH^*(M; \Lambda_{\mathrm{Nov}}) = H^*(M; \Lambda_{\mathrm{Nov}})$ 为赋予 Gromov–Witten 量子杯积的**量子上同调环**（衔接卷八·第 19 章）。
+>     其中 $QH^*(M; \Lambda_{\mathrm{Nov}}) = H^*(M; \Lambda_{\mathrm{Nov}})$ 为赋予 Gromov–Witten 量子杯积的**量子上同调环**（衔接卷八第 19 章）。
 > 3. **Arnold 猜想（非退化情形）**：对任意具非退化不动点的 Hamiltonian 微分同胚 $\varphi_H^1 \in \operatorname{Ham}(M, \omega)$，其不动点个数满足 Betti 数下界
 >
 > $$
@@ -253,7 +253,7 @@ $$
 
 ### 21.3.1 $A_\infty$-范畴公理与 Stasheff 多面体
 
-回调卷一·第 14、17 章（算畴与 $A_\infty$-增强）、卷四·第 16 章（DGA）与第 20 章（Stasheff 结合多面体 $K_k$）。对于给定的无障碍（如满足 $[\omega]\cdot\pi_2(M, L) = 0$，或固定超势值 $W(L) = w$）闭辛流形 $(M, \omega)$，**Fukaya 范畴** $\mathcal{F}uk(M)$ 是一个 $\Lambda_{\mathrm{Nov}}$-线性**$A_\infty$-范畴**：
+回调卷一第 14、17 章（算畴与 $A_\infty$-增强）、卷四第 16 章（DGA）与第 20 章（Stasheff 结合多面体 $K_k$）。对于给定的无障碍（如满足 $[\omega]\cdot\pi_2(M, L) = 0$，或固定超势值 $W(L) = w$）闭辛流形 $(M, \omega)$，**Fukaya 范畴** $\mathcal{F}uk(M)$ 是一个 $\Lambda_{\mathrm{Nov}}$-线性**$A_\infty$-范畴**：
 
 - **对象**：赋予相对 Spin 结构、分次与平坦 $\mathrm{U}(1)$-联络（或边界形变上链）的无障碍闭 Lagrangian 子流形 $L$；
 - **态射空间**：分次自由 $\Lambda_{\mathrm{Nov}}$-模 $\hom(L_0, L_1) \coloneqq CF^*(L_0, L_1)$（若 $L_0, L_1$ 非横截，则引入相容的小 Hamiltonian 微扰数据使之横截）；
@@ -355,7 +355,7 @@ c_k = \sum_{r \in {\mathbb{Z}}} q^{\bigl(r + \frac{k - c}{2}\bigr)^2} = \sum_{r 
     = \vartheta\!\left[\begin{smallmatrix} (k+c)/2 \\ 0 \end{smallmatrix}\right]\!(0,\, \tau)
 $$
 
-  （第二等式来自对 $k=0$ 取 $r \mapsto -r$、对 $k=1$ 取 $r \mapsto -r - 1$；若进一步在 $L_j$ 上赋予平坦 $\mathrm{U}(1)$ 联络 $e^{2\pi i\phi_j}$，则增加相位因子成为 $\vartheta\!\left[\begin{smallmatrix} (k+c)/2 \\ 0 \end{smallmatrix}\right]\!(z, \tau)$，其中 $z = 2\phi_1 - \phi_0 - \phi_2$）。对于四条严格递增斜率如 $(0, 1, 2, 3)$ 的直线（无非平凡 $\mu^3$），$A_\infty$-结合律 $\mu^2(\mu^2(a, b), c) = \mu^2(a, \mu^2(b, c))$ 精确等价于 Riemann 二次 $\theta$-加法恒等式，从而实现 Polishchuk–Zaslow 同调镜像等价 $\mathcal{F}uk({\mathbb{T}}^2) \simeq D^b\mathrm{Coh}(E_\tau)$（将 $L_{m, b}$ 映为镜像椭圆曲线 $E_\tau$ 上 $m$ 次线丛 ${\mathcal{O}}(m) \otimes \mathcal{L}_b$，直通卷八·第 19 章）；反之，对非单调斜率顺序如 $(0, 1, 0, 1)$，四边形计数给出非平凡 $\mu^3$ Massey 乘积（详见习题 21.5）。
+  （第二等式来自对 $k=0$ 取 $r \mapsto -r$、对 $k=1$ 取 $r \mapsto -r - 1$；若进一步在 $L_j$ 上赋予平坦 $\mathrm{U}(1)$ 联络 $e^{2\pi i\phi_j}$，则增加相位因子成为 $\vartheta\!\left[\begin{smallmatrix} (k+c)/2 \\ 0 \end{smallmatrix}\right]\!(z, \tau)$，其中 $z = 2\phi_1 - \phi_0 - \phi_2$）。对于四条严格递增斜率如 $(0, 1, 2, 3)$ 的直线（无非平凡 $\mu^3$），$A_\infty$-结合律 $\mu^2(\mu^2(a, b), c) = \mu^2(a, \mu^2(b, c))$ 精确等价于 Riemann 二次 $\theta$-加法恒等式，从而实现 Polishchuk–Zaslow 同调镜像等价 $\mathcal{F}uk({\mathbb{T}}^2) \simeq D^b\mathrm{Coh}(E_\tau)$（将 $L_{m, b}$ 映为镜像椭圆曲线 $E_\tau$ 上 $m$ 次线丛 ${\mathcal{O}}(m) \otimes \mathcal{L}_b$，直通卷八第 19 章）；反之，对非单调斜率顺序如 $(0, 1, 0, 1)$，四边形计数给出非平凡 $\mu^3$ Massey 乘积（详见习题 21.5）。
 
 #### 例 21.14（单调与非单调情形对比：${\mathbb{CP}}^1$ 与 ${\mathbb{T}}^2$ 的 Fukaya 范畴特征）
 
@@ -364,11 +364,11 @@ $$
 - ${\mathbb{T}}^2$ 满足 $c_1(T{\mathbb{T}}^2) = 0$ 且 $\pi_2({\mathbb{T}}^2) = 0$，所有不可缩直线 Lagrangian $L_{m, b}$ 皆严格无障碍（$\mathfrak{m}_0 = 0$）且可赋予 ${\mathbb{Z}}$-分次；其镜像是光滑复椭圆曲线 $E_\tau$，属于紧 Calabi–Yau 镜像对称；
 - ${\mathbb{CP}}^1$ 满足 $c_1(T{\mathbb{CP}}^1) = 2[\mathrm{pt}]$（正单调 Fano 情形），不可缩圆周仅赤道 $L_{\pi/2}$ 配备 holonomy $\zeta = \pm 1$ 时非零（$HF^* \cong H^*(S^1; \Lambda_{\mathrm{Nov}})$），且分裂为两个超势特征值 $W = \pm 2T^{2\pi}$ 的正交分块 $\mathcal{F}uk({\mathbb{CP}}^1) = \mathcal{F}uk_{+2T^{2\pi}} \oplus \mathcal{F}uk_{-2T^{2\pi}}$；其镜像是带超势函数 $W(z) = z + T^{4\pi}/z$ 的 Landau–Ginzburg 模型 $(\Lambda_{\mathrm{Nov}}^\times, W)$，两个临界点 $z = \pm T^{2\pi}$ 一一对应 ${\mathbb{CP}}^1$ 的两支赤道对象与量子上同调 $QH^*({\mathbb{CP}}^1) \cong \Lambda_{\mathrm{Nov}}[H]/(H^2 - T^{4\pi})$ 的两枚幂等元。
 
-## 21.4 代码镜像：环面 ${\mathbb{T}}^2$ 上 $\mu^2$ 矩阵与结合恒等式
+## 21.4 代码：环面 ${\mathbb{T}}^2$ 上 $\mu^2$ 矩阵与结合恒等式
 
 ——
 
-#### 数值与代码镜像：Python / NumPy：${\mathbb{T}}^2$ 全纯三角形面积枚举、$\theta$-函数与 $A_\infty$ 结合性检验
+#### Python / NumPy：${\mathbb{T}}^2$ 全纯三角形面积枚举、$\theta$-函数与 $A_\infty$ 结合性检验
 
 下方脚本在面积 $\alpha = 0.7$（权重 $T^{\operatorname{Area}} = e^{-\operatorname{Area}}$）的平坦辛环面 ${\mathbb{T}}^2 = {\mathbb{R}}^2/{\mathbb{Z}}^2$ 上，对任意递增整数斜率参数三元组 $(m_0, m_1, m_2)$（对应直线 $L_{m, b} : y \equiv -mx + b \pmod 1$）与截距 $(b_0, b_1, b_2)$ 自动枚举万有覆叠 ${\mathbb{R}}^2$ 中的全纯三角形面积级数，构建 $\mu^2$ 三阶张量并：(1) 与例 21.13 的 Jacobi $\theta$-函数解析公式比对；(2) 对四元组 $(0, 1, 2, 3)$ 与 $(0, 1, 2, 4)$ 验证 $A_\infty$-结合恒等式 $\mu^2(\mu^2(a, b), c) = \mu^2(a, \mu^2(b, c))$ 达到机器精度。
 
@@ -429,7 +429,7 @@ print("(0,1,2,4) max assoc err =", np.max(np.abs(lhs2 - rhs2)))
 > [!NOTE] 无坐标—坐标—计算对照与跨卷接口：现代辛拓扑
 > - **从有限维 Morse 到无限维 Floer**。第 17 章 Morse 复形计有限维流形上梯度流线，本章 Floer 复形计 $\bar{\partial}_J u = 0$（或其微扰方程）的伪全纯圆柱/条带；在无坐标表述下，前者是实值函数 $f$ 的负梯度流，后者是辛作用泛函 $\mathcal{A}_H$ 在 $\widetilde{\mathcal{L}}_0 M$ 上的负梯度流。
 > - **气泡余维与代数变形**。闭曲面球面气泡在半正流形中余维 $\ge 2$，不破坏 Hamiltonian 情形 $\partial^2 = 0$；边界圆盘气泡余维为 $1$，产生曲率障碍 $\mathfrak{m}_0$（如 ${\mathbb{CP}}^1$ 上赤道弱无障碍而纬圆 $HF^* = 0$）。
-> - **跨卷接口**。Fredholm 指标调用第 19 章与卷三·第 12、16 章；相对 Spin 定向调用第 16 章；$A_\infty$-增强、算畴与 Stasheff 多面体分别呼应卷一·第 14、17 章与卷四·第 16、20 章；$\mathcal{F}uk({\mathbb{T}}^2) \simeq D^b\mathrm{Coh}(E_\tau)$ 直接通往卷八·第 19 章同调镜像对称。
+> - **跨卷接口**。Fredholm 指标调用第 19 章与卷三第 12、16 章；相对 Spin 定向调用第 16 章；$A_\infty$-增强、算畴与 Stasheff 多面体分别呼应卷一第 14、17 章与卷四第 16、20 章；$\mathcal{F}uk({\mathbb{T}}^2) \simeq D^b\mathrm{Coh}(E_\tau)$ 直接通往卷八第 19 章同调镜像对称。
 
 ## 本章习题
 

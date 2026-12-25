@@ -1,7 +1,7 @@
 # 第 7 章 度量几何、Gromov–Hausdorff 收敛与综合曲率
 
 > [!TIP] 把曲率从微分算子解放为三角形与最优传输
-> 第 4–6 章将曲率刻画为 Levi-Civita 联络的二阶微分不变量。然而，当把视野投向本书的四个核心试水标本时，光滑微分框架的边界立刻显现：单位球面 $S^2$ 上任何测地三角形都比欧氏平面中的同边长三角形“更胖”；平坦环面 $T^2$ 局部满足欧氏三角形恒等式，但大三角形会因非平凡环路而绕转；实射影空间 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 作为等距商继承了曲率下界 $+1$；而令平坦环面 $S^1_1 \times S^1_\varepsilon$ 的细半径 $\varepsilon \to 0^+$，流形将塌缩为一维圆周 $S^1_1$，维数发生跃降。更一般地，一列满足一致 Ricci 曲率下界的 Riemann 流形在度量极限下可能退化为不再光滑的奇异空间，Christoffel 符号与曲率张量无从谈起。
+> 第 4–6 章将曲率刻画为 Levi-Civita 联络的二阶微分不变量。然而当把视野投向本书的四个核心试水标本时，光滑微分框架的边界立刻显现：单位球面 $S^2$ 上任何测地三角形都比欧氏平面中的同边长三角形“更胖”；平坦环面 $T^2$ 局部满足欧氏三角形恒等式，但大三角形会因非平凡环路而绕转；实射影空间 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 作为等距商继承了曲率下界 $+1$；而令平坦环面 $S^1_1 \times S^1_\varepsilon$ 的细半径 $\varepsilon \to 0^+$，流形将塌缩为一维圆周 $S^1_1$，维数发生跃降。更一般地，一列满足一致 Ricci 曲率下界的 Riemann 流形在度量极限下可能退化为不再光滑的奇异空间，Christoffel 符号与曲率张量无从谈起。
 >
 > 本章建立两套完全不依赖光滑坐标的“综合曲率”语言：其一是以常曲率模型平面 $M^2_k$ 中的比较三角形定义曲率上界 $\mathrm{CAT}(k)$ 与曲率下界 $\mathrm{CBB}(k)$ 的 Alexandrov 比较几何；其二是借助 Gromov–Hausdorff 距离度量“所有紧度量空间组成的空间”并建立预紧性；其三是以 2-Wasserstein 最优传输与熵泛函的位移凸性定义综合 Ricci 曲率界 $\mathrm{CD}(K,N)$，使 Bishop–Gromov 体积比较与 Bonnet–Myers 直径界在非光滑度量测度空间上得以延续。
 
@@ -312,7 +312,7 @@ $$
 
 ## 7.3 Lott–Sturm–Villani 综合 Ricci 曲率界 $\mathrm{CD}(K,N)$
 
-Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{GH}}$ 极限下的稳定性；但对推论 7.12 中的 Ricci 曲率下界流形族，极限空间一般不再满足截面曲率比较。如何以纯度量测度语言刻画“$\operatorname{Ric} \ge K$ 且维数 $\le N$”，并使其在极限下稳定？答案来自最优传输（参见卷十·第 16 章）与熵泛函的凸性。
+Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{GH}}$ 极限下的稳定性；但对推论 7.12 中的 Ricci 曲率下界流形族，极限空间一般不再满足截面曲率比较。如何以纯度量测度语言刻画“$\operatorname{Ric} \ge K$ 且维数 $\le N$”，并使其在极限下稳定？答案来自最优传输（参见卷十第 16 章）与熵泛函的凸性。
 
 > [!NOTE] 定义 7.14（度量测度空间与 2-Wasserstein 空间）
 > 三元组 $(X, d, \mathfrak{m})$ 称为**度量测度空间**（metric measure space），若 $(X, d)$ 为完备可分固有测地空间（特别包括紧测地空间），$\mathfrak{m}$ 为 $X$ 上的非零局部有限 Borel 测度（在紧情形常归一化为概率测度）。记 $\mathcal{P}(X)$ 为 $X$ 上全体 Borel 概率测度；固定任一基点 $x_0 \in X$，定义**有限二阶矩概率测度空间**
@@ -331,7 +331,7 @@ Alexandrov 空间 $\mathrm{CBB}(k)$ 刻画了截面曲率下界在 $d_{\mathrm{G
 >
 > 其中 $\Pi(\mu_0,\mu_1)$ 为全体边际分别为 $\mu_0, \mu_1$ 的耦合（传输计划）$\pi \in \mathcal{P}(X \times X)$。
 
-在 $\mathcal{P}_2(X)$ 上，$W_2$ 处处有限并赋予 $\mathcal{P}_2(X)$ 完备可分测地空间结构；特别当 $(X, d)$ 紧致时，所有 Borel 概率测度自动具有有限二阶矩，从而 $\mathcal{P}_2(X) = \mathcal{P}(X)$，其 $W_2$-拓扑恰为弱-$*$ 拓扑，且 $(\mathcal{P}_2(X), W_2)$ 本身仍是紧测地空间。记 $\Gamma$ 为 $X$ 上全体常速极小测地线 $\gamma\colon [0,1]\to X$ 组成的空间，$e_t(\gamma) \coloneqq \gamma(t)$ 为求值映射。任一 $\mathcal{P}_2(X)$ 中的常速极小测地线 $\{\mu_t\}_{t\in[0,1]}$ 均可表示为**位移插值**（displacement interpolation）：存在 $\Gamma$ 上的概率测度 $\Pi$（**最优动态传输计划**），使得 $(e_0, e_1)_*\Pi$ 达到 (7.7) 的最小值，且 $\mu_t = (e_t)_*\Pi$。在完备光滑黎曼流形上，若 $\mu_0, \mu_1 \in \mathcal{P}_2(M)$ 且 $\mu_0 \ll \mathrm{d}\operatorname{Vol}_g$，则由 Brenier–McCann 定理，最优传输由某个 $(d^2/2)$-凹势函数 $\varphi$ 的梯度映射 $F_t(x) = \exp_x(-t\nabla\varphi(x))$ 唯一实现，即 $\mu_t = (F_t)_*\mu_0$（在欧氏情形下，本节的 $(d^2/2)$-凹势 $\varphi$ 与卷十·第 16 章的凸势 $\phi$ 满足 $\phi(x)=\frac{1}{2}|x|^2-\varphi(x)$）。
+在 $\mathcal{P}_2(X)$ 上，$W_2$ 处处有限并赋予 $\mathcal{P}_2(X)$ 完备可分测地空间结构；特别当 $(X, d)$ 紧致时，所有 Borel 概率测度自动具有有限二阶矩，从而 $\mathcal{P}_2(X) = \mathcal{P}(X)$，其 $W_2$-拓扑恰为弱-$*$ 拓扑，且 $(\mathcal{P}_2(X), W_2)$ 本身仍是紧测地空间。记 $\Gamma$ 为 $X$ 上全体常速极小测地线 $\gamma\colon [0,1]\to X$ 组成的空间，$e_t(\gamma) \coloneqq \gamma(t)$ 为求值映射。任一 $\mathcal{P}_2(X)$ 中的常速极小测地线 $\{\mu_t\}_{t\in[0,1]}$ 均可表示为**位移插值**（displacement interpolation）：存在 $\Gamma$ 上的概率测度 $\Pi$（**最优动态传输计划**），使得 $(e_0, e_1)_*\Pi$ 达到 (7.7) 的最小值，且 $\mu_t = (e_t)_*\Pi$。在完备光滑黎曼流形上，若 $\mu_0, \mu_1 \in \mathcal{P}_2(M)$ 且 $\mu_0 \ll \mathrm{d}\operatorname{Vol}_g$，则由 Brenier–McCann 定理，最优传输由某个 $(d^2/2)$-凹势函数 $\varphi$ 的梯度映射 $F_t(x) = \exp_x(-t\nabla\varphi(x))$ 唯一实现，即 $\mu_t = (F_t)_*\mu_0$（在欧氏情形下，本节的 $(d^2/2)$-凹势 $\varphi$ 与卷十第 16 章的凸势 $\phi$ 满足 $\phi(x)=\frac{1}{2}|x|^2-\varphi(x)$）。
 
 > [!NOTE] 定义 7.15（Boltzmann 熵与 $\mathrm{CD}(K,\infty)$ 条件）
 > 设 $(X, d, \mathfrak{m})$ 为度量测度空间。对 $\mu \in \mathcal{P}_2(X)$ 作 Lebesgue 分解 $\mu = \rho\mathfrak{m} + \mu^s$；当 $\mu \ll \mathfrak{m}$ 且负部 $(\rho\ln\rho)_-$ 关于 $\mathfrak{m}$ 可积时，例如当 $\mu$ 具紧支集或 $\mathfrak{m}(X) < \infty$ 时，定义**相对 Boltzmann 熵泛函**
@@ -606,11 +606,11 @@ $$
 >
 > 需要警惕的是，单纯的 $\mathrm{CD}(K,N)$ 允许**非黎曼的 Finsler 空间**：例如赋以 $\ell_\infty$ 范数的欧氏空间 $({\mathbb{R}}^n, \|\cdot\|_\infty, \mathcal{L}^n)$ 亦满足 $\mathrm{CD}(0, n)$——事实上，对任意严格凸范数 $\|\cdot\|_p$（$1 < p < \infty$），最优传输均沿仿射直线进行，由线性空间中的 Brunn–Minkowski 与 Borell–Brascamp–Lieb 不等式可推出 $({\mathbb{R}}^n, \|\cdot\|_p, \mathcal{L}^n)$ 满足 $\mathrm{CD}(0, n)$，令 $p \to \infty$ 并借助直线最优传输计划的弱极限与 $\mathrm{CD}(0, n)$ 的稳定性，立知 $({\mathbb{R}}^n, \|\cdot\|_\infty, \mathcal{L}^n)$ 同样满足 $\mathrm{CD}(0, n)$；但其度量并不由内积诱导，Cheeger 能量并非二次型。为在非光滑世界精确分离出“无穷小 Hilbert 型”的广义黎曼空间，现代理论在 $\mathrm{CD}(K,N)$ 上追加**无穷小 Hilbert 条件**（即 Sobolev 空间 $W^{1,2}(X,d,\mathfrak{m})$ 是 Hilbert 空间），从而定义**$\mathrm{RCD}(K,N)$ 空间**；在此框架下，Cheeger–Gromoll 分裂定理与光滑 Ricci 极限空间的结构理论得以完整重建。
 
-## 7.4 几何镜像：Gromov–Hausdorff 塌缩与 $\mathrm{CAT}(0)$ 比较检验
+## 7.4 数值实验：Gromov–Hausdorff 塌缩与 $\mathrm{CAT}(0)$ 比较检验
 
 ——
 
-#### 数值与代码镜像：扁平环面塌缩、对应优化与树/圆周曲率检验
+#### 扁平环面塌缩、对应优化与树/圆周曲率检验
 
 本节用自包含的 `numpy`/`scipy` 程序数值验证本章两大核心定理：(1) 构造离散平坦环面网格 $S^1_1 \times S^1_\varepsilon$ 与圆周 $S^1_1$ 的内蕴距离矩阵，随 $\varepsilon \to 0$ 对比直径下界 $\frac{1}{2}|\operatorname{diam}(X)-\operatorname{diam}(Y)|$ 与投影对应关系给出的上界 $\frac{1}{2}\operatorname{dis}(R_\pi) = \frac{\pi}{2}\varepsilon$，并在 $8\times 4$ 环面上用贪心对齐加坐标下降直接优化对应关系失真度；(2) 在 12 顶点加权树图的最短路度量与 36 点单位圆周 $S^1$ 上随机抽样三元组 $(p, x, y)$ 及测地线段内点 $z \in ]xy[$，计算 $\mathrm{CAT}(0)$ 平方距离缺陷 $\Delta \coloneqq d(p,z)^2 - [(1-t)d(p,x)^2 + t\,d(p,y)^2 - t(1-t)d(x,y)^2]$，直观验证树满足 $\Delta \le 0$ 而 $S^1$ 违背整体 $\mathrm{CAT}(0)$。
 

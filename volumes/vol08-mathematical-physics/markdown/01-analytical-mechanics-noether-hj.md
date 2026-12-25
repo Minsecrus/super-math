@@ -1,7 +1,7 @@
 # 第 1 章 Lagrange 与 Hamilton 力学、Noether 定理与 Hamilton–Jacobi 理论
 
 > [!TIP] 用变分原理与辛相空间统一经典力学的对称性与可积结构
-> 本章在变分法（卷三·第 15 章）与辛流形（卷五·第 8 章）之间建立经典分析力学的完整几何框架，核心推进分为三条主线：
+> 本章在变分法（卷三第 15 章）与辛流形（卷五第 8 章）之间建立经典分析力学的完整几何框架，核心推进分为三条主线：
 >
 > 1. 在位形切丛 $TQ$ 上由固定端点作用量变分导出广义坐标协变的 Euler–Lagrange 方程，辨析完整约束与 Frobenius 不可积非完整约束的动力学差异，并以 Noether 定理系统刻画连续对称性与守恒荷的对应；
 > 2. 经由 Legendre 纤维微分同胚跃迁至余切丛相空间 $(T^*Q, \omega)$，统一 Hamilton 正则方程、Poisson 括号、Liouville 相体积守恒、四类生成函数正则变换，并通过 Lie 群动量映射约化导出李–Poisson 括号与刚体 Euler–Poinsot 方程；
@@ -51,7 +51,7 @@ $$
 \end{aligned}
 $$
 
-边界项因 $\eta^i(t_0) = \eta^i(t_1) = 0$ 而为零；由变分法基本引理（卷三·第 15 章），右端积分对一切 $\eta^i \in C_c^\infty((t_0, t_1))$ 为零当且仅当 (1.2) 逐点成立。
+边界项因 $\eta^i(t_0) = \eta^i(t_1) = 0$ 而为零；由变分法基本引理（卷三第 15 章），右端积分对一切 $\eta^i \in C_c^\infty((t_0, t_1))$ 为零当且仅当 (1.2) 逐点成立。
 
 (2) 速度变换为 $\dot{q}^i = \frac{\partial q^i}{\partial \tilde{q}^b}\dot{\tilde{q}}^b + \frac{\partial q^i}{\partial t}$，故 $\frac{\partial \dot{q}^i}{\partial \dot{\tilde{q}}^a} = \frac{\partial q^i}{\partial \tilde{q}^a}$ 且
 
@@ -69,7 +69,7 @@ $$
 
 > [!IMPORTANT] 命题 1.3（完整约束、非完整约束与 d'Alembert–Lagrange 原理）
 > 1. **（完整约束与乘子等价性）** 设系统受 $m$ 个独立**完整约束**（holonomic constraints）$f_\alpha(q, t) = 0$（$\alpha = 1, \dots, m$，$\operatorname{rank}(\frac{\partial f_\alpha}{\partial q^i}) = m$），定义时刻 $t$ 的光滑子流形 $S_t \subset Q$。增广拉格朗日量 $L' \coloneqq L + \lambda^\alpha f_\alpha$ 导出的乘子方程 $\mathcal{E}_i(L) = \lambda^\alpha \frac{\partial f_\alpha}{\partial q^i}$ 连同 $f_\alpha = 0$，与将 $L$ 直接拉回至 $S_t$ 上 $(n - m)$ 个独立广义坐标后的无约束 Euler–Lagrange 方程等价。
-> 2. **（非完整约束与 d'Alembert–Lagrange 方程）** 设系统受 $m$ 个线性速度约束 $\omega_\alpha(\dot{q}) \coloneqq a_{\alpha i}(q)\dot{q}^i = 0$（$\alpha = 1, \dots, m$），其中 $\omega_1, \dots, \omega_m \in \Omega^1(Q)$ 逐点线性无关，定义秩 $(n-m)$ 的光滑分布 $\mathcal{D} \coloneqq \bigcap_{\alpha=1}^m \ker\omega_\alpha \subset TQ$。由 Frobenius 定理（卷五·第 2 章），该约束可局部积分化为完整约束当且仅当分布 $\mathcal{D}$ 对合（即 $\mathrm{d}\omega_\alpha|_{\mathcal{D}} = 0$）；否则称为**非完整约束**（nonholonomic constraint）。理想非完整约束遵循 **Lagrange–d'Alembert 原理**（要求虚位移 $\delta q \in \mathcal{D}_q$ 满足 $a_{\alpha i}(q)\delta q^i = 0$）：
+> 2. **（非完整约束与 d'Alembert–Lagrange 方程）** 设系统受 $m$ 个线性速度约束 $\omega_\alpha(\dot{q}) \coloneqq a_{\alpha i}(q)\dot{q}^i = 0$（$\alpha = 1, \dots, m$），其中 $\omega_1, \dots, \omega_m \in \Omega^1(Q)$ 逐点线性无关，定义秩 $(n-m)$ 的光滑分布 $\mathcal{D} \coloneqq \bigcap_{\alpha=1}^m \ker\omega_\alpha \subset TQ$。由 Frobenius 定理（卷五第 2 章），该约束可局部积分化为完整约束当且仅当分布 $\mathcal{D}$ 对合（即 $\mathrm{d}\omega_\alpha|_{\mathcal{D}} = 0$）；否则称为**非完整约束**（nonholonomic constraint）。理想非完整约束遵循 **Lagrange–d'Alembert 原理**（要求虚位移 $\delta q \in \mathcal{D}_q$ 满足 $a_{\alpha i}(q)\delta q^i = 0$）：
 >
 > $$
 > \frac{\mathrm{d}}{\mathrm{d} t}\!\left(\frac{\partial L}{\partial \dot{q}^i}\right) - \frac{\partial L}{\partial q^i} = \lambda^\alpha a_{\alpha i}(q),
@@ -225,7 +225,7 @@ $$
 > H(q, p, t) \coloneqq \bigl[p_i \dot{q}^i - L(q, \dot{q}, t)\bigr]\Big|_{\dot{q} = (\mathbb{F}L_t)^{-1}(q, p)}. \tag{1.11}
 > $$
 
-余切丛 $T^*Q$ 天然携带典范**Liouville 1-形式** $\theta \coloneqq p_i\,\mathrm{d} q^i$ 与典范**辛 2-形式** $\omega \coloneqq -\mathrm{d}\theta = \mathrm{d} q^i \wedge \mathrm{d} p_i$（卷五·第 8 章）。这一辛结构完全决定了正则动力学与相体积守恒。
+余切丛 $T^*Q$ 天然携带典范**Liouville 1-形式** $\theta \coloneqq p_i\,\mathrm{d} q^i$ 与典范**辛 2-形式** $\omega \coloneqq -\mathrm{d}\theta = \mathrm{d} q^i \wedge \mathrm{d} p_i$（卷五第 8 章）。这一辛结构完全决定了正则动力学与相体积守恒。
 
 > [!IMPORTANT] 定理 1.8（Hamilton 方程、Poisson 括号与 Liouville 定理）
 > 设 $L$ 超正则且 $H$ 由 (1.11) 定义。
@@ -319,7 +319,7 @@ $$
 
 ![矢量示意图](./figures/tikz-b399adf904.svg)
 
-当位形流形 $Q = G$ 是一个 Lie 群且拉格朗日量具有左 $G$-不变性时，余切丛 $T^*G$ 可通过左平移全局平凡化为 $G \times {\mathfrak{g}}^*$，从而经由动量映射约化（卷五·第 8 章）把 $2\dim G$ 维正则动力学压缩为对偶李代数 ${\mathfrak{g}}^*$ 上的非正则 Poisson 动力学。
+当位形流形 $Q = G$ 是一个 Lie 群且拉格朗日量具有左 $G$-不变性时，余切丛 $T^*G$ 可通过左平移全局平凡化为 $G \times {\mathfrak{g}}^*$，从而经由动量映射约化（卷五第 8 章）把 $2\dim G$ 维正则动力学压缩为对偶李代数 ${\mathfrak{g}}^*$ 上的非正则 Poisson 动力学。
 
 > [!IMPORTANT] 定理 1.10（李–Poisson 括号与刚体 Euler–Poinsot 方程）
 > 1. **（李–Poisson 约化）** 设 $G$ 为 Lie 群，李代数为 ${\mathfrak{g}}$，对偶空间为 ${\mathfrak{g}}^*$。在左平凡化 $T^*G \cong G \times {\mathfrak{g}}^*$ 下，典范辛结构向商空间 $T^*G/G \cong {\mathfrak{g}}^*$ 诱导（负）**李–Poisson 括号**（Lie–Poisson bracket）：
@@ -571,7 +571,7 @@ $$
 
 比较 $O(\varepsilon)$ 系数即得 (1.24)。代入 $S_1(I', \theta) = \sum_k s_k(I') e^{i k\cdot \theta}$ 得 $i(k\cdot\omega(I'))s_k(I') + h_k(I') = K_1(I')\delta_{k,0}$，令 $k = 0$ 定出 $K_1 = h_0$，对 $k \neq 0$ 除以 $i(k\cdot\omega(I'))$ 即给出 (1.25)。 $\blacksquare$
 
-当系统满足 Kolmogorov 非退化条件 $\det(\frac{\partial^2 H_0}{\partial I^2}) \neq 0$ 时，满足**共振条件** $k\cdot\omega(I') = 0$（$k \in {\mathbb{Z}}^n\setminus\{0\}$）的共振面在作用量域 $U$ 中处处稠密；即使避开精确共振面，对几乎所有无理频率向量 $\omega(I')$，分母 $|k\cdot\omega(I')|$ 仍会随 $|k|\to\infty$ 任意趋近于零，这就是**小分母障碍**（small divisors problem）。经典幂级数展开因此无法在开集上一致收敛。克服该障碍必须施加 Diophantine 非共振条件 $|k\cdot\omega| \ge \gamma |k|^{-\tau}$（衔接卷六·第 9 章丢番图逼近）并采用超二次收敛的 Newton 迭代，最终导出保证绝大多数非共振不变环面得以幸存的 **KAM 定理**（详见卷三·第 14、19 章）。
+当系统满足 Kolmogorov 非退化条件 $\det(\frac{\partial^2 H_0}{\partial I^2}) \neq 0$ 时，满足**共振条件** $k\cdot\omega(I') = 0$（$k \in {\mathbb{Z}}^n\setminus\{0\}$）的共振面在作用量域 $U$ 中处处稠密；即使避开精确共振面，对几乎所有无理频率向量 $\omega(I')$，分母 $|k\cdot\omega(I')|$ 仍会随 $|k|\to\infty$ 任意趋近于零，这就是**小分母障碍**（small divisors problem）。经典幂级数展开因此无法在开集上一致收敛。克服该障碍必须施加 Diophantine 非共振条件 $|k\cdot\omega| \ge \gamma |k|^{-\tau}$（衔接卷六第 9 章丢番图逼近）并采用超二次收敛的 Newton 迭代，最终导出保证绝大多数非共振不变环面得以幸存的 **KAM 定理**（详见卷三第 14、19 章）。
 
 > [!WARNING] 分析力学与辛结构中的四类常见误区
 > 1. **混淆非完整约束的 d'Alembert 方程与 vakonomic 变分方程**：当速度约束分布 $\mathcal{D}$ 不可积时，绝不可先将约束以乘子项 $\mu^\alpha a_{\alpha i}\dot{q}^i$ 并入拉格朗日量再自由变分，亦不可将非完整约束直接代入拉格朗日量消去速度变量；必须先写出无约束变分，再对虚位移施加 $a_{\alpha i}\delta q^i = 0$。
@@ -579,7 +579,7 @@ $$
 > 3. **误解辛积分器的能量保持机制**：辛积分（如 Störmer–Verlet）并不精确守恒原哈密顿量 $H$，而是精确保持一个渐近修正的**影子哈密顿量** $\tilde{H} = H + h^2 H_2 + O(h^4)$；由此原能量误差表现为有界振荡而无长期线性漂移，这一点恰与非辛方法（如 RK4）的长期耗散形成鲜明对比。
 > 4. **误将 $n$ 个守恒量等同于 Liouville 可积性**：定理 1.14 严格要求 $n$ 个首次积分**两两对合**（$\{F_i, F_j\} = 0$）且微分独立。例如三维中心力场中角动量三分量 $(L_1, L_2, L_3)$ 均守恒，但 $\{L_1, L_2\} = L_3 \neq 0$，只有 $\{H, \norm{\mathbf{L}}^2, L_3\}$ 才构成 $3$ 个对合首次积分。
 
-## 1.4 数值镜像：辛积分、混沌截面与刚体进动
+## 1.4 数值实验：辛积分、混沌截面与刚体进动
 
 以下自包含 Python 脚本结合 NumPy 与 SciPy 同步验证本章三个核心动力学现象：(1) 在相同力函数求值代价下，对比 Störmer–Verlet 辛积分与经典 RK4 对偏心率 $e = 0.6$ Kepler 轨道的能量、角动量与 Laplace–Runge–Lenz 向量长期漂移；(2) 计算平面双摆在 $\theta_1 = 0, \dot{\theta}_1 > 0$ 上的 Poincaré 截面交点与邻近轨线分离，呈现低能 KAM 规则区与高能混沌区的本质分野；(3) 采用精确保 Casimir 球面的刚体旋转分裂积分器，复现非对称自由刚体绕最小/最大主轴的稳定进动与绕中间主轴的 Dzhanibekov 周期翻转。
 
@@ -689,7 +689,7 @@ assert h1[:, 0].min() > 0.99 and h3[:, 2].min() > 0.99 and h2[:, 1].min() < -0.9
 ```
 
 > [!NOTE] 多维视角与跨卷贯通：分析力学的几何闭环与前沿延伸
-> 1. **与卷三、卷五、卷六的底层交汇**：变分法基本引理与二阶变分（卷三·第 15 章）构成本章作用量原理的分析基础；Frobenius 不可积定理（卷五·第 2 章）精确定量了非完整约束的曲率障碍；辛流形与 Marsden–Weinstein 动量映射约化（卷五·第 8 章）统一了余切丛相空间与李–Poisson 刚体方程；而近可积系统的小分母问题直接将丢番图逼近（卷六·第 9 章）嵌入 KAM 稳定环面理论（卷三·第 14、19 章）。
+> 1. **与卷三、卷五、卷六的底层交汇**：变分法基本引理与二阶变分（卷三第 15 章）构成本章作用量原理的分析基础；Frobenius 不可积定理（卷五第 2 章）精确定量了非完整约束的曲率障碍；辛流形与 Marsden–Weinstein 动量映射约化（卷五第 8 章）统一了余切丛相空间与李–Poisson 刚体方程；而近可积系统的小分母问题直接将丢番图逼近（卷六第 9 章）嵌入 KAM 稳定环面理论（卷三第 14、19 章）。
 > 2. **通往本卷后续核心章节的桥梁**：第 2 章经典可积系统将 Liouville–Arnold 对合积分簇进一步代数化为 Lax 对与谱曲线；第 7–8 章严格量子力学将典范 Poisson 括号 $\{q^i, p_j\} = \delta^i_j$ 与 Hamilton–Jacobi 主函数提升为 Weyl 正则对易关系与半经典 WKB 渐近；第 16 章规范场论则将注 1.6 预告的 Noether 第二定理与奇异拉格朗日量全面发展为 Dirac 约束体系与 BRST 上同调。
 
 ## 本章习题

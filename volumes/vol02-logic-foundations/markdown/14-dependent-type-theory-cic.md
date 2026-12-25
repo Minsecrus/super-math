@@ -1,7 +1,7 @@
 # 第 14 章 依值类型论、构造演算与 Curry–Howard–Lambek 对应
 
 > [!TIP] 统一命题、证明、类型与程序的依值框架
-> 第 2、3 章的自然演绎与线性逻辑揭示了命题与程序的同构；卷一·第 9、16 章则给出了笛卡尔闭范畴与 Grothendieck 纤维化语义。依值类型论（dependent type theory）通过允许*类型依赖项*，把全称量词与存在量词完全内化为函数积 $\Pi$ 与依值对 $\Sigma$，并以 Martin-Löf 恒等类型和归纳族建成现代证明助理（Lean 4、Coq、Agda）的共同逻辑内核。
+> 第 2、3 章的自然演绎与线性逻辑揭示了命题与程序的同构；卷一第 9、16 章则给出了笛卡尔闭范畴与 Grothendieck 纤维化语义。依值类型论（dependent type theory）通过允许*类型依赖项*，把全称量词与存在量词完全内化为函数积 $\Pi$ 与依值对 $\Sigma$，并以 Martin-Löf 恒等类型和归纳族建成现代证明助理（Lean 4、Coq、Agda）的共同逻辑内核。
 
 ## 14.1 $\lambda$-立方体、$\Pi/\Sigma$-类型与宇宙层级
 
@@ -60,7 +60,7 @@ $$
 > [!IMPORTANT] 定理 14.1（Hofmann–Streicher 群胚模型与 K-公理独立性）
 > K-公理（等价地 UIP）在内涵 Martin-Löf 依值类型论中不可证明。
 
-**模型核心.** 将每个上下文与类型解释为一个小**群胚**（所有态射皆可逆的范畴，见卷一·第 18 章），将依值类型 $\Gamma\vdash A$ 解释为从 $[\![\Gamma]\!]$ 到小群胚范畴 $\mathbf{Grpd}$ 的函子，将 $\Pi$-类型解释为依赖截面函子群胚，将恒等类型 $\mathrm{Id}_A(a,b)$ 解释为离散态射集 $\operatorname{Hom}_A(a,b)$（仅有恒等 $2$-态射），并将 $\mathrm{refl}_a$ 解释为 $\mathrm{id}_a$。验证 $J$-消去子有效：对任意态射 $f:x\to y$，利用 $C$ 的函子作用沿态射 $(\mathrm{id}_x, f):(x,x,\mathrm{id}_x)\to (x,y,f)$ 将 $d(x)$ 输运至 $C(x,y,f)$，在 $f=\mathrm{id}_x$ 时严格等于 $d(x)$。具体反例（取单对象群胚 $B({\mathbb{Z}}/2{\mathbb{Z}})$）详见习题 14.5。 $\blacksquare$
+**模型核心.** 将每个上下文与类型解释为一个小**群胚**（所有态射皆可逆的范畴，见卷一第 18 章），将依值类型 $\Gamma\vdash A$ 解释为从 $[\![\Gamma]\!]$ 到小群胚范畴 $\mathbf{Grpd}$ 的函子，将 $\Pi$-类型解释为依赖截面函子群胚，将恒等类型 $\mathrm{Id}_A(a,b)$ 解释为离散态射集 $\operatorname{Hom}_A(a,b)$（仅有恒等 $2$-态射），并将 $\mathrm{refl}_a$ 解释为 $\mathrm{id}_a$。验证 $J$-消去子有效：对任意态射 $f:x\to y$，利用 $C$ 的函子作用沿态射 $(\mathrm{id}_x, f):(x,x,\mathrm{id}_x)\to (x,y,f)$ 将 $d(x)$ 输运至 $C(x,y,f)$，在 $f=\mathrm{id}_x$ 时严格等于 $d(x)$。具体反例（取单对象群胚 $B({\mathbb{Z}}/2{\mathbb{Z}})$）详见习题 14.5。 $\blacksquare$
 
 这一发现直接开启了第 15 章同伦类型论：把群胚替换为 $\infty$-群胚/空间，便自然诞生单值公理。
 
@@ -71,11 +71,11 @@ $$
 1. **强正规化（Strong Normalization）**：在无递归失控的 CIC / MLTT 中，每个良类型项的一切 $\beta$-归约序列均在有限步内终止。证明沿用第 2 章之外延化的 **Tait/Girard 可归约候选法**（reducibility candidates）：为每个类型关联一组满足封闭性、中性项包含与强正规性的项集，将归纳步推广至依值族 $\Pi,\Sigma$ 与宇宙层次。强正规化保证了闭项逻辑相容性（空类型 $\bot$ 无任何闭项）与判断相等算法的可判定性。
 2. **非直谓 `Prop` 的大消去限制**：在 Lean 4 与 Coq 中，命题宇宙 `Prop` 是**非直谓的**（impredicative：若 $P:A\to\mathrm{Prop}$，即使 $A:\mathrm{Type}_u$，全称量化 $\forall x:A,\,P(x)$ 仍落回 `Prop`）。为避免与排中律或强选择公理合流产生不相容（例如 Berardi 悖论），系统禁止从 `Prop` 析取/存在命题向 `Type` 作**大消去**（large elimination；仅至多一个构造子、且其非参数的自变量或在 `Prop` 中、或已由结论的指标确定的命题，如 `False`, `Eq`, `And`，允许大消去）。
 
-在范畴语义侧，Seely 最初试图用**局部笛卡尔闭范畴**（LCCC，回调卷一·第 16 章）直接解释依值类型论，但拉回函子 $f^*$ 仅在*同构*意义下满足 $(g\circ f)^*\cong f^*\circ g^*$，破坏了语法替换的严格等式。Dybjer 的**范畴族**（Categories with Families, **CwF**）通过将类型族与项显式抽象为逆变函子 $\mathrm{Ty}:\mathcal{C}^{\mathrm{op}}\to\mathbf{Set}$ 与依赖项族 $\mathrm{Tm}:(\int\mathrm{Ty})^{\mathrm{op}}\to\mathbf{Set}$ 并配上下文扩展对象 $\Gamma.A$，配合 Hofmann 严格化构造，完全解决了替换相干性问题。
+在范畴语义侧，Seely 最初试图用**局部笛卡尔闭范畴**（LCCC，回调卷一第 16 章）直接解释依值类型论，但拉回函子 $f^*$ 仅在*同构*意义下满足 $(g\circ f)^*\cong f^*\circ g^*$，破坏了语法替换的严格等式。Dybjer 的**范畴族**（Categories with Families, **CwF**）通过将类型族与项显式抽象为逆变函子 $\mathrm{Ty}:\mathcal{C}^{\mathrm{op}}\to\mathbf{Set}$ 与依赖项族 $\mathrm{Tm}:(\int\mathrm{Ty})^{\mathrm{op}}\to\mathbf{Set}$ 并配上下文扩展对象 $\Gamma.A$，配合 Hofmann 严格化构造，完全解决了替换相干性问题。
 
 最后，工程实践中严格坚持**可信计算基**（Trusted Computing Base, **TCB**）极小化：复杂的类型推导、策略搜索与元编程均在内核之外运行，只输出显式证明项交由数百至数千行的迷你类型检查器（如 Lean 4 内核）做最终检验。
 
-## 14.4 代码镜像：迷你依值类型论 NbE 与双向类型检查器
+## 14.4 代码：迷你依值类型论 NbE 与双向类型检查器
 
 下面自包含 Python 代码实现了一个支持两个宇宙（`U0`, `U1`）、依值函数 `Pi`、自然数 `Nat`（带原始递归子 `natRec`）与恒等类型 `Id`（带 `refl` 与 `J` 的归约；`J` 的类型检查见习题 14.6）的迷你依值类型论内核，采用 **Normalization-by-Evaluation (NbE)** 计算判断相等，并配合**双向类型检查**（bidirectional type checking）验证项的良类型性（`check` 与 `infer`）。
 

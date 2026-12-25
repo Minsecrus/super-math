@@ -192,7 +192,7 @@ $$
 
   **(4) $V=L\implies\diamondsuit$**：菱形原理 $\diamondsuit$ 断言存在序列 $\langle A_\alpha : \alpha<\omega_1\rangle$（$A_\alpha\subseteq\alpha$），使得对每个 $X\subseteq\omega_1$，集合 $\{\alpha<\omega_1 : X\cap\alpha = A_\alpha\}$ 都是 $\omega_1$ 中的驻留集。在 $V=L$ 下按超限递归定义：若存在 $A,C\subseteq\alpha$ 使 $C$ 为 $\alpha$ 中 Club 且 $\forall\gamma\in C\,(A\cap\gamma\neq A_\gamma)$，则取 $<_L$-最小的一对 $(A_\alpha, C_\alpha)$；否则置 $A_\alpha=\emptyset$。反设 $\diamondsuit$ 失败，取 $<_L$-最小反例 $(A,C)$，构造可数初等子结构 $M\prec L_{\omega_2}$ 含 $(A,C)$ 及其定义，坍缩 $\pi:M\cong L_\beta$ 并记 $\alpha=M\cap\omega_1<\omega_1$；则 $\alpha$ 是 $C$ 的极限点故 $\alpha\in C$，而由凝聚与最小性 $(A\cap\alpha, C\cap\alpha)=(A_\alpha, C_\alpha)$，与 $A\cap\alpha\neq A_\alpha$ 矛盾。进一步，由 $\diamondsuit$ 可逐步构造一棵高度为 $\omega_1$、无不可数链且无不可数反链的 **Suslin 树**。 $\blacksquare$
 
-## 8.4 代码镜像：Cantor 范式算术与 Mostowski 坍缩
+## 8.4 代码：Cantor 范式算术与 Mostowski 坍缩
 
 下面 Python 脚本实现 $\varepsilon_0$ 以下序数的 Cantor 范式表示与加法/乘法运算（检验左分配律与右分配律反例），并实现 $V_\omega$（遗传有限集合）的 Ackermann 双射编码（$n = \sum_{x\in a} 2^{\mathrm{ack}(x)}$）与解码。
 

@@ -103,7 +103,7 @@ $$
 
 即对任何满足 $m > \max(0, -x)$ 的整数，事件 $\{N_t(x) \ge m\}$ 与 $\{L_{\mathrm{Exp}}(m, m+x) \le t\}$ 完全等价。
 
-借助卷四·第 19 章的 Robinson–Schensted–Knuth（RSK）对应，几何与指数 LPP 可精确映射到随机矩阵极值谱，从而给出 KPZ $1:2:3$ 标度与 Tracy–Widom 普适分布的首个严格证明。
+借助卷四第 19 章的 Robinson–Schensted–Knuth（RSK）对应，几何与指数 LPP 可精确映射到随机矩阵极值谱，从而给出 KPZ $1:2:3$ 标度与 Tracy–Widom 普适分布的首个严格证明。
 
 > [!IMPORTANT] 定理 14.4（RSK 对应、极限形状与 Johansson 定理）
 > 设 $(w_{i,j})_{i,j\ge 1}$ 独立同分布于 $\mathrm{Exp}(1)$，$L(M, N)$ 为 (14.5) 定义的指数最后通过时间。
@@ -135,7 +135,7 @@ $$
 >
 >   特别地，沿主对角线 $\gamma = 1$ 有 $\mu(1) = 4$ 与 $\sigma(1) = 2^{4/3}$，即 $(L(N,N) - 4N)/(2^{4/3} N^{1/3}) \xrightarrow{d} \chi_2 \sim F_2$。
 
-**证明要点.** 先考虑离散的几何权 $w_{i,j}^{(q)} \stackrel{\text{i.i.d.}}{\sim} \mathrm{Geom}(1-q)$（${\mathbb{P}}(w_{i,j}^{(q)} = k) = (1-q) q^k$，$k \ge 0$，$q \in (0,1)$）。将 $M \times N$ 非负整数矩阵 $W = (w_{i,j}^{(q)})$ 经由卷四·第 19 章的 RSK 算法双射为一对同形状 $\lambda = (\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_r \ge 0)$（$r = \min(M, N)$）的半标准杨表 $(P, Q)$。由 Greene 定理，杨图首行长度精确等于最后通过时间：$\lambda_1 = L_q(M, N)$。由于矩阵 $W$ 的概率权 $(1-q)^{MN} q^{\sum w_{i,j}} = (1-q)^{MN} q^{|\lambda|}$ 仅依赖总和 $|\lambda| = \sum \lambda_k$，对所有同形状的 $(P, Q)$ 求和即导出 $\lambda$ 服从**Schur 测度**（Schur measure）：
+**证明要点.** 先考虑离散的几何权 $w_{i,j}^{(q)} \stackrel{\text{i.i.d.}}{\sim} \mathrm{Geom}(1-q)$（${\mathbb{P}}(w_{i,j}^{(q)} = k) = (1-q) q^k$，$k \ge 0$，$q \in (0,1)$）。将 $M \times N$ 非负整数矩阵 $W = (w_{i,j}^{(q)})$ 经由卷四第 19 章的 RSK 算法双射为一对同形状 $\lambda = (\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_r \ge 0)$（$r = \min(M, N)$）的半标准杨表 $(P, Q)$。由 Greene 定理，杨图首行长度精确等于最后通过时间：$\lambda_1 = L_q(M, N)$。由于矩阵 $W$ 的概率权 $(1-q)^{MN} q^{\sum w_{i,j}} = (1-q)^{MN} q^{|\lambda|}$ 仅依赖总和 $|\lambda| = \sum \lambda_k$，对所有同形状的 $(P, Q)$ 求和即导出 $\lambda$ 服从**Schur 测度**（Schur measure）：
 
 $$
 {\mathbb{P}}(\lambda) = (1-q)^{MN}\, s_\lambda(\underbrace{\sqrt{q},\dots,\sqrt{q}}_{M})\, s_\lambda(\underbrace{\sqrt{q},\dots,\sqrt{q}}_{N}),
@@ -214,7 +214,7 @@ $H$-布朗 Gibbs 性质实质上是布朗运动 Markov 性在二维“曲线索�
 >     = \det\Bigl(I - \mathbf{K}_{t, \mathrm{ext}}^{\mathrm{hypo}(h_0)}\Bigr)_{L^2(\{x_1,\dots,x_m\}\times{\mathbb{R}})}, \tag{14.12}
 > $$
 >
->   其中核 $\mathbf{K}_{t, \mathrm{ext}}^{\mathrm{hypo}(h_0)}$ 由三阶 Airy 半群 $\mathbf{S}_{t,x} \coloneqq \exp(x\partial^2 + \frac{t}{3}\partial^3)$ 与布朗运动击中初值下半图 $\mathrm{hypo}(h_0)$ 的击中算子复合而成（与卷八·第 3 章可积系统中的 Toda 格与 Bethe 拟设结构深度对应）。
+>   其中核 $\mathbf{K}_{t, \mathrm{ext}}^{\mathrm{hypo}(h_0)}$ 由三阶 Airy 半群 $\mathbf{S}_{t,x} \coloneqq \exp(x\partial^2 + \frac{t}{3}\partial^3)$ 与布朗运动击中初值下半图 $\mathrm{hypo}(h_0)$ 的击中算子复合而成（与卷八第 3 章可积系统中的 Toda 格与 Bethe 拟设结构深度对应）。
 
 **证明要点.** 对于 (1)，先从 O'Connell–Yor 半离散布朗定向聚合物出发，利用量子 Toda 格哈密顿量的 Doob $h$-变换，构造出 $N$ 条曲线的扩散线系综 $\mathcal{H}^{t,N}$：其顶层曲线精确分布为有限维聚合物自由能，整体满足 $H_1$-布朗 Gibbs 性质。当 $N \to \infty$ 经弱噪声标度缩放时，顶层曲线收敛至窄楔初值 KPZ 方程，且已有精确单点分布公式给出紧性控制。借助 $H_1$-布朗 Gibbs 性质的**单调耦合**（抬高外部边界曲线使重采样后的内部曲线按随机序单调上升）以及布朗桥极大值估计，可将顶层单点紧性自上而下归纳传递至全部曲线 $\mathcal{H}_n^{t,N}$ 的紧致性，从而取列紧子列得到 $\mathcal{H}^t$ 并保持 $H_1$-布朗 Gibbs 性与对 $t \ge 1$ 一致的 Radon–Nikodym 紧性。在 $t \to \infty$ 时，势能缩放为 $t^{1/3}\exp\bigl(t^{1/3}(\mathcal{L}_{i+1}-\mathcal{L}_i)\bigr)$，在曲线交叉区域趋于 $+\infty$、非交区域趋于 $0$，软排斥遂硬化为 Airy 线系综的非交布朗 Gibbs 性质。
 
@@ -594,9 +594,9 @@ $$
 $$
 
   其中 $\mathsf{P}_* \coloneqq \lim_{\beta\to\infty}\frac{1}{\beta}\inf_\zeta \mathcal{P}(\zeta) \approx 0.763167$ 正是 SK 模型零温基态能量的绝对值（Parisi 常数）。
-3. **社区检测与近似消息传递（AMP）**：在稀疏随机块模型（SBM）或低秩尖峰矩阵恢复 $Y = \frac{\lambda}{\sqrt{N}} u u^T + W$ 中，后验分布等价于带植入信号（Nishimori 线）的平均场自旋玻璃。写下自旋局部磁化 $m_i = \langle \sigma_i \rangle$ 的 Thouless–Anderson–Palmer（TAP）腔方程 $m_i = \tanh\bigl(\beta\sum_j J_{ij} m_j - \beta^2(1 - q) m_i + h\bigr)$ 并转为迭代格式，即得高维统计推断中的**近似消息传递**（Approximate Message Passing, AMP）算法，其中 $-\beta^2(1-q) m_i$ 正是抵消记忆回声的 Onsager 反应项（衔接卷十·第 15 章与第 11 章 BBP 谱阈值）。
+3. **社区检测与近似消息传递（AMP）**：在稀疏随机块模型（SBM）或低秩尖峰矩阵恢复 $Y = \frac{\lambda}{\sqrt{N}} u u^T + W$ 中，后验分布等价于带植入信号（Nishimori 线）的平均场自旋玻璃。写下自旋局部磁化 $m_i = \langle \sigma_i \rangle$ 的 Thouless–Anderson–Palmer（TAP）腔方程 $m_i = \tanh\bigl(\beta\sum_j J_{ij} m_j - \beta^2(1 - q) m_i + h\bigr)$ 并转为迭代格式，即得高维统计推断中的**近似消息传递**（Approximate Message Passing, AMP）算法，其中 $-\beta^2(1-q) m_i$ 正是抵消记忆回声的 Onsager 反应项（衔接卷十第 15 章与第 11 章 BBP 谱阈值）。
 
-## 14.4 代码镜像与多维贯通
+## 14.4 代码与多维贯通
 
 本节以纯 Python（NumPy，固定随机种子）完成两部分定量数值实验，将本章两大理论支柱落地为可复现的计算验证：
 
@@ -741,9 +741,9 @@ SK N=14 E0/N=-0.634 (Parisi=-0.763)
 > [!NOTE] 多维视角与跨卷贯通：可积概率、无序系统与高维推断的深层统一
 > 本章的 KPZ 理论与自旋玻璃理论表面上分属非平衡动力学与平衡态统计物理，但在数学结构上深度交汇，并与全书多个核心分卷紧密呼应：
 >
-> 1. **奇异 SPDE、可积系统与对称函数接口**：KPZ 方程的 Cole–Hopf 重整化直接承接第 9 章正则性结构；LPP 至 Laguerre 酉系综的精确映射依托卷四·第 19 章的 RSK 对应与 Schur 多项式，并直连第 11 章 Tracy–Widom $F_2$ 与 Airy 核；KPZ 线系综的量子 Toda 格生成元与 KPZ 固定点的双正交转移核则回调卷八·第 3 章的可积系统理论。
+> 1. **奇异 SPDE、可积系统与对称函数接口**：KPZ 方程的 Cole–Hopf 重整化直接承接第 9 章正则性结构；LPP 至 Laguerre 酉系综的精确映射依托卷四第 19 章的 RSK 对应与 Schur 多项式，并直连第 11 章 Tracy–Widom $F_2$ 与 Airy 核；KPZ 线系综的量子 Toda 格生成元与 KPZ 固定点的双正交转移核则回调卷八第 3 章的可积系统理论。
 > 2. **极值统计与树状级联的统一机制**：KPZ 定向聚合物在 $(1+1)$ 维受短程几何约束呈 $t^{1/3}$ 涨落，而平均场 SK 自旋玻璃在完全图上对应高维随机能量景观，其低温纯态权重由 Ruelle 概率级联（Poisson–Dirichlet 过程）支配——与第 8 章分枝布朗运动极值及 Derrida 随机能量模型（REM/GREM）共享同一套极值点过程和超度量树几何。
-> 3. **高维统计推断与算法相变接口**：在带植入信号的矩阵估计、社区检测（SBM）与随机约束满足（$k$-SAT、极大割）中，Guerra 高斯插值与 Parisi/RSB 变分原理已成为计算互信息极限与信息–计算间隙的标准工具，而自旋玻璃腔方法（TAP 方程）直接化身为卷十·第 15 章与第 11 章中的近似消息传递（AMP）算法及其状态演化理论。
+> 3. **高维统计推断与算法相变接口**：在带植入信号的矩阵估计、社区检测（SBM）与随机约束满足（$k$-SAT、极大割）中，Guerra 高斯插值与 Parisi/RSB 变分原理已成为计算互信息极限与信息–计算间隙的标准工具，而自旋玻璃腔方法（TAP 方程）直接化身为卷十第 15 章与第 11 章中的近似消息传递（AMP）算法及其状态演化理论。
 
 ## 本章习题
 

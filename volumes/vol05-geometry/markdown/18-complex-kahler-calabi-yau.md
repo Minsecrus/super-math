@@ -101,7 +101,7 @@ $$
 >
 > 特别地，当 $q=0$ 时，满足 $\bar{\partial}\alpha=0$ 的 $(p,0)$-形式称为**全纯 $p$-形式**，其层记为 $\Omega^p_M$，故 $H^{p,0}_{\bar{\partial}}(M) = H^0(M,\Omega^p_M)$。
 
-以卷三·第 8 章求解非齐次 $\bar{\partial}$-方程所用的一维 Cauchy–Pompeiu 积分为基本工具（该处只处理紧支 $(0,1)$-形式），在多圆盘 $\Delta^n\subset{\mathbb{C}}^n$ 上对出现的 $\mathrm{d}\bar z^k$ 指标作归纳、逐变量消去 $\mathrm{d}\bar z^k$，即得如下标准结果（$\bar{\partial}$-Poincaré 引理本身的归纳证明从略）：
+以卷三第 8 章求解非齐次 $\bar{\partial}$-方程所用的一维 Cauchy–Pompeiu 积分为基本工具（该处只处理紧支 $(0,1)$-形式），在多圆盘 $\Delta^n\subset{\mathbb{C}}^n$ 上对出现的 $\mathrm{d}\bar z^k$ 指标作归纳、逐变量消去 $\mathrm{d}\bar z^k$，即得如下标准结果（$\bar{\partial}$-Poincaré 引理本身的归纳证明从略）：
 
 > [!IMPORTANT] 定理 18.5（$\bar{\partial}$-Poincaré 引理与 Dolbeault–Grothendieck 同构）
 > 设 $\Delta^n\subset{\mathbb{C}}^n$ 为开多圆盘。对任意 $q\ge 1$ 及 $\bar{\partial}$-闭形式 $\alpha\in\Omega^{p,q}(\Delta^n)$，在任意相对紧子多圆盘 $U$（$\overline{U}\subset\Delta^n$）上均存在 $\beta\in\Omega^{p,q-1}(U)$ 使 $\bar{\partial}\beta = \alpha|_U$。由此推出：
@@ -346,7 +346,7 @@ $$
 >
 > 这里 $b_1(M)=1$ 为奇数且 $b_2(M)=0$，同时违背定理 18.10(2) 的两条必要条件。因此 Hopf 曲面 $S^1\times S^3$ 是紧致复流形，却**不可能装备任何 Kähler 度规**（亦不存在任何辛形式）。类似地，利用八元数叉积可在 $S^6$ 上构造殆复结构，但因 $b_2(S^6)=0$，$S^6$ 不可能是 Kähler 流形。
 
-Kähler 恒等式的另一项重要推论是将代数上的 ${\mathfrak{sl}}_2({\mathbb{C}})$ 表示论（卷四·第 13 章）直接嵌入上同调空间：
+Kähler 恒等式的另一项重要推论是将代数上的 ${\mathfrak{sl}}_2({\mathbb{C}})$ 表示论（卷四第 13 章）直接嵌入上同调空间：
 
 > [!IMPORTANT] 定理 18.11（Lefschetz 硬定理与本原分解）
 > 在紧致 Kähler 流形 $(M^{2n},\omega)$ 上，定义次数计数算子 $H|_{\Omega^k} \coloneqq (k-n)\,\mathrm{id}$。则：
@@ -368,7 +368,7 @@ Kähler 恒等式的另一项重要推论是将代数上的 ${\mathfrak{sl}}_2({
 
 **证明.** (1) 因 $L$ 提升次数 $+2$、$\Lambda$ 降低次数 $-2$，$[H,L]=2L$ 与 $[H,\Lambda]=-2\Lambda$ 显然成立。验证 $[L,\Lambda]=H$ 只需在任意点正交基 $\{e^1,Je^1,\dots,e^n,Je^n\}$（$\omega=\sum e^j\wedge Je^j$）下逐一检验：$L=\sum_{j=1}^n \epsilon_j$ 与 $\Lambda=\sum_{j=1}^n \iota_j$ 分解为 $n$ 个彼此对易的二维复平面上的单模算子之和；在每个单平面上直接算得 $[\epsilon_j,\iota_j]$ 在 $0,1,2$-形式上分别等于 $-1,0,+1$（即 $\deg_j - 1$），求和即得 $[L,\Lambda] = (\sum_j\deg_j - n)\mathrm{id} = (k-n)\mathrm{id} = H$。再由定理 18.9，因 $[L,\mathrm{d}]=0$ 且 $[L,\partial^*]=i\bar{\partial}$、$[L,\bar{\partial}^*]=-i\partial$，算得 $[L,\Delta_{\mathrm{d}}] = [L,\mathrm{d}\mathrm{d}^*+\mathrm{d}^*\mathrm{d}] = \mathrm{d}[L,\mathrm{d}^*]+[L,\mathrm{d}^*]\mathrm{d} = i(\mathrm{d}(\bar{\partial}-\partial)+(\bar{\partial}-\partial)\mathrm{d}) = 0$（由 (18.2)）；取伴随即得 $[\Lambda,\Delta_{\mathrm{d}}]=0$。故 $L,\Lambda,H$ 保持有限维空间 $\mathcal{H}^*(M;{\mathbb{C}})$。
 
-(2)–(3) 回顾卷四·第 13 章有限维 ${\mathfrak{sl}}_2({\mathbb{C}})$-表示的完全可约性与权空间结构：每个不可约表示 $V_m$ 具有对称权链 $-m,-m+2,\dots,m-2,m$，最低权向量满足 $\Lambda v=0$（即本原元，对应次数 $k=n-m\le n$），其上逐次作用 $L$ 给出整个不可约子空间 $V_m=\bigoplus_{r=0}^m {\mathbb{C}} L^r v$，且 $L^m\colon V_m^{(-m)}\xrightarrow{\sim} V_m^{(+m)}$ 是同构。将 $\mathcal{H}^*(M;{\mathbb{C}})$ 分解为不可约 ${\mathfrak{sl}}_2({\mathbb{C}})$-模直和，按权值 $H=k-n$ 归并立即得到本原分解 (2)，并在权值 $-k$（次数 $n-k$）与 $+k$（次数 $n+k$）之间给出同构 $L^k\colon \mathcal{H}^{n-k}\xrightarrow{\sim}\mathcal{H}^{n+k}$。由于 $L\colon\mathcal{H}^{m-2}\to\mathcal{H}^m$ 在 $m\le n$ 时单射（对应不可约表示左半段上升算子单射），立得 $b_{m-2}\le b_m$（$m\le n$）。 $\blacksquare$
+(2)–(3) 回顾卷四第 13 章有限维 ${\mathfrak{sl}}_2({\mathbb{C}})$-表示的完全可约性与权空间结构：每个不可约表示 $V_m$ 具有对称权链 $-m,-m+2,\dots,m-2,m$，最低权向量满足 $\Lambda v=0$（即本原元，对应次数 $k=n-m\le n$），其上逐次作用 $L$ 给出整个不可约子空间 $V_m=\bigoplus_{r=0}^m {\mathbb{C}} L^r v$，且 $L^m\colon V_m^{(-m)}\xrightarrow{\sim} V_m^{(+m)}$ 是同构。将 $\mathcal{H}^*(M;{\mathbb{C}})$ 分解为不可约 ${\mathfrak{sl}}_2({\mathbb{C}})$-模直和，按权值 $H=k-n$ 归并立即得到本原分解 (2)，并在权值 $-k$（次数 $n-k$）与 $+k$（次数 $n+k$）之间给出同构 $L^k\colon \mathcal{H}^{n-k}\xrightarrow{\sim}\mathcal{H}^{n+k}$。由于 $L\colon\mathcal{H}^{m-2}\to\mathcal{H}^m$ 在 $m\le n$ 时单射（对应不可约表示左半段上升算子单射），立得 $b_{m-2}\le b_m$（$m\le n$）。 $\blacksquare$
 
 本原分解与 Hodge 星算子结合，进一步给出控制相交形式符号差的两大经典定理：
 
@@ -665,11 +665,11 @@ $$
 > (3) **偏微分方程**：Kodaira 消没基于线性椭圆 Bochner 恒等式，而 Calabi–Yau 度规的存在性归结为完全非线性复 Monge–Ampère 方程（无闭式初等表达式，却能由 Yau 理论严格保证存在唯一）；
 > (4) **代数几何与镜像对称**：Kodaira 嵌入定理刻画了何时紧 Kähler 流形为射影代数簇；而五次三折的 Hodge 数 $(h^{1,1},h^{2,1})=(1,101)$ 与其镜像族的 $(101,1)$ 互换（$\chi\mapsto -\chi$），成为超弦理论紧致化与镜像对称猜想的原点。
 
-## 18.4 几何镜像：${\mathbb{CP}}^1, {\mathbb{CP}}^2$ 上 Fubini–Study 度规与曲率数值验证
+## 18.4 数值实验：${\mathbb{CP}}^1, {\mathbb{CP}}^2$ 上 Fubini–Study 度规与曲率数值验证
 
 ——
 
-#### 数值与代码镜像：Fubini–Study 势、Kähler 闭性、Ricci 常数与第一 Chern 类数值验证
+#### Fubini–Study 势、Kähler 闭性、Ricci 常数与第一 Chern 类数值验证
 
 在 ${\mathbb{CP}}^1\cong S^2$ 的仿射图卡 $z=x+iy$ 上，从 Fubini–Study 势 $\Phi(z)=\ln(1+|z|^2)$ 出发，利用四阶中心差分计算 $\Omega_{\mathrm{FS}}=i\partial\bar{\partial}\Phi = \frac{1}{2}(\Phi_{xx}+\Phi_{yy})\,\mathrm{d} x\wedge\mathrm{d} y$ 与整正规化 Kähler 形式 $\omega_{\mathrm{FS}}=\frac{1}{2\pi}\Omega_{\mathrm{FS}}$，同时由 $\rho = -i\partial\bar{\partial}\ln g_{z\bar z} = -\frac{1}{2}\Delta_{\mathrm{Euc}}(\ln g_{z\bar z})\,\mathrm{d} x\wedge\mathrm{d} y$ 逐点验证 Kähler–Einstein 常数 $\operatorname{Ric}(g_{\mathrm{FS}})=2 g_{\mathrm{FS}}$，并通过自适应数值积分（`scipy.integrate.quad`）检验 $\int_{{\mathbb{CP}}^1}\omega_{\mathrm{FS}}=1$（即 $c_1({\mathcal{O}}(1))=1$）与 $\int_{{\mathbb{CP}}^1}\frac{\rho}{2\pi}=2$（即 $c_1(T{\mathbb{CP}}^1)=2$）。随后在 ${\mathbb{CP}}^2$ 的实四维仿射图卡 $u=(x_1,y_1,x_2,y_2)$ 上，构造 $\omega_{\mathrm{FS}}$ 的 $4\times 4$ 反对称系数阵 $W(u)$，用四阶中心差分检验外微分 $\mathrm{d}\omega_{\mathrm{FS}}=0$ 至 $10^{-12}$ 精度，并通过 Pfaffian $\omega_{\mathrm{FS}}^2 = 2\operatorname{Pf}(W)\,\mathrm{d}^4 u$ 数值积分验证 $\int_{{\mathbb{CP}}^2}\omega_{\mathrm{FS}}^2 = 1$。
 

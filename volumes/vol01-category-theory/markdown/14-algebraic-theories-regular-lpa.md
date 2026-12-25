@@ -10,7 +10,7 @@
 
 ## 14.1 Lawvere 理论与有限积草图
 
-在经典 Birkhoff 泛代数中，一个代数理论由运算符号集（signature）与等式公理集给出。然而，同一个群理论既可以用 $(m, e, i)$ 表示，也可以只用一个二元除法 $x/y = xy^{-1}$ 表示，类似于用不同坐标系描述同一几何流形。Lawvere 理论给出了泛代数的无坐标公理化表述：**代数理论本身是一个具有有限积的范畴，而代数模型即保有限积函子（函子语义，functorial semantics）**。
+在经典 Birkhoff 泛代数中，一个代数理论由运算符号集（signature）与等式公理集给出。然而同一个群理论既可以用 $(m, e, i)$ 表示，也可以只用一个二元除法 $x/y = xy^{-1}$ 表示，类似于用不同坐标系描述同一几何流形。Lawvere 理论给出了泛代数的无坐标公理化表述：**代数理论本身是一个具有有限积的范畴，而代数模型即保有限积函子（函子语义，functorial semantics）**。
 
 > [!NOTE] 定义 14.1（Lawvere 理论与模型范畴）
 > 记 $\mathbf{FinSet}_{\mathrm{sk}}$ 为有限集范畴的骨架，其对象为 $\mathbf{n} = \{1, \dots, n\}$（$n \in \mathbb{N}$）。因 $\mathbf{FinSet}_{\mathrm{sk}}$ 中 $\mathbf{n} = \coprod_{i=1}^n \mathbf{1}$，对偶范畴 $\mathbf{FinSet}_{\mathrm{sk}}^{\mathrm{op}}$ 正是由单个对象 $1$ 自由生成的有限积范畴（对象 $n$ 即 $n$ 重积 $1^n$）。
@@ -305,7 +305,7 @@ $$
 
 ——
 
-#### 代码与类型镜像：算畴表达式树与正则像分解实战（Haskell & TypeScript）
+#### 算畴表达式树与正则像分解实战（Haskell & TypeScript）
 
 **Haskell 实现**（自由算畴作为多叉表达式树、树嫁接复合 `gamma` 与算畴代数求值）：
 

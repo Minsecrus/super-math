@@ -6,7 +6,7 @@
 > 进入现代科学计算与机器学习，我们不仅要控制代数求值的舍入误差，还须对由数百万条基本运算、甚至嵌套隐式方程求解器构成的复杂程序求精确梯度。本章建立计算数学的两块基石：
 >
 > 1. **误差分析骨架**：区分问题固有的灵敏度（条件数）与算法的数值品质（后向稳定性），用 $\gamma_k$ 引理给出求和、内积与正交化过程的定量误差界；
-> 2. **自动微分与隐式求导**：沿计算图建立前向模式（JVP）与反向模式（VJP），证明反向求完整梯度仅需常数倍前向代价的 Baur–Strassen 定理，并借助卷三·第 3 章的隐函数定理对不动点与优化层直接求导。
+> 2. **自动微分与隐式求导**：沿计算图建立前向模式（JVP）与反向模式（VJP），证明反向求完整梯度仅需常数倍前向代价的 Baur–Strassen 定理，并借助卷三第 3 章的隐函数定理对不动点与优化层直接求导。
 
 ## 1.1 IEEE 754 浮点模型、条件数与后向误差分析
 
@@ -316,7 +316,7 @@ $$
 >
 >   等价地对所有节点 $j$ 均有 $\bar{v}_j = \bar{v}_j^{(0)} + \sum_{k\in\mathrm{Ch}(j)} \bar{v}_k \frac{\partial \varphi_k}{\partial v_j}$。回扫结束时，输入节点的伴随向量 $(\bar{v}_{1-n},\dots,\bar{v}_0)^T$ 恰为**向量 Jacobian 积**（VJP）$J_f(x)^T w$。
 
-从微分几何观点（卷五·第 1 章）看，前向模式实现的是切映射推前 $\mathrm{d} f_x:T_x{\mathbb{R}}^n\to T_{f(x)}{\mathbb{R}}^m$，反向模式实现的则是余切映射拉回 $\mathrm{d} f_x^*: T_{f(x)}^*{\mathbb{R}}^m\to T_x^*{\mathbb{R}}^n$，二者通过自然配对构成线性伴随对偶：
+从微分几何观点（卷五第 1 章）看，前向模式实现的是切映射推前 $\mathrm{d} f_x:T_x{\mathbb{R}}^n\to T_{f(x)}{\mathbb{R}}^m$，反向模式实现的则是余切映射拉回 $\mathrm{d} f_x^*: T_{f(x)}^*{\mathbb{R}}^m\to T_x^*{\mathbb{R}}^n$，二者通过自然配对构成线性伴随对偶：
 
 ![矢量示意图](./figures/tikz-2490691cb3.svg)
 
@@ -377,7 +377,7 @@ $$
 
 ## 1.3 隐函数微分与不动点、优化层的伴随求导
 
-在物理仿真与可微优化中，状态变量 $z^*(\theta)\in{\mathbb{R}}^d$ 往往不是参数 $\theta\in{\mathbb{R}}^p$ 的显式复合，而是由非线性方程 $F(z^*,\theta)=0$、不动点方程 $z^*=T(z^*,\theta)$ 或最优性条件 $\nabla_z g(z^*,\theta)=0$ 隐式刻画。若直接把迭代求解器展开 $K$ 步再做反向 AD，不仅磁带内存随 $K$ 线性增长，还会受制于迭代截断与条件分支。借助卷三·第 3 章的隐函数定理，可直接基于收敛解求导而无需展开迭代历史。
+在物理仿真与可微优化中，状态变量 $z^*(\theta)\in{\mathbb{R}}^d$ 往往不是参数 $\theta\in{\mathbb{R}}^p$ 的显式复合，而是由非线性方程 $F(z^*,\theta)=0$、不动点方程 $z^*=T(z^*,\theta)$ 或最优性条件 $\nabla_z g(z^*,\theta)=0$ 隐式刻画。若直接把迭代求解器展开 $K$ 步再做反向 AD，不仅磁带内存随 $K$ 线性增长，还会受制于迭代截断与条件分支。借助卷三第 3 章的隐函数定理，可直接基于收敛解求导而无需展开迭代历史。
 
 > [!IMPORTANT] 定理 1.13（隐式层伴随微分定理）
 > 设 $F:{\mathbb{R}}^d\times{\mathbb{R}}^p\to{\mathbb{R}}^d$ 与标量损失 $L:{\mathbb{R}}^d\times{\mathbb{R}}^p\to{\mathbb{R}}$ 在 $(z^*,\theta)$ 邻域内连续可微，满足 $F(z^*,\theta)=0$ 且偏 Jacobian 矩阵 $A \coloneqq \partial_z F(z^*,\theta)\in{\mathbb{R}}^{d\times d}$ 可逆。令 $B \coloneqq \partial_\theta F(z^*,\theta)\in{\mathbb{R}}^{d\times p}$，记总损失 $\ell(\theta) \coloneqq L(z^*(\theta),\theta)$。则：
@@ -400,7 +400,7 @@ $$
 > $$
 > 3. 特别地，对不动点层 $z^* = T(z^*,\theta)$（取 $F(z,\theta)=z-T(z,\theta)$），当局部压缩系数 $\|\partial_z T(z^*,\theta)\|\le q < 1$ 时，$I-\partial_z T$ 由 Neumann 级数自动可逆，且伴随方程化为 $(I-\partial_z T)^T \mu = \nabla_z L$，$\nabla\ell(\theta)=\nabla_\theta L + (\partial_\theta T)^T\mu$（此处 $\mu=-\lambda$）。
 
-**证明.** (1) 直接由卷三·第 3 章的隐函数定理保证 $z^*(\theta)$ 局部存在唯一且 $C^1$；对恒等式 $F(z^*(\theta),\theta)\equiv 0$ 两端关于 $\theta$ 求全微分，得 $A\,\partial_\theta z^* + B = 0$。
+**证明.** (1) 直接由卷三第 3 章的隐函数定理保证 $z^*(\theta)$ 局部存在唯一且 $C^1$；对恒等式 $F(z^*(\theta),\theta)\equiv 0$ 两端关于 $\theta$ 求全微分，得 $A\,\partial_\theta z^* + B = 0$。
 
 (2) 对 $\ell(\theta)=L(z^*(\theta),\theta)$ 应用链式法则并代入 $\partial_\theta z^* = -A^{-1}B$：
 
@@ -433,7 +433,7 @@ $$
 
 **证明.** (1) 逐步微分 $z_{k+1}=Mz_k+C\theta$ 得 $J_{k+1}=MJ_k+C$（$J_0=0$），直接展开即 $J_k = \sum_{j=0}^{k-1} M^j C$。而精确隐式导数为 $J_*=(I-M)^{-1}C = \sum_{j=0}^\infty M^j C$，两式相减即得 $J_k - J_* = -\sum_{j=k}^\infty M^j C = -M^k(I-M)^{-1}C$，取范数立得误差界。
 
-(2) 由 $z_0\in\overline{B}$ 与不变性 $T(\overline{B},\theta)\subseteq\overline{B}$ 归纳可知，整个迭代列 $z_k(\theta)$ 始终留于 $\overline{B}$ 内；由完备度量空间 $\overline{B}$ 上的 Banach 压缩定理（卷三·第 3 章），对每个 $\theta\in\Theta$ 存在唯一不动点 $z^*(\theta)\in\overline{B}$，且 $\|z_k(\theta) - z^*(\theta)\|\le q^k \|z_0 - z^*(\theta)\|$。对迭代式微分得 $J_{k+1} = A_k J_k + B_k$，其中 $A_k\coloneqq\partial_z T(z_k,\theta),\ B_k\coloneqq\partial_\theta T(z_k,\theta)$；而 $J_* = A_* J_* + B_*$。相减并插入交叉项得
+(2) 由 $z_0\in\overline{B}$ 与不变性 $T(\overline{B},\theta)\subseteq\overline{B}$ 归纳可知，整个迭代列 $z_k(\theta)$ 始终留于 $\overline{B}$ 内；由完备度量空间 $\overline{B}$ 上的 Banach 压缩定理（卷三第 3 章），对每个 $\theta\in\Theta$ 存在唯一不动点 $z^*(\theta)\in\overline{B}$，且 $\|z_k(\theta) - z^*(\theta)\|\le q^k \|z_0 - z^*(\theta)\|$。对迭代式微分得 $J_{k+1} = A_k J_k + B_k$，其中 $A_k\coloneqq\partial_z T(z_k,\theta),\ B_k\coloneqq\partial_\theta T(z_k,\theta)$；而 $J_* = A_* J_* + B_*$。相减并插入交叉项得
 
 $$
 J_{k+1} - J_* = A_k(J_k - J_*) + (A_k - A_*)J_* + (B_k - B_*).
@@ -444,7 +444,7 @@ $$
 > [!WARNING] 按状态残差早停导致的单步梯度失真
 > 自动微分只求取*实际执行代码路径*的导数，而非数学极限的导数。考虑一维收缩映射 $z_{k+1} = 0.99 z_k + \theta$，在 $\theta=0$、初值 $z_0=0$ 处启动带容差停机的迭代求解器：第 $1$ 步后 $z_1=0$，状态残差 $|z_1-z_0|=0$ 随即触发早停。然而对该单步执行路径做反向 AD 返回 $\frac{\mathrm{d} z_1}{\mathrm{d}\theta}=1$，而真实不动点 $z^*(\theta)=\frac{\theta}{1-0.99}=100\theta$ 的导数为 $100$，相对梯度误差达 $\mathbf{99\%}$。由此可见，隐式层的梯度精度不仅依赖状态残差 $\|z_k-T(z_k,\theta)\|$，还须独立监控伴随方程 (1.7) 的线性残差 $\|A^T\lambda + \nabla_z L\|$。
 
-## 1.4 数值镜像：失正交对比、自包含反向 AD 引擎与隐式层求导
+## 1.4 数值实验：失正交对比、自包含反向 AD 引擎与隐式层求导
 
 本节用纯 Python（NumPy / SciPy，零外部重依赖）构造三合一数值验证实验，完整复现本章全部核心现象（工业界大规模生产中，类似自动微分与隐式求导机制由 `JAX`、`PyTorch` 等框架底层自动调度）：
 
@@ -628,9 +628,9 @@ Unroll K=15: rel_grad_err=3.138e-08
 > [!NOTE] 多维视角与跨卷贯通：条件数、余切拉回与伴随思想的统一
 > 本章建立的“灵敏度—稳定性—伴随”三元组贯穿整个第十卷并与前五卷紧密相连：
 >
-> 1. **分析与几何接口**：反向模式 AD 是卷五·第 1 章微分映射余切拉回 $\mathrm{d} f^*$ 的离散计算图实现；隐式层求导是卷三·第 3 章压缩映射与隐函数定理的算法化推论。
+> 1. **分析与几何接口**：反向模式 AD 是卷五第 1 章微分映射余切拉回 $\mathrm{d} f^*$ 的离散计算图实现；隐式层求导是卷三第 3 章压缩映射与隐函数定理的算法化推论。
 > 2. **数值线代与 PDE 接口**：本章的 $\gamma_k$ 后向误差分析是第 2 章 LU/QR/SVD 稳定性与第 3 章 Krylov 迭代误差控制的地基；定理 1.13 的有限维伴随系统 $A^T\lambda=-\nabla_z L$，将在第 9 章直接推广为偏微分方程约束优化中的连续/离散伴随状态法。
-> 3. **优化与机器学习接口**：Baur–Strassen 廉价梯度定理保证了第 12–13 章全部一阶优化算法与第 17 章深度神经网络反向传播的可行性，而例 1.5 的稳定 Log-Sum-Exp 将反复出现在第 16 章对数域 Sinkhorn 传输与卷七·第 5 章指数族推断中。
+> 3. **优化与机器学习接口**：Baur–Strassen 廉价梯度定理保证了第 12–13 章全部一阶优化算法与第 17 章深度神经网络反向传播的可行性，而例 1.5 的稳定 Log-Sum-Exp 将反复出现在第 16 章对数域 Sinkhorn 传输与卷七第 5 章指数族推断中。
 
 ## 本章习题
 
@@ -651,5 +651,5 @@ $$
     \le \frac{\kappa(A)\,\|\Delta A\|/\|A\|}{1 - \kappa(A)\,\|\Delta A\|/\|A\|},
 $$
 
-  其中 $\kappa(A)=\|A\|\|A^{-1}\|$ 为矩阵条件数（可逆性与逆矩阵范数界即卷三·第 3 章引理 3.10 的 Neumann 级数扰动引理）。
+  其中 $\kappa(A)=\|A\|\|A^{-1}\|$ 为矩阵条件数（可逆性与逆矩阵范数界即卷三第 3 章引理 3.10 的 Neumann 级数扰动引理）。
 6. **1.6** **[编程]**  编写自包含 Python 程序，在双精度下对交错调和级数 $S_N = \sum_{k=1}^{N} \frac{(-1)^{k-1}}{k}$（$N=10^5$）以及病态相消序列 $[10^{16}, 1, 1, \dots, 1, -10^{16}]$（含 $10^5$ 个 $1$）分别比较四种求和方法：（a）顺序累加；（b）平衡二叉求和；（c）Kahan 补偿求和；（d）先排序/高精度真值对照，定量输出各方法的绝对与相对误差并验证 Kahan 补偿对顺序误差的消除效果。

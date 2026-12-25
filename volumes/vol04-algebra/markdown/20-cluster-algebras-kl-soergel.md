@@ -51,7 +51,7 @@ $$
 x_1,\ x_2,\ \frac{x_2 + 1}{x_1},\ \frac{x_1 + x_2 + 1}{x_1 x_2},\ \frac{x_1 + 1}{x_2},\ x_1,\ x_2
 $$
 
-  （第 20.5 节用 SymPy 逐一校验）。当 $n = 6$ 时为 $A_3$ 型，六边形的 $9$ 条内对角线恰构成全部 $9$ 个丛变量，而 $14 = C_4$（Catalan 数）个三角剖分构成 $14$ 个无标号丛，以翻转相邻关系连成三维多胞体——**Stasheff 结合多面体（Associahedron）** $K_4$ 的 $1$-骨架（直连第 21 章及卷五·第 21 章的 $A_\infty$-关系）。
+  （第 20.5 节用 SymPy 逐一校验）。当 $n = 6$ 时为 $A_3$ 型，六边形的 $9$ 条内对角线恰构成全部 $9$ 个丛变量，而 $14 = C_4$（Catalan 数）个三角剖分构成 $14$ 个无标号丛，以翻转相邻关系连成三维多胞体——**Stasheff 结合多面体（Associahedron）** $K_4$ 的 $1$-骨架（直连第 21 章及卷五第 21 章的 $A_\infty$-关系）。
 
 ### 20.1.2 Laurent 现象、正性定理与 ADE 有限型分类
 
@@ -100,7 +100,7 @@ $$
 - **Grassmannian 坐标环**（Scott 定理）：任意 ${\mathbb{C}}[\operatorname{Gr}(k, n)]$ 均带有一个典范丛代数结构（$k = 2$ 时即例 20.2 的多边形三角剖分），当 $(k, n)$ 为 $(2, n), (3, 6), (3, 7), (3, 8)$ 时恰为有限型（分别对应 $A_{n-3}, D_4, E_6, E_8$）。
 - **标记曲面 Teichmüller 坐标**（Fomin–Shapiro–Thurston）：带边界标记点的紧定向曲面的理想三角剖分给出有向弧箭图，翻转对角线即突变；带圆点标记的双曲装饰 Teichmüller 空间 Penner $\lambda$-长度恰满足 Ptolemy 交换关系。
 - **BMRRT 丛范畴与倾斜对象**：对于无环箭图 $Q$，在导出范畴 $D^b(\mathrm{mod}\text{-}kQ)$ 中模去自等价 $\tau^{-1}[1]$（Auslander–Reiten 平移与移位）构造三角化**丛范畴** $\mathcal{C}_Q$；丛与不可分解刚性对象之间的最大直和（丛倾斜对象）一一对应，Caldero–Chapoton 映射将对象映回丛变量。
-- **GHKK 散射图与 $\theta$-基**：Gross–Hacking–Keel–Kontsevich 将丛代数解释为对数 Calabi–Yau 簇的镜像（衔接卷八·第 19 章同调镜像对称），在 $g$-向量空间 ${\mathbb{R}}^n$ 中构造由满足一致性乘积条件的墙（walls）构成的**散射图**（scattering diagram）。通过枚举折线（broken lines）定义的**$\theta$-函数**构成丛代数（甚至其上丛代数）的典范线性基，其结构常数自动非负，从而同时证明了 Laurent 正性定理与 $c$-向量符号相干性。
+- **GHKK 散射图与 $\theta$-基**：Gross–Hacking–Keel–Kontsevich 将丛代数解释为对数 Calabi–Yau 簇的镜像（衔接卷八第 19 章同调镜像对称），在 $g$-向量空间 ${\mathbb{R}}^n$ 中构造由满足一致性乘积条件的墙（walls）构成的**散射图**（scattering diagram）。通过枚举折线（broken lines）定义的**$\theta$-函数**构成丛代数（甚至其上丛代数）的典范线性基，其结构常数自动非负，从而同时证明了 Laurent 正性定理与 $c$-向量符号相干性。
 
 ## 20.3 Kazhdan–Lusztig 多项式与 Iwahori–Hecke 代数
 
@@ -211,11 +211,11 @@ $$
 - 沿 $\ell(w)$ 归纳证明：对每个 $B_w$，$(L_\rho, \langle -, - \rangle)$ 满足 HL 与 HR 关系（与第 19.4 节拟阵 Chow 环的 Kähler 包装完全平行。）
 - 一旦 HR 成立，在将 $B_w \otimes_R B_s$ 拆分为 $\bigoplus B_z$ 的过程中，某个低阶重数恰由交截型的*符号差*与*秩*确定；HR 严格正定性保证这些交截型在非零处非退化，迫使 $\overline{B}_w$ 仅在严格正度数支持（即 $\operatorname{ch}(B_w) = H_w + \sum_{y < w} h_{y, w} H_y$ 中 $h_{y, w} \in v{\mathbb{Z}}_{\ge 0}[v]$）。由定理 20.5 的唯一性，立得 $\operatorname{ch}(B_w) = \underline{H}_w$。
 
-## 20.5 代码镜像：箭图突变引擎与 $S_4$ KL 多项式计算
+## 20.5 代码：箭图突变引擎与 $S_4$ KL 多项式计算
 
 ——
 
-#### 数值与代码镜像：Python / SymPy：箭图突变、Laurent 检验与 Kazhdan–Lusztig 递推器
+#### Python / SymPy：箭图突变、Laurent 检验与 Kazhdan–Lusztig 递推器
 
 下方脚本实现：(A) 通用交换矩阵突变引擎，在 $A_2$（$5$-周期）、$A_3$（BFS 搜索全部 $84$ 个有标号种子与 $9$ 个丛变量，并逐一断言 Laurent 分母为单项式）与仿射 Kronecker 箭图 $A_1^{(1)}$ 上检验 Laurent 现象与系数非负性；(B) 按定理 20.5 递推计算 $S_3, S_4$ 的全部 Kazhdan–Lusztig 多项式 $P_{y, w}(q)$，校验次数界、非负性，并输出 $S_4$ 中全部 $6$ 个非平凡 KL 多项式。
 
@@ -324,7 +324,7 @@ $$
 
 > [!NOTE] 不变量账本与跨章联系：丛代数与 Hecke 范畴化
 > - **ADE 统一共振**。第 4.2 节 Gabriel 箭图有限表示型、第 13.3 节复单李代数 Dynkin 分类与本章定理 20.4 有限型箭图丛代数，在“正根个数 = 不可分解对象数 = 非初始丛变量数”这一计数层面严格一致。
-> - **Laurent 现象与 $g$-向量扇**。丛变量属于 ${\mathbb{Z}}_{\ge 0}[\mathbf{x}^{\pm 1}]$；主系数下的 $F$-多项式与 $g$-向量将突变动力学编码为多面体扇，并通过 GHKK 散射图连接镜像对称（卷八·第 19 章）。
+> - **Laurent 现象与 $g$-向量扇**。丛变量属于 ${\mathbb{Z}}_{\ge 0}[\mathbf{x}^{\pm 1}]$；主系数下的 $F$-多项式与 $g$-向量将突变动力学编码为多面体扇，并通过 GHKK 散射图连接镜像对称（卷八第 19 章）。
 > - **从 KL 多项式到组合 Hodge 理论**。Soergel 双模实现了 $\mathcal{H}(W)$ 的范畴化（第 15.3 章），Elias–Williamson 通过在 $\overline{B}_w$ 上验证 Hodge–Riemann 关系给出一切 Coxeter 群的 KL 非负性，与第 19.4 节拟阵 Chow 环并列构成现代代数组合的 Hodge 范式。
 
 ## 本章习题

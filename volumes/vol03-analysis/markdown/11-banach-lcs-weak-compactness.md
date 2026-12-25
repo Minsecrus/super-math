@@ -126,7 +126,7 @@ $$
 
   **(1)** 任选 $a_0 \in A,\, b_0 \in B$，记 $x_0 \coloneqq b_0 - a_0$ 并构造平移差集 $U \coloneqq A - B + x_0 = \{a - b + x_0 \mid a \in A, b \in B\}$。则 $U$ 是包含原点 $0$ 的凸开集；又因 $A \cap B = \emptyset$，故 $x_0 \notin U$，从而其 Minkowski 规范满足 $p_U(x_0) \ge 1$。在一维子空间 $\mathbb{R} x_0$ 上定义 $u_0(t x_0) \coloneqq t$：当 $t \ge 0$ 时 $u_0(tx_0) = t \le t p_U(x_0) = p_U(tx_0)$，当 $t < 0$ 时 $u_0(tx_0) < 0 \le p_U(tx_0)$。由定理 11.2(1) 将 $u_0$ 延拓为实线性泛函 $u : X \to \mathbb{R}$ 使 $u \le p_U$。由于 $U$ 是 $0$ 的邻域且 $u(x) < 1$（$\forall x \in U$）、$u(x) > -1$（$\forall x \in -U$），故 $u$ 在 $U \cap (-U)$ 上有界，从而 $u$ 连续。此外对一切 $a \in A, b \in B$ 有 $a - b + x_0 \in U$，故 $u(a) - u(b) + 1 = u(a - b + x_0) < 1$，即 $u(a) < u(b)$。令 $\gamma \coloneqq \inf_{b\in B} u(b)$；因 $u \neq 0$ 为非平凡线性泛函，它将开集 $A$ 映为 $\mathbb{R}$ 中的开区间，故必有 $u(a) < \gamma \le u(b)$。
 
-  **(2)** 因 $A$ 闭、$B$ 紧且 $A \cap B = \emptyset$，由局部凸性与紧集有限子覆盖存在对称凸开邻域 $V \ni 0$ 使 $(A + V) \cap (B + V) = \emptyset$（在赋范空间中直接取半径 $r = \frac{1}{3}\operatorname{dist}(A, B) > 0$ 的开球 $V = B_r(0)$）。将 (1) 应用于凸开集 $A' = A + V$ 与凸集 $B' = B + V$，得非零 $u \in X^*$ 使 $u(a + v_1) < u(b + v_2)$ 对一切 $a \in A, b \in B, v_1, v_2 \in V$ 成立。因 $u \neq 0$ 且 $V$ 含原点开邻域，记 $\eta \coloneqq \sup_{v\in V} u(v) > 0$，立得 $u(a) + \eta \le u(b) - \eta$，从而取 $\gamma_1 = \sup_{a\in A} u(a) < \inf_{b\in B} u(b) = \gamma_2$ 完成严格分离。（有限维空间 $\mathbb{R}^n$ 中免选择公理的闭凸集投影构造证法及其凸对偶应用见卷十·第 11 章。） $\blacksquare$
+  **(2)** 因 $A$ 闭、$B$ 紧且 $A \cap B = \emptyset$，由局部凸性与紧集有限子覆盖存在对称凸开邻域 $V \ni 0$ 使 $(A + V) \cap (B + V) = \emptyset$（在赋范空间中直接取半径 $r = \frac{1}{3}\operatorname{dist}(A, B) > 0$ 的开球 $V = B_r(0)$）。将 (1) 应用于凸开集 $A' = A + V$ 与凸集 $B' = B + V$，得非零 $u \in X^*$ 使 $u(a + v_1) < u(b + v_2)$ 对一切 $a \in A, b \in B, v_1, v_2 \in V$ 成立。因 $u \neq 0$ 且 $V$ 含原点开邻域，记 $\eta \coloneqq \sup_{v\in V} u(v) > 0$，立得 $u(a) + \eta \le u(b) - \eta$，从而取 $\gamma_1 = \sup_{a\in A} u(a) < \inf_{b\in B} u(b) = \gamma_2$ 完成严格分离。（有限维空间 $\mathbb{R}^n$ 中免选择公理的闭凸集投影构造证法及其凸对偶应用见卷十第 11 章。） $\blacksquare$
 
 > [!WARNING] 无穷维陷阱：借助 Hamel 基构造处处不连续的线性泛函
 > 在有限维赋范空间中，线性自动蕴含连续。然而在**任意无穷维赋范空间** $(X, \|\cdot\|)$ 上，总存在**不连续（无界）的线性泛函**。
@@ -326,11 +326,11 @@ $$
 \end{aligned}
 $$
 
-  然而左端恰好等于 $\|\varphi\|_{X^*}$（对 $\varphi(x)$ 旋转相位即见），右端却满足 $\operatorname{Re}\Lambda(\varphi) \le |\Lambda(\varphi)| \le \|\Lambda\|_{X^{**}}\|\varphi\|_{X^*} \le \|\varphi\|_{X^*}$，矛盾。故 $K = B_{X^{**}}$。
+  然而左端恰好等于 $\|\varphi\|_{X^*}$（对 $\varphi(x)$ 旋转相位即见），右端满足 $\operatorname{Re}\Lambda(\varphi) \le |\Lambda(\varphi)| \le \|\Lambda\|_{X^{**}}\|\varphi\|_{X^*} \le \|\varphi\|_{X^*}$，矛盾。故 $K = B_{X^{**}}$。
 
   **(2)** 映射 $J : (X, \sigma(X, X^*)) \to (J(X), \sigma(X^{**}, X^*))$ 由定义即为同胚。若 $X$ 自反，则 $J(B_X) = B_{X^{**}}$，由 Banach–Alaoglu 定理 11.12 知 $B_{X^{**}}$ 弱$^*$ 紧，故 $B_X$ 弱紧。反之若 $B_X$ 弱紧，则 $J(B_X)$ 是 Hausdorff 空间 $(X^{**}, \sigma(X^{**}, X^*))$ 的紧子集从而必为弱$^*$ 闭集；结合 (1) 的 Goldstine 稠密性立得 $J(B_X) = B_{X^{**}}$，按伸缩性即 $J(X) = X^{**}$。 $\blacksquare$
 
-虽然一般无穷维空间上的弱拓扑不可度量化（在一般拓扑空间中紧致性与序列紧致性并不等价，见第 2 章命题 2.14），但在 Banach 空间的弱拓扑中，两者却精确重合——这正是变分法与 PDE 弱解构造（第 15 章）抽取弱收敛子列的理论依据：
+虽然一般无穷维空间上的弱拓扑不可度量化（在一般拓扑空间中紧致性与序列紧致性并不等价，见第 2 章命题 2.14），但在 Banach 空间的弱拓扑中，两者精确重合——这正是变分法与 PDE 弱解构造（第 15 章）抽取弱收敛子列的理论依据：
 
 > [!IMPORTANT] 定理 11.15（Eberlein–Šmulian 定理）
 > 设 $X$ 为 Banach 空间，$A \subseteq X$。以下三条等价：
@@ -433,7 +433,7 @@ $$
   **第二步：证 $C \coloneqq \overline{\operatorname{conv}}(\operatorname{ext}(K)) = K$。**
   因 $K$ 闭凸且 $\operatorname{ext}(K) \subseteq K$，故 $C \subseteq K$。反证：若存在 $z_0 \in K \setminus C$，由于 $C$ 闭凸、$\{z_0\}$ 紧，由严格分离定理 11.4(2) 存在 $\psi \in X^*$ 使 $\sup_{x \in C} \operatorname{Re}\psi(x) < \operatorname{Re}\psi(z_0)$。设 $v \coloneqq \operatorname{Re}\psi$ 在 $K$ 上取最大值 $M' = \max_{z\in K} v(z) \ge v(z_0)$，则极大切片 $F' \coloneqq \{z \in K \mid v(z) = M'\}$ 如前所述是 $K$ 的非空紧极子集，且完全与 $C$ 不交（因 $C$ 上 $v < M'$）。然而由第一步，$F'$ 必包含 $K$ 的某个极点 $e \in \operatorname{ext}(K) \subseteq C$，矛盾。故 $K = C$。 $\blacksquare$
 
-Krein–Milman 定理在后续各章有重要应用：与 Banach–Alaoglu 定理结合，可立即排除 $c_0$ 作为任何 Banach 空间的对偶（习题 11.3）；在概率论中给出遍历不变测度的极点分解（卷七·第 1 章）；在第 13 章则保证任意幺 $C^*$-代数拥有足够的**纯态**（态空间 $\mathcal{S}(A)$ 的极点）以支撑不可约 GNS 表示。
+Krein–Milman 定理在后续各章有重要应用：与 Banach–Alaoglu 定理结合，可立即排除 $c_0$ 作为任何 Banach 空间的对偶（习题 11.3）；在概率论中给出遍历不变测度的极点分解（卷七第 1 章）；在第 13 章则保证任意幺 $C^*$-代数拥有足够的**纯态**（态空间 $\mathcal{S}(A)$ 的极点）以支撑不可约 GNS 表示。
 
 作为局部凸与 Fréchet 空间理论在偏微分方程与微局部分析中的重要应用，我们简要陈述 **Schwartz 核定理**：
 
@@ -456,11 +456,11 @@ Krein–Milman 定理在后续各章有重要应用：与 Banach–Alaoglu 定�
 > **注 11.22（Schauder 基、逼近性质与 Enflo 反例）**：
   与不含拓扑信息的代数 Hamel 基不同，称可分 Banach 空间 $X$ 中的序列 $(e_n)_{n=1}^\infty$ 为 **Schauder 基**（Schauder basis），若每个 $x \in X$ 均有唯一的范数收敛展开 $x = \sum_{n=1}^\infty c_n(x) e_n$（由闭图像与一致有界性原理，坐标泛函 $c_n \in X^*$ 连续且部分和投影 $P_N x = \sum_{n=1}^N c_n(x) e_n$ 一致有界）。经典可分空间如 $c_0$、$\ell^p$（$1 \le p < \infty$）、$L^p([0,1])$（Haar 阶梯系）与 $C([0,1])$（Faber–Schauder 折线系）皆有 Schauder 基。更弱地，称 Banach 空间 $X$ 具有**逼近性质**（approximation property, AP），若任意 Banach 空间 $Y$ 到 $X$ 的每个紧算子均可被有限秩算子按算子范数逼近（等价于恒等算子在任意紧子集上可被有限秩算子一致逼近）。拥有 Schauder 基的空间与一切 Hilbert 空间（第 12 章）均具逼近性质；但 Enflo（1973）构造出**不具有逼近性质（从而无任何 Schauder 基）的可分 Banach 空间**，揭示了一般 Banach 空间几何与 Hilbert 空间正交展开之间的本质差异。
 
-## 11.4 数值镜像：极点凸重构与弱收敛振荡序列
+## 11.4 数值实验：极点凸重构与弱收敛振荡序列
 
 ——
 
-#### 数值与代码镜像：Python / NumPy / SciPy：$\ell^1$ 极点凸组合与 $L^2(0,1)$ 弱收敛检验
+#### Python / NumPy / SciPy：$\ell^1$ 极点凸组合与 $L^2(0,1)$ 弱收敛检验
 
 下面脚本完成两组核心数值验证：(1) 展示 $\mathbb{R}^4$ 中 $\ell^1$ 闭单位球 $B_{\ell^1_4}$ 仅需 $2d = 8$ 个极点 $\{\pm e_j\}$ 即可精确凸重构内部任意点，并通过 `scipy.optimize.linprog` 求解欠定方程 $\min \|x\|_1$（Basis Pursuit），直观呈现 $\ell^1$ 极点几何如何自动诱导出稀疏解（对比 $\ell^2$ 稠密解）；(2) 在 $L^2(0,1)$ 中构造标准正交高频振荡序列 $e_n(x) = \sqrt{2}\sin(n\pi x)$，验证其 $L^2$-范数恒为 $1$（绝不强收敛于 $0$），而与测试函数的内积趋于 $0$（弱收敛于 $0$），并实测 Mazur 引理所保证的 Cesàro 凸平均按 $N^{-1/2}$ 强收敛于 $0$。
 

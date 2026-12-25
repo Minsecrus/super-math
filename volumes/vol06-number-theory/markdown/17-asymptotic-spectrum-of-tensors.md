@@ -144,9 +144,9 @@ $$
 \langle n_1, n_2, n_3 \rangle \coloneqq \sum_{x=1}^{n_1}\sum_{y=1}^{n_2}\sum_{z=1}^{n_3} e_{xy} \otimes e_{yz} \otimes e_{zx} \in {\mathbb{F}}^{n_1 n_2} \otimes {\mathbb{F}}^{n_2 n_3} \otimes {\mathbb{F}}^{n_3 n_1}.
 $$
 
-  回扣卷九·第 20 章，矩阵乘法指数 $\omega \coloneqq \inf\{\tau : \mathrm{R}(\langle n,n,n\rangle) = O(n^\tau)\}$ 精确等于 $\omega = \log_2 \underset{\sim}{\mathrm{R}}(\langle 2,2,2\rangle) = \max_{\phi \in \Delta(\mathcal{T}_3({\mathbb{F}}))} \log_2 \phi(\langle 2,2,2\rangle)$。
+  回扣卷九第 20 章，矩阵乘法指数 $\omega \coloneqq \inf\{\tau : \mathrm{R}(\langle n,n,n\rangle) = O(n^\tau)\}$ 精确等于 $\omega = \log_2 \underset{\sim}{\mathrm{R}}(\langle 2,2,2\rangle) = \max_{\phi \in \Delta(\mathcal{T}_3({\mathbb{F}}))} \log_2 \phi(\langle 2,2,2\rangle)$。
 2. **图强积半环与 Shannon 容量**：取全体非空有限简单图（模同构）构成集合 $\mathcal{G}$，加法取不相交并 $G \sqcup H$，乘法取强积 $G \boxtimes H$（顶点集 $V(G)\times V(H)$，两异点 $(u_1,v_1),(u_2,v_2)$ 相邻当且仅当各坐标相等或相邻），自然数 $r$ 对应空图 $\overline{K}_r$。定义补图同态预序 $G \le H \iff \exists$ 图同态 $\overline{G} \to \overline{H}$。此时 $\mathrm{Q}(G) = \alpha(G)$（独立数），$\mathrm{R}(G) = \chi(\overline{G})$（团覆盖数），而渐近次秩恰为 Shannon 零误差容量 $\Theta(G) = \lim_{n\to\infty}\alpha(G^{\boxtimes n})^{1/n}$。对任一非空图 $G$，要么 $G$ 为团（此时分数团覆盖数 $\bar{\chi}_f(G) = 1$ 且 $\bar{\chi}_f \in \Delta(\mathcal{G})$），要么 $G$ 含两不相邻顶点（从而 $\overline{K}_2 \le G$），故 $\mathcal{G}$ 中全体元素满足间隔条件，于是 $\Theta(G) = \min_{\phi \in \Delta(\mathcal{G})} \phi(G)$。著名谱点包括 Lov\'asz $\vartheta$ 函数（习题 17.2）与分数团覆盖数，而 $\Theta$ 本身并不属于 $\Delta(\mathcal{G})$（对某些图存在非加性或非乘性跳变）。
-3. **Cap Set 问题与多线性切片秩**：呼应卷九·第 5 章，${\mathbb{F}}_3^n$ 中不含非平凡三项等差数列的子集称为 **Cap Set**。设 $T_{\mathrm{cap}} \coloneqq \sum_{a+b+c=0 \text{ in }{\mathbb{F}}_3} e_a \otimes e_b \otimes e_c \in ({\mathbb{F}}_3^3)^{\otimes 3}$。任意 Cap Set $A \subseteq {\mathbb{F}}_3^n$ 对应 $T_{\mathrm{cap}}^{\otimes n}$ 的一条大小为 $|A|$ 的主对角限制 $\langle |A| \rangle \le T_{\mathrm{cap}}^{\otimes n}$，故其渐近增长率受控于 $\underset{\sim}{\mathrm{Q}}(T_{\mathrm{cap}}) \le \min_{\phi \in \Delta(\mathcal{T}_3({\mathbb{F}}_3))} \phi(T_{\mathrm{cap}})$，并与 Tao 的 **切片秩**（slice rank）渐近重合。
+3. **Cap Set 问题与多线性切片秩**：呼应卷九第 5 章，${\mathbb{F}}_3^n$ 中不含非平凡三项等差数列的子集称为 **Cap Set**。设 $T_{\mathrm{cap}} \coloneqq \sum_{a+b+c=0 \text{ in }{\mathbb{F}}_3} e_a \otimes e_b \otimes e_c \in ({\mathbb{F}}_3^3)^{\otimes 3}$。任意 Cap Set $A \subseteq {\mathbb{F}}_3^n$ 对应 $T_{\mathrm{cap}}^{\otimes n}$ 的一条大小为 $|A|$ 的主对角限制 $\langle |A| \rangle \le T_{\mathrm{cap}}^{\otimes n}$，故其渐近增长率受控于 $\underset{\sim}{\mathrm{Q}}(T_{\mathrm{cap}}) \le \min_{\phi \in \Delta(\mathcal{T}_3({\mathbb{F}}_3))} \phi(T_{\mathrm{cap}})$，并与 Tao 的 **切片秩**（slice rank）渐近重合。
 
 > **注 17.6（限制预序与退化预序的渐近等价性）**：
 对 ${\mathbb{C}}$（或任意代数闭域）上的 $k$ 阶张量，除线性限制 $S \le T$ 外，还可定义 **退化预序**（degeneration preorder）$S \trianglelefteq T$：存在多项式矩阵 $A_i(\varepsilon) \in \mathrm{Mat}({\mathbb{C}}[\varepsilon])$ 与 $e \in {\mathbb{N}}$ 使
@@ -204,7 +204,7 @@ $$
 
 (4) 若 $T$ 斜交且 $C_T$ 为反链基，则 $\max\operatorname{supp}_{C_T} T = \operatorname{supp}_{C_T} T$，故 $2^{H_\theta(\operatorname{supp}_{C_T} T)} \le \zeta_\theta(T) \le \zeta^\theta(T) \le 2^{H_\theta(\operatorname{supp}_{C_T} T)}$，夹逼迫使处处取等。兼具次乘与超乘性即乘性，故 $\zeta^\theta \in \Delta(\mathcal{X})$。
 
-(5) 紧 $3$-张量上界由 $\underset{\sim}{\mathrm{Q}}(T) \le \min_\theta \zeta^\theta(T)$ 给出；下界通过对 $T^{\otimes n}$ 的型分布块（呼应卷七·第 7 章型方法）施用 Behrend–Salem–Spencer 无三项等差数列子集构造，在整数和恒等式 $\sum_{i=1}^3 u_i(\alpha_i) = 0$ 中消除非对角碰撞，得到 $\mathrm{Q}(T^{\otimes n}) \ge 2^{n \min_i H(P_i) - o(n)}$，再由 Sion 极小极大定理将 $\max_P \min_i H(P_i)$ 与 $\min_\theta \max_P \sum_i \theta_i H(P_i)$ 等同。 $\blacksquare$
+(5) 紧 $3$-张量上界由 $\underset{\sim}{\mathrm{Q}}(T) \le \min_\theta \zeta^\theta(T)$ 给出；下界通过对 $T^{\otimes n}$ 的型分布块（呼应卷七第 7 章型方法）施用 Behrend–Salem–Spencer 无三项等差数列子集构造，在整数和恒等式 $\sum_{i=1}^3 u_i(\alpha_i) = 0$ 中消除非对角碰撞，得到 $\mathrm{Q}(T^{\otimes n}) \ge 2^{n \min_i H(P_i) - o(n)}$，再由 Sion 极小极大定理将 $\max_P \min_i H(P_i)$ 与 $\min_\theta \max_P \sum_i \theta_i H(P_i)$ 等同。 $\blacksquare$
 
 #### 例 17.9（$W$-张量、Cap Set 紧张量与 Coppersmith–Winograd 张量）
 
@@ -409,7 +409,7 @@ $$
 
 推论 17.16 顺势引出了第 18 章的核心动机：既然渐近谱的对数坐标像 $\log \Delta(T_1,\dots,T_m)$ 具有丰富的连通性与星凸边界结构，便可在其凸包上引入欧氏支撑函数、高斯平均宽度与对偶定价机制，将抽象的谱极值比较转化为定量的高维凸几何不等式。
 
-## 17.4 常见陷阱、算法镜像与跨卷贯通
+## 17.4 常见陷阱、算法实现与跨卷贯通
 
 > [!WARNING] 非渐近秩/次秩的非乘积性与渐近谱理论中的三类误区
 > 1. **误将单拷贝秩或次秩当作乘性不变量**：普通张量秩与次秩均不满足乘积性。最经典的反例即 $W$-张量：单拷贝下易证 $\mathrm{R}(W) = 3$ 且 $\mathrm{Q}(W) = 1$；但在二次张量幂 $W^{\otimes 2} \in ({\mathbb{C}}^4)^{\otimes 3}$ 中，将基标号为 $e_0=(00),\ e_1=(01),\ e_2=(10),\ e_3=(11)$，展开得
@@ -525,8 +525,8 @@ print(f"Quantum Sinkhorn F_unif: Skew-GHZ={f_ghz:.6f}, W-diag={f_w:.6f}, Random=
 ```
 
 > [!NOTE] 多维视角与跨卷贯通：从渐近谱到欧氏与算术张量几何
-> 1. **与计算机科学及概率大偏差的闭环**：本章将卷九·第 20 章的矩阵乘法激光法与卷九·第 5 章的 Cap Set 切片秩界统一归入 $\Delta(\mathcal{T}_k)$ 的谱点评估；在技术引擎上，Strassen 支撑泛函与量子泛函的同型分解本质上正是卷七·第 7 章型方法（Method of Types）与大偏差原理在经典分布与非交换 Schur–Weyl 表示上的平行实现。
-> 2. **向第 18–20 章的推进路径**：本章确立了 $\Delta(\mathcal{T}_k({\mathbb{C}}))$ 的紧性、通用量子谱点与拓扑连通性，同时暴露了通用量子泛函在 $\langle 2,2,2\rangle$ 处停滞于下界 $4$ 的壁垒。第 18 章将在对数渐近谱的凸包上引入欧氏范数、Kempf–Ness 几何与平均宽度定价（呼应卷七·第 4 章集中现象），进而于第 19–20 章将阿基米德局部分量与非阿基米德 $p$-进赋值并置，构建算术张量几何与 Adèle 比较机器。
+> 1. **与计算机科学及概率大偏差的闭环**：本章将卷九第 20 章的矩阵乘法激光法与卷九第 5 章的 Cap Set 切片秩界统一归入 $\Delta(\mathcal{T}_k)$ 的谱点评估；在技术引擎上，Strassen 支撑泛函与量子泛函的同型分解本质上正是卷七第 7 章型方法（Method of Types）与大偏差原理在经典分布与非交换 Schur–Weyl 表示上的平行实现。
+> 2. **向第 18–20 章的推进路径**：本章确立了 $\Delta(\mathcal{T}_k({\mathbb{C}}))$ 的紧性、通用量子谱点与拓扑连通性，同时暴露了通用量子泛函在 $\langle 2,2,2\rangle$ 处停滞于下界 $4$ 的壁垒。第 18 章将在对数渐近谱的凸包上引入欧氏范数、Kempf–Ness 几何与平均宽度定价（呼应卷七第 4 章集中现象），进而于第 19–20 章将阿基米德局部分量与非阿基米德 $p$-进赋值并置，构建算术张量几何与 Adèle 比较机器。
 
 ## 本章习题
 

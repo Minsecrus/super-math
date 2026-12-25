@@ -160,7 +160,7 @@ $$
 
 ### 19.1.2 Fredholm 性、解析指标与同伦不变性
 
-在紧无边流形 $M$ 上赋予黎曼度规及丛上 Hermite 内积后，可以定义 Sobolev 空间 $H^s(M,E)$（参见卷三·第 15–16 章），而每个 $m$ 阶微分算子 $D\in\mathrm{PDO}^{(m)}(E,F)$ 均延拓为连续线性算子 $D: H^{s+m}(E) \to H^s(F)$。
+在紧无边流形 $M$ 上赋予黎曼度规及丛上 Hermite 内积后，可以定义 Sobolev 空间 $H^s(M,E)$（参见卷三第 15–16 章），而每个 $m$ 阶微分算子 $D\in\mathrm{PDO}^{(m)}(E,F)$ 均延拓为连续线性算子 $D: H^{s+m}(E) \to H^s(F)$。
 
 > [!IMPORTANT] 定理 19.5（紧流形上椭圆算子的 Fredholm 性与指标不变性）
 > 设 $M$ 为紧无边光滑流形，$D\in\mathrm{PDO}^{(m)}(E,F)$ 为椭圆微分算子，$D^*\in\mathrm{PDO}^{(m)}(F,E)$ 为其 $L^2$ 形式伴随。则：
@@ -175,7 +175,7 @@ $$
 > 2. **紧扰动与低阶不变性**：若 $B \in \mathrm{PDO}^{(m-1)}(E,F)$ 为任意低阶微分算子，则 $D+B$ 仍椭圆且 $\operatorname{ind}(D+B) = \operatorname{ind}(D)$。
 > 3. **同伦不变性**：若 $\{D_t\}_{t\in[0,1]} \subset \mathrm{PDO}^{(m)}(E,F)$ 是一族系数连续依赖于 $t$ 的椭圆微分算子，则 $\operatorname{ind}(D_0) = \operatorname{ind}(D_1)$。特别地，$\operatorname{ind}(D)$ 仅取决于主符号 $\sigma_m(D)$ 在椭圆符号中的同伦类；允许伪微分算子后，它进一步仅取决于紧支 $K$-理论类 $[\sigma_m(D)] \in K(T^*M)$。
 
-**证明.** (1) 由紧流形上的椭圆正则性与 Gå{}rding 先验估计（参见卷三·第 16 章），对任意 $s\in{\mathbb{R}}$ 存在常数 $C_s>0$ 使得
+**证明.** (1) 由紧流形上的椭圆正则性与 Gå{}rding 先验估计（参见卷三第 16 章），对任意 $s\in{\mathbb{R}}$ 存在常数 $C_s>0$ 使得
 
 $$
 \|u\|_{H^{s+m}} \le C_s\bigl(\|Du\|_{H^s} + \|u\|_{H^s}\bigr),
@@ -186,9 +186,9 @@ $$
 
 其次证明 $\operatorname{im} D$ 在 $L^2(F)$ 中闭。取正交补 $V = (\ker D)^\perp \subset H^m(E)$，断言存在 $c>0$ 使 $\|u\|_{H^m} \le c\|Du\|_{L^2}$ 对一切 $u\in V$ 成立。如若不然，存在单位列 $\{u_k\}\subset V$（$\|u_k\|_{H^m}=1$）满足 $Du_k \to 0$ 于 $L^2$。由 Rellich 紧性，提取子列使 $u_{k_j}$ 在 $L^2$ 中收敛；再据 (19.2) 知 $\{u_{k_j}\}$ 在 $H^m$ 中 Cauchy 收敛至某 $u\in V$，满足 $\|u\|_{H^m}=1$ 且 $Du=0$，与 $u\in (\ker D)^\perp$ 矛盾。该估计立即推出 $\operatorname{im} D$ 闭，从而 $\operatorname{coker} D \cong (\operatorname{im} D)^\perp = \ker D^*$，故 $D$ 为 Fredholm 算子且 $\operatorname{ind}(D) = \dim\ker D - \dim\ker D^*$。
 
-(2) 任一 $B\in\mathrm{PDO}^{(m-1)}(E,F)$ 作为映射 $H^m(E)\to H^1(F) \hookrightarrow L^2(F)$ 是有界算子与紧嵌入的复合，因而是紧算子。调用卷三·第 12 章中 Fredholm 指标的紧扰动不变性（与连续扰动局部常值性），立即得出 $\operatorname{ind}(D+B) = \operatorname{ind}(D)$。
+(2) 任一 $B\in\mathrm{PDO}^{(m-1)}(E,F)$ 作为映射 $H^m(E)\to H^1(F) \hookrightarrow L^2(F)$ 是有界算子与紧嵌入的复合，因而是紧算子。调用卷三第 12 章中 Fredholm 指标的紧扰动不变性（与连续扰动局部常值性），立即得出 $\operatorname{ind}(D+B) = \operatorname{ind}(D)$。
 
-(3) 当 $D_t$ 系数关于 $t\in[0,1]$ 连续变化时，$t \mapsto D_t \in \mathcal{B}(H^m(E), L^2(F))$ 在算子范数下连续。由于 Fredholm 算子集 $\mathrm{Fred}(H^m(E), L^2(F))$ 是开集且指标映射 $\operatorname{ind}: \mathrm{Fred} \to {\mathbb{Z}}$ 局部常值（卷三·第 12 章），连通区间 $[0,1]$ 上的连续函数 $t\mapsto \operatorname{ind}(D_t)$ 必为常数，故 $\operatorname{ind}(D_0)=\operatorname{ind}(D_1)$。若两个同阶椭圆算子具有同伦的主符号，可经单位分解构造连接二者的主符号同伦对应的椭圆算子族，结合 (2) 的低阶不变性即知指标仅依赖主符号的同伦类。 $\blacksquare$
+(3) 当 $D_t$ 系数关于 $t\in[0,1]$ 连续变化时，$t \mapsto D_t \in \mathcal{B}(H^m(E), L^2(F))$ 在算子范数下连续。由于 Fredholm 算子集 $\mathrm{Fred}(H^m(E), L^2(F))$ 是开集且指标映射 $\operatorname{ind}: \mathrm{Fred} \to {\mathbb{Z}}$ 局部常值（卷三第 12 章），连通区间 $[0,1]$ 上的连续函数 $t\mapsto \operatorname{ind}(D_t)$ 必为常数，故 $\operatorname{ind}(D_0)=\operatorname{ind}(D_1)$。若两个同阶椭圆算子具有同伦的主符号，可经单位分解构造连接二者的主符号同伦对应的椭圆算子族，结合 (2) 的低阶不变性即知指标仅依赖主符号的同伦类。 $\blacksquare$
 
 > [!WARNING] 自伴算子与奇数维闭流形上的零指标情形
 > 在首次计算椭圆算子指标时，有两类容易混淆的“恒为零”情形需要注意：
@@ -365,7 +365,7 @@ $$
   = \prod_{j=1}^m \frac{x_j}{1 - e^{-x_j}} = \operatorname{td}(T^{1,0}M),
 $$
 
-立得 $\chi(M,E) = \int_M \operatorname{ch}(E)\,\operatorname{td}(T^{1,0}M)$。当 $m=1$ 时，$\operatorname{ch}(L)=1+c_1(L)$，$\operatorname{td}(TC)=1+\frac{1}{2}c_1(TC)$，而 $\int_C c_1(TC) = \chi(C) = 2-2g$、$\int_C c_1(L) = \deg(L)$，取 2 次分量积分即得 $\chi(C,L) = \deg(L) + 1 - g$（衔接卷四·第 12 章代数曲线上的 Riemann–Roch 定理）。 $\blacksquare$
+立得 $\chi(M,E) = \int_M \operatorname{ch}(E)\,\operatorname{td}(T^{1,0}M)$。当 $m=1$ 时，$\operatorname{ch}(L)=1+c_1(L)$，$\operatorname{td}(TC)=1+\frac{1}{2}c_1(TC)$，而 $\int_C c_1(TC) = \chi(C) = 2-2g$、$\int_C c_1(L) = \deg(L)$，取 2 次分量积分即得 $\chi(C,L) = \deg(L) + 1 - g$（衔接卷四第 12 章代数曲线上的 Riemann–Roch 定理）。 $\blacksquare$
 
 ### 19.2.4 特例四：Spin Dirac 指标与正标量曲率障碍
 
@@ -422,7 +422,7 @@ $$
 > \operatorname{str}(A) \coloneqq \operatorname{tr}(\varepsilon A) = \operatorname{tr}(A_{++}) - \operatorname{tr}(A_{--}).
 > $$
 
-仿照超范畴中的 Koszul 符号律（参见卷一·第 13 章），对两个齐次算子定义超换位子 $[A,B]_s \coloneqq AB - (-1)^{|A||B|}BA$；若 $A,B$ 中之一为迹类、另一有界，则直接分块展开可证 $\operatorname{str}([A,B]_s) = 0$。
+仿照超范畴中的 Koszul 符号律（参见卷一第 13 章），对两个齐次算子定义超换位子 $[A,B]_s \coloneqq AB - (-1)^{|A||B|}BA$；若 $A,B$ 中之一为迹类、另一有界，则直接分块展开可证 $\operatorname{str}([A,B]_s) = 0$。
 
 现在设 $E = E^+\oplus E^-$ 为紧黎曼流形 $(M^n,g)$ 上的 ${\mathbb{Z}}/2$-分次 Hermite 向量丛，$D: \Gamma(E)\to\Gamma(E)$ 为一阶奇形式自伴椭圆微分算子（如前述全部几何 Dirac 算子），分块写为
 
@@ -432,7 +432,7 @@ D = \begin{pmatrix} 0 & D^- \\ D^+ & 0 \end{pmatrix},
   \quad D^2 = \begin{pmatrix} D^- D^+ & 0 \\ 0 & D^+ D^- \end{pmatrix}.
 $$
 
-记 $\Delta^+ \coloneqq D^- D^+$、$\Delta^- \coloneqq D^+ D^-$，二者皆为二阶非负自伴椭圆算子。由紧流形上椭圆算子谱定理（参见第 17.1 节与卷三·第 12、16 章），$L^2(E^\pm)$ 有由光滑特征截面构成的标准正交基，对应离散特征值 $0 \le \lambda_0^\pm \le \lambda_1^\pm \le \cdots \to +\infty$，且由第 17.1 节的 Weyl 特征值渐近律（定理 17.9）满足 $N(\Lambda) \coloneqq \#\{\lambda_j \le \Lambda\} \sim \frac{\omega_n}{(2\pi)^n}\operatorname{rank}(E^\pm)\operatorname{Vol}(M)\,\Lambda^{n/2}$。因此对任意 $t>0$，热半群 $e^{-t D^2}$ 皆为迹类算子（级数 $\sum_j e^{-t\lambda_j}$ 绝对收敛），且具有光滑积分核（热核）$k_t(x,y) \in \operatorname{Hom}(E_y, E_x)$，满足
+记 $\Delta^+ \coloneqq D^- D^+$、$\Delta^- \coloneqq D^+ D^-$，二者皆为二阶非负自伴椭圆算子。由紧流形上椭圆算子谱定理（参见第 17.1 节与卷三第 12、16 章），$L^2(E^\pm)$ 有由光滑特征截面构成的标准正交基，对应离散特征值 $0 \le \lambda_0^\pm \le \lambda_1^\pm \le \cdots \to +\infty$，且由第 17.1 节的 Weyl 特征值渐近律（定理 17.9）满足 $N(\Lambda) \coloneqq \#\{\lambda_j \le \Lambda\} \sim \frac{\omega_n}{(2\pi)^n}\operatorname{rank}(E^\pm)\operatorname{Vol}(M)\,\Lambda^{n/2}$。因此对任意 $t>0$，热半群 $e^{-t D^2}$ 皆为迹类算子（级数 $\sum_j e^{-t\lambda_j}$ 绝对收敛），且具有光滑积分核（热核）$k_t(x,y) \in \operatorname{Hom}(E_y, E_x)$，满足
 
 $$
 \bigl(e^{-t D^2} u\bigr)(x) = \int_M k_t(x,y)\,u(y)\,\mathrm{d}\operatorname{Vol}_g(y),
@@ -498,7 +498,7 @@ $$
 
 ### 19.3.2 热核渐近展开、超迹抵消与两条证明路线
 
-由紧流形上二阶广义 Laplacian $D^2$ 的热核渐近理论（Minakshisundaram–Pleijel 参数核展开，其欧氏原型为卷三·第 16.3 节的 Gauss 热核），当 $t\to 0^+$ 时，对角热核 $k_t(x,x)\in\operatorname{End}(E_x)$ 具有一致渐近展开
+由紧流形上二阶广义 Laplacian $D^2$ 的热核渐近理论（Minakshisundaram–Pleijel 参数核展开，其欧氏原型为卷三第 16.3 节的 Gauss 热核），当 $t\to 0^+$ 时，对角热核 $k_t(x,x)\in\operatorname{End}(E_x)$ 具有一致渐近展开
 
 $$
 k_t(x,x) \sim (4\pi t)^{-n/2} \sum_{j=0}^{\infty} a_j(x)\,t^j, \tag{19.12}
@@ -600,13 +600,13 @@ $$
 > 1. **热核与 Getzler 局部路线（分析/几何视角）**：由 McKean–Singer 公式与热核小时间极限出发，直接得到逐点微分形式恒等式。此路线自然衔接黎曼几何、Clifford 旋量（第 16 章）、联络曲率与 Chern–Weil 示性形式（第 15–16 章）与 Hodge 谱理论（第 17 章），并能直接推广至带边流形（导出带 $\eta$-不变量的 Atiyah–Patodi–Singer 定理）以及族指标的曲率计算。
 > 2. **$K$-理论嵌入-推前路线（代数拓扑视角）**：将闭流形嵌入欧氏空间 $i: M \hookrightarrow {\mathbb{R}}^N$，利用法丛的 $K$-理论 Thom 同构（拓扑 $K$-理论见第 12.2 节，上同调版本的 Thom 同构见第 10.3 节）将主符号类 $[\sigma(D)]\in K(T^*M)$ 推前至 $K(T^*{\mathbb{R}}^N)$，再由 Bott 周期性（$K(T^*{\mathbb{R}}^N)\cong {\mathbb{Z}}$）直接定义不依赖度规的拓扑指标 $\operatorname{ind}_t$，然后验证解析指标 $\operatorname{ind}_a$ 与 $\operatorname{ind}_t$ 满足相同的四条公理（切除性、乘性、正规化与同伦不变性）。此路线不局限于 Dirac 型微分算子，对一般椭圆伪微分算子乃至实 $\mathrm{KO}$-理论中的 ${\mathbb{Z}}/2$-指标（如 $8k+1, 8k+2$ 维 Spin 流形的 Atiyah–Singer 模 $2$ 指标）同样成立。
 
-## 19.4 几何镜像：Gauss–Bonnet 刚性与超迹不变性
+## 19.4 数值实验：Gauss–Bonnet 刚性与超迹不变性
 
 本节用自包含的 `numpy`/`scipy` 数值实验验证本章两大核心机制：(1) 在单位球面 $S^2$、三轴椭球与环面 $T^2$ 上，对比连续高精度求积与多层级离散三角网格的 Gauss–Bonnet 积分，检验局部曲率密度的 $O(h^2)$ 收敛阶及全局拓扑和在任意粗糙网格下的精确刚性；(2) 在圆周 $S^1$ 的 Hardy 空间上构造带非平凡耦合势的 Toeplitz–Dirac 分次算子，经 Fourier 截断数值验证 McKean–Singer 超迹 $\operatorname{str}(e^{-t D^2})$ 在跨越 500 倍的时间尺度上恒等于解析指标 $\operatorname{ind}(D^+)$。
 
 ——
 
-#### 数值与代码镜像：连续/离散 Gauss–Bonnet 与圆周分次热核超迹
+#### 连续/离散 Gauss–Bonnet 与圆周分次热核超迹
 
 ```python
 import numpy as np
@@ -758,7 +758,7 @@ for k in [0, 2]:
 
 - **连续高精度 Gauss–Bonnet 积分**：单位球面 $S^2$ 得 $2.00000000000000$，三轴椭球 $(a,b,c)=(1.5,1.0,0.7)$ 得 $1.99999999999999$，环面 $T^2$ 得 $-0.00000000000001$，全部精确到 $10^{-14}$ 级别，直观展示拓扑积分对度规形变的绝对刚性。
 - **离散角亏与局部曲率收敛**：在球面细分网格（$32, 128, 512, 2048$ 个三角形）上，离散角亏总和 $\frac{1}{2\pi}\sum_v d(v)$ 在每一层级皆为 $2.0000000000000$（即便仅 32 个面亦无离散化误差），同时基于 Voronoi 对偶面积的局部曲率 $L^2$ 误差依次为 $6.716\times 10^{-1}, 1.790\times 10^{-1}, 4.578\times 10^{-2}, 1.154\times 10^{-2}$，每加密一倍误差缩小近 $4$ 倍（精确二阶收敛 $O(h^2)$）。在环面 $T^2$ 的 $N\times N$ 均匀网格（$N=16,32,64$）上，$\chi$ 依次为 $-1.10\times 10^{-14}, -3.80\times 10^{-14}, -1.61\times 10^{-13}$（纯舍入误差），最大局部曲率误差依次为 $1.6337\times 10^{-2}, 4.3651\times 10^{-3}, 1.1094\times 10^{-3}$，实测收敛阶由 $1.90$ 趋近 $1.98$（严格 $O(h^2)$）。
-- **圆周 $S^1$ 上的 McKean–Singer 超迹**：当 $k=0$（无频移）时，对 $t\in\{0.01,0.10,1.00,5.00\}$ 正负热迹同步从 $8.7894$ 衰减至 $0.0109$，超迹恒为 $0.0000000000$；当 $k=2$（缠绕数为 $-2$ 的 Toeplitz–Dirac 算子，带耦合势 $\varepsilon=0.3$）时，在 $t=0.01, 0.10, 1.00, 5.00$ 处 $(\operatorname{tr} e^{-tD^-D^+},\ \operatorname{tr} e^{-tD^+D^-})$ 依次为 $(8.8412, 6.8412)$、$(2.8609, 0.8609)$、$(2.0005, 0.0005)$、$(2.0000, 0.0000)$，尽管两项热迹随 $t$ 剧烈变化，它们的差值 $\operatorname{str}(e^{-tD^2})$ 恒精确锁定于解析指标 $2.0000000000$。
+- **圆周 $S^1$ 上的 McKean–Singer 超迹**：当 $k=0$（无频移）时，对 $t\in\{0.01,0.10,1.00,5.00\}$ 正负热迹同步从 $8.7894$ 衰减至 $0.0109$，超迹恒为 $0.0000000000$；当 $k=2$（缠绕数为 $-2$ 的 Toeplitz–Dirac 算子，带耦合势 $\varepsilon=0.3$）时，在 $t=0.01, 0.10, 1.00, 5.00$ 处 $(\operatorname{tr} e^{-tD^-D^+},\ \operatorname{tr} e^{-tD^+D^-})$ 依次为 $(8.8412, 6.8412)$、$(2.8609, 0.8609)$、$(2.0005, 0.0005)$、$(2.0000, 0.0000)$，尽管两项热迹随 $t$ 剧烈变化，但它们的差值 $\operatorname{str}(e^{-tD^2})$ 始终精确锁定于解析指标 $2.0000000000$。
 
 ## 本章习题
 

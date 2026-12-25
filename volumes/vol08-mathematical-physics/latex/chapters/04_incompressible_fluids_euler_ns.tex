@@ -4,7 +4,7 @@
 \chapter{理想与粘性流体：Euler/Navier--Stokes 方程、涡量与 Onsager 猜想}\label{ch:4}
 
 \begin{intuition}[保体积微分同胚群测地流、涡度拉伸与湍流耗散奇性]
-  在卷三·第~20 章中，我们通过抛物标度不变性、Leray--Hopf 弱解能量不等式与 Ladyzhenskaya--Prodi--Serrin 临界判准剖析了三维不可压 Navier--Stokes 方程的超临界结构，并借助平均双线性算子的有限时间爆破说明：仅依赖能量守恒律与抽象谐波分析估计不足以排除流体奇性。本章在此基础上补齐不可压流体力学的几何、物理与非线性分析全貌。在无粘极限侧，理想 Euler 方程不仅可通过涡量输运与 Biot--Savart 卷积刻画二维整体适定性（Yudovich 定理）与三维涡度拉伸爆破门槛（Beale--Kato--Majda 判准），而且在几何上正是保体积微分同胚群 $\mathrm{SDiff}(M)$ 上配备右不变 $L^2$ 度量的测地流（Arnold 定理），其二维环面截面上普遍存在的负曲率揭示了流体轨道对初值扰动的指数敏感性。引入粘性后，无滑移边界条件在壁面激发涡量通量，使 $\nu \to 0^+$ 成为高度奇异摄动问题：低雷诺数由 Stokes 最小耗散原理与 Oseen 修正主导，高雷诺数则呈现 Prandtl 边界层、逆压分离与 Kato 极薄耗散层判准，而脱离壁面的剪切层演化为具 Hadamard 不适定性的 Kelvin--Helmholtz 涡片。最终，在充分发展湍流的零粘性耗散反常背景下，Kolmogorov 标度律与精确的 $4/5$ 律自然指向 Onsager 猜想——恒等能量守恒与异常耗散之间的临界 H\"older 指数恰为 $\alpha = 1/3$，分别由 Constantin--E--Titi 交换子估计与 De Lellis--Sz\'ekelyhidi--Isett 凸积分方法从刚性与柔性两侧完整闭合。
+  在卷三第~20 章中，我们通过抛物标度不变性、Leray--Hopf 弱解能量不等式与 Ladyzhenskaya--Prodi--Serrin 临界判准剖析了三维不可压 Navier--Stokes 方程的超临界结构，并借助平均双线性算子的有限时间爆破说明：仅依赖能量守恒律与抽象谐波分析估计不足以排除流体奇性。本章在此基础上补齐不可压流体力学的几何、物理与非线性分析全貌。在无粘极限侧，理想 Euler 方程不仅可通过涡量输运与 Biot--Savart 卷积刻画二维整体适定性（Yudovich 定理）与三维涡度拉伸爆破门槛（Beale--Kato--Majda 判准），而且在几何上正是保体积微分同胚群 $\mathrm{SDiff}(M)$ 上配备右不变 $L^2$ 度量的测地流（Arnold 定理），其二维环面截面上普遍存在的负曲率揭示了流体轨道对初值扰动的指数敏感性。引入粘性后，无滑移边界条件在壁面激发涡量通量，使 $\nu \to 0^+$ 成为高度奇异摄动问题：低雷诺数由 Stokes 最小耗散原理与 Oseen 修正主导，高雷诺数则呈现 Prandtl 边界层、逆压分离与 Kato 极薄耗散层判准，而脱离壁面的剪切层演化为具 Hadamard 不适定性的 Kelvin--Helmholtz 涡片。最终，在充分发展湍流的零粘性耗散反常背景下，Kolmogorov 标度律与精确的 $4/5$ 律自然指向 Onsager 猜想——恒等能量守恒与异常耗散之间的临界 H\"older 指数恰为 $\alpha = 1/3$，分别由 Constantin--E--Titi 交换子估计与 De Lellis--Sz\'ekelyhidi--Isett 凸积分方法从刚性与柔性两侧完整闭合。
 \end{intuition}
 
 % ============================================================================
@@ -206,7 +206,7 @@
 \end{theorem}
 
 \begin{proof}
-  $(1) \Rightarrow (2)$ 与 $(3) \Rightarrow (4)$ 显然。对 $(2) \Rightarrow (3)$，由弱收敛范数下半连续性、Euler 能量守恒与 Navier--Stokes 能量不等式（卷三·第~20 章）：
+  $(1) \Rightarrow (2)$ 与 $(3) \Rightarrow (4)$ 显然。对 $(2) \Rightarrow (3)$，由弱收敛范数下半连续性、Euler 能量守恒与 Navier--Stokes 能量不等式（卷三第~20 章）：
   \[
     \frac{1}{2}\|u^0_0\|_{L^2}^2 + \limsup_{\nu \to 0^+}\nu\int_0^T \|\nabla u^\nu\|_{L^2}^2\,\dd t
     \le \liminf_{\nu \to 0^+}\frac{1}{2}\|u^\nu(T)\|_{L^2}^2 + \limsup_{\nu \to 0^+}\nu\int_0^T \|\nabla u^\nu\|_{L^2}^2\,\dd t
@@ -268,7 +268,7 @@
   在二维湍流中，因无粘流同时守恒 $E = \int_0^\infty E(k)\,\dd k$ 与 $Z = \int_0^\infty k^2 E(k)\,\dd k$，Fj\o rtoft 波数约束迫使系统出现 Kraichnan--Batchelor \term{双级串}（dual cascade）：在注入波数 $k_f$ 以下发生 \term{能量逆级串}（$E(k) \sim \varepsilon^{2/3} k^{-5/3}$），在 $k_f$ 以上发生由拟能耗散率 $\chi \coloneqq \nu\langle |\nabla\omega|^2 \rangle$ 主导的 \term{拟能正级串}（$E(k) \sim \chi^{2/3} k^{-3}$）。
 \end{definition}
 
-虽然 K41 对高阶结构函数的预言存在间歇性偏离，但三阶纵向结构函数却可由三维 Navier--Stokes 方程不借助任何封闭假设严格导出。
+虽然 K41 对高阶结构函数的预言存在间歇性偏离，但三阶纵向结构函数可由三维 Navier--Stokes 方程不借助任何封闭假设严格导出。
 
 \begin{theorem}[von K\'arm\'an--Howarth 方程与 Kolmogorov \texorpdfstring{$4/5$}{4/5} 律]\label{thm:ch4-k45}
   \idxtarget{idx:ch4-kolmogorov-45}考虑大尺度随机力 $f$ 驱动的三维统计均匀、各向同性不可压 Navier--Stokes 湍流，定义 $C_{ij}(r, t) \coloneqq \langle u_i(x, t) u_j(x + r, t) \rangle$、$\varepsilon_{ij}(r) \coloneqq \langle f_i(x) u_j(x + r) + u_i(x) f_j(x + r) \rangle$（能量注入率 $\varepsilon = \frac{1}{2}\varepsilon_{ii}(0) = \langle u \cdot f \rangle$），以及纵向结构函数 $S_{LL}(r, t) \coloneqq \langle (\delta_r u_\parallel)^2 \rangle$、$S_{LLL}(r, t) \coloneqq \langle (\delta_r u_\parallel)^3 \rangle$。
@@ -345,11 +345,11 @@
 \end{pitfall}
 
 \begin{masterbox}[多维视角贯通：几何曲率、谐波分析与双线性结构障碍]
-  本章汇通流体力学的三条主线：几何上，Arnold 测地流将 Euler 方程嵌入 $\mathrm{SDiff}(M)$ 并以负截面曲率刻画 Lagrangian 混沌与天气预报极限；物理上，壁面涡量通量、Prandtl 分离、Kelvin--Helmholtz 卷起与双级串贯通层流边界层至湍流级串；分析上，Calder\'on--Zygmund 对数 Lipschitz 估计、BKM 对数 Sobolev 不等式、Hardy 边界层校正、Besov 交换子与凸积分 $h$-原理刻画不可压 PDE 刚性与柔性的精确分界。衔接卷三·第~20 章平均三维 Navier--Stokes 有限时间爆破可见：仅凭能量正交性与二进频率标度律无法排除奇性，攻克真实三维 Navier--Stokes 整体正则性难题必须穿透双线性算子背后的物理空间涡量几何相消与拉伸耗竭结构。
+  本章汇通流体力学的三条主线：几何上，Arnold 测地流将 Euler 方程嵌入 $\mathrm{SDiff}(M)$ 并以负截面曲率刻画 Lagrangian 混沌与天气预报极限；物理上，壁面涡量通量、Prandtl 分离、Kelvin--Helmholtz 卷起与双级串贯通层流边界层至湍流级串；分析上，Calder\'on--Zygmund 对数 Lipschitz 估计、BKM 对数 Sobolev 不等式、Hardy 边界层校正、Besov 交换子与凸积分 $h$-原理刻画不可压 PDE 刚性与柔性的精确分界。衔接卷三第~20 章平均三维 Navier--Stokes 有限时间爆破可见：仅凭能量正交性与二进频率标度律无法排除奇性，攻克真实三维 Navier--Stokes 整体正则性难题必须穿透双线性算子背后的物理空间涡量几何相消与拉伸耗竭结构。
 \end{masterbox}
 
 % ============================================================================
-\section{伪谱数值镜像：二维涡旋合并与拟能级串}\label{sec:ch4-code}
+\section{伪谱数值实验：二维涡旋合并与拟能级串}\label{sec:ch4-code}
 % ============================================================================
 
 在 $\T^2 = [0, 2\pi)^2$ 上，涡量--流函数方程 $\partial_t \omega + (u \cdot \nabla)\omega = \nu\Delta\omega$（$-\Delta\psi = \omega$，$u = \nabla^\perp\psi$）在 $N \times N$ 均匀网格的离散 Fourier 空间中直接代数反演 $\widehat{\psi}_k = |k|^{-2}\widehat{\omega}_k$（$k \neq 0$）与 $\widehat{u}_k = (i k_2, -i k_1)\widehat{\psi}_k$。非线性项 $-(u \cdot \nabla)\omega$ 在物理空间逐点相乘后变回频域，并施加 \term{Orszag $2/3$ 去混淆截断}（将 $\max(|k_1|, |k_2|) \ge N/3$ 清零），彻底消除二次混淆误差以在 $\nu = 0$ 时高精度保持动能与拟能。时间积分采用 \term{积分因子四阶 Runge--Kutta 法}（IF-RK4），以精确传播子 $E_1 = e^{-\nu|k|^2\Delta t / 2}$、$E_2 = E_1^2$ 消除高波数粘性刚性。

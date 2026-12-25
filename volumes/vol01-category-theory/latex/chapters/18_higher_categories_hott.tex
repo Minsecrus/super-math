@@ -71,7 +71,7 @@
 \end{proof}
 
 \begin{remark}[高阶同伦群 $\pi_n(X)$（$n \ge 2$）为何自动交换？]\label{rem:ch18-pi-abelian}
-  在带基点空间 $(X, x_0)$ 的基本 2-群胚中，0-胞为点、1-胞为道路、2-胞为定端点道路同伦类（使用 Moore 道路使其严格化，或在同伦类层面直接具严格单位与互换律）。常值道路 $\id_{x_0}$ 的自 2-胞集恰为二阶同伦群 $\pi_2(X, x_0)$，两种拼接满足互换律，故由定理~\ref{thm:ch18-eckmann-hilton} 及迭代环路 $\pi_n(X, x_0) \iso \pi_2(\Omega^{n-2} X)$ 可知一切 $n \ge 2$ 阶同伦群自动为阿贝尔群（其在高阶同伦群交换性中的拓扑应用见卷五·第~11 章）。
+  在带基点空间 $(X, x_0)$ 的基本 2-群胚中，0-胞为点、1-胞为道路、2-胞为定端点道路同伦类（使用 Moore 道路使其严格化，或在同伦类层面直接具严格单位与互换律）。常值道路 $\id_{x_0}$ 的自 2-胞集恰为二阶同伦群 $\pi_2(X, x_0)$，两种拼接满足互换律，故由定理~\ref{thm:ch18-eckmann-hilton} 及迭代环路 $\pi_n(X, x_0) \iso \pi_2(\Omega^{n-2} X)$ 可知一切 $n \ge 2$ 阶同伦群自动为阿贝尔群（其在高阶同伦群交换性中的拓扑应用见卷五第~11 章）。
 \end{remark}
 
 许多二维结构中的 1-胞复合仅在可逆 2-胞意义下满足结合律与单位律，由此引出\textbf{双范畴}（弱 2-范畴）的定义。
@@ -436,7 +436,7 @@ $\mathbf{qCat}$、$\mathbf{CSS}$、Segal 范畴与笛卡尔纤维化宇宙均满
 \end{definition}
 
 \begin{remark}[$(\infty, n)$-范畴与配边假设展望]\label{rem:ch18-cobordism}
-  \idxtarget{idx:cobordism_hyp}若进一步允许 $1 \le k \le n$ 维态射均不可逆、仅要求所有 $k > n$ 维态射弱可逆，即得\textbf{$(\infty, n)$-范畴}（常用 $n$-重完备 Segal 空间建模）。这一高阶语言在几何拓扑中的高峰是 \textbf{Baez--Dolan--Lurie 配边假设}（Cobordism Hypothesis，呼应卷五·第~12 章）：具框 $n$-维拓展配边 $(\infty, n)$-范畴 $\mathbf{Bord}_n^{\mathrm{fr}}$（以 $0$-维点、$1$-维流形直至 $n$-维带角配边为各阶胞腔）是由单个完全可对偶对象自由生成的带对偶对称幺半 $(\infty, n)$-范畴；因此对任意对称幺半 $(\infty, n)$-范畴 $\cat{C}$，赋框拓展拓扑量子场论（TQFT）构成的空间等价于 $\cat{C}$ 中\textbf{完全可对偶对象}（fully dualizable objects）的极大 $\infty$-群胚：
+  \idxtarget{idx:cobordism_hyp}若进一步允许 $1 \le k \le n$ 维态射均不可逆、仅要求所有 $k > n$ 维态射弱可逆，即得\textbf{$(\infty, n)$-范畴}（常用 $n$-重完备 Segal 空间建模）。这一高阶语言在几何拓扑中的高峰是 \textbf{Baez--Dolan--Lurie 配边假设}（Cobordism Hypothesis，呼应卷五第~12 章）：具框 $n$-维拓展配边 $(\infty, n)$-范畴 $\mathbf{Bord}_n^{\mathrm{fr}}$（以 $0$-维点、$1$-维流形直至 $n$-维带角配边为各阶胞腔）是由单个完全可对偶对象自由生成的带对偶对称幺半 $(\infty, n)$-范畴；因此对任意对称幺半 $(\infty, n)$-范畴 $\cat{C}$，赋框拓展拓扑量子场论（TQFT）构成的空间等价于 $\cat{C}$ 中\textbf{完全可对偶对象}（fully dualizable objects）的极大 $\infty$-群胚：
   \[
     \Fun^{\otimes}\bigl(\mathbf{Bord}_n^{\mathrm{fr}},\, \cat{C}\bigr) \;\eqv\; (\cat{C}^{\mathrm{fd}})^{\simeq}.
   \]
@@ -502,7 +502,7 @@ $\mathbf{qCat}$、$\mathbf{CSS}$、Segal 范畴与笛卡尔纤维化宇宙均满
   借助高阶归纳类型，每个类型 $A$ 皆可作\textbf{$n$-截断} $\|A\|_n$（杀掉所有 $> n$ 维同伦信息，左伴随于 $n$-类型子宇宙包含）；特别地，$\|A\|_{-1}$ 给出直觉主义存在量词，$\|A\|_0$ 给出连通分支集合，从而定义带基点类型的\textbf{基本群} $\pi_1(A, a_0) \coloneqq \|\Omega(A, a_0)\|_0$（其中 $\Omega(A, a_0) \coloneqq (a_0 =_A a_0)$），其群乘法由路径串联经 $0$-截断诱导给出。
 \end{definition}
 
-引入允许同时自由生成点与高阶路径的\textbf{高阶归纳类型}（HITs）——以圆周 $S^1$（由点构造子 $\mathrm{base} : S^1$ 与路径构造子 $\mathrm{loop} : \mathrm{base} =_{S^1} \mathrm{base}$ 自由生成）为原型——利用单值公理与编码--解码法，无需实数或点集拓扑即可在纯类型论中严格证明代数拓扑的以下基础定理（对照卷五·第~9 章拓扑证法）：
+引入允许同时自由生成点与高阶路径的\textbf{高阶归纳类型}（HITs）——以圆周 $S^1$（由点构造子 $\mathrm{base} : S^1$ 与路径构造子 $\mathrm{loop} : \mathrm{base} =_{S^1} \mathrm{base}$ 自由生成）为原型——利用单值公理与编码--解码法，无需实数或点集拓扑即可在纯类型论中严格证明代数拓扑的以下基础定理（对照卷五第~9 章拓扑证法）：
 
 \begin{theorem}[圆周基本群 $\pi_1(S^1) \iso \Z$（Encode--Decode 证明）]\label{thm:ch18-pi1-s1}
   在配备单值公理与圆周高阶归纳类型 $S^1$ 的同伦类型论中，成立环路空间类型等价 $\Omega(S^1, \mathrm{base}) \eqv \Z$，且该等价将路径串联映为整数加法，从而诱导基本群的群同构 $\pi_1(S^1, \mathrm{base}) \iso \Z$。

@@ -53,7 +53,7 @@ $$
 
   由函子律，必有 $\pi_1(r) \circ \pi_1(i) = \pi_1(r \circ i) = \pi_1(\mathrm{id}_{S^1}) = \mathrm{id}_{\pi_1(S^1, x_0)}$。然而由代数拓扑知 $\pi_1(S^1, x_0) \cong \mathbb{Z}$，而可缩圆盘满足 $\pi_1(D^2, x_0) \cong \{0\}$。穿过平凡群 $\{0\}$ 的复合群同态 $\mathbb{Z} \to \{0\} \to \mathbb{Z}$ 必为零同态，不可能等于将生成元 $1$ 映至 $1$ 的恒等同态 $\mathrm{id}_\mathbb{Z}$，矛盾。故 $f$ 必有不动点。 $\blacksquare$
 
-（注：上述证明所用的 $\pi_1(S^1) \cong \mathbb{Z}$ 将于卷五·第 9 章补全闭环；Brouwer 不动点定理的光滑、同调与组合等异路证法另见卷五·第 1、3、10 章与卷九·第 9 章。）
+（注：上述证明所用的 $\pi_1(S^1) \cong \mathbb{Z}$ 将于卷五第 9 章补全闭环；Brouwer 不动点定理的光滑、同调与组合等异路证法另见卷五第 1、3、10 章与卷九第 9 章。）
 
 #### 例 3.4（横跨数学各分支的核心函子群像）
 
@@ -83,7 +83,7 @@ $$
 > - **对象上本质满的**（essentially surjective on objects），若对每个 $D \in \mathcal{D}$，存在 $C \in \mathcal{C}$ 使得 $FC \cong D$。
 
 > [!WARNING] 关于函子的三大经典陷阱
-> 1. **函子的像未必是子范畴**：设 $\mathcal{A}$ 有四个对象与两条孤立箭头 $A \xrightarrow{f} B$ 和 $B' \xrightarrow{g} C$，$\mathcal{B}$ 为 $X \xrightarrow{p} Y \xrightarrow{q} Z$（含复合 $qp$）。令 $F(A)=X,\; F(B)=F(B')=Y,\; F(C)=Z,\; F(f)=p,\; F(g)=q$。则 $p, q$ 皆在 $F$ 的像中，但它们的复合 $q \circ p$ 却不在像中。
+> 1. **函子的像未必是子范畴**：设 $\mathcal{A}$ 有四个对象与两条孤立箭头 $A \xrightarrow{f} B$ 和 $B' \xrightarrow{g} C$，$\mathcal{B}$ 为 $X \xrightarrow{p} Y \xrightarrow{q} Z$（含复合 $qp$）。令 $F(A)=X,\; F(B)=F(B')=Y,\; F(C)=Z,\; F(f)=p,\; F(g)=q$。则 $p, q$ 皆在 $F$ 的像中，但它们的复合 $q \circ p$ 不在像中。
 > 2. **忠实/满是“局部”条件，而非全局单/满射**：忠实仅意味着当 $f, g : X \rightrightarrows Y$ *并行*且 $Ff = Fg$ 时必有 $f = g$；不同定义域/余域的两条箭头仍可被忠实函子映至同一条箭头（如把两个孤立点压成一个点的函子）。
 > 3. **并非所有自然构造都具函子性**：例如取群的中心 $Z(G)$ 无法扩充为 $\mathbf{Grp} \to \mathbf{Grp}$ 上的函子（见习题 3.1）。
 
@@ -133,7 +133,7 @@ $$
 3. **群等变映射与偏序逐点序**：两个左 $G$-集 $X, Y : BG \rightrightarrows \mathbf{Set}$ 之间的自然变换，恰为满足 $\alpha(g \cdot x) = g \cdot \alpha(x)$ 的**$G$-等变映射**；类似地，两个 $G$-线性表示 $R, S : BG \rightrightarrows \mathbf{Vect}_k$ 之间的自然变换，恰为与群作用交换的**$G$-等变线性映射**（亦称缠结映射）。两个偏序集间保序映射 $f, g : (P,\le) \rightrightarrows (Q,\le)$ 之间存在自然变换当且仅当逐点满足 $f(p) \le g(p)$，且若存在则该自然变换唯一。
 4. **不可克隆性质的范畴体现**：对自函子 $F(V) = V \otimes_k V$，任何企图按基写成 $\sum v^i e_i \mapsto \sum v^i e_i \otimes e_i$ 的“克隆”映射都依赖基的选择；事实上，从 $\mathrm{id}_{\mathbf{Vect}_k}$ 到 $(-\otimes-)$ 仅存在**零自然变换**。
 
-然而，**逐对象同构 $\nRightarrow$ 自然同构**：
+然而**逐对象同构 $\nRightarrow$ 自然同构**：
 
 > [!IMPORTANT] 命题 3.9（有限生成阿贝尔群挠分解的非自然性）
 > 记 $\mathbf{Ab}_{\mathrm{fg}}$ 为有限生成阿贝尔群范畴，$TA$ 为 $A$ 的挠子群（有限阶元素构成的群）。尽管每个对象 $A \in \mathbf{Ab}_{\mathrm{fg}}$ 都满足 $A \cong TA \oplus (A/TA)$，但**不存在**关于 $A$ 自然的同构 $\phi_A : A \xrightarrow{\sim} TA \oplus (A/TA)$。
@@ -265,11 +265,11 @@ $$
 4. **代数与几何的经典对偶性 $\mathcal{A}^{\mathrm{op}} \simeq \mathcal{B}$**：Stone 对偶（布尔代数 $^{\mathrm{op}} \simeq$ Stone 空间）、Gelfand–Naimark 对偶（交换幺 $C^*$-代数 $^{\mathrm{op}} \simeq$ 紧 Hausdorff 空间）、代数几何基本对偶（代数闭域上仿射簇 $\simeq$ 有限生成无幂零元 $k$-代数 $^{\mathrm{op}}$）以及 Pontryagin 对偶（局部紧阿贝尔群自对偶）。
 5. **等价不变性**：范畴论中通常将“在范畴等价下不保持的性质”（如对象间的“严格相等”或“严格小性”）称为*非等价不变（evil）*性质；真正具有结构意义的范畴性质皆具等价不变性（例如将小性替换为**本质小**（essentially small）——即等价于某个小范畴）。
 
-## 3.4 代码与类型镜像：Functor、Profunctor 与参数多态自然性
+## 3.4 代码：Functor、Profunctor 与参数多态自然性
 
 ——
 
-#### 代码与类型镜像：Functor、Bifunctor、Profunctor 与“免费定理”
+#### Functor、Bifunctor、Profunctor 与“免费定理”
 
 在 Haskell 中，自函子由高阶类型类 `class Functor f where fmap :: (a -> b) -> f a -> f b` 表达。在纯函数式环境中，我们可以用**等式推演**（equational reasoning）直接证明函子律——例如对 `Maybe` 的 `Just x` 分支：
   
@@ -322,7 +322,7 @@ obvious (Reader g) = Just (g ())
   在 TypeScript 中，尽管没有原生高阶类型类，我们仍能清晰表达 `Maybe`、`Reader`、逆变谓词 `Op`、`Profunctor` 的 `dimap` 与自然变换 `safeHead`：
 
 ```typescript
-// TypeScript 镜像: Maybe/Reader 函子、逆变 Op、Profunctor dimap 与自然变换 safeHead
+// TypeScript 代码: Maybe/Reader 函子、逆变 Op、Profunctor dimap 与自然变换 safeHead
 export type Maybe<A> = { readonly tag: "nothing" } | { readonly tag: "just"; readonly value: A };
 export const nothing: Maybe<never> = { tag: "nothing" };
 export const just = <A>(value: A): Maybe<A> => ({ tag: "just", value });

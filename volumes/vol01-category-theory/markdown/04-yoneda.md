@@ -10,7 +10,7 @@
 
 ## 4.1 可表函子与广义元素
 
-在一般范畴 $\mathcal{C}$ 中，对象并没有集合论意义上的“内部元素”；然而，只要 $\mathcal{C}$ 是**局部小范畴**（locally small category）——即任意两对象 $A, B$ 之间的态射集 $\mathcal{C}(A, B)$ 都是一个（小）集合——我们就能借助集合范畴 $\mathbf{Set}$，通过对象之间的态射来“看见”对象的内部结构。
+在一般范畴 $\mathcal{C}$ 中，对象并没有集合论意义上的“内部元素”；然而只要 $\mathcal{C}$ 是**局部小范畴**（locally small category）——即任意两对象 $A, B$ 之间的态射集 $\mathcal{C}(A, B)$ 都是一个（小）集合——我们就能借助集合范畴 $\mathbf{Set}$，通过对象之间的态射来“看见”对象的内部结构。
 
 > [!NOTE] 定义 4.1（态射函子与可表函子）
 > 设 $\mathcal{C}$ 为局部小范畴，$A \in \operatorname{Ob}(\mathcal{C})$。
@@ -337,13 +337,13 @@ $$
 
 至此，第 2 章与第 4 章完全贯通：一切泛性质（张量积、自由群、幂集分类子、离散动力系统 $\mathbb{N}$ 等）既可表述为函子可表性，又可等价地表述为元素范畴中的始/终对象。
 
-## 4.5 代码与类型镜像：CPS 变换、Yoneda 融合与 Lens
+## 4.5 代码：CPS 变换、Yoneda 融合与 Lens
 
 在函数式编程范畴 $\mathbf{Hask}$ 中，局部小范畴 $\mathcal{C}$ 即类型与函数构成的范畴，协变态射函子 $\mathbf{Hask}(a, -)$ 正是读者函子 `Reader a x = a -> x`（其 `fmap f h = f . h`），而自然变换 $\alpha : \mathbf{Hask}(a, -) \Rightarrow f$ 借由参数多态（parametricity）写作全称量化多态函数 `forall x. (a -> x) -> f x`。
 
 ——
 
-#### 代码与类型镜像：米田同构、CPS 变换与免费函子融合
+#### 米田同构、CPS 变换与免费函子融合
 
 在 Haskell 中，米田引理对应如下类型同构：
 
@@ -404,7 +404,7 @@ lowerCoyoneda (Coyoneda h fb) = fmap h fb
 
 在大型列表或树结构上连续执行 $k$ 次 `fmap` 本会遍历数据结构 $k$ 遍并分配 $k-1$ 个中间副本；通过 `liftYoneda` 切换至米田表示后，所有 `fmap` 都在续延端以 $O(1)$ 成本纯函数复合，直到最后一次 `lowerYoneda` 才一次性遍历容器。这正是 Haskell 中 `Control.Lens` 与流融合优化的范畴论基石。
 
-在 TypeScript 中，我们同样可以精确镜像 CPS 与米田融合（用闭包封装“等待续延”的列表映射，消除链式 `.map()` 产生的中间数组分配）：
+在 TypeScript 中，我们同样可以实现 CPS 与米田融合（用闭包封装“等待续延”的列表映射，消除链式 `.map()` 产生的中间数组分配）：
 
 ```typescript
 // 1. TypeScript 中的 CPS 同构 (f = Identity)

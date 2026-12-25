@@ -6,7 +6,7 @@
 \chapter{向量丛、主 \texorpdfstring{$G$}{G}-丛与分类空间}\label{ch:14}
 
 \begin{intuition}[从局部乘积到整体扭转：四大标本上的丛拓扑]
-若一族线性空间或几何纤维随底流形上的点连续变动，局部上它不过是直积 $U \times F$，但整体却可能出现无法解开的拓扑扭转。四件基本标本即能说明其核心现象：在圆周 $S^1 \cong \RP^1$ 上，平凡圆柱 $S^1\times\R$ 与 M\"obius 实线丛 $\gamma^1_\R$ 局部完全相同，但后者剥去零截面后仍连通，任何连续整体截面必在某处归零；然而将两份 M\"obius 丛作直和却化为平凡平面丛 $\gamma^1_\R \oplus \gamma^1_\R \cong \underline{\R}^2$。在环面 $T^2$ 上切丛 $TT^2 \cong \underline{\R}^2$ 平凡，而在二维球面 $S^2$ 上，毛球定理迫使 $TS^2$ 非平凡，却在添入一条平凡法线丛后立即变平：$TS^2 \oplus \underline{\R} \cong \underline{\R}^3$。一般射影空间 $\RP^n, \CP^n$ 上的重言线丛进一步暗示：所有扭转归根结底都来自拉回一个“万有丛”。本章将这一直觉系统化为向量丛、主 $G$-丛与分类空间 $BG$ 的严密理论，为第~15--16 章的规范场联络与示性类奠定全部架构。
+若一族线性空间或几何纤维随底流形上的点连续变动，局部上它只是直积 $U \times F$，整体却可能出现无法解开的拓扑扭转。四件基本标本即能说明其核心现象：在圆周 $S^1 \cong \RP^1$ 上，平凡圆柱 $S^1\times\R$ 与 M\"obius 实线丛 $\gamma^1_\R$ 局部完全相同，但后者剥去零截面后仍连通，任何连续整体截面必在某处归零；然而将两份 M\"obius 丛作直和后又化为平凡平面丛 $\gamma^1_\R \oplus \gamma^1_\R \cong \underline{\R}^2$。在环面 $T^2$ 上切丛 $TT^2 \cong \underline{\R}^2$ 平凡，而在二维球面 $S^2$ 上，毛球定理迫使 $TS^2$ 非平凡，却在添入一条平凡法线丛后立即变平：$TS^2 \oplus \underline{\R} \cong \underline{\R}^3$。一般射影空间 $\RP^n, \CP^n$ 上的重言线丛进一步暗示：所有扭转归根结底都来自拉回一个“万有丛”。本章将这一直觉系统化为向量丛、主 $G$-丛与分类空间 $BG$ 的严密理论，为第~15--16 章的规范场联络与示性类奠定全部架构。
 \end{intuition}
 
 % ============================================================================
@@ -87,7 +87,7 @@
 若 $\{g_{\alpha\beta}\}$ 为 $E$ 在覆盖 $\{U_\alpha\}$ 上的过渡函数，则 $\{g_{\alpha\beta}\circ f\}$ 恰为 $f^*E$ 在覆盖 $\{f^{-1}(U_\alpha)\}$ 上的过渡函数。
 \end{definition}
 
-从卷一·第~16 章的范畴视角看，向量丛构成基空间范畴上的 Grothendieck 纤维化，而拉回 $f^*E$ 恰由笛卡尔态射泛性质唯一刻画：凡存在覆盖 $f$ 且逐纤维同构的丛映射 $E' \to E$，必通过 $e' \mapsto (\pi'(e'), \tilde f'(e'))$ 诱导丛同构 $E' \xrightarrow{\sim} f^*E$。由此直接验证 $(f\circ g)^*E \cong g^*f^*E$、$f^*(E_1\oplus E_2) \cong f^*E_1 \oplus f^*E_2$ 与 $f^*(E_1\otimes E_2) \cong f^*E_1 \otimes f^*E_2$。
+从卷一第~16 章的范畴视角看，向量丛构成基空间范畴上的 Grothendieck 纤维化，而拉回 $f^*E$ 恰由笛卡尔态射泛性质唯一刻画：凡存在覆盖 $f$ 且逐纤维同构的丛映射 $E' \to E$，必通过 $e' \mapsto (\pi'(e'), \tilde f'(e'))$ 诱导丛同构 $E' \xrightarrow{\sim} f^*E$。由此直接验证 $(f\circ g)^*E \cong g^*f^*E$、$f^*(E_1\oplus E_2) \cong f^*E_1 \oplus f^*E_2$ 与 $f^*(E_1\otimes E_2) \cong f^*E_1 \otimes f^*E_2$。
 
 \begin{example}[经典标本与贴合构造]\label{ex:ch14-specimens}
 \begin{enumerate}
@@ -261,7 +261,7 @@ $\SO(n) \leftarrow \Spin(n)$（提升） & $\ker = \Z/2$ & Spin 结构；障碍 
   B\Orth(k) \coloneqq \Gr_k(\R^\infty) = \varinjlim_N \Gr_k(\R^N), \qquad
   E\Orth(k) \coloneqq V_k(\R^\infty) = \varinjlim_N V_k(\R^N),
 \]
-连同万有主 $\Orth(k)$-丛 $\pi: E\Orth(k) \to B\Orth(k)$ 与万有秩 $k$ 实向量丛 $\gamma^k_\R \to B\Orth(k)$。将 $\R$ 换为 $\C$ 同样得到 $E\U(k) = V_k(\C^\infty) \to B\U(k) = \Gr_k(\C^\infty)$。（等价的解析模型是以可分 Hilbert 空间 $\mathcal{H}$ 上的满秩单射标架空间 $\mathrm{St}_k(\mathcal{H}) \to \Gr_k(\mathcal{H})$ 替代直极限，二者同伦等价。另参见卷四·第~11 章中 $\Gr(k,N)$ 的射影簇与 Pl\"ucker 嵌入构造，以及卷十·第~13 章中的黎曼流形优化——注意卷十以环境维数居前而记作 $\Gr(N,k)$ 与 $\operatorname{St}(N,k)$。）
+连同万有主 $\Orth(k)$-丛 $\pi: E\Orth(k) \to B\Orth(k)$ 与万有秩 $k$ 实向量丛 $\gamma^k_\R \to B\Orth(k)$。将 $\R$ 换为 $\C$ 同样得到 $E\U(k) = V_k(\C^\infty) \to B\U(k) = \Gr_k(\C^\infty)$。（等价的解析模型是以可分 Hilbert 空间 $\mathcal{H}$ 上的满秩单射标架空间 $\mathrm{St}_k(\mathcal{H}) \to \Gr_k(\mathcal{H})$ 替代直极限，二者同伦等价。另参见卷四第~11 章中 $\Gr(k,N)$ 的射影簇与 Pl\"ucker 嵌入构造，以及卷十第~13 章中的黎曼流形优化——注意卷十以环境维数居前而记作 $\Gr(N,k)$ 与 $\operatorname{St}(N,k)$。）
 \end{definition}
 
 \begin{theorem}[无穷 Stiefel 空间的可缩性]\label{thm:ch14-stiefel-contractible}
@@ -344,14 +344,14 @@ $\U(k)$ & $V_k(\C^\infty)$ & $\Gr_k(\C^\infty)$ & 秩 $k$ 复向量丛 \\
 \begin{masterbox}[从 Grothendieck 纤维化到规范场与示性类：纤维丛的三大视野]
 本章的分类定理 $[M, BG] \xrightarrow{\sim} \Prin_G(M)$ 将三个数学分支合为一炉：
 \begin{enumerate}
-  \item \textbf{范畴视角（卷一·第~4 章，拉回丛纤维化另见卷一·第~16 章）}：逆变函子 $\Prin_G(-): \mathrm{hCW}\op \to \Set_*$ 被对象 $BG$ \textbf{可表}（Yoneda 引理），万有主丛 $EG \to BG$ 恰是泛元素。
+  \item \textbf{范畴视角（卷一第~4 章，拉回丛纤维化另见卷一第~16 章）}：逆变函子 $\Prin_G(-): \mathrm{hCW}\op \to \Set_*$ 被对象 $BG$ \textbf{可表}（Yoneda 引理），万有主丛 $EG \to BG$ 恰是泛元素。
   \item \textbf{微分几何视角（第~15 章）}：在主 $G$-丛上引入联络 $1$-形式 $A \in \Omega^1(P;\fg)$ 与曲率 $F = \dd A + \frac{1}{2}[A,A]$，局部规范变换正是上循环共轭 $g'_{\alpha\beta} = h_\alpha g_{\alpha\beta} h_\beta^{-1}$ 的无穷小版本。
   \item \textbf{代数拓扑视角（第~16 章）}：由于每个主 $G$-丛都由唯一同伦类 $f: M \to BG$ 拉回，万有上同调类 $c \in H^*(BG)$ 的拉回 $f^*(c) \in H^*(M)$ 自动给出自然\term{示性类}（Stiefel--Whitney 类、Chern 类、Pontryagin 类），并通过 Chern--Weil 同态与曲率多项式精确吻合。
 \end{enumerate}
 \end{masterbox}
 
 % ============================================================================
-\section[几何镜像：过渡函数与线丛上循环检验]{几何镜像：开覆盖过渡函数、M\"obius 线丛稳定平凡化与 \texorpdfstring{$\RP^2$}{RP2} 上循环检验}\label{sec:ch14-code-mirror}
+\section[数值实验：过渡函数与线丛上循环检验]{数值实验：开覆盖过渡函数、M\"obius 线丛稳定平凡化与 \texorpdfstring{$\RP^2$}{RP2} 上循环检验}\label{sec:ch14-code-mirror}
 % ============================================================================
 
 \begin{codemirror}[过渡函数、截面零点扫描与 $\RP^2$ 三重点上循环数值验证]

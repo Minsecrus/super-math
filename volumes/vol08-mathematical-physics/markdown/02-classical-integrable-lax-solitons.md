@@ -331,7 +331,7 @@ $$
 
 #### 例 2.13（$\mathrm{P_I}$ 共振检验与 $\mathrm{P_{II}}$ 的随机矩阵衔接）
 
-  对 $\mathrm{P_I}$ 方程 $w'' = 6 w^2 + z$，令 $\zeta \coloneqq z - z_0$。平衡 $w''$ 与 $6 w^2$ 得 $p - 2 = 2p \implies p = -2$ 及 $6 a_0 = 6 a_0^2 \implies a_0 = 1$；代入 $w = \zeta^{-2} + \beta\zeta^{r-2}$ 得 $(r-2)(r-3) - 12 = (r+1)(r-6) = 0$，共振指标为整数 $r = -1, 6$。展开 $w = \zeta^{-2} + \sum_{k\ge 1} a_k\zeta^{k-2}$ 依次解得 $a_1 = a_2 = a_3 = 0$、$a_4 = -\frac{z_0}{10}$、$a_5 = -\frac{1}{6}$，在 $k = 6$ 阶相容条件自动满足，$a_6$ 为第二任意常数。另一方面，$\mathrm{P_{II}}$ 方程 (2.18) 不仅由 KdV/mKdV 标度约化直接导出（习题 2.5）并刻画 KdV 过渡区 (2.14)，而且在卷七·第 11 章随机矩阵边缘谱分析中以 $\alpha = 0$ 时的 Hastings–McLeod 解（$q(x)\sim\mathrm{Ai}(x)$，$x\to+\infty$）精确给出 Tracy–Widom 分布 $F_2(s) = \exp\!\bigl(-\int_s^\infty (x - s) q(x)^2\,\mathrm{d} x\bigr)$。
+  对 $\mathrm{P_I}$ 方程 $w'' = 6 w^2 + z$，令 $\zeta \coloneqq z - z_0$。平衡 $w''$ 与 $6 w^2$ 得 $p - 2 = 2p \implies p = -2$ 及 $6 a_0 = 6 a_0^2 \implies a_0 = 1$；代入 $w = \zeta^{-2} + \beta\zeta^{r-2}$ 得 $(r-2)(r-3) - 12 = (r+1)(r-6) = 0$，共振指标为整数 $r = -1, 6$。展开 $w = \zeta^{-2} + \sum_{k\ge 1} a_k\zeta^{k-2}$ 依次解得 $a_1 = a_2 = a_3 = 0$、$a_4 = -\frac{z_0}{10}$、$a_5 = -\frac{1}{6}$，在 $k = 6$ 阶相容条件自动满足，$a_6$ 为第二任意常数。另一方面，$\mathrm{P_{II}}$ 方程 (2.18) 不仅由 KdV/mKdV 标度约化直接导出（习题 2.5）并刻画 KdV 过渡区 (2.14)，而且在卷七第 11 章随机矩阵边缘谱分析中以 $\alpha = 0$ 时的 Hastings–McLeod 解（$q(x)\sim\mathrm{Ai}(x)$，$x\to+\infty$）精确给出 Tracy–Widom 分布 $F_2(s) = \exp\!\bigl(-\int_s^\infty (x - s) q(x)^2\,\mathrm{d} x\bigr)$。
 
 > [!IMPORTANT] 命题 2.14（$\mathrm{P_{II}}$ 等单值变形与自对偶 Yang–Mills 的 Ward 约化）
 > 1. **等单值变形（Isomonodromic deformation）**：$\lambda$-平面有理线性系统 $\partial_\lambda\Psi = A(\lambda,x)\Psi$ 与变形方程 $\partial_x\Psi = B(\lambda,x)\Psi$ 的零曲率条件 $\partial_x A - \partial_\lambda B + [A, B] = 0$ 保持单值群与 Stokes 数据不随 $x$ 变化。取 **Flaschka–Newell 矩阵对**
@@ -548,7 +548,7 @@ print(f"Toda QR_err={np.linalg.norm(L_ode - L_qr):.2e}")
 
 > [!NOTE] 从经典孤子到量子可积、随机矩阵与规范场几何的统一脉络
 > - **通向量子可积系统（第 3 章）**：将 AKNS 空间单值矩阵的经典 $r$-矩阵 Poisson 括号 $\{T_1(\lambda), T_2(\mu)\} = [r(\lambda-\mu), T_1(\lambda) T_2(\mu)]$ 量子化，直接导出量子 Yang–Baxter 方程、代数 Bethe 拟设与 Yangian 对称性。
-> - **通向随机矩阵与可积概率（卷七·第 11 章）**：KP $\tau$-函数作为 Fredholm 行列式，把 Deift–Zhou 非线性最速下降法延拓至正交多项式渐近；$\mathrm{P_{II}}$ 等单值变形的 Hastings–McLeod 解正是 Tracy–Widom 边缘分布的精确解析核。
+> - **通向随机矩阵与可积概率（卷七第 11 章）**：KP $\tau$-函数作为 Fredholm 行列式，把 Deift–Zhou 非线性最速下降法延拓至正交多项式渐近；$\mathrm{P_{II}}$ 等单值变形的 Hastings–McLeod 解正是 Tracy–Widom 边缘分布的精确解析核。
 > - **通向共形场论与规范场（第 15、16 章）**：Sato Grassmannian 与 Hirota $\tau$-函数在自由费米子 Fock 空间中通过玻色–费米对应实现为顶点算子矩阵元；命题 2.14(2) 的四维 SDYM 零曲率经 ADHM 与 Nahm 构造通向瞬子模空间与拓扑规范场论。
 
 ## 本章习题

@@ -651,7 +651,7 @@ $$
   
 - $F$ 是**满的**：两范畴均只有一个对象，唯一的态射集映射 $F_{\bullet,\bullet} : \{1, 0\} \to \{\mathrm{id}_\bullet\}$ 是满射；
 - $F$ **不忠实**：$F(0) = \mathrm{id}_\bullet = F(1)$ 但 $0 \neq 1$；
-- $F$ **不反映同构**：态射 $0 : \bullet \to \bullet$ 在 $BM$ 中不是同构（无元素 $x \in M$ 使 $0\cdot x = 1$），然而 $F(0) = \mathrm{id}_\bullet$ 在 $\mathbf{1}$ 中却是同构。
+- $F$ **不反映同构**：态射 $0 : \bullet \to \bullet$ 在 $BM$ 中不是同构（无元素 $x \in M$ 使 $0\cdot x = 1$），然而 $F(0) = \mathrm{id}_\bullet$ 在 $\mathbf{1}$ 中是同构。
 
 **3.4.** **(a) 函子范畴的对偶同构 $[\mathcal{A}^{\mathrm{op}}, \mathcal{B}^{\mathrm{op}}] \cong [\mathcal{A}, \mathcal{B}]^{\mathrm{op}}$。**
 构造函子 $\Phi : [\mathcal{A}, \mathcal{B}]^{\mathrm{op}} \to [\mathcal{A}^{\mathrm{op}}, \mathcal{B}^{\mathrm{op}}]$ 如下：
@@ -815,7 +815,7 @@ $$
 $$
 
 **(c) `PreList` 的 `Bifunctor` 实例与 `safeHead` 自然性测试。**
-下面给出 Haskell 的 `Bifunctor PreList` 实例以及 TypeScript 中的完整镜像与自动化测试：
+下面给出 Haskell 的 `Bifunctor PreList` 实例以及 TypeScript 中的完整代码与自动化测试：
 
 ```haskell
 data PreList a b = Nil | Cons a b deriving (Eq, Show)
@@ -3116,7 +3116,7 @@ doubleNegLEM refuteLEM =
 **为何 $\neg\neg(A \vee \neg A)$ 在直觉主义逻辑中竟是可证的？**
 
 - 直接证明排中律 $A \vee \neg A$ 要求我们在对命题 $A$ 一无所知时，就凭空给出 $A$ 的构造性证据（`Left a`）或构造出 $A$ 导致矛盾的证明（`Right notA`），这对一般类型 $A$ 在计算上是不可能的（例如当 $A$ 代表停机命题时，这相当于解决停机问题）。
-- 然而，证明**双重否定** $\neg\neg(A \vee \neg A) = ((A \vee \neg A) \to \bot) \to \bot$ 只需表明“**排中律不可能被反驳**”。此时我们被赋予了一个假设的反驳者 `refuteLEM :: Either a (a -> Void) -> Void`。利用它，我们分两步触发矛盾：
+- 然而证明**双重否定** $\neg\neg(A \vee \neg A) = ((A \vee \neg A) \to \bot) \to \bot$ 只需表明“**排中律不可能被反驳**”。此时我们被赋予了一个假设的反驳者 `refuteLEM :: Either a (a -> Void) -> Void`。利用它，我们分两步触发矛盾：
   
 1. 先假设得到一个 $a \colon A$，把它包成 `Left a` 交由 `refuteLEM` 立刻推导出 `Void`——这本身就构造出了一个合法函数 `notA :: a -> Void`（即证明了 $\neg A$）。
 2. 随后，把这个构造好的 `Right notA :: Either a (Not a)` 再次交由 `refuteLEM`，直接得出 `Void`。
@@ -4384,7 +4384,7 @@ mkUserEither name age =
 
 **(2)TypeScript 复数紧闭矩阵引擎、全 4 支 Pauli 隐形传态与自动断言：**
 
-下面将第 12 章代码镜像的紧闭引擎升级为复数矩阵 `CMat`，并按例 12.17 实现完整归一化因子 $\frac{1}{2}$ 与共轭转置校正 $U_k^\dagger$（特别注意 $(XZ)^\dagger = ZX = -XZ$），同时对 $d = 2, 3$ 的蛇形等式及非方阵 $A \in \mathbb{C}^{2 \times 3},\; B \in \mathbb{C}^{3 \times 2}$ 的迹循环性 $\operatorname{Tr}(AB) = \operatorname{Tr}(BA)$ 执行自动断言：
+下面将第 12 章代码的紧闭引擎升级为复数矩阵 `CMat`，并按例 12.17 实现完整归一化因子 $\frac{1}{2}$ 与共轭转置校正 $U_k^\dagger$（特别注意 $(XZ)^\dagger = ZX = -XZ$），同时对 $d = 2, 3$ 的蛇形等式及非方阵 $A \in \mathbb{C}^{2 \times 3},\; B \in \mathbb{C}^{3 \times 2}$ 的迹循环性 $\operatorname{Tr}(AB) = \operatorname{Tr}(BA)$ 执行自动断言：
 
 ```typescript
 type C = readonly [number, number]; // 复数 [re, im]

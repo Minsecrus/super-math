@@ -174,14 +174,14 @@ IND-CPA 仅保证被动窃听下的机密性，而无法防止主动敌手篡改
   \begin{itemize}
     \item \textbf{Algorithmica}：$\cP=\cNP$（或 $\cNP\subseteq\cBPP$），一切 $\cNP$ 问题皆高效可解，无密码学；
     \item \textbf{Heuristica}：$\cNP\not\subseteq\cBPP$ 但 $\mathsf{DistNP}\subseteq\mathsf{AvgBPP}$，难题仅存于最坏情形，随机实例皆可高效求解，仍无密码学；
-    \item \textbf{Pessiland}：$\mathsf{DistNP}\not\subseteq\mathsf{AvgBPP}$ 但不存在单向函数，存在难以求解的随机难题，却无法高效地连同解一起生成难题，依然无法构筑密码学；
+    \item \textbf{Pessiland}：$\mathsf{DistNP}\not\subseteq\mathsf{AvgBPP}$ 但不存在单向函数：虽然存在难以求解的随机难题，却无法高效地连同解一起生成难题，依然无法构筑密码学；
     \item \textbf{Minicrypt}：存在单向函数（由此诞生 PRG、PRF、IND-CCA 认证加密、数字签名与零知识证明），但不存在安全密钥交换与公钥加密；
     \item \textbf{Cryptomania}：存在公钥加密与不经意传输（进而支撑安全多方计算与现代公钥互联网基础设施）。
   \end{itemize}
 \end{enumerate}
 \end{definition}
 
-在公钥与零知识领域，除了基于第~16 章素数阶群离散对数（DLP）与 Diffie--Hellman 假设的经典构造，源自卷六·第~3 章椭圆曲线的\term{双线性配对}\idxtarget{idx:ch19-bilinear-pairing}（bilinear pairing）将代数校验能力从指数中的一次线性关系提升至二次乘法关系：设 $\mathbb{G}_1=\langle g_1\rangle, \mathbb{G}_2=\langle g_2\rangle, \mathbb{G}_T$ 为素数阶 $p$ 的循环群，高效可计算映射 $e:\mathbb{G}_1\times\mathbb{G}_2\to\mathbb{G}_T$ 称为双线性配对，若满足非退化性 $e(g_1, g_2)\neq 1_{\mathbb{G}_T}$ 及双线性性
+在公钥与零知识领域，除了基于第~16 章素数阶群离散对数（DLP）与 Diffie--Hellman 假设的经典构造，源自卷六第~3 章椭圆曲线的\term{双线性配对}\idxtarget{idx:ch19-bilinear-pairing}（bilinear pairing）将代数校验能力从指数中的一次线性关系提升至二次乘法关系：设 $\mathbb{G}_1=\langle g_1\rangle, \mathbb{G}_2=\langle g_2\rangle, \mathbb{G}_T$ 为素数阶 $p$ 的循环群，高效可计算映射 $e:\mathbb{G}_1\times\mathbb{G}_2\to\mathbb{G}_T$ 称为双线性配对，若满足非退化性 $e(g_1, g_2)\neq 1_{\mathbb{G}_T}$ 及双线性性
 \[
   e(g_1^a, g_2^b) = e(g_1, g_2)^{ab}, \qquad \forall a,b\in\F_p.
 \]
@@ -337,7 +337,7 @@ FRI-STARK & 抗碰撞哈希 & 透明 & $O(\log^2 m)$ / $O(\log^2 m)$ \\
 \end{theorem}
 
 \begin{proof}
-(1) \textbf{重构}：任取 $t$ 个不同参与方组成 $T\subseteq [n]$（$|T|=t$）。由卷四·第~7 章有限域上的 Lagrange 插值公式，次数小于 $t$ 的多项式 $f$ 由其在 $t$ 个互异点 $\{x_i\}_{i\in T}$ 的取值唯一确定，特别在 $X=0$ 处有
+(1) \textbf{重构}：任取 $t$ 个不同参与方组成 $T\subseteq [n]$（$|T|=t$）。由卷四第~7 章有限域上的 Lagrange 插值公式，次数小于 $t$ 的多项式 $f$ 由其在 $t$ 个互异点 $\{x_i\}_{i\in T}$ 的取值唯一确定，特别在 $X=0$ 处有
 \begin{equation}\label{eq:ch19-lagrange}
   s = f(0) = \sum_{i\in T} y_i \lambda_i^{(T)},
   \qquad
@@ -379,7 +379,7 @@ FRI-STARK & 抗碰撞哈希 & 透明 & $O(\log^2 m)$ / $O(\log^2 m)$ \\
 
 借助 OT，\textbf{Yao 混淆电路}\idxtarget{idx:ch19-yao-garbled-circuit}（Garbled Circuit）将任意两方布尔电路 $C(x,y)$ 的安全求值压成常数轮交互：混淆方 $P_1$ 为电路每根导线 $w$ 独立生成两把随机对称密钥标签 $(W_w^0, W_w^1)$，并把每个二输入布尔门 $g(u,v)=z$ 的 $4$ 行真值表加密为 $\mathrm{Enc}_{W_u^\alpha, W_v^\beta}(W_z^{g(\alpha,\beta)})$ 后随机打乱行序（配合置入标签末位的“点选置换”颜色位指出对应行，免去试解密）。协议执行时，$P_1$ 发送全部混淆门表、输出线译码表以及对应自身输入 $x$ 的导线标签；$P_2$ 对自己输入 $y$ 的每一位运行一次 $1$-out-of-$2$ OT，无泄露地获取对应标签 $W_{y_i}^{y_i}$。随后 $P_2$ 沿拓扑序逐门仅解开唯一有效行，最终仅得到输出线标签与结果 $C(x,y)$。在半诚实模型下，模拟器只需为每根线仅生成一条“活跃”标签，把每个门其余 $3$ 条从未触达的密文行替换为随机串，借助底层的 IND-CPA 安全性即可证明与真实协议视图计算不可区分。
 
-然而，传统的独立模拟安全（stand-alone security）仅考察单个协议孤立运行时的视图不可区分性；在真实网络中，多方计算、不经意传输与零知识认证往往与任意其他协议\emph{任意并发交错执行}，独立安全的子协议拼接后可能因可延展性（malleability）而整体崩溃。为从根本上支持模块化安全设计，Canetti 提出了\term{通用可组合性}（Universal Composability, UC）框架。
+然而传统的独立模拟安全（stand-alone security）仅考察单个协议孤立运行时的视图不可区分性；在真实网络中，多方计算、不经意传输与零知识认证往往与任意其他协议\emph{任意并发交错执行}，独立安全的子协议拼接后可能因可延展性（malleability）而整体崩溃。为从根本上支持模块化安全设计，Canetti 提出了\term{通用可组合性}（Universal Composability, UC）框架。
 
 \begin{theorem}[通用可组合性（UC）框架与并发组合定理]\label{thm:ch19-uc}\idxtarget{idx:ch19-universal-composability}
 在 UC 安全模型中，引入交互式 PPT \term{环境机}（environment）$\mathcal{Z}$、现实世界敌手 $\mathcal{A}$、理想世界模拟器 $\mathcal{S}$ 以及可信黑盒\term{理想功能}（ideal functionality）$\mathcal{F}$（接收各诚实方输入并仅按规范返回输出）。环境 $\mathcal{Z}$ 在协议执行全程动态向诚实方供给输入、读取输出，并与当前敌手（$\mathcal{A}$ 或 $\mathcal{S}$）实时双向交互，最终输出单比特判决。
@@ -408,7 +408,7 @@ UC 定理使复杂 MPC 系统的安全证明得以彻底分层：例如先在 $\
 \end{pitfall}
 
 % ----------------------------------------------------------------------------
-\section{算法镜像：Python Schnorr 零知识、Shamir 共享与 R1CS--QAP 验证器}\label{sec:ch19-code-mirror}
+\section{算法实现：Python Schnorr 零知识、Shamir 共享与 R1CS--QAP 验证器}\label{sec:ch19-code-mirror}
 % ----------------------------------------------------------------------------
 
 本节用 Python（标准库，固定随机种子）完整实现并验证本章三类核心密码协议：

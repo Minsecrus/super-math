@@ -6,7 +6,7 @@
 > 1. 建立欧氏格基的幺模等价刻画、基本体积不变性、Minkowski 第一定理与 Gram–Schmidt 最短向量下界；
 > 2. 完整证明二维 Lagrange–Gauss 精确格基约简算法（达到精确 $\lambda_1, \lambda_2$ 与二维 Hermite 常数 $\gamma_2 = 2/\sqrt{3}$）及 Fermat 平方和定理；
 > 3. 建立任意维 LLL 约简的 $2^{(n-1)/2}$ 近似界、势能几何衰减终止性与位长控制要点，并剖析三类常见实现陷阱；
-> 4. 以 Python 实跑 LLL 格约简与低密度背包破译（后续 LWE 与全同态加密应用见卷九·第 19 章）。
+> 4. 以 Python 实跑 LLL 格约简与低密度背包破译（后续 LWE 与全同态加密应用见卷九第 19 章）。
 
 ## 6.1 欧氏格、基本体积、Minkowski 凸体定理与 Gram–Schmidt 正交化
 
@@ -250,7 +250,7 @@ $$
 > 2. **双精度浮点 Gram–Schmidt 漂移**：面对第 4 章多项式分解或高维背包格中条目达数百位的基矩阵，直接用 IEEE-754 `float64` 计算 $\mu_{i,j}$ 会因灾难性抵消导致尺寸约简振荡甚至死循环。工程实现必须采用精确有理数/整系数 Bareiss 算法或高精度自适应浮点（如 fpLLL）。
 > 3. **混淆 Hermite 界与 $\lambda_1$ 界及高密度背包失效**：高维 LLL 仅保证 $\|b_1\|_2 \le 2^{(n-1)/2}\lambda_1(\Lambda)$（如例 6.12 密度接近 $1$ 时，非目标短格点会淹没 $(2x_i-1, 0)$），因此 LLL 绝不可用于攻破任意高密度子集和或现代数百维 LWE 格难题。
 
-## 6.4 算法镜像：Python LLL 格约简与低密度背包破译
+## 6.4 算法实现：Python LLL 格约简与低密度背包破译
 
 ### Python LLL 格约简与 8 维低密度背包破译
 
@@ -318,7 +318,7 @@ print(f"LLL knapsack recovered: {found_x.tolist()}")
 
 > [!NOTE] 多维视角与跨卷贯通：从二维 Gauss 到后量子格密码
 > 1. **与数论和计算代数的闭环**：本章承接第 1 章 Minkowski 凸体定理并直接为第 4 章 ${\mathbb{Z}}[x]$ 多项式时间分解提供核心引擎；Fermat 平方和定理则展现了体积鸽笼原理在古典数论中的简洁力量。
-> 2. **与后续前沿和卷九的接口**：第 7 章将逐次极小 $\lambda_i$ 推进至 Minkowski 第二定理、Siegel 引理与球堆积 Cohn–Elkies 线规界；而 LLL 的指数近似障碍正是卷九·第 19 章后量子格密码（LWE / Ring-LWE / GSW FHE）安全性的现实基石。
+> 2. **与后续前沿和卷九的接口**：第 7 章将逐次极小 $\lambda_i$ 推进至 Minkowski 第二定理、Siegel 引理与球堆积 Cohn–Elkies 线规界；而 LLL 的指数近似障碍正是卷九第 19 章后量子格密码（LWE / Ring-LWE / GSW FHE）安全性的现实基石。
 
 ## 本章习题
 

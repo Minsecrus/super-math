@@ -718,7 +718,7 @@ $$
 > 2. **混淆 Selberg 截断界 $D$ 与双线性余项上限 $D^2$**：展开 $\bigl(\sum_{d \le D} \lambda_d\bigr)^2$ 会产生最小公倍数 $[d_1, d_2] \le D^2$，故模长必须满足 $D^2 \ll X^\theta$ 而非 $D \ll X^\theta$；这一平方根损失正是 Brun–Titchmarsh 因子 $2$ 及 Maynard–Tao 判准中 $\theta / 2$ 的根源。
 > 3. **混淆非容许元组与一维/多维权重差异**：未检验 $p \le k$ 容许性便套用定理 12.14 会导致 $W$-技巧无解（奇异级数为零）；而误以为提高一元多项式 $P(\sum t_i)$ 次数即可突破 $M_k < 4$，则忽视了命题 12.15(2) 所揭示的一维 Sturm–Liouville 谱天花板——只有引入关于单坐标非均匀分配的多维函数 $F(t_1, \dots, t_k)$ 才能突破 $4$。
 
-## 12.4 算法镜像与跨卷贯通
+## 12.4 算法实现与跨卷贯通
 
 下面的自包含 Python 脚本分三部分实现本章核心计算：(1) 精确构造 Selberg $\Lambda^2$-筛最优权重 $\lambda_d$，核验对角化等式 $Q(\lambda^*) = 1/G(D)$ 与 $|\lambda_d| \le 1$，并对比区间 $[10^5, 2\times 10^5]$ 的孪生素数计数、Hardy–Littlewood 预测与 Selberg 上界；(2) 在二维生成对称多项式子空间 $\phi_{a,b}(t) = (1 - \sum t_i)^a (\sum t_i^2)^b$ 上以精确单纯形积分组装广义特征值问题 $M_J c = \lambda M_I c$，对 $k = 5, 10, 50, 105$ 数值求解 Maynard–Tao Rayleigh 商极大值，当场复现 $M_5 > 2$（EH 阈值）与 $M_{105} > 4$（无条件 Bombieri–Vinogradov 阈值）；(3) 构造并逐一核验直径 $246$ 的最小容许 $50$-元组。
 
@@ -864,7 +864,7 @@ print(f"Admissible 50-tuple verified: len={len(H50)}, diameter={H50[-1] - H50[0]
 ```
 
 > [!NOTE] 多维视角与跨卷贯通：筛法、$L$-函数与加性数论的合流
-> 1. **与卷三·第 8 章及本卷第 2、11 章的闭环**：第 2 章的 Mertens 乘积与无零点区域为 Brun 纯筛和奇偶性障碍提供渐近标尺；第 11 章的 Dirichlet 原特征、Gauss 和与 Vaughan 恒等式与本章算术大筛法相互耦合，共同锁死 Bombieri–Vinogradov 的分布水平 $\theta = 1/2$，再反哺本章 Maynard–Tao 多维筛产出无条件有界素数间隔。
+> 1. **与卷三第 8 章及本卷第 2、11 章的闭环**：第 2 章的 Mertens 乘积与无零点区域为 Brun 纯筛和奇偶性障碍提供渐近标尺；第 11 章的 Dirichlet 原特征、Gauss 和与 Vaughan 恒等式与本章算术大筛法相互耦合，共同锁死 Bombieri–Vinogradov 的分布水平 $\theta = 1/2$，再反哺本章 Maynard–Tao 多维筛产出无条件有界素数间隔。
 > 2. **与第 13 章加性圆法与谱论的接口**：大筛法将整数序列嵌入加性频率空间并利用准正交性控制 $L^2$ 平均，这正是第 13 章 Hardy–Littlewood 圆法优弧/劣弧分离与自守形式谱大筛法（Kloosterman 和与 Kuznetsov 迹公式）的原型机制；而多维测试函数的变分极大化则将离散素数分布问题转化为 Hilbert 空间上的特征值优化与概率集中问题。
 
 ## 本章习题

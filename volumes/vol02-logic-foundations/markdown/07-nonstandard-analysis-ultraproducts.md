@@ -31,7 +31,7 @@ $$
 $$
 
   由此立得 Ax–Grothendieck 定理的极简重证：任意固定次数的单射多项式映射在每个有限域代数闭包 $\overline{{\mathbb{F}}_p}$ 上必满射，故在超积 $\cong{\mathbb{C}}$ 上必满射。
-2. **Ax–Kochen–Ershov 原理（衔卷六·第 1 章）**：对于每个素数 $p$，比较 $p$-进数域 ${\mathbb{Q}}_p$ 与特征 $p$ 形式洛朗级数域 ${\mathbb{F}}_p((t))$（二者拥有相同的剩余域 ${\mathbb{F}}_p$ 与值群 ${\mathbb{Z}}$）。Ax–Kochen 与 Ershov 证明：取任意非主超滤子 $\mathcal{U}$ 于素数集 $P$ 上，两者的超积初等等价（在连续统假设下甚至同构）：
+2. **Ax–Kochen–Ershov 原理（衔卷六第 1 章）**：对于每个素数 $p$，比较 $p$-进数域 ${\mathbb{Q}}_p$ 与特征 $p$ 形式洛朗级数域 ${\mathbb{F}}_p((t))$（二者拥有相同的剩余域 ${\mathbb{F}}_p$ 与值群 ${\mathbb{Z}}$）。Ax–Kochen 与 Ershov 证明：取任意非主超滤子 $\mathcal{U}$ 于素数集 $P$ 上，两者的超积初等等价（在连续统假设下甚至同构）：
 
 $$
 \prod_{p\in P}{\mathbb{Q}}_p/\mathcal{U} \;\equiv\; \prod_{p\in P}{\mathbb{F}}_p((t))/\mathcal{U}.
@@ -85,7 +85,7 @@ $$
 在包含 $H\in {}^*{\mathbb{N}}\setminus{\mathbb{N}}$ 个点的超有限集合 $\Omega=\{0,1,\dots,H-1\}$ 上，令 $\mathcal{A}$ 为 $\Omega$ 的全体内部子集代数，并赋予内部均匀计数测度 $\nu(A)\coloneqq \frac{|A|}{H}\in {}^*[0,1]$。定义实值有限可加**前测度** $\mu_0(A)\coloneqq\operatorname{st}(\nu(A))\in[0,1]$。
 
 > [!IMPORTANT] 定理 7.3（Loeb 测度存在定理）
-> 前测度 $\mu_0:\mathcal{A}\to[0,1]$ 自动满足 $\sigma$-可加性条件，因而经 Carathéodory 外测度扩张（回调卷三·第 4 章）唯一延拓为一个完备的 $\sigma$-可加概率测度空间 $(\Omega, L(\mathcal{A}), \mu_L)$，称为 **Loeb 测度空间**。
+> 前测度 $\mu_0:\mathcal{A}\to[0,1]$ 自动满足 $\sigma$-可加性条件，因而经 Carathéodory 外测度扩张（回调卷三第 4 章）唯一延拓为一个完备的 $\sigma$-可加概率测度空间 $(\Omega, L(\mathcal{A}), \mu_L)$，称为 **Loeb 测度空间**。
 
 **证明.** 检验 Carathéodory 延拓的 $\sigma$-可加性条件：设 $\{A_k\}_{k<\omega}\subseteq\mathcal{A}$ 为两两互斥内集，且其并集 $A\coloneqq\bigcup_{k<\omega} A_k$ 仍落入 $\mathcal{A}$ 内。考察递减内集族 $B_m\coloneqq A\setminus\bigcup_{k=0}^m A_k \in \mathcal{A}$。显然 $\bigcap_{m<\omega} B_m = \emptyset$。由引理 7.2(2)（**$\aleph_1$-饱和性**），必存在某个有限下标 $M\in{\mathbb{N}}$ 使 $B_M = \emptyset$，即 $A = \bigcup_{k=0}^M A_k$ 事实上只是一个*有限并*（从而对所有 $k>M$ 有 $A_k=\emptyset$）。因 $\mu_0$ 有限可加，立得 $\mu_0(A)=\sum_{k=0}^M \mu_0(A_k)=\sum_{k=0}^\infty \mu_0(A_k)$。 $\blacksquare$
 
@@ -97,7 +97,7 @@ $$
 W(\omega, t) \;\coloneqq\; \frac{1}{\sqrt{H}}\sum_{k=1}^{\lfloor Ht \rfloor} \omega_k + \text{线性插值}.
 $$
 
-注意每一步的增量平方恰好确定地等于 $\bigl(\frac{\pm 1}{\sqrt{H}}\bigr)^2 = \frac{1}{H}$，累加至 $t$ 恰得二次变差 $[W]_t = t$。**Anderson 定理**证明：对 $\mu_L$-几乎所有样本路径 $\omega\in\Omega$，内部路径 $W(\omega,\cdot)$ 皆在 $[0,1]$ 上 $S$-连续（即 $s\approx t\implies W(\omega,s)\approx W(\omega,t)$），且其标准部分 $B(\omega, t)\coloneqq\operatorname{st}(W(\omega, t))$ 恰好构成一个**标准布朗运动**（回调卷七·第 3 章），甚至能将 It\^o 随机积分 $\int H\,\mathrm{d} B$ 还原为普通超有限黎曼–Stieltjes 和的标准部分。
+注意每一步的增量平方恰好确定地等于 $\bigl(\frac{\pm 1}{\sqrt{H}}\bigr)^2 = \frac{1}{H}$，累加至 $t$ 恰得二次变差 $[W]_t = t$。**Anderson 定理**证明：对 $\mu_L$-几乎所有样本路径 $\omega\in\Omega$，内部路径 $W(\omega,\cdot)$ 皆在 $[0,1]$ 上 $S$-连续（即 $s\approx t\implies W(\omega,s)\approx W(\omega,t)$），且其标准部分 $B(\omega, t)\coloneqq\operatorname{st}(W(\omega, t))$ 恰好构成一个**标准布朗运动**（回调卷七第 3 章），甚至能将 It\^o 随机积分 $\int H\,\mathrm{d} B$ 还原为普通超有限黎曼–Stieltjes 和的标准部分。
 
 同一超积范式也在组合与代数中催生了**伪有限群**与**超有限图极限**（如 Tao 利用超积把有限算术组合的 Balog–Szemerédi–Gowers 与正则性引理转化为 Loeb 测度空间上的遍历结构定理）。
 
@@ -105,7 +105,7 @@ $$
 > (1) **外集不可套用迁移原理**：无穷小晕 $\mu(0)$ 在 ${}^*{\mathbb{R}}$ 中非空且有上界（例如 $1$），却**不存在最小上界**（若 $u$ 是上界则 $u/2$ 仍是更小的正非无穷小上界）。这并不违反实数完备性的迁移定理，因为迁移仅保证“非空有上界*内集*必有最小上界”，而 $\mu(0)$ 是外集。
 >   (2) **非主超滤子非构造性**：由 Zorn 引理存在非主超滤子无法显式写出（在无选择公理的 Solovay 模型中甚至不存在非主超滤子），但所有经迁移导出的标准实数定理本身不依赖特定超滤子的选取。
 
-## 7.4 代码镜像：超有限随机游走与 Artin 形式数值检验
+## 7.4 代码：超有限随机游走与 Artin 形式数值检验
 
 ### Python (NumPy)：超有限随机游走二次变差与有限域二次/三次型零点检验
 

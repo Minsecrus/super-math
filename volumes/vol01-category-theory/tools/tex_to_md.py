@@ -48,7 +48,7 @@ CHAPTER_SPECS = [
     ("18_higher_categories_hott.tex", "18-higher-categories-hott.md", 18, "第 18 章 高阶范畴论与同伦类型论——2-范畴、二重范畴与 (∞, 1)-范畴"),
     ("app_a_glossary.tex", "app-a-glossary.md", "A", "附录 A 范畴论核心术语中英对照与“数学–代码”速查词典"),
     ("app_c_reading_guide.tex", "app-b-reading-guide.md", "B", "附录 B 原著文献定位索引与“百家之长”溯源表"),
-    ("app_d_index.tex", "app-d-index.md", None, "名词索引（英中对照）"),
+    ("app_d_index.tex", "app-d-index.md", None, "名词索引"),
     ("app_b_solutions.tex", "solutions.md", None, "配套习题全解（第 1–18 章全 108 题）"),
 ]
 
@@ -1190,7 +1190,9 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str], collected_ti
             hdr = f"[!NOTE] {convert_inline_text(opt, labels)}" if opt else "[!NOTE] 按语"
             return "\n" + blockquote_lines(body, hdr) + "\n"
         # codemirror 保留顶层排版以方便复制代码块
-        return f"\n---\n\n#### 代码与类型镜像{suffix}\n\n{body}\n\n---\n"
+        opt_md = convert_inline_text(opt, labels).strip() if opt else ""
+        heading = f"#### {opt_md}" if opt_md else "#### 代码"
+        return f"\n---\n\n{heading}\n\n{body}\n\n---\n"
 
     text = re.sub(
         r"\\begin\{(intuition|codemirror|pitfall|masterbox)\}(?:\[([^\]]*)\])?(.*?)\\end\{\1\}",

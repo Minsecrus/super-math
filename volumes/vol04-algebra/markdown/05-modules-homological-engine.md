@@ -153,7 +153,7 @@ $$
 
 ## 5.2 投射、内射与平坦模
 
-本节 $R$ 为任意环，模为左模；讨论平坦性时设 $R$ 交换（非交换情形中把“理想”换成“右理想”，证明不变）。$\operatorname{Hom}_R(P, -)$ 与 $\operatorname{Hom}_R(-, I)$ 总是左正合，$-\otimes_R M$ 总是右正合（卷一·第 6 章与卷一·第 10 章）；三类模分别是使这三个函子正合的模。
+本节 $R$ 为任意环，模为左模；讨论平坦性时设 $R$ 交换（非交换情形中把“理想”换成“右理想”，证明不变）。$\operatorname{Hom}_R(P, -)$ 与 $\operatorname{Hom}_R(-, I)$ 总是左正合，$-\otimes_R M$ 总是右正合（卷一第 6 章与卷一第 10 章）；三类模分别是使这三个函子正合的模。
 
 ### 5.2.1 投射模
 
@@ -175,7 +175,7 @@ $$
 
 #### 例 5.16（Dedekind 整环中投射而不自由的理想）
 
-  设 $R = {\mathbb{Z}}[\sqrt{-5}]$，$\alpha = 1 + \sqrt{-5}$，$\bar\alpha = 1 - \sqrt{-5}$，$\alpha\bar\alpha = 6$，${\mathfrak{p}} = (2, \alpha)$。令 $\pi\colon R^2 \to {\mathfrak{p}}$，$(a, b) \mapsto 2a + \alpha b$，以及 $s\colon {\mathfrak{p}} \to R^2$，$s(y) = (-y,\ y\bar\alpha/2)$。对 $y = 2a + \alpha b$ 有 $y\bar\alpha/2 = a\bar\alpha + 3b \in R$，故 $s$ 有定义且 $R$-线性；又 $\pi(s(y)) = -2y + 3y = y$。于是 ${\mathfrak{p}}$ 是 $R^2$ 的直和项，从而投射。${\mathfrak{p}}$ 不是主理想：${\mathfrak{p}} \subseteq \{a + b\sqrt{-5} : a \equiv b \pmod 2\}$，后者是指数 $2$ 的理想，故 ${\mathfrak{p}} \ne R$；若 ${\mathfrak{p}} = (\gamma)$，则范数 $N(\gamma)$ 整除 $N(2) = 4$ 与 $N(\alpha) = 6$，而 $a^2 + 5b^2 = 2$ 无解，只能 $N(\gamma) = 1$，矛盾。由注 5.3，非主理想不是自由模。这一障碍由理想类群 $\operatorname{Cl}(R) \cong {\mathbb{Z}}/2$ 度量（见卷六·第 1 章）。
+  设 $R = {\mathbb{Z}}[\sqrt{-5}]$，$\alpha = 1 + \sqrt{-5}$，$\bar\alpha = 1 - \sqrt{-5}$，$\alpha\bar\alpha = 6$，${\mathfrak{p}} = (2, \alpha)$。令 $\pi\colon R^2 \to {\mathfrak{p}}$，$(a, b) \mapsto 2a + \alpha b$，以及 $s\colon {\mathfrak{p}} \to R^2$，$s(y) = (-y,\ y\bar\alpha/2)$。对 $y = 2a + \alpha b$ 有 $y\bar\alpha/2 = a\bar\alpha + 3b \in R$，故 $s$ 有定义且 $R$-线性；又 $\pi(s(y)) = -2y + 3y = y$。于是 ${\mathfrak{p}}$ 是 $R^2$ 的直和项，从而投射。${\mathfrak{p}}$ 不是主理想：${\mathfrak{p}} \subseteq \{a + b\sqrt{-5} : a \equiv b \pmod 2\}$，后者是指数 $2$ 的理想，故 ${\mathfrak{p}} \ne R$；若 ${\mathfrak{p}} = (\gamma)$，则范数 $N(\gamma)$ 整除 $N(2) = 4$ 与 $N(\alpha) = 6$，而 $a^2 + 5b^2 = 2$ 无解，只能 $N(\gamma) = 1$，矛盾。由注 5.3，非主理想不是自由模。这一障碍由理想类群 $\operatorname{Cl}(R) \cong {\mathbb{Z}}/2$ 度量（见卷六第 1 章）。
 
 > [!IMPORTANT] 定理 5.17（局部环上有限生成投射模是自由模）
 > 设 $(A, {\mathfrak{m}}, \kappa)$ 为交换局部环，$P$ 为有限生成投射 $A$-模。则 $P$ 是自由模，秩为 $\dim_\kappa P/{\mathfrak{m}} P$。
@@ -246,7 +246,7 @@ $$
 
 ### 5.3.1 投射分解与导出函子
 
-$M$ 的**投射分解**（projective resolution）是正合列 $\cdots \to P_2 \to P_1 \to P_0 \to M \to 0$，其中各 $P_i$ 投射，记作 $P_\bullet \to M$；对偶地，$N$ 的**内射分解**（injective resolution）是正合列 $0 \to N \to I^0 \to I^1 \to \cdots$，各 $I^j$ 内射。取自由模逐次覆盖核可得投射分解；由命题 5.21 逐次嵌入余核可得内射分解。以下用到卷一·第 10 章中复形、同调、链同伦与蛇引理的基本事实。
+$M$ 的**投射分解**（projective resolution）是正合列 $\cdots \to P_2 \to P_1 \to P_0 \to M \to 0$，其中各 $P_i$ 投射，记作 $P_\bullet \to M$；对偶地，$N$ 的**内射分解**（injective resolution）是正合列 $0 \to N \to I^0 \to I^1 \to \cdots$，各 $I^j$ 内射。取自由模逐次覆盖核可得投射分解；由命题 5.21 逐次嵌入余核可得内射分解。以下用到卷一第 10 章中复形、同调、链同伦与蛇引理的基本事实。
 
 > [!IMPORTANT] 引理 5.28（比较定理）
 > 设 $\cdots \to P_1 \to P_0 \to M \to 0$ 是复形且各 $P_i$ 投射，$\cdots \to Q_1 \to Q_0 \to M' \to 0$ 正合，$\varphi\colon M \to M'$。则存在与 $\varphi$ 相容的链映射 $\varphi_\bullet\colon P_\bullet \to Q_\bullet$，且任意两个这样的链映射链同伦。
@@ -260,7 +260,7 @@ $M$ 的**投射分解**（projective resolution）是正合列 $\cdots \to P_2 \
 > \operatorname{Ext}^n_R(M, N) = H^n(\operatorname{Hom}_R(P_\bullet, N)), \qquad \operatorname{Tor}_n^R(M, N) = H_n(P_\bullet \otimes_R N),
 > $$
 >
->   后者设 $R$ 交换（一般情形 $M$ 取右模）。由比较定理，不同分解给出的结果之间有典范同构，且两者都是两个变量的函子；它们分别是 $\operatorname{Hom}_R(-, N)$ 的右导出函子与 $-\otimes_R N$ 的左导出函子（一般导出函子构造见卷一·第 10 章）。
+>   后者设 $R$ 交换（一般情形 $M$ 取右模）。由比较定理，不同分解给出的结果之间有典范同构，且两者都是两个变量的函子；它们分别是 $\operatorname{Hom}_R(-, N)$ 的右导出函子与 $-\otimes_R N$ 的左导出函子（一般导出函子构造见卷一第 10 章）。
 
 > [!IMPORTANT] 定理 5.30（$\operatorname{Ext}$ 与 $\operatorname{Tor}$ 的基本性质）
 > 1. $\operatorname{Ext}^0_R(M, N) = \operatorname{Hom}_R(M, N)$，$\operatorname{Tor}_0^R(M, N) = M \otimes_R N$。
@@ -341,7 +341,7 @@ $M$ 被 $N$ 的**扩张**（extension）是短正合列 $0 \to N \xrightarrow{\a
 
   **从类到扩张。**对 $f\colon K \to N$，令 $E_f = (N \oplus P)/\{(f(k), -\iota(k)) : k \in K\}$（推出），$\alpha(n) = [(n, 0)]$，$\beta[(n, p)] = \pi(p)$。$\beta$ 良定义且满；若 $(n, 0) = (f(k), -\iota(k))$，则 $\iota(k) = 0$，$k = 0$，$n = 0$，故 $\alpha$ 单；若 $\pi(p) = 0$，则 $p = \iota(k)$，$[(n, p)] = [(n + f(k), 0)]$，故 $\operatorname{ker}\beta = \operatorname{im}\alpha$。取 $g(p) = [(0, p)]$ 得 $\Theta(E_f) = [f]$，故 $\Theta$ 是满射。若 $f' = f + h\iota$，则 $(n, p) \mapsto [(n + h(p), p)]$ 诱导等价 $E_{f'} \to E_f$。对任一扩张 $E$ 及满足 $g\iota = \alpha f$ 的 $g$，映射 $(n, p) \mapsto \alpha(n) + g(p)$ 消去 $(f(k), -\iota(k))$，诱导与 $\alpha, \beta$ 相容的 $E_f \to E$，即 $E$ 与 $E_f$ 等价。因此 $\Theta(E) = \Theta(E')$ 时 $E$ 与 $E'$ 等价于同一个 $E_f$，$\Theta$ 是单射。若 $E$ 有截面 $\sigma$，取 $g = \sigma\pi$，则 $g\iota = 0$，$\Theta(E) = 0$；而 $E_0 = N \oplus M$ 分裂。 $\blacksquare$
 
-在此对应下，$\operatorname{Ext}^1$ 的加法对应扩张的 **Baer 和**（Baer sum）：对扩张 $E_1, E_2$，先沿对角线 $M \to M \oplus M$ 拉回 $E_1 \oplus E_2$，再沿加法映射 $N \oplus N \to N$ 推出。更高阶地，$\operatorname{Ext}^n_R(M, N)$（$n \ge 1$）分类长度为 $n$ 的正合列 $0 \to N \to Z_{n-1} \to \cdots \to Z_0 \to M \to 0$ 在适当等价关系下的类（Yoneda 描述），拼接正合列给出乘积 $\operatorname{Ext}^j \times \operatorname{Ext}^i \to \operatorname{Ext}^{i+j}$。在导出范畴中 $\operatorname{Ext}^n_R(M, N) = \operatorname{Hom}_{D(R)}(M, N[n])$（卷一·第 17 章）。第 6 章把群上同调定义为 $H^n(G, M) = \operatorname{Ext}^n_{{\mathbb{Z}}[G]}({\mathbb{Z}}, M)$，并给出其低次群用交叉同态与群扩张的解释。
+在此对应下，$\operatorname{Ext}^1$ 的加法对应扩张的 **Baer 和**（Baer sum）：对扩张 $E_1, E_2$，先沿对角线 $M \to M \oplus M$ 拉回 $E_1 \oplus E_2$，再沿加法映射 $N \oplus N \to N$ 推出。更高阶地，$\operatorname{Ext}^n_R(M, N)$（$n \ge 1$）分类长度为 $n$ 的正合列 $0 \to N \to Z_{n-1} \to \cdots \to Z_0 \to M \to 0$ 在适当等价关系下的类（Yoneda 描述），拼接正合列给出乘积 $\operatorname{Ext}^j \times \operatorname{Ext}^i \to \operatorname{Ext}^{i+j}$。在导出范畴中 $\operatorname{Ext}^n_R(M, N) = \operatorname{Hom}_{D(R)}(M, N[n])$（卷一第 17 章）。第 6 章把群上同调定义为 $H^n(G, M) = \operatorname{Ext}^n_{{\mathbb{Z}}[G]}({\mathbb{Z}}, M)$，并给出其低次群用交叉同态与群扩张的解释。
 
 #### 例 5.34（${\mathbb{Z}}/p$ 被 ${\mathbb{Z}}/p$ 的扩张）
 
@@ -374,7 +374,7 @@ $M$ 被 $N$ 的**扩张**（extension）是短正合列 $0 \to N \xrightarrow{\a
 
 **证明要点.** 记 $Z_n = \operatorname{ker} d_n$，$B_{n-1} = \operatorname{im} d_n \subseteq C_{n-1}$。$B_{n-1}$ 是自由模的子模，在 PID 上自由，故 $0 \to Z_n \to C_n \to B_{n-1} \to 0$ 分裂，张量 $G$ 后仍正合。把它看作复形的短正合列（$Z_\bullet$ 与 $B_\bullet$ 的微分为零），长正合列的连接映射由包含 $B_n \otimes G \to Z_n \otimes G$ 诱导。再用自由分解 $0 \to B_n \to Z_n \to H_n(C) \to 0$ 识别其核与余核为 $\operatorname{Tor}_1(H_n(C), G)$ 与 $H_n(C) \otimes G$。上同调的情形用 $\operatorname{Hom}(-, G)$ 同样处理。 $\blacksquare$
 
-例如实射影平面的胞腔链复形为 $0 \to {\mathbb{Z}} \xrightarrow{2} {\mathbb{Z}} \xrightarrow{0} {\mathbb{Z}} \to 0$（次数 $2, 1, 0$），$H_1 = {\mathbb{Z}}/2$，$H_2 = 0$。系数 ${\mathbb{Z}}/2$ 时 $H_2(C \otimes {\mathbb{Z}}/2) = {\mathbb{Z}}/2 \cong \operatorname{Tor}_1^{\mathbb{Z}}({\mathbb{Z}}/2, {\mathbb{Z}}/2)$；整系数上同调 $H^2 = {\mathbb{Z}}/2 \cong \operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Z}}/2, {\mathbb{Z}})$。其在奇异同调与奇异上同调中的对应版本及拓扑应用见卷五·第 10 章。
+例如实射影平面的胞腔链复形为 $0 \to {\mathbb{Z}} \xrightarrow{2} {\mathbb{Z}} \xrightarrow{0} {\mathbb{Z}} \to 0$（次数 $2, 1, 0$），$H_1 = {\mathbb{Z}}/2$，$H_2 = 0$。系数 ${\mathbb{Z}}/2$ 时 $H_2(C \otimes {\mathbb{Z}}/2) = {\mathbb{Z}}/2 \cong \operatorname{Tor}_1^{\mathbb{Z}}({\mathbb{Z}}/2, {\mathbb{Z}}/2)$；整系数上同调 $H^2 = {\mathbb{Z}}/2 \cong \operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Z}}/2, {\mathbb{Z}})$。其在奇异同调与奇异上同调中的对应版本及拓扑应用见卷五第 10 章。
 
 ### 5.3.5 代数 $K$-理论导引：$K_0, K_1, K_2$ 与高阶 $K$-群
 
@@ -386,7 +386,7 @@ $M$ 被 $N$ 的**扩张**（extension）是短正合列 $0 \to N \xrightarrow{\a
 由群完备化的性质，在 $K_0(R)$ 中 $[P] = [Q]$ 当且仅当存在 $m \ge 0$ 使 $P \oplus R^m \cong Q \oplus R^m$（称 $P$ 与 $Q$ **稳定同构**）。对秩良定义的环，记**约化 $K_0$-群** $\widetilde{K}_0(R) \coloneqq K_0(R)/\langle [R] \rangle$（连通交换环上即 $\operatorname{ker}(\operatorname{rank} \colon K_0(R) \to {\mathbb{Z}})$）。典型例子如下：
 
 - 域、除环、交换局部环（定理 5.17）、PID（定理 5.2）以及多项式环 $k[x_1, \dots, x_n]$（Quillen–Suslin 定理）上有限生成投射模皆自由，故 $K_0(R) \cong {\mathbb{Z}}$，$\widetilde{K}_0(R) = 0$。
-- 若 $R$ 为 Dedekind 整环，顶外幂（行列式）诱导群同构 $\widetilde{K}_0(R) \xrightarrow{\sim} \operatorname{Pic}(R) \cong \operatorname{Cl}(R)$，于是 $K_0(R) \cong {\mathbb{Z}} \oplus \operatorname{Cl}(R)$（例如例 5.16 中 ${\mathbb{Z}}[\sqrt{-5}]$ 有 $K_0 \cong {\mathbb{Z}} \oplus {\mathbb{Z}}/2$，衔接卷六·第 1 章与第 11 章的 Picard 群 $\operatorname{Pic}(R)$）。
+- 若 $R$ 为 Dedekind 整环，顶外幂（行列式）诱导群同构 $\widetilde{K}_0(R) \xrightarrow{\sim} \operatorname{Pic}(R) \cong \operatorname{Cl}(R)$，于是 $K_0(R) \cong {\mathbb{Z}} \oplus \operatorname{Cl}(R)$（例如例 5.16 中 ${\mathbb{Z}}[\sqrt{-5}]$ 有 $K_0 \cong {\mathbb{Z}} \oplus {\mathbb{Z}}/2$，衔接卷六第 1 章与第 11 章的 Picard 群 $\operatorname{Pic}(R)$）。
 - $K_0$ 是 Morita 不变量（第 4.2 节定理 4.26）：$K_0(M_n(R)) \cong K_0(R)$，例如 $K_0(M_n(k)) \cong {\mathbb{Z}}$ 由列空间 $[k^n]$ 生成。
 
 为构造 $K_1(R)$，沿嵌入 $A \mapsto \left(\begin{smallmatrix} A & 0 \\ 0 & 1 \end{smallmatrix}\right)$ 取稳定一般线性群 $\mathrm{GL}(R) \coloneqq \varinjlim \mathrm{GL}_n(R)$，并记 $E_n(R) \le \mathrm{GL}_n(R)$ 为初等矩阵 $e_{ij}(r) \coloneqq I + r E_{ij}$（$i \ne j$，$r \in R$）生成的子群，$E(R) \coloneqq \varinjlim E_n(R)$。
@@ -450,15 +450,15 @@ $$
 将 $\{a, b\}$ 映至循环代数类（$n = 2$ 时即第 4.2 节四元数代数 $[(a, b)_F] \in \operatorname{Br}_2(F)$，并与第 1.2 节的 Hasse–Witt / Clifford 不变量直接对接）。
 
 > **注 5.39（高阶代数 $K$-群：Quillen $+$-构造与 $Q$-构造）**：
-  为统一定义任意阶的代数 $K$-群 $K_n(R)$（$n \ge 0$），Quillen 给出了两种等价的拓扑–范畴构造。(1) **$+$-构造**：在分类空间 $B\mathrm{GL}(R)$（卷五·第 14 章）上粘贴 $2$-胞腔与 $3$-胞腔以杀去完满正规子群 $E(R) \trianglelefteq \pi_1(B\mathrm{GL}(R))$ 而不改变整同调，所得空间记为 $B\mathrm{GL}(R)^+$，令 $K_n(R) \coloneqq \pi_n(B\mathrm{GL}(R)^+)$（$n \ge 1$），它在 $n = 1, 2$ 时分别复原 $K_1(R)$ 与 $K_2(R) \cong H_2(E(R), {\mathbb{Z}})$。(2) **$Q$-构造**：对任意正合范畴 $\mathcal{E}$（如 $\mathbf{Proj}(R)$ 或概形上的凝聚层范畴），构造范畴 $Q\mathcal{E}$ 将可容许单射与满射编入态射，令 $K_n(\mathcal{E}) \coloneqq \pi_{n+1}(BQ\mathcal{E}, 0)$（$n \ge 0$）。借助 $Q$-构造，Quillen 算出有限域的高阶 $K$-群：$K_{2i}({\mathbb{F}}_q) = 0$、$K_{2i-1}({\mathbb{F}}_q) \cong {\mathbb{Z}}/(q^i - 1)$（$i \ge 1$），并建立了局部化长正合列，使代数 $K$-理论成为连接算术几何、拓扑与同调代数的统一框架。
+  为统一定义任意阶的代数 $K$-群 $K_n(R)$（$n \ge 0$），Quillen 给出了两种等价的拓扑–范畴构造。(1) **$+$-构造**：在分类空间 $B\mathrm{GL}(R)$（卷五第 14 章）上粘贴 $2$-胞腔与 $3$-胞腔以杀去完满正规子群 $E(R) \trianglelefteq \pi_1(B\mathrm{GL}(R))$ 而不改变整同调，所得空间记为 $B\mathrm{GL}(R)^+$，令 $K_n(R) \coloneqq \pi_n(B\mathrm{GL}(R)^+)$（$n \ge 1$），它在 $n = 1, 2$ 时分别复原 $K_1(R)$ 与 $K_2(R) \cong H_2(E(R), {\mathbb{Z}})$。(2) **$Q$-构造**：对任意正合范畴 $\mathcal{E}$（如 $\mathbf{Proj}(R)$ 或概形上的凝聚层范畴），构造范畴 $Q\mathcal{E}$ 将可容许单射与满射编入态射，令 $K_n(\mathcal{E}) \coloneqq \pi_{n+1}(BQ\mathcal{E}, 0)$（$n \ge 0$）。借助 $Q$-构造，Quillen 算出有限域的高阶 $K$-群：$K_{2i}({\mathbb{F}}_q) = 0$、$K_{2i-1}({\mathbb{F}}_q) \cong {\mathbb{Z}}/(q^i - 1)$（$i \ge 1$），并建立了局部化长正合列，使代数 $K$-理论成为连接算术几何、拓扑与同调代数的统一框架。
 
-## 5.4 形式化与符号镜像
+## 5.4 形式化与符号计算
 
 ### 5.4.1 Lean 4：模、自由模与投射模
 
 ——
 
-#### 数值与代码镜像：Lean 4 / Mathlib：Module、Module.Free 与 Module.Projective
+#### Lean 4 / Mathlib：Module、Module.Free 与 Module.Projective
 
 在 Mathlib 中，`Module R M` 表示加法交换幺半群 `M` 上满足分配律与结合律的 `R`-数乘结构，本章的左模即 `[AddCommGroup M] [Module R M]`。`Module.Free R M` 断言 `M` 在某个指标类型上有一组基。`Module.Projective R P` 的定义是：存在线性映射 $s$ 从 `P` 到以 `P` 的元素为基的自由模（有限支集函数模 `Finsupp P R`），且 $s$ 是典范满射的右逆；这正是命题 5.14 中的条件 (d)。下面的代码陈述四个事实：自由模投射（对应 (d)$\Rightarrow$(a)），$R \times R$ 投射，域上向量空间投射，以及投射模的提升性质。
 
@@ -495,7 +495,7 @@ example [Module.Projective R P] (f : LinearMap (RingHom.id R) M N)
 
 ——
 
-#### 数值与代码镜像：Python / SymPy：由 Smith 标准型读出不变因子并计算 Tor 与 Ext
+#### Python / SymPy：由 Smith 标准型读出不变因子并计算 Tor 与 Ext
 
 脚本处理三件事。(1) 对例 5.5 的关系矩阵 $A$ 调用 `smith_normal_decomp`，得到 $SAT = D$，读出 $G = {\mathbb{Z}}^3/A{\mathbb{Z}}^2$ 的不变因子与秩。(2) $0 \to {\mathbb{Z}}^2 \xrightarrow{A} {\mathbb{Z}}^3 \to G \to 0$ 是自由分解，故 $\operatorname{Tor}_1^{\mathbb{Z}}(G, {\mathbb{Z}}/n) = \operatorname{ker}(A \bmod n)$，$\operatorname{Ext}^1_{\mathbb{Z}}(G, {\mathbb{Z}}/n) = \operatorname{coker}(A^{\mathsf{T}} \bmod n)$；脚本对 $n = 2, \dots, 12$ 枚举计算其阶，并与例 5.31 的公式 $\prod_i \gcd(d_i, n)$ 比较，再由 $A^{\mathsf{T}}$ 的不变因子读出 $\operatorname{Ext}^1_{\mathbb{Z}}(G, {\mathbb{Z}})$。(3) 用一个有理可逆矩阵 $P$ 共轭 $J_2(0)\oplus J_2(0)$ 与 $J_2(0)\oplus J_1(0)\oplus J_1(0)$，在 ${\mathbb{Q}}[x]$ 上计算 $xI - N$ 的不变因子，复现第 5.1 节误区盒中的例子。
 
@@ -556,7 +556,7 @@ for sizes in ([2, 2], [2, 1, 1]):
 > - **完全不变量**：PID 上有限生成模在同构下由（秩，不变因子 $a_1 \mid \cdots \mid a_t$）完全分类，等价地由（秩，初等因子的多重集）分类；PID 上矩阵在相抵下由 Smith 标准型分类，可由行列式因子 $\Delta_k$ 算出；$M_n(k)$ 中矩阵在相似下由 $xI - A$ 的不变因子分类（有理标准型），$\chi_A$ 分裂时由初等因子分类（Jordan 标准型，第 1.1 节）；有限阿贝尔群由每个素数 $p$ 上的一个整数分拆分类。
 > - **同调判据**：$P$ 投射 $\iff \operatorname{Ext}^1(P, -) = 0$；$I$ 内射 $\iff \operatorname{Ext}^1(R/{\mathfrak{a}}, I) = 0$（Baer）；$F$ 平坦 $\iff \operatorname{Tor}_1(R/{\mathfrak{a}}, F) = 0$（理想判据）；$\operatorname{pd} M \le n \iff \operatorname{Ext}^{n+1}(M, -) = 0$；$M$ 被 $N$ 的扩张由 $\operatorname{Ext}^1(M, N)$ 分类。
 > - **障碍的度量与代数 $K$-理论**：投射不自由由 Grothendieck 群 $K_0(R)$ 度量（Dedekind 整环上 $\widetilde{K}_0(R) \cong \operatorname{Pic}(R) \cong \operatorname{Cl}(R)$，第 11、12 章）；稳定线性群的交换化给出 $K_1(R) = \mathrm{GL}(R)/E(R)$；Steinberg 群的核给出 $K_2(R) = H_2(E(R), {\mathbb{Z}})$，经 Merkurjev–Suslin 定理连接 Brauer 群 $\operatorname{Br}_n(F)$（第 4.2 节）；高阶 $K_n(R)$ 由 Quillen $+$-构造与 $Q$-构造定义。无挠不平坦由 $\operatorname{Tor}_1$ 度量；整体维数在三个试水模型上分别为 $1$、$\infty$、$0$。
-> - **跨章贯通**：导出函子的一般框架见卷一·第 10 章，$\operatorname{Ext}^n = \operatorname{Hom}_{D(R)}(-, -[n])$ 见卷一·第 17 章；第 6 章把群上同调与 Hochschild 上同调写成 $\operatorname{Ext}_{{\mathbb{Z}}[G]}$ 与 $\operatorname{Ext}_{A^e}$；第 10 章用 Koszul 复形与 $\operatorname{Ext}$ 定义深度，证明 $\operatorname{gl.dim} k[x_1, \dots, x_n] = n$；万有系数定理用于卷五·第 10 章的同调计算。
+> - **跨章贯通**：导出函子的一般框架见卷一第 10 章，$\operatorname{Ext}^n = \operatorname{Hom}_{D(R)}(-, -[n])$ 见卷一第 17 章；第 6 章把群上同调与 Hochschild 上同调写成 $\operatorname{Ext}_{{\mathbb{Z}}[G]}$ 与 $\operatorname{Ext}_{A^e}$；第 10 章用 Koszul 复形与 $\operatorname{Ext}$ 定义深度，证明 $\operatorname{gl.dim} k[x_1, \dots, x_n] = n$；万有系数定理用于卷五第 10 章的同调计算。
 
 ## 本章习题
 

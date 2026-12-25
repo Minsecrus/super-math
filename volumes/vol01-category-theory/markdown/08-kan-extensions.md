@@ -352,7 +352,7 @@ $$
 
 ——
 
-#### 代码与类型镜像：Haskell 与 TypeScript 中的 $\operatorname{Ran}$、$\operatorname{Lan}$、自由函子与 Codensity 优化
+#### Haskell 与 TypeScript 中的 $\operatorname{Ran}$、$\operatorname{Lan}$、自由函子与 Codensity 优化
 
 在 Haskell 中，借由参数多态性，端 $\int_c P(c,c)$ 对应全称量词 `forall c. p c c`，余端 $\int^c P(c,c)$ 对应存在量词 `exists c. p c c`（以 GADT 或存在构造子编码）。由此定理 8.10 的两个积分公式直接翻译为实用的程序库构造——不仅能自动为任意类型构造子生成“自由函子”（即 `Coyoneda`，可实现零开销的 `fmap` 融合），其特例 `Codensity m = Ran m m` 更能将左嵌套单子拼接的时间复杂度从 $O(n^2)$ 降至 $O(n)$。
 

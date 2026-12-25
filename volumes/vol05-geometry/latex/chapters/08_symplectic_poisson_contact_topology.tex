@@ -3,14 +3,14 @@
 \begin{intuition}[没有局部曲率，却拥有深邃整体刚性的相空间几何]
 将第~4--7 章的黎曼世界与本章的辛世界并置，立即浮现出一个鲜明的结构反差：黎曼度量由对称正定双线性型定义，局部存在曲率张量阻碍流形与欧氏空间等距；辛形式由闭非退化反对称 $2$-形式定义，却由 Darboux 定理保证\textbf{没有任何局部不变量}——任意 $2n$ 维辛流形在每点邻域内都辛同胚于 $(\R^{2n}, \sum \dd q_i\wedge\dd p_i)$。
 
-然而，局部的柔性背后存在严格的整体拓扑刚性。考察本卷的四个试水标本：在偶数维球面 $S^{2n}$ 中，唯有 $S^2$（赋以面积形式）是辛流形，所有 $S^{2n}$（$n \ge 2$）均因 $H^2_{\dR}(S^{2n})=0$ 而无法赋予辛结构；环面 $T^2$ 允许辛形式，其上的常向量场 $\partial_{\theta_1}$ 保面积却并非 Hamilton 场；偶数维实射影空间 $\RP^{2n}$ 不可定向，故不是辛流形，而复射影空间 $\CP^n$ 则自然地从 $\C^{n+1}$ 经 $\U(1)$ 辛约化诞生，并携带典范 Fubini--Study 辛形式。更深一层，Gromov 非挤压定理揭示：保辛嵌入比保体积嵌入严格得多，相空间无法被塞入比自身半径更细的二维辛柱体。本章将沿“局部标准型与 Poisson 动力学 $\to$ 辛约化与奇数维接触孪生 $\to$ 拉格朗日子流形、伪全纯曲线与 Floer 同调”的脉络展开现代辛几何全景。
+然而局部的柔性背后存在严格的整体拓扑刚性。考察本卷的四个试水标本：在偶数维球面 $S^{2n}$ 中，唯有 $S^2$（赋以面积形式）是辛流形，所有 $S^{2n}$（$n \ge 2$）均因 $H^2_{\dR}(S^{2n})=0$ 而无法赋予辛结构；环面 $T^2$ 允许辛形式，其上的常向量场 $\partial_{\theta_1}$ 保面积却并非 Hamilton 场；偶数维实射影空间 $\RP^{2n}$ 不可定向，故不是辛流形，而复射影空间 $\CP^n$ 则自然地从 $\C^{n+1}$ 经 $\U(1)$ 辛约化诞生，并携带典范 Fubini--Study 辛形式。更深一层，Gromov 非挤压定理揭示：保辛嵌入比保体积嵌入严格得多，相空间无法被塞入比自身半径更细的二维辛柱体。本章将沿“局部标准型与 Poisson 动力学 $\to$ 辛约化与奇数维接触孪生 $\to$ 拉格朗日子流形、伪全纯曲线与 Floer 同调”的脉络展开现代辛几何全景。
 \end{intuition}
 
 % ============================================================================
 \section{辛形式、Darboux 标准型、Poisson 流形与完全可积系统}\label{sec:ch8-symplectic-poisson}
 % ============================================================================
 
-回顾卷四·第~1 章的辛线性代数：设 $(V, \Omega)$ 为实向量空间配非退化反对称双线性型 $\Omega$，则 $\dim V = 2n$ 必为偶数，且 $V$ 存在\term{辛基} $\{e_1,\dots,e_n,f_1,\dots,f_n\}$ 满足 $\Omega(e_i,f_j)=\delta_{ij}$、$\Omega(e_i,e_j)=\Omega(f_i,f_j)=0$，在此基下 $\Omega$ 的矩阵为 $J_0 = \begin{psmallmatrix} 0 & I_n \\ -I_n & 0 \end{psmallmatrix}$，保 $\Omega$ 的线性变换群构成辛群 $\Sp(2n,\R)$。对子空间 $W \subset V$，记其\term{辛正交补} $W^\Omega \coloneqq \{v \in V : \Omega(v,w)=0,\;\forall w \in W\}$，有 $\dim W + \dim W^\Omega = 2n$ 且 $(W^\Omega)^\Omega = W$。若 $W \subset W^\Omega$（即 $\Omega|_W = 0$）称 $W$ 为\term{迷向子空间}（isotropic）；若 $W^\Omega \subset W$ 称\term{余迷向子空间}；若 $W \cap W^\Omega = \{0\}$ 称\term{辛子空间}；若 $W = W^\Omega$（等价于 $\Omega|_W=0$ 且 $\dim W = n$）称\term{拉格朗日子空间}。
+回顾卷四第~1 章的辛线性代数：设 $(V, \Omega)$ 为实向量空间配非退化反对称双线性型 $\Omega$，则 $\dim V = 2n$ 必为偶数，且 $V$ 存在\term{辛基} $\{e_1,\dots,e_n,f_1,\dots,f_n\}$ 满足 $\Omega(e_i,f_j)=\delta_{ij}$、$\Omega(e_i,e_j)=\Omega(f_i,f_j)=0$，在此基下 $\Omega$ 的矩阵为 $J_0 = \begin{psmallmatrix} 0 & I_n \\ -I_n & 0 \end{psmallmatrix}$，保 $\Omega$ 的线性变换群构成辛群 $\Sp(2n,\R)$。对子空间 $W \subset V$，记其\term{辛正交补} $W^\Omega \coloneqq \{v \in V : \Omega(v,w)=0,\;\forall w \in W\}$，有 $\dim W + \dim W^\Omega = 2n$ 且 $(W^\Omega)^\Omega = W$。若 $W \subset W^\Omega$（即 $\Omega|_W = 0$）称 $W$ 为\term{迷向子空间}（isotropic）；若 $W^\Omega \subset W$ 称\term{余迷向子空间}；若 $W \cap W^\Omega = \{0\}$ 称\term{辛子空间}；若 $W = W^\Omega$（等价于 $\Omega|_W=0$ 且 $\dim W = n$）称\term{拉格朗日子空间}。
 
 \begin{definition}[辛流形与辛同胚]\label{def:ch8-symplectic-manifold}
 \idxtarget{idx:ch8-symplectic-manifold}%
@@ -120,7 +120,7 @@ X_H = \sum_{i=1}^n \left(\frac{\partial H}{\partial p_i}\frac{\partial}{\partial
 \end{theorem}
 
 \begin{proof}[证明概要]
-因为 $\{F_i, F_j\} = 0$，各向量场 $X_{F_i}$ 满足 $\dd F_j(X_{F_i}) = 0$（故切于 $N_c$），$\omega(X_{F_i}, X_{F_j}) = 0$（故 $T N_c$ 迷向且维数为 $n$，即拉格朗日），且 $[X_{F_i}, X_{F_j}] = -X_{\{F_i,F_j\}} = 0$。由于 $N_c$ 紧致，各 $X_{F_i}$ 在 $N_c$ 上完备且两两交换，它们的流合成一个可迁的局部自由光滑作用 $\R^n \times N_c \to N_c$。任取 $p \in N_c$，其稳定子群 $\Lambda_p \subset \R^n$ 是离散余紧格，故 $\Lambda_p \cong \Z^n$ 且 $N_c \cong \R^n/\Lambda_p \cong \T^n$。在 $N_c$ 邻域内选取 $F$ 纤维的格基周期环路 $\gamma_1(c),\dots,\gamma_n(c)$，利用相对 Poincar\'e 引理取局部原形式 $\omega = -\dd\alpha$，定义\term{作用变量} $I_k(c) \coloneqq \frac{1}{2\pi}\oint_{\gamma_k(c)}\alpha$，再借对称生成函数构造共轭角变量 $\theta_k \in \R/2\pi\Z$ 即可得标准辛形式（关于小摄动下不变环面的存留，参见卷三·第~14 章 KAM 理论）。
+因为 $\{F_i, F_j\} = 0$，各向量场 $X_{F_i}$ 满足 $\dd F_j(X_{F_i}) = 0$（故切于 $N_c$），$\omega(X_{F_i}, X_{F_j}) = 0$（故 $T N_c$ 迷向且维数为 $n$，即拉格朗日），且 $[X_{F_i}, X_{F_j}] = -X_{\{F_i,F_j\}} = 0$。由于 $N_c$ 紧致，各 $X_{F_i}$ 在 $N_c$ 上完备且两两交换，它们的流合成一个可迁的局部自由光滑作用 $\R^n \times N_c \to N_c$。任取 $p \in N_c$，其稳定子群 $\Lambda_p \subset \R^n$ 是离散余紧格，故 $\Lambda_p \cong \Z^n$ 且 $N_c \cong \R^n/\Lambda_p \cong \T^n$。在 $N_c$ 邻域内选取 $F$ 纤维的格基周期环路 $\gamma_1(c),\dots,\gamma_n(c)$，利用相对 Poincar\'e 引理取局部原形式 $\omega = -\dd\alpha$，定义\term{作用变量} $I_k(c) \coloneqq \frac{1}{2\pi}\oint_{\gamma_k(c)}\alpha$，再借对称生成函数构造共轭角变量 $\theta_k \in \R/2\pi\Z$ 即可得标准辛形式（关于小摄动下不变环面的存留，参见卷三第~14 章 KAM 理论）。
 \end{proof}
 
 % ============================================================================
@@ -423,7 +423,7 @@ u^*\omega \le \bigl|\partial_s u \wedge \partial_t u\bigr|_{g_J}\,\dd s\,\dd t
 \end{masterbox}
 
 % ============================================================================
-\section{几何镜像：刚体 Lie--Poisson 动力学、辛积分与 Gromov 非挤压}\label{sec:ch8-code-mirror}
+\section{数值实验：刚体 Lie--Poisson 动力学、辛积分与 Gromov 非挤压}\label{sec:ch8-code-mirror}
 % ============================================================================
 
 \begin{codemirror}[刚体辛叶守恒、St\"ormer--Verlet 辛性与非挤压数值检验]

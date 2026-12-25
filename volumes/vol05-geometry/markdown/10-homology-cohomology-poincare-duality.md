@@ -13,7 +13,7 @@
 > \partial_n\sigma=\sum_{i=0}^{n}(-1)^i\,\sigma\big|_{[v_0,\dots,\hat v_i,\dots,v_n]}.
 > $$
 >
->   直接验证 $\partial_{n-1}\circ\partial_n=0$（每对删去两顶点 $v_i,v_j$ 的 $(n-2)$-面以相反符号出现两次）。调用卷一·第 10 章同调代数，称 $(C_*(X),\partial)$ 为**奇异链复形**，其同调群
+>   直接验证 $\partial_{n-1}\circ\partial_n=0$（每对删去两顶点 $v_i,v_j$ 的 $(n-2)$-面以相反符号出现两次）。调用卷一第 10 章同调代数，称 $(C_*(X),\partial)$ 为**奇异链复形**，其同调群
 >
 > $$
 > H_n(X)=\operatorname{ker}\partial_n/\operatorname{im}\partial_{n+1}
@@ -21,7 +21,7 @@
 >
 >   称为 $X$ 的第 $n$ 个**奇异同调群**。对任意阿贝尔群 $G$，令 $C_n(X;G)=C_n(X)\otimes_{\mathbb{Z}} G$ 定义系数在 $G$ 中的同调群 $H_n(X;G)$；通过增广 $\varepsilon:C_0(X)\to{\mathbb{Z}}$（$\sum n_i\sigma_i\mapsto\sum n_i$）定义**约化同调群** $\tilde H_n(X)$（对非空空间 $X$，仅在 $n=0$ 时与普通同调不同，满足 $H_0(X)\cong\tilde H_0(X)\oplus{\mathbb{Z}}$）。
 
-连续映射 $f:X\to Y$ 诱导链映射 $f_\#:C_n(X)\to C_n(Y)$（$\sigma\mapsto f\circ\sigma$），进而诱导同态 $f_*:H_n(X)\to H_n(Y)$，使 $H_n:{\mathbf{Top}}\to{\mathbf{Ab}}$ 成为协变函子。对子空间对 $(X,A)$，商链复形 $C_n(X,A)=C_n(X)/C_n(A)$ 的同调记作相对同调群 $H_n(X,A)$。短正合链复形列 $0\to C_*(A)\to C_*(X)\to C_*(X,A)\to 0$ 经蛇引理（卷一·第 10 章）诱导出**空间对长正合列**：
+连续映射 $f:X\to Y$ 诱导链映射 $f_\#:C_n(X)\to C_n(Y)$（$\sigma\mapsto f\circ\sigma$），进而诱导同态 $f_*:H_n(X)\to H_n(Y)$，使 $H_n:{\mathbf{Top}}\to{\mathbf{Ab}}$ 成为协变函子。对子空间对 $(X,A)$，商链复形 $C_n(X,A)=C_n(X)/C_n(A)$ 的同调记作相对同调群 $H_n(X,A)$。短正合链复形列 $0\to C_*(A)\to C_*(X)\to C_*(X,A)\to 0$ 经蛇引理（卷一第 10 章）诱导出**空间对长正合列**：
 
 $$
 \cdots\to H_n(A)\xrightarrow{i_*} H_n(X)\xrightarrow{j_*} H_n(X,A)\xrightarrow{\partial_*} H_{n-1}(A)\to\cdots.
@@ -188,7 +188,7 @@ $$
 
 对空间 $X$ 与阿贝尔群 $G$，将奇异链复形 $(C_*(X),\partial)$ 施加逆变函子 $\operatorname{Hom}_{\mathbb{Z}}(-,G)$，得到**奇异上链复形** $C^n(X;G)=\operatorname{Hom}_{\mathbb{Z}}(C_n(X),G)$，上边缘算子 $\delta^n:C^n(X;G)\to C^{n+1}(X;G)$ 定义为 $(\delta^n\varphi)(\sigma)=\varphi(\partial_{n+1}\sigma)$。显然 $\delta^{n+1}\circ\delta^n=0$，其上同调群记作 $H^n(X;G)=\operatorname{ker}\delta^n/\operatorname{im}\delta^{n-1}$，给出逆变函子 $H^n(-;G):{\mathbf{Top}}^{\mathrm{op}}\to{\mathbf{Ab}}$。相对上链 $C^n(X,A;G)$ 定义为在 $C_n(A)$ 上为零的上链，给出 $H^n(X,A;G)$ 与空间对长正合列、切除与 Mayer–Vietoris 性质。
 
-上同调群与同调群之间的精确关系由万有系数定理给出，它是卷四·第 5 章（定理 5.35）中一般主理想整环（PID）上链复形万有系数定理在 $R={\mathbb{Z}}$ 与奇异链复形上的特化（导出函子 $\operatorname{Ext}^1_{\mathbb{Z}}$ 与 $\operatorname{Tor}_1^{\mathbb{Z}}$ 亦见卷四·第 5 章）。
+上同调群与同调群之间的精确关系由万有系数定理给出，它是卷四第 5 章（定理 5.35）中一般主理想整环（PID）上链复形万有系数定理在 $R={\mathbb{Z}}$ 与奇异链复形上的特化（导出函子 $\operatorname{Ext}^1_{\mathbb{Z}}$ 与 $\operatorname{Tor}_1^{\mathbb{Z}}$ 亦见卷四第 5 章）。
 
 > [!IMPORTANT] 定理 10.7（万有系数定理（UCT））
 > 对任意拓扑空间 $X$（或空间对）与阿贝尔群 $G$，存在自然短正合列
@@ -463,7 +463,7 @@ $$
 
 ![矢量示意图](./figures/tikz-7b7719450d.svg)
 
-由前两个方格来自帽积投影公式（精确交换）及末格由上链层 $\partial(\varphi\frown\sigma)$ 验证（交换至多差符号 $(-1)^k$），应用五引理（卷一·第 10 章）即得 $D_U$ 为同构。
+由前两个方格来自帽积投影公式（精确交换）及末格由上链层 $\partial(\varphi\frown\sigma)$ 验证（交换至多差符号 $(-1)^k$），应用五引理（卷一第 10 章）即得 $D_U$ 为同构。
 
 **第 3 步（${\mathbb{R}}^n$ 中任意开集）**：若 $U$ 为有限个凸开集 $V_1,\dots,V_m\subseteq{\mathbb{R}}^n$ 之并，因凸集之交仍凸（同胚于 ${\mathbb{R}}^n$），对 $m$ 归纳结合第 1、2 步知 $D_U$ 同构。对一般开集 $U\subseteq{\mathbb{R}}^n$，将 $U$ 写为可数个开球 $B_1,B_2,\dots$ 之并，令 $U_m=B_1\cup\cdots\cup B_m$，则 $U_1\subseteq U_2\subseteq\cdots$ 递增并覆盖 $U$。因任意紧子集与奇异链均落入某 $U_m$，有 $H^k_c(U)\cong\varinjlim H^k_c(U_m)$ 与 $H_{n-k}(U)\cong\varinjlim H_{n-k}(U_m)$，故 $D_U=\varinjlim D_{U_m}$ 为同构。
 
@@ -617,11 +617,11 @@ Euler 类 $e(E)$ 是阻碍向量丛存在无零点截面的第一拓扑不变量
 > - **Poincaré 对偶**：拓扑端由帽积 $D_M(\alpha)=\alpha\frown[M]$ 给出 $H^k_c(M;{\mathbb{R}})\xrightarrow{\sim} H_{n-k}(M;{\mathbb{R}})$；分析端在紧支微分形式 $\Omega^{\bullet}_c(M)$ 上定义 Kronecker 积分配对 $\langle\omega,\eta\rangle_\kappa=\int_M\omega\wedge\eta$，经 Stokes 公式降为非退化配对 $H^k_\mathrm{dR}(M)\times H^{n-k}_{\mathrm{dR},c}(M)\to{\mathbb{R}}$，给出同构 $H^k_\mathrm{dR}(M)\xrightarrow{\sim}\bigl(H^{n-k}_{\mathrm{dR},c}(M)\bigr)^*$。
 > - **Thom 同构**：对光滑定向秩 $r$ 向量丛 $\pi:E\to M$，紧支 de Rham 形式的沿纤维积分 $\pi_*:\Omega^{\bullet}_{cv}(E)\to\Omega^{\bullet-r}(M)$ 恰为 Thom 同构 $\Phi(\omega)=\pi^*\omega\wedge u_E$ 的逆映射（其中 $u_E$ 由每根纤维上积分为 $1$ 的闭形式代表）；当 $M$ 为闭流形且 $E=TM$ 时，$\int_M e(TM)=\chi(M)$ 预告了流形曲率积分的拓扑刚性。
 
-## 10.4 几何拓扑镜像：单纯同调、模 2 挠与杯积计算
+## 10.4 数值实验：单纯同调、模 2 挠与杯积计算
 
 ——
 
-#### 数值与代码镜像：单纯边界矩阵、实数与模 2 Betti 数及环面杯积数值验证
+#### 单纯边界矩阵、实数与模 2 Betti 数及环面杯积数值验证
 
 本节用纯 `numpy` 在两个显式二维单纯复形上落实本章全部核心概念：
 

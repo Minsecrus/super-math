@@ -73,7 +73,7 @@
 
 \begin{pitfall}[避免对“始/终”的字面误解]
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{终对象并非“没有出箭头”}：在 $\Set$ 中，单点集 $1$ 固然只接受来自 $X$ 的唯一入箭头，但它却有丰富的出箭头 $1 \to X$——每一个出箭头恰好挑出 $X$ 中的一个元素。同样，\textbf{始对象也并非“没有入箭头”}：在 $\Vect_k$ 中，零空间既是始对象又接受来自一切向量空间的零映射。
+    \item \textbf{终对象并非“没有出箭头”}：在 $\Set$ 中，单点集 $1$ 固然只接受来自 $X$ 的唯一入箭头，却有丰富的出箭头 $1 \to X$——每一个出箭头恰好挑出 $X$ 中的一个元素。同样，\textbf{始对象也并非“没有入箭头”}：在 $\Vect_k$ 中，零空间既是始对象又接受来自一切向量空间的零映射。
     \item \textbf{唯一性条件不可或缺}：在 $\Set$ 中，任何非空集合（例如两元集 $\mathrm{Bool} = \{\mathrm{True}, \mathrm{False}\}$）都接受来自每个集合 $A$ 的常值函数（如常 $\mathrm{True}$ 与常 $\mathrm{False}$），但因不唯一，$\mathrm{Bool}$ 不是终对象。
   \end{itemize}
 \end{pitfall}
@@ -82,7 +82,7 @@
 \section{积与余积：通过泛性质“排名选优”}\label{sec:ch2-prod-coprod}
 % ============================================================================
 
-笛卡尔积 $X \times Y$ 在集合论中被定义为有序对 $\{(x,y) \mid x \in X, y \in Y\}$。可是，如果身处一个没有“元素”概念的一般范畴，我们怎么刻画 $X \times Y$？
+笛卡尔积 $X \times Y$ 在集合论中被定义为有序对 $\{(x,y) \mid x \in X, y \in Y\}$。但若身处一个没有“元素”概念的一般范畴，该如何刻画 $X \times Y$？
 
 在 $\Set$ 中，一个元素就是一条来自终对象 $1$ 的映射；“$X \times Y$ 的元素恰由 $X$ 的一个元素与 $Y$ 的一个元素配对而成”用箭头写出来，就是“映射 $1 \to X \times Y$ 一一对应于映射对 $(1 \to X,\, 1 \to Y)$”。将 $1$ 推广为任意测试对象 $A$，便得到不提任何元素的纯范畴定义。
 
@@ -254,7 +254,7 @@
 \end{remark}
 
 % ============================================================================
-\section{代码与类型镜像：代数数据类型（ADT）与类型半环}\label{sec:ch2-adt}
+\section{代码：代数数据类型（ADT）与类型半环}\label{sec:ch2-adt}
 % ============================================================================
 
 \idxtarget{idx:adt}在现代函数式编程与类型论中，第~\ref{sec:ch2-initial-terminal}--\ref{sec:ch2-prod-coprod}~节的四大基础泛构造——始对象、终对象、积、余积——直接孕育了\textbf{代数数据类型}（Algebraic Data Types, ADT）。
@@ -304,7 +304,7 @@ data List a = Nil | Cons a (List a)
 
   在 TypeScript 中，积是只读元组/对象类型，余积是可辨识联合（discriminated union），分配律与 \texttt{factorizer} 同样简洁直观：
 \begin{tscode}
-// TypeScript 镜像: Either (余积)、Factorizer 与分配律同构
+// TypeScript 代码: Either (余积)、Factorizer 与分配律同构
 export type Either<A, B> =
   | { readonly tag: "left";  readonly value: A }
   | { readonly tag: "right"; readonly value: B };

@@ -6,7 +6,7 @@
 \begin{intuition}[在无限格点配置空间上通过条件分布相容性刻画宏观相变]
 对任意有限格点区域 $\Lambda \subset_{\mathrm{fin}} \Z^d$，经典统计力学的有限体配分函数 $Z_\Lambda(\beta, h) = \sum_{\sigma_\Lambda} e^{-\beta H_\Lambda(\sigma_\Lambda)}$ 是有限个正解析函数之和，因此有限体自由能密度 $|\Lambda|^{-1}\ln Z_\Lambda(\beta, h)$ 在参数空间处处实解析，绝不会出现导数奇异或热力学相变。真正的宏观相变只在热力学极限 $\Lambda \uparrow \Z^d$ 中涌现：随着体积趋于无穷，系统边界对内部的远距影响可能不再消失，使得同一个微观相互作用势在无限配置空间 $\Omega = E^{\Z^d}$ 上支撑多个不同的平衡态概率测度。
 
-为避免对整个无限体积直接定义发散的 Hamilton 量，本章以局部条件概率的相容性取代全局 Boltzmann 权重：用\term{Dobrushin--Lanford--Ruelle（DLR）方程}定义无限体 Gibbs 测度集 $\mathcal{G}(\gamma)$，将宏观纯相严格等同于该 Choquet 单纯形的极端点，将一级相变与相共存等同于 $|\mathcal{G}(\gamma)| > 1$。围绕“相变何时不存在、何时必然发生、连续对称性又施加何种维数约束”三条主线，本章依次建立 Lanford--Ruelle 变分原理、Dobrushin 高温唯一性与 Koteck\'y--Preiss 团簇展开解析性、二维 Ising 模型的 Peierls 低温相变证明（及 Pirogov--Sinai 非对称多基态框架）、二维连续对称性不可破缺的 Mermin--Wagner--Hohenberg 定理（与 BKT 涡旋准长程序），以及锁定铁磁 Ising 相变位置的 Lee--Yang 圆定理；最后通过 Swendsen--Wang 团簇蒙特卡洛与 $4\times 4$ 精确复零点实现计算镜像。
+为避免对整个无限体积直接定义发散的 Hamilton 量，本章以局部条件概率的相容性取代全局 Boltzmann 权重：用\term{Dobrushin--Lanford--Ruelle（DLR）方程}定义无限体 Gibbs 测度集 $\mathcal{G}(\gamma)$，将宏观纯相严格等同于该 Choquet 单纯形的极端点，将一级相变与相共存等同于 $|\mathcal{G}(\gamma)| > 1$。围绕“相变何时不存在、何时必然发生、连续对称性又施加何种维数约束”三条主线，本章依次建立 Lanford--Ruelle 变分原理、Dobrushin 高温唯一性与 Koteck\'y--Preiss 团簇展开解析性、二维 Ising 模型的 Peierls 低温相变证明（及 Pirogov--Sinai 非对称多基态框架）、二维连续对称性不可破缺的 Mermin--Wagner--Hohenberg 定理（与 BKT 涡旋准长程序），以及锁定铁磁 Ising 相变位置的 Lee--Yang 圆定理；最后通过 Swendsen--Wang 团簇蒙特卡洛与 $4\times 4$ 精确复零点开展数值实验。
 \end{intuition}
 
 % ----------------------------------------------------------------------------
@@ -149,7 +149,7 @@
 应用 Pinsker 不等式 $\|p-q\|_{\mathrm{TV}}\le\sqrt{2H(p\mid q)}$ 与 Cauchy--Schwarz 不等式，得 $\int \|\mu_\Delta(\cdot\mid\mathcal{F}_{\Sigma_r\setminus\Delta}) - \gamma_\Delta^{(r)}(\cdot\mid\cdot)\|_{\mathrm{TV}}\,\dd\mu \le 2\sqrt{\beta|\Delta|\,\varepsilon_r} \to 0$（$r\to\infty$）。由 L\'evy 鞅收敛定理 $\mu_\Delta(f\mid\mathcal{F}_{\Sigma_r\setminus\Delta})\to\mu_\Delta(f\mid\mathcal{F}_{\Delta^c})$ 于 $L^1(\mu)$，且由式~\eqref{eq:ch11-pot-norm} 知 $\gamma_\Delta^{(r)}(f\mid\eta)\to\gamma_\Delta(f\mid\eta)$ 一致成立，故 $\mu_\Delta(f\mid\mathcal{F}_{\Delta^c})=\gamma_\Delta(f\mid\cdot)$（$\mu$-a.s.），即 $\mu\in\mathcal{G}_\theta(\gamma)$。
 \end{proof}
 
-从大偏差视角（卷七·第~7 章）观之，在独立参考测度 $\nu$ 下，经验场 $R_L \coloneqq L^{-d}\sum_{x\in B_L}\delta_{\theta_x\sigma}$ 满足以比相对熵 $h(\mu\mid\nu)$ 为速率函数的 Sanov 大偏差原理；经指数倾斜 $e^{-\beta H_{B_L}^{\mathrm{free}}}$ 后，由 Varadhan 引理，自由边界 Gibbs 测度 $\gamma_{B_L}^{\mathrm{free}}$ 满足以 $I_\Phi(\mu) \coloneqq h(\mu\mid\nu) + \beta u_\Phi(\mu) + \psi(\beta,\Phi) \ge 0$ 为速率函数的大偏差原理，其零点集恰为平移不变 Gibbs 测度集 $\mathcal{G}_\theta(\gamma)$。
+从大偏差视角（卷七第~7 章）观之，在独立参考测度 $\nu$ 下，经验场 $R_L \coloneqq L^{-d}\sum_{x\in B_L}\delta_{\theta_x\sigma}$ 满足以比相对熵 $h(\mu\mid\nu)$ 为速率函数的 Sanov 大偏差原理；经指数倾斜 $e^{-\beta H_{B_L}^{\mathrm{free}}}$ 后，由 Varadhan 引理，自由边界 Gibbs 测度 $\gamma_{B_L}^{\mathrm{free}}$ 满足以 $I_\Phi(\mu) \coloneqq h(\mu\mid\nu) + \beta u_\Phi(\mu) + \psi(\beta,\Phi) \ge 0$ 为速率函数的大偏差原理，其零点集恰为平移不变 Gibbs 测度集 $\mathcal{G}_\theta(\gamma)$。
 
 % ----------------------------------------------------------------------------
 \section{高温唯一性、团簇展开与低温 Peierls 相变}\label{sec:ch11-peierls}
@@ -307,7 +307,7 @@ Peierls 证明的关键依赖 $\Z_2$ 翻转对称性：$\tau_\gamma$ 在消除�
 \section{连续对称性与配分函数复零点}\label{sec:ch11-mw}
 % ----------------------------------------------------------------------------
 
-二维 Ising 模型具有离散 $\Z_2$ 对称性，产生尺寸 $L$ 的反转畴壁需耗 $O(L)$ 表面能，在低温下战胜畴壁熵。然而，当单格点自旋具有连续旋转对称性（如 $O(N)$ 群，$N\ge 2$）时，可用缓慢渐变的自旋波（Goldstone 模）将核心区域旋转有限角度 $\alpha$ 而无需形成尖锐畴壁。在 $d \le 2$ 维中，慢转自旋波的能量代价随尺度趋于零，阻断了任何正温度下的连续对称性自发破缺。
+二维 Ising 模型具有离散 $\Z_2$ 对称性，产生尺寸 $L$ 的反转畴壁需耗 $O(L)$ 表面能，在低温下战胜畴壁熵。然而当单格点自旋具有连续旋转对称性（如 $O(N)$ 群，$N\ge 2$）时，可用缓慢渐变的自旋波（Goldstone 模）将核心区域旋转有限角度 $\alpha$ 而无需形成尖锐畴壁。在 $d \le 2$ 维中，慢转自旋波的能量代价随尺度趋于零，阻断了任何正温度下的连续对称性自发破缺。
 
 考虑 $\Z^d$ 上的经典 $O(N)$ 自旋模型（$N\ge 2$，含 $N=2$ 的经典 XY 模型 $S_x\in\mathbb{S}^1$ 与 $N=3$ 的经典 Heisenberg 模型 $S_x\in\mathbb{S}^2$）：单格点状态空间 $E = \mathbb{S}^{N-1}$ 配归一化 Haar 测度 $\lambda_0$，相互作用为
 \begin{equation}\label{eq:ch11-on-ham}
@@ -405,10 +405,10 @@ Peierls 证明的关键依赖 $\Z_2$ 翻转对称性：$\tau_\gamma$ 在消除�
 \end{example}
 
 % ----------------------------------------------------------------------------
-\section{计算镜像：团簇蒙特卡洛、双峰相共存与复零点}\label{sec:ch11-code}
+\section{数值实验：团簇蒙特卡洛、双峰相共存与复零点}\label{sec:ch11-code}
 % ----------------------------------------------------------------------------
 
-在临界温度 $T_c$ 与低温相共存区，传统单自旋翻转 Metropolis 算法面临严重的\term{临界慢化}（critical slowing down，自关联时间 $\tau\sim L^z$，$z\approx 2.17$）与跨越相间自由能垒的指数滞留时间 $\tau\sim e^{c\beta L}$。借助卷七·第~12 章的 Fortuin--Kasteleyn 随机簇表示，可将局部翻转升级为全局团簇翻转。
+在临界温度 $T_c$ 与低温相共存区，传统单自旋翻转 Metropolis 算法面临严重的\term{临界慢化}（critical slowing down，自关联时间 $\tau\sim L^z$，$z\approx 2.17$）与跨越相间自由能垒的指数滞留时间 $\tau\sim e^{c\beta L}$。借助卷七第~12 章的 Fortuin--Kasteleyn 随机簇表示，可将局部翻转升级为全局团簇翻转。
 
 \begin{proposition}[Edwards--Sokal 耦合与 Swendsen--Wang 细致平衡]\label{prop:ch11-es}
 对有限图 $G=(V,E)$ 上的零场铁磁 Ising 模型（耦合 $J>0$），令键激活概率 $p \coloneqq 1 - e^{-2\beta J}\in(0,1)$，在 $\{-1,+1\}^V\times\{0,1\}^E$ 上定义\term{Edwards--Sokal 联合分布}：
@@ -550,7 +550,7 @@ assert np.min(np.abs(np.angle(r_lo))) < np.min(np.abs(np.angle(r_hi)))
   & \text{Peierls / MWH / Lee--Yang}
 \end{tikzcd}
 \]
-在全套体系中，这一框架与前后多卷紧密衔接：(1) 第~\ref{sec:ch11-dlr} 节的经典 DLR 方程与 Choquet 单纯形分解，恰是第~10 章量子准局域 $C^*$-代数 $\beta$-KMS 平衡态的交换对偶，二者共用纯相即极端态的凸几何框架；(2) 定理~\ref{thm:ch11-variational} 的比相对熵与 Lanford--Ruelle 变分原理直接对接卷七·第~7 章的 Sanov 大偏差理论，将平衡态刻画为经验场大偏差速率函数的零点集；(3) 第~\ref{sec:ch11-code} 节的 Edwards--Sokal 耦合与 Swendsen--Wang 算法依托卷七·第~12 章的 Fortuin--Kasteleyn 随机簇渗流模型与 FKG 单调性；(4) 本章二维连续对称性不可破缺（定理~\ref{thm:ch11-mw}）将在第~12 章与反射正性及 Fr\"ohlich--Simon--Spencer 红外界形成对照——后者严格确立三维及以上连续对称模型的低温长程有序，并结合 Kramers--Wannier 对偶、Kac--Ward 精确解与 Wilson 重正化群深入临界普适性。
+在全套体系中，这一框架与前后多卷紧密衔接：(1) 第~\ref{sec:ch11-dlr} 节的经典 DLR 方程与 Choquet 单纯形分解，恰是第~10 章量子准局域 $C^*$-代数 $\beta$-KMS 平衡态的交换对偶，二者共用纯相即极端态的凸几何框架；(2) 定理~\ref{thm:ch11-variational} 的比相对熵与 Lanford--Ruelle 变分原理直接对接卷七第~7 章的 Sanov 大偏差理论，将平衡态刻画为经验场大偏差速率函数的零点集；(3) 第~\ref{sec:ch11-code} 节的 Edwards--Sokal 耦合与 Swendsen--Wang 算法依托卷七第~12 章的 Fortuin--Kasteleyn 随机簇渗流模型与 FKG 单调性；(4) 本章二维连续对称性不可破缺（定理~\ref{thm:ch11-mw}）将在第~12 章与反射正性及 Fr\"ohlich--Simon--Spencer 红外界形成对照——后者严格确立三维及以上连续对称模型的低温长程有序，并结合 Kramers--Wannier 对偶、Kac--Ward 精确解与 Wilson 重正化群深入临界普适性。
 \end{masterbox}
 
 \begin{exercises}

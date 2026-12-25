@@ -1,7 +1,7 @@
 # 第二卷《超级逻辑与数学基础》
 
 > **Super Logic and Foundations of Mathematics**  
-> 规格：**五编 16 章**（全书完稿，每章 6 题，共 **96 道分层习题及独立《习题全解》**） · 镜像语言：**Lean 4 / Python (stdlib, NumPy, SciPy)**
+> 规格：**五编 16 章**（全书完稿，每章 6 题，共 **96 道分层习题及独立《习题全解》**） · 配套语言：**Lean 4 / Python (stdlib, NumPy, SciPy)**
 
 ## 编章清单
 

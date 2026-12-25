@@ -185,7 +185,7 @@ $$
 > 设 $\mathcal{X}$ 为非空集合。
 >
 > 1. 由实值函数构成的 Hilbert 空间 $(\mathcal{H}, \langle\cdot,\cdot\rangle_{\mathcal{H}})$ 称为**再生核 Hilbert 空间**（RKHS），若对每一点 $x\in\mathcal{X}$，点求值泛函 $\operatorname{ev}_x: f\mapsto f(x)$ 均为 $\mathcal{H}$ 上的连续线性泛函。
-> 2. 由 Riesz 表示定理（卷三·第 12 章），对每个 $x\in\mathcal{X}$ 存在唯一元素 $K_x\in\mathcal{H}$ 满足**再生性质** $f(x)=\langle f, K_x\rangle_{\mathcal{H}}$（$\forall f\in\mathcal{H}$）。二元函数 $k(x,y) \coloneqq K_y(x) = \langle K_y, K_x\rangle_{\mathcal{H}}$ 称为 $\mathcal{H}$ 的**再生核**。
+> 2. 由 Riesz 表示定理（卷三第 12 章），对每个 $x\in\mathcal{X}$ 存在唯一元素 $K_x\in\mathcal{H}$ 满足**再生性质** $f(x)=\langle f, K_x\rangle_{\mathcal{H}}$（$\forall f\in\mathcal{H}$）。二元函数 $k(x,y) \coloneqq K_y(x) = \langle K_y, K_x\rangle_{\mathcal{H}}$ 称为 $\mathcal{H}$ 的**再生核**。
 > 3. 对称函数 $k:\mathcal{X}\times\mathcal{X}\to{\mathbb{R}}$ 称为**正定核**（positive definite / Mercer 核），若对任意有限点集 $x_1,\dots,x_n\in\mathcal{X}$ 对应的 Gram 矩阵 $K = [k(x_i,x_j)]_{i,j=1}^n$ 均对称半正定，即 $\sum_{i,j=1}^n c_i c_j k(x_i,x_j)\ge 0$（$\forall c\in{\mathbb{R}}^n$）。
 
 再生核显然是对称正定核（因为 $\sum_{i,j} c_i c_j k(x_i,x_j) = \|\sum_i c_i K_{x_i}\|_{\mathcal{H}}^2\ge 0$）。反过来，任意对称正定核都唯一对应一个 RKHS。
@@ -336,7 +336,7 @@ $$
 \end{aligned}
 $$
 
-对 $N=2^J$ 将递推 $T(N)=2T(N/2)+cN$ 展开 $J=\log_2 N$ 层递归树，每层 $2^r$ 个规模为 $N/2^r$ 的子问题合计耗费 $cN$ 次运算，故总代价 $T(N)=N T(1)+cN\log_2 N = O(N\log N)$。上述奇偶分治蝶形结构与卷九·第 16 章有限域上的 Cooley–Tukey 数论变换（NTT）完全同构，仅须留意本节复数 DFT 按分析惯例取负指数 $\omega_N^{-kn}$，与卷九多项式求值 NTT 所取正指数 $\omega^{+jk}$ 互为共轭。 $\blacksquare$
+对 $N=2^J$ 将递推 $T(N)=2T(N/2)+cN$ 展开 $J=\log_2 N$ 层递归树，每层 $2^r$ 个规模为 $N/2^r$ 的子问题合计耗费 $cN$ 次运算，故总代价 $T(N)=N T(1)+cN\log_2 N = O(N\log N)$。上述奇偶分治蝶形结构与卷九第 16 章有限域上的 Cooley–Tukey 数论变换（NTT）完全同构，仅须留意本节复数 DFT 按分析惯例取负指数 $\omega_N^{-kn}$，与卷九多项式求值 NTT 所取正指数 $\omega^{+jk}$ 互为共轭。 $\blacksquare$
 
 当采样点 $t_j\in[0,1)$ 非均匀分布时，直接计算非均匀 DFT 仍需 $O(NM)$；**非均匀快速 Fourier 变换（NUFFT）**通过三步将其降回 $O(N\log N + M)$：(i) 选取在时频域同时指数衰减的局部核窗 $\psi$（如截断高斯窗或 Kaiser–Bessel 窗），将每个非均匀样本卷积涂抹（spreading）至过采样率为 $\sigma\approx 2$ 的均匀密网格的近邻点上；(ii) 在该过采样均匀网格上执行标准 FFT；(iii) 在频域逐点除以窗函数的精确 Fourier 变换 $\widehat{\psi}_k$（去窗校正）。
 
@@ -472,7 +472,7 @@ $$
 
 当 $\delta_{2s} < \sqrt{2}-1$ 时，严格有 $\frac{\sqrt{2}\,\delta_{2s}}{1-\delta_{2s}} < 1$，故 $\|h_S\|_1 < \|h_{S^c}\|_1$。由定理 6.17，基追踪唯一精确恢复所有 $s$-稀疏向量。 $\blacksquare$
 
-由高维概率集中不等式（详见卷七·第 4 章），独立同分布亚高斯随机矩阵 $A\in{\mathbb{R}}^{m\times n}$（元素方差 $1/m$）只要测量数满足 $m \ge C\,s\log(en/s)$，即以高概率满足 $\delta_{2s}<\sqrt{2}-1$；而且在 $(m/n,\, s/m)$ 平面上，基追踪成功概率随维数增大呈现出从 $1$ 陡降至 $0$ 的锐利 **Donoho–Tanner 相变**曲线。相反，一旦字典列之间高度相干，RIP 失效且 $\ell_1$ 恢复随之失败。
+由高维概率集中不等式（详见卷七第 4 章），独立同分布亚高斯随机矩阵 $A\in{\mathbb{R}}^{m\times n}$（元素方差 $1/m$）只要测量数满足 $m \ge C\,s\log(en/s)$，即以高概率满足 $\delta_{2s}<\sqrt{2}-1$；而且在 $(m/n,\, s/m)$ 平面上，基追踪成功概率随维数增大呈现出从 $1$ 陡降至 $0$ 的锐利 **Donoho–Tanner 相变**曲线。相反，一旦字典列之间高度相干，RIP 失效且 $\ell_1$ 恢复随之失败。
 
 #### 例 6.20（反例：相干字典上的 $\ell_1$ 基追踪失效）
 
@@ -495,7 +495,7 @@ $$
 > 2. **含噪测量禁强行套用等式约束**：当观测为 $y=Ax+\eta$（$\|\eta\|_2\le\varepsilon$）时，强行求解精确等式约束 $Az=y$ 会将噪声过拟合为稠密伪支集；应改解基追踪去噪（BPDN）$\min \|z\|_1 \text{ s.t. } \|Az-y\|_2\le\varepsilon$ 或 LASSO $\min \frac{1}{2}\|Az-y\|_2^2 + \lambda\|z\|_1$。
 > 3. **字典不相干要求**：检验 RIP 的对象是复合算子 $A=M\Psi$ 而非单独的测量矩阵 $M$；若测量基与稀疏基高度相干（例如对时域稀疏脉冲直接做局部时域采样），即便采样能量充足也会把未测坐标整个落入 $\ker(A)$。
 
-## 6.4 数值镜像：Daubechies-4 去噪、核岭回归与 ADMM 相变
+## 6.4 数值实验：Daubechies-4 去噪、核岭回归与 ADMM 相变
 
 本节以纯 NumPy 构建三合一自包含实验（固定随机种子 `42`），逐一实证本章三类核心方法：
 
@@ -662,9 +662,9 @@ ADMM BP phase transition (n=64, 15 trials):
 > [!NOTE] 多维视角与跨卷贯通：正交分解、Riesz 再生与高维随机几何
 > 本章将谐波分析、泛函学习与稀疏几何统一于现代数据表示框架之中：
 >
-> 1. **分析与代数接口**：多分辨分析是卷三·第 12 章 Hilbert 空间正交直和分解在二进伸缩群作用下的实现；而 Cooley–Tukey FFT 则与卷九·第 16 章有限域上的数论变换（NTT）共享完全相同的奇偶分治蝶形结构。
+> 1. **分析与代数接口**：多分辨分析是卷三第 12 章 Hilbert 空间正交直和分解在二进伸缩群作用下的实现；而 Cooley–Tukey FFT 则与卷九第 16 章有限域上的数论变换（NTT）共享完全相同的奇偶分治蝶形结构。
 > 2. **与第 5 章及第 12 章接口**：第 5 章的自然三次样条本质上是 Sobolev 空间 $H^2$ 这一特定 RKHS 上的最小范数插值；而本节手写的 ADMM 投影-软阈值分裂算法将在第 11–12 章升格为一般非光滑复合凸优化与近端算子理论。
-> 3. **高维概率与深度学习接口**：卷七·第 4 章将证明亚高斯随机矩阵以高概率满足定理 6.19 的 RIP 条件；而定理 6.13 的 Barron 空间与核方法将在第 19–20 章分别演化为统计学习泛化界与神经网络懒惰核区（NTK）对特征学习区的分水岭。
+> 3. **高维概率与深度学习接口**：卷七第 4 章将证明亚高斯随机矩阵以高概率满足定理 6.19 的 RIP 条件；而定理 6.13 的 Barron 空间与核方法将在第 19–20 章分别演化为统计学习泛化界与神经网络懒惰核区（NTK）对特征学习区的分水岭。
 
 ## 本章习题
 

@@ -340,7 +340,7 @@ $$
 
 ——
 
-#### 代码与类型镜像：代数效应、Profunctor Optics 与多项式状态机实战（Haskell & TypeScript）
+#### 代数效应、Profunctor Optics 与多项式状态机实战（Haskell & TypeScript）
 
 **Haskell 实现**（自由单子与签名余积 `StateF :+: LogF` 的代数效应处理器，以及 `Lens` / `Prism` 统一 Profunctor 编码）：
 

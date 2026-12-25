@@ -1,10 +1,10 @@
 # 第 22 章 Connes 非交换几何：谱三元组、循环上同调与 Baum–Connes 鸟瞰
 
 > [!TIP] 用算子代数与 Dirac 算子谱数据重构广义非交换空间
-> 卷三·第 13 章的 Gelfand–Naimark 定理建立了紧 Hausdorff 空间与交换含幺 $C^*$-代数之间的反等价；第 16、19 章的 Spin/Dirac 算子与 Atiyah–Singer 指标定理则把流形的曲率、示性类与椭圆算子的解析指标耦合在一起。Connes 非交换几何将这套字典推广至**非交换代数**，从而有效处理传统商拓扑完全失效的叶状空间、无理旋转环面、群 $C^*$-代数与有限内空间：
+> 卷三第 13 章的 Gelfand–Naimark 定理建立了紧 Hausdorff 空间与交换含幺 $C^*$-代数之间的反等价；第 16、19 章的 Spin/Dirac 算子与 Atiyah–Singer 指标定理则把流形的曲率、示性类与椭圆算子的解析指标耦合在一起。Connes 非交换几何将这套字典推广至**非交换代数**，从而有效处理传统商拓扑完全失效的叶状空间、无理旋转环面、群 $C^*$-代数与有限内空间：
 >
 > - **谱三元组与重构定理**：以 $(\mathcal{A}, \mathcal{H}, D)$（含幺 $*$-代数表示、Hilbert 空间与具紧预解式的自伴 Dirac 算子）替代“流形配度规”，由 Connes 距离公式 $d_D(\varphi, \psi) = \sup\{|\varphi(a)-\psi(a)| : \|[D, a]\| \le 1\}$ 精准恢复测地距离，无需任何路径概念。
-> - **非交换积分与循环上同调**：借助 Dixmier 迹还原 Riemann 体积积分与 Wodzicki 非交换残数；以 $(b, B)$-双复形建立周期循环上同调 $HP^*(\mathcal{A})$（衔接卷四·第 6 章），再经 Chern–Connes 配对导出非交换环面 Powers–Rieffel 投射的迹与整值第一 Chern 数。
+> - **非交换积分与循环上同调**：借助 Dixmier 迹还原 Riemann 体积积分与 Wodzicki 非交换残数；以 $(b, B)$-双复形建立周期循环上同调 $HP^*(\mathcal{A})$（衔接卷四第 6 章），再经 Chern–Connes 配对导出非交换环面 Powers–Rieffel 投射的迹与整值第一 Chern 数。
 > - **指标公式、Baum–Connes 与物理接口**：呈现 Connes–Moscovici 局部指标公式、Kasparov $KK$-理论与 Baum–Connes 装配映射（联系 Novikov 高阶符号差与 Kadison–Kaplansky 幂等元猜想），并落脚于 Bellissard 整数量子霍尔效应（TKNN 方程 $qd_r + pc_r = r$）与 Chamseddine–Connes 谱作用量原理。
 
 ## 22.1 谱三元组、非交换环面与 Connes 重构定理
@@ -157,7 +157,7 @@ $$
 
 ### 22.2.2 $(b, B)$-双复形、周期循环上同调与 Chern–Connes 配对
 
-回调卷四·第 6.2 节的 Hochschild 上同调与循环同调。设 $\mathcal{A}$ 为含幺 ${\mathbb{C}}$-代数，记 $n$-上链空间 $C^n(\mathcal{A}) \coloneqq \operatorname{Hom}_{\mathbb{C}}(\mathcal{A}^{\otimes(n+1)}, {\mathbb{C}})$（视作 $(n+1)$-多重线性泛函）。在 $C^*(\mathcal{A})$ 上引入如下基本算子：
+回调卷四第 6.2 节的 Hochschild 上同调与循环同调。设 $\mathcal{A}$ 为含幺 ${\mathbb{C}}$-代数，记 $n$-上链空间 $C^n(\mathcal{A}) \coloneqq \operatorname{Hom}_{\mathbb{C}}(\mathcal{A}^{\otimes(n+1)}, {\mathbb{C}})$（视作 $(n+1)$-多重线性泛函）。在 $C^*(\mathcal{A})$ 上引入如下基本算子：
 
 - **Hochschild 上边界** $b : C^n \to C^{n+1}$ 与无回绕部分 $b' : C^n \to C^{n+1}$：
   
@@ -342,11 +342,11 @@ $$
 
   其中矩系数 $f_4 = \int_0^\infty f(u)u^3\,\mathrm{d} u,\ f_2 = \int_0^\infty f(u)u\,\mathrm{d} u,\ f_0 = f(0)$，前三项依次自然重构宇宙学常数项、Einstein–Hilbert 引力作用量（$\int \operatorname{Scal}_g\,\mathrm{d}\operatorname{Vol}_g$）以及 Yang–Mills 规范场作用量配 Higgs 四次势与最小耦合项。
 
-## 22.4 代码镜像：两点距离、Powers–Rieffel 投射与 Harper 算子 TKNN 不变量
+## 22.4 代码：两点距离、Powers–Rieffel 投射与 Harper 算子 TKNN 不变量
 
 ——
 
-#### 数值与代码镜像：Python / NumPy：Connes 距离、Powers–Rieffel 投射与 Harper 能隙 Chern 数
+#### Python / NumPy：Connes 距离、Powers–Rieffel 投射与 Harper 能隙 Chern 数
 
 下方脚本验证本章三大核心定理：(1) 有限两点空间谱三元组（例 22.5）中 Connes 距离恰为 $1/|m|$；(2) 沿 Fibonacci 有理逼近序列 $p/q = 8/21, 21/55, 34/89 \to \frac{3-\sqrt{5}}{2}$ 构造有限矩阵旋转代数中的 Powers–Rieffel 投射 $e = f(U) + g(U)V + V^*g(U)$，校验 $\|e^2 - e\| \le 1.2 \times 10^{-14}$、$e^* = e$、$\tau(e) = p/q$ 及非交换第一 Chern 数收敛于整数 $1$；(3) 用第 16.4 节 Fukui–Hatsugai–Suzuki 离散 Berry 曲率算法计算 $p/q = 1/3, 2/5, 1/5$ 的 Harper 哈密顿量能带 Chern 数并检验全部能隙严格服从 TKNN 方程 $q d_r + p c_r = r$。
 
@@ -442,8 +442,8 @@ for p, q in ((1, 3), (2, 5), (1, 5)):
 ——
 
 > [!NOTE] 无坐标—坐标—计算对照与跨卷接口：非交换几何
-> - **Gelfand 对偶的谱升级**。卷三·第 13 章将紧拓扑空间编码为交换 $C^*$-代数；加入 Dirac 算子 $D$ 构成谱三元组后，同时内蕴还原黎曼度规（$d_D$）、体积积分（Dixmier 迹 $-\!\!\!\int a|D|^{-d}$）与 $\mathrm{Spin}^c$ 几何（第 16 章）。
-> - **从 de Rham 到周期循环上同调**。$(b, B)$-双复形（衔接卷四·第 6 章）推广了微分形式与 de Rham 外微分，经 Chern–Connes 配对将算子 $K$-理论映至整数指标（第 19 章）。
+> - **Gelfand 对偶的谱升级**。卷三第 13 章将紧拓扑空间编码为交换 $C^*$-代数；加入 Dirac 算子 $D$ 构成谱三元组后，同时内蕴还原黎曼度规（$d_D$）、体积积分（Dixmier 迹 $-\!\!\!\int a|D|^{-d}$）与 $\mathrm{Spin}^c$ 几何（第 16 章）。
+> - **从 de Rham 到周期循环上同调**。$(b, B)$-双复形（衔接卷四第 6 章）推广了微分形式与 de Rham 外微分，经 Chern–Connes 配对将算子 $K$-理论映至整数指标（第 19 章）。
 > - **从指标定理到猜想与物理**。Baum–Connes 装配映射连通约化群 $C^*$-代数 $K$-理论、Novikov 猜想与 Kadison–Kaplansky 猜想；在凝聚态与高能侧，非交换几何分别给出整数量子霍尔电导量子化与谱作用量引力–规范统一框架。
 
 ## 本章习题

@@ -1180,7 +1180,7 @@ doubleNegLEM refuteLEM =
 \textbf{为何 $\neg\neg(A \vee \neg A)$ 在直觉主义逻辑中竟是可证的？}
 \begin{itemize}[leftmargin=1.8em]
   \item 直接证明排中律 $A \vee \neg A$ 要求我们在对命题 $A$ 一无所知时，就凭空给出 $A$ 的构造性证据（\texttt{Left a}）或构造出 $A$ 导致矛盾的证明（\texttt{Right notA}），这对一般类型 $A$ 在计算上是不可能的（例如当 $A$ 代表停机命题时，这相当于解决停机问题）。
-  \item 然而，证明\textbf{双重否定} $\neg\neg(A \vee \neg A) = ((A \vee \neg A) \to \bot) \to \bot$ 只需表明“\textbf{排中律不可能被反驳}”。此时我们被赋予了一个假设的反驳者 \texttt{refuteLEM :: Either a (a -> Void) -> Void}。利用它，我们分两步触发矛盾：
+  \item 然而证明\textbf{双重否定} $\neg\neg(A \vee \neg A) = ((A \vee \neg A) \to \bot) \to \bot$ 只需表明“\textbf{排中律不可能被反驳}”。此时我们被赋予了一个假设的反驳者 \texttt{refuteLEM :: Either a (a -> Void) -> Void}。利用它，我们分两步触发矛盾：
   \begin{enumerate}[leftmargin=1.8em]
     \item 先假设得到一个 $a \colon A$，把它包成 \texttt{Left a} 交由 \texttt{refuteLEM} 立刻推导出 \texttt{Void}——这本身就构造出了一个合法函数 \texttt{notA :: a -> Void}（即证明了 $\neg A$）。
     \item 随后，把这个构造好的 \texttt{Right notA :: Either a (Not a)} 再次交由 \texttt{refuteLEM}，直接得出 \texttt{Void}。
@@ -2334,7 +2334,7 @@ mkUserEither name age =
 \medskip
 \noindent\textbf{(2)TypeScript 复数紧闭矩阵引擎、全 4 支 Pauli 隐形传态与自动断言：}
 
-下面将第~\ref{ch:12}~章代码镜像的紧闭引擎升级为复数矩阵 \texttt{CMat}，并按例~\ref{ex:ch12-teleportation} 实现完整归一化因子 $\frac{1}{2}$ 与共轭转置校正 $U_k^\dagger$（特别注意 $(XZ)^\dagger = ZX = -XZ$），同时对 $d = 2, 3$ 的蛇形等式及非方阵 $A \in \C^{2 \times 3},\; B \in \C^{3 \times 2}$ 的迹循环性 $\Tr(AB) = \Tr(BA)$ 执行自动断言：
+下面将第~\ref{ch:12}~章代码的紧闭引擎升级为复数矩阵 \texttt{CMat}，并按例~\ref{ex:ch12-teleportation} 实现完整归一化因子 $\frac{1}{2}$ 与共轭转置校正 $U_k^\dagger$（特别注意 $(XZ)^\dagger = ZX = -XZ$），同时对 $d = 2, 3$ 的蛇形等式及非方阵 $A \in \C^{2 \times 3},\; B \in \C^{3 \times 2}$ 的迹循环性 $\Tr(AB) = \Tr(BA)$ 执行自动断言：
 
 \begin{tscode}
 type C = readonly [number, number]; // 复数 [re, im]

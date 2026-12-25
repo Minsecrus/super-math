@@ -300,13 +300,13 @@ $$
 
 ## 16.3 Clifford 代数、$\mathrm{Spin}(n)$ 双覆叠、旋量丛与 Dirac 算子
 
-调用卷四·第 1 章构造，设 $(V,g)$ 为 $n$ 维实欧氏向量空间。其**Clifford 代数** $\operatorname{C\ell}(V,g)$（简记 $\operatorname{C\ell}_n$）是由 $V$ 生成、受关系
+调用卷四第 1 章构造，设 $(V,g)$ 为 $n$ 维实欧氏向量空间。其**Clifford 代数** $\operatorname{C\ell}(V,g)$（简记 $\operatorname{C\ell}_n$）是由 $V$ 生成、受关系
 
 $$
 v\cdot w + w\cdot v = -2g(v,w)\cdot 1, \qquad \forall v,w\in V \tag{16.11}
 $$
 
-约束的泛结合实代数——即取卷四·第 1 章（定义 1.45）中的二次型 $q=-g$，几何记号 $\operatorname{C\ell}(V,g)$ 对应代数记号 $\operatorname{C\ell}(V,-g)$。由泛性质，$v\mapsto -v$ 延拓为对合自同构 $\alpha\colon \operatorname{C\ell}_n\to\operatorname{C\ell}_n$，给出 ${\mathbb{Z}}/2$-分次 $\operatorname{C\ell}_n = \operatorname{C\ell}_n^0 \oplus \operatorname{C\ell}_n^1$；反序映射 $(u_1\cdots u_k)^\flat \coloneqq u_k\cdots u_1$ 为反对合自同构（对应卷四·第 1 章的反自同构 $t$）；复合得伴随 $x^\dagger \coloneqq \alpha(x^\flat)$。
+约束的泛结合实代数——即取卷四第 1 章（定义 1.45）中的二次型 $q=-g$，几何记号 $\operatorname{C\ell}(V,g)$ 对应代数记号 $\operatorname{C\ell}(V,-g)$。由泛性质，$v\mapsto -v$ 延拓为对合自同构 $\alpha\colon \operatorname{C\ell}_n\to\operatorname{C\ell}_n$，给出 ${\mathbb{Z}}/2$-分次 $\operatorname{C\ell}_n = \operatorname{C\ell}_n^0 \oplus \operatorname{C\ell}_n^1$；反序映射 $(u_1\cdots u_k)^\flat \coloneqq u_k\cdots u_1$ 为反对合自同构（对应卷四第 1 章的反自同构 $t$）；复合得伴随 $x^\dagger \coloneqq \alpha(x^\flat)$。
 
 > [!NOTE] 定义 16.13（$\mathrm{Pin}(n)$ 群与 $\mathrm{Spin}(n)$ 群）
 > $\operatorname{C\ell}_n$ 中由全体单位向量 $u\in S^{n-1}\subset V$（满足 $u^2 = -1$）生成的乘法子群称为 $\mathrm{Pin}(n)$，其偶子群称为**旋量群**：
@@ -326,9 +326,9 @@ $$
 > \end{aligned}
 > $$
 
-**证明.** 本节采用扭转伴随 $\lambda(a)(v)=\alpha(a)va^{-1}$ 与伴随 $\dagger$（对应卷四·第 1 章的未扭转共轭 $ava^{-1}$ 与反自同构 $t$），以便将卷四·第 1 章（引理 1.48 与定理 1.49）的构造统一延拓至含奇反射的 $\mathrm{Pin}(n)$。对单位向量 $u\in S^{n-1}$，因 $\alpha(u) = -u = u^{-1}$，由卷四·第 1 章（引理 1.48）立得 $\lambda(u)(v) = (-u)v(-u) = -u v u^{-1} = R_u(v)$，正是关于超平面 $u^\perp$ 的正交反射 $R_u\in\mathrm{O}(n)$（且对任意 $a=u_1\cdots u_k\in\mathrm{Pin}(n)$ 均有 $a^\dagger a = (-u_k)\cdots(-u_1)u_1\cdots u_k = 1$）。由 Cartan–Dieudonné 定理（任意正交变换为有限个反射之积），$\lambda\colon\mathrm{Pin}(n)\to\mathrm{O}(n)$ 满射；又因 $\det R_u = -1$，偶数个反射恰构成 $\mathrm{SO}(n)$，故 $\lambda(\mathrm{Spin}(n)) = \mathrm{SO}(n)$。
+**证明.** 本节采用扭转伴随 $\lambda(a)(v)=\alpha(a)va^{-1}$ 与伴随 $\dagger$（对应卷四第 1 章的未扭转共轭 $ava^{-1}$ 与反自同构 $t$），以便将卷四第 1 章（引理 1.48 与定理 1.49）的构造统一延拓至含奇反射的 $\mathrm{Pin}(n)$。对单位向量 $u\in S^{n-1}$，因 $\alpha(u) = -u = u^{-1}$，由卷四第 1 章（引理 1.48）立得 $\lambda(u)(v) = (-u)v(-u) = -u v u^{-1} = R_u(v)$，正是关于超平面 $u^\perp$ 的正交反射 $R_u\in\mathrm{O}(n)$（且对任意 $a=u_1\cdots u_k\in\mathrm{Pin}(n)$ 均有 $a^\dagger a = (-u_k)\cdots(-u_1)u_1\cdots u_k = 1$）。由 Cartan–Dieudonné 定理（任意正交变换为有限个反射之积），$\lambda\colon\mathrm{Pin}(n)\to\mathrm{O}(n)$ 满射；又因 $\det R_u = -1$，偶数个反射恰构成 $\mathrm{SO}(n)$，故 $\lambda(\mathrm{Spin}(n)) = \mathrm{SO}(n)$。
 
-对于核 $\ker\lambda$：任取 $a = u_1\cdots u_k\in\ker\lambda\subset\mathrm{Pin}(n)$，由 $\det\lambda(a) = (-1)^k = 1$ 迫使 $k$ 为偶数，从而 $a\in\mathrm{Spin}(n)\subset\operatorname{C\ell}_n^0$。在偶部 $\mathrm{Spin}(n)$ 上，$\alpha(a)=a$ 且 $a^\dagger = a^\flat = t(a)$，故 $\lambda|_{\mathrm{Spin}(n)}$ 与卷四·第 1 章（定理 1.49）中的未扭转共轭完全重合，直接得出 $\ker\lambda = \{\pm 1\}\subset\mathrm{Spin}(n)$。 $\blacksquare$
+对于核 $\ker\lambda$：任取 $a = u_1\cdots u_k\in\ker\lambda\subset\mathrm{Pin}(n)$，由 $\det\lambda(a) = (-1)^k = 1$ 迫使 $k$ 为偶数，从而 $a\in\mathrm{Spin}(n)\subset\operatorname{C\ell}_n^0$。在偶部 $\mathrm{Spin}(n)$ 上，$\alpha(a)=a$ 且 $a^\dagger = a^\flat = t(a)$，故 $\lambda|_{\mathrm{Spin}(n)}$ 与卷四第 1 章（定理 1.49）中的未扭转共轭完全重合，直接得出 $\ker\lambda = \{\pm 1\}\subset\mathrm{Spin}(n)$。 $\blacksquare$
 
 > [!IMPORTANT] 定理 16.15（$\mathrm{Spin}(n)$ 的连通性、单连通性与低维同构）
 > 当 $n\ge 2$ 时 $\mathrm{Spin}(n)$ 连通；当 $n\ge 3$ 时 $\mathrm{Spin}(n)$ 单连通，从而 $\lambda\colon\mathrm{Spin}(n)\to\mathrm{SO}(n)$ 是万有覆叠。低维有典范李群同构：
@@ -353,7 +353,7 @@ $$
 
 因 $n-1\ge 3$，有 $\pi_2(S^{n-1}) = \pi_1(S^{n-1}) = 0$，由归纳法即得 $\pi_1(\mathrm{SO}(n))\cong\pi_1(\mathrm{SO}(3))\cong{\mathbb{Z}}/2$。既然 $\mathrm{Spin}(n)$ 是 $\mathrm{SO}(n)$ 的连通二重覆叠，覆盖空间理论推出 $\pi_1(\mathrm{Spin}(n)) = 0$。
 
-对低维同构：$n=2$ 与 $n=3$ 时的 $\mathrm{Spin}(2)\cong\mathrm{U}(1)$（$\gamma(t)\mapsto e^{it}$，$\lambda$ 为 $z\mapsto z^2$）及 $\mathrm{Spin}(3)\cong S^3\cong\mathrm{SU}(2)$ 衔接卷四·第 1 章（定理 1.49）的构造；$n=4$ 时，体积元 $\omega = e_1 e_2 e_3 e_4$ 满足 $\omega^2 = 1$ 且在 $\operatorname{C\ell}_4^0$ 中中心，从而投影算子 $p_\pm = \frac{1}{2}(1\pm\omega)$ 把 $\operatorname{C\ell}_4^0$ 分裂为 ${\mathbb{H}}\oplus{\mathbb{H}}$，进而给出 $\mathrm{Spin}(4)\cong\mathrm{Sp}(1)\times\mathrm{Sp}(1)\cong\mathrm{SU}(2)\times\mathrm{SU}(2)$。 $\blacksquare$
+对低维同构：$n=2$ 与 $n=3$ 时的 $\mathrm{Spin}(2)\cong\mathrm{U}(1)$（$\gamma(t)\mapsto e^{it}$，$\lambda$ 为 $z\mapsto z^2$）及 $\mathrm{Spin}(3)\cong S^3\cong\mathrm{SU}(2)$ 衔接卷四第 1 章（定理 1.49）的构造；$n=4$ 时，体积元 $\omega = e_1 e_2 e_3 e_4$ 满足 $\omega^2 = 1$ 且在 $\operatorname{C\ell}_4^0$ 中中心，从而投影算子 $p_\pm = \frac{1}{2}(1\pm\omega)$ 把 $\operatorname{C\ell}_4^0$ 分裂为 ${\mathbb{H}}\oplus{\mathbb{H}}$，进而给出 $\mathrm{Spin}(4)\cong\mathrm{Sp}(1)\times\mathrm{Sp}(1)\cong\mathrm{SU}(2)\times\mathrm{SU}(2)$。 $\blacksquare$
 
 > [!NOTE] 定义 16.16（$\mathrm{Spin}$ 结构与 $\mathrm{Spin}^c$ 结构）
 > 设 $(M,g)$ 为定向 $n$ 维黎曼流形，$F_{\mathrm{SO}}(M)\to M$ 为其定向标准正交标架丛。
@@ -493,13 +493,13 @@ $$
 > - **两条示性类路径**：Chern–Weil 理论以局部曲率积分计算实系数示性类（$c, p, e$），直通物理规范场与量子反常；分类空间与分裂原理则覆盖整系数与 ${\mathbb{Z}}/2$ 挠类（$w_1, w_2$），精准控制定向性与 $\mathrm{Spin}/\mathrm{Spin}^c$ 提升障碍。
 > - **通向第 19 章指标定理**：定理 16.18 与推论 16.19 已展示 Dirac 算子零空间受局部曲率控制；第 19 章将陈述 $\operatorname{ind}(D^+) = \int_M \widehat{A}(TM)$（以及扭曲版 $\int_M \widehat{A}(TM)\operatorname{ch}(E)$）并给出热核证明的框架，把分析指标、示性类与几何曲率最终统合在同一等式中。
 
-## 16.4 几何镜像：二维环面布里渊区的格点 Berry 曲率与第一 Chern 数
+## 16.4 数值实验：二维环面布里渊区的格点 Berry 曲率与第一 Chern 数
 
 凝聚态拓扑绝缘体为 Chern–Weil 理论提供了最直观的数值试验场：二维周期晶格动量空间（布里渊区）即环面 $T^2 = [0,2\pi)^2$，有能隙的两带 Bloch Hamilton 量在每点 $\mathbf{k}\in T^2$ 挑出基态本征一维子空间，在 $T^2$ 上拼成一个 Hermite 复线丛 $L_-\to T^2$，其第一 Chern 数 $C_1(L_-)\in{\mathbb{Z}}$ 正是量子化 Hall 电导。
 
 ——
 
-#### 数值与代码镜像：Qi–Wu–Zhang 模型与 Fukui–Hatsugai–Suzuki 离散示性类
+#### Qi–Wu–Zhang 模型与 Fukui–Hatsugai–Suzuki 离散示性类
 
 在环面 $T^2 = [0,2\pi)^2$ 上考虑两带 Qi–Wu–Zhang Dirac 格点模型 Hamilton 量
 

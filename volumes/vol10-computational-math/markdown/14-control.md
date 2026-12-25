@@ -14,7 +14,7 @@
 当系统状态随时间连续或离散演化、且动力学方程与代价结构已知时，最优控制理论通过值函数与协态变量将无限维函数空间上的泛函极值转化为微分方程或递推方程。
 
 > [!NOTE] 定义 14.1（连续时间随机最优控制问题与值函数）
-> 在固定有限时域 $[0,T]$ 上，考虑受控随机微分方程（卷七·第 3 章）
+> 在固定有限时域 $[0,T]$ 上，考虑受控随机微分方程（卷七第 3 章）
 >
 > $$
 > \mathrm{d} X_s = b(s, X_s, u_s)\,\mathrm{d} s + \sigma(s, X_s, u_s)\,\mathrm{d} W_s,
@@ -49,7 +49,7 @@ $$
 >     \qquad v(T,x) = g(x). \tag{14.2}
 > $$
 >
->   记 $\mathcal{K}$ 为使随机积分 $\int_t^\cdot \nabla_x v(s,X_s)^T \sigma(s,X_s,u_s)\,\mathrm{d} W_s$ 成为**真鞅**（例如在二次增长与平方可积条件下）的容许适应控制类（与卷七·第 3 章定理 21.17 一致）。则对一切 $u\in\mathcal{K}$ 均有 $v(t,x)\le J(t,x;u)$；若存在反馈律 $u^*(t,x)$ 逐点达到 (14.2) 右端下确界且闭环方程诱导唯一强解满足 $u^*\in\mathcal{K}$，则 $v = V$ 且 $u^*$ 在 $\mathcal{K}$ 中全局最优。
+>   记 $\mathcal{K}$ 为使随机积分 $\int_t^\cdot \nabla_x v(s,X_s)^T \sigma(s,X_s,u_s)\,\mathrm{d} W_s$ 成为**真鞅**（例如在二次增长与平方可积条件下）的容许适应控制类（与卷七第 3 章定理 21.17 一致）。则对一切 $u\in\mathcal{K}$ 均有 $v(t,x)\le J(t,x;u)$；若存在反馈律 $u^*(t,x)$ 逐点达到 (14.2) 右端下确界且闭环方程诱导唯一强解满足 $u^*\in\mathcal{K}$，则 $v = V$ 且 $u^*$ 在 $\mathcal{K}$ 中全局最优。
 > 2. **Pontryagin 极大值原理**：在确定性情形（$\sigma\equiv 0$）下，定义 Hamilton 函数 $H(t,x,u,p) \coloneqq p^T b(t,x,u) - \ell(t,x,u)$。若最优轨迹 $x^*(t)$ 邻域内 $V\in C^2$，令**协态**（costate）为 $p(t) \coloneqq -\nabla_x V(t,x^*(t))$，则沿最优轨线满足正则方程与逐点极大值条件：
 >
 > $$
@@ -60,7 +60,7 @@ $$
 >
 >   且对所有 $t\in[0,T]$ 有 $u^*(t)\in\operatorname*{arg\,max}_{u\in U} H\bigl(t,x^*(t),u,p(t)\bigr)$。
 
-**证明.** (1) 在真鞅容许控制类 $\mathcal{K}$ 下，对 $v(s,X_s)$ 施以 It\^o 公式并结合 (14.2) 推出 $v(t,x)\le J(t,x;u)$ 及反馈律 $u^*$ 逐点取等的完整验证过程见卷七·第 3 章（定理 21.17），此处径直调用，并将证明重心留给本定理新增的确定性 Pontryagin 极大值原理。
+**证明.** (1) 在真鞅容许控制类 $\mathcal{K}$ 下，对 $v(s,X_s)$ 施以 It\^o 公式并结合 (14.2) 推出 $v(t,x)\le J(t,x;u)$ 及反馈律 $u^*$ 逐点取等的完整验证过程见卷七第 3 章（定理 21.17），此处径直调用，并将证明重心留给本定理新增的确定性 Pontryagin 极大值原理。
 
 (2) 当 $\sigma\equiv 0$ 时，HJB 方程化为 $\partial_t V(t,x) + \inf_{u\in U}\{\ell(t,x,u) + b(t,x,u)^T \nabla_x V(t,x)\} = 0$。代入 $p = -\nabla_x V$，最小化 $\ell - p^T b$ 等价于最大化 $H(t,x,u,p) = p^T b - \ell$，且记 $F(t,x) \coloneqq \partial_t V(t,x) + \ell(t,x,u^*) + b(t,x,u^*)^T \nabla_x V(t,x)$。由 $F(t,x)\ge 0$ 且在 $x=x^*(t)$ 处取最小值 $0$，其关于 $x$ 的梯度在 $x^*(t)$ 处必为零：
 
@@ -79,7 +79,7 @@ $$
 
 而终端条件 $V(T,x)=g(x)$ 直接给出 $p(T)=-\nabla g(x^*(T))$。 $\blacksquare$
 
-即使 $V$ 不可微（如最优控制发生开关切换），Pontryagin 极大值原理借助针状变分仍作为必要条件成立，但它仅刻画平稳轨线而不能直接保证全局最优；相比之下，HJB 的非光滑情形则由卷三·第 17 章的粘性解理论处理。在线性动力学与二次代价这一经典特例中，值函数精确保持二次型，HJB 方程闭合为矩阵微分或递推方程。
+即使 $V$ 不可微（如最优控制发生开关切换），Pontryagin 极大值原理借助针状变分仍作为必要条件成立，但它仅刻画平稳轨线而不能直接保证全局最优；相比之下，HJB 的非光滑情形则由卷三第 17 章的粘性解理论处理。在线性动力学与二次代价这一经典特例中，值函数精确保持二次型，HJB 方程闭合为矩阵微分或递推方程。
 
 > [!IMPORTANT] 定理 14.3（离散与连续 LQR 与 Riccati 方程）
 > 1. **离散有限时域 LQR**：考虑线性系统 $x_{t+1} = A x_t + B u_t$（$t=0,\dots,N-1$），二次代价为
@@ -171,7 +171,7 @@ $$
 > [!IMPORTANT] 定理 14.6（Nyquist 稳定判据、$H_2/H_\infty$ 范数、小增益定理与有界实引理）
 > 对 LTI 系统 $\dot{x} = Ax + Bw,\ y = Cx + Dw$，定义其**传递函数矩阵** $G(s) \coloneqq C(sI - A)^{-1} B + D$；若 $A$ 为 Hurwitz 稳定阵，记 $G\in\mathcal{RH}_\infty$。
 >
-> 1. **Bode 图与 Nyquist 稳定性判据**：对单输入单输出（SISO）单位负反馈闭环 $T(s) = \frac{L(s)}{1 + L(s)}$（开环传递函数 $L(s)$ 在虚轴无极点、在开右半复平面有 $P$ 个极点），频率响应 $L(\mathrm{i}\omega)$ 的幅频与相频对数曲线称为 **Bode 图**（刻画增益裕度与相位裕度）。由复分析幅角原理（卷三·第 7 章），闭环系统内部稳定当且仅当沿 $\omega\in(-\infty,\infty)$ 绘制的 **Nyquist 曲线** $L(\mathrm{i}\omega)$ 不经过临界点 $-1+\mathrm{i}0$，且按顺时针方向环绕 $-1+\mathrm{i}0$ 的圈数 $N$ 精确等于 $-P$（特别地，当开环稳定 $P=0$ 时，闭环稳定当且仅当 Nyquist 曲线不包围 $-1$）。
+> 1. **Bode 图与 Nyquist 稳定性判据**：对单输入单输出（SISO）单位负反馈闭环 $T(s) = \frac{L(s)}{1 + L(s)}$（开环传递函数 $L(s)$ 在虚轴无极点、在开右半复平面有 $P$ 个极点），频率响应 $L(\mathrm{i}\omega)$ 的幅频与相频对数曲线称为 **Bode 图**（刻画增益裕度与相位裕度）。由复分析幅角原理（卷三第 7 章），闭环系统内部稳定当且仅当沿 $\omega\in(-\infty,\infty)$ 绘制的 **Nyquist 曲线** $L(\mathrm{i}\omega)$ 不经过临界点 $-1+\mathrm{i}0$，且按顺时针方向环绕 $-1+\mathrm{i}0$ 的圈数 $N$ 精确等于 $-P$（特别地，当开环稳定 $P=0$ 时，闭环稳定当且仅当 Nyquist 曲线不包围 $-1$）。
 > 2. **$H_2$ 与 $H_\infty$ 系统范数**：对 $G\in\mathcal{RH}_\infty$，定义
 >
 > $$
@@ -342,7 +342,7 @@ $$
 
 以及 $E_3:\ \mu_1 - \mu_i < 2\sqrt{\frac{2\ln t}{s}}$（否则三者皆假直接推出 $\widehat{\mu}_{i,s}+\sqrt{\frac{2\ln t}{s}} < \mu_i + 2\sqrt{\frac{2\ln t}{s}} \le \mu_1 < \widehat{\mu}_{1,s_1}+\sqrt{\frac{2\ln t}{s_1}}$，矛盾）。然而因 $s \ge m \ge \frac{8\ln T}{\Delta_i^2} \ge \frac{8\ln t}{\Delta_i^2}$，有 $2\sqrt{\frac{2\ln t}{s}} \le \Delta_i = \mu_1-\mu_i$，故事件 $E_3$ 恒为空集。
 
-对 $s_1\in\{1,\dots,t-1\}$ 与 $s\in\{m,\dots,t-1\}$ 取并界，并对取值于 $[0,1]$ 的独立同分布样本应用 Hoeffding 不等式（卷七·第 4 章将给出完整证明：$\mathbb{P}(\widehat{\mu}_{j,r}-\mu_j\ge \varepsilon)\le e^{-2r\varepsilon^2}$），得
+对 $s_1\in\{1,\dots,t-1\}$ 与 $s\in\{m,\dots,t-1\}$ 取并界，并对取值于 $[0,1]$ 的独立同分布样本应用 Hoeffding 不等式（卷七第 4 章将给出完整证明：$\mathbb{P}(\widehat{\mu}_{j,r}-\mu_j\ge \varepsilon)\le e^{-2r\varepsilon^2}$），得
 
 $$
 \begin{aligned}
@@ -505,7 +505,7 @@ $$
 > [!IMPORTANT] 定理 14.16（Bellman $\gamma$-压缩性、值迭代与策略迭代收敛）
 > 对任意有限折扣 MDP（$\gamma\in[0,1)$）：
 >
-> 1. **压缩与唯一不动点**：$T^\pi$ 与 $T$ 在无穷范数 $\|\cdot\|_\infty$ 下均为 $\gamma$-压缩算子；由 Banach 压缩映射定理（卷三·第 3 章），二者分别存在唯一不动点 $v^\pi$ 与最优值函数 $v^* = \max_\pi v^\pi$。
+> 1. **压缩与唯一不动点**：$T^\pi$ 与 $T$ 在无穷范数 $\|\cdot\|_\infty$ 下均为 $\gamma$-压缩算子；由 Banach 压缩映射定理（卷三第 3 章），二者分别存在唯一不动点 $v^\pi$ 与最优值函数 $v^* = \max_\pi v^\pi$。
 > 2. **值迭代停机与贪心策略误差界**：对任意近似值向量 $v\in{\mathbb{R}}^{|\mathcal{S}|}$，记其贪心策略为 $\pi_v(s)\in\operatorname*{arg\,max}_a\{r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)v(s')\}$，则
 >
 > $$
@@ -618,7 +618,7 @@ $$
 - **动力学与策略**：虚线动作等概率均匀跳至状态 $1,\dots,6$；实线动作确定性跳至状态 $7$。行为策略 $b$ 以概率 $\frac{6}{7}$ 选虚线、$\frac{1}{7}$ 选实线，从而采样平稳分布 $d_b$ 在全部 $7$ 个状态上均匀（各占 $\frac{1}{7}$）；目标策略 $\pi$ 始终选实线，故 $P^\pi$ 将任意状态均映至状态 $7$，其真实值函数恒为 $v^\pi \equiv 0$。
 - **线性特征**：参数 $w\in{\mathbb{R}}^8$，特征矩阵 $\Phi\in{\mathbb{R}}^{7\times 8}$ 定义近似值为 $v_w(i) = 2w_i + w_8$（$i=1,\dots,6$）与 $v_w(7) = w_7 + 2w_8$。注意 $\Phi$ 行满秩，且 $w=0$ 精确表示真实值函数 $v^\pi\equiv 0$。
 
-然而，在均匀采样分布 $D_b = \frac{1}{7}I_7$ 下执行期望半梯度 TD 更新（即沿 Bellman 误差方向仅对当前值求导而不对自举目标求导）
+然而在均匀采样分布 $D_b = \frac{1}{7}I_7$ 下执行期望半梯度 TD 更新（即沿 Bellman 误差方向仅对当前值求导而不对自举目标求导）
 
 $$
 w_{k+1} = w_k + \alpha\,\Phi^T D_b\bigl(\gamma P^\pi - I\bigr)\Phi\,w_k
@@ -749,7 +749,7 @@ $$
 >     \mathbb{E}_{s\sim d_\gamma^{\pi_{\mathrm{old}}}}\!\Bigl[\mathrm{KL}\bigl(\pi_{\mathrm{old}}(\cdot\mid s)\,\|\,\pi_\theta(\cdot\mid s)\bigr)\Bigr] \le \delta,
 > $$
 >
->   经二阶近似归结为自然梯度步 $F^{-1}g$（以第 3 章共轭梯度与第 1 章 Fisher–向量积无矩阵求解，并呼应卷七·第 5 章信息几何自然梯度）。**PPO** 则以一阶悲观截断代理目标替代昂贵的二阶 KL 约束：
+>   经二阶近似归结为自然梯度步 $F^{-1}g$（以第 3 章共轭梯度与第 1 章 Fisher–向量积无矩阵求解，并呼应卷七第 5 章信息几何自然梯度）。**PPO** 则以一阶悲观截断代理目标替代昂贵的二阶 KL 约束：
 >
 > $$
 > L^{\mathrm{CLIP}}(\theta)
@@ -773,7 +773,7 @@ $$
 
 其中级数因奖励有界与 $\gamma\in[0,1)$ 绝对收敛，中间项 $\gamma^{t+1}v^\pi(S_{t+1})$ 逐一精确裂项相消。再由折扣访问分布定义 $d_\gamma^{\tilde{\pi}}(s) = (1-\gamma)\sum_{t=0}^\infty \gamma^t \mathbb{P}^{\tilde{\pi}}(S_t=s)$ 改写左端即证 (14.18)。对于 TRPO 与 PPO，当 $\theta=\theta_{\mathrm{old}}$ 时 $L_{\pi_{\mathrm{old}}}(\pi_{\mathrm{old}})=0$ 且 $\nabla_\theta L_{\pi_{\mathrm{old}}}|_{\theta_{\mathrm{old}}} = (1-\gamma)\nabla_\theta J(\theta_{\mathrm{old}})$，因此在 KL 小球内最大化局部代理（或截断悲观下界 (14.19)）忠实匹配真实策略梯度并避免步长过冲。 $\blacksquare$
 
-## 14.4 数值镜像：倒立摆离散 LQR、老虎机遗憾与 Baird 反例
+## 14.4 数值实验：倒立摆离散 LQR、老虎机遗憾与 Baird 反例
 
 本节以纯 Python（NumPy / SciPy，固定随机种子）搭建三合一数值实验，系统验证本章全部核心定理与反例：
 
@@ -941,9 +941,9 @@ Baird TD: lam_max=0.2393 |w0|=10.34 |w200|=431.3
 > [!NOTE] 多维视角与跨卷贯通：最优控制、在线学习与动态规划的统一
 > 本章串联起经典控制论、统计在线学习与现代强化学习，并与全书前后章节构成深刻呼应：
 >
-> 1. **分析与随机微分方程接口**：HJB 方程是卷三·第 17 章粘性解理论与卷七·第 3 章 It\^o 随机控制的直接驱动源；Bellman 算子的 $\gamma$-压缩性是卷三·第 3 章 Banach 不动点定理的典范应用，并与本卷第 1 章不动点隐式微分构成紧密对偶。
+> 1. **分析与随机微分方程接口**：HJB 方程是卷三第 17 章粘性解理论与卷七第 3 章 It\^o 随机控制的直接驱动源；Bellman 算子的 $\gamma$-压缩性是卷三第 3 章 Banach 不动点定理的典范应用，并与本卷第 1 章不动点隐式微分构成紧密对偶。
 > 2. **优化与对偶接口**：EXP3 算法的指数权重更新本质上是单纯形上带负熵正则的在线镜像下降（第 12 章），而 LQR 有限时域问题等价于带等式约束的严格凸二次规划（第 11 章），其协态变量 $p_t$ 正是动力学约束的 Lagrange 乘子。
-> 3. **高维概率与采样接口**：`UCB1` 的置信区间推导直接依赖卷七·第 4 章的 Hoeffding 与亚高斯集中不等式；Thompson 采样在大规模非共轭后验下的高效实现，则有赖第 15 章的 MCMC 与 Langevin 变分推断算法。
+> 3. **高维概率与采样接口**：`UCB1` 的置信区间推导直接依赖卷七第 4 章的 Hoeffding 与亚高斯集中不等式；Thompson 采样在大规模非共轭后验下的高效实现，则有赖第 15 章的 MCMC 与 Langevin 变分推断算法。
 
 ## 本章习题
 

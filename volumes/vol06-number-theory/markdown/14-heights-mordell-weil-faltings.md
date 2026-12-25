@@ -64,7 +64,7 @@ $$
 
 **证明.** 取数域 $K$ 同时包含 $P = [x_0:\cdots:x_n]$ 的坐标与诸 $F_j$ 的全部系数。令 $N \coloneqq \binom{n+d}{d}$ 为 $n+1$ 元 $d$ 次单项式个数。对每个位 $v \in M_K$，记 $\|F\|_v$ 为所有 $F_j$ 系数的 $v$-进模最大值，$\|x\|_v \coloneqq \max_i |x_i|_v$。按三角不等式，对有限位有 $\|F(x)\|_v \le \|F\|_v \|x\|_v^d$，对无穷位有 $\|F(x)\|_v \le N \|F\|_v \|x\|_v^d$。取对数并按 $n_v/[K:{\mathbb{Q}}]$ 求和立即得上界 $h(\varphi(P)) \le d\,h(P) + C_2$（其中 $C_2 = \ln N + h_{\mathrm{coeff}}(F)$）。
 
-对于下界，因 $F_0, \dots, F_m$ 在 ${\mathbb{P}}^n({\overline{\mathbb{Q}}})$ 上无公共零点，由 Hilbert 零点定理（卷四·第 12 章），存在整数 $e \ge d$ 及齐次多项式 $G_{ij} \in K[X_0,\dots,X_n]$（次数 $e - d$）使得对每个 $i \in \{0, \dots, n\}$ 均有恒等式
+对于下界，因 $F_0, \dots, F_m$ 在 ${\mathbb{P}}^n({\overline{\mathbb{Q}}})$ 上无公共零点，由 Hilbert 零点定理（卷四第 12 章），存在整数 $e \ge d$ 及齐次多项式 $G_{ij} \in K[X_0,\dots,X_n]$（次数 $e - d$）使得对每个 $i \in \{0, \dots, n\}$ 均有恒等式
 
 $$
 X_i^e = \sum_{j=0}^m G_{ij}(X_0, \dots, X_n)\, F_j(X_0, \dots, X_n).
@@ -162,7 +162,7 @@ $$
 
 ## 14.2 Galois 上同调、Selmer 群、$\mathrm{III}$ 与下降法
 
-设 $E$ 为数域 $K$ 上的椭圆曲线，$G_K \coloneqq \operatorname{Gal}({\overline{\mathbb{Q}}}/K)$ 为绝对 Galois 群，对正整数 $m \ge 2$，乘 $m$ 同源 $[m] : E({\overline{\mathbb{Q}}}) \twoheadrightarrow E({\overline{\mathbb{Q}}})$ 满射且核为 $E[m] \cong ({\mathbb{Z}}/m{\mathbb{Z}})^2$（第 3 章）。取连续 Galois 上同调（卷四·第 6 章与第 8 章）长正合列，由 $H^0(G_K, E({\overline{\mathbb{Q}}})) = E(K)$ 提取出全局 **Kummer 短正合列**：
+设 $E$ 为数域 $K$ 上的椭圆曲线，$G_K \coloneqq \operatorname{Gal}({\overline{\mathbb{Q}}}/K)$ 为绝对 Galois 群，对正整数 $m \ge 2$，乘 $m$ 同源 $[m] : E({\overline{\mathbb{Q}}}) \twoheadrightarrow E({\overline{\mathbb{Q}}})$ 满射且核为 $E[m] \cong ({\mathbb{Z}}/m{\mathbb{Z}})^2$（第 3 章）。取连续 Galois 上同调（卷四第 6 章与第 8 章）长正合列，由 $H^0(G_K, E({\overline{\mathbb{Q}}})) = E(K)$ 提取出全局 **Kummer 短正合列**：
 
 $$
 0 \longrightarrow E(K)/mE(K) \xrightarrow{\;\delta\;} H^1(K, E[m]) \longrightarrow H^1(K, E)[m] \longrightarrow 0
@@ -338,7 +338,7 @@ Faltings 路线与 Vojta 路线皆具**无效性**（与第 9 章 Roth 定理同
 > \#C({\mathbb{Q}}) \;\le\; \#\widetilde{C}({\mathbb{F}}_p) + 2g - 2. \tag{14.10}
 > $$
 
-**证明要点.** 考虑 $p$-进 Lie 群 $J({\mathbb{Q}}_p)$（$p$-进维数为 $g$）及其闭子群 $\overline{J({\mathbb{Q}})}$。因 $\operatorname{rank} J({\mathbb{Q}}) = r < g$，$\overline{J({\mathbb{Q}})}$ 的 $p$-进 Lie 维数至多为 $r \le g - 1$。通过 $p$-进对数映射 $\log : J({\mathbb{Q}}_p) \to \mathrm{Lie}(J_{{\mathbb{Q}}_p}) \cong H^0(C_{{\mathbb{Q}}_p}, \Omega^1)^\vee$，必存在非零正则 $1$-形式 $\omega \in H^0(C_{{\mathbb{Q}}_p}, \Omega^1)$（可规范化使其约化 $\widetilde{\omega} \in H^0(\widetilde{C}, \Omega^1)$ 非零）在 $\log(\overline{J({\mathbb{Q}})})$ 上恒为零。于是对一切 $P \in C({\mathbb{Q}}) \subseteq C({\mathbb{Q}}_p) \cap \overline{J({\mathbb{Q}})}$，其 $p$-进 Abel 积分 $\int_{P_0}^P \omega = 0$。在每个剩留圆盘 $U_{\widetilde{Q}} = \{P \in C({\mathbb{Q}}_p) : \widetilde{P} = \widetilde{Q}\}$ 内，取局部参数 $t \in p{\mathbb{Z}}_p$，将 $\omega = f(t)\,\mathrm{d} t$ 逐项积分得幂级数 $F(t) = \int_0^t f(u)\,\mathrm{d} u$。设 $\widetilde{\omega}$ 在 $\widetilde{Q}$ 处的零点阶为 $m_{\widetilde{Q}}$；因 $p > 2g \ge m_{\widetilde{Q}} + 2$，由 Strassmann 零点定理（卷六·第 1 章非阿基米德分析）知 $F(t)$ 在 $p{\mathbb{Z}}_p$ 中至多有 $1 + m_{\widetilde{Q}}$ 个零点。对全部 $\widetilde{Q} \in \widetilde{C}({\mathbb{F}}_p)$ 求和，结合典范除子度数 $\sum_{\widetilde{Q}} m_{\widetilde{Q}} \le \deg(\operatorname{div}(\widetilde{\omega})) = 2g - 2$，立得 (14.10)。 $\blacksquare$
+**证明要点.** 考虑 $p$-进 Lie 群 $J({\mathbb{Q}}_p)$（$p$-进维数为 $g$）及其闭子群 $\overline{J({\mathbb{Q}})}$。因 $\operatorname{rank} J({\mathbb{Q}}) = r < g$，$\overline{J({\mathbb{Q}})}$ 的 $p$-进 Lie 维数至多为 $r \le g - 1$。通过 $p$-进对数映射 $\log : J({\mathbb{Q}}_p) \to \mathrm{Lie}(J_{{\mathbb{Q}}_p}) \cong H^0(C_{{\mathbb{Q}}_p}, \Omega^1)^\vee$，必存在非零正则 $1$-形式 $\omega \in H^0(C_{{\mathbb{Q}}_p}, \Omega^1)$（可规范化使其约化 $\widetilde{\omega} \in H^0(\widetilde{C}, \Omega^1)$ 非零）在 $\log(\overline{J({\mathbb{Q}})})$ 上恒为零。于是对一切 $P \in C({\mathbb{Q}}) \subseteq C({\mathbb{Q}}_p) \cap \overline{J({\mathbb{Q}})}$，其 $p$-进 Abel 积分 $\int_{P_0}^P \omega = 0$。在每个剩留圆盘 $U_{\widetilde{Q}} = \{P \in C({\mathbb{Q}}_p) : \widetilde{P} = \widetilde{Q}\}$ 内，取局部参数 $t \in p{\mathbb{Z}}_p$，将 $\omega = f(t)\,\mathrm{d} t$ 逐项积分得幂级数 $F(t) = \int_0^t f(u)\,\mathrm{d} u$。设 $\widetilde{\omega}$ 在 $\widetilde{Q}$ 处的零点阶为 $m_{\widetilde{Q}}$；因 $p > 2g \ge m_{\widetilde{Q}} + 2$，由 Strassmann 零点定理（卷六第 1 章非阿基米德分析）知 $F(t)$ 在 $p{\mathbb{Z}}_p$ 中至多有 $1 + m_{\widetilde{Q}}$ 个零点。对全部 $\widetilde{Q} \in \widetilde{C}({\mathbb{F}}_p)$ 求和，结合典范除子度数 $\sum_{\widetilde{Q}} m_{\widetilde{Q}} \le \deg(\operatorname{div}(\widetilde{\omega})) = 2g - 2$，立得 (14.10)。 $\blacksquare$
 
 #### 例 14.20（亏格 $2$ 曲线上的 Chabauty–Coleman 界）
 
@@ -350,7 +350,7 @@ Faltings 路线与 Vojta 路线皆具**无效性**（与第 9 章 Roth 定理同
 > 3. **将 Faltings/Vojta 定理当作可计算高度上界**：与第 9 章 Roth 定理一样，Mordell 猜想的两条经典证明均无法输出 $h(P) \le C_{\mathrm{eff}}(C)$ 的显式高度界；实际穷举认证高亏格曲线全部有理点须求助于 Chabauty–Coleman（$\operatorname{rank} < g$）或二次 Chabauty 等有效 $p$-进方法。
 > 4. **在 Nagell–Lutz 判别式中漏检整点是否为无限阶**：$x, y \in {\mathbb{Z}}$ 且 $y^2 \mid D$ 仅为挠点的**必要条件**，例如 $y^2 = x^3 - 2$ 上的 $(3, 5)$ 满足 $5^2 \nmid 108$ 虽被排除，但 $y^2 = x^3 + 17$ 上整点 $(-2, 3)$ 满足 $3^2 \mid 27\cdot 17^2$ 却是无限阶点（须验算至 $12$ 倍点或计算 $\widehat{h}(P) > 0$）。
 
-## 14.4 算法镜像：典范高度、挠点搜索与完全 2-下降
+## 14.4 算法实现：典范高度、挠点搜索与完全 2-下降
 
 ### Python (`fractions`/`decimal`)：Lutz–Nagell 挠点、Tate–Silverman 典范高度与完全 2-下降
 
@@ -491,7 +491,7 @@ print(f"Torsion(x3-43x+166)=7; h((3,5))={hP2:.12f}; Sel2(n=1)={len(sel1)}, Sel2(
 ```
 
 > [!NOTE] 多维视角与跨卷贯通：从丢番图高度到算术张量几何
-> 1. **与卷四及卷六前序章节的闭环**：卷四·第 6 章与第 8 章的群上同调与 Kummer 理论、第 12 章的线丛与 Riemann–Roch 为本章高度机器与 Selmer 群提供代数基础；本章完整补足第 3 章椭圆曲线的定量理论框架，以 Selmer 三次曲线对照第 8 章二次型 Hasse–Minkowski 定理，并将第 7 章 Siegel 引理与第 9 章 Roth 辅助多项式推演至 Vojta 曲线定理。
+> 1. **与卷四及卷六前序章节的闭环**：卷四第 6 章与第 8 章的群上同调与 Kummer 理论、第 12 章的线丛与 Riemann–Roch 为本章高度机器与 Selmer 群提供代数基础；本章完整补足第 3 章椭圆曲线的定量理论框架，以 Selmer 三次曲线对照第 8 章二次型 Hasse–Minkowski 定理，并将第 7 章 Siegel 引理与第 9 章 Roth 辅助多项式推演至 Vojta 曲线定理。
 > 2. **直通第 15 与第 19–20 章前沿**：本章的椭圆调节子 $R(E/K)$ 与 Tate–Shafarevich 群阶 $\#\mathrm{III}(E/K)$ 将在第 15 章精确进入 BSD 猜想首项公式与 Arakelov/Iwasawa 理论；而 Arakelov 无误差高度、Faltings 模高度与 Vojta 丢番图不等式将在第 19–20 章升格为算术张量几何与高维 Bombieri–Lang/Vojta 纲领的核心工具。
 
 ## 本章习题

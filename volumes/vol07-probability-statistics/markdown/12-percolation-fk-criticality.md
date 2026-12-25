@@ -7,7 +7,7 @@
 >
 > 1. **关联不等式与锋利相变**：建立单调耦合、Harris–FKG 正关联不等式与平方根技巧，完整证明 van den Berg–Kesten（BK）互斥发生不等式与 Margulis–Russo 微分公式，并经由边界连通和泛函 $\varphi_p(S)$ 给出任意维数 $d\ge 2$ 下 $p_T = p_c$、亚临界指数衰减与超临界平均场下界的极简自包含证明；
 > 2. **二维平面渗流的精确结构**：结合平面自对偶性、Burton–Keane 无穷团簇唯一性定理与 Russo–Seymour–Welsh（RSW）长方形穿越估计，完整证明 Kesten 定理 $p_c({\mathbb{Z}}^2) = 1/2$ 与临界无渗流 $\theta(1/2)=0$，进而经由离散全纯拟费米子可观测量阐明三角格位渗流 Cardy 穿越公式的共形不变性及经 $\mathrm{SLE}_6$ 导出的精确临界指数；
-> 3. **随机簇模型与高维平均场**：引入 Fortuin–Kasteleyn（FK）随机簇测度与 Edwards–Sokal 耦合，统一渗流、Ising 与 Potts 模型（衔接卷八·第 11–12 章），推导二维自对偶临界点 $p_c(q)=\frac{\sqrt{q}}{1+\sqrt{q}}$，刻画 $1\le q\le 4$ 连续相变与 $q>4$ 一级相变的二分机制，并概览高维 $d\ge 11$ 蕾丝展开与平均场临界行为。
+> 3. **随机簇模型与高维平均场**：引入 Fortuin–Kasteleyn（FK）随机簇测度与 Edwards–Sokal 耦合，统一渗流、Ising 与 Potts 模型（衔接卷八第 11–12 章），推导二维自对偶临界点 $p_c(q)=\frac{\sqrt{q}}{1+\sqrt{q}}$，刻画 $1\le q\le 4$ 连续相变与 $q>4$ 一级相变的二分机制，并概览高维 $d\ge 11$ 蕾丝展开与平均场临界行为。
 
 ## 12.1 关联不等式、锋利阈值与亚临界指数衰减
 
@@ -158,7 +158,7 @@ $$
   代入 (12.5) 即证 (12.6)。 $\blacksquare$
 
 > **注 12.6（锋利阈值、影响力与随机决策树不等式）**：
-  公式 (12.6) 揭示了**锋利阈值**（sharp threshold）现象的几何机理：只要递增事件在过渡区间内的期望关键边数 $\mathbb{E}_p[N_{\mathrm{piv}}(A)]\gg 1$，其概率便随 $p$ 急剧从接近 $0$ 跃升至接近 $1$。在离散 Fourier 分析中（衔接卷九·第 5 章），BKKKL 与 Talagrand 影响力不等式给出
+  公式 (12.6) 揭示了**锋利阈值**（sharp threshold）现象的几何机理：只要递增事件在过渡区间内的期望关键边数 $\mathbb{E}_p[N_{\mathrm{piv}}(A)]\gg 1$，其概率便随 $p$ 急剧从接近 $0$ 跃升至接近 $1$。在离散 Fourier 分析中（衔接卷九第 5 章），BKKKL 与 Talagrand 影响力不等式给出
 
 $$
 \operatorname{Var}_p(f) \le c(p)\sum_{e\in E}\frac{\operatorname{Cov}_p(f,\omega_e)}{\ln\bigl(1/\operatorname{Cov}_p(f,\omega_e)\bigr)},
@@ -426,7 +426,7 @@ $$
 
 ## 12.3 Fortuin–Kasteleyn 随机簇模型、Potts 耦合与高维临界行为
 
-Bernoulli 渗流是边状态完全独立的乘积测度；统计物理中更广泛的相变模型（如 Ising 与 $q$-态 Potts 自旋模型，见卷八·第 11–12 章）可通过**Fortuin–Kasteleyn（FK）随机簇模型**统一纳入相依键渗流框架。
+Bernoulli 渗流是边状态完全独立的乘积测度；统计物理中更广泛的相变模型（如 Ising 与 $q$-态 Potts 自旋模型，见卷八第 11–12 章）可通过**Fortuin–Kasteleyn（FK）随机簇模型**统一纳入相依键渗流框架。
 
 > [!NOTE] 定义 12.14（Fortuin–Kasteleyn（FK）随机簇测度）
 > 设 $G=(V,E)$ 为有限图（可带有指定边界子集 $\partial G\subseteq V$），参数 $p\in[0,1]$ 称为**边权**，$q > 0$ 称为**簇权**。对边界条件 $\xi\in\{0,1\}$（$\xi=0$ 表示**自由边界**，$\xi=1$ 表示将 $\partial G$ 上所有顶点粘合为单一顶点的**有线边界**），定义构型 $\omega\in\{0,1\}^E$ 的**随机簇测度**（random-cluster measure）为
@@ -483,7 +483,7 @@ $$
   (3) 条件于 $\omega$：若 $x\leftrightarrow y$ 则 $\sigma_x=\sigma_y$ 必发生；若 $x\not\leftrightarrow y$ 则两团簇颜色独立均匀抽取，同色概率为 $1/q$。取期望得 $\pi_{G,\beta,q}(\sigma_x=\sigma_y) = \phi_{G,p,q}^0(x\leftrightarrow y) + \frac{1}{q}\bigl(1-\phi_{G,p,q}^0(x\leftrightarrow y)\bigr)$，移项即证 (12.16)。 $\blacksquare$
 
 > **注 12.16（与 Ising 模型常规逆温标度的换算）**：
-  对于卷八·第 12 章中采用 $\tau_u\in\{\pm 1\}$、Hamilton 量 $-\sum_{\{u,v\}}\tau_u\tau_v$ 的 Ising 模型，因 $\tau_u\tau_v = 2\mathbf{1}_{\{\tau_u=\tau_v\}}-1$，对应关系为 $\beta = 2\beta_{\mathrm{Ising}}$，即 $p = 1 - e^{-2\beta_{\mathrm{Ising}}}$；且由 (12.16) 直接得两点关联 $\mathbb{E}[\tau_x\tau_y] = \phi_{G,p,2}^0(x\leftrightarrow y)$，自发磁化强度恰好等于有线渗流概率 $\theta(p,2) \coloneqq \phi_{p,2}^1(0\leftrightarrow\infty)$。
+  对于卷八第 12 章中采用 $\tau_u\in\{\pm 1\}$、Hamilton 量 $-\sum_{\{u,v\}}\tau_u\tau_v$ 的 Ising 模型，因 $\tau_u\tau_v = 2\mathbf{1}_{\{\tau_u=\tau_v\}}-1$，对应关系为 $\beta = 2\beta_{\mathrm{Ising}}$，即 $p = 1 - e^{-2\beta_{\mathrm{Ising}}}$；且由 (12.16) 直接得两点关联 $\mathbb{E}[\tau_x\tau_y] = \phi_{G,p,2}^0(x\leftrightarrow y)$，自发磁化强度恰好等于有线渗流概率 $\theta(p,2) \coloneqq \phi_{p,2}^1(0\leftrightarrow\infty)$。
 
 在二维方格 ${\mathbb{Z}}^2$ 上，平面自对偶性自然推广到任意簇权 $q \ge 1$，不仅给出精确临界点公式，而且揭示出 $q = 4$ 处连续相变与一级相变的尖锐分野。
 
@@ -517,7 +517,7 @@ $$
 
   证明 $p_c(q) = p_{\mathrm{sd}}(q)$ 与全维锋利性的关键在于克服相依性：在一般 $q\ge 1$ 下 BK 不等式失效，但将 OSSS 随机决策树不等式 (12.7) 推广至单调测度 $\phi_{p,q}^\xi$ 后，沿随机半径 $k\in\{1,\dots,n\}$ 探索与 $\partial\Lambda_k$ 相交的团簇，仍导出微分不等式 $\theta_n'(p,q) \ge c\frac{n}{S_n}\theta_n(1-\theta_n)$（$S_n=\sum_{k=0}^{n-1}\theta_k$），从而确立全维 $d\ge 2$ 的亚临界指数衰减；在二维结合相依 RSW 重正化即可排除自对偶点以外的临界区间，锁定 (12.17)。
 
-  关于 $q_c(2)=4$ 二分：先对带自由边界条件的矩形穿越概率作尺度重正化，建立一般性二分——临界点要么满足多项式混合性与强 RSW（连续相变），要么自由边界连通概率呈指数衰减 $\tau(q)>0$（一级相变）。再分两侧裁决：(a) 当 $1\le q\le 4$ 时，FK 模型的拟费米子可观测量仍满足离散围道积分归零，由此导出 $\phi_{p_c,q}^0(0\leftrightarrow\partial\Lambda_n)$ 至多按多项式衰减，排除指数衰减分支，确证连续相变；(b) 当 $q > 4$ 时，经由与**六顶点模型**（six-vertex model）的精确映射，利用传递矩阵与 Bethe 拟设（衔接卷八·第 3 章）解析计算 Perron–Frobenius 特征值比值，严格证得逆关联长度 $\tau(q) > 0$，确证一级相变。 $\blacksquare$
+  关于 $q_c(2)=4$ 二分：先对带自由边界条件的矩形穿越概率作尺度重正化，建立一般性二分——临界点要么满足多项式混合性与强 RSW（连续相变），要么自由边界连通概率呈指数衰减 $\tau(q)>0$（一级相变）。再分两侧裁决：(a) 当 $1\le q\le 4$ 时，FK 模型的拟费米子可观测量仍满足离散围道积分归零，由此导出 $\phi_{p_c,q}^0(0\leftrightarrow\partial\Lambda_n)$ 至多按多项式衰减，排除指数衰减分支，确证连续相变；(b) 当 $q > 4$ 时，经由与**六顶点模型**（six-vertex model）的精确映射，利用传递矩阵与 Bethe 拟设（衔接卷八第 3 章）解析计算 Perron–Frobenius 特征值比值，严格证得逆关联长度 $\tau(q) > 0$，确证一级相变。 $\blacksquare$
 
 #### 例 12.18（弱一级相变警示：$q=5$ 的巨观关联长度）
 
@@ -565,7 +565,7 @@ $$
 > 2. **混淆团簇数密度指数 $\tau$ 与原点团簇尾指数 $1/\delta$**：遍历网格内所有连通分支并统计尺寸频数时，每个尺寸为 $s$ 的团簇仅计数一次，服从 $n_s\propto s^{-\tau}$（二维 $\tau=187/91\approx 2.055$，故互补累积分布按 $s^{-(\tau-1)} = s^{-96/91}$ 衰减）；而随机抽样一个顶点记录其所属团簇尺寸时，尺寸为 $s$ 的团簇被抽中的概率按 $s$ 加权，其尾概率按 $s^{-1/\delta} = s^{-5/91}\approx s^{-0.055}$ 极慢衰减。
 > 3. **以小网格数值模拟误判 $q=5$ 的相变阶数**：如例 12.18 所示，一级相变并不保证在任意小网格上出现剧烈跳变——当系统尺寸 $L\ll \xi(p_c,q)$ 时，有限尺度涨落会完全掩盖相共存的双峰结构。
 
-## 12.4 数值镜像：键渗流锋利跃迁、Cardy 公式与临界幂律验证
+## 12.4 数值实验：键渗流锋利跃迁、Cardy 公式与临界幂律验证
 
 本节以自包含 Python（NumPy 与 SciPy 连通分支 / 快速并查集，固定随机种子）从三个维度直接验证本章核心理论：
 
@@ -715,9 +715,9 @@ Crit tau: est=2.084 (exact=2.055)
 > [!NOTE] 多维视角与跨卷贯通：渗流、格点统计力学、共形几何与离散分析的枢纽
 > 渗流与随机簇理论在整套十卷本体系中承前启后、横向联通四个分支：
 >
-> 1. **统计物理与场论接口**：经由命题 12.15 的 Edwards–Sokal 耦合，本章将卷八·第 11–12 章中的 Gibbs/DLR 测度、Ising/Potts 自发磁化与相变阶数转化为纯粹的随机连通几何问题；六顶点传递矩阵与 Bethe 拟设回调卷八·第 3 章量子可积系统，而临界标度极限的共形对称性呼应卷八·第 15 章二维共形场论。
+> 1. **统计物理与场论接口**：经由命题 12.15 的 Edwards–Sokal 耦合，本章将卷八第 11–12 章中的 Gibbs/DLR 测度、Ising/Potts 自发磁化与相变阶数转化为纯粹的随机连通几何问题；六顶点传递矩阵与 Bethe 拟设回调卷八第 3 章量子可积系统，而临界标度极限的共形对称性呼应卷八第 15 章二维共形场论。
 > 2. **随机几何与连续标度极限接口**：Smirnov 定理及探索界面收敛直接开启本卷第 13 章的 Schramm–Loewner 演化（$\mathrm{SLE}_6$ 与 Ising 的 $\mathrm{SLE}_3 / \mathrm{SLE}_{16/3}$）、高斯自由场与 Liouville 量子引力；同时 $q\to 0^+$ 的均匀生成树极限与第 10 章行列式点过程直接接轨，而树上临界行为与 Swendsen–Wang 混合时间回调第 8 章分枝过程与 Markov 链。
-> 3. **组合与离散分析接口**：Margulis–Russo 微分公式、BKKKL 影响力界与 OSSS 决策树不等式是卷九·第 4–5 章概率方法、随机图锋利阈值与布尔函数 Fourier 分析的核心工具，将在噪声敏感性分析中持续发挥作用。
+> 3. **组合与离散分析接口**：Margulis–Russo 微分公式、BKKKL 影响力界与 OSSS 决策树不等式是卷九第 4–5 章概率方法、随机图锋利阈值与布尔函数 Fourier 分析的核心工具，将在噪声敏感性分析中持续发挥作用。
 
 ## 本章习题
 

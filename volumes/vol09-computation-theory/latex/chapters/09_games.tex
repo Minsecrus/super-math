@@ -50,7 +50,7 @@
 再考察虚拟外部节点 $v_{\mathrm{out}}$ 的度数，即大三角形边界上的 $\{1,2\}$-门边总数。在边界 $v_1 v_3$ 与 $v_2 v_3$ 上不含 $\{1,2\}$-边；在底边 $v_1 v_2$ 上，顶点序列起于色 $1$、终于色 $2$，每经过一条 $\{1,2\}$-边颜色恰在 $1$ 与 $2$ 间切换一次，因此底边上 $\{1,2\}$-门边数必为奇数，即 $\deg(v_{\mathrm{out}})$ 为奇数。由握手引理，全体节点的度数和为偶数，而奇度节点恰为 $v_{\mathrm{out}}$ 与全部全色小三角形，故全色小三角形的个数必为奇数。
 \end{proof}
 
-对维数 $d$ 归纳即得一般 $d$-维 Sperner 引理；令网格直径趋于 $0$ 并利用紧致性即推出卷五·第~1、3、9、10 章（及卷一·第~3 章）的 Brouwer 不动点定理：紧凸集 $K\subset\R^d$ 到自身的连续映射必有不动点。由此立证 Nash 均衡存在性。
+对维数 $d$ 归纳即得一般 $d$-维 Sperner 引理；令网格直径趋于 $0$ 并利用紧致性即推出卷五第~1、3、9、10 章（及卷一第~3 章）的 Brouwer 不动点定理：紧凸集 $K\subset\R^d$ 到自身的连续映射必有不动点。由此立证 Nash 均衡存在性。
 
 \begin{theorem}[Nash 均衡存在性定理]\label{thm:ch9-nash-exist}
 任意有限 $n$ 人策略博弈至少存在一个混合 Nash 均衡。
@@ -135,7 +135,7 @@
 因 $A$ 有限，$\Phi$ 必在某 $s^*$ 处取全局最小值；任何单方偏离都无法降低 $\Phi$，从而无法降低个人代价，$s^*$ 即为纯 Nash 均衡。
 \end{proof}
 
-与求解混合 Nash 均衡的 $\cPPAD$ 困难形成鲜明对比，粗相关均衡可以通过简单的分布式在线学习快速逼近（其基于 Bregman 散度的镜像下降异路证法另见卷十·第~12 章）。
+与求解混合 Nash 均衡的 $\cPPAD$ 困难形成鲜明对比，粗相关均衡可以通过简单的分布式在线学习快速逼近（其基于 Bregman 散度的镜像下降异路证法另见卷十第~12 章）。
 
 \begin{theorem}[乘法权重无悔学习收敛至粗相关均衡]\label{thm:ch9-mwu-cce}\idxtarget{idx:ch9-empirical-joint-distribution}\idxtarget{idx:ch9-games}
 在有限代价博弈的 $T$ 轮重复博弈中，设每轮代价归一化至 $[0,1]$。若参与者 $i$（纯策略数 $m_i=|A_i|\ge 2$；$m_i=1$ 时遗憾恒为 $0$）运行\term{乘法权重更新}（MWU）：初置 $w_a^{(1)}=1$，第 $t$ 轮采用混合策略 $p_{i,a}^{(t)}=w_a^{(t)}/\sum_b w_b^{(t)}$，观测各行动相对其余参与者当前混合策略的期望损失 $\ell_a^{(t)}\coloneqq c_i(a,p_{-i}^{(t)})=\E_{a_{-i}\sim\prod_{j\neq i}p_j^{(t)}}[c_i(a,a_{-i})]\in[0,1]$ 后按 $w_a^{(t+1)}=w_a^{(t)} e^{-\eta\ell_a^{(t)}}$ 更新（取 $\eta=\sqrt{2\ln m_i/T}$），则：
@@ -375,7 +375,7 @@ VCG 与 Myerson 机制高度依赖准线性货币转移；一旦取消货币转�
 \end{theorem}
 
 \begin{proof}
-(1) 考察线性规划 $\text{(P)}\ \min_{x\in\R^N} x(N)$，约束条件为 $x(S)\ge v(S)$（$\forall \emptyset\neq S\subseteq N$）。显然 (P) 可行且目标值有下界（$\ge v(N)$），且 $\mathrm{Core}(N,v)\neq\emptyset$ 当且仅当 (P) 的最优值恰好等于 $v(N)$（因满足 $x(S)\ge v(S)$ 且 $x(N)\le v(N)$ 即迫使 $x(N)=v(N)$）。写出 (P) 的线性规划对偶（卷十·第~11 章）：
+(1) 考察线性规划 $\text{(P)}\ \min_{x\in\R^N} x(N)$，约束条件为 $x(S)\ge v(S)$（$\forall \emptyset\neq S\subseteq N$）。显然 (P) 可行且目标值有下界（$\ge v(N)$），且 $\mathrm{Core}(N,v)\neq\emptyset$ 当且仅当 (P) 的最优值恰好等于 $v(N)$（因满足 $x(S)\ge v(S)$ 且 $x(N)\le v(N)$ 即迫使 $x(N)=v(N)$）。写出 (P) 的线性规划对偶（卷十第~11 章）：
 \[
   \text{(D)}\quad \max_{\delta\ge 0} \sum_{\emptyset\neq S\subseteq N} \delta_S v(S)
   \quad\text{s.t.}\quad
@@ -424,7 +424,7 @@ VCG 与 Myerson 机制高度依赖准线性货币转移；一旦取消货币转�
 \textbf{第三步：构造永不终止的公平执行}。从双价初始配置 $C_0$ 出发，将全部在途消息与进程轮询组织为先进先出队列。每轮取出队首事件 $e$，调用第二步执行有限步 $\sigma$ 后投递 $e$，使新配置仍保持双价。由此构造的无穷执行中零个进程崩溃、每条在途消息都在有限步内送达，是完全合法的公平容许执行，但系统永久停留在双价态，永远无法作出决定，与终止性矛盾。
 \end{proof}
 
-面对 FLP 壁垒，现实分布式协议通过引入随机化（Ben-Or 等概率终止协议）或部分同步假设（存在未知全局稳定时间 GST 后消息有界送达，如 Raft、PBFT 与 HotStuff）绕开不可能性。然而，一旦允许至多 $f$ 个节点呈现任意恶意行为（\term{拜占庭故障}），即便在部分同步模型下仍存在严格的节点数阈值。
+面对 FLP 壁垒，现实分布式协议通过引入随机化（Ben-Or 等概率终止协议）或部分同步假设（存在未知全局稳定时间 GST 后消息有界送达，如 Raft、PBFT 与 HotStuff）绕开不可能性。然而一旦允许至多 $f$ 个节点呈现任意恶意行为（\term{拜占庭故障}），即便在部分同步模型下仍存在严格的节点数阈值。
 
 \begin{theorem}[拜占庭容错共识的 $n\ge 3f+1$ 下界与法定人数交集]\label{thm:ch9-bft}\idxtarget{idx:ch9-byzantine-fault-tolerance}
 在部分同步（或异步）网络中容忍至多 $f\ge 1$ 个拜占庭故障节点的共识协议：
@@ -498,7 +498,7 @@ VCG 与 Myerson 机制高度依赖准线性货币转移；一旦取消货币转�
 
 (3) 对确定性 $g$，直接对原像 $g^{-1}(S)$ 应用 \eqref{eq:ch9-dp}；随机化 $g$ 视为确定性映射的凸组合，线性叠加不等式即得。
 
-(4) 记第 $j$ 步的隐私损失 $L_j\coloneqq\ln\frac{\Prob[\mathcal{M}_j(D)=y_j\mid y_{<j}]}{\Prob[\mathcal{M}_j(D')=y_j\mid y_{<j}]}$：在纯 $\varepsilon$-DP 情形下 $|L_j|\le\varepsilon$ 且由 KL 散度非负与对称性有 $\E[L_j\mid y_{<j}]\le \varepsilon(e^\varepsilon-1)$；于是 $\sum_{j=1}^k(L_j-\E[L_j\mid y_{<j}])$ 构成条件取值区间长度不超过 $2\varepsilon$ 的鞅差之和，应用 Azuma--Hoeffding 集中不等式（卷七·第~4 章）立得 \eqref{eq:ch9-adv-comp}（一般 $\delta>0$ 情形借最大耦合剥离概率 $k\delta$ 的失败事件）。
+(4) 记第 $j$ 步的隐私损失 $L_j\coloneqq\ln\frac{\Prob[\mathcal{M}_j(D)=y_j\mid y_{<j}]}{\Prob[\mathcal{M}_j(D')=y_j\mid y_{<j}]}$：在纯 $\varepsilon$-DP 情形下 $|L_j|\le\varepsilon$ 且由 KL 散度非负与对称性有 $\E[L_j\mid y_{<j}]\le \varepsilon(e^\varepsilon-1)$；于是 $\sum_{j=1}^k(L_j-\E[L_j\mid y_{<j}])$ 构成条件取值区间长度不超过 $2\varepsilon$ 的鞅差之和，应用 Azuma--Hoeffding 集中不等式（卷七第~4 章）立得 \eqref{eq:ch9-adv-comp}（一般 $\delta>0$ 情形借最大耦合剥离概率 $k\delta$ 的失败事件）。
 \end{proof}
 
 \begin{remark}[R\'enyi 差分隐私（RDP）与重构下界直觉]\label{rem:ch9-rdp-reconstruction}
@@ -513,7 +513,7 @@ VCG 与 Myerson 机制高度依赖准线性货币转移；一旦取消货币转�
 \end{pitfall}
 
 % ----------------------------------------------------------------------------
-\section{算法镜像：Python 机制设计、Braess 路由与无悔博弈实验}\label{sec:ch9-code-mirror}
+\section{算法实现：Python 机制设计、Braess 路由与无悔博弈实验}\label{sec:ch9-code-mirror}
 % ----------------------------------------------------------------------------
 
 本节用 Python 与 NumPy 在同一自包含脚本中验证本章四大核心定理：(1) 含两件物品、三名买家的 VCG 组合拍卖与 Clarke 外部性定价，并穷举虚报检验 DSIC；(2) $2$ 名独立同分布 $U[0,1]$ 买家的 Myerson 最优保留价 $r^*=0.5$ 收益提升（对比精确解析值 $1/3$ 与 $5/12$）；(3)Braess 路网加边前后的 Wardrop 均衡求解与耗时恶化；(4) 非对称 $3\times 3$ 博弈上双方运行 MWU 无悔学习 $T=4000$ 轮后外部遗憾与经验联合分布 CCE 误差实测。
@@ -640,9 +640,9 @@ MWU T=4000: eps1=0.0049 eps2=0.0072 bnd=0.0234
 \begin{masterbox}[多维视角与跨卷贯通：从拓扑不动点到优化对偶与容错边界]
 本章将博弈、经济与分布式系统纳入同一套严谨数学工具之中：
 \begin{enumerate}
-  \item \textbf{拓扑与复杂度接口}：Sperner 奇偶性引理连接卷五·第~1、3、9、10 章（及卷一·第~3 章）的 Brouwer 不动点定理与本章（注~\ref{rem:ch9-ppad}）的搜索复杂度类 $\cPPAD$（与第~11 章经典复杂度谱系相呼应），解释了“存在性由奇偶性保证、精确计算却指数困难”的深层分离。
-  \item \textbf{在线学习与近似接口}：MWU 无悔学习是卷十·第~12 章在线凸优化与镜像下降的离散特例；它与 $(\lambda,\mu)$-平滑性相结合，将第~8 章的静态最坏分析推广为分布式自私动态的全局效率保证。
-  \item \textbf{组合与逻辑接口}：Gale--Shapley 稳定匹配与第~7 章二分图匹配、第~8 章拟阵增广共享偏序格结构；而 FLP 异步双价论证与拜占庭裂脑构造，本质上是通过不可区分性（indistinguishability）构造对抗模型，与卷二·第~1 章的模型论及第~18 章密码协议不可区分性一脉相承。
+  \item \textbf{拓扑与复杂度接口}：Sperner 奇偶性引理连接卷五第~1、3、9、10 章（及卷一第~3 章）的 Brouwer 不动点定理与本章（注~\ref{rem:ch9-ppad}）的搜索复杂度类 $\cPPAD$（与第~11 章经典复杂度谱系相呼应），解释了“存在性由奇偶性保证、精确计算却指数困难”的深层分离。
+  \item \textbf{在线学习与近似接口}：MWU 无悔学习是卷十第~12 章在线凸优化与镜像下降的离散特例；它与 $(\lambda,\mu)$-平滑性相结合，将第~8 章的静态最坏分析推广为分布式自私动态的全局效率保证。
+  \item \textbf{组合与逻辑接口}：Gale--Shapley 稳定匹配与第~7 章二分图匹配、第~8 章拟阵增广共享偏序格结构；而 FLP 异步双价论证与拜占庭裂脑构造，本质上是通过不可区分性（indistinguishability）构造对抗模型，与卷二第~1 章的模型论及第~18 章密码协议不可区分性一脉相承。
 \end{enumerate}
 \end{masterbox}
 

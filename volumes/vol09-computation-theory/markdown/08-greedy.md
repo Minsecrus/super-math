@@ -188,7 +188,7 @@ $$
 > - **色多项式**：$G$ 的合法 $k$-着色数满足 $P_G(k) = (-1)^{|V|-c(G)} k^{c(G)}\,T_G(1-k,0)$。
 > - **全端网络可靠度**：连通图 $G$ 中每条边独立以概率 $p\in(0,1)$ 存活，剩余子图仍连通的概率为 $R_G(p)=p^{|V|-1}(1-p)^{|E|-|V|+1}\,T_G\bigl(1,(1-p)^{-1}\bigr)$。
 
-**证明.** 将 (8.3) 按 $e\notin A$ 与 $e\in A$ 拆成两项。当 $e$ 既非桥也非环时，$r(E\setminus\{e\})=r(E)$ 且 $r(\{e\})=1$：对 $A\subseteq E\setminus\{e\}$，首项精确等于 $T_{M\setminus e}(x,y)$；对 $A=B\cup\{e\}$（$B\subseteq E\setminus\{e\}$），有 $r(E)-r(B\cup\{e\})=r_{M/e}(E\setminus\{e\})-r_{M/e}(B)$ 且 $|A|-r(A)=|B|-r_{M/e}(B)$，故次项精确等于 $T_{M/e}(x,y)$。若 $e$ 为桥，则对所有 $B\subseteq E\setminus\{e\}$ 有 $r(B\cup\{e\})=r(B)+1$，两项合并提取因子 $(x-1)+1=x$；若 $e$ 为环，则 $r(B\cup\{e\})=r(B)$，合并提取因子 $1+(y-1)=y$。对偶性直接由 $A\mapsto E\setminus A$ 代换检验。图拟阵各项特化只需把具体 $(x,y)$ 代入 (8.3)（例如 $(1,1)$ 处仅 $r(A)=r(E)$ 且 $|A|=r(A)$ 的基留存；色多项式对删边与缩边满足 $P_G(k)=P_{G\setminus e}(k)-P_{G/e}(k)$，由归纳即证；可靠度将每连通生成子图 $A$ 按 $p^{|A|}(1-p)^{|E|-|A|}$ 整理立得）。（在双曲线 $(x-1)(y-1)=q$ 上，Tutte 多项式等价于统计物理 $q$-态 Potts 模型配分函数，亦与卷五·第 13 章交替链环的 Jones 多项式直接相通。） $\blacksquare$
+**证明.** 将 (8.3) 按 $e\notin A$ 与 $e\in A$ 拆成两项。当 $e$ 既非桥也非环时，$r(E\setminus\{e\})=r(E)$ 且 $r(\{e\})=1$：对 $A\subseteq E\setminus\{e\}$，首项精确等于 $T_{M\setminus e}(x,y)$；对 $A=B\cup\{e\}$（$B\subseteq E\setminus\{e\}$），有 $r(E)-r(B\cup\{e\})=r_{M/e}(E\setminus\{e\})-r_{M/e}(B)$ 且 $|A|-r(A)=|B|-r_{M/e}(B)$，故次项精确等于 $T_{M/e}(x,y)$。若 $e$ 为桥，则对所有 $B\subseteq E\setminus\{e\}$ 有 $r(B\cup\{e\})=r(B)+1$，两项合并提取因子 $(x-1)+1=x$；若 $e$ 为环，则 $r(B\cup\{e\})=r(B)$，合并提取因子 $1+(y-1)=y$。对偶性直接由 $A\mapsto E\setminus A$ 代换检验。图拟阵各项特化只需把具体 $(x,y)$ 代入 (8.3)（例如 $(1,1)$ 处仅 $r(A)=r(E)$ 且 $|A|=r(A)$ 的基留存；色多项式对删边与缩边满足 $P_G(k)=P_{G\setminus e}(k)-P_{G/e}(k)$，由归纳即证；可靠度将每连通生成子图 $A$ 按 $p^{|A|}(1-p)^{|E|-|A|}$ 整理立得）。（在双曲线 $(x-1)(y-1)=q$ 上，Tutte 多项式等价于统计物理 $q$-态 Potts 模型配分函数，亦与卷五第 13 章交替链环的 Jones 多项式直接相通。） $\blacksquare$
 
 ## 8.2 次模函数、Lov\'asz 延拓与 $(1-1/e)$ 贪心近似
 
@@ -540,7 +540,7 @@ $$
 > [!IMPORTANT] 定理 8.23（Bourgain 欧氏嵌入定理与 FRT 概率树嵌入定理）
 > 称有限度量空间之间的映射 $f:(X,d)\to (Y,d')$ 具有**畸变度**（distortion）$\alpha\ge 1$，若存在缩放常数 $s>0$ 使一切 $u,v\in X$ 满足 $s\cdot d(u,v)\le d'(f(u),f(v))\le \alpha s\cdot d(u,v)$。设 $|X|=n$。
 >
-> 1. **Bourgain 欧氏嵌入定理**：任意 $n$ 点有限度量空间 $(X,d)$ 均可嵌入欧氏空间 $\ell_2^{O(\log^2 n)}$（结合卷七·第 4 章 Johnson–Lindenstrauss 降维可进一步压至 $O(\log n)$ 维），畸变度不超过 $O(\log n)$。该阶数不可改进：第 6 章常数度扩图的最短路径度量嵌入 $\ell_2$ 的畸变度下界为 $\Omega(\log n)$。
+> 1. **Bourgain 欧氏嵌入定理**：任意 $n$ 点有限度量空间 $(X,d)$ 均可嵌入欧氏空间 $\ell_2^{O(\log^2 n)}$（结合卷七第 4 章 Johnson–Lindenstrauss 降维可进一步压至 $O(\log n)$ 维），畸变度不超过 $O(\log n)$。该阶数不可改进：第 6 章常数度扩图的最短路径度量嵌入 $\ell_2$ 的畸变度下界为 $\Omega(\log n)$。
 > 2. **FRT（Fakcharoenphol–Rao–Talwar）概率树嵌入定理**：任意 $n$ 点有限度量空间 $(X,d)$ 上都存在一个关于**占优树度量**（dominating tree metric，即满足 $d_T(u,v)\ge d(u,v)$ 对一切 $u,v\in X$ 成立的带权树 $T$）的概率分布 $\mathcal{D}$，使得对任意两点 $u,v\in X$ 成立期望畸变界
 >
 > $$
@@ -553,7 +553,7 @@ $$
 
 FRT 嵌入立即将大量树度量上的高效算法（例如把定理 8.21(2) 的树上双覆盖算法与 FRT 结合，或求解多商品割、无感知路由与买整散网络设计）自动推广为一般度量空间上的 $O(\log n)$-近似或随机竞争算法。
 
-最后考察**数据流与草图算法**（streaming and sketching algorithms）：面对依次到达的海量更新流，维护有界整数频率向量 $f\in{\mathbb{Z}}^n$，初始为 $f=0$，第 $t$ 步执行更新 $f_{i_t}\leftarrow f_{i_t}+\Delta_t$（$\Delta_t\in{\mathbb{Z}}$），并假定累计更新规模满足 $\sum_t |\Delta_t|\le\operatorname{poly}(n)$，从而任意中间计数值均可以 $O(\log n)$ 比特精确存储；其中允许正负增删的流称为**增删流**（turnstile 流），而全部更新满足 $\Delta_t\ge 0$、元素只增不删的流称为**仅插入流**（insertion-only 流）。目标是在 $O(\operatorname{polylog} n)$ 比特空间内近似计算核心统计量，与卷七·第 4 章的 Count-Sketch 直接衔接。
+最后考察**数据流与草图算法**（streaming and sketching algorithms）：面对依次到达的海量更新流，维护有界整数频率向量 $f\in{\mathbb{Z}}^n$，初始为 $f=0$，第 $t$ 步执行更新 $f_{i_t}\leftarrow f_{i_t}+\Delta_t$（$\Delta_t\in{\mathbb{Z}}$），并假定累计更新规模满足 $\sum_t |\Delta_t|\le\operatorname{poly}(n)$，从而任意中间计数值均可以 $O(\log n)$ 比特精确存储；其中允许正负增删的流称为**增删流**（turnstile 流），而全部更新满足 $\Delta_t\ge 0$、元素只增不删的流称为**仅插入流**（insertion-only 流）。目标是在 $O(\operatorname{polylog} n)$ 比特空间内近似计算核心统计量，与卷七第 4 章的 Count-Sketch 直接衔接。
 
 > [!IMPORTANT] 定理 8.24（三大核心流式草图：AMS $F_2$、Flajolet–Martin/HyperLogLog 与 Count-Min 草图）
 > 设流式有界整数频率向量 $f=(f_1,\dots,f_n)\in{\mathbb{Z}}^n$ 满足累计更新规模 $\sum_t|\Delta_t|\le\operatorname{poly}(n)$，记第 $k$ 阶频率矩 $F_k\coloneqq\sum_{i:f_i\neq 0}|f_i|^k$，特别地 $F_0=|\mathrm{supp}(f)|$ 为不同元素数，$F_1=\|f\|_1$，$F_2=\|f\|_2^2$。
@@ -585,13 +585,13 @@ $$
 
 对 $t=\lceil 8/\varepsilon^2\rceil$ 份独立副本取平均使方差降至 $\le \frac{1}{4}\varepsilon^2 F_2^2$，由 Chebyshev 不等式单组误差超 $\varepsilon F_2$ 概率至多 $1/4$；再取 $r=O(\log(1/\delta))$ 组中位数并用 Chernoff 界即将失败概率压至 $\le\delta$。
 
-(3) 因全部 $f_j\ge 0$，每行计数 $C[r,h_r(i)] = f_i + \sum_{j\neq i} f_j\mathbf{1}_{h_r(j)=h_r(i)}\ge f_i$，故 $\hat{f}_i\ge f_i$ 恒成立。记第 $r$ 行碰撞误差 $E_r\coloneqq C[r,h_r(i)]-f_i\ge 0$。由两两独立性 $\mathbb{P}[h_r(j)=h_r(i)]=1/w$，有 $\mathbb{E}[E_r]=\frac{1}{w}\sum_{j\neq i} f_j \le \frac{\|f\|_1}{w}\le \frac{\varepsilon}{e}\|f\|_1$。由 Markov 不等式，$\mathbb{P}[E_r > \varepsilon\|f\|_1] \le \frac{\mathbb{E}[E_r]}{\varepsilon\|f\|_1} \le e^{-1}$。各行独立，故 $\mathbb{P}[\hat{f}_i > f_i+\varepsilon\|f\|_1] = \prod_{r=1}^d \mathbb{P}[E_r>\varepsilon\|f\|_1] \le e^{-d}\le \delta$。（若允许负向删除更新，只需像卷七·第 4 章的 Count-Sketch 那样为每行引入独立随机符号 $\sigma_r(i)\in\{\pm 1\}$ 并以中位数代替最小值，即可将误差界收紧为更强的 $\ell_2$ 尾项误差 $\varepsilon\|f_{\mathrm{tail}}\|_2$。） $\blacksquare$
+(3) 因全部 $f_j\ge 0$，每行计数 $C[r,h_r(i)] = f_i + \sum_{j\neq i} f_j\mathbf{1}_{h_r(j)=h_r(i)}\ge f_i$，故 $\hat{f}_i\ge f_i$ 恒成立。记第 $r$ 行碰撞误差 $E_r\coloneqq C[r,h_r(i)]-f_i\ge 0$。由两两独立性 $\mathbb{P}[h_r(j)=h_r(i)]=1/w$，有 $\mathbb{E}[E_r]=\frac{1}{w}\sum_{j\neq i} f_j \le \frac{\|f\|_1}{w}\le \frac{\varepsilon}{e}\|f\|_1$。由 Markov 不等式，$\mathbb{P}[E_r > \varepsilon\|f\|_1] \le \frac{\mathbb{E}[E_r]}{\varepsilon\|f\|_1} \le e^{-1}$。各行独立，故 $\mathbb{P}[\hat{f}_i > f_i+\varepsilon\|f\|_1] = \prod_{r=1}^d \mathbb{P}[E_r>\varepsilon\|f\|_1] \le e^{-d}\le \delta$。（若允许负向删除更新，只需像卷七第 4 章的 Count-Sketch 那样为每行引入独立随机符号 $\sigma_r(i)\in\{\pm 1\}$ 并以中位数代替最小值，即可将误差界收紧为更强的 $\ell_2$ 尾项误差 $\varepsilon\|f_{\mathrm{tail}}\|_2$。） $\blacksquare$
 
 > [!WARNING] 拟阵交与在线随机化的两类常见误区
 > 1. **误将拟阵交当作拟阵而直接套用贪心**：单个图拟阵或划分拟阵上贪心精确最优，但二者的交集一般丧失增广公理（如例 8.4 的三边路径匹配，以及第 8.4 节中顺序贪心卡在 $4$ 条边的彩虹森林）。必须引入交换有向图中的最短增广路才能恢复全局最优性。
 > 2. **混淆盲对手与自适应对手**：定理 8.20 的 $\frac{e}{e-1}$ 界以及随机分页的 $O(\ln k)$ 界仅对*盲对手*成立；若对手可实时观察算法的随机淘汰结果再发出下一请求（自适应在线对手），则随机分页无法突破确定性下界 $k$。
 
-## 8.4 算法镜像：Rust 拟阵交彩虹生成树与对偶截检验
+## 8.4 算法实现：Rust 拟阵交彩虹生成树与对偶截检验
 
 本节用零外部依赖的 Rust 2021 实现定理 8.6 的 Edmonds 拟阵交算法，求边着色无向图 $G=(V,E)$ 的最大彩虹森林（图拟阵 $M_1$ 与颜色划分拟阵 $M_2$ 之交），并同步输出无增广路时的对偶截 $U=E\setminus R$，逐项核验强对偶恒等式 $|I^*|=r_1(U)+r_2(E\setminus U)$，再以全子集暴力枚举交叉验证。程序同时测试两张 $6$ 顶点图：
 
@@ -799,8 +799,8 @@ CaseB: |I*|=4, greedy=4, brute=4
 > 本章将离散组合结构与连续几何方法紧密结合：
 >
 > 1. **代数与图论接口**：拟阵抽离了卷四向量空间线性无关与第 7 章图论无圈性的共同公理骨架；Edmonds 拟阵交定理将第 7 章的 König 定理与二分图增广路推广为任意两类独立性约束的统一对偶框架。
-> 2. **凸分析与优化接口**：Lov\'asz 延拓把离散次模性精确刻画为连续凸性，使得卷十·第 11–12 章的凸优化与次梯度工具可直接用于离散组合极小化；而最大割 SDP 松弛与随机超平面舍入则与卷十·第 11 章的半正定规划一脉相承。
-> 3. **难度理论与博弈接口**：UGC 通过第 14 章的 PCP 定理和第 5 章的布尔函数 Fourier 分析刻画了顶点覆盖与最大割的精确近似阈值；而在线竞争分析中的最坏序列标尺，将在第 9 章与卷十·第 12 章中进一步演化为面向固定最优专家的“无悔学习”标尺。
+> 2. **凸分析与优化接口**：Lov\'asz 延拓把离散次模性精确刻画为连续凸性，使得卷十第 11–12 章的凸优化与次梯度工具可直接用于离散组合极小化；而最大割 SDP 松弛与随机超平面舍入则与卷十第 11 章的半正定规划一脉相承。
+> 3. **难度理论与博弈接口**：UGC 通过第 14 章的 PCP 定理和第 5 章的布尔函数 Fourier 分析刻画了顶点覆盖与最大割的精确近似阈值；而在线竞争分析中的最坏序列标尺，将在第 9 章与卷十第 12 章中进一步演化为面向固定最优专家的“无悔学习”标尺。
 
 ## 本章习题
 

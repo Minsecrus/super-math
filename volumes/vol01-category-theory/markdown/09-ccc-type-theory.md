@@ -293,7 +293,7 @@ $$
 
 ——
 
-#### 代码与类型镜像：Curry–Howard 证明、指数律见证与不动点组合子
+#### Curry–Howard 证明、指数律见证与不动点组合子
 
 在 Haskell 与 TypeScript 中，定理 9.4 的代数指数律与直觉主义逻辑重言式均可直接实现为程序见证，而 Lawvere 证明则对应严格求值下的不动点 $Z$-组合子：
 
@@ -375,7 +375,7 @@ const fact = Z<number, number>((rec) => (n) => (n <= 1 ? 1 : n * rec(n - 1)));
 
 > [!WARNING] 编程语言的 $\bot$ 漏洞与“内化 Hom”的误判
 > 1. **为什么 Haskell 与 TypeScript 不是可靠的定理证明器？**Haskell 的 `fix id :: a` 或 TypeScript 的 `const loop = (): never => loop()` 能够为*任何*类型（包括空类型 `Void`/`never`）提供“居民”，从而在逻辑上对应“证明了假命题 $\bot$”，导致系统不一致。只有禁绝无界递归、保证所有程序皆强规范化（停机）的类型系统（如简单类型 $\lambda$-演算、System F，以及带停机检查的 Agda/Coq/Lean），其 Curry–Howard 对应才构成可靠的数学证明系统。
-> 2. **切勿仅凭“能不能给 $\operatorname{Hom}(A,B)$ 赋予同种结构”判断是否 CCC**：在 $\mathbf{Vect}_k$ 中 $\operatorname{Hom}(V,W)$ 明明天然是向量空间，但 $\mathbf{Vect}_k$ 却*不是* CCC（因为直和不对空余积吸收）；相反，在有向多重图范畴 $\mathbf{Grph}$ 与一般预层范畴 $\widehat{\mathcal{A}}$ 中，指数对象 $Z^Y$ 的底层元素*并非* $\operatorname{Hom}(Y, Z)$，它们却都是真正的 CCC。检验 CCC 的充要标准始终是伴随 $(- \times A) \dashv (-)^A$。
+> 2. **切勿仅凭“能不能给 $\operatorname{Hom}(A,B)$ 赋予同种结构”判断是否 CCC**：在 $\mathbf{Vect}_k$ 中 $\operatorname{Hom}(V,W)$ 明明天然是向量空间，但 $\mathbf{Vect}_k$ *不是* CCC（因为直和不对空余积吸收）；相反，在有向多重图范畴 $\mathbf{Grph}$ 与一般预层范畴 $\widehat{\mathcal{A}}$ 中，指数对象 $Z^Y$ 的底层元素*并非* $\operatorname{Hom}(Y, Z)$，它们却都是真正的 CCC。检验 CCC 的充要标准始终是伴随 $(- \times A) \dashv (-)^A$。
 
 > [!NOTE] 笛卡尔闭范畴的三重视角
 > **形式语法与指称语义视角**从演绎系统的范畴化出发，严格建立内部 Hom 函子、指数律、简单类型 $\lambda$-演算及 Lambek 等价定理，以 $x^2+3xy$ 透视无变量箭矢与带变量项在变量捕获和并行性上的分歧，并以 $\omega$-CPO 最小不动点理论为递归计算奠基；**纯范畴伴随与米田视角**以伴随保始对象简明否定了 $\mathbf{Vect}_k$ 的 CCC 性，并用米田同构链证明全体预层范畴皆为 CCC，为第 11 章的 Topos 理论埋下伏笔；**编程与构造性逻辑视角**则借由查找表类比、代数数据类型指数法则与函数式程序，将“写程序即写构造性证明”的 Curry–Howard–Lambek 对应落到实处。

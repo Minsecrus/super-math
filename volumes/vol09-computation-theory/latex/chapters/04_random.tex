@@ -152,7 +152,7 @@
   \[
     \E[X_H] = \Theta(n^5 p^7) = \Theta(n^{5 - 49/10}) = \Theta(n^{1/10}) \to +\infty.
   \]
-  然而任何 $H$ 的副本必先包含其稠密核 $K_4$，而 $K_4$ 的期望数却满足
+  然而任何 $H$ 的副本必先包含其稠密核 $K_4$，而 $K_4$ 的期望数满足
   \[
     \Prob(X_H > 0) \le \Prob(G\text{ 含 }K_4) \le \E[X_{K_4}] = \binom{n}{4}p^6 = O(n^{4 - 42/10}) = O(n^{-1/5}) \to 0.
   \]
@@ -351,7 +351,7 @@
 先固定 $s$ 令 $n\to\infty$，两侧分别收敛至 $e^{-\lambda}$ 的 $2s+1$ 阶与 $2s$ 阶 Taylor 部分和；再令 $s\to\infty$，夹逼立得 $\lim_{n\to\infty}\Prob(X=0) = e^{-\lambda} = e^{-e^{-c}}$。
 \end{proof}
 
-比连通性阈值 $\frac{\ln n}{n}$ 稀疏一个对数因子的尺度是稀疏随机图 $G(n, c/n)$（平均度常数 $c>0$）。在这一尺度下，尽管仍有 $\approx e^{-c}n$ 个孤立点（图远未连通），但在 $c=1$ 处却发生着统计物理式的二阶相变：全图最大的连通分量大小 $L_1(G)$ 从 $O(\ln n)$ 突变至 $\Theta(n)$。刻画这一相变的核心工具是 Galton--Watson 分支过程。
+比连通性阈值 $\frac{\ln n}{n}$ 稀疏一个对数因子的尺度是稀疏随机图 $G(n, c/n)$（平均度常数 $c>0$）。在这一尺度下，尽管仍有 $\approx e^{-c}n$ 个孤立点（图远未连通），但在 $c=1$ 处发生着统计物理式的二阶相变：全图最大的连通分量大小 $L_1(G)$ 从 $O(\ln n)$ 突变至 $\Theta(n)$。刻画这一相变的核心工具是 Galton--Watson 分支过程。
 
 \begin{definition}[Poisson($c$) 分支过程与灭绝概率]\label{def:ch4-branching}\idxtarget{idx:ch4-extinction-probability}
 设从单个根节点开始，每个节点独立产生服从 $\mathrm{Poisson}(c)$ 分布的子节点数（概率母函数 $g(s)=\sum_{k\ge 0} e^{-c}\frac{c^k}{k!}s^k = e^{c(s-1)}$）。称该分支过程在有限代内终止的概率 $q=q(c)\in(0,1]$ 为\term{灭绝概率}（extinction probability），它恰好是不动点方程
@@ -412,7 +412,7 @@
 \end{example}
 
 % ----------------------------------------------------------------------------
-\section{算法镜像：Rust 实现 Moser--Tardos 求解器与随机图相变扫描}\label{sec:ch4-code-mirror}
+\section{算法实现：Rust 实现 Moser--Tardos 求解器与随机图相变扫描}\label{sec:ch4-code-mirror}
 % ----------------------------------------------------------------------------
 
 本节用零外部依赖的 Rust 2021 实现本章两大算法与相变核心，全程使用确定性 \texttt{xorshift64} 伪随机源以确保每次运行逐字节复现：
@@ -614,7 +614,7 @@ avg_resamp=2.26, max=7, MT_ub=7.50
 \begin{enumerate}
   \item \textbf{随机化算法与去随机化接口}：例~\ref{ex:ch4-maxcut} 的条件期望法展示了将一阶矩存在性转为确定性算法的通用模板，而 Moser--Tardos 算法将非构造性的 LLL 转化为局部重采样算法；第~5 章性质检测与第~14 章的随机复杂度类 $\cBPP/\cRP$ 与局部可检验证明（PCP）将进一步量化随机比特的节省与伪随机替代。
   \item \textbf{谱图论与扩展图接口}：第~6 章将揭示随机 $d$-正则图以高概率成为近乎最优的谱扩展图，并与这里 $G(n,p)$ 的连通性、割集中现象共享同一套 Chernoff 与并界技术。
-  \item \textbf{统计物理与相变接口}：随机图 $G(n,c/n)$ 在 $c=1$ 的巨分支涌现，正是渗流理论与平均场相变的离散原型，而临界窗 $p=\frac{\ln n+c}{n}$ 的双指数极值分布 $e^{-e^{-c}}$（Gumbel 分布）与卷七·第~1 章的大数律及 Poisson 逼近遥相呼应。
+  \item \textbf{统计物理与相变接口}：随机图 $G(n,c/n)$ 在 $c=1$ 的巨分支涌现，正是渗流理论与平均场相变的离散原型，而临界窗 $p=\frac{\ln n+c}{n}$ 的双指数极值分布 $e^{-e^{-c}}$（Gumbel 分布）与卷七第~1 章的大数律及 Poisson 逼近遥相呼应。
 \end{enumerate}
 \end{masterbox}
 

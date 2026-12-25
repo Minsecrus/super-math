@@ -15,7 +15,7 @@
 > \Theta\longmapsto\Theta(\iota_m)\in H^n(K(G,m);H),
 > $$
 >
-> 其中 $\iota_m\in H^m(K(G,m);G)$ 为第 11.2 节可表性定理中的基本类（本质即卷一·第 4 章米田引理在同伦范畴中的特化）。
+> 其中 $\iota_m\in H^m(K(G,m);G)$ 为第 11.2 节可表性定理中的基本类（本质即卷一第 4 章米田引理在同伦范畴中的特化）。
 
 **证明.** 通过 CW 逼近只需在 CW 复形上检验。由可表性，$x\in H^m(X;G)$ 对应唯一同伦类 $\varphi:X\to K(G,m)$ 使 $\varphi^*(\iota_m)=x$。自然性迫使 $\Theta_X(x)=\Theta_X(\varphi^*\iota_m)=\varphi^*\bigl(\Theta_{K(G,m)}(\iota_m)\bigr)$，故 $\Theta\mapsto\Theta(\iota_m)$ 单射。反之，任取 $\alpha\in H^n(K(G,m);H)$，其对应同伦类 $\theta:K(G,m)\to K(H,n)$；令 $\Theta_X([\varphi])=[\theta\circ\varphi]$，映射复合结合律自动保证自然性，且 $\Theta(\iota_m)=\theta^*(\iota_n)=\alpha$，证得满射。 $\blacksquare$
 
@@ -120,7 +120,7 @@ $$
 
 当 $m<0$ 时，对充分大的 $n$ 有 $0\le n+m<n$ 而 $\pi_{n+m}(S^n)=0$，故全部负维稳定同伦群皆为零。非负低维稳定同伦群为 $\pi_0^S\cong{\mathbb{Z}}$、$\pi_1^S\cong{\mathbb{Z}}/2$（由复 Hopf 映射 $\eta$ 生成）、$\pi_2^S\cong{\mathbb{Z}}/2$（$\eta^2$）、$\pi_3^S\cong{\mathbb{Z}}/24$（由四元数 Hopf 映射 $\nu$ 生成）、$\pi_4^S=\pi_5^S=0$、$\pi_6^S\cong{\mathbb{Z}}/2$、$\pi_7^S\cong{\mathbb{Z}}/240$（由八元数 Hopf 映射 $\sigma$ 生成）。
 
-稳定同伦现象与广义上同调理论共享同一核心载体——**谱**（参见卷一·第 18 章稳定 $\infty$-范畴）。
+稳定同伦现象与广义上同调理论共享同一核心载体——**谱**（参见卷一第 18 章稳定 $\infty$-范畴）。
 
 > [!NOTE] 定义 12.7（谱、$\Omega$-谱与 Brown 可表性）
 > 1. 一个**预谱** $E=\{E_n,s_n\}_{n\in{\mathbb{Z}}}$ 是一列带基点空间 $E_n$ 及结构映射 $s_n:\Sigma E_n\to E_{n+1}$（伴随为 $\tilde s_n:E_n\to\Omega E_{n+1}$）。若每个 $\tilde s_n$ 都是弱同伦等价，称 $E$ 为**$\Omega$-谱**。谱 $E$ 的第 $k$ 同伦群定义为 $\pi_k(E)=\varinjlim_{n\to\infty}\pi_{k+n}(E_n)$。
@@ -249,7 +249,7 @@ $$
 当取复 $K$-理论 $E=\mathrm{KU}$ 时，由 Bott 周期性有 $\mathrm{KU}^{2k}(\mathrm{pt})\cong{\mathbb{Z}}$ 与 $\mathrm{KU}^{2k+1}(\mathrm{pt})=0$，故 $E_2$ 页仅在偶数行 $q=2k$ 非零，一切偶次微分 $\mathrm{d}_{2r}$ 自动为零；首个可能非零微分是整系数 Steenrod 运算 $\mathrm{d}_3 = \operatorname{Sq}^3_{{\mathbb{Z}}}\colon H^p(X;{\mathbb{Z}})\to H^{p+3}(X;{\mathbb{Z}})$（它在有理化下消失）。事实上，对任意有限 CW 复形，$E_r\otimes{\mathbb{Q}}$ 上全部高阶微分恒为零，从而 AHSS 立即导出有理 Chern 示性标同构 $\mathrm{KU}^*(X)\otimes{\mathbb{Q}}\xrightarrow{\sim} H^*(X;{\mathbb{Q}})[u,u^{-1}]$（$|u|=-2$）；而当 $H^*(X;{\mathbb{Z}})$ 集中于偶数维且无挠时（如 ${\mathbb{CP}}^n$、复 Grassmannian 与 $S^{2m}$），谱序列直接坍塌于 $E_2$ 页且滤过短正合列逐层分裂，即 $K^0(X)$ 与 $H^{\mathrm{even}}(X;{\mathbb{Z}})$ 加法同构。
 
 > [!NOTE] 定义 12.12（Bousfield 局部化）
-> 在稳定同伦范畴 $\mathrm{Ho}(\mathbf{Sp})$（卷一·第 18 章）中固定一个谱 $E$（表出广义同调 $E_*$）。称谱映射 $f\colon X\to Y$ 为 **$E$-等价**，若 $E_*(f)$ 为同构；称谱 $Z$ 为 **$E$-局部谱**（$E$-local spectrum），若对一切满足 $E_*(W)=0$ 的谱 $W$ 皆有 $[W,Z]=0$。**Bousfield 局部化定理**断言：对任意谱 $E$，存在幂等局部化函子 $L_E\colon\mathrm{Ho}(\mathbf{Sp})\to\mathrm{Ho}(\mathbf{Sp})$ 及自然变换 $\eta_X\colon X\to L_E X$，使 $\eta_X$ 是 $E$-等价且 $L_E X$ 为 $E$-局部谱（即 $\eta_X$ 在所有映入 $E$-局部谱的映射中具始对象泛性质）。
+> 在稳定同伦范畴 $\mathrm{Ho}(\mathbf{Sp})$（卷一第 18 章）中固定一个谱 $E$（表出广义同调 $E_*$）。称谱映射 $f\colon X\to Y$ 为 **$E$-等价**，若 $E_*(f)$ 为同构；称谱 $Z$ 为 **$E$-局部谱**（$E$-local spectrum），若对一切满足 $E_*(W)=0$ 的谱 $W$ 皆有 $[W,Z]=0$。**Bousfield 局部化定理**断言：对任意谱 $E$，存在幂等局部化函子 $L_E\colon\mathrm{Ho}(\mathbf{Sp})\to\mathrm{Ho}(\mathbf{Sp})$ 及自然变换 $\eta_X\colon X\to L_E X$，使 $\eta_X$ 是 $E$-等价且 $L_E X$ 为 $E$-局部谱（即 $\eta_X$ 在所有映入 $E$-局部谱的映射中具始对象泛性质）。
 
 特取 $E=H{\mathbb{Q}}$ 时，$L_{H{\mathbb{Q}}}$ 恰为有理化（滤去全部有限挠，对应第 11.3 节的有理同伦世界）；特取 $p$-局部球面谱 $E=\mathbb{S}_{(p)}$ 时，给出素数 $p$ 处的局部化（在下有界谱上与 $L_{H{\mathbb{Z}}_{(p)}}$ 一致）；而在下节的复配边与色同伦理论中，对 Morava $K$-理论 $K(n)$ 与 Johnson–Wilson 谱 $E(n)$ 施行 Bousfield 局部化，便将球面稳定同伦群按“色高”逐层剖解。
 
@@ -390,18 +390,18 @@ Smale 定理的证明以 Morse 理论（第 17 章）将 $W$ 分解为柄体，�
 > 3. **$4$-流形中 Whitney 技巧失效**：当 $\dim W=5$（检测 $4$-流形的 $h$-配边）时，中维柄在 $4$-维水平面上相交，Whitney 圆盘在 $4$-流形中自交无法用一般位置移开——光滑 $h$-配边定理在 $5$ 维确实失效（详见第 13.3 节 Donaldson 理论与 Freedman 拓扑 $4$-流形分类的深刻裂痕）。
 
 > [!NOTE] 统一视角：谱、广义上同调与后续章节的联系
-> 至此，代数拓扑的三类核心理论——普通上同调 $H^*(-;G)$、复/实拓扑 $K$-理论 $\mathrm{KU}/\mathrm{KO}$、以及配边理论 $M\mathrm{O}/M\mathrm{SO}$——全部在“$\Omega$-谱表出广义上同调”（卷一·第 18 章稳定 $\infty$-范畴）的框架下融为一体：
+> 至此，代数拓扑的三类核心理论——普通上同调 $H^*(-;G)$、复/实拓扑 $K$-理论 $\mathrm{KU}/\mathrm{KO}$、以及配边理论 $M\mathrm{O}/M\mathrm{SO}$——全部在“$\Omega$-谱表出广义上同调”（卷一第 18 章稳定 $\infty$-范畴）的框架下融为一体：
 >
 > - 从**代数侧**看，Steenrod 代数 $\mathcal{A}_2$、Adams 运算 $\psi^k$ 分别探测模 $2$ 上同调与复 $K$-理论的刚性对称，将 $H$-空间、除法代数、球面向量场等古典几何难题化为纯算术整除条件；
 > - 从**几何侧**看，Pontryagin–Thom 塌缩把流形配边直接翻译成谱的同伦群，而第 16 章的示性类（Chern、Pontryagin、Stiefel–Whitney 类）将成为计算这些谱同伦群的坐标尺，最终在第 19 章 Atiyah–Singer 指标定理中实现 $K$-理论、配边不变量与椭圆微分算子解析指标的统一。
 
-## 12.4 拓扑镜像：Steenrod 平方代数与 Adams 运算的符号计算
+## 12.4 数值实验：Steenrod 平方代数与 Adams 运算的符号计算
 
 本节以纯标准库与 NumPy 实现两段轻量级代数拓扑符号计算程序：第一部分在双变量模 $2$ 多项式环 $\mathbb{F}_2[x,y]\cong H^*({\mathbb{RP}}^\infty\times{\mathbb{RP}}^\infty;{\mathbb{Z}}/2)$ 上结合 Lucas 定理与 Cartan 公式实现 $\operatorname{Sq}^i$，在全部低次单项式上自动验证核心 Adem 关系零误差成立；第二部分在复射影空间 $K$-环 $K({\mathbb{CP}}^n)\cong{\mathbb{Z}}[u]/(u^{n+1})$（$u=H-1$）上实现 Adams 运算 $\psi^k(u)=(1+u)^k-1\bmod u^{n+1}$，校验复合交换律 $\psi^2\psi^3=\psi^6$ 与素数同余 $\psi^3(a)\equiv a^3\pmod 3$，并附带计算切丛 $T{\mathbb{RP}}^n$ 的总 Stiefel–Whitney 多项式 $w(T{\mathbb{RP}}^n)=(1+x)^{n+1}\bmod x^{n+1}$（源于稳定同构 $T{\mathbb{RP}}^n\oplus\underline{{\mathbb{R}}}\cong(n+1)\gamma_1$，对照球面 $TS^n\oplus\underline{{\mathbb{R}}}\cong\underline{{\mathbb{R}}}^{n+1}$ 必平凡），直接检出仅 $n=2^r-1$ 时 $w(T{\mathbb{RP}}^n)=1$。
 
 ——
 
-#### 数值与代码镜像：Steenrod 平方 Adem 关系检验与 K-理论 Adams 运算实现
+#### Steenrod 平方 Adem 关系检验与 K-理论 Adams 运算实现
 
 ```python
 import numpy as np

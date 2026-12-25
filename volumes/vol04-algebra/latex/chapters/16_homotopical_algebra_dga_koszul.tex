@@ -4,12 +4,12 @@
 \chapter{同伦代数：DGA、Koszul 对偶与 André--Quillen 同调}\label{ch:16}
 
 \begin{intuition}[把分解本身当作代数对象]
-  第~5 章用投射分解计算 $\Tor$ 与 $\Ext$，第~10.1 节用 Koszul 复形分解 $k = k[x_1, \dots, x_n]/(x_1, \dots, x_n)$。这些分解本身带有乘法：Koszul 复形 $S \otimes \bigwedge(e_1, \dots, e_n)$ 是一个微分分次交换代数，它与 $k$ 拟同构，却记录了“各个 $x_i$ 以何种方式变为零”。本章把这一观察系统化：以微分分次代数（DGA）及其拟同构为基本对象，使导出张量积、$\Tor$ 代数、Koszul 对偶与余切复形都成为在拟同构意义下定义良好的构造（模型范畴与导出范畴的一般框架见卷一·第~17 章）。全章回答三个问题：DGA 上的模应当用什么分解（第~\ref{sec:ch17-dga} 节）；二次代数 $A$ 的 $\Ext_A(k,k)$ 何时恰好是另一个二次代数 $A^!$（第~\ref{sec:ch17-koszul} 节）；Kähler 微分 $\Omega_{B/A}$ 的左导出对象 $\Lcot_{B/A}$ 怎样度量光滑性并控制形变（第~\ref{sec:ch17-cotangent} 节）。
+  第~5 章用投射分解计算 $\Tor$ 与 $\Ext$，第~10.1 节用 Koszul 复形分解 $k = k[x_1, \dots, x_n]/(x_1, \dots, x_n)$。这些分解本身带有乘法：Koszul 复形 $S \otimes \bigwedge(e_1, \dots, e_n)$ 是一个微分分次交换代数，它与 $k$ 拟同构，却记录了“各个 $x_i$ 以何种方式变为零”。本章把这一观察系统化：以微分分次代数（DGA）及其拟同构为基本对象，使导出张量积、$\Tor$ 代数、Koszul 对偶与余切复形都成为在拟同构意义下定义良好的构造（模型范畴与导出范畴的一般框架见卷一第~17 章）。全章回答三个问题：DGA 上的模应当用什么分解（第~\ref{sec:ch17-dga} 节）；二次代数 $A$ 的 $\Ext_A(k,k)$ 何时恰好是另一个二次代数 $A^!$（第~\ref{sec:ch17-koszul} 节）；Kähler 微分 $\Omega_{B/A}$ 的左导出对象 $\Lcot_{B/A}$ 怎样度量光滑性并控制形变（第~\ref{sec:ch17-cotangent} 节）。
 
   在算术宇宙中，$\F_p$ 由 CDGA $\Z[e]/(e^2)$（$|e| = 1$，$de = p$）分解，于是 $\F_p \otimes^{\mathbf L}_\Z \F_p$ 是 $\F_p$ 上以一个一次元 $e$ 生成的外代数，$\Tor_1^\Z(\F_p, \F_p) = \F_p$ 正是 $e$ 的类；余切复形 $\Lcot_{\F_p/\Z} \simeq \F_p[1]$ 非零，尽管 $\Omega_{\F_p/\Z} = 0$；而 $\Q(\sqrt d)/\Q$ 平展，$\Lcot = 0$。在几何宇宙中，$S = k[x_1, \dots, x_n] = \Sym(V)$ 是 Koszul 代数，$\Ext_S(k,k) \cong \bigwedge(V^*) = \Sym(V)^!$，Hilbert 级数满足 $(1-t)^{-n}(1-t)^{n} = 1$；光滑代数的余切复形就是 $\Omega$，尖点 $y^2 = x^3$（$\Char k \ne 2, 3$）的一阶形变空间是二维的。在非交换线性宇宙中，复形 $X$ 的自同态 $\End(X)$ 是以矩阵代数为零次部分的 DGA；张量代数 $T(V)$ 与平方零代数 $k \oplus V^*$ 互为 Koszul 对偶，量子平面 $k\langle x, y\rangle/(yx - qxy)$ 的对偶是 $k\langle\xi, \eta\rangle/(\xi^2, \eta^2, \xi\eta + q\eta\xi)$；在算畴层面，结合代数的算畴是自对偶的，交换代数与李代数的算畴互为对偶。
 \end{intuition}
 
-本章约定：除第~\ref{sec:ch17-cotangent} 节外 $k$ 为域，$\otimes = \otimes_k$；第~\ref{sec:ch17-dga} 节前两小节（DGA、dg 模、半自由分解与导出张量积）的定义与结论对任意交换基环（例如 $\Z$）逐字成立，只需把分次向量空间换成分次自由模；形式性与 $A_\infty$-结构的讨论则要求 $k$ 是域。分次对象采用同调分次，微分次数为 $-1$；需要上同调分次时令 $A^n = A_{-n}$。对复形 $X$，平移 $X[1]$ 满足 $X[1]_n = X_{n-1}$、$d_{X[1]} = -d_X$；模 $M$ 视为集中在零次的复形，$M[1]$ 集中在一次。齐次元 $v$ 的次数记作 $|v|$，处处使用 \textbf{Koszul 符号规则}（Koszul sign rule）：交换两个齐次对象时乘以 $(-1)^{|v||w|}$，例如 $(f \otimes g)(v \otimes w) = (-1)^{|g||v|} f(v) \otimes g(w)$。对复形 $X, Y$，令 $\Hom(X, Y)_n = \prod_p \Hom_k(X_p, Y_{p+n})$，$\partial f = d_Y f - (-1)^{|f|} f d_X$；其零次循环是链映射，零次边缘是零伦映射，$H_0\Hom(X, Y)$ 是链映射的同伦类之集（卷一·第~10 章）。
+本章约定：除第~\ref{sec:ch17-cotangent} 节外 $k$ 为域，$\otimes = \otimes_k$；第~\ref{sec:ch17-dga} 节前两小节（DGA、dg 模、半自由分解与导出张量积）的定义与结论对任意交换基环（例如 $\Z$）逐字成立，只需把分次向量空间换成分次自由模；形式性与 $A_\infty$-结构的讨论则要求 $k$ 是域。分次对象采用同调分次，微分次数为 $-1$；需要上同调分次时令 $A^n = A_{-n}$。对复形 $X$，平移 $X[1]$ 满足 $X[1]_n = X_{n-1}$、$d_{X[1]} = -d_X$；模 $M$ 视为集中在零次的复形，$M[1]$ 集中在一次。齐次元 $v$ 的次数记作 $|v|$，处处使用 \textbf{Koszul 符号规则}（Koszul sign rule）：交换两个齐次对象时乘以 $(-1)^{|v||w|}$，例如 $(f \otimes g)(v \otimes w) = (-1)^{|g||v|} f(v) \otimes g(w)$。对复形 $X, Y$，令 $\Hom(X, Y)_n = \prod_p \Hom_k(X_p, Y_{p+n})$，$\partial f = d_Y f - (-1)^{|f|} f d_X$；其零次循环是链映射，零次边缘是零伦映射，$H_0\Hom(X, Y)$ 是链映射的同伦类之集（卷一第~10 章）。
 
 % ============================================================================
 \section{微分分次代数与导出张量积}\label{sec:ch17-dga}
@@ -118,7 +118,7 @@ $n = 1$ 时 $m_1^2 = 0$；$n = 2$ 时 $m_1m_2 = m_2(m_1 \otimes \id + \id \otime
   DGA 同态 $f$ 把定义 $\langle a, b, c\rangle$ 的数据映为定义 $\langle fa, fb, fc\rangle$ 的数据，故 $f^*\langle a, b, c\rangle \subseteq \langle f^*a, f^*b, f^*c\rangle$；$f$ 为拟同构时 $f^*$ 是代数同构，把不定性子群映满对应的不定性子群，两个陪集相等。于是“$0 \in \langle a, b, c\rangle$”在拟同构串下不变。在 $(H, 0)$ 中 $ab = 0 = d0$，可取 $s = t = 0$，得 $0 \in \langle a, b, c\rangle$。
 \end{proof}
 
-对单连通空间 $X$，有理上同调由分段多项式微分形式构成的 CDGA $A_{\mathrm{PL}}(X)$ 计算。\textbf{Sullivan 代数}（Sullivan algebra）是自由分次交换代数 $(\Lambda V, d)$，$V = \bigoplus_{n \ge 2}V^n$（单连通情形），称为\textbf{极小}（minimal）的，若 $dV \subseteq \Lambda^{\ge 2}V$。Sullivan 定理断言：若 $X$ 单连通且各 $H^n(X; \Q)$ 有限维，则存在在同构意义下唯一的极小 Sullivan 代数 $(\Lambda V, d) \xrightarrow{\sim} A_{\mathrm{PL}}(X)$，且 $V^n \cong \Hom(\pi_n(X), \Q)$（卷五·第~11 章）。在 Koszul 对偶的语言下（第~\ref{subsec:ch17-operads} 小节），它是交换代数一侧的极小模型。
+对单连通空间 $X$，有理上同调由分段多项式微分形式构成的 CDGA $A_{\mathrm{PL}}(X)$ 计算。\textbf{Sullivan 代数}（Sullivan algebra）是自由分次交换代数 $(\Lambda V, d)$，$V = \bigoplus_{n \ge 2}V^n$（单连通情形），称为\textbf{极小}（minimal）的，若 $dV \subseteq \Lambda^{\ge 2}V$。Sullivan 定理断言：若 $X$ 单连通且各 $H^n(X; \Q)$ 有限维，则存在在同构意义下唯一的极小 Sullivan 代数 $(\Lambda V, d) \xrightarrow{\sim} A_{\mathrm{PL}}(X)$，且 $V^n \cong \Hom(\pi_n(X), \Q)$（卷五第~11 章）。在 Koszul 对偶的语言下（第~\ref{subsec:ch17-operads} 小节），它是交换代数一侧的极小模型。
 
 \begin{example}[$S^2$ 的极小模型是形式的]\label{ex:ch17-sullivan-s2}
   令 $\Lambda(x, y)$，$|x| = 2$，$|y| = 3$，$dy = x^2$。次数 $2k$ 的元素 $x^k$ 是上循环，$k \ge 2$ 时 $x^k = d(x^{k-2}y)$；次数 $2k+3$ 的元素 $x^ky$ 满足 $d(x^ky) = x^{k+2} \ne 0$。故上同调为 $\Q \oplus \Q x$，即 $H^*(S^2; \Q)$。映射 $x \mapsto [x]$、$y \mapsto 0$ 是 CDGA 同态（$dy = x^2 \mapsto [x]^2 = 0$）且是拟同构，所以该模型形式。$V^2 = \Q x$、$V^3 = \Q y$ 分别对应 $\pi_2(S^2) \otimes \Q$ 与 Hopf 映射生成的 $\pi_3(S^2) \otimes \Q$。非形式的例子见习题~16.3：那里由三个一次元生成的 CDGA（Heisenberg 幂零流形的极小模型）具有非零 Massey 积。
@@ -254,7 +254,7 @@ $d^2(c \otimes a) = \sum c'' \otimes (v'v)a$，其中 $\sum c'' \otimes v' \otim
 \subsection{算畴的 Koszul 对偶掠影}\label{subsec:ch17-operads}
 
 \begin{definition}[二元二次算畴及其对偶]\label{def:ch17-operad-dual}
-  \idxtarget{idx:ch17-koszul-dual-operad}（对称）\textbf{算畴}（operad）$\mathcal P$ 由 $S_n$-模 $\mathcal P(n)$（$n$ 元运算）、单位 $\id \in \mathcal P(1)$ 与满足结合、单位、等变公理的复合构成（卷一·第~14 章）。由 $S_2$-模 $E$ 生成的自由算畴 $\mathcal T(E)$ 在元数 $3$ 处是三份 $E \otimes E$，对 $\mu, \nu \in E$ 记 $\mu \circ_{\mathrm I} \nu = \mu(\nu(x,y),z)$、$\mu \circ_{\mathrm{II}} \nu = \mu(\nu(z,x),y)$、$\mu \circ_{\mathrm{III}} \nu = \mu(\nu(y,z),x)$。二元二次算畴是 $\mathcal P(E, R) = \mathcal T(E)/(R)$，$R \subseteq \mathcal T(E)(3)$ 为 $S_3$-子模。其 \textbf{Koszul 对偶算畴}（Koszul dual operad）是 $\mathcal P^! = \mathcal P(E^\vee, R^\perp)$，其中 $E^\vee = E^* \otimes \sgn_2$，$R^\perp$ 是关于配对 $\langle \alpha \circ_u \beta, \mu \circ_v \nu\rangle = \delta_{uv}\,\alpha(\mu)\beta(\nu)$ 的零化子。
+  \idxtarget{idx:ch17-koszul-dual-operad}（对称）\textbf{算畴}（operad）$\mathcal P$ 由 $S_n$-模 $\mathcal P(n)$（$n$ 元运算）、单位 $\id \in \mathcal P(1)$ 与满足结合、单位、等变公理的复合构成（卷一第~14 章）。由 $S_2$-模 $E$ 生成的自由算畴 $\mathcal T(E)$ 在元数 $3$ 处是三份 $E \otimes E$，对 $\mu, \nu \in E$ 记 $\mu \circ_{\mathrm I} \nu = \mu(\nu(x,y),z)$、$\mu \circ_{\mathrm{II}} \nu = \mu(\nu(z,x),y)$、$\mu \circ_{\mathrm{III}} \nu = \mu(\nu(y,z),x)$。二元二次算畴是 $\mathcal P(E, R) = \mathcal T(E)/(R)$，$R \subseteq \mathcal T(E)(3)$ 为 $S_3$-子模。其 \textbf{Koszul 对偶算畴}（Koszul dual operad）是 $\mathcal P^! = \mathcal P(E^\vee, R^\perp)$，其中 $E^\vee = E^* \otimes \sgn_2$，$R^\perp$ 是关于配对 $\langle \alpha \circ_u \beta, \mu \circ_v \nu\rangle = \delta_{uv}\,\alpha(\mu)\beta(\nu)$ 的零化子。
 \end{definition}
 
 \begin{theorem}[经典算畴的 Koszul 对偶]\label{thm:ch17-operads}
@@ -265,7 +265,7 @@ $d^2(c \otimes a) = \sum c'' \otimes (v'v)a$，其中 $\sum c'' \otimes v' \otim
   $\mathrm{Com}$ 由一个对称运算 $\mu$ 生成，$\mathcal T(E)(3)$ 以 $u_{\mathrm I}, u_{\mathrm{II}}, u_{\mathrm{III}}$（$u_\bullet = \mu \circ_\bullet \mu$）为基，结合律给出 $R = \langle u_{\mathrm I} - u_{\mathrm{II}}, u_{\mathrm{II}} - u_{\mathrm{III}}\rangle$。$E^\vee$ 由反对称运算 $\nu = [\,,]$ 张成，$R^\perp$ 一维，由 $v_{\mathrm I} + v_{\mathrm{II}} + v_{\mathrm{III}}$ 张成，即 Jacobi 恒等式 $[[x,y],z] + [[z,x],y] + [[y,z],x] = 0$，故 $\mathrm{Com}^! = \mathrm{Lie}$。$\mathrm{Ass}$ 由 $\mu$ 与 $\mu' = \mu^{(12)}$ 生成，$\mathcal T(E)(3)$ 为 $12$ 维，$R$ 与 $R^\perp$ 都是 $6$ 维，$\nu \mapsto \mu$、$\nu' \mapsto -\mu'$ 给出 $\mathrm{Ass}^! \cong \mathrm{Ass}$。Koszul 性需要算畴的 Koszul 复形或 PBW 基理论，从略；级数关系来自逐元数 Euler 示性数。验证：$f_{\mathrm{Com}} = e^t - 1$，$f_{\mathrm{Lie}} = -\log(1 - t)$，$f_{\mathrm{Ass}} = t/(1-t)$，则 $f_{\mathrm{Lie}}(-f_{\mathrm{Com}}(t)) = -\log e^t = -t$，$f_{\mathrm{Ass}}(-f_{\mathrm{Ass}}(t)) = -t$。
 \end{proof}
 
-与定理~\ref{thm:ch17-koszul-criterion} 平行，Koszul 算畴的极小模型是 $\mathcal P_\infty = \Omega(\mathcal P^{\text{!`}})$：$\mathrm{Ass}_\infty$-代数即定义~\ref{def:ch17-ainfty} 的 $A_\infty$-代数，$\mathrm{Lie}_\infty$-代数即 $L_\infty$-代数，$\mathrm{Com}_\infty$-代数即 $C_\infty$-代数。有理同伦论有两种代数模型：Sullivan 的 CDGA 模型（交换一侧）与 Quillen 的 dg 李代数模型（李一侧），$\mathrm{Com}^! = \mathrm{Lie}$ 正是二者之间的关系：dg 李代数 $\mathfrak g$ 的 Chevalley--Eilenberg 上链 $C^*(\mathfrak g)$ 是一个 CDGA，在适当的有限型条件下 Quillen 模型经此构造给出 Sullivan 模型（卷五·第~11 章）。
+与定理~\ref{thm:ch17-koszul-criterion} 平行，Koszul 算畴的极小模型是 $\mathcal P_\infty = \Omega(\mathcal P^{\text{!`}})$：$\mathrm{Ass}_\infty$-代数即定义~\ref{def:ch17-ainfty} 的 $A_\infty$-代数，$\mathrm{Lie}_\infty$-代数即 $L_\infty$-代数，$\mathrm{Com}_\infty$-代数即 $C_\infty$-代数。有理同伦论有两种代数模型：Sullivan 的 CDGA 模型（交换一侧）与 Quillen 的 dg 李代数模型（李一侧），$\mathrm{Com}^! = \mathrm{Lie}$ 正是二者之间的关系：dg 李代数 $\mathfrak g$ 的 Chevalley--Eilenberg 上链 $C^*(\mathfrak g)$ 是一个 CDGA，在适当的有限型条件下 Quillen 模型经此构造给出 Sullivan 模型（卷五第~11 章）。
 
 % ============================================================================
 \section{单纯交换环、余切复形与 André--Quillen 同调}\label{sec:ch17-cotangent}
@@ -283,7 +283,7 @@ $d^2(c \otimes a) = \sum c'' \otimes (v'v)a$，其中 $\sum c'' \otimes v' \otim
       d_is_j &= s_{j-1}d_i \ (i < j), & d_is_j &= s_jd_{i-1} \ (i > j+1),
     \end{aligned}
   \]
-  以及 $d_js_j = d_{j+1}s_j = \id$。$\Set$ 中的单纯对象即单纯集（单纯集与拟范畴详见卷一·第~18 章）；$\CRing$ 中的单纯对象称为\textbf{单纯交换环}（simplicial commutative ring）；单纯 $A$-代数、单纯模类似定义。
+  以及 $d_js_j = d_{j+1}s_j = \id$。$\Set$ 中的单纯对象即单纯集（单纯集与拟范畴详见卷一第~18 章）；$\CRing$ 中的单纯对象称为\textbf{单纯交换环}（simplicial commutative ring）；单纯 $A$-代数、单纯模类似定义。
 \end{definition}
 
 \begin{theorem}[Dold--Kan 对应]\label{thm:ch17-dold-kan}
@@ -399,7 +399,7 @@ $d^2(c \otimes a) = \sum c'' \otimes (v'v)a$，其中 $\sum c'' \otimes v' \otim
 在经典概形理论（第~11 章）中，两个闭子概形沿非横向位置相交时，纤维积的坐标环 $B \otimes_A C$ 会丢失高阶 $\Tor$ 信息；在形变理论中，基变需要平坦性假设（定理~\ref{thm:ch17-cotangent}(3)），且一阶切空间与二阶障碍被迫分离处理。\textbf{导出代数几何}（derived algebraic geometry，DAG）以本节的单纯交换环取代普通交换环，使上述所有导出结构成为几何空间本身的内在部分。
 
 \begin{definition}[导出仿射概形与导出概形]\label{def:ch17-derived-scheme}
-  \idxtarget{idx:ch17-derived-scheme}设 $A_\bullet$ 为单纯交换环（特征 $0$ 时等价于非负同调次 CDGA）。其\textbf{导出仿射概形}（derived affine scheme）$X = \Spec(A_\bullet)$ 定义为底拓扑空间 $|X| \coloneqq \Spec(\pi_0(A_\bullet))$ 配以取值于单纯交换环（的 $\infty$-范畴，见卷一·第~18 章）的结构层 $\OO_X$，使其在主开集 $D(f)$（$f \in \pi_0(A_\bullet)$）上的截面为同伦局部化 $(A_\bullet)_f$，满足 $\pi_i((A_\bullet)_f) \cong \pi_i(A_\bullet)_f$。一般地，拓扑空间配单纯交换环层 $(X, \OO_X)$ 若局部同构于导出仿射概形，且每个同伦层 $\pi_i(\OO_X)$ 都是底经典概形 $t_0(X) \coloneqq (|X|, \pi_0(\OO_X))$（称为\textbf{经典截断}，classical truncation）上的准凝聚模层，则称 $X$ 为\textbf{导出概形}（derived scheme）。
+  \idxtarget{idx:ch17-derived-scheme}设 $A_\bullet$ 为单纯交换环（特征 $0$ 时等价于非负同调次 CDGA）。其\textbf{导出仿射概形}（derived affine scheme）$X = \Spec(A_\bullet)$ 定义为底拓扑空间 $|X| \coloneqq \Spec(\pi_0(A_\bullet))$ 配以取值于单纯交换环（的 $\infty$-范畴，见卷一第~18 章）的结构层 $\OO_X$，使其在主开集 $D(f)$（$f \in \pi_0(A_\bullet)$）上的截面为同伦局部化 $(A_\bullet)_f$，满足 $\pi_i((A_\bullet)_f) \cong \pi_i(A_\bullet)_f$。一般地，拓扑空间配单纯交换环层 $(X, \OO_X)$ 若局部同构于导出仿射概形，且每个同伦层 $\pi_i(\OO_X)$ 都是底经典概形 $t_0(X) \coloneqq (|X|, \pi_0(\OO_X))$（称为\textbf{经典截断}，classical truncation）上的准凝聚模层，则称 $X$ 为\textbf{导出概形}（derived scheme）。
 \end{definition}
 
 普通概形恰对应 $\pi_i(\OO_X) = 0$（$i \ge 1$）的离散情形。在导出概形范畴中，纤维积由第~\ref{sec:ch17-dga} 节的导出张量积给出：对仿射态射 $\Spec(B_\bullet) \to \Spec(A_\bullet) \leftarrow \Spec(C_\bullet)$，其\textbf{导出纤维积}（derived fiber product）为
@@ -411,10 +411,10 @@ $d^2(c \otimes a) = \sum c'' \otimes (v'v)a$，其中 $\sum c'' \otimes v' \otim
 \]
 其结构层同伦群满足 $\pi_i\bigl(B_\bullet \otimes^{\mathbf{L}}_{A_\bullet} C_\bullet\bigr) \cong \Tor_i^{A_\bullet}(B_\bullet, C_\bullet)$。当两个闭子概形 $Y, Z \subseteq X$ 发生非横向相交时，经典纤维积往往丢失高阶相交信息：例如在 $\A^2_k$ 中直线 $V(x)$ 与自身的超额自交里，经典纤维积仅得 $\Spec k[y]$，而导出纤维积 $V(x) \times^{\mathbf{L}}_{\A^2_k} V(x)$ 的结构环是 Koszul CDGA $K(x; k[y]) = k[y][e]/(e^2)$（$|e| = 1, de = 0$），其非零 $\pi_1 \cong k[y]$ 精确记录了超额相交。另一方面，若 $X$ 在闭点 $P$ 处正则，且 $P$ 是 $Y \cap Z$ 的孤立点使 $\OO_{Y,P} \otimes_{\OO_{X,P}} \OO_{Z,P}$ 具有有限长度，则各高阶 $\Tor$ 模皆有限长度且高于 $\dim\OO_{X,P}$ 次为零，此时导出纤维积结构层同伦群的交错长度和 $\sum_{i \ge 0} (-1)^i \ell\bigl(\Tor_i^{\OO_{X,P}}(\OO_{Y,P}, \OO_{Z,P})\bigr)$ 正是 \textbf{Serre 相交重数公式}。
 
-余切复形（定义~\ref{def:ch17-cotangent}）同样无条件地粘合为任意导出概形态射 $f \colon X \to Y$ 的\textbf{相对余切复形} $\Lcot_{X/Y} \in \mathrm{QCoh}(X)$，且对\emph{任意}导出基变换 $Y' \to Y$ 自动满足 $\Lcot_{X'/Y'} \simeq g^*\Lcot_{X/Y}$（无需平坦或 $\Tor$-独立性假设），传递正合三角也整体成立。此外，导出概形与导出 Artin 叠（卷一·第~16--18 章）将模空间（第~12.3 节）的无穷小形变 $T^1$ 与障碍空间 $T^2$ 统一编码进 $\Lcot_X$ 的同伦群中：光滑与局部完全交模空间自然升级为\textbf{准光滑}（quasi-smooth，即 $\Lcot_X$ 具有同调 $[0, 1]$-振幅——上同调 $[-1, 0]$-振幅——的完美复形）导出概形，其结构层在经典截断 $t_0(X)$ 的凝聚层 Grothendieck 群 $G_0(t_0(X))$ 中的类给出\textbf{虚结构层} $[\OO_X^{\mathrm{vir}}] = \sum_{i \ge 0}(-1)^i[\pi_i(\OO_X)]$，亦即 $K$-理论虚拟基本类；该类经 Riemann--Roch 同态 $\tau([\OO_X^{\mathrm{vir}}]) = \operatorname{td}(T_X^{\mathrm{vir}}) \cap [X]^{\mathrm{vir}}$ 扣除虚切丛的 Todd 类后，方给出 Chow 群 $A_{\mathrm{vdim}}(t_0(X))_\Q$ 中通常的 Behrend--Fantechi 虚拟基本类 $[X]^{\mathrm{vir}}$。
+余切复形（定义~\ref{def:ch17-cotangent}）同样无条件地粘合为任意导出概形态射 $f \colon X \to Y$ 的\textbf{相对余切复形} $\Lcot_{X/Y} \in \mathrm{QCoh}(X)$，且对\emph{任意}导出基变换 $Y' \to Y$ 自动满足 $\Lcot_{X'/Y'} \simeq g^*\Lcot_{X/Y}$（无需平坦或 $\Tor$-独立性假设），传递正合三角也整体成立。此外，导出概形与导出 Artin 叠（卷一第~16--18 章）将模空间（第~12.3 节）的无穷小形变 $T^1$ 与障碍空间 $T^2$ 统一编码进 $\Lcot_X$ 的同伦群中：光滑与局部完全交模空间自然升级为\textbf{准光滑}（quasi-smooth，即 $\Lcot_X$ 具有同调 $[0, 1]$-振幅——上同调 $[-1, 0]$-振幅——的完美复形）导出概形，其结构层在经典截断 $t_0(X)$ 的凝聚层 Grothendieck 群 $G_0(t_0(X))$ 中的类给出\textbf{虚结构层} $[\OO_X^{\mathrm{vir}}] = \sum_{i \ge 0}(-1)^i[\pi_i(\OO_X)]$，亦即 $K$-理论虚拟基本类；该类经 Riemann--Roch 同态 $\tau([\OO_X^{\mathrm{vir}}]) = \operatorname{td}(T_X^{\mathrm{vir}}) \cap [X]^{\mathrm{vir}}$ 扣除虚切丛的 Todd 类后，方给出 Chow 群 $A_{\mathrm{vdim}}(t_0(X))_\Q$ 中通常的 Behrend--Fantechi 虚拟基本类 $[X]^{\mathrm{vir}}$。
 
 % ============================================================================
-\section{形式化与符号镜像}\label{sec:ch17-code}
+\section{形式化与符号计算}\label{sec:ch17-code}
 % ============================================================================
 
 \subsection{SymPy：Hilbert 级数与 Koszul 复形的维数计数}\label{subsec:ch17-sympy}
@@ -566,9 +566,9 @@ end DGMirror
 
 \begin{masterbox}[分类不变量账本与跨章联系：拟同构、Koszul 对偶与余切复形]
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{DGA 的拟同构分类}：域上 DGA 在拟同构串意义下由极小 $A_\infty$-代数 $(H_*A, m_2, m_3, \dots)$ 在 $A_\infty$-同构下完全决定（定理~\ref{thm:ch17-kadeishvili}）；$H_*A$ 只是一阶信息，非平凡的 Massey 积（命题~\ref{prop:ch17-massey-formal}）是形式性的障碍。单连通有理空间的有理同伦型由极小 Sullivan 模型完全分类（卷五·第~11 章）。
-    \item \textbf{导出张量积}：任何 dg 模都有半自由分解，K-投射/K-平坦对象上的普通函子计算导出函子；$\Tor^A_*(k,k) = H_*(BA)$。导出范畴与模型范畴的一般理论见卷一·第~17 章，模上的 $\Tor$、$\Ext$ 见第~5.3 节。
-    \item \textbf{Koszul 对偶}：二次代数 $A$ 是 Koszul 的，当且仅当 $\Tor^A(k,k)$ 集中在对角线，此时 $\Ext_A(k,k) = A^!$、$\Omega(A^{\text{!`}})$ 是极小模型，且 $H_A(t)H_{A^!}(-t) = 1$（必要不充分）。$\Sym V \leftrightarrow \bigwedge V^*$ 回到第~10.1 节的 Koszul 复形；$\mathrm{Com}^! = \mathrm{Lie}$、$\mathrm{Ass}^! = \mathrm{Ass}$ 是卷一·第~14 章算畴理论中的对应陈述。
+    \item \textbf{DGA 的拟同构分类}：域上 DGA 在拟同构串意义下由极小 $A_\infty$-代数 $(H_*A, m_2, m_3, \dots)$ 在 $A_\infty$-同构下完全决定（定理~\ref{thm:ch17-kadeishvili}）；$H_*A$ 只是一阶信息，非平凡的 Massey 积（命题~\ref{prop:ch17-massey-formal}）是形式性的障碍。单连通有理空间的有理同伦型由极小 Sullivan 模型完全分类（卷五第~11 章）。
+    \item \textbf{导出张量积}：任何 dg 模都有半自由分解，K-投射/K-平坦对象上的普通函子计算导出函子；$\Tor^A_*(k,k) = H_*(BA)$。导出范畴与模型范畴的一般理论见卷一第~17 章，模上的 $\Tor$、$\Ext$ 见第~5.3 节。
+    \item \textbf{Koszul 对偶}：二次代数 $A$ 是 Koszul 的，当且仅当 $\Tor^A(k,k)$ 集中在对角线，此时 $\Ext_A(k,k) = A^!$、$\Omega(A^{\text{!`}})$ 是极小模型，且 $H_A(t)H_{A^!}(-t) = 1$（必要不充分）。$\Sym V \leftrightarrow \bigwedge V^*$ 回到第~10.1 节的 Koszul 复形；$\mathrm{Com}^! = \mathrm{Lie}$、$\mathrm{Ass}^! = \mathrm{Ass}$ 是卷一第~14 章算畴理论中的对应陈述。
     \item \textbf{余切复形与导出几何}：$H_0(\Lcot_{B/A}) = \Omega_{B/A}$（第~12.2 节）；$\Lcot \simeq 0$ 刻画平展，$\Lcot$ 集中在零次且投射刻画光滑，$\Lcot$ 为两项完美复形刻画局部完全交。$D^0 = \Der$，$D^1 = \operatorname{Exal}$ 分类平方零扩张与一阶形变（$T^1$，超曲面情形为 Tjurina 代数），$D^2$ 容纳障碍；结合代数一侧的对应物是第~6.2 节的 $\HH^2$ 与 $\HH^3$，特征零时 $D^n \cong \operatorname{Harr}^{n+1}$。以单纯交换环为局部模型的导出概形 $\Spec(A_\bullet)$ 将导出张量积实现为导出纤维积 $\times^{\mathbf{L}}$，并使 $\Lcot_{X/Y}$ 无条件满足基变换，直接支撑现代相交理论与形变--障碍理论。
   \end{itemize}
 \end{masterbox}

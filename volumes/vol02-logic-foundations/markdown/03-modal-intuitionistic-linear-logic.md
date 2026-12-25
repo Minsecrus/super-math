@@ -95,7 +95,7 @@ $$
 >       \qquad
 >       w\Vdash\neg A \iff \forall u\ge w\,(u\not\Vdash A).
 > $$
-> 2. **Heyting 代数**：含顶元 $\top$ 与底元 $\bot$ 的有界格 $(H,\le,\land,\lor)$，若对任意 $a,b\in H$ 存在最大元 $a\Rightarrow b$ 满足伴随关系 $c\land a \le b \iff c \le (a\Rightarrow b)$，则称其为**Heyting 代数**（回调卷一·第 11 章：任意拓扑空间的开集格 $\mathcal{O}(X)$ 及任意 Topos 的子对象分类子 $\Omega$ 皆构成 Heyting 代数；布尔代数恰为满足 $a\lor\neg a=\top$ 的特例）。
+> 2. **Heyting 代数**：含顶元 $\top$ 与底元 $\bot$ 的有界格 $(H,\le,\land,\lor)$，若对任意 $a,b\in H$ 存在最大元 $a\Rightarrow b$ 满足伴随关系 $c\land a \le b \iff c \le (a\Rightarrow b)$，则称其为**Heyting 代数**（回调卷一第 11 章：任意拓扑空间的开集格 $\mathcal{O}(X)$ 及任意 Topos 的子对象分类子 $\Omega$ 皆构成 Heyting 代数；布尔代数恰为满足 $a\lor\neg a=\top$ 的特例）。
 
 通过将 $\mathbf{IPC}$ 的一致素理论（对推演封闭且具析取性，按包含排序；不可只取极大者，否则退化为经典逻辑）作为偏序世界，可证 $\mathbf{IPC}$ 对偏序遗传 Kripke 框架可靠且完备；借助林登鲍姆–塔斯基商代数亦对全体 Heyting 代数完备。在语法与语义双侧均可证明直觉主义核心构造性特征——**析取性质**（DP）：$\vdash_{\mathbf{IPC}} A\lor B \implies \vdash_{\mathbf{IPC}} A$ 或 $\vdash_{\mathbf{IPC}} B$，以及一阶情形（设语言含常元）的**存在性质**（EP）：$\vdash_{\mathbf{IQC}} \exists x\,A(x) \implies$ 存在闭项 $t$ 使 $\vdash_{\mathbf{IQC}} A(t)$（Kripke 粘合证明见习题 3.5）。
 
@@ -123,7 +123,7 @@ $$
 > [!IMPORTANT] 定理 3.4（Danos–Regnier 正确性判准）
 > 给定一个 **MLL** 证明结构 $\mathcal{R}$。对 $\mathcal{R}$ 中的每一个 $\mathbin{\wp}$ 节点，任选保留其左前提边或右前提边（删去另一条），所得无向图称为 $\mathcal{R}$ 的一个**切换**（switching）。则 $\mathcal{R}$ 是对应于某个有效无切 **MLL** 推导的**证明网**，当且仅当 $\mathcal{R}$ 的**每一个切换都是连通且无环的图（即一棵树）**。
 
-如卷一·第 12 章所述，线性逻辑在范畴论中精确对应**$*$-自治范畴**（symmetric monoidal closed category with a dualizing object $\bot$），证明网则是消除顺序语法冗余的弦图演算原型，直接连接线性类型系统与量子线路不可克隆定理（禁止对量子态做收缩复制与弱化丢弃）。
+如卷一第 12 章所述，线性逻辑在范畴论中精确对应**$*$-自治范畴**（symmetric monoidal closed category with a dualizing object $\bot$），证明网则是消除顺序语法冗余的弦图演算原型，直接连接线性类型系统与量子线路不可克隆定理（禁止对量子态做收缩复制与弱化丢弃）。
 
 ### 3.3.2 亚结构逻辑光谱：相干逻辑与 Lambek 演算
 
@@ -139,7 +139,7 @@ $$
 > (1) **混淆 $\mathbf{GL}$ 的“无无穷上升链”与 $\mathbf{S4}$ 传递性**：$\mathbf{GL}$ 框架必须是*反自反*的——只要某个世界出现自环 $wRw$，取 $V(p)=W\setminus\{w\}$，则 $w\models\Box(\Box p\to p)$ 而 $w\not\models\Box p$，Löb 公理即被证伪（自环给出无穷上升链 $wRwRw\cdots$）；
 >   (2) **在直觉主义 Kripke 模型里将 $w\not\Vdash A$ 当成 $w\Vdash\neg A$**：前者仅表示当前信息态 $w$ 尚未证实 $A$（将来扩展 $u\ge w$ 仍可能证实 $A$），而后者要求在*所有未来世界* $u\ge w$ 中都永远不可能证实 $A$。
 
-## 3.4 代码镜像：有限 Kripke 模型检验与互模拟商缩减
+## 3.4 代码：有限 Kripke 模型检验与互模拟商缩减
 
 ### Python：有限 Kripke 模型检验器与互模拟最小商模型构造
 
@@ -213,7 +213,7 @@ print("Bisimulation preserves modal formula:", ok)
   **运行结果与观察**：在有限严格偏序 DAG 上 Löb 公理 $\mathbf{GL}$ 在全部 $4$ 个世界均成立（`True`）；分区细化自动识别出世界 $1$ 与世界 $2$ 互模拟，将 $4$ 世界模型无损压缩至 $3$ 世界商模型，测试公式真值完全一致。
 
 > [!NOTE] 从非经典逻辑走向力迫、Topos 与线性量子
-> 本章的模态框架在后续各卷反复登场：第 9 章将集合论力迫扩展视作可达关系确立 $\mathbf{S4.2}$ 力迫模态逻辑；第 11 章把直觉主义 Heyting 代数升级为 Topos 内部逻辑（呼应卷一·第 11 章）；而线性逻辑与 MLL 证明网则与卷一·第 12 章弦图演算及量子信息不可克隆原理一脉相承。
+> 本章的模态框架在后续各卷反复登场：第 9 章将集合论力迫扩展视作可达关系确立 $\mathbf{S4.2}$ 力迫模态逻辑；第 11 章把直觉主义 Heyting 代数升级为 Topos 内部逻辑（呼应卷一第 11 章）；而线性逻辑与 MLL 证明网则与卷一第 12 章弦图演算及量子信息不可克隆原理一脉相承。
 
 ## 本章习题
 

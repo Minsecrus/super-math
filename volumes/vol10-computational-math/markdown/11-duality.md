@@ -45,7 +45,7 @@
 > $$
 > 2. 令非零法向量 $a \coloneqq y - p \neq 0$，则存在 $\varepsilon = \|y-p\|_2^2 > 0$ 使对所有 $z\in C$ 均有 $\langle a, y\rangle \ge \langle a, z\rangle + \varepsilon$，即超平面严格分离 $y$ 与 $C$。
 
-**证明.** (1) 在有限维欧氏空间 ${\mathbb{R}}^n$ 中，任取 $z_0\in C$ 并记 $r \coloneqq \|z_0-y\|_2$，则极小化 $\|z-y\|_2^2$ 等价于在非空紧集 $C\cap\overline{B}(y,r)$ 上极小化连续函数，由紧集上连续函数必取最值（卷三·第 1–2 章 Bolzano–Weierstrass 与紧致性）知极小点 $p$ 存在；更一般地，闭凸集最佳逼近点的存在唯一性可直接调用卷三·第 12 章（定理 12.2）的 Hilbert 空间闭凸集投影定理。下证变分不等式：对任意 $z\in C$ 及 $t\in(0,1]$，因 $p+t(z-p)\in C$，有
+**证明.** (1) 在有限维欧氏空间 ${\mathbb{R}}^n$ 中，任取 $z_0\in C$ 并记 $r \coloneqq \|z_0-y\|_2$，则极小化 $\|z-y\|_2^2$ 等价于在非空紧集 $C\cap\overline{B}(y,r)$ 上极小化连续函数，由紧集上连续函数必取最值（卷三第 1–2 章 Bolzano–Weierstrass 与紧致性）知极小点 $p$ 存在；更一般地，闭凸集最佳逼近点的存在唯一性可直接调用卷三第 12 章（定理 12.2）的 Hilbert 空间闭凸集投影定理。下证变分不等式：对任意 $z\in C$ 及 $t\in(0,1]$，因 $p+t(z-p)\in C$，有
 
 $$
 \|p - y\|_2^2
@@ -63,7 +63,7 @@ $$
   \ge \|y - p\|_2^2 = \varepsilon > 0,
 $$
 
-对所有 $z\in C$ 成立，从而 $y$ 与 $C$ 被严格分离。注意与依赖选择公理的无穷维 Hahn–Banach 几何分离定理（卷三·第 11 章）不同，此处经由欧氏投影显式构造出分离法向量 $a=y-p$，是免于选择公理的构造性证明。 $\blacksquare$
+对所有 $z\in C$ 成立，从而 $y$ 与 $C$ 被严格分离。注意与依赖选择公理的无穷维 Hahn–Banach 几何分离定理（卷三第 11 章）不同，此处经由欧氏投影显式构造出分离法向量 $a=y-p$，是免于选择公理的构造性证明。 $\blacksquare$
 
 由定理 11.2 同样可得一般分离定理：若非空凸集 $C_1,C_2\subseteq{\mathbb{R}}^n$ 不相交，则存在非零向量 $a\in{\mathbb{R}}^n$ 使 $\sup_{x\in C_1}\langle a,x\rangle \le \inf_{y\in C_2}\langle a,y\rangle$（取差集 $C_1-C_2$ 的闭包边界或对 $0\notin C_1-C_2$ 取逼近序列并在单位球面上取子列极限即证）。将严格分离施加于 $\operatorname{epi} f\subseteq{\mathbb{R}}^{n+1}$，立即导出凸分析最根本的对偶对合定理。
 
@@ -308,7 +308,7 @@ $$
 >   f_1(x,y) = \frac{x^2}{y} \le 0.
 > $$
 >
-> 函数 $f_0$ 显然为凸函数，而 $f_1(x,y)=x^2/y$ 的 Hessian 矩阵为 $\frac{2}{y^3}\binom{y}{-x}\binom{y}{-x}^T\succeq 0$，故该问题在开凸集 $\mathcal{D}$ 上确为凸规划问题，尽管目标与约束函数均非严格凸。然而对一切 $(x,y)\in\mathcal{D}$ 皆有 $x^2/y\ge 0$，不存在严格可行点（Slater 条件失效）。可行集为 $\{(0,y):y>0\}$，因而原始最优值为 $p^* = e^0 = \mathbf{1}$。
+> 函数 $f_0$ 显然为凸函数，而 $f_1(x,y)=x^2/y$ 的 Hessian 矩阵为 $\frac{2}{y^3}\binom{y}{-x}\binom{y}{-x}^T\succeq 0$，故尽管目标与约束函数均非严格凸，该问题在开凸集 $\mathcal{D}$ 上仍为凸规划问题。然而对一切 $(x,y)\in\mathcal{D}$ 皆有 $x^2/y\ge 0$，不存在严格可行点（Slater 条件失效）。可行集为 $\{(0,y):y>0\}$，因而原始最优值为 $p^* = e^0 = \mathbf{1}$。
 >
 > 反观其 Lagrange 对偶函数：对任意 $\lambda\ge 0$，
 >
@@ -383,7 +383,7 @@ $$
 
 对三角形 $K_3$（三边权均为 $1$），由 $\mathbf{1}^T X\mathbf{1}\ge 0$ 得 $\sum_{i<j}X_{ij}\ge -3/2$，故割值 $\sum_{i<j}(1-X_{ij})/2 \le 9/4$，且在 $X_{ij}=-1/2$（$i\neq j$，对应三向量互成 $120^\circ$）处达到。
 
-为从 SDP 最优解 $X^*=V^T V$（列向量 $v_i\in\mathbb{S}^{n-1}$）恢复离散割，**Goemans–Williamson 舍入**抽取标准高斯随机向量 $r\sim\mathcal{N}(0,I_n)$ 并令 $s_i \coloneqq \operatorname{sign}(v_i^T r)$。直接调用卷九·第 8 章（定理 8.13）的随机超平面舍入近似比定理，即得期望割值保证 $\mathbb{E}[\mathrm{Cut}(s)] \ge \alpha_{\mathrm{GW}}\,p_{\mathrm{SDP}}$（其中 $\alpha_{\mathrm{GW}} \approx 0.87856$）。对 $K_3$ 而言，相邻向量夹角 $\theta=2\pi/3$ 使每条边被割概率恰为 $2/3$，期望割值为 $3\times(2/3)=2$，精确达到最大整割（第 11.4 节数值镜像将进一步在 $10$ 顶点 Petersen 图上实测该松弛界 $12.5$ 与舍入近似比 $0.8798$）。
+为从 SDP 最优解 $X^*=V^T V$（列向量 $v_i\in\mathbb{S}^{n-1}$）恢复离散割，**Goemans–Williamson 舍入**抽取标准高斯随机向量 $r\sim\mathcal{N}(0,I_n)$ 并令 $s_i \coloneqq \operatorname{sign}(v_i^T r)$。直接调用卷九第 8 章（定理 8.13）的随机超平面舍入近似比定理，即得期望割值保证 $\mathbb{E}[\mathrm{Cut}(s)] \ge \alpha_{\mathrm{GW}}\,p_{\mathrm{SDP}}$（其中 $\alpha_{\mathrm{GW}} \approx 0.87856$）。对 $K_3$ 而言，相邻向量夹角 $\theta=2\pi/3$ 使每条边被割概率恰为 $2/3$，期望割值为 $3\times(2/3)=2$，精确达到最大整割（第 11.4 节数值实验将进一步在 $10$ 顶点 Petersen 图上实测该松弛界 $12.5$ 与舍入近似比 $0.8798$）。
 
 半定规划的另一深远应用在于将非凸多项式全局优化转化为递增阶数的凸 SDP 层次。
 
@@ -399,7 +399,7 @@ $$
 >
 >   则每个 $\gamma_r$ 可由单个 SDP 计算，且由 Putinar 正性定理（Positivstellensatz）单调收敛于真值：$\gamma_r\uparrow p^*$（$r\to\infty$）。
 
-**证明.** (1) 本结论即卷四·第 8 章（引理 8.49）Gram 矩阵刻画在实数域 ${\mathbb{R}}$ 上的特例：若 $p(x)=v_d(x)^T Q v_d(x)$ 且 $Q\succeq 0$，作谱分解 $Q=\sum_k \lambda_k u_k u_k^T$（$\lambda_k\ge 0$）并令 $q_k(x)\coloneqq\sqrt{\lambda_k}\,u_k^T v_d(x)$ 即得 $p(x)=\sum_k q_k(x)^2$；反之若 $p=\sum_k q_k^2$，最高次项为正平方和不相消故每个 $q_k$ 次数至多为 $d$，写成 $q_k(x)=u_k^T v_d(x)$，则 $Q\coloneqq\sum_k u_k u_k^T\succeq 0$ 满足 $p(x)=v_d(x)^T Q v_d(x)$。
+**证明.** (1) 本结论即卷四第 8 章（引理 8.49）Gram 矩阵刻画在实数域 ${\mathbb{R}}$ 上的特例：若 $p(x)=v_d(x)^T Q v_d(x)$ 且 $Q\succeq 0$，作谱分解 $Q=\sum_k \lambda_k u_k u_k^T$（$\lambda_k\ge 0$）并令 $q_k(x)\coloneqq\sqrt{\lambda_k}\,u_k^T v_d(x)$ 即得 $p(x)=\sum_k q_k(x)^2$；反之若 $p=\sum_k q_k^2$，最高次项为正平方和不相消故每个 $q_k$ 次数至多为 $d$，写成 $q_k(x)=u_k^T v_d(x)$，则 $Q\coloneqq\sum_k u_k u_k^T\succeq 0$ 满足 $p(x)=v_d(x)^T Q v_d(x)$。
 
 (2) 若 $p-\gamma = \sigma_0+\sum_{i=1}^m\sigma_i g_i$ 且 $\sigma_i$ 为 SOS，则对任意 $x\in K$ 有 $g_i(x)\ge 0$ 与 $\sigma_i(x)\ge 0$，故 $p(x)\ge\gamma$，从而 $\gamma_r\le\gamma_{r+1}\le p^*$。由 Putinar 正性定理，在阿基米德条件下，对任意 $\varepsilon>0$，在 $K$ 上严格正的多项式 $p(x)-(p^*-\varepsilon)$ 必属于 $\mathcal{M}(g)$，故对充分大的阶数 $r$ 成立 $\gamma_r \ge p^*-\varepsilon$，即 $\lim_{r\to\infty}\gamma_r = p^*$。 $\blacksquare$
 
@@ -479,7 +479,7 @@ $$
 
 并沿严格保持 $x>0, s>0$ 的最大比例步长前进。消去 $\Delta x,\Delta s$ 化归为对称正定正规方程 $(A D A^T)\Delta y = r_p + A\bigl((x\circ r_d - r_c)/s\bigr)$（其中 $D=\operatorname{diag}(x/s)$，$r_c=\mu_t\mathbf{1}-x\circ s$）。实用中仅需 $10$–$40$ 步即可将对偶间隙与可行残差同步压至机器精度，迭代次数几乎不随维数 $n$ 增长。
 
-当决策变量叠加离散整性要求 $x\in{\mathbb{Z}}^n$ 时，便进入混合整数线性规划（MILP）领域：一般而言 MILP 是 NP-难的（卷九·第 11 章），但当约束矩阵具有特殊组合结构时，其线性规划松弛自动给出整数最优解。
+当决策变量叠加离散整性要求 $x\in{\mathbb{Z}}^n$ 时，便进入混合整数线性规划（MILP）领域：一般而言 MILP 是 NP-难的（卷九第 11 章），但当约束矩阵具有特殊组合结构时，其线性规划松弛自动给出整数最优解。
 
 > [!NOTE] 定义 11.19（全幺模性、分支定界与 Gomory 割平面）
 > 1. **全幺模矩阵**（TUM）：若整数矩阵 $A\in{\mathbb{Z}}^{m\times n}$ 的每一个方子矩阵行列式均属于 $\{-1, 0, +1\}$（特别地，其全部元素只能取 $0,\pm 1$），称 $A$ 是**全幺模**的。
@@ -576,7 +576,7 @@ $$
 | SOS | Gram 阵 SDP | Putinar 阿基米德 | Lasserre 递增 SDP 层次 |
 | MILP | 多面体 $\cap{\mathbb{Z}}^n$ | TUM（无间隙） | 分支定界 + Gomory 割 |
 
-## 11.4 数值镜像：原始-对偶内点法与 Max-Cut SDP 舍入
+## 11.4 数值实验：原始-对偶内点法与 Max-Cut SDP 舍入
 
 工业建模环境中，`CVXPY` 等凸优化建模语言可将规范凸问题自动编译并派发至底层锥求解器；本节完全依靠纯 Python（NumPy / SciPy）从零实现两套核心算法并输出量化诊断：
 
@@ -714,8 +714,8 @@ Exact=12 GW_best=12 GW_mean=11.00 ratio=0.8798
 > [!NOTE] 多维视角与跨卷贯通：对合对偶、实代数几何与离散精确性
 > 本章建立的“支撑—对偶—松弛—割平面”谱系在全书中占据承上启下的枢纽位置：
 >
-> 1. **范畴与分析接口**：Fenchel 共轭 $f\mapsto f^*$ 是有序函数格上的逆变 Galois 伴随（卷一·第 6 章），而 Fenchel–Moreau 定理 $f^{**}=f$ 刻画了正常闭凸函数作为该伴随闭包不动点的精确地位。
-> 2. **代数与组合接口**：命题 11.15 的 SOS/Lasserre 层次把卷四·第 8 章实闭域上的非负多项式判定转化为半定规划；定理 11.20 的全幺模整性直接解释了卷九·第 7 章网络流与二分图匹配中为何 LP 松弛零间隙且自动产出整数解。
+> 1. **范畴与分析接口**：Fenchel 共轭 $f\mapsto f^*$ 是有序函数格上的逆变 Galois 伴随（卷一第 6 章），而 Fenchel–Moreau 定理 $f^{**}=f$ 刻画了正常闭凸函数作为该伴随闭包不动点的精确地位。
+> 2. **代数与组合接口**：命题 11.15 的 SOS/Lasserre 层次把卷四第 8 章实闭域上的非负多项式判定转化为半定规划；定理 11.20 的全幺模整性直接解释了卷九第 7 章网络流与二分图匹配中为何 LP 松弛零间隙且自动产出整数解。
 > 3. **后续优化与随机接口**：本节的近端算子 $\operatorname{prox}_{\tau f}$ 与 Moreau 包络将是第 12 章近端梯度（ISTA/FISTA）与 ADMM 算子分裂的核心原语；Slater 强对偶思想亦将在第 16 章升级为无穷维最优传输的 Kantorovich 对偶定理。
 
 ## 本章习题

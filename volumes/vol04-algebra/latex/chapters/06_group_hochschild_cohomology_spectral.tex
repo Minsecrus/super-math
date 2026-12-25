@@ -6,7 +6,7 @@
 \begin{intuition}[粘合的方式与障碍：把分类问题化为上链方程]
   代数中大量分类问题具有同一形状：已知“核”与“商”，问有多少种方式把它们粘合成整体，以及粘合何时不可能。给定群 $G$ 与 $G$-模 $M$，以 $M$ 为正规子群、商群为 $G$ 的群 $E$ 有多少种？给定代数 $A$，它的乘法能否沿参数 $t$ 形变？本章说明两类问题都归结为某个上链复形的上同调：$H^1$ 记录选择的自由度（补群的共轭类、外导子），$H^2$ 记录粘合方式（群扩张、无穷小形变），$H^3$ 容纳把粘合推进到下一阶的障碍。谱序列则把大对象的上同调拆成小块（正规子群与商群、滤过的各层）逐页计算。
 
-  在三大试水宇宙中，这些群各有具体面貌。\emph{算术}：设 $L = \Q(\sqrt d)$，$G = \Gal(L/\Q) = \{1, \tau\}$ 作用于乘法群 $L^\times$。Hilbert 定理 90（第~8.2 节）即 $H^1(G, L^\times) = 0$；由循环群上同调的周期性（命题~\ref{prop:ch6-cyclic}），$H^2(G, L^\times) \cong \Q^\times/\Nm_{L/\Q}(L^\times)$ 度量哪些有理数是范数。取 $d = -1$，范数 $a^2 + b^2$ 非负，故 $-1$ 不是范数，$H^2 \ne 0$；这一非零类对应 $\Q$ 上的 Hamilton 四元数代数，并通向第~4.2 节的 Brauer 群与卷六·第~1.3 节的类域论。\emph{几何}：对 $A = k[x_1, \dots, x_n]$，$\HH^1(A, A)$ 是向量场之模 $\Der_k(A)$，$\HH^2(A, A)$ 是双向量场之模；$k[x, y]$ 上的双向量 $\partial_x \wedge \partial_y$ 把交换乘法形变为满足 $x \star y - y \star x = t$ 的 Weyl 代数。\emph{非交换线性}：矩阵代数 $M_n(k)$ 是可分代数，对一切双模 $M$ 有 $\HH^i(M_n(k), M) = 0$（$i \ge 1$），因而 $M_n(k)$ 的导子都是内导子，乘法没有非平凡形变；有限群 $G \subseteq \GL_n(k)$ 在 $\Char k$ 不整除 $|G|$ 时满足 $H^i(G, k^n) = 0$（$i \ge 1$），而当 $p$ 为奇素数时，由 $u = \begin{psmallmatrix} 1 & 1 \\ 0 & 1 \end{psmallmatrix}$ 生成的 $\Z/p \subseteq \GL_2(\F_p)$ 给出 $H^1(\Z/p, \F_p^2) \cong \F_p$：模表示携带非零上同调。
+  在三大试水宇宙中，这些群各有具体面貌。\emph{算术}：设 $L = \Q(\sqrt d)$，$G = \Gal(L/\Q) = \{1, \tau\}$ 作用于乘法群 $L^\times$。Hilbert 定理 90（第~8.2 节）即 $H^1(G, L^\times) = 0$；由循环群上同调的周期性（命题~\ref{prop:ch6-cyclic}），$H^2(G, L^\times) \cong \Q^\times/\Nm_{L/\Q}(L^\times)$ 度量哪些有理数是范数。取 $d = -1$，范数 $a^2 + b^2$ 非负，故 $-1$ 不是范数，$H^2 \ne 0$；这一非零类对应 $\Q$ 上的 Hamilton 四元数代数，并通向第~4.2 节的 Brauer 群与卷六第~1.3 节的类域论。\emph{几何}：对 $A = k[x_1, \dots, x_n]$，$\HH^1(A, A)$ 是向量场之模 $\Der_k(A)$，$\HH^2(A, A)$ 是双向量场之模；$k[x, y]$ 上的双向量 $\partial_x \wedge \partial_y$ 把交换乘法形变为满足 $x \star y - y \star x = t$ 的 Weyl 代数。\emph{非交换线性}：矩阵代数 $M_n(k)$ 是可分代数，对一切双模 $M$ 有 $\HH^i(M_n(k), M) = 0$（$i \ge 1$），因而 $M_n(k)$ 的导子都是内导子，乘法没有非平凡形变；有限群 $G \subseteq \GL_n(k)$ 在 $\Char k$ 不整除 $|G|$ 时满足 $H^i(G, k^n) = 0$（$i \ge 1$），而当 $p$ 为奇素数时，由 $u = \begin{psmallmatrix} 1 & 1 \\ 0 & 1 \end{psmallmatrix}$ 生成的 $\Z/p \subseteq \GL_2(\F_p)$ 给出 $H^1(\Z/p, \F_p^2) \cong \F_p$：模表示携带非零上同调。
 \end{intuition}
 
 % ============================================================================
@@ -247,7 +247,7 @@
 
 等价地，将 $\Z$ 的有限生成自由 $\Z[G]$-分解 $P_\bullet \to \Z$（例如标准分解）与其 $\Z$-对偶 $\Z \to P^\bullet = \Hom_\Z(P_\bullet, \Z)$ 沿复合 $P_0 \xrightarrow{\varepsilon} \Z \xrightarrow{\varepsilon^*} P_0^*$ 拼接成覆盖一切整数次的无环自由 $\Z[G]$-复形（\textbf{完全分解}，complete resolution）$F_\bullet$，则 $\widehat{H}^n(G, M) \cong H^n(\Hom_{\Z[G]}(F_\bullet, M))$ 对一切 $n \in \Z$ 统一成立。于是每个 $G$-模短正合列 $0 \to M' \to M \to M'' \to 0$ 皆诱导双向无限长正合列 $\cdots \to \widehat{H}^{-1}(G, M'') \to \widehat{H}^0(G, M') \to \widehat{H}^0(G, M) \to \widehat{H}^0(G, M'') \to \widehat{H}^1(G, M') \to \cdots$。特别地，对有限循环群 $G = \langle\sigma\rangle$，命题~\ref{prop:ch6-cyclic} 的周期性延拓到全体整数：$\widehat{H}^{k+2}(G, M) \cong \widehat{H}^k(G, M)$（$\forall\, k \in \Z$）。
 
-在局部类域论（卷六·第~1.3 节）中，设 $L/K$ 为局部域的有限 Galois 扩张、$G = \Gal(L/K)$，局部基本类 $u_{L/K} \in H^2(G, L^\times)$（$H^2(G, L^\times) \cong \tfrac{1}{[L:K]}\Z/\Z$ 的生成元）经下述杯积诱导对一切 $n \in \Z$ 成立的 \textbf{Tate 同构} $\widehat{H}^n(G, \Z) \xrightarrow{\sim} \widehat{H}^{n+2}(G, L^\times)$；取 $n = -2$ 即得局部 Artin 互反同构：
+在局部类域论（卷六第~1.3 节）中，设 $L/K$ 为局部域的有限 Galois 扩张、$G = \Gal(L/K)$，局部基本类 $u_{L/K} \in H^2(G, L^\times)$（$H^2(G, L^\times) \cong \tfrac{1}{[L:K]}\Z/\Z$ 的生成元）经下述杯积诱导对一切 $n \in \Z$ 成立的 \textbf{Tate 同构} $\widehat{H}^n(G, \Z) \xrightarrow{\sim} \widehat{H}^{n+2}(G, L^\times)$；取 $n = -2$ 即得局部 Artin 互反同构：
 \[
   \begin{aligned}
     G^{\mathrm{ab}} &= H_1(G, \Z) = \widehat{H}^{-2}(G, \Z) \\
@@ -549,7 +549,7 @@
   对定理~\ref{thm:ch6-lhs} 的谱序列应用命题~\ref{prop:ch6-five-term} (2) 与 (3)。后者也完成了定理~\ref{thm:ch6-inf-res} (2) 的证明。
 \end{proof}
 
-把 $G$ 视为离散群时，分类空间 $BG$ 是 $K(G,1)$（卷五·第~14 章）。此时 $H^n(G,\Z)\cong H^n(BG;\Z)$。纤维化 $BN \to BG \to B(G/N)$ 的 Serre 谱序列（卷五·第~11 章）给出 LHS 谱序列，其中要保留商群对纤维上同调的作用。
+把 $G$ 视为离散群时，分类空间 $BG$ 是 $K(G,1)$（卷五第~14 章）。此时 $H^n(G,\Z)\cong H^n(BG;\Z)$。纤维化 $BN \to BG \to B(G/N)$ 的 Serre 谱序列（卷五第~11 章）给出 LHS 谱序列，其中要保留商群对纤维上同调的作用。
 
 \subsection{\texorpdfstring{算例：$\Z/p^2$ 与 $\Z/p \times \Z/p$}{算例：Z/p2 与 Z/p x Z/p}}
 
@@ -574,7 +574,7 @@
 \end{pitfall}
 
 % ============================================================================
-\section{符号与形式化镜像}\label{sec:ch6-code}
+\section{符号与形式化计算}\label{sec:ch6-code}
 % ============================================================================
 
 \subsection{Python：在 \texorpdfstring{$\F_p$}{Fp} 上解上链方程}
@@ -705,10 +705,10 @@ theorem section_hom_iff (f : G -> M) :
 
 \begin{masterbox}[分类不变量账本与跨章贯通]
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{群（上）同调、Tate 上同调与杯积}：交换核、作用给定的群扩张由 $H^2(G, M)$ 分类，补群共轭类由 $H^1(G, M)$ 分类；对偶的群同调满足 $H_1(G, \Z) \cong G^{\mathrm{ab}}$ 与 Hopf 公式 $H_2(G, \Z) \cong (R \cap [F, F])/[F, R]$（有限群时对应 Schur 乘子，第~3.2 节）。对有限群，Tate 上同调 $\widehat{H}^n(G, M)$ 沿范数映射统一正负次数；杯积赋予 $H^\bullet(G, R)$ 分次交换代数结构，并在局部类域论中借基本类诱导 Tate 同构与局部 Artin 互反律（卷六·第~1.3 节）。
+    \item \textbf{群（上）同调、Tate 上同调与杯积}：交换核、作用给定的群扩张由 $H^2(G, M)$ 分类，补群共轭类由 $H^1(G, M)$ 分类；对偶的群同调满足 $H_1(G, \Z) \cong G^{\mathrm{ab}}$ 与 Hopf 公式 $H_2(G, \Z) \cong (R \cap [F, F])/[F, R]$（有限群时对应 Schur 乘子，第~3.2 节）。对有限群，Tate 上同调 $\widehat{H}^n(G, M)$ 沿范数映射统一正负次数；杯积赋予 $H^\bullet(G, R)$ 分次交换代数结构，并在局部类域论中借基本类诱导 Tate 同构与局部 Artin 互反律（卷六第~1.3 节）。
     \item \textbf{代数形变与循环同调}：无穷小形变由 $\HH^2(A)$ 分类，障碍在 $\HH^3(A)$，$\HH^1$ 是外导子，$\HH^0$ 是中心；可分代数满足 $\HH^{\ge 1} = 0$；光滑交换代数的 $\HH_\bullet$ 与 $\HH^\bullet$ 由 HKR 定理给出为微分形式与多向量场。结合 Connes $B$-算子构造的循环同调 $HC_n(A)$ 经 SBI 长正合列与 $\HH_n(A)$ 相连，在光滑交换情形复原 de Rham 上同调。交换代数的形变与余切复形见第~16 章。
     \item \textbf{计算工具}：$H^n = \Ext^n$、$H_n = \Tor_n$（第~5.3 节）可由标准分解、周期分解或 Koszul 分解计算；循环群 Tate 上同调在全部整数次上 $2$-周期；有限群上同调被 $|G|$ 零化；LHS 谱序列与五项正合列把 $G$ 的上同调拆成 $N$ 与 $G/N$ 的上同调，但 $E_\infty$ 只确定分次对象。
-    \item \textbf{跨章接口}：$H^1(\Gal(L/K), L^\times) = 0$ 即 Hilbert 定理 90（第~8.2 节）；$H^2(\Gal(L/K), L^\times)$ 是相对 Brauer 群，循环情形化为范数商；导出函子与导出范畴分别见卷一·第~10、17 章；Serre 谱序列与分类空间 $BG$ 分别见卷五·第~11、14 章。
+    \item \textbf{跨章接口}：$H^1(\Gal(L/K), L^\times) = 0$ 即 Hilbert 定理 90（第~8.2 节）；$H^2(\Gal(L/K), L^\times)$ 是相对 Brauer 群，循环情形化为范数商；导出函子与导出范畴分别见卷一第~10、17 章；Serre 谱序列与分类空间 $BG$ 分别见卷五第~11、14 章。
   \end{itemize}
 \end{masterbox}
 

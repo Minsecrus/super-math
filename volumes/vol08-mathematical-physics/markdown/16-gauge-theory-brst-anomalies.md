@@ -1,7 +1,7 @@
 # 第 16 章 规范场论几何：Yang–Mills 量子化、BRST 上同调与手征反常
 
 > [!TIP] 无限维规范冗余的代数消解、拓扑孤子与量子对称性障碍
-> 经典 Yang–Mills 理论以底流形 $M$ 上紧李群 $G$ 主丛 $P\to M$ 为几何舞台（卷五·第 15–16 章）：规范势是主丛联络 $A\in{\mathcal{A}}$，场强是曲率 $F_A = \mathrm{d} A - i A\wedge A$。进入量子理论后，路径积分须在模去无限维规范变换群 $\mathcal{G}$ 的轨道空间 ${\mathcal{A}}/\mathcal{G}$ 上定义，由此展开四重结构：(1) 正则形式中的 Gauss 定律约束与轨道空间主丛的 Gribov–Singer 全局截面阻碍，催生 Faddeev–Popov 鬼场与 BRST/BV 上同调量子化；(2) 由同伦群 $\pi_3(G)\cong{\mathbb{Z}}$、$\pi_2(G/H)\cong{\mathbb{Z}}$ 与 $\pi_1(\mathrm{U}(1))\cong{\mathbb{Z}}$ 分类的瞬子、磁单极子与涡旋饱和 Bogomolny 界，瞬子隧穿形成 $\theta$-真空；(3) 费米子测度非不变性通过 Fujikawa 热核超迹直通 Atiyah–Singer 指标定理（卷五·第 19 章），并由 Stora–Zumino 下降方程锁定标准模型反常抵消与 't Hooft 反常匹配；(4) 离散主丛平行移动构造格点 Wilson 作用量，在无需固定规范的前提下严格确立 Elitzur 定理、强耦合面积律、Osterwalder–Seiler 反射正性与四维 Yang–Mills 质量间隙问题。
+> 经典 Yang–Mills 理论以底流形 $M$ 上紧李群 $G$ 主丛 $P\to M$ 为几何舞台（卷五第 15–16 章）：规范势是主丛联络 $A\in{\mathcal{A}}$，场强是曲率 $F_A = \mathrm{d} A - i A\wedge A$。进入量子理论后，路径积分须在模去无限维规范变换群 $\mathcal{G}$ 的轨道空间 ${\mathcal{A}}/\mathcal{G}$ 上定义，由此展开四重结构：(1) 正则形式中的 Gauss 定律约束与轨道空间主丛的 Gribov–Singer 全局截面阻碍，催生 Faddeev–Popov 鬼场与 BRST/BV 上同调量子化；(2) 由同伦群 $\pi_3(G)\cong{\mathbb{Z}}$、$\pi_2(G/H)\cong{\mathbb{Z}}$ 与 $\pi_1(\mathrm{U}(1))\cong{\mathbb{Z}}$ 分类的瞬子、磁单极子与涡旋饱和 Bogomolny 界，瞬子隧穿形成 $\theta$-真空；(3) 费米子测度非不变性通过 Fujikawa 热核超迹直通 Atiyah–Singer 指标定理（卷五第 19 章），并由 Stora–Zumino 下降方程锁定标准模型反常抵消与 't Hooft 反常匹配；(4) 离散主丛平行移动构造格点 Wilson 作用量，在无需固定规范的前提下严格确立 Elitzur 定理、强耦合面积律、Osterwalder–Seiler 反射正性与四维 Yang–Mills 质量间隙问题。
 
 ## 16.1 经典 Yang–Mills 约束与 Faddeev–Popov 固定规范
 
@@ -80,7 +80,7 @@ Faddeev–Popov 作用量虽打破局域规范对称，却保有精确全局费�
 > 分量形式为 $s A_\mu^a = \partial_\mu c^a + f^{abc} A_\mu^b c^c$、$s c^a = -\frac{1}{2} f^{abc} c^b c^c$。则：
 >
 > 1. $s$ 在离壳场空间上严格幂零：$s^2 = 0$；
-> 2. 在无限维规范李代数 ${\mathfrak{h}} = \operatorname{Lie}(\mathcal{G}) = \Omega^0(M,{\mathfrak{g}})$（括号 $[\xi,\eta] = -i[\xi,\eta]_{\mathrm{mat}}$）作用在 $\mathcal{R} = C^\infty({\mathcal{A}})$ 的**Chevalley–Eilenberg 上链复形**（卷四·第 6、13 章）$C^p({\mathfrak{h}};\mathcal{R}) = \operatorname{Hom}(\Lambda^p{\mathfrak{h}},\mathcal{R})$ 上，将鬼场 $c\in{\mathfrak{h}}^*\otimes{\mathfrak{h}}$ 认同为恒等 $1$-上链 $c(\xi)=\xi$，则微分 $\mathrm{d}_{\mathrm{CE}}$ 与 $s$ 在 $(A,c)$ 上完全重合，且 $H^0_{\mathrm{CE}}({\mathfrak{h}};\mathcal{R}) = C^\infty({\mathcal{A}})^{{\mathfrak{h}}}$；
+> 2. 在无限维规范李代数 ${\mathfrak{h}} = \operatorname{Lie}(\mathcal{G}) = \Omega^0(M,{\mathfrak{g}})$（括号 $[\xi,\eta] = -i[\xi,\eta]_{\mathrm{mat}}$）作用在 $\mathcal{R} = C^\infty({\mathcal{A}})$ 的**Chevalley–Eilenberg 上链复形**（卷四第 6、13 章）$C^p({\mathfrak{h}};\mathcal{R}) = \operatorname{Hom}(\Lambda^p{\mathfrak{h}},\mathcal{R})$ 上，将鬼场 $c\in{\mathfrak{h}}^*\otimes{\mathfrak{h}}$ 认同为恒等 $1$-上链 $c(\xi)=\xi$，则微分 $\mathrm{d}_{\mathrm{CE}}$ 与 $s$ 在 $(A,c)$ 上完全重合，且 $H^0_{\mathrm{CE}}({\mathfrak{h}};\mathcal{R}) = C^\infty({\mathcal{A}})^{{\mathfrak{h}}}$；
 > 3. 取**规范固定费米子** $\Psi \coloneqq \frac{1}{g^2}\int\bar c^a(\partial^\mu A_\mu^a + \frac{\xi}{2}B^a)\,\mathrm{d}^4 x$，则 $S_{\mathrm{eff}} = S_{\mathrm{YM}} + s\Psi$ 满足 $s S_{\mathrm{eff}} = 0$，且任意 BRST 闭观测量（$s\mathcal{O}=0$）的期望值 $\langle\mathcal{O}\rangle_\Psi$ 在 $\Psi\mapsto\Psi+\delta\Psi$ 下严格不变。
 
 **证明.** (1) 显然 $s^2\bar c = s B = 0$、$s^2 B = 0$。对奇场 $c$，由分次左导子得 $s^2 c = i(sc)c - i c(sc) = -c^3 + c^3 = 0$；对物质场 $\psi$，$s^2\psi = i(sc)\psi - i c(s\psi) = -c^2\psi + c^2\psi = 0$。对偶场 $A_\mu$，展开矩阵计算：
@@ -151,7 +151,7 @@ $$
 
 ## 16.3 瞬子、$\theta$-真空与单极子/涡旋拓扑孤子
 
-在四维欧氏空间 ${\mathbb{R}}^4$ 上，有限作用量 $S_{\mathrm{YM}}[A] = \frac{1}{2g^2}\int_{{\mathbb{R}}^4}\operatorname{tr}(F_{\mu\nu}F_{\mu\nu})\,\mathrm{d}^4 x < \infty$ 要求无穷远 $S^3_\infty$ 上渐近纯规范 $A_\mu \to i U\partial_\mu U^{-1}$。映射 $U: S^3_\infty\to G$ 由 $\pi_3(G)\cong{\mathbb{Z}}$ 分类，其卷绕数等于**Pontryagin 指标**（卷五·第 16 章）：
+在四维欧氏空间 ${\mathbb{R}}^4$ 上，有限作用量 $S_{\mathrm{YM}}[A] = \frac{1}{2g^2}\int_{{\mathbb{R}}^4}\operatorname{tr}(F_{\mu\nu}F_{\mu\nu})\,\mathrm{d}^4 x < \infty$ 要求无穷远 $S^3_\infty$ 上渐近纯规范 $A_\mu \to i U\partial_\mu U^{-1}$。映射 $U: S^3_\infty\to G$ 由 $\pi_3(G)\cong{\mathbb{Z}}$ 分类，其卷绕数等于**Pontryagin 指标**（卷五第 16 章）：
 
 $$
 k \coloneqq \frac{1}{16\pi^2}\int_{{\mathbb{R}}^4}\operatorname{tr}(F_{\mu\nu}\widetilde{F}_{\mu\nu})\,\mathrm{d}^4 x
@@ -167,7 +167,7 @@ $$
 > S_{\mathrm{YM}}[A] \ge \frac{8\pi^2}{g^2}|k|, \tag{16.11}
 > $$
 >
->   等号当且仅当 $F_{\mu\nu} = \pm\widetilde{F}_{\mu\nu}$（回调卷五·第 15 章）时成立，且一切（反）自对偶解自动满足 $D_\mu F_{\mu\nu} = 0$。
+>   等号当且仅当 $F_{\mu\nu} = \pm\widetilde{F}_{\mu\nu}$（回调卷五第 15 章）时成立，且一切（反）自对偶解自动满足 $D_\mu F_{\mu\nu} = 0$。
 > 2. **$\mathrm{SU}(2)$ BPST 单瞬子**：记自对偶 't Hooft 符号 $\eta^a_{ij}=\varepsilon_{aij}$、$\eta^a_{i4}=-\eta^a_{4i}=\delta_{ai}$，则 $k=1$ **BPST 瞬子**（BPST instanton）的显式正则解为
 >
 > $$
@@ -239,7 +239,7 @@ $$
 >   \partial_\mu\langle j_5^\mu(x)\rangle = \frac{1}{8\pi^2}\operatorname{tr}(F_{\mu\nu}\widetilde{F}_{\mu\nu}), \tag{16.14}
 > $$
 >
-> 在紧致无边四维自旋流形上积分并结合 McKean–Singer 超迹（卷五·第 19 章）即得 Atiyah–Singer 指标定理 $n_+ - n_- = \operatorname{Ind}(i\cancel{D}) = \frac{1}{16\pi^2}\int_M\operatorname{tr}(F_{\mu\nu}\widetilde{F}_{\mu\nu})\,\mathrm{d}^4 x = k$。微扰论中式 (16.14) 与单圈**Adler–Bell–Jackiw（ABJ）三角图** $\langle j_5^\mu j^\nu j^\rho\rangle$ 完全吻合，且由 Adler–Bardeen 定理免受高圈修正。
+> 在紧致无边四维自旋流形上积分并结合 McKean–Singer 超迹（卷五第 19 章）即得 Atiyah–Singer 指标定理 $n_+ - n_- = \operatorname{Ind}(i\cancel{D}) = \frac{1}{16\pi^2}\int_M\operatorname{tr}(F_{\mu\nu}\widetilde{F}_{\mu\nu})\,\mathrm{d}^4 x = k$。微扰论中式 (16.14) 与单圈**Adler–Bell–Jackiw（ABJ）三角图** $\langle j_5^\mu j^\nu j^\rho\rangle$ 完全吻合，且由 Adler–Bardeen 定理免受高圈修正。
 
 **证明.** 取厄米算子 $i\cancel{D}$ 的完备正交归一特征旋量 $i\cancel{D}\phi_n = \lambda_n\phi_n$，展开 $\psi = \sum_n a_n\phi_n$、$\bar\psi = \sum_n \bar b_n\phi_n^\dagger$。因 $a_n' = \sum_m(\delta_{nm}+X_{nm})a_m$（$X_{nm} = i\int\alpha\phi_n^\dagger\gamma_5\phi_m\,\mathrm{d}^4 x$）且 $\bar b_n$ 获相同因子，Grassmann 逆行列式变换律给出总雅可比 $J[\alpha] = \det(\mathbf{1}+X)^{-2} = \exp\bigl(-2i\int\alpha\sum_n\phi_n^\dagger\gamma_5\phi_n\,\mathrm{d}^4 x + O(\alpha^2)\bigr)$。引入热核调节子 $\mathcal{A}_4(x) \coloneqq \lim_{t\to 0^+}\operatorname{tr}_{\mathrm{spin,color}}(\gamma_5\bra{x}e^{-t(i\cancel{D})^2}\ket{x})$：一方面非零特征模 $(\phi_n,\gamma_5\phi_n)$ 成对正交消去，积分即得 McKean–Singer 超迹 $n_+-n_-$；另一方面由 Lichnerowicz 公式 $(i\cancel{D})^2 = -D^2 + \frac{i}{2}\gamma^\mu\gamma^\nu F_{\mu\nu}$，在平面波基中将 $D_\mu\mapsto D_\mu+ik_\mu$ 并标度 $k_\mu\mapsto k_\mu/\sqrt{t}$：
 
@@ -272,7 +272,7 @@ $$
 > \mathcal{A}^{abc} \coloneqq \sum_{R_L} \operatorname{tr}_{R_L}\bigl(T^a\{T^b, T^c\}\bigr) = 0. \tag{16.17}
 > $$
 
-**证明.** 将 $\widehat{F} = (\mathrm{d}+s)(A+c) - i(A+c)^2$ 按鬼数 $0,1,2$ 分解：零阶为 $\mathrm{d} A - i A^2 = F$；一阶为 $s A + \mathrm{d} c - i(Ac+cA) = s A - D c = 0$；二阶为 $s c - i c^2 = 0$，证毕 $\widehat{F} = F$。由 Chern–Weil 理论（卷五·第 16 章），$(\mathrm{d}+s)\omega_{2n+1}(A+c) = P_{2n+2}(\widehat{F}) = \mathrm{d}\omega_{2n+1}^0(A)$，逐阶对比鬼数即得 (16.16)。对无边流形 $M^{2n}$，由 $s\int_{M^{2n}}\omega_{2n}^1 = -\int_{M^{2n}}\mathrm{d}\omega_{2n-1}^2 = 0$ 验证相容性条件。在 $2n=4$ 情形展开 $\omega_5^0(A) = \operatorname{tr}(A(\mathrm{d} A)^2 - \frac{3i}{2}A^3\mathrm{d} A - \frac{3}{5}A^5)$ 的一阶 BRST 变分即得 $\omega_4^1 = \operatorname{tr}\bigl(c\,\mathrm{d}(A\mathrm{d} A - \frac{i}{2}A^3)\bigr)$（模 $\mathrm{d}$-恰当项），其领头三次项系数正比于 (16.17)。 $\blacksquare$
+**证明.** 将 $\widehat{F} = (\mathrm{d}+s)(A+c) - i(A+c)^2$ 按鬼数 $0,1,2$ 分解：零阶为 $\mathrm{d} A - i A^2 = F$；一阶为 $s A + \mathrm{d} c - i(Ac+cA) = s A - D c = 0$；二阶为 $s c - i c^2 = 0$，证毕 $\widehat{F} = F$。由 Chern–Weil 理论（卷五第 16 章），$(\mathrm{d}+s)\omega_{2n+1}(A+c) = P_{2n+2}(\widehat{F}) = \mathrm{d}\omega_{2n+1}^0(A)$，逐阶对比鬼数即得 (16.16)。对无边流形 $M^{2n}$，由 $s\int_{M^{2n}}\omega_{2n}^1 = -\int_{M^{2n}}\mathrm{d}\omega_{2n-1}^2 = 0$ 验证相容性条件。在 $2n=4$ 情形展开 $\omega_5^0(A) = \operatorname{tr}(A(\mathrm{d} A)^2 - \frac{3i}{2}A^3\mathrm{d} A - \frac{3}{5}A^5)$ 的一阶 BRST 变分即得 $\omega_4^1 = \operatorname{tr}\bigl(c\,\mathrm{d}(A\mathrm{d} A - \frac{i}{2}A^3)\bigr)$（模 $\mathrm{d}$-恰当项），其领头三次项系数正比于 (16.17)。 $\blacksquare$
 
 四维下降方程构成如下 $(\mathrm{d}, s)$ 阶梯双复形：
 
@@ -482,7 +482,7 @@ assert sum(d3 * d2 * y for d3, d2, t3, t2, y in sm) == 0
 >
 > ![矢量示意图](./figures/tikz-736908576f.svg)
 >
-> 跨卷坐标：(1) 第 16.2 节 Chevalley–Eilenberg 复形衔接卷四·第 6、13 章李代数上同调；(2) 第 16.3–16.4 节自对偶曲率、Pontryagin 指标与热核超迹延续卷五·第 15–16、19 章主丛、Chern–Weil 与 Atiyah–Singer 指标定理；(3) 第 16.5 节反射正性与公理化重构呼应第 12–13 章，而超对称定域化与 Chern–Simons 拓扑场论将在第 17–18 章深入展开。
+> 跨卷坐标：(1) 第 16.2 节 Chevalley–Eilenberg 复形衔接卷四第 6、13 章李代数上同调；(2) 第 16.3–16.4 节自对偶曲率、Pontryagin 指标与热核超迹延续卷五第 15–16、19 章主丛、Chern–Weil 与 Atiyah–Singer 指标定理；(3) 第 16.5 节反射正性与公理化重构呼应第 12–13 章，而超对称定域化与 Chern–Simons 拓扑场论将在第 17–18 章深入展开。
 
 ## 本章习题
 

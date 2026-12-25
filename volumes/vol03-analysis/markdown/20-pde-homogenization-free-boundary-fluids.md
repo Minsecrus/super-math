@@ -207,11 +207,11 @@ $$
 
 > **注 20.6（双线性结构平均化与平均三维 NS 有限时间爆破）**：记 Leray 投影 $\mathbb{P}$ 并将 NS 方程抽象写作 $\partial_t u + \nu A u = B(u, u)$（其中 $B(u, u) = -\mathbb{P}\operatorname{div}(u \otimes u)$ 为满足能量正交性 $\langle B(u, u), u \rangle = 0$ 且具备相同 $-1$ 阶标度与对称性的双线性算子）。Terence Tao（2016）证明了仅依赖这些抽象结构——*能量恒等式、标度对称性与局部频率交互*——不足以排除爆破：他对 $B$ 施加保持能量正交与标度律的群平均构造出平均双线性算子 $\tilde{B}$，在频域二进壳层上编码出**泵浦门、放大门与转子门**等二次逻辑电路，迫使单位能量波包依次沿几何级数高频壳层 $N_n \sim \lambda^n$ 无耗散地逐级传递并在有限时间 $T^* < \infty$ 内发生能量爆破（$\|u(t)\|_{\dot{H}^1} \to \infty$）。其启发在于：若三维真实 NS 方程全球正则，证明*必须*深度利用 $\tilde{B}$ 被抹平的具体几何相消与涡量结构；反之若要构造真实爆破，则需要超越壳层平均的物理空间涡旋编织机制。
 
-## 20.4 数值镜像：周期均匀化收敛与 PSOR 障碍自由边界
+## 20.4 数值实验：周期均匀化收敛与 PSOR 障碍自由边界
 
 ——
 
-#### 数值与代码镜像：Python / SciPy：一维周期均匀化 $O(\varepsilon)$ 误差阶与障碍问题自由边界定位
+#### Python / SciPy：一维周期均匀化 $O(\varepsilon)$ 误差阶与障碍问题自由边界定位
 
 下方脚本演示两项经典 PDE 深水区数值检验：(A) 求解 $-(a(x/\varepsilon) u_\varepsilon')' = 1$（$x \in (0, 1)$，$u_\varepsilon(0) = u_\varepsilon(1) = 0$，$a(y) = 2 + \sin(2\pi y)$），精确调和平均为 $a_{\mathrm{eff}} = \bigl(\int_0^1 (2+\sin 2\pi y)^{-1}\,\mathrm{d} y\bigr)^{-1} = \sqrt{3} \approx 1.73205081$，验证 $\varepsilon = 1/8, 1/16, 1/32, 1/64$ 下 $\|u_\varepsilon - u_0\|_{L^\infty}$ 呈精确一阶 $O(\varepsilon)$ 收敛；(B) 采用投影超松弛法（PSOR，$\omega = 1.92$）求解 $[-1, 1]$ 上抛物障碍 $\psi(x) = 1 - 4x^2$ 的障碍问题，与解析自由边界 $a^* = 1 - \frac{\sqrt{3}}{2} \approx 0.133975$ 比对。
 

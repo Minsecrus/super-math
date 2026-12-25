@@ -2,6 +2,8 @@
 
 > 现代几何与拓扑研究的是“局部平凡、整体弯曲或扭转”的空间：在任意一点的小邻域内，流形、向量丛与度量都能写成熟悉的欧氏坐标与矩阵；而曲率、上同调类、示性类与指标度量的，恰恰是这些局部碎片无法拼成整体平凡结构的障碍。作为《超级数学》第五卷，本书用六编 22 章打通光滑流形与外微积分、黎曼与辛几何、代数与低维拓扑、纤维丛与规范场、整体几何与离散计算，直至现代辛拓扑与非交换几何，始终把坐标无关的内蕴定义、显式局部算例与低维几何图像并置对照。
 
+  
+
 ### 一、全卷脉络与主要参考
 
 - **第一编：光滑流形与外微积分（第 1–3 章）**：图卡、切丛、横截性、Lie 导数、Frobenius 可积性、外微分、Stokes 定理与 de Rham 上同调。参考 **L. Nicolaescu** 与 **N. Hitchin**。
@@ -17,13 +19,15 @@
 - **如何用好代码与习题**：文中配以 Python（`NumPy`/`SciPy`）算例，用来计算测地线、单纯同调、离散外微积分与持续同调，把抽象不变量落成直观数字；不运行代码也不影响推导阅读。每章末附分层习题，完整解答收于《**超级几何学·习题全解**》。
 - **如何查阅工具附录**：**附录 A** 提供术语与“无坐标–坐标”对照速查，**附录 B** 汇总原典文献与跨卷接口，书末**名词索引**可直达首次定义处。
 
+  
+
 ### 三、记号与约定
 
 - **流形与外积**：流形默认 Hausdorff、第二可数且光滑；采用 Einstein 求和约定。外积取行列式约定 $(\alpha\wedge\beta)(X, Y) = \alpha(X)\beta(Y) - \alpha(Y)\beta(X)$，使 $\mathrm{d} x^1\wedge\cdots\wedge\mathrm{d} x^n$ 在标准立方体上积分为 $1$。
 - **曲率符号**：$R(X, Y)Z = \nabla_X\nabla_Y Z - \nabla_Y\nabla_X Z - \nabla_{[X, Y]}Z$，截面曲率 $K(X, Y) = \langle R(X, Y)Y, X\rangle / (|X|^2|Y|^2 - \langle X, Y\rangle^2)$，故单位球面 $K \equiv 1$。主丛曲率取 $F = \mathrm{d} A + \frac{1}{2}[A\wedge A]$（矩阵群时即 $\mathrm{d} A + A\wedge A$）。
 - **Laplace 算子与号差**：第 6 章几何流用分析约定 $\Delta = \operatorname{div}\circ\operatorname{grad}$（非正）；第 17–20 章用 Hodge–Laplacian $\Delta = \mathrm{d}\mathrm{d}^* + \mathrm{d}^*\mathrm{d}$（非负）。Lorentz 度规号差取 $(-, +, +, +)$。
-- **示性类与旋量**：$c(E) = \bigl[\det\bigl(I + \frac{i}{2\pi}F\bigr)\bigr]$；Clifford 关系取 $v\cdot w + w\cdot v = -2g(v, w)$，即卷四·第 1 章 $\operatorname{C\ell}(V, q)$ 取 $q = -g$。
-- **跨卷指引**：正文调用他卷概念（如模型范畴、Fredholm 算子、Clifford 与李代数）时径记“卷三·第 $X$ 章”等，接口明细见附录 B。
+- **示性类与旋量**：$c(E) = \bigl[\det\bigl(I + \frac{i}{2\pi}F\bigr)\bigr]$；Clifford 关系取 $v\cdot w + w\cdot v = -2g(v, w)$，即卷四第 1 章 $\operatorname{C\ell}(V, q)$ 取 $q = -g$。
+- **跨卷指引**：正文调用他卷概念（如模型范畴、Fredholm 算子、Clifford 与李代数）时径记“卷三第 $X$ 章”等，接口明细见附录 B。
 
 ### 四、贯穿全卷的四大试水标本
 

@@ -11,7 +11,7 @@
 
 ## 17.1 Shannon 熵、无损压缩与信道容量编码定理
 
-信息论以概率分布的不确定度为核心不变量。约定本章所有对数 $\log$ 均以 $2$ 为底（单位：比特，与卷七·第 6 章的自然对数 $\ln$／奈特口径相差 $\ln 2$ 倍，故 Pinsker 不等式等常数须相应换算），且连续延拓 $0\log 0 \coloneqq 0$。
+信息论以概率分布的不确定度为核心不变量。约定本章所有对数 $\log$ 均以 $2$ 为底（单位：比特，与卷七第 6 章的自然对数 $\ln$／奈特口径相差 $\ln 2$ 倍，故 Pinsker 不等式等常数须相应换算），且连续延拓 $0\log 0 \coloneqq 0$。
 
 > [!NOTE] 定义 17.1（Shannon 熵、相对熵与互信息）
 > 设离散随机变量 $X,Y$ 取值于有限集 $\mathcal{X},\mathcal{Y}$，联合分布为 $p(x,y)$，边缘分布为 $p(x), p(y)$。定义 $X$ 的**Shannon 熵**、条件熵、相对熵（Kullback–Leibler 散度）与**互信息**分别为
@@ -105,7 +105,7 @@ $$
 
 **第三步（存在性与剔除转最坏消息界）**：由概率方法，必存在某个确定性码本 $\mathcal{C}^*$ 使平均错误率 $\frac{1}{2M}\sum_{j=1}^{2M} P_{\mathrm{err}}(j;\mathcal{C}^*)\le \varepsilon_n$。按 $P_{\mathrm{err}}(j;\mathcal{C}^*)$ 从小到大排序并仅保留前半部分共 $M$ 个最佳码字：若其中最大错误率超过 $2\varepsilon_n$，则后半部分全部 $M$ 个码字错误率皆超过 $2\varepsilon_n$，导致总平均大于 $\frac{1}{2}\cdot 2\varepsilon_n=\varepsilon_n$，矛盾。故留下的 $M=2^{\lfloor Rn\rfloor}$ 个码字满足对*每个*消息 $j$ 均有 $P_{\mathrm{err}}(j)\le 2\varepsilon_n \le 2^{-\gamma n}$（取 $\gamma < \min(\delta, 2\eta^2/\ln 2)$ 即可）。
 
-一般 DMC 的可达性将 Hamming 球替换为联合典型集。对于逆定理，设均匀消息 $M\in\mathcal{M}$（$|\mathcal{M}|=2^{\lfloor Rn\rfloor}$）经编码映射为码字 $X^n$，再经无记忆信道得输出 $Y^n$，构成马尔可夫链 $M\to X^n\to Y^n$。由卷七·第 6 章的数据处理不等式（换算至本卷 $\log_2$ 比特口径）先得 $I(M;Y^n)\le I(X^n;Y^n)$；尽管码字各分量 $X_1,\dots,X_n$ 一般彼此相关，但无记忆性 $W^n(y^n\mid x^n)=\prod_{i=1}^n W(y_i\mid x_i)$ 保证在给定 $X_i$ 时 $Y_i$ 条件独立于 $(Y^{i-1}, X_{\setminus i})$，结合链式法则与条件化不增熵即完成单字母化分解：
+一般 DMC 的可达性将 Hamming 球替换为联合典型集。对于逆定理，设均匀消息 $M\in\mathcal{M}$（$|\mathcal{M}|=2^{\lfloor Rn\rfloor}$）经编码映射为码字 $X^n$，再经无记忆信道得输出 $Y^n$，构成马尔可夫链 $M\to X^n\to Y^n$。由卷七第 6 章的数据处理不等式（换算至本卷 $\log_2$ 比特口径）先得 $I(M;Y^n)\le I(X^n;Y^n)$；尽管码字各分量 $X_1,\dots,X_n$ 一般彼此相关，但无记忆性 $W^n(y^n\mid x^n)=\prod_{i=1}^n W(y_i\mid x_i)$ 保证在给定 $X_i$ 时 $Y_i$ 条件独立于 $(Y^{i-1}, X_{\setminus i})$，结合链式法则与条件化不增熵即完成单字母化分解：
 
 $$
 \begin{aligned}
@@ -117,7 +117,7 @@ I(X^n; Y^n)
 \end{aligned}
 $$
 
-再联立卷七·第 6 章的 Fano 不等式 $H(M\mid Y^n)\le h_2(P_e)+P_e\log|\mathcal{M}|$ 与恒等式 $\log|\mathcal{M}|=H(M)=I(M;Y^n)+H(M\mid Y^n)$，推出
+再联立卷七第 6 章的 Fano 不等式 $H(M\mid Y^n)\le h_2(P_e)+P_e\log|\mathcal{M}|$ 与恒等式 $\log|\mathcal{M}|=H(M)=I(M;Y^n)+H(M\mid Y^n)$，推出
 
 $$
 (1 - P_e)\,\frac{\log|\mathcal{M}|}{n} \le C + \frac{h_2(P_e)}{n}.
@@ -350,7 +350,7 @@ Reed–Solomon 码的短板在于码长受限 $n\le q$（大码长迫使字母�
 
 > [!IMPORTANT] 命题 17.16（BCH 设计距离与代数几何码的 Riemann–Roch 参数界）
 > 1. **BCH 设计距离**：设 $\gcd(n,q)=1$，$\alpha$ 为某扩域 $\mathbb{F}_{q^m}$ 中的本原 $n$ 次单位根。定义**BCH 码**（取 $b=1$ 时称窄义 BCH 码）为所有满足 $c(\alpha^b)=c(\alpha^{b+1})=\dots=c(\alpha^{b+\delta-2})=0$ 的多项式 $c(X)=\sum_{j=0}^{n-1} c_j X^j\in\mathbb{F}_q[X]$ 构成的子空间（其中 $2\le\delta\le n$）。则任意非零码字重量均不小于 $\delta$（故非零码最小距离 $d \ge \delta$）。
-> 2. **代数几何（Goppa）码**：设 $\mathcal{X}/\mathbb{F}_q$ 为亏格 $g$ 的光滑射影代数曲线（见卷四·第 12 章），$P_1,\dots,P_n$ 为其上 $n$ 个互异 $\mathbb{F}_q$-有理点，$G$ 为支撑与 $\{P_1,\dots,P_n\}$ 不交且满足 $2g-2 < \deg G < n$ 的除子。定义求值码 $C_{\mathcal{L}}(P_1,\dots,P_n; G) \coloneqq \bigl\{\bigl(f(P_1),\dots,f(P_n)\bigr) : f\in\mathcal{L}(G)\bigr\}$，则其维数与最小距离满足
+> 2. **代数几何（Goppa）码**：设 $\mathcal{X}/\mathbb{F}_q$ 为亏格 $g$ 的光滑射影代数曲线（见卷四第 12 章），$P_1,\dots,P_n$ 为其上 $n$ 个互异 $\mathbb{F}_q$-有理点，$G$ 为支撑与 $\{P_1,\dots,P_n\}$ 不交且满足 $2g-2 < \deg G < n$ 的除子。定义求值码 $C_{\mathcal{L}}(P_1,\dots,P_n; G) \coloneqq \bigl\{\bigl(f(P_1),\dots,f(P_n)\bigr) : f\in\mathcal{L}(G)\bigr\}$，则其维数与最小距离满足
 >
 > $$
 > k = \deg G + 1 - g, \qquad d \ge n - \deg G, \qquad R + \delta \ge 1 - \frac{g-1}{n}.
@@ -358,7 +358,7 @@ Reed–Solomon 码的短板在于码长受限 $n\le q$（大码长迫使字母�
 
 **证明.** (1) 反设存在非零码字 $c$ 其 Hamming 重量 $w \coloneqq \mathrm{wt}(c) \le \delta-1$，记其非零位置为 $0\le j_1 < \dots < j_w < n$，令 $x_r \coloneqq \alpha^{j_r}$（因 $\alpha$ 阶为 $n$，各 $x_r$ 非零且两两互异）。取前 $w$ 条校验方程 $c(\alpha^{b+t})=0$（$t=0,\dots,w-1$），写成矩阵形式 $V D v = 0$，其中 $v=(c_{j_1},\dots,c_{j_w})^\top\neq 0$，$D=\mathrm{diag}(x_1^b,\dots,x_w^b)$ 可逆，而 $V=(x_r^t)_{0\le t<w,\, 1\le r\le w}$ 为 Vandermonde 矩阵，$\det V = \prod_{1\le u<r\le w}(x_r-x_u)\neq 0$。故 $VD$ 可逆，迫使 $v=0$，矛盾。从而 $d\ge\delta$。
 
-(2) 直接调用卷四·第 12 章（例 13.18 与 Riemann–Roch 定理）：因非零函数 $f\in\mathcal{L}(G)\setminus\{0\}$ 的零点总重数至多为 $\deg G < n$，线性求值映射 $\operatorname{ev}:\mathcal{L}(G)\to\mathbb{F}_q^n$ 单射且最小距离 $d\ge n-\deg G$；又由 $\deg G > 2g-2$ 与 Riemann–Roch 定理立得维数 $k=\dim\mathcal{L}(G)=\deg G + 1 - g$，相加即得 $R+\delta \ge 1-(g-1)/n$。对平方素数幂 $q=p^{2m}$，沿 Drinfeld–Vl\u{a}du\c{t} 最优曲线塔使 $g/n\to(\sqrt{q}-1)^{-1}$，当 $q\ge 49$ 时显式超越随机码的 GV 界。 $\blacksquare$
+(2) 直接调用卷四第 12 章（例 13.18 与 Riemann–Roch 定理）：因非零函数 $f\in\mathcal{L}(G)\setminus\{0\}$ 的零点总重数至多为 $\deg G < n$，线性求值映射 $\operatorname{ev}:\mathcal{L}(G)\to\mathbb{F}_q^n$ 单射且最小距离 $d\ge n-\deg G$；又由 $\deg G > 2g-2$ 与 Riemann–Roch 定理立得维数 $k=\dim\mathcal{L}(G)=\deg G + 1 - g$，相加即得 $R+\delta \ge 1-(g-1)/n$。对平方素数幂 $q=p^{2m}$，沿 Drinfeld–Vl\u{a}du\c{t} 最优曲线塔使 $g/n\to(\sqrt{q}-1)^{-1}$，当 $q\ge 49$ 时显式超越随机码的 GV 界。 $\blacksquare$
 
 若保持仿射空间而把单变元多项式推广为*多元低次多项式*，便得到在二元与有限域上均兼具优美递归结构、多数决译码与局部可译性的 Reed–Muller 码家族。
 
@@ -432,7 +432,7 @@ $$
 
 因此整个过程始终满足 $|S_t| < \lfloor\alpha n\rfloor$，算法终止时不可能停在 $0<|S_t|<\lfloor\alpha n\rfloor$，故必有 $S_t=\emptyset$，精确复原原始码字。 $\blacksquare$
 
-**Polar 极化码与鞅极化定理**：尽管稀疏图码实测逼近容量，首个在任意二元对称无记忆信道上*严格证明*达到容量且具备显式构造与 $O(N\log N)$ 译码的家族是极化码。对两份独立信道 $W$，施加 $2\times 2$ 核变换 $(u_1,u_2)\mapsto (u_1\oplus u_2, u_2)$ 并通过两路 $W$ 发送得到 $(y_1, y_2)$。按先后顺序译码诱导出两个合成信道：$W^-(y_1,y_2\mid u_1)$（将 $u_2$ 视作噪声先译 $u_1$）与 $W^+(y_1,y_2,u_1\mid u_2)$（利用已知 $u_1$ 再译 $u_2$）。由互信息链式法则，$I(W^-)+I(W^+) = I(u_1,u_2; y_1,y_2) = 2I(W)$，总容量守恒而两条信道一劣一优分化。
+**Polar 极化码与鞅极化定理**：尽管稀疏图码实测逼近容量，但首个在任意二元对称无记忆信道上*严格证明*达到容量且具备显式构造与 $O(N\log N)$ 译码的家族是极化码。对两份独立信道 $W$，施加 $2\times 2$ 核变换 $(u_1,u_2)\mapsto (u_1\oplus u_2, u_2)$ 并通过两路 $W$ 发送得到 $(y_1, y_2)$。按先后顺序译码诱导出两个合成信道：$W^-(y_1,y_2\mid u_1)$（将 $u_2$ 视作噪声先译 $u_1$）与 $W^+(y_1,y_2,u_1\mid u_2)$（利用已知 $u_1$ 再译 $u_2$）。由互信息链式法则，$I(W^-)+I(W^+) = I(u_1,u_2; y_1,y_2) = 2I(W)$，总容量守恒而两条信道一劣一优分化。
 
 > [!IMPORTANT] 定理 17.20（$\mathrm{BEC}_\varepsilon$ 上的 Polar 鞅极化定理）
 > 设初始信道为 $\mathrm{BEC}_\varepsilon$（$\varepsilon\in(0,1)$）。对递归核变换定义的合成擦除信道，其擦除率按映射 $z\mapsto 2z-z^2$（对应 $W^-$）与 $z\mapsto z^2$（对应 $W^+$）演化。定义随机过程 $\{Z_n\}_{n\ge 0}$：$Z_0=\varepsilon$，且给定 $Z_n$ 后以各 $1/2$ 概率独立转移为
@@ -498,7 +498,7 @@ Hadamard 码虽仅需 $2$ 次查询，但块长 $2^k$ 呈指数增长；借助�
 
 对 $\mathrm{BEC}_{1/2}$，一级极化得 $(W^-, W^+) = (3/4, 1/4)$；二级极化得四条合成信道擦除率 $(15/16, 9/16, 7/16, 1/16)$，均值仍精确守恒于 $1/2$，而两端已分别靠近完全擦除与几乎无噪。对 $k=3$ 的 Hadamard 码（块长 $8$），消息 $x=(1,0,1)$ 编码为按字典序索引的 $8$ 比特字 $(0,1,0,1,1,0,1,0)$；即使 $u=(0,1,0)$ 处遭篡改，恢复 $x_1$ 时只要随机 $u$ 避开 $(0,1,0)$ 与 $(1,1,0)$（概率 $6/8=3/4$），$y(u)\oplus y(u\oplus e_1)$ 仍准确输出 $1$。
 
-## 17.4 算法镜像：Python $\mathbb{F}_{257}$ Reed–Solomon 满载译码与 LDPC 译码
+## 17.4 算法实现：Python $\mathbb{F}_{257}$ Reed–Solomon 满载译码与 LDPC 译码
 
 本节用 Python（标准库与 NumPy，固定随机种子）实现两类现代译码算法：
 
@@ -673,9 +673,9 @@ BSC p=0.07: raw=0.0723 BP=0.0436 ok=123/200
 > [!NOTE] 多维视角与跨卷贯通：从多项式求值到密码、隐私与统计下界
 > 本章的信息论不变量与纠错码结构在全书多个核心领域反复涌现：
 >
-> 1. **代数与算法接口**：Reed–Solomon 码的编码和伴随式计算直接调用第 16 章的有限域 NTT；BCH 码与代数几何码依托卷四·第 7 章分圆陪集与卷四·第 12 章 Riemann–Roch 定理；LDPC 码的扩展图分析与第 6 章谱图论、扩张图紧密耦合。
+> 1. **代数与算法接口**：Reed–Solomon 码的编码和伴随式计算直接调用第 16 章的有限域 NTT；BCH 码与代数几何码依托卷四第 7 章分圆陪集与卷四第 12 章 Riemann–Roch 定理；LDPC 码的扩展图分析与第 6 章谱图论、扩张图紧密耦合。
 > 2. **密码与零知识接口**：第 18 章的 Shamir 门限秘密共享在数学上恰好是 Reed–Solomon 码的擦除恢复（同时借随机高次系数换取信息论完美隐私）；基于 FRI 的透明零知识证明（STARK）则直接依赖 Reed–Solomon 码的列表译码邻近性界 $1-\sqrt{R}$；McEliece 码密码则以一般随机线性码的译码困难性构造后量子加密。
-> 3. **复杂度与统计接口**：Hadamard 与 Reed–Muller 局部可译码是第 14 章 PCP 定理与硬核放大（第 18 章 Goldreich–Levin 定理本质上即 Hadamard 列表译码）的骨架；而在卷七·第 6 章统计决策论中，完全相同的互信息、数据处理不等式与 Fano 不等式（该卷取自然对数 $\ln$／奈特，与本卷 $\log_2$／比特相差 $\ln 2$ 倍，Pinsker 常数亦相应换算）被用来证明任何学习算法在样本不足时的极小极大估计下界。
+> 3. **复杂度与统计接口**：Hadamard 与 Reed–Muller 局部可译码是第 14 章 PCP 定理与硬核放大（第 18 章 Goldreich–Levin 定理本质上即 Hadamard 列表译码）的骨架；而在卷七第 6 章统计决策论中，完全相同的互信息、数据处理不等式与 Fano 不等式（该卷取自然对数 $\ln$／奈特，与本卷 $\log_2$／比特相差 $\ln 2$ 倍，Pinsker 常数亦相应换算）被用来证明任何学习算法在样本不足时的极小极大估计下界。
 
 ## 本章习题
 

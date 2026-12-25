@@ -417,7 +417,7 @@ $$
 
 ——
 
-#### 代码与类型镜像：单子、余单子与递归方案的 Haskell / TypeScript 实现
+#### 单子、余单子与递归方案的 Haskell / TypeScript 实现
 
 下面在 Haskell 中依次展示：(1) 由伴随 $\mathrm{Prod}\ s \dashv \mathrm{Reader}\ s$ 导出的 `State` 单子与 `Store` 余单子；(2) `Stream` 移动平均滤波器；(3) Lambek 引理驱动的 `Fix`、`cata` 与 `ana`。
 

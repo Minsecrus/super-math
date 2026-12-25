@@ -4,7 +4,7 @@
 \chapter{原著蓝本定位与跨卷接口溯源表}
 \label{app:b}
 
-本卷遵循“以原典为本、正文纯粹、溯源集中”的编纂原则：正文各章只保留经过统一记号与重新组织的数学定义、定理证明与数值镜像，所依据的文献全部集中在本附录。全卷五编 17 章（原集中不等式、随机矩阵、统计推断与极小极大下界专著及矩阵条目已解耦迁至卷七·附录 B）综合参考了以下\textbf{三十四部开放获取（Open Access）的数值线性代数、可微编程、函数逼近、有限差分/有限元、高维积分、凸与流形优化、强化学习、采样、最优传输与深度学习理论原著和讲义}；第二节逐章列出主要依据的原著章节、数值镜像与反例要点，以及与第一至五卷的理论接口，便于读者查阅原文。
+本卷遵循“以原典为本、正文纯粹、溯源集中”的编纂原则：正文各章只保留经过统一记号与重新组织的数学定义、定理证明与数值实验，所依据的文献全部集中在本附录。全卷五编 17 章（原集中不等式、随机矩阵、统计推断与极小极大下界专著及矩阵条目已解耦迁至卷七·附录 B）综合参考了以下\textbf{三十四部开放获取（Open Access）的数值线性代数、可微编程、函数逼近、有限差分/有限元、高维积分、凸与流形优化、强化学习、采样、最优传输与深度学习理论原著和讲义}；第二节逐章列出主要依据的原著章节、数值实验与反例要点，以及与第一至五卷的理论接口，便于读者查阅原文。
 
 % ============================================================================
 \section{本卷直接综合的三十四部开放获取原典清单}
@@ -74,14 +74,14 @@
   \caption{第一、二编（第 1--6 章）原著溯源与跨卷接口矩阵}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
-    本卷章节 & 主要数学原著定位 & 数值镜像与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
+    本卷章节 & 主要数学原著定位 & 数值实验与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
     \midrule
-    第 1 章 浮点算术、后向稳定性与自动微分 & Blondel--Roulet DP Ch.~1、8--11；Baydin AD §2--4 & Python：手写反向 \texttt{Var}/前向 \texttt{Dual} AD、L\"auchli CGS/MGS/QR 与隐式不动点伴随；早停展开偏差 & 调用卷三·第 3 章隐函数定理与卷五·第 1 章余切拉回；奠基全卷误差与梯度引擎 \\
-    第 2 章 稠密矩阵分解与非线性方程组求解 & MT RandNLA §2；BV CVX App.~C；Saad IMLS Ch.~1 & Python：Householder QR 对比正规方程、带位移 Hessenberg QR 特征值与 LM 非线性最小二乘；Wilkinson 多项式 & 调用卷四·第 1 章标准型分解与欧氏正交群（紧算子奇异值见卷三·第 12 章）；输出至第 3--4、11--12 章 \\
-    第 3 章 稀疏系统、Krylov、多重网格与积分方程 & Saad IMLS Ch.~4、6、9--10、13--14；XZ AMG §1--4 & Python：2D Poisson 上 CG、预条件 PCG 与几何 V-Cycle 加密步数对比；非对称系统误用 CG & 调用卷三·第 12 章 Hilbert 空间与本卷第 5 章 Chebyshev 多项式；服务第 9 章 FEM 求解 \\
-    第 4 章 随机数值线性代数与张量分解 & MT RandNLA §8--11、14--15；KB Tensors §1--4 & Python：随机化 SVD（幂迭代 $q=0,1,2$）、杠杆分数 vs 均匀 Nystr\"om 与 TT-SVD；高相干阵均匀采样失真 & 调用卷七·第 4 章高维集中与卷四·第 1 章张量积；加速大规模核与学习算法 \\
-    第 5 章 多项式、有理逼近、样条与数值求积 & Trefethen ATAP Ch.~1--6；Saad IMLS 正交多项式 & Python：等距 vs Chebyshev vs AAA 有理逼近对比 Runge 与 $|x|$、Golub--Welsch vs CC 求积 & 调用卷三·第 7 章复分析与卷三·第 12 章正交基；输出至第 3 章 CG 界与第 9 章谱方法 \\
-    第 6 章 小波多分辨、再生核与压缩感知 & Bach LTFP Ch.~7--8；BV CVX Ch.~6；Vershynin HDP Ch.~10 & Python：Daubechies-4 小波去噪、核岭回归表示定理与 ADMM $\ell_1$ 稀疏恢复相变；相干字典失效 & 调用卷三·第 9--10 章 Fourier 与频率分解及卷九·第 16 章 FFT；输出至卷七·第 5 章高维 Lasso \\
+    第 1 章 浮点算术、后向稳定性与自动微分 & Blondel--Roulet DP Ch.~1、8--11；Baydin AD §2--4 & Python：手写反向 \texttt{Var}/前向 \texttt{Dual} AD、L\"auchli CGS/MGS/QR 与隐式不动点伴随；早停展开偏差 & 调用卷三第 3 章隐函数定理与卷五第 1 章余切拉回；奠基全卷误差与梯度引擎 \\
+    第 2 章 稠密矩阵分解与非线性方程组求解 & MT RandNLA §2；BV CVX App.~C；Saad IMLS Ch.~1 & Python：Householder QR 对比正规方程、带位移 Hessenberg QR 特征值与 LM 非线性最小二乘；Wilkinson 多项式 & 调用卷四第 1 章标准型分解与欧氏正交群（紧算子奇异值见卷三第 12 章）；输出至第 3--4、11--12 章 \\
+    第 3 章 稀疏系统、Krylov、多重网格与积分方程 & Saad IMLS Ch.~4、6、9--10、13--14；XZ AMG §1--4 & Python：2D Poisson 上 CG、预条件 PCG 与几何 V-Cycle 加密步数对比；非对称系统误用 CG & 调用卷三第 12 章 Hilbert 空间与本卷第 5 章 Chebyshev 多项式；服务第 9 章 FEM 求解 \\
+    第 4 章 随机数值线性代数与张量分解 & MT RandNLA §8--11、14--15；KB Tensors §1--4 & Python：随机化 SVD（幂迭代 $q=0,1,2$）、杠杆分数 vs 均匀 Nystr\"om 与 TT-SVD；高相干阵均匀采样失真 & 调用卷七第 4 章高维集中与卷四第 1 章张量积；加速大规模核与学习算法 \\
+    第 5 章 多项式、有理逼近、样条与数值求积 & Trefethen ATAP Ch.~1--6；Saad IMLS 正交多项式 & Python：等距 vs Chebyshev vs AAA 有理逼近对比 Runge 与 $|x|$、Golub--Welsch vs CC 求积 & 调用卷三第 7 章复分析与卷三第 12 章正交基；输出至第 3 章 CG 界与第 9 章谱方法 \\
+    第 6 章 小波多分辨、再生核与压缩感知 & Bach LTFP Ch.~7--8；BV CVX Ch.~6；Vershynin HDP Ch.~10 & Python：Daubechies-4 小波去噪、核岭回归表示定理与 ADMM $\ell_1$ 稀疏恢复相变；相干字典失效 & 调用卷三第 9--10 章 Fourier 与频率分解及卷九第 16 章 FFT；输出至卷七第 5 章高维 Lasso \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -92,16 +92,16 @@
   \caption{第三、四编（第 7--14 章）原著溯源与跨卷接口矩阵}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
-    本卷章节 & 主要数学原著定位 & 数值镜像与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
+    本卷章节 & 主要数学原著定位 & 数值实验与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
     \midrule
-    第 7 章 刚性 ODE、DAE、数值 SDE 与辛几何积分器 & LL FDM Ch.~1；SS Filtering SDE 节；Chewi Sampling 离散化 & Python：刚性显/隐欧拉、开普勒 RK4 vs 辛 Verlet 漂移与 GBM EM/Milstein 收敛斜率 & 调用卷三·第 14 章 ODE 与卷五·第 8 章辛几何；输出至第 15 章 HMC 与第 16 章 SDE 生成 \\
-    第 8 章 有限差分、有限体积与双曲守恒律 & LL FDM Ch.~2--4；S\"uli FEM 守恒律 & Python：1D 无粘 Burgers 激波/稀疏波对比迎风、LF、LW 与 TVD minmod MUSCL；非守恒错激波速 & 调用卷三·第 17 章守恒律弱解；输出至第 9 章 PDE 离散与第 16 章连续性方程 \\
-    第 9 章 有限元、自适应网格、谱方法与伴随优化 & S\"uli FEM Ch.~1--4；FEniCS Book Ch.~1--2；LL FEniCS Ch.~2；Blondel--Roulet DP Ch.~10 & Python：2D P1 三角有限元（验证 $H^1/L^2$ 阶）+ 1D 热方程初值反演离散伴随与 Tikhonov；热逆时炸裂 & 调用卷三·第 15--16 章 Sobolev 空间与椭圆弱解及卷五·第 20 章离散外微积分；衔接第 17 章 PINN/FNO \\
-    第 10 章 高维数值积分、方差缩减、QMC 与 UQ & Owen MC Ch.~2、8--10；Owen QMC Ch.~15--16；Giles MLMC §1--3；SS Filtering Ch.~10--11；RW GPML Ch.~2 & Python：MC vs 控制变量 vs Sobol QMC vs MLMC 收敛阶 + Lorenz-63 EnKF 与粒子滤波同化；高维 IS ESS 塌缩 & 调用卷七·第 1--3 章随机过程与滤波；输出至第 15 章 MCMC 与第 13 章贝叶斯优化 \\
-    第 11 章 凸分析、Fenchel 对偶、单纯形与锥/整数规划 & BV CVX Ch.~2--5、11；Bubeck Opt Ch.~1、5；Duchi InfoStat App.~B--C & Python：原始-对偶路径跟踪 LP 内点法 + Max-Cut SDP 与 Goemans--Williamson 舍入；Slater 失效间隙 & 调用卷九·第 7--8 章网络流与近似舍入；奠基第 12--13 章优化与第 16 章 OT 对偶 \\
-    第 12 章 现代一阶、二阶、分裂与在线优化引擎 & Bubeck Opt Ch.~3--4；Hazan OCO Ch.~2--3、5；Boyd ADMM §2--3；GG SGD §2、9 & Python：病态 Lasso 上 ISTA/FISTA/L-BFGS/ADMM 对比 + 单纯形镜像下降 vs OGD 遗憾；步长超 $2/L$ 发散 & 呼应卷九·第 9 章无悔学习至 CCE；输出至第 13 章非凸与卷七·第 5 章高维估计算法 \\
-    第 13 章 非凸优化、鞍点博弈、黎曼流形与零阶优化 & GG SGD §2--5；Boumal Manifolds Ch.~3--4、7；Bubeck Opt §4.5、§6.3 & Python：双线性博弈同时 GD vs 外梯度法 + Stiefel 流形黎曼梯度 PCA + 扰动 GD 逃鞍；同时 GD 螺线发散 & 调用卷五·第 4 章 Riemann 几何与测地线；输出至卷七·第 5 章信息几何与第 17 章深度学习训练 \\
-    第 14 章 最优控制、多臂老虎机与强化学习数学 & LS Bandits Ch.~7、11、15、36--38；SB RL Ch.~3--4、13；Hazan OCO Ch.~6 & Python：倒立摆 LQR Riccati 闭环 + UCB1/Thompson/EXP3 遗憾 + MDP 与 Baird 死三角发散复现 & 调用卷三·第 3 章压缩映射与本卷第 12 章在线遗憾；贯通控制、博弈与决策 \\
+    第 7 章 刚性 ODE、DAE、数值 SDE 与辛几何积分器 & LL FDM Ch.~1；SS Filtering SDE 节；Chewi Sampling 离散化 & Python：刚性显/隐欧拉、开普勒 RK4 vs 辛 Verlet 漂移与 GBM EM/Milstein 收敛斜率 & 调用卷三第 14 章 ODE 与卷五第 8 章辛几何；输出至第 15 章 HMC 与第 16 章 SDE 生成 \\
+    第 8 章 有限差分、有限体积与双曲守恒律 & LL FDM Ch.~2--4；S\"uli FEM 守恒律 & Python：1D 无粘 Burgers 激波/稀疏波对比迎风、LF、LW 与 TVD minmod MUSCL；非守恒错激波速 & 调用卷三第 17 章守恒律弱解；输出至第 9 章 PDE 离散与第 16 章连续性方程 \\
+    第 9 章 有限元、自适应网格、谱方法与伴随优化 & S\"uli FEM Ch.~1--4；FEniCS Book Ch.~1--2；LL FEniCS Ch.~2；Blondel--Roulet DP Ch.~10 & Python：2D P1 三角有限元（验证 $H^1/L^2$ 阶）+ 1D 热方程初值反演离散伴随与 Tikhonov；热逆时炸裂 & 调用卷三第 15--16 章 Sobolev 空间与椭圆弱解及卷五第 20 章离散外微积分；衔接第 17 章 PINN/FNO \\
+    第 10 章 高维数值积分、方差缩减、QMC 与 UQ & Owen MC Ch.~2、8--10；Owen QMC Ch.~15--16；Giles MLMC §1--3；SS Filtering Ch.~10--11；RW GPML Ch.~2 & Python：MC vs 控制变量 vs Sobol QMC vs MLMC 收敛阶 + Lorenz-63 EnKF 与粒子滤波同化；高维 IS ESS 塌缩 & 调用卷七第 1--3 章随机过程与滤波；输出至第 15 章 MCMC 与第 13 章贝叶斯优化 \\
+    第 11 章 凸分析、Fenchel 对偶、单纯形与锥/整数规划 & BV CVX Ch.~2--5、11；Bubeck Opt Ch.~1、5；Duchi InfoStat App.~B--C & Python：原始-对偶路径跟踪 LP 内点法 + Max-Cut SDP 与 Goemans--Williamson 舍入；Slater 失效间隙 & 调用卷九第 7--8 章网络流与近似舍入；奠基第 12--13 章优化与第 16 章 OT 对偶 \\
+    第 12 章 现代一阶、二阶、分裂与在线优化引擎 & Bubeck Opt Ch.~3--4；Hazan OCO Ch.~2--3、5；Boyd ADMM §2--3；GG SGD §2、9 & Python：病态 Lasso 上 ISTA/FISTA/L-BFGS/ADMM 对比 + 单纯形镜像下降 vs OGD 遗憾；步长超 $2/L$ 发散 & 呼应卷九第 9 章无悔学习至 CCE；输出至第 13 章非凸与卷七第 5 章高维估计算法 \\
+    第 13 章 非凸优化、鞍点博弈、黎曼流形与零阶优化 & GG SGD §2--5；Boumal Manifolds Ch.~3--4、7；Bubeck Opt §4.5、§6.3 & Python：双线性博弈同时 GD vs 外梯度法 + Stiefel 流形黎曼梯度 PCA + 扰动 GD 逃鞍；同时 GD 螺线发散 & 调用卷五第 4 章 Riemann 几何与测地线；输出至卷七第 5 章信息几何与第 17 章深度学习训练 \\
+    第 14 章 最优控制、多臂老虎机与强化学习数学 & LS Bandits Ch.~7、11、15、36--38；SB RL Ch.~3--4、13；Hazan OCO Ch.~6 & Python：倒立摆 LQR Riccati 闭环 + UCB1/Thompson/EXP3 遗憾 + MDP 与 Baird 死三角发散复现 & 调用卷三第 3 章压缩映射与本卷第 12 章在线遗憾；贯通控制、博弈与决策 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -112,10 +112,10 @@
   \caption{第五编（第 15--17 章）原著溯源与跨卷接口矩阵}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
-    本卷章节 & 主要数学原著定位 & 数值镜像与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
+    本卷章节 & 主要数学原著定位 & 数值实验与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
     \midrule
-    第 15 章 马尔可夫链采样、扩散动力学与变分推断 & LP Mixing Ch.~1、3--5、12；Chewi Sampling Ch.~1--4；BKM VI §2--4 & Python：2D 相关/双峰分布上 MH、ULA、MALA、HMC 与平均场 CAVI 同台对比；ULA 偏差与 VI 低估方差 & 调用卷九·第 6 章谱隙 Cheeger 与本卷第 7 章辛蛙跳；输出至第 16 章 Wasserstein 流 \\
-    第 16 章 计算最优传输、Wasserstein 几何与扩散生成模型 & PC CompOT Ch.~2--4、7；Song ScoreSDE §3--4；Lipman FM §2--4 & Python：对数域 Sinkhorn（核对 \texttt{linprog} 与去偏散度）+ 2D 重心 + CFM 流匹配与反向 OU 采样 & 调用卷五·第 7 章 $\mathrm{CD}(K,N)$ 综合曲率与本卷第 11 章对偶；驱动第 17 章平均场流 \\
+    第 15 章 马尔可夫链采样、扩散动力学与变分推断 & LP Mixing Ch.~1、3--5、12；Chewi Sampling Ch.~1--4；BKM VI §2--4 & Python：2D 相关/双峰分布上 MH、ULA、MALA、HMC 与平均场 CAVI 同台对比；ULA 偏差与 VI 低估方差 & 调用卷九第 6 章谱隙 Cheeger 与本卷第 7 章辛蛙跳；输出至第 16 章 Wasserstein 流 \\
+    第 16 章 计算最优传输、Wasserstein 几何与扩散生成模型 & PC CompOT Ch.~2--4、7；Song ScoreSDE §3--4；Lipman FM §2--4 & Python：对数域 Sinkhorn（核对 \texttt{linprog} 与去偏散度）+ 2D 重心 + CFM 流匹配与反向 OU 采样 & 调用卷五第 7 章 $\mathrm{CD}(K,N)$ 综合曲率与本卷第 11 章对偶；驱动第 17 章平均场流 \\
     第 17 章 深度学习与科学机器学习的数学理论 & RYH PDLT Ch.~1--4、10；Bach LTFP Ch.~9、12；Chewi Sampling Wasserstein 流 & Python：随机特征 $p/n=1$ 双下降 + 有限宽 MLP NTK 漂移 + 纯 NumPy 1D 谱层迷你 FNO；PINN 高频谱偏置 & 综合全卷第 1 章 AD、第 6 章 RKHS、第 9 章 PDE、第 16 章 Wasserstein 流收官 \\
     \bottomrule
   \end{tabularx}

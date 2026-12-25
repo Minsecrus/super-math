@@ -177,11 +177,11 @@
 \end{proof}
 
 \begin{remark}[二维 Calder\'on 问题与指数级病态性]
-  二维情形中正交于 $\xi$ 的单位向量仅有一维，上述 $\zeta_1, \zeta_2$ 自由度缺失（需借助 Nachman / Astala--P\"aiv\"arinta 的 $\overline{\partial}$-散射逆变换解决，直至 $L^\infty$ 唯一性）。另外，虽然映射 $\Lambda_\sigma \mapsto \sigma$ 理论单射，但高阶傅里叶模态在内部按 $R^{2m}$ 指数衰减，反演稳定性仅呈\textbf{对数连续性} $\|\sigma_1 - \sigma_2\|_\infty \le C|\log\|\Lambda_{\sigma_1} - \Lambda_{\sigma_2}\||^{-\alpha}$，故实际电阻抗成像（EIT）必须配合 Tikhonov 或全变差正则化（衔接卷十·第~9 章）。
+  二维情形中正交于 $\xi$ 的单位向量仅有一维，上述 $\zeta_1, \zeta_2$ 自由度缺失（需借助 Nachman / Astala--P\"aiv\"arinta 的 $\overline{\partial}$-散射逆变换解决，直至 $L^\infty$ 唯一性）。另外，虽然映射 $\Lambda_\sigma \mapsto \sigma$ 理论单射，但高阶傅里叶模态在内部按 $R^{2m}$ 指数衰减，反演稳定性仅呈\textbf{对数连续性} $\|\sigma_1 - \sigma_2\|_\infty \le C|\log\|\Lambda_{\sigma_1} - \Lambda_{\sigma_2}\||^{-\alpha}$，故实际电阻抗成像（EIT）必须配合 Tikhonov 或全变差正则化（衔接卷十第~9 章）。
 \end{remark}
 
 % ============================================================================
-\section{数值镜像：一维散射共振极点与径向 Calder\'on 反演}\label{sec:ch21-code}
+\section{数值实验：一维散射共振极点与径向 Calder\'on 反演}\label{sec:ch21-code}
 % ============================================================================
 
 \begin{codemirror}[Python / SciPy：方势垒共振极点定位与二维径向 DtN 映射反演]

@@ -62,11 +62,11 @@ $$
 
 归纳完成。若长度为 $n$ 的多项式乘法代价 $M(n)$ 满足 $M(n/2)\le \tfrac12 M(n)$（例如第 16 章的数论变换给出 $M(n)=O(n\log n)$），则倍增至 $n$ 项的总代价为 $\sum_{j\ge 0} O(M(n/2^j)) = O(M(n))$，与单次乘法同阶。 $\blacksquare$
 
-在组合计数中，无标号对象与带标号对象分别对应普通生成函数与指数生成函数。回想卷一·第 2 章中有限集上的余积（不相交并）与积（笛卡尔积）构成类型半环：若无标号组合类 $\mathcal{A}$ 中规模为 $n$ 的对象个数为 $a_n$，则其**普通生成函数**（OGF）为 $A(z)=\sum_{n\ge 0} a_n z^n$；两组合类的无交并 $\mathcal{A}+\mathcal{B}$ 对应 $A(z)+B(z)$，有序笛卡尔积 $\mathcal{A}\times\mathcal{B}$（规模相加）对应乘积 $A(z)B(z)$，有限序列类 $\mathrm{SEQ}(\mathcal{A})=\{\varepsilon\}+\mathcal{A}+\mathcal{A}^2+\cdots$（当 $a_0=0$）对应 $(1-A(z))^{-1}$。
+在组合计数中，无标号对象与带标号对象分别对应普通生成函数与指数生成函数。回想卷一第 2 章中有限集上的余积（不相交并）与积（笛卡尔积）构成类型半环：若无标号组合类 $\mathcal{A}$ 中规模为 $n$ 的对象个数为 $a_n$，则其**普通生成函数**（OGF）为 $A(z)=\sum_{n\ge 0} a_n z^n$；两组合类的无交并 $\mathcal{A}+\mathcal{B}$ 对应 $A(z)+B(z)$，有序笛卡尔积 $\mathcal{A}\times\mathcal{B}$（规模相加）对应乘积 $A(z)B(z)$，有限序列类 $\mathrm{SEQ}(\mathcal{A})=\{\varepsilon\}+\mathcal{A}+\mathcal{A}^2+\cdots$（当 $a_0=0$）对应 $(1-A(z))^{-1}$。
 
 #### 例 1.3（二叉树、Catalan 数与广义二项式展开）
 
-设 $C_n$ 为含 $n$ 个内节点的平面满二叉树个数（约定 $C_0=1$ 对应单个叶节点），令 $C(z)=\sum_{n\ge 0} C_n z^n$。任何非空满二叉树唯一地由一个根节点、一棵左子树和一棵右子树构成，对应卷一·第 2 章中的递归类型方程 $T \cong 1 + X\times T\times T$，译为形式幂级数方程即
+设 $C_n$ 为含 $n$ 个内节点的平面满二叉树个数（约定 $C_0=1$ 对应单个叶节点），令 $C(z)=\sum_{n\ge 0} C_n z^n$。任何非空满二叉树唯一地由一个根节点、一棵左子树和一棵右子树构成，对应卷一第 2 章中的递归类型方程 $T \cong 1 + X\times T\times T$，译为形式幂级数方程即
 
 $$
 C(z) = 1 + z C(z)^2.
@@ -152,7 +152,7 @@ $$
 > 2. **忽略局部有限性强行作无限和或复合**：若组合类 $\mathcal{A}$ 允许规模为 $0$ 的空对象（$a_0\ge 1$），则无限序列类 $\sum_{k\ge 0} A(z)^k$ 的常数项为 $\sum_{k\ge 0} a_0^k = \infty$，在 $R[[z]]$ 中无定义；即使将代数式写成 $(1-A(z))^{-1}$，当 $a_0=1$ 时 $1-A(z)$ 常数项为 $0$ 而不可逆，当 $a_0=2$ 时虽在环内可逆，其系数却为负值，不再解释原序列计数。
 
 > **注 1.6（Joyal 组合种与函子化计数的统一视角）**：
-普通与指数生成函数中的运算并非巧合，它们在范畴论框架下统一为**组合种**（combinatorial species）。记 $\mathbf{Bij}$ 为有限集及其间双射构成的群胚（参见卷一·第 2 章与第 4 章）；一个组合种即函子 $F:\mathbf{Bij}\to{\mathbf{FinSet}}$，它将每个有限标号集 $U$ 映为 $U$ 上全部 $F$-结构之有限集 $F[U]$，并将双射 $\sigma:U\xrightarrow{\sim}V$ 映为结构重标号（传输）双射 $F[\sigma]:F[U]\xrightarrow{\sim}F[V]$。令 $F[n]\coloneqq F[\{1,\dots,n\}]$，则 $F$ 同时绑定三类生成函数：
+普通与指数生成函数中的运算并非巧合，它们在范畴论框架下统一为**组合种**（combinatorial species）。记 $\mathbf{Bij}$ 为有限集及其间双射构成的群胚（参见卷一第 2 章与第 4 章）；一个组合种即函子 $F:\mathbf{Bij}\to{\mathbf{FinSet}}$，它将每个有限标号集 $U$ 映为 $U$ 上全部 $F$-结构之有限集 $F[U]$，并将双射 $\sigma:U\xrightarrow{\sim}V$ 映为结构重标号（传输）双射 $F[\sigma]:F[U]\xrightarrow{\sim}F[V]$。令 $F[n]\coloneqq F[\{1,\dots,n\}]$，则 $F$ 同时绑定三类生成函数：
 
 1. **指数生成函数**：$F(z)\coloneqq\sum_{n\ge 0}|F[n]|\frac{z^n}{n!}$，统计带标号结构；
 2. **无标号普通生成函数**：$\widetilde{F}(z)\coloneqq\sum_{n\ge 0}|F[n]/S_n|\,z^n$，对 $S_n$ 的重标号作用取商；
@@ -198,7 +198,7 @@ $$
 >     f(x) = \sum_{y\le x} g(y)\,\mu(y,x) \quad (\forall x\in P).
 > $$
 >
->   （对偶地，若主序滤子 $\{y\in P : y\ge x\}$ 有限，则 $g(x)=\sum_{y\ge x} f(y) \iff f(x)=\sum_{y\ge x}\mu(x,y)\,g(y)$；当 $P=({\mathbb{N}}_+,\mid)$ 时即特化为卷四·第 7 章的经典数论 Möbius 反演。）
+>   （对偶地，若主序滤子 $\{y\in P : y\ge x\}$ 有限，则 $g(x)=\sum_{y\ge x} f(y) \iff f(x)=\sum_{y\ge x}\mu(x,y)\,g(y)$；当 $P=({\mathbb{N}}_+,\mid)$ 时即特化为卷四第 7 章的经典数论 Möbius 反演。）
 > 2. **乘积偏序集的 Möbius 函数**：设 $P, Q$ 为局部有限偏序集，直积 $P\times Q$ 赋逐分量序 $(x,u)\le (y,v)\iff x\le y \text{ 且 } u\le v$。则
 >
 > $$
@@ -317,10 +317,10 @@ $$
 
 ## 1.3 群作用、Burnside 引理与 P\'olya 计数定理
 
-当组合构型在某种对称群（如旋转、反射、顶点置换）下被视为等价时，直接计数会因不同构型的对称程度各异而无法简单除以群阶。设有限群 $G$ 左作用于有限集 $X$（参见卷四·第 2 章），记点 $x\in X$ 的轨道为 $Gx \coloneqq \{gx : g\in G\}$，**稳定子**（stabilizer）为 $G_x \coloneqq \{g\in G : gx=x\}$，群元 $g\in G$ 的不动点集为 $\mathrm{Fix}(g) \coloneqq \{x\in X : gx=x\}$，全体左作用轨道之集 $G\backslash X$ 按组合惯例仍记作 $X/G$。
+当组合构型在某种对称群（如旋转、反射、顶点置换）下被视为等价时，直接计数会因不同构型的对称程度各异而无法简单除以群阶。设有限群 $G$ 左作用于有限集 $X$（参见卷四第 2 章），记点 $x\in X$ 的轨道为 $Gx \coloneqq \{gx : g\in G\}$，**稳定子**（stabilizer）为 $G_x \coloneqq \{g\in G : gx=x\}$，群元 $g\in G$ 的不动点集为 $\mathrm{Fix}(g) \coloneqq \{x\in X : gx=x\}$，全体左作用轨道之集 $G\backslash X$ 按组合惯例仍记作 $X/G$。
 
 > [!IMPORTANT] 定理 1.15（Cauchy–Frobenius / Burnside 轨道计数引理）
-> 设有限群 $G$ 左作用于有限集 $X$，则轨道总数等于各群元不动点数的算术平均（无权情形亦见卷四·第 2 章引理 2.3）：
+> 设有限群 $G$ 左作用于有限集 $X$，则轨道总数等于各群元不动点数的算术平均（无权情形亦见卷四第 2 章引理 2.3）：
 >
 > $$
 > |X/G| = \frac{1}{|G|} \sum_{g\in G} |\mathrm{Fix}(g)|. \tag{1.6}
@@ -333,7 +333,7 @@ $$
 >   = \frac{1}{|G|} \sum_{g\in G} \sum_{x\in\mathrm{Fix}(g)} w(x). \tag{1.7}
 > $$
 
-**证明.** 对集合 $S \coloneqq \{(g,x)\in G\times X : gx=x\}$ 按权 $w(x)$ 作双计数。先固定 $g\in G$ 求和得 $\sum_{g\in G}\sum_{x\in\mathrm{Fix}(g)} w(x)$。再先固定 $x\in X$ 求和，注意到映射 $g\mapsto gx$ 的每根纤维都是左**陪集**（coset）$g G_x$，由轨道-稳定子定理（卷四·第 2 章）有 $|G_x| = |G|/|Gx|$。于是
+**证明.** 对集合 $S \coloneqq \{(g,x)\in G\times X : gx=x\}$ 按权 $w(x)$ 作双计数。先固定 $g\in G$ 求和得 $\sum_{g\in G}\sum_{x\in\mathrm{Fix}(g)} w(x)$。再先固定 $x\in X$ 求和，注意到映射 $g\mapsto gx$ 的每根纤维都是左**陪集**（coset）$g G_x$，由轨道-稳定子定理（卷四第 2 章）有 $|G_x| = |G|/|Gx|$。于是
 
 $$
 \begin{aligned}
@@ -408,7 +408,7 @@ $$
 
   代入 $s_j=2$ 得 $2$-色方案数 $240/24=10$；代入 $s_j=3$ 得 $3$-色方案数 $1368/24=57$。
 
-在对称群 $S_n$ 与对称函数的表示论接口上，除了轮换指标多项式外，最具结构深度的双射计数工具是连接排列、非负整数矩阵与 Young 表（参见卷四·第 3 章）的 Robinson–Schensted–Knuth 对应。
+在对称群 $S_n$ 与对称函数的表示论接口上，除了轮换指标多项式外，最具结构深度的双射计数工具是连接排列、非负整数矩阵与 Young 表（参见卷四第 3 章）的 Robinson–Schensted–Knuth 对应。
 
 > [!NOTE] 定义 1.19（Young 图、标准与半标准 Young 表及行插入）
 > 设 $\lambda=(\lambda_1\ge\lambda_2\ge\dots\ge\lambda_\ell>0)$ 为 $n$ 的一个整数分拆（记作 $\lambda\vdash n$），其 **Young 图**（Young diagram）由左对齐的 $\ell$ 行方格构成，第 $r$ 行含 $\lambda_r$ 格。
@@ -423,7 +423,7 @@ $$
 > \mathrm{RS}:\, S_n \xrightarrow{\;\sim\;} \bigsqcup_{\lambda\vdash n} \mathrm{SYT}(\lambda)\times\mathrm{SYT}(\lambda), \tag{1.9}
 > $$
 >
->   立即推出维数平方和恒等式 $\sum_{\lambda\vdash n}(f^\lambda)^2 = n!$（与卷四·第 3 章中 $S_n$ 群代数 ${\mathbb{C}}[S_n]\cong\bigoplus_{\lambda\vdash n}\operatorname{End}(S^\lambda)$ 的 Artin–Wedderburn 分解精确对应）。此外，若 $\mathrm{RS}(\pi)=(P,Q)$，则 $\mathrm{RS}(\pi^{-1})=(Q,P)$，且形状 $\lambda$ 的第一行长度 $\lambda_1$ 恰等于 $\pi$ 的最长递增子序列长度，第一列高度 $\ell(\lambda)$ 恰等于 $\pi$ 的最长递减子序列长度。
+>   立即推出维数平方和恒等式 $\sum_{\lambda\vdash n}(f^\lambda)^2 = n!$（与卷四第 3 章中 $S_n$ 群代数 ${\mathbb{C}}[S_n]\cong\bigoplus_{\lambda\vdash n}\operatorname{End}(S^\lambda)$ 的 Artin–Wedderburn 分解精确对应）。此外，若 $\mathrm{RS}(\pi)=(P,Q)$，则 $\mathrm{RS}(\pi^{-1})=(Q,P)$，且形状 $\lambda$ 的第一行长度 $\lambda_1$ 恰等于 $\pi$ 的最长递增子序列长度，第一列高度 $\ell(\lambda)$ 恰等于 $\pi$ 的最长递减子序列长度。
 > 2. **矩阵 RSK 与 Schur 函数 Cauchy 恒等式**：将有限支撑非负整数矩阵 $A=(a_{ij})_{1\le i\le m,\,1\le j\le n}\in{\mathbb{N}}^{m\times n}$ 编码为按第一行升序（第一行相同时第二行升序）排列的双行字，其中数对 $(i,j)$ 重复出现 $a_{ij}$ 次；依次将底行字母行插入 $P$ 并在对应新增格的 $Q$ 中填入顶行字母，便得到 ${\mathbb{N}}^{m\times n}$ 到同形半标准 Young 表对 $(P,Q)$（$P$ 填自 $[n]$，$Q$ 填自 $[m]$）的双射。定义 **Schur 多项式** $s_\lambda(x_1,\dots,x_m)\coloneqq\sum_{T\in\mathrm{SSYT}_m(\lambda)}\prod_{i=1}^m x_i^{\#\{i\in T\}}$，比较双射两侧的多元生成函数立得 **Cauchy 恒等式**：
 >
 > $$
@@ -438,9 +438,9 @@ $$
 (2) 当双行字中同一顶行标号 $i$ 连续出现时，对应的底行标号按弱递增次序依次行插入，每次挤出路径严格向右移动，故记录表 $Q$ 中填入相同数字 $i$ 的方格形成水平条（每列至多一格），从而 $Q$ 为合法半标准 Young 表；逆向挤出时只需总是选取 $Q$ 中最大标号所占方格的最右端者，即可唯一还原整个矩阵 $A$。最后对矩阵 $A$ 赋权 $\prod_{i,j}(x_i y_j)^{a_{ij}}$，左端按项求和为 $\prod_{i,j}\sum_{a_{ij}\ge 0}(x_i y_j)^{a_{ij}}=\prod_{i,j}(1-x_i y_j)^{-1}$，右端按同形 SSYT 对 $(P,Q)$ 分组求和即得 (1.10)。 $\blacksquare$
 
 > **注 1.21（LGV 引理与 Schur 多项式的交汇）**：
-将定理 1.14 的 LGV 引理应用于带水平边权 $x_1,\dots,x_m$ 的网格图，每个半标准 Young 表 $T\in\mathrm{SSYT}_m(\lambda)$ 均唯一对应一族从起点 $a_i=(1-i,1)$ 到终点 $b_i=(\lambda_i+1-i,m)$ 的不相交格路径，从而立得 Schur 多项式的 **Jacobi–Trudi 行列式恒等式** $s_\lambda(x)=\det\bigl(h_{\lambda_i-i+j}(x)\bigr)_{1\le i,j\le \ell}$（其中 $h_k$ 为完全齐次对称多项式）。这把生成函数、不相交格路径、RSK 双射与卷四·第 3 章对称群不可约表示紧密焊为一体。
+将定理 1.14 的 LGV 引理应用于带水平边权 $x_1,\dots,x_m$ 的网格图，每个半标准 Young 表 $T\in\mathrm{SSYT}_m(\lambda)$ 均唯一对应一族从起点 $a_i=(1-i,1)$ 到终点 $b_i=(\lambda_i+1-i,m)$ 的不相交格路径，从而立得 Schur 多项式的 **Jacobi–Trudi 行列式恒等式** $s_\lambda(x)=\det\bigl(h_{\lambda_i-i+j}(x)\bigr)_{1\le i,j\le \ell}$（其中 $h_k$ 为完全齐次对称多项式）。这把生成函数、不相交格路径、RSK 双射与卷四第 3 章对称群不可约表示紧密焊为一体。
 
-## 1.4 算法镜像：Rust 形式幂级数 Newton 求逆与 P\'olya 颈链计数
+## 1.4 算法实现：Rust 形式幂级数 Newton 求逆与 P\'olya 颈链计数
 
 本节用零外部依赖的 Rust 2021 实现本章两类核心算法并在同一程序中完成双向核验：
 
@@ -615,9 +615,9 @@ Cube face colorings: q=2 -> 10, q=3 -> 57
 > [!NOTE] 多维视角与跨卷贯通：从类型半环到对称商与解析奇点
 > 本章的三条计数主线与前后各卷形成清晰接口：
 >
-> 1. **范畴论与代数接口**：无标号 OGF 的加、乘与序列对应卷一·第 2 章中有限集上的余积、积与自由幺半群（列表代数数据类型）；关联代数 $I(P,K)$ 本质上是局部有限范畴（偏序集视作瘦范畴）上的卷积代数；Burnside 与 P\'olya 定理则将卷四·第 2 章的群作用商从“基数计算”推广为“带权生成函数”。
+> 1. **范畴论与代数接口**：无标号 OGF 的加、乘与序列对应卷一第 2 章中有限集上的余积、积与自由幺半群（列表代数数据类型）；关联代数 $I(P,K)$ 本质上是局部有限范畴（偏序集视作瘦范畴）上的卷积代数；Burnside 与 P\'olya 定理则将卷四第 2 章的群作用商从“基数计算”推广为“带权生成函数”。
 > 2. **优化与算法接口**：Dilworth 定理与第 7 章的二分图最大匹配—最小点覆盖（König 定理）互为等价表述；命题 1.2 的 Newton 倍增求逆与第 16 章的 NTT 乘法相结合，构成现代计算机代数多项式算术的核心方法。
-> 3. **分析与渐近接口**：当 $a_n$ 的闭式不易获得时，第 2 章将令形式变元 $z\in{\mathbb{C}}$，借助卷三·第 7 章的复分析主奇点与鞍点法，直接从 $A(z)$ 的解析奇性读出 $a_n$ 的渐近主项。
+> 3. **分析与渐近接口**：当 $a_n$ 的闭式不易获得时，第 2 章将令形式变元 $z\in{\mathbb{C}}$，借助卷三第 7 章的复分析主奇点与鞍点法，直接从 $A(z)$ 的解析奇性读出 $a_n$ 的渐近主项。
 
 ## 本章习题
 

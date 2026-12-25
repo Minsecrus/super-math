@@ -1,7 +1,7 @@
 # 第 2 章 素数定理、无零点区域与显式公式
 
 > [!TIP] 从复平面解析延拓到素数宏观分布
-> 在卷三·第 8 章建立了 Euler $\Gamma$ 函数与 Riemann $\zeta(s)$ 的 Euler 乘积、解析延拓及函数方程之后，本章将 $\zeta(s)$ 的零点分布转化为素数计数的精确渐近律：
+> 在卷三第 8 章建立了 Euler $\Gamma$ 函数与 Riemann $\zeta(s)$ 的 Euler 乘积、解析延拓及函数方程之后，本章将 $\zeta(s)$ 的零点分布转化为素数计数的精确渐近律：
 >
 > 1. 先建立 Chebyshev 计数函数 $\vartheta(x), \psi(x)$ 与 $\pi(x)$ 的渐近等价性及初等线性上下界；
 > 2. 借助非负三角恒等式证明临界带右边界 $\operatorname{Re} s = 1$ 上无零点，再经 Newman 复解析陶伯定理直接抵达素数定理（PNT）；
@@ -149,7 +149,7 @@ $$
 
 - *右半圆 $C_R^+$*：结合 $|e^{zT}| = e^{T\operatorname{Re} z}$ 与第一尾估计，积分模长至多为 $\frac{1}{2\pi}\cdot \frac{\|f\|_\infty}{\operatorname{Re} z}\cdot \frac{2\operatorname{Re} z}{R^2}\cdot \pi R = \frac{\|f\|_\infty}{R}$。
 - *左弧 $C_R^-$ 上的 $g_T$ 项*：因 $g_T$ 为整函数，由 Cauchy 定理可将 $C_R^-$ 向左同伦变形至完整左半圆 $\{|z|=R,\, \operatorname{Re} z \le 0\}$。复用第二尾估计与同一恒等式，其贡献同样至多为 $\frac{\|f\|_\infty}{R}$。
-- *左弧 $C_R^-$ 上的 $g$ 项*：在 $C_R^-$ 上除两个端点 $\pm iR$ 外处处有 $\operatorname{Re} z < 0$，故被积函数被常数 $M_R$ 一致控制且逐点随 $T \to \infty$ 指数衰减至 $0$，由控制收敛定理（卷三·第 4 章）其积分趋于 $0$。
+- *左弧 $C_R^-$ 上的 $g$ 项*：在 $C_R^-$ 上除两个端点 $\pm iR$ 外处处有 $\operatorname{Re} z < 0$，故被积函数被常数 $M_R$ 一致控制且逐点随 $T \to \infty$ 指数衰减至 $0$，由控制收敛定理（卷三第 4 章）其积分趋于 $0$。
 
   三项汇总得 $\limsup_{T\to\infty}|g_T(0) - g(0)| \le \frac{2\|f\|_\infty}{R}$。令 $R \to \infty$ 即证 $\lim_{T\to\infty} g_T(0) = g(0)$。
 
@@ -160,7 +160,7 @@ $$
     = \Phi(s) + \sum_{p} \frac{\ln p}{p^s(p^s - 1)}.
 $$
 
-  右末项在 $\operatorname{Re} s > \frac{1}{2}$ 绝对一致收敛从而全纯；由卷三·第 8.2 节 $\zeta(s)$ 解析延拓公式与定理 2.4，$-\frac{\zeta'(s)}{\zeta(s)} - \frac{1}{s-1}$ 在 $\operatorname{Re} s \ge 1$ 上无极点，故 $\Phi(s) - \frac{1}{s-1}$ 解析延拓至包含 $\operatorname{Re} s \ge 1$ 的开邻域。另一方面，分部求和与换元 $x = e^t$ 给出 $\frac{\Phi(s)}{s} = \int_0^\infty \vartheta(e^t)e^{-st}\,\mathrm{d} t$（$\operatorname{Re} s > 1$）。
+  右末项在 $\operatorname{Re} s > \frac{1}{2}$ 绝对一致收敛从而全纯；由卷三第 8.2 节 $\zeta(s)$ 解析延拓公式与定理 2.4，$-\frac{\zeta'(s)}{\zeta(s)} - \frac{1}{s-1}$ 在 $\operatorname{Re} s \ge 1$ 上无极点，故 $\Phi(s) - \frac{1}{s-1}$ 解析延拓至包含 $\operatorname{Re} s \ge 1$ 的开邻域。另一方面，分部求和与换元 $x = e^t$ 给出 $\frac{\Phi(s)}{s} = \int_0^\infty \vartheta(e^t)e^{-st}\,\mathrm{d} t$（$\operatorname{Re} s > 1$）。
 
   令 $f(t) \coloneqq \vartheta(e^t)e^{-t} - 1$。由例 2.3 知 $|f(t)| \le 4$ 有界，其 Laplace 变换 $g(z) = \frac{\Phi(z+1)}{z+1} - \frac{1}{z}$ 解析延拓至 $\operatorname{Re} z \ge 0$ 的开邻域。调用 (1) 立得 $\int_0^\infty (\vartheta(e^t)e^{-t}-1)\,\mathrm{d} t = \int_1^\infty \frac{\vartheta(x) - x}{x^2}\,\mathrm{d} x$ 收敛。反证 $\vartheta(x)\sim x$：若存在 $\alpha > 1$ 与任意大的 $x$ 使 $\vartheta(x) > \alpha x$，由 $\vartheta$ 单调递增知
 
@@ -225,7 +225,7 @@ $$
 >
 >     其中求和按对称截断 $\lim_{T\to\infty}\sum_{|\operatorname{Im}\rho| \le T}$ 遍历 $\zeta(s)$ 的全体非平凡零点 $\rho$（计重数），末项 $-\frac{1}{2}\ln(1-x^{-2}) = \sum_{m=1}^\infty \frac{x^{-2m}}{2m}$ 来自负偶数平凡零点 $s = -2m$，常数项 $-\ln(2\pi) = -\frac{\zeta'(0)}{\zeta(0)}$ 来自原点。
 
-**核心推导机制.** **(1)** 完备整函数 $s(s-1)\xi(s)$ 具有增长阶 $1$，由 Hadamard 分解（卷三·第 8.1 节）取对数导数得
+**核心推导机制.** **(1)** 完备整函数 $s(s-1)\xi(s)$ 具有增长阶 $1$，由 Hadamard 分解（卷三第 8.1 节）取对数导数得
 
 $$
 -\frac{\zeta'}{\zeta}(s) = \frac{1}{s-1} - \sum_\rho \frac{1}{s-\rho} + O\bigl(\ln(|t|+2)\bigr)
@@ -371,14 +371,14 @@ $$
 
 1. **Riemann 猜想（RH）与最优误差阶**：若 $\zeta(s)$ 在半平面 $\operatorname{Re} s > \sigma$（$\frac{1}{2}\le\sigma<1$）无零点，则显式公式立刻给出 $|\pi(x) - \operatorname{Li}(x)| \le C_\sigma x^\sigma \ln x$。**Riemann 猜想**断言全部非平凡零点均位于临界线 $\operatorname{Re} s = \frac{1}{2}$ 上，等价于最优误差界 $|\pi(x) - \operatorname{Li}(x)| = O(\sqrt{x}\ln x)$。
 2. **广义 Riemann 猜想（GRH）与 Siegel 零点**：若将 RH 推广至一切 Dirichlet $L(s,\chi)$，则对所有互素 $(q,a)$ 成立 $\psi(x;q,a) = x/\varphi(q) + O(\sqrt{x}\ln^2(qx))$；无条件情形下，实特征可能存在的极靠近 $1$ 的实零点（Siegel 零点）是解析数论的核心障碍之一（详见第 11 章）。
-3. **跨卷直连**：本章的 $\zeta(s)$、$L$-函数与显式公式直连**卷六·第 1 章**（数域上的 Dedekind $\zeta_K(s)$）、**卷六·第 3 章**（模形式 $L$-函数与 Langlands 纲领）及后续**第 11–12 章**（零点密度、临界线矩与筛法）。
+3. **跨卷直连**：本章的 $\zeta(s)$、$L$-函数与显式公式直连**卷六第 1 章**（数域上的 Dedekind $\zeta_K(s)$）、**卷六第 3 章**（模形式 $L$-函数与 Langlands 纲领）及后续**第 11–12 章**（零点密度、临界线矩与筛法）。
 
 > [!WARNING] 素数分布与陶伯定理中的三类常见误区
 > 1. **误以为 $\pi(x) < \operatorname{Li}(x)$ 永远成立**：虽在 $x \le 10^{19}$ 范围内数值计算几乎处处显示 $\pi(x) < \operatorname{Li}(x)$，但 Littlewood 定理证明差值 $\pi(x) - \operatorname{Li}(x)$ 会无穷多次变号，且每次振荡幅度达 $\Omega_\pm\bigl(\sqrt{x}\ln\ln\ln x / \ln x\bigr)$；首次反转发生于远超日常尺度的 Skewes 数之前。
 > 2. **忽视 Perron 截断与实特征障碍**：在引理 2.6 中，若直接取 $x\in{\mathbb{Z}}$ 处未平均的 $\psi(x)$ 会与左端 $\psi_0(x)$ 相差 $\frac{1}{2}\Lambda(x)$；在证明 $L(1,\chi)\neq 0$ 时，不能直接套用 $3+4\cos\theta+\cos 2\theta$（因实特征 $\chi^2=\chi_0$ 使 $L(s,\chi^2)$ 在 $s=1$ 也产生极点，极点总阶变为 $3+1=4$ 恰与零点抵消），必须另行使用 Landau 论证或类数公式。
 > 3. **误将 $\vartheta(x) \sim x$ 仅靠 $\int_1^\infty \frac{\vartheta(x)-x}{x^2}\,\mathrm{d} x$ 收敛推出**：Newman 定理的尾部转化中“$\vartheta(x)$ 单调非降”不可或缺；若替换为一般振荡有界函数，反常积分收敛并不推出逐点趋零（如 $\sin(e^t)$）。
 
-## 2.4 数值镜像：$\zeta(\frac{1}{2}+it)$ 零点追踪与素数计数误差
+## 2.4 数值实验：$\zeta(\frac{1}{2}+it)$ 零点追踪与素数计数误差
 
 ### Python / NumPy / SciPy：Borwein 加速 $\zeta$ 零点与 $\pi(x)$ 误差对照
 
@@ -437,7 +437,7 @@ if __name__ == "__main__":
 ```
 
 > [!NOTE] 多维视角与跨卷贯通：解析数论、复分析与代数 $L$-函数
-> 1. **与卷三复分析和调和分析的界面**：本章直接承接卷三·第 8 章 $\Gamma/\zeta$ 解析延拓与 Hadamard 分解，并把围道积分与 Mellin 变换化为算术计数的精确谱分解。
+> 1. **与卷三复分析和调和分析的界面**：本章直接承接卷三第 8 章 $\Gamma/\zeta$ 解析延拓与 Hadamard 分解，并把围道积分与 Mellin 变换化为算术计数的精确谱分解。
 > 2. **与本卷第 1、3、11–12 章的串联**：$\zeta(s)$ 与 Dirichlet $L(s,\chi)$ 是 Dedekind $\zeta_K(s)$（第 1 章）与模形式 $L(f,s)$（第 3 章）的一维模型；定量无零点区域、Siegel 零点与零点密度则在第 11 章全面展开，并与第 12 章筛法协同控制短区间与等差数列中的素数分布。
 
 ## 本章习题

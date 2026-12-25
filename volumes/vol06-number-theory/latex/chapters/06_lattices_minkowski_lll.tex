@@ -9,7 +9,7 @@
   \item 建立欧氏格基的幺模等价刻画、基本体积不变性、Minkowski 第一定理与 Gram--Schmidt 最短向量下界；
   \item 完整证明二维 Lagrange--Gauss 精确格基约简算法（达到精确 $\lambda_1, \lambda_2$ 与二维 Hermite 常数 $\gamma_2 = 2/\sqrt{3}$）及 Fermat 平方和定理；
   \item 建立任意维 LLL 约简的 $2^{(n-1)/2}$ 近似界、势能几何衰减终止性与位长控制要点，并剖析三类常见实现陷阱；
-  \item 以 Python 实跑 LLL 格约简与低密度背包破译（后续 LWE 与全同态加密应用见卷九·第~19 章）。
+  \item 以 Python 实跑 LLL 格约简与低密度背包破译（后续 LWE 与全同态加密应用见卷九第~19 章）。
 \end{enumerate}
 \end{intuition}
 
@@ -257,7 +257,7 @@
 
 % ----------------------------------------------------------------------------
 
-\section{算法镜像：Python LLL 格约简与低密度背包破译}\label{sec:ch6-code-mirror}
+\section{算法实现：Python LLL 格约简与低密度背包破译}\label{sec:ch6-code-mirror}
 
 \begin{codemirror}[Python LLL 格约简与 8 维低密度背包破译]
 \begin{pythoncode}
@@ -327,7 +327,7 @@ print(f"LLL knapsack recovered: {found_x.tolist()}")
 \begin{masterbox}[多维视角与跨卷贯通：从二维 Gauss 到后量子格密码]
 \begin{enumerate}
   \item \textbf{与数论和计算代数的闭环}：本章承接第~1 章 Minkowski 凸体定理并直接为第~4 章 $\Z[x]$ 多项式时间分解提供核心引擎；Fermat 平方和定理则展现了体积鸽笼原理在古典数论中的简洁力量。
-  \item \textbf{与后续前沿和卷九的接口}：第~7 章将逐次极小 $\lambda_i$ 推进至 Minkowski 第二定理、Siegel 引理与球堆积 Cohn--Elkies 线规界；而 LLL 的指数近似障碍正是卷九·第~19 章后量子格密码（LWE / Ring-LWE / GSW FHE）安全性的现实基石。
+  \item \textbf{与后续前沿和卷九的接口}：第~7 章将逐次极小 $\lambda_i$ 推进至 Minkowski 第二定理、Siegel 引理与球堆积 Cohn--Elkies 线规界；而 LLL 的指数近似障碍正是卷九第~19 章后量子格密码（LWE / Ring-LWE / GSW FHE）安全性的现实基石。
 \end{enumerate}
 \end{masterbox}
 

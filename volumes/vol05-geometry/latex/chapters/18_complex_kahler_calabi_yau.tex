@@ -101,7 +101,7 @@
 特别地，当 $q=0$ 时，满足 $\dbar\alpha=0$ 的 $(p,0)$-形式称为\term{全纯 $p$-形式}，其层记为 $\Omega^p_M$，故 $H^{p,0}_{\dbar}(M) = H^0(M,\Omega^p_M)$。
 \end{definition}
 
-以卷三·第~8 章求解非齐次 $\dbar$-方程所用的一维 Cauchy--Pompeiu 积分为基本工具（该处只处理紧支 $(0,1)$-形式），在多圆盘 $\Delta^n\subset\C^n$ 上对出现的 $\dd\bar z^k$ 指标作归纳、逐变量消去 $\dd\bar z^k$，即得如下标准结果（$\dbar$-Poincar\'e 引理本身的归纳证明从略）：
+以卷三第~8 章求解非齐次 $\dbar$-方程所用的一维 Cauchy--Pompeiu 积分为基本工具（该处只处理紧支 $(0,1)$-形式），在多圆盘 $\Delta^n\subset\C^n$ 上对出现的 $\dd\bar z^k$ 指标作归纳、逐变量消去 $\dd\bar z^k$，即得如下标准结果（$\dbar$-Poincar\'e 引理本身的归纳证明从略）：
 
 \begin{theorem}[$\dbar$-Poincar\'e 引理与 Dolbeault--Grothendieck 同构]\label{thm:ch18-dbar-poincare}
 设 $\Delta^n\subset\C^n$ 为开多圆盘。对任意 $q\ge 1$ 及 $\dbar$-闭形式 $\alpha\in\Omega^{p,q}(\Delta^n)$，在任意相对紧子多圆盘 $U$（$\overline{U}\subset\Delta^n$）上均存在 $\beta\in\Omega^{p,q-1}(U)$ 使 $\dbar\beta = \alpha|_U$。由此推出：
@@ -317,7 +317,7 @@ Hermite 对称性 $g_{\alpha\bar\beta}=\overline{g_{\beta\bar\alpha}}$ 给出 $a
 这里 $b_1(M)=1$ 为奇数且 $b_2(M)=0$，同时违背定理~\ref{thm:ch18-hodge-diamond}(2) 的两条必要条件。因此 Hopf 曲面 $S^1\times S^3$ 是紧致复流形，却\textbf{不可能装备任何 K\"ahler 度规}（亦不存在任何辛形式）。类似地，利用八元数叉积可在 $S^6$ 上构造殆复结构，但因 $b_2(S^6)=0$，$S^6$ 不可能是 K\"ahler 流形。
 \end{pitfall}
 
-K\"ahler 恒等式的另一项重要推论是将代数上的 $\fsl_2(\C)$ 表示论（卷四·第~13 章）直接嵌入上同调空间：
+K\"ahler 恒等式的另一项重要推论是将代数上的 $\fsl_2(\C)$ 表示论（卷四第~13 章）直接嵌入上同调空间：
 
 \begin{theorem}[Lefschetz 硬定理与本原分解]\label{thm:ch18-hard-lefschetz}
 \idxtarget{idx:ch18-hard-lefschetz}
@@ -340,7 +340,7 @@ K\"ahler 恒等式的另一项重要推论是将代数上的 $\fsl_2(\C)$ 表示
 \begin{proof}
 (1) 因 $L$ 提升次数 $+2$、$\Lambda$ 降低次数 $-2$，$[H,L]=2L$ 与 $[H,\Lambda]=-2\Lambda$ 显然成立。验证 $[L,\Lambda]=H$ 只需在任意点正交基 $\{e^1,Je^1,\dots,e^n,Je^n\}$（$\omega=\sum e^j\wedge Je^j$）下逐一检验：$L=\sum_{j=1}^n \epsilon_j$ 与 $\Lambda=\sum_{j=1}^n \iota_j$ 分解为 $n$ 个彼此对易的二维复平面上的单模算子之和；在每个单平面上直接算得 $[\epsilon_j,\iota_j]$ 在 $0,1,2$-形式上分别等于 $-1,0,+1$（即 $\deg_j - 1$），求和即得 $[L,\Lambda] = (\sum_j\deg_j - n)\id = (k-n)\id = H$。再由定理~\ref{thm:ch18-kahler-id}，因 $[L,\dd]=0$ 且 $[L,\partial^*]=i\dbar$、$[L,\dbar^*]=-i\partial$，算得 $[L,\Delta_{\dd}] = [L,\dd\dd^*+\dd^*\dd] = \dd[L,\dd^*]+[L,\dd^*]\dd = i(\dd(\dbar-\partial)+(\dbar-\partial)\dd) = 0$（由 \eqref{eq:ch18-dbar-sq}）；取伴随即得 $[\Lambda,\Delta_{\dd}]=0$。故 $L,\Lambda,H$ 保持有限维空间 $\mathcal{H}^*(M;\C)$。
 
-(2)–(3) 回顾卷四·第~13 章有限维 $\fsl_2(\C)$-表示的完全可约性与权空间结构：每个不可约表示 $V_m$ 具有对称权链 $-m,-m+2,\dots,m-2,m$，最低权向量满足 $\Lambda v=0$（即本原元，对应次数 $k=n-m\le n$），其上逐次作用 $L$ 给出整个不可约子空间 $V_m=\bigoplus_{r=0}^m \C L^r v$，且 $L^m\colon V_m^{(-m)}\xrightarrow{\sim} V_m^{(+m)}$ 是同构。将 $\mathcal{H}^*(M;\C)$ 分解为不可约 $\fsl_2(\C)$-模直和，按权值 $H=k-n$ 归并立即得到本原分解 (2)，并在权值 $-k$（次数 $n-k$）与 $+k$（次数 $n+k$）之间给出同构 $L^k\colon \mathcal{H}^{n-k}\xrightarrow{\sim}\mathcal{H}^{n+k}$。由于 $L\colon\mathcal{H}^{m-2}\to\mathcal{H}^m$ 在 $m\le n$ 时单射（对应不可约表示左半段上升算子单射），立得 $b_{m-2}\le b_m$（$m\le n$）。
+(2)–(3) 回顾卷四第~13 章有限维 $\fsl_2(\C)$-表示的完全可约性与权空间结构：每个不可约表示 $V_m$ 具有对称权链 $-m,-m+2,\dots,m-2,m$，最低权向量满足 $\Lambda v=0$（即本原元，对应次数 $k=n-m\le n$），其上逐次作用 $L$ 给出整个不可约子空间 $V_m=\bigoplus_{r=0}^m \C L^r v$，且 $L^m\colon V_m^{(-m)}\xrightarrow{\sim} V_m^{(+m)}$ 是同构。将 $\mathcal{H}^*(M;\C)$ 分解为不可约 $\fsl_2(\C)$-模直和，按权值 $H=k-n$ 归并立即得到本原分解 (2)，并在权值 $-k$（次数 $n-k$）与 $+k$（次数 $n+k$）之间给出同构 $L^k\colon \mathcal{H}^{n-k}\xrightarrow{\sim}\mathcal{H}^{n+k}$。由于 $L\colon\mathcal{H}^{m-2}\to\mathcal{H}^m$ 在 $m\le n$ 时单射（对应不可约表示左半段上升算子单射），立得 $b_{m-2}\le b_m$（$m\le n$）。
 \end{proof}
 
 本原分解与 Hodge 星算子结合，进一步给出控制相交形式符号差的两大经典定理：
@@ -627,7 +627,7 @@ K\"ahler 几何构成现代数学五大分支的天然枢纽：
 \end{masterbox}
 
 % ============================================================================
-\section{几何镜像：\texorpdfstring{$\CP^1, \CP^2$}{CP1, CP2} 上 Fubini--Study 度规与曲率数值验证}\label{sec:ch18-code}
+\section{数值实验：\texorpdfstring{$\CP^1, \CP^2$}{CP1, CP2} 上 Fubini--Study 度规与曲率数值验证}\label{sec:ch18-code}
 % ============================================================================
 
 \begin{codemirror}[Fubini--Study 势、K\"ahler 闭性、Ricci 常数与第一 Chern 类数值验证]

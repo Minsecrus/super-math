@@ -262,7 +262,7 @@ $\PSL_2(\R)$ 的离散子群 $\Gamma$ 称为\term{Fuchsian 群}。若 $\Gamma$ �
 
 \subsection{Seifert 曲面、HOMFLY-PT 多项式、Khovanov 范畴化与 Chern--Simons 理论}
 
-尽管绞纱关系提供了计算 Alexander 多项式的递归规则，其深层三维拓扑含义来自纽结所界定的可定向曲面。
+尽管绞纱关系提供了计算 Alexander 多项式的递归规则，但其深层三维拓扑含义来自纽结所界定的可定向曲面。
 
 \begin{definition}[Seifert 曲面、纽结亏格与 Seifert 矩阵]\label{def:ch13-seifert}\idxtarget{idx:ch13-seifert-surface}
 设 $K \subset S^3$ 为定向纽结。
@@ -326,7 +326,7 @@ $\PSL_2(\R)$ 的离散子群 $\Gamma$ 称为\term{Fuchsian 群}。若 $\Gamma$ �
   S_{\mathrm{CS}}(A) \coloneqq \frac{k}{4\pi}\int_Y \tr\!\left(A\wedge\dd A + \frac{2}{3}A\wedge A\wedge A\right),
   \qquad k\in\Z.
 \end{equation}
-形式上，对带标架链环 $L\subset Y$ 插入 Wilson 圈观测量 $\tr_R\operatorname{P}\exp\oint_L A$ 的路径积分在单位根 $q = e^{2\pi i/(k+2)}$ 处精确重现着色 Jones 多项式；数学上，这一结构由利用量子群 $U_q(\fsl_2)$（卷四·第~15 章）模张量范畴与链环 Dehn 手术构造的 \term{Witten--Reshetikhin--Turaev（WRT）不变量} $\tau_r(Y)$ 严格实现，进而构成一套 $(2+1)$ 维 \term{拓扑量子场论}（TQFT）：按 Atiyah 公理，它为每个闭定向曲面 $\Sigma_g$ 指派有限维复 Hilbert 空间 $Z(\Sigma_g)$，为配边 $W:\Sigma_0\to\Sigma_1$ 指派线性算子 $Z(W):Z(\Sigma_0)\to Z(\Sigma_1)$，并将无交并映为张量积、将沿边界粘合映为算子复合。
+形式上，对带标架链环 $L\subset Y$ 插入 Wilson 圈观测量 $\tr_R\operatorname{P}\exp\oint_L A$ 的路径积分在单位根 $q = e^{2\pi i/(k+2)}$ 处精确重现着色 Jones 多项式；数学上，这一结构由利用量子群 $U_q(\fsl_2)$（卷四第~15 章）模张量范畴与链环 Dehn 手术构造的 \term{Witten--Reshetikhin--Turaev（WRT）不变量} $\tau_r(Y)$ 严格实现，进而构成一套 $(2+1)$ 维 \term{拓扑量子场论}（TQFT）：按 Atiyah 公理，它为每个闭定向曲面 $\Sigma_g$ 指派有限维复 Hilbert 空间 $Z(\Sigma_g)$，为配边 $W:\Sigma_0\to\Sigma_1$ 指派线性算子 $Z(W):Z(\Sigma_0)\to Z(\Sigma_1)$，并将无交并映为张量积、将沿边界粘合映为算子复合。
 
 % ============================================================================
 \section{三维流形拓扑与四维流形光滑结构}\label{sec:ch13-3d-4d-manifolds}
@@ -521,11 +521,11 @@ Donaldson 的证明开创了规范场拓扑：不妨设 $Q_M$ 负定（正定情
 \end{pitfall}
 
 \begin{masterbox}[跨卷贯通：辫幺半范畴、量子群与低维几何的统一视野]
-Kauffman 括号的展开公理 $\langle \text{交叉} \rangle = A\langle D_0 \rangle + A^{-1}\langle D_\infty \rangle$ 并非孤立的组合技巧：将平面链环沿垂直高度切片，交叉点对应卷一·第~12 章中\term{辫幺半范畴}的编织同构 $\sigma_{V,W}: V\otimes W \to W\otimes V$，极值杯帽对应刚性对偶的求值与余求值态射，而 R-III 移动正是 Yang--Baxter 方程 $(\sigma\otimes\id)(\id\otimes\sigma)(\sigma\otimes\id) = (\id\otimes\sigma)(\sigma\otimes\id)(\id\otimes\sigma)$。在代数侧，卷四·第~15 章的量子群 $U_q(\fsl_2)$ 在基本二维表示上的泛 $R$-矩阵恰好经 Temperley--Lieb 代数实现 Kauffman 括号（取 $q = -A^2$，则 $t = A^{-4} = q^{-2}$、$q^{-1} = -t^{1/2}$，与该章约定一致）。另一方面，三维流形的几何化调用第~6 章的 Ricci 流，而四维光滑不变量则直接架起通往第~15--16 章主丛联络、Yang--Mills 瞬子与 $\Spinc$ Dirac 算子的桥梁。
+Kauffman 括号的展开公理 $\langle \text{交叉} \rangle = A\langle D_0 \rangle + A^{-1}\langle D_\infty \rangle$ 并非孤立的组合技巧：将平面链环沿垂直高度切片，交叉点对应卷一第~12 章中\term{辫幺半范畴}的编织同构 $\sigma_{V,W}: V\otimes W \to W\otimes V$，极值杯帽对应刚性对偶的求值与余求值态射，而 R-III 移动正是 Yang--Baxter 方程 $(\sigma\otimes\id)(\id\otimes\sigma)(\sigma\otimes\id) = (\id\otimes\sigma)(\sigma\otimes\id)(\id\otimes\sigma)$。在代数侧，卷四第~15 章的量子群 $U_q(\fsl_2)$ 在基本二维表示上的泛 $R$-矩阵恰好经 Temperley--Lieb 代数实现 Kauffman 括号（取 $q = -A^2$，则 $t = A^{-4} = q^{-2}$、$q^{-1} = -t^{1/2}$，与该章约定一致）。另一方面，三维流形的几何化调用第~6 章的 Ricci 流，而四维光滑不变量则直接架起通往第~15--16 章主丛联络、Yang--Mills 瞬子与 $\Spinc$ Dirac 算子的桥梁。
 \end{masterbox}
 
 % ============================================================================
-\section{拓扑镜像：Jones 多项式状态和与双曲圆盘测地线}\label{sec:ch13-code-mirror}
+\section{数值实验：Jones 多项式状态和与双曲圆盘测地线}\label{sec:ch13-code-mirror}
 % ============================================================================
 
 \begin{codemirror}[PD 编码状态和算法与 $\mathbb{D}^2$ 测地等距验证]

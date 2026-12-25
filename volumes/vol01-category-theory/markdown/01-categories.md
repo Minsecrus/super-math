@@ -70,7 +70,7 @@ $$
 ![矢量示意图](./figures/tikz-1670106579.svg)
 
 > [!WARNING] 并非任意“函数族”都能组成范畴，且须注明所在范畴
-> 初学者常误以为随便挑一类带某种性质的函数就能构成范畴。然而，考虑 $\mathbb{R}$ 上的严格凸函数 $f(x) = x^2$ 与 $g(x) = x^2 - 1$：两者都是光滑严格凸函数，但它们的复合
+> 初学者常误以为随便挑一类带某种性质的函数就能构成范畴。然而考虑 $\mathbb{R}$ 上的严格凸函数 $f(x) = x^2$ 与 $g(x) = x^2 - 1$：两者都是光滑严格凸函数，但它们的复合
 >
 > $$
 > (f \circ g)(x) = (x^2 - 1)^2
@@ -345,13 +345,13 @@ $$
 > 1. **单边逆不自动推出双边逆**：考虑投影 $f : \mathbb{R}^2 \to \mathbb{R},\; (x,y) \mapsto x$ 与嵌入 $g : \mathbb{R} \to \mathbb{R}^2,\; x \mapsto (x,0)$。尽管 $f \circ g = \mathrm{id}_{\mathbb{R}}$，但 $(g \circ f)(x,y) = (x,0) \neq \mathrm{id}_{\mathbb{R}^2}(x,y)$。因此检验同构必须分别验证两个方向。
 > 2. **“单态射 + 满态射”不蕴含“同构”**：集合论容易形成“单射 + 满射 $\Rightarrow$ 双射”的固有印象，但这其实是**平衡范畴**（如 $\mathbf{Set}, \mathbf{Grp}, \mathbf{Ab}$）的特殊性质——在 ZFC 的 $\mathbf{Set}$ 中虽也可借满态射分裂与命题 1.17(3) 推出此结论，但平衡性本身并不依赖选择公理或态射分裂（而且空集单态射 $\emptyset \hookrightarrow Y$ 在 $Y \neq \emptyset$ 时本就不分裂）。在 $\mathbf{Top}$（$[0,1) \to S^1$）、$\mathbf{Ring}$（$\mathbb{Z} \hookrightarrow \mathbb{Q}$）与 $\mathbf{Mon}$（$\mathbb{N} \hookrightarrow \mathbb{Z}$，见习题 1.3）中，既单又满却非同构的态射并不罕见。
 
-## 1.5 代码与类型镜像：Hask、纯函数与幺半群
+## 1.5 代码：Hask、纯函数与幺半群
 
 在编程语言的世界里，类型是对象，纯函数是态射。为什么强静态类型系统在范畴论下如此自然？因为复合 $g \circ f$ 要求 $f$ 的余域严格匹配 $g$ 的定义域——**类型本质上是关于可复合性的静态契约**。
 
 ——
 
-#### 代码与类型镜像：Haskell 与 TypeScript 中的范畴基本构件
+#### Haskell 与 TypeScript 中的范畴基本构件
 
 在纯函数式语言 Haskell 中，对象为类型，态射为纯函数，构成范畴 $\mathbf{Hask}$。其中恒等态射 `id` 是多态函数——正如罗马数字没有 $0$ 仍可造桥修路却难建代数，`id` 正是函数代数中不可或缺的“零”。三个最基础的类型直接对应集合论与逻辑的基石：
   
@@ -384,7 +384,7 @@ instance MyMonoid String where
   在工程语言 TypeScript 中，上述结构同样清晰可运行（为确保与数学一致，须限定于无副作用的纯函数子集）：
 
 ```typescript
-// TypeScript 镜像: 恒等、复合、never (Void)、Unit 以及幺半群接口
+// TypeScript 代码: 恒等、复合、never (Void)、Unit 以及幺半群接口
 export const id = <A>(x: A): A => x;
 export const compose =
   <A, B, C>(g: (b: B) => C, f: (a: A) => B): ((a: A) => C) =>

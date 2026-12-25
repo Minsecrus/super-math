@@ -453,7 +453,7 @@ $G_2$ & \tikz[baseline=-0.6ex,x=3mm,y=3mm]{\draw (0,0)--(1,0) (0,0.18)--(1,0.18)
   前三组关系来自 $\alpha_j(h_i)=\langle\alpha_j,\alpha_i^\vee\rangle=a_{ji}$ 与 $\alpha_i-\alpha_j\notin\Phi$。Serre 关系：$\alpha_j$ 处的 $\alpha_i$-根串有 $r=0$，由引理~\ref{lem:ch14-root-string}，$q=-a_{ji}$，故 $\alpha_j+(1-a_{ji})\alpha_i\notin\Phi$。生成性：对正根按高度归纳并用定理~\ref{thm:ch14-simple-roots}(5) 与定理~\ref{thm:ch14-root-properties}(5)。存在性：先取不含 Serre 关系的李代数 $\tilde\fg$，证明其正、负部分是由 $e_i$、$f_i$ 生成的自由李代数（在 $f_i$ 生成的张量代数与 $U(\fh)$ 的张量积上构造 $\tilde\fg$ 的表示）；Serre 关系生成的理想只位于正负部分；商 $\fg(A)$ 中 $\ad e_i,\ad f_i$ 局部幂零，于是权集在 $W$ 下不变，非零权空间的权只能是根或 $0$，得有限维；连通性给出单性。唯一性：复半单李代数 $\fg$ 由上述 $e_i,f_i,h_i$ 生成且满足这些关系，故是 $\fg(A)$ 的商；两者维数都等于 $r+|\Phi|$，从而同构。
 \end{proof}
 
-例如 $\fsl_3$ 中 $e_1=E_{12}$、$e_2=E_{23}$、$h_1=E_{11}-E_{22}$、$h_2=E_{22}-E_{33}$：$[e_1,e_2]=E_{13}\neq0$，而 $[e_1,[e_1,e_2]]=[E_{12},E_{13}]=0$，与 $1-a_{21}=2$ 吻合。复半单李代数的紧实形式及相应紧李群（如 $\mathfrak{su}(n)$ 与 $\SU(n)$、$\fso(n)$ 与 $\Spin(n)$）留待第~14 章与卷五·第~15--16 章。
+例如 $\fsl_3$ 中 $e_1=E_{12}$、$e_2=E_{23}$、$h_1=E_{11}-E_{22}$、$h_2=E_{22}-E_{33}$：$[e_1,e_2]=E_{13}\neq0$，而 $[e_1,[e_1,e_2]]=[E_{12},E_{13}]=0$，与 $1-a_{21}=2$ 吻合。复半单李代数的紧实形式及相应紧李群（如 $\mathfrak{su}(n)$ 与 $\SU(n)$、$\fso(n)$ 与 $\Spin(n)$）留待第~14 章与卷五第~15--16 章。
 
 \subsection{Coxeter 群、长度函数与交换条件}
 
@@ -542,7 +542,7 @@ $G_2$ & \tikz[baseline=-0.6ex,x=3mm,y=3mm]{\draw (0,0)--(1,0) (0,0.18)--(1,0.18)
 \end{proof}
 
 \begin{example}[$\fsl_n(\R)$ 与 $\SL_n(\R)$ 的分解]\label{ex:ch14-slnr-iwasawa}
-  在 $\fg = \fsl_n(\R)$ 上取 Cartan 对合 $\theta(X) = -X^{\mathsf T}$，则 $\mathfrak{k} = \fso(n)$（反对称阵），$\mathfrak{p}$ 为迹零对称阵；取 $\mathfrak{a}$ 为迹零实对角阵，$\mathfrak{n}$ 为严格上三角阵。相应的群分解 $\SL_n(\R) = \SO(n) \cdot A \cdot N$ 正是线性代数中对可逆矩阵列向量作 Gram--Schmidt 正交化得到的 $QR$ 分解（将上三角阵拆为正对角阵与单位上三角阵之积）。特别地，当 $n = 2$ 时，$K = \SO(2)$，$G/K \cong \mathbb{H} = \{\tau \in \C : \operatorname{Im}\tau > 0\}$ 为上半平面；这一分解是第~14.3 节 $\SL_2(\R)$ 表示与卷六·第~3.2 节模形式分析的共同基础。
+  在 $\fg = \fsl_n(\R)$ 上取 Cartan 对合 $\theta(X) = -X^{\mathsf T}$，则 $\mathfrak{k} = \fso(n)$（反对称阵），$\mathfrak{p}$ 为迹零对称阵；取 $\mathfrak{a}$ 为迹零实对角阵，$\mathfrak{n}$ 为严格上三角阵。相应的群分解 $\SL_n(\R) = \SO(n) \cdot A \cdot N$ 正是线性代数中对可逆矩阵列向量作 Gram--Schmidt 正交化得到的 $QR$ 分解（将上三角阵拆为正对角阵与单位上三角阵之积）。特别地，当 $n = 2$ 时，$K = \SO(2)$，$G/K \cong \mathbb{H} = \{\tau \in \C : \operatorname{Im}\tau > 0\}$ 为上半平面；这一分解是第~14.3 节 $\SL_2(\R)$ 表示与卷六第~3.2 节模形式分析的共同基础。
 \end{example}
 
 \subsection{Kac--Moody 代数、仿射李代数与 Virasoro 代数}\label{subsec:ch14-kac-moody}
@@ -564,7 +564,7 @@ $G_2$ & \tikz[baseline=-0.6ex,x=3mm,y=3mm]{\draw (0,0)--(1,0) (0,0.18)--(1,0.18)
   \[
     [x \otimes t^m, y \otimes t^n] = [x, y] \otimes t^{m+n} + m\,\delta_{m+n,0}\,(x, y)\,K
   \]
-  给出。$\widehat{\fg}$ 的 Cartan 子代数为 $\widehat{\fh} = \fh \oplus \C K \oplus \C d$，根系由实根 $\{\alpha + n\delta : \alpha \in \Phi, n \in \Z\}$ 与重数为 $\rank\fg$ 的虚根 $\{n\delta : n \in \Z \setminus \{0\}\}$ 组成（$\delta(d) = 1, \delta(\fh \oplus \C K) = 0$），增补单根 $\alpha_0 = \delta - \theta$ 后恰对应仿射 Dynkin 图 $\tilde X_r$（如 $\widehat{\fsl}_2$ 对应 $\tilde A_1$，广义 Cartan 矩阵为 $\begin{psmallmatrix}2 & -2 \\ -2 & 2\end{psmallmatrix}$）。仿射 Weyl 群为 $W_{\mathrm{aff}} = W \ltimes Q^\vee$，Weyl--Kac 分母公式给出 Dedekind $\eta$ 函数的乘积展开与 Macdonald 恒等式（衔接卷六·第~3.2 节模形式）。
+  给出。$\widehat{\fg}$ 的 Cartan 子代数为 $\widehat{\fh} = \fh \oplus \C K \oplus \C d$，根系由实根 $\{\alpha + n\delta : \alpha \in \Phi, n \in \Z\}$ 与重数为 $\rank\fg$ 的虚根 $\{n\delta : n \in \Z \setminus \{0\}\}$ 组成（$\delta(d) = 1, \delta(\fh \oplus \C K) = 0$），增补单根 $\alpha_0 = \delta - \theta$ 后恰对应仿射 Dynkin 图 $\tilde X_r$（如 $\widehat{\fsl}_2$ 对应 $\tilde A_1$，广义 Cartan 矩阵为 $\begin{psmallmatrix}2 & -2 \\ -2 & 2\end{psmallmatrix}$）。仿射 Weyl 群为 $W_{\mathrm{aff}} = W \ltimes Q^\vee$，Weyl--Kac 分母公式给出 Dedekind $\eta$ 函数的乘积展开与 Macdonald 恒等式（衔接卷六第~3.2 节模形式）。
 \end{example}
 
 与环路代数密切伴生的是圆周微分同胚的无穷小对称代数。复环面 $\C^\times$ 上的多项式向量场构成 \textbf{Witt 代数} $\mathfrak{w} \coloneqq \Der(\C[t, t^{-1}]) = \bigoplus_{n \in \Z} \C L_n$，其中 $L_n = -t^{n+1}\frac{d}{dt}$，满足 $[L_m, L_n] = (m - n)L_{m+n}$。可以计算 $H^2(\mathfrak{w}, \C) \cong \C$，其唯一的非平凡中心扩张即 \idxtarget{idx:ch14-virasoro}\textbf{Virasoro 代数}（Virasoro algebra）：
@@ -577,7 +577,7 @@ $G_2$ & \tikz[baseline=-0.6ex,x=3mm,y=3mm]{\draw (0,0)--(1,0) (0,0.18)--(1,0.18)
 在 $\widehat{\fg}$ 的非临界水平（中心元 $K$ 作用为纯量 $k \neq -h^\vee$，$h^\vee$ 为对偶 Coxeter 数）最高权表示上，\textbf{Sugawara 构造}由正规序二次表达式自然构造出 $\mathrm{Vir}$ 的作用，其中心荷（$c$ 的特征值）为 $c = k\dim\fg/(k + h^\vee)$；这一联系构成了二维共形场论与顶点算子代数的代数支柱。
 
 % ============================================================================
-\section{符号镜像：由 Cartan 矩阵生成根系与 Weyl 群}\label{sec:ch14-code}
+\section{符号计算：由 Cartan 矩阵生成根系与 Weyl 群}\label{sec:ch14-code}
 % ============================================================================
 
 \subsection{根串算法与 SymPy 实现}\label{subsec:ch14-code-roots}
@@ -703,7 +703,7 @@ theorem sl2_ef : br sl2E sl2F = sl2H := by decide
     \item \textbf{可解部分、上同调与推广}：一般李代数由 Levi 分解约化为根基、Levi 子代数及其作用；Chevalley--Eilenberg 上同调与 Whitehead 第一、第二引理（$H^1 = H^2 = 0$）统一刻画 Weyl 完全可约性与 Levi 分裂，而 $H^2$ 的非零类导出仿射 Kac--Moody 代数 $\widehat\fg$ 与 Virasoro 代数的中心扩张；实半单李代数则由 Cartan 分解 $\fg = \mathfrak{k} \oplus \mathfrak{p}$ 与 Iwasawa 分解 $G = KAN$ 掌控。
     \item \textbf{ADE 的再现}：单边 Dynkin 图 $A_n,D_n,E_6,E_7,E_8$ 同时分类有限表示型箭图（第~4.2 节 Gabriel 定理，不可分解表示对应正根），其判据是同一个二次型的正定性。
     \item \textbf{长度函数的去向}：$\ell(w)$ 给出 $\GL_n$ 的 Bruhat 分解计数 $|\GL_n(\F_q)|=|B|\sum_{w\in S_n}q^{\ell(w)}$（第~15.1 节）；Coxeter 展示的二次形变给出 Hecke 代数，Serre 关系的 $q$-形变给出量子群 $U_q(\fg)$（第~15.3 节）。
-    \item \textbf{几何与物理接口}：Casimir 元在 $U(\fg)$ 中居中心（第~14.2 节），紧李群 $\SU(n)$、$\Spin(n)$ 作为规范群与旋量结构出现于卷五·第~15--16 章；$B_n,D_n$ 的旋量表示来自 Clifford 代数（第~1.3 节）。
+    \item \textbf{几何与物理接口}：Casimir 元在 $U(\fg)$ 中居中心（第~14.2 节），紧李群 $\SU(n)$、$\Spin(n)$ 作为规范群与旋量结构出现于卷五第~15--16 章；$B_n,D_n$ 的旋量表示来自 Clifford 代数（第~1.3 节）。
   \end{itemize}
 \end{masterbox}
 

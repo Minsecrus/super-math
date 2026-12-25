@@ -6,7 +6,7 @@
 > 1. 由原特征、导子与 Gauss 和 $\tau(\chi)$ 导出 P\'olya–Vinogradov 特征和界，经 Poisson 求和证明完备函数 $\Lambda(s,\chi)$ 的解析延拓、函数方程与截断显式公式；
 > 2. 建立广义无零点区域与 Page 定理，面对可能存在的实异常零点（Landau–Siegel 零点），完整证明 Siegel 定理并剖析其无效性根源，进而得到 Siegel–Walfisz 一致分布定理以及由 Deuring–Heilbronn 零点排斥支撑的有效 Linnik 最小素数定理；
 > 3. 通过大值 Dirichlet 多项式建立 Ingham–Huxley 零点密度界与短区间素数定理，并结合 Vaughan 恒等式与第 12 章算术大筛法完整证明 Bombieri–Vinogradov “平均 GRH”定理（平均分布水平 $\theta = 1/2$）；
-> 4. 转向临界线上的统计与增长律：阐述 Hardy–Littlewood 二次矩、Ingham 四次矩、Keating–Snaith 随机矩阵高阶矩预测、Montgomery 对偶关联与 GUE 零点间隔统计（衔接卷七·第 4、11 章），并由 Phragmén–Lindelöf 凸性界跃升至 Weyl 差方法、Burgess 特征和界、次凸性界及其与量子唯一遍历性（QUE，衔接卷八·第 8 章）的深层联系。
+> 4. 转向临界线上的统计与增长律：阐述 Hardy–Littlewood 二次矩、Ingham 四次矩、Keating–Snaith 随机矩阵高阶矩预测、Montgomery 对偶关联与 GUE 零点间隔统计（衔接卷七第 4、11 章），并由 Phragmén–Lindelöf 凸性界跃升至 Weyl 差方法、Burgess 特征和界、次凸性界及其与量子唯一遍历性（QUE，衔接卷八第 8 章）的深层联系。
 
 ## 11.1 Dirichlet 特征、Gauss 和与 $L(s,\chi)$ 函数方程
 
@@ -236,7 +236,7 @@ $$
 
 (2) 对两个互异实原特征 $\chi_1 \pmod{q_1}$ 与 $\chi_2 \pmod{q_2}$（$q_1, q_2 \le Q$），考察非负系数乘积 $\zeta(s)L(s,\chi_1)L(s,\chi_2)L(s,\chi_1\chi_2)$ 并将 $\chi_1\chi_2$ 归约为其原特征，即可证明二者不能同时拥有大于 $1 - c_2/\ln Q$ 的实零点（完整定量证明留作习题 11.5）。 $\blacksquare$
 
-Page 定理的常数 $c_2$ 完全有效，但它只能说明例外实零点“至多一个”，却无法排除那唯一可能存在的 $\beta_1$ 极度逼近 $1$。若想将 $1 - \beta_1$ 从平庸的 $q^{-1/2}$ 推进至任意小负幂 $q^{-\varepsilon}$，则必须动用著名的 Siegel 定理。
+Page 定理的常数 $c_2$ 完全有效，但它只能说明例外实零点“至多一个”，无法排除那唯一可能存在的 $\beta_1$ 极度逼近 $1$。若想将 $1 - \beta_1$ 从平庸的 $q^{-1/2}$ 推进至任意小负幂 $q^{-\varepsilon}$，则必须动用著名的 Siegel 定理。
 
 > [!IMPORTANT] 定理 11.7（Siegel 定理）
 > 对任意 $\varepsilon > 0$，存在常数 $C(\varepsilon) > 0$ 与 $C'(\varepsilon) > 0$，使得对一切实原特征 $\chi \pmod q$（$q > 1$）均成立
@@ -529,7 +529,7 @@ $$
 > **注 11.16（Elliott–Halberstam 猜想与算术分布极限）**：
 定理 11.14 的指数 $Q = x^{1/2 - o(1)}$ 直接源于算术大筛法 (11.23) 中的平方项 $N + Q^2$。**Elliott–Halberstam 猜想**断言分布水平可推进至任意 $\theta < 1$，即对任意 $\varepsilon > 0$ 与 $A > 0$，(11.24) 对 $Q = x^{1-\varepsilon}$ 成立。正如第 12 章将展示的那样，仅凭无条件的 Bombieri–Vinogradov 水平 $\theta = 1/2$ 配合多维筛权重便已足以证明素数有界间隔（$\liminf (p_{n+1} - p_n) \le 246$），而假定 Elliott–Halberstam 猜想则可进一步将该界压缩至 $6$。
 
-## 11.4 临界线矩、随机矩阵类比、次凸性界与数值镜像
+## 11.4 临界线矩、随机矩阵类比、次凸性界与数值实验
 
 除零点在临界带内的横向位置外，$L$-函数沿临界线 $\operatorname{Re} s = \frac{1}{2}$ 的纵向均值（矩）与逐点增长界同样深刻控制着零点统计与算术几何应用。
 
@@ -580,7 +580,7 @@ $$
 
 (2) 算术因子 $a_k$ 捕捉素数之间的局域乘法相关性（由 $\zeta(s)^k = \sum \tau_k(n)n^{-s}$ 对角均值导出），而 $g_k$ 由 Selberg 积分计算 $\mathbb{E}_{U\in U(N)}[|Z_U(\theta)|^{2k}] \sim \frac{G(k+1)^2}{G(2k+1)} N^{k^2}$ 得出；$k \ge 3$ 的无条件渐近式至今仍是公开难题。
 
-(3) 在 RH 下，对显式公式测试函数取 Fourier 变换，将 $F(\alpha, T)$ 转化为素数对和 $\sum_{p,q} \Lambda(p)\Lambda(q)$；当 $|\alpha| < 1$ 时仅素数对角项主导，给出 $|\alpha|$；而 $|\alpha| \ge 1$ 需要非对角素数对（孪生素数型）的精细 Hardy–Littlewood 渐近猜想，其 Fourier 变换正是 GUE 行列式点过程对偶核 $1 - \operatorname{sinc}^2(\pi u)$（衔接卷七·第 4、11 章随机矩阵理论与 Odlyzko 在 $10^{20}$ 量级零点处的精密数值验证；近邻规范化间隔分布高度吻合 Wigner 猜想曲线 $p_{\mathrm{GUE}}(s) = \frac{32}{\pi^2}s^2 e^{-4s^2/\pi}$，呈现显著的二次能级排斥 $p_{\mathrm{GUE}}(s) \sim c s^2$）。更广义地，**Katz–Sarnak 哲学**指出不同 $L$-函数族在中心点 $s=1/2$ 附近的低位零点统计分别对应经典紧群 $U(N)$、$\mathrm{USp}(2N)$ 或 $O(N)$ 的特征值统计。 $\blacksquare$
+(3) 在 RH 下，对显式公式测试函数取 Fourier 变换，将 $F(\alpha, T)$ 转化为素数对和 $\sum_{p,q} \Lambda(p)\Lambda(q)$；当 $|\alpha| < 1$ 时仅素数对角项主导，给出 $|\alpha|$；而 $|\alpha| \ge 1$ 需要非对角素数对（孪生素数型）的精细 Hardy–Littlewood 渐近猜想，其 Fourier 变换正是 GUE 行列式点过程对偶核 $1 - \operatorname{sinc}^2(\pi u)$（衔接卷七第 4、11 章随机矩阵理论与 Odlyzko 在 $10^{20}$ 量级零点处的精密数值验证；近邻规范化间隔分布高度吻合 Wigner 猜想曲线 $p_{\mathrm{GUE}}(s) = \frac{32}{\pi^2}s^2 e^{-4s^2/\pi}$，呈现显著的二次能级排斥 $p_{\mathrm{GUE}}(s) \sim c s^2$）。更广义地，**Katz–Sarnak 哲学**指出不同 $L$-函数族在中心点 $s=1/2$ 附近的低位零点统计分别对应经典紧群 $U(N)$、$\mathrm{USp}(2N)$ 或 $O(N)$ 的特征值统计。 $\blacksquare$
 
 与平均矩并行的另一核心维度是逐点上界——**次凸性问题**（subconvexity problem）。
 
@@ -643,7 +643,7 @@ $$
 而在 Burgess 界 (11.30) 中，令右端小于平凡界 $N$ 即得非平凡阈值 $N > q^{\frac{r+1}{4r}}$：$r = 1$ 退回 $q^{1/2}$，$r = 2$ 降至 $q^{3/8}$，$r = 3$ 降至 $q^{1/3}$，当 $r\to\infty$ 时逼近 $q^{1/4+\delta}$；结合 Vinogradov 筛技巧可推出模素数 $p$ 的最小二次非剩余满足 $n_p \ll_\varepsilon p^{\frac{1}{4\sqrt{e}}+\varepsilon}$。
 
 > **注 11.20（次凸性与算术量子唯一遍历性（QUE））**：
-次凸性界并非孤立的复分析技巧，它与**卷八·第 8 章**的半经典谱渐近深度交汇。在模曲面 $\mathrm{SL}_2({\mathbb{Z}})\backslash\mathbb{H}$ 上，设 $\{\phi_j\}$ 为一列特征值 $\lambda_j \to \infty$ 的 $L^2$-归一化 Hecke–Maa\ss{} 本征尖点形式。对任意固定尖点形式 $\psi$，**Watson–Ichino 三重积公式**将量子概率测度 $|\phi_j(z)|^2\mathrm{d}\mu(z)$ 与 $\psi$ 的内积平方精确表示为中央 $L$-值之比：
+次凸性界并非孤立的复分析技巧，它与**卷八第 8 章**的半经典谱渐近深度交汇。在模曲面 $\mathrm{SL}_2({\mathbb{Z}})\backslash\mathbb{H}$ 上，设 $\{\phi_j\}$ 为一列特征值 $\lambda_j \to \infty$ 的 $L^2$-归一化 Hecke–Maa\ss{} 本征尖点形式。对任意固定尖点形式 $\psi$，**Watson–Ichino 三重积公式**将量子概率测度 $|\phi_j(z)|^2\mathrm{d}\mu(z)$ 与 $\psi$ 的内积平方精确表示为中央 $L$-值之比：
 
 $$
 \bigl|\langle |\phi_j|^2,\, \psi \rangle\bigr|^2
@@ -796,7 +796,7 @@ print(f"BV x=10^6, Q=200: sum_err={tot_err:.1f}, "
 > [!NOTE] 多维视角与跨卷贯通：$L$-函数族、筛法引擎与随机矩阵谱统计
 > 1. **与本卷前序章节的汇合**：本章将第 2 章单一 $\zeta(s)$ 推进至整族 $L(s,\chi)$，把第 1 章与第 8 章的虚二次域类数 $h(D)$ 转化为 $L(1,\chi_D)$ 的 Siegel 下界问题，并为第 10 章 Adèle 视角下的 Tate 局部–整体根数 $\varepsilon(\chi)$ 提供经典解析实例。
 > 2. **向本卷第 12–13 章的输出**：Bombieri–Vinogradov 定理（$\theta = 1/2$）与 Vaughan 双线性分解构成第 12 章 Maynard–Tao 有界素数间隔与 Selberg 筛法的核心算术输入；零点密度与次凸性方法则将在第 13 章圆法与自守形式谱论、迹公式中全面升级至 $\mathrm{GL}_2$ 及高秩自守 $L$-函数。
-> 3. **跨卷直连概率统计与数学物理**：临界线高阶矩（Keating–Snaith）与 Montgomery 对偶关联把素数谱直接映射为**卷七·第 4、11 章**的 CUE/GUE 随机矩阵特征值统计；次凸性界通过 Watson–Ichino 公式成为**卷八·第 8 章**算术量子唯一遍历性（QUE）的决定性解析支柱。
+> 3. **跨卷直连概率统计与数学物理**：临界线高阶矩（Keating–Snaith）与 Montgomery 对偶关联把素数谱直接映射为**卷七第 4、11 章**的 CUE/GUE 随机矩阵特征值统计；次凸性界通过 Watson–Ichino 公式成为**卷八第 8 章**算术量子唯一遍历性（QUE）的决定性解析支柱。
 
 ## 本章习题
 

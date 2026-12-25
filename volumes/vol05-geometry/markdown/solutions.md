@@ -1866,7 +1866,7 @@ $$
 H\cong\pi_1(\tilde X,\tilde x_0)\cong *_{\alpha}\pi_1(A_\alpha)\cong *_{\alpha}{\mathbb{Z}},
 $$
 
-即为自由群，其自由基与 $\tilde X\setminus T$ 的非树边一一对应（Nielsen–Schreier 定理的树作用代数证法另见卷四·第 2 章）。
+即为自由群，其自由基与 $\tilde X\setminus T$ 的非树边一一对应（Nielsen–Schreier 定理的树作用代数证法另见卷四第 2 章）。
 
 若 $[F_n:H]=d<\infty$，由命题 9.8(2)，连通图 $\tilde X$ 有 $|V|=d$ 个顶点；每个顶点处恰有 $n$ 条入边与 $n$ 条出边，故总边数 $|E|=dn$。极大树 $T$ 含 $d$ 个顶点故有 $d-1$ 条边，从而非树边数为 $\operatorname{rank}(H)=|E|-(d-1)=dn-d+1=1+d(n-1)$。
 

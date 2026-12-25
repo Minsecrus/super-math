@@ -21,7 +21,7 @@
 
 **证明.** 群同态 $\varphi\colon G \to A^\times$ 唯一地线性延拓为线性映射 $\tilde\varphi\colon k[G] \to A$；乘法由基元素之积双线性确定，故 $\tilde\varphi$ 保持乘法与单位元。反之，代数同态把 $g$ 送到可逆元，限制到 $G$ 即得群同态。其余对应按定义逐条核对。 $\blacksquare$
 
-用伴随的语言（卷一·第 6 章），$G \mapsto k[G]$ 是函子 ${\mathbf{Alg}}_k \to {\mathbf{Grp}}$，$A \mapsto A^\times$ 的左伴随。
+用伴随的语言（卷一第 6 章），$G \mapsto k[G]$ 是函子 ${\mathbf{Alg}}_k \to {\mathbf{Grp}}$，$A \mapsto A^\times$ 的左伴随。
 
 #### 例 3.3（基本例子）
 
@@ -78,7 +78,7 @@ $$
 > \langle \varphi, \psi \rangle_G = \frac{1}{|G|}\sum_{g \in G} \varphi(g)\overline{\psi(g)}.
 > $$
 >
->   本卷约定 Hermite 内积对第二变元共轭线性（与卷三·第 12 章对第一变元共轭线性的约定互为共轭）。
+>   本卷约定 Hermite 内积对第二变元共轭线性（与卷三第 12 章对第一变元共轭线性的约定互为共轭）。
 
 本小节其余部分取 $k = {\mathbb{C}}$。由 $\rho(g)^{|G|} = 1$ 及 $x^{|G|} - 1$ 在 ${\mathbb{C}}$ 上无重根，$\rho(g)$ 可对角化且特征值 $\varepsilon_j$ 都是单位根，于是 $\chi_V(g^{-1}) = \sum_j \varepsilon_j^{-1} = \overline{\chi_V(g)}$。由此得到：$\chi_V(1) = \dim V$，$\chi_{V \oplus W} = \chi_V + \chi_W$，$\chi_{V \otimes W} = \chi_V\chi_W$，$\chi_{V^*} = \overline{\chi_V}$；而 $\operatorname{Hom}_{\mathbb{C}}(V, W) \cong V^* \otimes W$（$G$ 作用为 $(gf)(v) = g f(g^{-1}v)$）的特征标为 $\overline{\chi_V}\,\chi_W$，其不动向量恰为 $\operatorname{Hom}_G(V, W)$。
 
@@ -262,7 +262,7 @@ $$
   对余诱导（$G$ 作用为 $(gF)(x) = F(xg)$），另一个张量–$\operatorname{Hom}$ 伴随给出 $\operatorname{Hom}_G(V, \operatorname{Hom}_{k[H]}(k[G], W)) \cong \operatorname{Hom}_H(\operatorname{Res}^G_H V, W)$。定义 $\theta\colon \operatorname{Ind}_H^G W \to \operatorname{CoInd}_H^G W$，$\theta(g \otimes w)(x) = (xg)w$（当 $xg \in H$），否则为 $0$（$x \in G$，再线性延拓）。直接验证 $\theta$ 良定义、$H$-线性且 $G$-等变；$\theta$ 把 $s_i \otimes W$ 同构地映到支集在陪集 $Hs_i^{-1}$ 上的函数所成子空间，而 $G = \bigsqcup_i Hs_i^{-1}$，故 $\theta$ 为同构。 $\blacksquare$
 
 > **注 3.25（Kan 扩张的观点）**：
-  把 $G$ 视为单对象范畴 $\mathbf{B}G$，则表示就是函子 $\mathbf{B}G \to {\mathbf{Vect}}_k$，限制是沿包含 $\iota\colon \mathbf{B}H \to \mathbf{B}G$ 的预复合 $\iota^*$。卷一·第 8 章的逐点公式给出左 Kan 扩张在唯一对象处的值为余端 $\int^{\mathbf{B}H} k[\operatorname{Hom}_{\mathbf{B}G}(\iota(-), \ast)] \otimes W(-) = k[G] \otimes_{k[H]} W$，右 Kan 扩张为 $\operatorname{Hom}_{k[H]}(k[G], W)$；Frobenius 互反律正是 $\operatorname{Lan}_\iota \dashv \iota^* \dashv \operatorname{Ran}_\iota$。对有限群，同构 $\theta$ 使左、右 Kan 扩张重合；对无限指数的子群二者一般不同。逻辑超学说中存在量词与拉回函子的同名伴随恒等式见卷一·第 16 章。
+  把 $G$ 视为单对象范畴 $\mathbf{B}G$，则表示就是函子 $\mathbf{B}G \to {\mathbf{Vect}}_k$，限制是沿包含 $\iota\colon \mathbf{B}H \to \mathbf{B}G$ 的预复合 $\iota^*$。卷一第 8 章的逐点公式给出左 Kan 扩张在唯一对象处的值为余端 $\int^{\mathbf{B}H} k[\operatorname{Hom}_{\mathbf{B}G}(\iota(-), \ast)] \otimes W(-) = k[G] \otimes_{k[H]} W$，右 Kan 扩张为 $\operatorname{Hom}_{k[H]}(k[G], W)$；Frobenius 互反律正是 $\operatorname{Lan}_\iota \dashv \iota^* \dashv \operatorname{Ran}_\iota$。对有限群，同构 $\theta$ 使左、右 Kan 扩张重合；对无限指数的子群二者一般不同。逻辑超学说中存在量词与拉回函子的同名伴随恒等式见卷一第 16 章。
 
 > [!IMPORTANT] 推论 3.26（特征标形式）
 > 设 $k = {\mathbb{C}}$，$\psi$ 为 $H$ 的特征标，$\chi$ 为 $G$ 的特征标，则 $\langle \operatorname{Ind}_H^G \psi, \chi \rangle_G = \langle \psi, \operatorname{Res}^G_H \chi \rangle_H$。特别地，对不可约的 $V$ 与 $W$，$V$ 在 $\operatorname{Ind}_H^G W$ 中的重数等于 $W$ 在 $\operatorname{Res}^G_H V$ 中的重数。
@@ -355,7 +355,7 @@ $$
 
   (2) $V_W$ 为 $I_G(W)$-子表示，且 $V = \bigoplus_{g \in G/I_G(W)} g V_W$，由命题 3.23 得 $V \cong \operatorname{Ind}_{I_G(W)}^G V_W$。若 $V_W$ 有非零真 $I_G(W)$-子表示 $U$，则 $\operatorname{Ind}_{I_G(W)}^G U$ 为 $V$ 的非零真 $G$-子表示，与 $V$ 不可约矛盾。 $\blacksquare$
 
-定理 3.33 把 $G$ 的不可约表示归结为惯性群 $I_G(W)$ 上满足 $\operatorname{Res}^{I_G(W)}_N V_W \cong W^{\oplus e}$ 的情形；此时往往只需研究 $I_G(W) = G$ 的情形。然而，即便对一切 $g \in G$ 有 $W^g \cong W$，$W$ 本身也未必能延拓为 $G$ 的普通线性表示：由 Schur 引理，每个 $g \in G$ 对应唯一相差标量的可逆算子 $A(g) \in \mathrm{GL}(W)$ 使 $A(g)\rho_W(g^{-1}ng)A(g)^{-1} = \rho_W(n)$，从而 $A(g)A(h) = \alpha(g, h)A(gh)$（$\alpha(g, h) \in {\mathbb{C}}^\times$），这是一个射影表示。
+定理 3.33 把 $G$ 的不可约表示归结为惯性群 $I_G(W)$ 上满足 $\operatorname{Res}^{I_G(W)}_N V_W \cong W^{\oplus e}$ 的情形；此时往往只需研究 $I_G(W) = G$ 的情形。然而即便对一切 $g \in G$ 有 $W^g \cong W$，$W$ 本身也未必能延拓为 $G$ 的普通线性表示：由 Schur 引理，每个 $g \in G$ 对应唯一相差标量的可逆算子 $A(g) \in \mathrm{GL}(W)$ 使 $A(g)\rho_W(g^{-1}ng)A(g)^{-1} = \rho_W(n)$，从而 $A(g)A(h) = \alpha(g, h)A(gh)$（$\alpha(g, h) \in {\mathbb{C}}^\times$），这是一个射影表示。
 
 > [!NOTE] 定义 3.34（射影表示与 Schur 乘子）
 > 有限群 $G$ 在复空间 $V$ 上的**射影表示**（projective representation）是群同态 $\bar\rho \colon G \to \mathrm{PGL}(V)$；选取提升 $\rho \colon G \to \mathrm{GL}(V)$（$\rho(1) = \mathrm{id}_V$），则存在函数 $\alpha \colon G \times G \to {\mathbb{C}}^\times$ 满足 $\rho(g)\rho(h) = \alpha(g, h)\rho(gh)$。乘法结合律给出**$2$-上循环条件**
@@ -556,7 +556,7 @@ $\operatorname{char} k \nmid |G|$ 且 $k$ 代数闭时，块就是矩阵块 $\op
 
 **证明要点.** 记 $A = k[G]$，$J$ 为其 Jacobson 根。$A/J \cong \prod_i M_{d_i}(k)$（第 4.2 节），各矩阵因子对应单模，且 $[A/J, A/J] = \prod_i {\mathfrak{sl}}_{d_i}(k)$，故单模个数等于 $\dim_k A/(J + [A, A])$。关键一步是证明 $J + [A, A]$ 恰由满足 $a^{p^m} \in [A, A]$（对某个 $m$）的元素组成，并利用 $(a + b)^p \equiv a^p + b^p \pmod{[A, A]}$ 把每个群元素 $g$ 模此子空间约化到其 $p$-正则部分；由此商空间以 $p$-正则类为基。细节从略。 $\blacksquare$
 
-例如 $S_3$：$p = 2$ 时 $2$-正则类为 $\{e\}$ 与 3-轮换类，对应平凡模与 $D$；$p = 3$ 时 $3$-正则类为 $\{e\}$ 与对换类，对应平凡模与符号模。$p = 3$ 时这两个单模位于同一个块：标准表示 $E = \{x \in k^3 : x_1 + x_2 + x_3 = 0\}$ 含子表示 $k(1,1,1)$（因 $1 + 1 + 1 = 0$），商为符号模；若 $E = k(1,1,1) \oplus L$，则 $L$ 中的非零向量被 $3$-轮换固定，只能是常向量，落在 $k(1,1,1)$ 中，矛盾。故 $0 \to k \to E \to \operatorname{sgn} \to 0$ 不分裂，$E$ 不可分解，其两个合成因子属于同一个块；每个块至少含一个单模，故 $k[S_3]$ 只有一个块。对一般的 $S_n$，特征 $0$ 的 Specht 模在约化模 $p$ 时，其单商结构依赖于整格的选取。虽然在 ${\mathbb{Q}}$ 上左理想 ${\mathbb{Q}}[S_n]\,b_\lambda a_\lambda$ 与定义 3.37 中的 $S^\lambda = {\mathbb{Q}}[S_n]\,a_\lambda b_\lambda$ 同构，模表示论取 tabloid 置换整模 ${\mathbb{Z}}[S_n]\,a_\lambda$ 中的典范 James 多表整格 $S^\lambda_{\mathbb{Z}} \coloneqq {\mathbb{Z}}[S_n]\,b_\lambda a_\lambda$，再令 $S^\lambda_{{\mathbb{F}}_p} \coloneqq {\mathbb{F}}_p \otimes_{\mathbb{Z}} S^\lambda_{\mathbb{Z}}$ 为其模 $p$ 约化。在 $k = {\mathbb{F}}_3$ 时，前述 $S_3$ 的表示 $E$ 正是 $S^{(2,1)}_{{\mathbb{F}}_3}$，其唯一单商为 $\operatorname{sgn}$；若直接照搬定义 3.37 的顺序取整格 ${\mathbb{Z}}[S_3]\,a_{(2,1)} b_{(2,1)}$ 再约化模 $3$，则所得单商反为平凡模，与 $D^{(3)}$ 重合。称没有部分重复 $p$ 次或以上的分拆 $\lambda$ 为 $p$-正则分拆；此时 James 定理断言 $S^\lambda_{{\mathbb{F}}_p}$ 具有唯一的单商模 $D^\lambda$，且随着 $\lambda$ 取遍全体 $p$-正则分拆，$\{D^\lambda\}$ 构成单 ${\mathbb{F}}_p[S_n]$-模的完全代表系（证明从略）。$p$-正则分拆的个数等于没有部分被 $p$ 整除的分拆个数，即 $p$-正则类的个数，与 Brauer 定理相符；如 $n = 4$、$p = 2$ 时两者都是 $2$：$(4), (3,1)$ 与轮换型 $(1^4), (3,1)$。
+例如 $S_3$：$p = 2$ 时 $2$-正则类为 $\{e\}$ 与 3-轮换类，对应平凡模与 $D$；$p = 3$ 时 $3$-正则类为 $\{e\}$ 与对换类，对应平凡模与符号模。$p = 3$ 时这两个单模位于同一个块：标准表示 $E = \{x \in k^3 : x_1 + x_2 + x_3 = 0\}$ 含子表示 $k(1,1,1)$（因 $1 + 1 + 1 = 0$），商为符号模；若 $E = k(1,1,1) \oplus L$，则 $L$ 中的非零向量被 $3$-轮换固定，只能是常向量，落在 $k(1,1,1)$ 中，矛盾。故 $0 \to k \to E \to \operatorname{sgn} \to 0$ 不分裂，$E$ 不可分解，其两个合成因子属于同一个块；每个块至少含一个单模，故 $k[S_3]$ 只有一个块。对一般的 $S_n$，特征 $0$ 的 Specht 模在约化模 $p$ 时，其单商结构依赖于整格的选取。虽然在 ${\mathbb{Q}}$ 上左理想 ${\mathbb{Q}}[S_n]\,b_\lambda a_\lambda$ 与定义 3.37 中的 $S^\lambda = {\mathbb{Q}}[S_n]\,a_\lambda b_\lambda$ 同构，但模表示论取 tabloid 置换整模 ${\mathbb{Z}}[S_n]\,a_\lambda$ 中的典范 James 多表整格 $S^\lambda_{\mathbb{Z}} \coloneqq {\mathbb{Z}}[S_n]\,b_\lambda a_\lambda$，再令 $S^\lambda_{{\mathbb{F}}_p} \coloneqq {\mathbb{F}}_p \otimes_{\mathbb{Z}} S^\lambda_{\mathbb{Z}}$ 为其模 $p$ 约化。在 $k = {\mathbb{F}}_3$ 时，前述 $S_3$ 的表示 $E$ 正是 $S^{(2,1)}_{{\mathbb{F}}_3}$，其唯一单商为 $\operatorname{sgn}$；若直接照搬定义 3.37 的顺序取整格 ${\mathbb{Z}}[S_3]\,a_{(2,1)} b_{(2,1)}$ 再约化模 $3$，则所得单商反为平凡模，与 $D^{(3)}$ 重合。称没有部分重复 $p$ 次或以上的分拆 $\lambda$ 为 $p$-正则分拆；此时 James 定理断言 $S^\lambda_{{\mathbb{F}}_p}$ 具有唯一的单商模 $D^\lambda$，且随着 $\lambda$ 取遍全体 $p$-正则分拆，$\{D^\lambda\}$ 构成单 ${\mathbb{F}}_p[S_n]$-模的完全代表系（证明从略）。$p$-正则分拆的个数等于没有部分被 $p$ 整除的分拆个数，即 $p$-正则类的个数，与 Brauer 定理相符；如 $n = 4$、$p = 2$ 时两者都是 $2$：$(4), (3,1)$ 与轮换型 $(1^4), (3,1)$。
 
 为定量追踪特征 $0$ 不可约表示在模 $p$ 约化后的合成因子与投射覆盖的内部结构，引入**$p$-模系统**（$p$-modular system）$(K, R, k)$：其中 $R$ 是完备离散赋值环（第 9、11 章），分式域 $K$ 特征为 $0$ 且含全部 $|G|$ 次单位根，剩余域 $k = R/{\mathfrak{m}}$ 特征为 $p$ 且为 $G$ 的分裂域（例如代数闭域）。记 $G_{p'}$ 为 $G$ 中全体 $p$-正则元构成的集合，固定 $k^\times$ 中阶与 $p$ 互素的单位根群到 $K^\times \subset {\mathbb{C}}^\times$ 的乘法同构提升 $\theta$（Teichmüller 提升）。
 
@@ -610,13 +610,13 @@ $\det C = 3$，$k[S_3]$ 仅有一个块。
 > [!WARNING] 模表示中的三个误区
 > (a) **不可分解不等于不可约**：${\mathbb{F}}_p[{\mathbb{Z}}/p]$ 本身不可分解，却有 $p$ 个合成因子。(b) **特征标不再决定表示**：$J_2(1)$ 与 $k \oplus k$ 的特征标都恒等于 $2$；$V^{\oplus p}$ 的特征标恒为零；所以模表示论改用定义在 $p$-正则元上的 Brauer 特征标，而它也只能确定合成因子，不能确定模本身。(c) **单模个数不等于共轭类个数**：${\mathbb{Z}}/p$ 在特征 $p$ 下只有一个单模，却有 $p$ 个共轭类。失效的障碍是扩张类：非分裂正合列 $0 \to k \to J_2(1) \to k \to 0$ 是 $\operatorname{Ext}^1_{k[G]}(k, k) \cong H^1(G, k) = \operatorname{Hom}(G, k)$ 中的非零元（第 6.1 节）；$\operatorname{char} k \nmid |G|$ 时 $k[G]$-模的高阶 $\operatorname{Ext}$ 全部为零，这正是 Maschke 定理的上同调形式。
 
-## 3.4 形式化与符号镜像
+## 3.4 形式化与符号计算
 
 ### 3.4.1 由置换特征标自动生成特征标表
 
 ——
 
-#### 数值与代码镜像：Python / SymPy：Young 规则生成特征标表、钩长公式与 Jordan 块
+#### Python / SymPy：Young 规则生成特征标表、钩长公式与 Jordan 块
 
 下面的脚本实现第 3.3 节的递归算法：对每个分拆 $\lambda$（按字典序从大到小），由诱导特征标公式把 $\chi_{U^\lambda}(g)$ 计算为 $g$ 固定的 tabloid 个数，再按命题 3.42 用内积 $\langle u, \chi \rangle = \sum_\mu u(\mu)\chi(\mu)/z_\mu$ 扣除已求出的 $\chi^\mu$（$\mu > \lambda$）的分量；余项应满足推论 3.12(c) 的判据 $\langle u, u \rangle = 1$、$u(1) > 0$，脚本以 `assert` 检查。随后验证 $S_4$ 的行、列正交关系，对 $n = 4, 5, 6$ 比较维数、钩长公式与标准 Young 表的递归计数，最后在 ${\mathbb{F}}_5$ 上计算 $(g - 1)^j$ 的秩，检验 ${\mathbb{F}}_5[{\mathbb{Z}}/5]$ 的正则表示是单个 Jordan 块。
 
@@ -691,7 +691,7 @@ print("ranks of (g-1)^j over F5:", [(N ** j).rank() for j in range(1, p + 1)])
 
 ——
 
-#### 数值与代码镜像：Lean 4：Representation、MonoidAlgebra 与 $S_3$ 特征标表的核验
+#### Lean 4：Representation、MonoidAlgebra 与 $S_3$ 特征标表的核验
 
 Mathlib 把 $k$ 上的表示定义为幺半群同态 `Representation k G V`，即 $G \to \operatorname{End}_k(V)$；群代数为 `MonoidAlgebra k G`，其中 `MonoidAlgebra.of k G` 是幺半群同态 $G \to k[G]$。第一个陈述说 $\rho(g)\rho(g^{-1}) = 1$：先用 `map_mul` 把左边合并为 $\rho(gg^{-1})$，再由 `simp` 化简 $gg^{-1} = 1$ 与 $\rho(1) = 1$。第二个陈述说 $k[G]$ 中基元素的乘法就是群乘法，它是 `map_mul` 的反向。第三部分只用核心语言：把 $S_3$ 的特征标表写成整数列表，按类长加权计算行的 Gram 矩阵（第一正交关系乘以 $|G| = 6$）与各列的平方和（第二正交关系给出中心化子阶 $6, 2, 3$），由 `decide` 让内核逐项计算等式两边。
 
@@ -732,7 +732,7 @@ end S3Table
 
 > [!NOTE] 分类账本与跨章联系：有限群表示
 > - **完全不变量与群论应用**：$k$ 代数闭且 $\operatorname{char} k \nmid |G|$ 时，有限维表示由各不可约表示的重数向量 $(m_i)_i$ 完全分类；$k = {\mathbb{C}}$ 时 $m_i = \langle \chi_V, \chi_i \rangle$，特征标是完全不变量；不可约表示个数等于共轭类个数，$k[G] \cong \prod_i M_{d_i}(k)$，$\sum_i d_i^2 = |G|$，$d_i \mid |G|$。结合代数整数性质，第二正交关系导出 Burnside $p^a q^b$ 定理。特征标表本身不决定群（$D_4$ 与 $Q_8$），加上幂映射后可区分二者。
-> - **诱导、限制与射影表示**：诱导与余诱导是限制函子的左、右 Kan 扩张，Frobenius 互反律即伴随关系（卷一·第 8 章）；限制到正规子群的分解由 Clifford 理论刻画，其延拓障碍由射影表示与 Schur 乘子 $H^2(G, {\mathbb{C}}^\times)$ 度量（衔接第 6.1 节）。非代数闭域还需记录可除代数 $\operatorname{End}_G(V_i)$ 及其 Brauer 类（第 4.2 节）。
+> - **诱导、限制与射影表示**：诱导与余诱导是限制函子的左、右 Kan 扩张，Frobenius 互反律即伴随关系（卷一第 8 章）；限制到正规子群的分解由 Clifford 理论刻画，其延拓障碍由射影表示与 Schur 乘子 $H^2(G, {\mathbb{C}}^\times)$ 度量（衔接第 6.1 节）。非代数闭域还需记录可除代数 $\operatorname{End}_G(V_i)$ 及其 Brauer 类（第 4.2 节）。
 > - **对称群**：不可约表示 $\leftrightarrow$ $n$ 的分拆，维数由钩长公式给出，特征标由 Frobenius 公式给出，全部定义在 ${\mathbb{Q}}$ 上；Schur 多项式满足 Jacobi–Trudi 行列式公式，其乘积与张量/诱导重数由 Littlewood–Richardson 规则给出。经 Schur–Weyl 对偶，$\mathrm{GL}_N$ 在 $V^{\otimes n}$ 中的不可约成分 $\leftrightarrow$ 行数不超过 $N$ 的分拆（第 14 章最高权理论，第 15.3 节量子化版本）。
 > - **模表示**：$k$ 代数闭、$\operatorname{char} k = p \mid |G|$ 时单模个数等于 $p$-正则类个数；Brauer 特征标、分解矩阵 $D$ 与 Cartan 矩阵 $C = D^{\mathsf T} D$ 通过 Brauer 互反律联系特征 $0$ 与特征 $p$ 表示，并刻画块分解。Maschke 定理的失效由 $\operatorname{Ext}^1_{k[G]}(k, k) = H^1(G, k)$ 及高阶群上同调度量（第 6.1 节）。
 

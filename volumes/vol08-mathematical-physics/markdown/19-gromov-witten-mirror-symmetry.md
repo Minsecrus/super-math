@@ -58,7 +58,7 @@ $$
 
 相加即得式 (19.2)。当源曲线退化为节点曲线时，$\operatorname{Ext}^1(\Omega_C(D),{\mathcal{O}}_C)$ 自动包含节点光滑化参数，而平坦族中 Euler 示性数不变，故式 (19.2) 在整个紧化模空间成立。 $\blacksquare$
 
-实际模空间 $\overline{{\mathcal{M}}}_{g,n}(X,\beta)$ 的真实维数常高于虚维数（如多覆叠分支导致 $H^1(C, u^*TX) \neq 0$）且可能含奇点。利用泛稳定映射 $\mathcal{C} \xrightarrow{f} X$ 与 $\pi_{\mathcal{C}} \colon \mathcal{C} \to \overline{{\mathcal{M}}}_{g,n}(X,\beta)$，相对障碍复形 $\mathbb{E}^\bullet \coloneqq (R\pi_{\mathcal{C},*} f^*TX)^\vee$ 给出 Behrend–Fantechi 意义下的**完美障碍理论**（perfect obstruction theory）$\mathbb{E}^\bullet \to \mathbb{L}^\bullet_{\overline{{\mathcal{M}}}_{g,n}(X,\beta)}$（从导出代数几何视角，见卷四·第 21 章，其对应导出稳定映射叠的结构层截断），将内在法锥与零截面相交即构造出期望维数上的有理 Chow 类——**虚基本类**（virtual fundamental class）$[\overline{{\mathcal{M}}}_{g,n}(X,\beta)]^{\mathrm{vir}} \in A_{\mathrm{vdim}}(\overline{{\mathcal{M}}}_{g,n}(X,\beta); {\mathbb{Q}})$。当 $H^1(C, u^*TX)=0$ 处处成立时它退化为普通基本类；当障碍空间构成定秩向量丛 $\mathcal{O}b$ 时，它等于 $e(\mathcal{O}b) \cap [\overline{{\mathcal{M}}}_{g,n}(X,\beta)]$。
+实际模空间 $\overline{{\mathcal{M}}}_{g,n}(X,\beta)$ 的真实维数常高于虚维数（如多覆叠分支导致 $H^1(C, u^*TX) \neq 0$）且可能含奇点。利用泛稳定映射 $\mathcal{C} \xrightarrow{f} X$ 与 $\pi_{\mathcal{C}} \colon \mathcal{C} \to \overline{{\mathcal{M}}}_{g,n}(X,\beta)$，相对障碍复形 $\mathbb{E}^\bullet \coloneqq (R\pi_{\mathcal{C},*} f^*TX)^\vee$ 给出 Behrend–Fantechi 意义下的**完美障碍理论**（perfect obstruction theory）$\mathbb{E}^\bullet \to \mathbb{L}^\bullet_{\overline{{\mathcal{M}}}_{g,n}(X,\beta)}$（从导出代数几何视角，见卷四第 21 章，其对应导出稳定映射叠的结构层截断），将内在法锥与零截面相交即构造出期望维数上的有理 Chow 类——**虚基本类**（virtual fundamental class）$[\overline{{\mathcal{M}}}_{g,n}(X,\beta)]^{\mathrm{vir}} \in A_{\mathrm{vdim}}(\overline{{\mathcal{M}}}_{g,n}(X,\beta); {\mathbb{Q}})$。当 $H^1(C, u^*TX)=0$ 处处成立时它退化为普通基本类；当障碍空间构成定秩向量丛 $\mathcal{O}b$ 时，它等于 $e(\mathcal{O}b) \cap [\overline{{\mathcal{M}}}_{g,n}(X,\beta)]$。
 
 > [!NOTE] 定义 19.3（Gromov–Witten 不变量与零亏格势函数）
 > 对上同调类 $\gamma_1,\dots,\gamma_n \in H^*(X;{\mathbb{Q}})$，定义**主 Gromov–Witten 不变量**（primary Gromov–Witten invariant）为
@@ -273,7 +273,7 @@ $$
 对于 Fano 簇（如 $\mathbb{CP}^2$），WDVV 方程足以递归决定全部零亏格曲线数；但对三维 Calabi–Yau 流形（$c_1(TX)=0$），除子外的高次插入难以通过单条 WDVV 方程封闭求解。经典镜像对称通过将 A-模型的曲线计数转化为镜像流形 B-模型的复结构周期积分，突破了这一计算壁垒。
 
 > [!NOTE] 定义 19.11（Calabi–Yau 流形、Hodge 镜像翻转与 Batyrev 反射多面体）
-> 紧致 Kähler 复 $n$-维流形 $X$ 称为**Calabi–Yau 流形**，若其典范丛平凡（$K_X \cong {\mathcal{O}}_X$，等价于存在处处非零全纯 $n$-形式 $\Omega$）且对 $0 < i < n$ 有 $H^i(X, {\mathcal{O}}_X) = 0$（参看卷五·第 18 章）。两个 Calabi–Yau $n$-维流形 $(X, X^\vee)$ 称为**镜像对**（mirror pair），若它们的 $A$-与 $B$-型拓扑场论等价，在 Hodge 数上体现为**Hodge 菱形镜像翻转**：
+> 紧致 Kähler 复 $n$-维流形 $X$ 称为**Calabi–Yau 流形**，若其典范丛平凡（$K_X \cong {\mathcal{O}}_X$，等价于存在处处非零全纯 $n$-形式 $\Omega$）且对 $0 < i < n$ 有 $H^i(X, {\mathcal{O}}_X) = 0$（参看卷五第 18 章）。两个 Calabi–Yau $n$-维流形 $(X, X^\vee)$ 称为**镜像对**（mirror pair），若它们的 $A$-与 $B$-型拓扑场论等价，在 Hodge 数上体现为**Hodge 菱形镜像翻转**：
 >
 > $$
 > h^{p,q}(X) = h^{n-p, q}(X^\vee), \qquad 0 \le p, q \le n. \tag{19.15}
@@ -482,7 +482,7 @@ $$
 将镜像对称从闭合弦态空间（上同调/周期）提升至开弦边界条件（A-膜与 B-膜），即得范畴层面的核心猜想。
 
 > [!NOTE] 定义 19.16（Kontsevich 同调镜像对称（HMS）猜想）
-> 对紧致辛流形 $(X, \omega_{\mathbb{C}})$，其**Fukaya 范畴** $\mathcal{F}uk(X, \omega_{\mathbb{C}})$ 是一个 $A_\infty$-范畴（详参卷五·第 21 章）：对象为配备分次、自旋结构与平坦酉局部系统的拉格朗日子流形，态射复形为 Floer 链复形 $CF^*(L_0, L_1) = \bigoplus_{p\in L_0\cap L_1} {\mathbb{C}}\cdot p$，高阶复合 $m_k \colon CF^*(L_{k-1},L_k)\otimes\cdots\otimes CF^*(L_0,L_1) \to CF^*(L_0,L_k)[2-k]$ 通过计数以 $L_0,\dots,L_k$ 为边界的伪全纯 $(k+1)$-边形并赋予辛面积权重 $\exp(2\pi i \int_u \omega_{\mathbb{C}})$ 定义。记 $D^\pi \mathcal{F}uk(X, \omega_{\mathbb{C}})$ 为其分裂闭导出三角范畴（经扭曲复形与 Karoubi 幂等完备化所得）。
+> 对紧致辛流形 $(X, \omega_{\mathbb{C}})$，其**Fukaya 范畴** $\mathcal{F}uk(X, \omega_{\mathbb{C}})$ 是一个 $A_\infty$-范畴（详参卷五第 21 章）：对象为配备分次、自旋结构与平坦酉局部系统的拉格朗日子流形，态射复形为 Floer 链复形 $CF^*(L_0, L_1) = \bigoplus_{p\in L_0\cap L_1} {\mathbb{C}}\cdot p$，高阶复合 $m_k \colon CF^*(L_{k-1},L_k)\otimes\cdots\otimes CF^*(L_0,L_1) \to CF^*(L_0,L_k)[2-k]$ 通过计数以 $L_0,\dots,L_k$ 为边界的伪全纯 $(k+1)$-边形并赋予辛面积权重 $\exp(2\pi i \int_u \omega_{\mathbb{C}})$ 定义。记 $D^\pi \mathcal{F}uk(X, \omega_{\mathbb{C}})$ 为其分裂闭导出三角范畴（经扭曲复形与 Karoubi 幂等完备化所得）。
 >
 > **Kontsevich 同调镜像对称（HMS）猜想**断言：对于 Calabi–Yau 镜像对 $(X, X^\vee)$，存在三角（或预三角 $A_\infty$）范畴等价
 >
@@ -490,7 +490,7 @@ $$
 > D^\pi \mathcal{F}uk(X, \omega_{\mathbb{C}}) \;\simeq\; D^b \mathrm{Coh}(X^\vee), \tag{19.30}
 > $$
 >
-> 其中右侧为镜像复流形 $X^\vee$ 上凝聚层的有界导出范畴（参看卷一·第 17 章）。对于 Fano 流形 $X$ 与其 Landau–Ginzburg 镜像 $(Y, W)$，等价推广为 $D^\pi \mathcal{F}uk(X) \simeq \mathrm{MF}(Y, W)$（矩阵分解范畴）与 $D^b\mathrm{Coh}(X) \simeq D^\pi\mathcal{F}uk^\to(Y, W)$（Fukaya–Seidel 范畴）。
+> 其中右侧为镜像复流形 $X^\vee$ 上凝聚层的有界导出范畴（参看卷一第 17 章）。对于 Fano 流形 $X$ 与其 Landau–Ginzburg 镜像 $(Y, W)$，等价推广为 $D^\pi \mathcal{F}uk(X) \simeq \mathrm{MF}(Y, W)$（矩阵分解范畴）与 $D^b\mathrm{Coh}(X) \simeq D^\pi\mathcal{F}uk^\to(Y, W)$（Fukaya–Seidel 范畴）。
 
 HMS 在概念上蕴含了经典镜像对称：对式 (19.30) 两端取 Hochschild 上同调，辛侧的开闭映射给出 $HH^*(\mathcal{F}uk(X)) \cong QH^*(X)$，而复侧的 Hochschild–Kostant–Rosenberg（HKR）同构结合 Calabi–Yau 体积形式 $\Omega$ 给出 $HH^*(D^b\mathrm{Coh}(X^\vee)) \cong \bigoplus_{p,q} H^q(X^\vee, \bigwedge^p T_{X^\vee}) \cong \bigoplus_{p,q} H^{n-p,q}(X^\vee)$，从而自动还原 Hodge 菱形翻转 (19.15) 与环结构匹配。下面在最核心的紧致实例——二维环面（椭圆曲线）上给出显式核验。
 
@@ -622,7 +622,7 @@ assert [inst[d] for d in range(1, 5)] == [2875, 609250, 317206375, 242467530000]
 >
 > ![矢量示意图](./figures/tikz-65a05eb0aa.svg)
 >
-> 跨卷坐标与全卷收束：(1) 虚基本类的完美障碍理论直接调用卷四·第 21 章的导出概形与余切复形，Dubrovin 平坦联络则回响本卷第 2 章可积系统零曲率结构；(2) Calabi–Yau 几何与 Fukaya $A_\infty$-范畴承接卷五·第 18 章与第 21 章，B-侧凝聚层导出范畴衔接卷一·第 17 章三角范畴与导出函子；(3) A/B-型拓扑扭曲与超对称局域化紧扣本卷第 15 章二维共形场论、第 17 章 Witten–Morse 理论以及第 18 章拓扑量子场论，形成现代数学物理的核心汇流点。
+> 跨卷坐标与全卷收束：(1) 虚基本类的完美障碍理论直接调用卷四第 21 章的导出概形与余切复形，Dubrovin 平坦联络则回响本卷第 2 章可积系统零曲率结构；(2) Calabi–Yau 几何与 Fukaya $A_\infty$-范畴承接卷五第 18 章与第 21 章，B-侧凝聚层导出范畴衔接卷一第 17 章三角范畴与导出函子；(3) A/B-型拓扑扭曲与超对称局域化紧扣本卷第 15 章二维共形场论、第 17 章 Witten–Morse 理论以及第 18 章拓扑量子场论，形成现代数学物理的核心汇流点。
 
 ## 本章习题
 

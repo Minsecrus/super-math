@@ -206,7 +206,7 @@ $$
 
   将 $\{u_1, \dots, u_r\}$ 扩充为 $\mathbb{K}^m$ 的标准正交基 $\{u_1, \dots, u_m\}$，以 $u_i, v_j$ 为列组成 $U, V$，即有 $AV = U\Sigma$，从而 $A = U\Sigma V^*$。 $\blacksquare$
 
-奇异值分解给出了内积空间上矩阵在双边酉（正交）等价 $A \mapsto U^* A V$ 下的完全不变量，其数值计算、低秩逼近（Eckart–Young 定理）与条件数分析见卷十·第 2 章，无穷维紧算子的对应版本见卷三·第 12 章。
+奇异值分解给出了内积空间上矩阵在双边酉（正交）等价 $A \mapsto U^* A V$ 下的完全不变量，其数值计算、低秩逼近（Eckart–Young 定理）与条件数分析见卷十第 2 章，无穷维紧算子的对应版本见卷三第 12 章。
 
 ### 1.1.6 非负矩阵与 Perron–Frobenius 定理
 
@@ -284,7 +284,7 @@ $$
 
 **证明.** 直接作分块乘法即验证分解等式；左右两个单位三角块矩阵的行列式皆为 $1$ 且可逆，立得行列式与秩的公式。对称情形下左乘矩阵恰为 $P^{\mathsf T}$；实情形中合同保持正定性，而分块对角阵 $\operatorname{diag}(A, M/A)$ 正定当且仅当两对角块皆正定。 $\blacksquare$
 
-对 $p = 1, \dots, n - 1$ 逐次应用命题 1.28，立得实对称矩阵正定的 Sylvester 顺序主子式判据（$M \succ 0$ 当且仅当各阶顺序主子式皆为正），以及数值线性代数中分块 Cholesky/$\mathrm{LDL}^{\mathsf T}$ 分解与半定规划中的线性矩阵不等式转化（卷十·第 2、4 章）。
+对 $p = 1, \dots, n - 1$ 逐次应用命题 1.28，立得实对称矩阵正定的 Sylvester 顺序主子式判据（$M \succ 0$ 当且仅当各阶顺序主子式皆为正），以及数值线性代数中分块 Cholesky/$\mathrm{LDL}^{\mathsf T}$ 分解与半定规划中的线性矩阵不等式转化（卷十第 2、4 章）。
 
 ### 1.2.2 正交基、Sylvester 惯性定理与 ${\mathbb{C}}$、${\mathbb{F}}_q$ 上的分类
 
@@ -438,7 +438,7 @@ $s(q)$ 与正交基的选取无关（可由 Witt 链等价验证，或由 $c(q)$
 
 > [!WARNING] 二次型分类中的障碍
 > - **特征 $2$**。除 $x^2 + xy + y^2$ 不可对角化外，对称双线性型的 Witt 消去也失效：在 ${\mathbb{F}}_2^3$ 上标准内积 $\langle 1, 1, 1\rangle$ 中，$v_1 = (1,1,1)$，$v_2 = (1,1,0)$，$v_3 = (1,0,1)$ 构成基，Gram 矩阵为 $\langle 1\rangle \oplus \left(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\right)$。记 $\beta_0$ 为 ${\mathbb{F}}_2^2$ 上 Gram 矩阵为 $\left(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\right)$ 的对称双线性型，则 $\langle 1\rangle \oplus \beta_0 \cong \langle 1\rangle \oplus \langle 1, 1\rangle$；但 $\beta_0$ 交错而 $\langle 1, 1\rangle$ 不交错，二者不等距。
-> - **${\mathbb{Q}}$ 上维数、判别式与惯性指数不够**。$\langle 1, 1\rangle$ 与 $\langle 3, 3\rangle$ 维数、判别式（$9 \equiv 1$）、实惯性指数都相同。若二者等距，则 $x^2 + y^2$ 表示 $3$，即有整数 $a, b, c$（$c \ne 0$）使 $a^2 + b^2 = 3c^2$；模 $3$ 得 $3 \mid a, b$，于是 $3 \mid c$，无穷递降得矛盾。区分它们的是 $p = 2, 3$ 处的 Hasse 不变量，它们记录四元数代数 $(3, 3)_{\mathbb{Q}}$ 在局部 Brauer 群中的类（第 4.2 节），完整的分类由 Hasse–Minkowski 局部–整体原理给出（卷六·第 1.3 节）。
+> - **${\mathbb{Q}}$ 上维数、判别式与惯性指数不够**。$\langle 1, 1\rangle$ 与 $\langle 3, 3\rangle$ 维数、判别式（$9 \equiv 1$）、实惯性指数都相同。若二者等距，则 $x^2 + y^2$ 表示 $3$，即有整数 $a, b, c$（$c \ne 0$）使 $a^2 + b^2 = 3c^2$；模 $3$ 得 $3 \mid a, b$，于是 $3 \mid c$，无穷递降得矛盾。区分它们的是 $p = 2, 3$ 处的 Hasse 不变量，它们记录四元数代数 $(3, 3)_{\mathbb{Q}}$ 在局部 Brauer 群中的类（第 4.2 节），完整的分类由 Hasse–Minkowski 局部–整体原理给出（卷六第 1.3 节）。
 > - **合同不是相似**。合同变换 $P^{\mathsf T}GP$ 不保持 $G$ 的特征值，只保持（实情形下）特征值的符号个数；判别式只在模平方的意义下有定义。
 
 ## 1.3 张量代数、对称代数、外代数与 Clifford 代数
@@ -452,7 +452,7 @@ $s(q)$ 与正交基的选取无关（可由 Witt 链等价验证，或由 $c(q)$
 >
 > ![矢量示意图](./figures/tikz-f0be76020d.svg)
 
-由泛性质的一般论证（卷一·第 2 章），张量积若存在则在唯一同构下唯一。构造：在以集合 $M \times N$ 为基的自由模 $F$ 中，取由 $(m + m', n) - (m, n) - (m', n)$、$(m, n + n') - (m, n) - (m, n')$、$(rm, n) - r(m, n)$、$(m, rn) - r(m,n)$ 生成的子模 $D$，令 $M \otimes_R N = F/D$，$m \otimes n$ 为 $(m, n)$ 的像。$\beta$ 在 $F$ 上的线性延拓零化 $D$，从而下降到 $F/D$；因 $\{m \otimes n\}$ 张成 $F/D$，下降映射唯一。形如 $m \otimes n$ 的元素称为**纯张量**（pure tensor）；一般元素只是纯张量之和。
+由泛性质的一般论证（卷一第 2 章），张量积若存在则在唯一同构下唯一。构造：在以集合 $M \times N$ 为基的自由模 $F$ 中，取由 $(m + m', n) - (m, n) - (m', n)$、$(m, n + n') - (m, n) - (m, n')$、$(rm, n) - r(m, n)$、$(m, rn) - r(m,n)$ 生成的子模 $D$，令 $M \otimes_R N = F/D$，$m \otimes n$ 为 $(m, n)$ 的像。$\beta$ 在 $F$ 上的线性延拓零化 $D$，从而下降到 $F/D$；因 $\{m \otimes n\}$ 张成 $F/D$，下降映射唯一。形如 $m \otimes n$ 的元素称为**纯张量**（pure tensor）；一般元素只是纯张量之和。
 
 > [!IMPORTANT] 定理 1.47（自由模的张量积）
 > 若 $M, N$ 分别是以 $\{e_i\}$、$\{f_j\}$ 为基的自由模，则 $\{e_i \otimes f_j\}$ 是 $M \otimes_R N$ 的基。特别地 $\dim_k(V \otimes_k W) = \dim V \cdot \dim W$。
@@ -487,7 +487,7 @@ $s(q)$ 与正交基的选取无关（可由 Witt 链等价验证，或由 $c(q)$
 
 **证明.** 若某 $v_i$ 是其余的线性组合，展开后每项含重复因子，故为 $0$。若线性无关，扩充为基，则 $v_1 \wedge \dots \wedge v_j$ 是定理 1.51 中的基元素，非零。 $\blacksquare$
 
-几何宇宙中，$\operatorname{Sym}(V^*)$ 是 $V$ 上的多项式函数环；$\bigwedge(V^*)$ 中的元素在卷五·第 3 章成为微分形式的逐点值。$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 都是二次代数（由一次元生成、关系为二次），并且互为 Koszul 对偶；二者的 Hilbert 级数分别为 $(1-t)^{-n}$ 与 $(1+t)^n$，满足 $H_{\operatorname{Sym}}(t)\,H_{\bigwedge}(-t) = 1$。一般理论见第 16.2 节。
+几何宇宙中，$\operatorname{Sym}(V^*)$ 是 $V$ 上的多项式函数环；$\bigwedge(V^*)$ 中的元素在卷五第 3 章成为微分形式的逐点值。$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 都是二次代数（由一次元生成、关系为二次），并且互为 Koszul 对偶；二者的 Hilbert 级数分别为 $(1-t)^{-n}$ 与 $(1+t)^n$，满足 $H_{\operatorname{Sym}}(t)\,H_{\bigwedge}(-t) = 1$。一般理论见第 16.2 节。
 
 ### 1.3.3 行列式作为顶次外幂上的作用
 
@@ -516,7 +516,7 @@ $s(q)$ 与正交基的选取无关（可由 Witt 链等价验证，或由 $c(q)$
 >
 >   它满足泛性质：若 $A$ 是结合 $k$-代数，线性映射 $f\colon V \to A$ 满足 $f(v)^2 = q(v)\cdot 1$，则 $f$ 唯一延拓为代数同态 $\operatorname{C\ell}(V, q) \to A$。
 
-在 $\operatorname{C\ell}(V, q)$ 中，$uv + vu = q(u+v) - q(u) - q(v) = B_q(u, v)$（$\operatorname{char} k \ne 2$ 时即 $2\beta(u, v)$），于是正交向量（$B_q(u, v) = 0$）反交换（在黎曼与旋量几何中，如卷五·第 16 章，常取 $q = -g$ 使 $v \cdot w + w \cdot v = -2g(v, w)$）。$q = 0$ 时 $\operatorname{C\ell}(V, 0) = \bigwedge V$，一般的 $\operatorname{C\ell}(V,q)$ 可看作外代数的形变。定义关系 $v \otimes v - q(v)$ 位于偶次部分，故理想对 $T(V) = T^{\mathrm{even}} \oplus T^{\mathrm{odd}}$ 齐次，得到 ${\mathbb{Z}}/2$-分次 $\operatorname{C\ell} = \operatorname{C\ell}^0 \oplus \operatorname{C\ell}^1$，$\operatorname{C\ell}^a\operatorname{C\ell}^b \subseteq \operatorname{C\ell}^{a+b}$。
+在 $\operatorname{C\ell}(V, q)$ 中，$uv + vu = q(u+v) - q(u) - q(v) = B_q(u, v)$（$\operatorname{char} k \ne 2$ 时即 $2\beta(u, v)$），于是正交向量（$B_q(u, v) = 0$）反交换（在黎曼与旋量几何中，如卷五第 16 章，常取 $q = -g$ 使 $v \cdot w + w \cdot v = -2g(v, w)$）。$q = 0$ 时 $\operatorname{C\ell}(V, 0) = \bigwedge V$，一般的 $\operatorname{C\ell}(V,q)$ 可看作外代数的形变。定义关系 $v \otimes v - q(v)$ 位于偶次部分，故理想对 $T(V) = T^{\mathrm{even}} \oplus T^{\mathrm{odd}}$ 齐次，得到 ${\mathbb{Z}}/2$-分次 $\operatorname{C\ell} = \operatorname{C\ell}^0 \oplus \operatorname{C\ell}^1$，$\operatorname{C\ell}^a\operatorname{C\ell}^b \subseteq \operatorname{C\ell}^{a+b}$。
 
 > [!IMPORTANT] 定理 1.55（Clifford 代数的基）
 > 设 $e_1, \dots, e_n$ 是 $(V, q)$ 关于 $B_q$ 的正交基（即 $i \ne j$ 时 $B_q(e_i, e_j) = 0$；$\operatorname{char} k \ne 2$ 时由定理 1.29 存在），$a_i = q(e_i)$。则 $\{e_I = e_{i_1}\cdots e_{i_j} : i_1 < \dots < i_j\}$（$e_\varnothing = 1$）是 $\operatorname{C\ell}(V, q)$ 的基。特别地 $\dim\operatorname{C\ell}(V, q) = 2^n$，$V \to \operatorname{C\ell}(V,q)$ 单射，$\dim\operatorname{C\ell}^0 = \dim\operatorname{C\ell}^1 = 2^{n-1}$（$n \ge 1$）。
@@ -555,15 +555,15 @@ $$
 
 #### 例 1.59（$\mathrm{Spin}(2)$ 与 $\mathrm{Spin}(3)$）
 
-  $n = 2$：$J = e_1e_2$ 满足 $J^2 = -1$，$g_\theta = \cos\theta + \sin\theta\, J = e_1 \cdot (-\cos\theta\, e_1 + \sin\theta\, e_2) \in \mathrm{Spin}(2)$。由 $Je_1 = -e_1J$ 得 $g_\theta e_1 g_\theta^{-1} = e_1 g_{-\theta}^{2} = \cos 2\theta\, e_1 + \sin 2\theta\, e_2$，即 $\rho(g_\theta)$ 是转角 $2\theta$ 的旋转；$\mathrm{Spin}(2) \cong \mathrm{U}(1)$，$\rho$ 是 $z \mapsto z^2$。$n = 3$：$\operatorname{C\ell}_3^0$ 以 $1, e_2e_3, e_3e_1, e_1e_2$ 为基，满足四元数关系，故 $\operatorname{C\ell}_3^0 \cong \mathbb{H}$，$\mathrm{Spin}(3)$ 是单位四元数群 $\cong \mathrm{SU}(2) \cong S^3$，$\rho$ 是 $\mathrm{SU}(2) \to \mathrm{SO}(3)$ 的二重覆叠。这一构造在卷五·第 16 章用于构造旋量丛与 Dirac 算子。
+  $n = 2$：$J = e_1e_2$ 满足 $J^2 = -1$，$g_\theta = \cos\theta + \sin\theta\, J = e_1 \cdot (-\cos\theta\, e_1 + \sin\theta\, e_2) \in \mathrm{Spin}(2)$。由 $Je_1 = -e_1J$ 得 $g_\theta e_1 g_\theta^{-1} = e_1 g_{-\theta}^{2} = \cos 2\theta\, e_1 + \sin 2\theta\, e_2$，即 $\rho(g_\theta)$ 是转角 $2\theta$ 的旋转；$\mathrm{Spin}(2) \cong \mathrm{U}(1)$，$\rho$ 是 $z \mapsto z^2$。$n = 3$：$\operatorname{C\ell}_3^0$ 以 $1, e_2e_3, e_3e_1, e_1e_2$ 为基，满足四元数关系，故 $\operatorname{C\ell}_3^0 \cong \mathbb{H}$，$\mathrm{Spin}(3)$ 是单位四元数群 $\cong \mathrm{SU}(2) \cong S^3$，$\rho$ 是 $\mathrm{SU}(2) \to \mathrm{SO}(3)$ 的二重覆叠。这一构造在卷五第 16 章用于构造旋量丛与 Dirac 算子。
 
-## 1.4 形式化与符号镜像
+## 1.4 形式化与符号计算
 
 ### 1.4.1 Lean 4：线性映射、张量积与 Clifford 代数的类型
 
 ——
 
-#### 数值与代码镜像：Lean 4 / Mathlib：LinearMap、TensorProduct、CliffordAlgebra
+#### Lean 4 / Mathlib：LinearMap、TensorProduct、CliffordAlgebra
 
 第一段在 Mathlib 中陈述：多项式代入 $P \mapsto P(f)$（`aeval`）是代数同态，这正是 $V$ 成为 $k[x]$-模的来源（定义 1.1）；Cayley–Hamilton 定理（定理 1.5）对应引理 `LinearMap.aeval_self_charpoly`；双线性映射 $B\colon V \to \operatorname{Hom}(W, K)$ 经 `TensorProduct.lift` 成为张量积上的线性映射且在纯张量上取值 $B(v)(w)$（定义 1.46 的泛性质）；`CliffordAlgebra Q` 是二次型 `Q` 上的类型构造。线性映射类型写作 `LinearMap (RingHom.id K) V W`，即通常带下标箭头记号的展开形式。Mathlib 中 Clifford 代数的生成映射以希腊字母命名，不便用 ASCII 书写，因此第二段在不依赖 Mathlib 的核心语言中定义整系数四元数乘法，并以 `decide` 判定 $e_1 = \mathbf{i}$、$e_2 = \mathbf{j}$ 满足 $\operatorname{C\ell}({\mathbb{R}}^2, -x^2-y^2)$ 的定义关系（例 1.56(2)）。
 
@@ -624,7 +624,7 @@ end CliffordDemo
 
 ——
 
-#### 数值与代码镜像：Python / SymPy：例 1.12 的复核与实对称型的合同对角化
+#### Python / SymPy：例 1.12 的复核与实对称型的合同对角化
 
 脚本做三件事：(一) 以幺模整数矩阵 $P$ 构造 $A = P\,\operatorname{diag}(J_2(2), J_1(2), J_1(3))\,P^{-1}$，调用 `jordan_form` 并计算 $\dim\operatorname{ker}(A - 2I)^j$；(二) 对 $xI - A$ 分别用 SymPy 的 Smith 型不变因子与行列式因子之比 $D_j/D_{j-1}$（定理 1.15）求不变因子；(三) 按定理 1.29 之后描述的对称初等变换把实对称矩阵 $B$ 合同对角化，比较对角元符号与特征值符号（定理 1.30）。
 
@@ -694,9 +694,9 @@ print("inertia:", sig(d), "eigen:", sig(ev))
 ——
 
 > [!NOTE] 分类不变量账本与跨章联系
-> - **算子的相似分类与谱理论**：域 $k$ 上有限维空间的线性算子在相似下由不变因子组 $d_1 \mid \cdots \mid d_r$ 完全分类（等价地由初等因子；$\chi$ 分裂时由 Jordan 块的多重集），$\chi_T = \prod d_i$，$m_T = d_r$；相似性不随域扩张而改变。这是第 5.1 节 PID 结构定理在 $k[x]$ 上的情形，其 ${\mathbb{Z}}$ 上的对应物是有限生成阿贝尔群的分类。可对角化的交换族可同时对角化；Jordan–Chevalley 分解 $T = S + N$ 在第 13.2 节推广为半单李代数中的抽象 Jordan 分解。配备内积时，正规/实对称算子的谱定理导出极分解 $T = UP$ 与奇异值分解 $A = U\Sigma V^*$（卷十·第 2 章）；非负不可约矩阵的主谱由 Perron–Frobenius 定理控制。
-> - **双线性型的合同分类**：交错型在任意域上仅由秩分类；$\operatorname{char} k \ne 2$ 时对称型经 Schur 补分块合同可逐块正交分裂：${\mathbb{C}}$ 上由秩，${\mathbb{R}}$ 上由 $(p, s, z)$，${\mathbb{F}}_q$ 上由秩与判别式分类；正交群 $\mathrm{O}(V, q)$ 由至多 $n$ 个反射生成（Cartan–Dieudonné 定理）。一般域上由 Witt 指数与各向异性核分类，后者的总体由 Witt 环刻画：$W({\mathbb{C}}) \cong {\mathbb{Z}}/2$，$W({\mathbb{R}}) \cong {\mathbb{Z}}$，$|W({\mathbb{F}}_q)| = 4$；其基本理想滤过 $I(k)^m$ 由 $m$-重 Pfister 型生成，二次层不变量由 Hasse–Witt / Clifford 不变量给出（${\mathbb{Q}}$ 上对 $\langle a_1, \dots, a_n\rangle$ 为 $\prod_{i<j}(a_i, a_j)_\ell$，见例 1.56 与第 4.2 节），并由 Hasse–Minkowski 原理拼合（卷六·第 1.3 节）。
-> - **多重线性构造**：张量积由卷一·第 2 章的泛性质刻画；$\operatorname{Sym}(V) \cong k[x_1,\dots,x_n]$ 是几何宇宙的坐标环（第 9、12 章）；$\bigwedge V$ 给出行列式与子式，从而给出行列式因子；$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 互为 Koszul 对偶（第 16.2 节）；$\operatorname{C\ell}(V,q)$ 是 $\bigwedge V$ 的形变，其可逆元给出 $\mathrm{Spin}(n) \to \mathrm{SO}(n)$ 的二重覆叠，供卷五·第 16 章构造旋量与 Dirac 算子。
+> - **算子的相似分类与谱理论**：域 $k$ 上有限维空间的线性算子在相似下由不变因子组 $d_1 \mid \cdots \mid d_r$ 完全分类（等价地由初等因子；$\chi$ 分裂时由 Jordan 块的多重集），$\chi_T = \prod d_i$，$m_T = d_r$；相似性不随域扩张而改变。这是第 5.1 节 PID 结构定理在 $k[x]$ 上的情形，其 ${\mathbb{Z}}$ 上的对应物是有限生成阿贝尔群的分类。可对角化的交换族可同时对角化；Jordan–Chevalley 分解 $T = S + N$ 在第 13.2 节推广为半单李代数中的抽象 Jordan 分解。配备内积时，正规/实对称算子的谱定理导出极分解 $T = UP$ 与奇异值分解 $A = U\Sigma V^*$（卷十第 2 章）；非负不可约矩阵的主谱由 Perron–Frobenius 定理控制。
+> - **双线性型的合同分类**：交错型在任意域上仅由秩分类；$\operatorname{char} k \ne 2$ 时对称型经 Schur 补分块合同可逐块正交分裂：${\mathbb{C}}$ 上由秩，${\mathbb{R}}$ 上由 $(p, s, z)$，${\mathbb{F}}_q$ 上由秩与判别式分类；正交群 $\mathrm{O}(V, q)$ 由至多 $n$ 个反射生成（Cartan–Dieudonné 定理）。一般域上由 Witt 指数与各向异性核分类，后者的总体由 Witt 环刻画：$W({\mathbb{C}}) \cong {\mathbb{Z}}/2$，$W({\mathbb{R}}) \cong {\mathbb{Z}}$，$|W({\mathbb{F}}_q)| = 4$；其基本理想滤过 $I(k)^m$ 由 $m$-重 Pfister 型生成，二次层不变量由 Hasse–Witt / Clifford 不变量给出（${\mathbb{Q}}$ 上对 $\langle a_1, \dots, a_n\rangle$ 为 $\prod_{i<j}(a_i, a_j)_\ell$，见例 1.56 与第 4.2 节），并由 Hasse–Minkowski 原理拼合（卷六第 1.3 节）。
+> - **多重线性构造**：张量积由卷一第 2 章的泛性质刻画；$\operatorname{Sym}(V) \cong k[x_1,\dots,x_n]$ 是几何宇宙的坐标环（第 9、12 章）；$\bigwedge V$ 给出行列式与子式，从而给出行列式因子；$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 互为 Koszul 对偶（第 16.2 节）；$\operatorname{C\ell}(V,q)$ 是 $\bigwedge V$ 的形变，其可逆元给出 $\mathrm{Spin}(n) \to \mathrm{SO}(n)$ 的二重覆叠，供卷五第 16 章构造旋量与 Dirac 算子。
 
 ## 本章习题
 

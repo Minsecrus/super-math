@@ -415,8 +415,8 @@ def write_index_file(anchored: Dict[str, Tuple[bool, str, int, int]]) -> int:
     sorted_terms = sorted(INDEX_TERMS, key=lambda item: classify_bucket_and_sort(item[1]))
 
     lines = [
-        r"\chapter*{名词索引（英中对照）}",
-        r"\addcontentsline{toc}{chapter}{名词索引\texorpdfstring{\quad}{ }（英中对照）}",
+        r"\chapter*{名词索引}",
+        r"\addcontentsline{toc}{chapter}{名词索引}",
         r"\markboth{名词索引}{名词索引}",
         "",
         r"\begingroup",

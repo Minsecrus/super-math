@@ -239,7 +239,7 @@ $$
 \partial_t f = \bar{a}[f] : \nabla^2 f + 8\pi f^2. \tag{6.9}
 $$
 
-此式表面酷似三维 $L^p$（$p>3/2$）有限时间爆破的半线性热方程 $\partial_t u=\Delta u+8\pi u^2$。然而，借助**Fisher 信息**（Fisher information）$I(f)\coloneqq\int_{{\mathbb{R}}^d}\frac{|\nabla f|^2}{f}\,\mathrm{d} v = 4\int_{{\mathbb{R}}^d}|\nabla\sqrt{f}|^2\,\mathrm{d} v$ 与二体张量空间 ${\mathbb{R}}^{2d}\ni V=(v,v_*)$ 上的线性退化扩散算子
+此式表面酷似三维 $L^p$（$p>3/2$）有限时间爆破的半线性热方程 $\partial_t u=\Delta u+8\pi u^2$。然而借助**Fisher 信息**（Fisher information）$I(f)\coloneqq\int_{{\mathbb{R}}^d}\frac{|\nabla f|^2}{f}\,\mathrm{d} v = 4\int_{{\mathbb{R}}^d}|\nabla\sqrt{f}|^2\,\mathrm{d} v$ 与二体张量空间 ${\mathbb{R}}^{2d}\ni V=(v,v_*)$ 上的线性退化扩散算子
 
 $$
 (\widetilde{Q}_L F)(v,v_*) \coloneqq (\nabla_v-\nabla_{v_*})\cdot\Bigl(a(v-v_*)(\nabla_v-\nabla_{v_*})F\Bigr), \tag{6.10}
@@ -270,7 +270,7 @@ $$
 
 对 (2)，在质心–相对坐标 $c=\frac{v+v_*}{2},\,z=v-v_*$ 下，$\widetilde{Q}_L$ 退化为每个固定 $(c,r=|z|)$ 球面上的加权 Laplace–Beltrami 算子 $4\Psi(r)\Delta_{\mathbb{S}^2_r}$。将总 Fisher 信息拆为质心、径向与球面分量：$\partial_c$ 与 $\widetilde{Q}_L$ 交换，故质心分量递减；$\partial_r$ 与 $\Psi(r)\Delta_{\mathbb{S}^2}$ 产生幅度正比于 $|r\Psi'(r)/\Psi(r)|=|\gamma+2|$ 的交换子项。利用球面 $\mathbb{S}^2$ 的正 Ricci 曲率与 Bakry–Émery 二阶梯度耗散，当 $|\gamma+2|\le\sqrt{19}$ 时球面耗散完全吸收径向交换子，从而 $\langle I'(F),\widetilde{Q}_L F\rangle\le 0$，由 (6.11) 得 $\frac{\mathrm{d}}{\mathrm{d} t}I(f)\le 0$。最后由三维 Sobolev 嵌入 $\dot{H}^1({\mathbb{R}}^3)\hookrightarrow L^6({\mathbb{R}}^3)$ 得 $\|f(t)\|_{L^3}=\|\sqrt{f}\|_{L^6}^2\le\frac{C_{\mathrm{Sob}}}{4}I(f_0)$，一致 $L^3$ 界排除了 (6.9) 中 $L^p$（$p>3/2$）爆破，确保 $\bar{a}[f]$ 局部一致椭圆且 Hölder 连续，经抛物 Schauder 估计自举即获全局光滑解。 $\blacksquare$
 
-转向空间非齐次动理学方程时，碰撞或扩散算子仅作用于速度 $v$ 而对空间 $x$ 退化。**亚热化**（hypocoercivity）框架通过退化耗散与自由输运的交换子恢复全相空间矫顽性，与卷十·第 15 章欠阻尼 Langevin 采样器的相空间指数混合属于同一几何结构。
+转向空间非齐次动理学方程时，碰撞或扩散算子仅作用于速度 $v$ 而对空间 $x$ 退化。**亚热化**（hypocoercivity）框架通过退化耗散与自由输运的交换子恢复全相空间矫顽性，与卷十第 15 章欠阻尼 Langevin 采样器的相空间指数混合属于同一几何结构。
 
 > [!IMPORTANT] 定理 6.9（亚热化框架与动理学 Fokker–Planck 指数收敛）
 > 在 ${\mathbb{T}}^d\times{\mathbb{R}}^d$ 上取全局 Maxwellian $M(v)=(2\pi)^{-d/2}e^{-|v|^2/2}$ 及加权空间 $\mathcal{H}\coloneqq L^2({\mathbb{T}}^d\times{\mathbb{R}}^d, M\,\mathrm{d} x\,\mathrm{d} v)$。设零均值涨落 $h=(f-M)/M$ 满足动理学 Fokker–Planck 方程（即环面上欠阻尼 Langevin 前向方程）
@@ -422,7 +422,7 @@ $$
   \qquad E(t,x) \coloneqq (F * \rho_f)(t,x), \tag{6.21}
 $$
 
-其中 $\rho_f(t,x)\coloneqq\int_{{\mathbb{R}}^d} f(t,x,v)\,\mathrm{d} v$。对环面 ${\mathbb{T}}^d$ 上带均匀中和背景密度 $1$ 的排斥静电等离子体，自洽电场满足 Poisson 方程 $E=-\nabla_x\phi$、$-\Delta_x\phi=\rho_f-1$，合称**Vlasov–Poisson 方程组**（Vlasov–Poisson system）。借助卷十·第 16 章最优传输中的 $1$-Wasserstein 距离 $W_1$（取和范数 $|(x,v)|_1\coloneqq|x|+|v|$），可直接证明正则核的平均场极限。
+其中 $\rho_f(t,x)\coloneqq\int_{{\mathbb{R}}^d} f(t,x,v)\,\mathrm{d} v$。对环面 ${\mathbb{T}}^d$ 上带均匀中和背景密度 $1$ 的排斥静电等离子体，自洽电场满足 Poisson 方程 $E=-\nabla_x\phi$、$-\Delta_x\phi=\rho_f-1$，合称**Vlasov–Poisson 方程组**（Vlasov–Poisson system）。借助卷十第 16 章最优传输中的 $1$-Wasserstein 距离 $W_1$（取和范数 $|(x,v)|_1\coloneqq|x|+|v|$），可直接证明正则核的平均场极限。
 
 > [!IMPORTANT] 定理 6.14（Dobrušin Wasserstein 稳定性与平均场极限）
 > 设 $F:{\mathbb{R}}^d\to{\mathbb{R}}^d$ 满足 $|F(x)-F(y)|\le L|x-y|$ 与 $F(0)=0$。对式 (6.21) 的任意两条测度弱解 $\mu_t,\nu_t\in C([0,T],\mathcal{P}_1({\mathbb{R}}^{2d}))$，成立**Dobrušin 稳定性估计**：
@@ -569,7 +569,7 @@ assert abs(l2_2[-1] - l2_2[0]) / l2_2[0] < 5e-3
 >
 > ![矢量示意图](./figures/tikz-b6bcdc0680.svg)
 >
-> 跨卷坐标：(1) 微观保体积辛流承接第 1 章分析力学，流体极限衔接第 4 章 Euler 与 Navier–Stokes 方程；(2) 第 6.2 节亚热化交换子机制与卷十·第 15 章欠阻尼 Langevin 动力学属于同一退化扩散几何；(3) 第 6.4 节 Dobrušin $W_1$ 稳定性直接依托卷十·第 16 章最优传输与 Kantorovich–Rubinstein 对偶。
+> 跨卷坐标：(1) 微观保体积辛流承接第 1 章分析力学，流体极限衔接第 4 章 Euler 与 Navier–Stokes 方程；(2) 第 6.2 节亚热化交换子机制与卷十第 15 章欠阻尼 Langevin 动力学属于同一退化扩散几何；(3) 第 6.4 节 Dobrušin $W_1$ 稳定性直接依托卷十第 16 章最优传输与 Kantorovich–Rubinstein 对偶。
 
 ## 本章习题
 

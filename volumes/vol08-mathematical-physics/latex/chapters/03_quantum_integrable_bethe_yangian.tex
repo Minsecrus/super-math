@@ -1,6 +1,6 @@
 % ============================================================================
 % 03_quantum_integrable_bethe_yangian.tex — 第 3 章 量子可积系统
-% 衔接卷四·第 15 章量子群与卷七·第 14 章 KPZ/TASEP
+% 衔接卷四第 15 章量子群与卷七第 14 章 KPZ/TASEP
 % ============================================================================
 \chapter{量子可积系统：Bethe 拟设、转让矩阵与 Yangian 代数}\label{ch:3}
 
@@ -23,7 +23,7 @@
 
 \subsection{带谱参数 Yang--Baxter 方程与六顶点模型}
 
-在卷四·第~15 章中，量子群 $U_q(\fsl_2)$ 的常值 $R$-矩阵赋予其表示范畴以辫幺半结构，诱导辫群在张量幂上的作用。引入复\term{谱参数}（spectral parameter）$u \in \C$，便得到支配量子可积系统与二维可解格点模型的核心三次方程。
+在卷四第~15 章中，量子群 $U_q(\fsl_2)$ 的常值 $R$-矩阵赋予其表示范畴以辫幺半结构，诱导辫群在张量幂上的作用。引入复\term{谱参数}（spectral parameter）$u \in \C$，便得到支配量子可积系统与二维可解格点模型的核心三次方程。
 
 \begin{definition}[带谱参数 Yang--Baxter 方程]\label{def:ch3-ybe}
   \idxtarget{idx:ch3-yang-baxter}设 $R : \C \to \End(V \otimes V)$ 为亚纯（或解析）算子值函数。称 $R(u)$ 满足\term{带谱参数 Yang--Baxter 方程}（spectral-parameter Yang--Baxter equation，简称 YBE），若在 $\End(V_1 \otimes V_2 \otimes V_3)$ 中对一般 $u, v \in \C$ 成立
@@ -37,7 +37,7 @@
   此外，若存在非零标量 $c_0$ 使 $R(0) = c_0 P$，称 $R$ 满足\term{正则性}（regularity）；若存在标量函数 $\zeta(u)$ 使 $R_{12}(u) R_{21}(-u) = \zeta(u) I$（其中 $R_{21}(u) \coloneqq P R_{12}(u) P$），称 $R$ 满足\term{幺正性}（unitarity）。
 \end{definition}
 
-式~\eqref{eq:ch3-ybe} 与~\eqref{eq:ch3-ybe-braid} 的等价性只需展开 $\check{R}_{12}(x) \check{R}_{23}(x+y) \check{R}_{12}(y) = P_{12} P_{23} P_{12} R_{23}(x) R_{13}(x+y) R_{12}(y)$ 并利用 $P_{12} P_{23} P_{12} = P_{23} P_{12} P_{23}$ 及替换 $(x, y) \mapsto (v, u-v)$ 即可验证。在三角解的渐近极限 $u, v \to \infty$ 下，式~\eqref{eq:ch3-ybe-braid} 退化为卷四·第~15 章的常值辫关系 $\check{R}_{12}\check{R}_{23}\check{R}_{12} = \check{R}_{23}\check{R}_{12}\check{R}_{23}$。
+式~\eqref{eq:ch3-ybe} 与~\eqref{eq:ch3-ybe-braid} 的等价性只需展开 $\check{R}_{12}(x) \check{R}_{23}(x+y) \check{R}_{12}(y) = P_{12} P_{23} P_{12} R_{23}(x) R_{13}(x+y) R_{12}(y)$ 并利用 $P_{12} P_{23} P_{12} = P_{23} P_{12} P_{23}$ 及替换 $(x, y) \mapsto (v, u-v)$ 即可验证。在三角解的渐近极限 $u, v \to \infty$ 下，式~\eqref{eq:ch3-ybe-braid} 退化为卷四第~15 章的常值辫关系 $\check{R}_{12}\check{R}_{23}\check{R}_{12} = \check{R}_{23}\check{R}_{12}\check{R}_{23}$。
 
 在二维正方格点统计力学中，\term{六顶点模型}（six-vertex model）\idxtarget{idx:ch3-six-vertex}将每条边赋予二值箭头（等价于自旋状态 $\uparrow, \downarrow$），并在每个顶点处施加\term{冰规则}（ice rule）：进入顶点的箭头数等于离开顶点的箭头数（恰为 $2$ 进 $2$ 出）。满足冰规则的局部构型共有 $6$ 种；在箭头反转对称假设下，它们按成对 Boltzmann 权重 $a, b, c$ 归类，自然编码为 $\End(\C^2 \otimes \C^2)$ 上的 $4 \times 4$ 矩阵
 \begin{equation}\label{eq:ch3-r6v}
@@ -359,7 +359,7 @@ Faddeev 量子反散射方法（QISM）直接利用 RTT 关系~\eqref{eq:ch3-rtt
   \begin{equation}\label{eq:ch3-yangian-rel}
     (u - v)\bigl[t_{ij}(u),\, t_{kl}(v)\bigr] = t_{kj}(v) t_{il}(u) - t_{kj}(u) t_{il}(v).
   \end{equation}
-  $Y(\fgl_2)$ 构成非交换、非余交换的 Hopf 代数（衔接卷四·第~15 章）：$\Delta(t_{ij}(u)) = \sum_{k=1}^2 t_{ik}(u) \otimes t_{kj}(u)$、$\varepsilon(t_{ij}(u)) = \delta_{ij}$、$S(T(u)) = T(u)^{-1}$。其\term{量子行列式}（quantum determinant）
+  $Y(\fgl_2)$ 构成非交换、非余交换的 Hopf 代数（衔接卷四第~15 章）：$\Delta(t_{ij}(u)) = \sum_{k=1}^2 t_{ik}(u) \otimes t_{kj}(u)$、$\varepsilon(t_{ij}(u)) = \delta_{ij}$、$S(T(u)) = T(u)^{-1}$。其\term{量子行列式}（quantum determinant）
   \begin{equation}\label{eq:ch3-qdet}
     \operatorname{qdet} T(u) \coloneqq t_{11}(u) t_{22}(u - 1) - t_{12}(u) t_{21}(u - 1)
   \end{equation}
@@ -386,7 +386,7 @@ Faddeev 量子反散射方法（QISM）直接利用 RTT 关系~\eqref{eq:ch3-rtt
 
 \subsection{量子仿射代数 \texorpdfstring{$U_q(\widehat{\fsl}_2)$}{Uq(sl2-hat)} 与 Baxter \texorpdfstring{$TQ$}{TQ}-方程}
 
-将有理 Yangian 沿 $q$-形变推广，对应三角 $R$-矩阵~\eqref{eq:ch3-r-xxz}（$q \coloneqq e^{i\gamma}$）的底层对称代数是\term{量子仿射代数}（quantum affine algebra）$U_q(\widehat{\fsl}_2)$。它是卷四·第~15 章 $U_q(\fsl_2)$ 的仿射推广，由 Chevalley 生成元 $\{e_i, f_i, k_i^{\pm 1} \mid i \in \{0, 1\}\}$ 满足仿射 Cartan 矩阵 $\begin{psmallmatrix} 2 & -2 \\ -2 & 2 \end{psmallmatrix}$ 的 $q$-Serre 关系生成。在零中心荷（$k_0 k_1 = 1$）评估模 $V_z \cong \C^2$（$z = e^{2iu}$）的张量积 $V_{z_1}\otimes V_{z_2}$ 上，其泛 $R$-矩阵恰重现 $R_{\mathrm{XXZ}}(u_1 - u_2)$。进一步地，取 $U_q(\widehat{\fsl}_2)$ Borel 子代数的无穷维 $q$-振子（prefundamental）表示之迹便得 Baxter 算子 $\mathbf{Q}(u)$，其表示环短正合列对应核心的\term{Baxter $TQ$-方程}。
+将有理 Yangian 沿 $q$-形变推广，对应三角 $R$-矩阵~\eqref{eq:ch3-r-xxz}（$q \coloneqq e^{i\gamma}$）的底层对称代数是\term{量子仿射代数}（quantum affine algebra）$U_q(\widehat{\fsl}_2)$。它是卷四第~15 章 $U_q(\fsl_2)$ 的仿射推广，由 Chevalley 生成元 $\{e_i, f_i, k_i^{\pm 1} \mid i \in \{0, 1\}\}$ 满足仿射 Cartan 矩阵 $\begin{psmallmatrix} 2 & -2 \\ -2 & 2 \end{psmallmatrix}$ 的 $q$-Serre 关系生成。在零中心荷（$k_0 k_1 = 1$）评估模 $V_z \cong \C^2$（$z = e^{2iu}$）的张量积 $V_{z_1}\otimes V_{z_2}$ 上，其泛 $R$-矩阵恰重现 $R_{\mathrm{XXZ}}(u_1 - u_2)$。进一步地，取 $U_q(\widehat{\fsl}_2)$ Borel 子代数的无穷维 $q$-振子（prefundamental）表示之迹便得 Baxter 算子 $\mathbf{Q}(u)$，其表示环短正合列对应核心的\term{Baxter $TQ$-方程}。
 
 \begin{theorem}[Baxter $TQ$-方程与离散 Wronskian 恒等式]\label{thm:ch3-baxter-tq}
   \idxtarget{idx:ch3-baxter-tq}对周期 XXX 链，记 $\Lambda(u)$ 为~\eqref{eq:ch3-t-eigenvalue}，定义\term{Baxter $Q$-多项式} $Q(u) \coloneqq \prod_{k=1}^{M}(u - u_k)$（平移快度 $\lambda = u + \frac{i}{2}$ 下记 $\widetilde{\Lambda}(\lambda) \coloneqq \Lambda(\lambda - \frac{i}{2})$、$\widetilde{Q}(\lambda) \coloneqq \prod_{k=1}^{M}(\lambda - \lambda_k)$）。
@@ -442,7 +442,7 @@ Faddeev 量子反散射方法（QISM）直接利用 RTT 关系~\eqref{eq:ch3-rtt
   (2) 展开 $[\nabla_k, \nabla_l] = -\kappa^{-1}(\partial_{z_k} H_l^{\mathrm{G}} - \partial_{z_l} H_k^{\mathrm{G}}) + \kappa^{-2}[H_k^{\mathrm{G}}, H_l^{\mathrm{G}}]$：对 $k \neq l$，由 $\partial_{z_k} H_l^{\mathrm{G}} = \frac{\Omega_{k,l}}{(z_k - z_l)^2} = \partial_{z_l} H_k^{\mathrm{G}}$ 一阶项恒零，二阶项由 (1) 为零（等价于经典 $r$-矩阵 $r(z) = \Omega/z$ 满足经典 Yang--Baxter 方程）。
 \end{proof}
 
-临界极限 $\kappa \to 0$ 下，KZ 方程的 Schechtman--Varchenko 积分表示之鞍点方程退化为 Gaudin Bethe 方程；而 $\kappa \neq 0$ 时它正是第~15 章二维 WZW 共形场论关联函数的微分方程。另一方面，对六顶点 $R$-矩阵施加列随机归一化与对角规范相似变换，便直接衔接卷七·第~14 章中的 TASEP 与 KPZ 普适类。
+临界极限 $\kappa \to 0$ 下，KZ 方程的 Schechtman--Varchenko 积分表示之鞍点方程退化为 Gaudin Bethe 方程；而 $\kappa \neq 0$ 时它正是第~15 章二维 WZW 共形场论关联函数的微分方程。另一方面，对六顶点 $R$-矩阵施加列随机归一化与对角规范相似变换，便直接衔接卷七第~14 章中的 TASEP 与 KPZ 普适类。
 
 \begin{proposition}[随机六顶点模型与 ASEP 到扭曲 XXZ 链的规范相似变换]\label{prop:ch3-asep-s6v}
   设跳动率 $p > q > 0$，记不对称比 $\tau \coloneqq q / p \in (0, 1)$。
@@ -488,10 +488,10 @@ Faddeev 量子反散射方法（QISM）直接利用 RTT 关系~\eqref{eq:ch3-rtt
 \end{example}
 
 % ============================================================================
-\section{Bethe 拟设的完备性判准、数值镜像与跨领域贯通}\label{sec:ch3-completeness}
+\section{Bethe 拟设的完备性判准、数值实验与跨领域贯通}\label{sec:ch3-completeness}
 % ============================================================================
 
-有限链上朴素求解有理 Bethe 方程~\eqref{eq:ch3-bae-u} 并不能自动给出全部 $2^L$ 个线性无关特征态。本节先剖析完备性陷阱与现代代数判准，再以 Python 数值镜像执行全链路验证。
+有限链上朴素求解有理 Bethe 方程~\eqref{eq:ch3-bae-u} 并不能自动给出全部 $2^L$ 个线性无关特征态。本节先剖析完备性陷阱与现代代数判准，再以 Python 数值实验执行全链路验证。
 
 \begin{pitfall}[Bethe 拟设的完备性陷阱：奇异根、最高权多重态与 MTV 代数判准]
   直接求解有理 Bethe 方程~\eqref{eq:ch3-bae-u} 面临三类结构性陷阱：
@@ -617,8 +617,8 @@ if __name__ == "__main__":
     = \Bigl(\frac{1}{4} - \ln 2\Bigr) - \frac{\pi^2}{12 L^2} + o(L^{-2}),
   \]
   习题~\ref{ex:ch3-6} 的数值结果直观印证系数 $-\frac{\pi^2}{12} \approx -0.8225$；
-  (2) \textbf{表示论与几何表示论}（衔接卷四·第~15 章）：有理与三角 $R$-矩阵分别生成 Yangian $Y(\fsl_2)$ 与量子仿射代数 $U_q(\widehat{\fsl}_2)$，其有限维不可约模由 Drinfeld 多项式分类，而 MTV 定理把 Bethe 代数谱与实 Grassmannian 上的 Schubert 演算相联结；
-  (3) \textbf{非平衡统计力学与 KPZ 普适类}（衔接卷七·第~14 章）：由命题~\ref{prop:ch3-asep-s6v}，随机六顶点模型与一维 ASEP 与扭曲 XXZ 链规范等价，其多粒子 Bethe 波函数是导出 Tracy--Widom 涨落分布与 KPZ 固定点转移核的精确解析入口。
+  (2) \textbf{表示论与几何表示论}（衔接卷四第~15 章）：有理与三角 $R$-矩阵分别生成 Yangian $Y(\fsl_2)$ 与量子仿射代数 $U_q(\widehat{\fsl}_2)$，其有限维不可约模由 Drinfeld 多项式分类，而 MTV 定理把 Bethe 代数谱与实 Grassmannian 上的 Schubert 演算相联结；
+  (3) \textbf{非平衡统计力学与 KPZ 普适类}（衔接卷七第~14 章）：由命题~\ref{prop:ch3-asep-s6v}，随机六顶点模型与一维 ASEP 与扭曲 XXZ 链规范等价，其多粒子 Bethe 波函数是导出 Tracy--Widom 涨落分布与 KPZ 固定点转移核的精确解析入口。
 \end{masterbox}
 
 \begin{exercises}

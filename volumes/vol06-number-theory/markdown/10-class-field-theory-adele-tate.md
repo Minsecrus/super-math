@@ -4,7 +4,7 @@
 > 第 1 章概述了数域上的 Adèle 环、Idèle 群与 Artin 互反律的基本陈述。本章补全其中的核心证明主干，将解析、代数与局部–整体三条线索严密合流：
 >
 > 1. 建立 Adèle 环与 Idèle 群的限制直积拓扑、离散余紧性与强逼近定理，完整展开 Tate 论文的局部–整体调和分析，经由 Adèle Poisson 求和公式统一导出所有 Hecke $L$-函数与 Dedekind $\zeta$-函数的亚纯延拓、函数方程及解析类数公式；
-> 2. 回调卷四·第 4 章与卷四·第 6 章的 Brauer 群和群上同调，通过非分歧扩张的局部 Hasse 不变量与 Tate–Nakayama 定理建立局部类域论主定理，并借助 Lubin–Tate 形式群显式构造局部域的最大阿贝尔扩张及局部 Kronecker–Weber 定理；
+> 2. 回调卷四第 4 章与卷四第 6 章的 Brauer 群和群上同调，通过非分歧扩张的局部 Hasse 不变量与 Tate–Nakayama 定理建立局部类域论主定理，并借助 Lubin–Tate 形式群显式构造局部域的最大阿贝尔扩张及局部 Kronecker–Weber 定理；
 > 3. 证明 Idèle 类群上同调的第一不等式与第二不等式，确立整体 Artin 互反律、Albert–Brauer–Hasse–Noether（ABHN）正合列、Hilbert 类域与主理想定理，并利用 Artin $L$-函数与 Brauer 诱导定理完整证明 Chebotarev 密度定理。
 
 ## 10.1 Adèle 环、Idèle 群与 Tate 学位论文
@@ -69,7 +69,7 @@ $$
 
   选取足够大的 $R > 0$ 使 $\mu(B_R) > \mu({\mathbb{A}}_K/K)$。由鸽巢原理（投影 $B_R \to {\mathbb{A}}_K/K$ 不可能单射），存在相异两点 $y, z \in B_R$ 使 $c \coloneqq y - z \in K^\times$。检验各分量的绝对值：对实位 $|y_v - z_v|_v < \delta_v/2 < \delta_v$，对复位 $|y_v - z_v|_{\mathbb{C}} < \sqrt{\delta_v/4} + \sqrt{\delta_v/4} = \sqrt{\delta_v}$ 故 $|c|_v < \delta_v$，对有限位 $v \in S$ 有 $|c|_v < \delta_v/4$，对 $v \notin S \cup \{v_0\}$ 有 $c \in {\mathcal{O}}_v$。因此对一切 $v \neq v_0$ 恒有 $c C_v \subseteq U_v$。现把 $x$ 在 $v_0$ 处补零为 $\tilde{x} \in {\mathbb{A}}_K$，因 ${\mathbb{A}}_K = K + C$ 可写 $c^{-1}\tilde{x} = \beta + w$（$\beta \in K, w \in C$）。两边乘以 $c$ 得 $\tilde{x} - c\beta = cw$，故在一切 $v \neq v_0$ 处 $x_v - (c\beta)_v \in c C_v \subseteq U_v$，即 $c\beta \in K \cap (x + U)$。 $\blacksquare$
 
-强逼近定理与常规的弱逼近定理有本质区别：它允许在有限多个位逼近的同时，在其余*几乎所有*有限位保持整性，而代偿仅需留出任意一个不受约束的位 $v_0$。接下来在局部紧阿贝尔群的 Pontryagin 对偶框架（卷三·第 9 章）下展开 Tate 论文的局部与整体两部分。
+强逼近定理与常规的弱逼近定理有本质区别：它允许在有限多个位逼近的同时，在其余*几乎所有*有限位保持整性，而代偿仅需留出任意一个不受约束的位 $v_0$。接下来在局部紧阿贝尔群的 Pontryagin 对偶框架（卷三第 9 章）下展开 Tate 论文的局部与整体两部分。
 
 先处理**局部理论**。设 $F = K_v$ 为局部域，固定非平凡连续加法特征 $\psi_v : F \to S^1$。配对 $(x, y) \mapsto \psi_v(xy)$ 给出 $F$ 与其 Pontryagin 对偶 $\widehat{F}$ 的拓扑群同构。在 $F$ 上存在唯一的**自对偶加法 Haar 测度**（self-dual Haar measure）$\mathrm{d} x$，使得对 Bruhat–Schwartz 空间 $\mathcal{S}(F)$（当 $F$ 阿基米德时为通常 Schwartz 速降函数空间；当 $F$ 非阿基米德时为紧支局部常值函数空间 $C_c^\infty(F)$）中的函数，定义**局部 Fourier 变换**（local Fourier transform）
 
@@ -221,7 +221,7 @@ $$
 
 ## 10.2 局部类域论、Brauer 群不变量与 Lubin–Tate 理论
 
-本节转向非阿基米德局部域 $K$（剩余域 $\kappa_K = {\mathbb{F}}_q$，$q = p^r$，一致化元 $\varpi$），借助群上同调（卷四·第 6 章）与 Brauer 群（卷四·第 4 章）证明局部类域论，并用 Lubin–Tate 形式群给出最大阿贝尔扩张 $K^{\mathrm{ab}}$ 的显式生成元。记 $\widehat{H}^r(G, M)$（$r \in {\mathbb{Z}}$）为有限群 $G$ 作用于模 $M$ 上的**Tate 上同调群**（Tate cohomology group），满足 $\widehat{H}^r = H^r$（$r \ge 1$），$\widehat{H}^0(G, M) = M^G/\operatorname{N}_G(M)$，$\widehat{H}^{-1}(G, M) = {}_{\operatorname{N}}M/I_G M$，且 $\widehat{H}^{-2}(G, {\mathbb{Z}}) \cong H_1(G, {\mathbb{Z}}) \cong G^{\mathrm{ab}}$。回忆卷四·第 4 章：对有限 Galois 扩张 $L/K$（$G = \operatorname{Gal}(L/K)$），由交叉积构造，相对 Brauer 群典范同构于 $\operatorname{Br}(L/K) \cong H^2(G, L^\times)$；取直极限得 $\operatorname{Br}(K) \cong H^2(\operatorname{Gal}(K^{\mathrm{sep}}/K), (K^{\mathrm{sep}})^\times)$。
+本节转向非阿基米德局部域 $K$（剩余域 $\kappa_K = {\mathbb{F}}_q$，$q = p^r$，一致化元 $\varpi$），借助群上同调（卷四第 6 章）与 Brauer 群（卷四第 4 章）证明局部类域论，并用 Lubin–Tate 形式群给出最大阿贝尔扩张 $K^{\mathrm{ab}}$ 的显式生成元。记 $\widehat{H}^r(G, M)$（$r \in {\mathbb{Z}}$）为有限群 $G$ 作用于模 $M$ 上的**Tate 上同调群**（Tate cohomology group），满足 $\widehat{H}^r = H^r$（$r \ge 1$），$\widehat{H}^0(G, M) = M^G/\operatorname{N}_G(M)$，$\widehat{H}^{-1}(G, M) = {}_{\operatorname{N}}M/I_G M$，且 $\widehat{H}^{-2}(G, {\mathbb{Z}}) \cong H_1(G, {\mathbb{Z}}) \cong G^{\mathrm{ab}}$。回忆卷四第 4 章：对有限 Galois 扩张 $L/K$（$G = \operatorname{Gal}(L/K)$），由交叉积构造，相对 Brauer 群典范同构于 $\operatorname{Br}(L/K) \cong H^2(G, L^\times)$；取直极限得 $\operatorname{Br}(K) \cong H^2(\operatorname{Gal}(K^{\mathrm{sep}}/K), (K^{\mathrm{sep}})^\times)$。
 
 > [!IMPORTANT] 命题 10.6（非分歧扩张的单位上同调与局部 Brauer 不变量）
 > 设 $L/K$ 为非阿基米德局部域的有限非分歧扩张，次数为 $n$，Galois 群 $G = \operatorname{Gal}(L/K) = \langle \operatorname{Frob}_{L/K} \rangle$ 为循环群。
@@ -236,7 +236,7 @@ $$
 >
 >     取遍所有有限非分歧扩张得同构 $\operatorname{inv}_K : \operatorname{Br}(K^{\mathrm{un}}/K) \xrightarrow{\sim} {\mathbb{Q}}/{\mathbb{Z}}$。进而任意中心单 $K$-代数均在某个非分歧扩张上分裂，故**局部 Hasse 不变量**（local Hasse invariant）给出同构 $\operatorname{inv}_K : \operatorname{Br}(K) \xrightarrow{\sim} {\mathbb{Q}}/{\mathbb{Z}}$（而阿基米德情形为 $\operatorname{inv}_{\mathbb{R}} : \operatorname{Br}({\mathbb{R}}) \xrightarrow{\sim} \frac{1}{2}{\mathbb{Z}}/{\mathbb{Z}}$ 与 $\operatorname{Br}({\mathbb{C}}) = 0$）。
 
-**证明.** (1) 因 $L/K$ 非分歧，可取 $K$ 的一致化元 $\varpi$ 同时作 $L$ 的一致化元，故 $L^\times \cong {\mathcal{O}}_L^\times \times \varpi^{\mathbb{Z}} \cong {\mathcal{O}}_L^\times \times {\mathbb{Z}}$ 作为 $G$-模（$G$ 平凡作用于 ${\mathbb{Z}}$）。由 Hilbert 定理 90（卷四·第 6 章），$H^1(G, L^\times) = 0$，故其直和项 $H^1(G, {\mathcal{O}}_L^\times) = 0$。因 $G$ 循环，Tate 上同调周期为 $2$，只须再证 $\widehat{H}^0(G, {\mathcal{O}}_L^\times) = 0$，即 $\operatorname{N}_{L/K}({\mathcal{O}}_L^\times) = {\mathcal{O}}_K^\times$。考察高阶单位群滤过 $U_L^{(m)} \coloneqq 1 + \varpi^m {\mathcal{O}}_L$（$m \ge 1$）：
+**证明.** (1) 因 $L/K$ 非分歧，可取 $K$ 的一致化元 $\varpi$ 同时作 $L$ 的一致化元，故 $L^\times \cong {\mathcal{O}}_L^\times \times \varpi^{\mathbb{Z}} \cong {\mathcal{O}}_L^\times \times {\mathbb{Z}}$ 作为 $G$-模（$G$ 平凡作用于 ${\mathbb{Z}}$）。由 Hilbert 定理 90（卷四第 6 章），$H^1(G, L^\times) = 0$，故其直和项 $H^1(G, {\mathcal{O}}_L^\times) = 0$。因 $G$ 循环，Tate 上同调周期为 $2$，只须再证 $\widehat{H}^0(G, {\mathcal{O}}_L^\times) = 0$，即 $\operatorname{N}_{L/K}({\mathcal{O}}_L^\times) = {\mathcal{O}}_K^\times$。考察高阶单位群滤过 $U_L^{(m)} \coloneqq 1 + \varpi^m {\mathcal{O}}_L$（$m \ge 1$）：
 
 - ${\mathcal{O}}_L^\times / U_L^{(1)} \cong \kappa_L^\times$，且有限域扩张 $\kappa_L/\kappa_K$ 的范数 $\kappa_L^\times \to \kappa_K^\times$ 为满射（因 $|\kappa_L^\times| = q^n - 1$ 且范数为 $x \mapsto x^{(q^n-1)/(q-1)}$）；
 - 对 $m \ge 1$，映射 $1 + a\varpi^m \mapsto \bar{a}$ 给出 $G$-模同构 $U_L^{(m)}/U_L^{(m+1)} \cong \kappa_L^+$，而范数在商上诱导迹映射 $\operatorname{Tr}_{\kappa_L/\kappa_K} : \kappa_L \to \kappa_K$，因有限域可分故迹映射亦为满射。
@@ -265,7 +265,7 @@ $$
 > G^{\mathrm{ab}} \cong \widehat{H}^{-2}(G, {\mathbb{Z}}) \xrightarrow[\sim]{\ \cup\, u\ } \widehat{H}^0(G, M) = M^G/\operatorname{N}_G(M). \tag{10.6}
 > $$
 
-**证明要点.** 核心方法是维度平移（dimension shifting）与上同调平凡性判准（卷四·第 6 章）：先取代表 $u \in H^2(G, M)$ 的正规化 $2$-上循环 $f : G \times G \to M$，构造分裂扩张 $G$-模 $M(f) \coloneqq M \oplus \bigoplus_{\sigma \neq 1} {\mathbb{Z}} x_\sigma$，令群作用由 $\sigma x_\tau = x_{\sigma\tau} - x_\sigma + f(\sigma, \tau)$ 定义，从而得到短正合列 $0 \to M \to M(f) \to I_G \to 0$（其中 $I_G = \ker({\mathbb{Z}}[G] \to {\mathbb{Z}})$ 为增广理想）。在长正合列中，连接同态 $\delta : H^1(H, I_G) \cong H^2(H, {\mathbb{Z}}) \to H^2(H, M)$ 恰好对应与 $\operatorname{Res}^G_H(u)$ 的杯积。假设 (1)–(2) 表明对每个子群 $H \le G$，都有 $H^1(H, M(f)) = 0$ 且 $H^2(H, M(f)) = 0$。由 Tate 的上同调平凡性准则（若有限群 $G$ 的模 $C$ 对所有 $p$-Sylow 子群 $H$ 在相邻两阶满足 $\widehat{H}^q(H, C) = \widehat{H}^{q+1}(H, C) = 0$，则对一切 $r \in {\mathbb{Z}}$ 有 $\widehat{H}^r(H, C) = 0$），$M(f)$ 是上同调平凡模。于是在短正合列 $0 \to M \to M(f) \to I_G \to 0$ 与 $0 \to I_G \to {\mathbb{Z}}[G] \to {\mathbb{Z}} \to 0$ 引发的长正合列中，两次连接同态皆为同构，合成即给出 $\widehat{H}^r(G, {\mathbb{Z}}) \xrightarrow{\sim} \widehat{H}^{r+1}(G, I_G) \xrightarrow{\sim} \widehat{H}^{r+2}(G, M)$，恰好等于与 $u$ 的杯积。 $\blacksquare$
+**证明要点.** 核心方法是维度平移（dimension shifting）与上同调平凡性判准（卷四第 6 章）：先取代表 $u \in H^2(G, M)$ 的正规化 $2$-上循环 $f : G \times G \to M$，构造分裂扩张 $G$-模 $M(f) \coloneqq M \oplus \bigoplus_{\sigma \neq 1} {\mathbb{Z}} x_\sigma$，令群作用由 $\sigma x_\tau = x_{\sigma\tau} - x_\sigma + f(\sigma, \tau)$ 定义，从而得到短正合列 $0 \to M \to M(f) \to I_G \to 0$（其中 $I_G = \ker({\mathbb{Z}}[G] \to {\mathbb{Z}})$ 为增广理想）。在长正合列中，连接同态 $\delta : H^1(H, I_G) \cong H^2(H, {\mathbb{Z}}) \to H^2(H, M)$ 恰好对应与 $\operatorname{Res}^G_H(u)$ 的杯积。假设 (1)–(2) 表明对每个子群 $H \le G$，都有 $H^1(H, M(f)) = 0$ 且 $H^2(H, M(f)) = 0$。由 Tate 的上同调平凡性准则（若有限群 $G$ 的模 $C$ 对所有 $p$-Sylow 子群 $H$ 在相邻两阶满足 $\widehat{H}^q(H, C) = \widehat{H}^{q+1}(H, C) = 0$，则对一切 $r \in {\mathbb{Z}}$ 有 $\widehat{H}^r(H, C) = 0$），$M(f)$ 是上同调平凡模。于是在短正合列 $0 \to M \to M(f) \to I_G \to 0$ 与 $0 \to I_G \to {\mathbb{Z}}[G] \to {\mathbb{Z}} \to 0$ 引发的长正合列中，两次连接同态皆为同构，合成即给出 $\widehat{H}^r(G, {\mathbb{Z}}) \xrightarrow{\sim} \widehat{H}^{r+1}(G, I_G) \xrightarrow{\sim} \widehat{H}^{r+2}(G, M)$，恰好等于与 $u$ 的杯积。 $\blacksquare$
 
 > [!IMPORTANT] 定理 10.8（局部类域论主定理与局部存在定理）
 > 设 $K$ 为非阿基米德局部域。
@@ -344,7 +344,7 @@ $$
 
 **证明.** (1) 选取包含 $M_K^\infty$、全部在 $L/K$ 中分歧的位且充分大的有限位集 $S \subset M_K$，使得 $S$ 上方的位集 $S_L \subset M_L$ 生成理想类群 $\operatorname{Cl}(L)$。置 $S$-Idèle 群 $\mathbb{I}_{L, S} \coloneqq \prod_{w \in S_L} L_w^\times \times \prod_{w \notin S_L} {\mathcal{O}}_w^\times$ 与 $S$-单位群 $L_S^\times \coloneqq L^\times \cap \mathbb{I}_{L, S}$。由 $S_L$ 生成 $\operatorname{Cl}(L)$ 可得 $\mathbb{I}_L = L^\times \mathbb{I}_{L, S}$，故有 $G$-模同构 $C_L = \mathbb{I}_L/L^\times \cong \mathbb{I}_{L, S}/L_S^\times$，从而 $h(C_L) = h(\mathbb{I}_{L, S})/h(L_S^\times)$。分别计算分子与分母：
 
-- *分子 $h(\mathbb{I}_{L, S})$*：对每个 $v \in M_K$，任选上方一个位 $w \mid v$ 并记分解群 $D_w = \operatorname{Gal}(L_w/K_v)$，则 $\prod_{w' \mid v} L_{w'}^\times \cong \operatorname{Ind}_{D_w}^G L_w^\times$。由 Shapiro 引理（卷四·第 6 章），对 $v \notin S$（非分歧）由命题 10.6(1) 有 $\widehat{H}^r(D_w, {\mathcal{O}}_w^\times) = 0$，故所有 $v \notin S$ 的分量上同调为零；对 $v \in S$，由局部类域论（或局部 Herbrand 商，实/复情形直接验算）有 $h_{D_w}(L_w^\times) = |D_w| = [L_w : K_v]$。由此
+- *分子 $h(\mathbb{I}_{L, S})$*：对每个 $v \in M_K$，任选上方一个位 $w \mid v$ 并记分解群 $D_w = \operatorname{Gal}(L_w/K_v)$，则 $\prod_{w' \mid v} L_{w'}^\times \cong \operatorname{Ind}_{D_w}^G L_w^\times$。由 Shapiro 引理（卷四第 6 章），对 $v \notin S$（非分歧）由命题 10.6(1) 有 $\widehat{H}^r(D_w, {\mathcal{O}}_w^\times) = 0$，故所有 $v \notin S$ 的分量上同调为零；对 $v \in S$，由局部类域论（或局部 Herbrand 商，实/复情形直接验算）有 $h_{D_w}(L_w^\times) = |D_w| = [L_w : K_v]$。由此
 
 $$
 h(\mathbb{I}_{L, S}) = \prod_{v \in S} [L_w : K_v].
@@ -455,7 +455,7 @@ $$
 > \delta(T_C) \coloneqq \lim_{s \to 1^+} \frac{\sum_{{\mathfrak{p}} \in T_C} \operatorname{N}({\mathfrak{p}})^{-s}}{\ln\frac{1}{s-1}} = \frac{|C|}{|G|}. \tag{10.9}
 > $$
 
-**证明.** (1) Brauer 诱导定理属于有限群特征标理论（卷四·第 3 章），其由 $p$-初等子群的诱导刻画；将其代入 Artin 形式论的诱导不变性 $L(s, \operatorname{Ind}_H^G \psi) = L(s, \psi)$，并用 Artin 互反律将每个 $1$ 维因子 $L(s, \psi_i)$ 识别为中间域 $L^{H_i}$ 上的 Hecke $L$-函数，由定理 10.5(3) 立得全平面亚纯延拓与函数方程。
+**证明.** (1) Brauer 诱导定理属于有限群特征标理论（卷四第 3 章），其由 $p$-初等子群的诱导刻画；将其代入 Artin 形式论的诱导不变性 $L(s, \operatorname{Ind}_H^G \psi) = L(s, \psi)$，并用 Artin 互反律将每个 $1$ 维因子 $L(s, \psi_i)$ 识别为中间域 $L^{H_i}$ 上的 Hecke $L$-函数，由定理 10.5(3) 立得全平面亚纯延拓与函数方程。
 
   (2) **第一步（阿贝尔情形）**：先设 $G$ 为阿贝尔群。由于正则表示分解给出 $\zeta_L(s) = \prod_{\chi \in \widehat{G}} L(s, \chi)$，而由定理 10.5(3)，$\zeta_L(s)$ 与 $\zeta_K(s) = L(s, \mathbf{1})$ 在 $s = 1$ 处均恰好有单极点，且每个非平凡 $1$ 维特征 $\chi \neq \mathbf{1}$ 对应的 Hecke $L$-函数 $L(s, \chi)$ 在 $s = 1$ 处全纯。若存在某个 $\chi_0 \neq \mathbf{1}$ 使 $L(1, \chi_0) = 0$，则该零点将抵消 $\zeta_K(s)$ 在 $s = 1$ 的极点，导致 $\zeta_L(s)$ 在 $s = 1$ 全纯，与 $\zeta_L(s)$ 在 $s = 1$ 有极点矛盾。故对一切 $\chi \neq \mathbf{1}$ 必有 $L(1, \chi) \neq 0$。取对数得当 $s \to 1^+$ 时：
 
@@ -514,7 +514,7 @@ $$
 > 2. **混淆 Hilbert 类域与窄 Hilbert 类域**：Hilbert 类域要求在*所有*位（包括实位）均不分歧，对应普通理想类群 $\operatorname{Cl}(K)$；若允许实位分歧为复位（即取模 ${\mathfrak{m}} = \prod_{v \text{ 实}} v$），得到的**窄 Hilbert 类域**（narrow Hilbert class field）对应窄类群 $\operatorname{Cl}^+(K)$。例如 $K = {\mathbb{Q}}(\sqrt{3})$ 的类数 $h_K = 1$（基本单位 $2+\sqrt{3}$ 范数为 $+1$），故其 Hilbert 类域就是 $K$ 本身；但窄类数 $h_K^+ = 2$，其窄 Hilbert 类域为 ${\mathbb{Q}}(\sqrt{3}, i) = {\mathbb{Q}}(\zeta_{12})$，在所有有限素理想不分歧却在两个实位分歧。
 > 3. **误将非阿贝尔素数分裂归结为模 $m$ 同余条件**：在阿贝尔扩张中，Artin 互反律表明素数分裂完全由模导子 $m$ 的同余类决定（如二次与分圆扩张）；但在例 10.17 的非阿贝尔 $S_3$ 扩张 ${\mathbb{Q}}(\sqrt[3]{2}, \omega)/{\mathbb{Q}}$ 中，$p \equiv 1 \pmod 3$ 能否使 $2$ 为模 $p$ 立方并非任何整数模 $m$ 的同余条件，而是等价于 $p = a^2 + 27b^2$（需上升至 ${\mathbb{Q}}(\omega)$ 上应用三次互反律或借助权 $1$ 模形式刻画）。
 
-## 10.4 算法镜像与跨卷贯通
+## 10.4 算法实现与跨卷贯通
 
 以下自包含 Python 脚本同时检验例 10.15 中 ${\mathbb{Q}}(\sqrt{-23})$ 的 Hilbert 类域素理想分裂与主性对应，以及例 10.17 中非阿贝尔 $S_3$ 扩张的 Chebotarev 密度统计。
 
@@ -603,7 +603,7 @@ assert abs(f_3 - 1.0 / 3.0) < 0.005
 ```
 
 > [!NOTE] 多维视角与跨卷贯通：调和分析、群上同调与算术几何桥梁
-> 1. **跨卷基础调用**：Tate 论文建立在卷三·第 9 章的局部紧阿贝尔群 Pontryagin 对偶与 Fourier 分析之上；局部与整体类域论直接调用卷四·第 4 章的中心单代数与 Brauer 群、卷四·第 6 章的 Tate 群上同调与 Shapiro 引理，以及卷四·第 8 章的无限 Galois 理论与 Kummer 理论，完整补齐了本卷第 1 章留下的核心证明主干，并与第 8 章的 Hilbert 符号和 Hasse–Minkowski 定理（对应 ABHN 正合列的 $2$-挠部分）无缝衔接。
+> 1. **跨卷基础调用**：Tate 论文建立在卷三第 9 章的局部紧阿贝尔群 Pontryagin 对偶与 Fourier 分析之上；局部与整体类域论直接调用卷四第 4 章的中心单代数与 Brauer 群、卷四第 6 章的 Tate 群上同调与 Shapiro 引理，以及卷四第 8 章的无限 Galois 理论与 Kummer 理论，完整补齐了本卷第 1 章留下的核心证明主干，并与第 8 章的 Hilbert 符号和 Hasse–Minkowski 定理（对应 ABHN 正合列的 $2$-挠部分）无缝衔接。
 > 2. **通往解析与自守前沿**：Tate 论文的局部 $\gamma/\varepsilon$-因子与整体 Poisson 拆分是第 11 章 Dirichlet $L$-函数解析理论与第 13 章 $\mathrm{GL}_n$ 自守表示及迹公式的 $\mathrm{GL}_1$ 原型；Lubin–Tate 形式群与 Iwasawa 分圆塔则是第 15 章 Iwasawa 理论、复乘椭圆曲线及第 16 章 $p$-进 Hodge 理论的直接起点。
 > 3. **通往第 19 章算术张量几何**：本章建立的 Adèle 环乘积测度、局部–整体比较及乘积公式将在第 19 章算术张量几何（ATG）的 Adèle 比较与高度/Hodge 滤过框架中作为基本算术语言反复出现。
 

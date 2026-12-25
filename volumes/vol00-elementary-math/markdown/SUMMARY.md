@@ -32,7 +32,7 @@
 
 - [附录 A 核心术语中英对照速查表](./app-a-glossary.md)
 - [附录 B 参考读物定位与主卷衔接表](./app-b-reading-guide.md)
-- [名词索引（英中对照）](./app-d-index.md)
+- [名词索引](./app-d-index.md)
 
 ## 独立配套册
 

@@ -247,7 +247,7 @@ H\aa{}stad 切换引理本质上属于自然证明（随机函数在随机限制
 \[
   M_f = \sum_{\ell\in\mathcal{L}_1} \mathbf{1}_{A_\ell}\,\mathbf{1}_{B_\ell}^\top.
 \]
-每个外积 $\mathbf{1}_{A_\ell}\mathbf{1}_{B_\ell}^\top$ 的秩恒为 $1$（见卷四·第~1 章），由矩阵秩的次可加性立得 $\mathrm{rank}_{\F}(M_f)\le |\mathcal{L}_1|\le 2^{D(f)}$，取对数即得 \eqref{eq:ch13-log-rank}。（注：将矩阵改为 $\pm 1$ 相位阵 $H_{x,y}=(-1)^{f(x,y)}$ 时，同理有 $\mathrm{rank}_{\F}(H)\le 2^{D(f)}$。）
+每个外积 $\mathbf{1}_{A_\ell}\mathbf{1}_{B_\ell}^\top$ 的秩恒为 $1$（见卷四第~1 章），由矩阵秩的次可加性立得 $\mathrm{rank}_{\F}(M_f)\le |\mathcal{L}_1|\le 2^{D(f)}$，取对数即得 \eqref{eq:ch13-log-rank}。（注：将矩阵改为 $\pm 1$ 相位阵 $H_{x,y}=(-1)^{f(x,y)}$ 时，同理有 $\mathrm{rank}_{\F}(H)\le 2^{D(f)}$。）
 \end{proof}
 
 由此直接得出：等值函数 $\mathrm{EQ}_n(x,y)\coloneqq\mathbf{1}_{x=y}$ 的矩阵是 $2^n$ 阶单位阵 $I_{2^n}$，秩为 $2^n$，故 $D(\mathrm{EQ}_n)\ge n$；模 $2$ 内积 $\mathrm{IP}_n(x,y)\coloneqq\langle x,y\rangle\bmod 2$ 的相位矩阵为 $2^n$ 阶 Hadamard 阵 $H_n$，满足 $H_n H_n^\top = 2^n I_{2^n}$，满秩 $2^n$，故 $D(\mathrm{IP}_n)\ge n$。相比之下，只要允许公开随机性与任意小的错误率，$\mathrm{EQ}_n$ 的通信复杂度便从线性 $n$ 位降至常数。
@@ -445,7 +445,7 @@ $\mathsf{W}[1]$ 与 $\mathsf{W}[2]$ 在参数化复杂度中的地位恰如 $\cN
 \end{pitfall}
 
 % ----------------------------------------------------------------------------
-\section{算法镜像：Python 切换引理化简、通信矩阵秩与树宽 \texorpdfstring{$\FPT$}{FPT} 动态规划}\label{sec:ch13-code-mirror}
+\section{算法实现：Python 切换引理化简、通信矩阵秩与树宽 \texorpdfstring{$\FPT$}{FPT} 动态规划}\label{sec:ch13-code-mirror}
 % ----------------------------------------------------------------------------
 
 本节用 Python 与 NumPy（固定随机种子 \texttt{2026}）在同一脚本中完成本章三大下界与算法主题的实证检验：
@@ -687,7 +687,7 @@ Nice TW-DP MIS (n=10, w=2): dp=4, brute=4
 \begin{masterbox}[多维视角与跨卷贯通：从线性代数、信息熵到现代密码与代数下界]
 本章揭示了“下界方法”与“算法构造”的深刻互偶：
 \begin{enumerate}
-  \item \textbf{线性代数与编码论接口}：定理~\ref{thm:ch13-log-rank} 将通信协议的组合剖分译为卷四·第~1 章的秩-$1$ 矩阵分解；例~\ref{ex:ch13-hamming-rank}(1) 的容错单向查表协议直接对接第~17 章的 Hamming 完美码（球装填纠错码）。
+  \item \textbf{线性代数与编码论接口}：定理~\ref{thm:ch13-log-rank} 将通信协议的组合剖分译为卷四第~1 章的秩-$1$ 矩阵分解；例~\ref{ex:ch13-hamming-rank}(1) 的容错单向查表协议直接对接第~17 章的 Hamming 完美码（球装填纠错码）。
   \item \textbf{布尔谱分析与代数电路接口}：第~5 章的布尔 Fourier 分析把 H\aa{}stad 切换引理转化为 $\AC^0$ 函数的低阶谱集中性（LMN 定理）；第~13 章将把本章布尔电路拓展为有限域上的算术电路（$\cVP$ 与 $\cVNP$），直面行列式与积和式的分离。
   \item \textbf{密码学与随机交互接口}：定理~\ref{thm:ch13-natural-proofs} 说明下界障碍本身源于第~19、20 章的伪随机函数困难性；第~14 章的交互证明与局部核查（PCP）则通过公开随机性将不可压缩性转化为可高效检验的证明。
 \end{enumerate}

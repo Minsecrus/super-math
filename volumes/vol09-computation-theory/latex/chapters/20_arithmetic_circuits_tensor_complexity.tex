@@ -7,8 +7,8 @@
 \begin{intuition}[代数计算模型中的电路规模、张量秩与积和式分离]
   第~13 章建立了 Valiant 代数复杂度类 $\cVP_{\F}$、$\cVNP_{\F}$ 以及行列式 $\det_n$ 与积和式 $\perm_n$ 的代数定位。本章将代数复杂性推进至三个核心层面：
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{算术电路结构与偏导下界}：Baur--Strassen 梯度定理表明全部一阶偏导可与原多项式以常数倍规模同步计算（呼应卷十·第~1 章反向模式自动微分），从而立刻导出 $\sum_{i=1}^n x_i^d$ 的 $\Omega(n\log d)$ 下界；Valiant--Skyum--Berkowitz--Rackoff（VSBR）深度约化定理则说明任意低次电路都可压缩为 $O(\log d\log(sd))$ 深度，进而引出（移位）偏导矩阵秩下界。
-    \item \textbf{张量秩、边界秩与矩阵乘法指数 $\omega$}：Strassen 分解以 $7$ 次乘法实现 $2\times 2$ 矩阵乘积（$\omega \le \log_2 7$）；允许极限逼近产生的 Bini 边界秩严格低于普通秩（如 $W$-张量），配合 Sch\"onhage 渐近和定理、Coppersmith--Winograd 激光法及渐近谱工具（衔接卷六·第~17--18 章），共同推进并界定 $\omega$ 的改进瓶颈。
+    \item \textbf{算术电路结构与偏导下界}：Baur--Strassen 梯度定理表明全部一阶偏导可与原多项式以常数倍规模同步计算（呼应卷十第~1 章反向模式自动微分），从而立刻导出 $\sum_{i=1}^n x_i^d$ 的 $\Omega(n\log d)$ 下界；Valiant--Skyum--Berkowitz--Rackoff（VSBR）深度约化定理则说明任意低次电路都可压缩为 $O(\log d\log(sd))$ 深度，进而引出（移位）偏导矩阵秩下界。
+    \item \textbf{张量秩、边界秩与矩阵乘法指数 $\omega$}：Strassen 分解以 $7$ 次乘法实现 $2\times 2$ 矩阵乘积（$\omega \le \log_2 7$）；允许极限逼近产生的 Bini 边界秩严格低于普通秩（如 $W$-张量），配合 Sch\"onhage 渐近和定理、Coppersmith--Winograd 激光法及渐近谱工具（衔接卷六第~17--18 章），共同推进并界定 $\omega$ 的改进瓶颈。
     \item \textbf{$\cVP$ vs $\cVNP$ 分离障碍与欧氏张量网络二分论证}：先完整证明 Mignon--Ressayre 二次行列式复杂度下界 $\mathrm{dc}(\perm_n) \ge n^2/2$，概述代数自然证明与几何复杂度理论（GCT）障碍；随后展开基于“欧氏严格缩短”的二分分离架构——无严格缩短时由扩图平衡割与枢纽偏移直接给出超多项式边界电路下界 $\exp(\Omega((\log n)^{5/4}))$，存在严格缩短时经重放引理与边界求值引理归约为拉伸下界定理。
   \end{itemize}
 \end{intuition}
@@ -30,7 +30,7 @@
 \end{theorem}
 
 \begin{proof}
-对电路内部门数 $s$ 作归纳（实质即反向模式自动微分，回调卷十·第~1 章）。当 $s=0$（$\Phi$ 仅含输入叶节点）时，各偏导为 $0$ 或 $1$，结论平凡。
+对电路内部门数 $s$ 作归纳（实质即反向模式自动微分，回调卷十第~1 章）。当 $s=0$（$\Phi$ 仅含输入叶节点）时，各偏导为 $0$ 或 $1$，结论平凡。
 
 设 $s \ge 1$，取电路中最深（距输出最远）的内部门 $v$，其两个子门 $u, w$ 必均为叶节点（变元或域常数）。删去进入 $v$ 的两条边并将 $v$ 改标为新变元 $y$，得到仅含 $s-1$ 个内部门的电路 $\Phi_{v=y}$，其输出记为 $f_{v=y}(x_1,\dots,x_n, y)$。由归纳假设，存在规模至多 $5(s-1)$ 的电路 $\Psi'$，同时计算
 \[
@@ -200,7 +200,7 @@
 \[
   \mathrm{CW}_q \coloneqq \sum_{i=1}^q \bigl(e_0\otimes e_i\otimes e_i + e_i\otimes e_0\otimes e_i + e_i\otimes e_i\otimes e_0\bigr) + e_0\otimes e_0\otimes e_{q+1} + e_0\otimes e_{q+1}\otimes e_0 + e_{q+1}\otimes e_0\otimes e_0.
 \]
-其边界秩满足极紧的界 $\underline{R}(\mathrm{CW}_q) \le q + 2$（利用 $\varepsilon$-退化在单次展开中同时产生前 $3q$ 项与后 $3$ 项）。\term{激光法}（Laser Method）对高阶幂 $\mathrm{CW}_q^{\boxtimes N}$ 按指标组划分块，再用零化（zeroing out）将无冲突的块保留为大直和 $\bigoplus \langle l_i, m_i, n_i\rangle$，最后输入定理~\ref{thm:ch20ac-schonhage} 导出 $\omega$ 上界（由此依次得到 $\omega < 2.376$、$\omega < 2.373$ 与近年通过非对称激光优化逼近的 $\omega < 2.3716$）。从更抽象的视角，Strassen 渐近谱（详见卷六·第~17--18 章）将寻找 $\omega$ 转化为在保持直和、直积、退化序与规范化的谱泛函空间上极小化 $\langle 2,2,2\rangle$ 的值（结合量子泛函与欧氏凸包平均宽度定价）；而对于单纯沿用 $\mathrm{CW}_q$ 及其幂次激光法的路线，已证明存在内在\textbf{激光法障碍}——在现有对称/非对称分析框架内无论如何提升幂次 $N$，均无法将 $\omega$ 压至 $2$（例如 $q=5$ 情形下该障碍下界严格高于 $2.30$），因此逼近 $\omega = 2$ 必须引入新的基础张量族或更强组合结构。
+其边界秩满足极紧的界 $\underline{R}(\mathrm{CW}_q) \le q + 2$（利用 $\varepsilon$-退化在单次展开中同时产生前 $3q$ 项与后 $3$ 项）。\term{激光法}（Laser Method）对高阶幂 $\mathrm{CW}_q^{\boxtimes N}$ 按指标组划分块，再用零化（zeroing out）将无冲突的块保留为大直和 $\bigoplus \langle l_i, m_i, n_i\rangle$，最后输入定理~\ref{thm:ch20ac-schonhage} 导出 $\omega$ 上界（由此依次得到 $\omega < 2.376$、$\omega < 2.373$ 与近年通过非对称激光优化逼近的 $\omega < 2.3716$）。从更抽象的视角，Strassen 渐近谱（详见卷六第~17--18 章）将寻找 $\omega$ 转化为在保持直和、直积、退化序与规范化的谱泛函空间上极小化 $\langle 2,2,2\rangle$ 的值（结合量子泛函与欧氏凸包平均宽度定价）；而对于单纯沿用 $\mathrm{CW}_q$ 及其幂次激光法的路线，已证明存在内在\textbf{激光法障碍}——在现有对称/非对称分析框架内无论如何提升幂次 $N$，均无法将 $\omega$ 压至 $2$（例如 $q=5$ 情形下该障碍下界严格高于 $2.30$），因此逼近 $\omega = 2$ 必须引入新的基础张量族或更强组合结构。
 
 % ============================================================================
 \section{\texorpdfstring{$\cVP$}{VP} 与 \texorpdfstring{$\cVNP$}{VNP} 分离：经典障碍与欧氏张量网络二分论证}\label{sec:ch20ac-vpvnp}
@@ -240,7 +240,7 @@
 超越二次下界面临两类著名的\textbf{分离障碍}：
 \begin{enumerate}
   \item \textbf{代数自然证明障碍}（Algebraic Natural Proofs）：若某个低次、可高效求值的多元方程（如基于偏导/移位偏导矩阵子式的秩测试）能杀死全部规模 $\poly(n)$ 的算术电路输出向量却对目标多项式非零，则该方程本身即构成针对系数向量的简洁电路，这与存在高效代数伪随机函数生成元相冲突。
-  \item \textbf{几何复杂度理论（GCT）与发生障碍否证}：GCT 将“$\perm_n$ 是否为 $\det_m$ 的边界投影”转化为 $\GL_{m^2}$-轨道闭包包含问题 $\overline{\GL_{m^2}\cdot (\ell^{m-n}\perm_n)} \stackrel{?}{\subseteq} \overline{\GL_{m^2}\cdot \det_m}$（回调卷四·第~3、15 章表示论）。原先寄望寻找仅在积和式坐标环出现而在行列式轨道闭包坐标环重数为 $0$ 的不可约表示——所谓单纯\term{发生障碍}（occurrence obstructions）——已被证明在一般 $m$ 下并不存在，故须转向重数差比较或非单纯轨道障碍方法。
+  \item \textbf{几何复杂度理论（GCT）与发生障碍否证}：GCT 将“$\perm_n$ 是否为 $\det_m$ 的边界投影”转化为 $\GL_{m^2}$-轨道闭包包含问题 $\overline{\GL_{m^2}\cdot (\ell^{m-n}\perm_n)} \stackrel{?}{\subseteq} \overline{\GL_{m^2}\cdot \det_m}$（回调卷四第~3、15 章表示论）。原先寄望寻找仅在积和式坐标环出现而在行列式轨道闭包坐标环重数为 $0$ 的不可约表示——所谓单纯\term{发生障碍}（occurrence obstructions）——已被证明在一般 $m$ 下并不存在，故须转向重数差比较或非单纯轨道障碍方法。
 \end{enumerate}
 
 \subsection{欧氏严格缩短二分架构与边界 \texorpdfstring{$\cVP \neq \cVNP$}{VP != VNP} 分离}
@@ -307,7 +307,7 @@
 \end{pitfall}
 
 % ============================================================================
-\section{算法镜像：Strassen / Laderman 分解、W-张量与移位偏导秩}\label{sec:ch20ac-code}
+\section{算法实现：Strassen / Laderman 分解、W-张量与移位偏导秩}\label{sec:ch20ac-code}
 % ============================================================================
 
 \begin{codemirror}[Python / NumPy：矩阵乘法分解、边界秩与 $\det_3$ vs $\perm_3$ 移位偏导]
@@ -445,9 +445,9 @@ for n in (3, 4):
 
 \begin{masterbox}[多维视角与跨卷贯通：算术电路、张量几何与分离路线]
   \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{反向传播即代数梯度}。定理~\ref{thm:ch20ac-baur-strassen} 与卷十·第~1 章反向模式自动微分同构；两者皆借链式法则从输出逆向累积伴随量，以常数倍开销同步输出全部一阶偏导。
-    \item \textbf{张量几何与渐近谱}。边界秩 $\underline{R}(T)$ 与 Sch\"onhage 渐近和不等式是卷六·第~17--18 章 Strassen 渐近谱与欧氏张量几何的直接上游；严格缩短概念则把欧氏平均宽度定价直接嫁接到计算复杂性对角化。
-    \item \textbf{与第~13 章和表示论的对接}。本卷第~13 章建立了 $\cVP/\cVNP$ 定义与 Ryser/Schwartz--Zippel 引擎，本章将其推向低深度下界、矩阵乘法指数 $\omega$、GCT 轨道闭包（联动卷四·第~3、15 章）与全特征边界分离。
+    \item \textbf{反向传播即代数梯度}。定理~\ref{thm:ch20ac-baur-strassen} 与卷十第~1 章反向模式自动微分同构；两者皆借链式法则从输出逆向累积伴随量，以常数倍开销同步输出全部一阶偏导。
+    \item \textbf{张量几何与渐近谱}。边界秩 $\underline{R}(T)$ 与 Sch\"onhage 渐近和不等式是卷六第~17--18 章 Strassen 渐近谱与欧氏张量几何的直接上游；严格缩短概念则把欧氏平均宽度定价直接嫁接到计算复杂性对角化。
+    \item \textbf{与第~13 章和表示论的对接}。本卷第~13 章建立了 $\cVP/\cVNP$ 定义与 Ryser/Schwartz--Zippel 引擎，本章将其推向低深度下界、矩阵乘法指数 $\omega$、GCT 轨道闭包（联动卷四第~3、15 章）与全特征边界分离。
   \end{itemize}
 \end{masterbox}
 

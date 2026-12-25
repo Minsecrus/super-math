@@ -29,7 +29,7 @@ $$
 X(t; x_0) = x_0 + f'\bigl(u_0(x_0)\bigr)\, t, \qquad u\bigl(X(t; x_0), t\bigr) = u_0(x_0). \tag{17.2}
 $$
 
-只要映射 $x_0 \mapsto X(t; x_0)$ 是微分同胚，即可隐式求得唯一 $C^1$ 解 $u(x, t) = u_0\bigl(x - f'(u(x,t)) t\bigr)$。然而，一旦波速较大的后方状态追上波速较小的前方状态，特征线必然相交，单值古典解不复存在。
+只要映射 $x_0 \mapsto X(t; x_0)$ 是微分同胚，即可隐式求得唯一 $C^1$ 解 $u(x, t) = u_0\bigl(x - f'(u(x,t)) t\bigr)$。然而一旦波速较大的后方状态追上波速较小的前方状态，特征线必然相交，单值古典解不复存在。
 
 > [!IMPORTANT] 定理 17.1（特征线相交与有限时间梯度爆破）
 > 设 $f \in C^2(\mathbb{R})$，$u_0 \in C^1_b(\mathbb{R})$，记特征速度斜率为 $a(x_0) \coloneqq \frac{\mathrm{d}}{\mathrm{d} x_0} f'\bigl(u_0(x_0)\bigr) = f''\bigl(u_0(x_0)\bigr) u_0'(x_0)$。令 $m \coloneqq \inf_{x_0 \in \mathbb{R}} a(x_0)$。
@@ -193,7 +193,7 @@ $$
 
   最后令 $t_1 \to 0^+$ 即证 (2)；令 $R \to \infty$ 即得全局 $L^1$ 压缩与唯一性。 $\blacksquare$
 
-> **注 17.6（直供卷十·第 8 章有限体积法（FVM））**：Kruzhkov 定理表明双曲守恒律的解算子是 $L^1$ 中的非线性压缩半群，这直接奠定了计算流体力学中**守恒型单调有限体积格式**（如 Godunov 与 Lax–Friedrichs 格式）的收敛性基石：只要离散通量单调且相容，数值解便自动满足离散熵不等式与 TVD（总变差不增）性质，在网格加密时强收敛于唯一 Kruzhkov 熵解。
+> **注 17.6（直供卷十第 8 章有限体积法（FVM））**：Kruzhkov 定理表明双曲守恒律的解算子是 $L^1$ 中的非线性压缩半群，这直接奠定了计算流体力学中**守恒型单调有限体积格式**（如 Godunov 与 Lax–Friedrichs 格式）的收敛性基石：只要离散通量单调且相容，数值解便自动满足离散熵不等式与 TVD（总变差不增）性质，在网格加密时强收敛于唯一 Kruzhkov 熵解。
 
 ## 17.2 Hamilton–Jacobi 方程与 Crandall–Lions 粘性解
 
@@ -322,7 +322,7 @@ $$
   (1) 若 $u - \varphi$ 在 $(x_0, t_0)$ 取局部极大值，则对任意固定速度 $v \in \mathbb{R}^n$ 及小 $h > 0$，取 $z = x_0 - h v$ 得 $\varphi(x_0, t_0) - \varphi(x_0 - h v, t_0 - h) \le u(x_0, t_0) - u(x_0 - h v, t_0 - h) \le h L(v)$。除以 $h$ 并令 $h \to 0^+$ 得 $\varphi_t(x_0, t_0) + v \cdot D\varphi(x_0, t_0) - L(v) \le 0$，对 $v \in \mathbb{R}^n$ 取上确界并利用凸共轭对合 $L^* = H$，即得 $\varphi_t + H(D\varphi) \le 0$。
   (2) 若 $u - \varphi$ 在 $(x_0, t_0)$ 取局部极小值，反证假设 $\varphi_t(x_0, t_0) + H(D\varphi(x_0, t_0)) = -\theta < 0$；由连续性在 $(x_0, t_0)$ 邻域内恒有 $\varphi_t + p \cdot v - L(v) \le -\theta/2$（$\forall v$），沿任意抵达 $(x_0, t_0)$ 的近最优轨迹 $\gamma$ 对 $\frac{\mathrm{d}}{\mathrm{d} s}\varphi(\gamma(s), s)$ 积分并与动态规划原理比较即导矛盾。故 $u$ 为粘性解；又由 $g \in \operatorname{Lip}(\mathbb{R}^n)$ 与动态规划原理易验 $u \in \operatorname{Lip}(\mathbb{R}^n \times [0, T]) \subset UC(\mathbb{R}^n \times [0, T])$，再由定理 17.9 即得唯一性。 $\blacksquare$
 
-此公式正是确定性最优控制值函数满足动态规划 HJB 方程的原型；在卷七·第 3 章引入布朗噪声后，它演化为二阶随机 HJB 方程，并直供卷十·第 14 章动态规划与最优控制数值方法。
+此公式正是确定性最优控制值函数满足动态规划 HJB 方程的原型；在卷七第 3 章引入布朗噪声后，它演化为二阶随机 HJB 方程，并直供卷十第 14 章动态规划与最优控制数值方法。
 
 ### 17.2.3 完全非线性椭圆粘性解与障碍自由边界问题
 
@@ -405,7 +405,7 @@ $$
 u \ge \psi, \qquad -\Delta u \ge 0, \qquad (u - \psi)\,\Delta u = 0 \qquad \text{于 } \Omega,
 $$
 
-亦可写作完全非线性方程 $\min(-\Delta u,\, u - \psi) = 0$。区域 $\Omega$ 由此自动分解为**重合集**（coincidence set）$\Lambda \coloneqq \{x \in \Omega \mid u(x) = \psi(x)\}$ 与调和**非重合集** $\Omega^+ \coloneqq \{x \in \Omega \mid u(x) > \psi(x)\}$（其上 $\Delta u = 0$），二者之间的未知交界面 $\Gamma \coloneqq \partial\Lambda \cap \Omega$ 称为**自由边界**（free boundary）。即使障碍 $\psi \in C^\infty$，由于 $\Delta u$ 跨过 $\Gamma$ 从 $0$ 跳跃至 $\Delta\psi$，解的最佳正则性严格封顶于 $u \in C^{1,1}_{\mathrm{loc}}(\Omega)$（跨界一阶导数连续即“光滑贴合条件” $\nabla u|_\Gamma = \nabla\psi|_\Gamma$）；而 Caffarelli 自由边界正则性理论证明在非退化正则点附近，$\Gamma$ 局部为 $C^{1,\alpha}$（当 $\psi$ 解析时甚至实解析）超曲面。障碍问题在随机分析中恰对应卷七·第 2 章最优停时与 Snell 包络的连续时间扩散模型（如美式期权定价）。
+亦可写作完全非线性方程 $\min(-\Delta u,\, u - \psi) = 0$。区域 $\Omega$ 由此自动分解为**重合集**（coincidence set）$\Lambda \coloneqq \{x \in \Omega \mid u(x) = \psi(x)\}$ 与调和**非重合集** $\Omega^+ \coloneqq \{x \in \Omega \mid u(x) > \psi(x)\}$（其上 $\Delta u = 0$），二者之间的未知交界面 $\Gamma \coloneqq \partial\Lambda \cap \Omega$ 称为**自由边界**（free boundary）。即使障碍 $\psi \in C^\infty$，由于 $\Delta u$ 跨过 $\Gamma$ 从 $0$ 跳跃至 $\Delta\psi$，解的最佳正则性严格封顶于 $u \in C^{1,1}_{\mathrm{loc}}(\Omega)$（跨界一阶导数连续即“光滑贴合条件” $\nabla u|_\Gamma = \nabla\psi|_\Gamma$）；而 Caffarelli 自由边界正则性理论证明在非退化正则点附近，$\Gamma$ 局部为 $C^{1,\alpha}$（当 $\psi$ 解析时甚至实解析）超曲面。障碍问题在随机分析中恰对应卷七第 2 章最优停时与 Snell 包络的连续时间扩散模型（如美式期权定价）。
 
 ## 17.3 色散 PDE（NLS / KdV）与 Navier–Stokes 弱解掠影
 
@@ -626,11 +626,11 @@ $$
 
 权函数 $\varphi$ 的强伪凸性恰好保证交换子 $[S_\tau, A_\tau]$ 在主阶上严格正定，从而提供 $\tau^3\|w\|_2^2 + \tau\|\nabla w\|_2^2$ 下界。一旦将 $q u$ 移至右端并取充分大的 $\tau$ 将 $\|q\|_\infty^2\|e^{\tau\varphi}u\|_2^2$ 吸收至左端 $\tau^3$ 项中，再配合沿权函数水平集 $\varphi = c$ 的截断，即可推出跨越水平集的局部唯一延拓与定量对数稳定性。
 
-## 17.4 数值镜像：守恒格式激波捕捉与分裂步长孤子 NLS
+## 17.4 数值实验：守恒格式激波捕捉与分裂步长孤子 NLS
 
 ——
 
-#### 数值与代码镜像：Python / NumPy：Burgers 守恒熵格式与 Split-Step Fourier 孤子仿真
+#### Python / NumPy：Burgers 守恒熵格式与 Split-Step Fourier 孤子仿真
 
 下方自包含脚本实现两项核心数值验证（高维自动微分与 GPU 加速版本可在 JAX 中直接替换数组后端）：(1) 对比 **Godunov 精确 Riemann 通量**与 **Lax–Friedrichs 通量**在无粘 Burgers 方程激波（$u_L=1, u_R=0$）与稀疏波（$u_L=0, u_R=1$）问题上相对精确 Kruzhkov 熵解的 $L^1$ 误差；(2) 用二阶 Strang **分裂步长 Fourier 法**（Split-Step Fourier）求解一维聚焦三次 NLS 精确孤子 $u(x, t) = \sqrt{2}\,\operatorname{sech}(x)\, e^{it}$，并监测离散质量 $M[u]$ 与哈密顿能量 $E[u]$ 的高精度守恒。
 
@@ -719,8 +719,8 @@ if __name__ == "__main__":
 > [!NOTE] 多维视角贯通：非线性 PDE 的三大广义解范式与跨卷流向
 > | 方程原型 | 奇性机制 | 广义解与唯一性内核 | 后续章节 / 跨卷直供 |
 | --- | --- | --- | --- |
-| 守恒律 $u_t + f(u)_x = 0$ | 特征交汇激波 | Kruzhkov 熵不等式与 $L^1$ 收缩 | 卷十·第 8 章 FVM / TVD 格式 |
-| HJ 方程 $u_t + H(x, Du) = 0$ | 焦散折角 | Crandall–Lions 粘性比较原理 | 卷七·第 3 章 HJB 控制 · 卷十·第 14 章 |
+| 守恒律 $u_t + f(u)_x = 0$ | 特征交汇激波 | Kruzhkov 熵不等式与 $L^1$ 收缩 | 卷十第 8 章 FVM / TVD 格式 |
+| HJ 方程 $u_t + H(x, Du) = 0$ | 焦散折角 | Crandall–Lions 粘性比较原理 | 卷七第 3 章 HJB 控制 · 卷十第 14 章 |
 | 色散 NLS / KdV | 色散 vs 聚焦 | Strichartz $L^q_t L^r_x$ 与 Duhamel | 第 18 章微局部传播 · 卷十谱法 |
 | 3D Navier–Stokes | 涡旋拉伸 | Leray–Hopf 能量不等式（超临界） | 卷十流体计算 · 公开正则难题 |
 

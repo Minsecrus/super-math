@@ -86,7 +86,7 @@ $$
 >
 >   由此可不经语法证明系统直接给出紧致性定理的纯代数证明。
 
-**证明.** (1) 对轮数 $r$ 作归纳。有限关系语言中给定自由变元个数与量词深度 $\le r$ 的公式在逻辑等价意义下仅有有限个（由有限个特征 Scott/Hintikka 句刻画）。当 $r=0$ 时，复制者获胜即空元组满足相同无量词句。从 $r$ 到 $r+1$：破坏者选取 $a\in A$（或 $b\in B$），复制者可回应 $b\in B$ 使 $(\mathcal{A},a)\equiv_r(\mathcal{B},b)$，恰等价于 $\mathcal{A}$ 与 $\mathcal{B}$ 对任意深度 $\le r$ 公式 $\psi(x)$ 的存在量化 $\exists x\,\psi(x)$ 具有相同真值。利用 EF 博弈可立即证明有限图的“连通性”与“顶点数为偶数”均不可用任何一阶句子定义（直接衔接卷九·第 11 章的描述复杂度与 Fagin 定理）。
+**证明.** (1) 对轮数 $r$ 作归纳。有限关系语言中给定自由变元个数与量词深度 $\le r$ 的公式在逻辑等价意义下仅有有限个（由有限个特征 Scott/Hintikka 句刻画）。当 $r=0$ 时，复制者获胜即空元组满足相同无量词句。从 $r$ 到 $r+1$：破坏者选取 $a\in A$（或 $b\in B$），复制者可回应 $b\in B$ 使 $(\mathcal{A},a)\equiv_r(\mathcal{B},b)$，恰等价于 $\mathcal{A}$ 与 $\mathcal{B}$ 对任意深度 $\le r$ 公式 $\psi(x)$ 的存在量化 $\exists x\,\psi(x)$ 具有相同真值。利用 EF 博弈可立即证明有限图的“连通性”与“顶点数为偶数”均不可用任何一阶句子定义（直接衔接卷九第 11 章的描述复杂度与 Fagin 定理）。
 
 (2) 对公式 $\varphi$ 的结构作归纳。原子公式由超积定义直接成立；合取 $\varphi_1\land\varphi_2$ 由超滤子对有限交封闭与向上封闭传递；否定 $\neg\varphi$ 由超滤子极大性（$S\notin\mathcal{U}\iff I\setminus S\in\mathcal{U}$）传递；存在量词 $\exists y\,\psi(\vec{x},y)$：若右端集合 $A\coloneqq\{i : \mathcal{M}_i\models\exists y\,\psi(\vec{f}(i),y)\}\in\mathcal{U}$，借助选择公理对每个 $i\in A$ 选取见证元 $g(i)\in M_i$ 使 $\mathcal{M}_i\models\psi(\vec{f}(i),g(i))$（对 $i\notin A$ 任取元素），则由归纳假设 $\mathcal{M}\models\psi([\vec{f}],[g])$，反向显然。
 
@@ -96,7 +96,7 @@ $$
 > 设 $T$ 为可数一阶语言中的完备理论且无有限模型。称 $T$ 为**$\kappa$-范畴的**（$\kappa$-categorical），若 $T$ 的全部基数为 $\kappa$ 的模型彼此同构。记 $S_n(T)$ 为 $T$ 上全部极大一致 $n$-变元公式集（即**完备 $n$-型**，complete $n$-types）构成的空间。
 >
 > 1. **Ryll–Nardzewski 定理**：$T$ 是 $\aleph_0$-范畴的，当且仅当对一切 $n\ge 1$，完备 $n$-型空间 $S_n(T)$ 有限（等价地，每个 $n$ 上仅有有限个不等价的 $n$-元公式；典型范例是无端点稠密全序理论 $\mathrm{DLO}$，Cantor 往返论证给出其唯一可数模型 $({\mathbb{Q}},<)$）。
-> 2. **Morley 范畴性定理**：若 $T$ 对*某一个*不可数基数 $\kappa$ 是 $\kappa$-范畴的，则 $T$ 对*一切*不可数基数 $\lambda$ 均为 $\lambda$-范畴的（例如特征 $p$ 代数闭域理论 $\mathrm{ACF}_p$ 并非 $\aleph_0$-范畴，但对任意不可数基数 $\kappa$ 均由超越次数唯一决定同构型，参见卷四·第 7 章）。
+> 2. **Morley 范畴性定理**：若 $T$ 对*某一个*不可数基数 $\kappa$ 是 $\kappa$-范畴的，则 $T$ 对*一切*不可数基数 $\lambda$ 均为 $\lambda$-范畴的（例如特征 $p$ 代数闭域理论 $\mathrm{ACF}_p$ 并非 $\aleph_0$-范畴，但对任意不可数基数 $\kappa$ 均由超越次数唯一决定同构型，参见卷四第 7 章）。
 > 3. **稳定性与 $o$-极小性**：在 Shelah 分类理论中，称 $T$ 为**$\kappa$-稳定的**，若对任意模型 $\mathcal{M}\models T$ 及基数 $\le\kappa$ 的参数集 $A\subseteq M$，带参数 $1$-型空间满足 $|S_1(A)|\le\kappa$；若存在无限基数 $\kappa$ 使 $T$ 为 $\kappa$-稳定，则称 $T$ 为**稳定的**。稳定性等价于禁止**序性质**（即不存在一阶公式 $\varphi(\bar{x},\bar{y})$ 与模型 $\mathcal{M}\models T$ 中的无穷元组序列 $\{\bar{a}_i\}_{i<\omega}$ 使得 $\mathcal{M}\models\varphi(\bar{a}_i,\bar{a}_j)\iff i<j$；如 $\mathrm{ACF}_p$ 稳定，而 $\mathrm{DLO},\mathrm{PA}$ 以及不能一阶定义无限线性序的随机图理论均不稳定）。在不稳定的有序结构一侧，若稠密线性序结构 $(M,<,\dots)$ 中一切带参数一阶可定义的一元子集皆为有限个点与开区间之并，则称其为**$o$-极小结构**（$o$-minimal structure）：例如实闭域 $({\mathbb{R}},0,1,+,\cdot,<)$ 由 Tarski–Seidenberg 量词消去（命题 1.12(2)）具备 $o$-极小性，其全部高维可定义集享有胞腔分解与驯顺拓扑性质，彻底排除了 ${\mathbb{Z}}\subset{\mathbb{R}}$ 等病理离散集的出现。
 
 ## 1.2 Gentzen 矢列演算切消、量词消去与 `DPLL(T)` SMT
@@ -165,7 +165,7 @@ $$
 > 称一阶理论 $T$ 具有**有效量词消去**（quantifier elimination, QE），若存在算法对任意公式 $\varphi(\vec{y})$ 构造无量词公式 $\psi(\vec{y})$ 使 $T\vdash \forall\vec{y}\,(\varphi(\vec{y})\leftrightarrow\psi(\vec{y}))$。若一致理论 $T$ 具有有效量词消去，且对任意无变元原子句 $\alpha$ 均满足 $T\vdash\alpha$ 或 $T\vdash\neg\alpha$ 并可有效判定二者之一，则 $T$ 是完备且可判定的理论。两类经典范例为：
 >
 > 1. **Presburger 算术** $\mathrm{Th}({\mathbb{Z}},0,1,+,<)$：仅含整数加法与序，在语言扩充模同余谓词 $\{m\mid t\}_{m\ge 2}$ 后具备有效量词消去（Cooper/Presburger 算法），故可判定；加入模同余必不可少，因 $\exists x\,(2x=y)$ 刻画偶数集，无法用线性不等式的有限布尔组合表达。
-> 2. **实闭域理论** $\mathrm{Th}({\mathbb{R}},0,1,+,\cdot,<)$：借助 Sturm 序列与圆柱代数分解具备有效量词消去（见卷四·第 17 章）；例如二次方程可解性 $\exists x\,(x^2+bx+c=0)$ 消去量词后等价于 $b^2-4c\ge 0$。
+> 2. **实闭域理论** $\mathrm{Th}({\mathbb{R}},0,1,+,\cdot,<)$：借助 Sturm 序列与圆柱代数分解具备有效量词消去（见卷四第 17 章）；例如二次方程可解性 $\exists x\,(x^2+bx+c=0)$ 消去量词后等价于 $b^2-4c\ge 0$。
 
 **证明.** 对任意句子 $\varphi$，由有效量词消去算法将其化为不含变元与量词的等价句子 $\psi$；$\psi$ 仅为有限个无变元原子句的布尔组合。因 $T$ 一致且每个无变元原子句在 $T$ 中可决断，逐一调用原子句判定器赋予唯一真值并按真值表求值，即可在有限步内判定 $T\vdash\psi$ 或 $T\vdash\neg\psi$（从而判定 $T\vdash\varphi$ 与否并证得 $T$ 完备）。 $\blacksquare$
 
@@ -204,7 +204,7 @@ $$
 > 1. 有限整数差分约束集 $C=\{x_k - y_k \le c_k\}_{k=1}^m$（$c_k\in{\mathbb{Z}}$）在 ${\mathbb{Z}}$ 上可满足，当且仅当对应加权有向图 $G_C$（弧 $y_k\xrightarrow{c_k} x_k$）不含总权为负的有向环。
 > 2. 有限无量词 `EUF` 约束集 $E^+\cup E^-$（正等式集 $E^+$ 与负等式集 $E^-$）可满足，当且仅当子项全集 $T$ 上由 $E^+$ 生成的最小同余等价关系 $\sim$ 对每条 $(s\neq t)\in E^-$ 皆满足 $s\not\sim t$。
 
-**证明.** (1) 若存在负环 $v_0\xrightarrow{w_1} v_1\to\dots\xrightarrow{w_r} v_0$（$\sum w_j<0$），将对应不等式 $v_j-v_{j-1}\le w_j$ 沿环相加得 $0\le\sum w_j<0$，故无解。反之若 $G_C$ 无负环，引入超级源点 $s_0$ 向每点连 $0$-权弧，由卷九·第 7 章最短路理论，各点最短路距离 $d(v)\in{\mathbb{Z}}$ 良定义且对每条弧 $y_k\xrightarrow{c_k} x_k$ 满足三角不等式 $d(x_k)\le d(y_k)+c_k$，即 $x_k\coloneqq d(x_k)$ 给出精确整数模型。
+**证明.** (1) 若存在负环 $v_0\xrightarrow{w_1} v_1\to\dots\xrightarrow{w_r} v_0$（$\sum w_j<0$），将对应不等式 $v_j-v_{j-1}\le w_j$ 沿环相加得 $0\le\sum w_j<0$，故无解。反之若 $G_C$ 无负环，引入超级源点 $s_0$ 向每点连 $0$-权弧，由卷九第 7 章最短路理论，各点最短路距离 $d(v)\in{\mathbb{Z}}$ 良定义且对每条弧 $y_k\xrightarrow{c_k} x_k$ 满足三角不等式 $d(x_k)\le d(y_k)+c_k$，即 $x_k\coloneqq d(x_k)$ 给出精确整数模型。
 
 (2) 必要性由等号公理与函数良定义性立即成立。充分性仿照定理 1.2 构造有限商模型 $\mathcal{M}$：取论域 $M\coloneqq T/\!\sim$，对常元令 $a^{\mathcal{M}}\coloneqq[a]$；对 $k$-元函数符号 $f$，若存在子项 $f(t_1,\dots,t_k)\in T$ 使 $([t_1],\dots,[t_k])=(u_1,\dots,u_k)$，令 $f^{\mathcal{M}}(u_1,\dots,u_k)\coloneqq[f(t_1,\dots,t_k)]$，其余元组任取固定等价类。同余闭包条件恰保证 $f^{\mathcal{M}}$ 不依赖代表元选取而良定义；对项深度归纳得 $t^{\mathcal{M}}=[t]$（$\forall t\in T$），于是 $\mathcal{M}$ 满足全部 $E^+$ 且由假设满足全部 $E^-$。 $\blacksquare$
 
@@ -243,7 +243,7 @@ $$
 
 欲在仅含加法与乘法的算术语言 $\mathcal{L}_A$ 中编码有限序列 $(a_0,a_1,a_2)=(2,1,3)$，取 $d\coloneqq3!=6$，令模数 $m_i\coloneqq1+(i+1)d$（$i=0,1,2$），依次得 $m_0=7, m_1=13, m_2=19$。任意 $m_i,m_j$（$i<j$）的公因子必整除 $(j-i)d$，而 $j-i\mid d$ 且 $\gcd(m_i,d)=1$，故 $m_0,m_1,m_2$ 两两互素且均严格大于各 $a_i$。由中国剩余定理，同余方程组 $c\equiv 2\pmod{7}$、$c\equiv 1\pmod{13}$、$c\equiv 3\pmod{19}$ 有最小正整数解 $c=79$（验算：$79=11\times 7+2=6\times 13+1=4\times 19+3$）。于是整条序列被精确压缩为一对自然数 $(79,6)$，解码关系 $\beta(c,d,i)=a$ 只需一阶公式 $\exists q\,(c = q\cdot(1+(i+1)d)+a \land a < 1+(i+1)d)$ 即可定义，完全无需引入指数运算符号。
 
-不完备定理、Tarski 真理不可定义与 Löb 定理共同依赖于允许算术句子表达自身编码的对角引理（其范畴论统一抽象即卷一·第 9 章的 Lawvere 不动点定理）。
+不完备定理、Tarski 真理不可定义与 Löb 定理共同依赖于允许算术句子表达自身编码的对角引理（其范畴论统一抽象即卷一第 9 章的 Lawvere 不动点定理）。
 
 > [!IMPORTANT] 引理 1.19（对角引理（Carnap–Gödel 不动点引理））
 > 设 $T$ 为扩张 Robinson $Q$ 的一阶理论。对任意含单个自由变元的 $\mathcal{L}_A$-公式 $\psi(x)$，存在 $\mathcal{L}_A$-句子 $\theta$ 使得
@@ -361,14 +361,14 @@ Hilbert–Bernays–Löb 条件 (D1)–(D3) 与 Löb 定理具有纯粹的模态
 
 > [!IMPORTANT] 定理 1.25（Gödel 可构造宇宙 $L$、Cohen 力迫法与 Borel 决定性）
 > 1. **Gödel 可构造宇宙 $L$（相对一致性）**：沿全部序数超限递归定义**可构造层级**：$L_0\coloneqq\emptyset$，$L_{\alpha+1}\coloneqq\mathrm{Def}(L_\alpha)$（$L_\alpha$ 上全部一阶带参数可定义子集之族），对极限序数 $L_\lambda\coloneqq\bigcup_{\alpha<\lambda} L_\alpha$，记 $L\coloneqq\bigcup_{\alpha\in\mathrm{Ord}} L_\alpha$。$L$ 是满足 $\mathrm{ZF}$ 的最小内模型且在内部满足**可构造公理** $V=L$，由此推出 $L\models\mathrm{ZFC}+\mathrm{GCH}$（广义连续统假设 $2^{\aleph_\alpha}=\aleph_{\alpha+1}$）。从而 $\mathrm{Con}(\mathrm{ZF})\implies\mathrm{Con}(\mathrm{ZFC}+\mathrm{CH})$。
-> 2. **Cohen 力迫法（Forcing）与 $\mathrm{CH}$ 的独立性**：设 $M$ 为 $\mathrm{ZFC}$ 的可数传递基模型，$(\mathbb{P},\le)\in M$ 为无原子的**力迫偏序集**，即对每个条件 $p\in\mathbb{P}$ 均存在互不相容的加强条件 $q,r\le p$。由 $M$ 的可数性必存在与 $M$ 中每个稠密子集相交的 **$M$-泛型滤子** $G\subseteq\mathbb{P}$；又因无原子性保证 $M$ 中任意滤子 $F$ 的补集 $\mathbb{P}\setminus F\in M$ 均稠密，故 $G\notin M$，进而经 $\mathbb{P}$-名字递归赋值生成严格扩张 $M$ 的**泛型扩张模型** $M[G]\models\mathrm{ZFC}$。核心**力迫定理**表明：对任意公式 $\varphi$，$M[G]\models\varphi[\tau_G]$ 当且仅当存在条件 $p\in G$ 使 $M\models(p\Vdash\varphi(\tau))$（力迫关系在基模型 $M$ 内一阶可定义）。取 $\mathbb{P}$ 为从 $\aleph_2^M\times\omega$ 到 $\{0,1\}$ 的有限部分函数偏序集，它满足**可数链条件**（c.c.c.：无不可数反链），从而保持 $M$ 的全部基数与共尾性不塌缩，却向 $M[G]$ 注入 $\aleph_2^M$ 个互异新实数，证得 $M[G]\models\mathrm{ZFC}+\neg\mathrm{CH}$（对称子模型进一步给出 $\mathrm{Con}(\mathrm{ZF}+\neg\mathrm{AC})$）。从范畴拓扑视角看，Cohen 力迫恰与卷一·第 11 章中的 Lawvere–Tierney 双重否定拓扑及层拓朴斯 $\mathrm{Sh}_{\neg\neg}(\mathbb{P})$ 精确对应。
+> 2. **Cohen 力迫法（Forcing）与 $\mathrm{CH}$ 的独立性**：设 $M$ 为 $\mathrm{ZFC}$ 的可数传递基模型，$(\mathbb{P},\le)\in M$ 为无原子的**力迫偏序集**，即对每个条件 $p\in\mathbb{P}$ 均存在互不相容的加强条件 $q,r\le p$。由 $M$ 的可数性必存在与 $M$ 中每个稠密子集相交的 **$M$-泛型滤子** $G\subseteq\mathbb{P}$；又因无原子性保证 $M$ 中任意滤子 $F$ 的补集 $\mathbb{P}\setminus F\in M$ 均稠密，故 $G\notin M$，进而经 $\mathbb{P}$-名字递归赋值生成严格扩张 $M$ 的**泛型扩张模型** $M[G]\models\mathrm{ZFC}$。核心**力迫定理**表明：对任意公式 $\varphi$，$M[G]\models\varphi[\tau_G]$ 当且仅当存在条件 $p\in G$ 使 $M\models(p\Vdash\varphi(\tau))$（力迫关系在基模型 $M$ 内一阶可定义）。取 $\mathbb{P}$ 为从 $\aleph_2^M\times\omega$ 到 $\{0,1\}$ 的有限部分函数偏序集，它满足**可数链条件**（c.c.c.：无不可数反链），从而保持 $M$ 的全部基数与共尾性不塌缩，却向 $M[G]$ 注入 $\aleph_2^M$ 个互异新实数，证得 $M[G]\models\mathrm{ZFC}+\neg\mathrm{CH}$（对称子模型进一步给出 $\mathrm{Con}(\mathrm{ZF}+\neg\mathrm{AC})$）。从范畴拓扑视角看，Cohen 力迫恰与卷一第 11 章中的 Lawvere–Tierney 双重否定拓扑及层拓朴斯 $\mathrm{Sh}_{\neg\neg}(\mathbb{P})$ 精确对应。
 > 3. **Martin Borel 决定性定理**：考察无穷双人完全信息博弈 $G(A)$（$A\subseteq\omega^\omega$）：甲、乙交替选取自然数 $n_0,n_1,n_2,\dots$，甲胜当且仅当所得无穷序列落入 $A$。尽管利用 $\mathrm{AC}$ 可构造非决定集合，但 Martin 在 $\mathrm{ZFC}$ 中证明：对赋予乘积拓扑的 Baire 空间 $\omega^\omega$ 中任意 **Borel 集合** $A$，博弈 $G(A)$ 均**决定**（必有一方存在必胜策略）。值得注意的是，Friedman 证明了建立高阶 Borel 决定性本质上需要超限多次迭代幂集公理（远超无替换公理的 Zermelo 集合论 $\mathrm{ZC}$），直观展示了高阶集合论公理对描述集合论的实质性支撑。
 
 > [!WARNING] 关于完备性与不完备性的两类经典误解
 > 1. **将“一阶逻辑完备性”与“算术理论完备性”混为一谈**：定理 1.2（逻辑完备性）针对的是在*所有*模型中恒真的逻辑有效句；定理 1.21（理论不完备性）指出固定有效公理集 $T\supseteq Q$ 无法判定所有算术句。二者不仅毫无矛盾，反而相辅相成：正因为 $T\not\vdash R$ 且 $T\not\vdash\neg R$，由一阶完备性必存在满足 $T\cup\{R\}$ 与满足 $T\cup\{\neg R\}$ 的不同算术模型（后者必为非标准模型）。
 > 2. **以为任意外延等价的可证性谓词都适用第二不完备定理**：定理 1.22 强烈依赖 $\Box$ 满足内涵可导性条件 (D1)–(D3)。若把 $\Box$ 换作 Rosser 谓词 $\mathrm{Prov}_T^R$，尽管它在标准自然数上与 $\mathrm{Prov}_T$ 外延完全相同，$\mathrm{PA}$ 却能在内部证明 $\neg\mathrm{Prov}_{\mathrm{PA}}^R(\overline{\ulcorner\bot\urcorner})$（见习题 1.5）。
 
-## 1.4 算法镜像：Python 迷你 `DPLL(T)` SMT 求解器
+## 1.4 算法实现：Python 迷你 `DPLL(T)` SMT 求解器
 
 本节用纯 Python 标准库编写一个自包含的迷你 `DPLL(T)` SMT 求解器，完整实现：(1) 带单位传播与动态理论冲突学习的通用 `dpll_t` 布尔核心；(2) 基于 Bellman–Ford 负环回溯的整数差分逻辑（`QF_IDL`）理论求解器；(3) 基于迭代签名表不动点合并的未解释函数同余闭包（`EUF`）理论求解器。程序在四组代表性算例上运行，实测理论冲突引理学习与模型/不可满足判定。
 
@@ -546,9 +546,9 @@ EUF-SAT: lemmas=1 classes=6
 > [!NOTE] 多维视角与跨卷贯通：从语义模型到自动推理与计算极限
 > 本章将数理逻辑的核心内容与全书各卷联系如下：
 >
-> 1. **范畴与代数接口**：卷一·第 9 章的 Lawvere 不动点定理用笛卡尔闭范畴中的点满射统一概括了 Cantor 对角论证、引理 1.19 的算术对角引理与停机不可判定性；实闭域量词消去则是卷四·第 17 章半代数几何的逻辑表达。
-> 2. **算法与复杂度接口**：`DPLL(T)` 求解器把卷九·第 11 章 $\mathsf{NP}$-完全的布尔 SAT 搜索与卷九·第 7 章最短路负环检测及并查集等价类相结合，是现代软件验证与形式化定理证明（如卷四·第 18 章证明助手内核）的核心基础设施。
-> 3. **可计算性接口**：Robinson $Q$ 中递归函数的可表示性与卷九·第 10 章图灵机通用模拟互为等价表述；Gödel–Rosser 不完备定理与卷九·第 10 章的停机问题不可判定性共同界定了机械形式推理的绝对边界。
+> 1. **范畴与代数接口**：卷一第 9 章的 Lawvere 不动点定理用笛卡尔闭范畴中的点满射统一概括了 Cantor 对角论证、引理 1.19 的算术对角引理与停机不可判定性；实闭域量词消去则是卷四第 17 章半代数几何的逻辑表达。
+> 2. **算法与复杂度接口**：`DPLL(T)` 求解器把卷九第 11 章 $\mathsf{NP}$-完全的布尔 SAT 搜索与卷九第 7 章最短路负环检测及并查集等价类相结合，是现代软件验证与形式化定理证明（如卷四第 18 章证明助手内核）的核心基础设施。
+> 3. **可计算性接口**：Robinson $Q$ 中递归函数的可表示性与卷九第 10 章图灵机通用模拟互为等价表述；Gödel–Rosser 不完备定理与卷九第 10 章的停机问题不可判定性共同界定了机械形式推理的绝对边界。
 
 ## 本章习题
 

@@ -79,7 +79,7 @@ $$
 > [!WARNING] 联络不是张量，但两个联络之差是张量
 > 式 (4.2) 右端多出含二阶偏导数的非齐次项 $\frac{\partial \tilde x^c}{\partial x^k}\frac{\partial^2 x^k}{\partial \tilde x^a\partial \tilde x^b}$，因此 Christoffel 符号本身**不是** $(1,2)$-张量。不可仅凭某套坐标中 $\Gamma^k_{ij} \neq 0$ 断定空间弯曲（例如平坦欧氏平面 ${\mathbb{R}}^2$ 的极坐标 $(r,\theta)$ 有 $\Gamma^r_{\theta\theta} = -r \neq 0$），也不可凭一点处 $\Gamma^k_{ij}(p) = 0$ 断定空间平坦（第 4.3 节法坐标将在任意弯曲流形的单点处令全部 $\Gamma^k_{ij}(p) = 0$）。
 >
-> 然而，若 $\nabla^0, \nabla^1$ 为同一流形上的两个仿射联络，它们的差 $A(X,Y) \coloneqq \nabla^1_X Y - \nabla^0_X Y$ 中非齐次项完全相消，且直接验算得 $A(fX,Y) = fA(X,Y)$ 与 $A(X,fY) = fA(X,Y)$，故 $A \in \Omega^1(M; \operatorname{End}(TM))$ 是合法的 $(1,2)$-张量场。于是全体仿射联络空间 $\mathcal{A}(TM)$ 构成以 $\Omega^1(M; \operatorname{End}(TM))$ 为模型线性空间的**仿射空间**（用单位分解粘合局部平凡联络即证其非空）。
+> 然而若 $\nabla^0, \nabla^1$ 为同一流形上的两个仿射联络，它们的差 $A(X,Y) \coloneqq \nabla^1_X Y - \nabla^0_X Y$ 中非齐次项完全相消，且直接验算得 $A(fX,Y) = fA(X,Y)$ 与 $A(X,fY) = fA(X,Y)$，故 $A \in \Omega^1(M; \operatorname{End}(TM))$ 是合法的 $(1,2)$-张量场。于是全体仿射联络空间 $\mathcal{A}(TM)$ 构成以 $\Omega^1(M; \operatorname{End}(TM))$ 为模型线性空间的**仿射空间**（用单位分解粘合局部平凡联络即证其非空）。
 
 在全部仿射联络中，由两个天然几何条件可唯一筛选出黎曼流形的典范联络。
 
@@ -373,7 +373,7 @@ $$
 >
 > 称为沿 $\gamma$ 的**平行移动**，它是线性等距同构。
 
-**证明.** 将紧区间 $[a, b]$ 细分为有限段 $[t_m, t_{m+1}]$ 使每段 $\gamma([t_m, t_{m+1}])$ 落入单张图卡。在每段上，方程 $D_t V = 0$ 等价于线性齐次一阶常微分方程组 $\dot V^k + \Gamma^k_{ij}(\gamma(t))\dot\gamma^i(t) V^j = 0$。由线性 ODE 理论（卷三·第 14 章），解在整段 $[t_m, t_{m+1}]$ 上唯一存在且线性依赖于初值，逐段衔接即得 $[a, b]$ 上全局唯一的平行场 $V$。最后对任意两平行场 $V, W$，有 $\frac{\mathrm{d}}{\mathrm{d} t}g(V,W) = g(D_t V, W) + g(V, D_t W) = 0$，故 $g(P_\gamma v_0, P_\gamma w_0) = g(v_0, w_0)$，即 $P_\gamma$ 为线性等距同构。 $\blacksquare$
+**证明.** 将紧区间 $[a, b]$ 细分为有限段 $[t_m, t_{m+1}]$ 使每段 $\gamma([t_m, t_{m+1}])$ 落入单张图卡。在每段上，方程 $D_t V = 0$ 等价于线性齐次一阶常微分方程组 $\dot V^k + \Gamma^k_{ij}(\gamma(t))\dot\gamma^i(t) V^j = 0$。由线性 ODE 理论（卷三第 14 章），解在整段 $[t_m, t_{m+1}]$ 上唯一存在且线性依赖于初值，逐段衔接即得 $[a, b]$ 上全局唯一的平行场 $V$。最后对任意两平行场 $V, W$，有 $\frac{\mathrm{d}}{\mathrm{d} t}g(V,W) = g(D_t V, W) + g(V, D_t W) = 0$，故 $g(P_\gamma v_0, P_\gamma w_0) = g(v_0, w_0)$，即 $P_\gamma$ 为线性等距同构。 $\blacksquare$
 
 反之，协变导数亦可由平行移动作为无穷小极限恢复：对任意沿 $\gamma$ 的向量场 $V$，有 $(D_t V)(t_0) = \lim_{h \to 0}\frac{1}{h}\bigl(P_{\gamma|_{[t_0, t_0+h]}}^{-1}V(t_0+h) - V(t_0)\bigr)$。对分段光滑曲线，依次复合各光滑段的平行移动即得其平行移动。
 
@@ -496,11 +496,11 @@ $$
 
 除一般情形 $\mathrm{SO}(n)$ 外，其余六族称为**特殊完整群**（special holonomy）；其中 $\mathrm{SU}(m)$、$\mathrm{Sp}(m)$、$G_2$ 与 $\mathrm{Spin}(7)$ 均自动 Ricci 平坦且允许整体平行旋量，成为第 16 章旋量几何与第 18 章复 Kähler / Calabi–Yau 理论的核心舞台。
 
-## 4.4 几何镜像：球面与环面测地线 ODE 及球面三角形完整角亏验证
+## 4.4 数值实验：球面与环面测地线 ODE 及球面三角形完整角亏验证
 
 ——
 
-#### 数值与代码镜像：测地线数值求解与球面八分体三角形完整角亏实验
+#### 测地线数值求解与球面八分体三角形完整角亏实验
 
 本节用纯 `numpy`/`scipy`（`solve_ivp`）完成三项黎曼几何核心数值验证（在开源几何计算生态中，诸如 `Geomstats` 等库亦提供了同款指数映射与平行移动接口，这里从第一性原理直接数值积分测地与平行移动 ODE）：
 

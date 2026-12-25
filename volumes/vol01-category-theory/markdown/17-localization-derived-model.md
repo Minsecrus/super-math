@@ -162,7 +162,7 @@ $$
 
 ### 17.2.2 dg-范畴、$A_\infty$-范畴与 Brown 可表性
 
-为从根源上消除三角范畴中映射锥的非函子性，代数几何与辛拓扑广泛使用**dg-范畴**与**$A_\infty$-范畴**作为三角范畴的“高阶增强”（衔接第 13 章丰富范畴、卷四·第 16 章同伦代数与卷五·第 8 章辛拓扑）。
+为从根源上消除三角范畴中映射锥的非函子性，代数几何与辛拓扑广泛使用**dg-范畴**与**$A_\infty$-范畴**作为三角范畴的“高阶增强”（衔接第 13 章丰富范畴、卷四第 16 章同伦代数与卷五第 8 章辛拓扑）。
 
 > [!NOTE] 定义 17.11（dg-范畴、预三角增强与 $A_\infty$-范畴）
 > 设 $k$ 为交换环。
@@ -196,7 +196,7 @@ $$
 > 1. 任意将小余积映为小积的逆变上同调函子 $H : \mathcal{T}^{\mathrm{op}} \to \mathbf{Ab}$ 皆**可表**，即存在 $E \in \mathcal{T}$ 使 $H(-) \cong \operatorname{Hom}_{\mathcal{T}}(-, E)$；
 > 2. 任意保持小余积的三角函子 $F : \mathcal{T} \to \mathcal{S}$ 皆存在右伴随 $G : \mathcal{S} \to \mathcal{T}$。
 
-在稳定同伦范畴 $\operatorname{Ho}(\mathbf{Sp})$ 中（以球谱 $\mathbb{S}$ 为单紧生成元），Brown 可表性定理立得：每一种广义上同调理论（如 $K$-理论、配边理论，见卷五·第 12 章）皆由某个谱 $E$ 唯一表出；在导出范畴 $D(R)$（以 $R$ 为紧生成元）及拟紧拟分离概形的拟凝聚导出范畴 $D_{\mathrm{qc}}(X)$ 中，对拟紧拟分离态射 $f$ 由此直接导出 Grothendieck 对偶中的右伴随 $f^!$。
+在稳定同伦范畴 $\operatorname{Ho}(\mathbf{Sp})$ 中（以球谱 $\mathbb{S}$ 为单紧生成元），Brown 可表性定理立得：每一种广义上同调理论（如 $K$-理论、配边理论，见卷五第 12 章）皆由某个谱 $E$ 唯一表出；在导出范畴 $D(R)$（以 $R$ 为紧生成元）及拟紧拟分离概形的拟凝聚导出范畴 $D_{\mathrm{qc}}(X)$ 中，对拟紧拟分离态射 $f$ 由此直接导出 Grothendieck 对偶中的右伴随 $f^!$。
 
 ## 17.3 Quillen 模型范畴与弱分解系统
 
@@ -268,7 +268,7 @@ $$
   
 ![矢量示意图](./figures/tikz-a3f4279ed3.svg)
 
-  上方两圆盘沿边界粘合得球面 $S^n$，下方单点沿 $S^{n-1}$ 推出仍为 $*$。尽管竖直态射全为弱等价，推出映射 $S^n \to *$ 对 $n \ge 1$ 不是弱等价（$\pi_n(S^n) \cong \mathbb{Z} \neq 0$）。原因在于 $S^{n-1} \hookrightarrow D^n$ 是上纤维化，而 $S^{n-1} \to *$ 不是。
+  上方两圆盘沿边界粘合得球面 $S^n$，下方单点沿 $S^{n-1}$ 推出仍为 $*$。尽管竖直态射全为弱等价，但推出映射 $S^n \to *$ 对 $n \ge 1$ 并非弱等价（$\pi_n(S^n) \cong \mathbb{Z} \neq 0$）。原因在于 $S^{n-1} \hookrightarrow D^n$ 是上纤维化，而 $S^{n-1} \to *$ 不是。
 
 > [!NOTE] 定义 17.19（同伦推出与同伦拉回）
 > 在模型范畴 $\mathcal{M}$ 中（设对象已相应替换）：
@@ -315,7 +315,7 @@ $$
 > 1. $L_S \mathcal{M}$ 的上纤维化与 $\mathcal{M}$ 相同，弱等价为全体 $S$-局部等价，纤维对象恰好是全体 $S$-局部对象；
 > 2. 恒等伴随 $\mathrm{id} \dashv \mathrm{id} : \mathcal{M} \rightleftarrows L_S \mathcal{M}$ 为 Quillen 伴随，诱导反射同伦局部化 $\operatorname{Ho}(L_S \mathcal{M}) \hookrightarrow \operatorname{Ho}(\mathcal{M})$。
 
-左 Bousfield 局部化是当代同伦论的核心构造引擎：在单纯预层模型范畴上关于 Nisnevich 超覆盖与仿射直线投影 $X \times \mathbb{A}^1 \to X$ 作左 Bousfield 局部化，即得 Morel–Voevodsky 的**$\mathbb{A}^1$-动形同伦论**；在谱模型范畴上关于广义同调理论 $E_*$ 的同构类作局部化，即得经典拓扑的 $E$-局部化谱（例如 $p$-进局部化与色同伦理论，参见卷五·第 11–12 章）。
+左 Bousfield 局部化是当代同伦论的核心构造引擎：在单纯预层模型范畴上关于 Nisnevich 超覆盖与仿射直线投影 $X \times \mathbb{A}^1 \to X$ 作左 Bousfield 局部化，即得 Morel–Voevodsky 的**$\mathbb{A}^1$-动形同伦论**；在谱模型范畴上关于广义同调理论 $E_*$ 的同构类作局部化，即得经典拓扑的 $E$-局部化谱（例如 $p$-进局部化与色同伦理论，参见卷五第 11–12 章）。
 
 #### 例 17.25（单纯集与拓扑空间的 Quillen 等价）
 
@@ -335,7 +335,7 @@ $$
 
 ——
 
-#### 代码与类型镜像：映射锥、拟同构检测与右分式屋顶演算的实现
+#### 映射锥、拟同构检测与右分式屋顶演算的实现
 
 下面先用 TypeScript 在 $\mathbf{Ch}(\mathbf{FdVect}_\mathbb{Q})$ 上构造精确移位的**映射锥 $\operatorname{Cone}(f)$**（含 $-1$ 阶项）并凭“映射锥无环 $\iff$ 拟同构”判定拟同构；再用 Haskell 实现基于 Ore 条件的右分式屋顶演算（以整数局部化 $\mathbb{Z}[S^{-1}]$ 为例）。
 

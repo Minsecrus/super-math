@@ -48,7 +48,7 @@
 
 #### 例 7.7（正则表示：域元素作为矩阵）
 
-  设 $[L:K] = n$，$\alpha \in L$，$f = m_{\alpha,K}$，$d = \deg f$，$e = [L:K(\alpha)]$。乘法映射 $m_\alpha : y \mapsto \alpha y$ 是 $L$ 上的 $K$-线性变换，选定基后成为 $M_n(K)$ 中的矩阵，$\alpha \mapsto m_\alpha$ 是单的 $K$-代数同态 $L \hookrightarrow M_n(K)$。取 $K(\alpha)$ 的基 $1, \alpha, \dots, \alpha^{d-1}$ 与 $L$ 的 $K(\alpha)$-基 $l_1, \dots, l_e$，由塔定律 $\{\alpha^i l_j\}$ 是 $L$ 的 $K$-基；在此基下 $m_\alpha$ 由 $e$ 个相同的对角块组成，每块都是 $f$ 的友矩阵 $C_f$。因此 $m_\alpha$ 的特征多项式为 $f^{e}$，其迹与行列式就是 $L/K$ 的迹 $\operatorname{Tr}_{L/K}(\alpha)$ 与范数 $\operatorname{N}_{L/K}(\alpha)$（卷六·第 1 章、第 17.3 节）。例如在 ${\mathbb{Q}}(i)$ 的基 $1, i$ 下，$m_i$ 就是导言中的矩阵 $J$。
+  设 $[L:K] = n$，$\alpha \in L$，$f = m_{\alpha,K}$，$d = \deg f$，$e = [L:K(\alpha)]$。乘法映射 $m_\alpha : y \mapsto \alpha y$ 是 $L$ 上的 $K$-线性变换，选定基后成为 $M_n(K)$ 中的矩阵，$\alpha \mapsto m_\alpha$ 是单的 $K$-代数同态 $L \hookrightarrow M_n(K)$。取 $K(\alpha)$ 的基 $1, \alpha, \dots, \alpha^{d-1}$ 与 $L$ 的 $K(\alpha)$-基 $l_1, \dots, l_e$，由塔定律 $\{\alpha^i l_j\}$ 是 $L$ 的 $K$-基；在此基下 $m_\alpha$ 由 $e$ 个相同的对角块组成，每块都是 $f$ 的友矩阵 $C_f$。因此 $m_\alpha$ 的特征多项式为 $f^{e}$，其迹与行列式就是 $L/K$ 的迹 $\operatorname{Tr}_{L/K}(\alpha)$ 与范数 $\operatorname{N}_{L/K}(\alpha)$（卷六第 1 章、第 17.3 节）。例如在 ${\mathbb{Q}}(i)$ 的基 $1, i$ 下，$m_i$ 就是导言中的矩阵 $J$。
 
 > [!IMPORTANT] 命题 7.8（单扩张上同态的延拓）
 > 设 $\sigma : K \to \Omega$ 为域同态，$\alpha$ 在 $K$ 上代数，$f = m_{\alpha,K}$，$\sigma f \in \Omega[x]$ 表示对 $f$ 的系数作用 $\sigma$ 所得的多项式。则 $\tau \mapsto \tau(\alpha)$ 是从“$\sigma$ 的延拓 $\tau : K(\alpha) \to \Omega$ 全体”到“$\sigma f$ 在 $\Omega$ 中的根全体”的双射。特别地，这样的延拓的个数等于 $\sigma f$ 在 $\Omega$ 中互异根的个数，不超过 $\deg f$。
@@ -383,7 +383,7 @@ $$
 \textstyle\sum_{d \mid n}\mu(d)\,g(n/d) = \sum_{e \mid n} h(e) \sum_{d \mid n/e}\mu(d) = h(n);
 $$
 
-  取 $h(d) = dN_q(d)$、$g(n) = q^n$ 即得 (7.1)（此处经典 Möbius 反演可推广至一般偏序集的关联代数，见卷九·第 1 章）。 $\blacksquare$
+  取 $h(d) = dN_q(d)$、$g(n) = q^n$ 即得 (7.1)（此处经典 Möbius 反演可推广至一般偏序集的关联代数，见卷九第 1 章）。 $\blacksquare$
 
 > [!IMPORTANT] 推论 7.49
 > 对一切 $n \ge 1$ 有 $N_q(n) \ge 1$，且 $\bigl|N_q(n) - q^n/n\bigr| \le 2q^{n/2}/n$。
@@ -437,22 +437,22 @@ $$
 **证明.** $\Phi_n \mid x^n - 1$，后者在 ${\mathbb{F}}_q$ 上可分，故 $\Phi_n$ 的不可约因子互异。设 $\pi$ 为其一，$\zeta \in \overline{{\mathbb{F}}}_q$ 为 $\pi$ 的根，则 $\zeta$ 是本原 $n$ 次单位根，且 $\deg\pi = [{\mathbb{F}}_q(\zeta):{\mathbb{F}}_q]$。由定理 7.45，${\mathbb{F}}_q(\zeta)$ 是包含 $\zeta$ 的最小的 ${\mathbb{F}}_{q^m}$；而 $\zeta \in {\mathbb{F}}_{q^m}$ 当且仅当 $\zeta^{q^m} = \zeta$，即 $\zeta^{q^m - 1} = 1$，即 $n \mid q^m - 1$。故 $\deg\pi = \min\{m \ge 1 : q^m \equiv 1 \pmod n\} = d$。 $\blacksquare$
 
 > **注 7.56**：
-  在 ${\mathbb{F}}_q(\zeta)/{\mathbb{F}}_q$ 上 $\operatorname{Frob}_q(\zeta) = \zeta^q$，即命题 7.52 中的 $\chi(\operatorname{Frob}_q) = q \bmod n$，其像是 $\langle q\rangle \subseteq ({\mathbb{Z}}/n)^\times$。对 $K = {\mathbb{Q}}$ 与素数 $p \nmid n$，把 ${\mathbb{Z}}[\zeta_n]$ 对 $p$ 上方的一个素理想作约化，剩余域上的 Frobenius 提升为 $\operatorname{Gal}({\mathbb{Q}}(\zeta_n)/{\mathbb{Q}})$ 中满足 $\chi(\sigma_p) = p$ 的元素 $\sigma_p$；$\Phi_n$ 模 $p$ 的分解型 $(d, \dots, d)$ 正是 $\sigma_p$ 在根集上的轨道型。这是卷六·第 1 章素理想分解与 Frobenius 元的原型。
+  在 ${\mathbb{F}}_q(\zeta)/{\mathbb{F}}_q$ 上 $\operatorname{Frob}_q(\zeta) = \zeta^q$，即命题 7.52 中的 $\chi(\operatorname{Frob}_q) = q \bmod n$，其像是 $\langle q\rangle \subseteq ({\mathbb{Z}}/n)^\times$。对 $K = {\mathbb{Q}}$ 与素数 $p \nmid n$，把 ${\mathbb{Z}}[\zeta_n]$ 对 $p$ 上方的一个素理想作约化，剩余域上的 Frobenius 提升为 $\operatorname{Gal}({\mathbb{Q}}(\zeta_n)/{\mathbb{Q}})$ 中满足 $\chi(\sigma_p) = p$ 的元素 $\sigma_p$；$\Phi_n$ 模 $p$ 的分解型 $(d, \dots, d)$ 正是 $\sigma_p$ 在根集上的轨道型。这是卷六第 1 章素理想分解与 Frobenius 元的原型。
 
 #### 例 7.57
 
   $\operatorname{ord}_7(2) = 3$，故在 ${\mathbb{F}}_2$ 上 $\Phi_7 = (x^3 + x + 1)(x^3 + x^2 + 1)$；这两个因子恰是 ${\mathbb{F}}_2$ 上全部 $N_2(3) = 2$ 个不可约三次多项式，与例 7.46 中“${\mathbb{F}}_8 \setminus {\mathbb{F}}_2$ 的元素都是本原 $7$ 次单位根”一致。$\operatorname{ord}_8(3) = 2$，在 ${\mathbb{F}}_3$ 上 $x^4 + 1 = (x^2 + x + 2)(x^2 + 2x + 2)$。$11 \equiv 1 \pmod 5$，$\Phi_5$ 在 ${\mathbb{F}}_{11}$ 上分裂为一次因子。$\operatorname{ord}_{13}(3) = 3$，$\Phi_{13}$ 在 ${\mathbb{F}}_3$ 上是 $4$ 个三次因子之积。
 
 > [!WARNING] 模每个素数都可约，不推出在 ${\mathbb{Q}}$ 上可约
-> 若首一的 $f \in {\mathbb{Z}}[x]$ 模某个素数不可约，则它在 ${\mathbb{Q}}$ 上不可约；反之不成立。$\Phi_8 = x^4 + 1$ 在 ${\mathbb{Q}}$ 上不可约（定理 7.53），却模每个素数都可约：$p = 2$ 时 $x^4 + 1 = (x+1)^4$；$p$ 为奇素数时，$({\mathbb{Z}}/8)^\times \cong {\mathbb{Z}}/2 \times {\mathbb{Z}}/2$ 中没有 $4$ 阶元，$\operatorname{ord}_8(p) \le 2$，由定理 7.55，$\Phi_8$ 分解为次数不超过 $2$ 的因子。障碍在于 Galois 群的结构：若 $f$ 模 $p$ 不可约，则 $f \bmod p$ 可分（有限域完全），$p$ 不整除判别式，此时 $f \bmod p$ 的分解型等于一个 Frobenius 元在根集上的轨道型（卷六·第 1 章），而 Frobenius 元生成循环子群；若 Galois 群中没有在根集上作为 $\deg f$-轮换的元素，$f$ 就模任何素数都可约。$x^4 - 10x^2 + 1$（Galois 群为 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/2$，例 7.41）是同类的例子。
+> 若首一的 $f \in {\mathbb{Z}}[x]$ 模某个素数不可约，则它在 ${\mathbb{Q}}$ 上不可约；反之不成立。$\Phi_8 = x^4 + 1$ 在 ${\mathbb{Q}}$ 上不可约（定理 7.53），却模每个素数都可约：$p = 2$ 时 $x^4 + 1 = (x+1)^4$；$p$ 为奇素数时，$({\mathbb{Z}}/8)^\times \cong {\mathbb{Z}}/2 \times {\mathbb{Z}}/2$ 中没有 $4$ 阶元，$\operatorname{ord}_8(p) \le 2$，由定理 7.55，$\Phi_8$ 分解为次数不超过 $2$ 的因子。障碍在于 Galois 群的结构：若 $f$ 模 $p$ 不可约，则 $f \bmod p$ 可分（有限域完全），$p$ 不整除判别式，此时 $f \bmod p$ 的分解型等于一个 Frobenius 元在根集上的轨道型（卷六第 1 章），而 Frobenius 元生成循环子群；若 Galois 群中没有在根集上作为 $\deg f$-轮换的元素，$f$ 就模任何素数都可约。$x^4 - 10x^2 + 1$（Galois 群为 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/2$，例 7.41）是同类的例子。
 
-## 7.4 形式化与符号镜像
+## 7.4 形式化与符号计算
 
 ### 7.4.1 Lean 4：中间域格与 Galois 对应
 
 ——
 
-#### 数值与代码镜像：Lean 4 / Mathlib：IntermediateField、IsGalois 与基本定理
+#### Lean 4 / Mathlib：IntermediateField、IsGalois 与基本定理
 
 在 Mathlib 中，$E/F$ 的中间域构成类型 `IntermediateField F E`，带有完备格结构；$\operatorname{Aut}(E/F)$ 写作 `AlgEquiv F E E`；类 `IsGalois F E` 表示 $E/F$ 可分且正规。`IntermediateField.fixedField H` 是子群 $H$ 的不动域 $E^H$，`IntermediateField.fixingSubgroup K` 是 $\operatorname{Gal}(E/K)$。下面第一个陈述把定理 7.37 打包为中间域格到子群格的对偶序（`OrderDual`）的序同构，“对偶”即包含关系的反转；第二、三个陈述是两个复合映射为恒等，其中第三个不需要 Galois 假设，对应 Artin 定理（推论 7.34）；最后两个分别是有限域中的 $a^q = a$ 与 $2^3 \equiv 1 \pmod 7$。
 
@@ -498,7 +498,7 @@ example : (2 : ZMod 7) ^ 3 = 1 := by decide
 
 ——
 
-#### 数值与代码镜像：Python / SymPy：分解 $x^{p^n} - x$ 与 $\Phi_n \bmod p$
+#### Python / SymPy：分解 $x^{p^n} - x$ 与 $\Phi_n \bmod p$
 
 脚本在 ${\mathbb{F}}_p$ 上完整分解 $x^{p^n} - x$，按次数统计首一不可约因子，并与公式 (7.1) 对照；再分解若干 $\Phi_n \bmod p$，检验定理 7.55 中的因子次数 $\operatorname{ord}_n(p)$，并对 $2 \le n \le 30$、素数 $p \le 31$（$p \nmid n$）的全部情形批量检验；最后搜索使 $\Phi_8$ 模 $p$ 不可约的奇素数 $p < 200$。
 
@@ -555,7 +555,7 @@ print("odd primes p < 200 with Phi_8 irreducible mod p:", bad)
 > - **完全不变量**。有限域由元素个数 $q = p^n$ 完全分类；在固定的 $\overline{{\mathbb{F}}}_p$ 中 ${\mathbb{F}}_{p^m} \subseteq {\mathbb{F}}_{p^n} \iff m \mid n$，${\mathbb{F}}_q$ 的 $n$ 次扩张唯一，Galois 群为 $\langle\operatorname{Frob}_q\rangle \cong {\mathbb{Z}}/n$。代数闭域由特征与在素域上的超越次数完全分类。有限生成扩张的超越次数就是几何维数（第 9.3 节）。
 > - **Galois 对应**。有限 Galois 扩张 $L/K$ 的中间域格与 $\operatorname{Gal}(L/K)$ 的子群格反序同构；$K$-同构的中间域对应共轭子群，Galois 子扩张对应正规子群。对一般有限扩张 $|\operatorname{Aut}(L/K)| \le [L:K]$，等号成立当且仅当 $L/K$ 是 Galois 扩张；偏差来自不正规（以正规闭包补救）与不可分（由不可分次数度量，无法补救）。
 > - **分圆与 Frobenius**。$\operatorname{Gal}({\mathbb{Q}}(\zeta_n)/{\mathbb{Q}}) \cong ({\mathbb{Z}}/n)^\times$；对素数 $p \nmid n$，$\Phi_n$ 模 $p$ 的分解型由 $\operatorname{ord}_n(p)$ 决定。计数公式 $\sum_{d\mid n} dN_q(d) = q^n$ 是 $x^{q^n} - x$ 分解的直接推论。
-> - **跨章接口**。根式可解、Kummer 与 Artin–Schreier 理论、Hilbert 定理 90、无限 Galois 理论与 $\operatorname{Gal}(\overline{{\mathbb{F}}}_q/{\mathbb{F}}_q) \cong \widehat{\mathbb{Z}}$ 见第 8 章；数域、素理想分解与 Frobenius 元见卷六·第 1 章；平展代数与 Galois 集合的对应见第 12.3 节；有限域上多项式的无平方分解、不同次分解与等次分解见第 17.3 节；有限域上的数论变换见卷九·第 16 章。BCH 码中的分圆陪集与 Reed–Solomon 码的多项式求值构造见卷九·第 17 章。
+> - **跨章接口**。根式可解、Kummer 与 Artin–Schreier 理论、Hilbert 定理 90、无限 Galois 理论与 $\operatorname{Gal}(\overline{{\mathbb{F}}}_q/{\mathbb{F}}_q) \cong \widehat{\mathbb{Z}}$ 见第 8 章；数域、素理想分解与 Frobenius 元见卷六第 1 章；平展代数与 Galois 集合的对应见第 12.3 节；有限域上多项式的无平方分解、不同次分解与等次分解见第 17.3 节；有限域上的数论变换见卷九第 16 章。BCH 码中的分圆陪集与 Reed–Solomon 码的多项式求值构造见卷九第 17 章。
 
 ## 本章习题
 

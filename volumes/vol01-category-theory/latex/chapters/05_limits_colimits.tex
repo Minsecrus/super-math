@@ -11,7 +11,7 @@
 
 \section{锥、余锥与极限的三种等价刻画}\label{sec:5-cones-limits}
 
-第 2 章中我们见过的始/终对象、积与余积，都始于“挑出若干对象和它们之间的箭头”。然而，笼统地说“挑出两个对象”显得过于朴素；在范畴论的精确语言中，“挑选某种图形配置”本质上就是给出一个以小范畴 $\cat{J}$ 为形状的函子。
+第 2 章中我们见过的始/终对象、积与余积，都始于“挑出若干对象和它们之间的箭头”。然而笼统地说“挑出两个对象”显得过于朴素；在范畴论的精确语言中，“挑选某种图形配置”本质上就是给出一个以小范畴 $\cat{J}$ 为形状的函子。
 
 \begin{definition}[图、常值函子与锥/余锥]\label{def:ch5-cone}
 \idxtarget{idx:cocone}设 $\cat{J}$ 为小范畴（称为\textbf{索引范畴}或\textbf{形状}），$\cat{C}$ 为任意范畴。
@@ -275,7 +275,7 @@
 对于 (3)，给定小图 $K : \cat{J} \to [\cat{A}, \cat{D}]$，若对每个 $a \in \cat{A}$ 均给定极限锥 $L(a) = \lim_j K(j)(a)$，则对态射 $f : a \to a'$，由自然变换族 $K(-)(f) : K(-)(a) \Rightarrow K(-)(a')$ 及极限锥泛性质唯一诱导 $L(f) : L(a) \to L(a')$，从而拼成唯一函子 $L \in [\cat{A}, \cat{D}]$ 及自然极限锥，其泛性质逐点由 $\cat{D}$ 中极限的泛性质保证（余极限完全对偶；特别取 $\cat{A} = \cat{C}\op,\; \cat{D} = \Set$，结合定理~\ref{thm:ch5-set-complete} 的典范极限/余极限公式即得 $[\cat{C}\op, \Set]$ 完备且余完备）。最后，结合 (1) 与 (3)，$(\lim_j \yon(D(j)))(R) = \lim_j \cat{C}(R, D(j)) \iso \cat{C}(R, \lim D) = \yon(\lim D)(R)$，故 $\yon$ 保持一切极限；又因 $\yon$ 全忠实（推论~\ref{cor:ch4-yoneda-ff}），自动反映一切极限，(4) 证毕。
 \end{proof}
 
-\section{代码与类型镜像：连续函子、拉回连接与类型统一}\label{sec:5-code}
+\section{代码：连续函子、拉回连接与类型统一}\label{sec:5-code}
 
 在编程语言 $\Hask$ 与 $\Type$ 中，可表函子的连续性（定理~\ref{thm:ch5-rep-pres-lim}）化作了程序员每天都在直觉使用的代数类型法则，而拉回与余等化子则分别对应数据库内连接（inner join）与编译器的类型统一算法。
 

@@ -51,7 +51,7 @@ $$
 a \in \mathrm{acl}(A\cup\{b\}) \setminus \mathrm{acl}(A) \;\implies\; b \in \mathrm{acl}(A\cup\{a\}) \tag{5.1}
 $$
 
-（证明见习题 5.3）。因此 $(D, \mathrm{acl})$ 构成一个**预几何**（抽象无穷拟阵，呼应卷九·第 8 章）：如同向量空间的基或域的超越基，任意两个 $\mathrm{acl}$-独立且生成 $D\cap M$ 的极大独立集（基）具有完全相同的基数，称为 $D(\mathcal{M})$ 的**维数** $\dim D(\mathcal{M})$。特别地，若整个理论 $T$ 强极小（公式 $x=x$ 强极小），则**任何两个模型 $\mathcal{M},\mathcal{N}\models T$ 同构当且仅当 $\dim\mathcal{M}=\dim\mathcal{N}$**；因此对一切不可数基数 $\kappa > |\mathcal{L}|$，模型基数必等于其维数，故 $T$ 自动为 $\kappa$-范畴（统一解释了无限向量空间与 $\mathrm{ACF}_p$ 的不可数范畴性）。
+（证明见习题 5.3）。因此 $(D, \mathrm{acl})$ 构成一个**预几何**（抽象无穷拟阵，呼应卷九第 8 章）：如同向量空间的基或域的超越基，任意两个 $\mathrm{acl}$-独立且生成 $D\cap M$ 的极大独立集（基）具有完全相同的基数，称为 $D(\mathcal{M})$ 的**维数** $\dim D(\mathcal{M})$。特别地，若整个理论 $T$ 强极小（公式 $x=x$ 强极小），则**任何两个模型 $\mathcal{M},\mathcal{N}\models T$ 同构当且仅当 $\dim\mathcal{M}=\dim\mathcal{N}$**；因此对一切不可数基数 $\kappa > |\mathcal{L}|$，模型基数必等于其维数，故 $T$ 自动为 $\kappa$-范畴（统一解释了无限向量空间与 $\mathrm{ACF}_p$ 的不可数范畴性）。
 
 ### 5.2.2 Morley 秩与 Morley 不可数范畴性定理
 
@@ -115,13 +115,13 @@ $$
 
 ### 5.3.2 典范基与虚元消除 $T^{\mathrm{eq}}$
 
-每个驻留型 $p\in S_n(\mathbb{M})$ 的唯一全局定义（在稳定理论中每个型皆可定义，即对每个 $\varphi$ 有带参公式 $\mathrm{d}_p\varphi(\vec{y})$ 使“$\varphi(\vec{x},\vec{b})\in p \iff \mathbb{M}\models\mathrm{d}_p\varphi(\vec{b})$”）引出最小定义参数集——**典范基**（canonical base）$\mathrm{Cb}(p)$。由于可定义等价关系的等价类未必是原论域 $\mathbb{M}$ 中的真实元素，Shelah 为每个 $\emptyset$-可定义等价关系 $E$ 形式添加商集 $\mathbb{M}^n/E$ 作为新类（sorts），构成**虚元扩张** $T^{\mathrm{eq}}$；当 $p$ 在 $A$ 上不分叉时，典范基落于 $\mathrm{acl}^{\mathrm{eq}}(A)$ 中。$\mathrm{ACF}_p$ 本身即拥有虚元消除（每个商集均可由代数簇坐标参数化，衔接卷四·第 11 章模空间观点）。
+每个驻留型 $p\in S_n(\mathbb{M})$ 的唯一全局定义（在稳定理论中每个型皆可定义，即对每个 $\varphi$ 有带参公式 $\mathrm{d}_p\varphi(\vec{y})$ 使“$\varphi(\vec{x},\vec{b})\in p \iff \mathbb{M}\models\mathrm{d}_p\varphi(\vec{b})$”）引出最小定义参数集——**典范基**（canonical base）$\mathrm{Cb}(p)$。由于可定义等价关系的等价类未必是原论域 $\mathbb{M}$ 中的真实元素，Shelah 为每个 $\emptyset$-可定义等价关系 $E$ 形式添加商集 $\mathbb{M}^n/E$ 作为新类（sorts），构成**虚元扩张** $T^{\mathrm{eq}}$；当 $p$ 在 $A$ 上不分叉时，典范基落于 $\mathrm{acl}^{\mathrm{eq}}(A)$ 中。$\mathrm{ACF}_p$ 本身即拥有虚元消除（每个商集均可由代数簇坐标参数化，衔接卷四第 11 章模空间观点）。
 
 > [!WARNING] 不可辨识序列 vs 不可辨识集，与 $\mathrm{DLO}$ 稳定性误判
 > (1) **不可辨识序列未必是不可辨识集**：例如 $({\mathbb{Q}},<)$ 中任意严格递增序列 $0<1<2<\cdots$ 是关于序关系的不可辨识序列，但互换 $0$ 与 $1$ 后 $x<y$ 变为假，故不是不可辨识集（事实上稳定理论中所有不可辨识序列自动成为不可辨识集）。
 >   (2) **混淆 $\aleph_0$-范畴与 $\omega$-稳定**：$\mathrm{DLO}$ 虽为 $\aleph_0$-范畴（唯一可数模型 ${\mathbb{Q}}$），但在参数集 ${\mathbb{Q}}$ 上每个无理数切分都确定一个互异的 $1$-型，故 $|S_1({\mathbb{Q}})| = 2^{\aleph_0} > \aleph_0$，甚至完全不稳定（因其直接定义全序 $<$）。
 
-## 5.4 代码镜像：类型树、拟阵 $\mathrm{acl}$ 闭包与 Rado 图
+## 5.4 代码：类型树、拟阵 $\mathrm{acl}$ 闭包与 Rado 图
 
 ### Python：${\mathbb{F}}_2$-向量空间 $\mathrm{acl}$ 拟阵基、CB 秩计算与 Rado 图验证
 

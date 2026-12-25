@@ -1,6 +1,6 @@
 # 《超级代数学：对称、分类、几何对偶与算术前沿》目录
 
-> 汇集 **J.S. Milne**、**Ravi Vakil**、**Pavel Etingof**、**Keith Conrad**、**Sheldon Axler**、**Andreas Gathmann**、**Jean-Louis Loday & Bruno Vallette**、**William Stein**、**The Stacks Project**、**Grinberg & Reiner**、**Fomin–Williams–Zelevinsky**、**Clausen & Scholze**、**Mazza–Voevodsky–Weibel** 等 28 部开放获取经典原著精华，配备 Lean 4 形式化与 SymPy 符号计算镜像及全 22 章 132 题完整习题全解。
+> 汇集 **J.S. Milne**、**Ravi Vakil**、**Pavel Etingof**、**Keith Conrad**、**Sheldon Axler**、**Andreas Gathmann**、**Jean-Louis Loday & Bruno Vallette**、**William Stein**、**The Stacks Project**、**Grinberg & Reiner**、**Fomin–Williams–Zelevinsky**、**Clausen & Scholze**、**Mazza–Voevodsky–Weibel** 等 28 部开放获取经典原著精华，配备 Lean 4 形式化与 SymPy 符号计算及全 22 章 132 题完整习题全解。
 
 - [前言](./00-preface.md)
 
@@ -51,7 +51,7 @@
 
 - [附录 A 代数学核心术语中英对照与“数学—Lean 4”速查词典](./app-a-glossary.md)
 - [附录 B 原著蓝本定位与跨卷接口溯源表](./app-b-reading-guide.md)
-- [名词索引（英中对照）](./app-d-index.md)
+- [名词索引](./app-d-index.md)
 
 ## 独立配套册
 

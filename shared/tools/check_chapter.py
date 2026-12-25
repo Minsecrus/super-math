@@ -182,7 +182,7 @@ CHK_SOLUTIONS_TEX = r"""\ifdefined\catcompact\else\def\catcompact{1}\fi
   \needspace{4\baselineskip}%
   \phantomsection
   \addcontentsline{toc}{section}{#1 参考解答}%
-  \markboth{#1 参考解答}{#1 参考解答}%
+  \smSetSolutionMark{#1}%
   {\centering\large\bfseries\color{PrimaryNavy} #1\quad 参考解答\par}%
   \nopagebreak\vspace{2pt}%
   \noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}\par\nopagebreak\vspace{4pt}%

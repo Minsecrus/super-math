@@ -51,7 +51,7 @@ CHAPTER_SPECS = [
     ("22_subfactors_free_probability.tex", "22-subfactors-free-probability.md", 22, "第 22 章 算子代数进阶：因子分类、Jones 次因子与自由概率"),
     ("app_a_glossary.tex", "app-a-glossary.md", "A", "附录 A 分析学核心术语中英对照与“不等式–代码”速查词典"),
     ("app_c_reading_guide.tex", "app-b-reading-guide.md", "B", "附录 B 原著蓝本定位与跨卷接口溯源表"),
-    ("app_d_index.tex", "app-d-index.md", None, "名词索引（英中对照）"),
+    ("app_d_index.tex", "app-d-index.md", None, "名词索引"),
     ("app_b_solutions.tex", "solutions.md", None, "配套习题全解"),
 ]
 
@@ -1206,7 +1206,9 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str], collected_ti
         if env == "masterbox":
             hdr = f"[!NOTE] {convert_inline_text(opt, labels)}" if opt else "[!NOTE] 按语"
             return "\n" + blockquote_lines(body, hdr) + "\n"
-        return f"\n---\n\n#### 数值与代码镜像{suffix}\n\n{body}\n\n---\n"
+        opt_md = convert_inline_text(opt, labels).strip() if opt else ""
+        heading = f"#### {opt_md}" if opt_md else "#### 代码"
+        return f"\n---\n\n{heading}\n\n{body}\n\n---\n"
 
     text = re.sub(
         r"\\begin\{(intuition|codemirror|pitfall|masterbox)\}(?:\[([^\]]*)\])?(.*?)\\end\{\1\}",
@@ -1255,7 +1257,7 @@ def write_summary(generated: List[Tuple[str, str]]) -> None:
     lines = [
         "# 《超级分析学：正则性、对偶、算子与随机演化》目录",
         "",
-        "> 汇集 **Sheldon Axler**、**Terence Tao**、**John K. Hunter & Bruno Nachtergaele**、**Allen Hatcher**、**Gerald Teschl**、**Maciej Zworski**、**Rick Durrett**、**Ramon van Handel**、**Leon Simon**、**Martin Hairer** 等 24 部开放获取经典原著精华，配备 Python（NumPy / SciPy / JAX / Diffrax）数值镜像与完整习题全解。",
+        "> 汇集 **Sheldon Axler**、**Terence Tao**、**John K. Hunter & Bruno Nachtergaele**、**Allen Hatcher**、**Gerald Teschl**、**Maciej Zworski**、**Rick Durrett**、**Ramon van Handel**、**Leon Simon**、**Martin Hairer** 等 24 部开放获取经典原著精华，配备 Python（NumPy / SciPy / JAX / Diffrax）数值实验与完整习题全解。",
         "",
     ]
     part_headers = {

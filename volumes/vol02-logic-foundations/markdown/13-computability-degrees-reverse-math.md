@@ -1,7 +1,7 @@
 # 第 13 章 图灵度、算术/解析层级与逆向数学五大系统
 
 > [!TIP] 测定经典数学定理各自所需的最小公理强度
-> 在卷九·第 10 章停机问题不可判定性之上，可计算性理论进一步剖析不可解集之间的精细度结构（Post 问题、Friedberg–Muchnik 有限伤害优先法与 Jockusch–Soare 低基定理）。在此根基上，**逆向数学**（reverse mathematics）反其道而行之：固定弱基理论 $\mathrm{RCA}_0$，将分析、拓扑、代数与组合定理一一精确校准到“五大基准系统”（$\mathrm{RCA}_0 < \mathrm{WKL}_0 < \mathrm{ACA}_0 < \mathrm{ATR}_0 < \Pi^1_1\text{-}\mathrm{CA}_0$）及超出线性序列的逆向数学“动物园”中。
+> 在卷九第 10 章停机问题不可判定性之上，可计算性理论进一步剖析不可解集之间的精细度结构（Post 问题、Friedberg–Muchnik 有限伤害优先法与 Jockusch–Soare 低基定理）。在此根基上，**逆向数学**（reverse mathematics）反其道而行之：固定弱基理论 $\mathrm{RCA}_0$，将分析、拓扑、代数与组合定理一一精确校准到“五大基准系统”（$\mathrm{RCA}_0 < \mathrm{WKL}_0 < \mathrm{ACA}_0 < \mathrm{ATR}_0 < \Pi^1_1\text{-}\mathrm{CA}_0$）及超出线性序列的逆向数学“动物园”中。
 
 ## 13.1 算术层级、图灵跳跃与优先法
 
@@ -55,7 +55,7 @@ $$
 > 1. Heine–Borel 紧致性：闭区间 $[0,1]$ 的任意可数开覆盖均有有限子覆盖；
 > 2. 极值定理：任意 $[0,1]$ 上连续实函数均有界并达到最大值（见习题 13.3）；
 > 3. Brouwer 不动点定理：任意 $[0,1]^n$ 到自身的连续映射必有不动点；
-> 4. Peano ODE 局部存在定理（回调第 7 章非标准证明与卷三·第 14 章）；
+> 4. Peano ODE 局部存在定理（回调第 7 章非标准证明与卷三第 14 章）；
 > 5. 可分 Banach 空间上的 Hahn–Banach 延拓定理；
 > 6. 任意可数非平凡交换环存在**素理想**（见习题 13.5）。
 
@@ -75,7 +75,7 @@ $$
 
 五大系统呈现严格的线性强度链：$\mathrm{RCA}_0 < \mathrm{WKL}_0 < \mathrm{ACA}_0 < \mathrm{ATR}_0 < \Pi^1_1\text{-}\mathrm{CA}_0$。然而自 1990 年代起，研究者发现众多自然定理并非落在这条主线上，构成错综复杂的逆向数学“动物园”（RM Zoo）。最著名的代表即二元二色无限 Ramsey 定理 $\mathrm{RT}^2_2$：**Seetapun 定理**证明 $\mathrm{RT}^2_2\not\vdash\mathrm{ACA}_0$（事实上 $\mathrm{RT}^2_2$ 严格弱于 $\mathrm{ACA}_0$），而 **Liu 定理**（2012）证明 $\mathrm{RT}^2_2\not\vdash\mathrm{WKL}_0$（反向亦不成立），故 $\mathrm{RT}^2_2$ 与 $\mathrm{WKL}_0$ 在 $\mathrm{RCA}_0$ 上完全**不可比较**。
 
-## 13.4 代码镜像：优先法伤害模拟器与算术层级分类器
+## 13.4 代码：优先法伤害模拟器与算术层级分类器
 
 下面 Python 脚本完成两项演示：(1) 模拟 Friedberg–Muchnik 优先法阶段表（对给定模拟神谕动作序列实时统计需求 $R_k$ 受伤次数并检验上界 $\le 2^k-1$）；(2) 实现前束算术公式量词前缀（$\Sigma^0_n / \Pi^0_n$）自动分类器。
 

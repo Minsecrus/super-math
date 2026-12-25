@@ -207,7 +207,7 @@ $$
 > 2. $\mathrm{GL}(X, Y)$ 是 $\mathcal{B}(X, Y)$ 中的开集：若 $A \in \mathrm{GL}(X, Y)$ 且 $\|A^{-1}\|\,\|H\| < 1$，则 $A + H \in \mathrm{GL}(X, Y)$，且求逆映射 $\mathrm{Inv} : A \mapsto A^{-1}$ 在 $\mathrm{GL}(X, Y)$ 上连续（事实上 $C^\infty$，导数为 $D(\mathrm{Inv})(A)[H] = -A^{-1} H A^{-1}$）。
 
 **证明.** (1) 因 $\sum_{k=0}^\infty \|B^k\| \le \sum_{k=0}^\infty \|B\|^k = (1-\|B\|)^{-1} < \infty$，完备空间 $\mathcal{B}(X, X)$ 中绝对收敛级数必收敛于某算子 $S$。直接乘开 $(I - B)\sum_{k=0}^N B^k = I - B^{N+1} \to I$，左右皆同，故 $S = (I - B)^{-1}$。
-  (2) 写 $A + H = A(I + A^{-1}H)$。因 $\|{-A^{-1}H}\| \le \|A^{-1}\|\,\|H\| < 1$，由 (1) 知 $I + A^{-1}H$ 可逆，故 $(A+H)^{-1} = (I + A^{-1}H)^{-1} A^{-1} = A^{-1} - A^{-1} H A^{-1} + O(\|H\|^2)$，同时给出连续性与 Fréchet 导数。（本引理的有限维矩阵扰动版本与条件数分析见卷十·第 1–2 章。） $\blacksquare$
+  (2) 写 $A + H = A(I + A^{-1}H)$。因 $\|{-A^{-1}H}\| \le \|A^{-1}\|\,\|H\| < 1$，由 (1) 知 $I + A^{-1}H$ 可逆，故 $(A+H)^{-1} = (I + A^{-1}H)^{-1} A^{-1} = A^{-1} - A^{-1} H A^{-1} + O(\|H\|^2)$，同时给出连续性与 Fréchet 导数。（本引理的有限维矩阵扰动版本与条件数分析见卷十第 1–2 章。） $\blacksquare$
 
 > [!IMPORTANT] 定理 3.11（Banach 空间反函数定理）
 > 设 $X, Y$ 为 Banach 空间，$U \subseteq X$ 为开集，$F \in C^1(U, Y)$。若在 $x_0 \in U$ 处导数 $A \coloneqq DF(x_0) \in \mathrm{GL}(X, Y)$，则存在开邻域 $V \ni x_0$（$V \subseteq U$）与开邻域 $W \ni y_0 \coloneqq F(x_0)$，使得 $F|_V : V \to W$ 是 $C^1$ 微分同胚（双射且逆映射 $F^{-1} \in C^1(W, V)$），并满足
@@ -268,7 +268,7 @@ $$
 > F(x, y) = 0 \iff y = g(x),
 > $$
 >
->   且导数满足**隐式微分公式**（直供卷十·第 1、9 章的隐式微分和伴随灵敏度分析）：
+>   且导数满足**隐式微分公式**（直供卷十第 1、9 章的隐式微分和伴随灵敏度分析）：
 >
 > $$
 > Dg(x) = -\bigl[D_y F(x, g(x))\bigr]^{-1} \circ D_x F(x, g(x)).
@@ -295,15 +295,15 @@ $$
 > (\psi \circ F \circ \varphi^{-1})(u_1, \dots, u_n) = (u_1, \dots, u_r, 0, \dots, 0).
 > $$
 
- **证明要点**：不妨设 $x_0 = 0,\, F(0) = 0$ 且 $DF(0)$ 左上 $r \times r$ 子块可逆。将坐标拆分 $x = (x', x'') \in \mathbb{R}^r \times \mathbb{R}^{n-r}$、$F = (F', F'') \in \mathbb{R}^r \times \mathbb{R}^{m-r}$。先对 $(x', x'') \mapsto (F'(x', x''), x'')$ 应用反函数定理将其拉直为 $\widetilde{F}(u', u'') = (u', h(u', u''))$。由于 $\operatorname{rank} D\widetilde{F} \equiv r$ 而左上块已是 $I_r$，迫使 $\frac{\partial h}{\partial u''} \equiv 0$，即在凸邻域上 $h$ 仅依赖 $u'$。最后令 $\psi(y', y'') = (y', y'' - h(y'))$ 即消去 $h$。此定理的流形光滑版本（浸入、淹没与正则子流形理论）详见卷五·第 1 章。
+ **证明要点**：不妨设 $x_0 = 0,\, F(0) = 0$ 且 $DF(0)$ 左上 $r \times r$ 子块可逆。将坐标拆分 $x = (x', x'') \in \mathbb{R}^r \times \mathbb{R}^{n-r}$、$F = (F', F'') \in \mathbb{R}^r \times \mathbb{R}^{m-r}$。先对 $(x', x'') \mapsto (F'(x', x''), x'')$ 应用反函数定理将其拉直为 $\widetilde{F}(u', u'') = (u', h(u', u''))$。由于 $\operatorname{rank} D\widetilde{F} \equiv r$ 而左上块已是 $I_r$，迫使 $\frac{\partial h}{\partial u''} \equiv 0$，即在凸邻域上 $h$ 仅依赖 $u'$。最后令 $\psi(y', y'') = (y', y'' - h(y'))$ 即消去 $h$。此定理的流形光滑版本（浸入、淹没与正则子流形理论）详见卷五第 1 章。
 
-## 3.4 数值镜像：不动点收缩率与 Newton–Kantorovich 收敛域
+## 3.4 数值实验：不动点收缩率与 Newton–Kantorovich 收敛域
 
 反函数定理证明中所用的固定斜率迭代 $G_y(x) = x + [DF(x_0)]^{-1}(y - F(x))$（简化 Newton 法）呈现**线性收敛**；若在每一步动态更新导数逆 $[DF(x_k)]^{-1}$，便得到 **Newton–Kantorovich 迭代** $x_{k+1} = x_k - [DF(x_k)]^{-1} F(x_k)$，在满秩解附近具有**局部二次收敛**（每步有效数字大致翻倍）。
 
 ——
 
-#### 数值与代码镜像：Python / NumPy：线性压缩迭代 vs Newton–Kantorovich 二次收敛与 ODE 爆破
+#### Python / NumPy：线性压缩迭代 vs Newton–Kantorovich 二次收敛与 ODE 爆破
 
 下方脚本在二维非线性方程组 $F(x, y) = (x^2 + y^2 - 1,\; y - e^x + 1) = 0$ 上对比固定 Jacobian 压缩映射（反函数定理构造）与完整 Newton–Kantorovich 迭代的收敛速度，并检查 Kantorovich 充分收敛判据 $h_0 = \|[DF(x_0)]^{-1}\|\,\|x_1 - x_0\|\,L \le 1/2$；随后演示初值问题 $u' = u^2,\, u(0) = 1$ 的 Picard 迭代在 $[0, 0.4]$ 上快速收敛，但在接近有限时间爆破点 $T = 1$（如 $[0, 0.85]$）时收敛显著变慢。
 
@@ -375,7 +375,7 @@ if __name__ == "__main__":
 > [!NOTE] 多维视角贯通：非线性分析的三大支点
 > - **硬分析与定量算法视角**：Banach 压缩映射不仅证明存在唯一性，更给出显式几何收敛速率与 Bielecki 指数加权范数技巧；Neumann 级数则把线性扰动的定量逆界直接注入反函数定理。
 > - **软分析与拓扑度视角**：当压缩性缺失时，Schauder 投影把无穷维紧凸映射化归为有限维 Brouwer 定理，而 Leray–Schauder 择一将非线性 PDE 的存在性问题转化为建立一致先验估计。
-> - **几何与优化接口（卷五·第 1 章 / 卷十·第 1、9 章）**：Fréchet 微分、隐函数微分公式 $Dg = -(D_y F)^{-1} D_x F$ 与常秩定理直接应用于流形几何的正则子流形刻画，以及科学计算中的隐式自动微分与伴随灵敏度法。
+> - **几何与优化接口（卷五第 1 章 / 卷十第 1、9 章）**：Fréchet 微分、隐函数微分公式 $Dg = -(D_y F)^{-1} D_x F$ 与常秩定理直接应用于流形几何的正则子流形刻画，以及科学计算中的隐式自动微分与伴随灵敏度法。
 
 ## 本章习题
 

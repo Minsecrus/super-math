@@ -38,7 +38,7 @@
 
 \subsection{命题紧致性、Craig 插值与 Beth 可定义性}
 
-对任意命题变元集合 $V$（可不可数），赋予 $\{0,1\}$ 离散拓扑，则全部赋值构成紧致 Hausdorff 乘积空间 $\{0,1\}^V$（Tychonoff 定理，卷三·第~2 章）。每个公式 $\varphi$ 仅含有限个变元，其模型集 $U_\varphi=\{v\in\{0,1\}^V : v(\varphi)=1\}$ 既是开集又是闭集（闭开柱集）。句子集 $\Gamma$ 的每个有限子集均可满足，等价于闭集族 $\{U_\varphi\}_{\varphi\in\Gamma}$ 具备有限交性质；由空间紧致性立即推出 $\bigcap_{\varphi\in\Gamma} U_\varphi \neq \emptyset$，这就是\term{命题紧致性定理}（无需任何证明系统即可得到）。
+对任意命题变元集合 $V$（可不可数），赋予 $\{0,1\}$ 离散拓扑，则全部赋值构成紧致 Hausdorff 乘积空间 $\{0,1\}^V$（Tychonoff 定理，卷三第~2 章）。每个公式 $\varphi$ 仅含有限个变元，其模型集 $U_\varphi=\{v\in\{0,1\}^V : v(\varphi)=1\}$ 既是开集又是闭集（闭开柱集）。句子集 $\Gamma$ 的每个有限子集均可满足，等价于闭集族 $\{U_\varphi\}_{\varphi\in\Gamma}$ 具备有限交性质；由空间紧致性立即推出 $\bigcap_{\varphi\in\Gamma} U_\varphi \neq \emptyset$，这就是\term{命题紧致性定理}（无需任何证明系统即可得到）。
 
 \begin{theorem}[命题 Craig 插值与 Beth 可定义性]\label{thm:ch2-craig-beth}\idxtarget{idx:ch2-craig}
   记 $\mathrm{var}(\varphi)$ 为公式 $\varphi$ 出现的命题变元集。
@@ -108,7 +108,7 @@ Gentzen 的\term{自然演绎}（natural deduction）以假设管理为核心，
 
 \subsection{Curry--Howard 对应：正规化即 \texorpdfstring{$\beta$}{beta}-归约}
 
-如卷一·第~9 章笛卡尔闭范畴（CCC）所示，直觉主义命题自然演绎（含 $\land,\to,\lor,\top,\bot$）与简单类型 $\lambda$-演算之间构成严格的语法与动力学同构：
+如卷一第~9 章笛卡尔闭范畴（CCC）所示，直觉主义命题自然演绎（含 $\land,\to,\lor,\top,\bot$）与简单类型 $\lambda$-演算之间构成严格的语法与动力学同构：
 
 \begin{table}[H]
   \centering
@@ -216,7 +216,7 @@ $\mathbf{LK}$ 包含恒等公理 $A\Rightarrow A$、以下三组\term{结构规�
   对结论仅含前束范式句子的无切 $\mathbf{LK}$ 推导，利用量词规则与命题规则的可交换性将全部量词引入规则统一下移至推导底部，形成一条纯由无量词公式构成的\term{中矢列}（midsequent）$\Rightarrow \psi(\vec{t}^{(1)}),\dots,\psi(\vec{t}^{(m)})$。中矢列之上完全由命题规则推得，故 $\bigvee_{j=1}^m \psi(\vec{t}^{(j)})$ 必为命题重言式。
 \end{proof}
 
-虽然切消保持可导定理集合不变，但在证明复杂度上却付出极大代价：记 $2_0(n)=n$、$2_{k+1}(n)=2^{2_k(n)}$ 为指数塔函数。Statman 与 Orevkov 构造出一族仅需 $O(n)$ 步带切证明（通过反复复合自应用引理实现压缩）的一阶矢列，其任何无切推导的长度都至少为指数塔 $2_n(c)$ 量级（\term{非初等膨胀}, nonelementary blow-up；命题片段的膨胀则至多为单指数）。这一现象在日常数学中对应直观事实：复用中间引理能够指数级缩短论证篇幅。
+虽然切消保持可导定理集合不变，但在证明复杂度上付出极大代价：记 $2_0(n)=n$、$2_{k+1}(n)=2^{2_k(n)}$ 为指数塔函数。Statman 与 Orevkov 构造出一族仅需 $O(n)$ 步带切证明（通过反复复合自应用引理实现压缩）的一阶矢列，其任何无切推导的长度都至少为指数塔 $2_n(c)$ 量级（\term{非初等膨胀}, nonelementary blow-up；命题片段的膨胀则至多为单指数）。这一现象在日常数学中对应直观事实：复用中间引理能够指数级缩短论证篇幅。
 
 \begin{pitfall}[切消、规则错误与 $(\forall\mathrm{R}^*)$ 特征变元陷阱]
   (1) \textbf{遗忘特征变元限制导致伪证}：若在 $(\forall\mathrm{R}^*)$ 中允许 $y$ 在左端自由出现，便可从 $A(y)\Rightarrow A(y)$ 错误推出 $A(y)\Rightarrow \forall x\,A(x)$，进而在带切后导出 $A(t)\Rightarrow\forall x\,A(x)$；在切消推越 $(\forall\mathrm{R}^*)$ 时同样必须先对特征变元做 $\alpha$-重命名，避开右前提中所有自由变元。
@@ -224,7 +224,7 @@ $\mathbf{LK}$ 包含恒等公理 $A\Rightarrow A$、以下三组\term{结构规�
 \end{pitfall}
 
 % ----------------------------------------------------------------------------
-\section{代码镜像：命题 \textbf{LK} 切消重写器与 Lean 4 构造证明}\label{sec:ch2-code}
+\section{代码：命题 \textbf{LK} 切消重写器与 Lean 4 构造证明}\label{sec:ch2-code}
 % ----------------------------------------------------------------------------
 
 \begin{codemirror}[Python：带归约轨迹统计的命题 \textbf{LK} 切消重写器]

@@ -334,16 +334,49 @@
 }
 \makeatother
 
-% --- 页眉页脚 ---
+% --- 页眉页脚（自动截去冒号后副标题，单栏模式自动防止左右页眉重影或碰撞） ---
 \usepackage{fancyhdr}
+\makeatletter
+\long\def\sm@stripcolon@cn#1：#2\sm@end{#1}
+\long\def\sm@stripcolon@en#1:#2\sm@end{#1}
+\newcommand{\smShortMark}[1]{%
+  \expandafter\sm@stripcolon@en\sm@stripcolon@cn #1：\sm@end:\sm@end
+}
+\newcommand{\smSetSolutionMark}[1]{%
+  \ifnum\catcompact=1
+    \markboth{\smShortMark{#1} 参考解答}{\smShortMark{#1} 参考解答}%
+  \else
+    \markboth{\smShortMark{#1}}{参考解答}%
+  \fi
+}
+\newcommand{\sm@oneside@header}{%
+  \begingroup
+  \protected@edef\sm@tmp@l{\leftmark}%
+  \protected@edef\sm@tmp@r{\rightmark}%
+  \sbox\z@{\footnotesize\color{MutedText}\nouppercase{\leftmark}}%
+  \ifx\sm@tmp@l\sm@tmp@r
+    \hbox to \headwidth{\box\z@\hfil}%
+  \else
+    \sbox\tw@{\footnotesize\color{MutedText}\nouppercase{\rightmark}}%
+    \ifdim\wd\tw@=\z@
+      \hbox to \headwidth{\box\z@\hfil}%
+    \else
+      \ifdim\dimexpr\wd\z@+\wd\tw@+1.5em\relax>\headwidth
+        \hbox to \headwidth{\box\z@\hfil}%
+      \else
+        \hbox to \headwidth{\box\z@\hfil\box\tw@}%
+      \fi
+    \fi
+  \fi
+  \endgroup
+}
 \fancypagestyle{fancy}{%
   \fancyhf{}%
   \ifnum\catcompact=1
     \fancyhead[LE]{\footnotesize\color{MutedText}\nouppercase{\leftmark}}%
     \fancyhead[RO]{\footnotesize\color{MutedText}\nouppercase{\rightmark}}%
   \else
-    \fancyhead[L]{\small\color{MutedText}\nouppercase{\leftmark}}%
-    \fancyhead[R]{\small\color{MutedText}\nouppercase{\rightmark}}%
+    \fancyhead[C]{\sm@oneside@header}%
   \fi
   \fancyfoot[C]{\small\color{MutedText}—\;\thepage\;—}%
   \renewcommand{\headrulewidth}{0.4pt}%
@@ -351,6 +384,27 @@
   \renewcommand{\footrulewidth}{0pt}%
 }
 \pagestyle{fancy}
+\AtBeginDocument{%
+  \renewcommand{\chaptermark}[1]{%
+    \markboth{%
+      \ifnum\c@secnumdepth>\m@ne
+        \if@mainmatter
+          \CTEXthechapter\quad
+        \fi
+      \fi
+      \smShortMark{#1}%
+    }{}%
+  }%
+  \renewcommand{\sectionmark}[1]{%
+    \markright{%
+      \ifnum\c@secnumdepth>\z@
+        \thesection\quad
+      \fi
+      \smShortMark{#1}%
+    }%
+  }%
+}
+\makeatother
 
 \fancypagestyle{plain}{%
   \fancyhf{}%
@@ -505,9 +559,10 @@
     left=6pt, right=5pt, top=3.5pt, bottom=3.5pt,
     before skip=4.5pt, after skip=4.5pt
   ]
-  \textbf{\color{PrimaryNavy}代码与类型镜像}%
-  \if\relax\detokenize{#1}\relax\else\;\textbf{\color{PrimaryNavy}·\;#1}\fi
-  \par\vspace{1.5pt}\noindent\ignorespaces
+  \if\relax\detokenize{#1}\relax\else
+    \textbf{\color{PrimaryNavy}#1}\par\vspace{1.5pt}%
+  \fi
+  \noindent\ignorespaces
 }{%
   \end{tcolorbox}%
 }
@@ -561,7 +616,7 @@
   \par\addvspace{4pt}%
 }
 
-% --- 代码高亮配置（全六卷代码镜像语言：Haskell / TypeScript / Python / Lean 4 / Rust） ---
+% --- 代码高亮配置（全系列配套代码语言：Haskell / TypeScript / Python / Lean 4 / Rust） ---
 \usepackage{listings}
 \lstset{
   basicstyle=\ttfamily\scriptsize,

@@ -42,14 +42,14 @@
 **表 B.1：第一、二编（第 1–6 章）原著溯源与跨卷接口矩阵**
 
 
-| 本卷章节 | 主要数学原著定位 | 数值镜像与反例要点 | 跨卷接口（向上调用 / 向下输出） |
+| 本卷章节 | 主要数学原著定位 | 数值实验与反例要点 | 跨卷接口（向上调用 / 向下输出） |
 | --- | --- | --- | --- |
-| 第 1 章 现代概率极限定理、遍历论与 Markov/Lévy 过程 | Durrett PTE Ch. 1–3, 6–7；Levin–Peres Ch. 1–4 | Python：Cramér 倾移抽样、无理旋转遍历收敛与重尾 Lévy 跳跃；重尾破坏大偏差 | 调用卷三·第 4–7、9、12、14、16、18 章与卷九·第 17 章；输出至本卷第 2–3、7–9 章与卷十·第 15 章 |
-| 第 2 章 条件期望与鞅论 | Durrett PTE Ch. 4；van Handel Ch. 2–3 | Python：双边界赌徒破产停时核验与非 UI 乘性鞅质量逃逸；无界停时倍投陷阱 | 调用卷三·第 4–7、10、12、17 章；输出至本卷第 3–4、8、16、18 章 |
-| 第 3 章 布朗运动、It\^o 随机分析、随机控制/滤波与粗糙路径 | Durrett PTE Ch. 7；van Handel Ch. 4–7；Chevyrev–Kormilitzin；Hairer RegStruct | Python：布朗二次变差、It\^o vs Stratonovich 积分、Girsanov 漂移消除与 Kalman–Bucy 滤波 | 调用卷三·第 2–5、12–13、15–18 章；对接本卷第 7、9、13–14、17 章与卷十·第 14 章 |
-| 第 4 章 集中不等式、高维几何与随机矩阵 | Vershynin HDP Ch. 2–5；Tropp Matrix Ch. 1, 3, 6；Tao RMT Ch. 2；Speicher | Python：Wigner/MP 谱拟合、JL 保距与矩阵 Bernstein 尾界；弱收敛直方图屏蔽尖峰离群值 | 调用卷九·第 1 章与本卷第 2 章；输出至本卷第 5–6、11 章与卷十·第 4、15–17 章 |
-| 第 5 章 现代数理统计推断、高维估计与信息几何 | Duchi InfoStat Ch. 3, 5；Bach LTFP Ch. 8；Vershynin HDP Ch. 10 | Python：高斯自然梯度加速、高维 Lasso $\sqrt{s\log d/n}$ 标度与 James–Stein 占优；奇异模型 Fisher 退化 | 调用卷五·第 4 章与卷十·第 10–12、15 章；衔接本卷第 6、15–19 章 |
-| 第 6 章 信息论极小极大下界与统计学习理论 | Duchi InfoStat Ch. 2, 4, 9；SSBD UML Ch. 6, 26；Bach LTFP Ch. 4, 15 | Python：高维均值极小极大斜率、Rademacher 与 PAC–Bayes 界对比；良性过拟合打破一致收敛界 | 调用卷三·第 15 章、卷九·第 17 章与本卷第 2 章；对接卷十·第 9、17 章与本卷第 18–19 章 |
+| 第 1 章 现代概率极限定理、遍历论与 Markov/Lévy 过程 | Durrett PTE Ch. 1–3, 6–7；Levin–Peres Ch. 1–4 | Python：Cramér 倾移抽样、无理旋转遍历收敛与重尾 Lévy 跳跃；重尾破坏大偏差 | 调用卷三第 4–7、9、12、14、16、18 章与卷九第 17 章；输出至本卷第 2–3、7–9 章与卷十第 15 章 |
+| 第 2 章 条件期望与鞅论 | Durrett PTE Ch. 4；van Handel Ch. 2–3 | Python：双边界赌徒破产停时核验与非 UI 乘性鞅质量逃逸；无界停时倍投陷阱 | 调用卷三第 4–7、10、12、17 章；输出至本卷第 3–4、8、16、18 章 |
+| 第 3 章 布朗运动、It\^o 随机分析、随机控制/滤波与粗糙路径 | Durrett PTE Ch. 7；van Handel Ch. 4–7；Chevyrev–Kormilitzin；Hairer RegStruct | Python：布朗二次变差、It\^o vs Stratonovich 积分、Girsanov 漂移消除与 Kalman–Bucy 滤波 | 调用卷三第 2–5、12–13、15–18 章；对接本卷第 7、9、13–14、17 章与卷十第 14 章 |
+| 第 4 章 集中不等式、高维几何与随机矩阵 | Vershynin HDP Ch. 2–5；Tropp Matrix Ch. 1, 3, 6；Tao RMT Ch. 2；Speicher | Python：Wigner/MP 谱拟合、JL 保距与矩阵 Bernstein 尾界；弱收敛直方图屏蔽尖峰离群值 | 调用卷九第 1 章与本卷第 2 章；输出至本卷第 5–6、11 章与卷十第 4、15–17 章 |
+| 第 5 章 现代数理统计推断、高维估计与信息几何 | Duchi InfoStat Ch. 3, 5；Bach LTFP Ch. 8；Vershynin HDP Ch. 10 | Python：高斯自然梯度加速、高维 Lasso $\sqrt{s\log d/n}$ 标度与 James–Stein 占优；奇异模型 Fisher 退化 | 调用卷五第 4 章与卷十第 10–12、15 章；衔接本卷第 6、15–19 章 |
+| 第 6 章 信息论极小极大下界与统计学习理论 | Duchi InfoStat Ch. 2, 4, 9；SSBD UML Ch. 6, 26；Bach LTFP Ch. 4, 15 | Python：高维均值极小极大斜率、Rademacher 与 PAC–Bayes 界对比；良性过拟合打破一致收敛界 | 调用卷三第 15 章、卷九第 17 章与本卷第 2 章；对接卷十第 9、17 章与本卷第 18–19 章 |
 
 
 
@@ -57,16 +57,16 @@
 **表 B.2：第三、四编（第 7–14 章）原著溯源与跨卷接口矩阵**
 
 
-| 本卷章节 | 主要数学原著定位 | 数值镜像与反例要点 | 跨卷接口（向上调用 / 向下输出） |
+| 本卷章节 | 主要数学原著定位 | 数值实验与反例要点 | 跨卷接口（向上调用 / 向下输出） |
 | --- | --- | --- | --- |
-| 第 7 章 完整大偏差理论：Sanov、Gärtner–Ellis 与 Freidlin–Wentzell | Rassoul-Agha–Seppäläinen；Durrett PTE Ch. 2 | Python：指数倾斜重要抽样与二维非梯度双井 SDE 的 gMAM 作用量求解；缺乏指数紧性与非暴露点陷阱 | 调用卷三·第 11 章、卷八·第 11 章、卷九·第 17 章与卷十·第 10–11、14–15 章；支撑第 11、14、18 章 |
-| 第 8 章 分枝过程、Kingman 合并与 Markov 链截断 | Levin–Peres Ch. 4–18；Durrett PTE Ch. 4–5 | Python：Kingman 谱系树长、超立方体与鸽尾洗牌精确 Cutoff 曲线；乘积条件非 Cutoff 充分条件 | 调用卷九·第 1 章与卷十·第 15 章；对接本卷第 12–13 章随机树 |
-| 第 9 章 Lévy 过程、Dirichlet 型与奇异 SPDE 正则性结构 | Hairer RegStruct；Durrett PTE；经典 Dirichlet 型理论 | Python：$\alpha$-稳定跳跃涨落与二维 $\Phi^4_2$ Wick 重正化对比；缺补偿与朴素离散坍缩陷阱 | 调用卷三·第 12、16、18 章与卷八·第 14 章；衔接第 13–14 章 GFF 与 KPZ |
-| 第 10 章 点过程、行列式点过程（DPP）与随机几何 | Vershynin HDP；经典点过程、DPP 与随机几何理论 | Python：HKPV 精确 DPP 采样、Ginibre 超均匀标度与 2D 环面 Voronoi 验证；稀疏化破坏超均匀性 | 调用卷五·第 20 章凸几何与本卷第 4 章；支撑第 11 章正交多项式 DPP 与第 12 章连续渗流 |
-| 第 11 章 随机矩阵进阶：BBP、Tracy–Widom 与自由概率 | Tao RMT；Speicher Free Prob.；正交多项式与 BBP 文献 | Python：Bornemann Nyström 求积复现 $F_2(s)$ 与尖峰 Wishart BBP 扫描；四阶累积量偏移与重尾失效 | 调用卷三·第 22 章、卷六·第 11 章与卷十·第 2、4、17 章；支撑第 14 章 Airy 边缘涨落 |
-| 第 12 章 渗流理论、FKG/BK、随机簇模型与临界指数 | Duminil-Copin 60Y；Duminil-Copin Percolation Notes | Python：二维键渗流 S-曲线、三角格 Cardy 线性律、临界幂律与 Potts $q>4$ 一级相变检验 | 调用卷八·第 3、11–12、15 章与卷九·第 4–5 章；直接输出共形界面至第 13 章 |
-| 第 13 章 SLE、高斯自由场（GFF）与 Liouville 量子引力 | Berestycki RS；Berestycki–Powell GFF/LQG | Python：逆狭缝 $\mathrm{SLE}_\kappa$ 盒维数、FFT 二维 GFF 圆平均与 GMC 厚点验证；临界 $\gamma=2$ 退化陷阱 | 调用卷三·第 7、9、15–16 章与卷八·第 12、14–15 章；与第 12、14 章双向贯通 |
-| 第 14 章 KPZ 普适类与自旋玻璃：SK 模型与 Parisi 公式 | Corwin–Hammond；CQR KPZ；Panchenko Spin Distributions | Python：2D 指数 LPP/TASEP 的 KPZ 标度与 $N=14$ SK 自旋玻璃精确枚举；形式 KPZ 项与退火偏差陷阱 | 调用卷四·第 19 章、卷八·第 3 章与卷十·第 15 章；收束第四编统计物理概率 |
+| 第 7 章 完整大偏差理论：Sanov、Gärtner–Ellis 与 Freidlin–Wentzell | Rassoul-Agha–Seppäläinen；Durrett PTE Ch. 2 | Python：指数倾斜重要抽样与二维非梯度双井 SDE 的 gMAM 作用量求解；缺乏指数紧性与非暴露点陷阱 | 调用卷三第 11 章、卷八第 11 章、卷九第 17 章与卷十第 10–11、14–15 章；支撑第 11、14、18 章 |
+| 第 8 章 分枝过程、Kingman 合并与 Markov 链截断 | Levin–Peres Ch. 4–18；Durrett PTE Ch. 4–5 | Python：Kingman 谱系树长、超立方体与鸽尾洗牌精确 Cutoff 曲线；乘积条件非 Cutoff 充分条件 | 调用卷九第 1 章与卷十第 15 章；对接本卷第 12–13 章随机树 |
+| 第 9 章 Lévy 过程、Dirichlet 型与奇异 SPDE 正则性结构 | Hairer RegStruct；Durrett PTE；经典 Dirichlet 型理论 | Python：$\alpha$-稳定跳跃涨落与二维 $\Phi^4_2$ Wick 重正化对比；缺补偿与朴素离散坍缩陷阱 | 调用卷三第 12、16、18 章与卷八第 14 章；衔接第 13–14 章 GFF 与 KPZ |
+| 第 10 章 点过程、行列式点过程（DPP）与随机几何 | Vershynin HDP；经典点过程、DPP 与随机几何理论 | Python：HKPV 精确 DPP 采样、Ginibre 超均匀标度与 2D 环面 Voronoi 验证；稀疏化破坏超均匀性 | 调用卷五第 20 章凸几何与本卷第 4 章；支撑第 11 章正交多项式 DPP 与第 12 章连续渗流 |
+| 第 11 章 随机矩阵进阶：BBP、Tracy–Widom 与自由概率 | Tao RMT；Speicher Free Prob.；正交多项式与 BBP 文献 | Python：Bornemann Nyström 求积复现 $F_2(s)$ 与尖峰 Wishart BBP 扫描；四阶累积量偏移与重尾失效 | 调用卷三第 22 章、卷六第 11 章与卷十第 2、4、17 章；支撑第 14 章 Airy 边缘涨落 |
+| 第 12 章 渗流理论、FKG/BK、随机簇模型与临界指数 | Duminil-Copin 60Y；Duminil-Copin Percolation Notes | Python：二维键渗流 S-曲线、三角格 Cardy 线性律、临界幂律与 Potts $q>4$ 一级相变检验 | 调用卷八第 3、11–12、15 章与卷九第 4–5 章；直接输出共形界面至第 13 章 |
+| 第 13 章 SLE、高斯自由场（GFF）与 Liouville 量子引力 | Berestycki RS；Berestycki–Powell GFF/LQG | Python：逆狭缝 $\mathrm{SLE}_\kappa$ 盒维数、FFT 二维 GFF 圆平均与 GMC 厚点验证；临界 $\gamma=2$ 退化陷阱 | 调用卷三第 7、9、15–16 章与卷八第 12、14–15 章；与第 12、14 章双向贯通 |
+| 第 14 章 KPZ 普适类与自旋玻璃：SK 模型与 Parisi 公式 | Corwin–Hammond；CQR KPZ；Panchenko Spin Distributions | Python：2D 指数 LPP/TASEP 的 KPZ 标度与 $N=14$ SK 自旋玻璃精确枚举；形式 KPZ 项与退火偏差陷阱 | 调用卷四第 19 章、卷八第 3 章与卷十第 15 章；收束第四编统计物理概率 |
 
 
 
@@ -74,10 +74,10 @@
 **表 B.3：第五编（第 15–19 章）原著溯源与跨卷接口矩阵**
 
 
-| 本卷章节 | 主要数学原著定位 | 数值镜像与反例要点 | 跨卷接口（向上调用 / 向下输出） |
+| 本卷章节 | 主要数学原著定位 | 数值实验与反例要点 | 跨卷接口（向上调用 / 向下输出） |
 | --- | --- | --- | --- |
-| 第 15 章 因果推断：潜在结果、结构因果图与不变预测 | Hern\'an–Robins What If；Peters ICP；Pearl SCM 与 DML 文献 | Python：AIPW/DML 双重稳健对照、$d$-分离后门枚举、ICP 父节点识别与 Berkson 碰撞陷阱 | 调用本卷第 5–6 章与卷十·第 15、17 章；支撑第 16、18–19 章 |
-| 第 16 章 实验设计、自适应推断与多重假设检验（FDR） | Duchi InfoStat；Hern\'an–Robins；BH/Knockoff/e-过程/保形文献 | Python：可选窥探 e-过程、相关特征 Knockoff+、异方差局部保形预测与 Kiefer–Wolfowitz D/G-最优验证 | 调用本卷第 2、5–6 章与卷十·第 11、14 章；衔接第 15、18 章临床试验 |
-| 第 17 章 时间序列分析：ARMA/GARCH、谱密度与状态空间滤波 | Särkkä–Svensson；van Handel 滤波；经典谱分析与协整文献 | Python：AR(2) Bartlett/Welch 一致谱估计、Kalman–RTS 缺测平滑、GARCH(1,1) 与虚假回归检验 | 调用卷三·第 5、7、9、12 章与卷十·第 2、10、14–15 章；承接本卷第 3 章 |
-| 第 18 章 生存分析、鞅残差估计与非参数贝叶斯（DP） | Hern\'an–Robins；Blei VI；计数过程鞅与 Ghosal–van der Vaart 框架 | Python：右删失 KM/Greenwood/Log-rank/Cox 求解器、交叉风险失效对照与 DPMM 塌缩 Gibbs 采样 | 调用本卷第 2、5–6 章与卷十·第 6、15 章；对接第 19 章贝叶斯自由能 |
-| 第 19 章 代数统计、图模型 Markov 性质与奇异学习理论 | Drton–Sullivant；Watanabe 奇异学习理论框架 | Python：环面理想 Gröbner 基与纤维连通性、尖点/低秩 RLCT 估算与 1 隐层网络 WBIC 实测 | 调用卷四·第 9、17 章与卷十·第 4、11、15、17 章；收束全卷现代统计扩展 |
+| 第 15 章 因果推断：潜在结果、结构因果图与不变预测 | Hern\'an–Robins What If；Peters ICP；Pearl SCM 与 DML 文献 | Python：AIPW/DML 双重稳健对照、$d$-分离后门枚举、ICP 父节点识别与 Berkson 碰撞陷阱 | 调用本卷第 5–6 章与卷十第 15、17 章；支撑第 16、18–19 章 |
+| 第 16 章 实验设计、自适应推断与多重假设检验（FDR） | Duchi InfoStat；Hern\'an–Robins；BH/Knockoff/e-过程/保形文献 | Python：可选窥探 e-过程、相关特征 Knockoff+、异方差局部保形预测与 Kiefer–Wolfowitz D/G-最优验证 | 调用本卷第 2、5–6 章与卷十第 11、14 章；衔接第 15、18 章临床试验 |
+| 第 17 章 时间序列分析：ARMA/GARCH、谱密度与状态空间滤波 | Särkkä–Svensson；van Handel 滤波；经典谱分析与协整文献 | Python：AR(2) Bartlett/Welch 一致谱估计、Kalman–RTS 缺测平滑、GARCH(1,1) 与虚假回归检验 | 调用卷三第 5、7、9、12 章与卷十第 2、10、14–15 章；承接本卷第 3 章 |
+| 第 18 章 生存分析、鞅残差估计与非参数贝叶斯（DP） | Hern\'an–Robins；Blei VI；计数过程鞅与 Ghosal–van der Vaart 框架 | Python：右删失 KM/Greenwood/Log-rank/Cox 求解器、交叉风险失效对照与 DPMM 塌缩 Gibbs 采样 | 调用本卷第 2、5–6 章与卷十第 6、15 章；对接第 19 章贝叶斯自由能 |
+| 第 19 章 代数统计、图模型 Markov 性质与奇异学习理论 | Drton–Sullivant；Watanabe 奇异学习理论框架 | Python：环面理想 Gröbner 基与纤维连通性、尖点/低秩 RLCT 估算与 1 隐层网络 WBIC 实测 | 调用卷四第 9、17 章与卷十第 4、11、15、17 章；收束全卷现代统计扩展 |

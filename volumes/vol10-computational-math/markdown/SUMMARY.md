@@ -38,7 +38,7 @@
 
 - [附录 A 计算数学核心术语中英对照与“定义—误差/收敛—Python”速查词典](./app-a-glossary.md)
 - [附录 B 原著蓝本定位与跨卷接口溯源表](./app-b-reading-guide.md)
-- [名词索引（英中对照）](./app-d-index.md)
+- [名词索引](./app-d-index.md)
 
 ## 独立配套册
 

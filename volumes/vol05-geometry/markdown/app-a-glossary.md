@@ -240,13 +240,13 @@
 **表 A.12：第六编核心术语与“无坐标—坐标—DEC”速查表（第 21–22 章）**
 
   
-| 术语（中文 / English） | 无坐标（内蕴）表述 | 局部坐标 / 组合表达 | 数值镜像与跨卷接口 |
+| 术语（中文 / English） | 无坐标（内蕴）表述 | 局部坐标 / 组合表达 | 数值实验与跨卷接口 |
 | --- | --- | --- | --- |
 | $J$-全纯曲线与 Gromov 紧性 \newline $J$-Holomorphic Curve / Compactness | $\bar{\partial}_J u = \frac{1}{2}(\mathrm{d} u + J\circ\mathrm{d} u\circ j) = 0$；能量一致有界时模空间允许气泡紧化 | 能量恒等式 $E(u) = \int_\Sigma u^*\omega + \int_\Sigma \|\bar{\partial}_J u\|_{g_J}^2\,\mathrm{d}\operatorname{Vol}_\Sigma$ | 衔接第 8、18 章殆复/Kähler 结构；支撑 Floer 与 Gromov–Witten 不变量 |
 | Hamiltonian Floer 与 Arnold 猜想 \newline Hamiltonian Floer / Arnold Conj. | 作用泛函 $\mathcal{A}_H$ 的 Morse 理论；$HF^*(M, H) \cong QH^*(M)$ 给出周期轨下界 | Floer 圆柱方程 $\partial_s u + J_t(\partial_t u - X_{H_t}(u)) = 0$ | 非退化不动点数 $\ge \sum b_k(M)$；衔接第 17 章 Morse 同调 |
 | Lagrangian Floer 与 Maslov 指标 \newline Lagrangian Floer / Maslov Index | 横截对 $(L_0, L_1)$ 交点生成复形 $CF^*(L_0, L_1)$，圆盘气泡生成障碍曲率 $\mathfrak{m}_0$ | 弱无障碍时 $(\mu^1)^2 = (W(L_1) - W(L_0))\mathrm{id}$；${\mathbb{CP}}^1$ 赤道 $\zeta = \pm 1$ 得 $W = \pm 2T^{2\pi}$ | 相对 $\mathrm{Spin}$ 定向定符号；衔接第 16、18 章 |
-| Fukaya $A_\infty$-范畴与正合三角 \newline Fukaya $A_\infty$-Category / Seidel Triangle | 对象为无障碍 Lagrangian，态射为 $CF^*(L_0, L_1)$，计数全纯 $(k+1)$-边形定义 $\mu^k$ | Stasheff 多面体给出 $\sum (-1)^*\mu^{k+1-\ell}(\dots, \mu^\ell(\dots), \dots) = 0$ | Python 验证 ${\mathbb{T}}^2$ 仿射直线三角形面积、$\theta$-函数与结合律；衔接卷一·第 14、17 章与卷四·第 16、20 章 |
+| Fukaya $A_\infty$-范畴与正合三角 \newline Fukaya $A_\infty$-Category / Seidel Triangle | 对象为无障碍 Lagrangian，态射为 $CF^*(L_0, L_1)$，计数全纯 $(k+1)$-边形定义 $\mu^k$ | Stasheff 多面体给出 $\sum (-1)^*\mu^{k+1-\ell}(\dots, \mu^\ell(\dots), \dots) = 0$ | Python 验证 ${\mathbb{T}}^2$ 仿射直线三角形面积、$\theta$-函数与结合律；衔接卷一第 14、17 章与卷四第 16、20 章 |
 | 谱三元组与 Connes 距离 \newline Spectral Triple / Connes Distance | $(\mathcal{A}, \mathcal{H}, D)$：$*$-代数表示、紧预解式自伴 Dirac 算子与有界换位子 $[D, a]$ | $d_D(\varphi, \psi) = \sup\{\|\varphi(a) - \psi(a)\| : \\|[D, a]\\|_{\mathrm{op}} \le 1\}$ 还原测地距离 | 两点空间 $d = 1/\|m\|$ 与 $S^1$ 弧长精确验证；衔接第 16 章 $\mathrm{Spin}$/Dirac 算子 |
 | 非交换环面与 Powers–Rieffel 投射 \newline Noncommutative Torus / PR Projection | 由 $VU = e^{2\pi i\theta} UV$ 生成的 $C^*$-代数 $A_\theta$；迹 $\tau(e) = \theta$ 实现非平凡 $K_0(A_\theta)$ | $e = f(U) + g(U)V + V^*g(U)$；第一 Chern 数 $6\int_0^\varepsilon g^2 f'\,\mathrm{d} x = 1$ | Python 检验 $\\|e^2-e\\| \le 1.2\times 10^{-14}$ 与离散 Chern 数收敛至 $1$ |
-| Dixmier 迹、循环上同调与局部指标 \newline Dixmier Trace / Cyclic / Local Index | $\operatorname{Tr}_\omega$ 杀死迹类 $\mathcal{L}^1$ 并还原体积积分；$(b, B)$-双复形配对 $K_*$ 与 $HP^*$ | $B = Ns(1-\lambda)$ 满足 $b^2 = B^2 = bB + Bb = 0$；Connes–Moscovici 留数公式 | 衔接卷四·第 6 章循环同调与本卷第 19 章指标定理 |
+| Dixmier 迹、循环上同调与局部指标 \newline Dixmier Trace / Cyclic / Local Index | $\operatorname{Tr}_\omega$ 杀死迹类 $\mathcal{L}^1$ 并还原体积积分；$(b, B)$-双复形配对 $K_*$ 与 $HP^*$ | $B = Ns(1-\lambda)$ 满足 $b^2 = B^2 = bB + Bb = 0$；Connes–Moscovici 留数公式 | 衔接卷四第 6 章循环同调与本卷第 19 章指标定理 |
 | TKNN 不变量与 Baum–Connes \newline TKNN / Baum–Connes Assembly Map | 装配映射 $\mu_\Gamma\colon K_*^{\mathrm{top}}(\underline{E}\Gamma) \to K_*(C^*_r(\Gamma))$；蕴含 Novikov 与幂等元猜想 | 量子霍尔谱隙 Chern 数满足 TKNN 方程 $q d_r + p c_r = r$（$\|c_r\| < q/2$） | Python 验证 Harper 算子 $p/q = 1/3, 1/5, 2/5, 1/7, 2/7, 3/7$ |

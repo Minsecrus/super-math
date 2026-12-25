@@ -1,6 +1,6 @@
 # 《超级分析学：正则性、对偶、算子与随机演化》目录
 
-> 汇集 **Sheldon Axler**、**Terence Tao**、**John K. Hunter & Bruno Nachtergaele**、**Allen Hatcher**、**Gerald Teschl**、**Maciej Zworski**、**Rick Durrett**、**Ramon van Handel**、**Leon Simon**、**Martin Hairer** 等 24 部开放获取经典原著精华，配备 Python（NumPy / SciPy / JAX / Diffrax）数值镜像与完整习题全解。
+> 汇集 **Sheldon Axler**、**Terence Tao**、**John K. Hunter & Bruno Nachtergaele**、**Allen Hatcher**、**Gerald Teschl**、**Maciej Zworski**、**Rick Durrett**、**Ramon van Handel**、**Leon Simon**、**Martin Hairer** 等 24 部开放获取经典原著精华，配备 Python（NumPy / SciPy / JAX / Diffrax）数值实验与完整习题全解。
 
 - [前言](./00-preface.md)
 
@@ -45,7 +45,7 @@
 
 - [附录 A 分析学核心术语中英对照与“不等式–代码”速查词典](./app-a-glossary.md)
 - [附录 B 原著蓝本定位与跨卷接口溯源表](./app-b-reading-guide.md)
-- [名词索引（英中对照）](./app-d-index.md)
+- [名词索引](./app-d-index.md)
 
 ## 独立配套册
 

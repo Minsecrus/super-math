@@ -41,7 +41,7 @@
 
 - [附录 A 范畴论核心术语中英对照与“数学–代码”速查词典](./app-a-glossary.md)
 - [附录 B 原著文献定位索引与“百家之长”溯源表](./app-b-reading-guide.md)
-- [名词索引（英中对照）](./app-d-index.md)
+- [名词索引](./app-d-index.md)
 
 ## 独立配套册
 

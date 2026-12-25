@@ -105,7 +105,7 @@
 \section{复平面主奇点、Pringsheim 定理与奇点迁移}\label{sec:ch2-singularity}
 % ----------------------------------------------------------------------------
 
-现在将变元 $z$ 视为复变量。设 $f(z)=\sum_{n\ge 0} f_n z^n$ 在原点附近解析，其\term{收敛半径}\idxtarget{idx:ch2-radius-of-convergence} $R = (\limsup_{n\to\infty}|f_n|^{1/n})^{-1} \in (0,\infty)$。回顾卷三·第~7 章的 Cauchy 积分公式：对任意包围原点且位于解析盘 $|z|<R$ 内的正向简单闭曲线 $\gamma$，第 $n$ 项系数正是 $f(z)/z^{n+1}$ 在原点的\term{留数}\idxtarget{idx:ch2-residue}：
+现在将变元 $z$ 视为复变量。设 $f(z)=\sum_{n\ge 0} f_n z^n$ 在原点附近解析，其\term{收敛半径}\idxtarget{idx:ch2-radius-of-convergence} $R = (\limsup_{n\to\infty}|f_n|^{1/n})^{-1} \in (0,\infty)$。回顾卷三第~7 章的 Cauchy 积分公式：对任意包围原点且位于解析盘 $|z|<R$ 内的正向简单闭曲线 $\gamma$，第 $n$ 项系数正是 $f(z)/z^{n+1}$ 在原点的\term{留数}\idxtarget{idx:ch2-residue}：
 \begin{equation}\label{eq:ch2-cauchy-coeff}
   f_n = [z^n]f(z) = \frac{1}{2\pi i}\oint_{\gamma} \frac{f(z)}{z^{n+1}}\,\dd z.
 \end{equation}
@@ -214,7 +214,7 @@
     = \exp\!\bigl(-(n+1)\ln(1+t/n)\bigr)
     = e^{-t}\!\left(1 + \frac{t^2-2t}{2n} + O\!\left(\frac{|t|^4+1}{n^2}\right)\right).
   \]
-  将近端积分补回全围道 $\mathcal{H}$（误差同为超多项式小量），并调用 Gamma 函数的 Hankel 围道表示（结合卷三·第~8 章 $\Gamma$ 函数的亚纯延拓，沿正实轴 $[0,\infty)$ 收缩顺时针围道 $\mathcal{H}$ 并套用 Euler 余元公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$ 可得）：对任意 $s\in\C$，
+  将近端积分补回全围道 $\mathcal{H}$（误差同为超多项式小量），并调用 Gamma 函数的 Hankel 围道表示（结合卷三第~8 章 $\Gamma$ 函数的亚纯延拓，沿正实轴 $[0,\infty)$ 收缩顺时针围道 $\mathcal{H}$ 并套用 Euler 余元公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$ 可得）：对任意 $s\in\C$，
   \[
     \frac{1}{2\pi i}\int_{\mathcal{H}} (-t)^{-s} e^{-t}\,\dd t = \frac{1}{\Gamma(s)}.
   \]
@@ -368,7 +368,7 @@ Pringsheim 定理只保证 $z=R$ 是主奇点，绝不保证它是收敛圆上\e
 将 $J_0$ 与 $J_1$ 相加即证 \eqref{eq:ch2-hayman-formula}。
 \end{proof}
 
-作为鞍点法与 Hayman 判据的典范检验，我们直接由 $G(z)=e^z$ 导出 Stirling 阶乘公式，全程无需 Wallis 乘积或 Euler--Maclaurin 求和（与卷三·第~8 章定理~8.9 的实轴 Laplace 积分证法互为对照）。
+作为鞍点法与 Hayman 判据的典范检验，我们直接由 $G(z)=e^z$ 导出 Stirling 阶乘公式，全程无需 Wallis 乘积或 Euler--Maclaurin 求和（与卷三第~8 章定理~8.9 的实轴 Laplace 积分证法互为对照）。
 
 \begin{proposition}[鞍点法推导 Stirling 阶乘渐近]\label{prop:ch2-stirling-saddle}
 函数 $G(z)=e^z$ 为 Hayman 可容许函数，从而 $[z^n]e^z = \frac{1}{n!} \sim \frac{e^n}{n^n\sqrt{2\pi n}}$，等价于 \term{Stirling 公式}
@@ -475,7 +475,7 @@ Pringsheim 定理只保证 $z=R$ 是主奇点，绝不保证它是收敛圆上\e
 \end{example}
 
 % ----------------------------------------------------------------------------
-\section{数值镜像：复平面 Cauchy 围道积分与渐近核验}\label{sec:ch2-code-mirror}
+\section{数值实验：复平面 Cauchy 围道积分与渐近核验}\label{sec:ch2-code-mirror}
 % ----------------------------------------------------------------------------
 
 本节用 Python（NumPy/SciPy）将复平面 Cauchy 系数公式 \eqref{eq:ch2-cauchy-coeff} 转化为高精度数值提取器：在半径 $r$ 的圆周上对 $2\pi$-周期解析被积函数 $F(r e^{i\theta})e^{-in\theta}$ 实施等距梯形求积（周期解析函数的梯形律具几何阶收敛精度）。程序对三类代表对象——Catalan 数 $C_n$、错排数 $D_n$ 与整数分拆数 $p(n)$——同时计算：
@@ -607,8 +607,8 @@ if __name__ == "__main__":
 \begin{masterbox}[多维视角与跨卷贯通：解析组合学在代数、分析与算法中的枢纽地位]
 本章将第~1 章的形式代数与卷三的复分析融为一体，并向全卷后续主题延伸出三条主干接口：
 \begin{enumerate}
-  \item \textbf{复分析与微局部接口}：奇点迁移定理把卷三·第~7 章的 Cauchy 留数与围道变形系统化为 $\Delta$-域上的“局部展开 $\to$ 全局系数”线性泛函；Hayman 鞍点定理则是复平面上的最速下降法（鞍点法）在正系数生成函数上的自动判准，避免了手工构造下降路径的繁琐。
-  \item \textbf{概率极限与大偏差接口}：定义~\ref{def:ch2-hayman} 中的 $a(r), b(r)$ 本质上是指数倾斜分布 $X_r$ 的均值与方差（鞍点方程 $a(r_n)=n$ 即矩匹配条件）；这与第~4 章的 Chernoff 上界及随机图生成树计数、以及卷七·第~1 章的中心极限定理与 Cram\'er 大偏差原理共享同一套 Saddle-Point / Cram\'er 倾斜机制。
+  \item \textbf{复分析与微局部接口}：奇点迁移定理把卷三第~7 章的 Cauchy 留数与围道变形系统化为 $\Delta$-域上的“局部展开 $\to$ 全局系数”线性泛函；Hayman 鞍点定理则是复平面上的最速下降法（鞍点法）在正系数生成函数上的自动判准，避免了手工构造下降路径的繁琐。
+  \item \textbf{概率极限与大偏差接口}：定义~\ref{def:ch2-hayman} 中的 $a(r), b(r)$ 本质上是指数倾斜分布 $X_r$ 的均值与方差（鞍点方程 $a(r_n)=n$ 即矩匹配条件）；这与第~4 章的 Chernoff 上界及随机图生成树计数、以及卷七第~1 章的中心极限定理与 Cram\'er 大偏差原理共享同一套 Saddle-Point / Cram\'er 倾斜机制。
   \item \textbf{算法平均复杂度接口}：二叉树高度、随机排列轮换数与哈希碰撞深度的平均情形分析，都可先借符号方法写出二元生成函数 $F(z,u)$，再对参数 $u$ 求导并在主奇点处作奇点迁移，从而直接导出期望与方差的渐近常数。
 \end{enumerate}
 \end{masterbox}

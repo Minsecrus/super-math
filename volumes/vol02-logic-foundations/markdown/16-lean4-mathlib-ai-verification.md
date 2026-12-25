@@ -1,7 +1,7 @@
 # 第 16 章 Lean 4/Mathlib 元理论、策略引擎与 AI 形式化证明校验
 
 > [!TIP] 面向大规模协作与自动验证的工程化形式基础
-> 第 14、15 章奠定了依值类型论与同伦语义的理论框架；本章则聚焦工程化证明系统 Lean 4 与社区数学库 Mathlib。通过剖析其极小内核与三条核心公理（`propext`、`Quot.sound`、`Classical.choice`）、`MetaM` 元编程与证明重构策略（`simp`、`omega`、`linarith`、`lean-smt`），并建立针对 AI 生成证明的公理白名单与规范漂移（spec drift）审计协议，本卷直接对接卷四·第 18 章类型类架构与卷六·第 20 章数论形式化实践。
+> 第 14、15 章奠定了依值类型论与同伦语义的理论框架；本章则聚焦工程化证明系统 Lean 4 与社区数学库 Mathlib。通过剖析其极小内核与三条核心公理（`propext`、`Quot.sound`、`Classical.choice`）、`MetaM` 元编程与证明重构策略（`simp`、`omega`、`linarith`、`lean-smt`），并建立针对 AI 生成证明的公理白名单与规范漂移（spec drift）审计协议，本卷直接对接卷四第 18 章类型类架构与卷六第 20 章数论形式化实践。
 
 ## 16.1 Lean 4 内核、归约与可信计算基（TCB）
 
@@ -19,7 +19,7 @@ Lean 4 的逻辑内核实现了一个带宇宙多态、非直谓命题宇宙 `Pr
 
 遵循第 14 章 TCB 极小化原则，Lean 4 的导出格式（`lean4export`）可将经策略 elaborator 生成的完整底层证明项交由完全独立实现的外部检查器重验，例如用 Rust 编写的 `nanoda`。另有工具 `lean4checker`：它把编译产物中的声明交回 Lean 自带内核重放，可查出绕过内核写入环境的声明，但并非独立实现。这排除了策略代码、C++ 运行时优化或交互前端错误污染证明可靠性的风险。
 
-工程性能上，内核与 elaborator 在判断相等检测中维护三级展开透明度（transparency）：`reducible`（常用于类型类实例与记号缩写）、`semireducible`（默认普通定义）与 `irreducible`（屏蔽内部结构以防止指数级归约爆炸）。在 Mathlib 数千层代数结构继承中（卷四·第 18 章），**菱形问题**（例如 `CommRing` 经 `Ring` 与 `CommSemiring` 两条路径继承 `AddCommMonoid`）要求采用 `extends` 展开与参数合成（forgetful inheritance）配合判别树索引，确保不同路径综合出的实例严格判断相等（避免出现两个不等价的加法群实例）。
+工程性能上，内核与 elaborator 在判断相等检测中维护三级展开透明度（transparency）：`reducible`（常用于类型类实例与记号缩写）、`semireducible`（默认普通定义）与 `irreducible`（屏蔽内部结构以防止指数级归约爆炸）。在 Mathlib 数千层代数结构继承中（卷四第 18 章），**菱形问题**（例如 `CommRing` 经 `Ring` 与 `CommSemiring` 两条路径继承 `AddCommMonoid`）要求采用 `extends` 展开与参数合成（forgetful inheritance）配合判别树索引，确保不同路径综合出的实例严格判断相等（避免出现两个不等价的加法群实例）。
 
 ## 16.2 `MetaM` 元编程与核心自动化策略
 
@@ -55,7 +55,7 @@ Lean 4 的证明自动化运行在 `MetaM` 单子中，完全在内核之外构�
 
 标准审计管线是：先由 `lean4export` 导出目标定理的完整闭包依赖图，再由独立检查器（如 `nanoda`）验证，并用 `lean4checker` 重放环境，最后运行自动化公理白名单校验脚本（确保仅含 {`propext`, `Quot.sound`, `Classical.choice`}）并由人工/语义对比核对定理陈述签名。
 
-## 16.4 代码镜像：轻量策略、公理检查与导出审计器
+## 16.4 代码：轻量策略、公理检查与导出审计器
 
 下面 Lean 4 代码演示一个利用 `simp` 与 `omega` 思路的简化交换律检查声明以及 `#print axioms` 审计指令：
 

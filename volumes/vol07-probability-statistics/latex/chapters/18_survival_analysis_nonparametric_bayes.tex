@@ -4,7 +4,7 @@
 \chapter{生存分析、鞅残差估计与非参数贝叶斯（Dirichlet 过程）}\label{ch:18}
 
 \begin{intuition}[删失计数过程的连续时间鞅推断与无限维概率测度先验]
-现代统计推断在离开“完整独立样本 + 有限维欧氏参数”的舒适区后，沿着两条代表性的无限维路径向前延展。第一条路径面对随访截断与中途失访带来的\textbf{右删失观测}：个体失效时间未能完整观测，传统的经验分布与似然展开不再直接适用；然而一旦把样本事件流改写为连续时间计数过程，借助第~2 章的 Doob--Meyer 分解，事件跳跃减去累积风险补偿子恰好构成零均值鞅，于是 Nelson--Aalen 累加风险估计、Kaplan--Meier 乘积限估计、Greenwood 方差、Log-rank 检验与 Cox 半参数偏似然均化为统一的鞅积分与 Rebolledo 中心极限定理推论。第二条路径将先验分布直接安置于无限维概率测度空间或函数空间之上：Dirichlet 过程通过有限维 Dirichlet 边际相容性、断棍构造与中餐馆聚簇机制，使后验更新保持封闭共轭，却又因几乎必然离散性而无法直接作为连续密度的先验；进一步，无限维先验在 Doob 意义下虽具先验几乎必然一致性，仍可能在特定真分布处彻底失效，必须借助 Schwartz 的 KL 支撑与指数检验机制、Ghosal--Ghosh--van der Vaart（GGV）度量熵收缩率定理以及高斯过程 RKHS 集中函数（衔接卷十·第~6 章）建立严格的频率派大样本担保。本章将这两套工具并置展开：
+现代统计推断在离开“完整独立样本 + 有限维欧氏参数”的舒适区后，沿着两条代表性的无限维路径向前延展。第一条路径面对随访截断与中途失访带来的\textbf{右删失观测}：个体失效时间未能完整观测，传统的经验分布与似然展开不再直接适用；然而一旦把样本事件流改写为连续时间计数过程，借助第~2 章的 Doob--Meyer 分解，事件跳跃减去累积风险补偿子恰好构成零均值鞅，于是 Nelson--Aalen 累加风险估计、Kaplan--Meier 乘积限估计、Greenwood 方差、Log-rank 检验与 Cox 半参数偏似然均化为统一的鞅积分与 Rebolledo 中心极限定理推论。第二条路径将先验分布直接安置于无限维概率测度空间或函数空间之上：Dirichlet 过程通过有限维 Dirichlet 边际相容性、断棍构造与中餐馆聚簇机制，使后验更新保持封闭共轭，却又因几乎必然离散性而无法直接作为连续密度的先验；进一步，无限维先验在 Doob 意义下虽具先验几乎必然一致性，仍可能在特定真分布处彻底失效，必须借助 Schwartz 的 KL 支撑与指数检验机制、Ghosal--Ghosh--van der Vaart（GGV）度量熵收缩率定理以及高斯过程 RKHS 集中函数（衔接卷十第~6 章）建立严格的频率派大样本担保。本章将这两套工具并置展开：
 \begin{enumerate}
   \item \textbf{计数过程鞅与右删失生存分析}：建立独立右删失下的补偿子与鞅残差分解，经 Duhamel 恒等式、Rebolledo 鞅 CLT 与 Andersen--Gill 理论完整推导 KM、Greenwood、Log-rank 与 Cox 偏似然推断；
   \item \textbf{Dirichlet 过程与完全随机测度}：建立 Ferguson 公理、Gamma 完全随机测度归一化、后验共轭性、Sethuraman 断棍构造、P\'olya 坛/中餐馆过程、DP 混合模型与 Pitman--Yor 幂律推广；
@@ -248,7 +248,7 @@
 \begin{example}[删失误删偏倚与未观测脆弱性诱导的风险比交叉]\label{ex:ch18-surv-eg-censor-bias}
 (1) \textbf{忽略删失的向下偏倚}：考察离散两期随访，设真实生存概率每期均为 $0.9$（即 $S(1)=0.9$、$S(2)=0.81$），但在 $t=1$ 存活者中随机有 $50\%$ 失访右删失（$\Prob(C>1\mid T>1)=0.5$）。若错误地以“全程未删失且存活至 $t=2$ 的样本占比”估计 $S(2)$，得到的是联合概率 $\Prob(T>2,\, C>1) = 0.9\times 0.5\times 0.9 = 0.405$，仅为真值 $0.81$ 的一半；而 KM 估计按条件概率相乘 $0.9\times 0.9 = 0.81$，精确消除独立删失偏倚。
 
-(2) \textbf{风险比的内生选择偏倚与不可塌缩性}：设两臂随机化试验（治疗 $A\in\{0,1\}$ 与未观测\term{脆弱性} $U\in\{0,1\}$ 独立，$\Prob(U=1)=\frac{1}{2}$）在离散时刻 $t=1,2$ 满足：低风险亚群 $U=1$ 无论是否治疗在 $t=1$ 的死亡风险均为 $0.2$、$t=2$ 为 $0.2$；而对高脆弱性亚群 $U=0$，治疗仅降低 $t=1$ 风险（$\Prob(T=1\mid A=1,U=0)=0.1$，对照组为 $0.5$），但对 $t=2$ 无任何直接效应（$\Prob(T=2\mid T>1, A, U=0)=0.6$）。此时 $t=1$ 的边际风险比小于 $1$，但在 $t=1$ 的存活者中，治疗组保留了更高比例的高脆弱性 $U=0$ 亚群（比例由 $0.5$ 升至 $\frac{0.9}{0.9+0.8}=\frac{9}{17}$，对照组仅 $\frac{0.5}{0.5+0.8}=\frac{5}{13}$），导致 $t=2$ 的边际风险率在治疗组为 $\frac{9}{17}\cdot 0.6 + \frac{8}{17}\cdot 0.2 \approx 0.412$，高于对照组的 $\frac{5}{13}\cdot 0.6 + \frac{8}{13}\cdot 0.2 \approx 0.354$，边际风险比反转为 $1.16 > 1$。尽管两亚群内条件风险比在 $t=2$ 均恒等于 $1$，对存活事件 $\{T>1\}$（$A$ 与 $U$ 的共同后果，即第~15 章的碰撞节点）取条件打开了伪关联路径，造成边际风险交叉。
+(2) \textbf{风险比的内生选择偏倚与不可塌缩性}：设两臂随机化试验（治疗 $A\in\{0,1\}$ 与未观测\term{脆弱性} $U\in\{0,1\}$ 独立，$\Prob(U=1)=\frac{1}{2}$）在离散时刻 $t=1,2$ 满足：低风险亚群 $U=1$ 无论是否治疗在 $t=1$ 的死亡风险均为 $0.2$、$t=2$ 为 $0.2$；而对高脆弱性亚群 $U=0$，治疗仅降低 $t=1$ 风险（$\Prob(T=1\mid A=1,U=0)=0.1$，对照组为 $0.5$），但对 $t=2$ 无任何直接效应（$\Prob(T=2\mid T>1, A, U=0)=0.6$）。此时 $t=1$ 的边际风险比小于 $1$，但在 $t=1$ 的存活者中，治疗组保留了更高比例的高脆弱性 $U=0$ 亚群（比例由 $0.5$ 升至 $\frac{0.9}{0.9+0.8}=\frac{9}{17}$，对照组仅 $\frac{0.5}{0.5+0.8}=\frac{5}{13}$），导致 $t=2$ 的边际风险率在治疗组为 $\frac{9}{17}\cdot 0.6 + \frac{8}{17}\cdot 0.2 \approx 0.412$，高于对照组的 $\frac{5}{13}\cdot 0.6 + \frac{8}{13}\cdot 0.2 \approx 0.354$，边际风险比反转为 $1.16 > 1$。尽管两亚群内条件风险比在 $t=2$ 均恒等于 $1$，但对存活事件 $\{T>1\}$（$A$ 与 $U$ 的共同后果，即第~15 章的碰撞节点）取条件打开了伪关联路径，造成边际风险交叉。
 \end{example}
 
 \begin{pitfall}[生存分析中的三类核心误区：删失机制、风险比解释与违背比例风险]
@@ -526,10 +526,10 @@
 \end{enumerate}
 \end{proof}
 
-当先验选为函数空间上的中心化高斯过程时，GGV 定理的三大抽象条件（度量熵、筛集补集与小邻域先验质量）可由单一解析对象——与卷十·第~6 章再生核 Hilbert 空间（RKHS）紧密相连的\term{集中函数}——一次性完全刻画。
+当先验选为函数空间上的中心化高斯过程时，GGV 定理的三大抽象条件（度量熵、筛集补集与小邻域先验质量）可由单一解析对象——与卷十第~6 章再生核 Hilbert 空间（RKHS）紧密相连的\term{集中函数}——一次性完全刻画。
 
 \begin{proposition}[高斯过程先验与 RKHS 集中函数收缩率]\label{prop:ch18-surv-gp-rkhs}
-设 $W$ 为可分 Banach 空间 $(\mathbb{B}, \|\cdot\|)$（如 $C([0,1]^d)$ 配上确界范数）中的中心化 Borel 高斯随机元，其关联的再生核 Hilbert 空间（卷十·第~6 章）为 $(\mathbb{H}, \|\cdot\|_{\mathbb{H}})$。对目标函数 $w_0 \in \overline{\mathbb{H}}$ 与 $\varepsilon > 0$，定义\term{集中函数}（concentration function）：
+设 $W$ 为可分 Banach 空间 $(\mathbb{B}, \|\cdot\|)$（如 $C([0,1]^d)$ 配上确界范数）中的中心化 Borel 高斯随机元，其关联的再生核 Hilbert 空间（卷十第~6 章）为 $(\mathbb{H}, \|\cdot\|_{\mathbb{H}})$。对目标函数 $w_0 \in \overline{\mathbb{H}}$ 与 $\varepsilon > 0$，定义\term{集中函数}（concentration function）：
 \begin{equation}\label{eq:ch18-surv-conc-func}
   \varphi_{w_0}(\varepsilon) \coloneqq \inf_{h\in\mathbb{H}:\,\|h - w_0\| < \varepsilon} \frac{1}{2}\|h\|_{\mathbb{H}}^2 - \ln\Prob(\|W\| < \varepsilon).
 \end{equation}
@@ -566,10 +566,10 @@
 \end{pitfall}
 
 % ----------------------------------------------------------------------------
-\section{数值镜像：右删失生存推断与 DPMM 塌缩 Gibbs 采样}\label{sec:ch18-surv-code}
+\section{数值实验：右删失生存推断与 DPMM 塌缩 Gibbs 采样}\label{sec:ch18-surv-code}
 % ----------------------------------------------------------------------------
 
-本节给出两段完全自包含的 Python 数值镜像（固定随机种子，纯 NumPy/SciPy）：第一段在两样本独立右删失比例风险数据上实现 Kaplan--Meier 曲线、Greenwood 标准误与对数-对数 $95\%$ 置信区间、两样本 Log-rank 检验以及 Cox 偏似然 Newton--Raphson 求解器；第二段基于 \eqref{eq:ch18-surv-collapsed-gibbs} 与例~\ref{ex:ch18-surv-eg-dpmm-py} 实现正态--正态共轭 DPMM 塌缩 Gibbs 采样器，在不预设簇数的前提下由数据自动推断出 $3$ 个真实主簇。
+本节给出两段完全自包含的 Python 数值实验（固定随机种子，纯 NumPy/SciPy）：第一段在两样本独立右删失比例风险数据上实现 Kaplan--Meier 曲线、Greenwood 标准误与对数-对数 $95\%$ 置信区间、两样本 Log-rank 检验以及 Cox 偏似然 Newton--Raphson 求解器；第二段基于 \eqref{eq:ch18-surv-collapsed-gibbs} 与例~\ref{ex:ch18-surv-eg-dpmm-py} 实现正态--正态共轭 DPMM 塌缩 Gibbs 采样器，在不预设簇数的前提下由数据自动推断出 $3$ 个真实主簇。
 
 \begin{codemirror}[右删失 KM/Greenwood/Log-rank/Cox 求解器与 DPMM 塌缩 Gibbs 采样]
 \begin{pythoncode}
@@ -761,7 +761,7 @@ clusters: [(-3.97, 50), (0.01, 49), (4.49, 49)]
   \item \textbf{随机分析与点过程接口}：计数过程补偿子 $A(t)=\int_0^t Y h\,\dd s$ 直接调用第~2 章 Doob--Meyer 分解，而 Gamma 完全随机测度则源自第~9--10 章的 L\'evy--It\^o 跳跃测度与 Poisson 点过程构造；
   \item \textbf{可交换组合与随机树接口}：Blackwell--MacQueen 抽样诱导的中餐馆过程与 Pitman--Yor 两参数划分直接衔接第~8 章 Kingman 合并过程的 Ewens 抽样公式，将群体遗传学中的等位基因谱与现代贝叶斯聚类合为一体；
   \item \textbf{因果推断接口}：生存分析中的独立删失假设与风险比内生选择偏倚（碰撞节点效应）直接呼应第~15 章 DAG 识别理论与逆概率加权（IPCW），为动态时间依赖处理下的结构因果模型提供数学底座；
-  \item \textbf{极小极大理论与计算数学接口}：GGV 定理中的 Hellinger 度量熵条件与第~6 章非参数极小极大下界互为镜像，高斯过程 RKHS 集中函数直接调用卷十·第~6 章核空间与本卷第~4 章高斯等周不等式，而塌缩 Gibbs 采样与无限维后验算法则由卷十·第~15 章 MCMC 与变分推断工具承接。
+  \item \textbf{极小极大理论与计算数学接口}：GGV 定理中的 Hellinger 度量熵条件与第~6 章非参数极小极大下界互为镜像，高斯过程 RKHS 集中函数直接调用卷十第~6 章核空间与本卷第~4 章高斯等周不等式，而塌缩 Gibbs 采样与无限维后验算法则由卷十第~15 章 MCMC 与变分推断工具承接。
 \end{enumerate}
 \end{masterbox}
 

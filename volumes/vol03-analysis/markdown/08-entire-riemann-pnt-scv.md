@@ -226,7 +226,7 @@ $$
 
   沿正实轴割缝的钥匙孔围道（内圆绕 $0$，外圆半径 $R\to\infty$）对 $y^{s-1}/(1+y)$ 用留数定理，内部仅有 $y = e^{i\pi}$ 处单极点，得 $(1 - e^{2\pi i s})\int_0^\infty \frac{y^{s-1}}{1+y}\,\mathrm{d} y = 2\pi i\, e^{i\pi(s-1)} = -2\pi i\, e^{i\pi s}$，整理即得 $\frac{\pi}{\sin(\pi s)}$。再由唯一性定理延拓至全平面 $\mathbb{C} \setminus \mathbb{Z}$。由公式右端恒非零即知 $\Gamma(s)$ 处处非零，从而 $1/\Gamma(s)$ 为整函数。
 
-  (3) 实轴 $s = x \to +\infty$ 处令 $t = x + \sqrt{x}\,u$，则 $\Gamma(x+1) = x^{x+1/2} e^{-x} \int_{-\sqrt{x}}^\infty \bigl(1+\frac{u}{\sqrt{x}}\bigr)^x e^{-\sqrt{x}\,u}\,\mathrm{d} u \to x^{x+1/2} e^{-x} \int_{-\infty}^\infty e^{-u^2/2}\,\mathrm{d} u = \sqrt{2\pi}\,x^{x+1/2} e^{-x}$；一般复扇形域 $|\arg s| \le \pi - \delta$ 上的渐近可由围道变形的鞍点法（或结合 (2) 所得的 Hankel 围道表示 $\frac{1}{\Gamma(s)} = \frac{1}{2\pi i}\int_{\mathcal{H}} (-t)^{-s} e^{-t}\,\mathrm{d} t$）导出，而卷九·第 2 章将应用 $\Gamma$ 函数的这一 Hankel 围道表示开展奇点迁移渐近分析。 $\blacksquare$
+  (3) 实轴 $s = x \to +\infty$ 处令 $t = x + \sqrt{x}\,u$，则 $\Gamma(x+1) = x^{x+1/2} e^{-x} \int_{-\sqrt{x}}^\infty \bigl(1+\frac{u}{\sqrt{x}}\bigr)^x e^{-\sqrt{x}\,u}\,\mathrm{d} u \to x^{x+1/2} e^{-x} \int_{-\infty}^\infty e^{-u^2/2}\,\mathrm{d} u = \sqrt{2\pi}\,x^{x+1/2} e^{-x}$；一般复扇形域 $|\arg s| \le \pi - \delta$ 上的渐近可由围道变形的鞍点法（或结合 (2) 所得的 Hankel 围道表示 $\frac{1}{\Gamma(s)} = \frac{1}{2\pi i}\int_{\mathcal{H}} (-t)^{-s} e^{-t}\,\mathrm{d} t$）导出，而卷九第 2 章将应用 $\Gamma$ 函数的这一 Hankel 围道表示开展奇点迁移渐近分析。 $\blacksquare$
 
 ### 8.2.2 Riemann $\zeta(s)$：Euler 乘积、解析延拓与函数方程
 
@@ -319,7 +319,7 @@ $$
 
   由于 $\operatorname{Re} s > 1$，后一初等积分直接算出 $\frac{1}{2}\bigl(\frac{2}{s-1} - \frac{2}{s}\bigr) = \frac{1}{s(s-1)}$。合并两段即得 $\xi(s)$ 的全局表示。因 $t \ge 1$ 时 $\psi(t) \le \sum_{n=1}^\infty e^{-\pi n t} = O(e^{-\pi t})$ 呈超指数衰减，积分项对**任意** $s \in \mathbb{C}$ 定义整函数，且在 $s \leftrightarrow 1 - s$ 替换下显式不变，故 $\xi(s) = \xi(1-s)$。最后借 $\Gamma(s/2)$ 的极点与 Legendre 倍元公式即等价改写为 $\zeta(s)$ 的显式函数方程，并读出负偶数平凡零点（抵消 $\Gamma(s/2)$ 之极点）。 $\blacksquare$
 
-临界带边界无零点、Newman 陶伯定理、素数定理（PNT）、de la Vallée Poussin 无零点区域与 von Mangoldt 显式公式已整体迁至卷六·第 2 章展开。
+临界带边界无零点、Newman 陶伯定理、素数定理（PNT）、de la Vallée Poussin 无零点区域与 von Mangoldt 显式公式已整体迁至卷六第 2 章展开。
 
 ## 8.3 复环面椭圆函数、黎曼面单值化与多复变初探
 
@@ -378,7 +378,7 @@ $$
 
   于是构造差函数 $F(z) \coloneqq \wp'(z)^2 - 4\wp(z)^3 + g_2 \wp(z) + g_3$（$g_2 = 60 G_4,\; g_3 = 140 G_6$），其 $z^{-6}, z^{-2}, z^0$ 项**全部精确抵消**，即 $F(z) = O(z^2)$ 在原点可去且 $F(0) = 0$。因 $F$ 仍是关于 $\Lambda$ 的椭圆函数且在基本域内无极点，由 Liouville 定理 $F$ 必为常数，结合 $F(0)=0$ 立得 $F(z) \equiv 0$。 $\blacksquare$
 
-由此可见，映射 $z \mapsto [\wp(z) : \wp'(z) : 1]$（并将 $0 \bmod \Lambda$ 映至无穷远点 $[0:1:0]$）将复环面 $\mathbb{C}/\Lambda$ 双全纯同构为射影平面 $\mathbb{CP}^2$ 中的光滑**三次椭圆曲线** $y^2 = 4x^3 - g_2 x - g_3$，其上复加法群结构化为著名的割线–切线代数群律（**显式直连卷六·第 3 章**椭圆曲线 Mordell–Weil 定理与上半平面模形式）。
+由此可见，映射 $z \mapsto [\wp(z) : \wp'(z) : 1]$（并将 $0 \bmod \Lambda$ 映至无穷远点 $[0:1:0]$）将复环面 $\mathbb{C}/\Lambda$ 双全纯同构为射影平面 $\mathbb{CP}^2$ 中的光滑**三次椭圆曲线** $y^2 = 4x^3 - g_2 x - g_3$，其上复加法群结构化为著名的割线–切线代数群律（**显式直连卷六第 3 章**椭圆曲线 Mordell–Weil 定理与上半平面模形式）。
 
 > [!IMPORTANT] 定理 8.16（黎曼面单值化定理概览（Koebe–Poincaré））
 > 将第 7 章 Riemann 映射定理推广至任意一维复流形（**黎曼面**）：每一个**单连通**黎曼面必双全纯等价于以下三大标准几何模型之一：
@@ -393,7 +393,7 @@ $$
 >
 > $$
 >
->   从而一切连通黎曼面皆可表示为这三大万有覆叠空间模去离散自由全纯自同构群的商（衔接卷五·第 9、13 章万有覆叠与双曲曲面几何）。
+>   从而一切连通黎曼面皆可表示为这三大万有覆叠空间模去离散自由全纯自同构群的商（衔接卷五第 9、13 章万有覆叠与双曲曲面几何）。
 
 ### 8.3.2 多复变函数（SCV）初探：Hartogs 现象、伪凸性与 $\overline{\partial}$-问题
 
@@ -551,15 +551,15 @@ $$
 
   借伪凸域的穷竭权逼近将此先验估计推广至全体 $\alpha \in \mathcal{D}(T^*_\varphi) \cap \mathcal{D}(S)$。对 $g \in \ker S$，由 Cauchy–Schwarz 不等式有 $|\langle \alpha, g\rangle_\varphi| \le \bigl(\int c^{-1}|g|^2 e^{-\varphi}\bigr)^{1/2} \|T^*_\varphi \alpha\|_\varphi$（在 $\ker S$ 上 $S\alpha = 0$，而在 $(\ker S)^\perp$ 上 $\langle \alpha, g\rangle_\varphi = 0$）。在 Hilbert 空间 $L^2_\varphi$ 中应用 Hahn–Banach 与 Riesz 表示定理（第 11–12 章），即存在唯一极小范数解 $u \in L^2(\Omega, e^{-\varphi})$ 满足 $\langle T^*_\varphi \alpha, u\rangle_\varphi = \langle \alpha, g\rangle_\varphi$（即 $\overline{\partial} u = g$）及目标 $L^2$ 估计。 $\blacksquare$
 
-上述 $\overline{\partial}$-复形、Dolbeault 上同调与加权 $L^2$ 曲率正性方法构成了**卷五·第 18 章**（复流形、Kähler 几何、Kodaira 消没定理与 Calabi–Yau 流形）的直接分析入口。
+上述 $\overline{\partial}$-复形、Dolbeault 上同调与加权 $L^2$ 曲率正性方法构成了**卷五第 18 章**（复流形、Kähler 几何、Kodaira 消没定理与 Calabi–Yau 流形）的直接分析入口。
 
-## 8.4 数值镜像：$\zeta(\frac{1}{2}+it)$ 零点追踪、素数计数与 $\wp(z)$ 微分方程
+## 8.4 数值实验：$\zeta(\frac{1}{2}+it)$ 零点追踪、素数计数与 $\wp(z)$ 微分方程
 
 在临界带 $0 < \operatorname{Re} s < 1$ 内，原始级数 $\sum n^{-s}$ 发散。数值计算 $\zeta(s)$ 的常用方法是转向交错 Dirichlet $\eta$ 函数 $\eta(s) = (1 - 2^{1-s})\zeta(s) = \sum_{n=1}^\infty (-1)^{n-1} n^{-s}$ 并施加 Chebyshev/Borwein 权因子加速，仅需 $35$ 项即可在临界线上达到接近机器精度。
 
 ——
 
-#### 数值与代码镜像：Python / NumPy / SciPy：$\zeta$ 零点追踪、$\pi(x)$ 误差与 $\wp(z)$ 校验
+#### Python / NumPy / SciPy：$\zeta$ 零点追踪、$\pi(x)$ 误差与 $\wp(z)$ 校验
 
 下方脚本实现三项解析数论与椭圆函数实证：(1) 用 $35$ 项 Borwein 加速 $\eta(s)$ 追踪临界线 $\operatorname{Re} s = \frac{1}{2}$ 上首批 $5$ 个非平凡零点；(2) 用埃拉托色尼筛法计算至 $10^6$ 的 $\pi(x)$，对比 $x/\ln x$ 与 $\operatorname{Li}(x)$ 相对误差；(3) 在斜格 $\Lambda = \mathbb{Z} + (0.25 + 1.2i)\mathbb{Z}$ 上以对称截断 $M=80$ 计算 $\wp(z), \wp'(z), g_2, g_3$，直接验证双周期性与三次微分方程 $(\wp')^2 = 4\wp^3 - g_2\wp - g_3$。
 
@@ -649,8 +649,8 @@ if __name__ == "__main__":
 
 > [!NOTE] 多维视角贯通：零点谱、素数分布与高维全纯障碍
 > - **全局构造与增长视角**：Weierstrass 典范因子与 Hadamard 分解把“无穷零点谱”与“无穷远增长阶”联系起来，Mittag–Leffler 则对偶地实现全局极点指定。
-> - **算术与解析对偶视角**：Euler 乘积把整数乘法结构编码为 $\zeta(s)$ 的零极点谱；$\operatorname{Re} s = 1$ 无零点经由 Newman 陶伯定理直接转化为素数宏观渐近律 $\pi(x) \sim x/\ln x$（直通卷六·第 1、3 章）。
-> - **几何与高维上同调视角**：Weierstrass $\wp$ 把复环面 $\mathbb{C}/\Lambda$ 化为射影椭圆曲线；而进入 $\mathbb{C}^n$（$n \ge 2$）后，Hartogs 延拓排除了孤立奇点，将“全纯域的刻画”归结为 Levi 伪凸性与 $\overline{\partial}$-上同调消没问题（直通卷五·第 18 章）。
+> - **算术与解析对偶视角**：Euler 乘积把整数乘法结构编码为 $\zeta(s)$ 的零极点谱；$\operatorname{Re} s = 1$ 无零点经由 Newman 陶伯定理直接转化为素数宏观渐近律 $\pi(x) \sim x/\ln x$（直通卷六第 1、3 章）。
+> - **几何与高维上同调视角**：Weierstrass $\wp$ 把复环面 $\mathbb{C}/\Lambda$ 化为射影椭圆曲线；而进入 $\mathbb{C}^n$（$n \ge 2$）后，Hartogs 延拓排除了孤立奇点，将“全纯域的刻画”归结为 Levi 伪凸性与 $\overline{\partial}$-上同调消没问题（直通卷五第 18 章）。
 
 ## 本章习题
 

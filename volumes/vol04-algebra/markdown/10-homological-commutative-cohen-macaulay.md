@@ -446,7 +446,7 @@ $$
 >
 >   （微分为带交错符号的局部化映射）满足 $H^i_{\mathfrak{m}}(M) \cong H^i(\check C^\bullet(\mathbf x; M))$。并且 $\check C^\bullet(\mathbf x; M) \cong \varinjlim_t \operatorname{Hom}_A(K_\bullet(x_1^t, \dots, x_n^t), M)$，转移映射由 $K_\bullet(\mathbf x^{t+1}) \to K_\bullet(\mathbf x^t)$，$e_j \mapsto x_j e_j$ 诱导。
 
-**证明要点.** $n = 1$ 时 $\varinjlim(M \xrightarrow{x} M \xrightarrow{x} \cdots) = M_x$，一般情形由张量积分解（命题 10.4(4)）得到第二个同构。$H^0(\check C^\bullet) = \operatorname{ker}(M \to \bigoplus M_{x_i})$ 由被各 $x_i$ 的幂零化的元素组成，因 $\sqrt{(\mathbf x)} = {\mathfrak{m}}$，它等于 $\Gamma_{\mathfrak{m}}(M)$。$\check C^\bullet(\mathbf x; -)$ 是正合函子，关键一步是验证对内射模 $E$，$\check C^\bullet(\mathbf x; E)$ 在正次数正合；于是 $\{H^i(\check C^\bullet(\mathbf x; -))\}$ 是可消去的上同调 $\delta$-函子，与 $R^i\Gamma_{\mathfrak{m}}$ 同构（导出函子的一般框架见卷一·第 10 章）。 $\blacksquare$
+**证明要点.** $n = 1$ 时 $\varinjlim(M \xrightarrow{x} M \xrightarrow{x} \cdots) = M_x$，一般情形由张量积分解（命题 10.4(4)）得到第二个同构。$H^0(\check C^\bullet) = \operatorname{ker}(M \to \bigoplus M_{x_i})$ 由被各 $x_i$ 的幂零化的元素组成，因 $\sqrt{(\mathbf x)} = {\mathfrak{m}}$，它等于 $\Gamma_{\mathfrak{m}}(M)$。$\check C^\bullet(\mathbf x; -)$ 是正合函子，关键一步是验证对内射模 $E$，$\check C^\bullet(\mathbf x; E)$ 在正次数正合；于是 $\{H^i(\check C^\bullet(\mathbf x; -))\}$ 是可消去的上同调 $\delta$-函子，与 $R^i\Gamma_{\mathfrak{m}}$ 同构（导出函子的一般框架见卷一第 10 章）。 $\blacksquare$
 
 > [!IMPORTANT] 定理 10.42（Grothendieck 消失与非消失定理）
 > 设 $(A, {\mathfrak{m}})$ 为 Noether 局部环，$M \ne 0$ 为有限模，$t = \operatorname{depth} M$，$d = \dim M$。
@@ -491,13 +491,13 @@ $$
 
 取 $M = A$ 得 $H^d_{\mathfrak{m}}(A) \cong \operatorname{Hom}_A(\omega_A, E)$，于是 $A$ 是 Gorenstein 环当且仅当 $H^d_{\mathfrak{m}}(A) \cong E$。局部对偶的分次形式施于射影簇的仿射锥，正是第 12.1 节中纯 $n$ 维 Cohen–Macaulay 射影概形 $X$ 上 Serre 对偶 $H^i(X, \mathcal F)^\vee \cong \operatorname{Ext}^{n-i}(\mathcal F, \omega_X)$ 的代数来源：Cohen–Macaulay 性保证对偶只涉及一个 $\operatorname{Ext}$，Gorenstein 性则使对偶化层 $\omega_X$ 是可逆层。
 
-## 10.4 符号与形式化镜像
+## 10.4 符号与形式化计算
 
 ### 10.4.1 SymPy：分次 Koszul 同调
 
 ——
 
-#### 数值与代码镜像：SymPy：在 ${\mathbb{Q}}[x,y,z]$ 的各分次片上计算 Koszul 同调
+#### SymPy：在 ${\mathbb{Q}}[x,y,z]$ 的各分次片上计算 Koszul 同调
 
 对齐次元素 $f_1, \dots, f_n \in S = {\mathbb{Q}}[x,y,z]$（次数 $d_j$），Koszul 复形在次数 $t$ 的分片为 $K_{i,t} = \bigoplus_{|J| = i} S_{t - d_J}$，其中 $d_J = \sum_{j \in J} d_j$，每片都是有限维 ${\mathbb{Q}}$-线性空间。下面的脚本以“指标子集 $J$ 与单项式”为基写出微分矩阵，用有理数精确秩计算 $\dim H_{i,t} = \dim K_{i,t} - \operatorname{rank} d_{i,t} - \operatorname{rank} d_{i+1,t}$，比较正则序列 $(x, y, z)$ 与非正则序列 $(xy, xz)$，并由定理 10.13 读出理想深度 $n - \max\{i : H_i \ne 0\}$（在所算次数范围内）。
 
@@ -566,7 +566,7 @@ print("sizes at t = 4:", d1.shape, d2.shape, d3.shape)
 
 ——
 
-#### 数值与代码镜像：Lean 4：三元素 Koszul 复形满足 $d \circ d = 0$
+#### Lean 4：三元素 Koszul 复形满足 $d \circ d = 0$
 
 下面的 Lean 4 代码在任意交换环 $R$ 上，按例 10.5 的基与矩阵，把三元素 $a, b, c$ 的 Koszul 微分写成坐标函数：$K_1$ 与 $K_2$ 都是 $R^3$，$K_2$ 的三个坐标依次对应 $e_1 \wedge e_2, e_1 \wedge e_3, e_2 \wedge e_3$。定理 `d1_d2` 与 `d2_d3` 陈述相邻微分的复合为零，证明思路是展开定义（并用 `Prod.mk.injEq` 把三元组相等拆成三个分量相等）后由 `ring` 完成多项式恒等式的验证。第二部分不借助库中的现成概念，直接写出“非零因子”的定义（正则序列定义中条件 (1) 的基本单元），证明两个非零因子之积仍是非零因子，并验证 $2$ 是 ${\mathbb{Z}}$ 上的非零因子。
 
@@ -625,7 +625,7 @@ end KoszulMirror
 > - **深度的等价刻画**：对 Noether 局部环上的有限模 $M$，$\operatorname{depth} M$ 等于 ${\mathfrak{m}}$ 中极大 $M$-正则序列的公共长度，等于 $\min\{i : \operatorname{Ext}^i_A(\kappa, M) \ne 0\}$，等于 $n - \max\{i : H_i(\mathbf x; M) \ne 0\}$（$\mathbf x$ 生成 ${\mathfrak{m}}$），也等于 $\min\{i : H^i_{\mathfrak{m}}(M) \ne 0\}$；而 $\dim M = \max\{i : H^i_{\mathfrak{m}}(M) \ne 0\}$。
 > - **同调维数**：有限模的投射维数由 Betti 数 $\dim_\kappa \operatorname{Tor}_i^A(\kappa, M)$ 决定，Auslander–Buchsbaum 公式 $\operatorname{pd} M + \operatorname{depth} M = \operatorname{depth} A$ 把它与深度联系起来；局部环的整体维数等于 $\operatorname{pd} \kappa$。
 > - **分层**：正则（$\operatorname{gl.dim} A < \infty$，等价地 $\operatorname{pd} \kappa < \infty$）$\Rightarrow$ 完全交 $\Rightarrow$ Gorenstein（$\operatorname{inj.dim} A < \infty$，等价地 Cohen–Macaulay 且型为 $1$）$\Rightarrow$ Cohen–Macaulay（$\operatorname{depth} = \dim$，等价地局部上同调只在一个次数非零）。三大宇宙中的代表：${\mathbb{Z}}_{(p)}$ 与 $k[x_1, \dots, x_n]$ 正则；${\mathbb{Z}}[\sqrt5]_{(2, 1+\sqrt5)}$ 与尖点是完全交而非正则；$k[x,y]/(x,y)^2$ 是 Cohen–Macaulay 而非 Gorenstein；$k[x,y]/(x^2, xy)$ 与两张平面不是 Cohen–Macaulay；半单的 $M_n(k)$ 整体维数为 $0$。
-> - **跨章接口**：$\operatorname{Ext}$、$\operatorname{Tor}$ 与维数移位见第 5 章，Krull 维数、高度定理、平坦 Going-down 与 Cohen 结构定理见第 9 章；导出函子的一般框架见卷一·第 10 章。平坦性的局部判据与切片法则（定理 10.31、推论 10.32）支撑第 12.2 节对光滑与平展态射的刻画；局部对偶与典范模在第 12.1 节化为射影概形上的 Serre 对偶。$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 的 Koszul 复形及 Hilbert 级数恒等式 $H_{\bigwedge V^*}(-t) H_{\operatorname{Sym} V}(t) = 1$ 是第 16 章 Koszul 对偶的出发点。对上同调集中在偶数次的闭定向流形，例如 $H^*({\mathbb{C}}\mathrm{P}^n; k) = k[h]/(h^{n+1})$，Poincaré 对偶表现为这个 Artin 局部环的基座一维，即 Gorenstein 性（见卷五·第 10 章）。
+> - **跨章接口**：$\operatorname{Ext}$、$\operatorname{Tor}$ 与维数移位见第 5 章，Krull 维数、高度定理、平坦 Going-down 与 Cohen 结构定理见第 9 章；导出函子的一般框架见卷一第 10 章。平坦性的局部判据与切片法则（定理 10.31、推论 10.32）支撑第 12.2 节对光滑与平展态射的刻画；局部对偶与典范模在第 12.1 节化为射影概形上的 Serre 对偶。$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 的 Koszul 复形及 Hilbert 级数恒等式 $H_{\bigwedge V^*}(-t) H_{\operatorname{Sym} V}(t) = 1$ 是第 16 章 Koszul 对偶的出发点。对上同调集中在偶数次的闭定向流形，例如 $H^*({\mathbb{C}}\mathrm{P}^n; k) = k[h]/(h^{n+1})$，Poincaré 对偶表现为这个 Artin 局部环的基座一维，即 Gorenstein 性（见卷五第 10 章）。
 
 ## 本章习题
 

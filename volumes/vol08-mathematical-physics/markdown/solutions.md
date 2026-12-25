@@ -1120,14 +1120,14 @@ $$
 
   **(2) 弱连续性**：设 $p > 3$ 且 $\varphi_m \rightharpoonup \varphi$ 于 $W^{1,p}(\Omega; {\mathbb{R}}^3)$，则 $\|\nabla\varphi_m\|_{L^p} \le M$。由 $|\operatorname{cof} F| \le C|F|^2$、$|\det F| \le C|F|^3$ 及 Hölder 不等式，知 $\{\operatorname{cof}\nabla\varphi_m\}$ 在自反空间 $L^{p/2}(\Omega; {\mathbb{R}}^{3\times 3})$ 中有界，$\{\det\nabla\varphi_m\}$ 在自反空间 $L^{p/3}(\Omega)$ 中有界（$p/2 > \frac{3}{2} > 1,\, p/3 > 1$），故只需证二者在 $\mathcal{D}'(\Omega)$ 中分别收敛至 $\operatorname{cof}\nabla\varphi$ 与 $\det\nabla\varphi$。
 
-  因 $p > 3$，由 Morrey–Rellich 紧嵌入（卷三·第 15 章）知 $\varphi_m \to \varphi$ 一致收敛（从而强收敛于任意 $L^r(\Omega)$）。经光滑逼近验证 (1) 的分部积分在 $W^{1,p}$ 上成立，对任意 $\eta \in C_c^\infty(\Omega)$ 有
+  因 $p > 3$，由 Morrey–Rellich 紧嵌入（卷三第 15 章）知 $\varphi_m \to \varphi$ 一致收敛（从而强收敛于任意 $L^r(\Omega)$）。经光滑逼近验证 (1) 的分部积分在 $W^{1,p}$ 上成立，对任意 $\eta \in C_c^\infty(\Omega)$ 有
 
 $$
 \int_\Omega (\operatorname{cof}\nabla\varphi_m)_{i\alpha}\,\eta\,\mathrm{d} X
     = -\frac{1}{2}\int_\Omega \varepsilon_{ijk}\varepsilon_{\alpha\beta\gamma}\,\varphi_{m,j}\,(\partial_\gamma\varphi_{m,k})\,\partial_\beta\eta\,\mathrm{d} X.
 $$
 
-  由 $\varphi_{m,j}\partial_\beta\eta \to \varphi_j\partial_\beta\eta$ 强收敛于 $L^{p'}$ 且 $\partial_\gamma\varphi_{m,k} \rightharpoonup \partial_\gamma\varphi_k$ 弱收敛于 $L^p$（亦可按卷三·第 20 章 div–curl 引理直接处理），得 $\operatorname{cof}\nabla\varphi_m \to \operatorname{cof}\nabla\varphi$ 于 $\mathcal{D}'(\Omega)$，从而弱收敛于 $L^{p/2}(\Omega; {\mathbb{R}}^{3\times 3})$。进而对行列式分部积分：
+  由 $\varphi_{m,j}\partial_\beta\eta \to \varphi_j\partial_\beta\eta$ 强收敛于 $L^{p'}$ 且 $\partial_\gamma\varphi_{m,k} \rightharpoonup \partial_\gamma\varphi_k$ 弱收敛于 $L^p$（亦可按卷三第 20 章 div–curl 引理直接处理），得 $\operatorname{cof}\nabla\varphi_m \to \operatorname{cof}\nabla\varphi$ 于 $\mathcal{D}'(\Omega)$，从而弱收敛于 $L^{p/2}(\Omega; {\mathbb{R}}^{3\times 3})$。进而对行列式分部积分：
 
 $$
 \int_\Omega (\det\nabla\varphi_m)\,\eta\,\mathrm{d} X
@@ -2170,7 +2170,7 @@ $$
 \tau(E) \ge -\frac{2a + k^{-1}}{v}.
 $$
 
-该不等式表明：尽管窄共振处的正时间延迟 $\tau$ 可任意大，负时间提前受因果律与势场直径 $2a$（加上波长不确定度 $k^{-1}$）严格约束。
+该不等式表明：尽管窄共振处的正时间延迟 $\tau$ 可任意大，但负时间提前受因果律与势场直径 $2a$（加上波长不确定度 $k^{-1}$）严格约束。
 
 ### 8.6
 
@@ -4651,7 +4651,7 @@ $$
 
 即 $T_t \circ \mathrm{d} = \mathrm{d}_t \circ T_t$。由于 $f \in C^\infty(M, {\mathbb{R}})$，$T_{-t}(\eta) = e^{tf}\eta$ 是 $T_t$ 的双边逆映射且同样光滑，故 $T_t$ 是上链复形同构 $(\Omega^\bullet(M), \mathrm{d}) \xrightarrow{\sim} (\Omega^\bullet(M), \mathrm{d}_t)$。它在每阶诱导线性同构 $H_{\mathrm{dR}}^k(M; {\mathbb{R}}) \xrightarrow{\sim} H^k(\Omega^\bullet(M), \mathrm{d}_t)$。
 
-**(2) Witten–Hodge 分解与 $\dim\ker\Delta_t^{(k)}$ 的 $t$-无关性。**由命题 17.6(2)，$\Delta_t^{(k)} = \Delta^{(k)} + t^2\abs{\mathrm{d} f}_g^2 + t L_f$ 与 Hodge 拉普拉斯算子 $\Delta^{(k)}$ 仅相差零阶光滑对称丛自同态，因而具有相同的二阶主象征 $\sigma_2(\Delta_t^{(k)})(x, \xi) = \abs{\xi}_g^2\,\mathrm{id}$。作为闭黎曼流形上的对称二阶椭圆微分算子，$\Delta_t^{(k)}$ 在 $L^2\Omega^k(M)$ 上本质自伴，具有紧预解式、有限维光滑核 $\ker\Delta_t^{(k)} \subset \Omega^k(M)$，且谱为离散无界正序列 $0 \le \lambda_0 \le \lambda_1 \le \cdots \to +\infty$（椭圆正则性与 Fredholm 择一性见卷五·第 19 章）。特别地，$0$ 为 $\operatorname{Spec}(\Delta_t^{(k)})$ 中的孤立点，存在有界 Green 算子 $G_t^{(k)} : (\ker\Delta_t^{(k)})^\perp \to (\ker\Delta_t^{(k)})^\perp$（并将光滑形式映为光滑形式）满足 $\Delta_t^{(k)} G_t^{(k)} = \mathrm{id} - \Pi_0$。对任意 $\omega \in \Omega^k(M)$，记 $\omega_0 \coloneqq \Pi_0\omega \in \ker\Delta_t^{(k)}$，则
+**(2) Witten–Hodge 分解与 $\dim\ker\Delta_t^{(k)}$ 的 $t$-无关性。**由命题 17.6(2)，$\Delta_t^{(k)} = \Delta^{(k)} + t^2\abs{\mathrm{d} f}_g^2 + t L_f$ 与 Hodge 拉普拉斯算子 $\Delta^{(k)}$ 仅相差零阶光滑对称丛自同态，因而具有相同的二阶主象征 $\sigma_2(\Delta_t^{(k)})(x, \xi) = \abs{\xi}_g^2\,\mathrm{id}$。作为闭黎曼流形上的对称二阶椭圆微分算子，$\Delta_t^{(k)}$ 在 $L^2\Omega^k(M)$ 上本质自伴，具有紧预解式、有限维光滑核 $\ker\Delta_t^{(k)} \subset \Omega^k(M)$，且谱为离散无界正序列 $0 \le \lambda_0 \le \lambda_1 \le \cdots \to +\infty$（椭圆正则性与 Fredholm 择一性见卷五第 19 章）。特别地，$0$ 为 $\operatorname{Spec}(\Delta_t^{(k)})$ 中的孤立点，存在有界 Green 算子 $G_t^{(k)} : (\ker\Delta_t^{(k)})^\perp \to (\ker\Delta_t^{(k)})^\perp$（并将光滑形式映为光滑形式）满足 $\Delta_t^{(k)} G_t^{(k)} = \mathrm{id} - \Pi_0$。对任意 $\omega \in \Omega^k(M)$，记 $\omega_0 \coloneqq \Pi_0\omega \in \ker\Delta_t^{(k)}$，则
 
 $$
 \omega = \omega_0 + \mathrm{d}_t\bigl(\mathrm{d}_t^* G_t^{(k)}(\omega - \omega_0)\bigr)

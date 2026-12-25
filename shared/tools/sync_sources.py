@@ -112,12 +112,12 @@ def render_sources(preface_data: dict, sources_data: dict) -> str:
         "",
         f"> 本总库按 ADR-0001 v2 最新分卷目录（`vol00`–`vol10`，共 {len(vols)} 个分卷）实时汇总各卷 [`sources/MANIFEST.md`](./volumes/) "
         f"中的官方开放获取归档清单（当前共记录 **{total_pdfs} 部已归档 OA 原典**、**{total_guides} 条公开桥梁读物指引**，"
-        f"另标注 **{total_pending} 条待补录/可选扩展项**），并与人工精选的【出版标杆】与【代码 / 形式化镜像】合并输出。",
+        f"另标注 **{total_pending} 条待补录/可选扩展项**），并与人工精选的【出版标杆】与【代码实现与形式化】合并输出。",
         "",
         "本库严格执行“**双层原典架构**”：",
         "1. **【OA 可入库】**：作者主页、arXiv、Springer OA、TAC Reprint 或大学课程官方合法免费 PDF，归档至各卷 `sources/` 目录（由各卷 `sources/MANIFEST.md` 索引，`.gitignore` 排除大文件二进制）。",
         "2. **【出版标杆】**：学科公认经典教材，用于校准全书记号规范、叙事高度与最优证明路径。",
-        "3. **【代码 / 形式化镜像】**：各卷对应的现代编程语言与开源科学计算/证明生态。",
+        "3. **【代码实现与形式化】**：各卷对应的现代编程语言与开源科学计算/证明生态。",
         "",
         "---",
         "",
@@ -179,7 +179,7 @@ def render_sources(preface_data: dict, sources_data: dict) -> str:
 
         mirror = cur.get("code_mirror")
         if mirror:
-            lines.append(f"- **【代码 / 形式化镜像】**：{mirror}")
+            lines.append(f"- **【代码实现与形式化】**：{mirror}")
 
         lines.append("")
 

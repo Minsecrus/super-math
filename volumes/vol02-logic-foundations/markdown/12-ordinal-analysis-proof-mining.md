@@ -38,7 +38,7 @@ $$
 
 给定正整数 $m$ 与基底 $b\ge 2$，将 $m$ 写成 $b$-进制，再将指数以及指数的指数递归写成 $b$-进制，称为 $m$ 的**遗传 $b$-进制表示**。定义 **Goodstein 序列** $G(m)$：$a_0=m$；若 $a_k>0$，把 $a_k$ 的遗传 $(k+2)$-进制表示中所有出现的底数 $k+2$ 替换为 $k+3$（得到基底提升数 $B_{k+2\to k+3}(a_k)$），再减 $1$ 得 $a_{k+1}$；到达 $0$ 则终止。
 
-尽管 $G(m)$ 在初期增长相当迅猛（例如 $G(4)$ 的峰值为天文数字），**Goodstein 定理**断言：对每个 $m\in{\mathbb{N}}$，序列 $G(m)$ 必在有限步后归零。证明相当简明（习题 12.1）：将遗传 $(k+2)$-进制中的 $k+2$ 替换为序数 $\omega$ 得到序数 $\sigma_k(a_k)<\varepsilon_0$；提升基底不改变该序数，而减 $1$ 严格降低序数，由 $\varepsilon_0$ 良序性必在有限步抵达 $0$。
+尽管 $G(m)$ 在初期增长相当迅猛（例如 $G(4)$ 的峰值为天文数字），但**Goodstein 定理**断言：对每个 $m\in{\mathbb{N}}$，序列 $G(m)$ 必在有限步后归零。证明相当简明（习题 12.1）：将遗传 $(k+2)$-进制中的 $k+2$ 替换为序数 $\omega$ 得到序数 $\sigma_k(a_k)<\varepsilon_0$；提升基底不改变该序数，而减 $1$ 严格降低序数，由 $\varepsilon_0$ 良序性必在有限步抵达 $0$。
 
 然而 **Kirby–Paris 定理**（1982）证明：Goodstein 定理在 PA 中不可证（因它恰好等价于断言某个类似 $h_{\varepsilon_0}$ 的函数全定义，超出 PA 的可证全递归函数上界 $<f_{\varepsilon_0}$）。同理，**Paris–Harrington 定理**（1977）对有限 Ramsey 定理仅加一项“同色子集 $H$ 是*相对大的*（$|H|\ge\min H$）”条件，所得真算术句子 $\mathrm{PH}$ 仍可在 ZFC 中（由无限 Ramsey 定理与紧致性）轻松证出，却在 PA 中不可证——因为其 Skolem 见证函数增长率恰达 $f_{\varepsilon_0}$ 量级，甚至在 PA 上等价于 PA 的 $1$-相容性（$\Sigma^0_1$-可靠性）。
 
@@ -95,7 +95,7 @@ $$
 
 ### 12.3.2 Kohlenbach 证明挖掘与亚稳态界
 
-**证明挖掘**（proof mining）将 Dialectica 解释推广至含抽象度量空间、Hilbert 空间与 Banach 空间的数学理论，核心在于提取**亚稳态**（metastability）的定量一致界。考虑 Hilbert 空间 $H$ 上压缩算子 $T$ 的平均遍历平均值 $A_N f \coloneqq \frac{1}{N}\sum_{n=0}^{N-1} T^n f$（回调卷三·第 19 章）。von Neumann 平均遍历定理断言 $\{A_N f\}$ 是 Cauchy 列：
+**证明挖掘**（proof mining）将 Dialectica 解释推广至含抽象度量空间、Hilbert 空间与 Banach 空间的数学理论，核心在于提取**亚稳态**（metastability）的定量一致界。考虑 Hilbert 空间 $H$ 上压缩算子 $T$ 的平均遍历平均值 $A_N f \coloneqq \frac{1}{N}\sum_{n=0}^{N-1} T^n f$（回调卷三第 19 章）。von Neumann 平均遍历定理断言 $\{A_N f\}$ 是 Cauchy 列：
 
 $$
 \forall\varepsilon>0\;\exists N\;\forall i,j\ge N,\quad \|A_i f - A_j f\| \le \varepsilon.
@@ -109,7 +109,7 @@ $$
 
 Avigad–Gerhardy–Towsner（2010）利用证明挖掘证明了该界 $\Phi$ 完全*不依赖*空间维数与算子 $T$（仅取决于 $\|f\|/\varepsilon$ 与窗函数 $F$），其本质来源于：在 $L^2$ 空间中，平均算子投影范数的能量单调下降次数受 $O((\|f\|/\varepsilon)^2)$ 控制，因此在沿 $F$ 迭代足够多步（约 $O((\|f\|/\varepsilon)^2)$ 轮）后必至少落入一个稳定窗 $[N, F(N)]$。
 
-## 12.4 代码镜像：Goodstein 轨迹、快增长与亚稳态验证
+## 12.4 代码：Goodstein 轨迹、快增长与亚稳态验证
 
 下面 Python 脚本完成三项验证：(a) 遗传基底提升演算追踪 $G(3)$ 完整归零轨迹与 $G(4)$ 前若干步增长；(b) 快增长层级 $f_0, f_1, f_2, f_3$ 小输入数值；(c) 对一个 $4$ 维旋转矩阵验证 $L^2$ 平均遍历序列在窗函数 $F(N)=2N$ 下的亚稳态稳定性。
 

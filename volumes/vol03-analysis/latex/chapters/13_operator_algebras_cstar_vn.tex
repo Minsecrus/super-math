@@ -99,7 +99,7 @@ $C^*$-恒等式~\eqref{eq:ch13-cstar-id} 对范数施加了极强约束：它不
   \textbf{第三步（满射性）}：$\Gamma(A) \subseteq C(\Delta(A))$ 是含常函数 $\mathbf{1} = \widehat{1}$、对复共轭封闭（第一步）且分离 $\Delta(A)$ 点的闭子代数（若 $\chi_1 \neq \chi_2$ 则必存在 $a \in A$ 使 $\widehat{a}(\chi_1) \neq \widehat{a}(\chi_2)$）。由复数版 Stone--Weierstrass 定理（定理~\ref{thm:ch2-stone-weierstrass} 及第~2.3 节陷阱注记），$\Gamma(A) = C(\Delta(A))$。
 \end{proof}
 
-调用\textbf{卷一·第~3 章}的范畴等价语言，交换 Gelfand--Naimark 定理给出了代数与拓扑之间的\textbf{逆变范畴等价}（记 $\mathbf{CommC^*_1}$ 为交换幺 $C^*$-代数与保单位 $*$-同态范畴，并纳入退化零代数 $\{0\}$ 作为终对象，其中 $1 = 0$、$\Delta(\{0\}) = \emptyset$，以与始对象 $\emptyset \in \cHaus$ 对应）：
+调用\textbf{卷一第~3 章}的范畴等价语言，交换 Gelfand--Naimark 定理给出了代数与拓扑之间的\textbf{逆变范畴等价}（记 $\mathbf{CommC^*_1}$ 为交换幺 $C^*$-代数与保单位 $*$-同态范畴，并纳入退化零代数 $\{0\}$ 作为终对象，其中 $1 = 0$、$\Delta(\{0\}) = \emptyset$，以与始对象 $\emptyset \in \cHaus$ 对应）：
 \[
 \begin{adjustbox}{max width=\linewidth}
 \begin{tikzcd}[column sep=4.0em]
@@ -306,7 +306,7 @@ $C^*$-代数只要求范数闭，常常缺少足够的投影（例如 $C([0,1])$
     类型 & 投影与迹的本质特征 & 相对维数像集 & 典范标本与跨卷联系 \\
     \midrule
     \textbf{$\mathrm{I}_n$（$n \in \N \cup \{\infty\}$）} & 存在极小投影 & $\{0, 1, \dots, n\}$ & $M \cong \mathcal{B}(\mathcal{H}_n)$；经典量子力学 \\
-    \textbf{$\mathrm{II}_1$} & 无极小投影，$I$ 有限；存在唯一忠实正规迹态 $\tau$ & 连续闭区间 $[0, 1]$ & 超有限因子 $R$、自由群因子 $L(F_2)$；Jones 纽结指标（卷五·第~13 章） \\
+    \textbf{$\mathrm{II}_1$} & 无极小投影，$I$ 有限；存在唯一忠实正规迹态 $\tau$ & 连续闭区间 $[0, 1]$ & 超有限因子 $R$、自由群因子 $L(F_2)$；Jones 纽结指标（卷五第~13 章） \\
     \textbf{$\mathrm{II}_\infty$} & 无极小投影，$I$ 无限，但含非零有限投影（半有限迹） & 连续半直线 $[0, \infty]$ & $N \bar\otimes \mathcal{B}(\ell^2)$（$N$ 为 $\mathrm{II}_1$ 因子） \\
     \textbf{$\mathrm{III}$} & 任何非零投影均无限；\textbf{无任何非零半有限迹} & $\{0, \infty\}$ & 相对论量子场论局域代数与热平衡 KMS 态 \\
     \bottomrule
@@ -317,7 +317,7 @@ $C^*$-代数只要求范数闭，常常缺少足够的投影（例如 $C([0,1])$
 $\mathrm{II}_1$ 型因子的典型特征在于：它没有极小投影（每个非零投影都可继续分解），却存在唯一的归一化忠实正规有限迹 $\tau : M \to \C$（满足 $\tau(AB) = \tau(BA),\, \tau(I) = 1$），从而使投影的相对维数取遍\textbf{连续区间 $[0, 1]$ 中的全部实数}（构造参见习题~13.5）。$\mathrm{III}$ 型因子（经 Tomita--Takesaki 模理论与 Connes 的 $\mathrm{III}_\lambda$ 细分）则在相对论量子场论与统计力学中发挥核心作用。
 
 % ============================================================================
-\section{数值镜像：有限维矩阵 \texorpdfstring{$C^*$}{C*}-代数上的 GNS 表示与态纯化}\label{sec:ch13-code}
+\section{数值实验：有限维矩阵 \texorpdfstring{$C^*$}{C*}-代数上的 GNS 表示与态纯化}\label{sec:ch13-code}
 % ============================================================================
 
 \begin{codemirror}[Python / NumPy：在 $M_3(\C)$ 上显式执行 GNS 构造与量子态纯化]
@@ -383,9 +383,9 @@ if __name__ == "__main__":
 
 \begin{masterbox}[知识脉络与跨章联系：算子代数框架]
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{范畴对偶视角（卷一·第~3 章）}：交换 Gelfand--Naimark 定理将 $\mathbf{CommC^*_1}\op \simeq \cHaus$ 确立为分析与拓扑之间的基本逆变对偶，与卷四中的布尔代数 Stone 对偶及仿射概形对偶 $\mathbf{CRing}\op \simeq \mathbf{AffSch}$ 处于同一概念脉络。
+    \item \textbf{范畴对偶视角（卷一第~3 章）}：交换 Gelfand--Naimark 定理将 $\mathbf{CommC^*_1}\op \simeq \cHaus$ 确立为分析与拓扑之间的基本逆变对偶，与卷四中的布尔代数 Stone 对偶及仿射概形对偶 $\mathbf{CRing}\op \simeq \mathbf{AffSch}$ 处于同一概念脉络。
     \item \textbf{前置工具的汇合}：本章综合运用了前文多项核心工具——Neumann 级数（第~3 章）、Liouville 与 Laurent 展开（第~7 章）、Stone--Weierstrass（第~2 章）、Hahn--Banach、一致有界性、Banach--Alaoglu 与 Krein--Milman（第~11 章）共同织就了非交换谱与表示理论。
-    \item \textbf{物理与低维拓扑出口}：GNS 构造把混合态纯化为循环矢量，von Neumann 双交换子定理奠定非交换测度论，而 $\mathrm{II}_1$ 型因子的连续维数与子因子理论直接联系到\textbf{卷五·第~13 章}中的 Jones 纽结多项式。
+    \item \textbf{物理与低维拓扑出口}：GNS 构造把混合态纯化为循环矢量，von Neumann 双交换子定理奠定非交换测度论，而 $\mathrm{II}_1$ 型因子的连续维数与子因子理论直接联系到\textbf{卷五第~13 章}中的 Jones 纽结多项式。
   \end{itemize}
 \end{masterbox}
 

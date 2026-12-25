@@ -153,7 +153,7 @@ $\mathrm{SAT}$ 与 $\mathrm{3SAT}$ 均为 $\cNP$-完全语言。
 给定含 $n$ 个变元 $x_1,\dots,x_n$ 与 $m$ 个子句 $C_1,\dots,C_m$ 的 $3$-CNF $\varphi$，构造 $2n+2m$ 个 $n+m$ 位十进制正整数与目标和 $t$：前 $n$ 列对应各变元（目标位均为 $1$），后 $m$ 列对应各子句（目标位均为 $4$）。对每个变元 $x_i$ 造两数 $v_i, v_i'$：二者第 $i$ 列均填 $1$，$v_i$ 在含正文字 $x_i$ 的子句列填 $1$，$v_i'$ 在含负文字 $\neg x_i$ 的子句列填 $1$；再为每个子句 $C_j$ 增设两个松弛数 $s_j, s_j'$，仅在第 $n+j$ 列分别填 $1$ 与 $2$。由于每列至多叠加 $2$（变元列）或 $3+1+2=6<10$（子句列），\emph{任何子集求和皆不发生十进制进位}。于是前 $n$ 列迫使每对 $\{v_i,v_i'\}$ 恰选其一（给出真值赋值）；对每个子句 $C_j$，若其真文字数为 $r\in\{0,1,2,3\}$，需借松弛数 $\{0,1,2,3\}$ 补齐至 $4$，当且仅当 $r\ge 1$ 可行。例如 $3$ 变元 $2$ 子句公式 $(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)$ 对应十个数 $10001,10010,01000,01011,00110,00101,10,20,1,2$ 与目标 $11144$，恰有 $6$ 个子集和解一一对应 $6$ 组满足赋值。整数位数线性于 $n+m$，但数值 $t\approx 10^{n+m}$ 呈指数级。
 \end{example}
 
-若不依赖图灵机、纸带与步数时钟，而仅用数理逻辑（卷二·第~1 章）的表达力衡量计算难度，仍能精确刻画经典复杂度类——这便是\term{描述复杂度}（descriptive complexity）的核心结果。
+若不依赖图灵机、纸带与步数时钟，而仅用数理逻辑（卷二第~1 章）的表达力衡量计算难度，仍能精确刻画经典复杂度类——这便是\term{描述复杂度}（descriptive complexity）的核心结果。
 
 \begin{definition}[有限关系结构、存在二阶逻辑与最小不动点逻辑]\label{def:ch12-eso}\idxtarget{idx:ch12-least-fixed-point-logic}
 设 $\tau=(R_1,\dots,R_r)$ 为有限关系词表（如图的邻接关系 $E$）。一个有限 $\tau$-结构 $\mathcal{A}=(A,R_1^{\mathcal{A}},\dots,R_r^{\mathcal{A}})$ 由有限论域 $A=[n]$ 及各关系的真值表给出（自然编码为 $O(n^a)$ 位二进制串）。
@@ -370,7 +370,7 @@ Fagin 定理无需输入自带线序（因 $\exists\mathrm{SO}$ 可以自己猜�
 \end{pitfall}
 
 % ----------------------------------------------------------------------------
-\section{算法镜像：Rust 迷你 CDCL SAT 求解器与鸽笼原理实证}\label{sec:ch12-code-mirror}
+\section{算法实现：Rust 迷你 CDCL SAT 求解器与鸽笼原理实证}\label{sec:ch12-code-mirror}
 % ----------------------------------------------------------------------------
 
 本节用零外部依赖的 Rust 2021 实现一台完整的迷你 CDCL SAT 求解器，集成三大现代 SAT 核心机制：
@@ -667,7 +667,7 @@ CDCL 求解器借两监视文字单元传播仅经 $6$ 次决策、零次冲突�
 \begin{masterbox}[多维视角与跨卷贯通：从逻辑归结、计算局部性到证明复杂度与交互证明]
 本章的资源复杂度与逻辑刻画为后续计算理论诸章奠定了直接枢纽：
 \begin{enumerate}
-  \item \textbf{逻辑完备性与 SAT 求解}：卷二·第~1 章的命题归结完备性确保任何不可满足 CNF 必存在归结反驳；本章 CDCL 通过 2WL 传播与 1-UIP 冲突学习将静态归结规则工程化为高效搜索，同时第~12 章将从证明复杂度角度标定归结系统的指数极限。
+  \item \textbf{逻辑完备性与 SAT 求解}：卷二第~1 章的命题归结完备性确保任何不可满足 CNF 必存在归结反驳；本章 CDCL 通过 2WL 传播与 1-UIP 冲突学习将静态归结规则工程化为高效搜索，同时第~12 章将从证明复杂度角度标定归结系统的指数极限。
   \item \textbf{从非一致电路到计数与随机证明}：第~12 章将在本章多项式层级 $\cPH$ 基础上证明 Karp--Lipton 定理（若 $\cNP\subseteq\cPpoly$ 则 $\cPH$ 坍缩至 $\Sigma_2^{\cP}$）；第~13 章把 $\cNP$ 的“存在解”推广为“统计解的个数” $\sharpP$（Toda 定理给出 $\cPH\subseteq\cP^{\sharpP}$）；第~14 章则通过算术化打破定理~\ref{thm:ch12-bgs} 的相对化障碍，证明 $\cIP=\cPSPACE$。
 \end{enumerate}
 \end{masterbox}
@@ -677,6 +677,6 @@ CDCL 求解器借两监视文字单元传播仅经 $6$ 次决策、零次冲突�
   \item \label{ex:ch11-2}\easy 严格验证例~\ref{ex:ch12-subset-sum} 中 $\mathrm{3SAT}\le_p\mathrm{SUBSET\text{-}SUM}$ 的归约正确性与多项式时间开销，并解释为何 $\mathrm{SUBSET\text{-}SUM}$ 存在 $O(nW)$ 时间的动态规划算法并不违背 $\cP\neq\cNP$ 猜想。
   \item \label{ex:ch11-3}\med 证明有向图可达性问题 $\mathrm{PATH}$ 在对数空间归约下是 $\cNL$-完全的；并解释定理~\ref{thm:ch12-savitch}（Savitch 定理）中 $\mathrm{Reach}(u,v,k)$ 的基例 $k=0$ 为何必须允许 $0$ 步（即 $u=v$），再推导中点二分法的确定性最坏时间上界 $2^{O(s(n)^2)}$。
   \item \label{ex:ch11-4}\med 独立给出命题~\ref{prop:ch12-ph-collapse} 中“若 $\cNP=\ccoNP$ 则 $\cPH=\cNP$”的完整证明，并进一步证明：若 $\cP=\cPSPACE$，则对于一切 $k\ge 1$ 均有 $\Sigma_k^{\cP}=\Pi_k^{\cP}=\cP$。
-  \item \label{ex:ch11-5}\hard 证明对任意固定整数 $k\ge 1$，有限无向图的“$k$-可着色性”可由一条 $\exists\mathrm{SO}$ 语句定义；再针对有限无向图类证明“图连通性”不能由任何纯一阶逻辑（$\mathrm{FO}$）语句定义，说明为何卷二·第~1 章的一阶紧致性定理无法直接否定有限图上的 $\mathrm{FO}$ 可定义性，并借助卷二·第~1 章的 Ehrenfeucht--Fra\"iss\'e 博弈在单圈与双不交圈之间构造复制者的显式必胜策略；最后证明图连通性可在无需内置线序的最小不动点逻辑 $\mathrm{FO}(\mathrm{LFP})$ 中定义。
+  \item \label{ex:ch11-5}\hard 证明对任意固定整数 $k\ge 1$，有限无向图的“$k$-可着色性”可由一条 $\exists\mathrm{SO}$ 语句定义；再针对有限无向图类证明“图连通性”不能由任何纯一阶逻辑（$\mathrm{FO}$）语句定义，说明为何卷二第~1 章的一阶紧致性定理无法直接否定有限图上的 $\mathrm{FO}$ 可定义性，并借助卷二第~1 章的 Ehrenfeucht--Fra\"iss\'e 博弈在单圈与双不交圈之间构造复制者的显式必胜策略；最后证明图连通性可在无需内置线序的最小不动点逻辑 $\mathrm{FO}(\mathrm{LFP})$ 中定义。
   \item \label{ex:ch11-6}\codeex 编写自包含 Rust 2021 程序实现两项空间算法验证：(1) 实现 Savitch 中点递归 \texttt{reach(u,v,k)} 并统计递归调用次数，在 $5$ 顶点有向链加入回边 $(4,1)$ 后检验反向可达性与调用树膨胀；(2) 按定理~\ref{thm:ch12-is} 模拟 Immerman--Szelepcs\'enyi 归纳计数，在含两个分量（$0\to 1\to 2\to 3\to 1$ 与 $4\to 5$）的有向图上逐轮算出精确可达点数序列 $c_0,\dots,c_5$，认证 $5$ 不可达并与 BFS 交叉核验。
 \end{exercises}

@@ -125,8 +125,8 @@
 
 \begin{corollary}[代数基本定理、二维 Brouwer 与 Borsuk--Ulam 定理]\label{cor:ch9-apps}
 \begin{enumerate}
-  \item \textbf{代数基本定理}：任意非常数复系数多项式 $P(z)=z^n+a_1 z^{n-1}+\cdots+a_n$（$n\ge 1$）在 $\C$ 中必有零点（复分析与代数证法另见卷三·第~7 章与卷四·第~8 章）。
-  \item \textbf{二维 Brouwer 不动点定理}：任意连续映射 $h:D^2\to D^2$ 必有不动点；此处补全卷一·第~3 章（定理 3.3）所依赖的 $\pi_1(S^1)\cong\Z$ 闭环（高维与异路证法另见本卷第~1、3、10 章及卷九·第~9 章）。
+  \item \textbf{代数基本定理}：任意非常数复系数多项式 $P(z)=z^n+a_1 z^{n-1}+\cdots+a_n$（$n\ge 1$）在 $\C$ 中必有零点（复分析与代数证法另见卷三第~7 章与卷四第~8 章）。
+  \item \textbf{二维 Brouwer 不动点定理}：任意连续映射 $h:D^2\to D^2$ 必有不动点；此处补全卷一第~3 章（定理 3.3）所依赖的 $\pi_1(S^1)\cong\Z$ 闭环（高维与异路证法另见本卷第~1、3、10 章及卷九第~9 章）。
   \item \textbf{二维 Borsuk--Ulam 定理}：对任意连续映射 $f:S^2\to\R^2$，存在对径点 $x,-x\in S^2$ 使得 $f(x)=f(-x)$。
 \end{enumerate}
 \end{corollary}
@@ -252,9 +252,9 @@
 \end{example}
 
 \begin{masterbox}[拓扑 Galois 对应与域扩张、余单子的跨卷统一]
-定理~\ref{thm:ch9-classification} 并非偶然借用“Galois”之名。对比卷四·第~7 章的域扩张 Galois 理论：对有限 Galois 扩张 $L/K$，中间域 $K\subseteq E\subseteq L$ 与 $\mathrm{Gal}(L/K)$ 的子群一一反序对应，正规子群对应正规子扩张；在拓扑端，对半局部单连通空间 $X$，万有覆叠 $\tilde X\to X$ 扮演代数闭包/分裂域角色，中间连通覆叠 $\tilde X\to X_H\to X$ 与 $\pi_1(X,x_0)$ 的子群反序对应，正规子群对应覆叠变换群传递的正规覆叠。
+定理~\ref{thm:ch9-classification} 并非偶然借用“Galois”之名。对比卷四第~7 章的域扩张 Galois 理论：对有限 Galois 扩张 $L/K$，中间域 $K\subseteq E\subseteq L$ 与 $\mathrm{Gal}(L/K)$ 的子群一一反序对应，正规子群对应正规子扩张；在拓扑端，对半局部单连通空间 $X$，万有覆叠 $\tilde X\to X$ 扮演代数闭包/分裂域角色，中间连通覆叠 $\tilde X\to X_H\to X$ 与 $\pi_1(X,x_0)$ 的子群反序对应，正规子群对应覆叠变换群传递的正规覆叠。
 
-从范畴论视角（卷一·第~7 章单子与余单子理论）看，记 $G=\pi_1(X,x_0)$，纤维函子
+从范畴论视角（卷一第~7 章单子与余单子理论）看，记 $G=\pi_1(X,x_0)$，纤维函子
 \[
   \operatorname{Fib}_{x_0}:\mathbf{Cov}(X)\xrightarrow{\;\sim\;}G\text{-}\Set,
   \qquad (p:\tilde X\to X)\longmapsto p^{-1}(x_0)
@@ -266,11 +266,11 @@
 \section{Seifert--van Kampen 定理与曲面基本群计算}\label{sec:ch9-svk}
 % ============================================================================
 
-设 $\{G_\alpha\}$ 为一族群。调用卷四·第~2 章中自由群与自由积的构造，\term{自由积} $*_\alpha G_\alpha$ 由各 $G_\alpha\setminus\{1\}$ 中元素排成的有限约化字（相邻字母来自不同 $G_\alpha$）组成，具备余积泛性质：任意一族同态 $\phi_\alpha:G_\alpha\to K$ 唯一延拓为同态 $\phi:*_\alpha G_\alpha\to K$。对给定同态 $i_1:H\to G_1, i_2:H\to G_2$，\term{融合自由积}定义为商群
+设 $\{G_\alpha\}$ 为一族群。调用卷四第~2 章中自由群与自由积的构造，\term{自由积} $*_\alpha G_\alpha$ 由各 $G_\alpha\setminus\{1\}$ 中元素排成的有限约化字（相邻字母来自不同 $G_\alpha$）组成，具备余积泛性质：任意一族同态 $\phi_\alpha:G_\alpha\to K$ 唯一延拓为同态 $\phi:*_\alpha G_\alpha\to K$。对给定同态 $i_1:H\to G_1, i_2:H\to G_2$，\term{融合自由积}定义为商群
 \[
   G_1*_H G_2=(G_1*G_2)\big/\langle\!\langle i_1(h)i_2(h)^{-1}:h\in H\rangle\!\rangle,
 \]
-恰是群范畴 $\Grp$ 中的推出（卷一·第~5 章）。Seifert--van Kampen 定理表明：$\pi_1$ 函子在良好开覆盖下把拓扑空间的粘合推出保结构地映成群范畴的融合自由积。
+恰是群范畴 $\Grp$ 中的推出（卷一第~5 章）。Seifert--van Kampen 定理表明：$\pi_1$ 函子在良好开覆盖下把拓扑空间的粘合推出保结构地映成群范畴的融合自由积。
 
 \begin{theorem}[Seifert--van Kampen 定理]\label{thm:ch9-svk}
 \idxtarget{idx:ch9-seifert-van-kampen}%
@@ -356,11 +356,11 @@
 \end{example}
 
 % ============================================================================
-\section{拓扑镜像：有限覆叠图与多边形粘合字约化}\label{sec:ch9-code}
+\section{数值实验：有限覆叠图与多边形粘合字约化}\label{sec:ch9-code}
 % ============================================================================
 
 \begin{codemirror}[有限覆叠图 Schreier 自由基与多边形闭曲面识别]
-本节用纯 Python 实现两个组合拓扑算法，直接镜像定理~\ref{thm:ch9-classification}、推论~\ref{cor:ch9-graphs-spheres} 与例~\ref{ex:ch9-surfaces-knots}：
+本节用纯 Python 实现两个组合拓扑算法，直接验证定理~\ref{thm:ch9-classification}、推论~\ref{cor:ch9-graphs-spheres} 与例~\ref{ex:ch9-surfaces-knots}：
 \begin{enumerate}
   \item \textbf{有限覆叠图分析器}：将 $n$ 个圆周花束的 $d$ 叶覆叠编码为单值化置换组 $\rho(g)\in S_d$；通过广度优先搜索（BFS）构造极大生成树 $T$ 并提取每条非树边对应的 Schreier 约化字，检验秩公式 $1+d(n-1)$；同时枚举固定根节点映至各纤维点的图同构，计算覆叠变换群阶数 $|G(\tilde X/X)|$ 以判定正规性（$|G|=d$）。
   \item \textbf{多边形粘合字拓扑识别器}：输入有向边边界字，通过并查集追踪等价顶点数 $V$，检查每条边是否一正一反出现以判定可定向性，计算 Euler 示性数 $\chi=V-E+1$ 与阿贝尔化关系向量，自动识别曲面拓扑类型 $\Sigma_g$ 或 $N_k$。

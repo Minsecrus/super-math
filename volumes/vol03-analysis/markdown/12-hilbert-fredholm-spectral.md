@@ -47,7 +47,7 @@ $$
 \end{aligned}
 $$
 
-  故 $(y_n)$ 为 Cauchy 列；由 $H$ 完备且 $C$ 闭，极限 $y^* = \lim y_n \in C$ 满足 $\|x - y^*\| = d$。若另有 $z^* \in C$ 达极小，上式令 $y_n = y^*, y_m = z^*$ 立得 $\|y^* - z^*\|^2 \le 0$，即唯一。（有限维欧氏空间中的闭凸集投影与近端算子应用见卷十·第 11 章。）
+  故 $(y_n)$ 为 Cauchy 列；由 $H$ 完备且 $C$ 闭，极限 $y^* = \lim y_n \in C$ 满足 $\|x - y^*\| = d$。若另有 $z^* \in C$ 达极小，上式令 $y_n = y^*, y_m = z^*$ 立得 $\|y^* - z^*\|^2 \le 0$，即唯一。（有限维欧氏空间中的闭凸集投影与近端算子应用见卷十第 11 章。）
 
   **(2)** 令 $y = P_M x \in M$。对任意 $m \in M$ 与 $t \in \mathbb{C}$，函数 $g(t) \coloneqq \|x - y - t m\|^2 = \|x - y\|^2 - 2\operatorname{Re}(t\langle x - y, m\rangle) + |t|^2\|m\|^2$ 在 $t = 0$ 达极小，迫使 $\langle x - y, m\rangle = 0$，即 $x - P_M x \in M^\perp$。唯一性表明 $P_M$ 线性且 $H = M \oplus M^\perp$；对任意 $u, v \in H$，拆解 $u = P_M u + u_\perp,\, v = P_M v + v_\perp$ 立见 $\langle P_M u, v\rangle = \langle P_M u, P_M v\rangle = \langle u, P_M v\rangle$，故 $P_M^* = P_M = P_M^2$。
 
@@ -169,7 +169,7 @@ $$
 \operatorname{ind}(S) = 0 - 1 = -1, \qquad \operatorname{ind}(S^*) = 1 - 0 = +1, \qquad \operatorname{ind}(S^k) = -k.
 $$
 
-  无穷维空间中 $\operatorname{ind}(T)$ 不必为零，且它在紧扰动与连续形变下保持不变。在闭光滑流形 $M$ 上，椭圆微分算子 $D$（如 Dirac 算子或 de Rham 算子 $d + d^*$）的解析指标 $\operatorname{ind}(D) = \dim\ker D - \dim\operatorname{coker} D$ 正是这里的 Fredholm 指标——**卷五·第 19 章的 Atiyah–Singer 指标定理**将把这一纯分析整数精确等同于曲率示性类的整体拓扑积分。
+  无穷维空间中 $\operatorname{ind}(T)$ 不必为零，且它在紧扰动与连续形变下保持不变。在闭光滑流形 $M$ 上，椭圆微分算子 $D$（如 Dirac 算子或 de Rham 算子 $d + d^*$）的解析指标 $\operatorname{ind}(D) = \dim\ker D - \dim\operatorname{coker} D$ 正是这里的 Fredholm 指标——**卷五第 19 章的 Atiyah–Singer 指标定理**将把这一纯分析整数精确等同于曲率示性类的整体拓扑积分。
 
 ### 12.1.4 迹类算子、Schatten $\mathcal{S}_p$ 理想与 Fredholm 行列式
 
@@ -201,7 +201,7 @@ $$
 >
 >     它给出复平面上的整函数，满足 $|\det(I+A)| \le e^{\|A\|_{\mathcal{S}_1}}$、乘法律 $\det((I+A)(I+B)) = \det(I+A)\det(I+B)$、Jacobi 变分公式 $\frac{\mathrm{d}}{\mathrm{d} z}\ln\det(I + zA) = \operatorname{Tr}(A(I+zA)^{-1})$，以及可逆判准：$I + A$ 在 $\mathcal{B}(H)$ 中可逆当且仅当 $\det(I + A) \neq 0$。
 
-迹类算子在跨学科领域处于枢纽位置：在**卷五·第 19 章**中，闭流形椭圆算子热核 $e^{-t D^2} \in \mathcal{S}_1$ 的超迹 $\operatorname{Str}(e^{-t D^2})$（McKean–Singer 公式）是证明 Atiyah–Singer 指标定理的核心桥梁；而在**卷九·第 15 章**中，量子混合态定义为单位迹正算子 $\rho \in \mathcal{S}_1(H)_+$（$\operatorname{Tr}\rho = 1$），量子信道即保迹完全正映射，态间可区分度由迹范数距离 $\|\rho - \sigma\|_{\mathcal{S}_1}$ 刻画。
+迹类算子在跨学科领域处于枢纽位置：在**卷五第 19 章**中，闭流形椭圆算子热核 $e^{-t D^2} \in \mathcal{S}_1$ 的超迹 $\operatorname{Str}(e^{-t D^2})$（McKean–Singer 公式）是证明 Atiyah–Singer 指标定理的核心桥梁；而在**卷九第 15 章**中，量子混合态定义为单位迹正算子 $\rho \in \mathcal{S}_1(H)_+$（$\operatorname{Tr}\rho = 1$），量子信道即保迹完全正映射，态间可区分度由迹范数距离 $\|\rho - \sigma\|_{\mathcal{S}_1}$ 刻画。
 
 ## 12.2 无界闭算子、定义域陷阱与 von Neumann 亏指数
 
@@ -564,11 +564,11 @@ $$
 
 在量子力学中，Stone 定理为含时 Schrödinger 方程 $i\partial_t \psi(t) = H\psi(t)$（$\hbar = 1$）确立了全局适定性：只要哈密顿算子 $H$ 自伴，酉群 $e^{-itH}$ 就保证概率守恒与能量期望 $\langle \psi(t), H\psi(t)\rangle = \langle \psi_0, H\psi_0\rangle$ 守恒。将酉群推广为非自伴耗散压缩半群 $e^{tA}$（$t \ge 0$），便是第 16.3 节抛物方程的 **Hille–Yosida 半群理论**。
 
-## 12.4 数值镜像：非正规伪谱放大与离散 Schrödinger 演化
+## 12.4 数值实验：非正规伪谱放大与离散 Schrödinger 演化
 
 ——
 
-#### 数值与代码镜像：Python / NumPy / SciPy：非正规算子伪谱与 1D 量子谐振子酉演化
+#### Python / NumPy / SciPy：非正规算子伪谱与 1D 量子谐振子酉演化
 
 对于正规（特别是自伴）算子 $H$，预解范数严格服从 $\|(zI - H)^{-1}\|_2 = 1/\operatorname{dist}(z, \sigma(H))$，谱对微扰绝对稳定；但一旦失去正规性，仅靠特征值可能产生严重误判，需要考察**$\varepsilon$-伪谱** $\sigma_\varepsilon(A) = \{z \in \mathbb{C} \mid \|(zI - A)^{-1}\|_2 \ge \varepsilon^{-1}\}$。下方脚本对比：(1) 非正规上三角 Toeplitz 矩阵 $A_N$（全部特征值均为 $0$）在固定点 $z = 0.7$ 处的预解范数随维数 $N$ 呈指数增长，仅 $10^{-8}$ 的角点微扰就使特征值偏移至半径近 $1.0$ 处，与对称化矩阵 $H_N$ 形成强烈反差；(2) 一维离散量子谐振子 $H = -\frac{1}{2}\Delta_h + \frac{1}{2}x^2$ 的谱分解与 Stone 酉演化 $e^{-itH}\psi_0$，检验能级 $E_n = n + \frac{1}{2}$、概率守恒与 Ehrenfest 质心振荡 $\langle x\rangle(t) = 1.5\cos t$。
 
@@ -626,7 +626,7 @@ if __name__ == "__main__":
 ——
 
 > [!NOTE] 知识脉络与跨章联系：Hilbert 空间、指标与谱理论
-> - **几何与拓扑接口**：平行四边形法则奠定正交投影与 Riesz 自对偶；Fredholm 指标 $\operatorname{ind}(T) = \dim\ker T - \dim\operatorname{coker} T$ 把无穷维线性算子的可解性亏损提炼为同伦/紧扰动不变量，直供第 18 章参量构造与**卷五·第 19 章 Atiyah–Singer 指标定理**。
+> - **几何与拓扑接口**：平行四边形法则奠定正交投影与 Riesz 自对偶；Fredholm 指标 $\operatorname{ind}(T) = \dim\ker T - \dim\operatorname{coker} T$ 把无穷维线性算子的可解性亏损提炼为同伦/紧扰动不变量，直供第 18 章参量构造与**卷五第 19 章 Atiyah–Singer 指标定理**。
 > - **无界算子的定义域**：对称不等于自伴。定义域边界条件直接决定物理可观测量是否存在实谱，von Neumann 亏指数 $n_\pm$ 给出了所有自伴扩张的完整酉分类。
 > - **谱测度与演化统一**：Cayley 变换把无界自伴算子拉回有界酉算子（衔接第 13 章 Gelfand–Naimark 连续函数演算与第 5 章 Riesz–Markov 测度），进而通过 Stone 定理使“自伴哈密顿算子”与“守恒量子时间演化群”彻底等价。
 
@@ -643,7 +643,7 @@ $$
 K x = \sum_{n \in I} s_n \langle e_n, x\rangle f_n \qquad (\forall x \in H_1)
 $$
 
-    在算子范数意义下收敛；其中当 $K = 0$ 时指标集 $I$ 为空并约定空和为零算子，当 $K$ 为秩 $r$ 的有限秩算子时 $I = \{1, \dots, r\}$，而当 $K$ 为无限秩算子时 $I = \mathbb{N}$ 且 $s_n \to 0$。由此可知每个紧算子都是有限秩算子的范数极限；有限维矩阵 SVD 与最佳低秩逼近 Eckart–Young 定理见卷十·第 2 章。
+    在算子范数意义下收敛；其中当 $K = 0$ 时指标集 $I$ 为空并约定空和为零算子，当 $K$ 为秩 $r$ 的有限秩算子时 $I = \{1, \dots, r\}$，而当 $K$ 为无限秩算子时 $I = \mathbb{N}$ 且 $s_n \to 0$。由此可知每个紧算子都是有限秩算子的范数极限；有限维矩阵 SVD 与最佳低秩逼近 Eckart–Young 定理见卷十第 2 章。
 4. **12.4** **[进阶]**
     在 $H = L^2(\mathbb{R})$ 上考察**位置算子** $(Q\psi)(x) = x\psi(x)$，其定义域为 $\mathcal{D}(Q) = \{\psi \in L^2(\mathbb{R}) \mid x\psi \in L^2(\mathbb{R})\}$。
     (a) 证明 $Q$ 是自伴算子，具有纯连续谱 $\sigma(Q) = \sigma_c(Q) = \mathbb{R}$（无特征值），并显式写出其投影值测度 $E(\Delta)$ 与 Stone 酉群 $e^{-itQ}$。

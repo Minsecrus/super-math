@@ -128,7 +128,7 @@ $$
   
 1. **连续函数是层，有界函数不是层**：令 $C(U) = \{\text{连续函数 } U \to \mathbb{R}\}$。因为连续性是纯局部性质，局部相容的连续函数总能唯一粘合为并集上的连续函数，故 $C$ 是层。相反，令 $B(U) = \{\text{有界函数 } U \to \mathbb{R}\}$，在 $\mathbb{R} = \bigcup_{n=1}^{\infty} (-n, n)$ 上，恒等函数 $x \mapsto x$ 在每个 $(-n, n)$ 上均有界且彼此相容，却无法在全直线 $\mathbb{R}$ 上粘合为有界函数，故 $B$ 不是层。
 2. **空覆盖的陷阱**：取 $U = \emptyset$ 与空指标集 $I = \emptyset$，此时空族覆盖 $\emptyset$，空积为终对象 $1$，故任何层必满足 $F(\emptyset) \cong \{()\}$（单点集）。
-3. **局部截面 vs 全局截面——毛球定理**：对球面 $S^2$，切向量场（如地球表面风速场）构成层 $\mathrm{VF} \in \mathbf{Sh}(S^2)$。对任意真开子集 $U \subsetneq S^2$，均存在处处非零的光滑向量场；但由 Poincaré–Hopf 毛球定理，在整个球面 $S^2$ 上不存在处处非零的全局截面。局部可解而全局受阻，恰恰是层上同调（其阿贝尔范畴导出框架见第 10 章，层上同调详论见卷四·第 12 章）所测量的拓扑障碍。
+3. **局部截面 vs 全局截面——毛球定理**：对球面 $S^2$，切向量场（如地球表面风速场）构成层 $\mathrm{VF} \in \mathbf{Sh}(S^2)$。对任意真开子集 $U \subsetneq S^2$，均存在处处非零的光滑向量场；但由 Poincaré–Hopf 毛球定理，在整个球面 $S^2$ 上不存在处处非零的全局截面。局部可解而全局受阻，恰恰是层上同调（其阿贝尔范畴导出框架见第 10 章，层上同调详论见卷四第 12 章）所测量的拓扑障碍。
 4. **层与 étale 丛的等价**：将开集视作空间给出函子 $I : \mathrm{Open}(X) \to \mathbf{Top}/X$，Kan 扩张诱导出伴随 $\mathrm{Psh}(X) \rightleftarrows \mathbf{Top}/X$（右伴随把连续映射 $p : Y \to X$ 映为其连续截面层 $\Gamma(-, Y)$，左伴随用茎（stalk）$\operatorname{colim}_{x \in U} F(U)$ 粘出 étale 空间 $LF$）。此伴随限制到不动点子范畴上，精确给出经典等价 $\mathbf{Sh}(X) \simeq \mathrm{Et}(X)$。
 
 > [!IMPORTANT] 定理 11.11（层范畴 $\mathbf{Sh}(X)$ 是 Topos）
@@ -351,7 +351,7 @@ $$
 
 ——
 
-#### 代码与类型镜像：有限拓扑上的 Heyting 代数真值与局部截面粘合（Haskell & TypeScript）
+#### 有限拓扑上的 Heyting 代数真值与局部截面粘合（Haskell & TypeScript）
 
 在计算机科学中，直觉主义逻辑经由第 9 章的 Curry–Howard 对应与类型系统紧密相连。以下以代码实现有限拓扑空间的 Heyting 代数（例如三值 Sierpiński 空间或一般有限拓扑）以及层粘合校验器，通过可执行实例验证 $\neg\neg P \neq P$ 与局部相容截面的唯一粘合。
 

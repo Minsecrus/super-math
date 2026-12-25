@@ -181,7 +181,7 @@ $$ $\blacksquare$
 
 ## 8.3 Markov 链混合时间、耦合与 Cutoff 截断现象
 
-设有限状态空间 $\mathcal{X}$ 上不可约非周期 Markov 链 $(P,\pi)$ 的**全变差距离**为 $\|\mu-\nu\|_{\mathrm{TV}}\coloneqq\sup_{A\subseteq\mathcal{X}}|\mu(A)-\nu(A)| = \frac{1}{2}\sum_x|\mu(x)-\nu(x)|$，记 $d(t)\coloneqq\max_{x\in\mathcal{X}}\|P^t(x,\cdot)-\pi\|_{\mathrm{TV}}$、**混合时间** $t_{\mathrm{mix}}(\varepsilon)\coloneqq\min\{t\ge 0:d(t)\le\varepsilon\}$ 及 $t_{\mathrm{mix}}\coloneqq t_{\mathrm{mix}}(1/4)$（衔接卷十·第 15 章）。称 $(\mathcal{F}_t)$-停时 $\tau$ 为从 $x$ 出发的**强平稳时**（strong stationary time, SST），若对一切 $t,y$ 有 ${\mathbb{P}}_x(\tau=t,\,X_\tau=y)={\mathbb{P}}_x(\tau=t)\pi(y)$（即 $X_\tau\sim\pi$ 且 $X_\tau\perp\tau$）；记**分离距离** $s_x(t)\coloneqq\max_{y\in\mathcal{X}}\bigl(1 - P^t(x,y)/\pi(y)\bigr)$。
+设有限状态空间 $\mathcal{X}$ 上不可约非周期 Markov 链 $(P,\pi)$ 的**全变差距离**为 $\|\mu-\nu\|_{\mathrm{TV}}\coloneqq\sup_{A\subseteq\mathcal{X}}|\mu(A)-\nu(A)| = \frac{1}{2}\sum_x|\mu(x)-\nu(x)|$，记 $d(t)\coloneqq\max_{x\in\mathcal{X}}\|P^t(x,\cdot)-\pi\|_{\mathrm{TV}}$、**混合时间** $t_{\mathrm{mix}}(\varepsilon)\coloneqq\min\{t\ge 0:d(t)\le\varepsilon\}$ 及 $t_{\mathrm{mix}}\coloneqq t_{\mathrm{mix}}(1/4)$（衔接卷十第 15 章）。称 $(\mathcal{F}_t)$-停时 $\tau$ 为从 $x$ 出发的**强平稳时**（strong stationary time, SST），若对一切 $t,y$ 有 ${\mathbb{P}}_x(\tau=t,\,X_\tau=y)={\mathbb{P}}_x(\tau=t)\pi(y)$（即 $X_\tau\sim\pi$ 且 $X_\tau\perp\tau$）；记**分离距离** $s_x(t)\coloneqq\max_{y\in\mathcal{X}}\bigl(1 - P^t(x,y)/\pi(y)\bigr)$。
 
 > [!IMPORTANT] 命题 8.12（耦合引理与强平稳时混合界）
 > 1. **耦合引理**：对任意分布 $\mu,\nu$，
@@ -252,7 +252,7 @@ $$
 >     \le t_{\mathrm{mix}}(\varepsilon)
 >     \le \left\lceil t_{\mathrm{rel}}\left(\frac{1}{2}\ln\frac{1}{\pi_{\min}}+\ln\frac{1}{2\varepsilon}\right)\right\rceil; \tag{8.13}
 > $$
-> 3. **对数 Sobolev 常数**（衔接卷十·第 15 章）：记 $\mathrm{Ent}_\pi(g)\coloneqq\mathbb{E}_\pi[g\ln g]-\mathbb{E}_\pi[g]\ln\mathbb{E}_\pi[g]$ 与 $\alpha_{\mathrm{LS}}\coloneqq\inf_{\mathrm{Ent}_\pi(f^2)>0}\mathcal{E}(f,f)/\mathrm{Ent}_\pi(f^2)$，则 $\alpha_{\mathrm{LS}}\le\gamma/2$；在连续时间 $P_t=e^{t(P-I)}$ 下，超压缩性给出 $t_{\mathrm{mix}}(\varepsilon)=O\bigl(\alpha_{\mathrm{LS}}^{-1}(\ln\ln\pi_{\min}^{-1}+\ln\varepsilon^{-1})\bigr)$，将 $\ln\pi_{\min}^{-1}$ 指数缩减为 $\ln\ln\pi_{\min}^{-1}$。
+> 3. **对数 Sobolev 常数**（衔接卷十第 15 章）：记 $\mathrm{Ent}_\pi(g)\coloneqq\mathbb{E}_\pi[g\ln g]-\mathbb{E}_\pi[g]\ln\mathbb{E}_\pi[g]$ 与 $\alpha_{\mathrm{LS}}\coloneqq\inf_{\mathrm{Ent}_\pi(f^2)>0}\mathcal{E}(f,f)/\mathrm{Ent}_\pi(f^2)$，则 $\alpha_{\mathrm{LS}}\le\gamma/2$；在连续时间 $P_t=e^{t(P-I)}$ 下，超压缩性给出 $t_{\mathrm{mix}}(\varepsilon)=O\bigl(\alpha_{\mathrm{LS}}^{-1}(\ln\ln\pi_{\min}^{-1}+\ln\varepsilon^{-1})\bigr)$，将 $\ln\pi_{\min}^{-1}$ 指数缩减为 $\ln\ln\pi_{\min}^{-1}$。
 
 **证明.** (1) 可逆展开 $P^t(x,y)/\pi(y)-1 = \sum_{j\ge 2}\lambda_j^t f_j(x)f_j(y)$ 结合 Cauchy–Schwarz 与 Parseval 恒等式立得；顶点传递时对 $x\sim\pi$ 求平均并利用 $\|f_j\|_{2,\pi}=1$ 消去 $f_j(x)^2$。
 
@@ -350,7 +350,7 @@ $$
 
 故 $L_n\xrightarrow{d} L\coloneqq\exp(-\sigma_c Z-\frac{1}{2}\sigma_c^2)$。由 $L_n\ge 0$ 且 $\mathbb{E}[L_n]=1=\mathbb{E}[L]$，应用 Scheffé 引理得 $L^1$ 收敛，于是 $\lim_{n\to\infty} d_{\mathrm{GSR}}^{(n)}(k_n(c)) = \frac{1}{2}\mathbb{E}|e^{-\sigma_c Z-\sigma_c^2/2}-1| = 1-2\Phi(-\sigma_c/2)$，式 (8.17) 得证。 $\blacksquare$
 
-## 8.4 数值镜像：Kingman 谱系树长、超立方体与鸽尾洗牌截断
+## 8.4 数值实验：Kingman 谱系树长、超立方体与鸽尾洗牌截断
 
 以下纯 Python 程序（NumPy 与标准库，固定种子）完成三项数值验证：(1) 模拟 $2000$ 棵 Kingman $n=500$ 合并树，核对 MRCA 均值 $2(1-1/n)$、总树长 $2H_{n-1}$ 及中性突变率 $\theta=5.0$ 的 Watterson 估计；(2) 利用 Hamming 权重可集总性精确计算 $Q_n$（$n=10,20,40$）半懒惰游走在统一标度 $t/t_{\mathrm{cut}}\in\{0.5,0.8,1.0,1.3,1.6\}$（$t_{\mathrm{cut}}=\frac{1}{2}n\ln n$）下的全变差阶跃曲线；(3) 用精确整数 Eulerian 数与有理数算术计算 $52$ 张牌 GSR 洗牌在 $k=5,\dots,9$ 步的精确全变差距离。
 
@@ -450,7 +450,7 @@ GSR52: k=5:0.924 k=6:0.614 k=7:0.334 k=8:0.167 k=9:0.085
 > [!NOTE] 多维视角与跨卷贯通：谱系对偶、随机几何与计算采样
 > 1. **鞅论、扩散与自旋玻璃接口**：Galton–Watson 归一化鞅 $W_n$ 与脊柱测度倾斜承接第 2 章 Doob 鞅论；临界轮廓与 Feller 扩散直连第 3 章布朗游程与 It\^o SDE；而不具 CDI 的 Bolthausen–Sznitman 合并过程恰与第 14 章自旋玻璃的 Ruelle 概率级联对偶。
 > 2. **可交换性与非参数贝叶斯接口**：Kingman 合并叠加中性突变导出的 Ewens 抽样公式、$\mathrm{CRP}(\theta)$ 与 $\mathrm{GEM}(\theta)$/$\mathrm{PD}(\theta)$ 权重，正是第 18 章 Dirichlet 过程 $\mathrm{DP}(\theta,G_0)$ 先验离散原子与折棍构造的组合根源。
-> 3. **组合计数与高维采样接口**：Eulerian 数与上升序列呼应卷九·第 1 章枚举组合；Bubley–Dyer 路径耦合、谱隙与对数 Sobolev 常数构成了卷十·第 15 章 MCMC 采样、图着色近似计数与 Langevin 扩散收敛率分析的核心框架。
+> 3. **组合计数与高维采样接口**：Eulerian 数与上升序列呼应卷九第 1 章枚举组合；Bubley–Dyer 路径耦合、谱隙与对数 Sobolev 常数构成了卷十第 15 章 MCMC 采样、图着色近似计数与 Langevin 扩散收敛率分析的核心框架。
 
 ## 本章习题
 

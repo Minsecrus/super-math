@@ -31,7 +31,7 @@
 > 1. 存在唯一的极大开集 $\mathcal{D}\subseteq{\mathbb{R}}\times M$（含 $\{0\}\times M$）及唯一的极大局部流 $\Phi:\mathcal{D}\to M$ 以 $X$ 为无穷小生成元，且对每个固定 $t$，映射 $\Phi_t:\mathcal{D}_t\to\mathcal{D}_{-t}$ 为开集间的微分同胚，逆为 $\Phi_{-t}$（其中 $\mathcal{D}_t=\{p\in M: (t,p)\in\mathcal{D}\}$）。
 > 2. 若 $X$ 具有紧致支集（特别地，若 $M$ 为紧致流形），则 $X$ 必为完备向量场。
 
-**证明.** (1) 在局部图卡 $(U,\varphi)$ 下写 $X=\sum_{i=1}^n X^i(x)\frac{\partial}{\partial x^i}$，积分曲线方程即一阶自治常微分方程组 $\dot{x}^i(t)=X^i(x^1(t),\dots,x^n(t))$。由卷三·第 3、14 章常微分方程解的存在唯一性与对初值的光滑依赖定理，对每点 $p\in M$ 存在预紧开邻域 $V_p\subseteq U$ 与 $\varepsilon_p>0$，使光滑局部流 $\Phi^{(p)}:(-\varepsilon_p,\varepsilon_p)\times V_p\to M$ 存在且唯一。
+**证明.** (1) 在局部图卡 $(U,\varphi)$ 下写 $X=\sum_{i=1}^n X^i(x)\frac{\partial}{\partial x^i}$，积分曲线方程即一阶自治常微分方程组 $\dot{x}^i(t)=X^i(x^1(t),\dots,x^n(t))$。由卷三第 3、14 章常微分方程解的存在唯一性与对初值的光滑依赖定理，对每点 $p\in M$ 存在预紧开邻域 $V_p\subseteq U$ 与 $\varepsilon_p>0$，使光滑局部流 $\Phi^{(p)}:(-\varepsilon_p,\varepsilon_p)\times V_p\to M$ 存在且唯一。
 
 对任意固定点 $p$，若两条积分曲线 $\gamma_1,\gamma_2$ 均过 $p$（$\gamma_1(0)=\gamma_2(0)=p$），记它们重合的集合为 $E=\{t\in I_1\cap I_2:\gamma_1(t)=\gamma_2(t)\}$。因 $M$ 为 Hausdorff 空间，$E$ 在 $I_1\cap I_2$ 中闭；而由局部唯一性，$E$ 又开；结合 $0\in E$ 与区间连通性，必有 $E=I_1\cap I_2$。由此可将过 $p$ 的一切积分曲线取并得到唯一极大积分曲线 $\gamma_p:(a(p),b(p))\to M$，并令 $\mathcal{D}=\{(t,p): t\in(a(p),b(p))\}$，$\Phi(t,p)=\gamma_p(t)$。
 
@@ -87,7 +87,7 @@ $$
 > \bigl[X,[Y,Z]\bigr] + \bigl[Y,[Z,X]\bigr] + \bigl[Z,[X,Y]\bigr] = 0.
 > $$
 >
->   从而 $({\mathfrak{X}}(M),[\cdot,\cdot])$ 构成实向量空间上的（一般为无穷维）李代数（参见卷四·第 13 章）。
+>   从而 $({\mathfrak{X}}(M),[\cdot,\cdot])$ 构成实向量空间上的（一般为无穷维）李代数（参见卷四第 13 章）。
 > 3. 对光滑函数乘法，括号不是 $C^\infty(M)$-双线性的，而满足导子修正律：
 >
 > $$
@@ -500,7 +500,7 @@ $$
 >
 > 可见，从平行泊车的侧移到电磁与规范场的曲率，背后共享着同一套数学机制：无穷小环路上的交换子。
 
-## 2.4 几何镜像：非完整约束的 Lie 括号生成与 RK4 环路漂移
+## 2.4 数值实验：非完整约束的 Lie 括号生成与 RK4 环路漂移
 
 本节用纯 `numpy` 对两个经典三维非完整系统进行数值实验：(1) 例 2.15 中的海森堡接触分布 $X=\partial_x,\ Y=\partial_y+x\partial_z$；(2) 三维独轮车（平行泊车简化模型），构型空间 $Q={\mathbb{R}}^2\times S^1$（坐标 $(x,y,\theta)$），仅允许前进 $X_1=\cos\theta\,\partial_x+\sin\theta\,\partial_y$ 与原地转向 $X_2=\partial_\theta$。我们用中心差分数值计算 Lie 括号 $[X,Y]$，再用四阶 Runge–Kutta（RK4）积分四段闭合控制环路
 
@@ -513,7 +513,7 @@ $$
 
 ——
 
-#### 数值与代码镜像：非完整分布的 Lie 括号计算与闭合控制环路 RK4 积分
+#### 非完整分布的 Lie 括号计算与闭合控制环路 RK4 积分
 
 对独轮车系统，解析计算可得 $[X_1,X_2]=\sin\theta\,\partial_x-\cos\theta\,\partial_y$，在初始姿态 $\theta=0$ 处恰为 $-\partial_y$（纯侧移方向）。理论精确解给出四段控制后终点为 $(\varepsilon(1-\cos\varepsilon), -\varepsilon\sin\varepsilon, 0)$，从而 $\Delta y/\varepsilon^2 = -\sin\varepsilon/\varepsilon \to -1$。下方代码同时校验海森堡群与独轮车模型的数值括号与 RK4 漂移精度。
 

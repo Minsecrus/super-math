@@ -3,7 +3,7 @@
 > [!TIP] 以算子代数时间演化群解析延拓定义热力学平衡与量子相变
 > 在有限维量子力学中，逆温度 $\beta$ 下的热力学平衡态由 Gibbs 密度矩阵 $\rho_\beta = e^{-\beta H}/\operatorname{Tr}(e^{-\beta H})$ 给出，体系遵循 Heisenberg 演化 $\alpha_t(A) = e^{itH} A e^{-itH}$。然而一旦进入热力学极限（格点数 $|\Lambda|\to\infty$），这一有限体表述立即遭遇根本障碍：全局能量随体积发散，Hamilton 算子 $H$ 不再作为任何单一 Hilbert 空间上的自伴算子存在，配分函数 $\operatorname{Tr}(e^{-\beta H}) = \infty$ 失去意义；更本质地，不同温度或同一低温下的不同纯相对应的 GNS 表示彼此酉不等价（有限温下通常生成无迹的 III 型 von Neumann 因子）。
 >
-> 算子代数框架（衔接卷三·第 13、22 章）从根本上重塑了量子统计力学：以**准局域 $C^*$-代数** ${\mathcal{A}}$ 承载全部局域可观测量，利用 **Lieb–Robinson 局域光锥**确立热力学极限下的强连续时间演化自同构群 $\alpha_t\in\operatorname{Aut}({\mathcal{A}})$；进而以复带解析延拓条件——Kubo–Martin–Schwinger（KMS）条件——直接定义热力学平衡，使无限体纯相分解、自发对称破缺、热力学第二定律（Pusz–Woronowicz 被动性）与 Tomita–Takesaki 模流 $\sigma_t^\omega = \alpha_{-\beta t}$ 汇聚于同一数学结构之中。另一方面，当有限量子系统与无限热浴弱耦合时，约化动力学在 van Hove 标度下收敛至满足完全正保迹性（CPTP）与量子细致平衡的 GKSL/Lindblad 半群，驱动任意初态不可逆地返衡至 Gibbs–KMS 稳态。
+> 算子代数框架（衔接卷三第 13、22 章）从根本上重塑了量子统计力学：以**准局域 $C^*$-代数** ${\mathcal{A}}$ 承载全部局域可观测量，利用 **Lieb–Robinson 局域光锥**确立热力学极限下的强连续时间演化自同构群 $\alpha_t\in\operatorname{Aut}({\mathcal{A}})$；进而以复带解析延拓条件——Kubo–Martin–Schwinger（KMS）条件——直接定义热力学平衡，使无限体纯相分解、自发对称破缺、热力学第二定律（Pusz–Woronowicz 被动性）与 Tomita–Takesaki 模流 $\sigma_t^\omega = \alpha_{-\beta t}$ 汇聚于同一数学结构之中。另一方面，当有限量子系统与无限热浴弱耦合时，约化动力学在 van Hove 标度下收敛至满足完全正保迹性（CPTP）与量子细致平衡的 GKSL/Lindblad 半群，驱动任意初态不可逆地返衡至 Gibbs–KMS 稳态。
 
 ## 10.1 准局域 $C^*$-代数与 Lieb–Robinson 局域光锥
 
@@ -210,7 +210,7 @@ $$
 
 (2) 有限维中全体算子皆为 $\alpha$-整解析元且 $\alpha_z(B) = e^{izH} B e^{-izH}$。若 $\rho = \rho_\beta$，令 $F_{A,B}(z) \coloneqq Z^{-1}\operatorname{Tr}(e^{-\beta H} A e^{izH} B e^{-izH})$（$Z=\operatorname{Tr}(e^{-\beta H})$）；在 $z = t + iy$（$0\le y\le\beta$）上写为 $Z^{-1}\operatorname{Tr}(e^{-(\beta-y)H} A e^{-yH}\alpha_t(B))$，在 $\overline{S_\beta}$ 上一致有界，且在 $y=\beta$ 处由迹循环性直接给出 $F_{A,B}(t+i\beta) = Z^{-1}\operatorname{Tr}(A e^{-\beta H}\alpha_t(B)) = \omega(\alpha_t(B) A)$。反之，若 $\omega(A)=\operatorname{Tr}(\rho A)$ 满足 (10.8)，即 $\operatorname{Tr}(\rho A e^{-\beta H} B e^{\beta H}) = \operatorname{Tr}(\rho B A)$，由迹循环性得 $\operatorname{Tr}((e^{\beta H}\rho A e^{-\beta H} - A\rho) B) = 0$（$\forall B\in\mathcal{B}({\mathcal{H}})$）。因矩阵迹非退化，$(e^{\beta H}\rho) A = A (e^{\beta H}\rho)$ 对一切 $A\in\mathcal{B}({\mathcal{H}})$ 成立；由 Schur 引理知 $e^{\beta H}\rho = c I$，再由 $\operatorname{Tr}\rho = 1$ 唯一确定 $\rho = \rho_\beta$。 $\blacksquare$
 
-在无限维 $C^*$-动力系统中，KMS 条件经 GNS 构造直接对接卷三·第 22 章的 Tomita–Takesaki 模理论，赋予平衡态深刻的内蕴模流几何。
+在无限维 $C^*$-动力系统中，KMS 条件经 GNS 构造直接对接卷三第 22 章的 Tomita–Takesaki 模理论，赋予平衡态深刻的内蕴模流几何。
 
 > [!IMPORTANT] 定理 10.8（Tomita–Takesaki 模流对应与 Araki 相对熵）
 > 设 $\omega\in K_\beta$（$\beta > 0$），其 GNS 三元组为 $({\mathcal{H}}_\omega, \pi_\omega, \Omega_\omega)$，生成的 von Neumann 代数为 $\mathcal{M}_\omega \coloneqq \pi_\omega({\mathcal{A}})''$。由命题 10.7 (1)，存在唯一强连续酉群 $U_\omega(t) = e^{itH_\omega}$ 满足 $U_\omega(t)\pi_\omega(A)\Omega_\omega = \pi_\omega(\alpha_t(A))\Omega_\omega$ 及 $H_\omega\Omega_\omega = 0$，诱导 $\mathcal{M}_\omega$ 上的超弱连续自同构群 $\widetilde{\alpha}_t(M) \coloneqq U_\omega(t) M U_\omega(-t)$。则：
@@ -320,7 +320,7 @@ $$
 > [!NOTE] 定义 10.12（完全正保迹映射与量子动力学半群）
 > 设 $\mathcal{E}:\mathcal{B}({\mathcal{H}}_S)\to\mathcal{B}({\mathcal{H}}_S)$ 为线性映射。
 >
-> 1. 若对一切 $n\ge 1$，$\mathcal{E}\otimes\mathrm{id}_{M_n({\mathbb{C}})}$ 皆保正半定性，则称 $\mathcal{E}$ 为**完全正映射**（CP）；若还满足 $\operatorname{Tr}(\mathcal{E}(\rho)) = \operatorname{Tr}(\rho)$，则称为**完全正保迹映射**（CPTP，参见卷九·第 15 章），其 Hilbert–Schmidt 对偶 $\mathcal{E}^*$ 为**保单位元完全正映射**（UCP）。由 Choi–Kraus 定理，$\mathcal{E}$ 为 CPTP 当且仅当其**Choi 矩阵** $C_{\mathcal{E}} \coloneqq (\mathcal{E}\otimes\mathrm{id})(\ket{\Omega_+}\bra{\Omega_+}) \ge 0$（$\ket{\Omega_+} \coloneqq d^{-1/2}\sum_{r=1}^d\ket{r}\otimes\ket{r}$）且 $\operatorname{Tr}_1(C_{\mathcal{E}}) = d^{-1} I_d$，等价于 Kraus 表示 $\mathcal{E}(\rho) = \sum_\alpha K_\alpha\rho K_\alpha^*$（$\sum_\alpha K_\alpha^* K_\alpha = I$）。
+> 1. 若对一切 $n\ge 1$，$\mathcal{E}\otimes\mathrm{id}_{M_n({\mathbb{C}})}$ 皆保正半定性，则称 $\mathcal{E}$ 为**完全正映射**（CP）；若还满足 $\operatorname{Tr}(\mathcal{E}(\rho)) = \operatorname{Tr}(\rho)$，则称为**完全正保迹映射**（CPTP，参见卷九第 15 章），其 Hilbert–Schmidt 对偶 $\mathcal{E}^*$ 为**保单位元完全正映射**（UCP）。由 Choi–Kraus 定理，$\mathcal{E}$ 为 CPTP 当且仅当其**Choi 矩阵** $C_{\mathcal{E}} \coloneqq (\mathcal{E}\otimes\mathrm{id})(\ket{\Omega_+}\bra{\Omega_+}) \ge 0$（$\ket{\Omega_+} \coloneqq d^{-1/2}\sum_{r=1}^d\ket{r}\otimes\ket{r}$）且 $\operatorname{Tr}_1(C_{\mathcal{E}}) = d^{-1} I_d$，等价于 Kraus 表示 $\mathcal{E}(\rho) = \sum_\alpha K_\alpha\rho K_\alpha^*$（$\sum_\alpha K_\alpha^* K_\alpha = I$）。
 > 2. 满足 $\mathcal{E}_0 = \mathrm{id}$、$\mathcal{E}_{t+s} = \mathcal{E}_t\circ\mathcal{E}_s$（$t,s\ge 0$）的连续 CPTP 映射族 $\{\mathcal{E}_t\}_{t\ge 0}$ 称为**量子动力学半群**（QDS），其生成元 ${\mathcal{L}} \coloneqq \lim_{t\to 0^+} t^{-1}(\mathcal{E}_t - \mathrm{id})$ 给出 Markov 量子主方程 $\dot{\rho}(t) = {\mathcal{L}}(\rho(t))$。
 
 量子动力学半群的生成元具有完全封闭的标准代数分类。
@@ -422,7 +422,7 @@ $$
 
 其中 $T_1^{-1} \coloneqq \gamma_\downarrow + \gamma_\uparrow$，$T_2^{-1} \coloneqq \frac{1}{2}T_1^{-1} + \gamma_\phi$（满足 $T_2 \le 2T_1$），平衡极化 $r_z^{\mathrm{eq}} = -\tanh(\frac{\beta\omega_0}{2})$ 恰对应 Gibbs 态 $\rho_\beta = e^{-\beta H_S}/\operatorname{Tr}(e^{-\beta H_S})$。在该稳态上，任意算子对的复时间关联 $F_{A,B}(z) = \operatorname{Tr}(\rho_\beta A e^{izH_S} B e^{-izH_S})$ 在闭带 $\overline{S_\beta}$ 上精确满足 $F_{A,B}(t+i\beta) = \operatorname{Tr}(\rho_\beta \alpha_t(B) A)$。
 
-## 10.4 数值镜像：局域光锥、热弛豫与解析边界检验
+## 10.4 数值实验：局域光锥、热弛豫与解析边界检验
 
 以下自包含 Python（NumPy / SciPy）程序数值检验本章两个核心结构：(a) 在 $L=7$ 的一维临界横场 Ising 链（$J=h=1$）上精确计算对易子算子范数 $C(r, t) \coloneqq \|[\alpha_t(\sigma_0^z), \sigma_r^z]\|_{\mathrm{op}}$，验证光锥外指数压制与前沿线性传播速度 $v_{\mathrm{num}} \approx v_{\mathrm{JW}} = 2.0 < v_{\mathrm{LR}}$；(b) 求解例 10.16 热浴耦合量子比特的 Davies–Lindblad 主方程，验证 CPTP 性、相对熵单调衰减、指数返衡至 Gibbs–KMS 稳态 $\rho_\beta$，以及 GNS 量子细致平衡与 KMS 复带解析边界恒等式。
 
@@ -547,7 +547,7 @@ for t in [0.0, 0.7, 1.9]:
 >
 > ![矢量示意图](./figures/tikz-0151917ae2.svg)
 >
-> 在全套知识体系中，这一架构纵向打通了多卷核心理论：(1) 定理 10.8 与卷三·第 22 章的 Tomita–Takesaki 模理论无缝合流，后者亦在卷八·第 13 章公理化量子场论中经 Bisognano–Wichmann 定理将 Rindler 楔区模流识别为洛伦兹助推并导出 Unruh 温度；(2) 第 10.3 节的 CPTP 信道与 Choi–Kraus 结构承接卷九·第 15 章量子信息论，而量子细致平衡下相对熵的衰减与卷八·第 6 章动理学 H-定理及卷十·第 15 章对数 Sobolev 不等式遥相呼应；(3) 当所有局域可观测量对易时，定理 10.9 的 KMS 单纯形退化为卷八·第 11 章经典无限体 Gibbs 测度的 DLR 单纯形与相变理论。
+> 在全套知识体系中，这一架构纵向打通了多卷核心理论：(1) 定理 10.8 与卷三第 22 章的 Tomita–Takesaki 模理论无缝合流，后者亦在卷八第 13 章公理化量子场论中经 Bisognano–Wichmann 定理将 Rindler 楔区模流识别为洛伦兹助推并导出 Unruh 温度；(2) 第 10.3 节的 CPTP 信道与 Choi–Kraus 结构承接卷九第 15 章量子信息论，而量子细致平衡下相对熵的衰减与卷八第 6 章动理学 H-定理及卷十第 15 章对数 Sobolev 不等式遥相呼应；(3) 当所有局域可观测量对易时，定理 10.9 的 KMS 单纯形退化为卷八第 11 章经典无限体 Gibbs 测度的 DLR 单纯形与相变理论。
 
 ## 本章习题
 

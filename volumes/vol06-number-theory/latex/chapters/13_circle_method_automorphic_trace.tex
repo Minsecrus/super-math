@@ -257,7 +257,7 @@
 \[
   \langle \Delta f, g\rangle = \int_{\Gamma\backslash\mathbb{H}} (f_x \bar g_x + f_y \bar g_y)\,\dd x\,\dd y = \langle f, \Delta g\rangle, \qquad \langle \Delta f, f\rangle \ge 0,
 \]
-从而 $\Delta$ 在 $L^2(\Gamma\backslash\mathbb{H})$ 上拥有唯一的正半定自伴 Friedrichs 扩张（参见卷三·第~12 章与卷五·第~17 章）。为衔接谱几何与函数方程，常将特征值参数化为 $\lambda = s(1-s) = \frac{1}{4} + r^2$（$s = \frac{1}{2} + ir$，其中 $\lambda \ge \frac{1}{4}$ 对应实谱参数 $r \in \R$，$0 \le \lambda < \frac{1}{4}$ 对应纯虚谱参数 $r \in i(0, \frac{1}{2}]$）。
+从而 $\Delta$ 在 $L^2(\Gamma\backslash\mathbb{H})$ 上拥有唯一的正半定自伴 Friedrichs 扩张（参见卷三第~12 章与卷五第~17 章）。为衔接谱几何与函数方程，常将特征值参数化为 $\lambda = s(1-s) = \frac{1}{4} + r^2$（$s = \frac{1}{2} + ir$，其中 $\lambda \ge \frac{1}{4}$ 对应实谱参数 $r \in \R$，$0 \le \lambda < \frac{1}{4}$ 对应纯虚谱参数 $r \in i(0, \frac{1}{2}]$）。
 
 \begin{definition}[Maass 形式与 Maass 尖点波]\label{def:ch13-maass}\idxtarget{idx:ch13-maass-form}
 设 $\Gamma \subseteq \SL_2(\Z)$ 为有限指数子群（典型取 $\SL_2(\Z)$ 或同余子群 $\Gamma_0(N)$）。光滑函数 $f : \mathbb{H} \to \C$ 称为 $\Gamma$ 的 \term{Maass 形式}（Maass form），若满足：
@@ -330,7 +330,7 @@
 \[
   E(z, s) = y^s + \sum_{c=1}^\infty c^{-2s} y^s \sum_{\substack{r=1\\(r,c)=1}}^c \sum_{m\in\Z} \bigl((x + r/c + m)^2 + y^2\bigr)^{-s}.
 \]
-对内层关于 $m \in \Z$ 的求和施加 Poisson 求和公式（卷三·第~9 章），得 $\sum_{m\in\Z}((u+m)^2+y^2)^{-s} = \sum_{n\in\Z} e(nu) I_n(y, s)$，其中 $I_n(y, s) \coloneqq \int_{-\infty}^\infty (t^2+y^2)^{-s} e(-nt)\,\dd t$。
+对内层关于 $m \in \Z$ 的求和施加 Poisson 求和公式（卷三第~9 章），得 $\sum_{m\in\Z}((u+m)^2+y^2)^{-s} = \sum_{n\in\Z} e(nu) I_n(y, s)$，其中 $I_n(y, s) \coloneqq \int_{-\infty}^\infty (t^2+y^2)^{-s} e(-nt)\,\dd t$。
 \begin{itemize}[leftmargin=1.6em]
   \item 当 $n = 0$ 时，$I_0(y,s) = y^{1-2s}\int_{-\infty}^\infty (v^2+1)^{-s}\,\dd v = y^{1-2s}\frac{\sqrt{\pi}\,\Gamma(s-1/2)}{\Gamma(s)}$；对 $r$ 求和得 $\varphi(c)$，而 $\sum_{c=1}^\infty \varphi(c)c^{-2s} = \frac{\zeta(2s-1)}{\zeta(2s)}$，合并系数 $\frac{\sqrt{\pi}\,\Gamma(s-1/2)\zeta(2s-1)}{\Gamma(s)\zeta(2s)} = \frac{\xi(2s-1)}{\xi(2s)} = \varphi(s)$，给出 $\varphi(s)y^{1-s}$。
   \item 当 $n \neq 0$ 时，由 $K$-Bessel 函数的标准 Fourier 积分表示有 $I_n(y,s) = \frac{2\pi^s}{\Gamma(s)} |n|^{s-1/2} y^{1/2-s} K_{s-1/2}(2\pi|n|y)$；对 $r$ 求和得 Ramanujan 和 $c_c(n)$，利用恒等式 $\sum_{c=1}^\infty c_c(n)c^{-2s} = \frac{\sigma_{1-2s}(|n|)}{\zeta(2s)}$ 并合并 $\frac{2\pi^s}{\Gamma(s)\zeta(2s)} = \frac{2}{\xi(2s)}$，即证 \eqref{eq:ch13-eis-fourier}。
@@ -357,7 +357,7 @@
 \end{theorem}
 
 \begin{proof}[证明要点]
-首先将 $L^2(\SL_2(\Z)\backslash\mathbb{H})$ 拆为不完全 Eisenstein 级数 $\theta_\psi(z) \coloneqq \sum_{\gamma\in\Gamma_\infty\backslash\SL_2(\Z)}\psi(\operatorname{Im}\gamma z)$（$\psi\in C_c^\infty(0,\infty)$）张成的闭包 $\mathcal{E}$ 与其正交补；由展开定义直接检验 $\langle f, \theta_\psi\rangle = \int_0^\infty (\int_0^1 f(x+iy)\,\dd x)\overline{\psi(y)}\,y^{-2}\,\dd y$，故 $\mathcal{E}^\perp$ 恰等于尖点空间 $L^2_{\mathrm{cusp}}$。在 $L^2_{\mathrm{cusp}}$ 上，由 Whittaker 展开的指数衰减可证任意有界特征值子集在尖点附近一致紧，从而预解式 $(\Delta + 1)^{-1}|_{L^2_{\mathrm{cusp}}}$ 为紧自伴算子，由 Hilbert--Schmidt 谱定理（卷三·第~12 章）给出离散规范正交基 $\{u_j\}$ 且 $\lambda_j \to \infty$。在 $\mathcal{E}$ 上，利用 Mellin 反演将 $\theta_\psi(z) = \frac{1}{2\pi i}\int_{(\sigma)} \widetilde\psi(s) E(z, s)\,\dd s$（$\sigma > 1$）的积分线左移至 $\operatorname{Re}(s) = \frac{1}{2}$，跨过 $s=1$ 的极点析出常数留数项 $\frac{3}{\pi}\langle \theta_\psi, 1\rangle$，再配合截断 Eisenstein 级数的 \textbf{Maass--Selberg 内积关系}即证得 $E(z, \frac{1}{2}+it)$ 的连续 Plancherel 测度恰为 $\frac{\dd t}{4\pi}$。
+首先将 $L^2(\SL_2(\Z)\backslash\mathbb{H})$ 拆为不完全 Eisenstein 级数 $\theta_\psi(z) \coloneqq \sum_{\gamma\in\Gamma_\infty\backslash\SL_2(\Z)}\psi(\operatorname{Im}\gamma z)$（$\psi\in C_c^\infty(0,\infty)$）张成的闭包 $\mathcal{E}$ 与其正交补；由展开定义直接检验 $\langle f, \theta_\psi\rangle = \int_0^\infty (\int_0^1 f(x+iy)\,\dd x)\overline{\psi(y)}\,y^{-2}\,\dd y$，故 $\mathcal{E}^\perp$ 恰等于尖点空间 $L^2_{\mathrm{cusp}}$。在 $L^2_{\mathrm{cusp}}$ 上，由 Whittaker 展开的指数衰减可证任意有界特征值子集在尖点附近一致紧，从而预解式 $(\Delta + 1)^{-1}|_{L^2_{\mathrm{cusp}}}$ 为紧自伴算子，由 Hilbert--Schmidt 谱定理（卷三第~12 章）给出离散规范正交基 $\{u_j\}$ 且 $\lambda_j \to \infty$。在 $\mathcal{E}$ 上，利用 Mellin 反演将 $\theta_\psi(z) = \frac{1}{2\pi i}\int_{(\sigma)} \widetilde\psi(s) E(z, s)\,\dd s$（$\sigma > 1$）的积分线左移至 $\operatorname{Re}(s) = \frac{1}{2}$，跨过 $s=1$ 的极点析出常数留数项 $\frac{3}{\pi}\langle \theta_\psi, 1\rangle$，再配合截断 Eisenstein 级数的 \textbf{Maass--Selberg 内积关系}即证得 $E(z, \frac{1}{2}+it)$ 的连续 Plancherel 测度恰为 $\frac{\dd t}{4\pi}$。
 \end{proof}
 
 自守谱理论的核心猜想关注离散谱下界（无穷远素位温和性）与有限素位 Hecke 特征值上界之间的统一性。
@@ -392,7 +392,7 @@
 \end{proof}
 
 \begin{example}[全模群首个 Maass 尖点波与散射共振极点]\label{ex:ch13-maass-first-eigenvalue}
-与全纯模形式不同，Maass 尖点波无法用简单的初等级数显式写出；数值计算表明 $\SL_2(\Z)$ 的最小非零特征值对应一个奇 Maass 尖点波，其谱参数为 $r_1 \approx 9.533695$（$\lambda_1 = \frac{1}{4}+r_1^2 \approx 91.1413$），首个偶 Maass 尖点波则出现在 $r_2 \approx 13.77975$（$\lambda_2 \approx 190.13$）。另一方面，散射函数 $\varphi(s) = \frac{\xi(2s-1)}{\xi(2s)}$ 的极点恰好位于 $s = \rho/2$（其中 $\rho$ 遍历 $\zeta(w)$ 的全部非平凡零点）；由此 Riemann 猜想（第~2 章）等价于 $\SL_2(\Z)\backslash\mathbb{H}$ 的全部双曲散射共振极点（卷三·第~21 章）严格排列在直线 $\operatorname{Re}(s) = \frac{1}{4}$ 之上。
+与全纯模形式不同，Maass 尖点波无法用简单的初等级数显式写出；数值计算表明 $\SL_2(\Z)$ 的最小非零特征值对应一个奇 Maass 尖点波，其谱参数为 $r_1 \approx 9.533695$（$\lambda_1 = \frac{1}{4}+r_1^2 \approx 91.1413$），首个偶 Maass 尖点波则出现在 $r_2 \approx 13.77975$（$\lambda_2 \approx 190.13$）。另一方面，散射函数 $\varphi(s) = \frac{\xi(2s-1)}{\xi(2s)}$ 的极点恰好位于 $s = \rho/2$（其中 $\rho$ 遍历 $\zeta(w)$ 的全部非平凡零点）；由此 Riemann 猜想（第~2 章）等价于 $\SL_2(\Z)\backslash\mathbb{H}$ 的全部双曲散射共振极点（卷三第~21 章）严格排列在直线 $\operatorname{Re}(s) = \frac{1}{4}$ 之上。
 \end{example}
 
 % ----------------------------------------------------------------------------
@@ -496,7 +496,7 @@
 \]
 因此置 $g(u) \coloneqq 2q(\sinh^2(u/2))$，即得 $h(r) = \int_{-\infty}^\infty g(u) e^{iru}\,\dd u$；反之由 Abel 积分方程反演可得 $k(u) = -\frac{1}{\pi}\int_u^\infty \frac{q'(v)}{\sqrt{v-u}}\,\dd v$。
 
-\emph{步骤 2（谱侧与几何侧展开）}：因 $\Gamma\backslash\mathbb{H}$ 紧致，$L_k$ 为迹类算子，由 Mercer 定理（卷三·第~12 章）有 $\sum_{j=0}^\infty h(r_j) = \Tr(L_k) = \int_{\Gamma\backslash\mathbb{H}} K(z, z)\,\dd\mu(z)$。将求和按 $\Gamma$-共轭类 $\{\gamma\}$ 分组，记 $\gamma$ 在 $\Gamma$ 中的中心化子为 $\Gamma_\gamma$，通过标准展开（unfolding）将每个共轭类合并为轨道积分：
+\emph{步骤 2（谱侧与几何侧展开）}：因 $\Gamma\backslash\mathbb{H}$ 紧致，$L_k$ 为迹类算子，由 Mercer 定理（卷三第~12 章）有 $\sum_{j=0}^\infty h(r_j) = \Tr(L_k) = \int_{\Gamma\backslash\mathbb{H}} K(z, z)\,\dd\mu(z)$。将求和按 $\Gamma$-共轭类 $\{\gamma\}$ 分组，记 $\gamma$ 在 $\Gamma$ 中的中心化子为 $\Gamma_\gamma$，通过标准展开（unfolding）将每个共轭类合并为轨道积分：
 \[
   \int_{\Gamma\backslash\mathbb{H}} \sum_{\gamma \in \Gamma} k\bigl(u(z,\gamma z)\bigr)\,\dd\mu(z)
   = \sum_{\{\gamma\}} \int_{\Gamma_\gamma \backslash \mathbb{H}} k\bigl(u(z, \gamma z)\bigr)\,\dd\mu(z).
@@ -594,7 +594,7 @@ Selberg 迹公式立即导出谱计数与闭测地线计数的两项基本定理
 \end{pitfall}
 
 % ----------------------------------------------------------------------------
-\section{数值镜像：圆法尖峰、奇异级数与 Kloosterman 统计}\label{sec:ch13-code}
+\section{数值实验：圆法尖峰、奇异级数与 Kloosterman 统计}\label{sec:ch13-code}
 % ----------------------------------------------------------------------------
 
 本节以自包含 Python 数值实验直观测验本章三条主线：(1) 三素数指数和 $|S(\alpha)|^3$ 在主弧有理点 $0, 1/2, 1/3, 2/3$ 处的尖峰高度与次弧压制比；(2) 用快速 Fourier 卷积精确计算三素数与 Goldbach 表示数，验证其与奇异级数主项之比趋近于 $1$；(3) 计算全部素数 $p \le 500$ 的 Kloosterman 和 $S(1,1;p)$，检验 Weil 界与 Sato--Tate 半圆矩（$\E[x_p^2]\to 1,\ \E[x_p^4]\to 2$）。
@@ -725,7 +725,7 @@ print(f"Kloosterman p<=500 ({len(p_kloo)} primes): max|S|/(2sqrt(p))="
 \begin{masterbox}[多维视角与跨卷贯通：从 Fourier 调和分析到 Langlands 谱几何]
 \begin{enumerate}
   \item \textbf{解析数论内部闭环}：第~2 章的素数定理与 $\zeta$ 显式公式在本章镜像为 Huber 素测地线定理与 Selberg 迹公式；第~3 章全纯模形式经由 Maass 尖点波与 Eisenstein 级数升格为完整 $L^2(\Gamma\backslash\mathbb{H})$ 谱论；第~8、10 章的 Hasse--Minkowski 与 Ad\`ele 局部--整体框架分别在圆法奇异级数 $\mathfrak{I}\prod_p \chi_p$ 与 Arthur--Selberg 迹公式中实现解析化；第~11、12 章的 Siegel--Walfisz 定理与 I/II 型双线性指数和直接支撑 Vinogradov 三素数定理的主次弧收口。
-  \item \textbf{跨卷分析与几何支撑}：本章自始至终调用卷三·第~9、12、21 章的 Fourier/Poisson 求和、紧自伴算子谱理论与散射共振框架，以及卷五·第~5、13、17 章的双曲几何、闭测地线与 Laplace--Beltrami 算子理论，并为后续第~14--16 章的算术几何、模性定理与 Shimura 簇迹公式铺平道路。
+  \item \textbf{跨卷分析与几何支撑}：本章自始至终调用卷三第~9、12、21 章的 Fourier/Poisson 求和、紧自伴算子谱理论与散射共振框架，以及卷五第~5、13、17 章的双曲几何、闭测地线与 Laplace--Beltrami 算子理论，并为后续第~14--16 章的算术几何、模性定理与 Shimura 簇迹公式铺平道路。
 \end{enumerate}
 \end{masterbox}
 

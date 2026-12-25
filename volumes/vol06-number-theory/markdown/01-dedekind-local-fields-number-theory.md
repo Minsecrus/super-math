@@ -35,14 +35,14 @@
 > [!IMPORTANT] 引理 1.5（判别式的变换与非退化性）
 > 沿用上述记号。(1) 若 $\gamma_j = \sum_i a_{ij}\beta_i$，$P = (a_{ij}) \in M_n(K)$，则 $D(\gamma_1, \dots, \gamma_n) = \det(P)^2\,D(\beta_1, \dots, \beta_n)$。(2) $D(\beta_1, \dots, \beta_n) = \det\bigl(\sigma_i(\beta_j)\bigr)^2$；当 $\beta_j$ 构成 $L/K$ 的基时它不为零，即迹形式 $(x, y) \mapsto \operatorname{Tr}_{L/K}(xy)$ 非退化。(3) 若 $A$ 整闭，$K = \operatorname{Frac} A$，$\alpha \in L$ 在 $A$ 上整，则 $\operatorname{Tr}_{L/K}(\alpha), \operatorname{N}_{L/K}(\alpha) \in A$。
 
-**证明.** (1) 记 $G = (\operatorname{Tr}(\beta_i\beta_j))$，则 $(\operatorname{Tr}(\gamma_i\gamma_j)) = P^{\top}GP$。(2) 令 $S = (\sigma_k(\beta_j))_{k,j}$，则 $\operatorname{Tr}(\beta_i\beta_j) = \sum_k\sigma_k(\beta_i)\sigma_k(\beta_j)$，即 $G = S^{\top}S$。若 $\det S = 0$，则存在不全为零的 $c_k \in \bar K$ 使 $\sum_kc_k\sigma_k(\beta_j) = 0$ 对一切 $j$ 成立，由线性得 $\sum_kc_k\sigma_k = 0$ 于整个 $L$，与 Dedekind 特征标线性无关定理（卷四·第 8.2 节）矛盾。(3) 每个 $\sigma_i(\alpha)$ 满足 $\alpha$ 所满足的首一方程，故在 $A$ 上整；其和与积在 $A$ 上整且属于 $K$，故属于 $A$。 $\blacksquare$
+**证明.** (1) 记 $G = (\operatorname{Tr}(\beta_i\beta_j))$，则 $(\operatorname{Tr}(\gamma_i\gamma_j)) = P^{\top}GP$。(2) 令 $S = (\sigma_k(\beta_j))_{k,j}$，则 $\operatorname{Tr}(\beta_i\beta_j) = \sum_k\sigma_k(\beta_i)\sigma_k(\beta_j)$，即 $G = S^{\top}S$。若 $\det S = 0$，则存在不全为零的 $c_k \in \bar K$ 使 $\sum_kc_k\sigma_k(\beta_j) = 0$ 对一切 $j$ 成立，由线性得 $\sum_kc_k\sigma_k = 0$ 于整个 $L$，与 Dedekind 特征标线性无关定理（卷四第 8.2 节）矛盾。(3) 每个 $\sigma_i(\alpha)$ 满足 $\alpha$ 所满足的首一方程，故在 $A$ 上整；其和与积在 $A$ 上整且属于 $K$，故属于 $A$。 $\blacksquare$
 
 > [!IMPORTANT] 定理 1.6（整基的存在）
 > 设 $K$ 为 $n$ 次数域。则 ${\mathcal{O}}_K$ 是秩 $n$ 的自由 ${\mathbb{Z}}$-模；${\mathcal{O}}_K$ 的每个非零理想 ${\mathfrak{a}}$ 也是秩 $n$ 的自由 ${\mathbb{Z}}$-模，${\mathfrak{a}} \cap {\mathbb{Z}} \neq 0$，且 ${\mathcal{O}}_K/{\mathfrak{a}}$ 有限。
 
 **证明.** 对 $\beta \in K$，若 $m$ 是其极小多项式系数的公分母，则 $m\beta$ 满足首一整系数方程，$m\beta \in {\mathcal{O}}_K$。于是可取 $K/{\mathbb{Q}}$ 的一组基 $\beta_1, \dots, \beta_n \in {\mathcal{O}}_K$。由引理 1.5(2) 迹形式非退化，存在对偶基 $\beta_1^\vee, \dots, \beta_n^\vee$ 使 $\operatorname{Tr}(\beta_i\beta_j^\vee) = \delta_{ij}$。对 $\alpha \in {\mathcal{O}}_K$ 写 $\alpha = \sum_jc_j\beta_j^\vee$，则 $c_j = \operatorname{Tr}(\alpha\beta_j) \in {\mathbb{Z}}$（引理 1.5(3)）。故 $\bigoplus_i{\mathbb{Z}}\beta_i \subseteq {\mathcal{O}}_K \subseteq \bigoplus_j{\mathbb{Z}}\beta_j^\vee$；有限生成自由阿贝尔群的子群自由，秩夹在两端之间，故 ${\mathcal{O}}_K \cong {\mathbb{Z}}^n$。若 $0 \neq \alpha \in {\mathfrak{a}}$，则 $\operatorname{N}(\alpha)/\alpha = \prod_{\sigma \neq \mathrm{id}}\sigma(\alpha)$ 属于 $K$ 且在 ${\mathbb{Z}}$ 上整，故属于 ${\mathcal{O}}_K$，于是 $m \coloneqq |\operatorname{N}(\alpha)|$ 是 ${\mathfrak{a}} \cap {\mathbb{Z}}$ 的非零元，$m{\mathcal{O}}_K \subseteq {\mathfrak{a}} \subseteq {\mathcal{O}}_K$。所以 ${\mathfrak{a}}$ 是秩 $n$ 的自由模，${\mathcal{O}}_K/{\mathfrak{a}}$ 是 ${\mathcal{O}}_K/m{\mathcal{O}}_K \cong ({\mathbb{Z}}/m)^n$ 的商，从而有限。 $\blacksquare$
 
-${\mathcal{O}}_K$ 的一组 ${\mathbb{Z}}$-基 $\omega_1, \dots, \omega_n$ 称为 $K$ 的**整基**（integral basis）。两组整基之间的过渡矩阵属于 $\mathrm{GL}_n({\mathbb{Z}})$，行列式为 $\pm 1$，故 $d_K \coloneqq D(\omega_1, \dots, \omega_n) \in {\mathbb{Z}}\setminus\{0\}$ 与整基的选取无关，称为 $K$ 的判别式。由 Smith 标准型（卷四·第 5.1 节），${\mathbb{Z}}^n$ 中满秩子格的指数等于过渡矩阵行列式的绝对值，于是对生成 $K$ 的 $\alpha \in {\mathcal{O}}_K$（极小多项式为 $f$）有 $\operatorname{disc}(f) = D(1, \alpha, \dots, \alpha^{n-1}) = [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]^2\,d_K$。对二次域，$D(1, \sqrt d) = \det\left(\begin{smallmatrix} 2 & 0\\ 0 & 2d\end{smallmatrix}\right) = 4d$，$D\bigl(1, \frac{1+\sqrt d}{2}\bigr) = \det\left(\begin{smallmatrix} 2 & 1\\ 1 & \frac{1+d}{2}\end{smallmatrix}\right) = d$，故 $d \equiv 2, 3 \pmod 4$ 时 $d_K = 4d$，$d \equiv 1 \pmod 4$ 时 $d_K = d$。
+${\mathcal{O}}_K$ 的一组 ${\mathbb{Z}}$-基 $\omega_1, \dots, \omega_n$ 称为 $K$ 的**整基**（integral basis）。两组整基之间的过渡矩阵属于 $\mathrm{GL}_n({\mathbb{Z}})$，行列式为 $\pm 1$，故 $d_K \coloneqq D(\omega_1, \dots, \omega_n) \in {\mathbb{Z}}\setminus\{0\}$ 与整基的选取无关，称为 $K$ 的判别式。由 Smith 标准型（卷四第 5.1 节），${\mathbb{Z}}^n$ 中满秩子格的指数等于过渡矩阵行列式的绝对值，于是对生成 $K$ 的 $\alpha \in {\mathcal{O}}_K$（极小多项式为 $f$）有 $\operatorname{disc}(f) = D(1, \alpha, \dots, \alpha^{n-1}) = [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]^2\,d_K$。对二次域，$D(1, \sqrt d) = \det\left(\begin{smallmatrix} 2 & 0\\ 0 & 2d\end{smallmatrix}\right) = 4d$，$D\bigl(1, \frac{1+\sqrt d}{2}\bigr) = \det\left(\begin{smallmatrix} 2 & 1\\ 1 & \frac{1+d}{2}\end{smallmatrix}\right) = d$，故 $d \equiv 2, 3 \pmod 4$ 时 $d_K = 4d$，$d \equiv 1 \pmod 4$ 时 $d_K = d$。
 
 > [!WARNING] 不可约不等于素；两种不同的“分解失效”
 > 在 ${\mathbb{Z}}[\sqrt{-5}]$ 中范数 $\operatorname{N}(a + b\sqrt{-5}) = a^2 + 5b^2$ 不取值 $2, 3$，故范数为 $4, 9, 6$ 的元素 $2, 3, 1\pm\sqrt{-5}$ 都不可约；但 $2 \mid (1+\sqrt{-5})(1-\sqrt{-5})$ 而 $2$ 不整除任一因子，所以 $2$ 不是素元。在 ${\mathbb{Z}}[\sqrt{-3}]$ 中也有 $4 = 2\cdot 2 = (1+\sqrt{-3})(1-\sqrt{-3})$，但原因不同：${\mathbb{Z}}[\sqrt{-3}]$ 不整闭，在其整闭包 ${\mathbb{Z}}[\omega]$ 中 $1+\sqrt{-3} = 2\omega$、$1-\sqrt{-3} = 2\bar\omega$，$\omega$ 是单位，分解恢复唯一。前一类失效由理想类群 $\operatorname{Cl}({\mathcal{O}}_K) \cong {\mathbb{Z}}/2$（第 1.2 节）度量，${\mathbb{Z}}[\sqrt{-5}]$ 已经整闭，取整闭包不能消除它；后一类由指数 $[{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$ 度量，取整闭包即消失。几何上，尖点曲线的坐标环 $k[x,y]/(y^2 - x^3) \cong k[t^2, t^3]$ 不整闭（$t = y/x$ 满足 $t^2 = x$），其整闭包 $k[t]$ 是曲线的正规化。
@@ -80,7 +80,7 @@ ${\mathcal{O}}_K$ 的一组 ${\mathbb{Z}}$-基 $\omega_1, \dots, \omega_n$ 称�
 > [!IMPORTANT] 命题 1.12（局部刻画）
 > 设 $A$ 是不为域的 Noether 整环。$A$ 是 Dedekind 整环当且仅当对每个非零素理想 ${\mathfrak{p}}$，$A_{\mathfrak{p}}$ 是 DVR。
 
-**证明.** 必要性：$A_{\mathfrak{p}}$ 是 Noether 局部整环，其素理想对应于 $A$ 中含于 ${\mathfrak{p}}$ 的素理想，即 $0$ 与 ${\mathfrak{p}}$；整闭性在局部化下保持（卷四·第 9 章）；由定理 1.8，$A_{\mathfrak{p}}$ 是 DVR。充分性：若 $0 \subsetneq {\mathfrak{p}} \subsetneq {\mathfrak{q}}$ 为素理想链，则 $A_{\mathfrak{q}}$ 有长为 $2$ 的素理想链，与 DVR 的维数为 $1$ 矛盾。若 $x \in \operatorname{Frac} A$ 在 $A$ 上整，则它在每个 $A_{\mathfrak{m}}$ 上整，从而 $x \in A_{\mathfrak{m}}$；于是理想 $\{a \in A : ax \in A\}$ 不含于任何极大理想，故含 $1$，$x \in A$。 $\blacksquare$
+**证明.** 必要性：$A_{\mathfrak{p}}$ 是 Noether 局部整环，其素理想对应于 $A$ 中含于 ${\mathfrak{p}}$ 的素理想，即 $0$ 与 ${\mathfrak{p}}$；整闭性在局部化下保持（卷四第 9 章）；由定理 1.8，$A_{\mathfrak{p}}$ 是 DVR。充分性：若 $0 \subsetneq {\mathfrak{p}} \subsetneq {\mathfrak{q}}$ 为素理想链，则 $A_{\mathfrak{q}}$ 有长为 $2$ 的素理想链，与 DVR 的维数为 $1$ 矛盾。若 $x \in \operatorname{Frac} A$ 在 $A$ 上整，则它在每个 $A_{\mathfrak{m}}$ 上整，从而 $x \in A_{\mathfrak{m}}$；于是理想 $\{a \in A : ax \in A\}$ 不含于任何极大理想，故含 $1$，$x \in A$。 $\blacksquare$
 
 #### 例 1.13（算术与几何中的 Dedekind 整环）
 
@@ -147,9 +147,9 @@ $$
 > [!IMPORTANT] 命题 1.20
 > 对 Dedekind 整环 $A$，下列条件等价：$A$ 是主理想整环；$A$ 是唯一分解整环；$\operatorname{Cl}(A) = 1$。
 
-**证明.** 主理想整环是唯一分解整环（卷四·第 4.1 节）。设 $A$ 是唯一分解整环，${\mathfrak{p}}$ 是非零素理想：取 $0 \neq a \in {\mathfrak{p}}$ 并分解为素元之积，素理想 ${\mathfrak{p}}$ 必含其中某个素元 $\pi$；$(\pi)$ 是非零素理想，因而极大，故 ${\mathfrak{p}} = (\pi)$。由定理 1.16，所有非零理想都是主理想，$\operatorname{Cl}(A) = 1$。最后，$\operatorname{Cl}(A) = 1$ 恰说明每个非零理想都是主理想。 $\blacksquare$
+**证明.** 主理想整环是唯一分解整环（卷四第 4.1 节）。设 $A$ 是唯一分解整环，${\mathfrak{p}}$ 是非零素理想：取 $0 \neq a \in {\mathfrak{p}}$ 并分解为素元之积，素理想 ${\mathfrak{p}}$ 必含其中某个素元 $\pi$；$(\pi)$ 是非零素理想，因而极大，故 ${\mathfrak{p}} = (\pi)$。由定理 1.16，所有非零理想都是主理想，$\operatorname{Cl}(A) = 1$。最后，$\operatorname{Cl}(A) = 1$ 恰说明每个非零理想都是主理想。 $\blacksquare$
 
-在几何宇宙中，光滑仿射曲线坐标环的类群就是曲线的 Picard 群（卷四·第 11.3 节）：$\operatorname{Cl}(k[x]) = 0$；而对 $A = {\mathbb{C}}[x,y]/(y^2 - x^3 + x)$，映射 $P \mapsto [{\mathfrak{m}}_P]$（无穷远点映到单位元）是椭圆曲线 $E : y^2 = x^3 - x$ 的点群 $E({\mathbb{C}})$ 到 $\operatorname{Cl}(A)$ 的群同构（第 3.1 节），特别地 $\operatorname{Cl}(A)$ 是不可数群。数域的情形则不同：$\operatorname{Cl}({\mathcal{O}}_K)$ 总是有限群。
+在几何宇宙中，光滑仿射曲线坐标环的类群就是曲线的 Picard 群（卷四第 11.3 节）：$\operatorname{Cl}(k[x]) = 0$；而对 $A = {\mathbb{C}}[x,y]/(y^2 - x^3 + x)$，映射 $P \mapsto [{\mathfrak{m}}_P]$（无穷远点映到单位元）是椭圆曲线 $E : y^2 = x^3 - x$ 的点群 $E({\mathbb{C}})$ 到 $\operatorname{Cl}(A)$ 的群同构（第 3.1 节），特别地 $\operatorname{Cl}(A)$ 是不可数群。数域的情形则不同：$\operatorname{Cl}({\mathcal{O}}_K)$ 总是有限群。
 
 > [!IMPORTANT] 命题 1.21（理想的范数）
 > 对 ${\mathcal{O}}_K$ 的非零理想 ${\mathfrak{a}}$ 定义 $\operatorname{N}({\mathfrak{a}}) = |{\mathcal{O}}_K/{\mathfrak{a}}|$。则 (1) $\operatorname{N}(\alpha{\mathcal{O}}_K) = |\operatorname{N}_{K/{\mathbb{Q}}}(\alpha)|$（$0 \neq \alpha \in {\mathcal{O}}_K$）；(2) $\operatorname{N}({\mathfrak{a}}{\mathfrak{b}}) = \operatorname{N}({\mathfrak{a}})\operatorname{N}({\mathfrak{b}})$，从而 $\operatorname{N}$ 延拓为同态 $\mathcal{I}_{{\mathcal{O}}_K} \to {\mathbb{Q}}_{>0}^\times$；(3) 若 ${\mathfrak{p}} \cap {\mathbb{Z}} = p{\mathbb{Z}}$，则 $\operatorname{N}({\mathfrak{p}}) = p^f$，$f = [{\mathcal{O}}_K/{\mathfrak{p}} : {\mathbb{F}}_p]$。
@@ -169,7 +169,7 @@ $$
 
   故存在 $\lambda \neq \mu$ 使 $(S - \lambda)\cap(S - \mu) \neq \emptyset$，即 $x - \lambda = y - \mu$，$x, y \in S$。于是 $0 \neq \lambda - \mu = x - y = \frac12(2x) + \frac12(-2y) \in X$，因为 $2x, -2y \in X$ 且 $X$ 凸。若 $X$ 紧且只有 $\geq$，对每个 $0 < \varepsilon \leq 1$，$(1+\varepsilon)X$ 含非零格点；因 $0 \in X$ 且 $X$ 凸，这些格点都落在紧集 $2X$ 中，只有有限个，故某个非零格点属于一切 $(1+\varepsilon)X$（$0 < \varepsilon \leq 1$），从而属于闭集 $X$。 $\blacksquare$
 
-Minkowski 凸体定理给出格中最短非零向量长度的上界，其在格密码中的应用见卷九·第 19 章。
+Minkowski 凸体定理给出格中最短非零向量长度的上界，其在格密码中的应用见卷九第 19 章。
 
 设 $K$ 有 $r$ 个实嵌入 $\sigma_1, \dots, \sigma_r$ 与 $s$ 对共轭复嵌入，每对取一个 $\sigma_{r+1}, \dots, \sigma_{r+s}$，$n = r + 2s$。典范嵌入 $j : K \to {\mathbb{R}}^r\times{\mathbb{C}}^s \cong {\mathbb{R}}^n$ 定义为 $j(\alpha) = (\sigma_1\alpha, \dots, \sigma_{r+s}\alpha)$，其中 ${\mathbb{C}}$ 经 $(\operatorname{Re}, \operatorname{Im})$ 等同于 ${\mathbb{R}}^2$。
 
@@ -272,7 +272,7 @@ $$
 > [!IMPORTANT] 定理 1.33（Lindemann–Weierstrass 定理）
 > 若 $\alpha_1, \dots, \alpha_n \in {\mathbb{C}}$ 为两两互异的代数数，则 $e^{\alpha_1}, \dots, e^{\alpha_n}$ 在代数数域 ${\overline{\mathbb{Q}}}$ 上线性无关。等价地，若 $\beta_1, \dots, \beta_m \in {\overline{\mathbb{Q}}}$ 在 ${\mathbb{Q}}$ 上线性无关，则 $e^{\beta_1}, \dots, e^{\beta_m}$ 在 ${\mathbb{Q}}$ 上代数无关。
 
-直接推论包括：(1) 对任意非零代数数 $\alpha$，$e^\alpha$ 为超越数（取 $\alpha_1 = 0, \alpha_2 = \alpha$），特别地 $e$ 是超越数；(2) $\pi$ 是超越数：否则 $i\pi \neq 0$ 为代数数，与 $e^{i\pi} + 1 = 0$ 矛盾。由此与卷四·第 8.1 节尺规作图的域扩张判据结合，得到化圆为方不可解的严格结论；(3) 对非零代数数 $\alpha$，$\sin\alpha, \cos\alpha$ 为超越数，对 $\alpha \in {\overline{\mathbb{Q}}} \setminus \{0, 1\}$，$\ln\alpha$ 为超越数。
+直接推论包括：(1) 对任意非零代数数 $\alpha$，$e^\alpha$ 为超越数（取 $\alpha_1 = 0, \alpha_2 = \alpha$），特别地 $e$ 是超越数；(2) $\pi$ 是超越数：否则 $i\pi \neq 0$ 为代数数，与 $e^{i\pi} + 1 = 0$ 矛盾。由此与卷四第 8.1 节尺规作图的域扩张判据结合，得到化圆为方不可解的严格结论；(3) 对非零代数数 $\alpha$，$\sin\alpha, \cos\alpha$ 为超越数，对 $\alpha \in {\overline{\mathbb{Q}}} \setminus \{0, 1\}$，$\ln\alpha$ 为超越数。
 
 ### 1.2.4 素理想分解与 Dedekind–Kummer 定理
 
@@ -321,7 +321,7 @@ $$
 
   (1) $K = {\mathbb{Q}}(i)$，$d_K = -4$：$(2) = (1+i)^2$；奇素数 $p$ 分裂当且仅当 $\bigl(\frac{-1}{p}\bigr) = 1$，即 $p \equiv 1 \pmod 4$。因 ${\mathbb{Z}}[i]$ 是主理想整环（例 1.26），此时 $(p) = (a+bi)(a-bi)$，$p = a^2 + b^2$：这就是 Fermat 二平方和定理。(2) $K = {\mathbb{Q}}(\sqrt{-5})$，$d_K = -20$：$2, 5$ 分歧；由二次互反律（定理 1.64），奇素数 $p \neq 5$ 分裂当且仅当 $p \equiv 1, 3, 7, 9 \pmod{20}$。分裂素数 $p = {\mathfrak{p}}\bar{\mathfrak{p}}$ 满足：$p = a^2 + 5b^2$ 可解当且仅当 ${\mathfrak{p}}$ 是主理想（若 ${\mathfrak{p}} = (\alpha)$ 则 $\operatorname{N}(\alpha) = p$；反之由 $p = (a+b\sqrt{-5})(a-b\sqrt{-5})$ 知 $(a+b\sqrt{-5})$ 是范数为 $p$ 的素理想）。第 1.4 节的计算显示 $29, 41$ 属于前一类，$3, 7, 23$ 属于后一类。
 
-设 $m \geq 3$，$\zeta = \zeta_m$ 为本原 $m$ 次单位根，$K = {\mathbb{Q}}(\zeta)$。由卷四·第 7.3 节，$\Phi_m$ 在 ${\mathbb{Q}}$ 上不可约，$[K:{\mathbb{Q}}] = \varphi(m)$，且 $a \mapsto \sigma_a$（$\sigma_a(\zeta) = \zeta^a$）给出同构 $({\mathbb{Z}}/m)^\times \cong \operatorname{Gal}(K/{\mathbb{Q}})$。
+设 $m \geq 3$，$\zeta = \zeta_m$ 为本原 $m$ 次单位根，$K = {\mathbb{Q}}(\zeta)$。由卷四第 7.3 节，$\Phi_m$ 在 ${\mathbb{Q}}$ 上不可约，$[K:{\mathbb{Q}}] = \varphi(m)$，且 $a \mapsto \sigma_a$（$\sigma_a(\zeta) = \zeta^a$）给出同构 $({\mathbb{Z}}/m)^\times \cong \operatorname{Gal}(K/{\mathbb{Q}})$。
 
 > [!IMPORTANT] 命题 1.40（分圆域中的分解）
 > (1) 若 $p \nmid m$，则 $p$ 在 $K$ 中不分歧，$(p) = {\mathfrak{P}}_1\cdots{\mathfrak{P}}_g$，各 ${\mathfrak{P}}_i$ 的剩余次数都等于 $p$ 在 $({\mathbb{Z}}/m)^\times$ 中的阶 $f$，$g = \varphi(m)/f$；并且对一切 $x \in {\mathcal{O}}_K$ 有 $\sigma_p(x) \equiv x^p \pmod{p{\mathcal{O}}_K}$。(2) 若 $m = p^k$，则 $(p) = (1 - \zeta)^{\varphi(p^k)}$ 完全分歧，$(1 - \zeta)$ 是范数为 $p$ 的素理想。
@@ -374,7 +374,7 @@ $$
 > ${\mathbb{Q}}$ 关于 $|\cdot|_p$ 的完备化记为 ${\mathbb{Q}}_p$，称为 **$p$ 进数域**（field of $p$-adic numbers）；$|\cdot|_p$ 连续延拓到 ${\mathbb{Q}}_p$ 且仍非阿基米德。${\mathbb{Z}}_p = \{x \in {\mathbb{Q}}_p : |x|_p \leq 1\}$ 称为 **$p$ 进整数环**（ring of $p$-adic integers）。
 
 > [!IMPORTANT] 命题 1.46（${\mathbb{Z}}_p$ 的结构）
-> (1) $|{\mathbb{Q}}_p^\times|_p = p^{\mathbb{Z}}$；${\mathbb{Z}}_p$ 是 DVR，一致化元为 $p$，剩余域为 ${\mathbb{F}}_p$；每个 $x \in {\mathbb{Q}}_p^\times$ 唯一地写成 $p^ku$，$k \in {\mathbb{Z}}$，$u \in {\mathbb{Z}}_p^\times$。(2) ${\mathbb{Z}}/p^k \to {\mathbb{Z}}_p/p^k{\mathbb{Z}}_p$ 是同构，且 ${\mathbb{Z}}_p \cong \varprojlim_k{\mathbb{Z}}/p^k$；${\mathbb{Z}}_p$ 是紧的射有限环（卷四·第 8.3 节）。(3) 每个 $x \in {\mathbb{Q}}_p$ 唯一地写成 $\sum_{i\geq -k}a_ip^i$，$a_i \in \{0, 1, \dots, p-1\}$。
+> (1) $|{\mathbb{Q}}_p^\times|_p = p^{\mathbb{Z}}$；${\mathbb{Z}}_p$ 是 DVR，一致化元为 $p$，剩余域为 ${\mathbb{F}}_p$；每个 $x \in {\mathbb{Q}}_p^\times$ 唯一地写成 $p^ku$，$k \in {\mathbb{Z}}$，$u \in {\mathbb{Z}}_p^\times$。(2) ${\mathbb{Z}}/p^k \to {\mathbb{Z}}_p/p^k{\mathbb{Z}}_p$ 是同构，且 ${\mathbb{Z}}_p \cong \varprojlim_k{\mathbb{Z}}/p^k$；${\mathbb{Z}}_p$ 是紧的射有限环（卷四第 8.3 节）。(3) 每个 $x \in {\mathbb{Q}}_p$ 唯一地写成 $\sum_{i\geq -k}a_ip^i$，$a_i \in \{0, 1, \dots, p-1\}$。
 
 **证明.** (1) 若 $x_j \to x \neq 0$，由非阿基米德性质 $|x_j| = |x|$ 对充分大的 $j$ 成立，故值集仍为 $p^{\mathbb{Z}}\cup\{0\}$，$v_p$ 延拓为 ${\mathbb{Q}}_p$ 上的离散赋值，${\mathbb{Z}}_p$ 是其赋值环。(2) ${\mathbb{Z}}$ 在 ${\mathbb{Z}}_p$ 中稠密：${\mathbb{Q}}$ 在 ${\mathbb{Q}}_p$ 中稠密，而 $a/b$（$p \nmid b$）与 $ab'$（$bb' \equiv 1 \bmod p^k$）之差属于 $p^k{\mathbb{Z}}_{(p)}$。$p^k{\mathbb{Z}}_p$ 是开球，故 ${\mathbb{Z}} \to {\mathbb{Z}}_p/p^k{\mathbb{Z}}_p$ 满，核为 ${\mathbb{Z}}\cap p^k{\mathbb{Z}}_p = p^k{\mathbb{Z}}$。映射 ${\mathbb{Z}}_p \to \varprojlim{\mathbb{Z}}/p^k$ 单（因 $\bigcap_kp^k{\mathbb{Z}}_p = 0$）且满（相容序列是 Cauchy 列）；$\varprojlim{\mathbb{Z}}/p^k$ 是紧空间 $\prod_k{\mathbb{Z}}/p^k$ 的闭子集，其拓扑与 $p$ 进拓扑一致。(3) 由 (2) 逐位读出 $x \bmod p^k$ 的 $p$ 进制数字。 $\blacksquare$
 
@@ -400,7 +400,7 @@ $$
 
 #### 例 1.49（Hensel 提升的三个实例）
 
-  (1) $2^2 \equiv -1 \pmod 5$，故 $\sqrt{-1} \in {\mathbb{Z}}_5$，满足 $\alpha \equiv 2$ 的根展开为 $2 + 1\cdot 5 + 2\cdot 5^2 + 1\cdot 5^3 + 3\cdot 5^4 + \cdots$；同理 $\sqrt2 \in {\mathbb{Z}}_7$ 有根 $3 + 1\cdot 7 + 2\cdot 7^2 + 6\cdot 7^3 + \cdots$（数字由第 1.4 节计算）。(2) $f = x^3 - 10$，$p = 3$：取 $a = 1$ 时 $|f(1)|_3 = |{-9}|_3 = \frac19$，而 $|f'(1)|_3^2 = \frac19$，条件不成立；改取 $a = 4$：$|f(4)|_3 = |54|_3 = \frac1{27} < \frac19 = |48|_3^2$，故 $10$ 在 ${\mathbb{Z}}_3$ 中有立方根 $\alpha$，且 $|\alpha - 4|_3 = |54/48|_3 = \frac19$，即 $\alpha \equiv 4 \pmod 9$ 而 $\alpha \not\equiv 4 \pmod{27}$。由于 $-3$ 的 $3$ 进赋值为奇数，$\sqrt{-3} \notin {\mathbb{Q}}_3$，${\mathbb{Q}}_3$ 不含非平凡三次单位根，所以 $\alpha$ 是 $10$ 在 ${\mathbb{Q}}_3$ 中唯一的立方根。(3) $\sqrt{17} \in {\mathbb{Z}}_2$：取 $a = 1$，$|f(1)|_2 = |{-16}|_2 = \frac1{16} < \frac14$，尽管 $f'(1) = 2$ 不是单位。
+  (1) $2^2 \equiv -1 \pmod 5$，故 $\sqrt{-1} \in {\mathbb{Z}}_5$，满足 $\alpha \equiv 2$ 的根展开为 $2 + 1\cdot 5 + 2\cdot 5^2 + 1\cdot 5^3 + 3\cdot 5^4 + \cdots$；同理 $\sqrt2 \in {\mathbb{Z}}_7$ 有根 $3 + 1\cdot 7 + 2\cdot 7^2 + 6\cdot 7^3 + \cdots$（数字由第 1.4 节计算）。(2) $f = x^3 - 10$，$p = 3$：取 $a = 1$ 时 $|f(1)|_3 = |{-9}|_3 = \frac19$，而 $|f'(1)|_3^2 = \frac19$，条件不成立；改取 $a = 4$：$|f(4)|_3 = |54|_3 = \frac1{27} < \frac19 = |48|_3^2$，故 $10$ 在 ${\mathbb{Z}}_3$ 中有立方根 $\alpha$，且 $|\alpha - 4|_3 = |54/48|_3 = \frac19$，即 $\alpha \equiv 4 \pmod 9$ 而 $\alpha \not\equiv 4 \pmod{27}$。由于 $-3$ 的 $3$ 进赋值为奇数，$\sqrt{-3} \notin {\mathbb{Q}}_3$，${\mathbb{Q}}_3$ 不含非平凡三次单位根，所以 $\alpha$ 是 $10$ 在 ${\mathbb{Q}}_3$ 中唯一的立方根。(3) $\sqrt{17} \in {\mathbb{Z}}_2$：取 $a = 1$，尽管 $f'(1) = 2$ 不是单位，仍有 $|f(1)|_2 = |{-16}|_2 = \frac1{16} < \frac14$。
 
 > [!WARNING] 模 $p$ 的根未必能提升；局部可解未必整体可解
 > $x^3 - 5$ 模 $3$ 有根 $2$，但 $|f(2)|_3 = |3|_3 = \frac13$ 而 $|f'(2)|_3^2 = |12|_3^2 = \frac19$，条件不成立；事实上模 $9$ 的立方只有 $0, \pm 1$，$5$ 不是模 $9$ 的立方，故没有 $3$ 进根。$x^2 - 5$ 模 $4$ 有根 $1$，但 $5 \not\equiv 1 \pmod 8$，故 $5 \notin {\mathbb{Q}}_2^{\times 2}$。障碍由 $|f'(a)|_p$（与 $f$ 的判别式的 $p$ 进赋值相关）度量：模 $p$ 的单根总能提升，重根需要更高精度的近似。另一类误解是把“在 ${\mathbb{R}}$ 与一切 ${\mathbb{Q}}_p$ 中可解”当作整体可解。对整数解这确实不成立：$x^2 + 11y^2 = 3$ 在 ${\mathbb{R}}$ 与一切 ${\mathbb{Z}}_p$ 中可解却没有整数解，表示 $3$ 的是与 $x^2 + 11y^2$ 同一亏格的型 $3x^2 + 2xy + 4y^2$，局部数据无法区分同一亏格中的不同类；但它有有理解 $(\frac12, \frac12)$，与 Hasse–Minkowski 定理相符。对有理解，三次方程 $3x^3 + 4y^3 + 5z^3 = 0$ 在 ${\mathbb{R}}$ 与一切 ${\mathbb{Q}}_p$ 中有非零解而在 ${\mathbb{Q}}$ 中没有（第 1.3.5 小节），其障碍由相应椭圆曲线的 Tate–Shafarevich 群度量（第 3 章）。
@@ -501,7 +501,7 @@ $$
 
   故 $\sigma \mapsto \bar c_\sigma \in \kappa_{\mathfrak{P}}^+$ 为群同态，核恰为 $G_{i+1}$。由 $\bigcap_i {\mathfrak{P}}^i R = 0$（Krull 交定理）及 $G$ 有限，充分大的 $i$ 有 $G_i = 1$。因有限域的乘法群是阶与 $p$ 互素的循环群，加法群是初等阿贝尔 $p$-群，$D_{\mathfrak{P}}$ 有一列逐次商均为阿贝尔群的正规子群链，故 $D_{\mathfrak{P}}$ 可解。 $\blacksquare$
 
-当 $p \nmid e$ 时 $G_1 = 1$，称分歧为**驯分歧**（tame ramification）；当 $p \mid e$ 时 $G_1 \neq 1$，称为**野分歧**（wild ramification）。当 ${\mathfrak{p}}$ 不分歧时，$I_{\mathfrak{P}} = 1$，定理 1.55(2) 给出典范同构 $D_{\mathfrak{P}} \xrightarrow{\sim} \operatorname{Gal}(\kappa_{\mathfrak{P}}/\kappa_{\mathfrak{p}})$。有限域扩张的 Galois 群由 Frobenius 自同构 $x \mapsto x^{\operatorname{N}({\mathfrak{p}})}$ 生成，其唯一原像记作 $\operatorname{Frob}_{\mathfrak{P}} \in D_{\mathfrak{P}}$，称为 ${\mathfrak{P}}$ 处的 **Frobenius 元**（Frobenius element），它由条件 $\operatorname{Frob}_{\mathfrak{P}}({\mathfrak{P}}) = {\mathfrak{P}}$ 及 $\operatorname{Frob}_{\mathfrak{P}}(x) \equiv x^{\operatorname{N}({\mathfrak{p}})} \pmod{\mathfrak{P}}$（$\forall x \in {\mathcal{O}}_L$）唯一刻画，阶为 $f({\mathfrak{P}}/{\mathfrak{p}})$，且满足 $\operatorname{Frob}_{\sigma{\mathfrak{P}}} = \sigma \operatorname{Frob}_{\mathfrak{P}} \sigma^{-1}$。由此立即补全卷四·第 8.1 节卷四·第 8.1 节注记 中由模 $p$ 分解确定 Galois 群置换循环型的定理。
+当 $p \nmid e$ 时 $G_1 = 1$，称分歧为**驯分歧**（tame ramification）；当 $p \mid e$ 时 $G_1 \neq 1$，称为**野分歧**（wild ramification）。当 ${\mathfrak{p}}$ 不分歧时，$I_{\mathfrak{P}} = 1$，定理 1.55(2) 给出典范同构 $D_{\mathfrak{P}} \xrightarrow{\sim} \operatorname{Gal}(\kappa_{\mathfrak{P}}/\kappa_{\mathfrak{p}})$。有限域扩张的 Galois 群由 Frobenius 自同构 $x \mapsto x^{\operatorname{N}({\mathfrak{p}})}$ 生成，其唯一原像记作 $\operatorname{Frob}_{\mathfrak{P}} \in D_{\mathfrak{P}}$，称为 ${\mathfrak{P}}$ 处的 **Frobenius 元**（Frobenius element），它由条件 $\operatorname{Frob}_{\mathfrak{P}}({\mathfrak{P}}) = {\mathfrak{P}}$ 及 $\operatorname{Frob}_{\mathfrak{P}}(x) \equiv x^{\operatorname{N}({\mathfrak{p}})} \pmod{\mathfrak{P}}$（$\forall x \in {\mathcal{O}}_L$）唯一刻画，阶为 $f({\mathfrak{P}}/{\mathfrak{p}})$，且满足 $\operatorname{Frob}_{\sigma{\mathfrak{P}}} = \sigma \operatorname{Frob}_{\mathfrak{P}} \sigma^{-1}$。由此立即补全卷四第 8.1 节卷四第 8.1 节注记 中由模 $p$ 分解确定 Galois 群置换循环型的定理。
 
 > [!IMPORTANT] 定理 1.56（Dedekind 的 Frobenius 循环型定理）
 > 设 $f \in {\mathbb{Z}}[x]$ 为无重根的首一多项式，$L$ 为 $f$ 在 ${\mathbb{Q}}$ 上的分裂域，$G = \operatorname{Gal}(L/{\mathbb{Q}})$ 视为 $f$ 的根集 $R \subset {\mathcal{O}}_L$ 上的置换群。若素数 $p \nmid \operatorname{disc}(f)$，且 $f \bmod p = \bar g_1 \cdots \bar g_r$ 为 ${\mathbb{F}}_p[x]$ 中首一不可约因子之积（$\deg \bar g_j = m_j$），则对 $L$ 中任意位于 $p$ 上方的素理想 ${\mathfrak{P}}$，$p$ 在 $L$ 中不分歧，且 $\operatorname{Frob}_{\mathfrak{P}} \in G$ 在 $R$ 上的置换分解为长度分别为 $m_1, \dots, m_r$ 的不相交轮换。
@@ -513,7 +513,7 @@ $$
 > [!IMPORTANT] 定理 1.57（Hasse–Minkowski）
 > 设 $q$ 是 ${\mathbb{Q}}$ 上的非退化二次型。$q$ 有非零有理零点当且仅当它在 ${\mathbb{R}}$ 与每个 ${\mathbb{Q}}_p$ 上有非零零点。由此，两个非退化有理二次型在 ${\mathbb{Q}}$ 上等价当且仅当它们在 ${\mathbb{R}}$ 与每个 ${\mathbb{Q}}_p$ 上等价。
 
-证明从略。它对变量个数分情形进行：三元情形化为 Legendre 定理（可用几何数论证明），四元情形需要 Dirichlet 等差数列素数定理，五元及以上由四元情形与局部论证归纳得到。对对角型 $\langle a_1, \dots, a_n\rangle$（$n \geq 3$），只需检查 ${\mathbb{R}}$、${\mathbb{Q}}_2$ 以及整除某个 $a_i$ 的分子或分母的奇素数，因为在其余 $p$ 处所有 $a_i$ 都是 $p$ 进单位，由 Chevalley–Warning 定理与 Hensel 引理自动有非零零点。局部条件可以用 **Hilbert 符号**（Hilbert symbol）表述：$(a, b)_v = 1$ 当且仅当 $ax^2 + by^2 = z^2$ 在 ${\mathbb{Q}}_v$ 中有非零解，等价地四元数代数 $(a, b)_{{\mathbb{Q}}_v}$ 分裂（卷四·第 4.2 节）。${\mathbb{Q}}_p$ 上的非退化二次型由维数、判别式与 Hasse 不变量完全分类；Hilbert 互反律 $\prod_v(a, b)_v = 1$ 等价于二次互反律及其两个补充律。
+证明从略。它对变量个数分情形进行：三元情形化为 Legendre 定理（可用几何数论证明），四元情形需要 Dirichlet 等差数列素数定理，五元及以上由四元情形与局部论证归纳得到。对对角型 $\langle a_1, \dots, a_n\rangle$（$n \geq 3$），只需检查 ${\mathbb{R}}$、${\mathbb{Q}}_2$ 以及整除某个 $a_i$ 的分子或分母的奇素数，因为在其余 $p$ 处所有 $a_i$ 都是 $p$ 进单位，由 Chevalley–Warning 定理与 Hensel 引理自动有非零零点。局部条件可以用 **Hilbert 符号**（Hilbert symbol）表述：$(a, b)_v = 1$ 当且仅当 $ax^2 + by^2 = z^2$ 在 ${\mathbb{Q}}_v$ 中有非零解，等价地四元数代数 $(a, b)_{{\mathbb{Q}}_v}$ 分裂（卷四第 4.2 节）。${\mathbb{Q}}_p$ 上的非退化二次型由维数、判别式与 Hasse 不变量完全分类；Hilbert 互反律 $\prod_v(a, b)_v = 1$ 等价于二次互反律及其两个补充律。
 
 #### 例 1.58（失效位置成对出现）
 
@@ -522,7 +522,7 @@ $$
 Hasse–Minkowski 定理对更高次的型不成立。Selmer 的例子 $3x^3 + 4y^3 + 5z^3 = 0$ 在 ${\mathbb{R}}$ 与每个 ${\mathbb{Q}}_p$ 中有非零解：在 ${\mathbb{Q}}_3$ 中取 $(0, y, -1)$，$y^3 = \frac54$，因为对 $f = y^3 - \frac54$ 有 $|f(2)|_3 = |\frac{27}4|_3 = \frac1{27} < \frac19 = |f'(2)|_3^2$；在 ${\mathbb{Q}}_5$ 中取 $(x, -1, -1)$，$x^3 = 3$，$2$ 是模 $5$ 的单根。对 $p \neq 3, 5$（含 $p = 2$），$3, 5$ 都是 $p$ 进单位，且模 $p$ 的非零立方由 Hensel 引理提升为 ${\mathbb{Z}}_p$ 中的立方（$f = x^3 - c$ 在 $p$ 进单位处的导数 $3x^2$ 是单位）。若 $3$ 是模 $p$ 的立方，取 $(x, -1, -1)$，$x^3 = 3$。否则 $p \equiv 1 \pmod 3$，非零立方是 ${\mathbb{F}}_p^\times$ 中指数为 $3$ 的子群，陪集代表可取 $1, 3, 9$；按 $5$ 模 $p$ 同余于 $b^3$、$3b^3$ 或 $9b^3$，分别取 $(-y, y, -1)$（$y^3 = 5$）、$(x, 0, -1)$（$x^3 = \frac53$）或 $(3t, 5, -7)$（$t^3 = 15$，此时 $3\cdot 27\cdot 15 + 4\cdot 125 - 5\cdot 343 = 0$）。但它在 ${\mathbb{Q}}$ 中只有零解（证明从略，需要对相应椭圆曲线作下降，第 3.1 节）。
 
 > **注 1.59（Brauer–Manin 障碍）**：
-  局部–整体原理对高次簇失效的系统解释由 **Brauer–Manin 障碍**（Brauer–Manin obstruction）给出。设 $X$ 为数域 $K$ 上的光滑射影簇，$X({\mathbb{A}}_K) = \prod_v X(K_v)$ 为其 Adèle 点集（利用射影簇的真性，见卷四·第 11.3 节）。回忆卷四·第 4.2 节的 Brauer 群及卷四·第 12.3 节的平展上同调刻画 $\operatorname{Br}(X) \coloneqq H^2_{\text{ét}}(X, {\mathbb{G}_m})$（推广中心单代数的 Azumaya 代数类）。整体类域论给出 Albert–Brauer–Hasse–Noether 正合列
+  局部–整体原理对高次簇失效的系统解释由 **Brauer–Manin 障碍**（Brauer–Manin obstruction）给出。设 $X$ 为数域 $K$ 上的光滑射影簇，$X({\mathbb{A}}_K) = \prod_v X(K_v)$ 为其 Adèle 点集（利用射影簇的真性，见卷四第 11.3 节）。回忆卷四第 4.2 节的 Brauer 群及卷四第 12.3 节的平展上同调刻画 $\operatorname{Br}(X) \coloneqq H^2_{\text{ét}}(X, {\mathbb{G}_m})$（推广中心单代数的 Azumaya 代数类）。整体类域论给出 Albert–Brauer–Hasse–Noether 正合列
 
 $$
 0 \to \operatorname{Br}(K) \to \bigoplus_{v \in M_K} \operatorname{Br}(K_v) \xrightarrow{\ \sum \operatorname{inv}_v\ } {\mathbb{Q}}/{\mathbb{Z}} \to 0,
@@ -549,10 +549,10 @@ $$
 > \operatorname*{Res}_{s=1}\zeta_K(s) = \frac{2^{r_1}(2\pi)^{r_2}\,h_K\,R_K}{w_K\,|d_K|^{1/2}}.
 > $$
 
-证明从略：关键在于对每个理想类计数范数不超过 $x$ 的整理想，借助对数嵌入的基本区域把它化为格点计数，主项系数为 $2^{r_1}(2\pi)^{r_2}R_K/(w_K|d_K|^{1/2})$，与类无关，乘以 $h_K$ 即得留数。$K = {\mathbb{Q}}$ 时得 $\zeta$ 的留数 $1$（卷三·第 8 章）。对 $K = {\mathbb{Q}}(i)$，由例 1.39(1)，$p \equiv 1 \pmod 4$ 的 Euler 因子为 $(1 - p^{-s})^{-2}$，$p \equiv 3$ 的为 $(1 - p^{-2s})^{-1}$，$p = 2$ 的为 $(1 - 2^{-s})^{-1}$，故 $\zeta_{{\mathbb{Q}}(i)}(s) = \zeta(s)L(s, \chi_{-4})$，$\chi_{-4}$ 为模 $4$ 的非平凡特征标。留数为 $L(1, \chi_{-4}) = 1 - \frac13 + \frac15 - \cdots = \frac\pi4$，公式右端为 $\frac{2\pi\cdot 1\cdot 1}{4\cdot 2} = \frac\pi4$。一般虚二次域给出 Dirichlet 类数公式 $h_K = \frac{w_K|d_K|^{1/2}}{2\pi}L(1, \chi_{d_K})$。
+证明从略：关键在于对每个理想类计数范数不超过 $x$ 的整理想，借助对数嵌入的基本区域把它化为格点计数，主项系数为 $2^{r_1}(2\pi)^{r_2}R_K/(w_K|d_K|^{1/2})$，与类无关，乘以 $h_K$ 即得留数。$K = {\mathbb{Q}}$ 时得 $\zeta$ 的留数 $1$（卷三第 8 章）。对 $K = {\mathbb{Q}}(i)$，由例 1.39(1)，$p \equiv 1 \pmod 4$ 的 Euler 因子为 $(1 - p^{-s})^{-2}$，$p \equiv 3$ 的为 $(1 - p^{-2s})^{-1}$，$p = 2$ 的为 $(1 - 2^{-s})^{-1}$，故 $\zeta_{{\mathbb{Q}}(i)}(s) = \zeta(s)L(s, \chi_{-4})$，$\chi_{-4}$ 为模 $4$ 的非平凡特征标。留数为 $L(1, \chi_{-4}) = 1 - \frac13 + \frac15 - \cdots = \frac\pi4$，公式右端为 $\frac{2\pi\cdot 1\cdot 1}{4\cdot 2} = \frac\pi4$。一般虚二次域给出 Dirichlet 类数公式 $h_K = \frac{w_K|d_K|^{1/2}}{2\pi}L(1, \chi_{d_K})$。
 
 > **注 1.62（Tate 论文与 Adèle 调和分析）**：
-  借助 Adèle 环 ${\mathbb{A}}_K$ 与 Idèle 群 ${\mathbb{A}}_K^\times$（定义 1.52），**Tate 论文**（Tate's thesis）用局部紧阿贝尔群上的 Fourier 分析（卷三·第 9 章）统一给出 $\zeta_K(s)$ 与一般 Hecke $L$-函数 $L(s, \chi)$ 的亚纯延拓、函数方程与留数。固定非平凡加法特征标 $\psi = \prod_v \psi_v \colon {\mathbb{A}}_K/K \to S^1$，则 ${\mathbb{A}}_K$ 自对偶且 $K^\perp = K$，故对 Bruhat–Schwartz 函数 $f = \prod_v f_v \in \mathcal{S}({\mathbb{A}}_K)$ 成立 Adèle Poisson 求和公式 $\sum_{x \in K} f(x) = \sum_{x \in K} \widehat f(x)$。对酉 Idèle 类特征标（酉 Hecke 特征标）$\chi \colon {\mathbb{A}}_K^\times/K^\times \to S^1$，在 $\operatorname{Re} s > 1$ 时定义整体 zeta 积分
+  借助 Adèle 环 ${\mathbb{A}}_K$ 与 Idèle 群 ${\mathbb{A}}_K^\times$（定义 1.52），**Tate 论文**（Tate's thesis）用局部紧阿贝尔群上的 Fourier 分析（卷三第 9 章）统一给出 $\zeta_K(s)$ 与一般 Hecke $L$-函数 $L(s, \chi)$ 的亚纯延拓、函数方程与留数。固定非平凡加法特征标 $\psi = \prod_v \psi_v \colon {\mathbb{A}}_K/K \to S^1$，则 ${\mathbb{A}}_K$ 自对偶且 $K^\perp = K$，故对 Bruhat–Schwartz 函数 $f = \prod_v f_v \in \mathcal{S}({\mathbb{A}}_K)$ 成立 Adèle Poisson 求和公式 $\sum_{x \in K} f(x) = \sum_{x \in K} \widehat f(x)$。对酉 Idèle 类特征标（酉 Hecke 特征标）$\chi \colon {\mathbb{A}}_K^\times/K^\times \to S^1$，在 $\operatorname{Re} s > 1$ 时定义整体 zeta 积分
 
 $$
 Z(f, \chi, s) \coloneqq \int_{{\mathbb{A}}_K^\times} f(x)\,\chi(x)\,|x|_{{\mathbb{A}}_K}^s\, d^\times x,
@@ -580,7 +580,7 @@ $$
   \end{aligned}
 $$
 
-并且有限 Abel 扩张与 $C_K$ 中有限指数开子群之间构成反序双射（存在性定理，证明从略，需要卷四·第 6.1 节群上同调与 Idèle 类群的 Tate 上同调计算）。三个特例说明其内容。(a) 取 $\mathfrak{f} = 1$（对应开子群 $K^\times U_K$，结合命题 1.53(3)）：$K$ 的极大不分歧 Abel 扩张 $H$（**Hilbert 类域**，Hilbert class field）满足 $\operatorname{Gal}(H/K) \cong \operatorname{Cl}(K)$，且 ${\mathfrak{p}}$ 在 $H$ 中完全分裂当且仅当 ${\mathfrak{p}}$ 是主理想。对 $K = {\mathbb{Q}}(\sqrt{-5})$，$H = K(i)$，于是对奇素数 $p \neq 5$，$p = a^2 + 5b^2$ 当且仅当 $p$ 在 ${\mathbb{Q}}(\sqrt{-5}, i)$ 中完全分裂，即 $\bigl(\frac{-1}p\bigr) = \bigl(\frac{-5}p\bigr) = 1$，$p \equiv 1, 9 \pmod{20}$。(b) $K = {\mathbb{Q}}$：Kronecker–Weber 定理断言 ${\mathbb{Q}}$ 的每个有限 Abel 扩张都含于某个分圆域 ${\mathbb{Q}}(\zeta_m)$，从而 ${\mathbb{Q}}$ 的最大 Abel 扩张为 ${\mathbb{Q}}^{\mathrm{ab}} = \bigcup_m {\mathbb{Q}}(\zeta_m)$；在 ${\mathbb{Q}}(\zeta_m)/{\mathbb{Q}}$ 上，Artin 映射就是 $({\mathbb{Z}}/m)^\times \cong \operatorname{Gal}({\mathbb{Q}}(\zeta_m)/{\mathbb{Q}})$，$p \mapsto \sigma_p$。(c) 局部类域论：对局部域的有限 Abel 扩张 $L_w/K_v$，$K_v^\times/\operatorname{N}(L_w^\times) \cong \operatorname{Gal}(L_w/K_v)$。非 Abel 情形的推广是 Langlands 纲领（第 3.3 节）。二次互反律是 (b) 的最简单情形，下面用分圆域给出完整证明。
+并且有限 Abel 扩张与 $C_K$ 中有限指数开子群之间构成反序双射（存在性定理，证明从略，需要卷四第 6.1 节群上同调与 Idèle 类群的 Tate 上同调计算）。三个特例说明其内容。(a) 取 $\mathfrak{f} = 1$（对应开子群 $K^\times U_K$，结合命题 1.53(3)）：$K$ 的极大不分歧 Abel 扩张 $H$（**Hilbert 类域**，Hilbert class field）满足 $\operatorname{Gal}(H/K) \cong \operatorname{Cl}(K)$，且 ${\mathfrak{p}}$ 在 $H$ 中完全分裂当且仅当 ${\mathfrak{p}}$ 是主理想。对 $K = {\mathbb{Q}}(\sqrt{-5})$，$H = K(i)$，于是对奇素数 $p \neq 5$，$p = a^2 + 5b^2$ 当且仅当 $p$ 在 ${\mathbb{Q}}(\sqrt{-5}, i)$ 中完全分裂，即 $\bigl(\frac{-1}p\bigr) = \bigl(\frac{-5}p\bigr) = 1$，$p \equiv 1, 9 \pmod{20}$。(b) $K = {\mathbb{Q}}$：Kronecker–Weber 定理断言 ${\mathbb{Q}}$ 的每个有限 Abel 扩张都含于某个分圆域 ${\mathbb{Q}}(\zeta_m)$，从而 ${\mathbb{Q}}$ 的最大 Abel 扩张为 ${\mathbb{Q}}^{\mathrm{ab}} = \bigcup_m {\mathbb{Q}}(\zeta_m)$；在 ${\mathbb{Q}}(\zeta_m)/{\mathbb{Q}}$ 上，Artin 映射就是 $({\mathbb{Z}}/m)^\times \cong \operatorname{Gal}({\mathbb{Q}}(\zeta_m)/{\mathbb{Q}})$，$p \mapsto \sigma_p$。(c) 局部类域论：对局部域的有限 Abel 扩张 $L_w/K_v$，$K_v^\times/\operatorname{N}(L_w^\times) \cong \operatorname{Gal}(L_w/K_v)$。非 Abel 情形的推广是 Langlands 纲领（第 3.3 节）。二次互反律是 (b) 的最简单情形，下面用分圆域给出完整证明。
 
 > [!IMPORTANT] 定理 1.64（二次互反律）
 > 对互异的奇素数 $p, q$，$\bigl(\frac qp\bigr)\bigl(\frac pq\bigr) = (-1)^{\frac{p-1}2\cdot\frac{q-1}2}$。
@@ -595,7 +595,7 @@ $$
 
   由 Euler 判别法 $\bigl(\frac{-1}q\bigr) = (-1)^{(q-1)/2}$ 得 $\bigl(\frac{p^*}q\bigr) = (-1)^{\frac{p-1}2\cdot\frac{q-1}2}\bigl(\frac pq\bigr)$，即得结论。 $\blacksquare$
 
-## 1.4 符号与形式化镜像
+## 1.4 符号与形式化计算
 
 ### 1.4.1 约化二元二次型、类数与 Hensel 提升
 
@@ -690,7 +690,7 @@ example : forall x : Nat, x < 8 -> x % 2 = 1 -> x * x % 8 = 1 := by decide
 > - **单位**：${\mathcal{O}}_K^\times \cong \mu_K\times{\mathbb{Z}}^{r+s-1}$，对数嵌入的像 $\ell({\mathcal{O}}_K^\times)$ 是超平面 $H$ 中的格，删去一个坐标后其协体积即调节子 $R_K$；$h_K$、$R_K$、$w_K$、$d_K$ 一同进入解析类数公式。
 > - **素数的分解与分歧群**：$p{\mathcal{O}}_K$ 的分解型 $(e_i, f_i)$ 满足 $\sum e_if_i = n$；分歧素数恰为 $d_K$ 的素因子；Galois 扩张中分解群 $D_{\mathfrak{P}}$、惯性群 $I_{\mathfrak{P}}$ 与高阶分歧群 $G_i$ 将分裂、驯分歧与野分歧逐层拆解，不分歧处的 Frobenius 元 $\operatorname{Frob}_{\mathfrak{P}}$ 既经 Dedekind 定理联系多项式模 $p$ 分解的循环型，也在 Abel 扩张中给出 Artin 符号与 Idèle 类群互反同构。
 > - **局部域、Adèle 与局部–整体**：${\mathbb{Q}}$ 的完备化只有 ${\mathbb{R}}$ 与诸 ${\mathbb{Q}}_p$（Ostrowski）；Adèle 环 ${\mathbb{A}}_K$ 与 Idèle 群 ${\mathbb{A}}_K^\times$ 统一封装所有位，支撑 Tate 论文调和分析与整体类域论；${\mathbb{Q}}$ 上二次型服从 Hasse–Minkowski 原理，而高次簇的局部–整体障碍由 Brauer–Manin 集 $X({\mathbb{A}}_K)^{\operatorname{Br}}$ 刻画；实数与代数数的有理逼近由连分数、Dirichlet、Liouville、Thue–Siegel–Roth 与 Lindemann–Weierstrass 构成完整谱系。
-> - **跨章**：整性、Nakayama 引理与维数取自卷四·第 9 章，Smith 标准形取自卷四·第 5.1 节；$\operatorname{Cl}({\mathcal{O}}_K) = \operatorname{Pic}(\operatorname{Spec}{\mathcal{O}}_K)$ 与曲线的除子类群同属卷四·第 11.3 节的框架，有限域上曲线的 $\zeta$ 函数（卷四·第 12.3 节）是 $\zeta_K$ 的函数域类比；${\mathbb{Z}}_p = \varprojlim{\mathbb{Z}}/p^k$ 与 $\operatorname{Gal}(\bar{\mathbb{F}}_p/{\mathbb{F}}_p) \cong \hat{\mathbb{Z}}$ 见卷四·第 8.3 节；Hilbert 符号与四元数代数、Brauer 群的联系见卷四·第 4.2 节；$\zeta_K$ 与 $L$ 函数衔接卷三·第 8 章与本卷第 3 章，后者把类域论作为 Langlands 纲领的 $\mathrm{GL}_1$ 情形；数域整基、素理想分解与模 $p$ 多项式分解算法见卷四·第 17.3 节。有限域上的数论变换与格基约化分别见卷九·第 16、19 章。
+> - **跨章**：整性、Nakayama 引理与维数取自卷四第 9 章，Smith 标准形取自卷四第 5.1 节；$\operatorname{Cl}({\mathcal{O}}_K) = \operatorname{Pic}(\operatorname{Spec}{\mathcal{O}}_K)$ 与曲线的除子类群同属卷四第 11.3 节的框架，有限域上曲线的 $\zeta$ 函数（卷四第 12.3 节）是 $\zeta_K$ 的函数域类比；${\mathbb{Z}}_p = \varprojlim{\mathbb{Z}}/p^k$ 与 $\operatorname{Gal}(\bar{\mathbb{F}}_p/{\mathbb{F}}_p) \cong \hat{\mathbb{Z}}$ 见卷四第 8.3 节；Hilbert 符号与四元数代数、Brauer 群的联系见卷四第 4.2 节；$\zeta_K$ 与 $L$ 函数衔接卷三第 8 章与本卷第 3 章，后者把类域论作为 Langlands 纲领的 $\mathrm{GL}_1$ 情形；数域整基、素理想分解与模 $p$ 多项式分解算法见卷四第 17.3 节。有限域上的数论变换与格基约化分别见卷九第 16、19 章。
 
 ## 本章习题
 

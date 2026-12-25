@@ -7,7 +7,7 @@
 
 ## 3.1 微分 $k$-形式、拉回、外微分与 Cartan 魔术公式
 
-设 $M$ 为 $n$ 维光滑流形。由卷四·第 1 章的外代数理论，对每一点 $p \in M$ 与整数 $0 \le k \le n$，余切空间 $T_p^*M$ 的 $k$ 次外幂 $\bigwedge^k T_p^*M$ 与 $T_p M$ 上的 $k$ 重交错多重线性形式空间自然同构。将各点纤维拼合，便得 $M$ 上的光滑向量丛 $\bigwedge^k T^*M \to M$（秩为 $\binom{n}{k}$），当 $k > n$ 或 $k < 0$ 时约定为零丛。
+设 $M$ 为 $n$ 维光滑流形。由卷四第 1 章的外代数理论，对每一点 $p \in M$ 与整数 $0 \le k \le n$，余切空间 $T_p^*M$ 的 $k$ 次外幂 $\bigwedge^k T_p^*M$ 与 $T_p M$ 上的 $k$ 重交错多重线性形式空间自然同构。将各点纤维拼合，便得 $M$ 上的光滑向量丛 $\bigwedge^k T^*M \to M$（秩为 $\binom{n}{k}$），当 $k > n$ 或 $k < 0$ 时约定为零丛。
 
 > [!NOTE] 定义 3.1（微分 $k$-形式与外积）
 > 向量丛 $\bigwedge^k T^*M$ 的全体光滑截面空间记为 $\Omega^k(M) \coloneqq \Gamma(\bigwedge^k T^*M)$，其元素称为 $M$ 上的**微分 $k$-形式**（特别地，$\Omega^0(M) = C^\infty(M)$）。对 $\alpha \in \Omega^p(M)$ 与 $\beta \in \Omega^q(M)$，采用行列式（无 $\frac{1}{2}$ 因子）约定逐点定义其**外积**（楔积）$\alpha \wedge \beta \in \Omega^{p+q}(M)$：对任意 $v_1,\dots,v_{p+q} \in T_p M$，
@@ -259,7 +259,7 @@ $$
 
 (1) 单位球面 $S^n \subset {\mathbb{R}}^{n+1}$ 可定向：取径向外法场 $N = \sum_{i=1}^{n+1} x^i \partial_{x^i}$，限制 $n$-形式 $\mu_{S^n} \coloneqq (\iota_N(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}))|_{S^n}$ 到 $S^n$ 上，因 $N$ 处处横截于 $S^n$，故 $\mu_{S^n}$ 处处非零。
 (2) 环面 $T^2 = S^1 \times S^1$ 配备全局无奇点的 $2$-形式 $\mathrm{d}\theta^1 \wedge \mathrm{d}\theta^2$，故可定向。
-(3) 实射影空间 ${\mathbb{RP}}^n = S^n / \{x \sim -x\}$ 的对径映射 $a(x) = -x$ 在 ${\mathbb{R}}^{n+1}$ 上拉回体积形式满足 $a^*(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}) = (-1)^{n+1}\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}$，且 $a_* N = N$，因而 $a^*\mu_{S^n} = (-1)^{n+1}\mu_{S^n}$。当 $n = 2m \ge 2$ 为正偶数时，$S^{2m}$ 连通且 $a$ 翻转 $\mu_{S^{2m}}$ 的符号，故 ${\mathbb{RP}}^{2m}$ 不存在处处非零的 $2m$-形式，从而**不可定向**；当 $n = 2m+1$ 为奇数（或退化情形 $n = 0$）时，${\mathbb{RP}}^n$ 可定向。类似地，Möbius 带因绕中心圆一周翻转法向而不可定向，尽管其边界 $S^1$ 本身可定向。
+(3) 实射影空间 ${\mathbb{RP}}^n = S^n / \{x \sim -x\}$ 的对径映射 $a(x) = -x$ 在 ${\mathbb{R}}^{n+1}$ 上拉回体积形式满足 $a^*(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}) = (-1)^{n+1}\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}$，且 $a_* N = N$，因而 $a^*\mu_{S^n} = (-1)^{n+1}\mu_{S^n}$。当 $n = 2m \ge 2$ 为正偶数时，$S^{2m}$ 连通且 $a$ 翻转 $\mu_{S^{2m}}$ 的符号，故 ${\mathbb{RP}}^{2m}$ 不存在处处非零的 $2m$-形式，从而**不可定向**；当 $n = 2m+1$ 为奇数（或退化情形 $n = 0$）时，${\mathbb{RP}}^n$ 可定向。类似地，尽管 Möbius 带的边界 $S^1$ 本身可定向，带面却因绕中心圆一周翻转法向而不可定向。
 
 > [!NOTE] 定义 3.10（带边流形与外法向优先边界定向）
 > 记闭上半空间为 ${\mathbb{R}}^n_+ \coloneqq \{(x^1,\dots,x^n) \in {\mathbb{R}}^n : x^n \ge 0\}$。**$n$ 维带边光滑流形** $M$ 是指第二可数 Hausdorff 空间，配备映射到 ${\mathbb{R}}^n_+$ 中开集的图卡图册，且转移映射可局部光滑延拓至 ${\mathbb{R}}^n$ 中的开集。所有映射到边界超平面 $\{x^n = 0\}$ 的点组成其**边界** $\partial M$，它自然成为无边 $(n-1)$ 维光滑流形。
@@ -366,7 +366,7 @@ $$
 矛盾。故 $F$ 必有不动点。 $\blacksquare$
 
 > [!NOTE] 坐标计算、无坐标结构与对偶配对视角
-> 广义 Stokes 定理揭示了微分几何中三层递进视角：在**局部坐标层**，外微分化为混合偏导与 Fubini 积分的计算规则；在**无坐标几何层**，$\mathrm{d}$ 与 $\int$ 仅依赖光滑结构与定向，成为微分同胚不变量；在**范畴与对偶层**（呼应卷一·第 8 章的余楔刻画），积分把微分形式空间与带边子流形（链）配对成双线性型 $\langle \partial c, \omega \rangle = \langle c, \mathrm{d}\omega \rangle$，表明外微分 $\mathrm{d}$ 正是几何边界算子 $\partial$ 的形式伴随。这一对偶将在第 10 章发展为 de Rham 定理（上同调与奇异上同调的同构）。
+> 广义 Stokes 定理揭示了微分几何中三层递进视角：在**局部坐标层**，外微分化为混合偏导与 Fubini 积分的计算规则；在**无坐标几何层**，$\mathrm{d}$ 与 $\int$ 仅依赖光滑结构与定向，成为微分同胚不变量；在**范畴与对偶层**（呼应卷一第 8 章的余楔刻画），积分把微分形式空间与带边子流形（链）配对成双线性型 $\langle \partial c, \omega \rangle = \langle c, \mathrm{d}\omega \rangle$，表明外微分 $\mathrm{d}$ 正是几何边界算子 $\partial$ 的形式伴随。这一对偶将在第 10 章发展为 de Rham 定理（上同调与奇异上同调的同构）。
 
 ## 3.3 de Rham 上同调、同伦不变性与 Poincaré 引理
 
@@ -524,11 +524,11 @@ $$
 
 由正合性立即读出 $H^0_{\mathrm{dR}}(T^2) \cong {\mathbb{R}}$、$H^1_{\mathrm{dR}}(T^2) \cong {\mathbb{R}}^2$（由 $[\mathrm{d}\theta^1], [\mathrm{d}\theta^2]$ 生成）以及 $H^2_{\mathrm{dR}}(T^2) \cong {\mathbb{R}}$（由 $[\mathrm{d}\theta^1 \wedge \mathrm{d}\theta^2]$ 生成）。
 
-## 3.4 几何镜像：环路绕数、同伦不变性与 Stokes 数值验证
+## 3.4 数值实验：环路绕数、同伦不变性与 Stokes 数值验证
 
 ——
 
-#### 数值与代码镜像：穿孔平面闭形式绕数积分与 ${\mathbb{R}}^3$ 中 Stokes 定理检验
+#### 穿孔平面闭形式绕数积分与 ${\mathbb{R}}^3$ 中 Stokes 定理检验
 
 本节用纯 `numpy`/`scipy` 实现两项核心数值实验：
 

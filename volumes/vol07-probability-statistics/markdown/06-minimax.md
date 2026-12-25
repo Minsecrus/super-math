@@ -11,7 +11,7 @@
 
 ## 6.1 Shannon 熵、$f$-散度、Pinsker 与数据处理不等式
 
-所有信息论下界的共同逻辑在于：任何基于观测数据的统计推断本质上都是一次数据压缩或信道处理；若两个候选模型诱导的数据分布过于接近，便没有任何估计器能够稳定区分它们。下文统一采用自然对数 $\log$（单位为奈特 $\mathrm{nat}$，区别于卷九·第 17 章以 $\log_2$ 为底的比特 $\mathrm{bit}$ 约定）。
+所有信息论下界的共同逻辑在于：任何基于观测数据的统计推断本质上都是一次数据压缩或信道处理；若两个候选模型诱导的数据分布过于接近，便没有任何估计器能够稳定区分它们。下文统一采用自然对数 $\log$（单位为奈特 $\mathrm{nat}$，区别于卷九第 17 章以 $\log_2$ 为底的比特 $\mathrm{bit}$ 约定）。
 
 > [!NOTE] 定义 6.1（Shannon 熵、互信息与 $f$-散度）
 > 1. 对离散随机变量 $X\sim P$，其**Shannon 熵**为 $H(X) \coloneqq -\sum_x P(x)\log P(x)$；给定另一离散变量 $Y$，条件熵为 $H(X\mid Y) \coloneqq \mathbb{E}_Y[H(X\mid Y=y)]$，**互信息**定义为 $I(X;Y) \coloneqq H(X) - H(X\mid Y) = \mathrm{KL}(P_{X,Y}\|P_X\otimes P_Y)$（连续或一般测度下以后者为定义）。
@@ -39,7 +39,7 @@
 > \mathrm{TV}(P, Q)^2 \le \frac{1}{2}\,\mathrm{KL}(P \| Q) \tag{6.3}
 > $$
 >
->   （与卷九·第 17 章以 $\log_2$ 为底的比特约定 $\mathrm{KL}_2(P\|Q)=\mathrm{KL}(P\|Q)/\ln 2$ 对应，彼处常数为 $\frac{\ln 2}{2}$，即 $\mathrm{TV}(P,Q)^2 \le \frac{\ln 2}{2}\,\mathrm{KL}_2(P\|Q)$）。
+>   （与卷九第 17 章以 $\log_2$ 为底的比特约定 $\mathrm{KL}_2(P\|Q)=\mathrm{KL}(P\|Q)/\ln 2$ 对应，彼处常数为 $\frac{\ln 2}{2}$，即 $\mathrm{TV}(P,Q)^2 \le \frac{\ln 2}{2}\,\mathrm{KL}_2(P\|Q)$）。
 
 **证明.** (1) 不妨设 $P\ll Q$（否则若 $f$ 在无穷处线性增长需取支配测度，此处按绝对连续情形证），记 $L(X)\coloneqq\frac{\mathrm{d} P}{\mathrm{d} Q}(X)$。设 $(X,Y)$ 在 $Q$-联合分布下满足 $X\sim Q,\, Y\mid X\sim K(\cdot\mid X)$，其 $P$-联合分布仅改变 $X$ 的边缘而共享同一通道 $K$，故联合似然比仍为 $L(X)$。对任意可测输出事件 $B\subseteq\mathcal{Y}$，利用条件期望的拉回性质：
 
@@ -266,7 +266,7 @@ $$
 > $$
 > \bigl|D^\alpha f(x) - D^\alpha f(y)\bigr| \le L\|x - y\|_2^{\beta - s}.
 > $$
-> 2. **$L^2$-Sobolev 椭球** $W^{\beta,2}(L)$：在周期域 $[0,1]^d$ 上，由 Fourier 系数满足加权平方和有界 $\sum_{k\in{\mathbb{Z}}^d} (1 + \|k\|_2^{2\beta})|\widehat{f}_k|^2 \le L^2$ 的函数构成（对接卷三·第 15 章与本卷卷十·第 9 章 Sobolev 空间）。
+> 2. **$L^2$-Sobolev 椭球** $W^{\beta,2}(L)$：在周期域 $[0,1]^d$ 上，由 Fourier 系数满足加权平方和有界 $\sum_{k\in{\mathbb{Z}}^d} (1 + \|k\|_2^{2\beta})|\widehat{f}_k|^2 \le L^2$ 的函数构成（对接卷三第 15 章与本卷卷十第 9 章 Sobolev 空间）。
 
 核密度估计与局部多项式回归分别针对密度估计与非参数回归给出了匹配下界的最优上界构造。
 
@@ -347,7 +347,7 @@ $$
 
 （亦可由 Varshamov–Gilbert 引理抽取间距 $\ge M/4$ 的指数级子集直接套用定理 6.6 的 Fano 不等式导出同阶下界）。 $\blacksquare$
 
-式 (6.11) 定量揭示了高维非参数统计中的**维数灾难**：当维数 $d$ 增大时，指数 $\frac{2\beta}{2\beta+d}$ 急剧趋近于零，若无额外低维结构假设（如第 5 章的稀疏性、低秩性或卷十·第 17 章的多指标特征结构），任何算法都需要随维数指数级增长的样本量。
+式 (6.11) 定量揭示了高维非参数统计中的**维数灾难**：当维数 $d$ 增大时，指数 $\frac{2\beta}{2\beta+d}$ 急剧趋近于零，若无额外低维结构假设（如第 5 章的稀疏性、低秩性或卷十第 17 章的多指标特征结构），任何算法都需要随维数指数级增长的样本量。
 
 ### 6.2.3 计算–统计间隙与低次多项式硬度
 
@@ -669,7 +669,7 @@ $$
 定理 6.22 表明只要稳定性满足 $\beta = O(1/n)$，无需任何假设空间维数或 Rademacher 复杂度限制即可获得 $O(n^{-1/2})$ 泛化保证：(1) 对 $G$-Lipschitz 凸损失施加 $\frac{\lambda}{2}\|w\|_2^2$ Tikhonov 正则化的经验风险极小化，其一致稳定性精确满足 $\beta \le \frac{2 G^2}{\lambda n}$；(2) 对 $G$-Lipschitz、$L$-光滑凸损失运行步长 $\eta_t \le 2/L$ 的 $T$ 步随机梯度下降（SGD），由于每步梯度更新非扩张，单样本扰动仅在抽中该样本的步中累积，导出稳定性界 $\beta \le \frac{2 G^2}{n}\sum_{t=1}^T \eta_t$，从理论上证明了**早停（early stopping）本身即隐式正则化**；(3) 若随机算法满足 **$\varepsilon$-差分隐私**（differential privacy，即对任意相邻数据集 $S,S^{(i)}$ 与可测输出集 $E$ 满足 ${\mathbb{P}}(\mathcal{A}(S)\in E) \le e^\varepsilon {\mathbb{P}}(\mathcal{A}(S^{(i)})\in E)$），则算法天然具备期望稳定性 $\beta \le (e^\varepsilon - 1) M$，从而防止自适应数据分析中的重复查询过拟合。
 
 > [!WARNING] 反例：一致收敛无法解释过参数化模型的良性过拟合
-> 经典 VC 维与 Rademacher 泛化界 (6.14) 依赖**算法无关的一致收敛**（即要求整个假设族上 $\sup_{f\in\mathcal{F}}|Pf - P_n f|\to 0$），但在现代过参数化机器学习中这一前提不再成立。考察带 $15\%$ 标签翻转噪声的二分类问题：假设高维过参数化分类器族 $\mathcal{H}\subseteq\{\pm 1\}^{\mathcal{X}}$ 足够丰富，能够以*零训练误差*精确插值任意随机标记（正如深层神经网络或高维核插值器在随机标签实验中所表现的那样）。一方面，经验风险 $\widehat{L}_n(\widehat{h})=0$ 而任意模型的贝叶斯最优总体风险至少为 $0.15$，甚至插值函数在噪声之外仍可取得接近 $0.15$ 的良好泛化（良性过拟合）；另一方面，既然 $\mathcal{H}$ 能插值任意 Rademacher 符号 $\sigma\in\{\pm 1\}^n$，其复杂度达 $\widehat{\mathfrak{R}}_n(\mathcal{H};S)=\mathbb{E}_\sigma[\sup_{h\in\mathcal{H}}\frac{1}{n}\sum_i\sigma_i h(x_i)]=1$，从而诱导的 $0\text{--}1$ 损失类 $\mathcal{F}\coloneqq\{(x,y)\mapsto\frac{1-yh(x)}{2}:h\in\mathcal{H}\}\subseteq\{0,1\}^{\mathcal{Z}}$ 复杂度退化至平凡最大值 $\widehat{\mathfrak{R}}_n(\mathcal{F};S)=\frac{1}{2}$，使 (6.14) 给出平凡的 $>1$ 泛化上界。这一反例说明仅靠一致收敛框架不足以刻画过参数化学习，需要转向依赖优化轨迹与数据分布的 PAC–Bayes 界及卷十·第 17 章的隐式偏置与良性过拟合理论。
+> 经典 VC 维与 Rademacher 泛化界 (6.14) 依赖**算法无关的一致收敛**（即要求整个假设族上 $\sup_{f\in\mathcal{F}}|Pf - P_n f|\to 0$），但在现代过参数化机器学习中这一前提不再成立。考察带 $15\%$ 标签翻转噪声的二分类问题：假设高维过参数化分类器族 $\mathcal{H}\subseteq\{\pm 1\}^{\mathcal{X}}$ 足够丰富，能够以*零训练误差*精确插值任意随机标记（正如深层神经网络或高维核插值器在随机标签实验中所表现的那样）。一方面，经验风险 $\widehat{L}_n(\widehat{h})=0$ 而任意模型的贝叶斯最优总体风险至少为 $0.15$，甚至插值函数在噪声之外仍可取得接近 $0.15$ 的良好泛化（良性过拟合）；另一方面，既然 $\mathcal{H}$ 能插值任意 Rademacher 符号 $\sigma\in\{\pm 1\}^n$，其复杂度达 $\widehat{\mathfrak{R}}_n(\mathcal{H};S)=\mathbb{E}_\sigma[\sup_{h\in\mathcal{H}}\frac{1}{n}\sum_i\sigma_i h(x_i)]=1$，从而诱导的 $0\text{--}1$ 损失类 $\mathcal{F}\coloneqq\{(x,y)\mapsto\frac{1-yh(x)}{2}:h\in\mathcal{H}\}\subseteq\{0,1\}^{\mathcal{Z}}$ 复杂度退化至平凡最大值 $\widehat{\mathfrak{R}}_n(\mathcal{F};S)=\frac{1}{2}$，使 (6.14) 给出平凡的 $>1$ 泛化上界。这一反例说明仅靠一致收敛框架不足以刻画过参数化学习，需要转向依赖优化轨迹与数据分布的 PAC–Bayes 界及卷十第 17 章的隐式偏置与良性过拟合理论。
 
 
 
@@ -687,7 +687,7 @@ $$
 | PAC–Bayes | Donsker–Varadhan 变分 | $\sqrt{\mathrm{KL}(Q\\|\pi)/(2n)}$ | 依赖先验与后验算法；可刻画平坦极小 |
 | 算法稳定性 | $\beta$-一致稳定 + McDiarmid | $\beta + (2n\beta+M)\sqrt{\frac{\log(1/\delta)}{2n}}$ | 无维数依赖；桥接 SGD 早停与差分隐私 |
 
-## 6.4 数值镜像：高维均值极小极大斜率、Rademacher 复杂度与 PAC–Bayes 界
+## 6.4 数值实验：高维均值极小极大斜率、Rademacher 复杂度与 PAC–Bayes 界
 
 本节用纯 Python（NumPy 与 SciPy，固定随机种子）设计三组数值实验，实证本章的极小极大下界与泛化复杂度理论：
 
@@ -805,9 +805,9 @@ Bounds   : PB=0.312 (gap=0.108) Rad_gap=0.486
 > [!NOTE] 多维视角与跨卷贯通：信息不可逆性、统计极限与泛化理论的桥梁
 > 本章构成了计算数学中“信息—统计—学习”三角的理论中枢：
 >
-> 1. **信息论与概率接口**：数据处理不等式与 Pinsker 不等式根植于卷七·第 2 章的条件期望与卷九·第 17 章的 Shannon 信息论（本卷采用自然对数奈特制，故 Pinsker 常数为 $\frac{1}{2}$，对应卷九比特制下的 $\frac{\ln 2}{2}$）；第 4 章的 Hoeffding 引理与 McDiarmid 有界差分不等式则是 Rademacher 与 PAC–Bayes 有限样本高概率界的直接基石。
+> 1. **信息论与概率接口**：数据处理不等式与 Pinsker 不等式根植于卷七第 2 章的条件期望与卷九第 17 章的 Shannon 信息论（本卷采用自然对数奈特制，故 Pinsker 常数为 $\frac{1}{2}$，对应卷九比特制下的 $\frac{\ln 2}{2}$）；第 4 章的 Hoeffding 引理与 McDiarmid 有界差分不等式则是 Rademacher 与 PAC–Bayes 有限样本高概率界的直接基石。
 > 2. **统计推断接口**：第 5 章给出的样本均值 $O(\sigma^2 d/n)$ 与高维 Lasso $O(\sigma^2 s\log d/n)$ 上界，以及 Hölder/Sobolev 类上的非参数核估计 $O(n^{-2\beta/(2\beta+d)})$，在本章经由 Assouad 与 Fano 方法被证明在极小极大意义下阶数不可改进；而低次多项式硬度则进一步标定了多项式时间算法的计算边界。
-> 3. **深度学习接口**：本章警示盒指出的一致收敛在过参数化插值区的失效，以及算法稳定性揭示的 SGD 优化路径依赖性与非参数谱速率，正是下一章（卷十·第 17 章）转向神经切线核（NTK）、隐式偏置、双下降、稳定性边缘与神经标度律分析的直接动因。
+> 3. **深度学习接口**：本章警示盒指出的一致收敛在过参数化插值区的失效，以及算法稳定性揭示的 SGD 优化路径依赖性与非参数谱速率，正是下一章（卷十第 17 章）转向神经切线核（NTK）、隐式偏置、双下降、稳定性边缘与神经标度律分析的直接动因。
 
 ## 本章习题
 

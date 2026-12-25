@@ -133,7 +133,7 @@ $$
 
 最后，回到第 3 章的模态逻辑视角：**力迫模态逻辑**将全部（集合论的）力迫扩张视作 Kripke 框架，把 $\Box\varphi$ 解释为“在一切力迫扩张中 $\varphi$ 都成立”（可力迫必然），把 $\Diamond\varphi$ 解释为“存在某个力迫扩张使 $\varphi$ 成立”（可力迫可能）。**Hamkins–Löwe 定理**证明：在 ZFC 之上，一切力迫普遍有效的模态原则恰好等于系统 $\mathbf{S4.2}$（即 K、T、4 加上合流公理 $.2:\Diamond\Box p\to\Box\Diamond p$）：自反性对应平凡力迫 $\{1\}$，传递性对应两步迭代 $\mathbb{P}*\dot{\mathbb{Q}}$，合流性则来自积力迫：任意两个扩张都可经 $\mathbb{P}\times\mathbb{Q}$ 汇合。反过来，要证明没有更多有效原则，用的是彼此独立的“按钮”（一经力迫便永真，如 $\omega_n^L$ 被坍缩）与“开关”（可反复改变，如 $\mathrm{CH}$）。
 
-## 9.4 代码镜像：有限偏序正则开集与 $\Delta$-系统
+## 9.4 代码：有限偏序正则开集与 $\Delta$-系统
 
 下面 Python 脚本对任意有限偏序集 $(\mathbb{P},\le)$（下集为开集）自动计算其完备布尔代数 $\mathrm{RO}(\mathbb{P})$ 的全部正则开集（验证 $\operatorname{int}(\overline{U})=U$），并给出一个有限族 $\Delta$-系统查找函数。
 

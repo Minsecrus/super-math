@@ -11,10 +11,10 @@
 
 ## 5.1 有限阿贝尔群 Fourier 分析、Roth 定理、Freiman 骨架与 Cap Set 切片秩
 
-离散加性组合以有限阿贝尔群上的调和分析为起点：群的交换性保证全部不可约复表示均为一维特征标（参见卷四·第 3 章），且求和均在有限集上执行，消除了连续分析中的收敛性问题。
+离散加性组合以有限阿贝尔群上的调和分析为起点：群的交换性保证全部不可约复表示均为一维特征标（参见卷四第 3 章），且求和均在有限集上执行，消除了连续分析中的收敛性问题。
 
 > [!NOTE] 定义 5.1（有限阿贝尔群的特征标与 Fourier 变换）
-> 设 $(G,+)$ 为有限阿贝尔群。群同态 $\chi:G\to{\mathbb{C}}^\times$ 称为 $G$ 的一个**特征标**（character），全体特征标在逐点乘法下构成对偶群 $\widehat{G}$。在函数空间 ${\mathbb{C}}^G$ 上赋予归一化内积与 $L^p$ 范数（$1\le p<\infty$；注：本章复内积对第一变元线性、对第二变元共轭线性，与第 15 章及卷三·第 12 章的 Dirac 约定互换槽位）：
+> 设 $(G,+)$ 为有限阿贝尔群。群同态 $\chi:G\to{\mathbb{C}}^\times$ 称为 $G$ 的一个**特征标**（character），全体特征标在逐点乘法下构成对偶群 $\widehat{G}$。在函数空间 ${\mathbb{C}}^G$ 上赋予归一化内积与 $L^p$ 范数（$1\le p<\infty$；注：本章复内积对第一变元线性、对第二变元共轭线性，与第 15 章及卷三第 12 章的 Dirac 约定互换槽位）：
 >
 > $$
 > \langle f,g\rangle \coloneqq \mathbb{E}_{x\in G}\bigl[f(x)\overline{g(x)}\bigr]
@@ -667,7 +667,7 @@ $$
   将 $\gamma\ge 4\varepsilon^2/n$（以及 $n\ge 1, \varepsilon\le 1/2$）代入四项，依次受控于 $\frac{n}{2m(m-1)\varepsilon^4}$、$\frac{2n}{m(m-1)\varepsilon^2}$、$\frac{4}{m\varepsilon^2}$ 与 $\frac{8\sqrt{n}}{m\varepsilon}$；当 $m\ge 64\sqrt{n}/\varepsilon^2$ 时，四项之和严格小于 $1/3$，故误收概率 $\mathbb{P}[\widehat{C}\le\tau]\le 1/3$。 $\blacksquare$
 
 > **注 5.22（同一性检测归约与 $\Omega(\sqrt{n}/\varepsilon^2)$ 匹配下界）**：
-上述 $O(\sqrt{n}/\varepsilon^2)$ 样本界在常数因子内是最优的：取随机配对扰动族 $p_\sigma(2j-1)=\frac{1+2\varepsilon\sigma_j}{n}$、$p_\sigma(2j)=\frac{1-2\varepsilon\sigma_j}{n}$（$\sigma\in\{-1,1\}^{n/2}$ 均匀随机），在单次采样不发生碰撞的桶上混合分布与 $U_n$ 不可区分，利用卷七·第 6 章的 Le Cam 混合下界（$\chi^2$ 散度计算）可证任何均匀性检测器至少需要 $\Omega(\sqrt{n}/\varepsilon^2)$ 个样本。此外，对于给定已知参考分布 $q$ 的**同一性检测**（区分 $p=q$ 与 $\|p-q\|_{\mathrm{TV}}\ge\varepsilon$），可通过 Diakonikolas–Kane 扁平化归约为 $L_2$ 同一性检测：将每个元素 $i\in[n]$ 分裂为 $a_i\coloneqq\max(1,\lceil n q_i\rceil)$ 个等权子桶，把来自 $p$ 的样本 $i$ 等概率随机落入其 $a_i$ 个子桶之一，得到扩充域大小 $M=\sum_{i=1}^n a_i\le 2n$ 上的分布 $p',q'$。此变换严格保持总变差距离 $\|p'-q'\|_{\mathrm{TV}}=\|p-q\|_{\mathrm{TV}}$，同时使每个子桶满足 $q'_b\le 1/n$，从而 $\|q'\|_2^2=\sum_i q_i^2/a_i\le 1/n$。尽管分裂后的 $q'$ 一般并非均匀分布，但由 Cauchy–Schwarz 不等式，若 $\|p-q\|_{\mathrm{TV}}\ge\varepsilon$ 则 $\|p'-q'\|_2^2\ge 4\varepsilon^2/M\ge 2\varepsilon^2/n$；借助碰撞统计量与已知向量 $q'$ 直接构造 $\|p'-q'\|_2^2=\|p'\|_2^2-2\langle p',q'\rangle+\|q'\|_2^2$ 的无偏估计，利用 $\|q'\|_2^2\le 1/n$ 作与定理 5.21 相同的方差分析即可在 $O(\sqrt{n}/\varepsilon^2)$ 个样本内完成判别。若改为黑盒归约至均匀性检测，则需按 Goldreich 粒度化方案在常权重均匀混合后对各桶作依赖概率 $q_i$ 的非均匀过滤与舍入，将 $q$ 精确化为均匀分布并使总变差距离按常数因子收缩，同样给出紧致的 $\Theta(\sqrt{n}/\varepsilon^2)$ 样本复杂度。
+上述 $O(\sqrt{n}/\varepsilon^2)$ 样本界在常数因子内是最优的：取随机配对扰动族 $p_\sigma(2j-1)=\frac{1+2\varepsilon\sigma_j}{n}$、$p_\sigma(2j)=\frac{1-2\varepsilon\sigma_j}{n}$（$\sigma\in\{-1,1\}^{n/2}$ 均匀随机），在单次采样不发生碰撞的桶上混合分布与 $U_n$ 不可区分，利用卷七第 6 章的 Le Cam 混合下界（$\chi^2$ 散度计算）可证任何均匀性检测器至少需要 $\Omega(\sqrt{n}/\varepsilon^2)$ 个样本。此外，对于给定已知参考分布 $q$ 的**同一性检测**（区分 $p=q$ 与 $\|p-q\|_{\mathrm{TV}}\ge\varepsilon$），可通过 Diakonikolas–Kane 扁平化归约为 $L_2$ 同一性检测：将每个元素 $i\in[n]$ 分裂为 $a_i\coloneqq\max(1,\lceil n q_i\rceil)$ 个等权子桶，把来自 $p$ 的样本 $i$ 等概率随机落入其 $a_i$ 个子桶之一，得到扩充域大小 $M=\sum_{i=1}^n a_i\le 2n$ 上的分布 $p',q'$。此变换严格保持总变差距离 $\|p'-q'\|_{\mathrm{TV}}=\|p-q\|_{\mathrm{TV}}$，同时使每个子桶满足 $q'_b\le 1/n$，从而 $\|q'\|_2^2=\sum_i q_i^2/a_i\le 1/n$。尽管分裂后的 $q'$ 一般并非均匀分布，但由 Cauchy–Schwarz 不等式，若 $\|p-q\|_{\mathrm{TV}}\ge\varepsilon$ 则 $\|p'-q'\|_2^2\ge 4\varepsilon^2/M\ge 2\varepsilon^2/n$；借助碰撞统计量与已知向量 $q'$ 直接构造 $\|p'-q'\|_2^2=\|p'\|_2^2-2\langle p',q'\rangle+\|q'\|_2^2$ 的无偏估计，利用 $\|q'\|_2^2\le 1/n$ 作与定理 5.21 相同的方差分析即可在 $O(\sqrt{n}/\varepsilon^2)$ 个样本内完成判别。若改为黑盒归约至均匀性检测，则需按 Goldreich 粒度化方案在常权重均匀混合后对各桶作依赖概率 $q_i$ 的非均匀过滤与舍入，将 $q$ 精确化为均匀分布并使总变差距离按常数因子收缩，同样给出紧致的 $\Theta(\sqrt{n}/\varepsilon^2)$ 样本复杂度。
 
 作为本章的主要应用之一，我们用第 5.2 节的噪声稳定性公式 $\operatorname{Stab}_{-1/3}(f)$ 完整证明社会选择理论中的 Arrow 不可能定理。
 
@@ -718,7 +718,7 @@ $$
 > 1. **混淆线性特征标与仿射布尔函数**：常值函数 $f\equiv -1$（或负特征标 $-\chi_S$）在 $\mathbb{F}_2$-模 $2$ 意义下是仿射函数，但对任意 $x,y$ 均有 $f(x)f(y)=1\neq -1=f(x+y)$，BLR 线性测试的拒绝概率高达 $\delta=1$，而其所有 $\widehat{f}(S)\le 0$ 恰印证 $1-2\delta=-1=\sum_S \widehat{f}(S)^3$。若欲测试仿射性（允许常数偏置），须改用 $4$-查询测试 $f(x)f(y)f(z)=f(x+y+z)$。
 > 2. **在非平移不变模式上套用 Roth 密度增量**：定理 5.5 的超平面归约关键依赖 $3$-AP 方程 $x+y-2z=0$ 系数和为零（平移不变）。若改禁非平移不变模式 $x+y=z$（Schur 三元组），子集 $A=\{x\in\mathbb{F}_3^n : x_1=1\}$ 密度恒达 $1/3$ 却完全不含解，且将 $A\cap H_j$ 平移回原点会破坏无解性。
 
-## 5.4 代码镜像：Rust 原地 FWHT 谱能量、影响力与部落函数 KKL 对比
+## 5.4 代码：Rust 原地 FWHT 谱能量、影响力与部落函数 KKL 对比
 
 本节以零外部依赖的 Rust 2021 实现 $O(n 2^n)$ 原地快速 Walsh–Hadamard 变换（`fwht`），在 $n=15$ 维超立方体（$2^{15}=32\,768$ 个点）上统一计算四类代表性布尔函数——独裁函数 $\mathrm{Dict}_{15}$、多数函数 $\mathrm{Maj}_{15}$、部落函数 $\mathrm{Tribes}_{3,5}$ 与奇偶函数 $\mathrm{Parity}_{15}$——的精确 Parseval 能量、低次层权重、最大与总影响力、KKL 理论下界 $\frac{1}{4}\operatorname{Var}(f)\frac{\ln n}{n}$、噪声稳定性 $\operatorname{Stab}_{1/3}(f)$ 以及 BLR 理论接受率 $\frac{1}{2}+\frac{1}{2}\sum_S\widehat{f}(S)^3$；同时核验 $\mathrm{Maj}_3$ 的 Condorcet 循环概率 $1/18$。
 
@@ -827,7 +827,7 @@ Maj3 Stab(-1/3)=-0.259259, P(cycle)=0.055556
 > [!NOTE] 多维视角与跨卷贯通：从群表示到谱扩张与概率可检验证明
 > 本章的有限阿贝尔群 Fourier 分析方法与全书各卷紧密相连：
 >
-> 1. **分析与代数根基**：定理 5.2 是卷三·第 9 章连续 Fourier 变换与卷积定理的有限离散版本，也是卷四·第 3 章有限群特征标正交关系在阿贝尔群（一维表示）上的具体化；而 Cap Set 的切片秩论证则提示当解析界遇阻时，有限域上的多线性代数能给出更紧致的指数上界。
+> 1. **分析与代数根基**：定理 5.2 是卷三第 9 章连续 Fourier 变换与卷积定理的有限离散版本，也是卷四第 3 章有限群特征标正交关系在阿贝尔群（一维表示）上的具体化；而 Cap Set 的切片秩论证则提示当解析界遇阻时，有限域上的多线性代数能给出更紧致的指数上界。
 > 2. **图谱与随机性接口**：$\{-1,1\}^n$ 上的噪声算子 $\mathrm{T}_\rho$ 本质上是带噪声超立方体 Cayley 图的 Markov 转移算子，第 6 章将把这一特征值视角推广至一般正则图的 Laplacian 谱隙、Cheeger 等周不等式与扩图构造。
 > 3. **复杂度与 PCP 接口**：定理 5.18 的常数查询 BLR 线性测试及局部自校正机制，是第 14 章长码测试（Long Code）与 PCP 定理（$\mathsf{NP}=\mathsf{PCP}(O(\log n),O(1))$）的核心构件；而 KKL 与噪声稳定性方法则构成了唯一博弈猜想（UGC）与最优近似硬度分析的标准工具。
 

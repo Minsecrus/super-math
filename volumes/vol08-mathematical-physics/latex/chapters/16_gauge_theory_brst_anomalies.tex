@@ -4,7 +4,7 @@
 \chapter{规范场论几何：Yang--Mills 量子化、BRST 上同调与手征反常}\label{ch:16}
 
 \begin{intuition}[无限维规范冗余的代数消解、拓扑孤子与量子对称性障碍]
-经典 Yang--Mills 理论以底流形 $M$ 上紧李群 $G$ 主丛 $P\to M$ 为几何舞台（卷五·第~15--16 章）：规范势是主丛联络 $A\in\cA$，场强是曲率 $F_A = \dd A - i A\wedge A$。进入量子理论后，路径积分须在模去无限维规范变换群 $\mathcal{G}$ 的轨道空间 $\cA/\mathcal{G}$ 上定义，由此展开四重结构：(1) 正则形式中的 Gauss 定律约束与轨道空间主丛的 Gribov--Singer 全局截面阻碍，催生 Faddeev--Popov 鬼场与 BRST/BV 上同调量子化；(2) 由同伦群 $\pi_3(G)\cong\Z$、$\pi_2(G/H)\cong\Z$ 与 $\pi_1(\mathrm{U}(1))\cong\Z$ 分类的瞬子、磁单极子与涡旋饱和 Bogomolny 界，瞬子隧穿形成 $\theta$-真空；(3) 费米子测度非不变性通过 Fujikawa 热核超迹直通 Atiyah--Singer 指标定理（卷五·第~19 章），并由 Stora--Zumino 下降方程锁定标准模型反常抵消与 't Hooft 反常匹配；(4) 离散主丛平行移动构造格点 Wilson 作用量，在无需固定规范的前提下严格确立 Elitzur 定理、强耦合面积律、Osterwalder--Seiler 反射正性与四维 Yang--Mills 质量间隙问题。
+经典 Yang--Mills 理论以底流形 $M$ 上紧李群 $G$ 主丛 $P\to M$ 为几何舞台（卷五第~15--16 章）：规范势是主丛联络 $A\in\cA$，场强是曲率 $F_A = \dd A - i A\wedge A$。进入量子理论后，路径积分须在模去无限维规范变换群 $\mathcal{G}$ 的轨道空间 $\cA/\mathcal{G}$ 上定义，由此展开四重结构：(1) 正则形式中的 Gauss 定律约束与轨道空间主丛的 Gribov--Singer 全局截面阻碍，催生 Faddeev--Popov 鬼场与 BRST/BV 上同调量子化；(2) 由同伦群 $\pi_3(G)\cong\Z$、$\pi_2(G/H)\cong\Z$ 与 $\pi_1(\mathrm{U}(1))\cong\Z$ 分类的瞬子、磁单极子与涡旋饱和 Bogomolny 界，瞬子隧穿形成 $\theta$-真空；(3) 费米子测度非不变性通过 Fujikawa 热核超迹直通 Atiyah--Singer 指标定理（卷五第~19 章），并由 Stora--Zumino 下降方程锁定标准模型反常抵消与 't Hooft 反常匹配；(4) 离散主丛平行移动构造格点 Wilson 作用量，在无需固定规范的前提下严格确立 Elitzur 定理、强耦合面积律、Osterwalder--Seiler 反射正性与四维 Yang--Mills 质量间隙问题。
 \end{intuition}
 
 % ----------------------------------------------------------------------------
@@ -83,7 +83,7 @@ Faddeev--Popov 作用量虽打破局域规范对称，却保有精确全局费�
 分量形式为 $s A_\mu^a = \partial_\mu c^a + f^{abc} A_\mu^b c^c$、$s c^a = -\frac{1}{2} f^{abc} c^b c^c$。则：
 \begin{enumerate}
   \item $s$ 在离壳场空间上严格幂零：$s^2 = 0$；
-  \item 在无限维规范李代数 $\fh = \Lie(\mathcal{G}) = \Omega^0(M,\fg)$（括号 $[\xi,\eta] = -i[\xi,\eta]_{\mathrm{mat}}$）作用在 $\mathcal{R} = C^\infty(\cA)$ 的\term{Chevalley--Eilenberg 上链复形}（卷四·第~6、13 章）$C^p(\fh;\mathcal{R}) = \Hom(\Lambda^p\fh,\mathcal{R})$ 上，将鬼场 $c\in\fh^*\otimes\fh$ 认同为恒等 $1$-上链 $c(\xi)=\xi$，则微分 $\dd_{\mathrm{CE}}$ 与 $s$ 在 $(A,c)$ 上完全重合，且 $H^0_{\mathrm{CE}}(\fh;\mathcal{R}) = C^\infty(\cA)^{\fh}$；
+  \item 在无限维规范李代数 $\fh = \Lie(\mathcal{G}) = \Omega^0(M,\fg)$（括号 $[\xi,\eta] = -i[\xi,\eta]_{\mathrm{mat}}$）作用在 $\mathcal{R} = C^\infty(\cA)$ 的\term{Chevalley--Eilenberg 上链复形}（卷四第~6、13 章）$C^p(\fh;\mathcal{R}) = \Hom(\Lambda^p\fh,\mathcal{R})$ 上，将鬼场 $c\in\fh^*\otimes\fh$ 认同为恒等 $1$-上链 $c(\xi)=\xi$，则微分 $\dd_{\mathrm{CE}}$ 与 $s$ 在 $(A,c)$ 上完全重合，且 $H^0_{\mathrm{CE}}(\fh;\mathcal{R}) = C^\infty(\cA)^{\fh}$；
   \item 取\term{规范固定费米子} $\Psi \coloneqq \frac{1}{g^2}\int\bar c^a(\partial^\mu A_\mu^a + \frac{\xi}{2}B^a)\,\dd^4 x$，则 $S_{\mathrm{eff}} = S_{\mathrm{YM}} + s\Psi$ 满足 $s S_{\mathrm{eff}} = 0$，且任意 BRST 闭观测量（$s\mathcal{O}=0$）的期望值 $\langle\mathcal{O}\rangle_\Psi$ 在 $\Psi\mapsto\Psi+\delta\Psi$ 下严格不变。
 \end{enumerate}
 \end{theorem}
@@ -161,7 +161,7 @@ BV 双复形将临界集 Koszul--Tate 消解与轨道 Chevalley--Eilenberg 微�
 \section{瞬子、\texorpdfstring{$\theta$}{theta}-真空与单极子/涡旋拓扑孤子}\label{sec:ch16-instantons}
 % ----------------------------------------------------------------------------
 
-在四维欧氏空间 $\R^4$ 上，有限作用量 $S_{\mathrm{YM}}[A] = \frac{1}{2g^2}\int_{\R^4}\tr(F_{\mu\nu}F_{\mu\nu})\,\dd^4 x < \infty$ 要求无穷远 $S^3_\infty$ 上渐近纯规范 $A_\mu \to i U\partial_\mu U^{-1}$。映射 $U: S^3_\infty\to G$ 由 $\pi_3(G)\cong\Z$ 分类，其卷绕数等于\term{Pontryagin 指标}（卷五·第~16 章）：
+在四维欧氏空间 $\R^4$ 上，有限作用量 $S_{\mathrm{YM}}[A] = \frac{1}{2g^2}\int_{\R^4}\tr(F_{\mu\nu}F_{\mu\nu})\,\dd^4 x < \infty$ 要求无穷远 $S^3_\infty$ 上渐近纯规范 $A_\mu \to i U\partial_\mu U^{-1}$。映射 $U: S^3_\infty\to G$ 由 $\pi_3(G)\cong\Z$ 分类，其卷绕数等于\term{Pontryagin 指标}（卷五第~16 章）：
 \begin{equation}\label{eq:ch16-pontryagin}
   k \coloneqq \frac{1}{16\pi^2}\int_{\R^4}\tr(F_{\mu\nu}\widetilde{F}_{\mu\nu})\,\dd^4 x
     = \frac{1}{8\pi^2}\int_{\R^4}\tr(F\wedge F) \in \Z,
@@ -174,7 +174,7 @@ BV 双复形将临界集 Koszul--Tate 消解与轨道 Chevalley--Eilenberg 微�
   \begin{equation}\label{eq:ch16-inst-bound}
     S_{\mathrm{YM}}[A] \ge \frac{8\pi^2}{g^2}|k|,
   \end{equation}
-  等号当且仅当 $F_{\mu\nu} = \pm\widetilde{F}_{\mu\nu}$（回调卷五·第~15 章）时成立，且一切（反）自对偶解自动满足 $D_\mu F_{\mu\nu} = 0$。
+  等号当且仅当 $F_{\mu\nu} = \pm\widetilde{F}_{\mu\nu}$（回调卷五第~15 章）时成立，且一切（反）自对偶解自动满足 $D_\mu F_{\mu\nu} = 0$。
   \item \textbf{$\SU(2)$ BPST 单瞬子}：记自对偶 't Hooft 符号 $\eta^a_{ij}=\varepsilon_{aij}$、$\eta^a_{i4}=-\eta^a_{4i}=\delta_{ai}$，则 $k=1$ \term{BPST 瞬子}（BPST instanton）的显式正则解为
   \begin{equation}\label{eq:ch16-bpst}
     A_\mu(x) = \frac{2\eta^a_{\mu\nu}(x-x_0)_\nu}{(x-x_0)^2 + \rho^2}\,T^a,
@@ -243,7 +243,7 @@ BV 双复形将临界集 Koszul--Tate 消解与轨道 Chevalley--Eilenberg 微�
   \qquad
   \partial_\mu\langle j_5^\mu(x)\rangle = \frac{1}{8\pi^2}\tr(F_{\mu\nu}\widetilde{F}_{\mu\nu}),
 \end{equation}
-在紧致无边四维自旋流形上积分并结合 McKean--Singer 超迹（卷五·第~19 章）即得 Atiyah--Singer 指标定理 $n_+ - n_- = \Ind(i\cancel{D}) = \frac{1}{16\pi^2}\int_M\tr(F_{\mu\nu}\widetilde{F}_{\mu\nu})\,\dd^4 x = k$。微扰论中式~\eqref{eq:ch16-abj} 与单圈\term{Adler--Bell--Jackiw（ABJ）三角图} $\langle j_5^\mu j^\nu j^\rho\rangle$ 完全吻合，且由 Adler--Bardeen 定理免受高圈修正。
+在紧致无边四维自旋流形上积分并结合 McKean--Singer 超迹（卷五第~19 章）即得 Atiyah--Singer 指标定理 $n_+ - n_- = \Ind(i\cancel{D}) = \frac{1}{16\pi^2}\int_M\tr(F_{\mu\nu}\widetilde{F}_{\mu\nu})\,\dd^4 x = k$。微扰论中式~\eqref{eq:ch16-abj} 与单圈\term{Adler--Bell--Jackiw（ABJ）三角图} $\langle j_5^\mu j^\nu j^\rho\rangle$ 完全吻合，且由 Adler--Bardeen 定理免受高圈修正。
 \end{theorem}
 
 \begin{proof}
@@ -274,7 +274,7 @@ BV 双复形将临界集 Koszul--Tate 消解与轨道 Chevalley--Eilenberg 微�
 \end{theorem}
 
 \begin{proof}
-将 $\widehat{F} = (\dd+s)(A+c) - i(A+c)^2$ 按鬼数 $0,1,2$ 分解：零阶为 $\dd A - i A^2 = F$；一阶为 $s A + \dd c - i(Ac+cA) = s A - D c = 0$；二阶为 $s c - i c^2 = 0$，证毕 $\widehat{F} = F$。由 Chern--Weil 理论（卷五·第~16 章），$(\dd+s)\omega_{2n+1}(A+c) = P_{2n+2}(\widehat{F}) = \dd\omega_{2n+1}^0(A)$，逐阶对比鬼数即得 \eqref{eq:ch16-descent}。对无边流形 $M^{2n}$，由 $s\int_{M^{2n}}\omega_{2n}^1 = -\int_{M^{2n}}\dd\omega_{2n-1}^2 = 0$ 验证相容性条件。在 $2n=4$ 情形展开 $\omega_5^0(A) = \tr(A(\dd A)^2 - \frac{3i}{2}A^3\dd A - \frac{3}{5}A^5)$ 的一阶 BRST 变分即得 $\omega_4^1 = \tr\bigl(c\,\dd(A\dd A - \frac{i}{2}A^3)\bigr)$（模 $\dd$-恰当项），其领头三次项系数正比于 \eqref{eq:ch16-dabc}。
+将 $\widehat{F} = (\dd+s)(A+c) - i(A+c)^2$ 按鬼数 $0,1,2$ 分解：零阶为 $\dd A - i A^2 = F$；一阶为 $s A + \dd c - i(Ac+cA) = s A - D c = 0$；二阶为 $s c - i c^2 = 0$，证毕 $\widehat{F} = F$。由 Chern--Weil 理论（卷五第~16 章），$(\dd+s)\omega_{2n+1}(A+c) = P_{2n+2}(\widehat{F}) = \dd\omega_{2n+1}^0(A)$，逐阶对比鬼数即得 \eqref{eq:ch16-descent}。对无边流形 $M^{2n}$，由 $s\int_{M^{2n}}\omega_{2n}^1 = -\int_{M^{2n}}\dd\omega_{2n-1}^2 = 0$ 验证相容性条件。在 $2n=4$ 情形展开 $\omega_5^0(A) = \tr(A(\dd A)^2 - \frac{3i}{2}A^3\dd A - \frac{3}{5}A^5)$ 的一阶 BRST 变分即得 $\omega_4^1 = \tr\bigl(c\,\dd(A\dd A - \frac{i}{2}A^3)\bigr)$（模 $\dd$-恰当项），其领头三次项系数正比于 \eqref{eq:ch16-dabc}。
 \end{proof}
 
 四维下降方程构成如下 $(\dd, s)$ 阶梯双复形：
@@ -499,7 +499,7 @@ assert sum(d3 * d2 * y for d3, d2, t3, t2, y in sm) == 0
   & \text{手征反常与指标}
 \end{tikzcd}
 \]
-跨卷坐标：(1) 第~\ref{sec:ch16-brst} 节 Chevalley--Eilenberg 复形衔接卷四·第~6、13 章李代数上同调；(2) 第~\ref{sec:ch16-instantons}--\ref{sec:ch16-anomalies} 节自对偶曲率、Pontryagin 指标与热核超迹延续卷五·第~15--16、19 章主丛、Chern--Weil 与 Atiyah--Singer 指标定理；(3) 第~\ref{sec:ch16-lattice} 节反射正性与公理化重构呼应第~12--13 章，而超对称定域化与 Chern--Simons 拓扑场论将在第~17--18 章深入展开。
+跨卷坐标：(1) 第~\ref{sec:ch16-brst} 节 Chevalley--Eilenberg 复形衔接卷四第~6、13 章李代数上同调；(2) 第~\ref{sec:ch16-instantons}--\ref{sec:ch16-anomalies} 节自对偶曲率、Pontryagin 指标与热核超迹延续卷五第~15--16、19 章主丛、Chern--Weil 与 Atiyah--Singer 指标定理；(3) 第~\ref{sec:ch16-lattice} 节反射正性与公理化重构呼应第~12--13 章，而超对称定域化与 Chern--Simons 拓扑场论将在第~17--18 章深入展开。
 \end{masterbox}
 
 \begin{exercises}

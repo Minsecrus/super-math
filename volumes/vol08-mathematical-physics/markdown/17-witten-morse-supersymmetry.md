@@ -1,7 +1,7 @@
 # 第 17 章 超对称量子力学与 Witten–Morse 理论
 
 > [!TIP] 把外微分的半经典共轭形变视为超对称哈密顿量，以量子隧穿与局域化直接读出流形拓扑
-> 本章系统构建超对称量子力学与微分拓扑之间的桥梁，衔接卷五·第 17、19 章的 Morse 理论、Hodge 理论与 Atiyah–Singer 指标定理，以及卷五·第 8 章的辛几何，全文沿四条主线推进：
+> 本章系统构建超对称量子力学与微分拓扑之间的桥梁，衔接卷五第 17、19 章的 Morse 理论、Hodge 理论与 Atiyah–Singer 指标定理，以及卷五第 8 章的辛几何，全文沿四条主线推进：
 >
 > 1. 在 ${\mathbb{Z}}_2$-分次 Hilbert 空间上建立超对称量子力学代数、玻色–费米能级配对与抽象 Hodge 分解，证明 Witten 指标 $\operatorname{Tr}\bigl((-1)^F e^{-\beta H}\bigr)$ 的 $\beta$-无关性与形变不变性；
 > 2. 构造 de Rham 复形的指数共轭形变 $\mathrm{d}_t = e^{-tf}\mathrm{d} e^{tf}$ 与 Witten 拉普拉斯算子 $\Delta_t = \Delta + t^2\abs{\mathrm{d} f}^2 + t L_f$，借助临界点谐振子模型与 IMS 局域化公式严格证明半经典谱隙分离以及弱、强 Morse 不等式；
@@ -84,7 +84,7 @@ $$
 当系统受到连续形变时，由定理 17.2(2)，任何离开或进入零能的态必以“一玻色 + 一费米”配对发生，故两扇区零能维数之差构成拓扑不变量。
 
 > [!IMPORTANT] 定理 17.3（Witten 指标、$\beta$-无关性与形变不变性）
-> 设超对称量子力学系统 $({\mathcal{H}}, (-1)^F, Q, H)$ 满足对一切 $\beta > 0$，热算子 $e^{-\beta H}$ 均为迹类（从而 $H$ 具有离散有限重谱 $0 \le \lambda_0 \le \lambda_1 \le \cdots \to +\infty$）。定义**Witten 指标**（Witten index）为热算子的**超迹**（supertrace，见卷一·第 13 章）：
+> 设超对称量子力学系统 $({\mathcal{H}}, (-1)^F, Q, H)$ 满足对一切 $\beta > 0$，热算子 $e^{-\beta H}$ 均为迹类（从而 $H$ 具有离散有限重谱 $0 \le \lambda_0 \le \lambda_1 \le \cdots \to +\infty$）。定义**Witten 指标**（Witten index）为热算子的**超迹**（supertrace，见卷一第 13 章）：
 >
 > $$
 > \operatorname{Ind}_W(H) \coloneqq \operatorname{Str}\bigl(e^{-\beta H}\bigr)
@@ -113,7 +113,7 @@ $$
   + \sum_{\lambda > 0} e^{-\beta\lambda}\bigl(\dim{\mathcal{H}}_+(\lambda) - \dim{\mathcal{H}}_-(\lambda)\bigr).
 $$
 
-每个正能项均因酉同构 $U_\lambda$ 严格抵消，仅余零能差值；结合 $\ker H_\pm = \ker Q_1^\pm$ 得 (17.7)（与卷五·第 19 章 McKean–Singer 热核公式在抽象层面上完全同构）。
+每个正能项均因酉同构 $U_\lambda$ 严格抵消，仅余零能差值；结合 $\ker H_\pm = \ker Q_1^\pm$ 得 (17.7)（与卷五第 19 章 McKean–Singer 热核公式在抽象层面上完全同构）。
 
 (2) 固定 $s_0 \in [0, 1]$，取 $c > 0$ 使 $c \notin \operatorname{Spec}(H_{s_0})$。由预解式范数连续性，存在邻域 $I \ni s_0$ 使 $c \notin \operatorname{Spec}(H_s)$（$\forall s \in I$）。绕逆时针圆周 $\Gamma_c = \{\abs{z} = c\}$ 定义有限秩 Riesz 谱投影 $P_s \coloneqq \frac{1}{2\pi i}\oint_{\Gamma_c}(z - H_s)^{-1}\,\mathrm{d} z$，其像为 $H_s$ 在 $[0, c)$ 上的低能特征空间。因 $[(-1)^F, P_s] = 0$ 且 $(0, c)$ 内全部正能级玻色–费米成对相消，有 $\operatorname{Ind}_W(H_s) = \operatorname{Tr}((-1)^F P_s)$。由 $s \mapsto P_s$ 范数连续且有限秩，该整数函数在 $I$ 上局部常值，从而在连通区间 $[0, 1]$ 上全局常值。
 
@@ -159,7 +159,7 @@ $$
 >         = \sum_{i,j=1}^n (\nabla^2 f)(e_i, e_j)\,(2 a_i^* a_j - \delta_{ij}). \tag{17.10}
 > $$
 
-**证明.** (1) 由 $\mathrm{d}_t(T_t\omega) = e^{-tf}\mathrm{d}(e^{tf}e^{-tf}\omega) = T_t(\mathrm{d}\omega)$ 及光滑逆 $T_{-t}$，知 $T_t$ 为上链同构。由 (17.9)（下证）可见 $\Delta_t - \Delta$ 为零阶算子，故 $\Delta_t$ 与 $\Delta$ 主象征相同，均为紧流形上的二阶自伴椭圆算子（具有紧预解式与有限重离散谱，见卷五·第 19 章）。再由定理 17.2(3) 立得 $\ker\Delta_t^{(k)} \cong H_{\mathrm{dR}}^k(M; {\mathbb{R}})$（详见习题 17.3）。
+**证明.** (1) 由 $\mathrm{d}_t(T_t\omega) = e^{-tf}\mathrm{d}(e^{tf}e^{-tf}\omega) = T_t(\mathrm{d}\omega)$ 及光滑逆 $T_{-t}$，知 $T_t$ 为上链同构。由 (17.9)（下证）可见 $\Delta_t - \Delta$ 为零阶算子，故 $\Delta_t$ 与 $\Delta$ 主象征相同，均为紧流形上的二阶自伴椭圆算子（具有紧预解式与有限重离散谱，见卷五第 19 章）。再由定理 17.2(3) 立得 $\ker\Delta_t^{(k)} \cong H_{\mathrm{dR}}^k(M; {\mathbb{R}})$（详见习题 17.3）。
 
 (2) 展开 $\Delta_t = \mathrm{d}_t\mathrm{d}_t^* + \mathrm{d}_t^*\mathrm{d}_t$ 得 $\Delta_t = \Delta + t^2(\mathrm{d} f\wedge\iota_{\nabla f} + \iota_{\nabla f}(\mathrm{d} f\wedge)) + t L_f$。由内乘分次 Leibniz 律，$\{\mathrm{d} f\wedge, \iota_{\nabla f}\} = \iota_{\nabla f}\mathrm{d} f = \abs{\mathrm{d} f}_g^2$。为算 $L_f$，任取 $x_0 \in M$ 及测地法坐标下的平行规范正交标架 $\{e_i\}$（使 $\nabla_{e_i}e_j(x_0) = 0$）。算子 $a_i^* = e^i\wedge, a_i = \iota_{e_i}$ 满足典范反对易关系 $\{a_i^*, a_j\} = \delta_{ij}$、$\{a_i, a_j\} = \{a_i^*, a_j^*\} = 0$；在 $x_0$ 处 $\mathrm{d} = \sum_i a_i^*\nabla_{e_i}$、$\mathrm{d}^* = -\sum_i a_i\nabla_{e_i}$，且 $\iota_{\nabla f} = \sum_j (e_j f)a_j$、$\mathrm{d} f\wedge = \sum_j (e_j f)a_j^*$。逐项计算两反交换子：
 
@@ -235,7 +235,7 @@ $$
 >
 >   特别地，成立**弱 Morse 不等式**（weak Morse inequalities）$m_k \ge b_k$；若 $m_{k-1} = m_{k+1} = 0$（隙间条件），则 $b_k = m_k$。
 
-**证明.** (1) 因 $b_k$ 不依赖度量，按 Morse 引理（卷五·第 17 章）在各 $p \in \operatorname{Crit}(f)$ 处取互不相交坐标球 $B_{2\varepsilon}(p)$，使 $f(x) = f(p) - \frac{1}{2}\sum_{i=1}^{\mu(p)} x_i^2 + \frac{1}{2}\sum_{j=\mu(p)+1}^n x_j^2$，借单位分解构造在各 $B_{2\varepsilon}(p)$ 上为欧氏度量的度量 $g$（于是 $\Delta_t|_{B_{2\varepsilon}(p)}$ 与引理 17.7 中 $\abs{\lambda_i}=1$ 的 $H_{t,p}$ 重合）。取二次单位分解 $J_0^2 + \sum_{p} J_p^2 \equiv 1$，使 $\operatorname{supp}(J_p) \subset B_{2\varepsilon}(p)$、$J_p|_{B_\varepsilon(p)} \equiv 1$ 且 $\operatorname{supp}(J_0) \subset M \setminus \bigcup_p B_\varepsilon(p)$。
+**证明.** (1) 因 $b_k$ 不依赖度量，按 Morse 引理（卷五第 17 章）在各 $p \in \operatorname{Crit}(f)$ 处取互不相交坐标球 $B_{2\varepsilon}(p)$，使 $f(x) = f(p) - \frac{1}{2}\sum_{i=1}^{\mu(p)} x_i^2 + \frac{1}{2}\sum_{j=\mu(p)+1}^n x_j^2$，借单位分解构造在各 $B_{2\varepsilon}(p)$ 上为欧氏度量的度量 $g$（于是 $\Delta_t|_{B_{2\varepsilon}(p)}$ 与引理 17.7 中 $\abs{\lambda_i}=1$ 的 $H_{t,p}$ 重合）。取二次单位分解 $J_0^2 + \sum_{p} J_p^2 \equiv 1$，使 $\operatorname{supp}(J_p) \subset B_{2\varepsilon}(p)$、$J_p|_{B_\varepsilon(p)} \equiv 1$ 且 $\operatorname{supp}(J_0) \subset M \setminus \bigcup_p B_\varepsilon(p)$。
 
 *上界（前 $m_k$ 个特征值指数小）*：对每个 $p \in \operatorname{Crit}_k(f)$，置截断试探态 $\phi_{t,p} \coloneqq J_p\psi_{t,p} / \norm{J_p\psi_{t,p}}_{L^2}$，它们两两正交且支集互不相交。因 $D_t\psi_{t,p} = 0$ 且 $\mathrm{d} J_p$ 支于圆环 $\varepsilon \le \abs{x} \le 2\varepsilon$（其上 $\abs{\psi_{t,p}}^2 \le (t/\pi)^{n/2}e^{-t\varepsilon^2}$），有
 
@@ -413,7 +413,7 @@ $$
 
 对所有 $p \in F$ 求和即证 (17.23)。 $\blacksquare$
 
-若不动点集 $F = \bigsqcup_i F_i$ 含高维子流形，同样的法丛高斯积分把分母推广为等变 Euler 类 $e_{S^1}(\nu_{F_i})$，得 $\int_M \alpha = \sum_i \int_{F_i} \iota_{F_i}^*\alpha / e_{S^1}(\nu_{F_i})$。将定理 17.16 应用于哈密顿圆作用（卷五·第 8 章），即得著名的驻相精确性定理。
+若不动点集 $F = \bigsqcup_i F_i$ 含高维子流形，同样的法丛高斯积分把分母推广为等变 Euler 类 $e_{S^1}(\nu_{F_i})$，得 $\int_M \alpha = \sum_i \int_{F_i} \iota_{F_i}^*\alpha / e_{S^1}(\nu_{F_i})$。将定理 17.16 应用于哈密顿圆作用（卷五第 8 章），即得著名的驻相精确性定理。
 
 > [!IMPORTANT] 推论 17.17（Duistermaat–Heckman 驻相精确性公式）
 > 设 $(M^{2m}, \omega)$ 为紧致辛流形，带哈密顿 $S^1$-作用（生成向量场 $X$，孤立不动点集 $F$）及动量映射 $H \in C^\infty(M, {\mathbb{R}})$（满足 $\iota_X\omega = \mathrm{d} H$）。则：
@@ -447,7 +447,7 @@ $$
 
 **证明.** 记 (17.25) 指数为 $S_t$，构作奇导子 $\delta \coloneqq \nabla^E + it\sum_{a=1}^{2r} s_a \frac{\partial}{\partial\chi^a}$。由 Bianchi 恒等式 $\nabla^E R^E = 0$、$(\nabla^E)^2 s = R^E s$ 及反对称性 $R^E_{ac} = -R^E_{ca}$（使 $\sum_{a,c} s_a R^E_{ac}\chi^c = -\langle R^E s, \chi\rangle$），立验 $\delta(S_t) = 0$，从而 $\mathrm{d} U_t(s) = (2\pi)^{-r}\int^B \delta(e^{S_t})\,\mathrm{d}\chi = 0$。同理 $\frac{\mathrm{d}}{\mathrm{d} t}e^{S_t} = \delta(i\langle s, \chi\rangle e^{S_t})$ 表明 $\frac{\mathrm{d}}{\mathrm{d} t}U_t(s)$ 恰当，故 $\int_M U_t(s)$ 与 $t$ 无关。当 $t = 0$ 时，$\int^B e^{\frac{1}{2}\chi^T R^E\chi}\,\mathrm{d}\chi = \operatorname{Pf}(R^E)$ 给出 $e(E, \nabla^E)$。当 $t \to +\infty$ 时，积分局域化于 $s(p) = 0$ 附近线性化 $s(x) = Ax + O(\abs{x}^2)$：Grassmann 积分从 $\frac{1}{(2r)!}(it\langle A\mathrm{d} x, \chi\rangle)^{2r}$ 提取 $+t^{2r}\det A\,\mathrm{d}^{2r}x$，乘以高斯积分 $(2\pi/t^2)^r\abs{\det A}^{-1}$ 与 $(2\pi)^{-r}$ 恰得 $\operatorname{sgn}\det A$；对 $s = \nabla f$ 则为 $(-1)^{\mu(p)}$。 $\blacksquare$
 
-从形式路径积分看，一维 $\mathcal{N}=1$ 超对称非线性 $\sigma$-模型的 Witten 指标 $\operatorname{Tr}\bigl((-1)^F e^{-\beta H}\bigr)$ 对应于在自由环路空间 $LM \coloneqq C^\infty(S^1, M)$ 上对周期玻色与费米路径积分：环路旋转 $S^1 \curvearrowright LM$ 由速度向量场 $\dot{x}$ 生成，不动点集恰为常值环路 $M \subset LM$，超荷化为等变外微分 $Q = \mathrm{d} - \iota_{\dot{x}}$。将 Duistermaat–Heckman 局域化形式推广至 $LM$，无限维法丛正则化 Pfaffian 比率把 $\mathcal{N}=1$ 超对称指标局域化为 $M$ 上的曲率示性类积分，分别重现 Gauss–Bonnet–Chern 公式与旋量 Dirac 算子的 $\widehat{A}$-亏格（卷五·第 19 章 Atiyah–Singer 指标定理）。
+从形式路径积分看，一维 $\mathcal{N}=1$ 超对称非线性 $\sigma$-模型的 Witten 指标 $\operatorname{Tr}\bigl((-1)^F e^{-\beta H}\bigr)$ 对应于在自由环路空间 $LM \coloneqq C^\infty(S^1, M)$ 上对周期玻色与费米路径积分：环路旋转 $S^1 \curvearrowright LM$ 由速度向量场 $\dot{x}$ 生成，不动点集恰为常值环路 $M \subset LM$，超荷化为等变外微分 $Q = \mathrm{d} - \iota_{\dot{x}}$。将 Duistermaat–Heckman 局域化形式推广至 $LM$，无限维法丛正则化 Pfaffian 比率把 $\mathcal{N}=1$ 超对称指标局域化为 $M$ 上的曲率示性类积分，分别重现 Gauss–Bonnet–Chern 公式与旋量 Dirac 算子的 $\widehat{A}$-亏格（卷五第 19 章 Atiyah–Singer 指标定理）。
 
 ### Witten 拉普拉斯算子的谱隙分离与瞬子隧穿数值验证
 
@@ -528,7 +528,7 @@ print("T2 gaps:", [round(v, 4) for v in gaps_t2], "ratio@t=6:", round(ratios[-1]
 >
 > ![矢量示意图](./figures/tikz-b62fd531b4.svg)
 >
-> 跨卷与本卷衔接：(1) 超迹与 ${\mathbb{Z}}_2$-分次代数承接卷一·第 13 章；(2) Witten 形变与 Mathai–Quillen 形式把卷五·第 17 章 Morse 理论与卷五·第 19 章 Hodge–Atiyah–Singer 指标定理统一于同一超对称框架；(3) Duistermaat–Heckman 公式深化了卷五·第 8 章辛动量映射的全局几何；(4) 幂零超荷 $Q^2 = 0$ 的上同调筛选机制直接呼应第 16 章规范场论的 BRST 上同调，而等变局域化与超对称基态环结构将成为第 18–19 章拓扑场论、Gromov–Witten 不变量与镜像对称的核心计算引擎。
+> 跨卷与本卷衔接：(1) 超迹与 ${\mathbb{Z}}_2$-分次代数承接卷一第 13 章；(2) Witten 形变与 Mathai–Quillen 形式把卷五第 17 章 Morse 理论与卷五第 19 章 Hodge–Atiyah–Singer 指标定理统一于同一超对称框架；(3) Duistermaat–Heckman 公式深化了卷五第 8 章辛动量映射的全局几何；(4) 幂零超荷 $Q^2 = 0$ 的上同调筛选机制直接呼应第 16 章规范场论的 BRST 上同调，而等变局域化与超对称基态环结构将成为第 18–19 章拓扑场论、Gromov–Witten 不变量与镜像对称的核心计算引擎。
 
 ## 本章习题
 

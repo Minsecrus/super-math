@@ -4,7 +4,7 @@
 \chapter{量子散射理论：波算子、S-矩阵与半经典渐近}\label{ch:8}
 
 \begin{intuition}[以自由动力学与相互作用演化的渐近比较刻画散射截面、共振与半经典极限]
-第~7 章在 Hilbert 空间无界自伴算子框架下确立了量子哈密顿量的自伴性与本质谱结构。在粒子从无穷远入射、经局域势场相互作用后再逃逸至无穷远的散射过程中，核心数学问题是将相互作用酉群 $e^{-itH}$ 与自由酉群 $e^{-itH_0}$ 作大时间渐近比较。这一研究沿三条主线展开：(1) 时变散射理论借 M\o ller 波算子 $\Omega_\pm$ 建立相互作用连续谱与自由动力学的酉等价，通过 RAGE 定理把点谱与连续谱刻画为束缚态与逃逸态，并依托 Cook 判准（及长程库仑势的 Dollard 修正）、Kato--Birman 迹类微扰、Enss 几何相空间分离、Mourre 正交换子估计与多通道 $N$-体分解确立渐近完备性；(2) 定态散射理论将散射算子 $S = \Omega_+^*\Omega_-$ 约化为能量壳上的 $S$-矩阵，通过 Lippmann--Schwinger 积分方程、Born 近似、光学定理与中心势分波 Jost 函数解析延拓，将复极点处的 Breit--Wigner 散射共振（衔接卷三·第~21 章）与零能相移计数束缚态的 Levinson 定理统一起来；(3) 在半经典极限 $\hbar \to 0$ 下，Weyl 量子化与 Egorov 定理（衔接卷三·第~18 章）把量子 Heisenberg 演化还原为经典 Hamilton 流，Weyl 谱计数律、Bohr--Sommerfeld--Maslov 量子化、Gutzwiller 周期轨道迹公式与量子遍历性定理（衔接卷六·第~11、13 章双曲曲面谱论）共同刻画可积与混沌经典动力学在高频量子特征态上的精细印记。
+第~7 章在 Hilbert 空间无界自伴算子框架下确立了量子哈密顿量的自伴性与本质谱结构。在粒子从无穷远入射、经局域势场相互作用后再逃逸至无穷远的散射过程中，核心数学问题是将相互作用酉群 $e^{-itH}$ 与自由酉群 $e^{-itH_0}$ 作大时间渐近比较。这一研究沿三条主线展开：(1) 时变散射理论借 M\o ller 波算子 $\Omega_\pm$ 建立相互作用连续谱与自由动力学的酉等价，通过 RAGE 定理把点谱与连续谱刻画为束缚态与逃逸态，并依托 Cook 判准（及长程库仑势的 Dollard 修正）、Kato--Birman 迹类微扰、Enss 几何相空间分离、Mourre 正交换子估计与多通道 $N$-体分解确立渐近完备性；(2) 定态散射理论将散射算子 $S = \Omega_+^*\Omega_-$ 约化为能量壳上的 $S$-矩阵，通过 Lippmann--Schwinger 积分方程、Born 近似、光学定理与中心势分波 Jost 函数解析延拓，将复极点处的 Breit--Wigner 散射共振（衔接卷三第~21 章）与零能相移计数束缚态的 Levinson 定理统一起来；(3) 在半经典极限 $\hbar \to 0$ 下，Weyl 量子化与 Egorov 定理（衔接卷三第~18 章）把量子 Heisenberg 演化还原为经典 Hamilton 流，Weyl 谱计数律、Bohr--Sommerfeld--Maslov 量子化、Gutzwiller 周期轨道迹公式与量子遍历性定理（衔接卷六第~11、13 章双曲曲面谱论）共同刻画可积与混沌经典动力学在高频量子特征态上的精细印记。
 \end{intuition}
 
 % ----------------------------------------------------------------------------
@@ -34,7 +34,7 @@
 \end{enumerate}
 \end{definition}
 
-由酉群性质，等式 $\psi = \Omega_\pm\psi_\pm$ 等价于 $\lim_{t\to\pm\infty}\|e^{-itH}\psi - e^{-itH_0}\psi_\pm\| = 0$，即初态 $\psi$ 在遥远过去（$t\to-\infty$，对应 $\Omega_-$）或遥远未来（$t\to+\infty$，对应 $\Omega_+$）渐近逼近自由演化态。物理文献亦常采用相反下标约定 $\widetilde{\Omega}_\pm \coloneqq \operatorname*{s-lim}_{t\to\mp\infty} e^{itH}e^{-itH_0}P_{\mathrm{ac}}(H_0)$（即 $\widetilde{\Omega}_\pm = \Omega_\mp$）；本章采用式~\eqref{eq:ch8-waveop} 与卷三·第~21 章保持一致，使从入射态到出射态的散射算子直接写作 $S = \Omega_+^*\Omega_-$。
+由酉群性质，等式 $\psi = \Omega_\pm\psi_\pm$ 等价于 $\lim_{t\to\pm\infty}\|e^{-itH}\psi - e^{-itH_0}\psi_\pm\| = 0$，即初态 $\psi$ 在遥远过去（$t\to-\infty$，对应 $\Omega_-$）或遥远未来（$t\to+\infty$，对应 $\Omega_+$）渐近逼近自由演化态。物理文献亦常采用相反下标约定 $\widetilde{\Omega}_\pm \coloneqq \operatorname*{s-lim}_{t\to\mp\infty} e^{itH}e^{-itH_0}P_{\mathrm{ac}}(H_0)$（即 $\widetilde{\Omega}_\pm = \Omega_\mp$）；本章采用式~\eqref{eq:ch8-waveop} 与卷三第~21 章保持一致，使从入射态到出射态的散射算子直接写作 $S = \Omega_+^*\Omega_-$。
 
 在讨论特定势函数的波算子之前，需先从纯谱论角度阐明“束缚态”与“逃逸态”的动力学对应，这就是 Ruelle--Amrein--Georgescu--Enss 定理。
 
@@ -118,7 +118,7 @@
 \end{theorem}
 
 \begin{proof}[Enss 几何法核心证明]
-(1) 为 Kato--Rosenblum 定理经不变性原理移至预解式的标准推论（其紧附的 Birman--Krein 谱移公式亦见卷三·第~21 章）。下面完整勾勒 (2) 的 Enss 几何相空间分离证明。
+(1) 为 Kato--Rosenblum 定理经不变性原理移至预解式的标准推论（其紧附的 Birman--Krein 谱移公式亦见卷三第~21 章）。下面完整勾勒 (2) 的 Enss 几何相空间分离证明。
 
 \textbf{第一步：伸缩生成元与入射/出射分解。}引入伸缩酉群 $(U(s)\psi)(x) \coloneqq e^{-ds/2}\psi(e^{-s}x)$ 的自伴生成元 $D \coloneqq \frac{1}{2}(x\cdot p + p\cdot x)$（$p = -i\nabla$），它在自由演化下控制半径平方变化率：$\frac{\dd}{\dd t}\langle\psi(t), |x|^2\psi(t)\rangle = 4\langle\psi(t), D\psi(t)\rangle$。借极坐标下的酉 Mellin 变换 $(\mathcal{M}\psi)(\lambda,\omega) \coloneqq (2\pi)^{-1/2}\int_0^\infty r^{-i\lambda + d/2 - 1}\psi(r\omega)\,\dd r$，算子 $D$ 对角化为乘子 $\lambda$，故 $\sigma(D)=\sigma_{\mathrm{ac}}(D)=\R$。定义出射与入射投影 $P_+ \coloneqq P_D((0,\infty))$、$P_- \coloneqq P_D((-\infty,0))$，满足 $P_+ + P_- = I$。
 
@@ -246,7 +246,7 @@ Jost 函数在复波数平面上的零点完整编码了束缚态、散射共振
 在定义~\ref{def:ch8-jost} 的 Bargmann 条件下（且 $\int_0^\infty r^2|V(r)|\,\dd r < \infty$ 保证零能正则性）：
 \begin{enumerate}[leftmargin=1.8em]
   \item \textbf{物理上半平面与束缚态}：$f_\ell(k)$ 在 $\C_+ \coloneqq \{\operatorname{Im} k > 0\}$ 全纯、连续延拓至 $\overline{\C_+}$，且 $|k|\to\infty$（$\operatorname{Im} k \ge 0$）时 $f_\ell(k) \to 1$。其在 $\C_+$ 内的零点恰为有限个正虚轴单零点 $k_j = i\kappa_j$（$\kappa_j > 0,\,j=1,\dots,n_\ell$），与 $\ell$ 通道离散束缚态特征值 $E_j = -\kappa_j^2$ 一一对应。
-  \item \textbf{非物理下半平面与 Breit--Wigner 共振}：若 $V$ 紧支或指数衰减 $|V(r)|\le C e^{-\alpha r}$，则 $f_\ell(k)$ 全纯延拓至下半平面（$\C$ 或 $\operatorname{Im} k > -\alpha/2$），$S_\ell(k) = f_\ell(-k)/f_\ell(k)$ 在 $\operatorname{Im} k < 0$ 的极点（$f_\ell(k_0)=0$）恰对应卷三·第~21 章的散射共振。若极点 $k_0 = k_r - i\gamma$（$k_r>0,\,\gamma>0$ 很小）紧邻实轴，则复能量 $E_0 = k_0^2 \eqqcolon E_r - i\Gamma/2$（$\Gamma \approx 4k_r\gamma$）附近具\term{Breit--Wigner 形式}：
+  \item \textbf{非物理下半平面与 Breit--Wigner 共振}：若 $V$ 紧支或指数衰减 $|V(r)|\le C e^{-\alpha r}$，则 $f_\ell(k)$ 全纯延拓至下半平面（$\C$ 或 $\operatorname{Im} k > -\alpha/2$），$S_\ell(k) = f_\ell(-k)/f_\ell(k)$ 在 $\operatorname{Im} k < 0$ 的极点（$f_\ell(k_0)=0$）恰对应卷三第~21 章的散射共振。若极点 $k_0 = k_r - i\gamma$（$k_r>0,\,\gamma>0$ 很小）紧邻实轴，则复能量 $E_0 = k_0^2 \eqqcolon E_r - i\Gamma/2$（$\Gamma \approx 4k_r\gamma$）附近具\term{Breit--Wigner 形式}：
   \begin{equation}\label{eq:ch8-bw}
     S_\ell(E) \approx e^{2i\delta_{\mathrm{bg}}}\,\frac{E - E_r - i\Gamma/2}{E - E_r + i\Gamma/2}, \qquad
     \sigma_\ell^{\mathrm{res}}(E) \approx \frac{4\pi(2\ell+1)}{k^2}\frac{(\Gamma/2)^2}{(E - E_r)^2 + (\Gamma/2)^2}.
@@ -293,13 +293,13 @@ Jost 函数在复波数平面上的零点完整编码了束缚态、散射共振
 现在显式恢复普朗克常数 $\hbar > 0$，考察半经典极限 $\hbar \to 0$ 下量子算子 $H_\hbar \coloneqq -\hbar^2\Delta + V(x)$（或紧黎曼流形 $(M, g)$ 上的半经典 Laplacian $-\hbar^2\Delta_g$）的动力学、特征值渐近与高频特征函数分布。
 
 \begin{definition}[半经典 Weyl 量子化与 Moyal 复合]\label{def:ch8-weyl-quant}
-承接卷三·第~18 章记号，设经典相空间符号 $a \in S(1)$（在 $\R^{2d}$ 上所有阶导数一致有界）。定义其\term{半经典 Weyl 量子化}（semiclassical Weyl quantization）算子 $\mathrm{Op}_\hbar^{\mathrm{W}}(a) : \Sch(\R^d) \to \Sch(\R^d)$ 为
+承接卷三第~18 章记号，设经典相空间符号 $a \in S(1)$（在 $\R^{2d}$ 上所有阶导数一致有界）。定义其\term{半经典 Weyl 量子化}（semiclassical Weyl quantization）算子 $\mathrm{Op}_\hbar^{\mathrm{W}}(a) : \Sch(\R^d) \to \Sch(\R^d)$ 为
 \begin{equation}\label{eq:ch8-weyl}
   \bigl(\mathrm{Op}_\hbar^{\mathrm{W}}(a) u\bigr)(x)
   \coloneqq \frac{1}{(2\pi\hbar)^d}\int_{\R^{2d}}
   e^{\frac{i}{\hbar}(x-y)\cdot\xi}\,a\!\left(\frac{x+y}{2}, \xi\right) u(y)\,\dd y\,\dd\xi.
 \end{equation}
-实值符号给出形式自伴算子，由 Calder\'on--Vaillancourt 定理（卷三·第~18 章）满足 $\|\mathrm{Op}_\hbar^{\mathrm{W}}(a)\|_{L^2\to L^2} \le C\sum_{|\alpha|\le M_d}\|\partial^\alpha a\|_\infty$。Weyl 复合 $\mathrm{Op}_\hbar^{\mathrm{W}}(a)\mathrm{Op}_\hbar^{\mathrm{W}}(b) = \mathrm{Op}_\hbar^{\mathrm{W}}(a\sharp_\hbar b)$ 的对称性消去交换子的 $O(\hbar)$ 次主项，使标准 Poisson 括号 $\{a,b\} \coloneqq \nabla_x a\cdot\nabla_\xi b - \nabla_\xi a\cdot\nabla_x b$ 满足高阶对应：
+实值符号给出形式自伴算子，由 Calder\'on--Vaillancourt 定理（卷三第~18 章）满足 $\|\mathrm{Op}_\hbar^{\mathrm{W}}(a)\|_{L^2\to L^2} \le C\sum_{|\alpha|\le M_d}\|\partial^\alpha a\|_\infty$。Weyl 复合 $\mathrm{Op}_\hbar^{\mathrm{W}}(a)\mathrm{Op}_\hbar^{\mathrm{W}}(b) = \mathrm{Op}_\hbar^{\mathrm{W}}(a\sharp_\hbar b)$ 的对称性消去交换子的 $O(\hbar)$ 次主项，使标准 Poisson 括号 $\{a,b\} \coloneqq \nabla_x a\cdot\nabla_\xi b - \nabla_\xi a\cdot\nabla_x b$ 满足高阶对应：
 \begin{equation}\label{eq:ch8-comm}
   \frac{1}{i\hbar}\bigl[\mathrm{Op}_\hbar^{\mathrm{W}}(a),\, \mathrm{Op}_\hbar^{\mathrm{W}}(b)\bigr]
   = \mathrm{Op}_\hbar^{\mathrm{W}}\bigl(\{a, b\}\bigr) + O_{L^2\to L^2}(\hbar^2).
@@ -369,7 +369,7 @@ Jost 函数在复波数平面上的零点完整编码了束缚态、散射共振
   \left|\det\!\Bigl(-\frac{\partial^2 R}{\partial x\partial y}\Bigr)\right|^{1/2}
   \exp\!\left(\frac{i}{\hbar} R(x,y;t) - i\frac{\pi}{2}\mu\right),
 \]
-其中 $R(x,y;t) \coloneqq \int_0^t L(q,\dot{q})\,\dd s$ 为 Hamilton 主函数。先对空间变量 $x$ 作驻相积分：驻相条件 $(\partial_x R + \partial_y R)|_{y=x} = p_{\mathrm{fin}} - p_{\mathrm{ini}} = 0$ 挑选出初末位置与动量均重合的\textbf{周期轨道}；再对时间 $t$ 作驻相积分，条件 $E + \partial_t R = E - H = 0$ 经 Legendre 变换将作用量转为约化作用量 $S(E) = R + Et$，并将沿轨线积分的周期因子 $T_\gamma$ 与横向 $2(d-1)$ 维高斯 Hessian 行列式合并为稳定性因子 $|\det(M_\gamma^r - I)|^{-1/2}$。$t=0$ 零长轨道贡献 Weyl 项 $\bar{d}(E)$，$t=\pm r T_\gamma$ 成对驻相点合成余弦项，即得式~\eqref{eq:ch8-gutzwiller}。当 $(M, g)$ 为常负曲率 $-1$ 紧双曲曲面时，周期轨道与素闭测地线一一对应且半经典余项精确抵消，式~\eqref{eq:ch8-gutzwiller} 升华为严格无误差的\textbf{Selberg 迹公式}（卷六·第~13 章）。
+其中 $R(x,y;t) \coloneqq \int_0^t L(q,\dot{q})\,\dd s$ 为 Hamilton 主函数。先对空间变量 $x$ 作驻相积分：驻相条件 $(\partial_x R + \partial_y R)|_{y=x} = p_{\mathrm{fin}} - p_{\mathrm{ini}} = 0$ 挑选出初末位置与动量均重合的\textbf{周期轨道}；再对时间 $t$ 作驻相积分，条件 $E + \partial_t R = E - H = 0$ 经 Legendre 变换将作用量转为约化作用量 $S(E) = R + Et$，并将沿轨线积分的周期因子 $T_\gamma$ 与横向 $2(d-1)$ 维高斯 Hessian 行列式合并为稳定性因子 $|\det(M_\gamma^r - I)|^{-1/2}$。$t=0$ 零长轨道贡献 Weyl 项 $\bar{d}(E)$，$t=\pm r T_\gamma$ 成对驻相点合成余弦项，即得式~\eqref{eq:ch8-gutzwiller}。当 $(M, g)$ 为常负曲率 $-1$ 紧双曲曲面时，周期轨道与素闭测地线一一对应且半经典余项精确抵消，式~\eqref{eq:ch8-gutzwiller} 升华为严格无误差的\textbf{Selberg 迹公式}（卷六第~13 章）。
 \end{proof}
 
 若经典测地流不仅是混沌的，更是遍历的，则 Egorov 定理与局部 Weyl 律共同迫使几乎全部高频特征函数在相空间中按 Liouville 测度均匀分布。
@@ -394,18 +394,18 @@ Jost 函数在复波数平面上的零点完整编码了束缚态、散射共振
 由此对单个符号 $a$，由 Markov 不等式得密度 $1$ 子列 $J(a)$ 使 $\langle u_j, A u_j \rangle \to 0$。在 $C^\infty(S^*M)$ 中取可数稠密族 $\{a_m\}_{m=1}^\infty$，对 $\{J(a_m)\}$ 作对角抽取即得公共密度 $1$ 子列 $J$，再由零阶算子范数界逼近即证式~\eqref{eq:ch8-qe} 对一切 $A$ 成立。
 \end{proof}
 
-上述结论同样适用于平面遍历台球（如 Bunimovich 体育场）。需着重区分\term{量子遍历性}（QE，容许密度 $0$ 的非均匀例外子列）与 Rudnick--Sarnak 提出的\term{量子唯一遍历性}（quantum unique ergodicity, QUE，断言负曲率闭流形上\emph{不存在}任何密度 $0$ 例外子列，一切特征函数均等分布）。在算术双曲曲面上，Lindenstrauss 结合遍历论测度刚性对 Hecke--Maass 尖点波证明了算术 QUE（衔接卷六·第~11、13 章自守谱论与 $L$-函数次凸性）；反之，在仅具中性周期轨道族的遍历台球中，Hassell 证明了密度 $0$ 例外子列确实存在。
+上述结论同样适用于平面遍历台球（如 Bunimovich 体育场）。需着重区分\term{量子遍历性}（QE，容许密度 $0$ 的非均匀例外子列）与 Rudnick--Sarnak 提出的\term{量子唯一遍历性}（quantum unique ergodicity, QUE，断言负曲率闭流形上\emph{不存在}任何密度 $0$ 例外子列，一切特征函数均等分布）。在算术双曲曲面上，Lindenstrauss 结合遍历论测度刚性对 Hecke--Maass 尖点波证明了算术 QUE（衔接卷六第~11、13 章自守谱论与 $L$-函数次凸性）；反之，在仅具中性周期轨道族的遍历台球中，Hassell 证明了密度 $0$ 例外子列确实存在。
 
 \begin{example}[可积圆形台球与混沌 Bunimovich 体育场台球的特征态对比]\label{ex:ch8-eg3}
 考虑二维 Dirichlet Laplacian $-\Delta u = \lambda u$ 在两类经典台球域上的高频特征态：
 \begin{enumerate}[leftmargin=1.8em]
   \item \textbf{圆形台球}（完全可积）：角动量守恒使特征函数分离变量为 $J_m(j_{m,n} r) e^{im\theta}$。当 $m$ 接近根 $j_{m,n}$ 时，特征态形成高度局域在边界圆环 $r\in[m/j_{m,n}, 1]$ 内的\term{回音壁模}（whispering-gallery modes），完全违背空间均匀分布，且展开后相邻能级间距服从无排斥的 Poisson 分布。
-  \item \textbf{Bunimovich 体育场台球}（由边长 $2L\times 2R$ 矩形两端拼接半径 $R$ 半圆构成，测地流遍历且混杂）：依据定理~\ref{thm:ch8-qe-que}，典型高频特征态在全域近均匀铺开、空间区域权重聚集在经典面积比附近，相邻能级呈现随机矩阵 GOE 排斥；然而，中央矩形上下直边之间的中性垂直往返轨道族（\term{弹跳球轨道}，bouncing-ball orbits）及低周期不稳定周期轨道附近仍会孕育出幅值异常增强的\term{量子疤痕}（quantum scarring）例外特征态。
+  \item \textbf{Bunimovich 体育场台球}（由边长 $2L\times 2R$ 矩形两端拼接半径 $R$ 半圆构成，测地流遍历且混杂）：依据定理~\ref{thm:ch8-qe-que}，典型高频特征态在全域近均匀铺开、空间区域权重聚集在经典面积比附近，相邻能级呈现随机矩阵 GOE 排斥；然而中央矩形上下直边之间的中性垂直往返轨道族（\term{弹跳球轨道}，bouncing-ball orbits）及低周期不稳定周期轨道附近仍会孕育出幅值异常增强的\term{量子疤痕}（quantum scarring）例外特征态。
 \end{enumerate}
 \end{example}
 
 % ----------------------------------------------------------------------------
-\section{数值镜像：双势垒散射共振与台球量子遍历性}\label{sec:ch8-code}
+\section{数值实验：双势垒散射共振与台球量子遍历性}\label{sec:ch8-code}
 % ----------------------------------------------------------------------------
 
 为直观验证第~\ref{sec:ch8-smatrix}--\ref{sec:ch8-semi} 节的复平面共振极点与量子遍历性理论，构建两项自包含数值实验：(1) 对一维对称双矩形势垒 $V(x) = V_0\mathbf{1}_{[-a-b,-a]\cup[a,a+b]}(x)$（$V_0=25,\,a=1.0,\,b=0.6$），将每段常势区间的 $(u,u')$ 传递矩阵 $M_j(k) = \begin{pmatrix}\cos(q_j L_j) & q_j^{-1}\sin(q_j L_j)\\ -q_j\sin(q_j L_j) & \cos(q_j L_j)\end{pmatrix}$（$q_j = \sqrt{k^2 - V_j}$）相乘并变换至行波基底，得幅值传递矩阵 $M_{\mathrm{amp}}(k)$；由透射振幅 $t(k) = 1/M_{\mathrm{amp},22}(k)$，在下半复平面求根 $M_{\mathrm{amp},22}(k_0)=0$ 定位复能量极点 $E_0 = k_0^2 = E_r - i\Gamma_{\mathrm{pole}}/2$，并与实能量透射峰 $|t(\sqrt{E})|^2$ 的直接半高全宽（FWHM）逐一比对；(2) 采用稀疏五点有限差分与反迭代特征求解器，在四分之一奇--奇对称域上分别计算圆形台球与 Bunimovich 体育场台球的高频 Dirichlet 特征态，定量对比可积回音壁强局域、遍历台球均值等分布以及弹跳球疤痕异常态。
@@ -532,7 +532,7 @@ assert rect_w.max() > 0.85
   & \text{Gutzwiller 迹 / QE--QUE}
 \end{tikzcd}
 \]
-本章在全书体系中起承上启下的枢纽作用：(1) 时变散射与 Mourre 正交换子理论直接建立在第~7 章自伴性、Kato--Rellich 与 HVZ 本质谱定理之上，而 Jost 函数与紧支势预解式亚纯延拓共同深化卷三·第~21 章短程散射共振分析；(2) 半经典 Weyl 量子化与 Egorov 演算是卷三·第~18 章微局部分析在量子动力学中的核心落点，并将第~1 章经典可积环面与混沌 Hamilton 流转译为可检验的量子谱结构；(3) Gutzwiller 周期轨道迹公式在常负曲率双曲曲面上退化为精确的 Selberg 迹公式，与量子唯一遍历性（QUE）一道接入卷六·第~11、13 章自守形式谱论与 $L$-函数解析数论前沿。
+本章在全书体系中起承上启下的枢纽作用：(1) 时变散射与 Mourre 正交换子理论直接建立在第~7 章自伴性、Kato--Rellich 与 HVZ 本质谱定理之上，而 Jost 函数与紧支势预解式亚纯延拓共同深化卷三第~21 章短程散射共振分析；(2) 半经典 Weyl 量子化与 Egorov 演算是卷三第~18 章微局部分析在量子动力学中的核心落点，并将第~1 章经典可积环面与混沌 Hamilton 流转译为可检验的量子谱结构；(3) Gutzwiller 周期轨道迹公式在常负曲率双曲曲面上退化为精确的 Selberg 迹公式，与量子唯一遍历性（QUE）一道接入卷六第~11、13 章自守形式谱论与 $L$-函数解析数论前沿。
 \end{masterbox}
 
 \begin{exercises}

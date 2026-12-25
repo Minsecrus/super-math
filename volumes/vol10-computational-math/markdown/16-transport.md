@@ -25,7 +25,7 @@
 >
 >   达到下确界的 $\pi^*\in\Pi(\mu,\nu)$ 称为**最优耦合**。当 $\mu=\sum_{i=1}^n a_i\delta_{x_i},\,\nu=\sum_{j=1}^m b_j\delta_{y_j}$ 为离散测度时，可行域化为运输多面体 $U(a,b)\coloneqq\{P\in{\mathbb{R}}_{\ge 0}^{n\times m} : P\mathbf{1}_m = a,\, P^T\mathbf{1}_n = b\}$，目标为线性规划 $\min_{P\in U(a,b)}\langle C, P\rangle$，其中 $C_{ij}=c(x_i,y_j)$。
 
-每个满足 $T_\#\mu=\nu$ 的 Monge 映射均诱导出集中在图像上的耦合 $\pi_T \coloneqq (\mathrm{id}, T)_\#\mu\in\Pi(\mu,\nu)$，故总有 $\mathrm{OT}_c(\mu,\nu) \le \inf_{T_\#\mu=\nu}\int c(x,T(x))\,\mathrm{d}\mu$。与可能无可行解的 Monge 问题不同，$\Pi(\mu,\nu)$ 至少包含独立乘积测度 $\mu\otimes\nu$，且在 Prokhorov 弱紧性（卷三·第 5 章）下，下半连续非负代价保证最优耦合 $\pi^*$ 必然存在。
+每个满足 $T_\#\mu=\nu$ 的 Monge 映射均诱导出集中在图像上的耦合 $\pi_T \coloneqq (\mathrm{id}, T)_\#\mu\in\Pi(\mu,\nu)$，故总有 $\mathrm{OT}_c(\mu,\nu) \le \inf_{T_\#\mu=\nu}\int c(x,T(x))\,\mathrm{d}\mu$。与可能无可行解的 Monge 问题不同，$\Pi(\mu,\nu)$ 至少包含独立乘积测度 $\mu\otimes\nu$，且在 Prokhorov 弱紧性（卷三第 5 章）下，下半连续非负代价保证最优耦合 $\pi^*$ 必然存在。
 
 为了刻画最优耦合的支集几何与对偶势函数，我们引入非线性共轭变换与循环单调性。
 
@@ -187,11 +187,11 @@ $$
 > \mu_t \coloneqq (e_t)_\#\pi^* \qquad (t\in[0,1]) \tag{16.7}
 > $$
 >
-> 称为 $\mu_0$ 与 $\mu_1$ 之间的 **McCann 位移插值**。当 $\pi^*=(\mathrm{id},T)_\#\mu_0$ 由 Brenier 映射给出时，简写为 $\mu_t = \bigl((1-t)\mathrm{id} + t T\bigr)_\#\mu_0$（与卷五·第 7 章黎曼流形上的 Brenier–McCann 位移插值 $F_t(x)=\exp_x(-t\nabla\varphi(x))$ 在欧氏空间精确重合：本节定理 16.5 中的凸势 $\phi$ 与卷五的 $(d^2/2)$-凹势 $\varphi$ 满足 $\phi(x)=\frac{1}{2}\|x\|_2^2-\varphi(x)$，从而 $\nabla\phi(x)=x-\nabla\varphi(x)$ 且 $(1-t)x+t\nabla\phi(x)=x-t\nabla\varphi(x)$）。
+> 称为 $\mu_0$ 与 $\mu_1$ 之间的 **McCann 位移插值**。当 $\pi^*=(\mathrm{id},T)_\#\mu_0$ 由 Brenier 映射给出时，简写为 $\mu_t = \bigl((1-t)\mathrm{id} + t T\bigr)_\#\mu_0$（与卷五第 7 章黎曼流形上的 Brenier–McCann 位移插值 $F_t(x)=\exp_x(-t\nabla\varphi(x))$ 在欧氏空间精确重合：本节定理 16.5 中的凸势 $\phi$ 与卷五的 $(d^2/2)$-凹势 $\varphi$ 满足 $\phi(x)=\frac{1}{2}\|x\|_2^2-\varphi(x)$，从而 $\nabla\phi(x)=x-\nabla\varphi(x)$ 且 $(1-t)x+t\nabla\phi(x)=x-t\nabla\varphi(x)$）。
 
 > [!IMPORTANT] 命题 16.8（$W_p$ 的度量性与位移插值的常速测地线性质）
 > 1. $W_p$ 在 $\mathcal{P}_p({\mathbb{R}}^d)$ 上定义了一个完备可分度量，且 $W_p(\mu_k,\mu)\to 0$ 等价于弱收敛 $\mu_k\rightharpoonup\mu$ 加 $p$ 阶矩收敛 $\int\|x\|_2^p\,\mathrm{d}\mu_k\to\int\|x\|_2^p\,\mathrm{d}\mu$。
-> 2. 对任意 $\mu_0,\mu_1\in\mathcal{P}_2({\mathbb{R}}^d)$，McCann 位移插值 (16.7) 是 $(\mathcal{P}_2({\mathbb{R}}^d),W_2)$ 中的**常速极小测地线**（即卷五·第 7 章度量测度空间上 $W_2$-测地线与 $\mathrm{CD}(K,\infty)$ 位移凸性框架的欧氏原型）：对一切 $0\le s \le t \le 1$，
+> 2. 对任意 $\mu_0,\mu_1\in\mathcal{P}_2({\mathbb{R}}^d)$，McCann 位移插值 (16.7) 是 $(\mathcal{P}_2({\mathbb{R}}^d),W_2)$ 中的**常速极小测地线**（即卷五第 7 章度量测度空间上 $W_2$-测地线与 $\mathrm{CD}(K,\infty)$ 位移凸性框架的欧氏原型）：对一切 $0\le s \le t \le 1$，
 >
 > $$
 > W_2(\mu_s, \mu_t) = (t - s)\,W_2(\mu_0, \mu_1). \tag{16.8}
@@ -258,7 +258,7 @@ Benamou–Brenier 公式揭示了一个深刻的形式黎曼几何结构（称�
 > [!IMPORTANT] 命题 16.11（Fokker–Planck 方程与相对熵耗散）
 > 设目标分布 $\pi(x) \propto e^{-V(x)}$（$V\in C^2({\mathbb{R}}^d)$），取自由能泛函为相对熵 $\mathcal{F}(\rho) \coloneqq \mathrm{KL}(\rho\|\pi) = \int \rho(x)\ln\frac{\rho(x)}{\pi(x)}\,\mathrm{d} x$。则：
 >
-> 1. $\mathcal{F}$ 的 Wasserstein 梯度流 (16.10) 恰为过阻尼 Langevin 扩散 $\mathrm{d} X_t = -\nabla V(X_t)\,\mathrm{d} t + \sqrt{2}\,\mathrm{d} W_t$ 的 Fokker–Planck 方程 $\partial_t \rho_t = \operatorname{div}(\rho_t\nabla V) + \Delta\rho_t$（参见卷七·第 3 章定理 21.13 的 Kolmogorov 前向方程）；
+> 1. $\mathcal{F}$ 的 Wasserstein 梯度流 (16.10) 恰为过阻尼 Langevin 扩散 $\mathrm{d} X_t = -\nabla V(X_t)\,\mathrm{d} t + \sqrt{2}\,\mathrm{d} W_t$ 的 Fokker–Planck 方程 $\partial_t \rho_t = \operatorname{div}(\rho_t\nabla V) + \Delta\rho_t$（参见卷七第 3 章定理 21.13 的 Kolmogorov 前向方程）；
 > 2. 沿该梯度流，相对熵的瞬时耗散率精确等于相对 Fisher 信息：
 >
 > $$
@@ -266,7 +266,7 @@ Benamou–Brenier 公式揭示了一个深刻的形式黎曼几何结构（称�
 >     = -\int_{{\mathbb{R}}^d} \left\|\nabla\ln\frac{\rho_t(x)}{\pi(x)}\right\|_2^2 \rho_t(x)\,\mathrm{d} x \le 0. \tag{16.11}
 > $$
 
-**证明.** (1) 计算 $\mathrm{KL}(\rho\|\pi)$ 的第一变分 $\frac{\delta\mathcal{F}}{\delta\rho}(\rho) = \ln\frac{\rho}{\pi} + 1 = \ln\rho + V + \text{const}$，求空间梯度得 $\nabla\frac{\delta\mathcal{F}}{\delta\rho} = \frac{\nabla\rho}{\rho} + \nabla V$，代入 (16.10) 即得 $\partial_t \rho_t = \operatorname{div}\bigl(\rho_t(\frac{\nabla\rho_t}{\rho_t} + \nabla V)\bigr) = \Delta\rho_t + \operatorname{div}(\rho_t\nabla V)$，与卷七·第 3 章（定理 21.13）给出的过阻尼 Langevin 扩散 Fokker–Planck 方程完全一致。
+**证明.** (1) 计算 $\mathrm{KL}(\rho\|\pi)$ 的第一变分 $\frac{\delta\mathcal{F}}{\delta\rho}(\rho) = \ln\frac{\rho}{\pi} + 1 = \ln\rho + V + \text{const}$，求空间梯度得 $\nabla\frac{\delta\mathcal{F}}{\delta\rho} = \frac{\nabla\rho}{\rho} + \nabla V$，代入 (16.10) 即得 $\partial_t \rho_t = \operatorname{div}\bigl(\rho_t(\frac{\nabla\rho_t}{\rho_t} + \nabla V)\bigr) = \Delta\rho_t + \operatorname{div}(\rho_t\nabla V)$，与卷七第 3 章（定理 21.13）给出的过阻尼 Langevin 扩散 Fokker–Planck 方程完全一致。
 
 (2) 由 (1) 知 $\partial_t\rho_t = \operatorname{div}\bigl(\rho_t\nabla\ln(\rho_t/\pi)\bigr)$，与第 15 章式 (15.7) 一致（仅势函数记号由 $U$ 换为 $V$）。直接调用第 15 章定理 15.10 证明中的 de Bruijn 耗散恒等式即得 (16.11)；从 Otto 度规视角看，该式恰表为梯度流能量耗散律 $\frac{\mathrm{d}}{\mathrm{d} t}\mathcal{F}(\rho_t) = -g_{\rho_t}\bigl(\nabla_{W_2}\mathcal{F}(\rho_t),\,\nabla_{W_2}\mathcal{F}(\rho_t)\bigr)$。 $\blacksquare$
 
@@ -526,7 +526,7 @@ $$
 
 由 $\varphi$ 任意性立得 $\partial_t p_t + \operatorname{div}(p_t b_t) = 0$。
 
-(2) 对任意 $\varphi\in C_c^\infty({\mathbb{R}}^d)$ 分部积分得 $\int \varphi(x)\nabla_x p_t(x)\,\mathrm{d} x = -\mathbb{E}[\nabla\varphi(I_t + \gamma(t) Z)]$。给定 $(X_0,X_1)$，对标准高斯变量 $Z\sim\mathcal{N}(0,I_d)$ 应用卷七·第 5 章 Stein 引理（一维分部积分）得 $\mathbb{E}_Z[Z\varphi(I_t + \gamma(t)Z)] = \gamma(t)\mathbb{E}_Z[\nabla\varphi(I_t + \gamma(t)Z)]$。于是
+(2) 对任意 $\varphi\in C_c^\infty({\mathbb{R}}^d)$ 分部积分得 $\int \varphi(x)\nabla_x p_t(x)\,\mathrm{d} x = -\mathbb{E}[\nabla\varphi(I_t + \gamma(t) Z)]$。给定 $(X_0,X_1)$，对标准高斯变量 $Z\sim\mathcal{N}(0,I_d)$ 应用卷七第 5 章 Stein 引理（一维分部积分）得 $\mathbb{E}_Z[Z\varphi(I_t + \gamma(t)Z)] = \gamma(t)\mathbb{E}_Z[\nabla\varphi(I_t + \gamma(t)Z)]$。于是
 
 $$
 \begin{aligned}
@@ -681,9 +681,9 @@ $$
 | 随机插值 | $I(t,X_0,X_1)+\gamma(t)Z$ | 联合回归 $b_t$ 与 $s_t$ | 统一扩散与流匹配；自由调节 $\varepsilon(t)$ |
 | Schrödinger 桥 | 路径 $\mathrm{KL}(\mathbb{Q}\\|\mathbb{W}_\varepsilon)$ | IPF / 动态 Sinkhorn 迭代 | 兼顾任意两端点与随机最优路径 |
 
-## 16.4 数值镜像：对数域 Sinkhorn、Wasserstein 重心与生成采样
+## 16.4 数值实验：对数域 Sinkhorn、Wasserstein 重心与生成采样
 
-本节用纯 Python（NumPy 与 SciPy，固定随机种子）构建三组端到端数值镜像实验，验证本章核心定理与反例：
+本节用纯 Python（NumPy 与 SciPy，固定随机种子）构建三组端到端数值实验，验证本章核心定理与反例：
 
 1. **对数域稳定 Sinkhorn、LP 核对与去偏反例**：在离散传输问题上验证对数域 Sinkhorn 随 $\varepsilon\downarrow 0$ 收敛至 `scipy.optimize.linprog` 精确解，并实测验证 $\mu=\frac{1}{2}\delta_0+\frac{1}{2}\delta_1$ 在 $\varepsilon=1$ 时的自传输正偏差 $\mathrm{OT}_1(\mu,\mu) > \mathrm{OT}_1(\mu,\delta_{1/2})$ 及去偏 Sinkhorn 散度 $S_1$ 的精确修复；
 2. **2D 离散云的 Wasserstein 重心插值**：对两组分离的二维点云求最优耦合，沿 McCann 位移插值 $(1-t)x_i + t y_j$ 计算 $t=0.5$ 重心，定量对比位移插值与欧氏线性混合的横向方差；
@@ -847,9 +847,9 @@ ODE: E[x^2]=4.09 E[y^2]=0.11 P(x>0)=0.56
 > [!NOTE] 多维视角与跨卷贯通：从对偶线性规划到几何流形与随机生成
 > 本章将几何、分析、优化与随机微分方程结合在一起：
 >
-> 1. **分析与几何接口**：定理 16.3 的 Kantorovich 对偶是卷三·第 5 章测度弱紧性与本卷第 11 章 Fenchel–Rockafellar 凸对偶在概率空间上的范例；定理 16.5 与 Otto 演算则直接对接卷五·第 7 章的 Ricci 曲率合成理论（Lott–Sturm–Villani 位移凸性）。
-> 2. **数值计算与采样接口**：对数域 Sinkhorn 依赖第 1 章的 Log-Sum-Exp 平移防护规避小 $\varepsilon$ 下溢；命题 16.11 将第 15 章的过阻尼 Langevin 采样重释为相对熵的 Wasserstein 梯度流，其梯度耗散率正是卷七·第 5 章的 Fisher 信息。
-> 3. **生成建模接口**：反向扩散 SDE、概率流 ODE、条件流匹配（CFM）、随机插值与 Schrödinger 桥 IPF 揭示了连续性方程、条件期望正交投影（卷七·第 2 章）与信息几何勾股投影（卷七·第 5 章）的深层耦合，并将直接支撑第 17 章平均场神经网络与神经算子的数学分析。
+> 1. **分析与几何接口**：定理 16.3 的 Kantorovich 对偶是卷三第 5 章测度弱紧性与本卷第 11 章 Fenchel–Rockafellar 凸对偶在概率空间上的范例；定理 16.5 与 Otto 演算则直接对接卷五第 7 章的 Ricci 曲率合成理论（Lott–Sturm–Villani 位移凸性）。
+> 2. **数值计算与采样接口**：对数域 Sinkhorn 依赖第 1 章的 Log-Sum-Exp 平移防护规避小 $\varepsilon$ 下溢；命题 16.11 将第 15 章的过阻尼 Langevin 采样重释为相对熵的 Wasserstein 梯度流，其梯度耗散率正是卷七第 5 章的 Fisher 信息。
+> 3. **生成建模接口**：反向扩散 SDE、概率流 ODE、条件流匹配（CFM）、随机插值与 Schrödinger 桥 IPF 揭示了连续性方程、条件期望正交投影（卷七第 2 章）与信息几何勾股投影（卷七第 5 章）的深层耦合，并将直接支撑第 17 章平均场神经网络与神经算子的数学分析。
 
 ## 本章习题
 

@@ -1,7 +1,7 @@
 # 第 15 章 同伦类型论（HoTT）、单值公理与高阶归纳类型
 
 > [!TIP] 把类型视为空间、相等视为路径的综合同伦基础
-> 第 14 章 Hofmann–Streicher 群胚模型揭示：恒等类型不必塌缩为单元素集，它可以携带丰富的非平凡自等价信息。同伦类型论（Homotopy Type Theory, HoTT）顺势把类型诠释为弱 $\infty$-群胚（拓扑空间/同伦型）、把命题相等 $\mathrm{Id}_A(a,b)$ 诠释为 $a$ 到 $b$ 的路径、把 2-路径诠释为同伦。配以 Voevodsky 单值公理（$\mathrm{UA}$）与高阶归纳类型（HIT），不仅能内生推出函数外延性与结构恒等原则，还能在类型论内部综合证出 $\pi_1(S^1)\simeq{\mathbb{Z}}$ 与 Hopf 纤维化等经典代数拓扑定理（回调卷一·第 18 章与卷五·第 11 章）。
+> 第 14 章 Hofmann–Streicher 群胚模型揭示：恒等类型不必塌缩为单元素集，它可以携带丰富的非平凡自等价信息。同伦类型论（Homotopy Type Theory, HoTT）顺势把类型诠释为弱 $\infty$-群胚（拓扑空间/同伦型）、把命题相等 $\mathrm{Id}_A(a,b)$ 诠释为 $a$ 到 $b$ 的路径、把 2-路径诠释为同伦。配以 Voevodsky 单值公理（$\mathrm{UA}$）与高阶归纳类型（HIT），不仅能内生推出函数外延性与结构恒等原则，还能在类型论内部综合证出 $\pi_1(S^1)\simeq{\mathbb{Z}}$ 与 Hopf 纤维化等经典代数拓扑定理（回调卷一第 18 章与卷五第 11 章）。
 
 ## 15.1 路径代数、同伦纤维与 $h$-层级
 
@@ -38,7 +38,7 @@ $$
 \mathrm{fib}_f(y) \;\coloneqq\; \Sigma_{x:A}\,(f(x) =_B y).
 $$
 
-一个常见陷阱是把等价直接定义为**准逆**（quasi-inverse）$\mathrm{qinv}(f)\coloneqq\Sigma_{g:B\to A}\bigl((f\circ g\sim\mathrm{id}_B)\times(g\circ f\sim\mathrm{id}_A)\bigr)$——但是 $\mathrm{qinv}(f)$ 的类型一般不是命题（可能拥有多个本质不同的见证元，从而破坏单值公理中的等价唯一性）。为此 Voevodsky 定义等价为“全部纤维皆可缩”：
+一个常见陷阱是把等价直接定义为**准逆**（quasi-inverse）$\mathrm{qinv}(f)\coloneqq\Sigma_{g:B\to A}\bigl((f\circ g\sim\mathrm{id}_B)\times(g\circ f\sim\mathrm{id}_A)\bigr)$——但 $\mathrm{qinv}(f)$ 的类型一般不是命题（可能拥有多个本质不同的见证元，从而破坏单值公理中的等价唯一性）。为此 Voevodsky 定义等价为“全部纤维皆可缩”：
 
 $$
 \mathrm{isEquiv}(f) \;\coloneqq\; \Pi_{y:B}\,\mathrm{isContr}\bigl(\mathrm{fib}_f(y)\bigr),\qquad
@@ -75,7 +75,7 @@ $\mathrm{UA}$ 带来三项深远推论：
 2. **结构恒等原则（Structure Identity Principle, SIP）**：任意配备满足可缩/命题定律之代数结构（如群、环、偏序、拓扑空间、流形）的两类型 $(A, S_A)$ 与 $(B, S_B)$，只要彼此结构同构，即在类型论意义下**相等**，因此一切关于它们的类型论性质可沿同构自动输运（呼应数学实践中的“同构等同”原则）。
 3. **宇宙不是集合，排中律的精确边界**：由 $\mathrm{UA}$ 得 $(\mathrm{Bool}=_{\mathcal{U}}\mathrm{Bool})\simeq(\mathrm{Bool}\simeq\mathrm{Bool})$ 含两个不同路径 $\mathrm{refl}$ 与 $\mathrm{ua}(\mathrm{not})$，故 $\mathcal{U}$ 不是 $0$-类型（习题 15.3）。更引人注目的是，全类型版本的非截断排中律 $\Pi_{A:\mathcal{U}}(A+\neg A)$ 直接与 $\mathrm{UA}$ **矛盾**：记该决定子为 $g$，因 $\mathrm{Bool}$ 非空必有 $g(\mathrm{Bool})=\mathrm{inl}(b)$；沿 $\mathrm{ua}(\mathrm{not}):\mathrm{Bool}=\mathrm{Bool}$ 施加 $\mathrm{apd}_g$ 并输运即得 $\mathrm{inl}(\mathrm{not}\,b)=\mathrm{inl}(b)$，从而 $\mathrm{not}\,b=b$，矛盾。相反，限定在单纯命题上的经典排中律 $\mathrm{LEM}_{\mathrm{Prop}}\coloneqq\Pi_{P:\mathcal{U}}\bigl(\mathrm{isProp}(P)\to P+\neg P\bigr)$ 与 $\mathrm{UA}$ 彼此相容。
 
-在语义相容性方面，Voevodsky 构造了**单纯集 Kan 复形模型**（在 $\mathbf{sSet}$ 中将类型解释为 Kan 纤维化，将宇宙解释为分类小 Kan 纤维化的泛纤维化，回调卷一·第 17–18 章），严格证明 $\mathrm{MLTT}+\mathrm{UA}$ 在 $\mathrm{ZFC}+\{\text{不可达基数}\}$ 下相容。
+在语义相容性方面，Voevodsky 构造了**单纯集 Kan 复形模型**（在 $\mathbf{sSet}$ 中将类型解释为 Kan 纤维化，将宇宙解释为分类小 Kan 纤维化的泛纤维化，回调卷一第 17–18 章），严格证明 $\mathrm{MLTT}+\mathrm{UA}$ 在 $\mathrm{ZFC}+\{\text{不可达基数}\}$ 下相容。
 
 ## 15.3 高阶归纳类型（HIT）与综合 $\pi_1(S^1)\simeq{\mathbb{Z}}$
 
@@ -114,7 +114,7 @@ $$
 
 相比之下，**Lean 4**（第 16 章）面向大规模经典数学形式化（Mathlib），主动选择*兼容 K-公理/UIP*（所有 `Eq` 证明均居于非直谓的 `Prop` 宇宙且彼此定义相等），并用 `propext`、`Quot.sound`、`Classical.choice` 三条简洁公理直接获取商类型、函数外延性与经典选择，以换取极低的重写摩擦与高自动化策略效率——二者分别代表“综合同伦构造基础”与“经典代数/分析工程化基础”的两条互补道路。
 
-## 15.5 代码镜像：纯路径代数与 Cubical 风格对照
+## 15.5 代码：纯路径代数与 Cubical 风格对照
 
 下面 Lean 4 代码片段显式定义了居于 `Type u` 的证明相关路径类型 `Path`（完全避开 `Prop` 中 `Eq` 的证明无关性与 UIP），完整给出 $\mathrm{isContr}$、$\mathrm{isProp}$、$\mathrm{isSet}$ 层级定义与 `eckmann_hilton` 的零公理证明（已通过 `leanprover/lean4:v4.37.0-rc2` 编译，`#print axioms` 显示无任何公理依赖）。
 

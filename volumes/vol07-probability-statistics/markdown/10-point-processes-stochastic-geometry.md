@@ -7,7 +7,7 @@
 >
 > 1. **一般点过程与 Palm 条件理论**：以局部有限计数测度、Laplace 泛函与空隙概率（Rényi 定理）刻画点构型分布，经由 Campbell 公式、Palm 测度与 Slivnyak–Mecke 定理形式化“以典型点为中心观察宇宙”的条件视角，并建立 Poisson 空间上的 Wiener–It\^o 混沌与 Malliavin–Stein 正态逼近接口；
 > 2. **行列式点过程（DPP）、积和式对偶与超均匀性**：给出 Macchi–Soshnikov 存在唯一性定理与投影混合结构，建立负关联性与超均匀边界方差定律，统一导出有限图均匀生成树（UST）、复 Ginibre 特征值系综与圆周酉群 CUE 三大核心模型，并与积和式点过程形成费米/玻色对偶；
-> 3. **随机几何与相变**：衔接计算几何（卷五·第 20 章）推导二维 Poisson–Voronoi 典型胞腔的平均边数 $6$、面积与周长，建立 Poisson 超平面过程的 Cauchy–Crofton 积分几何公式，分析布尔模型的 Minkowski 泛函与连续渗流临界阈值，并揭示二维环面随机几何图连通性与孤立点消失的尖锐同阈定律 $\pi r_n^2 n = \ln n$。
+> 3. **随机几何与相变**：衔接计算几何（卷五第 20 章）推导二维 Poisson–Voronoi 典型胞腔的平均边数 $6$、面积与周长，建立 Poisson 超平面过程的 Cauchy–Crofton 积分几何公式，分析布尔模型的 Minkowski 泛函与连续渗流临界阈值，并揭示二维环面随机几何图连通性与孤立点消失的尖锐同阈定律 $\pi r_n^2 n = \ln n$。
 
 ## 10.1 一般点过程、Poisson 过程与 Palm 理论
 
@@ -393,7 +393,7 @@ C(x,\Phi)
   \coloneqq \bigl\{y\in{\mathbb{R}}^d : \|y-x\|_2 \le \|y-x'\|_2,\ \forall x'\in\Phi\bigr\},
 $$
 
-全体胞腔构成**Poisson–Voronoi 镶嵌**（Poisson–Voronoi tessellation），其对偶图为**Delaunay 三角剖分**（当且仅当两核点共享 $(d-1)$-维面时连边；计算几何算法参见卷五·第 20 章）。由 Slivnyak–Mecke 定理，在 Palm 分布 ${\mathbb{P}}_\Phi^0 = \operatorname{Law}(\Phi+\delta_0)$ 下，原点处核点的胞腔 $C_0 \coloneqq C(0, \Phi+\delta_0)$ 严格定义为**典型 Voronoi 胞腔**（typical Voronoi cell）。
+全体胞腔构成**Poisson–Voronoi 镶嵌**（Poisson–Voronoi tessellation），其对偶图为**Delaunay 三角剖分**（当且仅当两核点共享 $(d-1)$-维面时连边；计算几何算法参见卷五第 20 章）。由 Slivnyak–Mecke 定理，在 Palm 分布 ${\mathbb{P}}_\Phi^0 = \operatorname{Law}(\Phi+\delta_0)$ 下，原点处核点的胞腔 $C_0 \coloneqq C(0, \Phi+\delta_0)$ 严格定义为**典型 Voronoi 胞腔**（typical Voronoi cell）。
 
 > [!IMPORTANT] 定理 10.13（二维 Poisson–Voronoi 典型胞腔均值特征）
 > 设 $\Phi$ 为 ${\mathbb{R}}^2$ 上强度 $\lambda>0$ 的齐次 Poisson 点过程，$C_0$ 为典型 Voronoi 胞腔。则几乎必然每个 Voronoi 顶点度数均为 $3$（对偶 Delaunay 镶嵌由三角形组成），且顶点强度 $\lambda_V$、边强度 $\lambda_E$ 以及 $C_0$ 的面积、边数（顶点数）$N_0$ 与周长满足精确均值公式：
@@ -518,7 +518,7 @@ $$
 
 考虑在单位面积区域 ${\mathbb{T}}^2$ 内随机部署 $n=10^4$ 个通信半径相同的无线传感器。若仅要求大部分节点互联（连续渗流巨分量出现），由二维单位圆盘布尔模型临界强度数值 $\lambda_c(2)\approx 1.128$（覆盖圆盘半径 $r/2$，等价于连边度数阈值 $\pi r^2 n \approx 4.512$），只需 $r_{\mathrm{perc}}\approx \sqrt{4.512/(\pi\cdot 10^4)}\approx 0.0120$，平均度数约 $4.51$。然而若要求*全网连通无孤立节点*（成功率 $95\%$，对应 $\exp(-e^{-c})=0.95\implies c\approx 2.97$），定理 10.16 给出 $\pi r_{\mathrm{conn}}^2 n = \ln(10^4) + 2.97 \approx 12.18$，需 $r_{\mathrm{conn}}\approx 0.0197$——发射覆盖面积须扩大至渗流阈值的 $2.7$ 倍，且该倍率随 $n$ 按 $\Theta(\ln n)$ 持续增长。
 
-## 10.4 数值镜像：精确 DPP 采样、超均匀标度与 Voronoi 几何
+## 10.4 数值实验：精确 DPP 采样、超均匀标度与 Voronoi 几何
 
 本节以纯 Python（NumPy 与 SciPy，固定随机种子）实现三合一空间点过程与随机几何数值验证：
 
@@ -695,7 +695,7 @@ Voronoi n=379: edges=6.0000 perim=0.2071 (th=0.2055)
 > [!NOTE] 多维视角与跨卷贯通：点构型、谱排斥与随机几何
 > 本章建立的点过程与随机几何理论在全书数学结构中承担着核心枢纽作用：
 >
-> 1. **计算几何、图论与电网络接口**：Poisson–Voronoi 与 Delaunay 对偶直接衔接卷五·第 20 章的凸包与计算几何算法；均匀生成树（UST）的转移电流投影核 $K=B^T L^+ B$ 将基尔霍夫矩阵树定理、图拉普拉斯有效电阻与行列式点过程融为一体。
+> 1. **计算几何、图论与电网络接口**：Poisson–Voronoi 与 Delaunay 对偶直接衔接卷五第 20 章的凸包与计算几何算法；均匀生成树（UST）的转移电流投影核 $K=B^T L^+ B$ 将基尔霍夫矩阵树定理、图拉普拉斯有效电阻与行列式点过程融为一体。
 > 2. **随机矩阵、渗流与共形概率接口**：Ginibre 系综、CUE 正弦核与正交多项式 Christoffel–Darboux 核直连本卷第 11 章的 Tracy–Widom 边缘普适性与自由概率；布尔模型连续渗流与 OSSS 尖锐相变原理直接衔接本卷第 12 章的格点渗流与 Fortuin–Kasteleyn 随机簇模型；而二维库仑排斥粒子系综的对数势涨落通向第 13 章的二维高斯自由场（GFF）。
 > 3. **统计实验设计与机器学习采样接口**：有限 DPP 的 $L$-系综作为兼顾质量与多样性的子集采样工具，广泛应用于核矩阵 Nyström 低秩逼近、主动学习与本卷第 16 章的最优实验设计；超均匀点集则在准蒙特卡洛数值积分中可将方差收敛阶从 $O(N^{-1})$ 加速至 $O(N^{-1-1/d})$。
 

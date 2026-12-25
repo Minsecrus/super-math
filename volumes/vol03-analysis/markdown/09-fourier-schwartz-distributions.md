@@ -381,7 +381,7 @@ $$
 
   
 
-哪些连续函数恰好是某正有限 Borel 测度的 Fourier 变换？Bochner 定理用纯粹的矩阵正定性给出了完整刻画（卷七·第 1 章概率特征函数判准的源头）：
+哪些连续函数恰好是某正有限 Borel 测度的 Fourier 变换？Bochner 定理用纯粹的矩阵正定性给出了完整刻画（卷七第 1 章概率特征函数判准的源头）：
 
 > [!IMPORTANT] 定理 9.16（Bochner 正定函数表示定理）
 > 设 $G$ 为 LCA 群。连续函数 $f : G \to \mathbb{C}$ 称为**正定函数**（positive-definite function），若对任意有限点集 $x_1, \dots, x_m \in G$ 与复数 $c_1, \dots, c_m \in \mathbb{C}$ 均有
@@ -470,7 +470,7 @@ $$
 $$
 
     这一恒等式将在第 10 章直接导出 Hilbert 变换的 $L^2$ 等距性。
-3. **快振荡的指数增长函数仍是缓增分布**：函数 $e^{|x|^2} \in \mathcal{D}'(\mathbb{R}) \setminus \mathcal{S}'(\mathbb{R})$ 因超多项式增长而无法作用于所有测试函数（例如 $\varphi(x) = e^{-x^2/2} \in \mathcal{S}(\mathbb{R})$）；然而 $f(x) = e^x \cos(e^x)$ 尽管逐点呈指数增长，却是有界函数 $g(x) = \sin(e^x) \in L^\infty(\mathbb{R})$ 的导数，因此作为 $g'$ 定义的 $\langle f, \varphi\rangle = -\int_\mathbb{R} \sin(e^x)\varphi'(x)\,\mathrm{d} x$ 属于 $\mathcal{S}'(\mathbb{R})$。弱意义下的振荡抵消可使逐点快速增长的函数仍定义缓增分布。
+3. **快振荡的指数增长函数仍是缓增分布**：函数 $e^{|x|^2} \in \mathcal{D}'(\mathbb{R}) \setminus \mathcal{S}'(\mathbb{R})$ 因超多项式增长而无法作用于所有测试函数（例如 $\varphi(x) = e^{-x^2/2} \in \mathcal{S}(\mathbb{R})$）；而 $f(x) = e^x \cos(e^x)$ 尽管逐点呈指数增长，却是有界函数 $g(x) = \sin(e^x) \in L^\infty(\mathbb{R})$ 的导数，因此作为 $g'$ 定义的 $\langle f, \varphi\rangle = -\int_\mathbb{R} \sin(e^x)\varphi'(x)\,\mathrm{d} x$ 属于 $\mathcal{S}'(\mathbb{R})$。弱意义下的振荡抵消可使逐点快速增长的函数仍定义缓增分布。
 
 ### 9.3.2 常系数线性 PDE 基本解与 $-\Delta G = \delta$ 的 Green 函数
 
@@ -612,13 +612,13 @@ $$
 
   即得 $\|x f\|_{L^2}\|\xi\widehat{f}\|_{L^2} \ge \frac{1}{4\pi}\|f\|_{L^2}^2$。等号成立当且仅当 $f'$ 与 $-x f$ 同向共线，即存在 $\alpha > 0$ 使 $f'(x) = -2\alpha x f(x)$，解此常微分方程唯一得 $f(x) = c\,e^{-\alpha x^2}$。高维情形将 $1$ 替换为 $\frac{1}{n}\operatorname{div}(x)$ 重复完全相同的散度分部积分即得系数 $\frac{n}{4\pi}$。 $\blacksquare$
 
-## 9.4 数值镜像：FFT 频谱泄漏、Gibbs 过冲与不确定性下界
+## 9.4 数值实验：FFT 频谱泄漏、Gibbs 过冲与不确定性下界
 
 在离散计算中，快速 Fourier 变换（FFT）是连续变换在周期网格上的精确代数镜像；但在有限窗口截断非整周期信号时，矩形窗的隐式卷积正对应 Dirichlet 核的旁瓣，引发显著的**频谱泄漏**，而施加平滑窗（如 Hann 窗）则相当于频率平滑衰减旁瓣。
 
 ——
 
-#### 数值与代码镜像：Python / NumPy / SciPy：FFT 频谱泄漏、Gibbs 常数与 Heisenberg 下界
+#### Python / NumPy / SciPy：FFT 频谱泄漏、Gibbs 常数与 Heisenberg 下界
 
 下方脚本依次验证：(1) 非整周期正弦波 $\sin(2\pi\cdot 12.37\,t)$ 的离散 Parseval 能量守恒，以及矩形窗与 Hann 窗的远端旁瓣抑制比；(2) 方波 Fourier 部分和 $S_N f$ 逼近 Wilbraham–Gibbs 过冲常数 $\frac{1}{\pi}\mathrm{Si}(\pi)-\frac{1}{2} \approx 0.08949$，对照 Fejér 平均 $\sigma_N f$ 的零过冲逼近；(3) 高斯波包、双指数波包与平滑矩形波包的时频不确定性乘积 $\Delta x\cdot\Delta\xi$ 与理论下界 $\frac{1}{4\pi} \approx 0.07958$ 之比。
 

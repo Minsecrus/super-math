@@ -6,7 +6,7 @@
 > 1. **模性提升与费马大定理**：借助 Mazur 泛形变环 $R$ 与 Hecke 代数 $\mathbb{T}$，以 Wiles 数值判准与 Taylor–Wiles 辅助素数补丁法证明 $R \cong \mathbb{T}$，再联合 Langlands–Tunnell 基例、Frey–Hellegouarch 曲线与 Ribet 降水平定理收束费马大定理；
 > 2. **BSD 猜想与 Euler 系统**：精确表述 Birch–Swinnerton-Dyer（BSD）定量公式与局部 Tamagawa 因子，通过 Heegner 点、Gross–Zagier 高度–导数公式与 Kolyvagin 上同调 Euler 系统证明解析秩 $\le 1$ 时的秩等式与 $\mathrm{III}$ 有限性；
 > 3. **Arakelov 几何与算术交截**：以无穷位 Hermite 度量与容许 Green 函数完备化算术曲面，建立对称双线性算术交截、算术 Riemann–Roch 与算术 Hodge 指标定理，为第 19 章算术张量几何提供度规框架；
-> 4. **Iwasawa 理论与主猜想**：在分圆 ${\mathbb{Z}}_p$-扩张塔上用 Iwasawa 代数 $\Lambda = {\mathbb{Z}}_p[[T]]$ 刻画类群增长公式 $|A_n| = p^{\mu p^n + \lambda n + \nu}$，并阐明分圆与良常约化椭圆曲线的 Iwasawa 主猜想及其计算镜像。
+> 4. **Iwasawa 理论与主猜想**：在分圆 ${\mathbb{Z}}_p$-扩张塔上用 Iwasawa 代数 $\Lambda = {\mathbb{Z}}_p[[T]]$ 刻画类群增长公式 $|A_n| = p^{\mu p^n + \lambda n + \nu}$，并阐明分圆与良常约化椭圆曲线的 Iwasawa 主猜想及其数值实验。
 
 ## 15.1 Galois 形变、$R=\mathbb{T}$ 模性提升与费马大定理
 
@@ -21,7 +21,7 @@
 >
 >   对给定局部条件族 $\mathcal{D} = \{\mathcal{D}_v\}_{v \in S}$（例如固定行列式 $\det\rho = \chi_p$、在 $p$ 处有限平坦或寻常、在 $q \in S\setminus\{p\}$ 处满足半稳定/极小分歧条件），定义形变函子 $\mathrm{Def}_{\mathcal{D}}\colon \mathcal{C}_{{\mathcal{O}}} \to {\mathbf{Set}}$ 将 $A$ 映为满足 $\mathcal{D}$ 的形变集合。由 Schlessinger 判准，当 $\bar\rho$ 绝对不可约且 $\mathcal{D}_v$ 可表时，$\mathrm{Def}_{\mathcal{D}}$ 由唯一的完备局部 Noether ${\mathcal{O}}$-代数 $R_{\mathcal{D}} \in \mathcal{C}_{{\mathcal{O}}}$ 与**泛形变**（universal deformation）$\rho_{\mathcal{D}}^{\mathrm{univ}}\colon G_{{\mathbb{Q}},S} \to \mathrm{GL}_2(R_{\mathcal{D}})$ 所表出，称 $R_{\mathcal{D}}$ 为 **Mazur 泛形变环**（universal deformation ring）。
 
-形变理论的无穷小结构由 Galois 上同调（卷四·第 6 章）完全控制。取对偶数环 $k[\varepsilon]/(\varepsilon^2)$，任何到 $k[\varepsilon]$ 的提升皆写作 $\rho(g) = (1 + \varepsilon c(g))\bar\rho(g)$，其中 $c\colon G_{{\mathbb{Q}},S} \to \operatorname{ad}\bar\rho = \operatorname{End}_k(\bar\rho)$ 为连续 $1$-上循环；固定行列式将 $c$ 限制在无迹子模 $\operatorname{ad}^0\bar\rho \subset \operatorname{ad}\bar\rho$ 内，而严格等价恰好模去 $1$-上边缘。于是 Zariski 切空间同构于带局部条件 $\mathcal{D}$ 的伴随 Selmer 群：
+形变理论的无穷小结构由 Galois 上同调（卷四第 6 章）完全控制。取对偶数环 $k[\varepsilon]/(\varepsilon^2)$，任何到 $k[\varepsilon]$ 的提升皆写作 $\rho(g) = (1 + \varepsilon c(g))\bar\rho(g)$，其中 $c\colon G_{{\mathbb{Q}},S} \to \operatorname{ad}\bar\rho = \operatorname{End}_k(\bar\rho)$ 为连续 $1$-上循环；固定行列式将 $c$ 限制在无迹子模 $\operatorname{ad}^0\bar\rho \subset \operatorname{ad}\bar\rho$ 内，而严格等价恰好模去 $1$-上边缘。于是 Zariski 切空间同构于带局部条件 $\mathcal{D}$ 的伴随 Selmer 群：
 
 $$
 \operatorname{Hom}_{\mathcal{C}_{{\mathcal{O}}}}\!\bigl(R_{\mathcal{D}},\, k[\varepsilon]\bigr)
@@ -131,7 +131,7 @@ $$
 
 #### 例 15.7（导子 $11$ 同源族与秩 $0, 1, 2$ 典范曲线）
 
-  考察三条经典极小曲线及一对 $5$-同源曲线的 BSD 数值结构（精确数值检验见第 15.4 节计算镜像）：
+  考察三条经典极小曲线及一对 $5$-同源曲线的 BSD 数值结构（精确数值检验见第 15.4 节数值实验）：
 
 1. **导子 $11$ 同源族（秩 $0$）**：模曲线 $X_0(11)$ 对应曲线 $11\mathrm{a}1\colon y^2 + y = x^3 - x^2 - 10x - 20$，其 $\Delta = -11^5$（分裂乘性 $\mathrm{I}_5$），故 $c_{11} = 5$，$|E({\mathbb{Q}})_{\mathrm{tors}}| = 5$，$\Omega_{11\mathrm{a}1} \approx 1.269209$，且 $L(E, 1)/\Omega_{11\mathrm{a}1} = \frac{1}{5} = \frac{5 \cdot 1}{5^2}$。与其 $5$-同源的曲线 $11\mathrm{a}3\colon y^2 + y = x^3 - x^2$（第 3 章算例）则有 $\Delta = -11$（$\mathrm{I}_1$），故 $c_{11} = 1$、$|E({\mathbb{Q}})_{\mathrm{tors}}| = 5$、$\Omega_{11\mathrm{a}3} = 5\Omega_{11\mathrm{a}1} \approx 6.346047$，$L(E, 1)/\Omega_{11\mathrm{a}3} = \frac{1}{25} = \frac{1 \cdot 1}{5^2}$。两者单个因子 $\Omega_E, c_{11}$ 均改变 $5$ 倍，而 BSD 右端完全不变，直观见证 Cassels 同源不变性。
 2. **最小秩 $1$ 曲线 $37\mathrm{a}1$**：$y^2 + y = x^3 - x$，$\Delta = 37$（非分裂乘性 $\mathrm{I}_1$，$a_{37} = -1$，$w_E = -1$），故 $c_{37} = 1$，$|E({\mathbb{Q}})_{\mathrm{tors}}| = 1$，$E({\mathbb{Q}}) = {\mathbb{Z}}\cdot(0,0)$；实轨迹有两支（$\Omega_E \approx 5.986917$），$\widehat{h}((0,0)) \approx 0.05111141$，与 $L'(E, 1)/\Omega_E$ 吻合（给出 $|\mathrm{III}| = 1$）。
@@ -294,7 +294,7 @@ $$
 >     等号成立当且仅当 $D_K$ 在 $\mathrm{Jac}(\mathcal{X}_K)$ 中为挠类（等价于 $\widehat{D}$ 在 $\widehat{\operatorname{Pic}}(\mathcal{X})\otimes{\mathbb{Q}}$ 中为垂直无穷位常除子）。
 > 3. **（算术 Bogomolov–Miyaoka–Yau 猜想）** 对亏格 $g \ge 2$ 的半稳定算术曲面，猜想存在仅依赖 $g$ 的常数使 $\langle \overline{\omega}_{\mathcal{X}/{\mathcal{O}}_K}, \overline{\omega}_{\mathcal{X}/{\mathcal{O}}_K} \rangle$ 受判别式与分歧项的线性界控制（类比复代数曲面不等式 $c_1^2 \le 3 c_2$）。该猜想与椭圆曲线有效 Szpiro 猜想及数论 $abc$ 猜想紧密等价；而通过把 Hermite 线丛推广为高维 Hermite 向量丛并定义斜率 $\widehat{\mu}(\overline{\mathcal{E}}) \coloneqq \widehat{\deg}(\overline{\mathcal{E}})/\operatorname{rank}(\mathcal{E})$ 与 Harder–Narasimhan 滤过，Arakelov 度规直接构成了第 19 章算术张量几何的底层工具。
 
-## 15.4 Iwasawa 理论、主猜想与计算镜像
+## 15.4 Iwasawa 理论、主猜想与数值实验
 
 Iwasawa 理论的核心思想是“上升至无限塔以看清有限层”：与其孤立地研究单个底域 $K$ 的理想类群或 Selmer 群，不如将它们沿一条 ${\mathbb{Z}}_p$-扩张塔整体打包为一个完备局部环 $\Lambda$ 上的有限生成模，用结构定理刻画其渐近增长，再通过主猜想将其特征多项式与 $p$-进 $L$-函数逐项等同。
 
@@ -404,7 +404,7 @@ $$
 
   故 $37 \mid \operatorname{num}(B_{32})$ 且这是 $2 \le 2k \le 34$ 中唯一被 $37$ 整除的项（$i(37) = 1$）。由定理 15.18(1)，对应 $i = 37 - 32 = 5$ 的特征空间 $A({\mathbb{Q}}(\zeta_{37}))^{(\omega^5)} \cong {\mathbb{Z}}/37{\mathbb{Z}}$ 非平凡，$p$-进幂级数 $G_{37}(T, \omega^{32})$ 具有唯一一次区分因子，给出 ${\mathbb{Q}}(\zeta_{37})_\infty/{\mathbb{Q}}(\zeta_{37})$ 的不变量 $\mu = 0,\ \lambda = 1$（从而 $|A_n| = 37^{n+1}$）。
 
-### 15.4.3 计算镜像：BSD $L$-导数与非正则素数
+### 15.4.3 数值实验：BSD $L$-导数与非正则素数
 
 对导子为 $N$ 的模块化椭圆曲线 $E$，利用函数方程 (15.3) 的 Mellin 变换截断（Dokchitser 指数衰减级数，记 $x_n \coloneqq 2\pi n/\sqrt{N}$），各阶中心导数均可高效精确计算：
 

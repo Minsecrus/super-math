@@ -673,7 +673,7 @@ $$
 \mathbb{M}\models \bigwedge_{i=1}^{k+1} \psi(a_i, b').
 $$
 
-  特别地，由 $\psi(a_1, b')$ 得知集合 $\{x\in D : \mathbb{M}\models\varphi(x, b')\}$ 的大小恰等于 $k$；然而它却同时装入了 $k+1$ 个互异元素 $a_1,\dots,a_{k+1}$，矛盾。故 $Y$ 必有限，即 $b\in\mathrm{acl}(A\cup\{a\})$。
+  特别地，由 $\psi(a_1, b')$ 得知集合 $\{x\in D : \mathbb{M}\models\varphi(x, b')\}$ 的大小恰等于 $k$；然而它同时装入了 $k+1$ 个互异元素 $a_1,\dots,a_{k+1}$，矛盾。故 $Y$ 必有限，即 $b\in\mathrm{acl}(A\cup\{a\})$。
 
 ### 5.4
 

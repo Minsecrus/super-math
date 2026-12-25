@@ -3,7 +3,7 @@
 > [!TIP] 无限维局部共形对称性与顶点算子代数
 > 在空间维数 $d \ge 3$ 中，欧氏空间 ${\mathbb{R}}^d$ 的共形群是有限维李群 $\mathrm{SO}^+(d+1, 1)$；但在二维平面上，保角变换等价于全纯与反全纯映射，其局部无穷小生成元构成无限维 Witt 代数。量子化后，能动量张量的短距奇性迫使 Witt 代数产生唯一的非平凡中心扩张——Virasoro 代数，中心荷 $c$ 通过 Schwarzian 导数反常直接编码体系的自由度与有限尺度 Casimir 能量。
 >
->   围绕这一核心机制，本章建立五条贯通线索：(1) 从二维局部共形几何、算符乘积展开（OPE）与 Ward 恒等式严格推导 Virasoro 代数与中心扩张唯一性；(2) 通过 Verma 模、Kac 行列式与奇异向量导出 Friedan–Qiu–Shenker 幺正最小模型分类及 Belavin–Polyakov–Zamolodchikov（BPZ）微分方程，解析求解二维临界 Ising 四点函数；(3) 借助环面配分函数的 $\mathrm{SL}_2({\mathbb{Z}})$ 模不变性阐明 Verlinde 融合公式、ADE 分类与边界 Cardy 条件；(4) 通过仿射 Kac–Moody 代数与 Sugawara 构造引入 Wess–Zumino–Witten（WZW）模型及平坦 Knizhnik–Zamolodchikov（KZ）联络；(5) 以形式分布微积分、Dong 引理、Borcherds 恒等式与 Zhu 代数严格公理化顶点算子代数（VOA），经模张量范畴衔卷一·第 12 章与卷四·第 14–15 章。
+>   围绕这一核心机制，本章建立五条贯通线索：(1) 从二维局部共形几何、算符乘积展开（OPE）与 Ward 恒等式严格推导 Virasoro 代数与中心扩张唯一性；(2) 通过 Verma 模、Kac 行列式与奇异向量导出 Friedan–Qiu–Shenker 幺正最小模型分类及 Belavin–Polyakov–Zamolodchikov（BPZ）微分方程，解析求解二维临界 Ising 四点函数；(3) 借助环面配分函数的 $\mathrm{SL}_2({\mathbb{Z}})$ 模不变性阐明 Verlinde 融合公式、ADE 分类与边界 Cardy 条件；(4) 通过仿射 Kac–Moody 代数与 Sugawara 构造引入 Wess–Zumino–Witten（WZW）模型及平坦 Knizhnik–Zamolodchikov（KZ）联络；(5) 以形式分布微积分、Dong 引理、Borcherds 恒等式与 Zhu 代数严格公理化顶点算子代数（VOA），经模张量范畴衔卷一第 12 章与卷四第 14–15 章。
 
 ## 15.1 共形群、能动量张量与 Virasoro 代数
 
@@ -26,7 +26,7 @@ $$
 
 ### 15.1.1 Witt 代数的中心扩张唯一性与 Virasoro 代数
 
-量子理论中对称群作用在射影希尔伯特空间上，故经典李代数对称性在量子化后自然提升为其中心扩张（衔卷四·第 6 章李代数上同调）。
+量子理论中对称群作用在射影希尔伯特空间上，故经典李代数对称性在量子化后自然提升为其中心扩张（衔卷四第 6 章李代数上同调）。
 
 > [!IMPORTANT] 定理 15.1（Witt 代数二阶上同调与 Virasoro 代数）
 > Witt 代数的二阶平凡系数李代数上同调满足 $H^2(\mathrm{Witt}, {\mathbb{C}}) \cong {\mathbb{C}}$，由反对称 $2$-上循环
@@ -331,7 +331,7 @@ $$
 [M, T] = 0, \qquad [M, S] = 0. \tag{15.20}
 $$
 
-显然 $M = I$（对角不变量）与 $M = C$（电荷共轭不变量）恒满足式 (15.20)。对仿射 $\widehat{{\mathfrak{su}}}(2)_k$（Coxeter 数 $h^\vee_{\mathrm{ADE}} = k + 2$），**Cappelli–Itzykson–Zuber（CIZ）定理**给出了全部非负整数模不变量的完备 **ADE 分类**（呼应卷四·第 4、13 章单链 Dynkin 图）：对角型 $A_{k+1}$（任意 $k \ge 1$）、轨形型 $D_{\frac{k}{2}+2}$（偶数 $k \ge 4$）以及三个例外不变量 $E_6$（$k = 10$）、$E_7$（$k = 16$）、$E_8$（$k = 28$）；最小模型 $\mathcal{M}(p, p')$ 的模不变量则由一对 ADE 图 $(G_{p'}, G_p)$ 分类，例如例 15.8 中的三态 Potts 模型（$p = 6, p' = 5$）对应非对角对 $(A_4, D_4)$。
+显然 $M = I$（对角不变量）与 $M = C$（电荷共轭不变量）恒满足式 (15.20)。对仿射 $\widehat{{\mathfrak{su}}}(2)_k$（Coxeter 数 $h^\vee_{\mathrm{ADE}} = k + 2$），**Cappelli–Itzykson–Zuber（CIZ）定理**给出了全部非负整数模不变量的完备 **ADE 分类**（呼应卷四第 4、13 章单链 Dynkin 图）：对角型 $A_{k+1}$（任意 $k \ge 1$）、轨形型 $D_{\frac{k}{2}+2}$（偶数 $k \ge 4$）以及三个例外不变量 $E_6$（$k = 10$）、$E_7$（$k = 16$）、$E_8$（$k = 28$）；最小模型 $\mathcal{M}(p, p')$ 的模不变量则由一对 ADE 图 $(G_{p'}, G_p)$ 分类，例如例 15.8 中的三态 Potts 模型（$p = 6, p' = 5$）对应非对角对 $(A_4, D_4)$。
 
 ### 15.3.1 融合环、Verlinde 公式与边界 Cardy 条件
 
@@ -375,7 +375,7 @@ $$
 
 ## 15.4 仿射 Kac–Moody 代数与 WZW 模型
 
-若二维共形场论在 Virasoro 对称性之外还享有紧李群 $G$ 的局部手征规范流对称性，便得到**Wess–Zumino–Witten（WZW）模型**。其对称代数是有限维单李代数 ${\mathfrak{g}} = \operatorname{Lie}(G)_{\mathbb{C}}$ 的仿射中心扩张（衔卷四·第 14 章）。
+若二维共形场论在 Virasoro 对称性之外还享有紧李群 $G$ 的局部手征规范流对称性，便得到**Wess–Zumino–Witten（WZW）模型**。其对称代数是有限维单李代数 ${\mathfrak{g}} = \operatorname{Lie}(G)_{\mathbb{C}}$ 的仿射中心扩张（衔卷四第 14 章）。
 
 > [!NOTE] 定义 15.10（仿射 Kac–Moody 代数与手征流 OPE）
 > 设 ${\mathfrak{g}}$ 为有限维复单李代数，配归一化不变对称双线性型 $(\cdot \mid \cdot)$（长根满足 $(\theta\mid\theta) = 2$），记对偶 Coxeter 数为 $h^\vee$。选定基 $\{t^a\}$ 与对偶基 $\{t_a\}$（满足 $(t^a\mid t_b) = \delta^a_b$，度规 $\kappa^{ab} \coloneqq (t^a\mid t^b)$，结构常数 $[t^a, t^b] = f^{ab}{}_c t^c$），使伴随 Casimir 算子满足 $\sum_a \operatorname{ad}(t^a)\operatorname{ad}(t_a) = 2h^\vee\,\mathrm{id}_{\mathfrak{g}}$。非扭**仿射 Kac–Moody 代数**（affine Kac–Moody algebra）$\widehat{{\mathfrak{g}}} \coloneqq {\mathfrak{g}} \otimes {\mathbb{C}}[t, t^{-1}] \oplus {\mathbb{C}} K$（记 $J_m^a \coloneqq t^a \otimes t^m$）由以下对易关系定义：
@@ -491,7 +491,7 @@ $$
 
   其中圆括号恒为零来自 Arnold 恒等式 $\frac{1}{z_{ij}z_{jk}} + \frac{1}{z_{jk}z_{ki}} + \frac{1}{z_{ki}z_{ij}} = 0$。故 $\mathcal{A}\wedge\mathcal{A} = 0$，KZ 联络严格平坦。 $\blacksquare$
 
-由于平坦联络的平行移动仅依赖路径同伦类，KZ 方程的解空间天然承载基本群 $\pi_1(\operatorname{Conf}_n({\mathbb{C}}) / S_n) = B_n$（Artin 辫群）的**单值表示**（monodromy representation）。**Drinfeld–Kohno 定理**断言：该单值表示等价于卷四·第 15 章量子群 $U_q({\mathfrak{g}})$ 在参数 $q = \exp\!\bigl(\frac{i\pi}{k + h^\vee}\bigr)$ 处的普适 $R$-矩阵辫表示；当 $k \in {\mathbb{Z}}_{\ge 0}$ 为正整数水平时，它进一步与第 18 章三维 Chern–Simons 拓扑场论在带孔曲面上的共形块丛严格吻合（并退化为第 3 章 Gaudin 可积模型）。
+由于平坦联络的平行移动仅依赖路径同伦类，KZ 方程的解空间天然承载基本群 $\pi_1(\operatorname{Conf}_n({\mathbb{C}}) / S_n) = B_n$（Artin 辫群）的**单值表示**（monodromy representation）。**Drinfeld–Kohno 定理**断言：该单值表示等价于卷四第 15 章量子群 $U_q({\mathfrak{g}})$ 在参数 $q = \exp\!\bigl(\frac{i\pi}{k + h^\vee}\bigr)$ 处的普适 $R$-矩阵辫表示；当 $k \in {\mathbb{Z}}_{\ge 0}$ 为正整数水平时，它进一步与第 18 章三维 Chern–Simons 拓扑场论在带孔曲面上的共形块丛严格吻合（并退化为第 3 章 Gaudin 可积模型）。
 
 ## 15.5 顶点算子代数（VOA）公理化与模张量范畴
 
@@ -735,8 +735,8 @@ print("Ising S^2=I, (ST)^3=I and Verlinde fusion ring verified")
 > [!NOTE] 多维视角贯通：临界现象、量子可积性、辫范畴与拓扑场论
 > 将二维 CFT 与 VOA 置于数学物理全图谱中，可见四重深层交汇：
 >   (1) **统计力学重整化群固定点**（衔接第 12 章与第 3 章）：二维临界格点模型（Ising、Potts、六顶点与 Heisenberg 自旋链）在连续极限下流向共形固定点，其普适临界指数与有限尺度 Casimir 振幅 $-\frac{\pi c}{6L}$ 分别锁定于 Kac 表权值与 Virasoro 中心荷；
->   (2) **无限维李代数与量子群**（衔接卷四·第 14–15 章）：仿射 Kac–Moody 代数经 Sugawara 嵌入与 GKO 陪集构造给出幺正最小模型与 WZW 理论，而 KZ 平坦联络的单值表示经 Drinfeld–Kohno 定理严格等价于量子群 $U_q({\mathfrak{g}})$ 的 $R$-矩阵表示；
->   (3) **模张量范畴与三维拓扑场论**（衔接卷一·第 12 章与第 18 章）：有理 $C_2$-余有限 VOA 的模范畴构成模张量范畴，使得二维手征 WZW 共形块与三维 Chern–Simons 规范理论的体–边对应成为同一 MTC 数据的两个投影；
+>   (2) **无限维李代数与量子群**（衔接卷四第 14–15 章）：仿射 Kac–Moody 代数经 Sugawara 嵌入与 GKO 陪集构造给出幺正最小模型与 WZW 理论，而 KZ 平坦联络的单值表示经 Drinfeld–Kohno 定理严格等价于量子群 $U_q({\mathfrak{g}})$ 的 $R$-矩阵表示；
+>   (3) **模张量范畴与三维拓扑场论**（衔接卷一第 12 章与第 18 章）：有理 $C_2$-余有限 VOA 的模范畴构成模张量范畴，使得二维手征 WZW 共形块与三维 Chern–Simons 规范理论的体–边对应成为同一 MTC 数据的两个投影；
 >   (4) **数论与模形式**（衔接卷六）：环面特征标的 $\mathrm{SL}_2({\mathbb{Z}})$ 模不变性、偶幺模格 VOA 与魔群 Moonshine 模 $V^\natural$ 将有限单群、模函数 $j(\tau)$ 与量子场论配分函数编织在同一代数结构之中。
 
 ## 本章习题

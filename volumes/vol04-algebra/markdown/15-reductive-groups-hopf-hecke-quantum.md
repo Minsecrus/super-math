@@ -7,7 +7,7 @@
 
 ## 15.1 仿射代数群与 Bruhat 分解
 
-本节 $k$ 为域，${\mathbf{CAlg}}_k$ 为交换 $k$-代数范畴，$\otimes=\otimes_k$。对 $A\in{\mathbf{CAlg}}_k$ 记 $h^A=\operatorname{Hom}_{k\text{-alg}}(A,-)\colon{\mathbf{CAlg}}_k\to{\mathbf{Set}}$。米田引理（卷一·第 4 章）给出 $\operatorname{Hom}(h^A,h^B)\cong\operatorname{Hom}_{k\text{-alg}}(B,A)$，即 $A\mapsto h^A$ 是 ${\mathbf{CAlg}}_k^{\mathrm{op}}$ 到函子范畴的全忠实嵌入，其像正是仿射 $k$-概形的点函子（第 11.1 节）。由于 $A\otimes B$ 是 ${\mathbf{CAlg}}_k$ 中的余积，$h^{A\otimes B}\cong h^A\times h^B$；$h^k$ 是终对象。
+本节 $k$ 为域，${\mathbf{CAlg}}_k$ 为交换 $k$-代数范畴，$\otimes=\otimes_k$。对 $A\in{\mathbf{CAlg}}_k$ 记 $h^A=\operatorname{Hom}_{k\text{-alg}}(A,-)\colon{\mathbf{CAlg}}_k\to{\mathbf{Set}}$。米田引理（卷一第 4 章）给出 $\operatorname{Hom}(h^A,h^B)\cong\operatorname{Hom}_{k\text{-alg}}(B,A)$，即 $A\mapsto h^A$ 是 ${\mathbf{CAlg}}_k^{\mathrm{op}}$ 到函子范畴的全忠实嵌入，其像正是仿射 $k$-概形的点函子（第 11.1 节）。由于 $A\otimes B$ 是 ${\mathbf{CAlg}}_k$ 中的余积，$h^{A\otimes B}\cong h^A\times h^B$；$h^k$ 是终对象。
 
 ### 15.1.1 仿射群概形与坐标 Hopf 代数
 
@@ -18,7 +18,7 @@
 
   (1) 加法群 ${\mathbb{G}_a}(R)=(R,+)$：${\mathcal{O}}({\mathbb{G}_a})=k[T]$，余乘法 $\Delta T=T\otimes1+1\otimes T$，余单位 $\varepsilon(T)=0$，对极 $S(T)=-T$。(2) 乘法群 ${\mathbb{G}_m}(R)=R^\times$：${\mathcal{O}}({\mathbb{G}_m})=k[T,T^{-1}]$，$\Delta T=T\otimes T$，$\varepsilon(T)=1$，$S(T)=T^{-1}$。(3) 单位根群 $\mu_n(R)=\{r\in R\mid r^n=1\}$：${\mathcal{O}}(\mu_n)=k[T]/(T^n-1)$，结构由 ${\mathbb{G}_m}$ 诱导。(4) $\mathrm{GL}_n$：${\mathcal{O}}(\mathrm{GL}_n)=k[T_{ij}][1/\det]$，泛元素是矩阵 $(T_{ij})\in\mathrm{GL}_n({\mathcal{O}}(\mathrm{GL}_n))$——每个 $g\in\mathrm{GL}_n(R)$ 对应唯一的同态 $T_{ij}\mapsto g_{ij}$；矩阵乘法对偶为 $\Delta(T_{ij})=\sum_{l}T_{il}\otimes T_{lj}$，$\varepsilon(T_{ij})=\delta_{ij}$，$S(T_{ij})$ 是 $(T_{ij})^{-1}=\det^{-1}\operatorname{adj}(T_{ij})$ 的 $(i,j)$ 元。$\mathrm{SL}_n$ 的坐标环为 $k[T_{ij}]/(\det-1)$。(5) 对 $C\in\mathrm{GL}_n(k)$，$G(R)=\{A\in\mathrm{GL}_n(R)\mid A^{\mathsf T}CA=C\}$ 由多项式方程定义，是 $\mathrm{GL}_n$ 的闭子群；$C$ 取对称或交错非退化矩阵时得到正交群与辛群。
 
-  (6)（算术例子）设 $d$ 为非平方整数，$k={\mathbb{Q}}$。**范数一环面**（norm-one torus）$T_d(R)=\{(x,y)\in R^2\mid x^2-dy^2=1\}$ 以 $(x,y)(x',y')=(xx'+dyy',\ xy'+x'y)$ 为乘法，单位 $(1,0)$，逆 $(x,-y)$；${\mathcal{O}}(T_d)={\mathbb{Q}}[X,Y]/(X^2-dY^2-1)$，$\Delta X=X\otimes X+dY\otimes Y$，$\Delta Y=X\otimes Y+Y\otimes X$。对应 $(x,y)\leftrightarrow x+y\sqrt d$ 把 $T_d({\mathbb{Q}})$ 等同于 ${\mathbb{Q}}(\sqrt d)$ 中范数为 $1$ 的元素；同一方程在 ${\mathbb{Z}}$ 上定义群概形，其 ${\mathbb{Z}}$-点是 ${\mathbb{Z}}[\sqrt d]$ 中范数为 $1$ 的单位，$d>0$ 时它们恰为 $\pm\eta^m$（$m\in{\mathbb{Z}}$），$\eta$ 为 Pell 方程 $x^2-dy^2=1$ 的基本解（卷六·第 1.2 节）。在包含 $\sqrt d$ 的域上，$(x,y)\mapsto x+y\sqrt d$ 给出同构 $T_d\cong{\mathbb{G}_m}$，逆为 $u\mapsto\bigl(\frac{u+u^{-1}}2,\frac{u-u^{-1}}{2\sqrt d}\bigr)$。但在 ${\mathbb{Q}}$ 上 $T_d\not\cong{\mathbb{G}_m}$：${\mathbb{Q}}$ 上的同态 $T_d\to{\mathbb{G}_m}$ 由 $T$ 的像决定，它是 ${\mathcal{O}}(T_d)$ 中满足 $\Delta a=a\otimes a$、$\varepsilon(a)=1$ 的类群元。基变换到 ${\mathbb{Q}}(\sqrt d)$ 后 ${\mathcal{O}}(T_d)\otimes{\mathbb{Q}}(\sqrt d)={\mathbb{Q}}(\sqrt d)[u,u^{-1}]$，$u=X+Y\sqrt d$，$\Delta u=u\otimes u$；比较 $\Delta(\sum_mc_mu^m)=\sum_mc_mu^m\otimes u^m$ 的系数知类群元恰为 $u^m$（$m\in{\mathbb{Z}}$）。共轭 $\sqrt d\mapsto-\sqrt d$ 把 $u$ 变为 $X-Y\sqrt d=u^{-1}$，故 $u^m$ 属于 ${\mathcal{O}}(T_d)$ 当且仅当 $m=0$。于是 $T_d$ 在 ${\mathbb{Q}}$ 上只有平凡特征标，而 ${\mathbb{G}_m}$ 有特征标 $t\mapsto t$。$d<0$ 时也可直接看出：$T_d({\mathbb{R}})$ 是紧圆周，而 ${\mathbb{G}_m}({\mathbb{R}})={\mathbb{R}}^\times$ 不紧。
+  (6)（算术例子）设 $d$ 为非平方整数，$k={\mathbb{Q}}$。**范数一环面**（norm-one torus）$T_d(R)=\{(x,y)\in R^2\mid x^2-dy^2=1\}$ 以 $(x,y)(x',y')=(xx'+dyy',\ xy'+x'y)$ 为乘法，单位 $(1,0)$，逆 $(x,-y)$；${\mathcal{O}}(T_d)={\mathbb{Q}}[X,Y]/(X^2-dY^2-1)$，$\Delta X=X\otimes X+dY\otimes Y$，$\Delta Y=X\otimes Y+Y\otimes X$。对应 $(x,y)\leftrightarrow x+y\sqrt d$ 把 $T_d({\mathbb{Q}})$ 等同于 ${\mathbb{Q}}(\sqrt d)$ 中范数为 $1$ 的元素；同一方程在 ${\mathbb{Z}}$ 上定义群概形，其 ${\mathbb{Z}}$-点是 ${\mathbb{Z}}[\sqrt d]$ 中范数为 $1$ 的单位，$d>0$ 时它们恰为 $\pm\eta^m$（$m\in{\mathbb{Z}}$），$\eta$ 为 Pell 方程 $x^2-dy^2=1$ 的基本解（卷六第 1.2 节）。在包含 $\sqrt d$ 的域上，$(x,y)\mapsto x+y\sqrt d$ 给出同构 $T_d\cong{\mathbb{G}_m}$，逆为 $u\mapsto\bigl(\frac{u+u^{-1}}2,\frac{u-u^{-1}}{2\sqrt d}\bigr)$。但在 ${\mathbb{Q}}$ 上 $T_d\not\cong{\mathbb{G}_m}$：${\mathbb{Q}}$ 上的同态 $T_d\to{\mathbb{G}_m}$ 由 $T$ 的像决定，它是 ${\mathcal{O}}(T_d)$ 中满足 $\Delta a=a\otimes a$、$\varepsilon(a)=1$ 的类群元。基变换到 ${\mathbb{Q}}(\sqrt d)$ 后 ${\mathcal{O}}(T_d)\otimes{\mathbb{Q}}(\sqrt d)={\mathbb{Q}}(\sqrt d)[u,u^{-1}]$，$u=X+Y\sqrt d$，$\Delta u=u\otimes u$；比较 $\Delta(\sum_mc_mu^m)=\sum_mc_mu^m\otimes u^m$ 的系数知类群元恰为 $u^m$（$m\in{\mathbb{Z}}$）。共轭 $\sqrt d\mapsto-\sqrt d$ 把 $u$ 变为 $X-Y\sqrt d=u^{-1}$，故 $u^m$ 属于 ${\mathcal{O}}(T_d)$ 当且仅当 $m=0$。于是 $T_d$ 在 ${\mathbb{Q}}$ 上只有平凡特征标，而 ${\mathbb{G}_m}$ 有特征标 $t\mapsto t$。$d<0$ 时也可直接看出：$T_d({\mathbb{R}})$ 是紧圆周，而 ${\mathbb{G}_m}({\mathbb{R}})={\mathbb{R}}^\times$ 不紧。
 
 > [!IMPORTANT] 命题 15.3（群结构与余乘法）
 > 设 $A\in{\mathbf{CAlg}}_k$，$m\colon A\otimes A\to A$ 为乘法，$\eta\colon k\to A$ 为单位映射。在函子 $h^A$ 上给出（关于 $R$ 自然的）群结构，等价于给出 $k$-代数同态 $\Delta\colon A\to A\otimes A$、$\varepsilon\colon A\to k$、$S\colon A\to A$，满足
@@ -265,7 +265,7 @@ $$
 ### 15.2.4 模范畴的幺半结构与 Tannaka 重构
 
 > [!IMPORTANT] 命题 15.27（表示范畴的幺半结构）
-> 设 $H$ 为双代数。对左 $H$-模 $V,W$，令 $x\cdot(v\otimes w)=\sum x_{(1)}v\otimes x_{(2)}w$，单位对象为以 $\varepsilon$ 作用的 $k$，结合同构取向量空间的通常同构；则 $H$-模范畴成为幺半范畴（卷一·第 12 章），遗忘函子是严格幺半函子。若 $H$ 是 Hopf 代数，则有限维 $V$ 的对偶空间以 $(x\cdot f)(v)=f(S(x)v)$ 成为 $H$-模，且求值 $V^*\otimes V\to k$ 与余求值 $k\to V\otimes V^*$ 是模同态，从而每个有限维模都有对偶；若 $S$ 可逆（例如 $H$ 有限维，或下文的 $U_q({\mathfrak{sl}}_2)$），另一侧的对偶用 $S^{-1}$ 同样定义，有限维模范畴是刚性的。若 $H$ 余交换，对换 $\tau\colon V\otimes W\to W\otimes V$ 是模同构，范畴是对称幺半的。
+> 设 $H$ 为双代数。对左 $H$-模 $V,W$，令 $x\cdot(v\otimes w)=\sum x_{(1)}v\otimes x_{(2)}w$，单位对象为以 $\varepsilon$ 作用的 $k$，结合同构取向量空间的通常同构；则 $H$-模范畴成为幺半范畴（卷一第 12 章），遗忘函子是严格幺半函子。若 $H$ 是 Hopf 代数，则有限维 $V$ 的对偶空间以 $(x\cdot f)(v)=f(S(x)v)$ 成为 $H$-模，且求值 $V^*\otimes V\to k$ 与余求值 $k\to V\otimes V^*$ 是模同态，从而每个有限维模都有对偶；若 $S$ 可逆（例如 $H$ 有限维，或下文的 $U_q({\mathfrak{sl}}_2)$），另一侧的对偶用 $S^{-1}$ 同样定义，有限维模范畴是刚性的。若 $H$ 余交换，对换 $\tau\colon V\otimes W\to W\otimes V$ 是模同构，范畴是对称幺半的。
 
 **证明.** $\Delta$ 是代数同态保证 $V\otimes W$ 是模；余结合律保证 $(u\otimes v)\otimes w\mapsto u\otimes(v\otimes w)$ 是模同态；余单位律保证 $k\otimes V\cong V$ 是模同态。求值映射：$\sum(x_{(1)}f)(x_{(2)}v)=\sum f(S(x_{(1)})x_{(2)}v)=\varepsilon(x)f(v)$，余求值同理用另一侧的对极恒等式。余交换时 $\tau(x\cdot(v\otimes w))=\sum x_{(2)}w\otimes x_{(1)}v=x\cdot\tau(v\otimes w)$。 $\blacksquare$
 
@@ -463,7 +463,7 @@ $$
 > c_{U,V\otimes W}=(\mathrm{id}_V\otimes c_{U,W})(c_{U,V}\otimes\mathrm{id}_W),\qquad c_{U\otimes V,W}=(c_{U,W}\otimes\mathrm{id}_V)(\mathrm{id}_U\otimes c_{V,W}),
 > $$
 >
->   故 $H$-模范畴是辫幺半范畴（卷一·第 12 章），且三角时为对称的。对模 $V$，$\sigma_i\mapsto\check R_{i,i+1}$（在第 $i,i+1$ 因子上作用 $\check R=c_{V,V}$）给出 $B_n\to\operatorname{Aut}_H(V^{\otimes n})$。
+>   故 $H$-模范畴是辫幺半范畴（卷一第 12 章），且三角时为对称的。对模 $V$，$\sigma_i\mapsto\check R_{i,i+1}$（在第 $i,i+1$ 因子上作用 $\check R=c_{V,V}$）给出 $B_n\to\operatorname{Aut}_H(V^{\otimes n})$。
 
 **证明.** 模同态：$c(x\cdot(v\otimes w))=\tau\mathcal R\Delta(x)(v\otimes w)=\tau\Delta^{\mathrm{op}}(x)\mathcal R(v\otimes w)=\Delta(x)\tau\mathcal R(v\otimes w)$。第一个六边形：$c_{U,V\otimes W}=\tau_{23}\tau_{12}\,(\mathrm{id}\otimes\Delta)(\mathcal R)=\tau_{23}\tau_{12}\mathcal R_{13}\mathcal R_{12}$；右边为 $\tau_{23}\mathcal R_{23}\tau_{12}\mathcal R_{12}=\tau_{23}\tau_{12}\mathcal R_{13}\mathcal R_{12}$（因 $\tau_{12}^{-1}\mathcal R_{23}\tau_{12}=\mathcal R_{13}$）。第二个同理用 $(\Delta\otimes\mathrm{id})\mathcal R=\mathcal R_{13}\mathcal R_{23}$。对辫关系，记 $P_{ij}$ 为对换，类似地把对换移到左边得
   
@@ -512,15 +512,15 @@ $$
 
 **证明要点.** 由 Alexander 定理，每个定向链环是某个辫的闭包；由 Markov 定理（证明从略），两个辫的闭包同痕当且仅当它们可经共轭与稳定化 $\beta\leftrightarrow\beta\sigma_n^{\pm1}\in B_{n+1}$ 互相转化。共轭不变性：迹的循环性，且 $\check R_0$ 与 $K\otimes K=\Delta(K)$ 交换。稳定化不变性：直接计算第二因子上的偏迹 $\operatorname{tr}_2\bigl(\check R_0^{\pm1}(1\otimes K)\bigr)=q^{\pm2}\mathrm{id}_V$，它恰被 $e$ 增加 $\pm1$ 时的因子 $q^{\mp2}$ 抵消。拆接关系：$L_\pm,L_0$ 分别为 $\alpha\sigma_i^{\pm1}\gamma$ 与 $\alpha\gamma$ 的闭包，由 $\check R_0-\check R_0^{-1}=(q-q^{-1})\mathrm{id}$ 得 $q^2J_+-q^{-2}J_-=(q-q^{-1})J_0$；代入 $t=q^{-2}$、$q-q^{-1}=t^{1/2}-t^{-1/2}$ 即为 Jones 拆接关系。平凡纽结取 $\beta=1\in B_1$，$J=\operatorname{tr} K/(q+q^{-1})=1$。在闭辫图内反复切换交叉可化为平凡链环，故拆接关系与归一化决定 $J$，从而 $J=V$。 $\blacksquare$
 
-例如 $\sigma_1^2\in B_2$ 的闭包是正 Hopf 链环，$J=q^{-1}+q^{-5}$，代入得 $-t^{1/2}-t^{5/2}$；$\sigma_1^3$ 的闭包是右手三叶结，$J=q^{-2}+q^{-6}-q^{-8}$，代入得 $t+t^3-t^4$。镜像对应 $t\mapsto t^{-1}$，而三叶结的多项式不在此变换下不变，故三叶结不与其镜像同痕（卷五·第 13 章从 Kauffman 括号出发得到同一多项式）。
+例如 $\sigma_1^2\in B_2$ 的闭包是正 Hopf 链环，$J=q^{-1}+q^{-5}$，代入得 $-t^{1/2}-t^{5/2}$；$\sigma_1^3$ 的闭包是右手三叶结，$J=q^{-2}+q^{-6}-q^{-8}$，代入得 $t+t^3-t^4$。镜像对应 $t\mapsto t^{-1}$，而三叶结的多项式不在此变换下不变，故三叶结不与其镜像同痕（卷五第 13 章从 Kauffman 括号出发得到同一多项式）。
 
-## 15.4 符号镜像：$R$-矩阵与 Bruhat 胞腔
+## 15.4 符号计算：$R$-矩阵与 Bruhat 胞腔
 
 ### 15.4.1 SymPy：Yang–Baxter 方程、Hecke 关系与 $\mathrm{GL}_3({\mathbb{F}}_2)$ 的胞腔
 
 ——
 
-#### 数值与代码镜像：Python / SymPy：$U_q({\mathfrak{sl}}_2)$ 基本表示的 $R$-矩阵与 $\mathrm{GL}_3({\mathbb{F}}_2)$ 的 Bruhat 分解
+#### Python / SymPy：$U_q({\mathfrak{sl}}_2)$ 基本表示的 $R$-矩阵与 $\mathrm{GL}_3({\mathbb{F}}_2)$ 的 Bruhat 分解
 
 脚本分两部分。第一部分在 $V_1$ 上写出 $E,F,K$ 与例 15.46 的 $R_0$，用 `TensorProduct` 构造 $V^{\otimes2}$ 与 $V^{\otimes3}$ 上的算子，验证定义关系、缠绕性 $R_0\Delta(x)=\Delta^{\mathrm{op}}(x)R_0$、Yang–Baxter 方程（$R_{13}$ 由 $R_{12}$ 经对换 $P_{23}$ 共轭得到）、$\check R_0$ 的二次关系与辫关系，并按定理 15.47 计算 $\sigma_1^3$ 闭包的不变量。第二部分枚举 ${\mathbb{F}}_2$ 上全部 $512$ 个 $3\times3$ 矩阵，取出可逆者与上三角者，计算每个 $B\times B$ 轨道，记录其中置换矩阵的个数、对应置换的逆序数与轨道大小。
 
@@ -595,7 +595,7 @@ print("sum:", sum(c[2] for c in cells), "=", len(Bor), "*",
 
 ——
 
-#### 数值与代码镜像：Lean 4：由逆序数验证 $|\mathrm{GL}_3({\mathbb{F}}_q)|=|B|\sum_wq^{\ell(w)}$（$q=2,3$）
+#### Lean 4：由逆序数验证 $|\mathrm{GL}_3({\mathbb{F}}_q)|=|B|\sum_wq^{\ell(w)}$（$q=2,3$）
 
 下面在 Lean 4 核心语言中用列表定义逆序数，列出 $S_3$ 的六个元素，定义 $\sum_wq^{\ell(w)}$，并陈述推论 15.12 在 $q=2$ 与 $q=3$ 时的数值形式：$|B|=(q-1)^3q^3$ 分别为 $8$ 与 $216$，右边是逐列计数 $(q^3-1)(q^3-q)(q^3-q^2)$。两边都是闭项，证明方式是用 `decide` 对自然数等式求值。
 
@@ -623,11 +623,11 @@ theorem bruhat_F3 : 216 * poin 3 = (27 - 1) * (27 - 3) * (27 - 9) := by decide
 ——
 
 > [!NOTE] 分类不变量账本与跨章贯通
-> - **群与 Hopf 代数**：仿射群概形与交换 Hopf 代数反等价（米田引理，卷一·第 4 章；仿射概形与交换环的反等价，第 11.1 节）。群的表示等同于坐标环的余模，${\mathbb{G}_m}^r$ 的表示等同于 ${\mathbb{Z}}^r$-分次。李代数由对偶数点给出，但在特征 $p$ 下域值点与李代数都不足以决定群（$\mu_p$）。
+> - **群与 Hopf 代数**：仿射群概形与交换 Hopf 代数反等价（米田引理，卷一第 4 章；仿射概形与交换环的反等价，第 11.1 节）。群的表示等同于坐标环的余模，${\mathbb{G}_m}^r$ 的表示等同于 ${\mathbb{Z}}^r$-分次。李代数由对偶数点给出，但在特征 $p$ 下域值点与李代数都不足以决定群（$\mu_p$）。
 > - **约化群的完全不变量**：代数闭域上连通约化群在同构下由根数据 $(X^*,\Phi,X_*,\Phi^\vee)$ 完全分类；半单部分的根系回到第 13.3 节的 Dynkin 图，而根数据还记录了中心与基本群（$\mathrm{SL}_n$ 与 $\mathrm{PGL}_n$ 的区别）。旗对的 $G$-轨道由 Weyl 群完全分类（Bruhat 分解），胞腔大小 $|B|q^{\ell(w)}$ 使 $|G({\mathbb{F}}_q)|$ 与旗簇点数成为 $q$ 的多项式；旗簇的点数 $\sum_wq^{\ell(w)}$ 与第 12.3 节 Weil 猜想的框架一致：它的 $\ell$-进上同调集中在偶数次，第 $2i$ 个 Betti 数为长度等于 $i$ 的 $w$ 的个数。
-> - **表示范畴与不变量**：双代数给出幺半范畴，Hopf 代数给出刚性，准三角结构给出辫结构，三角结构给出对称结构（卷一·第 12 章）；Tannaka 重构从带纤维函子的张量范畴恢复 Hopf 代数，但 Grothendieck 环不够（$D_4$ 与 $Q_8$）。在几何作用一侧，线性约化群的不变量环有限生成（Hilbert），伪反射群给出多项式不变量环（Chevalley–Shephard–Todd），GIT 商 $X/\!\!/_{\!L}\,G$ 借助 Hilbert–Mumford 数值判据为第 12.3 节商叠 $[X/G]$ 提供射影概形模型。
+> - **表示范畴与不变量**：双代数给出幺半范畴，Hopf 代数给出刚性，准三角结构给出辫结构，三角结构给出对称结构（卷一第 12 章）；Tannaka 重构从带纤维函子的张量范畴恢复 Hopf 代数，但 Grothendieck 环不够（$D_4$ 与 $Q_8$）。在几何作用一侧，线性约化群的不变量环有限生成（Hilbert），伪反射群给出多项式不变量环（Chevalley–Shephard–Todd），GIT 商 $X/\!\!/_{\!L}\,G$ 借助 Hilbert–Mumford 数值判据为第 12.3 节商叠 $[X/G]$ 提供射影概形模型。
 > - **形变与 $D$-模**：Hecke 代数 $H_q(S_n)$ 是 ${\mathbb{Z}}[S_n]$ 的平坦形变，$q$ 为素数幂时等于 $\operatorname{End}_G(\operatorname{Ind}_B^G\mathbf1)$，其 Kazhdan–Lusztig 基与多项式 $P_{y,w}(q)$ 经完整 $D$-模、Beilinson–Bernstein 局部化与 Riemann–Hilbert 对应连通 Schubert 簇交上同调与 BGG 范畴 $\mathcal{O}$；$q=1$ 回到第 3.3 节的对称群表示，单位根处的不半单性与模表示中 Maschke 定理的失效平行。$U_q({\mathfrak{g}})$ 是 $U({\mathfrak{g}})$（第 14.2 节）的形变，$q$ 非单位根时 $U_q({\mathfrak{sl}}_2)$ 的有限维不可约表示由 $(n,\pm)$ 完全分类，与 ${\mathfrak{sl}}_2$ 平行。
-> - **辫与纽结**：泛 $R$-矩阵满足 Yang–Baxter 方程，给出辫群表示；二维表示上它经 $H_{q^2}(S_n)$ 分解，量子化 Schur–Weyl 对偶，并以加权迹给出 Jones 多项式（卷五·第 13 章）。
+> - **辫与纽结**：泛 $R$-矩阵满足 Yang–Baxter 方程，给出辫群表示；二维表示上它经 $H_{q^2}(S_n)$ 分解，量子化 Schur–Weyl 对偶，并以加权迹给出 Jones 多项式（卷五第 13 章）。
 
 ## 本章习题
 

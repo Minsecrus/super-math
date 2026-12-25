@@ -8,7 +8,7 @@ r"""computation_md.py — 将第五、六卷 LaTeX 源码高质量转换为语�
   4. 完整环境转换：definition/theorem/proposition/lemma/corollary/example/remark/proof/solution，
      intuition/pitfall/masterbox/codemirror，itemize/enumerate/exercises（支持嵌套），
      tabular/tabularx/booktabs，tikzcd -> Mermaid，瑞士网格前言与英中索引。
-  5. 代码镜像还原：支持 rust/python/haskell/typescript/lean/verbatim，还原 texcl=true 注释转义。
+  5. 代码块还原：支持 rust/python/haskell/typescript/lean/verbatim，还原 texcl=true 注释转义。
   6. 严格静态校验：拒绝任何残留 LaTeX 结构命令或未还原占位符。
 """
 
@@ -1177,7 +1177,7 @@ def convert_tex(
             return "\n" + blockquote_lines(body, f"[!WARNING] {opt_md}" if opt_md else "[!WARNING] 误区") + "\n"
         if env == "masterbox":
             return "\n" + blockquote_lines(body, f"[!NOTE] {opt_md}" if opt_md else "[!NOTE] 前后联系") + "\n"
-        heading = f"### {opt_md}" if opt_md else "### 代码镜像"
+        heading = f"### {opt_md}" if opt_md else "### 代码"
         return f"\n{heading}\n\n{body}\n"
 
     text = re.sub(
@@ -1222,7 +1222,20 @@ def validate_and_write(path: Path, content: str) -> None:
         raise ValueError(f"Unconverted structural markup in {path}: {sorted(set(bad_cmds))}")
     if re.search(r"@@(?:CODE|DIAG|MDDIAG|TBL|MATH)\d+@@", content):
         raise ValueError(f"Unrestored placeholder in {path}")
-    path.write_text(content, encoding="utf-8", newline="\n")
+    try:
+        if path.exists() and path.read_text(encoding="utf-8") == content:
+            return
+    except OSError:
+        pass
+    import time as _time
+    for _attempt in range(8):
+        try:
+            path.write_text(content, encoding="utf-8", newline="\n")
+            return
+        except OSError:
+            if _attempt == 7:
+                raise
+            _time.sleep(0.25 * (_attempt + 1))
 
 
 def main() -> None:

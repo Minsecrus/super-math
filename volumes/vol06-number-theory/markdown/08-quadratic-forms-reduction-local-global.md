@@ -1,7 +1,7 @@
 # 第 8 章 二次型约化、Hasse–Minkowski 局部整体原理与 Siegel 质量公式
 
 > [!TIP] 从 Gauss 二元型约化到全部完备化上的局部–整体合流
-> 二次型把代数结构（双线性型与 Witt 环，回调卷四·第 1 章）、局部域（第 1 章 ${\mathbb{Q}}_p$ 与 Hensel 引理）与几何数论（第 7 章逐次极小与 Minkowski 约化）编织为一体：
+> 二次型把代数结构（双线性型与 Witt 环，回调卷四第 1 章）、局部域（第 1 章 ${\mathbb{Q}}_p$ 与 Hensel 引理）与几何数论（第 7 章逐次极小与 Minkowski 约化）编织为一体：
 >
 > 1. 在二维正定整二次型中，$\mathrm{SL}_2({\mathbb{Z}})$ 约化域给出类数 $h(D)$ 有限性与窄理想类群同构，而 Gauss 复合律经 Bhargava $2\times 2\times 2$ 立方体展现惊人的对称美；
 > 2. 在高维中，Jacobi $\theta$-函数的模变换直接强制正定偶幺模格仅在 $8 \mid n$ 时存在（$E_8$、$E_8^2/D_{16}^+$、$24$ 个 Niemeier 格及唯一无根格 Leech $\Lambda_{24}$）；
@@ -33,7 +33,7 @@
 - $a \le c \iff |\tau_Q|^2 = \frac{b^2 + |D|}{4a^2} = \frac{4ac}{4a^2} = \frac{c}{a} \ge 1 \iff |\tau_Q| \ge 1$；
 - 边界条件 “$|b|=a$ 或 $a=c$ 时 $b \ge 0$” 恰等价于在左边界 $\operatorname{Re}\tau_Q = -1/2$ 与左半圆弧 $\{|\tau_Q|=1, \operatorname{Re}\tau_Q \le 0\}$ 上选定唯一代表（即排除 $\operatorname{Re}\tau_Q = +1/2$ 以及 $|\tau_Q|=1, \operatorname{Re}\tau_Q > 0$）。
 
-因此 $Q$ 约化当且仅当 $\tau_Q$ 落入模群 $\mathrm{SL}_2({\mathbb{Z}})$ 的标准基本区域 $\mathcal{F}$（卷六·第 3 章）。由于 $\mathcal{F}$ 是 $\mathrm{SL}_2({\mathbb{Z}})\backslash\mathbb{H}$ 的严格基本域（每个轨道恰有一个点落入 $\mathcal{F}$），立得 (1) 的存在性与唯一性。（具体归约算法只需交替执行平移 $b \mapsto b + 2ka$ 使 $|b| \le a$ 与反转 $S:(a,b,c)\mapsto(c,-b,a)$ 直至 $a \le c$，因 $a \in {\mathbb{Z}}_{>0}$ 严格递减故有限步终止。）
+因此 $Q$ 约化当且仅当 $\tau_Q$ 落入模群 $\mathrm{SL}_2({\mathbb{Z}})$ 的标准基本区域 $\mathcal{F}$（卷六第 3 章）。由于 $\mathcal{F}$ 是 $\mathrm{SL}_2({\mathbb{Z}})\backslash\mathbb{H}$ 的严格基本域（每个轨道恰有一个点落入 $\mathcal{F}$），立得 (1) 的存在性与唯一性。（具体归约算法只需交替执行平移 $b \mapsto b + 2ka$ 使 $|b| \le a$ 与反转 $S:(a,b,c)\mapsto(c,-b,a)$ 直至 $a \le c$，因 $a \in {\mathbb{Z}}_{>0}$ 严格递减故有限步终止。）
 
 对于 (2)，由 $|b| \le a \le c$ 得 $|D| = 4ac - b^2 \ge 4a^2 - a^2 = 3a^2$，故 $1 \le a \le \sqrt{|D|/3}$；随后 $|b| \le a$ 有限，且 $c = (b^2 - D)/(4a)$ 唯一确定，故 $h(D) < \infty$。对于 (3)，给定 $(a, b, c)$，验证格 ${\mathfrak{a}} \coloneqq a{\mathbb{Z}} + \frac{-b+\sqrt{D}}{2}{\mathbb{Z}}$ 为 ${\mathcal{O}}_K$-理想（因 $a \mid \frac{b^2 - D}{4} = ac$），且 $\mathrm{SL}_2({\mathbb{Z}})$-等价恰好对应乘以 $K^\times$ 中的主元素 $\lambda$；因 $K$ 无实嵌入，所有非零主理想范数均正，故 $\operatorname{Cl}({\mathcal{O}}_K)$ 与真等价类集精确双射（第 1 章 Minkowski 界亦由此重获）。 $\blacksquare$
 
@@ -168,7 +168,7 @@ $$
 > 2. **混淆 ${\mathbb{Q}}$-有理表示与 ${\mathbb{Z}}$-整数表示**：即使整二次型在 ${\mathbb{R}}$ 与全部 ${\mathbb{Z}}_p$ 上均整表示整数 $m$，也仅保证它在**同一属（genus）中的某一个整格**上表示 $m$，未必是当前指定的那个格（除非该属类数为 $1$，如 $E_8$）。
 > 3. **遗漏 $p=2$ 分支**：在 Hilbert 符号中，奇素数公式在 $p=2$ 处完全失效（例如 $(-1, -1)_2 = -1$ 而 $(-1, -1)_p = +1$ 对一切奇 $p$ 成立）。
 
-## 8.4 属（Genus）、Siegel 质量公式与代码镜像
+## 8.4 属（Genus）、Siegel 质量公式与代码
 
 称两个正定整格 $L_1, L_2$ 属于同一**属**（genus），若它们在 ${\mathbb{R}}$ 上以及在每个 $p$-进整数环 ${\mathbb{Z}}_p$ 上均局部等距（$L_1 \otimes {\mathbb{Z}}_p \cong L_2 \otimes {\mathbb{Z}}_p$）。特别地，全部 $n$ 维正定偶幺模格（$8 \mid n$）构成单个属 $\mathcal{E}_n$。每个属内虽含多个非同构整格，但其自同构群倒数加权和——即**属质量**（mass）——恰好等于全部局部表示密度的 Euler 乘积倒数。
 
@@ -269,7 +269,7 @@ print(f"M_8={siegel_mass(8)}, M_16={m16}, M_24~{float(siegel_mass(24)):.5e}")
 ```
 
 > [!NOTE] 多维视角与跨卷贯通：二次型、模形式与 Adèle 测度
-> 1. **与卷四代数与卷六前后章的串联**：本章把卷四·第 1 章对称双线性型推进到算术整分类，衔接第 1 章 ${\mathbb{Q}}_p$/Hensel 引理与第 7 章 $E_8/\Lambda_{24}$；二元型约化直接通向第 3 章模群 $\mathrm{SL}_2({\mathbb{Z}})$ 基本区域与第 9 章连分数/Pell 方程。
+> 1. **与卷四代数与卷六前后章的串联**：本章把卷四第 1 章对称双线性型推进到算术整分类，衔接第 1 章 ${\mathbb{Q}}_p$/Hensel 引理与第 7 章 $E_8/\Lambda_{24}$；二元型约化直接通向第 3 章模群 $\mathrm{SL}_2({\mathbb{Z}})$ 基本区域与第 9 章连分数/Pell 方程。
 > 2. **向深水区与前沿的辐射**：Selmer 三次反例将在第 14 章由 Tate–Shafarevich 群 $\mathrm{III}$ 统一解释；质量公式的 Adèle 体积推导将在第 10 章 Adèle/Idèle 与第 13 章自守 $\theta$-级数及 Siegel–Weil 公式中严格汇流。
 
 ## 本章习题
@@ -278,5 +278,5 @@ print(f"M_8={siegel_mass(8)}, M_16={m16}, M_24~{float(siegel_mass(24)):.5e}")
 2. **8.2** **[基础]**  使用定义 8.6 的显式公式计算方程 $x^2 + y^2 - 3z^2 = 0$ 相关的 Hilbert 符号 $(1, -3)_v$ 与 $(-1, 3)_v$（改写为 $x^2 + y^2 = 3z^2 \iff 3$ 为 ${\mathbb{Q}}_v(i)$ 范数，即算 $(-1, 3)_v$）在 $v = \infty, 2, 3$ 及其他奇素数上的值，判定该方程在 ${\mathbb{Q}}$ 上是否有非零有理点。
 3. **8.3** **[进阶]**  针对 $p = 2$ 的 Hilbert 符号公式 $(a, b)_2 = (-1)^{\varepsilon(u)\varepsilon(v) + \alpha\omega(v) + \beta\omega(u)}$（$a = 2^\alpha u, b = 2^\beta v$），严格证明双线性性 $(aa', b)_2 = (a, b)_2 (a', b)_2$，并在全部 $8$ 类奇单位平方类代表 $u \in \{1, 3, 5, 7\}\times\{\pm 1\}$ 中验证 $(2, u)_2 = 1 \iff u \equiv \pm 1 \pmod 8$。
 4. **8.4** **[进阶]**  按推论 8.9(1) 的提示补全 Legendre 三平方和定理中 $p = 2$ 的局部可解性分析：证明 $x^2 + y^2 + z^2 - n t^2 = 0$ 在 ${\mathbb{Q}}_2$ 上有非零解，当且仅当 $n \neq 4^a(8b + 7)$；并简要证明有理点化整的 Davenport–Cassels 论证（取最近整点使误差平方和 $\le 3/4 < 1$）。
-5. **8.5** **[挑战]**  在定理 8.5 的证明基础上，验证在 $n = 8$ 时 $E_8$ 的 Jacobi $\theta$-级数 $\Theta_{E_8}(\tau)$ 是权 $4$、水平 $1$ 的全纯模形式（卷六·第 3 章），并因 $\dim M_4(\mathrm{SL}_2({\mathbb{Z}})) = 1$ 直接导出恒等式 $\Theta_{E_8}(\tau) = E_4(\tau) = 1 + 240\sum_{m=1}^\infty \sigma_3(m) q^m$，据此算出 $E_8$ 中范数平方为 $2, 4, 6$ 的格向量精确个数。
+5. **8.5** **[挑战]**  在定理 8.5 的证明基础上，验证在 $n = 8$ 时 $E_8$ 的 Jacobi $\theta$-级数 $\Theta_{E_8}(\tau)$ 是权 $4$、水平 $1$ 的全纯模形式（卷六第 3 章），并因 $\dim M_4(\mathrm{SL}_2({\mathbb{Z}})) = 1$ 直接导出恒等式 $\Theta_{E_8}(\tau) = E_4(\tau) = 1 + 240\sum_{m=1}^\infty \sigma_3(m) q^m$，据此算出 $E_8$ 中范数平方为 $2, 4, 6$ 的格向量精确个数。
 6. **8.6** **[编程]**  编写自包含 Python（`fractions` 与 SymPy）程序：(a) 验证 $16$ 维两个偶幺模格 $E_8 \oplus E_8$ 与 $D_{16}^+$ 的自同构群阶分别为 $2|W(E_8)|^2$ 与 $2^{15}\cdot 16!$，核验其倒数和精确等于质量公式 $m_{16} = \frac{691}{277\,667\,181\,515\,243\,520\,000}$；(b) 利用 $\Theta_{E_8}^2 = E_4^2 = E_8^{\mathrm{Eis}}$ 计算 $E_8^2$ 与 $D_{16}^+$ 在范数平方 $2, 4, 6$ 处的表示数（证明 $r_{D_{16}^+}(2) = r_{E_8^2}(2) = 480$）。

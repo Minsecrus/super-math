@@ -4,7 +4,7 @@
 \chapter{测度构造与 Lebesgue 积分引擎}\label{ch:4}
 
 \begin{intuition}[为何需要重构积分理论？]
-  Riemann 积分把定义域 $[a,b]$ 切成细小区间，用每段上的极值夹逼面积。面对光滑或仅有有限个间断点的函数，这套机制运转良好；但在处理逐点极限与函数空间完备化时却会失效：将 $[0,1]\cap\Q$ 枚举为 $\{q_1,q_2,\dots\}$，令 $f_n = \mathbf{1}_{\{q_1,\dots,q_n\}}$。每个 $f_n$ 仅有有限个间断点，Riemann 可积且 $\int_0^1 f_n\,\dd x = 0$；然而单调递增极限 $f_n \uparrow \mathbf{1}_{[0,1]\cap\Q}$ 是第~1 章例~\ref{ex:ch1-pathologies} 中的 Dirichlet 函数，Riemann 不可积。更重要的是，配备 $L^1$ 距离 $\int |f-g|\,\dd x$ 的 Riemann 可积函数空间并不完备。
+  Riemann 积分把定义域 $[a,b]$ 切成细小区间，用每段上的极值夹逼面积。面对光滑或仅有有限个间断点的函数，这套机制运转良好；但在处理逐点极限与函数空间完备化时会失效：将 $[0,1]\cap\Q$ 枚举为 $\{q_1,q_2,\dots\}$，令 $f_n = \mathbf{1}_{\{q_1,\dots,q_n\}}$。每个 $f_n$ 仅有有限个间断点，Riemann 可积且 $\int_0^1 f_n\,\dd x = 0$；然而单调递增极限 $f_n \uparrow \mathbf{1}_{[0,1]\cap\Q}$ 是第~1 章例~\ref{ex:ch1-pathologies} 中的 Dirichlet 函数，Riemann 不可积。更重要的是，配备 $L^1$ 距离 $\int |f-g|\,\dd x$ 的 Riemann 可积函数空间并不完备。
 
   Lebesgue 的关键思路在于\textbf{从剖分自变量轴改为剖分值域轴}：与其把横轴切碎再问函数值落在何处，不如把纵轴切出窄带 $[y_k, y_{k+1})$，再称量对应水平集 $\{x \mid y_k \le f(x) < y_{k+1}\}$ 的“广义长度”。只要能够给足够丰富的集合族赋予可数可加的测度，逐点极限、极限与积分换序以及 $L^p$ 空间的完备性便得以统一建立。
 \end{intuition}
@@ -277,7 +277,7 @@ Lebesgue 积分的核心优势不仅在于扩大了可积函数类，更在于�
   因 $\int_X 2g\,\dd\mu < \infty$，两边消去得 $\limsup_{n\to\infty} \int_X |f_n - f|\,\dd\mu \le 0$，即 $\int_X |f_n - f|\,\dd\mu \to 0$；再由 $|\int f_n - \int f| \le \int |f_n - f|$ 即证极限换序。
 \end{proof}
 
-控制收敛定理给出了 $L^1$ 收敛的充分条件，但在概率论与鞅论（卷七·第~2 章）中往往无法找到单一控制函数 $g \in L^1$。精确刻画 $L^1$ 收敛的充要条件需要引入\textbf{依测度收敛}与\textbf{一致可积性}：
+控制收敛定理给出了 $L^1$ 收敛的充分条件，但在概率论与鞅论（卷七第~2 章）中往往无法找到单一控制函数 $g \in L^1$。精确刻画 $L^1$ 收敛的充要条件需要引入\textbf{依测度收敛}与\textbf{一致可积性}：
 
 \begin{definition}[依测度收敛与一致可积性]\label{def:ch4-ui-measure-conv}
   设 $(X, \mathcal{F}, \mu)$ 为测度空间，$\{f_n\}_{n=1}^\infty$ 与 $f$ 为实/复值可测函数。
@@ -316,7 +316,7 @@ Lebesgue 积分的核心优势不仅在于扩大了可积函数类，更在于�
 \end{proof}
 
 \begin{remark}[一般测度空间上的 Vitali 定理]\label{rem:ch4-vitali-infinite}
-  当 $\mu(X) = \infty$ 时，除等度可积性外，还需排除质量逃向无穷远，即补充\textbf{一致胎紧条件}（uniform tightness）：对任意 $\varepsilon > 0$，存在有限测度集 $F \in \mathcal{F}$（$\mu(F) < \infty$）使 $\sup_n \int_{X \setminus F} |f_n|\,\dd\mu < \varepsilon$。在此两条与 $f_n \xrightarrow{\mu} f$ 同时成立时，仍有 $f_n \to f$ 于 $L^1(X, \mu)$（反之亦然）；控制收敛定理~\ref{thm:ch4-dct} 恰为其特例。该定理将在卷七·第~2 章一致可积闭鞅定理中直接作为核心工具使用。
+  当 $\mu(X) = \infty$ 时，除等度可积性外，还需排除质量逃向无穷远，即补充\textbf{一致胎紧条件}（uniform tightness）：对任意 $\varepsilon > 0$，存在有限测度集 $F \in \mathcal{F}$（$\mu(F) < \infty$）使 $\sup_n \int_{X \setminus F} |f_n|\,\dd\mu < \varepsilon$。在此两条与 $f_n \xrightarrow{\mu} f$ 同时成立时，仍有 $f_n \to f$ 于 $L^1(X, \mu)$（反之亦然）；控制收敛定理~\ref{thm:ch4-dct} 恰为其特例。该定理将在卷七第~2 章一致可积闭鞅定理中直接作为核心工具使用。
 \end{remark}
 
 \subsection{Littlewood 三原则：Egorov 与 Lusin 定理}
@@ -363,7 +363,7 @@ Littlewood 曾精辟总结测度论的几何直觉：在有限测度空间上，
 \section{乘积测度、单调类思路与 Fubini--Tonelli 换序定理}\label{sec:ch4-fubini}
 % ============================================================================
 
-微积分中的重积分化累次积分在一般测度空间上如何严密化？设 $(X, \mathcal{F}_1, \mu)$ 与 $(Y, \mathcal{F}_2, \nu)$ 为两个测度空间。在笛卡尔积 $X \times Y$ 上，定义\textbf{乘积 $\sigma$-代数} $\mathcal{F}_1 \otimes \mathcal{F}_2$ 为全体可测矩形 $\{A \times B \mid A \in \mathcal{F}_1,\, B \in \mathcal{F}_2\}$ 生成的 $\sigma$-代数（按卷一·第~5 章视角，它是使两个坐标投影均成为可测态射的最粗 $\sigma$-代数）。对 $E \subseteq X \times Y$ 与 $x \in X, y \in Y$，定义\textbf{截面} $E_x \coloneqq \{y \in Y \mid (x, y) \in E\}$ 与 $E^y \coloneqq \{x \in X \mid (x, y) \in E\}$。
+微积分中的重积分化累次积分在一般测度空间上如何严密化？设 $(X, \mathcal{F}_1, \mu)$ 与 $(Y, \mathcal{F}_2, \nu)$ 为两个测度空间。在笛卡尔积 $X \times Y$ 上，定义\textbf{乘积 $\sigma$-代数} $\mathcal{F}_1 \otimes \mathcal{F}_2$ 为全体可测矩形 $\{A \times B \mid A \in \mathcal{F}_1,\, B \in \mathcal{F}_2\}$ 生成的 $\sigma$-代数（按卷一第~5 章视角，它是使两个坐标投影均成为可测态射的最粗 $\sigma$-代数）。对 $E \subseteq X \times Y$ 与 $x \in X, y \in Y$，定义\textbf{截面} $E_x \coloneqq \{y \in Y \mid (x, y) \in E\}$ 与 $E^y \coloneqq \{x \in X \mid (x, y) \in E\}$。
 
 为将矩形上的性质推广到整个 $\mathcal{F}_1 \otimes \mathcal{F}_2$，我们需要测度论中常用的集合归纳工具——Dynkin $\pi$-$\lambda$ 定理（与 Halmos 单调类定理等价）。
 
@@ -433,7 +433,7 @@ Littlewood 曾精辟总结测度论的几何直觉：在有限测度空间上，
     \[
       \int_0^1 \Bigl(\int_0^1 \frac{x^2 - y^2}{(x^2+y^2)^2}\,\dd y\Bigr)\dd x = \int_0^1 \frac{\dd x}{1 + x^2} = \frac{\pi}{4}.
     \]
-    然而由反对称性 $f(y, x) = -f(x, y)$，交换次序却得相反数：
+    然而由反对称性 $f(y, x) = -f(x, y)$，交换次序得相反数：
     \[
       \int_0^1 \Bigl(\int_0^1 \frac{x^2 - y^2}{(x^2+y^2)^2}\,\dd x\Bigr)\dd y = -\frac{\pi}{4} \neq \frac{\pi}{4}.
     \]
@@ -444,7 +444,7 @@ Littlewood 曾精辟总结测度论的几何直觉：在有限测度空间上，
 
 \subsection{无穷乘积概率空间与 Kolmogorov 扩张定理}
 
-定理~\ref{thm:ch4-product-measure} 处理了有限个空间的乘积测度。要严格构造随机序列 $(X_1, X_2, \dots)$ 或连续时间随机过程 $(X_t)_{t \in [0, \infty)}$（卷七·第~1--3 章），必须在任意指标集 $T$ 的无穷乘积空间 $\Omega \coloneqq \prod_{t \in T} S_t$ 上，从相容的有限维分布拼装出唯一的全局概率测度。
+定理~\ref{thm:ch4-product-measure} 处理了有限个空间的乘积测度。要严格构造随机序列 $(X_1, X_2, \dots)$ 或连续时间随机过程 $(X_t)_{t \in [0, \infty)}$（卷七第~1--3 章），必须在任意指标集 $T$ 的无穷乘积空间 $\Omega \coloneqq \prod_{t \in T} S_t$ 上，从相容的有限维分布拼装出唯一的全局概率测度。
 
 对 $T$ 中每个由两两互异元素组成的非空有限有序元组 $F = (t_1, \dots, t_k)$，记有限乘积 $S_F \coloneqq \prod_{j=1}^k S_{t_j}$ 及典范投影 $\pi_F : \Omega \to S_F$；当 $F$ 的全部坐标均出现于互异元组 $G$ 中时，记相应坐标投影为 $\pi_{G, F} : S_G \to S_F$。无穷乘积 $\sigma$-代数 $\bigotimes_{t \in T} \mathcal{B}(S_t)$ 定义为由全部\textbf{可测柱集}（cylinder sets）$\pi_F^{-1}(B)$ 生成的 $\sigma$-代数，其中 $F$ 遍历 $T$ 中所有由两两互异指标组成的非空有限元组，$B \in \mathcal{B}(S_F)$。
 
@@ -474,10 +474,10 @@ Littlewood 曾精辟总结测度论的几何直觉：在有限测度空间上，
   故 $\Prob_0(\widetilde{K}_m) > \varepsilon/2 > 0$，特别地 $\widetilde{K}_m \neq \emptyset$。对每个 $m \ge 1$ 任取一点 $x^{(m)} \in \widetilde{K}_m$。对每个指标 $t_r \in \bigcup_m F_m$，记首次含 $t_r$ 的阶数为 $m_r$，则一切 $m \ge m_r$ 均满足 $x^{(m)}_{t_r} \in \pi_{F_{m_r}, \{t_r\}}(K_{m_r})$（该投影作为紧集连续像仍为紧致度量空间）。应用 Cantor 对角线抽取法，得子列 $(x^{(m_\ell)})_{\ell \ge 1}$ 使得对每一个 $r \ge 1$ 均有坐标收敛 $x^{(m_\ell)}_{t_r} \to x^*_{t_r} \in S_{t_r}$；对 $t \notin \bigcup_m F_m$ 任定一值 $x^*_t \in S_t$，拼得全局点 $x^* \in \Omega$。对每个固定 $j \ge 1$，当 $m_\ell \ge j$ 时有 $\pi_{F_j}(x^{(m_\ell)}) \in K_j$；因 $K_j$ 紧（从而闭），令 $\ell \to \infty$ 得 $\pi_{F_j}(x^*) \in K_j \subseteq B_j$，故 $x^* \in \bigcap_{j=1}^\infty C_j \neq \emptyset$。证毕。
 \end{proof}
 
-Kolmogorov 扩张定理以 Polish 空间的拓扑完备性为支撑，奠定了现代随机过程理论的测度基础：一方面，它直接保证独立同分布随机变量列、离散/连续时间 Markov 链及一般高斯过程（卷七·第~1--2 章）的存在性；另一方面，当 $T = [0, 1]$ 不可数时，乘积 $\sigma$-代数 $\bigotimes_{t \in [0, 1]} \mathcal{B}(\R)$ 中的任意事件仅依赖至多可数个时刻，因此“轨道连续”集 $C([0, 1])$ 甚至不是 $\bigotimes_{t\in[0,1]}\mathcal{B}(\R)$-可测集——这正是卷七·第~3 章构造布朗运动时，必须在 Kolmogorov 扩张之外进一步借助 Kolmogorov 连续性修正定理或 Prokhorov 紧性（第~5 章定理~\ref{thm:ch5-prokhorov}）的原因。
+Kolmogorov 扩张定理以 Polish 空间的拓扑完备性为支撑，奠定了现代随机过程理论的测度基础：一方面，它直接保证独立同分布随机变量列、离散/连续时间 Markov 链及一般高斯过程（卷七第~1--2 章）的存在性；另一方面，当 $T = [0, 1]$ 不可数时，乘积 $\sigma$-代数 $\bigotimes_{t \in [0, 1]} \mathcal{B}(\R)$ 中的任意事件仅依赖至多可数个时刻，因此“轨道连续”集 $C([0, 1])$ 甚至不是 $\bigotimes_{t\in[0,1]}\mathcal{B}(\R)$-可测集——这正是卷七第~3 章构造布朗运动时，必须在 Kolmogorov 扩张之外进一步借助 Kolmogorov 连续性修正定理或 Prokhorov 紧性（第~5 章定理~\ref{thm:ch5-prokhorov}）的原因。
 
 % ============================================================================
-\section{数值镜像：胖 Cantor 集可积性对照与 Fubini 奇异核检验}\label{sec:ch4-code}
+\section{数值实验：胖 Cantor 集可积性对照与 Fubini 奇异核检验}\label{sec:ch4-code}
 % ============================================================================
 
 在计算数学中，Riemann 可积与 Lebesgue 可积的鸿沟具象为“确定性网格求积”与“测度采样（Monte Carlo）”的本质差异：Smith--Volterra--Cantor 胖 Cantor 集 $C_{\text{fat}} \subset [0, 1]$（第 $k$ 步从剩余 $2^{k-1}$ 段中各挖去长度为 $4^{-k}$ 的中心开区间）处处无内点却具有正测度 $m(C_{\text{fat}}) = 1 - \sum_{k=1}^\infty 2^{k-1} 4^{-k} = 1/2$，其示性函数 $\mathbf{1}_{C_{\text{fat}}}$ 的下 Darboux 和恒为 $0$、上 Darboux 积分为 $1/2$，因而 Riemann 不可积，却拥有精确 Lebesgue 积分 $1/2$。
@@ -551,7 +551,7 @@ if __name__ == "__main__":
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{软硬分析交汇视角}：Carath\'eodory 扩张用简洁的切分公理奠定了一般测度构造的基础（第~5 章 Hausdorff 测度与 Lebesgue--Stieltjes 测度皆为特例），而 Vitali 反例明确界定了选择公理与平移不变可数可加性的兼容边界。
     \item \textbf{收敛引擎视角}：MCT、Fatou 与 DCT 构成了后续全部函数空间分析（第~6 章 Riesz--Fischer、第~9 章 Fourier 变换、第~15 章 Sobolev 弱收敛）的核心工具；Egorov 与 Lusin 则将抽象可测性还原为紧集上的一致收敛与连续性。
-    \item \textbf{概率与计算接口}：Dynkin $\pi$-$\lambda$ 引理是卷七·第~1 章概率独立性与分布唯一性的关键工具；Fubini--Tonelli 则直接驱动第~6 章卷积估计与层蛋糕公式，并为卷十高维 Monte Carlo 积分提供测度理论基石。
+    \item \textbf{概率与计算接口}：Dynkin $\pi$-$\lambda$ 引理是卷七第~1 章概率独立性与分布唯一性的关键工具；Fubini--Tonelli 则直接驱动第~6 章卷积估计与层蛋糕公式，并为卷十高维 Monte Carlo 积分提供测度理论基石。
   \end{itemize}
 \end{masterbox}
 

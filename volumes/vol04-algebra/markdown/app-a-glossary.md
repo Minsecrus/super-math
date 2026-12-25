@@ -45,7 +45,7 @@
 | Maschke 定理与 Schur 引理 | Maschke's Theorem / Schur's Lemma | $\operatorname{char} k \nmid \|G\|$ 时完全可约；$k$ 代数闭时 $\operatorname{End}_G(V) = k$ | `Representation`、`MonoidAlgebra`；${\mathbb{F}}_p[{\mathbb{Z}}/p]$ 不可分解而非单 |
 | 特征标正交关系 | Orthogonality Relations | $\langle \chi_V, \chi_W\rangle = \dim\operatorname{Hom}_G(V, W)$；不可约表示个数等于共轭类数，$\sum (\dim V_i)^2 = \|G\|$ | $D_4$ 与 $Q_8$ 的特征标表相同 |
 | Burnside $p^a q^b$ 定理 | Burnside's $p^a q^b$ Theorem | 阶为 $p^a q^b$ 的有限群皆可解；关键引理：非交换单群无素数幂阶的非平凡共轭类 | 利用代数整数与特征标第二正交关系；$\|A_5\| = 2^2 \cdot 3 \cdot 5$ 含三素因子 |
-| Frobenius 互反律 | Frobenius Reciprocity | $\operatorname{Hom}_G(\operatorname{Ind}_H^G W, V) \cong \operatorname{Hom}_H(W, \operatorname{Res}_H^G V)$，即 $\operatorname{Ind} \dashv \operatorname{Res}$ | 卷一·第 8 章 Kan 扩张的特例 |
+| Frobenius 互反律 | Frobenius Reciprocity | $\operatorname{Hom}_G(\operatorname{Ind}_H^G W, V) \cong \operatorname{Hom}_H(W, \operatorname{Res}_H^G V)$，即 $\operatorname{Ind} \dashv \operatorname{Res}$ | 卷一第 8 章 Kan 扩张的特例 |
 | Clifford 理论、射影表示与 Schur 乘子 | Clifford Theory / Projective Rep / Schur Multiplier | $\operatorname{Res}^G_N V \cong e\bigoplus_{g \in G/I_G(W)} {}^g W$；射影表示由 $2$-上闭链分类，障碍落在 Schur 乘子 $M(G) = H^2(G, {\mathbb{C}}^\times)$ | $M(S_n) \cong {\mathbb{Z}}/2$（$n \ge 4$）对应二重覆叠 $\widetilde S_n$；$D_4$ 的 $M(D_4) \cong {\mathbb{Z}}/2$ |
 | Specht 模与钩长公式 | Specht Module / Hook Length Formula | $S^\lambda$（$\lambda \vdash n$）给出 $S_n$ 全部不可约表示；$f^\lambda = n!/\prod h(i,j)$ | Python 比对钩长公式与标准 Young 表计数 |
 | Schur–Weyl 对偶 | Schur–Weyl Duality | $V^{\otimes n} \cong \bigoplus_\lambda S_\lambda V \otimes S^\lambda$ | $({\mathbb{C}}^3)^{\otimes 3}$：$27 = 10 + 16 + 1$ |
@@ -220,7 +220,7 @@
 | 导出张量积 | Derived Tensor Product | $M \otimes^{\mathbf{L}}_A N = P \otimes_A N$（$P \to M$ 为半自由分解），$H_n = \operatorname{Tor}_n$ | 普通张量积不保持拟同构 |
 | 二次对偶与 Koszul 代数 | Quadratic Dual / Koszul Algebra | $A^! = T(V^*)/(R^\perp)$；$\operatorname{Sym}(V)^! = \bigwedge(V^*)$；Koszul 时 $H_A(t)H_{A^!}(-t) = 1$ | SymPy 检验 Hilbert 级数关系（仅为必要条件） |
 | Bar–Cobar 与扭曲态射 | Bar–Cobar / Twisting Morphism | $\operatorname{Hom}(\Omega C, A) \cong \operatorname{Tw}(C, A) \cong \operatorname{Hom}(C, BA)$ | $H_*(BA) \cong \operatorname{Tor}^A_*(k, k)$ |
-| 算畴的 Koszul 对偶 | Koszul Duality of Operads | $\mathrm{Com}^! = \mathrm{Lie}$，$\mathrm{Ass}^! = \mathrm{Ass}$ | 卷一·第 14 章算畴 |
+| 算畴的 Koszul 对偶 | Koszul Duality of Operads | $\mathrm{Com}^! = \mathrm{Lie}$，$\mathrm{Ass}^! = \mathrm{Ass}$ | 卷一第 14 章算畴 |
 | 余切复形与 André–Quillen 同调 | Cotangent Complex / André–Quillen Homology | $H_0({\mathbb{L}}_{B/A}) = \Omega_{B/A}$；光滑 $\iff {\mathbb{L}}_{B/A}$ 拟同构于投射模 $\Omega_{B/A}$ | 完全交：${\mathbb{L}} \simeq [I/I^2 \to \Omega_P \otimes B]$ |
 | 导出代数几何与导出概形 | Derived Algebraic Geometry / Derived Scheme | 以单纯交换环（特征 $0$ 为 CDGA）替代普通环定义导出仿射概形 $\operatorname{Spec}(A_\bullet)$；导出纤维积保留 $\operatorname{Tor}_i$ 高阶相交信息 | 经典纤维积忽略过量相交，导出结构层 $\pi_i({\mathcal{O}})$ 复原 Serre 交数 |
 
@@ -260,5 +260,5 @@
 | KL 多项式与 Soergel 双模 | Kazhdan–Lusztig / Soergel Bimodules | 自对偶基 $\underline{H}_w = H_w + \sum h_{y,w}(v) H_y$，$P_{y,w}(q) = v^{\ell(w)-\ell(y)} h_{y,w}(v^{-1})$；$\operatorname{ch}(B_w) = \underline{H}_w$（Elias–Williamson） | $S_4$ 恰有 $6$ 对非平凡 KL 多项式全等于 $1+q$（对应 $3412, 4231$） |
 | 高阶 $K$-理论与 Whitehead 引理 | Higher $K$-Theory / Whitehead Lemma | $K_1(R) = \mathrm{GL}(R)/E(R)$；$K_2(F)$ 由 Matsumoto 符号刻画；Quillen $+$-与 $Q$-构造给出 $K_n(R)$ | 衔接第 5 章 $K_0/K_1$；Tate 计算 $K_2({\mathbb{Q}})$ 与 Steinberg 符号 |
 | Dold–Kan 与 $E_\infty$-环谱 | Dold–Kan / $E_\infty$-Ring Spectrum | 单纯阿贝尔群与非负链复形等价 $\mathrm{sAb} \simeq \mathrm{Ch}_{\ge 0}({\mathbf{Ab}})$；导出概形与谱概形以 $\mathrm{sCRing}$ 与 $E_\infty$-环谱替代普通环 | 衔接第 16 章同伦代数；Python 校验单纯恒等式与 Moore 复形微商 |
-| 凝缩数学与极端不连通集 | Condensed Mathematics / Extr. Disconnected | $\mathrm{Cond}({\mathbf{Set}})$ 为紧 Hausdorff 空间上的层，由极端不连通射有限集（投射生成元）决定；液态向量空间恢复完备拓扑代数 | 衔接卷一·第 11 章 Topos；${\mathbb{Z}}_5$ Hensel 提升与 $p$-进射有限极限 |
+| 凝缩数学与极端不连通集 | Condensed Mathematics / Extr. Disconnected | $\mathrm{Cond}({\mathbf{Set}})$ 为紧 Hausdorff 空间上的层，由极端不连通射有限集（投射生成元）决定；液态向量空间恢复完备拓扑代数 | 衔接卷一第 11 章 Topos；${\mathbb{Z}}_5$ Hensel 提升与 $p$-进射有限极限 |
 | 动机上同调与 Grothendieck–Witt 环 | Motivic Cohomology / GW Ring | $\mathbb{A}^1$-同伦论将 $\mathbb{A}^1$ 视为可缩区间；二次型 Grothendieck–Witt 环 $\mathrm{GW}(k)$ 承载 $\mathbb{A}^1$-Euler 示性数与 Bézoutian | 衔接第 1、11–12 章；Fermat 三次曲面 $27$ 条直线 $\mathbb{A}^1$-计数 $15\langle 1\rangle + 12\langle -1\rangle$ |

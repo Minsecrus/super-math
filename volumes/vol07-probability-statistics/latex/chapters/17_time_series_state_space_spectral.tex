@@ -4,11 +4,11 @@
 \chapter{时间序列分析：ARMA/GARCH、谱密度与状态空间滤波}\label{ch:17}
 
 \begin{intuition}[融合平稳过程频域谱分解、鞅差波动率与贝叶斯滤波]
-经典数理统计大多假设观测样本独立同分布，然而金融价格、脑电信号、气象观测与控制系统轨迹沿时间轴呈现显著相关性、周期振荡、波动率聚集乃至非平稳漂移。如何将第~1 章的平稳遍历理论、第~2 章的鞅差结构、第~3 章的布朗运动与连续滤波，以及卷三·第~9 章的 Fourier 调和分析熔冶为可计算的时间序列推断体系，正是本章的核心主线：
+经典数理统计大多假设观测样本独立同分布，然而金融价格、脑电信号、气象观测与控制系统轨迹沿时间轴呈现显著相关性、周期振荡、波动率聚集乃至非平稳漂移。如何将第~1 章的平稳遍历理论、第~2 章的鞅差结构、第~3 章的布朗运动与连续滤波，以及卷三第~9 章的 Fourier 调和分析熔冶为可计算的时间序列推断体系，正是本章的核心主线：
 \begin{enumerate}
   \item \textbf{时域--频域对偶与线性参数模型}：以自协方差的非负定性导出 Herglotz 谱表示，以 Hilbert 空间正交投影导出 Wold 分解，进而建立 $\mathrm{ARMA}(p,q)$ 的因果可逆判准、Levinson--Durbin 递推、Bartlett 样本自相关渐近协方差与高斯准极大似然理论；
   \item \textbf{一致谱估计、预测极限与条件异方差}：揭示原始周期图“渐近无偏却不一致”的本质陷阱，构造滞后窗、Welch 与多窗一致谱估计与 Whittle 频域似然，用 Szeg\H{o}--Kolmogorov 公式刻画预测误差极限，并通过 $\mathrm{GARCH}(p,q)$ 随机矩阵乘积的 Bougerol Lyapunov 指数与 Kesten 递推解释金融重尾波动聚集；
-  \item \textbf{状态空间滤波与非平稳长程相依}：建立离散线性高斯 Kalman 滤波、RTS 反向平滑与 EM 估计（衔接第~3 章 Kalman--Bucy 滤波与卷十·第~14 章 Riccati 对偶），并刻画单位根 Dickey--Fuller 布朗运动泛函极限、Granger 协整防伪回归，以及分数布朗运动与 $\mathrm{ARFIMA}$ 长记忆过程。
+  \item \textbf{状态空间滤波与非平稳长程相依}：建立离散线性高斯 Kalman 滤波、RTS 反向平滑与 EM 估计（衔接第~3 章 Kalman--Bucy 滤波与卷十第~14 章 Riccati 对偶），并刻画单位根 Dickey--Fuller 布朗运动泛函极限、Granger 协整防伪回归，以及分数布朗运动与 $\mathrm{ARFIMA}$ 长记忆过程。
 \end{enumerate}
 \end{intuition}
 
@@ -50,7 +50,7 @@
     \qquad
     \gamma(h) = \int_{-\pi}^{\pi} e^{ih\omega} f(\omega)\,\dd\omega.
   \]
-  进一步，由平移酉算子 $U(X_t)\coloneqq X_{t+1}$ 在 $L^2(\Prob)$ 上的谱定理（卷三·第~12 章）导出正交增量谱表示 $X_t = \int_{(-\pi,\pi]} e^{it\omega}\,\dd Z(\omega)$，其中 $\E[\dd Z(\omega)\overline{\dd Z(\omega')}]=\delta_{\omega,\omega'}\,\dd F(\omega)$。
+  进一步，由平移酉算子 $U(X_t)\coloneqq X_{t+1}$ 在 $L^2(\Prob)$ 上的谱定理（卷三第~12 章）导出正交增量谱表示 $X_t = \int_{(-\pi,\pi]} e^{it\omega}\,\dd Z(\omega)$，其中 $\E[\dd Z(\omega)\overline{\dd Z(\omega')}]=\delta_{\omega,\omega'}\,\dd F(\omega)$。
   \item \textbf{Wold 正交分解定理}：设 $\{X_t\}_{t\in\Z}$ 为零均值实宽平稳过程，记过去线性闭包 $\mathcal{H}_t\coloneqq\overline{\mathrm{span}}\{X_s:s\le t\}\subseteq L^2(\Prob)$、遥远过去 $\mathcal{H}_{-\infty}\coloneqq\bigcap_{t\in\Z}\mathcal{H}_t$，一步预测创新 $\varepsilon_t\coloneqq X_t - \Proj_{\mathcal{H}_{t-1}}(X_t)$ 及方差 $\sigma^2\coloneqq\E[\varepsilon_t^2]$。若 $\sigma^2>0$，则 $\{X_t\}$ 存在唯一正交分解
   \begin{equation}\label{eq:ch17-wold}
     X_t = \sum_{j=0}^{\infty}\psi_j \varepsilon_{t-j} + V_t,
@@ -75,9 +75,9 @@
     0, & |m|\ge N.
   \end{cases}
 \]
-取 $m=0$ 知全质量 $F_N(\T)\equiv\gamma(0)$ 一致有界。因 $\T$ 紧致，由 Helly--Prokhorov 弱紧性（卷三·第~5 章），存在子列 $F_{N_r}$ 弱收敛于有限正测度 $F$。对每个固定 $m\in\Z$，$e^{im\omega}\in C(\T)$，沿子列令 $r\to\infty$ 即得 \eqref{eq:ch17-herglotz}。若 $F_1,F_2$ 满足同式，则两者在全部三角多项式上积分相等，由 Weierstrass 稠密性知 $F_1=F_2$。
+取 $m=0$ 知全质量 $F_N(\T)\equiv\gamma(0)$ 一致有界。因 $\T$ 紧致，由 Helly--Prokhorov 弱紧性（卷三第~5 章），存在子列 $F_{N_r}$ 弱收敛于有限正测度 $F$。对每个固定 $m\in\Z$，$e^{im\omega}\in C(\T)$，沿子列令 $r\to\infty$ 即得 \eqref{eq:ch17-herglotz}。若 $F_1,F_2$ 满足同式，则两者在全部三角多项式上积分相等，由 Weierstrass 稠密性知 $F_1=F_2$。
 
-(2) 令 $\mathcal{M}_t\coloneqq\mathcal{H}_t\ominus\mathcal{H}_{t-1}$。对任意 $s<t$，因 $\mathcal{M}_s\subseteq\mathcal{H}_s\subseteq\mathcal{H}_{t-1}\perp\mathcal{M}_t$，子空间族 $\{\mathcal{M}_s\}_{s\le t}$ 两两正交，且全与 $\mathcal{H}_{-\infty}$ 正交。显然 $\varepsilon_t\in\mathcal{M}_t$ 且 $\mathcal{M}_t=\mathrm{span}\{\varepsilon_t\}$，故 $\{\varepsilon_s\}\sim\mathrm{WN}(0,\sigma^2)$。利用 Hilbert 空间正交直和（卷三·第~12 章）$\mathcal{H}_t = \bigl(\bigoplus_{j=0}^\infty \mathcal{M}_{t-j}\bigr)\oplus\mathcal{H}_{-\infty}$，将 $X_t\in\mathcal{H}_t$ 唯一投影展开得 $X_t = \sum_{j=0}^\infty \psi_j\varepsilon_{t-j} + V_t$，其中 $\psi_j \coloneqq \langle X_t,\varepsilon_{t-j}\rangle/\sigma^2$（由宽平稳性独立于 $t$）、$\psi_0 = \langle X_t, X_t-\Proj_{\mathcal{H}_{t-1}}X_t\rangle/\sigma^2 = 1$、$V_t\coloneqq\Proj_{\mathcal{H}_{-\infty}}(X_t)\in\mathcal{H}_{-\infty}$。由 Bessel 不等式知 $\sigma^2\sum_{j=0}^\infty \psi_j^2 \le \gamma(0) < \infty$，唯一性源于正交投影的唯一性。
+(2) 令 $\mathcal{M}_t\coloneqq\mathcal{H}_t\ominus\mathcal{H}_{t-1}$。对任意 $s<t$，因 $\mathcal{M}_s\subseteq\mathcal{H}_s\subseteq\mathcal{H}_{t-1}\perp\mathcal{M}_t$，子空间族 $\{\mathcal{M}_s\}_{s\le t}$ 两两正交，且全与 $\mathcal{H}_{-\infty}$ 正交。显然 $\varepsilon_t\in\mathcal{M}_t$ 且 $\mathcal{M}_t=\mathrm{span}\{\varepsilon_t\}$，故 $\{\varepsilon_s\}\sim\mathrm{WN}(0,\sigma^2)$。利用 Hilbert 空间正交直和（卷三第~12 章）$\mathcal{H}_t = \bigl(\bigoplus_{j=0}^\infty \mathcal{M}_{t-j}\bigr)\oplus\mathcal{H}_{-\infty}$，将 $X_t\in\mathcal{H}_t$ 唯一投影展开得 $X_t = \sum_{j=0}^\infty \psi_j\varepsilon_{t-j} + V_t$，其中 $\psi_j \coloneqq \langle X_t,\varepsilon_{t-j}\rangle/\sigma^2$（由宽平稳性独立于 $t$）、$\psi_0 = \langle X_t, X_t-\Proj_{\mathcal{H}_{t-1}}X_t\rangle/\sigma^2 = 1$、$V_t\coloneqq\Proj_{\mathcal{H}_{-\infty}}(X_t)\in\mathcal{H}_{-\infty}$。由 Bessel 不等式知 $\sigma^2\sum_{j=0}^\infty \psi_j^2 \le \gamma(0) < \infty$，唯一性源于正交投影的唯一性。
 \end{proof}
 
 Wold 分解将纯非确定性平稳过程表示为无限阶移动平均 $\mathrm{MA}(\infty)$，而有限参数化的有理滤波器族正是经典的 $\mathrm{ARMA}(p,q)$ 模型。引入\term{滞后算子}（backshift operator）$B X_t\coloneqq X_{t-1}$。
@@ -114,7 +114,7 @@ Wold 分解将纯非确定性平稳过程表示为无限阶移动平均 $\mathrm
 \end{proposition}
 
 \begin{proof}
-(1) 若 $\phi(z)\neq 0$ 于 $|z|\le 1$，由多项式零点有限性，存在 $\varepsilon>0$ 使 $\phi(z)\neq 0$ 于 $|z|<1+\varepsilon$，故 $\phi(z)^{-1}=\sum_{j=0}^\infty \xi_j z^j$ 在该圆盘全纯，由 Cauchy 系数估计（卷三·第~7 章）知 $|\xi_j|=O((1+\varepsilon/2)^{-j})$ 绝对可和。线性滤波算子 $\phi(B)^{-1}$ 在 $L^2(\Prob)$ 上有界，左乘 $\phi(B)X_t=\theta(B)Z_t$ 即得 $X_t=\psi(B)Z_t$，其中 $\psi(z)=\theta(z)/\phi(z)$ 系数绝对可和。反之若 $X_t=\psi(B)Z_t$ 因果，则 $\phi(B)\psi(B)Z_t=\theta(B)Z_t$，利用 $\{Z_t\}$ 正交性对比系数得 $\phi(z)\psi(z)=\theta(z)$ 于 $|z|\le 1$；因 $\phi,\theta$ 无公根且 $|\psi(z)|\le\sum|\psi_j|<\infty$ 于 $|z|\le 1$，故 $\phi(z)$ 在 $|z|\le 1$ 上必无零点。可逆性由对称论证得证。谱密度 \eqref{eq:ch17-arma-spec} 直接由线性滤波谱传递关系 $\gamma_X(h)=\sum_{j,k}\psi_j\psi_k\gamma_Z(h-j+k)=\int_{-\pi}^\pi e^{ih\omega}|\psi(e^{-i\omega})|^2\frac{\sigma^2}{2\pi}\,\dd\omega$ 导出。
+(1) 若 $\phi(z)\neq 0$ 于 $|z|\le 1$，由多项式零点有限性，存在 $\varepsilon>0$ 使 $\phi(z)\neq 0$ 于 $|z|<1+\varepsilon$，故 $\phi(z)^{-1}=\sum_{j=0}^\infty \xi_j z^j$ 在该圆盘全纯，由 Cauchy 系数估计（卷三第~7 章）知 $|\xi_j|=O((1+\varepsilon/2)^{-j})$ 绝对可和。线性滤波算子 $\phi(B)^{-1}$ 在 $L^2(\Prob)$ 上有界，左乘 $\phi(B)X_t=\theta(B)Z_t$ 即得 $X_t=\psi(B)Z_t$，其中 $\psi(z)=\theta(z)/\phi(z)$ 系数绝对可和。反之若 $X_t=\psi(B)Z_t$ 因果，则 $\phi(B)\psi(B)Z_t=\theta(B)Z_t$，利用 $\{Z_t\}$ 正交性对比系数得 $\phi(z)\psi(z)=\theta(z)$ 于 $|z|\le 1$；因 $\phi,\theta$ 无公根且 $|\psi(z)|\le\sum|\psi_j|<\infty$ 于 $|z|\le 1$，故 $\phi(z)$ 在 $|z|\le 1$ 上必无零点。可逆性由对称论证得证。谱密度 \eqref{eq:ch17-arma-spec} 直接由线性滤波谱传递关系 $\gamma_X(h)=\sum_{j,k}\psi_j\psi_k\gamma_Z(h-j+k)=\int_{-\pi}^\pi e^{ih\omega}|\psi(e^{-i\omega})|^2\frac{\sigma^2}{2\pi}\,\dd\omega$ 导出。
 
 (2) 由正交投影条件，预测系数满足 $\Gamma_m\phi^{(m)}=\gamma_m$ 与 $v_m=\gamma(0)-(\phi^{(m)})^\top\gamma_m$。记反序置换矩阵 $J\in\R^{(m-1)\times(m-1)}$（$J_{j,m-j}=1$），因对称 Toeplitz 阵满足 $J\Gamma_{m-1}J=\Gamma_{m-1}$，将方程分块写作
 \[
@@ -122,7 +122,7 @@ Wold 分解将纯非确定性平稳过程表示为无限阶移动平均 $\mathrm
   \begin{pmatrix} a \\ \phi_{m,m} \end{pmatrix}
   = \begin{pmatrix} \gamma_{m-1} \\ \gamma(m) \end{pmatrix},
 \]
-其中 $a=(\phi_{m,1},\dots,\phi_{m,m-1})^\top$。上块乘以 $\Gamma_{m-1}^{-1}$ 并利用 $\Gamma_{m-1}^{-1}J\gamma_{m-1}=J\Gamma_{m-1}^{-1}\gamma_{m-1}=J\phi^{(m-1)}$，立得 $a=\phi^{(m-1)}-\phi_{m,m}J\phi^{(m-1)}$。代入下块方程并注意到 $\gamma(0)-(\phi^{(m-1)})^\top\gamma_{m-1}=v_{m-1}$，即解出 \eqref{eq:ch17-ld} 的 $\phi_{m,m}$ 表达式；再代入 $v_m=\gamma(0)-a^\top\gamma_{m-1}-\phi_{m,m}\gamma(m)=v_{m-1}-\phi_{m,m}(\gamma(m)-\gamma_{m-1}^\top J\phi^{(m-1)})=v_{m-1}(1-\phi_{m,m}^2)$。总计算量仅 $\sum_{k=1}^m O(k)=O(m^2)$（相较一般 $O(m^3)$ 稠密消元，见卷十·第~2 章）。
+其中 $a=(\phi_{m,1},\dots,\phi_{m,m-1})^\top$。上块乘以 $\Gamma_{m-1}^{-1}$ 并利用 $\Gamma_{m-1}^{-1}J\gamma_{m-1}=J\Gamma_{m-1}^{-1}\gamma_{m-1}=J\phi^{(m-1)}$，立得 $a=\phi^{(m-1)}-\phi_{m,m}J\phi^{(m-1)}$。代入下块方程并注意到 $\gamma(0)-(\phi^{(m-1)})^\top\gamma_{m-1}=v_{m-1}$，即解出 \eqref{eq:ch17-ld} 的 $\phi_{m,m}$ 表达式；再代入 $v_m=\gamma(0)-a^\top\gamma_{m-1}-\phi_{m,m}\gamma(m)=v_{m-1}-\phi_{m,m}(\gamma(m)-\gamma_{m-1}^\top J\phi^{(m-1)})=v_{m-1}(1-\phi_{m,m}^2)$。总计算量仅 $\sum_{k=1}^m O(k)=O(m^2)$（相较一般 $O(m^3)$ 稠密消元，见卷十第~2 章）。
 \end{proof}
 
 \begin{example}[非可逆翻转与 Blaschke 全通因子的不可识别性]\label{ex:ch17-arma-identifiability}
@@ -166,7 +166,7 @@ Wold 分解将纯非确定性平稳过程表示为无限阶移动平均 $\mathrm
 \begin{proof}[证明要点]
 (1) 先作有限截断 $X_t^{(m)}=\sum_{|j|\le m}\psi_j Z_{t-j}$，其自协方差估计构成 $2m$-相依平稳和，由 $m$-相依中心极限定理导出 $\sqrt{n}(\widehat{\gamma}^{(m)}-\gamma^{(m)})$ 的渐近正态性（其协方差含创新四阶累积量 $\kappa_4\gamma(i)\gamma(j)$）。对商 $\widehat{\rho}(i)=\widehat{\gamma}(i)/\widehat{\gamma}(0)$ 应用 Delta 方法后，$\kappa_4$ 项在比值求导中精确抵消；再结合 $\sum|\psi_j|<\infty$ 在 $L^2$ 中令 $m\to\infty$，即得 \eqref{eq:ch17-bartlett}。
 
-(2) 记因果可逆滤波反演残差 $Z_t(\beta)\coloneqq\theta_\beta(B)^{-1}\phi_\beta(B)X_t$。在 $\beta_0$ 邻域内，利用 Toeplitz 行列式渐近公式，精确高斯似然与条件残差平方和 $\frac{1}{2\sigma^2}\sum_{t=1}^n Z_t(\beta)^2$ 仅差 $O_p(1)$。由于 $\grad_\beta Z_t(\beta_0)\in\mathcal{F}_{t-1}$ 与零均值独立创新 $Z_t=Z_t(\beta_0)$ 正交，得分向量 $\frac{1}{\sqrt{n}}\sum_{t=1}^n Z_t\grad_\beta Z_t(\beta_0)$ 构成平方可积鞅差阵列（第~2 章），由鞅中心极限定理收敛于 $\mathcal{N}\bigl(0,\sigma^2 J(\beta_0)\bigr)$，其中 $J(\beta_0)\coloneqq\E[\grad_\beta Z_t(\beta_0)\grad_\beta Z_t(\beta_0)^\top]$。结合 Taylor 展开与遍历定理得 Hessian 极限为 $J(\beta_0)$，导出 \eqref{eq:ch17-qmle-avar} 首式；再由 Parseval 恒等式（卷三·第~9 章）将时域内积转为频域积分 $\frac{1}{4\pi}\int_{-\pi}^\pi\grad_\beta\ln f_\beta\grad_\beta\ln f_\beta^\top\,\dd\omega$（因子 $\frac{1}{4\pi}$ 源自实谱密度对数展开中正负频项各贡献 $\frac{1}{2}$）。
+(2) 记因果可逆滤波反演残差 $Z_t(\beta)\coloneqq\theta_\beta(B)^{-1}\phi_\beta(B)X_t$。在 $\beta_0$ 邻域内，利用 Toeplitz 行列式渐近公式，精确高斯似然与条件残差平方和 $\frac{1}{2\sigma^2}\sum_{t=1}^n Z_t(\beta)^2$ 仅差 $O_p(1)$。由于 $\grad_\beta Z_t(\beta_0)\in\mathcal{F}_{t-1}$ 与零均值独立创新 $Z_t=Z_t(\beta_0)$ 正交，得分向量 $\frac{1}{\sqrt{n}}\sum_{t=1}^n Z_t\grad_\beta Z_t(\beta_0)$ 构成平方可积鞅差阵列（第~2 章），由鞅中心极限定理收敛于 $\mathcal{N}\bigl(0,\sigma^2 J(\beta_0)\bigr)$，其中 $J(\beta_0)\coloneqq\E[\grad_\beta Z_t(\beta_0)\grad_\beta Z_t(\beta_0)^\top]$。结合 Taylor 展开与遍历定理得 Hessian 极限为 $J(\beta_0)$，导出 \eqref{eq:ch17-qmle-avar} 首式；再由 Parseval 恒等式（卷三第~9 章）将时域内积转为频域积分 $\frac{1}{4\pi}\int_{-\pi}^\pi\grad_\beta\ln f_\beta\grad_\beta\ln f_\beta^\top\,\dd\omega$（因子 $\frac{1}{4\pi}$ 源自实谱密度对数展开中正负频项各贡献 $\frac{1}{2}$）。
 \end{proof}
 
 % ----------------------------------------------------------------------------
@@ -253,7 +253,7 @@ Wold 分解中的一步预测误差方差 $\sigma^2$ 可直接由谱密度的对
   \ge 2\pi\exp\!\left(\frac{1}{2\pi}\int_{-\pi}^{\pi}\ln|Q(e^{-i\omega})|^2\,\dd\omega
       + \frac{1}{2\pi}\int_{-\pi}^{\pi}\ln f(\omega)\,\dd\omega\right).
 \]
-由复分析 Jensen 公式（卷三·第~7 章），若 $Q$ 在单位圆盘内的零点为 $r_1,\dots,r_d$，则 $\frac{1}{2\pi}\int_{-\pi}^\pi\ln|Q(e^{-i\omega})|^2\,\dd\omega = 2\ln|Q(0)| - 2\sum_{j=1}^d\ln|r_j| \ge 0$，立即导出 $\sigma^2\ge 2\pi\exp\bigl(\frac{1}{2\pi}\int_{-\pi}^\pi\ln f(\omega)\,\dd\omega\bigr)$。
+由复分析 Jensen 公式（卷三第~7 章），若 $Q$ 在单位圆盘内的零点为 $r_1,\dots,r_d$，则 $\frac{1}{2\pi}\int_{-\pi}^\pi\ln|Q(e^{-i\omega})|^2\,\dd\omega = 2\ln|Q(0)| - 2\sum_{j=1}^d\ln|r_j| \ge 0$，立即导出 $\sigma^2\ge 2\pi\exp\bigl(\frac{1}{2\pi}\int_{-\pi}^\pi\ln f(\omega)\,\dd\omega\bigr)$。
 
 \textbf{上界与达等}：若 $\ln f\in L^1(\T)$，在单位圆盘 $\mathbb{D}$ 上构造外函数 $h(z)\coloneqq\exp\bigl(\frac{1}{4\pi}\int_{-\pi}^\pi\frac{e^{i\lambda}+z}{e^{i\lambda}-z}\ln f(\lambda)\,\dd\lambda\bigr)\in H^2(\mathbb{D})$，其径向边值满足 $|h(e^{i\omega})|^2=f(\omega)$ a.e. 且 $|h(0)|^2=\exp\bigl(\frac{1}{2\pi}\int_{-\pi}^\pi\ln f(\lambda)\,\dd\lambda\bigr)$。因 $h$ 为外函数，$h(0)/h(z)$ 可在加权 Hardy 空间中被归一化多项式 $Q_m(z)$（$Q_m(0)=1$）逼近，且同时可对任意 $\varepsilon>0$ 构造支集逼近奇异测度零集的外因子使 $\int|Q_m|^2\,\dd F_s\to 0$，从而 $\int|Q_m|^2\,\dd F\to 2\pi|h(0)|^2$，双侧夹逼证毕（若 $\int\ln f=-\infty$，对 $f_\delta\coloneqq f+\delta$ 应用上式再令 $\delta\downarrow 0$ 即得 $\sigma^2=0$）。
 \end{proof}
@@ -374,7 +374,7 @@ Wold 分解中的一步预测误差方差 $\sigma^2$ 可直接由谱密度的对
 此时 Kalman 滤波一步预测自然给出精确有限样本高斯似然 \eqref{eq:ch17-innov-lik}，且遇到任意时间段的观测缺测时只需置 $K_t=0$，后向 RTS 平滑即给出最小均方误差的缺测段条件期望插补，克服了时域 ARMA 递归对等间隔完整序列的硬性依赖。
 \end{example}
 
-离散 Kalman 滤波在步长 $\Delta t\to 0$ 时精确收敛至第~3 章连续时间 Kalman--Bucy 滤波；而在代数结构上，DARE 方程与卷十·第~14 章离散线性二次调节器（LQR）的 Riccati 方程经转置映射 $(F,H,Q,R)\leftrightarrow(A^\top,B^\top,Q_{\mathrm{LQR}},R_{\mathrm{LQR}})$ 构成严格对偶。
+离散 Kalman 滤波在步长 $\Delta t\to 0$ 时精确收敛至第~3 章连续时间 Kalman--Bucy 滤波；而在代数结构上，DARE 方程与卷十第~14 章离散线性二次调节器（LQR）的 Riccati 方程经转置映射 $(F,H,Q,R)\leftrightarrow(A^\top,B^\top,Q_{\mathrm{LQR}},R_{\mathrm{LQR}})$ 构成严格对偶。
 
 接下来转向破坏平稳假设的两类重要结构：单位根非平稳过程（$I(1)$）与长记忆过程。
 
@@ -447,7 +447,7 @@ Wold 分解中的一步预测误差方差 $\sigma^2$ 可直接由谱密度的对
 \end{proof}
 
 % ----------------------------------------------------------------------------
-\section{数值镜像：谱估计一致性、Kalman--RTS 滤波与 GARCH 模拟}\label{sec:ch17-code-mirror}
+\section{数值实验：谱估计一致性、Kalman--RTS 滤波与 GARCH 模拟}\label{sec:ch17-code-mirror}
 % ----------------------------------------------------------------------------
 
 本节以自包含 Python（NumPy/SciPy，固定随机种子）同步检验本章三大核心数值机制：
@@ -585,9 +585,9 @@ GARCH: var=1.016 (th=1.000) kurt=4.641 (th=4.553)
 
 \begin{masterbox}[多维视角与跨卷贯通：调和分析、随机控制与现代序列推断]
 \begin{enumerate}
-  \item \textbf{调和分析与算子谱论接口}：Herglotz 谱表示、Szeg\H{o}--Kolmogorov 外函数预测公式与 Toeplitz 谱渐近直接承接卷三·第~7、9、12 章的复分析 Hardy 空间、Fourier 变换与 Hilbert 酉算子谱定理；Levinson--Durbin 递推则与卷十·第~2 章结构化 Toeplitz 快速求解器相通。
-  \item \textbf{随机分析与最优控制对偶}：离散 Kalman--RTS 滤波是第~3 章连续时间 Kalman--Bucy 滤波的离散时间对应，其 DARE 稳态方程与卷十·第~14 章离散 LQR 控制的 Riccati 方程精确对偶；单位根 Dickey--Fuller 分布与伪回归则直接依托第~3 章 Donsker 不变原理与 It\^o 随机积分。
-  \item \textbf{非线性滤波与大偏差延伸}：当状态空间变为非线性或非高斯时，精确高斯封闭性失效，须转向卷十·第~10、15 章的粒子滤波（序贯蒙特卡洛 SMC）与变分推断；而 $\mathrm{GARCH}$ 随机矩阵乘积 Lyapunov 指数与重尾大偏差则与第~1 章次可加遍历定理及第~7 章大偏差原理形成深层呼应。
+  \item \textbf{调和分析与算子谱论接口}：Herglotz 谱表示、Szeg\H{o}--Kolmogorov 外函数预测公式与 Toeplitz 谱渐近直接承接卷三第~7、9、12 章的复分析 Hardy 空间、Fourier 变换与 Hilbert 酉算子谱定理；Levinson--Durbin 递推则与卷十第~2 章结构化 Toeplitz 快速求解器相通。
+  \item \textbf{随机分析与最优控制对偶}：离散 Kalman--RTS 滤波是第~3 章连续时间 Kalman--Bucy 滤波的离散时间对应，其 DARE 稳态方程与卷十第~14 章离散 LQR 控制的 Riccati 方程精确对偶；单位根 Dickey--Fuller 分布与伪回归则直接依托第~3 章 Donsker 不变原理与 It\^o 随机积分。
+  \item \textbf{非线性滤波与大偏差延伸}：当状态空间变为非线性或非高斯时，精确高斯封闭性失效，须转向卷十第~10、15 章的粒子滤波（序贯蒙特卡洛 SMC）与变分推断；而 $\mathrm{GARCH}$ 随机矩阵乘积 Lyapunov 指数与重尾大偏差则与第~1 章次可加遍历定理及第~7 章大偏差原理形成深层呼应。
 \end{enumerate}
 \end{masterbox}
 

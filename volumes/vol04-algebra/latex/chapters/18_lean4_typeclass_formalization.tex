@@ -15,7 +15,7 @@
 
 \subsection{依赖类型、命题即类型与依赖记录}
 
-Lean 4 的逻辑基础是带宇宙层级的依赖类型论。基本判断是 $\Gamma \vdash t : A$：在语境 $\Gamma$ 中项 $t$ 具有类型 $A$。类型本身也是项，属于宇宙 $\mathrm{Sort}\,u$；$\mathrm{Prop} = \mathrm{Sort}\,0$ 是命题的宇宙，$\mathrm{Type}\,u = \mathrm{Sort}\,(u+1)$ 是数据的宇宙。核心构造是\textbf{依赖函数类型}（dependent function type）$(x : A) \to B(x)$，其元素把每个 $a : A$ 送到 $B(a)$ 的元素；$B$ 不依赖 $x$ 时就是函数类型 $A \to B$。其余类型由归纳定义给出，如自然数、列表与等式类型 $\mathrm{Eq}\,a\,b$（唯一构造子为 $\mathrm{Eq.refl}\,a : \mathrm{Eq}\,a\,a$，其项常记作 $\mathrm{rfl}$）。按 Curry--Howard 对应（卷一·第~9 章），命题是 $\mathrm{Prop}$ 中的类型，证明是该类型的项：蕴含是函数类型，全称量词是依赖函数类型，合取是积，存在量词是取值于 $\mathrm{Prop}$ 的依赖和；依赖类型的范畴语义见卷一·第~16 章。
+Lean 4 的逻辑基础是带宇宙层级的依赖类型论。基本判断是 $\Gamma \vdash t : A$：在语境 $\Gamma$ 中项 $t$ 具有类型 $A$。类型本身也是项，属于宇宙 $\mathrm{Sort}\,u$；$\mathrm{Prop} = \mathrm{Sort}\,0$ 是命题的宇宙，$\mathrm{Type}\,u = \mathrm{Sort}\,(u+1)$ 是数据的宇宙。核心构造是\textbf{依赖函数类型}（dependent function type）$(x : A) \to B(x)$，其元素把每个 $a : A$ 送到 $B(a)$ 的元素；$B$ 不依赖 $x$ 时就是函数类型 $A \to B$。其余类型由归纳定义给出，如自然数、列表与等式类型 $\mathrm{Eq}\,a\,b$（唯一构造子为 $\mathrm{Eq.refl}\,a : \mathrm{Eq}\,a\,a$，其项常记作 $\mathrm{rfl}$）。按 Curry--Howard 对应（卷一第~9 章），命题是 $\mathrm{Prop}$ 中的类型，证明是该类型的项：蕴含是函数类型，全称量词是依赖函数类型，合取是积，存在量词是取值于 $\mathrm{Prop}$ 的依赖和；依赖类型的范畴语义见卷一第~16 章。
 
 形式化中必须区分两种相等。\textbf{定义相等}（definitional equality）$t \equiv u$ 是由内核判定的判断，由 $\beta$-归约、定义展开、递归子的计算规则以及函数与结构的 $\eta$ 规则生成；此外 Lean 的 $\mathrm{Prop}$ 满足\textbf{定义的证明无关性}（definitional proof irrelevance）：同一命题的任意两个证明定义相等。\textbf{命题相等}（propositional equality）$t = u$ 是一个类型，需要给出证明。二者的联系是：$\mathrm{rfl} : t = u$ 通过类型检查当且仅当 $t \equiv u$；若 $h : P(t)$ 且 $t \equiv u$，则 $h$ 也是 $P(u)$ 的项（转换规则），但若只知道 $t = u$，就必须显式改写或传送。后文反复用到这一差别。
 
@@ -33,7 +33,7 @@ Lean 4 的逻辑基础是带宇宙层级的依赖类型论。基本判断是 $\G
 \end{proof}
 
 \begin{remark}\label{rem:ch20-uip}
-  Lean 的等式类型取值于 $\mathrm{Prop}$，所以同一对元素之间的任意两个等式证明定义相等。这与同伦类型论（卷一·第~18 章）把等式视为可能非平凡的路径的观点不相容：在那里（在单价公理下），同构的代数结构可以被证明相等；在 Lean 中，同构与相等是两回事，同构必须作为数据（如乘法同构 \texttt{MulEquiv}）显式携带。
+  Lean 的等式类型取值于 $\mathrm{Prop}$，所以同一对元素之间的任意两个等式证明定义相等。这与同伦类型论（卷一第~18 章）把等式视为可能非平凡的路径的观点不相容：在那里（在单价公理下），同构的代数结构可以被证明相等；在 Lean 中，同构与相等是两回事，同构必须作为数据（如乘法同构 \texttt{MulEquiv}）显式携带。
 \end{remark}
 
 \subsection{类型类与实例搜索}
@@ -121,7 +121,7 @@ Mathlib 的代数层级是一张有向无圈图。下表列出主干，并作了
   \idxtarget{idx:ch20-lawvere-theory}\textbf{Lawvere 代数理论}（Lawvere theory）是一个范畴 $\mathbb{T}$，其对象为自然数 $0, 1, 2, \dots$，且对象 $n$ 是 $1$ 的 $n$ 重积（配有选定的投影）。$\mathbb{T}$ 在 $\Set$ 中的\textbf{模型}是保持有限积的函子 $A : \mathbb{T} \to \Set$，它（在自然同构意义下）由载体 $A(1)$ 与每个态射 $n \to 1$ 的解释 $A(1)^n \to A(1)$ 决定；模型间的态射是自然变换。给定运算符号集 $\Sigma$ 与等式集 $E$，理论 $\mathbb{T}_{\Sigma, E}$ 中的 $\Hom(n, 1)$ 是 $n$ 个变量的 $\Sigma$-项在 $E$ 可证相等下的等价类；其模型范畴等价于满足 $E$ 的 $\Sigma$-代数的范畴，后者称为\textbf{簇}（variety）。
 \end{definition}
 
-类声明与代数理论之间有直接的对照（卷一·第~14 章）：类型为 $\alpha \to \cdots \to \alpha$（$n$ 个参数）的数据字段是 $n$ 元运算符号，常数是零元运算；形如 $\forall \vec x,\ s(\vec x) = t(\vec x)$ 的命题字段是等式；类在 $\alpha$ 上的实例是载体为 $\alpha$ 的模型；增加运算与等式的 \texttt{extends} 对应理论态射 $\mathbb{T} \to \mathbb{T}'$，它诱导遗忘函子 $\mathrm{Mod}(\mathbb{T}') \to \mathrm{Mod}(\mathbb{T})$，后者有左伴随，即自由代数函子。幺半群、群、环、交换环、固定环 $R$ 上的模（每个 $r \in R$ 给出一元运算 $r \bullet -$）以及 $R$ 上的李代数都是簇。Lean 的类并不限于等式：命题字段可以含蕴含、否定与存在量词。哪些类落在等式片段之外，由下面的定理判定。
+类声明与代数理论之间有直接的对照（卷一第~14 章）：类型为 $\alpha \to \cdots \to \alpha$（$n$ 个参数）的数据字段是 $n$ 元运算符号，常数是零元运算；形如 $\forall \vec x,\ s(\vec x) = t(\vec x)$ 的命题字段是等式；类在 $\alpha$ 上的实例是载体为 $\alpha$ 的模型；增加运算与等式的 \texttt{extends} 对应理论态射 $\mathbb{T} \to \mathbb{T}'$，它诱导遗忘函子 $\mathrm{Mod}(\mathbb{T}') \to \mathrm{Mod}(\mathbb{T})$，后者有左伴随，即自由代数函子。幺半群、群、环、交换环、固定环 $R$ 上的模（每个 $r \in R$ 给出一元运算 $r \bullet -$）以及 $R$ 上的李代数都是簇。Lean 的类并不限于等式：命题字段可以含蕴含、否定与存在量词。哪些类落在等式片段之外，由下面的定理判定。
 
 \begin{theorem}[Birkhoff HSP 定理]\label{thm:ch20-birkhoff}
   \idxtarget{idx:ch20-birkhoff-hsp}固定运算符号集 $\Sigma$。$\Sigma$-代数的类 $\mathcal{K}$ 恰为某个等式集的全部模型，当且仅当 $\mathcal{K}$ 对同态像（H）、子代数（S）与直积（P，含空积即单点代数）封闭。
@@ -342,7 +342,7 @@ Mathlib 按此原则作为字段存储的导出数据包括：幺半群的幂 \t
 Lean 的 \texttt{simp} 不自动保证终止或合流，Mathlib 用约定来近似维持这两条性质：(i) 简化引理应使项在某种意义下变小，交换律之类的规则不作为普通简化引理；(ii) 若规则两侧只差变量的置换（如交换律），\texttt{simp} 把它作为有序重写使用，仅当结果在固定的项序下更小时才改写，从而在结合交换运算下得到确定的排列；(iii) 每条简化引理的左侧应已是其余简化引理下的范式，Mathlib 的检查工具逐条验证这一点，这是临界对检查的实用近似。交换律无法定向为终止的规则，环公理也不能直接构成可用的完备重写系统，所以代数恒等式应交给 \texttt{ring}、\texttt{abel} 等基于自由对象范式的策略，\texttt{simp} 适合做结构性的展开与清理。
 
 % ============================================================================
-\section{形式化镜像}\label{sec:ch20-code}
+\section{形式化实现}\label{sec:ch20-code}
 % ============================================================================
 
 \subsection{核心语言中的层级与定理链}
@@ -671,7 +671,7 @@ print("F2: assoc", assoc, "| p+p=0", inv, "| distrib", dist,
     \item \textbf{完全不变量}：簇的语言中的项，在“于全体模型中恒等”这一等价关系下由其在自由代数中的像完全分类（定理~\ref{thm:ch20-free-decision}）：交换环看 $\Z[x_1, \dots, x_n]$ 中的范式，阿贝尔群看 $\Z^{(X)}$ 中的系数向量，环看 $\Z\langle X\rangle$ 中的字展开，群看自由群中的既约字。交换环中“有限个等式假设蕴含等式结论”在一切交换环中有效，当且仅当相应的理想成员关系 $g \in (f_1, \dots, f_m)$ 成立（命题~\ref{prop:ch20-certificate}），判据是 Gröbner 基约化余式为零。终止且局部合流的重写系统中，等价类由范式分类（Newman 引理）。
     \item \textbf{形式化层面的不变量}：实例菱形是否无害由定义相等而非命题相等判定。命题型类的实例唯一（命题~\ref{prop:ch20-ext}），$\Z$-模与 $\N$-半模结构唯一（命题~\ref{prop:ch20-zmodule-unique}），$\Q$-代数结构至多一个（习题~18.3）；这些唯一性保证遗忘继承修复后的菱形在数学上没有歧义。
     \item \textbf{障碍的度量}：不属于理想的推理，其失效由幂零元（根式成员）或实数的序（平方和证书，第~8 章）度量；不能用等式公理化的类（域、整环）由 Birkhoff HSP 定理识别，体现为积上没有相应实例。
-    \item \textbf{跨章与跨卷}：Curry--Howard 对应与依赖类型的语义见卷一·第~9、16 章；Lawvere 理论、算畴与簇见卷一·第~14 章；Lean 的等式证明唯一性与同伦类型论中路径的对照见卷一·第~18 章；Gröbner 基与多元除法见第~17 章；实闭域判定见本卷第~17.2 节，SMT 求解见卷二·第~1 章。本卷前面各章中导入 Mathlib 的 Lean 镜像都使用本章描述的类层级，例如线性映射与张量积（第~1 章）、Sylow 定理（第~2 章）、投射模（第~5 章）、中间域格（第~7 章）与局部化（第~9 章）；另一些章（如第~13 章的 $\fsl_2$ 结构常数）在核心语言中自建最小结构，做法与第~\ref{sec:ch20-code} 节相同。
+    \item \textbf{跨章与跨卷}：Curry--Howard 对应与依赖类型的语义见卷一第~9、16 章；Lawvere 理论、算畴与簇见卷一第~14 章；Lean 的等式证明唯一性与同伦类型论中路径的对照见卷一第~18 章；Gröbner 基与多元除法见第~17 章；实闭域判定见本卷第~17.2 节，SMT 求解见卷二第~1 章。本卷前面各章中导入 Mathlib 的 Lean 代码都使用本章描述的类层级，例如线性映射与张量积（第~1 章）、Sylow 定理（第~2 章）、投射模（第~5 章）、中间域格（第~7 章）与局部化（第~9 章）；另一些章（如第~13 章的 $\fsl_2$ 结构常数）在核心语言中自建最小结构，做法与第~\ref{sec:ch20-code} 节相同。
   \end{itemize}
 \end{masterbox}
 

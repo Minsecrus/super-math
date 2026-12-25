@@ -342,7 +342,7 @@ $$
 > \mu_k^{i,j} \coloneqq \bigl(\beta_k^{i,j-1} - \beta_k^{i,j}\bigr)
 >                  - \bigl(\beta_k^{i-1,j-1} - \beta_k^{i-1,j}\bigr).
 > $$
-> 3. 向量空间序列 $\mathbb{V} = \bigl(H_k(K_1)\xrightarrow{\iota_*^{1,2}} H_k(K_2)\to\cdots\to H_k(K_m)\bigr)$ 恰是 $A_m$ 型箭图的有限维 $\mathbb{F}$-表示（**持续模**）。由 Gabriel 箭图表示定理（参见卷四·第 4 章），$\mathbb{V}$ 存在唯一（不计顺序）的区间模直和分解：
+> 3. 向量空间序列 $\mathbb{V} = \bigl(H_k(K_1)\xrightarrow{\iota_*^{1,2}} H_k(K_2)\to\cdots\to H_k(K_m)\bigr)$ 恰是 $A_m$ 型箭图的有限维 $\mathbb{F}$-表示（**持续模**）。由 Gabriel 箭图表示定理（参见卷四第 4 章），$\mathbb{V}$ 存在唯一（不计顺序）的区间模直和分解：
 >
 > $$
 > \mathbb{V} \cong \bigoplus_{1\le i < j \le m+1} \mathbb{I}[a_i, a_j)^{\oplus \mu_k^{i,j}},
@@ -451,7 +451,7 @@ $$
 > [!NOTE] 定义 20.17（Ollivier–Ricci 曲率与 Forman–Ricci 曲率）
 > 设 $G=(V,E)$ 为连通简单图（记最短路图距离为 $d$，顶点 $x$ 的度为 $\deg(x)$）。
 >
-> 1. **Ollivier–Ricci 曲率**（Ollivier–Ricci curvature）：对每个顶点 $x\in V$ 赋予惰性随机游走概率测度 $\mu_x^\alpha$（在 $x$ 处放质量 $\alpha\in[0,1)$，在其每个邻点均匀分配质量 $(1-\alpha)/\deg(x)$）。利用第 7 章与卷十·第 16 章中的 $1$-Wasserstein 最优传输距离 $W_1$，定义任意边 $e=(x,y)\in E$ 的 Ollivier–Ricci 曲率为
+> 1. **Ollivier–Ricci 曲率**（Ollivier–Ricci curvature）：对每个顶点 $x\in V$ 赋予惰性随机游走概率测度 $\mu_x^\alpha$（在 $x$ 处放质量 $\alpha\in[0,1)$，在其每个邻点均匀分配质量 $(1-\alpha)/\deg(x)$）。利用第 7 章与卷十第 16 章中的 $1$-Wasserstein 最优传输距离 $W_1$，定义任意边 $e=(x,y)\in E$ 的 Ollivier–Ricci 曲率为
 >
 > $$
 > \kappa_{\mathrm{OR}}(x,y) \coloneqq 1 - \frac{W_1(\mu_x^\alpha,\mu_y^\alpha)}{d(x,y)}. \tag{20.9}
@@ -477,15 +477,15 @@ Ollivier–Ricci 曲率通过局部线性规划求解最优传输问题，与连
 >
 > - **外微积分 $\leftrightarrow$ DEC**：第 3 章的光滑外微分 $\mathrm{d}$ 与 Stokes 公式在离散单纯复形中严格对应边缘转置 $\mathrm{d}_k=\partial_{k+1}^{\mathsf T}$ 与上链配对，无需网格趋近于零便自动保持 $\mathrm{d}^2=0$ 与同调结构。
 > - **Hodge–Laplacian 与热核 $\leftrightarrow$ 余切矩阵与测地热方法**：第 17 章的 Hodge 理论与第 19 章的热核渐近，通过外心对偶 Hodge 星落脚为二维三角网格上的余切刚度矩阵 $L$；而 Delaunay 剖分的空外接圆准则恰是保证离散极值原理成立的几何桥梁。
-> - **单纯同调与 Morse 滤过 $\leftrightarrow$ 持续同调与稳定条形码**：第 10 章的同调群、第 17 章的 Morse 子水平集滤过与卷四·第 4 章的 $A_n$ 箭图 Gabriel 区间分解定理在持续同调中汇合，再由瓶颈距离稳定性定理赋予拓扑不变量抵抗噪声的定量保障。
+> - **单纯同调与 Morse 滤过 $\leftrightarrow$ 持续同调与稳定条形码**：第 10 章的同调群、第 17 章的 Morse 子水平集滤过与卷四第 4 章的 $A_n$ 箭图 Gabriel 区间分解定理在持续同调中汇合，再由瓶颈距离稳定性定理赋予拓扑不变量抵抗噪声的定量保障。
 
-## 20.4 几何拓扑镜像：圆盘余切谱、VR 持续同调与稳定性验证
+## 20.4 数值实验：圆盘余切谱、VR 持续同调与稳定性验证
 
 本节给出两段自包含的 `numpy`/`scipy` 代码实验：(1) 在单位圆盘采样点上构造 Delaunay 三角剖分，组装稀疏余切 Laplacian 刚度矩阵 $L$ 与质量矩阵 $M$，求解齐次 Dirichlet 广义特征值问题 $L\phi = \lambda M\phi$，与精确第一类 Bessel 函数零点平方 $j_{m,n}^2$ 对比；(2) 对带高斯噪声的圆环点云及其微扰副本，从零实现 Vietoris–Rips 滤过与 $\mathbb{F}_2$ 标准列约简持续同调算法，并用二分图最大匹配求精确瓶颈距离，验证稳定性上界 $d_{\mathrm{B}} \le \max|d_X - d_Y|$。（注：在百万级单纯形的大规模工程计算中，亦可借助 `PyDEC`、`Ripser` 或 `Gudhi` 等专用库加速同款流水线。）
 
 ——
 
-#### 数值与代码镜像：Delaunay 余切特征值谱与自包含 F2 持续同调
+#### Delaunay 余切特征值谱与自包含 F2 持续同调
 
 ```python
 import numpy as np

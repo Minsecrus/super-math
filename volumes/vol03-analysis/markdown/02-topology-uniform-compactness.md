@@ -58,7 +58,7 @@ $$
 
 **证明.** (1) 若 $f(X) = (U \cap f(X)) \sqcup (V \cap f(X))$ 为非空不交开分划，则 $f^{-1}(U), f^{-1}(V)$ 给出 $X$ 的非平凡开分划，矛盾。若 $A \subseteq B \subseteq \overline{A}$ 且 $g : B \to \{0, 1\}$ 连续，因 $A$ 连通故 $g|_A \equiv c$ 恒常，由 $A$ 在 $B$ 中稠密与 $\{0, 1\}$ 离散得 $g \equiv c$。
   (2) 若 $X$ 道路连通且 $g : X \to \{0, 1\}$ 连续，对任意 $x, y \in X$ 取连续道路 $\gamma : [0, 1] \to X$ 连接 $x, y$，由 $[0, 1]$ 连通（第 1 章定理 1.8）知 $g \circ \gamma$ 恒常，故 $g(x) = g(y)$。对拓扑学家正弦曲线 $S$，若存在连续道路 $\gamma(t) = (x(t), y(t))$ 从 $(0, 0)$ 连至 $(1, \sin 1)$，记 $t_0 \coloneqq \sup\{t \in [0, 1] \mid x(t) = 0\} < 1$，则对任意 $\delta > 0$，$x([t_0, t_0+\delta])$ 包含某区间 $(0, \eta)$，迫使 $y(t) = \sin(1/x(t))$ 在 $t_0^+$ 附近在 $[-1, 1]$ 间无限振荡，违背 $\gamma$ 在 $t_0$ 处的连续性。
-  (3) 紧 Hausdorff 空间上的闭等价关系导出紧闭映射，从而分离商点并保持 Hausdorff 性（详见卷五·第 9 章覆叠与商空间构造）。 $\blacksquare$
+  (3) 紧 Hausdorff 空间上的闭等价关系导出紧闭映射，从而分离商点并保持 Hausdorff 性（详见卷五第 9 章覆叠与商空间构造）。 $\blacksquare$
 
 ### 2.1.3 分离公理、Urysohn 引理与 Tietze 延拓定理
 
@@ -148,7 +148,7 @@ $$
 >
 >   $(X, \mathcal{U})$ 称为**一致空间**，它典范诱导一个拓扑：开集 $O$ 满足 $\forall x \in O,\, \exists U \in \mathcal{U},\, U[x] \coloneqq \{y \mid (x,y)\in U\} \subseteq O$。映射 $f : (X,\mathcal{U}) \to (Y,\mathcal{V})$ 称为**一致连续**，若对一切 $V \in \mathcal{V}$ 有 $(f \times f)^{-1}(V) \in \mathcal{U}$。
 
-在一致空间中，网 $(x_\alpha)$ 称为 **Cauchy 网**，若对一切 $U \in \mathcal{U}$ 存在 $\alpha_0$ 使 $\alpha, \beta \succeq \alpha_0 \Rightarrow (x_\alpha, x_\beta) \in U$；若每 Cauchy 网收敛则称 $(X, \mathcal{U})$ **完备**。两个核心实例是：(1) 任意度量空间 $(X, d)$ 以 $U_\varepsilon = \{(x,y) \mid d(x,y) < \varepsilon\}$ 为基构成一致空间；(2) 任意交换拓扑群（特别是局部凸拓扑向量空间，如第 9 章 Schwartz 空间 $\mathcal{S}(\mathbb{R}^n)$ 与第 11 章弱拓扑）以 $U_V = \{(x, y) \mid x - y \in V\}$（$V$ 跑遍零元邻域）天然成为一致空间。而且 Hausdorff 完备一致空间构成一致空间范畴 $\mathbf{Unif}$ 的反射满子范畴，其左伴随即**一致完备化函子** $\widehat{(-)}$（呼应卷一·第 6 章反射子范畴）。
+在一致空间中，网 $(x_\alpha)$ 称为 **Cauchy 网**，若对一切 $U \in \mathcal{U}$ 存在 $\alpha_0$ 使 $\alpha, \beta \succeq \alpha_0 \Rightarrow (x_\alpha, x_\beta) \in U$；若每 Cauchy 网收敛则称 $(X, \mathcal{U})$ **完备**。两个核心实例是：(1) 任意度量空间 $(X, d)$ 以 $U_\varepsilon = \{(x,y) \mid d(x,y) < \varepsilon\}$ 为基构成一致空间；(2) 任意交换拓扑群（特别是局部凸拓扑向量空间，如第 9 章 Schwartz 空间 $\mathcal{S}(\mathbb{R}^n)$ 与第 11 章弱拓扑）以 $U_V = \{(x, y) \mid x - y \in V\}$（$V$ 跑遍零元邻域）天然成为一致空间。而且 Hausdorff 完备一致空间构成一致空间范畴 $\mathbf{Unif}$ 的反射满子范畴，其左伴随即**一致完备化函子** $\widehat{(-)}$（呼应卷一第 6 章反射子范畴）。
 
 ## 2.2 紧致性、Tychonoff 定理与局部紧化
 
@@ -176,7 +176,7 @@ $$
 **证明.** (i) $\Leftrightarrow$ (ii) 取补集立得。(ii) $\Rightarrow$ (iii)：设 $\mathcal{U}$ 为超滤子，则闭集族 $\{\overline{A} \mid A \in \mathcal{U}\}$ 对有限交满足 $\overline{A_1} \cap \cdots \cap \overline{A_m} \supseteq A_1 \cap \cdots \cap A_m \neq \emptyset$，由 (ii) 存在 $x \in \bigcap_{A \in \mathcal{U}} \overline{A}$。对任意 $x$ 的开邻域 $V$，若 $V \notin \mathcal{U}$，由引理 2.10(1) 知 $X \setminus V \in \mathcal{U}$，故 $x \in \overline{X \setminus V} = X \setminus V$，矛盾。因此 $\mathcal{N}(x) \subseteq \mathcal{U}$，即 $\mathcal{U} \to x$。
   (iii) $\Rightarrow$ (ii)：设闭集族 $\{K_i\}$ 具 FIP，则其有限交生成滤子 $\mathcal{F}$，由引理 2.10(2) 扩为超滤子 $\mathcal{U} \supseteq \mathcal{F}$。由 (iii) 有 $\mathcal{U} \to x$；对每个 $K_i \in \mathcal{U}$ 及任意邻域 $V \in \mathcal{N}(x) \subseteq \mathcal{U}$，有 $V \cap K_i \neq \emptyset$，故 $x \in \overline{K_i} = K_i$，即 $x \in \bigcap_i K_i$。(iii) $\Leftrightarrow$ (iv) 由网与滤子对偶转化直接得到。 $\blacksquare$
 
-借助超滤子刻画，Tychonoff 定理的证明极为简短（这也呼应卷一·第 7–8 章的结论：紧 Hausdorff 空间范畴 $\mathbf{cHaus}$ 等价于超滤子单子 $\beta$ 的 Eilenberg–Moore 代数范畴 $\mathbf{Set}^\beta$，其中 $\beta$-代数结构映射 $\alpha : \beta X \to X$ 将每个超滤子映到其唯一极限点）。
+借助超滤子刻画，Tychonoff 定理的证明极为简短（这也呼应卷一第 7–8 章的结论：紧 Hausdorff 空间范畴 $\mathbf{cHaus}$ 等价于超滤子单子 $\beta$ 的 Eilenberg–Moore 代数范畴 $\mathbf{Set}^\beta$，其中 $\beta$-代数结构映射 $\alpha : \beta X \to X$ 将每个超滤子映到其唯一极限点）。
 
 > [!IMPORTANT] 定理 2.12（Tychonoff 乘积紧致性定理）
 > 任意一族紧致拓扑空间 $\{X_i\}_{i \in I}$ 的笛卡尔乘积 $X = \prod_{i \in I} X_i$ 在乘积拓扑下必为紧致空间。
@@ -234,7 +234,7 @@ $$
 
 ![矢量示意图](./figures/tikz-4ab054eaa0.svg)
 
-对照卷一·第 6 章（特殊伴随函子定理 SAFT），Stone–Čech 紧化正是遗忘嵌入 $U : \mathbf{cHaus} \hookrightarrow \mathbf{Top}$ 的左伴随反射子 $\beta \dashv U$；当 $X = \mathbb{N}$（离散拓扑）时，$\beta\mathbb{N}$ 恰为 $\mathbb{N}$ 上全体超滤子的空间，其“无穷远边界” $\beta\mathbb{N} \setminus \mathbb{N}$ 包含 $2^{\mathfrak{c}}$ 个非主超滤子，在广义 Banach 极限与 Ramsey 理论中有重要应用。
+对照卷一第 6 章（特殊伴随函子定理 SAFT），Stone–Čech 紧化正是遗忘嵌入 $U : \mathbf{cHaus} \hookrightarrow \mathbf{Top}$ 的左伴随反射子 $\beta \dashv U$；当 $X = \mathbb{N}$（离散拓扑）时，$\beta\mathbb{N}$ 恰为 $\mathbb{N}$ 上全体超滤子的空间，其“无穷远边界” $\beta\mathbb{N} \setminus \mathbb{N}$ 包含 $2^{\mathfrak{c}}$ 个非主超滤子，在广义 Banach 极限与 Ramsey 理论中有重要应用。
 
 ## 2.3 Baire 纲定理、Arzelà–Ascoli 与 Stone–Weierstrass 定理
 
@@ -261,7 +261,7 @@ $$
 
 ### 2.3.2 Arzelà–Ascoli 紧致性判准
 
-在有限维 $\mathbb{R}^d$ 中，“闭且有界 $\Leftrightarrow$ 紧致”（Heine–Borel）。但在无穷维空间 $C([0,1])$ 中，单位闭球虽闭且有界却非紧致（例如高频振荡族 $\sin(nx)$ 无收敛子列）。要在函数空间中恢复相对紧性，必须排除高频无限振荡，这正是**等度连续性**的作用。
+在有限维 $\mathbb{R}^d$ 中，“闭且有界 $\Leftrightarrow$ 紧致”（Heine–Borel）。在无穷维空间 $C([0,1])$ 中，单位闭球虽闭且有界，却并非紧致（例如高频振荡族 $\sin(nx)$ 无收敛子列）。要在函数空间中恢复相对紧性，必须排除高频无限振荡，这正是**等度连续性**的作用。
 
 > [!NOTE] 定义 2.19（等度连续性与相对紧）
 > 设 $(K, d)$ 为紧致度量空间，在 $C(K, \mathbb{R})$ 上赋予一致范数 $\|f\|_\infty = \sup_{x\in K}|f(x)|$，设 $\mathcal{F} \subseteq C(K, \mathbb{R})$。称 $\mathcal{F}$ 在 $K$ 上**等度连续**（equicontinuous），若对任意 $x \in K$ 与 $\varepsilon > 0$，存在*仅依赖 $x, \varepsilon$ 而与 $f \in \mathcal{F}$ 无关*的 $\delta > 0$，使得对一切 $f \in \mathcal{F}$ 与 $y \in K$，只要 $d(x, y) < \delta$ 就有 $|f(x) - f(y)| < \varepsilon$。称 $\mathcal{F}$ 在 $C(K, \mathbb{R})$ 中**相对紧（预紧）**，若其闭包 $\overline{\mathcal{F}}$ 紧致（等价于 $\mathcal{F}$ 中每个序列均有在 $C(K, \mathbb{R})$ 中一致收敛的子列）。
@@ -322,11 +322,11 @@ $$
 >
 >   **经典反例**：取 $K = \overline{\mathbb{D}} = \{z \in \mathbb{C} \mid |z| \le 1\}$，$\mathcal{A}$ 为所有复多项式 $p(z) = \sum_{k=0}^n c_k z^k$ 构成的代数。它显然含常函数且 $z$ 分离点，但连续函数 $f(z) = \bar{z}$ **无法被复多项式在 $\overline{\mathbb{D}}$ 上一致逼近**。事实上，对任意复多项式 $p(z)$，沿单位圆周的积分满足 $\oint_{|z|=1} p(z)\,\mathrm{d} z = 0$，然而 $\oint_{|z|=1} \bar{z}\,\mathrm{d} z = \int_0^{2\pi} e^{-i\theta} i e^{i\theta}\,\mathrm{d}\theta = 2\pi i$，故必然有 $\|p - \bar{z}\|_\infty \ge 1$（这一现象也是第 7 章全纯刚性与第 13 章 $C^*$-代数对合公理的起点）。
 
-## 2.4 数值镜像：等度连续失效与多项式逼近误差对照
+## 2.4 数值实验：等度连续失效与多项式逼近误差对照
 
 ——
 
-#### 数值与代码镜像：Python / NumPy：Arzelà–Ascoli 失效振荡族与 Bernstein/Chebyshev 逼近
+#### Python / NumPy：Arzelà–Ascoli 失效振荡族与 Bernstein/Chebyshev 逼近
 
 下方脚本用数值实验直观呈现本章两项核心定理的边界：(1) 验证有界族 $f_n(x) = \sin(2^n \pi x)$ 的任意两项在 $C([0,1])$ 中的一致距离均保持正下界，且固定步长 $\delta$ 下的连续模随 $n$ 显著增大；(2) 用 Bernstein 多项式（构造性 Weierstrass 逼近）与 Chebyshev 节点插值逼近非光滑函数 $f(x) = |x - 0.5|$，并与等距节点的 Runge 振荡现象做对比。
 
@@ -399,7 +399,7 @@ if __name__ == "__main__":
 ——
 
 > [!NOTE] 多维视角贯通：紧致性与完备性
-> - **范畴与代数视角（卷一·第 6–8 章）**：Stone–Čech 紧化 $\beta \dashv U$ 是左伴随反射子，而 $\mathbf{cHaus} \simeq \mathbf{Set}^\beta$ 揭示了紧 Hausdorff 空间正是“为每个超滤子赋予唯一极限”的无穷元代数，Tychonoff 定理实质上就是代数范畴中遗忘函子创造乘积（RAPL）的直接体现。
+> - **范畴与代数视角（卷一第 6–8 章）**：Stone–Čech 紧化 $\beta \dashv U$ 是左伴随反射子，而 $\mathbf{cHaus} \simeq \mathbf{Set}^\beta$ 揭示了紧 Hausdorff 空间正是“为每个超滤子赋予唯一极限”的无穷元代数，Tychonoff 定理实质上就是代数范畴中遗忘函子创造乘积（RAPL）的直接体现。
 > - **拓扑与反例视角**：非可数乘积 $\{0,1\}^{[0,1]}$ 迫使我们从序列推广至网与滤子；复多项式无法逼近 $\bar{z}$ 准确指明了自共轭闭性在复分析与 $C^*$-代数中的核心地位。
 > - **分析工具视角**：Baire 纲定理把“稠密”强化为“残差集”，Arzelà–Ascoli 给出函数空间紧性的可检验判准（直接通向第 3 章 Schauder 不动点与第 15 章 Rellich–Kondrachov 紧嵌入），Stone–Weierstrass 则提供了从简单代数生成全连续函数空间的一般性稠密逼近工具。
 

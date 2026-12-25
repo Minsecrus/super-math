@@ -92,7 +92,7 @@
   \bigl(\operatorname{Op}^w(a)\bigr)^* = \operatorname{Op}^w(\bar{a}), \qquad
   \text{故 } a \text{ 为实值符号} \iff \operatorname{Op}^w(a) \text{ 形式自伴}.
 \]
-值得指出，尽管定义~\ref{def:ch18-symbols} 为确保全局一致估计要求符号关于 $x$ 一致有界，积分表达式~\eqref{eq:ch18-op-left}--\eqref{eq:ch18-op-weyl} 以及上述实符号形式自伴性同样直接适用于关于 $(x, \xi)$ 呈多项式增长的光滑符号，在 $\Sch(\R^n)$ 上良定义并满足相同的有限项形式伴随与复合代数展开。例如多项式符号 $a(x, \xi) = x_j \xi_j$ 虽不属全域一致符号类 $S^1$，但在 $\Sch(\R^n)$ 上其左量子化给出非对称算子 $x_j D_{x_j}$，而 Weyl 量子化给出对称化算子 $\frac{1}{2}(x_j D_{x_j} + D_{x_j} x_j)$，详见习题~18.1。
+值得指出，尽管定义~\ref{def:ch18-symbols} 为确保全局一致估计要求符号关于 $x$ 一致有界，但积分表达式~\eqref{eq:ch18-op-left}--\eqref{eq:ch18-op-weyl} 以及上述实符号形式自伴性同样直接适用于关于 $(x, \xi)$ 呈多项式增长的光滑符号，在 $\Sch(\R^n)$ 上良定义并满足相同的有限项形式伴随与复合代数展开。例如多项式符号 $a(x, \xi) = x_j \xi_j$ 虽不属全域一致符号类 $S^1$，但在 $\Sch(\R^n)$ 上其左量子化给出非对称算子 $x_j D_{x_j}$，而 Weyl 量子化给出对称化算子 $\frac{1}{2}(x_j D_{x_j} + D_{x_j} x_j)$，详见习题~18.1。
 
 \subsection{Kohn--Nirenberg 复合演算与 Calder\'on--Vaillancourt \texorpdfstring{$L^2$}{L2} 有界性}
 
@@ -303,7 +303,7 @@
 
 \noindent \textbf{机制直觉}：对光滑函数，$\widehat{\varphi^2 uv}(\xi) = \int \widehat{\varphi u}(\xi - \eta)\,\widehat{\varphi v}(\eta)\,\dd\eta$。当不存在大频率 $\eta \to \infty$ 同时落入 $\WF(v)$ 的奇异锥且 $-\eta$ 落入 $\WF(u)$ 的奇异锥时，积分中至少有一项快速衰减以控制另一项的多项式增长。例如 $\delta_0 \cdot \delta_0$ 因 $\xi + (-\xi) = 0$ 而无定义；$(x-i0)^{-1} \cdot (x-i0)^{-1} = (x-i0)^{-2}$ 因两支波前集均在负半轴（$\xi_1 + \xi_2 < 0$ 不为零）而良定义；在 $\R^2$ 中 $\delta(x_1) \cdot \delta(x_2) = \delta_{(0,0)}$ 亦因法向量 $(\xi_1, 0)$ 与 $(0, \xi_2)$ 线性无关而良定义。
 
-下面讨论线性 PDE 解的奇性在相空间中的传播规律。对任意实值光滑主符号 $p_m(x, \xi)$，定义余切丛 $T^*\R^n$ 上的\textbf{哈密顿向量场}（呼应卷五·第~8 章辛几何）：
+下面讨论线性 PDE 解的奇性在相空间中的传播规律。对任意实值光滑主符号 $p_m(x, \xi)$，定义余切丛 $T^*\R^n$ 上的\textbf{哈密顿向量场}（呼应卷五第~8 章辛几何）：
 \[
   H_{p_m} \coloneqq \sum_{j=1}^n \left(\frac{\partial p_m}{\partial \xi_j}\frac{\partial}{\partial x_j} - \frac{\partial p_m}{\partial x_j}\frac{\partial}{\partial \xi_j}\right).
 \]
@@ -338,7 +338,7 @@
 \noindent \textbf{波动方程示例}：对波动算子 $P = D_t^2 - c^2 \sum_{j=1}^n D_{x_j}^2$，主符号为 $p(t, x; \tau, \xi) = \tau^2 - c^2|\xi|^2$，特征集为光锥 $\tau = \pm c|\xi|$。沿 $H_p$ 解得 $\dot{t} = 2\tau$、$\dot{x} = -2c^2\xi$、$\dot{\xi} = 0$，于是空间轨迹速度 $\frac{\dd x}{\dd t} = -\frac{c^2\xi}{\tau} = \mp c\frac{\xi}{|\xi|}$，即\textbf{波动方程的奇点沿法向光射线以速度 $c$ 传播}。
 
 % ============================================================================
-\section{数值镜像：STFT 与 Wigner 分布追踪相空间双特征线}\label{sec:ch18-code}
+\section{数值实验：STFT 与 Wigner 分布追踪相空间双特征线}\label{sec:ch18-code}
 % ============================================================================
 
 为在数值上可视化波前集 $\WF(u)$ 与双特征线流，常用两类时频分析工具：
@@ -437,8 +437,8 @@ if __name__ == "__main__":
 \begin{masterbox}[多维视角贯通：微局部分析连接调和分析、量子力学与整体几何]
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{泛函与 PDE 统一（第~9--16 章合流）}：拟微分算子将第~9 章常系数 Fourier 乘子、第~10 章 Calder\'on--Zygmund 奇异积分与第~16 章变系数椭圆正则性统一在同一框架内——参量构造可直接推出高阶椭圆正则性。
-    \item \textbf{量子--经典对应（第~12 章与卷五·第~8 章辛几何）}：Weyl 量子化把 $T^*\R^n$ 上的经典可观测量映射为自伴算子，交换子主符号 $\frac{h}{2\pi i}\{a, b\}$ 表明 Poisson 几何是量子算子代数的 $O(h)$ 一阶近似，而 H\"ormander 奇性传播定理正是几何光学与量子半经典对应（Egorov 定理）的严格分析表述。
-    \item \textbf{迈向指标定理（卷五·第~19 章）}：在紧流形上，椭圆拟微分算子的参量误差属于 $\Psi^{-\infty}$（从而为紧算子），直接证明任意椭圆算子皆为 Fredholm 算子，为 Atiyah--Singer 指标定理提供了核心分析工具。
+    \item \textbf{量子--经典对应（第~12 章与卷五第~8 章辛几何）}：Weyl 量子化把 $T^*\R^n$ 上的经典可观测量映射为自伴算子，交换子主符号 $\frac{h}{2\pi i}\{a, b\}$ 表明 Poisson 几何是量子算子代数的 $O(h)$ 一阶近似，而 H\"ormander 奇性传播定理正是几何光学与量子半经典对应（Egorov 定理）的严格分析表述。
+    \item \textbf{迈向指标定理（卷五第~19 章）}：在紧流形上，椭圆拟微分算子的参量误差属于 $\Psi^{-\infty}$（从而为紧算子），直接证明任意椭圆算子皆为 Fredholm 算子，为 Atiyah--Singer 指标定理提供了核心分析工具。
   \end{itemize}
 \end{masterbox}
 

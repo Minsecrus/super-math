@@ -74,10 +74,10 @@ $$
 
   (4) 设 $\theta = (1 + \sqrt{-19})/2$，则 ${\mathbb{Z}}[\theta]$ 是 PID 但不是 ED。
 
-结论 (4) 的两半难度不同。非 ED 的部分是初等的：不是域的 ED 必有“万有旁因子”，而 ${\mathbb{Z}}[\theta]$ 中没有（习题 4.5）。PID 的部分证明从略，它依赖 Dedekind 整环的类群理论（卷六·第 1 章）：关键在于用 Minkowski 界把需要检验的素理想限制到范数不超过 $2$ 者，再验证 $2$ 在 ${\mathbb{Z}}[\theta]$ 中惰性，从而类数为 $1$。
+结论 (4) 的两半难度不同。非 ED 的部分是初等的：不是域的 ED 必有“万有旁因子”，而 ${\mathbb{Z}}[\theta]$ 中没有（习题 4.5）。PID 的部分证明从略，它依赖 Dedekind 整环的类群理论（卷六第 1 章）：关键在于用 Minkowski 界把需要检验的素理想限制到范数不超过 $2$ 者，再验证 $2$ 在 ${\mathbb{Z}}[\theta]$ 中惰性，从而类数为 $1$。
 
 > [!WARNING] 不可约不等于素；好的性质不一定传递
-> (1) 在一般整环中，“不可约”严格弱于“素”。${\mathbb{Z}}[\sqrt{-5}]$ 中 $2 \mid (1 + \sqrt{-5})(1 - \sqrt{-5})$，而 $2$ 不整除任一因子；理想 ${\mathfrak{p}} = (2, 1 + \sqrt{-5})$ 不是主理想且 ${\mathfrak{p}}^2 = (2) $。对 Dedekind 整环，唯一分解失效的程度由理想类群 $\operatorname{Cl}(R)$ 度量：$R$ 是 UFD 当且仅当 $\operatorname{Cl}(R) = 0$，此处 $\operatorname{Cl} \cong {\mathbb{Z}}/2$（卷六·第 1 章）。 (2) PID 性质不传给多项式环（$k[x]$ 是 PID，$k[x, y]$ 不是），UFD 性质则传递（定理 4.8）。 (3) UFD 的子环不必是 UFD。几何宇宙中尖点曲线的坐标环 $k[x^2, x^3] \subset k[x]$ 里有 $x^6 = (x^2)^3 = (x^3)^2$，而 $x^2, x^3$ 在子环中都不可约（子环没有一次元素）。障碍在于 $k[x^2, x^3]$ 不是整闭的：$x = x^3/x^2$ 属于其分式域、满足 $T^2 - x^2 = 0$，却不在该环中。
+> (1) 在一般整环中，“不可约”严格弱于“素”。${\mathbb{Z}}[\sqrt{-5}]$ 中 $2 \mid (1 + \sqrt{-5})(1 - \sqrt{-5})$，而 $2$ 不整除任一因子；理想 ${\mathfrak{p}} = (2, 1 + \sqrt{-5})$ 不是主理想且 ${\mathfrak{p}}^2 = (2) $。对 Dedekind 整环，唯一分解失效的程度由理想类群 $\operatorname{Cl}(R)$ 度量：$R$ 是 UFD 当且仅当 $\operatorname{Cl}(R) = 0$，此处 $\operatorname{Cl} \cong {\mathbb{Z}}/2$（卷六第 1 章）。 (2) PID 性质不传给多项式环（$k[x]$ 是 PID，$k[x, y]$ 不是），UFD 性质则传递（定理 4.8）。 (3) UFD 的子环不必是 UFD。几何宇宙中尖点曲线的坐标环 $k[x^2, x^3] \subset k[x]$ 里有 $x^6 = (x^2)^3 = (x^3)^2$，而 $x^2, x^3$ 在子环中都不可约（子环没有一次元素）。障碍在于 $k[x^2, x^3]$ 不是整闭的：$x = x^3/x^2$ 属于其分式域、满足 $T^2 - x^2 = 0$，却不在该环中。
 
 ### 4.1.3 Jacobson 根与非交换 Nakayama 引理
 
@@ -287,7 +287,7 @@ $$
 
 **证明要点.** 设 $n = \dim_{\mathbb{R}} A \ge 2$，令 $V = 1^\perp$（$\dim V = n - 1$）。由 $N(xy) = N(x)N(y)$ 极化可知，对纯虚元 $v \in V$，左乘算子 $L_v \in \operatorname{End}_{\mathbb{R}}(A)$ 满足 $L_v^* = -L_v$ 且 $L_v^2 = -N(v)\mathrm{id}_A$。由 Clifford 代数的泛性质（第 1.3 节定义 1.54），$A$ 成为 $\operatorname{C\ell}_{n-1} = \operatorname{C\ell}({\mathbb{R}}^{n-1}, -\|v\|^2)$ 的 $n$ 维实表示。由 $\operatorname{C\ell}_{n-1}$ 的结构分类（周期 $8$），其最小非零实表示维数随 $n$ 呈指数增长（$n > 8$ 时恒严格大于 $n$），迫使 $n \in \{1, 2, 4, 8\}$；逐维验证乘法表即得 ${\mathbb{R}}, {\mathbb{C}}, \mathbb{H}, \mathbb{O}$。 $\blacksquare$
 
-若连可乘范数也去掉，仅要求有限维实可除代数，Adams 借代数拓扑中的 Hopf 不变量为 $1$ 问题仍证明维数只能是 $1, 2, 4, 8$（对应可平行化球面 $S^0, S^1, S^3, S^7$，见卷五·第 10 章）。
+若连可乘范数也去掉，仅要求有限维实可除代数，Adams 借代数拓扑中的 Hopf 不变量为 $1$ 问题仍证明维数只能是 $1, 2, 4, 8$（对应可平行化球面 $S^0, S^1, S^3, S^7$，见卷五第 10 章）。
 
 在另一方向上，将域上的中心单代数（定理 4.28(2)）推广到任意交换环 $R$ 上，便得到 Azumaya 代数。
 
@@ -306,7 +306,7 @@ $e_i$ 是两两正交的幂等元，$1 = \sum_i e_i$；$kQ$ 有限维当且仅�
 > [!NOTE] 定义 4.38（箭图表示）
 > $Q$ 的 $k$-**表示**（representation）$V$ 由每个顶点 $i$ 处的有限维向量空间 $V_i$ 与每个箭头 $\alpha$ 处的线性映射 $V_\alpha : V_{s(\alpha)} \to V_{t(\alpha)}$ 组成；态射 $\varphi : V \to W$ 是一族线性映射 $\varphi_i : V_i \to W_i$，满足 $W_\alpha \varphi_{s(\alpha)} = \varphi_{t(\alpha)} V_\alpha$。它们构成 $k$-线性范畴 ${\mathbf{Rep}}_k(Q)$。$\underline{\dim}\, V = (\dim V_1, \dots, \dim V_n)$ 称为**维数向量**（dimension vector）；$S(i)$ 表示在顶点 $i$ 处取空间 $k$、其余顶点处均为零空间，且对全体箭头 $\alpha \in Q_1$ 均取零映射 $S(i)_\alpha = 0$ 的单表示。表示称为**不可分解的**（indecomposable），若它非零且不同构于两个非零表示的直和。
 
-函子 $V \mapsto \bigoplus_i V_i$（路 $\alpha_m \cdots \alpha_1$ 作用为 $V_{\alpha_m} \circ \cdots \circ V_{\alpha_1}$，$e_i$ 作用为到 $V_i$ 的投影）与 $M \mapsto (e_i M)_i$ 互为拟逆，给出 ${\mathbf{Rep}}_k(Q)$ 与有限维左 $kQ$-模范畴的等价（卷一·第 3 章）。
+函子 $V \mapsto \bigoplus_i V_i$（路 $\alpha_m \cdots \alpha_1$ 作用为 $V_{\alpha_m} \circ \cdots \circ V_{\alpha_1}$，$e_i$ 作用为到 $V_i$ 的投影）与 $M \mapsto (e_i M)_i$ 互为拟逆，给出 ${\mathbf{Rep}}_k(Q)$ 与有限维左 $kQ$-模范畴的等价（卷一第 3 章）。
 
 > [!IMPORTANT] 引理 4.39（Fitting 引理）
 > 设 $A$ 为 $k$-代数，$V$ 为不可分解 $A$-模且 $\dim_k V < \infty$。则 $V$ 的每个自同态或幂零或可逆，且 $\operatorname{End}_A(V)$ 是局部环：不可逆元全体构成理想。
@@ -437,7 +437,7 @@ $$
   对箭头全部指向中心顶点 $4$ 的 $D_4$ 箭图，若三个映射 $V_i \to V_4$ 都是单射，表示就是 $V_4$ 中的三个子空间。$D_4$ 有 $12$ 个正根，最高根 $(1,1,1,2)$ 对应 $k^2$ 中三条两两不同的直线；由于 $\mathrm{PGL}_2(k)$ 在 ${\mathbb{P}}^1(k)$ 上三点传递，这样的直线组在同构意义下唯一，与 Gabriel 定理的唯一性一致。四条直线则有交比这一连续参数，它对应扩展图 $\tilde D_4$ 的向量 $\delta = (1,1,1,1,2)$，$q(\delta) = 0$。
 
 > [!WARNING] 不可分解不等于单；有限型的失效由 Tits 型度量
-> (1) 表示 $k \xrightarrow{1} k$ 不可分解，却不是单的：它含子表示 $S(2)$，商为 $S(1)$，而这一扩张不可裂。障碍由 $\operatorname{Ext}^1(S(1), S(2))$ 度量，由命题 4.41 其维数为 $-\langle e_1, e_2 \rangle = 1$。 (2) 一个顶点一个环的箭图的表示就是一个线性算子，不可分解表示是 Jordan 块 $J_m(\lambda)$，有无穷多个，此时 $q(x) = x^2 - x^2 = 0$。Kronecker 箭图（两个箭头 $1 \rightrightarrows 2$）的 Tits 型为 $(x_1 - x_2)^2$，$\delta = (1, 1)$ 满足 $q(\delta) = 0$；两映射为 $\lambda, \mu$ 的表示 $k \rightrightarrows k$ 按 $[\lambda : \mu] \in {\mathbb{P}}^1(k)$ 给出一族两两不同构的不可分解表示（习题 4.4）。在这种 $q = 0$ 的方向上 $\dim \operatorname{Ext}^1(V, V) = \dim \operatorname{End}(V) - q(\underline{\dim}\, V) \ge 1$，表示可以连续形变。 (3) Krull–Schmidt 定理依赖于有限长度（自同态环为局部环）。在 Dedekind 整环 $R = {\mathbb{Z}}[\sqrt{-5}]$ 上取非主理想 ${\mathfrak{p}} = (2, 1 + \sqrt{-5})$，由 Steinitz 同构 ${\mathfrak{p}} \oplus {\mathfrak{p}} \cong R \oplus {\mathfrak{p}}^2$ 与 ${\mathfrak{p}}^2 = (2) \cong R$ 得 ${\mathfrak{p}} \oplus {\mathfrak{p}} \cong R \oplus R$，而 ${\mathfrak{p}} \not\cong R$，且整环的非零理想作为模不可分解（两个非零理想 $I, J$ 满足 $IJ \subseteq I \cap J \ne 0$）。失效由类群 $\operatorname{Cl}(R) \cong {\mathbb{Z}}/2$ 度量（卷六·第 1 章）。
+> (1) 表示 $k \xrightarrow{1} k$ 不可分解，却不是单的：它含子表示 $S(2)$，商为 $S(1)$，而这一扩张不可裂。障碍由 $\operatorname{Ext}^1(S(1), S(2))$ 度量，由命题 4.41 其维数为 $-\langle e_1, e_2 \rangle = 1$。 (2) 一个顶点一个环的箭图的表示就是一个线性算子，不可分解表示是 Jordan 块 $J_m(\lambda)$，有无穷多个，此时 $q(x) = x^2 - x^2 = 0$。Kronecker 箭图（两个箭头 $1 \rightrightarrows 2$）的 Tits 型为 $(x_1 - x_2)^2$，$\delta = (1, 1)$ 满足 $q(\delta) = 0$；两映射为 $\lambda, \mu$ 的表示 $k \rightrightarrows k$ 按 $[\lambda : \mu] \in {\mathbb{P}}^1(k)$ 给出一族两两不同构的不可分解表示（习题 4.4）。在这种 $q = 0$ 的方向上 $\dim \operatorname{Ext}^1(V, V) = \dim \operatorname{End}(V) - q(\underline{\dim}\, V) \ge 1$，表示可以连续形变。 (3) Krull–Schmidt 定理依赖于有限长度（自同态环为局部环）。在 Dedekind 整环 $R = {\mathbb{Z}}[\sqrt{-5}]$ 上取非主理想 ${\mathfrak{p}} = (2, 1 + \sqrt{-5})$，由 Steinitz 同构 ${\mathfrak{p}} \oplus {\mathfrak{p}} \cong R \oplus {\mathfrak{p}}^2$ 与 ${\mathfrak{p}}^2 = (2) \cong R$ 得 ${\mathfrak{p}} \oplus {\mathfrak{p}} \cong R \oplus R$，而 ${\mathfrak{p}} \not\cong R$，且整环的非零理想作为模不可分解（两个非零理想 $I, J$ 满足 $IJ \subseteq I \cap J \ne 0$）。失效由类群 $\operatorname{Cl}(R) \cong {\mathbb{Z}}/2$ 度量（卷六第 1 章）。
 
 ### 4.2.5 丛代数、箭图突变与 Laurent 现象
 
@@ -579,13 +579,13 @@ $$
 > 2. 对 Stone 空间 $X$，映射 $\varepsilon_X : X \to \operatorname{St}(\operatorname{Clop}(X))$，$\varepsilon_X(x)(C) = 1 \iff x \in C$，是同胚。
 > 3. $B \mapsto \operatorname{St}(B)$（$f \mapsto (h \mapsto h \circ f)$）与 $X \mapsto \operatorname{Clop}(X)$（$g \mapsto g^{-1}$）给出范畴的反等价 $\mathbf{Bool}^{\mathrm{op}} \simeq \mathbf{Stone}$。
 
-**证明要点.** **拓扑**。$\operatorname{St}(B)$ 由 $h(a \wedge b) = h(a)h(b)$、$h(\neg a) = 1 - h(a)$、$h(1) = 1$ 这类条件刻画，每个条件只涉及有限个坐标，故它是紧 Hausdorff 空间 $\mathbf{2}^B$（Tychonoff 定理，卷三·第 2 章）的闭子集。$U_a$ 构成拓扑基（$U_a \cap U_b = U_{a \wedge b}$），$U_a$ 与其补 $U_{\neg a}$ 都是开集，不同的 $h, h'$ 被某个 $U_a$ 分离，故 $\operatorname{St}(B)$ 是 Stone 空间。
+**证明要点.** **拓扑**。$\operatorname{St}(B)$ 由 $h(a \wedge b) = h(a)h(b)$、$h(\neg a) = 1 - h(a)$、$h(1) = 1$ 这类条件刻画，每个条件只涉及有限个坐标，故它是紧 Hausdorff 空间 $\mathbf{2}^B$（Tychonoff 定理，卷三第 2 章）的闭子集。$U_a$ 构成拓扑基（$U_a \cap U_b = U_{a \wedge b}$），$U_a$ 与其补 $U_{\neg a}$ 都是开集，不同的 $h, h'$ 被某个 $U_a$ 分离，故 $\operatorname{St}(B)$ 是 Stone 空间。
 
   **(1)**。$a \mapsto U_a$ 保持运算。单射：若 $a \ne b$，在对应的布尔环中 $c = a + b \ne 0$，乘法集 $\{1, c\}$ 与零理想不交，由定理 4.2(2) 有素理想 ${\mathfrak{p}} \not\ni c$；由命题 4.64，商映射 $h : B \to B/{\mathfrak{p}} = {\mathbb{F}}_2$ 满足 $h(a) \ne h(b)$。满射：既开又闭集 $C$ 是基本开集 $U_a$ 之并，又是紧集，故 $C = U_{a_1} \cup \cdots \cup U_{a_m} = U_{a_1 \vee \cdots \vee a_m}$。
 
   **(2)**。$\varepsilon_X^{-1}(U_C) = C$，故 $\varepsilon_X$ 连续；由引理 4.67 它是单射。满射：给定 $h$，族 $\mathcal{F} = \{C : h(C) = 1\}$ 对有限交封闭且不含空集，由紧性 $\bigcap \mathcal{F} \ne \varnothing$；取其中一点 $x$，对 $h(C) = 0$ 有 $h(X \setminus C) = 1$，从而 $x \notin C$，故 $\varepsilon_X(x) = h$。紧空间到 Hausdorff 空间的连续双射是同胚。
 
-  **(3)**。$\operatorname{St}(f)^{-1}(U_a) = U_{f(a)}$ 说明 $\operatorname{St}(f)$ 连续；(1) 与 (2) 中的同构关于 $B$ 与 $X$ 自然，由此得到反等价（卷一·第 3 章）。 $\blacksquare$
+  **(3)**。$\operatorname{St}(f)^{-1}(U_a) = U_{f(a)}$ 说明 $\operatorname{St}(f)$ 连续；(1) 与 (2) 中的同构关于 $B$ 与 $X$ 自然，由此得到反等价（卷一第 3 章）。 $\blacksquare$
 
 > [!IMPORTANT] 推论 4.69（布尔环的谱）
 > 对布尔环 $B$，$\operatorname{Spec} B$ 的 Zariski 拓扑与 $\operatorname{St}(B)$ 的拓扑一致（$D(a) = U_a$），且 $a \mapsto ({\mathfrak{p}} \mapsto a \bmod {\mathfrak{p}})$ 给出环同构
@@ -602,7 +602,7 @@ $$
 
   (1) 有限布尔代数 $\mathcal{P}(S)$ 对应有限离散空间 $S$。 (2) $\mathrm{FC}({\mathbb{N}})$ 的超滤子是主超滤子 $\{A : n \in A\}$ 与全体余有限集组成的超滤子，其 Stone 空间为一点紧化 ${\mathbb{N}} \cup \{\infty\}$。 (3) $\mathcal{P}({\mathbb{N}})$ 的 Stone 空间是 Stone–Čech 紧化 $\beta{\mathbb{N}}$。 (4) Cantor 集的既开又闭集构成可数无原子布尔代数，它在同构意义下唯一。
 
-推论 4.69 说明，Stone 对偶是 $\operatorname{Spec}$ 对偶在布尔环上的限制：布尔环在素理想处的局部化都是 ${\mathbb{F}}_2$，结构层就是局部常值 ${\mathbb{F}}_2$ 值函数层。它与 Gelfand 对偶（卷三·第 13 章）和 $\operatorname{Spec}$ 对偶（第 11.1 节）有相同的形式：点是到某个基本对象的同态（或其核），代数被还原为点集上的函数代数。
+推论 4.69 说明，Stone 对偶是 $\operatorname{Spec}$ 对偶在布尔环上的限制：布尔环在素理想处的局部化都是 ${\mathbb{F}}_2$，结构层就是局部常值 ${\mathbb{F}}_2$ 值函数层。它与 Gelfand 对偶（卷三第 13 章）和 $\operatorname{Spec}$ 对偶（第 11.1 节）有相同的形式：点是到某个基本对象的同态（或其核），代数被还原为点集上的函数代数。
 
 {
 
@@ -616,7 +616,7 @@ $$
 > [!WARNING] 无限布尔代数与“点”的不足
 > (1) 无限布尔代数不必是幂集：$\mathrm{FC}({\mathbb{N}})$ 是可数的，而无限幂集不可数。Stone 表示 $B \cong \operatorname{Clop}(\operatorname{St}(B))$ 中的 $\operatorname{Clop}$ 一般不是全部子集，拓扑不可省略；而且点的存在不是构造性的，定理 4.68(1) 的单射性用到了 Zorn 引理（实际所需的是较弱的布尔素理想定理）。 (2) 有限分配格的 Birkhoff 表示在无限情形不能照搬：在分配格 $[0, 1]$（通常序）中每个非零元都并不可约，但下集 $(0, \tfrac12) \subset \mathcal{J}$ 不等于任何 $\eta(a) = (0, a]$，故 $\eta$ 不是满射。无限分配格需改用素滤子与带序拓扑空间的对偶（Priestley 对偶）。
 
-## 4.4 形式化与符号镜像
+## 4.4 形式化与符号计算
 
 ### 4.4.1 Lean 4：整系数四元数与非交换环
 
@@ -624,7 +624,7 @@ $$
 
 ——
 
-#### 数值与代码镜像：Lean 4：四元数的非交换乘法与范数乘性
+#### Lean 4：四元数的非交换乘法与范数乘性
 
 结构 `IntQuat` 的乘法按 $i^2 = j^2 = k^2 = ijk = -1$ 写出。三个小定理对具体元素求值：$ij = k$、$ji = -k$，从而乘法不交换，证明交给 `decide`。定理 `nrm_mul` 陈述 $\operatorname{N}(x) = w^2 + x_1^2 + x_2^2 + x_3^2$ 的乘性：用 `simp only` 展开定义后，它就是 Euler 四平方恒等式，交给 `ring` 处理。两个 `example` 要求 Mathlib 给出 `Quaternion Int` 上的 `Ring` 实例与 `Quaternion Real` 上的 `DivisionRing` 实例，对应命题 4.31 中 $\mathbb{H} = (-1, -1)_{\mathbb{R}}$ 为除代数的结论。
 
@@ -689,7 +689,7 @@ example : Nonempty (DivisionRing (Quaternion Real)) :=
 
 ——
 
-#### 数值与代码镜像：SymPy：$A_3$ 的 Tits 型、正根与区间表示
+#### SymPy：$A_3$ 的 Tits 型、正根与区间表示
 
 脚本做四件事：(1) 写出 Euler 型矩阵 $E$ 与对称化矩阵 $C = E + E^{T}$，用顺序主子式检验正定；(2) 在 $\{0, 1, 2, 3\}^3$ 中枚举 $q(x) = 1$ 的非零向量；(3) 对每个正根构造区间表示（相邻非零顶点间取恒等映射），解交换条件的线性方程组求 $\dim \operatorname{Hom}$，再由命题 4.41 得 $\dim \operatorname{Ext}^1 = \dim \operatorname{Hom} - \langle \cdot, \cdot \rangle$；(4) 计算维数向量 $(1, 2, 1)$ 写成正根之和的方式数。
 
@@ -750,11 +750,11 @@ print("isoclasses with dim (1,2,1):", parts((1, 2, 1), roots))
 ——
 
 > [!NOTE] 分类不变量账本与跨章贯通
-> - **因子分解与非交换局部化**：整环是 UFD 当且仅当每个非零非单位可分解且不可约元都是素元；对 Dedekind 整环，UFD、PID 与 $\operatorname{Cl}(R) = 0$ 三者等价（卷六·第 1 章）。非交换环的右分式环由右 Ore 条件控制，半素右 Goldie 环的经典右分式环恰为半单 Artin 环（Goldie 定理）。
+> - **因子分解与非交换局部化**：整环是 UFD 当且仅当每个非零非单位可分解且不可约元都是素元；对 Dedekind 整环，UFD、PID 与 $\operatorname{Cl}(R) = 0$ 三者等价（卷六第 1 章）。非交换环的右分式环由右 Ore 条件控制，半素右 Goldie 环的经典右分式环恰为半单 Artin 环（Goldie 定理）。
 > - **半单环与 Morita 等价**：半单环的同构类由多重集 $\{(n_i, D_i)\}$ 完全分类；Morita 等价由投射生成元的自同态环刻画（$R \sim_M M_n(R)$），保持中心、理想格、同调维数与 $K$-群。代数闭域上的有限维半单代数对应第 3.1 节的 $|G| = \sum_i (\dim V_i)^2$。
 > - **中心单代数、赋范可除代数与 Azumaya 代数**：$A \cong M_n(D)$ 由 $n$ 与 $[A] \in \operatorname{Br}(k)$ 决定；$\operatorname{Br}({\mathbb{C}}) = \operatorname{Br}({\mathbb{F}}_q) = 0$，$\operatorname{Br}({\mathbb{R}}) \cong {\mathbb{Z}}/2$ 由 $[\mathbb{H}]$ 生成；放宽结合律的实赋范可除代数仅限于 $1, 2, 4, 8$ 维的 ${\mathbb{R}}, {\mathbb{C}}, \mathbb{H}, \mathbb{O}$（Hurwitz 定理）；交换环上的推广为 Azumaya 代数与 $\operatorname{Br}(R)$。
 > - **箭图表示与丛代数**：由 Krull–Schmidt 定理，有限维表示由不可分解直和项的重数决定；Dynkin 箭图的不可分解表示由正根标记（Gabriel 定理），而箭图突变生成的丛代数满足 Laurent 现象，其有限型同样由 ADE 型 Dynkin 图（与几乎正根）分类，与第 13.3 节单边型复单李代数呼应。
-> - **格与对偶**：有限分配格与有限偏序集经 $L \mapsto \mathcal{J}(L)$ 一一对应；布尔代数与 Stone 空间反等价。后者与 Gelfand 对偶（卷三·第 13 章）、$\operatorname{Spec}$ 对偶（第 11.1 节）同属“代数即空间上的函数”型的范畴反等价（卷一·第 3 章）。
+> - **格与对偶**：有限分配格与有限偏序集经 $L \mapsto \mathcal{J}(L)$ 一一对应；布尔代数与 Stone 空间反等价。后者与 Gelfand 对偶（卷三第 13 章）、$\operatorname{Spec}$ 对偶（第 11.1 节）同属“代数即空间上的函数”型的范畴反等价（卷一第 3 章）。
 
 ## 本章习题
 
@@ -767,6 +767,6 @@ print("isoclasses with dim (1,2,1):", parts((1, 2, 1), roots))
 4. **4.4** **[进阶]**
     （Kronecker 箭图）设 $k$ 为域，$K$ 为有两个箭头 $\alpha, \beta : 1 \to 2$ 的箭图。(a) 写出 $K$ 的 Euler 型并证明 $q_K(x) = (x_1 - x_2)^2$。(b) 对 $(\lambda, \mu) \in k^2 \setminus \{0\}$，令 $V_{\lambda, \mu}$ 为 $V_1 = V_2 = k$、$V_\alpha = \lambda$、$V_\beta = \mu$ 的表示。证明 $\operatorname{End}(V_{\lambda, \mu}) = k$，从而它不可分解；并证明 $V_{\lambda, \mu} \cong V_{\lambda', \mu'}$ 当且仅当 $[\lambda : \mu] = [\lambda' : \mu']$ 在 ${\mathbb{P}}^1(k)$ 中相等。(c) 用命题 4.41 计算 $\dim \operatorname{Ext}^1(V_{\lambda, \mu}, V_{\lambda, \mu})$，并说明 $k$ 无限时 $K$ 有无穷多个不可分解表示，这与 Gabriel 定理一致。
 5. **4.5** **[挑战]**
-    （PID 而非 ED）设 $\theta = (1 + \sqrt{-19})/2$，$R = {\mathbb{Z}}[\theta]$。称非零非单位 $u \in R$ 为*万有旁因子*，若每个 $x \in R$ 都可写成 $x = qu + r$，其中 $r = 0$ 或 $r$ 为单位。(a) 证明：不是域的欧氏整环必有万有旁因子（取 $\delta$ 值最小的非零非单位）。(b) 证明 $\operatorname{N}(a + b\theta) = a^2 + ab + 5b^2$，$R^\times = \{\pm 1\}$，且 $R$ 中没有范数为 $2$ 或 $3$ 的元素。(c) 利用 $|R/uR| = \operatorname{N}(u)$（$u \ne 0$）证明 $R$ 没有万有旁因子，从而 $R$ 不是欧氏整环。（$R$ 是 PID 这一事实来自卷六·第 1 章的类数计算。）
+    （PID 而非 ED）设 $\theta = (1 + \sqrt{-19})/2$，$R = {\mathbb{Z}}[\theta]$。称非零非单位 $u \in R$ 为*万有旁因子*，若每个 $x \in R$ 都可写成 $x = qu + r$，其中 $r = 0$ 或 $r$ 为单位。(a) 证明：不是域的欧氏整环必有万有旁因子（取 $\delta$ 值最小的非零非单位）。(b) 证明 $\operatorname{N}(a + b\theta) = a^2 + ab + 5b^2$，$R^\times = \{\pm 1\}$，且 $R$ 中没有范数为 $2$ 或 $3$ 的元素。(c) 利用 $|R/uR| = \operatorname{N}(u)$（$u \ne 0$）证明 $R$ 没有万有旁因子，从而 $R$ 不是欧氏整环。（$R$ 是 PID 这一事实来自卷六第 1 章的类数计算。）
 6. **4.6** **[编程]**
     编写 SymPy 脚本：(a) 对箭头全部指向中心顶点的 $D_4$ 箭图，枚举 Tits 型的正根，验证共 $12$ 个且最高根为 $(1,1,1,2)$，并用单反射从单根生成全部根加以核对；(b) 对 $n = 360$ 的整除格，计算并不可约元集 $\mathcal{J}(L)$ 及其下集个数，验证它等于因子个数 $24$；(c) 对 Kronecker 箭图求非零整向量 $\delta$ 使 $q(\delta) = 0$，并计算其对称化矩阵的全部主子式与特征值，说明 $q$ 半正定而不正定。

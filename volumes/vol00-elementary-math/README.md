@@ -1,7 +1,7 @@
 # 第零卷《超级初等数学》
 
 > **Super Elementary Mathematics: Proofs, Algebra, Geometry, and Calculus Bridge**  
-> 规格：**四编 14 章**（**84 道分层习题及完整解答**） · 镜像语言：**Python**（`NumPy` / `SciPy`） · 状态：**已完稿（通过 6 项 XeLaTeX 质量门禁、全量 Python 实测核验与 Markdown 同步）**
+> 规格：**四编 14 章**（**84 道分层习题及完整解答**） · 配套语言：**Python**（`NumPy` / `SciPy`） · 状态：**已完稿（通过 6 项 XeLaTeX 质量门禁、全量 Python 实测核验与 Markdown 同步）**
 
 ## 定位与原则
 - 作为主系列（Vol 01–10）的桥梁册，`vol00` 编号天然排在 `vol01` 之前，不影响现有十卷编号。

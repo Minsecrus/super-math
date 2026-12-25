@@ -163,7 +163,7 @@ $$
   $f = x^5 - 6x + 3$ 由 Eisenstein 判别法（$p = 3$）不可约。$f'(x) = 5x^4 - 6$ 的实零点为 $\pm c$，$c = (6/5)^{1/4} > 1$。由 $c^4 = 6/5$ 得 $f(-c) = 3 + \tfrac{24}{5}c > 0$，$f(c) = 3 - \tfrac{24}{5}c < 0$；$f$ 在 $(-\infty, -c]$ 与 $[c, \infty)$ 上递增、在 $[-c, c]$ 上递减，故恰有三个实根、两个非实根。由命题 8.18，$G_f = S_5$。$S_5$ 不可解（$A_5$ 是单群），由定理 8.9，$f$ 不能用根式求解。与之相符，$D(f) = -1737531 < 0$：实系数多项式的判别式符号为 $(-1)^s$，$2s$ 为非实根个数。
 
 > **注 8.20（一般多项式与模 $p$ 约化）**：
-  $S_n$ 置换 $F(X_1, \dots, X_n)$ 的变量，不动域含 $F(s_1, \dots, s_n)$（$s_i$ 为初等对称多项式）；$X_i$ 是 $F(s)$ 上一个 $n$ 次多项式的全部根，扩张次数 $\le n!$，结合 Artin 引理（第 7.2 节）得不动域恰为 $F(s)$。比较超越次数知 $s_i$ 代数无关，故系数为不定元 $t_i$ 的一般 $n$ 次多项式的 Galois 群为 $S_n$，$n \ge 5$ 时没有一般的根式求根公式（Abel–Ruffini）。具体多项式可用 Dedekind 约化定理估计：若 $f \in {\mathbb{Z}}[x]$ 首一且 $p \nmid D(f)$，$f \bmod p$ 分解为次数 $m_1, \dots, m_r$ 的不可约因子之积，则 $G_f$ 含循环型为 $(m_1, \dots, m_r)$ 的置换（证明从略，需要卷六·第 1.3 节的分解群与 Frobenius 元）。例如 $f = x^5 - x - 1$，$D(f) = 2869 = 19 \cdot 151$。模 $5$ 时 $f$ 是 Artin–Schreier 多项式，由第 8.2 节的定理 8.32(1)（$1 \notin \wp({\mathbb{F}}_5) = \{0\}$）不可约，故 $f$ 在 ${\mathbb{Q}}$ 上不可约且 $G_f$ 含 $5$-循环；模 $2$ 时 $f \equiv (x^2 + x + 1)(x^3 + x^2 + 1)$，故 $G_f$ 含型为 $(2,3)$ 的元，其立方是对换。由命题 8.18(1)，$G_f = S_5$。
+  $S_n$ 置换 $F(X_1, \dots, X_n)$ 的变量，不动域含 $F(s_1, \dots, s_n)$（$s_i$ 为初等对称多项式）；$X_i$ 是 $F(s)$ 上一个 $n$ 次多项式的全部根，扩张次数 $\le n!$，结合 Artin 引理（第 7.2 节）得不动域恰为 $F(s)$。比较超越次数知 $s_i$ 代数无关，故系数为不定元 $t_i$ 的一般 $n$ 次多项式的 Galois 群为 $S_n$，$n \ge 5$ 时没有一般的根式求根公式（Abel–Ruffini）。具体多项式可用 Dedekind 约化定理估计：若 $f \in {\mathbb{Z}}[x]$ 首一且 $p \nmid D(f)$，$f \bmod p$ 分解为次数 $m_1, \dots, m_r$ 的不可约因子之积，则 $G_f$ 含循环型为 $(m_1, \dots, m_r)$ 的置换（证明从略，需要卷六第 1.3 节的分解群与 Frobenius 元）。例如 $f = x^5 - x - 1$，$D(f) = 2869 = 19 \cdot 151$。模 $5$ 时 $f$ 是 Artin–Schreier 多项式，由第 8.2 节的定理 8.32(1)（$1 \notin \wp({\mathbb{F}}_5) = \{0\}$）不可约，故 $f$ 在 ${\mathbb{Q}}$ 上不可约且 $G_f$ 含 $5$-循环；模 $2$ 时 $f \equiv (x^2 + x + 1)(x^3 + x^2 + 1)$，故 $G_f$ 含型为 $(2,3)$ 的元，其立方是对换。由命题 8.18(1)，$G_f = S_5$。
 
 ### 8.1.5 微分 Galois 理论与 Picard–Vessiot 扩张
 
@@ -339,11 +339,11 @@ $$
 > \varprojlim G_i = \Bigl\{ (g_i) \in \prod_{i \in I} G_i : \varphi_{ij}(g_j) = g_i \ (i \le j) \Bigr\},
 > $$
 >
->   它是范畴 ${\mathbf{Grp}}$ 中的极限（卷一·第 5 章）。当各 $G_i$ 为有限离散群时，赋予 $\prod G_i$ 乘积拓扑及其子空间拓扑；同构于这种逆向极限的拓扑群称为**射有限群**（profinite group）。
+>   它是范畴 ${\mathbf{Grp}}$ 中的极限（卷一第 5 章）。当各 $G_i$ 为有限离散群时，赋予 $\prod G_i$ 乘积拓扑及其子空间拓扑；同构于这种逆向极限的拓扑群称为**射有限群**（profinite group）。
 
 #### 例 8.37（$\widehat{{\mathbb{Z}}}$、${\mathbb{Z}}_p$ 与射有限完备化）
 
-  以整除关系为序，$\widehat{{\mathbb{Z}}} = \varprojlim {\mathbb{Z}}/n{\mathbb{Z}}$；${\mathbb{Z}}_p = \varprojlim {\mathbb{Z}}/p^k{\mathbb{Z}}$（与卷六·第 1.3 节的 $p$-进整数环一致），${\mathbb{Z}}_p^\times = \varprojlim ({\mathbb{Z}}/p^k{\mathbb{Z}})^\times$。中国剩余定理 ${\mathbb{Z}}/n \cong \prod_p {\mathbb{Z}}/p^{v_p(n)}$ 与转移映射相容，给出拓扑环同构 $\widehat{{\mathbb{Z}}} \cong \prod_p {\mathbb{Z}}_p$。一般群 $\Gamma$ 的射有限完备化 $\widehat\Gamma = \varprojlim \Gamma/N$（$N$ 跑遍有限指数正规子群）；$\widehat{{\mathbb{Z}}}$ 是 ${\mathbb{Z}}$ 的射有限完备化。
+  以整除关系为序，$\widehat{{\mathbb{Z}}} = \varprojlim {\mathbb{Z}}/n{\mathbb{Z}}$；${\mathbb{Z}}_p = \varprojlim {\mathbb{Z}}/p^k{\mathbb{Z}}$（与卷六第 1.3 节的 $p$-进整数环一致），${\mathbb{Z}}_p^\times = \varprojlim ({\mathbb{Z}}/p^k{\mathbb{Z}})^\times$。中国剩余定理 ${\mathbb{Z}}/n \cong \prod_p {\mathbb{Z}}/p^{v_p(n)}$ 与转移映射相容，给出拓扑环同构 $\widehat{{\mathbb{Z}}} \cong \prod_p {\mathbb{Z}}_p$。一般群 $\Gamma$ 的射有限完备化 $\widehat\Gamma = \varprojlim \Gamma/N$（$N$ 跑遍有限指数正规子群）；$\widehat{{\mathbb{Z}}}$ 是 ${\mathbb{Z}}$ 的射有限完备化。
 
 > [!IMPORTANT] 命题 8.38（射有限群的拓扑）
 > (1) 有限离散群的逆向极限 $G$ 是紧 Hausdorff、完全不连通的拓扑群，诸投影的核 $U_j = \operatorname{ker}(G \to G_j)$ 构成单位元的开正规子群邻域基。
@@ -393,7 +393,7 @@ $$
 \chi : \operatorname{Gal}({\mathbb{Q}}(\zeta_{p^\infty})/{\mathbb{Q}}) \xrightarrow{\sim} {\mathbb{Z}}_p^\times, \qquad \sigma(\zeta) = \zeta^{\chi(\sigma)} \ (\zeta \in \mu_{p^\infty}),
 $$
 
-  称为**分圆特征标**（cyclotomic character）。$p$ 为奇素数时 ${\mathbb{Z}}_p^\times \cong {\mathbb{Z}}/(p-1) \times {\mathbb{Z}}_p$（习题 8.5），${\mathbb{Q}}(\zeta_{p^\infty})$ 含唯一的子域 ${\mathbb{Q}}_\infty$ 使 $\operatorname{Gal}({\mathbb{Q}}_\infty/{\mathbb{Q}}) \cong {\mathbb{Z}}_p$。一般地，连续同态 $\operatorname{Gal}({\overline{\mathbb{Q}}}/{\mathbb{Q}}) \to \mathrm{GL}_n({\mathbb{Z}}_\ell)$ 称为 $\ell$-进 Galois 表示，$\chi$（与限制映射复合）是 $n = 1$、$\ell = p$ 的情形；第 13.3、18.3 节由平展上同调与椭圆曲线的挠点构造高维的例子。把所有分圆域合在一起，$\operatorname{Gal}({\mathbb{Q}}^{\mathrm{ab}}/{\mathbb{Q}}) \cong \widehat{{\mathbb{Z}}}^\times$，其中 ${\mathbb{Q}}^{\mathrm{ab}} = \bigcup_n {\mathbb{Q}}(\zeta_n)$ 由 Kronecker–Weber 定理是 ${\mathbb{Q}}$ 的最大交换扩张（陈述，见卷六·第 1.3 节）。
+  称为**分圆特征标**（cyclotomic character）。$p$ 为奇素数时 ${\mathbb{Z}}_p^\times \cong {\mathbb{Z}}/(p-1) \times {\mathbb{Z}}_p$（习题 8.5），${\mathbb{Q}}(\zeta_{p^\infty})$ 含唯一的子域 ${\mathbb{Q}}_\infty$ 使 $\operatorname{Gal}({\mathbb{Q}}_\infty/{\mathbb{Q}}) \cong {\mathbb{Z}}_p$。一般地，连续同态 $\operatorname{Gal}({\overline{\mathbb{Q}}}/{\mathbb{Q}}) \to \mathrm{GL}_n({\mathbb{Z}}_\ell)$ 称为 $\ell$-进 Galois 表示，$\chi$（与限制映射复合）是 $n = 1$、$\ell = p$ 的情形；第 13.3、18.3 节由平展上同调与椭圆曲线的挠点构造高维的例子。把所有分圆域合在一起，$\operatorname{Gal}({\mathbb{Q}}^{\mathrm{ab}}/{\mathbb{Q}}) \cong \widehat{{\mathbb{Z}}}^\times$，其中 ${\mathbb{Q}}^{\mathrm{ab}} = \bigcup_n {\mathbb{Q}}(\zeta_n)$ 由 Kronecker–Weber 定理是 ${\mathbb{Q}}$ 的最大交换扩张（陈述，见卷六第 1.3 节）。
 
 > **注 8.44（射有限群的上同调与 Kummer 理论）**：
   对射有限群 $G$ 与离散 $G$-模 $M$（每个元素的稳定子群为开子群），用连续上链定义 $H^r(G, M)$；可以证明 $H^r(G, M) = \varinjlim_U H^r(G/U, M^U)$，$U$ 跑遍开正规子群，右边是第 6.1 节的有限群上同调经膨胀映射构成的正向极限。取极限，定理 8.25 给出 $H^1(G_K, (K^{\mathrm{sep}})^\times) = 1$。当 $\operatorname{char} K \nmid n$ 时，正合列 $1 \to \mu_n \to (K^{\mathrm{sep}})^\times \xrightarrow{x^n} (K^{\mathrm{sep}})^\times \to 1$ 的长正合列给出
@@ -440,7 +440,7 @@ $$
 
   (3) $\Rightarrow$(1)：$\operatorname{char} R \ne 2$（否则 $-1 = 1^2$）。对 $a, b \in R$，取 $z = c + di \in C$ 使 $z^2 = a + bi$；取范数 $\operatorname{N}_{C/R}$ 得 $a^2 + b^2 = (c^2 + d^2)^2$。归纳得 $\Sigma R^2 = R^2$，而 $-1 \notin R^2$，故 $R$ 形式实。$R$ 的代数扩张可 $R$-嵌入代数闭域 $C$ 中，次数 $\le 2$；二次扩张同构于 $C$，含 $\sqrt{-1}$，不是形式实域。故 $R$ 实闭。最后一句由 (2)(3) 得到。 $\blacksquare$
 
-对实数域 ${\mathbb{R}}$，介值定理保证条件 (2) 成立，由此得到代数基本定理（${\mathbb{C}} = {\mathbb{R}}(i)$ 代数闭）的纯代数证法；其复分析与拓扑异路证法分别见卷三·第 7 章与卷五·第 1、9 章。
+对实数域 ${\mathbb{R}}$，介值定理保证条件 (2) 成立，由此得到代数基本定理（${\mathbb{C}} = {\mathbb{R}}(i)$ 代数闭）的纯代数证法；其复分析与拓扑异路证法分别见卷三第 7 章与卷五第 1、9 章。
 
 > [!IMPORTANT] 定理 8.49（实闭包）
 > 每个有序域 $(K, P)$ 有**实闭包**（real closure）：$K$ 的代数扩张 $R$，$R$ 实闭且其唯一的序限制到 $K$ 上为 $P$。实闭包在唯一的 $K$-同构下唯一。
@@ -503,15 +503,15 @@ $$
 
 各条中“当”的方向是初等的。例如 (2)：若 $a \in S$，则 $p(a), q(a) \ge 0$，$p(a)g(a) = 1 + q(a) \ge 1$，故 $p(a) > 0$ 且 $g(a) > 0$。“仅当”的方向证明从略：(1) 的证明与定理 8.51 同一思路，若 $-1 \notin T$，则 $T$ 可扩充为 $R[x]$ 的某个素理想剩余域上的序（实谱中的点），在其实闭包中 $S$ 有点，再由 Tarski–Seidenberg 转移原理得到 $R^n$ 中的点；(2)–(4) 把关于 $g$ 的条件（$-g \ge 0$、$g \ne 0$ 等）并入 $f_1, \dots, f_s$ 后化归为 (1)，其中条件 $g \ne 0$ 用添加新变量 $z$ 与方程 $gz = 1$ 的办法（Rabinowitsch 技巧）表达。取 $f_i = -h_i^2$（$1 \le i \le s$），则 $S$ 是 $h_1, \dots, h_s$ 的公共零点集，(4) 化为实零点定理：$g$ 在 $S$ 上恒为零，当且仅当存在 $m \ge 0$ 与 $\sigma \in \Sigma R[x]^2$ 使 $g^{2m} + \sigma \in (h_1, \dots, h_s)$。最小的例子：$f_1 = x$，$f_2 = -1 - x$ 时 $S = \varnothing$，证书为 $-1 = f_1 + f_2$；$f_1 = \tfrac14 - x^2$，$g = 1 - x^2$ 时 $g > 0$ 于 $S = [-\tfrac12, \tfrac12]$，证书为 $\tfrac43 g = 1 + \tfrac43 f_1$，其中 $\tfrac43$ 是平方。
 
-限定 $\sigma_e$ 的次数后，寻找证书是关于诸 $\sigma_e$ 的 Gram 矩阵的半定可行性问题（引理 8.52），逐次提高次数得到半定规划层级；当 $R = {\mathbb{R}}$ 且 $f_1, \dots, f_s$ 生成的二次模 $\{\sigma_0 + \sum_i \sigma_i f_i\}$ 满足 Archimedes 条件（这蕴含 $S$ 紧）时，Putinar 定理给出不含乘积项的表示 $g = \sigma_0 + \sum_i \sigma_i f_i$（$g > 0$ 于 $S$）。这些数值方法见卷十·第 11 章；须注意求解器给出的近似 Gram 矩阵只在容差内满足约束，严格的证书还需有理化或精确验证；实闭域的量词消去与柱形代数分解见本卷第 17.2 节。
+限定 $\sigma_e$ 的次数后，寻找证书是关于诸 $\sigma_e$ 的 Gram 矩阵的半定可行性问题（引理 8.52），逐次提高次数得到半定规划层级；当 $R = {\mathbb{R}}$ 且 $f_1, \dots, f_s$ 生成的二次模 $\{\sigma_0 + \sum_i \sigma_i f_i\}$ 满足 Archimedes 条件（这蕴含 $S$ 紧）时，Putinar 定理给出不含乘积项的表示 $g = \sigma_0 + \sum_i \sigma_i f_i$（$g > 0$ 于 $S$）。这些数值方法见卷十第 11 章；须注意求解器给出的近似 Gram 矩阵只在容差内满足约束，严格的证书还需有理化或精确验证；实闭域的量词消去与柱形代数分解见本卷第 17.2 节。
 
-## 8.4 符号与形式化镜像
+## 8.4 符号与形式化计算
 
 ### 8.4.1 SymPy：Galois 群判定、2-进相容根系与平方和检验
 
 ——
 
-#### 数值与代码镜像：Python / SymPy：判别式、预解式、$2$-进提升与 Gram 矩阵
+#### Python / SymPy：判别式、预解式、$2$-进提升与 Gram 矩阵
 
 下面的脚本做三件事。(1) 按定理 8.16 的判别式与预解三次式规则判定例 8.14 与例 8.17 中多项式的 Galois 群，并与 SymPy 内置的 `galois_group` 对照；对 $x^5 - 6x + 3$ 统计实根个数。(2) 对 $x^2 + 7$ 计算模 $2^k$ 的根集 $R_k$（$k \le 17$），以及 $R_{17}$ 在 ${\mathbb{Z}}/2^k$ 中的像，即能提升到第 $17$ 层的根；后者构成 $\varprojlim R_k \subseteq {\mathbb{Z}}_2$ 的有限层近似。(3) 平方和：按例 8.50 的构造，取上半平面中的复根作 $q$，把 $(x+1)^4 + 4$ 写成 $g^2 + h^2$；对 Motzkin 多项式，在半 Newton 多面体的单项式基 $(1, xy, x^2y, xy^2)$ 下求出被唯一确定的 Gram 矩阵（对角元取 $\mathbf{m}_i^2$ 的系数，非对角元取 $\mathbf{m}_i\mathbf{m}_j$ 的系数之半），并精确核对命题 8.54 中的四平方和表示。
 
@@ -587,7 +587,7 @@ $$
 \alpha \bmod 2^k = 1, 1, 5, 5, 21, 53, 53, 181, \dots, 181, 16565, 49333,
 $$
 
-  其中 $181$ 从 $k = 8$ 重复到 $k = 14$，即 $\alpha = 1 + 2^2 + 2^4 + 2^5 + 2^7 + 2^{14} + 2^{15} + \cdots$。这与 Hensel 引理的 Newton 形式（卷六·第 1.3 节）一致：$a = 1$ 满足 $|a^2 + 7|_2 = 2^{-3} < |2a|_2^2 = 2^{-2}$，故 $-7$ 是 ${\mathbb{Z}}_2$ 中的平方（等价地 $-7 \equiv 1 \pmod 8$），$x^2 + 7$ 在 ${\mathbb{Q}}_2$ 上分裂，素数 $2$ 在 ${\mathbb{Q}}(\sqrt{-7})$ 中分裂。逆向极限 $\varprojlim R_k = \{\pm\alpha\}$ 非空，正是有限非空集之逆向极限非空（紧性）的实例。平方和部分输出：$(x+1)^4 + 4 = (x^2 + 2x - 1)^2 + (-2x - 2)^2$；Motzkin 多项式的十个两两乘积互不相同，被迫的 Gram 矩阵是对角阵，对角线为 $[1, -3, 1, 1]$，特征值为 $\{-3, 1\}$；$(x^2 + y^2)^2 M$ 与四个平方之和的差为 $0$，且 $M(1,1) = 0$。
+  其中 $181$ 从 $k = 8$ 重复到 $k = 14$，即 $\alpha = 1 + 2^2 + 2^4 + 2^5 + 2^7 + 2^{14} + 2^{15} + \cdots$。这与 Hensel 引理的 Newton 形式（卷六第 1.3 节）一致：$a = 1$ 满足 $|a^2 + 7|_2 = 2^{-3} < |2a|_2^2 = 2^{-2}$，故 $-7$ 是 ${\mathbb{Z}}_2$ 中的平方（等价地 $-7 \equiv 1 \pmod 8$），$x^2 + 7$ 在 ${\mathbb{Q}}_2$ 上分裂，素数 $2$ 在 ${\mathbb{Q}}(\sqrt{-7})$ 中分裂。逆向极限 $\varprojlim R_k = \{\pm\alpha\}$ 非空，正是有限非空集之逆向极限非空（紧性）的实例。平方和部分输出：$(x+1)^4 + 4 = (x^2 + 2x - 1)^2 + (-2x - 2)^2$；Motzkin 多项式的十个两两乘积互不相同，被迫的 Gram 矩阵是对角阵，对角线为 $[1, -3, 1, 1]$，特征值为 $\{-3, 1\}$；$(x^2 + y^2)^2 M$ 与四个平方之和的差为 $0$，且 $M(1,1) = 0$。
 
 ——
 
@@ -595,7 +595,7 @@ $$
 
 ——
 
-#### 数值与代码镜像：Lean 4 / Mathlib：可解性的遗传、$S_5$ 不可解与 ${\mathbb{F}}_5$ 上的穷举
+#### Lean 4 / Mathlib：可解性的遗传、$S_5$ 不可解与 ${\mathbb{F}}_5$ 上的穷举
 
 下面的陈述把定理 8.9 用到的群论事实与定理 8.32 的一个具体实例写成 Lean 4 命题。
 
@@ -632,8 +632,8 @@ example : forall a : ZMod 5, Not (a ^ 5 - a - 1 = 0) := by decide
 > - **扩张的分类账本**：设 $\operatorname{char} K \nmid n$ 且 $\mu_n \subseteq K$，则 $\bar K$ 中指数整除 $n$ 的有限交换扩张由 $K^\times/K^{\times n}$ 的有限子群完全分类，$n$ 次循环扩张由其中的 $n$ 阶循环子群分类；特征 $p$ 下指数 $p$ 的交换扩张由 $K/\wp(K)$ 的有限子群分类。一般地 $K^\times/K^{\times n} \cong H^1(G_K, \mu_n)$。
 > - **低次 Galois 群与微分 Galois 理论**：不可约三次式的 Galois 群由“$D$ 是否为平方”决定；不可约四次式的 Galois 群由三元组（预解三次式的分解型、$D$ 是否为平方、$f$ 在 $F(\sqrt D)$ 上是否不可约）完全决定。可作图与根式可解分别由“Galois 群是 $2$-群”“Galois 群可解”刻画；线性微分方程的平行理论由 Picard–Vessiot 扩张与线性代数群 $\operatorname{Gal}_\partial(E/K)$（第 15.1 节）给出，Liouville 初等可解性等价于连通分支 $G^\circ$ 可解（Kolchin 定理）。
 > - **无限扩张与序**：Galois 扩张的中间域与闭子群一一对应；有序域的实闭包由序唯一决定，实闭域由“绝对 Galois 群 $\cong {\mathbb{Z}}/2$”刻画；对形式实域 $K$，在每个序下都为正的元素恰为非零平方和。
-> - **本卷内的联系**：$H^1$ 的消失与第 6.1 节的群上同调；$H^2(\operatorname{Gal}(L/K), L^\times)$ 一般不为零，它同构于相对 Brauer 群 $\operatorname{Br}(L/K) = \operatorname{ker}(\operatorname{Br}(K) \to \operatorname{Br}(L))$（Brauer 群见第 4.2 节）；${\mathbb{Z}}_p$、Hensel 引理与 Kronecker–Weber 定理见卷六·第 1.3 节；射有限群的 $\ell$-进表示见第 13.3、18.3 节；第 1.2 节的 Sylvester 惯性定理与 $W({\mathbb{R}}) \cong {\mathbb{Z}}$ 只用到 ${\mathbb{R}}^\times/{\mathbb{R}}^{\times 2} = \{\pm 1\}$ 与序，故对任意实闭域 $R$ 同样有 $W(R) \cong {\mathbb{Z}}$；柱形代数分解见第 17.2 节。
-> - **跨卷联系**：实闭域的量词消去与 Tarski 判定定理见本卷第 17.2 节，二次方程的消去实例见卷二·第 1 章；平方和、Gram 矩阵与 Positivstellensatz 层级通往卷十·第 11 章的半定规划；逆向极限是卷一·第 5 章意义下的极限。
+> - **本卷内的联系**：$H^1$ 的消失与第 6.1 节的群上同调；$H^2(\operatorname{Gal}(L/K), L^\times)$ 一般不为零，它同构于相对 Brauer 群 $\operatorname{Br}(L/K) = \operatorname{ker}(\operatorname{Br}(K) \to \operatorname{Br}(L))$（Brauer 群见第 4.2 节）；${\mathbb{Z}}_p$、Hensel 引理与 Kronecker–Weber 定理见卷六第 1.3 节；射有限群的 $\ell$-进表示见第 13.3、18.3 节；第 1.2 节的 Sylvester 惯性定理与 $W({\mathbb{R}}) \cong {\mathbb{Z}}$ 只用到 ${\mathbb{R}}^\times/{\mathbb{R}}^{\times 2} = \{\pm 1\}$ 与序，故对任意实闭域 $R$ 同样有 $W(R) \cong {\mathbb{Z}}$；柱形代数分解见第 17.2 节。
+> - **跨卷联系**：实闭域的量词消去与 Tarski 判定定理见本卷第 17.2 节，二次方程的消去实例见卷二第 1 章；平方和、Gram 矩阵与 Positivstellensatz 层级通往卷十第 11 章的半定规划；逆向极限是卷一第 5 章意义下的极限。
 
 ## 本章习题
 

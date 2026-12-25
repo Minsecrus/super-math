@@ -303,7 +303,7 @@ $$
 
 ——
 
-#### 代码与类型镜像：热带最短路、$\mathbf{SVect}_\mathbb{R}$ 超互换律验证与 Haskell `Day` 卷积
+#### 热带最短路、$\mathbf{SVect}_\mathbb{R}$ 超互换律验证与 Haskell `Day` 卷积
 
 **TypeScript 实现**（Lawvere 热带最短路 + $\mathbf{SVect}_\mathbb{R}$ 超张量、超迹与超互换律数值校验）：
 

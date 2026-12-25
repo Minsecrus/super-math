@@ -1,7 +1,7 @@
 # 第 12 章 多元微积分与矢量分析直觉
 
 > [!TIP] 从一维斜率到梯度、Jacobian、环量与通量
-> 走向多维空间时，一维的“导数是一个数”升级为**梯度向量**与 **Jacobian 矩阵**；一维的“换元乘导数”升级为乘以**局部体积缩放因子** $|\det J|$；而微积分基本定理 $\int_a^b f' = f(b) - f(a)$ 则分裂并升格为 Green、Stokes 与 Gauss 三大定理——它们都在表达同一句话：*区域边界上的累积量，等于区域内部变化率（散度或旋度）的总和*。本章直连卷三·第 3、5、15–16 章、卷五·第 3 章与卷八《超级数学物理》。
+> 走向多维空间时，一维的“导数是一个数”升级为**梯度向量**与 **Jacobian 矩阵**；一维的“换元乘导数”升级为乘以**局部体积缩放因子** $|\det J|$；而微积分基本定理 $\int_a^b f' = f(b) - f(a)$ 则分裂并升格为 Green、Stokes 与 Gauss 三大定理——它们都在表达同一句话：*区域边界上的累积量，等于区域内部变化率（散度或旋度）的总和*。本章直连卷三第 3、5、15–16 章、卷五第 3 章与卷八《超级数学物理》。
 
 ## 12.1 偏导、全微分、梯度与极值优化
 
@@ -62,7 +62,7 @@ $$
 
 ### 12.2.1 Fubini 迭代积分与 Jacobian 换元公式
 
-在连续函数（或绝对可积函数）假设下，重积分可以拆成逐个变量的**迭代积分**，且积分次序可以交换（**Fubini 定理**，严格测度版本见卷三·第 4 章）。例如 $\int_0^1 \int_x^1 e^{y^2}\,\mathrm{d} y\,\mathrm{d} x$ 内层无初等原函数，但画出三角形区域 $0 \le x \le y \le 1$ 并交换次序为 $\int_0^1 \int_0^y e^{y^2}\,\mathrm{d} x\,\mathrm{d} y = \int_0^1 y e^{y^2}\,\mathrm{d} y = \frac{e - 1}{2}$ 便一行算出。
+在连续函数（或绝对可积函数）假设下，重积分可以拆成逐个变量的**迭代积分**，且积分次序可以交换（**Fubini 定理**，严格测度版本见卷三第 4 章）。例如 $\int_0^1 \int_x^1 e^{y^2}\,\mathrm{d} y\,\mathrm{d} x$ 内层无初等原函数，但画出三角形区域 $0 \le x \le y \le 1$ 并交换次序为 $\int_0^1 \int_0^y e^{y^2}\,\mathrm{d} x\,\mathrm{d} y = \int_0^1 y e^{y^2}\,\mathrm{d} y = \frac{e - 1}{2}$ 便一行算出。
 
 做坐标变换 $(u, v) \mapsto (x(u, v), y(u, v))$ 时，参数空间里一个微小矩形 $\mathrm{d} u \times \mathrm{d} v$ 经局部线性映射（Jacobian 矩阵 $J = \frac{\partial(x, y)}{\partial(u, v)}$）变成一个微平行四边形，由第 6 章行列式的几何意义，其面积恰好被乘以缩放因子 $|\det J|$。故**重积分换元公式**为：
 
@@ -104,7 +104,7 @@ $$
 \operatorname{curl}(\nabla f) = \mathbf{0}, \qquad \operatorname{div}(\operatorname{curl}\mathbf{F}) = 0.
 $$
 
-若向量场满足 $\mathbf{F} = \nabla f$（$f$ 称为**势函数**），则沿任意从 $A$ 到 $B$ 的分段光滑曲线 $C$，曲线积分满足**路径无关**：$\int_C \mathbf{F}\cdot\mathrm{d}\mathbf{r} = f(B) - f(A)$（特别地任何闭路环量为 $0$），称 $\mathbf{F}$ 为**保守场**。注意逆命题需要区域的拓扑条件——**单连通（没有洞）**：在穿孔平面 ${\mathbb{R}}^2 \setminus \{(0, 0)\}$ 上，漩涡场 $\mathbf{F}(x, y) = \bigl(\frac{-y}{x^2+y^2}, \frac{x}{x^2+y^2}\bigr)$ 处处满足 $Q_x - P_y = 0$，但绕原点单位圆逆时针一周积分却等于 $2\pi \neq 0$（它是卷五·第 3 章 de Rham 上同调 $H^1({\mathbb{R}}^2 \setminus \{0\}) \cong {\mathbb{R}}$ 的标志性例子）。
+若向量场满足 $\mathbf{F} = \nabla f$（$f$ 称为**势函数**），则沿任意从 $A$ 到 $B$ 的分段光滑曲线 $C$，曲线积分满足**路径无关**：$\int_C \mathbf{F}\cdot\mathrm{d}\mathbf{r} = f(B) - f(A)$（特别地任何闭路环量为 $0$），称 $\mathbf{F}$ 为**保守场**。注意逆命题需要区域的拓扑条件——**单连通（没有洞）**：在穿孔平面 ${\mathbb{R}}^2 \setminus \{(0, 0)\}$ 上，漩涡场 $\mathbf{F}(x, y) = \bigl(\frac{-y}{x^2+y^2}, \frac{x}{x^2+y^2}\bigr)$ 处处满足 $Q_x - P_y = 0$，但绕原点单位圆逆时针一周积分等于 $2\pi \neq 0$（它是卷五第 3 章 de Rham 上同调 $H^1({\mathbb{R}}^2 \setminus \{0\}) \cong {\mathbb{R}}$ 的标志性例子）。
 
 ### 12.3.2 Green、Stokes 与 Gauss 定理的统一图景
 
@@ -136,9 +136,9 @@ $$
 
   两式相加正好拼出沿矩形逆时针一周的 $\oint_{\partial R}(P\,\mathrm{d} x + Q\,\mathrm{d} y)$。一般区域切分成许多细小网格后，相邻小块的公共内边方向相反、积分悉数抵消，仅留下最外圈边界。 $\blacksquare$
 
-（这四条公式在卷五·第 3 章使用微分形式统一压缩为一行：$\int_{\partial M}\omega = \int_M \mathrm{d}\omega$。）
+（这四条公式在卷五第 3 章使用微分形式统一压缩为一行：$\int_{\partial M}\omega = \int_M \mathrm{d}\omega$。）
 
-## 12.4 代码镜像：环量/旋度验证、球坐标体积元与 Lagrange 乘子
+## 12.4 代码：环量/旋度验证、球坐标体积元与 Lagrange 乘子
 
 ### NumPy：Green 定理数值核验、球体积元与约束最值
 
@@ -186,7 +186,7 @@ print(f"Lagrange max exact=5.0, grid max={np.max(vals):.6f}")
 >   (3) **无条件断言“$\operatorname{curl}\mathbf{F} = \mathbf{0} \implies$ 保守场”**：若定义域存在“洞”（非单连通，如挖去原点的平面或挖去 $z$ 轴的空间），闭路环量仍可能非零。
 
 > [!NOTE] 从多元微积分走向卷三、卷五、卷八与卷十
-> 本章的全微分、Hessian 与 Lagrange 乘子在卷三·第 3、15 章升格为 Banach 空间 Fréchet 微分与变分法，在卷十中成为梯度下降、Newton 法与约束优化的核心语言；Fubini 与 Jacobian 在卷三·第 4 章由 Lebesgue 测度严格化；Green/Stokes/Gauss 定理在卷五·第 3 章化为流形上的广义 Stokes 定理，并支撑卷八中电磁学 Maxwell 方程与流体守恒律。
+> 本章的全微分、Hessian 与 Lagrange 乘子在卷三第 3、15 章升格为 Banach 空间 Fréchet 微分与变分法，在卷十中成为梯度下降、Newton 法与约束优化的核心语言；Fubini 与 Jacobian 在卷三第 4 章由 Lebesgue 测度严格化；Green/Stokes/Gauss 定理在卷五第 3 章化为流形上的广义 Stokes 定理，并支撑卷八中电磁学 Maxwell 方程与流体守恒律。
 
 ## 本章习题
 

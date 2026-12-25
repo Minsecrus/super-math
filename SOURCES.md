@@ -2,12 +2,12 @@
 
 # 《超级数学》原典参考总库（SOURCES · ADR-0001 v2）
 
-> 本总库按 ADR-0001 v2 最新分卷目录（`vol00`–`vol10`，共 11 个分卷）实时汇总各卷 [`sources/MANIFEST.md`](./volumes/) 中的官方开放获取归档清单（当前共记录 **234 部已归档 OA 原典**、**8 条公开桥梁读物指引**，另标注 **16 条待补录/可选扩展项**），并与人工精选的【出版标杆】与【代码 / 形式化镜像】合并输出。
+> 本总库按 ADR-0001 v2 最新分卷目录（`vol00`–`vol10`，共 11 个分卷）实时汇总各卷 [`sources/MANIFEST.md`](./volumes/) 中的官方开放获取归档清单（当前共记录 **234 部已归档 OA 原典**、**8 条公开桥梁读物指引**，另标注 **16 条待补录/可选扩展项**），并与人工精选的【出版标杆】与【代码实现与形式化】合并输出。
 
 本库严格执行“**双层原典架构**”：
 1. **【OA 可入库】**：作者主页、arXiv、Springer OA、TAC Reprint 或大学课程官方合法免费 PDF，归档至各卷 `sources/` 目录（由各卷 `sources/MANIFEST.md` 索引，`.gitignore` 排除大文件二进制）。
 2. **【出版标杆】**：学科公认经典教材，用于校准全书记号规范、叙事高度与最优证明路径。
-3. **【代码 / 形式化镜像】**：各卷对应的现代编程语言与开源科学计算/证明生态。
+3. **【代码实现与形式化】**：各卷对应的现代编程语言与开源科学计算/证明生态。
 
 ---
 
@@ -42,7 +42,7 @@
   - 逻辑基础补充：Open Logic Project — *Sets, Logic, Computation*（已归档于 `volumes/vol03-analysis/sources/olp_sets_logic_computation.pdf`）
   - 线性代数进阶补充：Sheldon Axler — *Linear Algebra Done Right* (4th ed.)（已归档于 `volumes/vol04-algebra/sources/axler_ladr4e.pdf`）
 - **【出版标杆】**：桥梁册以开放获取读物为主，暂不绑定特定商业教材；可按需对照 Gilbert Strang（*Introduction to Linear Algebra*）或 Terence Tao（*Analysis I*）。
-- **【代码 / 形式化镜像】**：Python（`NumPy` / `SciPy`）。
+- **【代码实现与形式化】**：Python（`NumPy` / `SciPy`）。
 
 ## 第一卷《超级范畴论》
 
@@ -68,7 +68,7 @@
   - [ ] Jacob Lurie — *Higher Topos Theory* / *Higher Algebra* / *Kerodon*（作者官网 OA）
   - [ ] The Univalent Foundations Program — *Homotopy Type Theory*（IAS 官方 OA）
 - **【出版标杆】**：Mac Lane（*CWM*, GTM 5）、Mac Lane–Moerdijk、Weibel、Bart Jacobs、Coecke–Kissinger。
-- **【代码 / 形式化镜像】**：Haskell（GHC）/ TypeScript。
+- **【代码实现与形式化】**：Haskell（GHC）/ TypeScript。
 
 ## 第二卷《超级逻辑与数学基础》
 
@@ -86,7 +86,7 @@
   - [ ] `montalban_reverse_math.pdf` — Antonio Montalbán — *Open Questions in Reverse Mathematics*（[UC Berkeley](https://math.berkeley.edu/~montalban/www/pubs/openquestions.pdf)）：`curl exit 22: curl: (22) The requested URL returned error: 404`
   - [ ] `schlicht_logic.pdf` — Philipp Schlicht — *Introduction to Model Theory / Mathematical Logic*（[University of Bonn](https://www.math.uni-bonn.de/people/schlicht/logic.pdf)）：`curl exit 22: curl: (22) The requested URL returned error: 404`
 - **【出版标杆】**：Enderton（*A Mathematical Introduction to Logic*）、Kunen（*Set Theory*）、Jech（*Set Theory*）、Marker（*Model Theory*）、Kechris（*Classical Descriptive Set Theory*）、Simpson（*Subsystems of Second Order Arithmetic*）、Nederpelt–Geuvers（*Type Theory and Formal Proof*）。
-- **【代码 / 形式化镜像】**：Python / Lean 4（`Mathlib`）。
+- **【代码实现与形式化】**：Python / Lean 4（`Mathlib`）。
 
 ## 第三卷《超级分析学》
 
@@ -126,7 +126,7 @@
   - [ ] **Terence Tao — UCLA Math 246A/B (*Complex Analysis*)**：官方仅以 WordPress 网页博文连载（无独立 PDF）；复分析核心已由 `beck_complex_analysis.pdf` 归档，247A/B 调和分析 11 讲 PDF 已合并归档。
   - [ ] `nica_speicher_free_prob.pdf` — Alexandru Nica & Roland Speicher — *Lectures on the Combinatorics of Free Probability*（[Saarland Univ. OA](https://www.math.uni-sb.de/ag/speicher/bareiss_files/nica_speicher_book.pdf)）：`curl exit 22: curl: (22) The requested URL returned error: 404`
 - **【出版标杆】**：Stein & Shakarchi（*Princeton Lectures in Analysis* I–IV）、Folland、Big Rudin、Munkres、Kelley、Evans & Gariepy（*Measure Theory and Fine Properties of Functions*）、Francesco Maggi（*Sets of Finite Perimeter*）、Otto Forster（*Riemann Surfaces*）、Grafakos（GTM 249–250）、Haïm Brezis、Reed & Simon I–II、Brin & Stuck / Katok & Hasselblatt（*Dynamical Systems*）、Lawrence C. Evans（GSM 19）、Gilbarg & Trudinger、Alberto Bressan（*Hyperbolic Conservation Laws*）、Terence Tao（*Nonlinear Dispersive Equations*）、Hörmander Vol. I、Zworski（*Semiclassical Analysis*, GSM 138）。
-- **【代码 / 形式化镜像】**：Python（`NumPy` / `SciPy` / `JAX`）。
+- **【代码实现与形式化】**：Python（`NumPy` / `SciPy` / `JAX`）。
 
 ## 第四卷《超级代数学》
 
@@ -183,7 +183,7 @@
   - [ ] **Stephen S. Gelbart — *An Elementary Introduction to the Langlands Program***（*Bull. AMS* 10(2), 1984 OA）：[AMS 官方页面](https://www.ams.org/journals/bull/1984-10-02/S0273-0979-1984-15237-6/S0273-0979-1984-15237-6.pdf) 与 Project Euclid 均启用了 Cloudflare 浏览器质询（脚本直连返回 `403`），如需入库可在浏览器中手动另存为 `gelbart_langlands_intro.pdf`；已先行归档 Edward Frenkel 的 AMS Colloquium 讲义 `frenkel_langlands_program.pdf`（`arXiv:1202.2110`）作为官方 OA 朗兰兹纲领导引。
   - [ ] **Pavel Etingof & Olivier Schiffmann — *Lectures on Quantum Groups***：International Press 出版物无官方免费 PDF；已入库 Etingof & Semenyakin 官方 arXiv 量子群讲义 `etingof_quantum_groups_intro.pdf`（`arXiv:2106.05252`）。
 - **【出版标杆】**：Paolo Aluffi（*Algebra: Chapter 0*, GSM 104）、Dummit & Foote、Serge Lang、Bridson & Haefliger（*Metric Spaces of Non-Positive Curvature*）、Fulton & Harris（GTM 129）、Bruce Sagan（*The Symmetric Group*）、Derksen & Weyman（*Quiver Representations*）、Serre（GTM 42）、Davey & Priestley（*Lattices and Order*）、Weibel（*Homological Algebra*）、T.Y. Lam（GSM 67, GTM 131）、Atiyah–Macdonald、David Eisenbud（GTM 150）、Bruns & Herzog（*Cohen–Macaulay Rings*）、Hartshorne（GTM 52）、Bochnak–Coste–Roy（*Real Algebraic Geometry*）、Humphreys（GTM 9）、Brian Hall（GTM 222）、Christian Kassel（GTM 155）、Cox–Little–O'Shea（UTM）。
-- **【代码 / 形式化镜像】**：Lean 4（`Mathematics in Lean`、`Formalising Mathematics`、`Mathlib`）+ Python（`SymPy`）。
+- **【代码实现与形式化】**：Lean 4（`Mathematics in Lean`、`Formalising Mathematics`、`Mathlib`）+ Python（`SymPy`）。
 
 ## 第五卷《超级几何学》
 
@@ -215,7 +215,7 @@
   - Denis Auroux — *A Beginner's Introduction to Fukaya Categories*（42 pp / 0.47 MB；[`arXiv:1301.7056`](https://arxiv.org/pdf/1301.7056)）
   - Alain Connes — *Noncommutative Geometry Year 2000*（67 pp / 0.58 MB；[`arXiv:math/0011193`](https://arxiv.org/pdf/math/0011193)）
 - **【出版标杆】**：John M. Lee（GTM 218, 176）、Loring W. Tu（GTM 275）、Milnor（*Topology from the Differentiable Viewpoint*, *Morse Theory*, *h-Cobordism Theorem*）、Bott & Tu（GTM 82）、Peter Petersen（GTM 171）、Burago–Burago–Ivanov（*A Course in Metric Geometry*, GSM 33）、McDuff & Salamon（*Symplectic Topology* & *J-holomorphic Curves*）、Audin & Damian（*Morse Theory and Floer Homology*）、Félix–Halperin–Thomas（GTM 205）、Lickorish（GTM 175）、Thurston（*Three-Dimensional Geometry and Topology*）、Farb & Margalit（*Mapping Class Groups*）、Donaldson & Kronheimer（*The Geometry of Four-Manifolds*）、Milnor & Stasheff、Lawson & Michelsohn（*Spin Geometry*）、Frank Warner（GTM 94）、Daniel Huybrechts / Griffiths & Harris、Berline–Getzler–Vergne、de Berg et al.（*Computational Geometry*）、Alain Connes（*Noncommutative Geometry*）。
-- **【代码 / 形式化镜像】**：Python（`NumPy` / `SciPy` / `PyDEC` / `Ripser` / `Gudhi` / `Geomstats`）。
+- **【代码实现与形式化】**：Python（`NumPy` / `SciPy` / `PyDEC` / `Ripser` / `Gudhi` / `Geomstats`）。
 
 ## 第六卷《超级数论》
 
@@ -247,7 +247,7 @@
 - **待补录 / 可选扩展（1 项）**：
   - [ ] `ford_sieve_notes.pdf` — Kevin Ford — *Sieve Methods Lecture Notes*（[UIUC Author Page](https://faculty.math.illinois.edu/~ford/www/sieve_notes.pdf)）：`curl exit 35: curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed`
 - **【出版标杆】**：Neukirch（*Algebraic Number Theory*）、Montgomery & Vaughan（*Multiplicative Number Theory I*）、Iwaniec & Kowalski（*Analytic Number Theory*）、Silverman（GTM 106）、Serre（GTM 67, *A Course in Arithmetic*）、Cohen（*A Course in Computational Algebraic Number Theory*）、Cassels（*An Introduction to the Geometry of Numbers*）、Bürgisser–Clausen–Shokrollahi（*Algebraic Complexity Theory*）。
-- **【代码 / 形式化镜像】**：Python（`SymPy` / `NumPy` / `SciPy`）/ Rust / Lean 4。
+- **【代码实现与形式化】**：Python（`SymPy` / `NumPy` / `SciPy`）/ Rust / Lean 4。
 
 ## 第七卷《超级概率统计》
 
@@ -266,7 +266,7 @@
   - Nathanaël Berestycki & Ellen Powell — *Gaussian Free Field and Liouville Quantum Gravity*（376 pp / 12.65 MB；[`arXiv:2404.16642`](https://arxiv.org/pdf/2404.16642)）
   - Hugo Duminil-Copin — *Introduction to Bernoulli Percolation*（30 pp / 1.07 MB；[IHES Author Page](https://www.ihes.fr/~duminil/publi/2017percolation.pdf)）
 - **【出版标杆】**：Le Gall（GTM 274）、Karatzas & Shreve、Bertoin（*Lévy Processes*）、Friz & Hairer（*A Course on Rough Paths*）、Kallenberg（*Foundations of Modern Probability*）、Dembo & Zeitouni（*Large Deviations Techniques and Applications*）、Martin Wainwright（*High-Dimensional Statistics*）、Shun-ichi Amari（*Information Geometry and Its Applications*）、Pearl / Imbens–Rubin（*Causal Inference*）、Seth Sullivant（*Algebraic Statistics*）。
-- **【代码 / 形式化镜像】**：Python（`NumPy` / `SciPy` / `JAX` / `Diffrax` / `iisignature`）。
+- **【代码实现与形式化】**：Python（`NumPy` / `SciPy` / `JAX` / `Diffrax` / `iisignature`）。
 
 ## 第八卷《超级数学物理》
 
@@ -288,7 +288,7 @@
   - David Tong — *Quantum Field Theory* (Cambridge)（155 pp / 1.27 MB；[davidtong.org](https://davidtong.org/pdfs/teaching/quantum-field-theory/qft.pdf)）
   - David Tong — *Gauge Theory* (Cambridge)（457 pp / 3.95 MB；[davidtong.org](https://davidtong.org/pdfs/teaching/gauge-theory/gauge.pdf)）
 - **【出版标杆】**：V.I. Arnol'd（*Mathematical Methods of Classical Mechanics*）、Brian Hall（*Quantum Theory for Mathematicians*）、Glimm & Jaffe（*Quantum Physics*）、Friedli & Velenik（*Statistical Mechanics of Lattice Systems*）、Di Francesco–Mathieu–Sénéchal（*Conformal Field Theory*）、Weinberg（*QFT*）、Mikio Nakahara（*Geometry, Topology and Physics*）。
-- **【代码 / 形式化镜像】**：Python（`SciPy` / `JAX`）。
+- **【代码实现与形式化】**：Python（`SciPy` / `JAX`）。
 
 ## 第九卷《超级计算理论》
 
@@ -328,7 +328,7 @@
   - [ ] **Reinhard Diestel — *Graph Theory* (6th ed.)**：官网仅提供免费在线浏览与样章，完整 PDF 为付费电子书（应归类为出版标杆）。
   - [ ] **Anup Rao & Amir Yehudayoff — *Communication Complexity***：华盛顿大学早期草稿已下线（404），目前仅剑桥大学出版社商业出版（应归类为出版标杆）。
 - **【出版标杆】**：Reinhard Diestel（*Graph Theory*）、Alon & Spencer（*The Probabilistic Method*）、Korte & Vygen、James Oxley（*Matroid Theory*）、Nancy Lynch（*Distributed Algorithms*）、Bradley & Manna（*The Calculus of Computation*）、Baier & Katoen（*Principles of Model Checking*）、Neil Immerman（*Descriptive Complexity*）、Jan Krajíček（*Proof Complexity*）、Michael Sipser、Li & Vitányi、Stasys Jukna、Rao & Yehudayoff（*Communication Complexity*）、Cygan et al.（*Parameterized Algorithms*）、von zur Gathen & Gerhard、Cover & Thomas、Katz & Lindell。
-- **【代码 / 形式化镜像】**：Rust（`arkworks-rs`、`petgraph`）/ Python（`fpylll`）。
+- **【代码实现与形式化】**：Rust（`arkworks-rs`、`petgraph`）/ Python（`fpylll`）。
 
 ## 第十卷《超级计算数学》
 
@@ -372,4 +372,4 @@
   - Yaron Lipman et al. — *Flow Matching Guide and Code*（83 pp / 17.71 MB；[`arXiv:2412.06264`](https://arxiv.org/pdf/2412.06264)）
   - Daniel A. Roberts, Sho Yaida & Boris Hanin — *The Principles of Deep Learning Theory*（471 pp / 4.56 MB；[`arXiv:2106.10165`](https://arxiv.org/pdf/2106.10165)）
 - **【出版标杆】**：Trefethen & Bau（*NLA*）、Golub & Van Loan、Tim Davis（*Direct Methods for Sparse Linear Systems*）、Toselli & Widlund（*Domain Decomposition Methods*）、C.T. Kelley、Nicholas Higham、Mallat（*Wavelet Tour*）、Hairer & Wanner（*Solving ODEs I–II*）、Hairer–Lubich–Wanner（*Geometric Numerical Integration*）、Kloeden & Platen、Randall LeVeque（*FVM*）、Rüdiger Verfürth、Rockafellar、Nesterov、Nocedal & Wright、Conforti–Cornuéjols–Zambelli（*Integer Programming*）、Dimitri Bertsekas（*Dynamic Programming and Optimal Control*）、Santambrogio / Villani（*Optimal Transport: Old and New*）。
-- **【代码 / 形式化镜像】**：Python（`JAX`、`Optax`、`OTT-JAX`、`SciPy` / `FEniCS`、`PyManopt`）。
+- **【代码实现与形式化】**：Python（`JAX`、`Optax`、`OTT-JAX`、`SciPy` / `FEniCS`、`PyManopt`）。

@@ -45,9 +45,9 @@ $$
 
   两边乘以积分因子 $\exp\!\bigl(-\int_{t_0}^t \operatorname{tr} A(s)\,\mathrm{d} s\bigr)$ 后在 $[t_0, t]$ 上积分，即得所证公式。 $\blacksquare$
 
-由定理 14.1 立知：$\det\Phi(t)$ 要么恒不为零，要么恒为零；特别地，对一般自治流 $x' = f(x)$，沿轨道的切空间变分方程为 $V'(t) = Df(x(t)) V(t)$，故相流体积元变化率由散度 $\operatorname{div} f = \operatorname{tr} Df$ 主导——无散哈密顿流必然保持相空间体积（直连卷五·第 8 章辛力学）。
+由定理 14.1 立知：$\det\Phi(t)$ 要么恒不为零，要么恒为零；特别地，对一般自治流 $x' = f(x)$，沿轨道的切空间变分方程为 $V'(t) = Df(x(t)) V(t)$，故相流体积元变化率由散度 $\operatorname{div} f = \operatorname{tr} Df$ 主导——无散哈密顿流必然保持相空间体积（直连卷五第 8 章辛力学）。
 
-当 $A \in M_n(\mathbb{C})$ 为常矩阵时，矩阵指数级数 $e^{tA} \coloneqq \sum_{k=0}^\infty \frac{t^k}{k!} A^k$ 在任意紧时间区间上绝对一致收敛，是 $x' = Ax$ 的主基本解矩阵。借助 Jordan 标准型（见卷四·第 1 章），若 $A = S J S^{-1}$，则对每个 $m$ 阶 Jordan 块 $J_m(\lambda) = \lambda I_m + N$（$N^m = 0$）有显式有限和
+当 $A \in M_n(\mathbb{C})$ 为常矩阵时，矩阵指数级数 $e^{tA} \coloneqq \sum_{k=0}^\infty \frac{t^k}{k!} A^k$ 在任意紧时间区间上绝对一致收敛，是 $x' = Ax$ 的主基本解矩阵。借助 Jordan 标准型（见卷四第 1 章），若 $A = S J S^{-1}$，则对每个 $m$ 阶 Jordan 块 $J_m(\lambda) = \lambda I_m + N$（$N^m = 0$）有显式有限和
 
 $$
 e^{t J_m(\lambda)} = e^{\lambda t} \sum_{k=0}^{m-1} \frac{t^k}{k!} N^k.
@@ -459,17 +459,17 @@ $$
 \chi_\pm = \lim_{n \to \infty} \frac{1}{n} \ln \|A^n v_\pm\| = \pm \ln\frac{3 + \sqrt{5}}{2} \approx \pm 0.96242365.
 $$
 
-对一般流 $\varphi_t$（或微分同胚 $f$），轨道沿切向量 $v \in T_x M \setminus \{0\}$ 的指数分离率由 **Lyapunov 指数** $\chi(x, v) \coloneqq \limsup_{t\to+\infty} \frac{1}{t} \ln \|D\varphi_t(x)v\|$ 衡量（在保测遍历情形下，Oseledets 乘性遍历定理保证该极限几乎处处存在，与卷七·第 1 章遍历理论直接贯通）。衡量系统轨道总复杂度的拓扑不变量则是 **Bowen–Dinaburg 拓扑熵**：对紧致度量空间 $(X, d)$ 上的连续自映射 $f$，定义 $n$-步动态度量 $d_n(x, y) \coloneqq \max_{0 \le k < n} d(f^k x, f^k y)$，记 $s(n, \varepsilon)$ 为 $(X, d_n)$ 中 $\varepsilon$-分离子集（任意两点 $d_n$-距离 $> \varepsilon$）的最大基数，定义
+对一般流 $\varphi_t$（或微分同胚 $f$），轨道沿切向量 $v \in T_x M \setminus \{0\}$ 的指数分离率由 **Lyapunov 指数** $\chi(x, v) \coloneqq \limsup_{t\to+\infty} \frac{1}{t} \ln \|D\varphi_t(x)v\|$ 衡量（在保测遍历情形下，Oseledets 乘性遍历定理保证该极限几乎处处存在，与卷七第 1 章遍历理论直接贯通）。衡量系统轨道总复杂度的拓扑不变量则是 **Bowen–Dinaburg 拓扑熵**：对紧致度量空间 $(X, d)$ 上的连续自映射 $f$，定义 $n$-步动态度量 $d_n(x, y) \coloneqq \max_{0 \le k < n} d(f^k x, f^k y)$，记 $s(n, \varepsilon)$ 为 $(X, d_n)$ 中 $\varepsilon$-分离子集（任意两点 $d_n$-距离 $> \varepsilon$）的最大基数，定义
 
 $$
 h_{\mathrm{top}}(f) \coloneqq \lim_{\varepsilon \to 0^+} \limsup_{n \to \infty} \frac{1}{n} \ln s(n, \varepsilon).
 $$
 
-直观而言，拓扑熵量化了随时间流逝能分辨出的不同轨道数目的指数增长率：对移位映射有 $h_{\mathrm{top}}(\sigma|_{\Sigma_2}) = \ln 2$；对 Arnold 猫映射有 $h_{\mathrm{top}}(f_A) = \ln\lambda_+ = \chi_+ = \ln\frac{3+\sqrt{5}}{2}$——这也是 Pesin 熵公式（对紧流形上 $C^2$ 微分同胚与关于黎曼体积绝对连续的不变概率测度 $\mu$，有 $h_\mu(f) = \int \sum_{\chi_i(x) > 0} \chi_i(x) m_i(x)\,\mathrm{d}\mu(x)$；测度熵与变分原理详见卷七·第 1 章卷七·第 1 章 KS 熵定义 与卷七·第 1 章 SMB/变分原理）的典型例子。
+直观而言，拓扑熵量化了随时间流逝能分辨出的不同轨道数目的指数增长率：对移位映射有 $h_{\mathrm{top}}(\sigma|_{\Sigma_2}) = \ln 2$；对 Arnold 猫映射有 $h_{\mathrm{top}}(f_A) = \ln\lambda_+ = \chi_+ = \ln\frac{3+\sqrt{5}}{2}$——这也是 Pesin 熵公式（对紧流形上 $C^2$ 微分同胚与关于黎曼体积绝对连续的不变概率测度 $\mu$，有 $h_\mu(f) = \int \sum_{\chi_i(x) > 0} \chi_i(x) m_i(x)\,\mathrm{d}\mu(x)$；测度熵与变分原理详见卷七第 1 章卷七第 1 章 KS 熵定义 与卷七第 1 章 SMB/变分原理）的典型例子。
 
 ### 14.3.3 保守哈密顿系统的 KAM 环面保持理论掠影
 
-与耗散奇异吸引子和 Anosov 全局混沌形成鲜明对比的，是保守哈密顿力学的准周期世界（详参卷五·第 8 章辛流形与 Liouville–Arnold 完全可积定理）。在作用-角坐标 $(I, \theta) \in D \times \mathbb{T}^n$ 中，完全可积哈密顿系统 $H_0(I)$ 满足 $I' = 0,\; \theta' = \omega(I) \coloneqq \nabla H_0(I)$，相空间被叶状分解为不变 $n$-维环面 $\mathbb{T}^n_I$，其上做线性准周期流。当施加微小解析微扰
+与耗散奇异吸引子和 Anosov 全局混沌形成鲜明对比的，是保守哈密顿力学的准周期世界（详参卷五第 8 章辛流形与 Liouville–Arnold 完全可积定理）。在作用-角坐标 $(I, \theta) \in D \times \mathbb{T}^n$ 中，完全可积哈密顿系统 $H_0(I)$ 满足 $I' = 0,\; \theta' = \omega(I) \coloneqq \nabla H_0(I)$，相空间被叶状分解为不变 $n$-维环面 $\mathbb{T}^n_I$，其上做线性准周期流。当施加微小解析微扰
 
 $$
 H(I, \theta) = H_0(I) + \varepsilon H_1(I, \theta)
@@ -488,13 +488,13 @@ $$
 
 KAM 理论通过二次收敛的 Newton–Nash 迭代控制小分母发散，揭示了保守相空间的混合结构：共振区域附近可能出现 Smale 马蹄与 Arnold 扩散等混沌现象，而正 Lebesgue 测度的 Cantor 环面家族则保持稳定。
 
-## 14.4 数值镜像：Van der Pol 极限环、倍周期分岔与 Lorenz 指数
+## 14.4 数值实验：Van der Pol 极限环、倍周期分岔与 Lorenz 指数
 
 本节以可执行数值实验打通本章三大板块：验证 Van der Pol 振子唯一稳定极限环的全局吸引、扫描 Logistic 映射的倍周期分岔与正 Lyapunov 指数，并用 **Benettin 切空间 QR 重正交化算法**精确计算 Lorenz 奇异吸引子的全部三个 Lyapunov 指数并校核 Liouville 迹和恒等式。
 
 ——
 
-#### 数值与代码镜像：Python / NumPy / SciPy：极限环、分岔与 Lorenz Lyapunov 谱
+#### Python / NumPy / SciPy：极限环、分岔与 Lorenz Lyapunov 谱
 
 ```python
 import numpy as np
@@ -583,8 +583,8 @@ if __name__ == "__main__":
 
 > [!NOTE] 多维视角贯通：动力系统与全卷分析链条的枢纽
 > - **算子谱与 PDE 桥梁**：Sturm–Liouville 借由 Green 函数把二阶 ODE 边值谱转化为第 12 章紧自伴算子，直接预示第 16 章高维椭圆特征值展开与分离变量法。
-> - **拓扑与遍历双重视角**：本章从拓扑动力学（Smale 马蹄、Anosov 叶层、拓扑熵）出发；卷七·第 1 章将引入不变测度、Birkhoff 遍历定理与测度熵，完成从拓扑混沌到统计遍历的跃迁。
-> - **辛几何与数值积分接口**：Liouville 保体积与 KAM 环面直接对接卷五·第 8 章辛力学；而维持长时间环面结构而不出现人工能量漂移，则驱动卷十·第 7 章辛几何积分器的设计。
+> - **拓扑与遍历双重视角**：本章从拓扑动力学（Smale 马蹄、Anosov 叶层、拓扑熵）出发；卷七第 1 章将引入不变测度、Birkhoff 遍历定理与测度熵，完成从拓扑混沌到统计遍历的跃迁。
+> - **辛几何与数值积分接口**：Liouville 保体积与 KAM 环面直接对接卷五第 8 章辛力学；而维持长时间环面结构而不出现人工能量漂移，则驱动卷十第 7 章辛几何积分器的设计。
 
 ## 本章习题
 

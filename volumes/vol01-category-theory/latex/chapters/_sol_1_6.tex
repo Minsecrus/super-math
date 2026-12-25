@@ -624,7 +624,7 @@ pairToEither (True,  x) = Right x
   \begin{itemize}[leftmargin=1.6em]
     \item $F$ 是\textbf{满的}：两范畴均只有一个对象，唯一的态射集映射 $F_{\bullet,\bullet} : \{1, 0\} \to \{\id_\bullet\}$ 是满射；
     \item $F$ \textbf{不忠实}：$F(0) = \id_\bullet = F(1)$ 但 $0 \neq 1$；
-    \item $F$ \textbf{不反映同构}：态射 $0 : \bullet \to \bullet$ 在 $BM$ 中不是同构（无元素 $x \in M$ 使 $0\cdot x = 1$），然而 $F(0) = \id_\bullet$ 在 $\mathbf{1}$ 中却是同构。
+    \item $F$ \textbf{不反映同构}：态射 $0 : \bullet \to \bullet$ 在 $BM$ 中不是同构（无元素 $x \in M$ 使 $0\cdot x = 1$），然而 $F(0) = \id_\bullet$ 在 $\mathbf{1}$ 中是同构。
   \end{itemize}
 \end{itemize}
 \end{solution}
@@ -763,7 +763,7 @@ pairToEither (True,  x) = Right x
 \end{itemize}
 
 \textbf{(c) \texttt{PreList} 的 \texttt{Bifunctor} 实例与 \texttt{safeHead} 自然性测试。}
-下面给出 Haskell 的 \texttt{Bifunctor PreList} 实例以及 TypeScript 中的完整镜像与自动化测试：
+下面给出 Haskell 的 \texttt{Bifunctor PreList} 实例以及 TypeScript 中的完整代码与自动化测试：
 \begin{haskellcode}
 data PreList a b = Nil | Cons a b deriving (Eq, Show)
 

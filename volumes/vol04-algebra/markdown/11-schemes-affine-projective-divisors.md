@@ -7,7 +7,7 @@
 > - *几何*：$\operatorname{Spec} k[x_1, \dots, x_n] = {\mathbb{A}}^n_k$。$k$ 代数闭时其闭点就是 $k^n$ 的点（零点定理），此外每个正维数的不可约闭子簇贡献一个泛点。锥面 $xy = z^2$ 上的直线 $x = z = 0$ 不能被一个方程局部切出，锥面的类群同样是 ${\mathbb{Z}}/2$，与 ${\mathbb{Z}}[\sqrt{-5}]$ 中 $2\cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5})$ 相对照。
 > - *非交换线性*：$M_n(k)$ 不交换，$\operatorname{Spec}$ 不直接适用；但一般线性群是仿射概形 $\mathrm{GL}_n = \operatorname{Spec} {\mathbb{Z}}[x_{ij}][\det^{-1}]$，其 $R$-点恰为 $\mathrm{GL}_n(R)$，而 Grassmannian $\operatorname{Gr}(r, n)$ 是射影概形，其 $k$-点集是 $\mathrm{GL}_n(k)$ 的齐性空间。
 >
->   第 11.1 节建立素谱、结构层与概形；第 11.2 节用分次环构造射影概形，引入扭转层与 Hilbert 多项式，给出 Bézout 定理与 Plücker 嵌入；第 11.3 节讨论纤维积、准凝聚层、除子类群与吹胀；第 11.4 节给出 Lean 4 与 SymPy 镜像。本章中“环”均指交换含幺环。
+>   第 11.1 节建立素谱、结构层与概形；第 11.2 节用分次环构造射影概形，引入扭转层与 Hilbert 多项式，给出 Bézout 定理与 Plücker 嵌入；第 11.3 节讨论纤维积、准凝聚层、除子类群与吹胀；第 11.4 节给出 Lean 4 与 SymPy 代码。本章中“环”均指交换含幺环。
 
 ## 11.1 素谱与概形
 
@@ -58,7 +58,7 @@
 > {\mathcal{O}}_{\operatorname{Spec} R}(D(f)) = R_f, \quad \Gamma(\operatorname{Spec} R, {\mathcal{O}}_{\operatorname{Spec} R}) = R, \quad {\mathcal{O}}_{\operatorname{Spec} R, {\mathfrak{p}}} = R_{\mathfrak{p}} .
 > $$
 
-**证明.** 基上的层可唯一延拓为层（卷一·第 11 章），故只需对覆盖 $D(f) = \bigcup_{i \in I} D(f_i)$ 验证恒等公理与粘合公理。$D(f)$ 与 $\operatorname{Spec} R_f$ 同胚，且 $D(f_i) \subseteq D(f)$ 时 $R_{f_i} = (R_f)_{f_i}$，故把 $R$ 换成 $R_f$ 后可设 $D(f) = \operatorname{Spec} R$。由命题 11.3(3)，存在有限子集 $\{1, \dots, n\} \subseteq I$ 使 $(f_1, \dots, f_n) = R$，进而对任意 $m$ 也有 $(f_1^m, \dots, f_n^m) = R$（两者的 $V$ 相同）。
+**证明.** 基上的层可唯一延拓为层（卷一第 11 章），故只需对覆盖 $D(f) = \bigcup_{i \in I} D(f_i)$ 验证恒等公理与粘合公理。$D(f)$ 与 $\operatorname{Spec} R_f$ 同胚，且 $D(f_i) \subseteq D(f)$ 时 $R_{f_i} = (R_f)_{f_i}$，故把 $R$ 换成 $R_f$ 后可设 $D(f) = \operatorname{Spec} R$。由命题 11.3(3)，存在有限子集 $\{1, \dots, n\} \subseteq I$ 使 $(f_1, \dots, f_n) = R$，进而对任意 $m$ 也有 $(f_1^m, \dots, f_n^m) = R$（两者的 $V$ 相同）。
 
   **恒等公理。**设 $s \in R$ 在每个 $R_{f_i}$ 中为零，则有 $m$ 使 $f_i^m s = 0$（$1 \le i \le n$）。写 $1 = \sum r_i f_i^m$，得 $s = \sum r_i f_i^m s = 0$。
 
@@ -83,7 +83,7 @@ $$
 
 #### 例 11.7（两种粘合）
 
-  概形可以沿同构的开子概形粘合；只要两两粘合映射在三重交上满足上循环条件，就可粘合任意多个（层的粘合见卷一·第 11 章）。设 $X = \operatorname{Spec} k[t]$，$Y = \operatorname{Spec} k[u]$，开子概形 $D(t) = \operatorname{Spec} k[t, t^{-1}]$ 与 $D(u) = \operatorname{Spec} k[u, u^{-1}]$。
+  概形可以沿同构的开子概形粘合；只要两两粘合映射在三重交上满足上循环条件，就可粘合任意多个（层的粘合见卷一第 11 章）。设 $X = \operatorname{Spec} k[t]$，$Y = \operatorname{Spec} k[u]$，开子概形 $D(t) = \operatorname{Spec} k[t, t^{-1}]$ 与 $D(u) = \operatorname{Spec} k[u, u^{-1}]$。
   (1) 沿 $t \mapsto u^{-1}$ 粘合得到**射影直线**（projective line）${\mathbb{P}}^1_k$。整体函数是满足 $a(t) = b(t^{-1})$（在 $k[t, t^{-1}]$ 中）的多项式对，故 $\Gamma({\mathbb{P}}^1_k, {\mathcal{O}}) = k[t] \cap k[t^{-1}] = k$。
   (2) 沿 $t \mapsto u$ 粘合得到**双原点直线**（line with doubled origin），其整体函数环为 $k[t]$，而两个原点都映到 $\operatorname{Spec} k[t]$ 的同一点。这类似于 Hausdorff 性的失效，由第 11.3.2 小节的分离性条件排除。
   两者都不是仿射概形：若是，由下面的定理 11.8，${\mathbb{P}}^1_k$ 将同构于 $\operatorname{Spec} k$，双原点直线将同构于 ${\mathbb{A}}^1_k$，都与点集不符。
@@ -109,15 +109,15 @@ $$
 **证明.** **第一步（$X = \operatorname{Spec} B$）。**给定 $\varphi : A \to B$，令 $\pi = \varphi^*$；由 $\pi^{-1}(D(a)) = D(\varphi(a))$，在主开集上取 $\varphi$ 的局部化 $A_a \to B_{\varphi(a)}$，它们与限制相容，给出层同态；茎映射 $A_{\varphi^{-1}({\mathfrak{q}})} \to B_{\mathfrak{q}}$ 把 $\varphi^{-1}({\mathfrak{q}})$ 送入 ${\mathfrak{q}} B_{\mathfrak{q}}$，是局部同态。反之，设 $(\pi, \pi^\sharp)$ 为局部环化空间的态射，$\varphi = \pi^\sharp_{\operatorname{Spec} A}$。对 ${\mathfrak{q}} \in \operatorname{Spec} B$，${\mathfrak{p}} = \pi({\mathfrak{q}})$，有交换图 $A \to A_{\mathfrak{p}} \to B_{\mathfrak{q}}$ 与 $A \to B \to B_{\mathfrak{q}}$。局部性给出：$a \in {\mathfrak{p}}$ 当且仅当 $a$ 在 $A_{\mathfrak{p}}$ 中的像属于 ${\mathfrak{p}} A_{\mathfrak{p}}$，当且仅当其在 $B_{\mathfrak{q}}$ 中的像属于 ${\mathfrak{q}} B_{\mathfrak{q}}$，当且仅当 $\varphi(a) \in {\mathfrak{q}}$。故 $\pi = \varphi^*$。再由交换性，$D(a)$ 上的截面映射 $A_a \to B_{\varphi(a)}$ 与 $\varphi$ 相容，而局部化的泛性质说明这样的映射唯一，故 $\pi^\sharp$ 由 $\varphi$ 决定。
   **第二步（一般 $X$）。**取仿射开覆盖 $X = \bigcup U_i$。给定 $\varphi : A \to \Gamma(X, {\mathcal{O}}_X)$，复合限制映射得 $A \to \Gamma(U_i, {\mathcal{O}})$，由第一步得态射 $\pi_i : U_i \to \operatorname{Spec} A$。对 $U_i \cap U_j$ 中的任一仿射开集 $W$，$\pi_i|_W$ 与 $\pi_j|_W$ 对应同一个 $A \to \Gamma(W, {\mathcal{O}})$，故相等；态射可沿开覆盖粘合，得唯一的 $\pi$。反过来 $\pi$ 由各 $\pi|_{U_i}$ 决定，而它们由 $\varphi$ 决定。 $\blacksquare$
 
-仿射概形与环的反等价是第 4.3 节所述三大对偶之一：布尔代数与 Stone 空间（Stone 对偶）、交换含幺 $C^*$-代数与紧 Hausdorff 空间（Gelfand 对偶，卷三·第 13 章）、交换环与仿射概形。前两者中的空间由点完全决定；$\operatorname{Spec}$ 则必须连同结构层一起记录，才能看到幂零元与非闭点。
+仿射概形与环的反等价是第 4.3 节所述三大对偶之一：布尔代数与 Stone 空间（Stone 对偶）、交换含幺 $C^*$-代数与紧 Hausdorff 空间（Gelfand 对偶，卷三第 13 章）、交换环与仿射概形。前两者中的空间由点完全决定；$\operatorname{Spec}$ 则必须连同结构层一起记录，才能看到幂零元与非闭点。
 
 > [!NOTE] 定义 11.9（点函子）
 > 概形 $X$ 的**点函子**（functor of points）是 $h_X = \operatorname{Hom}_{{\mathbf{Sch}}}(-, X) : {\mathbf{Sch}}^{\mathrm{op}} \to {\mathbf{Set}}$。对环 $R$，记 $X(R) = h_X(\operatorname{Spec} R)$，其元素称为 $X$ 的 **$R$-点**（$R$-valued point）。
 
-由米田引理（卷一·第 4 章），$X \mapsto h_X$ 全忠实。由于任意概形被仿射开集覆盖且态射可粘合，只看 $h_X$ 在仿射概形上的限制，即函子 $R \mapsto X(R)$ 于 ${\mathbf{CRing}}$ 上，已能决定 $X$。由定理 11.8，若 $X = \operatorname{Spec} {\mathbb{Z}}[x_1, \dots, x_n]/(f_1, \dots, f_r)$，则 $X(R)$ 恰为方程组 $f_1 = \cdots = f_r = 0$ 在 $R^n$ 中的解集。例如 ${\mathbb{A}}^n(R) = R^n$，${\mathbb{G}_m}(R) = R^\times$（${\mathbb{G}_m} = \operatorname{Spec} {\mathbb{Z}}[x, x^{-1}]$），$\mu_n(R) = \{r : r^n = 1\}$，$\mathrm{GL}_n(R)$ 是行列式可逆的矩阵之集。射影空间的点函子较微妙：对局部环 $R$，${\mathbb{P}}^n(R)$ 是至少一个分量可逆的 $(r_0, \dots, r_n) \in R^{n+1}$ 模 $R^\times$ 的数乘，对一般环则需要线丛（第 11.3.3 小节）来描述。
+由米田引理（卷一第 4 章），$X \mapsto h_X$ 全忠实。由于任意概形被仿射开集覆盖且态射可粘合，只看 $h_X$ 在仿射概形上的限制，即函子 $R \mapsto X(R)$ 于 ${\mathbf{CRing}}$ 上，已能决定 $X$。由定理 11.8，若 $X = \operatorname{Spec} {\mathbb{Z}}[x_1, \dots, x_n]/(f_1, \dots, f_r)$，则 $X(R)$ 恰为方程组 $f_1 = \cdots = f_r = 0$ 在 $R^n$ 中的解集。例如 ${\mathbb{A}}^n(R) = R^n$，${\mathbb{G}_m}(R) = R^\times$（${\mathbb{G}_m} = \operatorname{Spec} {\mathbb{Z}}[x, x^{-1}]$），$\mu_n(R) = \{r : r^n = 1\}$，$\mathrm{GL}_n(R)$ 是行列式可逆的矩阵之集。射影空间的点函子较微妙：对局部环 $R$，${\mathbb{P}}^n(R)$ 是至少一个分量可逆的 $(r_0, \dots, r_n) \in R^{n+1}$ 模 $R^\times$ 的数乘，对一般环则需要线丛（第 11.3.3 小节）来描述。
 
 > **注 11.10（层性与下降）**：
-  点函子 $F = h_X$ 是 Zariski 层：若 $f_1, \dots, f_n$ 生成 $R$ 的单位理想，则 $F(R) \to \prod_i F(R_{f_i}) \rightrightarrows \prod_{i,j} F(R_{f_if_j})$ 是等化子图。反之，一个函子 $F : {\mathbf{CRing}} \to {\mathbf{Set}}$ 是某个概形的点函子，当且仅当它是 Zariski 层且被可表的开子函子覆盖，这是“沿开覆盖粘合”的函子化表述。进一步，$h_X$ 对忠实平坦的环同态 $R \to R'$ 也满足等化子条件（忠实平坦下降，证明从略）。这种下降条件把卷一·第 11 章的层粘合条件推广到新的覆盖，也是第 12 章平展拓扑的出发点。
+  点函子 $F = h_X$ 是 Zariski 层：若 $f_1, \dots, f_n$ 生成 $R$ 的单位理想，则 $F(R) \to \prod_i F(R_{f_i}) \rightrightarrows \prod_{i,j} F(R_{f_if_j})$ 是等化子图。反之，一个函子 $F : {\mathbf{CRing}} \to {\mathbf{Set}}$ 是某个概形的点函子，当且仅当它是 Zariski 层且被可表的开子函子覆盖，这是“沿开覆盖粘合”的函子化表述。进一步，$h_X$ 对忠实平坦的环同态 $R \to R'$ 也满足等化子条件（忠实平坦下降，证明从略）。这种下降条件把卷一第 11 章的层粘合条件推广到新的覆盖，也是第 12 章平展拓扑的出发点。
 
 ## 11.2 射影概形与 Hilbert 多项式
 
@@ -230,7 +230,7 @@ $$
 ### 11.2.4 Grassmannian 与 Plücker 嵌入
 
 > [!NOTE] 定义 11.21（Grassmannian 与 Plücker 坐标）
-> 设 $0 < r < n$。$k^n$ 的全体 $r$ 维子空间之集记为 $\operatorname{Gr}(r, n)(k)$，下文将借闭浸入赋予其 $k$-概形结构 $\operatorname{Gr}(r, n)$（文献常记作 $\operatorname{Gr}(k, n)$，此处 $k$ 已用于表示域）。对秩为 $r$ 的 $r \times n$ 矩阵 $M$，其行空间 $W$ 的 **Plücker 坐标**是全部 $r$ 阶子式 $p_J(M)$（$J \subseteq \{1, \dots, n\}$，$|J| = r$），即 $w_1 \wedge \cdots \wedge w_r$ 在 $\bigwedge^r k^n$ 的基 $e_J$ 下的坐标（第 1.3 节），$w_i$ 为 $M$ 的行。换基 $M \mapsto gM$（$g \in \mathrm{GL}_r(k)$）使全部子式乘以 $\det g$，故得良定义的 **Plücker 映射** $\operatorname{Gr}(r, n)(k) \to {\mathbb{P}}^N_k(k)$，$N = \binom{n}{r} - 1$。其在实域上的光滑流形构造（记作 $\operatorname{Gr}_k({\mathbb{R}}^N)$）见卷五·第 14 章，在流形优化中的应用见卷十·第 13 章（后者记作 $\operatorname{Gr}(n, p)$，两个参数次序与本卷相反）。
+> 设 $0 < r < n$。$k^n$ 的全体 $r$ 维子空间之集记为 $\operatorname{Gr}(r, n)(k)$，下文将借闭浸入赋予其 $k$-概形结构 $\operatorname{Gr}(r, n)$（文献常记作 $\operatorname{Gr}(k, n)$，此处 $k$ 已用于表示域）。对秩为 $r$ 的 $r \times n$ 矩阵 $M$，其行空间 $W$ 的 **Plücker 坐标**是全部 $r$ 阶子式 $p_J(M)$（$J \subseteq \{1, \dots, n\}$，$|J| = r$），即 $w_1 \wedge \cdots \wedge w_r$ 在 $\bigwedge^r k^n$ 的基 $e_J$ 下的坐标（第 1.3 节），$w_i$ 为 $M$ 的行。换基 $M \mapsto gM$（$g \in \mathrm{GL}_r(k)$）使全部子式乘以 $\det g$，故得良定义的 **Plücker 映射** $\operatorname{Gr}(r, n)(k) \to {\mathbb{P}}^N_k(k)$，$N = \binom{n}{r} - 1$。其在实域上的光滑流形构造（记作 $\operatorname{Gr}_k({\mathbb{R}}^N)$）见卷五第 14 章，在流形优化中的应用见卷十第 13 章（后者记作 $\operatorname{Gr}(n, p)$，两个参数次序与本卷相反）。
 
 > [!IMPORTANT] 命题 11.22
 > (1) 若 $\omega = w_1 \wedge \cdots \wedge w_r \ne 0$，则 $W = \{v \in k^n : v \wedge \omega = 0\}$；因而 $k$-点上的 Plücker 映射是单射。
@@ -282,7 +282,7 @@ $$
 > \operatorname{Spec} A \times_{\operatorname{Spec} C} \operatorname{Spec} B \cong \operatorname{Spec}(A \otimes_C B).
 > $$
 
-**证明要点.** 仿射情形：张量积是 $C$-代数范畴中的余积（卷一·第 5 章），于是对任意概形 $T$，记 $\Gamma = \Gamma(T, {\mathcal{O}}_T)$，由定理 11.8 有
+**证明要点.** 仿射情形：张量积是 $C$-代数范畴中的余积（卷一第 5 章），于是对任意概形 $T$，记 $\Gamma = \Gamma(T, {\mathcal{O}}_T)$，由定理 11.8 有
   
 $$
 \begin{aligned}
@@ -299,7 +299,7 @@ $$
 
 #### 例 11.25（$\operatorname{Spec} {\mathbb{Z}}[i] \to \operatorname{Spec} {\mathbb{Z}}$ 的纤维）
 
-  ${\mathbb{Z}}[i] \cong {\mathbb{Z}}[x]/(x^2 + 1)$，在 $(p)$ 上的纤维是 $\operatorname{Spec} {\mathbb{F}}_p[x]/(x^2 + 1)$。$p = 2$ 时 $x^2 + 1 = (x + 1)^2$，纤维是一个非约化点（分歧）；$p \equiv 1 \pmod 4$ 时 $-1$ 是平方，纤维是两个 ${\mathbb{F}}_p$-点（分裂）；$p \equiv 3 \pmod 4$ 时纤维是 $\operatorname{Spec} {\mathbb{F}}_{p^2}$，一个剩余域次数为 $2$ 的点（惯性）；泛纤维是 $\operatorname{Spec} {\mathbb{Q}}(i)$。这正是卷六·第 1 章素理想在二次域中分解规律的几何表述。另一方面，$\operatorname{Spec} {\mathbb{C}} \times_{\operatorname{Spec} {\mathbb{R}}} \operatorname{Spec} {\mathbb{C}} = \operatorname{Spec}({\mathbb{C}} \otimes_{\mathbb{R}} {\mathbb{C}}) \cong \operatorname{Spec}({\mathbb{C}} \times {\mathbb{C}})$ 有两个点：纤维积的底空间不是底空间的积。类似地 ${\mathbb{A}}^1_k \times_k {\mathbb{A}}^1_k = {\mathbb{A}}^2_k$ 含有对角线的泛点等不是“点对”的点。
+  ${\mathbb{Z}}[i] \cong {\mathbb{Z}}[x]/(x^2 + 1)$，在 $(p)$ 上的纤维是 $\operatorname{Spec} {\mathbb{F}}_p[x]/(x^2 + 1)$。$p = 2$ 时 $x^2 + 1 = (x + 1)^2$，纤维是一个非约化点（分歧）；$p \equiv 1 \pmod 4$ 时 $-1$ 是平方，纤维是两个 ${\mathbb{F}}_p$-点（分裂）；$p \equiv 3 \pmod 4$ 时纤维是 $\operatorname{Spec} {\mathbb{F}}_{p^2}$，一个剩余域次数为 $2$ 的点（惯性）；泛纤维是 $\operatorname{Spec} {\mathbb{Q}}(i)$。这正是卷六第 1 章素理想在二次域中分解规律的几何表述。另一方面，$\operatorname{Spec} {\mathbb{C}} \times_{\operatorname{Spec} {\mathbb{R}}} \operatorname{Spec} {\mathbb{C}} = \operatorname{Spec}({\mathbb{C}} \otimes_{\mathbb{R}} {\mathbb{C}}) \cong \operatorname{Spec}({\mathbb{C}} \times {\mathbb{C}})$ 有两个点：纤维积的底空间不是底空间的积。类似地 ${\mathbb{A}}^1_k \times_k {\mathbb{A}}^1_k = {\mathbb{A}}^2_k$ 含有对角线的泛点等不是“点对”的点。
 
 ### 11.3.2 分离态射、真态射与赋值判据
 
@@ -343,11 +343,11 @@ $$
 
 **证明要点.** $\Gamma(\operatorname{Spec} A, \widetilde M) = M$ 与 $\operatorname{Hom}(\widetilde M, \widetilde N) = \operatorname{Hom}_A(M, N)$ 由主开集基上的描述得出；正合性可在茎上检验，而局部化正合。最后一句先作加细：$\operatorname{Spec} B$ 的每点有一个开邻域，它同时是 $\operatorname{Spec} B$ 的主开集 $D(f)$ 与某个 $\operatorname{Spec} A_i$ 的主开集 $D(g)$，$\mathcal F$ 在其上同构于 $\widetilde{(M_i)_g}$；由拟紧性取有限个。关键在于：若 $D(f_1), \dots, D(f_n)$ 覆盖 $\operatorname{Spec} B$ 且 $\mathcal F|_{D(f_i)} \cong \widetilde{M_i}$，则 $M = \operatorname{ker}\bigl(\prod_i M_i \to \prod_{i,j} (M_i)_{f_j}\bigr)$ 满足 $M_{f_i} \cong M_i$，其证明与定理 11.5 的单位分解论证相同。 $\blacksquare$
 
-例如 ${\mathcal{O}}(n)$ 是 ${\mathbb{P}}^n_A$ 上的可逆层；闭子概形 $\operatorname{Proj}(S/I) \subseteq {\mathbb{P}}^n$ 的理想层是 $\widetilde I$。对 Dedekind 整环 $A$，秩 $1$ 的有限生成投射 $A$-模恰是可逆分式理想，故 $\operatorname{Pic}(\operatorname{Spec} A)$ 就是卷六·第 1 章的理想类群，例如 $\operatorname{Pic}(\operatorname{Spec} {\mathbb{Z}}[\sqrt{-5}]) \cong {\mathbb{Z}}/2$。
+例如 ${\mathcal{O}}(n)$ 是 ${\mathbb{P}}^n_A$ 上的可逆层；闭子概形 $\operatorname{Proj}(S/I) \subseteq {\mathbb{P}}^n$ 的理想层是 $\widetilde I$。对 Dedekind 整环 $A$，秩 $1$ 的有限生成投射 $A$-模恰是可逆分式理想，故 $\operatorname{Pic}(\operatorname{Spec} A)$ 就是卷六第 1 章的理想类群，例如 $\operatorname{Pic}(\operatorname{Spec} {\mathbb{Z}}[\sqrt{-5}]) \cong {\mathbb{Z}}/2$。
 
 ### 11.3.4 Weil 除子、Cartier 除子与类群
 
-本小节设 $X$ 为 Noether 正规整概形，函数域 $K = K(X)$ 为泛点处的茎。我们使用 Noether 正规整环 $A$ 的三条性质：高度 $1$ 素理想 ${\mathfrak{p}}$ 处的局部化 $A_{\mathfrak{p}}$ 是一维 Noether 整闭局部整环，因而是离散赋值环（卷六·第 1.1 节），赋值记为 $v_{\mathfrak{p}}$；$A = \bigcap_{\operatorname{ht} {\mathfrak{p}} = 1} A_{\mathfrak{p}}$（代数 Hartogs 性质，证明从略）；对 $0 \ne f = a/b \in \operatorname{Frac} A$，只有有限个高度 $1$ 素理想使 $v_{\mathfrak{p}}(f) \ne 0$，因为这样的 ${\mathfrak{p}}$ 必是 $(ab)$ 的极小素理想。
+本小节设 $X$ 为 Noether 正规整概形，函数域 $K = K(X)$ 为泛点处的茎。我们使用 Noether 正规整环 $A$ 的三条性质：高度 $1$ 素理想 ${\mathfrak{p}}$ 处的局部化 $A_{\mathfrak{p}}$ 是一维 Noether 整闭局部整环，因而是离散赋值环（卷六第 1.1 节），赋值记为 $v_{\mathfrak{p}}$；$A = \bigcap_{\operatorname{ht} {\mathfrak{p}} = 1} A_{\mathfrak{p}}$（代数 Hartogs 性质，证明从略）；对 $0 \ne f = a/b \in \operatorname{Frac} A$，只有有限个高度 $1$ 素理想使 $v_{\mathfrak{p}}(f) \ne 0$，因为这样的 ${\mathfrak{p}}$ 必是 $(ab)$ 的极小素理想。
 
 > [!NOTE] 定义 11.31（Weil 除子与类群）
 > $X$ 中余维数 $1$ 的不可约闭子集称为**素除子**（prime divisor）；素除子的有限整系数形式和 $D = \sum n_Y Y$ 称为 **Weil 除子**（Weil divisor），它们构成自由阿贝尔群 $\operatorname{Div} X$。素除子 $Y$ 的泛点处的局部环 ${\mathcal{O}}_{X, \eta_Y}$ 是离散赋值环，其赋值记为 $v_Y : K^\times \to {\mathbb{Z}}$。对 $f \in K^\times$ 令 $\operatorname{div}(f) = \sum_Y v_Y(f)\, Y$，称为**主除子**（principal divisor）。$\operatorname{Cl} X = \operatorname{Div} X/\{\operatorname{div}(f)\}$ 称为 $X$ 的**类群**（class group）。
@@ -398,7 +398,7 @@ $$
 
 **证明.** 在 $u = 1$ 的卡中方程 $xv = yu$ 变为 $y = xt$，故该卡是 ${\mathbb{A}}^2_{(x,t)}$ 的同构像，另一卡同理。在 $x \ne 0$ 或 $y \ne 0$ 处 $(u{:}v) = (x{:}y)$ 被唯一确定，故 $\pi$ 在 ${\mathbb{A}}^2 \setminus \{0\}$ 上可逆；$x = y = 0$ 时方程不限制 $(u{:}v)$，故 $E \cong {\mathbb{P}}^1$。理想 $(x, y)$ 在第一卡中拉回为 $(x, xt) = (x)$，故 $E$ 局部由一个非零因子切出。两个卡都是不可约的 ${\mathbb{A}}^2$，且相交非空，故整体不可约，并且光滑。所述图像就是 $\pi^{-1}({\mathbb{A}}^2 \setminus \{0\})$，它是不可约空间的非空开集，因而稠密，故其闭包就是全空间。 $\blacksquare$
 
-吹胀满足泛性质：任意使 ${\mathfrak{m}}_0 = (x, y)$ 的拉回为可逆理想层的态射 $X' \to {\mathbb{A}}^2$ 都唯一地经过 $\pi$（证明从略）。第二个投影 $\operatorname{Bl}_0 {\mathbb{A}}^2_k \to {\mathbb{P}}^1_k$ 的纤维是过原点的直线，故 $\operatorname{Bl}_0 {\mathbb{A}}^2_k$ 是 ${\mathbb{P}}^1$ 上重言线丛 ${\mathcal{O}}(-1)$ 的全空间；复曲面在一点的吹胀局部也有这一描述，其在 Kodaira 嵌入定理中的应用见卷五·第 18 章。吹胀的主要用途之一是分离奇点处的不同切方向。
+吹胀满足泛性质：任意使 ${\mathfrak{m}}_0 = (x, y)$ 的拉回为可逆理想层的态射 $X' \to {\mathbb{A}}^2$ 都唯一地经过 $\pi$（证明从略）。第二个投影 $\operatorname{Bl}_0 {\mathbb{A}}^2_k \to {\mathbb{P}}^1_k$ 的纤维是过原点的直线，故 $\operatorname{Bl}_0 {\mathbb{A}}^2_k$ 是 ${\mathbb{P}}^1$ 上重言线丛 ${\mathcal{O}}(-1)$ 的全空间；复曲面在一点的吹胀局部也有这一描述，其在 Kodaira 嵌入定理中的应用见卷五第 18 章。吹胀的主要用途之一是分离奇点处的不同切方向。
 
 #### 例 11.39（结点三次曲线的严格变换）
 
@@ -476,13 +476,13 @@ $$
   (2) 取射线 $e_1, \dots, e_n$ 及 $e_0 = -(e_1 + \cdots + e_n)$，以任 $n$ 条射线所张锥为极大锥构成完备单模扇，粘合结果恰为光滑真簇 ${\mathbb{P}}^n_k$，上述正合列复现 $\operatorname{Cl}({\mathbb{P}}^n_k) \cong {\mathbb{Z}}$。
   (3) 在 $N = {\mathbb{Z}}^2$ 中取锥 $\sigma = \operatorname{Cone}((1, 0), (1, 2))$。其对偶锥由 $(0, 1)$ 与 $(2, -1)$ 生成，饱和幺半群 $S_\sigma$ 的极小生成元为 $m_1 = (0, 1)$、$m_2 = (2, -1)$、$m_3 = (1, 0)$，满足唯一关系 $m_1 + m_2 = 2m_3$，故 $U_\sigma \cong \operatorname{Spec} k[x, y, z]/(xy - z^2)$ 正是定理 11.36 中的二次锥面。两生成元行列式为 $2 \neq \pm 1$，故顶点奇异；由命题 11.44(3) 立即读出 $\operatorname{Cl}(U_\sigma) \cong {\mathbb{Z}}^2 / \mathrm{im}\left(\begin{smallmatrix} 1 & 0 \\ 1 & 2 \end{smallmatrix}\right) \cong {\mathbb{Z}}/2$。沿射线 $(1, 1)$ 细分 $\sigma$ 为两个行列式为 $1$ 的单模锥，即一步消解了顶点奇点。
 
-## 11.4 形式化与符号镜像
+## 11.4 形式化与符号计算
 
 ### 11.4.1 Lean 4：素谱与仿射概形
 
 ——
 
-#### 数值与代码镜像：Lean 4：PrimeSpectrum 的 Zariski 拓扑与 Plücker 关系
+#### Lean 4：PrimeSpectrum 的 Zariski 拓扑与 Plücker 关系
 
 Mathlib 把环 $R$ 的素谱实现为类型 `PrimeSpectrum R`，其元素携带素理想 `asIdeal`；闭集 $V(S)$ 为 `zeroLocus S`，主开集 $D(f)$ 为 `basicOpen f`；概形则定义为局部同构于素谱的局部环化空间，与定义 11.6 一致。下面的代码陈述命题 11.3 中的几条：$V(S)$ 是闭集、闭点对应极大理想、$D(f) = \varnothing$ 当且仅当 $f$ 幂零、$\operatorname{Spec} R$ 拟紧，以及 $\operatorname{Spec} A$ 是仿射概形；最后用 `ring` 证明定理 11.23 证明中所用的多项式恒等式。
 
@@ -529,7 +529,7 @@ theorem pluecker_gr24 (a1 a2 a3 a4 b1 b2 b3 b4 : R) :
 
 ——
 
-#### 数值与代码镜像：SymPy：结式求相交重数、Hilbert 函数与 Plücker 二次型
+#### SymPy：结式求相交重数、Hilbert 函数与 Plücker 二次型
 
 经典结论（证明从略）：若投影中心 $O = (0{:}1{:}0)$ 不在 $C \cup D$ 上，且 $C \cap D$ 中任两点不与 $O$ 共线，则 $R(x, z) = \operatorname{Res}_y(F, G)$ 是 $de$ 次齐次型，$C \cap D$ 中每点 $P$ 对应 $R$ 的一个线性因子，其重数等于 $I_P(C, D)$。脚本对例 11.20 的曲线先作坐标变换 $x \mapsto x + 2y$，$z \mapsto z + 3y$ 使 $O$ 不在两曲线上，计算结式并分解；再用线性代数计算 $T = S/(F, G)$ 的 Hilbert 函数，检验定理 11.19 第一步；最后检验 Plücker 二次型。
 
@@ -590,11 +590,11 @@ print("q(e1e2 + e3e4) =", q(w))
 ——
 
 > [!NOTE] 分类不变量账本与跨章联系
-> - **仿射概形与模**：$X \mapsto \Gamma(X, {\mathcal{O}}_X)$ 是仿射概形的完全不变量（定理 11.8）；$\operatorname{Spec} A$ 上的准凝聚层由 $A$-模完全决定（定理 11.30）；一般概形由其点函子决定（米田引理，卷一·第 4 章）。
+> - **仿射概形与模**：$X \mapsto \Gamma(X, {\mathcal{O}}_X)$ 是仿射概形的完全不变量（定理 11.8）；$\operatorname{Spec} A$ 上的准凝聚层由 $A$-模完全决定（定理 11.30）；一般概形由其点函子决定（米田引理，卷一第 4 章）。
 > - **射影子概形**：Hilbert 多项式给出离散不变量，即维数（多项式次数）与次数（首项系数乘以 $r!$）；平面曲线的总相交数由次数之积决定（Bézout）。$\operatorname{Gr}(2,4)$ 是 ${\mathbb{P}}^5$ 中的二次超曲面。
-> - **线丛与除子**：$\operatorname{Pic} {\mathbb{P}}^n_k \cong \operatorname{Cl} {\mathbb{P}}^n_k \cong {\mathbb{Z}}$（$n \ge 1$，由次数分类）；$\operatorname{Cl} {\mathbb{A}}^n_k = 0$；局部唯一分解时 $\operatorname{Pic} = \operatorname{Cl}$；锥面 $xy = z^2$ 有 $\operatorname{Cl} = {\mathbb{Z}}/2$ 而 $\operatorname{Pic} = 0$；Dedekind 整环 $A$ 有 $\operatorname{Pic}(\operatorname{Spec} A) = \operatorname{Cl}(A)$（卷六·第 1 章）。
+> - **线丛与除子**：$\operatorname{Pic} {\mathbb{P}}^n_k \cong \operatorname{Cl} {\mathbb{P}}^n_k \cong {\mathbb{Z}}$（$n \ge 1$，由次数分类）；$\operatorname{Cl} {\mathbb{A}}^n_k = 0$；局部唯一分解时 $\operatorname{Pic} = \operatorname{Cl}$；锥面 $xy = z^2$ 有 $\operatorname{Cl} = {\mathbb{Z}}/2$ 而 $\operatorname{Pic} = 0$；Dedekind 整环 $A$ 有 $\operatorname{Pic}(\operatorname{Spec} A) = \operatorname{Cl}(A)$（卷六第 1 章）。
 > - **分离性、真性与双有理分类**：分离性与真性由对角闭性与泛闭性定义，并由赋值判据化为离散赋值环提升的唯一性与存在性；簇在双有理意义下由函数域 $K(X)/k$ 分类，一般吹胀 $\operatorname{Bl}_Z X = \underline{\operatorname{Proj}}_X \bigoplus \mathcal{I}^d$ 支撑特征 $0$ 的 Hironaka 奇点消解与高维极小模型纲领（Mori 锥定理）；环面簇 $X_\Sigma$ 则将光滑、真性、类群与吹胀完全编码为扇 $\Sigma$ 的组合结构。
-> - **跨章接口**：素谱的拓扑与维数依赖第 9 章，Bézout 定理用到第 10 章的正则序列；$\operatorname{Spec}$ 对偶与 Stone 对偶、Gelfand 对偶并列（第 4.3 节，卷三·第 13 章）；米田引理、层的粘合与纤维化分别见卷一·第 4、11、16 章；${\mathcal{O}}(n)$、Hilbert 多项式与除子将在第 12 章由层上同调、Serre 对偶与 Riemann–Roch 重新解释；全纯线丛与吹胀的应用见卷五·第 18 章。
+> - **跨章接口**：素谱的拓扑与维数依赖第 9 章，Bézout 定理用到第 10 章的正则序列；$\operatorname{Spec}$ 对偶与 Stone 对偶、Gelfand 对偶并列（第 4.3 节，卷三第 13 章）；米田引理、层的粘合与纤维化分别见卷一第 4、11、16 章；${\mathcal{O}}(n)$、Hilbert 多项式与除子将在第 12 章由层上同调、Serre 对偶与 Riemann–Roch 重新解释；全纯线丛与吹胀的应用见卷五第 18 章。
 
 ## 本章习题
 

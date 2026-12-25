@@ -7,7 +7,7 @@
 
 ## 14.1 李群与李对应
 
-本节李群取实或复两种情形；流形、向量场与 Frobenius 定理见卷五·第 1–2 章，覆叠空间与基本群见卷五·第 9 章。
+本节李群取实或复两种情形；流形、向量场与 Frobenius 定理见卷五第 1–2 章，覆叠空间与基本群见卷五第 9 章。
 
 ### 14.1.1 李群、左不变向量场与指数映射
 
@@ -140,7 +140,7 @@ $$
 \operatorname{Hom}_{{\mathbf{Alg}}}(U({\mathfrak{g}}),A)\xrightarrow{\ \sim\ }\operatorname{Hom}_{\mathrm{Lie}}({\mathfrak{g}},A_{\mathrm{Lie}}),\qquad\varphi\mapsto\varphi\circ\iota,
 $$
 
-即 $U$ 是遗忘函子 $A\mapsto A_{\mathrm{Lie}}$ 的左伴随（卷一·第 6 章）。取 $A=\operatorname{End}(V)$ 知：${\mathfrak{g}}$ 的表示与 $U({\mathfrak{g}})$-模是同一回事，二者的范畴同构。${\mathfrak{g}}$ 以 $\operatorname{ad}_x(u)=xu-ux$ 作用于 $U({\mathfrak{g}})$，由于 $U({\mathfrak{g}})$ 由 ${\mathfrak{g}}$ 生成，中心 $Z(U({\mathfrak{g}}))$ 等于不变量 $U({\mathfrak{g}})^{{\mathfrak{g}}}$。对半单 ${\mathfrak{g}}$，取 ${\mathfrak{g}}$ 的基 $\{x_i\}$ 与其关于 Killing 型的对偶基 $\{y_i\}$，第 13.2 节 Casimir 算子交换性的计算逐字适用于 $U({\mathfrak{g}})$，故 $\Omega=\sum_ix_iy_i\in Z(U({\mathfrak{g}}))$，称为 **Casimir 元**（Casimir element）。用迹型代替 Killing 型，${\mathfrak{sl}}_2$ 的相应元素为 $C=ef+fe+\frac12h^2$。
+即 $U$ 是遗忘函子 $A\mapsto A_{\mathrm{Lie}}$ 的左伴随（卷一第 6 章）。取 $A=\operatorname{End}(V)$ 知：${\mathfrak{g}}$ 的表示与 $U({\mathfrak{g}})$-模是同一回事，二者的范畴同构。${\mathfrak{g}}$ 以 $\operatorname{ad}_x(u)=xu-ux$ 作用于 $U({\mathfrak{g}})$，由于 $U({\mathfrak{g}})$ 由 ${\mathfrak{g}}$ 生成，中心 $Z(U({\mathfrak{g}}))$ 等于不变量 $U({\mathfrak{g}})^{{\mathfrak{g}}}$。对半单 ${\mathfrak{g}}$，取 ${\mathfrak{g}}$ 的基 $\{x_i\}$ 与其关于 Killing 型的对偶基 $\{y_i\}$，第 13.2 节 Casimir 算子交换性的计算逐字适用于 $U({\mathfrak{g}})$，故 $\Omega=\sum_ix_iy_i\in Z(U({\mathfrak{g}}))$，称为 **Casimir 元**（Casimir element）。用迹型代替 Killing 型，${\mathfrak{sl}}_2$ 的相应元素为 $C=ef+fe+\frac12h^2$。
 
 令 $U_n$ 为 $\bigoplus_{i\le n}{\mathfrak{g}}^{\otimes i}$ 的像，得到滤过 $U_0\subseteq U_1\subseteq\cdots$，$U_mU_n\subseteq U_{m+n}$。由 $xy-yx=[x,y]\in U_1$ 知 $[U_m,U_n]\subseteq U_{m+n-1}$，所以 $\operatorname{gr} U({\mathfrak{g}})=\bigoplus_nU_n/U_{n-1}$ 交换，且由 ${\mathfrak{g}}$ 的像生成，得到满的分次代数同态 $\operatorname{Sym}({\mathfrak{g}})\to\operatorname{gr} U({\mathfrak{g}})$。
 
@@ -166,7 +166,7 @@ $$
 \Delta(x)=x\otimes1+1\otimes x,\qquad\varepsilon(x)=0,\qquad S(x)=-x\qquad(x\in{\mathfrak{g}}).
 $$
 
-余结合律、余单位律在生成元上成立，故处处成立；对极公理 $m(S\otimes\mathrm{id})\Delta=\eta\varepsilon$ 在生成元上成立，且满足它的元素对乘法封闭（若 $\Delta u=\sum u'\otimes u''$，则 $\sum S(v')S(u')u''v''=\varepsilon(u)\varepsilon(v)$），另一侧 $m(\mathrm{id}\otimes S)\Delta=\eta\varepsilon$ 同理。所以 $U({\mathfrak{g}})$ 是余交换 Hopf 代数（公理见第 15.2 节）。$\Delta$ 给出张量积表示 $x(v\otimes w)=xv\otimes w+v\otimes xw$，$\varepsilon$ 给出平凡表示，$S$ 给出对偶表示 $(xf)(v)=-f(xv)$；${\mathfrak{g}}$ 的有限维表示范畴由此成为带对偶的对称幺半范畴（卷一·第 12 章）。满足 $\Delta u=u\otimes1+1\otimes u$ 的元素称为**本原元**（primitive element），记其全体为 $\operatorname{Prim}U({\mathfrak{g}})$。
+余结合律、余单位律在生成元上成立，故处处成立；对极公理 $m(S\otimes\mathrm{id})\Delta=\eta\varepsilon$ 在生成元上成立，且满足它的元素对乘法封闭（若 $\Delta u=\sum u'\otimes u''$，则 $\sum S(v')S(u')u''v''=\varepsilon(u)\varepsilon(v)$），另一侧 $m(\mathrm{id}\otimes S)\Delta=\eta\varepsilon$ 同理。所以 $U({\mathfrak{g}})$ 是余交换 Hopf 代数（公理见第 15.2 节）。$\Delta$ 给出张量积表示 $x(v\otimes w)=xv\otimes w+v\otimes xw$，$\varepsilon$ 给出平凡表示，$S$ 给出对偶表示 $(xf)(v)=-f(xv)$；${\mathfrak{g}}$ 的有限维表示范畴由此成为带对偶的对称幺半范畴（卷一第 12 章）。满足 $\Delta u=u\otimes1+1\otimes u$ 的元素称为**本原元**（primitive element），记其全体为 $\operatorname{Prim}U({\mathfrak{g}})$。
 
 > [!IMPORTANT] 引理 14.13（本原元）
 > 设 $\operatorname{char} k=0$，则 $\operatorname{Prim}U({\mathfrak{g}})={\mathfrak{g}}$。
@@ -222,7 +222,7 @@ $$
 > 2. $U({\mathfrak{n}}^-)\to M(\lambda)$，$u\mapsto uv_\lambda$ 是线性同构。$M(\lambda)$ 是权模，权集为 $\lambda-Q^+$，$\dim M(\lambda)_{\lambda-\beta}=p(\beta)$，其中 **Kostant 分拆函数**（Kostant partition function）$p(\beta)$ 是把 $\beta$ 写成正根的非负整系数组合 $\sum_{\alpha\in\Phi^+}k_\alpha\alpha$ 的方式数，特别地 $\dim M(\lambda)_\lambda=1$。
 > 3. $M(\lambda)$ 有唯一的极大真子模 $N(\lambda)$，从而有唯一的不可约商 $L(\lambda)=M(\lambda)/N(\lambda)$；每个最高权为 $\lambda$ 的最高权模都以 $L(\lambda)$ 为商；$L(\lambda)\cong L(\mu)$ 当且仅当 $\lambda=\mu$。
 
-**证明.** (1) 是张量–同态伴随 $\operatorname{Hom}_{U({\mathfrak{g}})}(U({\mathfrak{g}})\otimes_{U({\mathfrak{b}})}{\mathbb{C}}_\lambda,V)\cong\operatorname{Hom}_{U({\mathfrak{b}})}({\mathbb{C}}_\lambda,V)$，即诱导是限制的左伴随（卷一·第 6 章，对照第 3.2 节 Frobenius 互反律）。(2) 由推论 14.11(2)，$U({\mathfrak{g}})\cong U({\mathfrak{n}}^-)\otimes U({\mathfrak{b}})$ 作为 $(U({\mathfrak{n}}^-),U({\mathfrak{b}}))$-双模，故 $M(\lambda)\cong U({\mathfrak{n}}^-)\otimes{\mathbb{C}}_\lambda$。$U({\mathfrak{n}}^-)$ 的 PBW 基 $\prod_{\alpha\in\Phi^+}f_\alpha^{k_\alpha}$（$f_\alpha\in{\mathfrak{g}}_{-\alpha}$）的权为 $-\sum k_\alpha\alpha$，计数即得。(3) 真子模 $Y$ 是权模且 $Y_\lambda=0$（否则含 $v_\lambda$ 而等于 $M(\lambda)$）。全体真子模之和的 $\lambda$-权空间仍为零，故仍是真子模，即唯一的极大真子模。若 $V=M(\lambda)/K$ 为最高权模，$K\subseteq N(\lambda)$，故 $V\twoheadrightarrow L(\lambda)$。$L(\lambda)$ 的权都 $\le\lambda$，由 $L(\lambda)\cong L(\mu)$ 得 $\mu\le\lambda\le\mu$。 $\blacksquare$
+**证明.** (1) 是张量–同态伴随 $\operatorname{Hom}_{U({\mathfrak{g}})}(U({\mathfrak{g}})\otimes_{U({\mathfrak{b}})}{\mathbb{C}}_\lambda,V)\cong\operatorname{Hom}_{U({\mathfrak{b}})}({\mathbb{C}}_\lambda,V)$，即诱导是限制的左伴随（卷一第 6 章，对照第 3.2 节 Frobenius 互反律）。(2) 由推论 14.11(2)，$U({\mathfrak{g}})\cong U({\mathfrak{n}}^-)\otimes U({\mathfrak{b}})$ 作为 $(U({\mathfrak{n}}^-),U({\mathfrak{b}}))$-双模，故 $M(\lambda)\cong U({\mathfrak{n}}^-)\otimes{\mathbb{C}}_\lambda$。$U({\mathfrak{n}}^-)$ 的 PBW 基 $\prod_{\alpha\in\Phi^+}f_\alpha^{k_\alpha}$（$f_\alpha\in{\mathfrak{g}}_{-\alpha}$）的权为 $-\sum k_\alpha\alpha$，计数即得。(3) 真子模 $Y$ 是权模且 $Y_\lambda=0$（否则含 $v_\lambda$ 而等于 $M(\lambda)$）。全体真子模之和的 $\lambda$-权空间仍为零，故仍是真子模，即唯一的极大真子模。若 $V=M(\lambda)/K$ 为最高权模，$K\subseteq N(\lambda)$，故 $V\twoheadrightarrow L(\lambda)$。$L(\lambda)$ 的权都 $\le\lambda$，由 $L(\lambda)\cong L(\mu)$ 得 $\mu\le\lambda\le\mu$。 $\blacksquare$
 
 #### 例 14.18（${\mathfrak{sl}}_2$ 的 Verma 模）
 
@@ -334,7 +334,7 @@ $$
 > [!IMPORTANT] 定理 14.29（极大环面定理）
 > 设 $K$ 为紧连通李群，$T$ 为极大环面。(1) $K$ 的每个元素都与 $T$ 中某元素共轭；(2) 任意两个极大环面共轭；(3) $\exp\colon\mathfrak k\to K$ 满射；(4) $W(K,T)$ 有限，忠实地作用于 $\mathfrak t=\operatorname{Lie} T$，并同构于 $(\mathfrak k\otimes{\mathbb{C}},\mathfrak t\otimes{\mathbb{C}})$ 的根系的 Weyl 群；$K$ 上的类函数与 $T$ 上的 $W$-不变函数一一对应。
 
-证明从略。关键困难是 (1)：需证明 $K/T\times T\to K$，$(kT,t)\mapsto ktk^{-1}$ 满射，可用 Lefschetz 不动点定理（$K/T$ 的 Euler 示性数为 $|W|\neq0$）或复化群的极分解与 Cartan 子代数的共轭定理。$K=\mathrm{U}(n)$ 时，$T$ 为对角酉矩阵，(1) 即酉矩阵的谱定理（卷三·第 12 章）；正规化 $T$ 的矩阵必置换 $T$ 的公共特征线（坐标轴），故 $N(T)$ 由单项酉矩阵组成，$W=S_n$，$\mathrm{U}(n)$ 上的类函数就是特征值的对称函数。$K=\mathrm{SU}(2)$ 时 $T=\{\mathrm{diag}(z,z^{-1})\}$，$W={\mathbb{Z}}/2$ 由 $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ 生成，作用为 $z\mapsto z^{-1}$。$K$ 的不可约表示由特征标格 $X^*(T)=\operatorname{Hom}(T,S^1)$ 中的支配权分类；$K$ 半单单连通时 $X^*(T)=P$。
+证明从略。关键困难是 (1)：需证明 $K/T\times T\to K$，$(kT,t)\mapsto ktk^{-1}$ 满射，可用 Lefschetz 不动点定理（$K/T$ 的 Euler 示性数为 $|W|\neq0$）或复化群的极分解与 Cartan 子代数的共轭定理。$K=\mathrm{U}(n)$ 时，$T$ 为对角酉矩阵，(1) 即酉矩阵的谱定理（卷三第 12 章）；正规化 $T$ 的矩阵必置换 $T$ 的公共特征线（坐标轴），故 $N(T)$ 由单项酉矩阵组成，$W=S_n$，$\mathrm{U}(n)$ 上的类函数就是特征值的对称函数。$K=\mathrm{SU}(2)$ 时 $T=\{\mathrm{diag}(z,z^{-1})\}$，$W={\mathbb{Z}}/2$ 由 $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ 生成，作用为 $z\mapsto z^{-1}$。$K$ 的不可约表示由特征标格 $X^*(T)=\operatorname{Hom}(T,S^1)$ 中的支配权分类；$K$ 半单单连通时 $X^*(T)=P$。
 
 > [!IMPORTANT] 定理 14.30（Peter–Weyl）
 > 设 $K$ 为紧李群，$\widehat K$ 为不可约连续表示的同构类集合，每个 $V\in\widehat K$ 取不变内积与标准正交基 $\{v_i\}$，矩阵系数 $\psi^V_{ij}(k)=\langle v_i,kv_j\rangle$。
@@ -349,9 +349,9 @@ $$
 >     其中 $V$ 承载右平移，$V^*$ 承载左平移。
 > 3. 不可约特征标 $\chi_V$ 构成类函数空间 $L^2(K)^K$ 的标准正交基。
 
-**证明要点.** (1) $P=\int_K\rho_{V\otimes V'^*}(k)\,dk$ 是到不变量 $(V\otimes V'^*)^K\cong\operatorname{Hom}_K(V',V)$ 的投影，由 Schur 引理，$V\not\cong V'$ 时为零，$V=V'$ 时是到一维空间 ${\mathbb{C}}\sum_iv_i\otimes v_i^*$ 的正交投影，系数 $1/\dim V$ 由迹得到。(2) 取 $1$ 附近对称的逼近恒等 $h_N$，卷积算子 $B_N\varphi(y)=\int_Kh_N(yz^{-1})\varphi(z)\,dz$ 的核连续，是紧自伴算子，且与右平移交换。由紧自伴算子的谱定理（卷三·第 12 章），其非零特征值的特征空间有限维且在右平移下稳定，因而由矩阵系数张成；对连续函数 $\varphi$，$B_N\varphi\to\varphi$ 一致收敛，而连续函数在 $L^2$ 中稠密。(3) 对 $L^2$ 中的类函数，用 (2) 逼近后再对共轭作用取平均。 $\blacksquare$
+**证明要点.** (1) $P=\int_K\rho_{V\otimes V'^*}(k)\,dk$ 是到不变量 $(V\otimes V'^*)^K\cong\operatorname{Hom}_K(V',V)$ 的投影，由 Schur 引理，$V\not\cong V'$ 时为零，$V=V'$ 时是到一维空间 ${\mathbb{C}}\sum_iv_i\otimes v_i^*$ 的正交投影，系数 $1/\dim V$ 由迹得到。(2) 取 $1$ 附近对称的逼近恒等 $h_N$，卷积算子 $B_N\varphi(y)=\int_Kh_N(yz^{-1})\varphi(z)\,dz$ 的核连续，是紧自伴算子，且与右平移交换。由紧自伴算子的谱定理（卷三第 12 章），其非零特征值的特征空间有限维且在右平移下稳定，因而由矩阵系数张成；对连续函数 $\varphi$，$B_N\varphi\to\varphi$ 一致收敛，而连续函数在 $L^2$ 中稠密。(3) 对 $L^2$ 中的类函数，用 (2) 逼近后再对共轭作用取平均。 $\blacksquare$
 
-$K=S^1$ 时 $\widehat K=\{z\mapsto z^n\}$，定理就是 Fourier 级数的完备性（卷三·第 9 章）。$K=\mathrm{SU}(2)$ 时 $L^2(\mathrm{SU}(2))\cong\widehat\bigoplus_nV(n)\otimes V(n)^*$，第 $n$ 项贡献 $(n+1)^2$ 个函数，恰是 $S^3$ 上 $n$ 次球谐函数空间的维数。由定理 14.15(3) 取 $q=e^{i\theta}$，$\chi_n(\mathrm{diag}(e^{i\theta},e^{-i\theta}))=\sin((n+1)\theta)/\sin\theta$；Weyl 积分公式对类函数给出 $\int_{\mathrm{SU}(2)}f\,dk=\frac2\pi\int_0^\pi f(\theta)\sin^2\theta\,d\theta$（$f(\theta)$ 指 $f$ 在 $\mathrm{diag}(e^{i\theta},e^{-i\theta})$ 处的值），于是特征标的正交性化为 $\frac2\pi\int_0^\pi\sin((m+1)\theta)\sin((n+1)\theta)\,d\theta=\delta_{mn}$。一般的 Weyl 积分公式对连续类函数 $f$ 为 $\int_Kf\,dk=\frac1{|W|}\int_Tf(t)|D(t)|^2\,dt$，$D$ 为 Weyl 分母；结合特征标公式，它把不可约特征标的正交性化为 $T$ 上交错和 $\sum_w(-1)^{\ell(w)}e^{w(\lambda+\rho)}$ 的正交性。
+$K=S^1$ 时 $\widehat K=\{z\mapsto z^n\}$，定理就是 Fourier 级数的完备性（卷三第 9 章）。$K=\mathrm{SU}(2)$ 时 $L^2(\mathrm{SU}(2))\cong\widehat\bigoplus_nV(n)\otimes V(n)^*$，第 $n$ 项贡献 $(n+1)^2$ 个函数，恰是 $S^3$ 上 $n$ 次球谐函数空间的维数。由定理 14.15(3) 取 $q=e^{i\theta}$，$\chi_n(\mathrm{diag}(e^{i\theta},e^{-i\theta}))=\sin((n+1)\theta)/\sin\theta$；Weyl 积分公式对类函数给出 $\int_{\mathrm{SU}(2)}f\,dk=\frac2\pi\int_0^\pi f(\theta)\sin^2\theta\,d\theta$（$f(\theta)$ 指 $f$ 在 $\mathrm{diag}(e^{i\theta},e^{-i\theta})$ 处的值），于是特征标的正交性化为 $\frac2\pi\int_0^\pi\sin((m+1)\theta)\sin((n+1)\theta)\,d\theta=\delta_{mn}$。一般的 Weyl 积分公式对连续类函数 $f$ 为 $\int_Kf\,dk=\frac1{|W|}\int_Tf(t)|D(t)|^2\,dt$，$D$ 为 Weyl 分母；结合特征标公式，它把不可约特征标的正交性化为 $T$ 上交错和 $\sum_w(-1)^{\ell(w)}e^{w(\lambda+\rho)}$ 的正交性。
 
 ### 14.3.4 Borel–Weil–Bott 掠影
 
@@ -398,9 +398,9 @@ $$
 3. **离散系列表示**（discrete series）$\mathcal{D}_n^+$ 与 $\mathcal{D}_n^-$（整数 $n \ge 2$，实现为 $L^2(\mathrm{SL}_2({\mathbb{R}}))$ 的不可约闭子表示）：$\mathcal{D}_n^+$ 的 $K$-权为 $n, n+2, n+4, \dots$（最低权向量被 $F$ 零化），$\mathcal{D}_n^-$ 的 $K$-权为 $-n, -n-2, -n-4, \dots$（最高权向量被 $E$ 零化）；另有极限离散系列 $\mathcal{D}_1^\pm$；
 4. 平凡表示 ${\mathbb{C}}$（唯一有限维酉表示）。
 
-在紧情形的 Peter–Weyl 定理（定理 14.30）处，$L^2(K)$ 是纯离散直和；对非紧群 $\mathrm{SL}_2({\mathbb{R}})$，Plancherel 分解将 $L^2(\mathrm{SL}_2({\mathbb{R}}))$ 拆为离散系列 $\mathcal{D}_n^\pm$ 的直和加上主系列 $\mathcal{P}_{\varepsilon, i\tau}$ 的连续直积分。在算术中，卷六·第 3.2 节权 $n \ge 2$ 的全纯尖点形式恰对应于 $L^2(\Gamma \backslash \mathrm{SL}_2({\mathbb{R}}))$ 的尖点离散谱中由离散系列 $\mathcal{D}_n^+$ 产生的自守表示；而诸如 Eisenstein 级数之类的非尖点形式在尖点处不衰减，并不属于 $L^2(\Gamma \backslash \mathrm{SL}_2({\mathbb{R}}))$。
+在紧情形的 Peter–Weyl 定理（定理 14.30）处，$L^2(K)$ 是纯离散直和；对非紧群 $\mathrm{SL}_2({\mathbb{R}})$，Plancherel 分解将 $L^2(\mathrm{SL}_2({\mathbb{R}}))$ 拆为离散系列 $\mathcal{D}_n^\pm$ 的直和加上主系列 $\mathcal{P}_{\varepsilon, i\tau}$ 的连续直积分。在算术中，卷六第 3.2 节权 $n \ge 2$ 的全纯尖点形式恰对应于 $L^2(\Gamma \backslash \mathrm{SL}_2({\mathbb{R}}))$ 的尖点离散谱中由离散系列 $\mathcal{D}_n^+$ 产生的自守表示；而诸如 Eisenstein 级数之类的非尖点形式在尖点处不衰减，并不属于 $L^2(\Gamma \backslash \mathrm{SL}_2({\mathbb{R}}))$。
 
-## 14.4 符号镜像：Freudenthal 重数公式
+## 14.4 符号计算：Freudenthal 重数公式
 
 ### 14.4.1 Casimir 元与 Freudenthal 公式
 
@@ -437,7 +437,7 @@ $$
 
 ——
 
-#### 数值与代码镜像：Python / SymPy：Freudenthal 递推、Weyl 维数公式与 ${\mathfrak{sl}}_3$ 权图
+#### Python / SymPy：Freudenthal 递推、Weyl 维数公式与 ${\mathfrak{sl}}_3$ 权图
 
 权用 Dynkin 标号 $(a,b)=a\omega_1+b\omega_2$ 表示；单根 $\alpha_i$ 的标号是 Cartan 矩阵 $A$ 的第 $i$ 行，故单根坐标 $k$ 对应标号 $A^{\mathsf T}k$。取单根长度平方为 $2$，基本权的 Gram 矩阵为 $A^{-1}$。函数 `dominant` 反复作单反射 $c\mapsto c-c_i\cdot(a_{i1},a_{i2})$ 求支配共轭，`below` 检验 $\lambda-\mu\in Q^+$；支配权按 $(\mu,\rho)$ 自高向低处理，保证递推所需的较高权已经算出。脚本对五个最高权输出支配权重数、各 $W$-轨道长加权之和以及 Weyl 维数公式的值，再以横坐标 $a-b$、纵坐标 $a+b$ 打印两个权图。
 
@@ -532,7 +532,7 @@ $$
 
 ——
 
-#### 数值与代码镜像：Lean 4：Verma 模的括号关系、Casimir 常数与奇异向量
+#### Lean 4：Verma 模的括号关系、Casimir 常数与奇异向量
 
 按例 14.18，$M(\lambda)$ 的基 $v_j=f^jv_\lambda$ 上 $h$ 作用为 $\lambda-2j$，$f$ 把 $v_j$ 送到 $v_{j+1}$，$e$ 把 $v_j$ 送到 $j(\lambda-j+1)v_{j-1}$。于是 $efv_j=c_{j+1}v_j$，$fev_j=c_jv_j$，$c_j=j(\lambda-j+1)$。下面的代码把这些系数写成整数函数，并陈述三件事：$[e,f]=h$ 在每个 $v_j$ 上成立；$2C$ 在每个 $v_j$ 上的值 $\lambda(\lambda+2)$ 与 $j$ 无关（与命题 14.34 一致）；$\lambda=n$ 时 $ev_{n+1}=0$。三者都是关于 $\lambda,j$ 的多项式恒等式，先展开定义，再用 Mathlib 的 `ring` 证明。
 
@@ -571,7 +571,7 @@ end Sl2Verma
 > - **李群的完全不变量**：单连通李群 $\leftrightarrow$ 有限维李代数（范畴等价）；以 ${\mathfrak{g}}$ 为李代数的连通李群 $\leftrightarrow$ 单连通群 $\tilde G$ 的离散中心子群 $\Gamma\cong\pi_1$。复半单情形 $Z(\tilde G)$ 与 $P/Q$ 对偶（$\mathrm{SL}_{n+1}$ 的中心为 $\mu_{n+1}$，$[P:Q]=n+1$），$L(\lambda)$ 下降到 $\tilde G/\Gamma$ 当且仅当 $\Gamma$ 在其上平凡。
 > - **表示的完全不变量**：复半单 ${\mathfrak{g}}$ 的有限维不可约表示 $\leftrightarrow$ 支配整权 $P^+$；一般有限维表示由重数函数 $P^+\to{\mathbb{Z}}_{\ge0}$ 或特征标 $\operatorname{ch}V\in{\mathbb{Z}}[P]^W$ 完全决定，特征标由 Weyl 公式、Kostant 公式或 Freudenthal 递推计算。${\mathfrak{sl}}_2$ 的表示由 $\chi_V(q)$ 决定，等价于 $e$ 的 Jordan 型。在无穷维方面，BGG 范畴 $\mathcal{O}$ 经 BGG 互反律将投射覆盖的 Verma 旗重数与 Verma 模合成重数对偶起来；紧连通李群 $K$ 的不可约表示 $\leftrightarrow$ $X^*(T)$ 中的支配权，$L^2(K)$ 按 $\widehat K$ 离散分解，而非紧半单李群的酉表示经 Harish-Chandra $({\mathfrak{g}}, K)$-模代数化（$\mathrm{SL}_2({\mathbb{R}})$ 含主系列、补系列与离散系列）。
 > - **障碍**：群表示积分的障碍是 $\Gamma$ 的作用（$\mathrm{SO}(3)$ 上只有偶数最高权）；无限维完全可约性的失效由 $M(n)\supset M(-n-2)$ 的非分裂扩张体现；特征 $p$ 中 $x^p$ 是本原元，BCH 公式的分母 $1/n$ 无法使用。
-> - **跨章接口**：根系、Weyl 群与 Cartan 矩阵来自第 13 章；$U({\mathfrak{g}})$ 是余交换 Hopf 代数的基本例子，其 $q$-形变 $U_q({\mathfrak{sl}}_2)$ 的 $n+1$ 维不可约表示把定理 14.15(1) 中的整数系数换成量子数，$K$ 在其上的迹 $q^n+q^{n-2}+\cdots+q^{-n}=[n+1]_q$ 正是 $\chi_{V(n)}(q)$（第 16.2–16.3 节），Borel 子群与 Bruhat 分解见第 15.1 节；${\mathfrak{gl}}_N$ 的最高权与 Schur–Weyl 对偶中的分拆相对应，Weyl 特征标公式对 ${\mathfrak{sl}}_N$ 化为 Schur 多项式的双交错式（第 3.3 节，习题 14.5）；${\mathbb{P}}^1$ 的上同调计算见第 12.1 节。$U\dashv$ 遗忘与诱导 $\dashv$ 限制见卷一·第 6 章；Peter–Weyl 定理依赖紧自伴算子的谱定理（卷三·第 12 章），$S^1$ 情形即 Fourier 级数（卷三·第 9 章）；紧李群作为主丛的结构群与规范群、$\mathrm{Spin}(3)=\mathrm{SU}(2)$ 与旋量出现在卷五·第 14–16 章。
+> - **跨章接口**：根系、Weyl 群与 Cartan 矩阵来自第 13 章；$U({\mathfrak{g}})$ 是余交换 Hopf 代数的基本例子，其 $q$-形变 $U_q({\mathfrak{sl}}_2)$ 的 $n+1$ 维不可约表示把定理 14.15(1) 中的整数系数换成量子数，$K$ 在其上的迹 $q^n+q^{n-2}+\cdots+q^{-n}=[n+1]_q$ 正是 $\chi_{V(n)}(q)$（第 16.2–16.3 节），Borel 子群与 Bruhat 分解见第 15.1 节；${\mathfrak{gl}}_N$ 的最高权与 Schur–Weyl 对偶中的分拆相对应，Weyl 特征标公式对 ${\mathfrak{sl}}_N$ 化为 Schur 多项式的双交错式（第 3.3 节，习题 14.5）；${\mathbb{P}}^1$ 的上同调计算见第 12.1 节。$U\dashv$ 遗忘与诱导 $\dashv$ 限制见卷一第 6 章；Peter–Weyl 定理依赖紧自伴算子的谱定理（卷三第 12 章），$S^1$ 情形即 Fourier 级数（卷三第 9 章）；紧李群作为主丛的结构群与规范群、$\mathrm{Spin}(3)=\mathrm{SU}(2)$ 与旋量出现在卷五第 14–16 章。
 
 ## 本章习题
 

@@ -6,7 +6,7 @@
 
 **必要性。** 平方数模 $4$ 只取 $0, 1$，故 $a^2 + b^2$ 模 $4$ 只取 $0, 1, 2$。$p$ 为奇数，若 $p = a^2 + b^2$，则 $p \equiv 1 \pmod 4$。
 
-  **充分性。** 设 $p \equiv 1 \pmod 4$。${\mathbb{F}}_p^\times$ 是 $p - 1$ 阶循环群（卷四·第 7.3 节），$4 \mid p - 1$，故有 $4$ 阶元，取其代表 $w \in {\mathbb{Z}}$；$\bar w^2$ 是 $2$ 阶元，而循环群中 $2$ 阶元唯一，即 $-1$，所以 $w^2 \equiv -1 \pmod p$，$\bigl(\frac{-1}p\bigr) = 1$。对 $K = {\mathbb{Q}}(i)$（$d = -1$）应用命题 1.38(1)：$(p) = {\mathfrak{p}}\bar{\mathfrak{p}}$，${\mathfrak{p}} = (p, w + i)$，$\bar{\mathfrak{p}} = (p, w - i)$ 是两个不同的素理想。由定理 1.34，$e_1f_1 + e_2f_2 = 2$，故 $f({\mathfrak{p}}/p) = 1$，由命题 1.21(3)，$\operatorname{N}({\mathfrak{p}}) = p$。${\mathbb{Z}}[i]$ 是主理想整环（例 1.26），写 ${\mathfrak{p}} = (\pi)$，$\pi = a + bi$；由命题 1.21(1)，$a^2 + b^2 = \operatorname{N}_{K/{\mathbb{Q}}}(\pi) = \operatorname{N}({\mathfrak{p}}) = p$。
+  **充分性。** 设 $p \equiv 1 \pmod 4$。${\mathbb{F}}_p^\times$ 是 $p - 1$ 阶循环群（卷四第 7.3 节），$4 \mid p - 1$，故有 $4$ 阶元，取其代表 $w \in {\mathbb{Z}}$；$\bar w^2$ 是 $2$ 阶元，而循环群中 $2$ 阶元唯一，即 $-1$，所以 $w^2 \equiv -1 \pmod p$，$\bigl(\frac{-1}p\bigr) = 1$。对 $K = {\mathbb{Q}}(i)$（$d = -1$）应用命题 1.38(1)：$(p) = {\mathfrak{p}}\bar{\mathfrak{p}}$，${\mathfrak{p}} = (p, w + i)$，$\bar{\mathfrak{p}} = (p, w - i)$ 是两个不同的素理想。由定理 1.34，$e_1f_1 + e_2f_2 = 2$，故 $f({\mathfrak{p}}/p) = 1$，由命题 1.21(3)，$\operatorname{N}({\mathfrak{p}}) = p$。${\mathbb{Z}}[i]$ 是主理想整环（例 1.26），写 ${\mathfrak{p}} = (\pi)$，$\pi = a + bi$；由命题 1.21(1)，$a^2 + b^2 = \operatorname{N}_{K/{\mathbb{Q}}}(\pi) = \operatorname{N}({\mathfrak{p}}) = p$。
 
   **唯一性。** 设 $p = a^2 + b^2 = c^2 + d^2$，令 $\alpha = a + bi$，$\gamma = c + di$。由命题 1.21(1)，${\mathbb{Z}}[i]/(\alpha)$ 恰有 $p$ 个元素；$p$ 元环的加法群由 $1$ 生成，环同构于 ${\mathbb{F}}_p$，故 $(\alpha)$ 是极大理想。它含 $\alpha\bar\alpha = p$，从而包含 ${\mathfrak{p}}\bar{\mathfrak{p}}$；素理想包含两个理想之积必包含其一，再由 ${\mathfrak{p}}, \bar{\mathfrak{p}}$ 的极大性得 $(\alpha) \in \{{\mathfrak{p}}, \bar{\mathfrak{p}}\}$。又 $(\alpha)(\bar\alpha) = (p) = {\mathfrak{p}}\bar{\mathfrak{p}}$，在分式理想群中消去（定理 1.15）得 $\{(\alpha), (\bar\alpha)\} = \{{\mathfrak{p}}, \bar{\mathfrak{p}}\}$。同理 $(\gamma) \in \{{\mathfrak{p}}, \bar{\mathfrak{p}}\}$，故 $(\gamma) = (\alpha)$ 或 $(\gamma) = (\bar\alpha)$，即 $\gamma = u\alpha$ 或 $\gamma = u\bar\alpha$，$u \in {\mathbb{Z}}[i]^\times$。由引理 1.27(1)，单位满足 $x^2 + y^2 = 1$，即 $u \in \{\pm 1, \pm i\}$。逐一计算
 
@@ -120,7 +120,7 @@ $$
 |\pi_0|_\infty|\pi_0|_{\pi_0}\prod_{\pi\neq\pi_0}|\pi_0|_\pi = e^{\deg\pi_0}\cdot e^{-\deg\pi_0}\cdot 1 = 1.
 $$
 
-  *与推论 1.44 比较。* 在 ${\mathbb{Q}}$ 中 $|x|_p = p^{-v_p(x)}$，底数 $p = |{\mathbb{Z}}/p|$；在 $k(t)$ 中，$\deg\pi$ 起着 $\log p$ 的作用。当 $k = {\mathbb{F}}_q$ 时 $|k[t]/(\pi)| = q^{\deg\pi}$，自然的规范化是 $|f|_\pi = q^{-\deg\pi\cdot v_\pi(f)}$，$|f|_\infty = q^{\deg f}$，相当于把底数 $e$ 换成 $q$，乘积公式不变。两者的差别在于无穷远位：${\mathbb{Q}}$ 的 $|\cdot|_\infty$ 是阿基米德的，不来自任何素理想；而 $k(t)$ 的一切位都是非阿基米德的，令 $u = 1/t$，则 $k(t) = k(u)$，$v_\infty$ 就是 $k[u]$ 中素元 $u$ 给出的赋值，$\infty$ 与其余的位地位相同。于是 (b)(c) 说明 $k(t)$ 的位与 ${\mathbb{P}}^1_k$ 的闭点一一对应（$\deg\pi$ 是闭点的次数），而乘积公式取对数后成为 $\sum_P\deg(P)\,v_P(f) = 0$，即 ${\mathbb{P}}^1_k$ 上主除子的次数为零（卷四·第 11.3 节）。
+  *与推论 1.44 比较。* 在 ${\mathbb{Q}}$ 中 $|x|_p = p^{-v_p(x)}$，底数 $p = |{\mathbb{Z}}/p|$；在 $k(t)$ 中，$\deg\pi$ 起着 $\log p$ 的作用。当 $k = {\mathbb{F}}_q$ 时 $|k[t]/(\pi)| = q^{\deg\pi}$，自然的规范化是 $|f|_\pi = q^{-\deg\pi\cdot v_\pi(f)}$，$|f|_\infty = q^{\deg f}$，相当于把底数 $e$ 换成 $q$，乘积公式不变。两者的差别在于无穷远位：${\mathbb{Q}}$ 的 $|\cdot|_\infty$ 是阿基米德的，不来自任何素理想；而 $k(t)$ 的一切位都是非阿基米德的，令 $u = 1/t$，则 $k(t) = k(u)$，$v_\infty$ 就是 $k[u]$ 中素元 $u$ 给出的赋值，$\infty$ 与其余的位地位相同。于是 (b)(c) 说明 $k(t)$ 的位与 ${\mathbb{P}}^1_k$ 的闭点一一对应（$\deg\pi$ 是闭点的次数），而乘积公式取对数后成为 $\sum_P\deg(P)\,v_P(f) = 0$，即 ${\mathbb{P}}^1_k$ 上主除子的次数为零（卷四第 11.3 节）。
 
 ### 1.6
 
@@ -1538,7 +1538,7 @@ $$
 
 （$q = e^{2\pi i \tau}$），在尖点全纯且常数项为 $1$。因此 $\Theta_{E_8} \in M_4(\mathrm{SL}_2({\mathbb{Z}}))$。
 
-由卷六·第 3 章模形式价公式，$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2({\mathbb{Z}})) = 1$，且归一化 Eisenstein 级数 $E_4(\tau) = 1 + 240\sum_{m=1}^\infty \sigma_3(m) q^m$ 亦属 $M_4(\mathrm{SL}_2({\mathbb{Z}}))$ 且常数项为 $1$。故必有恒等式 $\Theta_{E_8}(\tau) = E_4(\tau)$。逐项比较 $q^1, q^2, q^3$ 系数得：
+由卷六第 3 章模形式价公式，$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2({\mathbb{Z}})) = 1$，且归一化 Eisenstein 级数 $E_4(\tau) = 1 + 240\sum_{m=1}^\infty \sigma_3(m) q^m$ 亦属 $M_4(\mathrm{SL}_2({\mathbb{Z}}))$ 且常数项为 $1$。故必有恒等式 $\Theta_{E_8}(\tau) = E_4(\tau)$。逐项比较 $q^1, q^2, q^3$ 系数得：
 
 - $r_{E_8}(2) = 240\,\sigma_3(1) = 240\cdot 1^3 = 240$；
 - $r_{E_8}(4) = 240\,\sigma_3(2) = 240\cdot (1^3 + 2^3) = 240\cdot 9 = 2160$；
@@ -1959,7 +1959,7 @@ $$
 
 **第一步：计算 $[{\mathbb{Q}}_p^\times : ({\mathbb{Q}}_p^\times)^n]$。**先给出 ${\mathbb{Q}}_p^\times$ 的乘法群结构：
 
-- 当 $p$ 为奇素数时，${\mathbb{Q}}_p^\times = p^{\mathbb{Z}} \times \mu_{p-1}({\mathbb{Q}}_p) \times (1 + p{\mathbb{Z}}_p)$，其中由 $p$-进对数与指数映射（卷六·第 1 章 Hensel 引理或直接幂级数收敛）给出同构 $\ln_p : 1 + p{\mathbb{Z}}_p \xrightarrow{\sim} p{\mathbb{Z}}_p \cong {\mathbb{Z}}_p$。
+- 当 $p$ 为奇素数时，${\mathbb{Q}}_p^\times = p^{\mathbb{Z}} \times \mu_{p-1}({\mathbb{Q}}_p) \times (1 + p{\mathbb{Z}}_p)$，其中由 $p$-进对数与指数映射（卷六第 1 章 Hensel 引理或直接幂级数收敛）给出同构 $\ln_p : 1 + p{\mathbb{Z}}_p \xrightarrow{\sim} p{\mathbb{Z}}_p \cong {\mathbb{Z}}_p$。
 - 当 $p = 2$ 时，${\mathbb{Q}}_2^\times = 2^{\mathbb{Z}} \times \{\pm 1\} \times (1 + 4{\mathbb{Z}}_2)$，而 $\ln_2 : 1 + 4{\mathbb{Z}}_2 \xrightarrow{\sim} 4{\mathbb{Z}}_2 \cong {\mathbb{Z}}_2$ 为拓扑群同构。
 
   对所有素数 $p$（含 $p = 2$），均有统一分解 ${\mathbb{Q}}_p^\times \cong {\mathbb{Z}} \times \mu({\mathbb{Q}}_p) \times {\mathbb{Z}}_p$，其中 $\mu({\mathbb{Q}}_p)$ 是 ${\mathbb{Q}}_p$ 中的全部单位根构成的有限循环群（奇素数阶为 $p-1$，$p = 2$ 阶为 $2$）。对三个直积因子分别计算 $n$ 次幂商群的阶：
@@ -3514,7 +3514,7 @@ $$
 L'(E, 1) = 2\sum_{n=1}^\infty \frac{a_n}{n}\, E_1\!\left(\frac{2\pi n}{\sqrt{37}}\right).
 $$
 
-**数值核验要点**：在 $37\mathrm{a}1$ 上易检 $\#\widetilde{E}({\mathbb{F}}_2) = 5,\ \#\widetilde{E}({\mathbb{F}}_3) = 7$，故 $|E({\mathbb{Q}})_{\mathrm{tors}}| \mid \gcd(5, 7) = 1$（挠群平凡）。因 $\Delta = 37 > 0$，$4x^3 - 4x + 1 = 0$ 有三个实根，$E({\mathbb{R}})$ 有两个连通分支，AGM 计算实周期给出 $\Omega_E = 2\omega_+ \approx 5.98691729$；截取前 $400$ 项级数算得 $L'(E, 1) \approx 0.30599977$，比值 $L'(E, 1)/\Omega_E \approx 0.05111141$；由点 $P = (0, 0)$（其 $2P = (1, 0),\ 3P = (-1, -1)$ 无限阶）通过射影加倍序列算得 $\widehat{h}(P) \approx 0.05111141$（见第 15.4 节代码镜像输出），与 $L'(E, 1)/\Omega_E$ 吻合至小数点后 $8$ 位以上，确认 $|\mathrm{III}(E/{\mathbb{Q}})| = 1$。
+**数值核验要点**：在 $37\mathrm{a}1$ 上易检 $\#\widetilde{E}({\mathbb{F}}_2) = 5,\ \#\widetilde{E}({\mathbb{F}}_3) = 7$，故 $|E({\mathbb{Q}})_{\mathrm{tors}}| \mid \gcd(5, 7) = 1$（挠群平凡）。因 $\Delta = 37 > 0$，$4x^3 - 4x + 1 = 0$ 有三个实根，$E({\mathbb{R}})$ 有两个连通分支，AGM 计算实周期给出 $\Omega_E = 2\omega_+ \approx 5.98691729$；截取前 $400$ 项级数算得 $L'(E, 1) \approx 0.30599977$，比值 $L'(E, 1)/\Omega_E \approx 0.05111141$；由点 $P = (0, 0)$（其 $2P = (1, 0),\ 3P = (-1, -1)$ 无限阶）通过射影加倍序列算得 $\widehat{h}(P) \approx 0.05111141$（见第 15.4 节代码输出），与 $L'(E, 1)/\Omega_E$ 吻合至小数点后 $8$ 位以上，确认 $|\mathrm{III}(E/{\mathbb{Q}})| = 1$。
 
 ### 15.4
 
@@ -5043,7 +5043,7 @@ $$
 
   由于生成元仅有 $3$ 个，故 $\mathrm{tr.deg}_{\mathbb{Q}} {\mathbb{Q}}(\ln 2, \ln 3, \ln 5) = 3$，即 $\ln 2, \ln 3, \ln 5$ 在 ${\mathbb{Q}}$ 上代数无关。
 
-  **第三步（与第 9 章 Baker 对数线性型定理的对比）**：第 9 章的 Baker 定理在**无条件**情形下证明：若 $\ln\alpha_1, \dots, \ln\alpha_n$（$\alpha_j \in {\overline{\mathbb{Q}}}^\times$）在 ${\mathbb{Q}}$ 上线性无关，则它们连同 $1$ 在 ${\overline{\mathbb{Q}}}$ 上**线性无关**，并且任意非零线性型 $\Lambda = \beta_0 + \beta_1\ln 2 + \beta_2\ln 3 + \beta_3\ln 5$（$\beta_j \in {\overline{\mathbb{Q}}}$）满足显式有效下界 $|\Lambda| > B^{-C}$。然而：
+  **第三步（与第 9 章 Baker 对数线性型定理的对比）**：第 9 章的 Baker 定理在**无条件**情形下证明：若 $\ln\alpha_1, \dots, \ln\alpha_n$（$\alpha_j \in {\overline{\mathbb{Q}}}^\times$）在 ${\mathbb{Q}}$ 上线性无关，则它们连同 $1$ 在 ${\overline{\mathbb{Q}}}$ 上**线性无关**，并且任意非零线性型 $\Lambda = \beta_0 + \beta_1\ln 2 + \beta_2\ln 3 + \beta_3\ln 5$（$\beta_j \in {\overline{\mathbb{Q}}}$）满足显式有效下界 $|\Lambda| > B^{-C}$。但 Baker 定理仍存在以下局限：
 
 1. Baker 方法构造的辅助函数只针对一次线性型 $\sum \beta_j \ln\alpha_j$（对应的单项式为 $\alpha_1^{z_1}\cdots\alpha_n^{z_n}$），不能处理对数乘积（如二次关系 $(\ln 2)(\ln 3) - (\ln 5)^2 = 0$，其本质是判定三个一次型构成的 $2 \times 2$ 行列式或高次对称式是否为零）；
 2. 对于两个数 $\ln 2, \ln 3$，Baker 定理（或更早的 Gelfond–Schneider 定理）已能推出 $\ln 2 / \ln 3$ 为超越数（因若 $\ln 2 / \ln 3 = \beta \in {\overline{\mathbb{Q}}}$ 则 $\ln 2 - \beta\ln 3 = 0$ 违背 ${\overline{\mathbb{Q}}}$-线性无关）；但对三个数 $\ln 2, \ln 3, \ln 5$，Baker 定理只能排除形如 $\beta_1 \ln 2 + \beta_2 \ln 3 + \beta_3 \ln 5 = \beta_0$（$\beta_j \in {\overline{\mathbb{Q}}}$）的线性关系，完全无法排除二次关系 $(\ln 2)(\ln 3) = (\ln 5)^2$ 或一般高次多项式关系 $P(\ln 2, \ln 3, \ln 5) = 0$（$\deg P \ge 2$）；

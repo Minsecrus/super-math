@@ -4,7 +4,7 @@
 \chapter{Schramm--Loewner 演化（SLE）、高斯自由场（GFF）与 Liouville 量子引力}\label{ch:13}
 
 \begin{intuition}[以共形随机曲线与对数关联随机分布刻画二维临界几何]
-二维格点统计物理模型在临界点处的宏观界面（如临界渗流簇边界、Ising 磁畴壁与均匀生成树 Peano 曲线）在标度极限下普遍呈现\textbf{共形不变性}。复分析中的 Riemann 映射定理（卷三·第~7 章）允许将任意平面单连通区域共形归化至上半平面 $\mathbb{H}$，而随机分析中的布朗运动与 It\^o 微积分（第~3 章）则为动态演化的共形映射提供了唯一的无记忆随机驱动源。将两者合铸，便得到现代二维随机共形几何的三大支柱：
+二维格点统计物理模型在临界点处的宏观界面（如临界渗流簇边界、Ising 磁畴壁与均匀生成树 Peano 曲线）在标度极限下普遍呈现\textbf{共形不变性}。复分析中的 Riemann 映射定理（卷三第~7 章）允许将任意平面单连通区域共形归化至上半平面 $\mathbb{H}$，而随机分析中的布朗运动与 It\^o 微积分（第~3 章）则为动态演化的共形映射提供了唯一的无记忆随机驱动源。将两者合铸，便得到现代二维随机共形几何的三大支柱：
 \begin{enumerate}
   \item \textbf{Schramm--Loewner 演化（$\mathrm{SLE}_\kappa$）}：将二维随机分形曲线的增长转化为一维实轴驱动函数 $W_t = \sqrt{\kappa}B_t$ 控制的确定性微分方程，仅由单个扩散参数 $\kappa > 0$ 分类全部共形不变且具域 Markov 性的随机界面，并精准刻画简单曲线、自交不自穿与空间填充三段相图；
   \item \textbf{二维高斯自由场（GFF）}：在二维空间中，Dirichlet 能量泛函恰为共形不变量，由此导出的 Green 核具有对数奇性 $G_D(x,y) \sim -\ln|x-y|$，迫使该高斯场不再是逐点函数而是负阶 Sobolev 分布；其圆平均过程精确同分布于标准一维布朗运动，而等高线与虚几何流线耦合则将全部 $\mathrm{SLE}_\kappa$ 纳入同一背景场的几何描述；
@@ -97,7 +97,7 @@
 \]
 由一维扩散撞击边界的标度判据（第~3 章）：当且仅当 $\lim_{r\downarrow 0} s(r) > -\infty$ 时，$X_t$ 几乎必然在有限时间内击中 $0$；而 $\lim_{r\downarrow 0} s(r) > -\infty \iff 1 - \frac{4}{\kappa} > 0 \iff \kappa > 4$。因此：(a) 若 $\kappa \le 4$，对任意 $x \in \R \setminus \{0\}$ 均有 $\tau_x = \infty$ a.s.，结合有理点稠密性与域 Markov 性推知曲线永不触碰 $\R \setminus \{0\}$ 且无自交；(b) 若 $\kappa > 4$，每个实轴点 $x$ 均几乎必然在有限时间内被吞没，曲线反复回触实轴并产生自交气泡。进一步考察内点 $z \in \mathbb{H}$ 的幅角演化 $\theta_t \coloneqq \arg(g_t(z) - W_t)$，相应超几何鞅给出 $\Prob(\gamma \text{ 击中 } z)$ 在 $\kappa < 8$ 时为零而在 $\kappa \ge 8$ 时为 $1$，由此区分 $4 < \kappa < 8$ 与空间填充相 $\kappa \ge 8$。
 
-\textbf{第二步（Rohde--Schramm 曲线存在性的逆向耦合导数估计）}：欲证 $\hat{f}_t(iy)$ 在 $y \downarrow 0$ 时一致 Cauchy 收敛（关于 $t \in [0, 1]$），由 Koebe 畸变定理（卷三·第~7 章）只需对导数尾概率建立幂律衰减：对 $\kappa \neq 8$ 及任意 $\delta > 0$，存在 $\varepsilon, C > 0$ 使得
+\textbf{第二步（Rohde--Schramm 曲线存在性的逆向耦合导数估计）}：欲证 $\hat{f}_t(iy)$ 在 $y \downarrow 0$ 时一致 Cauchy 收敛（关于 $t \in [0, 1]$），由 Koebe 畸变定理（卷三第~7 章）只需对导数尾概率建立幂律衰减：对 $\kappa \neq 8$ 及任意 $\delta > 0$，存在 $\varepsilon, C > 0$ 使得
 \begin{equation}\label{eq:ch13-rs-deriv-bound}
   \Prob\Bigl(|\hat{f}_t'(iy)| > y^{-(1-\varepsilon)}\Bigr) \le C\,y^{q - \delta},
   \qquad q \coloneqq \frac{4}{\kappa} + \frac{\kappa}{16} + 1.
@@ -173,7 +173,7 @@ $\mathrm{SLE}_\kappa$ 家族中有两个特殊参数具有极强的几何刚性�
   \midrule
   $2$ & $-2$ & $5/4$ & 环擦随机游走（LERW），均匀生成树主干 \\
   $8/3$ & $0$ & $4/3$ & 自避游走（SAW）猜想极限；$5/8$-共形限制性 \\
-  $3$ & $1/2$ & $11/8$ & 临界 Ising 模型自旋畴壁（卷八·第~12 章） \\
+  $3$ & $1/2$ & $11/8$ & 临界 Ising 模型自旋畴壁（卷八第~12 章） \\
   $4$ & $1$ & $3/2$ & 二维 GFF $\pm\frac{\pi}{2}$ 等高线与调和探索者 \\
   $6$ & $0$ & $7/4$ & 三角格临界渗流界面（第~12 章）；局域性 \\
   $8$ & $-2$ & $2$ & 均匀生成树 Peano 空间填充曲线 \\
@@ -199,7 +199,7 @@ $\mathrm{SLE}_\kappa$ 家族中有两个特殊参数具有极强的几何刚性�
 \begin{equation}\label{eq:ch13-dirichlet-ip}
   (f, g)_\nabla \coloneqq \frac{1}{2\pi}\int_D \nabla f(x) \cdot \nabla g(x)\,\dd x,
 \end{equation}
-其完备化记作 Sobolev 空间 $H_0^1(D)$（卷三·第~15 章）。设 $G_D(x, y)$ 为 $D$ 上满足 $-\Delta_y G_D(x, y) = 2\pi\delta_x(y)$ 与零边界条件 $G_D(x, y)|_{y\in\partial D} = 0$ 的\term{Dirichlet Green 函数}，它可以分解为
+其完备化记作 Sobolev 空间 $H_0^1(D)$（卷三第~15 章）。设 $G_D(x, y)$ 为 $D$ 上满足 $-\Delta_y G_D(x, y) = 2\pi\delta_x(y)$ 与零边界条件 $G_D(x, y)|_{y\in\partial D} = 0$ 的\term{Dirichlet Green 函数}，它可以分解为
 \begin{equation}\label{eq:ch13-green-decomp}
   G_D(x, y) = -\ln|x - y| + \phi_x(y),
 \end{equation}
@@ -220,7 +220,7 @@ $\mathrm{SLE}_\kappa$ 家族中有两个特殊参数具有极强的几何刚性�
 \begin{theorem}[GFF 的负阶 Sobolev 实现、共形不变性与域 Markov 性]\label{thm:ch13-gff-regularity-invariance}
 设 $D \subset \C$ 为有界光滑区域，$h = \sum_{n=1}^\infty X_n f_n$ 为 $D$ 上的零边界 GFF。
 \begin{enumerate}
-  \item \textbf{负阶分布正则性}：对任意 $s > 0$，级数 \eqref{eq:ch13-gff-series} 几乎必然在负阶 Sobolev 空间 $H^{-s}(D)$（从而在分布空间 $\mathcal{D}'(D)$，卷三·第~9 章）中收敛，且其分布与正交基 $(f_n)$ 的选取无关。
+  \item \textbf{负阶分布正则性}：对任意 $s > 0$，级数 \eqref{eq:ch13-gff-series} 几乎必然在负阶 Sobolev 空间 $H^{-s}(D)$（从而在分布空间 $\mathcal{D}'(D)$，卷三第~9 章）中收敛，且其分布与正交基 $(f_n)$ 的选取无关。
   \item \textbf{共形不变性}：若 $\varphi : D \to D'$ 为共形同构，则推前分布 $h \circ \varphi^{-1}$（定义为 $(h \circ \varphi^{-1}, \rho) \coloneqq (h, |\varphi'|^2(\rho \circ \varphi))$）是 $D'$ 上的零边界 GFF。
   \item \textbf{域 Markov 性}（domain Markov property）：对任意开子区域 $U \subset D$，存在唯一分解 $h = h_U + \mathfrak{h}_U$，其中 $h_U$ 是 $U$ 上的零边界 GFF（在 $D \setminus U$ 上为零），$\mathfrak{h}_U$ 在 $U$ 内几乎必然调和且与 $h_U$ 相互独立；直观上 $\mathfrak{h}_U$ 是 $h$ 在 $D \setminus U$ 上取值的调和延拓。
 \end{enumerate}
@@ -231,7 +231,7 @@ $\mathrm{SLE}_\kappa$ 家族中有两个特殊参数具有极强的几何刚性�
 \[
   \E\bigl[\|h_M - h_N\|_{H^{-s}}^2\bigr] = 2\pi \sum_{n=N+1}^M \lambda_n^{-1 - s}.
 \]
-由二维 Weyl 特征值渐近律 $\lambda_n \asymp n$（卷三·第~16 章），级数 $\sum_{n=1}^\infty n^{-1-s}$ 收敛当且仅当 $s > 0$。故 $(h_N)$ 为 $L^2(\Omega; H^{-s}(D))$ 中的 Cauchy 列，结合独立和的 Kolmogorov 三级数定理即得几乎必然收敛。对于任意另一组 $H_0^1(D)$ 标准正交基，配对 $(h, \rho)$ 均为零均值高斯过程且共享相同协方差 $\iint \rho_1 G_D \rho_2$，故分布唯一。
+由二维 Weyl 特征值渐近律 $\lambda_n \asymp n$（卷三第~16 章），级数 $\sum_{n=1}^\infty n^{-1-s}$ 收敛当且仅当 $s > 0$。故 $(h_N)$ 为 $L^2(\Omega; H^{-s}(D))$ 中的 Cauchy 列，结合独立和的 Kolmogorov 三级数定理即得几乎必然收敛。对于任意另一组 $H_0^1(D)$ 标准正交基，配对 $(h, \rho)$ 均为零均值高斯过程且共享相同协方差 $\iint \rho_1 G_D \rho_2$，故分布唯一。
 
 (2) 设 $\varphi : D \to D'$ 共形，对任意 $f, g \in C_c^\infty(D')$，由 Cauchy--Riemann 方程知 Jacobi 行列式满足 $|\det D\varphi| = |\varphi'|^2$ 且 $\nabla(f \circ \varphi) \cdot \nabla(g \circ \varphi) = |\varphi'|^2\bigl((\nabla f \cdot \nabla g)\circ \varphi\bigr)$。变量替换 $x' = \varphi(x)$ 时，两处的 $|\varphi'|^2$ 恰好在 $d = 2$ 维精确相消：
 \[
@@ -244,7 +244,7 @@ $\mathrm{SLE}_\kappa$ 家族中有两个特殊参数具有极强的几何刚性�
 (3) 将 $H_0^1(U)$ 通过零延拓视为 $H_0^1(D)$ 的闭子空间，记其 $\nabla$-正交补为 $\mathrm{Harm}(U)$。对任意 $u \in H_0^1(D)$，$u \in \mathrm{Harm}(U)$ 当且仅当对所有 $\psi \in C_c^\infty(U)$ 均有 $0 = (u, \psi)_\nabla = -\frac{1}{2\pi}\int_U u\Delta\psi\,\dd x$，由 Weyl 椭圆正则性引理等价于 $u$ 在 $U$ 内光滑调和。选取 $H_0^1(U)$ 与 $\mathrm{Harm}(U)$ 各自的标准正交基 $(u_k)$ 与 $(v_j)$ 合并为 $H_0^1(D)$ 的标准正交基，相应独立标准正态系数 $(X_k)$ 与 $(Y_j)$ 立即给出正交独立分解 $h = \sum_k X_k u_k + \sum_j Y_j v_j \eqqcolon h_U + \mathfrak{h}_U$。由于调和函数在紧子集上 $C^\infty$ 范数受负阶 Sobolev 范数控制，$\mathfrak{h}_U$ 在 $U$ 内几乎必然为经典调和函数。
 \end{proof}
 
-虽然二维 GFF 不能逐点取值，但其沿圆周的均匀平均却是一个光滑良定的随机过程，且蕴含极简的布朗结构。
+虽然二维 GFF 不能逐点取值，但其沿圆周的均匀平均是一个光滑良定的随机过程，且蕴含极简的布朗结构。
 
 \begin{proposition}[圆平均过程是标准一维布朗运动]\label{prop:ch13-circle-average}\idxtarget{idx:ch13-circle-average}
 设 $h$ 为 $D$ 上的零边界 GFF。对任意 $z \in D$ 及 $0 < \varepsilon < \dist(z, \partial D)$，记 $\rho_{z, \varepsilon}$ 为圆周 $\partial B(z, \varepsilon)$ 上的均匀概率测度，定义\term{圆平均} $h_\varepsilon(z) \coloneqq (h, \rho_{z, \varepsilon})$。则存在 $(z, \varepsilon) \mapsto h_\varepsilon(z)$ 的联合 $\eta$-H\"older 连续修正（对任意 $\eta < 1/2$），且对固定 $z \in D$ 与任意 $0 < \varepsilon_2 \le \varepsilon_1 < \dist(z, \partial D)$，精确成立
@@ -476,7 +476,7 @@ LQG 不仅是分析构造的随机测度，它更与离散随机平面地图的�
 \end{pitfall}
 
 % ============================================================================
-\section{数值镜像：逆狭缝 \texorpdfstring{$\mathrm{SLE}_\kappa$}{SLE-kappa}、FFT 高斯自由场与 GMC}\label{sec:ch13-code-mirror}
+\section{数值实验：逆狭缝 \texorpdfstring{$\mathrm{SLE}_\kappa$}{SLE-kappa}、FFT 高斯自由场与 GMC}\label{sec:ch13-code-mirror}
 % ============================================================================
 
 本节以自包含 Python（NumPy 与 SciPy 快速正弦变换，固定随机种子）完成两部分二维临界几何数值验证：
@@ -610,9 +610,9 @@ GMC g=1.5: rooted=1.439 (th=1.500) dim=1.034 (th=0.875)
 \begin{masterbox}[多维视角与跨卷贯通：共形几何、随机分析与统计场论]
 本章构建的二维临界随机几何体系贯穿复分析、概率论与数学物理多个分支：
 \begin{enumerate}
-  \item \textbf{复分析与泛函分布接口}：Loewner 链与 Koebe 畸变定理直接建立在卷三·第~7 章全纯映射与调和位势之上；二维 GFF 的负阶 Sobolev 实现与 Weyl 谱渐近则衔接卷三·第~9 章广义函数与卷三·第~15--16 章 Sobolev 空间及椭圆算子理论。
+  \item \textbf{复分析与泛函分布接口}：Loewner 链与 Koebe 畸变定理直接建立在卷三第~7 章全纯映射与调和位势之上；二维 GFF 的负阶 Sobolev 实现与 Weyl 谱渐近则衔接卷三第~9 章广义函数与卷三第~15--16 章 Sobolev 空间及椭圆算子理论。
   \item \textbf{本卷随机分析与临界相变闭环}：$\mathrm{SLE}_\kappa$ 相图、局域性与限制性全部依托第~3 章 It\^o 公式与 Bessel 扩散；$\mathrm{SLE}_6$ 局域性与 KPZ 渗流指数承接第~12 章 Smirnov Cardy 公式与 FK 随机簇模型；而对数关联场与随机几何思想将进一步延伸至第~14 章 KPZ 普适类与自旋玻璃理论。
-  \item \textbf{数学物理场论与共形对称接口}：$\mathrm{SLE}_\kappa$ 中心荷 $c(\kappa) = \frac{(3\kappa-8)(6-\kappa)}{2\kappa}$ 与 LQG 背景荷 $Q = \frac{2}{\gamma} + \frac{\gamma}{2}$ 是卷八·第~15 章二维共形场论（CFT）Virasoro 代数表示的概率论实现，GMC 的指数重整化则与卷八·第~12、14 章 Ising/Potts 重正化群及二维构造量子场论（$\phi^4_2$ / 正弦-Gordon 模型）遥相呼应。
+  \item \textbf{数学物理场论与共形对称接口}：$\mathrm{SLE}_\kappa$ 中心荷 $c(\kappa) = \frac{(3\kappa-8)(6-\kappa)}{2\kappa}$ 与 LQG 背景荷 $Q = \frac{2}{\gamma} + \frac{\gamma}{2}$ 是卷八第~15 章二维共形场论（CFT）Virasoro 代数表示的概率论实现，GMC 的指数重整化则与卷八第~12、14 章 Ising/Potts 重正化群及二维构造量子场论（$\phi^4_2$ / 正弦-Gordon 模型）遥相呼应。
 \end{enumerate}
 \end{masterbox}
 

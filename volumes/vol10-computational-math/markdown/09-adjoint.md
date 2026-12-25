@@ -18,7 +18,7 @@ $$
   \qquad u = 0 \quad \text{于 }\partial\Omega, \tag{9.1}
 $$
 
-其中扩散系数满足一致椭圆条件 $0 < \kappa_{\min} \le \kappa(x) \le \kappa_{\max} < \infty$，右端源项 $f\in L^2(\Omega)$。传统强解要求 $u\in C^2(\Omega)$，在拐角奇性或间断系数下往往不存在；将方程乘以光滑测试函数 $v\in C_c^\infty(\Omega)$ 并应用 Green 分部积分公式，即可把二阶导数均摊给试探函数与测试函数，从而将问题自然延拓至卷三·第 15 章建立的 Sobolev 空间 $V \coloneqq H_0^1(\Omega)$。
+其中扩散系数满足一致椭圆条件 $0 < \kappa_{\min} \le \kappa(x) \le \kappa_{\max} < \infty$，右端源项 $f\in L^2(\Omega)$。传统强解要求 $u\in C^2(\Omega)$，在拐角奇性或间断系数下往往不存在；将方程乘以光滑测试函数 $v\in C_c^\infty(\Omega)$ 并应用 Green 分部积分公式，即可把二阶导数均摊给试探函数与测试函数，从而将问题自然延拓至卷三第 15 章建立的 Sobolev 空间 $V \coloneqq H_0^1(\Omega)$。
 
 > [!NOTE] 定义 9.1（变分弱形式与 P1 有限元刚度/质量矩阵）
 > 定义双线性形式 $a: V\times V \to {\mathbb{R}}$ 与连续线性泛函 $\ell: V\to{\mathbb{R}}$ 分别为
@@ -48,7 +48,7 @@ $$
 >
 >   分别称为全局**刚度矩阵**、**质量矩阵**（在含时演化与 $L^2$ 投影中扮演核心角色）与载荷向量。
 
-由于双线性形式 $a$ 在实 Hilbert 空间 $V$ 上满足有界性 $|a(w,v)| \le M\|w\|_V\|v\|_V$ 与强制性 $a(v,v)\ge\alpha\|v\|_V^2$（$\alpha>0$，对 (9.1) 由 Poincaré 不等式直接成立），卷三·第 16 章的 Lax–Milgram 定理保证连续解 $u\in V$ 与离散解 $u_h\in V_h$ 均存在唯一。有限元误差分析的第一块基石是下面的拟最优逼近引理。
+由于双线性形式 $a$ 在实 Hilbert 空间 $V$ 上满足有界性 $|a(w,v)| \le M\|w\|_V\|v\|_V$ 与强制性 $a(v,v)\ge\alpha\|v\|_V^2$（$\alpha>0$，对 (9.1) 由 Poincaré 不等式直接成立），卷三第 16 章的 Lax–Milgram 定理保证连续解 $u\in V$ 与离散解 $u_h\in V_h$ 均存在唯一。有限元误差分析的第一块基石是下面的拟最优逼近引理。
 
 > [!IMPORTANT] 引理 9.2（Galerkin 正交性与 Céa 引理）
 > 设 $a: V\times V\to{\mathbb{R}}$ 满足连续性 $|a(w,v)|\le M\|w\|_V\|v\|_V$ 与强制性 $a(v,v)\ge\alpha\|v\|_V^2$（$\alpha>0$），$V_h \subseteq V$ 为任意闭（相容）子空间。记 $u\in V$ 与 $u_h\in V_h$ 分别为连续与离散弱解，则：
@@ -304,14 +304,14 @@ LBB 条件直接解释了有限元单元配对的成败与**体积锁死**（vol
 - 在 Stokes 方程中，若取同阶连续 $\mathbb{P}_1$–$\mathbb{P}_1$ 配对，压强空间过强导致存在非零棋盘格寄生压强模态满足 $b(v_h, q_h)=0$（$\beta_0=0$ 破坏 LBB）；若取 $\mathbb{P}_1$–$\mathbb{P}_0$（连续线性速度配分片常数压强），离散无散约束过多以致在典型网格上迫使 $K_h = \{0\}$，出现**体积锁死**（解退化为零）。经典 **Taylor–Hood 元（$\mathbb{P}_2$–$\mathbb{P}_1$）**将速度多项式提高一阶，严格满足一致 LBB 稳定并达最优 $O(h^2)$ 收敛；
 - 在混合 Poisson / Darcy 方程中，**Raviart–Thomas 元（$\mathrm{RT}_k$）**在每个单纯形 $K$ 上取 $\mathrm{RT}_k(K) \coloneqq [\mathbb{P}_k(K)]^d + x\,\mathbb{P}_k(K)$ 且仅强制跨单元面的法向分量 $\sigma\cdot n$ 连续，与间断压强 $\mathbb{P}_k^{\mathrm{disc}}$ 配对严格满足 LBB 条件，并在每个单元上精确保持局部质量守恒 $\int_K \operatorname{div}\sigma_h\,\mathrm{d} x = \int_K f\,\mathrm{d} x$。
 
-从更深层的几何拓扑视角看，Lagrange 节点元、Nédélec 边元、Raviart–Thomas 面元与分片常数元并非孤立发明，而是构成与卷五·第 3 章 de Rham 上同调及卷五·第 20 章离散外微积分（DEC）遥相呼应的完整代数链复形——这就是现代**有限元外微积分**（Finite Element Exterior Calculus，FEEC）。
+从更深层的几何拓扑视角看，Lagrange 节点元、Nédélec 边元、Raviart–Thomas 面元与分片常数元并非孤立发明，而是构成与卷五第 3 章 de Rham 上同调及卷五第 20 章离散外微积分（DEC）遥相呼应的完整代数链复形——这就是现代**有限元外微积分**（Finite Element Exterior Calculus，FEEC）。
 
 > [!IMPORTANT] 命题 9.10（有限元外微积分（FEEC）与交换离散 de Rham 子复形）
 > 在三维有界 Lipschitz 区域 $\Omega\subset{\mathbb{R}}^3$ 上，微分算子 $\nabla,\ \operatorname{curl},\ \operatorname{div}$ 构成连续 $L^2$ **de Rham 复形**（首行），对应 $0,1,2,3$-次微分形式空间；FEEC 构造协调有限元子空间族 $V_h^0\subset H^1(\Omega)$、$V_h^1\subset H(\operatorname{curl};\Omega)$、$V_h^2\subset H(\operatorname{div};\Omega)$、$V_h^3\subset L^2(\Omega)$ 及有界交换投影算子 $\pi_h^k$，形成如下严格交换的子复形图：
 >
 > ![矢量示意图](./figures/tikz-b1224ed99f.svg)
 >
-> 在四面体剖分上的最低阶典范实现为：$V_h^0 = \mathbb{P}_1$（Lagrange 节点元，$0$-形式）、$V_h^1 = \mathrm{ND}_0$（**Nédélec 切向连续边元**，$1$-形式）、$V_h^2 = \mathrm{RT}_0$（**Raviart–Thomas 法向连续面元**，$2$-形式）与 $V_h^3 = \mathbb{P}_0^{\mathrm{disc}}$（单元常数体积密度，$3$-形式）。该交换子复形结构带来两项核心性质：(1) 记连续复形为 $(V^\bullet,\mathrm{d})$、离散子复形为 $(V_h^\bullet,\mathrm{d})$，则离散复形满足 $\operatorname{im}(\nabla|_{V_h^0})\subseteq\ker(\operatorname{curl}|_{V_h^1})$ 等正合包含关系，且投影恒等式 $\pi_h^\bullet\circ\iota^\bullet = \mathrm{id}_{V_h^\bullet}$ 蕴含诱导上同调映射 $\iota_*:H^k(V_h^\bullet)\to H^k(V^\bullet)$ 单射、$(\pi_h)_*$ 满射，从而 $\dim H^k(V_h^\bullet)\le b_k$ 绝不滋生伪上同调模态；若 $\pi_h^k$ 进一步对一切非零连续调和形式 $q\in\mathfrak{H}^k \coloneqq \ker(\mathrm{d}^k)\cap\operatorname{im}(\mathrm{d}^{k-1})^\perp$ 满足逼近条件 $\|(I-\pi_h^k)q\|_{L^2} < \|q\|_{L^2}$，特别地对任意协调四面体剖分 $\mathcal{T}_h$ 上与单纯形上链复形同构的上述最低阶 Whitney 复形 $\mathbb{P}_1$–$\mathrm{ND}_0$–$\mathrm{RT}_0$–$\mathbb{P}_0^{\mathrm{disc}}$，则 $(\pi_h)_*:H^k(V^\bullet)\to H^k(V_h^\bullet)$ 为同构，离散上同调精确复现区域的全部拓扑 Betti 数 $b_k$（卷五·第 20 章 DEC 的高阶有限元对应）；(2) 离散 Hodge–Laplace 混合问题与电磁 Maxwell 方程自动满足一致 LBB 稳定，从根本上杜绝标准节点元离散 Maxwell 特征值问题时出现的**伪特征模态**（spurious modes）。
+> 在四面体剖分上的最低阶典范实现为：$V_h^0 = \mathbb{P}_1$（Lagrange 节点元，$0$-形式）、$V_h^1 = \mathrm{ND}_0$（**Nédélec 切向连续边元**，$1$-形式）、$V_h^2 = \mathrm{RT}_0$（**Raviart–Thomas 法向连续面元**，$2$-形式）与 $V_h^3 = \mathbb{P}_0^{\mathrm{disc}}$（单元常数体积密度，$3$-形式）。该交换子复形结构带来两项核心性质：(1) 记连续复形为 $(V^\bullet,\mathrm{d})$、离散子复形为 $(V_h^\bullet,\mathrm{d})$，则离散复形满足 $\operatorname{im}(\nabla|_{V_h^0})\subseteq\ker(\operatorname{curl}|_{V_h^1})$ 等正合包含关系，且投影恒等式 $\pi_h^\bullet\circ\iota^\bullet = \mathrm{id}_{V_h^\bullet}$ 蕴含诱导上同调映射 $\iota_*:H^k(V_h^\bullet)\to H^k(V^\bullet)$ 单射、$(\pi_h)_*$ 满射，从而 $\dim H^k(V_h^\bullet)\le b_k$ 绝不滋生伪上同调模态；若 $\pi_h^k$ 进一步对一切非零连续调和形式 $q\in\mathfrak{H}^k \coloneqq \ker(\mathrm{d}^k)\cap\operatorname{im}(\mathrm{d}^{k-1})^\perp$ 满足逼近条件 $\|(I-\pi_h^k)q\|_{L^2} < \|q\|_{L^2}$，特别地对任意协调四面体剖分 $\mathcal{T}_h$ 上与单纯形上链复形同构的上述最低阶 Whitney 复形 $\mathbb{P}_1$–$\mathrm{ND}_0$–$\mathrm{RT}_0$–$\mathbb{P}_0^{\mathrm{disc}}$，则 $(\pi_h)_*:H^k(V^\bullet)\to H^k(V_h^\bullet)$ 为同构，离散上同调精确复现区域的全部拓扑 Betti 数 $b_k$（卷五第 20 章 DEC 的高阶有限元对应）；(2) 离散 Hodge–Laplace 混合问题与电磁 Maxwell 方程自动满足一致 LBB 稳定，从根本上杜绝标准节点元离散 Maxwell 特征值问题时出现的**伪特征模态**（spurious modes）。
 
 **证明.** (1) 记连续复形嵌入映射为 $\iota^k: V_h^k\hookrightarrow V^k$。因 $\pi_h^k$ 为投射到 $V_h^k$ 的交换投影，有 $\pi_h^k\circ\iota^k = \mathrm{id}_{V_h^k}$ 与 $\mathrm{d}^k\pi_h^k = \pi_h^{k+1}\mathrm{d}^k$，故 $\pi_h^\bullet$ 与 $\iota^\bullet$ 均为链映射，诱导上同调映射满足 $(\pi_h)_*\circ\iota_* = \mathrm{id}_{H^k(V_h^\bullet)}$。由此立知 $\iota_*: H^k(V_h^\bullet)\to H^k(V^\bullet)$ 单射且 $(\pi_h)_*$ 满射，故 $\dim H^k(V_h^\bullet)\le \dim H^k(V^\bullet) = b_k$。若进一步对所有非零调和形式 $q\in\mathfrak{H}^k$ 满足 $\|(I-\pi_h^k)q\|_{L^2} < \|q\|_{L^2}$，设上同调类 $[q]\in\ker(\pi_h)_*$，即存在 $v_h\in V_h^{k-1}\subset V^{k-1}$ 使 $\pi_h^k q = \mathrm{d}^{k-1} v_h$。由于 $q\in\operatorname{im}(\mathrm{d}^{k-1})^\perp$，必有 $\pi_h^k q\perp q$，按 $L^2$ 勾股定理得 $\|q - \pi_h^k q\|_{L^2}^2 = \|q\|_{L^2}^2 + \|\pi_h^k q\|_{L^2}^2 \ge \|q\|_{L^2}^2$，迫使 $q=0$。于是 $(\pi_h)_*$ 既满射又单射，构成上同调同构 $H^k(V_h^\bullet)\cong H^k(V^\bullet)$，从而精确复现全部 Betti 数 $b_k$。对最低阶 Whitney 有限元复形，Whitney 形式映射直接给出与剖分 $\mathcal{T}_h$ 上单纯形上链复形的链同构，因而在任意剖分尺度下均复现 $b_k$。
 
@@ -606,7 +606,7 @@ $$
 | 全局谱方法 | 解析解 $O(e^{-\rho N})$ | 光滑简单几何极高精度；遇奇性或间断收敛退化 |
 | DTO 伴随法 | $O(1)$ PDE 求解 | 离散目标精确梯度，保障拟 Newton 收敛；非线性需存轨/检查点 |
 
-## 9.4 数值镜像：2D P1 有限元收敛阶与热方程初值反演伴随法
+## 9.4 数值实验：2D P1 有限元收敛阶与热方程初值反演伴随法
 
 本节用纯 Python（NumPy / SciPy，零外部重依赖）构造两项端到端数值验证（在大型工程仿真中，高阶有限元自动代码生成与自动伴随常由 `FEniCS`、`Firedrake` 等平台完成）：
 
@@ -774,7 +774,7 @@ Inv err: unreg=1.97e+10 Tikh=0.0063
 > [!NOTE] 多维视角与跨卷贯通：变分投影、Lagrange 对偶与广义伴随
 > 本章以变分原理为枢纽，将偏微分方程计算与全书多卷脉络融为一体：
 >
-> 1. **分析与几何接口**：弱形式与 Lax–Milgram/Céa 框架扎根于卷三·第 12、15、16 章的 Riesz 表示定理、分布导数与 Sobolev 椭圆弱解理论；重心坐标上的局部刚度装配（著名的余切公式）与卷五·第 20 章离散外微分及黎曼流形上的能量离散一脉相承。
+> 1. **分析与几何接口**：弱形式与 Lax–Milgram/Céa 框架扎根于卷三第 12、15、16 章的 Riesz 表示定理、分布导数与 Sobolev 椭圆弱解理论；重心坐标上的局部刚度装配（著名的余切公式）与卷五第 20 章离散外微分及黎曼流形上的能量离散一脉相承。
 > 2. **第 1–3 章与第 8 章接口**：有限元装配出的大规模对称正定稀疏系统依赖第 3 章的共轭梯度法与多重网格求解；DG 通过界面数值通量把第 8 章的双曲守恒律与高阶有限元统一；而伴随状态法则是第 1 章反向模式 AD 与隐式层求导在无穷维 PDE 约束上的直接推广。
 > 3. **后续随机与优化接口**：定理 9.16 揭示的 Tikhonov 正则化与高斯后验众数等价性，将在第 10 章的高斯过程代理与数据同化中进一步从点估计推广至完整后验不确定性量化。
 

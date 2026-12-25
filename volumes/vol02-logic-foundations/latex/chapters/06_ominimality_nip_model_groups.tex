@@ -38,7 +38,7 @@
   $n=1$ 时直接由 $o$-极小性定义（及定理~\ref{thm:ch6-mono} 对函数细分）即得。假设对 $n$ 维成立。对 $M^{n+1}$ 上任意可定义集 $A_1,\dots,A_m$，固定参数 $\vec{x}\in M^n$ 时，纤维 $(A_j)_{\vec{x}}\subseteq M$ 必为有限个点与开区间之并。利用\term{一致有界有限性}（纤维端点总个数存在不依赖 $\vec{x}$ 的统一上界 $N$；这是 $o$-极小性的非平凡推论，须与本定理同时归纳证出），按纤维端点个数及各端点所属的 $A_j$ 归属关系将投影底空间 $M^n$ 划分为有限个可定义集合，并对每份纤维按序抽取第 $k$ 个端点定义出函数 $f_k(\vec{x})$。对底空间 $M^n$ 上的这些划分集与端点函数 $f_k$ 调用 $n$ 维归纳假设（确保各 $f_k$ 在底胞腔 $C$ 上连续且两两不交或重合），随即将底胞腔 $C$ 提升为图像胞腔 $\Gamma(f_k|_C)$ 与开带胞腔 $(f_k|_C, f_{k+1}|_C)$，即完成 $M^{n+1}$ 胞腔分解。
 \end{proof}
 
-胞腔分解赋予每个非空可定义集 $X\subseteq M^n$ 良定义的\term{维数} $\dim X \coloneqq \max\{\dim C : C\in\mathcal{D},\; C\subseteq X\}$（与分解选取无关，且满足 $\dim(X\cup Y)=\max(\dim X,\dim Y)$、边界降维 $\dim(\overline{X}\setminus X)<\dim X$），以及\term{$o$-极小 Euler 示性数} $\chi(X)\coloneqq\sum_{C\in\mathcal{D}, C\subseteq X} (-1)^{\dim C}$（可加，且在可定义双射下不变，呼应卷五·第~10 章）。
+胞腔分解赋予每个非空可定义集 $X\subseteq M^n$ 良定义的\term{维数} $\dim X \coloneqq \max\{\dim C : C\in\mathcal{D},\; C\subseteq X\}$（与分解选取无关，且满足 $\dim(X\cup Y)=\max(\dim X,\dim Y)$、边界降维 $\dim(\overline{X}\setminus X)<\dim X$），以及\term{$o$-极小 Euler 示性数} $\chi(X)\coloneqq\sum_{C\in\mathcal{D}, C\subseteq X} (-1)^{\dim C}$（可加，且在可定义双射下不变，呼应卷五第~10 章）。
 
 \subsection{Wilkie 定理与 Pila--Wilkie 丢番图计数}
 
@@ -62,7 +62,7 @@
 \]
 则称 $\varphi$ 具有\term{独立性质}（Independence Property, IP）。若没有任何一阶公式具 IP，则称完备理论 $T$ 为 \term{NIP 理论}（Not the Independence Property）。
 
-将 $\varphi(\vec{x},\vec{b})$ 定义的集合族 $\mathcal{F}_\varphi\coloneqq\{\varphi(\mathbb{M}^x,\vec{b}) : \vec{b}\in\mathbb{M}^y\}$ 与统计学习理论（卷七·第~6 章）对接：若集族 $\mathcal{F}$ 在某 $d$-元有限集 $A$ 上能诱导全部 $2^d$ 个子集（称\term{打碎}, shatter $A$），而不能打碎任何 $(d+1)$-元集，则称 $\mathcal{F}$ 的 \term{VC 维}（Vapnik--Chervonenkis dimension）为 $d$。由一阶紧致性定理立得：
+将 $\varphi(\vec{x},\vec{b})$ 定义的集合族 $\mathcal{F}_\varphi\coloneqq\{\varphi(\mathbb{M}^x,\vec{b}) : \vec{b}\in\mathbb{M}^y\}$ 与统计学习理论（卷七第~6 章）对接：若集族 $\mathcal{F}$ 在某 $d$-元有限集 $A$ 上能诱导全部 $2^d$ 个子集（称\term{打碎}, shatter $A$），而不能打碎任何 $(d+1)$-元集，则称 $\mathcal{F}$ 的 \term{VC 维}（Vapnik--Chervonenkis dimension）为 $d$。由一阶紧致性定理立得：
 \[
   \varphi(\vec{x},\vec{y}) \text{ 为 NIP 公式} \iff \mathrm{VC}(\mathcal{F}_\varphi) < \infty.
 \]
@@ -96,7 +96,7 @@ NIP 理论涵盖数学中最活跃的几大核心结构族：
 \begin{itemize}[leftmargin=1.6em]
   \item \textbf{所有稳定理论}（因若 $\varphi$ 有 IP 则易从二分打碎子集中抽出序性质 OP）；
   \item \textbf{所有 $o$-极小理论}（例如 $\mathrm{DLO}$、$\mathrm{RCF}$、$\R_{\exp}$；如一维区间族的 VC 维为 $2$）；
-  \item \textbf{代数闭赋值域 $\mathrm{ACVF}$} 与 \textbf{$p$-进域 $\Q_p$}：Macintyre 证明 $\Q_p$ 在添入全部 $n$ 次幂谓词 $P_n(x)\coloneqq\exists y\,(y^n=x)$ 后具备有效量词消去，且为 NIP 理论（衔接卷六·第~1 章）。
+  \item \textbf{代数闭赋值域 $\mathrm{ACVF}$} 与 \textbf{$p$-进域 $\Q_p$}：Macintyre 证明 $\Q_p$ 在添入全部 $n$ 次幂谓词 $P_n(x)\coloneqq\exists y\,(y^n=x)$ 后具备有效量词消去，且为 NIP 理论（衔接卷六第~1 章）。
 \end{itemize}
 此外，Shelah 的\term{外部可定义集定理}指出：在任意 NIP 理论的模型 $\mathcal{M}$ 中，若把来自怪物模型 $\mathbb{M}\succeq\mathcal{M}$ 的所有外部参数迹集 $\varphi(\mathcal{M},\vec{b})$（$\vec{b}\in\mathbb{M}$）作为新谓词添入 $\mathcal{M}$，所得扩张结构 $\mathcal{M}^{\mathrm{ext}}$ 仍然具有量词消去并保持 NIP（在 $\mathrm{DLO}$ 中恰相当于给 $\Q$ 补齐全部无理数 Dedekind 切分）。
 
@@ -112,7 +112,7 @@ NIP 理论涵盖数学中最活跃的几大核心结构族：
   设 $G$ 为稳定理论中的可定义群，$\{H_{\vec{b}} = \varphi(G,\vec{b})\}$ 为一族一致可定义子群。则：
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
     \item \textbf{Baldwin--Saxl 性质}：存在统一正整数 $n$，使得任意有限交 $\bigcap_{i=1}^m H_{\vec{b}_i}$ 均等于其中\textbf{至多 $n$ 个}子群的交。
-    \item \textbf{可定义子群降链条件（DCC）}：若 $T$ 是 $\omega$-稳定的，则不存在无限严格递降的可定义子群链 $G > H_1 > H_2 > \cdots$（对应代数群 Zariski 闭集的 Noether 性，回调卷四·第~15 章）。超稳定时只能排除每步指数都无限的递降链：$(\Z,+)$ 超稳定，却有 $\Z>2\Z>4\Z>\cdots$。
+    \item \textbf{可定义子群降链条件（DCC）}：若 $T$ 是 $\omega$-稳定的，则不存在无限严格递降的可定义子群链 $G > H_1 > H_2 > \cdots$（对应代数群 Zariski 闭集的 Noether 性，回调卷四第~15 章）。超稳定时只能排除每步指数都无限的递降链：$(\Z,+)$ 超稳定，却有 $\Z>2\Z>4\Z>\cdots$。
     \item \textbf{连通分支 $G^0$ 与泛型（Generic Types）}：在稳定群中，所有有限指数可定义子群之交 $G^0$ 为正规子群（在 $\omega$-稳定中自身即最小有限指数可定义子群）。称型 $p\in S_G(A)$ 为\term{左泛型}，若对一切 $\varphi(x)\in p$，有限个左平移 $g_1\varphi(G)\cup\dots\cup g_m\varphi(G)$ 即可覆盖全群 $G$。泛型必存在、左右重合，且恰好对应 $G/G^0$ 的各陪集（故 $G = G^0 \iff$ 全局泛型唯一）。
   \end{enumerate}
 \end{theorem}
@@ -121,7 +121,7 @@ NIP 理论涵盖数学中最活跃的几大核心结构族：
 
 \subsection{微分闭域 \texorpdfstring{$\mathrm{DCF}_0$}{DCF0} 与 Mordell--Lang 桥梁}
 
-在特征 $0$ 域上添加满足 Leibniz 法则的导子 $\partial$ 并取模型完备化，得到\term{微分闭域} $\mathrm{DCF}_0$（$\omega$-稳定且具量词消去，含诸如 $\partial x = x$ 等微分方程的解）。在 $\mathrm{DCF}_0$ 中，常域 $\mathcal{C}=\{x : \partial x=0\}$ 是内嵌的 $\mathrm{ACF}_0$；而像\term{Manin 核}（不能下降到常域的单阿贝尔簇 $A$ 之最小 Zariski 稠密可定义子群）这类对象属于\emph{局部模的}（非域型）强极小群（Hrushovski--Sokolovi\'c 分类）。正是借助 $\mathrm{DCF}_0$ 中微分代数群的 Zilber 不可分解性与局部模三分法（Hrushovski 二分定理），Hrushovski（1996）给出了函数域上 \term{Mordell--Lang 猜想}的模型论证明（回调卷六·第~14 章：阿贝尔簇子簇与有限秩子群的交集必为有限个陪集并）。
+在特征 $0$ 域上添加满足 Leibniz 法则的导子 $\partial$ 并取模型完备化，得到\term{微分闭域} $\mathrm{DCF}_0$（$\omega$-稳定且具量词消去，含诸如 $\partial x = x$ 等微分方程的解）。在 $\mathrm{DCF}_0$ 中，常域 $\mathcal{C}=\{x : \partial x=0\}$ 是内嵌的 $\mathrm{ACF}_0$；而像\term{Manin 核}（不能下降到常域的单阿贝尔簇 $A$ 之最小 Zariski 稠密可定义子群）这类对象属于\emph{局部模的}（非域型）强极小群（Hrushovski--Sokolovi\'c 分类）。正是借助 $\mathrm{DCF}_0$ 中微分代数群的 Zilber 不可分解性与局部模三分法（Hrushovski 二分定理），Hrushovski（1996）给出了函数域上 \term{Mordell--Lang 猜想}的模型论证明（回调卷六第~14 章：阿贝尔簇子簇与有限秩子群的交集必为有限个陪集并）。
 
 \begin{pitfall}[$o$-极小性与 NIP 中的两处易混淆点]
   (1) \textbf{将 $\R_{\exp}$ 与 $\R_{\sin}$ 混淆}：虽然 $(\R,+,\cdot,<,\exp)$ 是 $o$-极小的，但添入全局正弦函数 $\sin$ 会立即破坏 $o$-极小性——因为 $\sin(x)=0$ 定义出离散无限集 $\pi\Z$，由此可编码整个算术 $(\N,+,\cdot)$ 并遭遇 G\"odel 不完备性。只能添入受限在紧集 $[-\pi,\pi]$ 上的限制三角函数（构成 $\R_{\mathrm{an}}$）。
@@ -129,7 +129,7 @@ NIP 理论涵盖数学中最活跃的几大核心结构族：
 \end{pitfall}
 
 % ----------------------------------------------------------------------------
-\section{代码镜像：简化 CAD 胞腔分解与 VC 维精确计算}\label{sec:ch6-code}
+\section{代码：简化 CAD 胞腔分解与 VC 维精确计算}\label{sec:ch6-code}
 % ----------------------------------------------------------------------------
 
 \begin{codemirror}[Python：二维半代数集胞腔分解（Euler 示性数）与 VC 维/Sauer--Shelah 检验]

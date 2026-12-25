@@ -150,7 +150,7 @@ $$
 > 2. **Hales–Jewett 定理**：在字母表 $[t]=\{1,\dots,t\}$ 的 $N$-维立方体 $[t]^N$ 中，一条**组合直线**（combinatorial line）由非空通配符坐标集 $W\subseteq[N]$ 与固定坐标值 $a_i\in[t]$（$i\notin W$）决定，由点列 $\{x^{(c)}\}_{c=1}^t$ 组成，其中 $x^{(c)}_i=c$（$i\in W$）且 $x^{(c)}_i=a_i$（$i\notin W$）。对任意 $t,r\ge 1$，存在常数 $\mathrm{HJ}(t,r)$，使得只要 $N\ge\mathrm{HJ}(t,r)$，对 $[t]^N$ 的任意 $r$-染色都包含一条同色组合直线。
 > 3. **van der Waerden 定理**：对任意 $k,r\ge 1$，存在常数 $W(k,r)$，使得对整数区间 $\{1,2,\dots,W(k,r)\}$ 的任意 $r$-染色都包含长为 $k$ 的非平凡同色等差数列。
 
-**证明.** (1) 仅证 $k=2$（一般 $k$ 可按 $k$ 归纳）。设 $c:\binom{{\mathbb{N}}}{2}\to[r]$ 为 $r$-染色。令 $S_0\coloneqq{\mathbb{N}}$；递归第 $m\ge 1$ 步，取 $v_m\coloneqq\min S_{m-1}$。将剩余无穷集 $S_{m-1}\setminus\{v_m\}$ 按边 $\{v_m,u\}$ 的颜色划分为 $r$ 类，由无穷鸽笼原理必存在某颜色 $c_m\in[r]$ 与无穷子集 $S_m\subseteq S_{m-1}\setminus\{v_m\}$，使得对一切 $u\in S_m$ 均有 $c(\{v_m,u\})=c_m$。对无穷颜色序列 $(c_1,c_2,\dots)\in[r]^{\mathbb{N}}$ 再用无穷鸽笼原理，存在某色 $c^*$ 与严格递增指标列 $m_1<m_2<\dots$ 使 $c_{m_j}=c^*$。因 $j<\ell$ 时 $v_{m_\ell}\in S_{m_j}$，故 $c(\{v_{m_j},v_{m_\ell}\})=c_{m_j}=c^*$，无穷子集 $M\coloneqq\{v_{m_1},v_{m_2},\dots\}$ 即为同色团。（由卷二·第 1 章紧致性或 König 无穷引理，无穷 Ramsey 定理亦直接推出任意多色超图有限 Ramsey 数的存在性。）
+**证明.** (1) 仅证 $k=2$（一般 $k$ 可按 $k$ 归纳）。设 $c:\binom{{\mathbb{N}}}{2}\to[r]$ 为 $r$-染色。令 $S_0\coloneqq{\mathbb{N}}$；递归第 $m\ge 1$ 步，取 $v_m\coloneqq\min S_{m-1}$。将剩余无穷集 $S_{m-1}\setminus\{v_m\}$ 按边 $\{v_m,u\}$ 的颜色划分为 $r$ 类，由无穷鸽笼原理必存在某颜色 $c_m\in[r]$ 与无穷子集 $S_m\subseteq S_{m-1}\setminus\{v_m\}$，使得对一切 $u\in S_m$ 均有 $c(\{v_m,u\})=c_m$。对无穷颜色序列 $(c_1,c_2,\dots)\in[r]^{\mathbb{N}}$ 再用无穷鸽笼原理，存在某色 $c^*$ 与严格递增指标列 $m_1<m_2<\dots$ 使 $c_{m_j}=c^*$。因 $j<\ell$ 时 $v_{m_\ell}\in S_{m_j}$，故 $c(\{v_{m_j},v_{m_\ell}\})=c_{m_j}=c^*$，无穷子集 $M\coloneqq\{v_{m_1},v_{m_2},\dots\}$ 即为同色团。（由卷二第 1 章紧致性或 König 无穷引理，无穷 Ramsey 定理亦直接推出任意多色超图有限 Ramsey 数的存在性。）
 
 (2)–(3) Hales–Jewett 定理通过对 $t$ 归纳、结合聚焦同色直线扇（Shelah 组合论证给出原始递归上界）获证。现由 (2) 一行推出 (3)：取 $N\coloneqq\mathrm{HJ}(k,r)$ 及字母表 $\{0,1,\dots,k-1\}$，考虑单射 $k$-进制编码 $\iota:\{0,1,\dots,k-1\}^N\to\{0,1,\dots,k^N-1\}$，定义为 $\iota(x_1,\dots,x_N)\coloneqq\sum_{i=1}^N x_i k^{i-1}$。将 $\{1,\dots,k^N\}$ 的任意 $r$-染色拉回至 $\{0,\dots,k-1\}^N$（平移 $1$ 位），由 Hales–Jewett 定理必存在一条同色组合直线 $\{x^{(c)}\}_{c=0}^{k-1}$（非空通配符集 $W\subseteq[N]$）。其在 $\iota$ 下的像为
 
@@ -338,7 +338,7 @@ $$
 >   \end{aligned} \tag{3.5}
 > $$
 >
->   其中 $J=\mathbf{1}\mathbf{1}^\top$，右端等价表述为标准半定规划（SDP，参见卷十·第 11 章）。
+>   其中 $J=\mathbf{1}\mathbf{1}^\top$，右端等价表述为标准半定规划（SDP，参见卷十第 11 章）。
 
 > [!IMPORTANT] 定理 3.20（强完美图定理与 Lov\'asz 三明治定理）
 > 1. **强完美图定理（SPGT）**：图 $G$ 为完美图当且仅当 $G$ 是 Berge 图，即 $G$ 既不含奇洞也不含奇反洞作为诱导子图（特别蕴含 Lov\'asz 弱完美图定理：$G$ 完美当且仅当其补图 $\overline{G}$ 完美）。
@@ -349,7 +349,7 @@ $$
 >     \qquad\bigl(\text{等价地 }\alpha(G)\le \vartheta(G)\le \chi(\overline{G})\bigr). \tag{3.6}
 > $$
 >
->   特别地，在完美图上两端重合为 $\omega(G)=\vartheta(\overline{G})=\chi(G)$，从而尽管一般图上求 $\omega(G),\alpha(G),\chi(G)$ 均为 $\mathsf{NP}$-难，利用半定规划（卷十·第 11 章）可在多项式时间内精确求出任意完美图的团数、独立数与色数。
+>   特别地，在完美图上两端重合为 $\omega(G)=\vartheta(\overline{G})=\chi(G)$，从而尽管一般图上求 $\omega(G),\alpha(G),\chi(G)$ 均为 $\mathsf{NP}$-难，利用半定规划（卷十第 11 章）可在多项式时间内精确求出任意完美图的团数、独立数与色数。
 
 **证明.** 仅证三明治不等式 (3.6) 的等价形式 $\alpha(G)\le\vartheta(G)\le\chi(\overline{G})$。
 
@@ -478,7 +478,7 @@ $$
 
 把奇偶城定理中的“$|A_i|$ 为奇数”改为“$|A_i|$ 为偶数”，同时保持两两偶交 $|A_i\cap A_j|\equiv 0\pmod 2$（称为 **Eventown**），线性界 $n$ 立即放宽为指数界 $2^{\lfloor n/2\rfloor}$：将 $[n]$ 划分为 $\lfloor n/2\rfloor$ 个两两不相交的二元对（奇数时弃去末点），取任意若干个二元对之并构成的族大小为 $2^{\lfloor n/2\rfloor}$，其任意成员与任意交集均为偶数大小。此时所有特征向量均落在自正交子空间 $W\subseteq W^\perp\subset\mathbb{F}_2^n$ 中，模 $2$ Gram 矩阵退化为零矩阵 $M M^\top \equiv 0\pmod 2$，线性无关性不再成立；反过来，因为 $\dim W + \dim W^\perp = n$ 且 $W\subseteq W^\perp$ 迫使 $\dim W\le \lfloor n/2\rfloor$，故任何 Eventown 族大小也绝不超过 $|W|\le 2^{\lfloor n/2\rfloor}$。
 
-## 3.4 算法镜像：Rust 极值图局部搜索与 Ramsey 界核验
+## 3.4 算法实现：Rust 极值图局部搜索与 Ramsey 界核验
 
 本节用零依赖 Rust 2021（使用确定性 `xorshift64` 伪随机源确保结果完全复现）将本章的极值与 Ramsey 理论转化为可执行验证器，包含三部分：
 
@@ -716,7 +716,7 @@ Fano 7x7 C4-free: 21 edges, maximal=true
 > [!NOTE] 多维视角与跨卷贯通：极值结构与算法复杂度的双向桥接
 > 本章的极值、正则性与代数/熵方法在全书中承上启下：
 >
-> 1. **代数与线性空间接口**：奇偶城与 Frankl–Wilson 定理将卷四·第 1 章的有限域矩阵秩与多线性多项式维数转化为紧致的组合上界，同一多项式方法亦将驱动第 13 章的 Schwartz–Zippel 检验与第 17 章的 Reed–Muller 码构造。
+> 1. **代数与线性空间接口**：奇偶城与 Frankl–Wilson 定理将卷四第 1 章的有限域矩阵秩与多线性多项式维数转化为紧致的组合上界，同一多项式方法亦将驱动第 13 章的 Schwartz–Zippel 检验与第 17 章的 Reed–Muller 码构造。
 > 2. **概率与随机图接口**：Tur\'an 定理的随机排列证法（Caro–Wei 型界）预演了第 4 章的概率方法；而 $R(k,k)$ 的指数下界与无短圈高色数图的存在性将在第 4 章通过一阶矩与删除法给出证明。
 > 3. **性质检验与参数化算法接口**：三角形移除引理是第 5 章稠密图性质检验（常数次采样区分无三角形与远离无三角形）的直接理论基石；平面图结构与树宽 $\mathrm{tw}(G)$ 则为第 12 章的动态规划与固定参数可解（$\mathsf{FPT}$）算法提供结构参数。
 

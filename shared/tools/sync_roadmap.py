@@ -195,13 +195,13 @@ def render_roadmap(preface_data: dict, sources_data: dict) -> str:
             else f"十卷本核心配第零卷桥梁册，共 **{total_vols} 个分卷**（{active_vols} 卷已有完稿正文），规划 **{total_ch} 章**（已完稿 **{done_ch} 章、{total_pairs} 道习题与完整解答**，余 **{todo_ch} 章**为 TODO 蓝图骨架）。"
         )
         + f"当前已构建分卷 PDF 合计主书 **{total_main_p} 页** + 配套《习题全解》**{total_sol_p} 页**。"
-        "全书统一采用 **5 种镜像语言**（Haskell / TypeScript / Lean 4 / Rust / Python）。",
+        "全书统一采用 **5 种配套语言**（Haskell / TypeScript / Lean 4 / Rust / Python）。",
         "",
         "---",
         "",
         "## 分卷总览表",
         "",
-        "| 卷次 | 书名 | 编 / 章进度 | 双栏版篇幅 | 配套代码与形式化镜像 | 目录 |",
+        "| 卷次 | 书名 | 编 / 章进度 | 双栏版篇幅 | 配套代码实现与形式化 | 目录 |",
         "| :---: | :--- | :---: | :---: | :--- | :--- |",
     ]
 
@@ -272,7 +272,7 @@ def render_roadmap(preface_data: dict, sources_data: dict) -> str:
 
         lines.append(f"## {v['label']}：《{v['name']}》（{status} · {pg_note}{len(parts)} 编 {st.total_ch} 章）")
         lines.append("")
-        lines.append(f"> 配套镜像：**{v['langs']}** · 入口：[`volumes/{vid}/README.md`](./volumes/{vid}/README.md) · 原典：[`volumes/{vid}/sources/MANIFEST.md`](./volumes/{vid}/sources/MANIFEST.md)")
+        lines.append(f"> 配套代码：**{v['langs']}** · 入口：[`volumes/{vid}/README.md`](./volumes/{vid}/README.md) · 原典：[`volumes/{vid}/sources/MANIFEST.md`](./volumes/{vid}/sources/MANIFEST.md)")
         lines.append("")
         for p_title, chs in parts:
             part_done = sum(1 for c in chs if c["done"])

@@ -27,7 +27,7 @@
 > 1. **独立多数决**：独立运行 $M$ 共 $k$ 次（消耗 $kr$ 个随机比特）并输出多数结果，则误判概率不超过 $e^{-2k\delta^2}$（当 $\delta=\tfrac16$ 时至多 $e^{-k/18}$）。
 > 2. **扩图随机游走省币放大**：对常数错误率情形，先经 $O(1)$ 次独立重复将单次坏集密度压至 $\mu\le\tfrac{1}{100}$（单次耗费 $r'=O(r)$ 比特），再取 $\{0,1\}^{r'}$ 上可显式构造的常数度 $d$-正则谱扩图 $G$（归一化第二特征值 $\lambda\le\tfrac{1}{10}$，见第 6 章）。均匀选起点 $v_1\in\{0,1\}^{r'}$ 后在 $G$ 上走 $k-1$ 步随机游走得 $v_1,\dots,v_k$ 并取多数决，则总消耗仅 $r'+(k-1)\log_2 d = O(r+k)$ 个随机比特，而误判率仍指数衰减为 $2^{-\Omega(k)}$（具体至多 $(4/5)^{k/2}$；注：若改用扩图 Chernoff 界，甚至无需预放大即可直接以 $r+(k-1)\log_2 d$ 比特达成 $e^{-\Omega((1-\lambda)\delta^2 k)}$）。
 
-**证明.** (1) 令示性随机变量 $X_i\in\{0,1\}$ 表示第 $i$ 次独立运行是否答错，则 $\mathbb{E}[X_i]\le \tfrac12-\delta$。多数决出错蕴含 $\frac1k\sum_{i=1}^k X_i \ge \tfrac12 \ge \mathbb{E}[\bar{X}]+\delta$。由卷七·第 4 章的 Hoeffding 界（另见卷七·第 2 章鞅差版）直接得 $\mathbb{P}[\bar{X}-\mathbb{E}[\bar{X}]\ge \delta]\le e^{-2k\delta^2}$；取 $\delta=\tfrac16$ 即得 $e^{-k/18}$。
+**证明.** (1) 令示性随机变量 $X_i\in\{0,1\}$ 表示第 $i$ 次独立运行是否答错，则 $\mathbb{E}[X_i]\le \tfrac12-\delta$。多数决出错蕴含 $\frac1k\sum_{i=1}^k X_i \ge \tfrac12 \ge \mathbb{E}[\bar{X}]+\delta$。由卷七第 4 章的 Hoeffding 界（另见卷七第 2 章鞅差版）直接得 $\mathbb{P}[\bar{X}-\mathbb{E}[\bar{X}]\ge \delta]\le e^{-2k\delta^2}$；取 $\delta=\tfrac16$ 即得 $e^{-k/18}$。
 (2) 对预放大后的随机算法（耗费 $r'=O(r)$ 比特），记坏顶点集 $B\subseteq\{0,1\}^{r'}$，令 $\mu\coloneqq|B|/2^{r'}\le\tfrac{1}{100}$，设 $P_B$ 为落在 $B$ 上的坐标正交投影。由第 6 章，扩图归一化转移矩阵分解为 $\widehat{A}=\mathbf{1}\mathbf{1}^\top/2^{r'}+E$（$\|E\|_2\le\lambda\le\tfrac{1}{10}$），得 $\|P_B\widehat{A}P_B\|_2\le \mu+\lambda$，且由 $\|P_B(\mathbf{1}\mathbf{1}^\top/2^{r'})\|_2=\sqrt{\mu}$ 得 $\|P_B\widehat{A}\|_2\le \sqrt{\mu}+\lambda\le\tfrac15$。对给定子集 $S\subseteq[k]$（$|S|\ge k/2$），令 $M_t=P_B$（$t\in S$）或 $I$（$t\notin S$），从均匀分布 $u=2^{-r'}\mathbf{1}$ 出发在 $S$ 各步皆命中 $B$ 的概率为 $\mathbf{1}^\top M_k\widehat{A}\cdots\widehat{A}M_1 u$，由 $\|\widehat{A}\|_2=1$、$\|P_B u\|_2=\sqrt{\mu}\cdot 2^{-r'/2}$ 与 Cauchy–Schwarz 递推即得上界 $(\sqrt{\mu}+\lambda)^{|S|}\le 5^{-|S|}$；对全部至多 $2^k$ 个满足 $|S|\ge k/2$ 的子集求和，立得误判率至多 $2^k(1/5)^{k/2}=(4/5)^{k/2}=2^{-\Omega(k)}$，且总随机比特仅从 $kr$ 降为 $O(r+k)$。 $\blacksquare$
 
 利用误差放大将误判率压至输入总数 $2^n$ 的倒数以下，只需概率法的一次并集界便可消除随机性，代价是退化为非一致多项式规模电路。
@@ -474,7 +474,7 @@ $$
 
 顺带一提，定理 14.20(1) 中*不完美完备性* $1-\varepsilon$ 对线性测试不可避免：因为判定线性方程组是否 $100\%$ 可解只需在 $\mathbb{F}_2$ 上高斯消元，已在 $\mathsf{P}$ 中。
 
-## 14.4 算法镜像：有限域 MLE、和校验协议与扩图误差放大
+## 14.4 算法实现：有限域 MLE、和校验协议与扩图误差放大
 
 本节以自包含 Python 程序（固定种子 `2026`）把本章三大核心构造落为可复现实验：
 

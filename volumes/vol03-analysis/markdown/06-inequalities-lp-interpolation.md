@@ -439,7 +439,7 @@ $$
 >
 >     相应空间 $L^\Phi(X, \mu) \coloneqq \{f \mid \|f\|_{L^\Phi} < \infty\}$ 构成 Banach 空间。
 
-Lorentz 空间把 Marcinkiewicz 实插值细化为 Hunt 插值尺度，且对卷积有 O'Neil 精细不等式（解释了为何下文 $|x|^{\alpha-d} \in L^{\frac{d}{d-\alpha}, \infty}$ 与 $L^p$ 卷积能升级入强 $L^q$）。而 Orlicz 空间在 $\Phi(t) = t^p$ 时退化为 $L^p$，在 $\Phi(t) = t\ln(1+t)$ 时给出 $L\log L$ 空间（恰好刻画局部 Hardy–Littlewood 极大函数可积性）；在概率空间上取指数 Orlicz 函数 $\psi_2(t) = e^{t^2} - 1$ 与 $\psi_1(t) = e^t - 1$，所得 Luxemburg 范数 $\|X\|_{\psi_2}$ 与 $\|X\|_{\psi_1}$ 正是**卷七·第 4 章**中刻画亚高斯（sub-Gaussian）与次指数（sub-exponential）随机变量及高维集中不等式的标准范数。
+Lorentz 空间把 Marcinkiewicz 实插值细化为 Hunt 插值尺度，且对卷积有 O'Neil 精细不等式（解释了为何下文 $|x|^{\alpha-d} \in L^{\frac{d}{d-\alpha}, \infty}$ 与 $L^p$ 卷积能升级入强 $L^q$）。而 Orlicz 空间在 $\Phi(t) = t^p$ 时退化为 $L^p$，在 $\Phi(t) = t\ln(1+t)$ 时给出 $L\log L$ 空间（恰好刻画局部 Hardy–Littlewood 极大函数可积性）；在概率空间上取指数 Orlicz 函数 $\psi_2(t) = e^{t^2} - 1$ 与 $\psi_1(t) = e^t - 1$，所得 Luxemburg 范数 $\|X\|_{\psi_2}$ 与 $\|X\|_{\psi_1}$ 正是**卷七第 4 章**中刻画亚高斯（sub-Gaussian）与次指数（sub-exponential）随机变量及高维集中不等式的标准范数。
 
 ## 6.3 算子插值引擎：Riesz–Thorin 复插值与 Marcinkiewicz 实插值
 
@@ -712,11 +712,11 @@ $$
 > 1. **Marcinkiewicz 常数在端点处的必然发散**：常数 $C(p, p_0, p_1) \sim (p - p_0)^{-1/p}$ 在 $p \to p_0^+$ 时发散至 $+\infty$——这并非证明技术粗糙，而是反映了算子在端点处的真实行为。例如第 10 章的 Hardy–Littlewood 极大算子满足弱 $(1,1)$ 与强 $(\infty, \infty)$，故对一切 $1 < p \le \infty$ 强有界，但其在 $p = 1$ 上根本不是强 $(1,1)$ 算子（任何非零 $f \in L^1(\mathbb{R}^d)$ 的极大函数衰减至多 $O(|x|^{-d}) \notin L^1$）。
 > 2. **Riesz–Thorin 实空间与复空间的细微差别**：对实线性算子，将其复线性化后常会引入 $\sqrt{2}$ 等实复常数；若涉及正算子（$f \ge 0 \Rightarrow Tf \ge 0$）或仅关心标度等价，复化后的常数仍完全可控，但在追求精确最佳常数（如 Babenko–Beckner 尖锐 Hausdorff–Young 常数）时需另行研究高斯极值函数。
 
-## 6.4 数值镜像：Young 临界指数扫描、$L^p$ 球几何与弱 $L^{1,\infty}$
+## 6.4 数值实验：Young 临界指数扫描、$L^p$ 球几何与弱 $L^{1,\infty}$
 
 ——
 
-#### 数值与代码镜像：Python / NumPy：标度临界扫描、$L^p$ 凸性破缺与弱 $L^{1,\infty}$ 实验
+#### Python / NumPy：标度临界扫描、$L^p$ 凸性破缺与弱 $L^{1,\infty}$ 实验
 
 下方脚本验证本章的三个代表性现象：(1) 固定 $(p, q) = (1.5, 2.0)$，沿伸缩因子 $\lambda \in \{0.5, 1, 2, 4\}$ 扫描 Young 卷积比值 $\|f_\lambda * g_\lambda\|_r / (\|f_\lambda\|_p \|g_\lambda\|_q)$，对比临界指数 $r^* = 6.0$ 与偏离指数 $r = 4.0, 8.0$；(2) 计算 $\mathbb{R}^2$ 上单位向量中点范数 $\|(e_1+e_2)/2\|_p$，揭示 $p < 1$ 时单位球失凸；(3) 验证截断奇异函数 $f_\delta(x) = |x|^{-1}\mathbf{1}_{\{\delta \le |x| \le 1\}}$ 的弱 $L^{1,\infty}$ 拟范数趋近于 $2.0$，而强 $L^1$ 范数呈对数发散。
 

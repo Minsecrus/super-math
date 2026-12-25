@@ -645,11 +645,11 @@ $$
 > [!NOTE] 跨章贯通：微分同胚规范对称性的双重面貌
 > 回顾本章两段看似迥异的推导，一个共同结构贯穿始终：**微分同胚不变性**既是分析障碍也是守恒源泉。在 Ricci 流中，它使主象征沿规范方向 $\xi \otimes \omega + \omega \otimes \xi$ 退化，唯有借助 DeTurck 规范固定项 $\mathcal{L}_W g$ 才能恢复严格抛物性；在广义相对论中，同样的微分同胚不变性通过 Noether 第二定理体现为缩并第二 Bianchi 恒等式 $\nabla^\mu G_{\mu\nu} = 0$，它一方面自动保证能动张量守恒，另一方面使 Einstein 方程的 $10$ 个分量中仅有 $6$ 个独立方程，求解初值问题时同样需要施加调和（de Donder）规范固定以化为严格双曲波动方程。这一“规范冗余 $\leftrightarrow$ Bianchi 恒等式 $\leftrightarrow$ 规范固定”的三位一体机制，将在第 15 章主丛与 Yang–Mills 规范场论中以更普遍的 Lie 群形式再度重现。
 
-## 6.4 几何镜像：离散 Ricci 流均匀化与黑洞光线偏折
+## 6.4 数值实验：离散 Ricci 流均匀化与黑洞光线偏折
 
 ——
 
-#### 数值与代码镜像：三角网格上的离散共形 Yamabe/Ricci 流与 Schwarzschild 光线追踪
+#### 三角网格上的离散共形 Yamabe/Ricci 流与 Schwarzschild 光线追踪
 
 以下自包含 Python 代码（仅用 `numpy` 与 `scipy`）数值演练本章两大核心动力学：
 
@@ -790,7 +790,7 @@ $$
 
 由此说明在真空（$T_{\mu\nu} = 0$）但 $\Lambda \neq 0$ 时，任何解必是 Einstein 流形 $\operatorname{Ric} = \Lambda g$（常曲率解分别对应 $\Lambda > 0$ 的 de Sitter 时空与 $\Lambda < 0$ 的反 de Sitter 时空）。
 5. **6.5** **[挑战]**  **欧氏 $\mathcal{W}$-熵非负性与紧致不完备 Lorentz 环面。**
-(a) 已知 ${\mathbb{R}}^n$ 上关于 Gauss 测度 $\mathrm{d}\mu = (2\pi)^{-n/2}e^{-|x|^2/2}\,\mathrm{d} x$ 的 Gross 对数 Sobolev 不等式：对任意满足 $\int_{{\mathbb{R}}^n} v^2\,\mathrm{d}\mu = 1$ 且 $|\nabla v| \in L^2({\mathbb{R}}^n, \mathrm{d}\mu)$ 的光滑函数 $v$，均有 $\int_{{\mathbb{R}}^n} v^2\ln|v|\,\mathrm{d}\mu \le \int_{{\mathbb{R}}^n} |\nabla v|^2\,\mathrm{d}\mu$，且等号成立当且仅当 $v = \pm e^{a\cdot x - |a|^2}$（$a \in {\mathbb{R}}^n$；其在 Langevin 采样指数收敛中的密度形式见卷十·第 15 章）。设光滑函数 $f$ 满足归一化条件 $\int_{{\mathbb{R}}^n}(4\pi\tau)^{-n/2}e^{-f}\,\mathrm{d} x = 1$、有限梯度能量 $\int_{{\mathbb{R}}^n}|\nabla f|^2 e^{-f}\,\mathrm{d} x < \infty$ 以及有限二阶矩 $\int_{{\mathbb{R}}^n}|x|^2 e^{-f}\,\mathrm{d} x < \infty$。通过替换 $v = e^{|x|^2/4 - f/2}$ 先证 $\tau = 1/2$ 时的 $\mathcal{W}(g_{\mathrm{Euc}}, f, 1/2) \ge 0$ 并严格处理交叉项的分部积分，再利用标度不变性证对一切 $\tau > 0$ 有 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$，且等号成立当且仅当 $f(x) = \frac{|x - x_0|^2}{4\tau}$（$x_0 \in {\mathbb{R}}^n$）；进一步说明借助紧支截断逼近，不等式 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$ 本身可去除有限二阶矩假定而对所有满足归一化与有限梯度能量的光滑 $f$ 成立。
+(a) 已知 ${\mathbb{R}}^n$ 上关于 Gauss 测度 $\mathrm{d}\mu = (2\pi)^{-n/2}e^{-|x|^2/2}\,\mathrm{d} x$ 的 Gross 对数 Sobolev 不等式：对任意满足 $\int_{{\mathbb{R}}^n} v^2\,\mathrm{d}\mu = 1$ 且 $|\nabla v| \in L^2({\mathbb{R}}^n, \mathrm{d}\mu)$ 的光滑函数 $v$，均有 $\int_{{\mathbb{R}}^n} v^2\ln|v|\,\mathrm{d}\mu \le \int_{{\mathbb{R}}^n} |\nabla v|^2\,\mathrm{d}\mu$，且等号成立当且仅当 $v = \pm e^{a\cdot x - |a|^2}$（$a \in {\mathbb{R}}^n$；其在 Langevin 采样指数收敛中的密度形式见卷十第 15 章）。设光滑函数 $f$ 满足归一化条件 $\int_{{\mathbb{R}}^n}(4\pi\tau)^{-n/2}e^{-f}\,\mathrm{d} x = 1$、有限梯度能量 $\int_{{\mathbb{R}}^n}|\nabla f|^2 e^{-f}\,\mathrm{d} x < \infty$ 以及有限二阶矩 $\int_{{\mathbb{R}}^n}|x|^2 e^{-f}\,\mathrm{d} x < \infty$。通过替换 $v = e^{|x|^2/4 - f/2}$ 先证 $\tau = 1/2$ 时的 $\mathcal{W}(g_{\mathrm{Euc}}, f, 1/2) \ge 0$ 并严格处理交叉项的分部积分，再利用标度不变性证对一切 $\tau > 0$ 有 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$，且等号成立当且仅当 $f(x) = \frac{|x - x_0|^2}{4\tau}$（$x_0 \in {\mathbb{R}}^n$）；进一步说明借助紧支截断逼近，不等式 $\mathcal{W}(g_{\mathrm{Euc}}, f, \tau) \ge 0$ 本身可去除有限二阶矩假定而对所有满足归一化与有限梯度能量的光滑 $f$ 成立。
 (b) 在 Clifton–Pohl 环面 $T^2 = ({\mathbb{R}}^2 \setminus \{0\})/\langle(u, v) \mapsto (2u, 2v)\rangle$ 上赋予 Lorentz 度规 $g = \frac{2\,\mathrm{d} u\,\mathrm{d} v}{u^2 + v^2}$。计算联络分量 $\Gamma^u_{uu}$，求解沿 $v = 0$ 的类光测地线，证明它在有限仿射参数内不可延拓（故紧致 Lorentz 流形未必测地完备）。
 6. **6.6** **[编程]**  **Schwarzschild Kretschmann 标量有限差分验证与径向自由下落。**
 编写自包含 Python 代码（仅用 `numpy` 与 `scipy`）：

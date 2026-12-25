@@ -370,7 +370,7 @@ Sanov 定理的直接推论为统计物理中微正则系综与正则系综等�
 > $$
 > \limsup_{n\to\infty} \frac{1}{n}\ln {\mathbb{P}}\bigl(L_n \notin U \mid L_n \in \Gamma\bigr) \le -c_U < 0.
 > $$
-> 2. **有限维边缘收敛与混沌传播**：对任意固定整数 $k \ge 1$，在条件 $\{L_n \in \Gamma\}$ 下，前 $k$ 个样本 $(X_1,\dots,X_k)$ 的条件联合分布弱收敛至乘积测度 $(\nu^*)^{\otimes k}$。特别地，当 $\Gamma = \{\nu : \int \phi\,\mathrm{d}\nu \in C\}$ 为光滑矩约束时，$\nu^*$ 为指数倾斜 Gibbs 态 $\frac{\mathrm{d}\nu^*}{\mathrm{d}\mu} \propto \exp(\langle\lambda^*, \phi\rangle)$（衔接卷八·第 11 章的 Lanford–Ruelle 系综等价理论）。
+> 2. **有限维边缘收敛与混沌传播**：对任意固定整数 $k \ge 1$，在条件 $\{L_n \in \Gamma\}$ 下，前 $k$ 个样本 $(X_1,\dots,X_k)$ 的条件联合分布弱收敛至乘积测度 $(\nu^*)^{\otimes k}$。特别地，当 $\Gamma = \{\nu : \int \phi\,\mathrm{d}\nu \in C\}$ 为光滑矩约束时，$\nu^*$ 为指数倾斜 Gibbs 态 $\frac{\mathrm{d}\nu^*}{\mathrm{d}\mu} \propto \exp(\langle\lambda^*, \phi\rangle)$（衔接卷八第 11 章的 Lanford–Ruelle 系综等价理论）。
 
 **证明.** (1) 由 Sanov 定理及正则条件，$\lim_{n\to\infty} \frac{1}{n}\ln{\mathbb{P}}(L_n \in \Gamma) = -\alpha$。对任意含 $\nu^*$ 的弱开邻域 $U$，集合 $F_U \coloneqq \Gamma \setminus U$ 为闭集且不含唯一极小点 $\nu^*$。因 $D_{\mathrm{KL}}(\cdot\,\|\,\mu)$ 为良速率函数，其在闭集 $F_U$ 上必可达下确界，故 $\beta_U \coloneqq \inf_{F_U} D_{\mathrm{KL}}(\cdot\,\|\,\mu) > \alpha$。由 Sanov 上界得
 
@@ -676,7 +676,7 @@ $$
 
 当 $\alpha = 1.5$ 时，$\widehat{S}(\gamma_{\mathrm{grad}}) \approx 0.7007$ 远高于真实最小作用量 $0.5000$：在小噪声极限下，沿直线逃逸的概率较螺旋最优路径呈指数级压制 $\exp(-0.2007/\varepsilon)$。
 
-## 7.4 数值镜像：指数倾斜重要性采样与二维非梯度 gMAM
+## 7.4 数值实验：指数倾斜重要性采样与二维非梯度 gMAM
 
 本节以纯 Python（NumPy 与 SciPy，固定随机种子）实现两项大偏差计算实验：
 
@@ -799,10 +799,10 @@ gMAM opt-path:  S=0.5003 (2dV=0.5000) |y|=0.342
 > [!NOTE] 多维视角与跨卷贯通：凸对偶、统计物理、信息论与最优控制
 > 完整大偏差理论横跨分析、物理、信息与优化四条主轴：
 >
-> 1. **凸分析与变分对偶接口**：Varadhan 引理与 Bryc 逆定理本质上是无穷维测度空间上相对熵与对数矩母函数的 Fenchel–Moreau 对偶（衔接卷三·第 11 章泛函凸对偶与卷十·第 11 章凸优化）；当对偶空间上 $\Lambda$ 不可微时，双共轭仅还原速率函数的凸包。
-> 2. **统计物理与相变接口**：Sanov 定理与 Gibbs 条件极限定理将最大熵原理与正则/微正则系综等价性建立在严格测度论之上（直接输出至卷八·第 11 章统计力学热力学极限与 Lanford–Ruelle 理论），而 $\Lambda(\lambda)$ 的折点不可微则精确对应一阶相变。
-> 3. **信息论与组合型方法接口**：有限字母表 Sanov 定理所用的型方法与相对熵界 (7.10) 与卷九·第 17 章 Shannon 编码定理及假设检验 Stein 引理共享同一套熵几何框架。
-> 4. **随机控制与科学计算接口**：Freidlin–Wentzell 作用量极小化可视为控制漂移 $u_t = \dot{\varphi}_t - b(\varphi_t)$ 的确定性最优控制问题，其值函数（准势）满足 Hamilton–Jacobi 方程（呼应本卷第 3 章 HJB 方程），而指数倾斜与 gMAM 则分别构成罕见事件高效采样与化学反应/气候临界跃迁路径计算的核心算法（对接卷十·第 10、14–15 章）。
+> 1. **凸分析与变分对偶接口**：Varadhan 引理与 Bryc 逆定理本质上是无穷维测度空间上相对熵与对数矩母函数的 Fenchel–Moreau 对偶（衔接卷三第 11 章泛函凸对偶与卷十第 11 章凸优化）；当对偶空间上 $\Lambda$ 不可微时，双共轭仅还原速率函数的凸包。
+> 2. **统计物理与相变接口**：Sanov 定理与 Gibbs 条件极限定理将最大熵原理与正则/微正则系综等价性建立在严格测度论之上（直接输出至卷八第 11 章统计力学热力学极限与 Lanford–Ruelle 理论），而 $\Lambda(\lambda)$ 的折点不可微则精确对应一阶相变。
+> 3. **信息论与组合型方法接口**：有限字母表 Sanov 定理所用的型方法与相对熵界 (7.10) 与卷九第 17 章 Shannon 编码定理及假设检验 Stein 引理共享同一套熵几何框架。
+> 4. **随机控制与科学计算接口**：Freidlin–Wentzell 作用量极小化可视为控制漂移 $u_t = \dot{\varphi}_t - b(\varphi_t)$ 的确定性最优控制问题，其值函数（准势）满足 Hamilton–Jacobi 方程（呼应本卷第 3 章 HJB 方程），而指数倾斜与 gMAM 则分别构成罕见事件高效采样与化学反应/气候临界跃迁路径计算的核心算法（对接卷十第 10、14–15 章）。
 
 ## 本章习题
 

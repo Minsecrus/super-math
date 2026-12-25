@@ -8,7 +8,7 @@
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{复与 $p$-进 Schanuel 路线}：把指数关系转化为相对同调路径积分与微分缺损形式，借助 $2$-进 Galois 轨道高度界、喷射阶滤过与同步 Ad\`ele 比较建立复与 $p$-进 Schanuel 不等式，并导出经典超越推论与四指数定理；
     \item \textbf{Vojta、强 Bombieri--Lang 与 $abc$ 依赖链}：建立含截断计数函数与对数根判别式的有效 Vojta 高度不等式，刻画对数一般型簇的几何例外轨迹与强 Bombieri--Lang 有限性，并梳理至 $abc$ 猜想、有效 Mordell、无 Landau--Siegel 零点与 Szpiro/弱 BSD 接口的清晰推导链及常量有效性边界；
-    \item \textbf{Lean~4 形式化与依赖审计协议}：对接卷二·第~16 章与卷四·第~18 章，给出张量预序半环、渐近谱点、Arakelov 过滤模与高度不等式的类型类签名，以及零 \texttt{sorryAx}、零 \texttt{native\_decide} 与防规范漂移的四级审计规程。
+    \item \textbf{Lean~4 形式化与依赖审计协议}：对接卷二第~16 章与卷四第~18 章，给出张量预序半环、渐近谱点、Arakelov 过滤模与高度不等式的类型类签名，以及零 \texttt{sorryAx}、零 \texttt{native\_decide} 与防规范漂移的四级审计规程。
   \end{enumerate}
 \end{intuition}
 
@@ -16,7 +16,7 @@
 \section{复与 \texorpdfstring{$p$}{p}-进 Schanuel 猜想的张量几何路线}\label{sec:ch20-atgapp-schanuel}
 % ============================================================================
 
-第~9 章以 Hermite--Lindemann 与 Baker 对数线性型展示了“辅助多项式 + 整数下界 + 解析衰减”这一超越数论范式。然而，Lindemann--Weierstrass 要求所有指数自变量皆为代数数，Baker 定理虽给出有效下界，却仅控制对数的\textbf{线性}组合而无法排除一般高次多项式关系。将自变量与指数值一并纳入超越次数计数，即得 \term{Schanuel 猜想}（Schanuel's conjecture）。
+第~9 章以 Hermite--Lindemann 与 Baker 对数线性型展示了“辅助多项式 + 整数下界 + 解析衰减”这一超越数论范式。然而 Lindemann--Weierstrass 要求所有指数自变量皆为代数数，Baker 定理虽给出有效下界，也仅控制对数的\textbf{线性}组合而无法排除一般高次多项式关系。将自变量与指数值一并纳入超越次数计数，即得 \term{Schanuel 猜想}（Schanuel's conjecture）。
 
 对任意复向量 $z = (z_1, \dots, z_m) \in \C^m$，记其有理张成维数（即有理秩）为 $\mathrm{rk}_\Q(z) \coloneqq \dim_\Q\langle z_1, \dots, z_m\rangle_\Q$，并记 $e^z \coloneqq (e^{z_1}, \dots, e^{z_m}) \in (\C^\times)^m$。令 $\dd \colon \C \to \Omega^1_{\C/\Q}$ 为 $\C$ 在 $\Q$ 上的泛 K\"ahler 微分（不要求连续性），对每个 $u \in \C$ 定义\term{指数微分缺损形式}（exponential differential discrepancy）
 \begin{equation}\label{eq:ch20-atgapp-discrepancy}
@@ -292,12 +292,12 @@
 \section{Lean 4 形式化接口与依赖审计协议}\label{sec:ch20-atgapp-lean}
 % ============================================================================
 
-算术张量几何与丢番图高度证明涉及跨越组合优化、局部 $p$-进分析、Arakelov 几何与模型论的长链条。为使每一环节可机械复核、避免隐含假设滑移，必须借助 Lean~4 与 Mathlib 的类型类架构（卷四·第~18 章）及可信计算基（TCB）审计规程（卷二·第~16 章）将核心接口严格形式化。
+算术张量几何与丢番图高度证明涉及跨越组合优化、局部 $p$-进分析、Arakelov 几何与模型论的长链条。为使每一环节可机械复核、避免隐含假设滑移，必须借助 Lean~4 与 Mathlib 的类型类架构（卷四第~18 章）及可信计算基（TCB）审计规程（卷二第~16 章）将核心接口严格形式化。
 
 \begin{definition}[ATG 核心对象的 Lean~4 类型类层级]\label{def:ch20-atgapp-lean-classes}
   遵循 Mathlib 的遗忘继承（forgetful inheritance）与命题型混入类（Prop-valued mixin）设计原则，将第~17--20 章核心结构分层编码为四类接口：
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{\texttt{TensorSemiring S}}：数据字段包含直和 \texttt{add}、张量积 \texttt{mul}、零元 \texttt{zero}、单位张量 \texttt{one} 与 Strassen 限制预序 \texttt{le : S -> S -> Prop}；命题字段包含预序自反性、传递性、与 \texttt{add}/\texttt{mul} 的单调相容性，以及控制渐近极限的 Archimedean 幂界公理。将额外性质（如交换律、渐近可比较性）拆为命题型混入类，避免卷四·第~18 章所述的菱形继承冲突。
+    \item \textbf{\texttt{TensorSemiring S}}：数据字段包含直和 \texttt{add}、张量积 \texttt{mul}、零元 \texttt{zero}、单位张量 \texttt{one} 与 Strassen 限制预序 \texttt{le : S -> S -> Prop}；命题字段包含预序自反性、传递性、与 \texttt{add}/\texttt{mul} 的单调相容性，以及控制渐近极限的 Archimedean 幂界公理。将额外性质（如交换律、渐近可比较性）拆为命题型混入类，避免卷四第~18 章所述的菱形继承冲突。
     \item \textbf{\texttt{SpectralPoint S R}}（给定有序交换半环 \texttt{R}，典型取值为 $\R_{\ge 0}$ 或离散化模型 $\N$）：依赖记录封装函数 \texttt{toFun : S -> R} 及五条命题字段 \texttt{map\_zero}、\texttt{map\_one}、\texttt{map\_add}、\texttt{map\_mul} 与保序性 \texttt{mono}；其全体组成 Strassen 渐近谱 $\Delta(\mathcal{S})$。
     \item \textbf{\texttt{ArakelovFilteredMod K}}：在数域 \texttt{K} 上封装有限维向量空间、有限位 $\OO_K$-格结构、阿基米德 Hermite 范数族、算术度数 \texttt{arakelovDeg} 以及 Harder--Narasimhan（HN）递增斜率滤过，使得第~19 章的张量斜率不等式可作为独立引理复用。
     \item \textbf{\texttt{HeightInequalitySpec}}：将定理~\ref{thm:ch20-atgapp-vojta} 与 $abc$ 的陈述本身与证明分离为纯数据--命题规范记录，显式携带 $(X, D, A, S, r, \varepsilon)$ 及存在/可计算输出 $(Z, C)$，便于外部评审者在不阅读万行策略脚本的情况下直接审定定理陈述。
@@ -340,7 +340,7 @@
 \end{proof}
 
 \begin{definition}[零公理泄露与规范漂移四级审计协议]\label{def:ch20-atgapp-audit}\idxtarget{idx:ch20-atgapp-spec-drift}
-  承接卷二·第~16 章的 TCB 极小化框架，对大型数论与算术张量几何 Lean~4 工程（无论人工编写还是自动搜索生成）确立四级独立审计标准：
+  承接卷二第~16 章的 TCB 极小化框架，对大型数论与算术张量几何 Lean~4 工程（无论人工编写还是自动搜索生成）确立四级独立审计标准：
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
     \item \textbf{（公理白名单审查）} 对每一目标定理执行 \texttt{\#print axioms} 与传递闭包扫描，要求依赖公理集合严格含于标准三公理 \{\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}\}；严禁出现 \texttt{sorryAx}、自定义 \texttt{axiom}、\texttt{native\_decide}（会引入 \texttt{Lean.ofReduceBool} 或 \texttt{\_native.native\_decide} 并将整套 C/LLVM 编译器拉入 TCB），以及进入证明项的 \texttt{partial}/\texttt{unsafe}/\texttt{implemented\_by}。
     \item \textbf{（独立内核重验）} 通过 \texttt{lean4export} 导出目标声明的完整底层证明项，交由独立实现的极小内核检查器（如 Rust 编写的 \texttt{nanoda}）验证，并辅以 \texttt{lean4checker} 排查绕过内核写入环境的异常声明。
@@ -359,10 +359,10 @@
 \end{pitfall}
 
 % ============================================================================
-\section{代码镜像与形式化验证实践}\label{sec:ch20-atgapp-code}
+\section{代码与形式化验证实践}\label{sec:ch20-atgapp-code}
 % ============================================================================
 
-本节以双语言镜像收束全卷：先在零外部依赖的 Lean~4 核心语言中无 \texttt{sorry} 形式化张量预序半环、渐近谱点同态及基础结构引理，并附公理审查指令；再以自包含 Python 脚本穷尽扫描 $c \le 10^5$ 的高品质互素 $abc$ 三元组、核验经典最高品质样本与 $p$-进不动点，并运行静态公理审计测试。
+本节以双语言代码收束全卷：先在零外部依赖的 Lean~4 核心语言中无 \texttt{sorry} 形式化张量预序半环、渐近谱点同态及基础结构引理，并附公理审查指令；再以自包含 Python 脚本穷尽扫描 $c \le 10^5$ 的高品质互素 $abc$ 三元组、核验经典最高品质样本与 $p$-进不动点，并运行静态公理审计测试。
 
 \begin{codemirror}[Lean~4：张量预序半环、渐近谱点同态与无 \texttt{sorry} 引理核验]
 \begin{leancode}
@@ -535,7 +535,7 @@ print("All ATG numerical and Lean audit checks passed.")
 \begin{masterbox}[全卷闭环与跨卷结构贯通]
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{卷六内部贯通}：第~1--6 章的数域、乘积公式与 LLL 格约简，经第~7--9 章的 Siegel 引理、Roth 与 Baker 丢番图逼近，以及第~10--16 章的 Ad\`ele 环、Dirichlet $L$-函数、Weil 高度机器、Arakelov 几何与 Fontaine $p$-进周期环，最终在第~17--20 章汇入“Strassen 渐近谱 $\to$ 欧氏平均宽度定价 $\to$ 算术张量几何 $\to$ Schanuel/Vojta/$abc$”的统一体系。
-    \item \textbf{十卷横向联动}：本章 Lean~4 类型类接口与公理白名单规程直接承接卷二·第~16 章（TCB 与 AI 证明审计）和卷四·第~18 章（遗忘继承与命题型混入类）；实指数域的可判定性回连卷二模型论；张量渐近谱与秩的次乘/超乘对偶结构则与卷九·第~20 章代数复杂度和矩阵乘法指数 $\omega$ 形成双向接口。
+    \item \textbf{十卷横向联动}：本章 Lean~4 类型类接口与公理白名单规程直接承接卷二第~16 章（TCB 与 AI 证明审计）和卷四第~18 章（遗忘继承与命题型混入类）；实指数域的可判定性回连卷二模型论；张量渐近谱与秩的次乘/超乘对偶结构则与卷九第~20 章代数复杂度和矩阵乘法指数 $\omega$ 形成双向接口。
   \end{enumerate}
 \end{masterbox}
 

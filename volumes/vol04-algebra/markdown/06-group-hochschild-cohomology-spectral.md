@@ -3,7 +3,7 @@
 > [!TIP] 粘合的方式与障碍：把分类问题化为上链方程
 > 代数中大量分类问题具有同一形状：已知“核”与“商”，问有多少种方式把它们粘合成整体，以及粘合何时不可能。给定群 $G$ 与 $G$-模 $M$，以 $M$ 为正规子群、商群为 $G$ 的群 $E$ 有多少种？给定代数 $A$，它的乘法能否沿参数 $t$ 形变？本章说明两类问题都归结为某个上链复形的上同调：$H^1$ 记录选择的自由度（补群的共轭类、外导子），$H^2$ 记录粘合方式（群扩张、无穷小形变），$H^3$ 容纳把粘合推进到下一阶的障碍。谱序列则把大对象的上同调拆成小块（正规子群与商群、滤过的各层）逐页计算。
 >
->   在三大试水宇宙中，这些群各有具体面貌。*算术*：设 $L = {\mathbb{Q}}(\sqrt d)$，$G = \operatorname{Gal}(L/{\mathbb{Q}}) = \{1, \tau\}$ 作用于乘法群 $L^\times$。Hilbert 定理 90（第 8.2 节）即 $H^1(G, L^\times) = 0$；由循环群上同调的周期性（命题 6.8），$H^2(G, L^\times) \cong {\mathbb{Q}}^\times/\operatorname{N}_{L/{\mathbb{Q}}}(L^\times)$ 度量哪些有理数是范数。取 $d = -1$，范数 $a^2 + b^2$ 非负，故 $-1$ 不是范数，$H^2 \ne 0$；这一非零类对应 ${\mathbb{Q}}$ 上的 Hamilton 四元数代数，并通向第 4.2 节的 Brauer 群与卷六·第 1.3 节的类域论。*几何*：对 $A = k[x_1, \dots, x_n]$，$\mathit{HH}^1(A, A)$ 是向量场之模 $\operatorname{Der}_k(A)$，$\mathit{HH}^2(A, A)$ 是双向量场之模；$k[x, y]$ 上的双向量 $\partial_x \wedge \partial_y$ 把交换乘法形变为满足 $x \star y - y \star x = t$ 的 Weyl 代数。*非交换线性*：矩阵代数 $M_n(k)$ 是可分代数，对一切双模 $M$ 有 $\mathit{HH}^i(M_n(k), M) = 0$（$i \ge 1$），因而 $M_n(k)$ 的导子都是内导子，乘法没有非平凡形变；有限群 $G \subseteq \mathrm{GL}_n(k)$ 在 $\operatorname{char} k$ 不整除 $|G|$ 时满足 $H^i(G, k^n) = 0$（$i \ge 1$），而当 $p$ 为奇素数时，由 $u = \left(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\right)$ 生成的 ${\mathbb{Z}}/p \subseteq \mathrm{GL}_2({\mathbb{F}}_p)$ 给出 $H^1({\mathbb{Z}}/p, {\mathbb{F}}_p^2) \cong {\mathbb{F}}_p$：模表示携带非零上同调。
+>   在三大试水宇宙中，这些群各有具体面貌。*算术*：设 $L = {\mathbb{Q}}(\sqrt d)$，$G = \operatorname{Gal}(L/{\mathbb{Q}}) = \{1, \tau\}$ 作用于乘法群 $L^\times$。Hilbert 定理 90（第 8.2 节）即 $H^1(G, L^\times) = 0$；由循环群上同调的周期性（命题 6.8），$H^2(G, L^\times) \cong {\mathbb{Q}}^\times/\operatorname{N}_{L/{\mathbb{Q}}}(L^\times)$ 度量哪些有理数是范数。取 $d = -1$，范数 $a^2 + b^2$ 非负，故 $-1$ 不是范数，$H^2 \ne 0$；这一非零类对应 ${\mathbb{Q}}$ 上的 Hamilton 四元数代数，并通向第 4.2 节的 Brauer 群与卷六第 1.3 节的类域论。*几何*：对 $A = k[x_1, \dots, x_n]$，$\mathit{HH}^1(A, A)$ 是向量场之模 $\operatorname{Der}_k(A)$，$\mathit{HH}^2(A, A)$ 是双向量场之模；$k[x, y]$ 上的双向量 $\partial_x \wedge \partial_y$ 把交换乘法形变为满足 $x \star y - y \star x = t$ 的 Weyl 代数。*非交换线性*：矩阵代数 $M_n(k)$ 是可分代数，对一切双模 $M$ 有 $\mathit{HH}^i(M_n(k), M) = 0$（$i \ge 1$），因而 $M_n(k)$ 的导子都是内导子，乘法没有非平凡形变；有限群 $G \subseteq \mathrm{GL}_n(k)$ 在 $\operatorname{char} k$ 不整除 $|G|$ 时满足 $H^i(G, k^n) = 0$（$i \ge 1$），而当 $p$ 为奇素数时，由 $u = \left(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\right)$ 生成的 ${\mathbb{Z}}/p \subseteq \mathrm{GL}_2({\mathbb{F}}_p)$ 给出 $H^1({\mathbb{Z}}/p, {\mathbb{F}}_p^2) \cong {\mathbb{F}}_p$：模表示携带非零上同调。
 
 ## 6.1 群上同调
 
@@ -227,7 +227,7 @@ $$
 
 等价地，将 ${\mathbb{Z}}$ 的有限生成自由 ${\mathbb{Z}}[G]$-分解 $P_\bullet \to {\mathbb{Z}}$（例如标准分解）与其 ${\mathbb{Z}}$-对偶 ${\mathbb{Z}} \to P^\bullet = \operatorname{Hom}_{\mathbb{Z}}(P_\bullet, {\mathbb{Z}})$ 沿复合 $P_0 \xrightarrow{\varepsilon} {\mathbb{Z}} \xrightarrow{\varepsilon^*} P_0^*$ 拼接成覆盖一切整数次的无环自由 ${\mathbb{Z}}[G]$-复形（**完全分解**，complete resolution）$F_\bullet$，则 $\widehat{H}^n(G, M) \cong H^n(\operatorname{Hom}_{{\mathbb{Z}}[G]}(F_\bullet, M))$ 对一切 $n \in {\mathbb{Z}}$ 统一成立。于是每个 $G$-模短正合列 $0 \to M' \to M \to M'' \to 0$ 皆诱导双向无限长正合列 $\cdots \to \widehat{H}^{-1}(G, M'') \to \widehat{H}^0(G, M') \to \widehat{H}^0(G, M) \to \widehat{H}^0(G, M'') \to \widehat{H}^1(G, M') \to \cdots$。特别地，对有限循环群 $G = \langle\sigma\rangle$，命题 6.8 的周期性延拓到全体整数：$\widehat{H}^{k+2}(G, M) \cong \widehat{H}^k(G, M)$（$\forall\, k \in {\mathbb{Z}}$）。
 
-在局部类域论（卷六·第 1.3 节）中，设 $L/K$ 为局部域的有限 Galois 扩张、$G = \operatorname{Gal}(L/K)$，局部基本类 $u_{L/K} \in H^2(G, L^\times)$（$H^2(G, L^\times) \cong \tfrac{1}{[L:K]}{\mathbb{Z}}/{\mathbb{Z}}$ 的生成元）经下述杯积诱导对一切 $n \in {\mathbb{Z}}$ 成立的 **Tate 同构** $\widehat{H}^n(G, {\mathbb{Z}}) \xrightarrow{\sim} \widehat{H}^{n+2}(G, L^\times)$；取 $n = -2$ 即得局部 Artin 互反同构：
+在局部类域论（卷六第 1.3 节）中，设 $L/K$ 为局部域的有限 Galois 扩张、$G = \operatorname{Gal}(L/K)$，局部基本类 $u_{L/K} \in H^2(G, L^\times)$（$H^2(G, L^\times) \cong \tfrac{1}{[L:K]}{\mathbb{Z}}/{\mathbb{Z}}$ 的生成元）经下述杯积诱导对一切 $n \in {\mathbb{Z}}$ 成立的 **Tate 同构** $\widehat{H}^n(G, {\mathbb{Z}}) \xrightarrow{\sim} \widehat{H}^{n+2}(G, L^\times)$；取 $n = -2$ 即得局部 Artin 互反同构：
 
 $$
 \begin{aligned}
@@ -517,7 +517,7 @@ $$
 
 **证明.** 对定理 6.37 的谱序列应用命题 6.36 (2) 与 (3)。后者也完成了定理 6.12 (2) 的证明。 $\blacksquare$
 
-把 $G$ 视为离散群时，分类空间 $BG$ 是 $K(G,1)$（卷五·第 14 章）。此时 $H^n(G,{\mathbb{Z}})\cong H^n(BG;{\mathbb{Z}})$。纤维化 $BN \to BG \to B(G/N)$ 的 Serre 谱序列（卷五·第 11 章）给出 LHS 谱序列，其中要保留商群对纤维上同调的作用。
+把 $G$ 视为离散群时，分类空间 $BG$ 是 $K(G,1)$（卷五第 14 章）。此时 $H^n(G,{\mathbb{Z}})\cong H^n(BG;{\mathbb{Z}})$。纤维化 $BN \to BG \to B(G/N)$ 的 Serre 谱序列（卷五第 11 章）给出 LHS 谱序列，其中要保留商群对纤维上同调的作用。
 
 ### 6.3.4 算例：${\mathbb{Z}}/p^2$ 与 ${\mathbb{Z}}/p \times {\mathbb{Z}}/p$
 
@@ -539,13 +539,13 @@ $$
 > [!WARNING] $E_\infty$ 只给出分次对象：扩张问题
 > 谱序列收敛只说明 $H^n$ 有一个滤过，其分次块是 $E_\infty^{p,n-p}$；由分次块复原 $H^n$ 本身还需解扩张问题。以整系数为例：对 $G = {\mathbb{Z}}/4$ 与 $G = {\mathbb{Z}}/2 \times {\mathbb{Z}}/2$，取 $N \cong {\mathbb{Z}}/2$，由例 6.9 (a)，$H^q({\mathbb{Z}}/2, {\mathbb{Z}}) = {\mathbb{Z}}, 0, {\mathbb{Z}}/2, 0, \dots$，两者在总次数 $2$ 处都有 $E_2^{2,0} = {\mathbb{Z}}/2$、$E_2^{1,1} = 0$、$E_2^{0,2} = {\mathbb{Z}}/2$，且相关微分的源或靶 $E_2^{0,1}, E_2^{2,1}, E_2^{3,0}$ 都为零，故 $E_\infty$ 相同，都给出 $0 \to {\mathbb{Z}}/2 \to H^2(G, {\mathbb{Z}}) \to {\mathbb{Z}}/2 \to 0$。但由 $0 \to {\mathbb{Z}} \to {\mathbb{Q}} \to {\mathbb{Q}}/{\mathbb{Z}} \to 0$ 及 $H^n(G, {\mathbb{Q}}) = 0$（定理 6.11）得 $H^2(G, {\mathbb{Z}}) \cong H^1(G, {\mathbb{Q}}/{\mathbb{Z}}) = \operatorname{Hom}(G, {\mathbb{Q}}/{\mathbb{Z}})$，它对 ${\mathbb{Z}}/4$ 是 ${\mathbb{Z}}/4$，对 ${\mathbb{Z}}/2 \times {\mathbb{Z}}/2$ 是 $({\mathbb{Z}}/2)^2$。系数为域时只需维数，扩张问题不出现，这正是例 6.40 用 ${\mathbb{F}}_p$ 系数的原因。
 
-## 6.4 符号与形式化镜像
+## 6.4 符号与形式化计算
 
 ### 6.4.1 Python：在 ${\mathbb{F}}_p$ 上解上链方程
 
 ——
 
-#### 数值与代码镜像：Python / NumPy：小群的 $H^1, H^2$ 与扩张的逐类识别
+#### Python / NumPy：小群的 $H^1, H^2$ 与扩张的逐类识别
 
 命题 6.3 把 $H^n(G, M)$ 化为有限维线性代数：当 $G$ 有限、$M = {\mathbb{F}}_p$ 时，$C^n(G, M) = {\mathbb{F}}_p^{|G|^n}$，$d^n$ 是一个 $|G|^{n+1} \times |G|^n$ 矩阵，$\dim H^n = \dim C^n - \operatorname{rank} d^n - \operatorname{rank} d^{n-1}$。脚本以乘法表表示群（$0$ 号元为单位元），以特征标 $\chi\colon G \to \{\pm 1\}$ 表示一维模 $g \cdot m = \chi(g)m$，按 (6.1) 组装 $d^0, d^1, d^2$，用模 $p$ 的 Gauss 消元求秩；再把 $\operatorname{ker} d^2$ 的向量逐个加入 $\operatorname{im} d^1$ 的张成组，挑出 $H^2$ 的一组上循环代表。对 $G = {\mathbb{Z}}/2 \times {\mathbb{Z}}/2$，脚本取遍 $H^2$ 的 $8$ 个类，用定理 6.7 第三步的乘法造出 $8$ 阶群 $E_c$，按满足 $x^2 = e$ 的元素个数判定其型（$({\mathbb{Z}}/2)^3$、${\mathbb{Z}}/4 \times {\mathbb{Z}}/2$、$D_4$、$Q_8$ 中依次有 $8, 4, 6, 2$ 个）。
 
@@ -624,7 +624,7 @@ print("normalized Q8 cocycle:", cls[types.index("Q8")].reshape(4, 4).tolist())
 
 ——
 
-#### 数值与代码镜像：Lean 4：交叉同态、主交叉同态与补群
+#### Lean 4：交叉同态、主交叉同态与补群
 
 Mathlib 的表示论部分另有以表示 $\mathrm{Rep}\,k\,G$ 为系数、由非齐次上链复形定义的群上同调 `groupCohomology`。这里为自足起见，只用 `Group`、`AddCommGroup` 与 `DistribMulAction` 三个结构类，从定义出发陈述三件事：交叉同态把单位元送到 $0$；主交叉同态是交叉同态（即 $B^1 \subseteq Z^1$）；在半直积 $M \rtimes G$（乘法 $(a, g)(b, h) = (a + gb, gh)$）中，截面 $g \mapsto (f(g), g)$ 保持乘法当且仅当 $f$ 是交叉同态，这正是定理 6.5 (1) 的核心等价。标量作用用 ASCII 形式 `HSMul.hSMul g m` 书写。
 
@@ -678,10 +678,10 @@ theorem section_hom_iff (f : G -> M) :
 ——
 
 > [!NOTE] 分类不变量账本与跨章贯通
-> - **群（上）同调、Tate 上同调与杯积**：交换核、作用给定的群扩张由 $H^2(G, M)$ 分类，补群共轭类由 $H^1(G, M)$ 分类；对偶的群同调满足 $H_1(G, {\mathbb{Z}}) \cong G^{\mathrm{ab}}$ 与 Hopf 公式 $H_2(G, {\mathbb{Z}}) \cong (R \cap [F, F])/[F, R]$（有限群时对应 Schur 乘子，第 3.2 节）。对有限群，Tate 上同调 $\widehat{H}^n(G, M)$ 沿范数映射统一正负次数；杯积赋予 $H^\bullet(G, R)$ 分次交换代数结构，并在局部类域论中借基本类诱导 Tate 同构与局部 Artin 互反律（卷六·第 1.3 节）。
+> - **群（上）同调、Tate 上同调与杯积**：交换核、作用给定的群扩张由 $H^2(G, M)$ 分类，补群共轭类由 $H^1(G, M)$ 分类；对偶的群同调满足 $H_1(G, {\mathbb{Z}}) \cong G^{\mathrm{ab}}$ 与 Hopf 公式 $H_2(G, {\mathbb{Z}}) \cong (R \cap [F, F])/[F, R]$（有限群时对应 Schur 乘子，第 3.2 节）。对有限群，Tate 上同调 $\widehat{H}^n(G, M)$ 沿范数映射统一正负次数；杯积赋予 $H^\bullet(G, R)$ 分次交换代数结构，并在局部类域论中借基本类诱导 Tate 同构与局部 Artin 互反律（卷六第 1.3 节）。
 > - **代数形变与循环同调**：无穷小形变由 $\mathit{HH}^2(A)$ 分类，障碍在 $\mathit{HH}^3(A)$，$\mathit{HH}^1$ 是外导子，$\mathit{HH}^0$ 是中心；可分代数满足 $\mathit{HH}^{\ge 1} = 0$；光滑交换代数的 $\mathit{HH}_\bullet$ 与 $\mathit{HH}^\bullet$ 由 HKR 定理给出为微分形式与多向量场。结合 Connes $B$-算子构造的循环同调 $HC_n(A)$ 经 SBI 长正合列与 $\mathit{HH}_n(A)$ 相连，在光滑交换情形复原 de Rham 上同调。交换代数的形变与余切复形见第 16 章。
 > - **计算工具**：$H^n = \operatorname{Ext}^n$、$H_n = \operatorname{Tor}_n$（第 5.3 节）可由标准分解、周期分解或 Koszul 分解计算；循环群 Tate 上同调在全部整数次上 $2$-周期；有限群上同调被 $|G|$ 零化；LHS 谱序列与五项正合列把 $G$ 的上同调拆成 $N$ 与 $G/N$ 的上同调，但 $E_\infty$ 只确定分次对象。
-> - **跨章接口**：$H^1(\operatorname{Gal}(L/K), L^\times) = 0$ 即 Hilbert 定理 90（第 8.2 节）；$H^2(\operatorname{Gal}(L/K), L^\times)$ 是相对 Brauer 群，循环情形化为范数商；导出函子与导出范畴分别见卷一·第 10、17 章；Serre 谱序列与分类空间 $BG$ 分别见卷五·第 11、14 章。
+> - **跨章接口**：$H^1(\operatorname{Gal}(L/K), L^\times) = 0$ 即 Hilbert 定理 90（第 8.2 节）；$H^2(\operatorname{Gal}(L/K), L^\times)$ 是相对 Brauer 群，循环情形化为范数商；导出函子与导出范畴分别见卷一第 10、17 章；Serre 谱序列与分类空间 $BG$ 分别见卷五第 11、14 章。
 
 ## 本章习题
 

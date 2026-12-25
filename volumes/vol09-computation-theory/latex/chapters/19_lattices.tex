@@ -4,7 +4,7 @@
 \chapter{LWE、后量子密码与全同态加密}\label{ch:19}
 
 \begin{intuition}[微小噪声引发的计算相变与同态计算]
-欧氏格、Minkowski 凸体定理、Babai 最近平面法与 LLL 格基约简已归入卷六·第~6 章。本章在此几何地基上建立对偶格高斯平滑理论、带误差学习（LWE / Ring-LWE）、Regev 公钥加密以及 GSW 全同态加密（FHE），并鸟瞰后量子密码四大技术路线与 ABE/FE/iO 高级原语。
+欧氏格、Minkowski 凸体定理、Babai 最近平面法与 LLL 格基约简已归入卷六第~6 章。本章在此几何地基上建立对偶格高斯平滑理论、带误差学习（LWE / Ring-LWE）、Regev 公钥加密以及 GSW 全同态加密（FHE），并鸟瞰后量子密码四大技术路线与 ABE/FE/iO 高级原语。
 \end{intuition}
 
 \section{对偶格、高斯平滑参数与 LWE / Ring-LWE}\label{sec:ch20-lwe-fhe}
@@ -185,7 +185,7 @@ GSW FHE & $\Z_q^{(n+1)\times N}$ 小工具 & 不对称准线性 & 无（特征�
     \item \emph{Merkle 认证树}：把 $2^h$ 个独立 OTS 公钥作为叶节点构建深度 $h$ 的二叉树哈希，以单一根哈希作为长期公钥；每次签名附带所用 OTS 公钥与长 $h$ 的兄弟哈希认证路径，但须严格维护叶索引状态以防重用。
     \item \emph{无状态超树（SPHINCS+ / SLH-DSA）}：将多层 Merkle 树嵌套为总叶数逾 $2^{60}$ 的虚拟超树，并在最底层配备少量次签名（FORS）；每次签名由消息与私钥经伪随机函数确定性选出一片随机叶，碰撞概率可忽略，从而彻底摆脱状态同步隐患并成为标准化后量子无状态哈希签名方案。
   \end{itemize}
-  \item \textbf{基于同源的密码概览}（Isogeny-based Cryptography）：依托有限域 $\F_{p^2}$ 上\term{超奇异椭圆曲线}（衔卷六·第~3 章）之间低次有理同态——\term{同源映射}（isogeny）——所构成的 Ramanujan 扩图（第~6 章）上的寻路困难性。同源体制以极短密钥与密文尺寸著称；早期在协议中公开特定挠点像的密钥交换方案（SIDH / SIKE）已于 2022 年被 Castryck--Decru 等人借助高维阿贝尔簇中的 Kani 定理在经典多项式时间内攻破，当代研究遂转向不泄露挠点辅助信息的无挠点协议（例如利用四元数代数理想与 Deuring 对应构造的极短签名方案 SQIsign）。
+  \item \textbf{基于同源的密码概览}（Isogeny-based Cryptography）：依托有限域 $\F_{p^2}$ 上\term{超奇异椭圆曲线}（衔卷六第~3 章）之间低次有理同态——\term{同源映射}（isogeny）——所构成的 Ramanujan 扩图（第~6 章）上的寻路困难性。同源体制以极短密钥与密文尺寸著称；早期在协议中公开特定挠点像的密钥交换方案（SIDH / SIKE）已于 2022 年被 Castryck--Decru 等人借助高维阿贝尔簇中的 Kani 定理在经典多项式时间内攻破，当代研究遂转向不泄露挠点辅助信息的无挠点协议（例如利用四元数代数理想与 Deuring 对应构造的极短签名方案 SQIsign）。
 \end{enumerate}
 \end{proposition}
 
@@ -232,7 +232,7 @@ GSW FHE & $\Z_q^{(n+1)\times N}$ 小工具 & 不对称准线性 & 无（特征�
 
 % ----------------------------------------------------------------------------
 
-\section{算法镜像：Python LWE 与 GSW 同态噪声追踪}\label{sec:ch19-lwe-code-mirror}
+\section{算法实现：Python LWE 与 GSW 同态噪声追踪}\label{sec:ch19-lwe-code-mirror}
 
 \begin{codemirror}[Python LWE 加法雪崩与 GSW 矩阵同态噪声追踪]
 \begin{pythoncode}
@@ -309,7 +309,7 @@ print(f"GSW chain ||e||_inf (d=0..3): {norms}, NAND(1,1)={gsw_dec(C_nand)}")
 
 \begin{masterbox}[多维视角与跨卷贯通：格几何、平滑对偶与密码原语]
 \begin{enumerate}
-  \item \textbf{与数论几何和调和分析的接口}：Minkowski 凸体定理与 LLL 约简见卷六·第~6 章；定义~\ref{def:ch20-dual-smoothing} 与命题~\ref{prop:ch20-smoothing-flat} 的核心工具是欧氏格上的 Poisson 求和公式（卷三·第~9 章），它把对偶格最短向量下界 $\lambda_1(\Lambda^*)$ 直接转化为原格离散高斯平滑参数上界。
+  \item \textbf{与数论几何和调和分析的接口}：Minkowski 凸体定理与 LLL 约简见卷六第~6 章；定义~\ref{def:ch20-dual-smoothing} 与命题~\ref{prop:ch20-smoothing-flat} 的核心工具是欧氏格上的 Poisson 求和公式（卷三第~9 章），它把对偶格最短向量下界 $\lambda_1(\Lambda^*)$ 直接转化为原格离散高斯平滑参数上界。
   \item \textbf{与代数算法和复杂性的接口}：Ring-LWE 的环乘加速依赖第~16 章负包裹 NTT；Regev 公钥加密安全性依托剩余哈希引理与判别 LWE；Classic McEliece 与 SPHINCS+ 分别回调第~17 章纠错码与第~18 章哈希原语，共同构成多元抗量子安全防线。
 \end{enumerate}
 \end{masterbox}

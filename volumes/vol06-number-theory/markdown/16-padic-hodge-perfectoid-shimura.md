@@ -234,7 +234,7 @@ $$
 
 ## 16.2 Fontaine 周期环与 $p$-进 Hodge 理论
 
-在复几何中（参见卷五·第 18 章），紧 Kähler 流形的 Betti 上同调与 de Rham 上同调在系数扩张至 ${\mathbb{C}}$ 后发生 Hodge 分解；然而在 $p$-进域 $K/{\mathbb{Q}}_p$ 上，光滑射影簇 $X/K$ 的 $p$-进平展上同调 $H^i_{\text{ét}}(X_{\overline{K}}, {\mathbb{Q}}_p)$ 是带有连续 $G_K \coloneqq \operatorname{Gal}(\overline{K}/K)$-作用的 ${\mathbb{Q}}_p$-向量空间，而代数 de Rham 上同调 $H^i_{\mathrm{dR}}(X/K)$ 是带 Hodge 滤过的 $K$-向量空间。为了在二者之间建立比较同构，系数环 ${\mathbb{C}}$ 必须替换为一套既携带 $G_K$-作用、又携带滤过、Frobenius 与单值算子的 Fontaine 周期环体系。
+在复几何中（参见卷五第 18 章），紧 Kähler 流形的 Betti 上同调与 de Rham 上同调在系数扩张至 ${\mathbb{C}}$ 后发生 Hodge 分解；然而在 $p$-进域 $K/{\mathbb{Q}}_p$ 上，光滑射影簇 $X/K$ 的 $p$-进平展上同调 $H^i_{\text{ét}}(X_{\overline{K}}, {\mathbb{Q}}_p)$ 是带有连续 $G_K \coloneqq \operatorname{Gal}(\overline{K}/K)$-作用的 ${\mathbb{Q}}_p$-向量空间，而代数 de Rham 上同调 $H^i_{\mathrm{dR}}(X/K)$ 是带 Hodge 滤过的 $K$-向量空间。为了在二者之间建立比较同构，系数环 ${\mathbb{C}}$ 必须替换为一套既携带 $G_K$-作用、又携带滤过、Frobenius 与单值算子的 Fontaine 周期环体系。
 
 全文固定有限扩张 $K/{\mathbb{Q}}_p$，剩余域 $k$，最大非分歧子扩张 $K_0 \coloneqq W(k)[1/p] \subset K$，代数闭包 $\overline{K}$ 及其 $p$-进完备化 ${\mathbb{C}}_p \coloneqq \widehat{\overline{K}}$（带整数环 ${\mathcal{O}}_{{\mathbb{C}}_p}$）。记 $\chi_{\mathrm{cyc}} : G_K \to {\mathbb{Z}}_p^\times$ 为 $p$-进分圆特征标，令 ${\mathbb{C}}_p(r) \coloneqq {\mathbb{C}}_p \otimes_{{\mathbb{Q}}_p} {\mathbb{Q}}_p(\chi_{\mathrm{cyc}}^r)$。
 
@@ -356,7 +356,7 @@ $$
 > $$
 >
 >   （半稳定情形以 Hyodo–Kato 上同调与 $\mathbf{B}_{\mathrm{st}}$ 替换）。
-> 3. **（棱镜上同调概览）**一个**棱镜**（prism）是指对偶 $(A, I)$，其中 $A$ 为配备 Frobenius 提升算子 $\delta$（满足 $\varphi(x) = x^p + p\delta(x)$）的 $\delta$-环，$I \subset A$ 为 Cartier 除子理想且 $A$ 关于 $(p, I)$ 导出完备、满足 $p \in I + \varphi(I)A$（典范例为 $(A_{\inf}, (\xi))$）。对 $A/I$ 上光滑形式概形 $\mathfrak{X}$，存在统一的整系数**棱镜上同调**（prismatic cohomology）$R\Gamma_{\triangle}(\mathfrak{X}/A)$，其在不同基换下同时回收 de Rham（模 $I$）、Hodge–Tate（模 $I$ 加共轭滤过）、晶态（在晶态棱镜 $(W(k), (p))$ 处）与 $p$-进平展上同调（反转 $I$ 并取 $\varphi$-不动点），且通过 Nygaard 滤过与拓扑循环同调 $\mathrm{TC}^-$/$\mathrm{THH}$ 的圆周等变结构相连（衔接卷四·第 21 章的谱代数几何迹方法）。
+> 3. **（棱镜上同调概览）**一个**棱镜**（prism）是指对偶 $(A, I)$，其中 $A$ 为配备 Frobenius 提升算子 $\delta$（满足 $\varphi(x) = x^p + p\delta(x)$）的 $\delta$-环，$I \subset A$ 为 Cartier 除子理想且 $A$ 关于 $(p, I)$ 导出完备、满足 $p \in I + \varphi(I)A$（典范例为 $(A_{\inf}, (\xi))$）。对 $A/I$ 上光滑形式概形 $\mathfrak{X}$，存在统一的整系数**棱镜上同调**（prismatic cohomology）$R\Gamma_{\triangle}(\mathfrak{X}/A)$，其在不同基换下同时回收 de Rham（模 $I$）、Hodge–Tate（模 $I$ 加共轭滤过）、晶态（在晶态棱镜 $(W(k), (p))$ 处）与 $p$-进平展上同调（反转 $I$ 并取 $\varphi$-不动点），且通过 Nygaard 滤过与拓扑循环同调 $\mathrm{TC}^-$/$\mathrm{THH}$ 的圆周等变结构相连（衔接卷四第 21 章的谱代数几何迹方法）。
 
 **证明要点.** (1) 包含关系由 $\mathbf{B}_{\mathrm{cris}} \subset \mathbf{B}_{\mathrm{st}} \subset \mathbf{B}_{\mathrm{dR}}$ 及取相伴分次 $\mathbf{B}_{\mathrm{HT}} = \mathrm{gr}^\bullet \mathbf{B}_{\mathrm{dR}}$ 立刻导出（若 $B_1 \subset B_2$ 且 $\dim D_{B_1}(V) = \dim V$，则 $B_2 \otimes_{E_1} D_{B_1}(V) \cong B_2 \otimes_{{\mathbb{Q}}_p} V$，取 $G_K$-不动点立得 $\dim_{E_2} D_{B_2}(V) = \dim V$）。严格性可由显式低维反例见证：例 16.10 的 Tate 椭圆曲线是半稳定但非晶态的；经非平凡有限特征标扭转后的晶态表示是 de Rham 但非半稳定的；而 $H^1(G_K, {\mathbb{Q}}_p(r))$ 在 $r \ge 2$ 非零，构造出的非分裂扩张 $0 \to {\mathbb{Q}}_p(r) \to V \to {\mathbb{Q}}_p \to 0$ 是 Hodge–Tate 但非 de Rham 的。
 
@@ -459,7 +459,7 @@ $$
 
 ![矢量示意图](./figures/tikz-e21b086954.svg)
 
-## 16.4 计算镜像、常见误区与跨卷贯通
+## 16.4 数值实验、常见误区与跨卷贯通
 
 > [!WARNING] $p$-进测度、周期环与类完美几何中的三类常见误区
 > 1. **混淆实值 Haar 测度与 $p$-进测度**：${\mathbb{Z}}_p$ 上的实值 Haar 测度满足 $\mu_{\mathrm{Haar}}(a + p^n{\mathbb{Z}}_p) = p^{-n}$，在 $p$-进范数下 $|p^{-n}|_p = p^n \to \infty$ 无界，故它*不是* $p$-进测度（也无法直接积分连续函数）。这正是构造 Kubota–Leopoldt $p$-进 $L$-函数必须引入平滑因子 $c$（Mazur 测度）的原因。
@@ -595,7 +595,7 @@ for k, exp_d in ((2, 0), (4, 1), (12, 3)):
 
 > [!NOTE] 多维视角与跨卷贯通：从 Iwasawa 测度到 $p$-进几何 Langlands
 > 1. **与卷六前十五章的汇合**：第 1 章的局部域分歧理论在第 16.2–16.3 节演化为深度分歧塔与类完美域；第 3 章的模形式、椭圆曲线与 Langlands 对应经本章模符号 $p$-进 $L$-函数、Shimura 簇 Hodge–Tate 周期映射与 $\mathrm{Bun}_G$ 几何化获得 $p$-进刚性结构；第 10 章的局部类域论与第 15 章的 Iwasawa 主猜想直接在本章 Amice 同构与 Mazur 测度中落地为可计算对象。
-> 2. **跨卷回响与后文铺垫**：本章的 $p$-进比较定理呼应卷四·第 12 章平展上同调与卷五·第 18 章经典复 Hodge 理论；棱镜上同调直接对接卷四·第 21 章的 $\mathrm{THH}/\mathrm{TC}$ 谱代数几何迹方法；钻石与严格完全不连通空间的技术底座亦同源地通向卷四·第 22 章的凝缩数学，并为本卷第 19–20 章算术张量几何中的 $p$-进局部估值与 Hodge 滤过提供工具储备。
+> 2. **跨卷回响与后文铺垫**：本章的 $p$-进比较定理呼应卷四第 12 章平展上同调与卷五第 18 章经典复 Hodge 理论；棱镜上同调直接对接卷四第 21 章的 $\mathrm{THH}/\mathrm{TC}$ 谱代数几何迹方法；钻石与严格完全不连通空间的技术底座亦同源地通向卷四第 22 章的凝缩数学，并为本卷第 19–20 章算术张量几何中的 $p$-进局部估值与 Hodge 滤过提供工具储备。
 
 ## 本章习题
 

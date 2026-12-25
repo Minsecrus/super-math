@@ -79,7 +79,7 @@ $$
 
 令 $\Delta t \to 0$，上极限不超过 $(K_T+M_T)\varepsilon$；由 $\varepsilon$ 任意性即得收敛。
 
-（$\Rightarrow$：收敛 $\implies$ 稳定）采用反证法，借助卷三·第 11 章中的 Banach–Steinhaus 一致有界性原理。若格式不稳定，则存在序列 $\Delta t_k \to 0$ 与整数 $n_k \ge 0$ 满足 $0 \le t_k \coloneqq n_k \Delta t_k \le T$，而算子范数 $\|C_{\Delta t_k}^{n_k}\| \to \infty$。由于闭区间 $[0,T]$ 紧致，抽取子列（仍记为原指标）使 $t_k \to t_* \in [0,T]$。然而由格式收敛性，对*每一个*固定向量 $u_0 \in X$，均有
+（$\Rightarrow$：收敛 $\implies$ 稳定）采用反证法，借助卷三第 11 章中的 Banach–Steinhaus 一致有界性原理。若格式不稳定，则存在序列 $\Delta t_k \to 0$ 与整数 $n_k \ge 0$ 满足 $0 \le t_k \coloneqq n_k \Delta t_k \le T$，而算子范数 $\|C_{\Delta t_k}^{n_k}\| \to \infty$。由于闭区间 $[0,T]$ 紧致，抽取子列（仍记为原指标）使 $t_k \to t_* \in [0,T]$。然而由格式收敛性，对*每一个*固定向量 $u_0 \in X$，均有
 
 $$
 \lim_{k\to\infty} C_{\Delta t_k}^{n_k} u_0 = E(t_*) u_0,
@@ -187,7 +187,7 @@ $$
 首项误差是*奇数阶色散项* $u_{xxx}$ 而非耗散项：不同波数 $k$ 的 Fourier 分量相速度偏离 $c$（高频滞后），从而在间断后方分离出一串非物理色散波纹。
 
 > [!WARNING] FTCS 对流格式：满足依赖域却无条件不稳定
-> 许多初学者误以为只要步长满足 Courant 数 $|\nu| = |c|\Delta t/\Delta x \le 1$，显式差分格式就必然稳定。命题 8.4(2) 给出了明确反例：线性对流的 FTCS 格式其数值模板 $[x_{j-1}, x_{j+1}]$ 在 $|\nu|\le 1$ 时确实完整覆盖真实特征依赖点 $x_j - c\Delta t$，但计算其修正方程却得
+> 许多初学者误以为只要步长满足 Courant 数 $|\nu| = |c|\Delta t/\Delta x \le 1$，显式差分格式就必然稳定。命题 8.4(2) 给出了明确反例：线性对流的 FTCS 格式其数值模板 $[x_{j-1}, x_{j+1}]$ 在 $|\nu|\le 1$ 时确实完整覆盖真实特征依赖点 $x_j - c\Delta t$，但计算其修正方程可得
 >
 > $$
 > u_t + c u_x = -\frac{c^2\Delta t}{2} u_{xx} + O(\Delta x^2),
@@ -414,7 +414,7 @@ $$
 Lax–Wendroff 定理 8.9 保证了守恒格式的极限是弱解，但弱解并不唯一。为了从无穷多弱解中挑选出与黏性极限 $u_t + f(u)_x = \varepsilon u_{xx}$（$\varepsilon\to 0^+$）一致的唯一物理**熵解**，必须引入热力学第二定律的数学对应——凸熵不等式。
 
 > [!NOTE] 定义 8.14（凸熵对、Lax 熵条件与稀疏波）
-> 称光滑函数对 $(\eta, q)$ 为守恒律 (8.7) 的**凸熵对**（convex entropy pair），若 $\eta''(u) > 0$ 且**熵通量** $q$ 满足相容关系 $q'(u) = \eta'(u) f'(u)$（本节侧重严格凸光滑熵 $\eta''>0$，与卷三·第 17 章一般凸熵 $\eta''\ge 0$ 及 Kruzhkov 熵族完全衔接）。
+> 称光滑函数对 $(\eta, q)$ 为守恒律 (8.7) 的**凸熵对**（convex entropy pair），若 $\eta''(u) > 0$ 且**熵通量** $q$ 满足相容关系 $q'(u) = \eta'(u) f'(u)$（本节侧重严格凸光滑熵 $\eta''>0$，与卷三第 17 章一般凸熵 $\eta''\ge 0$ 及 Kruzhkov 熵族完全衔接）。
 >
 > 1. 弱解 $u$ 称为**熵解**（entropy solution），若对任意凸熵对 $(\eta, q)$ 与任意非负测试函数 $0 \le \varphi \in C_c^\infty({\mathbb{R}}\times(0,\infty))$，在分布意义下成立**熵不等式** $\partial_t \eta(u) + \partial_x q(u) \le 0$，即
 >
@@ -683,7 +683,7 @@ $$
 
 当间断穿越 $S_k$ 时，差分跳变为 $O(1)$ 使 $\beta_k = \Theta(1)$，而完全处于光滑侧的子模板 $S_r$ 保持 $\beta_r = O(\Delta x^2)$，此时精确有 $\frac{\omega_k}{\omega_r} = \frac{d_k}{d_r}\bigl(\frac{\varepsilon+\beta_r}{\varepsilon+\beta_k}\bigr)^2$。若取尺度相关参数 $\varepsilon = O(\Delta x^2)$，则分子为 $O(\Delta x^2)$ 而分母为 $\Theta(1)$，故 $\omega_k/\omega_r = O(\Delta x^4)\to 0$；若 $\varepsilon > 0$ 保持固定常数，则在 $\varepsilon \ll \beta_r \ll \beta_k$ 区域呈现 $O(\Delta x^4)$ 衰减，而在 $\Delta x\to 0$ 或 $\beta_r=0$ 时趋于正定小量 $\frac{d_k}{d_r}\bigl(\frac{\varepsilon}{\varepsilon+\beta_k}\bigr)^2 = O(\varepsilon^2)$。实用中将 WENO5 空间重构（向量方程组沿 Roe 局部特征方向逐分量执行）与三阶强稳定保持 Runge–Kutta（SSP-RK3）配对，并在光滑极值点处可改用 WENO-Z 全局指示子 $\tau_5 \coloneqq |\beta_0-\beta_2|$ 避免退阶。 $\blacksquare$
 
-## 8.4 数值镜像：无粘 Burgers 激波、稀疏波与高分辨率格式对比
+## 8.4 数值实验：无粘 Burgers 激波、稀疏波与高分辨率格式对比
 
 本节以纯 Python（NumPy）实现一维无粘 Burgers 方程 $u_t + (u^2/2)_x = 0$ 的多格式对比实验（在计算流体力学与气象模拟的工业生产中，高维非结构网格上的同类有限体积与间断 Galerkin 求解常由 `CLAWPACK`、`OpenFOAM` 等框架实现）。在区间 $[0,1]$（$N=200$ 格，$\Delta x=0.005$，$\Delta t = 0.4\Delta x$，演进 $200$ 步至 $T=0.4$）上同台检验两类典型 Riemann 初值：
 
@@ -812,8 +812,8 @@ MUSCL   L1=3.2171e-03 TV=1.500
 > [!NOTE] 多维视角与跨卷贯通：守恒、单调性与物理因果的离散统一
 > 本章建立的离散守恒律结构与全书前后各卷相互衔接：
 >
-> 1. **分析与泛函接口**：Lax–Richtmyer 等价定理是卷三·第 11 章 Banach–Steinhaus 一致有界性原理在数值偏微分方程中的典范应用；而双曲熵解的唯一性与总变差紧致性直接呼应卷三·第 5、15、17 章关于有界变差函数、分布导数与双曲守恒律弱解的理论。
-> 2. **常微与图论接口**：抛物型隐式格式的 A/L 稳定性与第 7 章刚性常微分方程的绝对稳定域同源；有限体积中“共享界面通量正负抵消”的代数恒等式，与卷九·第 6 章图论中的有向关联矩阵散度结构完全同构。
+> 1. **分析与泛函接口**：Lax–Richtmyer 等价定理是卷三第 11 章 Banach–Steinhaus 一致有界性原理在数值偏微分方程中的典范应用；而双曲熵解的唯一性与总变差紧致性直接呼应卷三第 5、15、17 章关于有界变差函数、分布导数与双曲守恒律弱解的理论。
+> 2. **常微与图论接口**：抛物型隐式格式的 A/L 稳定性与第 7 章刚性常微分方程的绝对稳定域同源；有限体积中“共享界面通量正负抵消”的代数恒等式，与卷九第 6 章图论中的有向关联矩阵散度结构完全同构。
 > 3. **后续章节接口**：下一章（第 9 章）将转向椭圆与抛物问题的变分弱形式与有限元/间断 Galerkin 离散，其中间断 Galerkin 正是通过在本章的单元界面上引入数值通量，把有限元的高阶局部逼近与有限体积的守恒激波捕捉融为一体。
 
 ## 本章习题

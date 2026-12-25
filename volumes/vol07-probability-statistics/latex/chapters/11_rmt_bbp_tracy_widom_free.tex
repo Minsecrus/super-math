@@ -6,7 +6,7 @@
 \begin{intuition}[从宏观经验谱极限深入局部边缘普适性与大维渐近自由性]
 第~4 章建立了随机矩阵的一阶宏观谱理论：Wigner 半圆律与 Marchenko--Pastur（MP）律刻画经验谱测度的整体弱极限，而 $\varepsilon$-网与矩阵 Bernstein 界提供非渐近算子范数上界。然而在高维统计检验、量子混沌谱统计与非平衡界面生长中，真正决定可检测性与极值分布的是\emph{微观特征值统计}——体部相邻特征值在 $O(n^{-1})$ 尺度上的刚性排斥、软边缘最大特征值在 $O(n^{-2/3})$ 尺度上的非高斯涨落，以及低秩信号叠加噪声时离群特征值的相变阈值。
 
-本章沿四条主线推进随机矩阵的深层结构：(1) 在高斯正交/酉/辛系综与 Dyson $\beta$-系综框架下，借助正交多项式 Christoffel--Darboux 核与 Fredholm 行列式严格导出体部正弦核与边缘 Airy 核，刻画 Tracy--Widom 分布 $F_1, F_2, F_4$ 的 Painlev\'e II 表示与左右非对称尾部；(2) 建立有限秩尖峰 Wigner 与尖峰 Wishart 模型的 Baik--Ben Arous--P\'ech\'e（BBP）相变三态涨落相图，并由此导出矩形矩阵去噪的 Gavish--Donoho 最优奇异值收缩器；(3) 阐明现代随机矩阵普适性证明的 Erd\H{o}s--Yau--Schlein 三步策略（局部半圆律、Dyson 布朗运动短时弛豫与 Green 函数比较）及 Tao--Vu 四矩定理，同时衔接卷三·第~22 章自由概率，以渐近自由性、$R/S$-变换与自由压缩处理矩阵和与乘积谱（如 MANOVA 律），并概览重尾 L\'evy 矩阵谱；(4) 通过 Bornemann Nystr\"om 数值求积与蒙特卡洛实验定量检验 Airy 核 Fredholm 行列式与 BBP 相变分岔。
+本章沿四条主线推进随机矩阵的深层结构：(1) 在高斯正交/酉/辛系综与 Dyson $\beta$-系综框架下，借助正交多项式 Christoffel--Darboux 核与 Fredholm 行列式严格导出体部正弦核与边缘 Airy 核，刻画 Tracy--Widom 分布 $F_1, F_2, F_4$ 的 Painlev\'e II 表示与左右非对称尾部；(2) 建立有限秩尖峰 Wigner 与尖峰 Wishart 模型的 Baik--Ben Arous--P\'ech\'e（BBP）相变三态涨落相图，并由此导出矩形矩阵去噪的 Gavish--Donoho 最优奇异值收缩器；(3) 阐明现代随机矩阵普适性证明的 Erd\H{o}s--Yau--Schlein 三步策略（局部半圆律、Dyson 布朗运动短时弛豫与 Green 函数比较）及 Tao--Vu 四矩定理，同时衔接卷三第~22 章自由概率，以渐近自由性、$R/S$-变换与自由压缩处理矩阵和与乘积谱（如 MANOVA 律），并概览重尾 L\'evy 矩阵谱；(4) 通过 Bornemann Nystr\"om 数值求积与蒙特卡洛实验定量检验 Airy 核 Fredholm 行列式与 BBP 相变分岔。
 \end{intuition}
 
 % ============================================================================
@@ -180,7 +180,7 @@ Christoffel--Darboux 公式 \eqref{eq:ch11-cd} 将含 $n$ 项求和的核 $K_n$ 
 \[
   R_2(u, v) = \det\begin{pmatrix} 1 & K_{\mathrm{sine}}(u, v) \\ K_{\mathrm{sine}}(v, u) & 1 \end{pmatrix} = 1 - \left(\frac{\sin(\pi r)}{\pi r}\right)^2, \qquad r \coloneqq |u - v|.
 \]
-当 $r\to 0$ 时，$R_2(r) = \frac{\pi^2}{3}r^2 + O(r^4)$ 按平方阶消失，体现 $\beta=2$ 强排斥；反观单位强度齐次 Poisson 点过程（无相互作用随机谱），其 $2$-点关联恒为 $1$，最近邻间距服从在原点取最大值的指数分布 $p_{\mathrm{Poi}}(s) = e^{-s}$。而在随机矩阵体部，相邻能级间距分布与 $2\times 2$ 高斯系综精确导出的 \term{Wigner 间隔猜想}（Wigner surmise）$p_1(s) = \frac{\pi}{2}s e^{-\pi s^2/4}$、$p_2(s) = \frac{32}{\pi^2}s^2 e^{-4s^2/\pi}$ 高度吻合（推导见习题~\ref{ex:ch11-1}）。跨学科地，卷六·第~11 章讨论的 Montgomery 对偶关联猜想指出，Riemann $\zeta(\frac{1}{2} + \mathrm{i}t)$ 在临界线上的高处非平凡零点经平均密度 $\frac{1}{2\pi}\ln\frac{t}{2\pi}$ 展开后，其对关联函数同样精确满足 $1 - \bigl(\frac{\sin(\pi r)}{\pi r}\bigr)^2$，呈现与 GUE 体正弦核相同的量子混沌排斥统计。
+当 $r\to 0$ 时，$R_2(r) = \frac{\pi^2}{3}r^2 + O(r^4)$ 按平方阶消失，体现 $\beta=2$ 强排斥；反观单位强度齐次 Poisson 点过程（无相互作用随机谱），其 $2$-点关联恒为 $1$，最近邻间距服从在原点取最大值的指数分布 $p_{\mathrm{Poi}}(s) = e^{-s}$。而在随机矩阵体部，相邻能级间距分布与 $2\times 2$ 高斯系综精确导出的 \term{Wigner 间隔猜想}（Wigner surmise）$p_1(s) = \frac{\pi}{2}s e^{-\pi s^2/4}$、$p_2(s) = \frac{32}{\pi^2}s^2 e^{-4s^2/\pi}$ 高度吻合（推导见习题~\ref{ex:ch11-1}）。跨学科地，卷六第~11 章讨论的 Montgomery 对偶关联猜想指出，Riemann $\zeta(\frac{1}{2} + \mathrm{i}t)$ 在临界线上的高处非平凡零点经平均密度 $\frac{1}{2\pi}\ln\frac{t}{2\pi}$ 展开后，其对关联函数同样精确满足 $1 - \bigl(\frac{\sin(\pi r)}{\pi r}\bigr)^2$，呈现与 GUE 体正弦核相同的量子混沌排斥统计。
 \end{example}
 
 % ============================================================================
@@ -236,7 +236,7 @@ Christoffel--Darboux 公式 \eqref{eq:ch11-cd} 将含 $n$ 项求和的核 $K_n$ 
 
 \subsection{矩形尖峰矩阵与 Gavish--Donoho 最优奇异值收缩}
 
-在实际矩阵去噪、信号处理与低秩逼近（参见卷十·第~2 章 SVD 逼近与卷十·第~4 章随机化 SVD）中，观测对象常为矩形信号加噪声矩阵。BBP 机制表明：不仅弱信号会被噪声淹没，即便超临界信号，其样本奇异值也会系统性偏大，且样本左右奇异向量相对真实方向存在不可逆转角。因此最优去噪绝非简单截断或保留原奇异值，而必须施以精确收缩。
+在实际矩阵去噪、信号处理与低秩逼近（参见卷十第~2 章 SVD 逼近与卷十第~4 章随机化 SVD）中，观测对象常为矩形信号加噪声矩阵。BBP 机制表明：不仅弱信号会被噪声淹没，即便超临界信号，其样本奇异值也会系统性偏大，且样本左右奇异向量相对真实方向存在不可逆转角。因此最优去噪绝非简单截断或保留原奇异值，而必须施以精确收缩。
 
 \begin{proposition}[矩形 BBP 相变与 Gavish--Donoho 最优奇异值收缩]\label{prop:ch11-gavish-donoho}\idxtarget{idx:ch11-gavish-donoho-shrinkage}
 设观测矩阵 $Y = X + n^{-1/2} Z \in \R^{m\times n}$（$m \le n$，纵横比 $m/n \to \gamma \in (0, 1]$），其中未知低秩信号 $X = \sum_{i=1}^r \sigma_i u_i v_i^T$（$\sigma_1 > \cdots > \sigma_r > 0$，$u_i\in\R^m$ 与 $v_i\in\R^n$ 各自标准正交），噪声阵 $Z$ 的元素独立同分布、均值 $0$、方差 $1$ 且四阶矩有限。记 $Y$ 的经验奇异值分解为 $Y = \sum_{k=1}^m y_k \hat{u}_k \hat{v}_k^T$（噪声主体奇异值右端点为 $y_+ \coloneqq 1 + \sqrt{\gamma}$）。则：
@@ -333,7 +333,7 @@ Christoffel--Darboux 公式 \eqref{eq:ch11-cd} 将含 $n$ 项求和的核 $K_n$ 
 
 \subsection{渐近自由性、\texorpdfstring{$R/S$}{R/S}-变换、自由压缩与重尾矩阵概览}
 
-第~4 章与卷三·第~22 章已建立非交换概率空间 $(\mathcal{A}, \varphi)$ 中的 Voiculescu 自由独立性、非交叉划分格 $\mathrm{NC}(n)$、自由累积量 $\kappa_n$ 与加性 $R$-变换 $R_{\mu\boxplus\nu} = R_\mu + R_\nu$。下面将其与随机矩阵显式对接，并引入处理矩阵乘积谱的 $S$-变换与自由压缩。
+第~4 章与卷三第~22 章已建立非交换概率空间 $(\mathcal{A}, \varphi)$ 中的 Voiculescu 自由独立性、非交叉划分格 $\mathrm{NC}(n)$、自由累积量 $\kappa_n$ 与加性 $R$-变换 $R_{\mu\boxplus\nu} = R_\mu + R_\nu$。下面将其与随机矩阵显式对接，并引入处理矩阵乘积谱的 $S$-变换与自由压缩。
 
 \begin{theorem}[独立高斯与 Haar 酉旋转矩阵的渐近自由性与从属方程]\label{thm:ch11-asymp-free}
 在随机矩阵非交换概率空间 $\bigl(M_n(L^{\infty-}),\, \varphi_n \coloneqq \frac{1}{n}\E\Tr\bigr)$ 中：
@@ -410,7 +410,7 @@ Christoffel--Darboux 公式 \eqref{eq:ch11-cd} 将含 $n$ 项求和的核 $K_n$ 
 \end{pitfall}
 
 % ============================================================================
-\section{数值镜像：Fredholm 行列式求积与 BBP 相变扫描}\label{sec:ch11-code}
+\section{数值实验：Fredholm 行列式求积与 BBP 相变扫描}\label{sec:ch11-code}
 % ============================================================================
 
 本节以纯 Python（NumPy / SciPy，固定随机种子）完成两项核心数值验证：
@@ -529,8 +529,8 @@ BBP th=3.0: lam1=4.654(4.667) cos2=0.800(0.810)
 本章建立的微观谱理论、相变与自由概率接口在全书知识网络中承担多重枢纽作用：
 \begin{enumerate}
   \item \textbf{点过程与可积概率接口}：命题~\ref{prop:ch11-gaudin-mehta} 将 GUE 特征值直接纳入第~10 章的行列式点过程（DPP）框架；而 Airy 核与 Tracy--Widom 分布 $F_1, F_2$ 将在第~14 章再度作为 KPZ 非平衡界面生长、TASEP 与最后通过渗流（LPP）的 $1:2:3$ 标度普适极值律出现。
-  \item \textbf{算子代数与解析数论接口}：第~\ref{sec:ch11-univ} 节的渐近自由性与自由压缩直接对接卷三·第~22 章中自由群因子 $L(\mathbb{F}_n)$ 的压缩同构与自由概率分析侧；体部正弦核与对偶关联则直接衔接卷六·第~11 章关于 Riemann $\zeta$ 零点间隔与 Dirichlet $L$-函数临界线矩的随机矩阵模型。
-  \item \textbf{高维统计与数值计算接口}：BBP 相变阈值、超临界高斯涨落与 Gavish--Donoho 最优奇异值收缩为高维主成分分析、卷十·第~2 章与卷十·第~4 章低秩 SVD 去噪以及卷十·第~17 章随机特征回归与宽网络核谱分析提供精确的高维信噪比定量基准。
+  \item \textbf{算子代数与解析数论接口}：第~\ref{sec:ch11-univ} 节的渐近自由性与自由压缩直接对接卷三第~22 章中自由群因子 $L(\mathbb{F}_n)$ 的压缩同构与自由概率分析侧；体部正弦核与对偶关联则直接衔接卷六第~11 章关于 Riemann $\zeta$ 零点间隔与 Dirichlet $L$-函数临界线矩的随机矩阵模型。
+  \item \textbf{高维统计与数值计算接口}：BBP 相变阈值、超临界高斯涨落与 Gavish--Donoho 最优奇异值收缩为高维主成分分析、卷十第~2 章与卷十第~4 章低秩 SVD 去噪以及卷十第~17 章随机特征回归与宽网络核谱分析提供精确的高维信噪比定量基准。
 \end{enumerate}
 \end{masterbox}
 

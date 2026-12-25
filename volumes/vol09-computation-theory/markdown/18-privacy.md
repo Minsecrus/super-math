@@ -168,11 +168,11 @@ $$
 >
 > - **Algorithmica**：$\mathsf{P}=\mathsf{NP}$（或 $\mathsf{NP}\subseteq\mathsf{BPP}$），一切 $\mathsf{NP}$ 问题皆高效可解，无密码学；
 > - **Heuristica**：$\mathsf{NP}\not\subseteq\mathsf{BPP}$ 但 $\mathsf{DistNP}\subseteq\mathsf{AvgBPP}$，难题仅存于最坏情形，随机实例皆可高效求解，仍无密码学；
-> - **Pessiland**：$\mathsf{DistNP}\not\subseteq\mathsf{AvgBPP}$ 但不存在单向函数，存在难以求解的随机难题，却无法高效地连同解一起生成难题，依然无法构筑密码学；
+> - **Pessiland**：$\mathsf{DistNP}\not\subseteq\mathsf{AvgBPP}$ 但不存在单向函数：虽然存在难以求解的随机难题，却无法高效地连同解一起生成难题，依然无法构筑密码学；
 > - **Minicrypt**：存在单向函数（由此诞生 PRG、PRF、IND-CCA 认证加密、数字签名与零知识证明），但不存在安全密钥交换与公钥加密；
 > - **Cryptomania**：存在公钥加密与不经意传输（进而支撑安全多方计算与现代公钥互联网基础设施）。
 
-在公钥与零知识领域，除了基于第 16 章素数阶群离散对数（DLP）与 Diffie–Hellman 假设的经典构造，源自卷六·第 3 章椭圆曲线的**双线性配对**（bilinear pairing）将代数校验能力从指数中的一次线性关系提升至二次乘法关系：设 $\mathbb{G}_1=\langle g_1\rangle, \mathbb{G}_2=\langle g_2\rangle, \mathbb{G}_T$ 为素数阶 $p$ 的循环群，高效可计算映射 $e:\mathbb{G}_1\times\mathbb{G}_2\to\mathbb{G}_T$ 称为双线性配对，若满足非退化性 $e(g_1, g_2)\neq 1_{\mathbb{G}_T}$ 及双线性性
+在公钥与零知识领域，除了基于第 16 章素数阶群离散对数（DLP）与 Diffie–Hellman 假设的经典构造，源自卷六第 3 章椭圆曲线的**双线性配对**（bilinear pairing）将代数校验能力从指数中的一次线性关系提升至二次乘法关系：设 $\mathbb{G}_1=\langle g_1\rangle, \mathbb{G}_2=\langle g_2\rangle, \mathbb{G}_T$ 为素数阶 $p$ 的循环群，高效可计算映射 $e:\mathbb{G}_1\times\mathbb{G}_2\to\mathbb{G}_T$ 称为双线性配对，若满足非退化性 $e(g_1, g_2)\neq 1_{\mathbb{G}_T}$ 及双线性性
 
 $$
 e(g_1^a, g_2^b) = e(g_1, g_2)^{ab}, \qquad \forall a,b\in\mathbb{F}_p.
@@ -318,7 +318,7 @@ $$
 > [!IMPORTANT] 定理 18.16（Shamir $(t,n)$-门限共享的完美隐私与重构定理）
 > 设有限域 $\mathbb{F}_q$ 满足 $q > n$，选定 $n$ 个互异非零求值点 $x_1,\dots,x_n\in\mathbb{F}_q^\times$。分发秘密 $s\in\mathbb{F}_q$ 时，独立均匀抽取 $a_1,\dots,a_{t-1}\stackrel{@@DOLLAR@@}{\leftarrow}\mathbb{F}_q$，构造次数小于 $t$ 的多项式 $f(X) \coloneqq s + \sum_{j=1}^{t-1} a_j X^j$，令第 $i$ 份份额为 $y_i \coloneqq f(x_i)$。则该方案满足严格正确重构与信息论完美隐私。
 
-**证明.** (1) **重构**：任取 $t$ 个不同参与方组成 $T\subseteq [n]$（$|T|=t$）。由卷四·第 7 章有限域上的 Lagrange 插值公式，次数小于 $t$ 的多项式 $f$ 由其在 $t$ 个互异点 $\{x_i\}_{i\in T}$ 的取值唯一确定，特别在 $X=0$ 处有
+**证明.** (1) **重构**：任取 $t$ 个不同参与方组成 $T\subseteq [n]$（$|T|=t$）。由卷四第 7 章有限域上的 Lagrange 插值公式，次数小于 $t$ 的多项式 $f$ 由其在 $t$ 个互异点 $\{x_i\}_{i\in T}$ 的取值唯一确定，特别在 $X=0$ 处有
 
 $$
 s = f(0) = \sum_{i\in T} y_i \lambda_i^{(T)},
@@ -359,7 +359,7 @@ $$
 
 借助 OT，**Yao 混淆电路**（Garbled Circuit）将任意两方布尔电路 $C(x,y)$ 的安全求值压成常数轮交互：混淆方 $P_1$ 为电路每根导线 $w$ 独立生成两把随机对称密钥标签 $(W_w^0, W_w^1)$，并把每个二输入布尔门 $g(u,v)=z$ 的 $4$ 行真值表加密为 $\mathrm{Enc}_{W_u^\alpha, W_v^\beta}(W_z^{g(\alpha,\beta)})$ 后随机打乱行序（配合置入标签末位的“点选置换”颜色位指出对应行，免去试解密）。协议执行时，$P_1$ 发送全部混淆门表、输出线译码表以及对应自身输入 $x$ 的导线标签；$P_2$ 对自己输入 $y$ 的每一位运行一次 $1$-out-of-$2$ OT，无泄露地获取对应标签 $W_{y_i}^{y_i}$。随后 $P_2$ 沿拓扑序逐门仅解开唯一有效行，最终仅得到输出线标签与结果 $C(x,y)$。在半诚实模型下，模拟器只需为每根线仅生成一条“活跃”标签，把每个门其余 $3$ 条从未触达的密文行替换为随机串，借助底层的 IND-CPA 安全性即可证明与真实协议视图计算不可区分。
 
-然而，传统的独立模拟安全（stand-alone security）仅考察单个协议孤立运行时的视图不可区分性；在真实网络中，多方计算、不经意传输与零知识认证往往与任意其他协议*任意并发交错执行*，独立安全的子协议拼接后可能因可延展性（malleability）而整体崩溃。为从根本上支持模块化安全设计，Canetti 提出了**通用可组合性**（Universal Composability, UC）框架。
+然而传统的独立模拟安全（stand-alone security）仅考察单个协议孤立运行时的视图不可区分性；在真实网络中，多方计算、不经意传输与零知识认证往往与任意其他协议*任意并发交错执行*，独立安全的子协议拼接后可能因可延展性（malleability）而整体崩溃。为从根本上支持模块化安全设计，Canetti 提出了**通用可组合性**（Universal Composability, UC）框架。
 
 > [!IMPORTANT] 定理 18.19（通用可组合性（UC）框架与并发组合定理）
 > 在 UC 安全模型中，引入交互式 PPT **环境机**（environment）$\mathcal{Z}$、现实世界敌手 $\mathcal{A}$、理想世界模拟器 $\mathcal{S}$ 以及可信黑盒**理想功能**（ideal functionality）$\mathcal{F}$（接收各诚实方输入并仅按规范返回输出）。环境 $\mathcal{Z}$ 在协议执行全程动态向诚实方供给输入、读取输出，并与当前敌手（$\mathcal{A}$ 或 $\mathcal{S}$）实时双向交互，最终输出单比特判决。
@@ -382,7 +382,7 @@ UC 定理使复杂 MPC 系统的安全证明得以彻底分层：例如先在 $\
 > 2. **随机数复用与 Fiat–Shamir 漏哈希陈述**：Schnorr 签名复用随机数 $k$ 会直接泄露私钥；而在 Fiat–Shamir 变换中若仅算 $c=H(A)$ 而遗漏公开陈述 $Y$，敌手可先任选 $(A,z)$ 并算出 $c\coloneqq H(A)$（$c\neq 0$），再反解匹配陈述 $Y\coloneqq(g^z A^{-1})^{c^{-1}\bmod q}$，无需知晓 $\log_g Y$ 即可使 $(A,z)$ 通过验证（弱 Fiat–Shamir 攻击）。
 > 3. **混淆 HVZK 与恶意验证者零知识、混淆保密性与完整性**：定理 18.9 仅保证验证者诚实均匀选取 $c$ 时零知识；面对可依 $A$ 偏选 $c$ 的恶意验证者须经额外承诺改造。同样，定理 18.4 的 PRF-CTR 加密虽满足 IND-CPA，却可被敌手按位翻转密文篡改明文，完全不具备 IND-CCA 安全性。
 
-## 18.4 算法镜像：Python Schnorr 零知识、Shamir 共享与 R1CS–QAP 验证器
+## 18.4 算法实现：Python Schnorr 零知识、Shamir 共享与 R1CS–QAP 验证器
 
 本节用 Python（标准库，固定随机种子）完整实现并验证本章三类核心密码协议：
 

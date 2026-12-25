@@ -1,10 +1,10 @@
 # 第六卷《超级数论》
 
 > **Super Number Theory: Algebraic, Geometric, Analytic, Arithmetic, and Tensor Geometry**  
-> 规格：**六编 20 章**（全卷 20 章完稿，含 **120 道分层习题**与独立配套《习题全解》） · 镜像语言：**Lean 4 / Python (SymPy / NumPy / SciPy) / Rust**
+> 规格：**六编 20 章**（全卷 20 章完稿，含 **120 道分层习题**与独立配套《习题全解》） · 配套语言：**Lean 4 / Python (SymPy / NumPy / SciPy) / Rust**
 
 - **[前言](./markdown/00-preface.md)** `00_preface.tex` · **[完整目录](./markdown/SUMMARY.md)** · **[习题全解（120 题）](./markdown/solutions.md)**
-- **[附录 A：数论核心术语词典](./markdown/app-a-glossary.md)** · **[附录 B：原著蓝本与跨卷接口](./markdown/app-b-reading-guide.md)** · **[名词索引（192 项英中对照）](./markdown/app-d-index.md)**
+- **[附录 A：数论核心术语词典](./markdown/app-a-glossary.md)** · **[附录 B：原著蓝本与跨卷接口](./markdown/app-b-reading-guide.md)** · **[名词索引](./markdown/app-d-index.md)**
 
 ## 编章清单
 

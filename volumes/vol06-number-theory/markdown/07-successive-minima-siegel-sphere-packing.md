@@ -119,7 +119,7 @@ $$
 >
 > （同法亦可证覆盖半径界 $\lambda_1(\Lambda^*)\,\mu(\Lambda) \le n/2$，其中覆盖半径 $\mu(\Lambda) \coloneqq \max_{x\in{\mathbb{R}}^n}\dist(x,\Lambda)$。）
 
-**证明要点.** 左侧下界 $1 \le \lambda_1(\Lambda)\lambda_n(\Lambda^*)$ 已在第 6 章习题中由 Cauchy–Schwarz 直接证得。右侧上界利用卷九·第 19 章的 Banaszczyk 离散高斯尾界：对任意满秩格与任意平移 $u \in {\mathbb{R}}^n$，在 $c > 1/\sqrt{2\pi}$ 时有 $\rho_1(\Lambda\setminus B_2(0, c\sqrt{n})) < \varepsilon_n \rho_1(\Lambda)$ 与平移高斯下界。反设 $\lambda_1(\Lambda)\lambda_n(\Lambda^*) > n$，经尺度变换不妨令 $\lambda_1(\Lambda) > \sqrt{n}$ 且 $\lambda_n(\Lambda^*) > \sqrt{n}$；此时 $\Lambda$ 除原点外全落于 $B_2(0,\sqrt{n})$ 之外，高斯质量高度集中于原点；另一方面对 $\Lambda^*$ 运用 Poisson 求和并在覆盖半径方向构造极大平移点 $u$，结合 $\lambda_n(\Lambda^*) > \sqrt{n}$ 推出矛盾（完整常数调优见附录 B 所列文献）。 $\blacksquare$
+**证明要点.** 左侧下界 $1 \le \lambda_1(\Lambda)\lambda_n(\Lambda^*)$ 已在第 6 章习题中由 Cauchy–Schwarz 直接证得。右侧上界利用卷九第 19 章的 Banaszczyk 离散高斯尾界：对任意满秩格与任意平移 $u \in {\mathbb{R}}^n$，在 $c > 1/\sqrt{2\pi}$ 时有 $\rho_1(\Lambda\setminus B_2(0, c\sqrt{n})) < \varepsilon_n \rho_1(\Lambda)$ 与平移高斯下界。反设 $\lambda_1(\Lambda)\lambda_n(\Lambda^*) > n$，经尺度变换不妨令 $\lambda_1(\Lambda) > \sqrt{n}$ 且 $\lambda_n(\Lambda^*) > \sqrt{n}$；此时 $\Lambda$ 除原点外全落于 $B_2(0,\sqrt{n})$ 之外，高斯质量高度集中于原点；另一方面对 $\Lambda^*$ 运用 Poisson 求和并在覆盖半径方向构造极大平移点 $u$，结合 $\lambda_n(\Lambda^*) > \sqrt{n}$ 推出矛盾（完整常数调优见附录 B 所列文献）。 $\blacksquare$
 
 ## 7.2 Siegel 引理与 Bombieri–Vaaler 数域推广
 
@@ -253,7 +253,7 @@ $$
 > 2. **混淆 Cohn–Elkies 中的 $f$ 符号与归一化**：若将 $f(x) \le 0$ 错放在 $\|x\|_2 \ge r/2$ 或忽视 $\widehat{f}(\xi) \ge 0$ 在大 $|\xi|$ 处的尾号，Poisson 求和立即失去单向不等号；此外在数值线性规划中，有限采样点上满足 $\widehat{f}(\xi) \ge 0$ 并不自动证明全域非负，严谨证明须用 Sturm 序列或正交多项式平方和证书验证全轴非负性。
 > 3. **误以为 Siegel 引理中的 $NH$ 可忽略常数因子**：当矩阵行稀疏或含极大公因数时，经典鸽巢界非常松弛；而真正驱动 Roth/Baker 的是“指数比 $\frac{M}{N-M}$ 可靠选取 $N \gg M$ 压至任意小 $\varepsilon > 0$”。
 
-## 7.4 算法镜像：5 维反例核验与径向 Cohn–Elkies 规划
+## 7.4 算法实现：5 维反例核验与径向 Cohn–Elkies 规划
 
 ### Python / NumPy / SciPy：5 维指数 2 格与 1D/8D Cohn–Elkies 线性规划
 
@@ -323,7 +323,7 @@ assert 1/16 - 1e-4 <= best8 < 0.065
 
 > [!NOTE] 多维视角与跨卷贯通：凸几何、模形式与高维密码
 > 1. **与本卷第 6、8、9 章的闭环**：第 6 章提供 Minkowski 第一定理与 LLL；本章的第二定理直接支撑第 8 章 Minkowski 二次型约化与第 9 章 Siegel–Roth 辅助多项式，同时 $E_8, \Lambda_{24}$ 也是第 8 章偶幺模格分类与 Siegel 质量公式的明星标本。
-> 2. **与第 14 章及卷九格密码的接口**：Bombieri–Vaaler 数域强化版 Siegel 引理直接过渡至第 14 章高度机器；Banaszczyk 转移定理则是卷九·第 19 章 LWE 最坏到平均归约与平滑参数界的核心分析工具。
+> 2. **与第 14 章及卷九格密码的接口**：Bombieri–Vaaler 数域强化版 Siegel 引理直接过渡至第 14 章高度机器；Banaszczyk 转移定理则是卷九第 19 章 LWE 最坏到平均归约与平滑参数界的核心分析工具。
 
 ## 本章习题
 

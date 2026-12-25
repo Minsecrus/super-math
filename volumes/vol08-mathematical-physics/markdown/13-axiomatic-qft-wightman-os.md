@@ -1,9 +1,9 @@
 # 第 13 章 公理化量子场论：Wightman 公理、Osterwalder–Schrader 重构与散射
 
 > [!TIP] 在缓增分布与欧氏随机场之间建立严格相对论量子场公理桥梁
-> 将狭义相对论的 Poincaré 对称性与量子力学的 Hilbert 空间框架结合，会产生远比有限自由度量子力学（第 7 章）深刻的分析障碍：单粒子相对论波函数难以维持局域概率守恒，而自由量子场在时空单点处的涨落具有紫外发散，致使场量 $\phi(x)$ 不再是逐点算子，而必须是**算子值缓增分布**（operator-valued tempered distribution，卷三·第 9 章）。
+> 将狭义相对论的 Poincaré 对称性与量子力学的 Hilbert 空间框架结合，会产生远比有限自由度量子力学（第 7 章）深刻的分析障碍：单粒子相对论波函数难以维持局域概率守恒，而自由量子场在时空单点处的涨落具有紫外发散，致使场量 $\phi(x)$ 不再是逐点算子，而必须是**算子值缓增分布**（operator-valued tempered distribution，卷三第 9 章）。
 >
-> 本章系统建立相对论量子场论的三大严格公理体系及其内在桥梁：(1) 从 Wigner 诱导表示分类与自由场 Fock 构造出发，建立闵可夫斯基时空上的 Wightman 公理体系与重构定理，经 Bargmann–Hall–Wightman 解析管域延拓与 Jost 点严格导出 CPT 定理与自旋–统计定理；(2) 通过 Wick 旋转过渡到欧氏时空，建立 Schwinger 分布的 Osterwalder–Schrader（OS）公理与反射正性重构定理，并阐明其与 Nelson 欧氏 Markov 场的包含关系与差异；(3) 以 Haag 无相互作用定理揭示无限自由度下 Stone–von Neumann 唯一性的失效，在孤立质量壳假设下建立 Haag–Ruelle 散射理论与 LSZ 约化公式，最后转入 Haag–Kastler 局域 von Neumann 代数网（卷三·第 13 章），完整证明 Reeh–Schlieder 真空循环分离定理与 Bisognano–Wichmann 定理，从而将 Rindler 楔区模流与 Unruh 热效应精准衔接至第 10 章的 KMS 平衡态理论。
+> 本章系统建立相对论量子场论的三大严格公理体系及其内在桥梁：(1) 从 Wigner 诱导表示分类与自由场 Fock 构造出发，建立闵可夫斯基时空上的 Wightman 公理体系与重构定理，经 Bargmann–Hall–Wightman 解析管域延拓与 Jost 点严格导出 CPT 定理与自旋–统计定理；(2) 通过 Wick 旋转过渡到欧氏时空，建立 Schwinger 分布的 Osterwalder–Schrader（OS）公理与反射正性重构定理，并阐明其与 Nelson 欧氏 Markov 场的包含关系与差异；(3) 以 Haag 无相互作用定理揭示无限自由度下 Stone–von Neumann 唯一性的失效，在孤立质量壳假设下建立 Haag–Ruelle 散射理论与 LSZ 约化公式，最后转入 Haag–Kastler 局域 von Neumann 代数网（卷三第 13 章），完整证明 Reeh–Schlieder 真空循环分离定理与 Bisognano–Wichmann 定理，从而将 Rindler 楔区模流与 Unruh 热效应精准衔接至第 10 章的 KMS 平衡态理论。
 
 ## 13.1 Poincaré 群表示、自由场与 Wightman 公理
 
@@ -85,7 +85,7 @@ $$
 > 4. **(W3) 局域性（微因果性）**：若 $f,g\in{\mathcal{S}}({\mathbb{R}}^4)$ 的支集类空分离（即对一切 $x\in\operatorname{supp} f$、$y\in\operatorname{supp} g$ 有 $(x-y)^2 < 0$），则在 $\mathcal{D}$ 上成立 $[\Phi_\alpha(f), \Phi_\beta(g)]_\pm = 0$（整数自旋取对易子“$-$”，半整数自旋取反对易子“$+$”）。
 > 5. **(W4) 真空循环性**：场多项式作用于真空生成的子空间 $\mathcal{D}_0 \coloneqq \operatorname{span}\{\Omega,\, \Phi_{\alpha_1}(f_1)\cdots\Phi_{\alpha_n}(f_n)\Omega\}$ 在 ${\mathcal{H}}$ 中稠密。
 
-为避免域的繁琐，以单分量实标量场 $\phi$ 为例，由 Schwartz 核定理（卷三·第 9 章），多重线性泛函 $(f_1,\dots,f_n)\mapsto \langle\Omega, \phi(f_1)\cdots\phi(f_n)\Omega\rangle$ 唯一延拓为**$n$-点 Wightman 分布**（$n$-point Wightman distribution）$\mathcal{W}_n \in {\mathcal{S}}'({\mathbb{R}}^{4n})$（约定 $\mathcal{W}_0 = 1$）。由平移不变性，存在差分变量 $\xi_k \coloneqq x_k - x_{k+1}$（$k=1,\dots,n-1$）上的分布 $W_n \in {\mathcal{S}}'({\mathbb{R}}^{4(n-1)})$ 使 $\mathcal{W}_n(x_1,\dots,x_n) = W_n(\xi_1,\dots,\xi_{n-1})$。这列纯 $c$-数分布完整编码了整个量子场论。
+为避免域的繁琐，以单分量实标量场 $\phi$ 为例，由 Schwartz 核定理（卷三第 9 章），多重线性泛函 $(f_1,\dots,f_n)\mapsto \langle\Omega, \phi(f_1)\cdots\phi(f_n)\Omega\rangle$ 唯一延拓为**$n$-点 Wightman 分布**（$n$-point Wightman distribution）$\mathcal{W}_n \in {\mathcal{S}}'({\mathbb{R}}^{4n})$（约定 $\mathcal{W}_0 = 1$）。由平移不变性，存在差分变量 $\xi_k \coloneqq x_k - x_{k+1}$（$k=1,\dots,n-1$）上的分布 $W_n \in {\mathcal{S}}'({\mathbb{R}}^{4(n-1)})$ 使 $\mathcal{W}_n(x_1,\dots,x_n) = W_n(\xi_1,\dots,\xi_{n-1})$。这列纯 $c$-数分布完整编码了整个量子场论。
 
 > [!IMPORTANT] 定理 13.4（Wightman 重构定理）
 > 设 $\{\mathcal{W}_n \in {\mathcal{S}}'({\mathbb{R}}^{4n})\}_{n=0}^\infty$（$\mathcal{W}_0 = 1$）是一列缓增分布。则存在一个实标量 Wightman 量子场论 $({\mathcal{H}}, U, \Omega, \mathcal{D}_0, \phi)$ 使其真空期望值恰为 $\mathcal{W}_n$，当且仅当该分布列满足以下六条性质：
@@ -265,7 +265,7 @@ $$
 
 其中 $\tilde{c}_a \coloneqq c_a e^{-\frac{1}{2}\langle f_a, C_m f_a\rangle}$，最后一步用了半正定矩阵的 Schur 逐项积定理（矩阵 $A_{ab} = \langle \theta f_a, C_m f_b\rangle$ 半正定 $\implies$ 级数 $\sum_{k\ge 0} \frac{1}{k!} A^{\circ k}$ 半正定）。因二阶微分算子 $-\Delta + m^2$ 具有局域性，Dirichlet 边值问题决定唯一调和延拓，故 $\mu_{C_m}$ 同时满足 Nelson Markov 性。
 
-然而，若取两个不同质量 $m_1 \neq m_2 > 0$ 的凸组合协方差 $C \coloneqq \frac{1}{2}(C_{m_1} + C_{m_2})$（对应 Källén–Lehmann 谱测度 $\frac{1}{2}(\delta(\mu^2 - m_1^2) + \delta(\mu^2 - m_2^2))$ 的广义自由场），由式 (13.14) 的正锥性，$C$ 仍严格满足 OS 反射正性与全部 OS 公理；但 $C^{-1}$ 为四阶微分算子（涉及 $(-\Delta+m_1^2)(-\Delta+m_2^2)$ 的主部），在 $\tau=0$ 处预测 $\tau > 0$ 场值既需要 $\phi(0,\cdot)$ 又需要法向导数 $\partial_\tau\phi(0,\cdot)$，故 $\mu_C$ 破坏了单超平面 $\Sigma_0$ 上的 Nelson Markov 性。
+然而若取两个不同质量 $m_1 \neq m_2 > 0$ 的凸组合协方差 $C \coloneqq \frac{1}{2}(C_{m_1} + C_{m_2})$（对应 Källén–Lehmann 谱测度 $\frac{1}{2}(\delta(\mu^2 - m_1^2) + \delta(\mu^2 - m_2^2))$ 的广义自由场），由式 (13.14) 的正锥性，$C$ 仍严格满足 OS 反射正性与全部 OS 公理；但 $C^{-1}$ 为四阶微分算子（涉及 $(-\Delta+m_1^2)(-\Delta+m_2^2)$ 的主部），在 $\tau=0$ 处预测 $\tau > 0$ 场值既需要 $\phi(0,\cdot)$ 又需要法向导数 $\partial_\tau\phi(0,\cdot)$，故 $\mu_C$ 破坏了单超平面 $\Sigma_0$ 上的 Nelson Markov 性。
 
 ## 13.3 Haag–Ruelle 散射与代数 QFT（AQFT）
 
@@ -325,7 +325,7 @@ $$
 Wightman 场虽直接联系粒子物理，但无界算子域处理繁琐，且同一物理理论可由不同局域多项式场生成（Borchers 等价类）。将焦点从点状场转向每个有界时空区域上的**有界可观测量代数**，即得**代数量子场论**（Algebraic QFT，AQFT）的 Haag–Kastler 公理。
 
 > [!NOTE] 定义 13.13（Haag–Kastler 局域 von Neumann 代数网）
-> 记 $\mathcal{K}$ 为 ${\mathbb{R}}^{1,3}$ 中所有有界开双锥（因果菱形）的偏序族，对任一子集 $S\subset{\mathbb{R}}^{1,3}$ 记其类空补为 $S' \coloneqq \{x\in{\mathbb{R}}^{1,3} : (x-y)^2 < 0,\ \forall y\in S\}$。一个**Haag–Kastler 局域代数网**（Haag–Kastler net）是指给每个 $\mathcal{O}\in\mathcal{K}$ 赋予可分 Hilbert 空间 ${\mathcal{H}}$ 上的一个 von Neumann 代数 $\mathcal{A}(\mathcal{O})\subset\mathcal{B}({\mathcal{H}})$（卷三·第 13 章），满足：
+> 记 $\mathcal{K}$ 为 ${\mathbb{R}}^{1,3}$ 中所有有界开双锥（因果菱形）的偏序族，对任一子集 $S\subset{\mathbb{R}}^{1,3}$ 记其类空补为 $S' \coloneqq \{x\in{\mathbb{R}}^{1,3} : (x-y)^2 < 0,\ \forall y\in S\}$。一个**Haag–Kastler 局域代数网**（Haag–Kastler net）是指给每个 $\mathcal{O}\in\mathcal{K}$ 赋予可分 Hilbert 空间 ${\mathcal{H}}$ 上的一个 von Neumann 代数 $\mathcal{A}(\mathcal{O})\subset\mathcal{B}({\mathcal{H}})$（卷三第 13 章），满足：
 >
 > 1. **(HK1) 单调性（Isotony）**：$\mathcal{O}_1\subset\mathcal{O}_2 \implies \mathcal{A}(\mathcal{O}_1)\subset\mathcal{A}(\mathcal{O}_2)$，由此形成准局域 $C^*$-代数 $\mathcal{A} \coloneqq \overline{\bigcup_{\mathcal{O}\in\mathcal{K}}\mathcal{A}(\mathcal{O})}^{\norm{\cdot}}$；
 > 2. **(HK2) 局域性（Einstein 因果性）**：若 $\mathcal{O}_1\subset\mathcal{O}_2'$，则 $\mathcal{A}(\mathcal{O}_1)\subset\mathcal{A}(\mathcal{O}_2)'$（后者为交换子代数）；
@@ -353,7 +353,7 @@ $$
 
 (2) 若 $\mathcal{O}'$ 含非空开集 $\mathcal{O}_1$，则由 (1) 知 $\overline{\mathcal{A}(\mathcal{O}_1)\Omega} = {\mathcal{H}}$。若 $A\in\mathcal{A}(\mathcal{O})$ 满足 $A\Omega = 0$，对一切 $B\in\mathcal{A}(\mathcal{O}_1)\subset\mathcal{A}(\mathcal{O})'$ 有 $AB\Omega = BA\Omega = 0$。因 $A$ 有界且 $\mathcal{A}(\mathcal{O}_1)\Omega$ 稠密，必有 $A = 0$。 $\blacksquare$
 
-由定理 13.14，对**右 Rindler 楔区**（right Rindler wedge）$W_R \coloneqq \{x\in{\mathbb{R}}^{1,3} : x^1 > |x^0|\}$（其类空补为左楔区 $W_L = \{x^1 < -|x^0|\}$，有非空内部），真空 $\Omega$ 对 von Neumann 代数 $\mathcal{A}(W_R)$ 既是循环的又是分离的。由此调用 Tomita–Takesaki 模理论（卷三·第 22 章，第 10 章）：反线性算子 $S_{W_R}^0(A\Omega) \coloneqq A^*\Omega$（$A\in\mathcal{A}(W_R)$）可闭，其闭包极分解 $S_{W_R} = J_{W_R}\Delta_{W_R}^{1/2}$ 给出反酉模共轭 $J_{W_R}$、正自伴模算子 $\Delta_{W_R}$ 及模自同构群 $\sigma_t^\Omega(A) \coloneqq \Delta_{W_R}^{it} A \Delta_{W_R}^{-it}$。对由 Wightman 场生成的局域网，这套算子代数模结构具有完全几何化的显式形式。
+由定理 13.14，对**右 Rindler 楔区**（right Rindler wedge）$W_R \coloneqq \{x\in{\mathbb{R}}^{1,3} : x^1 > |x^0|\}$（其类空补为左楔区 $W_L = \{x^1 < -|x^0|\}$，有非空内部），真空 $\Omega$ 对 von Neumann 代数 $\mathcal{A}(W_R)$ 既是循环的又是分离的。由此调用 Tomita–Takesaki 模理论（卷三第 22 章，第 10 章）：反线性算子 $S_{W_R}^0(A\Omega) \coloneqq A^*\Omega$（$A\in\mathcal{A}(W_R)$）可闭，其闭包极分解 $S_{W_R} = J_{W_R}\Delta_{W_R}^{1/2}$ 给出反酉模共轭 $J_{W_R}$、正自伴模算子 $\Delta_{W_R}$ 及模自同构群 $\sigma_t^\Omega(A) \coloneqq \Delta_{W_R}^{it} A \Delta_{W_R}^{-it}$。对由 Wightman 场生成的局域网，这套算子代数模结构具有完全几何化的显式形式。
 
 > [!IMPORTANT] 定理 13.15（Bisognano–Wichmann 定理与 Unruh 热效应）
 > 设 $\mathcal{A}(\mathcal{O})$ 为由实标量 Wightman 场 $\phi$ 生成的 Haag–Kastler 代数网，记沿 $x^1$ 轴的 Lorentz 助推单参数群为
@@ -444,9 +444,9 @@ $$
 
 离散化为有限自由度一维格点链后（见习题 13.6），$\mathcal{K}_A$ 成为正定二次型，其单粒子纠缠谱与实空间耦合权重均直接显现 Bisognano–Wichmann 线性斜坡律。
 
-## 13.4 数值镜像：欧氏反射正性、类空指数尾与跨卷贯通
+## 13.4 数值实验：欧氏反射正性、类空指数尾与跨卷贯通
 
-下面以两组紧凑可复现的数值实验镜像本章的核心公理结构：(a) 在二维周期环面 ${\mathbb{Z}}_L\times{\mathbb{Z}}_L$（$L = 2M$ 为偶数）上用二维 FFT 精确构造离散自由欧氏标量场协方差矩阵 $C = (-\Delta_{\mathrm{lat}} + m^2)^{-1}$，跨反射超平面（键反射 $\theta(\tau,x) = (L-1-\tau, x)$，半空间 $\tau\in\{0,\dots,M-1\}$）组装完整 OS 反射正性 Gram 矩阵 $M_{(\tau,x),(\tau',x')} \coloneqq C((\tau+\tau'+1)\bmod L, (x-x')\bmod L)$，检验其全体特征值非负，并由零空间动量切片验证有效质量精确收敛至格点色散质量 $m_{\mathrm{lat}} = 2\operatorname{arcsinh}(m/2)$ 的指数簇性衰减；(b) 对 $1+1$ 维有质量 Klein–Gordon 场作紫外高斯涂抹（$\sigma = 0.04$），直接数值积分验证类空区对易子精确为零而两点函数吻合例 13.16 的指数尾 $\frac{1}{2\pi}K_0(m\sqrt{x^2-t^2})$，同时类时区对易子吻合 $-\frac{i}{2}\operatorname{sgn}(t)J_0(m\sqrt{t^2-x^2})$。
+下面以两组紧凑可复现的数值实验验证本章的核心公理结构：(a) 在二维周期环面 ${\mathbb{Z}}_L\times{\mathbb{Z}}_L$（$L = 2M$ 为偶数）上用二维 FFT 精确构造离散自由欧氏标量场协方差矩阵 $C = (-\Delta_{\mathrm{lat}} + m^2)^{-1}$，跨反射超平面（键反射 $\theta(\tau,x) = (L-1-\tau, x)$，半空间 $\tau\in\{0,\dots,M-1\}$）组装完整 OS 反射正性 Gram 矩阵 $M_{(\tau,x),(\tau',x')} \coloneqq C((\tau+\tau'+1)\bmod L, (x-x')\bmod L)$，检验其全体特征值非负，并由零空间动量切片验证有效质量精确收敛至格点色散质量 $m_{\mathrm{lat}} = 2\operatorname{arcsinh}(m/2)$ 的指数簇性衰减；(b) 对 $1+1$ 维有质量 Klein–Gordon 场作紫外高斯涂抹（$\sigma = 0.04$），直接数值积分验证类空区对易子精确为零而两点函数吻合例 13.16 的指数尾 $\frac{1}{2\pi}K_0(m\sqrt{x^2-t^2})$，同时类时区对易子吻合 $-\frac{i}{2}\operatorname{sgn}(t)J_0(m\sqrt{t^2-x^2})$。
 
 ### 二维环面 OS 反射正性检验与 $1+1$ 维 Klein–Gordon 类空指数尾
 
@@ -513,7 +513,7 @@ assert abs(cm_tl.imag + 0.5 * j0(m1 * np.sqrt(2.5 ** 2 - 0.5 ** 2))) < 2e-3
 >
 > ![矢量示意图](./figures/tikz-a2efa4f516.svg)
 >
-> 在全书体系中，这一架构与多个核心分支深度互文：(1) 算子值缓增分布与 Schwartz 核定理直接承接卷三·第 9 章，Haag–Kastler 代数网与 Tomita–Takesaki 模理论对接卷三·第 13、22 章；(2) Haag 定理与习题 13.5 以最尖锐的形式呈现了第 7 章 Stone–von Neumann 唯一性定理在无限自由度下的失效；(3) Bisognano–Wichmann 定理将 Rindler 楔区模流化为 Lorentz 助推，把 Unruh 热效应纳入第 10 章 KMS 平衡态的一般理论；(4) Osterwalder–Schrader 重构定理则为第 14 章构造性量子场论（$\phi^4_2,\phi^4_3$ 欧氏测度与重正化群）、第 15 章共形场论与顶点算子代数及第 16 章规范场论奠定了严格的公理底盘。
+> 在全书体系中，这一架构与多个核心分支深度互文：(1) 算子值缓增分布与 Schwartz 核定理直接承接卷三第 9 章，Haag–Kastler 代数网与 Tomita–Takesaki 模理论对接卷三第 13、22 章；(2) Haag 定理与习题 13.5 以最尖锐的形式呈现了第 7 章 Stone–von Neumann 唯一性定理在无限自由度下的失效；(3) Bisognano–Wichmann 定理将 Rindler 楔区模流化为 Lorentz 助推，把 Unruh 热效应纳入第 10 章 KMS 平衡态的一般理论；(4) Osterwalder–Schrader 重构定理则为第 14 章构造性量子场论（$\phi^4_2,\phi^4_3$ 欧氏测度与重正化群）、第 15 章共形场论与顶点算子代数及第 16 章规范场论奠定了严格的公理底盘。
 
 ## 本章习题
 

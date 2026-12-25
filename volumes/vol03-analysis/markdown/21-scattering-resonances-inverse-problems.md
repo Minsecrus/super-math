@@ -189,13 +189,13 @@ $$
 
   由 Fourier 反演唯一性（第 9 章）立得 $q_1 \equiv q_2$；再对 $\sigma_1^{1/2} - \sigma_2^{1/2}$ 满足的椭圆方程 $\operatorname{div}(\sigma_1^{1/2}\sigma_2^{1/2}\nabla(\ln\sigma_1 - \ln\sigma_2)) = 0$（零 Dirichlet 边值）应用极值原理即证 $\sigma_1 \equiv \sigma_2$！ $\blacksquare$
 
-> **注 21.5（二维 Calder\'on 问题与指数级病态性）**：二维情形中正交于 $\xi$ 的单位向量仅有一维，上述 $\zeta_1, \zeta_2$ 自由度缺失（需借助 Nachman / Astala–Päivärinta 的 $\overline{\partial}$-散射逆变换解决，直至 $L^\infty$ 唯一性）。另外，虽然映射 $\Lambda_\sigma \mapsto \sigma$ 理论单射，但高阶傅里叶模态在内部按 $R^{2m}$ 指数衰减，反演稳定性仅呈**对数连续性** $\|\sigma_1 - \sigma_2\|_\infty \le C|\log\|\Lambda_{\sigma_1} - \Lambda_{\sigma_2}\||^{-\alpha}$，故实际电阻抗成像（EIT）必须配合 Tikhonov 或全变差正则化（衔接卷十·第 9 章）。
+> **注 21.5（二维 Calder\'on 问题与指数级病态性）**：二维情形中正交于 $\xi$ 的单位向量仅有一维，上述 $\zeta_1, \zeta_2$ 自由度缺失（需借助 Nachman / Astala–Päivärinta 的 $\overline{\partial}$-散射逆变换解决，直至 $L^\infty$ 唯一性）。另外，虽然映射 $\Lambda_\sigma \mapsto \sigma$ 理论单射，但高阶傅里叶模态在内部按 $R^{2m}$ 指数衰减，反演稳定性仅呈**对数连续性** $\|\sigma_1 - \sigma_2\|_\infty \le C|\log\|\Lambda_{\sigma_1} - \Lambda_{\sigma_2}\||^{-\alpha}$，故实际电阻抗成像（EIT）必须配合 Tikhonov 或全变差正则化（衔接卷十第 9 章）。
 
-## 21.4 数值镜像：一维散射共振极点与径向 Calder\'on 反演
+## 21.4 数值实验：一维散射共振极点与径向 Calder\'on 反演
 
 ——
 
-#### 数值与代码镜像：Python / SciPy：方势垒共振极点定位与二维径向 DtN 映射反演
+#### Python / SciPy：方势垒共振极点定位与二维径向 DtN 映射反演
 
 下方脚本演示两项散射与反问题数值实验：(A) 对一维方势垒 $V(x) = 4\mathbf{1}_{[-1, 1]}(x)$ 求解精确偶/奇共振方程 (21.1)，在下半复平面寻找前三个散射共振 $\lambda_j = \alpha_j - i\gamma_j$ 并核验透射概率 $|T(\operatorname{Re}\lambda_1)|^2$ 相对非共振能量的显著峰化；(B) 对单位圆盘上分段常电导率（$r \le R$ 取 $\sigma_0$，$r > R$ 取 $1$）计算精确 DtN 特征值 $\lambda_m(\sigma_0, R) = m\frac{(\sigma_0+1)+(\sigma_0-1)R^{2m}}{(\sigma_0+1)-(\sigma_0-1)R^{2m}}$（$m = 1,\dots,8$），通过非线性最小二乘从边界谱数据反演内部参数 $(\sigma_0, R)$。
 

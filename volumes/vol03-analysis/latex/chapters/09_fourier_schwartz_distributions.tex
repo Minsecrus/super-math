@@ -340,7 +340,7 @@
   \end{adjustbox}
 \end{table}
 
-哪些连续函数恰好是某正有限 Borel 测度的 Fourier 变换？Bochner 定理用纯粹的矩阵正定性给出了完整刻画（卷七·第~1 章概率特征函数判准的源头）：
+哪些连续函数恰好是某正有限 Borel 测度的 Fourier 变换？Bochner 定理用纯粹的矩阵正定性给出了完整刻画（卷七第~1 章概率特征函数判准的源头）：
 
 \begin{theorem}[Bochner 正定函数表示定理]\label{thm:ch9-bochner}
   \idxtarget{idx:bochner_theorem}设 $G$ 为 LCA 群。连续函数 $f : G \to \C$ 称为\textbf{正定函数}（positive-definite function），若对任意有限点集 $x_1, \dots, x_m \in G$ 与复数 $c_1, \dots, c_m \in \C$ 均有
@@ -414,7 +414,7 @@
       \widehat{\operatorname{p.v.}\frac{1}{x}}(\xi) = -i\pi\,\operatorname{sgn}(\xi).
     \]
     这一恒等式将在第~10 章直接导出 Hilbert 变换的 $L^2$ 等距性。
-    \item \textbf{快振荡的指数增长函数仍是缓增分布}：函数 $e^{|x|^2} \in \mathcal{D}'(\R) \setminus \Sch'(\R)$ 因超多项式增长而无法作用于所有测试函数（例如 $\varphi(x) = e^{-x^2/2} \in \Sch(\R)$）；然而 $f(x) = e^x \cos(e^x)$ 尽管逐点呈指数增长，却是有界函数 $g(x) = \sin(e^x) \in L^\infty(\R)$ 的导数，因此作为 $g'$ 定义的 $\langle f, \varphi\rangle = -\int_\R \sin(e^x)\varphi'(x)\,\dd x$ 属于 $\Sch'(\R)$。弱意义下的振荡抵消可使逐点快速增长的函数仍定义缓增分布。
+    \item \textbf{快振荡的指数增长函数仍是缓增分布}：函数 $e^{|x|^2} \in \mathcal{D}'(\R) \setminus \Sch'(\R)$ 因超多项式增长而无法作用于所有测试函数（例如 $\varphi(x) = e^{-x^2/2} \in \Sch(\R)$）；而 $f(x) = e^x \cos(e^x)$ 尽管逐点呈指数增长，却是有界函数 $g(x) = \sin(e^x) \in L^\infty(\R)$ 的导数，因此作为 $g'$ 定义的 $\langle f, \varphi\rangle = -\int_\R \sin(e^x)\varphi'(x)\,\dd x$ 属于 $\Sch'(\R)$。弱意义下的振荡抵消可使逐点快速增长的函数仍定义缓增分布。
   \end{enumerate}
 \end{example}
 
@@ -526,7 +526,7 @@
 \end{proof}
 
 % ============================================================================
-\section{数值镜像：FFT 频谱泄漏、Gibbs 过冲与不确定性下界}\label{sec:ch9-code}
+\section{数值实验：FFT 频谱泄漏、Gibbs 过冲与不确定性下界}\label{sec:ch9-code}
 % ============================================================================
 
 在离散计算中，快速 Fourier 变换（FFT）是连续变换在周期网格上的精确代数镜像；但在有限窗口截断非整周期信号时，矩形窗的隐式卷积正对应 Dirichlet 核的旁瓣，引发显著的\textbf{频谱泄漏}，而施加平滑窗（如 Hann 窗）则相当于频率平滑衰减旁瓣。

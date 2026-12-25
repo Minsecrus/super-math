@@ -4,7 +4,7 @@
 > 第 13 章建立了交换 Gelfand–Naimark 对偶、GNS 构造与 von Neumann 双交换子定理。由于每个 von Neumann 代数都可视为**非交换测度空间**（交换情形恰为 $L^\infty(X, \mu)$），其中心平凡的不可约构件称为**因子（factors）**。本章沿三条深刻交织的现代主线展开：
 >
 > - **因子类型与 Tomita–Takesaki 模理论**：Murray–von Neumann 依据投影等价类将因子分为 $\mathrm{I}, \mathrm{II}, \mathrm{III}$ 型；对不存在迹的 $\mathrm{III}$ 型因子，Tomita–Takesaki 理论从忠实正规态 $\varphi$ 出发自动构造出单参数模自同构群 $\sigma_t^\varphi$，赋予其热力学 KMS 平衡结构与 Connes 分类不变量。
-> - **Jones 次因子与指标量子化**：对有限 $\mathrm{II}_1$ 因子包含 $N \subset M$，经典有限群指标 $[G : H]$ 仅取整数，而 Vaughan Jones 惊人地证明：von Neumann 维数指标 $[M : N]$ 在 $[1, 4)$ 区间内**严格量子化**为 $\{4\cos^2(\pi/k) \mid k = 3, 4, 5, \dots\}$，由此催生了 Temperley–Lieb 代数与卷五·第 13 章的 Jones 纽结多项式。
+> - **Jones 次因子与指标量子化**：对有限 $\mathrm{II}_1$ 因子包含 $N \subset M$，经典有限群指标 $[G : H]$ 仅取整数，而 Vaughan Jones 惊人地证明：von Neumann 维数指标 $[M : N]$ 在 $[1, 4)$ 区间内**严格量子化**为 $\{4\cos^2(\pi/k) \mid k = 3, 4, 5, \dots\}$，由此催生了 Temperley–Lieb 代数与卷五第 13 章的 Jones 纽结多项式。
 > - **自由概率（分析侧）**：将经典独立性（张量积）替换为群自由积对应的**自由独立性**，普通矩的组合由全部划分变为**非交叉划分（non-crossing partitions）**：高斯正态律被 Wigner 半圆律取代，对数特征函数被 Voiculescu **$R$-变换**取代，大尺寸独立随机矩阵在极限下自然涌现渐近自由性。
 
 ## 22.1 因子类型深化与 Tomita–Takesaki 模理论
@@ -136,7 +136,7 @@ $$
 
   这与忠实正迹在任何非零正交投影上必有 $\tau(p_m) \ge 0$ 产生根本矛盾！因此 $\lambda \in (\frac{1}{4}, 1)$ 唯一允许 $\theta = \pi/k$（$k \ge 3$），即 $[M : N] = 4\cos^2(\pi/k)$（此时 $P_{k-1}(\lambda) = 0$ 给出 $p_{k-1} = 0$ 的退化截断）。所有 $[M:N] = 4\cos^2(\pi/k)$ 与 $[4,\infty]$ 均可显式在超有限 $\mathrm{II}_1$ 因子 $R$ 上构造实现（Jones 1983）。 $\blacksquare$
 
-（注：由 Temperley–Lieb 代数 $A_n$ 上的 Markov 迹构造辫群表示 $\sigma_i \mapsto t e_i - (1 - e_i)$，其迹归一化后直接产出卷五·第 13 章的 **Jones 纽结多项式** $V_L(t)$。）
+（注：由 Temperley–Lieb 代数 $A_n$ 上的 Markov 迹构造辫群表示 $\sigma_i \mapsto t e_i - (1 - e_i)$，其迹归一化后直接产出卷五第 13 章的 **Jones 纽结多项式** $V_L(t)$。）
 
 ## 22.3 自由概率论（分析侧）：非交叉划分、半圆律与 $R$-变换
 
@@ -204,13 +204,13 @@ $$
 
 对自由自伴元素 $a, b$，定义**自由加性卷积** $\mu_a \boxplus \mu_b \coloneqq \mu_{a+b}$，立得线性化定律 $R_{\mu \boxplus \nu}(w) = R_\mu(w) + R_\nu(w)$（例如半圆律 $G_{\mathrm{sc}}(z) = \frac{z - \sqrt{z^2 - 4}}{2} \implies R_{\mathrm{sc}}(w) = w$；两个对称 Bernoulli 律 $\beta = \frac{1}{2}(\delta_{-1} + \delta_{+1})$ 满足 $G_\beta(z) = \frac{z}{z^2-1} \implies R_\beta(w) = \frac{\sqrt{1+4w^2}-1}{2w}$，故 $R_{\beta\boxplus\beta}(w) = \frac{\sqrt{1+4w^2}-1}{w}$，反解出 $G_{\beta\boxplus\beta}(z) = \frac{1}{\sqrt{z^2-4}}$，由 Stieltjes 反演即得经典的 **arcsine 律** $\frac{1}{\pi\sqrt{4 - x^2}}\mathbf{1}_{(-2, 2)}$！）。
 
-（进一步，Voiculescu 1991 证明独立大尺寸 GUE/Haar 酉共轭随机矩阵在 $N \to \infty$ 时**渐近自由**，直接架起本章与卷七·第 4 章随机矩阵谱极限之间的桥梁。）
+（进一步，Voiculescu 1991 证明独立大尺寸 GUE/Haar 酉共轭随机矩阵在 $N \to \infty$ 时**渐近自由**，直接架起本章与卷七第 4 章随机矩阵谱极限之间的桥梁。）
 
-## 22.4 数值镜像：Jones 指标谱与大尺寸随机矩阵渐近自由
+## 22.4 数值实验：Jones 指标谱与大尺寸随机矩阵渐近自由
 
 ——
 
-#### 数值与代码镜像：Python / NumPy：Wenzl 多项式零点验证、自由 Bernoulli 卷积与 GUE 半圆律
+#### Python / NumPy：Wenzl 多项式零点验证、自由 Bernoulli 卷积与 GUE 半圆律
 
 下方脚本演示两项算子代数与自由概率实验：(A) 检验 Wenzl 递推多项式 $P_{k-1}(\tau)$（$P_0 = P_1 = 1,\; P_{n+1} = P_n - \tau P_{n-1}$）在 Jones 量子化指标 $4\cos^2(\pi/k)$（$k = 3,\dots,7$）的倒数 $\tau$ 处精确归零；(B) 取 $N = 600$ 平衡对角矩阵 $A, B$（特征值 $\pm 1$ 各半）并施以独立 Haar 随机酉旋转 $Q$，验证 $A + Q B Q^*$ 的偶数阶经验矩收敛至 arcsine 律精确值 $(2, 6, 20)$（中心二项式系数 $\binom{2k}{k}$），同时对比 GUE 矩阵半圆律矩 $(1, 2, 5)$ 与四阶自由 cumulant $\kappa_4 = m_4 - 2m_2^2 \approx 0$。
 

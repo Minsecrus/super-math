@@ -51,7 +51,7 @@ CHAPTER_SPECS = [
     ("22_noncommutative_geometry_spectral_triples.tex", "22-noncommutative-geometry-spectral-triples.md", 22, "第 22 章 Connes 非交换几何：谱三元组、循环上同调与 Baum–Connes 鸟瞰"),
     ("app_a_glossary.tex", "app-a-glossary.md", "A", "附录 A 几何拓扑核心术语中英对照与“无坐标–坐标–DEC”速查词典"),
     ("app_c_reading_guide.tex", "app-b-reading-guide.md", "B", "附录 B 原著蓝本定位与跨卷接口溯源表"),
-    ("app_d_index.tex", "app-d-index.md", None, "名词索引（英中对照）"),
+    ("app_d_index.tex", "app-d-index.md", None, "名词索引"),
     ("app_b_solutions.tex", "solutions.md", None, "配套习题全解"),
 ]
 
@@ -1177,7 +1177,9 @@ def convert_chapter(tex_path: Path, ch_num, labels: Dict[str, str], collected_ti
         if env == "masterbox":
             hdr = f"[!NOTE] {convert_inline_text(opt, labels)}" if opt else "[!NOTE] 按语"
             return "\n" + blockquote_lines(body, hdr) + "\n"
-        return f"\n---\n\n#### 数值与代码镜像{suffix}\n\n{body}\n\n---\n"
+        opt_md = convert_inline_text(opt, labels).strip() if opt else ""
+        heading = f"#### {opt_md}" if opt_md else "#### 代码"
+        return f"\n---\n\n{heading}\n\n{body}\n\n---\n"
 
     text = re.sub(
         r"\\begin\{(intuition|codemirror|pitfall|masterbox)\}(?:\[([^\]]*)\])?(.*?)\\end\{\1\}",
@@ -1227,7 +1229,7 @@ def write_summary(generated: List[Tuple[str, str]]) -> None:
     lines = [
         "# 《超级几何学：流形、曲率、同伦与规范场》目录",
         "",
-        "> 综合 25 部开放获取几何与拓扑经典原著精华，配备 Python（NumPy / SciPy / DEC / TDA）可运行计算镜像及全 22 章 132 题完整解答。",
+        "> 综合 25 部开放获取几何与拓扑经典原著精华，配备 Python（NumPy / SciPy / DEC / TDA）可运行数值实验及全 22 章 132 题完整解答。",
         "",
     ]
     part_headers = {

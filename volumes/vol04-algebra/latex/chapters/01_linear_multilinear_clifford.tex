@@ -215,7 +215,7 @@
   将 $\{u_1, \dots, u_r\}$ 扩充为 $\mathbb{K}^m$ 的标准正交基 $\{u_1, \dots, u_m\}$，以 $u_i, v_j$ 为列组成 $U, V$，即有 $AV = U\Sigma$，从而 $A = U\Sigma V^*$。
 \end{proof}
 
-奇异值分解给出了内积空间上矩阵在双边酉（正交）等价 $A \mapsto U^* A V$ 下的完全不变量，其数值计算、低秩逼近（Eckart--Young 定理）与条件数分析见卷十·第~2 章，无穷维紧算子的对应版本见卷三·第~12 章。
+奇异值分解给出了内积空间上矩阵在双边酉（正交）等价 $A \mapsto U^* A V$ 下的完全不变量，其数值计算、低秩逼近（Eckart--Young 定理）与条件数分析见卷十第~2 章，无穷维紧算子的对应版本见卷三第~12 章。
 
 \subsection{非负矩阵与 Perron--Frobenius 定理}
 
@@ -295,7 +295,7 @@
   直接作分块乘法即验证分解等式；左右两个单位三角块矩阵的行列式皆为 $1$ 且可逆，立得行列式与秩的公式。对称情形下左乘矩阵恰为 $P^{\mathsf T}$；实情形中合同保持正定性，而分块对角阵 $\operatorname{diag}(A, M/A)$ 正定当且仅当两对角块皆正定。
 \end{proof}
 
-对 $p = 1, \dots, n - 1$ 逐次应用命题~\ref{prop:ch1-schur-complement}，立得实对称矩阵正定的 Sylvester 顺序主子式判据（$M \succ 0$ 当且仅当各阶顺序主子式皆为正），以及数值线性代数中分块 Cholesky/$\mathrm{LDL}^{\mathsf T}$ 分解与半定规划中的线性矩阵不等式转化（卷十·第~2、4 章）。
+对 $p = 1, \dots, n - 1$ 逐次应用命题~\ref{prop:ch1-schur-complement}，立得实对称矩阵正定的 Sylvester 顺序主子式判据（$M \succ 0$ 当且仅当各阶顺序主子式皆为正），以及数值线性代数中分块 Cholesky/$\mathrm{LDL}^{\mathsf T}$ 分解与半定规划中的线性矩阵不等式转化（卷十第~2、4 章）。
 
 \subsection{正交基、Sylvester 惯性定理与 \texorpdfstring{$\C$、$\F_q$}{C、Fq} 上的分类}
 
@@ -452,7 +452,7 @@ $s(q)$ 与正交基的选取无关（可由 Witt 链等价验证，或由 $c(q)$
 \begin{pitfall}[二次型分类中的障碍]
   \begin{itemize}[leftmargin=1.4em]
     \item \textbf{特征 $2$}。除 $x^2 + xy + y^2$ 不可对角化外，对称双线性型的 Witt 消去也失效：在 $\F_2^3$ 上标准内积 $\langle 1, 1, 1\rangle$ 中，$v_1 = (1,1,1)$，$v_2 = (1,1,0)$，$v_3 = (1,0,1)$ 构成基，Gram 矩阵为 $\langle 1\rangle \oplus \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix}$。记 $\beta_0$ 为 $\F_2^2$ 上 Gram 矩阵为 $\begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix}$ 的对称双线性型，则 $\langle 1\rangle \oplus \beta_0 \cong \langle 1\rangle \oplus \langle 1, 1\rangle$；但 $\beta_0$ 交错而 $\langle 1, 1\rangle$ 不交错，二者不等距。
-    \item \textbf{$\Q$ 上维数、判别式与惯性指数不够}。$\langle 1, 1\rangle$ 与 $\langle 3, 3\rangle$ 维数、判别式（$9 \equiv 1$）、实惯性指数都相同。若二者等距，则 $x^2 + y^2$ 表示 $3$，即有整数 $a, b, c$（$c \ne 0$）使 $a^2 + b^2 = 3c^2$；模 $3$ 得 $3 \mid a, b$，于是 $3 \mid c$，无穷递降得矛盾。区分它们的是 $p = 2, 3$ 处的 Hasse 不变量，它们记录四元数代数 $(3, 3)_\Q$ 在局部 Brauer 群中的类（第~4.2 节），完整的分类由 Hasse--Minkowski 局部--整体原理给出（卷六·第~1.3 节）。
+    \item \textbf{$\Q$ 上维数、判别式与惯性指数不够}。$\langle 1, 1\rangle$ 与 $\langle 3, 3\rangle$ 维数、判别式（$9 \equiv 1$）、实惯性指数都相同。若二者等距，则 $x^2 + y^2$ 表示 $3$，即有整数 $a, b, c$（$c \ne 0$）使 $a^2 + b^2 = 3c^2$；模 $3$ 得 $3 \mid a, b$，于是 $3 \mid c$，无穷递降得矛盾。区分它们的是 $p = 2, 3$ 处的 Hasse 不变量，它们记录四元数代数 $(3, 3)_\Q$ 在局部 Brauer 群中的类（第~4.2 节），完整的分类由 Hasse--Minkowski 局部--整体原理给出（卷六第~1.3 节）。
     \item \textbf{合同不是相似}。合同变换 $P^{\mathsf T}GP$ 不保持 $G$ 的特征值，只保持（实情形下）特征值的符号个数；判别式只在模平方的意义下有定义。
   \end{itemize}
 \end{pitfall}
@@ -474,7 +474,7 @@ $s(q)$ 与正交基的选取无关（可由 Witt 链等价验证，或由 $c(q)$
     \end{tikzcd}
   \]
 \end{definition}
-由泛性质的一般论证（卷一·第~2 章），张量积若存在则在唯一同构下唯一。构造：在以集合 $M \times N$ 为基的自由模 $F$ 中，取由 $(m + m', n) - (m, n) - (m', n)$、$(m, n + n') - (m, n) - (m, n')$、$(rm, n) - r(m, n)$、$(m, rn) - r(m,n)$ 生成的子模 $D$，令 $M \otimes_R N = F/D$，$m \otimes n$ 为 $(m, n)$ 的像。$\beta$ 在 $F$ 上的线性延拓零化 $D$，从而下降到 $F/D$；因 $\{m \otimes n\}$ 张成 $F/D$，下降映射唯一。形如 $m \otimes n$ 的元素称为\textbf{纯张量}（pure tensor）；一般元素只是纯张量之和。
+由泛性质的一般论证（卷一第~2 章），张量积若存在则在唯一同构下唯一。构造：在以集合 $M \times N$ 为基的自由模 $F$ 中，取由 $(m + m', n) - (m, n) - (m', n)$、$(m, n + n') - (m, n) - (m, n')$、$(rm, n) - r(m, n)$、$(m, rn) - r(m,n)$ 生成的子模 $D$，令 $M \otimes_R N = F/D$，$m \otimes n$ 为 $(m, n)$ 的像。$\beta$ 在 $F$ 上的线性延拓零化 $D$，从而下降到 $F/D$；因 $\{m \otimes n\}$ 张成 $F/D$，下降映射唯一。形如 $m \otimes n$ 的元素称为\textbf{纯张量}（pure tensor）；一般元素只是纯张量之和。
 \begin{theorem}[自由模的张量积]\label{thm:ch1-tensor-basis}
   若 $M, N$ 分别是以 $\{e_i\}$、$\{f_j\}$ 为基的自由模，则 $\{e_i \otimes f_j\}$ 是 $M \otimes_R N$ 的基。特别地 $\dim_k(V \otimes_k W) = \dim V \cdot \dim W$。
 \end{theorem}
@@ -510,7 +510,7 @@ $s(q)$ 与正交基的选取无关（可由 Witt 链等价验证，或由 $c(q)$
 \begin{proof}
   若某 $v_i$ 是其余的线性组合，展开后每项含重复因子，故为 $0$。若线性无关，扩充为基，则 $v_1 \wedge \dots \wedge v_j$ 是定理~\ref{thm:ch1-exterior-basis} 中的基元素，非零。
 \end{proof}
-几何宇宙中，$\Sym(V^*)$ 是 $V$ 上的多项式函数环；$\bigwedge(V^*)$ 中的元素在卷五·第~3 章成为微分形式的逐点值。$\Sym(V)$ 与 $\bigwedge(V^*)$ 都是二次代数（由一次元生成、关系为二次），并且互为 Koszul 对偶；二者的 Hilbert 级数分别为 $(1-t)^{-n}$ 与 $(1+t)^n$，满足 $H_{\Sym}(t)\,H_{\bigwedge}(-t) = 1$。一般理论见第~16.2 节。
+几何宇宙中，$\Sym(V^*)$ 是 $V$ 上的多项式函数环；$\bigwedge(V^*)$ 中的元素在卷五第~3 章成为微分形式的逐点值。$\Sym(V)$ 与 $\bigwedge(V^*)$ 都是二次代数（由一次元生成、关系为二次），并且互为 Koszul 对偶；二者的 Hilbert 级数分别为 $(1-t)^{-n}$ 与 $(1+t)^n$，满足 $H_{\Sym}(t)\,H_{\bigwedge}(-t) = 1$。一般理论见第~16.2 节。
 
 \subsection{行列式作为顶次外幂上的作用}
 
@@ -538,7 +538,7 @@ $s(q)$ 与正交基的选取无关（可由 Witt 链等价验证，或由 $c(q)$
   \]
   它满足泛性质：若 $A$ 是结合 $k$-代数，线性映射 $f\colon V \to A$ 满足 $f(v)^2 = q(v)\cdot 1$，则 $f$ 唯一延拓为代数同态 $\Cliff(V, q) \to A$。
 \end{definition}
-在 $\Cliff(V, q)$ 中，$uv + vu = q(u+v) - q(u) - q(v) = B_q(u, v)$（$\Char k \ne 2$ 时即 $2\beta(u, v)$），于是正交向量（$B_q(u, v) = 0$）反交换（在黎曼与旋量几何中，如卷五·第~16 章，常取 $q = -g$ 使 $v \cdot w + w \cdot v = -2g(v, w)$）。$q = 0$ 时 $\Cliff(V, 0) = \bigwedge V$，一般的 $\Cliff(V,q)$ 可看作外代数的形变。定义关系 $v \otimes v - q(v)$ 位于偶次部分，故理想对 $T(V) = T^{\mathrm{even}} \oplus T^{\mathrm{odd}}$ 齐次，得到 $\Z/2$-分次 $\Cliff = \Cliff^0 \oplus \Cliff^1$，$\Cliff^a\Cliff^b \subseteq \Cliff^{a+b}$。
+在 $\Cliff(V, q)$ 中，$uv + vu = q(u+v) - q(u) - q(v) = B_q(u, v)$（$\Char k \ne 2$ 时即 $2\beta(u, v)$），于是正交向量（$B_q(u, v) = 0$）反交换（在黎曼与旋量几何中，如卷五第~16 章，常取 $q = -g$ 使 $v \cdot w + w \cdot v = -2g(v, w)$）。$q = 0$ 时 $\Cliff(V, 0) = \bigwedge V$，一般的 $\Cliff(V,q)$ 可看作外代数的形变。定义关系 $v \otimes v - q(v)$ 位于偶次部分，故理想对 $T(V) = T^{\mathrm{even}} \oplus T^{\mathrm{odd}}$ 齐次，得到 $\Z/2$-分次 $\Cliff = \Cliff^0 \oplus \Cliff^1$，$\Cliff^a\Cliff^b \subseteq \Cliff^{a+b}$。
 \begin{theorem}[Clifford 代数的基]\label{thm:ch1-clifford-basis}
   设 $e_1, \dots, e_n$ 是 $(V, q)$ 关于 $B_q$ 的正交基（即 $i \ne j$ 时 $B_q(e_i, e_j) = 0$；$\Char k \ne 2$ 时由定理~\ref{thm:ch1-orthogonal-basis} 存在），$a_i = q(e_i)$。则 $\{e_I = e_{i_1}\cdots e_{i_j} : i_1 < \dots < i_j\}$（$e_\varnothing = 1$）是 $\Cliff(V, q)$ 的基。特别地 $\dim\Cliff(V, q) = 2^n$，$V \to \Cliff(V,q)$ 单射，$\dim\Cliff^0 = \dim\Cliff^1 = 2^{n-1}$（$n \ge 1$）。
 \end{theorem}
@@ -571,11 +571,11 @@ $s(q)$ 与正交基的选取无关（可由 Witt 链等价验证，或由 $c(q)$
   由引理~\ref{lem:ch1-twisted}，$\rho(v_1\cdots v_{2r}) = (-1)^{2r}\tau_{v_1}\cdots\tau_{v_{2r}}$ 是偶数个反射之积，属于 $\SO(n)$；$\rho$ 显然是同态。满射：对 $g \in \Orth(n)$ 关于 $n$ 归纳，若 $ge_1 \ne e_1$，则 $ge_1 - e_1$ 各向异性（$q$ 定），由引理~\ref{lem:ch1-reflection} 的证明 $\tau_{ge_1 - e_1}g$ 固定 $e_1$，从而保持 $e_1^\perp$；故 $g$ 是至多 $n$ 个反射之积，$\det g = 1$ 时个数为偶数；把各向异性向量正规化为 $q(v) = -1$ 不改变 $\tau_v$，于是 $g \in \Img\rho$。核：设 $g = \sum_{|I|\text{偶}} c_Ie_I$ 与每个 $e_i$ 交换。对偶数 $|J|$，$e_i$ 与 $e_J$ 在 $i \notin J$ 时交换、$i \in J$ 时反交换，故 $e_ig - ge_i = 2\sum_{J \ni i} c_J e_ie_J$，而 $e_ie_J = \pm a_i e_{J \setminus\{i\}}$（$J \ni i$）是互不相同的基元素的非零倍数，于是 $c_J = 0$ 对一切非空 $J$ 成立，$g = c \in \R$。设 $t$ 为由 $V \to \Cliff_n^{\mathrm{op}}$，$v \mapsto v$ 经泛性质诱导的反自同构（$t(v_1\cdots v_j) = v_j \cdots v_1$，$t$ 固定纯量）。对 $g = v_1\cdots v_{2r}$ 有 $g\,t(g) = \prod_i q(v_i) = 1$；而 $g = c$ 时 $g\,t(g) = c^2$，故 $c = \pm 1$。反之 $-1 = e_1e_1 \in \Spin(n)$ 且 $\rho(-1) = \id$。
 \end{proof}
 \begin{example}[$\Spin(2)$ 与 $\Spin(3)$]\label{ex:ch1-spin-small}
-  $n = 2$：$J = e_1e_2$ 满足 $J^2 = -1$，$g_\theta = \cos\theta + \sin\theta\, J = e_1 \cdot (-\cos\theta\, e_1 + \sin\theta\, e_2) \in \Spin(2)$。由 $Je_1 = -e_1J$ 得 $g_\theta e_1 g_\theta^{-1} = e_1 g_{-\theta}^{2} = \cos 2\theta\, e_1 + \sin 2\theta\, e_2$，即 $\rho(g_\theta)$ 是转角 $2\theta$ 的旋转；$\Spin(2) \cong \mathrm{U}(1)$，$\rho$ 是 $z \mapsto z^2$。$n = 3$：$\Cliff_3^0$ 以 $1, e_2e_3, e_3e_1, e_1e_2$ 为基，满足四元数关系，故 $\Cliff_3^0 \cong \mathbb{H}$，$\Spin(3)$ 是单位四元数群 $\cong \SU(2) \cong S^3$，$\rho$ 是 $\SU(2) \to \SO(3)$ 的二重覆叠。这一构造在卷五·第~16 章用于构造旋量丛与 Dirac 算子。
+  $n = 2$：$J = e_1e_2$ 满足 $J^2 = -1$，$g_\theta = \cos\theta + \sin\theta\, J = e_1 \cdot (-\cos\theta\, e_1 + \sin\theta\, e_2) \in \Spin(2)$。由 $Je_1 = -e_1J$ 得 $g_\theta e_1 g_\theta^{-1} = e_1 g_{-\theta}^{2} = \cos 2\theta\, e_1 + \sin 2\theta\, e_2$，即 $\rho(g_\theta)$ 是转角 $2\theta$ 的旋转；$\Spin(2) \cong \mathrm{U}(1)$，$\rho$ 是 $z \mapsto z^2$。$n = 3$：$\Cliff_3^0$ 以 $1, e_2e_3, e_3e_1, e_1e_2$ 为基，满足四元数关系，故 $\Cliff_3^0 \cong \mathbb{H}$，$\Spin(3)$ 是单位四元数群 $\cong \SU(2) \cong S^3$，$\rho$ 是 $\SU(2) \to \SO(3)$ 的二重覆叠。这一构造在卷五第~16 章用于构造旋量丛与 Dirac 算子。
 \end{example}
 
 % ============================================================================
-\section{形式化与符号镜像}\label{sec:ch1-mirror}
+\section{形式化与符号计算}\label{sec:ch1-mirror}
 % ============================================================================
 
 \subsection{Lean 4：线性映射、张量积与 Clifford 代数的类型}
@@ -702,9 +702,9 @@ print("inertia:", sig(d), "eigen:", sig(ev))
 \end{codemirror}
 \begin{masterbox}[分类不变量账本与跨章联系]
   \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{算子的相似分类与谱理论}：域 $k$ 上有限维空间的线性算子在相似下由不变因子组 $d_1 \mid \cdots \mid d_r$ 完全分类（等价地由初等因子；$\chi$ 分裂时由 Jordan 块的多重集），$\chi_T = \prod d_i$，$m_T = d_r$；相似性不随域扩张而改变。这是第~5.1 节 PID 结构定理在 $k[x]$ 上的情形，其 $\Z$ 上的对应物是有限生成阿贝尔群的分类。可对角化的交换族可同时对角化；Jordan--Chevalley 分解 $T = S + N$ 在第~13.2 节推广为半单李代数中的抽象 Jordan 分解。配备内积时，正规/实对称算子的谱定理导出极分解 $T = UP$ 与奇异值分解 $A = U\Sigma V^*$（卷十·第~2 章）；非负不可约矩阵的主谱由 Perron--Frobenius 定理控制。
-    \item \textbf{双线性型的合同分类}：交错型在任意域上仅由秩分类；$\Char k \ne 2$ 时对称型经 Schur 补分块合同可逐块正交分裂：$\C$ 上由秩，$\R$ 上由 $(p, s, z)$，$\F_q$ 上由秩与判别式分类；正交群 $\Orth(V, q)$ 由至多 $n$ 个反射生成（Cartan--Dieudonné 定理）。一般域上由 Witt 指数与各向异性核分类，后者的总体由 Witt 环刻画：$W(\C) \cong \Z/2$，$W(\R) \cong \Z$，$|W(\F_q)| = 4$；其基本理想滤过 $I(k)^m$ 由 $m$-重 Pfister 型生成，二次层不变量由 Hasse--Witt / Clifford 不变量给出（$\Q$ 上对 $\langle a_1, \dots, a_n\rangle$ 为 $\prod_{i<j}(a_i, a_j)_\ell$，见例~\ref{ex:ch1-clifford-small} 与第~4.2 节），并由 Hasse--Minkowski 原理拼合（卷六·第~1.3 节）。
-    \item \textbf{多重线性构造}：张量积由卷一·第~2 章的泛性质刻画；$\Sym(V) \cong k[x_1,\dots,x_n]$ 是几何宇宙的坐标环（第~9、12 章）；$\bigwedge V$ 给出行列式与子式，从而给出行列式因子；$\Sym(V)$ 与 $\bigwedge(V^*)$ 互为 Koszul 对偶（第~16.2 节）；$\Cliff(V,q)$ 是 $\bigwedge V$ 的形变，其可逆元给出 $\Spin(n) \to \SO(n)$ 的二重覆叠，供卷五·第~16 章构造旋量与 Dirac 算子。
+    \item \textbf{算子的相似分类与谱理论}：域 $k$ 上有限维空间的线性算子在相似下由不变因子组 $d_1 \mid \cdots \mid d_r$ 完全分类（等价地由初等因子；$\chi$ 分裂时由 Jordan 块的多重集），$\chi_T = \prod d_i$，$m_T = d_r$；相似性不随域扩张而改变。这是第~5.1 节 PID 结构定理在 $k[x]$ 上的情形，其 $\Z$ 上的对应物是有限生成阿贝尔群的分类。可对角化的交换族可同时对角化；Jordan--Chevalley 分解 $T = S + N$ 在第~13.2 节推广为半单李代数中的抽象 Jordan 分解。配备内积时，正规/实对称算子的谱定理导出极分解 $T = UP$ 与奇异值分解 $A = U\Sigma V^*$（卷十第~2 章）；非负不可约矩阵的主谱由 Perron--Frobenius 定理控制。
+    \item \textbf{双线性型的合同分类}：交错型在任意域上仅由秩分类；$\Char k \ne 2$ 时对称型经 Schur 补分块合同可逐块正交分裂：$\C$ 上由秩，$\R$ 上由 $(p, s, z)$，$\F_q$ 上由秩与判别式分类；正交群 $\Orth(V, q)$ 由至多 $n$ 个反射生成（Cartan--Dieudonné 定理）。一般域上由 Witt 指数与各向异性核分类，后者的总体由 Witt 环刻画：$W(\C) \cong \Z/2$，$W(\R) \cong \Z$，$|W(\F_q)| = 4$；其基本理想滤过 $I(k)^m$ 由 $m$-重 Pfister 型生成，二次层不变量由 Hasse--Witt / Clifford 不变量给出（$\Q$ 上对 $\langle a_1, \dots, a_n\rangle$ 为 $\prod_{i<j}(a_i, a_j)_\ell$，见例~\ref{ex:ch1-clifford-small} 与第~4.2 节），并由 Hasse--Minkowski 原理拼合（卷六第~1.3 节）。
+    \item \textbf{多重线性构造}：张量积由卷一第~2 章的泛性质刻画；$\Sym(V) \cong k[x_1,\dots,x_n]$ 是几何宇宙的坐标环（第~9、12 章）；$\bigwedge V$ 给出行列式与子式，从而给出行列式因子；$\Sym(V)$ 与 $\bigwedge(V^*)$ 互为 Koszul 对偶（第~16.2 节）；$\Cliff(V,q)$ 是 $\bigwedge V$ 的形变，其可逆元给出 $\Spin(n) \to \SO(n)$ 的二重覆叠，供卷五第~16 章构造旋量与 Dirac 算子。
   \end{itemize}
 \end{masterbox}
 

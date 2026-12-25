@@ -406,7 +406,7 @@
   \label{prop:ch10-baer-criterion}
   \idxtarget{idx:baer_criterion}
   \begin{enumerate}[leftmargin=2em]
-    \item \textbf{模范畴版}：左 $R$-模 $E \in \Mod_R$ 是内射模，\textbf{当且仅当}对 $R$ 的每个左理想 $I \subseteq R$，任意 $R$-模同态 $\varphi : I \to E$ 都可延拓为同态 $\tilde{\varphi} : R \to E$（亦见卷四·第~5 章）。特别地，当 $R$ 为主理想整环（如 $R = \Z$）时，$E$ 是内射模当且仅当 $E$ 是\textbf{可除模}（对一切非零 $r \in R$ 与 $e \in E$ 存在 $x \in E$ 使 $rx = e$），由此立知 $\Q$ 与 $\Q/\Z$ 都是内射 $\Z$-模。
+    \item \textbf{模范畴版}：左 $R$-模 $E \in \Mod_R$ 是内射模，\textbf{当且仅当}对 $R$ 的每个左理想 $I \subseteq R$，任意 $R$-模同态 $\varphi : I \to E$ 都可延拓为同态 $\tilde{\varphi} : R \to E$（亦见卷四第~5 章）。特别地，当 $R$ 为主理想整环（如 $R = \Z$）时，$E$ 是内射模当且仅当 $E$ 是\textbf{可除模}（对一切非零 $r \in R$ 与 $e \in E$ 存在 $x \in E$ 使 $rx = e$），由此立知 $\Q$ 与 $\Q/\Z$ 都是内射 $\Z$-模。
     \item \textbf{Grothendieck 范畴版}：设 $\cat{A}$ 为带生成元 $G$ 的 Grothendieck 阿贝尔范畴。则对象 $E \in \cat{A}$ 为内射对象，当且仅当对 $G$ 的每个子对象 $U \hookrightarrow G$，任意态射 $U \to E$ 皆可延拓至 $G \to E$。
   \end{enumerate}
 \end{proposition}
@@ -712,5 +712,5 @@ const hollowTriangle: ChainComplex = {
   \item \med \textbf{为什么群范畴 $\Grp$ 不是阿贝尔范畴？} 证明：(1) $\Grp$ 中存在零对象、所有核与余核（提示：态射 $f : G \to H$ 的余核是 $H$ 商去 $f(G)$ 在 $H$ 中生成的正规闭包）；(2) 在 $\Grp$ 中并非每个单态射都是某个群同态的核（提示：考察非正规子群的嵌入 $S_2 \hookrightarrow S_3$）。
   \item \med \textbf{显式计算 $\operatorname{Tor}$ 与 $\operatorname{Ext}$}：对正整数 $m, n$，利用 $\Z/m\Z$ 在 $\Z$ 上的投射分解 $0 \to \Z \xrightarrow{\cdot m} \Z \to \Z/m\Z \to 0$，计算所有次数 $i \ge 0$ 的 $\operatorname{Tor}_i^\Z(\Z/m\Z, \Z/n\Z)$ 与 $\operatorname{Ext}_\Z^i(\Z/m\Z, \Z/n\Z)$，并验证当 $i \ge 2$ 时两者皆为零。
   \item \hard \textbf{同调长正合列证明的完整细节}：在定理~\ref{thm:ch10-les} 的证明中，给出短正合列 $0 \to A_\bullet \to B_\bullet \to C_\bullet \to 0$ 后，请严格证明辅助图中的上下两行 $A_n/\Img(d_{n+1}^A) \to B_n/\Img(d_{n+1}^B) \to C_n/\Img(d_{n+1}^C) \to 0$ 与 $0 \to \Ker(d_{n-1}^A) \to \Ker(d_{n-1}^B) \to \Ker(d_{n-1}^C)$ 都是正合列，从而使蛇引理的适用前提完全闭合。
-  \item \codeex \textbf{编程验证二维球面的同调（$S^2$）}：基于本章代码镜像中的 Haskell 或 TypeScript 链复形结构，构造空心四面体表面（4 个顶点、6 条定向边、4 个定向三角形面）的边界矩阵 $d_1, d_2$，编程验证 $d_1 \circ d_2 = 0$，并计算其 Betti 数 $(b_0, b_1, b_2)$，确认输出为 $(1, 0, 1)$（对应 1 个连通分支、0 个一维环洞、1 个二维空腔）。
+  \item \codeex \textbf{编程验证二维球面的同调（$S^2$）}：基于本章代码中的 Haskell 或 TypeScript 链复形结构，构造空心四面体表面（4 个顶点、6 条定向边、4 个定向三角形面）的边界矩阵 $d_1, d_2$，编程验证 $d_1 \circ d_2 = 0$，并计算其 Betti 数 $(b_0, b_1, b_2)$，确认输出为 $(1, 0, 1)$（对应 1 个连通分支、0 个一维环洞、1 个二维空腔）。
 \end{exercises}

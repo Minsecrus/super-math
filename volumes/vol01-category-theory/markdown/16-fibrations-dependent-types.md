@@ -6,7 +6,7 @@
 > - **代数**：随着交换环沿环同态 $f : R \to S$ 变化，每个环 $R$ 上都挂着一整个模范畴 $\mathbf{Mod}_R$；既可以把 $S$-模沿 $f$ 限制为 $R$-模，也可以通过张量积 $S \otimes_R -$ 把 $R$-模扩张为 $S$-模。
 > - **几何与拓扑**：光滑流形 $M$ 上的向量丛 $E \to M$ 随底点 $x \in M$ 变化纤维向量空间 $E_x$，且光滑映射 $g : N \to M$ 可将丛拉回为 $N$ 上的向量丛 $g^*E$。
 > - **逻辑**：一阶谓词 $\varphi(x)$ 依赖于自由变元的语境 $\Gamma$（如 $x : \mathbb{R} \vdash x^2 > 1$），代换操作把 $\Gamma$ 中的公式拉回到新语境 $\Delta$。
-> - **编程与类型论**：长度索引向量 `Vec n a` 依赖于自然数项 `n : Nat`，类型本身不再与值割裂，而是随着底层的**值**变化。
+> - **编程与类型论**：长度索引向量 `Vec n a` 依赖于自然数项 `n : Nat`，类型本身直接依赖于底层的**值**。
 >
 >
 >   面对“随底范畴 $\mathcal{B}$ 变化的一族范畴”，数学家和类型论学家天然拥有两种对偶视角：其一是**索引视角**，为每个底对象 $I \in \mathcal{B}$ 指定纤维范畴 $\Phi(I)$，为每个底态射 $u : I \to J$ 指定重索引函子 $u^* : \Phi(J) \to \Phi(I)$；其二是**纤维化视角**，将所有纤维粘合成总范畴 $\mathcal{E}$ 与投影 $p : \mathcal{E} \to \mathcal{B}$，用**笛卡尔态射**刻画纯粹的拉回。Grothendieck 纤维化等价定理表明两者构成 2-等价；将其应用于一阶逻辑，量词即表现为重索引的左右伴随 $\exists_f \dashv f^* \dashv \forall_f$；而在 Martin-Löf 依值类型论与局部笛卡尔闭范畴（LCCC）中，这一结构进一步推广为 $\Sigma_f \dashv f^* \dashv \Pi_f$，构成 Lean 4、Coq 与 Agda 等证明助手的语义基础。
@@ -213,7 +213,7 @@ $$
 
   由偏序反对称性（偏序米田引理）立得等式成立。 $\blacksquare$
 
-（注：Frobenius 互反律在有限群诱导表示中的同名伴随对应见卷四·第 3 章。）
+（注：Frobenius 互反律在有限群诱导表示中的同名伴随对应见卷四第 3 章。）
 
 此外，**等词谓词** $x =_X y$ 亦无需作为原始公理给出——它恰好是对角线 $\Delta_X : X \to X \times X$ 诱导的存在量词。
 
@@ -310,7 +310,7 @@ Martin-Löf 依值类型论与 LCCC 的语义对应总览如下：
 
 ## 16.5 下降理论、单子下降与叠（Stacks）
 
-在层论（第 11 章）中，我们在开覆盖上将局部相容的**集合截面**粘合为全局截面。在代数几何与纤维化理论中，待粘合的对象不再是集合元素，而是**带自同构的范畴对象**（如向量丛、拟凝聚层或主 $G$-丛）：在重叠区域上，局部对象并非严格相等，而是由满足三重重叠相容条件（余圈条件）的**同构**粘合。这就是 Grothendieck 的**下降理论**（descent theory）与**叠**（stacks）。
+在层论（第 11 章）中，我们在开覆盖上将局部相容的**集合截面**粘合为全局截面。在代数几何与纤维化理论中，待粘合的对象从集合元素升级为**带自同构的范畴对象**（如向量丛、拟凝聚层或主 $G$-丛）：在重叠区域上，局部对象无需严格相等，而由满足三重重叠相容条件（余圈条件）的**同构**粘合。这就是 Grothendieck 的**下降理论**（descent theory）与**叠**（stacks）。
 
 > [!NOTE] 定义 16.20（下降数据、下降范畴与有效下降态射）
 > 设 $p : \mathcal{E} \to \mathcal{B}$ 为带劈裂的 Grothendieck 纤维化，$\mathcal{B}$ 具有拉回。对底态射 $f : U \to X$，形成其 \v{C}ech 神经的低维截断（含对角态射 $\Delta : U \to U \times_X U$）：
@@ -345,7 +345,7 @@ Martin-Löf 依值类型论与 LCCC 的语义对应总览如下：
 
 #### 例 16.22（模与拟凝聚层的忠实平坦下降）
 
-  考察例 16.5 中的拟凝聚层纤维化 $\mathbf{QCoh} \to \mathbf{Aff} = \mathbf{CRing}^{\mathrm{op}}$。设环同态 $\varphi : R \to S$ 是**忠实平坦的**（faithfully flat，即 $S \otimes_R -$ 正合且反映零对象），记对应仿射态射为 $f : \operatorname{Spec} S \to \operatorname{Spec} R$。此时拉回 $f^* = S \otimes_R - : \mathbf{Mod}_R \to \mathbf{Mod}_S$ 的右伴随是标量限制 $f_* : \mathbf{Mod}_S \to \mathbf{Mod}_R$，且由张量积换基公式 $f^* f_*(N) = S \otimes_R N \cong (S \otimes_R S) \otimes_{S, \pi_1} N = \pi_{2*} \pi_1^*(N)$（其中 $S$ 经 $\pi_2$ 作用于右侧）自动满足 Beck–Chevalley 条件。由于 $\varphi$ 忠实平坦，$f^*$ 既**保守**（反映同构）又**正合**（从而保持全部等化子，特别是一切 $f^*$-分裂等化子）。由对偶 Beck 单子性定理与定理 16.21(2)，$f^*$ 余单子性，故 $f$ 是**有效下降态射**。显式地，一个 $S$-模 $N$ 配备 $S \otimes_R S$-同构 $\theta : N \otimes_R S \xrightarrow{\cong} S \otimes_R N$（满足余圈条件）唯一对应 $R$-模等化子 $M = \{n \in N \mid \theta(n \otimes 1) = 1 \otimes n\}$ 且 $S \otimes_R M \cong N$。当 $S/R$ 为有限 Galois 域扩张时，这一构造直接特化为 Galois 下降与 Hilbert 定理 90（参见卷四·第 8、11 章）。
+  考察例 16.5 中的拟凝聚层纤维化 $\mathbf{QCoh} \to \mathbf{Aff} = \mathbf{CRing}^{\mathrm{op}}$。设环同态 $\varphi : R \to S$ 是**忠实平坦的**（faithfully flat，即 $S \otimes_R -$ 正合且反映零对象），记对应仿射态射为 $f : \operatorname{Spec} S \to \operatorname{Spec} R$。此时拉回 $f^* = S \otimes_R - : \mathbf{Mod}_R \to \mathbf{Mod}_S$ 的右伴随是标量限制 $f_* : \mathbf{Mod}_S \to \mathbf{Mod}_R$，且由张量积换基公式 $f^* f_*(N) = S \otimes_R N \cong (S \otimes_R S) \otimes_{S, \pi_1} N = \pi_{2*} \pi_1^*(N)$（其中 $S$ 经 $\pi_2$ 作用于右侧）自动满足 Beck–Chevalley 条件。由于 $\varphi$ 忠实平坦，$f^*$ 既**保守**（反映同构）又**正合**（从而保持全部等化子，特别是一切 $f^*$-分裂等化子）。由对偶 Beck 单子性定理与定理 16.21(2)，$f^*$ 余单子性，故 $f$ 是**有效下降态射**。显式地，一个 $S$-模 $N$ 配备 $S \otimes_R S$-同构 $\theta : N \otimes_R S \xrightarrow{\cong} S \otimes_R N$（满足余圈条件）唯一对应 $R$-模等化子 $M = \{n \in N \mid \theta(n \otimes 1) = 1 \otimes n\}$ 且 $S \otimes_R M \cong N$。当 $S/R$ 为有限 Galois 域扩张时，这一构造直接特化为 Galois 下降与 Hilbert 定理 90（参见卷四第 8、11 章）。
 
 将单条态射的有效下降推广到 Grothendieck 景 $(\mathcal{B}, J)$ 上的全体覆盖族，便得到当代代数几何中的**叠**（stack）：
 
@@ -370,7 +370,7 @@ $$
 \mathcal{C} \;\simeq\; \mathbf{FinSet}_{\mathrm{cont}}^{\pi_1(\mathcal{C}, F)}
 $$
 
-  （连续有限 $\pi_1$-集合范畴）。这一纯范畴定理精确统一了域论的无限 Galois 理论（$\mathcal{C} = \mathbf{F\acute{E}t}(K)^{\mathrm{op}}$ 为有限可分 $K$-代数的反范畴，即 $\operatorname{Spec} K$ 上有限平展概形范畴，$\pi_1 = \operatorname{Gal}(K^{\mathrm{sep}}/K)$，参见卷四·第 8 章）、拓扑学中的有限覆叠空间分类（$\mathcal{C} = \mathbf{FCov}(X)$，$\pi_1 = \widehat{\pi_1(X, x_0)}$，参见卷五·第 9 章）以及概形上的**平展基本群** $\pi_1^{\mathrm{\acute{e}t}}(X, \bar{x})$（参见卷四·第 12 章）。
+  （连续有限 $\pi_1$-集合范畴）。这一纯范畴定理精确统一了域论的无限 Galois 理论（$\mathcal{C} = \mathbf{F\acute{E}t}(K)^{\mathrm{op}}$ 为有限可分 $K$-代数的反范畴，即 $\operatorname{Spec} K$ 上有限平展概形范畴，$\pi_1 = \operatorname{Gal}(K^{\mathrm{sep}}/K)$，参见卷四第 8 章）、拓扑学中的有限覆叠空间分类（$\mathcal{C} = \mathbf{FCov}(X)$，$\pi_1 = \widehat{\pi_1(X, x_0)}$，参见卷五第 9 章）以及概形上的**平展基本群** $\pi_1^{\mathrm{\acute{e}t}}(X, \bar{x})$（参见卷四第 12 章）。
 
 > [!WARNING] 纤维化与依值类型语义中的三大常见陷阱
 > 1. **混淆拉回同构与严格替换**：在 LCCC 中任选拉回解释依值代换会使 $A[\tau][\sigma]$ 与 $A[\tau \circ \sigma]$ 仅同构而非相等，必须经 Hofmann 分裂化或 CwF 严格化才能稳健解释语法。
@@ -387,7 +387,7 @@ $$
 
 ——
 
-#### 代码与类型镜像：依值对、长度索引向量与有限纤维化伴随三元组的实现
+#### 依值对、长度索引向量与有限纤维化伴随三元组的实现
 
 在函数式语言中，Grothendieck 构造 $\int_I F$ 恰是依值对 `Sigma`；下面用 Haskell 的 `GADTs + DataKinds` 编码长度索引向量与重索引，并用 TypeScript 在有限集上直接检验 $\Sigma_f \dashv f^* \dashv \Pi_f$ 与 Beck–Chevalley 等式。
 
@@ -526,4 +526,4 @@ $$
 $$
 
   （提示：第一式利用拉回拼接引理；第二式先将拉回方块转置，互换 $(f, f')$ 与 $(g, g')$ 得到 $\Sigma_{f'} \circ (g')^* \cong g^* \circ \Sigma_f$，再对两端取右伴随并利用右伴随的唯一性。）
-6. **16.6** **[编程]**  **编程实现有限 Heyting 超教义与 Lawvere 等词检验**：扩展本章的 TypeScript 代码镜像，在有限集范畴 $\mathbf{FinSet}$ 上实现子对象超教义 $\operatorname{Sub}(\mathbf{FinSet})$ 中的 $\forall_f$（全称像）与 Heyting 蕴含 $A \Rightarrow B = (I \setminus A) \cup B$；按命题 16.14 用 $\exists_{\Delta_X}(\top_X)$ 构造三元集 $X = \{0, 1, 2\}$ 上的等词谓词 $\mathrm{Eq}_X$，并遍历 $X$ 上全部 $2^3 = 8$ 个谓词 $\psi$，编程自动验证自反性与 Leibniz 代换律 $\mathrm{Eq}_X \land \pi_1^*(\psi) \le \pi_2^*(\psi)$。
+6. **16.6** **[编程]**  **编程实现有限 Heyting 超教义与 Lawvere 等词检验**：扩展本章的 TypeScript 代码，在有限集范畴 $\mathbf{FinSet}$ 上实现子对象超教义 $\operatorname{Sub}(\mathbf{FinSet})$ 中的 $\forall_f$（全称像）与 Heyting 蕴含 $A \Rightarrow B = (I \setminus A) \cup B$；按命题 16.14 用 $\exists_{\Delta_X}(\top_X)$ 构造三元集 $X = \{0, 1, 2\}$ 上的等词谓词 $\mathrm{Eq}_X$，并遍历 $X$ 上全部 $2^3 = 8$ 个谓词 $\psi$，编程自动验证自反性与 Leibniz 代换律 $\mathrm{Eq}_X \land \pi_1^*(\psi) \le \pi_2^*(\psi)$。

@@ -5,7 +5,7 @@
 >
 > 1. **不连续跳跃路径与涨落代数**：Lévy 过程在轨道层面由确定漂移、高斯扩散与 Poisson 跳跃测度三部分独立合成；当存在无穷多小跳时，须借补偿鞅在 $L^2$ 与一致范数下收敛。指数随机时刻上的 Wiener–Hopf 因子分解把极值与首达时规律归结为特征指数的复分析分解，从属时间变换则在布朗运动与 $\alpha$-稳定过程间建立精确桥梁。
 > 2. **对称能量型与超越半鞅的 Markov 过程**：对称 Dirichlet 型绕开光滑系数假设，直接由闭非负能量型与 Markov 收缩性定义自伴生成元与 Hunt 过程。Beurling–Deny 定理将正则对称能量唯一拆分为强局部扩散、非局部跳跃与杀灭三部分，Fukushima 分解以零能量项超越有限变差半鞅，并统一导出 Aronson 高斯界与稳定跳跃核重尾双边界。
-> 3. **奇异 SPDE 与正则性结构重正化**：当空间维数 $d \ge 2$ 时，时空白噪声驱动的随机热方程仅得负阶分布解，使 $\Phi^4_2$、$\Phi^4_3$ 与一维 KPZ 的非线性项撞上分布乘法障碍。在局部亚临界条件下，二维 $\Phi^4_2$ 借 Da Prato–Debussche 分解与 Wick 抵消常数求解；三维 $\Phi^4_3$ 依托正则性结构与重构定理，将全部发散隔离于有限维重正化群对模型的作用中（衔接卷八·第 14 章构造量子场论）。
+> 3. **奇异 SPDE 与正则性结构重正化**：当空间维数 $d \ge 2$ 时，时空白噪声驱动的随机热方程仅得负阶分布解，使 $\Phi^4_2$、$\Phi^4_3$ 与一维 KPZ 的非线性项撞上分布乘法障碍。在局部亚临界条件下，二维 $\Phi^4_2$ 借 Da Prato–Debussche 分解与 Wick 抵消常数求解；三维 $\Phi^4_3$ 依托正则性结构与重构定理，将全部发散隔离于有限维重正化群对模型的作用中（衔接卷八第 14 章构造量子场论）。
 
 ## 9.1 Lévy–It\^o 分解、涨落理论与稳定过程
 
@@ -116,7 +116,7 @@ $$
 
 ### 9.2.1 闭对称 Markov 型、自伴生成元与 Beurling–Deny 分解
 
-若扩散矩阵 $A(x)$ 仅可测有界而无光滑性，或过程含非局部跳跃，经典微分算子 $L u = \operatorname{div}(A\nabla u)$ 在 $C^2$ 上不再良定义。Dirichlet 型直接从 $L^2$ 对称能量出发，连接卷三·第 12 章自伴谱定理、卷三·第 16 章 Hille–Yosida 半群与对称 Markov 过程。
+若扩散矩阵 $A(x)$ 仅可测有界而无光滑性，或过程含非局部跳跃，经典微分算子 $L u = \operatorname{div}(A\nabla u)$ 在 $C^2$ 上不再良定义。Dirichlet 型直接从 $L^2$ 对称能量出发，连接卷三第 12 章自伴谱定理、卷三第 16 章 Hille–Yosida 半群与对称 Markov 过程。
 
 > [!NOTE] 定义 9.6（对称 Dirichlet 型与正则性）
 > 设 $E$ 为局部紧可分度量空间，$m$ 为全支正 Radon 测度，$H \coloneqq L^2(E, m)$。定义于稠密子空间 $\mathcal{F} \subseteq H$ 上的非负对称双线性型 $\mathcal{E} : \mathcal{F} \times \mathcal{F} \to {\mathbb{R}}$ 称为**对称 Dirichlet 型**（symmetric Dirichlet form），若：(1) **闭性**：配内积 $\mathcal{E}_1(u, v) \coloneqq \mathcal{E}(u, v) + \langle u, v \rangle_H$ 后 $(\mathcal{F}, \mathcal{E}_1)$ 为 Hilbert 空间；(2) **Markov 收缩性**：对任意 $u \in \mathcal{F}$，截断 $v \coloneqq (0 \vee u) \wedge 1$ 仍属 $\mathcal{F}$ 且 $\mathcal{E}(v, v) \le \mathcal{E}(u, u)$。若 $\mathcal{F} \cap C_c(E)$ 在 $(\mathcal{F}, \mathcal{E}_1)$ 与 $(C_c(E), \|\cdot\|_\infty)$ 中同时稠密，称 $(\mathcal{E}, \mathcal{F})$ 为**正则 Dirichlet 型**（regular Dirichlet form）。
@@ -124,7 +124,7 @@ $$
 > [!IMPORTANT] 定理 9.7（Dirichlet 型与对称 Markov 半群的对应）
 > $L^2(E, m)$ 上的闭非负对称型 $(\mathcal{E}, \mathcal{F})$、非正自伴算子 $(L, D(L))$、强连续对称压缩半群 $T_t = e^{tL}$ 以及对称预解式 $G_\alpha = (\alpha I - L)^{-1}$（$\alpha > 0$）之间存在一一对应，满足 $\mathcal{F} = D((-L)^{1/2})$、$\mathcal{E}(u, v) = \langle (-L)^{1/2} u, (-L)^{1/2} v\rangle_H$，且对 $u \in D(L),\, v \in \mathcal{F}$ 有 $\mathcal{E}(u, v) = \langle -L u, v \rangle_H$。进一步，$(\mathcal{E}, \mathcal{F})$ 满足 Markov 收缩性当且仅当 $(T_t)$ 亚 Markov（$0 \le f \le 1 \implies 0 \le T_t f \le 1$ $m$-a.e.），等价于一切 $\alpha G_\alpha$ 亚 Markov。
 
-**证明.** 闭非负对称型与自伴生成元、半群及预解式的双射对应由卷三·第 12 章谱定理与卷三·第 16 章 Hille–Yosida 定理确立；下面证明 Markov 收缩性与亚 Markov 性的等价性。
+**证明.** 闭非负对称型与自伴生成元、半群及预解式的双射对应由卷三第 12 章谱定理与卷三第 16 章 Hille–Yosida 定理确立；下面证明 Markov 收缩性与亚 Markov 性的等价性。
 
   **($\Rightarrow$)** 任取 $f \in H$ 使 $0 \le f \le 1$ 及 $\alpha > 0$，令 $u \coloneqq \alpha G_\alpha f \in D(L) \subseteq \mathcal{F}$。由 $(\alpha I - L)u = \alpha f$，对任意 $w \in \mathcal{F}$ 有 $\mathcal{E}(u, w) + \alpha \langle u - f, w \rangle_H = 0$，故严格凸泛函 $\Phi(w) \coloneqq \mathcal{E}(w, w) + \alpha \|w - f\|_H^2$ 满足 $\Phi(w) - \Phi(u) = \mathcal{E}(w - u, w - u) + \alpha\|w - u\|_H^2 \ge 0$，$u$ 为其唯一极小元。置 $v \coloneqq (0 \vee u) \wedge 1 \in \mathcal{F}$，Markov 收缩性给 $\mathcal{E}(v, v) \le \mathcal{E}(u, u)$，而 $0 \le f \le 1$ 给逐点 $|v - f| \le |u - f|$，故 $\Phi(v) \le \Phi(u)$，由唯一性知 $u = v$ $m$-a.e.，即 $0 \le \alpha G_\alpha f \le 1$；再由指数公式 $T_t f = \lim_{n\to\infty}(\frac{n}{t}G_{n/t})^n f$ 得 $T_t$ 亚 Markov。
 
@@ -331,7 +331,7 @@ $$
 >
 >   （$\beta < \frac{2}{3}$）。在由多项式、噪声符号 $\Xi$（$|\Xi| = -\frac{5}{2} - \kappa$）与 $\mathcal{I}$ 递归生成的树正则性结构 $\mathcal{T}_{\Phi^4_3}$ 上，存在二参数重正化群变换 $M_\varepsilon = \exp(-C_1^\varepsilon L_1 - C_2^\varepsilon L_2)$ 及发散常数 $C_1^\varepsilon = c_1 \varepsilon^{-1} + O(1)$、$C_2^\varepsilon = \tilde{c}\ln\varepsilon^{-1} + O(1)$、$C_\varepsilon \coloneqq 3 C_1^\varepsilon - 9 C_2^\varepsilon$（$\tilde{c}$ 普适、$c_1$ 依赖 $\varrho$），使得：(1) 重正化模型 $M_\varepsilon \iota\xi_\varepsilon$ 依概率收敛于与 $\varrho$ 无关的极限容许模型 $(\widehat{\Pi}, \widehat{\Gamma})$；(2) 经典解 $\Phi_\varepsilon$ 在随机局部时间上依概率收敛于与 $\varrho$ 无关的唯一分布过程 $\Phi \in \mathcal{C}^{-1/2 - \kappa}$。
 
-**证明要点.** 核心是解映射的三步分解 $(\Phi_0, \xi_\varepsilon) \mapsto (\Phi_0, M_\varepsilon \iota\xi_\varepsilon) \mapsto \Phi \in \mathcal{D}^\gamma \mapsto \Phi_\varepsilon = \mathcal{R}^{M_\varepsilon\iota\xi_\varepsilon}\Phi$。(1) **确定性连续不动点**：将热核拆为奇异核 $K$ 与光滑核 $\widehat{K}$，抽象方程 $\Phi = \mathcal{K}(\Xi - \Phi^3) + \widehat{\mathcal{K}}(\Xi - \Phi^3) + G\Phi_0$ 因亚临界性（命题 9.12）在齐次度小于 $1$ 处仅有有限个树符号（如 $\mathcal{I}(\Xi)$ 阶 $-\frac{1}{2}-$、$\mathcal{I}(\Xi)^2$ 阶 $-1-$、$\mathcal{I}(\Xi)^3$ 阶 $-\frac{3}{2}-$、$\mathcal{I}(\mathcal{I}(\Xi)^3)\mathcal{I}(\Xi)^2$ 阶 $-\frac{1}{2}-$）。取 $\gamma > 1$，由抽象 Schauder 估计与定理 9.16，后两步对模型局部 Lipschitz 连续。(2) **BPHZ 重正化群与修正方程**：定义 $L_1 : \mathcal{I}(\Xi)^2 \mapsto \mathbf{1}$ 与 $L_2 : \mathcal{I}(\mathcal{I}(\Xi)^3)\mathcal{I}(\Xi)^2 \mapsto \mathbf{1}$。将 $\Phi \in \mathcal{D}^\gamma$ 展开至齐次度 $1$，直接计算模正齐次项有 $M_\varepsilon(\Xi - \Phi^3) = \Xi - (M_\varepsilon\Phi)^3 + (3 C_1^\varepsilon - 9 C_2^\varepsilon) M_\varepsilon\Phi$，故重构解严格满足 (9.18)。(3) **Wiener 混沌抵消**：在有效维数 $5$ 中，$K(z) \sim |z|_{\mathfrak{s}}^{-3}$，一阶 Wick 收缩 $C_1^\varepsilon = \int K_\varepsilon(z)^2\,\mathrm{d} z$ 被积阶为 $-6$，呈线性发散 $c_1\varepsilon^{-1}$；双圈卷积 $Q_\varepsilon = K_\varepsilon * K_\varepsilon$ 奇异阶为 $-1$，故 $C_2^\varepsilon = 2\int K(z)Q_\varepsilon(z)^2\,\mathrm{d} z$ 被积阶为 $-5$，呈对数发散 $\tilde{c}\ln\varepsilon^{-1}$（与卷八·第 14 章 BPHZ 森林减除法同构）。抵消后有限个负齐次度树在混沌中全部收敛，交付与 $\varrho$ 无关的唯一极限 $\Phi$。 $\blacksquare$
+**证明要点.** 核心是解映射的三步分解 $(\Phi_0, \xi_\varepsilon) \mapsto (\Phi_0, M_\varepsilon \iota\xi_\varepsilon) \mapsto \Phi \in \mathcal{D}^\gamma \mapsto \Phi_\varepsilon = \mathcal{R}^{M_\varepsilon\iota\xi_\varepsilon}\Phi$。(1) **确定性连续不动点**：将热核拆为奇异核 $K$ 与光滑核 $\widehat{K}$，抽象方程 $\Phi = \mathcal{K}(\Xi - \Phi^3) + \widehat{\mathcal{K}}(\Xi - \Phi^3) + G\Phi_0$ 因亚临界性（命题 9.12）在齐次度小于 $1$ 处仅有有限个树符号（如 $\mathcal{I}(\Xi)$ 阶 $-\frac{1}{2}-$、$\mathcal{I}(\Xi)^2$ 阶 $-1-$、$\mathcal{I}(\Xi)^3$ 阶 $-\frac{3}{2}-$、$\mathcal{I}(\mathcal{I}(\Xi)^3)\mathcal{I}(\Xi)^2$ 阶 $-\frac{1}{2}-$）。取 $\gamma > 1$，由抽象 Schauder 估计与定理 9.16，后两步对模型局部 Lipschitz 连续。(2) **BPHZ 重正化群与修正方程**：定义 $L_1 : \mathcal{I}(\Xi)^2 \mapsto \mathbf{1}$ 与 $L_2 : \mathcal{I}(\mathcal{I}(\Xi)^3)\mathcal{I}(\Xi)^2 \mapsto \mathbf{1}$。将 $\Phi \in \mathcal{D}^\gamma$ 展开至齐次度 $1$，直接计算模正齐次项有 $M_\varepsilon(\Xi - \Phi^3) = \Xi - (M_\varepsilon\Phi)^3 + (3 C_1^\varepsilon - 9 C_2^\varepsilon) M_\varepsilon\Phi$，故重构解严格满足 (9.18)。(3) **Wiener 混沌抵消**：在有效维数 $5$ 中，$K(z) \sim |z|_{\mathfrak{s}}^{-3}$，一阶 Wick 收缩 $C_1^\varepsilon = \int K_\varepsilon(z)^2\,\mathrm{d} z$ 被积阶为 $-6$，呈线性发散 $c_1\varepsilon^{-1}$；双圈卷积 $Q_\varepsilon = K_\varepsilon * K_\varepsilon$ 奇异阶为 $-1$，故 $C_2^\varepsilon = 2\int K(z)Q_\varepsilon(z)^2\,\mathrm{d} z$ 被积阶为 $-5$，呈对数发散 $\tilde{c}\ln\varepsilon^{-1}$（与卷八第 14 章 BPHZ 森林减除法同构）。抵消后有限个负齐次度树在混沌中全部收敛，交付与 $\varrho$ 无关的唯一极限 $\Phi$。 $\blacksquare$
 
 > **注 9.18（仿控制微积分的平行 Fourier 视角）**：
   与实空间局域展开的正则性结构并行，**仿控制微积分**（paracontrolled calculus）借助 Littlewood–Paley 分解与 Bony 仿积 $fg = f \prec g + f \circ g + f \succ g$ 将全部奇性归入共振项 $f \circ g$。在 $\Phi^4_3$ 中令余项满足 $v = v' \prec \mathcal{I}({:\!\Psi^2\!:}) + v^\sharp$（$v^\sharp \in \mathcal{C}^{1+}$），借交换子引理 $(f \prec g) \circ h - f(g \circ h) \in \mathcal{C}^{\alpha+\beta+\gamma}$ 将病态乘积 $v \circ {:\!\Psi^2\!:}$ 化归为纯概率对象 $\mathcal{I}({:\!\Psi^2\!:}) \circ {:\!\Psi^2\!:}$ 的对数重正化，在周期 Fourier 框架下得到等价的局部适定性理论。
@@ -340,7 +340,7 @@ $$
 > 1. **遗漏小跳补偿与误用半鞅公式**：当 Lévy 过程属无穷变差区（如对称 $\alpha$-稳定过程 $\alpha \in [1, 2)$）时，在 (9.3) 中丢弃小跳补偿项将使跳跃和几乎必然发散；对一般 $u \in \mathcal{F}\setminus D(L)$（如例 9.10(b)），误套经典 It\^o 有限变差漂移展开亦会失效。
 > 2. **朴素离散奇异 SPDE 导致宏观平凡化**：直接离散未重正化的 $\partial_t u_N = (\Delta_N - m^2) u_N - \lambda u_N^3 + \sqrt{2}\,\xi_N$ 时，高频涨落诱导的有效质量 $m^2 + 3\lambda C_N$ 随网格加密呈 $\Theta(\ln N)$ 发散，导致宏观低频模态塌缩为零解而非收敛至非平凡场。只有显式补入发散 Wick 反项 $+3\lambda C_N u_N$，才能消除网格依赖。
 
-## 9.4 数值镜像：稳定跳跃涨落与二维 $\Phi^4_2$ Wick 重正化
+## 9.4 数值实验：稳定跳跃涨落与二维 $\Phi^4_2$ Wick 重正化
 
 本节以纯 Python（NumPy，固定随机种子）完成两项对照实验：(1) 用 Chambers–Mallows–Stuck（CMS）算法模拟 $\alpha \in \{1.0, 1.5, 2.0\}$ 的对称 $\alpha$-稳定过程，核对 $1/\alpha$-自相似标度并对比重尾概率与越过障碍 $a = 1$ 的过冲幅度；(2) 在环面 $[0, 2\pi)^d$ 上对比 1D 随机热方程方差收敛与 2D 高斯自由场截断方差 $C_N \sim \frac{1}{2\pi}\ln N$ 发散，并在 $N \in \{8, 16, 32\}$ 格点上并行演化未重正化与 Wick 重正化的二维 $\Phi^4_2$ Langevin 方程，验证 $+3\lambda C_N u_N$ 对消除网格依赖的决定作用。
 
@@ -456,9 +456,9 @@ alpha=2.0: q75=1.626 (sc=1.626) P>6=0.0000 over=0.043
 实验清晰印证了本章核心机制：(1) 三类对称稳定过程在 $t=1$ 与按 $3^{1/\alpha}$ 重标度的 $t=1/3$ 处 $75\%$ 分位数误差均小于 $3\%$；随 $\alpha$ 减小，远尾概率 ${\mathbb{P}}(|X_1| > 6)$ 由布朗运动（$\alpha=2.0$）的 $0.0000$ 升至 Cauchy 过程（$\alpha=1.0$）的 $0.1108$，越界中位过冲由 $0.043$ 激增至 $0.625$；(2) 1D 随机热方程平稳方差迅速收敛至解析值 $\frac{1}{2\sqrt{2}}\coth(\pi\sqrt{2}) \approx 0.353651$，而 2D GFF 截断方差 $C_N$ 按 $\ln N$ 线性发散（斜率 $0.1673$ 贴近 $\frac{1}{2\pi} \approx 0.1592$）；(3) 在 2D $\Phi^4_2$ 演化中，随着 $N$ 从 $8$ 加密至 $32$，未重正化零模方差从 $0.2874$ 单调塌缩至 $0.1778$（降幅 $38\%$），而补入 $+3\lambda C_N u_N$ 后零模方差稳定在 $0.54$–$0.60$，证实 Wick 重正化消除了网格依赖。
 
 > [!NOTE] 多维视角与跨卷贯通：跳跃分析、非局部能量与构造量子场
-> 1. **算子谱与非局部 PDE 接口**：Dirichlet 型与 Beurling–Deny 分解直接调用卷三·第 12 章自伴谱定理与卷三·第 16 章 Hille–Yosida 半群，并将 Lévy 过程的 Fourier 乘子符号 $\psi(2\pi\xi)$（呼应卷三·第 18 章拟微分算子）推广至一致椭圆散度算子与非局部跳跃算子，以 Aronson 高斯界与稳定重尾界贯通抛物 PDE 与热核几何。
+> 1. **算子谱与非局部 PDE 接口**：Dirichlet 型与 Beurling–Deny 分解直接调用卷三第 12 章自伴谱定理与卷三第 16 章 Hille–Yosida 半群，并将 Lévy 过程的 Fourier 乘子符号 $\psi(2\pi\xi)$（呼应卷三第 18 章拟微分算子）推广至一致椭圆散度算子与非局部跳跃算子，以 Aronson 高斯界与稳定重尾界贯通抛物 PDE 与热核几何。
 > 2. **粗糙路径、高斯自由场与 KPZ 普适类**：正则性结构将第 3 章一维受控粗糙路径推广至高维非各向同性时空；2D GFF 对数方差发散与 Wick 幂直接衔接本卷第 13 章 GFF / Liouville 量子引力，一维 KPZ 重正化则与本卷第 14 章 KPZ 普适类相呼应。
-> 3. **构造量子场论与 BPHZ 重正化**：动态 $\Phi^4_2/\Phi^4_3$ 方程正是欧氏标量场的 Parisi–Wu 随机量子化动力学；定理 9.17 中模型重正化群 $M_\varepsilon$ 的子树收缩与卷八·第 14 章构造量子场论的 BPHZ 森林减除法同构。
+> 3. **构造量子场论与 BPHZ 重正化**：动态 $\Phi^4_2/\Phi^4_3$ 方程正是欧氏标量场的 Parisi–Wu 随机量子化动力学；定理 9.17 中模型重正化群 $M_\varepsilon$ 的子树收缩与卷八第 14 章构造量子场论的 BPHZ 森林减除法同构。
 
 ## 本章习题
 

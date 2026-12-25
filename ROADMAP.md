@@ -2,13 +2,13 @@
 
 # 《超级数学》全系列知识点蓝图与进度总表（ROADMAP · ADR-0001 v2）
 
-> **出版体例与架构**：采用瑞士网格双栏 XeLaTeX 排版（`7pt / \linespread{1.14}`，见 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`](./docs/adr/0001-ten-volume-v2-and-compact-typography.md)），十卷本核心配第零卷桥梁册，共 **11 个分卷**，共 **209 章、1254 道习题与完整解答**（全系列已完稿）。当前已构建分卷 PDF 合计主书 **1062 页** + 配套《习题全解》**289 页**。全书统一采用 **5 种镜像语言**（Haskell / TypeScript / Lean 4 / Rust / Python）。
+> **出版体例与架构**：采用瑞士网格双栏 XeLaTeX 排版（`7pt / \linespread{1.14}`，见 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`](./docs/adr/0001-ten-volume-v2-and-compact-typography.md)），十卷本核心配第零卷桥梁册，共 **11 个分卷**，共 **209 章、1254 道习题与完整解答**（全系列已完稿）。当前已构建分卷 PDF 合计主书 **1062 页** + 配套《习题全解》**289 页**。全书统一采用 **5 种配套语言**（Haskell / TypeScript / Lean 4 / Rust / Python）。
 
 ---
 
 ## 分卷总览表
 
-| 卷次 | 书名 | 编 / 章进度 | 双栏版篇幅 | 配套代码与形式化镜像 | 目录 |
+| 卷次 | 书名 | 编 / 章进度 | 双栏版篇幅 | 配套代码实现与形式化 | 目录 |
 | :---: | :--- | :---: | :---: | :--- | :--- |
 | **第零卷** | 《超级初等数学》 | 4 编 14 章（桥梁册，完稿，84 题） | 37 页 + 13 页全解 | Python | [`volumes/vol00-elementary-math/`](./volumes/vol00-elementary-math/) |
 | **第一卷** | 《超级范畴论》 | 5 编 18 章（已完稿，108 题） | 82 页 + 44 页全解 | Haskell / TypeScript | [`volumes/vol01-category-theory/`](./volumes/vol01-category-theory/) |
@@ -70,7 +70,7 @@ flowchart TB
 
 ## 第零卷：《超级初等数学》（桥梁册完稿 · 37 页 + 13 页全解 · 4 编 14 章）
 
-> 配套镜像：**Python** · 入口：[`volumes/vol00-elementary-math/README.md`](./volumes/vol00-elementary-math/README.md) · 原典：[`volumes/vol00-elementary-math/sources/MANIFEST.md`](./volumes/vol00-elementary-math/sources/MANIFEST.md)
+> 配套代码：**Python** · 入口：[`volumes/vol00-elementary-math/README.md`](./volumes/vol00-elementary-math/README.md) · 原典：[`volumes/vol00-elementary-math/sources/MANIFEST.md`](./volumes/vol00-elementary-math/sources/MANIFEST.md)
 
 - **语言、证明与离散热身**
   - [第 1 章 朴素集合、映射、关系与商集](./volumes/vol00-elementary-math/markdown/01-sets-maps-relations.md)（6 题）
@@ -93,7 +93,7 @@ flowchart TB
 
 ## 第一卷：《超级范畴论》（已完稿 · 82 页 + 44 页全解 · 5 编 18 章）
 
-> 配套镜像：**Haskell / TypeScript** · 入口：[`volumes/vol01-category-theory/README.md`](./volumes/vol01-category-theory/README.md) · 原典：[`volumes/vol01-category-theory/sources/MANIFEST.md`](./volumes/vol01-category-theory/sources/MANIFEST.md)
+> 配套代码：**Haskell / TypeScript** · 入口：[`volumes/vol01-category-theory/README.md`](./volumes/vol01-category-theory/README.md) · 原典：[`volumes/vol01-category-theory/sources/MANIFEST.md`](./volumes/vol01-category-theory/sources/MANIFEST.md)
 
 - **范畴的语言与结构思维**
   - [第 1 章 范畴：从“内部元素”转向“外部关系”](./volumes/vol01-category-theory/markdown/01-categories.md)（6 题）
@@ -121,7 +121,7 @@ flowchart TB
 
 ## 第二卷：《超级逻辑与数学基础》（已完稿 · 44 页 + 17 页全解 · 5 编 16 章）
 
-> 配套镜像：**Python / Lean 4** · 入口：[`volumes/vol02-logic-foundations/README.md`](./volumes/vol02-logic-foundations/README.md) · 原典：[`volumes/vol02-logic-foundations/sources/MANIFEST.md`](./volumes/vol02-logic-foundations/sources/MANIFEST.md)
+> 配套代码：**Python / Lean 4** · 入口：[`volumes/vol02-logic-foundations/README.md`](./volumes/vol02-logic-foundations/README.md) · 原典：[`volumes/vol02-logic-foundations/sources/MANIFEST.md`](./volumes/vol02-logic-foundations/sources/MANIFEST.md)
 
 - **一阶逻辑、证明论与形式系统**
   - [第 1 章 一阶逻辑、证明论、SMT 与 Gödel 不完备定理](./volumes/vol02-logic-foundations/markdown/01-logic.md)（6 题）
@@ -147,7 +147,7 @@ flowchart TB
 
 ## 第三卷：《超级分析学》（已完稿 · 104 页 + 22 页全解 · 6 编 22 章）
 
-> 配套镜像：**Python（NumPy / SciPy / JAX）** · 入口：[`volumes/vol03-analysis/README.md`](./volumes/vol03-analysis/README.md) · 原典：[`volumes/vol03-analysis/sources/MANIFEST.md`](./volumes/vol03-analysis/sources/MANIFEST.md)
+> 配套代码：**Python（NumPy / SciPy / JAX）** · 入口：[`volumes/vol03-analysis/README.md`](./volumes/vol03-analysis/README.md) · 原典：[`volumes/vol03-analysis/sources/MANIFEST.md`](./volumes/vol03-analysis/sources/MANIFEST.md)
 
 - **完备性、拓扑与非线性分析地基**
   - [第 1 章 集合公理、超限归纳与实数完备性等价环](./volumes/vol03-analysis/markdown/01-sets-reals-completeness.md)（6 题）
@@ -180,7 +180,7 @@ flowchart TB
 
 ## 第四卷：《超级代数学》（已完稿 · 135 页 + 35 页全解 · 7 编 22 章）
 
-> 配套镜像：**Lean 4 / SymPy** · 入口：[`volumes/vol04-algebra/README.md`](./volumes/vol04-algebra/README.md) · 原典：[`volumes/vol04-algebra/sources/MANIFEST.md`](./volumes/vol04-algebra/sources/MANIFEST.md)
+> 配套代码：**Lean 4 / SymPy** · 入口：[`volumes/vol04-algebra/README.md`](./volumes/vol04-algebra/README.md) · 原典：[`volumes/vol04-algebra/sources/MANIFEST.md`](./volumes/vol04-algebra/sources/MANIFEST.md)
 
 - **线性骨架、群论与表示论**
   - [第 1 章 高等线性与多重线性代数](./volumes/vol04-algebra/markdown/01-linear-multilinear-clifford.md)（6 题）
@@ -214,7 +214,7 @@ flowchart TB
 
 ## 第五卷：《超级几何学》（已完稿 · 122 页 + 27 页全解 · 6 编 22 章）
 
-> 配套镜像：**Python（NumPy / SciPy）** · 入口：[`volumes/vol05-geometry/README.md`](./volumes/vol05-geometry/README.md) · 原典：[`volumes/vol05-geometry/sources/MANIFEST.md`](./volumes/vol05-geometry/sources/MANIFEST.md)
+> 配套代码：**Python（NumPy / SciPy）** · 入口：[`volumes/vol05-geometry/README.md`](./volumes/vol05-geometry/README.md) · 原典：[`volumes/vol05-geometry/sources/MANIFEST.md`](./volumes/vol05-geometry/sources/MANIFEST.md)
 
 - **光滑流形、外微积分与 de Rham 理论**
   - [第 1 章 光滑流形、切丛与横截性](./volumes/vol05-geometry/markdown/01-smooth-manifolds-transversality.md)（6 题）
@@ -247,7 +247,7 @@ flowchart TB
 
 ## 第六卷：《超级数论》（已完稿 · 105 页 + 30 页全解 · 6 编 20 章）
 
-> 配套镜像：**Python / SymPy / Rust / Lean 4** · 入口：[`volumes/vol06-number-theory/README.md`](./volumes/vol06-number-theory/README.md) · 原典：[`volumes/vol06-number-theory/sources/MANIFEST.md`](./volumes/vol06-number-theory/sources/MANIFEST.md)
+> 配套代码：**Python / SymPy / Rust / Lean 4** · 入口：[`volumes/vol06-number-theory/README.md`](./volumes/vol06-number-theory/README.md) · 原典：[`volumes/vol06-number-theory/sources/MANIFEST.md`](./volumes/vol06-number-theory/sources/MANIFEST.md)
 
 - **代数数论、解析数论与算术几何**
   - [第 1 章 Dedekind 整环、局部域与代数数论](./volumes/vol06-number-theory/markdown/01-dedekind-local-fields-number-theory.md)（6 题）
@@ -278,7 +278,7 @@ flowchart TB
 
 ## 第七卷：《超级概率统计》（已完稿 · 114 页 + 28 页全解 · 5 编 19 章）
 
-> 配套镜像：**Python（NumPy / SciPy / JAX）** · 入口：[`volumes/vol07-probability-statistics/README.md`](./volumes/vol07-probability-statistics/README.md) · 原典：[`volumes/vol07-probability-statistics/sources/MANIFEST.md`](./volumes/vol07-probability-statistics/sources/MANIFEST.md)
+> 配套代码：**Python（NumPy / SciPy / JAX）** · 入口：[`volumes/vol07-probability-statistics/README.md`](./volumes/vol07-probability-statistics/README.md) · 原典：[`volumes/vol07-probability-statistics/sources/MANIFEST.md`](./volumes/vol07-probability-statistics/sources/MANIFEST.md)
 
 - **测度概率、鞅论与随机分析**
   - [第 1 章 现代概率极限定理、遍历论与 Markov/Lévy 过程](./volumes/vol07-probability-statistics/markdown/01-probability-ergodic-markov-levy.md)（6 题）
@@ -307,7 +307,7 @@ flowchart TB
 
 ## 第八卷：《超级数学物理》（已完稿 · 99 页 + 29 页全解 · 5 编 19 章）
 
-> 配套镜像：**Python（SciPy / JAX）** · 入口：[`volumes/vol08-mathematical-physics/README.md`](./volumes/vol08-mathematical-physics/README.md) · 原典：[`volumes/vol08-mathematical-physics/sources/MANIFEST.md`](./volumes/vol08-mathematical-physics/sources/MANIFEST.md)
+> 配套代码：**Python（SciPy / JAX）** · 入口：[`volumes/vol08-mathematical-physics/README.md`](./volumes/vol08-mathematical-physics/README.md) · 原典：[`volumes/vol08-mathematical-physics/sources/MANIFEST.md`](./volumes/vol08-mathematical-physics/sources/MANIFEST.md)
 
 - **分析力学与可积系统**
   - [第 1 章 Lagrange 与 Hamilton 力学、Noether 定理与 Hamilton–Jacobi 理论](./volumes/vol08-mathematical-physics/markdown/01-analytical-mechanics-noether-hj.md)（6 题）
@@ -336,7 +336,7 @@ flowchart TB
 
 ## 第九卷：《超级计算理论》（已完稿 · 115 页 + 23 页全解 · 7 编 20 章）
 
-> 配套镜像：**Rust / Python** · 入口：[`volumes/vol09-computation-theory/README.md`](./volumes/vol09-computation-theory/README.md) · 原典：[`volumes/vol09-computation-theory/sources/MANIFEST.md`](./volumes/vol09-computation-theory/sources/MANIFEST.md)
+> 配套代码：**Rust / Python** · 入口：[`volumes/vol09-computation-theory/README.md`](./volumes/vol09-computation-theory/README.md) · 原典：[`volumes/vol09-computation-theory/sources/MANIFEST.md`](./volumes/vol09-computation-theory/sources/MANIFEST.md)
 
 - **计数组合与解析组合学**
   - [第 1 章 生成函数、反演与对称计数](./volumes/vol09-computation-theory/markdown/01-series.md)（6 题）
@@ -368,7 +368,7 @@ flowchart TB
 
 ## 第十卷：《超级计算数学》（已完稿 · 105 页 + 21 页全解 · 5 编 17 章）
 
-> 配套镜像：**Python（NumPy / SciPy / JAX）** · 入口：[`volumes/vol10-computational-math/README.md`](./volumes/vol10-computational-math/README.md) · 原典：[`volumes/vol10-computational-math/sources/MANIFEST.md`](./volumes/vol10-computational-math/sources/MANIFEST.md)
+> 配套代码：**Python（NumPy / SciPy / JAX）** · 入口：[`volumes/vol10-computational-math/README.md`](./volumes/vol10-computational-math/README.md) · 原典：[`volumes/vol10-computational-math/sources/MANIFEST.md`](./volumes/vol10-computational-math/sources/MANIFEST.md)
 
 - **误差分析、自动微分与现代数值线性代数**
   - [第 1 章 浮点算术、后向稳定性与自动微分](./volumes/vol10-computational-math/markdown/01-roundoff.md)（6 题）

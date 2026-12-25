@@ -1,7 +1,7 @@
 # 第 11 章 描述集合论：Borel/射影层级与决定性公理
 
 > [!TIP] 用可定义复杂度刻画实数子集的正则性
-> 经典测度论与拓扑学（卷三·第 2、4 章）中，选择公理制造出 Vitali 不可测集与缺乏 Baire 性质的集合。描述集合论（descriptive set theory）转而研究 Polish 空间中*可明确定义*的子集：从 Borel 集、解析集 $\boldsymbol{\Sigma}^1_1$ 攀登到射影层级 $\boldsymbol{\Sigma}^1_n / \boldsymbol{\Pi}^1_n$。核心发现是：Borel 与解析集在 ZFC 内即满足全部良好正则性；高阶射影集的正则性却独立于 ZFC（在 $V=L$ 中失败，而在无穷多 Woodin 基数与决定性公理 AD 下全面成立）。
+> 经典测度论与拓扑学（卷三第 2、4 章）中，选择公理制造出 Vitali 不可测集与缺乏 Baire 性质的集合。描述集合论（descriptive set theory）转而研究 Polish 空间中*可明确定义*的子集：从 Borel 集、解析集 $\boldsymbol{\Sigma}^1_1$ 攀登到射影层级 $\boldsymbol{\Sigma}^1_n / \boldsymbol{\Pi}^1_n$。核心发现是：Borel 与解析集在 ZFC 内即满足全部良好正则性；高阶射影集的正则性却独立于 ZFC（在 $V=L$ 中失败，而在无穷多 Woodin 基数与决定性公理 AD 下全面成立）。
 
 ## 11.1 Polish 空间、Borel 层级与解析集
 
@@ -85,9 +85,9 @@ $$
 
 在仅假定“对所有射影集决定”（**射影决定性**, PD）时，其相容性强度对应于公理模式“存在 $n$ 个 Woodin 基数”（$n\in{\mathbb{N}}$），并使全部射影集 $\boldsymbol{\Sigma}^1_n, \boldsymbol{\Pi}^1_n$ 共享测度、Baire、完美集与一致化全部优美性质。
 
-最后，现代描述集合论深入研究了 Polish 空间上的 **Borel 等价关系**（与卷三·第 19 章遍历论和算子代数紧扣）：**Silver 二分定理**指出，任何 $\boldsymbol{\Pi}^1_1$（特别地 Borel）等价关系 $E$ 要么至多有 $\aleph_0$ 个等价类，要么存在一个不可数完美集 $P\subseteq X$ 使两两不同点 $E$-不等价（记作 $\mathrm{id}_{2^\omega}\le_B E$）；更精细的 **Glimm–Effros 二分定理**刻画了何种 Borel 等价关系是“光滑的”（可用实数作完全不变量分类），恰好以 Cantor 空间上的尾等价关系 $E_0$ 为唯一极小障碍。
+最后，现代描述集合论深入研究了 Polish 空间上的 **Borel 等价关系**（与卷三第 19 章遍历论和算子代数紧扣）：**Silver 二分定理**指出，任何 $\boldsymbol{\Pi}^1_1$（特别地 Borel）等价关系 $E$ 要么至多有 $\aleph_0$ 个等价类，要么存在一个不可数完美集 $P\subseteq X$ 使两两不同点 $E$-不等价（记作 $\mathrm{id}_{2^\omega}\le_B E$）；更精细的 **Glimm–Effros 二分定理**刻画了何种 Borel 等价关系是“光滑的”（可用实数作完全不变量分类），恰好以 Cantor 空间上的尾等价关系 $E_0$ 为唯一极小障碍。
 
-## 11.4 代码镜像：有限博弈树与 Kleene–Brouwer 序
+## 11.4 代码：有限博弈树与 Kleene–Brouwer 序
 
 下面 Python 脚本实现：(1) 有限深度 Gale–Stewart 博弈树的极小极大逆向归纳与必胜策略提取；(2) 有限树上的 **Kleene–Brouwer 线性序**（$<_{\mathrm{KB}}$：真扩展在前，否则按首个不同位置数值从小到大）构造器与拓扑良基性检验。
 

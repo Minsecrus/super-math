@@ -3,11 +3,11 @@
 > [!TIP] 不依赖背景度规的量子场论将流形配边范畴函子化为代数与高阶范畴不变量
 > 普通量子场论依赖时空度规来定义动能项与能动量张量，关联函数随两点距离衰减或振荡。若作用量完全由微分形式的外积构造而不涉及度规（如三维 Chern–Simons 作用量），则经典能动量张量恒为零，理论在微分同胚下保持不变，物理观测量仅对流形与嵌入链环的拓扑类型敏感。将这类**拓扑量子场论**（topological quantum field theory，简称 TQFT）公理化后，路径积分的切割与粘合性质被精确翻译为对称幺半函子：从定向配边范畴 $\mathbf{Bord}_n^{\mathrm{or}}$ 映向向量空间范畴 ${\mathbf{Vect}}_k$，并可进一步向低余维拓展为 $(\infty, n)$-范畴函子。
 >
->   本章将卷一·第 12、18 章的对称幺半与高阶范畴语言、卷五·第 12–13 章的配边理论与纽结 Jones 多项式，以及第 15–16 章的 WZW 手征代数与规范拓扑汇合成一条连贯主线：先以 Atiyah–Segal 公理完整证明二维 TQFT 与交换 Frobenius 代数的等价性并引入开–闭扩展与二维状态和模型；再推导三维 Chern–Simons 理论的规范变换律、能级量子化、平坦联络模空间与边界手征 WZW 诱导；继而由 Wilson 圈框化反常与绞结关系通达模张量范畴（MTC）、Reshetikhin–Turaev 手术不变量及 Turaev–Viro 平方关系；最后在完全扩展 TQFT 框架下陈述配边假说，将其与紧李群规范 TQFT 及三维凝聚态拓扑序（Toric Code、Ising 与 Fibonacci 任意子）相衔接，并以 Python 数值验证全链路核心恒等式。
+>   本章将卷一第 12、18 章的对称幺半与高阶范畴语言、卷五第 12–13 章的配边理论与纽结 Jones 多项式，以及第 15–16 章的 WZW 手征代数与规范拓扑汇合成一条连贯主线：先以 Atiyah–Segal 公理完整证明二维 TQFT 与交换 Frobenius 代数的等价性并引入开–闭扩展与二维状态和模型；再推导三维 Chern–Simons 理论的规范变换律、能级量子化、平坦联络模空间与边界手征 WZW 诱导；继而由 Wilson 圈框化反常与绞结关系通达模张量范畴（MTC）、Reshetikhin–Turaev 手术不变量及 Turaev–Viro 平方关系；最后在完全扩展 TQFT 框架下陈述配边假说，将其与紧李群规范 TQFT 及三维凝聚态拓扑序（Toric Code、Ising 与 Fibonacci 任意子）相衔接，并以 Python 数值验证全链路核心恒等式。
 
 ## 18.1 Atiyah–Segal 公理与 2D TQFT 的 Frobenius 代数分类
 
-固定域 $k$（以下在复物理理论中常取 $k = {\mathbb{C}}$）。沿用卷一·第 12 章记号，${\mathbf{Vect}}_k$ 表示域 $k$ 上向量空间与线性映射构成的对称幺半范畴，幺半积为张量积 $\otimes_k$，单位对象为 $k$，对称辫为翻转同构 $\tau_{U,V}(u \otimes v) \coloneqq v \otimes u$。
+固定域 $k$（以下在复物理理论中常取 $k = {\mathbb{C}}$）。沿用卷一第 12 章记号，${\mathbf{Vect}}_k$ 表示域 $k$ 上向量空间与线性映射构成的对称幺半范畴，幺半积为张量积 $\otimes_k$，单位对象为 $k$，对称辫为翻转同构 $\tau_{U,V}(u \otimes v) \coloneqq v \otimes u$。
 
 ### 18.1.1 定向配边范畴与 Atiyah–Segal 公理
 
@@ -218,7 +218,7 @@ $$
 
 ### 18.2.1 Chern–Simons 作用量、大规范变换与能级量子化
 
-为与卷五·第 15–16 章的主丛联络保持一致，对紧致单连通单李群 $G = \mathrm{SU}(N)$（$N \ge 2$），取李代数 ${\mathfrak{g}} = {\mathfrak{su}}(N)$ 为零迹反 Hermite $N\times N$ 矩阵空间（$X^\dagger = -X$，$\operatorname{Tr} X = 0$），$\operatorname{Tr}$ 为基础表示迹。因闭定向三维流形 $M$ 可平行化且单连通群主丛必平凡，联络可整体写为 $A \in \Omega^1(M, {\mathfrak{g}})$，曲率为 $F_A \coloneqq \mathrm{d} A + A \wedge A$。引入实**能级**（level）$k \in {\mathbb{R}}$，定义**Chern–Simons 3-形式**与**Chern–Simons 作用量**（Chern–Simons action）：
+为与卷五第 15–16 章的主丛联络保持一致，对紧致单连通单李群 $G = \mathrm{SU}(N)$（$N \ge 2$），取李代数 ${\mathfrak{g}} = {\mathfrak{su}}(N)$ 为零迹反 Hermite $N\times N$ 矩阵空间（$X^\dagger = -X$，$\operatorname{Tr} X = 0$），$\operatorname{Tr}$ 为基础表示迹。因闭定向三维流形 $M$ 可平行化且单连通群主丛必平凡，联络可整体写为 $A \in \Omega^1(M, {\mathfrak{g}})$，曲率为 $F_A \coloneqq \mathrm{d} A + A \wedge A$。引入实**能级**（level）$k \in {\mathbb{R}}$，定义**Chern–Simons 3-形式**与**Chern–Simons 作用量**（Chern–Simons action）：
 
 $$
 S_{\mathrm{CS}}(A) \coloneqq \frac{k}{4\pi} \int_M \mathrm{CS}(A),
@@ -305,7 +305,7 @@ $$
 
 **证明.** (1) 由变分公式 (18.12) 在 $\partial M = \varnothing$ 时对任意 $\delta A$ 恒为零，结合 $\operatorname{Tr}$ 在 ${\mathfrak{su}}(N)$ 上非退化立得 $F_A = 0$。
 
-  (2) 将 $A = A_t\mathrm{d} t + \tilde{A}$ 代入 (18.9) 并对空间全微分 $\tilde{\mathrm{d}}\operatorname{Tr}(A_t\tilde{A})$ 在闭曲面 $\Sigma$ 上积分为零，直接得到 (18.13)。该作用量关于时间导数一阶线性，无二次动能项，故 $H \equiv 0$；对 $A_t$ 变分得空间平坦约束 $\tilde{F} = 0$，由和乐映射（卷五·第 15 章）模去规范等价等价于同态共轭类 $\operatorname{Hom}(\pi_1(\Sigma), G)/G$。一阶动力学项 $-\frac{k}{4\pi}\int \operatorname{Tr}(\tilde{A}\wedge \partial_t\tilde{A})\mathrm{d} t$ 的预辛 $1$-形式为 $\theta(\delta\tilde{A}) = -\frac{k}{4\pi}\int_\Sigma \operatorname{Tr}(\tilde{A}\wedge \delta\tilde{A})$，取外微分 $\omega_{\mathrm{AB}} = \delta\theta$ 即得所述辛形式。
+  (2) 将 $A = A_t\mathrm{d} t + \tilde{A}$ 代入 (18.9) 并对空间全微分 $\tilde{\mathrm{d}}\operatorname{Tr}(A_t\tilde{A})$ 在闭曲面 $\Sigma$ 上积分为零，直接得到 (18.13)。该作用量关于时间导数一阶线性，无二次动能项，故 $H \equiv 0$；对 $A_t$ 变分得空间平坦约束 $\tilde{F} = 0$，由和乐映射（卷五第 15 章）模去规范等价等价于同态共轭类 $\operatorname{Hom}(\pi_1(\Sigma), G)/G$。一阶动力学项 $-\frac{k}{4\pi}\int \operatorname{Tr}(\tilde{A}\wedge \partial_t\tilde{A})\mathrm{d} t$ 的预辛 $1$-形式为 $\theta(\delta\tilde{A}) = -\frac{k}{4\pi}\int_\Sigma \operatorname{Tr}(\tilde{A}\wedge \delta\tilde{A})$，取外微分 $\omega_{\mathrm{AB}} = \delta\theta$ 即得所述辛形式。
 
   (3) 对 $\mathrm{U}(1)_k$ 作用量 $S = \frac{k}{4\pi}\int \mathrm{d} t\,\mathrm{d}^2x\,(2 a_0 f_{12} + a_2 \dot{a}_1 - a_1 \dot{a}_2)$，分部积分得动能项 $\frac{k}{2\pi} a_2 \dot{a}_1$，故 $a_1$ 的共轭动量为 $\Pi^1 = \frac{k}{2\pi} a_2$，正则对易关系为 $[a_1(x), a_2(y)] = \frac{2\pi i}{k}\delta^{(2)}(x - y)$。置 $w_j \coloneqq \oint_{\gamma_j} a$（规范周期 $w_j \sim w_j + 2\pi$），因 $\gamma_1, \gamma_2$ 恰横截相交一点（定向相交数 $+1$），积分得 $[w_1, w_2] = \frac{2\pi i}{k}$。由 Baker–Campbell–Hausdorff 公式 $e^{i w_1} e^{i w_2} = e^{-[w_1, w_2]} e^{i w_2} e^{i w_1}$，即证式 (18.14)。在不可约表示中，$W_1$ 特征值构成公比 $e^{2\pi i/k}$ 的循环轨道 $\{\ket{0}, \dots, \ket{k-1}\}$，$W_1\ket{n} = e^{2\pi i n/k}\ket{n}$、$W_2\ket{n} = \ket{n + 1 \bmod k}$，维数恒为 $k$。在 $\Sigma_g$ 上，$H_1(\Sigma_g; {\mathbb{Z}}) \cong {\mathbb{Z}}^{2g}$ 分解为 $g$ 组互不相交的辛对偶圈对 $(\alpha_r, \beta_r)$，对应 $g$ 个相互对易的同构代数之张量积，故态空间维数为 $k^g$。 $\blacksquare$
 
@@ -359,7 +359,7 @@ W_{R_r}(K_r) \coloneqq \operatorname{Tr}_{R_r}\!\left(\mathcal{P}\exp\!\left(-\o
   \bigl\langle W_{R_1,\dots,R_m}(L) \bigr\rangle \coloneqq \frac{Z(S^3; L)}{Z(S^3)}, \tag{18.16}
 $$
 
-其中 $Z(M; L) \coloneqq \int \mathcal{D}A\, e^{i S_{\mathrm{CS}}(A)} \prod_{r=1}^m W_{R_r}(K_r)$。为正则化单圈自缠绕发散，须为每个分支 $K_r$ 配备沿曲线的无零点法向量场（**框化**，framing），将 $K_r$ 平移为平行拷贝 $K_r^f$ 以把链环视作窄带（ribbon），其自缠绕数由环绕数 $\operatorname{lk}(K_r, K_r^f) \in {\mathbb{Z}}$ 刻画。量子正则化诱发两类**框化反常**（framing anomaly）：(1) 改变流形 $M$ 的 $2$-框化（$p_1$-结构）$+1$ 单位使配分函数乘以 $e^{2\pi i c_- / 24}$，其中 $c_- = \frac{k \dim{\mathfrak{g}}}{k + h^\vee}$ 即第 15 章 Sugawara 中心荷（对 $\mathrm{SU}(2)_k$ 为 $c_- = \frac{3k}{k+2}$）；(2) 将带表示 $R$ 的 Wilson 圈框化增加 $+1$ 单位（右旋扭转一周）使期望值乘以**拓扑自旋**（ribbon twist）$\theta_R = e^{2\pi i h_R}$，其中 $h_R = \frac{C_2(R)}{k + h^\vee}$（对 $\mathrm{SU}(2)_k$ 自旋 $j \in \{0, \frac{1}{2}, \dots, \frac{k}{2}\}$ 有 $h_j = \frac{j(j+1)}{k+2}$）。借助切割–粘合与二维共形块维数，即可由 $\mathrm{SU}(2)_k$ Chern–Simons 理论导出卷五·第 13 章的 Jones 多项式绞结关系。
+其中 $Z(M; L) \coloneqq \int \mathcal{D}A\, e^{i S_{\mathrm{CS}}(A)} \prod_{r=1}^m W_{R_r}(K_r)$。为正则化单圈自缠绕发散，须为每个分支 $K_r$ 配备沿曲线的无零点法向量场（**框化**，framing），将 $K_r$ 平移为平行拷贝 $K_r^f$ 以把链环视作窄带（ribbon），其自缠绕数由环绕数 $\operatorname{lk}(K_r, K_r^f) \in {\mathbb{Z}}$ 刻画。量子正则化诱发两类**框化反常**（framing anomaly）：(1) 改变流形 $M$ 的 $2$-框化（$p_1$-结构）$+1$ 单位使配分函数乘以 $e^{2\pi i c_- / 24}$，其中 $c_- = \frac{k \dim{\mathfrak{g}}}{k + h^\vee}$ 即第 15 章 Sugawara 中心荷（对 $\mathrm{SU}(2)_k$ 为 $c_- = \frac{3k}{k+2}$）；(2) 将带表示 $R$ 的 Wilson 圈框化增加 $+1$ 单位（右旋扭转一周）使期望值乘以**拓扑自旋**（ribbon twist）$\theta_R = e^{2\pi i h_R}$，其中 $h_R = \frac{C_2(R)}{k + h^\vee}$（对 $\mathrm{SU}(2)_k$ 自旋 $j \in \{0, \frac{1}{2}, \dots, \frac{k}{2}\}$ 有 $h_j = \frac{j(j+1)}{k+2}$）。借助切割–粘合与二维共形块维数，即可由 $\mathrm{SU}(2)_k$ Chern–Simons 理论导出卷五第 13 章的 Jones 多项式绞结关系。
 
 > [!IMPORTANT] 定理 18.10（$\mathrm{SU}(2)_k$ Wilson 圈与 Jones 多项式绞结关系）
 > 取 $G = \mathrm{SU}(2)$、能级 $k \ge 1$，记量子形变参数 $q \coloneqq e^{\frac{2\pi i}{k+2}}$，并为定向链环 $L \subset S^3$ 的每个分支赋予基础表示 $j = \frac{1}{2}$。
@@ -415,14 +415,14 @@ $$
 \end{aligned}
 $$
 
-  除以 $d_{1/2} = q^{1/2} + q^{-1/2}$ 并令 $t = q^{-1}$，精确还原右手三叶结的 Jones 多项式 $V_{3_1}(t) = t + t^3 - t^4$（呼应卷五·第 13 章）。类似地，正 Hopf 链环（两分量分别着色为 $j_1, j_2$）对应 $\sigma_1^2$ 闭合，其未归一化配分函数恰为下节的模 $S$-矩阵元 $Z(S^3; H_{j_1, j_2}) = S_{j_1, j_2}$，归一化期望值为 $\langle W_{j_1, j_2}(H) \rangle = S_{j_1, j_2} / S_{0, 0} = \mathcal{D} S_{j_1, j_2}$。
+  除以 $d_{1/2} = q^{1/2} + q^{-1/2}$ 并令 $t = q^{-1}$，精确还原右手三叶结的 Jones 多项式 $V_{3_1}(t) = t + t^3 - t^4$（呼应卷五第 13 章）。类似地，正 Hopf 链环（两分量分别着色为 $j_1, j_2$）对应 $\sigma_1^2$ 闭合，其未归一化配分函数恰为下节的模 $S$-矩阵元 $Z(S^3; H_{j_1, j_2}) = S_{j_1, j_2}$，归一化期望值为 $\langle W_{j_1, j_2}(H) \rangle = S_{j_1, j_2} / S_{0, 0} = \mathcal{D} S_{j_1, j_2}$。
 
 ### 18.3.2 模张量范畴、Dehn 手术与 Reshetikhin–Turaev 不变量
 
 三维 Chern–Simons 路径积分虽然极具洞察力，但无限维联络空间上的泛函测度尚难在一般流形上直接构造。Reshetikhin 与 Turaev 将上述 Wilson 圈代数与手术公式公理化为**模张量范畴**上的有限代数计算，赋予三维 TQFT 以完全严格的数学根基。
 
 > [!NOTE] 定义 18.12（模张量范畴（MTC））
-> 复数域上的一个**模张量范畴**（modular tensor category，简称 MTC）是一个配备如下结构的有限半单 ${\mathbb{C}}$-线性刚性辫幺半范畴 $\mathcal{C}$（衔接卷一·第 12 章）：
+> 复数域上的一个**模张量范畴**（modular tensor category，简称 MTC）是一个配备如下结构的有限半单 ${\mathbb{C}}$-线性刚性辫幺半范畴 $\mathcal{C}$（衔接卷一第 12 章）：
 >
 > 1. **融合结构**：有限单对象代表集 $I = \{0, 1, \dots, r-1\}$，其中 $0 = \mathbf{1}$ 为单幺半单位；张量分解 $a \otimes b \cong \bigoplus_{c \in I} N_{ab}^c\, c$（$N_{ab}^c \in {\mathbb{Z}}_{\ge 0}$ 为**融合系数**），结合同构由满足五边形方程的 $F$-符号（量子 $6j$-符号）给出；每个单对象 $a$ 具唯一对偶 $\bar{a} \in I$ 使 $N_{a\bar{a}}^0 = 1$；
 > 2. **带状（Ribbon）辫结构**：辫同构 $c_{a,b} : a \otimes b \xrightarrow{\sim} b \otimes a$（由满足六边形方程的 $R$-符号 $R_{ab}^c$ 编码）与满足平衡关系 $c_{b,a} \circ c_{a,b} = (\theta_a^{-1} \otimes \theta_b^{-1}) \circ \theta_{a \otimes b}$ 的**带状扭转**（ribbon twist）$\theta_a \in {\mathbb{C}}^\times$（$\theta_0 = 1$，$\theta_{\bar{a}} = \theta_a$）；在通道 $c \subset a \otimes b$ 上表现为 $R_{ab}^c R_{ba}^c = \theta_c / (\theta_a \theta_b)$；
@@ -519,7 +519,7 @@ $$
 
 ## 18.4 扩展 TQFT、配边假说与凝聚态拓扑相
 
-在 $n = 2$ 时，$\mathbf{Bord}_2^{\mathrm{or}}$ 的对象仅由单个圆周 $S^1$ 生成，使二维 TQFT 得以用有限代数数据（单个交换 Frobenius 代数）完全刻画。然而当 $n \ge 3$ 时，$\mathbf{Bord}_3^{\mathrm{or}}$ 的连通对象包含所有亏格 $g \ge 0$ 的闭曲面 $\Sigma_g$（无穷多个不可约生成元），导致仅凭 $(n-1)$ 维切片的公理化难以体现物理场论的**局域性**（locality）——即不仅能沿余维 $1$ 曲面切割，还能沿带角流形一路切割到 $0$ 维点。这正是引入高阶范畴（卷一·第 18 章）与扩展 TQFT 的根本动因。
+在 $n = 2$ 时，$\mathbf{Bord}_2^{\mathrm{or}}$ 的对象仅由单个圆周 $S^1$ 生成，使二维 TQFT 得以用有限代数数据（单个交换 Frobenius 代数）完全刻画。然而当 $n \ge 3$ 时，$\mathbf{Bord}_3^{\mathrm{or}}$ 的连通对象包含所有亏格 $g \ge 0$ 的闭曲面 $\Sigma_g$（无穷多个不可约生成元），导致仅凭 $(n-1)$ 维切片的公理化难以体现物理场论的**局域性**（locality）——即不仅能沿余维 $1$ 曲面切割，还能沿带角流形一路切割到 $0$ 维点。这正是引入高阶范畴（卷一第 18 章）与扩展 TQFT 的根本动因。
 
 ### 18.4.1 完全扩展 TQFT、全可对偶对象与配边假说
 
@@ -569,7 +569,7 @@ $$
 
 
 
-1. **Toric Code（${\mathbb{Z}}_2$ 拓扑序）**：对应无扭曲有限群 ${\mathbb{Z}}_2$ 的 Dijkgraaf–Witten 理论 ${\mathcal{Z}}({\mathbf{Vect}}_{{\mathbb{Z}}_2})$（衔卷九·第 15 章拓扑量子纠错码）。单对象集 $\{1, e, m, \psi\}$ 满足阿贝尔融合群 ${\mathbb{Z}}_2 \times {\mathbb{Z}}_2$（$e^2 = m^2 = \psi^2 = 1$，$e \otimes m = \psi$），量子维数全为 $1$（$\mathcal{D} = 2$），拓扑自旋 $\theta_1 = \theta_e = \theta_m = 1$、$\theta_\psi = -1$（$e, m$ 为玻色子，$\psi$ 为涌现费米子），手征中心荷 $c_- = 0$。其模矩阵 $S_{em} = -\frac{1}{2}$ 显示 $e$ 与 $m$ 互为半子（mutual semion，绕行一周获相位 $-1$）。在环面 $T^2$ 上基态简并度为 $4$（可编码 $2$ 个逻辑量子比特），一般亏格 $g$ 上为 $4^g$。
+1. **Toric Code（${\mathbb{Z}}_2$ 拓扑序）**：对应无扭曲有限群 ${\mathbb{Z}}_2$ 的 Dijkgraaf–Witten 理论 ${\mathcal{Z}}({\mathbf{Vect}}_{{\mathbb{Z}}_2})$（衔卷九第 15 章拓扑量子纠错码）。单对象集 $\{1, e, m, \psi\}$ 满足阿贝尔融合群 ${\mathbb{Z}}_2 \times {\mathbb{Z}}_2$（$e^2 = m^2 = \psi^2 = 1$，$e \otimes m = \psi$），量子维数全为 $1$（$\mathcal{D} = 2$），拓扑自旋 $\theta_1 = \theta_e = \theta_m = 1$、$\theta_\psi = -1$（$e, m$ 为玻色子，$\psi$ 为涌现费米子），手征中心荷 $c_- = 0$。其模矩阵 $S_{em} = -\frac{1}{2}$ 显示 $e$ 与 $m$ 互为半子（mutual semion，绕行一周获相位 $-1$）。在环面 $T^2$ 上基态简并度为 $4$（可编码 $2$ 个逻辑量子比特），一般亏格 $g$ 上为 $4^g$。
 2. **Ising 任意子与 $\mathrm{SU}(2)_2$ 对比**：Ising 范畴含单对象 $\{1, \sigma, \psi\}$，融合规则 $\psi \otimes \psi = 1$、$\psi \otimes \sigma = \sigma$、$\sigma \otimes \sigma = 1 \oplus \psi$，量子维数 $(1, \sqrt{2}, 1)$（$\mathcal{D} = 2$），$c_- = \frac{1}{2}$，拓扑自旋 $\theta_\sigma = e^{i\pi/8}$、$\theta_\psi = -1$，在通道 $\{1, \psi\}$ 上的 $F$-矩阵与 $R$-符号为
 
 $$
@@ -705,7 +705,7 @@ if __name__ == "__main__":
 ```
 
 > [!NOTE] 多维视角贯通：从配边函子到低维拓扑、手征场论与拓扑量子计算
-> 本章完成了数学物理中四条核心脉络的汇聚：(1) **范畴视角**（衔接卷一·第 12、18 章）：对称幺半函子将流形几何粘合代数化，从二维的交换 Frobenius 代数一路攀升至高阶 $(\infty, n)$-范畴中的全可对偶对象与配边假说；(2) **规范与共形场论视角**（衔接第 15–16 章）：三维 Chern–Simons 的 Chern–Weil 示性类起源导致能级量子化与体–边 WZW 手征代数对应，将平坦联络模空间的几何量子化与共形块、Verlinde 公式精确锁定；(3) **低维拓扑视角**（衔接卷五·第 12–13 章）：Wilson 圈与 Dehn 手术把 Jones 多项式推广为模张量范畴上的 Reshetikhin–Turaev 三维流形不变量与 Turaev–Viro 格点状态和；(4) **量子信息与凝聚态视角**（衔接卷九·第 15 章）：同一套 MTC 数学数据直接刻画二维拓扑序的任意子融合、辫统计与容错量子门，使纯拓扑不变量化作可操控的量子计算资源。
+> 本章完成了数学物理中四条核心脉络的汇聚：(1) **范畴视角**（衔接卷一第 12、18 章）：对称幺半函子将流形几何粘合代数化，从二维的交换 Frobenius 代数一路攀升至高阶 $(\infty, n)$-范畴中的全可对偶对象与配边假说；(2) **规范与共形场论视角**（衔接第 15–16 章）：三维 Chern–Simons 的 Chern–Weil 示性类起源导致能级量子化与体–边 WZW 手征代数对应，将平坦联络模空间的几何量子化与共形块、Verlinde 公式精确锁定；(3) **低维拓扑视角**（衔接卷五第 12–13 章）：Wilson 圈与 Dehn 手术把 Jones 多项式推广为模张量范畴上的 Reshetikhin–Turaev 三维流形不变量与 Turaev–Viro 格点状态和；(4) **量子信息与凝聚态视角**（衔接卷九第 15 章）：同一套 MTC 数学数据直接刻画二维拓扑序的任意子融合、辫统计与容错量子门，使纯拓扑不变量化作可操控的量子计算资源。
 
 ## 本章习题
 

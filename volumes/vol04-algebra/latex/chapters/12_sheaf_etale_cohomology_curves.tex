@@ -15,12 +15,12 @@
 \section{凝聚层上同调与 Serre 对偶}\label{sec:ch13-coherent}
 % ============================================================================
 
-本节中 $X$ 为概形，$k$ 为域。准凝聚层 $\widetilde M$、射影概形 $\Proj S$ 与扭转层 $\OO(d)$ 的定义见第~12.2--12.3 节；导出函子的一般理论见第~5 章与卷一·第~10 章。
+本节中 $X$ 为概形，$k$ 为域。准凝聚层 $\widetilde M$、射影概形 $\Proj S$ 与扭转层 $\OO(d)$ 的定义见第~12.2--12.3 节；导出函子的一般理论见第~5 章与卷一第~10 章。
 
 \subsection{导出函子上同调与 \texorpdfstring{\v{C}ech}{Cech} 上同调}
 
 \begin{definition}[层上同调]\label{def:ch13-sheaf-cohomology}
-  \idxtarget{idx:ch13-sheaf-cohomology}设 $X$ 为拓扑空间，$\Ab(X)$ 为 $X$ 上阿贝尔群层的范畴（层与 Topos 的一般理论见卷一·第~11 章）；它是有足够多内射对象的阿贝尔范畴，整体截面函子 $\Gamma(X,-)\colon \Ab(X) \to \Ab$ 左正合。层 $F$ 的第 $i$ 个\textbf{层上同调群}（sheaf cohomology group）定义为右导出函子 $H^i(X, F) \coloneqq R^i\Gamma(X, F)$：取内射分解 $0 \to F \to I^0 \to I^1 \to \cdots$，$H^i(X, F)$ 是复形 $\Gamma(X, I^\bullet)$ 的第 $i$ 个上同调。
+  \idxtarget{idx:ch13-sheaf-cohomology}设 $X$ 为拓扑空间，$\Ab(X)$ 为 $X$ 上阿贝尔群层的范畴（层与 Topos 的一般理论见卷一第~11 章）；它是有足够多内射对象的阿贝尔范畴，整体截面函子 $\Gamma(X,-)\colon \Ab(X) \to \Ab$ 左正合。层 $F$ 的第 $i$ 个\textbf{层上同调群}（sheaf cohomology group）定义为右导出函子 $H^i(X, F) \coloneqq R^i\Gamma(X, F)$：取内射分解 $0 \to F \to I^0 \to I^1 \to \cdots$，$H^i(X, F)$ 是复形 $\Gamma(X, I^\bullet)$ 的第 $i$ 个上同调。
 \end{definition}
 
 由导出函子的一般性质：$H^0(X, F) = \Gamma(X, F)$；层的短正合列 $0 \to F' \to F \to F'' \to 0$ 函子性地给出长正合列 $\cdots \to H^i(X, F) \to H^i(X, F'') \xrightarrow{\delta} H^{i+1}(X, F') \to \cdots$。若 $(X, \OO_X)$ 为环化空间，用内射 $\OO_X$-模分解计算得到同一组群（内射 $\OO_X$-模是松弛层，而松弛层是 $\Gamma$-零调的），且当 $X$ 为 $k$-概形、$F$ 为 $\OO_X$-模时 $H^i(X, F)$ 自然是 $k$-向量空间，记 $h^i(X, F) = \dim_k H^i(X, F)$。导出函子便于建立理论，计算则依赖 \v{C}ech 复形。
@@ -121,7 +121,7 @@
   $0 < i < n$ 时两侧均为零。$i = 0$ 时，$H^0$ 的基 $x^a$（$a_i \ge 0$，$\sum a_i = d$）与 $H^n$ 的基 $x^b$（$b_i \le -1$，$\sum b_i = -d-n-1$）相乘得 $x^{a+b}$，其在 $H^n(\omega)$ 中的类非零当且仅当一切 $a_i + b_i \le -1$；结合 $\sum (a_i + b_i) = -n-1$，这迫使 $b = -a - \mathbf 1$。故两组基互为对偶基。$i = n$ 的情形对称。
 \end{proof}
 
-一般射影概形上的对偶需要一个替代 $\OO(-n-1)$ 的层。设 $X$ 为域 $k$ 上纯 $n$ 维射影概形，若凝聚层 $\omega_X$ 与线性映射 $t\colon H^n(X, \omega_X) \to k$ 使得对一切凝聚层 $F$，配对 $\Hom(F, \omega_X) \times H^n(X, F) \to H^n(X, \omega_X) \xrightarrow{t} k$ 完全，则称 $(\omega_X, t)$ 为 $X$ 的\textbf{对偶化层}（dualizing sheaf）。由表示函子的唯一性（卷一·第~4 章），对偶化层若存在则在唯一同构下唯一。
+一般射影概形上的对偶需要一个替代 $\OO(-n-1)$ 的层。设 $X$ 为域 $k$ 上纯 $n$ 维射影概形，若凝聚层 $\omega_X$ 与线性映射 $t\colon H^n(X, \omega_X) \to k$ 使得对一切凝聚层 $F$，配对 $\Hom(F, \omega_X) \times H^n(X, F) \to H^n(X, \omega_X) \xrightarrow{t} k$ 完全，则称 $(\omega_X, t)$ 为 $X$ 的\textbf{对偶化层}（dualizing sheaf）。由表示函子的唯一性（卷一第~4 章），对偶化层若存在则在唯一同构下唯一。
 
 \begin{theorem}[Serre 对偶定理]\label{thm:ch13-serre-duality}
   \idxtarget{idx:ch13-serre-duality}设 $X$ 为域 $k$ 上纯 $n$ 维射影概形。
@@ -161,7 +161,7 @@
   (1) 由真态射的凝聚有限性，$f_*\OO_X$ 凝聚，故 $g$ 为有限态射；因 $f$ 经 $g$ 分解，由 $f_*\OO_X = g_*f'_*\OO_X$ 与相对仿射性得 $f'_*\OO_X = \OO_{Y'}$。$f'$ 的纤维连通性来自形式函数定理 $\widehat{(f'_*\OO_X)}_{y'} \cong \varprojlim_n H^0(X_n, \OO_{X_n})$：若纤维不连通则存在非平凡幂等元，它提升为局部环 $\widehat{\OO}_{Y',y'}$ 中的非平凡幂等元，与局部环无非平凡幂等元矛盾。(2a) 对 Stein 分解中的有限双有理态射 $g \colon Y' \to Y$，在仿射开集上 $B$ 是正规整环 $A$ 的有限扩张且 $\Frac B = \Frac A$，由正规性 $B = A$，故 $g$ 是同构，(2a) 即从 (1) 得出。(2b) 证明从略（构造 $\OO_Y$ 在 $f_*\OO_X$ 中的整闭包并验证拟有限点处的开性）。
 \end{proof}
 
-当基域为 $\C$ 时，射影代数几何的凝聚层上同调与复解析几何（卷五·第~18 章）之间存在严格等价。对 $\C$ 上有限型概形 $X$，赋予其复点集 $X(\C)$ 以经典解析拓扑与全纯函数层 $\OO_{X^{\mathrm{an}}}$，得到复解析空间 $X^{\mathrm{an}}$，并有态射 $\iota \colon X^{\mathrm{an}} \to X$ 与解析化函子 $\mathcal{F} \mapsto \mathcal{F}^{\mathrm{an}} \coloneqq \iota^*\mathcal{F} = \mathcal{F} \otimes_{\OO_X} \OO_{X^{\mathrm{an}}}$。
+当基域为 $\C$ 时，射影代数几何的凝聚层上同调与复解析几何（卷五第~18 章）之间存在严格等价。对 $\C$ 上有限型概形 $X$，赋予其复点集 $X(\C)$ 以经典解析拓扑与全纯函数层 $\OO_{X^{\mathrm{an}}}$，得到复解析空间 $X^{\mathrm{an}}$，并有态射 $\iota \colon X^{\mathrm{an}} \to X$ 与解析化函子 $\mathcal{F} \mapsto \mathcal{F}^{\mathrm{an}} \coloneqq \iota^*\mathcal{F} = \mathcal{F} \otimes_{\OO_X} \OO_{X^{\mathrm{an}}}$。
 
 \begin{theorem}[Serre GAGA 原理]\label{thm:ch13-gaga}
   \idxtarget{idx:ch13-gaga}设 $X$ 为 $\C$ 上射影（更一般地，真）概形。则解析化函子 $\mathcal{F} \mapsto \mathcal{F}^{\mathrm{an}}$ 满足：
@@ -214,13 +214,13 @@
 
 \begin{example}[几何与算术中的平展态射]\label{ex:ch13-etale-examples}
   (a) 设 $n \in k^\times$。$\Gm \to \Gm$，$t \mapsto t^n$ 对应 $k[u^{\pm 1}] \to k[u^{\pm 1}][t]/(t^n - u)$，导数 $nt^{n-1}$ 可逆，故平展。但 $n \ge 2$ 时函数域扩张 $k(t)/k(t^n)$ 次数为 $n$，不存在非空 Zariski 开集使其限制为同构：平展是“无穷小同构”而不是 Zariski 局部同构。
-  (b) $\Z[\tfrac12] \to \Z[i][\tfrac12] = \Z[\tfrac12][T]/(T^2 + 1)$ 的导数 $2T$ 可逆，是标准平展的；在 $2$ 之上，$\Omega_{\Z[i]/\Z} = \Z[i]/(2i)$ 支撑在分歧素理想 $(1+i)$ 上。$\Omega$ 的支集正是卷六·第~1.2 节中的分歧素理想（习题~12.3）。
+  (b) $\Z[\tfrac12] \to \Z[i][\tfrac12] = \Z[\tfrac12][T]/(T^2 + 1)$ 的导数 $2T$ 可逆，是标准平展的；在 $2$ 之上，$\Omega_{\Z[i]/\Z} = \Z[i]/(2i)$ 支撑在分歧素理想 $(1+i)$ 上。$\Omega$ 的支集正是卷六第~1.2 节中的分歧素理想（习题~12.3）。
   (c) 闭浸入 $\Spec k \to \Spec k[\varepsilon]/(\varepsilon^2)$ 非分歧但不平坦；特征 $p$ 中 $k[t] \to k[t]$，$t \mapsto t^p$ 平坦且在闭点上是双射，但 $\Omega = k[t]\,dt \ne 0$，不是非分歧的。二者都不平展。
 \end{example}
 
 \subsection{曲线、除子与亏格}
 
-本节余下部分中，\textbf{曲线}（curve）指域 $k$ 上光滑、射影、几何整的一维概形 $C$。每个闭点 $P$ 的局部环是离散赋值环，赋值记为 $\ord_P$。除子群 $\Div(C)$ 是闭点生成的自由阿贝尔群，$\deg \sum n_P P = \sum n_P [\kappa(P):k]$。非零有理函数 $f$ 给出主除子 $\divv(f) = \sum \ord_P(f) P$；非常值 $f$ 定义有限态射 $f\colon C \to \PP^1$，其次数 $[k(C):k(f)]$ 等于极点除子 $(f)_\infty$ 的次数，也等于零点除子的次数，故 $\deg\divv(f) = 0$（卷六·第~1.2 节 $\sum e_i f_i = n$ 的几何形式）。$\Pic(C) = \Div(C)/\{\divv(f)\}$ 与可逆层同构类群一致（第~11.3 节）。对除子 $D$ 令
+本节余下部分中，\textbf{曲线}（curve）指域 $k$ 上光滑、射影、几何整的一维概形 $C$。每个闭点 $P$ 的局部环是离散赋值环，赋值记为 $\ord_P$。除子群 $\Div(C)$ 是闭点生成的自由阿贝尔群，$\deg \sum n_P P = \sum n_P [\kappa(P):k]$。非零有理函数 $f$ 给出主除子 $\divv(f) = \sum \ord_P(f) P$；非常值 $f$ 定义有限态射 $f\colon C \to \PP^1$，其次数 $[k(C):k(f)]$ 等于极点除子 $(f)_\infty$ 的次数，也等于零点除子的次数，故 $\deg\divv(f) = 0$（卷六第~1.2 节 $\sum e_i f_i = n$ 的几何形式）。$\Pic(C) = \Div(C)/\{\divv(f)\}$ 与可逆层同构类群一致（第~11.3 节）。对除子 $D$ 令
 \[
   L(D) = H^0(C, \OO_C(D)) = \{f \in k(C)^\times : \divv(f) + D \ge 0\} \cup \{0\},
 \]
@@ -261,10 +261,10 @@ $\ell(D) = \dim_k L(D)$，由定理~\ref{thm:ch13-serre-vanishing} 有限。基�
   (1) 取 $D = 0$ 得 $1 - \ell(K) = 1 - g$；取 $D = K$ 得 $g - 1 = \deg K + 1 - g$。(2) $\deg(K - D) < 0$，故 $\ell(K - D) = 0$。(3) 取 $P \in C(k)$，由 (2) $\ell(P) = 2$，存在非常值 $f \in L(P)$，其极点除子恰为 $P$，故 $f\colon C \to \PP^1$ 的次数为 $1$，$k(C) = k(f)$，从而 $C \cong \PP^1_k$（光滑射影曲线由函数域决定）。(4) 由 (2)，$n \ge 1$ 时 $\ell(nO) = n$。$\ell(2O) > \ell(O) = 1$ 给出在 $O$ 处恰有二阶极点的 $x$，同理有恰为三阶极点的 $y$。$L(6O)$ 是 $6$ 维的，含 $1, x, y, x^2, xy, x^3, y^2$ 七个函数，极点阶为 $0, 2, 3, 4, 5, 6, 6$，故有非平凡线性关系；阶数互异的函数不能相消，所以 $y^2$ 与 $x^3$ 的系数均非零。把关系写成 $Ay^2 + \cdots = Bx^3 + \cdots$（$AB \ne 0$），将 $x, y$ 分别换成 $ABx$、$AB^2y$ 并除以 $A^3B^4$，得 Weierstrass 方程。双射：若 $P \ne Q$ 而 $P - O \sim Q - O$，则存在 $f$ 使 $\divv(f) = P - Q$，$f$ 是次数 $1$ 的映射，迫使 $C \cong \PP^1$，与 $g = 1$ 矛盾，故单射；对 $D \in \Div^0$，$\ell(D + O) = 1$，非零 $f \in L(D + O)$ 给出一次有效除子 $\divv(f) + D + O = P$，$P$ 是有理点且 $[P - O] = [D]$，故满射。
 \end{proof}
 
-(4) 中 $(x : y : 1)$ 把 $C$ 映到 Weierstrass 三次曲线 $W \subseteq \PP^2$；由 $[k(C):k(x)] = 2$、$[k(C):k(y)] = 3$ 知 $k(C) = k(x, y)$，映射是双有理的，再由 $\deg 3O = 3 \ge 2g + 1$ 时 $L(3O)$ 给出闭嵌入（证明要点：$\ell(3O - P - Q) = \ell(3O) - 2$ 对一切 $P, Q$ 成立，于是线性系分离点与切向量）得 $C \cong W$。经由 $C(k) \cong \Pic^0(C)$ 搬运过来的群结构就是卷六·第~3 章的弦切法群律，其结合律由此自动成立。
+(4) 中 $(x : y : 1)$ 把 $C$ 映到 Weierstrass 三次曲线 $W \subseteq \PP^2$；由 $[k(C):k(x)] = 2$、$[k(C):k(y)] = 3$ 知 $k(C) = k(x, y)$，映射是双有理的，再由 $\deg 3O = 3 \ge 2g + 1$ 时 $L(3O)$ 给出闭嵌入（证明要点：$\ell(3O - P - Q) = \ell(3O) - 2$ 对一切 $P, Q$ 成立，于是线性系分离点与切向量）得 $C \cong W$。经由 $C(k) \cong \Pic^0(C)$ 搬运过来的群结构就是卷六第~3 章的弦切法群律，其结合律由此自动成立。
 
 \begin{example}[代数几何码]\label{ex:ch13-goppa}
-  设 $C$ 为 $\F_q$ 上亏格 $g$ 的曲线，$P_1, \dots, P_n \in C(\F_q)$ 互异，除子 $G$ 的支集不含 $P_i$，且满足 $\deg G < n$ 与 $L(G) \ne 0$。赋值映射 $\mathrm{ev}\colon L(G) \to \F_q^n$，$f \mapsto (f(P_1), \dots, f(P_n))$ 的像是一个非零线性码，称为\textbf{代数几何码}（algebraic-geometric code）。若非零 $f \in L(G)$ 在 $S \subseteq \{P_i\}$ 处为零，则 $f \in L(G - \sum_{P \in S} P)$，故 $|S| \le \deg G$。于是 $\mathrm{ev}$ 单射，码的维数 $\dim = \ell(G) \ge \deg G + 1 - g$（当 $\deg G > 2g - 2$ 时取等号），且最小距离满足 $d \ge n - \deg G$，从而 $\dim + d \ge n + 1 - g$。这一下界与 Singleton 界 $\dim + d \le n + 1$ 相差 $g$。取 $C=\PP^1$、$G=(k-1)[\infty]$、$1\le k\le n$，并在仿射直线上选取互异的 $P_i$，则 $L(G)$ 由次数小于 $k$ 的多项式组成，求值后恰得卷九·第~17 章的 Reed--Solomon 码。
+  设 $C$ 为 $\F_q$ 上亏格 $g$ 的曲线，$P_1, \dots, P_n \in C(\F_q)$ 互异，除子 $G$ 的支集不含 $P_i$，且满足 $\deg G < n$ 与 $L(G) \ne 0$。赋值映射 $\mathrm{ev}\colon L(G) \to \F_q^n$，$f \mapsto (f(P_1), \dots, f(P_n))$ 的像是一个非零线性码，称为\textbf{代数几何码}（algebraic-geometric code）。若非零 $f \in L(G)$ 在 $S \subseteq \{P_i\}$ 处为零，则 $f \in L(G - \sum_{P \in S} P)$，故 $|S| \le \deg G$。于是 $\mathrm{ev}$ 单射，码的维数 $\dim = \ell(G) \ge \deg G + 1 - g$（当 $\deg G > 2g - 2$ 时取等号），且最小距离满足 $d \ge n - \deg G$，从而 $\dim + d \ge n + 1 - g$。这一下界与 Singleton 界 $\dim + d \le n + 1$ 相差 $g$。取 $C=\PP^1$、$G=(k-1)[\infty]$、$1\le k\le n$，并在仿射直线上选取互异的 $P_i$，则 $L(G)$ 由次数小于 $k$ 的多项式组成，求值后恰得卷九第~17 章的 Reed--Solomon 码。
 \end{example}
 
 \subsection{Riemann--Hurwitz 公式与平面曲线的亏格}
@@ -341,7 +341,7 @@ Chern 特征标满足 $\operatorname{ch}(E \oplus F) = \operatorname{ch}(E) + \o
 \[
   \chi(X, E) = \int_X \operatorname{ch}(E) \cdot \operatorname{td}(T_X).
 \]
-当 $X = C$ 为亏格 $g$ 的光滑曲线、$E = \OO_C(D)$ 时，$\operatorname{ch}(E) = 1 + D$，$\operatorname{td}(T_C) = 1 + \frac12 c_1(T_C) = 1 - \frac12 K_C$，积分恰得 $\chi(C, \OO_C(D)) = \deg D - \frac12(2g - 2) = \deg D + 1 - g$，精确复现定理~\ref{thm:ch13-riemann-roch}（复流形情形与卷五·第~16、19 章的示性类及 Atiyah--Singer 指标定理相呼应）。
+当 $X = C$ 为亏格 $g$ 的光滑曲线、$E = \OO_C(D)$ 时，$\operatorname{ch}(E) = 1 + D$，$\operatorname{td}(T_C) = 1 + \frac12 c_1(T_C) = 1 - \frac12 K_C$，积分恰得 $\chi(C, \OO_C(D)) = \deg D - \frac12(2g - 2) = \deg D + 1 - g$，精确复现定理~\ref{thm:ch13-riemann-roch}（复流形情形与卷五第~16、19 章的示性类及 Atiyah--Singer 指标定理相呼应）。
 
 % ============================================================================
 \section{平展上同调与 Weil 猜想}\label{sec:ch13-etale}
@@ -354,7 +354,7 @@ Chern 特征标满足 $\operatorname{ch}(E \oplus F) = \operatorname{ch}(E) + \o
   \[
     F(U) \to \prod_i F(U_i) \rightrightarrows \prod_{i,j} F(U_i \times_U U_j)
   \]
-  是等化子。景上的层范畴称为 \textbf{topos}（卷一·第~11 章）。概形 $X$ 的\textbf{平展景}（\'etale site）$X_{\et}$ 以平展态射 $U \to X$ 为对象、$X$-态射为态射，覆盖为联合满射的平展态射族。
+  是等化子。景上的层范畴称为 \textbf{topos}（卷一第~11 章）。概形 $X$ 的\textbf{平展景}（\'etale site）$X_{\et}$ 以平展态射 $U \to X$ 为对象、$X$-态射为态射，覆盖为联合满射的平展态射族。
 \end{definition}
 
 拓扑空间的开集范畴（覆盖为通常开覆盖，纤维积为交）给出 Zariski 景 $X_{\mathrm{Zar}}$。对射有限群 $G$，以有限离散连续 $G$-集为对象、满射族为覆盖，得到景 $T_G$。检验平展层只需对 Zariski 覆盖与单个满射平展态射 $\Spec B \to \Spec A$ 验证层条件（由覆盖的拟紧性化归）。后者依赖下面的下降引理。
@@ -415,7 +415,7 @@ $X_{\et}$ 上阿贝尔群层范畴是有足够多内射对象的阿贝尔范畴�
   \idxtarget{idx:ch13-l-adic-cohomology}设 $X$ 为可分闭域 $k$ 上有限型分离概形，$\ell \ne \Char k$ 为素数。定义 $H^i(X, \Z_\ell) = \varprojlim_n H^i_{\et}(X, \Z/\ell^n)$，$H^i(X, \Q_\ell) = H^i(X, \Z_\ell) \otimes_{\Z_\ell} \Q_\ell$。Tate 扭转 $\Q_\ell(1) = (\varprojlim_n \mu_{\ell^n}) \otimes \Q_\ell$。
 \end{definition}
 
-对 $\dim X = d$ 的连通光滑射影 $X$，$H^i(X, \Q_\ell)$ 是有限维的，$i \notin [0, 2d]$ 时为零；有 Poincar\'e 对偶 $H^i \times H^{2d-i}(d) \to H^{2d}(d) \cong \Q_\ell$、K\"unneth 公式与循环类映射；若 $k = \C$，比较定理给出 $H^i_{\et}(X, \Z/n) \cong H^i(X(\C), \Z/n)$，故 $\dim H^i(X, \Q_\ell)$ 等于经典 Betti 数 $b_i$（这些结论的证明从略，核心困难是真基变换定理与光滑基变换定理）。对曲线，由定理~\ref{thm:ch13-etale-curves}，$H^0, H^1, H^2$ 的维数为 $1, 2g, 1$。若 $X$ 由有限域 $\F_q$ 上的 $X_0$ 基变换而来，$\Gal(\bar\F_q/\F_q)$ 经第二个因子作用于 $X = X_0 \times_{\F_q} \bar\F_q$，从而连续地作用于 $H^i(X, \Q_\ell)$；对数域上的簇作同样的构造，就得到卷六·第~3.3 节的 $\ell$-进 Galois 表示。对椭圆曲线 $E$，$H^1(E, \Q_\ell)$ 是 Tate 模 $V_\ell(E)$ 的对偶。
+对 $\dim X = d$ 的连通光滑射影 $X$，$H^i(X, \Q_\ell)$ 是有限维的，$i \notin [0, 2d]$ 时为零；有 Poincar\'e 对偶 $H^i \times H^{2d-i}(d) \to H^{2d}(d) \cong \Q_\ell$、K\"unneth 公式与循环类映射；若 $k = \C$，比较定理给出 $H^i_{\et}(X, \Z/n) \cong H^i(X(\C), \Z/n)$，故 $\dim H^i(X, \Q_\ell)$ 等于经典 Betti 数 $b_i$（这些结论的证明从略，核心困难是真基变换定理与光滑基变换定理）。对曲线，由定理~\ref{thm:ch13-etale-curves}，$H^0, H^1, H^2$ 的维数为 $1, 2g, 1$。若 $X$ 由有限域 $\F_q$ 上的 $X_0$ 基变换而来，$\Gal(\bar\F_q/\F_q)$ 经第二个因子作用于 $X = X_0 \times_{\F_q} \bar\F_q$，从而连续地作用于 $H^i(X, \Q_\ell)$；对数域上的簇作同样的构造，就得到卷六第~3.3 节的 $\ell$-进 Galois 表示。对椭圆曲线 $E$，$H^1(E, \Q_\ell)$ 是 Tate 模 $V_\ell(E)$ 的对偶。
 
 \begin{pitfall}[为什么必须用平展拓扑与 $\ell$-进系数]
   (1) 不可约拓扑空间上常值层是松弛的，故 $H^i_{\mathrm{Zar}}(X, \Z/n) = 0$（$i > 0$）：Zariski 上同调看不到亏格。(2) 系数不能取 $\Z$：对正规整概形 $X$，$H^1_{\et}(X, \Z)$ 单射到泛点处的 $H^1(k(X), \Z) = \Hom_{\mathrm{cont}}(G_{k(X)}, \Z)$，而射有限群到离散群 $\Z$ 的连续同态像为有限子群，只能为零，故 $H^1_{\et}(X, \Z) = 0$；复曲线却有 $H^1(X(\C), \Z) \cong \Z^{2g}$。所以先取有限系数 $\Z/\ell^n$ 再取逆向极限。(3) 不能取 $\ell = p = \Char k$：Artin--Schreier 列 $0 \to \Z/p \to \Ga \xrightarrow{a \mapsto a^p - a} \Ga \to 0$ 给出 $H^1_{\et}(\A^1_{\bar\F_p}, \Z/p) \cong \bar\F_p[x]/\{f^p - f\}$，它作为 $\F_p$-向量空间是无限维的（$p \nmid i$ 的单项式 $x^i$ 的类线性无关），与 $\A^1$ 的 Betti 数 $b_1 = 0$ 不符（参见第~12.2 节的野分歧覆盖）。
@@ -479,15 +479,15 @@ $X_{\et}$ 上阿贝尔群层范畴是有足够多内射对象的阿贝尔范畴�
 \begin{equation}\label{eq:ch13-point-count}
   N_m = q^m + 1 - \sum_{i=1}^{2g} \alpha_i^m .
 \end{equation}
-Riemann--Roch 还给出函数方程 $P(T) = q^gT^{2g}P(1/(qT))$，即 $\alpha_i \mapsto q/\alpha_i$ 是 $\{\alpha_i\}$ 的置换（习题~12.5）。因此 $P(T) = 1 + a_1T + \cdots + a_{2g}T^{2g}$ 满足 $a_{2g-i} = q^{g-i}a_i$，只有 $a_1, \dots, a_g$ 未知，而它们由 $N_1, \dots, N_g$ 经 Newton 恒等式确定，所以前 $g$ 个点数决定一切 $N_m$。曲线的 Riemann 假设 $|\alpha_i| = \sqrt q$ 由 Weil 于 1948 年证明（证明从略：可用 Jacobi 簇上 Frobenius 与 Rosati 对合的正性，也有 Stepanov--Bombieri 的初等方法），它等价于对一切 $m$ 成立的 \textbf{Hasse--Weil 界}（Hasse--Weil bound）$|N_m - q^m - 1| \le 2g\, q^{m/2}$。$g = 1$ 时 $P(T) = 1 - aT + qT^2$，$a = q + 1 - N_1$，Riemann 假设即 Hasse 界 $|a| \le 2\sqrt q$，且 $P(1) = N_1 = \#E(\F_q)$ 与推论~\ref{cor:ch13-rr-consequences}(4) 一致（卷六·第~3 章）。
+Riemann--Roch 还给出函数方程 $P(T) = q^gT^{2g}P(1/(qT))$，即 $\alpha_i \mapsto q/\alpha_i$ 是 $\{\alpha_i\}$ 的置换（习题~12.5）。因此 $P(T) = 1 + a_1T + \cdots + a_{2g}T^{2g}$ 满足 $a_{2g-i} = q^{g-i}a_i$，只有 $a_1, \dots, a_g$ 未知，而它们由 $N_1, \dots, N_g$ 经 Newton 恒等式确定，所以前 $g$ 个点数决定一切 $N_m$。曲线的 Riemann 假设 $|\alpha_i| = \sqrt q$ 由 Weil 于 1948 年证明（证明从略：可用 Jacobi 簇上 Frobenius 与 Rosati 对合的正性，也有 Stepanov--Bombieri 的初等方法），它等价于对一切 $m$ 成立的 \textbf{Hasse--Weil 界}（Hasse--Weil bound）$|N_m - q^m - 1| \le 2g\, q^{m/2}$。$g = 1$ 时 $P(T) = 1 - aT + qT^2$，$a = q + 1 - N_1$，Riemann 假设即 Hasse 界 $|a| \le 2\sqrt q$，且 $P(1) = N_1 = \#E(\F_q)$ 与推论~\ref{cor:ch13-rr-consequences}(4) 一致（卷六第~3 章）。
 
 \begin{remark}[亏格的多重身份]\label{rem:ch13-genus-dictionary}
-  对曲线，下列整数全都等于 $2g$：$2h^1(C, \OO_C)$；$2h^0(C, \Omega_C)$；$\dim H^1(C, \Q_\ell)$；$\deg P(T)$；当 $C$ 来自复曲线时 $b_1(C(\C))$。最后一条与 Hodge 分解 $H^1(C(\C), \C) = H^{1,0} \oplus H^{0,1}$、$h^{1,0} = h^{0,1} = g$ 相符（卷五·第~18.2 节）。
+  对曲线，下列整数全都等于 $2g$：$2h^1(C, \OO_C)$；$2h^0(C, \Omega_C)$；$\dim H^1(C, \Q_\ell)$；$\deg P(T)$；当 $C$ 来自复曲线时 $b_1(C(\C))$。最后一条与 Hodge 分解 $H^1(C(\C), \C) = H^{1,0} \oplus H^{0,1}$、$h^{1,0} = h^{0,1} = g$ 相符（卷五第~18.2 节）。
 \end{remark}
 
 \subsection{六函子形式与 Verdier 对偶}\label{subsec:ch13-six-functors}
 
-Poincar\'e 对偶、真基变换与 Lefschetz 迹公式的统一范畴框架是 \textbf{Grothendieck 六函子形式}（six-functor formalism）。对可分闭域 $k$ 上有限型分离概形 $X$（$\ell \neq \Char k$），以 $D^b_c(X, \Q_\ell)$ 记可构造 $\ell$-进层的有界导出范畴（导出范畴与三角范畴见卷一·第~17 章）。对有限型分离态射 $f \colon X \to Y$，有六种基本导出运算：
+Poincar\'e 对偶、真基变换与 Lefschetz 迹公式的统一范畴框架是 \textbf{Grothendieck 六函子形式}（six-functor formalism）。对可分闭域 $k$ 上有限型分离概形 $X$（$\ell \neq \Char k$），以 $D^b_c(X, \Q_\ell)$ 记可构造 $\ell$-进层的有界导出范畴（导出范畴与三角范畴见卷一第~17 章）。对有限型分离态射 $f \colon X \to Y$，有六种基本导出运算：
 \begin{itemize}[leftmargin=1.4em]
   \item 内部运算：导出张量积 $\otimes^{\mathbb{L}}$ 与导出内 Hom 函子 $R\sHom$，满足伴随 $-\otimes^{\mathbb{L}} \mathcal{F} \adj R\sHom(\mathcal{F}, -)$；
   \item 普通拉回与前推：$f^* \colon D^b_c(Y, \Q_\ell) \to D^b_c(X, \Q_\ell)$ 与右导出前推 $Rf_* \colon D^b_c(X, \Q_\ell) \to D^b_c(Y, \Q_\ell)$，满足 $f^* \adj Rf_*$；
@@ -525,9 +525,9 @@ Poincar\'e 对偶、真基变换与 Lefschetz 迹公式的统一范畴框架是 
   \item \textbf{Hilbert 概形}（Hilbert scheme）$\operatorname{Hilb}^P_{X/S}$：对射影态射 $X \to S$ 与多项式 $P \in \Q[t]$，它表示“$X_T \to T$ 中平坦于 $T$、纤维具有 Hilbert 多项式 $P$ 的闭子概形”之函子，且在 $S$ 上射影；
   \item \textbf{Picard 概形}（Picard scheme）$\mathbf{Pic}_{X/S}$：对具有截面的光滑射影曲线（或一般满足良好条件的真平坦族）$X \to S$，它表示相对可逆层模基拉回的函子；对曲线 $C/k$，其零次连通分支 $\mathbf{Pic}^0_{C/k}$ 即 $g$ 维 Jacobi 簇（第~13.3.2 小节）。
 \end{itemize}
-不同于 $\mathbf{Pic}_{X/S}$ 借助截面或模去基拉回消去标量自同构的情形，当模函子直接分类带非平凡自同构的对象、且允许经有效平展下降构造出整体非平凡的局部平凡族时，精细模空间便不存在。例如对任意复椭圆曲线 $E_0$，借助 $[-1]$ 自同构沿平展二重覆盖 $S' = \Spec \C[t^{\pm 1/2}] \to S = \Spec \C[t^{\pm 1}]$ 粘合，可得一个在 $S'$ 上拉回为常值族 $E_0 \times S'$、但在 $S$ 上整体非平凡的二次扭曲族；若存在精细模空间 $M$，该族对应的分类态射 $f \colon S \to M$ 经 $S' \to S$ 拉回后为常值，由忠实平坦下降（引理~\ref{lem:ch13-fpqc}）迫使 $f$ 本身亦为常值，从而该族必为常值族，矛盾。此时在概形范畴内只能退到粗模空间，例如椭圆曲线的 $j$-直线 $\A^1_j$（见卷六·第~3.1 节）。
+不同于 $\mathbf{Pic}_{X/S}$ 借助截面或模去基拉回消去标量自同构的情形，当模函子直接分类带非平凡自同构的对象、且允许经有效平展下降构造出整体非平凡的局部平凡族时，精细模空间便不存在。例如对任意复椭圆曲线 $E_0$，借助 $[-1]$ 自同构沿平展二重覆盖 $S' = \Spec \C[t^{\pm 1/2}] \to S = \Spec \C[t^{\pm 1}]$ 粘合，可得一个在 $S'$ 上拉回为常值族 $E_0 \times S'$、但在 $S$ 上整体非平凡的二次扭曲族；若存在精细模空间 $M$，该族对应的分类态射 $f \colon S \to M$ 经 $S' \to S$ 拉回后为常值，由忠实平坦下降（引理~\ref{lem:ch13-fpqc}）迫使 $f$ 本身亦为常值，从而该族必为常值族，矛盾。此时在概形范畴内只能退到粗模空间，例如椭圆曲线的 $j$-直线 $\A^1_j$（见卷六第~3.1 节）。
 
-根治之道是保留自同构信息：把集合值函子升级为群胚值伪函子，即卷一·第~16 章在纤维范畴与 Grothendieck 下降框架下定义的\textbf{叠}（stack，要求对象与同构态射在平展或 fppf 拓扑下皆满足有效下降）。
+根治之道是保留自同构信息：把集合值函子升级为群胚值伪函子，即卷一第~16 章在纤维范畴与 Grothendieck 下降框架下定义的\textbf{叠}（stack，要求对象与同构态射在平展或 fppf 拓扑下皆满足有效下降）。
 
 \begin{definition}[Deligne--Mumford 叠与 Artin 叠]\label{def:ch13-stacks}
   设 $\mathcal{X}$ 为 fppf 景上的叠，且对角态射 $\Delta \colon \mathcal{X} \to \mathcal{X} \times \mathcal{X}$ 可表（从而任意 $S$-点 $x, y$ 的同构函子 $\underline{\operatorname{Isom}}_S(x, y)$ 由概形表示）。
@@ -540,7 +540,7 @@ Poincar\'e 对偶、真基变换与 Lefschetz 迹公式的统一范畴框架是 
 一般 DM 叠的对角态射非分歧，故其几何点具有非分歧自同构群；当对角态射拟紧时，例如对分离或具有有限惯性群的 DM 叠，每个几何点的自同构群进一步是有限非分歧群。典范例子包括带基点椭圆曲线的模叠 $\mathcal{M}_{1,1}$ 以及亏格 $g \ge 2$ 光滑曲线的模叠 $\mathcal{M}_g$（维数 $3g - 3$，其 Deligne--Mumford 紧化 $\overline{\mathcal{M}}_g$ 参数化稳定结点曲线）。若将定义~\ref{def:ch13-moduli}(2) 中的粗模空间从概形范畴放宽至\textbf{代数空间}（algebraic space，即自同构群处处平凡的 DM 叠，可由概形按平展等价关系粘合而成），则 Keel--Mori 定理断言，具有有限惯性群的局部有限表现代数叠——包括一切分离的局部有限表现 DM 叠——总存在粗模代数空间，但该空间一般未必是概形。Artin 叠则允许正维数自同构群：典范例子是代数群 $G$ 作用在概形 $X$ 上构成的\textbf{商叠}（quotient stack）$[X/G]$（其 $S$-点为带 $G$-等变态射 $P \to X$ 的主 $G$-丛 $P \to S$），以及曲线 $C$ 上秩 $r$ 向量丛的模叠 $\operatorname{Bun}_r(C)$。第~15.1 节的几何不变量理论（GIT）商 $X/\!\!/G$ 则是在稳定性条件下用概形逼近商叠 $[X/G]$ 的核心工具。
 
 % ============================================================================
-\section{符号镜像：有限域上的点数与 zeta 函数}\label{sec:ch13-code}
+\section{符号计算：有限域上的点数与 zeta 函数}\label{sec:ch13-code}
 % ============================================================================
 
 \subsection{点计数与 \texorpdfstring{$P(T)$}{P(T)} 的预测}
@@ -613,9 +613,9 @@ C : y^2 = x^5 + x^3 + x + 1 over F5, genus 2  P(T) = 25*T**4 + 5*T**3 + 4*T**2 +
 
 \begin{masterbox}[分类不变量账本与跨章贯通：上同调、亏格与 Frobenius 特征值]
   \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{完全不变量}：代数闭域上，亏格 $0$ 的曲线只有 $\PP^1$；带有理点的亏格 $1$ 曲线由 Weierstrass 方程给出，同构类由 $j$-不变量分类（卷六·第~3 章）；亏格 $g \ge 2$ 的曲线构成 $3g - 3$ 维模空间。曲线上的可逆层（取定一个闭点后）由次数与 $\Pic^0$（$g$ 维 Jacobi 簇）中的点完全分类。$\F_q$ 上的曲线 $C$，其全部点数 $\{N_m\}$ 等价于 $P(T)$，而 $P(T)$ 由 $N_1, \dots, N_g$ 决定，且 $P(1) = \#\Pic^0(C)$。
+    \item \textbf{完全不变量}：代数闭域上，亏格 $0$ 的曲线只有 $\PP^1$；带有理点的亏格 $1$ 曲线由 Weierstrass 方程给出，同构类由 $j$-不变量分类（卷六第~3 章）；亏格 $g \ge 2$ 的曲线构成 $3g - 3$ 维模空间。曲线上的可逆层（取定一个闭点后）由次数与 $\Pic^0$（$g$ 维 Jacobi 簇）中的点完全分类。$\F_q$ 上的曲线 $C$，其全部点数 $\{N_m\}$ 等价于 $P(T)$，而 $P(T)$ 由 $N_1, \dots, N_g$ 决定，且 $P(1) = \#\Pic^0(C)$。
     \item \textbf{上同调作为障碍}：$H^1$ 度量粘合障碍（$H^1(\PP^1, \OO(-2))$、$\A^2 \setminus 0$ 的非仿射性）；平展 $H^1$ 分类扭形与挠子（$k^\times/k^{\times n}$ 分类 Kummer 扩张，$H^1(k, \PGL_n)$ 分类中心单代数）；$H^2(k, \Gm) = \Br(k)$ 接续第~4.2 节。
-    \item \textbf{跨章接口}：Serre 对偶与第~10.3 节 Gorenstein 环（$\omega$ 可逆），光滑态射的平坦性依赖第~10.2 节平坦性的局部判据；Riemann--Hurwitz 的基本等式即卷六·第~1.2 节 $\sum e_if_i = n$，$\Omega_{\OO_L/\OO_K}$ 的支集即分歧素理想，$\Pic(\Spec\OO_K) = \Cl(K)$；除子、真态射与 Hilbert 多项式来自第~11 章，Grothendieck--Riemann--Roch 与 Chow 环统一了 Bézout 定理与曲线 Riemann--Roch；商叠 $[X/G]$ 与第~15.1 节 GIT 商互为对照，Verdier 对偶与反常层经第~15.3 节连接 $D$-模；Hasse 界、$\mathcal{M}_{1,1}$ 与 $\ell$-进 Galois 表示见卷六·第~3 章；Topos 与叠分别见卷一·第~11、16 章；GAGA、Hodge 分解与 Atiyah--Singer 指标定理见卷五·第~16--18 章；Riemann--Roch 给出卷九·第~17 章代数几何码的参数界 $\dim + d \ge n + 1 - g$。
+    \item \textbf{跨章接口}：Serre 对偶与第~10.3 节 Gorenstein 环（$\omega$ 可逆），光滑态射的平坦性依赖第~10.2 节平坦性的局部判据；Riemann--Hurwitz 的基本等式即卷六第~1.2 节 $\sum e_if_i = n$，$\Omega_{\OO_L/\OO_K}$ 的支集即分歧素理想，$\Pic(\Spec\OO_K) = \Cl(K)$；除子、真态射与 Hilbert 多项式来自第~11 章，Grothendieck--Riemann--Roch 与 Chow 环统一了 Bézout 定理与曲线 Riemann--Roch；商叠 $[X/G]$ 与第~15.1 节 GIT 商互为对照，Verdier 对偶与反常层经第~15.3 节连接 $D$-模；Hasse 界、$\mathcal{M}_{1,1}$ 与 $\ell$-进 Galois 表示见卷六第~3 章；Topos 与叠分别见卷一第~11、16 章；GAGA、Hodge 分解与 Atiyah--Singer 指标定理见卷五第~16--18 章；Riemann--Roch 给出卷九第~17 章代数几何码的参数界 $\dim + d \ge n + 1 - g$。
   \end{itemize}
 \end{masterbox}
 
@@ -628,7 +628,7 @@ C : y^2 = x^5 + x^3 + x + 1 over F5, genus 2  P(T) = 25*T**4 + 5*T**3 + 4*T**2 +
     设 $k$ 代数闭。用 Riemann--Hurwitz 公式证明：(a) 不存在从亏格 $2$ 曲线到亏格 $3$ 曲线的非常值可分态射；(b) 若非常值可分态射 $f\colon X \to \PP^1$ 的分歧除子为零，则 $f$ 是同构；(c) 若 $g_X = 0$ 且存在非常值可分态射 $X \to Y$，则 $g_Y = 0$。(d) 设 $\Char k = p > 0$。说明 Frobenius 态射 $\PP^1 \to \PP^1$（$t \mapsto t^p$）是次数为 $p$ 的双射但不是同构，且它把一切微分拉回为零，因而 (b) 的论证不适用；再对 $y \mapsto y^p - y$ 求出分歧除子，说明它在 $\A^1$ 上平展但次数为 $p$，所以 (b) 中“分歧除子为零”不能减弱为“在 $\A^1$ 上不分歧”。
 
   \item \med
-    （二次整数环的微分与分歧）设 $d \ne 0, 1$ 为无平方因子整数，$\OO$ 为 $\Q(\sqrt d)$ 的整数环。(a) 若 $d \equiv 2, 3 \pmod 4$，$\OO = \Z[T]/(T^2 - d)$，证明 $\Omega_{\OO/\Z} \cong \OO/(2\sqrt d)$，并证明 $\Spec\OO \to \Spec\Z$ 在非零素理想 $\fP$ 处平展当且仅当 $\fP \cap \Z = (p)$ 满足 $p \nmid 2d$。(b) 若 $d \equiv 1 \pmod 4$，$\OO = \Z[\omega]$，$\omega = (1 + \sqrt d)/2$，证明 $\Omega_{\OO/\Z} \cong \OO/(\sqrt d)$，分歧素数恰为 $p \mid d$。(c) 把所得结论与卷六·第~1.2 节中判别式 $4d$ 或 $d$ 的素因子刻画分歧素数的结论对照。
+    （二次整数环的微分与分歧）设 $d \ne 0, 1$ 为无平方因子整数，$\OO$ 为 $\Q(\sqrt d)$ 的整数环。(a) 若 $d \equiv 2, 3 \pmod 4$，$\OO = \Z[T]/(T^2 - d)$，证明 $\Omega_{\OO/\Z} \cong \OO/(2\sqrt d)$，并证明 $\Spec\OO \to \Spec\Z$ 在非零素理想 $\fP$ 处平展当且仅当 $\fP \cap \Z = (p)$ 满足 $p \nmid 2d$。(b) 若 $d \equiv 1 \pmod 4$，$\OO = \Z[\omega]$，$\omega = (1 + \sqrt d)/2$，证明 $\Omega_{\OO/\Z} \cong \OO/(\sqrt d)$，分歧素数恰为 $p \mid d$。(c) 把所得结论与卷六第~1.2 节中判别式 $4d$ 或 $d$ 的素因子刻画分歧素数的结论对照。
 
   \item \med
     （Kummer 理论的上同调形式）设 $k$ 为域，$\Char k \nmid n$。(a) 由 Kummer 正合列与 Hilbert 定理 90 证明 $H^1(k, \mu_n) \cong k^\times/k^{\times n}$。(b) 取 $k = \Q$、$n = 2$，说明 $H^1(\Q, \Z/2)$ 的非零元与二次域 $\Q(\sqrt d)$ 一一对应，并把它们解释为 $\Spec\Q$ 的连通平展二次覆盖。(c) 取 $k = \F_q$，利用 $H^1(\widehat\Z, M) = M/(\varphi - 1)M$（$\varphi$ 在 $\mu_n(\bar\F_q)$ 上作用为 $q$ 次幂）与 (a) 两种方法计算 $\#H^1(\F_q, \mu_n) = \gcd(n, q - 1)$。

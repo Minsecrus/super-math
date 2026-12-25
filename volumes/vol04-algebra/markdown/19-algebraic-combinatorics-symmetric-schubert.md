@@ -180,7 +180,7 @@ $$
 
 ### 19.3.1 Grassmannian 上同调环、Pieri 与 Giambelli 公式
 
-回调第 11.2 节的复 Grassmannian $\operatorname{Gr}(k, n)$（${\mathbb{C}}^n$ 中全部 $k$ 维子空间构成的光滑射影簇，复维数为 $k(n-k)$）及卷五·第 10 章的胞腔上同调。取定标准完全旗 $0 = V_0 \subset V_1 \subset \cdots \subset V_n = {\mathbb{C}}^n$（$V_j = \operatorname{span}(e_1, \dots, e_j)$）。对任一含于 $k \times (n - k)$ 矩形框 $B_{k,n}$ 的分拆 $\lambda = (\lambda_1 \ge \cdots \ge \lambda_k \ge 0)$（满足 $\lambda_1 \le n - k$），定义**Schubert 簇**（Schubert variety）
+回调第 11.2 节的复 Grassmannian $\operatorname{Gr}(k, n)$（${\mathbb{C}}^n$ 中全部 $k$ 维子空间构成的光滑射影簇，复维数为 $k(n-k)$）及卷五第 10 章的胞腔上同调。取定标准完全旗 $0 = V_0 \subset V_1 \subset \cdots \subset V_n = {\mathbb{C}}^n$（$V_j = \operatorname{span}(e_1, \dots, e_j)$）。对任一含于 $k \times (n - k)$ 矩形框 $B_{k,n}$ 的分拆 $\lambda = (\lambda_1 \ge \cdots \ge \lambda_k \ge 0)$（满足 $\lambda_1 \le n - k$），定义**Schubert 簇**（Schubert variety）
 
 $$
 \Omega_\lambda(V_\bullet) \coloneqq \bigl\{W \in \operatorname{Gr}(k, n) \;\big|\; \dim(W \cap V_{n - k + i - \lambda_i}) \ge i,\ 1 \le i \le k\bigr\}.
@@ -248,13 +248,13 @@ $$
 >
 >   因 $\partial_i$ 满足辫关系，由 Matsumoto 约化字定理知 $\mathfrak{S}_w$ 不依赖所取约化分解，且为次数等于 $\ell(w)$ 的非负整系数齐次多项式；在自然嵌入 $S_n \hookrightarrow S_{n+1}$ 下稳定（故同时为全体 $S_\infty$ 定义），当 $w$ 为唯一向右下降在位置 $k$ 的 Grassmannian 置换时，$\mathfrak{S}_w$ 恰退化为 Schur 多项式 $s_{\lambda(w)}(x_1, \dots, x_k)$。
 
-在 ${\mathbb{Z}}[x_1, \dots, x_n]$ 中 $\{\mathfrak{S}_w\}_{w \in S_n}$ 的像精准等于 $\mathrm{Fl}(n)$ 的 Schubert 上同调类（它们也是与旗流形等变上同调兼容的唯一代表元），其乘法结构常数 $\mathfrak{S}_u \mathfrak{S}_v = \sum_w c^w_{uv}\,\mathfrak{S}_w$ 必为非负整数（由 Kleiman 横截性定理，几何上计数三个平移旗 Schubert 簇的交点数）。然而，与 Grassmannian 上成熟的 Littlewood–Richardson 规则不同，**寻找一般旗流形 Schubert 结构常数 $c^w_{uv}$ 的正向组合计数规则（不含正负抵消），至今仍是代数组合学最核心的开放问题之一**。
+在 ${\mathbb{Z}}[x_1, \dots, x_n]$ 中 $\{\mathfrak{S}_w\}_{w \in S_n}$ 的像精准等于 $\mathrm{Fl}(n)$ 的 Schubert 上同调类（它们也是与旗流形等变上同调兼容的唯一代表元），其乘法结构常数 $\mathfrak{S}_u \mathfrak{S}_v = \sum_w c^w_{uv}\,\mathfrak{S}_w$ 必为非负整数（由 Kleiman 横截性定理，几何上计数三个平移旗 Schubert 簇的交点数）。然而与 Grassmannian 上成熟的 Littlewood–Richardson 规则不同，**寻找一般旗流形 Schubert 结构常数 $c^w_{uv}$ 的正向组合计数规则（不含正负抵消），至今仍是代数组合学最核心的开放问题之一**。
 
 ## 19.4 组合 Hodge 理论与拟阵对数凹性
 
 ### 19.4.1 拟阵的 Bergman 扇与 Chow 环
 
-回调卷九·第 8 章的无环拟阵（loopless matroid）$M = (E, \mathcal{F})$：有限基集 $E = \{0, 1, \dots, m\}$（通常 $m + 1$ 个元素），秩为 $r \coloneqq d + 1$（$d \ge 0$），$\mathcal{L}(M)$ 为其**平坦格**（lattice of flats），记 $\mathcal{P}(M) \coloneqq \mathcal{L}(M) \setminus \{\emptyset, E\}$ 为全体**非空真平坦**集合。拟阵的**特征多项式**（characteristic polynomial）定义为
+回调卷九第 8 章的无环拟阵（loopless matroid）$M = (E, \mathcal{F})$：有限基集 $E = \{0, 1, \dots, m\}$（通常 $m + 1$ 个元素），秩为 $r \coloneqq d + 1$（$d \ge 0$），$\mathcal{L}(M)$ 为其**平坦格**（lattice of flats），记 $\mathcal{P}(M) \coloneqq \mathcal{L}(M) \setminus \{\emptyset, E\}$ 为全体**非空真平坦**集合。拟阵的**特征多项式**（characteristic polynomial）定义为
 
 $$
 \chi_M(t) \coloneqq \sum_{F \in \mathcal{L}(M)} \mu(\emptyset, F)\,t^{r - \operatorname{rank}(F)} = \sum_{k=0}^r (-1)^k w_k\,t^{r-k},
@@ -291,7 +291,7 @@ $$
 对于非空真子集 $S \subsetneq E$，若函数 $c : 2^E \to {\mathbb{R}}$ 满足 $c(\emptyset) = c(E) = 0$ 及严格次模性 $c(S_1) + c(S_2) > c(S_1 \cup S_2) + c(S_1 \cap S_2)$（只要 $S_1, S_2$ 互不包含），则称 $\ell = \sum_{F \in \mathcal{P}(M)} c(F) x_F \in A^1(M)$ 为**丰沛锥**（ample cone）$\mathcal{K}(M)$ 中的元素（例如 $c(F) = |F|(|E| - |F|)$ 即给出一个典范丰沛类，且 $\alpha, \beta$ 均位于闭包 $\overline{\mathcal{K}(M)}$ 内）。
 
 > [!IMPORTANT] 定理 19.12（Adiprasito–Huh–Katz 组合 Kähler 包装定理）
-> 设 $M$ 为秩 $d + 1$ 的无环拟阵，$\ell \in \mathcal{K}(M)$ 为任意丰沛类。对照卷五·第 18 章紧 Kähler 流形的 Hodge 定理，拟阵 Chow 环 $A^*(M)$ 满足以下三条性质：
+> 设 $M$ 为秩 $d + 1$ 的无环拟阵，$\ell \in \mathcal{K}(M)$ 为任意丰沛类。对照卷五第 18 章紧 Kähler 流形的 Hodge 定理，拟阵 Chow 环 $A^*(M)$ 满足以下三条性质：
 >
 > 1. **Poincaré 对偶（PD）**：对每个 $0 \le k \le d$，双线性配对 $A^k(M) \times A^{d-k}(M) \to {\mathbb{R}}$，$(a, b) \mapsto \deg(ab)$ 非退化（特别地 $\dim A^k(M) = \dim A^{d-k}(M)$）。
 > 2. **Hard Lefschetz（HL）**：对每个 $0 \le k \le d/2$，乘法映射 $L_\ell^{d-2k} : A^k(M) \to A^{d-k}(M)$，$a \mapsto \ell^{d-2k} a$ 为线性同构。
@@ -332,11 +332,11 @@ $$
 > [!WARNING] 对数凹性与强对数凹性的区分，以及不可实现拟阵
 > 并非所有组合单峰序列都来自射影簇上同调。例如 **V\'amos 拟阵**（$8$ 元秩 $4$ 拟阵）在任何域上都不可线性实现，因而不存在对应的射影簇与传统 Kähler 度规；但定理 19.12 对它依然成立。另一方面，单纯从 $w_k$ 对数凹（$w_k^2 \ge w_{k-1}w_{k+1}$）*并不能*推出其生成多项式全为实根（例如某些图形拟阵色多项式有复根），反之实根性经 Newton 不等式必蕴含超对数凹性。
 
-## 19.5 代码镜像：RSK、Cauchy 恒等式与 $K_4$ 拟阵 Chow 环
+## 19.5 代码：RSK、Cauchy 恒等式与 $K_4$ 拟阵 Chow 环
 
 ——
 
-#### 数值与代码镜像：Python / SymPy / NumPy：RSK 验证、Schubert 多项式与拟阵 Hodge–Riemann 关系
+#### Python / SymPy / NumPy：RSK 验证、Schubert 多项式与拟阵 Hodge–Riemann 关系
 
 下方脚本完成三组精确核验：(A) 实现 Schensted 行插入与逆 RSK 映射，遍历全部 $n \le 6$ 的 $873$ 个排列验证双射性与最长递增子序列定理 $\lambda_1 = \operatorname{LIS}(w)$，并用钩–内容公式验证 $m = 3, d \le 5$ 时 Cauchy 恒等式维度计数 $\sum_{\lambda \vdash d, \ell \le m} s_\lambda(1^m)^2 = \binom{m^2+d-1}{d}$；(B) 用分差算子 $\partial_i$ 递归生成 $S_3$ 全部 $6$ 个 Schubert 多项式；(C) 显式构造完全图 $K_4$ 图形拟阵（$13$ 个非空真平坦、秩 $3$）的 Chow 环 $A^*(M(K_4))$，解出精确度矩阵 $\deg(x_F x_G)$ 并检验 $A^1$ 上双线性型 $Q$ 的特征值符号（恰为 $1$ 正 $7$ 负）及色多项式对数凹性。
 
@@ -461,7 +461,7 @@ print("K_4 HR eigenvalues (A^1):", np.round(eigs, 4))
 > [!NOTE] 不变量账本与跨章联系：代数组合
 > - **表示论与 Hopf 对偶**。Frobenius 特征映射把对称群特征标环与对称函数环 $\Lambda$ 等距同构（第 3、15 章），把 $\operatorname{Ind}$/$\operatorname{Res}$ 化为乘法/余乘法，把不可约表示张量积化为 Schur 函数乘积。
 > - **几何实现**。$H^*(\operatorname{Gr}(k,n), {\mathbb{Z}}) \cong \Lambda/I_{k,n}$ 将组合 LR 系数化为 Schubert 簇的交数（第 11 章）；旗流形 $\mathrm{Fl}(n)$ 上的分差算子直接接续第 15 章 Weyl 群与第 20 章 Hecke 代数及 Soergel 双模。
-> - **非几何 Kähler 包装**。拟阵 Chow 环的 Hodge–Riemann 关系（定理 19.12）在无任何光滑复流形承载的条件下，复制了卷五·第 18 章的紧 Kähler 流形 Hodge 指标定理，并与第 20 章 Soergel 双模 Hodge 理论共同构成“组合 Hodge 理论”双壁。
+> - **非几何 Kähler 包装**。拟阵 Chow 环的 Hodge–Riemann 关系（定理 19.12）在无任何光滑复流形承载的条件下，复制了卷五第 18 章的紧 Kähler 流形 Hodge 指标定理，并与第 20 章 Soergel 双模 Hodge 理论共同构成“组合 Hodge 理论”双壁。
 
 ## 本章习题
 
@@ -470,7 +470,7 @@ print("K_4 HR eigenvalues (A^1):", np.round(eigs, 4))
 2. **19.2** **[基础]**
     对分拆 $\lambda = (2, 1)$，显式写出 Jacobi–Trudi 行列式 $\det(h_{\lambda_i - i + j})_{1 \le i, j \le 2}$ 与对偶行列式 $\det(e_{\lambda'_i - i + j})_{1 \le i, j \le 2}$，将它们化为单项对称函数 $m_{(2,1)}, m_{(1,1,1)}$ 的线性组合，并与直接枚举 $\operatorname{SSYT}(2, 1)$ 所得结果及 Kostka 数 $K_{(2,1),\mu}$ 核对。
 3. **19.3** **[进阶]**
-    设矩阵 $A \in \mathrm{Mat}_{\infty \times \infty}^{\mathrm{fin}}({\mathbb{Z}}_{\ge 0})$ 经 RSK 双射映至 $(P, Q)$。(a) 利用 $A \mapsto (P, Q)$ 与 $A^\top \mapsto (Q, P)$ 的对称性（可结合 $n = 3$ 全部 $6$ 个排列显式验证），证明 $S_n$ 中对合（满足 $w^2 = \mathrm{id}$ 的排列）个数等于 $\sum_{\lambda \vdash n} f^\lambda$，其中 $f^\lambda = |\operatorname{SYT}(\lambda)|$；(b) 验证 $n = 4$ 的对合个数等于 $10$，并写出 $S_n$ 对合计数指数生成函数 $\exp(x + x^2/2)$（衔接卷九·第 1 章）与 Schur 求和 $\sum_\lambda s_\lambda(x) = \prod_i(1 - x_i)^{-1} \prod_{i < j}(1 - x_i x_j)^{-1}$ 的联系。
+    设矩阵 $A \in \mathrm{Mat}_{\infty \times \infty}^{\mathrm{fin}}({\mathbb{Z}}_{\ge 0})$ 经 RSK 双射映至 $(P, Q)$。(a) 利用 $A \mapsto (P, Q)$ 与 $A^\top \mapsto (Q, P)$ 的对称性（可结合 $n = 3$ 全部 $6$ 个排列显式验证），证明 $S_n$ 中对合（满足 $w^2 = \mathrm{id}$ 的排列）个数等于 $\sum_{\lambda \vdash n} f^\lambda$，其中 $f^\lambda = |\operatorname{SYT}(\lambda)|$；(b) 验证 $n = 4$ 的对合个数等于 $10$，并写出 $S_n$ 对合计数指数生成函数 $\exp(x + x^2/2)$（衔接卷九第 1 章）与 Schur 求和 $\sum_\lambda s_\lambda(x) = \prod_i(1 - x_i)^{-1} \prod_{i < j}(1 - x_i x_j)^{-1}$ 的联系。
 4. **19.4** **[进阶]**
     利用 Lascoux–Schützenberger 分差算子 $\partial_1, \partial_2$，从 $\mathfrak{S}_{321} = x_1^2 x_2$ 出发手工逐一计算 $S_3$ 全部 $6$ 个 Schubert 多项式，并验证：(a) $\partial_1 \partial_2 \partial_1(\mathfrak{S}_{321}) = \partial_2 \partial_1 \partial_2(\mathfrak{S}_{321}) = 1$；(b) 对每个 Grassmannian 置换（下降位置唯一），其 Schubert 多项式恰等于对应 Schur 多项式；(c) 在 $H^*(\mathrm{Fl}(3), {\mathbb{Z}}) = {\mathbb{Z}}[x_1, x_2, x_3]/(e_1, e_2, e_3)$ 中验证 $\mathfrak{S}_{213} \cdot \mathfrak{S}_{132} = \mathfrak{S}_{312} + \mathfrak{S}_{231}$。
 5. **19.5** **[挑战]**

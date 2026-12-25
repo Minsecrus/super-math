@@ -172,7 +172,7 @@ $$
 > $$
 
 > **注 16.6（Hilbert 第 19 问题的解决与跨卷输出）**：
-  De Giorgi–Nash–Moser 定理解决了 **Hilbert 第 19 问题**（一致凸光滑变分泛函 $\int_\Omega F(\nabla u)\,\mathrm{d} x$ 的极小元是否必为光滑或解析函数）：对 Euler–Lagrange 方程 $\nabla\cdot(\nabla F(\nabla u)) = 0$ 作方向求导，可知 $w = \partial_k u$ 满足散度型线性方程 $-\nabla\cdot\bigl(D^2 F(\nabla u)\nabla w\bigr) = 0$。此时系数 $A_{ij} = \partial_{p_i p_j}F(\nabla u)$ 起初仅属 $L^\infty$；De Giorgi–Nash–Moser 定理将 $w = \partial_k u$ 提升至 $C^{0,\alpha}$，从而使 $A_{ij} \in C^{0,\alpha}$，随后由散度型 Schauder 估计得 $w \in C^{1,\alpha}$（即 $u \in C^{2,\alpha}$），进而经由 Schauder 自举提升至 $C^\infty$。此外，本章椭圆正则性与 Fredholm 理论直接输出至**卷五·第 17 章 Hodge 调和分解**以及**卷十·第 9 章有限元方法**。
+  De Giorgi–Nash–Moser 定理解决了 **Hilbert 第 19 问题**（一致凸光滑变分泛函 $\int_\Omega F(\nabla u)\,\mathrm{d} x$ 的极小元是否必为光滑或解析函数）：对 Euler–Lagrange 方程 $\nabla\cdot(\nabla F(\nabla u)) = 0$ 作方向求导，可知 $w = \partial_k u$ 满足散度型线性方程 $-\nabla\cdot\bigl(D^2 F(\nabla u)\nabla w\bigr) = 0$。此时系数 $A_{ij} = \partial_{p_i p_j}F(\nabla u)$ 起初仅属 $L^\infty$；De Giorgi–Nash–Moser 定理将 $w = \partial_k u$ 提升至 $C^{0,\alpha}$，从而使 $A_{ij} \in C^{0,\alpha}$，随后由散度型 Schauder 估计得 $w \in C^{1,\alpha}$（即 $u \in C^{2,\alpha}$），进而经由 Schauder 自举提升至 $C^\infty$。此外，本章椭圆正则性与 Fredholm 理论直接输出至**卷五第 17 章 Hodge 调和分解**以及**卷十第 9 章有限元方法**。
 
 ### 16.1.3 椭圆极值原理、Hopf 边界点引理与 Harnack 不等式
 
@@ -409,7 +409,7 @@ u(x, t) = (K_t * g)(x) = \int_{\mathbb{R}^n} K_t(x - y)\,g(y)\,\mathrm{d} y, \qq
   K_t(x) \coloneqq \frac{1}{(4\pi t)^{n/2}}\,e^{-\frac{|x|^2}{4t}}. \tag{16.7}
 $$
 
-热核 $K_t$ 同时满足总质量守恒 $\int_{\mathbb{R}^n} K_t(x)\,\mathrm{d} x = 1$、严格正性 $K_t > 0$ 与卷积半群律 $K_s * K_t = K_{s+t}$（对应卷七·第 1、3 章独立高斯增量方差可加性），由此直接看出热扩散的两项基本特征：
+热核 $K_t$ 同时满足总质量守恒 $\int_{\mathbb{R}^n} K_t(x)\,\mathrm{d} x = 1$、严格正性 $K_t > 0$ 与卷积半群律 $K_s * K_t = K_{s+t}$（对应卷七第 1、3 章独立高斯增量方差可加性），由此直接看出热扩散的两项基本特征：
 
 1. **瞬时无穷次光滑效应**：因为对任何固定 $t > 0$ 都有 $K_t \in \mathcal{S}(\mathbb{R}^n)$，纵使初值 $g \in L^1(\mathbb{R}^n)$ 处处不连续，卷积 $u(\cdot, t) = K_t * g$ 在任意微小正时刻 $t > 0$ 即属于 $C^\infty(\mathbb{R}^n)$（且为实解析函数）。
 2. **无限传播速度**：若 $g \ge 0$ 紧支且非恒零，因 $K_t(x - y) > 0$ 遍及全空间，对任意 $t > 0$ 无论多远均有 $u(x, t) > 0$，即扰动以无限速度传播至全空间。
@@ -421,7 +421,7 @@ $$
 > \|u_k(\cdot, 0)\|_\infty = e^{4\pi^2 k^2 T}\,\|u_k(\cdot, T)\|_\infty.
 > $$
 >
->   即使 $T = 10^{-3}$、$k = 20$，截断误差也会被放大 $e^{1.6\pi^2} \approx 7.2 \times 10^6$ 倍；当 $k \to \infty$ 时连续依赖性完全丧失——这也是逆问题与图像去模糊需要 Tikhonov 正则化（卷十·第 9 章）的根本原因。
+>   即使 $T = 10^{-3}$、$k = 20$，截断误差也会被放大 $e^{1.6\pi^2} \approx 7.2 \times 10^6$ 倍；当 $k \to \infty$ 时连续依赖性完全丧失——这也是逆问题与图像去模糊需要 Tikhonov 正则化（卷十第 9 章）的根本原因。
 
 ### 16.3.2 抛物极值原理
 
@@ -518,15 +518,15 @@ $$
 
   由 $\lambda R(\lambda, A)x - x = R(\lambda, A)Ax \to 0$（对 $x \in D(A)$）与一致有界性，得强收敛 $\lambda R(\lambda, A) \to I$，进而对一切 $x \in D(A)$ 有 $A_\lambda x = \lambda R(\lambda, A)Ax \to Ax$。因为 $A_\lambda, A_\mu$ 彼此可交换，中值不等式给出 $\|T_\lambda(t)x - T_\mu(t)x\| \le t\|A_\lambda x - A_\mu x\| \to 0$，从而对稠密子集 $D(A)$（并由一致压缩性延拓至全空间 $X$），极限 $T(t)x \coloneqq \lim_{\lambda\to+\infty} T_\lambda(t)x$ 在紧时间区间上一致存在，构成以 $A$ 为生成元的压缩 $C_0$-半群。 $\blacksquare$
 
-在实操中，**Lumer–Phillips 定理**把 Hille–Yosida 化为更易用能量估计检验的**极大耗散（$m$-dissipative）判准**：闭稠定算子 $A$ 生成压缩 $C_0$-半群，当且仅当 $\lambda\|x\| \le \|(\lambda I - A)x\|$（$\forall \lambda > 0, x \in D(A)$）且对某一个 $\lambda_0 > 0$ 有 $\operatorname{im}(\lambda_0 I - A) = X$（例如 $L^2(\mathbb{R}^n)$ 上 $A = \Delta,\; D(A) = H^2(\mathbb{R}^n)$ 分部积分立得 $\|(\lambda I - \Delta)u\|_2^2 = \lambda^2\|u\|_2^2 + 2\lambda\|\nabla u\|_2^2 + \|\Delta u\|_2^2 \ge \lambda^2\|u\|_2^2$）。注意对比：热方程只生成不可逆的压缩半群 $e^{t\Delta}$，而波方程与 Schrödinger 方程通过第 12 章 Stone 定理生成时间双向可逆的 $C_0$-酉群。Hille–Yosida 理论将在**卷七·第 1 章**直接应用于 Feller–Markov 概率转移半群的构造（借极值原理自动保证 $C_0(E)$ 上的压缩性），并在**卷五·第 19 章**经由热核超迹 $\operatorname{str}(e^{-t D^2})$ 通往 Atiyah–Singer 指标定理。
+在实操中，**Lumer–Phillips 定理**把 Hille–Yosida 化为更易用能量估计检验的**极大耗散（$m$-dissipative）判准**：闭稠定算子 $A$ 生成压缩 $C_0$-半群，当且仅当 $\lambda\|x\| \le \|(\lambda I - A)x\|$（$\forall \lambda > 0, x \in D(A)$）且对某一个 $\lambda_0 > 0$ 有 $\operatorname{im}(\lambda_0 I - A) = X$（例如 $L^2(\mathbb{R}^n)$ 上 $A = \Delta,\; D(A) = H^2(\mathbb{R}^n)$ 分部积分立得 $\|(\lambda I - \Delta)u\|_2^2 = \lambda^2\|u\|_2^2 + 2\lambda\|\nabla u\|_2^2 + \|\Delta u\|_2^2 \ge \lambda^2\|u\|_2^2$）。注意对比：热方程只生成不可逆的压缩半群 $e^{t\Delta}$，而波方程与 Schrödinger 方程通过第 12 章 Stone 定理生成时间双向可逆的 $C_0$-酉群。Hille–Yosida 理论将在**卷七第 1 章**直接应用于 Feller–Markov 概率转移半群的构造（借极值原理自动保证 $C_0(E)$ 上的压缩性），并在**卷五第 19 章**经由热核超迹 $\operatorname{str}(e^{-t D^2})$ 通往 Atiyah–Singer 指标定理。
 
-## 16.4 数值镜像：热核平滑、波动依赖域与间断系数椭圆解
+## 16.4 数值实验：热核平滑、波动依赖域与间断系数椭圆解
 
 下面脚本以纯 NumPy/SciPy（在实际高维 PDE 求解或逆问题自动微分中，可平滑迁移至 JAX/GPU 加速）并行复现三大线性范式的核心特征：(1) 周期热方程 FFT 精确演化抹平方波奇性，量化对比高频模式 $e^{-4\pi^2 k^2 t}$ 衰减与逆时间指数放大；(2) 一维波动方程检验精确特征光锥（CFL $\nu = 1.0$ vs $\nu = 0.5$）有限传播速度；(3) 间断扩散系数 $a(x) \in \{1, 4\}$ 椭圆方程 $-(a u')' = 1$ 的 $P_1$ 有限元弱解在界面处导数精确跳跃 $4$ 倍却保持连续。
 
 ——
 
-#### 数值与代码镜像：Python / NumPy / SciPy：三大线性 PDE 范式核心数值对照
+#### Python / NumPy / SciPy：三大线性 PDE 范式核心数值对照
 
 ```python
 import numpy as np
@@ -625,7 +625,7 @@ if __name__ == "__main__":
 | 存在性核心方法 | Lax–Milgram + Fredholm | 能量守恒 + $C_0$-酉群 | 热核 + Hille–Yosida 半群 |
 | 内部正则性 | 提升（$H^2$ / $C^{2,\alpha}$ / $C^\alpha$） | 不提升（奇性沿光锥传播） | 瞬时 $C^\infty$ 强平滑 |
 | 传播与可逆性 | 全局即时响应（稳态） | 有限速度 $c$、时间可逆 | 无限速度、逆时间病态 |
-| 跨卷接口 | 卷五·第 17 章 / 卷十·第 9 章 | 第 17–18、20–21 章 / 卷十·第 8 章 | 卷七·第 1、3 章 / 卷五·第 19 章 |
+| 跨卷接口 | 卷五第 17 章 / 卷十第 9 章 | 第 17–18、20–21 章 / 卷十第 8 章 | 卷七第 1、3 章 / 卷五第 19 章 |
 
 ## 本章习题
 

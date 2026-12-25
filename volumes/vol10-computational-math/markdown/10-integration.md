@@ -534,7 +534,7 @@ $$
 | GP / PCE | 代理快速求值 | 闭式后验不确定度与 Sobol 敏感度；高维需降维 |
 | PF vs EnKF | PF 非高斯，EnKF 高维 | PF 理论精确但高维退化；EnKF 抗高维但高斯仿射近似 |
 
-## 10.4 数值镜像：高维积分方差缩减/QMC/MLMC 与 Lorenz-63 数据同化
+## 10.4 数值实验：高维积分方差缩减/QMC/MLMC 与 Lorenz-63 数据同化
 
 本节用纯 Python（NumPy / SciPy，固定随机种子）完成三合一数值实证：
 

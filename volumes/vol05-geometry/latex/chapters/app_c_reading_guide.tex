@@ -4,7 +4,7 @@
 \chapter{原著蓝本定位与跨卷接口溯源表}
 \label{app:c}
 
-本卷遵循“以原典为本、正文纯粹、溯源集中”的编纂原则：正文各章只保留经过统一记号与重新组织的数学内容，所依据的原著全部集中在本附录。全卷六编 22 章综合参考了以下\textbf{二十五部开放获取（Open Access）的微分几何、代数拓扑、辛几何、复几何、非交换几何与计算拓扑原著和讲义}；第二节逐章列出主要依据的原著章节、代码镜像与反例要点，以及与第一至三卷和第十卷的理论接口，便于读者查阅原文。表中未注明出处的少数内容（如 Frobenius 可积性定理、Jones 多项式的状态和、格点规范场与格点 Chern 数、测地距离的热方法）属于相关领域的标准材料，由本卷依统一记号整理。
+本卷遵循“以原典为本、正文纯粹、溯源集中”的编纂原则：正文各章只保留经过统一记号与重新组织的数学内容，所依据的原著全部集中在本附录。全卷六编 22 章综合参考了以下\textbf{二十五部开放获取（Open Access）的微分几何、代数拓扑、辛几何、复几何、非交换几何与计算拓扑原著和讲义}；第二节逐章列出主要依据的原著章节、代码与反例要点，以及与第一至三卷和第十卷的理论接口，便于读者查阅原文。表中未注明出处的少数内容（如 Frobenius 可积性定理、Jones 多项式的状态和、格点规范场与格点 Chern 数、测地距离的热方法）属于相关领域的标准材料，由本卷依统一记号整理。
 
 % ============================================================================
 \section{本卷直接综合的二十五部开放获取原典清单}
@@ -90,16 +90,16 @@
   \caption{第一、二编（第 1--8 章）原著溯源与跨卷接口矩阵}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
-    本卷章节 & 主要数学原著定位 & 代码镜像与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
+    本卷章节 & 主要数学原著定位 & 代码与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
     \midrule
-    第 1 章 光滑流形、切丛与横截性 & Nicolaescu GM Ch.~1--2；Hitchin DM（流形、切向量、映射度、附录 Sard 定理） & Python：$S^2$ 球极投影图卡转移与映射度的双路径计算；带双原点直线、单射浸入而非嵌入 & 调用卷三·第 3 章反函数定理；输出至本卷第 3 章流形积分与 Brouwer 不动点定理、第 16 章 Euler 类 \\
-    第 2 章 向量场流、Lie 导数与 Frobenius 可积性 & Nicolaescu GM §3.1--3.2；Hitchin DM（向量场、单参数群、Lie 括号） & Python：非完整分布的 Lie 括号与 RK4 闭合环路漂移；$\dot x = x^2$ 有限时间爆破 & 调用卷四·第 13 章 Lie 代数；输出至本卷第 8 章接触结构与第 15 章曲率的可积性解释 \\
-    第 3 章 外微分形式、Stokes 定理与 de Rham 上同调 & Hitchin DM（微分形式、积分、Stokes、顶次 de Rham）；Nicolaescu GM §3.4、§7.1；Carroll GR Ch.~1 & Python：穿孔平面绕数积分、$\R^3$ 中 Stokes 定理数值检验；$\R^2 \setminus \{0\}$ 上闭而不恰当的形式 & 调用卷一·第 8 章余端与卷四·第 1 章外代数；输出至本卷第 10、17、20 章 \\
-    第 4 章 仿射联络、Levi-Civita 联络与 Cartan 活动标架 & Ziller RG；Nicolaescu GM §3.3、§4.1；Carroll GR Ch.~3；Hitchin DM（度规张量、测地流） & Python：球面与环面测地 ODE、球面八分体三角形的完整角亏；Christoffel 符号非张量 & 调用卷三·第 14 章线性 ODE；输出至卷十·第 13 章 Riemann 流形优化与卷七·第 5 章信息几何 \\
+    第 1 章 光滑流形、切丛与横截性 & Nicolaescu GM Ch.~1--2；Hitchin DM（流形、切向量、映射度、附录 Sard 定理） & Python：$S^2$ 球极投影图卡转移与映射度的双路径计算；带双原点直线、单射浸入而非嵌入 & 调用卷三第 3 章反函数定理；输出至本卷第 3 章流形积分与 Brouwer 不动点定理、第 16 章 Euler 类 \\
+    第 2 章 向量场流、Lie 导数与 Frobenius 可积性 & Nicolaescu GM §3.1--3.2；Hitchin DM（向量场、单参数群、Lie 括号） & Python：非完整分布的 Lie 括号与 RK4 闭合环路漂移；$\dot x = x^2$ 有限时间爆破 & 调用卷四第 13 章 Lie 代数；输出至本卷第 8 章接触结构与第 15 章曲率的可积性解释 \\
+    第 3 章 外微分形式、Stokes 定理与 de Rham 上同调 & Hitchin DM（微分形式、积分、Stokes、顶次 de Rham）；Nicolaescu GM §3.4、§7.1；Carroll GR Ch.~1 & Python：穿孔平面绕数积分、$\R^3$ 中 Stokes 定理数值检验；$\R^2 \setminus \{0\}$ 上闭而不恰当的形式 & 调用卷一第 8 章余端与卷四第 1 章外代数；输出至本卷第 10、17、20 章 \\
+    第 4 章 仿射联络、Levi-Civita 联络与 Cartan 活动标架 & Ziller RG；Nicolaescu GM §3.3、§4.1；Carroll GR Ch.~3；Hitchin DM（度规张量、测地流） & Python：球面与环面测地 ODE、球面八分体三角形的完整角亏；Christoffel 符号非张量 & 调用卷三第 14 章线性 ODE；输出至卷十第 13 章 Riemann 流形优化与卷七第 5 章信息几何 \\
     第 5 章 曲率张量、变分公式、极小曲面与比较定理 & Ziller RG；Nicolaescu GM §4.2、Ch.~5；Topping RF Ch.~2 & Python：常曲率 Jacobi 场、悬链面曲率、三维测地球体积比；割点与共轭点的区别 & 输出至本卷第 7 章综合曲率与第 19 章正标量曲率障碍 \\
-    第 6 章 几何流与伪 Riemann 时空导引 & Topping RF Ch.~1--2、5--6、8；Carroll GR Ch.~3--4、7 & Python：三角网格离散共形 Ricci 流、Schwarzschild 光线追踪；Lorentz 几何中 Hopf--Rinow 失效 & 对照卷三·第 16 章抛物方程；输出至本卷第 13 章几何化 \\
-    第 7 章 度量几何、Gromov--Hausdorff 收敛与综合曲率 & AKP Part I--II；Lott--Villani §1--5、§7；Topping RF Ch.~7 & Python：扁平环面塌缩、对应关系失真优化、树与圆周的 $\CAT(0)$ 检验；局部 $\CAT(0)$ 而非整体 $\CAT(0)$ & 输出至卷十·第 16 章最优传输与 Wasserstein 几何 \\
-    第 8 章 辛流形、Poisson 几何、接触几何与现代辛拓扑 & Cannas LSG（Moser--Darboux、Ch.~10--11、18、21--24）；Cannas SG（拉格朗日子流形、辛地理） & Python：刚体 Lie--Poisson 辛叶守恒、St\"ormer--Verlet 辛性与非挤压检验；保体积不等于保辛 & 调用卷四·第 1 章辛线性代数与卷三·第 14 章 Hamilton 系统；输出至卷十·第 7 章辛积分器 \\
+    第 6 章 几何流与伪 Riemann 时空导引 & Topping RF Ch.~1--2、5--6、8；Carroll GR Ch.~3--4、7 & Python：三角网格离散共形 Ricci 流、Schwarzschild 光线追踪；Lorentz 几何中 Hopf--Rinow 失效 & 对照卷三第 16 章抛物方程；输出至本卷第 13 章几何化 \\
+    第 7 章 度量几何、Gromov--Hausdorff 收敛与综合曲率 & AKP Part I--II；Lott--Villani §1--5、§7；Topping RF Ch.~7 & Python：扁平环面塌缩、对应关系失真优化、树与圆周的 $\CAT(0)$ 检验；局部 $\CAT(0)$ 而非整体 $\CAT(0)$ & 输出至卷十第 16 章最优传输与 Wasserstein 几何 \\
+    第 8 章 辛流形、Poisson 几何、接触几何与现代辛拓扑 & Cannas LSG（Moser--Darboux、Ch.~10--11、18、21--24）；Cannas SG（拉格朗日子流形、辛地理） & Python：刚体 Lie--Poisson 辛叶守恒、St\"ormer--Verlet 辛性与非挤压检验；保体积不等于保辛 & 调用卷四第 1 章辛线性代数与卷三第 14 章 Hamilton 系统；输出至卷十第 7 章辛积分器 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -110,13 +110,13 @@
   \caption{第三编（第 9--13 章）原著溯源与跨卷接口矩阵}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
-    本卷章节 & 主要数学原著定位 & 代码镜像与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
+    本卷章节 & 主要数学原著定位 & 代码与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
     \midrule
-    第 9 章 基本群、覆叠空间与 Seifert--van Kampen 定理 & Hatcher AT Ch.~0--1；May Concise Ch.~1--4；Nicolaescu GM Ch.~6 & Python：有限覆叠图的 Schreier 自由基、多边形粘合字识别闭曲面；夏威夷耳环无万有覆叠 & 调用卷一·第 3、4、7 章（函子性、可表性、余单子）与卷四·第 2 章自由群、卷四·第 7 章 Galois 对应 \\
-    第 10 章 同调、上同调环与 Poincar\'e 对偶 & Hatcher AT Ch.~2--3（§2.C、§3.B）；May Concise Ch.~12--21；Nicolaescu GM §7.2--7.3 & Python：单纯边界矩阵、实系数与模 $2$ Betti 数、环面杯积；万有系数分裂的非自然性 & 调用卷一·第 10 章阿贝尔范畴与卷四·第 5 章 Ext/Tor；输出至本卷第 16--17 章 \\
-    第 11 章 高阶同伦群、纤维化、谱序列与有理同伦论 & Hatcher AT Ch.~4（§4.B、§4.D）；Hatcher SSAT Ch.~1；May Concise Ch.~6--11、22；Hess RHT & Python：Hopf 纤维环绕积分、球面极小模型的自动校验；同调等价而非同伦等价 & 调用卷一·第 17 章模型范畴与卷四·第 16 章 DGA \\
-    第 12 章 广义上同调、Steenrod 运算、$K$-理论与配边理论 & Hatcher AT §4.E--4.F、§4.L；Hatcher SSAT Ch.~2；Hatcher VBKT §2.1--2.3；May Concise Ch.~24--25；Freed Bordism Lect.~1--5、9--10 & Python：Steenrod 平方 Adem 关系检验、$K$-理论 Adams 运算；Milnor 怪球、低维配边障碍 & 调用卷一·第 18 章高阶范畴；输出至本卷第 16、19 章 \\
-    第 13 章 低维拓扑：双曲几何、纽结不变量与三/四维流形 & Martelli GT Part 1--3；Hom HF & Python：PD 码 Kauffman 状态和、Poincar\'e 圆盘测地线与等距验证；怪异 $\R^4$ 等低维直觉陷阱 & 调用卷一·第 12 章辫幺半范畴与卷四·第 15 章量子群 \\
+    第 9 章 基本群、覆叠空间与 Seifert--van Kampen 定理 & Hatcher AT Ch.~0--1；May Concise Ch.~1--4；Nicolaescu GM Ch.~6 & Python：有限覆叠图的 Schreier 自由基、多边形粘合字识别闭曲面；夏威夷耳环无万有覆叠 & 调用卷一第 3、4、7 章（函子性、可表性、余单子）与卷四第 2 章自由群、卷四第 7 章 Galois 对应 \\
+    第 10 章 同调、上同调环与 Poincar\'e 对偶 & Hatcher AT Ch.~2--3（§2.C、§3.B）；May Concise Ch.~12--21；Nicolaescu GM §7.2--7.3 & Python：单纯边界矩阵、实系数与模 $2$ Betti 数、环面杯积；万有系数分裂的非自然性 & 调用卷一第 10 章阿贝尔范畴与卷四第 5 章 Ext/Tor；输出至本卷第 16--17 章 \\
+    第 11 章 高阶同伦群、纤维化、谱序列与有理同伦论 & Hatcher AT Ch.~4（§4.B、§4.D）；Hatcher SSAT Ch.~1；May Concise Ch.~6--11、22；Hess RHT & Python：Hopf 纤维环绕积分、球面极小模型的自动校验；同调等价而非同伦等价 & 调用卷一第 17 章模型范畴与卷四第 16 章 DGA \\
+    第 12 章 广义上同调、Steenrod 运算、$K$-理论与配边理论 & Hatcher AT §4.E--4.F、§4.L；Hatcher SSAT Ch.~2；Hatcher VBKT §2.1--2.3；May Concise Ch.~24--25；Freed Bordism Lect.~1--5、9--10 & Python：Steenrod 平方 Adem 关系检验、$K$-理论 Adams 运算；Milnor 怪球、低维配边障碍 & 调用卷一第 18 章高阶范畴；输出至本卷第 16、19 章 \\
+    第 13 章 低维拓扑：双曲几何、纽结不变量与三/四维流形 & Martelli GT Part 1--3；Hom HF & Python：PD 码 Kauffman 状态和、Poincar\'e 圆盘测地线与等距验证；怪异 $\R^4$ 等低维直觉陷阱 & 调用卷一第 12 章辫幺半范畴与卷四第 15 章量子群 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -127,15 +127,15 @@
   \caption{第四、五编（第 14--20 章）原著溯源与跨卷接口矩阵}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
-    本卷章节 & 主要数学原著定位 & 代码镜像与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
+    本卷章节 & 主要数学原著定位 & 代码与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
     \midrule
-    第 14 章 向量丛、主 $G$-丛与分类空间 & Hatcher VBKT §1.1--1.2；May Concise Ch.~23；Freed Bordism Lect.~6；Nicolaescu GM Ch.~2 & Python：过渡函数、截面零点扫描、$\RP^2$ 三重交叠上循环；Möbius 丛与稳定平凡化 & 调用卷一·第 16 章 Grothendieck 纤维化 \\
+    第 14 章 向量丛、主 $G$-丛与分类空间 & Hatcher VBKT §1.1--1.2；May Concise Ch.~23；Freed Bordism Lect.~6；Nicolaescu GM Ch.~2 & Python：过渡函数、截面零点扫描、$\RP^2$ 三重交叠上循环；Möbius 丛与稳定平凡化 & 调用卷一第 16 章 Grothendieck 纤维化 \\
     第 15 章 主丛联络、曲率与 Yang--Mills 规范理论 & Figueroa Spin（主丛联络、完整群）；Nicolaescu GM §3.3；Carroll GR Ch.~3（纤维丛与规范变换）；Cannas LSG Ch.~25 & Python：$\SU(2)$ 格点链变量、Wilson 圈规范不变性与连续曲率极限；平坦不等于平凡 & 输出至本卷第 16 章 Chern--Weil 理论与第 13 章四维流形不变量 \\
-    第 16 章 示性类、Spin 旋量丛与 Dirac 算子 & Nicolaescu GM Ch.~8、12；Hatcher VBKT Ch.~3；Freed Bordism Lect.~7--8；Figueroa Spin（Clifford 代数、Pin 与 Spin、Spin 流形） & Python：两带格点模型的 Fukui--Hatsugai--Suzuki 离散 Chern 数；Chern--Weil 看不见挠类与 $\Z/2$ 类 & 调用卷四·第 1 章 Clifford 代数；输出至本卷第 19 章 \\
-    第 17 章 Hodge 理论与 Morse 理论 & Nicolaescu Morse Ch.~1--2、4；Nicolaescu GM Ch.~10；Demailly CADG Ch.~VI；Moroianu KG Part 3；Crane DDG Ch.~8 & Python：Morse 临界点搜寻、子水平集拓扑变迁、$S^1$ 离散 Hodge 分解；非紧与不可定向时 Hodge 理论失效 & 调用卷三·第 16 章椭圆正则性；输出至本卷第 19--20 章 \\
-    第 18 章 复流形、K\"ahler 几何与 Calabi--Yau 流形 & Moroianu KG Part 1--6；Demailly CADG Ch.~I、V--VII；Cannas LSG Ch.~12--15；Figueroa Spin（平行旋量） & Python：Fubini--Study 势、K\"ahler 闭性、Ricci 常数与第一 Chern 类数值验证；Hopf 曲面非 K\"ahler & 调用卷三·第 8 章多复变与卷四·第 13 章 $\fsl_2$ 表示 \\
-    第 19 章 Atiyah--Singer 指标定理 & Nicolaescu GM Ch.~9--12；Freed Bordism Lect.~11--12；Moroianu KG Part 5 & Python：连续与离散 Gauss--Bonnet、圆周分次热核超迹；自伴与奇数维情形的零指标 & 调用卷三·第 12 章 Fredholm 理论与卷三·第 16 章热核、卷一·第 13 章超范畴、卷四·第 12 章层上同调 \\
-    第 20 章 离散微分几何、计算几何与拓扑数据分析 & Crane DDG Ch.~2、4--6；Dey--Wang CTDA Ch.~1--4 & Python：Delaunay 余切谱与 Bessel 零点对比、自包含 $\mathbb{F}_2$ 持续同调与瓶颈距离；钝角网格的负余切权 & 调用卷四·第 4 章箭图表示（持续模的条形码分解） \\
+    第 16 章 示性类、Spin 旋量丛与 Dirac 算子 & Nicolaescu GM Ch.~8、12；Hatcher VBKT Ch.~3；Freed Bordism Lect.~7--8；Figueroa Spin（Clifford 代数、Pin 与 Spin、Spin 流形） & Python：两带格点模型的 Fukui--Hatsugai--Suzuki 离散 Chern 数；Chern--Weil 看不见挠类与 $\Z/2$ 类 & 调用卷四第 1 章 Clifford 代数；输出至本卷第 19 章 \\
+    第 17 章 Hodge 理论与 Morse 理论 & Nicolaescu Morse Ch.~1--2、4；Nicolaescu GM Ch.~10；Demailly CADG Ch.~VI；Moroianu KG Part 3；Crane DDG Ch.~8 & Python：Morse 临界点搜寻、子水平集拓扑变迁、$S^1$ 离散 Hodge 分解；非紧与不可定向时 Hodge 理论失效 & 调用卷三第 16 章椭圆正则性；输出至本卷第 19--20 章 \\
+    第 18 章 复流形、K\"ahler 几何与 Calabi--Yau 流形 & Moroianu KG Part 1--6；Demailly CADG Ch.~I、V--VII；Cannas LSG Ch.~12--15；Figueroa Spin（平行旋量） & Python：Fubini--Study 势、K\"ahler 闭性、Ricci 常数与第一 Chern 类数值验证；Hopf 曲面非 K\"ahler & 调用卷三第 8 章多复变与卷四第 13 章 $\fsl_2$ 表示 \\
+    第 19 章 Atiyah--Singer 指标定理 & Nicolaescu GM Ch.~9--12；Freed Bordism Lect.~11--12；Moroianu KG Part 5 & Python：连续与离散 Gauss--Bonnet、圆周分次热核超迹；自伴与奇数维情形的零指标 & 调用卷三第 12 章 Fredholm 理论与卷三第 16 章热核、卷一第 13 章超范畴、卷四第 12 章层上同调 \\
+    第 20 章 离散微分几何、计算几何与拓扑数据分析 & Crane DDG Ch.~2、4--6；Dey--Wang CTDA Ch.~1--4 & Python：Delaunay 余切谱与 Bessel 零点对比、自包含 $\mathbb{F}_2$ 持续同调与瓶颈距离；钝角网格的负余切权 & 调用卷四第 4 章箭图表示（持续模的条形码分解） \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -146,10 +146,10 @@
   \caption{第六编（第 21--22 章）原著溯源与跨卷接口矩阵}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
-    本卷章节 & 主要数学原著定位 & 代码镜像与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
+    本卷章节 & 主要数学原著定位 & 代码与反例要点 & 跨卷接口（向上调用 / 向下输出） \\
     \midrule
-    第 21 章 现代辛拓扑深入：Floer 同调与 Fukaya $A_\infty$-范畴 & Auroux Fukaya §1--4；Hamiltonian Floer、PSS 同构与 Arnold 猜想按标准文献整理 & Python/NumPy：二维环面 $\T^2$ 仿射 Lagrangian 直线全纯三角形面积、$\mu^2$ 张量与 $\theta$-函数比对、结合律验证（误差 $\le 2\times 10^{-15}$）；$\CP^1$ 赤道 vs 纬圆障碍反例 & 承接本卷第 8、16--19 章、卷一·第 14、17 章与卷四·第 16、20 章；衔接卷八·第 19 章同调镜像对称 \\
-    第 22 章 Connes 非交换几何：谱三元组、循环上同调与 Baum--Connes & Connes NCG；Powers--Rieffel 投射、能隙标号定理与 Harper TKNN 不变量按标准文献整理 & Python/NumPy：两点空间 Connes 距离、Powers--Rieffel 投射幂等性/离散 Chern 数收敛与 Harper 算子 $q d_r + p c_r = r$ 验证；商拓扑坍缩与零次指标非局部反例 & 承接本卷第 16、19 章 Dirac/指标、卷三·第 13 章 $C^*$-代数与卷四·第 6 章循环同调 \\
+    第 21 章 现代辛拓扑深入：Floer 同调与 Fukaya $A_\infty$-范畴 & Auroux Fukaya §1--4；Hamiltonian Floer、PSS 同构与 Arnold 猜想按标准文献整理 & Python/NumPy：二维环面 $\T^2$ 仿射 Lagrangian 直线全纯三角形面积、$\mu^2$ 张量与 $\theta$-函数比对、结合律验证（误差 $\le 2\times 10^{-15}$）；$\CP^1$ 赤道 vs 纬圆障碍反例 & 承接本卷第 8、16--19 章、卷一第 14、17 章与卷四第 16、20 章；衔接卷八第 19 章同调镜像对称 \\
+    第 22 章 Connes 非交换几何：谱三元组、循环上同调与 Baum--Connes & Connes NCG；Powers--Rieffel 投射、能隙标号定理与 Harper TKNN 不变量按标准文献整理 & Python/NumPy：两点空间 Connes 距离、Powers--Rieffel 投射幂等性/离散 Chern 数收敛与 Harper 算子 $q d_r + p c_r = r$ 验证；商拓扑坍缩与零次指标非局部反例 & 承接本卷第 16、19 章 Dirac/指标、卷三第 13 章 $C^*$-代数与卷四第 6 章循环同调 \\
     \bottomrule
   \end{tabularx}
 \end{table}

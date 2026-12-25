@@ -319,7 +319,7 @@ def render_solutions_frontmatter_tex(single_column: bool) -> str:
 \hypersetup{{
   pdftitle={{超级数学·习题全解合订本}},
   pdfauthor={{汇集诸家原著综合编订}},
-  pdfsubject={{超级数学, 习题全解, 完整证明, 代码镜像}}
+  pdfsubject={{超级数学, 习题全解, 完整证明, 代码实现}}
 }}
 
 \begin{{document}}

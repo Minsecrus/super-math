@@ -3,8 +3,8 @@
 > [!TIP] 路径粗糙度与现代随机分析框架
 > 经典牛顿–莱布尼茨微积分建立在光滑曲线之上：一阶增量为 $O(\Delta t)$，二阶增量为 $O(\Delta t^2)$，沿加密分划求和后二阶项趋于零。然而在分子热运动、金融噪声与量子场论的随机模型中，**布朗运动**的典型涨落服从扩散标度 $\Delta B_t \sim \sqrt{\Delta t}$：其轨道几乎必然连续却处处不可微，全变差无穷而**二次变差严格等于时间** $[B]_t = t$。这一几何特征深刻改变了微积分的基本法则：
 >
-> - **It\^o 随机微积分与 PDE 对偶**：$(\mathrm{d} B_t)^2 = \mathrm{d} t$ 导致含二阶导数修正的 **It\^o 公式**，借 **Feynman–Kac 公式**与 **Kolmogorov/Fokker–Planck 方程**将随机微分方程与卷三·第 16 章抛物 PDE 紧密联系起来；
-> - **随机滤波与最优控制**：借 **Girsanov 测度变换**建立非线性贝叶斯滤波的 **Kallianpur–Striebel 公式**与线性高斯的 **Kalman–Bucy 滤波**，并通过动态规划将随机最优控制化归为基于卷三·第 17 章粘性解框架的二阶非线性 **HJB 方程**；
+> - **It\^o 随机微积分与 PDE 对偶**：$(\mathrm{d} B_t)^2 = \mathrm{d} t$ 导致含二阶导数修正的 **It\^o 公式**，借 **Feynman–Kac 公式**与 **Kolmogorov/Fokker–Planck 方程**将随机微分方程与卷三第 16 章抛物 PDE 紧密联系起来；
+> - **随机滤波与最优控制**：借 **Girsanov 测度变换**建立非线性贝叶斯滤波的 **Kallianpur–Striebel 公式**与线性高斯的 **Kalman–Bucy 滤波**，并通过动态规划将随机最优控制化归为基于卷三第 17 章粘性解框架的二阶非线性 **HJB 方程**；
 > - **超越半鞅框架**：对不满足半鞅结构的粗糙信号与时空白噪声，**Lyons 粗糙路径与 Signature** 及 **Hairer 正则性结构**借迭代面积与重整化反项重建了确定性连续解映射。
 
 ## 3.1 布朗运动构造、正则性与二次变差
@@ -42,7 +42,7 @@ $$
 S_{n,k}(t) \coloneqq \int_0^t h_{n,k}(s)\,\mathrm{d} s, \qquad t \in [0, 1].
 $$
 
-  关键几何特征在于：固定 $n$ 时，同层帐篷 $\{S_{n,k}\}_{k=0}^{2^n-1}$ 支集互不相交，且每个帐篷峰值高度均为 $\max_t S_{n,k}(t) = 2^{-n/2 - 1}$。取独立同分布标准正态序列 $\{Z_0\} \cup \{Z_{n,k}\}$（可由卷三·第 4 章无穷乘积测度空间承载），定义第 $N$ 层部分和连续过程
+  关键几何特征在于：固定 $n$ 时，同层帐篷 $\{S_{n,k}\}_{k=0}^{2^n-1}$ 支集互不相交，且每个帐篷峰值高度均为 $\max_t S_{n,k}(t) = 2^{-n/2 - 1}$。取独立同分布标准正态序列 $\{Z_0\} \cup \{Z_{n,k}\}$（可由卷三第 4 章无穷乘积测度空间承载），定义第 $N$ 层部分和连续过程
 
 $$
 B^{(N)}(t) \coloneqq Z_0\,t + \sum_{n=0}^{N} \sum_{k=0}^{2^n - 1} Z_{n,k}\,S_{n,k}(t), \qquad t \in [0, 1].
@@ -62,7 +62,7 @@ $$
 
   因 $\sum_{n=1}^\infty \sqrt{n}\,2^{-n/2} < \infty$，级数在完备空间 $(C([0, 1]), \|\cdot\|_\infty)$ 中几乎必然一致收敛，故极限轨道 $B(t) \coloneqq \lim_{N\to\infty} B^{(N)}(t)$ 几乎必然连续且 $B(0) = 0$。
 
-  **第二步：Parseval 恒等式确定高斯协方差。** 对任意固定 $s, t \in [0, 1]$，级数同时在 $L^2(\Omega)$ 中收敛（各项正交且 $\sum_{n,k} S_{n,k}(t)^2 \le \sum_n 2^{-n} < \infty$）。由于 $S_{n,k}(t) = \langle \mathbf{1}_{[0,t]}, h_{n,k} \rangle_{L^2([0,1])}$ 且 Haar 基在 $L^2([0, 1])$ 完备，由卷三·第 12 章 Parseval 恒等式立得
+  **第二步：Parseval 恒等式确定高斯协方差。** 对任意固定 $s, t \in [0, 1]$，级数同时在 $L^2(\Omega)$ 中收敛（各项正交且 $\sum_{n,k} S_{n,k}(t)^2 \le \sum_n 2^{-n} < \infty$）。由于 $S_{n,k}(t) = \langle \mathbf{1}_{[0,t]}, h_{n,k} \rangle_{L^2([0,1])}$ 且 Haar 基在 $L^2([0, 1])$ 完备，由卷三第 12 章 Parseval 恒等式立得
 
 $$
 \begin{aligned}
@@ -75,7 +75,7 @@ $$
 
   高斯变量的 $L^2$ 极限仍联合高斯，故 $B$ 为均值 $0$、协方差 $\min(s, t)$ 的连续高斯过程，从而自动具备独立平稳高斯增量。 $\blacksquare$
 
-除了小波级数显式构造外，现代概率分析还有两条普适路线可以构造并刻画布朗运动与一般连续随机过程：一条依靠有限维增量的矩控制给出轨道连续修正（**Kolmogorov–Chentsov 连续性定理**），另一条将随机游走按扩散标度取泛函弱极限（**Donsker 不变性原理**，直接呼应卷三·第 5 章 Prokhorov 紧性定理）。
+除了小波级数显式构造外，现代概率分析还有两条普适路线可以构造并刻画布朗运动与一般连续随机过程：一条依靠有限维增量的矩控制给出轨道连续修正（**Kolmogorov–Chentsov 连续性定理**），另一条将随机游走按扩散标度取泛函弱极限（**Donsker 不变性原理**，直接呼应卷三第 5 章 Prokhorov 紧性定理）。
 
 > [!IMPORTANT] 定理 3.3（Kolmogorov–Chentsov 连续性定理）
 > 设 $(X_t)_{t \in [0, T]}$ 为取值于完备度量空间 $(E, d)$（例如 ${\mathbb{R}}^d$）的随机过程。若存在常数 $\alpha, \beta, C > 0$ 使得对一切 $s, t \in [0, T]$ 均有增量矩界
@@ -119,7 +119,7 @@ $$
 >   （$t \in [0, 1]$）。
 >   则 $W^{(n)}$ 的分布列在 $C([0, 1])$ 上依概率测度弱收敛于标准布朗运动 $B$ 的分布（**Wiener 测度**）：$W^{(n)} \Rightarrow B$。特别地，对任意连续泛函 $F : C([0, 1]) \to {\mathbb{R}}$（例如路径极大值 $\sup_{t \in [0, 1]} w(t)$ 或积分 $\int_0^1 w(t)^2\,\mathrm{d} t$），均有 $F(W^{(n)}) \Rightarrow F(B)$。
 
-  **证明主干（衔接卷三·第 5 章 Prokhorov 紧性定理）**：证明分两步：(1) **有限维分布收敛**：对任意 $0 = t_0 < t_1 < \dots < t_k \le 1$，分段增量 $W^{(n)}_{t_j} - W^{(n)}_{t_{j-1}}$ 渐近独立（差 $O(n^{-1/2})$ 的端步误差），由第 1 章中心极限定理与 Slutsky 引理知其联合依分布收敛于独立正态增量 $(B_{t_j} - B_{t_{j-1}})_{j=1}^k$；(2) **轨道空间胎紧性**：由卷三·第 5 章 Prokhorov 定理与卷三·第 2 章 Arzelà–Ascoli 定理（卷三·第 2.3 节 Arzelà–Ascoli 定理），$\{W^{(n)}\}$ 在 $C([0, 1])$ 上弱相对紧当且仅当一致连续模满足 $\lim_{\delta\to 0^+}\limsup_{n\to\infty} {\mathbb{P}}\bigl(\sup_{|t-s|\le\delta}|W^{(n)}_t - W^{(n)}_s| > \varepsilon\bigr) = 0$（$\forall \varepsilon > 0$）。在存在四阶矩时直接验证 $\mathbb{E}[|W^{(n)}_t - W^{(n)}_s|^4] \lesssim |t - s|^2$ 并援引定理 3.3 的一致 Hölder 矩界即得胎紧性；一般二阶矩情形借 Etemadi 极大不等式与 CLT 截断同样证得胎紧。于是任意子列均含弱收敛子列，且其有限维分布必与 $B$ 一致，从而全列弱收敛于 Wiener 测度。
+  **证明主干（衔接卷三第 5 章 Prokhorov 紧性定理）**：证明分两步：(1) **有限维分布收敛**：对任意 $0 = t_0 < t_1 < \dots < t_k \le 1$，分段增量 $W^{(n)}_{t_j} - W^{(n)}_{t_{j-1}}$ 渐近独立（差 $O(n^{-1/2})$ 的端步误差），由第 1 章中心极限定理与 Slutsky 引理知其联合依分布收敛于独立正态增量 $(B_{t_j} - B_{t_{j-1}})_{j=1}^k$；(2) **轨道空间胎紧性**：由卷三第 5 章 Prokhorov 定理与卷三第 2 章 Arzelà–Ascoli 定理（卷三第 2.3 节 Arzelà–Ascoli 定理），$\{W^{(n)}\}$ 在 $C([0, 1])$ 上弱相对紧当且仅当一致连续模满足 $\lim_{\delta\to 0^+}\limsup_{n\to\infty} {\mathbb{P}}\bigl(\sup_{|t-s|\le\delta}|W^{(n)}_t - W^{(n)}_s| > \varepsilon\bigr) = 0$（$\forall \varepsilon > 0$）。在存在四阶矩时直接验证 $\mathbb{E}[|W^{(n)}_t - W^{(n)}_s|^4] \lesssim |t - s|^2$ 并援引定理 3.3 的一致 Hölder 矩界即得胎紧性；一般二阶矩情形借 Etemadi 极大不等式与 CLT 截断同样证得胎紧。于是任意子列均含弱收敛子列，且其有限维分布必与 $B$ 一致，从而全列弱收敛于 Wiener 测度。
 
 ### 3.1.2 轨道粗糙度、强 Markov 性、反射原理与维数常返性
 
@@ -181,7 +181,7 @@ $$
 
   **(3)** 由 (1) 的强 Markov 性，在事件 $\{\tau_a \le t\} = \{M_t \ge a\}$ 上，停时之后过程 $\widetilde{B}_s = B_{\tau_a + s} - a$ 独立于 $\mathcal{F}_{\tau_a+}^B$ 且对称分布（$-\widetilde{B} \stackrel{d}{=} \widetilde{B}$）。故反射后的轨道在时刻 $t$ 满足 $\widetilde{B}_{t-\tau_a} \le x - a$（即 $B_t \le x$）与 $\widetilde{B}_{t-\tau_a} \ge a - x$（即 $B_t \ge 2a - x$，此事件自动蕴含 $M_t \ge a$）具有相同概率，即得 ${\mathbb{P}}(M_t \ge a,\, B_t \le x) = {\mathbb{P}}(B_t \ge 2a - x)$；取 $x = a$ 并相加得 ${\mathbb{P}}(M_t \ge a) = {\mathbb{P}}(M_t \ge a, B_t \le a) + {\mathbb{P}}(B_t > a) = 2{\mathbb{P}}(B_t \ge a)$。
 
-  **(4)** 当 $d \ge 2$ 时，借卷三·第 16 章 Laplace 算子径向调和基本解 $h(r)$（$d = 2$ 时 $h(r) = \ln r$；$d \ge 3$ 时 $h(r) = r^{2-d}$），由下方 It\^o 公式（定理 3.8）与 $\Delta(h(|x|)) = 0$（$x \neq 0$）知 $h(|B_t|)$ 在球壳 $0 < r < |x| < R$ 内是局部鞅。记球面首中停时 $\tau_\rho \coloneqq \inf\{t \ge 0 \mid |B_t| = \rho\}$，对有界停止鞅 $h(|B_{t \wedge \tau_r \wedge \tau_R}|)$ 应用第 2 章可选停时定理，解得精确逃逸概率：
+  **(4)** 当 $d \ge 2$ 时，借卷三第 16 章 Laplace 算子径向调和基本解 $h(r)$（$d = 2$ 时 $h(r) = \ln r$；$d \ge 3$ 时 $h(r) = r^{2-d}$），由下方 It\^o 公式（定理 3.8）与 $\Delta(h(|x|)) = 0$（$x \neq 0$）知 $h(|B_t|)$ 在球壳 $0 < r < |x| < R$ 内是局部鞅。记球面首中停时 $\tau_\rho \coloneqq \inf\{t \ge 0 \mid |B_t| = \rho\}$，对有界停止鞅 $h(|B_{t \wedge \tau_r \wedge \tau_R}|)$ 应用第 2 章可选停时定理，解得精确逃逸概率：
 
 $$
 {\mathbb{P}}_x(\tau_r < \tau_R) = \frac{h(R) - h(|x|)}{h(R) - h(r)}.
@@ -325,14 +325,14 @@ $$
 > [!IMPORTANT] 定理 3.11（SDE 全局 Lipschitz 适定性）
 > 设系数 $b : [0, T] \times {\mathbb{R}}^d \to {\mathbb{R}}^d$ 与 $\sigma : [0, T] \times {\mathbb{R}}^d \to {\mathbb{R}}^{d \times m}$ 满足一致全局 Lipschitz 与线性增长条件：$|b(t, x) - b(t, y)| + \|\sigma(t, x) - \sigma(t, y)\|_{\mathrm{F}} \le L|x - y|$，且 $|b(t, x)| + \|\sigma(t, x)\|_{\mathrm{F}} \le L(1 + |x|)$。则 SDE (3.2) 存在路径唯一的连续适应强解，满足 $\mathbb{E}\bigl[\sup_{0 \le t \le T} |X_t|^2\bigr] < \infty$。
 
-  **证明主干（卷三·第 3 章 Banach 不动点 + 第 2 章 Doob 极大不等式）**：在完备空间 $\mathcal{H}_T \coloneqq \{X \text{ 适应连续} \mid \|X\|_{\mathcal{H}_T}^2 \coloneqq \mathbb{E}[\sup_{t\le T}|X_t|^2] < \infty\}$ 上定义 Picard 算子 $(\Phi X)_t \coloneqq \xi + \int_0^t b(s, X_s)\,\mathrm{d} s + \int_0^t \sigma(s, X_s)\,\mathrm{d} B_s$。结合 $(u+v)^2 \le 2u^2 + 2v^2$、Cauchy–Schwarz、Doob $L^2$ 极大不等式（常数 $4$）与 It\^o 等距，得对任意 $t \in [0, T]$，
+  **证明主干（卷三第 3 章 Banach 不动点 + 第 2 章 Doob 极大不等式）**：在完备空间 $\mathcal{H}_T \coloneqq \{X \text{ 适应连续} \mid \|X\|_{\mathcal{H}_T}^2 \coloneqq \mathbb{E}[\sup_{t\le T}|X_t|^2] < \infty\}$ 上定义 Picard 算子 $(\Phi X)_t \coloneqq \xi + \int_0^t b(s, X_s)\,\mathrm{d} s + \int_0^t \sigma(s, X_s)\,\mathrm{d} B_s$。结合 $(u+v)^2 \le 2u^2 + 2v^2$、Cauchy–Schwarz、Doob $L^2$ 极大不等式（常数 $4$）与 It\^o 等距，得对任意 $t \in [0, T]$，
 
 $$
 \mathbb{E}\Bigl[\sup_{s \le t}|(\Phi X)_s - (\Phi Y)_s|^2\Bigr]
   \le 2(T + 4)L^2 \int_0^t \mathbb{E}\Bigl[\sup_{r \le s}|X_r - Y_r|^2\Bigr]\,\mathrm{d} s.
 $$
 
-模仿卷三·第 3 章卷三·第 3.1 节 Picard–Lindelöf 定理 引入 Bielecki 加权范数 $\|X\|_\lambda^2 \coloneqq \sup_{t \le T} e^{-\lambda t}\mathbb{E}[\sup_{s \le t}|X_s|^2]$（取 $\lambda = 4(T+4)L^2$），立得 $\|\Phi X - \Phi Y\|_\lambda \le \frac{1}{\sqrt{2}}\|X - Y\|_\lambda$，由 Banach 压缩映射原理即得存在唯一强解。
+模仿卷三第 3 章卷三第 3.1 节 Picard–Lindelöf 定理 引入 Bielecki 加权范数 $\|X\|_\lambda^2 \coloneqq \sup_{t \le T} e^{-\lambda t}\mathbb{E}[\sup_{s \le t}|X_s|^2]$（取 $\lambda = 4(T+4)L^2$），立得 $\|\Phi X - \Phi Y\|_\lambda \le \frac{1}{\sqrt{2}}\|X - Y\|_\lambda$，由 Banach 压缩映射原理即得存在唯一强解。
 
 > [!IMPORTANT] 定理 3.12（Girsanov 测度变换定理）
 > 设 $(\theta_t)_{0 \le t \le T}$ 为 ${\mathbb{R}}^m$ 值循序可测过程，满足 **Novikov 条件** $\mathbb{E}\bigl[\exp(\frac{1}{2}\int_0^T |\theta_s|^2\,\mathrm{d} s)\bigr] < \infty$。定义 Doléans–Dade 指数过程
@@ -361,7 +361,7 @@ $$
 
   漂移项 $+Z_t \theta_t\,\mathrm{d} t$ 与二次协变差项 $-Z_t \theta_t\,\mathrm{d} t$ **精确抵消**。故 $Z_t \widetilde{B}_t$ 为 ${\mathbb{P}}$-局部鞅，证毕。 $\blacksquare$
 
-Girsanov 定理是第 1 章 Cramér 指数倾移在连续时间路径空间上的无穷维推广：通过更换等价测度，可以添加或消除漂移项。将 It\^o 扩散 (3.2) 的无穷小生成元 $\mathcal{L} u \coloneqq b \cdot \nabla u + \frac{1}{2}\operatorname{tr}(\sigma\sigma^\top \nabla^2 u)$ 与卷三·第 16 章抛物 PDE 对接，便建立了概率论与偏微分方程之间的核心桥梁：
+Girsanov 定理是第 1 章 Cramér 指数倾移在连续时间路径空间上的无穷维推广：通过更换等价测度，可以添加或消除漂移项。将 It\^o 扩散 (3.2) 的无穷小生成元 $\mathcal{L} u \coloneqq b \cdot \nabla u + \frac{1}{2}\operatorname{tr}(\sigma\sigma^\top \nabla^2 u)$ 与卷三第 16 章抛物 PDE 对接，便建立了概率论与偏微分方程之间的核心桥梁：
 
 > [!IMPORTANT] 定理 3.13（Feynman–Kac 公式与 Kolmogorov/Fokker–Planck 前后向对偶）
 > 1. **Feynman–Kac 表示**（Kolmogorov 后向方程）：设 SDE 系数满足定理 3.11 的条件，$u \in C^{1,2}([0, T] \times {\mathbb{R}}^d)$ 具有多项式增长，且解终值抛物 PDE（势函数 $V \ge -C$ 连续）：
@@ -398,7 +398,7 @@ $$
 
 ### 3.2.3 Malliavin 随机变分演算与 Hörmander 次椭圆性概率证明
 
-如何像经典微积分那样对 Wiener 空间上的随机泛函 $F(B)$ 求导与分部积分，并借此直接判定退化扩散过程是否具有光滑转移密度？**Malliavin 演算**（Malliavin calculus）将卷三·第 15 章 Sobolev 理论移植到了无穷维高斯路径空间。
+如何像经典微积分那样对 Wiener 空间上的随机泛函 $F(B)$ 求导与分部积分，并借此直接判定退化扩散过程是否具有光滑转移密度？**Malliavin 演算**（Malliavin calculus）将卷三第 15 章 Sobolev 理论移植到了无穷维高斯路径空间。
 
 记 **Cameron–Martin 空间**为 Hilbert 空间 $H \coloneqq L^2([0, T]; {\mathbb{R}}^m)$，对 $h \in H$ 记 Wiener 随机积分 $W(h) \coloneqq \int_0^T h_s \cdot \mathrm{d} B_s$。对光滑柱泛函 $F = f\bigl(W(h_1), \dots, W(h_k)\bigr)$（$f \in C_b^\infty({\mathbb{R}}^k)$），定义其 **Malliavin 导数**（Malliavin derivative）$DF \in L^2(\Omega; H)$ 为
 
@@ -432,10 +432,10 @@ $$
 > \mathbb{E}\bigl[(\partial^\alpha \varphi)(F)\,G\bigr] = \mathbb{E}\bigl[\varphi(F)\,H_\alpha(F, G)\bigr].
 > $$
 >
->     特别地，$|\mathbb{E}[(\partial^\alpha \varphi)(F)]| \le C_\alpha\|\varphi\|_\infty$ 对一切 $\alpha$ 成立，由 Fourier 变换与卷三·第 15 章 Sobolev 嵌入立知 $F$ 的分布具有**无穷次光滑密度** $p_F \in C^\infty({\mathbb{R}}^d)$。
-> 2. **Hörmander 平方和次椭圆性定理（概率路线）**：考虑 Stratonovich SDE $\mathrm{d} X_t = V_0(X_t)\,\mathrm{d} t + \sum_{k=1}^m V_k(X_t)\circ\mathrm{d} B_t^k$（$X_0 = x_0 \in {\mathbb{R}}^d$，$V_0, \dots, V_m \in C_b^\infty({\mathbb{R}}^d; {\mathbb{R}}^d)$），其生成元为 $\mathcal{L} = V_0 + \frac{1}{2}\sum_{k=1}^m V_k^2$（即便 $m < d$ 高度退化而不满足卷三·第 16 章一致椭圆性）。若向量场族 $\{V_1, \dots, V_m\}$ 连同全体迭代 Lie 括号 $[V_i, V_j]$（含与漂移 $V_0$ 形成的括号）在 $x_0$ 处张成整个 ${\mathbb{R}}^d$（**Hörmander 括号条件**），则对任意 $t > 0$，解 $X_t$ 的分布均存在光滑转移密度 $p_t(x_0, y) \in C^\infty({\mathbb{R}}^d)$。
+>     特别地，$|\mathbb{E}[(\partial^\alpha \varphi)(F)]| \le C_\alpha\|\varphi\|_\infty$ 对一切 $\alpha$ 成立，由 Fourier 变换与卷三第 15 章 Sobolev 嵌入立知 $F$ 的分布具有**无穷次光滑密度** $p_F \in C^\infty({\mathbb{R}}^d)$。
+> 2. **Hörmander 平方和次椭圆性定理（概率路线）**：考虑 Stratonovich SDE $\mathrm{d} X_t = V_0(X_t)\,\mathrm{d} t + \sum_{k=1}^m V_k(X_t)\circ\mathrm{d} B_t^k$（$X_0 = x_0 \in {\mathbb{R}}^d$，$V_0, \dots, V_m \in C_b^\infty({\mathbb{R}}^d; {\mathbb{R}}^d)$），其生成元为 $\mathcal{L} = V_0 + \frac{1}{2}\sum_{k=1}^m V_k^2$（即便 $m < d$ 高度退化而不满足卷三第 16 章一致椭圆性）。若向量场族 $\{V_1, \dots, V_m\}$ 连同全体迭代 Lie 括号 $[V_i, V_j]$（含与漂移 $V_0$ 形成的括号）在 $x_0$ 处张成整个 ${\mathbb{R}}^d$（**Hörmander 括号条件**），则对任意 $t > 0$，解 $X_t$ 的分布均存在光滑转移密度 $p_t(x_0, y) \in C^\infty({\mathbb{R}}^d)$。
 
-  **概率证明主干（贯通卷三·第 18 章与第 3 章）**：(1) 对一阶偏导，由 $\langle D(\varphi(F)), DF^j\rangle_H = \sum_i (\partial_i\varphi)(F)\gamma_F^{ij}$ 乘以逆矩阵 $\sigma_F = \gamma_F^{-1}$ 再由 (3.3) 把 $D$ 转置为 $\delta$ 即得 $H_{(i)}(F, G) = \delta\bigl(\sum_j G\,\sigma_F^{ij} DF^j\bigr)$，递归即得任意阶 $\alpha$。(2) 令流 Jacobian $J_t \coloneqq \partial_{x_0} X_t$，直接对 SDE 求 Malliavin 导数得 $D_s^k X_t = J_t J_s^{-1} V_k(X_s)\mathbf{1}_{s \le t}$，从而 $\gamma_{X_t} = J_t C_t J_t^\top$，其中约化 Malliavin 矩阵为 $C_t \coloneqq \sum_{k=1}^m \int_0^t (J_s^{-1}V_k(X_s))(J_s^{-1}V_k(X_s))^\top\,\mathrm{d} s$。若某单位向量 $v \in S^{d-1}$ 使 $v^\top C_t v$ 极小，则 $v^\top J_s^{-1}V_k(X_s)$ 在 $[0, t]$ 上极小；利用 Stratonovich 微分法则 $\mathrm{d}(J_s^{-1}W(X_s)) = J_s^{-1}[V_0, W](X_s)\,\mathrm{d} s + \sum_j J_s^{-1}[V_j, W](X_s)\circ\mathrm{d} B_s^j$ 与 **Norris 引理**（若连续半鞅振幅极小，则其漂移与扩散振幅亦须极小），可逐层推出所有迭代 Lie 括号 $v^\top J_s^{-1}[V_{i_1}, [\dots, V_{i_r}]](X_s)$ 同步极小，与 Hörmander 括号张成条件矛盾。故 $(\det C_t)^{-1} \in \bigcap_{p \ge 1} L^p$，由 (1) 立得光滑转移密度，从随机分析路径独立再现了卷三·第 18 章微局部分析的次椭圆正则性定理。
+  **概率证明主干（贯通卷三第 18 章与第 3 章）**：(1) 对一阶偏导，由 $\langle D(\varphi(F)), DF^j\rangle_H = \sum_i (\partial_i\varphi)(F)\gamma_F^{ij}$ 乘以逆矩阵 $\sigma_F = \gamma_F^{-1}$ 再由 (3.3) 把 $D$ 转置为 $\delta$ 即得 $H_{(i)}(F, G) = \delta\bigl(\sum_j G\,\sigma_F^{ij} DF^j\bigr)$，递归即得任意阶 $\alpha$。(2) 令流 Jacobian $J_t \coloneqq \partial_{x_0} X_t$，直接对 SDE 求 Malliavin 导数得 $D_s^k X_t = J_t J_s^{-1} V_k(X_s)\mathbf{1}_{s \le t}$，从而 $\gamma_{X_t} = J_t C_t J_t^\top$，其中约化 Malliavin 矩阵为 $C_t \coloneqq \sum_{k=1}^m \int_0^t (J_s^{-1}V_k(X_s))(J_s^{-1}V_k(X_s))^\top\,\mathrm{d} s$。若某单位向量 $v \in S^{d-1}$ 使 $v^\top C_t v$ 极小，则 $v^\top J_s^{-1}V_k(X_s)$ 在 $[0, t]$ 上极小；利用 Stratonovich 微分法则 $\mathrm{d}(J_s^{-1}W(X_s)) = J_s^{-1}[V_0, W](X_s)\,\mathrm{d} s + \sum_j J_s^{-1}[V_j, W](X_s)\circ\mathrm{d} B_s^j$ 与 **Norris 引理**（若连续半鞅振幅极小，则其漂移与扩散振幅亦须极小），可逐层推出所有迭代 Lie 括号 $v^\top J_s^{-1}[V_{i_1}, [\dots, V_{i_r}]](X_s)$ 同步极小，与 Hörmander 括号张成条件矛盾。故 $(\det C_t)^{-1} \in \bigcap_{p \ge 1} L^p$，由 (1) 立得光滑转移密度，从随机分析路径独立再现了卷三第 18 章微局部分析的次椭圆正则性定理。
 
 ## 3.3 随机滤波与随机最优控制（HJB 方程）
 
@@ -524,8 +524,8 @@ $$
 
   当取 $u = u^*$ 时，极小化选取使上述不等式在每一 $(s, x)$ 逐点取等号，从而 $W(t, x) = J(t, x; u^*) \ge V(t, x) \ge W(t, x)$，全部等号同时成立。 $\blacksquare$
 
-> **注 3.18（与卷三·第 17 章粘性解及卷十强化学习的衔接）**：
-  当扩散矩阵 $\sigma$ 退化（甚至确定性 $\sigma = 0$）或动作集 $U$ 带约束时，值函数 $V$ 往往仅连续而出现“扭结”，不再属于 $C^{1,2}$。此时卷三·第 17 章的 **Crandall–Lions 粘性解理论**在满足动态规划原理和比较原理等条件下，给出值函数 $V$ 的粘性解刻画与唯一性。连续时间最优控制与策略梯度可参见卷十·第 14 章。
+> **注 3.18（与卷三第 17 章粘性解及卷十强化学习的衔接）**：
+  当扩散矩阵 $\sigma$ 退化（甚至确定性 $\sigma = 0$）或动作集 $U$ 带约束时，值函数 $V$ 往往仅连续而出现“扭结”，不再属于 $C^{1,2}$。此时卷三第 17 章的 **Crandall–Lions 粘性解理论**在满足动态规划原理和比较原理等条件下，给出值函数 $V$ 的粘性解刻画与唯一性。连续时间最优控制与策略梯度可参见卷十第 14 章。
 
 ## 3.4 超越半鞅：Lyons 粗糙路径、Signature 与奇异 SPDE
 
@@ -553,11 +553,11 @@ $$
 S(X)^I_{a,b}\, S(X)^J_{a,b} = \sum_{K \in I \mathbin{\sqcup\mkern-3mu\sqcup} J} S(X)^K_{a,b},
 $$
 
-其中 $I \mathbin{\sqcup\mkern-3mu\sqcup} J$ 为保持各自内部顺序的全体 $(k, m)$-洗牌交错重排（如 $(1) \mathbin{\sqcup\mkern-3mu\sqcup} (2) = \{(1,2), (2,1)\}$）。因此 Signature 坐标的线性组合自动对乘法封闭，构成含常函数 $1$ 的子代数。需要警惕的是，Signature 存在三大天然核障碍导致不直接分点：(i) 平移不变性 $S(X + c) = S(X)$；(ii) 单调时间重参数化不变性；(iii) 沿原路折返的树状路径 $Y * \overleftarrow{Y}$ 具有平凡 Signature $1$。只需对路径作固定起点的时间增广 $\widehat{X}_t = (t, X_t)$（单调时间分量消除重参数化与折返退化），由卷三·第 2 章 **Stone–Weierstrass 定理**即立得 Signature 线性泛函在紧路径集上的**万有逼近性质**——如今已依托 `Diffrax` 与 `iisignature` 广泛应用于时间序列学习与粗糙微分方程求解。
+其中 $I \mathbin{\sqcup\mkern-3mu\sqcup} J$ 为保持各自内部顺序的全体 $(k, m)$-洗牌交错重排（如 $(1) \mathbin{\sqcup\mkern-3mu\sqcup} (2) = \{(1,2), (2,1)\}$）。因此 Signature 坐标的线性组合自动对乘法封闭，构成含常函数 $1$ 的子代数。需要警惕的是，Signature 存在三大天然核障碍导致不直接分点：(i) 平移不变性 $S(X + c) = S(X)$；(ii) 单调时间重参数化不变性；(iii) 沿原路折返的树状路径 $Y * \overleftarrow{Y}$ 具有平凡 Signature $1$。只需对路径作固定起点的时间增广 $\widehat{X}_t = (t, X_t)$（单调时间分量消除重参数化与折返退化），由卷三第 2 章 **Stone–Weierstrass 定理**即立得 Signature 线性泛函在紧路径集上的**万有逼近性质**——如今已依托 `Diffrax` 与 `iisignature` 广泛应用于时间序列学习与粗糙微分方程求解。
 
 ### 3.4.2 半线性 SPDE：Da Prato–Zabczyk 温和解与随机热方程
 
-在探讨需要重整化的奇异随机偏微分方程之前，先在可分 Hilbert 空间 $H$（如 $L^2({\mathbb{T}}^d)$）上建立**经典半线性随机偏微分方程**（SPDE）的半群框架，它自然综合了卷三·第 16 章的 Hille–Yosida $C_0$-半群与本章的 It\^o 随机积分。
+在探讨需要重整化的奇异随机偏微分方程之前，先在可分 Hilbert 空间 $H$（如 $L^2({\mathbb{T}}^d)$）上建立**经典半线性随机偏微分方程**（SPDE）的半群框架，它自然综合了卷三第 16 章的 Hille–Yosida $C_0$-半群与本章的 It\^o 随机积分。
 
 设 $U$ 为可分 Hilbert 空间，$Q \in \mathcal{B}(U)$ 为非负自伴算子（特征基 $\{e_k\}$ 对应特征值 $\lambda_k \ge 0$）。当 $\operatorname{tr}(Q) = \sum_k \lambda_k < \infty$ 时，级数 $W_t \coloneqq \sum_{k=1}^\infty \sqrt{\lambda_k}\,\beta_k(t)e_k$（$\{\beta_k\}$ 为独立一维标准布朗运动）在 $L^2(\Omega; U)$ 中收敛，称为 **$Q$-Wiener 过程**；若取 $Q = I$，则级数仅在更宽广的分布空间中收敛，称为**圆柱 Wiener 过程**（其时间形式导数即**时空白噪声** $\xi = \dot{W}$）。考虑无穷维抽象半线性 SPDE：
 
@@ -615,16 +615,16 @@ $$
 
 关键性质在于后两步在模型拓扑下**完全连续**。全部发散被精准隔离至第一步的概率提升中，借有限维重整化群作用 $M_\varepsilon$ 引入发散反项（在 $\Phi^4_3$ 中形如 $\widetilde{C}_\varepsilon = c_1 \varepsilon^{-1} + \tilde{c}\ln\varepsilon + c_3$）即可抵消全部小尺度奇性，使解依概率收敛于**与磨光核无关的唯一极限**。
 
-> **注 3.21（自由概率掠影：从卷三·第 13 章 $C^*$-代数通往卷七·第 4 章随机矩阵）**：
-  将经典概率空间 $(\Omega, \mathcal{F}, {\mathbb{P}})$ 替换为卷三·第 13 章中的非交换幺 $C^*$-代数（或 von Neumann 代数）$\mathcal{A}$ 并配备迹态 $\varphi : \mathcal{A} \to {\mathbb{C}}$（满足 $\varphi(1) = 1,\; \varphi(a^* a) \ge 0,\; \varphi(ab) = \varphi(ba)$），便得到**非交换概率空间** $(\mathcal{A}, \varphi)$。与经典概率以张量积刻画的交换独立性并行，Voiculescu 引入了面向自由积算子代数的**自由独立性**（free independence）：称含单位子代数族 $\{\mathcal{A}_i\}_{i \in I}$ 自由独立，若对任意交替选取的中心化元素 $a_k \in \mathcal{A}_{i_k}$（$i_1 \neq i_2 \neq \cdots \neq i_m$ 且 $\varphi(a_k) = 0$）均有 $\varphi(a_1 a_2 \cdots a_m) = 0$。若自伴元列 $a_1, a_2, \dots \in \mathcal{A}$ 自由独立同分布且满足 $\varphi(a_k) = 0,\; \varphi(a_k^2) = 1$，则**自由中心极限定理**断言 $S_n / \sqrt{n} = \frac{1}{\sqrt{n}}\sum_{k=1}^n a_k$ 的矩列收敛于 **Wigner 半圆律**（semicircle law）
+> **注 3.21（自由概率掠影：从卷三第 13 章 $C^*$-代数通往卷七第 4 章随机矩阵）**：
+  将经典概率空间 $(\Omega, \mathcal{F}, {\mathbb{P}})$ 替换为卷三第 13 章中的非交换幺 $C^*$-代数（或 von Neumann 代数）$\mathcal{A}$ 并配备迹态 $\varphi : \mathcal{A} \to {\mathbb{C}}$（满足 $\varphi(1) = 1,\; \varphi(a^* a) \ge 0,\; \varphi(ab) = \varphi(ba)$），便得到**非交换概率空间** $(\mathcal{A}, \varphi)$。与经典概率以张量积刻画的交换独立性并行，Voiculescu 引入了面向自由积算子代数的**自由独立性**（free independence）：称含单位子代数族 $\{\mathcal{A}_i\}_{i \in I}$ 自由独立，若对任意交替选取的中心化元素 $a_k \in \mathcal{A}_{i_k}$（$i_1 \neq i_2 \neq \cdots \neq i_m$ 且 $\varphi(a_k) = 0$）均有 $\varphi(a_1 a_2 \cdots a_m) = 0$。若自伴元列 $a_1, a_2, \dots \in \mathcal{A}$ 自由独立同分布且满足 $\varphi(a_k) = 0,\; \varphi(a_k^2) = 1$，则**自由中心极限定理**断言 $S_n / \sqrt{n} = \frac{1}{\sqrt{n}}\sum_{k=1}^n a_k$ 的矩列收敛于 **Wigner 半圆律**（semicircle law）
 
 $$
 \mu_{\mathrm{sc}}(\mathrm{d} x) \coloneqq \frac{1}{2\pi}\sqrt{4 - x^2}\,\mathbf{1}_{[-2, 2]}(x)\,\mathrm{d} x,
 $$
 
-  其 $2m$ 阶矩恰为计数**非交叉配对划分**的 Catalan 数 $C_m = \frac{1}{m+1}\binom{2m}{m}$（与经典高斯 CLT 计数全体配对划分的双阶乘 $(2m-1)!!$ 形成对照）。Voiculescu 渐近自由定理进一步证明：独立的 $N \times N$ 高斯随机矩阵（如 GUE / GOE）在归一化期望迹 $\frac{1}{N}\mathbb{E}[\operatorname{tr}(\cdot)]$ 下随 $N \to \infty$ 渐近自由独立，从而把卷三·第 13 章的算子代数框架直接桥接至**卷七·第 4 章**的随机矩阵谱理论（Wigner 半圆律与 Marchenko–Pastur 律）。
+  其 $2m$ 阶矩恰为计数**非交叉配对划分**的 Catalan 数 $C_m = \frac{1}{m+1}\binom{2m}{m}$（与经典高斯 CLT 计数全体配对划分的双阶乘 $(2m-1)!!$ 形成对照）。Voiculescu 渐近自由定理进一步证明：独立的 $N \times N$ 高斯随机矩阵（如 GUE / GOE）在归一化期望迹 $\frac{1}{N}\mathbb{E}[\operatorname{tr}(\cdot)]$ 下随 $N \to \infty$ 渐近自由独立，从而把卷三第 13 章的算子代数框架直接桥接至**卷七第 4 章**的随机矩阵谱理论（Wigner 半圆律与 Marchenko–Pastur 律）。
 
-### 3.4.4 数值镜像：二次变差、Milstein 阶、Kalman–Bucy 与 2D Signature
+### 3.4.4 数值实验：二次变差、Milstein 阶、Kalman–Bucy 与 2D Signature
 
 ### Python / NumPy：随机分析全链路数值验证
 

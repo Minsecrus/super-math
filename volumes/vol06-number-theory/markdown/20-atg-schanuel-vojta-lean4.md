@@ -5,11 +5,11 @@
 >
 > 1. **复与 $p$-进 Schanuel 路线**：把指数关系转化为相对同调路径积分与微分缺损形式，借助 $2$-进 Galois 轨道高度界、喷射阶滤过与同步 Adèle 比较建立复与 $p$-进 Schanuel 不等式，并导出经典超越推论与四指数定理；
 > 2. **Vojta、强 Bombieri–Lang 与 $abc$ 依赖链**：建立含截断计数函数与对数根判别式的有效 Vojta 高度不等式，刻画对数一般型簇的几何例外轨迹与强 Bombieri–Lang 有限性，并梳理至 $abc$ 猜想、有效 Mordell、无 Landau–Siegel 零点与 Szpiro/弱 BSD 接口的清晰推导链及常量有效性边界；
-> 3. **Lean 4 形式化与依赖审计协议**：对接卷二·第 16 章与卷四·第 18 章，给出张量预序半环、渐近谱点、Arakelov 过滤模与高度不等式的类型类签名，以及零 `sorryAx`、零 `native_decide` 与防规范漂移的四级审计规程。
+> 3. **Lean 4 形式化与依赖审计协议**：对接卷二第 16 章与卷四第 18 章，给出张量预序半环、渐近谱点、Arakelov 过滤模与高度不等式的类型类签名，以及零 `sorryAx`、零 `native_decide` 与防规范漂移的四级审计规程。
 
 ## 20.1 复与 $p$-进 Schanuel 猜想的张量几何路线
 
-第 9 章以 Hermite–Lindemann 与 Baker 对数线性型展示了“辅助多项式 + 整数下界 + 解析衰减”这一超越数论范式。然而，Lindemann–Weierstrass 要求所有指数自变量皆为代数数，Baker 定理虽给出有效下界，却仅控制对数的**线性**组合而无法排除一般高次多项式关系。将自变量与指数值一并纳入超越次数计数，即得 **Schanuel 猜想**（Schanuel's conjecture）。
+第 9 章以 Hermite–Lindemann 与 Baker 对数线性型展示了“辅助多项式 + 整数下界 + 解析衰减”这一超越数论范式。然而 Lindemann–Weierstrass 要求所有指数自变量皆为代数数，Baker 定理虽给出有效下界，也仅控制对数的**线性**组合而无法排除一般高次多项式关系。将自变量与指数值一并纳入超越次数计数，即得 **Schanuel 猜想**（Schanuel's conjecture）。
 
 对任意复向量 $z = (z_1, \dots, z_m) \in {\mathbb{C}}^m$，记其有理张成维数（即有理秩）为 $\mathrm{rk}_{\mathbb{Q}}(z) \coloneqq \dim_{\mathbb{Q}}\langle z_1, \dots, z_m\rangle_{\mathbb{Q}}$，并记 $e^z \coloneqq (e^{z_1}, \dots, e^{z_m}) \in ({\mathbb{C}}^\times)^m$。令 $\mathrm{d} \colon {\mathbb{C}} \to \Omega^1_{{\mathbb{C}}/{\mathbb{Q}}}$ 为 ${\mathbb{C}}$ 在 ${\mathbb{Q}}$ 上的泛 Kähler 微分（不要求连续性），对每个 $u \in {\mathbb{C}}$ 定义**指数微分缺损形式**（exponential differential discrepancy）
 
@@ -284,12 +284,12 @@ $$
 
 ## 20.3 Lean 4 形式化接口与依赖审计协议
 
-算术张量几何与丢番图高度证明涉及跨越组合优化、局部 $p$-进分析、Arakelov 几何与模型论的长链条。为使每一环节可机械复核、避免隐含假设滑移，必须借助 Lean 4 与 Mathlib 的类型类架构（卷四·第 18 章）及可信计算基（TCB）审计规程（卷二·第 16 章）将核心接口严格形式化。
+算术张量几何与丢番图高度证明涉及跨越组合优化、局部 $p$-进分析、Arakelov 几何与模型论的长链条。为使每一环节可机械复核、避免隐含假设滑移，必须借助 Lean 4 与 Mathlib 的类型类架构（卷四第 18 章）及可信计算基（TCB）审计规程（卷二第 16 章）将核心接口严格形式化。
 
 > [!NOTE] 定义 20.13（ATG 核心对象的 Lean 4 类型类层级）
 > 遵循 Mathlib 的遗忘继承（forgetful inheritance）与命题型混入类（Prop-valued mixin）设计原则，将第 17–20 章核心结构分层编码为四类接口：
 >
-> 1. **`TensorSemiring S`**：数据字段包含直和 `add`、张量积 `mul`、零元 `zero`、单位张量 `one` 与 Strassen 限制预序 `le : S -> S -> Prop`；命题字段包含预序自反性、传递性、与 `add`/`mul` 的单调相容性，以及控制渐近极限的 Archimedean 幂界公理。将额外性质（如交换律、渐近可比较性）拆为命题型混入类，避免卷四·第 18 章所述的菱形继承冲突。
+> 1. **`TensorSemiring S`**：数据字段包含直和 `add`、张量积 `mul`、零元 `zero`、单位张量 `one` 与 Strassen 限制预序 `le : S -> S -> Prop`；命题字段包含预序自反性、传递性、与 `add`/`mul` 的单调相容性，以及控制渐近极限的 Archimedean 幂界公理。将额外性质（如交换律、渐近可比较性）拆为命题型混入类，避免卷四第 18 章所述的菱形继承冲突。
 > 2. **`SpectralPoint S R`**（给定有序交换半环 `R`，典型取值为 ${\mathbb{R}}_{\ge 0}$ 或离散化模型 ${\mathbb{N}}$）：依赖记录封装函数 `toFun : S -> R` 及五条命题字段 `map_zero`、`map_one`、`map_add`、`map_mul` 与保序性 `mono`；其全体组成 Strassen 渐近谱 $\Delta(\mathcal{S})$。
 > 3. **`ArakelovFilteredMod K`**：在数域 `K` 上封装有限维向量空间、有限位 ${\mathcal{O}}_K$-格结构、阿基米德 Hermite 范数族、算术度数 `arakelovDeg` 以及 Harder–Narasimhan（HN）递增斜率滤过，使得第 19 章的张量斜率不等式可作为独立引理复用。
 > 4. **`HeightInequalitySpec`**：将定理 20.9 与 $abc$ 的陈述本身与证明分离为纯数据–命题规范记录，显式携带 $(X, D, A, S, r, \varepsilon)$ 及存在/可计算输出 $(Z, C)$，便于外部评审者在不阅读万行策略脚本的情况下直接审定定理陈述。
@@ -336,7 +336,7 @@ $$
   故 $\psi_\lambda(x \otimes x) > \psi_\lambda(x)^2$，凸组合破坏乘性（因此第 17–18 章必须在对数坐标与欧氏宽度下研究谱连通性，而非直接在线性空间中取凸组合）。 $\blacksquare$
 
 > [!NOTE] 定义 20.15（零公理泄露与规范漂移四级审计协议）
-> 承接卷二·第 16 章的 TCB 极小化框架，对大型数论与算术张量几何 Lean 4 工程（无论人工编写还是自动搜索生成）确立四级独立审计标准：
+> 承接卷二第 16 章的 TCB 极小化框架，对大型数论与算术张量几何 Lean 4 工程（无论人工编写还是自动搜索生成）确立四级独立审计标准：
 >
 > 1. **（公理白名单审查）** 对每一目标定理执行 `#print axioms` 与传递闭包扫描，要求依赖公理集合严格含于标准三公理 {`propext`, `Quot.sound`, `Classical.choice`}；严禁出现 `sorryAx`、自定义 `axiom`、`native_decide`（会引入 `Lean.ofReduceBool` 或 `_native.native_decide` 并将整套 C/LLVM 编译器拉入 TCB），以及进入证明项的 `partial`/`unsafe`/`implemented_by`。
 > 2. **（独立内核重验）** 通过 `lean4export` 导出目标声明的完整底层证明项，交由独立实现的极小内核检查器（如 Rust 编写的 `nanoda`）验证，并辅以 `lean4checker` 排查绕过内核写入环境的异常声明。
@@ -349,9 +349,9 @@ $$
 > 3. **过度外推 $abc$ 到 ERH 与高秩弱 BSD 的蕴含范围**：一致数域 $abc$ 推出虚二次域 $L$-函数无 Landau–Siegel 零点，但并不自动蕴含全 ERH；$abc$/Szpiro 控制椭圆曲线判别式、导子与 $\mathrm{III}$ 阶数，但尚未自动补齐解析秩 $r_{\mathrm{an}} \ge 2$ 时从 $L^{(r)}(E, 1)$ 构造独立有理点的关键一环。
 > 4. **把“Lean 4 返回退出码 $0$”等同于数学陈述已获证**：未做公理闭包与规范漂移审计时，隐藏的 `sorryAx`、`native_decide`、空类型上的全称量化，或在 ${\mathbb{N}}$ 上误用截断减法 $a - b$ 都会让错误或空洞的命题通过编译。
 
-## 20.4 代码镜像与形式化验证实践
+## 20.4 代码与形式化验证实践
 
-本节以双语言镜像收束全卷：先在零外部依赖的 Lean 4 核心语言中无 `sorry` 形式化张量预序半环、渐近谱点同态及基础结构引理，并附公理审查指令；再以自包含 Python 脚本穷尽扫描 $c \le 10^5$ 的高品质互素 $abc$ 三元组、核验经典最高品质样本与 $p$-进不动点，并运行静态公理审计测试。
+本节以双语言代码收束全卷：先在零外部依赖的 Lean 4 核心语言中无 `sorry` 形式化张量预序半环、渐近谱点同态及基础结构引理，并附公理审查指令；再以自包含 Python 脚本穷尽扫描 $c \le 10^5$ 的高品质互素 $abc$ 三元组、核验经典最高品质样本与 $p$-进不动点，并运行静态公理审计测试。
 
 ### Lean 4：张量预序半环、渐近谱点同态与无 `sorry` 引理核验
 
@@ -524,7 +524,7 @@ print("All ATG numerical and Lean audit checks passed.")
 
 > [!NOTE] 全卷闭环与跨卷结构贯通
 > 1. **卷六内部贯通**：第 1–6 章的数域、乘积公式与 LLL 格约简，经第 7–9 章的 Siegel 引理、Roth 与 Baker 丢番图逼近，以及第 10–16 章的 Adèle 环、Dirichlet $L$-函数、Weil 高度机器、Arakelov 几何与 Fontaine $p$-进周期环，最终在第 17–20 章汇入“Strassen 渐近谱 $\to$ 欧氏平均宽度定价 $\to$ 算术张量几何 $\to$ Schanuel/Vojta/$abc$”的统一体系。
-> 2. **十卷横向联动**：本章 Lean 4 类型类接口与公理白名单规程直接承接卷二·第 16 章（TCB 与 AI 证明审计）和卷四·第 18 章（遗忘继承与命题型混入类）；实指数域的可判定性回连卷二模型论；张量渐近谱与秩的次乘/超乘对偶结构则与卷九·第 20 章代数复杂度和矩阵乘法指数 $\omega$ 形成双向接口。
+> 2. **十卷横向联动**：本章 Lean 4 类型类接口与公理白名单规程直接承接卷二第 16 章（TCB 与 AI 证明审计）和卷四第 18 章（遗忘继承与命题型混入类）；实指数域的可判定性回连卷二模型论；张量渐近谱与秩的次乘/超乘对偶结构则与卷九第 20 章代数复杂度和矩阵乘法指数 $\omega$ 形成双向接口。
 
 ## 本章习题
 

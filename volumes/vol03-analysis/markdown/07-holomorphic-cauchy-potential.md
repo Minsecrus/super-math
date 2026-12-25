@@ -198,7 +198,7 @@ $$
 
   (2) 若 $|f(z)| \le M$ 对一切 $z \in \mathbb{C}$ 成立，取 $n=1$ 的 Cauchy 估计得 $|f'(z_0)| \le M/R \xrightarrow{R\to\infty} 0$，故 $f' \equiv 0$，$f$ 为常数。
 
-  (3) 反证：设 $P(z) = c_d z^d + \dots + c_0$（$c_d \neq 0, d \ge 1$）无根，则 $1/P$ 为整函数。因 $|P(z)| \to \infty$（$|z|\to\infty$），存在 $R>0$ 使 $|z|>R$ 时 $|1/P(z)| \le 1$；闭盘 $|z|\le R$ 紧致故 $|1/P|$ 有界。由 Liouville 定理 $1/P$ 为常数，矛盾。（代数基本定理经由 Sylow $2$-群与 Galois 理论的代数证法见卷四·第 8 章，经由映射度与基本群 $\pi_1$ 的拓扑证法见卷五·第 1、9 章。）
+  (3) 反证：设 $P(z) = c_d z^d + \dots + c_0$（$c_d \neq 0, d \ge 1$）无根，则 $1/P$ 为整函数。因 $|P(z)| \to \infty$（$|z|\to\infty$），存在 $R>0$ 使 $|z|>R$ 时 $|1/P(z)| \le 1$；闭盘 $|z|\le R$ 紧致故 $|1/P|$ 有界。由 Liouville 定理 $1/P$ 为常数，矛盾。（代数基本定理经由 Sylow $2$-群与 Galois 理论的代数证法见卷四第 8 章，经由映射度与基本群 $\pi_1$ 的拓扑证法见卷五第 1、9 章。）
 
   (4) 考察 $h = f - g \in \mathcal{O}(\Omega)$，令 $U = \{z \in \Omega \mid \forall n \ge 0,\; h^{(n)}(z) = 0\}$。因 $h^{(n)}$ 皆连续，$U$ 在 $\Omega$ 中相对闭；另一方面，若 $z_0 \in U$，则 $h$ 在以 $z_0$ 为心的开圆盘上的 Taylor 级数系数全零，故该圆盘全落入 $U$，$U$ 又开。现设 $z_* \in \Omega$ 是零点集 $Z(h)$ 的聚点，若存在最小 $m \ge 0$ 使 $h^{(m)}(z_*) \neq 0$，则局部展开 $h(z) = (z - z_*)^m \phi(z)$ 且 $\phi(z_*) \neq 0$，由连续性 $z_*$ 某去心邻域内 $h$ 处处非零，与聚点矛盾。故 $z_* \in U \neq \emptyset$。由 $\Omega$ 连通性得 $U = \Omega$，即 $f \equiv g$。
 
@@ -379,7 +379,7 @@ $$
 > \end{gathered}
 > $$
 >
->     同构于 $\operatorname{PSU}(1,1) \cong \operatorname{PSL}_2(\mathbb{R})$（即卷五·第 13 章 Poincaré 双曲圆盘保定向等距群）。
+>     同构于 $\operatorname{PSU}(1,1) \cong \operatorname{PSL}_2(\mathbb{R})$（即卷五第 13 章 Poincaré 双曲圆盘保定向等距群）。
 
 **证明.** (1)–(2) 定义 $g(z) = f(z)/z$（$z \neq 0$）与 $g(0) = f'(0)$。因 $f(0)=0$，$g \in \mathcal{O}(\mathbb{D})$。对任意 $0 < r < 1$，在圆周 $|z|=r$ 上有 $|g(z)| = |f(z)|/r < 1/r$。由最大模原理，对一切 $|z| \le r$ 有 $|g(z)| \le 1/r$；令 $r \to 1^-$ 立得 $|g(z)| \le 1$（即 $|f(z)| \le |z|$ 与 $|f'(0)| = |g(0)| \le 1$）。若等号在某内点成立，则 $|g|$ 在内点达极大值 $1$，由最大模原理 $g \equiv e^{i\theta}$ 为单位模常数。
 
@@ -494,15 +494,15 @@ $$
 并取逐点上包络 $u(z) \coloneqq \sup_{v \in \mathcal{P}_h} v(z)$。由于两个次调和函数取逐点极大 $\max(v_1, v_2)$ 仍次调和，且在任意内圆盘 $D$ 内用 Poisson 核将 $v$ 替换为边界值相同的调和函数（**Poisson 修正**）只增不减并留在 $\mathcal{P}_h$ 内，结合 Harnack 原理可严格证明**上包络 $u$ 必在 $\Omega$ 内部调和**。而 $u$ 在边界点 $\zeta_0 \in \partial\Omega$ 能否连续取到 $h(\zeta_0)$，精确取决于 $\zeta_0$ 处是否存在局部**障碍函数**（barrier）（局部正调和函数且在 $\zeta_0$ 趋于 $0$；例如任意满足外锥条件的光滑或分片光滑边界点皆存在障碍函数）。
 
 > [!WARNING] 去心圆盘的 Dirichlet 不可解反例：孤立边界点无障碍函数
-> 考察去心单位圆盘 $\Omega = \mathbb{D} \setminus \{0\}$，其拓扑边界为 $\partial\Omega = \partial\mathbb{D} \cup \{0\}$。指定连续边界数据 $h(e^{i\theta}) \equiv 0$ 与 $h(0) = 1$。尽管 $\Omega$ 有界且 $h$ 在 $\partial\Omega$ 连续，该 Dirichlet 问题**不存在经典解**。原因在于：对任意 $\varepsilon > 0$，函数 $w_\varepsilon(z) = -\varepsilon\ln|z|$ 在 $\Omega$ 内调和，在 $|z|=1$ 为 $0$ 而在 $z\to 0$ 趋于 $+\infty$。若存在有界调和解 $u$ 满足 $u|_{\partial\mathbb{D}} = 0$，极值原理给出 $|u(z)| \le -\varepsilon\ln|z|$；令 $\varepsilon \to 0^+$ 迫使 $u \equiv 0$，故无法在原点连续取到 $1$（孤立边界点对数容量为零，无法构造障碍函数）。
+> 考察去心单位圆盘 $\Omega = \mathbb{D} \setminus \{0\}$，其拓扑边界为 $\partial\Omega = \partial\mathbb{D} \cup \{0\}$。指定连续边界数据 $h(e^{i\theta}) \equiv 0$ 与 $h(0) = 1$。尽管 $\Omega$ 有界且 $h$ 在 $\partial\Omega$ 连续，该 Dirichlet 问题却**不存在经典解**。原因在于：对任意 $\varepsilon > 0$，函数 $w_\varepsilon(z) = -\varepsilon\ln|z|$ 在 $\Omega$ 内调和，在 $|z|=1$ 为 $0$ 而在 $z\to 0$ 趋于 $+\infty$。若存在有界调和解 $u$ 满足 $u|_{\partial\mathbb{D}} = 0$，极值原理给出 $|u(z)| \le -\varepsilon\ln|z|$；令 $\varepsilon \to 0^+$ 迫使 $u \equiv 0$，故无法在原点连续取到 $1$（孤立边界点对数容量为零，无法构造障碍函数）。
 
-## 7.4 数值镜像：围道留数积分、零点计数与圆盘 Poisson 求解
+## 7.4 数值实验：围道留数积分、零点计数与圆盘 Poisson 求解
 
 在数值复分析中，一个值得注意的现象是：**对解析周期函数，等距梯形公式呈指数级收敛**（实数区间上的复合梯形法一般只有 $O(N^{-2})$ 精度，而圆周上解析函数的周期梯形求积因 Fourier 系数指数衰减，误差按 $O(\rho^{-N})$ 迅速降至机器精度）。
 
 ——
 
-#### 数值与代码镜像：Python / NumPy：复围道指数收敛、辐角原理与 Poisson 核
+#### Python / NumPy：复围道指数收敛、辐角原理与 Poisson 核
 
 下方脚本一次性验证本章三大核心定理：(1) 沿圆周 $|z|=2$ 用周期梯形公式计算 $\frac{1}{2\pi i}\oint_{|z|=2} \frac{e^z}{z^2+1}\,\mathrm{d} z = \sin 1$，实测 $N=8,16,32,64$ 的指数级收敛；(2) 对例 7.13 中的超越函数 $h(z)=z^5-4z^2+e^{z/3}+1$ 数值积分辐角原理，验证 $R=1,2$ 处的拓扑零点数；(3) 用 Poisson 核求解正边界数据 $h(\varphi)=2+\cos\varphi+0.5\sin(2\varphi)$ 的圆盘 Dirichlet 问题，同步检验精度与 Harnack 不等式。
 
@@ -568,7 +568,7 @@ if __name__ == "__main__":
 
 > [!NOTE] 多维视角贯通：全纯刚性、拓扑绕数与位势对偶
 > - **微分与椭圆视角**：Cauchy–Riemann 方程 $\partial_{\bar{z}} f = 0$ 是最原型的一阶椭圆系统；全纯刚性（一次可微 $\Rightarrow C^\infty$ 与解析性）正是第 16 章椭圆正则性的二维典型情形。
-> - **拓扑与计数视角**：Cauchy 定理把积分变成同伦不变量，留数定理与辐角原理把连续积分转化为离散整数绕数（直连卷五·第 3 章 de Rham 上同调与卷九·第 2 章解析组合学主奇点渐近分析）。
+> - **拓扑与计数视角**：Cauchy 定理把积分变成同伦不变量，留数定理与辐角原理把连续积分转化为离散整数绕数（直连卷五第 3 章 de Rham 上同调与卷九第 2 章解析组合学主奇点渐近分析）。
 > - **几何与位势视角**：Schwarz 引理揭示双曲圆盘自同构群 $\operatorname{Aut}(\mathbb{D})$，Riemann 映射定理将复平面上所有非空单连通真区域的共形分类收归唯一模型 $\mathbb{D}$，而 Poisson 核与 Perron 方法架起了复分析通向高维调和位势与椭圆 Green 函数的桥梁。
 
 ## 本章习题

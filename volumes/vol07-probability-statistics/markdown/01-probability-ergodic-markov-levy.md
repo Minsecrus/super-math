@@ -4,8 +4,8 @@
 > 在第 4–5 章建立的 Lebesgue 测度框架下，**概率空间**看似只是总测度为 $1$ 的有限测度空间 $(\Omega, \mathcal{F}, {\mathbb{P}})$；然而刻画概率论核心特征的，是纯粹测度论中并不存在的**独立性**与**时间演化结构**。面对大量随机变量的叠加或动力系统的长时轨道，现代分析揭示了三个层层递进的宏观规律：
 >
 > - **三尺度极限定理谱**：独立同分布部分和 $S_n = \sum_{k=1}^n X_k$ 在 $O(n)$ 均值尺度服从**强大数定律**（SLLN），在 $O(\sqrt{n})$ 涨落尺度由**中心极限定理**（CLT）刻画为高斯分布，而在偏离均值 $O(n)$ 尺度的罕见事件上则由 **Cramér 大偏差原理**（LDP）通过凸对偶速率函数刻画指数衰减；
-> - **超越独立性的长时平均**：在保测动力系统 $(X, \mathcal{B}, \mu, T)$ 中，**Poincaré 复现**、**von Neumann $L^2$ 遍历定理**与 **Birkhoff 逐点遍历定理**将独立平均推广为确定性轨道的时间平均，直接呼应卷三·第 14 章的光滑动力系统；
-> - **半群与跳跃生成元**：连续时间 **Markov 转移半群**借助卷三·第 16 章的 Hille–Yosida 定理化归为无穷小生成元 $\mathcal{L}$，而 **Lévy–Khintchine 公式**则把一切独立平稳增量过程精确拆解为“漂移 + 高斯扩散 + 跳跃测度”三个基本成分。
+> - **超越独立性的长时平均**：在保测动力系统 $(X, \mathcal{B}, \mu, T)$ 中，**Poincaré 复现**、**von Neumann $L^2$ 遍历定理**与 **Birkhoff 逐点遍历定理**将独立平均推广为确定性轨道的时间平均，直接呼应卷三第 14 章的光滑动力系统；
+> - **半群与跳跃生成元**：连续时间 **Markov 转移半群**借助卷三第 16 章的 Hille–Yosida 定理化归为无穷小生成元 $\mathcal{L}$，而 **Lévy–Khintchine 公式**则把一切独立平稳增量过程精确拆解为“漂移 + 高斯扩散 + 跳跃测度”三个基本成分。
 
 ## 1.1 现代概率极限定理与 Cramér 大偏差原理
 
@@ -66,7 +66,7 @@ $$
 \varphi_X(t) \coloneqq \mathbb{E}\bigl[e^{itX}\bigr] = \int_{\mathbb{R}} e^{itx}\,\mu(\mathrm{d} x), \qquad t \in {\mathbb{R}}.
 $$
 
-（按卷三·第 9 章 Fourier 归一化约定，有 $\varphi_X(t) = \widehat{\mu}(-t / (2\pi))$。）特征函数具有三个基本性质：恒有界（$|\varphi_X(t)| \le 1 = \varphi_X(0)$）且一致连续；独立和的卷积化为逐点乘积 $\varphi_{X+Y}(t) = \varphi_X(t)\varphi_Y(t)$；分布由特征函数唯一确定（Lévy 逆转公式：对连续点 $a < b$，$\mu((a, b]) = \lim_{T\to\infty}\frac{1}{2\pi}\int_{-T}^T \frac{e^{-ita}-e^{-itb}}{it}\varphi_X(t)\,\mathrm{d} t$）。更进一步，特征函数完全刻画卷三·第 5 章引入的测度弱收敛 $\mu_n \Rightarrow \mu$：
+（按卷三第 9 章 Fourier 归一化约定，有 $\varphi_X(t) = \widehat{\mu}(-t / (2\pi))$。）特征函数具有三个基本性质：恒有界（$|\varphi_X(t)| \le 1 = \varphi_X(0)$）且一致连续；独立和的卷积化为逐点乘积 $\varphi_{X+Y}(t) = \varphi_X(t)\varphi_Y(t)$；分布由特征函数唯一确定（Lévy 逆转公式：对连续点 $a < b$，$\mu((a, b]) = \lim_{T\to\infty}\frac{1}{2\pi}\int_{-T}^T \frac{e^{-ita}-e^{-itb}}{it}\varphi_X(t)\,\mathrm{d} t$）。更进一步，特征函数完全刻画卷三第 5 章引入的测度弱收敛 $\mu_n \Rightarrow \mu$：
 
 > [!IMPORTANT] 定理 1.3（Lévy 连续性定理）
 > 设 $\{\mu_n\}_{n=1}^\infty$ 为 ${\mathbb{R}}$ 上概率测度列，对应特征函数为 $\varphi_n(t)$。
@@ -74,7 +74,7 @@ $$
 > 1. 若 $\mu_n \Rightarrow \mu$，则对一切 $t \in {\mathbb{R}}$ 有 $\varphi_n(t) \to \varphi_\mu(t)$。
 > 2. 反之，若对一切 $t \in {\mathbb{R}}$，极限 $\varphi(t) \coloneqq \lim_{n\to\infty}\varphi_n(t)$ 存在且 $\varphi$ 在 $t = 0$ 处连续，则存在唯一概率测度 $\mu$ 使 $\varphi = \varphi_\mu$ 且 $\mu_n \Rightarrow \mu$。
 
-  **证明要点**：(1) 由 $x \mapsto e^{itx}$ 有界连续直接得证。(2) 关键在于借助卷三·第 5 章 Prokhorov 紧性定理验证 $\{\mu_n\}$ **胎紧**（tight）。对任意 $u > 0$，用 Fubini 定理算得截断不等式
+  **证明要点**：(1) 由 $x \mapsto e^{itx}$ 有界连续直接得证。(2) 关键在于借助卷三第 5 章 Prokhorov 紧性定理验证 $\{\mu_n\}$ **胎紧**（tight）。对任意 $u > 0$，用 Fubini 定理算得截断不等式
 
 $$
 \begin{aligned}
@@ -125,7 +125,7 @@ $$
     \le \mathbb{E}\left[\min\left(\frac{|s|\,|W_1|^3}{6},\; W_1^2\right)\right].
 $$
 
-  括号内被积函数受限于可积函数 $W_1^2 \in L^1$ 且当 $s \to 0$ 时逐点趋于 $0$；由卷三·第 4 章控制收敛定理，右端趋于 $0$，即 $\varphi_{W_1}(s) = 1 - \frac{1}{2}s^2 + o(s^2)$。固定任意 $t \in {\mathbb{R}}$，利用独立性得
+  括号内被积函数受限于可积函数 $W_1^2 \in L^1$ 且当 $s \to 0$ 时逐点趋于 $0$；由卷三第 4 章控制收敛定理，右端趋于 $0$，即 $\varphi_{W_1}(s) = 1 - \frac{1}{2}s^2 + o(s^2)$。固定任意 $t \in {\mathbb{R}}$，利用独立性得
 
 $$
 \varphi_{Z_n}(t) = \left[\varphi_{W_1}\!\left(\frac{t}{\sqrt{n}}\right)\right]^n
@@ -280,9 +280,9 @@ $$
 > [!NOTE] 定义 1.10（不变 $\sigma$-代数与遍历性）
 > 集合 $A \in \mathcal{B}$ 称为 **$T$-不变集**，若 $T^{-1}A = A$（全体不变集构成子 $\sigma$-代数 $\mathcal{I} \subseteq \mathcal{B}$）。称保测系统 $(X, \mathcal{B}, \mu, T)$ 是**遍历的**（ergodic），若任意不变集 $A \in \mathcal{I}$ 皆满足 $\mu(A) = 0$ 或 $\mu(A) = 1$（等价地，任何 $T$-不变可测函数 $f \circ T = f$ 几乎处处为常数）。
 
-遍历性是动力系统的“不可约性”：系统无法拆成两块互不往来的正测度相空间。呼应卷三·第 14 章的光滑动力系统，圆周 ${\mathbb{T}} = {\mathbb{R}}/{\mathbb{Z}}$ 上的**无理旋转** $T_\alpha(x) = (x + \alpha) \bmod 1$（$\alpha \notin {\mathbb{Q}}$）与二维环面 ${\mathbb{T}}^2$ 上的双曲 **Arnold 猫映射** $T(x,y) = (2x+y, x+y) \bmod 1$ 均为经典遍历系统；前者仅遍历而不混合，后者则具备指数级强混合性（见习题 1.4 与 19.6）。
+遍历性是动力系统的“不可约性”：系统无法拆成两块互不往来的正测度相空间。呼应卷三第 14 章的光滑动力系统，圆周 ${\mathbb{T}} = {\mathbb{R}}/{\mathbb{Z}}$ 上的**无理旋转** $T_\alpha(x) = (x + \alpha) \bmod 1$（$\alpha \notin {\mathbb{Q}}$）与二维环面 ${\mathbb{T}}^2$ 上的双曲 **Arnold 猫映射** $T(x,y) = (2x+y, x+y) \bmod 1$ 均为经典遍历系统；前者仅遍历而不混合，后者则具备指数级强混合性（见习题 1.4 与 19.6）。
 
-记第 $n$ 阶 Birkhoff 时间平均算子 $A_n f(x) \coloneqq \frac{1}{n}\sum_{k=0}^{n-1} f(T^k x)$。我们先在 Hilbert 空间中用卷三·第 12 章的正交分解建立 $L^2$ 均方遍历定理，再借助极大遍历引理证明逐点收敛。
+记第 $n$ 阶 Birkhoff 时间平均算子 $A_n f(x) \coloneqq \frac{1}{n}\sum_{k=0}^{n-1} f(T^k x)$。我们先在 Hilbert 空间中用卷三第 12 章的正交分解建立 $L^2$ 均方遍历定理，再借助极大遍历引理证明逐点收敛。
 
 > [!IMPORTANT] 定理 1.11（von Neumann $L^2$ 平均遍历定理）
 > 设 $(X, \mathcal{B}, \mu, T)$ 为保测概率系统，在 $\mathcal{H} \coloneqq L^2(X, \mu)$ 上定义 Koopman 算子 $(Uf)(x) \coloneqq f(Tx)$，记不变子空间 $\mathcal{H}_{\mathrm{inv}} \coloneqq \{f \in \mathcal{H} \mid Uf = f\}$，并记 $P_{\mathrm{inv}}$ 为 $\mathcal{H}$ 到闭子空间 $\mathcal{H}_{\mathrm{inv}}$ 的正交投影。则对任意 $f \in L^2(X, \mu)$，
@@ -296,7 +296,7 @@ $$
 - 若 $Uf = f$，则对任意 $g \in \mathcal{H}$ 有 $\langle g, U^* f \rangle = \langle Ug, f \rangle = \langle Ug, Uf \rangle = \langle g, f \rangle$，故 $U^* f = f$；
 - 若 $U^* f = f$，则 $\|Uf - f\|_2^2 = \|Uf\|_2^2 - 2\operatorname{Re}\langle Uf, f\rangle + \|f\|_2^2 = 2\|f\|_2^2 - 2\operatorname{Re}\langle f, U^* f\rangle = 0$，故 $Uf = f$。
 
-  由卷三·第 12 章 Hilbert 空间正交补定理，有 $\operatorname{im}(I - U)^\perp = \ker(I - U^*) = \ker(I - U) = \mathcal{H}_{\mathrm{inv}}$，因此得正交直和分解
+  由卷三第 12 章 Hilbert 空间正交补定理，有 $\operatorname{im}(I - U)^\perp = \ker(I - U^*) = \ker(I - U) = \mathcal{H}_{\mathrm{inv}}$，因此得正交直和分解
 
 $$
 \mathcal{H} = \mathcal{H}_{\mathrm{inv}} \oplus \overline{\operatorname{im}(I - U)}.
@@ -356,7 +356,7 @@ $$
 
 ### 1.2.2 Kolmogorov–Sinai 测度熵、Shannon–McMillan–Breiman 与变分原理
 
-两个保测动力系统 $(X, \mathcal{B}, \mu, T)$ 与 $(Y, \mathcal{C}, \nu, S)$ 称为**测度同构**，若去掉零测集后存在双可测保测双射 $\Phi$ 使 $\Phi \circ T = S \circ \Phi$。早期遍历论中，Koopman 算子谱无法区分所有具有相同可数 Lebesgue 谱的 Bernoulli 移位（例如 $B(1/2, 1/2)$ 与 $B(1/3, 1/3, 1/3)$）。Kolmogorov 与 Sinai 将信息论的 Shannon 熵引入保测系统，构造出精细的测度同构不变量——**测度熵**，并与卷三·第 14 章的拓扑熵构成精确对偶。
+两个保测动力系统 $(X, \mathcal{B}, \mu, T)$ 与 $(Y, \mathcal{C}, \nu, S)$ 称为**测度同构**，若去掉零测集后存在双可测保测双射 $\Phi$ 使 $\Phi \circ T = S \circ \Phi$。早期遍历论中，Koopman 算子谱无法区分所有具有相同可数 Lebesgue 谱的 Bernoulli 移位（例如 $B(1/2, 1/2)$ 与 $B(1/3, 1/3, 1/3)$）。Kolmogorov 与 Sinai 将信息论的 Shannon 熵引入保测系统，构造出精细的测度同构不变量——**测度熵**，并与卷三第 14 章的拓扑熵构成精确对偶。
 
 > [!NOTE] 定义 1.14（划分熵与 Kolmogorov–Sinai 测度熵）
 > 设 $(X, \mathcal{B}, \mu, T)$ 为保测概率系统。对有限可测划分 $\alpha = \{A_1, \dots, A_r\}$（$A_i$ 两两不交且并集为 $X$），定义**信息函数**与 **Shannon 划分熵**（约定 $0\ln 0 \coloneqq 0$）：
@@ -390,7 +390,7 @@ $$
 > h_\mu(T) \coloneqq \sup_{\alpha \text{ 有限可测划分}} h_\mu(T, \alpha) \in [0, +\infty].
 > $$
 
-显然 $h_\mu(T)$ 仅依赖系统的测度结构，因而是严格的**测度同构不变量**，且满足幂律 $h_\mu(T^k) = k\,h_\mu(T)$（$k \ge 1$，可逆时 $h_\mu(T^{-1}) = h_\mu(T)$）。以下三大核心定理分别解决了测度熵的计算、逐点概率意义以及与卷三·第 14 章拓扑熵的精确衔接：
+显然 $h_\mu(T)$ 仅依赖系统的测度结构，因而是严格的**测度同构不变量**，且满足幂律 $h_\mu(T^k) = k\,h_\mu(T)$（$k \ge 1$，可逆时 $h_\mu(T^{-1}) = h_\mu(T)$）。以下三大核心定理分别解决了测度熵的计算、逐点概率意义以及与卷三第 14 章拓扑熵的精确衔接：
 
 > [!IMPORTANT] 定理 1.15（Kolmogorov–Sinai 生成元定理、Shannon–McMillan–Breiman 与变分原理）
 > 1. **Kolmogorov–Sinai 生成元定理**：若有限可测划分 $\alpha$ 为**单侧生成划分**，即 $\sigma\bigl(\bigcup_{k=0}^\infty T^{-k}\alpha\bigr) = \mathcal{B}$（在忽略零测集意义下；当 $T$ 可逆时允许双侧生成 $\sigma(\bigcup_{k \in {\mathbb{Z}}} T^{-k}\alpha) = \mathcal{B}$），则无需遍历全部划分即可直接算得
@@ -405,7 +405,7 @@ $$
 > $$
 >
 >     在 $\mu$-a.e. 及 $L^1(\mu)$ 意义下成立。
-> 3. **变分原理（衔接卷三·第 14 章拓扑熵）**：设 $(X, d)$ 为紧致度量空间，$T : X \to X$ 为连续映射，记 $\mathcal{M}_T(X)$ 为全体 $T$-不变 Borel 概率测度之集。则卷三·第 14 章定义的 Bowen–Dinaburg 拓扑熵等于全体不变测度熵的上确界：
+> 3. **变分原理（衔接卷三第 14 章拓扑熵）**：设 $(X, d)$ 为紧致度量空间，$T : X \to X$ 为连续映射，记 $\mathcal{M}_T(X)$ 为全体 $T$-不变 Borel 概率测度之集。则卷三第 14 章定义的 Bowen–Dinaburg 拓扑熵等于全体不变测度熵的上确界：
 >
 > $$
 > h_{\mathrm{top}}(T) = \sup_{\mu \in \mathcal{M}_T(X)} h_\mu(T).
@@ -431,9 +431,9 @@ $$
 
   两边同除以 $n$ 并先后令 $n \to \infty$ 与 $m \to \infty$，利用 $\sigma(\alpha_{-m}^{m}) \uparrow \mathcal{B}$ 与 $\lim_{m\to\infty} H_\mu(\beta \mid \alpha_{-m}^{m}) = 0$，亦得 $h_\mu(T, \beta) \le h_\mu(T, \alpha)$。
 
-  **(2)–(3) 机制**：在 (2) 中，分解 $-\ln\mu(\alpha_0^{n-1}(x)) = \sum_{k=0}^{n-1} I_\mu(\alpha \mid \alpha_1^{n-1-k})(T^k x)$，利用条件信息函数序列随 $m \to \infty$ 借鞅收敛趋于极限函数 $g(x) \coloneqq I_\mu(\alpha \mid \bigvee_{j=1}^\infty T^{-j}\alpha)(x)$，再调用 Birkhoff 遍历定理（定理 1.13）立得时间平均收敛于 $\int g\,\mathrm{d}\mu = h_\mu(T, \alpha)$；它表明绝大多数概率质量均匀集中在约 $e^{n h_\mu(T, \alpha)}$ 个典型长度-$n$ 符号轨上（与卷九·第 17 章无损信源编码定理同源）。在 (3) 中，上界 $h_\mu(T) \le h_{\mathrm{top}}(T)$ 须通过紧内逼近、开覆盖与迭代幂次消去常数误差获得：对任意有限可测划分 $\alpha$，用两两不交的紧子集从内部逼近各原子，得到与 $\alpha$ 条件熵差任意小的划分 $\beta = \{K_0, K_1, \dots, K_r\}$ 及相应开覆盖 $\mathcal{U} = \{K_0 \cup K_i\}_{i=1}^r$；因 $\mathcal{U}$ 的每个成员仅与 $\beta$ 中两个原子相交，取小于 $\mathcal{U}$ 之 Lebesgue 数一半的 $\delta > 0$，由极大 $(n, \delta)$-分离集覆盖全空间可知 $\beta_0^{n-1}$ 的非空原子数至多为 $2^n s(n, \delta)$，从而导出 $h_\mu(T) \le h_{\mathrm{top}}(T) + \ln 2$；再将此估计施于幂映射 $T^m$ 并利用 $h_\mu(T^m) = m h_\mu(T)$ 与 $h_{\mathrm{top}}(T^m) = m h_{\mathrm{top}}(T)$ 令 $m \to \infty$，即消去常数 $\ln 2$。反之，逼近上确界的不变测度则沿极大 $(n, \varepsilon)$-分离集构造经验平均测度的弱$^*$ 聚点（Krylov–Bogolyubov 构造）获得。 $\blacksquare$
+  **(2)–(3) 机制**：在 (2) 中，分解 $-\ln\mu(\alpha_0^{n-1}(x)) = \sum_{k=0}^{n-1} I_\mu(\alpha \mid \alpha_1^{n-1-k})(T^k x)$，利用条件信息函数序列随 $m \to \infty$ 借鞅收敛趋于极限函数 $g(x) \coloneqq I_\mu(\alpha \mid \bigvee_{j=1}^\infty T^{-j}\alpha)(x)$，再调用 Birkhoff 遍历定理（定理 1.13）立得时间平均收敛于 $\int g\,\mathrm{d}\mu = h_\mu(T, \alpha)$；它表明绝大多数概率质量均匀集中在约 $e^{n h_\mu(T, \alpha)}$ 个典型长度-$n$ 符号轨上（与卷九第 17 章无损信源编码定理同源）。在 (3) 中，上界 $h_\mu(T) \le h_{\mathrm{top}}(T)$ 须通过紧内逼近、开覆盖与迭代幂次消去常数误差获得：对任意有限可测划分 $\alpha$，用两两不交的紧子集从内部逼近各原子，得到与 $\alpha$ 条件熵差任意小的划分 $\beta = \{K_0, K_1, \dots, K_r\}$ 及相应开覆盖 $\mathcal{U} = \{K_0 \cup K_i\}_{i=1}^r$；因 $\mathcal{U}$ 的每个成员仅与 $\beta$ 中两个原子相交，取小于 $\mathcal{U}$ 之 Lebesgue 数一半的 $\delta > 0$，由极大 $(n, \delta)$-分离集覆盖全空间可知 $\beta_0^{n-1}$ 的非空原子数至多为 $2^n s(n, \delta)$，从而导出 $h_\mu(T) \le h_{\mathrm{top}}(T) + \ln 2$；再将此估计施于幂映射 $T^m$ 并利用 $h_\mu(T^m) = m h_\mu(T)$ 与 $h_{\mathrm{top}}(T^m) = m h_{\mathrm{top}}(T)$ 令 $m \to \infty$，即消去常数 $\ln 2$。反之，逼近上确界的不变测度则沿极大 $(n, \varepsilon)$-分离集构造经验平均测度的弱$^*$ 聚点（Krylov–Bogolyubov 构造）获得。 $\blacksquare$
 
-直接应用定理 1.15 可检视三类典范系统：(i) 对概率向量 $(p_1, \dots, p_r)$ 驱动的 Bernoulli 移位 $\sigma$，第 $0$ 坐标划分 $\alpha$ 是生成划分且各步独立，故 $h_\mu(\sigma) = -\sum_{i=1}^r p_i\ln p_i$——由此严格证明 $B(1/2, 1/2)$（熵 $\ln 2$）与 $B(1/3, 1/3, 1/3)$（熵 $\ln 3$）绝不同构，且均匀测度唯一取达拓扑熵 $\ln r$；(ii) 圆周无理旋转 $T_\alpha$ 的动态细化划分数仅线性增长，故 $h_\mu(T_\alpha) = h_{\mathrm{top}}(T_\alpha) = 0$；(iii) 卷三·第 14 章卷三·第 14.3 节 Arnold 猫映射例 中的二维环面 Arnold 猫映射 $f_A$ 在 Lebesgue 测度 $\lambda$ 下满足 Pesin 熵公式，其测度熵恰等于正 Lyapunov 指数 $h_\lambda(f_A) = \ln\frac{3+\sqrt{5}}{2} = h_{\mathrm{top}}(f_A)$。
+直接应用定理 1.15 可检视三类典范系统：(i) 对概率向量 $(p_1, \dots, p_r)$ 驱动的 Bernoulli 移位 $\sigma$，第 $0$ 坐标划分 $\alpha$ 是生成划分且各步独立，故 $h_\mu(\sigma) = -\sum_{i=1}^r p_i\ln p_i$——由此严格证明 $B(1/2, 1/2)$（熵 $\ln 2$）与 $B(1/3, 1/3, 1/3)$（熵 $\ln 3$）绝不同构，且均匀测度唯一取达拓扑熵 $\ln r$；(ii) 圆周无理旋转 $T_\alpha$ 的动态细化划分数仅线性增长，故 $h_\mu(T_\alpha) = h_{\mathrm{top}}(T_\alpha) = 0$；(iii) 卷三第 14 章卷三第 14.3 节 Arnold 猫映射例 中的二维环面 Arnold 猫映射 $f_A$ 在 Lebesgue 测度 $\lambda$ 下满足 Pesin 熵公式，其测度熵恰等于正 Lyapunov 指数 $h_\lambda(f_A) = \ln\frac{3+\sqrt{5}}{2} = h_{\mathrm{top}}(f_A)$。
 
 ## 1.3 Markov 转移半群、Feller 生成元与 Lévy–Khintchine 分解
 
@@ -482,7 +482,7 @@ $$
 
   **(2)–(3) 要点**：在不可约常返链中，固定参考态 $i_0$，定义一轮游程中访问状态 $j$ 的期望次数 $\mu_j \coloneqq \mathbb{E}_{i_0}\bigl[\sum_{n=0}^{T_{i_0}^+ - 1} \mathbf{1}_{\{X_n = j\}}\bigr]$。直接按一步分解验证知 $\mu = (\mu_j)$ 恒满足 $\mu P = \mu$（唯一不变测度，差一常数倍），其总质量为 $\sum_{j \in S} \mu_j = \mathbb{E}_{i_0}[T_{i_0}^+]$。故可归一化为概率分布 $\pi_j = \mu_j / \mathbb{E}_{i_0}[T_{i_0}^+]$ 当且仅当 $\mathbb{E}_{i_0}[T_{i_0}^+] < \infty$（正常返），取 $j = i_0$（$\mu_{i_0} = 1$）立得 $\pi_{i_0} = 1/\mathbb{E}_{i_0}[T_{i_0}^+]$。对于 (3)，采用 Doeblin **耦合技巧**（coupling）：在乘积空间上独立运行两条同转移矩阵的链 $(X_n, Y_n)$，分别以 $X_0 = i$ 与 $Y_0 \sim \pi$ 出发，记首次相遇停时 $\tau \coloneqq \inf\{n \ge 0 \mid X_n = Y_n\}$。由不可约性与非周期性，乘积链亦不可约且正常返（以 $\pi \otimes \pi$ 为平稳分布），故 ${\mathbb{P}}(\tau < \infty) = 1$。自 $\tau$ 之后令两条链粘合同步，由于 $Y_n \sim \pi$ 恒成立，耦合不等式立得 $\|p_{i\cdot}^{(n)} - \pi\|_{\mathrm{TV}} \le {\mathbb{P}}(X_n \neq Y_n) \le {\mathbb{P}}(\tau > n) \to 0$。 $\blacksquare$
 
-由定理 1.16(1) 立得经典的 **P\'olya 随机游走维数定理**：${\mathbb{Z}}^d$ 上简单对称随机游走由 Stirling 公式有 $p_{00}^{(2n)} \asymp n^{-d/2}$，级数 $\sum n^{-d/2}$ 在 $d = 1, 2$ 发散而在 $d \ge 3$ 收敛，故简单对称随机游走在一、二维零常返，在三维及以上非常返（第 3 章布朗运动将呈现完全相同的临界维数 $d = 2$）；而细致平衡条件则是卷十·第 15 章 Metropolis–Hastings 与 MCMC 采样的核心理论基石。
+由定理 1.16(1) 立得经典的 **P\'olya 随机游走维数定理**：${\mathbb{Z}}^d$ 上简单对称随机游走由 Stirling 公式有 $p_{00}^{(2n)} \asymp n^{-d/2}$，级数 $\sum n^{-d/2}$ 在 $d = 1, 2$ 发散而在 $d \ge 3$ 收敛，故简单对称随机游走在一、二维零常返，在三维及以上非常返（第 3 章布朗运动将呈现完全相同的临界维数 $d = 2$）；而细致平衡条件则是卷十第 15 章 Metropolis–Hastings 与 MCMC 采样的核心理论基石。
 
 将离散步长替换为连续停留时间，即得可数状态**连续时间 Markov 链**（CTMC）$(X_t)_{t \ge 0}$：转移半群 $P(t) = (p_{ij}(t))$ 满足 $P(t+s) = P(t)P(s)$，其导数矩阵 $Q \coloneqq P'(0)$（称**转移速率矩阵**或 $Q$-矩阵）满足非对角元 $q_{ij} \ge 0$（$i \neq j$）与行和为零 $q_{ii} = -q_i \coloneqq -\sum_{j \neq i} q_{ij}$。轨道演化遵循两步微观律：在状态 $i$ 处停留独立指数时间 $\mathrm{Exp}(q_i)$，随后以跳转概率 $r_{ij} = q_{ij}/q_i$（$q_i > 0$）跃迁至 $j$。对非爆破（特别地有限状态）CTMC，$P(t)$ 满足 **Kolmogorov 后向与前向微分方程** $P'(t) = Q P(t) = P(t) Q$（有限状态即矩阵指数 $P(t) = e^{tQ}$），平稳分布方程化为线性代数平衡 $\pi Q = 0$（细致平衡 $\pi_i q_{ij} = \pi_j q_{ji}$）。下方 Feller 半群正是将 $Q$-矩阵与 $e^{tQ}$ 推广至一般局部紧连续状态空间的泛函分析框架。
 
@@ -503,7 +503,7 @@ $$
 >
 >   其对应 Kolmogorov 后向演化方程 $\frac{\mathrm{d}}{\mathrm{d} t} P_t f = \mathcal{L} P_t f = P_t \mathcal{L} f$。
 
-直接调用卷三·第 16 章的 **Hille–Yosida 算子半群定理**，我们立得 Feller 生成元的完整刻画（Hille–Yosida–Ray 定理）：稠定线性算子 $(\mathcal{L}, D(\mathcal{L}))$ 生成唯一 Feller 半群，当且仅当它满足**正极大值原理**（若 $f \in D(\mathcal{L})$ 在 $x_0$ 达到非负全局最大值，则 $\mathcal{L} f(x_0) \le 0$——此即 $C_0(E)$ 中的耗散性条件）且对某 $\lambda > 0$ 有值域满射 $\operatorname{im}(\lambda I - \mathcal{L}) = C_0(E)$。表 1.1 汇总了贯穿后文的核心 Markov 生成元谱系：
+直接调用卷三第 16 章的 **Hille–Yosida 算子半群定理**，我们立得 Feller 生成元的完整刻画（Hille–Yosida–Ray 定理）：稠定线性算子 $(\mathcal{L}, D(\mathcal{L}))$ 生成唯一 Feller 半群，当且仅当它满足**正极大值原理**（若 $f \in D(\mathcal{L})$ 在 $x_0$ 达到非负全局最大值，则 $\mathcal{L} f(x_0) \le 0$——此即 $C_0(E)$ 中的耗散性条件）且对某 $\lambda > 0$ 有值域满射 $\operatorname{im}(\lambda I - \mathcal{L}) = C_0(E)$。表 1.1 汇总了贯穿后文的核心 Markov 生成元谱系：
 
 
 
@@ -580,7 +580,7 @@ $$
 (\mathcal{L} f)(x) = \int_{\mathbb{R}} \psi(2\pi\xi)\,\widehat{f}(\xi)\,e^{2\pi i x \xi}\,\mathrm{d}\xi.
 $$
 
-这一形式与卷三·第 18 章的常系数拟微分算子结构相通，但特征指数 $\psi(2\pi\xi)$ 一般仅连续且至多二次增长，在零频 $\xi = 0$ 处未必光滑，因此未必属于卷三·第 18 章全域光滑的 Hörmander 符号类，而需在更宽的广义拟微分算子框架下理解。特别地，当 $b = \sigma = 0$ 且 $\nu(\mathrm{d} y) = c_\alpha |y|^{-1-\alpha}\,\mathrm{d} y$（$\alpha \in (0, 2)$）时，得到**对称 $\alpha$-稳定 Lévy 过程**，其特征指数 $\psi(u) = -c|u|^\alpha$ 在 $u = 0$ 处不光滑，过程具有严格自相似标度 $X_{at} \stackrel{d}{=} a^{1/\alpha} X_t$（$\alpha = 2$ 退化为布朗扩散，$\alpha = 1$ 为 Cauchy 过程）。
+这一形式与卷三第 18 章的常系数拟微分算子结构相通，但特征指数 $\psi(2\pi\xi)$ 一般仅连续且至多二次增长，在零频 $\xi = 0$ 处未必光滑，因此未必属于卷三第 18 章全域光滑的 Hörmander 符号类，而需在更宽的广义拟微分算子框架下理解。特别地，当 $b = \sigma = 0$ 且 $\nu(\mathrm{d} y) = c_\alpha |y|^{-1-\alpha}\,\mathrm{d} y$（$\alpha \in (0, 2)$）时，得到**对称 $\alpha$-稳定 Lévy 过程**，其特征指数 $\psi(u) = -c|u|^\alpha$ 在 $u = 0$ 处不光滑，过程具有严格自相似标度 $X_{at} \stackrel{d}{=} a^{1/\alpha} X_t$（$\alpha = 2$ 退化为布朗扩散，$\alpha = 1$ 为 Cauchy 过程）。
 
 **更新理论与排队论基础（M/M/1 与 Little 定律）**。将 Poisson 过程的指数间隔放宽为一般独立同分布正随机变量列 $\{T_k\}_{k=1}^\infty$（均值 $\mu \coloneqq \mathbb{E}[T_1] \in (0, \infty)$），记到达时刻 $S_n \coloneqq \sum_{k=1}^n T_k$（$S_0 = 0$）、计数过程 $N(t) \coloneqq \sup\{n \ge 0 \mid S_n \le t\}$ 与**更新函数** $m(t) \coloneqq \mathbb{E}[N(t)]$，即得**更新过程**（renewal process），它是计算可靠性与排队网络的基本模型：
 
@@ -595,7 +595,7 @@ $$
 
   **机制说明**：初等更新定理的逐路径极限直接源于挟逼不等式 $S_{N(t)} \le t < S_{N(t)+1}$ 两边除以 $N(t)$ 并调用 SLLN（定理 1.4），而期望极限 $\frac{m(t)}{t} \to \frac{1}{\mu}$ 则借 Wald 恒等式 $\mathbb{E}[S_{N(t)+1}] = \mu(m(t) + 1)$（由第 2 章可选停时定理导出）加上截断余项估计得到；Little 定律的逐路径机理在于对 $[0, T]$ 内总顾客–时间面积作二重计数：$\int_0^T Q_t\,\mathrm{d} t \approx \sum_{k=1}^{N(T)} W_k$（边界误差 $o(T)$），两端除以 $T$ 即得 $\frac{1}{T}\int_0^T Q_t\,\mathrm{d} t = \frac{N(T)}{T}\cdot\frac{1}{N(T)}\sum_{k=1}^{N(T)} W_k + o(1) \to \lambda W$（在 M/M/1 队列中立见 $\frac{\rho}{1-\rho} = \lambda\cdot\frac{1}{\mu-\lambda}$）。
 
-## 1.4 数值镜像：大偏差重要抽样、无理旋转与重尾 Lévy 跳跃
+## 1.4 数值实验：大偏差重要抽样、无理旋转与重尾 Lévy 跳跃
 
 ### Python / NumPy + SciPy：Cramér 倾移抽样、遍历收敛与 Lévy 重尾对比
 
@@ -668,9 +668,9 @@ if __name__ == "__main__":
   **现象解读**：在 $n = 40,\, a = 2.0$ 处，精确尾概率为 $2.8087 \times 10^{-7}$，$5 \times 10^4$ 次朴素抽样完全零命中（$0.0000$），而指数倾移重要抽样在同样样本量下即给出 $2.7750 \times 10^{-7} \pm 3.43 \times 10^{-9}$ 的高精度无偏估计，与 Cramér 指数速率 $I(2) \approx 0.30685$（含次指数多项式修正使 $-\frac{1}{n}\ln{\mathbb{P}} \approx 0.37713$）相符。同时，Diophantine 无理数 $\sqrt{2}$ 驱动的圆周旋转在 $N = 10^5$ 时误差降至 $3.87 \times 10^{-6}$（呈近似 $O(N^{-1})$ 的遍历平均收敛，远快于随机采样的 $O(N^{-1/2})$）。最后，万步增量的“最大增量 / 中位增量”比值在高斯布朗运动中仅约 $5.8$，在 $\alpha = 1.2$ 稳定 Lévy 过程中达到 $1325.9$，而复合 Poisson 仅有 $43$ 次孤立大跳，三种微观路径特征对比清晰。
 
 > [!NOTE] 多维视角贯通：概率、遍历与半群的统一
-> - **Fourier 与凸对偶视角**：特征函数把独立和卷积变为乘积，支撑 Lévy 连续性与 CLT；而对数矩母函数的 Legendre–Fenchel 共轭则把指数倾移转化为 Cramér 速率函数（直连卷三·第 6 章凸不等式与信息论相对熵）。
-> - **算子谱与遍历视角**：von Neumann 定理揭示时间平均本质是 Koopman 算子向特征值 $1$ 空间的正交投影；Birkhoff 定理将其下放至 $L^1$ 逐点极限，连接卷三·第 14 章混沌动力系统与统计力学。
-> - **半群与拟微分视角**：Feller 生成元将 Markov 过程直连卷三·第 16 章 Hille–Yosida 理论，而 Lévy–Khintchine 特征指数直接充当非局部 Fourier 乘子与广义拟微分算子的符号，与卷三·第 18 章的符号演算遥相呼应。
+> - **Fourier 与凸对偶视角**：特征函数把独立和卷积变为乘积，支撑 Lévy 连续性与 CLT；而对数矩母函数的 Legendre–Fenchel 共轭则把指数倾移转化为 Cramér 速率函数（直连卷三第 6 章凸不等式与信息论相对熵）。
+> - **算子谱与遍历视角**：von Neumann 定理揭示时间平均本质是 Koopman 算子向特征值 $1$ 空间的正交投影；Birkhoff 定理将其下放至 $L^1$ 逐点极限，连接卷三第 14 章混沌动力系统与统计力学。
+> - **半群与拟微分视角**：Feller 生成元将 Markov 过程直连卷三第 16 章 Hille–Yosida 理论，而 Lévy–Khintchine 特征指数直接充当非局部 Fourier 乘子与广义拟微分算子的符号，与卷三第 18 章的符号演算遥相呼应。
 
 ## 本章习题
 
@@ -681,9 +681,9 @@ $$
 \limsup_{n \to \infty} \frac{X_n}{\ln n} = 1 \qquad \text{a.s.}
 $$
 2. **1.2** **[基础]**
-    设标准 Cauchy 随机变量 $X$ 具有密度 $f(x) = \frac{1}{\pi(1 + x^2)}$（$x \in {\mathbb{R}}$）。利用卷三·第 7 章留数定理（或 Fourier 逆转）验证其特征函数为 $\varphi_X(t) = e^{-|t|}$，并由此证明：若 $X_1, \dots, X_n$ 为独立标准 Cauchy 变量，则样本均值 $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$ 与 $X_1$ 同分布（故弱/强大数定律均失效）。
+    设标准 Cauchy 随机变量 $X$ 具有密度 $f(x) = \frac{1}{\pi(1 + x^2)}$（$x \in {\mathbb{R}}$）。利用卷三第 7 章留数定理（或 Fourier 逆转）验证其特征函数为 $\varphi_X(t) = e^{-|t|}$，并由此证明：若 $X_1, \dots, X_n$ 为独立标准 Cauchy 变量，则样本均值 $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$ 与 $X_1$ 同分布（故弱/强大数定律均失效）。
 3. **1.3** **[进阶]**
-    显式计算下列两个分布的 Cramér 速率函数 $I(a) = \sup_{\theta \in {\mathbb{R}}}(\theta a - \Lambda(\theta))$：(a) $\mathrm{Exp}(1)$（$a > 0$）；(b) $\mathrm{Bernoulli}(p)$（$p \in (0, 1),\, a \in (0, 1)$），并指出后者恰等于二元相对熵 $D_{\mathrm{KL}}(\mathrm{Ber}(a) \,\|\, \mathrm{Ber}(p))$（信息论中的 KL 散度与信息散度不等式分别见卷九·第 17 章与卷七·第 6 章）。最后证明对一般满足 $\Lambda$ 光滑且方差 $\sigma^2 > 0$ 的分布，在均值处必有 $I(\mu) = I'(\mu) = 0$ 与 $I''(\mu) = 1/\sigma^2$（阐释 LDP 速率函数在局部如何退化为 CLT 高斯二次指数）。
+    显式计算下列两个分布的 Cramér 速率函数 $I(a) = \sup_{\theta \in {\mathbb{R}}}(\theta a - \Lambda(\theta))$：(a) $\mathrm{Exp}(1)$（$a > 0$）；(b) $\mathrm{Bernoulli}(p)$（$p \in (0, 1),\, a \in (0, 1)$），并指出后者恰等于二元相对熵 $D_{\mathrm{KL}}(\mathrm{Ber}(a) \,\|\, \mathrm{Ber}(p))$（信息论中的 KL 散度与信息散度不等式分别见卷九第 17 章与卷七第 6 章）。最后证明对一般满足 $\Lambda$ 光滑且方差 $\sigma^2 > 0$ 的分布，在均值处必有 $I(\mu) = I'(\mu) = 0$ 与 $I''(\mu) = 1/\sigma^2$（阐释 LDP 速率函数在局部如何退化为 CLT 高斯二次指数）。
 4. **1.4** **[进阶]**
     设 $\alpha \in {\mathbb{R}} \setminus {\mathbb{Q}}$，考察单位圆周 ${\mathbb{T}} = {\mathbb{R}}/{\mathbb{Z}}$ 配 Lebesgue 测度 $\mu$ 上的无理旋转 $T_\alpha(x) = (x + \alpha) \bmod 1$。(a) 利用 $L^2({\mathbb{T}})$ 的 Fourier 展开证明 $T_\alpha$ 遍历；(b) 证明 $T_\alpha$ **并非强混合**（即存在可测集 $A$ 使 $\mu(A \cap T_\alpha^{-n} A)$ 不收敛于 $\mu(A)^2$，提示：取一列满足 $n_k \alpha \bmod 1 \to 0$ 的子列）。
 5. **1.5** **[挑战]**

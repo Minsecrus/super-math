@@ -3,7 +3,7 @@
 > [!TIP] 信息流、最优预测与公平博弈的守恒律
 > 若第 1 章研究的是“全局一次性观测”下的统计极限，那么现代随机分析真正迈入动态世界的门槛，在于用数学精准刻画**随时间递增的信息流（滤子）**。给定当前掌握的部分信息 $\mathcal{G} \subseteq \mathcal{F}$，对未知随机量 $X$ 的最佳估计是什么？
 >
-> - **条件期望的几何与测度刻画**：在 $L^2$ 中，$\mathbb{E}[X \mid \mathcal{G}]$ 恰是向已知信息子空间 $L^2(\mathcal{G})$ 的**正交投影**（均方最优预测）；在一般 $L^1$ 中，卷三·第 5 章的 **Radon–Nikodym 定理**保证了它的存在性与唯一性；
+> - **条件期望的几何与测度刻画**：在 $L^2$ 中，$\mathbb{E}[X \mid \mathcal{G}]$ 恰是向已知信息子空间 $L^2(\mathcal{G})$ 的**正交投影**（均方最优预测）；在一般 $L^1$ 中，卷三第 5 章的 **Radon–Nikodym 定理**保证了它的存在性与唯一性；
 > - **鞅与停时**：**鞅**（martingale）是“未来条件期望恒等于当下”的公平博弈抽象；**Doob 极大不等式**控制全路径最大振幅，**Doob 上穿引理与鞅收敛定理**保证 $L^1$ 有界下鞅几乎必然收敛，而**可选停时定理**界定了何时“择机离场”仍保持期望守恒；
 > - **走向随机微积分的桥梁**：**Doob–Meyer 分解**将任意带趋势的下鞅唯一拆解为“公平噪声（鞅或局部鞅）+ 可预测递增补偿过程”，直接引出第 3 章布朗二次变差与 It\^o 积分。
 
@@ -30,9 +30,9 @@
 > \mathbb{E}\Bigl[\bigl(X - \mathbb{E}[X \mid \mathcal{G}]\bigr)^2\Bigr] = \inf_{Z \in L^2(\Omega, \mathcal{G}, {\mathbb{P}})} \mathbb{E}\bigl[(X - Z)^2\bigr].
 > $$
 
-**证明.** **轨道一（$L^2$ Hilbert 正交投影构造）**：当 $X \in L^2(\Omega, \mathcal{F}, {\mathbb{P}})$ 时，$L^2(\Omega, \mathcal{G}, {\mathbb{P}})$ 是 Hilbert 空间 $L^2(\Omega, \mathcal{F}, {\mathbb{P}})$ 的闭线性子空间。由卷三·第 12 章 Hilbert 正交投影定理，存在唯一 $Y \in L^2(\Omega, \mathcal{G}, {\mathbb{P}})$ 极小化 $\|X - Z\|_{L^2}$ 且满足正交性 $\langle X - Y, Z \rangle = 0$（$\forall Z \in L^2(\mathcal{G})$）。取 $Z = \mathbf{1}_G$（$G \in \mathcal{G}$），立得 $\int_G Y\,\mathrm{d}{\mathbb{P}} = \int_G X\,\mathrm{d}{\mathbb{P}}$，且由 $L^2 \subseteq L^1$ 即知 $Y = \mathbb{E}[X \mid \mathcal{G}]$。
+**证明.** **轨道一（$L^2$ Hilbert 正交投影构造）**：当 $X \in L^2(\Omega, \mathcal{F}, {\mathbb{P}})$ 时，$L^2(\Omega, \mathcal{G}, {\mathbb{P}})$ 是 Hilbert 空间 $L^2(\Omega, \mathcal{F}, {\mathbb{P}})$ 的闭线性子空间。由卷三第 12 章 Hilbert 正交投影定理，存在唯一 $Y \in L^2(\Omega, \mathcal{G}, {\mathbb{P}})$ 极小化 $\|X - Z\|_{L^2}$ 且满足正交性 $\langle X - Y, Z \rangle = 0$（$\forall Z \in L^2(\mathcal{G})$）。取 $Z = \mathbf{1}_G$（$G \in \mathcal{G}$），立得 $\int_G Y\,\mathrm{d}{\mathbb{P}} = \int_G X\,\mathrm{d}{\mathbb{P}}$，且由 $L^2 \subseteq L^1$ 即知 $Y = \mathbb{E}[X \mid \mathcal{G}]$。
 
-  **轨道二（一般 $L^1$ 的 Radon–Nikodym 完整证明）**：先设 $X \ge 0$ 且 $X \in L^1$。在可测空间 $(\Omega, \mathcal{G})$ 上定义有限正测度 $\nu(G) \coloneqq \int_G X\,\mathrm{d}{\mathbb{P}}$（$G \in \mathcal{G}$）。若 $G \in \mathcal{G}$ 满足 ${\mathbb{P}}(G) = 0$，则必有 $\nu(G) = 0$，即 $\nu \ll {\mathbb{P}}|_{\mathcal{G}}$。由卷三·第 5 章 Radon–Nikodym 定理，存在 $\mathcal{G}$-可测非负函数 $Y = \frac{\mathrm{d}\nu}{\mathrm{d}{\mathbb{P}}|_{\mathcal{G}}} \in L^1(\Omega, \mathcal{G}, {\mathbb{P}})$ 使对一切 $G \in \mathcal{G}$ 均有 $\int_G Y\,\mathrm{d}{\mathbb{P}} = \nu(G) = \int_G X\,\mathrm{d}{\mathbb{P}}$。对一般 $X \in L^1$，拆为正负部 $X = X^+ - X^-$ 并令 $Y \coloneqq Y^+ - Y^-$，由线性性满足定义。
+  **轨道二（一般 $L^1$ 的 Radon–Nikodym 完整证明）**：先设 $X \ge 0$ 且 $X \in L^1$。在可测空间 $(\Omega, \mathcal{G})$ 上定义有限正测度 $\nu(G) \coloneqq \int_G X\,\mathrm{d}{\mathbb{P}}$（$G \in \mathcal{G}$）。若 $G \in \mathcal{G}$ 满足 ${\mathbb{P}}(G) = 0$，则必有 $\nu(G) = 0$，即 $\nu \ll {\mathbb{P}}|_{\mathcal{G}}$。由卷三第 5 章 Radon–Nikodym 定理，存在 $\mathcal{G}$-可测非负函数 $Y = \frac{\mathrm{d}\nu}{\mathrm{d}{\mathbb{P}}|_{\mathcal{G}}} \in L^1(\Omega, \mathcal{G}, {\mathbb{P}})$ 使对一切 $G \in \mathcal{G}$ 均有 $\int_G Y\,\mathrm{d}{\mathbb{P}} = \nu(G) = \int_G X\,\mathrm{d}{\mathbb{P}}$。对一般 $X \in L^1$，拆为正负部 $X = X^+ - X^-$ 并令 $Y \coloneqq Y^+ - Y^-$，由线性性满足定义。
 
   **唯一性**：若 $Y_1, Y_2$ 均满足定义，考察集合 $G_+ \coloneqq \{Y_1 - Y_2 > 0\} \in \mathcal{G}$。则 $\int_{G_+}(Y_1 - Y_2)\,\mathrm{d}{\mathbb{P}} = \int_{G_+} X\,\mathrm{d}{\mathbb{P}} - \int_{G_+} X\,\mathrm{d}{\mathbb{P}} = 0$；因被积函数在 $G_+$ 上严格为正，必有 ${\mathbb{P}}(G_+) = 0$。对称地 ${\mathbb{P}}(Y_2 > Y_1) = 0$，故 $Y_1 = Y_2$ a.s.。 $\blacksquare$
 
@@ -102,7 +102,7 @@ $$
     = \int_{\{X_n^* \ge \lambda\}} X_n\,\mathrm{d}{\mathbb{P}}.
 $$
 
-  **(2)** 为避免除以 $\infty$，先对任意截断常数 $K > 0$ 记 $Y \coloneqq X_n^* \wedge K$（显然 $\|Y\|_{L^p} \le K < \infty$）。借助卷三·第 4 章层饼公式与 Fubini–Tonelli 定理，注意到对 $\lambda \in (0, K]$ 有 $\{Y \ge \lambda\} = \{X_n^* \ge \lambda\}$，代入 (1) 得：
+  **(2)** 为避免除以 $\infty$，先对任意截断常数 $K > 0$ 记 $Y \coloneqq X_n^* \wedge K$（显然 $\|Y\|_{L^p} \le K < \infty$）。借助卷三第 4 章层饼公式与 Fubini–Tonelli 定理，注意到对 $\lambda \in (0, K]$ 有 $\{Y \ge \lambda\} = \{X_n^* \ge \lambda\}$，代入 (1) 得：
 
 $$
 \begin{aligned}
@@ -114,7 +114,7 @@ $$
 \end{aligned}
 $$
 
-  对右端应用卷三·第 6 章 Hölder 不等式（共轭指标 $p$ 与 $q = p/(p-1)$）：
+  对右端应用卷三第 6 章 Hölder 不等式（共轭指标 $p$ 与 $q = p/(p-1)$）：
 
 $$
 \mathbb{E}[Y^p] \le \frac{p}{p - 1}\,\|X_n\|_{L^p}\,\bigl(\mathbb{E}[Y^p]\bigr)^{(p-1)/p}.
@@ -164,7 +164,7 @@ $$
 
   后者为可数个零测集之并，概率为 $0$。故极限 $X_\infty \coloneqq \lim_{n\to\infty} X_n$ 几乎必然存在。最后验证 $X_\infty \in L^1$：利用 $|X_n| = 2X_n^+ - X_n$ 及下鞅性 $\mathbb{E}[X_n] \ge \mathbb{E}[X_0]$，有 $\mathbb{E}[|X_n|] \le 2\sup_k \mathbb{E}[X_k^+] - \mathbb{E}[X_0] < \infty$；由 Fatou 引理得 $\mathbb{E}[|X_\infty|] \le \liminf_{n\to\infty}\mathbb{E}[|X_n|] < \infty$，从而 $X_\infty$ 几乎必然有限且可积。对非负上鞅 $Z_n \ge 0$，令 $X_n = -Z_n \le 0$ 满足 $X_n^+ \equiv 0$ 即得推论。 $\blacksquare$
 
-然而，$L^1$ 有界鞅的几乎必然收敛**并不自动保证 $L^1$ 收敛**。要跨越 a.s. 收敛与 $L^1$ 收敛之间的差距，恰需**一致可积性**（uniform integrability, UI）：随机变量族 $\mathcal{C} \subseteq L^1$ 称为一致可积，若 $\lim_{K \to \infty} \sup_{X \in \mathcal{C}} \mathbb{E}[|X|\mathbf{1}_{\{|X| > K\}}] = 0$。（例如 $L^p$ 有界族（$p > 1$）或被单一 $L^1$ 函数控制的族皆自动一致可积。）由 Vitali 收敛定理（$X_n \xrightarrow{{\mathbb{P}}} X$ 且 UI $\iff X_n \xrightarrow{L^1} X$）立得闭鞅的充要刻画：
+然而 $L^1$ 有界鞅的几乎必然收敛**并不自动保证 $L^1$ 收敛**。要跨越 a.s. 收敛与 $L^1$ 收敛之间的差距，恰需**一致可积性**（uniform integrability, UI）：随机变量族 $\mathcal{C} \subseteq L^1$ 称为一致可积，若 $\lim_{K \to \infty} \sup_{X \in \mathcal{C}} \mathbb{E}[|X|\mathbf{1}_{\{|X| > K\}}] = 0$。（例如 $L^p$ 有界族（$p > 1$）或被单一 $L^1$ 函数控制的族皆自动一致可积。）由 Vitali 收敛定理（$X_n \xrightarrow{{\mathbb{P}}} X$ 且 UI $\iff X_n \xrightarrow{L^1} X$）立得闭鞅的充要刻画：
 
 > [!IMPORTANT] 定理 2.9（一致可积鞅的 $L^1$ 收敛定理）
 > 设 $(M_n)_{n \ge 0}$ 为鞅，记 $\mathcal{F}_\infty \coloneqq \sigma\bigl(\bigcup_{n=0}^\infty \mathcal{F}_n\bigr)$。以下四条等价：
@@ -267,7 +267,7 @@ $$
 
   表明 $(U_{k \wedge \tau^*})_{k=n}^N$ 为鞅。从而 $U_n = \mathbb{E}[U_{N \wedge \tau^*} \mid \mathcal{F}_n] = \mathbb{E}[U_{\tau^*} \mid \mathcal{F}_n] = \mathbb{E}[Z_{\tau^*} \mid \mathcal{F}_n]$，证毕。 $\blacksquare$
 
-在连续时间扩散过程情形（如美式期权定价），Snell 包络 $U_t = v(t, X_t)$ 满足互补变分不等式 $\min\bigl(-(\partial_t + \mathcal{L})v,\; v - g\bigr) = 0$，其停时区域 $\{v = g\}$ 正对应卷三·第 17 章障碍问题中的重合集，而继续持有区与停时区的分界线即是自由边界。
+在连续时间扩散过程情形（如美式期权定价），Snell 包络 $U_t = v(t, X_t)$ 满足互补变分不等式 $\min\bigl(-(\partial_t + \mathcal{L})v,\; v - g\bigr) = 0$，其停时区域 $\{v = g\}$ 正对应卷三第 17 章障碍问题中的重合集，而继续持有区与停时区的分界线即是自由边界。
 
 ### 2.3.2 Doob–Meyer 分解、BDG 不等式与鞅表示定理
 
@@ -293,7 +293,7 @@ $$
 
   (2) 连续时间下无法对“相邻两步”直接求和，需沿二进分划做离散 Doob 分解并借类 $(\mathrm{DL})$ 与弱 $L^1$ 紧性取极限。其核心推论是：对任意连续平方可积鞅 $(M_t)$，下鞅 $M_t^2$ 具有唯一连续递增补偿过程 $\langle M \rangle_t$ 使 $M_t^2 - \langle M \rangle_t$ 成为鞅（对一般连续局部鞅则为局部鞅）；对第 3 章的标准布朗运动 $B_t$，这恰给出 $[B]_t = \langle B \rangle_t = t$，为一般半鞅随机积分奠定基础。 $\blacksquare$
 
-定理 2.13 赋予连续局部鞅以二次变差 $\langle M \rangle_t$。在随机微分方程的高阶矩估计与半鞅分析中，需要用二次变差 $\langle M \rangle_T^{1/2}$ 双向精确控制整条轨迹的极大值 $M_T^* \coloneqq \sup_{0 \le t \le T} |M_t|$；这由经典的 **Burkholder–Davis–Gundy（BDG）不等式**给出（它是卷三·第 10 章 Littlewood–Paley 平方函数等价定理在鞅论中的精确对应）。
+定理 2.13 赋予连续局部鞅以二次变差 $\langle M \rangle_t$。在随机微分方程的高阶矩估计与半鞅分析中，需要用二次变差 $\langle M \rangle_T^{1/2}$ 双向精确控制整条轨迹的极大值 $M_T^* \coloneqq \sup_{0 \le t \le T} |M_t|$；这由经典的 **Burkholder–Davis–Gundy（BDG）不等式**给出（它是卷三第 10 章 Littlewood–Paley 平方函数等价定理在鞅论中的精确对应）。
 
 > [!IMPORTANT] 定理 2.14（Burkholder–Davis–Gundy（BDG）不等式）
 > 对任意指数 $p \in (0, \infty)$，存在仅依赖 $p$ 的普适常数 $0 < c_p \le C_p < \infty$，使得对任意初值 $M_0 = 0$ 的连续局部鞅 $(M_t)_{t \ge 0}$ 及任意停时 $T$，均有双向矩等价估计：
@@ -348,11 +348,11 @@ $$
 \mathbb{E}\!\left[Z \exp\!\left(\sum_{k=1}^{m} \alpha_k \cdot (B_{t_k} - B_{t_{k-1}})\right)\right] = 0.
 $$
 
-  左端作为复变量 $(\alpha_1, \dots, \alpha_m) \in {\mathbb{C}}^{md}$ 的整函数在 ${\mathbb{R}}^{md}$ 上恒为零，由卷三·第 7 章解析延拓唯一性在纯虚轴 $\alpha_k = i\lambda_k$（$\lambda_k \in {\mathbb{R}}^d$）上亦恒为零。再由有限维特征函数唯一性及单调类定理，对一切 $A \in \mathcal{F}_T^B$ 均有 $\mathbb{E}[Z\mathbf{1}_A] = 0$，迫使 $Z = 0$ a.s.。故 $\mathcal{V} = L^2(\mathcal{F}_T^B)$，对 $F = M_T$ 取条件期望 $\mathbb{E}[\cdot \mid \mathcal{F}_t^B]$ 即立得 (2)。 $\blacksquare$
+  左端作为复变量 $(\alpha_1, \dots, \alpha_m) \in {\mathbb{C}}^{md}$ 的整函数在 ${\mathbb{R}}^{md}$ 上恒为零，由卷三第 7 章解析延拓唯一性在纯虚轴 $\alpha_k = i\lambda_k$（$\lambda_k \in {\mathbb{R}}^d$）上亦恒为零。再由有限维特征函数唯一性及单调类定理，对一切 $A \in \mathcal{F}_T^B$ 均有 $\mathbb{E}[Z\mathbf{1}_A] = 0$，迫使 $Z = 0$ a.s.。故 $\mathcal{V} = L^2(\mathcal{F}_T^B)$，对 $F = M_T$ 取条件期望 $\mathbb{E}[\cdot \mid \mathcal{F}_t^B]$ 即立得 (2)。 $\blacksquare$
 
 鞅表示定理不仅是金融数学中完全市场动态复制（Black–Scholes 对冲）的理论支柱，其被积过程 $H_s$ 的显式计算也将由第 3 章 Malliavin 演算中的 Clark–Ocone 公式给出。
 
-## 2.4 数值镜像：赌徒破产停时与非一致可积鞅反例
+## 2.4 数值实验：赌徒破产停时与非一致可积鞅反例
 
 ### Python / NumPy：双边界停时解析核验与乘性非 UI 鞅质量逃逸
 
@@ -407,8 +407,8 @@ if __name__ == "__main__":
   **现象解读**：在双边界随机游走中，$p = 0.5$ 时实测胜率 $0.3769$ 与期望停时 $60.40$ 精确逼近解析解 $0.3750$ 与 $60.00$；当胜率微降至 $p = 0.45$，指数鞅公式预测胜率骤跌至 $0.0981$、期望停时 $44.31$，模拟值 $0.0951$ 与 $44.36$ 高度吻合。另一方面，考察非一致可积乘性鞅 $M_n$：至 $n = 50$ 时样本均值维持在 $0.9390$，但中位数已跌至 $7.53 \times 10^{-4}$；至 $n = 150$ 时 $97.06\%$ 的轨道低于 $10^{-4}$（中位数 $4.26 \times 10^{-10}$），样本均值却因极个别大幅上跳而波动至 $1.7638$；至 $n = 300$ 时 $99.98\%$ 轨道低于 $10^{-4}$、中位数为 $1.82 \times 10^{-19}$、样本均值跌至 $0.0000$——尽管严格数学上 $\mathbb{E}[M_{300}] \equiv 1$，全部概率质量已被压缩进 $50{,}000$ 次采样几乎难以触及的极高尾部事件之中。
 
 > [!NOTE] 多维视角贯通：条件期望、鞅论与随机微积分的接口
-> - **Hilbert 几何与测度对偶视角**：条件期望把卷三·第 12 章的正交投影（$L^2$ 均方滤波）与卷三·第 5 章的 Radon–Nikodym 密度（$L^1$ 一般定义）统一起来，将在第 3.3 节非线性滤波中表现为贝叶斯最优估计器 $\pi_t(f) = \mathbb{E}[f(X_t)\mid\mathcal{Y}_t]$。
-> - **极大控制与弱-强跃迁视角**：Doob 极大不等式（恰似卷三·第 10 章 Hardy–Littlewood 极大算子的概率镜像）将终点 $L^p$ 控制整条轨迹；一致可积性精准划出几乎必然收敛通往 $L^1$ 收敛与可选停时定理的通行边界。
+> - **Hilbert 几何与测度对偶视角**：条件期望把卷三第 12 章的正交投影（$L^2$ 均方滤波）与卷三第 5 章的 Radon–Nikodym 密度（$L^1$ 一般定义）统一起来，将在第 3.3 节非线性滤波中表现为贝叶斯最优估计器 $\pi_t(f) = \mathbb{E}[f(X_t)\mid\mathcal{Y}_t]$。
+> - **极大控制与弱-强跃迁视角**：Doob 极大不等式（恰似卷三第 10 章 Hardy–Littlewood 极大算子的概率镜像）将终点 $L^p$ 控制整条轨迹；一致可积性精准划出几乎必然收敛通往 $L^1$ 收敛与可选停时定理的通行边界。
 > - **半鞅分解接口（直抵第 3 章）**：Doob–Meyer 分解赋予连续鞅以唯一可预测二次变差 $\langle M \rangle_t$，成为 It\^o 随机积分、It\^o 等距与 Girsanov 测度变换的结构基础。
 
 ## 本章习题
@@ -443,6 +443,6 @@ $$
 {\mathbb{P}}\bigl(|M_n - M_0| \ge t\bigr) \le 2\exp\!\left(-\frac{t^2}{2\sum_{k=1}^n c_k^2}\right).
 $$
 
-      （独立有界随机变量的锐利 Hoeffding 界与有界差分 McDiarmid 不等式见卷七·第 4 章。）
+      （独立有界随机变量的锐利 Hoeffding 界与有界差分 McDiarmid 不等式见卷七第 4 章。）
 6. **2.6** **[编程]**
     编写 Python 脚本：(a) 构造 $n = 100$ 步受历史状态符号调制步幅的非独立有界鞅差和（$|D_k| \le 1$），通过 $10^5$ 次模拟验证实证尾概率在 $t = 10, 20, 30$ 处严格满足习题 2.5 的 Azuma–Hoeffding 指数上界；(b) 对简单对称随机游走无界停时 $\tau = \inf\{n \ge 1 \mid S_n = 1\}$ 施加截断上限 $T_{\max} \in \{10^2, 10^3, 10^4\}$，统计命中率、截断均值 $\mathbb{E}[\tau \wedge T_{\max}]$ 的 $\sqrt{T_{\max}}$ 增长趋势以及 $\mathbb{E}[S_{\tau \wedge T_{\max}}] \approx 0$ 的守恒现象。

@@ -6,7 +6,7 @@
 > 1. 在对称与反对称 Fock 空间上构造 CCR/CAR 代数与二次量子化，以 Pauli 不相容原理与 Lieb–Thirring 动能不等式严格证明宏观库仑物质的第二类稳定性（$E_0 \ge -C(N+K)$），对照带电玻色子的 $-C N^{7/5}$ 坍缩；
 > 2. 以 Thomas–Fermi 凸泛函刻画重原子 $Z \to \infty$ 的半经典精确极限，通过 Lieb 变分原理将 Hartree–Fock（HF）Slater 行列式变分等价延拓至凸密度矩阵集，并证明中性与正离子体系（$Z_{\mathrm{tot}} > N - 1$）的自洽基态存在性；
 > 3. 在稀薄玻色气体 Gross–Pitaevskii（GP）标度极限中揭示散射长度 $a$ 替代裸势积分的短程关联机制，并通过 Bogoliubov 辛对角化导出声子线性色散与 Landau 超流临界速度；
-> 4. 以 Hohenberg–Kohn 定理、Levy–Lieb 约束搜索与 Lieb 的 Legendre–Fenchel 凸对偶（衔接卷十·第 11 章）奠定密度泛函理论（DFT）的严格凸分析基础，联通 Kohn–Sham 轨道分解与强关联极限（SCE-DFT）下的多边缘最优传输等价（衔接卷十·第 16 章）。
+> 4. 以 Hohenberg–Kohn 定理、Levy–Lieb 约束搜索与 Lieb 的 Legendre–Fenchel 凸对偶（衔接卷十第 11 章）奠定密度泛函理论（DFT）的严格凸分析基础，联通 Kohn–Sham 轨道分解与强关联极限（SCE-DFT）下的多边缘最优传输等价（衔接卷十第 16 章）。
 
 除特别说明外，本章采用原子单位制 $\hbar = m = e = 4\pi\varepsilon_0 = 1$，单电子动能算符为 $-\frac{1}{2}\Delta$。
 
@@ -385,7 +385,7 @@ $$
 
 物理自然的**$N$-可表示密度集**为 $\mathcal{I}_N \coloneqq \{\rho \in L^1({\mathbb{R}}^3) : \rho \ge 0,\ \sqrt{\rho} \in H^1({\mathbb{R}}^3),\ \int_{{\mathbb{R}}^3}\rho = N\} \subset X$，但纯态 $v$-可表示集 $\mathcal{V}_N \subsetneq \mathcal{I}_N$ 既非凸亦无显式刻画：(1) 任取在某非空开球 $B \subset {\mathbb{R}}^3$ 上恒为零的光滑密度 $\rho \in \mathcal{I}_N$，可在 ${\mathbb{R}}^3 \setminus B$ 上由 $N$ 个正交光滑轨道构造对应 Slater 行列式，却因 UCP 不可能成为任何势 $v \in X^*$ 的基态密度；(2) 若 $H(v)$ 具简并基态（如开壳层原子 $2p$ 多重态）且各纯态密度 $\rho_1, \dots, \rho_d$ 不全相同，其系综凸组合 $\bar{\rho} = \sum_k w_k \rho_k$ 一般不由任意纯基态实现，且按 HK 第一定理的系综版无法靠微调外势变为纯态 $v$-可表示。
 
-为消除 $\mathcal{V}_N$ 的定义域障碍并建立完整凸对偶结构（衔接卷十·第 11 章），记 $\mathcal{D}_N$ 为 $N$ 费米子有限动能密度矩阵 $\Gamma = \sum_k w_k \ket{\Psi_k}\bra{\Psi_k}$（$w_k \ge 0,\ \sum w_k = 1$）构成的凸集。在 $X$ 上定义 **Levy–Lieb 纯态泛函** $F_{\mathrm{LL}}$、系综搜索泛函 $F_{\mathrm{DM}}$ 与 **Lieb 凸对偶泛函** $F_{\mathrm{L}}$（$\rho \notin \mathcal{I}_N$ 时搜索泛函取 $+\infty$）：
+为消除 $\mathcal{V}_N$ 的定义域障碍并建立完整凸对偶结构（衔接卷十第 11 章），记 $\mathcal{D}_N$ 为 $N$ 费米子有限动能密度矩阵 $\Gamma = \sum_k w_k \ket{\Psi_k}\bra{\Psi_k}$（$w_k \ge 0,\ \sum w_k = 1$）构成的凸集。在 $X$ 上定义 **Levy–Lieb 纯态泛函** $F_{\mathrm{LL}}$、系综搜索泛函 $F_{\mathrm{DM}}$ 与 **Lieb 凸对偶泛函** $F_{\mathrm{L}}$（$\rho \notin \mathcal{I}_N$ 时搜索泛函取 $+\infty$）：
 
 $$
 \begin{align*}
@@ -408,7 +408,7 @@ $$
 
 **证明.** (1) 作为仿射泛函族 $v \mapsto \langle \Psi \vert H_0 \vert \Psi \rangle + \int v\rho_\Psi$ 的下确界，$E(v)$ 在 $X^*$ 上凹；由三维 Sobolev 嵌入与 Hoffmann–Ostenhof 不等式 $\frac{1}{2}\int_{{\mathbb{R}}^3}\abs{\nabla\sqrt{\rho_\Psi}}^2\,\mathrm{d} x \le T_\Psi$，得 $\norm{\rho_\Psi}_{L^3} = \norm{\sqrt{\rho_\Psi}}_{L^6}^2 \le C_S T_\Psi$，故 $E(v)$ 在 $X^*$ 上局部下有界从而连续（$F_{\mathrm{L}}$ 的凸性、弱下半连续性与有限性域 $\mathcal{I}_N$ 的直接证明见习题 9.5）。
 
-(2)–(3) 将 $\inf_{\Gamma \in \mathcal{D}_N}\operatorname{Tr}(H(v)\Gamma) = E(v)$ 按固定单体密度分层，得 $E(v) = \inf_{\rho \in \mathcal{I}_N}\{F_{\mathrm{DM}}(\rho) + \int v\rho\}$。置 $G \coloneqq F_{\mathrm{DM}}$，其 Legendre–Fenchel 共轭（卷十·第 11 章）为 $G^*(u) = \sup_{\rho \in X}\{\int u\rho - G(\rho)\} = -E(-u)$，从而 $F_{\mathrm{L}}(\rho) = \sup_{u\in X^*}\{\int u\rho - G^*(u)\} = G^{**}(\rho)$。因 $\mathcal{D}_N$ 凸且 $\Gamma \mapsto (\operatorname{Tr}(H_0\Gamma), \rho_\Gamma)$ 线性，$F_{\mathrm{DM}}$ 为凸泛函。若 $\rho_n \rightharpoonup \rho$ 于 $X$ 且 $F_{\mathrm{DM}}(\rho_n) \le M$，取近极小化序列 $\Gamma_n \in \mathcal{D}_N$ 满足 $\rho_{\Gamma_n} = \rho_n$ 与 $\operatorname{Tr}(T\Gamma_n) \le M + 1/n$；在迹类弱-* 拓扑抽子列 $\Gamma_n \rightharpoonup \Gamma_* \ge 0$，配合 Hoffmann–Ostenhof 界、Rellich 紧性与 Fatou 引理得 $\rho_{\Gamma_*} = \rho$ 且 $\operatorname{Tr}(H_0\Gamma_*) \le \liminf \operatorname{Tr}(H_0\Gamma_n)$，故 $F_{\mathrm{DM}}$ 弱下半连续且下确界可达。由 Fenchel–Moreau 二次共轭定理立得 $F_{\mathrm{L}} = G^{**} = F_{\mathrm{DM}}$ 与 (9.34)。最后，$-v \in \partial F_{\mathrm{L}}(\rho) \iff \forall\,\rho',\, F_{\mathrm{L}}(\rho') + \int v\rho' \ge F_{\mathrm{L}}(\rho) + \int v\rho \iff F_{\mathrm{L}}(\rho) + \int v\rho = E(v)$，即 $\rho$ 为系综基态密度。 $\blacksquare$
+(2)–(3) 将 $\inf_{\Gamma \in \mathcal{D}_N}\operatorname{Tr}(H(v)\Gamma) = E(v)$ 按固定单体密度分层，得 $E(v) = \inf_{\rho \in \mathcal{I}_N}\{F_{\mathrm{DM}}(\rho) + \int v\rho\}$。置 $G \coloneqq F_{\mathrm{DM}}$，其 Legendre–Fenchel 共轭（卷十第 11 章）为 $G^*(u) = \sup_{\rho \in X}\{\int u\rho - G(\rho)\} = -E(-u)$，从而 $F_{\mathrm{L}}(\rho) = \sup_{u\in X^*}\{\int u\rho - G^*(u)\} = G^{**}(\rho)$。因 $\mathcal{D}_N$ 凸且 $\Gamma \mapsto (\operatorname{Tr}(H_0\Gamma), \rho_\Gamma)$ 线性，$F_{\mathrm{DM}}$ 为凸泛函。若 $\rho_n \rightharpoonup \rho$ 于 $X$ 且 $F_{\mathrm{DM}}(\rho_n) \le M$，取近极小化序列 $\Gamma_n \in \mathcal{D}_N$ 满足 $\rho_{\Gamma_n} = \rho_n$ 与 $\operatorname{Tr}(T\Gamma_n) \le M + 1/n$；在迹类弱-* 拓扑抽子列 $\Gamma_n \rightharpoonup \Gamma_* \ge 0$，配合 Hoffmann–Ostenhof 界、Rellich 紧性与 Fatou 引理得 $\rho_{\Gamma_*} = \rho$ 且 $\operatorname{Tr}(H_0\Gamma_*) \le \liminf \operatorname{Tr}(H_0\Gamma_n)$，故 $F_{\mathrm{DM}}$ 弱下半连续且下确界可达。由 Fenchel–Moreau 二次共轭定理立得 $F_{\mathrm{L}} = G^{**} = F_{\mathrm{DM}}$ 与 (9.34)。最后，$-v \in \partial F_{\mathrm{L}}(\rho) \iff \forall\,\rho',\, F_{\mathrm{L}}(\rho') + \int v\rho' \ge F_{\mathrm{L}}(\rho) + \int v\rho \iff F_{\mathrm{L}}(\rho) + \int v\rho = E(v)$，即 $\rho$ 为系综基态密度。 $\blacksquare$
 
 实用 DFT 通过 Kohn–Sham 轨道分解将主体动能精确剥离；而在相反的强关联半经典极限 $\hbar \to 0$ 下，库仑排斥将泛函精确转化为多边缘最优传输问题。
 
@@ -428,7 +428,7 @@ $$
 >     \coloneqq \inf_{{\mathbb{P}} \in \Pi_N(\rho/N)} \int_{{\mathbb{R}}^{3N}} \sum_{1 \le i < j \le N}\frac{1}{\abs{x_i - x_j}}\,\mathrm{d}{\mathbb{P}}, \tag{9.36}
 > $$
 >
->   其中 $\Pi_N(\rho/N)$ 是各单边际均等于 $\frac{\rho}{N}\,\mathrm{d} x$ 的对称 $N$ 粒子概率测度集——即库仑排斥代价下的**多边缘最优传输**（multi-marginal optimal transport，衔接卷十·第 16 章），其 Kantorovich 对偶势恰为强关联有效势 $u^* = \frac{\delta V_{\mathrm{ee}}^{\mathrm{SCE}}}{\delta \rho}$。
+>   其中 $\Pi_N(\rho/N)$ 是各单边际均等于 $\frac{\rho}{N}\,\mathrm{d} x$ 的对称 $N$ 粒子概率测度集——即库仑排斥代价下的**多边缘最优传输**（multi-marginal optimal transport，衔接卷十第 16 章），其 Kantorovich 对偶势恰为强关联有效势 $u^* = \frac{\delta V_{\mathrm{ee}}^{\mathrm{SCE}}}{\delta \rho}$。
 > 3. **（一维两电子精确共动映射）** 在 ${\mathbb{R}}$ 上，对正连续密度 $\rho$（$\int_{\mathbb{R}} \rho = 2$，累积分布 $F(x) \coloneqq \frac{1}{2}\int_{-\infty}^x\rho(t)\,\mathrm{d} t$）及严格凸递减势 $w(\abs{x-y})$（$w' < 0,\ w'' > 0$），(9.36) 的唯一最优传输计划支集集中在确定性**共动映射** $y = T(x) \coloneqq F^{-1}\bigl((F(x) + \tfrac{1}{2})\bmod 1\bigr)$ 的图上。
 
 **证明.** (1) 将 $F_{\mathrm{L}} = T_s + D + E_{\mathrm{xc}}$ 代入 (9.34)，对正交轨道 $\{\phi_i\}_{i=1}^N$（约束 $\braket{\phi_i}{\phi_j} = \delta_{ij}$）变分并酉对角化乘子矩阵即得 (9.35)。
@@ -441,7 +441,7 @@ $$
 > 3. **在 GP 极限中用裸势积分替代散射长度，或将理想 BEC 混同超流体**：短程关联洞将相互作用重整化为 $4\pi a = \int v f < \int v$；同时理想玻色气体虽具 BEC，其抛物色散给出 Landau 临界速度 $v_c = 0$，绝非超流体。
 > 4. **误把 Kohn–Sham 特征值等同于准粒子激发能**：除精确泛函下的最高占据轨道（$\varepsilon_{\mathrm{HOMO}} = -I$）外，Kohn–Sham 特征值仅为辅助无相互作用体系的乘子；半局域 LDA/GGA 还存在残余自相互作用误差与导数不连续性缺失。
 
-以下自包含 Python 脚本同步验证两项核心数值镜像：(a) 向量化实现 STO-3G 最小基组受限 Hartree–Fock（RHF）求解器，计算氦原子与 $\mathrm{H}_2$ 势能曲线并暴露 RHF 拉键离解失效；(b) 对一维软库仑两电子氦模型执行稀疏精确对角化，并与纯 Hartree 及第一性原理一维 Kohn–Sham LDA 对比总能量与密度 $L^1$ 误差。
+以下自包含 Python 脚本同步完成两项核心数值实验：(a) 向量化实现 STO-3G 最小基组受限 Hartree–Fock（RHF）求解器，计算氦原子与 $\mathrm{H}_2$ 势能曲线并暴露 RHF 拉键离解失效；(b) 对一维软库仑两电子氦模型执行稀疏精确对角化，并与纯 Hartree 及第一性原理一维 Kohn–Sham LDA 对比总能量与密度 $L^1$ 误差。
 
 ### Python（NumPy / SciPy）：STO-3G RHF 与 1D 软库仑 Kohn–Sham LDA
 
@@ -572,7 +572,7 @@ assert err_lda < 0.02 and err_har > 10.0 * err_lda and abs(E_lda - E_ex) < 0.10
 ```
 
 > [!NOTE] 多维视角与跨卷贯通：凸对偶、最优传输与多体量子场论的交汇
-> 1. **与卷三、卷十的分析与优化闭环**：第 9.1 节 Lieb–Thirring 动能下界建立在卷三·第 12 章谱定理与 Birman–Schwinger 紧算符估计之上；第 9.4 节将密度泛函理论纳入凸分析与 Fenchel–Moreau 对偶（卷十·第 11 章），把系综 $v$-可表示性精确刻画为次微分条件 $-v \in \partial F_{\mathrm{L}}(\rho)$；而强关联 SCE-DFT 极限将多电子极小化直接等价为库仑代价下的多边缘最优传输（卷十·第 16 章），赋予 Kantorovich 势精确的量子有效势意义。
+> 1. **与卷三、卷十的分析与优化闭环**：第 9.1 节 Lieb–Thirring 动能下界建立在卷三第 12 章谱定理与 Birman–Schwinger 紧算符估计之上；第 9.4 节将密度泛函理论纳入凸分析与 Fenchel–Moreau 对偶（卷十第 11 章），把系综 $v$-可表示性精确刻画为次微分条件 $-v \in \partial F_{\mathrm{L}}(\rho)$；而强关联 SCE-DFT 极限将多电子极小化直接等价为库仑代价下的多边缘最优传输（卷十第 16 章），赋予 Kantorovich 势精确的量子有效势意义。
 > 2. **通往本卷后续章节的结构桥梁**：本章零温框架下的 Fock 空间与 CAR/CCR 代数将在第 10 章量子统计力学中推广至热力学极限下的 KMS 平衡态与准局域 $C^*$-代数；而第 9.3 节的 Bogoliubov 辛对角化与自发相位破缺声子模，正是第 13–14 章量子场论与第 16 章规范场论 Higgs 机制的非相对论原型。
 
 ## 本章习题

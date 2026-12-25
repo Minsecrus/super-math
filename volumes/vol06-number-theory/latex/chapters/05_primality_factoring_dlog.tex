@@ -4,7 +4,7 @@
 \chapter{素性判定、整数分解与离散对数}\label{ch:5}
 
 \begin{intuition}[快速模幂、随机证伪与平滑数筛法]
-本章汇集算法数论的核心原语：重复平方模幂、Tonelli--Shanks 模平方根、Miller--Rabin 与 AKS 素性判定、Pollard-$\rho$ / 二次筛 / 普通数域筛（GNFS）整数分解以及 BSGS / Pohlig--Hellman / 指标演算法离散对数求解（快速傅里叶与有限域原根 NTT 见卷九·第~16 章）。
+本章汇集算法数论的核心原语：重复平方模幂、Tonelli--Shanks 模平方根、Miller--Rabin 与 AKS 素性判定、Pollard-$\rho$ / 二次筛 / 普通数域筛（GNFS）整数分解以及 BSGS / Pohlig--Hellman / 指标演算法离散对数求解（快速傅里叶与有限域原根 NTT 见卷九第~16 章）。
 \end{intuition}
 
 \section{模幂、二次剩余与素性判定}\label{sec:ch17-primality}
@@ -140,7 +140,7 @@ AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检
 
 \begin{pitfall}[根阶退化与 Fermat 伪素数的两类常见失误]
 \begin{enumerate}
-  \item \textbf{NTT 仅检验 $\omega^n=1$ 导致变换塌缩}：若对 $n=2^s$ 误取 $\omega=1$（或任何阶严格整除 $n/2$ 的根，如 $n=4$ 时在 $\F_{17}$ 中取 $\omega=16=-1$），虽然满足 $\omega^n=1$，却违背本原根条件 $\omega^{n/2}=-1$。此时范德蒙矩阵降秩，例如在 $\F_{17}$ 中用 $\omega=-1$ 变换向量 $(1,0,-1,0)$ 得到全零向量 $(0,0,0,0)$，反演完全失效。此外，在卷九·第~16.1 节负包裹卷积命题 的负包裹卷积中，若遗漏最终逐项乘以 $\psi^{-j}$ 的逆扭转，常数项看似正确而高次项全部偏移。
+  \item \textbf{NTT 仅检验 $\omega^n=1$ 导致变换塌缩}：若对 $n=2^s$ 误取 $\omega=1$（或任何阶严格整除 $n/2$ 的根，如 $n=4$ 时在 $\F_{17}$ 中取 $\omega=16=-1$），虽然满足 $\omega^n=1$，却违背本原根条件 $\omega^{n/2}=-1$。此时范德蒙矩阵降秩，例如在 $\F_{17}$ 中用 $\omega=-1$ 变换向量 $(1,0,-1,0)$ 得到全零向量 $(0,0,0,0)$，反演完全失效。此外，在卷九第~16.1 节负包裹卷积命题 的负包裹卷积中，若遗漏最终逐项乘以 $\psi^{-j}$ 的逆扭转，常数项看似正确而高次项全部偏移。
   \item \textbf{混淆 Fermat 检验与 Miller--Rabin 检验}：对 Carmichael 数 $561$ 或 $1729$，无论随机尝试多少个互素底数，Fermat 检验的错误率恒为 $100\%$，根本无法靠重复抽样放大成功率；唯有引入平方链的非平凡平方根检查，才能得到与输入结构无关的统一上界 $1/4$。
 \end{enumerate}
 \end{pitfall}
@@ -171,7 +171,7 @@ AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检
   L_N[\alpha, c] \coloneqq \exp\!\Bigl((c+o(1))(\ln N)^\alpha(\ln\ln N)^{1-\alpha}\Bigr),
   \qquad \alpha\in[0,1]
 \]
-（$\alpha=0$ 对应多项式时间，$\alpha=1$ 对应全指数时间）。二次筛法的瓶颈在于所筛数值大小始终位于 $N^{1/2}$ 量级，故无法突破 $\alpha=1/2$；而\term{普通数域筛法}（General Number Field Sieve, GNFS）借助卷六·第~1 章的代数整数环将待检平滑数压缩至 $N^{o(1)}$ 量级，把渐近指数推进至 $\alpha=1/3$。
+（$\alpha=0$ 对应多项式时间，$\alpha=1$ 对应全指数时间）。二次筛法的瓶颈在于所筛数值大小始终位于 $N^{1/2}$ 量级，故无法突破 $\alpha=1/2$；而\term{普通数域筛法}（General Number Field Sieve, GNFS）借助卷六第~1 章的代数整数环将待检平滑数压缩至 $N^{o(1)}$ 量级，把渐近指数推进至 $\alpha=1/3$。
 
 \begin{proposition}[普通数域筛法（GNFS）与 $L_N\lbrack 1/3, (64/9)^{1/3}\rbrack$ 亚指数骨架]\label{prop:ch17-gnfs}\idxtarget{idx:ch17-gnfs}
 给定大合数 $N$，普通数域筛法按以下四步在代数数域与有理整数环之间并行筛取双侧平滑关系，其启发式渐近时间复杂度为
@@ -180,7 +180,7 @@ AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检
   \approx L_N[1/3,\, 1.923].
 \end{equation}
 \begin{enumerate}
-  \item \textbf{多项式选择与环同态}：选取次数 $d\approx\bigl(\frac{3\ln N}{\ln\ln N}\bigr)^{1/3}$ 的首一不可约多项式 $f(X)\in\Z[X]$ 与整数 $m\approx N^{1/d}$ 使 $f(m)\equiv 0\pmod N$（例如将 $N$ 按 $m$-进制展开）。记 $\theta\in\C$ 为 $f$ 的根，数域 $K\coloneqq\Q(\theta)$ 的代数整数环为 $\mathcal{O}_K$（见卷六·第~1 章 Dedekind 整环与理想唯一分解）。映射 $\theta\mapsto m\bmod N$ 诱导出满环同态
+  \item \textbf{多项式选择与环同态}：选取次数 $d\approx\bigl(\frac{3\ln N}{\ln\ln N}\bigr)^{1/3}$ 的首一不可约多项式 $f(X)\in\Z[X]$ 与整数 $m\approx N^{1/d}$ 使 $f(m)\equiv 0\pmod N$（例如将 $N$ 按 $m$-进制展开）。记 $\theta\in\C$ 为 $f$ 的根，数域 $K\coloneqq\Q(\theta)$ 的代数整数环为 $\mathcal{O}_K$（见卷六第~1 章 Dedekind 整环与理想唯一分解）。映射 $\theta\mapsto m\bmod N$ 诱导出满环同态
   \[
     \varphi:\Z[\theta] \longrightarrow \Z/N\Z,
     \qquad
@@ -299,11 +299,11 @@ AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检
 渐近代价分析如下：记 $u\coloneqq \frac{\ln p}{\ln B}$。将 $g^r\bmod p$ 视作 $[1,p-1]$ 上均匀随机整数，由 Dickman 平滑概率估计，其为 $B$-平滑的概率约为 $\rho(u)\approx u^{-u}=\exp(-u\ln u)$。因子基规模 $k=\pi(B)\approx B/\ln B$。收集 $O(k)$ 条关系期望需要 $O(k/\rho(u))$ 次试除，而稀疏矩阵消元（每行非零元仅 $O(\log p)$ 个）采用块 Wiedemann 方法需 $\widetilde{O}(k^2)$ 次运算。为使两项开销渐近平衡，令 $k/\rho(u)\approx k^2$，即 $B\approx \rho(u)^{-1}\approx u^u$，取对数得 $\ln B \approx \frac{\ln p}{\ln B}\ln\!\bigl(\frac{\ln p}{\ln B}\bigr) \approx \frac{\ln p}{2\ln B}\ln\ln p$，解出 $\ln B = \bigl(\frac{1}{\sqrt{2}}+o(1)\bigr)\sqrt{\ln p\ln\ln p}$。代入 $k^2 \approx B^2 = \exp(2\ln B)$，立即给出总期望复杂度 $L_p[1/2, \sqrt{2}]$（阶段二仅需寻找 $1$ 个平滑数，代价 $O(1/\rho(u))=L_p[1/2, 1/\sqrt{2}]$，为次要项）。
 \end{proof}
 
-指标演算法的适用范围精确解释了现代公钥密码群的参数差异：在素域乘法群 $\F_p^\times$ 中，由于存在 $L_p[1/3, 1.923]$ 亚指数攻击，经典安全级别 $128$ 比特要求模数长达 $3072$ 比特；而在卷六·第~3 章的素数阶椭圆曲线点群 $E(\F_q)$ 上，由于有理点缺乏类似整数素分解的“低高度平滑因子基”，目前未发现通用的亚指数指标演算攻击，经典最优算法仍停留在 $O(\sqrt{q})$ 通用群界，故仅需 $256$ 位群阶即可达同等经典安全强度。
+指标演算法的适用范围精确解释了现代公钥密码群的参数差异：在素域乘法群 $\F_p^\times$ 中，由于存在 $L_p[1/3, 1.923]$ 亚指数攻击，经典安全级别 $128$ 比特要求模数长达 $3072$ 比特；而在卷六第~3 章的素数阶椭圆曲线点群 $E(\F_q)$ 上，由于有理点缺乏类似整数素分解的“低高度平滑因子基”，目前未发现通用的亚指数指标演算攻击，经典最优算法仍停留在 $O(\sqrt{q})$ 通用群界，故仅需 $256$ 位群阶即可达同等经典安全强度。
 
 % ----------------------------------------------------------------------------
 
-\section{算法镜像：Rust 64 位 Miller--Rabin 与 \texorpdfstring{Pollard-$\rho$}{Pollard-rho}}
+\section{算法实现：Rust 64 位 Miller--Rabin 与 \texorpdfstring{Pollard-$\rho$}{Pollard-rho}}
 
 \begin{codemirror}[Rust 确定性 64 位 Miller--Rabin 与 Pollard-$\rho$ 分解]
 \begin{rustcode}
@@ -394,7 +394,7 @@ fn main() {
 \begin{masterbox}[多维视角与跨卷贯通：素性、分解、离散对数与密码安全]
 \begin{enumerate}
   \item \textbf{与卷六代数与算术几何的界面}：第~1 章 Dedekind 整环与第~4 章多项式结式/整基直接驱动 GNFS 双侧平滑筛选；第~3 章椭圆曲线点群 $E(\F_q)$ 因缺乏低高度平滑因子基而免疫于经典指标演算攻击，使 ECDLP 安全参数仅需 $256$ 位。
-  \item \textbf{与卷九计算理论的双向接口}：快速多项式乘法与有限域 NTT 引擎见卷九·第~16 章；基于大整数分解（RSA）、有限域/椭圆曲线离散对数（DH/Schnorr）及抗量子格难题（LWE）的现代密码协议见卷九·第~18--19 章。
+  \item \textbf{与卷九计算理论的双向接口}：快速多项式乘法与有限域 NTT 引擎见卷九第~16 章；基于大整数分解（RSA）、有限域/椭圆曲线离散对数（DH/Schnorr）及抗量子格难题（LWE）的现代密码协议见卷九第~18--19 章。
 \end{enumerate}
 \end{masterbox}
 

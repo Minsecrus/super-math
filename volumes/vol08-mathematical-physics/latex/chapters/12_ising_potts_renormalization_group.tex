@@ -4,7 +4,7 @@
 \chapter{Ising/Potts 格点模型、反射正性与重正化群（RG）}\label{ch:12}
 
 \begin{intuition}[从格点精确解、关联不等式与反射正性通往临界不动点与标度普适性]
-  第~11 章从无限体 DLR 方程出发确立了相变的存在性与二维连续对称性的不可破缺，但尚未回答临界点附近究竟发生何种定量奇异行为：自由能的奇异性阶数、临界指数为何与微观格点细节无关、高维模型为何退化为高斯场、三维连续自旋模型又如何打破二维禁令涌现长程有序。本章以四根支柱正面回答这些问题：(1) 在二维平面图上建立 Kramers--Wannier 高低温对偶与 Kac--Ward 组合行列式，完整导出 Onsager 精确自由能与比热对数发散，并打造 GKS、FKG、GHS 与 Aizenman 随机电流工具箱，阐明 $d \ge 4$ 标度极限的高斯平凡性；(2) 建立格点反射正性、棋盘估计与高斯支配不等式（为第~13 章欧氏场论的 Osterwalder--Schrader 公理奠基），完整证明 Fr\"ohlich--Simon--Spencer 红外界与 $d \ge 3$ 连续对称长程有序相变；(3) 形式化 Kadanoff--Wilson 重正化群半群，由不动点线性化推导全部临界指数标度律与 Wilson--Fisher $\varepsilon = 4 - d$ 展开，并在 Dyson 层级模型中给出严格 RG 谱分析；(4) 借助 Fortuin--Kasteleyn 随机簇表示（回调卷七·第~12 章）揭示二维 $q$-态 Potts 模型 $q \le 4$ 连续相变与 $q > 4$ 一级相变的二分机制，并以 Python 数值镜像校验 Onsager 精确曲线与 Migdal--Kadanoff 实空间 RG 流。
+  第~11 章从无限体 DLR 方程出发确立了相变的存在性与二维连续对称性的不可破缺，但尚未回答临界点附近究竟发生何种定量奇异行为：自由能的奇异性阶数、临界指数为何与微观格点细节无关、高维模型为何退化为高斯场、三维连续自旋模型又如何打破二维禁令涌现长程有序。本章以四根支柱正面回答这些问题：(1) 在二维平面图上建立 Kramers--Wannier 高低温对偶与 Kac--Ward 组合行列式，完整导出 Onsager 精确自由能与比热对数发散，并打造 GKS、FKG、GHS 与 Aizenman 随机电流工具箱，阐明 $d \ge 4$ 标度极限的高斯平凡性；(2) 建立格点反射正性、棋盘估计与高斯支配不等式（为第~13 章欧氏场论的 Osterwalder--Schrader 公理奠基），完整证明 Fr\"ohlich--Simon--Spencer 红外界与 $d \ge 3$ 连续对称长程有序相变；(3) 形式化 Kadanoff--Wilson 重正化群半群，由不动点线性化推导全部临界指数标度律与 Wilson--Fisher $\varepsilon = 4 - d$ 展开，并在 Dyson 层级模型中给出严格 RG 谱分析；(4) 借助 Fortuin--Kasteleyn 随机簇表示（回调卷七第~12 章）揭示二维 $q$-态 Potts 模型 $q \le 4$ 连续相变与 $q > 4$ 一级相变的二分机制，并以 Python 数值实验校验 Onsager 精确曲线与 Migdal--Kadanoff 实空间 RG 流。
 \end{intuition}
 
 % ----------------------------------------------------------------------------
@@ -176,7 +176,7 @@ Kramers--Wannier 对偶确定了唯一候选临界点，但要严格证明 $\bet
 \begin{proof}
   (1) 高温幂级数展开的直接证明留作习题~\ref{ex:ch12-3}（亦可由下文引理~\ref{lem:ch12-switching} 直接推出）。
 
-  (2) 回调卷七·第~12 章的 FKG 格条件，只需检验 Gibbs 权重 $\mu(\sigma) \propto e^{-H_G(\sigma)}$ 对任意 $\sigma, \sigma' \in \{\pm 1\}^V$ 满足 $\mu(\sigma \vee \sigma')\mu(\sigma \wedge \sigma') \ge \mu(\sigma)\mu(\sigma')$。对任意实数 $a, a', b, b'$，利用 $a \vee a' = \frac{1}{2}(a + a' + |a - a'|)$ 与 $a \wedge a' = \frac{1}{2}(a + a' - |a - a'|)$ 直接化简：
+  (2) 回调卷七第~12 章的 FKG 格条件，只需检验 Gibbs 权重 $\mu(\sigma) \propto e^{-H_G(\sigma)}$ 对任意 $\sigma, \sigma' \in \{\pm 1\}^V$ 满足 $\mu(\sigma \vee \sigma')\mu(\sigma \wedge \sigma') \ge \mu(\sigma)\mu(\sigma')$。对任意实数 $a, a', b, b'$，利用 $a \vee a' = \frac{1}{2}(a + a' + |a - a'|)$ 与 $a \wedge a' = \frac{1}{2}(a + a' - |a - a'|)$ 直接化简：
   \[
     (a\vee a')(b\vee b') + (a\wedge a')(b\wedge b') - ab - a'b'
     = \frac{|a - a'|\,|b - b'| - (a - a')(b - b')}{2} \ge 0.
@@ -542,14 +542,14 @@ Wilson 连续动量壳层展开在非整数维 $d = 4 - \varepsilon$ 中仅是�
 由特征值公式 \eqref{eq:ch12-dyson-spec} 可一目了然地透视严格 RG 相变机理：偶宇称二次质量算符 $\lambda_2 = 2/c > 1$ 始终相关；四次算符 $\lambda_4 = 2/c^2$ 在 $c > \sqrt{2}$（对应 $d > 4$）时严格小于 $1$（高斯不动点红外稳定），在 $c = \sqrt{2}$（对应 $d = 4$）时严格等于 $1$（边缘无关，二次非线性项产生对数流 $u_n \sim (An)^{-1} \to 0$），而在 $c = \sqrt{2} - \delta$（$d = 4 - \varepsilon$）处跨越临界值 $1$ 发生分岔——Bleher--Sinai 与 Collet--Eckmann 借此在加权 Banach 函数空间中以压缩映射定理严格构造出非高斯 Wilson--Fisher 不动点。在完整非层级欧氏格点 $\Z^4$ 上，Gaw\k{e}dzki--Kupiainen 进一步将自由传播子分解为有限程多尺度涨落协方差 $C = \sum_{j=0}^\infty \Gamma_j$，借助大场--小场聚合物团簇展开严格控制耦合与无关算符的余项，完成了弱耦合 $\phi^4_4$ 模型红外渐近自由与高斯平凡性的非微扰块自旋 RG 证明（详参第~14 章构造性场论）。
 
 % ----------------------------------------------------------------------------
-\section{Potts 模型相变二分与数值镜像}\label{sec:ch12-potts-code}
+\section{Potts 模型相变二分与数值实验}\label{sec:ch12-potts-code}
 % ----------------------------------------------------------------------------
 
 将 Ising 模型的二元自旋推广至 $q$ 种离散颜色（$q \in \Z_{\ge 2}$），便得到 \term{$q$-态 Potts 模型}（$q$-state Potts model）：在有限图 $G = (V, E)$ 上，构型 $\sigma \in \{1, \dots, q\}^V$ 的哈密顿量为
 \begin{equation}\label{eq:ch12-potts-ham}
   H_G^{\mathrm{Potts}}(\sigma) \coloneqq -\sum_{\{x,y\}\in E} \mathbf{1}_{\{\sigma_x = \sigma_y\}}
 \end{equation}
-（当 $q = 2$ 时，因 $\mathbf{1}_{\{\sigma_x=\sigma_y\}} = \frac{1}{2}(1 + s_x s_y)$，其等价于逆温度为 $\beta_{\mathrm{Ising}} = \beta/2$ 的 Ising 模型）。回顾卷七·第~12 章的 Fortuin--Kasteleyn（FK）随机簇测度与 Edwards--Sokal 耦合，记边开放参数 $p \coloneqq 1 - e^{-\beta} \in [0, 1)$ 与 $v \coloneqq e^\beta - 1 = \frac{p}{1 - p}$，展开乘积 $\prod_{e} (1 + v\mathbf{1}_{\{\sigma_x=\sigma_y\}})$ 立得随机簇表示：
+（当 $q = 2$ 时，因 $\mathbf{1}_{\{\sigma_x=\sigma_y\}} = \frac{1}{2}(1 + s_x s_y)$，其等价于逆温度为 $\beta_{\mathrm{Ising}} = \beta/2$ 的 Ising 模型）。回顾卷七第~12 章的 Fortuin--Kasteleyn（FK）随机簇测度与 Edwards--Sokal 耦合，记边开放参数 $p \coloneqq 1 - e^{-\beta} \in [0, 1)$ 与 $v \coloneqq e^\beta - 1 = \frac{p}{1 - p}$，展开乘积 $\prod_{e} (1 + v\mathbf{1}_{\{\sigma_x=\sigma_y\}})$ 立得随机簇表示：
 \begin{equation}\label{eq:ch12-potts-rc}
   Z_G^{\mathrm{Potts}}(\beta, q)
   = \sum_{\omega \subseteq E} v^{|\omega|}\, q^{k(\omega)}
@@ -564,7 +564,7 @@ Wilson 连续动量壳层展开在非整数维 $d = 4 - \varepsilon$ 中仅是�
         Z_G^{\mathrm{Potts}}(\beta, q)
         = q^{(|V| - |V^*|)/2}\,\Bigl(\frac{e^\beta - 1}{\sqrt{q}}\Bigr)^{|E|}\,Z_{G^*}^{\mathrm{Potts}}(\beta^*, q).
       \end{equation}
-      在二维自对偶方格 $\Z^2$ 上，对一切 $q \ge 1$，FK 随机簇模型与 Potts 模型的精确临界点恰位于自对偶点（回调卷七·第~12 章）：
+      在二维自对偶方格 $\Z^2$ 上，对一切 $q \ge 1$，FK 随机簇模型与 Potts 模型的精确临界点恰位于自对偶点（回调卷七第~12 章）：
       \[
         e^{\beta_c(q)} - 1 = \sqrt{q},
         \qquad
@@ -586,7 +586,7 @@ Wilson 连续动量壳层展开在非整数维 $d = 4 - \varepsilon$ 中仅是�
   \]
   结合 Euler 公式 $|V| - 1 - |E|/2 = (|V| - |V^*|)/2$ 即证 \eqref{eq:ch12-potts-dual}。
 
-  (2) 严格二分结果（Beffara--Duminil-Copin 确立临界点，Duminil-Copin 等人完备证明 $q \le 4$ 连续与 $q > 4$ 一级二分）的深层代数机理植根于卷八·第~3 章的可积顶点模型：经 Temperley--Lieb 代数等价，二维临界 FK 随机簇配分函数可精确映射为对称六顶点模型（各向异性参数 $\Delta = -\frac{\sqrt{q}}{2}$）。当 $1 \le q \le 4$ 时 $|\Delta| \le 1$，转移矩阵处于无能隙临界区，由 Bethe 拟设导出发散关联长度与连续相变（标度极限由第~15 章中心荷 $c \in [0, 1]$ 的二维共形场论描述）；当 $q > 4$ 时 $|\Delta| > 1$，转移矩阵谱出现严格正能隙（由 Bethe 根分布精确控制），直接导致关联长度有限（在 $q \to 4^+$ 时呈本性奇点 $\xi(\beta_c) \sim \exp(\pi^2 / (2\sqrt{q - 4}))$ 发散）与严格正潜热的一级相变。
+  (2) 严格二分结果（Beffara--Duminil-Copin 确立临界点，Duminil-Copin 等人完备证明 $q \le 4$ 连续与 $q > 4$ 一级二分）的深层代数机理植根于卷八第~3 章的可积顶点模型：经 Temperley--Lieb 代数等价，二维临界 FK 随机簇配分函数可精确映射为对称六顶点模型（各向异性参数 $\Delta = -\frac{\sqrt{q}}{2}$）。当 $1 \le q \le 4$ 时 $|\Delta| \le 1$，转移矩阵处于无能隙临界区，由 Bethe 拟设导出发散关联长度与连续相变（标度极限由第~15 章中心荷 $c \in [0, 1]$ 的二维共形场论描述）；当 $q > 4$ 时 $|\Delta| > 1$，转移矩阵谱出现严格正能隙（由 Bethe 根分布精确控制），直接导致关联长度有限（在 $q \to 4^+$ 时呈本性奇点 $\xi(\beta_c) \sim \exp(\pi^2 / (2\sqrt{q - 4}))$ 发散）与严格正潜热的一级相变。
 \end{proof}
 
 在实际计算与格点近似中，实空间 RG 的最简洁可解范例是 Migdal--Kadanoff 移键近似。它既保留了 Kramers--Wannier 对偶的几何结构，又可直接用初等函数迭代出近似不动点与临界指数。
@@ -686,7 +686,7 @@ assert 1.32 < nu_mk_cont < nu_mk_disc < 1.35
   & \text{反射正性 $\to$ OS 公理与 $\phi^4$ QFT}
 \end{tikzcd}
 \]
-在全套体系中：(1) 第~\ref{sec:ch12-ising} 节与第~\ref{sec:ch12-potts-code} 节的 FKG 不等式、FK 随机簇表示及平面自对偶直接回调卷七·第~12 章渗流理论，并与卷八·第~3 章 Yang--Baxter 方程与六顶点可积模型通过 Temperley--Lieb 代数精准对接；(2) 第~\ref{sec:ch12-rp} 节的格点反射正性与红外界，一面与第~11 章二维 Mermin--Wagner 定理构成维度互补，另一面直接预告第~13 章欧氏量子场论的 Osterwalder--Schrader 重构定理；(3) 第~\ref{sec:ch12-rg} 节的 Wilson--Fisher $\varepsilon$-展开与 Dyson 层级严格 RG 则是第~14 章微扰重正化与构造性量子场论以及第~15 章二维共形场论分类的直接前导。
+在全套体系中：(1) 第~\ref{sec:ch12-ising} 节与第~\ref{sec:ch12-potts-code} 节的 FKG 不等式、FK 随机簇表示及平面自对偶直接回调卷七第~12 章渗流理论，并与卷八第~3 章 Yang--Baxter 方程与六顶点可积模型通过 Temperley--Lieb 代数精准对接；(2) 第~\ref{sec:ch12-rp} 节的格点反射正性与红外界，一面与第~11 章二维 Mermin--Wagner 定理构成维度互补，另一面直接预告第~13 章欧氏量子场论的 Osterwalder--Schrader 重构定理；(3) 第~\ref{sec:ch12-rg} 节的 Wilson--Fisher $\varepsilon$-展开与 Dyson 层级严格 RG 则是第~14 章微扰重正化与构造性量子场论以及第~15 章二维共形场论分类的直接前导。
 \end{masterbox}
 
 \begin{exercises}

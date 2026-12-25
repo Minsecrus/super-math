@@ -5,11 +5,11 @@
 \chapter{代数 \texorpdfstring{$K$}{K}-理论进阶、导出代数几何与谱代数几何}\label{ch:21}
 
 \begin{intuition}[用稳定同伦与高阶范畴改造代数几何的基础语言]
-  经典代数几何以交换环和概形为基石（第~11--12 章），同调代数则借导出范畴和 DGA（第~16 章、卷一·第~17 章）捕捉非横截构造中的高阶 $\Tor$/$\Ext$ 信息。本章将二者推向现代同伦代数前沿：
+  经典代数几何以交换环和概形为基石（第~11--12 章），同调代数则借导出范畴和 DGA（第~16 章、卷一第~17 章）捕捉非横截构造中的高阶 $\Tor$/$\Ext$ 信息。本章将二者推向现代同伦代数前沿：
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{高阶代数 $K$-理论}：从 Grothendieck 群 $K_0(R)$、Whitehead 群 $K_1(R)$ 与 Milnor $K_2(R)$ 出发，经由 Quillen $+$/$Q$-构造与 Waldhausen $S_\bullet$-构造定义全部高阶群 $K_n(R)$，并以 Voevodsky 范数剩余同构定理连接平展上同调。
-    \item \textbf{导出代数几何（DAG）}：用单纯交换环（特征零下等价于连接微分分次交换代数）替代普通环，使两条曲线的非横截纤维积不再丢弃 $\Tor_i$，从而天然给出余切复形、完美障碍理论与虚基本类（直供卷八·第~19 章 Gromov--Witten 理论）以及 $n$-位移辛几何。
-    \item \textbf{谱代数几何与迹方法}：将普通环进一步替换为稳定 $\infty$-范畴中的 $E_\infty$-环谱（回调卷一·第~18 章与卷五·第~12 章），并通过拓扑 Hochschild 同调（$\mathrm{THH}$）、拓扑循环同调（$\mathrm{TC}$）与分圆迹建立计算代数 $K$-理论的强力工具。
+    \item \textbf{导出代数几何（DAG）}：用单纯交换环（特征零下等价于连接微分分次交换代数）替代普通环，使两条曲线的非横截纤维积不再丢弃 $\Tor_i$，从而天然给出余切复形、完美障碍理论与虚基本类（直供卷八第~19 章 Gromov--Witten 理论）以及 $n$-位移辛几何。
+    \item \textbf{谱代数几何与迹方法}：将普通环进一步替换为稳定 $\infty$-范畴中的 $E_\infty$-环谱（回调卷一第~18 章与卷五第~12 章），并通过拓扑 Hochschild 同调（$\mathrm{THH}$）、拓扑循环同调（$\mathrm{TC}$）与分圆迹建立计算代数 $K$-理论的强力工具。
   \end{itemize}
 \end{intuition}
 
@@ -77,7 +77,7 @@
   \[
     K_n(R) \coloneqq \pi_n\bigl(B\GL(R)^+\bigr) \quad (n \ge 1), \qquad K_0\text{-空间取 } K(R) \coloneqq K_0(R) \times B\GL(R)^+.
   \]
-  显然 $\pi_1(B\GL(R)^+) = \GL(R)/E(R) = K_1(R)$，而 Hurewicz 定理（卷五·第~11 章）结合万有覆叠给出 $\pi_2(B\GL(R)^+) = H_2(E(R), \Z) = K_2(R)$。
+  显然 $\pi_1(B\GL(R)^+) = \GL(R)/E(R) = K_1(R)$，而 Hurewicz 定理（卷五第~11 章）结合万有覆叠给出 $\pi_2(B\GL(R)^+) = H_2(E(R), \Z) = K_2(R)$。
   \item \textbf{Quillen $Q$-构造}（正合范畴）：对任意正合范畴 $\mathcal{E}$（如 $\mathbf{Proj}_{\mathrm{fg}}(R)$ 或概形 $X$ 上的 $\Coh(X)$ / 向量丛 $\mathbf{VB}(X)$），构造新范畴 $Q\mathcal{E}$：对象与 $\mathcal{E}$ 相同，态射 $A \to B$ 为允许单射与允许满射组合 $A \twoheadleftarrow C \hookrightarrow B$ 的同构类（允许复合）。定义 $K_n(\mathcal{E}) \coloneqq \pi_{n+1}(BQ\mathcal{E}, 0)$（$n \ge 0$）。对于 $\mathcal{E} = \mathbf{Proj}_{\mathrm{fg}}(R)$，$Q$-构造与 $+$-构造给出典范同构 $K_n(\mathcal{E}) \cong K_n(R)$。
   \item \textbf{Quillen 三大基本定理与 Bass 根本定理}：在 $Q$-构造下，可证 (a) \textbf{分解定理（Resolution）}：若 $\mathcal{P} \subset \mathcal{E}$ 封闭于扩张与满射核且每个对象有有限 $\mathcal{P}$-分解，则 $K_*(\mathcal{P}) \xrightarrow{\sim} K_*(\mathcal{E})$（推出正则 Noether 环 $K_*(R) \cong G_*(R)$）；(b) \textbf{剥离定理（Devissage）}：若阿贝尔范畴 $\mathcal{B}$ 的每个对象有有限滤链使商落入满子范畴 $\mathcal{A}$，则 $K_*(\mathcal{A}) \xrightarrow{\sim} K_*(\mathcal{B})$；(c) \textbf{局部化定理（Localization）}：若 $\mathcal{A} \subset \mathcal{B}$ 为 Serre 子范畴，则存在长正合列 $\cdots \to K_n(\mathcal{A}) \to K_n(\mathcal{B}) \to K_n(\mathcal{B}/\mathcal{A}) \to K_{n-1}(\mathcal{A}) \to \cdots$。作为推论，\textbf{Bass 根本定理}给出正则环的同伦不变性 $K_n(R[t]) \cong K_n(R)$ 与 $K_n(R[t, t^{-1}]) \cong K_n(R) \oplus K_{n-1}(R)$（非正则环须引入负 $K$-群 $K_{-n}(R)$ 与 Nil 项）。
   \item \textbf{Waldhausen $S_\bullet$-构造}：在带余纤维化（$\hookrightarrow$）与弱等价（$\xrightarrow{\sim}$）的范畴 $\mathcal{C}$（例如有界投射复形范畴 $\mathrm{Ch}^b(\mathbf{Proj}_{\mathrm{fg}}(R))$，弱等价取拟同构）上，构造单纯范畴 $S_\bullet\mathcal{C}$：$S_n\mathcal{C}$ 由长度 $n$ 的余纤维化链 $0 = A_0 \hookrightarrow A_1 \hookrightarrow \cdots \hookrightarrow A_n$ 连同所选商 $A_j/A_i$ 组成。定义 $K(\mathcal{C}) \coloneqq \Omega |wS_\bullet\mathcal{C}|$，从而把 $K$-理论自然推广至稳定 $\infty$-范畴 $\mathrm{Perf}(X)$ 与环谱（为第~\ref{sec:ch21-sag} 节奠基）。
@@ -101,7 +101,7 @@
 
 在 $\Gamma(C)_n$ 上，面映射 $d_i$ 对应预复合 $\sigma \circ \delta^i$：若其像仍覆盖 $[k]$ 则作恒等映入；若仅遗漏 $0$ 则施加链微分 $d_0 : C_k \to C_{k-1}$；若遗漏某 $m \ge 1$ 则映为零。退化映射 $s_j$ 对应预复合 $\sigma \circ \sigma^j$（保持满射性直接恒等映入）。例如 $\Gamma(C)_0 = C_0$，$\Gamma(C)_1 = C_0 \oplus C_1$，$\Gamma(C)_2 = C_0 \oplus C_1^{\oplus 2} \oplus C_2$，$\Gamma(C)_3 = C_0 \oplus C_1^{\oplus 3} \oplus C_2^{\oplus 3} \oplus C_3$（第~\ref{sec:ch21-code} 节在度数 $\le 3$ 上直接校验全部单纯恒等式）。
 
-\textbf{动画环与导出仿射概形}。将 $\mathbf{sAb}$ 的对象附加逐度交换环结构，得到\textbf{单纯交换环}（simplicial commutative rings）范畴 $\mathbf{sCRing}$（现代文献亦称\textbf{动画交换环} animated rings $\mathbf{Ani}(\CRing)$；在特征零域 $k$ 上，它经 Dold--Kan 与非负同调度数连接的交换微分分次代数 $\mathbf{CDGA}_{\ge 0}(k)$ 等价，见第~16.1 节）。其本质在于具备 Quillen 模型结构（卷一·第~17 章）：弱等价是诱导 $\pi_*$ 同构的态射，纤维化是底单纯集合的 Kan 纤维化。
+\textbf{动画环与导出仿射概形}。将 $\mathbf{sAb}$ 的对象附加逐度交换环结构，得到\textbf{单纯交换环}（simplicial commutative rings）范畴 $\mathbf{sCRing}$（现代文献亦称\textbf{动画交换环} animated rings $\mathbf{Ani}(\CRing)$；在特征零域 $k$ 上，它经 Dold--Kan 与非负同调度数连接的交换微分分次代数 $\mathbf{CDGA}_{\ge 0}(k)$ 等价，见第~16.1 节）。其本质在于具备 Quillen 模型结构（卷一第~17 章）：弱等价是诱导 $\pi_*$ 同构的态射，纤维化是底单纯集合的 Kan 纤维化。
 
 对于两个经典的仿射概形 $X = \Spec(A), Y = \Spec(B)$ 在 $S = \Spec(R)$ 上的纤维积 $X \times_S Y = \Spec(A \otimes_R B)$，若 $A$ 或 $B$ 在 $R$ 上不平坦，经典张量积会\textbf{丢失}高阶 $\Tor_i^R(A, B)$（$i \ge 1$）。在导出代数几何中，将 $R, A, B$ 视为常单纯交换环，改取\textbf{导出纤维积}（derived fiber product）
 \[
@@ -125,7 +125,7 @@
 \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
   \item \textbf{底基变换稳定性}：对任意导出纤维积方框 $X' = X \times_Y^{\mathbf{L}} Y'$，恒有 $\Lcot_{X'/Y'} \simeq g^* \Lcot_{X/Y}$（与经典 $\Omega^1$ 在非横截下失效形成鲜明对比）。
   \item \textbf{完全交与拟光滑性}：导出概形 $X$ 称为\textbf{拟光滑}（quasi-smooth，经典特例即局部完全交 l.c.i.），若 $\Lcot_X$ 具 Tor-振幅 $[0, 1]$（即局部像两个向量丛之间的复形 $[E_1 \to E_0]$）。其欧氏示性数 $\operatorname{vdim}(X) \coloneqq \rank E_0 - \rank E_1$ 称为\textbf{虚维数}（virtual dimension）。
-  \item \textbf{Behrend--Fantechi 完美障碍理论与虚基本类}：许多枚举几何模空间（如稳定映射空间 $\overline{\mathcal{M}}_{g, n}(V, \beta)$）实际维数可能高于预期维数且带有坏奇点；其自然导出增强 $\mathbf{R}\overline{\mathcal{M}}_{g,n}(V, \beta)$ 自动拟光滑，经典截断上的两项复形 $\mathbb{E} = \Lcot^{\ge -1}$ 即完美障碍理论，通过内禀法锥交截给出预期维数同调类——\textbf{虚基本类} $[\overline{\mathcal{M}}_{g,n}(V, \beta)]^{\mathrm{vir}} \in A_{\mathrm{vdim}}$，成为卷八·第~19 章 Gromov--Witten 不变量的代数基础。
+  \item \textbf{Behrend--Fantechi 完美障碍理论与虚基本类}：许多枚举几何模空间（如稳定映射空间 $\overline{\mathcal{M}}_{g, n}(V, \beta)$）实际维数可能高于预期维数且带有坏奇点；其自然导出增强 $\mathbf{R}\overline{\mathcal{M}}_{g,n}(V, \beta)$ 自动拟光滑，经典截断上的两项复形 $\mathbb{E} = \Lcot^{\ge -1}$ 即完美障碍理论，通过内禀法锥交截给出预期维数同调类——\textbf{虚基本类} $[\overline{\mathcal{M}}_{g,n}(V, \beta)]^{\mathrm{vir}} \in A_{\mathrm{vdim}}$，成为卷八第~19 章 Gromov--Witten 不变量的代数基础。
 \end{enumerate}
 
 \textbf{PTVV $n$-位移辛几何（鸟瞰）}。Pantev--To\"en--Vaqui\'e--Vezzosi 将经典辛形式推广至导出 Artin 叠 $\mathcal{X}$：一个 \textbf{$n$-位移辛结构}（$n$-shifted symplectic structure）是闭 $2$-形式 $\omega \in \mathcal{A}^{2, \mathrm{cl}}(\mathcal{X}, n)$（同调度数移位 $n$，注意导出语境下“闭”是额外数据而非单纯性质），诱导非退化准同构 $\mathbb{T}_{\mathcal{X}} \xrightarrow{\sim} \Lcot_{\mathcal{X}}[n]$。三个典型例子揭示其威力：
@@ -139,7 +139,7 @@
 \section{\texorpdfstring{$E_\infty$}{E-infinity}-环谱、谱代数几何与 \texorpdfstring{$\mathrm{THH}/\mathrm{TC}$}{THH/TC}}\label{sec:ch21-sag}
 % ============================================================================
 
-回调卷一·第~18 章稳定 $\infty$-范畴与卷五·第~12 章谱（spectra）。谱范畴 $\mathrm{Sp}$ 配备砸积（smash product）$\otimes$，单位元为球谱 $\mathbb{S}$，它扮演“广义阿贝尔群范畴 $\mathcal{D}(\Z)$”的同伦强化角色（Eilenberg--MacLane 函子 $H : \CRing \hookrightarrow \mathrm{CAlg}(\mathrm{Sp})$ 把普通交换环全忠实嵌入谱世界，且 $\pi_*(HR) = R$ 集中在 $0$ 度）。
+回调卷一第~18 章稳定 $\infty$-范畴与卷五第~12 章谱（spectra）。谱范畴 $\mathrm{Sp}$ 配备砸积（smash product）$\otimes$，单位元为球谱 $\mathbb{S}$，它扮演“广义阿贝尔群范畴 $\mathcal{D}(\Z)$”的同伦强化角色（Eilenberg--MacLane 函子 $H : \CRing \hookrightarrow \mathrm{CAlg}(\mathrm{Sp})$ 把普通交换环全忠实嵌入谱世界，且 $\pi_*(HR) = R$ 集中在 $0$ 度）。
 
 \begin{definition}[$E_\infty$-环谱与谱概形]\label{def:ch21-spectral-ag}
   \idxtarget{idx:ch21-e-infty-ring}对称幺半 $\infty$-范畴 $(\mathrm{Sp}, \otimes, \mathbb{S})$ 中的交换代数对象 $R \in \mathrm{CAlg}(\mathrm{Sp})$ 称为 \textbf{$E_\infty$-环谱}（$E_\infty$-ring spectrum，或交换环谱，其中乘法在一切高阶同伦意义下相干结合且交换）。连接情形（$\pi_n R = 0$ 对 $n < 0$）的 $E_\infty$-环谱支持平坦 Zariski/平展局部化 $R[f^{-1}]$（对 $f \in \pi_0 R$）；据此可定义\textbf{谱概形}（spectral scheme）$(|X|, \OO_X)$——其结构层取值为连接 $E_\infty$-环谱，且截断 $(|X|, \pi_0 \OO_X)$ 为经典概形。对于任意谱概形 $X$，记 $\QCoh(X) \coloneqq \varprojlim_{\Spec R \to X} \mathrm{Mod}_R(\mathrm{Sp})$ 为其准凝聚层稳定 $\infty$-范畴（满足忠实平坦下降）。
@@ -162,14 +162,14 @@
     \mathrm{TC}(A) \ar[r] & \mathrm{TC}(B)
   \end{tikzcd}
 \]
-是稳定 $\infty$-范畴中的\textbf{同伦笛卡尔方框}（纤维同构 $\operatorname{fib}(K(A) \to K(B)) \simeq \operatorname{fib}(\mathrm{TC}(A) \to \mathrm{TC}(B))$）。由此将无穷小形变方向的 $K$-理论精确转化为可算的 $\mathrm{TC}$。更近一步，Bhatt--Morrow--Scholze（BMS，2019）证明了对拟正则半完美环（quasiregular semiperfectoid rings，衔接卷六·第~16 章类完美空间），$\mathrm{THH}(R)_p^{\wedge, hS^1}$ 与 $\mathrm{TC}(R; \Z_p)$ 配备自然的\textbf{motivic 滤过}，其分次块精准复原\textbf{棱镜上同调}（prismatic cohomology）与 syntomic 上同调，完成了代数 $K$-理论、循环同调与 $p$-进 Hodge 理论的深刻合流。
+是稳定 $\infty$-范畴中的\textbf{同伦笛卡尔方框}（纤维同构 $\operatorname{fib}(K(A) \to K(B)) \simeq \operatorname{fib}(\mathrm{TC}(A) \to \mathrm{TC}(B))$）。由此将无穷小形变方向的 $K$-理论精确转化为可算的 $\mathrm{TC}$。更近一步，Bhatt--Morrow--Scholze（BMS，2019）证明了对拟正则半完美环（quasiregular semiperfectoid rings，衔接卷六第~16 章类完美空间），$\mathrm{THH}(R)_p^{\wedge, hS^1}$ 与 $\mathrm{TC}(R; \Z_p)$ 配备自然的\textbf{motivic 滤过}，其分次块精准复原\textbf{棱镜上同调}（prismatic cohomology）与 syntomic 上同调，完成了代数 $K$-理论、循环同调与 $p$-进 Hodge 理论的深刻合流。
 
 \begin{pitfall}[$E_\infty$-环谱与动画环在特征 $p$ 下不再等价]
   在特征零（$\Q$-代数）下，连接 $E_\infty$-代数范畴与单纯交换 $\Q$-代数范畴等价。但在特征 $p > 0$ 或 $\Z$ 上，二者严格不同：动画环自带\textbf{严格交换}的 Frobenius 自同态与除以 $n!$ 运算，而 $E_\infty$-环谱仅在同伦意义下交换（存在非平凡 Dyer--Lashof 幂运算）。因此在定义导出概形与导出余切复形 $\Lcot_{B/A}$ 时，必须选用动画环 $\mathbf{Ani}(\CRing)$；只有在讨论 $\mathrm{THH}$、$\mathbb{S}$ 与色度同伦时，才切换到 $E_\infty$-环谱。
 \end{pitfall}
 
 % ============================================================================
-\section{代码镜像：Dold--Kan 对应与非横截导出交截}\label{sec:ch21-code}
+\section{代码：Dold--Kan 对应与非横截导出交截}\label{sec:ch21-code}
 % ============================================================================
 
 \begin{codemirror}[Python / NumPy / SymPy：Dold--Kan 恒等式校验与导出张量积同调]
@@ -261,8 +261,8 @@ print("Moore ranks:", moore_ranks, "== C_dim:", [C_dim[n] for n in range(4)])
 \begin{masterbox}[不变量账本与跨章联系：高阶 $K$-理论与导出/谱代数几何]
   \begin{itemize}[leftmargin=1.4em]
     \item \textbf{$K$-群与算术/上同调}。$K_0$ 记投射模与向量丛（第~5 章）；$K_1$ 记可逆矩阵白化类；$K_2$ 与 Milnor $K$-理论通过 Voevodsky 范数剩余同构直接接通第~12 章平展上同调（并于第~22 章在动机上同调中获得统一诠释）。
-    \item \textbf{导出增强与交截理论}。经典概形（第~11 章）在非横截交截下丢失高阶 $\Tor$；导出概形保留完整 $\pi_*\OO_X$，其余切复形 $\Lcot$（第~16 章）导出 Behrend--Fantechi 虚基本类（卷八·第~19 章）与 PTVV 位移辛结构。
-    \item \textbf{环谱与棱镜桥梁}。将 $\Z$ 升格为球谱 $\mathbb{S}$ 后，$\mathrm{THH}/\mathrm{TC}$ 经 DGM 定理精确逼近代数 $K$-理论，其 motivic 滤过对接卷六·第~16 章的 $p$-进 Hodge 理论与棱镜上同调。
+    \item \textbf{导出增强与交截理论}。经典概形（第~11 章）在非横截交截下丢失高阶 $\Tor$；导出概形保留完整 $\pi_*\OO_X$，其余切复形 $\Lcot$（第~16 章）导出 Behrend--Fantechi 虚基本类（卷八第~19 章）与 PTVV 位移辛结构。
+    \item \textbf{环谱与棱镜桥梁}。将 $\Z$ 升格为球谱 $\mathbb{S}$ 后，$\mathrm{THH}/\mathrm{TC}$ 经 DGM 定理精确逼近代数 $K$-理论，其 motivic 滤过对接卷六第~16 章的 $p$-进 Hodge 理论与棱镜上同调。
   \end{itemize}
 \end{masterbox}
 

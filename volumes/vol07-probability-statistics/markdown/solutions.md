@@ -41,7 +41,7 @@ $$
 I(a) = a \ln\frac{a}{p} + (1 - a)\ln\frac{1 - a}{1 - p} = D_{\mathrm{KL}}\bigl(\mathrm{Ber}(a) \,\|\, \mathrm{Ber}(p)\bigr).
 $$
 
-  **(c) 均值处的二阶局域展开**：因 $\Lambda$ 严格凸（$\Lambda'' > 0$）且 $\Lambda(0) = 0,\, \Lambda'(0) = \mu,\, \Lambda''(0) = \sigma^2 > 0$，方程 $\Lambda'(\theta(a)) = a$ 由反函数定理（卷三·第 3.3 节反函数定理）在 $\mu$ 附近确定光滑隐函数 $\theta(a)$，满足 $\theta(\mu) = 0$ 与 $\theta'(a) = \frac{1}{\Lambda''(\theta(a))}$。于是 $I(a) = \theta(a)a - \Lambda(\theta(a))$ 满足：
+  **(c) 均值处的二阶局域展开**：因 $\Lambda$ 严格凸（$\Lambda'' > 0$）且 $\Lambda(0) = 0,\, \Lambda'(0) = \mu,\, \Lambda''(0) = \sigma^2 > 0$，方程 $\Lambda'(\theta(a)) = a$ 由反函数定理（卷三第 3.3 节反函数定理）在 $\mu$ 附近确定光滑隐函数 $\theta(a)$，满足 $\theta(\mu) = 0$ 与 $\theta'(a) = \frac{1}{\Lambda''(\theta(a))}$。于是 $I(a) = \theta(a)a - \Lambda(\theta(a))$ 满足：
 
 $$
 I(\mu) = 0, \qquad I'(a) = \theta'(a)a + \theta(a) - \Lambda'(\theta(a))\theta'(a) = \theta(a) \implies I'(\mu) = 0,
@@ -3013,7 +3013,7 @@ $$
 \lim_{r\downarrow 0} \frac{\ln \mu_\gamma(B(Z, r))}{\ln r} = 2 - \frac{\gamma^2}{2} \qquad \text{$\mu_\gamma$-a.e.}
 $$
 
-由几何测度论中的质量分布原理（Rogers–Taylor 密度定理，卷三·第 5 章），若非零有限测度 $\mu_\gamma$ 支承于 $T_\gamma \cap K$ 且几乎处处具有局部维数 $2 - \gamma^2/2$，则必有 $\dim_{\mathcal{H}}(T_\gamma \cap K) \ge 2 - \gamma^2/2$ a.s.（若绕开 GMC 亦可在 $L^2$-截断好事件上对满足 $h_{r_n}(w) \approx \gamma\ln(1/r_n)$ 的二进网格计数直接做二阶矩能量估计，利用两点协方差 $G_D(x, y) \approx -\ln|x - y|$ 同样给出 $\mathbb{E}[\iint |x-y|^{-s}\mathrm{d}\nu_n(x)\mathrm{d}\nu_n(y)] < \infty$ 对一切 $s < 2 - \gamma^2/2$）。合并上下界即得 $\dim_{\mathcal{H}}(T_\gamma) = 2 - \gamma^2/2$ a.s.。
+由几何测度论中的质量分布原理（Rogers–Taylor 密度定理，卷三第 5 章），若非零有限测度 $\mu_\gamma$ 支承于 $T_\gamma \cap K$ 且几乎处处具有局部维数 $2 - \gamma^2/2$，则必有 $\dim_{\mathcal{H}}(T_\gamma \cap K) \ge 2 - \gamma^2/2$ a.s.（若绕开 GMC 亦可在 $L^2$-截断好事件上对满足 $h_{r_n}(w) \approx \gamma\ln(1/r_n)$ 的二进网格计数直接做二阶矩能量估计，利用两点协方差 $G_D(x, y) \approx -\ln|x - y|$ 同样给出 $\mathbb{E}[\iint |x-y|^{-s}\mathrm{d}\nu_n(x)\mathrm{d}\nu_n(y)] < \infty$ 对一切 $s < 2 - \gamma^2/2$）。合并上下界即得 $\dim_{\mathcal{H}}(T_\gamma) = 2 - \gamma^2/2$ a.s.。
 
 ### 13.6
 
@@ -4288,7 +4288,7 @@ $$
 
 其中 $J(\theta)\coloneqq\frac{1}{2\pi}\int_{-\pi}^\pi\ln|1+\theta e^{i\omega}|\,\mathrm{d}\omega$（由变量代换 $\omega\mapsto-\omega$ 与偶性相等）。按 $|\theta|$ 分类计算 $J(\theta)$：
 
-1. **$|\theta|<1$**：全纯函数 $g(z)\coloneqq 1+\theta z$ 在闭单位圆盘 $|z|\le 1$ 上无零点，故 $\ln|1+\theta z|$ 在包含闭单位圆盘的开区域上调和。由调和函数平均值性质（卷三·第 7 章），$J(\theta)=\ln|g(0)|=\ln 1 = 0$。
+1. **$|\theta|<1$**：全纯函数 $g(z)\coloneqq 1+\theta z$ 在闭单位圆盘 $|z|\le 1$ 上无零点，故 $\ln|1+\theta z|$ 在包含闭单位圆盘的开区域上调和。由调和函数平均值性质（卷三第 7 章），$J(\theta)=\ln|g(0)|=\ln 1 = 0$。
 2. **$|\theta|>1$**：在单位圆周上恒有 $|1+\theta e^{i\omega}|=|\theta|\cdot|e^{i\omega}|\cdot|1+\theta^{-1}e^{-i\omega}|=|\theta|\cdot|1+\theta^{-1}e^{-i\omega}|$。因 $|\theta^{-1}|<1$，应用情形 (1) 立得
 
 $$

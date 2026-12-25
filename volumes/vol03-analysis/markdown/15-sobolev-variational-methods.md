@@ -299,7 +299,7 @@ $$
 > B^s_{p,q}(\mathbb{R}^n) \coloneqq \Bigl\{f \in \mathcal{S}'(\mathbb{R}^n) \;\Big|\; \|f\|_{B^s_{p,q}} \coloneqq \bigl\|(2^{js}\|\Delta_j f\|_{L^p(\mathbb{R}^n)})_{j=0}^\infty\bigr\|_{\ell^q(\mathbb{N}_0)} < \infty\Bigr\}.
 > $$
 
-结合第 10 章命题 10.12 与本节新引入的分数阶 Sobolev–Slobodeckij 空间，$B^s_{p,q}(\mathbb{R}^n)$ 将经典正则空间统一于同一尺度谱系：除 $B^s_{2,2}(\mathbb{R}^n) = H^s(\mathbb{R}^n)$（$\forall s \in \mathbb{R}$）与 $B^s_{\infty,\infty}(\mathbb{R}^n) = C^{\lfloor s\rfloor, s - \lfloor s\rfloor}(\mathbb{R}^n)$（非整数 $s > 0$；整数阶为 Zygmund 空间 $\mathcal{C}^s_*$）外，对非整数 $s \in (0, \infty) \setminus \mathbb{N}$ 与 $1 \le p < \infty$ 亦精确有**对角等同** $B^s_{p,p}(\mathbb{R}^n) = W^{s,p}(\mathbb{R}^n)$；而当 $s < 0$ 时，$B^s_{\infty,\infty}(\mathbb{R}^n)$ 给出负阶 Hölder–Besov 分布空间 $\mathcal{C}^s$，直接用于卷七·第 3 章奇异 SPDE 的白噪声正则性度量。
+结合第 10 章命题 10.12 与本节新引入的分数阶 Sobolev–Slobodeckij 空间，$B^s_{p,q}(\mathbb{R}^n)$ 将经典正则空间统一于同一尺度谱系：除 $B^s_{2,2}(\mathbb{R}^n) = H^s(\mathbb{R}^n)$（$\forall s \in \mathbb{R}$）与 $B^s_{\infty,\infty}(\mathbb{R}^n) = C^{\lfloor s\rfloor, s - \lfloor s\rfloor}(\mathbb{R}^n)$（非整数 $s > 0$；整数阶为 Zygmund 空间 $\mathcal{C}^s_*$）外，对非整数 $s \in (0, \infty) \setminus \mathbb{N}$ 与 $1 \le p < \infty$ 亦精确有**对角等同** $B^s_{p,p}(\mathbb{R}^n) = W^{s,p}(\mathbb{R}^n)$；而当 $s < 0$ 时，$B^s_{\infty,\infty}(\mathbb{R}^n)$ 给出负阶 Hölder–Besov 分布空间 $\mathcal{C}^s$，直接用于卷七第 3 章奇异 SPDE 的白噪声正则性度量。
 
 > [!IMPORTANT] 定理 15.11（分数阶 Sobolev 与 Besov 嵌入定理）
 > 1. **Besov 标度嵌入**：设 $1 \le p_1 \le p_2 \le \infty$、$1 \le q_1 \le q_2 \le \infty$、$s_1, s_2 \in \mathbb{R}$ 满足标度等式 $s_1 - \frac{n}{p_1} = s_2 - \frac{n}{p_2}$。则存在连续嵌入 $B^{s_1}_{p_1, q_1}(\mathbb{R}^n) \hookrightarrow B^{s_2}_{p_2, q_2}(\mathbb{R}^n)$。特别地，若 $s > \frac{n}{p}$（或临界情形 $s = \frac{n}{p}$ 且 $q = 1$），则 $B^s_{p,q}(\mathbb{R}^n) \hookrightarrow C_b(\mathbb{R}^n) \subset L^\infty(\mathbb{R}^n)$；若 $s - \frac{n}{p} = \gamma \in (0, 1)$，则 $B^s_{p,q}(\mathbb{R}^n) \hookrightarrow C^{0,\gamma}(\mathbb{R}^n)$。
@@ -351,7 +351,7 @@ $$
 > J(u) = \int_0^1 \left[\frac{1}{2}\bigl((u'(x))^2 - 1\bigr)^2 + \frac{1}{2}u(x)^2\right]\mathrm{d} x \ge 0.
 > $$
 >
->   构造周期 $1/k$、斜率恒为 $\pm 1$、振幅 $\frac{1}{2k}$ 的三角锯齿列 $u_k \in W_0^{1,4}(0,1)$。因几乎处处 $|u_k'| = 1$，首项恒为零，故 $J(u_k) = \frac{1}{2}\int_0^1 u_k^2\,\mathrm{d} x = \frac{1}{24 k^2} \to 0$。然而 $u_k \to 0$ 一致收敛（且在 $W_0^{1,4}$ 弱收敛于 $0$），却有 $J(0) = \frac{1}{2} > 0 = \lim J(u_k)$。并且 $J(u) = 0$ 要求同时 $u \equiv 0$ 与 $|u'| \equiv 1$ 几乎处处成立，这是不可能的。失败根源在于 $p \mapsto (p^2-1)^2$ 非凸，破坏了弱下半连续性。
+>   构造周期 $1/k$、斜率恒为 $\pm 1$、振幅 $\frac{1}{2k}$ 的三角锯齿列 $u_k \in W_0^{1,4}(0,1)$。因几乎处处 $|u_k'| = 1$，首项恒为零，故 $J(u_k) = \frac{1}{2}\int_0^1 u_k^2\,\mathrm{d} x = \frac{1}{24 k^2} \to 0$。尽管 $u_k \to 0$ 一致收敛（且在 $W_0^{1,4}$ 弱收敛于 $0$），却有 $J(0) = \frac{1}{2} > 0 = \lim J(u_k)$。并且 $J(u) = 0$ 要求同时 $u \equiv 0$ 与 $|u'| \equiv 1$ 几乎处处成立，这是不可能的。失败根源在于 $p \mapsto (p^2-1)^2$ 非凸，破坏了弱下半连续性。
 
 #### 例 15.13（Dirichlet 能量泛函与弱 Euler–Lagrange 方程）
 
@@ -531,13 +531,13 @@ $$
 
 在向量值变分问题 $J(u) = \int_\Omega L(\nabla u)\,\mathrm{d} x$（$u : \Omega \subset \mathbb{R}^n \to \mathbb{R}^m$，如非线性超弹性力学）中，对梯度矩阵 $A \in M_{m \times n}(\mathbb{R})$ 要求普通凸性过于严苛（甚至与刚体旋转不变性冲突）。**Morrey 拟凸性**（quasiconvexity）给出了 $W^{1,p}$ 弱序列下半连续性的精确充要条件：对任意矩阵 $A \in M_{m \times n}$ 与任意 $\varphi \in C_c^\infty(Q; \mathbb{R}^m)$（$Q = (0, 1)^n$），均满足 $\int_Q L(A + \nabla\varphi(x))\,\mathrm{d} x \ge L(A)$。实操中更有力的充分条件是 Ball 提出的**多凸性**（polyconvexity），即 $L(A)$ 可表为 $A$ 的全部各阶子式（特别包含行列式 $\det A$）的凸函数——各阶 Jacobian 子式之所以在弱收敛下保持连续（零拉格朗日量），其分析根源恰在于 $\operatorname{div}$–$\operatorname{curl}$ 补偿紧性结构（定理 15.20）。
 
-## 15.4 数值镜像：变分极小元与双井势山路鞍点搜索
+## 15.4 数值实验：变分极小元与双井势山路鞍点搜索
 
 下面的可执行 Python 脚本分别实现两类变分求解：(1) 在单位正方形 $[0, 1]^2$ 上离散化 Dirichlet 能量泛函 $J(u) = \int_{[0,1]^2}(\frac{1}{2}|\nabla u|^2 - f u)\,\mathrm{d} x\,\mathrm{d} y$，验证极小元与极小能量向解析解 $u^*(x, y) = \sin(\pi x)\sin(\pi y)$ 的二阶收敛；(2) 在二维双井势 $V(x, y) = (x^2 - 1)^2 + y^2$ 上用爬坡微调弹性带（Climbing-Image NEB）松弛极小极大路径，自动捕获山路鞍点 $(0, 0)$。
 
 ——
 
-#### 数值与代码镜像：Python / NumPy / SciPy：2D 变分极小元与双井势山路搜索
+#### Python / NumPy / SciPy：2D 变分极小元与双井势山路搜索
 
 ```python
 import numpy as np
@@ -611,8 +611,8 @@ if __name__ == "__main__":
 
 > [!NOTE] 多维视角贯通：Sobolev 几何、拓扑临界点与科学计算
 > - **标度与紧性双轴**：标度变换 $u_\lambda(x)=u(\lambda x)$ 直接确定 $p^*=\frac{np}{n-p}$ 与 $1-\frac{n}{p}$；紧嵌入只在严格次临界 $q<p^*$ 成立，而临界泡集中则是现代几何分析的核心主题。
-> - **通往流形拓扑（卷五·第 17 章）**：山路引理是无穷维 Morse 理论的初阶化身——极小极大临界点的 Morse 指标控制与形变引理直接延展为流形上的 Morse 不等式与辛 Floer 同调。
-> - **通往有限元与优化（卷十·第 9、13 章）**：弱变分形式与 Poincaré 强制性是有限元 Galerkin 误差 Céa 引理的直接基石；NEB/字符串法则是计算化学与高维非凸优化搜索过渡态鞍点的标准算法。
+> - **通往流形拓扑（卷五第 17 章）**：山路引理是无穷维 Morse 理论的初阶化身——极小极大临界点的 Morse 指标控制与形变引理直接延展为流形上的 Morse 不等式与辛 Floer 同调。
+> - **通往有限元与优化（卷十第 9、13 章）**：弱变分形式与 Poincaré 强制性是有限元 Galerkin 误差 Céa 引理的直接基石；NEB/字符串法则是计算化学与高维非凸优化搜索过渡态鞍点的标准算法。
 
 ## 本章习题
 

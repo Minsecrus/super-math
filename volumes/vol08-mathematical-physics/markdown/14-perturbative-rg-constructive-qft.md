@@ -261,7 +261,7 @@ $$
 
 ## 14.3 Hopf 代数重正化视角（Connes–Kreimer）
 
-定理 14.8 的 BPHZ 森林公式看似高度组合繁复，实则背后隐藏着干净的代数结构：将发散子图的提取与收缩组织为分次连通 Hopf 代数（衔接卷四·第 15 章 Hopf 代数），重正化便等价于复平面圈群中的标准 Birkhoff 分解。
+定理 14.8 的 BPHZ 森林公式看似高度组合繁复，实则背后隐藏着干净的代数结构：将发散子图的提取与收缩组织为分次连通 Hopf 代数（衔接卷四第 15 章 Hopf 代数），重正化便等价于复平面圈群中的标准 Birkhoff 分解。
 
 > [!NOTE] 定义 14.11（Feynman 图的 Connes–Kreimer Hopf 代数）
 > 固定一个可重正化标量场论（如 $\phi^4_4$ 或 $\phi^3_6$）。令 $\mathcal{H}_{\mathrm{FG}}$ 为以全部表面发散（$\omega(\Gamma) \ge 0$）的连通 1PI Feynman 图 $\Gamma$ 为生成元的自由交换含幺 ${\mathbb{C}}$-代数，乘法记为无交并 $\Gamma_1\Gamma_2$，单位元 $\mathbf{1}$ 为空图，并按独立圈数 $L(\Gamma)$ 赋予自然分次 $\mathcal{H}_{\mathrm{FG}} = \bigoplus_{n\ge 0}\mathcal{H}_n$（$\mathcal{H}_0 = {\mathbb{C}}\mathbf{1}$）。在生成元上定义**余积**（coproduct）$\Delta : \mathcal{H}_{\mathrm{FG}} \to \mathcal{H}_{\mathrm{FG}}\otimes\mathcal{H}_{\mathrm{FG}}$ 与**余单位**（counit）$\epsilon : \mathcal{H}_{\mathrm{FG}} \to {\mathbb{C}}$ 为代数同态：
@@ -290,7 +290,7 @@ $$
   \gamma_1 \otimes (\gamma_2 / \gamma_1) \otimes (\Gamma / \gamma_2),
 $$
 
-证得余结合性。因每个真非空子图族均满足 $L(\gamma) + L(\Gamma/\gamma) = L(\Gamma)$ 且 $1 \le L(\gamma) < L(\Gamma)$，故 $\mathcal{H}_{\mathrm{FG}}$ 为分次连通双代数。由卷四·第 15 章对分次连通双代数自动具唯一对极的定理，将卷积逆条件 $m\circ(S\otimes\mathrm{id})\circ\Delta(\Gamma) = u(\epsilon(\Gamma)) = 0$（$L(\Gamma) \ge 1$）代入式 (14.18)，立得式 (14.19)。每展开一步 $S(\gamma)$ 均是在每个分量内部选取更深一层的无交真发散子图，因此迭代展开恰遍历全部嵌套/无交而不重叠的真森林。 $\blacksquare$
+证得余结合性。因每个真非空子图族均满足 $L(\gamma) + L(\Gamma/\gamma) = L(\Gamma)$ 且 $1 \le L(\gamma) < L(\Gamma)$，故 $\mathcal{H}_{\mathrm{FG}}$ 为分次连通双代数。由卷四第 15 章对分次连通双代数自动具唯一对极的定理，将卷积逆条件 $m\circ(S\otimes\mathrm{id})\circ\Delta(\Gamma) = u(\epsilon(\Gamma)) = 0$（$L(\Gamma) \ge 1$）代入式 (14.18)，立得式 (14.19)。每展开一步 $S(\gamma)$ 均是在每个分量内部选取更深一层的无交真发散子图，因此迭代展开恰遍历全部嵌套/无交而不重叠的真森林。 $\blacksquare$
 
 现在将维数正规化的 Feynman 规则视为 Hopf 代数的特征标。设目标代数为 Laurent 级数交换代数 $\mathcal{A} \coloneqq {\mathbb{C}}[\varepsilon^{-1}, \varepsilon]\!]$，其直和分解为 $\mathcal{A} = \mathcal{A}_- \oplus \mathcal{A}_+$，其中 $\mathcal{A}_- \coloneqq \varepsilon^{-1}{\mathbb{C}}[\varepsilon^{-1}]$ 为纯极点子代数，$\mathcal{A}_+ \coloneqq {\mathbb{C}}[\![\varepsilon]\!]$ 为全纯子代数。令 $R : \mathcal{A} \to \mathcal{A}_-$ 为沿此分解的极点投影（即 $\mathrm{MS}$ 减除算子），则因 $\mathcal{A}_-$ 与 $\mathcal{A}_+$ 均为子代数，$R$ 满足**Rota–Baxter 恒等式**：
 
@@ -345,7 +345,7 @@ $$
 
 微扰重正化逐阶给出了有限振幅，却未能证明相互作用量子场测度非微扰存在。本节转向 Glimm–Jaffe 构造场论与近代随机量化分析，在超可重正化维数 $d = 2, 3$ 严格构造欧氏测度，并阐明 $d = 4$ 的平凡性障碍。
 
-在二维有界区域 $\Lambda \subset {\mathbb{R}}^2$ 上，考虑下有界偶数次实多项式 $P(u) = a_{2n} u^{2n} + \sum_{j=0}^{2n-1} a_j u^j$（$a_{2n} > 0,\, n \ge 2$），置 Wick 截断相互作用泛函 $V_{\Lambda,\kappa}(\phi) \coloneqq \int_\Lambda :\!P(\phi_\kappa(x))\!:\,\mathrm{d} x$。尽管裸多项式 $P(u)$ 下有界，但 Wick 减除引入的负二次项（如 $:\!\phi_\kappa^4\!: = \phi_\kappa^4 - 6c_\kappa\phi_\kappa^2 + 3c_\kappa^2 \ge -6 c_\kappa^2$）使 $V_{\Lambda,\kappa}$ 的下界随截断按 $-O((\ln\kappa)^n)$ 趋向 $-\infty$，故极限 $V_\Lambda$ 根本没有一致下界。然而，使 $V_\Lambda$ 取极大负值的事件概率呈超指数衰减，这一关键估计源于高斯空间上的对数 Sobolev 不等式（卷七·第 4 章）。
+在二维有界区域 $\Lambda \subset {\mathbb{R}}^2$ 上，考虑下有界偶数次实多项式 $P(u) = a_{2n} u^{2n} + \sum_{j=0}^{2n-1} a_j u^j$（$a_{2n} > 0,\, n \ge 2$），置 Wick 截断相互作用泛函 $V_{\Lambda,\kappa}(\phi) \coloneqq \int_\Lambda :\!P(\phi_\kappa(x))\!:\,\mathrm{d} x$。尽管裸多项式 $P(u)$ 下有界，但 Wick 减除引入的负二次项（如 $:\!\phi_\kappa^4\!: = \phi_\kappa^4 - 6c_\kappa\phi_\kappa^2 + 3c_\kappa^2 \ge -6 c_\kappa^2$）使 $V_{\Lambda,\kappa}$ 的下界随截断按 $-O((\ln\kappa)^n)$ 趋向 $-\infty$，故极限 $V_\Lambda$ 根本没有一致下界。然而使 $V_\Lambda$ 取极大负值的事件概率呈超指数衰减，这一关键估计源于高斯空间上的对数 Sobolev 不等式（卷七第 4 章）。
 
 > [!IMPORTANT] 引理 14.15（Nelson 超收缩性与 Wiener 混沌 $L^q$ 矩等价）
 > 在欧氏高斯自由场概率空间 $({\mathcal{S}}'({\mathbb{R}}^d), \mu_C)$ 上，记 $\mathcal{P}_{\le M} \subset L^2(\mu_C)$ 为关于 $\phi$ 次数不超过 $M$ 的多项式（即前 $M$ 阶 Wiener 混沌直和 $\bigoplus_{j=0}^M \mathcal{H}_j$）的 $L^2$-闭包，记 $P_t \coloneqq e^{-t\mathcal{N}}$ 为 Ornstein–Uhlenbeck 半群（数算子 $\mathcal{N}$ 在第 $j$ 阶混沌 $\mathcal{H}_j$ 上乘以 $j$）。由对数 Sobolev 不等式，对任意 $1 < p \le q < \infty$ 与满足 $e^{2t} \ge \frac{q - 1}{p - 1}$ 的 $t \ge 0$，成立**Nelson 超收缩性估计**（Nelson hypercontractivity）：
@@ -433,7 +433,7 @@ $$
 
 **主要构造路线与机制概述.** 对 (1)，历史上与近代形成了三条深刻互补的严格构造路线：
 (a) **Glimm 相空间胞腔展开**（Glimm–Jaffe）：将三维动量空间按几何壳层 $M_j \sim 2^j$ 切分，同时将位置空间划分为边长 $M_j^{-1}$ 的胞腔，在各尺度上局部抵消日落质量与真空发散，通过多尺度簇展开对有限体自由能建立一致上下界 $\exp(-C|\Lambda|) \le Z_{\Lambda,\kappa} \le \exp(C|\Lambda|)$；
-(b) **随机量化与正则性结构**（Hairer–Shen，衔接卷七·第 9 章）：将 $\nu_\Lambda^{\phi^4_3}$ 视为三维动态 $\phi^4_3$ 抛物奇异 SPDE
+(b) **随机量化与正则性结构**（Hairer–Shen，衔接卷七第 9 章）：将 $\nu_\Lambda^{\phi^4_3}$ 视为三维动态 $\phi^4_3$ 抛物奇异 SPDE
 
 $$
 \partial_t \Phi
@@ -537,7 +537,7 @@ assert abs(Z_pb - Z_ex) < 1e-7
 >
 > ![矢量示意图](./figures/tikz-07015ab3a5.svg)
 >
-> 在全套体系的坐标中：(1) 第 14.3 节的 Connes–Kreimer Hopf 代数直接调用卷四·第 15 章分次连通 Hopf 代数与对极结构，将分析减除转译为代数群分解；(2) 第 14.4 节的 Nelson 超收缩性根植于卷七·第 4 章高斯对数 Sobolev 不等式，而三维 $\phi^4_3$ 随机量化路线直接对接卷七·第 9 章奇异 SPDE 与正则性结构；(3) 反射正性重构回调第 13 章 OS 公理，$d = 4$ 平凡性与 Wilson–Fisher 不动点呼应第 12 章随机电流与重正化群，而负号 $\beta$-函数的非阿贝尔渐近自由则开启第 16 章 Yang–Mills 规范场论的量子化篇章。
+> 在全套体系的坐标中：(1) 第 14.3 节的 Connes–Kreimer Hopf 代数直接调用卷四第 15 章分次连通 Hopf 代数与对极结构，将分析减除转译为代数群分解；(2) 第 14.4 节的 Nelson 超收缩性根植于卷七第 4 章高斯对数 Sobolev 不等式，而三维 $\phi^4_3$ 随机量化路线直接对接卷七第 9 章奇异 SPDE 与正则性结构；(3) 反射正性重构回调第 13 章 OS 公理，$d = 4$ 平凡性与 Wilson–Fisher 不动点呼应第 12 章随机电流与重正化群，而负号 $\beta$-函数的非阿贝尔渐近自由则开启第 16 章 Yang–Mills 规范场论的量子化篇章。
 
 ## 本章习题
 

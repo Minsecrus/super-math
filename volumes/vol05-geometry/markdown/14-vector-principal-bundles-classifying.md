@@ -1,7 +1,7 @@
 # 第 14 章 向量丛、主 $G$-丛与分类空间
 
 > [!TIP] 从局部乘积到整体扭转：四大标本上的丛拓扑
-> 若一族线性空间或几何纤维随底流形上的点连续变动，局部上它不过是直积 $U \times F$，但整体却可能出现无法解开的拓扑扭转。四件基本标本即能说明其核心现象：在圆周 $S^1 \cong {\mathbb{RP}}^1$ 上，平凡圆柱 $S^1\times{\mathbb{R}}$ 与 Möbius 实线丛 $\gamma^1_{\mathbb{R}}$ 局部完全相同，但后者剥去零截面后仍连通，任何连续整体截面必在某处归零；然而将两份 Möbius 丛作直和却化为平凡平面丛 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}} \cong \underline{{\mathbb{R}}}^2$。在环面 $T^2$ 上切丛 $TT^2 \cong \underline{{\mathbb{R}}}^2$ 平凡，而在二维球面 $S^2$ 上，毛球定理迫使 $TS^2$ 非平凡，却在添入一条平凡法线丛后立即变平：$TS^2 \oplus \underline{{\mathbb{R}}} \cong \underline{{\mathbb{R}}}^3$。一般射影空间 ${\mathbb{RP}}^n, {\mathbb{CP}}^n$ 上的重言线丛进一步暗示：所有扭转归根结底都来自拉回一个“万有丛”。本章将这一直觉系统化为向量丛、主 $G$-丛与分类空间 $BG$ 的严密理论，为第 15–16 章的规范场联络与示性类奠定全部架构。
+> 若一族线性空间或几何纤维随底流形上的点连续变动，局部上它只是直积 $U \times F$，整体却可能出现无法解开的拓扑扭转。四件基本标本即能说明其核心现象：在圆周 $S^1 \cong {\mathbb{RP}}^1$ 上，平凡圆柱 $S^1\times{\mathbb{R}}$ 与 Möbius 实线丛 $\gamma^1_{\mathbb{R}}$ 局部完全相同，但后者剥去零截面后仍连通，任何连续整体截面必在某处归零；然而将两份 Möbius 丛作直和后又化为平凡平面丛 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}} \cong \underline{{\mathbb{R}}}^2$。在环面 $T^2$ 上切丛 $TT^2 \cong \underline{{\mathbb{R}}}^2$ 平凡，而在二维球面 $S^2$ 上，毛球定理迫使 $TS^2$ 非平凡，却在添入一条平凡法线丛后立即变平：$TS^2 \oplus \underline{{\mathbb{R}}} \cong \underline{{\mathbb{R}}}^3$。一般射影空间 ${\mathbb{RP}}^n, {\mathbb{CP}}^n$ 上的重言线丛进一步暗示：所有扭转归根结底都来自拉回一个“万有丛”。本章将这一直觉系统化为向量丛、主 $G$-丛与分类空间 $BG$ 的严密理论，为第 15–16 章的规范场联络与示性类奠定全部架构。
 
 ## 14.1 纤维丛、向量丛、过渡函数与拉回丛
 
@@ -81,7 +81,7 @@ $$
 >
 > 若 $\{g_{\alpha\beta}\}$ 为 $E$ 在覆盖 $\{U_\alpha\}$ 上的过渡函数，则 $\{g_{\alpha\beta}\circ f\}$ 恰为 $f^*E$ 在覆盖 $\{f^{-1}(U_\alpha)\}$ 上的过渡函数。
 
-从卷一·第 16 章的范畴视角看，向量丛构成基空间范畴上的 Grothendieck 纤维化，而拉回 $f^*E$ 恰由笛卡尔态射泛性质唯一刻画：凡存在覆盖 $f$ 且逐纤维同构的丛映射 $E' \to E$，必通过 $e' \mapsto (\pi'(e'), \tilde f'(e'))$ 诱导丛同构 $E' \xrightarrow{\sim} f^*E$。由此直接验证 $(f\circ g)^*E \cong g^*f^*E$、$f^*(E_1\oplus E_2) \cong f^*E_1 \oplus f^*E_2$ 与 $f^*(E_1\otimes E_2) \cong f^*E_1 \otimes f^*E_2$。
+从卷一第 16 章的范畴视角看，向量丛构成基空间范畴上的 Grothendieck 纤维化，而拉回 $f^*E$ 恰由笛卡尔态射泛性质唯一刻画：凡存在覆盖 $f$ 且逐纤维同构的丛映射 $E' \to E$，必通过 $e' \mapsto (\pi'(e'), \tilde f'(e'))$ 诱导丛同构 $E' \xrightarrow{\sim} f^*E$。由此直接验证 $(f\circ g)^*E \cong g^*f^*E$、$f^*(E_1\oplus E_2) \cong f^*E_1 \oplus f^*E_2$ 与 $f^*(E_1\otimes E_2) \cong f^*E_1 \otimes f^*E_2$。
 
 #### 例 14.4（经典标本与贴合构造）
 
@@ -240,7 +240,7 @@ $$
 >   E\mathrm{O}(k) \coloneqq V_k({\mathbb{R}}^\infty) = \varinjlim_N V_k({\mathbb{R}}^N),
 > $$
 >
-> 连同万有主 $\mathrm{O}(k)$-丛 $\pi: E\mathrm{O}(k) \to B\mathrm{O}(k)$ 与万有秩 $k$ 实向量丛 $\gamma^k_{\mathbb{R}} \to B\mathrm{O}(k)$。将 ${\mathbb{R}}$ 换为 ${\mathbb{C}}$ 同样得到 $E\mathrm{U}(k) = V_k({\mathbb{C}}^\infty) \to B\mathrm{U}(k) = \operatorname{Gr}_k({\mathbb{C}}^\infty)$。（等价的解析模型是以可分 Hilbert 空间 $\mathcal{H}$ 上的满秩单射标架空间 $\mathrm{St}_k(\mathcal{H}) \to \operatorname{Gr}_k(\mathcal{H})$ 替代直极限，二者同伦等价。另参见卷四·第 11 章中 $\operatorname{Gr}(k,N)$ 的射影簇与 Plücker 嵌入构造，以及卷十·第 13 章中的黎曼流形优化——注意卷十以环境维数居前而记作 $\operatorname{Gr}(N,k)$ 与 $\operatorname{St}(N,k)$。）
+> 连同万有主 $\mathrm{O}(k)$-丛 $\pi: E\mathrm{O}(k) \to B\mathrm{O}(k)$ 与万有秩 $k$ 实向量丛 $\gamma^k_{\mathbb{R}} \to B\mathrm{O}(k)$。将 ${\mathbb{R}}$ 换为 ${\mathbb{C}}$ 同样得到 $E\mathrm{U}(k) = V_k({\mathbb{C}}^\infty) \to B\mathrm{U}(k) = \operatorname{Gr}_k({\mathbb{C}}^\infty)$。（等价的解析模型是以可分 Hilbert 空间 $\mathcal{H}$ 上的满秩单射标架空间 $\mathrm{St}_k(\mathcal{H}) \to \operatorname{Gr}_k(\mathcal{H})$ 替代直极限，二者同伦等价。另参见卷四第 11 章中 $\operatorname{Gr}(k,N)$ 的射影簇与 Plücker 嵌入构造，以及卷十第 13 章中的黎曼流形优化——注意卷十以环境维数居前而记作 $\operatorname{Gr}(N,k)$ 与 $\operatorname{St}(N,k)$。）
 
 > [!IMPORTANT] 定理 14.12（无穷 Stiefel 空间的可缩性）
 > 对任意 $k \ge 1$，无穷 Stiefel 空间 $V_k({\mathbb{R}}^\infty)$（以及 $V_k({\mathbb{C}}^\infty)$）可缩。
@@ -314,15 +314,15 @@ $$
 > [!NOTE] 从 Grothendieck 纤维化到规范场与示性类：纤维丛的三大视野
 > 本章的分类定理 $[M, BG] \xrightarrow{\sim} \operatorname{Prin}_G(M)$ 将三个数学分支合为一炉：
 >
-> 1. **范畴视角（卷一·第 4 章，拉回丛纤维化另见卷一·第 16 章）**：逆变函子 $\operatorname{Prin}_G(-): \mathrm{hCW}^{\mathrm{op}} \to {\mathbf{Set}}_*$ 被对象 $BG$ **可表**（Yoneda 引理），万有主丛 $EG \to BG$ 恰是泛元素。
+> 1. **范畴视角（卷一第 4 章，拉回丛纤维化另见卷一第 16 章）**：逆变函子 $\operatorname{Prin}_G(-): \mathrm{hCW}^{\mathrm{op}} \to {\mathbf{Set}}_*$ 被对象 $BG$ **可表**（Yoneda 引理），万有主丛 $EG \to BG$ 恰是泛元素。
 > 2. **微分几何视角（第 15 章）**：在主 $G$-丛上引入联络 $1$-形式 $A \in \Omega^1(P;{\mathfrak{g}})$ 与曲率 $F = \mathrm{d} A + \frac{1}{2}[A,A]$，局部规范变换正是上循环共轭 $g'_{\alpha\beta} = h_\alpha g_{\alpha\beta} h_\beta^{-1}$ 的无穷小版本。
 > 3. **代数拓扑视角（第 16 章）**：由于每个主 $G$-丛都由唯一同伦类 $f: M \to BG$ 拉回，万有上同调类 $c \in H^*(BG)$ 的拉回 $f^*(c) \in H^*(M)$ 自动给出自然**示性类**（Stiefel–Whitney 类、Chern 类、Pontryagin 类），并通过 Chern–Weil 同态与曲率多项式精确吻合。
 
-## 14.4 几何镜像：开覆盖过渡函数、Möbius 线丛稳定平凡化与 ${\mathbb{RP}}^2$ 上循环检验
+## 14.4 数值实验：开覆盖过渡函数、Möbius 线丛稳定平凡化与 ${\mathbb{RP}}^2$ 上循环检验
 
 ——
 
-#### 数值与代码镜像：过渡函数、截面零点扫描与 ${\mathbb{RP}}^2$ 三重点上循环数值验证
+#### 过渡函数、截面零点扫描与 ${\mathbb{RP}}^2$ 三重点上循环数值验证
 
 本节用纯 `numpy` 数值构建并检验三个核心对象：(1) 将 $S^1$ 覆以两片开弧 $U_0 = (-\frac{\pi}{4}, \frac{5\pi}{4})$ 与 $U_1 = (\frac{3\pi}{4}, \frac{9\pi}{4})$，比较平凡圆柱（$g_{01}\equiv +1$）与 Möbius 线丛 $\gamma^1_{\mathbb{R}}$（在 $\theta=0$ 邻域 $g_{01}=+1$，在 $\theta=\pi$ 邻域 $g_{01}=-1$）；验证 1-上循环相容性，并对 Möbius 丛的连续整体截面（等价于 $[0,2\pi]$ 上反周期函数 $s(2\pi) = -s(0)$）执行数值零点扫描，由介值定理印证任意非零整体截面必变号归零；(2) 对直和 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}}$（反周期条件 $e(2\pi) = -e(0)$），构造显式全局标架 $e_1(\theta) = (\cos\frac{\theta}{2}, \sin\frac{\theta}{2})$ 与 $e_2(\theta) = (-\sin\frac{\theta}{2}, \cos\frac{\theta}{2})$，验证其行列式恒为 $1$（证明稳定平凡）；(3) 在 ${\mathbb{RP}}^2 = S^2/\{\pm 1\}$ 的三片仿射图 $U_i = \{x_i\neq 0\}$ 上用偶函数 $g_{ij}([x]) = x_j/x_i$ 构造 $\gamma^1_{\mathbb{R}} \to {\mathbb{RP}}^2$，批量抽样验证三重点上循环 $g_{01}g_{12}g_{20}=1$、对径不变性，以及张量平方 $(\gamma^1_{\mathbb{R}})^{\otimes 2} \cong \underline{{\mathbb{R}}}$ 的显式 $0$-上链平凡化 $g_{ij}^2 = h_i / h_j$（其中 $h_i([x]) = \|x\|^2 / x_i^2$）。
 

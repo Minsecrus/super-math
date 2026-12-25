@@ -1,7 +1,7 @@
 # 第 22 章 凝缩数学、动机上同调与 $\mathbb{A}^1$-同伦论导引
 
 > [!TIP] 统一拓扑代数基础与代数簇的泛上同调理论
-> 本章收束第四卷，并列呈现两项重塑现代代数、分析与几何基础语言的纲领（深度衔接第 11–12 章概形与平展上同调、第 21 章高阶 $K$-理论，以及卷一·第 11 章 Topos 语言）：
+> 本章收束第四卷，并列呈现两项重塑现代代数、分析与几何基础语言的纲领（深度衔接第 11–12 章概形与平展上同调、第 21 章高阶 $K$-理论，以及卷一第 11 章 Topos 语言）：
 >
 > - **Clausen–Scholze 凝缩数学（Condensed Mathematics）**：经典的拓扑阿贝尔群范畴 $\mathbf{TopAb}$ 并非阿贝尔范畴——它连核与余核的同调代数都无法运行。凝缩数学以射有限集（profinite sets）构成的位点上的层取而代之，得到满足 Grothendieck 全部最强公理且拥有足够投射对象的完全阿贝尔范畴 $\mathbf{CondAb}$，并在其内部发展固体（solid，覆盖非阿基米德分析）与液态（liquid，覆盖实/复 Banach 空间）张量积。
 > - **Morel–Voevodsky 动机上同调与 $\mathbb{A}^1$-同伦论**：以仿射直线 $\mathbb{A}^1$ 替代拓扑中的单位区间 $[0, 1]$，以 Nisnevich 拓扑调和 Zariski 与平展拓扑的张力，建立代数簇上的泛上同调理论（动机复形 $\mathbf{DM}(k)$）与稳定动机谱范畴 $\mathbf{SH}(k)$；由此不但将高阶 Chow 群、Milnor $K$-理论与平展上同调统一于一处，更催生了在 Grothendieck–Witt 环 $\mathrm{GW}(k)$ 中取值的 $\mathbb{A}^1$-枚举几何。
@@ -10,7 +10,7 @@
 
 ### 22.1.1 为何 $\mathbf{TopAb}$ 失败以及射有限/极不连通生成元
 
-考察从离散拓扑实数群到标准欧氏拓扑实数群的恒等映射 $f : {\mathbb{R}}_{\mathrm{disc}} \to {\mathbb{R}}$。它是连续群同态且为集合双射，因而同时是 $\mathbf{TopAb}$ 中的**单态射**（因 $\operatorname{ker} f = 0$）和**满态射**（因 $\operatorname{im} f = {\mathbb{R}}$，且任意连续同态 $g : {\mathbb{R}} \to A$ 满足 $g \circ f = 0$ 必有 $g = 0$）。故在 $\mathbf{TopAb}$ 中 $f$ 的余核 $\operatorname{coker} f = 0$、核 $\operatorname{ker} f = 0$，诱导的正则态射 $\operatorname{coim} f \to \operatorname{im} f$ 就是 $f$ 本身，却**不是同构**（逆映射不连续）。这一结构缺陷使 $\mathbf{TopAb}$ 无法形成阿贝尔范畴（卷一·第 10 章），更无法无障碍地定义导出函子 $\operatorname{Ext}$ 与 $\otimes^{\mathbf{L}}$（即便只限制于局部凸空间亦然，衔接卷三·第 11 章）。
+考察从离散拓扑实数群到标准欧氏拓扑实数群的恒等映射 $f : {\mathbb{R}}_{\mathrm{disc}} \to {\mathbb{R}}$。它是连续群同态且为集合双射，因而同时是 $\mathbf{TopAb}$ 中的**单态射**（因 $\operatorname{ker} f = 0$）和**满态射**（因 $\operatorname{im} f = {\mathbb{R}}$，且任意连续同态 $g : {\mathbb{R}} \to A$ 满足 $g \circ f = 0$ 必有 $g = 0$）。故在 $\mathbf{TopAb}$ 中 $f$ 的余核 $\operatorname{coker} f = 0$、核 $\operatorname{ker} f = 0$，诱导的正则态射 $\operatorname{coim} f \to \operatorname{im} f$ 就是 $f$ 本身，却**不是同构**（逆映射不连续）。这一结构缺陷使 $\mathbf{TopAb}$ 无法形成阿贝尔范畴（卷一第 10 章），更无法无障碍地定义导出函子 $\operatorname{Ext}$ 与 $\otimes^{\mathbf{L}}$（即便只限制于局部凸空间亦然，衔接卷三第 11 章）。
 
 Clausen 与 Scholze 提出的根本解法是放弃“集合加拓扑”，转而通过从**紧 Hausdorff 全不连通空间（即射有限集）**探测一切空间。回忆第 8.3 节：每个**射有限集**（profinite set）$S = \varprojlim_i S_i$ 是有限离散集的逆极限，所有射有限集及连续映射构成范畴 $\mathbf{ProFin}$。赋予 $\mathbf{ProFin}$ 一个自然的 Grothendieck 拓扑：覆盖族由有限个联合满射的连续映射 $\{S_i \to S\}_{i=1}^m$ 生成（**相干拓扑**）。
 
@@ -52,7 +52,7 @@ $$
 {\mathbb{Z}}_\blacksquare[S] \coloneqq \varprojlim_i {\mathbb{Z}}[S_i] \cong \prod_I {\mathbb{Z}}
 $$
 
-  （对某个基数 $I$，即 ${\mathbb{Z}}$-值有界测度）。称 $M \in \mathbf{CondAb}$ 为**固体**的，若对一切射有限集 $S$，典范映射 $\mathrm{R}\operatorname{Hom}_{\mathbf{CondAb}}({\mathbb{Z}}_\blacksquare[S], M) \xrightarrow{\sim} \mathrm{R}\operatorname{Hom}_{\mathbf{CondAb}}({\mathbb{Z}}[S], M)$ 为同构。例如一切离散阿贝尔群、$p$-进整数环 ${\mathbb{Z}}_p = \varprojlim {\mathbb{Z}}/p^n{\mathbb{Z}}$ 与 ${\mathbb{Q}}_p$ 都是固体阿贝尔群，且非阿基米德完备张量积恰好就是导出固体张量积 $\otimes_\blacksquare^{\mathbf{L}}$（衔接卷六·第 16 章类完美空间）。特别地，固体理论中 ${\mathbb{R}}$ *不是*固体对象（${\mathbb{Z}}_\blacksquare[{\mathbb{N}}\cup\{\infty\}] \to {\mathbb{Z}}_\blacksquare$ 的对应实收敛序列不可求和。）
+  （对某个基数 $I$，即 ${\mathbb{Z}}$-值有界测度）。称 $M \in \mathbf{CondAb}$ 为**固体**的，若对一切射有限集 $S$，典范映射 $\mathrm{R}\operatorname{Hom}_{\mathbf{CondAb}}({\mathbb{Z}}_\blacksquare[S], M) \xrightarrow{\sim} \mathrm{R}\operatorname{Hom}_{\mathbf{CondAb}}({\mathbb{Z}}[S], M)$ 为同构。例如一切离散阿贝尔群、$p$-进整数环 ${\mathbb{Z}}_p = \varprojlim {\mathbb{Z}}/p^n{\mathbb{Z}}$ 与 ${\mathbb{Q}}_p$ 都是固体阿贝尔群，且非阿基米德完备张量积恰好就是导出固体张量积 $\otimes_\blacksquare^{\mathbf{L}}$（衔接卷六第 16 章类完美空间）。特别地，固体理论中 ${\mathbb{R}}$ *不是*固体对象（${\mathbb{Z}}_\blacksquare[{\mathbb{N}}\cup\{\infty\}] \to {\mathbb{Z}}_\blacksquare$ 的对应实收敛序列不可求和。）
 - **液态实向量空间**（liquid real vector spaces，覆盖 Archimedean 泛函分析）：固定指数 $0 < p \le 1$，将 ${\mathbb{Z}}[S]$ 替换为 $p$-Banach 型 $\ell^p$-测度空间 $\mathcal{M}_{<p}(S) = \bigcup_{0 < p' < p} \mathcal{M}_{p'}(S)$（元素为有限/可数支持或 Radon $p'$-可和测度）。Clausen 与 Scholze 提出的核心定理断言：对任意 $0 < p' < p \le 1$ 与任意射有限集 $S$，
   
 $$
@@ -103,15 +103,15 @@ $$
 \mathbb{P}^1_k \;\simeq\; S^1_s \wedge \mathbb{G}_m \;\eqqcolon\; S^{2, 1}.
 $$
 
-（对照卷五·第 12 章经典稳定同伦范畴 $\mathrm{Sp}$ 仅反演 $S^1$：在动机世界，形式化反演双指标球面 $S^{2,1} = \mathbb{P}^1$ 得到的对称幺半稳定 $\infty$-范畴记作 $\mathbf{SH}(k)$，称为**稳定动机同伦范畴**。）在 $\mathbf{SH}(k)$ 中，几乎所有经典上同调理论都变为可表动机谱：
+（对照卷五第 12 章经典稳定同伦范畴 $\mathrm{Sp}$ 仅反演 $S^1$：在动机世界，形式化反演双指标球面 $S^{2,1} = \mathbb{P}^1$ 得到的对称幺半稳定 $\infty$-范畴记作 $\mathbf{SH}(k)$，称为**稳定动机同伦范畴**。）在 $\mathbf{SH}(k)$ 中，几乎所有经典上同调理论都变为可表动机谱：
 
 - **Eilenberg–MacLane 动机谱 $H{\mathbb{Z}}$**：表征动机上同调 $H^{p, q}_{\mathcal{M}}(X, {\mathbb{Z}})$；
 - **代数 $K$-理论谱 $\mathrm{KGL}$**：满足 Bott 型 $\mathbb{P}^1$-周期性 $\Sigma^{2,1}\mathrm{KGL} \simeq \mathrm{KGL}$，表征正则光滑簇的 Quillen 代数 $K$-理论（衔接第 21 章）；
-- **代数配边谱 $\mathrm{MGL}$**：对标卷五·第 12 章 Thom 谱 $\mathrm{MU}$，构建普遍定向动机上同调。
+- **代数配边谱 $\mathrm{MGL}$**：对标卷五第 12 章 Thom 谱 $\mathrm{MU}$，构建普遍定向动机上同调。
 
 ### 22.3.1 Morel $\mathbb{A}^1$-映射度与 Grothendieck–Witt 环 $\mathrm{GW}(k)$
 
-在经典代数拓扑中，Brouwer 映射度给出 $\pi_n(S^n) \cong {\mathbb{Z}}$（卷五·第 1 章）。在 $\mathbb{A}^1$-同伦论中，Morel 证明了关于球谱自同态环的奠基定理：对任意域 $k$，
+在经典代数拓扑中，Brouwer 映射度给出 $\pi_n(S^n) \cong {\mathbb{Z}}$（卷五第 1 章）。在 $\mathbb{A}^1$-同伦论中，Morel 证明了关于球谱自同态环的奠基定理：对任意域 $k$，
 
 $$
 \deg^{\mathbb{A}^1} : \operatorname{End}_{\mathbf{SH}(k)}(\mathbf{1}_k) = \pi_{0, 0}(\mathbf{1}_k) \;\xrightarrow{\ \sim\ }\; \mathrm{GW}(k),
@@ -137,11 +137,11 @@ $$
 > [!WARNING] $\mathbb{A}^1$-不可缩空间与拓扑直观的失效
 > 不要将 $\mathbb{A}^1$-同伦简单等同于经典实同伦。例如在 ${\mathbb{C}}$ 上 $\mathbb{P}^1({\mathbb{C}}) \cong S^2$，但在动机世界中 $\mathbb{P}^1 \simeq S^1_s \wedge \mathbb{G}_m$ 与纯单纯球面 $S^2_s = S^1_s \wedge S^1_s$ 彻底不同；同样地，非奇异三次曲线（亏格 $1$ 椭圆曲线）在 $\mathbb{A}^1$-同伦论下是 $\mathbb{A}^1$-刚性的（任意 $\mathbb{A}^1 \to E$ 必常值），甚至存在具有与 $\mathbb{A}^n$ 相同复同伦型却非 $\mathbb{A}^1$-可缩的光滑仿射簇（或反之）。
 
-## 22.4 代码镜像：射有限逆极限模型与三次曲面 $\mathbb{A}^1$-计数
+## 22.4 代码：射有限逆极限模型与三次曲面 $\mathbb{A}^1$-计数
 
 ——
 
-#### 数值与代码镜像：Python / SymPy：射有限模型与 Fermat 三次曲面在 ${\mathbb{F}}_p$ 上的 $\mathrm{GW}$ 计数
+#### Python / SymPy：射有限模型与 Fermat 三次曲面在 ${\mathbb{F}}_p$ 上的 $\mathrm{GW}$ 计数
 
 下方脚本完成两项核验：(A) 在有限截断层 ${\mathbb{Z}}/p^n{\mathbb{Z}}$ 上模拟固体自由模 ${\mathbb{Z}}_\blacksquare[S]$ 的逆极限 ${\mathbb{Z}}_p = \varprojlim {\mathbb{Z}}/p^n{\mathbb{Z}}$ 投射相容性及 $\varprojlim^1$ 在 Mittag-Leffler 条件下消没（体现 AB4* 精确性）；(B) 对光滑 Fermat 三次曲面 $x^3 + y^3 + z^3 + w^3 = 0$ 在全部素数 $p \in \{5, 7, 11, 13, 17, 19, 23\}$ 上枚举有理直线与 ${\mathbb{F}}_{p^2}$-共轭直线对，并用二元二次型结式校验局部类型 $\langle \operatorname{Res}(A, B) \rangle$ 及总体 $\mathrm{GW}({\mathbb{F}}_p)$ 不变量 $(\operatorname{rank}, \operatorname{disc}) = (27, 1)$（精确匹配 $15\langle 1 \rangle + 12\langle -1 \rangle$。）
 
@@ -186,9 +186,9 @@ for q in [5, 7, 11, 13, 17, 19, 23]:
 ——
 
 > [!NOTE] 不变量账本与跨章联系：凝缩数学与 $\mathbb{A}^1$-同伦论
-> - **Topos 与泛函分析的合流**。凝缩阿贝尔群 $\mathbf{CondAb} = {\mathbf{Sh}}(\mathbf{ProFin}, {\mathbf{Ab}})$ 复用卷一·第 11 章 Topos 与层论，一举修复 $\mathbf{TopAb}$ 非阿贝尔缺陷（卷三·第 11 章），并为卷六·第 16 章类完美空间与固体/液态解析几何提供统一同调地基。
-> - **四大不变量的动机统一**。Voevodsky 动机上同调 $H^{p,q}_{\mathcal{M}}$ 在单一方程内回收第 12 章 Chow 环与平展上同调、第 21 章 Milnor $K$-理论，并以 $\mathbf{SH}(k)$ 实现代数 $K$-理论谱 $\mathrm{KGL}$ 与代数配边谱 $\mathrm{MGL}$（对标卷五·第 12 章）。
-> - **从 Brouwer 度到算术枚举几何**。Morel 的 $\pi_{0,0}(\mathbf{1}_k) \cong \mathrm{GW}(k)$ 把经典整值度（卷五·第 1 章）细化为二次型类，衔接第 1.2 节 Witt 环与本章三次曲面算术计数。
+> - **Topos 与泛函分析的合流**。凝缩阿贝尔群 $\mathbf{CondAb} = {\mathbf{Sh}}(\mathbf{ProFin}, {\mathbf{Ab}})$ 复用卷一第 11 章 Topos 与层论，一举修复 $\mathbf{TopAb}$ 非阿贝尔缺陷（卷三第 11 章），并为卷六第 16 章类完美空间与固体/液态解析几何提供统一同调地基。
+> - **四大不变量的动机统一**。Voevodsky 动机上同调 $H^{p,q}_{\mathcal{M}}$ 在单一方程内回收第 12 章 Chow 环与平展上同调、第 21 章 Milnor $K$-理论，并以 $\mathbf{SH}(k)$ 实现代数 $K$-理论谱 $\mathrm{KGL}$ 与代数配边谱 $\mathrm{MGL}$（对标卷五第 12 章）。
+> - **从 Brouwer 度到算术枚举几何**。Morel 的 $\pi_{0,0}(\mathbf{1}_k) \cong \mathrm{GW}(k)$ 把经典整值度（卷五第 1 章）细化为二次型类，衔接第 1.2 节 Witt 环与本章三次曲面算术计数。
 
 ## 本章习题
 

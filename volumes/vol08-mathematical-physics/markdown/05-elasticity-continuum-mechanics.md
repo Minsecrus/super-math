@@ -171,13 +171,13 @@ $$
 
   **充分性**：设 $e \in C^2(\Omega; \operatorname{Sym}(3))$ 满足 (5.3)。定义 $1$-形式 $\alpha_{ij} \coloneqq \sum_k (\partial_j e_{ik} - \partial_i e_{jk})\,\mathrm{d} x_k$，则 (5.3) 等价于 $\mathrm{d}\alpha_{ij} = 0$。因 $\Omega$ 单连通，存在 $\omega_{ij} \in C^2(\Omega)$ 使 $\mathrm{d}\omega_{ij} = \alpha_{ij}$ 且在基点 $x_0$ 处 $\omega_{ij}(x_0) = 0$，由 $\alpha_{ij} = -\alpha_{ji}$ 得 $\omega_{ij} = -\omega_{ji}$。再令 $\beta_i \coloneqq \sum_j (e_{ij} + \omega_{ij})\,\mathrm{d} x_j$，算得 $\partial_k(e_{ij} + \omega_{ij}) - \partial_j(e_{ik} + \omega_{ik}) = -\partial_i e_{jk} + \partial_i e_{kj} = 0$，即 $\mathrm{d}\beta_i = 0$。再次利用单连通性存在 $u_i \in C^3(\Omega)$ 使 $\partial_j u_i = e_{ij} + \omega_{ij}$，取对称部即得 $e(u) = e$。 $\blacksquare$
 
-线性弹性弱形式中应变能仅控制对称梯度 $\|e(u)\|_{L^2}$，要将其提升至完整梯度 $\|\nabla u\|_{L^2}$ 需依赖负范数刻画（衔接卷三·第 15 章 Sobolev 空间与对偶分布理论）。
+线性弹性弱形式中应变能仅控制对称梯度 $\|e(u)\|_{L^2}$，要将其提升至完整梯度 $\|\nabla u\|_{L^2}$ 需依赖负范数刻画（衔接卷三第 15 章 Sobolev 空间与对偶分布理论）。
 
 > [!IMPORTANT] 引理 5.8（Lions 负范数刻画引理）
 > 设 $\Omega \subset {\mathbb{R}}^3$ 为有界连通 Lipschitz 开区域。若分布 $v \in H^{-1}(\Omega)$ 满足 $\nabla v \in H^{-1}(\Omega; {\mathbb{R}}^3)$，则 $v \in L^2(\Omega)$，且存在仅依赖于 $\Omega$ 的常数 $C_L > 0$ 使 $\|v\|_{L^2(\Omega)} \le C_L(\|v\|_{H^{-1}(\Omega)} + \|\nabla v\|_{H^{-1}(\Omega; {\mathbb{R}}^3)})$。
 
 > **注 5.9（Lions 引理的 Nečas 对偶背景）**：
-  对 $v \in L^2(\Omega)$，上述估计即卷三·第 15 章中基于 Bogovskii 散度右逆算子的 Nečas 负范数不等式；对一般 $v \in H^{-1}(\Omega)$，经局部边界平直化与磨光逼近可将先验估计提升为 $L^2$ 正则性断言。
+  对 $v \in L^2(\Omega)$，上述估计即卷三第 15 章中基于 Bogovskii 散度右逆算子的 Nečas 负范数不等式；对一般 $v \in H^{-1}(\Omega)$，经局部边界平直化与磨光逼近可将先验估计提升为 $L^2$ 正则性断言。
 
 > [!IMPORTANT] 定理 5.10（第一与第二 Korn 不等式及混合边值适定性）
 > 设 $\Omega \subset {\mathbb{R}}^3$ 为有界连通 Lipschitz 开区域。
@@ -219,7 +219,7 @@ $$
 
   故 $\nabla(\partial_j u_i) \in H^{-1}(\Omega; {\mathbb{R}}^3)$。将引理 5.8 应用于 $v = \partial_j u_i$ 得 $\partial_j u_i \in L^2(\Omega)$，从而 $E(\Omega) = H^1(\Omega; {\mathbb{R}}^3)$。连续双射 $\iota : H^1(\Omega; {\mathbb{R}}^3) \to E(\Omega)$ 由 Banach 逆算子定理具连续逆，即得第二 Korn 不等式。
 
-  **(3)** 用反证法证 $V$ 上存在 $c_K > 0$ 使 $\|v\|_{H^1} \le c_K^{-1}\|e(v)\|_{L^2}$。若不然，存在 $v_n \in V$ 满足 $\|v_n\|_{H^1} = 1$ 而 $\|e(v_n)\|_{L^2} \to 0$。由 Rellich–Kondrachov 紧嵌入（卷三·第 15 章）抽子列使 $v_n \rightharpoonup v$ 于 $V$ 且 $v_n \to v$ 强收敛于 $L^2(\Omega; {\mathbb{R}}^3)$。由 (2) 得 $\|v_n - v_m\|_{H^1} \le C_K(\|v_n - v_m\|_{L^2} + \|e(v_n) - e(v_m)\|_{L^2}) \to 0$，故 $v_n \to v$ 强收敛于 $H^1$，从而 $\|v\|_{H^1} = 1$ 且 $e(v) = 0$。由分布形式的 (5.4) 知 $\nabla^2 v = 0$，因 $\Omega$ 连通故 $v(x) = a + b \times x \in \mathcal{R}$。又 $v|_{\Gamma_D} = 0$ 且 $\mathcal{H}^2(\Gamma_D) > 0$，$\Gamma_D$ 不含于任一直线，迫使 $a = b = 0$，与 $\|v\|_{H^1} = 1$ 矛盾。于是双线性形式 $a(u, v) \coloneqq \int_\Omega (\mathbb{C}:e(u)):e(v)\,\mathrm{d} x$ 在 $V$ 上连续且强制（$a(v, v) \ge \alpha_0 c_K^2 \|v\|_{H^1}^2$），右端泛函由迹定理连续，由 Lax–Milgram 定理即得弱解存在唯一。 $\blacksquare$
+  **(3)** 用反证法证 $V$ 上存在 $c_K > 0$ 使 $\|v\|_{H^1} \le c_K^{-1}\|e(v)\|_{L^2}$。若不然，存在 $v_n \in V$ 满足 $\|v_n\|_{H^1} = 1$ 而 $\|e(v_n)\|_{L^2} \to 0$。由 Rellich–Kondrachov 紧嵌入（卷三第 15 章）抽子列使 $v_n \rightharpoonup v$ 于 $V$ 且 $v_n \to v$ 强收敛于 $L^2(\Omega; {\mathbb{R}}^3)$。由 (2) 得 $\|v_n - v_m\|_{H^1} \le C_K(\|v_n - v_m\|_{L^2} + \|e(v_n) - e(v_m)\|_{L^2}) \to 0$，故 $v_n \to v$ 强收敛于 $H^1$，从而 $\|v\|_{H^1} = 1$ 且 $e(v) = 0$。由分布形式的 (5.4) 知 $\nabla^2 v = 0$，因 $\Omega$ 连通故 $v(x) = a + b \times x \in \mathcal{R}$。又 $v|_{\Gamma_D} = 0$ 且 $\mathcal{H}^2(\Gamma_D) > 0$，$\Gamma_D$ 不含于任一直线，迫使 $a = b = 0$，与 $\|v\|_{H^1} = 1$ 矛盾。于是双线性形式 $a(u, v) \coloneqq \int_\Omega (\mathbb{C}:e(u)):e(v)\,\mathrm{d} x$ 在 $V$ 上连续且强制（$a(v, v) \ge \alpha_0 c_K^2 \|v\|_{H^1}^2$），右端泛函由迹定理连续，由 Lax–Milgram 定理即得弱解存在唯一。 $\blacksquare$
 
 在动力学中，无外体力下均匀各向同性弹性体的运动方程可写为
 
@@ -279,7 +279,7 @@ $$
 \lim_{\det F \to 0^+} W(F) = +\infty. \tag{5.8}
 $$
 
-与卷三·第 16 章的经典标量凸变分不同，三维非线性弹性的物理公理排斥经典凸性，必须转向广义凸性谱系。
+与卷三第 16 章的经典标量凸变分不同，三维非线性弹性的物理公理排斥经典凸性，必须转向广义凸性谱系。
 
 > [!NOTE] 定义 5.13（多凸性、拟凸性与秩一凸性）
 > 设 $W : {\mathbb{R}}^{m\times n} \to {\mathbb{R}} \cup \{+\infty\}$ 为 Borel 可测函数（三维弹性取 $m = n = 3$）。
@@ -331,7 +331,7 @@ $$
 
 **证明.** **(1)** 展开散度后，二阶导数项因对称性与反对称性缩并为零，余下即 $(\operatorname{cof} F)_{i\alpha}$；结合 Piola 恒等式（命题 5.2(3)）即得 $\det F$ 的散度表示。
 
-  **(2)** 回调卷三·第 20 章的 div–curl 补偿紧性引理：每个 $2\times 2$ 余因子子式均可表为无旋场与无散场的内积，如 $\partial_2\varphi_{m,2}\partial_3\varphi_{m,3} - \partial_3\varphi_{m,2}\partial_2\varphi_{m,3} = u_m \cdot w_m$，其中 $u_m \coloneqq (0, \partial_2\varphi_{m,2}, \partial_3\varphi_{m,2})$ 满足 $\operatorname{curl}_X u_m = 0$（平面梯度）、$w_m \coloneqq (0, \partial_3\varphi_{m,3}, -\partial_2\varphi_{m,3})$ 满足 $\operatorname{div}_X w_m = 0$。当 $p > 2$ 时由 div–curl 引理即得 $u_m\cdot w_m \to u\cdot w$ 于 $\mathcal{D}'(\Omega)$（当 $p = 2$ 时，由 Rellich–Kondrachov 紧嵌入 $\varphi_m \to \varphi$ 强收敛于 $L^2$，结合 (1) 的散度分部积分同样得 $\operatorname{cof}\nabla\varphi_m \to \operatorname{cof}\nabla\varphi$ 于 $\mathcal{D}'(\Omega)$），由分布极限唯一性知 $H = \operatorname{cof}\nabla\varphi$。
+  **(2)** 回调卷三第 20 章的 div–curl 补偿紧性引理：每个 $2\times 2$ 余因子子式均可表为无旋场与无散场的内积，如 $\partial_2\varphi_{m,2}\partial_3\varphi_{m,3} - \partial_3\varphi_{m,2}\partial_2\varphi_{m,3} = u_m \cdot w_m$，其中 $u_m \coloneqq (0, \partial_2\varphi_{m,2}, \partial_3\varphi_{m,2})$ 满足 $\operatorname{curl}_X u_m = 0$（平面梯度）、$w_m \coloneqq (0, \partial_3\varphi_{m,3}, -\partial_2\varphi_{m,3})$ 满足 $\operatorname{div}_X w_m = 0$。当 $p > 2$ 时由 div–curl 引理即得 $u_m\cdot w_m \to u\cdot w$ 于 $\mathcal{D}'(\Omega)$（当 $p = 2$ 时，由 Rellich–Kondrachov 紧嵌入 $\varphi_m \to \varphi$ 强收敛于 $L^2$，结合 (1) 的散度分部积分同样得 $\operatorname{cof}\nabla\varphi_m \to \operatorname{cof}\nabla\varphi$ 于 $\mathcal{D}'(\Omega)$），由分布极限唯一性知 $H = \operatorname{cof}\nabla\varphi$。
 
   对行列式，取无旋场 $U_m \coloneqq \nabla\varphi_{m,1}$ 与无散场 $W_m \coloneqq (\operatorname{cof}\nabla\varphi_m)_{1\cdot}$（由 Piola 恒等式分布无散）。因 $p \ge 2$ 且 $q \ge \frac{3}{2}$ 蕴含共轭指标 $q' \le 3 < 6 = p^*$，故 Sobolev 紧嵌入给出 $\varphi_{m,1} \to \varphi_1$ 强收敛于 $L^{q'}(\Omega)$。对任意 $\eta \in C_c^\infty(\Omega)$ 分部积分：
 
@@ -364,7 +364,7 @@ $$
 1. **Hadamard 秩一相容条件**：两块常梯度 $A \in \mathrm{SO}(3) U_1$ 与 $B \in \mathrm{SO}(3) U_2$ 的晶体沿法向 $n \in \mathbb{S}^2$ 的平坦孪晶面连续拼接，当且仅当存在 $a \in {\mathbb{R}}^3\setminus\{0\}$ 使 $B - A = a \otimes n$（即 $Q U_2 - U_1 = a \otimes n$，$Q \in \mathrm{SO}(3)$）。
 2. **层片微结构与 Young 测度**：取宏观仿射边界 $F_\theta \coloneqq \theta A + (1-\theta) B \notin K$（$\theta \in (0, 1)$）。任意单相光滑形变皆有 $I(\varphi) > 0$，但锯齿层片序列 $\varphi_k(X) = F_\theta X + \frac{1}{k} s(k X\cdot n) a$（经边界截断）满足 $\varphi_k \rightharpoonup F_\theta X$ 且 $I(\varphi_k) \to 0$，故下确界 $0$ 在古典空间中不可达。振荡梯度分布由参数化概率测度——**Young 测度**（Young measure）$\nu_X = \theta\delta_A + (1-\theta)\delta_B$ 刻画：对一切连续函数 $\Psi$ 有 $\Psi(\nabla\varphi_k) \stackrel{*}{\rightharpoonup} \theta\Psi(A) + (1-\theta)\Psi(B)$，而宏观梯度正是其重心 $\bar{\nu}_X = F_\theta$。
 
-三维非线性弹性在薄板 $\Omega_h \coloneqq S \times (-h/2, h/2)$（$S \subset {\mathbb{R}}^2$ 为有界光滑中面，$h \ll 1$）厚度趋零极限下的二维板壳降维，可借助定量几何刚性定理与 $\Gamma$-收敛（衔接卷三·第 20 章）加以严格刻画。
+三维非线性弹性在薄板 $\Omega_h \coloneqq S \times (-h/2, h/2)$（$S \subset {\mathbb{R}}^2$ 为有界光滑中面，$h \ll 1$）厚度趋零极限下的二维板壳降维，可借助定量几何刚性定理与 $\Gamma$-收敛（衔接卷三第 20 章）加以严格刻画。
 
 > [!IMPORTANT] 定理 5.18（Friesecke–James–Müller 几何刚性定理与薄板 $\Gamma$-收敛降维）
 > 1. **定量几何刚性**：设 $\Omega \subset {\mathbb{R}}^n$（$n \ge 2$）为有界连通 Lipschitz 区域。则存在常数 $C(\Omega) > 0$，使对任意 $\varphi \in H^1(\Omega; {\mathbb{R}}^n)$，存在常旋转 $R \in \mathrm{SO}(n)$ 满足
@@ -386,7 +386,7 @@ $$
 > **注 5.19（几何刚性与 Korn 不等式及降维机制的对应）**：
   在 (5.9) 中取 $\varphi_\varepsilon(X) = X + \varepsilon u(X)$ 并令 $\varepsilon \to 0^+$，由 $\dist(I + \varepsilon\nabla u, \mathrm{SO}(n)) = \varepsilon |e(u)| + O(\varepsilon^2)$ 与 $R_\varepsilon = \exp(\varepsilon A) = I + \varepsilon A + O(\varepsilon^2)$（$A \in {\mathfrak{so}}(n)$），(5.9) 恰好线性化为 Korn 不等式 $\inf_{A \in {\mathfrak{so}}(n)} \|\nabla u - A\|_{L^2} \le C(\Omega)\|e(u)\|_{L^2}$。在薄板 $\Omega_h$ 降维中，于边长 $h$ 的局部分块上施用与尺度无关的刚性估计 (5.9)，可将 $\nabla\varphi^h$ 逼近为光滑旋转场 $R^h(x') \in \mathrm{SO}(3)$ 且满足 $\|\nabla' R^h\|_{L^2(S)} \le C h^{-1} (E^h)^{1/2}$：$\beta = 2$ 时 $R^h$ 有界于 $H^1(S)$ 导出非线性弯曲理论；$\beta = 4$ 时 $R^h$ 距常旋转偏差为 $O(h)$，其一阶反对称部对应 $\nabla' v$，二阶对称项 $-\frac{1}{2}\nabla' v\otimes\nabla' v$ 精确生成 Föppl–von K\'arm\'an 耦合膜应变。
 
-## 5.4 数值离散镜像与计算弹性力学
+## 5.4 数值实验与计算弹性力学
 
 在有限元离散中，二维平面应变（$u_3 \equiv 0$）线性弹性用 Voigt 记号排为 $\mathbf{e}(u) \coloneqq (\partial_x u_x, \partial_y u_y, \partial_y u_x + \partial_x u_y)^\top$ 与 $\mathbf{s}(u) \coloneqq (\sigma_{xx}, \sigma_{yy}, \sigma_{xy})^\top = D \mathbf{e}(u)$，其中
 
@@ -541,7 +541,7 @@ if __name__ == "__main__":
 > 4. **低阶有限元中的剪切锁死与体积锁死**：P1 单元常应变空间在细长梁纯弯曲中诱发虚假剪应变能，导致刚度严重高估（**剪切锁死**，见习题 5.6）；当 $\nu \to \frac{1}{2}^-$ 时低阶位移单元还会产生**体积锁死**，须借助高阶单元、混合位移—压力格式或缩减积分克服。
 
 > [!NOTE] 从对称性、补偿紧性到多尺度降维的统一脉络
-> 本章表面上涵盖连续介质力学、椭圆偏微分方程、非凸变分法与计算有限元四个分支，其底层却由三条结构线索贯通：其一，**李群对称性与刚性**——材质客观性由 $\mathrm{SO}(3)$ 左作用刻画，其定量几何刚性估计（定理 5.18(1)）在线性化极限下退化为 Korn 不等式（定理 5.10），各向同性则由 $\mathrm{SO}(3)$ 右作用化归为主不变量；其二，**微分复形与补偿紧性**——Saint-Venant 相容性 $\operatorname{inc}(e) = 0$ 刻画三维弹性复形的正合性，而 $\operatorname{cof} F$ 与 $\det F$ 的散度结构经卷三·第 20 章 div–curl 引理赋予多凸泛函弱下半连续性；其三，**多尺度极限的测度与变分语言**——高频相变微结构借 Young 测度捕获统计分布，薄板薄壳降维则由 $\Gamma$-收敛按能量标度 $h^\beta$ 严密分层。
+> 本章表面上涵盖连续介质力学、椭圆偏微分方程、非凸变分法与计算有限元四个分支，其底层却由三条结构线索贯通：其一，**李群对称性与刚性**——材质客观性由 $\mathrm{SO}(3)$ 左作用刻画，其定量几何刚性估计（定理 5.18(1)）在线性化极限下退化为 Korn 不等式（定理 5.10），各向同性则由 $\mathrm{SO}(3)$ 右作用化归为主不变量；其二，**微分复形与补偿紧性**——Saint-Venant 相容性 $\operatorname{inc}(e) = 0$ 刻画三维弹性复形的正合性，而 $\operatorname{cof} F$ 与 $\det F$ 的散度结构经卷三第 20 章 div–curl 引理赋予多凸泛函弱下半连续性；其三，**多尺度极限的测度与变分语言**——高频相变微结构借 Young 测度捕获统计分布，薄板薄壳降维则由 $\Gamma$-收敛按能量标度 $h^\beta$ 严密分层。
 
 ## 本章习题
 

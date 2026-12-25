@@ -1,10 +1,10 @@
 # 第八卷《超级数学物理》
 
 > **Super Mathematical Physics: Mechanics, Fluids, Quantum, Field Theory, and Topology**  
-> 规格：**五编 19 章**（全卷 19 章完稿，含 **114 道分层习题**与独立配套《习题全解》） · 镜像语言：**Python (`NumPy` / `SciPy` / `SymPy`)**
+> 规格：**五编 19 章**（全卷 19 章完稿，含 **114 道分层习题**与独立配套《习题全解》） · 配套语言：**Python (`NumPy` / `SciPy` / `SymPy`)**
 
 - **[前言](./markdown/00-preface.md)** `00_preface.tex` · **[完整目录](./markdown/SUMMARY.md)** · **[习题全解（114 题）](./markdown/solutions.md)**
-- **[附录 A：数学物理核心术语词典](./markdown/app-a-glossary.md)** · **[附录 B：原著蓝本与跨卷接口](./markdown/app-b-reading-guide.md)** · **[名词索引（190 项英中对照）](./markdown/app-d-index.md)**
+- **[附录 A：数学物理核心术语词典](./markdown/app-a-glossary.md)** · **[附录 B：原著蓝本与跨卷接口](./markdown/app-b-reading-guide.md)** · **[名词索引](./markdown/app-d-index.md)**
 
 ## 编章清单
 

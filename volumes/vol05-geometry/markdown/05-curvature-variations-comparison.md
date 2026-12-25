@@ -906,11 +906,11 @@ $$
 > [!NOTE] 贯通视角：曲率比较如何为非光滑几何铺路
 > 仔细审视 Bishop–Gromov 定理 5.20 的结论：函数 $r \mapsto \operatorname{Vol}(B_p(r))/\operatorname{Vol}(B_k(r))$ 的单调性只涉及**距离** $d_g$ 与**测度** $\operatorname{Vol}$，完全不显式出现二阶导数或图卡。这一观察正是现代综合曲率理论的出发点：在第 7 章中，我们将看到如何用测地三角形比较（Alexandrov $\mathrm{CAT}(k)$ 空间）刻画截面曲率界，以及如何用最优传输 Wasserstein 空间上的熵凸性（Lott–Sturm–Villani $\mathrm{CD}(K, N)$ 条件）在无光滑结构的度量测度空间上重建 Ricci 曲率下界与 Bishop–Gromov 体积比较定理；同时，测地线是路径空间上能量泛函的临界点，指标形式 (5.17) 正是其 Hessian，其负惯性指数等于内部共轭点按重数计数之和（Morse 指标定理）——这是第 17 章有限维 Morse 理论在路径空间上的无穷维原型。
 
-## 5.4 几何镜像：Jacobi 场聚焦、极小曲面与体积比较
+## 5.4 数值实验：Jacobi 场聚焦、极小曲面与体积比较
 
 ——
 
-#### 数值与代码镜像：常曲率 Jacobi 场、悬链面曲率与三维测地球体积比
+#### 常曲率 Jacobi 场、悬链面曲率与三维测地球体积比
 
 以下自包含 Python 脚本仅依赖 `numpy` 与 `scipy`，从数值上验证本章三项核心几何现象：
 

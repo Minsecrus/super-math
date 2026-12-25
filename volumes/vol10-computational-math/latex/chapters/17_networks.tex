@@ -4,7 +4,7 @@
 \chapter{深度学习与科学机器学习的数学理论}\label{ch:17}
 
 \begin{intuition}[过参数化泛化机制与物理方程的神经算子化]
-在现代深度学习中，拥有数百万乃至数千亿参数的神经网络能够以零训练误差完全记住训练集，却依然在未见测试集上取得良好泛化——这与经典统计的偏差--方差 U 形权衡以及卷七·第~6 章的一致收敛直觉正面冲突。究竟是什么机制让梯度下降在无穷多个零误差插值解中选出了泛化良好的解？而在科学计算前沿，当我们试图用神经网络直接逼近偏微分方程（PDE）的解场乃至整个输入--解算子时，又如何从有限配点残差严格推出连续能量误差界，并实现跨网格分辨率的零样本泛化？
+在现代深度学习中，拥有数百万乃至数千亿参数的神经网络能够以零训练误差完全记住训练集，却依然在未见测试集上取得良好泛化——这与经典统计的偏差--方差 U 形权衡以及卷七第~6 章的一致收敛直觉正面冲突。究竟是什么机制让梯度下降在无穷多个零误差插值解中选出了泛化良好的解？而在科学计算前沿，当我们试图用神经网络直接逼近偏微分方程（PDE）的解场乃至整个输入--解算子时，又如何从有限配点残差严格推出连续能量误差界，并实现跨网格分辨率的零样本泛化？
 
 作为全卷的收官之章，本章融合逼近论、优化动力学、随机矩阵谱论、Wasserstein 梯度流、组合图论与数值 PDE 稳定性理论，系统建立深度学习与科学机器学习的数学骨架：
 \begin{enumerate}
@@ -32,7 +32,7 @@
 \end{theorem}
 
 \begin{proof}[连续 S 型激活的 Hahn--Banach 证明概要]
-反设 $\overline{\mathcal{N}_1(\sigma)} \neq C(K)$。由 Hahn--Banach 分离定理（卷三·第~11 章）与 Riesz--Markov 表示定理（卷三·第~5 章），存在非零有限带号正则 Borel 测度 $\mu\in\mathcal{M}(K)$ 湮灭整个子空间 $\mathcal{N}_1(\sigma)$，即对一切 $w\in\R^d,\, b\in\R$ 均有 $\int_K \sigma(w^T x + b)\,\dd\mu(x) = 0$。对任意给定 $w\in\R^d,\, b\in\R$ 与缩放参数 $\lambda > 0$，函数 $x\mapsto\sigma(\lambda(w^T x + b) + c)$ 一致有界，当 $\lambda\to+\infty$ 时逐点收敛至 $\mathbf{1}_{\{w^T x+b>0\}} + \sigma(c)\mathbf{1}_{\{w^T x+b=0\}}$。应用控制收敛定理（并令 $c\to-\infty$ 消去超平面项）立得对一切开半空间均有 $\mu(\{x\in K : w^T x + b > 0\}) = 0$，进而对任意一维有界连续函数 $h$ 均有 $\int_K h(w^T x)\,\dd\mu(x) = 0$。特别地取 $h(t) = e^{\mathrm{i}t}$ 即得 $\mu$ 的 Fourier 变换 $\widehat{\mu}(w) = \int_K e^{\mathrm{i}w^T x}\,\dd\mu(x) \equiv 0$（$\forall w\in\R^d$），迫使 $\mu = 0$，矛盾。（对 ReLU 激活，只需用差分 $\sigma(t+1)-\sigma(t)$ 构造连续分段线性 S 型函数即可直接归约至上证。）
+反设 $\overline{\mathcal{N}_1(\sigma)} \neq C(K)$。由 Hahn--Banach 分离定理（卷三第~11 章）与 Riesz--Markov 表示定理（卷三第~5 章），存在非零有限带号正则 Borel 测度 $\mu\in\mathcal{M}(K)$ 湮灭整个子空间 $\mathcal{N}_1(\sigma)$，即对一切 $w\in\R^d,\, b\in\R$ 均有 $\int_K \sigma(w^T x + b)\,\dd\mu(x) = 0$。对任意给定 $w\in\R^d,\, b\in\R$ 与缩放参数 $\lambda > 0$，函数 $x\mapsto\sigma(\lambda(w^T x + b) + c)$ 一致有界，当 $\lambda\to+\infty$ 时逐点收敛至 $\mathbf{1}_{\{w^T x+b>0\}} + \sigma(c)\mathbf{1}_{\{w^T x+b=0\}}$。应用控制收敛定理（并令 $c\to-\infty$ 消去超平面项）立得对一切开半空间均有 $\mu(\{x\in K : w^T x + b > 0\}) = 0$，进而对任意一维有界连续函数 $h$ 均有 $\int_K h(w^T x)\,\dd\mu(x) = 0$。特别地取 $h(t) = e^{\mathrm{i}t}$ 即得 $\mu$ 的 Fourier 变换 $\widehat{\mu}(w) = \int_K e^{\mathrm{i}w^T x}\,\dd\mu(x) \equiv 0$（$\forall w\in\R^d$），迫使 $\mu = 0$，矛盾。（对 ReLU 激活，只需用差分 $\sigma(t+1)-\sigma(t)$ 构造连续分段线性 S 型函数即可直接归约至上证。）
 \end{proof}
 
 尽管单隐层宽网络理论上可逼近任意连续函数，其所需神经元数却可能随目标复杂度或输入维数呈指数爆炸。下面的深度分离定理定量确立了深度复合相对浅层加宽的指数级表达优势。
@@ -262,13 +262,13 @@ $\tau^{\circ k}$ 将 $[0,1]$ 均分为 $2^{k-1}$ 个长度为 $2^{1-k}$ 的帐�
 \end{theorem}
 
 \begin{proof}
-利用卷七·第~4 章高斯矩阵几乎必然行/列满秩性质，分两区计算期望风险（由 $\E[\xi]=0$，偏差与方差交叉项为 $0$）。
+利用卷七第~4 章高斯矩阵几乎必然行/列满秩性质，分两区计算期望风险（由 $\E[\xi]=0$，偏差与方差交叉项为 $0$）。
 
 \textbf{欠参数区（$p\le n-2$）}：$\widehat\theta = (X^T X)^{-1}X^T y = \theta^* + (X^T X)^{-1}X^T\xi$ 无偏，故风险纯为方差：
 \[
   R(\widehat\theta) = \sigma^2 \E\bigl[\Tr\bigl((X^T X)^{-1}\bigr)\bigr].
 \]
-计算逆 Wishart 矩阵 $(X^T X)^{-1}$ 的第 $j$ 个对角元：由分块矩阵求逆公式，$[(X^T X)^{-1}]_{jj} = \|P_{\perp,-j} X_{\cdot j}\|_2^{-2}$，其中 $P_{\perp,-j}$ 是向其余 $p-1$ 列正交补空间（维数为 $n-(p-1)=n-p+1$）的正交投影。因 $X_{\cdot j}\sim\mathcal{N}(0,I_n)$ 独立于其余列，由旋转不变性知 $\|P_{\perp,-j} X_{\cdot j}\|_2^2 \sim \chi_{n-p+1}^2$。利用卷七·第~5 章的逆卡方期望公式 $\E[\chi_k^{-2}] = \frac{1}{k-2}$（$k>2$），令 $k=n-p+1\ge 3$ 得每个对角元期望为 $\frac{1}{n-p-1}$，对 $j=1,\dots,p$ 求和即得 $\sigma^2\frac{p}{n-p-1}$。
+计算逆 Wishart 矩阵 $(X^T X)^{-1}$ 的第 $j$ 个对角元：由分块矩阵求逆公式，$[(X^T X)^{-1}]_{jj} = \|P_{\perp,-j} X_{\cdot j}\|_2^{-2}$，其中 $P_{\perp,-j}$ 是向其余 $p-1$ 列正交补空间（维数为 $n-(p-1)=n-p+1$）的正交投影。因 $X_{\cdot j}\sim\mathcal{N}(0,I_n)$ 独立于其余列，由旋转不变性知 $\|P_{\perp,-j} X_{\cdot j}\|_2^2 \sim \chi_{n-p+1}^2$。利用卷七第~5 章的逆卡方期望公式 $\E[\chi_k^{-2}] = \frac{1}{k-2}$（$k>2$），令 $k=n-p+1\ge 3$ 得每个对角元期望为 $\frac{1}{n-p-1}$，对 $j=1,\dots,p$ 求和即得 $\sigma^2\frac{p}{n-p-1}$。
 
 \textbf{过参数区（$p\ge n+2$）}：$\widehat\theta = X^T(X X^T)^{-1}(X\theta^* + \xi) = P_X\theta^* + X^T(XX^T)^{-1}\xi$，其中 $P_X \coloneqq X^T(XX^T)^{-1}X$ 是向 $X$ 的 $n$ 维行空间的正交投影。方差项为
 \[
@@ -342,10 +342,10 @@ $\tau^{\circ k}$ 将 $[0,1]$ 均分为 $2^{k-1}$ 个长度为 $2^{1-k}$ 的帐�
     L(N^*, D^*) - L_\infty &\propto C^{-\frac{\alpha_N \alpha_D}{\alpha_N + \alpha_D}}.
   \end{align*}
   特别地，当 $\alpha_N \approx \alpha_D$ 时，参数量与数据量应按\emph{相同比例} $N^*, D^* \propto C^{1/2}$ 同步扩张（即算力最优缩放律）。
-  \item \textbf{从数据/核谱衰减推导幂律指数}：考虑高维核回归或随机特征模型，设总体协方差（或核积分算子）特征值按幂律衰减 $\lambda_k \asymp k^{-a}$（$a > 1$），真实目标函数在特征基上的展开能量按幂律衰减 $\lambda_k (w_k^*)^2 \asymp k^{-b}$（$b > 1$，等价于卷七·第~6 章 Sobolev 光滑度 $2\beta/d = b - 1$）。
+  \item \textbf{从数据/核谱衰减推导幂律指数}：考虑高维核回归或随机特征模型，设总体协方差（或核积分算子）特征值按幂律衰减 $\lambda_k \asymp k^{-a}$（$a > 1$），真实目标函数在特征基上的展开能量按幂律衰减 $\lambda_k (w_k^*)^2 \asymp k^{-b}$（$b > 1$，等价于卷七第~6 章 Sobolev 光滑度 $2\beta/d = b - 1$）。
   \begin{itemize}
     \item \textbf{模型容量截断}：宽度/参数量 $N$ 仅能解析前 $N$ 个主特征模态，截断尾和给出逼近误差 $\sum_{k>N}\lambda_k (w_k^*)^2 \asymp \sum_{k>N} k^{-b} \asymp N^{-(b-1)}$，故模型标度指数为 $\alpha_N = b - 1$；
-    \item \textbf{样本统计误差}：给定 $D$ 个带噪样本（方差 $\sigma^2 > 0$），平衡有效截断模态 $k_{\mathrm{eff}}$ 的平方偏差 $k_{\mathrm{eff}}^{-(b-1)}$ 与方差 $\sigma^2 k_{\mathrm{eff}} / D$ 得 $k_{\mathrm{eff}} \asymp D^{1/b}$，导出数据标度指数 $\alpha_D = \frac{b-1}{b}$（与卷七·第~6 章卷七·第~6 章非参数极小极大定理 中非参数极小极大率 $D^{-\frac{2\beta}{2\beta+d}}$ 在 $2\beta/d = b-1$ 处精确重合；而在无噪极限下 $\alpha_D = b-1$）。
+    \item \textbf{样本统计误差}：给定 $D$ 个带噪样本（方差 $\sigma^2 > 0$），平衡有效截断模态 $k_{\mathrm{eff}}$ 的平方偏差 $k_{\mathrm{eff}}^{-(b-1)}$ 与方差 $\sigma^2 k_{\mathrm{eff}} / D$ 得 $k_{\mathrm{eff}} \asymp D^{1/b}$，导出数据标度指数 $\alpha_D = \frac{b-1}{b}$（与卷七第~6 章卷七第~6 章非参数极小极大定理 中非参数极小极大率 $D^{-\frac{2\beta}{2\beta+d}}$ 在 $2\beta/d = b-1$ 处精确重合；而在无噪极限下 $\alpha_D = b-1$）。
   \end{itemize}
 \end{enumerate}
 \end{proposition}
@@ -370,7 +370,7 @@ $\tau^{\circ k}$ 将 $[0,1]$ 均分为 $2^{k-1}$ 个长度为 $2^{1-k}$ 的帐�
     &\coloneqq \frac{\exp\!\bigl(\beta \langle W_Q^T x_i,\, W_K^T x_j\rangle\bigr)}{\sum_{\ell=1}^{T}\exp\!\bigl(\beta \langle W_Q^T x_i,\, W_K^T x_\ell\rangle\bigr)}.
   \end{aligned}
   \end{equation}
-  矩阵 $P(X) = (P_{ij}(X))$ 为依赖数据的行随机 Markov 转移阵（各行和为 $1$），故 \eqref{eq:ch20-attn} 正是卷七·第~6 章 Nadaraya--Watson 核回归在学习内积核上的非对称推广；多头注意力则是多个平行子空间核平滑的线性拼接。
+  矩阵 $P(X) = (P_{ij}(X))$ 为依赖数据的行随机 Markov 转移阵（各行和为 $1$），故 \eqref{eq:ch20-attn} 正是卷七第~6 章 Nadaraya--Watson 核回归在学习内积核上的非对称推广；多头注意力则是多个平行子空间核平滑的线性拼接。
   \item \textbf{球面相互作用粒子动力学}：将残差连接与层归一化（LayerNorm，将每个词元投影至单位球面 $S^{d-1}$）取连续深度极限，词元经验测度 $\mu_t = \frac{1}{T}\sum_{i=1}^T \delta_{x_i(t)}$ 的演化遵循球面切空间上的相互作用常微分方程：
   \[
     \dot{x}_i(t)
@@ -596,7 +596,7 @@ $\tau^{\circ k}$ 将 $[0,1]$ 均分为 $2^{k-1}$ 个长度为 $2^{1-k}$ 的帐�
 \end{table}
 
 % ----------------------------------------------------------------------------
-\section{数值镜像：双下降尖峰、有限宽 NTK 漂移与迷你 FNO 跨分辨率泛化}\label{sec:ch20-code-mirror}
+\section{数值实验：双下降尖峰、有限宽 NTK 漂移与迷你 FNO 跨分辨率泛化}\label{sec:ch20-code-mirror}
 % ----------------------------------------------------------------------------
 
 本节用纯 Python（NumPy 与 SciPy，固定随机种子）完成三组数值验证实验：
@@ -740,8 +740,8 @@ Mini-FNO zero-shot N=128: rel_L2=5.92e-16
 \begin{masterbox}[多维视角与全六卷终章贯通：从范畴公理到高维计算与智能理论]
 至此，本卷各章以及全套六卷《超级数学》的理论脉络相互衔接：
 \begin{enumerate}
-  \item \textbf{线代、谱论与随机矩阵接口}：定理~\ref{thm:ch20-implicit-bias} 的最小范数隐式偏置直接建基于第~2 章奇异值分解；定理~\ref{thm:ch20-double-descent} 的双下降发散峰与良性过拟合尾部有效秩，则与卷七·第~4 章随机矩阵极端奇异值集中理论密切相关。
-  \item \textbf{最优传输、优化与统计学习接口}：命题~\ref{prop:ch20-mf-wgf} 与定义~\ref{def:ch20-transformer} 将宽神经网络的特征学习与球面自注意力演化统一还原为第~16 章的 Wasserstein 梯度流；定理~\ref{thm:ch20-implicit-bias}、命题~\ref{prop:ch20-benign} 与神经标度律（命题~\ref{prop:ch20-scaling-laws}）则与卷七·第~6 章非参数 Sobolev 速率及过参数化一致收敛失效深度呼应。
+  \item \textbf{线代、谱论与随机矩阵接口}：定理~\ref{thm:ch20-implicit-bias} 的最小范数隐式偏置直接建基于第~2 章奇异值分解；定理~\ref{thm:ch20-double-descent} 的双下降发散峰与良性过拟合尾部有效秩，则与卷七第~4 章随机矩阵极端奇异值集中理论密切相关。
+  \item \textbf{最优传输、优化与统计学习接口}：命题~\ref{prop:ch20-mf-wgf} 与定义~\ref{def:ch20-transformer} 将宽神经网络的特征学习与球面自注意力演化统一还原为第~16 章的 Wasserstein 梯度流；定理~\ref{thm:ch20-implicit-bias}、命题~\ref{prop:ch20-benign} 与神经标度律（命题~\ref{prop:ch20-scaling-laws}）则与卷七第~6 章非参数 Sobolev 速率及过参数化一致收敛失效深度呼应。
   \item \textbf{图论、PDE 与科学计算接口}：MPNN 的 $1$-WL/$k$-WL 表达能力层次直接衔接卷九图论与计算复杂性；PINN 稳定性误差分解对接第~9 章有限元与伴随法，FNO 谱卷积层则把第~6 章快速 Fourier 变换升级为无限维函数空间上的可学习积分算子，与卷一至卷九的范畴对偶、实复分析、代数结构、微分几何和计算复杂度共同构筑起当代数学的统一图景。
 \end{enumerate}
 \end{masterbox}

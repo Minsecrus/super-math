@@ -22,7 +22,7 @@
   \item 替换：若 $a\in V_\kappa$ 且 $f:a\to V_\kappa$ 可定义，因 $\kappa$ 强极限有 $|V_\alpha|<\kappa$（超限归纳：$|V_{\alpha+1}|=2^{|V_\alpha|}<\kappa$，极限处由正则性 $\sup_{\beta<\alpha}|V_\beta|<\kappa$），故 $|a|<\kappa$；再由正则性，$\sup_{x\in a}\operatorname{rank}(f(x))<\kappa$，因此像集 $f[a]\in V_\kappa$；
   \item AC 由 $V$ 中 AC 限制到 $V_\kappa$ 直接继承（选择集秩不超并集秩）。
 \end{itemize}
-进一步，在 ZFC 中，\term{Grothendieck 宇宙}（卷一·第~1 章控制“小集合”与“大范畴”的公理化容器）恰好同构地对应于 $\{V_\kappa : \kappa\text{ 为强不可达基数}\}\cup\{V_\omega\}$（含 $\omega$ 的 Grothendieck 宇宙即 $V_\kappa$，其中 $\kappa$ 强不可达）。
+进一步，在 ZFC 中，\term{Grothendieck 宇宙}（卷一第~1 章控制“小集合”与“大范畴”的公理化容器）恰好同构地对应于 $\{V_\kappa : \kappa\text{ 为强不可达基数}\}\cup\{V_\omega\}$（含 $\omega$ 的 Grothendieck 宇宙即 $V_\kappa$，其中 $\kappa$ 强不可达）。
 
 \subsection{Mahlo 基数与弱紧基数}
 
@@ -111,7 +111,7 @@
 在 Kunen 天花板之下，\term{内模型纲领}（inner model program）致力于为每个大基数造出类似 $L$ 的典范精细结构内模型：Kunen 研究了含单一可测基数的内模型 $L[\mu]$（在其中 $V=L[\mu]$ 仍推出 GCH 与 $\Delta^1_3$ 良序）；Dodd--Jensen 建立了核心模型 $K$；Martin--Steel 与 Mitchell--Steel 推进到含多个 Woodin 基数的 $L[E]$ 模型，但构建含超紧基数的典范内模型仍是当代前沿。
 
 % ----------------------------------------------------------------------------
-\section{代码镜像：有限 Ramsey 界与大基数层级 DAG}\label{sec:ch10-code}
+\section{代码：有限 Ramsey 界与大基数层级 DAG}\label{sec:ch10-code}
 % ----------------------------------------------------------------------------
 
 下面 Python 脚本展示两个直观计算：(1) 有限分划箭号关系 $R(k,k)$ 的 Erd\H{o}s 下界与 Erd\H{o}s--Szekeres 上界对照（反映 $\kappa\to(\kappa)^2_2$ 的有限前身）；(2) 大基数及决定性公理相容性强度有向无环图（DAG）的拓扑排序与传递闭包检验。

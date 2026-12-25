@@ -4,7 +4,7 @@
 \chapter{Markov 链采样、扩散动力学与变分推断}\label{ch:15}
 
 \begin{intuition}[高维后验推断的两大陷阱：模式困锁与渐近偏差]
-考虑从相距甚远的双峰高维后验分布 $\pi(x) \propto e^{-U(x)}$ 中计算期望 $\E_\pi[f(X)]$，其中归一化常数 $Z = \int e^{-U(x)}\,\dd x$ 不可解析求值。若直接用局部随机游走采样，Markov 链可能在一侧高密度峰内平稳游走数万步却从未跨越低密度谷地，所有诊断指标看似收敛，实则仅估计了局部条件均值；反之，若为了加速混合而采用大步长离散化 Langevin 动力学，样本彼此几乎独立、有效样本量极高，但链的极限平稳分布却系统性偏离真实目标 $\pi$。
+考虑从相距甚远的双峰高维后验分布 $\pi(x) \propto e^{-U(x)}$ 中计算期望 $\E_\pi[f(X)]$，其中归一化常数 $Z = \int e^{-U(x)}\,\dd x$ 不可解析求值。若直接用局部随机游走采样，Markov 链可能在一侧高密度峰内平稳游走数万步却从未跨越低密度谷地，所有诊断指标看似收敛，实则仅估计了局部条件均值；反之，若为了加速混合而采用大步长离散化 Langevin 动力学，样本彼此几乎独立、有效样本量极高，但链的极限平稳分布会系统性偏离真实目标 $\pi$。
 
 面对高维复杂概率分布的近似推断，现代计算数学发展出“Markov 链采样”与“变分优化”两条互补路径，并在 Wasserstein 测度几何中实现了统一。本章沿着三条主线展开：
 \begin{enumerate}
@@ -114,7 +114,7 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
   \begin{equation}\label{eq:ch16-cheeger}
     \frac{\Phi_\star^2}{2} \le \gamma \le 2\Phi_\star.
   \end{equation}
-  （注：卷九·第~6 章按升序排列归一化图 Laplacian $\mathcal{L}=I-D^{-1/2}AD^{-1/2}$ 的特征值，与本节降序排列的 $P$ 精确满足 $1-\lambda_2(P)=\lambda_2(\mathcal{L})$，式~\eqref{eq:ch16-cheeger} 即卷九·第~6 章定理 6.9 在一般可逆测度上的推广。）
+  （注：卷九第~6 章按升序排列归一化图 Laplacian $\mathcal{L}=I-D^{-1/2}AD^{-1/2}$ 的特征值，与本节降序排列的 $P$ 精确满足 $1-\lambda_2(P)=\lambda_2(\mathcal{L})$，式~\eqref{eq:ch16-cheeger} 即卷九第~6 章定理 6.9 在一般可逆测度上的推广。）
 \end{enumerate}
 \end{theorem}
 
@@ -142,7 +142,7 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
 \]
 即证 \eqref{eq:ch16-tv-spectral}。利用 $\lambda_\star = 1 - \gamma_\star \le e^{-\gamma_\star}$ 与 $\sqrt{\pi_{\min}^{-1}-1} \le \pi_{\min}^{-1/2}$，令 $\frac{1}{2}e^{-\gamma_\star t}\pi_{\min}^{-1/2} \le \varepsilon$ 并取最小非负整数 $t$ 即得混合时间上界。
 
-(2) 仅完整证明几何瓶颈上界 $\gamma \le 2\Phi_\star$（下界 $\Phi_\star^2/2\le\gamma$ 由余面积公式与切比雪夫截断类似卷九·第~6 章定理 6.9 的图谱 Cheeger 论证给出）。由 Rayleigh 商变分刻画，
+(2) 仅完整证明几何瓶颈上界 $\gamma \le 2\Phi_\star$（下界 $\Phi_\star^2/2\le\gamma$ 由余面积公式与切比雪夫截断类似卷九第~6 章定理 6.9 的图谱 Cheeger 论证给出）。由 Rayleigh 商变分刻画，
 \[
   \gamma = 1 - \lambda_2
   = \inf_{\substack{f\neq\mathrm{const}}}\frac{\mathcal{E}(f,f)}{\Var_\pi(f)},
@@ -164,7 +164,7 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
   t_{\mathrm{mix}}^{(P_{\mathrm{lazy}})}(\varepsilon)
   \le \max\!\left\{0,\;\left\lceil \frac{4}{\Phi_\star(P)^2}\ln\!\left(\frac{1}{2\varepsilon\sqrt{\pi_{\min}}}\right)\right\rceil\right\}.
 \]
-（懒惰化将谱移入 $[0,1]$ 以消除近周期负特征值振荡的机制与卷九·第~6 章习题 6.5 对应。）
+（懒惰化将谱移入 $[0,1]$ 以消除近周期负特征值振荡的机制与卷九第~6 章习题 6.5 对应。）
 \end{corollary}
 
 \begin{proof}
@@ -265,7 +265,7 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
 \begin{equation}\label{eq:ch16-lsi}
   \KL(\rho\Vert\pi) \le \frac{C_{\mathrm{LSI}}}{2}\,I(\rho\Vert\pi).
 \end{equation}
-（作振幅代换 $f\coloneqq\sqrt{\rho/\pi}$ 后，\eqref{eq:ch16-lsi} 化为 $\int f^2\ln f^2\,\dd\pi - (\int f^2\,\dd\pi)\ln\int f^2\,\dd\pi \le 2C_{\mathrm{LSI}}\int\|\grad f\|_2^2\,\dd\pi$，与卷五·第~6 章习题 6.5 的高斯对数 Sobolev 振幅形式精确等价。）
+（作振幅代换 $f\coloneqq\sqrt{\rho/\pi}$ 后，\eqref{eq:ch16-lsi} 化为 $\int f^2\ln f^2\,\dd\pi - (\int f^2\,\dd\pi)\ln\int f^2\,\dd\pi \le 2C_{\mathrm{LSI}}\int\|\grad f\|_2^2\,\dd\pi$，与卷五第~6 章习题 6.5 的高斯对数 Sobolev 振幅形式精确等价。）
 \begin{enumerate}
   \item \textbf{KL 指数收敛}：若 $\pi$ 满足常数为 $C_{\mathrm{LSI}}$ 的 LSI，则过阻尼 Langevin 扩散 \eqref{eq:ch16-overdamped} 的律 $\rho_t$ 对一切 $t\ge 0$ 满足
   \begin{equation}\label{eq:ch16-kl-exp}
@@ -422,7 +422,7 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
 \end{table}
 
 \begin{pitfall}[高有效样本量掩盖 ULA 渐近偏差的诊断幻觉]
-在命题~\ref{prop:ch16-ula-bias} 的一维标准高斯模型中，若取大步长 $h=1$，ULA 退化为 $X_{k+1} = \sqrt{2}\,\xi_k$：样本彼此完全独立（$\rho_k=0$，$\mathrm{ESS}=N$），轨迹图与自相关诊断呈现混合良好的假象。然而其真实平稳方差却是 $v_1 = 2$，方差相对偏差高达 $100\%$。在评估采样器品质时，必须同时报告混合相关性（ESS）与稳态偏差（或启用 MALA/HMC 校正）。
+在命题~\ref{prop:ch16-ula-bias} 的一维标准高斯模型中，若取大步长 $h=1$，ULA 退化为 $X_{k+1} = \sqrt{2}\,\xi_k$：样本彼此完全独立（$\rho_k=0$，$\mathrm{ESS}=N$），轨迹图与自相关诊断呈现混合良好的假象。然而其真实平稳方差为 $v_1 = 2$，方差相对偏差高达 $100\%$。在评估采样器品质时，必须同时报告混合相关性（ESS）与稳态偏差（或启用 MALA/HMC 校正）。
 \end{pitfall}
 
 % ----------------------------------------------------------------------------
@@ -524,7 +524,7 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
   \[
     p(x) = \prod_{v\in V} p\bigl(x_v \mid x_{\mathrm{pa}(v)}\bigr),
   \]
-  称 $(G,p)$ 为贝叶斯网络（该有向分解也是卷七·第~5 章结构因果模型与 $d$-分离的图论基础）。
+  称 $(G,p)$ 为贝叶斯网络（该有向分解也是卷七第~5 章结构因果模型与 $d$-分离的图论基础）。
   \item \textbf{Markov 随机场}（Markov random field, MRF）：当 $G$ 为无向图，记 $v$ 的邻域为 $N(v)$。若对任意不相邻顶点对 $(u,v)\notin E$ 满足\textbf{成对 Markov 性} $X_u \perp X_v \mid X_{V\setminus\{u,v\}}$，对任意节点满足\textbf{局部 Markov 性} $X_v \perp X_{V\setminus(\{v\}\cup N(v))} \mid X_{N(v)}$，以及对任意被集合 $S$ 图分离的两子集 $A,B$ 满足\textbf{全局 Markov 性} $X_A \perp X_B \mid X_S$，称 $p$ 为无向图 $G$ 上的 Markov 随机场。
 \end{enumerate}
 \end{definition}
@@ -544,7 +544,7 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
 \begin{proof}
 （充分性）若 $p$ 满足 \eqref{eq:ch16-gibbs} 且集合 $S$ 分离 $A,B$，则任何团 $C$ 不可能同时包含 $A$ 与 $B$ 中的节点，故乘积拆分为仅含 $(A\cup S)$ 团与仅含 $(B\cup S)$ 团两因子之积，立得全局 Markov 性 $X_A\perp X_B\mid X_S$。
 
-（必要性，M\"obius 反演证明）任取固定参考配置 $x^*$。对任意子集 $A\subseteq V$，记 $x_A$ 为在 $A$ 上取 $x$、在 $V\setminus A$ 上取 $x^*$ 的配置，令 $g(x_A) \coloneqq \ln\frac{p(x_A)}{p(x^*)}$。利用子集布尔格上的 M\"obius 反演（卷九·第~1 章），定义典范势函数
+（必要性，M\"obius 反演证明）任取固定参考配置 $x^*$。对任意子集 $A\subseteq V$，记 $x_A$ 为在 $A$ 上取 $x$、在 $V\setminus A$ 上取 $x^*$ 的配置，令 $g(x_A) \coloneqq \ln\frac{p(x_A)}{p(x^*)}$。利用子集布尔格上的 M\"obius 反演（卷九第~1 章），定义典范势函数
 \[
   \Phi_C(x_C) \coloneqq \sum_{B\subseteq C} (-1)^{|C\setminus B|} g(x_B),
 \]
@@ -621,10 +621,10 @@ Markov 链蒙特卡洛（MCMC）的核心思想是构造以目标分布 $\pi$ �
 \end{equation}
 \end{proposition}
 
-状态演化 \eqref{eq:ch16-state-evol} 将 $d$ 维非线性迭代的精确均方误差动态压缩为标量不动点方程：若忽略 Onsager 反应项（退化为普通迭代软阈值 ISTA），$A$ 与残差间相关性的累积将破坏高斯解耦并大幅拖慢收敛；相反，结合贝叶斯最优去噪器的 AMP 在许多无计算--统计间隙（卷七·第~6 章）的高维问题中能够直接达到信息论最优均方误差。
+状态演化 \eqref{eq:ch16-state-evol} 将 $d$ 维非线性迭代的精确均方误差动态压缩为标量不动点方程：若忽略 Onsager 反应项（退化为普通迭代软阈值 ISTA），$A$ 与残差间相关性的累积将破坏高斯解耦并大幅拖慢收敛；相反，结合贝叶斯最优去噪器的 AMP 在许多无计算--统计间隙（卷七第~6 章）的高维问题中能够直接达到信息论最优均方误差。
 
 % ----------------------------------------------------------------------------
-\section{数值镜像：2D 相关/双峰分布上五类推断方法同台对比}\label{sec:ch16-code-mirror}
+\section{数值实验：2D 相关/双峰分布上五类推断方法同台对比}\label{sec:ch16-code-mirror}
 % ----------------------------------------------------------------------------
 
 本节以纯 Python（NumPy，固定随机种子）在两个经典二维基准分布上同台量化评测五类核心算法：
@@ -832,9 +832,9 @@ CAVI-MF  : mean_x=+1.591 p_left=0.019
 \begin{masterbox}[多维视角与跨卷贯通：随机动力学、辛几何与最优传输的汇流]
 本章综合运用了概率论、微分方程与最优化方法，与全书前后章节紧密衔接：
 \begin{enumerate}
-  \item \textbf{图谱与算法接口}：定理~\ref{thm:ch16-spectral-cheeger} 的可逆链谱隙与 Cheeger 电导界，正是卷九·第~6 章扩展图谱论在一般加权平稳测度上的推广，也是卷九·第~13 章随机近似计数（MCMC 体积与积和式估计）的核心复杂度引擎。
-  \item \textbf{数值微分方程与随机分析接口}：HMC 依赖第~7 章辛蛙跳积分器的保体积性与近能量守恒；过阻尼/欠阻尼 Langevin 方程源自卷七·第~3 章 It\^o SDE 与 Fokker--Planck 偏微分方程，并直接支撑第~16 章得分匹配与扩散生成模型（score-based diffusion）的反向采样动力学。
-  \item \textbf{最优传输与统计推断接口}：定理~\ref{thm:ch16-jko} 的 JKO 近端格式把 MCMC 采样刻画为第~16 章 2-Wasserstein 空间上的 KL 梯度流；贝叶斯网络、置信传播、ELBO 与平均场 CAVI 则直接对接卷七·第~5 章结构因果模型与指数族推断，而 AMP 的状态演化与卷七·第~6 章高维信息极限相呼应。
+  \item \textbf{图谱与算法接口}：定理~\ref{thm:ch16-spectral-cheeger} 的可逆链谱隙与 Cheeger 电导界，正是卷九第~6 章扩展图谱论在一般加权平稳测度上的推广，也是卷九第~13 章随机近似计数（MCMC 体积与积和式估计）的核心复杂度引擎。
+  \item \textbf{数值微分方程与随机分析接口}：HMC 依赖第~7 章辛蛙跳积分器的保体积性与近能量守恒；过阻尼/欠阻尼 Langevin 方程源自卷七第~3 章 It\^o SDE 与 Fokker--Planck 偏微分方程，并直接支撑第~16 章得分匹配与扩散生成模型（score-based diffusion）的反向采样动力学。
+  \item \textbf{最优传输与统计推断接口}：定理~\ref{thm:ch16-jko} 的 JKO 近端格式把 MCMC 采样刻画为第~16 章 2-Wasserstein 空间上的 KL 梯度流；贝叶斯网络、置信传播、ELBO 与平均场 CAVI 则直接对接卷七第~5 章结构因果模型与指数族推断，而 AMP 的状态演化与卷七第~6 章高维信息极限相呼应。
 \end{enumerate}
 \end{masterbox}
 

@@ -61,12 +61,12 @@ $$
 | $\mathbf{Hask}$ / $\mathbf{Type}$ | `Void` / `never` | `()` / `Unit` | 否 |
 
 > [!WARNING] 避免对“始/终”的字面误解
-> - **终对象并非“没有出箭头”**：在 $\mathbf{Set}$ 中，单点集 $1$ 固然只接受来自 $X$ 的唯一入箭头，但它却有丰富的出箭头 $1 \to X$——每一个出箭头恰好挑出 $X$ 中的一个元素。同样，**始对象也并非“没有入箭头”**：在 $\mathbf{Vect}_k$ 中，零空间既是始对象又接受来自一切向量空间的零映射。
+> - **终对象并非“没有出箭头”**：在 $\mathbf{Set}$ 中，单点集 $1$ 固然只接受来自 $X$ 的唯一入箭头，却有丰富的出箭头 $1 \to X$——每一个出箭头恰好挑出 $X$ 中的一个元素。同样，**始对象也并非“没有入箭头”**：在 $\mathbf{Vect}_k$ 中，零空间既是始对象又接受来自一切向量空间的零映射。
 > - **唯一性条件不可或缺**：在 $\mathbf{Set}$ 中，任何非空集合（例如两元集 $\mathrm{Bool} = \{\mathrm{True}, \mathrm{False}\}$）都接受来自每个集合 $A$ 的常值函数（如常 $\mathrm{True}$ 与常 $\mathrm{False}$），但因不唯一，$\mathrm{Bool}$ 不是终对象。
 
 ## 2.2 积与余积：通过泛性质“排名选优”
 
-笛卡尔积 $X \times Y$ 在集合论中被定义为有序对 $\{(x,y) \mid x \in X, y \in Y\}$。可是，如果身处一个没有“元素”概念的一般范畴，我们怎么刻画 $X \times Y$？
+笛卡尔积 $X \times Y$ 在集合论中被定义为有序对 $\{(x,y) \mid x \in X, y \in Y\}$。但若身处一个没有“元素”概念的一般范畴，该如何刻画 $X \times Y$？
 
 在 $\mathbf{Set}$ 中，一个元素就是一条来自终对象 $1$ 的映射；“$X \times Y$ 的元素恰由 $X$ 的一个元素与 $Y$ 的一个元素配对而成”用箭头写出来，就是“映射 $1 \to X \times Y$ 一一对应于映射对 $(1 \to X,\, 1 \to Y)$”。将 $1$ 推广为任意测试对象 $A$，便得到不提任何元素的纯范畴定义。
 
@@ -184,13 +184,13 @@ $$
 > **注 2.12（所有泛性质的统一归宿）**：
   回看本章全部例子，可以观察到一个共同结构：积是“锥范畴”中的*终对象*，余积是“余锥范畴”中的*始对象*，张量积是“从 $U \times V$ 出发的双线性映射范畴”中的*始对象*，自然数对象是“离散动力系统范畴”中的*始对象*。在第 4–6 章引入函子、米田引理、极限与伴随之后，所有这些泛性质都将统一归入三大标准形态：**可表函子（米田）、极限/余极限、以及伴随函子**。
 
-## 2.4 代码与类型镜像：代数数据类型（ADT）与类型半环
+## 2.4 代码：代数数据类型（ADT）与类型半环
 
 在现代函数式编程与类型论中，第 2.1–2.2 节的四大基础泛构造——始对象、终对象、积、余积——直接孕育了**代数数据类型**（Algebraic Data Types, ADT）。
 
 ——
 
-#### 代码与类型镜像：Factorizer、记录、标签联合与类型半环（Rig）
+#### Factorizer、记录、标签联合与类型半环（Rig）
 
 在 Haskell 中，积的泛性质由高阶函数 `factorizer` 见证，余积的规范实现是标准库类型 `Either a b = Left a | Right b`。命名积类型即记录（record / struct，如描述化学元素的记录 `Element`，与三元组 `(String, String, Int)` 同构）；而像 `Bool`、`Maybe a`（同构于 `Either () a`）与递归列表 `List a` 则是典型的和类型或积和组合类型。
 
@@ -241,7 +241,7 @@ data List a = Nil | Cons a (List a)
   在 TypeScript 中，积是只读元组/对象类型，余积是可辨识联合（discriminated union），分配律与 `factorizer` 同样简洁直观：
 
 ```typescript
-// TypeScript 镜像: Either (余积)、Factorizer 与分配律同构
+// TypeScript 代码: Either (余积)、Factorizer 与分配律同构
 export type Either<A, B> =
   | { readonly tag: "left";  readonly value: A }
   | { readonly tag: "right"; readonly value: B };

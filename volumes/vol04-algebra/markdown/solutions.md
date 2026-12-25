@@ -638,7 +638,7 @@ $$
 2 = (2 + 2\omega) - (-4 + 2\omega) - 4 \in {\mathfrak{p}}^2,
 $$
 
-  故 ${\mathfrak{p}}^2 = (2) $。于是 ${\mathfrak{p}}$ 不是主理想而 ${\mathfrak{p}}^2$ 是，${\mathfrak{p}}$ 的类在理想类群中的阶为 $2$（卷六·第 1 章）。
+  故 ${\mathfrak{p}}^2 = (2) $。于是 ${\mathfrak{p}}$ 不是主理想而 ${\mathfrak{p}}^2$ 是，${\mathfrak{p}}$ 的类在理想类群中的阶为 $2$（卷六第 1 章）。
 
 **4.2.** 布尔环 $B$ 交换且 $2x = 0$（见定义 4.62 后的说明），并且由 $x^2 = x$ 归纳得 $x^n = x$ 对一切 $n \ge 1$ 成立。
 
@@ -1394,7 +1394,7 @@ print("    same with p not dividing n:", A == B, " equals cyclic list:", A == C)
 
   (b) 输出 `pairs tested: 525 theorem holds: True`：$525$ 对 $(n, p)$ 中，$\Phi_n \bmod p$ 都是 $\varphi(n)/\operatorname{ord}_n(p)$ 个互异的 $\operatorname{ord}_n(p)$ 次首一不可约因子之积。
 
-  (c) 输出 `disc = 147456 {2: 14, 3: 2}`、`patterns: {(1, 1, 1, 1): 37, (2, 2): 131}` 与 `True`。$168$ 个素数中 $f$ 模 $p$ 只出现分解型 $(1,1,1,1)$ 与 $(2,2)$，从不不可约，也从不出现 $(1,1,2)$。解释如下。由例 7.41，$f$ 的根 $\pm\sqrt2 \pm \sqrt3$ 构成 $G = \operatorname{Gal}({\mathbb{Q}}(\sqrt2,\sqrt3)/{\mathbb{Q}}) \cong {\mathbb{Z}}/2 \times {\mathbb{Z}}/2$ 的一条长为 $4$ 的轨道，故 $G$ 在根集上的作用单可迁，每个非单位元是两个不相交对换之积，轨道型为 $(2,2)$。对 $p \ge 5$（$p$ 不整除判别式 $2^{14}3^2$），$f \bmod p$ 可分，其分解型等于 Frobenius 元在根集上的轨道型（见第 7.3 节末的误区盒，证明在卷六·第 1 章），只能是 $(1,1,1,1)$ 或 $(2,2)$。不借助卷六·第 1 章也可直接证明 $f$ 模每个素数可约。$G$ 的每个元素都落在三个 $2$ 阶子群之一中，这三个子群的不动域是 ${\mathbb{Q}}(\sqrt2)$、${\mathbb{Q}}(\sqrt3)$、${\mathbb{Q}}(\sqrt6)$，而 $f$ 在每个二次子域上都分解为两个二次因子之积，对应恒等式
+  (c) 输出 `disc = 147456 {2: 14, 3: 2}`、`patterns: {(1, 1, 1, 1): 37, (2, 2): 131}` 与 `True`。$168$ 个素数中 $f$ 模 $p$ 只出现分解型 $(1,1,1,1)$ 与 $(2,2)$，从不不可约，也从不出现 $(1,1,2)$。解释如下。由例 7.41，$f$ 的根 $\pm\sqrt2 \pm \sqrt3$ 构成 $G = \operatorname{Gal}({\mathbb{Q}}(\sqrt2,\sqrt3)/{\mathbb{Q}}) \cong {\mathbb{Z}}/2 \times {\mathbb{Z}}/2$ 的一条长为 $4$ 的轨道，故 $G$ 在根集上的作用单可迁，每个非单位元是两个不相交对换之积，轨道型为 $(2,2)$。对 $p \ge 5$（$p$ 不整除判别式 $2^{14}3^2$），$f \bmod p$ 可分，其分解型等于 Frobenius 元在根集上的轨道型（见第 7.3 节末的误区盒，证明在卷六第 1 章），只能是 $(1,1,1,1)$ 或 $(2,2)$。不借助卷六第 1 章也可直接证明 $f$ 模每个素数可约。$G$ 的每个元素都落在三个 $2$ 阶子群之一中，这三个子群的不动域是 ${\mathbb{Q}}(\sqrt2)$、${\mathbb{Q}}(\sqrt3)$、${\mathbb{Q}}(\sqrt6)$，而 $f$ 在每个二次子域上都分解为两个二次因子之积，对应恒等式
   
 $$
 \begin{aligned}
@@ -1517,7 +1517,7 @@ $$
 {\mathbb{Z}}_p^\times = \varprojlim_j (A_j \times U_j) = \mu_{p-1} \times (1 + p{\mathbb{Z}}_p),
 $$
 
-  乘法映射 $\mu_{p-1} \times (1 + p{\mathbb{Z}}_p) \to {\mathbb{Z}}_p^\times$ 是连续的双射同态，由紧性是拓扑同构。具体地，$x \in {\mathbb{Z}}_p^\times$ 的 $\mu_{p-1}$-分量是唯一满足 $\omega \equiv x \pmod p$ 的 $\omega \in \mu_{p-1}$。（也可用 Hensel 引理：$x^{p-1} - 1$ 模 $p$ 有 $p - 1$ 个单根，每个提升为 ${\mathbb{Z}}_p$ 中的根，见卷六·第 1.3 节。）结合 (a)，${\mathbb{Z}}_p^\times \cong {\mathbb{Z}}/(p-1) \times {\mathbb{Z}}_p$。
+  乘法映射 $\mu_{p-1} \times (1 + p{\mathbb{Z}}_p) \to {\mathbb{Z}}_p^\times$ 是连续的双射同态，由紧性是拓扑同构。具体地，$x \in {\mathbb{Z}}_p^\times$ 的 $\mu_{p-1}$-分量是唯一满足 $\omega \equiv x \pmod p$ 的 $\omega \in \mu_{p-1}$。（也可用 Hensel 引理：$x^{p-1} - 1$ 模 $p$ 有 $p - 1$ 个单根，每个提升为 ${\mathbb{Z}}_p$ 中的根，见卷六第 1.3 节。）结合 (a)，${\mathbb{Z}}_p^\times \cong {\mathbb{Z}}/(p-1) \times {\mathbb{Z}}_p$。
 
   **(c)** 由例 8.43 的分圆特征标与 (a)(b)，$G = \operatorname{Gal}({\mathbb{Q}}(\zeta_{p^\infty})/{\mathbb{Q}}) \cong \Delta \times \Gamma$（拓扑群同构），$\Delta \cong {\mathbb{Z}}/(p-1)$，$\Gamma \cong {\mathbb{Z}}_p$；以下用加法记号。$G$ 交换，每个闭子群都正规。由定理 8.41(3)，满足“$M/{\mathbb{Q}}$ 是 $p^k$ 次循环扩张”的子域 $M$ 与满足 $G/H \cong {\mathbb{Z}}/p^k$ 的开子群 $H$ 一一对应。
 
@@ -1677,7 +1677,7 @@ $$
 
   **充分性，第二步：不可约元是素元。** 设 $a$ 不可约，则 $(a)$ 是非零真理想。由定理 9.18 与定理 9.19 后的说明，存在含 $(a)$ 的极小素理想 ${\mathfrak{p}}$。由 Krull 主理想定理（定理 9.39(1)），$\operatorname{ht}{\mathfrak{p}} \le 1$；又 $A$ 是整环，$0 \subsetneq {\mathfrak{p}}$ 是素理想链，故 $\operatorname{ht}{\mathfrak{p}} = 1$。由假设 ${\mathfrak{p}} = (\pi)$。由 $a \in (\pi)$ 写 $a = \pi c$；$\pi$ 不是单位，$a$ 不可约，故 $c$ 是单位，$(a) = (\pi) = {\mathfrak{p}}$ 是素理想，即 $a$ 是素元。由第一、二步与 (ii)，$A$ 是唯一分解整环。
 
-  **例。** 设 $A = {\mathbb{Z}}[\sqrt{-5}] \cong {\mathbb{Z}}[s]/(s^2 + 5)$，${\mathfrak{p}} = (2, 1 + \sqrt{-5})$。因 $s^2 + 1 = (s + 1)^2$ 于 ${\mathbb{F}}_2[s]$，$A/{\mathfrak{p}} \cong {\mathbb{F}}_2[s]/(s + 1) \cong {\mathbb{F}}_2$，${\mathfrak{p}}$ 是非零极大理想；$A$ 在 ${\mathbb{Z}}$ 上整，由命题 9.41，$\dim A = 1$，故 $\operatorname{ht}{\mathfrak{p}} = 1$。若 ${\mathfrak{p}} = (\alpha)$，则范数 $N(\alpha) = a^2 + 5b^2$ 整除 $N(2) = 4$ 与 $N(1 + \sqrt{-5}) = 6$，从而整除 $2$；$N(\alpha) = 1$ 使 $\alpha = \pm 1$，$N(\alpha) = 2$ 无整数解，均矛盾。所以 $A$ 不是唯一分解整环；具体地，$2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$ 中四个因子的范数为 $4, 9, 6, 6$，而范数为 $2$ 或 $3$ 的元素不存在，故它们都不可约，且 $2$ 与 $1 \pm \sqrt{-5}$ 不相伴。$A$ 是正规的（例 9.26(2)），可见正规性不保证唯一分解；对 Dedekind 整环，这一障碍由理想类群 $\operatorname{Cl}(A)$ 度量，$A$ 是唯一分解整环当且仅当 $\operatorname{Cl}(A) = 0$（见卷六·第 1 章）。
+  **例。** 设 $A = {\mathbb{Z}}[\sqrt{-5}] \cong {\mathbb{Z}}[s]/(s^2 + 5)$，${\mathfrak{p}} = (2, 1 + \sqrt{-5})$。因 $s^2 + 1 = (s + 1)^2$ 于 ${\mathbb{F}}_2[s]$，$A/{\mathfrak{p}} \cong {\mathbb{F}}_2[s]/(s + 1) \cong {\mathbb{F}}_2$，${\mathfrak{p}}$ 是非零极大理想；$A$ 在 ${\mathbb{Z}}$ 上整，由命题 9.41，$\dim A = 1$，故 $\operatorname{ht}{\mathfrak{p}} = 1$。若 ${\mathfrak{p}} = (\alpha)$，则范数 $N(\alpha) = a^2 + 5b^2$ 整除 $N(2) = 4$ 与 $N(1 + \sqrt{-5}) = 6$，从而整除 $2$；$N(\alpha) = 1$ 使 $\alpha = \pm 1$，$N(\alpha) = 2$ 无整数解，均矛盾。所以 $A$ 不是唯一分解整环；具体地，$2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$ 中四个因子的范数为 $4, 9, 6, 6$，而范数为 $2$ 或 $3$ 的元素不存在，故它们都不可约，且 $2$ 与 $1 \pm \sqrt{-5}$ 不相伴。$A$ 是正规的（例 9.26(2)），可见正规性不保证唯一分解；对 Dedekind 整环，这一障碍由理想类群 $\operatorname{Cl}(A)$ 度量，$A$ 是唯一分解整环当且仅当 $\operatorname{Cl}(A) = 0$（见卷六第 1 章）。
 
 **9.6.** 在第 9.4 节脚本的基础上固定 $S = {\mathbb{Q}}[x,y,z,w]$ 与 grevlex 序，并增加两个函数：`intersect` 用消元公式 $I \cap J = (sI + (1 - s)J) \cap S$（在 $S[s]$ 中取 lex 序消去 $s$，见第 17 章）计算理想之交；`quotient` 由 $(I : f) = f^{-1}(I \cap (f))$ 计算理想商。作为对照，脚本还处理 $I_3 = (x, y)(x, z) = (x^2, xy, xz, yz)$，即习题 9.3 的理想在 $S$ 中的扩张。
 
@@ -1853,7 +1853,7 @@ $$
 \operatorname{Ext}^{i+1}_A(N, M) \cong \operatorname{Ext}^i_{A/xA}(N, M/xM) \qquad (i \ge 0).
 $$
 
-  这正是可消去 $\delta$-函子唯一性的具体形式（导出函子的一般框架见卷一·第 10 章）。
+  这正是可消去 $\delta$-函子唯一性的具体形式（导出函子的一般框架见卷一第 10 章）。
 
   **(b)** 对 $r$ 归纳，$r = 0$ 时结论平凡。设 $r \ge 1$，记 $x = x_1$，$M_1 = M/x_1M$，则 $x_2, \dots, x_r \in \operatorname{Ann} N$ 是 $M_1$-正则序列。对 $0 \to M \xrightarrow{x} M \to M_1 \to 0$ 取 $\operatorname{Ext}^\bullet_A(N, -)$ 的长正合列。由开头的事实，$x \in \operatorname{Ann} N$ 在每个 $\operatorname{Ext}^i_A(N, M)$ 上作用为零，于是 $\operatorname{Hom}_A(N, M) \xrightarrow{x} \operatorname{Hom}_A(N, M)$ 既单又为零，$\operatorname{Hom}_A(N, M) = 0$，且长正合列断裂为短正合列
   
@@ -2029,7 +2029,7 @@ $$
 
   由 $\tau^2(\alpha - 1) + (\alpha + 1) = 0$ 且 $\alpha \ne 1$，$\tau$ 在 ${\mathbb{R}}(\alpha)$ 上代数；若 $\alpha$ 在 ${\mathbb{R}}$ 上代数，则 $\tau$ 也在 ${\mathbb{R}}$ 上代数，矛盾。故 $\alpha$ 在 ${\mathbb{R}}$ 上超越。${\mathbb{R}}(\tau)$ 的自同构 $\sigma : \tau \mapsto -\tau$ 满足 $\sigma(\alpha) = \alpha$，$\sigma(\beta) = -\beta$。若 $p(\alpha) + \beta q(\alpha) = 0$，作用 $\sigma$ 得 $p(\alpha) - \beta q(\alpha) = 0$，相加得 $p(\alpha) = 0$，故 $p = 0$；再由 $\beta \ne 0$ 得 $q(\alpha) = 0$，$q = 0$。所以 $\theta$ 是同构，$U \cong \operatorname{Spec} B$。
 
-  *Dedekind 性与类群。*$B$ 是有限生成 ${\mathbb{R}}$-代数，因而 Noether；它同构于域 $K$ 的子环，因而是整环。$U$ 被 $U \cap D_+(x_0)$ 与 $U \cap D_+(x_1)$ 覆盖，而 $D_+(x_i)$ 同构于主理想整环 ${\mathbb{R}}[\tau_i]$ 的谱（$\tau_i$ 为另一坐标与 $x_i$ 之比），故 $B$ 在非零素理想处的局部化是 ${\mathbb{R}}[\tau_i]$ 在非零素理想处的局部化，即离散赋值环。于是 $B$ 的非零素理想高度都是 $1$，$\dim B = 1$；又 $B = \bigcap_{\mathfrak{m}} B_{\mathfrak{m}}$ 是一族整闭整环之交，故整闭。所以 $B$ 是 Dedekind 整环（卷六·第 1.1 节）。$B$ 的局部环都是唯一分解整环，由定理 11.35(3)，$\operatorname{Cl} U \cong \operatorname{Pic} U$，后者即 $B$ 的理想类群（第 11.3.3 小节末的说明）。因此 $B$ 的理想类群为 ${\mathbb{Z}}/2$；由命题 11.32(2)，$B$ 不是唯一分解整环。
+  *Dedekind 性与类群。*$B$ 是有限生成 ${\mathbb{R}}$-代数，因而 Noether；它同构于域 $K$ 的子环，因而是整环。$U$ 被 $U \cap D_+(x_0)$ 与 $U \cap D_+(x_1)$ 覆盖，而 $D_+(x_i)$ 同构于主理想整环 ${\mathbb{R}}[\tau_i]$ 的谱（$\tau_i$ 为另一坐标与 $x_i$ 之比），故 $B$ 在非零素理想处的局部化是 ${\mathbb{R}}[\tau_i]$ 在非零素理想处的局部化，即离散赋值环。于是 $B$ 的非零素理想高度都是 $1$，$\dim B = 1$；又 $B = \bigcap_{\mathfrak{m}} B_{\mathfrak{m}}$ 是一族整闭整环之交，故整闭。所以 $B$ 是 Dedekind 整环（卷六第 1.1 节）。$B$ 的局部环都是唯一分解整环，由定理 11.35(3)，$\operatorname{Cl} U \cong \operatorname{Pic} U$，后者即 $B$ 的理想类群（第 11.3.3 小节末的说明）。因此 $B$ 的理想类群为 ${\mathbb{Z}}/2$；由命题 11.32(2)，$B$ 不是唯一分解整环。
 
   具体地，点 $P = (1{:}0) \in U$ 对应的极大理想是 ${\mathfrak{m}} = (u - 1, v)$：赋值 $G/F^m \mapsto G(1, 0)$ 的核含 $\alpha - 1$ 与 $\beta$，而 $B/(u - 1, v) \cong {\mathbb{R}}$。$P = V_+(x_1)$ 的次数为 $1$，其类生成 $\operatorname{Cl} U$，故 ${\mathfrak{m}}$ 不是主理想。记 $Q = (0{:}1)$。由 $1 - \alpha = 2x_1^2/F$，$1 + \alpha = 2x_0^2/F$，$\beta = 2x_0x_1/F$，且 $F$ 在 $U$ 上可逆，三者在 $U$ 上的除子依次为 $2P$、$2Q$、$P + Q$；特别地 ${\mathfrak{m}}^2 = (u - 1)$。在 $v^2 = (1 - u)(1 + u)$ 中，$v$、$1 \mp u$ 都不可约：若其一可分解为两个非单位之积，两个因子的除子都是非零有效除子，其和为 $P + Q$、$2P$ 或 $2Q$，于是 $P$ 或 $Q$ 是主除子，而 $P$、$Q$ 的次数都是 $1$，其类非零。三者的除子 $P + Q$、$2P$、$2Q$ 两两不同，而相伴元的除子相同，故它们互不相伴。这是唯一分解的失效，与 ${\mathbb{Z}}[\sqrt{-5}]$ 中 $2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$ 同型。
 
@@ -2216,7 +2216,7 @@ $$
 
   **(b)** $\omega$ 满足首一多项式 $f(T) = T^2 - T - \frac{d-1}{4} \in {\mathbb{Z}}[T]$。$T \mapsto \omega$ 给出的环同态 ${\mathbb{Z}}[T]/(f) \to {\mathcal{O}}$ 把 ${\mathbb{Z}}[T]/(f)$ 的 ${\mathbb{Z}}$-基 $1, T$ 映为 ${\mathcal{O}} = {\mathbb{Z}} \oplus {\mathbb{Z}}\omega$ 的 ${\mathbb{Z}}$-基 $1, \omega$，故是同构，${\mathcal{O}} = {\mathbb{Z}}[T]/(f)$。命题 12.13 给出 $\Omega_{{\mathcal{O}}/{\mathbb{Z}}} \cong {\mathcal{O}}/(f'(\omega)) = {\mathcal{O}}/(2\omega - 1) = {\mathcal{O}}/(\sqrt d)$。同 (a)，$\sqrt d \in {\mathfrak{P}} \iff p \mid d$，所以不平展的点恰是 $p \mid d$ 上方的素理想，即分歧素数恰为 $p \mid d$；$d$ 为奇数，$2$ 不分歧。
 
-  **(c)** 由卷六·第 1.1 节，$d \equiv 2, 3 \pmod 4$ 时 $d_K = 4d$，$d \equiv 1 \pmod 4$ 时 $d_K = d$；由卷六·第 1.2 节，$p$ 在 $K$ 中分歧当且仅当 $p \mid d_K$。(a) 中 $p \mid 2d \iff p \mid 4d$，(b) 中条件即 $p \mid d$，两种刻画一致。逐点地，由定理 12.15(2)，在 ${\mathfrak{P}}$ 处平展当且仅当 $p{\mathcal{O}}_{\mathfrak{P}} = {\mathfrak{P}}{\mathcal{O}}_{\mathfrak{P}}$（剩余域是有限域，扩张自动可分），即 $e({\mathfrak{P}}/p) = 1$；所以 $\operatorname{Supp}\Omega_{{\mathcal{O}}/{\mathbb{Z}}}$ 恰为分歧素理想之集。数量上还有更精确的对应：$\Omega_{{\mathcal{O}}/{\mathbb{Z}}} \cong {\mathcal{O}}/(\beta)$，$\beta = 2\sqrt d$ 或 $\sqrt d$，而 $\#{\mathcal{O}}/(\beta)$ 等于乘法映射 $m_\beta$ 在 ${\mathbb{Z}}$-基下行列式的绝对值 $|\operatorname{N}(\beta)|$（Smith 标准型，第 5.1 节）：
+  **(c)** 由卷六第 1.1 节，$d \equiv 2, 3 \pmod 4$ 时 $d_K = 4d$，$d \equiv 1 \pmod 4$ 时 $d_K = d$；由卷六第 1.2 节，$p$ 在 $K$ 中分歧当且仅当 $p \mid d_K$。(a) 中 $p \mid 2d \iff p \mid 4d$，(b) 中条件即 $p \mid d$，两种刻画一致。逐点地，由定理 12.15(2)，在 ${\mathfrak{P}}$ 处平展当且仅当 $p{\mathcal{O}}_{\mathfrak{P}} = {\mathfrak{P}}{\mathcal{O}}_{\mathfrak{P}}$（剩余域是有限域，扩张自动可分），即 $e({\mathfrak{P}}/p) = 1$；所以 $\operatorname{Supp}\Omega_{{\mathcal{O}}/{\mathbb{Z}}}$ 恰为分歧素理想之集。数量上还有更精确的对应：$\Omega_{{\mathcal{O}}/{\mathbb{Z}}} \cong {\mathcal{O}}/(\beta)$，$\beta = 2\sqrt d$ 或 $\sqrt d$，而 $\#{\mathcal{O}}/(\beta)$ 等于乘法映射 $m_\beta$ 在 ${\mathbb{Z}}$-基下行列式的绝对值 $|\operatorname{N}(\beta)|$（Smith 标准型，第 5.1 节）：
   
 $$
 |\operatorname{N}(2\sqrt d)| = 4|d|, \qquad |\operatorname{N}(\sqrt d)| = |d|.

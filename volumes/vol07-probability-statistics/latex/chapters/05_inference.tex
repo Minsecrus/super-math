@@ -65,7 +65,7 @@
 \end{align*}
 故 $\Hess A(\theta) = \Cov_\theta(T(X))\succeq 0$，从而 $A$ 为凸函数。进而，对任意非零向量 $u\in\R^d$，$u^T\Hess A(\theta)u = \Var_\theta(\langle u,T(X)\rangle)$；该方差恒正（即 $\Hess A(\theta)\succ 0$、$A$ 严格凸）当且仅当 $\langle u,T(X)\rangle$ 几乎处处非常数，这正是最小表示的定义。
 
-(2) 当 $A$ 严格凸且正则时，$\grad A$ 为局部微分同胚（由 $\Hess A\succ 0$ 及反函数定理）且全局单射（因 $\langle\grad A(\theta_1)-\grad A(\theta_2),\theta_1-\theta_2\rangle>0$）。对偶关系 $\eta=\grad A(\theta) \iff \theta=\grad A^*(\eta)$ 与 Fenchel--Young 取等式 $A(\theta) + A^*(\eta) = \langle\theta,\eta\rangle$ 直接来自卷十·第~11 章凸共轭理论。计算两分布的相对熵：
+(2) 当 $A$ 严格凸且正则时，$\grad A$ 为局部微分同胚（由 $\Hess A\succ 0$ 及反函数定理）且全局单射（因 $\langle\grad A(\theta_1)-\grad A(\theta_2),\theta_1-\theta_2\rangle>0$）。对偶关系 $\eta=\grad A(\theta) \iff \theta=\grad A^*(\eta)$ 与 Fenchel--Young 取等式 $A(\theta) + A^*(\eta) = \langle\theta,\eta\rangle$ 直接来自卷十第~11 章凸共轭理论。计算两分布的相对熵：
 \begin{align*}
   \KL(p_\theta\|p_{\theta'})
   &= \E_\theta\bigl[\langle\theta-\theta', T(X)\rangle - A(\theta) + A(\theta')\bigr] \\
@@ -788,7 +788,7 @@
 \begin{proposition}[时间序列谱分析与空间统计 Kriging]\label{prop:ch18-ts-spatial}
 \begin{enumerate}
   \item \textbf{弱平稳 ARMA、Yule--Walker 方程与 Whittle 谱似然}：实时间序列 $\{X_t\}_{t\in\Z}$ 称为\textbf{弱平稳}（weakly stationary）的，若 $\E[X_t]\equiv\mu$ 且自协方差 $\gamma(h)\coloneqq\Cov(X_{t+h},X_t)$ 仅依赖滞后 $h$。自回归滑动平均过程 $\mathrm{ARMA}(p,q)$ 定义为 $\phi(B)X_t = \theta(B)\varepsilon_t$（$B X_t \coloneqq X_{t-1}$ 为滞后算子，$\varepsilon_t\sim\mathrm{WN}(0,\sigma^2)$）；当特征多项式 $\phi(z)=1-\sum_{j=1}^p\phi_j z^j$ 的根全在复单位圆外时，过程存在因果平稳解。对纯 $\mathrm{AR}(p)$ 过程，两端乘 $X_{t-k}$（$k=1,\dots,p$）取期望立得 Toeplitz 线性系统——\textbf{Yule--Walker 方程} $\Gamma_p \phi = \gamma_p$（$(\Gamma_p)_{jk} = \gamma(j-k)$，$(\gamma_p)_k = \gamma(k)$）。由 Herglotz 定理，若 $\sum_h|\gamma(h)|<\infty$，过程具非负\textbf{谱密度} $f(\omega) \coloneqq \frac{1}{2\pi}\sum_{h\in\Z}\gamma(h)e^{-\mathrm{i}h\omega}$（$\omega\in[-\pi,\pi]$）；借助周期图 $I_n(\omega_j) \coloneqq \frac{1}{2\pi n}\bigl|\sum_{t=1}^n X_t e^{-\mathrm{i}t\omega_j}\bigr|^2$（Fourier 频率 $\omega_j = 2\pi j/n$），高斯对数似然在频域渐近对角化为 \textbf{Whittle 近似对数似然} $-\frac{1}{2}\sum_j \bigl[\log f_\theta(\omega_j) + \frac{I_n(\omega_j)}{f_\theta(\omega_j)}\bigr]$，将 $O(n^3)$ 协方差求逆降为 $O(n\log n)$ FFT 复杂度。
-  \item \textbf{空间统计与 Kriging 最优线性无偏预测}：设空间随机场 $\{Z(s) : s\in D\subseteq\R^d\}$ 具有常均值 $\mu$ 与半变异函数 $\gamma_Z(h) \coloneqq \frac{1}{2}\E[(Z(s+h)-Z(s))^2]$（平稳时满足 $\gamma_Z(h)=k(0)-k(h)$，$k$ 为正定协方差核）。给定观测 $Z = (Z(s_1),\dots,Z(s_n))^T$ 与协方差阵 $K_{ij}=k(s_i,s_j)$、向量 $k_0 = (k(s_0,s_1),\dots,k(s_0,s_n))^T$，在新位置 $s_0$ 处最小化均方预测误差的\textbf{简单 Kriging 预测器}（已知 $\mu$）为 $\widehat{Z}_{\mathrm{SK}}(s_0) = \mu + k_0^T K^{-1}(Z - \mu\mathbf{1})$；当 $\mu$ 未知而施加无偏约束 $\sum_i w_i = 1$ 时即得\textbf{普通 Kriging}（BLUP），其在数学上与卷十·第~10 章高斯过程回归的后验均值精确等价。
+  \item \textbf{空间统计与 Kriging 最优线性无偏预测}：设空间随机场 $\{Z(s) : s\in D\subseteq\R^d\}$ 具有常均值 $\mu$ 与半变异函数 $\gamma_Z(h) \coloneqq \frac{1}{2}\E[(Z(s+h)-Z(s))^2]$（平稳时满足 $\gamma_Z(h)=k(0)-k(h)$，$k$ 为正定协方差核）。给定观测 $Z = (Z(s_1),\dots,Z(s_n))^T$ 与协方差阵 $K_{ij}=k(s_i,s_j)$、向量 $k_0 = (k(s_0,s_1),\dots,k(s_0,s_n))^T$，在新位置 $s_0$ 处最小化均方预测误差的\textbf{简单 Kriging 预测器}（已知 $\mu$）为 $\widehat{Z}_{\mathrm{SK}}(s_0) = \mu + k_0^T K^{-1}(Z - \mu\mathbf{1})$；当 $\mu$ 未知而施加无偏约束 $\sum_i w_i = 1$ 时即得\textbf{普通 Kriging}（BLUP），其在数学上与卷十第~10 章高斯过程回归的后验均值精确等价。
 \end{enumerate}
 \end{proposition}
 
@@ -879,10 +879,10 @@
 \end{table}
 
 % ----------------------------------------------------------------------------
-\section{数值镜像：自然梯度加速、高维 Lasso 标度律与 James--Stein 风险占优}\label{sec:ch18-code-mirror}
+\section{数值实验：自然梯度加速、高维 Lasso 标度律与 James--Stein 风险占优}\label{sec:ch18-code-mirror}
 % ----------------------------------------------------------------------------
 
-本节用纯 Python（NumPy 与 SciPy，固定随机种子）设计三组数值镜像实验：
+本节用纯 Python（NumPy 与 SciPy，固定随机种子）设计三组数值实验：
 \begin{enumerate}
   \item \textbf{高斯族自然梯度 vs 欧氏梯度}：在条件数 $\kappa=100$ 的非对角二维高斯均值族上最小化 $\KL(\mathcal{N}(\mu,\Sigma)\|\mathcal{N}(\mu^*,\Sigma))$，对比欧氏梯度下降与 Fisher--Rao 自然梯度的收敛步数并验证后者在单步 $\tau=1$ 下直接抵达精确解；
   \item \textbf{高维 Lasso 误差标度律与锥条件验证}：用自包含坐标下降法求解 $s=5$ 稀疏高维回归（扫描 $(n,d)$ 从 $(120,200)$ 到 $(480,800)$），验证 $\ell_2$ 误差与 $\sigma\sqrt{\frac{s\log d}{n}}$ 成稳定线性标度且误差严格落入锥 $\|\Delta_{S^c}\|_1 \le 3\|\Delta_S\|_1$；
@@ -997,8 +997,8 @@ n=480 d=800 err=0.1054 err/sc=1.60 cone=0.00
 \begin{masterbox}[多维视角与跨卷贯通：参数几何、分布无关保证与因果推断的汇流]
 本章构建了贯穿经典与当代数理统计的统一理论框架，与前后各卷紧密衔接：
 \begin{enumerate}
-  \item \textbf{凸分析与优化接口}：定理~\ref{thm:ch18-exp-duality} 的对数配分函数与负熵互为卷十·第~11 章意义下的 Legendre 凸共轭，GLM 偏差恰为 Bregman 散度和；命题~\ref{prop:ch18-nat-grad} 则表明，指数族上的自然梯度本质上是卷十·第~12 章镜像下降在信息流形上的黎曼对应。
-  \item \textbf{微分几何与图模型接口}：Fisher--Rao 度规与 Amari--Chentsov $\alpha$-联络直接接入卷五·第~4 章的黎曼联络理论；Pearl 结构因果模型的 DAG 与 $d$-分离承接卷十·第~15 章的贝叶斯网络分解，而空间 Kriging 与卷十·第~10 章高斯过程回归精确重合。
+  \item \textbf{凸分析与优化接口}：定理~\ref{thm:ch18-exp-duality} 的对数配分函数与负熵互为卷十第~11 章意义下的 Legendre 凸共轭，GLM 偏差恰为 Bregman 散度和；命题~\ref{prop:ch18-nat-grad} 则表明，指数族上的自然梯度本质上是卷十第~12 章镜像下降在信息流形上的黎曼对应。
+  \item \textbf{微分几何与图模型接口}：Fisher--Rao 度规与 Amari--Chentsov $\alpha$-联络直接接入卷五第~4 章的黎曼联络理论；Pearl 结构因果模型的 DAG 与 $d$-分离承接卷十第~15 章的贝叶斯网络分解，而空间 Kriging 与卷十第~10 章高斯过程回归精确重合。
   \item \textbf{高维概率与信息极限接口}：定理~\ref{thm:ch18-lasso-bound} 的高斯最大值界与定理~\ref{thm:ch18-robust-evt} 的均值中位数重尾界均直接调用第~4 章集中不等式；而如何证明 $O(\sigma\sqrt{s\log d/n})$、$d\sigma^2/n$ 以及非参数光滑函数类速率是\emph{任何}算法都无法突破的极限，正是下一章（第~6 章）信息论极小极大下界与经验过程理论的主题。
 \end{enumerate}
 \end{masterbox}

@@ -310,15 +310,15 @@ $$
 - **良幂性**：$\mathbf{cHaus}$ 中的单态射为单射连续映射，因源紧靶 Hausdorff 故必为闭嵌入，从而任一对象 $X$ 的子对象与其闭子集族一一对应（构成小集合），故良幂。
 - **单对象余生成集**：由 Urysohn 引理，任意紧 Hausdorff 空间皆正规，连续函数 $X \to [0, 1]$ 分离任意两点，因此单元素集 $\{[0, 1]\}$ 构成余生成集。
 
-由定理 6.11，包含函子 $U$ 必有左伴随反射子 $\beta : \mathbf{Top} \to \mathbf{cHaus}$，即 **Stone–\v{C}ech 紧化**（详见卷三·第 2 章）；而且 SAFT 证明中的极小子对象构造直接给出了显式模型：$\beta X$ 恰为求值映射 $X \to [0, 1]^{\mathbf{Top}(X, [0, 1])}$ 之像在积空间中的闭包。
+由定理 6.11，包含函子 $U$ 必有左伴随反射子 $\beta : \mathbf{Top} \to \mathbf{cHaus}$，即 **Stone–\v{C}ech 紧化**（详见卷三第 2 章）；而且 SAFT 证明中的极小子对象构造直接给出了显式模型：$\beta X$ 恰为求值映射 $X \to [0, 1]^{\mathbf{Top}(X, [0, 1])}$ 之像在积空间中的闭包。
 
-## 6.5 代码与类型镜像：Haskell 的 Adjunction 类型类与单子伏笔
+## 6.5 代码：Haskell 的 Adjunction 类型类与单子伏笔
 
 在 Haskell 中，伴随函子不仅停留在纸面公式，更是标准库 `adjunctions`（`Data.Functor.Adjunction`）里的第一等抽象。
 
 ——
 
-#### 代码与类型镜像：Haskell `Adjunction` 类型类、柯里化伴随与 State 单子预告
+#### Haskell `Adjunction` 类型类、柯里化伴随与 State 单子预告
 
 由于 $\mathbf{Hask}$ 近似于 $\mathbf{Set}$，任何 $\mathbf{Hask}$ 上的右伴随自函子 `u` 都自动可表（由命题 4.4，`u a  = (f () -> a)`）。下面的类型类直接对应于定理 6.1 中 (1) 与 (2) 的互推公式：
 

@@ -10,14 +10,14 @@
   \item \textbf{任意长度、负包裹卷积与多模数重建}：借助 Bluestein 变换处理非 $2$-幂长度，以扭转因子在商环 $\F_p[X]/(X^n+1)$ 内直接完成负包裹卷积，并用混合基 Garner 中国剩余定理突破单素数容量上限。
   \item \textbf{近线性多项式算术引擎}：依托 Newton 倍增求逆将形式逆元、带余除法与子积树多点求值/插值统一压至近线性时间，直接服务于本卷第~1 章生成函数与后续编码、格环乘运算。
 \end{enumerate}
-本章系统建立上述多项式与数论变换算法引擎及其完整证明（素性检验、整数分解与离散对数主体见卷六·第~5 章），并用 Rust 实现零依赖的迭代数论变换、负包裹卷积与 Newton 幂级数求逆。
+本章系统建立上述多项式与数论变换算法引擎及其完整证明（素性检验、整数分解与离散对数主体见卷六第~5 章），并用 Rust 实现零依赖的迭代数论变换、负包裹卷积与 Newton 幂级数求逆。
 \end{intuition}
 
 % ----------------------------------------------------------------------------
 \section{Cooley--Tukey FFT 与有限域原根 NTT}\label{sec:ch17-fft-ntt}
 % ----------------------------------------------------------------------------
 
-离散 Fourier 变换的代数本质并不依赖复数的解析拓扑，而只要求底环 $R$ 中存在本原 $n$ 次单位根且 $n$ 可逆。回忆卷四·第~7 章，有限域 $\F_p$ 的非零元乘法群 $\F_p^\times$ 是阶为 $p-1$ 的循环群，设 $g$ 为其生成元（原根）；只要 $n\mid (p-1)$，元素 $\omega \coloneqq g^{(p-1)/n}$ 的乘法阶恰好等于 $n$。
+离散 Fourier 变换的代数本质并不依赖复数的解析拓扑，而只要求底环 $R$ 中存在本原 $n$ 次单位根且 $n$ 可逆。回忆卷四第~7 章，有限域 $\F_p$ 的非零元乘法群 $\F_p^\times$ 是阶为 $p-1$ 的循环群，设 $g$ 为其生成元（原根）；只要 $n\mid (p-1)$，元素 $\omega \coloneqq g^{(p-1)/n}$ 的乘法阶恰好等于 $n$。
 
 \begin{definition}[本原单位根与数论变换]\label{def:ch17-ntt}\idxtarget{idx:ch17-ntt}
 设 $R$ 为含幺交换环（本章主要取 $\C$ 或素域 $\F_p$），正整数 $n$ 在 $R$ 中可逆（即 $n\cdot 1_R\in R^\times$）。称 $\omega\in R^\times$ 为\term{本原 $n$ 次单位根}（primitive $n$-th root of unity），若满足 $\omega^n = 1$ 且对任意 $1\le d < n$ 均有 $\omega^d - 1\in R^\times$（在域中这等价于 $\omega$ 的乘法阶恰为 $n$）。对向量 $a=(a_0,a_1,\dots,a_{n-1})\in R^n$（对应多项式 $A(X)=\sum_{j=0}^{n-1} a_j X^j$），定义其\term{数论变换}（Number Theoretic Transform, NTT；在 $\C$ 上即离散 Fourier 变换 DFT）$\widehat{a}=\mathrm{NTT}_{n,\omega}(a)\in R^n$ 为
@@ -25,7 +25,7 @@
   \widehat{a}_k \coloneqq A(\omega^k) = \sum_{j=0}^{n-1} a_j \omega^{jk},
   \qquad k = 0, 1, \dots, n-1.
 \end{equation}
-（注：本节按多项式求值惯例取正指数 $\omega^{+jk}$，与卷十·第~6 章复数 FFT 的负指数 $\omega_N^{-kn}$ 互为共轭。）进一步，定义 $a,b\in R^n$ 的\term{循环卷积} $c = a \star_n b\in R^n$ 为商环 $R[X]/(X^n-1)$ 中的乘积系数：
+（注：本节按多项式求值惯例取正指数 $\omega^{+jk}$，与卷十第~6 章复数 FFT 的负指数 $\omega_N^{-kn}$ 互为共轭。）进一步，定义 $a,b\in R^n$ 的\term{循环卷积} $c = a \star_n b\in R^n$ 为商环 $R[X]/(X^n-1)$ 中的乘积系数：
 \[
   c_m \coloneqq \sum_{\substack{0\le i,j<n \\ i+j\equiv m\pmod n}} a_i b_j,
   \qquad m = 0, 1, \dots, n-1.
@@ -207,9 +207,9 @@
 （上述算法直接为第~17 章 Reed--Solomon 码编译与第~18 章 R1CS/QAP 约束多项式插值提供近线性引擎。）
 
 % ----------------------------------------------------------------------------
-\section{算法镜像：Rust 迭代 NTT 与负包裹卷积}\label{sec:ch16-ntt-code-mirror}
+\section{算法实现：Rust 迭代 NTT 与负包裹卷积}\label{sec:ch16-ntt-code-mirror}
 
-本节用零外部依赖 Rust 2021 在模 $P=998\,244\,353$（原根 $g=3$）上实现原地迭代位反转 NTT 与 $n$ 点 $\psi$-扭转负包裹卷积（素性判定与分解算法已迁至卷六·第~5 章）。
+本节用零外部依赖 Rust 2021 在模 $P=998\,244\,353$（原根 $g=3$）上实现原地迭代位反转 NTT 与 $n$ 点 $\psi$-扭转负包裹卷积（素性判定与分解算法已迁至卷六第~5 章）。
 
 \begin{codemirror}[Rust 迭代 NTT 与负包裹卷积]
 \begin{rustcode}
@@ -316,7 +316,7 @@ fn main() {
 
 \begin{masterbox}[多维视角与跨卷贯通：求值、卷积与代数算术引擎]
 \begin{enumerate}
-  \item \textbf{与复分析 FFT 及数论的协同}：本卷取有限域正指数 $\omega^{+jk}$ 服务精确无误差多项式运算与环格密码（第~19 章）；卷十·第~6 章讨论复平面负指数 FFT 与数值谱方法；素性判定（Miller--Rabin / AKS）、整数分解（Pollard-$\rho$ / GNFS）与离散对数已归口至卷六·第~5 章。
+  \item \textbf{与复分析 FFT 及数论的协同}：本卷取有限域正指数 $\omega^{+jk}$ 服务精确无误差多项式运算与环格密码（第~19 章）；卷十第~6 章讨论复平面负指数 FFT 与数值谱方法；素性判定（Miller--Rabin / AKS）、整数分解（Pollard-$\rho$ / GNFS）与离散对数已归口至卷六第~5 章。
   \item \textbf{与编码、零知识证明和形式幂级数的衔接}：定理~\ref{thm:ch16-newton-div} 的 Newton 求逆支撑第~1 章 $\exp/\log$ 形式级数计算；定理~\ref{thm:ch16-multipoint} 的子乘积树多点求值与快速插值直接支撑第~17 章 Reed--Solomon 编解码与第~18 章 QAP 多项式构建。
 \end{enumerate}
 \end{masterbox}

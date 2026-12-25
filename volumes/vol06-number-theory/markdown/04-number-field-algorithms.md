@@ -6,9 +6,9 @@
 > 1. 以 Dedekind 判据与 Pohst–Zassenhaus Round 2 算法构造 $p$-极大序，并借助行 Hermite 标准形（HNF）生成规范三角整基；
 > 2. 利用友矩阵与 Sylvester 结式在有理数域内精确计算范数、迹、判别式（含 Hadamard 上界）及非指数素数上的素理想分解；
 > 3. 证明 Landau–Mignotte 因子系数界，进而以 LLL 格基约化彻底消除 Zassenhaus 因子重组的指数瓶颈，实现 ${\mathbb{Z}}[x]$ 上的确定性多项式时间分解；
-> 4. 以 Python（NumPy / SymPy）代码镜像验证行 HNF、Dedekind 判据、三次域整基扩大与素理想分解。
+> 4. 以 Python（NumPy / SymPy）代码验证行 HNF、Dedekind 判据、三次域整基扩大与素理想分解。
 >
-> 有限域多项式分解与 Hensel 提升本身见卷四·第 17 章。
+> 有限域多项式分解与 Hensel 提升本身见卷四第 17 章。
 
 ## 4.1 整基、$p$-极大性、Dedekind 判据与 Hermite 标准形
 
@@ -44,7 +44,7 @@ ${\mathcal{O}}_K$ 中作为 ${\mathbb{Z}}$-模秩为 $n$ 的子环称为**序**�
 
 **证明.** (1) 因 $I_p$ 是 ${\mathcal{O}}$ 的理想，${\mathcal{O}} \subseteq {\mathcal{O}}'$；因 $p \in I_p$，任意 $x \in {\mathcal{O}}'$ 满足 $px \in I_p \subseteq {\mathcal{O}}$，故 ${\mathcal{O}}' \subseteq p^{-1}{\mathcal{O}}$。又 $I_p$ 是秩为 $n$ 的自由 ${\mathbb{Z}}$-模（因 $p{\mathcal{O}} \subseteq I_p \subseteq {\mathcal{O}}$），每个 $x \in {\mathcal{O}}'$ 通过左乘诱导 ${\mathbb{Z}}$-自同态 $I_p \to I_p$；由 Cayley–Hamilton 定理，$x$ 满足该整数矩阵的首一特征多项式，故 $x \in {\mathcal{O}}_K$。从而 ${\mathcal{O}}'$ 为 ${\mathcal{O}}_K$ 中含 ${\mathcal{O}}$ 的子环，即是一个序。
 
-(2) 若 ${\mathcal{O}}$ 是 $p$-极大的，则 $p \nmid [{\mathcal{O}}_K : {\mathcal{O}}]$；而 ${\mathcal{O}}'/{\mathcal{O}}$ 是 ${\mathcal{O}}_K/{\mathcal{O}}$ 中被 $p$ 零化的子群，其阶必为 $p$ 的幂又整除 $[{\mathcal{O}}_K : {\mathcal{O}}]$，故只能为零，即 ${\mathcal{O}}' = {\mathcal{O}}$。反之设 $p \mid [{\mathcal{O}}_K : {\mathcal{O}}]$，由 Cauchy 定理取 $\beta \in {\mathcal{O}}_K \setminus {\mathcal{O}}$ 使 $p\beta \in {\mathcal{O}}$。注意到 $I_p / p{\mathcal{O}}$ 是有限环 ${\mathcal{O}}/p{\mathcal{O}}$ 的诣零根（由有限个幂零元生成，从而本身幂零），故存在充分大的 $m \ge 1$ 使 $I_p^m \subseteq p{\mathcal{O}}$，于是 $\beta I_p^m \subseteq p\beta{\mathcal{O}} \subseteq {\mathcal{O}}$。取使 $\beta I_p^j \subseteq {\mathcal{O}}$ 的最小整数 $j \ge 1$，由 $\beta \notin {\mathcal{O}}$ 可知 $\beta I_p^{j-1} \not\subseteq {\mathcal{O}}$（约定 $I_p^0 = {\mathcal{O}}$）。选取 $\gamma \in \beta I_p^{j-1} \setminus {\mathcal{O}}$，则 $\gamma I_p \subseteq \beta I_p^j \subseteq {\mathcal{O}}$。另一方面，因 $\gamma \in {\mathcal{O}}_K$，任意 $y \in \gamma I_p \subseteq \gamma{\mathcal{O}}_K \cap {\mathcal{O}}$ 满足 $y^m \in \gamma^m I_p^m \subseteq p{\mathcal{O}}_K \cap {\mathcal{O}}$。由 Lying over 定理（卷四·第 9.2 节），${\mathcal{O}}$ 的每个含 $p$ 的素理想均形如 ${\mathfrak{P}} \cap {\mathcal{O}}$（${\mathfrak{P}} \subset {\mathcal{O}}_K$ 素理想且 $p \in {\mathfrak{P}}$），从而包含 $p{\mathcal{O}}_K \cap {\mathcal{O}}$；因根理想等于所有含 $p$ 素理想之交，故 $p{\mathcal{O}}_K \cap {\mathcal{O}} \subseteq I_p$。于是 $y^m \in I_p$，推得 $y \in I_p$。这说明 $\gamma I_p \subseteq I_p$，即 $\gamma \in {\mathcal{O}}' \setminus {\mathcal{O}}$。
+(2) 若 ${\mathcal{O}}$ 是 $p$-极大的，则 $p \nmid [{\mathcal{O}}_K : {\mathcal{O}}]$；而 ${\mathcal{O}}'/{\mathcal{O}}$ 是 ${\mathcal{O}}_K/{\mathcal{O}}$ 中被 $p$ 零化的子群，其阶必为 $p$ 的幂又整除 $[{\mathcal{O}}_K : {\mathcal{O}}]$，故只能为零，即 ${\mathcal{O}}' = {\mathcal{O}}$。反之设 $p \mid [{\mathcal{O}}_K : {\mathcal{O}}]$，由 Cauchy 定理取 $\beta \in {\mathcal{O}}_K \setminus {\mathcal{O}}$ 使 $p\beta \in {\mathcal{O}}$。注意到 $I_p / p{\mathcal{O}}$ 是有限环 ${\mathcal{O}}/p{\mathcal{O}}$ 的诣零根（由有限个幂零元生成，从而本身幂零），故存在充分大的 $m \ge 1$ 使 $I_p^m \subseteq p{\mathcal{O}}$，于是 $\beta I_p^m \subseteq p\beta{\mathcal{O}} \subseteq {\mathcal{O}}$。取使 $\beta I_p^j \subseteq {\mathcal{O}}$ 的最小整数 $j \ge 1$，由 $\beta \notin {\mathcal{O}}$ 可知 $\beta I_p^{j-1} \not\subseteq {\mathcal{O}}$（约定 $I_p^0 = {\mathcal{O}}$）。选取 $\gamma \in \beta I_p^{j-1} \setminus {\mathcal{O}}$，则 $\gamma I_p \subseteq \beta I_p^j \subseteq {\mathcal{O}}$。另一方面，因 $\gamma \in {\mathcal{O}}_K$，任意 $y \in \gamma I_p \subseteq \gamma{\mathcal{O}}_K \cap {\mathcal{O}}$ 满足 $y^m \in \gamma^m I_p^m \subseteq p{\mathcal{O}}_K \cap {\mathcal{O}}$。由 Lying over 定理（卷四第 9.2 节），${\mathcal{O}}$ 的每个含 $p$ 的素理想均形如 ${\mathfrak{P}} \cap {\mathcal{O}}$（${\mathfrak{P}} \subset {\mathcal{O}}_K$ 素理想且 $p \in {\mathfrak{P}}$），从而包含 $p{\mathcal{O}}_K \cap {\mathcal{O}}$；因根理想等于所有含 $p$ 素理想之交，故 $p{\mathcal{O}}_K \cap {\mathcal{O}} \subseteq I_p$。于是 $y^m \in I_p$，推得 $y \in I_p$。这说明 $\gamma I_p \subseteq I_p$，即 $\gamma \in {\mathcal{O}}' \setminus {\mathcal{O}}$。
 
 (3) 因 ${\mathcal{O}} \subsetneq {\mathcal{O}}' \subseteq p^{-1}{\mathcal{O}}$，商群 ${\mathcal{O}}'/{\mathcal{O}}$ 是非平凡有限 $p$-群，故 $[{\mathcal{O}}' : {\mathcal{O}}] \ge p$。由塔式指数关系 $[{\mathcal{O}}_K : {\mathcal{O}}] = [{\mathcal{O}}_K : {\mathcal{O}}'][{\mathcal{O}}' : {\mathcal{O}}]$ 即得。 $\blacksquare$
 
@@ -83,7 +83,7 @@ $f = x^n + a_1x^{n-1} + \cdots + a_n$ 的**友矩阵**（companion matrix）$C_f
 >
 >   $\operatorname{disc}(f) = (-1)^{n(n-1)/2}\operatorname{Res}(f, f')$。若 $g \equiv g_1 \pmod f$，则 $\operatorname{Res}(f, g) = \operatorname{Res}(f, g_1)$。
 
-**证明.** $m_{g(\alpha)} = g(m_\alpha)$ 的矩阵为 $g(C_f)$。$C_f$ 的特征多项式是 $f$，在 ${\mathbb{C}}$ 上可三角化，对角元为 $\alpha_i$，故 $g(C_f)$ 可三角化，对角元为 $g(\alpha_i)$，于是行列式与迹分别为 $\prod_ig(\alpha_i)$ 与 $\sum_ig(\alpha_i)$；由卷四·第 17.2 节结式引理与 $f$ 首一，$\prod_ig(\alpha_i) = \operatorname{Res}(f, g)$，最后一句随之成立。又 $f'(\alpha_i) = \prod_{j \ne i}(\alpha_i - \alpha_j)$，故
+**证明.** $m_{g(\alpha)} = g(m_\alpha)$ 的矩阵为 $g(C_f)$。$C_f$ 的特征多项式是 $f$，在 ${\mathbb{C}}$ 上可三角化，对角元为 $\alpha_i$，故 $g(C_f)$ 可三角化，对角元为 $g(\alpha_i)$，于是行列式与迹分别为 $\prod_ig(\alpha_i)$ 与 $\sum_ig(\alpha_i)$；由卷四第 17.2 节结式引理与 $f$ 首一，$\prod_ig(\alpha_i) = \operatorname{Res}(f, g)$，最后一句随之成立。又 $f'(\alpha_i) = \prod_{j \ne i}(\alpha_i - \alpha_j)$，故
 
 $$
 \textstyle\operatorname{disc}(f) = \prod_{i<j}(\alpha_i - \alpha_j)^2 = (-1)^{\frac{n(n-1)}{2}}\prod_if'(\alpha_i).
@@ -147,7 +147,7 @@ $$
 对 $k=0,\dots,s$ 取平方和并用 $\sum_{k=0}^s \binom{s}{k}^2 \le \bigl(\sum_{k=0}^s \binom{s}{k}\bigr)^2 = 4^s$，得 $\|g\|_2 \le 2^s M(g) \le 2^s \|f\|_2$（实为更紧的 $\binom{2s}{s}^{1/2}\|f\|_2 \le 2^s\|f\|_2$）。 $\blacksquare$
 
 > [!IMPORTANT] 定理 4.12（${\mathbb{Z}}[x]$ 上的 LLL 多项式时间分解）
-> 设 $f \in {\mathbb{Z}}[x]$ 为 $n$ 次本原无平方多项式（$n \ge 2$），首项系数为 $a_n > 0$，素数 $p \nmid a_n\operatorname{disc}(f)$。设 $\bar h \in {\mathbb{F}}_p[x]$ 为 $\bar f$ 的一个 $d$ 次首一不可约因子（$d < n$），$h_k \in {\mathbb{Z}}[x]$ 是其按卷四·第 17.3 节 Hensel 提升定理提升至模 $p^k$ 的首一因子（$h_k \mid f \pmod{p^k}$），其中 $k$ 取使
+> 设 $f \in {\mathbb{Z}}[x]$ 为 $n$ 次本原无平方多项式（$n \ge 2$），首项系数为 $a_n > 0$，素数 $p \nmid a_n\operatorname{disc}(f)$。设 $\bar h \in {\mathbb{F}}_p[x]$ 为 $\bar f$ 的一个 $d$ 次首一不可约因子（$d < n$），$h_k \in {\mathbb{Z}}[x]$ 是其按卷四第 17.3 节 Hensel 提升定理提升至模 $p^k$ 的首一因子（$h_k \mid f \pmod{p^k}$），其中 $k$ 取使
 >
 > $$
 > p^{kd} > 2^{5n^2/2}\|f\|_2^{2n}
@@ -168,7 +168,7 @@ $$
 
 **证明.** 因 $h_k$ 首一且次数为 $d$，每个 $u \in {\mathbb{Z}}[x]_{\le m}$ 在 ${\mathbb{Z}}[x]$ 中唯一地写为 $u = q h_k + r$（$\deg q \le m - d$，$\deg r < d$），于是 $h_k \mid u \pmod{p^k}$ 当且仅当 $p^k \mid r$，这证明给定集合确为 $L_m$ 的 ${\mathbb{Z}}$-基。
 
-  因 $\bar f$ 无平方因子，$f$ 在 ${\mathbb{Z}}[x]$ 中恰有一个本原不可约因子 $g_0$ 满足 $\bar h \mid \bar g_0$；由 Hensel 提升的唯一性有 $h_k \mid g_0 \pmod{p^k}$。记 $s = \deg g_0 \in [d, n]$，由引理 4.11 得 $\|g_0\|_2 \le 2^s \|f\|_2 \le 2^n \|f\|_2$。我们先证关键断言：对任意非零 $u \in L_m$，若 $\|g_0\|_2^m \|u\|_2^s < p^{kd}$，则必有 $g_0 \mid u$。反设 $g_0 \nmid u$，因 $g_0$ 本原不可约，故 $\gcd(g_0, u) = 1$。记 $m' = \deg u \le m$，由卷四·第 17.2 节结式引理知结式 $\operatorname{Res}(g_0, u) \in {\mathbb{Z}}$ 非零。考虑 Sylvester 线性映射 $\varphi : {\mathbb{Z}}[x]_{<m'} \times {\mathbb{Z}}[x]_{<s} \to {\mathbb{Z}}[x]_{<s+m'}$，$(A, B) \mapsto A g_0 + B u$，其像在 ${\mathbb{Z}}[x]_{<s+m'}$ 中的指数等于 $|\det\varphi| = |\operatorname{Res}(g_0, u)|$。因 $s + m' \ge s \ge d$，自然商映射 $\pi : {\mathbb{Z}}[x]_{<s+m'} \to ({\mathbb{Z}}/p^k{\mathbb{Z}})[x]/(h_k)$ 是满射，且像环的阶为 $p^{kd}$；又因 $h_k$ 模 $p^k$ 同时整除 $g_0$ 与 $u$，故 $\operatorname{im}(\varphi) \subseteq \operatorname{ker}(\pi)$，从而 $p^{kd} \mid |\operatorname{Res}(g_0, u)|$。另一方面，对 Sylvester 矩阵的列应用 Hadamard 不等式给出
+  因 $\bar f$ 无平方因子，$f$ 在 ${\mathbb{Z}}[x]$ 中恰有一个本原不可约因子 $g_0$ 满足 $\bar h \mid \bar g_0$；由 Hensel 提升的唯一性有 $h_k \mid g_0 \pmod{p^k}$。记 $s = \deg g_0 \in [d, n]$，由引理 4.11 得 $\|g_0\|_2 \le 2^s \|f\|_2 \le 2^n \|f\|_2$。我们先证关键断言：对任意非零 $u \in L_m$，若 $\|g_0\|_2^m \|u\|_2^s < p^{kd}$，则必有 $g_0 \mid u$。反设 $g_0 \nmid u$，因 $g_0$ 本原不可约，故 $\gcd(g_0, u) = 1$。记 $m' = \deg u \le m$，由卷四第 17.2 节结式引理知结式 $\operatorname{Res}(g_0, u) \in {\mathbb{Z}}$ 非零。考虑 Sylvester 线性映射 $\varphi : {\mathbb{Z}}[x]_{<m'} \times {\mathbb{Z}}[x]_{<s} \to {\mathbb{Z}}[x]_{<s+m'}$，$(A, B) \mapsto A g_0 + B u$，其像在 ${\mathbb{Z}}[x]_{<s+m'}$ 中的指数等于 $|\det\varphi| = |\operatorname{Res}(g_0, u)|$。因 $s + m' \ge s \ge d$，自然商映射 $\pi : {\mathbb{Z}}[x]_{<s+m'} \to ({\mathbb{Z}}/p^k{\mathbb{Z}})[x]/(h_k)$ 是满射，且像环的阶为 $p^{kd}$；又因 $h_k$ 模 $p^k$ 同时整除 $g_0$ 与 $u$，故 $\operatorname{im}(\varphi) \subseteq \operatorname{ker}(\pi)$，从而 $p^{kd} \mid |\operatorname{Res}(g_0, u)|$。另一方面，对 Sylvester 矩阵的列应用 Hadamard 不等式给出
 
 $$
 p^{kd} \le |\operatorname{Res}(g_0, u)| \le \|g_0\|_2^{m'} \|u\|_2^s \le \|g_0\|_2^m \|u\|_2^s,
@@ -187,7 +187,7 @@ $$
 
   不等式必然成立；由断言推出 $g_0 \mid b_1$。再由 $b_1 \ne 0$ 且 $\deg b_1 \le s = \deg g_0$，知 $b_1$ 是 $g_0$ 的非零整数倍，其本原部分恰为 $\pm g_0$，证得 (1)。最后，由引理 4.8 知 $|\operatorname{disc}(f)| \le n^n\|f\|_2^{2n-2}$，最小素数 $p \nmid a_n\operatorname{disc}(f)$ 满足 $p = O(n\log(n\|f\|_2))$，故在 ${\mathbb{F}}_p[x]$ 上用 Berlekamp 算法分解、Hensel 提升至 $k = O(n^2 + n\log\|f\|_2)$ 以及至多 $n$ 次 LLL 约化的总位运算数均为 $n$ 与 $\log\|f\|_2$ 的确定性多项式。 $\blacksquare$
 
-## 4.4 算法镜像：Python 行 HNF、Dedekind 判据与素理想分解
+## 4.4 算法实现：Python 行 HNF、Dedekind 判据与素理想分解
 
 ### Python / SymPy：行 Hermite 标准形、Dedekind 判据与素理想分解
 
@@ -265,7 +265,7 @@ for p in (2, 3, 5, 31):
 ```
 
 > [!NOTE] 多维视角与跨卷贯通：从有限域分解到代数数论引擎
-> 1. **与卷四计算代数的接口**：本章的友矩阵结式、Hensel 提升与 Berlekamp 拆分直接调用卷四·第 17 章有限域多项式算术，同时把 Sylvester 行列式转化为指数和格重组问题。
+> 1. **与卷四计算代数的接口**：本章的友矩阵结式、Hensel 提升与 Berlekamp 拆分直接调用卷四第 17 章有限域多项式算术，同时把 Sylvester 行列式转化为指数和格重组问题。
 > 2. **与本卷第 1、5、6 章的闭环**：第 1 章提供 Dedekind 整环与 $\sum e_i f_i = n$ 的理论骨架；第 6 章 LLL 格约简驱动本章多项式时间分解；而本章的范数与素理想因子基则反过来支撑第 5 章普通数域筛法（GNFS）的双侧平滑筛选。
 
 ## 本章习题

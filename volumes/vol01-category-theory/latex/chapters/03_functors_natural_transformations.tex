@@ -64,7 +64,7 @@
   由函子律，必有 $\pi_1(r) \circ \pi_1(i) = \pi_1(r \circ i) = \pi_1(\id_{S^1}) = \id_{\pi_1(S^1, x_0)}$。然而由代数拓扑知 $\pi_1(S^1, x_0) \iso \Z$，而可缩圆盘满足 $\pi_1(D^2, x_0) \iso \{0\}$。穿过平凡群 $\{0\}$ 的复合群同态 $\Z \to \{0\} \to \Z$ 必为零同态，不可能等于将生成元 $1$ 映至 $1$ 的恒等同态 $\id_\Z$，矛盾。故 $f$ 必有不动点。
 \end{proof}
 
-（注：上述证明所用的 $\pi_1(S^1) \iso \Z$ 将于卷五·第~9 章补全闭环；Brouwer 不动点定理的光滑、同调与组合等异路证法另见卷五·第~1、3、10 章与卷九·第~9 章。）
+（注：上述证明所用的 $\pi_1(S^1) \iso \Z$ 将于卷五第~9 章补全闭环；Brouwer 不动点定理的光滑、同调与组合等异路证法另见卷五第~1、3、10 章与卷九第~9 章。）
 
 \begin{example}[横跨数学各分支的核心函子群像]\label{ex:ch3-functors-zoo}
   \begin{enumerate}[leftmargin=1.8em]
@@ -96,7 +96,7 @@
 
 \begin{pitfall}[关于函子的三大经典陷阱]
   \begin{enumerate}[leftmargin=1.8em]
-    \item \textbf{函子的像未必是子范畴}：设 $\cat{A}$ 有四个对象与两条孤立箭头 $A \xrightarrow{f} B$ 和 $B' \xrightarrow{g} C$，$\cat{B}$ 为 $X \xrightarrow{p} Y \xrightarrow{q} Z$（含复合 $qp$）。令 $F(A)=X,\; F(B)=F(B')=Y,\; F(C)=Z,\; F(f)=p,\; F(g)=q$。则 $p, q$ 皆在 $F$ 的像中，但它们的复合 $q \circ p$ 却不在像中。
+    \item \textbf{函子的像未必是子范畴}：设 $\cat{A}$ 有四个对象与两条孤立箭头 $A \xrightarrow{f} B$ 和 $B' \xrightarrow{g} C$，$\cat{B}$ 为 $X \xrightarrow{p} Y \xrightarrow{q} Z$（含复合 $qp$）。令 $F(A)=X,\; F(B)=F(B')=Y,\; F(C)=Z,\; F(f)=p,\; F(g)=q$。则 $p, q$ 皆在 $F$ 的像中，但它们的复合 $q \circ p$ 不在像中。
     \item \textbf{忠实/满是“局部”条件，而非全局单/满射}：忠实仅意味着当 $f, g : X \rightrightarrows Y$ \emph{并行}且 $Ff = Fg$ 时必有 $f = g$；不同定义域/余域的两条箭头仍可被忠实函子映至同一条箭头（如把两个孤立点压成一个点的函子）。
     \item \textbf{并非所有自然构造都具函子性}：例如取群的中心 $Z(G)$ 无法扩充为 $\Grp \to \Grp$ 上的函子（见习题 3.1）。
   \end{enumerate}
@@ -162,7 +162,7 @@
   \end{enumerate}
 \end{example}
 
-然而，\textbf{逐对象同构 $\nRightarrow$ 自然同构}：
+然而\textbf{逐对象同构 $\nRightarrow$ 自然同构}：
 
 \begin{proposition}[有限生成阿贝尔群挠分解的非自然性]\label{prop:ch3-unnatural}
   记 $\Ab_{\mathrm{fg}}$ 为有限生成阿贝尔群范畴，$TA$ 为 $A$ 的挠子群（有限阶元素构成的群）。尽管每个对象 $A \in \Ab_{\mathrm{fg}}$ 都满足 $A \iso TA \oplus (A/TA)$，但\textbf{不存在}关于 $A$ 自然的同构 $\phi_A : A \xrightarrow{\sim} TA \oplus (A/TA)$。
@@ -327,7 +327,7 @@
 \end{example}
 
 % ============================================================================
-\section{代码与类型镜像：Functor、Profunctor 与参数多态自然性}\label{sec:ch3-code}
+\section{代码：Functor、Profunctor 与参数多态自然性}\label{sec:ch3-code}
 % ============================================================================
 
 \begin{codemirror}[Functor、Bifunctor、Profunctor 与“免费定理”]
@@ -377,7 +377,7 @@ obvious (Reader g) = Just (g ())
 
   在 TypeScript 中，尽管没有原生高阶类型类，我们仍能清晰表达 \texttt{Maybe}、\texttt{Reader}、逆变谓词 \texttt{Op}、\texttt{Profunctor} 的 \texttt{dimap} 与自然变换 \texttt{safeHead}：
 \begin{tscode}
-// TypeScript 镜像: Maybe/Reader 函子、逆变 Op、Profunctor dimap 与自然变换 safeHead
+// TypeScript 代码: Maybe/Reader 函子、逆变 Op、Profunctor dimap 与自然变换 safeHead
 export type Maybe<A> = { readonly tag: "nothing" } | { readonly tag: "just"; readonly value: A };
 export const nothing: Maybe<never> = { tag: "nothing" };
 export const just = <A>(value: A): Maybe<A> => ({ tag: "just", value });

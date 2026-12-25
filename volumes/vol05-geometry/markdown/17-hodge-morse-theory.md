@@ -159,7 +159,7 @@ $$
 \end{aligned}
 $$ $\blacksquare$
 
-要从有限维线性代数的正交直和过渡到无穷维微分形式空间，核心分析工具是 $\Delta$ 的椭圆性。在任意点 $p\in M$ 的 Riemann 法坐标中，直接展开 $\mathrm{d}\mathrm{d}^*+\mathrm{d}^*\mathrm{d}$ 的二阶主部可得主象征 $\sigma_2(\Delta)(p,\xi) = |\xi|_g^2\,\mathrm{id}_{\Lambda^k T_p^*M}$（当 $\xi\neq 0$ 时为正定数乘），故 $\Delta$ 是二阶自伴椭圆微分算子。调用卷三·第 16 章的椭圆正则性定理与卷三·第 15 章的 Sobolev 紧嵌入定理，便得微分几何与全局分析的基本定理：
+要从有限维线性代数的正交直和过渡到无穷维微分形式空间，核心分析工具是 $\Delta$ 的椭圆性。在任意点 $p\in M$ 的 Riemann 法坐标中，直接展开 $\mathrm{d}\mathrm{d}^*+\mathrm{d}^*\mathrm{d}$ 的二阶主部可得主象征 $\sigma_2(\Delta)(p,\xi) = |\xi|_g^2\,\mathrm{id}_{\Lambda^k T_p^*M}$（当 $\xi\neq 0$ 时为正定数乘），故 $\Delta$ 是二阶自伴椭圆微分算子。调用卷三第 16 章的椭圆正则性定理与卷三第 15 章的 Sobolev 紧嵌入定理，便得微分几何与全局分析的基本定理：
 
 > [!IMPORTANT] 定理 17.6（Hodge 分解定理）
 > 设 $(M,g)$ 为闭定向 $n$ 维 Riemann 流形。对每个 $0\le k\le n$：
@@ -181,7 +181,7 @@ $$ $\blacksquare$
 >
 >   其中 $H\colon \Omega^k(M)\to\mathcal{H}^k(M)$ 是 $L^2$-正交投影；且 $G$ 与 $\mathrm{d},\mathrm{d}^*,\Delta,*$ 均交换。
 
-**证明骨架.** 记 $L^2\Omega^k$ 为 $\Omega^k(M)$ 的 $L^2$ 完备化，$W^{s,2}\Omega^k$ 为 $s$ 阶 Sobolev 空间（见卷三·第 15 章）。分五步完成论证：
+**证明骨架.** 记 $L^2\Omega^k$ 为 $\Omega^k(M)$ 的 $L^2$ 完备化，$W^{s,2}\Omega^k$ 为 $s$ 阶 Sobolev 空间（见卷三第 15 章）。分五步完成论证：
 
 *第一步（先验估计与有限维性）。*因 $\Delta$ 是二阶椭圆算子且 $M$ 紧致，由椭圆先验估计存在常数 $C>0$ 使
 
@@ -266,7 +266,7 @@ $$
 
 ### 17.1.1 黎曼流形的谱几何：Weyl 渐近律、Cheeger–Buser 不等式与等谱流形
 
-定理 17.6 不仅刻画了 $\Delta$ 的零特征空间（调和形式），由椭圆先验估计 (17.4) 与 Rellich–Kondrachov 紧嵌入可知，预解算子 $(\Delta + \mathrm{id})^{-1}\colon L^2\Omega^k(M)\to L^2\Omega^k(M)$ 是紧自伴算子。调用卷三·第 12 章紧自伴算子谱定理，立得闭定向 Riemann 流形 $(M^n,g)$ 上标量 Laplace–Beltrami 算子 $\Delta = \mathrm{d}^*\mathrm{d} = -\operatorname{div}\operatorname{grad}$ 的特征值构成离散非负递增列（计重数）
+定理 17.6 不仅刻画了 $\Delta$ 的零特征空间（调和形式），由椭圆先验估计 (17.4) 与 Rellich–Kondrachov 紧嵌入可知，预解算子 $(\Delta + \mathrm{id})^{-1}\colon L^2\Omega^k(M)\to L^2\Omega^k(M)$ 是紧自伴算子。调用卷三第 12 章紧自伴算子谱定理，立得闭定向 Riemann 流形 $(M^n,g)$ 上标量 Laplace–Beltrami 算子 $\Delta = \mathrm{d}^*\mathrm{d} = -\operatorname{div}\operatorname{grad}$ 的特征值构成离散非负递增列（计重数）
 
 $$
 0 = \lambda_0 < \lambda_1 \le \lambda_2 \le \cdots \le \lambda_j \to +\infty
@@ -378,7 +378,7 @@ $$
 >
 > 则中间商流形 $M_1 \coloneqq M/H_1$ 与 $M_2 \coloneqq M/H_2$ 赋予诱导度规后严格等谱：$\operatorname{Spec}(\Delta_{M_1}) = \operatorname{Spec}(\Delta_{M_2})$（含重数）。若 $H_1, H_2$ 在 $G$ 中不共轭，则对一般底度规 $M_1$ 与 $M_2$ 不等距。
 
-**证明.** 对任意特征值 $\lambda\ge 0$，记 $V_\lambda \coloneqq \ker(\Delta_M - \lambda\,\mathrm{id})\subset C^\infty(M)$。因 $G$ 以等距作用于 $M$，$G$ 与 $\Delta_M$ 交换，使 $V_\lambda$ 成为有限维复 $G$-表示（记其特征标为 $\chi_\lambda$）。又拉回映射将 $M/H_i$ 上的 $\lambda$-特征函数精确等同于 $M$ 上 $H_i$-不变的 $\lambda$-特征函数，即 $\ker(\Delta_{M_i}-\lambda\,\mathrm{id}) \cong V_\lambda^{H_i}$。由有限群表示论中不变子空间维数的特征标平均公式（卷四·第 3 章），
+**证明.** 对任意特征值 $\lambda\ge 0$，记 $V_\lambda \coloneqq \ker(\Delta_M - \lambda\,\mathrm{id})\subset C^\infty(M)$。因 $G$ 以等距作用于 $M$，$G$ 与 $\Delta_M$ 交换，使 $V_\lambda$ 成为有限维复 $G$-表示（记其特征标为 $\chi_\lambda$）。又拉回映射将 $M/H_i$ 上的 $\lambda$-特征函数精确等同于 $M$ 上 $H_i$-不变的 $\lambda$-特征函数，即 $\ker(\Delta_{M_i}-\lambda\,\mathrm{id}) \cong V_\lambda^{H_i}$。由有限群表示论中不变子空间维数的特征标平均公式（卷四第 3 章），
 
 $$
 \dim V_\lambda^{H_i}
@@ -761,7 +761,7 @@ $$
   \dim\bigl(|\partial\xi|\cap S_{n-c}\bigr) \le (k-1) - c + \bar p(c),
 $$
 
-由此保证边缘算子 $\partial$ 保持容许性并定义**相交同调**（intersection homology）$IH^{\bar p}_k(X;{\mathbb{Q}})$。它不仅为满足 $\bar p+\bar q=\bar t$（$\bar t(c)=c-2$）的互补反常度精确恢复了广义 Poincaré 对偶 $IH^{\bar p}_k(X;{\mathbb{Q}})\cong IH^{\bar q}_{n-k}(X;{\mathbb{Q}})$，而且在可构层导出范畴 $D^b_c(X)$（参见卷一·第 17 章与卷四·第 12 章）中，由中反常 $t$-结构切出的阿贝尔子范畴构成**反常层范畴**（perverse sheaves）$\mathrm{Perv}(X)$。$\mathrm{Perv}(X)$ 的全部单对象正是由 $X$ 中任意光滑不可约局部闭子簇 $Z\subseteq X$ 及其上任意不可约局部系统 $\mathcal{L}$ 决定的相交上同调复形 $\mathrm{IC}(\overline{Z},\mathcal{L})$；特别地，当 $X$ 不可约时，常系数中反常度相交上同调对应的 $\mathrm{IC}_X = \mathrm{IC}(X,{\mathbb{Q}})$ 是支撑于全空间的典型单对象。Beilinson–Bernstein–Deligne–Gabber 分解定理进一步将光滑 Kähler 流形的 Hodge 理论与硬 Lefschetz 定理整体推广到了奇异射影簇的 $\mathrm{IC}(\overline{Z},\mathcal{L})$ 上。
+由此保证边缘算子 $\partial$ 保持容许性并定义**相交同调**（intersection homology）$IH^{\bar p}_k(X;{\mathbb{Q}})$。它不仅为满足 $\bar p+\bar q=\bar t$（$\bar t(c)=c-2$）的互补反常度精确恢复了广义 Poincaré 对偶 $IH^{\bar p}_k(X;{\mathbb{Q}})\cong IH^{\bar q}_{n-k}(X;{\mathbb{Q}})$，而且在可构层导出范畴 $D^b_c(X)$（参见卷一第 17 章与卷四第 12 章）中，由中反常 $t$-结构切出的阿贝尔子范畴构成**反常层范畴**（perverse sheaves）$\mathrm{Perv}(X)$。$\mathrm{Perv}(X)$ 的全部单对象正是由 $X$ 中任意光滑不可约局部闭子簇 $Z\subseteq X$ 及其上任意不可约局部系统 $\mathcal{L}$ 决定的相交上同调复形 $\mathrm{IC}(\overline{Z},\mathcal{L})$；特别地，当 $X$ 不可约时，常系数中反常度相交上同调对应的 $\mathrm{IC}_X = \mathrm{IC}(X,{\mathbb{Q}})$ 是支撑于全空间的典型单对象。Beilinson–Bernstein–Deligne–Gabber 分解定理进一步将光滑 Kähler 流形的 Hodge 理论与硬 Lefschetz 定理整体推广到了奇异射影簇的 $\mathrm{IC}(\overline{Z},\mathcal{L})$ 上。
 
 > [!NOTE] 从 Hodge 与 Morse 到 Morse–Smale 复形、Floer 同调与 Witten 形变
 > Hodge 理论与 Morse 理论看似分别来自分析与拓扑两个方向，但在以下两方面密切贯通：
@@ -769,11 +769,11 @@ $$
 > 1. **Morse–Smale 链复形与无穷维推广**：选取度规 $g$ 使任意临界点 $p,q$ 的不稳定流形 $W^u(p)$（$-\operatorname{grad} f$ 离开 $p$ 的流线簇）与稳定流形 $W^s(q)$（流入 $q$ 的流线簇）横截相交（$W^u(p)\pitchfork W^s(q)$，称为 Morse–Smale 条件）。记 $C_k^{\mathrm{Morse}}(f)\coloneqq\bigoplus_{\lambda(p)=k}{\mathbb{Z}}\cdot p$，当 $\lambda(p)-\lambda(q)=1$ 时统计带定向符号的负梯度流线数 $n(p,q)$，定义边缘算子 $\partial p \coloneqq \sum_{\lambda(q)=k-1} n(p,q)\,q$。可证 $\partial^2=0$（来自二维流线模空间的紧化边界），且其同调 $H_*(C_\bullet^{\mathrm{Morse}}(f),\partial)\cong H_*(M;{\mathbb{Z}})$。第 12 章的 $h$-配边定理正是通过抵消相邻指标临界点间的唯一梯度流线得以实现；而第 8 章的辛 Floer 同调，则将此框架推广至自由环路空间上的辛作用量泛函。
 > 2. **Witten 超对称形变**：对参数 $t>0$ 构造共轭外微分 $\mathrm{d}_t \coloneqq e^{-tf}\mathrm{d} e^{tf} = \mathrm{d} + t\,\mathrm{d} f\wedge$ 及其形变 Hodge–Laplacian $\Delta_t = \mathrm{d}_t\mathrm{d}_t^* + \mathrm{d}_t^*\mathrm{d}_t = \Delta + t^2|\mathrm{d} f|^2 + t(\mathcal{L}_{\operatorname{grad} f} + \mathcal{L}_{\operatorname{grad} f}^*)$。其核维数 $\dim\ker\Delta_t|_{\Omega^k} = b_k(M)$ 恒定不变；当 $t\to+\infty$ 时，势能项 $t^2|\mathrm{d} f|^2$ 将低能本征态局部化到 $\operatorname{Crit}(f)$ 附近，每个指标为 $k$ 的临界点恰好给出一个近似零模（量子谐振子基态），高阶量子隧穿（瞬子）矩阵元恰好重现 Morse–Smale 边界算子 $\partial$——Hodge 理论的椭圆分析与 Morse 理论的临界点拓扑由此贯通。
 
-## 17.4 几何镜像：环面与球面 Morse 指标及离散 Hodge 分解
+## 17.4 数值实验：环面与球面 Morse 指标及离散 Hodge 分解
 
 ——
 
-#### 数值与代码镜像：Morse 临界点搜寻、子水平集拓扑变迁与 $S^1$ 离散 Hodge 分解
+#### Morse 临界点搜寻、子水平集拓扑变迁与 $S^1$ 离散 Hodge 分解
 
 为直立（$\alpha=\pi/2$）与倾斜（$\alpha=\pi/3$）嵌入 ${\mathbb{R}}^3$ 的环面 $T^2$（主半径 $R=2.0$，管半径 $r=0.8$）构造高度函数
 

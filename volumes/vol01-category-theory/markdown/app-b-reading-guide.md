@@ -1,6 +1,6 @@
 # 附录 B 原著文献定位索引与“百家之长”溯源表
 
-本书在编纂过程中坚持“以原典为骨、取百家之长、明晰溯源”的准则：全书正文十八章的核心定义、动机比喻、核心证明、经典例题、代码镜像与精选习题，既直接研读并综合自以下**十三部官方开放获取（Open Access）的范畴论经典原著与权威讲义**，亦在第 12–18 章的深度扩写中广泛吸收了丰富范畴、超范畴、算畴、正则与局部可表示范畴、代数效应、纤维化依值类型、模型范畴与高阶范畴领域的奠基文献。本附录给出完整的原典目录、逐章精确溯源定位矩阵，以及面向不同方向的进阶延伸书单，方便读者顺藤摸瓜直探原著。
+本书在编纂过程中坚持“以原典为骨、取百家之长、明晰溯源”的准则：全书正文十八章的核心定义、动机比喻、核心证明、经典例题、代码与精选习题，既直接研读并综合自以下**十三部官方开放获取（Open Access）的范畴论经典原著与权威讲义**，亦在第 12–18 章的深度扩写中广泛吸收了丰富范畴、超范畴、算畴、正则与局部可表示范畴、代数效应、纤维化依值类型、模型范畴与高阶范畴领域的奠基文献。本附录给出完整的原典目录、逐章精确溯源定位矩阵，以及面向不同方向的进阶延伸书单，方便读者顺藤摸瓜直探原著。
 
 ## B.1 本书直接综合的十三部开放获取原典清单
 
@@ -9,7 +9,7 @@
 3. **[Riehl]** Emily Riehl，*Category Theory in Context*，Dover Publications，2016（作者官网官方开放获取 PDF）。——贡献贯穿全书的现代工作数学语境实例、第 1–6 章核心定理、第 7 章 Beck 单子性定理、第 8 章 Kan 扩张大一统（含导出函子即 Kan 扩张），以及尾声（Epilogue §E.2、§E.4、§E.5）中的相干定理、Giraud 定理与 Freyd–Mitchell 嵌入定理。
 4. **[Riehl–Verity]** Emily Riehl & Dominic Verity，*Elements of $\infty$-Category Theory*，Cambridge University Press，2022（作者官方开放获取 PDF）。——贡献第 13 章（附录 A 丰富范畴）、第 17 章（附录 C 抽象同伦论与模型范畴）以及第 18 章（附录 B 2-范畴与配偶演算、第 1 章与第 9 章拟范畴、虚拟装备与 $\infty$-宇宙）。
 5. **[Perrone]** Paolo Perrone，*Notes on Category Theory with examples from basic mathematics*，2019（`arXiv:1912.10642`，后正式出版为 *Starting Category Theory*，World Scientific，2024）。——贡献第 1–6 章大量亲切的基础数学实例（群、偏序、度量、线性代数）以及第 7 章单子作为“空间扩张/形式运算”与余单子作为“附加信息/空间过程”的几何直觉。
-6. **[Milewski]** Bartosz Milewski，*Category Theory for Programmers*，2019（CC BY-SA 4.0 开源版）。——贡献全书 Haskell 函数式编程镜像、代数数据类型、米田融合与 CPS 变换、Kleisli 范畴与状态/列表单子、Store 余单子与透镜（§25.4）、$F$-代数与折叠、端/余端与副函子（Ch. 26）以及幺半范畴与单子（Ch. 22）。
+6. **[Milewski]** Bartosz Milewski，*Category Theory for Programmers*，2019（CC BY-SA 4.0 开源版）。——贡献全书 Haskell 函数式编程实现、代数数据类型、米田融合与 CPS 变换、Kleisli 范畴与状态/列表单子、Store 余单子与透镜（§25.4）、$F$-代数与折叠、端/余端与副函子（Ch. 26）以及幺半范畴与单子（Ch. 22）。
 7. **[Fong–Spivak]** Brendan Fong & David I. Spivak，*Seven Sketches in Compositionality: An Invitation to Applied Category Theory*，Cambridge University Press，2019（`arXiv:1803.05316`）。——贡献第 11 章的层粘合、Heyting 真值与行为类型 Topos，第 12–13 章的对称幺半预序与 Lawvere 度量空间（§2.3），以及第 15 章的信号流图 PROP（Ch. 5）与 Frobenius 蜘蛛/超图范畴（Ch. 6）。
 8. **[Barr–Wells CTCS]** Michael Barr & Charles Wells，*Category Theory for Computing Science*，Reprints in Theory and Applications of Categories（TAC Reprint），No. 22，2012。——贡献第 9 章演绎系统范畴化、笛卡尔闭范畴（§6.1–6.2）、简单类型 $\lambda$-演算与 Lambek 等价（§6.3–6.5）及 $\omega$-CPO 不动点理论（§6.6）。
 9. **[Barr–Wells TTT]** Michael Barr & Charles Wells，*Toposes, Triples and Theories*，TAC Reprint，No. 12，2005。——贡献第 7 章单子（三元组）理论及第 11 章幂对象定义、预层 Topos 与层 Topos 严格证明（§2.1–2.2）、$\Omega$ 上 Heyting 代数结构定理（§5.6）以及 Lawvere–Tierney 拓扑与 Grothendieck 筛拓扑（§6.1、§6.7）。

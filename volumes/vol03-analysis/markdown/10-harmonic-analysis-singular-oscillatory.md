@@ -341,7 +341,7 @@ $$
 
 ### 10.3.2 Besov 空间、Triebel–Lizorkin 空间与 Bony 仿积分解
 
-为对标第 15 章 Sobolev 空间并处理第 17 章非线性 PDE 及卷七·第 3 章奇异随机微分方程中的函数乘积，我们引入非齐次 Littlewood–Paley 块算子：令低频投影 $\Delta_0 f \coloneqq \mathcal{F}^{-1}(\varphi\widehat{f})$（频域支集 $\{|\xi| \le 2\}$），对 $j \ge 1$ 令 $\Delta_j f \coloneqq P_j f = \mathcal{F}^{-1}(\psi_j \widehat{f})$（频域支集 $\{2^{j-1} \le |\xi| \le 2^{j+1}\}$），其中 $\varphi(\xi) + \sum_{j=1}^\infty \psi_j(\xi) \equiv 1$ 给出全空间分解 $f = \sum_{j=0}^\infty \Delta_j f$（在 $\mathcal{S}'(\mathbb{R}^n)$ 中）；同时记低频部分和 $S_m f \coloneqq \sum_{j=0}^{m-1} \Delta_j f$（$m \ge 1$，频域支集 $\{|\xi| \le 2^m\}$）。
+为对标第 15 章 Sobolev 空间并处理第 17 章非线性 PDE 及卷七第 3 章奇异随机微分方程中的函数乘积，我们引入非齐次 Littlewood–Paley 块算子：令低频投影 $\Delta_0 f \coloneqq \mathcal{F}^{-1}(\varphi\widehat{f})$（频域支集 $\{|\xi| \le 2\}$），对 $j \ge 1$ 令 $\Delta_j f \coloneqq P_j f = \mathcal{F}^{-1}(\psi_j \widehat{f})$（频域支集 $\{2^{j-1} \le |\xi| \le 2^{j+1}\}$），其中 $\varphi(\xi) + \sum_{j=1}^\infty \psi_j(\xi) \equiv 1$ 给出全空间分解 $f = \sum_{j=0}^\infty \Delta_j f$（在 $\mathcal{S}'(\mathbb{R}^n)$ 中）；同时记低频部分和 $S_m f \coloneqq \sum_{j=0}^{m-1} \Delta_j f$（$m \ge 1$，频域支集 $\{|\xi| \le 2^m\}$）。
 
 > [!NOTE] 定义 10.11（Besov 空间 $B^s_{p,q}$ 与 Triebel–Lizorkin 空间 $F^s_{p,q}$）
 > 设正则度指标 $s \in \mathbb{R}$，$1 \le p, q \le \infty$。对缓增分布 $f \in \mathcal{S}'(\mathbb{R}^n)$，按“先空间 $L^p$、后频率 $\ell^q$”与“先频率 $\ell^q$、后空间 $L^p$”两种次序分别定义 **Besov 空间**（Besov space）与 **Triebel–Lizorkin 空间**（Triebel–Lizorkin space，要求 $p < \infty$）：
@@ -396,7 +396,7 @@ $$
 **证明核心机制.** (1) 由卷积频率支集加法，$(S_{k-2} f)(\Delta_k g)$ 的 Fourier 支集位于 $\{|\xi| \le 2^{k-2}\} + \{2^{k-1} \le |\eta| \le 2^{k+1}\} \subseteq \{2^{k-2} \le |\zeta| \le \frac{9}{4}\cdot 2^k\}$，故对每个固定的 $\ell$，$\Delta_\ell(T_f g)$ 至多与有限个相邻指标 $|k - \ell| \le 3$ 相互作用。利用 Hölder 不等式与 $\|S_{k-2} f\|_{L^\infty} \lesssim \|f\|_{L^\infty}$（当 $s_1 < 0$ 时，由 $2^{k s_1}\|S_{k-2} f\|_{L^{p_1}} \le \sum_{j < k-2} 2^{(k-j)s_1}\bigl(2^{j s_1}\|\Delta_j f\|_{L^{p_1}}\bigr)$ 对 $k$ 施用离散 Young 卷积得 $\ell^{q_1}$ 界，再与 $\Delta_k g$ 的 $\ell^{q_2}$ 界作 Hölder 配对）即得仿积界。
   (2) 对共振项，$\Delta_\ell(R(f, g))$ 仅接收满足 $2^{\min(j,k)} \gtrsim 2^\ell$ 的高频对贡献。于是 $2^{\ell(s_1+s_2)}\|\Delta_\ell R(f,g)\|_{L^p} \lesssim \sum_{k \ge \ell - 4} 2^{(\ell - k)(s_1 + s_2)} \bigl(2^{k s_1}\|\Delta_k f\|_{L^{p_1}}\bigr)\bigl(2^{k s_2}\|\widetilde{\Delta}_k g\|_{L^{p_2}}\bigr)$；当 $s_1 + s_2 > 0$ 时，离散卷积核 $2^{-m(s_1+s_2)}\mathbf{1}_{m \ge -4} \in \ell^1$，应用 Young 离散卷积不等式即证估计。当 $s_1 + s_2 = 0$ 且 $\frac{1}{q_1} + \frac{1}{q_2} \ge 1$ 时，由 Hölder 不等式与 $\ell^{q}$ 嵌套得 $\sum_{|j-k|\le 2} \|\Delta_j f\,\Delta_k g\|_{L^p} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}}\|g\|_{B^{s_2}_{p_2, q_2}}$，故级数在 $L^p \hookrightarrow B^0_{p, \infty}$ 中绝对收敛。反之，若 $s_1 + s_2 < 0$，取频域支集靠近原点的非零实函数 $\chi \in \mathcal{S}(\mathbb{R}^n)$，令 $f = \sum_{k\ge 4} 2^{-k s_1} k^{-2} e^{2\pi i 2^k e_1\cdot x}\chi(x)$ 与 $g = \sum_{k\ge 4} 2^{-k s_2} k^{-2} e^{-2\pi i 2^k e_1\cdot x}\chi(x)$，则 $f \in B^{s_1}_{p_1, q_1}$、$g \in B^{s_2}_{p_2, q_2}$，但对角共振和 $\sum_{k\ge 4} 2^{-k(s_1+s_2)} k^{-4}\chi(x)^2$ 在分布意义下发散至 $+\infty$，证实 $s_1 + s_2 > 0$ 为尖锐阈值。 $\blacksquare$
 
-Bony 分解在现代非线性分析中具有两项标志性推论：(1) 对 $s > 0$，合并三项立得第 17 章非线性 PDE 常用的**温和乘积估计（Moser 估计）** $\|fg\|_{H^s} \lesssim \|f\|_{L^\infty}\|g\|_{H^s} + \|g\|_{L^\infty}\|f\|_{H^s}$（从而 $H^s(\mathbb{R}^n)$ 在 $s > n/2$ 时构成 Banach 代数）；(2) 当 $s_1 + s_2 \le 0$ 时，仿积 $T_f g$ 与 $T_g f$ 仍无障碍良定义，全部奇异性仅集中于共振项 $R(f, g)$——例如对正则度为 $\alpha$ 的随机路径与 $\alpha - 1$ 阶导数的乘积，条件 $s_1 + s_2 = 2\alpha - 1 > 0 \iff \alpha > \frac{1}{2}$ 正是卷七·第 3 章 Young 积分与粗糙路径理论的精确临界阈值。
+Bony 分解在现代非线性分析中具有两项标志性推论：(1) 对 $s > 0$，合并三项立得第 17 章非线性 PDE 常用的**温和乘积估计（Moser 估计）** $\|fg\|_{H^s} \lesssim \|f\|_{L^\infty}\|g\|_{H^s} + \|g\|_{L^\infty}\|f\|_{H^s}$（从而 $H^s(\mathbb{R}^n)$ 在 $s > n/2$ 时构成 Banach 代数）；(2) 当 $s_1 + s_2 \le 0$ 时，仿积 $T_f g$ 与 $T_g f$ 仍无障碍良定义，全部奇异性仅集中于共振项 $R(f, g)$——例如对正则度为 $\alpha$ 的随机路径与 $\alpha - 1$ 阶导数的乘积，条件 $s_1 + s_2 = 2\alpha - 1 > 0 \iff \alpha > \frac{1}{2}$ 正是卷七第 3 章 Young 积分与粗糙路径理论的精确临界阈值。
 
 ### 10.3.3 端点空间 $H^1(\mathbb{R}^n)$ 与 $\mathrm{BMO}(\mathbb{R}^n)$ 及其 Fefferman 对偶
 
@@ -565,11 +565,11 @@ $$
 > **注 10.20（与第 17 章色散 PDE 及第 18 章微局部分析的联系）**：
   自由 Schrödinger 方程 $i\partial_t u + \Delta u = 0$ 的解由卷积核 $K_t(x) = \int_{\mathbb{R}^n} e^{2\pi i x\cdot\xi - 4\pi^2 i t|\xi|^2}\,\mathrm{d}\xi$ 给出。相位对 $\xi$ 的 Hessian 恰为 $-8\pi^2 t I_n$，由稳相/Fresnel 公式立即读出关键的**色散衰减估计** $\|e^{it\Delta}f\|_{L^\infty(\mathbb{R}^n)} \le (4\pi|t|)^{-n/2}\|f\|_{L^1(\mathbb{R}^n)}$——它将与第 6 章插值结合，在第 17 章导出 Strichartz 估计；同时，稳相展开也是第 18 章拟微分算子复合符号渐近展开的计算核心。
 
-## 10.4 数值镜像：Hilbert 变换、Littlewood–Paley 频带拆解与稳相衰减
+## 10.4 数值实验：Hilbert 变换、Littlewood–Paley 频带拆解与稳相衰减
 
 ——
 
-#### 数值与代码镜像：Python / NumPy / SciPy：Hilbert 主值、二进频带重构与稳相标度律
+#### Python / NumPy / SciPy：Hilbert 主值、二进频带重构与稳相标度律
 
 下方脚本依次完成三项调和分析数值实验：(1) 在零均值测试函数 $f(x) = \frac{1-x^2}{(1+x^2)^2} \in H^1(\mathbb{R})$ 上对比 FFT 乘子法 $\widehat{Hf}(\xi) = -i\operatorname{sgn}(\xi)\widehat{f}(\xi)$ 与交错半网格离散主值卷积 $y_j = x_j + \frac{1}{2}\Delta x$（利用反对称网格自动抵消 $1/(x-y)$ 奇点），验证精确解 $Hf(x) = \frac{2x}{(1+x^2)^2}$、$L^2$ 等距与 $H^2 f = -f$；(2) 用 $C^\infty$ 过渡函数构造一维 Littlewood–Paley 单位分解 $\sum_j \psi_j = 1$，验证机器精度级重构及平方函数比值 $\|Sf\|_{L^p}/\|f\|_{L^p}$ 在 $p \in \{1.5, 2.0, 4.0\}$ 下的稳定性；(3) 用高精度数值积分测量振荡积分 $I(\lambda) = \int_{-1}^1 e^{i\lambda x^2} e^{-x^2}\,\mathrm{d} x$，检验 $\lambda^{1/2}|I(\lambda)| \to \sqrt{\pi}$、相位 $\arg I(\lambda) \to \pi/4$ 与对数斜率 $-0.5$。
 
