@@ -283,7 +283,7 @@ $$
 $$
 \int_{\beta x_k}^{x_k} \frac{g(t) - t}{t^2}\,\mathrm{d} t
   \le \int_{\beta x_k}^{x_k} \left(\frac{\beta x_k}{t^2} - \frac{1}{t}\right)\mathrm{d} t
-  = \beta - 1 - \ln\beta = -\phi(\beta) < 0
+  = 1 - \beta + \ln\beta = -\phi(\beta) < 0
 $$
 
 （因 $u \in (0,1)$ 时 $\phi'(u) = 1 - 1/u < 0$，故 $\phi(\beta) > \phi(1) = 0$），同样与左端趋于 $0$ 矛盾。合并上下极限得 $\lim_{x\to\infty} g(x)/x = 1$。
@@ -303,7 +303,7 @@ $$
 
 除以 $x$ 即得 $\frac{1}{x}\sum_{n\le x}\omega(n) = \ln\ln x + O(1)$。
 
-**二阶矩与方差（Tur\'an 论证）**：展开 $\omega(n)^2 = \sum_{p\mid n} 1 + \sum_{\substack{p,q\mid n \\ p\neq q}} 1$，同样交换求和次序：
+**二阶矩与方差（Turán 论证）**：展开 $\omega(n)^2 = \sum_{p\mid n} 1 + \sum_{\substack{p,q\mid n \\ p\neq q}} 1$，同样交换求和次序：
 
 $$
 \sum_{n\le x}\omega(n)^2
@@ -363,7 +363,7 @@ $$
   \vartheta(x; 4, 3) = \frac{\vartheta_{\chi_0}(x) - \vartheta_{\chi_{-4}}(x)}{2}.
 $$
 
-由 Newman 定理知 $\vartheta_{\chi_0}(x)\sim x$ 且 $\vartheta_{\chi_{-4}}(x) = o(x)$，故 $\pi(x;4,1) \sim \pi(x;4,3) \sim \frac{x}{2\ln x}$。对 $q=3$（特征群 $\{\chi_0, \chi_{-3}\}$，$\varphi(3)=2$）完全同理，得 $\pi(x;3,1)\sim\pi(x;3,2)\sim\frac{x}{2\ln x}$。
+由定理 2.5(1) 知 $\int_1^\infty \frac{\vartheta_{\chi_0}(x) - x}{x^2}\,\mathrm{d} x$ 与 $\int_1^\infty \frac{\vartheta_{\chi_{-4}}(x)}{x^2}\,\mathrm{d} x$ 均收敛，线性组合得 $\int_1^\infty \frac{\vartheta(x; 4, a) - x/2}{x^2}\,\mathrm{d} x$（$a \in \{1, 3\}$）收敛；结合 $\vartheta(x; 4, a)$ 单调非降即证 $\vartheta(x; 4, a) \sim x/2$，从而 $\pi(x;4,1) \sim \pi(x;4,3) \sim \frac{x}{2\ln x}$。对 $q=3$（特征群 $\{\chi_0, \chi_{-3}\}$，$\varphi(3)=2$）完全同理，得 $\pi(x;3,1)\sim\pi(x;3,2)\sim\frac{x}{2\ln x}$。
 
 ### 2.6
 
@@ -1089,7 +1089,7 @@ $$
 
   故 $b_M$ 严格递增。又 $b_4 = 4\binom{8}{4}/256 = 280/256 > 1$，从而一切 $M \ge 4$ 均满足 $P_{2M} \ge M\binom{2M}{M} > 2^{2M}$。
 
-最后核验引理 5.7：对 $N \ge 3$（$\ell = \lceil\log_2 N\rceil \ge 2$），置 $B \coloneqq \lfloor 4\ell^2\rfloor$ 与 $L \coloneqq \lceil 9\ell^5\rceil \ge 288 \ge 7$。由于 $\sum_{j=1}^B j = \frac{1}{2}B(B+1) \le 8\ell^4 + 2\ell^2$，乘积 $Q = N\prod_{j=1}^B (N^j - 1)$ 严格小于 $N^{8\ell^4 + 2\ell^2 + 1} \le 2^{8\ell^5 + 2\ell^3 + \ell}$；因 $\ell \ge 2$ 时 $2\ell^3 + \ell < \ell^5$（核验：$\ell = 2$ 时 $18 < 32$），故 $Q < 2^{9\ell^5} \le 2^L \le P_L$，与 $P_L \mid Q$ 产生矛盾。
+最后核验引理 5.7：对 $N \ge 3$（$\ell = \lceil\log_2 N\rceil \ge 2$），置 $B \coloneqq 4\ell^2$ 与 $L \coloneqq 9\ell^5 \ge 288 \ge 7$。由于 $\sum_{j=1}^B j = 8\ell^4 + 2\ell^2$ 且 $\lfloor\log_2(9\ell^5)\rfloor \le 5\ell - 2$，乘积 $Q = N^{\lfloor\log_2 L\rfloor}\prod_{j=1}^B (N^j - 1)$ 严格小于 $N^{8\ell^4 + 2\ell^2 + 5\ell - 2} \le 2^{8\ell^5 + 2\ell^3 + 5\ell^2 - 2\ell}$；因 $\ell \ge 2$ 时 $2\ell^3 + 5\ell^2 - 2\ell \le \ell^5$（$\ell = 2$ 时恰取等号 $32 = 2^5$），故 $Q < 2^{9\ell^5} = 2^L \le P_L$，与 $P_L \mid Q$ 产生矛盾。
 
 ## 第 6 章\quad欧氏格、Minkowski 定理与 LLL 约简
 
@@ -1264,9 +1264,9 @@ Babai recovery: raw=4/100, LLL=100/100
 3. 交换得 $b_1=(3,2)$（$13$）、$b_2=(7,5)$（$74$）：$\langle b_1,b_2\rangle = 31$，$\mu = \lfloor 31/13\rceil = 2$，更新 $b_2 \gets (1, 1)$（范数平方 $2$）。
 4. 交换得 $b_1=(1,1)$（$2$）、$b_2=(3,2)$（$13$）：$\langle b_1,b_2\rangle = 5$，$\mu = \lfloor 5/2\rceil = 2$（此处 $2.5$ 按最近偶整数或 $3$ 均可：若取 $2$ 得 $(1,0)$，若取 $3$ 得 $(0,-1)$，均一步直达正交基。），取 $\mu=2$ 更新 $b_2 \gets (1, 0)$（范数平方 $1$）。
 5. 交换得 $b_1=(1,0)$（$1$）、$b_2=(1,1)$（$2$）：$\langle b_1,b_2\rangle = 1$，$\mu = \lfloor 1/1\rceil = 1$，更新 $b_2 \gets (0, 1)$（范数平方 $1$）。
-6. 此时 $\|b_1\|_2 = \|b_2\|_2 = 1$ 且 $\langle b_1, b_2\rangle = 0$，得 $\mu = 0$，算法终止，输出标准正交基 $u = (1, 0)^\top,\ v = (0, 1)^\top$。
+6. 此时 $\|b_1\|_2 = \|b_2\|_2 = 1$ 且 $|\langle b_1, b_2\rangle| = 0 \le \frac{1}{2}\|b_1\|_2^2$，算法终止，输出标准正交基 $u = (1, 0)^\top,\ v = (0, 1)^\top$。
 
-验证：$\|u\|_2 = 1 = \lambda_1({\mathbb{Z}}^2)$，$\|v\|_2 = 1 = \lambda_2({\mathbb{Z}}^2)$，夹角 $\theta = \pi/2 \in [\pi/3, 2\pi/3]$，且 $|\langle u, v\rangle| = 0 \le \frac{1}{2}\|u\|_2^2$。注意到每一步的 $b_1, b_2$ 恰对应 $\sqrt{2}$ 的连分数渐近分数序列（$1/1, 3/2, 7/5, 17/12, 24/17$）反演，揭示了二维 Gauss 约简与 Euclid 算法的同构性。
+验证：$\|u\|_2 = 1 = \lambda_1({\mathbb{Z}}^2)$，$\|v\|_2 = 1 = \lambda_2({\mathbb{Z}}^2)$，夹角 $\theta = \pi/2 \in [\pi/3, 2\pi/3]$，且 $|\langle u, v\rangle| = 0 \le \frac{1}{2}\|u\|_2^2$。注意到每一步的 $b_1, b_2$ 恰对应有理数 $24/17 = [1; 2, 2, 2, 1]$（逼近 $\sqrt{2}$）的连分数渐近分数序列（$1/1, 3/2, 7/5, 17/12, 24/17$）反演，揭示了二维 Gauss 约简与 Euclid 算法的同构性。
 
 ## 第 7 章\quadMinkowski 第二定理、逐次极小、Siegel 引理与球填充界
 
@@ -1611,7 +1611,7 @@ for m in (1, 2, 3):
 
 ### 9.1
 
-设 $\alpha = [a_0; a_1, \dots]$ 的渐近分数为 $p_k/q_k$（分母 $1 = q_0 \le q_1 < q_2 < \cdots$）。若 $\alpha$ 为有理数，只需考虑 $q \le q_N$（末端渐近分数即为 $\alpha$ 本身）；不失一般性设 $p/q \neq \alpha$。假设 $p/q$ 不是任何渐近分数，按 $q$ 的大小选取唯一指标 $k \ge 0$ 使 $q_k \le q < q_{k+1}$。
+设 $\alpha = [a_0; a_1, \dots]$ 的渐近分数为 $p_k/q_k$（分母 $1 = q_0 \le q_1 < q_2 < \cdots$）。若 $\alpha = p_N/q_N \in {\mathbb{Q}}$ 且 $p/q \neq \alpha$，由 $|\alpha - p/q| \ge \frac{1}{qq_N}$ 与 $|\alpha - p/q| < \frac{1}{2q^2}$ 知必有 $q < q_N$。不失一般性设 $p/q \neq \alpha$ 且非任何渐近分数，按 $q$ 的大小选取唯一指标 $k \ge 0$ 使 $q_k \le q < q_{k+1}$。
 
 先验证下界：因 $p/q \neq p_k/q_k$ 且二者为整分数，分子 $|p q_k - p_k q| \ge 1$，故
 
@@ -1619,20 +1619,14 @@ $$
 \left|\frac{p}{q} - \frac{p_k}{q_k}\right| \ge \frac{1}{q q_k}.
 $$
 
-又因为 $\alpha$ 严格介于 $p_k/q_k$ 与 $p_{k+1}/q_{k+1}$ 之间，结合连分数行列式 (9.1) 有
-
-$$
-\left|\alpha - \frac{p_k}{q_k}\right| < \left|\frac{p_{k+1}}{q_{k+1}} - \frac{p_k}{q_k}\right| = \frac{1}{q_k q_{k+1}}.
-$$
-
 现利用 $p/q$ 更靠近 $\alpha$ 的反证法（标准简化：检查 $|q\alpha - p|$ 与 $|q_k\alpha - p_k|$ 的极小性）：因 $q < q_{k+1}$，我们断言必有 $|q\alpha - p| \ge |q_k\alpha - p_k|$。事实上，行列式 $p_{k+1}q_k - p_k q_{k+1} = (-1)^k$ 表明 $(p_k, q_k)$ 与 $(p_{k+1}, q_{k+1})$ 构成 ${\mathbb{Z}}^2$ 的一组基，故唯一存在整数 $u, v$ 使 $p = u p_k + v p_{k+1}$、$q = u q_k + v q_{k+1}$。
 
 - 若 $v = 0$，则 $p = up_k, q = uq_k$，由 $\gcd(p,q)=1$ 得 $u = \pm 1$，故 $p/q = p_k/q_k$，矛盾。
 - 若 $u = 0$，则 $q = |v| q_{k+1} \ge q_{k+1}$，与 $q < q_{k+1}$ 矛盾。
-- 故 $u \neq 0$ 且 $v \neq 0$。因 $0 < q = uq_k + vq_{k+1} < q_{k+1}$，必有 $u, v$ **异号**。另一方面，由连分数交替性，$r_k \coloneqq q_k\alpha - p_k$ 与 $r_{k+1} \coloneqq q_{k+1}\alpha - p_{k+1}$ 亦异号。故 $ur_k$ 与 $vr_{k+1}$ **同号**，从而
+- 故 $u \neq 0$ 且 $v \neq 0$。因 $0 < q = uq_k + vq_{k+1} < q_{k+1}$，必有 $u, v$ **异号**。另一方面，由连分数交替性，$r_k \coloneqq q_k\alpha - p_k$ 与 $r_{k+1} \coloneqq q_{k+1}\alpha - p_{k+1}$ 满足 $r_k r_{k+1} \le 0$（当 $\alpha \in {\mathbb{Q}}$ 且 $k = N-1$ 时 $r_{k+1} = 0$）。故 $(ur_k)(vr_{k+1}) \ge 0$，从而
 
 $$
-|q\alpha - p| = |u r_k + v r_{k+1}| = |u|\,|r_k| + |v|\,|r_{k+1}| > |r_k| = |q_k\alpha - p_k|.
+|q\alpha - p| = |u r_k + v r_{k+1}| = |u|\,|r_k| + |v|\,|r_{k+1}| \ge |r_k| = |q_k\alpha - p_k|.
 $$
 
 联立三角不等式立得：
@@ -1727,13 +1721,13 @@ $$
 \prod_{j=1}^d (1 + e^{\alpha_j}) = 0.
 $$
 
-将其展开为指数之和：每个非空子集 $S \subseteq [d]$ 对应指数和 $\beta_S \coloneqq \sum_{j\in S} \alpha_j$。剔除其中所有恰好为零的指数 $\beta_S = 0$（它们与空集项 $1$ 合并为一个正整数 $c_0 \ge 1$，因空集贡献 $1 > 0$ 而任何零和项同样贡献 $+1 > 0$），其余非零互异指数记为 $\beta_1, \dots, \beta_m$，得到
+将其展开为指数之和：每个非空子集 $S \subseteq [d]$ 对应指数和 $\beta_S \coloneqq \sum_{j\in S} \alpha_j$。剔除其中所有恰好为零的指数 $\beta_S = 0$（它们与空集项 $1$ 合并为一个正整数 $c_0 \ge 1$，因空集贡献 $1 > 0$ 而任何零和项同样贡献 $+1 > 0$），其余全部非零指数（按重数计）记为 $\beta_1, \dots, \beta_m$，得到
 
 $$
 c_0 + \sum_{k=1}^m e^{\beta_k} = 0 \qquad (c_0 \in {\mathbb{Z}}_{>0},\ \beta_k \in {\overline{\mathbb{Q}}}^\times),
 $$
 
-且关键对称性是集合 $\{\beta_1, \dots, \beta_m\}$ 对 $\operatorname{Gal}({\overline{\mathbb{Q}}}/{\mathbb{Q}})$ 完全封闭（故其任意对称多项式均属 ${\mathbb{Q}}$）。
+且关键对称性是多重集 $\{\beta_1, \dots, \beta_m\}$ 对 $\operatorname{Gal}({\overline{\mathbb{Q}}}/{\mathbb{Q}})$ 完全封闭（故其任意对称多项式均属 ${\mathbb{Q}}$）。
 
 选取共同正整数分母 $a \in {\mathbb{Z}}_{>0}$ 使全部 $a\alpha_j$（从而全部 $a\beta_k$）均为代数整数；特别地，置 $h(x) \coloneqq a^m \prod_{k=1}^m (x - \beta_k) \in {\mathbb{Z}}[x]$，记常数项系数 $b \coloneqq a^m \prod_{k=1}^m (-\beta_k) \in {\mathbb{Z}}\setminus\{0\}$。对充分大的素数 $p$，构造辅助多项式
 
@@ -1748,7 +1742,7 @@ $$
   = \underbrace{\sum_{k=1}^m e^{\beta_k}\int_0^{\beta_k} e^{-t} f(t)\,\mathrm{d} t}_{\eqqcolon\, J}.
 $$
 
-*整数性与非零性*：因 $h(x) = \prod_{k=1}^m (ax - a\beta_k)$ 中各 $a\beta_k$ 为代数整数，置 $q_k(x) \coloneqq h(x)/(x-\beta_k) = a\prod_{j\neq k}(ax - a\beta_j)$，其任意 $r$ 阶导数在 $\beta_k$ 处含因子 $a^{r+1}$。按 Leibniz 法则展开 $f^{(p+t)}(\beta_k) = p\cdot \frac{(p+t)!}{p!}\bigl(x^{p-1} q_k(x)^p\bigr)^{(t)}\big|_{x=\beta_k}$，因子 $a^p$ 恰好吸收 $x^{p-1}$ 在 $\beta_k$ 处的全部 $a^{-(p-1)}$ 分母并余留正幂 $a^{t+1}$，故 $F(\beta_k) \in p{\mathbb{Z}}[a\beta_k]$。由 $\{\beta_k\}$ 的 Galois 对称性，$\sum_{k=1}^m F(\beta_k)$ 为有理数且属代数整数，因而必是 $p$ 的整数倍。而在 $x = 0$ 处，对 $j \ge p$ 同样有 $p \mid f^{(j)}(0)$，对 $j < p-1$ 为零，仅余 $j = p - 1$ 项 $f^{(p-1)}(0) = h(0)^p = b^p$。故
+*整数性与非零性*：因 $h(x) = \prod_{k=1}^m (ax - a\beta_k)$ 中各 $a\beta_k$ 为代数整数，置 $q_k(x) \coloneqq h(x)/(x-\beta_k) = a\prod_{j\neq k}(ax - a\beta_j)$，其任意 $r$ 阶导数在 $\beta_k$ 处含因子 $a^{r+1}$。按 Leibniz 法则展开 $f^{(p+t)}(\beta_k) = p\binom{p+t}{p}\bigl(x^{p-1} q_k(x)^p\bigr)^{(t)}\big|_{x=\beta_k}$，因子 $a^p$ 恰好吸收 $x^{p-1}$ 在 $\beta_k$ 处的全部 $a^{-(p-1)}$ 分母并余留正幂 $a^{t+1}$，故 $F(\beta_k) \in p{\mathbb{Z}}[a\beta_k]$。由 $\{\beta_k\}$ 的 Galois 对称性，$\sum_{k=1}^m F(\beta_k)$ 为有理数且属代数整数，因而必是 $p$ 的整数倍。而在 $x = 0$ 处，对 $j \ge p$ 同样有 $p \mid f^{(j)}(0)$，对 $j < p-1$ 为零，仅余 $j = p - 1$ 项 $f^{(p-1)}(0) = h(0)^p = b^p$。故
 
 $$
 I \equiv c_0 b^p \pmod p.
@@ -1760,7 +1754,7 @@ $$
 
 $$
 |J| \le \sum_{k=1}^m e^M \cdot M \cdot \frac{M^{p-1} H^p}{(p - 1)!}
-  = m M e^M \cdot \frac{(MH)^p}{(p - 1)!} \xrightarrow{p\to\infty} 0.
+  = m e^M \cdot \frac{(MH)^p}{(p - 1)!} \xrightarrow{p\to\infty} 0.
 $$
 
 当素数 $p$ 足够大时 $|J| < 1$，与 $|J| = |I| \ge 1$ 矛盾。因此 $\pi$ 必为超越数。
@@ -1833,7 +1827,7 @@ assert mu_pi > 3.1
 print(f"pi 355/113 check: err={float(err_pi):.3e}, mu_eff={mu_pi:.3f}")
 ```
 
-  **说明**：程序在 $q \le 10^5$ 内清晰再现了代数数与超越数的典型逼近差异：$\sqrt[3]{2}$ 的全部渐近分数品质稳定压在 Roth 极限 $2$ 附近；而 $\pi$ 因出现罕见大偏商 $292$（紧跟 $355/113$ 之后），使 $355/113$ 的有效逼近品质跃升至约 $3.20$（误差仅 $2.67\times 10^{-7}$）。
+  **说明**：程序在 $q \le 10^5$ 内清晰再现了代数数与超越数的典型逼近差异：随分母 $q$ 增大，$\sqrt[3]{2}$ 的渐近分数品质迅速稳定在 Roth 极限 $2$ 附近（仅极小分母 $5/4$ 偏高）；而 $\pi$ 在较大分母处因出现罕见大偏商 $292$（紧跟 $355/113$ 之后），使 $355/113$ 的有效逼近品质仍跃升至约 $3.20$（误差仅 $2.67\times 10^{-7}$）。
 
 ## 第 10 章\quad类域论证明主干、Adèle/Idèle 环与 Tate 学位论文
 
@@ -1922,7 +1916,7 @@ $$
 L_{\mathfrak{P}} = K_{\mathfrak{p}} \cdot {\mathbb{Q}}_p(\zeta_m) \subseteq {\mathbb{Q}}_p(\zeta_{p^{e_p}})\cdot {\mathbb{Q}}_p^{\mathrm{un}}.
 $$
 
-    取最大非分歧子扩张 $E \coloneqq L_{\mathfrak{P}} \cap {\mathbb{Q}}_p^{\mathrm{un}}$，则惯性群 $I_p(L/{\mathbb{Q}}) \cong \operatorname{Gal}(L_{\mathfrak{P}}/E)$ 借限制同态嵌入 $\operatorname{Gal}({\mathbb{Q}}_p(\zeta_{p^{e_p}})\cdot E / E)$，后者又嵌入 $\operatorname{Gal}({\mathbb{Q}}_p(\zeta_{p^{e_p}})/{\mathbb{Q}}_p)$。因此
+    由此 $L_{\mathfrak{P}} \cdot {\mathbb{Q}}_p^{\mathrm{un}} \subseteq {\mathbb{Q}}_p(\zeta_{p^{e_p}})\cdot {\mathbb{Q}}_p^{\mathrm{un}}$，故惯性群 $I_p(L/{\mathbb{Q}}) \cong \operatorname{Gal}(L_{\mathfrak{P}}\cdot{\mathbb{Q}}_p^{\mathrm{un}}/{\mathbb{Q}}_p^{\mathrm{un}})$ 是 $\operatorname{Gal}({\mathbb{Q}}_p(\zeta_{p^{e_p}})\cdot{\mathbb{Q}}_p^{\mathrm{un}}/{\mathbb{Q}}_p^{\mathrm{un}}) \cong \operatorname{Gal}({\mathbb{Q}}_p(\zeta_{p^{e_p}})/{\mathbb{Q}}_p)$ 的商群。因此
 
 $$
 |I_p(L/{\mathbb{Q}})| \le \bigl[{\mathbb{Q}}_p(\zeta_{p^{e_p}}) : {\mathbb{Q}}_p\bigr] = \varphi(p^{e_p}).
@@ -1953,7 +1947,7 @@ $$
 1. $p = 2$：在 $K$ 中分歧为 $2{\mathcal{O}}_K = {\mathfrak{p}}_2^2$；因 $x^2 - x - 1 \bmod 2$ 不可约，$2$ 在 $F_2 = {\mathbb{Q}}(\sqrt{5})$ 中惰性（$f = 2$），故 ${\mathfrak{p}}_2$ 在 $H/K$ 中**惰性**（${\mathfrak{p}}_2{\mathcal{O}}_H$ 为素理想）。匹配：${\mathfrak{p}}_2$ 非主理想，且 $2 = x^2 + 5y^2$ 无整解。
 2. $p = 3$：$\bigl(\frac{-5}{3}\bigr) = \bigl(\frac{1}{3}\bigr) = +1$，故 $3{\mathcal{O}}_K = {\mathfrak{p}}_3\bar{{\mathfrak{p}}}_3$ 在 $K$ 中**分裂**（${\mathfrak{p}}_3 = (3, 1+\sqrt{-5})$）。因 $3 \equiv 3 \pmod 4$，$3$ 在 ${\mathbb{Q}}(i)$ 中惰性，故 ${\mathfrak{p}}_3, \bar{{\mathfrak{p}}}_3$ 在 $H/K$ 中皆**惰性**。匹配：${\mathfrak{p}}_3$ 非主理想，$3 = x^2 + 5y^2$ 无整解。
 3. $p = 7$：$\bigl(\frac{-5}{7}\bigr) = \bigl(\frac{2}{7}\bigr) = +1$，故 $7{\mathcal{O}}_K = {\mathfrak{p}}_7\bar{{\mathfrak{p}}}_7$ 在 $K$ 中**分裂**（${\mathfrak{p}}_7 = (7, 3+\sqrt{-5})$）。因 $7 \equiv 3 \pmod 4$，$7$ 在 ${\mathbb{Q}}(i)$ 中惰性，故 ${\mathfrak{p}}_7, \bar{{\mathfrak{p}}}_7$ 在 $H/K$ 中皆**惰性**。匹配：${\mathfrak{p}}_7$ 非主理想，$7 = x^2 + 5y^2$ 无整解。
-4. $p = 23$：$\bigl(\frac{-5}{23}\bigr) = \bigl(\frac{18}{23}\bigr) = \bigl(\frac{2}{23}\bigr) = +1$（$8^2 \equiv -5 \pmod{23}$），故 $23{\mathcal{O}}_K = {\mathfrak{p}}_{23}\bar{{\mathfrak{p}}}_{23}$ 在 $K$ 中**分裂**（${\mathfrak{p}}_{23} = (23, 8+\sqrt{-5})$）。因 $23 \equiv 3 \pmod 4$，$23$ 在 ${\mathbb{Q}}(i)$ 中惰性，故 ${\mathfrak{p}}_{23}, \bar{{\mathfrak{p}}}_{23}$ 在 $H/K$ 中皆**惰性**。匹配：检验 $y = 0, 1, 2$ 知 $23 - 5y^2 \in \{23, 18, 3\}$ 均非平方，故 ${\mathfrak{p}}_{23}$ 非主理想（事实上 ${\mathfrak{p}}_3{\mathfrak{p}}_{23} = (8+\sqrt{-5})$，确认 $[{\mathfrak{p}}_{23}] = [{\mathfrak{p}}_3] \neq 1$）。
+4. $p = 23$：$\bigl(\frac{-5}{23}\bigr) = \bigl(\frac{18}{23}\bigr) = \bigl(\frac{2}{23}\bigr) = +1$（$8^2 \equiv -5 \pmod{23}$），故 $23{\mathcal{O}}_K = {\mathfrak{p}}_{23}\bar{{\mathfrak{p}}}_{23}$ 在 $K$ 中**分裂**（${\mathfrak{p}}_{23} = (23, 8+\sqrt{-5})$）。因 $23 \equiv 3 \pmod 4$，$23$ 在 ${\mathbb{Q}}(i)$ 中惰性，故 ${\mathfrak{p}}_{23}, \bar{{\mathfrak{p}}}_{23}$ 在 $H/K$ 中皆**惰性**。匹配：检验 $y = 0, 1, 2$ 知 $23 - 5y^2 \in \{23, 18, 3\}$ 均非平方，故 ${\mathfrak{p}}_{23}$ 非主理想（事实上 $\bar{{\mathfrak{p}}}_3{\mathfrak{p}}_{23} = (8+\sqrt{-5})$，确认 $[{\mathfrak{p}}_{23}] = [{\mathfrak{p}}_3] \neq 1$）。
 
 ### 10.5
 
@@ -2290,7 +2284,7 @@ $$
 $$
 -\frac{L'(\sigma,\chi_3)}{L(\sigma,\chi_3)}
   = -\frac{L'(\sigma,\chi_3^*)}{L(\sigma,\chi_3^*)}
-    + \sum_{p\mid q_1 q_2} \frac{\chi_3^*(p)\ln p}{p^\sigma - \chi_3^*(p)}.
+    - \sum_{p\mid q_1 q_2} \frac{\chi_3^*(p)\ln p}{p^\sigma - \chi_3^*(p)}.
 $$
 
 对每个素因子 $p \mid q_1 q_2$，因 $\sigma > 1$ 有 $|p^\sigma - \chi_3^*(p)| > p - 1 \ge 1$，故 $\left|\frac{\chi_3^*(p)\ln p}{p^\sigma - \chi_3^*(p)}\right| \le \frac{\ln p}{p - 1} \le \ln p$，由此有限 Euler 因子总误差满足
@@ -2304,12 +2298,12 @@ $$
 
 $$
 \begin{aligned}
-0 &\le \frac{1}{\sigma - 1} + C_0 + C_0(\ln q_1 + \ln q_2 + \ln q_3) + 2\ln Q \\
+0 &\le \frac{1}{\sigma - 1} + C_0 + C_0\bigl(\ln(2q_1) + \ln(2q_2) + \ln(2q_3)\bigr) + 2\ln Q \\
     &\quad - \frac{1}{\sigma - \beta_1} - \frac{1}{\sigma - \beta_2}.
 \end{aligned}
 $$
 
-因 $q_1, q_2 \le Q$ 且 $q_3 \le Q^2$，令有效常数 $C_3 \coloneqq 5C_0 + 2$（对 $Q \ge 2$ 吸收常数 $C_0 \le 2C_0\ln Q$ 则取 $C_3 \coloneqq 6C_0 + 2$），并置 $\beta \coloneqq \min(\beta_1, \beta_2)$。由 $\sigma - \beta_j \le \sigma - \beta$（$j=1,2$）即得
+因 $q_1, q_2 \le Q$、$q_3 \le Q^2$ 且对 $Q \ge 2$ 有 $1 + 3\ln 2 < 5\ln Q$，令有效常数 $C_3 \coloneqq 9C_0 + 2$，并置 $\beta \coloneqq \min(\beta_1, \beta_2)$。由 $\sigma - \beta_j \le \sigma - \beta$（$j=1,2$）即得
 
 $$
 \frac{2}{\sigma - \beta}
@@ -2448,7 +2442,7 @@ h(2) = \frac{1/2}{1 - 1/2} = 1 = \frac{2}{2}, \qquad
   h(p) = \frac{2/p}{1 - 2/p} = \frac{2}{p - 2} > \frac{2}{p} \quad (p \ge 3).
 $$
 
-由此对任意无平方因子正整数 $m \ge 1$ 均成立 $h(m) = \prod_{p \mid m} h(p) \ge \frac{2^{\omega(m)}}{m} = \frac{\tau(m)}{m}$。
+由此对任意无平方因子正整数 $m \ge 1$ 均成立 $h(m) = \prod_{p \mid m} h(p) \ge \prod_{p \mid m} \frac{2}{p} = \frac{\tau(m)}{m}$。
 
 **主项分母 $G(D)$ 的下界**：将每个正整数 $n \le D$ 唯一写作 $n = m s^2$，其中 $m \le D$ 无平方因子、$s \ge 1$。利用除数函数的次乘性 $\tau(m s^2) \le \tau(m)\tau(s^2)$，可得
 
@@ -3234,7 +3228,7 @@ $$
 
 按定理 14.4 的构造，将 $h_L$ 先定义于极丰富线丛上，再线性延拓至整个 $\operatorname{Pic}$。分三步证明函子性 $h_{f^* L}(P) = h_L(f(P)) + O(1)$：
 
-**第一步（辅助引理：同一基点自由线丛的任意两组生成截面给出相差 $O(1)$ 的高度）。**设 $X$ 为光滑射影簇，$M \in \operatorname{Pic}(X)$ 为由全体截面生成的线丛。设 $s_0, \dots, s_m \in H^0(X, M)$ 与 $t_0, \dots, t_k \in H^0(X, M)$ 为两组无公共零点的整体截面，分别诱导态射 $\phi : X \to {\mathbb{P}}^m$ 与 $\psi : X \to {\mathbb{P}}^k$。任取 $X$ 的极丰富闭嵌入 $\iota : X \hookrightarrow {\mathbb{P}}^N$，使 $M \cong \iota^* {\mathcal{O}}(d)$（先取 $M$ 本身极丰富，或在嵌入后利用 Serre 消失定理对充分大 $r$ 乘以 ${\mathcal{O}}(r)$）。更一般地，直接利用 $X$ 的仿射开覆盖与齐次化：令 $\mathcal{F} \coloneqq {\mathcal{O}}_X$，将 $\phi$ 与 $\psi$ 合并为 $(\phi, \psi) : X \to {\mathbb{P}}^m \times {\mathbb{P}}^k$，在 $X$ 上局部比较 $s_i/t_j$。由于对任意给定 $j$，集合 $U_j \coloneqq \{t_j \neq 0\}$ 覆盖 $X$，考虑每个 $s_i$：在无公共零点的整体截面下，选取一个足够大的幂次 $r$ 使 ${\mathcal{O}}_{{\mathbb{P}}^m}(1)$ 与 ${\mathcal{O}}_{{\mathbb{P}}^k}(1)$ 在 $X$ 的固定射影嵌入 $X \subset {\mathbb{P}}^N$ 上均由同次（设为 $d$ 次）齐次多项式组 $F_0, \dots, F_m$ 与 $G_0, \dots, G_k$ 表示且各无公共零点于 $X$。由命题 14.3 的 Hilbert 零点定理证明（在 $X$ 的齐次坐标环 $K[X_0,\dots,X_N]/I(X)$ 中，理想 $(F_0, \dots, F_m)$ 与 $(G_0, \dots, G_k)$ 均含齐次极大理想的高次幂），对一切 $P \in X({\overline{\mathbb{Q}}})$ 同时有 $h(\phi(P)) = d\,h(\iota(P)) + O(1)$ 与 $h(\psi(P)) = d\,h(\iota(P)) + O(1)$，相减立得 $h(\phi(P)) = h(\psi(P)) + O(1)$。
+**第一步（辅助引理：同一基点自由线丛的任意两组生成截面给出相差 $O(1)$ 的高度）。**设 $X$ 为光滑射影簇，$M \in \operatorname{Pic}(X)$ 为由全体截面生成的线丛。设 $s_0, \dots, s_m \in H^0(X, M)$ 与 $t_0, \dots, t_k \in H^0(X, M)$ 为两组无公共零点的整体截面，分别诱导态射 $\phi : X \to {\mathbb{P}}^m$ 与 $\psi : X \to {\mathbb{P}}^k$。取有限维向量空间 $H^0(X, M)$ 的一组基 $u_0, \dots, u_N$，由于 $M$ 基点自由，它诱导态射 $\theta : X \to {\mathbb{P}}^N$，且由 $X$ 的固有性知像 $Z \coloneqq \theta(X) \subset {\mathbb{P}}^N$ 为闭射影子簇。将 $s_i = \sum_{j=0}^N a_{ij} u_j$ 写为 $u_j$ 的线性组合，则 $L_i(Y_0, \dots, Y_N) \coloneqq \sum_{j=0}^N a_{ij} Y_j$（$0 \le i \le m$）构成 $1$ 次齐次多项式组，因 $s_i$ 在 $X$ 上无公共零点，故 $L_0, \dots, L_m$ 在 $Z$ 上无公共零点，且 $\phi = [L_0 : \cdots : L_m] \circ \theta$。在 $Z$ 的齐次坐标环 $K[Y_0, \dots, Y_N]/I(Z)$ 中重复命题 14.3 的 Hilbert 零点定理估计（次数 $d = 1$），立即得 $h(\phi(P)) = h(\theta(P)) + O(1)$ 对一切 $P \in X({\overline{\mathbb{Q}}})$ 成立。同理 $h(\psi(P)) = h(\theta(P)) + O(1)$，两式相减即证 $h(\phi(P)) = h(\psi(P)) + O(1)$。
 
 **第二步（$L$ 极丰富情形）。**设 $L \in \operatorname{Pic}(Y)$ 极丰富，选闭嵌入 $\iota_Y : Y \hookrightarrow {\mathbb{P}}^m$ 使 $L \cong \iota_Y^* {\mathcal{O}}_{{\mathbb{P}}^m}(1)$，按定义 $h_L(Q) = h(\iota_Y(Q)) + O(1)$。令 $M \coloneqq f^* L = (\iota_Y \circ f)^* {\mathcal{O}}_{{\mathbb{P}}^m}(1)$，则 $M$ 在 $X$ 上基点自由。在 $X$ 上取极丰富线丛 $A$ 使 $M \otimes A$ 亦极丰富，由 Segre 嵌入 $\sigma : {\mathbb{P}}^m \times {\mathbb{P}}^r \hookrightarrow {\mathbb{P}}^{(m+1)(r+1)-1}$（满足 $h(\sigma(u, v)) = h(u) + h(v)$），态射 $\sigma \circ (\iota_Y \circ f, \iota_A) : X \to {\mathbb{P}}^{(m+1)(r+1)-1}$ 由 $M \otimes A$ 的无公共零点截面给出；由第一步引理，其高度与 $M \otimes A$ 的任意极丰富嵌入高度相差 $O(1)$：
 
@@ -3339,7 +3333,7 @@ def canon_h_mordell(P, b, steps=24):
     return h0 + 0.5 * (float(arch) + nonarch)
 
 def nt_pair(P, Q, b):
-    return 0.5 * (canon_h_mordell(ec_add(P, Q, b), b) - canon_h_mordell(P, b) - canon_h_mordell(Q, b))
+    return canon_h_mordell(ec_add(P, Q, b), b) - canon_h_mordell(P, b) - canon_h_mordell(Q, b)
 
 def find_nontorsion(k, max_u=120, max_d=4):
     pts, seen = [], set()
@@ -3390,7 +3384,7 @@ assert ec_add(ec_add(P1, P1, 17), P2, 17) == P3
 print(f"k=17 check: det(G3)={det17:.2e}, 2*(-2,3)+(-1,4)=(2,5)")
 ```
 
-**说明**：程序对 $|k| \le 20$ 内搜索到的非挠有理点逐一装配 Gram 矩阵，按最小特征值正定判据提取线性无关基，确认 $k \in \{-11, 15, 17\}$ 均具有秩 $\ge 2$（其中最小高度基对应的椭圆调节子分别为 $R(E_{-11}/{\mathbb{Q}}) \approx 0.9093$、$R(E_{15}/{\mathbb{Q}}) \approx 0.9407$、$R(E_{17}/{\mathbb{Q}}) \approx 0.0876$），并对 $k = 17$ 上三点 $(-2,3), (-1,4), (2,5)$ 检测到 $3 \times 3$ Gram 行列式为零（精确对应群关系 $2(-2,3) + (-1,4) = (2,5)$）。
+**说明**：程序对 $|k| \le 20$ 内搜索到的非挠有理点逐一装配 Gram 矩阵，按最小特征值正定判据提取线性无关基，确认 $k \in \{-11, 15, 17\}$ 均具有秩 $\ge 2$（其中最小高度基对应的椭圆调节子分别为 $R(E_{-11}/{\mathbb{Q}}) \approx 3.6372$、$R(E_{15}/{\mathbb{Q}}) \approx 3.7626$、$R(E_{17}/{\mathbb{Q}}) \approx 0.3506$），并对 $k = 17$ 上三点 $(-2,3), (-1,4), (2,5)$ 检测到 $3 \times 3$ Gram 行列式为零（精确对应群关系 $2(-2,3) + (-1,4) = (2,5)$）。
 
 ## 第 15 章\quad模性定理、BSD 猜想、Arakelov 几何与 Iwasawa 理论
 
@@ -3413,7 +3407,7 @@ B_2 &= \frac{1}{6},\qquad B_4 = -\frac{1}{30},\qquad B_6 = \frac{1}{42},\qquad B
 \end{aligned}
 $$
 
-对于 $p \in \{3, 5, 7, 11, 13\}$，需要检验的范围 $2 \le 2k \le p - 3$ 至多只涉及 $B_2, \dots, B_{10}$，其分子依次为 $1, -1, 1, -1, 5$，均不能被对应奇素数 $p$ 整除（$p = 5$ 时范围为空）。进一步借助精确递推（或模 $p$ 递推）逐一核验 $p \in \{17, 19, 23, 29, 31\}$（详见习题 15.6 的精确计算脚本），例如 $p = 17$ 时需检 $2k \le 14$，其中 $\operatorname{num}(B_{12}) = -691 \equiv 6 \pmod{17}$、$\operatorname{num}(B_{14}) = 7 \not\equiv 0 \pmod{17}$；全部奇素数 $3 \le p < 37$ 均满足对一切 $2 \le 2k \le p - 3$ 有 $p \nmid \operatorname{num}(B_{2k})$，故全为正则素数。
+对于 $p \in \{3, 5, 7, 11, 13\}$，需要检验的范围 $2 \le 2k \le p - 3$ 至多只涉及 $B_2, \dots, B_{10}$，其分子依次为 $1, -1, 1, -1, 5$，均不能被对应奇素数 $p$ 整除（$p = 3$ 时范围为空）。进一步借助精确递推（或模 $p$ 递推）逐一核验 $p \in \{17, 19, 23, 29, 31\}$（详见习题 15.6 的精确计算脚本），例如 $p = 17$ 时需检 $2k \le 14$，其中 $\operatorname{num}(B_{12}) = -691 \equiv 6 \pmod{17}$、$\operatorname{num}(B_{14}) = 7 \not\equiv 0 \pmod{17}$；全部奇素数 $3 \le p < 37$ 均满足对一切 $2 \le 2k \le p - 3$ 有 $p \nmid \operatorname{num}(B_{2k})$，故全为正则素数。
 
 当 $p = 37$ 时，对 $2k = 32 \le 34$，由 Von Staudt–Clausen 定理知使 $(q-1) \mid 32$ 的素数恰为 $q \in \{2, 3, 5, 17\}$，其积为 $2\cdot 3\cdot 5\cdot 17 = 510$；精确递推给出
 
@@ -3491,7 +3485,7 @@ $$
 
 故 $E$ 在 $p = 37$ 处为**非分裂乘性约化**，从而 $a_{37} = -1$。对素数导子 $N = 37$ 的乘性约化曲线，局部根数为 $w_{37} = -a_{37} = +1$，结合阿基米德局部根数 $w_\infty = -1$，全局函数方程符号为 $w_E = w_\infty w_{37} = -1$。代入函数方程 (15.3)：$\Lambda(E, s) = -\Lambda(E, 2 - s)$，令 $s = 1$ 得 $\Lambda(E, 1) = 0$，由于 $\Gamma(1) = 1$，即证 $L(E, 1) = 0$。
 
-**推导 $L'(E, 1)$ 的指数积分级数**：设 $f(z) = \sum_{n=1}^\infty a_n e^{2\pi i n z} \in S_2(\Gamma_0(37))$ 为对应新形式，由 Fricke 对合变换 $f(i/(Ny)) = -w_E N y^2 f(iy) = N y^2 f(iy)$（$N = 37$）。对 Mellin 积分在 $t = 1/\sqrt{N}$ 处分段，并对 $(0, 1/\sqrt{N})$ 作换元 $t = 1/(Nu)$（置 $y = \sqrt{N}t$ 与 $x_n \coloneqq 2\pi n/\sqrt{N}$），得到对一切 $s \in {\mathbb{C}}$ 绝对收敛的积分表示：
+**推导 $L'(E, 1)$ 的指数积分级数**：设 $f(z) = \sum_{n=1}^\infty a_n e^{2\pi i n z} \in S_2(\Gamma_0(37))$ 为对应新形式，由 Fricke 对合变换 $f(i/(Ny)) = w_E N y^2 f(iy) = -N y^2 f(iy)$（$N = 37$）。对 Mellin 积分在 $t = 1/\sqrt{N}$ 处分段，并对 $(0, 1/\sqrt{N})$ 作换元 $t = 1/(Nu)$（置 $y = \sqrt{N}t$ 与 $x_n \coloneqq 2\pi n/\sqrt{N}$），得到对一切 $s \in {\mathbb{C}}$ 绝对收敛的积分表示：
 
 $$
 \Lambda(E, s)
@@ -3602,12 +3596,12 @@ $$
 
 （亦可由 $\Delta_{\min} = u^{-12}\Delta_0 = 2^{-12}\cdot 16(abc)^{2p} = 2^{-8}(abc)^{2p}$ 直接验证）。
 
-**(3) 全局极小性与处处半稳定性**：检查 $v_q(c_4)$ 对全部素数 $q$ 的取值：
+**(3) 全局极小性与处处半稳定性**：检查 $v_q(c_4)$ 对一切坏素数 $q \mid \Delta_{\min}$（即 $q \mid abc$，含 $q = 2$）的取值：
 
 - 若 $q = 2$：因 $2 \mid B$ 而 $A$ 奇，有 $c_4 = A^2 + AB + B^2 \equiv 1 \pmod 2$，故 $v_2(c_4) = 0$；同时 $v_2(\Delta_{\min}) = 2p\, v_2(b) - 8 \ge 2\cdot 5 - 8 = 2 > 0$。
 - 若 $q$ 为奇素数且 $q \mid abc$：由 $a, b, c$ 两两互素，$q$ 恰整除 $A, B, A + B = -C$ 三者之一。当 $q \mid A$ 时 $c_4 \equiv B^2 \not\equiv 0 \pmod q$；当 $q \mid B$ 时 $c_4 \equiv A^2 \not\equiv 0 \pmod q$；当 $q \mid (A + B)$ 时 $B \equiv -A \pmod q$，故 $c_4 \equiv A^2 - A^2 + A^2 = A^2 \not\equiv 0 \pmod q$。因此 $v_q(c_4) = 0$。
 
-由于对一切素数 $q$ 均有 $v_q(c_4) = 0 < 4$，该整模型不可再作 $u$-约简，必为全局极小模型；并且在每个坏素数 $q \mid \Delta_{\min}$（即 $q \mid abc$，必含 $q = 2$）处皆满足 $v_q(c_4) = 0$ 且 $v_q(\Delta_{\min}) > 0$，故 $E$ 在每个坏素数处均具乘性约化，即 $E$ 处处半稳定，导子为无平方因子偶数 $N(E) = \prod_{q \mid abc} q$。
+对 $q \mid abc$ 有 $v_q(c_4) = 0 < 4$，而对 $q \nmid abc$ 有 $v_q(\Delta_{\min}) = 0 < 12$，故该整模型在一切素数处均不可再作 $u$-约简，必为全局极小模型；并且在每个坏素数 $q \mid \Delta_{\min}$（即 $q \mid abc$，必含 $q = 2$）处皆满足 $v_q(c_4) = 0$ 且 $v_q(\Delta_{\min}) > 0$，故 $E$ 在每个坏素数处均具乘性约化，即 $E$ 处处半稳定，导子为无平方因子偶数 $N(E) = \prod_{q \mid abc} q$。
 
 **(4) 剩模表示 $\bar\rho_{E,p}$ 的局部行为**：
 
@@ -3970,7 +3964,7 @@ $$
 
 ### 17.2
 
-按序验证 Lov\'asz $\vartheta$ 函数的四条谱点公理：
+按序验证 Lovász $\vartheta$ 函数的四条谱点公理：
 
 1. **规范化 $\vartheta(\overline{K}_r) = r$**：在空图 $\overline{K}_r$ 上任意两异点均不相邻，故正交规范表示 $\{u_1,\dots,u_r\}$ 两两正交。对任意单位向量 $c$，由 Bessel 不等式有 $\sum_{j=1}^r (c^\top u_j)^2 \le \|c\|^2 = 1$，从而 $\min_j (c^\top u_j)^2 \le 1/r$，即 $\max_j (c^\top u_j)^{-2} \ge r$。取标准正交基 $u_j = e_j$ 与 $c = r^{-1/2}(1,\dots,1)^\top$ 取等，故 $\vartheta(\overline{K}_r) = r$。
 2. **单调性 $G \le H \implies \vartheta(G) \le \vartheta(H)$**：设 $f : V(G) \to V(H)$ 为图同态 $\overline{G} \to \overline{H}$，并取实现 $\vartheta(H)$ 的最优正交规范表示 $(\{u_w\}_{w\in V(H)}, c)$。令 $\tilde{u}_v \coloneqq u_{f(v)}$（$v \in V(G)$）。若 $v_1 \neq v_2$ 在 $G$ 中不相邻，则 $\{v_1,v_2\} \in E(\overline{G})$，因 $f$ 是 $\overline{G} \to \overline{H}$ 的同态，必有 $\{f(v_1), f(v_2)\} \in E(\overline{H})$，即 $f(v_1) \neq f(v_2)$ 在 $H$ 中不相邻，从而 $\tilde{u}_{v_1}^\top \tilde{u}_{v_2} = u_{f(v_1)}^\top u_{f(v_2)} = 0$。故 $(\{\tilde{u}_v\}, c)$ 是 $G$ 的合法正交规范表示，于是
@@ -4039,13 +4033,13 @@ $$
 
 ### 17.4
 
-**(1) 显式 $\mathrm{GL}_3({\mathbb{F}}_3)^{\times 3}$ 变换。**注意到 $T_{\mathrm{cap}}$ 是群代数 ${\mathbb{F}}_3[{\mathbb{Z}}/3{\mathbb{Z}}] \cong {\mathbb{F}}_3[x]/(x^3 - 1)$ 的结构张量（先在第三腿施用下标反演 $c \mapsto -c \pmod 3$ 化为 $\sum_{a+b\equiv c} e_a\otimes e_b\otimes e_c$）。因特征为 $3$，有恒等式 $x^3 - 1 = (x-1)^3$，令 $t \coloneqq x - 1$ 并在前两腿取新基 $f_0 = e_0,\ f_1 = e_1 - e_0,\ f_2 = e_2 + e_1 + e_0$（即 $1, t, t^2$），其在原基下的过渡矩阵为可逆矩阵
+**(1) 显式 $\mathrm{GL}_3({\mathbb{F}}_3)^{\times 3}$ 变换。**注意到 $T_{\mathrm{cap}}$ 是群代数 ${\mathbb{F}}_3[{\mathbb{Z}}/3{\mathbb{Z}}] \cong {\mathbb{F}}_3[x]/(x^3 - 1)$ 的结构张量（先在第三腿施用下标反演 $c \mapsto -c \pmod 3$ 化为 $\sum_{a+b\equiv c} e_a\otimes e_b\otimes e_c$）。因特征为 $3$，有恒等式 $x^3 - 1 = (x-1)^3$，令 $t \coloneqq x - 1$ 并在代数 $A \coloneqq {\mathbb{F}}_3[x]/(x^3-1)$ 中取新基 $f_0 = e_0,\ f_1 = e_1 - e_0,\ f_2 = e_2 + e_1 + e_0$（即 $1, t, t^2$），其在原基下的过渡矩阵为可逆矩阵
 
 $$
 P = \begin{pmatrix} 1 & -1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix} \in \mathrm{GL}_3({\mathbb{F}}_3) \qquad (\det P = 1).
 $$
 
-因 $t^a \cdot t^b = t^{a+b}$ 在 $a+b \le 2$ 时成立而在 $a+b \ge 3$ 时为零，在新基（前两腿取对偶基 $(P^{-1})^\top$，第三腿取 $P$ 后再置换指标 $c \mapsto 2 - c$）下，$T_{\mathrm{cap}}$ 精确化为
+因 $t^a \cdot t^b = t^{a+b}$ 在 $a+b \le 2$ 时成立而在 $a+b \ge 3$ 时为零，在 $A^*\otimes A^*\otimes A$ 的对应新基下（前两腿取对偶基 $(P^{-1})^\top$，第三腿取基 $P$ 后再置换指标 $c \mapsto 2 - c$；等价于对标准坐标施用 $\mathrm{GL}_3({\mathbb{F}}_3)^{\times 3}$ 变换 $(P^\top, P^\top, K P^{-1} J)$，其中 $J, K$ 分别实现 $c\mapsto -c\pmod 3$ 与 $c\mapsto 2-c$），$T_{\mathrm{cap}}$ 精确化为
 
 $$
 T_{\Phi_3} = \sum_{\substack{a,b,c \in \{0,1,2\} \\ a+b+c=2}} e_a \otimes e_b \otimes e_c.
@@ -4117,7 +4111,7 @@ $$
 
 ### 17.6
 
-自包含 Python（`numpy`/`scipy`）脚本如下：先显式构造并验证 $C_5 \boxtimes C_5$ 中大小为 $5$ 的独立集（给出 $\Theta(C_5) \ge \sqrt{5}$），再通过 Lov\'asz 对偶特征值极小化与显式伞状正交规范表示求得 $\vartheta(C_5) = \sqrt{5}$ 与 $\vartheta(C_7) \approx 3.317667$：
+自包含 Python（`numpy`/`scipy`）脚本如下：先显式构造并验证 $C_5 \boxtimes C_5$ 中大小为 $5$ 的独立集（给出 $\Theta(C_5) \ge \sqrt{5}$），再通过 Lovász 对偶特征值极小化与显式伞状正交规范表示求得 $\vartheta(C_5) = \sqrt{5}$ 与 $\vartheta(C_7) \approx 3.317667$：
 
 ```python
 import math

@@ -42,7 +42,7 @@
 \begin{proof}
   \textbf{轨道一（$L^2$ Hilbert 正交投影构造）}：当 $X \in L^2(\Omega, \mathcal{F}, \Prob)$ 时，$L^2(\Omega, \mathcal{G}, \Prob)$ 是 Hilbert 空间 $L^2(\Omega, \mathcal{F}, \Prob)$ 的闭线性子空间。由卷三第~12 章 Hilbert 正交投影定理，存在唯一 $Y \in L^2(\Omega, \mathcal{G}, \Prob)$ 极小化 $\|X - Z\|_{L^2}$ 且满足正交性 $\langle X - Y, Z \rangle = 0$（$\forall Z \in L^2(\mathcal{G})$）。取 $Z = \mathbf{1}_G$（$G \in \mathcal{G}$），立得 $\int_G Y\,\dd\Prob = \int_G X\,\dd\Prob$，且由 $L^2 \subseteq L^1$ 即知 $Y = \E[X \mid \mathcal{G}]$。
 
-  \textbf{轨道二（一般 $L^1$ 的 Radon--Nikodym 完整证明）}：先设 $X \ge 0$ 且 $X \in L^1$。在可测空间 $(\Omega, \mathcal{G})$ 上定义有限正测度 $\nu(G) \coloneqq \int_G X\,\dd\Prob$（$G \in \mathcal{G}$）。若 $G \in \mathcal{G}$ 满足 $\Prob(G) = 0$，则必有 $\nu(G) = 0$，即 $\nu \ll \Prob|_{\mathcal{G}}$。由卷三第~5 章 Radon--Nikodym 定理，存在 $\mathcal{G}$-可测非负函数 $Y = \frac{\dd\nu}{\dd\Prob|_{\mathcal{G}}} \in L^1(\Omega, \mathcal{G}, \Prob)$ 使对一切 $G \in \mathcal{G}$ 均有 $\int_G Y\,\dd\Prob = \nu(G) = \int_G X\,\dd\Prob$。对一般 $X \in L^1$，拆为正负部 $X = X^+ - X^-$ 并令 $Y \coloneqq Y^+ - Y^-$，由线性性满足定义。
+  \textbf{轨道二（一般 $L^1$ 的 Radon--Nikodym 完整证明）}：先设 $X \ge 0$ 且 $X \in L^1$。在可测空间 $(\Omega, \mathcal{G})$ 上定义有限正测度 $\nu(G) \coloneqq \int_G X\,\dd\Prob$（$G \in \mathcal{G}$）。若 $G \in \mathcal{G}$ 满足 $\Prob(G) = 0$，则必有 $\nu(G) = 0$，即 $\nu \ll \Prob|_{\mathcal{G}}$。由卷三第~5 章 Radon--Nikodym 定理，存在 $\mathcal{G}$-可测非负函数 $Y = \frac{\dd\nu}{\dd\Prob|_{\mathcal{G}}} \in L^1(\Omega, \mathcal{G}, \Prob)$ 使对一切 $G \in \mathcal{G}$ 均有 $\int_G Y\,\dd\Prob = \nu(G) = \int_G X\,\dd\Prob$。对一般 $X \in L^1$，拆为正负部 $X = X^+ - X^-$，分别构造对应的条件期望 $Y_1, Y_2$ 并令 $Y \coloneqq Y_1 - Y_2$，由线性性满足定义。
 
   \textbf{唯一性}：若 $Y_1, Y_2$ 均满足定义，考察集合 $G_+ \coloneqq \{Y_1 - Y_2 > 0\} \in \mathcal{G}$。则 $\int_{G_+}(Y_1 - Y_2)\,\dd\Prob = \int_{G_+} X\,\dd\Prob - \int_{G_+} X\,\dd\Prob = 0$；因被积函数在 $G_+$ 上严格为正，必有 $\Prob(G_+) = 0$。对称地 $\Prob(Y_2 > Y_1) = 0$，故 $Y_1 = Y_2$ a.s.。
 \end{proof}
@@ -283,7 +283,7 @@ Doob 极大不等式表明：鞅全路径极大值的 $L^p$ 范数完全受控�
     \[
       X_t = X_0 + M_t + A_t, \qquad M_0 = A_0 = 0,
     \]
-    其中 $(M_t)$ 为鞅，$(A_t)$ 为右连、递增且可积的\textbf{可预测补偿过程}（若取消类 $(\mathrm{DL})$ 假定而仅考虑局部下鞅，则 $(M_t)$ 为局部鞅）。
+    其中 $(M_t)$ 为鞅，$(A_t)$ 为右连、递增且可积的\textbf{可预测补偿过程}（若取消类 $(\mathrm{DL})$ 假定而仅考虑局部下鞅，则 $(M_t)$ 为局部鞅且 $(A_t)$ 仅局部可积）。
   \end{enumerate}
 \end{theorem}
 

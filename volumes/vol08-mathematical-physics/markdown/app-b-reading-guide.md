@@ -17,8 +17,8 @@
 9. **[Tong QFT]** David Tong，*Quantum Field Theory*（Cambridge，`davidtong.org` OA）——第 13–14、16 章 Poincaré 表示、自由量子场、Wick 定理、LSZ 约化、Feynman 图微扰展开与正则量子化。
 10. **[Kac VOA]** Victor G. Kac，*Introduction to Vertex Algebras, Poisson Vertex Algebras, and Integrable Hamiltonian PDE*（`arXiv:1512.00821`）——第 2、15 章双哈密顿 Lenard–Magri 递推、KdV 层级、形式分布、顶点算子代数（VOA）与 Zhu 代数。
 11. **[Tong Gauge]** David Tong，*Gauge Theory*（Cambridge，`davidtong.org` OA）——第 16、18 章非阿贝尔 Yang–Mills 量子化、Faddeev–Popov/BRST、瞬子与 $\theta$-真空、手征反常、格点规范场与三维 Chern–Simons 理论。
-12. **[Carqueville TQFT]** Nils Carqueville，*Introductory Lectures on Topological Quantum Field Theory*（`arXiv:1705.05734`）——第 18 章 Atiyah–Segal 对称幺半配边公理、一/二维 Frobenius 代数分类、态和构造与三维 TQFT 降维。
-13. **[FHLT]** Daniel S. Freed, Michael J. Hopkins, Jacob Lurie & Constantin Teleman，*Topological Quantum Field Theories from Compact Lie Groups*（`arXiv:0906.5491`）——第 18 章扩展 TQFT、配边假说与紧李群规范理论的扭曲等变 $K$-理论重构。
+12. **[Carqueville TQFT]** Nils Carqueville & Ingo Runkel，*Introductory Lectures on Topological Quantum Field Theory*（`arXiv:1705.05734`）——第 18 章 Atiyah–Segal 对称幺半配边公理、一/二维 Frobenius 代数分类、态和构造与三维 TQFT 降维。
+13. **[FHLT]** Daniel S. Freed, Michael J. Hopkins, Jacob Lurie & Constantin Teleman，*Topological Quantum Field Theories from Compact Lie Groups*（`arXiv:0905.0731`）——第 18 章扩展 TQFT、配边假说与紧李群规范理论的扭曲等变 $K$-理论重构。
 14. **[Hori–Vafa]** Kentaro Hori & Cumrun Vafa，*Mirror Symmetry*（`arXiv:hep-th/0002222`）——第 17、19 章超对称量子力学与二维 T-对偶、Landau–Ginzburg 超势镜像构造、Calabi–Yau 周期与同调镜像对称。
 
 ### 二、复用第三卷开放获取原典

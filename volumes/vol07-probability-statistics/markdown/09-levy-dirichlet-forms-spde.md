@@ -1,17 +1,17 @@
 # 第 9 章 Lévy 过程、Dirichlet 型与奇异 SPDE 正则性结构
 
 > [!TIP] 融合跳跃扩散、对称能量型与奇异随机偏微分方程的重正化机制
-> 第 1 章建立了 Lévy–Khintchine 特征指数表示，第 3 章系统发展了连续布朗路径上的 It\^o 积分、半线性温和解与粗糙路径框架。在现代随机分析的更深层次中，三类突破经典连续半鞅边界的核心结构相继浮现：
+> 第 1 章建立了 Lévy–Khintchine 特征指数表示，第 3 章系统发展了连续布朗路径上的 Itô 积分、半线性温和解与粗糙路径框架。在现代随机分析的更深层次中，三类突破经典连续半鞅边界的核心结构相继浮现：
 >
 > 1. **不连续跳跃路径与涨落代数**：Lévy 过程在轨道层面由确定漂移、高斯扩散与 Poisson 跳跃测度三部分独立合成；当存在无穷多小跳时，须借补偿鞅在 $L^2$ 与一致范数下收敛。指数随机时刻上的 Wiener–Hopf 因子分解把极值与首达时规律归结为特征指数的复分析分解，从属时间变换则在布朗运动与 $\alpha$-稳定过程间建立精确桥梁。
 > 2. **对称能量型与超越半鞅的 Markov 过程**：对称 Dirichlet 型绕开光滑系数假设，直接由闭非负能量型与 Markov 收缩性定义自伴生成元与 Hunt 过程。Beurling–Deny 定理将正则对称能量唯一拆分为强局部扩散、非局部跳跃与杀灭三部分，Fukushima 分解以零能量项超越有限变差半鞅，并统一导出 Aronson 高斯界与稳定跳跃核重尾双边界。
 > 3. **奇异 SPDE 与正则性结构重正化**：当空间维数 $d \ge 2$ 时，时空白噪声驱动的随机热方程仅得负阶分布解，使 $\Phi^4_2$、$\Phi^4_3$ 与一维 KPZ 的非线性项撞上分布乘法障碍。在局部亚临界条件下，二维 $\Phi^4_2$ 借 Da Prato–Debussche 分解与 Wick 抵消常数求解；三维 $\Phi^4_3$ 依托正则性结构与重构定理，将全部发散隔离于有限维重正化群对模型的作用中（衔接卷八第 14 章构造量子场论）。
 
-## 9.1 Lévy–It\^o 分解、涨落理论与稳定过程
+## 9.1 Lévy–Itô 分解、涨落理论与稳定过程
 
-### 9.1.1 无限可分分布与 Lévy–It\^o 路径分解
+### 9.1.1 无限可分分布与 Lévy–Itô 路径分解
 
-第 1 章陈述了实值 Lévy 过程的特征指数表示，本节从无限可分分布出发完成路径层面的 Lévy–It\^o 分解证明，并深化至从属变换、Wiener–Hopf 涨落理论与稳定过程标度。
+第 1 章陈述了实值 Lévy 过程的特征指数表示，本节从无限可分分布出发完成路径层面的 Lévy–Itô 分解证明，并深化至从属变换、Wiener–Hopf 涨落理论与稳定过程标度。
 
 > [!NOTE] 定义 9.1（无限可分分布与 Lévy 特征三元组）
 > 称 ${\mathbb{R}}$ 上的 Borel 概率测度 $\mu$ 为**无限可分分布**（infinitely divisible distribution），若对每个 $n \ge 1$ 存在概率测度 $\mu_n$ 满足 $\mu = \mu_n^{*n}$。设 $(X_t)_{t \ge 0}$ 为 càdlàg（右连左极）实值 Lévy 过程，则 $X_1$ 无限可分且 $\mathbb{E}[e^{i\theta X_t}] = e^{t\psi(\theta)}$（$\theta \in {\mathbb{R}}$），其中 **Lévy–Khintchine 指数**为
@@ -28,7 +28,7 @@
 
 条件 (9.2) 刻画了跳跃活动的双重边界：$\nu(\{|x| \ge 1\}) < \infty$ 保证有限时间内仅有有限次大跳；$\int_{|x|<1} x^2\,\nu(\mathrm{d} x) < \infty$ 允许无穷多次小跳（$\nu({\mathbb{R}}\setminus\{0\}) = \infty$），但确保补偿后小跳的二次变差有限，从而在 $L^2$ 鞅空间中收敛。
 
-> [!IMPORTANT] 定理 9.2（Lévy–It\^o 路径分解定理）
+> [!IMPORTANT] 定理 9.2（Lévy–Itô 路径分解定理）
 > 设 $(X_t)_{t \ge 0}$ 为特征三元组 $(b, \sigma^2, \nu)$ 的实值 Lévy 过程，记跳幅 $\Delta X_s \coloneqq X_s - X_{s-}$，在 $[0,\infty) \times ({\mathbb{R}}\setminus\{0\})$ 上定义跳跃计数测度 $N([0, t] \times B) \coloneqq \#\{0 < s \le t : \Delta X_s \in B\}$ 及补偿测度 $\widetilde{N}(\mathrm{d} s, \mathrm{d} x) \coloneqq N(\mathrm{d} s, \mathrm{d} x) - \mathrm{d} s\,\nu(\mathrm{d} x)$。则：
 >
 > 1. $N$ 是强度测度为 $\mathrm{d} s \otimes \nu(\mathrm{d} x)$ 的 Poisson 随机测度；
@@ -83,7 +83,7 @@ $$
 > $$
 > \Psi_q^+(\theta) = \exp\!\left(\int_0^\infty \frac{\mathrm{d} t}{t}\,e^{-qt} \int_{(0,\infty)} \bigl(e^{i\theta x} - 1\bigr)\,{\mathbb{P}}(X_t \in \mathrm{d} x)\right). \tag{9.6}
 > $$
-> 2. **谱负 Lévy 过程首达时**：若 $X$ 无正跳（$\nu((0,\infty)) = 0$）且非单调非增，则 Laplace 指数 $\Psi(\lambda) \coloneqq \ln\mathbb{E}[e^{\lambda X_1}]$（$\lambda \ge 0$）严格凸且 $\lim_{\lambda\to\infty}\Psi(\lambda) = +\infty$；记其最大右逆 $\Phi(q) \coloneqq \sup\{\lambda \ge 0 : \Psi(\lambda) = q\}$。对 $a > 0$，首达时 $T_a^+ \coloneqq \inf\{t > 0 : X_t > a\}$ 在 $\{T_a^+ < \infty\}$ 上满足无越过性 $X_{T_a^+} = a$，且
+> 2. **谱负 Lévy 过程首达时**：若 $X$ 无正跳（$\nu((0,\infty)) = 0$）且非单调，则 Laplace 指数 $\Psi(\lambda) \coloneqq \ln\mathbb{E}[e^{\lambda X_1}]$（$\lambda \ge 0$）严格凸且 $\lim_{\lambda\to\infty}\Psi(\lambda) = +\infty$；记其最大右逆 $\Phi(q) \coloneqq \sup\{\lambda \ge 0 : \Psi(\lambda) = q\}$。对 $a > 0$，首达时 $T_a^+ \coloneqq \inf\{t > 0 : X_t > a\}$ 在 $\{T_a^+ < \infty\}$ 上满足无越过性 $X_{T_a^+} = a$，且
 >
 > $$
 > \mathbb{E}\!\left[e^{-q T_a^+}\mathbf{1}_{\{T_a^+ < \infty\}}\right] = e^{-\Phi(q) a}, \qquad q > 0. \tag{9.7}
@@ -187,7 +187,7 @@ $$
 
   归一化常数 $c_{d,\alpha}$ 的显式推导见习题 9.3。
 
-  (b) **超越半鞅的 Dirichlet 过程**：一维布朗运动的 Dirichlet 型为 $\mathcal{E}(u, v) = \frac{1}{2}\int_{\mathbb{R}} u'v'\,\mathrm{d} x$（$\mathcal{F} = H^1({\mathbb{R}})$）。取 $\beta \in (\frac{1}{2}, 1)$ 与在 $[-1, 1]$ 上恒为 $1$ 的截断 $\chi \in C_c^\infty({\mathbb{R}})$，令 $u(x) \coloneqq |x|^\beta \chi(x)$。因 $u' \sim \beta\operatorname{sgn}(x)|x|^{\beta - 1} \in L^2({\mathbb{R}})$，故 $u \in \mathcal{F}$；但其二阶分布导数含非局部可积奇点 $|x|^{\beta - 2} \notin L^1_{\mathrm{loc}}({\mathbb{R}})$，不能表为两凸函数之差，由 It\^o–Tanaka 理论知 $u(B_t)$ **不是半鞅**。但定理 9.9 仍给出 $u(B_t) - u(B_0) = \int_0^t u'(B_s)\,\mathrm{d} B_s + N_t^{[u]}$，其中 $N_t^{[u]}$ 为布朗局部时的主值积分（无穷变差而零能量）。
+  (b) **超越半鞅的 Dirichlet 过程**：一维布朗运动的 Dirichlet 型为 $\mathcal{E}(u, v) = \frac{1}{2}\int_{\mathbb{R}} u'v'\,\mathrm{d} x$（$\mathcal{F} = H^1({\mathbb{R}})$）。取 $\beta \in (\frac{1}{2}, 1)$ 与在 $[-1, 1]$ 上恒为 $1$ 的截断 $\chi \in C_c^\infty({\mathbb{R}})$，令 $u(x) \coloneqq |x|^\beta \chi(x)$。因 $u' \sim \beta\operatorname{sgn}(x)|x|^{\beta - 1} \in L^2({\mathbb{R}})$，故 $u \in \mathcal{F}$；但其二阶分布导数含非局部可积奇点 $|x|^{\beta - 2} \notin L^1_{\mathrm{loc}}({\mathbb{R}})$，不能表为两凸函数之差，由 Itô–Tanaka 理论知 $u(B_t)$ **不是半鞅**。但定理 9.9 仍给出 $u(B_t) - u(B_0) = \int_0^t u'(B_s)\,\mathrm{d} B_s + N_t^{[u]}$，其中 $N_t^{[u]}$ 为布朗局部时的主值积分（无穷变差而零能量）。
 
 > [!IMPORTANT] 定理 9.11（Aronson 高斯热核界与 $\alpha$-稳定重尾热核界）
 > 1. **Aronson 高斯双边界**：设可测对称矩阵场 $A : {\mathbb{R}}^d \to {\mathbb{R}}^{d \times d}$ 满足一致椭圆条件 $\lambda|\xi|^2 \le \langle A(x)\xi, \xi\rangle \le \Lambda|\xi|^2$（$0 < \lambda \le \Lambda < \infty$），强局部型 $\mathcal{E}(u, v) = \int_{{\mathbb{R}}^d} \langle A(x)\nabla u, \nabla v\rangle\,\mathrm{d} x$（$\mathcal{F} = H^1({\mathbb{R}}^d)$）对应的连续热核 $p_t(x, y)$ 存在仅依赖 $(d, \lambda, \Lambda)$ 的常数 $c_1, c_2, c_3, c_4 > 0$，使对一切 $t > 0$ 及 $x, y \in {\mathbb{R}}^d$ 有
@@ -213,7 +213,7 @@ $$
 
   积分得 $y(t) \le (\frac{d C_N}{2\alpha t})^{d/\alpha}$，即 $\|T_t\|_{L^1 \to L^2} \le C t^{-d/(2\alpha)}$。由自伴性与半群律，$\|T_{2t}\|_{L^1 \to L^\infty} \le \|T_t\|_{L^2 \to L^\infty}\|T_t\|_{L^1 \to L^2} = \|T_t\|_{L^1 \to L^2}^2 \le C^2 t^{-d/\alpha}$，证得对角上界。
 
-  **非对角衰减与下界**：(1) 对强局部扩散型，取 Davies 指数微扰 $T_t^\psi f \coloneqq e^{-\psi} T_t(e^\psi f)$（$|\nabla\psi| \le \gamma$），强局部性保证 $\langle -L^\psi u, u\rangle \ge \frac{1}{2}\mathcal{E}(u, u) - C\Lambda\gamma^2\|u\|_{L^2}^2$，重演 Nash 估计并优化 $\psi(z) = \gamma|z - y|$ 的斜率 $\gamma = \frac{|x - y|}{2 C \Lambda t}$ 即得高斯上界 (9.10)；匹配下界由 Moser 抛物 Harnack 不等式沿测地链递推得出。(2) 对纯跳跃型，按 Meyer 截断在尺度 $r = t^{1/\alpha} \vee |x - y|$ 处分离大跳：小跳由截断 Davies 估计呈指数衰减，单次大跳跨越距离 $|x - y|$ 贡献密度 $t|x - y|^{-d-\alpha}$，结合非局部 Harnack 链即得 (9.11)。 $\blacksquare$
+  **非对角衰减与下界**：(1) 对强局部扩散型，取 Davies 指数微扰 $T_t^\psi f \coloneqq e^{-\psi} T_t(e^\psi f)$（$|\nabla\psi| \le \gamma$），强局部性保证 $\langle -L^\psi u, u\rangle \ge \frac{1}{2}\mathcal{E}(u, u) - C\Lambda\gamma^2\|u\|_{L^2}^2$，重演 Nash 估计并优化 $\psi(z) = -\gamma|z - y|$ 的斜率 $\gamma = \frac{|x - y|}{2 C \Lambda t}$ 即得高斯上界 (9.10)；匹配下界由 Moser 抛物 Harnack 不等式沿测地链递推得出。(2) 对纯跳跃型，按 Meyer 截断在尺度 $r = t^{1/\alpha} \vee |x - y|$ 处分离大跳：小跳由截断 Davies 估计呈指数衰减，单次大跳跨越距离 $|x - y|$ 贡献密度 $t|x - y|^{-d-\alpha}$，结合非局部 Harnack 链即得 (9.11)。 $\blacksquare$
 
 ## 9.3 奇异 SPDE、Wick 重正化与正则性结构
 
@@ -241,7 +241,7 @@ $$
 > 在二维环面 ${\mathbb{T}}^2 = ({\mathbb{R}}/{\mathbb{Z}})^2$ 上，设 $\xi_N$ 为频率截断 $|k| \le N$ 的时空白噪声，$(\partial_t - \Delta + 1)\Psi_N = \xi_N$ 为线性平稳解，记逐点发散方差 $C_N \coloneqq \mathbb{E}[\Psi_N(t, x)^2] = \Theta(\ln N)$ 与 **Wick 幂** ${:\!\Psi_N^2\!:} \coloneqq \Psi_N^2 - C_N$、${:\!\Psi_N^3\!:} \coloneqq \Psi_N^3 - 3 C_N \Psi_N$。考察带抵消项的截断方程
 >
 > $$
-> (\partial_t - \Delta + 1) u_N = -\bigl(u_N^3 - 3 C_N u_N\bigr) + \xi_N, \qquad u_N(0) = u_0. \tag{9.12}
+> (\partial_t - \Delta + 1) u_N = -\bigl(u_N^3 - 3 C_N u_N\bigr) + \xi_N, \qquad u_N(0) = \Psi_N(0) + v_0. \tag{9.12}
 > $$
 >
 >   则：(1) 对任意 $\kappa > 0$ 与 $p \ge 1$，$(\Psi_N, {:\!\Psi_N^2\!:}, {:\!\Psi_N^3\!:})$ 在 $C([0, T]; \mathcal{C}^{-\kappa}({\mathbb{T}}^2))^3$ 中依 $L^p(\Omega)$ 收敛于截断无关极限 $(\Psi, {:\!\Psi^2\!:}, {:\!\Psi^3\!:})$；(2) 作余项分解 $u_N = \Psi_N + v_N$，则 $v_N$ 满足无发散常数的余项方程
@@ -250,7 +250,7 @@ $$
 > (\partial_t - \Delta + 1) v_N = -v_N^3 - 3\Psi_N v_N^2 - 3\,{:\!\Psi_N^2\!:}\,v_N - {:\!\Psi_N^3\!:}, \tag{9.13}
 > $$
 >
->   且对 $u_0 - \Psi(0) \in \mathcal{C}^\beta({\mathbb{T}}^2)$（$\beta \in (\kappa, 2-\kappa)$），存在随机局部时间 $T^* > 0$ 使 $v_N \to v$ 在 $C([0, T^*); \mathcal{C}^\beta({\mathbb{T}}^2))$ 中依概率收敛于极限方程的唯一温和解，从而 $u \coloneqq \Psi + v$ 给出 $\Phi^4_2$ 的唯一局部重正化解。
+>   且对 $v_0 \in \mathcal{C}^\beta({\mathbb{T}}^2)$（$\beta \in (\kappa, 2-\kappa)$），存在随机局部时间 $T^* > 0$ 使 $v_N \to v$ 在 $C([0, T^*); \mathcal{C}^\beta({\mathbb{T}}^2))$ 中依概率收敛于极限方程的唯一温和解，从而 $u \coloneqq \Psi + v$ 给出 $\Phi^4_2$ 的唯一局部重正化解。
 
 **证明.** **第一步（代数抵消）**：代入 $u_N = \Psi_N + v_N$ 并展开：
 
@@ -284,10 +284,10 @@ $$
 > \|f(x) - \Gamma_{xy} f(y)\|_\alpha \le C \|x - y\|_{\mathfrak{s}}^{\gamma - \alpha}, \qquad \forall x, y \in K. \tag{9.15}
 > $$
 
-经典多项式空间 $T = {\mathbb{R}}[X_1,\dots,X_n]$ 配 $\Gamma_h X^k = (X - h)^k$ 还原标准 Hölder 空间 $C^\gamma$（$\gamma \notin {\mathbb{N}}$）；第 3 章受控粗糙路径对应 $A = \{\alpha-1, 2\alpha-1, 0, \alpha\}$ 的结构。将抽象系数 $f \in \mathcal{D}^\gamma$ 粘合为具体 Schwartz 分布的核心定理如下。
+经典多项式空间 $T = {\mathbb{R}}[X_1,\dots,X_n]$ 配 $\Gamma_h X^k = (X - h)^k$ 还原标准 Hölder 空间 $C^\gamma$（$\gamma \notin {\mathbb{N}}$）；第 3 章受控粗糙路径对应 $A = \{\alpha-1, 2\alpha-1, 0, \alpha\}$ 的结构。将抽象系数 $f \in \mathcal{D}^\gamma$ 粘合为具体广义函数（分布）的核心定理如下。
 
 > [!IMPORTANT] 定理 9.16（重构定理（Reconstruction Theorem））
-> 设 $\mathcal{T} = (A, T, G)$ 为正则性结构，$(\Pi, \Gamma)$ 为其模型且 $\gamma > 0$。则存在唯一连续线性算子 $\mathcal{R} : \mathcal{D}^\gamma \to {\mathcal{S}}'({\mathbb{R}}^n)$（**重构算子**），使对紧集 $K$、$x \in K$、$\phi \in \mathcal{B}_r$（$r > |\inf A|$）与 $\lambda \in (0, 1]$ 局部一致成立
+> 设 $\mathcal{T} = (A, T, G)$ 为正则性结构，$(\Pi, \Gamma)$ 为其模型且 $\gamma > 0$。则存在唯一连续线性算子 $\mathcal{R} : \mathcal{D}^\gamma \to \mathcal{D}'({\mathbb{R}}^n)$（**重构算子**），使对紧集 $K$、$x \in K$、$\phi \in \mathcal{B}_r$（$r > |\inf A|$）与 $\lambda \in (0, 1]$ 局部一致成立
 >
 > $$
 > \bigl|(\mathcal{R}f - \Pi_x f(x))(\phi_x^\lambda)\bigr| \lesssim \lambda^\gamma. \tag{9.16}
@@ -297,7 +297,7 @@ $$
 
 **证明.** 以欧氏缩放（$|\mathfrak{s}| = n$）给出完整小波证明（抛物缩放仅换用抛物二进格点，论证平行）。取阶数 $r > |\inf A|$ 的紧支 $C^r$ 正交 Daubechies 尺度函数 $\varphi$，满足整平移正交性 $\langle\varphi(\cdot), \varphi(\cdot - k)\rangle = \delta_{k,0}$、细化方程 $2^{-n/2}\varphi(x/2) = \sum_k a_k \varphi(x - k)$（有限和），且伴随有限母小波集 $\Phi$ 对次数不超过 $r$ 的多项式具消失矩 $\int \widehat{\varphi}(x) P(x)\,\mathrm{d} x = 0$。记 $\Lambda_m \coloneqq 2^{-m}{\mathbb{Z}}^n$、$\varphi_x^m(y) \coloneqq 2^{mn/2}\varphi(2^m(y - x))$、$V_m \coloneqq \mathrm{span}\{\varphi_x^m : x \in \Lambda_m\}$ 及正交补 $\widehat{V}_{m+1} \coloneqq \mathrm{span}\{\widehat{\varphi}_x^m : x \in \Lambda_m,\, \widehat{\varphi} \in \Phi\}$。
 
-  **第一步（多尺度逼近）**：令 $(\mathcal{R}_m f)(y) \coloneqq \sum_{x \in \Lambda_m} (\Pi_x f(x))(\varphi_x^m)\,\varphi_x^m(y) \in V_m$，拆差分 $\mathcal{R}_{m+1}f - \mathcal{R}_m f = \delta\mathcal{R}_m f + \widehat{\delta}\mathcal{R}_m f \in V_m \oplus \widehat{V}_{m+1}$。利用细化方程（$a_k^m \coloneqq a_{2^m k}$）与 $\Pi_x = \Pi_{x+k}\Gamma_{x+k,x}$：
+  **第一步（多尺度逼近）**：令 $(\mathcal{R}_m f)(y) \coloneqq \sum_{x \in \Lambda_m} (\Pi_x f(x))(\varphi_x^m)\,\varphi_x^m(y) \in V_m$，拆差分 $\mathcal{R}_{m+1}f - \mathcal{R}_m f = \delta\mathcal{R}_m f + \widehat{\delta}\mathcal{R}_m f \in V_m \oplus \widehat{V}_{m+1}$。利用细化方程（$a_k^m \coloneqq a_{2^{m+1} k}$）与 $\Pi_x = \Pi_{x+k}\Gamma_{x+k,x}$：
 
 $$
 \langle \delta\mathcal{R}_m f, \varphi_x^m \rangle
@@ -310,7 +310,7 @@ $$
 \bigl|\langle \delta\mathcal{R}_m f, \varphi_x^m \rangle\bigr| \lesssim 2^{-\gamma m - mn/2}. \tag{9.17}
 $$
 
-  **第二步（${\mathcal{S}}'$ 收敛）**：对紧支 $\psi \in C_c^r({\mathbb{R}}^n)$，因 $|\langle\varphi_x^m, \psi\rangle| \lesssim 2^{-mn/2}$ 且有效格点 $O(2^{mn})$ 个，由 (9.17) 得 $|\langle\delta\mathcal{R}_m f, \psi\rangle| \lesssim 2^{-\gamma m}$。在 $\widehat{V}_{m+1}$ 上，消失矩给 $|\langle\widehat{\varphi}_x^m, \psi\rangle| \lesssim 2^{-mn/2 - mr}$，模型界给 $|\langle\mathcal{R}_{m+1}f, \widehat{\varphi}_x^m\rangle| \lesssim 2^{-mn/2 - \alpha_0 m}$（$\alpha_0 \coloneqq \inf A$），故 $|\langle\widehat{\delta}\mathcal{R}_m f, \psi\rangle| \lesssim 2^{-(r + \alpha_0)m}$。由 $\gamma > 0$ 与 $r + \alpha_0 > 0$，两级数均几何收敛，故极限 $\mathcal{R}f \coloneqq \lim_{m\to\infty}\mathcal{R}_m f \in {\mathcal{S}}'({\mathbb{R}}^n)$ 存在。
+  **第二步（$\mathcal{D}'$ 收敛）**：对紧支 $\psi \in C_c^r({\mathbb{R}}^n)$，因 $|\langle\varphi_x^m, \psi\rangle| \lesssim 2^{-mn/2}$ 且有效格点 $O(2^{mn})$ 个，由 (9.17) 得 $|\langle\delta\mathcal{R}_m f, \psi\rangle| \lesssim 2^{-\gamma m}$。在 $\widehat{V}_{m+1}$ 上，消失矩给 $|\langle\widehat{\varphi}_x^m, \psi\rangle| \lesssim 2^{-mn/2 - mr}$，模型界给 $|\langle\mathcal{R}_{m+1}f, \widehat{\varphi}_x^m\rangle| \lesssim 2^{-mn/2 - \alpha_0 m}$（$\alpha_0 \coloneqq \inf A$），故 $|\langle\widehat{\delta}\mathcal{R}_m f, \psi\rangle| \lesssim 2^{-(r + \alpha_0)m}$。由 $\gamma > 0$ 与 $r + \alpha_0 > 0$，两级数均几何收敛，故极限 $\mathcal{R}f \coloneqq \lim_{m\to\infty}\mathcal{R}_m f \in \mathcal{D}'({\mathbb{R}}^n)$ 存在。
 
   **第三步（局域界 (9.16) 与唯一性）**：记 $P_m\eta \coloneqq \sum_{y \in \Lambda_m} \eta(\varphi_y^m)\varphi_y^m$ 与 $\widehat{P}_m\eta \coloneqq \sum_{\widehat{\varphi}, z} \eta(\widehat{\varphi}_z^m)\widehat{\varphi}_z^m$。取 $2^{-m_0} \asymp \lambda$ 并伸缩展开
 
@@ -331,13 +331,13 @@ $$
 >
 >   （$\beta < \frac{2}{3}$）。在由多项式、噪声符号 $\Xi$（$|\Xi| = -\frac{5}{2} - \kappa$）与 $\mathcal{I}$ 递归生成的树正则性结构 $\mathcal{T}_{\Phi^4_3}$ 上，存在二参数重正化群变换 $M_\varepsilon = \exp(-C_1^\varepsilon L_1 - C_2^\varepsilon L_2)$ 及发散常数 $C_1^\varepsilon = c_1 \varepsilon^{-1} + O(1)$、$C_2^\varepsilon = \tilde{c}\ln\varepsilon^{-1} + O(1)$、$C_\varepsilon \coloneqq 3 C_1^\varepsilon - 9 C_2^\varepsilon$（$\tilde{c}$ 普适、$c_1$ 依赖 $\varrho$），使得：(1) 重正化模型 $M_\varepsilon \iota\xi_\varepsilon$ 依概率收敛于与 $\varrho$ 无关的极限容许模型 $(\widehat{\Pi}, \widehat{\Gamma})$；(2) 经典解 $\Phi_\varepsilon$ 在随机局部时间上依概率收敛于与 $\varrho$ 无关的唯一分布过程 $\Phi \in \mathcal{C}^{-1/2 - \kappa}$。
 
-**证明要点.** 核心是解映射的三步分解 $(\Phi_0, \xi_\varepsilon) \mapsto (\Phi_0, M_\varepsilon \iota\xi_\varepsilon) \mapsto \Phi \in \mathcal{D}^\gamma \mapsto \Phi_\varepsilon = \mathcal{R}^{M_\varepsilon\iota\xi_\varepsilon}\Phi$。(1) **确定性连续不动点**：将热核拆为奇异核 $K$ 与光滑核 $\widehat{K}$，抽象方程 $\Phi = \mathcal{K}(\Xi - \Phi^3) + \widehat{\mathcal{K}}(\Xi - \Phi^3) + G\Phi_0$ 因亚临界性（命题 9.12）在齐次度小于 $1$ 处仅有有限个树符号（如 $\mathcal{I}(\Xi)$ 阶 $-\frac{1}{2}-$、$\mathcal{I}(\Xi)^2$ 阶 $-1-$、$\mathcal{I}(\Xi)^3$ 阶 $-\frac{3}{2}-$、$\mathcal{I}(\mathcal{I}(\Xi)^3)\mathcal{I}(\Xi)^2$ 阶 $-\frac{1}{2}-$）。取 $\gamma > 1$，由抽象 Schauder 估计与定理 9.16，后两步对模型局部 Lipschitz 连续。(2) **BPHZ 重正化群与修正方程**：定义 $L_1 : \mathcal{I}(\Xi)^2 \mapsto \mathbf{1}$ 与 $L_2 : \mathcal{I}(\mathcal{I}(\Xi)^3)\mathcal{I}(\Xi)^2 \mapsto \mathbf{1}$。将 $\Phi \in \mathcal{D}^\gamma$ 展开至齐次度 $1$，直接计算模正齐次项有 $M_\varepsilon(\Xi - \Phi^3) = \Xi - (M_\varepsilon\Phi)^3 + (3 C_1^\varepsilon - 9 C_2^\varepsilon) M_\varepsilon\Phi$，故重构解严格满足 (9.18)。(3) **Wiener 混沌抵消**：在有效维数 $5$ 中，$K(z) \sim |z|_{\mathfrak{s}}^{-3}$，一阶 Wick 收缩 $C_1^\varepsilon = \int K_\varepsilon(z)^2\,\mathrm{d} z$ 被积阶为 $-6$，呈线性发散 $c_1\varepsilon^{-1}$；双圈卷积 $Q_\varepsilon = K_\varepsilon * K_\varepsilon$ 奇异阶为 $-1$，故 $C_2^\varepsilon = 2\int K(z)Q_\varepsilon(z)^2\,\mathrm{d} z$ 被积阶为 $-5$，呈对数发散 $\tilde{c}\ln\varepsilon^{-1}$（与卷八第 14 章 BPHZ 森林减除法同构）。抵消后有限个负齐次度树在混沌中全部收敛，交付与 $\varrho$ 无关的唯一极限 $\Phi$。 $\blacksquare$
+**证明要点.** 核心是解映射的三步分解 $(\Phi_0, \xi_\varepsilon) \mapsto (\Phi_0, M_\varepsilon \iota\xi_\varepsilon) \mapsto \Phi \in \mathcal{D}^\gamma \mapsto \Phi_\varepsilon = \mathcal{R}^{M_\varepsilon\iota\xi_\varepsilon}\Phi$。(1) **确定性连续不动点**：将热核拆为奇异核 $K$ 与光滑核 $\widehat{K}$，抽象方程 $\Phi = \mathcal{K}(\Xi - \Phi^3) + \widehat{\mathcal{K}}(\Xi - \Phi^3) + G\Phi_0$ 因亚临界性（命题 9.12）在齐次度小于 $1$ 处仅有有限个树符号（如 $\mathcal{I}(\Xi)$ 阶 $-\frac{1}{2}-$、$\mathcal{I}(\Xi)^2$ 阶 $-1-$、$\mathcal{I}(\Xi)^3$ 阶 $-\frac{3}{2}-$、$\mathcal{I}(\mathcal{I}(\Xi)^3)\mathcal{I}(\Xi)^2$ 阶 $-\frac{1}{2}-$）。取 $\gamma > 1$，由抽象 Schauder 估计与定理 9.16，后两步对模型局部 Lipschitz 连续。(2) **BPHZ 重正化群与修正方程**：定义 $L_1 : \mathcal{I}(\Xi)^2 \mapsto \mathbf{1}$（并延拓为 $\mathcal{I}(\Xi)^3 \mapsto 3\mathcal{I}(\Xi)$）与 $L_2 : \mathcal{I}(\mathcal{I}(\Xi)^2)\mathcal{I}(\Xi)^2 \mapsto \mathbf{1}$（并延拓为 $\mathcal{I}(\mathcal{I}(\Xi)^3)\mathcal{I}(\Xi)^2 \mapsto 3\mathcal{I}(\Xi)$）。将 $\Phi \in \mathcal{D}^\gamma$ 展开至齐次度 $1$，直接计算模正齐次项有 $M_\varepsilon(\Xi - \Phi^3) = \Xi - (M_\varepsilon\Phi)^3 + (3 C_1^\varepsilon - 9 C_2^\varepsilon) M_\varepsilon\Phi$，故重构解严格满足 (9.18)。(3) **Wiener 混沌抵消**：在有效维数 $5$ 中，$K(z) \sim |z|_{\mathfrak{s}}^{-3}$，一阶 Wick 收缩 $C_1^\varepsilon = \int K_\varepsilon(z)^2\,\mathrm{d} z$ 被积阶为 $-6$，呈线性发散 $c_1\varepsilon^{-1}$；两点协方差 $Q_\varepsilon = K_\varepsilon * \widetilde{K}_\varepsilon$（$\widetilde{K}_\varepsilon(z)\coloneqq K_\varepsilon(-z)$）奇异阶为 $-1$，故 $C_2^\varepsilon = 2\int K(z)Q_\varepsilon(z)^2\,\mathrm{d} z$ 被积阶为 $-5$，呈对数发散 $\tilde{c}\ln\varepsilon^{-1}$（与卷八第 14 章 BPHZ 森林减除法同构）。抵消后有限个负齐次度树在混沌中全部收敛，交付与 $\varrho$ 无关的唯一极限 $\Phi$。 $\blacksquare$
 
 > **注 9.18（仿控制微积分的平行 Fourier 视角）**：
   与实空间局域展开的正则性结构并行，**仿控制微积分**（paracontrolled calculus）借助 Littlewood–Paley 分解与 Bony 仿积 $fg = f \prec g + f \circ g + f \succ g$ 将全部奇性归入共振项 $f \circ g$。在 $\Phi^4_3$ 中令余项满足 $v = v' \prec \mathcal{I}({:\!\Psi^2\!:}) + v^\sharp$（$v^\sharp \in \mathcal{C}^{1+}$），借交换子引理 $(f \prec g) \circ h - f(g \circ h) \in \mathcal{C}^{\alpha+\beta+\gamma}$ 将病态乘积 $v \circ {:\!\Psi^2\!:}$ 化归为纯概率对象 $\mathcal{I}({:\!\Psi^2\!:}) \circ {:\!\Psi^2\!:}$ 的对数重正化，在周期 Fourier 框架下得到等价的局部适定性理论。
 
 > [!WARNING] 跳跃补偿缺失与奇异 SPDE 朴素离散的双重陷阱
-> 1. **遗漏小跳补偿与误用半鞅公式**：当 Lévy 过程属无穷变差区（如对称 $\alpha$-稳定过程 $\alpha \in [1, 2)$）时，在 (9.3) 中丢弃小跳补偿项将使跳跃和几乎必然发散；对一般 $u \in \mathcal{F}\setminus D(L)$（如例 9.10(b)），误套经典 It\^o 有限变差漂移展开亦会失效。
+> 1. **遗漏小跳补偿与误用半鞅公式**：当 Lévy 过程属无穷变差区（如对称 $\alpha$-稳定过程 $\alpha \in [1, 2)$）时，在 (9.3) 中丢弃小跳补偿项将使跳跃和几乎必然发散；对一般 $u \in \mathcal{F}\setminus D(L)$（如例 9.10(b)），误套经典 Itô 有限变差漂移展开亦会失效。
 > 2. **朴素离散奇异 SPDE 导致宏观平凡化**：直接离散未重正化的 $\partial_t u_N = (\Delta_N - m^2) u_N - \lambda u_N^3 + \sqrt{2}\,\xi_N$ 时，高频涨落诱导的有效质量 $m^2 + 3\lambda C_N$ 随网格加密呈 $\Theta(\ln N)$ 发散，导致宏观低频模态塌缩为零解而非收敛至非平凡场。只有显式补入发散 Wick 反项 $+3\lambda C_N u_N$，才能消除网格依赖。
 
 ## 9.4 数值实验：稳定跳跃涨落与二维 $\Phi^4_2$ Wick 重正化

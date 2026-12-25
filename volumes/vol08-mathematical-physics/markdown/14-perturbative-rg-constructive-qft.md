@@ -173,17 +173,18 @@ $$
 
 **证明概要.** 将 $L$ 个独立圈动量视作 ${\mathbb{R}}^{dL}$ 中的向量 $q = (q_1,\dots,q_L)$。沿任一线性子空间 $H \subset {\mathbb{R}}^{dL}$ 作径向伸缩 $q_H \mapsto \Lambda q_H$（固定补空间分量），对应于恰使流经某些内边的动量趋于无穷的子图 $\gamma_H \subseteq G$。该子空间方向上的渐近幂次恰为 $\omega(\gamma_H) = \dim(H) - 2 I(\gamma_H)$。利用 Hepp 扇区分解（将积分域按内边动量大小次序划分），每条扇区对应的嵌套子图链 $\gamma_1 \subsetneq \cdots \subsetneq \gamma_r \subseteq G$ 令积分化为嵌套径向变量 $\rho_1,\dots,\rho_r$ 的多重积分，各变量在大尺度端呈现 $\int_1^\infty \rho_j^{\omega(\gamma_j) - 1}\,\mathrm{d}\rho_j$。若一切子图（含 $G$ 自身）均满足 $\omega(\gamma_j) < 0$，则所有扇区积分一致绝对收敛。 $\blacksquare$
 
-要定量提取并抵消 $\omega(\gamma) \ge 0$ 的紫外发散，必须先选定**正规化**（regularization）方案使中间积分有限。三种核心方案的性质对照如表 14.1 所示。
+要定量提取并抵消 $\omega(\gamma) \ge 0$ 的紫外发散，必须先选定**正规化**（regularization）方案使中间积分有限。四种常用方案的性质对照如表 14.1 所示。
 
 
 
-**表 14.1：三类紫外正规化方案的结构与对称性对照**
+**表 14.1：四类紫外正规化方案的结构与对称性对照**
 
 
 
 | 方案 | 截断方式 | 保留对称性 | 特征与局限 |
 | --- | --- | --- | --- |
-| 动量截断 | $\|q\| \le \Lambda$ 或格点 | 正定性、反射正性 | 破缺规范与连续对称 |
+| 动量截断 | $\|q\| \le \Lambda$ | 欧氏旋转 | 破缺规范对称与反射正性 |
+| 格点 | 间距 $a > 0$ | 反射正性、规范对称 | 破缺连续时空对称 |
 | Pauli–Villars | 传播子差减重鬼场 | Lorentz、阿贝尔规范 | 鬼场带负模、非阿贝尔繁琐 |
 | 维数正规化 | $d = 4 - \varepsilon \in {\mathbb{C}}$ | Lorentz、BRST 规范 | 极点 $1/\varepsilon^k$；$\gamma_5$ 需特设 |
 
@@ -298,7 +299,7 @@ $$
 R(a) R(b) = R\bigl(R(a)b + a R(b) - ab\bigr),\qquad \forall a, b \in \mathcal{A}. \tag{14.20}
 $$
 
-维数正规化振幅给出一个代数特征标 $\phi \in G(\mathcal{A}) \coloneqq \operatorname{Hom}_{\mathrm{Alg}}(\mathcal{H}_{\mathrm{FG}}, \mathcal{A})$（无交并图对应振幅乘积）。利用余积与对极，$G(\mathcal{A})$ 在卷积乘法 $(\psi_1\star\psi_2)(\Gamma) \coloneqq m_{\mathcal{A}}\circ(\psi_1\otimes\psi_2)\circ\Delta(\Gamma)$ 下构成逆无穷幂幺群，单位元为 $e \coloneqq u_{\mathcal{A}}\circ\epsilon$，逆元为 $\psi^{\star(-1)} = \psi\circ S$。
+维数正规化振幅给出一个代数特征标 $\phi \in G(\mathcal{A}) \coloneqq \operatorname{Hom}_{\mathrm{Alg}}(\mathcal{H}_{\mathrm{FG}}, \mathcal{A})$（无交并图对应振幅乘积）。利用余积与对极，$G(\mathcal{A})$ 在卷积乘法 $(\psi_1\star\psi_2)(\Gamma) \coloneqq m_{\mathcal{A}}\circ(\psi_1\otimes\psi_2)\circ\Delta(\Gamma)$ 下构成射影幂幺群，单位元为 $e \coloneqq u_{\mathcal{A}}\circ\epsilon$，逆元为 $\psi^{\star(-1)} = \psi\circ S$。
 
 > [!IMPORTANT] 定理 14.13（Connes–Kreimer 代数 Birkhoff 分解定理）
 > 对任意特征标 $\phi \in G(\mathcal{A})$，存在唯一的分解
@@ -330,7 +331,7 @@ $$
 
 在无质量 $\phi^4_4$（$d = 4 - \varepsilon$）中，记单圈四点泡泡图为 $\gamma_1$，其截断振幅在动量尺度 $p$ 下为 $\phi(\gamma_1)(p) = \frac{a}{\varepsilon}(p^2/\mu^2)^{-\varepsilon/2}(1 + c_1\varepsilon + \cdots) = \frac{a}{\varepsilon} - \frac{a}{2}\ln\frac{p^2}{\mu^2} + a c_1 + O(\varepsilon)$（其中 $a = \frac{2}{(4\pi)^2}$），于是 $\phi_-(\gamma_1) = -\frac{a}{\varepsilon}$。考察两类典型两圈四点图：
 
-1. **双泡泡链图** $\Gamma_{\mathrm{ch}}$（两个单圈泡泡首尾相接）：含两个无交单圈发散子图（各自商图均为 $\gamma_1$），余积为 $\Delta(\Gamma_{\mathrm{ch}}) = \Gamma_{\mathrm{ch}}\otimes\mathbf{1} + \mathbf{1}\otimes\Gamma_{\mathrm{ch}} + 2\gamma_1\otimes\gamma_1$。因两圈因子化，记 $b(p) \coloneqq -\frac{a}{2}\ln\frac{p^2}{\mu^2} + a c_1$，有 $\phi(\Gamma_{\mathrm{ch}}) = (\frac{a}{\varepsilon} + b(p))^2$，代入式 (14.22) 得
+1. **双泡泡链图** $\Gamma_{\mathrm{ch}}$（两个单圈泡泡首尾相接）：两个单圈发散子图共用中间顶点，不构成无交子图族，各自的商图均为 $\gamma_1$，故余积为 $\Delta(\Gamma_{\mathrm{ch}}) = \Gamma_{\mathrm{ch}}\otimes\mathbf{1} + \mathbf{1}\otimes\Gamma_{\mathrm{ch}} + 2\gamma_1\otimes\gamma_1$。因两圈因子化，记 $b(p) \coloneqq -\frac{a}{2}\ln\frac{p^2}{\mu^2} + a c_1$，有 $\phi(\Gamma_{\mathrm{ch}}) = (\frac{a}{\varepsilon} + b(p))^2$，代入式 (14.22) 得
 
 $$
 \bar{\phi}(\Gamma_{\mathrm{ch}})
@@ -403,7 +404,7 @@ $$
   = j!\iint_{\Lambda^2}\bigl(C^j - 2 C_{1,\kappa}^j + C_\kappa^j\bigr)(x - y)\,\mathrm{d} x\,\mathrm{d} y.
 $$
 
-在二维 Fourier 空间，$|1 - \hat{\rho}(k/\kappa)| \le C_0\min(1, |k|/\kappa)$，由 Plancherel 定理直接得 $\|C - C_\kappa\|_{L^2({\mathbb{R}}^2)}^2 = \int_{{\mathbb{R}}^2}\frac{(1 - |\hat{\rho}(k/\kappa)|^2)^2}{(k^2 + m^2)^2}\frac{\mathrm{d}^2 k}{(2\pi)^2} = O(\kappa^{-2})$（对 $C - C_{1,\kappa}$ 同理）。利用 $|a^j - b^j| \le j|a - b|(|a|^{j-1} + |b|^{j-1})$、Cauchy–Schwarz 不等式以及对数奇性保证 $\|C\|_{L^{2(j-1)}(\Lambda-\Lambda)} < \infty$ 且 $\|C_\kappa\|_{L^{2(j-1)}}$ 一致有界，知上述二重积分以 $O(\kappa^{-1})$ 衰减，开方即得 $\|V_\Lambda - V_{\Lambda,\kappa}\|_{L^2(\mu_C)} \le C_1\kappa^{-1/2}$。结合式 (14.24) 即知 $V_{\Lambda,\kappa} \to V_\Lambda$ 在一切 $L^q(\mu_C)$ 中成立。
+在二维 Fourier 空间，$\rho$ 对称给出 $|1 - \hat{\rho}(k/\kappa)| \le C_0\min(1, |k|^2/\kappa^2)$，由 Plancherel 定理直接得 $\|C - C_\kappa\|_{L^2({\mathbb{R}}^2)}^2 = \int_{{\mathbb{R}}^2}\frac{(1 - |\hat{\rho}(k/\kappa)|^2)^2}{(k^2 + m^2)^2}\frac{\mathrm{d}^2 k}{(2\pi)^2} = O(\kappa^{-2})$（对 $C - C_{1,\kappa}$ 同理）。利用 $|a^j - b^j| \le j|a - b|(|a|^{j-1} + |b|^{j-1})$、Cauchy–Schwarz 不等式以及对数奇性保证 $\|C\|_{L^{2(j-1)}(\Lambda-\Lambda)} < \infty$ 且 $\|C_\kappa\|_{L^{2(j-1)}}$ 一致有界，知上述二重积分以 $O(\kappa^{-1})$ 衰减，开方即得 $\|V_\Lambda - V_{\Lambda,\kappa}\|_{L^2(\mu_C)} \le C_1\kappa^{-1/2}$。结合式 (14.24) 即知 $V_{\Lambda,\kappa} \to V_\Lambda$ 在一切 $L^q(\mu_C)$ 中成立。
 **第三步（双指数下尾估计与指数可积性）**：因 $V_\Lambda - V_{\Lambda,\kappa} \in \mathcal{P}_{\le 2n}$，由引理 14.15 与第二步得 $\|V_\Lambda - V_{\Lambda,\kappa}\|_{L^q} \le C_1 q^n \kappa^{-1/2}$（$\forall q \ge 2$）。给定充分大阈值 $t > 2B(\ln\kappa_0)^n$，选取 $\kappa(t) \coloneqq \exp\bigl((t/(2B))^{1/n}\bigr)$ 使式 (14.26) 恰为 $V_{\Lambda,\kappa(t)} \ge -t/2$。于是 $\{V_\Lambda \le -t\} \subseteq \{|V_\Lambda - V_{\Lambda,\kappa(t)}| \ge t/2\}$，由 Markov 不等式得 $\mu_C(V_\Lambda \le -t) \le \bigl(\frac{2}{t}\|V_\Lambda - V_{\Lambda,\kappa(t)}\|_{L^q}\bigr)^q \le \bigl(\frac{2 C_1 q^n}{t}\kappa(t)^{-1/2}\bigr)^q$。选取 $q = q(t) \coloneqq \bigl(\frac{t}{2e C_1}\bigr)^{1/n}\kappa(t)^{1/(2n)}$，当 $t \ge t_0$ 充分大时 $q(t) \ge 2$ 且底数为 $e^{-1}$，导出**双指数尾界**：
 
 $$
@@ -413,7 +414,7 @@ $$
 其中 $c_0, c_1 > 0$ 仅依赖 $P, |\Lambda|, m$。由于双指数衰减压倒任意线性指数 $e^{pt}$，分层积分 $\int e^{-p V_\Lambda}\,\mathrm{d}\mu_C \le e^{p t_0} + p\int_{t_0}^\infty e^{pt}\,\mu_C(V_\Lambda \le -t)\,\mathrm{d} t < \infty$ 对一切 $p \in [1, \infty)$ 成立。
 **第四步（$L^p$ 收敛与测度正定性）**：对截断势 $V_{\Lambda,\kappa_1}$ 重复第三步（在 $\kappa(t) \ge \kappa_1$ 时直接由 $V_{\Lambda,\kappa_1} \ge -t/2$ 知事件为空），得一致界 $\sup_\kappa \|e^{-V_{\Lambda,\kappa}}\|_{L^{2p}} < \infty$。由 $|e^{-a} - e^{-b}| \le |a - b|(e^{-a} + e^{-b})$ 与 Hölder 不等式知 $\|e^{-V_{\Lambda,\kappa}} - e^{-V_\Lambda}\|_{L^p} \le \|V_{\Lambda,\kappa} - V_\Lambda\|_{L^{2p}}(\|e^{-V_{\Lambda,\kappa}}\|_{L^{2p}} + \|e^{-V_\Lambda}\|_{L^{2p}}) \to 0$。又因 $V_\Lambda \in L^1(\mu_C)$ 几乎处处有限，故 $Z_\Lambda > 0$。 $\blacksquare$
 
-当维数升至 $d = 3$，情形发生本质跃迁。由定义 14.6，$\phi^4_3$ 虽仍超可重正化（$[\lambda] = 1$），但发散 1PI 图除单圈蝌蚪图（$\omega = 1$，由 Wick 正规序抵消）外，还包含两圈日落质量图（$\omega = 0$，对数发散）及至多三圈真空图。具体而言，有限体 $\phi^4_3$ 紫外截断作用量必须写成
+当维数升至 $d = 3$，情形发生本质跃迁。由定义 14.6，$\phi^4_3$ 虽仍超可重正化（$[\lambda] = 1$），但发散 1PI 图除单圈蝌蚪图（$\omega = 1$，由 Wick 正规序抵消）外，还包含两圈日落质量图（$\omega = 0$，对数发散）及至多四圈真空图。具体而言，有限体 $\phi^4_3$ 紫外截断作用量必须写成
 
 $$
 S_{\Lambda,\kappa}[\phi]
@@ -422,25 +423,25 @@ S_{\Lambda,\kappa}[\phi]
   + E_{\Lambda,\kappa}, \tag{14.28}
 $$
 
-其中二阶质量抵消项精确匹配日落图积分 $\delta m_\kappa^2 = \frac{\lambda^2}{6}\int_{{\mathbb{R}}^3} C_\kappa(x)^3\,\mathrm{d} x \sim \frac{\lambda^2}{96\pi^2}\ln\kappa$，而真空能抵消项 $E_{\Lambda,\kappa}$ 含线性发散（两圈 $\lambda^2\int C_\kappa^4 \sim \kappa$）与对数发散（三圈 $\lambda^3\ln\kappa$）。由于 $:\!\phi_\kappa^4\!:$ 本身在 $d = 3$ 中甚至不在 $L^2(\mu_C)$ 收敛，Nelson 的直接密度证明彻底失效，且极限相互作用测度 $\nu_\Lambda^{\phi^4_3}$ 与自由场测度 $\mu_C$ **相互奇异**（$\nu_\Lambda^{\phi^4_3} \perp \mu_C$）。
+其中二阶质量抵消项精确匹配日落图积分 $\delta m_\kappa^2 = \frac{\lambda^2}{6}\int_{{\mathbb{R}}^3} C_\kappa(x)^3\,\mathrm{d} x \sim \frac{\lambda^2}{96\pi^2}\ln\kappa$，而真空能抵消项 $E_{\Lambda,\kappa}$ 含线性发散（三圈 $\lambda^2\int C_\kappa^4 \sim \kappa$）与对数发散（四圈 $\lambda^3\ln\kappa$）。由于 $:\!\phi_\kappa^4\!:$ 本身在 $d = 3$ 中甚至不在 $L^2(\mu_C)$ 收敛，Nelson 的直接密度证明彻底失效，且极限相互作用测度 $\nu_\Lambda^{\phi^4_3}$ 与自由场测度 $\mu_C$ **相互奇异**（$\nu_\Lambda^{\phi^4_3} \perp \mu_C$）。
 
 > [!IMPORTANT] 定理 14.17（$\phi^4_3$ 构造存在性、OS 重构与 $d \ge 4$ 平凡性）
 > 设耦合 $\lambda > 0$，欧氏标量 $\phi^4_d$ 模型在维数 $d = 2, 3, 4$ 呈现以下完整构造图景：
 >
-> 1. **$d = 3$ 构造存在性**：在适当选取式 (14.28) 的抵消项 $(\delta m_\kappa^2, E_{\Lambda,\kappa})$ 后，有限体测度 $\mathrm{d}\nu_{\Lambda,\kappa} \coloneqq Z_{\Lambda,\kappa}^{-1} e^{-S_{\Lambda,\kappa}}\,\mathrm{d}\mu_C$ 在 $\kappa \to \infty$ 时弱收敛至非高斯测度 $\nu_\Lambda^{\phi^4_3}$；经由热力学极限 $\Lambda \uparrow {\mathbb{R}}^3$ 可得平移与旋转不变的无限体欧氏测度 $\nu^{\phi^4_3}$。
+> 1. **$d = 3$ 构造存在性**：在适当选取式 (14.28) 的抵消项 $(\delta m_\kappa^2, E_{\Lambda,\kappa})$ 后，有限体测度 $\mathrm{d}\nu_{\Lambda,\kappa} \coloneqq Z_{\Lambda,\kappa}^{-1} e^{-S_{\Lambda,\kappa}}\,\mathrm{d}\mu_C$ 在 $\kappa \to \infty$ 时弱收敛至非高斯测度 $\nu_\Lambda^{\phi^4_3}$；经由热力学极限 $\Lambda \uparrow {\mathbb{R}}^3$ 可得平移不变的无限体欧氏测度 $\nu^{\phi^4_3}$。
 > 2. **反射正性与 OS 公理重构**：在间距为 $a$ 的欧氏格点 $(a{\mathbb{Z}})^d$ 上，近邻差分动能加单点相互作用势 $\phi^4_d$ 严格满足 Osterwalder–Schrader 反射正性（回调第 13 章）；该性质在连续极限 $a \to 0$ 与无限体极限下保持。在 $d = 2, 3$（充分大质量 $m$ 或小 $\lambda/m^{4-d}$）下，结合簇展开可验证全部 OS 公理（OS0–OS4），经 OS 重构定理导出满足全部 Wightman 公理的非平凡相对论量子场论。
-> 3. **$d \ge 4$ 非微扰高斯平凡性（Aizenman–Duminil-Copin）**：当 $d \ge 4$（含临界维数 $d = 4$）时，任意近邻铁磁格点 $\phi^4_d$ 模型在标度极限下的任意非退化极限测度均必为广义高斯测度，即全部高阶连通 Schwinger 函数恒为零（$S_c^{(2n)} \equiv 0,\,\forall n \ge 2$）。
+> 3. **$d \ge 4$ 非微扰高斯平凡性（Aizenman–Duminil-Copin）**：当 $d \ge 4$（含临界维数 $d = 4$）时，任意近邻铁磁格点 $\phi^4_d$ 模型自对称相一侧（含临界点）所取的任意非退化标度极限均必为广义高斯测度，即全部高阶连通 Schwinger 函数恒为零（$S_c^{(2n)} \equiv 0,\,\forall n \ge 2$）。
 
 **主要构造路线与机制概述.** 对 (1)，历史上与近代形成了三条深刻互补的严格构造路线：
 (a) **Glimm 相空间胞腔展开**（Glimm–Jaffe）：将三维动量空间按几何壳层 $M_j \sim 2^j$ 切分，同时将位置空间划分为边长 $M_j^{-1}$ 的胞腔，在各尺度上局部抵消日落质量与真空发散，通过多尺度簇展开对有限体自由能建立一致上下界 $\exp(-C|\Lambda|) \le Z_{\Lambda,\kappa} \le \exp(C|\Lambda|)$；
-(b) **随机量化与正则性结构**（Hairer–Shen，衔接卷七第 9 章）：将 $\nu_\Lambda^{\phi^4_3}$ 视为三维动态 $\phi^4_3$ 抛物奇异 SPDE
+(b) **随机量化与正则性结构**（Hairer、Mourrat–Weber，衔接卷七第 9 章）：将 $\nu_\Lambda^{\phi^4_3}$ 视为三维动态 $\phi^4_3$ 抛物奇异 SPDE
 
 $$
 \partial_t \Phi
   = \Delta\Phi - m^2\Phi - \frac{\lambda}{3!}\Phi^3 + \bigl(\tfrac{\lambda}{2}c_\kappa - \delta m_\kappa^2\bigr)\Phi + \sqrt{2}\,\xi
 $$
 
-（$\xi$ 为时空白噪声）的唯一不变测度，用正则性结构或仿控微积分证明重正化流在全局时间适定且具强 Feller 紧性，直接构造出满足反射正性与旋转不变性的极限测度；
+（$\xi$ 为时空白噪声）的唯一不变测度，用正则性结构或仿控微积分证明重正化流在全局时间适定且具强 Feller 性，再由一致先验估计得到胎紧性，直接构造出满足反射正性与平移不变性的无限体极限测度；
 (c) **Barashkov–Gubinelli 变分构造**：将尺度演化高斯场视作柱 Brownian 运动积分 $W_\infty$，借 Boué–Dupuis 变分公式将自由能改写为随机控制极值
 
 $$
@@ -451,7 +452,7 @@ $$
 
 通过构造显式反奇性漂移 $u$ 精准抵消日落与三次随机项的紫外奇性，以纯概率论变分估计直接导出一致紧性与非高斯性。
 
-对 (3) 的平凡性机制（呼应第 12 章）：经 Griffiths–Simon 表示将格点 $\phi^4_d$ 化归为铁磁 Ising 自旋极限后，连通四点函数 $U_4(x_1,x_2,x_3,x_4)$ 满足 Lebowitz 负定不等式 $U_4 \le 0$，且由 Aizenman 随机电流切换引理受控于两份独立随机电流簇相交的概率 ${\mathbb{P}}(\mathcal{C}_1 \cap \mathcal{C}_2 \neq \varnothing)$。因随机电流簇具有二维随机游走型的有效分形维数 $2$，在 $d > 4$ 时两簇相交概率按格距幂律 $a^{d-4} \to 0$ 消逝；而在临界维数 $d = 4$，Aizenman–Duminil-Copin 借多尺度树图下界证明相交概率以对数速率 $O\bigl((\ln(1/a))^{-c}\bigr) \to 0$ 消逝，非微扰证实了例 14.10 中单圈 Landau 极点所预示的四维标量场连续极限平凡性。 $\blacksquare$
+对 (3) 的平凡性机制（呼应第 12 章）：经 Griffiths–Simon 表示将格点 $\phi^4_d$ 化归为铁磁 Ising 自旋极限后，连通四点函数 $U_4(x_1,x_2,x_3,x_4)$ 满足 Lebowitz 负定不等式 $U_4 \le 0$，且由 Aizenman 随机电流切换引理受控于两份独立随机电流簇相交的概率 ${\mathbb{P}}(\mathcal{C}_1 \cap \mathcal{C}_2 \neq \varnothing)$。因随机电流簇具有随机游走型的有效分形维数 $2$，在 $d > 4$ 时两簇相交概率按格距幂律 $a^{d-4} \to 0$ 消逝；而在临界维数 $d = 4$，Aizenman–Duminil-Copin 借多尺度分析改进树图界，证明相交概率以对数速率 $O\bigl((\ln(1/a))^{-c}\bigr) \to 0$ 消逝，非微扰证实了例 14.10 中单圈 Landau 极点所预示的四维标量场连续极限平凡性。 $\blacksquare$
 
 ### 格点单圈自能发散、Wick 正交矩阵元与零维 $\phi^4$ Padé–Borel 求和
 
@@ -528,7 +529,7 @@ assert abs(Z_pb - Z_ex) < 1e-7
 ```
 
 > [!WARNING] 微扰重正化与构造场论中的三类典型误区
-> 1. **Dyson 论点与 Borel 发散级数**：即使在严格构造的 $\phi^4_2$ 或 QED 中，微扰展开级数 $\sum c_n \lambda^n$ 的收敛半径亦恒为零。Dyson 论点一针见血地指出：若级数在 $\lambda = 0$ 某邻域收敛，则可解析延拓至 $\lambda < 0$，但负耦合下势能 $\frac{\lambda}{4!}\phi^4$ 下无界，真空瞬间隧穿崩塌，物理关联函数在 $\lambda = 0$ 必有本质奇点，从而微扰系数必以 $n!$ 速率增长。尽管如此，微扰展开并非失效：对 $\phi^4_2$ 与 $\phi^4_3$（小耦合），Eckmann–Magnen–Sénéor 与 Magnen–Sénéor 严格证明了全部 Schwinger 函数关于 $\lambda$ 具有**Borel 可和性**（Borel summability），即 Borel 变换沿正实轴解析延拓后的 Laplace 积分唯一恢复非微扰构造解。
+> 1. **Dyson 论点与 Borel 发散级数**：即使在严格构造的 $\phi^4_2$ 中，微扰展开级数 $\sum c_n \lambda^n$ 的收敛半径亦为零。Dyson 就 QED 提出的论点说明了其物理原因：若级数在 $\lambda = 0$ 某邻域收敛，则可解析延拓至 $\lambda < 0$，但负耦合下势能 $\frac{\lambda}{4!}\phi^4$ 下无界，真空瞬间隧穿崩塌，物理关联函数因而在 $\lambda = 0$ 处不解析，微扰系数呈 $n!$ 量级增长。尽管如此，微扰展开并非失效：对 $\phi^4_2$ 与 $\phi^4_3$（小耦合），Eckmann–Magnen–Sénéor 与 Magnen–Sénéor 严格证明了全部 Schwinger 函数关于 $\lambda$ 具有**Borel 可和性**（Borel summability），即 Borel 变换沿正实轴解析延拓后的 Laplace 积分唯一恢复非微扰构造解。
 > 2. **误以为 $:\!\phi^4\!:$ 的下无界性会破坏 Gibbs 测度可积性**：因为 $:\!\phi_\kappa^4\!: \ge -6 c_\kappa^2 \to -\infty$，常误判 $\int e^{-V_\Lambda}\,\mathrm{d}\mu_C$ 发散。定理 14.16 表明，仅当高频振幅异常巨大时 $V_\Lambda$ 才落入深负区域，而由 Nelson 超收缩性得到的双指数尾界 (14.27) 以绝对优势压倒线性指数发散。
 > 3. **混淆微扰可重正性与非微扰连续极限存在性**：$\phi^4_4$ 在微扰论中完美可重正化，每一圈阶均可由有限个抵消项吸收发散；但正 $\beta$-函数导致的紫外 Landau 极点与 Aizenman–Duminil-Copin 定理共同表明，其非微扰连续极限实际上是平凡自由场。真正的紫外完备性依赖渐近自由或非平凡紫外不动点。
 

@@ -85,7 +85,7 @@
     \begin{equation}\label{eq:ch9-spitzer}
       \Psi_q^+(\theta) = \exp\!\left(\int_0^\infty \frac{\dd t}{t}\,e^{-qt} \int_{(0,\infty)} \bigl(e^{i\theta x} - 1\bigr)\,\Prob(X_t \in \dd x)\right).
     \end{equation}
-    \item \textbf{谱负 L\'evy 过程首达时}：若 $X$ 无正跳（$\nu((0,\infty)) = 0$）且非单调非增，则 Laplace 指数 $\Psi(\lambda) \coloneqq \ln\E[e^{\lambda X_1}]$（$\lambda \ge 0$）严格凸且 $\lim_{\lambda\to\infty}\Psi(\lambda) = +\infty$；记其最大右逆 $\Phi(q) \coloneqq \sup\{\lambda \ge 0 : \Psi(\lambda) = q\}$。对 $a > 0$，首达时 $T_a^+ \coloneqq \inf\{t > 0 : X_t > a\}$ 在 $\{T_a^+ < \infty\}$ 上满足无越过性 $X_{T_a^+} = a$，且
+    \item \textbf{谱负 L\'evy 过程首达时}：若 $X$ 无正跳（$\nu((0,\infty)) = 0$）且非单调，则 Laplace 指数 $\Psi(\lambda) \coloneqq \ln\E[e^{\lambda X_1}]$（$\lambda \ge 0$）严格凸且 $\lim_{\lambda\to\infty}\Psi(\lambda) = +\infty$；记其最大右逆 $\Phi(q) \coloneqq \sup\{\lambda \ge 0 : \Psi(\lambda) = q\}$。对 $a > 0$，首达时 $T_a^+ \coloneqq \inf\{t > 0 : X_t > a\}$ 在 $\{T_a^+ < \infty\}$ 上满足无越过性 $X_{T_a^+} = a$，且
     \begin{equation}\label{eq:ch9-specneg}
       \E\!\left[e^{-q T_a^+}\mathbf{1}_{\{T_a^+ < \infty\}}\right] = e^{-\Phi(q) a}, \qquad q > 0.
     \end{equation}
@@ -213,7 +213,7 @@
   \]
   积分得 $y(t) \le (\frac{d C_N}{2\alpha t})^{d/\alpha}$，即 $\|T_t\|_{L^1 \to L^2} \le C t^{-d/(2\alpha)}$。由自伴性与半群律，$\|T_{2t}\|_{L^1 \to L^\infty} \le \|T_t\|_{L^2 \to L^\infty}\|T_t\|_{L^1 \to L^2} = \|T_t\|_{L^1 \to L^2}^2 \le C^2 t^{-d/\alpha}$，证得对角上界。
 
-  \textbf{非对角衰减与下界}：(1) 对强局部扩散型，取 Davies 指数微扰 $T_t^\psi f \coloneqq e^{-\psi} T_t(e^\psi f)$（$|\grad\psi| \le \gamma$），强局部性保证 $\langle -L^\psi u, u\rangle \ge \frac{1}{2}\mathcal{E}(u, u) - C\Lambda\gamma^2\|u\|_{L^2}^2$，重演 Nash 估计并优化 $\psi(z) = \gamma|z - y|$ 的斜率 $\gamma = \frac{|x - y|}{2 C \Lambda t}$ 即得高斯上界~\eqref{eq:ch9-aronson}；匹配下界由 Moser 抛物 Harnack 不等式沿测地链递推得出。(2) 对纯跳跃型，按 Meyer 截断在尺度 $r = t^{1/\alpha} \vee |x - y|$ 处分离大跳：小跳由截断 Davies 估计呈指数衰减，单次大跳跨越距离 $|x - y|$ 贡献密度 $t|x - y|^{-d-\alpha}$，结合非局部 Harnack 链即得~\eqref{eq:ch9-stable-hk}。
+  \textbf{非对角衰减与下界}：(1) 对强局部扩散型，取 Davies 指数微扰 $T_t^\psi f \coloneqq e^{-\psi} T_t(e^\psi f)$（$|\grad\psi| \le \gamma$），强局部性保证 $\langle -L^\psi u, u\rangle \ge \frac{1}{2}\mathcal{E}(u, u) - C\Lambda\gamma^2\|u\|_{L^2}^2$，重演 Nash 估计并优化 $\psi(z) = -\gamma|z - y|$ 的斜率 $\gamma = \frac{|x - y|}{2 C \Lambda t}$ 即得高斯上界~\eqref{eq:ch9-aronson}；匹配下界由 Moser 抛物 Harnack 不等式沿测地链递推得出。(2) 对纯跳跃型，按 Meyer 截断在尺度 $r = t^{1/\alpha} \vee |x - y|$ 处分离大跳：小跳由截断 Davies 估计呈指数衰减，单次大跳跨越距离 $|x - y|$ 贡献密度 $t|x - y|^{-d-\alpha}$，结合非局部 Harnack 链即得~\eqref{eq:ch9-stable-hk}。
 \end{proof}
 
 % ============================================================================
@@ -246,13 +246,13 @@
 \begin{theorem}[Da Prato--Debussche 技巧与二维 $\Phi^4_2$ 局部适定性]\label{thm:ch9-dpd-phi42}
   \idxtarget{idx:ch9-wick-renormalization}在二维环面 $\T^2 = (\R/\Z)^2$ 上，设 $\xi_N$ 为频率截断 $|k| \le N$ 的时空白噪声，$(\partial_t - \Delta + 1)\Psi_N = \xi_N$ 为线性平稳解，记逐点发散方差 $C_N \coloneqq \E[\Psi_N(t, x)^2] = \Theta(\ln N)$ 与 \term{Wick 幂} ${:\!\Psi_N^2\!:} \coloneqq \Psi_N^2 - C_N$、${:\!\Psi_N^3\!:} \coloneqq \Psi_N^3 - 3 C_N \Psi_N$。考察带抵消项的截断方程
   \begin{equation}\label{eq:ch9-phi42}
-    (\partial_t - \Delta + 1) u_N = -\bigl(u_N^3 - 3 C_N u_N\bigr) + \xi_N, \qquad u_N(0) = u_0.
+    (\partial_t - \Delta + 1) u_N = -\bigl(u_N^3 - 3 C_N u_N\bigr) + \xi_N, \qquad u_N(0) = \Psi_N(0) + v_0.
   \end{equation}
   则：(1) 对任意 $\kappa > 0$ 与 $p \ge 1$，$(\Psi_N, {:\!\Psi_N^2\!:}, {:\!\Psi_N^3\!:})$ 在 $C([0, T]; \mathcal{C}^{-\kappa}(\T^2))^3$ 中依 $L^p(\Omega)$ 收敛于截断无关极限 $(\Psi, {:\!\Psi^2\!:}, {:\!\Psi^3\!:})$；(2) 作余项分解 $u_N = \Psi_N + v_N$，则 $v_N$ 满足无发散常数的余项方程
   \begin{equation}\label{eq:ch9-dpd-v}
     (\partial_t - \Delta + 1) v_N = -v_N^3 - 3\Psi_N v_N^2 - 3\,{:\!\Psi_N^2\!:}\,v_N - {:\!\Psi_N^3\!:},
   \end{equation}
-  且对 $u_0 - \Psi(0) \in \mathcal{C}^\beta(\T^2)$（$\beta \in (\kappa, 2-\kappa)$），存在随机局部时间 $T^* > 0$ 使 $v_N \to v$ 在 $C([0, T^*); \mathcal{C}^\beta(\T^2))$ 中依概率收敛于极限方程的唯一温和解，从而 $u \coloneqq \Psi + v$ 给出 $\Phi^4_2$ 的唯一局部重正化解。
+  且对 $v_0 \in \mathcal{C}^\beta(\T^2)$（$\beta \in (\kappa, 2-\kappa)$），存在随机局部时间 $T^* > 0$ 使 $v_N \to v$ 在 $C([0, T^*); \mathcal{C}^\beta(\T^2))$ 中依概率收敛于极限方程的唯一温和解，从而 $u \coloneqq \Psi + v$ 给出 $\Phi^4_2$ 的唯一局部重正化解。
 \end{theorem}
 
 \begin{proof}
@@ -289,10 +289,10 @@
   \end{enumerate}
 \end{definition}
 
-经典多项式空间 $T = \R[X_1,\dots,X_n]$ 配 $\Gamma_h X^k = (X - h)^k$ 还原标准 H\"older 空间 $C^\gamma$（$\gamma \notin \N$）；第~3 章受控粗糙路径对应 $A = \{\alpha-1, 2\alpha-1, 0, \alpha\}$ 的结构。将抽象系数 $f \in \mathcal{D}^\gamma$ 粘合为具体 Schwartz 分布的核心定理如下。
+经典多项式空间 $T = \R[X_1,\dots,X_n]$ 配 $\Gamma_h X^k = (X - h)^k$ 还原标准 H\"older 空间 $C^\gamma$（$\gamma \notin \N$）；第~3 章受控粗糙路径对应 $A = \{\alpha-1, 2\alpha-1, 0, \alpha\}$ 的结构。将抽象系数 $f \in \mathcal{D}^\gamma$ 粘合为具体广义函数（分布）的核心定理如下。
 
 \begin{theorem}[重构定理（Reconstruction Theorem）]\label{thm:ch9-reconstruction}
-  设 $\mathcal{T} = (A, T, G)$ 为正则性结构，$(\Pi, \Gamma)$ 为其模型且 $\gamma > 0$。则存在唯一连续线性算子 $\mathcal{R} : \mathcal{D}^\gamma \to \Sch'(\R^n)$（\term{重构算子}），使对紧集 $K$、$x \in K$、$\phi \in \mathcal{B}_r$（$r > |\inf A|$）与 $\lambda \in (0, 1]$ 局部一致成立
+  设 $\mathcal{T} = (A, T, G)$ 为正则性结构，$(\Pi, \Gamma)$ 为其模型且 $\gamma > 0$。则存在唯一连续线性算子 $\mathcal{R} : \mathcal{D}^\gamma \to \mathcal{D}'(\R^n)$（\term{重构算子}），使对紧集 $K$、$x \in K$、$\phi \in \mathcal{B}_r$（$r > |\inf A|$）与 $\lambda \in (0, 1]$ 局部一致成立
   \begin{equation}\label{eq:ch9-reconstruct}
     \bigl|(\mathcal{R}f - \Pi_x f(x))(\phi_x^\lambda)\bigr| \lesssim \lambda^\gamma.
   \end{equation}
@@ -302,7 +302,7 @@
 \begin{proof}
   以欧氏缩放（$|\mathfrak{s}| = n$）给出完整小波证明（抛物缩放仅换用抛物二进格点，论证平行）。取阶数 $r > |\inf A|$ 的紧支 $C^r$ 正交 Daubechies 尺度函数 $\varphi$，满足整平移正交性 $\langle\varphi(\cdot), \varphi(\cdot - k)\rangle = \delta_{k,0}$、细化方程 $2^{-n/2}\varphi(x/2) = \sum_k a_k \varphi(x - k)$（有限和），且伴随有限母小波集 $\Phi$ 对次数不超过 $r$ 的多项式具消失矩 $\int \widehat{\varphi}(x) P(x)\,\dd x = 0$。记 $\Lambda_m \coloneqq 2^{-m}\Z^n$、$\varphi_x^m(y) \coloneqq 2^{mn/2}\varphi(2^m(y - x))$、$V_m \coloneqq \mathrm{span}\{\varphi_x^m : x \in \Lambda_m\}$ 及正交补 $\widehat{V}_{m+1} \coloneqq \mathrm{span}\{\widehat{\varphi}_x^m : x \in \Lambda_m,\, \widehat{\varphi} \in \Phi\}$。
 
-  \textbf{第一步（多尺度逼近）}：令 $(\mathcal{R}_m f)(y) \coloneqq \sum_{x \in \Lambda_m} (\Pi_x f(x))(\varphi_x^m)\,\varphi_x^m(y) \in V_m$，拆差分 $\mathcal{R}_{m+1}f - \mathcal{R}_m f = \delta\mathcal{R}_m f + \widehat{\delta}\mathcal{R}_m f \in V_m \oplus \widehat{V}_{m+1}$。利用细化方程（$a_k^m \coloneqq a_{2^m k}$）与 $\Pi_x = \Pi_{x+k}\Gamma_{x+k,x}$：
+  \textbf{第一步（多尺度逼近）}：令 $(\mathcal{R}_m f)(y) \coloneqq \sum_{x \in \Lambda_m} (\Pi_x f(x))(\varphi_x^m)\,\varphi_x^m(y) \in V_m$，拆差分 $\mathcal{R}_{m+1}f - \mathcal{R}_m f = \delta\mathcal{R}_m f + \widehat{\delta}\mathcal{R}_m f \in V_m \oplus \widehat{V}_{m+1}$。利用细化方程（$a_k^m \coloneqq a_{2^{m+1} k}$）与 $\Pi_x = \Pi_{x+k}\Gamma_{x+k,x}$：
   \[
     \langle \delta\mathcal{R}_m f, \varphi_x^m \rangle
     = \sum_{k \in \Lambda_{m+1}} a_k^m \Bigl(\Pi_{x+k}\bigl(f(x+k) - \Gamma_{x+k,x} f(x)\bigr)\Bigr)(\varphi_{x+k}^{m+1}).
@@ -312,7 +312,7 @@
     \bigl|\langle \delta\mathcal{R}_m f, \varphi_x^m \rangle\bigr| \lesssim 2^{-\gamma m - mn/2}.
   \end{equation}
 
-  \textbf{第二步（$\Sch'$ 收敛）}：对紧支 $\psi \in C_c^r(\R^n)$，因 $|\langle\varphi_x^m, \psi\rangle| \lesssim 2^{-mn/2}$ 且有效格点 $O(2^{mn})$ 个，由~\eqref{eq:ch9-rec-vm} 得 $|\langle\delta\mathcal{R}_m f, \psi\rangle| \lesssim 2^{-\gamma m}$。在 $\widehat{V}_{m+1}$ 上，消失矩给 $|\langle\widehat{\varphi}_x^m, \psi\rangle| \lesssim 2^{-mn/2 - mr}$，模型界给 $|\langle\mathcal{R}_{m+1}f, \widehat{\varphi}_x^m\rangle| \lesssim 2^{-mn/2 - \alpha_0 m}$（$\alpha_0 \coloneqq \inf A$），故 $|\langle\widehat{\delta}\mathcal{R}_m f, \psi\rangle| \lesssim 2^{-(r + \alpha_0)m}$。由 $\gamma > 0$ 与 $r + \alpha_0 > 0$，两级数均几何收敛，故极限 $\mathcal{R}f \coloneqq \lim_{m\to\infty}\mathcal{R}_m f \in \Sch'(\R^n)$ 存在。
+  \textbf{第二步（$\mathcal{D}'$ 收敛）}：对紧支 $\psi \in C_c^r(\R^n)$，因 $|\langle\varphi_x^m, \psi\rangle| \lesssim 2^{-mn/2}$ 且有效格点 $O(2^{mn})$ 个，由~\eqref{eq:ch9-rec-vm} 得 $|\langle\delta\mathcal{R}_m f, \psi\rangle| \lesssim 2^{-\gamma m}$。在 $\widehat{V}_{m+1}$ 上，消失矩给 $|\langle\widehat{\varphi}_x^m, \psi\rangle| \lesssim 2^{-mn/2 - mr}$，模型界给 $|\langle\mathcal{R}_{m+1}f, \widehat{\varphi}_x^m\rangle| \lesssim 2^{-mn/2 - \alpha_0 m}$（$\alpha_0 \coloneqq \inf A$），故 $|\langle\widehat{\delta}\mathcal{R}_m f, \psi\rangle| \lesssim 2^{-(r + \alpha_0)m}$。由 $\gamma > 0$ 与 $r + \alpha_0 > 0$，两级数均几何收敛，故极限 $\mathcal{R}f \coloneqq \lim_{m\to\infty}\mathcal{R}_m f \in \mathcal{D}'(\R^n)$ 存在。
 
   \textbf{第三步（局域界~\eqref{eq:ch9-reconstruct} 与唯一性）}：记 $P_m\eta \coloneqq \sum_{y \in \Lambda_m} \eta(\varphi_y^m)\varphi_y^m$ 与 $\widehat{P}_m\eta \coloneqq \sum_{\widehat{\varphi}, z} \eta(\widehat{\varphi}_z^m)\widehat{\varphi}_z^m$。取 $2^{-m_0} \asymp \lambda$ 并伸缩展开
   \[
@@ -332,7 +332,7 @@
 \end{theorem}
 
 \begin{proof}[证明要点]
-  核心是解映射的三步分解 $(\Phi_0, \xi_\varepsilon) \mapsto (\Phi_0, M_\varepsilon \iota\xi_\varepsilon) \mapsto \Phi \in \mathcal{D}^\gamma \mapsto \Phi_\varepsilon = \mathcal{R}^{M_\varepsilon\iota\xi_\varepsilon}\Phi$。(1) \textbf{确定性连续不动点}：将热核拆为奇异核 $K$ 与光滑核 $\widehat{K}$，抽象方程 $\Phi = \mathcal{K}(\Xi - \Phi^3) + \widehat{\mathcal{K}}(\Xi - \Phi^3) + G\Phi_0$ 因亚临界性（命题~\ref{prop:ch9-she-subcrit}）在齐次度小于 $1$ 处仅有有限个树符号（如 $\mathcal{I}(\Xi)$ 阶 $-\frac{1}{2}-$、$\mathcal{I}(\Xi)^2$ 阶 $-1-$、$\mathcal{I}(\Xi)^3$ 阶 $-\frac{3}{2}-$、$\mathcal{I}(\mathcal{I}(\Xi)^3)\mathcal{I}(\Xi)^2$ 阶 $-\frac{1}{2}-$）。取 $\gamma > 1$，由抽象 Schauder 估计与定理~\ref{thm:ch9-reconstruction}，后两步对模型局部 Lipschitz 连续。(2) \textbf{BPHZ 重正化群与修正方程}：定义 $L_1 : \mathcal{I}(\Xi)^2 \mapsto \mathbf{1}$ 与 $L_2 : \mathcal{I}(\mathcal{I}(\Xi)^3)\mathcal{I}(\Xi)^2 \mapsto \mathbf{1}$。将 $\Phi \in \mathcal{D}^\gamma$ 展开至齐次度 $1$，直接计算模正齐次项有 $M_\varepsilon(\Xi - \Phi^3) = \Xi - (M_\varepsilon\Phi)^3 + (3 C_1^\varepsilon - 9 C_2^\varepsilon) M_\varepsilon\Phi$，故重构解严格满足~\eqref{eq:ch9-phi43}。(3) \textbf{Wiener 混沌抵消}：在有效维数 $5$ 中，$K(z) \sim |z|_{\mathfrak{s}}^{-3}$，一阶 Wick 收缩 $C_1^\varepsilon = \int K_\varepsilon(z)^2\,\dd z$ 被积阶为 $-6$，呈线性发散 $c_1\varepsilon^{-1}$；双圈卷积 $Q_\varepsilon = K_\varepsilon * K_\varepsilon$ 奇异阶为 $-1$，故 $C_2^\varepsilon = 2\int K(z)Q_\varepsilon(z)^2\,\dd z$ 被积阶为 $-5$，呈对数发散 $\tilde{c}\ln\varepsilon^{-1}$（与卷八第~14 章 BPHZ 森林减除法同构）。抵消后有限个负齐次度树在混沌中全部收敛，交付与 $\varrho$ 无关的唯一极限 $\Phi$。
+  核心是解映射的三步分解 $(\Phi_0, \xi_\varepsilon) \mapsto (\Phi_0, M_\varepsilon \iota\xi_\varepsilon) \mapsto \Phi \in \mathcal{D}^\gamma \mapsto \Phi_\varepsilon = \mathcal{R}^{M_\varepsilon\iota\xi_\varepsilon}\Phi$。(1) \textbf{确定性连续不动点}：将热核拆为奇异核 $K$ 与光滑核 $\widehat{K}$，抽象方程 $\Phi = \mathcal{K}(\Xi - \Phi^3) + \widehat{\mathcal{K}}(\Xi - \Phi^3) + G\Phi_0$ 因亚临界性（命题~\ref{prop:ch9-she-subcrit}）在齐次度小于 $1$ 处仅有有限个树符号（如 $\mathcal{I}(\Xi)$ 阶 $-\frac{1}{2}-$、$\mathcal{I}(\Xi)^2$ 阶 $-1-$、$\mathcal{I}(\Xi)^3$ 阶 $-\frac{3}{2}-$、$\mathcal{I}(\mathcal{I}(\Xi)^3)\mathcal{I}(\Xi)^2$ 阶 $-\frac{1}{2}-$）。取 $\gamma > 1$，由抽象 Schauder 估计与定理~\ref{thm:ch9-reconstruction}，后两步对模型局部 Lipschitz 连续。(2) \textbf{BPHZ 重正化群与修正方程}：定义 $L_1 : \mathcal{I}(\Xi)^2 \mapsto \mathbf{1}$（并延拓为 $\mathcal{I}(\Xi)^3 \mapsto 3\mathcal{I}(\Xi)$）与 $L_2 : \mathcal{I}(\mathcal{I}(\Xi)^2)\mathcal{I}(\Xi)^2 \mapsto \mathbf{1}$（并延拓为 $\mathcal{I}(\mathcal{I}(\Xi)^3)\mathcal{I}(\Xi)^2 \mapsto 3\mathcal{I}(\Xi)$）。将 $\Phi \in \mathcal{D}^\gamma$ 展开至齐次度 $1$，直接计算模正齐次项有 $M_\varepsilon(\Xi - \Phi^3) = \Xi - (M_\varepsilon\Phi)^3 + (3 C_1^\varepsilon - 9 C_2^\varepsilon) M_\varepsilon\Phi$，故重构解严格满足~\eqref{eq:ch9-phi43}。(3) \textbf{Wiener 混沌抵消}：在有效维数 $5$ 中，$K(z) \sim |z|_{\mathfrak{s}}^{-3}$，一阶 Wick 收缩 $C_1^\varepsilon = \int K_\varepsilon(z)^2\,\dd z$ 被积阶为 $-6$，呈线性发散 $c_1\varepsilon^{-1}$；两点协方差 $Q_\varepsilon = K_\varepsilon * \widetilde{K}_\varepsilon$（$\widetilde{K}_\varepsilon(z)\coloneqq K_\varepsilon(-z)$）奇异阶为 $-1$，故 $C_2^\varepsilon = 2\int K(z)Q_\varepsilon(z)^2\,\dd z$ 被积阶为 $-5$，呈对数发散 $\tilde{c}\ln\varepsilon^{-1}$（与卷八第~14 章 BPHZ 森林减除法同构）。抵消后有限个负齐次度树在混沌中全部收敛，交付与 $\varrho$ 无关的唯一极限 $\Phi$。
 \end{proof}
 
 \begin{remark}[仿控制微积分的平行 Fourier 视角]\label{rem:ch9-paracontrolled}

@@ -418,7 +418,7 @@ $$
 >
 > $$
 > {\mathbb{P}}\!\left(\exists t\ge 1 : M_t \ge \frac{1}{\alpha}\right)
->     = {\mathbb{P}}\!\left(\sup_{t\ge 1} M_t \ge \frac{1}{\alpha}\right)
+>     \le {\mathbb{P}}\!\left(\sup_{t\ge 1} M_t \ge \frac{1}{\alpha}\right)
 >     \le \alpha. \tag{16.7}
 > $$
 >
@@ -457,7 +457,7 @@ $$
   \implies {\mathbb{P}}(\tau\le T)\le \alpha.
 $$
 
-令 $T\to\infty$，由概率测度下连续性即证 (16.7)。
+令 $T\to\infty$，由概率测度下连续性得 ${\mathbb{P}}(\exists t\ge 1 : M_t \ge c) \le 1/c$（对一切 $c>0$）；取 $c\uparrow 1/\alpha$ 并由测度上连续性即得 ${\mathbb{P}}(\sup_{t\ge 1} M_t \ge 1/\alpha) = \lim_{c\uparrow 1/\alpha}{\mathbb{P}}(\exists t\ge 1 : M_t \ge c) \le \alpha$，证毕 (16.7)。
 
 (2) 由测度变换（$\mathrm{d} P_1 = L_t\,\mathrm{d} P_0$ 于 $\mathcal{F}_t$ 上）与停时分解 $\{L_\tau\ge A\} = \bigsqcup_{t=1}^\infty \{\tau=t,\, L_t\ge A\}$，得
 

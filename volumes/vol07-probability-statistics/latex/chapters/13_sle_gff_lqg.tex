@@ -181,7 +181,7 @@ $\mathrm{SLE}_\kappa$ 家族中有两个特殊参数具有极强的几何刚性�
 \end{tabularx}
 \end{center}
 
-\noindent 作为共形限制性与局域性协同作用的里程碑应用，考虑平面标准布朗运动 $B[0, 1]$ 的\term{外边界}（frontier，即 $\C \setminus B[0, 1]$ 无界分支的边界）。因为平面布朗运动具有强 Markov 性与共形不变性，其包络在远离起点的紧包 $A$ 上满足与 $\mathrm{SLE}_6$ 完全相同的局域性，进而可证 $\mathrm{SLE}_6$ 包络 $K_t$ 的外边界局部与平面布朗外边界同分布；另一方面，由 Lawler--Schramm--Werner 对偶定理，$\mathrm{SLE}_6$ 包络的外边界正是单侧 $5/8$-限制测度对应的简单曲线 $\mathrm{SLE}_{8/3}$。结合 Beffara 维数公式 \eqref{eq:ch13-beffara-dim}（或布朗相交指数 $\xi(2, 1) = 2/3$），立得平面布朗外边界的精确 Hausdorff 维数为
+\noindent 作为共形限制性与局域性协同作用的里程碑应用，考虑平面标准布朗运动 $B[0, 1]$ 的\term{外边界}（frontier，即 $\C \setminus B[0, 1]$ 无界分支的边界）。因为平面布朗运动具有强 Markov 性与共形不变性，其包络在远离起点的紧包 $A$ 上满足与 $\mathrm{SLE}_6$ 完全相同的局域性，进而可证 $\mathrm{SLE}_6$ 包络 $K_t$ 的外边界局部与平面布朗外边界同分布；另一方面，由 Lawler--Schramm--Werner 对偶定理，$\mathrm{SLE}_6$ 包络的外边界局部绝对连续于 $\mathrm{SLE}_{8/3}$。结合 Beffara 维数公式 \eqref{eq:ch13-beffara-dim}（或平面布朗二路径不连通指数 $\xi(2, 0) = 2/3$），立得平面布朗外边界的精确 Hausdorff 维数为
 \[
   \dim_{\mathcal{H}}\bigl(\partial_{\mathrm{out}} B[0, 1]\bigr) = 1 + \frac{8/3}{8} = \frac{4}{3},
 \]
@@ -247,7 +247,7 @@ $\mathrm{SLE}_\kappa$ 家族中有两个特殊参数具有极强的几何刚性�
 虽然二维 GFF 不能逐点取值，但其沿圆周的均匀平均是一个光滑良定的随机过程，且蕴含极简的布朗结构。
 
 \begin{proposition}[圆平均过程是标准一维布朗运动]\label{prop:ch13-circle-average}\idxtarget{idx:ch13-circle-average}
-设 $h$ 为 $D$ 上的零边界 GFF。对任意 $z \in D$ 及 $0 < \varepsilon < \dist(z, \partial D)$，记 $\rho_{z, \varepsilon}$ 为圆周 $\partial B(z, \varepsilon)$ 上的均匀概率测度，定义\term{圆平均} $h_\varepsilon(z) \coloneqq (h, \rho_{z, \varepsilon})$。则存在 $(z, \varepsilon) \mapsto h_\varepsilon(z)$ 的联合 $\eta$-H\"older 连续修正（对任意 $\eta < 1/2$），且对固定 $z \in D$ 与任意 $0 < \varepsilon_2 \le \varepsilon_1 < \dist(z, \partial D)$，精确成立
+设 $h$ 为单连通区域 $D$ 上的零边界 GFF。对任意 $z \in D$ 及 $0 < \varepsilon < \dist(z, \partial D)$，记 $\rho_{z, \varepsilon}$ 为圆周 $\partial B(z, \varepsilon)$ 上的均匀概率测度，定义\term{圆平均} $h_\varepsilon(z) \coloneqq (h, \rho_{z, \varepsilon})$。则存在 $(z, \varepsilon) \mapsto h_\varepsilon(z)$ 的联合 $\eta$-H\"older 连续修正（对任意 $\eta < 1/2$），且对固定 $z \in D$ 与任意 $0 < \varepsilon_2 \le \varepsilon_1 < \dist(z, \partial D)$，精确成立
 \begin{equation}\label{eq:ch13-circ-cov}
   \Cov\bigl(h_{\varepsilon_1}(z),\, h_{\varepsilon_2}(z)\bigr) = -\ln \varepsilon_1 + \ln R(z, D).
 \end{equation}
@@ -320,7 +320,7 @@ $\mathrm{SLE}_\kappa$ 家族中有两个特殊参数具有极强的几何刚性�
   \limsup_{\varepsilon\downarrow 0} \frac{h_\varepsilon(z)}{\sqrt{2\ln(1/\varepsilon)\ln\ln\ln(1/\varepsilon)}} = 1, \quad
   \liminf_{\varepsilon\downarrow 0} \frac{h_\varepsilon(z)}{\sqrt{2\ln(1/\varepsilon)\ln\ln\ln(1/\varepsilon)}} = -1.
 \]
-可见当 $\varepsilon \downarrow 0$ 时，圆平均 $h_\varepsilon(z)$ 在 $+\infty$ 与 $-\infty$ 之间无限次剧烈震荡，故 $h$ 绝不可能几乎必然由局部可积函数表示，更不存在逐点最大值。若转而考察 $N \times N$ 正方格上的离散零边界 GFF（$\Cov(h_N) = 2\pi(-\Delta_{\mathrm{disc}})^{-1}$，单点方差 $\Var(h_N(x)) = \ln N + O(1)$），共有 $N^2$ 个格点：独立同分布的 $N^2$ 个方差为 $\ln N$ 的高斯变量之最大值渐近为 $2\ln N - \frac{1}{4}\ln\ln N + O(1)$，而二维离散 GFF 的全局最大值却渐近为
+可见当 $\varepsilon \downarrow 0$ 时，圆平均 $h_\varepsilon(z)$ 在 $+\infty$ 与 $-\infty$ 之间无限次剧烈震荡，故 $h$ 绝不可能几乎必然由局部可积函数表示，更不存在逐点最大值。若转而考察 $N \times N$ 正方格上的离散零边界 GFF（$\Cov(h_N) = 2\pi(-\Delta_{\mathrm{disc}})^{-1}$，单点方差 $\Var(h_N(x)) = \ln N + O(1)$），共有 $N^2$ 个格点：独立同分布的 $N^2$ 个方差为 $\ln N$ 的高斯变量之最大值渐近为 $2\ln N - \frac{1}{4}\ln\ln N + O_{\Prob}(1)$，而二维离散 GFF 的全局最大值却渐近为
 \[
   \max_{x \in \{1,\dots,N-1\}^2} h_N(x) = 2\ln N - \frac{3}{4}\ln\ln N + O_{\Prob}(1).
 \]

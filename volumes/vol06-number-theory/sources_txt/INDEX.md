@@ -9,7 +9,7 @@
   L1 (p.12): 5 Successive Minima and lattice point enumerator
   L1 (p.14): 6 An application: Bombieri-Vaaler extension of Siegel's lemma
 
-## chambert_loir_arakelov.txt (1710 lines, 29 pp)
+## chambert_loir_arakelov.txt (1658 lines, 29 pp)
 
   L1 (p.1): 1. Introduction
   L1 (p.2): 2. Arithmetic intersection numbers

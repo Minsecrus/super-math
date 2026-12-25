@@ -6,7 +6,7 @@
 
 ### 一、全卷脉络与主要参考
 
-- **第一编：计数组合与解析组合（第 1–2 章）**：生成函数、Möbius 反演、P\'olya 计数，以及借复分析奇点与鞍点做系数渐近估计。参考 **R. Stanley**、**H. Wilf** 与 **Flajolet–Sedgewick**。
+- **第一编：计数组合与解析组合（第 1–2 章）**：生成函数、Möbius 反演、Pólya 计数，以及借复分析奇点与鞍点做系数渐近估计。参考 **R. Stanley**、**H. Wilf** 与 **Flajolet–Sedgewick**。
 - **第二编：极值、概率、加性与谱图论（第 3–6 章）**：极值图论、概率方法与随机图相变、加性组合、布尔函数 Fourier 分析与性质检测，以及图 Laplacian 与扩图构造。参考 **Y. Zhao**、**R. O'Donnell**、**D. Spielman** 与 **S. Vadhan**。
 - **第三编：组合优化、近似与博弈（第 7–9 章）**：网络流与匹配对偶、拟阵与次模优化、近似与在线算法，以及算法博弈论、机制设计与分布式共识。参考 **J. Erickson**、**A. Schrijver**、**Williamson–Shmoys** 与 **T. Roughgarden**。
 - **第四编：形式语言与可计算性（第 10 章）**：自动机、时序逻辑、图灵机不可判定性与 Kolmogorov 复杂度。参考 **B. Barak**。

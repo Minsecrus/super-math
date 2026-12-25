@@ -37,7 +37,7 @@ $$
 {\mathbb{P}}\left(\bigcap_{k=m}^N A_k^c\right) = \prod_{k=m}^N \bigl(1 - {\mathbb{P}}(A_k)\bigr) \le \exp\left(-\sum_{k=m}^N {\mathbb{P}}(A_k)\right).
 $$
 
-  因 $\sum_{k=m}^\infty {\mathbb{P}}(A_k) = \infty$，令 $N \to \infty$ 由测度下连续性即得 ${\mathbb{P}}\bigl(\bigcap_{k=m}^\infty A_k^c\bigr) = 0$，再对 $m \ge 1$ 取可数并知 ${\mathbb{P}}\bigl(\bigcup_{m=1}^\infty \bigcap_{k=m}^\infty A_k^c\bigr) = 0$，故 ${\mathbb{P}}(A_n \text{ i.o.}) = 1$。 $\blacksquare$
+  因 $\sum_{k=m}^\infty {\mathbb{P}}(A_k) = \infty$，令 $N \to \infty$ 由测度上连续性即得 ${\mathbb{P}}\bigl(\bigcap_{k=m}^\infty A_k^c\bigr) = 0$，再对 $m \ge 1$ 取可数并知 ${\mathbb{P}}\bigl(\bigcup_{m=1}^\infty \bigcap_{k=m}^\infty A_k^c\bigr) = 0$，故 ${\mathbb{P}}(A_n \text{ i.o.}) = 1$。 $\blacksquare$
 
 对于独立随机变量列 $\{X_n\}_{n=1}^\infty$，定义第 $n$ 阶尾 $\sigma$-代数 $\mathcal{T}_n \coloneqq \sigma(X_{n+1}, X_{n+2}, \dots)$ 与**尾 $\sigma$-代数** $\mathcal{T} \coloneqq \bigcap_{n=1}^\infty \mathcal{T}_n$。诸如“级数 $\sum X_n$ 收敛”“$\limsup S_n / a_n \le c$（$a_n \to +\infty$）”等只依赖无穷远行为的事件全属于 $\mathcal{T}$。
 
@@ -258,7 +258,7 @@ Cramér 定理处于大偏差理论的“第一层级”（样本均值）；将
 > $$
 
 > [!WARNING] 重尾分布下的大偏差失效与稳定极限
-> Cramér 大偏差原理高度依赖指数矩条件 $\Lambda(\theta) < \infty$（$\theta > 0$）。对于**重尾分布**（例如 Pareto 尾部 ${\mathbb{P}}(X_1 > x) \sim x^{-\alpha}$ 或标准 Cauchy 分布），一切 $\theta > 0$ 均有 $\Lambda(\theta) = +\infty$，于是 $I(a) \equiv 0$：罕见大偏离不再由所有样本“共同小幅偏大”实现，而是由**单一极端大跳** $\max_{k\le n} X_k \ge n(a - \mu)$ 主导（$\alpha > 1$ 时呈幂律衰减 ${\mathbb{P}}(\bar{X}_n \ge a) \sim n {\mathbb{P}}(X_1 \ge n(a-\mu)) \propto n^{1-\alpha}$）；当 $\alpha < 2$ 时，标准 CLT 亦被第 1.3 节的 $\alpha$-稳定分布取代。
+> Cramér 大偏差原理高度依赖指数矩条件 $\Lambda(\theta) < \infty$（$\theta > 0$）。对于**重尾分布**（例如 Pareto 尾部 ${\mathbb{P}}(X_1 > x) \sim x^{-\alpha}$ 或标准 Cauchy 分布），一切 $\theta > 0$ 均有 $\Lambda(\theta) = +\infty$，于是对右尾偏离（$\alpha > 1$ 时一切 $a \ge \mu$）速率函数 $I(a) = 0$：罕见大偏离不再由所有样本“共同小幅偏大”实现，而是由**单一极端大跳** $\max_{k\le n} X_k \ge n(a - \mu)$ 主导（$\alpha > 1$ 时呈幂律衰减 ${\mathbb{P}}(\bar{X}_n \ge a) \sim n {\mathbb{P}}(X_1 \ge n(a-\mu)) \propto n^{1-\alpha}$）；当 $\alpha < 2$ 时，标准 CLT 亦被第 1.3 节的 $\alpha$-稳定分布取代。
 
 ## 1.2 保测动力系统与遍历定理
 
@@ -482,7 +482,7 @@ $$
 
   **(2)–(3) 要点**：在不可约常返链中，固定参考态 $i_0$，定义一轮游程中访问状态 $j$ 的期望次数 $\mu_j \coloneqq \mathbb{E}_{i_0}\bigl[\sum_{n=0}^{T_{i_0}^+ - 1} \mathbf{1}_{\{X_n = j\}}\bigr]$。直接按一步分解验证知 $\mu = (\mu_j)$ 恒满足 $\mu P = \mu$（唯一不变测度，差一常数倍），其总质量为 $\sum_{j \in S} \mu_j = \mathbb{E}_{i_0}[T_{i_0}^+]$。故可归一化为概率分布 $\pi_j = \mu_j / \mathbb{E}_{i_0}[T_{i_0}^+]$ 当且仅当 $\mathbb{E}_{i_0}[T_{i_0}^+] < \infty$（正常返），取 $j = i_0$（$\mu_{i_0} = 1$）立得 $\pi_{i_0} = 1/\mathbb{E}_{i_0}[T_{i_0}^+]$。对于 (3)，采用 Doeblin **耦合技巧**（coupling）：在乘积空间上独立运行两条同转移矩阵的链 $(X_n, Y_n)$，分别以 $X_0 = i$ 与 $Y_0 \sim \pi$ 出发，记首次相遇停时 $\tau \coloneqq \inf\{n \ge 0 \mid X_n = Y_n\}$。由不可约性与非周期性，乘积链亦不可约且正常返（以 $\pi \otimes \pi$ 为平稳分布），故 ${\mathbb{P}}(\tau < \infty) = 1$。自 $\tau$ 之后令两条链粘合同步，由于 $Y_n \sim \pi$ 恒成立，耦合不等式立得 $\|p_{i\cdot}^{(n)} - \pi\|_{\mathrm{TV}} \le {\mathbb{P}}(X_n \neq Y_n) \le {\mathbb{P}}(\tau > n) \to 0$。 $\blacksquare$
 
-由定理 1.16(1) 立得经典的 **P\'olya 随机游走维数定理**：${\mathbb{Z}}^d$ 上简单对称随机游走由 Stirling 公式有 $p_{00}^{(2n)} \asymp n^{-d/2}$，级数 $\sum n^{-d/2}$ 在 $d = 1, 2$ 发散而在 $d \ge 3$ 收敛，故简单对称随机游走在一、二维零常返，在三维及以上非常返（第 3 章布朗运动将呈现完全相同的临界维数 $d = 2$）；而细致平衡条件则是卷十第 15 章 Metropolis–Hastings 与 MCMC 采样的核心理论基石。
+由定理 1.16(1) 立得经典的 **Pólya 随机游走维数定理**：${\mathbb{Z}}^d$ 上简单对称随机游走由 Stirling 公式有 $p_{00}^{(2n)} \asymp n^{-d/2}$，级数 $\sum n^{-d/2}$ 在 $d = 1, 2$ 发散而在 $d \ge 3$ 收敛，故简单对称随机游走在一、二维零常返，在三维及以上非常返（第 3 章布朗运动将呈现完全相同的临界维数 $d = 2$）；而细致平衡条件则是卷十第 15 章 Metropolis–Hastings 与 MCMC 采样的核心理论基石。
 
 将离散步长替换为连续停留时间，即得可数状态**连续时间 Markov 链**（CTMC）$(X_t)_{t \ge 0}$：转移半群 $P(t) = (p_{ij}(t))$ 满足 $P(t+s) = P(t)P(s)$，其导数矩阵 $Q \coloneqq P'(0)$（称**转移速率矩阵**或 $Q$-矩阵）满足非对角元 $q_{ij} \ge 0$（$i \neq j$）与行和为零 $q_{ii} = -q_i \coloneqq -\sum_{j \neq i} q_{ij}$。轨道演化遵循两步微观律：在状态 $i$ 处停留独立指数时间 $\mathrm{Exp}(q_i)$，随后以跳转概率 $r_{ij} = q_{ij}/q_i$（$q_i > 0$）跃迁至 $j$。对非爆破（特别地有限状态）CTMC，$P(t)$ 满足 **Kolmogorov 后向与前向微分方程** $P'(t) = Q P(t) = P(t) Q$（有限状态即矩阵指数 $P(t) = e^{tQ}$），平稳分布方程化为线性代数平衡 $\pi Q = 0$（细致平衡 $\pi_i q_{ij} = \pi_j q_{ji}$）。下方 Feller 半群正是将 $Q$-矩阵与 $e^{tQ}$ 推广至一般局部紧连续状态空间的泛函分析框架。
 
@@ -515,7 +515,7 @@ $$
 | --- | --- | --- |
 | 有限状态连续链 | $\sum_{j} q_{ij} f(j)$（$q_{ij}\ge 0\,(j\neq i),\, \sum_j q_{ij}=0$） | 矩阵指数 $e^{tQ}$ |
 | 复合 Poisson 过程 | $\lambda \int_{\mathbb{R}} \bigl(f(x+y) - f(x)\bigr)\,\mu_Y(\mathrm{d} y)$ | 有界积分算子 |
-| It\^o 扩散过程 | $b(x)\cdot\nabla f + \frac{1}{2}\operatorname{tr}(\sigma\sigma^\top \nabla^2 f)$ | 二阶抛物 PDE（第 16/21 章） |
+| Itô 扩散过程 | $b(x)\cdot\nabla f + \frac{1}{2}\operatorname{tr}(\sigma\sigma^\top \nabla^2 f)$ | 二阶抛物 PDE（第 16/21 章） |
 | 对称 $\alpha$-稳定过程 | $c_\alpha\,\mathrm{p.v.}\!\int_{{\mathbb{R}}^d} \frac{f(x+y)-f(x)}{\|y\|^{d+\alpha}}\,\mathrm{d} y$ | 分数阶 Laplace 算子 $-(-\Delta)^{\alpha/2}$ |
 
 
@@ -546,7 +546,7 @@ $$
 > \end{aligned}
 > $$
 >
->   进一步，定义**补偿 Poisson 随机测度** $\widetilde{N}(A) \coloneqq N(A) - m(A)$（$m(A) < \infty$）；对 $f \in L^2(E, m)$，随机积分 $\int_E f\,\mathrm{d}\widetilde{N}$ 满足零均值与 $L^2$ 等距 $\mathbb{E}\bigl[\bigl(\int_E f\,\mathrm{d}\widetilde{N}\bigr)^2\bigr] = \int_E f^2\,\mathrm{d} m$（通过简单函数稠密延拓，与第 3 章 It\^o 等距完全平行）。
+>   进一步，定义**补偿 Poisson 随机测度** $\widetilde{N}(A) \coloneqq N(A) - m(A)$（$m(A) < \infty$）；对 $f \in L^2(E, m)$，随机积分 $\int_E f\,\mathrm{d}\widetilde{N}$ 满足零均值与 $L^2$ 等距 $\mathbb{E}\bigl[\bigl(\int_E f\,\mathrm{d}\widetilde{N}\bigr)^2\bigr] = \int_E f^2\,\mathrm{d} m$（通过简单函数稠密延拓，与第 3 章 Itô 等距完全平行）。
 
 全部无穷可分分布与 Lévy 过程的生成结构，由 Lévy–Khintchine 表示定理给出：
 
@@ -565,7 +565,7 @@ $$
 >
 >   反之，对任意满足上述条件的三元组 $(b, \sigma^2, \nu)$，存在（依分布）唯一的实值 Lévy 过程，使其特征函数满足 $\mathbb{E}[e^{iu X_t}] = e^{t\psi(u)}$。
 
-  **结构解读**（Lévy–It\^o 路径分解与拟微分生成元）：借助定义 1.18，在乘积时空空间 $[0, \infty) \times ({\mathbb{R}} \setminus \{0\})$ 上以跳跃点 $\{(t, \Delta X_t) \mid \Delta X_t \coloneqq X_t - X_{t-} \neq 0\}$ 构成强度为 $\mathrm{d} t \otimes \nu(\mathrm{d} y)$ 的 Poisson 随机测度 $N(\mathrm{d} t, \mathrm{d} y)$（补偿测度 $\widetilde{N}(\mathrm{d} t, \mathrm{d} y) = N(\mathrm{d} t, \mathrm{d} y) - \mathrm{d} t\,\nu(\mathrm{d} y)$），公式 (1.1) 在轨道层面精确对应 **Lévy–It\^o 路径分解**：
+  **结构解读**（Lévy–Itô 路径分解与拟微分生成元）：借助定义 1.18，在乘积时空空间 $[0, \infty) \times ({\mathbb{R}} \setminus \{0\})$ 上以跳跃点 $\{(t, \Delta X_t) \mid \Delta X_t \coloneqq X_t - X_{t-} \neq 0\}$ 构成强度为 $\mathrm{d} t \otimes \nu(\mathrm{d} y)$ 的 Poisson 随机测度 $N(\mathrm{d} t, \mathrm{d} y)$（补偿测度 $\widetilde{N}(\mathrm{d} t, \mathrm{d} y) = N(\mathrm{d} t, \mathrm{d} y) - \mathrm{d} t\,\nu(\mathrm{d} y)$），公式 (1.1) 在轨道层面精确对应 **Lévy–Itô 路径分解**：
 
 $$
 \begin{aligned}

@@ -135,7 +135,7 @@ $$
 > \gamma_n(A_t) \ge \Phi(a + t),
 > $$
 >
->   当 $A$ 为**半空间** $\{x\in{\mathbb{R}}^n : \langle u,x\rangle \le a\}$（$\|u\|_2=1$）时取等（对 $t>0$ 且 $0<\gamma_n(A)<1$，取等当且仅当闭包 $\overline{A}$ 为此类半空间）。特别地，若 $f:{\mathbb{R}}^n\to{\mathbb{R}}$ 为 $L$-Lipschitz 函数（$|f(x)-f(y)|\le L\|x-y\|_2$），$Z\sim\mathcal{N}(0,I_n)$，记 $M_f$ 为 $f(Z)$ 的中位数，则对一切 $t\ge 0$ 有
+>   当 $A$ 为**半空间** $\{x\in{\mathbb{R}}^n : \langle u,x\rangle \le a\}$（$\|u\|_2=1$）时取等（对 $t>0$ 且 $0<\gamma_n(A)<1$ 的闭集 $A$，取等当且仅当 $A$ 为此类半空间）。特别地，若 $f:{\mathbb{R}}^n\to{\mathbb{R}}$ 为 $L$-Lipschitz 函数（$|f(x)-f(y)|\le L\|x-y\|_2$），$Z\sim\mathcal{N}(0,I_n)$，记 $M_f$ 为 $f(Z)$ 的中位数，则对一切 $t\ge 0$ 有
 >
 > $$
 > {\mathbb{P}}\bigl(f(Z) - M_f \ge t\bigr) \le \exp\!\left(-\frac{t^2}{2L^2}\right)

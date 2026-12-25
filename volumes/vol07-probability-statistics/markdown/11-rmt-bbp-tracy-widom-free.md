@@ -3,7 +3,7 @@
 > [!TIP] 从宏观经验谱极限深入局部边缘普适性与大维渐近自由性
 > 第 4 章建立了随机矩阵的一阶宏观谱理论：Wigner 半圆律与 Marchenko–Pastur（MP）律刻画经验谱测度的整体弱极限，而 $\varepsilon$-网与矩阵 Bernstein 界提供非渐近算子范数上界。然而在高维统计检验、量子混沌谱统计与非平衡界面生长中，真正决定可检测性与极值分布的是*微观特征值统计*——体部相邻特征值在 $O(n^{-1})$ 尺度上的刚性排斥、软边缘最大特征值在 $O(n^{-2/3})$ 尺度上的非高斯涨落，以及低秩信号叠加噪声时离群特征值的相变阈值。
 >
-> 本章沿四条主线推进随机矩阵的深层结构：(1) 在高斯正交/酉/辛系综与 Dyson $\beta$-系综框架下，借助正交多项式 Christoffel–Darboux 核与 Fredholm 行列式严格导出体部正弦核与边缘 Airy 核，刻画 Tracy–Widom 分布 $F_1, F_2, F_4$ 的 Painlevé II 表示与左右非对称尾部；(2) 建立有限秩尖峰 Wigner 与尖峰 Wishart 模型的 Baik–Ben Arous–Péché（BBP）相变三态涨落相图，并由此导出矩形矩阵去噪的 Gavish–Donoho 最优奇异值收缩器；(3) 阐明现代随机矩阵普适性证明的 Erd\H{o}s–Yau–Schlein 三步策略（局部半圆律、Dyson 布朗运动短时弛豫与 Green 函数比较）及 Tao–Vu 四矩定理，同时衔接卷三第 22 章自由概率，以渐近自由性、$R/S$-变换与自由压缩处理矩阵和与乘积谱（如 MANOVA 律），并概览重尾 Lévy 矩阵谱；(4) 通过 Bornemann Nyström 数值求积与蒙特卡洛实验定量检验 Airy 核 Fredholm 行列式与 BBP 相变分岔。
+> 本章沿四条主线推进随机矩阵的深层结构：(1) 在高斯正交/酉/辛系综与 Dyson $\beta$-系综框架下，借助正交多项式 Christoffel–Darboux 核与 Fredholm 行列式严格导出体部正弦核与边缘 Airy 核，刻画 Tracy–Widom 分布 $F_1, F_2, F_4$ 的 Painlevé II 表示与左右非对称尾部；(2) 建立有限秩尖峰 Wigner 与尖峰 Wishart 模型的 Baik–Ben Arous–Péché（BBP）相变三态涨落相图，并由此导出矩形矩阵去噪的 Gavish–Donoho 最优奇异值收缩器；(3) 阐明现代随机矩阵普适性证明的 Erdős–Yau–Schlein 三步策略（局部半圆律、Dyson 布朗运动短时弛豫与 Green 函数比较）及 Tao–Vu 四矩定理，同时衔接卷三第 22 章自由概率，以渐近自由性、$R/S$-变换与自由压缩处理矩阵和与乘积谱（如 MANOVA 律），并概览重尾 Lévy 矩阵谱；(4) 通过 Bornemann Nyström 数值求积与蒙特卡洛实验定量检验 Airy 核 Fredholm 行列式与 BBP 相变分岔。
 
 ## 11.1 正交多项式系综、Fredholm 行列式与 Tracy–Widom 律
 
@@ -142,9 +142,9 @@ $$
 \psi_k''(x) = \left(\frac{x^2}{4} - k - \frac{1}{2}\right)\psi_k(x).
 $$
 
-在体部 $x = \sqrt{n} E + \frac{u}{\sqrt{n}\rho_{\mathrm{sc}}(E)}$ 处，势能项为 $\frac{x^2}{4} - n = -n\bigl(1 - E^2/4\bigr) + O(1) = -n\pi^2\rho_{\mathrm{sc}}(E)^2 + O(1)$，而 $\frac{\mathrm{d}^2}{\mathrm{d} x^2} = n\rho_{\mathrm{sc}}(E)^2\frac{\mathrm{d}^2}{\mathrm{d} u^2}$，故关于局部坐标 $u$ 化为常系数简谐振动方程 $\tilde{\psi}_n''(u) \approx -\pi^2 \tilde{\psi}_n(u)$。由 Plancherel–Rotach 渐近（利用稳相法分析积分表示 $\psi_k(x) \propto \int_{\mathbb{R}} e^{\mathrm{i}x\xi - \xi^2/2}(\mathrm{i}\xi)^k\,\mathrm{d}\xi$），$\psi_n$ 与 $\psi_{n-1}$ 近似为相位差与 $E$ 相关的正余弦振荡，代入 (11.4) 经积化和差即消去快速振荡相位，仅余平移不变的 $\frac{\sin(\pi(u-v))}{\pi(u-v)}$。
+在体部 $x = \sqrt{n} E + \frac{u}{\sqrt{n}\rho_{\mathrm{sc}}(E)}$ 处，势能项为 $\frac{x^2}{4} - n = -n\bigl(1 - E^2/4\bigr) + O(1) = -n\pi^2\rho_{\mathrm{sc}}(E)^2 + O(1)$，而 $\frac{\mathrm{d}^2}{\mathrm{d} x^2} = n\rho_{\mathrm{sc}}(E)^2\frac{\mathrm{d}^2}{\mathrm{d} u^2}$，故关于局部坐标 $u$ 化为常系数简谐振动方程 $\tilde{\psi}_n''(u) \approx -\pi^2 \tilde{\psi}_n(u)$。由 Plancherel–Rotach 渐近（利用稳相法分析积分表示 $\psi_k(x) \propto e^{x^2/4}\int_{\mathbb{R}} e^{\mathrm{i}x\xi - \xi^2/2}(\mathrm{i}\xi)^k\,\mathrm{d}\xi$），$\psi_n$ 与 $\psi_{n-1}$ 近似为相位差与 $E$ 相关的正余弦振荡，代入 (11.4) 经积化和差即消去快速振荡相位，仅余平移不变的 $\frac{\sin(\pi(u-v))}{\pi(u-v)}$。
 
-在经典转折点（软边缘）$x = 2\sqrt{n} + n^{-1/6} u$ 处，势能零点线性展开为 $\frac{x^2}{4} - n - \frac{1}{2} = n^{1/3} u + O(1)$，而 $\frac{\mathrm{d}^2}{\mathrm{d} x^2} = n^{1/3}\frac{\mathrm{d}^2}{\mathrm{d} u^2}$，两项主阶 $n^{1/3}$ 精确抵消，导出 Airy 方程 $\tilde{\psi}_n''(u) \approx u\,\tilde{\psi}_n(u)$。更精细的鞍点渐近给出 $n^{1/12}\psi_n(2\sqrt{n} + n^{-1/6}u) \to \mathrm{Ai}(u)$ 以及 $n^{1/4}\bigl(\psi_n - \psi_{n-1}\bigr)(2\sqrt{n} + n^{-1/6}u) \to -\mathrm{Ai}'(u)$，代入 (11.4) 化简即得 $K_{\mathrm{Airy}}(u, v)$ 的分式形式。至于 (11.8) 中的积分恒等式，利用 $\mathrm{Ai}''(z) = z\mathrm{Ai}(z)$ 计算导数：
+在经典转折点（软边缘）$x = 2\sqrt{n} + n^{-1/6} u$ 处，势能零点线性展开为 $\frac{x^2}{4} - n - \frac{1}{2} = n^{1/3} u + O(1)$，而 $\frac{\mathrm{d}^2}{\mathrm{d} x^2} = n^{1/3}\frac{\mathrm{d}^2}{\mathrm{d} u^2}$，两项主阶 $n^{1/3}$ 精确抵消，导出 Airy 方程 $\tilde{\psi}_n''(u) \approx u\,\tilde{\psi}_n(u)$。更精细的鞍点渐近给出 $n^{1/12}\psi_n(2\sqrt{n} + n^{-1/6}u) \to \mathrm{Ai}(u)$ 以及 $n^{5/12}\bigl(\psi_n - \psi_{n-1}\bigr)(2\sqrt{n} + n^{-1/6}u) \to -\mathrm{Ai}'(u)$，代入 (11.4) 化简即得 $K_{\mathrm{Airy}}(u, v)$ 的分式形式。至于 (11.8) 中的积分恒等式，利用 $\mathrm{Ai}''(z) = z\mathrm{Ai}(z)$ 计算导数：
 
 $$
 \begin{aligned}
@@ -191,7 +191,7 @@ $$
 
 **证明要点.** 由 (11.8) 作平移 $x = u+s, y = v+s$ 立见 $K_{\mathrm{Airy}}(u+s, v+s) = \int_0^\infty \mathrm{Ai}(u+z+s)\mathrm{Ai}(z+v+s)\,\mathrm{d} z = (T_s^2)(u, v)$，从而 $\det(I - K_{\mathrm{Airy}}|_{[s,\infty)}) = \det(I - T_s^2) = \det(I - T_s)\det(I + T_s)$。令 $K_s \coloneqq K_{\mathrm{Airy}}|_{[s,\infty)}$，引入预解核 $R_s \coloneqq (I - K_s)^{-1} K_s$ 与边界值 $q(s) \coloneqq \bigl((I - K_s)^{-1}\mathrm{Ai}\bigr)(s)$。利用 Jacobi 公式 $\frac{\mathrm{d}}{\mathrm{d} s}\ln\det(I - K_s) = R_s(s, s)$，并对算子 $K_s$ 与乘法算子 $M_x$ 的交换子 $[M_x, K_s] = \mathrm{Ai}\otimes\mathrm{Ai}' - \mathrm{Ai}'\otimes\mathrm{Ai}$ 反复求导，可严格推得 $\frac{\mathrm{d}}{\mathrm{d} s} R_s(s,s) = -q(s)^2$ 以及 $q(s)$ 满足 Painlevé II 方程 (11.9)；将 $(\ln F_2)''(s) = -q(s)^2$ 在 $[s, \infty)$ 上两次积分即得 (11.10)。对 $\beta = 1, 4$，以 Pfaffian 矩阵核求导并将 $T_s$ 的特征值配对分解，同样可由同一函数 $q$ 导出 (11.11)–(11.12)。
 
-最后由 (11.9) 直接验证非对称尾部 (11.13)：当 $x\to+\infty$ 时 $q(x)\sim\mathrm{Ai}(x)\sim \frac{1}{2\sqrt{\pi}x^{1/4}}e^{-\frac{2}{3}x^{3/2}}$，故 $\int_s^\infty q(x)\,\mathrm{d} x \sim \frac{1}{2\sqrt{\pi}s^{3/4}}e^{-\frac{2}{3}s^{3/2}}$ 且 $\int_s^\infty (x-s)q(x)^2\,\mathrm{d} x \sim \frac{1}{16\pi s^{3/2}}e^{-\frac{4}{3}s^{3/2}}$，代入 (11.10)–(11.12)（对 $F_4$ 代入 $u = 2^{2/3}s$）立即得出右尾指数 $-\frac{2\beta}{3}s^{3/2}$；当 $x\to-\infty$ 时方程 (11.9) 主导平衡为 $x q + 2 q^3 \approx 0$，即 $q(x) \sim \sqrt{-x/2}$，积分得
+最后由 (11.9) 直接验证非对称尾部 (11.13)：当 $x\to+\infty$ 时 $q(x)\sim\mathrm{Ai}(x)\sim \frac{1}{2\sqrt{\pi}x^{1/4}}e^{-\frac{2}{3}x^{3/2}}$，故 $\int_s^\infty q(x)\,\mathrm{d} x \sim \frac{1}{2\sqrt{\pi}s^{3/4}}e^{-\frac{2}{3}s^{3/2}}$ 且 $\int_s^\infty (x-s)q(x)^2\,\mathrm{d} x \sim \frac{1}{16\pi s^{3/2}}e^{-\frac{4}{3}s^{3/2}}$，代入 (11.10)–(11.12) 立即得出 $F_1, F_2$ 的右尾指数（对 $F_4^{\mathrm{TW}}(u)$，展开 $\sqrt{F_2}\cosh(\frac{1}{2}\int q)$ 时主阶 $u^{-3/2}e^{-\frac{4}{3}u^{3/2}}$ 精确相消，保留次主阶给出 $1 - F_4^{\mathrm{TW}}(u) \sim \frac{1}{128\pi u^3}e^{-\frac{4}{3}u^{3/2}}$，代入 $u = 2^{2/3}s$ 同样得 $-\frac{8}{3}s^{3/2}$）；当 $x\to-\infty$ 时方程 (11.9) 主导平衡为 $x q + 2 q^3 \approx 0$，即 $q(x) \sim \sqrt{-x/2}$，积分得
 
 $$
 \int_s^0 (x - s)\,q(x)^2\,\mathrm{d} x \sim \int_s^0 (x - s)\left(-\frac{x}{2}\right)\mathrm{d} x = \frac{|s|^3}{12},
@@ -302,7 +302,7 @@ $$
 
 第 11.1 节的精确正交多项式方法高度依赖高斯系综的联合密度公式 (11.1)。然而数值与物理现象表明：只要独立矩阵元具零均值、同方差与适当尾部控制，无论矩阵元服从 Rademacher $\pm 1$、均匀分布还是连续非高斯律，体部正弦核与边缘 Tracy–Widom 律都完全相同。这种微观统计与矩阵元分布细节无关的现象称为**局部谱普适性**（local spectral universality）。
 
-### 11.3.1 Erd\H{o}s–Yau–Schlein 三步策略与 Tao–Vu 四矩定理
+### 11.3.1 Erdős–Yau–Schlein 三步策略与 Tao–Vu 四矩定理
 
 现代随机矩阵普适性的完整证明由三步协同闭环构成：先在最优微观尺度上建立确定性局部半圆律，再用 Dyson 布朗运动在极短时间内完成高斯局部弛豫，最后通过微扰比较消除短时高斯平滑。
 
@@ -342,20 +342,20 @@ $$
 
 立得 $|u_{k,i}|^2 \prec \eta = n^{-1+\varepsilon}$，因 $\varepsilon > 0$ 任意，即 $\|u_k\|_\infty \prec n^{-1/2}$。
 
-(2) 对简单谱矩阵流 $\mathrm{d} H_t = -\frac{1}{2} H_t\,\mathrm{d} t + \mathrm{d} W_t$（$\mathrm{d} W_t$ 为独立高斯增量，非对角二次变差 $\frac{1}{n}\mathrm{d} t$、对角 $\frac{2}{\beta n}\mathrm{d} t$），应用特征值二阶微扰展开与第 3 章 It\^o 公式：$\mathrm{d}\lambda_i = u_i^*(\mathrm{d} H_t) u_i + \sum_{j\neq i}\frac{|u_i^*(\mathrm{d} W_t) u_j|^2}{\lambda_i - \lambda_j}$。
-由高斯系综旋转不变性，一阶鞅项 $u_i^*(\mathrm{d} W_t) u_i$ 的二次变差为 $\frac{2}{\beta n}\mathrm{d} t$，而二阶 It\^o 修正项的期望漂移为 $\frac{1}{n}\sum_{j\neq i}(\lambda_i - \lambda_j)^{-1}\mathrm{d} t$，合即 (11.20)。注意到势能 $V(\lambda) = \frac{1}{4}\sum_i\lambda_i^2 - \frac{1}{n}\sum_{i<j}\ln|\lambda_j-\lambda_i|$ 的负梯度恰为 (11.20) 的漂移项，由 Fokker–Planck 方程立知不变密度正比于 $\exp(-\beta n V(\lambda))$。在尺度 $\ell$ 上对数排斥 Hessian 的谱隙量级为 $n/\ell$，故体部 $\ell \asymp 1$ 的局部弛豫时间仅需 $t \gg n^{-1}$，而边缘 $\ell \asymp n^{1/3}$ 仅需 $t \gg n^{-1/3}$。 $\blacksquare$
+(2) 对简单谱矩阵流 $\mathrm{d} H_t = -\frac{1}{2} H_t\,\mathrm{d} t + \mathrm{d} W_t$（$\mathrm{d} W_t$ 为独立高斯增量，非对角二次变差 $\frac{1}{n}\mathrm{d} t$、对角 $\frac{2}{\beta n}\mathrm{d} t$），应用特征值二阶微扰展开与第 3 章 Itô 公式：$\mathrm{d}\lambda_i = u_i^*(\mathrm{d} H_t) u_i + \sum_{j\neq i}\frac{|u_i^*(\mathrm{d} W_t) u_j|^2}{\lambda_i - \lambda_j}$。
+由高斯系综旋转不变性，一阶鞅项 $u_i^*(\mathrm{d} W_t) u_i$ 的二次变差为 $\frac{2}{\beta n}\mathrm{d} t$，而二阶 Itô 修正项的期望漂移为 $\frac{1}{n}\sum_{j\neq i}(\lambda_i - \lambda_j)^{-1}\mathrm{d} t$，合即 (11.20)。注意到势能 $V(\lambda) = \frac{1}{4}\sum_i\lambda_i^2 - \frac{1}{n}\sum_{i<j}\ln|\lambda_j-\lambda_i|$ 的负梯度恰为 (11.20) 的漂移项，由 Fokker–Planck 方程立知不变密度正比于 $\exp(-\beta n V(\lambda))$。在局部特征值间距 $\Delta$ 上对数排斥 Hessian 的谱隙量级为 $(n\Delta^2)^{-1}$，故体部（$\Delta \asymp n^{-1}$）的局部弛豫时间仅需 $t \gg n^{-1}$，而边缘（$\Delta \asymp n^{-2/3}$）仅需 $t \gg n^{-1/3}$。 $\blacksquare$
 
 > [!IMPORTANT] 定理 11.10（Green 函数比较定理、Tao–Vu 四矩定理与完全普适性）
 > 1. **Green 函数比较与 Tao–Vu 四矩定理**：设 $H_n, \widetilde{H}_n$ 为两个满足定理 11.9 条件的 Wigner 矩阵。若对所有 $(i, j)$ 及 $1\le k \le 4$ 均成立四阶矩匹配 $\mathbb{E}[H_{ij}^k] = \mathbb{E}[\widetilde{H}_{ij}^k]$（复情形含所有联合实虚部矩），则两者的体部 $k$-点关联函数与边缘最大特征值分布具有完全相同的 $n\to\infty$ 极限。更一般地，若仅匹配前 $3$ 阶矩且四阶矩偏差满足 $\bigl|\mathbb{E}[H_{ij}^4] - \mathbb{E}[\widetilde{H}_{ij}^4]\bigr| \le C n^{-2} t$（$t \ll 1$），则比较误差受 $O(t)$ 控制。
 > 2. **完全体与边缘普适性（三步闭环）**：对任意满足定理 11.9 条件的 Wigner 矩阵 $H_n$（无须与高斯分布匹配三、四阶矩），其体部微观关联收敛至 $\mathrm{GOE}/\mathrm{GUE}$ 正弦核统计，且边缘最大特征值满足 $n^{2/3}\bigl(\lambda_{\max}(H_n) - 2\bigr) \xrightarrow{d} \mathrm{TW}_\beta$。
 
-**证明要点.** (1) 将矩阵元位置按任意顺序排列为 $e_1,\dots,e_N$（$N = \frac{n(n+1)}{2}$），构造逐元替换的 Lindeberg 矩阵链 $H^{(0)} = H_n, H^{(1)}, \dots, H^{(N)} = \widetilde{H}_n$，相邻两阵仅在单个对称位置 $(a,b)$ 相差秩至多 $2$ 的微扰 $\Delta = H^{(m)} - H^{(m-1)}$（元量级 $O(n^{-1/2})$）。利用预解展开
+**证明要点.** (1) 将矩阵元位置按任意顺序排列为 $e_1,\dots,e_N$（$N = \frac{n(n+1)}{2}$），构造逐元替换的 Lindeberg 矩阵链 $H^{(0)} = H_n, H^{(1)}, \dots, H^{(N)} = \widetilde{H}_n$，相邻两阵仅在单个对称位置 $(a,b)$ 不同：记将该对称位置清零后的公共矩阵为 $Q$、基准预解 $G_0 \coloneqq (Q - zI)^{-1}$，则 $H^{(m-1)} = Q + \Delta_1$ 与 $H^{(m)} = Q + \Delta_2$ 均相差秩至多 $2$ 的微扰 $\Delta_j$（元量级 $O(n^{-1/2})$）。对预解 $G_j \coloneqq (Q + \Delta_j - zI)^{-1}$（$j=1,2$）分别作预解展开
 
 $$
-G_1 - G_0 = \sum_{p=1}^{4} (-1)^p (G_0 \Delta)^p G_0 + (G_0 \Delta)^5 G_1,
+G_j - G_0 = \sum_{p=1}^{4} (-1)^p (G_0 \Delta_j)^p G_0 - (G_0 \Delta_j)^5 G_j,
 $$
 
-将目标光滑测试泛函 $F\bigl(\operatorname{Im} m_n(E + \mathrm{i}\eta)\bigr)$（其中 $\eta = n^{-1-\delta}$ 探查体部微观结构，或 $\eta = n^{-2/3-\delta}$ 探查软边缘）作至多 $4$ 阶 Taylor 展开。因为 $G_0$ 中删去 $(a,b)$ 元后的基准预解与 $(a,b)$ 元独立，且前 $4$ 阶矩匹配使 $p=1,2,3,4$ 阶期望精确抵消；在局部半圆律 (11.19) 对预解阵元的先验控制下，每步 $5$ 阶余项至多为 $O(n^{-5/2 + O(\delta)})$，对 $O(n^2)$ 个位置求和得总比较误差 $O(n^{-1/2 + O(\delta)}) \to 0$。
+将目标光滑测试泛函 $F\bigl(\operatorname{Im} m_n(E + \mathrm{i}\eta)\bigr)$（其中 $\eta = n^{-1-\delta}$ 探查体部微观结构，或 $\eta = n^{-2/3-\delta}$ 探查软边缘）作至多 $4$ 阶 Taylor 展开。因为基准预解 $G_0$ 与 $(a,b)$ 位置元完全独立，且前 $4$ 阶矩匹配使 $G_1$ 与 $G_2$ 展开式中 $p=1,2,3,4$ 阶期望精确抵消；在局部半圆律 (11.19) 对预解阵元的先验控制下，每步 $5$ 阶余项至多为 $O(n^{-5/2 + O(\delta)})$，对 $O(n^2)$ 个位置求和得总比较误差 $O(n^{-1/2 + O(\delta)}) \to 0$。
 
 (2) 给定任意一般 Wigner 阵 $H_n$，任取短时 $t = n^{-1+\varepsilon}$（体部）或 $t = n^{-1/3+\varepsilon}$（边缘）。容易构造初值 Wigner 阵 $H_0$，使经时间 $t$ 的 Ornstein–Uhlenbeck 高斯流 $H_t = e^{-t/2} H_0 + \sqrt{1-e^{-t}}H_{\mathrm{G}}$ 与目标阵 $H_n$ 的前 $3$ 阶矩完全一致、第 $4$ 阶矩仅差 $O(t\,n^{-2})$。由步骤 1 与步骤 2，$H_t$ 已弛豫至 $\mathrm{GOE}/\mathrm{GUE}$ 局部平衡；再由步骤 3（Green 函数比较），$H_n$ 与 $H_t$ 的微观统计渐近不可区分，从而彻底摆脱四阶矩匹配限制。 $\blacksquare$
 
@@ -368,7 +368,7 @@ $$
 >
 > 1. **独立 GUE 与确定性阵的渐近自由性**：设 $A_n^{(1)},\dots,A_n^{(t)}$ 为相互独立的归一化 $\mathrm{GUE}_n$ 阵，$D_n$ 为确定性 Hermitian 阵序列且经验谱矩收敛至某变量 $d$ 的矩。则当 $n\to\infty$ 时，$\bigl(A_n^{(1)},\dots,A_n^{(t)}, D_n\bigr)$ 依联合矩收敛至自由独立族 $(s_1,\dots,s_t, d)$，其中 $s_1,\dots,s_t$ 为自由标准半圆元。
 > 2. **Haar 酉共轭渐近自由性**：设 $A_n, B_n$ 为确定性 Hermitian 阵序列，经验谱分别弱收敛至紧支测度 $\mu_a, \mu_b$，且 $U_n$ 为酉群 $U(n)$ 上的 Haar 均匀随机酉阵。则 $U_n A_n U_n^*$ 与 $B_n$ 渐近自由，从而 $U_n A_n U_n^* + B_n$ 的经验谱分布几乎必然弱收敛至自由加性卷积 $\mu_a \boxplus \mu_b$。
-> 3. **Belinschi–Bercovici 从属不动点方程**：对 ${\mathbb{R}}$ 上任意（不必紧支的）概率测度 $\mu, \nu$，定义 $F_\mu(z) \coloneqq 1/G_\mu(z)$ 与 $H_\mu(z) \coloneqq F_\mu(z) - z$（$z\in{\mathbb{C}}^+$，满足 $H_\mu:{\mathbb{C}}^+\to{\mathbb{C}}^+$）。则对每个 $z\in{\mathbb{C}}^+$，映射 $w \mapsto g_z(w) \coloneqq z + H_\nu\bigl(z + H_\mu(w)\bigr)$ 在 ${\mathbb{C}}^+$ 内存在唯一不动点 $\omega_1(z) = \lim_{k\to\infty} g_z^{\circ k}(w_0)$，且自由加性卷积的 Cauchy 变换满足从属关系 $G_{\mu\boxplus\nu}(z) = G_\mu\bigl(\omega_1(z)\bigr)$。
+> 3. **Belinschi–Bercovici 从属不动点方程**：对 ${\mathbb{R}}$ 上任意（不必紧支的）概率测度 $\mu, \nu$，定义 $F_\mu(z) \coloneqq 1/G_\mu(z)$ 与 $H_\mu(z) \coloneqq F_\mu(z) - z$（$z\in{\mathbb{C}}^+$，满足 $\operatorname{Im} H_\mu(z) \ge 0$）。则对每个 $z\in{\mathbb{C}}^+$，映射 $w \mapsto g_z(w) \coloneqq z + H_\nu\bigl(z + H_\mu(w)\bigr)$ 在 ${\mathbb{C}}^+$ 内存在唯一不动点 $\omega_1(z) = \lim_{k\to\infty} g_z^{\circ k}(w_0)$，且自由加性卷积的 Cauchy 变换满足从属关系 $G_{\mu\boxplus\nu}(z) = G_\mu\bigl(\omega_1(z)\bigr)$。
 
 **证明要点.** (1) 记循环置换 $\gamma \coloneqq (1\;2\;\cdots\;m)\in S_m$。对混合矩 $\varphi_n\bigl(A_n^{(p(1))} D_n^{q(1)}\cdots A_n^{(p(m))} D_n^{q(m)}\bigr)$ 按高斯 Wick 配对公式展开，每个配对 $\pi\in\mathcal{P}_2(m)$（兼容颜色 $\pi\le\ker p$）贡献因子 $n^{\#(\gamma\pi) - 1 - m/2}\operatorname{tr}_{\pi\gamma}(D_n^{q(1)},\dots,D_n^{q(m)})$，其中 $\#\sigma$ 表置换 $\sigma$ 的轮换个数。由拓扑亏格不等式，$\#(\gamma\pi) \le 1 + m/2$，等号成立当且仅当 $\pi\in\mathrm{NC}_2(m)$ 为非交叉配对，此时 $\pi\gamma$ 恰对应 $\pi$ 的 Kreweras 补 $K(\pi)$，极限和与自由独立矩-累积量展开精确重合。
 

@@ -32,7 +32,7 @@
 | 中文术语 | English Term | 数学定义 / 关键结论 | Python 速查与反例提示 |
 | --- | --- | --- | --- |
 | Chebyshev 函数、PNT 与显式公式 | Chebyshev Functions / PNT / Explicit Formula | $\psi_0(x)=x-\sum_\rho x^\rho/\rho-\ln(2\pi)-\frac{1}{2}\ln(1-x^{-2})$；Newman 陶伯定理推 $\pi(x)\sim\operatorname{Li}(x)$ | Borwein 加速追踪零点；$\pi(x)<\operatorname{Li}(x)$ 在 Skewes 数之前反转 |
-| 原特征、Gauss 和与 P\'olya–Vinogradov | Primitive Character / Gauss Sum / P\'olya–Vinogradov | 原特征 $\chi\pmod q$ 满足 $\|\tau(\chi)\|=\sqrt{q}$；特征和 $\left\|\sum_{M<n\le M+N}\chi(n)\right\|\ll \sqrt{q}\ln q$ | 非原特征须先诱导至导子 $q^*$，否则函数方程与 Gauss 和模长失真 |
+| 原特征、Gauss 和与 Pólya–Vinogradov | Primitive Character / Gauss Sum / Pólya–Vinogradov | 原特征 $\chi\pmod q$ 满足 $\|\tau(\chi)\|=\sqrt{q}$；特征和 $\left\|\sum_{M<n\le M+N}\chi(n)\right\|\ll \sqrt{q}\ln q$ | 非原特征须先诱导至导子 $q^*$，否则函数方程与 Gauss 和模长失真 |
 | Landau–Siegel 零点与 Siegel/Linnik 定理 | Landau–Siegel Zero / Siegel / Linnik | 至多一个实原特征有异常实零点 $\beta_1>1-c/\ln(qT)$；Siegel：$L(1,\chi)\gg_\varepsilon q^{-\varepsilon}$；Linnik：$p(a,q)\ll q^L$ | Siegel 常数非有效；Deuring–Heilbronn 排斥现象缓解异常零点影响 |
 | 零点密度、Vaughan 与 Bombieri–Vinogradov | Zero Density / Vaughan / Bombieri–Vinogradov | $N(\sigma,T,\chi)$ 控制非平凡零点稀疏度；Vaughan 恒等式分解 $\Lambda(n)$ 为 I/II 型和，导出模 $q\le x^{1/2}/(\ln x)^B$ 平均 GRH | 分布水平 $\theta=1/2$ 是大筛法与有界素数间隔的经典基石 |
 | 临界线矩与 Montgomery 对偶关联 | Critical-Line Moments / Pair Correlation | $\int_0^T\|\zeta(\tfrac{1}{2}+it)\|^{2k}\,\mathrm{d} t\sim c_k T(\ln T)^{k^2}$；零点归一化间距分布匹配 GUE 随机矩阵 Wigner 推测 | 仅 $k=1,2$ 已知渐近主项；高阶矩由 Keating–Snaith 随机矩阵公式预测 |
@@ -128,12 +128,12 @@
 | 中文术语 | English Term | 数学定义 / 关键结论 | Python 速查与反例提示 |
 | --- | --- | --- | --- |
 | Strassen 预序半环与渐近秩/次秩 | Strassen Semiring / Asymptotic Rank | 张量直和与张量积在限制预序 $\le$ 下构成半环；渐近秩 $\underset{\sim}{\mathrm{R}}(T)=\lim \mathrm{R}(T^{\otimes n})^{1/n}$ 与渐近次秩 $\underset{\sim}{\mathrm{Q}}(T)$ | 矩阵乘法指数 $\omega=\log_2\underset{\sim}{\mathrm{R}}(\langle 2,2,2\rangle)$；单次秩非乘性，须取渐近极限 |
-| 渐近谱对偶定理 | Asymptotic Spectrum Duality | $\Delta(S)$ 为单调半环同态构成的紧 Hausdorff 空间；$a\lesssim b \iff \forall\phi\in\Delta(S),\, \phi(a)\le\phi(b)$ | 将渐近不等式转化为紧空间上的逐点比较；图论特例给出 Shannon 容量与 Lov\'asz $\vartheta$ |
+| 渐近谱对偶定理 | Asymptotic Spectrum Duality | $\Delta(S)$ 为单调半环同态构成的紧 Hausdorff 空间；$a\lesssim b \iff \forall\phi\in\Delta(S),\, \phi(a)\le\phi(b)$ | 将渐近不等式转化为紧空间上的逐点比较；图论特例给出 Shannon 容量与 Lovász $\vartheta$ |
 | 支撑泛函、量子泛函与通用谱点 | Support / Quantum Functionals / Universal Points | 支撑泛函 $\zeta^\theta$ 对斜交/紧张量达紧界；复张量上/下量子泛函 $F^\theta, F_\theta$ 位于 $\Delta(\mathcal{T})$ 中，给出通用谱点 | 量子 Sinkhorn 迭代实算 $W$-态与 $\mathrm{GHZ}$ 态的谱值分离（$1.8899$ vs $2.0$） |
 | 复张量渐近谱连通性 | Connectedness of Asymptotic Spectrum | 复张量渐近谱 $\Delta(\mathcal{T}_{{\mathbb{C}}})$ 道路连通且可缩，排除了孤立不连通分支 | 证明依赖欧氏几何/矩多面体连续插值形变 |
 | GIT 矩映射、容量与 Kempf–Ness | Moment Map / Tensor Capacity / Kempf–Ness | 轨道范数下确界 $\operatorname{cap}(T)=\inf_{g\in\mathrm{SL}}\\|g\cdot T\\|$ 由边缘密度矩阵均衡条件刻画，对数范数在对称空间上测地凸 | $W$-态轨道闭包含零点故 $\operatorname{cap}(W)=0$，而 $\mathrm{GHZ}$ 态容量为 $\sqrt{2}$ |
 | 谱平坦空间与 $\mathrm{CAT}(0)$ 曲率 | Spectrally Flat Space / $\mathrm{CAT}(0)$ | 谱几何度量空间具备非正曲率 $\mathrm{CAT}(0)$ 与联合凸性，测地线唯一且满足扩张控制 | 为高维凸体定价与算术斜率推广提供无正曲率阻碍的度量舞台 |
-| 高斯平均宽度与定价律 | Gaussian Mean Width / Pricing Law | $w_G(K)=\mathbb{E}[\sup_{x\in K}\langle g,x\rangle]$；谱平坦空间上的等距不变次模价格由凸包平均宽度唯一线性刻画 | 配合 Urysohn、Blaschke–Santal\'o 与 John 椭球导出矩阵乘法与交叉分解定量界 |
+| 高斯平均宽度与定价律 | Gaussian Mean Width / Pricing Law | $w_G(K)=\mathbb{E}[\sup_{x\in K}\langle g,x\rangle]$；谱平坦空间上的等距不变次模价格由凸包平均宽度唯一线性刻画 | 配合 Urysohn、Blaschke–Santaló 与 John 椭球导出矩阵乘法与交叉分解定量界 |
 
 ## 算术张量几何与前沿应用（第 19–20 章）
 

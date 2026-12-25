@@ -196,7 +196,7 @@ $$
 > \psi_k^+(x) = e^{ik\cdot x} - \frac{1}{4\pi}\int_{{\mathbb{R}}^3}\frac{e^{i|k||x-y|}}{|x-y|} V(y)\psi_k^+(y)\,\mathrm{d} y, \tag{8.13}
 > $$
 >
->   在远场 $|x|\to\infty$（$\hat{x} \coloneqq x/|x|$，$k' \coloneqq |k|\hat{x}$）满足渐近式 $\psi_k^+(x) = e^{ik\cdot x} + f(k', k)\frac{e^{i|k||x|}}{|x|} + O(|x|^{-2})$，其中**散射振幅**（scattering amplitude）为
+>   在远场 $|x|\to\infty$（$\hat{x} \coloneqq x/|x|$，$k' \coloneqq |k|\hat{x}$）满足渐近式 $\psi_k^+(x) = e^{ik\cdot x} + f(k', k)\frac{e^{i|k||x|}}{|x|} + o(|x|^{-1})$，其中**散射振幅**（scattering amplitude）为
 >
 > $$
 > f(k', k) \coloneqq -\frac{1}{4\pi}\int_{{\mathbb{R}}^3} e^{-ik'\cdot y} V(y)\psi_k^+(y)\,\mathrm{d} y, \tag{8.14}
@@ -237,7 +237,7 @@ $$
 对一般球对称短程势 $V(x) = V(r)$，角动量守恒将三维散射问题完全解耦为一族半直线径向常微分方程，其复波数解析结构由 Jost 函数精确掌控。
 
 > [!NOTE] 定义 8.8（径向分波展开、Jost 解与 Jost 函数）
-> 设中心势 $V(r)$ 在 $(0,\infty)$ 上实值且满足 Bargmann 条件 $\int_0^\infty r|V(r)|\,\mathrm{d} r < \infty$（对 $\ell=0$ 再要求 $\int_0^\infty (1+r)|V(r)|\,\mathrm{d} r < \infty$）。按球谐函数 $Y_{\ell m}$ 分解 $L^2({\mathbb{R}}^3) \cong \bigoplus_{\ell,m} L^2({\mathbb{R}}_+,\mathrm{d} r)$，径向波函数 $u(r) = r R_\ell(r)$ 满足**约化径向方程**：
+> 设中心势 $V(r)$ 在 $(0,\infty)$ 上实值且满足 Bargmann 条件 $\int_0^\infty r|V(r)|\,\mathrm{d} r < \infty$。按球谐函数 $Y_{\ell m}$ 分解 $L^2({\mathbb{R}}^3) \cong \bigoplus_{\ell,m} L^2({\mathbb{R}}_+,\mathrm{d} r)$，径向波函数 $u(r) = r R_\ell(r)$ 满足**约化径向方程**：
 >
 > $$
 > -\frac{\mathrm{d}^2 u}{\mathrm{d} r^2} + \Bigl(\frac{\ell(\ell+1)}{r^2} + V(r)\Bigr) u = k^2 u, \qquad r > 0. \tag{8.18}
@@ -311,7 +311,7 @@ $$
 f_0(k) = e^{ika}\Bigl(\cos(qa) - \frac{ik}{q}\sin(qa)\Bigr).
 $$
 
-当 $\sqrt{V_0}a$ 递增穿越半整数倍 $\pi$（$(m+\frac{1}{2})\pi$）时，一个位于下半平面的虚态零点穿过原点进入正虚轴 ${\mathbb{C}}_+$ 成为新束缚态，同时 $\delta_0(0)$ 恰好经 $\pi(m+\frac{1}{2})$ 跃升至 $\pi(m+1)$，直观展现 Levinson 定理。若改考虑双势垒结构（第 8.4 节），内阱准束缚能级在复平面上表现为紧贴实轴下方的高品质 Breit–Wigner 极点 $k_0 = k_r - i\gamma$，其透射峰在 $E_r \approx k_r^2$ 处达全透射 $1$ 且宽度精确等于 $4k_r\gamma$。
+当 $\sqrt{V_0}a$ 递增穿越半整数倍 $\pi$（$(m+\frac{1}{2})\pi$）时，一个位于下半平面的虚态零点穿过原点进入正虚轴 ${\mathbb{C}}_+$ 成为新束缚态，同时 $\delta_0(0)$ 恰好经 $\pi(m+\frac{1}{2})$ 跃升至 $\pi(m+1)$，直观展现 Levinson 定理。若改考虑双势垒结构（第 8.4 节），内阱准束缚能级在复平面上表现为紧贴实轴下方的高品质 Breit–Wigner 极点 $k_0 = k_r - i\gamma$，其透射峰在 $E_r \approx k_r^2$ 处达全透射 $1$，半高全宽在 $\gamma \ll k_r$ 时趋于 $4k_r\gamma$。
 
 ## 8.3 半经典量子化、周期轨道迹与量子遍历性
 
@@ -326,7 +326,7 @@ $$
 >   e^{\frac{i}{\hbar}(x-y)\cdot\xi}\,a\!\left(\frac{x+y}{2}, \xi\right) u(y)\,\mathrm{d} y\,\mathrm{d}\xi. \tag{8.23}
 > $$
 >
-> 实值符号给出形式自伴算子，由 Calder\'on–Vaillancourt 定理（卷三第 18 章）满足 $\|\mathrm{Op}_\hbar^{\mathrm{W}}(a)\|_{L^2\to L^2} \le C\sum_{|\alpha|\le M_d}\|\partial^\alpha a\|_\infty$。Weyl 复合 $\mathrm{Op}_\hbar^{\mathrm{W}}(a)\mathrm{Op}_\hbar^{\mathrm{W}}(b) = \mathrm{Op}_\hbar^{\mathrm{W}}(a\sharp_\hbar b)$ 的对称性消去交换子的 $O(\hbar)$ 次主项，使标准 Poisson 括号 $\{a,b\} \coloneqq \nabla_x a\cdot\nabla_\xi b - \nabla_\xi a\cdot\nabla_x b$ 满足高阶对应：
+> 实值符号给出形式自伴算子，由 Calderón–Vaillancourt 定理（卷三第 18 章）满足 $\|\mathrm{Op}_\hbar^{\mathrm{W}}(a)\|_{L^2\to L^2} \le C\sum_{|\alpha|\le M_d}\|\partial^\alpha a\|_\infty$。Weyl 复合 $\mathrm{Op}_\hbar^{\mathrm{W}}(a)\mathrm{Op}_\hbar^{\mathrm{W}}(b) = \mathrm{Op}_\hbar^{\mathrm{W}}(a\sharp_\hbar b)$ 的对称性消去交换子的 $O(\hbar)$ 次主项，使标准 Poisson 括号 $\{a,b\} \coloneqq \nabla_x a\cdot\nabla_\xi b - \nabla_\xi a\cdot\nabla_x b$ 满足高阶对应：
 >
 > $$
 > \frac{1}{i\hbar}\bigl[\mathrm{Op}_\hbar^{\mathrm{W}}(a),\, \mathrm{Op}_\hbar^{\mathrm{W}}(b)\bigr]
@@ -336,12 +336,14 @@ $$
 利用式 (8.24)，可在有限时间内将量子 Heisenberg 演化精确还原为经典 Hamilton 流的拉回。
 
 > [!IMPORTANT] 定理 8.12（半经典 Egorov 定理）
-> 设实值经典哈密顿量 $h(x,\xi) = |\xi|^2 + V(x)$（$V\in C^\infty({\mathbb{R}}^d)$ 对 $|\alpha|\ge 2$ 满足 $|\partial^\alpha V(x)| \le C_\alpha$，或取紧流形上 $h(x,\xi) = |\xi|_g^2$），生成完备经典 Hamilton 流 $\Phi^t : T^*{\mathbb{R}}^d \to T^*{\mathbb{R}}^d$，记 $H_\hbar \coloneqq \mathrm{Op}_\hbar^{\mathrm{W}}(h)$。对任意 $a \in C_c^\infty({\mathbb{R}}^{2d})$ 与固定 $T > 0$，存在与 $\hbar$ 无关的 $C_T > 0$，使对一切 $|t| \le T$ 与 $\hbar \in (0, 1]$ 成立
+> 设实值经典哈密顿量 $h(x,\xi) = |\xi|^2 + V(x)$（$V\in C^\infty({\mathbb{R}}^d)$ 对 $|\alpha|\ge 2$ 满足 $|\partial^\alpha V(x)| \le C_\alpha$），生成完备经典 Hamilton 流 $\Phi^t : T^*{\mathbb{R}}^d \to T^*{\mathbb{R}}^d$，记 $H_\hbar \coloneqq \mathrm{Op}_\hbar^{\mathrm{W}}(h)$。对任意 $a \in C_c^\infty({\mathbb{R}}^{2d})$ 与固定 $T > 0$，存在与 $\hbar$ 无关的 $C_T > 0$，使对一切 $|t| \le T$ 与 $\hbar \in (0, 1]$ 成立
 >
 > $$
 > \Bigl\|e^{\frac{it}{\hbar}H_\hbar}\,\mathrm{Op}_\hbar^{\mathrm{W}}(a)\,e^{-\frac{it}{\hbar}H_\hbar}
 >   - \mathrm{Op}_\hbar^{\mathrm{W}}\bigl(a \circ \Phi^t\bigr)\Bigr\|_{L^2\to L^2} \le C_T \hbar^2. \tag{8.25}
 > $$
+>
+> 在紧黎曼流形上取 $h(x,\xi) = |\xi|_g^2$，相应的估计以余项 $O(\hbar)$ 成立。
 
 **证明.** 固定 $t\in[-T, T]$，对 $s\in[0, t]$ 定义插值算子 $B(s) \coloneqq e^{\frac{is}{\hbar}H_\hbar}\,\mathrm{Op}_\hbar^{\mathrm{W}}(a_{t-s})\,e^{-\frac{is}{\hbar}H_\hbar}$，其中 $a_{t-s} \coloneqq a\circ\Phi^{t-s}$ 满足 Liouville 方程 $\partial_s a_{t-s} = -\{a_{t-s}, h\}$。求导得
 
@@ -350,7 +352,7 @@ B'(s) = e^{\frac{is}{\hbar}H_\hbar}\Bigl(\frac{i}{\hbar}\bigl[H_\hbar, \mathrm{O
   - \mathrm{Op}_\hbar^{\mathrm{W}}\bigl(\{a_{t-s}, h\}\bigr)\Bigr) e^{-\frac{is}{\hbar}H_\hbar}.
 $$
 
-因 $\frac{i}{\hbar}[H_\hbar, A] = \frac{1}{i\hbar}[A, H_\hbar]$，由式 (8.24) 与 Calder\'on–Vaillancourt 定理得 $\sup_{|s|\le T}\|B'(s)\|_{L^2\to L^2} \le C'_T\hbar^2$。对 $s$ 从 $0$ 积至 $t$ 即得 $\|B(t) - B(0)\|_{L^2\to L^2} \le C'_T |t|\hbar^2$，证毕。若流 $\Phi^t$ 具最大正 Lyapunov 指数 $\lambda_{\max} > 0$，则 $a\circ\Phi^t$ 高阶导数按 $e^{k\lambda_{\max}|t|}$ 增长，误差维持 $o(1)$ 的时间上限即**Ehrenfest 时间**（Ehrenfest time）$t_E \sim c\lambda_{\max}^{-1}\ln(1/\hbar)$。 $\blacksquare$
+因 $\frac{i}{\hbar}[H_\hbar, A] = \frac{1}{i\hbar}[A, H_\hbar]$，由式 (8.24) 与 Calderón–Vaillancourt 定理得 $\sup_{|s|\le T}\|B'(s)\|_{L^2\to L^2} \le C'_T\hbar^2$。对 $s$ 从 $0$ 积至 $t$ 即得 $\|B(t) - B(0)\|_{L^2\to L^2} \le C'_T |t|\hbar^2$，证毕。若流 $\Phi^t$ 具最大正 Lyapunov 指数 $\lambda_{\max} > 0$，则 $a\circ\Phi^t$ 高阶导数按 $e^{k\lambda_{\max}|t|}$ 增长，误差维持 $o(1)$ 的时间上限即**Ehrenfest 时间**（Ehrenfest time）$t_E \sim c\lambda_{\max}^{-1}\ln(1/\hbar)$。 $\blacksquare$
 
 由量子算子的相空间局域化进一步导出宏观谱密度律，并在完全可积系统中精确给出半经典能级量子化条件。
 
@@ -361,7 +363,7 @@ $$
 > N_\hbar(E) = \frac{1}{(2\pi\hbar)^d}\operatorname{Vol}\bigl(\{(x,\xi)\in{\mathbb{R}}^{2d} : |\xi|^2 + V(x) \le E\}\bigr) + O(\hbar^{1-d}). \tag{8.26}
 > $$
 >
->   类似地，对有界光滑平面台球域 $\Omega\subset{\mathbb{R}}^2$ 上的 Dirichlet（或 Neumann）Laplacian $-\Delta u = \lambda u$，有 $N(\lambda) = \frac{|\Omega|}{4\pi}\lambda \mp \frac{|\partial\Omega|}{4\pi}\sqrt{\lambda} + o(\sqrt{\lambda})$（$\lambda\to\infty$）。
+>   类似地，设有界光滑平面台球域 $\Omega\subset{\mathbb{R}}^2$ 的周期台球轨道在相空间中测度为零，则对其上的 Dirichlet（或 Neumann）Laplacian $-\Delta u = \lambda u$，有 $N(\lambda) = \frac{|\Omega|}{4\pi}\lambda \mp \frac{|\partial\Omega|}{4\pi}\sqrt{\lambda} + o(\sqrt{\lambda})$（$\lambda\to\infty$）。
 > 2. **Bohr–Sommerfeld–Maslov 量子化**：若经典系统在能量面附近完全可积（第 1 章 Liouville–Arnold 环面 $\Lambda_I\subset T^*{\mathbb{R}}^d$），沿基本闭回路 $\gamma_1,\dots,\gamma_d$ 定义经典作用量 $I_j \coloneqq \frac{1}{2\pi}\oint_{\gamma_j}\xi\cdot\mathrm{d} x$。则支撑于 $\Lambda_I$ 上的半经典 Lagrangian（WKB）拟模特征值满足
 >
 > $$
@@ -422,7 +424,7 @@ $$
 
 由此对单个符号 $a$，由 Markov 不等式得密度 $1$ 子列 $J(a)$ 使 $\langle u_j, A u_j \rangle \to 0$。在 $C^\infty(S^*M)$ 中取可数稠密族 $\{a_m\}_{m=1}^\infty$，对 $\{J(a_m)\}$ 作对角抽取即得公共密度 $1$ 子列 $J$，再由零阶算子范数界逼近即证式 (8.29) 对一切 $A$ 成立。 $\blacksquare$
 
-上述结论同样适用于平面遍历台球（如 Bunimovich 体育场）。需着重区分**量子遍历性**（QE，容许密度 $0$ 的非均匀例外子列）与 Rudnick–Sarnak 提出的**量子唯一遍历性**（quantum unique ergodicity, QUE，断言负曲率闭流形上*不存在*任何密度 $0$ 例外子列，一切特征函数均等分布）。在算术双曲曲面上，Lindenstrauss 结合遍历论测度刚性对 Hecke–Maass 尖点波证明了算术 QUE（衔接卷六第 11、13 章自守谱论与 $L$-函数次凸性）；反之，在仅具中性周期轨道族的遍历台球中，Hassell 证明了密度 $0$ 例外子列确实存在。
+上述结论同样适用于平面遍历台球（如 Bunimovich 体育场）。需着重区分**量子遍历性**（QE，容许密度 $0$ 的非均匀例外子列）与 Rudnick–Sarnak 提出的**量子唯一遍历性**（quantum unique ergodicity, QUE，断言负曲率闭流形上*不存在*任何密度 $0$ 例外子列，一切特征函数均等分布）。在算术双曲曲面上，Lindenstrauss 结合遍历论测度刚性对 Hecke–Maass 尖点波证明了算术 QUE，其中非紧情形的质量逃逸由 Soundararajan 排除（衔接卷六第 11、13 章自守谱论与 $L$-函数次凸性）；反之，Hassell 证明了对几乎所有长宽比，Bunimovich 体育场台球都存在密度 $0$ 的例外子列。
 
 #### 例 8.16（可积圆形台球与混沌 Bunimovich 体育场台球的特征态对比）
 

@@ -58,7 +58,7 @@ $$
 （弱化规则由直接对树高归纳免费保持：若 $\vdash^\alpha_\rho\Gamma$ 且 $\Gamma\subseteq\Delta$，则 $\vdash^\alpha_\rho\Delta$。）
 
 > [!IMPORTANT] 引理 12.1（降秩归约引理）
-> 设 $\mathrm{rk}(\varphi)=\rho$。若 $\vdash^\alpha_\rho \Gamma,\varphi$ 且 $\vdash^\beta_\rho \Delta,\neg\varphi$，则 $\vdash^{\alpha\#\beta}_\rho \Gamma,\Delta$，其中 $\#$ 为 Hessenberg 自然和（把两个 Cantor 范式中同指数项的系数相加；它满足交换律，且对两边均严格递增）。
+> 设 $\mathrm{rk}(\varphi)=\rho$。若 $\vdash^\alpha_\rho \Gamma,\varphi$ 且 $\vdash^\beta_\rho \Delta,\neg\varphi$，则 $\vdash^{\alpha\#\beta}_\rho \Gamma,\Delta$，其中 $\#$ 为 Hessenberg 自然和，即把两个 Cantor 范式中同指数项的系数相加所得的序数；它满足交换律，且对两边均严格递增。
 
 **证明.** 参见习题 12.5 的完整分情形归纳证明（分别处理 $\rho=0$ 真假原子消去、$\land/\lor$ 逆引理与 $\forall/\exists$ 逆引理）。 $\blacksquare$
 
@@ -91,7 +91,7 @@ $$
 - 存在与全称：$(\exists z\,\varphi(z))^D\equiv\exists z,x\,\forall y\,\varphi_D(x,y,z)$；$(\forall z\,\varphi(z))^D\equiv\exists X\,\forall z,y\,\varphi_D(X(z),y,z)$（Skolem 泛函化）；
 - 蕴涵：$(\varphi\to\psi)^D \equiv \exists U, Y\,\forall x, v\,\bigl(\varphi_D(x, Y(x,v)) \to \psi_D(U(x), v)\bigr)$（前件的反例 $Y$ 依赖 $x,v$，后件的见证 $U$ 依赖 $x$，见习题 12.4）。
 
-结合双重否定翻译（Gödel–Gentzen 翻译），若经典系统 $\mathrm{PA}\vdash\varphi$，则系统 $T$ 中存在可计算高阶泛函元组 $t$ 使得 $\mathrm{HA}^\omega\vdash\forall y\,(\varphi^N)_D(t,y)$（$\varphi^N$ 为 $\varphi$ 的双重否定翻译）。其弱化变体即 **Kreisel 无反例解释**（No-Counterexample Interpretation）：对 $\forall x\,\exists y\,\forall z\,A(x,y,z)$（$A$ 无量词），提取泛函 $Y(x, f)$ 使 $\forall x\,\forall f\,A(x, Y(x,f), f(Y(x,f)))$。
+以 $\varphi^N$ 记 $\varphi$ 的双重否定翻译（Gödel–Gentzen 翻译）。若经典系统 $\mathrm{PA}\vdash\varphi$，则系统 $T$ 中存在可计算高阶泛函元组 $t$ 使得 $\mathrm{HA}^\omega\vdash\forall y\,(\varphi^N)_D(t,y)$。其弱化变体即 **Kreisel 无反例解释**（No-Counterexample Interpretation）：对 $\forall x\,\exists y\,\forall z\,A(x,y,z)$（$A$ 无量词），提取泛函 $Y(x, f)$ 使 $\forall x\,\forall f\,A(x, Y(x,f), f(Y(x,f)))$。
 
 ### 12.3.2 Kohlenbach 证明挖掘与亚稳态界
 

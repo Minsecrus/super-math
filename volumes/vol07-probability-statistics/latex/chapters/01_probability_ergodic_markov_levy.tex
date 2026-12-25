@@ -41,7 +41,7 @@
   \[
     \Prob\left(\bigcap_{k=m}^N A_k^c\right) = \prod_{k=m}^N \bigl(1 - \Prob(A_k)\bigr) \le \exp\left(-\sum_{k=m}^N \Prob(A_k)\right).
   \]
-  因 $\sum_{k=m}^\infty \Prob(A_k) = \infty$，令 $N \to \infty$ 由测度下连续性即得 $\Prob\bigl(\bigcap_{k=m}^\infty A_k^c\bigr) = 0$，再对 $m \ge 1$ 取可数并知 $\Prob\bigl(\bigcup_{m=1}^\infty \bigcap_{k=m}^\infty A_k^c\bigr) = 0$，故 $\Prob(A_n \text{ i.o.}) = 1$。
+  因 $\sum_{k=m}^\infty \Prob(A_k) = \infty$，令 $N \to \infty$ 由测度上连续性即得 $\Prob\bigl(\bigcap_{k=m}^\infty A_k^c\bigr) = 0$，再对 $m \ge 1$ 取可数并知 $\Prob\bigl(\bigcup_{m=1}^\infty \bigcap_{k=m}^\infty A_k^c\bigr) = 0$，故 $\Prob(A_n \text{ i.o.}) = 1$。
 \end{proof}
 
 对于独立随机变量列 $\{X_n\}_{n=1}^\infty$，定义第 $n$ 阶尾 $\sigma$-代数 $\mathcal{T}_n \coloneqq \sigma(X_{n+1}, X_{n+2}, \dots)$ 与\textbf{尾 $\sigma$-代数} $\mathcal{T} \coloneqq \bigcap_{n=1}^\infty \mathcal{T}_n$。诸如“级数 $\sum X_n$ 收敛”“$\limsup S_n / a_n \le c$（$a_n \to +\infty$）”等只依赖无穷远行为的事件全属于 $\mathcal{T}$。
@@ -239,7 +239,7 @@ Cram\'er 定理处于大偏差理论的“第一层级”（样本均值）；�
 \end{proposition}
 
 \begin{pitfall}[重尾分布下的大偏差失效与稳定极限]
-  Cram\'er 大偏差原理高度依赖指数矩条件 $\Lambda(\theta) < \infty$（$\theta > 0$）。对于\textbf{重尾分布}（例如 Pareto 尾部 $\Prob(X_1 > x) \sim x^{-\alpha}$ 或标准 Cauchy 分布），一切 $\theta > 0$ 均有 $\Lambda(\theta) = +\infty$，于是 $I(a) \equiv 0$：罕见大偏离不再由所有样本“共同小幅偏大”实现，而是由\textbf{单一极端大跳} $\max_{k\le n} X_k \ge n(a - \mu)$ 主导（$\alpha > 1$ 时呈幂律衰减 $\Prob(\bar{X}_n \ge a) \sim n \Prob(X_1 \ge n(a-\mu)) \propto n^{1-\alpha}$）；当 $\alpha < 2$ 时，标准 CLT 亦被第~\ref{sec:ch19-markov-levy} 节的 $\alpha$-稳定分布取代。
+  Cram\'er 大偏差原理高度依赖指数矩条件 $\Lambda(\theta) < \infty$（$\theta > 0$）。对于\textbf{重尾分布}（例如 Pareto 尾部 $\Prob(X_1 > x) \sim x^{-\alpha}$ 或标准 Cauchy 分布），一切 $\theta > 0$ 均有 $\Lambda(\theta) = +\infty$，于是对右尾偏离（$\alpha > 1$ 时一切 $a \ge \mu$）速率函数 $I(a) = 0$：罕见大偏离不再由所有样本“共同小幅偏大”实现，而是由\textbf{单一极端大跳} $\max_{k\le n} X_k \ge n(a - \mu)$ 主导（$\alpha > 1$ 时呈幂律衰减 $\Prob(\bar{X}_n \ge a) \sim n \Prob(X_1 \ge n(a-\mu)) \propto n^{1-\alpha}$）；当 $\alpha < 2$ 时，标准 CLT 亦被第~\ref{sec:ch19-markov-levy} 节的 $\alpha$-稳定分布取代。
 \end{pitfall}
 
 % ============================================================================

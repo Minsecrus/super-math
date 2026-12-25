@@ -59,7 +59,7 @@ $$
 
   
 1. **遗忘函子与自由函子**：遗忘函子 $U : \mathbf{Grp} \to \mathbf{Set}$、$U : \mathbf{Ring} \to \mathbf{Ab}$ 遗忘*结构*，而包含函子 $I : \mathbf{Ab} \hookrightarrow \mathbf{Grp}$ 遗忘*性质*（遗忘结构本身同样具有重要作用：证明任意有限域的阶必为素数幂的关键一步，即是忘掉乘法、将其视为素域上的向量空间）。与之相对的是自由群函子 $F : \mathbf{Set} \to \mathbf{Grp}$、自由向量空间函子 $F : \mathbf{Set} \to \mathbf{Vect}_k$ 与多项式环函子 $\mathbb{Z}[-] : \mathbf{Set} \to \mathbf{CRing}$。
-2. **微积分链式法则 = 导数函子**：设 $\mathbf{Euclid}_*$ 为带基点欧氏空间 $(\mathbb{R}^n, a)$ 与保基点可微映射构成的范畴。赋值 $(\mathbb{R}^n, a) \mapsto n$、可微映射 $f \mapsto$ 其在 $a$ 处的 Jacobian 矩阵 $Df(a) \in \mathbf{Mat}_\mathbb{R}(n, m)$ 定义了函子 $D : \mathbf{Euclid}_* \to \mathbf{Mat}_\mathbb{R}$——函子律 $D(g \circ f)(a) = Dg(f(a)) \cdot Df(a)$ 恰为多元微积分的**链式法则**。
+2. **微积分链式法则 = 导数函子**：设 $\mathbf{Euclid}_*$ 为带基点欧氏空间 $(\mathbb{R}^n, a)$ 与保基点可微映射构成的范畴。赋值 $(\mathbb{R}^n, a) \mapsto n$、保基点可微映射 $f : (\mathbb{R}^n, a) \to (\mathbb{R}^m, b) \mapsto$ 其在 $a$ 处的 Jacobian 矩阵 $Df(a) \in \mathbf{Mat}_\mathbb{R}(n, m)$ 定义了函子 $D : \mathbf{Euclid}_* \to \mathbf{Mat}_\mathbb{R}$——函子律 $D(g \circ f)(a) = Dg(f(a)) \cdot Df(a)$ 恰为多元微积分的**链式法则**。
 3. **代数拓扑与代数几何**：协变函子 $\pi_1 : \mathbf{Top}_* \to \mathbf{Grp}$、同调群 $H_n : \mathbf{Top} \to \mathbf{Ab}$；逆变函子：上同调群 $H^n : \mathbf{Top}^{\mathrm{op}} \to \mathbf{Ab}$、连续函数环 $C(-) : \mathbf{Top}^{\mathrm{op}} \to \mathbf{Ring}$（对连续映射 $f : X \to Y$ 诱导拉回同态 $q \mapsto q \circ f$，体现“代数与几何对偶”）、交换环的素谱 $\mathrm{Spec} : \mathbf{CRing}^{\mathrm{op}} \to \mathbf{Top}$、拓扑空间开集偏序 $\mathcal{O}(X)$ 上的连续函数预层 $\mathcal{O}(X)^{\mathrm{op}} \to \mathbf{Set}$。
 4. **线性对偶函子**：对偶空间赋值 $(-)^* = \operatorname{Hom}(-, k) : \mathbf{Vect}_k^{\mathrm{op}} \to \mathbf{Vect}_k$ 是逆变函子，将线性映射 $\phi : V \to W$ 映为拉回映射 $\phi^* : W^* \to V^*,\; \omega \mapsto \omega \circ \phi$。再复合一次便得到*协变*的二次对偶函子 $(-)^{**} : \mathbf{Vect}_k \to \mathbf{Vect}_k$。
 5. **小结构间的函子**：单对象范畴间的函子 $BM \to BN$ 即**幺半群/群同态**；函子 $BG \to \mathbf{Set}$ 即**左 $G$-集**，函子 $BG \to \mathbf{Vect}_k$ 即**群 $G$ 的线性表示**（且由引理 3.2，群元素自动作用为线性自同构）；而预序集之间的函子即**单调保序映射**。
@@ -131,7 +131,7 @@ $$
     故 $\operatorname{ev} : \mathrm{id}_{\mathbf{Vect}_k} \Rightarrow (-)^{**}$ 是自然变换；限制到有限维向量空间 $\mathbf{FdVect}_k$ 时每个分量都是同构，因而 $\operatorname{ev} : \mathrm{id}_{\mathbf{FdVect}_k} \cong (-)^{**}$ 是**自然同构**，不依赖任何基的选择。相反，对一次对偶，不仅 $(-)^*$ 是逆变函子（变性冲突），更本质地，任何同构 $V \cong V^*$ 均依赖基的选择，改变坐标后不再保持不变。
 2. **行列式 $\det : M_n \Rightarrow U$**：将交换环 $R \in \mathbf{CRing}$ 映至 $n \times n$ 矩阵乘法幺半群 $M_n(R)$ 及乘法幺半群 $U(R)$ 得到两个函子 $M_n, U : \mathbf{CRing} \to \mathbf{Mon}$。行列式 $\det_R : M_n(R) \to U(R)$ 因为对一切交换环都由同一套多项式公式定义，与任意环同态诱导的矩阵映射交换，从而精确构成自然变换 $\det : M_n \Rightarrow U$。
 3. **群等变映射与偏序逐点序**：两个左 $G$-集 $X, Y : BG \rightrightarrows \mathbf{Set}$ 之间的自然变换，恰为满足 $\alpha(g \cdot x) = g \cdot \alpha(x)$ 的**$G$-等变映射**；类似地，两个 $G$-线性表示 $R, S : BG \rightrightarrows \mathbf{Vect}_k$ 之间的自然变换，恰为与群作用交换的**$G$-等变线性映射**（亦称缠结映射）。两个偏序集间保序映射 $f, g : (P,\le) \rightrightarrows (Q,\le)$ 之间存在自然变换当且仅当逐点满足 $f(p) \le g(p)$，且若存在则该自然变换唯一。
-4. **不可克隆性质的范畴体现**：对自函子 $F(V) = V \otimes_k V$，任何企图按基写成 $\sum v^i e_i \mapsto \sum v^i e_i \otimes e_i$ 的“克隆”映射都依赖基的选择；事实上，从 $\mathrm{id}_{\mathbf{Vect}_k}$ 到 $(-\otimes-)$ 仅存在**零自然变换**。
+4. **不可克隆性质的范畴体现**：对自函子 $F(V) = V \otimes_k V$，任何企图按基写成 $\sum v^i e_i \mapsto \sum v^i e_i \otimes e_i$ 的“克隆”映射都依赖基的选择；事实上，从 $\mathrm{id}_{\mathbf{Vect}_k}$ 到 $F$ 仅存在**零自然变换**。
 
 然而**逐对象同构 $\nRightarrow$ 自然同构**：
 

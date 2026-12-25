@@ -157,7 +157,7 @@ $$
 > [!IMPORTANT] 命题 3.15（弱 Mordell–Weil 定理）
 > 对数域 $K$ 上的 $E$ 与 $m \ge 2$，$E(K)/mE(K)$ 有限。
 
-**证明要点.** **第一步（Kummer 序列）。**乘 $m$ 在 $E(\bar K)$ 上满射（其像是 $E$ 的不可约闭子集且非单点），由短正合列 $0 \to E[m] \to E(\bar K) \xrightarrow{m} E(\bar K) \to 0$ 的上同调长正合列（卷四第 6.1 节）得单射 $\delta\colon E(K)/mE(K) \hookrightarrow H^1(G_K, E[m])$，$\delta(P)(\sigma) = \sigma Q - Q$，$mQ = P$。**第二步（化归）。**有限扩张 $L/K$ 使 $E[m] \subseteq E(L)$、$\mu_m \subseteq L$；$E(K)/mE(K) \to E(L)/mE(L)$ 的核含于有限群 $H^1(\operatorname{Gal}(L/K), E[m])$，故可设 $K = L$。此时 $H^1(G_K, E[m]) = \operatorname{Hom}(G_K, ({\mathbb{Z}}/m)^2) \cong (K^\times/K^{\times m})^2$（卷四第 8.2 节 Kummer 理论）。**第三步（非分歧性）。**令 $S$ 由坏约化素理想、整除 $m$ 的素理想与无穷素位组成。对 $v \notin S$，约化在 $E[m]$ 上单射，惯性群作用在约化曲线上平凡，故 $\sigma Q - Q = O$ 对惯性群中的 $\sigma$ 成立，$\delta(P)$ 在 $v$ 处非分歧。对应的 Kummer 类 $a \in K^\times/K^{\times m}$ 满足 $v(a) \equiv 0 \pmod m$（$v \notin S$）。**第四步（有限性）。**这样的类构成的群夹在 ${\mathcal{O}}_{K,S}^\times/{\mathcal{O}}_{K,S}^{\times m}$ 与 $\operatorname{Cl}({\mathcal{O}}_{K,S})[m]$ 之间，由 $S$-单位定理与类数有限（第 1.2 节）知其有限。 $\blacksquare$
+**证明要点.** **第一步（Kummer 序列）。**乘 $m$ 在 $E(\bar K)$ 上满射（其像是 $E$ 的不可约闭子集且非单点），由短正合列 $0 \to E[m] \to E(\bar K) \xrightarrow{m} E(\bar K) \to 0$ 的上同调长正合列（卷四第 6.1 节）得单射 $\delta\colon E(K)/mE(K) \hookrightarrow H^1(G_K, E[m])$，$\delta(P)(\sigma) = \sigma Q - Q$，$mQ = P$。**第二步（化归）。**取有限 Galois 扩张 $L/K$ 使 $E[m] \subseteq E(L)$、$\mu_m \subseteq L$；$E(K)/mE(K) \to E(L)/mE(L)$ 的核含于有限群 $H^1(\operatorname{Gal}(L/K), E[m])$，故可设 $K = L$。此时 $H^1(G_K, E[m]) = \operatorname{Hom}(G_K, ({\mathbb{Z}}/m)^2) \cong (K^\times/K^{\times m})^2$（卷四第 8.2 节 Kummer 理论）。**第三步（非分歧性）。**令 $S$ 由坏约化素理想、整除 $m$ 的素理想与无穷素位组成。对 $v \notin S$，约化在 $E[m]$ 上单射，惯性群作用在约化曲线上平凡，故 $\sigma Q - Q = O$ 对惯性群中的 $\sigma$ 成立，$\delta(P)$ 在 $v$ 处非分歧。对应的 Kummer 类 $a \in K^\times/K^{\times m}$ 满足 $v(a) \equiv 0 \pmod m$（$v \notin S$）。**第四步（有限性）。**这样的类构成的群夹在 ${\mathcal{O}}_{K,S}^\times/{\mathcal{O}}_{K,S}^{\times m}$ 与 $\operatorname{Cl}({\mathcal{O}}_{K,S})[m]$ 之间，由 $S$-单位定理与类数有限（第 1.2 节）知其有限。 $\blacksquare$
 
 由引理 3.13、命题 3.14（对一般数域用相应的高度）与命题 3.15，$E(K)$ 有限生成；再由卷四第 5.1 节的结构定理得到定理 3.12 中的分解。下降过程给出 $E(K)/mE(K)$ 的上界，即 $m$-**Selmer 群**（Selmer group）$\mathrm{Sel}^{(m)}(E/K) \subseteq H^1(G_K, E[m])$：由在每个完备化 $K_v$ 上都来自 $E(K_v)$ 的类组成。它与 $E(K)/mE(K)$ 的差距由 **Tate–Shafarevich 群**（Tate–Shafarevich group）
 
@@ -195,7 +195,7 @@ $$
 > [!IMPORTANT] 定理 3.19（Faltings 定理 / Mordell 猜想，陈述）
 > 设 $C$ 为数域 $K$ 上亏格 $g \ge 2$ 的光滑射影曲线。则 $K$-有理点集 $C(K)$ 是有限集。
 
-例如当 $n \ge 4$ 时，Fermat 曲线 $x^n + y^n = z^n$ 的亏格为 $(n - 1)(n - 2)/2 \ge 3$（卷四第 12.2 节平面曲线亏格公式），Faltings 定理立即说明其仅有有限组互素整数解（而完全无非平凡解则需要下文定理 3.38 的模性方法）。Faltings 的证明将问题经 Parshin 构造（以 $C(K)$ 中的点为分支点构造在固定有限素位集 $S$ 外好约化的高维覆盖族）归约为 **Shafarevich 猜想**（固定维数 $g$ 与坏约化集 $S$ 的主极化阿贝尔簇在 $K$ 上仅有有限个同构类），再借 Faltings 高度、阿贝尔簇 Galois 表示 $V_\ell(A)$ 的半单性以及 **Tate 同源猜想** $\operatorname{Hom}_K(A, B) \otimes_{\mathbb{Z}} {\mathbb{Q}}_\ell \xrightarrow{\sim} \operatorname{Hom}_{G_K}(V_\ell(A), V_\ell(B))$ 完成。对于 $A = \operatorname{Jac}(C)$，当 $r = \operatorname{rank} \operatorname{Jac}(C)(K) < g$ 时，Chabauty–Coleman 的 $p$-进积分方法还能有效界定甚至精确算出 $C(K)$。
+例如当 $n \ge 4$ 时，Fermat 曲线 $x^n + y^n = z^n$ 的亏格为 $(n - 1)(n - 2)/2 \ge 3$（卷四第 12.2 节平面曲线亏格公式），Faltings 定理立即说明其仅有有限组互素整数解（而完全无非平凡解则需要下文定理 3.38 的模性方法）。Faltings 的证明将问题经 Parshin 构造（以 $C(K)$ 中的点为分支点构造在固定有限素位集 $S$ 外好约化的高亏格覆盖曲线族并取其 Jacobi 簇）归约为 **Shafarevich 猜想**（固定维数 $g$ 与坏约化集 $S$ 的主极化阿贝尔簇在 $K$ 上仅有有限个同构类），再借 Faltings 高度、阿贝尔簇 Galois 表示 $V_\ell(A)$ 的半单性以及 **Tate 同源猜想** $\operatorname{Hom}_K(A, B) \otimes_{\mathbb{Z}} {\mathbb{Q}}_\ell \xrightarrow{\sim} \operatorname{Hom}_{G_K}(V_\ell(A), V_\ell(B))$ 完成。对于 $A = \operatorname{Jac}(C)$，当 $r = \operatorname{rank} \operatorname{Jac}(C)(K) < g$ 时，Chabauty–Coleman 的 $p$-进积分方法还能有效界定甚至精确算出 $C(K)$。
 
 ## 3.2 模形式与 Hecke 算子
 
@@ -411,7 +411,7 @@ $$
 对水平 $1$ 的尖点形式可以完整证明解析延拓与函数方程，这给出了模形式 $L$-函数的原型。
 
 > [!IMPORTANT] 定理 3.35（Hecke）
-> 设 $f = \sum_{n \ge 1}c(n)q^n \in S_k(\mathrm{SL}_2({\mathbb{Z}}))$。则 $|c(n)| \le Cn^{k/2}$；$L(f, s)$ 在 $\operatorname{Re}s > \frac k2 + 1$ 时绝对收敛；$\Lambda(f, s) = (2\pi)^{-s}\Gamma(s)L(f, s)$ 延拓为整函数，且 $\Lambda(f, k - s) = (-1)^{k/2}\Lambda(f, s)$。
+> 设 $k$ 为偶数，$f = \sum_{n \ge 1}c(n)q^n \in S_k(\mathrm{SL}_2({\mathbb{Z}}))$。则 $|c(n)| \le Cn^{k/2}$；$L(f, s)$ 在 $\operatorname{Re}s > \frac k2 + 1$ 时绝对收敛；$\Lambda(f, s) = (2\pi)^{-s}\Gamma(s)L(f, s)$ 延拓为整函数，且 $\Lambda(f, k - s) = (-1)^{k/2}\Lambda(f, s)$。
 
 **证明.** **系数估计。**$\phi(z) = y^{k/2}|f(z)|$（$y = \operatorname{Im}z$）由 (3.3) 与 $|f(\gamma z)| = |cz + d|^k|f(z)|$ 知为 $\mathrm{SL}_2({\mathbb{Z}})$-不变的。在 $\mathcal{D}$ 中 $y \to \infty$ 时 $f = O(e^{-2\pi y})$，故 $\phi$ 在 $\mathcal{D}$ 上有界，从而在 $\mathfrak{H}$ 上以某个 $M$ 为界。由 $c(n) = \int_0^1 f(x + iy)e^{-2\pi in(x + iy)}dx$ 得 $|c(n)| \le My^{-k/2}e^{2\pi ny}$，取 $y = 1/n$ 得 $|c(n)| \le Me^{2\pi}n^{k/2}$。由此 $L(f, s)$ 在 $\operatorname{Re}s > \frac k2 + 1$ 时绝对收敛。
 

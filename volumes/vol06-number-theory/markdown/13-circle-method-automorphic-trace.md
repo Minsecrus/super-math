@@ -85,17 +85,19 @@ $$
   \sum_{1\le |h_1|,\dots,|h_j|<P} \sum_{n \in I(\mathbf{h})} e(\Delta_{\mathbf{h}} f(n)), \tag{13.6}
 $$
 
-其中 $I(\mathbf{h}) \subseteq [1, P]$ 为依赖于 $\mathbf{h}=(h_1,\dots,h_j)$ 的整数区间。$j=1$ 时由上式直接成立。由 $j$ 推至 $j+1$ 时，先对 (13.6) 两边平方，利用 $(A+B)^2 \le 2A^2 + 2B^2$ 以及 Cauchy–Schwarz 不等式处理外层不超过 $(2P)^j$ 项的求和：
+其中 $I(\mathbf{h}) \subseteq [1, P]$ 为依赖于 $\mathbf{h}=(h_1,\dots,h_j)$ 的整数区间。$j=1$ 时由上式直接成立。由 $j$ 推至 $j+1$ 时，记非零元组总数 $M_j \coloneqq (2P-2)^j$ 并置首项权 $w_0 \coloneqq (2P)^j - M_j \ge 2(2P)^{j-1}$。对 (13.6) 两边平方并对首项（配权 $w_0$）与 $M_j$ 个非零求和项（各配权 $1$，总权恰为 $(2P)^j$）联合应用 Cauchy–Schwarz 不等式，得
 
 $$
 \begin{aligned}
 |T(f; P)|^{2^{j+1}}
-  &\le 2(2P)^{2^{j+1}-2} + 2(2P)^{2^{j+1}-2j-2}(2P)^j \\
-  &\quad\times \sum_{1\le |h_1|,\dots,|h_j|<P} \Bigl|\sum_{n \in I(\mathbf{h})} e(\Delta_{\mathbf{h}} f(n))\Bigr|^2.
+  &\le (2P)^j\biggl(\frac{(2P)^{2^{j+1}-2}}{w_0} + (2P)^{2^{j+1}-2j-2} \\
+  &\qquad\times \sum_{1\le |h_1|,\dots,|h_j|<P} \Bigl|\sum_{n \in I(\mathbf{h})} e(\Delta_{\mathbf{h}} f(n))\Bigr|^2\biggr) \\
+  &\le \frac{1}{2}(2P)^{2^{j+1}-1} + (2P)^{2^{j+1}-j-2} \\
+  &\qquad\times \sum_{1\le |h_1|,\dots,|h_j|<P} \Bigl|\sum_{n \in I(\mathbf{h})} e(\Delta_{\mathbf{h}} f(n))\Bigr|^2.
 \end{aligned}
 $$
 
-对内层模平方再作一次平移差分 $h_{j+1}$ 并将 $h_{j+1}=0$ 的贡献 $2(2P)^{2^{j+1}-j-2}\cdot (2P)^j\cdot P$ 与首项合并，即得 $j+1$ 阶不等式 (13.6)。取 $j = k-1$ 后，内层恰为公比 $e(k!\,h_1\cdots h_{k-1}\alpha)$ 的等比数列求和，应用标准界 $|\sum_{n\in I} e(\theta n)| \le \min(|I|, \frac{1}{2\|\theta\|})$ 立得 (13.3)。
+对内层模平方再作一次平移差分 $h_{j+1}$，$h_{j+1}=0$ 的贡献不超过 $(2P)^{2^{j+1}-j-2}\cdot (2P)^j\cdot P = \frac{1}{2}(2P)^{2^{j+1}-1}$，与首项合并恰好给出 $(2P)^{2^{j+1}-1}$，即得 $j+1$ 阶不等式 (13.6)。取 $j = k-1$ 后，内层恰为公比 $e(k!\,h_1\cdots h_{k-1}\alpha)$ 的等比数列求和，应用标准界 $|\sum_{n\in I} e(\theta n)| \le \min(|I|, \frac{1}{2\|\theta\|})$ 立得 (13.3)。
 
 进而设 $|\alpha - a/q| \le q^{-2}$。令 $m = k!\,|h_1\cdots h_{k-1}| \le k!\, P^{k-1}$，利用除数界 $\tau(m) \ll_\varepsilon m^\varepsilon$（每个 $m$ 至多有 $O_\varepsilon(P^\varepsilon)$ 组 $(h_1,\dots,h_{k-1})$ 分解）将 (13.3) 化为
 
@@ -154,7 +156,7 @@ $$
 >
 >   以及 $\mathfrak{I}_3 \coloneqq \int_{-\infty}^\infty \bigl(\int_0^1 e(\beta t)\,\mathrm{d} t\bigr)^3 e(-\beta)\,\mathrm{d}\beta = \frac{1}{2}$。
 
-**证明.** (1) 若 $\gcd(q_1, q_2) = 1$，则由中国剩余定理，当 $r$ 跑遍 ${\mathbb{Z}}/q_1 q_2{\mathbb{Z}}$ 时 $r \equiv q_2 r_1 + q_1 r_2 \pmod{q_1 q_2}$ 给出 $S(q_1 q_2, a_1 q_2 + a_2 q_1) = S(q_1, a_1 q_2^k) S(q_2, a_2 q_1^k)$，进而代换 $a_1' = a_1 q_2^{k-1}$、$a_2' = a_2 q_1^{k-1}$ 证得 $q \mapsto A_{s,k}(q; N)$ 为乘性函数。由 Hua 对完全指数和的界 $|S(q, a)| \ll_{k,\varepsilon} q^{1 - 1/k + \varepsilon}$（对素数 $p$ 更由 Weil 界有 $|S(p,a)| \le (k-1)\sqrt{p}$），当 $s \ge 2k+1$ 时 $|A_{s,k}(q;N)| \ll q^{1 - s/k + \varepsilon}$ 保证级数绝对收敛，故 $\mathfrak{S}_{s,k}(N) = \prod_p \sum_{h=0}^\infty A_{s,k}(p^h; N)$。而有限和 $\sum_{h=0}^\ell A_{s,k}(p^h; N)$ 恰通过有限群 ${\mathbb{Z}}/p^\ell{\mathbb{Z}}$ 上的特征正交性还原为
+**证明.** (1) 若 $\gcd(q_1, q_2) = 1$，则由中国剩余定理，令 $r \equiv q_2 r_1 + q_1 r_2 \pmod{q_1 q_2}$ 与 $a \equiv a_1 q_2 + a_2 q_1 \pmod{q_1 q_2}$，有 $S(q_1 q_2, a) = S(q_1, a_1 q_2^k) S(q_2, a_2 q_1^k)$ 及 $e(-aN/(q_1 q_2)) = e(-a_1 N/q_1)e(-a_2 N/q_2)$；对内层变量作模 $q_1, q_2$ 伸缩 $r_1' \equiv q_2 r_1$、$r_2' \equiv q_1 r_2$ 立得 $S(q_1, a_1 q_2^k) = S(q_1, a_1)$ 与 $S(q_2, a_2 q_1^k) = S(q_2, a_2)$，从而证得 $q \mapsto A_{s,k}(q; N)$ 为乘性函数。由 Hua 对完全指数和的界 $|S(q, a)| \ll_{k,\varepsilon} q^{1 - 1/k + \varepsilon}$（对素数 $p$ 更由 Weil 界有 $|S(p,a)| \le (k-1)\sqrt{p}$），当 $s \ge 2k+1$ 时 $|A_{s,k}(q;N)| \ll q^{1 - s/k + \varepsilon}$ 保证级数绝对收敛，故 $\mathfrak{S}_{s,k}(N) = \prod_p \sum_{h=0}^\infty A_{s,k}(p^h; N)$。而有限和 $\sum_{h=0}^\ell A_{s,k}(p^h; N)$ 恰通过有限群 ${\mathbb{Z}}/p^\ell{\mathbb{Z}}$ 上的特征正交性还原为
 
 $$
 p^{-\ell s}\sum_{b=1}^{p^\ell}\sum_{\mathbf{x}\in({\mathbb{Z}}/p^\ell{\mathbb{Z}})^s} e\!\left(\frac{b(\sum x_i^k - N)}{p^\ell}\right)
@@ -167,7 +169,7 @@ $$
 
 #### 例 13.4（奇异级数的局部阻塞与定量估值）
 
-(1) 在三素数奇异级数 (13.9) 中，当 $N$ 为偶数时素数 $p=2$ 处的因子为 $1 - \frac{1}{(2-1)^2} = 0$，立即给出 $\mathfrak{S}_3(N) = 0$（三个奇素数之和不可能为偶数，反映 $2$-进局部阻塞）；而对一切奇数 $N$，$p=2$ 处因子为 $1 + \frac{1}{1^3} = 2$，其余奇素数因子均正，特别地对 $N=15=3\cdot 5$ 有 $\mathfrak{S}_3(15) = 2\cdot\frac{3}{4}\cdot\frac{15}{16}\prod_{p\ge 7}(1+(p-1)^{-3}) \approx 1.416$，对素数 $N=17$ 则有 $\mathfrak{S}_3(17) \approx 2.299$。
+(1) 在三素数奇异级数 (13.9) 中，当 $N$ 为偶数时素数 $p=2$ 处的因子为 $1 - \frac{1}{(2-1)^2} = 0$，立即给出 $\mathfrak{S}_3(N) = 0$（三个奇素数之和不可能为偶数，反映 $2$-进局部阻塞）；而对一切奇数 $N$，$p=2$ 处因子为 $1 + \frac{1}{1^3} = 2$，其余奇素数因子均正，特别地对 $N=15=3\cdot 5$ 有 $\mathfrak{S}_3(15) = 2\cdot\frac{3}{4}\cdot\frac{15}{16}\prod_{p\ge 7}(1+(p-1)^{-3}) \approx 1.416$，对素数 $N=17$ 则有 $\mathfrak{S}_3(17) \approx 2.291$。
 (2) 在 $k=2$ 的平方和问题中，对 $s=3$（三平方和），$N \equiv 7 \pmod 8$ 时模 $8$ 无解导致 $\chi_2(N) = 0$；而当 $s = 4$（Lagrange 四平方和定理）时，对所有 $N \ge 1$ 皆有 $\chi_p(N) > 0$，且结合 $\mathfrak{I}_{4,2} = \frac{\Gamma(3/2)^4}{\Gamma(2)} = \frac{\pi^2}{16}$（计入正负号 $2^4=16$ 给出主系数 $\pi^2$）恰与 Jacobi 四平方和公式 $r_4(N) = 8\sum_{d\mid N,\, 4\nmid d} d$ 的平均量级吻合。
 
 至此我们即可完整建立圆法的两座里程碑定理。
@@ -280,7 +282,7 @@ $$
 
 > **注 13.7（完全三素数定理、$\delta$-方法与高维代数簇有理点）**：
 (1) **完全三素数定理**：定理 13.6 因依赖非有效的 Siegel 零点界而仅对充分大奇数有效；通过显式验证 Dirichlet $L$-函数在有限高度内的广义 Riemann 猜想、优化平滑核函数与大筛法次弧界，Helfgott（2013）将有效下界压至 $N \ge 10^{27}$，配合 $8.875\times 10^{30}$ 以内的有限计算核验，彻底确立了一切奇数 $N \ge 7$ 皆为三素数之和。
-(2) **$\delta$-方法与 Birch 定理**：经典圆法在变量数 $s$ 偏小时（如三元、四元二次型）主次弧硬截断会损失 Kloosterman 和之间的相消；Duke–Friedlander–Iwaniec 与 Heath-Brown 的 **$\delta$-方法** 用光滑截断与 Ramanujan/Kloosterman 调和展开替代圆周积分 (13.1)，将二次型计数自然接入第 13.3 节的自守谱论。另一方向上，**Birch 定理**将高维圆法推广至 ${\mathbb{Q}}$ 上 $r$ 个 $d$ 次齐次多项式定义的完全交簇 $V \subset {\mathbb{P}}^{n-1}$：只要奇异轨迹余维数满足 $n - \dim V_{\mathrm{sing}} > r(r+1)(d-1)2^{d-1}$，有理点计数同样满足局部–整体渐近公式 $\mathfrak{I}_V \prod_p \sigma_p(V)\cdot B^{n - rd}$。
+(2) **$\delta$-方法与 Birch 定理**：经典圆法在变量数 $s$ 偏小时（如三元、四元二次型）主次弧硬截断会损失 Kloosterman 和之间的相消；Duke–Friedlander–Iwaniec 与 Heath-Brown 的 **$\delta$-方法** 用光滑截断与 Ramanujan/Kloosterman 调和展开替代圆周积分 (13.1)，将二次型计数自然接入第 13.3 节的自守谱论。另一方向上，**Birch 定理**将高维圆法推广至 ${\mathbb{Q}}$ 上 $r$ 个 $d$ 次齐次多项式定义的完全交簇 $V \subset {\mathbb{P}}^{n-1}$：只要奇异轨迹余维数满足 $(n - 1) - \dim V_{\mathrm{sing}} > r(r+1)(d-1)2^{d-1}$，有理点计数同样满足局部–整体渐近公式 $\mathfrak{I}_V \prod_p \sigma_p(V)\cdot B^{n - rd}$。
 
 ## 13.2 Maass 形式、Eisenstein 级数与 Roelcke–Selberg 谱分解
 
@@ -481,7 +483,7 @@ $$
 > $$
 > \begin{aligned}
 >       &\sum_{j=1}^\infty \frac{\overline{\rho_j(m)}\rho_j(n)}{\cosh(\pi r_j)}\, h(r_j)
->       + \frac{1}{\pi}\int_{-\infty}^\infty \frac{(m/n)^{it}\sigma_{2it}(m)\sigma_{-2it}(n)}{|\zeta(1+2it)|^2}\, h(t)\,\mathrm{d} t \\
+>       + \frac{1}{\pi}\int_{-\infty}^\infty \frac{(n/m)^{it}\sigma_{2it}(m)\sigma_{-2it}(n)}{|\zeta(1+2it)|^2}\, h(t)\,\mathrm{d} t \\
 >       &\quad = \frac{\delta_{m,n}}{\pi^2}\int_{-\infty}^\infty r\tanh(\pi r)\, h(r)\,\mathrm{d} r
 >         + \sum_{c=1}^\infty \frac{S(m,n;c)}{c}\, H^+\!\left(\frac{4\pi\sqrt{mn}}{c}\right),
 >     \end{aligned} \tag{13.24}
@@ -525,11 +527,11 @@ $$
 >       &\quad = \frac{1}{12}\int_{-\infty}^\infty r\tanh(\pi r)\, h(r)\,\mathrm{d} r
 >         + \sum_{\{\gamma_0\}_{\mathrm{prim}}} \sum_{m=1}^\infty \frac{\ell(\gamma_0)}{2\sinh(m\ell(\gamma_0)/2)}\, g(m\ell(\gamma_0)) \\
 >       &\qquad + \sum_{\{\gamma\}_{\mathrm{ell}}} \frac{1}{2m_\gamma \sin\theta_\gamma}\int_{-\infty}^\infty \frac{e^{-2\theta_\gamma r}}{1 + e^{-2\pi r}}\, h(r)\,\mathrm{d} r \\
->       &\qquad - g(0)\ln 2 - \frac{1}{2\pi}\int_{-\infty}^\infty h(r)\,\frac{\Gamma'}{\Gamma}(1+ir)\,\mathrm{d} r,
+>       &\qquad + \frac{1}{2}h(0) - g(0)\ln 2 - \frac{1}{2\pi}\int_{-\infty}^\infty h(r)\,\frac{\Gamma'}{\Gamma}(1+ir)\,\mathrm{d} r,
 >     \end{aligned} \tag{13.26}
 > $$
 >
->   其中椭圆类旋转角 $\theta_\gamma \in (0, \pi)$、稳定子阶 $m_\gamma \in \{2, 3\}$（因 $\varphi(\frac{1}{2}) = -1$，原 $\frac{1}{4}(1+\varphi(\frac{1}{2}))h(0)$ 项恰为零）。
+>   其中椭圆类旋转角 $\theta_\gamma \in (0, \pi)$、稳定子阶 $m_\gamma \in \{2, 3\}$，常项 $\frac{1}{2}h(0) = \frac{1}{4}\bigl(1 - \varphi(\frac{1}{2})\bigr)h(0)$ 来自抛物项与连续谱项的合并（用到 $\varphi(\frac{1}{2}) = -1$）。
 
 **证明.** 这里完整推导紧商公式 (13.25)，并说明非紧情形 (13.26) 的截断机制。
 
@@ -590,7 +592,7 @@ $$
 
 汇总全部共轭类并由稠密性延拓至满足全纯衰减条件的 $h(r)$，即证 (13.25)。
 
-*步骤 4（$\mathrm{PSL}_2({\mathbb{Z}})$ 的非紧截断修正）*：当商空间非紧时，$K(z,z)$ 在尖点处发散而不再可积。由定理 13.11 减去连续谱核 $K_{\mathrm{cont}}(z, w) \coloneqq \frac{1}{4\pi}\int_{-\infty}^\infty h(t) E(z, \frac{1}{2}+it) E(w, \frac{1}{2}-it)\,\mathrm{d} t$，并在截断基本域 $\mathcal{F}^Y = \{z\in\mathcal{F} : y \le Y\}$ 上对 $\int_{\mathcal{F}^Y} (K(z,z) - K_{\mathrm{cont}}(z,z))\,\mathrm{d}\mu(z)$ 取 $Y \to \infty$ 极限：抛物共轭类 $\sum_{n\neq 0} k(u(z, z+n))$ 产生的发散主项 $g(0)\ln Y$ 与 Maass–Selberg 关系给出的 $\int_{\mathcal{F}^Y} K_{\mathrm{cont}}(z,z)\,\mathrm{d}\mu$ 中的发散项 $g(0)\ln Y$ 精确抵消，余留的有限项即为 (13.26) 中的散射项 $-\frac{1}{4\pi}\int h\frac{\varphi'}{\varphi}$、椭圆轨道积分与抛物项 $-g(0)\ln 2 - \frac{1}{2\pi}\int h\frac{\Gamma'}{\Gamma}(1+ir)\,\mathrm{d} r$。 $\blacksquare$
+*步骤 4（$\mathrm{PSL}_2({\mathbb{Z}})$ 的非紧截断修正）*：当商空间非紧时，$K(z,z)$ 在尖点处发散而不再可积。由定理 13.11 减去连续谱核 $K_{\mathrm{cont}}(z, w) \coloneqq \frac{1}{4\pi}\int_{-\infty}^\infty h(t) E(z, \frac{1}{2}+it) E(w, \frac{1}{2}-it)\,\mathrm{d} t$，并在截断基本域 $\mathcal{F}^Y = \{z\in\mathcal{F} : y \le Y\}$ 上对 $\int_{\mathcal{F}^Y} (K(z,z) - K_{\mathrm{cont}}(z,z))\,\mathrm{d}\mu(z)$ 取 $Y \to \infty$ 极限：抛物共轭类 $\sum_{n\neq 0} k(u(z, z+n))$ 产生的发散主项 $g(0)\ln Y$ 与 Maass–Selberg 关系给出的 $\int_{\mathcal{F}^Y} K_{\mathrm{cont}}(z,z)\,\mathrm{d}\mu$ 中的发散项 $g(0)\ln Y$ 精确抵消，余留的有限项即为 (13.26) 中的散射项 $-\frac{1}{4\pi}\int h\frac{\varphi'}{\varphi}$、椭圆轨道积分、常项 $\frac{1}{2}h(0)$ 与抛物项 $-g(0)\ln 2 - \frac{1}{2\pi}\int h\frac{\Gamma'}{\Gamma}(1+ir)\,\mathrm{d} r$。 $\blacksquare$
 
 Selberg 迹公式立即导出谱计数与闭测地线计数的两项基本定理，并揭示其与第 2 章素数定理的精确镜像。
 
@@ -642,7 +644,7 @@ $$
 
 其中左侧遍历不可约自守表示 $\pi$（重数 $m_\pi$），右侧为全体有理共轭类的整体 **轨道积分**（orbital integral）$O_\gamma(f) \coloneqq \int_{G_\gamma({\mathbb{A}}_F)\backslash G({\mathbb{A}}_F)} f(g^{-1}\gamma g)\,\mathrm{d} g$。在非紧情形下，Arthur 通过尖点截断核 $K_f^T(x,x)$ 引入加权轨道积分与交织算子项，建立了对任意约化群成立的不变迹公式。
 
-迹公式驱动 **Langlands 函子性猜想**（第 3 章）的核心机制如下图所示：给定 $L$-群同态 ${}^L H \to {}^L G$，若能构造局部测试函数转移 $f_v \mapsto f_v^H$ 使得全部局域素位上的轨道积分（及其内窥稳定化版本，核心障碍即 Ng\^o 证明的基本引理）满足 $O_\gamma(f_v) \leftrightarrow O_{\gamma_H}(f_v^H)$，则 (13.28) 的几何侧匹配立即强制谱侧匹配，从而证明自守表示的函子转移 $\pi_H \mapsto \pi_G$（经典范例包括四元数体 $D^\times$ 与 $\mathrm{GL}_2$ 间的 Jacquet–Langlands 对应、循环基变换以及 Arthur 对经典群自守谱的分类）。
+迹公式驱动 **Langlands 函子性猜想**（第 3 章）的核心机制如下图所示：给定 $L$-群同态 ${}^L H \to {}^L G$，若能构造局部测试函数转移 $f_v \mapsto f_v^H$ 使得全部局域素位上的轨道积分（及其内窥稳定化版本，核心障碍即 Ngô 证明的基本引理）满足 $O_\gamma(f_v) \leftrightarrow O_{\gamma_H}(f_v^H)$，则 (13.28) 的几何侧匹配立即强制谱侧匹配，从而证明自守表示的函子转移 $\pi_H \mapsto \pi_G$（经典范例包括四元数体 $D^\times$ 与 $\mathrm{GL}_2$ 间的 Jacquet–Langlands 对应、循环基变换以及 Arthur 对经典群自守谱的分类）。
 
 ![矢量示意图](./figures/tikz-7fcd5685c6.svg)
 

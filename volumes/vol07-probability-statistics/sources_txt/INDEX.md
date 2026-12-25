@@ -81,7 +81,7 @@
   L1 (p.16): 5.1 Renormalization of crossing probabilities
   L1 (p.17): 5.2 Deciding the dichotomy
 
-## duminil_copin_percolation_notes.txt (1797 lines, 30 pp)
+## duminil_copin_percolation_notes.txt (1766 lines, 30 pp)
 
   (no outline/headings detected)
 

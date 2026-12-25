@@ -3,11 +3,11 @@
 > [!TIP] 奇异积分与振荡积分：覆盖、抵消与相干干涉
 > 第 9 章的 Plancherel 定理给出了 $L^2(\mathbb{R}^n)$ 上的等距性质，但当 $p \neq 2$ 时，Fourier 变换不再保范数；同时许多来自偏微分方程的卷积核（如 $\frac{1}{x}$ 与 $\partial_j\partial_k G(x) \sim |x|^{-n}$）处于局部可积的临界奇异指数 $-n$ 上，Young 卷积不等式不再适用。现代调和分析围绕以下三个核心工具处理这类问题：
 >
-> - **几何覆盖与停时分解**：**Vitali 覆盖引理**与 **Calder\'on–Zygmund 立方体分解**把函数切分为“有界好部”与“零均值坏部”，通过弱 $(1,1)$ 估计与第 6 章 Marcinkiewicz 实插值恢复整个开区间 $1 < p < \infty$ 的有界性。
-> - **奇异抵消与端点替代**：**Calder\'on–Zygmund 奇异积分算子**（以 Hilbert 与 Riesz 变换为代表）凭借核的奇对称抵消与 Hörmander 光滑性在 $1 < p < \infty$ 保持有界；而在强有界性失效的端点 $p = 1, \infty$，**实变 Hardy 空间 $H^1$** 与 **有界平均振荡空间 $\mathrm{BMO}$** 通过 Fefferman 对偶 $(H^1)^* \cong \mathrm{BMO}$ 构成合适的替代空间。
+> - **几何覆盖与停时分解**：**Vitali 覆盖引理**与 **Calderón–Zygmund 立方体分解**把函数切分为“有界好部”与“零均值坏部”，通过弱 $(1,1)$ 估计与第 6 章 Marcinkiewicz 实插值恢复整个开区间 $1 < p < \infty$ 的有界性。
+> - **奇异抵消与端点替代**：**Calderón–Zygmund 奇异积分算子**（以 Hilbert 与 Riesz 变换为代表）凭借核的奇对称抵消与 Hörmander 光滑性在 $1 < p < \infty$ 保持有界；而在强有界性失效的端点 $p = 1, \infty$，**实变 Hardy 空间 $H^1$** 与 **有界平均振荡空间 $\mathrm{BMO}$** 通过 Fefferman 对偶 $(H^1)^* \cong \mathrm{BMO}$ 构成合适的替代空间。
 > - **二进频率与相位干涉**：**Littlewood–Paley 分解**把信号按二进频壳拆解为近正交平方和；**van der Corput 引理与稳相法**则定量刻画高速振荡 $e^{i\lambda\phi(x)}$ 的相消衰减，为第 17 章色散 PDE 与第 18 章微局部分析提供核心工具。
 
-## 10.1 覆盖引理、Hardy–Littlewood 极大函数与 Calder\'on–Zygmund 分解
+## 10.1 覆盖引理、Hardy–Littlewood 极大函数与 Calderón–Zygmund 分解
 
 ### 10.1.1 Vitali 覆盖引理与 Hardy–Littlewood 极大不等式
 
@@ -102,11 +102,11 @@ $$
 
   由 $C_c(\mathbb{R}^n)$ 在 $L^1(\mathbb{R}^n)$ 中稠密，令 $\|f-g\|_{L^1} \to 0$ 得 $|\{Tf > \alpha\}| = 0$（$\forall \alpha > 0$），从而 $Tf = 0$ a.e.。 $\blacksquare$
 
-### 10.1.2 Calder\'on–Zygmund 立方体分解定理
+### 10.1.2 Calderón–Zygmund 立方体分解定理
 
 当面对带有符号抵消的奇异积分算子时，仅靠极大函数还不够，我们需要一种按尺度进行的函数拆分，将 $L^1$ 函数分解为有界的“好部”与局部零均值的“坏部”：
 
-> [!IMPORTANT] 定理 10.5（Calder\'on–Zygmund 立方体分解）
+> [!IMPORTANT] 定理 10.5（Calderón–Zygmund 立方体分解）
 > 设 $f \in L^1(\mathbb{R}^n)$ 且高度阈值 $\alpha > 0$。则存在可数族两两不相交的半开二进立方体 $\{Q_j\}_{j \ge 1}$ 以及分解 $f = g + b = g + \sum_{j \ge 1} b_j$，满足：
 >
 > 1. **好部估计**：$|g(x)| \le 2^n \alpha$ a.e.，$\|g\|_{L^1} \le \|f\|_{L^1}$，从而 $\|g\|_{L^2}^2 \le 2^n \alpha \|f\|_{L^1}$；
@@ -138,9 +138,9 @@ $$
 
   并令 $b_j(x) \coloneqq \bigl(f(x) - \frac{1}{|Q_j|}\int_{Q_j} f\bigr)\mathbf{1}_{Q_j}(x)$。显然 $f = g + \sum_j b_j$ 且 $\int_{Q_j} b_j = 0$。在 $F$ 上 $|g| \le \alpha \le 2^n\alpha$ a.e.，在 $Q_j$ 上 $|g| \le \frac{1}{|Q_j|}\int_{Q_j}|f| \le 2^n\alpha$；再由三角不等式得 $\|g\|_{L^1} \le \int_F |f| + \sum_j \int_{Q_j}|f| = \|f\|_{L^1}$，而 $\|b_j\|_{L^1} \le 2\int_{Q_j}|f| \le 2^{n+1}\alpha|Q_j|$，求和即得 $\sum_j \|b_j\|_{L^1} \le 2\|f\|_{L^1}$。 $\blacksquare$
 
-## 10.2 Calder\'on–Zygmund 奇异积分、Hilbert 变换与 Riesz 变换
+## 10.2 Calderón–Zygmund 奇异积分、Hilbert 变换与 Riesz 变换
 
-> [!IMPORTANT] 定理 10.6（Calder\'on–Zygmund 奇异积分 $L^p$ 有界性定理）
+> [!IMPORTANT] 定理 10.6（Calderón–Zygmund 奇异积分 $L^p$ 有界性定理）
 > 设 $T : L^2(\mathbb{R}^n) \to L^2(\mathbb{R}^n)$ 为有界线性算子（$\|Tf\|_{L^2} \le A\|f\|_{L^2}$），对应 $\mathbb{R}^n \setminus \{0\}$ 上的局部可积核 $K$ 满足：
 >
 > 1. **支集外积分表示**：对任意紧支函数 $f \in L^1(\mathbb{R}^n) \cap L^2(\mathbb{R}^n)$ 及几乎所有 $x \notin \operatorname{supp} f$，有 $Tf(x) = \int_{\mathbb{R}^n} K(x-y) f(y)\,\mathrm{d} y$；
@@ -160,7 +160,7 @@ $$
 >
 >   (b) 对每个 $1 < p < \infty$，$T$ 唯一延拓为 $L^p(\mathbb{R}^n)$ 上的有界线性算子：$\|Tf\|_{L^p} \le C_{n,p}(A + B)\|f\|_{L^p}$。
 
-**证明.** 不妨设 $A > 0$（否则 $T = 0$）。给定 $f \in L^1 \cap L^2$ 与 $\alpha > 0$，以标度高度 $\gamma \coloneqq \alpha / A$ 对 $f$ 施行 Calder\'on–Zygmund 分解（定理 10.5）：$f = g + b = g + \sum_j b_j$。注意到 $g \in L^1 \cap L^\infty \subseteq L^2$，从而 $b = f - g \in L^2$，且由于各 $b_j$ 支集两两不相交，部分和 $\sum_{j=1}^N b_j$ 在 $L^2(\mathbb{R}^n)$ 中强收敛于 $b$；由 $T$ 的 $L^2$ 有界性，$\sum_{j=1}^N Tb_j \to Tb$ 于 $L^2(\mathbb{R}^n)$，故几乎处处有 $|Tb(x)| \le \sum_j |Tb_j(x)|$。
+**证明.** 不妨设 $A > 0$（否则 $T = 0$）。给定 $f \in L^1 \cap L^2$ 与 $\alpha > 0$，以标度高度 $\gamma \coloneqq \alpha / A$ 对 $f$ 施行 Calderón–Zygmund 分解（定理 10.5）：$f = g + b = g + \sum_j b_j$。注意到 $g \in L^1 \cap L^\infty \subseteq L^2$，从而 $b = f - g \in L^2$，且由于各 $b_j$ 支集两两不相交，部分和 $\sum_{j=1}^N b_j$ 在 $L^2(\mathbb{R}^n)$ 中强收敛于 $b$；由 $T$ 的 $L^2$ 有界性，$\sum_{j=1}^N Tb_j \to Tb$ 于 $L^2(\mathbb{R}^n)$，故几乎处处有 $|Tb(x)| \le \sum_j |Tb_j(x)|$。
 
   **第一步：好部 $Tg$ 的 $L^2$ 控制。**由 Chebyshev 不等式与 $\|g\|_{L^2}^2 \le 2^n\gamma\|f\|_{L^1}$：
   
@@ -226,7 +226,7 @@ $$
 
   这一有界性可直接用于环面 $\mathbb{T}$：注意到频率截断示性函数 $\mathbf{1}_{[-N, N]}(\xi) = \frac{1}{2}\bigl(\operatorname{sgn}(\xi + N) - \operatorname{sgn}(\xi - N)\bigr)$（在端点外）可由调制后的 Hilbert 变换线性组合表示，由此可导出环面 Fourier 部分和算子 $S_N$ 对一切 $1 < p < \infty$ 满足一致界 $\|S_N f\|_{L^p(\mathbb{T})} \le C_p \|f\|_{L^p(\mathbb{T})}$，继而由三角多项式稠密性证得**对一切 $1 < p < \infty$ 均有 $\|S_N f - f\|_{L^p(\mathbb{T})} \to 0$**（这与第 9 章 $p = 1$ 处的发散情形形成鲜明对比）。
 
-#### 例 10.8（高维 Riesz 变换与椭圆 PDE 的 Calder\'on–Zygmund 估计）
+#### 例 10.8（高维 Riesz 变换与椭圆 PDE 的 Calderón–Zygmund 估计）
 
   在 $\mathbb{R}^n$ 中，对 $j = 1, \dots, n$ 定义第 $j$ 个 **Riesz 变换** $R_j$ 为 Fourier 乘子算子与奇异积分：
   
@@ -248,7 +248,7 @@ $$
 \end{aligned}
 $$
 
-  亦即精确算子恒等式 $\partial_j \partial_k u = -R_j R_k(\Delta u)$（在空间域显式写作 $\partial_j\partial_k u = \operatorname{p.v.} K_{jk} * \Delta u + \frac{1}{n}\delta_{jk}\Delta u$，其中 $K_{jk}(x) = \frac{1}{|S^{n-1}|\,|x|^n}(\delta_{jk} - n\frac{x_j x_k}{|x|^2})$ 球面平均为零，$|S^{n-1}| = n\omega_n$ 为单位球面面积）。复合有界性立得椭圆 PDE 正则性的基石——**Calder\'on–Zygmund $L^p$ 先验估计**（直供第 15–16 章）：
+  亦即精确算子恒等式 $\partial_j \partial_k u = -R_j R_k(\Delta u)$（在空间域显式写作 $\partial_j\partial_k u = \operatorname{p.v.} K_{jk} * \Delta u + \frac{1}{n}\delta_{jk}\Delta u$，其中 $K_{jk}(x) = \frac{1}{|S^{n-1}|\,|x|^n}(\delta_{jk} - n\frac{x_j x_k}{|x|^2})$ 球面平均为零，$|S^{n-1}| = n\omega_n$ 为单位球面面积）。复合有界性立得椭圆 PDE 正则性的基石——**Calderón–Zygmund $L^p$ 先验估计**（直供第 15–16 章）：
   
 $$
 \|\partial_j \partial_k u\|_{L^p(\mathbb{R}^n)} \le C_{n,p}\|\Delta u\|_{L^p(\mathbb{R}^n)}, \qquad \forall 1 < p < \infty.
@@ -301,7 +301,7 @@ $$
 
  频率局域化的核心优势在于**导数等价于尺度乘法**（**Bernstein 不等式**）：因 $\widehat{P_j f}$ 支集在 $|\xi| \asymp 2^j$，Young 卷积不等式给出 $\|\partial^\alpha P_j f\|_{L^q} \lesssim 2^{j(|\alpha| + n(\frac{1}{p}-\frac{1}{q}))}\|P_j f\|_{L^p}$（$1 \le p \le q \le \infty$），这是第 15 章 Sobolev/Besov 嵌入（定理 15.11）与第 17 章非线性 PDE 频率分析的基本工具。
 
-将上述二进频壳分解与 Calder\'on–Zygmund 奇异积分定理 10.6 相结合，即可在频率空间直接给出判定 $L^p$ 有界乘子的标准准则——**Mikhlin–Hörmander 乘子定理**：
+将上述二进频壳分解与 Calderón–Zygmund 奇异积分定理 10.6 相结合，即可在频率空间直接给出判定 $L^p$ 有界乘子的标准准则——**Mikhlin–Hörmander 乘子定理**：
 
 > [!IMPORTANT] 定理 10.10（Mikhlin–Hörmander Fourier 乘子定理）
 > 设 $m \in L^\infty(\mathbb{R}^n)$，定义 $L^2(\mathbb{R}^n)$ 上的有界线性乘子算子 $\widehat{T_m f}(\xi) \coloneqq m(\xi)\widehat{f}(\xi)$。假设存在常数 $B > 0$ 使下列条件之一成立：
@@ -400,7 +400,7 @@ Bony 分解在现代非线性分析中具有两项标志性推论：(1) 对 $s >
 
 ### 10.3.3 端点空间 $H^1(\mathbb{R}^n)$ 与 $\mathrm{BMO}(\mathbb{R}^n)$ 及其 Fefferman 对偶
 
-一般而言，Calder\'on–Zygmund 奇异积分算子在 $p = 1$ 与 $p = \infty$ 端点处未必强有界，典型例子如 Hilbert 变换满足 $H(\mathbf{1}_{[0,1]})(x) = \frac{1}{\pi}\ln\left|\frac{x}{x-1}\right|$，既无界又不可积。为此，现代调和分析引入以下两个端点替代空间：
+一般而言，Calderón–Zygmund 奇异积分算子在 $p = 1$ 与 $p = \infty$ 端点处未必强有界，典型例子如 Hilbert 变换满足 $H(\mathbf{1}_{[0,1]})(x) = \frac{1}{\pi}\ln\left|\frac{x}{x-1}\right|$，既无界又不可积。为此，现代调和分析引入以下两个端点替代空间：
 
 > [!NOTE] 定义 10.14（有界平均振荡空间 $\mathrm{BMO}(\mathbb{R}^n)$ 与实变 Hardy 空间 $H^1(\mathbb{R}^n)$）
 > 1. 对 $f \in L^1_{\mathrm{loc}}(\mathbb{R}^n)$ 与立方体 $Q \subset \mathbb{R}^n$，记均值 $f_Q \coloneqq \frac{1}{|Q|}\int_Q f$。称 $f \in \mathrm{BMO}(\mathbb{R}^n)$（**有界平均振荡**），若
@@ -418,7 +418,7 @@ Bony 分解在现代非线性分析中具有两项标志性推论：(1) 对 $s >
 >
 >     $H^1(\mathbb{R}^n)$ 严格含于 $L^1(\mathbb{R}^n)$（任何 $f \in H^1$ 必具零均值 $\int_{\mathbb{R}^n} f = 0$），并等价地刻画为：① Riesz 变换刻画：$f \in L^1$ 且 $R_j f \in L^1$（$j=1,\dots,n$）；② **原子分解**：$f = \sum_k \lambda_k a_k$（$\sum|\lambda_k| < \infty$），其中每个**原子**满足 $\operatorname{supp} a_k \subseteq Q_k$、$\|a_k\|_\infty \le |Q_k|^{-1}$ 且 $\int_{Q_k} a_k = 0$。
 
-> [!IMPORTANT] 命题 10.15（Calder\'on–Zygmund 算子映 $L^\infty(\mathbb{R}^n)$ 入 $\mathrm{BMO}(\mathbb{R}^n)$）
+> [!IMPORTANT] 命题 10.15（Calderón–Zygmund 算子映 $L^\infty(\mathbb{R}^n)$ 入 $\mathrm{BMO}(\mathbb{R}^n)$）
 > 设 $T$ 为定理 10.6 中的奇异积分算子。若 $f \in L^\infty(\mathbb{R}^n)$，则（在模去常数意义下）$Tf \in \mathrm{BMO}(\mathbb{R}^n)$ 且 $\|Tf\|_{\mathrm{BMO}} \le C_n(A + B)\|f\|_{L^\infty}$。
 
 **证明.** 采用等价的球面 $\mathrm{BMO}$ 范数：任取球 $B_0 = B_r(x_0)$，只需寻找常数 $c_{B_0}$ 使 $\frac{1}{|B_0|}\int_{B_0} |Tf - c_{B_0}| \lesssim (A+B)\|f\|_\infty$（三角不等式随即给出 $\frac{1}{|B_0|}\int_{B_0} |Tf - (Tf)_{B_0}| \le \frac{2}{|B_0|}\int_{B_0} |Tf - c_{B_0}|$）。将 $f$ 拆为近部 $f_1 \coloneqq f\mathbf{1}_{2B_0}$ 与远部 $f_2 \coloneqq f\mathbf{1}_{\mathbb{R}^n\setminus 2B_0}$。对近部由 Cauchy–Schwarz 与 $L^2$ 有界性：
@@ -456,7 +456,7 @@ $$
 > \bigl(H^1(\mathbb{R}^n)\bigr)^* \cong \mathrm{BMO}(\mathbb{R}^n).
 > $$
 
- 在原子分解下，Fefferman 对偶的“简单方向”一目了然：对支集在 $Q$ 上且零均值的 $H^1$-原子 $a$，有 $|\int f a| = |\int_Q (f - f_Q) a| \le |Q|^{-1}\int_Q |f - f_Q| \le \|f\|_{\mathrm{BMO}}$；由此借助命题 10.15（应用于伴随算子 $T^*$）与对偶性，立见定理 10.6 中的每个 Calder\'on–Zygmund 算子均有界地将 $H^1(\mathbb{R}^n)$ 映入 $L^1(\mathbb{R}^n)$。若 $T$ 进一步为卷积型（平移不变）Calder\'on–Zygmund 算子（如 Hilbert 与 Riesz 变换；非卷积标准 C–Z 算子则须满足消去条件 $T(1) = T^*(1) = 0$），则由 $T$ 与 Riesz 变换可交换及对偶性，它亦有界映 $H^1(\mathbb{R}^n) \to H^1(\mathbb{R}^n)$ 与 $\mathrm{BMO}(\mathbb{R}^n) \to \mathrm{BMO}(\mathbb{R}^n)$，由此补全端点谱系：
+ 在原子分解下，Fefferman 对偶的“简单方向”一目了然：对支集在 $Q$ 上且零均值的 $H^1$-原子 $a$，有 $|\int f a| = |\int_Q (f - f_Q) a| \le |Q|^{-1}\int_Q |f - f_Q| \le \|f\|_{\mathrm{BMO}}$；由此借助命题 10.15（应用于伴随算子 $T^*$）与对偶性，立见定理 10.6 中的每个 Calderón–Zygmund 算子均有界地将 $H^1(\mathbb{R}^n)$ 映入 $L^1(\mathbb{R}^n)$。若 $T$ 进一步为卷积型（平移不变）Calderón–Zygmund 算子（如 Hilbert 与 Riesz 变换；非卷积标准 C–Z 算子则须满足消去条件 $T(1) = T^*(1) = 0$），则由 $T$ 与 Riesz 变换可交换及对偶性，它亦有界映 $H^1(\mathbb{R}^n) \to H^1(\mathbb{R}^n)$ 与 $\mathrm{BMO}(\mathbb{R}^n) \to \mathrm{BMO}(\mathbb{R}^n)$，由此补全端点谱系：
 
 | **空间谱系** | $H^1 \subsetneq L^1$ | $L^p$（$1<p<\infty$） | $L^\infty \subsetneq \mathrm{BMO}$ |
 | --- | --- | --- | --- |
@@ -661,7 +661,7 @@ if __name__ == "__main__":
 ——
 
 > [!NOTE] 多维视角：现代调和分析的标度与分解方法
-> - **几何与频域结合**：Calder\'on–Zygmund 理论将几何覆盖、$L^2$ Fourier 乘子与 Marcinkiewicz 插值（第 6 章）结合起来，把 $L^p$ 奇异积分有界性归结为弱 $(1,1)$ 与 $L^2$ 两项估计。
+> - **几何与频域结合**：Calderón–Zygmund 理论将几何覆盖、$L^2$ Fourier 乘子与 Marcinkiewicz 插值（第 6 章）结合起来，把 $L^p$ 奇异积分有界性归结为弱 $(1,1)$ 与 $L^2$ 两项估计。
 > - **与椭圆及色散 PDE 的接口**：Riesz 变换直接给出椭圆二阶导数 $L^p$ 估计（第 16 章），Littlewood–Paley 二进块用于刻画现代 Sobolev/Besov 正则空间（第 15 章），而 van der Corput 引理与稳相渐近则是色散方程衰减估计（第 17 章）与微局部拟微分演算（第 18 章）的基础。
 > - **端点对偶结构**：$H^1 \subsetneq L^1$ 与 $L^\infty \subsetneq \mathrm{BMO}$ 的对偶结构表明，通过零均值条件可保持奇异积分的闭合性，而以平均振荡替代逐点有界性则可刻画其对偶端点空间。
 
@@ -674,7 +674,7 @@ if __name__ == "__main__":
 3. **10.3** **[进阶]**
     证明：(a) 对任意维数 $n \ge 1$，无界函数 $f(x) = \ln|x|$ 属于 $\mathrm{BMO}(\mathbb{R}^n)$（提示：利用伸缩与平移不变性将所有球分为“靠近原点”与“远离原点”两类）；(b) 与之相反，在一维实直线上，函数 $g(x) = \operatorname{sgn}(x)\ln|x|$ **不属于** $\mathrm{BMO}(\mathbb{R})$（说明符号翻转会破坏对数奇性的均值抵消）。
 4. **10.4** **[进阶]**
-    对任意 $u \in C_c^\infty(\mathbb{R}^n)$，利用例 10.8 中的 Riesz 变换恒等式 $\partial_j \partial_k u = -R_j R_k(\Delta u)$，证明：(a) 对每个 $1 < p < \infty$ 均有 Calder\'on–Zygmund 估计 $\sum_{j,k=1}^n \|\partial_j\partial_k u\|_{L^p(\mathbb{R}^n)} \le C_{n,p}\|\Delta u\|_{L^p(\mathbb{R}^n)}$；(b) 在 $p = 2$ 时借助 Plancherel 定理证明精确的 **Hessian $L^2$ 等距恒等式**：
+    对任意 $u \in C_c^\infty(\mathbb{R}^n)$，利用例 10.8 中的 Riesz 变换恒等式 $\partial_j \partial_k u = -R_j R_k(\Delta u)$，证明：(a) 对每个 $1 < p < \infty$ 均有 Calderón–Zygmund 估计 $\sum_{j,k=1}^n \|\partial_j\partial_k u\|_{L^p(\mathbb{R}^n)} \le C_{n,p}\|\Delta u\|_{L^p(\mathbb{R}^n)}$；(b) 在 $p = 2$ 时借助 Plancherel 定理证明精确的 **Hessian $L^2$ 等距恒等式**：
     
 $$
 \sum_{j,k=1}^{n} \|\partial_j \partial_k u\|_{L^2(\mathbb{R}^n)}^2 = \|\Delta u\|_{L^2(\mathbb{R}^n)}^2.

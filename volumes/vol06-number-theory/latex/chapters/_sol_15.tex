@@ -12,7 +12,7 @@
   B_2 &= \frac{1}{6},\qquad B_4 = -\frac{1}{30},\qquad B_6 = \frac{1}{42},\qquad B_8 = -\frac{1}{30}, \\
   B_{10} &= \frac{5}{66},\qquad B_{12} = -\frac{691}{2730},\qquad B_{14} = \frac{7}{6},\qquad B_{16} = -\frac{3617}{510}.
 \end{align*}
-对于 $p \in \{3, 5, 7, 11, 13\}$，需要检验的范围 $2 \le 2k \le p - 3$ 至多只涉及 $B_2, \dots, B_{10}$，其分子依次为 $1, -1, 1, -1, 5$，均不能被对应奇素数 $p$ 整除（$p = 5$ 时范围为空）。进一步借助精确递推（或模 $p$ 递推）逐一核验 $p \in \{17, 19, 23, 29, 31\}$（详见习题~\ref{ex:ch15-6} 的精确计算脚本），例如 $p = 17$ 时需检 $2k \le 14$，其中 $\operatorname{num}(B_{12}) = -691 \equiv 6 \pmod{17}$、$\operatorname{num}(B_{14}) = 7 \not\equiv 0 \pmod{17}$；全部奇素数 $3 \le p < 37$ 均满足对一切 $2 \le 2k \le p - 3$ 有 $p \nmid \operatorname{num}(B_{2k})$，故全为正则素数。
+对于 $p \in \{3, 5, 7, 11, 13\}$，需要检验的范围 $2 \le 2k \le p - 3$ 至多只涉及 $B_2, \dots, B_{10}$，其分子依次为 $1, -1, 1, -1, 5$，均不能被对应奇素数 $p$ 整除（$p = 3$ 时范围为空）。进一步借助精确递推（或模 $p$ 递推）逐一核验 $p \in \{17, 19, 23, 29, 31\}$（详见习题~\ref{ex:ch15-6} 的精确计算脚本），例如 $p = 17$ 时需检 $2k \le 14$，其中 $\operatorname{num}(B_{12}) = -691 \equiv 6 \pmod{17}$、$\operatorname{num}(B_{14}) = 7 \not\equiv 0 \pmod{17}$；全部奇素数 $3 \le p < 37$ 均满足对一切 $2 \le 2k \le p - 3$ 有 $p \nmid \operatorname{num}(B_{2k})$，故全为正则素数。
 
 当 $p = 37$ 时，对 $2k = 32 \le 34$，由 Von Staudt--Clausen 定理知使 $(q-1) \mid 32$ 的素数恰为 $q \in \{2, 3, 5, 17\}$，其积为 $2\cdot 3\cdot 5\cdot 17 = 510$；精确递推给出
 \[
@@ -73,7 +73,7 @@
 \]
 故 $E$ 在 $p = 37$ 处为\textbf{非分裂乘性约化}，从而 $a_{37} = -1$。对素数导子 $N = 37$ 的乘性约化曲线，局部根数为 $w_{37} = -a_{37} = +1$，结合阿基米德局部根数 $w_\infty = -1$，全局函数方程符号为 $w_E = w_\infty w_{37} = -1$。代入函数方程~\eqref{eq:ch15-func-eq}：$\Lambda(E, s) = -\Lambda(E, 2 - s)$，令 $s = 1$ 得 $\Lambda(E, 1) = 0$，由于 $\Gamma(1) = 1$，即证 $L(E, 1) = 0$。
 
-\textbf{推导 $L'(E, 1)$ 的指数积分级数}：设 $f(z) = \sum_{n=1}^\infty a_n e^{2\pi i n z} \in S_2(\Gamma_0(37))$ 为对应新形式，由 Fricke 对合变换 $f(i/(Ny)) = -w_E N y^2 f(iy) = N y^2 f(iy)$（$N = 37$）。对 Mellin 积分在 $t = 1/\sqrt{N}$ 处分段，并对 $(0, 1/\sqrt{N})$ 作换元 $t = 1/(Nu)$（置 $y = \sqrt{N}t$ 与 $x_n \coloneqq 2\pi n/\sqrt{N}$），得到对一切 $s \in \C$ 绝对收敛的积分表示：
+\textbf{推导 $L'(E, 1)$ 的指数积分级数}：设 $f(z) = \sum_{n=1}^\infty a_n e^{2\pi i n z} \in S_2(\Gamma_0(37))$ 为对应新形式，由 Fricke 对合变换 $f(i/(Ny)) = w_E N y^2 f(iy) = -N y^2 f(iy)$（$N = 37$）。对 Mellin 积分在 $t = 1/\sqrt{N}$ 处分段，并对 $(0, 1/\sqrt{N})$ 作换元 $t = 1/(Nu)$（置 $y = \sqrt{N}t$ 与 $x_n \coloneqq 2\pi n/\sqrt{N}$），得到对一切 $s \in \C$ 绝对收敛的积分表示：
 \[
   \Lambda(E, s)
   = \left(\frac{\sqrt{N}}{2\pi}\right)^s \Gamma(s)\, L(E, s)
@@ -158,12 +158,12 @@
 \]
 （亦可由 $\Delta_{\min} = u^{-12}\Delta_0 = 2^{-12}\cdot 16(abc)^{2p} = 2^{-8}(abc)^{2p}$ 直接验证）。
 
-\textbf{(3) 全局极小性与处处半稳定性}：检查 $v_q(c_4)$ 对全部素数 $q$ 的取值：
+\textbf{(3) 全局极小性与处处半稳定性}：检查 $v_q(c_4)$ 对一切坏素数 $q \mid \Delta_{\min}$（即 $q \mid abc$，含 $q = 2$）的取值：
 \begin{itemize}[leftmargin=1.6em]
   \item 若 $q = 2$：因 $2 \mid B$ 而 $A$ 奇，有 $c_4 = A^2 + AB + B^2 \equiv 1 \pmod 2$，故 $v_2(c_4) = 0$；同时 $v_2(\Delta_{\min}) = 2p\, v_2(b) - 8 \ge 2\cdot 5 - 8 = 2 > 0$。
   \item 若 $q$ 为奇素数且 $q \mid abc$：由 $a, b, c$ 两两互素，$q$ 恰整除 $A, B, A + B = -C$ 三者之一。当 $q \mid A$ 时 $c_4 \equiv B^2 \not\equiv 0 \pmod q$；当 $q \mid B$ 时 $c_4 \equiv A^2 \not\equiv 0 \pmod q$；当 $q \mid (A + B)$ 时 $B \equiv -A \pmod q$，故 $c_4 \equiv A^2 - A^2 + A^2 = A^2 \not\equiv 0 \pmod q$。因此 $v_q(c_4) = 0$。
 \end{itemize}
-由于对一切素数 $q$ 均有 $v_q(c_4) = 0 < 4$，该整模型不可再作 $u$-约简，必为全局极小模型；并且在每个坏素数 $q \mid \Delta_{\min}$（即 $q \mid abc$，必含 $q = 2$）处皆满足 $v_q(c_4) = 0$ 且 $v_q(\Delta_{\min}) > 0$，故 $E$ 在每个坏素数处均具乘性约化，即 $E$ 处处半稳定，导子为无平方因子偶数 $N(E) = \prod_{q \mid abc} q$。
+对 $q \mid abc$ 有 $v_q(c_4) = 0 < 4$，而对 $q \nmid abc$ 有 $v_q(\Delta_{\min}) = 0 < 12$，故该整模型在一切素数处均不可再作 $u$-约简，必为全局极小模型；并且在每个坏素数 $q \mid \Delta_{\min}$（即 $q \mid abc$，必含 $q = 2$）处皆满足 $v_q(c_4) = 0$ 且 $v_q(\Delta_{\min}) > 0$，故 $E$ 在每个坏素数处均具乘性约化，即 $E$ 处处半稳定，导子为无平方因子偶数 $N(E) = \prod_{q \mid abc} q$。
 
 \textbf{(4) 剩模表示 $\bar\rho_{E,p}$ 的局部行为}：
 \begin{itemize}[leftmargin=1.6em]

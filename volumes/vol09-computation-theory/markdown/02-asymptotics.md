@@ -26,7 +26,7 @@
 > - **无标号循环** $\mathrm{CYC}(\mathcal{A})$（非空有限序列在循环移位群 $C_k$ 作用下的等价类）；
 > - **带标号集合** $\mathrm{SET}(\mathcal{A})$（无序非空带标号构件的标号组装，除以 $k!$ 消序）与**带标号循环** $\mathrm{CYC}(\mathcal{A})$（$k\ge 1$ 个带标号构件排成定向环，除以 $k$ 消去循环起点）。
 
-在无标号情形中，构件可能彼此同构，因此多重集与循环必须借助 P\'olya 轮换结构处理重复对称性；在带标号情形中，各非空构件占据两两不相交的标号子集，彼此永不同构，从而消重因子退化为简单的 $1/k!$ 或 $1/k$。
+在无标号情形中，构件可能彼此同构，因此多重集与循环必须借助 Pólya 轮换结构处理重复对称性；在带标号情形中，各非空构件占据两两不相交的标号子集，彼此永不同构，从而消重因子退化为简单的 $1/k!$ 或 $1/k$。
 
 > [!IMPORTANT] 定理 2.2（符号转译定理）
 > 设无标号组合类 $\mathcal{A},\mathcal{B}$ 的 OGF 为 $A(z), B(z)$，带标号组合类 $\mathcal{A},\mathcal{B}$ 的 EGF 为 $\widehat{A}(z), \widehat{B}(z)$，且作复合构造时均满足 $a_0=0$。则在形式幂级数环 ${\mathbb{Q}}[[z]]$ 中成立如下转译字典：
@@ -74,9 +74,9 @@ $$
   = \sum_{k\ge 1}\frac{A(z^k)}{k}.
 $$
 
-两端取形式指数即得 $\mathrm{MSET}$ 的 P\'olya 指数公式。将 $(1-z^m)^{-a_m}$ 换为 $(1+z^m)^{a_m}$（每个构件至多出现一次）并利用 $\log(1+u)=\sum_{k\ge 1}(-1)^{k-1}u^k/k$，同理得 $\mathrm{PSET}$ 的公式。
+两端取形式指数即得 $\mathrm{MSET}$ 的 Pólya 指数公式。将 $(1-z^m)^{-a_m}$ 换为 $(1+z^m)^{a_m}$（每个构件至多出现一次）并利用 $\log(1+u)=\sum_{k\ge 1}(-1)^{k-1}u^k/k$，同理得 $\mathrm{PSET}$ 的公式。
 
-**(b) 无标号循环 $\mathrm{CYC}(\mathcal{A})$**。长 $r\ge 1$ 的无标号循环是 $\mathcal{A}^r$ 在循环群 $C_r$ 作用下的轨道。给构件 $\alpha\in\mathcal{A}$ 赋权 $w(\alpha)=z^{|\alpha|}$，则 $j$ 次幂和为 $p_j = \sum_{\alpha\in\mathcal{A}} z^{j|\alpha|} = A(z^j)$。由第 1 章的 P\'olya 计数定理与循环群轮换指标 $Z_{C_r}(s_1,\dots,s_r)=\frac{1}{r}\sum_{k\mid r}\varphi(k)s_k^{r/k}$，对所有 $r\ge 1$ 求和并令 $r=km$：
+**(b) 无标号循环 $\mathrm{CYC}(\mathcal{A})$**。长 $r\ge 1$ 的无标号循环是 $\mathcal{A}^r$ 在循环群 $C_r$ 作用下的轨道。给构件 $\alpha\in\mathcal{A}$ 赋权 $w(\alpha)=z^{|\alpha|}$，则 $j$ 次幂和为 $p_j = \sum_{\alpha\in\mathcal{A}} z^{j|\alpha|} = A(z^j)$。由第 1 章的 Pólya 计数定理与循环群轮换指标 $Z_{C_r}(s_1,\dots,s_r)=\frac{1}{r}\sum_{k\mid r}\varphi(k)s_k^{r/k}$，对所有 $r\ge 1$ 求和并令 $r=km$：
 
 $$
 \sum_{r\ge 1} \frac{1}{r}\sum_{k\mid r}\varphi(k) A(z^k)^{r/k}

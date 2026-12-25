@@ -8,9 +8,9 @@
 
 | 本地文件名 | 作者与书名 | 页数 / 体积 | 官方开放获取来源 |
 | :--- | :--- | :---: | :--- |
-| `carqueville_tqft_lectures.pdf` | Nils Carqueville — *Introductory Lectures on Topological Quantum Field Theory* | 48 pp / 0.50 MB | [`arXiv:1705.05734`](https://arxiv.org/pdf/1705.05734) |
+| `carqueville_tqft_lectures.pdf` | Nils Carqueville & Ingo Runkel — *Introductory Lectures on Topological Quantum Field Theory* | 48 pp / 0.50 MB | [`arXiv:1705.05734`](https://arxiv.org/pdf/1705.05734) |
 | `dunajski_integrable_systems.pdf` | Maciej Dunajski — *Integrable Systems* | 90 pp / 0.56 MB | [`arXiv:2601.04077`](https://arxiv.org/pdf/2601.04077) |
-| `fhlt_extended_tqft.pdf` | Freed, Hopkins, Lurie & Teleman — *Topological Quantum Field Theories from Compact Lie Groups* | 11 pp / 0.18 MB | [`arXiv:0906.5491`](https://arxiv.org/pdf/0906.5491) |
+| `fhlt_extended_tqft.pdf` | Freed, Hopkins, Lurie & Teleman — *Topological Quantum Field Theories from Compact Lie Groups* | 39 pp / 0.51 MB | [`arXiv:0905.0731`](https://arxiv.org/pdf/0905.0731) |
 | `hori_vafa_mirror_symmetry.pdf` | Kentaro Hori & Cumrun Vafa — *Mirror Symmetry* | 92 pp / 0.64 MB | [`arXiv:hep-th/0002222`](https://arxiv.org/pdf/hep-th/0002222) |
 | `kac_vertex_algebras.pdf` | Victor G. Kac — *Introduction to Vertex Algebras, Poisson Vertex Algebras, and Integrable Hamiltonian PDE* | 50 pp / 0.53 MB | [`arXiv:1512.00821`](https://arxiv.org/pdf/1512.00821) |
 | `tong_solitons_tasi.pdf` | David Tong — *TASI Lectures on Solitons* | 139 pp / 1.30 MB | [`arXiv:hep-th/0509216`](https://arxiv.org/pdf/hep-th/0509216) |

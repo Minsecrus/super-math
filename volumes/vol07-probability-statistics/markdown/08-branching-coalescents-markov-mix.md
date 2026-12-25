@@ -245,7 +245,7 @@ $$
 > 设可逆链 $(P,\pi)$ 不可约非周期，特征值为 $1=\lambda_1>\lambda_2\ge\cdots\ge\lambda_{|\mathcal{X}|}>-1$，$\ell^2(\pi)$-标准正交特征基为 $\{f_j\}$（$f_1\equiv 1$）。记绝对谱隙 $\gamma_\star\coloneqq 1-\max_{j\ge 2}|\lambda_j|$，谱隙 $\gamma\coloneqq 1-\lambda_2$，**松弛时间** $t_{\mathrm{rel}}\coloneqq 1/\gamma_\star$，Dirichlet 型 $\mathcal{E}(f,f)\coloneqq\frac{1}{2}\sum_{x,y}\pi(x)P(x,y)(f(x)-f(y))^2$。则：
 >
 > 1. **$\ell^2$ 谱界**：$4\|P^t(x,\cdot)-\pi\|_{\mathrm{TV}}^2 \le \|P^t(x,\cdot)/\pi-1\|_{2,\pi}^2 = \sum_{j=2}^{|\mathcal{X}|} f_j(x)^2\lambda_j^{2t}$（顶点传递链简化为 $\sum_{j=2}^{|\mathcal{X}|}\lambda_j^{2t}$）；
-> 2. **松弛时间双侧界**：记 $\pi_{\min}\coloneqq\min_x\pi(x)$，则
+> 2. **松弛时间双侧界**：记 $\pi_{\min}\coloneqq\min_x\pi(x)$，则对任意 $\varepsilon\in(0,1/2]$，
 >
 > $$
 > (t_{\mathrm{rel}}-1)\ln\frac{1}{2\varepsilon}
@@ -272,7 +272,7 @@ $$
 
 $$
 \text{存在 Cutoff} \implies \lim_{n\to\infty}\frac{t_{\mathrm{mix}}^{(n)}}{t_{\mathrm{rel}}^{(n)}-1}=\infty
-  \quad\bigl(\text{即 }\gamma_\star^{(n)} t_{\mathrm{mix}}^{(n)}\to\infty\bigr). \tag{8.15}
+  \quad\bigl(\text{当 }t_{\mathrm{mix}}^{(n)}\to\infty\text{ 时等价于 }\gamma_\star^{(n)} t_{\mathrm{mix}}^{(n)}\to\infty\bigr). \tag{8.15}
 $$
 
 事实上若沿子列有 $(t_{\mathrm{rel}}^{(n)}-1)/t_{\mathrm{mix}}^{(n)}\ge c_0>0$，则 $t_{\mathrm{mix}}^{(n)}(\varepsilon)/t_{\mathrm{mix}}^{(n)}\ge c_0\ln(1/(2\varepsilon))\to\infty$（$\varepsilon\to 0$），与截断矛盾。
@@ -288,7 +288,7 @@ $$
 > 在 $Q_n\coloneqq\{0,1\}^n$ 上设 $K$ 为每步均匀翻转一坐标的转移核，$\pi\equiv 2^{-n}$。
 >
 > 1. $K$ 的 $\ell^2(\pi)$-标准正交特征基为 Fourier 特征标 $\chi_S(x)\coloneqq(-1)^{\sum_{i\in S}x_i}$（$S\subseteq[n]$），特征值 $1-2|S|/n$；懒惰核 $P_\alpha\coloneqq\alpha I+(1-\alpha)K$ 的特征值为 $\lambda_S(\alpha)=1-\frac{2(1-\alpha)|S|}{n}$。
-> 2. **连续时间与极小停留游走（$\frac{1}{4}n\ln n$ 截断）**：连续时间速率-$1$ 游走 $P_t\coloneqq e^{t(K-I)}$（特征值 $e^{-2|S|t/n}$）及极小停留链 $P_{1/(n+1)}$ 均在 $t_n=\frac{1}{4}n\ln n$ 处以窗宽 $n$ 呈现 Cutoff：对一切 $c>0$，
+> 2. **连续时间与极小停留游走（$\frac{1}{4}n\ln n$ 截断）**：连续时间速率-$1$ 游走 $P_t\coloneqq e^{t(K-I)}$（特征值 $e^{-2|S|t/n}$）及极小停留链 $P_{1/(n+1)}$ 均在 $t_n=\frac{1}{4}n\ln n$ 处以窗宽 $n$ 呈现 Cutoff；特别对连续时间游走 $P_t$ 与一切 $c>0$（下界要求 $c\le\frac{1}{4}\ln n$），
 >
 > $$
 > d_n\!\left(\tfrac{1}{4}n\ln n+cn\right) \le \frac{1}{2}\sqrt{\exp(e^{-4c})-1},
@@ -448,7 +448,7 @@ GSR52: k=5:0.924 k=6:0.614 k=7:0.334 k=8:0.167 k=9:0.085
 实验结果清晰验证了本章核心理论：(1) $n=500$ 的 Kingman 谱系树中，MRCA 均值 $2.058$ 贴近极限 $2$，总树长 $13.694$ 吻合 $2 H_{499}\approx 13.582$，Watterson 估计均值 $5.060$ 吻合真值 $5.0$；(2) 随 $Q_n$ 维数由 $10$ 升至 $40$，$0.5\,t_{\mathrm{cut}}$ 处距离由 $0.671$ 升至 $0.818$，$1.6\,t_{\mathrm{cut}}$ 处由 $0.193$ 降至 $0.128$，而中心 $t_{\mathrm{cut}}$ 处趋近 $\operatorname{erf}(1/(2\sqrt{2}))\approx 0.383$，直观呈现 Cutoff 阶跃变陡；(3) 52 张牌鸽尾洗牌在第 $6$ 至 $8$ 步发生陡降（$0.614\to 0.334\to 0.167$），随后每多洗一次近似减半。
 
 > [!NOTE] 多维视角与跨卷贯通：谱系对偶、随机几何与计算采样
-> 1. **鞅论、扩散与自旋玻璃接口**：Galton–Watson 归一化鞅 $W_n$ 与脊柱测度倾斜承接第 2 章 Doob 鞅论；临界轮廓与 Feller 扩散直连第 3 章布朗游程与 It\^o SDE；而不具 CDI 的 Bolthausen–Sznitman 合并过程恰与第 14 章自旋玻璃的 Ruelle 概率级联对偶。
+> 1. **鞅论、扩散与自旋玻璃接口**：Galton–Watson 归一化鞅 $W_n$ 与脊柱测度倾斜承接第 2 章 Doob 鞅论；临界轮廓与 Feller 扩散直连第 3 章布朗游程与 Itô SDE；而不具 CDI 的 Bolthausen–Sznitman 合并过程恰与第 14 章自旋玻璃的 Ruelle 概率级联对偶。
 > 2. **可交换性与非参数贝叶斯接口**：Kingman 合并叠加中性突变导出的 Ewens 抽样公式、$\mathrm{CRP}(\theta)$ 与 $\mathrm{GEM}(\theta)$/$\mathrm{PD}(\theta)$ 权重，正是第 18 章 Dirichlet 过程 $\mathrm{DP}(\theta,G_0)$ 先验离散原子与折棍构造的组合根源。
 > 3. **组合计数与高维采样接口**：Eulerian 数与上升序列呼应卷九第 1 章枚举组合；Bubley–Dyer 路径耦合、谱隙与对数 Sobolev 常数构成了卷十第 15 章 MCMC 采样、图着色近似计数与 Langevin 扩散收敛率分析的核心框架。
 
@@ -457,6 +457,6 @@ GSR52: k=5:0.924 k=6:0.614 k=7:0.334 k=8:0.167 k=9:0.085
 1. **8.1** **[基础]**  设 Galton–Watson 分枝过程的后代分布为几何分布 $p_k=(1-p)p^k$（$k=0,1,2,\dots$，$0<p<1$，均值 $m=\frac{p}{1-p}$）。求概率生成函数 $f(s)$，用线性分式变换求 $n$ 阶迭代 $f_n(s)$ 的显式表达式（区分 $m\neq 1$ 与临界 $m=1$），并求灭绝概率 $q$ 与临界情形精确存续概率 ${\mathbb{P}}(Z_n>0)$，核对与定理 8.5 一致。
 2. **8.2** **[基础]**  在 Kingman 合并过程 $(\Pi(t))_{t\ge 0}$ 中，各块数停留时间 $T_k\sim\mathrm{Exp}\bigl(\binom{k}{2}\bigr)$（$k\ge 2$）相互独立。(a) 证明从 $n$ 个样本汇聚至 $1$ 个共同祖先的期望时间为 $\mathbb{E}[T_{\mathrm{MRCA}}^{(n)}]=2(1-1/n)$，从而令 $n\to\infty$ 得从无穷块到 $1$ 个祖先的总期望时间 $\mathbb{E}[T_{\mathrm{MRCA}}]=2$；(b) 利用恒等式 $\frac{1}{k^2(k-1)^2}=\frac{1}{(k-1)^2}+\frac{1}{k^2}-\frac{2}{k-1}+\frac{2}{k}$ 证明 $\operatorname{Var}(T_{\mathrm{MRCA}})=4(\frac{\pi^2}{3}-3)<\infty$。
 3. **8.3** **[进阶]**  设有限简单图 $G=(V,E)$ 有 $n$ 个顶点、最大度 $\Delta$。在延拓空间 $\mathcal{X}=\{1,\dots,q\}^V$ 上运行图 $q$-着色的随机扫描 Glauber 动力学（每步均匀选顶点 $w\in V$，从邻点未占用色集 $A_w(x)$ 中均匀重染）。当 $q>2\Delta$ 时，在 Hamming 度量 $\rho(x,y)=\sum_{v\in V}\mathbf{1}_{\{x(v)\neq y(v)\}}$ 下对仅在单顶点 $v$ 处不同的邻近构型对 $(x,y)$ 构造显式一步耦合，并用定理 8.14 证明 $t_{\mathrm{mix}}(\varepsilon)\le\bigl\lceil\frac{q-\Delta}{q-2\Delta}\,n\ln(n/\varepsilon)\bigr\rceil = O(n\ln n)$。
-4. **8.4** **[进阶]**  考虑例 8.13 中的 $n$ 张牌顶牌随机插入洗牌及其强平稳时 $\tau_{\mathrm{top}}$。(a) 证明 $\tau_{\mathrm{top}}=\sum_{k=0}^{n-1} G_k$，其中 $G_k\sim\mathrm{Geom}\bigl(\frac{k+1}{n}\bigr)$ 相互独立（与赠券收集时间同分布）；(b) 利用事件并界与 $1-x\le e^{-x}$ 证明对任意 $c>0$ 有 ${\mathbb{P}}(\tau_{\mathrm{top}}>n\ln n+cn)\le e^{-c}$；(c) 结合命题 8.12 证明 $t_{\mathrm{mix}}(\varepsilon)\le\lceil n\ln n + n\ln(1/\varepsilon)\rceil$。
+4. **8.4** **[进阶]**  考虑例 8.13 中的 $n$ 张牌顶牌随机插入洗牌及其强平稳时 $\tau_{\mathrm{top}}$。(a) 证明 $\tau_{\mathrm{top}}=\sum_{k=0}^{n-1} G_k$，其中 $G_k\sim\mathrm{Geom}\bigl(\frac{k+1}{n}\bigr)$ 相互独立（与赠券收集时间同分布）；(b) 利用事件并界与 $1-x\le e^{-x}$ 证明对任意 $c>0$ 有 ${\mathbb{P}}\bigl(\tau_{\mathrm{top}}>\lceil n\ln n+cn\rceil\bigr)\le e^{-c}$；(c) 结合命题 8.12 证明 $t_{\mathrm{mix}}(\varepsilon)\le\lceil n\ln n + n\ln(1/\varepsilon)\rceil$。
 5. **8.5** **[挑战]**  证明超立方体 $Q_n=\{0,1\}^n$ 上的半懒惰游走 $P=\frac{1}{2}I+\frac{1}{2}K$（每步均匀选坐标并以公平硬币刷新）在 $t_n=\frac{1}{2}n\ln n$ 处呈现窗宽 $O(n)$ 的 Cutoff：(a) 用命题 8.16 的 $\ell^2$ 谱界与特征值 $\lambda_S=1-|S|/n$，证明对 $c>0$ 有 $d_n\bigl(\lceil\frac{1}{2}n\ln n+cn\rceil\bigr)\le\frac{1}{2}\sqrt{\exp(e^{-2c})-1}$；(b) 从全 $1$ 态 $\mathbf{1}$ 出发，以 Hamming 权重 $W(X_t)=\sum_{i=1}^n X_t^{(i)}$ 与未刷新坐标数 $R_t$ 为工具，证明 $\mathbb{E}_{\mathbf{1}}[W(X_t)]=\frac{n}{2}(1+(1-1/n)^t)$ 与 $\operatorname{Var}_{\mathbf{1}}(W(X_t))\le n/4$，并结合中心极限定理证明对一切 $c>0$ 有 $\liminf_{n\to\infty} d_n\bigl(\lfloor\frac{1}{2}n\ln n-cn\rfloor\bigr)\ge 1-2\Phi(-e^c/2)\xrightarrow{c\to+\infty} 1$。
 6. **8.6** **[编程]**  编写自包含 Python 程序，利用定理 8.19 的精确 Eulerian 数公式（采用精确整数与有理数算术避免浮点溢出），计算 $n=52$ 张扑克牌在 $k=5,6,7,8,9$ 次 GSR 鸽尾洗牌后的精确全变差距离 $d_{\mathrm{GSR}}^{(52)}(k)$，与渐近截断轮廓 $\operatorname{erf}\bigl(\frac{1}{4\sqrt{6}\,c}\bigr)$（$c=2^k/n^{3/2}$）逐项对比；同时通过 $2000$ 次逆鸽尾洗牌 Monte Carlo 模拟验证平均上升序列数与理论期望的一致性。

@@ -49,7 +49,7 @@
 | 单位与余单位 | Unit and Counit | $\eta : \mathrm{id} \Rightarrow RL$ 与 $\varepsilon : LR \Rightarrow \mathrm{id}$，满足三角等式 | 柯里化构造/求值 ev；return 与 extract 的伴随起源 |
 | 右伴随保极限 | RAPL / LAPC | 右伴随保持一切极限，左伴随保持一切余极限 | 函数空间 $(A \times B)^C \cong A^C \times B^C$ 与积对余积分配律 $(A+B)\times C \cong A\times C + B\times C$ |
 | Galois 连接 | Galois Connection | 偏序集间的伴随对 $f(a) \le b \iff a \le g(b)$ | 静态程序分析中的抽象解释（抽象化 $\alpha \dashv \gamma$ 具体化） |
-| 伴随函子定理 | Adjoint Functor Theorem | Freyd 一般（GAFT，解集条件）与特殊（SAFT，良幂+余生成集）伴随定理 | 保证自由代数、Stone–\v{C}ech 紧化与最优编译表示存在的准则 |
+| 伴随函子定理 | Adjoint Functor Theorem | Freyd 一般（GAFT，解集条件）与特殊（SAFT，良幂+余生成集）伴随定理 | 保证自由代数、Stone–Čech 紧化与最优编译表示存在的准则 |
 
 ## A.3 第三编：单子、余单子、Kan 扩张与端演算
 
@@ -67,7 +67,7 @@
 | Beck / 粗单子性定理 | Precise / Crude Monadicity | 创造 $U$-分裂余等化子（精确版）；保守且保自反余等化子（粗版） | 判定带约束结构是否完全等价于单子代数 |  |
 | 强单子与交换单子 | Strong / Commutative Monad | 配备张量强度 $t_{A,B}: A\otimes TB \to T(A\otimes B)$；左右合并可交换 | Moggi $\lambda_c$-演算带语境 `let`-绑定语义与效应求值顺序 |  |
 | 余单子 | Comonad | $(W, \varepsilon : W \Rightarrow \mathrm{id}, \delta : W \Rightarrow W^2)$，单子的完全对偶 | Comonad（extract / duplicate）；上下文感知计算、Store/Zipper |  |
-| $F$-代数、Lambek 与 Ad\'amek | $F$-Algebra, Lambek \ | Ad\'amek | 始代数满足 $F\mu F \cong \mu F$；$\omega$-余连续 $F$ 由初始链 $\operatorname{colim} F^n 0$ 构造 | 递归代数数据类型（List/Tree）与结构递归折叠 fold（catamorphism） |
+| $F$-代数、Lambek 与 Adámek | $F$-Algebra, Lambek \ | Adámek | 始代数满足 $F\mu F \cong \mu F$；$\omega$-余连续 $F$ 由初始链 $\operatorname{colim} F^n 0$ 构造 | 递归代数数据类型（List/Tree）与结构递归折叠 fold（catamorphism） |
 | $F$-余代数与终余代数 | $F$-Coalgebra and Terminal Coalgebra | 态射 $A \to FA$；状态转移系统的通用模型 | 惰性余归纳流 Stream 与展开 unfold（anamorphism） |  |
 | 左 / 右 Kan 扩张 | Left / Right Kan Extension | $\operatorname{Lan}_K \dashv K^* \dashv \operatorname{Ran}_K$（沿 $K$ 限制的左右伴随） | Yoneda/Coyoneda/Codensity 单子优化；自由与余自由延拓 |  |
 | 逐点 Kan 扩张 | Pointwise Kan Extension | 由余端/端积分公式计算的、被一切 $\operatorname{Hom}$ 保持的 Kan 扩张 | 用余极限/极限显式构造的最优近似与密度单子 |  |
@@ -95,7 +95,7 @@
 | 导出函子与 Yoneda $\operatorname{Ext}^1$ | Derived Functors \ | Baer Sum | 投射/内射分解（比较与马蹄引理）；Baer 和定义无需分解的 $\operatorname{Ext}^1$ | 导出范畴中的 Kan 扩张；障碍理论与扩张分类 |
 | Grothendieck 阿贝尔与 Baer | Grothendieck Abelian \ | Baer | AB5 过滤余极限正合 + 生成元 $\Rightarrow$ 足够多内射；Gabriel–Popescu | 模与层上同调的存在性基础；Morita 等价与 Quillen 正合范畴 |
 | 子对象分类子 $\Omega$ | Subobject Classifier | $\mathrm{true} : 1 \to \Omega$ 表出 $\operatorname{Sub}(-) \cong \operatorname{Hom}(-, \Omega)$ | 布尔值 Bool 的广义化（开集真值、筛真值、时序真值） |  |
-| 初等 / Grothendieck Topos | Elementary / Grothendieck Topos | Par\'e 定理与基本定理（$\mathcal{E}/B$）；两步层化 $a=(-)^{++}$ 与 Giraud 刻画 | 带内生高阶直觉主义逻辑的广义集合/空间/行为类型宇宙 |  |
+| 初等 / Grothendieck Topos | Elementary / Grothendieck Topos | Paré 定理与基本定理（$\mathcal{E}/B$）；两步层化 $a=(-)^{++}$ 与 Giraud 刻画 | 带内生高阶直觉主义逻辑的广义集合/空间/行为类型宇宙 |  |
 | 层与粘合公理 | Sheaf and Gluing Axiom | 局部相容截面族在开覆盖上存在唯一整体粘合（等化子） | 分布式一致性数据粘合与局部-全局时空语义 |  |
 | Lawvere–Tierney 与力迫 | LT Topology \ | Kripke–Joyal | $j:\Omega\to\Omega$ 分类子 Topos；$U \Vdash \varphi$ 局部语义；Diaconescu/Deligne/Barr | 双否定 Cohen 力迫模型与构造性逻辑语义（$\neg\neg P \neq P$） |
 | Heyting 代数 | Heyting Algebra | 笛卡尔闭有底格：$c \le (a \Rightarrow b) \iff a \land c \le b$ | 构造性/直觉主义逻辑语义（$\neg\neg P \neq P$） |  |
@@ -131,12 +131,12 @@
 | Grothendieck 纤维化与构造 | Grothendieck Fibration and Construction | 笛卡尔提升；2-等价 $\mathbf{Fib}(\mathcal{B}) \simeq \mathbf{PsFun}(\mathcal{B}^{\mathrm{op}},\mathbf{Cat})$ | 索引类型族、GADT 与随上下文变化的结构语义 |  |
 | 超教义与 Beck–Chevalley | Hyperdoctrine and Beck–Chevalley | 纤维化 Heyting 伴随 $\exists_f \dashv f^* \dashv \forall_f$ 与拉回换序 | 一阶谓词逻辑量词语义与 Lawvere 等词 $\exists_\Delta(\top)$ |  |
 | 局部笛卡尔闭范畴与 CwF | LCCC and Category with Families | 切片皆为 CCC $\iff \Sigma_f \dashv f^* \dashv \Pi_f$；严格替换族模型 | Martin-Löf 依值类型论与 Lean 4 / Coq / Agda 核心语义 |  |
-| 下降理论与叠（Stacks） | Descent Theory and Stacks | 下降数据与余圈条件；B\'enabou–Roubaud 单子下降；忠实平坦下降与伽罗瓦范畴 | 带自同构对象的局部-整体粘合（1-截断层）与模叠语义 |  |
+| 下降理论与叠（Stacks） | Descent Theory and Stacks | 下降数据与余圈条件；Bénabou–Roubaud 单子下降；忠实平坦下降与伽罗瓦范畴 | 带自同构对象的局部-整体粘合（1-截断层）与模叠语义 |  |
 | 局部化与分式演算 | Localization and Calculus of Fractions | 形式求逆 $\mathcal{C}[W^{-1}]$；Ore 屋顶 $X \leftarrow X' \to Y$ 复合 | 拟同构/弱等价求逆与商结构形式化 |  |
 | 导出、三角与 dg/$A_\infty$-范畴 | Derived, Triangulated, dg / $A_\infty$ | Verdier 商、$t$-结构心 $\mathcal{T}^\heartsuit$、Brown 可表性与预三角 dg-增强 | 恢复映射锥函子性；同调镜像对称与导出函子 Kan 扩张 |  |
 | 模型范畴、Reedy 与 Bousfield | Model Cat, Reedy \ | Bousfield | 双 WFS、Ken Brown 引理、Dold–Kan、Reedy 图同伦极限与左 Bousfield 局部化 | 保持弱等价不变的同伦拉回/推出与动形/谱局部化 |
 | 2-范畴、2-极限与 2-单子 | 2-Category, 2-Limit \ | 2-Monad | 有限积/插入子/等化 2-子（PIE）、逗号对象、配偶演算与 BKP / Power–Lack 严格化 | 形式范畴论与弱结构严格化定理的统一框架 |
 | 二重范畴与虚拟装备 | Double Category and Virtual Equipment | 紧（竖直）与松（水平）双方向态射及伴侣/共轭 2-方框 | $\mathbb{S}\mathbf{pan}$/$\mathbb{C}\mathbf{ospan}$/$\mathbb{P}\mathbf{rof}$/$\mathbb{R}\mathbf{ing}$ 与高阶形式范畴论的统一框架 |  |
 | 拟范畴、稳定与可表示 $\infty$-范畴 | Quasi-Cat, Stable \ | $\mathcal{P}\mathrm{r}^L$ | 内号角填补、拉回=推出、$\infty$-AFT、Barr–Beck–Lurie 与 $\infty$-算畴 | 模型无关 $\infty$-宇宙、现代同伦代数与配边假设框架 |
-| $\infty$-Topos 与单值分类子 | $\infty$-Topos \ | Object Classifier | \v{C}ech/超下降 $\infty$-层、$\infty$-Giraud 刻画与单值对象分类子 $\mathcal{U}_\kappa$ | 同伦类型论（HoTT）与单值宇宙的可靠语义模型 |
+| $\infty$-Topos 与单值分类子 | $\infty$-Topos \ | Object Classifier | Čech/超下降 $\infty$-层、$\infty$-Giraud 刻画与单值对象分类子 $\mathcal{U}_\kappa$ | 同伦类型论（HoTT）与单值宇宙的可靠语义模型 |
 | 同伦类型论、$h$-层级与单值 | HoTT, $h$-Levels \ | Univalence | 路径归纳 $J$、`hProp`/`hSet`、$(A \simeq B) \simeq (A = B)$ 与 $\pi_1(S^1) \simeq \mathbb{Z}$ | 等价结构自动等同的构造性数学与合成同伦论基础 |

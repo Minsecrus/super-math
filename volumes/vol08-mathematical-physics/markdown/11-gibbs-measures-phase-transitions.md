@@ -3,7 +3,7 @@
 > [!TIP] 在无限格点配置空间上通过条件分布相容性刻画宏观相变
 > 对任意有限格点区域 $\Lambda \subset_{\mathrm{fin}} {\mathbb{Z}}^d$，经典统计力学的有限体配分函数 $Z_\Lambda(\beta, h) = \sum_{\sigma_\Lambda} e^{-\beta H_\Lambda(\sigma_\Lambda)}$ 是有限个正解析函数之和，因此有限体自由能密度 $|\Lambda|^{-1}\ln Z_\Lambda(\beta, h)$ 在参数空间处处实解析，绝不会出现导数奇异或热力学相变。真正的宏观相变只在热力学极限 $\Lambda \uparrow {\mathbb{Z}}^d$ 中涌现：随着体积趋于无穷，系统边界对内部的远距影响可能不再消失，使得同一个微观相互作用势在无限配置空间 $\Omega = E^{{\mathbb{Z}}^d}$ 上支撑多个不同的平衡态概率测度。
 >
-> 为避免对整个无限体积直接定义发散的 Hamilton 量，本章以局部条件概率的相容性取代全局 Boltzmann 权重：用**Dobrushin–Lanford–Ruelle（DLR）方程**定义无限体 Gibbs 测度集 $\mathcal{G}(\gamma)$，将宏观纯相严格等同于该 Choquet 单纯形的极端点，将一级相变与相共存等同于 $|\mathcal{G}(\gamma)| > 1$。围绕“相变何时不存在、何时必然发生、连续对称性又施加何种维数约束”三条主线，本章依次建立 Lanford–Ruelle 变分原理、Dobrushin 高温唯一性与 Koteck\'y–Preiss 团簇展开解析性、二维 Ising 模型的 Peierls 低温相变证明（及 Pirogov–Sinai 非对称多基态框架）、二维连续对称性不可破缺的 Mermin–Wagner–Hohenberg 定理（与 BKT 涡旋准长程序），以及锁定铁磁 Ising 相变位置的 Lee–Yang 圆定理；最后通过 Swendsen–Wang 团簇蒙特卡洛与 $4\times 4$ 精确复零点开展数值实验。
+> 为避免对整个无限体积直接定义发散的 Hamilton 量，本章以局部条件概率的相容性取代全局 Boltzmann 权重：用**Dobrushin–Lanford–Ruelle（DLR）方程**定义无限体 Gibbs 测度集 $\mathcal{G}(\gamma)$，将宏观纯相严格等同于该 Choquet 单纯形的极端点，将一级相变与相共存等同于 $|\mathcal{G}(\gamma)| > 1$。围绕“相变何时不存在、何时必然发生、连续对称性又施加何种维数约束”三条主线，本章依次建立 Lanford–Ruelle 变分原理、Dobrushin 高温唯一性与 Kotecký–Preiss 团簇展开解析性、二维 Ising 模型的 Peierls 低温相变证明（及 Pirogov–Sinai 非对称多基态框架）、二维连续对称性不可破缺的 Mermin–Wagner–Hohenberg 定理（与 BKT 涡旋准长程序），以及锁定铁磁 Ising 相变位置的 Lee–Yang 圆定理；最后通过 Swendsen–Wang 团簇蒙特卡洛与 $4\times 4$ 精确复零点开展数值实验。
 
 ## 11.1 无限体 Gibbs 规格、DLR 方程与变分原理
 
@@ -164,7 +164,7 @@ $$
 
 ## 11.2 高温唯一性、团簇展开与低温 Peierls 相变
 
-建立 DLR 框架后，核心问题是判定给定规格 $\gamma$ 何时仅有唯一解（单相区）、何时存在多个解（多相共存区）。高温区有两大工具：纯概率耦合的 Dobrushin 唯一性判准与组合解析的 Koteck\'y–Preiss 团簇展开；低温区则以二维 Ising 模型的 Peierls 等高线论证为典范。
+建立 DLR 框架后，核心问题是判定给定规格 $\gamma$ 何时仅有唯一解（单相区）、何时存在多个解（多相共存区）。高温区有两大工具：纯概率耦合的 Dobrushin 唯一性判准与组合解析的 Kotecký–Preiss 团簇展开；低温区则以二维 Ising 模型的 Peierls 等高线论证为典范。
 
 > [!IMPORTANT] 定理 11.5（Dobrushin 相互影响矩阵、高温唯一性与关联指数衰减）
 > 对准局域 Gibbs 规格 $\gamma$，定义**Dobrushin 相互影响矩阵**（Dobrushin interdependence matrix）$C = (C_{ij})_{i,j\in{\mathbb{Z}}^d}$ 及其收缩系数 $\alpha$ 为
@@ -244,7 +244,7 @@ $$
 
 **证明.** 标号 $V = \{0,1,\dots,n\}$ 并以 $0$ 为根。对每个 $G\in\mathcal{C}(H)$ 从 $0$ 执行广度优先搜索（BFS），记深度 $d_G(v)$，为每个 $v\neq 0$ 取深度 $d_G(v)-1$ 且标号最小的邻点为父节点 $p_G(v)$，得到规范生成树 $T = \tau(G)\in\mathcal{T}(H)$。对给定生成树 $T$，$\tau(G)=T$ 当且仅当 $T\subset G\subset T^{\max}$，其中 $T^{\max}$ 是在 $T$ 中添加全部不改变深度与最小父节点的容许边——即同层边 $d_T(u)=d_T(v)$ 以及跨层边 $d_T(u)=d_T(v)-1$ 且 $u > p_T(v)$——所成的最大图。故纤维 $\tau^{-1}(T)$ 为布尔区间 $[T, T^{\max}]$，其交错和为 $\sum_{G\in\tau^{-1}(T)} (-1)^{|E(G)|} = (-1)^{|E(T)|}\sum_{F\subset E(T^{\max})\setminus E(T)} (-1)^{|F|} = (-1)^n\,\mathbf{1}_{\{T^{\max}=T\}}$。对所有 $T\in\mathcal{T}(H)$ 求和并取绝对值即证式 (11.17)。 $\blacksquare$
 
-> [!IMPORTANT] 定理 11.8（Koteck\'y–Preiss 团簇展开收敛判准与高温解析性）
+> [!IMPORTANT] 定理 11.8（Kotecký–Preiss 团簇展开收敛判准与高温解析性）
 > 若存在非负函数 $a:\mathcal{P}\to[0,\infty)$ 使对每个聚合物 $\gamma\in\mathcal{P}$ 皆有
 >
 > $$
@@ -260,7 +260,7 @@ $$
 >   \le e^{a(\gamma_0)}. \tag{11.19}
 > $$
 >
-> 特别地，若复参数 $\beta$ 某开邻域内的聚合物权 $w_\beta(\gamma)$ 一致满足 (11.18)，则该模型的无限体自由能密度在该邻域内解析（高温自由能实解析性）。
+> 特别地，若平移不变格点模型的聚合物权 $w_\beta(\gamma)$ 在复参数 $\beta$ 的某开邻域内全纯且一致满足 (11.18)，则该模型的无限体自由能密度在该邻域内解析（高温自由能实解析性）。
 
 **证明.** 对 $N\ge 0$ 与 $\gamma_0\in\Lambda$，定义高度 $\le N$ 的有根标号生成树加权和
 
@@ -324,7 +324,7 @@ $$
 最后，由定理 11.4，对任意 $h\in{\mathbb{R}}$ 与 $\mu\in\mathcal{G}_\theta(\gamma|_{\beta,0})$ 有 $\psi(\beta, h) \ge \psi(\beta,0) + \beta h\,\mu(\sigma_0)$，故 $\beta\mu(\sigma_0)$ 属于凸函数 $h\mapsto\psi(\beta,h)$ 在 $h=0$ 处的次微分 $[\partial_h^-\psi(\beta,0), \partial_h^+\psi(\beta,0)]$。取平移平均后的 $\bar\mu^\pm\in\mathcal{G}_\theta(\gamma|_{\beta,0})$（由 FKG 单调性实际上 $\mu^\pm$ 本身即平移不变极端态），立得 $\partial_h^+\psi(\beta,0) > \partial_h^-\psi(\beta,0)$，外场导数在 $h=0$ 处发生跳跃。 $\blacksquare$
 
 > **注 11.10（Pirogov–Sinai 低温理论与非对称多基态）**：
-Peierls 证明的关键依赖 ${\mathbb{Z}}_2$ 翻转对称性：$\tau_\gamma$ 在消除等高线时不改变内外体相的自由能密度。对缺乏内禀对称性的多基态模型（如带晶体场的三态 Blume–Capel 模型 $E=\{-1,0,+1\}$，或高温无序相与低温有序相共存的 $q$-态 Potts 模型），不同基态在有限温度下的微扰涨落给出互异的自由能修正，单纯翻转映射不再成立。**Pirogov–Sinai 理论**（Pirogov–Sinai theory）系统解决了这一问题：设有限程格点模型具有有限个周期基态 $g_1,\dots,g_r$，且分隔不同基态的等高线满足 Peierls 能量下界 $E(\gamma)\ge\tau|\gamma|$（$\tau>0$）。对每个基态 $q$ 引入截断等高线聚合物模型，利用 Koteck\'y–Preiss 团簇展开（定理 11.8）构造解析的**亚稳自由能密度**（metastable free energy）$f_q(\beta,\lambda)$；仅当 $f_q = \min_{1\le p\le r} f_p$ 时基态 $q$ 对应的低温纯相稳定存在。当 $\beta\gg 1$ 时，在 $(r-1)$ 维微扰耦合空间 $\lambda$ 中，低温相图是 $T=0$ 基态相图的光滑形变，恰好在 $m$ 个亚稳自由能相等的余维 $(m-1)$ 流形上发生 $m$ 相共存。
+Peierls 证明的关键依赖 ${\mathbb{Z}}_2$ 翻转对称性：$\tau_\gamma$ 在消除等高线时不改变内外体相的自由能密度。对缺乏内禀对称性的多基态模型（如带晶体场的三态 Blume–Capel 模型 $E=\{-1,0,+1\}$，或高温无序相与低温有序相共存的 $q$-态 Potts 模型），不同基态在有限温度下的微扰涨落给出互异的自由能修正，单纯翻转映射不再成立。**Pirogov–Sinai 理论**（Pirogov–Sinai theory）系统解决了这一问题：设有限程格点模型具有有限个周期基态 $g_1,\dots,g_r$，且分隔不同基态的等高线满足 Peierls 能量下界 $E(\gamma)\ge\tau|\gamma|$（$\tau>0$）。对每个基态 $q$ 引入截断等高线聚合物模型，利用 Kotecký–Preiss 团簇展开（定理 11.8）构造解析的**亚稳自由能密度**（metastable free energy）$f_q(\beta,\lambda)$；仅当 $f_q = \min_{1\le p\le r} f_p$ 时基态 $q$ 对应的低温纯相稳定存在。当 $\beta\gg 1$ 时，在 $(r-1)$ 维微扰耦合空间 $\lambda$ 中，低温相图是 $T=0$ 基态相图的光滑形变，恰好在 $m$ 个亚稳自由能相等的余维 $(m-1)$ 流形上发生 $m$ 相共存。
 
 ## 11.3 连续对称性与配分函数复零点
 
@@ -381,7 +381,7 @@ H\bigl(\mu \mid \mu\circ T_{\varphi_L}^{-1}\bigr)
   \le \beta \sum_{\{x,y\}} |J(x-y)|\,\bigl(\varphi_L(x) - \varphi_L(y)\bigr)^2. \tag{11.27}
 $$
 
-在 $d=2$ 中，按步长 $h=y-x\in{\mathbb{Z}}^2$ 改写右端为 $\frac{\beta}{2}\sum_h |J(h)|\sum_x (\varphi_L(x+h)-\varphi_L(x))^2$。对给定 $h$，核心区 $\|x\|_2 \le 2\max(r_0,\|h\|_2)$ 由 $|\varphi_L(x+h)-\varphi_L(x)| \le \frac{|\alpha|\,\|h\|_2}{r_0\ln(L/r_0)}$ 给出 $O(\|h\|_2^2 (\ln(L/r_0))^{-2})$ 贡献（配合 $|\varphi_L|\le|\alpha|$ 处理截尾）；在环形主区 $2\max(r_0,\|h\|_2) \le \|x\|_2 \le L+\|h\|_2$ 上，中值定理给出 $|\varphi_L(x+h)-\varphi_L(x)| \le \frac{2|\alpha|\,\|h\|_2}{\|x\|_2\ln(L/r_0)}$，在二维格点上对 $\|x\|_2^{-2}$ 求和为 $O(\ln(L/r_0))$，故 $\sum_{x\in{\mathbb{Z}}^2}(\varphi_L(x+h)-\varphi_L(x))^2 \le C\alpha^2\|h\|_2^2/\ln(L/r_0)$。由控制收敛与 $\sum_h|J(h)|\,\|h\|_2^2 < \infty$，式 (11.27) 右端以 $O((\ln L)^{-1})\to 0$（$d=1$ 以 $O(L^{-1})\to 0$）。在 $\mathcal{F}_\Delta$ 上 $T_{\varphi_L} = \mathcal{R}_{R_\alpha}$，由相对熵限制单调性与 Pinsker 不等式得 $\frac{1}{2}\|\mu|_{\mathcal{F}_\Delta} - (\mu\circ\mathcal{R}_{R_\alpha}^{-1})|_{\mathcal{F}_\Delta}\|_{\mathrm{TV}}^2 \le H(\mu\mid\mu\circ T_{\varphi_L}^{-1}) \to 0$，证毕式 (11.24)；由 $R_\alpha\mu(S_x)=\mu(S_x)$ 立推 $\mu(S_x)=0$。 $\blacksquare$
+在 $d=2$ 中，按步长 $h=y-x\in{\mathbb{Z}}^2$ 改写右端为 $\frac{\beta}{2}\sum_h |J(h)|\sum_x (\varphi_L(x+h)-\varphi_L(x))^2$。对给定 $h\neq 0$，记 $M \coloneqq \max(r_0,\|h\|_2)$。核心区 $\|x\|_2 \le 2M$ 上 $\|x+h\|_2 \le 3M$，故 $|\varphi_L(x+h)-\varphi_L(x)| \le \frac{|\alpha|}{\ln(L/r_0)}\bigl(\ln\frac{3M}{\max(\|x\|_2,1)} + \ln\frac{3M}{\max(\|x+h\|_2,1)}\bigr)$，平方求和贡献 $O(M^2(\ln(L/r_0))^{-2})$，而 $M^2 \le r_0^2\|h\|_2^2$；在环形主区 $2M \le \|x\|_2 \le L+\|h\|_2$ 上，中值定理给出 $|\varphi_L(x+h)-\varphi_L(x)| \le \frac{2|\alpha|\,\|h\|_2}{\|x\|_2\ln(L/r_0)}$，在二维格点上对 $\|x\|_2^{-2}$ 求和为 $O(\ln(L/r_0))$，故 $\sum_{x\in{\mathbb{Z}}^2}(\varphi_L(x+h)-\varphi_L(x))^2 \le C\alpha^2\|h\|_2^2/\ln(L/r_0)$。由控制收敛与 $\sum_h|J(h)|\,\|h\|_2^2 < \infty$，式 (11.27) 右端以 $O((\ln L)^{-1})\to 0$（$d=1$ 以 $O(L^{-1})\to 0$）。在 $\mathcal{F}_\Delta$ 上 $T_{\varphi_L} = \mathcal{R}_{R_\alpha}$，由相对熵限制单调性与 Pinsker 不等式得 $\frac{1}{2}\|\mu|_{\mathcal{F}_\Delta} - (\mu\circ\mathcal{R}_{R_\alpha}^{-1})|_{\mathcal{F}_\Delta}\|_{\mathrm{TV}}^2 \le H(\mu\mid\mu\circ T_{\varphi_L}^{-1}) \to 0$，证毕式 (11.24)；由 $R_\alpha\mu(S_x)=\mu(S_x)$ 立推 $\mu(S_x)=0$。 $\blacksquare$
 
 > **注 11.12（二维 XY 模型的 BKT 拓扑相变与准长程序）**：
 定理 11.11 禁止了二维 XY 模型（$N=2$）在任意 $T>0$ 出现非零自发磁化（真长程序），但不意味着系统无相变。高温区（$\beta\ll 1$）由 Dobrushin 判准知两点关联指数衰减 $\langle S_0\cdot S_x\rangle \le Ce^{-|x|/\xi(\beta)}$；而在低温区（$\beta\gg 1$），系统发生**Berezinskii–Kosterlitz–Thouless（BKT）拓扑相变**，关联转为代数幂律衰减（**准长程序**（quasi-long-range order））：高斯自旋波近似 $\beta H \approx \frac{\beta J}{2}\sum|\nabla\theta|^2$ 预言 $\langle\cos(\theta_0-\theta_x)\rangle \sim |x|^{-1/(2\pi\beta J)}$，Fröhlich–Spencer 严格证明了低温下确实存在下界 $\langle S_0\cdot S_x\rangle \ge c|x|^{-\eta(\beta)}$。其物理机制为拓扑涡旋的熵–能量竞争：卷绕数 $n=\pm 1$ 的孤立涡旋具角梯度 $|\nabla\theta|\sim r^{-1}$，在尺寸 $L$、格距 $a$ 的盒子中能量为 $E_{\mathrm{vortex}}\approx\pi J\ln(L/a)$，而涡旋核心可置于 $(L/a)^2$ 个对偶方格，熵为 $S_{\mathrm{vortex}}\approx 2\ln(L/a)$，故孤立涡旋自由能 $F_{\mathrm{vortex}} = (\pi J - 2T)\ln(L/a)$ 在 $T_{\mathrm{BKT}}\approx \frac{\pi J}{2}$ 处变号——低于 $T_{\mathrm{BKT}}$ 时正反涡旋束缚成中性偶极对，高于 $T_{\mathrm{BKT}}$ 时涡旋解离为二维库仑等离子体，将幂律关联屏蔽为指数衰减。相比之下，三维及以上（$d\ge 3$）中球体电容为正，慢转自旋波梯度能量在 $L\to\infty$ 下保持严格正下界，连续对称性可在低温自发破缺（见第 12 章反射正性与红外界）。
@@ -555,7 +555,7 @@ assert np.min(np.abs(np.angle(r_lo))) < np.min(np.abs(np.angle(r_hi)))
 ```
 
 > [!WARNING] 经典统计力学相变理论中的三类典型误区
-> 1. **将“一维 Ising 无相变”误推广至长程相互作用**：一维最近邻（及任意有限程或满足 $\sum_{r\ge 1} r|J(r)|<\infty$）Ising 模型无相变，源于有限维严格正转移矩阵的 Perron–Frobenius 唯一主特征值（或单个畴壁仅耗有限能量、必被 $T\ln L$ 位置熵摧毁）。然而对长程幂律铁磁势 $J(r) = J_0 r^{-\alpha}$：当 $1<\alpha<2$ 时 Dyson 证明系统在低温存在相变；在临界指数 $\alpha=2$（一维长程 $1/r^2$ Ising 模型）处，两畴壁间距 $R$ 产生对数吸引能 $\sim 2J_0\ln R$ 与位置熵精确抗衡，Dyson–Fröhlich–Spencer 严格证明其存在相变，且磁化强度在 $\beta_c$ 处出现不连续跳跃 $m(\beta_c^+)>0$（**Thouless 跳跃效应**）。
+> 1. **将“一维 Ising 无相变”误推广至长程相互作用**：一维最近邻（及任意有限程或满足 $\sum_{r\ge 1} r|J(r)|<\infty$）Ising 模型无相变，源于有限维严格正转移矩阵的 Perron–Frobenius 唯一主特征值（或单个畴壁仅耗有限能量、必被 $T\ln L$ 位置熵摧毁）。然而对长程幂律铁磁势 $J(r) = J_0 r^{-\alpha}$：当 $1<\alpha<2$ 时 Dyson 证明系统在低温存在相变；在临界指数 $\alpha=2$（一维长程 $1/r^2$ Ising 模型）处，两畴壁间距 $R$ 产生对数吸引能 $\sim 4J_0\ln R$ 与位置熵精确抗衡，Fröhlich–Spencer 严格证明其存在相变，Aizenman–Chayes–Chayes–Newman 进而证明磁化强度在 $\beta_c$ 处出现不连续跳跃 $m(\beta_c^+)>0$（**Thouless 跳跃效应**）。
 > 2. **以周期边界 $\langle\sigma_0\rangle_{\mathrm{per}}=0$ 或有限体光滑性否定相变**：有限体配分函数恒实解析，且保持 ${\mathbb{Z}}_2$ 对称的边界条件下有限体均值 $\langle\sigma_0\rangle_{\mathrm{per}}$ 恒为零。自发对称破缺必须在热力学极限下借边界条件敏感性（$\mu^+\neq\mu^-$）、非零远距关联 $\lim_{|x|\to\infty}\langle\sigma_0\sigma_x\rangle > 0$ 或双重极限 $\lim_{h\to 0^+}\lim_{\Lambda\uparrow{\mathbb{Z}}^d}\langle\sigma_0\rangle_{\Lambda,h} > 0$ 探测。
 > 3. **将 Mermin–Wagner–Hohenberg 定理误解为“二维连续对称系统无任何相变”**：该定理仅排除连续旋转对称性的自发破缺（保证一切 Gibbs 态皆 $SO(N)$-不变、真长程序为零），并不排除缺乏局域序参量的拓扑相变——二维 XY 模型的 BKT 相变即在保持完全 $SO(2)$ 对称性的前提下，完成关联函数从指数衰减到幂律准长程序的转变。
 

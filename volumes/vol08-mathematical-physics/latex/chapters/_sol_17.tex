@@ -1,7 +1,7 @@
 \section*{第~17 章\texorpdfstring{\quad}{ }超对称量子力学与 Witten--Morse 理论}
 
 \begin{solution}[\ref{ex:ch17-1}]
-\textbf{(1) 一般超势的零模存在性与 Witten 指标。}由定义~\ref{def:ch17-susyqm} 与定理~\ref{thm:ch17-pairing}(1)，$\psi = (\psi_+, \psi_-)^\top \in \ker H$ 当且仅当 $A\psi_+ = 0$ 且 $A^*\psi_- = 0$，即一阶常微分方程
+\textbf{(1) 一般超势的零模存在性与零模数之差。}由定义~\ref{def:ch17-susyqm} 与定理~\ref{thm:ch17-pairing}(1)，$\psi = (\psi_+, \psi_-)^\top \in \ker H$ 当且仅当 $A\psi_+ = 0$ 且 $A^*\psi_- = 0$，即一阶常微分方程
 \[
   \psi_+'(x) + W(x)\psi_+(x) = 0,
   \qquad
@@ -13,14 +13,15 @@
 \]
 因 $W(\pm\infty) \in [-\infty, +\infty]\setminus\{0\}$，存在常数 $M, \delta > 0$，使得对一切 $x \ge M$ 有 $\sgn(W(+\infty))\,W(x) \ge \delta$，对一切 $x \le -M$ 有 $\sgn(W(-\infty))\,W(x) \ge \delta$。于是：
 \begin{itemize}[leftmargin=1.8em]
-  \item 当 $W(+\infty) > 0$ 且 $W(-\infty) < 0$ 时，$h(x) \ge \delta\abs{x} - C$，故 $e^{-h(x)} \le e^{C - \delta\abs{x}} \in L^2(\R)$ 而 $e^{+h(x)} \notin L^2(\R)$，得 $\dim\ker H_+ = 1$、$\dim\ker H_- = 0$，从而 $\Ind_W(H) = +1$；
-  \item 当 $W(+\infty) < 0$ 且 $W(-\infty) > 0$ 时，$h(x) \le -\delta\abs{x} + C$，故 $e^{+h(x)} \in L^2(\R)$ 而 $e^{-h(x)} \notin L^2(\R)$，得 $\dim\ker H_+ = 0$、$\dim\ker H_- = 1$，从而 $\Ind_W(H) = -1$；
-  \item 当 $W(+\infty)$ 与 $W(-\infty)$ 同号时，$h(x)$ 在 $x \to +\infty$ 与 $x \to -\infty$ 两端符号相反且线性以上增长，导致 $e^{-h(x)}$ 与 $e^{+h(x)}$ 各有一端指数发散，均不属于 $L^2(\R)$，故 $\dim\ker H_+ = \dim\ker H_- = 0$，$\Ind_W(H) = 0$。
+  \item 当 $W(+\infty) > 0$ 且 $W(-\infty) < 0$ 时，$h(x) \ge \delta\abs{x} - C$，故 $e^{-h(x)} \le e^{C - \delta\abs{x}} \in L^2(\R)$ 而 $e^{+h(x)} \notin L^2(\R)$，得 $\dim\ker H_+ = 1$、$\dim\ker H_- = 0$；
+  \item 当 $W(+\infty) < 0$ 且 $W(-\infty) > 0$ 时，$h(x) \le -\delta\abs{x} + C$，故 $e^{+h(x)} \in L^2(\R)$ 而 $e^{-h(x)} \notin L^2(\R)$，得 $\dim\ker H_+ = 0$、$\dim\ker H_- = 1$；
+  \item 当 $W(+\infty)$ 与 $W(-\infty)$ 同号时，$h(x)$ 在 $x \to +\infty$ 与 $x \to -\infty$ 两端符号相反且线性以上增长，导致 $e^{-h(x)}$ 与 $e^{+h(x)}$ 各有一端指数发散，均不属于 $L^2(\R)$，故 $\dim\ker H_+ = \dim\ker H_- = 0$。
 \end{itemize}
 综合上述三种情形，$H$ 存在可归一化零能基态当且仅当 $W(+\infty)$ 与 $W(-\infty)$ 异号，且统一成立
 \[
-  \Ind_W(H) = \dim\ker H_+ - \dim\ker H_- = \frac{1}{2}\bigl(\sgn W(+\infty) - \sgn W(-\infty)\bigr).
+  \dim\ker H_+ - \dim\ker H_- = \frac{1}{2}\bigl(\sgn W(+\infty) - \sgn W(-\infty)\bigr);
 \]
+当 $e^{-\beta H}$ 为迹类时，由定理~\ref{thm:ch17-index-inv}(1)，左端即 $\Ind_W(H)$。
 
 \textbf{(2) 谐振子显式谱配对与偶次超势破缺。}对 $W(x) = \omega x$（$\omega > 0$），$H_\pm = -\frac{\dd^2}{\dd x^2} + \omega^2 x^2 \mp \omega$。设 $H_n(\xi) = (-1)^n e^{\xi^2}\frac{\dd^n}{\dd\xi^n}e^{-\xi^2}$ 为第 $n$ 阶 Hermite 多项式，令归一化谐振子特征函数为
 \[
@@ -31,7 +32,7 @@
   H_+\varphi_n &= 2n\omega\,\varphi_n \quad (n = 0, 1, 2, \dots), \\
   H_-\varphi_m &= 2(m + 1)\omega\,\varphi_m \quad (m = 0, 1, 2, \dots).
 \end{align*}
-可见 $\varphi_0$ 为 $H_+$ 的唯一零模（$E_0^+ = 0$），而对每个 $n \ge 1$，正能级 $E = 2n\omega$ 下的玻色态 $\varphi_n \in \ker(H_+ - 2n\omega)$ 与费米态 $\varphi_{n-1} \in \ker(H_- - 2n\omega)$ 经酉映射 $(2n\omega)^{-1/2}A$ 严格配对。相反，对 $W(x) = \omega x^2 + c$（$\omega > 0$），因 $W(+\infty) = W(-\infty) = +\infty$ 同号，由 (1) 知 $\ker H_+ = \ker H_- = \{0\}$；又 $W(x)^2 \to +\infty$ 保证 $H_\pm$ 具有纯离散谱，故基态能量 $E_0 > 0$，发生超对称自发破缺。
+可见 $\varphi_0$ 为 $H_+$ 的唯一零模（$E_0^+ = 0$），而对每个 $n \ge 1$，正能级 $E = 2n\omega$ 下的玻色态 $\varphi_n \in \ker(H_+ - 2n\omega)$ 与费米态 $\varphi_{n-1} \in \ker(H_- - 2n\omega)$ 经酉映射 $(2n\omega)^{-1/2}A$ 严格配对。相反，对 $W(x) = \omega x^2 + c$（$\omega > 0$），因 $W(+\infty) = W(-\infty) = +\infty$ 同号，由 (1) 知 $\ker H_+ = \ker H_- = \{0\}$；又 $W(x)^2 \mp W'(x) \to +\infty$ 保证 $H_\pm$ 具有纯离散谱，故基态能量 $E_0 > 0$，发生超对称自发破缺。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-2}]
@@ -157,9 +158,9 @@
 \[
   \phi_{t,p_\pm}(x, y) = \chi_\pm(x)\left(\frac{2t}{\pi}\right)^{1/4} e^{-t f_1(x)}\psi_{0,y}(y),
   \quad
-  \phi_{t,q}(x, y) = \left(\frac{t}{\pi}\right)^{1/4} e^{t(f_1(x) - 1/4)}\psi_{0,y}(y)\,\dd x,
+  \phi_{t,q}(x, y) = \chi_q(x)\left(\frac{t}{\pi}\right)^{1/4} e^{t(f_1(x) - 1/4)}\psi_{0,y}(y)\,\dd x,
 \]
-其中光滑截断 $\chi_+(x)$ 在 $x > \delta$ 恒为 $1$、在 $x < -\delta$ 恒为 $0$，而 $\chi_-(x) \coloneqq 1 - \chi_+(x)$。利用 $\dd_t(e^{-tf_1}\psi_{0,y}) = 0$，得 $\dd_t\phi_{t,p_\pm} = \chi_\pm'(x)(2t/\pi)^{1/4}e^{-tf_1}\psi_{0,y}\,\dd x$。与 $\phi_{t,q}$ 作内积（$y$ 积分归一化为 $1$，且 $\int_{-\delta}^\delta \chi_\pm'(x)\,\dd x = \pm 1$），得到 WKB 隧穿矩阵元：
+其中光滑截断 $\chi_+(x)$ 在 $x > \delta$ 恒为 $1$、在 $x < -\delta$ 恒为 $0$，$\chi_-(x) \coloneqq 1 - \chi_+(x)$，而 $\chi_q$ 支于 $(-1, 1)$ 且在 $[-\delta, \delta]$ 上恒为 $1$（$0 < \delta < 1$）。利用 $\dd_t(e^{-tf_1}\psi_{0,y}) = 0$，得 $\dd_t\phi_{t,p_\pm} = \chi_\pm'(x)(2t/\pi)^{1/4}e^{-tf_1}\psi_{0,y}\,\dd x$。与 $\phi_{t,q}$ 作内积（$y$ 积分归一化为 $1$，且 $\int_{-\delta}^\delta \chi_\pm'(x)\,\dd x = \pm 1$），得到 WKB 隧穿矩阵元：
 \[
   \langle \dd_t\phi_{t,p_\pm}, \phi_{t,q}\rangle
   = \pm \left(\frac{2t^2}{\pi^2}\right)^{1/4} e^{-t/4}\bigl(1 + O(t^{-1})\bigr)

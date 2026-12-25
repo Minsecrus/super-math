@@ -83,7 +83,7 @@ $$
 \end{aligned}
 $$
 
-  由 Rolle 定理，存在 $\xi \in (x_0, x)$ 使 $\Phi'(\xi) = 0$。因 $(x - \xi)^n > 0$，立得 $K = f^{(n+1)}(\xi)$，回代即得 Lagrange 余项。Peano 余项只需对 $\frac{R_n(x)}{(x - x_0)^n}$ 连续使用 $n$ 次 L'H\^opital 法则即可（第 $n$ 次得到 $\frac{f^{(n)}(x) - f^{(n)}(x_0)}{n!} \to 0$）。 $\blacksquare$
+  由 Rolle 定理，存在 $\xi \in (x_0, x)$ 使 $\Phi'(\xi) = 0$。因 $(x - \xi)^n > 0$，立得 $K = f^{(n+1)}(\xi)$，回代即得 Lagrange 余项。Peano 余项只需对 $\frac{R_n(x)}{(x - x_0)^n}$ 连续使用 $n$ 次 L'Hôpital 法则即可（第 $n$ 次得到 $\frac{f^{(n)}(x) - f^{(n)}(x_0)}{n!} \to 0$）。 $\blacksquare$
 
 ### 11.2.2 常用 Maclaurin 展开、渐近记号与幂级数收敛半径
 
@@ -110,7 +110,7 @@ $$
 \lim_{x\to 0}\frac{\sin x - x + x^3/6}{x^5} = \lim_{x\to 0}\frac{x^5/120 + o(x^5)}{x^5} = \frac{1}{120},
 $$
 
-免去了连续五次 L'H\^opital 求导。
+免去了连续五次 L'Hôpital 求导。
 
 对于一般幂级数 $\sum_{n=0}^\infty a_n (x - x_0)^n$，存在唯一的**收敛半径**（radius of convergence）$R \in [0, +\infty]$，使得 $|x - x_0| < R$ 内绝对收敛、$|x - x_0| > R$ 外发散（边界 $|x - x_0| = R$ 须单独判断）。若极限存在，比值或根值法给出
 
@@ -213,7 +213,7 @@ for n in (10, 100, 1000, 10000):
     (c) $\sum_{n=1}^\infty \frac{(-1)^{n-1}}{\sqrt{n}}$；
     (d) $\sum_{n=1}^\infty \frac{\sin n}{n^2}$。
 2. **11.2** **[基础]**
-    利用常用 Maclaurin 展开与小 $o$ 记号，不用 L'H\^opital 法则计算：
+    利用常用 Maclaurin 展开与小 $o$ 记号，不用 L'Hôpital 法则计算：
     (a) $\lim_{x\to 0}\frac{e^x - 1 - x - x^2/2}{x^3}$；
     (b) $\lim_{x\to 0}\frac{\ln(1+x) - \sin x}{x^2}$。
 3. **11.3** **[进阶]**

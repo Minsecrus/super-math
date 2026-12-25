@@ -52,7 +52,7 @@ $$
 
 并记 $\boldsymbol{\Delta}^1_n \coloneqq \boldsymbol{\Sigma}^1_n\cap\boldsymbol{\Pi}^1_n$。若将底层开集限定为可计算枚举开集（即不使用任意实参数），则得到与可计算性理论（第 13 章）紧密相连的**光面层级**（lightface / effective hierarchy）$\Sigma^1_n, \Pi^1_n, \Delta^1_n$，并有 **Kleene 范式**：$A\in\Pi^1_1 \iff \exists$ 可计算树映射 $x\mapsto T_x$ 使 $x\in A \iff T_x$ 良基（即 $\Pi^1_1$ 完备集由全体良序编码 $\mathrm{WO}\subseteq\omega^\omega$ 刻画）。
 
-**一致化**（uniformization）问：给定平面子集 $P\subseteq X\times Y$，能否在同一复杂度类内挑出一张函数图像 $P^*\subseteq P$ 覆盖相同投影 $\operatorname{proj}_X(P^*)=\operatorname{proj}_X(P)$？通过良基树上的秩函数（**量阶**，scale 性质），**Kond\^o 一致化定理**在 ZFC 内证明：每个 $\boldsymbol{\Pi}^1_1$ 集合（进而每个 $\boldsymbol{\Sigma}^1_2$ 集合）均可被某个 $\boldsymbol{\Pi}^1_1$（分别 $\boldsymbol{\Sigma}^1_2$）集合一致化。
+**一致化**（uniformization）问：给定平面子集 $P\subseteq X\times Y$，能否在同一复杂度类内挑出一张函数图像 $P^*\subseteq P$ 覆盖相同投影 $\operatorname{proj}_X(P^*)=\operatorname{proj}_X(P)$？通过良基树上的秩函数（**量阶**，scale 性质），**Kondô 一致化定理**在 ZFC 内证明：每个 $\boldsymbol{\Pi}^1_1$ 集合（进而每个 $\boldsymbol{\Sigma}^1_2$ 集合）均可被某个 $\boldsymbol{\Pi}^1_1$（分别 $\boldsymbol{\Sigma}^1_2$）集合一致化。
 
 然而到达第 2 层 $\boldsymbol{\Delta}^1_2$ 与 $\boldsymbol{\Sigma}^1_2$ 时，ZFC 便再也无法断言正则性：在 Gödel 可构造宇宙 $V=L$ 中，第 8 章的典范良序 $<_L$ 限制到实数上是一个 $\Delta^1_2$ 良序关系，据此利用 Fubini 论证立得存在**不可测**的 $\Delta^1_2$ 实数集（以及缺乏完美集性质的不可数 $\Pi^1_1$ 集）。相反，大基数或决定性公理却让全部射影集重获完美正则性。
 
@@ -83,7 +83,7 @@ $$
 \mathrm{Con}\bigl(\mathrm{ZFC} + \text{无穷多 Woodin 基数}\bigr) \;\iff\; \mathrm{Con}\bigl(\mathrm{ZF} + \mathrm{AD}\bigr).
 $$
 
-在仅假定“对所有射影集决定”（**射影决定性**, PD）时，其相容性强度对应于公理模式“存在 $n$ 个 Woodin 基数”（$n\in{\mathbb{N}}$），并使全部射影集 $\boldsymbol{\Sigma}^1_n, \boldsymbol{\Pi}^1_n$ 共享测度、Baire、完美集与一致化全部优美性质。
+在仅假定“对所有射影集决定”（**射影决定性**, PD）时，其相容性强度对应于对每个 $n\in{\mathbb{N}}$ 各取一条“存在 $n$ 个 Woodin 基数”所成的公理模式，并使全部射影集 $\boldsymbol{\Sigma}^1_n, \boldsymbol{\Pi}^1_n$ 共享测度、Baire、完美集与一致化全部优美性质。
 
 最后，现代描述集合论深入研究了 Polish 空间上的 **Borel 等价关系**（与卷三第 19 章遍历论和算子代数紧扣）：**Silver 二分定理**指出，任何 $\boldsymbol{\Pi}^1_1$（特别地 Borel）等价关系 $E$ 要么至多有 $\aleph_0$ 个等价类，要么存在一个不可数完美集 $P\subseteq X$ 使两两不同点 $E$-不等价（记作 $\mathrm{id}_{2^\omega}\le_B E$）；更精细的 **Glimm–Effros 二分定理**刻画了何种 Borel 等价关系是“光滑的”（可用实数作完全不变量分类），恰好以 Cantor 空间上的尾等价关系 $E_0$ 为唯一极小障碍。
 

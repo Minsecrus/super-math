@@ -47,7 +47,7 @@ $$
 二阶算术语言 $\mathcal{L}_2$ 同时含自然数变量（小写 $n,m,x$）与自然数集合变量（大写 $X,Y,Z$）。全部五大系统均建立在有限基本有序半环公理 $P^-$ 与集合归纳之上，区别在于所允许的**概括公理**（comprehension）$\exists X\,\forall n\,(n\in X\leftrightarrow\varphi(n))$ 复杂度：
 
 - **$\mathrm{RCA}_0$（递归概括公理）**：包含 $\Delta^0_1$-概括（可计算概括）与 $\Sigma^0_1$-归纳模式。它恰好对应“可计算数学”：在 $\mathrm{RCA}_0$ 内可编码有理数 ${\mathbb{Q}}$、实数 ${\mathbb{R}}$（快速收敛 Cauchy 序列）、可分完备度量空间与连续函数（模连续码）。
-- **$\mathrm{WKL}_0$（弱 König 引理）**：在 $\mathrm{RCA}_0$ 基础上仅添加一条公理 $\mathrm{WKL}$——*每一棵无限二元树 $T\subseteq 2^{<\omega}$ 必存在一条无限路径*。注意它严格强于 $\mathrm{RCA}_0$（因存在无限可计算二元树无任何可计算路径，见习题 13.1），却对所有 $\Pi^1_1$ 句子相对于 $\mathrm{RCA}_0$ **保守**（**Harrington 定理**：任何 $\mathrm{WKL}_0$ 证出的 $\Pi^1_1$ 语句亦可在 $\mathrm{RCA}_0$ 内证出；证明对 $\mathrm{RCA}_0$ 的任一可数模型反复用树力迫添加路径，扩张成 $\mathrm{WKL}_0$ 的模型而不改变其自然数部分）。
+- **$\mathrm{WKL}_0$（弱 König 引理）**：在 $\mathrm{RCA}_0$ 基础上仅添加一条公理 $\mathrm{WKL}$——*每一棵无限二元树 $T\subseteq 2^{<\omega}$ 必存在一条无限路径*。存在没有可计算路径的无限可计算二元树（见习题 13.1），故它严格强于 $\mathrm{RCA}_0$；**Harrington 定理**则断言它对 $\Pi^1_1$ 句子在 $\mathrm{RCA}_0$ 上**保守**：$\mathrm{RCA}_0$ 的任一可数模型都可反复用树力迫添加路径，扩张成 $\mathrm{WKL}_0$ 的模型而不改变其自然数部分，从而 $\mathrm{WKL}_0$ 证出的 $\Pi^1_1$ 语句皆可在 $\mathrm{RCA}_0$ 内证出。
 
 > [!IMPORTANT] 定理 13.2（$\mathrm{WKL}_0$ 经典等价群）
 > 在 $\mathrm{RCA}_0$ 之上，下列陈述两两等价于 $\mathrm{WKL}_0$：
@@ -68,9 +68,9 @@ $$
 1. **$\mathrm{ACA}_0$（算术概括公理）**：允许任意不含集合量词的一阶公式 $\varphi$ 作概括（等价于对每个集合 $X$ 存在其图灵跳跃 $X'$，在 $\mathrm{RCA}_0$ 上严格强于 $\mathrm{WKL}_0$，证明论序数仍与 PA 相同，为 $\varepsilon_0$）。等价定理：
 
 - 单调有界实数列收敛（习题 13.2）与 Bolzano–Weierstrass 定理；
-- Arzelà–Ascoli 定理与一般 König 引理（有限分支，但不要求分支数有预先给定的界）；
+- Arzelà–Ascoli 定理与关于任意有限分支树的一般 König 引理；
 - 任意可数域上的可数向量空间都有基、任意可数非平凡交换环存在**极大理想**（注意与素理想 $\mathrm{WKL}_0$ 之精确区分）。相比之下，可数域代数闭包的存在性在 $\mathrm{RCA}_0$ 中已可证，Hilbert 基定理则等价于“$\omega^\omega$ 良序”，不在这五个系统之列。
-2. **$\mathrm{ATR}_0$（算术超限递归）**：允许沿任意良序集 $X$ 迭代施加算术概括（证明论序数为第 12 章的 Feferman–Schütte 序数 $\Gamma_0$）。等价定理：任意两良序可比性、Lusin $\boldsymbol{\Sigma}^1_1$ 第一分离定理（第 11 章）、可数阿贝尔 $p$-群 Ulm 分类定理、以及开集（乃至既开又闭集）博弈的决定性。
+2. **$\mathrm{ATR}_0$（算术超限递归）**：允许沿任意良序集 $X$ 迭代施加算术概括，其证明论序数为第 12 章的 Feferman–Schütte 序数 $\Gamma_0$。等价定理：任意两良序可比性、Lusin $\boldsymbol{\Sigma}^1_1$ 第一分离定理（第 11 章）、可数阿贝尔 $p$-群 Ulm 分类定理、以及开集博弈的决定性与既开又闭集博弈的决定性。
 3. **$\Pi^1_1\text{-}\mathrm{CA}_0$（$\Pi^1_1$-概括公理）**：允许一切 $\Pi^1_1$ 公式（含一个全称集合量词）作概括，是五大系统中最强者（对应可计算树良基性判定）。等价定理：Cantor–Bendixson 闭集分解定理（闭集分解为完美核与可数集之并）、Silver 补分析等价关系定理、每个可数阿贝尔群可拆为可除群与约化群之直和。
 
 五大系统呈现严格的线性强度链：$\mathrm{RCA}_0 < \mathrm{WKL}_0 < \mathrm{ACA}_0 < \mathrm{ATR}_0 < \Pi^1_1\text{-}\mathrm{CA}_0$。然而自 1990 年代起，研究者发现众多自然定理并非落在这条主线上，构成错综复杂的逆向数学“动物园”（RM Zoo）。最著名的代表即二元二色无限 Ramsey 定理 $\mathrm{RT}^2_2$：**Seetapun 定理**证明 $\mathrm{RT}^2_2\not\vdash\mathrm{ACA}_0$（事实上 $\mathrm{RT}^2_2$ 严格弱于 $\mathrm{ACA}_0$），而 **Liu 定理**（2012）证明 $\mathrm{RT}^2_2\not\vdash\mathrm{WKL}_0$（反向亦不成立），故 $\mathrm{RT}^2_2$ 与 $\mathrm{WKL}_0$ 在 $\mathrm{RCA}_0$ 上完全**不可比较**。

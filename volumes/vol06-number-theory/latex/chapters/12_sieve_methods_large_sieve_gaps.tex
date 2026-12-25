@@ -26,7 +26,7 @@
 \begin{equation}\label{eq:ch12-sieve-axiom}
   |\mathcal{A}_d| = X\, g(d) + r_d,
 \end{equation}
-其中 $X > 0$ 为总规模近似值，$g : \N \to [0, 1)$ 为\term{乘性密度函数}（multiplicative density function，满足 $g(1) = 1$ 且对 $p \in \mathcal{P}$ 有 $0 \le g(p) < 1$），$r_d$ 为\term{余项}（remainder term）。
+其中 $X > 0$ 为总规模近似值，$g : \N \to [0, 1]$ 为\term{乘性密度函数}（multiplicative density function，满足 $g(1) = 1$ 且对 $p \in \mathcal{P}$ 有 $0 < g(p) < 1$），$r_d$ 为\term{余项}（remainder term）。
 \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
   \item 若存在常数 $\kappa > 0$ 与 $L \ge 1$ 使对一切 $2 \le w < z$ 满足
   \begin{equation}\label{eq:ch12-sieve-dim}
@@ -50,7 +50,7 @@
   = X \prod_{\substack{p < z \\ p \in \mathcal{P}}} \bigl(1 - g(p)\bigr)
     + \sum_{d \mid P(z)} \mu(d)\, r_d.
 \]
-记 $V(z) \coloneqq \prod_{p < z,\, p \in \mathcal{P}} (1 - g(p))$。在理想情形 $r_d = 0$ 下，主项恰为 $X V(z)$；然而当 $z$ 略大时，余项和包含 $2^{\pi(z)}$ 项。即便每个 $|r_d| \le 1$，只要 $z > 2\ln X$，平凡三角界 $2^{\pi(z)} \gg X^2$ 便远远压倒主项 $X V(z)$，这就是\textbf{容斥组合爆炸陷阱}。解决途径是用支集受控的截断权重替代精确的 M\"obius 函数。
+记 $V(z) \coloneqq \prod_{p < z,\, p \in \mathcal{P}} (1 - g(p))$。在理想情形 $r_d = 0$ 下，主项恰为 $X V(z)$；然而当 $z$ 略大时，余项和包含 $2^{\pi(z)}$ 项。即便每个 $|r_d| \le 1$，只要 $z > 3\ln X\ln\ln X$，平凡三角界 $2^{\pi(z)} \gg X^2$ 便远远压倒主项 $X V(z)$，这就是\textbf{容斥组合爆炸陷阱}。解决途径是用支集受控的截断权重替代精确的 M\"obius 函数。
 
 \begin{definition}[上界筛权与下界筛权]\label{def:ch12-upper-lower-sieve}
 设序列 $\lambda^\pm = (\lambda_d^\pm)_{d \mid P(z)}$ 满足 $\lambda_1^\pm = 1$ 且当 $d > D$ 时 $\lambda_d^\pm = 0$。若对一切正整数 $n \mid P(z)$ 均有
@@ -190,7 +190,7 @@
     \Bigl|\sum_{\substack{(x/2)^\theta < m \le x^{\theta + \nu} \\ x/2 < mn \le x}}
       \xi_m \kappa_n (a_{mn} - b_{mn})\Bigr| \le \frac{x}{(\ln x)^B}
   \]
-  （$|\xi_m| \le \tau^B(m),\, |\kappa_n| \le \tau^B(n)$）时，双线性结构耦合了两个相近尺度的因子，有效打破 Liouville 函数 $\lambda(mn) = \lambda(m)\lambda(n)$ 在单变量上的奇偶隐蔽。当 $\gamma + \nu > 1$ 时 Vaughan 恒等式直接给出素数渐近；而即便 $\gamma + \nu \le 1$，通过高维单步优化筛仍可确定保证 $\sum_p a_p \ge c_- \sum_p b_p$（$c_- > 0$）的参数区域，且对任意 $\gamma < 1$ 都存在严格的最小 II 型宽度 $\nu_0(\gamma) > 0$ 使 $\nu \le \nu_0(\gamma)$ 时必有类 Liouville 反例令 $c_- = 0$。另一方面，当筛素数集 $\mathcal{P}^c$ 包含超过 $\sqrt{x}$ 的大素数时，记 $\Psi(x; \mathcal{P}) \coloneqq |\{n \le x : p \mid n \Rightarrow p \in \mathcal{P}\}|$，其最坏情形受 Dickman--de Bruijn 函数 $\rho(u)$ 下界制约（$u \rho'(u) = -\rho(u-1)$），而大素数筛选保持预期量级 $\Psi(x; \mathcal{P}) \asymp x \prod_{p \notin \mathcal{P}}(1-1/p)$ 的核心判据在于尾部倒数和 $\sum_{p \in \mathcal{P},\, p > x^{1/e^v}} 1/p$ 是否严格超过临界阈值 $1$。
+  （$|\xi_m| \le \tau^B(m),\, |\kappa_n| \le \tau^B(n)$）时，双线性结构耦合了两个相近尺度的因子，有效打破 Liouville 函数 $\lambda(mn) = \lambda(m)\lambda(n)$ 在单变量上的奇偶隐蔽。当 $\gamma + \nu > 1$ 时 Vaughan 恒等式直接给出素数渐近；而即便 $\gamma + \nu \le 1$，通过高维单步优化筛仍可确定保证 $\sum_p a_p \ge c_- \sum_p b_p$（$c_- > 0$）的参数区域，且对任意 $\gamma < 1$ 都存在严格的最小 II 型宽度 $\nu_0(\gamma) > 0$ 使 $\nu \le \nu_0(\gamma)$ 时必有类 Liouville 反例令 $c_- = 0$。另一方面，当筛素数集 $\mathcal{P}^c$ 包含超过 $\sqrt{x}$ 的大素数时，记 $\Psi(x; \mathcal{P}) \coloneqq |\{n \le x : p \mid n \Rightarrow p \in \mathcal{P}\}|$，其最坏情形受 Dickman--de Bruijn 函数 $\rho(u)$ 下界制约（$u \rho'(u) = -\rho(u-1)$），而记 $e^{-v} \coloneqq \prod_{p \le x,\, p \notin \mathcal{P}}(1 - 1/p)$，大素数筛选保持预期量级 $\Psi(x; \mathcal{P}) \asymp x e^{-v}$ 的核心判据在于尾部倒数和 $\sum_{p \in \mathcal{P},\, x^{1/e^v} < p \le x} 1/p$ 是否严格超过临界阈值 $1$。
 \end{enumerate}
 \end{example}
 
@@ -501,11 +501,11 @@
   \]
   要求 $\lambda_{d_1, \dots, d_k}$ 仅支集于 $d_1 \cdots d_k < R$ 且 $\prod d_i$ 无平方因子并与 $W$ 互素。仿照定理~\ref{thm:ch12-selberg} 的对角化思想，引入多维对角坐标
   \[
-    y_{r_1, \dots, r_k} \coloneqq \Bigl(\prod_{i = 1}^k \mu(r_i) g_1(r_i)\Bigr)
+    y_{r_1, \dots, r_k} \coloneqq \Bigl(\prod_{i = 1}^k \mu(r_i) \varphi(r_i)\Bigr)
     \sum_{\substack{d_1, \dots, d_k \\ r_i \mid d_i\ \forall i}}
-      \frac{\lambda_{d_1, \dots, d_k}}{\prod_{i = 1}^k \varphi(d_i)},
+      \frac{\lambda_{d_1, \dots, d_k}}{\prod_{i = 1}^k d_i},
   \]
-  （此处 $g_1(r) = \prod_{p \mid r}(p - 1)$），并将 $y_{r_1, \dots, r_k}$ 显式指定为光滑函数采样 $y_{r_1, \dots, r_k} \coloneqq F\bigl(\frac{\ln r_1}{\ln R}, \dots, \frac{\ln r_k}{\ln R}\bigr)$（当 $r_1 \cdots r_k < R$ 且两两互素、与 $W$ 互素时）。由多维 M\"obius 反演，反解出的 $\lambda_{d_1, \dots, d_k}$ 自动满足支集约束 $d_1 \cdots d_k < R$ 与可控上界 $|\lambda_{\mathbf{d}}| \ll (\ln R)^k$。
+  并将 $y_{r_1, \dots, r_k}$ 显式指定为光滑函数采样 $y_{r_1, \dots, r_k} \coloneqq F\bigl(\frac{\ln r_1}{\ln R}, \dots, \frac{\ln r_k}{\ln R}\bigr)$（当 $r_1 \cdots r_k < R$ 且两两互素、与 $W$ 互素时）。由多维 M\"obius 反演，反解出的 $\lambda_{d_1, \dots, d_k}$ 自动满足支集约束 $d_1 \cdots d_k < R$ 与可控上界 $|\lambda_{\mathbf{d}}| \ll (\ln R)^k$。
   \item \emph{主项渐近与分布水平匹配}：分别计算 $S_1 \coloneqq \sum_{n \equiv v_0 \pmod W} w_n$ 与 $S_2^{(i)} \coloneqq \sum_{n \equiv v_0 \pmod W} \mathbf{1}_{\mathcal{P}}(n + h_i) w_n$。展开平方后，涉及的最小公倍数模长均不超过 $W R^2 \approx N^{\theta - 2\varepsilon}$。在 $S_1$ 中仅需初等整除计数，直接将对角和转为 $k$ 重 Riemann 积分得
   \[
     S_1 = \bigl(1 + o(1)\bigr) \frac{\varphi(W)^k}{W^{k + 1}} N (\ln R)^k\, I_k(F).

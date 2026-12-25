@@ -1,7 +1,7 @@
 # 第 4 章 模型论基础：紧致性、量词消去与范畴性
 
 > [!TIP] 用一阶公式刻画代数结构的可定义子集
-> 模型论研究一阶理论与其模型类之间的双向字典：一方面，通过 Tarski–Vaught 判准、初等链与 Ehrenfeucht–Fra\"issé 往返博弈刻画结构的初等等价与表达极限；另一方面，借助量词消去（QE）将 $\mathrm{DLO}$、$\mathrm{ACF}_p$、$\mathrm{RCF}$ 与 Presburger 算术中的高阶投影集化归为无量词代数/序条件（衔接卷四第 7–8 章）；最后，通过省略类型定理与 Ryll–Nardzewski 定理精准刻画可数范畴性理论。
+> 模型论研究一阶理论与其模型类之间的双向字典：一方面，通过 Tarski–Vaught 判准、初等链与 Ehrenfeucht–Fraïssé 往返博弈刻画结构的初等等价与表达极限；另一方面，借助量词消去（QE）将 $\mathrm{DLO}$、$\mathrm{ACF}_p$、$\mathrm{RCF}$ 与 Presburger 算术中的高阶投影集化归为无量词代数/序条件（衔接卷四第 7–8 章）；最后，通过省略类型定理与 Ryll–Nardzewski 定理精准刻画可数范畴性理论。
 
 ## 4.1 初等嵌入、Löwenheim–Skolem 与 EF 博弈
 
@@ -21,7 +21,7 @@
 
 ### 4.1.2 EF 往返博弈表达边界、模型完备性与 Lindström 定理
 
-第 1 章定理 1.6 已建立 $r$-轮 Ehrenfeucht–Fra\"issé 博弈 $\mathrm{EF}_r(\mathcal{A},\mathcal{B})$ 与量词深度 $\le r$ 等价 $\equiv_r$ 的充要对应。其典型威力体现在对有限线性序 $L_m=(\{0,\dots,m-1\},<)$ 的精确分类：
+第 1 章定理 1.6 已建立 $r$-轮 Ehrenfeucht–Fraïssé 博弈 $\mathrm{EF}_r(\mathcal{A},\mathcal{B})$ 与量词深度 $\le r$ 等价 $\equiv_r$ 的充要对应。其典型威力体现在对有限线性序 $L_m=(\{0,\dots,m-1\},<)$ 的精确分类：
 
 > [!IMPORTANT] 命题 4.2（有限线性序的 EF 等价阈值）
 > 若两线性序 $L_m, L_n$ 的长度均至少为 $2^r - 1$（$r\ge 1$），则复制者在 $\mathrm{EF}_r(L_m, L_n)$ 中存在必胜策略，从而 $L_m\equiv_r L_n$。
@@ -30,7 +30,7 @@
 
 由此立刻推出：无任何单一一阶句子区分所有偶长与奇长线性序（偶性不可一阶定义）；在无限结构上同样可证 $({\mathbb{N}},<)$ 与 $({\mathbb{N}}+{\mathbb{Z}},<)$ 初等等价（复制者在 ${\mathbb{Z}}$-拷贝与末端留足安全间距即可），而稠密性、无端点性等虽可定义，良序性却不可定义。
 
-称理论 $T$ **模型完备**（model-complete），若任意两个模型 $\mathcal{A},\mathcal{B}\models T$ 间的嵌入 $\mathcal{A}\subseteq\mathcal{B}$ 皆自动为初等嵌入（**Robinson 检验**等价于：每个公式在 $T$ 下等价于存在公式 $\exists\vec{y}\,\psi(\vec{x},\vec{y})$）。若再结合**联合相容性定理**（Robinson：若 $T_1,T_2\supseteq T_0$ 均一致，且 $T_0$ 在 $T_1,T_2$ 的公共语言中完备，则 $T_1\cup T_2$ 一致），模型论即可将抽象逻辑系统推向极值刻画：**Lindström 定理**指出，经典一阶逻辑是在满足**紧致性**与**向下可数 Löwenheim–Skolem 性质**的全部正则抽象逻辑中*表达力最强*的系统——任何真扩张（如二阶逻辑、$\mathcal{L}_{\omega_1,\omega}$ 或添入“有限多”量词 $Q_0$）必然破坏这两条基本性质之一。
+称理论 $T$ **模型完备**（model-complete），若任意两个模型 $\mathcal{A},\mathcal{B}\models T$ 间的嵌入 $\mathcal{A}\subseteq\mathcal{B}$ 皆自动为初等嵌入；由**Robinson 检验**，这等价于每个公式在 $T$ 下等价于某个存在公式 $\exists\vec{y}\,\psi(\vec{x},\vec{y})$。Robinson 的**联合相容性定理**断言：若 $T_1,T_2\supseteq T_0$ 均一致，且 $T_0$ 在 $T_1,T_2$ 的公共语言中完备，则 $T_1\cup T_2$ 一致。借助这些工具，模型论可以将抽象逻辑系统推向极值刻画：**Lindström 定理**指出，经典一阶逻辑是在满足**紧致性**与**向下可数 Löwenheim–Skolem 性质**的全部正则抽象逻辑中*表达力最强*的系统——任何真扩张（如二阶逻辑、$\mathcal{L}_{\omega_1,\omega}$ 或添入“有限多”量词 $Q_0$）必然破坏这两条基本性质之一。
 
 ## 4.2 量词消去（QE）四大经典范例
 
@@ -41,13 +41,13 @@
 > [!IMPORTANT] 引理 4.3（量词消去的子结构延拓判准）
 > 理论 $T$ 具有量词消去，当且仅当对任意两个模型 $\mathcal{M},\mathcal{N}\models T$、它们的任意公共子结构 $\mathcal{A}\subseteq\mathcal{M},\mathcal{N}$、任意无量词公式 $\psi(x,\vec{y})$ 与 $\vec{a}\in A^k$，只要 $\mathcal{M}\models\exists x\,\psi(x,\vec{a})$，便必有 $\mathcal{N}\models\exists x\,\psi(x,\vec{a})$（等价地，存在 $\mathcal{N}$ 的初等扩张 $\mathcal{N}'\succeq\mathcal{N}$ 使 $\mathcal{A}$ 上某见证元可在 $\mathcal{N}'$ 中找到）。
 
-**证明要点.** 必要性显然（因 $\exists x\,\psi(x,\vec{a})$ 等价于仅含参数 $\vec{a}\in A^k$ 的无量词公式，真值由公共子结构 $\mathcal{A}$ 决定）。充分性：固定存在公式 $\theta(\vec{y})=\exists x\,\psi(x,\vec{y})$（$\psi$ 无量词），记其全部无量词推论集合 $\Gamma(\vec{y})\coloneqq\{\chi(\vec{y}) \text{ 无量词} : T\vdash \theta(\vec{y})\to\chi(\vec{y})\}$。只需证 $T\cup\Gamma(\vec{c})\models\theta(\vec{c})$（再由紧致性化为有限合取即得等价无量词公式）。取模型 $\mathcal{N}\models T\cup\Gamma(\vec{c})$，记 $\mathcal{A}$ 为 $\vec{c}$ 在 $\mathcal{N}$ 中生成的子结构；则理论 $T\cup\mathrm{Diag}(\mathcal{A})\cup\{\theta(\vec{c})\}$ 必一致（否则有限条无量词句 $\neg\delta(\vec{c})\in\Gamma(\vec{c})$ 导致矛盾）。取其模型 $\mathcal{M}\models T$，则 $\mathcal{A}$ 同构嵌入 $\mathcal{M}$ 与 $\mathcal{N}$ 且 $\mathcal{M}\models\exists x\,\psi(x,\vec{c})$，由判准即得 $\mathcal{N}\models\exists x\,\psi(x,\vec{c})$。 $\blacksquare$
+**证明要点.** 必要性：$\exists x\,\psi(x,\vec{a})$ 等价于仅含参数 $\vec{a}\in A^k$ 的无量词公式，其真值由公共子结构 $\mathcal{A}$ 决定。充分性：固定存在公式 $\theta(\vec{y})=\exists x\,\psi(x,\vec{y})$（$\psi$ 无量词），记其全部无量词推论集合 $\Gamma(\vec{y})\coloneqq\{\chi(\vec{y}) \text{ 无量词} : T\vdash \theta(\vec{y})\to\chi(\vec{y})\}$。只需证 $T\cup\Gamma(\vec{c})\models\theta(\vec{c})$，随后由紧致性取有限合取，即得等价的无量词公式。取模型 $\mathcal{N}\models T\cup\Gamma(\vec{c})$，记 $\mathcal{A}$ 为 $\vec{c}$ 在 $\mathcal{N}$ 中生成的子结构；则理论 $T\cup\mathrm{Diag}(\mathcal{A})\cup\{\theta(\vec{c})\}$ 必一致：否则 $\mathrm{Diag}(\mathcal{A})$ 中有限条句子的合取 $\delta(\vec{c})$ 满足 $T\vdash\theta(\vec{y})\to\neg\delta(\vec{y})$，即 $\neg\delta\in\Gamma$，与 $\mathcal{N}\models\Gamma(\vec{c})$ 矛盾。取其模型 $\mathcal{M}\models T$，则 $\mathcal{A}$ 同构嵌入 $\mathcal{M}$ 与 $\mathcal{N}$ 且 $\mathcal{M}\models\exists x\,\psi(x,\vec{c})$，由判准即得 $\mathcal{N}\models\exists x\,\psi(x,\vec{c})$。 $\blacksquare$
 
 ### 4.2.2 四大核心理论：$\mathrm{DLO}$、$\mathrm{ACF}_p$、$\mathrm{RCF}$ 与 Presburger 算术
 
 > [!IMPORTANT] 定理 4.4（四大经典理论的量词消去）
 > 1. **无端点稠密线性序 $\mathrm{DLO}$**（语言 $\{<\}$）：任意有限子结构 $\mathcal{A}$ 的一个新见证元 $b\in\mathcal{M}$ 要么落在最大元右侧、最小元左侧，要么落在某对相邻元 $(a_i,a_{i+1})$ 之间。因 $\mathcal{N}$ 同样稠密无端点，必可找到同样位置的 $b'\in\mathcal{N}$。由引理 4.3，$\mathrm{DLO}$ 具有有效 QE 且完备（Cantor 往返证唯一可数模型 $({\mathbb{Q}},<)$）。
-> 2. **代数闭域 $\mathrm{ACF}_p$**（特征 $0$ 或素数 $p$，语言 $\{0,1,+,-,\cdot\}$）：给定子环（整环）$\mathcal{A}\subseteq\mathcal{M},\mathcal{N}$，$\exists x\,\psi(x,\vec{a})$ 化为有限个一元多项式等式与不等式的合取：$\bigwedge_i f_i(x)=0 \land \bigwedge_j g_j(x)\neq 0$。若存在等式非零，记其最大公因式 $d(x)\in\operatorname{Frac}(\mathcal{A})[x]$，条件等价于存在 $x$ 使 $d(x)=0$ 且 $\prod g_j(x)\neq 0$；因 $\mathcal{M},\mathcal{N}$ 均为代数闭域，故当且仅当 $d\nmid (\prod g_j)^{\deg d}$（$d$ 的根全是 $\prod g_j$ 的根，等价于 $d$ 整除其 $\deg d$ 次幂），这纯属系数判定，与所在母域无关。若所有 $f_i\equiv 0$，因代数闭域无限，只要每个 $g_j$ 非零多项式，就总能避开有限个根找到 $x\in\mathcal{N}$。由引理 4.3，$\mathrm{ACF}_p$ 具有有效 QE 且完备。
+> 2. **代数闭域 $\mathrm{ACF}_p$**（特征 $0$ 或素数 $p$，语言 $\{0,1,+,-,\cdot\}$）：给定子环（整环）$\mathcal{A}\subseteq\mathcal{M},\mathcal{N}$，$\exists x\,\psi(x,\vec{a})$ 化为有限个一元多项式等式与不等式的合取：$\bigwedge_i f_i(x)=0 \land \bigwedge_j g_j(x)\neq 0$。若存在等式非零，记其最大公因式 $d(x)\in\operatorname{Frac}(\mathcal{A})[x]$，条件等价于存在 $x$ 使 $d(x)=0$ 且 $\prod g_j(x)\neq 0$；因 $\mathcal{M},\mathcal{N}$ 均为代数闭域，$d$ 的根全是 $\prod g_j$ 的根当且仅当 $d\mid(\prod g_j)^{\deg d}$，故该条件等价于 $d\nmid (\prod g_j)^{\deg d}$，这纯属系数判定，与所在母域无关。若所有 $f_i\equiv 0$，因代数闭域无限，只要每个 $g_j$ 非零多项式，就总能避开有限个根找到 $x\in\mathcal{N}$。由引理 4.3，$\mathrm{ACF}_p$ 具有有效 QE 且完备。
 > 3. **实闭域 $\mathrm{RCF}$**（语言 $\{0,1,+,-,\cdot,<\}$，**Tarski–Seidenberg 定理**）：将多项式符号约束（$=0, >0$）按一元多项式实根排序与 Sturm 序列（或代数闭包上根的局部符号判定）消去单个 $\exists x$，得出 $\mathrm{RCF}$ 具有有效 QE 且完备（衔接卷四第 8 章）。几何推论：半代数集在多项式映射下的像仍为半代数集。
 > 4. **Presburger 算术** $\mathrm{Th}({\mathbb{Z}},0,1,+,<,\{m\mid\cdot\}_{m\ge 2})$：在 Cooper 算法中，将目标存在量词 $\exists x$ 中各处 $x$ 的系数缩放至最小公倍数 $L$ 后换元为 $x'$（并附加条件 $L\mid x'$），再把公式化为下界 $a_i < x'$、上界 $x' < b_j$ 与余数条件 $m_k \mid (x' + c_k)$ 的布尔组合；利用所有余数周期 $M=\operatorname{lcm}(m_k)$，存在性等价于检验有限组“极大下界偏移 $a_i + t$”（$1\le t\le M$）及 $-\infty$ 分支极限 $t\in\{1,\dots,M\}$，完全消去量词。
 

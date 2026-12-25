@@ -43,7 +43,7 @@
 
   \textbf{(2) 弱连续性}：设 $p > 3$ 且 $\varphi_m \rightharpoonup \varphi$ 于 $W^{1,p}(\Omega; \R^3)$，则 $\|\nabla\varphi_m\|_{L^p} \le M$。由 $|\operatorname{cof} F| \le C|F|^2$、$|\det F| \le C|F|^3$ 及 H\"older 不等式，知 $\{\operatorname{cof}\nabla\varphi_m\}$ 在自反空间 $L^{p/2}(\Omega; \R^{3\times 3})$ 中有界，$\{\det\nabla\varphi_m\}$ 在自反空间 $L^{p/3}(\Omega)$ 中有界（$p/2 > \frac{3}{2} > 1,\, p/3 > 1$），故只需证二者在 $\mathcal{D}'(\Omega)$ 中分别收敛至 $\operatorname{cof}\nabla\varphi$ 与 $\det\nabla\varphi$。
 
-  因 $p > 3$，由 Morrey--Rellich 紧嵌入（卷三第~15 章）知 $\varphi_m \to \varphi$ 一致收敛（从而强收敛于任意 $L^r(\Omega)$）。经光滑逼近验证 (1) 的分部积分在 $W^{1,p}$ 上成立，对任意 $\eta \in C_c^\infty(\Omega)$ 有
+  因 $p > 3$，由 Morrey--Rellich 紧嵌入（卷三第~15 章）知 $\varphi_m \to \varphi$ 在 $\Omega$ 的任意紧子集上一致收敛。经光滑逼近验证 (1) 的分部积分在 $W^{1,p}$ 上成立，对任意 $\eta \in C_c^\infty(\Omega)$ 有
   \[
     \int_\Omega (\operatorname{cof}\nabla\varphi_m)_{i\alpha}\,\eta\,\dd X
     = -\frac{1}{2}\int_\Omega \varepsilon_{ijk}\varepsilon_{\alpha\beta\gamma}\,\varphi_{m,j}\,(\partial_\gamma\varphi_{m,k})\,\partial_\beta\eta\,\dd X.

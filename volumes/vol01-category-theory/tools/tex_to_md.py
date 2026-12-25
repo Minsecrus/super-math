@@ -25,6 +25,7 @@ SHARED_TOOLS = ROOT.parent.parent / "shared" / "tools"
 if str(SHARED_TOOLS) not in sys.path:
     sys.path.insert(0, str(SHARED_TOOLS))
 from render_tikz_svgs import markdown_svg_link, render_diagrams_to_svg, replace_tikz_blocks
+from tex_accents import convert_accents
 
 CHAPTER_SPECS = [
     ("00_preface.tex", "00-preface.md", None, "前言"),
@@ -728,6 +729,7 @@ def convert_inline_text(text: str, labels: Dict[str, str]) -> str:
     # 保护 \$ 转义美元符号
     s = s.replace(r"\$", "@@DOLLAR@@")
     s = re.sub(r"\$([^$\n]+?)\$", protect_inline, s)
+    s = convert_accents(s)
 
     # 行内命令替换
     s = re.sub(r"\\label\{[^{}]+\}", "", s)

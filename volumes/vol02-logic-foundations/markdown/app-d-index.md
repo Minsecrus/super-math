@@ -28,7 +28,7 @@
 ## E
 
 - **Eckmann–Hilton argument** — Eckmann–Hilton 交换定理
-- **Ehrenfeucht–Fra\"issé game** — Ehrenfeucht–Fra\"issé 往返博弈
+- **Ehrenfeucht–Fraïssé game** — Ehrenfeucht–Fraïssé 往返博弈
 
 ## F
 
@@ -116,7 +116,7 @@
 ## U
 
 - **UIP / K-axiom independence (groupoid model)** — UIP 与 K-公理独立性
-- **Ultraproduct and Ł{}o\'s's theorem** — 超积与 Ł{}o\'s 定理
+- **Ultraproduct and Ł{}oś's theorem** — 超积与 Ł{}oś 定理
 - **Univalence axiom (UA)** — 单值公理（UA）
 
 ## W

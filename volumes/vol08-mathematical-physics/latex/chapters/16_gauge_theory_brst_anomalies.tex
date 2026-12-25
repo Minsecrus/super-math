@@ -31,7 +31,7 @@ Minkowski 纯 Yang--Mills 作用量写作
 由 $\{G^a(x), G^b(y)\}_{\mathrm{PB}} = f^{abc} G^c(x)\delta^{(3)}(x-y)$，$G[\alpha] \coloneqq \int_{\R^3}\alpha^a G^a\,\dd^3 x$ 生成空间规范变换；正则量子化中物理态满足 $\widehat{G}^a(x)\ket{\Psi_{\mathrm{phys}}} = 0$，即波泛函 $\Psi[A]$ 在零伦（小）规范变换下不变。路径积分中沿规范群 $\mathcal{G} = \mathrm{Map}(M,G)$ 轨道的冗余积分引发全局拓扑阻碍。
 
 \begin{theorem}[轨道空间拓扑与 Gribov--Singer 阻碍]\label{thm:ch16-gribov}\idxtarget{idx:ch16-gribov-ambiguity}
-设 $G$ 为紧单非阿贝尔李群，考虑四维球面 $S^4$ 上平凡主 $G$-丛的联络空间 $\cA$ 及带基点规范群 $\mathcal{G}_* \coloneqq \{U\in\mathcal{G} : U(x_0) = \mathbf{1}\}$。则：(1) $\mathcal{G}_*$ 自由作用在 $\cA$ 上，投影 $\pi:\cA\to\cA/\mathcal{G}_*$ 为无限维主 $\mathcal{G}_*$-丛；(2) $\pi_k(\cA/\mathcal{G}_*) \cong \pi_{k-1}(\mathcal{G}_*) \cong \pi_{k+3}(G)$（$k\ge 1$），主丛 $\pi$ 不存在任何全局连续截面 $\sigma:\cA/\mathcal{G}_*\to\cA$；(3) 在 Landau 规范 $\partial^\mu A_\mu = 0$ 下，Faddeev--Popov 算子 $M_{\mathrm{FP}}(A) \coloneqq -\partial^\mu D_\mu$ 在\term{Gribov 视界}（Gribov horizon）上出现零特征值，视界外产生彼此规范等价的\term{Gribov 副本}（Gribov copies）。
+设 $G$ 为紧单非阿贝尔李群，考虑四维球面 $S^4$ 上平凡主 $G$-丛的联络空间 $\cA$ 及带基点规范群 $\mathcal{G}_* \coloneqq \{U\in\mathcal{G} : U(x_0) = \mathbf{1}\}$。则：(1) $\mathcal{G}_*$ 自由作用在 $\cA$ 上，投影 $\pi:\cA\to\cA/\mathcal{G}_*$ 为无限维主 $\mathcal{G}_*$-丛；(2) $\pi_k(\cA/\mathcal{G}_*) \cong \pi_{k-1}(\mathcal{G}_*) \cong \pi_{k+3}(G)$（$k\ge 1$），主丛 $\pi$ 不存在任何全局连续截面 $\sigma:\cA/\mathcal{G}_*\to\cA$；(3) 在 Landau 规范 $\partial^\mu A_\mu = 0$ 下，Faddeev--Popov 算子 $M_{\mathrm{FP}}(A) \coloneqq -\partial^\mu D_\mu$ 在\term{Gribov 视界}（Gribov horizon）上出现零特征值，视界两侧存在彼此规范等价的\term{Gribov 副本}（Gribov copies）。
 \end{theorem}
 
 \begin{proof}
@@ -66,7 +66,7 @@ Minkowski 纯 Yang--Mills 作用量写作
 \end{proposition}
 
 \begin{proof}
-在路径积分中作无穷小 BRST 换元 $\Phi\mapsto\Phi+\varepsilon\,s\Phi$（$\varepsilon$ 为常奇参数）。下节定理~\ref{thm:ch16-brst} 证明 $s S_{\mathrm{eff}}=0$、$s^2=0$，且由 $f^{aab}=0$ 测度 Berezin 雅可比恒为 $1$，故仅线性源贡献变分 $\int\bigl(J^{\mu,a}\frac{\delta Z}{\delta K^{\mu,a}} - \bar\eta^a\frac{\delta Z}{\delta L^a} + \eta^a\frac{\delta Z}{\delta j_B^a}\bigr)\dd^4 x = 0$。代入 $W=-i\ln Z$ 与 Legendre 关系 $J^{\mu,a}=-\frac{\delta\Gamma}{\delta A_\mu^a}$、$\bar\eta^a=\frac{\delta\Gamma}{\delta c^a}$、$\eta^a=-\frac{\delta\Gamma}{\delta\bar c^a}$、$B^a=\frac{\delta W}{\delta j_B^a}$ 及 $\frac{\delta W}{\delta K}=\frac{\delta\Gamma}{\delta K}$、$\frac{\delta W}{\delta L}=\frac{\delta\Gamma}{\delta L}$ 即证 \eqref{eq:ch16-st}。令 $\widetilde{\Gamma} \coloneqq \Gamma - \frac{1}{g^2}\int(B^a\partial^\mu A_\mu^a + \frac{\xi}{2}(B^a)^2)\,\dd^4 x$，由鬼场运动方程 $\frac{\delta\widetilde{\Gamma}}{\delta\bar c^a} = -\partial^\mu\frac{\delta\widetilde{\Gamma}}{\delta K^{\mu,a}}$ 代入 \eqref{eq:ch16-st} 并对 $c^b(y),A_\nu^c(z)$ 求二阶泛函导数，在动量空间得 $\widetilde{\Gamma}_{AA}^{\mu\nu,ac}(q)\,\Gamma_{cK,\mu}^{cb}(q) = 0$；由 Lorentz 协变性 $\Gamma_{cK}^{\mu,ab}(q) = i q^\mu\delta^{ab} G(q^2)$（$G\neq 0$），立得 $q^\mu\Pi_{\mu\nu}^{ab}(q)=0$。
+在路径积分中作无穷小 BRST 换元 $\Phi\mapsto\Phi+\varepsilon\,s\Phi$（$\varepsilon$ 为常奇参数）。下节定理~\ref{thm:ch16-brst} 证明 $s S_{\mathrm{eff}}=0$、$s^2=0$，且由 $f^{aab}=0$ 测度 Berezin 雅可比恒为 $1$，故仅线性源贡献变分 $\int\bigl(J^{\mu,a}\frac{\delta Z}{\delta K^{\mu,a}} - \bar\eta^a\frac{\delta Z}{\delta L^a} + \eta^a\frac{\delta Z}{\delta j_B^a}\bigr)\dd^4 x = 0$。代入 $W=-i\ln Z$ 与 Legendre 关系 $J^{\mu,a}=-\frac{\delta\Gamma}{\delta A_\mu^a}$、$\bar\eta^a=\frac{\delta\Gamma}{\delta c^a}$、$\eta^a=-\frac{\delta\Gamma}{\delta\bar c^a}$、$B^a=\frac{\delta W}{\delta j_B^a}$ 及 $\frac{\delta W}{\delta K}=\frac{\delta\Gamma}{\delta K}$、$\frac{\delta W}{\delta L}=\frac{\delta\Gamma}{\delta L}$ 即证 \eqref{eq:ch16-st}。令 $\widetilde{\Gamma} \coloneqq \Gamma - \frac{1}{g^2}\int(B^a\partial^\mu A_\mu^a + \frac{\xi}{2}(B^a)^2)\,\dd^4 x$，由鬼场运动方程 $\frac{\delta\widetilde{\Gamma}}{\delta\bar c^a} = -\frac{1}{g^2}\partial^\mu\frac{\delta\widetilde{\Gamma}}{\delta K^{\mu,a}}$ 代入 \eqref{eq:ch16-st} 并对 $c^b(y),A_\nu^c(z)$ 求二阶泛函导数，在动量空间得 $\widetilde{\Gamma}_{AA}^{\mu\nu,ac}(q)\,\Gamma_{cK,\mu}^{cb}(q) = 0$；由 Lorentz 协变性 $\Gamma_{cK}^{\mu,ab}(q) = i q^\mu\delta^{ab} G(q^2)$（$G\neq 0$），立得 $q^\mu\Pi_{\mu\nu}^{ab}(q)=0$。
 \end{proof}
 
 % ----------------------------------------------------------------------------
@@ -138,23 +138,24 @@ Faddeev--Popov 作用量虽打破局域规范对称，却保有精确全局费�
 (1) 反括号的分次 Gerstenhaber 性质与 $\Delta^2 = 0$（每项含相反奇偶导数对）直接源于左右泛函微商交换符号；两次应用分次 Leibniz 律即得 $\Delta(FG)$ 偏差公式。(2) 由 $|S_{\mathrm{BV}}|=0$ 与分次 Jacobi 恒等式，$2(S_{\mathrm{BV}},(S_{\mathrm{BV}},H)) = ((S_{\mathrm{BV}},S_{\mathrm{BV}}),H) = 0$。按反场阶展开得 $s_{\mathrm{BV}} = \delta_{\mathrm{KT}} + \gamma_{\mathrm{CE}} + \cdots$，其中 $\delta_{\mathrm{KT}}\Phi_I^* = \frac{\delta S_0}{\delta\Phi^I}$。(3) 展开 $\Delta(e^{iW/\hbar}) = e^{iW/\hbar}(\frac{i}{\hbar}\Delta W - \frac{1}{2\hbar^2}(W,W))$ 见两式等价；当 $\Psi\mapsto\Psi+\delta\Psi$ 时，在 $\mathcal{L}_\Psi$ 上对 $\Phi^I$ 分部积分得 $\delta Z_{\mathcal{L}_\Psi} = -\int_{\mathcal{L}_\Psi}\mathcal{D}\Phi\,\delta\Psi\cdot(\Delta e^{iW_{\mathrm{BV}}/\hbar})|_{\mathcal{L}_\Psi} = 0$。
 \end{proof}
 
-BV 双复形将临界集 Koszul--Tate 消解与轨道 Chevalley--Eilenberg 微分织合如下：
+BV 双复形将临界集 Koszul--Tate 消解与轨道 Chevalley--Eilenberg 微分织合如下，其中 $\pi$ 为壳上限制：
 \[
-\begin{tikzcd}[column sep=1.7em, row sep=1.3em]
-  \mathcal{O}(\cA)\otimes\Lambda^1\fh^* \ar[r, "\gamma_{\mathrm{CE}}"]
-  & \mathcal{O}(\cA)\otimes\Lambda^2\fh^* \\
-  \mathcal{O}(\cA)\otimes\Sym^1(T^*\cA[-1]) \ar[r, "\delta_{\mathrm{KT}}"] \ar[u, "\gamma_{\mathrm{CE}}"]
-  & \mathcal{O}(\cA) \ar[u, "\gamma_{\mathrm{CE}}"'] \ar[r, "\text{壳上限制}"]
-  & \mathcal{O}(\mathrm{Crit}(S_0))^{\mathcal{G}}
+\begin{tikzcd}[column sep=2.3em, row sep=1.6em]
+  \mathcal{O}(\cA)\otimes T\cA[1]\otimes\Lambda^1\fh^* \ar[r, "\delta_{\mathrm{KT}}"]
+  & \mathcal{O}(\cA)\otimes\Lambda^1\fh^* \ar[r, "\pi"]
+  & \mathcal{O}(\mathrm{Crit}(S_0))\otimes\Lambda^1\fh^* \\
+  \mathcal{O}(\cA)\otimes T\cA[1] \ar[r, "\delta_{\mathrm{KT}}"] \ar[u, "\gamma_{\mathrm{CE}}"]
+  & \mathcal{O}(\cA) \ar[u, "\gamma_{\mathrm{CE}}"'] \ar[r, "\pi"]
+  & \mathcal{O}(\mathrm{Crit}(S_0)) \ar[u, "\gamma_{\mathrm{CE}}"']
 \end{tikzcd}
 \]
 
 \begin{example}[Yang--Mills 理论的显式 BV 作用量与规范固定]\label{ex:ch16-eg1}
 取 $\Phi = (A_\mu^a, c^a, \bar c^a, B^a)$ 与反场 $\Phi^* = (A^{*\mu,a}, c^{*a}, \bar c^{*a}, B^{*a})$，构建
 \[
-  S_{\mathrm{BV}} = S_{\mathrm{YM}}[A] + \int_{\R^{1,3}}\left(A^{*\mu,a}(D_\mu c)^a - \frac{1}{2} c^{*a} f^{abc} c^b c^c + \bar c^{*a} B^a\right)\dd^4 x.
+  S_{\mathrm{BV}} = S_{\mathrm{YM}}[A] + \int_{\R^{1,3}}\left((D_\mu c)^a A^{*\mu,a} - \frac{1}{2} f^{abc} c^b c^c\,c^{*a} + B^a\bar c^{*a}\right)\dd^4 x.
 \]
-计算 $(S_{\mathrm{BV}}, S_{\mathrm{BV}})$ 得三类项：$2\int\frac{\delta S_{\mathrm{YM}}}{\delta A_\mu^a}(D_\mu c)^a\,\dd^4 x = 0$（Noether 恒等式 $D_\mu D_\nu F^{\nu\mu}=0$），以及 $2\int A^{*\mu,a} s^2 A_\mu^a\,\dd^4 x = 0$、$2\int c^{*a} s^2 c^a\,\dd^4 x = 0$，故 CME 严格成立且 $\Delta S_{\mathrm{BV}} = 0$。取 $\Psi = \frac{1}{g^2}\int\bar c^a(\partial^\mu A_\mu^a + \frac{\xi}{2}B^a)\,\dd^4 x$，限制到 $A^{*\mu,a}=-\frac{1}{g^2}\partial^\mu\bar c^a$、$\bar c^{*a}=\frac{1}{g^2}(\partial^\mu A_\mu^a + \frac{\xi}{2}B^a)$、$c^*=B^*=0$，分部积分即重构 \eqref{eq:ch16-seff}。
+计算 $(S_{\mathrm{BV}}, S_{\mathrm{BV}})$ 得三类项：$-2\int\frac{\delta S_{\mathrm{YM}}}{\delta A_\mu^a}(D_\mu c)^a\,\dd^4 x = 0$（Noether 恒等式 $D_\mu D_\nu F^{\nu\mu}=0$），以及 $-2\int A^{*\mu,a} s^2 A_\mu^a\,\dd^4 x = 0$、$-2\int c^{*a} s^2 c^a\,\dd^4 x = 0$，故 CME 严格成立且 $\Delta S_{\mathrm{BV}} = 0$。取 $\Psi = \frac{1}{g^2}\int\bar c^a(\partial^\mu A_\mu^a + \frac{\xi}{2}B^a)\,\dd^4 x$，限制到 $A^{*\mu,a}=-\frac{1}{g^2}\partial^\mu\bar c^a$、$\bar c^{*a}=\frac{1}{g^2}(\partial^\mu A_\mu^a + \frac{\xi}{2}B^a)$、$c^*=B^*=0$，分部积分即重构 \eqref{eq:ch16-seff}。
 \end{example}
 
 % ----------------------------------------------------------------------------
@@ -182,7 +183,7 @@ BV 双复形将临界集 Koszul--Tate 消解与轨道 Chevalley--Eilenberg 微�
     F_{\mu\nu}(x) = -\frac{4\rho^2}{\bigl((x-x_0)^2 + \rho^2\bigr)^2}\,\eta^a_{\mu\nu}\,T^a,
   \end{equation}
   位置 $x_0\in\R^4$、尺度 $\rho>0$ 与 $3$ 个 $\SU(2)/\Z_2$ 取向构成 $8$ 维模空间（一般 $\SU(N)$ $k$-瞬子模空间维数为 $4kN$）。
-  \item \textbf{ADHM 线性代数构造}：取 $\sigma_\mu \coloneqq (-i\vec\sigma, \mathbf{1}_2)$、$\bar\sigma_\mu \coloneqq (+i\vec\sigma,\mathbf{1}_2)$ 与 $x_{\mathrm{q}} \coloneqq x_\mu\sigma_\mu$。给定常数矩阵 $a,b\in\C^{(N+2k)\times 2k}$ 使 $\Delta(x) \coloneqq a + b(x_{\mathrm{q}}\otimes\mathbf{1}_k)$ 满足\term{ADHM 方程} $\Delta^\dagger(x)\Delta(x) = \mathbf{1}_2\otimes f(x)^{-1}$（$f(x)^{-1}$ 为实对称可逆 $k\times k$ 矩阵），并取零空间正交归一标架 $U(x)\in\C^{(N+2k)\times N}$（$\Delta^\dagger U=0$、$U^\dagger U=\mathbf{1}_N$），则联络 $A_\mu \coloneqq i U^\dagger\partial_\mu U$ 为自对偶 $k$-瞬子，且每个有限作用量瞬子皆由此唯一重构（模 $\mathrm{U}(k)$ 等价）。
+  \item \textbf{ADHM 线性代数构造}：取 $\sigma_\mu \coloneqq (+i\vec\sigma, \mathbf{1}_2)$、$\bar\sigma_\mu \coloneqq (-i\vec\sigma,\mathbf{1}_2)$ 与 $x_{\mathrm{q}} \coloneqq x_\mu\sigma_\mu$。给定常数矩阵 $a,b\in\C^{(N+2k)\times 2k}$ 使 $\Delta(x) \coloneqq a + b(x_{\mathrm{q}}\otimes\mathbf{1}_k)$ 满足\term{ADHM 方程} $\Delta^\dagger(x)\Delta(x) = \mathbf{1}_2\otimes f(x)^{-1}$（$f(x)^{-1}$ 为正定厄米 $k\times k$ 矩阵），并取零空间正交归一标架 $U(x)\in\C^{(N+2k)\times N}$（$\Delta^\dagger U=0$、$U^\dagger U=\mathbf{1}_N$），则联络 $A_\mu \coloneqq i U^\dagger\partial_\mu U$ 为自对偶 $k$-瞬子，且每个有限作用量瞬子皆由此唯一重构（模 $\mathrm{U}(k)$ 等价）。
 \end{enumerate}
 \end{theorem}
 
@@ -204,7 +205,7 @@ BV 双复形将临界集 Koszul--Tate 消解与轨道 Chevalley--Eilenberg 微�
 因 $\sigma_{\mu\nu}\coloneqq\frac{1}{2}(\sigma_\mu\bar\sigma_\nu-\sigma_\nu\bar\sigma_\mu)=i\eta^a_{\mu\nu}\sigma^a$ 自对偶，故 $F_{\mu\nu}=\widetilde{F}_{\mu\nu}$。
 \end{proof}
 
-在时间规范 $A_0=0$ 下，经典零能真空 $A_i = i U\partial_i U^{-1}$ 依空间 Chern--Simons 缠绕数 $n = W[A] \coloneqq \frac{1}{8\pi^2}\int_{\R^3}\omega_{\mathrm{CS}}(A)\in\Z$ 标记为 $\{\ket{n}\}_{n\in\Z}$，大规范变换算符 $T_1\ket{n}=\ket{n+1}$ 与哈密顿量对易。欧氏 $k$-瞬子即连接 $\ket{n_-}$ 与 $\ket{n_-+k}$ 的隧穿轨道（振幅 $\propto e^{-8\pi^2|k|/g^2}$）。由 Bloch 定理，量子真真空构成超选择\term{$\theta$-真空}（$\theta$-vacuum）$\ket{\theta} \coloneqq \sum_{n\in\Z} e^{i n\theta}\ket{n}$（$T_1\ket{\theta}=e^{-i\theta}\ket{\theta}$，$\theta\in\R/2\pi\Z$），在欧氏路径积分中表现为拓扑\term{$\theta$-项} $S_E = S_{\mathrm{YM}} - i\theta k = S_{\mathrm{YM}} - \frac{i\theta}{16\pi^2}\int\tr(F\widetilde{F})\,\dd^4 x$，当 $\theta\notin\{0,\pi\}$ 时破缺 $CP$ 对称性。降维至静态孤子，类似配方给出涡旋与磁单极子。
+在时间规范 $A_0=0$ 下，经典零能真空 $A_i = i U\partial_i U^{-1}$ 依空间 Chern--Simons 缠绕数 $n = W[A] \coloneqq \frac{1}{8\pi^2}\int_{\R^3}\omega_{\mathrm{CS}}(A)\in\Z$ 标记为 $\{\ket{n}\}_{n\in\Z}$，大规范变换算符 $T_1\ket{n}=\ket{n+1}$ 与哈密顿量对易。欧氏 $k$-瞬子即连接 $\ket{n_-}$ 与 $\ket{n_- - k}$ 的隧穿轨道（振幅 $\propto e^{-8\pi^2|k|/g^2}$）。由 Bloch 定理，量子真真空构成超选择\term{$\theta$-真空}（$\theta$-vacuum）$\ket{\theta} \coloneqq \sum_{n\in\Z} e^{i n\theta}\ket{n}$（$T_1\ket{\theta}=e^{-i\theta}\ket{\theta}$，$\theta\in\R/2\pi\Z$），在欧氏路径积分中表现为拓扑\term{$\theta$-项} $S_E = S_{\mathrm{YM}} - i\theta k = S_{\mathrm{YM}} - \frac{i\theta}{16\pi^2}\int\tr(F\widetilde{F})\,\dd^4 x$，当 $\theta\notin\{0,\pi\}$ 时破缺 $CP$ 对称性。降维至静态孤子，类似配方给出涡旋与磁单极子。
 
 \begin{proposition}[ANO 涡旋、't Hooft--Polyakov 磁单极子与电磁对偶]\label{prop:ch16-vortex-monopole}\idxtarget{idx:ch16-thooft-polyakov-monopole}
 \begin{enumerate}
@@ -328,7 +329,7 @@ BV 双复形将临界集 Koszul--Tate 消解与轨道 Chevalley--Eilenberg 微�
   S_W[U] \coloneqq \beta\sum_P\left(1 - \frac{1}{N}\operatorname{Re}\tr U_P\right),
   \qquad \beta \coloneqq \frac{2N}{g_0^2}
 \end{equation}
-（对 $\SU(N)$；对 $\mathrm{U}(1)$ 取 $\beta=1/g_0^2$，$S_W = \beta\sum_P(1-\cos\theta_P)$）。欧氏配分函数由紧群归一双不变 Haar 测度 $\dd\mu_H$ 定义：$Z_\Lambda(\beta) \coloneqq \int_{G^{|E(\Lambda)|}}\bigl(\prod_\ell\dd\mu_H(U_\ell)\bigr)e^{-S_W[U]}$。取 $U_\mu(x)=\exp(i a A_\mu(x))$，Baker--Campbell--Hausdorff 展开得 $U_P=\exp(i a^2 F_{\mu\nu}+O(a^3))$，$a\to 0$ 经典极限精确还原四维欧氏 Yang--Mills 作用量。
+（对 $\SU(N)$；对 $\mathrm{U}(1)$ 取 $\beta=1/g_0^2$，$S_W = \beta\sum_P(1-\cos\theta_P)$）。欧氏配分函数由紧群归一双不变 Haar 测度 $\dd\mu_H$ 定义：$Z_\Lambda(\beta) \coloneqq \int_{G^{|E(\Lambda)|}}\bigl(\prod_\ell\dd\mu_H(U_\ell)\bigr)e^{-S_W[U]}$。取 $U_\mu(x)=\exp(-i a A_\mu(x))$，Baker--Campbell--Hausdorff 展开得 $U_P=\exp(-i a^2 F_{\mu\nu}+O(a^3))$，$a\to 0$ 经典极限精确还原四维欧氏 Yang--Mills 作用量。
 \end{definition}
 
 \begin{theorem}[Elitzur 定理]\label{thm:ch16-elitzur}\idxtarget{idx:ch16-elitzur-theorem}
@@ -356,7 +357,7 @@ BV 双复形将临界集 Koszul--Tate 消解与轨道 Chevalley--Eilenberg 微�
     \chi(I,J) \coloneqq -\ln\frac{\langle W(I,J)\rangle\langle W(I-1,J-1)\rangle}{\langle W(I,J-1)\rangle\langle W(I-1,J)\rangle},
   \end{equation}
   其在面积律相恒趋于弦张力 $\sigma a^2$，在周长律相趋于 $0$。
-  \item \textbf{Osterwalder--Seiler 反射正性}：记过连线中点超平面 $\Pi=\{x_0=\frac{1}{2}\}$ 的时间反射为 $\theta(x_0,\mathbf{x})=(1-x_0,\mathbf{x})$ 及反线性作用 $\Theta F[U]\coloneqq\overline{F[\theta U]}$（$(\theta U)_\ell=U_{\theta\ell}^\dagger$）。则对一切支于 $\{x_0\ge 1\}$ 的规范不变泛函 $F$，Wilson 测度满足 $\langle(\Theta F) F\rangle \ge 0$，从而构造物理 Hilbert 空间 $\cH_{\mathrm{lat}}$ 与正自伴转移矩阵 $T = e^{-a H_{\mathrm{lat}}} \ge 0$。
+  \item \textbf{Osterwalder--Seiler 反射正性}：记过连线中点超平面 $\Pi=\{x_0=\frac{1}{2}\}$ 的时间反射为 $\theta(x_0,\mathbf{x})=(1-x_0,\mathbf{x})$ 及反线性作用 $\Theta F[U]\coloneqq\overline{F[\theta U]}$（$(\theta U)_\ell=U_{\theta\ell}$，$\theta\ell$ 以两端点的像定向）。则对一切支于 $\{x_0\ge 1\}$ 的规范不变泛函 $F$，Wilson 测度满足 $\langle(\Theta F) F\rangle \ge 0$，从而构造物理 Hilbert 空间 $\cH_{\mathrm{lat}}$ 与正自伴转移矩阵 $T = e^{-a H_{\mathrm{lat}}} \ge 0$。
   \item \textbf{四维 Yang--Mills 存在性与质量间隙问题}：对任意紧单非阿贝尔李群 $G$，证明 $\R^4$ 上存在满足 Osterwalder--Schrader 公理（进而重构出 Wightman 相对论量子场论，见第~13 章）且短距吻合渐近自由的非平凡量子 Yang--Mills 理论，其哈密顿量 $H\ge 0$ 存在严格正\term{质量间隙}（mass gap）$\Delta > 0$：$\Spec(H) \subset \{0\}\cup[\Delta,+\infty)$（$0$ 为唯一真空态 $\ket{\Omega}$ 的非简并特征值）。
 \end{enumerate}
 \end{theorem}

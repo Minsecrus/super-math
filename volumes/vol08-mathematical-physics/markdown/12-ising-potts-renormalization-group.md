@@ -158,7 +158,7 @@ $$
   乘以 $\beta^2 = \beta_c^2 + O(|\beta - \beta_c|)$ 并利用 $|\beta - \beta_c| \sim \beta_c |t|$ 即得 (12.9)（完整内能计算与椭圆积分闭式见习题 12.2）。 $\blacksquare$
 
 > **注 12.5（二维 Ising 自发磁化强度与 Yang 公式）**：
-  在低温相 $\beta > \beta_c$ 中，二维方格 Ising 模型的自发磁化强度由 Toeplitz 行列式渐近分析（Szeg\H{o} 强极限定理）精确给出：
+  在低温相 $\beta > \beta_c$ 中，二维方格 Ising 模型的自发磁化强度由 Toeplitz 行列式渐近分析（Szegő 强极限定理）精确给出：
 
 $$
 m_*(\beta) \coloneqq \lim_{h \to 0^+} \langle \sigma_0 \rangle_{\beta, h}
@@ -284,7 +284,7 @@ $$
     \lesssim \frac{a^{-d}\chi_L^4}{(a^{-d}\chi_L)^2} = a^d \chi_L^2 \lesssim a^{d - 4}.
 $$
 
-  当 $d \ge 5$ 时，气泡图 $B(\beta_c) \coloneqq \sum_{x\in{\mathbb{Z}}^d}\langle\sigma_0\sigma_x\rangle^2 = \int_{[-\pi,\pi]^d}\widehat{G}_{\beta_c}(k)^2\frac{\mathrm{d}^d k}{(2\pi)^d} < \infty$ 且 $a^{d-4} \to 0$；结合铁磁 Ising 的 Newman 高斯不等式（四点累积量趋零迫使全部高阶累积量趋零），即得 $d \ge 5$ 标度极限严格高斯。而在边缘维数 $d = 4$ 中，$a^{d-4} = 1$ 不再自动衰减，但截断气泡图 $B_L(\beta_c) \sim \ln L$ 对数发散；Aizenman–Duminil-Copin 借多尺度重整化与随机电流交截几何证明了改进界 $|U_4(\Phi_a(f))| \le C\bigl(B_{a^{-1}}(\beta_a)\bigr)^{-c} \to 0$（与四维两条独立随机游走交截概率按 $(\ln L)^{-1}$ 衰减机理同源），从而将高斯平凡性完整推至 $d = 4$。 $\blacksquare$
+  当 $d \ge 5$ 时，气泡图 $B(\beta_c) \coloneqq \sum_{x\in{\mathbb{Z}}^d}\langle\sigma_0\sigma_x\rangle^2 = \int_{[-\pi,\pi]^d}\widehat{G}_{\beta_c}(k)^2\frac{\mathrm{d}^d k}{(2\pi)^d} < \infty$ 且 $a^{d-4} \to 0$；结合铁磁 Ising 的 Newman 高斯不等式（四点累积量趋零迫使全部高阶累积量趋零），即得 $d \ge 5$ 标度极限严格高斯。而在边缘维数 $d = 4$ 中，$a^{d-4} = 1$ 不再自动衰减；Aizenman–Duminil-Copin 借多尺度分析与随机电流交截几何将树图界改进一个对数因子，在 $a^{-1} \lesssim \xi(\beta_a)$ 时证明了 $|U_4(\Phi_a(f))| \le C(\ln a^{-1})^{-c} \to 0$（与四维两条独立随机游走交截概率按 $(\ln L)^{-1}$ 衰减机理同源），从而将高斯平凡性完整推至 $d = 4$。 $\blacksquare$
 
 ## 12.2 反射正性（Reflection Positivity）与红外界
 
@@ -367,7 +367,7 @@ $$
 >         \ge 1 - \frac{N I_d}{\beta} > 0, \tag{12.21}
 > $$
 >
->       从而 $d \ge 3$ 维 $O(N)$ 模型（含 XY 与 Heisenberg 模型）在低温下发生连续对称性自发破缺。
+>       从而 $d \ge 3$ 维 $O(N)$ 模型在低温下发生对称性自发破缺，$N \ge 2$ 时（如 XY 与 Heisenberg 模型）破缺的是连续对称性。
 
 **证明.** **(1) 高斯支配证明。**任取切边反射面 $\Pi$。对跨越 $\Pi$ 的每条边 $\{x, \vartheta x\}$（$x \in {\mathbb{T}}_+$），展开
 
@@ -427,7 +427,7 @@ $$
 
 #### 例 12.12（三维与二维连续对称模型的红外界对照）
 
-  在三维简单立方格 ${\mathbb{Z}}^3$ 上，Watson 积分的精确值为 $I_3 = \frac{\sqrt{6}}{96\pi^3}\Gamma(\frac{1}{24})\Gamma(\frac{5}{24})\Gamma(\frac{7}{24})\Gamma(\frac{11}{24}) \approx 0.252731$（它恰等于三维简单随机游走返回原点概率 $p_3 \approx 0.340537$ 对应的格林函数值 $\frac{1}{6(1-p_3)}$）。由式 (12.21) 立得显式临界逆温度上界：三维 Ising（$N=1$）满足 $\beta_c \le I_3 \approx 0.2527$（精确值约 $0.22165$），三维 XY（$N=2$）满足 $\beta_c \le 2I_3 \approx 0.5055$（精确值约 $0.4542$），三维 Heisenberg（$N=3$）满足 $\beta_c \le 3I_3 \approx 0.7582$（精确值约 $0.6930$）。与之形成鲜明对照的是二维情形 $d = 2$：$\frac{1}{L^2}\sum_{k\neq 0}\varepsilon(k)^{-1} \sim \frac{1}{2\pi}\ln L \to +\infty$，红外发散使 (12.21) 右端对任意有限 $\beta$ 均趋负无穷，这与第 11 章 Mermin–Wagner 定理（二维连续对称性在一切 $T > 0$ 无自发磁化）完全契合。
+  在三维简单立方格 ${\mathbb{Z}}^3$ 上，Watson 积分的精确值为 $I_3 = \frac{\sqrt{6}}{192\pi^3}\Gamma(\frac{1}{24})\Gamma(\frac{5}{24})\Gamma(\frac{7}{24})\Gamma(\frac{11}{24}) \approx 0.252731$（它恰等于三维简单随机游走返回原点概率 $p_3 \approx 0.340537$ 对应的格林函数值 $\frac{1}{6(1-p_3)}$）。由式 (12.21) 立得显式临界逆温度上界：三维 Ising（$N=1$）满足 $\beta_c \le I_3 \approx 0.2527$（精确值约 $0.22165$），三维 XY（$N=2$）满足 $\beta_c \le 2I_3 \approx 0.5055$（精确值约 $0.4542$），三维 Heisenberg（$N=3$）满足 $\beta_c \le 3I_3 \approx 0.7582$（精确值约 $0.6930$）。与之形成鲜明对照的是二维情形 $d = 2$：$\frac{1}{L^2}\sum_{k\neq 0}\varepsilon(k)^{-1} \sim \frac{1}{2\pi}\ln L \to +\infty$，红外发散使 (12.21) 右端对任意有限 $\beta$ 均趋负无穷，这与第 11 章 Mermin–Wagner 定理（二维连续对称性在一切 $T > 0$ 无自发磁化）完全契合。
 
 ## 12.3 Wilson 重正化群、标度关系与严格 RG 模型
 
@@ -611,7 +611,7 @@ $$
 
   因 $Y$ 与 $-Y$ 同分布，两端相加并比较 $t^k/k!$ 系数，即得 $(L_c H_k^{(c)})(\psi) = 2 c^{-k/2} H_k^{(c)}(\psi)$。 $\blacksquare$
 
-由特征值公式 (12.29) 可一目了然地透视严格 RG 相变机理：偶宇称二次质量算符 $\lambda_2 = 2/c > 1$ 始终相关；四次算符 $\lambda_4 = 2/c^2$ 在 $c > \sqrt{2}$（对应 $d > 4$）时严格小于 $1$（高斯不动点红外稳定），在 $c = \sqrt{2}$（对应 $d = 4$）时严格等于 $1$（边缘无关，二次非线性项产生对数流 $u_n \sim (An)^{-1} \to 0$），而在 $c = \sqrt{2} - \delta$（$d = 4 - \varepsilon$）处跨越临界值 $1$ 发生分岔——Bleher–Sinai 与 Collet–Eckmann 借此在加权 Banach 函数空间中以压缩映射定理严格构造出非高斯 Wilson–Fisher 不动点。在完整非层级欧氏格点 ${\mathbb{Z}}^4$ 上，Gaw\k{e}dzki–Kupiainen 进一步将自由传播子分解为有限程多尺度涨落协方差 $C = \sum_{j=0}^\infty \Gamma_j$，借助大场–小场聚合物团簇展开严格控制耦合与无关算符的余项，完成了弱耦合 $\phi^4_4$ 模型红外渐近自由与高斯平凡性的非微扰块自旋 RG 证明（详参第 14 章构造性场论）。
+由特征值公式 (12.29) 可一目了然地透视严格 RG 相变机理：偶宇称二次质量算符 $\lambda_2 = 2/c > 1$ 始终相关；四次算符 $\lambda_4 = 2/c^2$ 在 $c > \sqrt{2}$（对应 $d > 4$）时严格小于 $1$（高斯不动点红外稳定），在 $c = \sqrt{2}$（对应 $d = 4$）时严格等于 $1$（边缘无关，二次非线性项产生对数流 $u_n \sim (An)^{-1} \to 0$），而在 $c = \sqrt{2} - \delta$（$d = 4 - \varepsilon$）处跨越临界值 $1$ 发生分岔——Bleher–Sinai 与 Collet–Eckmann 借此在加权 Banach 函数空间中以压缩映射定理严格构造出非高斯 Wilson–Fisher 不动点。在完整非层级欧氏格点 ${\mathbb{Z}}^4$ 上，Gawędzki–Kupiainen 进一步将自由传播子分解为有限程多尺度涨落协方差 $C = \sum_{j=0}^\infty \Gamma_j$，借助大场–小场聚合物团簇展开严格控制耦合与无关算符的余项，完成了弱耦合 $\phi^4_4$ 模型红外渐近自由与高斯平凡性的非微扰块自旋 RG 证明（详参第 14 章构造性场论）。
 
 ## 12.4 Potts 模型相变二分与数值实验
 
@@ -660,7 +660,7 @@ $$
 
   结合 Euler 公式 $|V| - 1 - |E|/2 = (|V| - |V^*|)/2$ 即证 (12.32)。
 
-  (2) 严格二分结果（Beffara–Duminil-Copin 确立临界点，Duminil-Copin 等人完备证明 $q \le 4$ 连续与 $q > 4$ 一级二分）的深层代数机理植根于卷八第 3 章的可积顶点模型：经 Temperley–Lieb 代数等价，二维临界 FK 随机簇配分函数可精确映射为对称六顶点模型（各向异性参数 $\Delta = -\frac{\sqrt{q}}{2}$）。当 $1 \le q \le 4$ 时 $|\Delta| \le 1$，转移矩阵处于无能隙临界区，由 Bethe 拟设导出发散关联长度与连续相变（标度极限由第 15 章中心荷 $c \in [0, 1]$ 的二维共形场论描述）；当 $q > 4$ 时 $|\Delta| > 1$，转移矩阵谱出现严格正能隙（由 Bethe 根分布精确控制），直接导致关联长度有限（在 $q \to 4^+$ 时呈本性奇点 $\xi(\beta_c) \sim \exp(\pi^2 / (2\sqrt{q - 4}))$ 发散）与严格正潜热的一级相变。 $\blacksquare$
+  (2) 严格二分结果（Beffara–Duminil-Copin 确立临界点，Duminil-Copin 等人完备证明 $q \le 4$ 连续与 $q > 4$ 一级二分）的深层代数机理植根于卷八第 3 章的可积顶点模型：经 Temperley–Lieb 代数等价，二维临界 FK 随机簇配分函数可精确映射为对称六顶点模型（各向异性参数 $\Delta = -\frac{\sqrt{q}}{2}$）。当 $1 \le q \le 4$ 时 $|\Delta| \le 1$，转移矩阵处于无能隙临界区，由 Bethe 拟设导出发散关联长度与连续相变（标度极限由第 15 章中心荷 $c \in [0, 1]$ 的二维共形场论描述）；当 $q > 4$ 时 $|\Delta| > 1$，转移矩阵谱出现严格正能隙（由 Bethe 根分布精确控制），直接导致关联长度有限（在 $q \to 4^+$ 时呈本性奇点 $\xi(\beta_c) \sim \exp(\pi^2 / \sqrt{q - 4})$ 发散）与严格正潜热的一级相变。 $\blacksquare$
 
 在实际计算与格点近似中，实空间 RG 的最简洁可解范例是 Migdal–Kadanoff 移键近似。它既保留了 Kramers–Wannier 对偶的几何结构，又可直接用初等函数迭代出近似不动点与临界指数。
 

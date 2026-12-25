@@ -3,7 +3,7 @@
 > [!TIP] 量化素数在算术级数中的均匀分布与零点群统计
 > 本章将第 2 章单一 Riemann $\zeta(s)$ 的经典复分析方法推广到整族 Dirichlet $L$-函数 $\{L(s, \chi)\}$，并沿四条主线定量刻画素数在算术级数与短区间中的分布规律：
 >
-> 1. 由原特征、导子与 Gauss 和 $\tau(\chi)$ 导出 P\'olya–Vinogradov 特征和界，经 Poisson 求和证明完备函数 $\Lambda(s,\chi)$ 的解析延拓、函数方程与截断显式公式；
+> 1. 由原特征、导子与 Gauss 和 $\tau(\chi)$ 导出 Pólya–Vinogradov 特征和界，经 Poisson 求和证明完备函数 $\Lambda(s,\chi)$ 的解析延拓、函数方程与截断显式公式；
 > 2. 建立广义无零点区域与 Page 定理，面对可能存在的实异常零点（Landau–Siegel 零点），完整证明 Siegel 定理并剖析其无效性根源，进而得到 Siegel–Walfisz 一致分布定理以及由 Deuring–Heilbronn 零点排斥支撑的有效 Linnik 最小素数定理；
 > 3. 通过大值 Dirichlet 多项式建立 Ingham–Huxley 零点密度界与短区间素数定理，并结合 Vaughan 恒等式与第 12 章算术大筛法完整证明 Bombieri–Vinogradov “平均 GRH”定理（平均分布水平 $\theta = 1/2$）；
 > 4. 转向临界线上的统计与增长律：阐述 Hardy–Littlewood 二次矩、Ingham 四次矩、Keating–Snaith 随机矩阵高阶矩预测、Montgomery 对偶关联与 GUE 零点间隔统计（衔接卷七第 4、11 章），并由 Phragmén–Lindelöf 凸性界跃升至 Weyl 差方法、Burgess 特征和界、次凸性界及其与量子唯一遍历性（QUE，衔接卷八第 8 章）的深层联系。
@@ -31,7 +31,7 @@
 
 原特征的 Gauss 和起到离散乘法–加法 Fourier 变换核的作用：它使乘法周期函数 $\chi(n)$ 可精确展开为加法特征 $e(an/q)$ 的线性组合，并直接导出非平凡特征和的经典抵消估计。
 
-> [!IMPORTANT] 命题 11.2（Gauss 和可分离性、模长与 P\'olya–Vinogradov 不等式）
+> [!IMPORTANT] 命题 11.2（Gauss 和可分离性、模长与 Pólya–Vinogradov 不等式）
 > 设 $\chi \pmod q$（$q > 1$）为原特征。则：
 >
 > 1. **（可分离性与精确模长）** 对一切整数 $n \in {\mathbb{Z}}$ 皆成立
@@ -45,7 +45,7 @@
 > $$
 >
 >   特别地，反演给出 $\chi(n) = \frac{1}{\tau(\bar\chi)}\sum_{a=1}^{q-1}\overline{\chi(a)}\,e(an/q)$。
-> 2. **（P\'olya–Vinogradov 不等式）** 对任意整数 $M \in {\mathbb{Z}}$ 与 $N \ge 1$，有
+> 2. **（Pólya–Vinogradov 不等式）** 对任意整数 $M \in {\mathbb{Z}}$ 与 $N \ge 1$，有
 >
 > $$
 > \left|\sum_{n=M+1}^{M+N} \chi(n)\right| \le 2\sqrt{q}\ln q. \tag{11.3}
@@ -151,7 +151,7 @@ $$
 > $$
 > -\frac{L'(s,\chi)}{L(s,\chi)}
 >     = \frac{1}{2}\ln\frac{q}{\pi} + \frac{1}{2}\frac{\Gamma'}{\Gamma}\!\left(\frac{s+\mathfrak{a}}{2}\right)
->       + B(\chi) - \sum_\rho \left(\frac{1}{s-\rho} + \frac{1}{\rho}\right), \tag{11.10}
+>       - B(\chi) - \sum_\rho \left(\frac{1}{s-\rho} + \frac{1}{\rho}\right), \tag{11.10}
 > $$
 >
 >   且在任意高 $T \ge 2$ 处的零点计数满足 $N(T, \chi) \coloneqq \#\{\rho : |\gamma| \le T\} = \frac{T}{\pi}\ln\frac{qT}{2\pi e} + O(\ln(qT))$，单位区间零点数 $N(T+1,\chi) - N(T,\chi) \ll \ln(q(|T|+2))$。
@@ -159,14 +159,14 @@ $$
 >
 > $$
 > \psi(x, \chi) = -\sum_{\substack{|\gamma| \le T\\ \beta \ge 1/4}} \frac{x^\rho}{\rho}
->       + O\!\left(\frac{x\ln^2(qx)}{T} + x^{1/4}\ln(qx)\right), \tag{11.11}
+>       + O\!\left(\frac{x\ln^2(qx)}{T} + x^{1/4}\ln^2(qx)\right), \tag{11.11}
 > $$
 >
 >   其中隐含常数绝对有效（不依赖 $q, x, T$）。
 
-**证明要点.** (1) 对 $1$ 阶整函数 $\Lambda(s,\chi) = e^{A(\chi)+B(\chi)s}\prod_\rho (1-s/\rho)e^{s/\rho}$ 取对数导数得 (11.10)；由函数方程 $\overline{\Lambda(\bar s,\bar\chi)} = \Lambda(s,\chi)$ 得 $\Lambda'(s,\chi)/\Lambda(s,\chi) = -\Lambda'(1-s,\bar\chi)/\Lambda(1-s,\bar\chi)$，令 $s\mapsto 1-\bar s$ 比较实部并结合零点对称性即得 $\operatorname{Re} B(\chi) = -\sum_\rho \operatorname{Re}\frac{1}{\rho}$。辐角原理沿矩形 $[-1, 2]\times[-T, T]$ 与 Stirling 公式给出 $N(T,\chi)$ 的主项与余项。
+**证明要点.** (1) 对 $1$ 阶整函数 $\Lambda(s,\chi) = e^{A(\chi)+B(\chi)s}\prod_\rho (1-s/\rho)e^{s/\rho}$ 取对数导数得 (11.10)；由函数方程 (11.5) 得 $\Lambda'(s,\chi)/\Lambda(s,\chi) = -\Lambda'(1-s,\bar\chi)/\Lambda(1-s,\bar\chi)$，结合 $\overline{\Lambda(\bar s,\bar\chi)} = \Lambda(s,\chi)$ 比较 $s$ 与 $1-\bar s$ 处实部并利用零点对称性 $\rho\leftrightarrow 1-\bar\rho$ 即得 $\operatorname{Re} B(\chi) = -\sum_\rho \operatorname{Re}\frac{1}{\rho}$。辐角原理沿矩形 $[-1, 2]\times[-T, T]$ 与 Stirling 公式给出 $N(T,\chi)$ 的主项与余项。
 
-(2) 对 $-\frac{L'(s,\chi)}{L(s,\chi)}$ 应用第 2 章的截断 Perron 公式（取横线 $\sigma = 1 + 1/\ln x$ 并将围道左移至 $\operatorname{Re} s = 1/4$ 或 $-1/2$，在水平边 $|\operatorname{Im} s| = T^*$ 微调 $T^* \in [T, T+1]$ 以避开零点，利用 (1) 的零点间距界控制水平边积分），收集 $\beta \ge 1/4$ 处的留数 $-x^\rho/\rho$；而若有极近 $0$ 的对称零点 $\rho = 1 - \beta_1 < 1/4$，其项 $\frac{x^\rho - 1}{\rho}$ 恰与 $s=0$ 处留数中的 $-1/\rho$ 抵消并受 $O(x^{1/4}\ln(qx))$ 吸收。 $\blacksquare$
+(2) 对 $-\frac{L'(s,\chi)}{L(s,\chi)}$ 应用第 2 章的截断 Perron 公式（取横线 $\sigma = 1 + 1/\ln x$ 并将围道左移至 $\operatorname{Re} s = 1/4$ 或 $-1/2$，在水平边 $|\operatorname{Im} s| = T^*$ 微调 $T^* \in [T, T+1]$ 以避开零点，利用 (1) 的零点间距界控制水平边积分），收集 $\beta \ge 1/4$ 处的留数 $-x^\rho/\rho$；而全部 $\beta < 1/4$ 零点（含可能极近 $0$ 的对称零点 $\rho = 1 - \beta_1$，其留数 $-x^\rho/\rho$ 与 $s=0$ 处留数中的 $+1/\rho$ 合并为 $-\frac{x^\rho - 1}{\rho}$）的总贡献受 $O(x^{1/4}\ln^2(qx))$ 吸收。 $\blacksquare$
 
 对等差数列计数函数 $\psi(x; q, a) \coloneqq \sum_{n\le x,\, n\equiv a\pmod q}\Lambda(n)$（$\gcd(a,q)=1$），特征正交性给出分解
 
@@ -174,7 +174,7 @@ $$
 \psi(x; q, a) = \frac{\psi(x, \chi_0)}{\varphi(q)} + \frac{1}{\varphi(q)}\sum_{\substack{\chi\bmod q\\ \chi\neq\chi_0}} \overline{\chi(a)}\,\psi(x, \chi), \tag{11.12}
 $$
 
-且由 (11.1) 知诱导特征与原特征之差至多来自 $p \mid q$ 的素数幂，仅造成误差 $|\psi(x,\chi) - \psi(x,\chi^*)| \le \sum_{p^k\le x,\, p\mid q}\ln p \le \ln q \cdot \ln x$。由此，控制 $\psi(x; q, a) - x/\varphi(q)$ 的一致误差界完全归结为研究整族原特征 $L(s,\chi)$ 在 $\operatorname{Re} s = 1$ 左侧的无零点区域与零点密度。
+且由 (11.1) 知诱导特征与原特征之差至多来自 $p \mid q$ 的素数幂，仅造成误差 $|\psi(x,\chi) - \psi(x,\chi^*)| \le \sum_{p^k\le x,\, p\mid q}\ln p \le \frac{\ln q}{\ln 2}\ln x$。由此，控制 $\psi(x; q, a) - x/\varphi(q)$ 的一致误差界完全归结为研究整族原特征 $L(s,\chi)$ 在 $\operatorname{Re} s = 1$ 左侧的无零点区域与零点密度。
 
 ## 11.2 Landau–Siegel 零点与 Siegel–Walfisz 定理
 
@@ -329,7 +329,7 @@ $$
 （调节 $C(\varepsilon) > 0$ 以同时覆盖 $\chi = \chi_1$ 与有限个小模 $q$）。最后推导实零点下界：若 $L(\beta_1, \chi) = 0$ 且 $\beta_1 \in (1 - 1/\ln q, 1)$，由中值定理存在 $\xi \in (\beta_1, 1)$ 使 $L(1,\chi) = (1-\beta_1)L'(\xi, \chi)$；类似分部求和给出 $|L'(\xi,\chi)| \ll \ln^2 q$，从而 $1 - \beta_1 \gg L(1,\chi)/\ln^2 q \gg_\varepsilon q^{-\varepsilon}$。 $\blacksquare$
 
 > **注 11.8（Siegel 无效性的根源与 Tatuzawa 修正）**：
-审视上述证明中情形 1 与情形 2 的逻辑分支：常数 $C(\varepsilon)$ 显式依赖辅助特征 $\chi_1 \pmod{q_1}$ 与零点 $\beta_1$ 的位置。然而在尚未证明广义 Riemann 猜想（GRH）的前提下，我们既无法判定情形 2 是否发生，更无法在假设情形 2 发生时给出首个反例模 $q_1$ 与 $1/(1-\beta_1)$ 的显式上界。因此 Siegel 定理中的常数 $C(\varepsilon), C'(\varepsilon)$ 属于典型的**无效常数**（ineffective constant）。与之形成鲜明对照的是：**Tatuzawa 定理**证明若允许在整个实原特征族中排除*至多一个*例外模 $q_0$，则对所有其余模 $q$ 均成立显式有效的下界 $L(1,\chi) > 0.655\,\varepsilon\, q^{-\varepsilon}$。
+审视上述证明中情形 1 与情形 2 的逻辑分支：常数 $C(\varepsilon)$ 显式依赖辅助特征 $\chi_1 \pmod{q_1}$ 与零点 $\beta_1$ 的位置。然而在尚未证明广义 Riemann 猜想（GRH）的前提下，我们既无法判定情形 2 是否发生，更无法在假设情形 2 发生时给出首个反例模 $q_1$ 与 $1/(1-\beta_1)$ 的显式上界。因此 Siegel 定理中的常数 $C(\varepsilon), C'(\varepsilon)$ 属于典型的**无效常数**（ineffective constant）。与之形成鲜明对照的是：**Tatuzawa 定理**证明，对任意 $\varepsilon\in(0, 1/2)$，若在 $q \ge \max(e^{1/\varepsilon}, e^{11.2})$ 的实原特征族中排除*至多一个*例外模 $q_0$，则对所有其余模 $q$ 均成立显式有效的下界 $L(1,\chi) > 0.655\,\varepsilon\, q^{-\varepsilon}$。
 
 将 Siegel 定理代入显式公式 (11.11) 与正交分解 (11.12)，立即获得模 $q$ 对数多项式增长范围内的等差数列素数一致分布定理。
 
@@ -360,9 +360,9 @@ $$
 > $$
 > 2. **（Linnik 定理）** 存在绝对有效常数 $L > 0$，使得对一切 $q \ge 2$ 与 $\gcd(a, q) = 1$，算术级数 $\{qk + a : k \ge 0\}$ 中的最小素数满足 $p(q, a) \ll q^L$（目前无条件最优有效指数为 $L = 5$）。
 
-**证明要点.** (1) 构造非负系数 Dirichlet 级数 $F(s) = \zeta(s)L(s,\chi_1)L(s,\chi)L(s,\chi\chi_1)$（或其高阶导数与权核之组合），在点 $s = \sigma_0 + i\gamma$（$\sigma_0 > 1$）与 $s = \beta_1$ 之间利用 Tur\'an 幂和法（或正核卷积）建立联系：因 $L(\beta_1,\chi_1) = 0$，极点 $s = 1$ 的贡献被 $(1-\beta_1)$ 因子大幅抑制，迫使任意其他零点 $\rho = \beta + i\gamma$ 必须远离 $\sigma = 1$，从而将标准无零点宽度放大 $\ln(c_4/\Delta)$ 倍。
+**证明要点.** (1) 构造非负系数 Dirichlet 级数 $F(s) = \zeta(s)L(s,\chi_1)L(s,\chi)L(s,\chi\chi_1)$（或其高阶导数与权核之组合），在点 $s = \sigma_0 + i\gamma$（$\sigma_0 > 1$）与 $s = \beta_1$ 之间利用 Turán 幂和法（或正核卷积）建立联系：因 $L(\beta_1,\chi_1) = 0$，极点 $s = 1$ 的贡献被 $(1-\beta_1)$ 因子大幅抑制，迫使任意其他零点 $\rho = \beta + i\gamma$ 必须远离 $\sigma = 1$，从而将标准无零点宽度放大 $\ln(c_4/\Delta)$ 倍。
 
-(2) Linnik 定理综合三大有效支柱，在尺度 $x = q^L$ 上对光滑加权素数和 $\sum_{n\equiv a\pmod q}\Lambda(n) w(n/x)$ 应用显式公式：(i) *无对数零点密度界* $N(\sigma, T; q) \coloneqq \sum_{\chi\bmod q} N(\sigma, T, \chi) \ll (qT)^{C(1-\sigma)}$（$T \ge 1$，不含 $\ln(qT)$ 因子）；(ii) Page 无零点区域；(iii) Deuring–Heilbronn 排斥 (11.18)。若不存在异常零点 $\beta_1 > 1 - \eta/\ln q$，则由 (i) 与 (ii) 对 $L$ 充分大时全部非平凡零点之和严格小于主项 $x/\varphi(q)$ 的一半；若存在异常零点 $\beta_1$，主项与异常项合并为 $\frac{x}{\varphi(q)}\bigl(1 - \chi_1(a)\frac{x^{\beta_1-1}}{\beta_1}\bigr)$，其下界至少量级 $(1-\beta_1)\ln x \cdot \frac{x}{\varphi(q)}$，而 (iii) 将其余全部零点左推 $\ln\frac{1}{(1-\beta_1)\ln q}$ 倍，使之仍严格小于缩减后的主项。全程无需 Siegel 定理，故指数 $L$ 完全有效。 $\blacksquare$
+(2) Linnik 定理综合三大有效支柱，在尺度 $x = q^L$ 上对光滑加权素数和 $\sum_{n\equiv a\pmod q}\Lambda(n) w(n/x)$ 应用显式公式：(i) *无对数零点密度界* $N(\sigma, T; q) \coloneqq \sum_{\chi\bmod q} N(\sigma, T, \chi) \ll (qT)^{C(1-\sigma)}$（$T \ge 1$，不含 $\ln(qT)$ 因子）；(ii) Page 无零点区域；(iii) Deuring–Heilbronn 排斥 (11.18)。若不存在异常零点 $\beta_1 > 1 - \eta/\ln q$，则由 (i) 与 (ii) 对 $L$ 充分大时全部非平凡零点之和严格小于主项 $x/\varphi(q)$ 的一半；若存在异常零点 $\beta_1$，主项与异常项合并为 $\frac{x}{\varphi(q)}\bigl(1 - \chi_1(a)\frac{x^{\beta_1-1}}{\beta_1}\bigr)$，其下界至少量级 $\min\bigl(1,\, (1-\beta_1)\ln x\bigr)\frac{x}{\varphi(q)}$，而 (iii) 将其余全部零点左推 $\ln\frac{1}{(1-\beta_1)\ln q}$ 倍，使之仍严格小于缩减后的主项。全程无需 Siegel 定理，故指数 $L$ 完全有效。 $\blacksquare$
 
 ## 11.3 零点密度、Vaughan 恒等式与 Bombieri–Vinogradov 定理
 
@@ -383,7 +383,7 @@ $$
 估计 $N(\sigma, T)$ 的核心工具是“柔化子零点探测器”与**大值 Dirichlet 多项式**（large-value Dirichlet polynomial）计数界。
 
 > [!IMPORTANT] 定理 11.12（大值 Dirichlet 多项式、Ingham–Huxley 零点密度界与短区间素数）
-> 1. **（Hal\'asz–Montgomery–Huxley 大值估计）** 设 $D(s) \coloneqq \sum_{N < n \le 2N} a_n n^{-s}$，$G \coloneqq \sum_{N<n\le 2N}|a_n|^2$。若点集 $\{s_r = \sigma_r + it_r\}_{r=1}^R \subset [0,1]\times[-T,T]$ 满足 $1$-良分离（$|t_r - t_{r'}| \ge 1$ 对 $r \neq r'$）且 $|D(s_r)| \ge V > 0$，则
+> 1. **（Halász–Montgomery–Huxley 大值估计）** 设 $D(s) \coloneqq \sum_{N < n \le 2N} a_n n^{-s}$，$G \coloneqq \sum_{N<n\le 2N}|a_n|^2$。若点集 $\{s_r = \sigma_r + it_r\}_{r=1}^R \subset [0,1]\times[-T,T]$ 满足 $1$-良分离（$|t_r - t_{r'}| \ge 1$ 对 $r \neq r'$）且 $|D(s_r)| \ge V > 0$，则
 >
 > $$
 > R \ll \bigl(G N V^{-2} + T G^3 N V^{-6}\bigr)\,(\ln(2NT))^C. \tag{11.19}
@@ -397,7 +397,7 @@ $$
 > $$
 > 3. **（短区间素数定理）** 若 $N(\sigma, T) \ll T^{A(1-\sigma)}(\ln T)^C$（$A \ge 2$），则对一切满足 $\theta > 1 - 1/A$ 的常数 $\theta$，短区间 $[x, x + x^\theta]$ 内均成立渐近式 $\psi(x + x^\theta) - \psi(x) \sim x^\theta$。特别地，Huxley 界 $A = 12/5$ 无条件导出对任意 $\theta > 7/12$ 成立短区间素数定理（密度假设 $A = 2$ 则对应 $\theta > 1/2$）。
 
-**证明要点.** (1) 构造对偶算子并应用 Hal\'asz 不等式得均值界 $R \ll (N + T) G V^{-2}\ln(2NT)$。为在 $V$ 较大时压缩 $T$ 项，Huxley 将区间 $[-T, T]$ 细分为长度 $T_0 \asymp V^4/(G^2 N)$ 的子段，每段内 $T_0 G V^{-2}$ 被主项 $G N V^{-2}$ 吸收，从而对 $T/T_0 + 1$ 个子段求和立得 (11.19)。
+**证明要点.** (1) 构造对偶算子并结合 Halász 引理与 $|\zeta(it)| \ll (|t|+1)^{1/2}\ln(|t|+2)$，在长为 $T_0$ 的子段上得 Halász–Montgomery 界 $R_0 \ll G N V^{-2}\ln(2N) + R_0 G T_0^{1/2} V^{-2}\ln(2T_0)$。Huxley 将 $[-T, T]$ 细分为长度 $T_0 \asymp V^4/\bigl(G^2\ln^2(2NT)\bigr)$ 的子段，使右端第二项被左端 $R_0$ 吸收而每段满足 $R_0 \ll G N V^{-2}\ln(2N)$，对 $T/T_0 + 1$ 个子段求和立得 (11.19)。
 
 (2) 选取 Möbius 柔化子 $M_X(s) \coloneqq \sum_{n\le X}\mu(n)n^{-s}$，使 $\zeta(s)M_X(s) = 1 + \sum_{n > X} c_n n^{-s}$（其中 $c_n = \sum_{d\mid n,\, d\le X}\mu(d)$）。对任意零点 $\rho = \beta + i\gamma$（$\beta \ge \sigma,\ |\gamma| \ge \ln^2 T$；低位零点总数至多 $O(\ln^3 T)$），由光滑 Mellin 积分 $\frac{1}{2\pi i}\int_{2-i\infty}^{2+i\infty} \zeta(\rho+w)M_X(\rho+w)\Gamma(w)Y^w\,\mathrm{d} w$ 向左移至 $\operatorname{Re} w = 1/2 - \beta$，因 $\zeta(\rho)=0$ 无 $w=0$ 留数，得恒等式
 
@@ -448,7 +448,7 @@ $$
   \le (N + Q^2)\sum_{n=M+1}^{M+N} |a_n|^2. \tag{11.23}
 $$
 
-现在我们将 Siegel–Walfisz 定理、P\'olya–Vinogradov 界、Vaughan 恒等式与算术大筛法 (11.23) 四者精密咬合，给出 Bombieri–Vinogradov 定理的完整自包含证明。
+现在我们将 Siegel–Walfisz 定理、Pólya–Vinogradov 界、Vaughan 恒等式与算术大筛法 (11.23) 四者精密咬合，给出 Bombieri–Vinogradov 定理的完整自包含证明。
 
 > [!IMPORTANT] 定理 11.14（Bombieri–Vinogradov 定理）
 > 对任意常数 $A > 0$，存在（无效）常数 $B = B(A) > 0$（可取 $B = A + 7$），使得对一切 $x \ge 2$ 及 $Q \coloneqq x^{1/2}(\ln x)^{-B}$ 成立
@@ -476,8 +476,8 @@ $$
 
 其中 $S_j(y,\chi) \coloneqq \sum_{U < n \le y} a_j(n)\chi(n)$（$j=1,2,3$）。先处理头部与两个 I 型和：
 
-- *头部*：$|\sum_{n\le U}\Lambda(n)\chi(n)| \le U$，对 $R < q \le 2R$ 按权 $\frac{1}{\varphi(q)}$ 求和（总权 $\sum_{R<q\le 2R} \frac{\varphi^*(q)}{\varphi(q)} \le R$）仅贡献 $\le R U \le Q U \ll x^{1/2}(\ln x)^{2A+14}$。
-- *I 型和 $S_1, S_2$*：写成 $S_1(y,\chi) = \sum_{d\le V}\mu(d)\chi(d)\sum_{U/d < \ell \le y/d}(\ln\ell)\chi(\ell)$ 以及 $S_2(y,\chi) = -\sum_{t\le UV} c_t \chi(t)\sum_{U/t < k \le y/t}\chi(k)$，其中 $|c_t| \le \sum_{m\mid t}\Lambda(m) = \ln t \le \ln x$。对内层和逐个应用分部求和与 P\'olya–Vinogradov 界 (11.3)（$\ll R^{1/2}\ln x$），得一致界 $|S_1(y,\chi)| + |S_2(y,\chi)| \ll UV R^{1/2}(\ln x)^2$。按权 $\frac{1}{\varphi(q)}$ 在 $R < q \le 2R$ 上求和，贡献至多
+- *头部*：$|\sum_{n\le \min(y,U)}\Lambda(n)\chi(n)| \le \psi(U) \ll U$，对 $R < q \le 2R$ 按权 $\frac{1}{\varphi(q)}$ 求和（总权 $\sum_{R<q\le 2R} \frac{\varphi^*(q)}{\varphi(q)} \ll R$）仅贡献 $\ll R U \le Q U \ll x^{1/2}(\ln x)^{2A+14}$。
+- *I 型和 $S_1, S_2$*：写成 $S_1(y,\chi) = \sum_{d\le V}\mu(d)\chi(d)\sum_{U/d < \ell \le y/d}(\ln\ell)\chi(\ell)$ 以及 $S_2(y,\chi) = -\sum_{t\le UV} c_t \chi(t)\sum_{U/t < k \le y/t}\chi(k)$，其中 $|c_t| \le \sum_{m\mid t}\Lambda(m) = \ln t \le \ln x$。对内层和逐个应用分部求和与 Pólya–Vinogradov 界 (11.3)（$\ll R^{1/2}\ln x$），得一致界 $|S_1(y,\chi)| + |S_2(y,\chi)| \ll UV R^{1/2}(\ln x)^2$。按权 $\frac{1}{\varphi(q)}$ 在 $R < q \le 2R$ 上求和，贡献至多
 
 $$
 \ll R \cdot UV R^{1/2}(\ln x)^2 \le Q^{3/2} UV(\ln x)^2
@@ -605,7 +605,7 @@ $$
 > \left|\sum_{n=M+1}^{M+N} \chi(n)\right| \ll_{r,\varepsilon} N^{1 - \frac{1}{r}}\, q^{\frac{r+1}{4r^2} + \varepsilon}, \tag{11.30}
 > $$
 >
->   在 $N > q^{1/4+\delta}$ 时即给出非平凡抵消（突破 P\'olya–Vinogradov 的 $q^{1/2}$ 阈值）。取 $r = 2$ 代入近似函数方程立即导出 $q$-方面的 **Burgess 次凸性界**：
+>   在 $N > q^{1/4+\delta}$ 时即给出非平凡抵消（突破 Pólya–Vinogradov 的 $q^{1/2}$ 阈值）。取 $r = 2$ 代入近似函数方程立即导出 $q$-方面的 **Burgess 次凸性界**：
 >
 > $$
 > \left|L\!\left(\frac{1}{2} + it, \chi\right)\right| \ll_{\varepsilon, t} q^{\frac{3}{16} + \varepsilon}
@@ -628,9 +628,9 @@ $$
 
 因 $L(s,\chi)$ 在带域内呈有限阶增长，应用复分析中的 Phragmén–Lindelöf 凸性原理在 $\sigma = -\varepsilon$ 与 $\sigma = 1+\varepsilon$ 之间作对数线性插值，立得 $|L(\sigma+it,\chi)| \ll_\varepsilon C(s,\chi)^{\frac{1-\sigma+\varepsilon}{2}}$；取 $\sigma = \frac{1}{2}$ 即证 (11.29)。
 
-(2) 欲突破 $1/4$，须在近似函数方程 $\sum_{n\le \sqrt{t}} n^{-1/2-it}$ 中对长约 $N \asymp t^{1/2}$ 的和 $\sum_{n\sim N} e(-\frac{t}{2\pi}\ln n)$ 获得优于平方根抵消的节省。Weyl 差方法反复施加 Cauchy–Schwarz 不等式（$A$-过程）：$\bigl|\sum_{n\sim N} e(f(n))\bigr|^2 \le \frac{N}{H}\sum_{|h|<H}\bigl|\sum_n e(f(n+h)-f(n))\bigr|$，每次差分使相位函数的导数阶下降 $1$；经两次差分配合三次导数估计即得 $\zeta(\frac{1}{2}+it) \ll_\varepsilon t^{1/6+\varepsilon}$。
+(2) 欲突破 $1/4$，须在近似函数方程 $\sum_{n\le \sqrt{t}} n^{-1/2-it}$ 中对长约 $N \asymp t^{1/2}$ 的和 $\sum_{n\sim N} e(-\frac{t}{2\pi}\ln n)$ 获得优于平方根抵消的节省。Weyl 差方法反复施加 Cauchy–Schwarz 不等式（$A$-过程）：$\bigl|\sum_{n\sim N} e(f(n))\bigr|^2 \le \frac{N+H}{H}\sum_{|h|<H}\bigl|\sum_n e(f(n+h)-f(n))\bigr|$，每次差分使相位函数的导数阶下降 $1$；经两次差分配合三次导数估计即得 $\zeta(\frac{1}{2}+it) \ll_\varepsilon t^{1/6+\varepsilon}$。
 
-(3) Burgess 方法对特征和 $\sum_{n\in I}\chi(n)$ 引入平移放大 $\sum_{a\le A}\sum_{b\le B}\chi(n + ab)$，应用 Hölder 不等式把 $2r$ 次均值化为模 $q$ 完备特征和 $\sum_{x\bmod q}\chi\!\bigl(\prod_{j=1}^r (x+a_j)\overline{(x+b_j)}\bigr)$。当 $q=p$ 为素数且重数非偶时，调用代数几何中 **Weil 关于有限域曲线的 Riemann 猜想**：$\left|\sum_{x\bmod p}\chi(g(x))\right| \le (\deg g - 1)\sqrt{p}$，从而导出 (11.30)。将 $r=2$ 的界 $N^{1/2} q^{3/16+\varepsilon}$ 代入长度 $N \le q^{1/2+\varepsilon}$ 的近似函数方程，按分部求和得 $N^{-1/2}\cdot N^{1/2}q^{3/16+\varepsilon} = q^{3/16+\varepsilon}$。 $\blacksquare$
+(3) Burgess 方法对特征和 $\sum_{n\in I}\chi(n)$ 引入平移放大 $\sum_{a\le A}\sum_{b\le B}\chi(n + ab)$，应用 Hölder 不等式把 $2r$ 次均值化为模 $q$ 完备特征和 $\sum_{x\bmod q}\prod_{j=1}^r \chi(x+a_j)\overline{\chi(x+b_j)}$。当 $q=p$ 为素数且重数非偶时，调用代数几何中 **Weil 关于有限域曲线的 Riemann 猜想**：$\left|\sum_{x\bmod p}\chi(g(x))\right| \le (\deg g - 1)\sqrt{p}$，从而导出 (11.30)。将 $r=2$ 的界 $N^{1/2} q^{3/16+\varepsilon}$ 代入长度 $N \le q^{1/2+\varepsilon}$ 的近似函数方程，按分部求和得 $N^{-1/2}\cdot N^{1/2}q^{3/16+\varepsilon} = q^{3/16+\varepsilon}$。 $\blacksquare$
 
 #### 例 11.19（低阶矩常数 $(a_k, g_k)$ 核验与 Burgess 阈值）
 
@@ -643,11 +643,14 @@ $$
 而在 Burgess 界 (11.30) 中，令右端小于平凡界 $N$ 即得非平凡阈值 $N > q^{\frac{r+1}{4r}}$：$r = 1$ 退回 $q^{1/2}$，$r = 2$ 降至 $q^{3/8}$，$r = 3$ 降至 $q^{1/3}$，当 $r\to\infty$ 时逼近 $q^{1/4+\delta}$；结合 Vinogradov 筛技巧可推出模素数 $p$ 的最小二次非剩余满足 $n_p \ll_\varepsilon p^{\frac{1}{4\sqrt{e}}+\varepsilon}$。
 
 > **注 11.20（次凸性与算术量子唯一遍历性（QUE））**：
-次凸性界并非孤立的复分析技巧，它与**卷八第 8 章**的半经典谱渐近深度交汇。在模曲面 $\mathrm{SL}_2({\mathbb{Z}})\backslash\mathbb{H}$ 上，设 $\{\phi_j\}$ 为一列特征值 $\lambda_j \to \infty$ 的 $L^2$-归一化 Hecke–Maa\ss{} 本征尖点形式。对任意固定尖点形式 $\psi$，**Watson–Ichino 三重积公式**将量子概率测度 $|\phi_j(z)|^2\mathrm{d}\mu(z)$ 与 $\psi$ 的内积平方精确表示为中央 $L$-值之比：
+次凸性界并非孤立的复分析技巧，它与**卷八第 8 章**的半经典谱渐近深度交汇。在模曲面 $\mathrm{SL}_2({\mathbb{Z}})\backslash\mathbb{H}$ 上，设 $\{\phi_j\}$ 为一列特征值 $\lambda_j \to \infty$ 的 $L^2$-归一化 Hecke–Maa\ss{} 本征尖点形式。对任意固定尖点形式 $\psi$，**Watson–Ichino 三重积公式**将量子概率测度 $|\phi_j(z)|^2\mathrm{d}\mu(z)$ 与 $\psi$ 的内积平方精确表示为完备中央 $L$-值之比：
 
 $$
+\begin{aligned}
 \bigl|\langle |\phi_j|^2,\, \psi \rangle\bigr|^2
-  \propto \frac{L\!\left(\frac{1}{2},\, \operatorname{Sym}^2\phi_j \times \psi\right)}{L(1, \operatorname{Sym}^2\phi_j)^2}.
+  &\propto_\psi \frac{\Lambda\!\left(\frac{1}{2},\, \operatorname{Sym}^2\phi_j \times \psi\right)}{\Lambda(1, \operatorname{Sym}^2\phi_j)^2} \\
+  &\asymp_\psi \frac{1}{\sqrt{\lambda_j}}\frac{L\!\left(\frac{1}{2},\, \operatorname{Sym}^2\phi_j \times \psi\right)}{L(1, \operatorname{Sym}^2\phi_j)^2}.
+\end{aligned}
 $$
 
 由对称平方 $L$-函数的解析导子标度可知：凸性界恰好只给出 $O(1)$ 的平凡界，而**任意一点次凸性节省** $\delta > 0$（以及对 Eisenstein 级数测试函数对应的 $L(\frac{1}{2}+it, \operatorname{Sym}^2\phi_j)$ 次凸性）都会迫使 $\langle |\phi_j|^2, \psi \rangle \to 0$，即确立**算术量子唯一遍历性（Arithmetic QUE）**——高能本征态的概率密度唯一弱收敛于双曲均匀面积测度（Lindenstrauss 与 Soundararajan 分别从遍历论与弱次凸性途径完成了无条件证明）。
@@ -801,7 +804,7 @@ print(f"BV x=10^6, Q=200: sum_err={tot_err:.1f}, "
 ## 本章习题
 
 1. **11.1** **[基础]**  补全命题 11.2(1) 的完整证明：设 $\chi \pmod q$（$q > 1$）为原特征，验证 $\sum_{n \bmod q} |\tau(n, \chi)|^2 = q\varphi(q)$ 并结合可分离性 $\tau(n, \chi) = \overline{\chi(n)}\tau(\chi)$ 导出 $|\tau(\chi)| = \sqrt{q}$；再举出一个模 $q$ 的非原特征 $\psi$，显式计算 $\tau(\psi)$ 并验证 $|\tau(\psi)| \neq \sqrt{q}$。
-2. **11.2** **[基础]**  由原特征 Gauss 和的反演公式 $\chi(n) = \frac{1}{\tau(\bar\chi)}\sum_{a=1}^{q-1}\overline{\chi(a)}\,e(an/q)$ 完整证明 P\'olya–Vinogradov 不等式（命题 11.2(2)）：先对原特征证明 $\left|\sum_{n=M+1}^{M+N}\chi(n)\right| \le 2\sqrt{q}\ln q$（$q \ge 3$），再利用 Möbius 反演与 $2^{\omega(k)} \le 2\sqrt{k}$ 将其推广至任意非主特征 $\chi \pmod q$。
+2. **11.2** **[基础]**  由原特征 Gauss 和的反演公式 $\chi(n) = \frac{1}{\tau(\bar\chi)}\sum_{a=1}^{q-1}\overline{\chi(a)}\,e(an/q)$ 完整证明 Pólya–Vinogradov 不等式（命题 11.2(2)）：先对原特征证明 $\left|\sum_{n=M+1}^{M+N}\chi(n)\right| \le 2\sqrt{q}\ln q$（$q \ge 3$），再利用 Möbius 反演与 $2^{\omega(k)} \le 2\sqrt{k}$ 将其推广至任意非主特征 $\chi \pmod q$。
 3. **11.3** **[进阶]**  对虚二次域基本判别式 $D < 0$ 对应的奇实原特征 $\chi_D(n) = \left(\frac{D}{n}\right)$，结合 $\sum_{n=1}^\infty \frac{e(nx)}{n} = -\ln(2\sin(\pi x)) + i\pi(\frac{1}{2} - x)$（$0 < x < 1$）与 $\tau(\chi_D) = i\sqrt{|D|}$，推导有限和公式 $L(1,\chi_D) = -\frac{\pi}{|D|^{3/2}}\sum_{a=1}^{|D|-1} a\,\chi_D(a)$；进而对 $D \in \{-3, -4, -7, -8, -11, -23\}$ 逐一显式计算 $L(1, \chi_D)$，并与 Dirichlet 类数公式 $\frac{2\pi h(D)}{w(D)\sqrt{|D|}}$（特别对 $D < -4$ 即 $\frac{\pi h(D)}{\sqrt{|D|}}$）逐项核验。
 4. **11.4** **[进阶]**  完成 Vaughan 恒等式（引理 11.13）的完整代数推导：逐项核验 (11.21) 两端 $n^{-s}$ 系数，证明对一切 $n > U$ 成立 $\Lambda(n) = a_1(n) + a_2(n) + a_3(n)$；进而将特征和 $\sum_{n\le x}\Lambda(n)\chi(n)$ 显式改写为 I 型和与二进 II 型双线性指数和，并证明系数界 $|c_t| \le \ln t$ 与 $|b_k| \le \tau(k)$。
 5. **11.5** **[挑战]**  完整证明 Page 定理（定理 11.6(2)）：证明存在绝对有效常数 $c_2 > 0$，使得对任意 $Q \ge 2$，导子不超过 $Q$ 的全部原特征之 $L$-函数在区域 $\sigma \ge 1 - c_2/\ln(Q(|t|+2))$ 内至多有一个零点（必为实单零点）。提示：对两个互异实原特征 $\chi_1 \pmod{q_1}$、$\chi_2 \pmod{q_2}$ 考察 $F(s) = \zeta(s)L(s,\chi_1)L(s,\chi_2)L(s,\chi_1\chi_2)$，仔细处理 $\chi_1\chi_2$ 诱导自导子 $q_3 \mid q_1 q_2$ 时的有限 Euler 因子贡献，并在 $\sigma = 1 + \delta/\ln Q$ 处优化 $\delta > 0$。

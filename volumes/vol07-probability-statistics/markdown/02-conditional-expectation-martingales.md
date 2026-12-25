@@ -5,7 +5,7 @@
 >
 > - **条件期望的几何与测度刻画**：在 $L^2$ 中，$\mathbb{E}[X \mid \mathcal{G}]$ 恰是向已知信息子空间 $L^2(\mathcal{G})$ 的**正交投影**（均方最优预测）；在一般 $L^1$ 中，卷三第 5 章的 **Radon–Nikodym 定理**保证了它的存在性与唯一性；
 > - **鞅与停时**：**鞅**（martingale）是“未来条件期望恒等于当下”的公平博弈抽象；**Doob 极大不等式**控制全路径最大振幅，**Doob 上穿引理与鞅收敛定理**保证 $L^1$ 有界下鞅几乎必然收敛，而**可选停时定理**界定了何时“择机离场”仍保持期望守恒；
-> - **走向随机微积分的桥梁**：**Doob–Meyer 分解**将任意带趋势的下鞅唯一拆解为“公平噪声（鞅或局部鞅）+ 可预测递增补偿过程”，直接引出第 3 章布朗二次变差与 It\^o 积分。
+> - **走向随机微积分的桥梁**：**Doob–Meyer 分解**将任意带趋势的下鞅唯一拆解为“公平噪声（鞅或局部鞅）+ 可预测递增补偿过程”，直接引出第 3 章布朗二次变差与 Itô 积分。
 
 ## 2.1 滤子空间与条件期望的存在唯一性
 
@@ -32,7 +32,7 @@
 
 **证明.** **轨道一（$L^2$ Hilbert 正交投影构造）**：当 $X \in L^2(\Omega, \mathcal{F}, {\mathbb{P}})$ 时，$L^2(\Omega, \mathcal{G}, {\mathbb{P}})$ 是 Hilbert 空间 $L^2(\Omega, \mathcal{F}, {\mathbb{P}})$ 的闭线性子空间。由卷三第 12 章 Hilbert 正交投影定理，存在唯一 $Y \in L^2(\Omega, \mathcal{G}, {\mathbb{P}})$ 极小化 $\|X - Z\|_{L^2}$ 且满足正交性 $\langle X - Y, Z \rangle = 0$（$\forall Z \in L^2(\mathcal{G})$）。取 $Z = \mathbf{1}_G$（$G \in \mathcal{G}$），立得 $\int_G Y\,\mathrm{d}{\mathbb{P}} = \int_G X\,\mathrm{d}{\mathbb{P}}$，且由 $L^2 \subseteq L^1$ 即知 $Y = \mathbb{E}[X \mid \mathcal{G}]$。
 
-  **轨道二（一般 $L^1$ 的 Radon–Nikodym 完整证明）**：先设 $X \ge 0$ 且 $X \in L^1$。在可测空间 $(\Omega, \mathcal{G})$ 上定义有限正测度 $\nu(G) \coloneqq \int_G X\,\mathrm{d}{\mathbb{P}}$（$G \in \mathcal{G}$）。若 $G \in \mathcal{G}$ 满足 ${\mathbb{P}}(G) = 0$，则必有 $\nu(G) = 0$，即 $\nu \ll {\mathbb{P}}|_{\mathcal{G}}$。由卷三第 5 章 Radon–Nikodym 定理，存在 $\mathcal{G}$-可测非负函数 $Y = \frac{\mathrm{d}\nu}{\mathrm{d}{\mathbb{P}}|_{\mathcal{G}}} \in L^1(\Omega, \mathcal{G}, {\mathbb{P}})$ 使对一切 $G \in \mathcal{G}$ 均有 $\int_G Y\,\mathrm{d}{\mathbb{P}} = \nu(G) = \int_G X\,\mathrm{d}{\mathbb{P}}$。对一般 $X \in L^1$，拆为正负部 $X = X^+ - X^-$ 并令 $Y \coloneqq Y^+ - Y^-$，由线性性满足定义。
+  **轨道二（一般 $L^1$ 的 Radon–Nikodym 完整证明）**：先设 $X \ge 0$ 且 $X \in L^1$。在可测空间 $(\Omega, \mathcal{G})$ 上定义有限正测度 $\nu(G) \coloneqq \int_G X\,\mathrm{d}{\mathbb{P}}$（$G \in \mathcal{G}$）。若 $G \in \mathcal{G}$ 满足 ${\mathbb{P}}(G) = 0$，则必有 $\nu(G) = 0$，即 $\nu \ll {\mathbb{P}}|_{\mathcal{G}}$。由卷三第 5 章 Radon–Nikodym 定理，存在 $\mathcal{G}$-可测非负函数 $Y = \frac{\mathrm{d}\nu}{\mathrm{d}{\mathbb{P}}|_{\mathcal{G}}} \in L^1(\Omega, \mathcal{G}, {\mathbb{P}})$ 使对一切 $G \in \mathcal{G}$ 均有 $\int_G Y\,\mathrm{d}{\mathbb{P}} = \nu(G) = \int_G X\,\mathrm{d}{\mathbb{P}}$。对一般 $X \in L^1$，拆为正负部 $X = X^+ - X^-$，分别构造对应的条件期望 $Y_1, Y_2$ 并令 $Y \coloneqq Y_1 - Y_2$，由线性性满足定义。
 
   **唯一性**：若 $Y_1, Y_2$ 均满足定义，考察集合 $G_+ \coloneqq \{Y_1 - Y_2 > 0\} \in \mathcal{G}$。则 $\int_{G_+}(Y_1 - Y_2)\,\mathrm{d}{\mathbb{P}} = \int_{G_+} X\,\mathrm{d}{\mathbb{P}} - \int_{G_+} X\,\mathrm{d}{\mathbb{P}} = 0$；因被积函数在 $G_+$ 上严格为正，必有 ${\mathbb{P}}(G_+) = 0$。对称地 ${\mathbb{P}}(Y_2 > Y_1) = 0$，故 $Y_1 = Y_2$ a.s.。 $\blacksquare$
 
@@ -281,7 +281,7 @@ $$
 > X_t = X_0 + M_t + A_t, \qquad M_0 = A_0 = 0,
 > $$
 >
->     其中 $(M_t)$ 为鞅，$(A_t)$ 为右连、递增且可积的**可预测补偿过程**（若取消类 $(\mathrm{DL})$ 假定而仅考虑局部下鞅，则 $(M_t)$ 为局部鞅）。
+>     其中 $(M_t)$ 为鞅，$(A_t)$ 为右连、递增且可积的**可预测补偿过程**（若取消类 $(\mathrm{DL})$ 假定而仅考虑局部下鞅，则 $(M_t)$ 为局部鞅且 $(A_t)$ 仅局部可积）。
 
 **离散情形完整证明与连续情形核心意义.** (1) 若分解存在，取条件期望 $\mathbb{E}[X_k - X_{k-1} \mid \mathcal{F}_{k-1}] = \mathbb{E}[M_k - M_{k-1} \mid \mathcal{F}_{k-1}] + (A_k - A_{k-1}) = A_k - A_{k-1}$（因 $A_k \in \mathcal{F}_{k-1}$），故唯一解必为
 
@@ -314,7 +314,7 @@ $$
 
   即 $c_2 = 1,\; C_2 = 4$。
 
-  **情形 $p > 2$ 的上界**：局部化使 $M, \langle M \rangle$ 有界后，借助第 3 章 It\^o 公式（定理 3.8）应用于 $C^2$ 函数 $x \mapsto |x|^p$（其二阶导数为 $p(p-1)|x|^{p-2}$）并取期望（局部鞅项因有界为零均值），得
+  **情形 $p > 2$ 的上界**：局部化使 $M, \langle M \rangle$ 有界后，借助第 3 章 Itô 公式（定理 3.8）应用于 $C^2$ 函数 $x \mapsto |x|^p$（其二阶导数为 $p(p-1)|x|^{p-2}$）并取期望（局部鞅项因有界为零均值），得
 
 $$
 \mathbb{E}\bigl[|M_T|^p\bigr] = \frac{p(p-1)}{2}\,\mathbb{E}\!\left[\int_0^T |M_s|^{p-2}\,\mathrm{d}\langle M \rangle_s\right]
@@ -332,7 +332,7 @@ $$
 
 承前启后，本章以一座直连第 3 章随机微积分的桥梁收尾：在标准布朗运动生成的滤子下，*每一个*平方可积鞅都必然可以表示为布朗随机积分（没有“额外隐藏噪声”）。
 
-> [!IMPORTANT] 定理 2.15（It\^o 鞅表示定理（布朗滤子））
+> [!IMPORTANT] 定理 2.15（Itô 鞅表示定理（布朗滤子））
 > 设 $(B_t)_{t \in [0, T]}$ 为标准 $d$ 维布朗运动（见第 3 章定义 3.1），$(\mathcal{F}_t^B)_{t \in [0, T]}$ 为其完备化自然滤子。
 >
 > 1. 对任意平方可积随机变量 $F \in L^2(\Omega, \mathcal{F}_T^B, {\mathbb{P}})$，存在唯一的循序可测过程 $H \in L^2_{\mathrm{prog}}([0, T] \times \Omega; {\mathbb{R}}^d)$，使得
@@ -342,7 +342,7 @@ $$
 > $$
 > 2. 等价地，任意 $(\mathcal{F}_t^B)$-平方可积鞅 $(M_t)_{0 \le t \le T}$ 均存在唯一的 $H \in L^2_{\mathrm{prog}}$ 使其表示为 $M_t = M_0 + \int_0^t H_s \cdot \mathrm{d} B_s$（特别地，一切 $(\mathcal{F}_t^B)$-鞅皆有连续轨道修正）。
 
-**Hilbert 空间正交补证明主干.** 记 $\mathcal{V} \coloneqq \bigl\{c + \int_0^T H_s\cdot\mathrm{d} B_s \;\big|\; c \in {\mathbb{R}},\; H \in L^2_{\mathrm{prog}}\bigr\} \subseteq L^2(\Omega, \mathcal{F}_T^B, {\mathbb{P}})$。由第 3 章 It\^o 等距（定理 3.7）知 $\mathcal{V}$ 是 $L^2(\mathcal{F}_T^B)$ 的**闭线性子空间**（亦同时保证表示元 $H$ 的唯一性）。只需证明正交补 $\mathcal{V}^\perp = \{0\}$。任取确定性分段常值函数 $f \in L^2([0, T]; {\mathbb{R}}^d)$，其 Doléans–Dade 指数 $\mathcal{E}(f)_t \coloneqq \exp\!\bigl(\int_0^t f_s\cdot\mathrm{d} B_s - \frac{1}{2}\int_0^t |f_s|^2\,\mathrm{d} s\bigr)$ 由 It\^o 公式满足 $\mathcal{E}(f)_T = 1 + \int_0^T \mathcal{E}(f)_s f_s\cdot\mathrm{d} B_s \in \mathcal{V}$。若 $Z \in \mathcal{V}^\perp$，则对任意分划 $0 = t_0 < t_1 < \dots < t_m = T$ 与实向量 $\alpha_1, \dots, \alpha_m \in {\mathbb{R}}^d$ 均有
+**Hilbert 空间正交补证明主干.** 记 $\mathcal{V} \coloneqq \bigl\{c + \int_0^T H_s\cdot\mathrm{d} B_s \;\big|\; c \in {\mathbb{R}},\; H \in L^2_{\mathrm{prog}}\bigr\} \subseteq L^2(\Omega, \mathcal{F}_T^B, {\mathbb{P}})$。由第 3 章 Itô 等距（定理 3.7）知 $\mathcal{V}$ 是 $L^2(\mathcal{F}_T^B)$ 的**闭线性子空间**（亦同时保证表示元 $H$ 的唯一性）。只需证明正交补 $\mathcal{V}^\perp = \{0\}$。任取确定性分段常值函数 $f \in L^2([0, T]; {\mathbb{R}}^d)$，其 Doléans–Dade 指数 $\mathcal{E}(f)_t \coloneqq \exp\!\bigl(\int_0^t f_s\cdot\mathrm{d} B_s - \frac{1}{2}\int_0^t |f_s|^2\,\mathrm{d} s\bigr)$ 由 Itô 公式满足 $\mathcal{E}(f)_T = 1 + \int_0^T \mathcal{E}(f)_s f_s\cdot\mathrm{d} B_s \in \mathcal{V}$。若 $Z \in \mathcal{V}^\perp$，则对任意分划 $0 = t_0 < t_1 < \dots < t_m = T$ 与实向量 $\alpha_1, \dots, \alpha_m \in {\mathbb{R}}^d$ 均有
 
 $$
 \mathbb{E}\!\left[Z \exp\!\left(\sum_{k=1}^{m} \alpha_k \cdot (B_{t_k} - B_{t_{k-1}})\right)\right] = 0.
@@ -409,7 +409,7 @@ if __name__ == "__main__":
 > [!NOTE] 多维视角贯通：条件期望、鞅论与随机微积分的接口
 > - **Hilbert 几何与测度对偶视角**：条件期望把卷三第 12 章的正交投影（$L^2$ 均方滤波）与卷三第 5 章的 Radon–Nikodym 密度（$L^1$ 一般定义）统一起来，将在第 3.3 节非线性滤波中表现为贝叶斯最优估计器 $\pi_t(f) = \mathbb{E}[f(X_t)\mid\mathcal{Y}_t]$。
 > - **极大控制与弱-强跃迁视角**：Doob 极大不等式（恰似卷三第 10 章 Hardy–Littlewood 极大算子的概率镜像）将终点 $L^p$ 控制整条轨迹；一致可积性精准划出几乎必然收敛通往 $L^1$ 收敛与可选停时定理的通行边界。
-> - **半鞅分解接口（直抵第 3 章）**：Doob–Meyer 分解赋予连续鞅以唯一可预测二次变差 $\langle M \rangle_t$，成为 It\^o 随机积分、It\^o 等距与 Girsanov 测度变换的结构基础。
+> - **半鞅分解接口（直抵第 3 章）**：Doob–Meyer 分解赋予连续鞅以唯一可预测二次变差 $\langle M \rangle_t$，成为 Itô 随机积分、Itô 等距与 Girsanov 测度变换的结构基础。
 
 ## 本章习题
 

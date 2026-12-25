@@ -55,7 +55,7 @@ $$
 
 ### 3.1.3 可证性逻辑 $\mathbf{GL}$ 与 Solovay 定理
 
-在 $\mathbf{K}$ 上加入 Löb 公理 $\mathbf{GL}:\Box(\Box p\to p)\to\Box p$ 即得**可证性逻辑** $\mathbf{GL}$。如第 1 章定理 1.23 所述，$\mathbf{GL}$ 拒绝 $\mathbf{T}$（因 $\mathbf{GL}+\mathbf{T}$ 推出任意公式，不相容）却自动推出传递公理 $\mathbf{4}:\Box p\to\Box\Box p$（见习题 3.3）。通过将模态公式对有限反自反传递框架（即有限严格偏序集）执行针对性滤过，可证 $\mathbf{GL}$ 对有限严格偏序框架可靠且完备；**Solovay 算术完备性定理**进一步将 $\mathbf{GL}$ 精确等同于 Peano 算术可证性谓词 $\mathrm{Prov}_{\mathrm{PA}}$ 的全部普遍有效模式（并在第 9 章与 Hamkins–Löwe 的力迫模态逻辑 $\mathbf{S4.2}$ 形成鲜明对照）。
+在 $\mathbf{K}$ 上加入 Löb 公理 $\mathbf{GL}:\Box(\Box p\to p)\to\Box p$ 即得**可证性逻辑** $\mathbf{GL}$。如第 1 章定理 1.23 所述，$\mathbf{GL}$ 添入 $\mathbf{T}$ 后不相容，自身却推出传递公理 $\mathbf{4}:\Box p\to\Box\Box p$（见习题 3.3）。通过将模态公式对有限反自反传递框架（即有限严格偏序集）执行针对性滤过，可证 $\mathbf{GL}$ 对有限严格偏序框架可靠且完备；**Solovay 算术完备性定理**进一步将 $\mathbf{GL}$ 精确等同于 Peano 算术可证性谓词 $\mathrm{Prov}_{\mathrm{PA}}$ 的全部普遍有效模式（并在第 9 章与 Hamkins–Löwe 的力迫模态逻辑 $\mathbf{S4.2}$ 形成鲜明对照）。
 
 ## 3.2 直觉主义逻辑、BHK 解释与双否定翻译
 
@@ -97,7 +97,7 @@ $$
 > $$
 > 2. **Heyting 代数**：含顶元 $\top$ 与底元 $\bot$ 的有界格 $(H,\le,\land,\lor)$，若对任意 $a,b\in H$ 存在最大元 $a\Rightarrow b$ 满足伴随关系 $c\land a \le b \iff c \le (a\Rightarrow b)$，则称其为**Heyting 代数**（回调卷一第 11 章：任意拓扑空间的开集格 $\mathcal{O}(X)$ 及任意 Topos 的子对象分类子 $\Omega$ 皆构成 Heyting 代数；布尔代数恰为满足 $a\lor\neg a=\top$ 的特例）。
 
-通过将 $\mathbf{IPC}$ 的一致素理论（对推演封闭且具析取性，按包含排序；不可只取极大者，否则退化为经典逻辑）作为偏序世界，可证 $\mathbf{IPC}$ 对偏序遗传 Kripke 框架可靠且完备；借助林登鲍姆–塔斯基商代数亦对全体 Heyting 代数完备。在语法与语义双侧均可证明直觉主义核心构造性特征——**析取性质**（DP）：$\vdash_{\mathbf{IPC}} A\lor B \implies \vdash_{\mathbf{IPC}} A$ 或 $\vdash_{\mathbf{IPC}} B$，以及一阶情形（设语言含常元）的**存在性质**（EP）：$\vdash_{\mathbf{IQC}} \exists x\,A(x) \implies$ 存在闭项 $t$ 使 $\vdash_{\mathbf{IQC}} A(t)$（Kripke 粘合证明见习题 3.5）。
+将 $\mathbf{IPC}$ 的全体一致素理论（对推演封闭且具析取性）按包含关系排成偏序世界，可证 $\mathbf{IPC}$ 对偏序遗传 Kripke 框架可靠且完备；借助林登鲍姆–塔斯基商代数亦对全体 Heyting 代数完备。在语法与语义双侧均可证明直觉主义核心构造性特征——**析取性质**（DP）：$\vdash_{\mathbf{IPC}} A\lor B \implies \vdash_{\mathbf{IPC}} A$ 或 $\vdash_{\mathbf{IPC}} B$，以及含常元的一阶语言中的**存在性质**（EP）：$\vdash_{\mathbf{IQC}} \exists x\,A(x) \implies$ 存在闭项 $t$ 使 $\vdash_{\mathbf{IQC}} A(t)$（Kripke 粘合证明见习题 3.5）。
 
 ## 3.3 线性逻辑、证明网与亚结构逻辑
 
@@ -136,7 +136,7 @@ $$
 ![矢量示意图](./figures/tikz-6168551be4.svg)
 
 > [!WARNING] 模态逻辑与直觉主义逻辑中两处常见混淆
-> (1) **混淆 $\mathbf{GL}$ 的“无无穷上升链”与 $\mathbf{S4}$ 传递性**：$\mathbf{GL}$ 框架必须是*反自反*的——只要某个世界出现自环 $wRw$，取 $V(p)=W\setminus\{w\}$，则 $w\models\Box(\Box p\to p)$ 而 $w\not\models\Box p$，Löb 公理即被证伪（自环给出无穷上升链 $wRwRw\cdots$）；
+> (1) **混淆 $\mathbf{GL}$ 的“无无穷上升链”与 $\mathbf{S4}$ 传递性**：$\mathbf{GL}$ 框架必须是*反自反*的——自环 $wRw$ 给出无穷上升链 $wRwRw\cdots$，取 $V(p)=W\setminus\{w\}$，则 $w\models\Box(\Box p\to p)$ 而 $w\not\models\Box p$，Löb 公理即被证伪；
 >   (2) **在直觉主义 Kripke 模型里将 $w\not\Vdash A$ 当成 $w\Vdash\neg A$**：前者仅表示当前信息态 $w$ 尚未证实 $A$（将来扩展 $u\ge w$ 仍可能证实 $A$），而后者要求在*所有未来世界* $u\ge w$ 中都永远不可能证实 $A$。
 
 ## 3.4 代码：有限 Kripke 模型检验与互模拟商缩减

@@ -85,7 +85,7 @@ $$
 > 给定二维满秩格 $\Lambda = \mathcal{L}(b_1, b_2) \subset {\mathbb{R}}^2$ 的任意基 $(b_1, b_2)$，反复执行：
 >
 > 1. 若 $\|b_2\|_2 < \|b_1\|_2$，则交换 $b_1 \leftrightarrow b_2$；
-> 2. 计算最近整数 $\mu \coloneqq \bigl\lfloor \langle b_1, b_2\rangle / \|b_1\|_2^2 \bigr\rceil$；若 $\mu = 0$ 则停止输出 $(b_1, b_2)$，否则更新 $b_2 \gets b_2 - \mu b_1$ 并返回第 1 步。
+> 2. 若 $|\langle b_1, b_2\rangle| \le \frac{1}{2}\|b_1\|_2^2$ 则停止输出 $(b_1, b_2)$；否则计算最近整数 $\mu \coloneqq \bigl\lfloor \langle b_1, b_2\rangle / \|b_1\|_2^2 \bigr\rceil$，更新 $b_2 \gets b_2 - \mu b_1$ 并返回第 1 步。
 >
 > 算法必在有限步内终止（对整基消耗 $O(\log\max(\|b_1\|_2, \|b_2\|_2))$ 步），且输出基 $(u, v)$ 满足：
 >
@@ -96,13 +96,13 @@ $$
 >
 > 以及两基向量夹角 $\theta \in [\pi/3, 2\pi/3]$ 和二维最优 Hermite 界 $\lambda_1(\Lambda) \le (4/3)^{1/4}\det(\Lambda)^{1/2}$。
 
-**证明.** **终止性**：每轮更新只作幺模变换，故格 $\Lambda$ 不变。若某轮 $\mu \neq 0$，置 $v' = b_2 - \mu b_1$，记精确投影 $t = \langle b_1, b_2\rangle / \|b_1\|_2^2$，则 $|\mu - t| \le 1/2$ 且 $|\mu| \ge 1$，故 $|t| \ge |\mu| - 1/2 \ge 1/2$。展开范数平方：
+**证明.** **终止性**：每轮更新只作幺模变换，故格 $\Lambda$ 不变。若某轮未在第 2 步停止，记精确投影 $t = \langle b_1, b_2\rangle / \|b_1\|_2^2$，则 $|t| > 1/2 \ge |\mu - t|$。置 $v' = b_2 - \mu b_1$，展开范数平方得
 
 $$
-\|v'\|_2^2 - \|b_2\|_2^2 = \bigl((\mu - t)^2 - t^2\bigr)\|b_1\|_2^2 \le 0,
+\|v'\|_2^2 - \|b_2\|_2^2 = \bigl((\mu - t)^2 - t^2\bigr)\|b_1\|_2^2 < 0,
 $$
 
-且若下一轮发生交换，则 $\|v'\|_2 < \|b_1\|_2$ 严格下降。因格离散，闭球 $\overline{B}_2(0, \max(\|b_1\|_2, \|b_2\|_2))$ 仅含有限个格点，而每轮不重复产生严格更短的新向量（仅在 $\|v'\|_2 = \|b_1\|_2$ 时最多最后交换一次即出现 $|\langle u, v\rangle| \le \frac{1}{2}\|u\|_2^2$ 终止），故必有限步终止（实则在严格缩短轮次中每两步范数至少折半，对整基为多项式步数）。
+故每轮更新均使 $\|b_1\|_2^2 + \|b_2\|_2^2$ 严格下降，而两基向量始终留在有限格点集 $\Lambda \cap \overline{B}_2\bigl(0, \max(\|b_1\|_2, \|b_2\|_2)\bigr)$ 内，因此必在有限步内终止（实则每两轮严格缩短范数至少折半，对整基消耗 $O(\log\max(\|b_1\|_2, \|b_2\|_2))$ 步）。
 
 **最优性**：停止时满足 $\|u\|_2 \le \|v\|_2$ 与 $|\langle u, v\rangle| \le \frac{1}{2}\|u\|_2^2$，故夹角余弦 $|\cos\theta| = \frac{|\langle u,v\rangle|}{\|u\|_2\|v\|_2} \le \frac{\|u\|_2}{2\|v\|_2} \le \frac{1}{2}$，即 $\theta \in [\pi/3, 2\pi/3]$。对任意非零格向量 $w = x u + y v$（$(x,y)\in{\mathbb{Z}}^2\setminus\{(0,0)\}$）：
 
@@ -140,13 +140,13 @@ $$
 
 ## 6.3 LLL 格基约简、近似因子与多项式终止性
 
-从命题 6.5 立即可见：若能让所有正交残量 $\|b_i^*\|_2$ 不随下标剧烈萎缩，首个基向量 $b_1=b_1^*$ 就会自动逼近下界 $\min_i\|b_i^*\|_2\le \lambda_1(\Lambda)$。这正是 Lenstra–Lenstra–Lov\'asz（LLL）约简的核心设计。
+从命题 6.5 立即可见：若能让所有正交残量 $\|b_i^*\|_2$ 不随下标剧烈萎缩，首个基向量 $b_1=b_1^*$ 就会自动逼近下界 $\min_i\|b_i^*\|_2\le \lambda_1(\Lambda)$。这正是 Lenstra–Lenstra–Lovász（LLL）约简的核心设计。
 
-> [!NOTE] 定义 6.9（$\delta$-LLL 约简基与 Lov\'asz 条件）
+> [!NOTE] 定义 6.9（$\delta$-LLL 约简基与 Lovász 条件）
 > 固定松弛参数 $\delta\in(1/4, 1)$（经典取 $\delta=3/4$）。称满秩格 $\Lambda$ 的有序基 $B=[b_1,\dots,b_n]$ 为**$\delta$-LLL 约简基**，若其 Gram–Schmidt 分解满足以下两条性质：
 >
 > 1. **尺寸约简**（Size-reduced）：对一切 $1\le j < i\le n$，均有 $|\mu_{i,j}| \le \frac{1}{2}$。
-> 2. **Lov\'asz 条件**：对一切 $2\le i\le n$，在 $\operatorname{span}(b_1,\dots,b_{i-2})^\perp$ 中的二维投影满足
+> 2. **Lovász 条件**：对一切 $2\le i\le n$，在 $\operatorname{span}(b_1,\dots,b_{i-2})^\perp$ 中的二维投影满足
 >
 > $$
 > \delta \|b_{i-1}^*\|_2^2 \le \|\mu_{i,i-1} b_{i-1}^* + b_i^*\|_2^2
@@ -160,7 +160,7 @@ $$
 > 2. 首向量满足 $\mathrm{SVP}$ 近似界 $\|b_1\|_2 \le \alpha^{(n-1)/2}\lambda_1(\Lambda)$（$\delta=3/4$ 时为 $2^{(n-1)/2}\lambda_1(\Lambda)$）；
 > 3. 首向量同时满足 Hermite 体积界 $\|b_1\|_2 \le \alpha^{(n-1)/4}\det(\Lambda)^{1/n}$（$\delta=3/4$ 时为 $2^{(n-1)/4}\det(\Lambda)^{1/n}$）。
 
-**证明.** (1) 结合尺寸约简条件 $|\mu_{i,i-1}|\le 1/2$ 与 Lov\'asz 条件 (6.3)，直接移项得
+**证明.** (1) 结合尺寸约简条件 $|\mu_{i,i-1}|\le 1/2$ 与 Lovász 条件 (6.3)，直接移项得
 
 $$
 \|b_i^*\|_2^2 \ge (\delta - \mu_{i,i-1}^2)\|b_{i-1}^*\|_2^2
@@ -184,7 +184,7 @@ $$
 
 两边开 $n$ 次方即得 $\|b_1\|_2 \le \alpha^{(n-1)/4}\det(\Lambda)^{1/n}$。（注意 (2) 与 (3) 基准不同：例如对角格 $\mathrm{diag}(1, M)$ 的 $\lambda_1=1$ 恒定，而 $\det^{1/2}=\sqrt{M}$ 可任意大，不能仅凭体积上界替代对 $\lambda_1$ 的控制。） $\blacksquare$
 
-**LLL 算法流程**：输入整基 $B=[b_1,\dots,b_n]\in{\mathbb{Z}}^{n\times n}$，反复执行两步直至停止：(a) **尺寸约简步**：对 $i=2,\dots,n$ 及逆序 $j=i-1,\dots,1$，令 $b_i \gets b_i - \lfloor\mu_{i,j}\rceil b_j$（强制所有 $|\mu_{i,j}|\le 1/2$）；(b) **Lov\'asz 交换步**：若存在下标 $i\in\{2,\dots,n\}$ 违背 (6.3)，即 $\|b_i^* + \mu_{i,i-1} b_{i-1}^*\|_2^2 < \delta\|b_{i-1}^*\|_2^2$，则交换 $b_{i-1}\leftrightarrow b_i$ 并重新更新 Gram–Schmidt 正交化，重复 (a)；否则输出当前基。
+**LLL 算法流程**：输入整基 $B=[b_1,\dots,b_n]\in{\mathbb{Z}}^{n\times n}$，反复执行两步直至停止：(a) **尺寸约简步**：对 $i=2,\dots,n$ 及逆序 $j=i-1,\dots,1$，令 $b_i \gets b_i - \lfloor\mu_{i,j}\rceil b_j$（强制所有 $|\mu_{i,j}|\le 1/2$）；(b) **Lovász 交换步**：若存在下标 $i\in\{2,\dots,n\}$ 违背 (6.3)，即 $\|b_i^* + \mu_{i,i-1} b_{i-1}^*\|_2^2 < \delta\|b_{i-1}^*\|_2^2$，则交换 $b_{i-1}\leftrightarrow b_i$ 并重新更新 Gram–Schmidt 正交化，重复 (a)；否则输出当前基。
 
 > [!IMPORTANT] 定理 6.11（LLL 算法的正确性与势能几何衰减多项式终止性）
 > 设输入为满秩整基 $B^{(0)}=[b_1^{(0)},\dots,b_n^{(0)}]\in{\mathbb{Z}}^{n\times n}$，记 $M \coloneqq \max_{1\le i\le n}\|b_i^{(0)}\|_2$，固定 $\delta\in(1/4, 1)$。则 LLL 算法必在至多
@@ -195,7 +195,7 @@ $$
 >
 > 次交换步内终止，输出 $\mathcal{L}(B^{(0)})$ 的一个 $\delta$-LLL 约简基，总位运算时间关于输入位长呈多项式阶。
 
-**证明.** **正确性**：尺寸约简步与邻基交换均等价于右乘幺模矩阵 $U\in\mathrm{GL}_n({\mathbb{Z}})$，故始终保持格 $\Lambda$ 不变。逆序减去 $b_j$（从 $j=i-1$ 降至 $1$）因 $b_j\in\operatorname{span}(b_1,\dots,b_j)$ 不改变任意 $b_k^*$，且修正 $\mu_{i,j}$ 时仅影响更小下标 $j'<j$ 的投影系数，故内循环结束时所有 $|\mu_{i,j}|\le 1/2$；算法停止当且仅当全部 Lov\'asz 条件亦成立，从而输出必为 $\delta$-LLL 约简基。
+**证明.** **正确性**：尺寸约简步与邻基交换均等价于右乘幺模矩阵 $U\in\mathrm{GL}_n({\mathbb{Z}})$，故始终保持格 $\Lambda$ 不变。逆序减去 $b_j$（从 $j=i-1$ 降至 $1$）因 $b_j\in\operatorname{span}(b_1,\dots,b_j)$ 不改变任意 $b_k^*$，且修正 $\mu_{i,j}$ 时仅影响更小下标 $j'<j$ 的投影系数，故内循环结束时所有 $|\mu_{i,j}|\le 1/2$；算法停止当且仅当全部 Lovász 条件亦成立，从而输出必为 $\delta$-LLL 约简基。
 
 **势能几何衰减**：对当前基 $B$，记前 $k$ 个基向量生成的子格为 $\Lambda_k \coloneqq \mathcal{L}(b_1,\dots,b_k)$，其 $k$ 维体积为 $d_k(B) \coloneqq \det(\Lambda_k) = \prod_{j=1}^k \|b_j^*\|_2$。定义**LLL 势能函数**
 
@@ -205,7 +205,7 @@ $$
 
 首先考察尺寸约简步：因所有正交残量 $b_i^*$ 不变，势能 $D(B)$ 严格不变。
 
-其次考察在位置 $(i-1, i)$ 执行的一次 Lov\'asz 交换 $B\mapsto B'$：
+其次考察在位置 $(i-1, i)$ 执行的一次 Lovász 交换 $B\mapsto B'$：
 
 - 对任意 $k\neq i-1$，前 $k$ 个向量集合 $\{b_1,\dots,b_k\}$ 完全相同（当 $k < i-1$ 时未触及，当 $k\ge i$ 时仅重排了其中两个元素），故子格 $\Lambda_k$ 与体积 $d_k(B)$ 均严格不变。
 - 仅 $k = i-1$ 处，新子格 $\Lambda'_{i-1} = \mathcal{L}(b_1,\dots,b_{i-2}, b_i)$ 改变了最后一根向量。注意到 $b_i$ 相对于 $\operatorname{span}(b_1,\dots,b_{i-2})$ 的正交分量恰为 $b_i^* + \mu_{i,i-1} b_{i-1}^*$，因此
@@ -246,7 +246,7 @@ $$
 定理 6.11 的交换次数界 $S = O(n^2\log M)$ 尚不足以单独保证多项式位运算复杂度：必须同时说明中间有理数 $\mu_{i,j}$ 与 $b_i^*$ 的分子分母位长不会随迭代指数增长。注意到记前缀 Gram 行列式 $d_k^2 = \det(B_k^\top B_k) \in {\mathbb{Z}}_{>0}$，所有投影系数满足 $d_j^2 \mu_{i,j} \in {\mathbb{Z}}$ 且正交残量范数平方满足 $d_{i-1}^2 \|b_i^*\|_2^2 = d_i^2 \in {\mathbb{Z}}$（可用精确无分数 Bareiss 递推维护）；同时由势能单调下降 $d_k(B) \le D(B) \le D(B^{(0)}) \le M^{n(n+1)/2}$，所有中间整数的二进制位长始终受 $O(n^2\log M)$ 严格界定，故 LLL 的总位运算时间为 $O(n^6 \log^3 M)$（或采用快乘法与浮点精控进一步降至 $\widetilde{O}(n^5\log^2 M)$）。
 
 > [!WARNING] LLL 实现与格密码应用中的三类常见陷阱
-> 1. **松弛参数 $\delta$ 的合法边界**：定理 6.10 中的衰减因子 $\alpha = (\delta - 1/4)^{-1}$ 仅在 $\delta \in (1/4, 1)$ 内良好有界。若误取 $\delta \le 1/4$，则 Lov\'asz 条件失去防萎缩力；若取临界值 $\delta = 1$（即 Hermite–Korkine–Zolotarev 的局部精确变体），虽近似因子略优，但标准势能界 $\frac{1}{\log_2(1/\delta)}$ 发散，不再保证多项式时间终止。
+> 1. **松弛参数 $\delta$ 的合法边界**：定理 6.10 中的衰减因子 $\alpha = (\delta - 1/4)^{-1}$ 仅在 $\delta \in (1/4, 1)$ 内良好有界。若误取 $\delta \le 1/4$，则 Lovász 条件失去防萎缩力；若取临界值 $\delta = 1$（即 Hermite–Korkine–Zolotarev 的局部精确变体），虽近似因子略优，但标准势能界 $\frac{1}{\log_2(1/\delta)}$ 发散，不再保证多项式时间终止。
 > 2. **双精度浮点 Gram–Schmidt 漂移**：面对第 4 章多项式分解或高维背包格中条目达数百位的基矩阵，直接用 IEEE-754 `float64` 计算 $\mu_{i,j}$ 会因灾难性抵消导致尺寸约简振荡甚至死循环。工程实现必须采用精确有理数/整系数 Bareiss 算法或高精度自适应浮点（如 fpLLL）。
 > 3. **混淆 Hermite 界与 $\lambda_1$ 界及高密度背包失效**：高维 LLL 仅保证 $\|b_1\|_2 \le 2^{(n-1)/2}\lambda_1(\Lambda)$（如例 6.12 密度接近 $1$ 时，非目标短格点会淹没 $(2x_i-1, 0)$），因此 LLL 绝不可用于攻破任意高密度子集和或现代数百维 LWE 格难题。
 
@@ -324,7 +324,7 @@ print(f"LLL knapsack recovered: {found_x.tolist()}")
 
 1. **6.1** **[基础]**  设对角基 $B=\mathrm{diag}(2,3)$ 与剪切基 $B'=\begin{pmatrix}2 & 6\\ 0 & 3\end{pmatrix}$。证明二者生成同一二维格 $\Lambda$，求出其基本体积 $\det(\Lambda)$ 与最短非零向量长度 $\lambda_1(\Lambda)$；再证明对任意满秩整数格 $\Lambda\subseteq{\mathbb{Z}}^n$，最短非零向量必然存在（不会出现无限逼近下确界而取不到的情形）。
 2. **6.2** **[基础]**  将定理 6.3（Minkowski 凸体定理）应用于二维欧氏闭圆盘 $B_2(0, R)$，证明任意二维满秩格 $\Lambda\subset{\mathbb{R}}^2$ 均满足 $\lambda_1(\Lambda)\le 2\sqrt{\det(\Lambda)/\pi}$；并与二维六角正三角格（基 $b_1=(1,0), b_2=(1/2, \sqrt{3}/2)$）的实际比值 $\lambda_1(\Lambda)/\sqrt{\det(\Lambda)}$ 比较。
-3. **6.3** **[进阶]**  设满秩格 $\Lambda=\mathcal{L}(B)\subset{\mathbb{R}}^n$，证明其对偶格 $\Lambda^* = \mathcal{L}(B^{-\top})$ 且 $\det(\Lambda^*)=\det(\Lambda)^{-1}$；再直接由定义与 Cauchy–Schwarz 不等式证明转移下界 $\lambda_1(\Lambda)\cdot\lambda_n(\Lambda^*) \ge 1$（说明在 ${\mathbb{Z}}^n$ 上取等），并构造二维反例证明若将 $\lambda_n(\Lambda^*)$ 替换为 $\lambda_1(\Lambda^*)$ 则乘积 $\lambda_1(\Lambda)\cdot\lambda_1(\Lambda^*)$ 可任意趋近于 $0$。
+3. **6.3** **[进阶]**  设满秩格 $\Lambda=\mathcal{L}(B)\subset{\mathbb{R}}^n$，定义其**对偶格**为 $\Lambda^* \coloneqq \{y\in{\mathbb{R}}^n : \langle y, x\rangle\in{\mathbb{Z}},\ \forall x\in\Lambda\}$。证明 $\Lambda^* = \mathcal{L}(B^{-\top})$ 且 $\det(\Lambda^*)=\det(\Lambda)^{-1}$；再直接由定义与 Cauchy–Schwarz 不等式证明转移下界 $\lambda_1(\Lambda)\cdot\lambda_n(\Lambda^*) \ge 1$（说明在 ${\mathbb{Z}}^n$ 上取等），并构造二维反例证明若将 $\lambda_n(\Lambda^*)$ 替换为 $\lambda_1(\Lambda^*)$ 则乘积 $\lambda_1(\Lambda)\cdot\lambda_1(\Lambda^*)$ 可任意趋近于 $0$。
 4. **6.4** **[挑战]**  设 $B=[b_1,\dots,b_n]$ 为满秩格 $\Lambda$ 的 $\delta$-LLL 约简基（取 $\delta=3/4$）。在定理 6.10 的基础上进一步证明：(1) 对每个 $1\le j\le n$ 均有 $\|b_j\|_2^2 \le 2^{j-1}\|b_j^*\|_2^2$；(2) 正交缺陷满足 $\prod_{i=1}^n \|b_i\|_2 \le 2^{n(n-1)/4}\det(\Lambda)$；(3) 对全部逐次极小值成立 $\|b_j\|_2 \le 2^{(n-1)/2}\lambda_j(\Lambda)$（$1\le j\le n$）。
 5. **6.5** **[编程]**  编写自包含 Python（NumPy）程序，在完整 LLL 约简基础上实现例 6.6 的 Babai 最近平面译码算法：构造下三角强倾斜三维整格基 $B=3\begin{pmatrix}1 & 0 & 0\\ 10 & 1 & 0\\ 101 & 10 & 1\end{pmatrix}$（列向量严重失衡，最短向量长仍为 $3$），在 $100$ 次随机实验（固定种子）中向随机格点叠加均方小扰动 $\eta\sim\mathrm{Unif}([-0.8, 0.8]^3)$，对比在原始倾斜基上直接运行 Babai 与先经 LLL 约简再运行 Babai 的精确格点恢复成功率。
 6. **6.6** **[进阶]**  对二维整格基 $b_1 = (17, 12)^\top,\ b_2 = (24, 17)^\top$ 手动逐步执行定理 6.7 的 Lagrange–Gauss 精确约简算法，列出每一步的 $(b_1, b_2)$ 与舍入系数 $\mu$，并验证最终输出的基达到精确 $\lambda_1(\Lambda)$、$\lambda_2(\Lambda)$ 及夹角条件 $\theta\in[\pi/3, 2\pi/3]$（同时说明为何此格在几何上是 ${\mathbb{Z}}^2$ 的强剪切基）。

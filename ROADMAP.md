@@ -2,7 +2,7 @@
 
 # 《超级数学》全系列知识点蓝图与进度总表（ROADMAP · ADR-0001 v2）
 
-> **出版体例与架构**：采用瑞士网格双栏 XeLaTeX 排版（`6pt / \linespread{1.08}`，见 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`](./docs/adr/0001-ten-volume-v2-and-compact-typography.md)），十卷本核心配第零卷桥梁册，共 **11 个分卷**，共 **209 章、1254 道习题与完整解答**（全系列已完稿）。当前已构建分卷 PDF 合计主书 **761 页** + 配套《习题全解》**234 页**。全书统一采用 **5 种配套语言**（Haskell / TypeScript / Lean 4 / Rust / Python）。
+> **出版体例与架构**：采用瑞士网格双栏 XeLaTeX 排版（`6pt / \linespread{1.08}`，见 [`docs/adr/0001-ten-volume-v2-and-compact-typography.md`](./docs/adr/0001-ten-volume-v2-and-compact-typography.md)），十卷本核心配第零卷桥梁册，共 **11 个分卷**，共 **209 章、1254 道习题与完整解答**（全系列已完稿）。当前已构建分卷 PDF 合计主书 **762 页** + 配套《习题全解》**234 页**。全书统一采用 **5 种配套语言**（Haskell / TypeScript / Lean 4 / Rust / Python）。
 
 ---
 
@@ -18,7 +18,7 @@
 | **第五卷** | 《超级几何学》 | 6 编 22 章（已完稿，132 题） | 87 页 + 22 页全解 | Python (NumPy / SciPy) | [`volumes/vol05-geometry/`](./volumes/vol05-geometry/) |
 | **第六卷** | 《超级数论》 | 6 编 20 章（已完稿，120 题） | 74 页 + 24 页全解 | Python / SymPy / Rust / Lean 4 | [`volumes/vol06-number-theory/`](./volumes/vol06-number-theory/) |
 | **第七卷** | 《超级概率统计》 | 5 编 19 章（已完稿，114 题） | 81 页 + 22 页全解 | Python (NumPy / SciPy / JAX) | [`volumes/vol07-probability-statistics/`](./volumes/vol07-probability-statistics/) |
-| **第八卷** | 《超级数学物理》 | 5 编 19 章（已完稿，114 题） | 72 页 + 23 页全解 | Python (SciPy / JAX) | [`volumes/vol08-mathematical-physics/`](./volumes/vol08-mathematical-physics/) |
+| **第八卷** | 《超级数学物理》 | 5 编 19 章（已完稿，114 题） | 73 页 + 23 页全解 | Python (SciPy / JAX) | [`volumes/vol08-mathematical-physics/`](./volumes/vol08-mathematical-physics/) |
 | **第九卷** | 《超级计算理论》 | 7 编 20 章（已完稿，120 题） | 82 页 + 20 页全解 | Rust / Python | [`volumes/vol09-computation-theory/`](./volumes/vol09-computation-theory/) |
 | **第十卷** | 《超级计算数学》 | 5 编 17 章（已完稿，102 题） | 76 页 + 17 页全解 | Python (NumPy / SciPy / JAX) | [`volumes/vol10-computational-math/`](./volumes/vol10-computational-math/) |
 
@@ -305,7 +305,7 @@ flowchart TB
   - [第 18 章 生存分析、鞅残差估计与非参数贝叶斯（Dirichlet 过程）](./volumes/vol07-probability-statistics/markdown/18-survival-analysis-nonparametric-bayes.md)（6 题）
   - [第 19 章 代数统计、图模型 Markov 性质与奇异学习理论](./volumes/vol07-probability-statistics/markdown/19-algebraic-statistics-graphical-models.md)（6 题）
 
-## 第八卷：《超级数学物理》（已完稿 · 72 页 + 23 页全解 · 5 编 19 章）
+## 第八卷：《超级数学物理》（已完稿 · 73 页 + 23 页全解 · 5 编 19 章）
 
 > 配套代码：**Python（SciPy / JAX）** · 入口：[`volumes/vol08-mathematical-physics/README.md`](./volumes/vol08-mathematical-physics/README.md) · 原典：[`volumes/vol08-mathematical-physics/sources/MANIFEST.md`](./volumes/vol08-mathematical-physics/sources/MANIFEST.md)
 

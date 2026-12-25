@@ -5,7 +5,7 @@
 >
 > - **短程势散射与 $S$-矩阵**：一个粒子进入局域势场 $V(x)$ 后再逃向无穷远，其长时间动力学应与自由 Schrödinger 演化 $e^{-itH_0}$ 渐近一致。M\o ller 波算子 $\Omega_\pm$ 建立起散射态与自由态的酉等价，而散射算子 $S = \Omega_+^*\Omega_-$ 及其相位移动（Birman–Krein 公式）把无穷远处的渐近偏转信息完全编码。
 > - **散射共振（Resonances）**：自由预解式 $R_0(\lambda) = (-\Delta - \lambda^2)^{-1}$ 在物理上半平面 $\operatorname{Im}\lambda > 0$ 全纯，但乘以紧支截断 $\chi R_V(\lambda) \chi$ 后往往可**亚纯延拓**至非物理下半平面 $\operatorname{Im}\lambda < 0$。新暴露的复极点 $\lambda_j = \alpha_j - i\gamma_j$（$\gamma_j > 0$）称为**散射共振**——它们是衰减率由 $\gamma_j$ 决定的准稳态，替代了开放系统缺失的离散特征值。
-> - **Calder\'on 导纳反问题**：在有界区域边界 $\partial\Omega$ 施加电压 $f$ 并测量电流通量 $\Lambda_\sigma f = \sigma\partial_\nu u|_{\partial\Omega}$（Dirichlet-to-Neumann 映射），能否唯一反演出内部未知电导率 $\sigma(x)$？Sylvester–Uhlmann 构造的高频**复几何光学（CGO）解**把该非线性反问题转化为 $\widehat{q}(\xi)$ 的 Fourier 反演！
+> - **Calderón 导纳反问题**：在有界区域边界 $\partial\Omega$ 施加电压 $f$ 并测量电流通量 $\Lambda_\sigma f = \sigma\partial_\nu u|_{\partial\Omega}$（Dirichlet-to-Neumann 映射），能否唯一反演出内部未知电导率 $\sigma(x)$？Sylvester–Uhlmann 构造的高频**复几何光学（CGO）解**把该非线性反问题转化为 $\widehat{q}(\xi)$ 的 Fourier 反演！
 
 ## 21.1 短程势散射：波算子、渐近完备性与 $S$-矩阵
 
@@ -38,7 +38,7 @@ $$
 > $$
 >
 >     则波算子 $\Omega_+$（对应 $\Omega_-$）强极限存在。特别地，对任意**短程势** $|V(x)| \le C\langle x\rangle^{-1-\varepsilon}$（$\varepsilon > 0$，或 $V \in L^p + L^\infty$ 满足远场衰减），波算子 $\Omega_\pm$ 必存在。
-> 2. **Kato–Rosenblum 与 Birman–Krein 公式**：若预解式差 $(H - z)^{-1} - (H_0 - z)^{-1} \in \mathcal{S}_1(L^2)$（迹类算子，见第 12 章）于某 $z \in \mathbb{C} \setminus \mathbb{R}$（例如 $n \le 3$ 时 $V \in L^1(\mathbb{R}^n) \cap L^2(\mathbb{R}^n)$），则波算子 $\Omega_\pm$ 存在且**渐近完备**；进一步，若定义 Kre\u{\i}n 谱移函数 $\xi(\lambda) \in L^1(\mathbb{R})$ 满足迹公式 $\operatorname{tr}(f(H) - f(H_0)) = \int_\mathbb{R} f'(\lambda)\xi(\lambda)\,\mathrm{d}\lambda$（$\forall f \in C_c^\infty$），则散射矩阵满足 **Birman–Krein 行列式公式**：
+> 2. **Kato–Rosenblum 与 Birman–Krein 公式**：若预解式差 $(H - z)^{-1} - (H_0 - z)^{-1} \in \mathcal{S}_1(L^2)$（迹类算子，见第 12 章）于某 $z \in \mathbb{C} \setminus \mathbb{R}$（例如 $n \le 3$ 时 $V \in L^1(\mathbb{R}^n) \cap L^2(\mathbb{R}^n)$），则波算子 $\Omega_\pm$ 存在且**渐近完备**；进一步，若定义 Kreĭn 谱移函数 $\xi(\lambda) \in L^1(\mathbb{R})$ 满足迹公式 $\operatorname{tr}(f(H) - f(H_0)) = \int_\mathbb{R} f'(\lambda)\xi(\lambda)\,\mathrm{d}\lambda$（$\forall f \in C_c^\infty$），则散射矩阵满足 **Birman–Krein 行列式公式**：
 >
 > $$
 > \det S(\lambda) = e^{-2\pi i \xi(\lambda)} \qquad (\text{a.e. } \lambda > 0).
@@ -125,7 +125,7 @@ $$
 
 这些复极点 $\lambda_j = \alpha_j - i\gamma_j$（$\gamma_j > 0$）在实轴附近表现为散射透射概率 $|T(\lambda)|^2$ 的尖锐**Breit–Wigner 共振峰**。在半经典极限 $-h^2\Delta + V$ 中（衔接第 18 章），如果经典能量面 $\{p^2 + V(x) = E\}$ 是**非俘获（non-trapping）**的（所有双特征线均逃逸至无穷远），则 Dyatlov–Zworski / Sjöstrand–Zworski 证明存在**对数乃至常数宽度的无共振带** $\operatorname{Im}\lambda > -C h\log(1/h)$（乃至 $-c$）；而当存在双曲俘获轨道（如双势阱/双障碍）时，共振宽度按轨道稳定性指数分布。
 
-## 21.3 反问题与 Calder\'on 导纳问题：Sylvester–Uhlmann 唯一性
+## 21.3 反问题与 Calderón 导纳问题：Sylvester–Uhlmann 唯一性
 
 设 $\Omega \subset \mathbb{R}^n$（$n \ge 2$）为光滑有界域，未知正电导率 $\sigma \in C^2(\overline{\Omega})$ 满足 $0 < c_0 \le \sigma(x) \le C_0$。对任意边界电压 $f \in H^{1/2}(\partial\Omega)$，电导方程 $\operatorname{div}(\sigma\nabla u) = 0$（$u|_{\partial\Omega} = f$）存在唯一弱解 $u \in H^1(\Omega)$。定义 **Dirichlet-to-Neumann（DtN）映射**
 
@@ -134,7 +134,7 @@ $$
   \Lambda_\sigma f \coloneqq \left.\sigma\,\frac{\partial u}{\partial\nu}\right|_{\partial\Omega}
 $$
 
-（弱意义下 $\langle \Lambda_\sigma f, g\rangle = \int_\Omega \sigma\nabla u\cdot\nabla v\,\mathrm{d} x$，其中 $v|_{\partial\Omega} = g$）。**Calder\'on 反问题**问：映射 $\sigma \mapsto \Lambda_\sigma$ 是否单射？
+（弱意义下 $\langle \Lambda_\sigma f, g\rangle = \int_\Omega \sigma\nabla u\cdot\nabla v\,\mathrm{d} x$，其中 $v|_{\partial\Omega} = g$）。**Calderón 反问题**问：映射 $\sigma \mapsto \Lambda_\sigma$ 是否单射？
 
 通过 **Liouville 规范变换** $w \coloneqq \sigma^{1/2} u$ 与**有效势** $q \coloneqq \frac{\Delta(\sigma^{1/2})}{\sigma^{1/2}}$，原方程化为 Schrödinger 方程 $(-\Delta + q) w = 0$。进一步，只要知道边界值 $\sigma|_{\partial\Omega}$ 与 $\partial_\nu\sigma|_{\partial\Omega}$（可通过高频边界微局部符号唯一重建，Kohn–Vogelius 定理），便等价于从 Schrödinger DtN 映射 $\Lambda_q f = \partial_\nu w|_{\partial\Omega}$ 唯一反演势函数 $q$！其核心工具为**Alessandrini 积分恒等式**：对两势 $q_1, q_2$ 与任意解 $(-\Delta + q_j)w_j = 0$，分部积分立得
 
@@ -189,9 +189,9 @@ $$
 
   由 Fourier 反演唯一性（第 9 章）立得 $q_1 \equiv q_2$；再对 $\sigma_1^{1/2} - \sigma_2^{1/2}$ 满足的椭圆方程 $\operatorname{div}(\sigma_1^{1/2}\sigma_2^{1/2}\nabla(\ln\sigma_1 - \ln\sigma_2)) = 0$（零 Dirichlet 边值）应用极值原理即证 $\sigma_1 \equiv \sigma_2$！ $\blacksquare$
 
-> **注 21.5（二维 Calder\'on 问题与指数级病态性）**：二维情形中正交于 $\xi$ 的单位向量仅有一维，上述 $\zeta_1, \zeta_2$ 自由度缺失（需借助 Nachman / Astala–Päivärinta 的 $\overline{\partial}$-散射逆变换解决，直至 $L^\infty$ 唯一性）。另外，虽然映射 $\Lambda_\sigma \mapsto \sigma$ 理论单射，但高阶傅里叶模态在内部按 $R^{2m}$ 指数衰减，反演稳定性仅呈**对数连续性** $\|\sigma_1 - \sigma_2\|_\infty \le C|\log\|\Lambda_{\sigma_1} - \Lambda_{\sigma_2}\||^{-\alpha}$，故实际电阻抗成像（EIT）必须配合 Tikhonov 或全变差正则化（衔接卷十第 9 章）。
+> **注 21.5（二维 Calderón 问题与指数级病态性）**：二维情形中正交于 $\xi$ 的单位向量仅有一维，上述 $\zeta_1, \zeta_2$ 自由度缺失（需借助 Nachman / Astala–Päivärinta 的 $\overline{\partial}$-散射逆变换解决，直至 $L^\infty$ 唯一性）。另外，虽然映射 $\Lambda_\sigma \mapsto \sigma$ 理论单射，但高阶傅里叶模态在内部按 $R^{2m}$ 指数衰减，反演稳定性仅呈**对数连续性** $\|\sigma_1 - \sigma_2\|_\infty \le C|\log\|\Lambda_{\sigma_1} - \Lambda_{\sigma_2}\||^{-\alpha}$，故实际电阻抗成像（EIT）必须配合 Tikhonov 或全变差正则化（衔接卷十第 9 章）。
 
-## 21.4 数值实验：一维散射共振极点与径向 Calder\'on 反演
+## 21.4 数值实验：一维散射共振极点与径向 Calderón 反演
 
 ——
 
@@ -266,7 +266,7 @@ $$
 \lambda_m(\sigma_0, R) = m\,\frac{(\sigma_0 + 1) + (\sigma_0 - 1)R^{2m}}{(\sigma_0 + 1) - (\sigma_0 - 1)R^{2m}},
 $$
 
-    并说明为何当 $m \to \infty$ 时 $\lambda_m - m = O(m R^{2m})$ 揭示了 Calder\'on 反问题的指数级病态性。
+    并说明为何当 $m \to \infty$ 时 $\lambda_m - m = O(m R^{2m})$ 揭示了 Calderón 反问题的指数级病态性。
 3. **21.3** **[进阶]**
     考察一维单个吸引 $\delta$-势算子 $H = -\frac{\mathrm{d}^2}{\mathrm{d} x^2} - \alpha \delta(x)$（$\alpha \in \mathbb{R}\setminus\{0\}$，定义为在 $x = 0$ 处连续且满足导数跳跃 $\psi'(0^+) - \psi'(0^-) = -\alpha\psi(0)$）。利用纯外行波 ansatz $\psi(x) = e^{i\lambda|x|}$ 求出全部预解式极点 $\lambda$，并区分吸引情形（$\alpha > 0$，出现物理束缚态负特征值）与排斥情形（$\alpha < 0$，出现非物理下半平面共振）。
 4. **21.4** **[进阶]**
@@ -277,4 +277,4 @@ $$
 5. **21.5** **[挑战]**
     （**一维双 $\delta$ 势垒的窄共振与 Breit–Wigner 宽窄律**）考察 $V(x) = \alpha(\delta(x + L) + \delta(x - L))$（$\alpha \gg 1, L > 0$）。写出偶宇称外行解在 $x = \pm L$ 处匹配的精确超越共振方程，利用大参数 $\alpha \to +\infty$ 渐近展开求出贴近硬壁特征值 $\lambda_n^{(0)} = \frac{(n - 1/2)\pi}{L}$ 的复共振位置 $\lambda_n = \lambda_n^{(0)} + O(\alpha^{-1}) - i\gamma_n$，证明虚部共振宽度满足 $\gamma_n \sim c_n \alpha^{-2}$ 的反平方窄化规律。
 6. **21.6** **[编程]**
-    编写自包含 Python（NumPy / SciPy）脚本完成：(a) 对一维方势垒 $V(x) = 4\mathbf{1}_{[-1, 1]}(x)$ 画出实能轴 $k \in [0.2, 6.0]$ 上的透射曲线 $|T(k)|^2$，定位所有极大值点并与本章求得的共振极点实部 $\operatorname{Re}\lambda_j$ 对比；(b) 对实验 (B) 中的径向 Calder\'on 数据 $\lambda_m(3.5, 0.62)$（$m = 1, \dots, 8$）叠加相对高斯噪声 $\varepsilon = 10^{-3}, 10^{-2}$，统计 100 次蒙特卡洛反演下 $(\hat{\sigma}_0, \hat{R})$ 的标准差并比较不加正则化与微弱 Tikhonov 正则化的稳定性差异。
+    编写自包含 Python（NumPy / SciPy）脚本完成：(a) 对一维方势垒 $V(x) = 4\mathbf{1}_{[-1, 1]}(x)$ 画出实能轴 $k \in [0.2, 6.0]$ 上的透射曲线 $|T(k)|^2$，定位所有极大值点并与本章求得的共振极点实部 $\operatorname{Re}\lambda_j$ 对比；(b) 对实验 (B) 中的径向 Calderón 数据 $\lambda_m(3.5, 0.62)$（$m = 1, \dots, 8$）叠加相对高斯噪声 $\varepsilon = 10^{-3}, 10^{-2}$，统计 100 次蒙特卡洛反演下 $(\hat{\sigma}_0, \hat{R})$ 的标准差并比较不加正则化与微弱 Tikhonov 正则化的稳定性差异。

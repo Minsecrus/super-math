@@ -97,7 +97,7 @@
 给定二维满秩格 $\Lambda = \mathcal{L}(b_1, b_2) \subset \R^2$ 的任意基 $(b_1, b_2)$，反复执行：
 \begin{enumerate}
   \item 若 $\|b_2\|_2 < \|b_1\|_2$，则交换 $b_1 \leftrightarrow b_2$；
-  \item 计算最近整数 $\mu \coloneqq \bigl\lfloor \langle b_1, b_2\rangle / \|b_1\|_2^2 \bigr\rceil$；若 $\mu = 0$ 则停止输出 $(b_1, b_2)$，否则更新 $b_2 \gets b_2 - \mu b_1$ 并返回第 1 步。
+  \item 若 $|\langle b_1, b_2\rangle| \le \frac{1}{2}\|b_1\|_2^2$ 则停止输出 $(b_1, b_2)$；否则计算最近整数 $\mu \coloneqq \bigl\lfloor \langle b_1, b_2\rangle / \|b_1\|_2^2 \bigr\rceil$，更新 $b_2 \gets b_2 - \mu b_1$ 并返回第 1 步。
 \end{enumerate}
 算法必在有限步内终止（对整基消耗 $O(\log\max(\|b_1\|_2, \|b_2\|_2))$ 步），且输出基 $(u, v)$ 满足：
 \[
@@ -107,11 +107,11 @@
 以及两基向量夹角 $\theta \in [\pi/3, 2\pi/3]$ 和二维最优 Hermite 界 $\lambda_1(\Lambda) \le (4/3)^{1/4}\det(\Lambda)^{1/2}$。
 \end{theorem}
 \begin{proof}
-\textbf{终止性}：每轮更新只作幺模变换，故格 $\Lambda$ 不变。若某轮 $\mu \neq 0$，置 $v' = b_2 - \mu b_1$，记精确投影 $t = \langle b_1, b_2\rangle / \|b_1\|_2^2$，则 $|\mu - t| \le 1/2$ 且 $|\mu| \ge 1$，故 $|t| \ge |\mu| - 1/2 \ge 1/2$。展开范数平方：
+\textbf{终止性}：每轮更新只作幺模变换，故格 $\Lambda$ 不变。若某轮未在第 2 步停止，记精确投影 $t = \langle b_1, b_2\rangle / \|b_1\|_2^2$，则 $|t| > 1/2 \ge |\mu - t|$。置 $v' = b_2 - \mu b_1$，展开范数平方得
 \[
-  \|v'\|_2^2 - \|b_2\|_2^2 = \bigl((\mu - t)^2 - t^2\bigr)\|b_1\|_2^2 \le 0,
+  \|v'\|_2^2 - \|b_2\|_2^2 = \bigl((\mu - t)^2 - t^2\bigr)\|b_1\|_2^2 < 0,
 \]
-且若下一轮发生交换，则 $\|v'\|_2 < \|b_1\|_2$ 严格下降。因格离散，闭球 $\overline{B}_2(0, \max(\|b_1\|_2, \|b_2\|_2))$ 仅含有限个格点，而每轮不重复产生严格更短的新向量（仅在 $\|v'\|_2 = \|b_1\|_2$ 时最多最后交换一次即出现 $|\langle u, v\rangle| \le \frac{1}{2}\|u\|_2^2$ 终止），故必有限步终止（实则在严格缩短轮次中每两步范数至少折半，对整基为多项式步数）。
+故每轮更新均使 $\|b_1\|_2^2 + \|b_2\|_2^2$ 严格下降，而两基向量始终留在有限格点集 $\Lambda \cap \overline{B}_2\bigl(0, \max(\|b_1\|_2, \|b_2\|_2)\bigr)$ 内，因此必在有限步内终止（实则每两轮严格缩短范数至少折半，对整基消耗 $O(\log\max(\|b_1\|_2, \|b_2\|_2))$ 步）。
 
 \textbf{最优性}：停止时满足 $\|u\|_2 \le \|v\|_2$ 与 $|\langle u, v\rangle| \le \frac{1}{2}\|u\|_2^2$，故夹角余弦 $|\cos\theta| = \frac{|\langle u,v\rangle|}{\|u\|_2\|v\|_2} \le \frac{\|u\|_2}{2\|v\|_2} \le \frac{1}{2}$，即 $\theta \in [\pi/3, 2\pi/3]$。对任意非零格向量 $w = x u + y v$（$(x,y)\in\Z^2\setminus\{(0,0)\}$）：
 \[
@@ -335,7 +335,7 @@ print(f"LLL knapsack recovered: {found_x.tolist()}")
 
   \item \label{ex:ch6-1}\easy 设对角基 $B=\mathrm{diag}(2,3)$ 与剪切基 $B'=\begin{pmatrix}2 & 6\\ 0 & 3\end{pmatrix}$。证明二者生成同一二维格 $\Lambda$，求出其基本体积 $\det(\Lambda)$ 与最短非零向量长度 $\lambda_1(\Lambda)$；再证明对任意满秩整数格 $\Lambda\subseteq\Z^n$，最短非零向量必然存在（不会出现无限逼近下确界而取不到的情形）。
   \item \label{ex:ch6-2}\easy 将定理~\ref{thm:ch20-minkowski}（Minkowski 凸体定理）应用于二维欧氏闭圆盘 $B_2(0, R)$，证明任意二维满秩格 $\Lambda\subset\R^2$ 均满足 $\lambda_1(\Lambda)\le 2\sqrt{\det(\Lambda)/\pi}$；并与二维六角正三角格（基 $b_1=(1,0), b_2=(1/2, \sqrt{3}/2)$）的实际比值 $\lambda_1(\Lambda)/\sqrt{\det(\Lambda)}$ 比较。
-  \item \label{ex:ch6-3}\med 设满秩格 $\Lambda=\mathcal{L}(B)\subset\R^n$，证明其对偶格 $\Lambda^* = \mathcal{L}(B^{-\top})$ 且 $\det(\Lambda^*)=\det(\Lambda)^{-1}$；再直接由定义与 Cauchy--Schwarz 不等式证明转移下界 $\lambda_1(\Lambda)\cdot\lambda_n(\Lambda^*) \ge 1$（说明在 $\Z^n$ 上取等），并构造二维反例证明若将 $\lambda_n(\Lambda^*)$ 替换为 $\lambda_1(\Lambda^*)$ 则乘积 $\lambda_1(\Lambda)\cdot\lambda_1(\Lambda^*)$ 可任意趋近于 $0$。
+  \item \label{ex:ch6-3}\med 设满秩格 $\Lambda=\mathcal{L}(B)\subset\R^n$，定义其\term{对偶格}为 $\Lambda^* \coloneqq \{y\in\R^n : \langle y, x\rangle\in\Z,\ \forall x\in\Lambda\}$。证明 $\Lambda^* = \mathcal{L}(B^{-\top})$ 且 $\det(\Lambda^*)=\det(\Lambda)^{-1}$；再直接由定义与 Cauchy--Schwarz 不等式证明转移下界 $\lambda_1(\Lambda)\cdot\lambda_n(\Lambda^*) \ge 1$（说明在 $\Z^n$ 上取等），并构造二维反例证明若将 $\lambda_n(\Lambda^*)$ 替换为 $\lambda_1(\Lambda^*)$ 则乘积 $\lambda_1(\Lambda)\cdot\lambda_1(\Lambda^*)$ 可任意趋近于 $0$。
   \item \label{ex:ch6-4}\hard 设 $B=[b_1,\dots,b_n]$ 为满秩格 $\Lambda$ 的 $\delta$-LLL 约简基（取 $\delta=3/4$）。在定理~\ref{thm:ch20-lll-approx} 的基础上进一步证明：(1) 对每个 $1\le j\le n$ 均有 $\|b_j\|_2^2 \le 2^{j-1}\|b_j^*\|_2^2$；(2) 正交缺陷满足 $\prod_{i=1}^n \|b_i\|_2 \le 2^{n(n-1)/4}\det(\Lambda)$；(3) 对全部逐次极小值成立 $\|b_j\|_2 \le 2^{(n-1)/2}\lambda_j(\Lambda)$（$1\le j\le n$）。
   \item \label{ex:ch6-5}\codeex 编写自包含 Python（NumPy）程序，在完整 LLL 约简基础上实现例~\ref{ex:ch20-babai} 的 Babai 最近平面译码算法：构造下三角强倾斜三维整格基 $B=3\begin{pmatrix}1 & 0 & 0\\ 10 & 1 & 0\\ 101 & 10 & 1\end{pmatrix}$（列向量严重失衡，最短向量长仍为 $3$），在 $100$ 次随机实验（固定种子）中向随机格点叠加均方小扰动 $\eta\sim\mathrm{Unif}([-0.8, 0.8]^3)$，对比在原始倾斜基上直接运行 Babai 与先经 LLL 约简再运行 Babai 的精确格点恢复成功率。
   \item \label{ex:ch6-6}\med 对二维整格基 $b_1 = (17, 12)^\top,\ b_2 = (24, 17)^\top$ 手动逐步执行定理~\ref{thm:ch6-gauss-2d} 的 Lagrange--Gauss 精确约简算法，列出每一步的 $(b_1, b_2)$ 与舍入系数 $\mu$，并验证最终输出的基达到精确 $\lambda_1(\Lambda)$、$\lambda_2(\Lambda)$ 及夹角条件 $\theta\in[\pi/3, 2\pi/3]$（同时说明为何此格在几何上是 $\Z^2$ 的强剪切基）。

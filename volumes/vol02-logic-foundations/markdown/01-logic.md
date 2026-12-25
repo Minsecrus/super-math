@@ -66,18 +66,18 @@ $$
 
 #### 例 1.4（紧致性的两个典型应用与二阶逻辑的反例）
 
-1. **De Bruijn–Erd\H{o}s 无限图着色定理**：设无向图 $G=(V,E)$ 的每个有限导出子图均可 $k$-着色。为每点 $v\in V$ 与每色 $j\in[k]$ 引入命题变元（零元谓词）$P_{v,j}$，写入句子集 $\Gamma$：每点至少一色 $\bigvee_{j=1}^k P_{v,j}$，至多一色 $\neg(P_{v,j}\land P_{v,\ell})$（$j\neq\ell$），每条边 $uv\in E$ 两端异色 $\neg(P_{u,j}\land P_{v,j})$。任意有限子集 $\Gamma_0\subseteq\Gamma$ 仅涉及有限顶点集 $V_0$，由 $G[V_0]$ 的 $k$-着色即得模型。由紧致性，$\Gamma$ 有全局模型，直接读出整张无限图 $G$ 的 $k$-着色。
+1. **De Bruijn–Erdős 无限图着色定理**：设无向图 $G=(V,E)$ 的每个有限导出子图均可 $k$-着色。为每点 $v\in V$ 与每色 $j\in[k]$ 引入命题变元（零元谓词）$P_{v,j}$，写入句子集 $\Gamma$：每点至少一色 $\bigvee_{j=1}^k P_{v,j}$，至多一色 $\neg(P_{v,j}\land P_{v,\ell})$（$j\neq\ell$），每条边 $uv\in E$ 两端异色 $\neg(P_{u,j}\land P_{v,j})$。任意有限子集 $\Gamma_0\subseteq\Gamma$ 仅涉及有限顶点集 $V_0$，由 $G[V_0]$ 的 $k$-着色即得模型。由紧致性，$\Gamma$ 有全局模型，直接读出整张无限图 $G$ 的 $k$-着色。
 2. **非标准算术模型与二阶逻辑紧致性失效**：设 $\mathrm{Th}({\mathbb{N}})$ 为标准自然数结构 $({\mathbb{N}},0,S,+,\cdot,<)$ 上全体真一阶句子之集。引入新常元 $c$ 并令 $\Gamma\coloneqq\mathrm{Th}({\mathbb{N}})\cup\{c>\overline{n} : n\in{\mathbb{N}}\}$。任意有限子集 $\Gamma_0$ 仅含有限个不等式 $c>\overline{n_1},\dots,c>\overline{n_r}$，在 ${\mathbb{N}}$ 中将 $c$ 解释为 $1+\max n_j$ 即可满足。由紧致性，$\Gamma$ 存在模型 $\mathcal{M}$：它与 ${\mathbb{N}}$ 满足完全相同的一阶句子，却包含大于一切标准数码 $\overline{n}$ 的“非标准无穷大元”$c^{\mathcal{M}}$。相反，在*二阶逻辑*中允许对任意子集量化，二阶归纳公理在同构意义下唯一刻画 ${\mathbb{N}}$，故上述 $\Gamma$ 在二阶逻辑中虽有限可满足却无模型——这构成二阶逻辑丧失紧致性与完备性的经典反例。
 
 完备性与紧致性构成了现代**模型论**（model theory）的起点。模型论进一步借助组合博弈刻画一阶语言的表达极限，通过超积给出紧致性的纯代数构造，并按完备理论在不同基数上的同构刚性（范畴性）与可定义集几何（稳定性与 $o$-极小性）对数学结构进行精细分类。
 
-> [!NOTE] 定义 1.5（Ehrenfeucht–Fra\"issé 往返博弈与超积构造）
-> 1. **Ehrenfeucht–Fra\"issé（EF）博弈**：设 $\mathcal{A},\mathcal{B}$ 为同一有限关系语言 $\mathcal{L}$ 的两个结构，$r\in{\mathbb{N}}$。$r$-轮 **EF 往返博弈** $\mathrm{EF}_r(\mathcal{A},\mathcal{B})$ 在破坏者（Spoiler）与复制者（Duplicator）之间进行：第 $k$ 轮（$1\le k\le r$），破坏者任选一结构并在其中挑选一元素（$a_k\in A$ 或 $b_k\in B$），复制者在另一结构中回应一元素。$r$ 轮结束后，复制者获胜当且仅当对应关系 $a_k\mapsto b_k$（$1\le k\le r$）构成**部分同构**（保持等号与全部关系符号）。
+> [!NOTE] 定义 1.5（Ehrenfeucht–Fraïssé 往返博弈与超积构造）
+> 1. **Ehrenfeucht–Fraïssé（EF）博弈**：设 $\mathcal{A},\mathcal{B}$ 为同一有限关系语言 $\mathcal{L}$ 的两个结构，$r\in{\mathbb{N}}$。$r$-轮 **EF 往返博弈** $\mathrm{EF}_r(\mathcal{A},\mathcal{B})$ 在破坏者（Spoiler）与复制者（Duplicator）之间进行：第 $k$ 轮（$1\le k\le r$），破坏者任选一结构并在其中挑选一元素（$a_k\in A$ 或 $b_k\in B$），复制者在另一结构中回应一元素。$r$ 轮结束后，复制者获胜当且仅当对应关系 $a_k\mapsto b_k$（$1\le k\le r$）构成**部分同构**（保持等号与全部关系符号）。
 > 2. **超滤子与超积**：非空指标集 $I$ 上的**超滤子**（ultrafilter）$\mathcal{U}\subseteq 2^I$ 是满足 $\emptyset\notin\mathcal{U}$、向上封闭、对有限交封闭且对任意 $S\subseteq I$ 恰有 $S\in\mathcal{U}$ 或 $I\setminus S\in\mathcal{U}$ 其一成立的极大真滤子。给定 $\mathcal{L}$-结构族 $\{\mathcal{M}_i\}_{i\in I}$，在笛卡尔积 $\prod_{i\in I} M_i$ 上定义等价关系 $f\sim_{\mathcal{U}} g\iff \{i\in I : f(i)=g(i)\}\in\mathcal{U}$，商集 $M\coloneqq (\prod_i M_i)/{\sim_{\mathcal{U}}}$ 上按 $\mathcal{U}$-大集逐点定义函数与关系解释（如 $R^{\mathcal{M}}([f_1],\dots,[f_k])\iff \{i : \mathcal{M}_i\models R(f_1(i),\dots,f_k(i))\}\in\mathcal{U}$），所得结构称为**超积**（ultraproduct），记作 $\prod_{i\in I}\mathcal{M}_i/\mathcal{U}$。
 
-> [!IMPORTANT] 定理 1.6（Ehrenfeucht–Fra\"issé 表达定理与 Ł{}o\'s 超积定理）
+> [!IMPORTANT] 定理 1.6（Ehrenfeucht–Fraïssé 表达定理与 Ł{}oś 超积定理）
 > 1. **EF 表达定理**：对有限关系语言 $\mathcal{L}$ 与任意 $r\in{\mathbb{N}}$，复制者在 $\mathrm{EF}_r(\mathcal{A},\mathcal{B})$ 中存在必胜策略，当且仅当 $\mathcal{A}$ 与 $\mathcal{B}$ 满足完全相同的量词嵌套深度（quantifier rank）不超过 $r$ 的一阶句子（记作 $\mathcal{A}\equiv_r\mathcal{B}$）。
-> 2. **Ł{}o\'s 定理**：对超积 $\mathcal{M}=\prod_{i\in I}\mathcal{M}_i/\mathcal{U}$、任意一阶公式 $\varphi(x_1,\dots,x_k)$ 及 $[f_1],\dots,[f_k]\in M$，成立
+> 2. **Ł{}oś 定理**：对超积 $\mathcal{M}=\prod_{i\in I}\mathcal{M}_i/\mathcal{U}$、任意一阶公式 $\varphi(x_1,\dots,x_k)$ 及 $[f_1],\dots,[f_k]\in M$，成立
 >
 > $$
 > \mathcal{M}\models\varphi([f_1],\dots,[f_k])
@@ -555,6 +555,6 @@ EUF-SAT: lemmas=1 classes=6
 1. **1.1** **[基础]**  设 $\Gamma$ 为一阶句子集，$\varphi$ 为一阶句子。直接利用一阶紧致性定理证明：若 $\Gamma\models\varphi$，则必存在有限子集 $\Gamma_0\subseteq\Gamma$ 使得 $\Gamma_0\models\varphi$。
 2. **1.2** **[基础]**  利用紧致性定理证明：(1) 不存在任何一阶句子集 $\Sigma$ 使其全部模型恰好构成所有有限结构之类；(2) 在图论语言 $\mathcal{L}=\{E\}$ 中，不存在一阶句子集恰好刻画全部连通无向图。
 3. **1.3** **[进阶]**  (1) 在带整除谓词 $2\mid t$ 的 Presburger 算术语言 $({\mathbb{Z}},0,1,+,<,2\mid\cdot)$ 中，对公式 $\exists x\,(2x+y\ge 3 \land x\le z)$ 作显式量词消去；(2) 在实闭域 $({\mathbb{R}},0,1,+,\cdot,<)$ 中，对公式 $\exists x\,(x^2+bx+c=0 \land x>0)$ 作显式量词消去，写出仅含 $b,c$ 的无量词等价公式。
-4. **1.4** **[进阶]**  不借助一阶逻辑完备性与紧致性，改用 König 无穷树引理（任意每个节点度数有限的无穷有根树必含一条无穷路径），直接证明可数无穷图上的 De Bruijn–Erd\H{o}s 定理：若可数图 $G=(V,E)$ 的每个有限导出子图均可 $k$-着色，则 $G$ 本身可 $k$-着色。
+4. **1.4** **[进阶]**  不借助一阶逻辑完备性与紧致性，改用 König 无穷树引理（任意每个节点度数有限的无穷有根树必含一条无穷路径），直接证明可数无穷图上的 De Bruijn–Erdős 定理：若可数图 $G=(V,E)$ 的每个有限导出子图均可 $k$-着色，则 $G$ 本身可 $k$-着色。
 5. **1.5** **[挑战]**  设 $T\supseteq\mathrm{PA}$ 一致且有效公理化。(1) 利用 Löb 定理证明：满足 $T\vdash H\leftrightarrow\Box H$ 的 Henkin 句子 $H$ 在 $T$ 中*可证*（$T\vdash H$）；(2) 对定理 1.21 中的 Rosser 可证性谓词 $\mathrm{Prov}_T^R$，证明反而有 $T\vdash\neg\mathrm{Prov}_T^R(\overline{\ulcorner\bot\urcorner})$，并说明这与第二不完备定理并不矛盾：验证 (D1) 仍对 $\mathrm{Prov}_T^R$ 成立，并由此推出 (D2) 与 (D3) 至少有一条必然失效。
 6. **1.6** **[编程]**  扩展本节纯标准库 Python `DPLL(T)` 求解器，求解如下 $4$-任务单机非抢占调度问题：任务 $0,1,2,3$ 耗时分别为 $d=(2,3,2,2)$，开始时刻 $t_i\ge 0$ 须满足优先约束 $t_0+2\le t_1$、$t_0+2\le t_2$ 与两两不重叠析取约束 $(t_i-t_j\le -d_i)\lor(t_j-t_i\le -d_j)$，同时全部任务在截止期 $M$ 内完工（$t_i+d_i\le M$）。引入零点基准变量 $t_{\mathrm{ref}}$ 将全部约束编码为 `QF_IDL`，实测验证 $M=8$ 不可满足而 $M=9$ 可满足（输出具体合法排程与学习到的负环引理数）。

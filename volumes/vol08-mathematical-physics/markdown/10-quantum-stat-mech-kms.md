@@ -50,7 +50,7 @@
 >   |Z|\,\|\Phi(Z)\|\,e^{\mu\,\operatorname{diam}(Z)}, \tag{10.4}
 > $$
 >
-> 其中 $\operatorname{diam}(Z) \coloneqq \sup_{y,z\in Z} d(y,z)$。若存在 $R < \infty$ 使得 $\operatorname{diam}(Z) > R$ 时 $\Phi(Z) = 0$，且 $\sup_{x}\sum_{Z\ni x}\|\Phi(Z)\| < \infty$，则称 $\Phi$ 为**有限程相互作用**（finite-range interaction），此时对一切 $\mu > 0$ 皆有 $\|\Phi\|_\mu < \infty$。
+> 其中 $\operatorname{diam}(Z) \coloneqq \sup_{y,z\in Z} d(y,z)$。若存在 $R < \infty$ 使得 $\operatorname{diam}(Z) > R$ 时 $\Phi(Z) = 0$，且 $\sup_{x}\sum_{Z\ni x}\|\Phi(Z)\| < \infty$，则称 $\Phi$ 为**有限程相互作用**（finite-range interaction）；若 $\Gamma$ 中半径为 $R$ 的球所含格点数一致有界，则此时对一切 $\mu > 0$ 皆有 $\|\Phi\|_\mu < \infty$。
 
 非相对论量子格点系统虽无相对论光速公理，但局域相互作用仍内生出一致于体积的有效因果速度上界，由此严格确立热力学极限下的强连续时间演化群。
 
@@ -113,7 +113,7 @@ $$
   = i\int_0^t \alpha_{t-s}^{\Lambda_2}\Bigl(\bigl[H_{\Lambda_2}-H_{\Lambda_1},\,\alpha_s^{\Lambda_1}(A)\bigr]\Bigr)\,\mathrm{d} s.
 $$
 
-因 $\alpha_{t-s}^{\Lambda_2}$ 保范数，代入 (10.5)（$\Lambda_1$ 充分大时凡 $Z\not\subset\Lambda_1$ 皆与 $X$ 不相交）：
+因 $\alpha_{t-s}^{\Lambda_2}$ 保范数，对 $Z\cap X=\emptyset$ 的项代入 (10.5)，对 $Z\cap X\neq\emptyset$ 的项用平凡界 $2\|\Phi(Z)\|\|A\|$ 与 $2\|\Phi\|_\mu|t| \le e^{2\|\Phi\|_\mu|t|}-1$，得
 
 $$
 \bigl\|\alpha_t^{\Lambda_2}(A) - \alpha_t^{\Lambda_1}(A)\bigr\|
@@ -171,7 +171,7 @@ $$
   v_{\mathrm{LR}}(\mu) = \frac{2}{\mu}\bigl(h + 4J e^\mu\bigr).
 $$
 
-当 $J = h = 1$ 时，对 $\mu > 0$ 极小化得 $\mu_* \approx 0.895$ 与严格上界 $v_{\mathrm{LR}}(\mu_*) \approx 23.64$。另一方面，借 Jordan–Wigner 变换将自旋链化为自由 Majorana 费米子，其精确色散关系为 $\omega(k) = 2\sqrt{J^2 + h^2 - 2Jh\cos k}$，最大群速度为 $v_{\mathrm{JW}} = \max_k |\omega'(k)| = 2\min(J, h)$。当 $J=h=1$ 时精确波前速度 $v_{\mathrm{JW}} = 2.0$ 严格低于 $v_{\mathrm{LR}}(\mu_*)$；当 $h\neq J$ 时体系有能隙 $\Delta = 2|J-h| > 0$，基态遵循推论 10.4 的指数聚类与一维面积律，而在临界点 $h=J$ 处能隙闭合，纠缠熵呈对数增长 $S(\ell) \sim \frac{1}{6}\ln\ell$。
+当 $J = h = 1$ 时，对 $\mu > 0$ 极小化得 $\mu_* \approx 1.085$ 与严格上界 $v_{\mathrm{LR}}(\mu_*) \approx 23.66$。另一方面，借 Jordan–Wigner 变换将自旋链化为自由 Majorana 费米子，其精确色散关系为 $\omega(k) = 2\sqrt{J^2 + h^2 - 2Jh\cos k}$，最大群速度为 $v_{\mathrm{JW}} = \max_k |\omega'(k)| = 2\min(J, h)$。当 $J=h=1$ 时精确波前速度 $v_{\mathrm{JW}} = 2.0$ 严格低于 $v_{\mathrm{LR}}(\mu_*)$；当 $h > J$ 时基态唯一且有能隙 $\Delta \ge 2(h-J) > 0$，遵循推论 10.4 的指数聚类与一维面积律；当 $h < J$ 时最低两能级之差随 $L$ 指数趋零，有限链基态具有长程序；在临界点 $h=J$ 处能隙闭合，无限链中长为 $\ell$ 的区间的纠缠熵呈对数增长 $S(\ell) \sim \frac{1}{6}\ln\ell$。
 
 ## 10.2 KMS 平衡态、Passivity 与 Tomita–Takesaki 模流
 
@@ -208,7 +208,7 @@ $$
 
 **证明.** (1) 在 (10.7) 中取 $A = I$，得 $F_{I,B}(t) = \omega(\alpha_t(B)) = F_{I,B}(t + i\beta)$（$\forall t\in{\mathbb{R}}$）。按周期 $i\beta$ 将 $F_{I,B}$ 沿虚轴周期平移粘合（由 Morera 定理在接缝 $\operatorname{Im} z = n\beta$ 处全纯），即得 ${\mathbb{C}}$ 上的有界整函数。由 Liouville 定理，$F_{I,B}$ 恒为常数，故 $\omega(\alpha_t(B)) = F_{I,B}(0) = \omega(B)$。
 
-(2) 有限维中全体算子皆为 $\alpha$-整解析元且 $\alpha_z(B) = e^{izH} B e^{-izH}$。若 $\rho = \rho_\beta$，令 $F_{A,B}(z) \coloneqq Z^{-1}\operatorname{Tr}(e^{-\beta H} A e^{izH} B e^{-izH})$（$Z=\operatorname{Tr}(e^{-\beta H})$）；在 $z = t + iy$（$0\le y\le\beta$）上写为 $Z^{-1}\operatorname{Tr}(e^{-(\beta-y)H} A e^{-yH}\alpha_t(B))$，在 $\overline{S_\beta}$ 上一致有界，且在 $y=\beta$ 处由迹循环性直接给出 $F_{A,B}(t+i\beta) = Z^{-1}\operatorname{Tr}(A e^{-\beta H}\alpha_t(B)) = \omega(\alpha_t(B) A)$。反之，若 $\omega(A)=\operatorname{Tr}(\rho A)$ 满足 (10.8)，即 $\operatorname{Tr}(\rho A e^{-\beta H} B e^{\beta H}) = \operatorname{Tr}(\rho B A)$，由迹循环性得 $\operatorname{Tr}((e^{\beta H}\rho A e^{-\beta H} - A\rho) B) = 0$（$\forall B\in\mathcal{B}({\mathcal{H}})$）。因矩阵迹非退化，$(e^{\beta H}\rho) A = A (e^{\beta H}\rho)$ 对一切 $A\in\mathcal{B}({\mathcal{H}})$ 成立；由 Schur 引理知 $e^{\beta H}\rho = c I$，再由 $\operatorname{Tr}\rho = 1$ 唯一确定 $\rho = \rho_\beta$。 $\blacksquare$
+(2) 有限维中全体算子皆为 $\alpha$-整解析元且 $\alpha_z(B) = e^{izH} B e^{-izH}$。若 $\rho = \rho_\beta$，令 $F_{A,B}(z) \coloneqq Z^{-1}\operatorname{Tr}(e^{-\beta H} A e^{izH} B e^{-izH})$（$Z=\operatorname{Tr}(e^{-\beta H})$）；在 $z = t + iy$（$0\le y\le\beta$）上写为 $Z^{-1}\operatorname{Tr}(e^{-(\beta-y)H} A e^{-yH}\alpha_t(B))$，在 $\overline{S_\beta}$ 上一致有界，且在 $y=\beta$ 处由迹循环性直接给出 $F_{A,B}(t+i\beta) = Z^{-1}\operatorname{Tr}(A e^{-\beta H}\alpha_t(B)) = \omega(\alpha_t(B) A)$。反之，若 $\omega(A)=\operatorname{Tr}(\rho A)$ 满足 (10.8)，即 $\operatorname{Tr}(\rho A e^{-\beta H} B e^{\beta H}) = \operatorname{Tr}(\rho B A)$，由迹循环性得 $\operatorname{Tr}((e^{\beta H}\rho A e^{-\beta H} - A\rho) B) = 0$（$\forall B\in\mathcal{B}({\mathcal{H}})$）。因矩阵迹非退化，$e^{\beta H}\rho A e^{-\beta H} = A\rho$ 对一切 $A\in\mathcal{B}({\mathcal{H}})$ 成立。取 $A=I$ 知 $\rho$ 与 $e^{\beta H}$ 对易，于是 $(e^{\beta H}\rho) A = A (e^{\beta H}\rho)$；由 Schur 引理知 $e^{\beta H}\rho = c I$，再由 $\operatorname{Tr}\rho = 1$ 唯一确定 $\rho = \rho_\beta$。 $\blacksquare$
 
 在无限维 $C^*$-动力系统中，KMS 条件经 GNS 构造直接对接卷三第 22 章的 Tomita–Takesaki 模理论，赋予平衡态深刻的内蕴模流几何。
 
@@ -232,7 +232,7 @@ $$
 >     \in [0, +\infty] \tag{10.11}
 > $$
 >
->   恒非负，且 $S_{\mathrm{rel}}(\varphi\mid\omega) = 0 \iff \varphi = \omega$；在有限维退化为 $\operatorname{Tr}(\sigma(\ln\sigma - \ln\rho))$，且在任意正规完全正保迹映射下满足单调性（数据处理不等式）。
+>   恒非负，且 $S_{\mathrm{rel}}(\varphi\mid\omega) = 0 \iff \varphi = \omega$；在有限维退化为 $\operatorname{Tr}(\sigma(\ln\sigma - \ln\rho))$，且当两态同经任一正规保单位完全正映射拉回时单调不增（数据处理不等式）。
 
 **证明.** (1) 由 Kaplansky 稠密性定理与正规族论证，$\widetilde{\omega}$ 在 $\mathcal{M}_\omega$ 上仍为 $\widetilde{\alpha}_t$ 的 $\beta$-KMS 态。设 $M\in\mathcal{M}_\omega$ 满足 $M\Omega_\omega = 0$。对任意 $N\in\mathcal{M}_\omega$ 令 $X \coloneqq NM$，则 $X\Omega_\omega = 0$ 且因 $U_\omega(-t)\Omega_\omega = \Omega_\omega$ 有 $\widetilde{\alpha}_t(X)\Omega_\omega = U_\omega(t)X\Omega_\omega = 0$（$\forall t\in{\mathbb{R}}$）。从而对一切 $A\in\mathcal{M}_\omega$，全纯函数 $F_{A,X}(z)$ 在实轴上恒为零；由 Schwarz 反射原理 $F_{A,X}\equiv 0$，在上边界 $z = i\beta$ 处得 $0 = F_{A,X}(i\beta) = \langle X^*\Omega_\omega, A\Omega_\omega\rangle$。由循环性得 $M^* N^*\Omega_\omega = X^*\Omega_\omega = 0$（$\forall N\in\mathcal{M}_\omega$），再次由循环性得 $M^* = 0$ 即 $M = 0$。
 
@@ -269,7 +269,7 @@ $$
 > \omega = \int_{\partial_e K_\beta}\varphi\,\mathrm{d}\mu_\omega(\varphi). \tag{10.12}
 > $$
 > 3. 态 $\omega\in K_\beta$ 为极端点（$\omega\in\partial_e K_\beta$，即**纯热力学相**），当且仅当其 GNS von Neumann 代数 $\mathcal{M}_\omega = \pi_\omega({\mathcal{A}})''$ 是**因子**（factor，中心 $\mathcal{Z}_\omega \coloneqq \mathcal{M}_\omega \cap \mathcal{M}_\omega' = {\mathbb{C}} I$）；在准局域系统上，这等价于空间混合聚类 $\lim_{\dist(X,Y)\to\infty}\sup_{B\in{\mathcal{A}}_Y,\|B\|\le 1}|\omega(AB)-\omega(A)\omega(B)| = 0$。
-> 4. **自发对称破缺**：若对称群 $G$ 以与 $\alpha_t$ 对易的 $*$-自同构 $\gamma_g\in\operatorname{Aut}({\mathcal{A}})$ 作用，则 $G$ 保持 $K_\beta$ 与 $\partial_e K_\beta$；当 $|K_\beta| > 1$ 时，$G$-不变 KMS 态可唯一分解为破缺 $G$-对称性的极端纯相之凸组合。
+> 4. **自发对称破缺**：若对称群 $G$ 以与 $\alpha_t$ 对易的 $*$-自同构 $\gamma_g\in\operatorname{Aut}({\mathcal{A}})$ 作用，则 $G$ 保持 $K_\beta$ 与 $\partial_e K_\beta$。若某个 $\varphi\in\partial_e K_\beta$ 不是 $G$-不变的，则称 $G$ 在 $\varphi$ 处自发破缺；此时对紧群 $G$，平均态 $\int_G \varphi\circ\gamma_g\,\mathrm{d} g$ 是 $G$-不变而非极端的 KMS 态，其重心分解 (10.12) 由 $\varphi$ 的 $G$-轨道上的纯相给出。
 
 **证明概要（中心 Radon–Nikodym 对应）.** 凸性与弱-$*$ 闭性由 (10.8) 直接得出，结合 Banach–Alaoglu 定理证得弱-$*$ 紧性。对 (2)–(3)，任取被 $\lambda\omega$ 控制的正线性泛函 $\varphi \in {\mathbb{R}}_+ K_\beta$（$0 \le \varphi \le \lambda\omega$）。由 GNS 表示的 Radon–Nikodym 定理，存在唯一 $T\in\mathcal{M}_\omega'$（$0\le T\le\lambda I$）使 $\varphi(A) = \langle\Omega_\omega, T\pi_\omega(A)\Omega_\omega\rangle$。因为 $\varphi$ 与 $\omega$ 同为 $\beta$-KMS 态，结合定理 10.8 可得 $T$ 与 $\Delta$ 对易且 $JTJ = T$。而 Tomita–Takesaki 定理给出 $J\mathcal{M}_\omega' J = \mathcal{M}_\omega$，故 $T = JTJ \in \mathcal{M}_\omega \cap \mathcal{M}_\omega' = \mathcal{Z}_\omega$。反之，任给 $0 \le T \in \mathcal{Z}_\omega$，因中心元与 $\mathcal{M}_\omega$ 对易且在 $\sigma_t^\omega$ 下不动，$\varphi_T(A) \coloneqq \langle\Omega_\omega, T\pi_\omega(A)\Omega_\omega\rangle$ 自动为 $\beta$-KMS 泛函。由此建立序同构 $\{\varphi\in{\mathbb{R}}_+ K_\beta : 0 \le \varphi \le \lambda\omega\} \cong \{T\in\mathcal{Z}_\omega : 0 \le T \le \lambda I\}$。因阿贝尔代数 $\mathcal{Z}_\omega$ 的正锥为格，${\mathbb{R}}_+ K_\beta$ 亦为格锥，依 Choquet–Meyer 定理 $K_\beta$ 必为 Choquet 单纯形，式 (10.12) 即中心分解；特别地 $\omega\in\partial_e K_\beta \iff \mathcal{Z}_\omega = {\mathbb{C}} I$。 $\blacksquare$
 
@@ -307,8 +307,8 @@ $$
 
 $$
 \omega_\beta\bigl(a^*(f) a(g)\bigr)
-  = \omega_\beta\bigl(a(e^{\beta(h-\mu)}g)\, a^*(f)\bigr)
-  = \langle e^{\beta(h-\mu)}g, f\rangle_{\mathfrak{h}} - \omega_\beta\bigl(a^*(f)a(e^{\beta(h-\mu)}g)\bigr),
+  = \omega_\beta\bigl(a(e^{-\beta(h-\mu)}g)\, a^*(f)\bigr)
+  = \langle e^{-\beta(h-\mu)}g, f\rangle_{\mathfrak{h}} - \omega_\beta\bigl(a^*(f)a(e^{-\beta(h-\mu)}g)\bigr),
 $$
 
 唯一解得**准自由 $\beta$-KMS 态**的两点函数 $\omega_\beta(a^*(f)a(g)) = \langle g, (I + e^{\beta(h-\mu)})^{-1} f\rangle_{\mathfrak{h}}$，高阶关联按 Wick 行列式展开。对自由费米气体 $E_k = \frac{\hbar^2|k|^2}{2m}$，单模占据数恰为 Fermi–Dirac 分布 $n_k = (e^{\beta(E_k-\mu)}+1)^{-1}$，且对一切 $\mu\in{\mathbb{R}}$ 平衡态唯一。相反，自由玻色子（CCR/Weyl 代数）对应 Bose–Einstein 分布 $(e^{\beta(E_k-\mu)}-1)^{-1}$，要求 $\mu \le \inf\operatorname{Spec}(h) = 0$；当空间维数 $\nu \ge 3$ 且粒子密度超临界时，在 $\mu\to 0^-$ 发生 Bose–Einstein 凝聚，$K_\beta$ 出现 $U(1)$ 规范对称性自发破缺的无穷多极端纯相。
@@ -417,7 +417,7 @@ $$
 $$
 \dot{r}_z = -T_1^{-1}\bigl(r_z - r_z^{\mathrm{eq}}\bigr),
   \qquad
-  \frac{\mathrm{d}}{\mathrm{d} t}(r_x + i r_y) = \bigl(-i\omega_0 - T_2^{-1}\bigr)(r_x + i r_y),
+  \frac{\mathrm{d}}{\mathrm{d} t}(r_x + i r_y) = \bigl(i\omega_0 - T_2^{-1}\bigr)(r_x + i r_y),
 $$
 
 其中 $T_1^{-1} \coloneqq \gamma_\downarrow + \gamma_\uparrow$，$T_2^{-1} \coloneqq \frac{1}{2}T_1^{-1} + \gamma_\phi$（满足 $T_2 \le 2T_1$），平衡极化 $r_z^{\mathrm{eq}} = -\tanh(\frac{\beta\omega_0}{2})$ 恰对应 Gibbs 态 $\rho_\beta = e^{-\beta H_S}/\operatorname{Tr}(e^{-\beta H_S})$。在该稳态上，任意算子对的复时间关联 $F_{A,B}(z) = \operatorname{Tr}(\rho_\beta A e^{izH_S} B e^{-izH_S})$ 在闭带 $\overline{S_\beta}$ 上精确满足 $F_{A,B}(t+i\beta) = \operatorname{Tr}(\rho_\beta \alpha_t(B) A)$。
@@ -535,7 +535,7 @@ for t in [0.0, 0.7, 1.9]:
     assert abs(np.trace(rho_beta @ A_op @ Bz) - np.trace(rho_beta @ Bt @ A_op)) < 1e-12
 ```
 
-数值验证显示：临界 TFIM 的前沿传播速度 $v_{\mathrm{num}} = 2.000$（$R^2 = 1.0000$），精确吻合 Jordan–Wigner 群速度 $v_{\mathrm{JW}} = 2.0$ 并远低于上界 $v_{\mathrm{LR}} \approx 23.64$；量子比特的相对熵严格单调衰减、迹距离收敛至 $10^{-4}$ 以下，且 GNS 细致平衡与 KMS 解析边界恒等式均在 $10^{-12}$ 机器精度内成立。
+数值验证显示：临界 TFIM 的前沿传播速度 $v_{\mathrm{num}} = 2.000$（$R^2 = 1.0000$），精确吻合 Jordan–Wigner 群速度 $v_{\mathrm{JW}} = 2.0$ 并远低于上界 $v_{\mathrm{LR}} \approx 23.66$；量子比特的相对熵严格单调衰减、迹距离收敛至 $10^{-4}$ 以下，且 GNS 细致平衡与 KMS 解析边界恒等式均在 $10^{-12}$ 机器精度内成立。
 
 > [!WARNING] 量子统计力学与开放系统中的三类典型概念误区
 > 1. **将有限体 Gibbs 密度矩阵直接外推至无限体**：热力学极限中全局 Hamilton 算子发散、$\operatorname{Tr}(e^{-\beta H})=\infty$，不同温度或纯相对应的 GNS 表示酉不等价（有限温常生成无迹 III 型因子）。无限体平衡态必须由 KMS 解析带条件而非公式 $e^{-\beta H}/Z$ 定义。
@@ -547,7 +547,7 @@ for t in [0.0, 0.7, 1.9]:
 >
 > ![矢量示意图](./figures/tikz-0151917ae2.svg)
 >
-> 在全套知识体系中，这一架构纵向打通了多卷核心理论：(1) 定理 10.8 与卷三第 22 章的 Tomita–Takesaki 模理论无缝合流，后者亦在卷八第 13 章公理化量子场论中经 Bisognano–Wichmann 定理将 Rindler 楔区模流识别为洛伦兹助推并导出 Unruh 温度；(2) 第 10.3 节的 CPTP 信道与 Choi–Kraus 结构承接卷九第 15 章量子信息论，而量子细致平衡下相对熵的衰减与卷八第 6 章动理学 H-定理及卷十第 15 章对数 Sobolev 不等式遥相呼应；(3) 当所有局域可观测量对易时，定理 10.9 的 KMS 单纯形退化为卷八第 11 章经典无限体 Gibbs 测度的 DLR 单纯形与相变理论。
+> 在全套知识体系中，这一架构纵向打通了多卷核心理论：(1) 定理 10.8 与卷三第 22 章的 Tomita–Takesaki 模理论无缝合流，后者亦在卷八第 13 章公理化量子场论中经 Bisognano–Wichmann 定理将 Rindler 楔区模流识别为洛伦兹助推并导出 Unruh 温度；(2) 第 10.3 节的 CPTP 信道与 Choi–Kraus 结构承接卷九第 15 章量子信息论，而量子细致平衡下相对熵的衰减与卷八第 6 章动理学 H-定理及卷十第 15 章对数 Sobolev 不等式遥相呼应；(3) 当相互作用各项全部取自对角可观测量代数时，KMS 态在该交换子代数上的限制恰为卷八第 11 章的经典无限体 Gibbs 测度，定理 10.9 的单纯形结构对应于 DLR 单纯形与相变理论。
 
 ## 本章习题
 

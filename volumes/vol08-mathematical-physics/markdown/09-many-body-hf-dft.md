@@ -12,7 +12,7 @@
 
 ## 9.1 全同粒子、Fock 空间与物质稳定性
 
-设单粒子态空间为可分复 Hilbert 空间 ${\mathcal{H}}_1$（自旋-$1/2$ 电子取 ${\mathcal{H}}_1 = L^2({\mathbb{R}}^3; {\mathbb{C}}^q)$，$q = 2$；无自旋玻色子取 $L^2({\mathbb{R}}^3)$）。由对称群 $S_N$ 在 ${\mathcal{H}}_1^{\otimes N}$ 上的置换酉表示 $(U_\pi\Psi)(z_1,\dots,z_N) \coloneqq \Psi(z_{\pi^{-1}(1)},\dots,z_{\pi^{-1}(N)})$，定义对称化与反对称化正交投影 $P_\pm^{(N)} \coloneqq \frac{1}{N!}\sum_{\pi \in S_N} (\pm 1)^{\operatorname{sgn}(\pi)} U_\pi$，其值域 ${\mathcal{H}}_\pm^{(N)} \coloneqq P_\pm^{(N)}{\mathcal{H}}_1^{\otimes N}$ 分别为 $N$ 玻色子子空间 $\operatorname{Sym}^N({\mathcal{H}}_1)$ 与 $N$ 费米子子空间 $\bigwedge^N {\mathcal{H}}_1$。
+设单粒子态空间为可分复 Hilbert 空间 ${\mathcal{H}}_1$（自旋-$1/2$ 电子取 ${\mathcal{H}}_1 = L^2({\mathbb{R}}^3; {\mathbb{C}}^q)$，$q = 2$；无自旋玻色子取 $L^2({\mathbb{R}}^3)$）。由对称群 $S_N$ 在 ${\mathcal{H}}_1^{\otimes N}$ 上的置换酉表示 $(U_\pi\Psi)(z_1,\dots,z_N) \coloneqq \Psi(z_{\pi(1)},\dots,z_{\pi(N)})$，定义对称化与反对称化正交投影 $P_+^{(N)} \coloneqq \frac{1}{N!}\sum_{\pi \in S_N} U_\pi$ 与 $P_-^{(N)} \coloneqq \frac{1}{N!}\sum_{\pi \in S_N} \operatorname{sgn}(\pi)\,U_\pi$，其值域 ${\mathcal{H}}_\pm^{(N)} \coloneqq P_\pm^{(N)}{\mathcal{H}}_1^{\otimes N}$ 分别为 $N$ 玻色子子空间 $\operatorname{Sym}^N({\mathcal{H}}_1)$ 与 $N$ 费米子子空间 $\bigwedge^N {\mathcal{H}}_1$。
 
 > [!NOTE] 定义 9.1（Fock 空间与 CCR/CAR 代数）
 > 在单粒子空间 ${\mathcal{H}}_1$ 上，定义**玻色/费米 Fock 空间**（bosonic/fermionic Fock space）为正交直和
@@ -177,9 +177,9 @@ $$
 >
 >   且重标密度 $Z^{-2}\rho^{\mathrm{QM}}_Z(Z^{-1/3}x)$ 在 $L^{5/3}_{\mathrm{loc}}({\mathbb{R}}^3)$ 上弱收敛于单位核电荷 TF 密度 $\rho^{\mathrm{TF}}_{Z=1}(x)$。
 
-**证明.** (1) 因 $t \mapsto t^{5/3}$ 严格凸且由 Plancherel 定理 $D(\rho, \rho) = \frac{1}{2}\int_{{\mathbb{R}}^3}\frac{4\pi}{\abs{k}^2}\abs{\hat{\rho}(k)}^2\frac{\mathrm{d}^3 k}{(2\pi)^3} \ge 0$ 为正定凸二次型，故 $\mathcal{E}^{\mathrm{TF}}$ 严格凸且弱下半连续。将 $1/\abs{x-R_a}$ 拆为紧支 $L^{5/2}$ 奇异部与有界部，由 Hölder 不等式得 $\int V\rho \ge -\varepsilon\int \rho^{5/3} - C_\varepsilon\int\rho$，确立 $L^{5/3}$ 强制性，遂由直接变分法得唯一极小元 $\rho_*$ 与乘子方程 (9.14)。
+**证明.** (1) 因 $t \mapsto t^{5/3}$ 严格凸且由 Plancherel 定理 $D(\rho, \rho) = \frac{1}{2}\int_{{\mathbb{R}}^3}\frac{4\pi}{\abs{k}^2}\abs{\hat{\rho}(k)}^2\frac{\mathrm{d}^3 k}{(2\pi)^3} \ge 0$ 为正定凸二次型，故 $\mathcal{E}^{\mathrm{TF}}$ 严格凸且弱下半连续。将 $1/\abs{x-R_a}$ 拆为紧支 $L^{5/2}$ 奇异部与有界部，由 Hölder 不等式得 $\int V\rho \ge -\varepsilon\int \rho^{5/3} - C_\varepsilon\bigl(1 + \int\rho\bigr)$，确立 $L^{5/3}$ 强制性，遂由直接变分法得唯一极小元 $\rho_*$ 与乘子方程 (9.14)。
 
-记 $M \coloneqq \int\rho_*$，方程 (9.14) 蕴含分布 Poisson 方程 $-\Delta\Phi_{\mathrm{TF}} = 4\pi(\sum_a Z_a\delta_{R_a} - \rho_*)$。若 $M > Z_{\mathrm{tot}}$，则当 $\abs{x} \to \infty$ 时球平均 $\bar{\Phi}_{\mathrm{TF}}(r) \sim \frac{Z_{\mathrm{tot}} - M}{r} < 0$；但在 $\Phi_{\mathrm{TF}} \le 0$ 处 $\rho_* = 0$，于是大球外 $\Phi_{\mathrm{TF}}$ 调和且趋零，按调和函数极大值原理不可能在无穷远取负首项系数，矛盾。反之若 $M < \min(N, Z_{\mathrm{tot}})$，则必有 $\mu = 0$ 且无穷远处 $\Phi_{\mathrm{TF}}(x) \sim \frac{Z_{\mathrm{tot}} - M}{\abs{x}} > 0$，代入 (9.14) 导出 $\rho_*(x) \sim c\abs{x}^{-3/2} \notin L^1({\mathbb{R}}^3)$，亦矛盾。因此必有 $M = \min(N, Z_{\mathrm{tot}})$。
+记 $M \coloneqq \int\rho_*$，方程 (9.14) 蕴含分布 Poisson 方程 $-\Delta\Phi_{\mathrm{TF}} = 4\pi(\sum_a Z_a\delta_{R_a} - \rho_*)$。若 $M > Z_{\mathrm{tot}}$，则当 $\abs{x} \to \infty$ 时球平均 $\bar{\Phi}_{\mathrm{TF}}(r) \sim \frac{Z_{\mathrm{tot}} - M}{r} < 0$；但在开集 $\{\Phi_{\mathrm{TF}} < 0\}$ 上 $\rho_* = 0$，故 $\Phi_{\mathrm{TF}}$ 在其中调和，在其边界上为零且在无穷远处趋零，由极大值原理该开集为空，矛盾。反之若 $M < \min(N, Z_{\mathrm{tot}})$，则必有 $\mu = 0$ 且无穷远处 $\Phi_{\mathrm{TF}}(x) \sim \frac{Z_{\mathrm{tot}} - M}{\abs{x}} > 0$，代入 (9.14) 导出 $\rho_*(x) \sim c\abs{x}^{-3/2} \notin L^1({\mathbb{R}}^3)$，亦矛盾。因此必有 $M = \min(N, Z_{\mathrm{tot}})$。
 
 (2) 标度律 $E^{\mathrm{TF}}(Z) = Z^{7/3}E^{\mathrm{TF}}(1)$ 的直接推导见习题 9.3。在重原子极限下，将 ${\mathbb{R}}^3$ 按特征尺度 $Z^{-1/3}$ 剖分为边长 $\ell \ll Z^{-1/3}$ 的 Dirichlet/Neumann 小立方体，配合相干态局域化分别给出匹配半经典常数的上下界 $E^{\mathrm{QM}}(Z) = E^{\mathrm{TF}}(Z) + o(Z^{7/3})$；将外势微扰 $V \mapsto V + \lambda Z^{4/3}W(Z^{1/3}x)$ 代入同一极限并对凹函数在 $\lambda = 0$ 处应用导数收敛定理，即证重标密度的弱收敛。 $\blacksquare$
 
@@ -281,7 +281,7 @@ $$
 >   \coloneqq \int_{{\mathbb{R}}^3} \Bigl(\frac{1}{2}\abs{\nabla\phi(x)}^2 + V_{\mathrm{ext}}(x)\abs{\phi(x)}^2 + 2\pi a\abs{\phi(x)}^4\Bigr)\mathrm{d} x \tag{9.22}
 > $$
 >
-> 及其在单位球面 $\norm{\phi}_2 = 1$ 上的唯一正极小元 $\phi^{\mathrm{GP}}$（满足 GP 方程 $(-\frac{1}{2}\Delta + V_{\mathrm{ext}} + 4\pi a\abs{\phi}^2)\phi = \mu\phi$）。则在 $N \to \infty$ 极限下（Lieb–Seiringer–Yngvason 定理）：
+> 及其在单位球面 $\norm{\phi}_2 = 1$ 上的唯一正极小元 $\phi^{\mathrm{GP}}$（满足 GP 方程 $(-\frac{1}{2}\Delta + V_{\mathrm{ext}} + 4\pi a\abs{\phi}^2)\phi = \mu\phi$）。由 Lieb–Seiringer–Yngvason 与 Lieb–Seiringer 的定理，在 $N \to \infty$ 极限下有：
 >
 > 1. **（基态能量收敛）** $\lim_{N\to\infty} \frac{E_0(N)}{N} = \mathcal{E}^{\mathrm{GP}}_a[\phi^{\mathrm{GP}}]$；
 > 2. **（$100\%$ 玻色–爱因斯坦凝聚）** 归一化 1-RDM 在迹范数下收敛至秩一投影：
@@ -305,7 +305,7 @@ $$
   = 2\pi a N \int_{{\mathbb{R}}^3}\abs{\phi}^4\,\mathrm{d} x + o(N).
 $$
 
-这揭示了有效耦合 $2\pi a\int\abs{\phi}^4$ 实为“裸势能 + 短程关联动能”之重整化总和。反向能量下界由 Dyson 引理将硬核势 $v_N$ 替换为积分值恰为 $4\pi a_N$ 的较软势（代价仅消耗极小高动量动能），再经相干态局域化归结至 $\mathcal{E}^{\mathrm{GP}}_a$，最后由 $\mathcal{E}^{\mathrm{GP}}_a$ 对 $\abs{\phi}^2$ 的严格凸性导出 (9.23)。 $\blacksquare$
+这揭示了有效耦合 $2\pi a\int\abs{\phi}^4$ 实为“裸势能 + 短程关联动能”之重整化总和。反向能量下界由 Dyson 引理将硬核势 $v_N$ 替换为积分值恰为 $4\pi a_N$ 的较软势，代价是用去高动量部分的动能，再经相干态局域化归结至 $\mathcal{E}^{\mathrm{GP}}_a$，最后由 $\mathcal{E}^{\mathrm{GP}}_a$ 对 $\abs{\phi}^2$ 的严格凸性导出 (9.23)。 $\blacksquare$
 
 为刻画凝聚体之上的元激发谱，转至周期立方盒 $\Lambda = [0, L]^3$（体积 $V = L^3$，均匀密度 $\rho = N/V$，倒格矢 $k \in \Lambda^* \coloneqq \frac{2\pi}{L}{\mathbb{Z}}^3$）中具非负实偶 Fourier 变换 $\hat{v}(k) \ge 0$ 的弱排斥玻色气体，其二次量子化哈密顿量为
 
@@ -333,15 +333,18 @@ $$
 > $$
 >
 >   其中 $E_{\mathrm{Bog}} = \frac{1}{2}\rho N\hat{v}(0) + \frac{1}{2}\sum_{k\neq 0}\bigl(\omega(k) - A_k\bigr)$。
-> 2. **（声子线性色散与 Landau 超流判准）** 若 $\hat{v}(0) > 0$，则长波极限呈现线性声子色散 $\omega(k) = c_s\abs{k} + O(\abs{k}^3)$（声速 $c_s \coloneqq \sqrt{\rho\hat{v}(0)} > 0$），且流体相对管壁无耗散流动的**Landau 临界速度**严格为正：
+> 2. **（声子线性色散与 Landau 超流判准）** 若 $\hat{v} \in C^2$ 且 $\hat{v}(0) > 0$，则长波极限呈现线性声子色散 $\omega(k) = c_s\abs{k} + O(\abs{k}^3)$（声速 $c_s \coloneqq \sqrt{\rho\hat{v}(0)} > 0$），且流体相对管壁无耗散流动的**Landau 临界速度**严格为正：
 >
 > $$
-> v_c \coloneqq \inf_{k \neq 0} \frac{\omega(k)}{\abs{k}} = c_s > 0. \tag{9.28}
+> v_c \coloneqq \inf_{k \neq 0} \frac{\omega(k)}{\abs{k}}
+>     = \inf_{k \neq 0}\sqrt{\frac{\abs{k}^2}{4} + \rho\hat{v}(k)} > 0. \tag{9.28}
 > $$
+>
+>   当 $\rho\bigl(\hat{v}(0) - \hat{v}(k)\bigr) \le \frac{1}{4}\abs{k}^2$ 对一切 $k$ 成立时，$v_c = c_s$。
 
 **证明.** (1) 由 $u_k = u_{-k}$、$v_k = v_{-k}$ 与 $u_k^2 - v_k^2 = 1$ 立验 $[b_k, b_p^*] = (u_k^2 - v_k^2)\delta_{kp} = \delta_{kp}$ 与 $[b_k, b_p] = (u_k v_p - v_k u_p)\delta_{k,-p} = 0$。反解 $a_k = u_k b_k - v_k b_{-k}^*$ 代入 (9.26) 并利用 $b_{-k} b_{-k}^* = b_{-k}^* b_{-k} + 1$、$u_k^2 + v_k^2 = \cosh(2\theta_k)$、$2u_k v_k = \sinh(2\theta_k)$：非对角项 $b_k^* b_{-k}^* + b_k b_{-k}$ 的系数为 $-A_k\sinh(2\theta_k) + B_k\cosh(2\theta_k) = 0$；对角项 $b_k^* b_k + b_{-k}^* b_{-k}$ 系数为 $A_k\cosh(2\theta_k) - B_k\sinh(2\theta_k) = \sqrt{A_k^2 - B_k^2} = \omega(k)$；常数项为 $A_k(\cosh(2\theta_k) - 1) - B_k\sinh(2\theta_k) = \omega(k) - A_k$。对全体 $k \neq 0$ 求和并乘以 $1/2$ 即得 (9.27)。
 
-(2) 流体相对静止管壁以速度 $\mathbf{v}$ 运动时，在流体静止系中激发出动量为 $\mathbf{k}$、能量为 $\omega(\mathbf{k})$ 的准粒子，经伽利略变换回到管壁系后总能量改变量为 $\Delta E = \omega(\mathbf{k}) + \mathbf{k}\cdot\mathbf{v}$。耗散在能量–动量守恒下被禁止当且仅当对一切 $\mathbf{k} \neq 0$ 有 $\Delta E > 0$，即 $\abs{\mathbf{v}} < \inf_{k \neq 0}\frac{\omega(k)}{\abs{k}}$。在短程排斥近似 $\hat{v}(k) \approx \hat{v}(0) > 0$ 下，$\frac{\omega(k)}{\abs{k}} = \sqrt{\frac{\abs{k}^2}{4} + \rho\hat{v}(k)}$ 的下确界于 $\abs{k} \to 0$ 处达到 $c_s = \sqrt{\rho\hat{v}(0)} > 0$。 $\blacksquare$
+(2) 流体相对静止管壁以速度 $\mathbf{v}$ 运动时，在流体静止系中激发出动量为 $\mathbf{k}$、能量为 $\omega(\mathbf{k})$ 的准粒子，经伽利略变换回到管壁系后总能量改变量为 $\Delta E = \omega(\mathbf{k}) + \mathbf{k}\cdot\mathbf{v}$。耗散在能量–动量守恒下被禁止当且仅当对一切 $\mathbf{k} \neq 0$ 有 $\Delta E > 0$，即 $\abs{\mathbf{v}} < \inf_{k \neq 0}\frac{\omega(k)}{\abs{k}}$。因 $\hat{v} \ge 0$ 连续且 $\hat{v}(0) > 0$，$\frac{\omega(k)}{\abs{k}} = \sqrt{\frac{\abs{k}^2}{4} + \rho\hat{v}(k)}$ 在 $k = 0$ 附近与远离 $k = 0$ 处均有正下界，即 $v_c > 0$。该式在 $\abs{k} \to 0$ 时趋于 $c_s = \sqrt{\rho\hat{v}(0)}$，而当 $\rho(\hat{v}(0) - \hat{v}(k)) \le \frac{1}{4}\abs{k}^2$ 时处处不小于 $c_s$，此时 $v_c = c_s$。 $\blacksquare$
 
 #### 例 9.12（硬球玻色气体散射长度与理想 BEC 非超流性）
 
@@ -360,7 +363,7 @@ $$
 若存在 $v \in X^*$ 使 $H(v)$ 的某个纯基态 $\Psi$ 满足 $\rho_\Psi = \rho$，则称 $\rho$ 为**纯态 $v$-可表示的**（记入集合 $\mathcal{V}_N$）。
 
 > [!IMPORTANT] 定理 9.13（Hohenberg–Kohn 第一与第二定理）
-> 设外势 $v_1, v_2 \in X^*$ 满足唯一延拓性质（UCP，例如 $v_1 - v_2 \in L^{3/2}_{\mathrm{loc}}({\mathbb{R}}^3)$ 使基态波函数不在任何正测度集上恒为零）。
+> 设外势 $v_1, v_2 \in X^*$ 满足唯一延拓性质（UCP）：$H(v_1)$ 与 $H(v_2)$ 的基态波函数不在任何正测度集上恒为零。当 $v_1, v_2 \in L^p_{\mathrm{loc}}({\mathbb{R}}^3)$（$p > 2$）时此性质成立，库仑势即属此类。
 >
 > 1. **（HK 第一定理）** 若 $H(v_1)$ 与 $H(v_2)$ 各自存在基态 $\Psi_1, \Psi_2 \in \mathcal{W}_N$ 满足 $\rho_{\Psi_1} = \rho_{\Psi_2} \eqqcolon \rho$，则 $v_1 - v_2$ 几乎处处为常数（且 $\Psi_1, \Psi_2$ 为二者共同基态）。
 > 2. **（HK 第二定理）** 在 $\mathcal{V}_N$ 上定义普适泛函 $F_{\mathrm{HK}}(\rho) \coloneqq \langle \Psi_\rho \vert H_0 \vert \Psi_\rho \rangle$（与简并基态选取无关），则对一切具基态的 $v \in X^*$，
@@ -383,7 +386,7 @@ $$
 
 #### 例 9.14（$v$-可表示性障碍的显式反例）
 
-物理自然的**$N$-可表示密度集**为 $\mathcal{I}_N \coloneqq \{\rho \in L^1({\mathbb{R}}^3) : \rho \ge 0,\ \sqrt{\rho} \in H^1({\mathbb{R}}^3),\ \int_{{\mathbb{R}}^3}\rho = N\} \subset X$，但纯态 $v$-可表示集 $\mathcal{V}_N \subsetneq \mathcal{I}_N$ 既非凸亦无显式刻画：(1) 任取在某非空开球 $B \subset {\mathbb{R}}^3$ 上恒为零的光滑密度 $\rho \in \mathcal{I}_N$，可在 ${\mathbb{R}}^3 \setminus B$ 上由 $N$ 个正交光滑轨道构造对应 Slater 行列式，却因 UCP 不可能成为任何势 $v \in X^*$ 的基态密度；(2) 若 $H(v)$ 具简并基态（如开壳层原子 $2p$ 多重态）且各纯态密度 $\rho_1, \dots, \rho_d$ 不全相同，其系综凸组合 $\bar{\rho} = \sum_k w_k \rho_k$ 一般不由任意纯基态实现，且按 HK 第一定理的系综版无法靠微调外势变为纯态 $v$-可表示。
+物理自然的**$N$-可表示密度集**为 $\mathcal{I}_N \coloneqq \{\rho \in L^1({\mathbb{R}}^3) : \rho \ge 0,\ \sqrt{\rho} \in H^1({\mathbb{R}}^3),\ \int_{{\mathbb{R}}^3}\rho = N\} \subset X$，但纯态 $v$-可表示集 $\mathcal{V}_N \subsetneq \mathcal{I}_N$ 既非凸亦无显式刻画：(1) 任取在某非空开球 $B \subset {\mathbb{R}}^3$ 上恒为零的光滑密度 $\rho \in \mathcal{I}_N$，可在 ${\mathbb{R}}^3 \setminus B$ 上由 $N$ 个正交光滑轨道构造对应 Slater 行列式，却不可能是任何满足 UCP 的势 $v \in X^*$ 的基态密度；(2) 若 $H(v)$ 具简并基态（如开壳层原子 $2p$ 多重态）且各纯态密度 $\rho_1, \dots, \rho_d$ 不全相同，其系综凸组合 $\bar{\rho} = \sum_k w_k \rho_k$ 一般不由任意纯基态实现，且按 HK 第一定理的系综版无法靠微调外势变为纯态 $v$-可表示。
 
 为消除 $\mathcal{V}_N$ 的定义域障碍并建立完整凸对偶结构（衔接卷十第 11 章），记 $\mathcal{D}_N$ 为 $N$ 费米子有限动能密度矩阵 $\Gamma = \sum_k w_k \ket{\Psi_k}\bra{\Psi_k}$（$w_k \ge 0,\ \sum w_k = 1$）构成的凸集。在 $X$ 上定义 **Levy–Lieb 纯态泛函** $F_{\mathrm{LL}}$、系综搜索泛函 $F_{\mathrm{DM}}$ 与 **Lieb 凸对偶泛函** $F_{\mathrm{L}}$（$\rho \notin \mathcal{I}_N$ 时搜索泛函取 $+\infty$）：
 
@@ -432,7 +435,7 @@ $$
 > 3. **（一维两电子精确共动映射）** 在 ${\mathbb{R}}$ 上，对正连续密度 $\rho$（$\int_{\mathbb{R}} \rho = 2$，累积分布 $F(x) \coloneqq \frac{1}{2}\int_{-\infty}^x\rho(t)\,\mathrm{d} t$）及严格凸递减势 $w(\abs{x-y})$（$w' < 0,\ w'' > 0$），(9.36) 的唯一最优传输计划支集集中在确定性**共动映射** $y = T(x) \coloneqq F^{-1}\bigl((F(x) + \tfrac{1}{2})\bmod 1\bigr)$ 的图上。
 
 **证明.** (1) 将 $F_{\mathrm{L}} = T_s + D + E_{\mathrm{xc}}$ 代入 (9.34)，对正交轨道 $\{\phi_i\}_{i=1}^N$（约束 $\braket{\phi_i}{\phi_j} = \delta_{ij}$）变分并酉对角化乘子矩阵即得 (9.35)。
-(2) 由动能非负，任意 $\Gamma \in \mathcal{D}_N$ 诱导的对称概率测度 ${\mathbb{P}}_\Gamma \in \Pi_N(\rho/N)$ 立即给出 $F_{\mathrm{L}}^\hbar(\rho) \ge V_{\mathrm{ee}}^{\mathrm{SCE}}(\rho)$；反之，将任意 ${\mathbb{P}} \in \Pi_N(\rho/N)$ 与尺度 $\hbar^{1/2}$ 高斯核卷积后构造反对称化波包，在远离对角集处交换干涉指数衰减而动能趋零，即证上界收敛。
+(2) 由动能非负，任意 $\Gamma \in \mathcal{D}_N$ 诱导的对称概率测度 ${\mathbb{P}}_\Gamma \in \Pi_N(\rho/N)$ 立即给出 $F_{\mathrm{L}}^\hbar(\rho) \ge V_{\mathrm{ee}}^{\mathrm{SCE}}(\rho)$；反之，将任意 ${\mathbb{P}} \in \Pi_N(\rho/N)$ 与尺度 $\hbar^{1/2}$ 高斯核卷积，将边际密度校正回 $\rho$ 后构造反对称化波包，在远离对角集处交换干涉指数衰减而动能趋零，即证上界收敛。
 (3) 记中位数 $a \coloneqq F^{-1}(1/2)$，则 $T$ 为保测对合映射，将 $(-\infty, a)$ 单调递增映至 $(a, \infty)$。构造 Kantorovich 对偶势 $u \in C({\mathbb{R}}) \cap C^1({\mathbb{R}}\setminus\{a\})$ 使 $u'(x) = -w'(T(x)-x) > 0$（$x < a$）且 $u'(x) = w'(x - T(x)) < 0$（$x > a$），调节常项使 $u(x) + u(T(x)) = w(\abs{x - T(x)})$（对 $x < a$ 求导得 $u'(x) + u'(T(x))T'(x) - w'(T(x)-x)(T'(x)-1) \equiv 0$，故全直线成立）。检验 $g_x(y) \coloneqq u(x) + u(y) - w(\abs{x-y}) \le 0$：固定 $x < a$，在 $(a, \infty)$ 上 $g_x'(y) = w'(y - T(y)) - w'(y - x)$，由 $T$ 递增及 $w'' > 0$ 知其在 $(a, T(x))$ 正、在 $(T(x), \infty)$ 负，故在 $y = T(x)$ 处取唯一最大值 $0$；在 $(x, a)$ 上 $g_x'(y) = -w'(T(y)-y) - w'(y-x) > 0$，故 $g_x(y) < g_x(a) < 0$；对 $y < x < a$ 由对称性 $g_x(y) = g_y(x) < 0$，同理可证 $a < x < y$ 时 $g_x(y) < 0$。故 $u$ 对偶容许且在 ${\mathbb{P}}_T = (\mathrm{id}, T)_\#(\frac{\rho}{2}\,\mathrm{d} x)$ 支集上取等，证毕最优性。 $\blacksquare$
 
 > [!WARNING] 量子多体、Hartree–Fock 与 DFT 中的四类常见误区

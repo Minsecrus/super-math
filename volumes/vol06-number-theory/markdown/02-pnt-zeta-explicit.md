@@ -68,7 +68,7 @@ $$
 \vartheta(x) = \pi(x)\ln x - \int_2^x \frac{\pi(t)}{t}\,\mathrm{d} t
 $$
 
-及 $\int_2^x \frac{\pi(t)}{t}\,\mathrm{d} t = O\bigl(\int_2^x \frac{\mathrm{d} t}{\ln t}\bigr) = O(x/\ln x) = o(x)$ 立得 $\vartheta(x)\sim x$。最后由 L'H\^opital 法则，$\lim_{x\to\infty} \frac{\operatorname{Li}(x)}{x/\ln x} = \lim_{x\to\infty}\frac{1/\ln x}{1/\ln x - 1/\ln^2 x} = 1$。 $\blacksquare$
+及 $\int_2^x \frac{\pi(t)}{t}\,\mathrm{d} t = O\bigl(\int_2^x \frac{\mathrm{d} t}{\ln t}\bigr) = O(x/\ln x) = o(x)$ 立得 $\vartheta(x)\sim x$。最后由 L'Hôpital 法则，$\lim_{x\to\infty} \frac{\operatorname{Li}(x)}{x/\ln x} = \lim_{x\to\infty}\frac{1/\ln x}{1/\ln x - 1/\ln^2 x} = 1$。 $\blacksquare$
 
 #### 例 2.3（Chebyshev 初等线性上下界）
 
@@ -199,7 +199,7 @@ $$
   = \frac{y^c}{\pi T|\ln y|}.
 $$
 
-同时改用左端在实轴左侧的圆弧闭合（或用 $|s|\ge T$ 的半圆 $C_{\mathrm{right}}$ 半径 $R=\sqrt{c^2+T^2}$）：在圆弧 $\{Re^{i\theta} : |\theta|\le \arccos(c/R)\}$ 上恒有 $|y^s| \le y^c$ 且弧长至多 $\pi R$，故 $|I| \le \frac{1}{2\pi}\cdot \frac{y^c}{R}\cdot \pi R = \frac{y^c}{2} < y^c$。
+同时改用以原点为心、半径 $R=\sqrt{c^2+T^2}$ 的右圆弧 $\{Re^{i\theta} : |\theta|\le \arccos(c/R)\}$ 闭合：其上 $\operatorname{Re} s \ge c$，故恒有 $|y^s| \le y^c$ 且弧长小于 $\pi R$，从而 $|I| \le \frac{1}{2\pi}\cdot \frac{y^c}{R}\cdot \pi R = \frac{y^c}{2} < y^c$。
 
 当 $y > 1$ 时，向左闭合矩形 $[-M\pm iT, c\pm iT]$ 并令 $M\to+\infty$，仅拾取原点处留数 $1$；水平射线给出误差界 $\frac{y^c}{\pi T\ln y}$，而左侧大圆弧给出误差界 $y^c$。综合三者即证。 $\blacksquare$
 
@@ -238,7 +238,7 @@ $$
     - \operatorname{Re}\frac{\zeta'}{\zeta}(\sigma + 2it) \ge 0,
 $$
 
-  立得 $\frac{4}{\sigma - \beta} \le \frac{3}{\sigma - 1} + 8C\ln(|t|+2)$。取 $\sigma = 1 + \frac{\delta}{\ln(|t|+2)}$（选 $\delta > 0$ 使 $8C\delta < \frac{1}{2}$），解出 $\sigma - \beta \ge \frac{4\delta}{3 + 1/2} = \frac{8}{7}\delta$，即 $1 - \beta \ge \frac{\delta}{7\ln(|t|+2)}$（对 $|t| < 2$ 由紧集与定理 2.4 补全）。
+  立得 $\frac{4}{\sigma - \beta} \le \frac{3}{\sigma - 1} + 8C\ln(|t|+2)$。取 $\sigma = 1 + \frac{\delta}{\ln(|t|+2)}$（选 $\delta \in (0, 1)$ 使 $8C\delta < \frac{1}{2}$），解出 $\sigma - \beta \ge \frac{4\delta}{(3 + 1/2)\ln(|t|+2)} = \frac{8\delta}{7\ln(|t|+2)}$，即 $1 - \beta \ge \frac{\delta}{7\ln(|t|+2)}$（对 $|t| < 2$ 由紧集与定理 2.4 补全）。
 
   **(2)** 在 $\operatorname{Re} s > 1$ 上对 $-\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=1}^\infty \Lambda(n) n^{-s}$ 应用引理 2.6（取 $c = 1 + 1/\ln x$，并取截断高度 $T \ge 2$ 远离零点使 $|\operatorname{Im}\rho - T| \gg 1/\ln T$）得截断显式公式
 
@@ -246,12 +246,12 @@ $$
 \psi(x) = x - \sum_{|\operatorname{Im}\rho|\le T} \frac{x^\rho}{\rho} + O\!\left(\frac{x\ln^2(xT)}{T} + \ln x\right).
 $$
 
-  将 (1) 的无零点区域代入每个非平凡零点（利用 $N(T) = O(T\ln T)$ 及零点实部 $\le 1 - c/\ln T$），得
+  将 (1) 的无零点区域代入每个非平凡零点（利用 $N(T) = O(T\ln T)$ 及零点实部 $\le 1 - c/\ln(T+2)$），得
 
 $$
 \left|\sum_{|\operatorname{Im}\rho|\le T}\frac{x^\rho}{\rho}\right|
-    \ll x^{1 - c/\ln T}\sum_{|\operatorname{Im}\rho|\le T}\frac{1}{|\rho|}
-    \ll x\exp\!\left(-\frac{c\ln x}{\ln T}\right)\ln^2 T.
+    \ll x^{1 - c/\ln(T+2)}\sum_{|\operatorname{Im}\rho|\le T}\frac{1}{|\rho|}
+    \ll x\exp\!\left(-\frac{c\ln x}{\ln(T+2)}\right)\ln^2 T.
 $$
 
   平衡两误差项 $\frac{\ln x}{\ln T} = \ln T$，取 $\ln T = \sqrt{c\ln x}$ 即得 $\psi(x) = x + O(x e^{-c'\sqrt{\ln x}})$（再经命题 2.2 与分部求和转至 $\pi(x) - \operatorname{Li}(x)$）。另一方面，固定 $x > 1$ 令 $T \to \infty$ 并把围道向左推至 $\operatorname{Re} s \to -\infty$，留数定理依次拾取 $s=1$（留数 $x$）、全体非平凡零点 $\rho$（$-x^\rho/\rho$）、$s=0$（$-\zeta'(0)/\zeta(0) = -\ln(2\pi)$）以及负偶数平凡零点 $s=-2m$（$x^{-2m}/(2m)$），精确得出 von Mangoldt 显式公式。 $\blacksquare$
@@ -444,7 +444,7 @@ if __name__ == "__main__":
 
 1. **2.1** **[基础]**  验证 von Mangoldt 恒等式 $\sum_{d\mid n} \Lambda(d) = \ln n$（对一切 $n \ge 1$），并据此证明在 $\operatorname{Re} s > 1$ 上成立 $-\zeta'(s)/\zeta(s) = \sum_{n=1}^\infty \Lambda(n) n^{-s}$ 与 $\ln\zeta(s) = \sum_{n=2}^\infty \frac{\Lambda(n)}{\ln n} n^{-s}$。
 2. **2.2** **[基础]**  按例 2.3 的思路，精确证明对一切 $n \ge 1$ 均有 $\vartheta(2n) - \vartheta(n) \le (2\ln 2)n$，再用归纳法证明对一切实数 $x \ge 1$ 均有 $\vartheta(x) \le (4\ln 2)x$（提示：取 $n$ 为偶数/奇数分别缩减区间）。
-3. **2.3** **[进阶]**  设 $s = \sigma + it$ 满足 $\sigma > 1$。证明若存在单调非降函数 $g:[1,\infty)\to[0,\infty)$ 使 $\int_1^\infty \frac{g(x)-x}{x^2}\,\mathrm{d} x$ 收敛，则必有 $\lim_{x\to\infty} g(x)/x = 1$（补全定理 2.5(2) 中的上下极限两个反证不等式 $\alpha - 1 - \ln\alpha > 0$ 与 $1 - \beta + \ln\beta < 0$）；再举出一个非单调有界函数 $h(x)$ 使 $\int_1^\infty \frac{h(x)}{x^2}\,\mathrm{d} x$ 收敛但 $h(x)/x$ 不趋于 $0$（或 $h(x)$ 不趋于 $0$，改为考察 $g(x)=x+h(x)$）。
+3. **2.3** **[进阶]**  证明若单调非降函数 $g:[1,\infty)\to[0,\infty)$ 满足 $\int_1^\infty \frac{g(x)-x}{x^2}\,\mathrm{d} x$ 收敛，则必有 $\lim_{x\to\infty} g(x)/x = 1$（补全定理 2.5(2) 中的上下极限两个反证不等式 $\alpha - 1 - \ln\alpha > 0$ 与 $1 - \beta + \ln\beta < 0$）；再举出一个非单调函数 $g:[1,\infty)\to[0,\infty)$（且 $g(x)/x$ 有界），使 $\int_1^\infty \frac{g(x)-x}{x^2}\,\mathrm{d} x$ 收敛但 $\lim_{x\to\infty} g(x)/x$ 不存在。
 4. **2.4** **[进阶]**  利用 Mertens 第一、第二定理（命题 2.8）与素数幂计数证明函数 $\omega(n) \coloneqq \#\{p : p\mid n\}$（互异素因子个数）在 $[1, x]$ 上的均值与方差满足 Hardy–Ramanujan 估计：
 
 $$
@@ -453,7 +453,7 @@ $$
     \frac{1}{x}\sum_{n\le x}\bigl(\omega(n) - \ln\ln x\bigr)^2 = O(\ln\ln x)
 $$
 
-  （注：精确主项为 $\ln\ln x$，这就是 Tur\'an 简洁证明）。
+  （注：精确主项为 $\ln\ln x$，这就是 Turán 简洁证明）。
 5. **2.5** **[挑战]**  证明对模 $4$ 非主实特征 $\chi_{-4}(n) = (-1)^{(n-1)/2}$（奇 $n$）与模 $3$ 非主实特征 $\chi_{-3}(n) = \left(\frac{n}{3}\right)$，精确成立
 
 $$

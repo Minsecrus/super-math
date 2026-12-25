@@ -252,9 +252,9 @@ J(x,t;k) = \begin{pmatrix} 1 - |r(k)|^2 & -\overline{r(k)}\,e^{-\theta(k;x,t)} \
 $$
 
 > [!IMPORTANT] 定理 2.10（Deift–Zhou 非线性最速下降法与长时间三区渐近）
-> 设初值 $u_0\in{\mathcal{S}}({\mathbb{R}})$ 无束缚态且 $r(k)\not\equiv 0$。沿相位函数 $\theta(k;x,t)$ 的最速下降射线 $\operatorname{Re}\theta = 0$，利用 $J(k)$ 的上–下与下–对角–上三角矩阵分解将实轴跳跃围道解析变形，使远离驻相点的跳跃阵在 $t\to +\infty$ 时指数趋近 $I_2$，仅在驻相点处留存局部模型 RH 问题，由此导出 KdV 色散解的三个渐近区域：
+> 设初值 $u_0\in{\mathcal{S}}({\mathbb{R}})$ 无束缚态，$r(k)\not\equiv 0$ 且 $|r(0)| < 1$。按 $\operatorname{Re}\theta(k;x,t)$ 在实轴两侧的符号选用 $J(k)$ 的上–下或下–对角–上三角矩阵分解，将实轴跳跃围道形变到各因子指数衰减的区域，使远离驻相点的跳跃阵在 $t\to +\infty$ 时指数趋近 $I_2$，仅在驻相点处留存局部模型 RH 问题，由此导出 KdV 色散解的三个渐近区域：
 >
-> 1. **右半区（$x > C t^{1/3}$，$C>0$）**：无实驻相点，解超多项式快速衰减（若 $N > 0$，此区仅现 $N$ 个渐近分离的孤子）。
+> 1. **右半区（$x \ge C t$，$C>0$）**：无实驻相点，解超多项式快速衰减（若 $N > 0$，此区仅现 $N$ 个渐近分离的孤子）。
 > 2. **Painlevé II 过渡区（$|x| \le M t^{1/3}$）**：两驻相点 $k_\pm = \pm\sqrt{-x/(12t)}$ 在 $k = 0$ 处汇合，局部模型 RH 问题恰为 $\mathrm{P_{II}}$ 等单值问题，给出自相似标度律
 >
 > $$
@@ -262,7 +262,7 @@ $$
 > $$
 >
 >     其中 $q(z)$ 为 $\mathrm{P_{II}}$ 方程 $q'' = z q + 2 q^3$ 满足 $q(z)\sim r(0)\,\mathrm{Ai}(z)$（$z\to+\infty$）的唯一 **Ablowitz–Segur 解**。
-> 3. **色散振荡尾区（$x < -C t^{1/3}$）**：在两非退化驻相点 $\pm k_0$（$k_0 \coloneqq \sqrt{-x/(12t)}$）处局部模型化为抛物柱面函数 RH 问题，得 $O(t^{-1/2})$ 调制波列
+> 3. **色散振荡尾区（$x \le -C t$）**：在两非退化驻相点 $\pm k_0$（$k_0 \coloneqq \sqrt{-x/(12t)}$）处局部模型化为抛物柱面函数 RH 问题，得 $O(t^{-1/2})$ 调制波列
 >
 > $$
 > u(x,t) = -\sqrt{\frac{4 k_0\nu(k_0)}{3 t}}\,\sin\!\Bigl(16 t k_0^3 - \nu(k_0)\ln(192 t k_0^3) + \phi_0(k_0)\Bigr) + O(t^{-1}\ln t),
@@ -292,7 +292,7 @@ $$
 > [!IMPORTANT] 定理 2.11（Toda 格的 Lax 表示、Symes QR 分解与 Moser 散射）
 > 在 Flaschka 变量 (2.16) 下，Toda 正则方程等价于 Lax 方程 $\dot{L} = [B, L]$，且 $n$ 个谱不变量 $I_k = \frac{1}{k}\operatorname{Tr}(L^k)$ 两两对合，系统 Liouville 可积。进一步：
 >
-> 1. **Symes QR 等谱流**：将 $e^{t L(0)}$ 唯一分解为 $e^{t L(0)} = Q(t) R(t)$（$Q(t)\in\mathrm{SO}(n)$，$R(t)$ 为对角元全正的上三角阵），则 $L(t) = Q(t)^T L(0) Q(t)$，从而整数时刻 $t\in{\mathbb{Z}}$ 的 Toda 流恰是 $e^{L(0)}$ 迭代 QR 算法的连续插值。
+> 1. **Symes QR 等谱流**：将 $e^{t L(0)}$ 唯一分解为 $e^{t L(0)} = Q(t) R(t)$（$Q(t)\in\mathrm{SO}(n)$，$R(t)$ 为对角元全正的上三角阵），则 $L(t) = Q(t)^T L(0) Q(t)$，从而 $e^{L(k)}$（$k\in{\mathbb{N}}$）恰为对 $e^{L(0)}$ 作 $k$ 步 QR 迭代的结果，Toda 流是 QR 算法的连续插值。
 > 2. **Moser 有理散射解**：$L(0)$ 具 $n$ 个互异实特征值 $\lambda_1 > \dots > \lambda_n$，记单位特征向量首分量 $r_j(t) \coloneqq \langle e_1, v_j(t)\rangle > 0$。Weyl 预解元 $R_{11}(\lambda, t) \coloneqq \langle e_1, (\lambda I_n - L(t))^{-1} e_1\rangle = \sum_{j=1}^n \frac{r_j(t)^2}{\lambda - \lambda_j}$ 的留数权重按显式指数律演化：
 >
 > $$
@@ -312,7 +312,7 @@ $$
 
 ### 2.3.2 Kowalevski–Painlevé 检验、等单值变形与 Ward 猜想
 
-复域上非线性 ODE 的奇点位置可随积分常数移动，称为**可移动奇点**（movable singularity）：例如 $w' + w^2 = 0$ 之解 $(z - z_0)^{-1}$ 仅有可移动极点，而 $w' + w^3 = 0$ 之解 $(2(z - z_0))^{-1/2}$ 与 $w' + e^w = 0$ 之解 $\ln(z - z_0)$ 则分别引入可移动代数支点与对数支点。
+复域上非线性 ODE 的奇点位置可随积分常数移动，称为**可移动奇点**（movable singularity）：例如 $w' + w^2 = 0$ 之解 $(z - z_0)^{-1}$ 仅有可移动极点，而 $w' + w^3 = 0$ 之解 $(2(z - z_0))^{-1/2}$ 与 $w' + e^w = 0$ 之解 $-\ln(z - z_0)$ 则分别引入可移动代数支点与对数支点。
 
 > [!NOTE] 定义 2.12（Painlevé 性质与 Painlevé 六方程）
 > 设复域常微分方程 $w^{(N)} = F(z, w, \dots, w^{(N-1)})$ 对 $w$ 及其导数有理、对 $z$ 局部解析。若其一切解的可移动奇点至多为极点（无任何可移动支点或本性奇点），则称该方程具**Painlevé 性质**（Painlevé property）。在 Möbius 变换与自变量解析变换下，二阶不可线性化且非椭圆方程中恰有六个规范类，即**Painlevé 方程** $\mathrm{P_I}$–$\mathrm{P_{VI}}$，其前三类为
@@ -325,7 +325,7 @@ $$
 > \end{align*}
 > $$
 >
->   其余 $\mathrm{P_{IV}}, \mathrm{P_V}, \mathrm{P_{VI}}$ 分别含 $2, 3, 4$ 个复参数，构成奇异标度融合链 $\mathrm{P_{VI}} \to \mathrm{P_V} \to \{\mathrm{P_{IV}}, \mathrm{P_{III}}\} \to \mathrm{P_{II}} \to \mathrm{P_I}$。
+>   其余 $\mathrm{P_{IV}}, \mathrm{P_V}, \mathrm{P_{VI}}$ 分别含 $2, 3, 4$ 个本质复参数，构成奇异标度融合链 $\mathrm{P_{VI}} \to \mathrm{P_V} \to \{\mathrm{P_{IV}}, \mathrm{P_{III}}\} \to \mathrm{P_{II}} \to \mathrm{P_I}$。
 
 **Kowalevski–Painlevé 检验**（Ablowitz–Ramani–Segur 判据）以“所有 Lie 对称相似约化所得 ODE 均具 Painlevé 性质”作为可积 PDE 的必要检验：依次校验 (1) 主导奇异行为 $w \sim a_0(z - z_0)^p$ 的阶数 $p$ 为负整数；(2) 微扰 $w = a_0\zeta^p + \beta\zeta^{p+r}$ 的线性化**共振指标**（Fuchsian resonance）$r$ 全为整数；(3) 在每个正整数共振阶处完整 Laurent 级数无须引入 $\ln\zeta$ 对数项即可自由选取积分常数。
 
@@ -349,7 +349,7 @@ $$
 >       \partial_z - \lambda\partial_{\tilde{w}} + A_z - \lambda A_{\tilde{w}}\bigr] = 0 \qquad (\forall\lambda). \tag{2.21}
 > $$
 >
->     **Ward 猜想**（Ward's conjecture）指出，几乎所有低维经典可积系统均是四维 SDYM 方程 (2.21) 的对称约化：$3$ 维平移约化导出磁单极子 Nahm 方程 $\dot{T}_i = \frac{1}{2}\sum_{j,k}\varepsilon_{ijk}[T_j, T_k]$ 与 Painlevé 方程；$2$ 维平移约化配合适当规范固定则还原为 AKNS 零曲率系统（涵盖 KdV、NLS 与 sine-Gordon）。
+>     **Ward 猜想**（Ward's conjecture）指出，几乎所有低维经典可积系统均是四维 SDYM 方程 (2.21) 的对称约化：$3$ 维平移约化导出磁单极子 Nahm 方程 $\dot{T}_i = \frac{1}{2}\sum_{j,k}\varepsilon_{ijk}[T_j, T_k]$，共形群的 $3$ 维 Abel 子群约化导出六个 Painlevé 方程；$2$ 维平移约化配合适当规范固定则还原为 AKNS 零曲率系统（涵盖 KdV、NLS 与 sine-Gordon）。
 
 **证明.** (1) 对 (2.20) 直接计算：$(A_x - B_\lambda)_{11} = -4\mathrm{i}q q'$ 恰好抵消 $[A, B]_{11} = 4\mathrm{i} q q'$；非对角 $(1,2)$ 元给出 $(4\lambda q' + 2\mathrm{i}q'') + 2q(-4\mathrm{i}\lambda^2 - \mathrm{i}(x + 2q^2)) + 2\mathrm{i}\lambda(4\lambda q + 2\mathrm{i}q' - \alpha/\lambda) = 2\mathrm{i}(q'' - x q - 2 q^3 - \alpha) = 0$，$(2,1)$ 元为其相反数。
 
@@ -368,7 +368,7 @@ D_x^m D_t^n (f \cdot g) \coloneqq
   f(x,t)\,g(x',t')\right|_{x'=x,\; t'=t}.
 $$
 
-在 $u = -2\partial_x^2\ln\tau$ 下，KdV 方程 (2.1) 化为 $D_x(D_t + D_x^3)\,\tau\cdot\tau = 0$；而在 $(x, y, t) = (t_1, t_2, -4 t_3)$ 下，二维 **Kadomtsev–Petviashvili（KP-II）方程**
+在 $u = -2\partial_x^2\ln\tau$ 下，KdV 方程 (2.1) 化为 $D_x(D_t + D_x^3)\,\tau\cdot\tau = 0$；而在 $(t_1, t_2, t_3) = (x, y, -4t)$ 下，二维 **Kadomtsev–Petviashvili（KP-II）方程**
 
 $$
 \bigl(u_t - 6 u u_x + u_{xxx}\bigr)_x + 3 u_{yy} = 0 \tag{2.22}
@@ -409,10 +409,10 @@ $$
 
 ### 2.4.2 Burchnall–Chaundy 谱曲线与有限隙代数几何解
 
-周期与准周期初值的 KdV 演化由高阶 KdV 流的定态组合 $\sum_{k=0}^g c_k \partial_{t_k} u = 0$（Novikov 方程）控制，其等价于二阶 Schrödinger 算子 $L = -\partial_x^2 + u$ 与某 $(2g+1)$ 阶算子 $P = \sum_{k=0}^g c_k M_k$ 满足交换关系 $[P, L] = 0$。
+KdV 的有限隙周期与准周期解由高阶 KdV 流的定态组合 $\sum_{k=0}^g c_k \partial_{t_k} u = 0$（Novikov 方程）刻画，它等价于二阶 Schrödinger 算子 $L = -\partial_x^2 + u$ 与某 $(2g+1)$ 阶算子 $P = \sum_{k=0}^g c_k M_k$ 满足交换关系 $[P, L] = 0$。
 
 > [!IMPORTANT] 定理 2.16（Burchnall–Chaundy 谱曲线与 Its–Matveev 有限隙公式）
-> 1. **Burchnall–Chaundy 谱曲线**：若两阶数互素的标量微分算子满足 $[P, L] = 0$，则必存在非零常系数多项式 $F$ 使 $F(L, P) = 0$。对实周期光滑势 $L = -\partial_x^2 + u$ 与 $\deg P = 2g + 1$，谱曲线 $\Gamma$ 为亏格 $g$ 的实超椭圆曲线
+> 1. **Burchnall–Chaundy 谱曲线**：若两阶数互素的标量微分算子满足 $[P, L] = 0$，则必存在非零常系数多项式 $F$ 使 $F(L, P) = 0$。对实周期光滑势 $L = -\partial_x^2 + u$，取与 $L$ 交换的最低奇数阶算子 $P$，其阶记为 $2g + 1$，则谱曲线 $\Gamma$ 为亏格 $g$ 的实超椭圆曲线
 >
 > $$
 > \Gamma:\quad \mu^2 = R_{2g+1}(\lambda) \coloneqq \prod_{j=0}^{2g}(\lambda - E_j), \qquad E_0 < E_1 < \dots < E_{2g}, \tag{2.25}
@@ -427,11 +427,11 @@ $$
 >
 >     其中 $\mathbf{U}, \mathbf{V}, c_0$ 仅由 $\Gamma$ 决定，$\mathbf{z}_0$ 由 $D$ 的 Abel 映射决定，从而非线性 KdV 流在实 Jacobi 环面 $\operatorname{Jac}_{\mathbb{R}}(\Gamma) \cong {\mathbb{T}}^g$ 上完全线性化。
 
-**证明.** (1) 因 $[P, L] = 0$，$P$ 保持二维空间 $V_\lambda \coloneqq \ker(L - \lambda)$ 不变；在基点 $x_0$ 的标准基下 $P|_{V_\lambda}$ 表为无迹矩阵多项式 $\Lambda(x_0; \lambda)$，满足定态 Lax 方程 $\partial_{x_0}\Lambda = [U_L, \Lambda]$（$U_L = \begin{pmatrix} 0 & 1 \\ u - \lambda & 0 \end{pmatrix}$），故 $\det(\mu I_2 - \Lambda(x_0;\lambda))$ 与 $x_0$ 无关。由 $P$ 主部 $(-4)^g\partial_x^{2g+1}$ 得 $\det\Lambda(\lambda)$ 为 $\lambda$ 的 $(2g+1)$ 次多项式，重标度 $\mu$ 即得 (2.25)；对实周期势由 Sturm–Liouville 理论知根全实且为 Bloch 谱带端点。(2) 由 Riemann–Roch 定理保证 $\psi$ 唯一存在；考察 $(-\partial_x^2 + u - \lambda)\psi$ 与 $(\partial_t - M)\psi$，它们在 $\infty$ 处抵消主部且极点不超 $D$，由唯一性恒为零，故 $u = -2\mathrm{i}\partial_x\zeta_1$ 满足 KdV；再以 $\Theta$-函数比值表示 $\psi$ 并展开 $k^{-1}$ 项即证 (2.26)。 $\blacksquare$
+**证明.** (1) 因 $[P, L] = 0$，$P$ 保持二维空间 $V_\lambda \coloneqq \ker(L - \lambda)$ 不变；在基点 $x_0$ 的标准基下 $P|_{V_\lambda}$ 表为无迹矩阵多项式 $\Lambda(x_0; \lambda)$，满足定态 Lax 方程 $\partial_{x_0}\Lambda = [U_L, \Lambda]$（$U_L = \begin{pmatrix} 0 & 1 \\ u - \lambda & 0 \end{pmatrix}$），故 $\det(\mu I_2 - \Lambda(x_0;\lambda))$ 与 $x_0$ 无关。由 $P$ 主部 $(-4)^g\partial_x^{2g+1}$ 得 $\det\Lambda(\lambda)$ 为 $\lambda$ 的 $(2g+1)$ 次多项式，重标度 $\mu$ 即得 (2.25)；对实周期势由 Sturm–Liouville 理论知根全实且为 Bloch 谱带端点。(2) 由 Riemann–Roch 定理保证 $\psi$ 唯一存在；考察 $(-\partial_x^2 + u - \lambda)\psi$ 与 $(\partial_t - M)\psi$，它们在 $\infty$ 处抵消主部且极点不超 $D$，由唯一性恒为零，故 $u = 2\mathrm{i}\partial_x\zeta_1$ 满足 KdV；再以 $\Theta$-函数比值表示 $\psi$ 并展开 $k^{-1}$ 项即证 (2.26)。 $\blacksquare$
 
 #### 例 2.17（亏格 $g=1$ 椭圆曲线与 cnoidal 椭圆余弦波）
 
-  取 $g = 1$ 定态方程 $-c u_x + 6 u u_x - u_{xxx} = 0$（行波 $u(x,t) = f(x - ct)$），积分两次得 $(f')^2 = 2 f^3 + c f^2 + 2 A f + B$，对应亏格 $1$ 椭圆曲线。利用 Jacobi 椭圆余弦函数恒等式 $(\operatorname{cn}^2)'' = 2(1-m) + 4(2m-1)\operatorname{cn}^2 - 6m\operatorname{cn}^4$（模数 $m\in(0,1)$），直接验证得精确周期 **cnoidal 波**（cnoidal wave）：
+  取 $g = 1$ 定态方程 $c u_x + 6 u u_x - u_{xxx} = 0$（行波 $u(x,t) = f(x - ct)$），积分两次得 $(f')^2 = 2 f^3 + c f^2 + 2 A f + B$，对应亏格 $1$ 椭圆曲线。利用 Jacobi 椭圆余弦函数恒等式 $(\operatorname{cn}^2)'' = 2(1-m) + 4(2m-1)\operatorname{cn}^2 - 6m\operatorname{cn}^4$（模数 $m\in(0,1)$），直接验证得精确周期 **cnoidal 波**（cnoidal wave）：
 
 $$
 u(x,t) = -2 m k^2 \operatorname{cn}^2\!\Bigl(k\bigl(x - 4(2m - 1)k^2 t\bigr);\, m\Bigr).
@@ -541,8 +541,8 @@ print(f"Toda QR_err={np.linalg.norm(L_ode - L_qr):.2e}")
   实验印证：KdV 双孤子碰撞后快孤子前移 $\Delta x_1 \approx 1.3865$（理论 $\ln 4 \approx 1.3863$）、慢孤子后移 $\Delta x_2 \approx -2.3105$，三项守恒量漂移均低于 $10^{-5}$；Toda 格数值流与 Symes QR 矩阵公式在 $10^{-11}$ 精度吻合，大时间对角元严格收敛至初始谱的降序排列。
 
 > [!WARNING] 经典可积系统的四类典型辨析
-> 1. **非无反射微扰必生色散辐射尾**：将无反射单孤子初值微扰为 $u(x,0) = -2.001\operatorname{sech}^2 x$ 后 $r(k)\not\equiv 0$，长时间演化不会令孤子瓦解，而是分离出一枚振幅微调的单孤子及向左传播的 $O(t^{-1/2})$ 色散尾。
-> 2. **双哈密顿递推须核验 Poisson 束相容性**：仅存在两个反自伴算子 $\mathcal{D}_1, \mathcal{D}_2$ 并不足以保证无穷守恒律；若 $\mathcal{D}_1 + \lambda\mathcal{D}_2$ 违背 Jacobi 恒等式，则 $\mathcal{R}^n \mathcal{D}_1\xi_0$ 可能不再是变分导数，Lenard 链会在有限步中断。
+> 1. **非无反射微扰必生色散辐射尾**：将无反射单孤子初值微扰为 $u(x,0) = -1.999\operatorname{sech}^2 x$ 后 $r(k)\not\equiv 0$，长时间演化不会令孤子瓦解，而是分离出一枚振幅微调的单孤子及向左传播的 $O(t^{-1/2})$ 色散尾。
+> 2. **双哈密顿递推须核验 Poisson 束相容性**：仅存在两个反自伴算子 $\mathcal{D}_1, \mathcal{D}_2$ 并不足以保证无穷守恒律；若 $\mathcal{D}_1 + \lambda\mathcal{D}_2$ 违背 Jacobi 恒等式，则 $\mathcal{D}_1^{-1}\mathcal{R}^n \mathcal{D}_1\xi_0$ 可能不再是变分导数，Lenard 链会在有限步中断。
 > 3. **Painlevé 检验仅为必要判据**：局部整数共振指标与无对数项检验可高效筛除不可积方程，但不能替代全局单值性或级数收敛证明；此外恰当的变量代换至关重要（如 sine-Gordon 需借 $w = e^{\mathrm{i}\varphi}$ 化为有理方程 $\mathrm{P_{III}}$）。
 > 4. **谱参数是有限维代数可积的关键**：不含谱参数的固定维矩阵 Lax 方程 $\dot{L} = [M, L]$ 至多给出矩阵阶数个独立迹积分；对高维陀螺或有限隙定态流，必须引入环路代数谱参数 $\lambda$，方能从 $\det(\mu I - L(\lambda)) = 0$ 生成足够对合积分并构造谱曲线。
 

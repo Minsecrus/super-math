@@ -313,7 +313,7 @@ Martin-Löf 依值类型论与 LCCC 的语义对应总览如下：
 在层论（第 11 章）中，我们在开覆盖上将局部相容的**集合截面**粘合为全局截面。在代数几何与纤维化理论中，待粘合的对象从集合元素升级为**带自同构的范畴对象**（如向量丛、拟凝聚层或主 $G$-丛）：在重叠区域上，局部对象无需严格相等，而由满足三重重叠相容条件（余圈条件）的**同构**粘合。这就是 Grothendieck 的**下降理论**（descent theory）与**叠**（stacks）。
 
 > [!NOTE] 定义 16.20（下降数据、下降范畴与有效下降态射）
-> 设 $p : \mathcal{E} \to \mathcal{B}$ 为带劈裂的 Grothendieck 纤维化，$\mathcal{B}$ 具有拉回。对底态射 $f : U \to X$，形成其 \v{C}ech 神经的低维截断（含对角态射 $\Delta : U \to U \times_X U$）：
+> 设 $p : \mathcal{E} \to \mathcal{B}$ 为带劈裂的 Grothendieck 纤维化，$\mathcal{B}$ 具有拉回。对底态射 $f : U \to X$，形成其 Čech 神经的低维截断（含对角态射 $\Delta : U \to U \times_X U$）：
 >
 > $$
 > U \times_X U \times_X U
@@ -335,10 +335,10 @@ Martin-Löf 依值类型论与 LCCC 的语义对应总览如下：
 
 有效下降的判定与第 7 章的 Beck 单子性定理存在精确对应：在满足 Beck–Chevalley 条件的双纤维化中，下降范畴恰为 Eilenberg–Moore 代数范畴（或其对偶余代数范畴）。
 
-> [!IMPORTANT] 定理 16.21（B\'enabou–Roubaud 单子下降定理）
+> [!IMPORTANT] 定理 16.21（Bénabou–Roubaud 单子下降定理）
 > 设 $p : \mathcal{E} \to \mathcal{B}$ 为 Grothendieck 纤维化，$f : U \to X$ 为 $\mathcal{B}$ 中态射。
 >
-> 1. **单子版（双纤维化情形）**：若 $p$ 为双纤维化（故 $f_! \dashv f^*$ 与 $\pi_{2!} \dashv \pi_2^*$）且对 $f \circ \pi_1 = f \circ \pi_2$ 及 $f$ 之 \v{C}ech 神经的相关拉回方块满足 Beck–Chevalley 条件（特别有 $f^* f_! \cong \pi_{2!} \pi_1^*$ 与 $\pi_1^* \pi_{2!} \cong \pi_{23!} \pi_{12}^*$），记诱导单子 $T_f \coloneqq f^* f_!$，则存在典范范畴等价 $\mathrm{Desc}(f, \mathcal{E}) \simeq (\mathcal{E}_U)^{T_f}$ 使比较函子 $\Phi_f$ 与 Eilenberg–Moore 比较函子相容。从而**$f$ 是有效下降态射，当且仅当 $f^* : \mathcal{E}_X \to \mathcal{E}_U$ 是单子性的**（可用第 7 章 Beck 单子性定理 7.12 判定）。
+> 1. **单子版（双纤维化情形）**：若 $p$ 为双纤维化（故 $f_! \dashv f^*$ 与 $\pi_{2!} \dashv \pi_2^*$）且对 $f \circ \pi_1 = f \circ \pi_2$ 及 $f$ 之 Čech 神经的相关拉回方块满足 Beck–Chevalley 条件（特别有 $f^* f_! \cong \pi_{2!} \pi_1^*$ 与 $\pi_1^* \pi_{2!} \cong \pi_{23!} \pi_{12}^*$），记诱导单子 $T_f \coloneqq f^* f_!$，则存在典范范畴等价 $\mathrm{Desc}(f, \mathcal{E}) \simeq (\mathcal{E}_U)^{T_f}$ 使比较函子 $\Phi_f$ 与 Eilenberg–Moore 比较函子相容。从而**$f$ 是有效下降态射，当且仅当 $f^* : \mathcal{E}_X \to \mathcal{E}_U$ 是单子性的**（可用第 7 章 Beck 单子性定理 7.12 判定）。
 > 2. **余单子版（右伴随情形）**：对偶地，若重索引函子存在右伴随 $f^* \dashv f_*$ 且对相应拉回方块满足 Beck–Chevalley 条件（特别有 $f^* f_* \cong \pi_{2*} \pi_1^*$），记诱导余单子 $G_f \coloneqq f^* f_*$，则 $\mathrm{Desc}(f, \mathcal{E}) \simeq (\mathcal{E}_U)_{G_f}$（$G_f$-余代数范畴），从而**$f$ 是有效下降态射，当且仅当 $f^* : \mathcal{E}_X \to \mathcal{E}_U$ 是余单子性的**。
 
 **证明梗概.** 就单子版说明关键对应（余单子版完全对偶）：由 Beck–Chevalley 同构，一个 $T_f$-代数结构映射 $a : f^* f_!(E) \cong \pi_{2!}\pi_1^*(E) \to E$ 经伴随 $\pi_{2!} \dashv \pi_2^*$ 唯一转置为态射 $\varphi : \pi_1^*(E) \to \pi_2^*(E)$。追踪单子单位 $\eta$ 对应对角态射 $\Delta$，代数单位律 $a \circ \eta_E = \mathrm{id}_E$ 逐字翻译为 $\Delta^*(\varphi) = \mathrm{id}_E$；追踪单子乘法 $\mu$ 对应三重纤维积上的投影复合，代数结合律 $a \circ T_f(a) = a \circ \mu_E$ 恰好翻译为余圈条件 $\pi_{23}^*(\varphi) \circ \pi_{12}^*(\varphi) = \pi_{13}^*(\varphi)$。进一步，取换位态射 $\tau : U \times_X U \to U \times_X U$ 与截面 $\langle \pi_1, \pi_2, \pi_1 \rangle : U \times_X U \to U \times_X U \times_X U$ 拉回余圈等式，立得 $\tau^*(\varphi) \circ \varphi = \mathrm{id}_{\pi_1^* E}$，自动保证 $\varphi$ 必为同构。由此确立 $(\mathcal{E}_U)^{T_f} \simeq \mathrm{Desc}(f, \mathcal{E})$。 $\blacksquare$
@@ -370,7 +370,7 @@ $$
 \mathcal{C} \;\simeq\; \mathbf{FinSet}_{\mathrm{cont}}^{\pi_1(\mathcal{C}, F)}
 $$
 
-  （连续有限 $\pi_1$-集合范畴）。这一纯范畴定理精确统一了域论的无限 Galois 理论（$\mathcal{C} = \mathbf{F\acute{E}t}(K)^{\mathrm{op}}$ 为有限可分 $K$-代数的反范畴，即 $\operatorname{Spec} K$ 上有限平展概形范畴，$\pi_1 = \operatorname{Gal}(K^{\mathrm{sep}}/K)$，参见卷四第 8 章）、拓扑学中的有限覆叠空间分类（$\mathcal{C} = \mathbf{FCov}(X)$，$\pi_1 = \widehat{\pi_1(X, x_0)}$，参见卷五第 9 章）以及概形上的**平展基本群** $\pi_1^{\mathrm{\acute{e}t}}(X, \bar{x})$（参见卷四第 12 章）。
+  （连续有限 $\pi_1$-集合范畴）。这一纯范畴定理精确统一了域论的无限 Galois 理论（$\mathcal{C} = \mathbf{F\acute{E}t}(K)$ 为有限可分 $K$-代数的反范畴，即 $\operatorname{Spec} K$ 上有限平展概形范畴，$\pi_1 = \operatorname{Gal}(K^{\mathrm{sep}}/K)$，参见卷四第 8 章）、拓扑学中的有限覆叠空间分类（$\mathcal{C} = \mathbf{FCov}(X)$，$\pi_1 = \widehat{\pi_1(X, x_0)}$，参见卷五第 9 章）以及概形上的**平展基本群** $\pi_1^{\mathrm{\acute{e}t}}(X, \bar{x})$（参见卷四第 12 章）。
 
 > [!WARNING] 纤维化与依值类型语义中的三大常见陷阱
 > 1. **混淆拉回同构与严格替换**：在 LCCC 中任选拉回解释依值代换会使 $A[\tau][\sigma]$ 与 $A[\tau \circ \sigma]$ 仅同构而非相等，必须经 Hofmann 分裂化或 CwF 严格化才能稳健解释语法。

@@ -12,8 +12,8 @@
 6. **[Simon GMT]** Leon Simon，*Introduction to Geometric Measure Theory*（Stanford Math 285 OA）——贡献第 5 章 Hausdorff 测度、面积/余面积公式与有限周长集。
 7. **[Beck et al.]** Matthias Beck, Gerald Marchesi, Dennis Pixton & Lucas Sabalka，*A First Course in Complex Analysis*（AIM CC BY 4.0）——贡献第 7 章 Cauchy 积分、留数与调和函数基础。
 8. **[Garcia PNT]** Stephan Ramon Garcia，*The Prime Number Theorem as a Capstone in a Complex Analysis Course*（`arXiv:2005.12694`）——贡献第 8 章 $\zeta(s)$ 解析延拓与 Newman 陶伯定理证素数定理。
-9. **[Lebl SCV]** Ji\v{r}\'i Lebl，*Tasty Bits of Several Complex Variables*（CC BY-NC-SA）——贡献第 8 章多复变 Hartogs 延拓、伪凸域与 $\overline{\partial}$-问题导引。
-10. **[Tao 247A/B]** Terence Tao，*UCLA Math 247A/B Classical Fourier & Harmonic Analysis*（UCLA 讲义 OA）——贡献第 6、9–10 章插值理论、Calder\'on–Zygmund 奇异积分、Littlewood–Paley 与振荡积分稳相法。
+9. **[Lebl SCV]** Jiří Lebl，*Tasty Bits of Several Complex Variables*（CC BY-NC-SA）——贡献第 8 章多复变 Hartogs 延拓、伪凸域与 $\overline{\partial}$-问题导引。
+10. **[Tao 247A/B]** Terence Tao，*UCLA Math 247A/B Classical Fourier & Harmonic Analysis*（UCLA 讲义 OA）——贡献第 6、9–10 章插值理论、Calderón–Zygmund 奇异积分、Littlewood–Paley 与振荡积分稳相法。
 11. **[Teschl QM]** Gerald Teschl，*Mathematical Methods in Quantum Mechanics*（2nd ed.，AMS 授权 OA）——贡献第 11–12 章无界自伴算子定义域、亏指数、谱测度定理与 Stone 酉群定理。
 12. **[Jones vNA]** Vaughan F. R. Jones，*Von Neumann Algebras*（Vanderbilt OA）与 **[Peterson vNA]** Jesse Peterson，*Notes on von Neumann Algebras*（Vanderbilt OA）——共同贡献第 13 章 Gelfand 变换、GNS 构造、von Neumann 双交换子定理与因子分类。
 13. **[Teschl ODE]** Gerald Teschl，*Ordinary Differential Equations and Dynamical Systems*（AMS GSM 140 授权 OA）——贡献第 3、14 章 Picard–Lindelöf、Sturm–Liouville 谱、Hartman–Grobman 与混沌动力系统。
@@ -22,7 +22,7 @@
 16. **[CIL Viscosity]** Michael G. Crandall, Hitoshi Ishii & Pierre-Louis Lions，*User's Guide to Viscosity Solutions of Second Order PDEs*（`arXiv:math/9207212`）——贡献第 17 章 Hamilton–Jacobi 粘性解与比较原理。
 17. **[Zworski]** Maciej Zworski，*Lectures on Microlocal Analysis*（UCB 2026 OA）、**[Dyatlov–Zworski]** *Mathematical Theory of Scattering Resonances*（AMS GSM 200 OA）与 **[Melrose]** Richard Melrose，*Introduction to Microlocal Analysis*（MIT OA）——共同贡献第 18 章拟微分算子、参量与波前集奇性传播。
 18. **[Durrett PTE]** Rick Durrett，*Probability: Theory and Examples*（5th ed.，Duke OA）——原概率主干已迁至卷七第 1–2 章，本章（第 19 章）沿用其遍历论基础。
-19. **[van Handel]** Ramon van Handel，*Stochastic Calculus, Filtering, and Stochastic Control*（Princeton OA）——贡献卷七第 2–3 章布朗运动、It\^o 积分、Girsanov、Kalman–Bucy 滤波与随机最优控制。
+19. **[van Handel]** Ramon van Handel，*Stochastic Calculus, Filtering, and Stochastic Control*（Princeton OA）——贡献卷七第 2–3 章布朗运动、Itô 积分、Girsanov、Kalman–Bucy 滤波与随机最优控制。
 20. **[Chevyrev–Kormilitzin]** *A Primer on the Signature Method in Machine Learning*（`arXiv:1603.03788`）与 **[Hairer]** Martin Hairer，*Introduction to Regularity Structures*（`arXiv:1401.3014`）——贡献卷七第 3 章粗糙路径、Signature 与奇异 SPDE 前沿掠影。
 21. **[Zorich Flat]** Anton Zorich，*Flat Surfaces*（`arXiv:math/0609392`）——贡献第 19 章平坦曲面、区间交换变换、Rauzy–Veech 诱导与 Kontsevich–Zorich 指数谱。
 22. **[Tao NS Blowup]** Terence Tao，*Finite Time Blowup for an Averaged Three-Dimensional Navier–Stokes Equation*（`arXiv:1402.0290`）——贡献第 20 章平均三维 NS 级联爆破机制。
@@ -76,5 +76,5 @@
 | 第 18 章 微局部分析 | Zworski Lectures 2–7, 10–11, 18–19；Melrose Ch. 5；Dyatlov–Zworski App. E | 左 vs Weyl 自伴误差、半经典 $O(h)$ 交换子–Poisson 括号、STFT 与 Wigner 相空间追踪 | 承接 Ch. 9–10/16；输出至 Ch. 21 共振、卷五第 8、19 章 |
 | 第 19 章 动力与遍历论进阶 | Durrett §6；Zorich Flat Surfaces（Rauzy–Veech、KZ）；经典热力学形式与复动力 | RPF 转移阵变分误差 $10^{-17}$、3-IET 遍历占有率、Julia 逃逸面积与猫映射混合 | 衔接 Ch. 8/14 与卷七第 1 章；输出至卷八可积/热力学与卷九第 5 章加性组合 |
 | 第 20 章 PDE 深水区 | 经典周期均匀化/障碍自由边界理论；Tao NS Blowup（双线性壳层平均） | 1D 调和平均 $O(\varepsilon)$ 收敛、PSOR 自由边界精确定位、壳层级联 ODE | 承接 Ch. 15–17；输出至卷八流体力学与卷十第 8–9 章数值 PDE |
-| 第 21 章 散射、共振与反问题 | Teschl QM Ch. 12；Dyatlov–Zworski Ch. 2–3（预解式亚纯延拓、Jost 函数） | 一维方势垒复共振极点与透射峰、径向 Calder\'on DtN 非线性最小二乘反演 | 承接 Ch. 12/16/18；直供卷八严格量子散射与卷十第 9 章正则化反演 |
+| 第 21 章 散射、共振与反问题 | Teschl QM Ch. 12；Dyatlov–Zworski Ch. 2–3（预解式亚纯延拓、Jost 函数） | 一维方势垒复共振极点与透射峰、径向 Calderón DtN 非线性最小二乘反演 | 承接 Ch. 12/16/18；直供卷八严格量子散射与卷十第 9 章正则化反演 |
 | 第 22 章 算子代数进阶与自由概率 | Jones vNA；Peterson vNA；Speicher FP；Kargin FP | Wenzl 截断多项式零点、自由 Bernoulli arcsine 律、GUE 半圆律与 $\kappa_4\approx 0$ | 承接 Ch. 13；直供卷五第 13 章 Jones 多项式、卷七第 4 章 RMT 与卷八 KMS 态 |

@@ -106,7 +106,7 @@
 \textbf{三、$\{A_i, A_j\} = -2mH\varepsilon_{ijk}L_k$ 与 $\fso(4)$ 结构。}由旋转协变性，只需验算 $\{A_1, A_2\}$。利用 $A_i = (\mathbf{p}\times\mathbf{L})_i - mk r_i/r$，将括号拆为三部分：
 \begin{enumerate}[leftmargin=1.8em]
   \item 纯动量--角动量项：对 $U_i \coloneqq p^2 r_i - (\mathbf{r}\cdot\mathbf{p})p_i$，算得 $\{U_1, U_2\} = p^2(p_1 r_2 - p_2 r_1) = -p^2 L_3$（其余交叉项中 $(\mathbf{r}\cdot\mathbf{p})\{p_1, p^2 r_2\} - (\mathbf{r}\cdot\mathbf{p})\{p_2, p^2 r_1\} = 0$ 等依次抵消）。
-  \item 交叉项：$\{U_1, -mk\frac{r_2}{r}\} + \{-mk\frac{r_1}{r}, U_2\} = mk\bigl[\frac{2}{r}(r_1 p_2 - r_2 p_1)\bigr] = \frac{2mk}{r}L_3$（因 $\{p^2 r_1, r_2/r\} = -\frac{2p_2 r_1}{r} + \frac{2(\mathbf{r}\cdot\mathbf{p})r_1 r_2}{r^3}$ 而 $\{(\mathbf{r}\cdot\mathbf{p})p_1, r_2/r\} = -\frac{r_1 p_2}{r} + \frac{(\mathbf{r}\cdot\mathbf{p})r_1 r_2}{r^3} - \frac{r_2 p_1}{r} + \dots$，对下标 $(1, 2)$ 反对称化后全部含 $r_1 r_2$ 项消去，余下 $\frac{2mk}{r}(r_1 p_2 - r_2 p_1) = \frac{2mk}{r}L_3$）。
+  \item 交叉项：$\{U_1, -mk\frac{r_2}{r}\} + \{-mk\frac{r_1}{r}, U_2\} = mk\bigl[\frac{2}{r}(r_1 p_2 - r_2 p_1)\bigr] = \frac{2mk}{r}L_3$。这里 $\{p^2 r_1, r_2/r\} = -\frac{2p_2 r_1}{r} + \frac{2(\mathbf{r}\cdot\mathbf{p})r_1 r_2}{r^3}$ 而 $\{(\mathbf{r}\cdot\mathbf{p})p_1, r_2/r\} = \frac{(\mathbf{r}\cdot\mathbf{p})r_1 r_2}{r^3}$，对下标 $(1, 2)$ 反对称化后全部含 $r_1 r_2$ 项消去，余下 $\frac{2mk}{r}(r_1 p_2 - r_2 p_1) = \frac{2mk}{r}L_3$。
   \item 纯坐标项：$\{-mk\frac{r_1}{r}, -mk\frac{r_2}{r}\} = 0$。
 \end{enumerate}
 合并三项即得
@@ -262,5 +262,5 @@ for eps in (0.02, 0.01, 0.005):
 assert sv_max[0] > 1.7 * sv_max[1] and sv_max[1] > 1.7 * sv_max[2]
 assert rk_max[2] > rk_max[1] > rk_max[0] and rk_max[2] > 10.0 * sv_max[2]
 \end{pythoncode}
-\textbf{数值结论}：当慢变参数 $\varepsilon$ 逐次减半（$0.02 \to 0.01 \to 0.005$）而总积分时长 $T = 4\pi/\varepsilon$ 加倍时，辛 St\"ormer--Verlet 格式的最大作用量偏差严格按 $O(\varepsilon)$ 同步减半（约 $4.35\times 10^{-3} \to 2.26\times 10^{-3} \to 1.21\times 10^{-3}$），且终端偏差回落至 $10^{-4}$ 量级；相反，非辛 RK4 格式在单步中引入 $O(h^5)$ 数值耗散，随时间尺度 $T \propto \varepsilon^{-1}$ 单调累积，最大偏差反由 $8.56\times 10^{-3}$ 劣化至 $1.85\times 10^{-2}$（超辛格式逾 $15$ 倍），彻底破坏了理论绝热不变量标度。
+\textbf{数值结论}：当慢变参数 $\varepsilon$ 逐次减半（$0.02 \to 0.01 \to 0.005$）而总积分时长 $T = 4\pi/\varepsilon$ 加倍时，辛 St\"ormer--Verlet 格式的最大作用量偏差按 $O(\varepsilon)$ 近似减半（约 $4.35\times 10^{-3} \to 2.26\times 10^{-3} \to 1.21\times 10^{-3}$），且终端偏差回落至 $10^{-4}$ 量级；相反，非辛 RK4 格式在单步中引入 $O(h^6)$ 数值耗散，随时间尺度 $T \propto \varepsilon^{-1}$ 单调累积，最大偏差反由 $8.56\times 10^{-3}$ 劣化至 $1.85\times 10^{-2}$（超辛格式逾 $15$ 倍），彻底破坏了理论绝热不变量标度。
 \end{solution}

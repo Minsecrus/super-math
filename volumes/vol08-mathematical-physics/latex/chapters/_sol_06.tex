@@ -26,7 +26,7 @@
 \[
   \nabla g(w) - \nabla g(w_*) = \alpha(w, w_*)(w - w_*).
 \]
-在 $w_*\neq w$ 处两边取关于 $w$ 的旋度（或比较混合偏导 $\partial_i(\nabla g)_j = \partial_j(\nabla g)_i$），并在 $w_*\to w$ 时可见 $\nabla^2 g(w)$ 为标量矩阵 $2c(w) I_d$。当 $d\ge 2$ 时，由 $\partial_j(2c\,\delta_{ik}) = \partial_k(2c\,\delta_{ij})$（取 $i=k\neq j$）立即推出 $\partial_j c = 0$，故 $c$ 为常数（$d=1$ 情形由二体一维弹性碰撞仅交换速度，严格而言一维需结合高维或碰撞几何，此处默认 $d\ge 2$）。积分两次得 $g(v) = a + b\cdot v + c|v|^2$；由 $\int f\,\dd v < \infty$ 必有 $c < 0$，配方即得唯一形式 $f(v) = M_{\rho,u,T}(v)$。反之，任何 Maxwellian 满足 $f'f_*'=ff_*$，显然 $D(M)=0$。
+在 $w_*\neq w$ 处两边取关于 $w$ 的旋度（或比较混合偏导 $\partial_i(\nabla g)_j = \partial_j(\nabla g)_i$），并在 $w_*\to w$ 时可见 $\nabla^2 g(w)$ 为标量矩阵 $2c(w) I_d$。由 $\partial_j(2c\,\delta_{ik}) = \partial_k(2c\,\delta_{ij})$（取 $i=k\neq j$）立即推出 $\partial_j c = 0$，故 $c$ 为常数。积分两次得 $g(v) = a + b\cdot v + c|v|^2$；由 $\int f\,\dd v < \infty$ 必有 $c < 0$，配方即得唯一形式 $f(v) = M_{\rho,u,T}(v)$。反之，任何 Maxwellian 满足 $f'f_*'=ff_*$，显然 $D(M)=0$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-2}]
@@ -114,15 +114,15 @@
 \[
   G(c + i0^+) = \mathrm{p.v.}\int_{-\infty}^{+\infty}\frac{(f^0)'(v)}{v-c}\,\dd v + i\pi (f^0)'(c) \eqqcolon \Lambda(c),
 \]
-且 $|\zeta|\to\infty$ 时 $G(\zeta)\to 0$。将闭曲线 $\Gamma \coloneqq \Lambda(\R)\cup\{0\}$ 视作 $\mathbb{H}_+$ 边界在全纯映射 $G$ 下的像，由辐角原理，$G(\zeta) = k^2$ 在 $\mathbb{H}_+$ 存在根当且仅当 $\Gamma$ 相对正实点 $k^2$ 的卷绕数严格为正。由于 $\operatorname{Im}\Lambda(c) = \pi(f^0)'(c)$，曲线仅在临界点 $(f^0)'(v_0)=0$ 处穿越实轴；在任一临界点 $v_0$，因 $f^0(v)-f^0(v_0)=O((v-v_0)^2)$，分部积分消除主值奇性：
+且 $|\zeta|\to\infty$ 时 $G(\zeta)\to 0$。将闭曲线 $\Gamma \coloneqq \Lambda(\R)\cup\{0\}$ 视作 $\mathbb{H}_+$ 边界在全纯映射 $G$ 下的像，由辐角原理，$G(\zeta) = k^2$ 在 $\mathbb{H}_+$ 的根数等于 $\Gamma$ 相对正实点 $k^2$ 的卷绕数。由于 $\operatorname{Im}\Lambda(c) = \pi(f^0)'(c)$，曲线仅在临界点 $(f^0)'(v_0)=0$ 处穿越实轴；在任一临界点 $v_0$，因 $f^0(v)-f^0(v_0)=O((v-v_0)^2)$，分部积分消除主值奇性：
 \[
   \Lambda(v_0)
   = \mathrm{p.v.}\int_{-\infty}^{+\infty}\frac{\dd}{\dd v}\bigl(f^0(v)-f^0(v_0)\bigr)\frac{\dd v}{v-v_0}
   = \int_{-\infty}^{+\infty}\frac{f^0(v)-f^0(v_0)}{(v-v_0)^2}\,\dd v.
 \]
-当 $c$ 递增越过局部极大值点时，$(f^0)'(c)$ 由正变负（曲线由上向下穿实轴）；越过局部极小值点 $v_0$ 时，$(f^0)'(c)$ 由负变正（曲线由下向上穿实轴），从而在右侧围出正卷绕区域。因此正实点 $k^2$ 落入 $\Gamma$ 内部当且仅当至少存在一个极小值点 $v_0$ 满足 $\Lambda(v_0) > k^2$，即 Penrose 判准 \eqref{eq:ch6-penrose}。
+当 $c$ 递增越过局部极大值点时，$(f^0)'(c)$ 由正变负（曲线由上向下穿实轴）；越过局部极小值点 $v_0$ 时，$(f^0)'(c)$ 由负变正（曲线由下向上穿实轴）。卷绕数等于 $\Gamma$ 在 $(k^2, +\infty)$ 上向上与向下穿越的次数之差，故有根时至少存在一个极小值点 $v_0$ 满足 $\Lambda(v_0) > k^2$，即 Penrose 判准 \eqref{eq:ch6-penrose}。
 
-对对称双峰分布（如两对称偏移的高斯峰），$v_0 = 0$ 为唯一局部极小值点且其余两峰为极大值点。随着两峰间距 $2u_0$ 增大，中央谷底 $f^0(0)$ 骤降，使 Penrose 积分 $P \coloneqq \Lambda(0) = \int_\R \frac{f^0(v)-f^0(0)}{v^2}\,\dd v > 0$。此时 $\Gamma$ 在正实轴上的最右交点恰为 $P$，故临界波数为 $k_{\mathrm{crit}} = \sqrt{P}$：一切满足 $0 < |k| < k_{\mathrm{crit}}$ 的长波模态均位于曲线内部而指数增长，而短波模态 $|k| > k_{\mathrm{crit}}$ 落在曲线外部保持稳定。
+对对称双峰分布（如两对称偏移的高斯峰），$v_0 = 0$ 为唯一局部极小值点，两峰同为全局最大值点，$\Lambda$ 在其处非正，故 $\Gamma$ 在正实轴上只有 $\Lambda(0)$ 处的一次向上穿越。随着两峰间距 $2u_0$ 增大，中央谷底 $f^0(0)$ 骤降，使 Penrose 积分 $P \coloneqq \Lambda(0) = \int_\R \frac{f^0(v)-f^0(0)}{v^2}\,\dd v > 0$。故临界波数为 $k_{\mathrm{crit}} = \sqrt{P}$：一切满足 $0 < |k| < k_{\mathrm{crit}}$ 的长波模态均位于曲线内部而指数增长，而短波模态 $|k| > k_{\mathrm{crit}}$ 落在曲线外部保持稳定。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-5}]

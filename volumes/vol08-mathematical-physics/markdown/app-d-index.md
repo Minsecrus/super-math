@@ -41,7 +41,7 @@
 - **Chern–Simons 3-form and action** — Chern–Simons 3-形式与作用量
 - **Chiral anomaly (ABJ), Fujikawa Jacobian, and index theorem** — ABJ 手征反常、Fujikawa 雅可比与指标定理
 - **Choquet simplex of infinite-volume KMS states** — 无限体 KMS 态集的 Choquet 单纯形与纯相分解
-- **Cluster expansion (Koteck\'y–Preiss convergence criterion)** — Koteck\'y–Preiss 团簇展开与高温解析性
+- **Cluster expansion (Kotecký–Preiss convergence criterion)** — Kotecký–Preiss 团簇展开与高温解析性
 - **Cobordism hypothesis (Baez–Dolan–Lurie)** — 扩展 TQFT 与配边假说
 - **Connes–Kreimer Hopf algebra of Feynman graphs** — Feynman 图的 Connes–Kreimer Hopf 代数
 - **Cook criterion and Dollard modified wave operators** — Cook 存在判准与库仑长程 Dollard 修正波算子

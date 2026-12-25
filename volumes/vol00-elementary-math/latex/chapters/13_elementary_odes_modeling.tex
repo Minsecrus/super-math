@@ -81,7 +81,7 @@
 
 \subsection{特征方程三情形}
 
-考察常系数齐次二阶线性方程 $a y'' + b y' + c y = 0$（$a \neq 0$）。试探指数解 $y(t) = e^{rt}$，消去 $e^{rt} \neq 0$ 得\textbf{特征方程} $ar^2 + br + c = 0$。按判别式 $\Delta = b^2 - 4ac$ 恰好分为三类（通解含两个独立任意常数 $C_1, C_2$；阻尼名称对应 $a, b, c > 0$ 的物理情形）：
+考察常系数齐次二阶线性方程 $a y'' + b y' + c y = 0$（$a \neq 0$）。试探指数解 $y(t) = e^{rt}$，消去 $e^{rt} \neq 0$ 得\textbf{特征方程} $ar^2 + br + c = 0$。按判别式 $\Delta = b^2 - 4ac$ 恰好分为三类，通解都含两个独立任意常数 $C_1, C_2$；当 $a, b, c > 0$ 时，它们依次描述过阻尼、临界阻尼与欠阻尼振动：
 \idxtarget{idx:v0_char_ode}
 \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
   \item \textbf{两个互异实根 $r_1, r_2$（$\Delta > 0$，过阻尼）}：$y(t) = C_1 e^{r_1 t} + C_2 e^{r_2 t}$。
@@ -107,7 +107,7 @@
 \[
   \frac{\dd E}{\dd t} = \dot{x}(m\ddot{x} + kx) = -c\dot{x}^2 \le 0.
 \]
-当阻尼 $c = 0$ 时能量严格守恒（对应相平面圆/椭圆轨道）；当 $c > 0$ 时能量持续耗散（轨道衰减至平衡点，欠阻尼时呈螺旋状），这直接衔接卷八第~1 章的 Lagrange 与 Hamilton 力学。
+当阻尼 $c = 0$ 时能量严格守恒（对应相平面圆/椭圆轨道）；当 $c > 0$ 时能量持续耗散，轨道趋于平衡点，欠阻尼时绕平衡点盘旋趋近。这直接衔接卷八第~1 章的 Lagrange 与 Hamilton 力学。
 
 % ============================================================================
 \section{二维线性系统相图初探}\label{sec:ch13-phase}
@@ -117,7 +117,7 @@
 
 任意二阶方程都能降为一阶向量组：令 $x_1 = x,\; x_2 = \dot{x}$，则 $m\ddot{x} + c\dot{x} + kx = 0$ 化为 $\dot{\mathbf{x}} = A\mathbf{x}$，其中 $A = \begin{pmatrix} 0 & 1 \\ -k/m & -c/m \end{pmatrix}$。
 
-对于一般 $2 \times 2$ 实矩阵系统 $\dot{\mathbf{x}} = A\mathbf{x}$，若 $A$ 有两个独立特征向量 $\mathbf{v}_1, \mathbf{v}_2$（特征值 $\lambda_1, \lambda_2$），通解直接为 $\mathbf{x}(t) = c_1 e^{\lambda_1 t}\mathbf{v}_1 + c_2 e^{\lambda_2 t}\mathbf{v}_2$。特征方程为 $\lambda^2 - \tau\lambda + \Delta = 0$，其中 $\tau \coloneqq \tr A = \lambda_1 + \lambda_2$、$\Delta \coloneqq \det A = \lambda_1 \lambda_2$。仅凭 $(\tau, \Delta)$ 坐标点落在平面哪一区域，即可分类原点相图（边界 $\Delta = 0$ 与 $\tau^2 = 4\Delta$ 为退化情形，须另行讨论）：
+对于一般 $2 \times 2$ 实矩阵系统 $\dot{\mathbf{x}} = A\mathbf{x}$，若 $A$ 有两个独立特征向量 $\mathbf{v}_1, \mathbf{v}_2$（特征值 $\lambda_1, \lambda_2$），通解直接为 $\mathbf{x}(t) = c_1 e^{\lambda_1 t}\mathbf{v}_1 + c_2 e^{\lambda_2 t}\mathbf{v}_2$。特征方程为 $\lambda^2 - \tau\lambda + \Delta = 0$，其中 $\tau \coloneqq \tr A = \lambda_1 + \lambda_2$、$\Delta \coloneqq \det A = \lambda_1 \lambda_2$。曲线 $\Delta = 0$、$\tau^2 = 4\Delta$ 与半轴 $\tau = 0,\ \Delta > 0$ 划分 $(\tau, \Delta)$ 平面，由点 $(\tau, \Delta)$ 的位置即可分类原点相图：
 \idxtarget{idx:v0_phase_portrait}
 \begin{itemize}[leftmargin=1.6em]
   \item $\Delta < 0$（$\lambda_1 < 0 < \lambda_2$）：\textbf{鞍点}（saddle，沿一特征方向吸引、另一方向排斥，不稳定）；

@@ -44,13 +44,13 @@
     \gamma(h) = \int_{(-\pi,\pi]} e^{ih\omega}\,\dd F(\omega)
     \qquad (\forall\, h\in\Z).
   \end{equation}
-  对实值过程，$F$ 关于原点对称；若 $\sum_{h\in\Z}|\gamma(h)|<\infty$，则 $F$ 关于 Lebesgue 测度绝对连续，具有连续非负偶\term{谱密度}（spectral density）
+  对实值过程，$F$ 关于原点对称；若 $\sum_{h\in\Z}|\gamma(h)|<\infty$，则 $F$ 关于 Lebesgue 测度绝对连续，具有连续非负\term{谱密度}（spectral density，实值过程时为偶函数）
   \[
     f(\omega) \coloneqq \frac{1}{2\pi}\sum_{h=-\infty}^{\infty}\gamma(h)e^{-ih\omega},
     \qquad
     \gamma(h) = \int_{-\pi}^{\pi} e^{ih\omega} f(\omega)\,\dd\omega.
   \]
-  进一步，由平移酉算子 $U(X_t)\coloneqq X_{t+1}$ 在 $L^2(\Prob)$ 上的谱定理（卷三第~12 章）导出正交增量谱表示 $X_t = \int_{(-\pi,\pi]} e^{it\omega}\,\dd Z(\omega)$，其中 $\E[\dd Z(\omega)\overline{\dd Z(\omega')}]=\delta_{\omega,\omega'}\,\dd F(\omega)$。
+  进一步，记均值 $\mu\coloneqq\E[X_t]$，由平移酉算子 $U(X_t-\mu)\coloneqq X_{t+1}-\mu$ 在 $L^2(\Prob)$ 上的谱定理（卷三第~12 章）导出正交增量谱表示 $X_t = \mu + \int_{(-\pi,\pi]} e^{it\omega}\,\dd Z(\omega)$，其中 $\E[\dd Z(\omega)\overline{\dd Z(\omega')}]=\delta_{\omega,\omega'}\,\dd F(\omega)$。
   \item \textbf{Wold 正交分解定理}：设 $\{X_t\}_{t\in\Z}$ 为零均值实宽平稳过程，记过去线性闭包 $\mathcal{H}_t\coloneqq\overline{\mathrm{span}}\{X_s:s\le t\}\subseteq L^2(\Prob)$、遥远过去 $\mathcal{H}_{-\infty}\coloneqq\bigcap_{t\in\Z}\mathcal{H}_t$，一步预测创新 $\varepsilon_t\coloneqq X_t - \Proj_{\mathcal{H}_{t-1}}(X_t)$ 及方差 $\sigma^2\coloneqq\E[\varepsilon_t^2]$。若 $\sigma^2>0$，则 $\{X_t\}$ 存在唯一正交分解
   \begin{equation}\label{eq:ch17-wold}
     X_t = \sum_{j=0}^{\infty}\psi_j \varepsilon_{t-j} + V_t,
@@ -87,7 +87,7 @@ Wold 分解将纯非确定性平稳过程表示为无限阶移动平均 $\mathrm
 \begin{enumerate}
   \item 满足线性差分方程 $\phi(B)X_t = \theta(B)Z_t$ 的宽平稳过程 $\{X_t\}$ 称为 \term{$\mathrm{ARMA}(p,q)$ 过程}（$q=0$ 为 $\mathrm{AR}(p)$，$p=0$ 为 $\mathrm{MA}(q)$；若 $d$ 阶差分 $(1-B)^d X_t$ 为 $\mathrm{ARMA}(p,q)$，称 $\{X_t\}$ 为 $\mathrm{ARIMA}(p,d,q)$）。
   \item 若存在绝对可和系数 $\{\psi_j\}_{j\ge 0}$（$\sum_{j=0}^\infty|\psi_j|<\infty$）使 $X_t = \sum_{j=0}^\infty \psi_j Z_{t-j}$，称其为\term{因果的}（causal）；若存在 $\{\pi_j\}_{j\ge 0}$（$\sum_{j=0}^\infty|\pi_j|<\infty$）使 $Z_t = \sum_{j=0}^\infty \pi_j X_{t-j}$，称其为\term{可逆的}（invertible）。
-  \item 对宽平稳过程 $\{X_t\}$（$\gamma(0)>0$），定义\term{偏自相关函数}（PACF）$\alpha(k)$：$\alpha(1)\coloneqq\rho(1)$；对 $k\ge 2$，记 $\mathcal{L}_{2:k}\coloneqq\mathrm{span}\{X_2,\dots,X_k\}$，定义
+  \item 对零均值实宽平稳过程 $\{X_t\}$（$\Gamma_k\succ 0$），定义\term{偏自相关函数}（PACF）$\alpha(k)$：$\alpha(1)\coloneqq\rho(1)$；对 $k\ge 2$，记 $\mathcal{L}_{2:k}\coloneqq\mathrm{span}\{X_2,\dots,X_k\}$，定义
   \[
     \alpha(k) \coloneqq \operatorname{Corr}\!\bigl(X_{k+1}-\Proj_{\mathcal{L}_{2:k}}X_{k+1},\; X_1-\Proj_{\mathcal{L}_{2:k}}X_1\bigr),
   \]
@@ -102,7 +102,7 @@ Wold 分解将纯非确定性平稳过程表示为无限阶移动平均 $\mathrm
     f(\omega) = \frac{\sigma^2}{2\pi}\frac{|\theta(e^{-i\omega})|^2}{|\phi(e^{-i\omega})|^2}
     \qquad (\omega\in[-\pi,\pi]).
   \end{equation}
-  \item \textbf{Yule--Walker 方程与 Levinson--Durbin $O(p^2)$ 递推}：对因果 $\mathrm{AR}(p)$ 过程，$\alpha(k)=0$（$\forall\,k>p$），且系数 $\phi=(\phi_1,\dots,\phi_p)^\top$ 满足 Toeplitz 线性系 $\Gamma_p\phi=\gamma_p$ 与 $\sigma^2=\gamma(0)-\phi^\top\gamma_p$，其中 $(\Gamma_p)_{jk}\coloneqq\gamma(j-k)$、$\gamma_p\coloneqq(\gamma(1),\dots,\gamma(p))^\top$。一般地，对任意满足 $\Gamma_m\succ 0$ 的宽平稳过程，$m$ 阶最佳线性预测系数 $\phi^{(m)}=(\phi_{m,1},\dots,\phi_{m,m})^\top$ 与均方误差 $v_m$ 由初值 $v_0=\gamma(0)$ 经 $O(m^2)$ \term{Levinson--Durbin 递推}精确求得：
+  \item \textbf{Yule--Walker 方程与 Levinson--Durbin $O(p^2)$ 递推}：对因果 $\mathrm{AR}(p)$ 过程，$\alpha(k)=0$（$\forall\,k>p$），且系数 $\phi=(\phi_1,\dots,\phi_p)^\top$ 满足 Toeplitz 线性系 $\Gamma_p\phi=\gamma_p$ 与 $\sigma^2=\gamma(0)-\phi^\top\gamma_p$，其中 $(\Gamma_p)_{jk}\coloneqq\gamma(j-k)$、$\gamma_p\coloneqq(\gamma(1),\dots,\gamma(p))^\top$。一般地，对任意满足 $\Gamma_m\succ 0$ 的零均值实宽平稳过程，$m$ 阶最佳线性预测系数 $\phi^{(m)}=(\phi_{m,1},\dots,\phi_{m,m})^\top$ 与均方误差 $v_m$ 由初值 $v_0=\gamma(0)$ 经 $O(m^2)$ \term{Levinson--Durbin 递推}精确求得：
   \begin{equation}\label{eq:ch17-ld}
     \begin{aligned}
       \phi_{m,m} &= \frac{1}{v_{m-1}}\!\left(\gamma(m)-\sum_{j=1}^{m-1}\phi_{m-1,j}\gamma(m-j)\right), \\
@@ -134,7 +134,7 @@ Wold 分解将纯非确定性平稳过程表示为无限阶移动平均 $\mathrm
   = \frac{\sigma^2}{2\pi}\bigl|1+\theta e^{-i\omega}\bigr|^2
   = f_X(\omega).
 \]
-一般地，将 $\theta(z)$ 的任意单位圆内零点 $r$（$|r|<1$）乘以全通 Blaschke 因子 $B_r(z)\coloneqq\frac{1-\bar{r}z}{z-r}$（满足 $|B_r(e^{-i\omega})|\equiv 1$）映射至单位圆外 $1/\bar{r}$，并按 $|r|^{-2}$ 缩放白噪声方差，可保持全部二阶自协方差不变。因此高斯过程仅由二阶矩刻画时，必须施加因果可逆（最小相）约束，参数才唯一可识别。
+一般地，将 $\theta(z)$ 的任意单位圆内零点 $r$（$|r|<1$，非实根成共轭对翻转以保持实系数）替换为归一化全通 Blaschke 因子乘积 $-r\,\theta(z)B_r(z)$（其中 $B_r(z)\coloneqq\frac{1-\bar{r}z}{z-r}$ 满足 $|B_r(e^{-i\omega})|\equiv 1$，常数项保持为 $1$），将零点映射至单位圆外 $1/\bar{r}$ 并按 $|r|^{-2}$ 缩放白噪声方差，可保持全部二阶自协方差不变。因此高斯过程仅由二阶矩刻画时，必须施加因果可逆（最小相）约束，参数才唯一可识别。
 \end{example}
 
 从有限样本 $X_1,\dots,X_n$ 推断自相关结构与 ARMA 参数时，样本自协方差 $\widehat{\gamma}(k)\coloneqq\frac{1}{n}\sum_{t=1}^{n-|k|}(X_t-\bar{X})(X_{t+|k|}-\bar{X})$ 与样本自相关 $\widehat{\rho}(k)\coloneqq\widehat{\gamma}(k)/\widehat{\gamma}(0)$ 的渐近分布受限于时间相依性。
@@ -142,7 +142,7 @@ Wold 分解将纯非确定性平稳过程表示为无限阶移动平均 $\mathrm
 \begin{theorem}[样本自相关 Bartlett 公式与 ARMA 高斯 QMLE 渐近正态性]\label{thm:ch17-bartlett-qmle}
 设 $X_t=\mu+\sum_{j=-\infty}^\infty\psi_j Z_{t-j}$，$Z_t\stackrel{\text{i.i.d.}}{\sim}(0,\sigma^2)$。
 \begin{enumerate}
-  \item \textbf{Bartlett 公式}：若 $\E[Z_t^4]<\infty$、$\sum_j|\psi_j|<\infty$ 且 $\sum_j j\psi_j^2<\infty$，则对任意固定滞后 $h\ge 1$，样本自相关向量 $\widehat{\rho}_h=(\widehat{\rho}(1),\dots,\widehat{\rho}(h))^\top$ 满足 $\sqrt{n}(\widehat{\rho}_h-\rho_h)\xrightarrow{d}\mathcal{N}(0,W)$，其中协方差矩阵元素与创新峰度无关，由 \textbf{Bartlett 公式}给出：
+  \item \textbf{Bartlett 公式}：若 $\E[Z_t^4]<\infty$、$\sum_j|\psi_j|<\infty$ 且 $\sum_j |j|\psi_j^2<\infty$，则对任意固定滞后 $h\ge 1$，样本自相关向量 $\widehat{\rho}_h=(\widehat{\rho}(1),\dots,\widehat{\rho}(h))^\top$ 满足 $\sqrt{n}(\widehat{\rho}_h-\rho_h)\xrightarrow{d}\mathcal{N}(0,W)$，其中协方差矩阵元素与创新峰度无关，由 \textbf{Bartlett 公式}给出：
   \begin{equation}\label{eq:ch17-bartlett}
     W_{ij} = \sum_{k=1}^{\infty}\bigl(\rho(k+i)+\rho(k-i)-2\rho(i)\rho(k)\bigr)
       \bigl(\rho(k+j)+\rho(k-j)-2\rho(j)\rho(k)\bigr).
@@ -187,7 +187,7 @@ Wold 分解将纯非确定性平稳过程表示为无限阶移动平均 $\mathrm
 其中 $w:[-1,1]\to\R$ 为连续偶窗函数且 $w(0)=1$（如 Bartlett 窗 $w(u)=(1-|u|)_+$ 对应非负 Fej\'er 核，Parzen 窗具更低旁瓣泄漏），频域核 $W_n(\lambda)\coloneqq\frac{1}{2\pi}\sum_{|h|\le M_n}w(h/M_n)e^{-ih\lambda}$。实践中还广泛采用\term{Welch 分段重叠平均法}（将样本切分为 $K$ 段长度为 $L$ 的加窗子段求周期图均值）与 \term{Thomson 多窗谱估计}（以一组正交离散扁长椭球序列 DPSS 加权求平均周期图，在给定带宽下最小化谱泄漏）。
 
 \begin{theorem}[周期图不一致性、窗谱一致性与 Whittle 频域拟极大似然]\label{thm:ch17-periodogram-whittle}
-设线性过程 $X_t=\sum_{j=-\infty}^\infty\psi_j Z_{t-j}$ 满足 $\sum_{j=-\infty}^\infty |j|^{1/2}|\psi_j|<\infty$，$Z_t\stackrel{\text{i.i.d.}}{\sim}(0,\sigma^2)$ 且谱密度 $f(\omega)>0$。
+设线性过程 $X_t=\sum_{j=-\infty}^\infty\psi_j Z_{t-j}$ 满足 $\sum_{j=-\infty}^\infty |j|^{1/2}|\psi_j|<\infty$，$Z_t\stackrel{\text{i.i.d.}}{\sim}(0,\sigma^2)$（$\E[Z_t^4]<\infty$）且谱密度 $f(\omega)>0$。
 \begin{enumerate}
   \item \textbf{周期图渐近无偏但不一致}：对任意固定有限个不同频率 $0<\omega_1<\cdots<\omega_m<\pi$，有 $\E[I_n(\omega_r)]\to f(\omega_r)$，且向量 $\bigl(I_n(\omega_1),\dots,I_n(\omega_m)\bigr)$ 渐近相互独立，各分量满足
   \begin{equation}\label{eq:ch17-per-exp}
@@ -272,7 +272,7 @@ Wold 分解中的一步预测误差方差 $\sigma^2$ 可直接由谱密度的对
 由于 $\{X_t\}$ 是鞅差列，任何非零滞后均有 $\Cov(X_t,X_{t-h})=0$（白噪声二阶谱），但随机波动率 $\sigma_t^2$ 对过去极端冲击 $X_{t-i}^2$ 的正反馈生成了显著的\term{波动率聚集}（volatility clustering）与幂律重尾。其严平稳性与宽平稳性的精确分离是随机矩阵乘积遍历论的典范。
 
 \begin{theorem}[$\mathrm{GARCH}(p,q)$ 平稳性（Bougerol 判准）与 Kesten 幂律重尾]\label{thm:ch17-garch-bougerol-kesten}
-对 $p,q\ge 1$，将 \eqref{eq:ch17-garch} 写为 $d\coloneqq p+q-1$ 维非负随机仿射递推 $Y_t = A_t Y_{t-1} + B_t$（当 $p=0$ 即 $\mathrm{ARCH}(q)$ 时取 $d=q$ 维向量 $(X_t^2,\dots,X_{t-q+1}^2)^\top$），其中 $p=q=1$ 时退化为标量递推 $\sigma_{t+1}^2 = a_t\sigma_t^2 + \omega$（$a_t\coloneqq\alpha_1\eta_t^2+\beta_1$），一般情形 $Y_t=(\sigma_{t+1}^2,\dots,\sigma_{t-p+2}^2, X_t^2,\dots,X_{t-q+2}^2)^\top$，$A_t$ 为仅含 $\eta_t^2$ 的 i.i.d. 非负随机矩阵，$B_t=(\omega,0,\dots,0)^\top$。定义\term{顶 Lyapunov 指数}（top Lyapunov exponent）：
+对 $p,q\ge 1$，将 \eqref{eq:ch17-garch} 写为 $d\coloneqq p+q-1$ 维非负随机仿射递推 $Y_t = A_t Y_{t-1} + B_t$（当 $p=0$ 即 $\mathrm{ARCH}(q)$ 时取 $d=q$ 维向量 $(X_t^2,\dots,X_{t-q+1}^2)^\top$，对应 $B_t=(\omega\eta_t^2,0,\dots,0)^\top$），其中 $p=q=1$ 时退化为标量递推 $\sigma_{t+1}^2 = a_t\sigma_t^2 + \omega$（$a_t\coloneqq\alpha_1\eta_t^2+\beta_1$），一般情形 $Y_t=(\sigma_{t+1}^2,\dots,\sigma_{t-p+2}^2, X_t^2,\dots,X_{t-q+2}^2)^\top$，$A_t$ 为仅含 $\eta_t^2$ 的 i.i.d. 非负随机矩阵，$B_t=(\omega,0,\dots,0)^\top$。定义\term{顶 Lyapunov 指数}（top Lyapunov exponent）：
 \[
   \gamma_L \coloneqq \inf_{n\ge 1}\frac{1}{n}\E\bigl[\ln\|A_n A_{n-1}\cdots A_1\|\bigr]
   = \lim_{n\to\infty}\frac{1}{n}\ln\|A_n\cdots A_1\| \quad \text{a.s.}
@@ -335,7 +335,7 @@ Wold 分解中的一步预测误差方差 $\sigma^2$ 可直接由谱密度的对
       P_{t|t} &= (I - K_t H) P_{t|t-1}(I - K_t H)^\top + K_t R K_t^\top.
     \end{aligned}
   \end{equation}
-  若时刻 $t$ 观测缺测，令 $K_t=0$（即 $\widehat{x}_{t|t}=\widehat{x}_{t|t-1}$、$P_{t|t}=P_{t|t-1}$）。当 $(F,H)$ 可检测且 $(F,Q^{1/2})$ 可镇定时，$P_{t|t-1}$ 收敛于\term{离散代数 Riccati 方程（DARE）}的唯一半正定稳定解：
+  若时刻 $t$ 观测缺测，令 $K_t=0$（即 $\widehat{x}_{t|t}=\widehat{x}_{t|t-1}$、$P_{t|t}=P_{t|t-1}$）。当 $R\succ 0$、$(F,H)$ 可检测且 $(F,Q^{1/2})$ 可镇定时，$P_{t|t-1}$ 收敛于\term{离散代数 Riccati 方程（DARE）}的唯一半正定稳定解：
   \[
     P_\infty = F P_\infty F^\top + Q - F P_\infty H^\top(H P_\infty H^\top + R)^{-1} H P_\infty F^\top.
   \]
@@ -360,7 +360,7 @@ Wold 分解中的一步预测误差方差 $\sigma^2$ 可直接由谱密度的对
 
 (2) 由状态空间 Markov 性，$p(x_t\mid x_{t+1},\mathcal{Y}_n)=p(x_t\mid x_{t+1},\mathcal{Y}_t)$。在给定 $\mathcal{Y}_t$ 下 $(x_t,x_{t+1})$ 联合高斯，互协方差 $\Cov(x_t,x_{t+1}\mid\mathcal{Y}_t)=P_{t|t}F^\top$，故条件均值 $\E[x_t\mid x_{t+1},\mathcal{Y}_n]=\widehat{x}_{t|t}+G_t(x_{t+1}-\widehat{x}_{t+1|t})$ 且条件方差 $P_{t|t}-G_t P_{t+1|t}G_t^\top$ 与 $x_{t+1}$ 无关。对 $\mathcal{Y}_n$ 应用塔性质与全协方差公式即得 \eqref{eq:ch17-rts} 前两式；同理对 $(x_t,x_{t-1})\mid\mathcal{Y}_n$ 先条件于 $x_t$，有 $\Cov(x_t,x_{t-1}\mid\mathcal{Y}_n)=\Cov\bigl(x_t,\E[x_{t-1}\mid x_t,\mathcal{Y}_n]\mid\mathcal{Y}_n\bigr)=\Cov(x_t, G_{t-1}x_t\mid\mathcal{Y}_n)=P_{t|n}G_{t-1}^\top$。
 
-(3) 对任意 $s<t$，$\nu_s\in\mathcal{Y}_{t-1}$，而 $\E[\nu_t\mid\mathcal{Y}_{t-1}]=0$，故 $\Cov(\nu_t,\nu_s)=0$；联合高斯性即推出创新序列相互独立，由链式法则 $p(y_{1:n})=\prod_{t=1}^n p(y_t\mid\mathcal{Y}_{t-1})=\prod_{t=1}^n\mathcal{N}(\nu_t;0,S_t)$ 得 \eqref{eq:ch17-innov-lik}。EM 完全数据对数似然是关于 $(F,H,Q^{-1},R^{-1})$ 的二次凹函数，对其关于 $x_{0:n}\mid\mathcal{Y}_n$ 求条件期望再令一阶偏导为零即得上述闭式 M 步。
+(3) 对任意 $s<t$，$\nu_s\in\mathcal{Y}_{t-1}$，而 $\E[\nu_t\mid\mathcal{Y}_{t-1}]=0$，故 $\Cov(\nu_t,\nu_s)=0$；联合高斯性即推出创新序列相互独立，由链式法则 $p(y_{1:n})=\prod_{t=1}^n p(y_t\mid\mathcal{Y}_{t-1})=\prod_{t=1}^n\mathcal{N}(\nu_t;0,S_t)$ 得 \eqref{eq:ch17-innov-lik}。对 EM 完全数据对数似然取条件期望 $\E[\cdot\mid\mathcal{Y}_n]$ 后，该目标关于 $(F,H)$ 为严格凹二次函数（且极值点不依赖 $Q,R$），代回后再关于正定矩阵 $(Q^{-1},R^{-1})$ 严格凹，令一阶偏导为零即得上述闭式 M 步。
 \end{proof}
 
 \begin{example}[$\mathrm{ARMA}(1,1)$ 的状态空间表示与缺测滤波]\label{ex:ch17-ssm-arma}
@@ -389,7 +389,7 @@ Wold 分解中的一步预测误差方差 $\sigma^2$ 可直接由谱密度的对
     \frac{\int_0^1 B(s)\,\dd B(s)}{\bigl(\int_0^1 B(s)^2\,\dd s\bigr)^{1/2}}.
   \end{aligned}
 \end{equation}
-若回归加入截距项，则上式中的 $B(s)$ 替换为去均值布朗运动 $B_\mu(s)\coloneqq B(s)-\int_0^1 B(u)\,\dd u$。
+若回归加入截距项，则上式积分形式中的被积函数 $B(s)$ 替换为去均值布朗运动 $B_\mu(s)\coloneqq B(s)-\int_0^1 B(u)\,\dd u$（此时分子为 $\int_0^1 B_\mu(s)\,\dd B(s)=\frac{1}{2}\bigl(B_\mu(1)^2 - B_\mu(0)^2 - 1\bigr)$）。
 \end{theorem}
 
 \begin{proof}[证明要点]
@@ -400,9 +400,9 @@ Wold 分解中的一步预测误差方差 $\sigma^2$ 可直接由谱密度的对
 
 \begin{proposition}[伪回归现象与 Granger 协整表示]\label{prop:ch17-cointegration}
 \begin{enumerate}
-  \item \textbf{独立随机游走的伪回归}：设 $X_t,Y_t$ 为两条相互独立的无漂移随机游走（$I(1)$），作含截距 OLS 回归 $Y_t=\widehat{\alpha}+\widehat{\beta}X_t+\widehat{e}_t$。令 $\widetilde{B}_j(s)\coloneqq B_j(s)-\int_0^1 B_j(u)\,\dd u$（$j=1,2$ 为独立标准布朗运动），则由 Donsker 不变原理与连续映射定理，
+  \item \textbf{独立随机游走的伪回归}：设 $X_t,Y_t$ 为两条相互独立的无漂移随机游走（$I(1)$，增量标准差分别为 $\sigma_X,\sigma_Y>0$），作含截距 OLS 回归 $Y_t=\widehat{\alpha}+\widehat{\beta}X_t+\widehat{e}_t$。令 $\widetilde{B}_j(s)\coloneqq B_j(s)-\int_0^1 B_j(u)\,\dd u$（$j=1,2$ 为独立标准布朗运动），则由 Donsker 不变原理与连续映射定理，
   \[
-    \widehat{\beta} \xrightarrow{\;d\;} \frac{\int_0^1\widetilde{B}_1\widetilde{B}_2\,\dd s}{\int_0^1\widetilde{B}_1^2\,\dd s},
+    \widehat{\beta} \xrightarrow{\;d\;} \frac{\sigma_Y}{\sigma_X}\frac{\int_0^1\widetilde{B}_1\widetilde{B}_2\,\dd s}{\int_0^1\widetilde{B}_1^2\,\dd s},
     \qquad
     R^2 \xrightarrow{\;d\;} \frac{\bigl(\int_0^1\widetilde{B}_1\widetilde{B}_2\,\dd s\bigr)^2}{\int_0^1\widetilde{B}_1^2\,\dd s\int_0^1\widetilde{B}_2^2\,\dd s},
   \]
@@ -430,7 +430,7 @@ Wold 分解中的一步预测误差方差 $\sigma^2$ 可直接由谱密度的对
     \Cov\bigl(B_H(t), B_H(s)\bigr) = \frac{1}{2}\bigl(t^{2H} + s^{2H} - |t - s|^{2H}\bigr).
   \end{equation}
   它具有平稳增量与 $H$-自相似性 $B_H(ct)\stackrel{d}{=} c^H B_H(t)$，路径几乎必然 $\alpha$-H\"older 连续（$\forall\,\alpha<H$）。当 $H=1/2$ 时退化为标准布朗运动；其离散增量（分数高斯噪声 $\xi_k\coloneqq B_H(k)-B_H(k-1)$）自协方差满足 $\gamma_\xi(h)\sim H(2H-1)h^{2H-2}$（$h\to\infty$），当 $H\in(1/2,1)$ 时 $\sum_{h=1}^\infty\gamma_\xi(h)=\infty$（正持久长记忆），当 $H\in(0,1/2)$ 时增量负相关（反持久性）。
-  \item \textbf{$\mathrm{ARFIMA}(p,d,q)$ 过程}：对分数阶 $d\in(-1/2,1/2)$，按广义二项级数定义 $(1-B)^d\coloneqq\sum_{k=0}^\infty\frac{\Gamma(k-d)}{\Gamma(-d)\Gamma(k+1)}B^k$。若 $\phi,\theta$ 无公根且根均在单位圆外，则 $\phi(B)(1-B)^d X_t=\theta(B)Z_t$ 具唯一因果可逆宽平稳解，其谱密度在零频呈幂律奇异性：
+  \item \textbf{$\mathrm{ARFIMA}(p,d,q)$ 过程}：对分数阶 $d\in(-1/2,1/2)$，按广义二项级数定义 $(1-B)^d\coloneqq\sum_{k=0}^\infty (-1)^k\binom{d}{k}B^k$（$d\neq 0$ 时系数可表为 $\frac{\Gamma(k-d)}{\Gamma(-d)\Gamma(k+1)}$）。若 $\phi,\theta$ 无公根且根均在单位圆外，则 $\phi(B)(1-B)^d X_t=\theta(B)Z_t$ 具唯一因果可逆宽平稳解，其谱密度在零频呈幂律奇异性：
   \begin{equation}\label{eq:ch17-arfima-spec}
     f(\omega) = \frac{\sigma^2}{2\pi}\frac{|\theta(e^{-i\omega})|^2}{|\phi(e^{-i\omega})|^2}
       \bigl|2\sin(\omega/2)\bigr|^{-2d}
@@ -443,7 +443,7 @@ Wold 分解中的一步预测误差方差 $\sigma^2$ 可直接由谱密度的对
 \begin{proof}[证明要点]
 (1) 协方差 \eqref{eq:ch17-fbm} 的非负定性可由 Fourier 积分表示验证：令 $C_H>0$ 使 $C_H\int_\R |e^{i\xi}-1|^2|\xi|^{-2H-1}\,\dd\xi=1$（因 $2H+1\in(1,3)$，原点附近 $|\xi|^{1-2H}$ 与无穷远处 $|\xi|^{-2H-1}$ 均可积），则直接展开恒等式验证 $\frac{1}{2}(t^{2H}+s^{2H}-|t-s|^{2H})=C_H\int_\R(e^{it\xi}-1)(e^{-is\xi}-1)|\xi|^{-2H-1}\,\dd\xi$，对任意复权 $\{a_j\}$ 积分非负，由 Kolmogorov 扩张与连续性定理即得 $B_H$ 存在且满足 $\alpha$-H\"older 连续性（$\E[|B_H(t)-B_H(s)|^{2m}]=c_m|t-s|^{2mH}$）。对离散增量，二阶差分 Taylor 展开 $\gamma_\xi(h)=\frac{1}{2}\bigl(|h+1|^{2H}-2|h|^{2H}+|h-1|^{2H}\bigr)=H(2H-1)h^{2H-2}+O(h^{2H-4})$。
 
-(2) 对基本情形 $\mathrm{ARFIMA}(0,d,0)$，逆算子系数 $\psi_k=\frac{\Gamma(k+d)}{\Gamma(d)\Gamma(k+1)}$，由 Stirling 近似有 $\psi_k\sim\frac{k^{d-1}}{\Gamma(d)}$，故 $\sum_{k=0}^\infty\psi_k^2<\infty\iff 2(d-1)<-1\iff d<1/2$（同理可逆要求 $d>-1/2$）。谱密度由 $|1-e^{-i\omega}|=2|\sin(\omega/2)|\sim|\omega|$ 即得 \eqref{eq:ch17-arfima-spec}，结合 Tauberian 定理导出 $\rho(h)\sim C_\rho h^{2d-1}$，对比 $2H-2=2d-1$ 即见 $H=d+1/2$。
+(2) 对基本情形 $\mathrm{ARFIMA}(0,d,0)$（$d=0$ 平凡），当 $d\neq 0$ 时逆算子系数 $\psi_k=\frac{\Gamma(k+d)}{\Gamma(d)\Gamma(k+1)}$，由 Stirling 近似有 $\psi_k\sim\frac{k^{d-1}}{\Gamma(d)}$，故 $\sum_{k=0}^\infty\psi_k^2<\infty\iff 2(d-1)<-1\iff d<1/2$（同理可逆要求 $d>-1/2$）。谱密度由 $|1-e^{-i\omega}|=2|\sin(\omega/2)|\sim|\omega|$ 即得 \eqref{eq:ch17-arfima-spec}，结合 Tauberian 定理导出 $\rho(h)\sim C_\rho h^{2d-1}$，对比 $2H-2=2d-1$ 即见 $H=d+1/2$。
 \end{proof}
 
 % ----------------------------------------------------------------------------

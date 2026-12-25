@@ -141,7 +141,7 @@
 - **LLL polynomial factorization over ${\mathbb{Z}}[x]$** — ${\mathbb{Z}}[x]$ 上的 LLL 多项式时间分解
 - **local Brauer invariant** — 局部 Brauer 不变量
 - **local class field theory (LCFT)** — 局部类域论主定理与存在定理
-- **Lov\'asz condition** — Lov\'asz 条件
+- **Lovász condition** — Lovász 条件
 - **Lubin–Tate formal group** — Lubin–Tate 形式群
 
 ## M
@@ -186,7 +186,7 @@
 - **planar spectral functional and two-error bound** — 平面谱泛函与双误差线容量下界
 - **Pohlig–Hellman algorithm** — Pohlig–Hellman 算法
 - **Pollard-$\rho$ factorization** — Pollard-$\rho$ 整数分解
-- **P\'olya–Vinogradov inequality** — P\'olya–Vinogradov 不等式
+- **Pólya–Vinogradov inequality** — Pólya–Vinogradov 不等式
 - **Prime Number Theorem (PNT)** — 素数定理
 - **primitive character, conductor and Gauss sum** — 原特征、导子与 Gauss 和
 - **product formula and strong approximation** — 乘积公式、离散余紧性与强逼近定理

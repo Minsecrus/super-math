@@ -63,7 +63,7 @@ $$
 
 若 $\mathrm{RM}(\varphi)=\alpha\in\mathrm{Ord}$，则按定义不能拆分出无限个秩 $\ge\alpha$ 的互斥子集；能拆分出的*最大有限个数* $d\in{\mathbb{N}}_{\ge 1}$ 称为 **Morley 阶** $\mathrm{dM}(\varphi)$。显然强极小集恰是满足 $\mathrm{RM}(\delta)=1$ 且 $\mathrm{dM}(\delta)=1$ 的公式。在 $\mathrm{ACF}_0$ 中，Morley 秩恰等于对应可构造集的 Zariski 闭包 Krull 维数，Morley 阶恰等于最高维不可约分支个数（见习题 5.4）。
 
-称完备可数理论 $T$ 为 **$\omega$-稳定的**（$\omega$-stable，亦称完全超越的），若对一切可数参数集 $A$，类型空间 $S_1(A)$ 至多可数。可证：$T$ 是 $\omega$-稳定的 $\iff$ 每个公式 $\varphi$ 均具序数 Morley 秩（等价于对每个可数 $A$，$S_n(A)$ 中各点的 CB 秩均为可数序数）。$\omega$-稳定性直接保障在*任意*参数集 $A$ 上存在可构造素模型（逐个实现孤立型完成超限构造，因 $S_1(A)$ 中孤立点处处稠密）。
+称完备可数理论 $T$ 为 **$\omega$-稳定的**（$\omega$-stable，亦称完全超越的），若对一切可数参数集 $A$，类型空间 $S_1(A)$ 至多可数。可证：$T$ 是 $\omega$-稳定的 $\iff$ 每个公式 $\varphi$ 均具序数 Morley 秩 $\iff$ 对每个可数 $A$，$S_n(A)$ 中各点的 CB 秩均为可数序数。此时对*任意*参数集 $A$，孤立型在 $S_1(A)$ 中稠密，逐个实现孤立型作超限构造，即得 $A$ 上的可构造素模型。
 
 > [!IMPORTANT] 定理 5.2（Morley 不可数范畴性定理与 Baldwin–Lachlan 刻画）
 > 设 $T$ 为可数语言上的完备理论且无有限模型。若 $T$ 对*某一个*不可数基数 $\kappa$ 是 $\kappa$-范畴的，则 $T$ 对*一切*不可数基数 $\lambda$ 均为 $\lambda$-范畴的。
@@ -93,7 +93,7 @@ $$
 >
 > - $\omega$-稳定（如 $\mathrm{ACF}_p$、向量空间、$\mathrm{DCF}_0$）：对一切无限 $\kappa$ 均 $\kappa$-稳定；
 > - 超稳定（对一切 $\kappa\ge 2^{\aleph_0}$ 均 $\kappa$-稳定，如 $({\mathbb{Z}},+,0)$）；
-> - 严格稳定（仅在满足 $\kappa^{\aleph_0}=\kappa$ 的 $\kappa$ 上稳定，如可数无穷个相互独立、各有无穷多类的等价关系）；
+> - 严格稳定：恰在满足 $\kappa^{\aleph_0}=\kappa$ 的 $\kappa$ 上稳定，例如可数无穷个相互独立、各有无穷多类的等价关系；
 > - 不稳定（如 $\mathrm{DLO}$、$\mathrm{RCF}$、$\mathrm{PA}$ 及随机图 Rado 图）。
 
 在稳定理论中，Shelah 发明了一套纯一阶、完全不依赖代数或几何外衣的抽象独立性关系——**非分叉**（non-forking）：
@@ -107,9 +107,9 @@ $$
 
 - **存在与延拓**：任意型 $p\in S_n(A)$ 在任意超集 $B\supseteq A$ 上均存在不分叉拓展；
 - **有限特征与单调性**：分叉仅依赖有限子公式与有限参数；
-- **对称性**：$\vec{a}\mathrel{\mathop{\perp\!\!\!\perp}}_A \vec{b} \iff \vec{b}\mathrel{\mathop{\perp\!\!\!\perp}}_A \vec{a}$（这一非平凡性质恰好刻画更宽的*单纯理论*，如随机图理论不稳定却仍满足它）；
+- **对称性**：$\vec{a}\mathrel{\mathop{\perp\!\!\!\perp}}_A \vec{b} \iff \vec{b}\mathrel{\mathop{\perp\!\!\!\perp}}_A \vec{a}$；具有对称性的理论恰为更宽的*单纯理论*，不稳定的随机图理论即在其中；
 - **传递性**：$A\subseteq B\subseteq C$ 时，$\vec{a}\mathrel{\mathop{\perp\!\!\!\perp}}_A C \iff (\vec{a}\mathrel{\mathop{\perp\!\!\!\perp}}_A B \land \vec{a}\mathrel{\mathop{\perp\!\!\!\perp}}_B C)$；
-- **局部驻留性**：过模型 $\mathcal{M}$ 的任意型 $p\in S_n(\mathcal{M})$ 在任意 $B\supseteq M$ 上有**唯一**不分叉拓展（$p$ 是**驻留的**，stationary；这才是稳定理论在单纯理论中的分水岭）。
+- **局部驻留性**：过模型 $\mathcal{M}$ 的任意型 $p\in S_n(\mathcal{M})$ 在任意 $B\supseteq M$ 上有**唯一**不分叉拓展，即 $p$ 是**驻留的**（stationary）；单纯理论中具有这一性质的恰为稳定理论。
 
 核验具体理论：在 $\mathrm{ACF}$ 中，$\vec{a}\mathrel{\mathop{\perp\!\!\!\perp}}_K \vec{b}$ 恰好等价于域 $K(\vec{a})$ 与 $K(\vec{b})$ 在 $K$ 上代数独立；在向量空间中，恰等价于 $\mathrm{span}(\vec{a})$ 与 $\mathrm{span}(\vec{b})$ 在子空间 $A$ 上线性独立（即交集仅含 $A$）。
 
@@ -186,7 +186,7 @@ for p in (13, 17, 29):
     print(f"Paley({p}): 2-ext={ok2}, 3-ext={ok3}")
 ```
 
-  **运行结果与观察**：${\mathbb{F}}_2^4$ 中 $a=e_0+e_2$ 属于 $\mathrm{acl}(\{e_0,e_1,e_2\})\setminus\mathrm{acl}(\{e_0,e_1\})$，反过来 $e_2\in\mathrm{acl}(\{e_0,e_1,a\})$，验证了 Steinitz 交换律；在含 $k$ 个不同等价类代表的参数集上，精确存在 $2k+1$ 个 $1$-型（有限空间中每个型都是孤立的；当参数触及无穷多个类时，新类型才成为聚点）；Paley 图在 $p=13, 17$ 时已满足 $2$-扩张性质，但至 $p=29$ 才开始满足更高阶邻接模式（实测确认精确布尔值）。
+  **运行结果与观察**：${\mathbb{F}}_2^4$ 中 $a=e_0+e_2$ 属于 $\mathrm{acl}(\{e_0,e_1,e_2\})\setminus\mathrm{acl}(\{e_0,e_1\})$，反过来 $e_2\in\mathrm{acl}(\{e_0,e_1,a\})$，验证了 Steinitz 交换律；在含 $k$ 个不同等价类代表的参数集上，精确存在 $2k+1$ 个 $1$-型，它们在有限的型空间中都是孤立点，而当参数触及无穷多个类时，新类型成为聚点；Paley 图在 $p=13, 17$ 时已满足 $2$-扩张性质，至 $p=29$ 才开始满足更高阶邻接模式。
 
 > [!NOTE] 从稳定理论走向 o-极小性、NIP 与模型论群
 > 本章的强极小预几何与分叉独立性揭示了纯一阶逻辑内部蕴含的“维数几何”。在下一章（第 6 章）中，我们将离开稳定世界，进入两个最重要的驯良推广分支：在有序侧以 o-极小性恢复胞腔分解与驯顺拓扑（涵盖 ${\mathbb{R}}_{\exp}$），在组合侧以 NIP 与 VC 维建立模型论群论与丢番图计数（Pila–Wilkie 定理）。

@@ -4,7 +4,7 @@
 > 第 3 章建立了对称群 $S_n$ 的 Specht 模、钩长公式与 Schur–Weyl 对偶，第 11 章引入了 Grassmannian $\operatorname{Gr}(k, n)$ 的 Plücker 嵌入。本章将这两条线索汇合为现代代数组合的三大支柱：
 >
 > - **对称函数 Hopf 代数与 Schur 基**：将所有 $n \ge 0$ 的对称群表示特征标环 $\bigoplus_{n \ge 0} R(S_n)$ 通过 Frobenius 特征映射等距同构到无限变元对称函数环 $\Lambda$；$e_\lambda, h_\lambda, p_\lambda, m_\lambda, s_\lambda$ 五组基之间的转移矩阵、Hall 内积与 Cauchy 恒等式构成组合表示论的计算中枢，其自对偶 Hopf 代数结构回调第 15 章。
-> - **RSK 对应与 Schubert 演算**：Schensted 行插入将整数矩阵双射到半标准 Young 表偶，直接证明 Cauchy 恒等式、Erd\H{o}s–Szekeres 定理与最长递增子序列刻画；Schur 函数同时实现 $\operatorname{Gr}(k, n)$ 上同调环的 Schubert 胞腔基，而一般旗流形上的 Lascoux–Schützenberger 分差算子给出 Schubert 多项式。
+> - **RSK 对应与 Schubert 演算**：Schensted 行插入将整数矩阵双射到半标准 Young 表偶，直接证明 Cauchy 恒等式、Erdős–Szekeres 定理与最长递增子序列刻画；Schur 函数同时实现 $\operatorname{Gr}(k, n)$ 上同调环的 Schubert 胞腔基，而一般旗流形上的 Lascoux–Schützenberger 分差算子给出 Schubert 多项式。
 > - **组合 Hodge 理论**：即使一个无环拟阵根本不能在任何域上实现为向量组（故不存在对应的经典复射影簇），仍可对它的 Bergman 扇构造形式化的 Chow 环 $A^*(M)$，并证明 Kähler 包装三定律（Poincaré 对偶、Hard Lefschetz 与 Hodge–Riemann 双线性关系），从而一举解决半个世纪悬而未决的 Heron–Rota–Welsh 对数凹性猜想与 Mason 猜想。
 
 ## 19.1 对称函数环 $\Lambda$、Schur 函数与 Hopf 代数
@@ -133,7 +133,7 @@ $$
 >
 > 1. **权重守恒**：对一切 $j$，$P$ 中 $j$ 的出现次数为列和 $\sum_i a_{ij}$；对一切 $i$，$Q$ 中 $i$ 的出现次数为行和 $\sum_j a_{ij}$。因此对 $x^P y^Q$ 求和立得 Cauchy 恒等式 $\sum_\lambda s_\lambda(x) s_\lambda(y) = \prod_{i, j} (1 - x_i y_j)^{-1}$。
 > 2. **转置对称性**：若 $A \mapsto (P, Q)$，则转置矩阵 $A^\top \mapsto (Q, P)$。特别地，对称矩阵 $A = A^\top$ 双射至 $P = Q$ 的单个 SSYT，而置换矩阵（$w \in S_n$）双射至同形**标准 Young 表**（SYT）偶，从而 $\sum_{\lambda \vdash n} (f^\lambda)^2 = n!$ 且对合个数等于 $\sum_{\lambda \vdash n} f^\lambda$。
-> 3. **最长弱增子序列（Schensted 定理）**：若 $w \in S_n$ 对应 $(P, Q)$，则 $P$ 的第一行长度 $\lambda_1$ 等于 $w$ 的最长递增子序列（LIS）长度，第一列长度 $\lambda'_1$ 等于 $w$ 的最长递减子序列（LDS）长度。由此立即导出 Erd\H{o}s–Szekeres 定理：任意 $rs + 1$ 个互异实数必含长 $r + 1$ 的递增子序列或长 $s + 1$ 的递减子序列。
+> 3. **最长弱增子序列（Schensted 定理）**：若 $w \in S_n$ 对应 $(P, Q)$，则 $P$ 的第一行长度 $\lambda_1$ 等于 $w$ 的最长递增子序列（LIS）长度，第一列长度 $\lambda'_1$ 等于 $w$ 的最长递减子序列（LDS）长度。由此立即导出 Erdős–Szekeres 定理：任意 $rs + 1$ 个互异实数必含长 $r + 1$ 的递增子序列或长 $s + 1$ 的递减子序列。
 
 **证明.** 将矩阵 $A = (a_{ij})$ 展开为按字典序排列的双行阵列（generalized permutation）
   
@@ -143,7 +143,7 @@ $$
 
   其中每个数对 $(i, j)$ 恰重复 $a_{ij}$ 次，且要求 $i_1 \le i_2 \le \cdots \le i_N$，而当 $i_t = i_{t+1}$ 时 $j_t \le j_{t+1}$。从空表 $(P_0, Q_0) = (\emptyset, \emptyset)$ 出发，依次令 $P_t \coloneqq P_{t-1} \leftarrow j_t$，并在 $P_t \setminus P_{t-1}$ 的新增角格内填入 $i_t$ 得到 $Q_t$，最后置 $(P, Q) \coloneqq (P_N, Q_N)$。**半标准性验证**：同一次扫描中若 $i_t = i_{t+1}$，则 $j_t \le j_{t+1}$；由**行插入引理**，若 $x \le x'$，则依次插入 $x$ 再插入 $x'$ 时，后一条挤出路径严格位于前一条右侧，从而新增角格列指标 $c' > c$、行指标 $r' \le r$。因此同一批 $i$ 填入 $Q$ 的格子不可能在同一列出现，必构成水平带（horizontal strip），即 $Q$ 行弱增且列严格增。**可逆性**：取 $Q$ 中最大数 $i_{\max}$ 中最右侧的角格 $(r, c)$，从 $P$ 中取出该格元素并逐行向上作逆挤出（在上一行取最右侧 $\le$ 当前元素的格子替换之），重复至表空即可唯一复原全部 $(i_t, j_t)$，从而唯一复原 $A$。
 
-  (1) 与 (2) 中的权重守恒是显然的；转置对称性可通过 Viennot 几何影线构造（在网格中以 $(i, j)$ 处放 $a_{ij}$ 颗点并逐层提取东北边界阶梯线）直接看出该构造关于对角线 $i = j$ 完全对称，故交换行列恰交换 $(P, Q)$。(3) 对 $w = w_1\cdots w_n$，由归纳法断言：每一步插入 $w_t$ 后，$P_t$ 第 $1$ 行第 $c$ 个元素恰是 $w_1\cdots w_t$ 中所有长度为 $c$ 的递增子序列末项的最小值。确实，插入 $w_t$ 时若替换第 $1$ 行最左大于 $w_t$ 的位置 $c$，则以 $w_t$ 结尾且长 $c$ 的递增子序列存在（可接在前一位置元素 $< w_t$ 之后）且末项更小；若附于末尾 $c = \lambda_1 + 1$，则最长递增子序列长度恰好加 $1$。因此 $\lambda_1 = \operatorname{LIS}(w)$；将 $w$ 逆序（等价于对 $P$ 取转置，参见 jeu de taquin 对偶）即得 $\lambda'_1 = \operatorname{LDS}(w)$。若 $\lambda_1 \le r$ 且 $\lambda'_1 \le s$，则 $\lambda$ 含于 $r \times s$ 矩形内，故 $n = |\lambda| \le rs$，反证 Erd\H{o}s–Szekeres 定理。 $\blacksquare$
+  (1) 与 (2) 中的权重守恒是显然的；转置对称性可通过 Viennot 几何影线构造（在网格中以 $(i, j)$ 处放 $a_{ij}$ 颗点并逐层提取东北边界阶梯线）直接看出该构造关于对角线 $i = j$ 完全对称，故交换行列恰交换 $(P, Q)$。(3) 对 $w = w_1\cdots w_n$，由归纳法断言：每一步插入 $w_t$ 后，$P_t$ 第 $1$ 行第 $c$ 个元素恰是 $w_1\cdots w_t$ 中所有长度为 $c$ 的递增子序列末项的最小值。确实，插入 $w_t$ 时若替换第 $1$ 行最左大于 $w_t$ 的位置 $c$，则以 $w_t$ 结尾且长 $c$ 的递增子序列存在（可接在前一位置元素 $< w_t$ 之后）且末项更小；若附于末尾 $c = \lambda_1 + 1$，则最长递增子序列长度恰好加 $1$。因此 $\lambda_1 = \operatorname{LIS}(w)$；将 $w$ 逆序（等价于对 $P$ 取转置，参见 jeu de taquin 对偶）即得 $\lambda'_1 = \operatorname{LDS}(w)$。若 $\lambda_1 \le r$ 且 $\lambda'_1 \le s$，则 $\lambda$ 含于 $r \times s$ 矩形内，故 $n = |\lambda| \le rs$，反证 Erdős–Szekeres 定理。 $\blacksquare$
 
 ### 19.2.2 Littlewood–Richardson 规则与 Knutson–Tao 饱和性
 
@@ -330,7 +330,7 @@ $$
 这一证明的突破在于对拟阵删除与收缩（利用“半小映射”翻转构造）沿拟阵秩 $d$ 作双重归纳，完全摆脱了代数几何实现性假设。同一技术随后还证明了 **Mason 猜想**：拟阵独立集个数序列 $I_k$ 满足超对数凹性 $I_k^2 \ge \frac{k+1}{k} \cdot \frac{n-k+1}{n-k}\,I_{k-1} I_{k+1}$（由 Lorentz 多项式理论进一步简化与统一）。
 
 > [!WARNING] 对数凹性与强对数凹性的区分，以及不可实现拟阵
-> 并非所有组合单峰序列都来自射影簇上同调。例如 **V\'amos 拟阵**（$8$ 元秩 $4$ 拟阵）在任何域上都不可线性实现，因而不存在对应的射影簇与传统 Kähler 度规；但定理 19.12 对它依然成立。另一方面，单纯从 $w_k$ 对数凹（$w_k^2 \ge w_{k-1}w_{k+1}$）*并不能*推出其生成多项式全为实根（例如某些图形拟阵色多项式有复根），反之实根性经 Newton 不等式必蕴含超对数凹性。
+> 并非所有组合单峰序列都来自射影簇上同调。例如 **Vámos 拟阵**（$8$ 元秩 $4$ 拟阵）在任何域上都不可线性实现，因而不存在对应的射影簇与传统 Kähler 度规；但定理 19.12 对它依然成立。另一方面，单纯从 $w_k$ 对数凹（$w_k^2 \ge w_{k-1}w_{k+1}$）*并不能*推出其生成多项式全为实根（例如某些图形拟阵色多项式有复根），反之实根性经 Newton 不等式必蕴含超对数凹性。
 
 ## 19.5 代码：RSK、Cauchy 恒等式与 $K_4$ 拟阵 Chow 环
 

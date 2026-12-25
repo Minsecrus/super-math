@@ -346,7 +346,7 @@ $$
 > 1. 称子集 $\Sigma \subset M$ 为**Cauchy 超曲面**（Cauchy hypersurface），若每条不可延拓的类时曲线都恰好与 $\Sigma$ 相交一次（且 $\Sigma$ 上任意两点间无类时曲线相连）。
 > 2. 称 $(M, g)$ 为**全局双曲时空**（globally hyperbolic spacetime），若它满足因果性（无闭合因果曲线）且对任意 $p, q \in M$，因果菱形 $J^+(p) \cap J^-(q)$ 均为紧集。
 
-**Geroch–Bernal–S\'anchez 分裂定理**表明：$(M, g)$ 全局双曲当且仅当它存在光滑类空 Cauchy 超曲面 $\Sigma$；此时时空整体等距分裂为 $M \cong {\mathbb{R}} \times \Sigma$，度规形如 $g = -\beta\,\mathrm{d} t^2 + g_t$（$\beta > 0$ 光滑，$g_t$ 为 $\Sigma$ 上的光滑 Riemann 度规族，每片 $\{t\}\times\Sigma$ 均为类空 Cauchy 超曲面）。全局双曲性恰是 Lorentz 版的 Hopf–Rinow 替代条件：对任意满足 $q \in J^+(p)$ 的两点，必存在连接 $p$ 到 $q$ 的极值因果测地线以实现最大固有时；同时，全局极大因果测地线与因果边界 $\partial J^+(S)$ 的类光测地生成元在内部均不含共轭点或焦点——一旦越过焦点，测地线便丧失整体极值性并落入时序未来 $I^+(S)$。需要指出的是，其逆命题并不成立：即便全局双曲时空处处无共轭点，如平坦柱面 $({\mathbb{R}} \times S^1, -\mathrm{d} t^2 + \mathrm{d}\theta^2)$，测地线仍可能在两条等长测地线交汇的割点处提前离开因果边界并丧失整体极大性。
+**Geroch–Bernal–Sánchez 分裂定理**表明：$(M, g)$ 全局双曲当且仅当它存在光滑类空 Cauchy 超曲面 $\Sigma$；此时时空整体等距分裂为 $M \cong {\mathbb{R}} \times \Sigma$，度规形如 $g = -\beta\,\mathrm{d} t^2 + g_t$（$\beta > 0$ 光滑，$g_t$ 为 $\Sigma$ 上的光滑 Riemann 度规族，每片 $\{t\}\times\Sigma$ 均为类空 Cauchy 超曲面）。全局双曲性恰是 Lorentz 版的 Hopf–Rinow 替代条件：对任意满足 $q \in J^+(p)$ 的两点，必存在连接 $p$ 到 $q$ 的极值因果测地线以实现最大固有时；同时，全局极大因果测地线与因果边界 $\partial J^+(S)$ 的类光测地生成元在内部均不含共轭点或焦点——一旦越过焦点，测地线便丧失整体极值性并落入时序未来 $I^+(S)$。需要指出的是，其逆命题并不成立：即便全局双曲时空处处无共轭点，如平坦柱面 $({\mathbb{R}} \times S^1, -\mathrm{d} t^2 + \mathrm{d}\theta^2)$，测地线仍可能在两条等长测地线交汇的割点处提前离开因果边界并丧失整体极大性。
 
 下面在四维时空中建立刻画引力汇聚效应的核心微分方程。设 $U$ 为单位未来定向类时测地线簇的切向量场（$g(U, U) = -1$，$\nabla_U U = 0$，仿射参数记为固有时 $\tau$）。记正交空间投影张量 $h_{\mu\nu} \coloneqq g_{\mu\nu} + U_\mu U_\nu$，将速度梯度张量 $B_{\mu\nu} \coloneqq \nabla_\nu U_\mu$（因 $U^\mu B_{\mu\nu} = U^\nu B_{\mu\nu} = 0$ 而纯空间）分解为三部分：
 

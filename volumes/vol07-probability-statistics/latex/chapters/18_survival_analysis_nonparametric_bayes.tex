@@ -238,11 +238,11 @@
 \]
 其中 $R_n(\beta)$ 为零均值鞅，其可预测二次变差为 $O_\Prob(n^{-1})$，由 Lenglart 不等式知对每个固定 $\beta\in\mathcal{B}$ 有 $R_n(\beta) \xrightarrow{\Prob} 0$。于是 $X_n(\beta) \xrightarrow{\Prob} A(\beta)$（将 $S^{(r)}$ 换为 $s^{(r)}$）。直接求导得 $\grad A(\beta_0) = 0$ 且 $-\Hess A(\beta_0) = \Sigma(\beta_0) \succ 0$，故 $\beta_0$ 是凹函数 $A(\beta)$ 的唯一严格极大值点。由凹函数逐点依概率收敛蕴含在紧集上一致收敛的经典凸分析引理，极大值点必满足 $\widehat\beta_n \xrightarrow{\Prob} \beta_0$。
 
-\textbf{渐近正态性}：对得分方程 $0 = U(\widehat\beta_n, \tau)$ 在 $\beta_0$ 处一阶 Taylor 展开，存在介于 $\beta_0$ 与 $\widehat\beta_n$ 间的 $\beta^*$ 使
+\textbf{渐近正态性}：对得分方程 $0 = U(\widehat\beta_n, \tau)$ 沿线段 $\beta_u \coloneqq \beta_0 + u(\widehat\beta_n - \beta_0)$（$u\in[0,1]$）应用积分中值公式，记 $\widetilde{\mathcal{I}}_n(\tau) \coloneqq \int_0^1 \mathcal{I}_n(\beta_u, \tau)\,\dd u$，则精确有
 \[
-  \frac{1}{\sqrt{n}} U(\beta_0, \tau) = \left(\frac{1}{n}\mathcal{I}_n(\beta^*, \tau)\right) \sqrt{n}(\widehat\beta_n - \beta_0).
+  \frac{1}{\sqrt{n}} U(\beta_0, \tau) = \left(\frac{1}{n}\widetilde{\mathcal{I}}_n(\tau)\right) \sqrt{n}(\widehat\beta_n - \beta_0).
 \]
-由 \eqref{eq:ch18-surv-cox-qv} 知 $\langle n^{-1/2} U(\beta_0)\rangle(\tau) \xrightarrow{\Prob} \Sigma(\beta_0)$，且一致收敛条件蕴含跳跃 Lindeberg 条件成立；由 Rebolledo 定理得 $n^{-1/2} U(\beta_0, \tau) \xrightarrow{d} \mathcal{N}(0, \Sigma(\beta_0))$。另一方面，由 $\beta^* \xrightarrow{\Prob} \beta_0$、一致收敛性与 $\frac{1}{n}\dd N(s)$ 的补偿子极限 $s^{(0)}(\beta_0, s)h_0(s)\,\dd s$，得 $\frac{1}{n}\mathcal{I}_n(\beta^*, \tau) \xrightarrow{\Prob} \Sigma(\beta_0)$，取逆应用 Slutsky 定理即证 \eqref{eq:ch18-surv-ag-clt}。基准累加风险随之可由 \textbf{Breslow 估计} $\widehat{H}_0(t) \coloneqq \int_0^t \frac{\dd N(s)}{n S^{(0)}(\widehat\beta_n, s)}$ 一致估计。
+由 \eqref{eq:ch18-surv-cox-qv} 知 $\langle n^{-1/2} U(\beta_0)\rangle(\tau) \xrightarrow{\Prob} \Sigma(\beta_0)$，且一致收敛条件蕴含跳跃 Lindeberg 条件成立；由 Rebolledo 定理得 $n^{-1/2} U(\beta_0, \tau) \xrightarrow{d} \mathcal{N}(0, \Sigma(\beta_0))$。另一方面，由 $\widehat\beta_n \xrightarrow{\Prob} \beta_0$、一致收敛性与 $\frac{1}{n}\dd N(s)$ 的补偿子极限 $s^{(0)}(\beta_0, s)h_0(s)\,\dd s$，得 $\frac{1}{n}\widetilde{\mathcal{I}}_n(\tau) \xrightarrow{\Prob} \Sigma(\beta_0)$，取逆应用 Slutsky 定理即证 \eqref{eq:ch18-surv-ag-clt}。基准累加风险随之可由 \textbf{Breslow 估计} $\widehat{H}_0(t) \coloneqq \int_0^t \frac{\dd N(s)}{n S^{(0)}(\widehat\beta_n, s)}$ 一致估计。
 \end{proof}
 
 \begin{example}[删失误删偏倚与未观测脆弱性诱导的风险比交叉]\label{ex:ch18-surv-eg-censor-bias}
@@ -413,7 +413,7 @@
 定理~\ref{thm:ch18-surv-doob-consistency} 的核心局限在于“$\Pi$-零测集”在无限维空间中可以拓扑稠密甚至占据全部合理真分布：
 \begin{enumerate}
   \item \textbf{Dirichlet 过程的强拓扑不一致}：设真分布 $P_0 = \mathrm{Unif}[0,1]$ 为连续分布，取先验 $\Pi = \mathrm{DP}(\alpha, \mathrm{Unif}[0,1])$。由定理~\ref{thm:ch18-surv-dp-conjugacy} 与大数律，后验在弱拓扑下一致（见习题~\ref{ex:ch18-3}）；但由定理~\ref{thm:ch18-surv-sethuraman}，先验与任意有限样本后验均以概率 $1$ 赋予纯离散测度，而任意离散测度 $P$ 与连续 $P_0$ 均相互奇异，故 $\TV(P, P_0) = 1$ 且 $d_H(P, P_0) = 1$。于是 $\Pi_n(\{P : \TV(P, P_0) = 1\}\mid X_{1:n}) \equiv 1$，强一致性彻底失效——全部连续分布集合恰好落入 $\mathrm{DP}$ 的先验零测集之中。
-  \item \textbf{Freedman 弱不一致与对称位置混合反例}：在离散空间 $\N$ 的概率测度空间 $\mathcal{P}(\N)$（赋以弱/$\ell^1$ 拓扑）上，即使先验 $\Pi$ 具有\textbf{全拓扑支集}（对每个非空开集均赋正概率），仍可构造在几何分布 $p_0(k)=2^{-k}$ 处后验不收敛且在多个分布邻域间无限震荡的先验；从 Baire 纲视角看，对典型（残集意义下）的先验，后验一致的真分布集合仅为第一纲贫集。同样，在半参数对称位置模型 $X_i = \theta + \varepsilon_i$（$\varepsilon_i\sim F$ 关于 $0$ 对称）中，若对 $F$ 赋予对称化 Dirichlet 过程先验且基测度为 Cauchy 分布，而真实噪声为双点分布 $F_0 = \frac{1}{2}\delta_{-1} + \frac{1}{2}\delta_{+1}$、真位置 $\theta_0 = 0$，则位置参数的边际后验非但未收敛于 $0$，反而集中于错误点 $\pm 1$ 附近。
+  \item \textbf{Freedman 弱不一致与对称位置混合反例}：在离散空间 $\N$ 的概率测度空间 $\mathcal{P}(\N)$（赋以弱/$\ell^1$ 拓扑）上，即使先验 $\Pi$ 具有\textbf{全拓扑支集}（对每个非空开集均赋正概率），仍可构造在几何分布 $p_0(k)=2^{-k}$ 处后验不收敛且在多个分布邻域间无限震荡的先验；从 Baire 纲视角看，对典型（残集意义下）的先验，后验一致的真分布集合仅为第一纲贫集。同样，在半参数对称位置模型 $X_i = \theta + \varepsilon_i$（$\varepsilon_i\sim F$ 关于 $0$ 对称）中，若对 $F$ 赋予基测度为标准 Cauchy 分布的对称化 Dirichlet 过程先验，而真实噪声为紧集聚于 $\pm\sqrt{2}$ 附近的对称连续分布（如小方差双峰混合 $\frac{1}{2}\mathcal{N}(-\sqrt{2},\sigma^2)+\frac{1}{2}\mathcal{N}(\sqrt{2},\sigma^2)$）、真位置 $\theta_0 = 0$，则位置参数的边际后验非但未收敛于 $0$，反而集中于错误点 $\pm 1$ 附近。
 \end{enumerate}
 \end{example}
 
@@ -432,7 +432,7 @@
     \sup_{p \in U^c} \E_{P^n}[1 - \phi_n] \le C e^{-c n}.
   \]
 \end{enumerate}
-则后验强一致：$\Pi_n(U^c \mid X_{1:n}) \to 0$（$P_0^\infty$-a.s.）。
+则后验在邻域 $U$ 上几乎必然一致：$\Pi_n(U^c \mid X_{1:n}) \to 0$（$P_0^\infty$-a.s.）。
 \end{theorem}
 
 \begin{proof}
@@ -463,7 +463,7 @@
 \[
   \Pi_n(U^c \mid X_{1:n}) \le e^{-c n / 2} + \frac{e^{-c n / 2}}{e^{-c n / 4}} = e^{-c n / 2} + e^{-c n / 4} \xrightarrow{n\to\infty} 0,
 \]
-即证后验 $P_0^\infty$-a.s. 强一致。
+即证后验在 $U$ 上 $P_0^\infty$-a.s. 一致。
 \end{proof}
 
 将 Schwartz 定理的邻域半径从固定常数收缩为样本量依赖序列 $\varepsilon_n \to 0$，便得到非参数贝叶斯收缩率理论。定义\term{Hellinger 距离}（Hellinger distance）与\term{Hellinger 亲和度}（Hellinger affinity）：
@@ -561,7 +561,7 @@
 第~5 章指出，在有限维正则模型中后验以总变差距离逼近以 MLE 为中心的高斯分布，贝叶斯可信集同时构成渐近有效频率置信集。然而在无限维 Hilbert 空间（如高斯序列模型 $Y_k = \theta_k + n^{-1/2}Z_k,\, k\ge 1$）中，这一渐近等价性会根本失效：
 \begin{enumerate}
   \item \textbf{无紧极限障碍}：标准高斯白噪声 $(Z_k)_{k\ge 1}$ 几乎必然不落入 $\ell^2$，故在 $L^2$ 范数下既无紧的 MLE 极限分布，也不存在强 $L^2$-BvM 定理。
-  \item \textbf{可信集频率覆盖率归零}：设独立高斯先验 $\theta_k \sim \mathcal{N}(0, \tau_k^2)$（$\tau_k = k^{-1/2-\alpha}$），真值 $\theta_0$ 属于 Sobolev 椭球 $\sum_k k^{2\beta}\theta_{0,k}^2 \le R^2$。后验均值为压缩估计 $\widehat\theta_k = \frac{n\tau_k^2}{1+n\tau_k^2}Y_k$，产生高频收缩偏倚 $b_k = -\frac{\theta_{0,k}}{1+n\tau_k^2}$。平方偏倚阶为 $O(n^{-2\beta/(2\alpha+1)})$，而后验半径平方阶为 $\sum_k \frac{\tau_k^2}{1+n\tau_k^2} \asymp n^{-2\alpha/(2\alpha+1)}$。一旦先验过光滑（$\alpha > \beta$），收缩偏倚严格主导后验扩散，名义 $95\%$ 贝叶斯 $L^2$-可信球的真实频率覆盖概率趋于 $0$；即便在匹配情形 $\alpha = \beta$，若真值处于边界正则性，偏倚与后验标准差同阶，仍可导致严重欠覆盖。仅当转向弱范数（如负指数 Besov 对偶空间）或光滑线性泛函 $\langle\psi,\theta\rangle$ 的半参数推断，或采用轻微欠光滑（$\alpha < \beta$）与经验贝叶斯通胀半径时，方能恢复频率派覆盖保证。
+  \item \textbf{可信集频率覆盖率归零}：设独立高斯先验 $\theta_k \sim \mathcal{N}(0, \tau_k^2)$（$\tau_k = k^{-1/2-\alpha}$），真值 $\theta_0$ 属于 Sobolev 椭球 $\sum_k k^{2\beta}\theta_{0,k}^2 \le R^2$。后验均值为压缩估计 $\widehat\theta_k = \frac{n\tau_k^2}{1+n\tau_k^2}Y_k$，产生高频收缩偏倚 $b_k = -\frac{\theta_{0,k}}{1+n\tau_k^2}$。平方偏倚阶为 $O(n^{-2\min(\beta,\,2\alpha+1)/(2\alpha+1)})$，而后验半径平方阶为 $\sum_k \frac{\tau_k^2}{1+n\tau_k^2} \asymp n^{-2\alpha/(2\alpha+1)}$。一旦先验过光滑（$\alpha > \beta$），收缩偏倚严格主导后验扩散，名义 $95\%$ 贝叶斯 $L^2$-可信球的真实频率覆盖概率趋于 $0$；即便在匹配情形 $\alpha = \beta$，若真值处于边界正则性，偏倚与后验标准差同阶，仍可导致严重欠覆盖。仅当转向弱范数（如负指数 Besov 对偶空间）或光滑线性泛函 $\langle\psi,\theta\rangle$ 的半参数推断，或采用轻微欠光滑（$\alpha < \beta$）与经验贝叶斯通胀半径时，方能恢复频率派覆盖保证。
 \end{enumerate}
 \end{pitfall}
 

@@ -349,9 +349,15 @@ $$
   = e^{tf(p)}\left(\frac{\pi}{t}\right)^{(2k-n)/4}\bigl(1 + O(e^{-ct})\bigr).
 $$
 
-在 $B_\varepsilon(p)$ 外部，按 Helffer–Sjöstrand 的 Agmon 距离估计（退化度规 $\mathrm{d} s_{\mathrm{Ag}}^2 = \abs{\mathrm{d} f}_g^2 g$ 下 $\abs{e_{t,p}(x)} \le C_\eta e^{-t(\mathrm{d}_{\mathrm{Ag}}(x,p)-\eta)}$，且 $\mathrm{d}_{\mathrm{Ag}}(x,p) \ge \abs{f(x) - f(p)}$），有 $\norm{e_{t,p} - \phi_{t,p}} = O(e^{-ct})$；对异点 $p' \neq p$（$\mu(p') = \mu(p) = k$），因同指标临界点间无负梯度流，沿 $W^u(p')$ 必有 $f(x) - \mathrm{d}_{\mathrm{Ag}}(x, p) \le f(p') - c'$（$c' > 0$），故 $M_t^{(k)} = I_{m_k} + O(e^{-c't})$ 在大 $t$ 时严格可逆，从而 $\mathcal{P}_t$ 为复形同构并导出 $\delta_{\mathrm{M}}^2 = 0$。
+在 $B_\varepsilon(p)$ 外部，按 Helffer–Sjöstrand 的 Agmon 距离估计（退化度规 $\mathrm{d} s_{\mathrm{Ag}}^2 = \abs{\mathrm{d} f}_g^2 g$ 下 $\abs{e_{t,p}(x)} \le C_\eta e^{-t(\mathrm{d}_{\mathrm{Ag}}(x,p)-\eta)}$，且 $\mathrm{d}_{\mathrm{Ag}}(x,p) \ge \abs{f(x) - f(p)}$），有 $\norm{e_{t,p} - \phi_{t,p}} = O(e^{-ct})$；对异点 $p' \neq p$（$\mu(p') = \mu(p) = k$），在紧集 $\overline{W^u(p')}$ 上考察函数 $f(x) - \mathrm{d}_{\mathrm{Ag}}(x, p)$。由于 $f \le f(p')$ 仅在 $x = p'$ 取等，而 $\mathrm{d}_{\mathrm{Ag}}(p', p) > 0$，它处处小于 $f(p')$；又 $f(x) - \mathrm{d}_{\mathrm{Ag}}(x, p) = f(p)$ 意味着 $x$ 沿负梯度流到达 $p$，而 Morse–Smale 条件排除了 $\overline{W^u(p')}$ 中的点到达同指标临界点 $p$，故它也处处小于 $f(p)$。由紧性，存在 $c' > 0$ 使其不超过 $\min\{f(p), f(p')\} - c'$。于是
 
-(3) 由 $[\mathrm{d}_t^k] = (M_t^{(k+1)})^{-1}(D_t^{(k+1)})^{-1}[\delta_{\mathrm{M}}^k]D_t^{(k)}M_t^{(k)}$，结合缩放因子之比 $\frac{e^{tf(p)}(\pi/t)^{(2k-n)/4}}{e^{tf(q)}(\pi/t)^{(2(k+1)-n)/4}} = \sqrt{t/\pi}\,e^{-t(f(q)-f(p))}$ 及 $M_t^{(k)} = I + O(t^{-1})$，立得 (17.20)。 $\blacksquare$
+$$
+\bigl(M_t^{(k)}\bigr)_{p'p} = \delta_{p'p} + O\bigl(e^{-c't - t(f(p') - f(p))_+}\bigr), \qquad a_+ \coloneqq \max\{a, 0\},
+$$
+
+由 $(a + b)_+ \le a_+ + b_+$，Neumann 级数表明 $(M_t^{(k)})^{-1}$ 满足同样的估计。因此 $\mathcal{P}_t$ 在大 $t$ 时为复形同构，并导出 $\delta_{\mathrm{M}}^2 = 0$。
+
+(3) 由 $[\mathrm{d}_t^k] = (M_t^{(k+1)})^{-1}(D_t^{(k+1)})^{-1}[\delta_{\mathrm{M}}^k]D_t^{(k)}M_t^{(k)}$，结合缩放因子之比 $\frac{e^{tf(p)}(\pi/t)^{(2k-n)/4}}{e^{tf(q)}(\pi/t)^{(2(k+1)-n)/4}} = \sqrt{t/\pi}\,e^{-t(f(q)-f(p))}$，其 $(q, p)$ 元的主项为 $\sqrt{t/\pi}\,e^{-t(f(q)-f(p))}n(q,p)$；经由 $(q', p') \neq (q, p)$ 的各项由 (2) 的估计带有因子 $e^{-t(f(q)-f(q'))}e^{-t(f(q')-f(p'))}e^{-t(f(p')-f(p))} = e^{-t(f(q)-f(p))}$ 与附加的 $e^{-c't}$，立得 (17.20)。 $\blacksquare$
 
 > **注 17.14（一般 Hessian 曲率的一维 WKB 前置因子）**：
 若一维临界点 $p$（极小）与 $q$（极大）处曲率满足 $f''(p) = \omega_p > 0$、$f''(q) = -\omega_q < 0$，将引理 17.7 归一化常数 $(t\omega_p/\pi)^{1/4}$ 与 $(t\omega_q/\pi)^{1/4}$ 代入积分比值，(17.20) 中的 $\sqrt{t/\pi}$ 推广为 $\bigl(\frac{t\sqrt{\omega_p\omega_q}}{\pi}\bigr)^{1/2}$；相应地，被抬升特征值作为 $\mathrm{d}_t|_{F_t}$ 奇异值平方满足 $\lambda_{\mathrm{tun}}(t) \sim C\,t\,e^{-2t\Delta f}$。
@@ -428,7 +434,7 @@ $$
 >   特别地，取 $u = it$（$t \in {\mathbb{R}}\setminus\{0\}$）时，振荡积分 $\int_M e^{itH}\frac{\omega^m}{m!}$ 的驻相公式严格精确，全部高阶 $O(t^{-m-1})$ 修正恒为零。
 > 2. $H$ 为 Morse 函数且各临界点指标皆为偶数 $\mu(p) = 2\#\{j : w_j(p) > 0\}$；由定理 17.9(3) 的隙间条件，$b_{2k+1}(M) = 0$ 且 $H$ 为完备 Morse 函数。
 
-**证明.** (1) 因 $\mathrm{d}_{uX}(\omega + uH) = \mathrm{d}\omega - u\iota_X\omega + u\,\mathrm{d} H = 0$，故 $\mathrm{d}_{uX}(e^{\omega + uH}) = 0$。对向量场 $uX$ 应用定理 17.16（权缩放为 $u w_j(p)$，最高次与零次分量分别为 $e^{uH}\frac{\omega^m}{m!}$ 与 $e^{uH}$），立得 (17.24)。
+**证明.** (1) 因 $\mathrm{d}_{uX}(\omega + uH) = \mathrm{d}\omega - u\iota_X\omega + u\,\mathrm{d} H = 0$，故 $\mathrm{d}_{uX}(e^{\omega + uH}) = 0$。对实数 $u \neq 0$，向量场 $uX$ 的权为 $u w_j(p)$，$\alpha_u$ 的最高次与零次分量分别为 $e^{uH}\frac{\omega^m}{m!}$ 与 $e^{uH}$，由定理 17.16 即得 (17.24)；两端关于 $u \in {\mathbb{C}}\setminus\{0\}$ 全纯，故等式对一切非零复数 $u$ 成立。
 
 (2) 取 $S^1$-不变 $\omega$-相容度量 $g$，在 $p \in F$ 处辛正交坐标下 $\omega = \sum_j \mathrm{d} x_j\wedge\mathrm{d} y_j$、$\mathrm{d} H = \iota_X\omega = -\sum_j w_j(x_j\mathrm{d} x_j + y_j\mathrm{d} y_j) + O(\abs{x}^2)$，即 $H = H(p) - \frac{1}{2}\sum_j w_j(p)(x_j^2 + y_j^2) + O(\abs{x}^3)$。每个 $w_j(p) > 0$ 贡献两个负 Hessian 特征值，故 $\mu(p) = 2\#\{j : w_j(p) > 0\}$ 必为偶数；由此 $m_{2k+1} = 0$，隙间条件直接给出 $b_{2k+1}(M) = 0$ 与 $b_{2k}(M) = m_{2k}$，且 (17.24) 在 $u = it$ 处恰好与驻相首项公式一致。 $\blacksquare$
 
@@ -447,7 +453,7 @@ $$
 
 **证明.** 记 (17.25) 指数为 $S_t$，构作奇导子 $\delta \coloneqq \nabla^E + it\sum_{a=1}^{2r} s_a \frac{\partial}{\partial\chi^a}$。由 Bianchi 恒等式 $\nabla^E R^E = 0$、$(\nabla^E)^2 s = R^E s$ 及反对称性 $R^E_{ac} = -R^E_{ca}$（使 $\sum_{a,c} s_a R^E_{ac}\chi^c = -\langle R^E s, \chi\rangle$），立验 $\delta(S_t) = 0$，从而 $\mathrm{d} U_t(s) = (2\pi)^{-r}\int^B \delta(e^{S_t})\,\mathrm{d}\chi = 0$。同理 $\frac{\mathrm{d}}{\mathrm{d} t}e^{S_t} = \delta(i\langle s, \chi\rangle e^{S_t})$ 表明 $\frac{\mathrm{d}}{\mathrm{d} t}U_t(s)$ 恰当，故 $\int_M U_t(s)$ 与 $t$ 无关。当 $t = 0$ 时，$\int^B e^{\frac{1}{2}\chi^T R^E\chi}\,\mathrm{d}\chi = \operatorname{Pf}(R^E)$ 给出 $e(E, \nabla^E)$。当 $t \to +\infty$ 时，积分局域化于 $s(p) = 0$ 附近线性化 $s(x) = Ax + O(\abs{x}^2)$：Grassmann 积分从 $\frac{1}{(2r)!}(it\langle A\mathrm{d} x, \chi\rangle)^{2r}$ 提取 $+t^{2r}\det A\,\mathrm{d}^{2r}x$，乘以高斯积分 $(2\pi/t^2)^r\abs{\det A}^{-1}$ 与 $(2\pi)^{-r}$ 恰得 $\operatorname{sgn}\det A$；对 $s = \nabla f$ 则为 $(-1)^{\mu(p)}$。 $\blacksquare$
 
-从形式路径积分看，一维 $\mathcal{N}=1$ 超对称非线性 $\sigma$-模型的 Witten 指标 $\operatorname{Tr}\bigl((-1)^F e^{-\beta H}\bigr)$ 对应于在自由环路空间 $LM \coloneqq C^\infty(S^1, M)$ 上对周期玻色与费米路径积分：环路旋转 $S^1 \curvearrowright LM$ 由速度向量场 $\dot{x}$ 生成，不动点集恰为常值环路 $M \subset LM$，超荷化为等变外微分 $Q = \mathrm{d} - \iota_{\dot{x}}$。将 Duistermaat–Heckman 局域化形式推广至 $LM$，无限维法丛正则化 Pfaffian 比率把 $\mathcal{N}=1$ 超对称指标局域化为 $M$ 上的曲率示性类积分，分别重现 Gauss–Bonnet–Chern 公式与旋量 Dirac 算子的 $\widehat{A}$-亏格（卷五第 19 章 Atiyah–Singer 指标定理）。
+从形式路径积分看，一维超对称非线性 $\sigma$-模型的 Witten 指标 $\operatorname{Tr}\bigl((-1)^F e^{-\beta H}\bigr)$ 对应于在自由环路空间 $LM \coloneqq C^\infty(S^1, M)$ 上对周期玻色与费米路径积分：环路旋转 $S^1 \curvearrowright LM$ 由速度向量场 $\dot{x}$ 生成，不动点集恰为常值环路 $M \subset LM$，超荷化为等变外微分 $Q = \mathrm{d} - \iota_{\dot{x}}$。将 Duistermaat–Heckman 局域化形式推广至 $LM$，无限维法丛正则化 Pfaffian 比率把指标局域化为 $M$ 上的曲率示性类积分：以旋量 Dirac 算子为超荷的 $\mathcal{N}=1$ 模型给出 $\widehat{A}$-亏格（卷五第 19 章 Atiyah–Singer 指标定理），以 de Rham 复形为态空间的 $\mathcal{N}=2$ 模型给出 Gauss–Bonnet–Chern 公式。
 
 ### Witten 拉普拉斯算子的谱隙分离与瞬子隧穿数值验证
 
@@ -533,7 +539,7 @@ print("T2 gaps:", [round(v, 4) for v in gaps_t2], "ratio@t=6:", round(ratios[-1]
 ## 本章习题
 
 1. **17.1** **[基础]**  考虑一维超对称量子力学系统 $H = \operatorname{diag}(H_+, H_-) = -\frac{\mathrm{d}^2}{\mathrm{d} x^2} + W(x)^2 - W'(x)(-1)^F$ 作用在 ${\mathcal{H}} = L^2({\mathbb{R}})\oplus L^2({\mathbb{R}})$ 上，其中光滑超势 $W \in C^\infty({\mathbb{R}}, {\mathbb{R}})$ 满足当 $x \to \pm\infty$ 时极限 $W(\pm\infty) \in [-\infty, +\infty]\setminus\{0\}$ 存在（即在无穷远一致远离零）。
-  (1) 显式求解一阶零模方程 $A\psi_+ = 0$ 与 $A^*\psi_- = 0$，证明 $H$ 存在可归一化零能基态当且仅当 $W(+\infty)$ 与 $W(-\infty)$ 异号，并导出 $\operatorname{Ind}_W(H) = \frac{1}{2}\bigl(\operatorname{sgn} W(+\infty) - \operatorname{sgn} W(-\infty)\bigr)$；
+  (1) 显式求解一阶零模方程 $A\psi_+ = 0$ 与 $A^*\psi_- = 0$，证明 $H$ 存在可归一化零能基态当且仅当 $W(+\infty)$ 与 $W(-\infty)$ 异号，并导出 $\dim\ker H_+ - \dim\ker H_- = \frac{1}{2}\bigl(\operatorname{sgn} W(+\infty) - \operatorname{sgn} W(-\infty)\bigr)$，当 $e^{-\beta H}$ 为迹类时它就是 $\operatorname{Ind}_W(H)$；
   (2) 对超对称谐振子 $W(x) = \omega x$（$\omega > 0$）显式写出 $H_+$ 与 $H_-$ 的全部特征值与归一化特征函数，直接验证全部正能级的玻色–费米配对与唯一零模，并对比 $W(x) = \omega x^2 + c$（$\omega > 0$）的超对称破缺机制。
 2. **17.2** **[基础]**  在配备标准度量 $\mathrm{d}\theta^2$ 的圆周 $S^1 = {\mathbb{R}}/2\pi{\mathbb{Z}}$ 上，给定光滑函数 $f \in C^\infty(S^1, {\mathbb{R}})$。
   (1) 显式计算 Witten 形变算子 $\mathrm{d}_t : \Omega^0(S^1) \to \Omega^1(S^1)$、伴随算子 $\mathrm{d}_t^* : \Omega^1(S^1) \to \Omega^0(S^1)$ 以及作用在 $0$-形式与 $1$-形式上的 Witten 拉普拉斯算子 $\Delta_t^{(0)}$ 与 $\Delta_t^{(1)}$；

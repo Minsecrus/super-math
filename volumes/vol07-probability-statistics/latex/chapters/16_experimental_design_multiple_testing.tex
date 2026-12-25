@@ -393,7 +393,7 @@ Knockoff 滤波器将高维变量选择的 FDR 控制归结为两个透明模块
   \item \textbf{Ville 极大不等式}：若 $(M_t)_{t\ge 0}$ 为非负超鞅且 $M_0 = 1$，则对任意 $\alpha\in(0,1)$ 成立
   \begin{equation}\label{eq:ch16-ville}
     \Prob\!\left(\exists t\ge 1 : M_t \ge \frac{1}{\alpha}\right)
-    = \Prob\!\left(\sup_{t\ge 1} M_t \ge \frac{1}{\alpha}\right)
+    \le \Prob\!\left(\sup_{t\ge 1} M_t \ge \frac{1}{\alpha}\right)
     \le \alpha.
   \end{equation}
   由此 $p_t^{\mathrm{av}} \coloneqq \inf_{1\le s\le t} M_s^{-1} \wedge 1$ 构成\term{随时有效 $p$-值}（anytime-valid $p$-value），对一切任意停时 $\tau$ 均满足 $\Prob(p_\tau^{\mathrm{av}}\le \alpha)\le \alpha$。
@@ -427,7 +427,7 @@ Knockoff 滤波器将高维变量选择的 FDR 控制归结为两个透明模块
   \le \E[M_{\tau\wedge T}] \le 1
   \implies \Prob(\tau\le T)\le \alpha.
 \]
-令 $T\to\infty$，由概率测度下连续性即证 \eqref{eq:ch16-ville}。
+令 $T\to\infty$，由概率测度下连续性得 $\Prob(\exists t\ge 1 : M_t \ge c) \le 1/c$（对一切 $c>0$）；取 $c\uparrow 1/\alpha$ 并由测度上连续性即得 $\Prob(\sup_{t\ge 1} M_t \ge 1/\alpha) = \lim_{c\uparrow 1/\alpha}\Prob(\exists t\ge 1 : M_t \ge c) \le \alpha$，证毕 \eqref{eq:ch16-ville}。
 
 (2) 由测度变换（$\dd P_1 = L_t\,\dd P_0$ 于 $\mathcal{F}_t$ 上）与停时分解 $\{L_\tau\ge A\} = \bigsqcup_{t=1}^\infty \{\tau=t,\, L_t\ge A\}$，得
 \[

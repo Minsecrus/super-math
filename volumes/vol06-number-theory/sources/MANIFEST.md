@@ -27,7 +27,7 @@
 | `openai_vojta_bombieri_lang.pdf` | OpenAI Math — *Vojta's Conjecture and Strong Bombieri–Lang* (Dec 11, 2026) | 113 pp / 1.11 MB | [`openai/math`](https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026) |
 | `scholze_diamonds.pdf` | Peter Scholze — *Étale Cohomology of Diamonds* | 168 pp / 1.36 MB | [`arXiv:1709.07343`](https://arxiv.org/pdf/1709.07343) |
 | `wigderson_zuiddam_asymptotic_spectra.pdf` | Avi Wigderson & Jeroen Zuiddam — *Asymptotic Spectra: Theory, Applications and Extensions* | 133 pp / 1.22 MB | [IAS OA (*Bull. AMS* 2026)](https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf) |
-| `zuiddam_spectrum_connected.pdf` | Jeroen Zuiddam — *The Asymptotic Spectrum of Tensors Is Connected* | 65 pp / 0.75 MB | [`arXiv:2611.34664`](https://arxiv.org/pdf/2611.34664) |
+| `zuiddam_spectrum_connected.pdf` | Péter Vrana & Jeroen Zuiddam — *The Asymptotic Spectrum of Tensors Is Connected* | 65 pp / 0.75 MB | [`arXiv:2611.34664`](https://arxiv.org/pdf/2611.34664) |
 | `aks_primes_in_p.pdf` | Manindra Agrawal, Neeraj Kayal & Nitin Saxena — *PRIMES Is in P* | 9 pp / 0.19 MB | [IIT Kanpur OA](https://www.cse.iitk.ac.in/users/manindra/algebra/primality_v6.pdf) |
 | `gkm_sieve_weights.pdf` | Andrew Granville, Dimitris Koukoulopoulos & James Maynard — *Sieve Weights and Their Smoothings* | 85 pp / 0.81 MB | [`arXiv:1606.06781`](https://arxiv.org/pdf/1606.06781) |
 

@@ -69,7 +69,7 @@
 | 刚性、A/L-稳定与 DAE Stiffness / A-L-Stability | 稳定域包含左半复平面为 A-稳定，且 $\|R(\infty)\|=0$ 为 L-稳定；Dahlquist 第二障碍阶 $\le 2$ | 隐式 Euler/Radau L-稳定衰减刚性模态；梯形法 A-稳定但非 L-稳定 | 显式 Euler 步长越过 $2/\|\lambda\|$ 刚性发散；高指标 DAE 需降指标或投影 |
 | 指数积分、IMEX 与算子分裂 ETD / IMEX / Strang Splitting | ETD 用 $\varphi_k(hL)$ 精确积分线性刚性项；IMEX 隐式处理刚性项、显式处理非刚性项；Strang 对称分裂 $e^{\frac{h}{2}A}e^{hB}e^{\frac{h}{2}A}$ | Lie–Trotter 一阶、Strang 二阶（由 BCH 公式对称复合消去偶数阶）；高阶分裂需含负步长 | `scipy.linalg.expm` 算 $\varphi$-函数；非齐次边界条件易致 ETD/IMEX 阶数降阶 |
 | 辛积分器与修正哈密顿量 Symplectic Integrator | 单步流映射保持辛 2-形式 $\mathrm{d} q\wedge\mathrm{d} p$（如 Störmer–Verlet、隐式中点） | 后向误差分析保证指数长时间内精确守恒修正哈密顿量 $\widetilde{H}=H+O(h^2)$ | 开普勒轨道上 RK4 长期能量单调漂移，Verlet 能量有界振荡 |
-| 数值 SDE（EM / Milstein） Euler–Maruyama / Milstein | It\^o SDE 离散化；Milstein 补充 $\frac{1}{2}\sigma\sigma'((\Delta W)^2-\Delta t)$ 项 | EM 强阶 $1/2$、弱阶 $1$；Milstein 强阶 $1$，需核验均方稳定步长 | 几何布朗运动实测对数误差斜率区分强路径逼近与弱期望逼近 |
+| 数值 SDE（EM / Milstein） Euler–Maruyama / Milstein | Itô SDE 离散化；Milstein 补充 $\frac{1}{2}\sigma\sigma'((\Delta W)^2-\Delta t)$ 项 | EM 强阶 $1/2$、弱阶 $1$；Milstein 强阶 $1$，需核验均方稳定步长 | 几何布朗运动实测对数误差斜率区分强路径逼近与弱期望逼近 |
 | Lax 等价与 von Neumann Lax–Richtmyer / CFL | 适定线性初值问题中，相容格式收敛 $\iff$ 稳定；Fourier 放大因子 $\|G(\xi)\|\le 1+O(\Delta t)$ | 迎风格式 CFL 条件 $\|\nu\|=\|a\|\Delta t/\Delta x\le 1$ | FTCS 解平流方程无条件不稳定；修正方程揭示数值耗散与频散 |
 | 守恒律、熵解与 TVD Conservation Law / TVD | 守恒有限体积更新满足 Lax–Wendroff 弱解定理；Rankine–Hugoniot 决定激波速度 | Godunov 障碍：线性单调格式至多一阶；MUSCL 限制器（minmod）保 TVD | 非守恒离散算错激波速度；Lax–Wendroff 在 Burgers 激波处伪振荡 |
 | 近似 Riemann 与 WENO Roe / HLLC / WENO | Roe 线性化矩阵精确分辨单波；HLL/HLLC 以波速估计保正性并恢复接触间断；WENO5 按光滑度指示子非线性凸组合三模板 | WENO5 光滑区达五阶精度，激波附近自动切至无振荡子模板 | 跨音速稀疏波处 Roe 需 Harten 熵修正防膨胀激波；HLL 过度涂抹接触波 |

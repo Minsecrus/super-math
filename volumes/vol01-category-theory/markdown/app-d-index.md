@@ -14,7 +14,7 @@
 ## A
 
 - **Abelian category** — 阿贝尔范畴
-- **Ad\'amek's initial algebra theorem** — Ad\'amek 始代数定理
+- **Adámek's initial algebra theorem** — Adámek 始代数定理
 - **additive category** — 加性范畴
 - **additive functor** — 加性函子
 - **Adjoint Functor Theorem (GAFT)** — 一般伴随函子定理（GAFT）
@@ -170,7 +170,7 @@
 - **initial object** — 始对象
 - **injective / projective object** — 内射 / 投射对象
 - **interchange law** — 互换律
-- **internal language (Mitchell–B\'enabou)** — 内部语言
+- **internal language (Mitchell–Bénabou)** — 内部语言
 - **isomorphism** — 同构
 
 ## K
@@ -205,7 +205,7 @@
 - **mate correspondence** — 配偶对应（Mates）
 - **monad transformer** — 单子变换器
 - **monad (triple)** — 单子
-- **monadic descent (B\'enabou–Roubaud)** — 单子下降定理（B\'enabou–Roubaud）
+- **monadic descent (Bénabou–Roubaud)** — 单子下降定理（Bénabou–Roubaud）
 - **monoid as one-object category** — 单对象范畴（幺半群）
 - **monoidal category** — 幺半范畴
 - **monomorphism (mono)** — 单态射
@@ -227,7 +227,7 @@
 
 ## P
 
-- **Par\'e's monadicity theorem** — Par\'e 单子性定理
+- **Paré's monadicity theorem** — Paré 单子性定理
 - **parametricity / free theorem** — 参数多态 / 免费定理
 - **pivotal / spherical / ribbon category** — 枢轴 / 球面 / 带状范畴
 - **pointwise Kan extension** — 逐点 Kan 扩张

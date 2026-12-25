@@ -208,10 +208,10 @@ $$
 > 2. **Friedan–Qiu–Shenker 幺正性定理**：不可约表示 $L(c, h)$ 是幺正的（Shapovalov 型在 $L(c, h)$ 上正定），仅当 $c \ge 1, h \ge 0$，或者 $c$ 属于离散**幺正最小模型系列**（unitary minimal series）
 >
 > $$
-> c_m = 1 - \frac{6}{m(m + 1)}, \qquad m = 3, 4, 5, \dots, \tag{15.13}
+> c_m = 1 - \frac{6}{m(m + 1)}, \qquad m = 2, 3, 4, \dots, \tag{15.13}
 > $$
 >
->     且 $h$ 取自对应 $t = \frac{m}{m+1}$ 的有限 **Kac 表**：
+>     且 $h$ 取自对应 $t = \frac{m+1}{m}$ 的有限 **Kac 表**：
 >
 > $$
 > h_{r,s}^{(m)} = \frac{\bigl((m + 1)r - m s\bigr)^2 - 1}{4m(m + 1)},
@@ -239,9 +239,9 @@ $$
 
   一般地，考察 $\det G^{(N)}(c, h)$ 作为 $h$ 的多项式。每对角元 $\bra{h}L_{n_k}\cdots L_{n_1}L_{-n_1}\cdots L_{-n_k}\ket{h}$ 的最高次项来自逐对缩并 $L_{n_j} L_{-n_j} \mapsto 2n_j h$（含同指标重数阶乘），故 $\deg_h \det G^{(N)} = \sum_{rs \le N} p(N - rs)$ 且首项系数恰为 $K_N > 0$。另一方面，当 $h = h_{r,s}(t)$ 时，利用自由玻色 Fock 空间上的 Feigin–Fuchs 屏蔽算符可构造出位于第 $rs$ 级的非零奇异向量 $\ket{\chi_{r,s}}$；其后代在 $M(c, h)_N$ 中张成维数为 $p(N - rs)$ 的零空间，从而对一般 $t$ 迫使 $(h - h_{r,s}(t))^{p(N - rs)}$ 整除 $\det G^{(N)}(c, h)$（一阶退化由 $\partial_h G^{(N)}$ 在该零空间上的非退化性保证）。对比两端的次数与首项系数即得恒等式 (15.12)。
 
-  对于幺正性 (2)，$c < 0$ 时 $\bra{h}L_n L_{-n}\ket{h} = 2nh + \frac{c}{12}(n^3 - n)$ 对充分大 $n$ 为负，必非幺正；$0 < c < 1$ 时令 $t \in (0, 1)$ 连续变化，考察曲线族 $h = h_{r,s}(t)$ 在 $(c, h)$ 半平面中的相交格局：凡不落在离散交点 (15.13)–(15.14) 上的点，均存在某一层 $N$ 使 $\det G^{(N)}$ 改变符号而出现负范数态。反之，离散系列 (15.13) 的幺正性可由 Goddard–Kent–Olive（GKO）陪集构造（见习题 15.2）从仿射 $\widehat{{\mathfrak{su}}}(2)$ 幺正表示中直接实现。 $\blacksquare$
+  对于幺正性 (2)，$c < 0$ 时 $\bra{h}L_n L_{-n}\ket{h} = 2nh + \frac{c}{12}(n^3 - n)$ 对充分大 $n$ 为负，必非幺正；$c = 0$ 且 $h > 0$ 时，$L_{-2n}\ket{h}$ 与 $L_{-n}^2\ket{h}$ 的 Gram 行列式 $4n^3h^2(8h - 5n)$ 对充分大 $n$ 为负，亦非幺正；$0 < c < 1$ 时令 $t \in (1, \frac{3}{2})$ 连续变化，考察曲线族 $h = h_{r,s}(t)$ 在 $(c, h)$ 半平面中的相交格局：凡不落在离散交点 (15.13)–(15.14) 上的点，均存在某一层 $N$ 使 $\det G^{(N)}$ 改变符号而出现负范数态。反之，离散系列 (15.13) 的幺正性可由 Goddard–Kent–Olive（GKO）陪集构造（见习题 15.2）从仿射 $\widehat{{\mathfrak{su}}}(2)$ 幺正表示中直接实现。 $\blacksquare$
 
-更一般地，对任意互素整数 $p > p' \ge 2$，令 $t = p'/p$ 得中心荷 $c(p, p') = 1 - \frac{6(p - p')^2}{p p'}$，其对应的 Kac 权 $h_{r,s} = \frac{(p r - p' s)^2 - (p - p')^2}{4 p p'}$（$1 \le r \le p' - 1,\; 1 \le s \le p - 1$，且满足反射对称 $h_{r,s} = h_{p'-r, p-s}$）在 OPE 下封闭，构成有限个主场的**最小模型**（minimal model）$\mathcal{M}(p, p')$（共 $\frac{(p-1)(p'-1)}{2}$ 个独立主场）。幺正情形即 $p = m + 1, p' = m$；非幺正经典例子如描述 Yang–Lee 边缘奇性的 $\mathcal{M}(5, 2)$（$c = -\frac{22}{5}$，$h \in \{0, -\frac{1}{5}\}$）。
+更一般地，对任意互素整数 $p > p' \ge 2$，令 $t = p/p'$ 得中心荷 $c(p, p') = 1 - \frac{6(p - p')^2}{p p'}$，其对应的 Kac 权 $h_{r,s} = \frac{(p r - p' s)^2 - (p - p')^2}{4 p p'}$（$1 \le r \le p' - 1,\; 1 \le s \le p - 1$，且满足反射对称 $h_{r,s} = h_{p'-r, p-s}$）在 OPE 下封闭，构成有限个主场的**最小模型**（minimal model）$\mathcal{M}(p, p')$（共 $\frac{(p-1)(p'-1)}{2}$ 个独立主场）。幺正情形即 $p = m + 1, p' = m$；非幺正经典例子如描述 Yang–Lee 边缘奇性的 $\mathcal{M}(5, 2)$（$c = -\frac{22}{5}$，$h \in \{0, -\frac{1}{5}\}$）。
 
 ### 15.2.1 BPZ 微分方程与二维临界 Ising 四点函数
 
@@ -444,7 +444,7 @@ $$
 
   在括号内，中心项因子 $\sum_a ([t_a, t^b]\mid t^a) = -\operatorname{Tr}(\operatorname{ad} t^b) = 0$（${\mathfrak{g}}$ 单）；李括号项恰为 $\sum_a [[t_a, t^b], t^a]_{m+r} = -\sum_a \operatorname{ad}(t^a)\operatorname{ad}(t_a)(t^b)_{m+r} = -2h^\vee J_{m+r}^b$。共 $r$ 项相加得 $-2h^\vee r J_{m+r}^b$。合并中心项即得 $[S_m, J_r^b] = -2(k+h^\vee)r J_{m+r}^b$。当 $r \le 0$ 时同理伸缩（求和区间改为 $r \le n \le -1$）得同一公式，除以 $2(k+h^\vee)$ 即证 $[L_m^{\mathrm{Sug}}, J_r^b] = -r J_{m+r}^b$。
 
-  (2) 重复利用 (1) 计算 $[L_m^{\mathrm{Sug}}, S_n]$，通过与上面相同的有限区间重排立得 $[L_m^{\mathrm{Sug}}, L_n^{\mathrm{Sug}}] = (m - n)L_{m+n}^{\mathrm{Sug}} + \alpha(m)\delta_{m+n,0}$；由定理 15.1，$[L_m^{\mathrm{Sug}}, L_n^{\mathrm{Sug}}]$ 的中心项必形如 $\frac{c}{12}(m^3 - m)\delta_{m+n,0}$。取真空态 $\ket{0}$（$J_r^a\ket{0} = 0,\; r \ge 0$），则 $L_2^{\mathrm{Sug}}\ket{0} = 0$ 且 $L_{-2}^{\mathrm{Sug}}\ket{0} = \frac{1}{2(k+h^\vee)}\sum_a J_{-1}^a J_{a,-1}\ket{0}$。因而
+  (2) 重复利用 (1) 计算 $[L_m^{\mathrm{Sug}}, S_n]$，通过与上面相同的有限区间重排立得 $[L_m^{\mathrm{Sug}}, L_n^{\mathrm{Sug}}] = (m - n)L_{m+n}^{\mathrm{Sug}} + \alpha(m)\delta_{m+n,0}$；由定理 15.1，$\alpha(m)$ 是 $m^3 - m$ 与 $m$ 的线性组合。取真空态 $\ket{0}$（$J_r^a\ket{0} = 0,\; r \ge 0$），则 $L_m^{\mathrm{Sug}}\ket{0} = 0$（$m \ge -1$），故 $\alpha(1) = 0$，即 $\alpha(m) = \frac{c}{12}(m^3 - m)$；又 $L_{-2}^{\mathrm{Sug}}\ket{0} = \frac{1}{2(k+h^\vee)}\sum_a J_{-1}^a J_{a,-1}\ket{0}$。因而
 
 $$
 \begin{aligned}
@@ -480,7 +480,7 @@ $$
 
 $$
 \kappa^2\,\mathcal{A}\wedge\mathcal{A}
-    = \sum_{i < j,\; p < q} [\Omega_{ij}, \Omega_{pq}]\,\omega_{ij}\wedge\omega_{pq}.
+    = \frac{1}{2}\sum_{i < j,\; p < q} [\Omega_{ij}, \Omega_{pq}]\,\omega_{ij}\wedge\omega_{pq}.
 $$
 
   若 $\{i, j\} \cap \{p, q\} = \emptyset$，则 $[\Omega_{ij}, \Omega_{pq}] = 0$；对任意互异三指标 $\{i, j, k\}$，因 $\Omega$ 为 ${\mathfrak{g}}$-不变张量，它在对角作用 $t^{(i)} + t^{(j)} + t^{(k)}$ 下对易，从而满足**无穷小辫关系** $[\Omega_{ij}, \Omega_{ik} + \Omega_{jk}] = 0$。由此该三元组对 $\kappa^2\,\mathcal{A}\wedge\mathcal{A}$ 的总贡献可化简为
@@ -574,7 +574,7 @@ $$
 
 ### 15.5.2 Borcherds 恒等式、典型 VOA 与模张量范畴
 
-由 Dong 引理与态–场对应唯一性可证**$n$ 次乘积恒等式** $Y(a_{(n)}b, w) = Y(a, w)_{(n)}Y(b, w)$，由此立即导出等价于 VOA 全部公理的 Borcherds（又称 Jacobi）主恒等式。
+由 Dong 引理与态–场对应唯一性可证**$n$ 次乘积恒等式** $Y(a_{(n)}b, w) = Y(a, w)_{(n)}Y(b, w)$，由此立即导出 Borcherds（又称 Jacobi）主恒等式，它与真空公理合起来等价于顶点代数的全部公理。
 
 > [!IMPORTANT] 定理 15.15（Borcherds / Jacobi 恒等式）
 > 在任意顶点代数 $V$ 中，对所有 $a, b \in V$ 与 $n \in {\mathbb{Z}}$，成立形式分布型 **Borcherds 恒等式**：
@@ -625,7 +625,7 @@ $$
 >
 >
 > 1. **Zhu 定理**：$J(V)$ 是 $(V, *)$ 的双边理想，商空间 $A(V) \coloneqq V / J(V)$ 构成以 $[\ket{0}]$ 为单位元的结合代数，称为 **Zhu 代数**（Zhu algebra）；对应 $M \mapsto M_{\mathrm{top}}$ 诱导不可约正能 $V$-模等价类与不可约 $A(V)$-模等价类之间的双射。
-> 2. **模张量范畴定理（Huang–Lepowsky–Zhang / Huang）**：若单 VOA $V$ 是有理的（所有可容许模完全可约）、$C_2$-余有限的（$\dim V / \operatorname{span}\{a_{(-2)}b\} < \infty$）且自反步（$V \cong V'$），则 $V$-模范畴 $\operatorname{Rep}(V)$ 构成一个**模张量范畴**（modular tensor category，简称 MTC）：张量积由对数交织算符定义，辫同构来自关联函数沿 $\operatorname{Conf}_2({\mathbb{C}})$ 的解析延拓单值，扭转自同构为 $\theta_M = e^{2\pi i L_0}$，且范畴 $S$-矩阵与字符模 $S$-矩阵严格一致。
+> 2. **模张量范畴定理（Huang–Lepowsky–Zhang / Huang）**：若单 VOA $V$ 是有理的（所有可容许模完全可约）、$C_2$-余有限的（$\dim V / \operatorname{span}\{a_{(-2)}b\} < \infty$）且自反步（$V \cong V'$），则 $V$-模范畴 $\operatorname{Rep}(V)$ 构成一个**模张量范畴**（modular tensor category，简称 MTC）：张量积由交织算符定义，辫同构来自关联函数沿 $\operatorname{Conf}_2({\mathbb{C}})$ 的解析延拓单值，扭转自同构为 $\theta_M = e^{2\pi i L_0}$，且范畴 $S$-矩阵与字符模 $S$-矩阵严格一致。
 
 上述二维共形场论、VOA 表示论、量子群与三维拓扑场论之间的结构映射可汇总为如下交换图示：
 

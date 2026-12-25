@@ -25,13 +25,39 @@
   L9: Contents
   L200: Chapter 1
 
-## fhlt_extended_tqft.txt (510 lines, 11 pp)
+## fhlt_extended_tqft.txt (4194 lines, 39 pp)
 
-  L1 (p.1): 1 Introduction
-  L1 (p.2): 2 Some combinatorial group theory
-  L1 (p.4): 3 Some module theory
-  L1 (p.6): 4 Topological applications
-  L1 (p.10): Bibliography
+  L1 (p.3): 1. The cohomology group H2(BG; Z) and one-dimensional theories
+  L1 (p.5): 2. The cohomology group H3(BG) and two-dimensional theories
+  L1 (p.5): §2.1. H3(BG; Z) for arbitrary G
+  L1 (p.6): §2.2. Gauge theory with finite gauge group
+  L1 (p.8): §2.3. 0-1-2 theories for general G
+  L1 (p.10): 3. Finite path integrals
+  L1 (p.13): 4. Three-dimensional theories with finite gauge group
+  L1 (p.13): §4.1. H4(BG; Z) for finite G
+  L1 (p.14): §4.2. Three-dimensional finite gauge theory
+  L1 (p.17): 5. 2-cocycles on tori
+  L1 (p.17): §5.1. H4(BG; Z) for torus groups
+  L1 (p.19): §5.2. Classical descriptions
+  L1 (p.22): 6. The basic tensor category and its center
+  L1 (p.22): §6.1. Drinfeld centers
+  L1 (p.24): §6.2. Finite approximation of T and t
+  L1 (p.25): §6.3. Morita relations between our categories
+  L1 (p.26): 7. Higher algebra: tensor and bi-module categories
+  L1 (p.26): §7.1. m-Algebras
+  L1 (p.27): §7.2. Braided tensor categories
+  L1 (p.28): §7.3. Quasi-isomorphisms
+  L1 (p.29): 8. Quantization of groupoids
+  L1 (p.30): §8.1. Low m examples
+  L1 (p.31): §8.2. Outline of the general construction
+  L1 (p.32): §8.3. Twisting by cohomology classes in T
+  L1 (p.32): §8.4. Construction of the quantization map Sum_n
+  L1 (p.34): 9. The quantum theories
+  L1 (p.34): §9.1. The quantum gerbe theories on F, t and t(n)
+  L1 (p.35): §9.2. Chern-Simons theory
+  L1 (p.36): §9.3. Chern-Simons as an anomalous theory
+  L1 (p.38): §9.4. Surfaces with boundary in another model for t-gerbe theory
+  L1 (p.38): References
 
 ## hori_vafa_mirror_symmetry.txt (5714 lines, 92 pp)
 

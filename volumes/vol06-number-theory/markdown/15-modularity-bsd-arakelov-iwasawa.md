@@ -58,7 +58,7 @@ $$
 
   在模形式一侧，相应模曲线上同调群 $M_{Q_N}$ 作为 ${\mathcal{O}}[\Delta_{Q_N}]$-模是自由的（由 $\Gamma_1(q)$ 覆叠的无不动点作用导出）。令 $N \to \infty$，利用鸽巢抽屉原则（紧性）把有限商 $(R_{Q_N}, \mathbb{T}_{Q_N}, M_{Q_N})$ 沿对角子列“补丁”为极限对象 $(R_\infty, \mathbb{T}_\infty, M_\infty)$，其上 $R_\infty$ 是至多 $g$ 个变量生成的 ${\mathcal{O}}$-代数（故有满射 ${\mathcal{O}}[[x_1,\dots,x_g]] \twoheadrightarrow R_\infty$，得 $\dim R_\infty \le g + 1$），而 $M_\infty$ 是非零有限自由 $S_\infty$-模（$\dim S_\infty = g + 1$）。于是 $\mathrm{depth}_{R_\infty}(M_\infty) \ge \mathrm{depth}_{S_\infty}(M_\infty) = g + 1 \ge \dim R_\infty$。由交换代数的 Auslander–Buchsbaum 公式，必有 $\dim R_\infty = g + 1$、$R_\infty \cong {\mathcal{O}}[[x_1,\dots,x_g]]$ 为正则局部环，且 $M_\infty$ 在 $R_\infty$ 上自由。由于 $R_\infty$ 经 $\mathbb{T}_\infty$ 忠实作用在自由模 $M_\infty$ 上，即得 $R_\infty \cong \mathbb{T}_\infty$。最后两侧同模去 $(y_1, \dots, y_g)$，立得极小情形同构 $R_\varnothing \cong \mathbb{T}_\varnothing$（且为完全交环）。
 
-  **第二步（水平提升与数值判准推至一般 $\Sigma$）**：放宽至有限半稳定素数集 $\Sigma$ 时，每增一个素数 $q \in \Sigma$，由局部 Galois 上同调计算可知 $|\Phi_{R_{\Sigma}}| / |\Phi_{R_\varnothing}| \le \prod_{q \in \Sigma} |(q^2 - 1)(\operatorname{tr}\rho(\operatorname{Frob}_q)^2 - (q+1)^2)|_p^{-1}$；另一方面，Ribet 水平提升定理与 Ihara 引理给出同余理想的精确增长 $|{\mathcal{O}}/\eta_{\mathbb{T}_\Sigma}| / |{\mathcal{O}}/\eta_{\mathbb{T}_\varnothing}|$ 至少达到同一乘积。由极小情形等式 $|\Phi_{R_\varnothing}| = |{\mathcal{O}}/\eta_{\mathbb{T}_\varnothing}|$ 推出 $|\Phi_{R_\Sigma}| \le |{\mathcal{O}}/\eta_{\mathbb{T}_\Sigma}|$，再调用 (1) 便完成全部半稳定情形的 $R_\Sigma \cong \mathbb{T}_\Sigma$。 $\blacksquare$
+  **第二步（水平提升与数值判准推至一般 $\Sigma$）**：放宽至有限半稳定素数集 $\Sigma$ 时，每增一个素数 $q \in \Sigma$，由局部 Galois 上同调计算可知 $|\Phi_{R_{\Sigma}}| / |\Phi_{R_\varnothing}| \le \prod_{q \in \Sigma} \bigl|{\mathcal{O}} / \bigl((q - 1)(\operatorname{tr}\rho(\operatorname{Frob}_q)^2 - (q+1)^2)\bigr)\bigr|$；另一方面，Ribet 水平提升定理与 Ihara 引理给出同余理想的精确增长 $|{\mathcal{O}}/\eta_{\mathbb{T}_\Sigma}| / |{\mathcal{O}}/\eta_{\mathbb{T}_\varnothing}|$ 至少达到同一乘积。由极小情形等式 $|\Phi_{R_\varnothing}| = |{\mathcal{O}}/\eta_{\mathbb{T}_\varnothing}|$ 推出 $|\Phi_{R_\Sigma}| \le |{\mathcal{O}}/\eta_{\mathbb{T}_\Sigma}|$，再调用 (1) 便完成全部半稳定情形的 $R_\Sigma \cong \mathbb{T}_\Sigma$。 $\blacksquare$
 
 ### 15.1.3 费马大定理、Serre 猜想与 Sato–Tate 猜想
 
@@ -66,7 +66,7 @@ $$
 
 > [!IMPORTANT] 定理 15.3（模性定理、降水平定理与费马大定理）
 > 1. **（模性定理）** ${\mathbb{Q}}$ 上每条半稳定椭圆曲线 $E$ 均为模曲线（即存在导子 $N = N(E)$ 的权 $2$ 尖点新形式 $f \in S_2(\Gamma_0(N))$ 使 $L(E, s) = L(f, s)$）；进一步地，完全模性定理（移除了半稳定限制）对 ${\mathbb{Q}}$ 上全部椭圆曲线成立。
-> 2. **（Ribet 降水平定理）** 设 $p \ge 3$ 为奇素数，$\bar\rho\colon G_{\mathbb{Q}} \to \mathrm{GL}_2({\mathbb{F}}_p)$ 绝对不可约且源自水平 $Nq$（$q \nmid N$ 为素数）的权 $2$ 尖点新形式。若 $q \ne p$ 且 $\bar\rho$ 在 $q$ 处非分歧，或者 $q = p$ 且 $\bar\rho|_{G_{{\mathbb{Q}}_p}}$ 有限平坦，则 $\bar\rho$ 亦源自水平 $N$ 的权 $2$ 尖点新形式。
+> 2. **（Ribet 降水平定理）** 设 $p \ge 3$ 为奇素数，$\bar\rho\colon G_{\mathbb{Q}} \to \mathrm{GL}_2({\mathbb{F}}_p)$ 绝对不可约且源自水平 $Nq$（$q \nmid N$ 为素数）的权 $2$ 尖点新形式。若 $q \ne p$ 且 $\bar\rho$ 在 $q$ 处非分歧，或者 $q = p$ 且 $\bar\rho|_{G_{{\mathbb{Q}}_p}}$ 有限平坦，则 $\bar\rho$ 亦源自水平整除 $N$ 的权 $2$ 尖点新形式。
 > 3. **（费马大定理）** 对任意整数 $n \ge 3$，不定方程 $x^n + y^n = z^n$ 不存在满足 $xyz \ne 0$ 的整数解。
 
 **证明.** 我们先简述 (1) 的 $3$–$5$ 切换机制，再由 (1) 与 (2) 严格导出 (3)。
@@ -79,9 +79,9 @@ $$
 E_{a,b,c}\colon\; y^2 = x(x - a^p)(x + b^p).
 $$
 
-  由习题 15.5，经变换 $x = 4X,\ y = 8Y + 4X$ 得到全局极小整模型，其不变量为 $c_4 = a^{2p} + a^p b^p + b^{2p}$ 与 $\Delta_{\min} = 2^{-8}(abc)^{2p}$，在一切素数 $q$ 处均有 $v_q(c_4) = 0$，故 $E_{a,b,c}$ 在全部素数处半稳定，导子 $N = \prod_{q \mid abc} q$ 无平方因子且为偶数。进一步地，因 $E_{a,b,c}$ 具有完全有理 $2$-挠且半稳定，由 Mazur 有理同源定理（${\mathbb{Q}}$ 上半稳定椭圆曲线不存在 $p \ge 5$ 阶有理同源，否则产生满 $2p$ 阶同源或矛盾的局部挠结构）可证 $\bar\rho_{E,p}\colon G_{\mathbb{Q}} \to \mathrm{GL}_2({\mathbb{F}}_p)$ 必绝对不可约。同时，对任意坏素数 $q \ne 2, p$，由于 $p \mid v_q(\Delta_{\min}) = 2p v_q(abc)$，由 Tate 曲线一致化知 $\bar\rho_{E,p}$ 在 $q$ 处非分歧；在 $q = p$ 处同理有限平坦。
+  由习题 15.5，经变换 $x = 4X,\ y = 8Y + 4X$ 得到全局极小整模型，其不变量为 $c_4 = a^{2p} + a^p b^p + b^{2p}$ 与 $\Delta_{\min} = 2^{-8}(abc)^{2p}$，对一切素数 $q \mid abc$（含 $q = 2$）均有 $v_q(c_4) = 0$（即 $\gcd(c_4, \Delta_{\min}) = 1$），故 $E_{a,b,c}$ 在全部素数处半稳定，导子 $N = \prod_{q \mid abc} q$ 无平方因子且为偶数。进一步地，因 $E_{a,b,c}$ 具有完全有理 $2$-挠，由 Mazur–Kenku 有理同源定理（具有完全有理 $2$-挠的 ${\mathbb{Q}}$ 上椭圆曲线不存在 $p \ge 5$ 阶有理同源，否则经 $2$-同源商曲线将产生 $4p \ge 20$ 阶循环有理同源，与有理同源阶分类矛盾）可证 $\bar\rho_{E,p}\colon G_{\mathbb{Q}} \to \mathrm{GL}_2({\mathbb{F}}_p)$ 必绝对不可约。同时，对任意坏素数 $q \ne 2, p$，由于 $p \mid v_q(\Delta_{\min}) = 2p v_q(abc)$，由 Tate 曲线一致化知 $\bar\rho_{E,p}$ 在 $q$ 处非分歧；在 $q = p$ 处同理有限平坦。
 
-  依据 (1)，半稳定曲线 $E_{a,b,c}$ 模，故 $\bar\rho_{E,p}$ 源自水平 $N$ 的权 $2$ 新形式。反复对 $N$ 的每个奇素因子 $q \mid N$ 调用 Ribet 降水平定理 (2)，将水平逐步剥离至仅剩素因子 $2$，从而断言 $\bar\rho_{E,p}$ 源自 $S_2(\Gamma_0(2))$ 中的某个权 $2$ 尖点新形式。然而模曲线 $X_0(2)$ 亏格为 $0$，即 $\dim_{\mathbb{C}} S_2(\Gamma_0(2)) = 0$，不存在非零尖点形式，矛盾。故费马大定理成立。 $\blacksquare$
+  依据 (1)，半稳定曲线 $E_{a,b,c}$ 模，故 $\bar\rho_{E,p}$ 源自水平 $N$ 的权 $2$ 新形式。反复对当前水平的奇素因子调用 Ribet 降水平定理 (2)，将水平逐步剥离至整除 $2$，从而断言 $\bar\rho_{E,p}$ 源自 $S_2(\Gamma_0(2))$ 中的非零权 $2$ 尖点本征形式。然而模曲线 $X_0(2)$ 亏格为 $0$，即 $\dim_{\mathbb{C}} S_2(\Gamma_0(2)) = 0$，不存在非零尖点形式，矛盾。故费马大定理成立。 $\blacksquare$
 
 > **注 15.4（Serre 模性猜想与 Sato–Tate 猜想）**：
   $R = \mathbb{T}$ 补丁法催生了两项深远进展：(1) **Serre 模性猜想**（Khare–Wintenberger 证明）断言任意奇绝对不可约表示 $\bar\rho\colon G_{\mathbb{Q}} \to \mathrm{GL}_2(\overline{{\mathbb{F}}}_p)$ 皆源自精确预测的极小水平 $N(\bar\rho)$ 与权 $k(\bar\rho)$ 的尖点本征形式；其证明通过把 $\bar\rho$ 提升为特征零相容族、在多素数间切换并用模性提升与降水平对水平及权作双向归纳。(2) **Sato–Tate 猜想**（由 Taylor、Clozel、Harris、Barnet-Lamb、Geraghty 等完成）证明对 ${\mathbb{Q}}$（乃至全实域）上无复乘的椭圆曲线 $E$，归一化 Frobenius 迹 $\cos\theta_p \coloneqq a_p/(2\sqrt{p}) \in [-1, 1]$ 在 $\theta_p \in [0, \pi]$ 上按测度 $\frac{2}{\pi}\sin^2\theta\,\mathrm{d}\theta$ 等分布；核心步骤是借助潜在自守性与高维 $\mathrm{GL}_n$ 补丁法确立全体对称幂 $L$-函数 $L(\operatorname{Sym}^m E, s)$ 在 $\operatorname{Re}(s) \ge 1$ 上的解析非零性。
@@ -98,7 +98,7 @@ $$
 
 ### 15.2.1 Birch–Swinnerton-Dyer 精确定量猜想与局部 Tamagawa 因子
 
-取 $E/{\mathbb{Q}}$ 的全局极小 Weierstrass 模型 $y^2 + a_1 xy + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6$，其全局极小不变微分为 $\omega_E \coloneqq \frac{\mathrm{d} x}{2y + a_1 x + a_3}$。定义**实周期**（real period）为在整个实轨迹（包含全部连通分支）上的积分 $\Omega_E \coloneqq \int_{E({\mathbb{R}})} |\omega_E| = c_\infty \omega_+$，其中 $\omega_+ > 0$ 为单位连通分支 $E({\mathbb{R}})^0$ 的基本实周期，当 $\Delta < 0$ 时 $c_\infty = 1$，当 $\Delta > 0$ 时 $c_\infty = 2$。记第 14 章引入的 Néron–Tate 典范高度为 $\widehat{h}(P) \coloneqq \lim_{k\to\infty} 4^{-k} h(x(2^k P))$（二倍规范化，使对称双线性配对为 $\langle P, Q \rangle \coloneqq \frac{1}{2}(\widehat{h}(P+Q) - \widehat{h}(P) - \widehat{h}(Q))$ 且 $\langle P, P \rangle = \widehat{h}(P)$）。若 $P_1, \dots, P_r$ 为自由商群 $E({\mathbb{Q}})/E({\mathbb{Q}})_{\mathrm{tors}}$ 的一组 ${\mathbb{Z}}$-基（$r = r_{\mathrm{alg}} \coloneqq \operatorname{rank}_{\mathbb{Z}} E({\mathbb{Q}})$），定义**椭圆曲线调节子**（elliptic regulator）$\mathrm{Reg}_E \coloneqq \det(\langle P_i, P_j \rangle)_{1\le i,j\le r}$（$r = 0$ 时约定 $\mathrm{Reg}_E = 1$）。
+取 $E/{\mathbb{Q}}$ 的全局极小 Weierstrass 模型 $y^2 + a_1 xy + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6$，其全局极小不变微分为 $\omega_E \coloneqq \frac{\mathrm{d} x}{2y + a_1 x + a_3}$。定义**实周期**（real period）为在整个实轨迹（包含全部连通分支）上的积分 $\Omega_E \coloneqq \int_{E({\mathbb{R}})} |\omega_E| = c_\infty \omega_+$，其中 $\omega_+ > 0$ 为单位连通分支 $E({\mathbb{R}})^0$ 的基本实周期，当 $\Delta < 0$ 时 $c_\infty = 1$，当 $\Delta > 0$ 时 $c_\infty = 2$。沿用第 14 章的 Néron–Tate 典范高度并取二倍规范化 $\widehat{h}(P) \coloneqq 2\widehat{h}_{(O)}(P) = \lim_{k\to\infty} 4^{-k} h(x(2^k P))$（使对称双线性配对为 $\langle P, Q \rangle \coloneqq \frac{1}{2}(\widehat{h}(P+Q) - \widehat{h}(P) - \widehat{h}(Q))$ 且 $\langle P, P \rangle = \widehat{h}(P)$）。若 $P_1, \dots, P_r$ 为自由商群 $E({\mathbb{Q}})/E({\mathbb{Q}})_{\mathrm{tors}}$ 的一组 ${\mathbb{Z}}$-基（$r = r_{\mathrm{alg}} \coloneqq \operatorname{rank}_{\mathbb{Z}} E({\mathbb{Q}})$），定义**椭圆曲线调节子**（elliptic regulator）$\mathrm{Reg}_E \coloneqq \det(\langle P_i, P_j \rangle)_{1\le i,j\le r}$（$r = 0$ 时约定 $\mathrm{Reg}_E = 1$）。
 
 > [!NOTE] 定义 15.5（局部 Tamagawa 因子与 BSD 精确定量猜想）
 > 对每个素数 $p$，记 $E^0({\mathbb{Q}}_p) \subseteq E({\mathbb{Q}}_p)$ 为模 $p$ 约化落入极小模型光滑轨迹上的点构成的子群，定义 $p$ 处的**局部 Tamagawa 因子**（Tamagawa number）为有限指数
@@ -148,14 +148,14 @@ $$
 在 $K$ 上基变换后的 $L$-函数按二次特征 $\chi_D$ 分解为 $L(E/K, s) = L(E/{\mathbb{Q}}, s)\, L(E^D/{\mathbb{Q}}, s)$，其中 $E^D$ 为 $E$ 的二次扭曲；由 Heegner 条件可算出函数方程符号 $w_{E/K} = -1$，故恒有 $L(E/K, 1) = 0$。
 
 > [!IMPORTANT] 定理 15.8（Gross–Zagier 高度–导数公式）
-> 设 $E/{\mathbb{Q}}$ 导子为 $N$，$f \in S_2(\Gamma_0(N))$ 为对应规范化新形式，$\phi\colon X_0(N) \to E$ 为强模参数化（Manin 常数 $c_\phi \in {\mathbb{Z}}_{>0}$），虚二次域 $K$（判别式 $D < -4$，$u_K \coloneqq |{\mathcal{O}}_K^\times|/2 = 1$）满足 Heegner 条件。则
+> 设 $E/{\mathbb{Q}}$ 导子为 $N$，$f \in S_2(\Gamma_0(N))$ 为对应规范化新形式，$\phi\colon X_0(N) \to E$ 为强模参数化，虚二次域 $K$（判别式 $D < -4$，$u_K \coloneqq |{\mathcal{O}}_K^\times|/2 = 1$）满足 Heegner 条件。则
 >
 > $$
 > L'(E/K, 1)
->     = \frac{8\pi^2 (f, f)_{\Gamma_0(N)}}{\sqrt{|D|}} \cdot \frac{\widehat{h}_K(P_K)}{\deg(\phi)\, c_\phi^2}, \tag{15.5}
+>     = \frac{8\pi^2 (f, f)_{\Gamma_0(N)}}{\sqrt{|D|}} \cdot \frac{\widehat{h}_K(P_K)}{\deg(\phi)}, \tag{15.5}
 > $$
 >
->   其中 $(f, f)_{\Gamma_0(N)} = \iint_{\Gamma_0(N)\backslash\mathfrak{H}} |f(z)|^2\,\mathrm{d} x\,\mathrm{d} y$ 为 Petersson 内积，$\widehat{h}_K(P_K)$ 为 $K$ 上规范化 Néron–Tate 高度。特别地，$L'(E/K, 1) \ne 0$ 当且仅当 Heegner 点 $P_K \in E(K)$ 为无限阶点。
+>   其中 $(f, f)_{\Gamma_0(N)} = \iint_{\Gamma_0(N)\backslash\mathfrak{H}} |f(z)|^2\,\mathrm{d} x\,\mathrm{d} y$ 为 Petersson 内积，$\widehat{h}_K(P_K) \coloneqq [K:{\mathbb{Q}}]\widehat{h}(P_K)$ 为 $K$ 上相对 Néron–Tate 高度。特别地，$L'(E/K, 1) \ne 0$ 当且仅当 Heegner 点 $P_K \in E(K)$ 为无限阶点。
 
 Gross–Zagier 公式的证明通过把等式两端都分解为全纯核函数（Poincaré 级数与 Rankin–Selberg 卷积）的 Fourier 系数，再与 Arakelov 算术曲面 $X_0(N)$ 上复乘除子的有限位交数（Gross 局部交数公式）和无穷位 Green 函数值逐项比对而得。将公式 (15.5) 与 Kolyvagin 的上同调 Euler 系统合流，便获得了 BSD 猜想迄今最强的无条件结果。
 
@@ -170,14 +170,14 @@ $$
     \qquad y_{n\ell} \equiv \operatorname{Frob}_\lambda(y_n) \pmod{\lambda}
 $$
 
-  （其中 $\lambda \mid \ell$ 为 $H_{n\ell}$ 中素理想）。定义 Kolyvagin 导数算子 $D_\ell \coloneqq \sum_{i=1}^\ell i\,\sigma_\ell^i \in {\mathbb{Z}}[G_\ell]$ 与 $D_n \coloneqq \prod_{\ell \mid n} D_\ell$。由 $(\sigma_\ell - 1) D_\ell = (\ell + 1) - \operatorname{Tr}_{G_\ell}$ 及 $M \mid (\ell + 1, a_\ell)$，易验证 $P_n \coloneqq \operatorname{Tr}_{H_n/K_n}(D_n y_n)$ 模 $M E(H_n)$ 在 $\operatorname{Gal}(H_n/K)$ 下不变（$K_n \subset H_n$ 对应 $\operatorname{Gal}(H_1/K)$ 的极大不动子域）。经 Kummer 序列与通胀–限制同构，每个 $P_n$ 诱导出全局上同调类 $c(n) \in H^1(K, E[M])$，它在 $\ell \nmid n$ 处局部落入 Kummer 像内，而在 $\ell \mid n$ 处的奇异投影由前一层 $c(n/\ell)$ 的局部值精确决定。
+  （其中 $\lambda \mid \ell$ 为 $H_{n\ell}$ 中素理想）。定义 Kolyvagin 导数算子 $D_\ell \coloneqq \sum_{i=1}^\ell i\,\sigma_\ell^i \in {\mathbb{Z}}[G_\ell]$ 与 $D_n \coloneqq \prod_{\ell \mid n} D_\ell$。由 $(\sigma_\ell - 1) D_\ell = (\ell + 1) - \operatorname{Tr}_{G_\ell}$ 及 $M \mid (\ell + 1, a_\ell)$，任取 $\operatorname{Gal}(H_1/K)$ 在 $\operatorname{Gal}(H_n/K)$ 中的陪集代表集 $S$，易验证 $P_n \coloneqq \sum_{\tau \in S} \tau(D_n y_n) \in E(H_n)$ 模 $M E(H_n)$ 与 $S$ 无关且在 $\operatorname{Gal}(H_n/K)$ 下不变。经 Kummer 序列与通胀–限制同构，每个 $P_n$ 诱导出全局上同调类 $c(n) \in H^1(K, E[M])$，它在 $\ell \nmid n$ 处局部落入 Kummer 像内，而在 $\ell \mid n$ 处的奇异投影由前一层 $c(n/\ell)$ 的局部值精确决定。
 
   任取 Selmer 类 $s \in \mathrm{Sel}^{(M)}(E/K)$。由局部 Tate 对偶与类域论 Brauer 群互反律，对任意 $n$ 均有 $\sum_{v} \operatorname{inv}_v \langle s, c(n) \rangle_v = 0$，且仅 $v \mid n$ 处可非零。当 $P_K$ 无限阶时，$c(1) \ne 0$；借 Chebotarev 密度定理反复选取单个或成对 Kolyvagin 素数 $\ell$ 使 $s$ 在 $\ell$ 处的局部限制非退化，迫使所有与 $P_K$ 线性无关的 Selmer 类在互反律下逐层消零，从而在复共轭本征空间上压制 $\mathrm{Sel}^{(p^\infty)}(E/K)$ 的余秩至 $1$（并给出 $|\mathrm{III}(E/K)[p^\infty]|$ 由 $[E(K) : {\mathbb{Z}} P_K]$ 控制的一致上界，进而 $|\mathrm{III}(E/K)| < \infty$）。
 
   (2) 利用非零二次扭曲存在性定理（Bump–Friedberg–Hoffstein 与 Murty–Murty）：当 $r_{\mathrm{an}}(E/{\mathbb{Q}}) = 0$（即 $L(E, 1) \ne 0$）时，存在满足 Heegner 条件的虚二次域 $K$ 使 $\operatorname{ord}_{s=1} L(E^D/{\mathbb{Q}}, s) = 1$；当 $r_{\mathrm{an}}(E/{\mathbb{Q}}) = 1$ 时，存在满足 Heegner 条件的 $K$ 使 $L(E^D/{\mathbb{Q}}, 1) \ne 0$。两种情形皆有 $L'(E/K, 1) \ne 0$。由定理 15.8 知 $P_K$ 无限阶，由 (1) 知 $\operatorname{rank} E(K) = 1$ 且 $|\mathrm{III}(E/K)| < \infty$。最后按复共轭在 $E(K) \otimes {\mathbb{Q}} = (E({\mathbb{Q}})\otimes{\mathbb{Q}}) \oplus (E^D({\mathbb{Q}})\otimes{\mathbb{Q}})$ 上的特征值 $\pm 1$（由 Atkin–Lehner 符号 $-w_E$ 决定 $P_K$ 落入哪一特征空间）拆解，即在 $r_{\mathrm{an}} = 0$ 时得 $\operatorname{rank} E({\mathbb{Q}}) = 0$、在 $r_{\mathrm{an}} = 1$ 时得 $\operatorname{rank} E({\mathbb{Q}}) = 1$，且 $|\mathrm{III}(E/{\mathbb{Q}})| < \infty$。 $\blacksquare$
 
 > **注 15.10（Bhargava–Shankar 平均秩上界与正比例 BSD）**：
-  对解析秩 $r_{\mathrm{an}} \ge 2$ 尚无一般性无条件 BSD 定理，但算术统计方面取得重大突破。将全部有理椭圆曲线 $E_{A,B}\colon y^2 = x^3 + Ax + B$ 按朴素高度 $\max(4|A|^3, 27B^2)$ 排序，Bhargava 与 Shankar 借几何数论（第 7 章格点计数与轨道参数化）把 $n$-Selmer 群（$n = 2, 3, 4, 5$）等价类对应为二元四次型、三元三次型、一对四元二次型及 $5\times 5$ 反对称矩阵对的整轨道，精确算出平均阶 $\operatorname{Avg}_E |\mathrm{Sel}^{(n)}(E/{\mathbb{Q}})| = \sigma_1(n)$（依次为 $3, 4, 5, 6$）。由 $|\mathrm{Sel}^{(5)}| \ge 5^{r_{\mathrm{alg}}}$ 及凹凸估计立得有理椭圆曲线平均代数秩严格小于 $0.885$；再结合 $p$-进 BSD 逆定理（Skinner 与张伟的 $p$-进 Gross–Zagier/Kolyvagin 逆定理），证得超过 $66\%$ 的正比例有理椭圆曲线满足 BSD 秩等式。
+  对解析秩 $r_{\mathrm{an}} \ge 2$ 尚无一般性无条件 BSD 定理，但算术统计方面取得重大突破。将全部有理椭圆曲线 $E_{A,B}\colon y^2 = x^3 + Ax + B$ 按朴素高度 $\max(4|A|^3, 27B^2)$ 排序，Bhargava 与 Shankar 借几何数论（第 7 章格点计数与轨道参数化）把 $n$-Selmer 群（$n = 2, 3, 4, 5$）等价类对应为二元四次型、三元三次型、一对四元二次型及 $5\times 5$ 反对称矩阵对的整轨道，精确算出平均阶 $\operatorname{Avg}_E |\mathrm{Sel}^{(n)}(E/{\mathbb{Q}})| = \sigma_1(n)$（依次为 $3, 4, 7, 6$）。由 $|\mathrm{Sel}^{(5)}| \ge 5^{r_{\mathrm{alg}}}$ 及凹凸估计立得有理椭圆曲线平均代数秩严格小于 $0.885$；再结合 $p$-进 BSD 逆定理（Skinner 与张伟的 $p$-进 Gross–Zagier/Kolyvagin 逆定理），证得超过 $66\%$ 的正比例有理椭圆曲线满足 BSD 秩等式。
 
 ## 15.3 Arakelov 几何与算术交截理论
 
@@ -194,7 +194,7 @@ $$
 >       - \sum_{\sigma\colon K \hookrightarrow {\mathbb{C}}} \log\|s\|_\sigma. \tag{15.6}
 > $$
 >
->     若将 $s$ 换为 $a s$（$a \in K^\times$），由乘积公式 $\sum_{\mathfrak{p}} v_{\mathfrak{p}}(a)\log\operatorname{N}({\mathfrak{p}}) + \sum_\sigma \log|\sigma(a)| = 0$，算术度数严格不依赖截面选取。
+>     若将 $s$ 换为 $a s$（$a \in K^\times$），由乘积公式 $\sum_{\mathfrak{p}} v_{\mathfrak{p}}(a)\log\operatorname{N}({\mathfrak{p}}) - \sum_\sigma \log|\sigma(a)| = 0$，算术度数严格不依赖截面选取。
 > 2. 设 $\pi\colon \mathcal{X} \to \operatorname{Spec} {\mathcal{O}}_K$ 为射影平坦 ${\mathcal{O}}_K$-概形（特别关注正则二维**算术曲面**）。赋予复解析空间 $\mathcal{X}({\mathbb{C}}) = \bigsqcup_\sigma \mathcal{X}_\sigma({\mathbb{C}})$ 上带复共轭 $F_\infty$-不变光滑 Hermite 度量的线丛 $\overline{\mathcal{L}} = (\mathcal{L}, \|\cdot\|)$ 的等距同构类在张量积下构成**算术 Picard 群**（arithmetic Picard group）$\widehat{\operatorname{Pic}}(\mathcal{X})$，满足正合列
 >
 > $$
@@ -208,7 +208,7 @@ $$
 > 3. 在亏格 $g \ge 1$ 的正则算术曲面 $\mathcal{X} \to \operatorname{Spec} {\mathcal{O}}_K$ 上，对每个无穷位 $\sigma$ 固定**Arakelov 规范体积形式** $\mu_\sigma \coloneqq \frac{i}{2g}\sum_{j=1}^g \omega_j \wedge \bar\omega_j$（其中 $\{\omega_j\}$ 为 $H^0(\mathcal{X}_\sigma({\mathbb{C}}), \Omega^1)$ 关于内积 $\frac{i}{2}\int \alpha\wedge\bar\beta$ 的规范正交基）。对任意除子 $D$，存在唯一的**容许 Green 函数**（admissible Green function）$g_{D,\sigma}\colon \mathcal{X}_\sigma({\mathbb{C}})\setminus\operatorname{supp}(D_\sigma) \to {\mathbb{R}}$，它在 $D_\sigma$ 处具 $-\log|z|^2$ 型对数奇点，满足流方程与归一化条件
 >
 > $$
-> \frac{\partial\bar\partial}{\pi i}\, g_{D,\sigma} + \delta_{D_\sigma}
+> \frac{i}{2\pi}\partial\bar\partial g_{D,\sigma} + \delta_{D_\sigma}
 >       = (\deg D_\sigma)\,\mu_\sigma,
 >       \qquad \int_{\mathcal{X}_\sigma({\mathbb{C}})} g_{D,\sigma}\,\mu_\sigma = 0. \tag{15.8}
 > $$
@@ -237,7 +237,7 @@ $$
 > \end{aligned}
 > $$
 >
->     唯一确定（其中 $c_1(\overline{\mathcal{L}}) = \frac{\partial\bar\partial}{\pi i}(-\log\|s\|)$ 为曲率 $(1,1)$-形式）。特别地，对一般纤维上的 $d$ 维子簇 $Z_{\mathbb{Q}} \subset \mathcal{X}_{\mathbb{Q}}$（Zariski 闭包记为 $Z$），其**算术高度**
+>     唯一确定（其中 $c_1(\overline{\mathcal{L}}) = \frac{i}{2\pi}\partial\bar\partial(-\log\|s\|^2)$ 为曲率 $(1,1)$-形式）。特别地，对一般纤维上的 $d$ 维子簇 $Z_{\mathbb{Q}} \subset \mathcal{X}_{\mathbb{Q}}$（Zariski 闭包记为 $Z$），其**算术高度**
 >
 > $$
 > h_{\overline{\mathcal{L}}}(Z_{\mathbb{Q}})
@@ -252,7 +252,7 @@ $$
 \sum_{\mathfrak{p}} v_{\mathfrak{p}}(f(P))\log\operatorname{N}({\mathfrak{p}}) - \sum_\sigma \log|\sigma(f(P))| = 0,
 $$
 
-  恰好由数域 $K$ 上的乘积公式精确抵消。若 $D$ 为垂直有限纤维分量 $F_{\mathfrak{p}}$，则有限位交数之和 $(F_{\mathfrak{p}} \cdot \operatorname{div}(f))_{\mathfrak{p}} = 0$ 而无穷位无贡献；至于对称性，在复纤维上由 Green 恒等式结合流方程 (15.8) 与归一化条件得 $g_{1,\sigma}(D_{2,\sigma}) = g_{2,\sigma}(D_{1,\sigma})$。高维递推的对称性与良定性类似，利用 Deligne 配对与 Poincaré–Lelong 方程 $\frac{\partial\bar\partial}{\pi i}(-\log\|s\|^2) = c_1(\overline{\mathcal{L}}) - \delta_{\operatorname{div}(s)}$ 对维数 $d$ 归纳即得。 $\blacksquare$
+  恰好由数域 $K$ 上的乘积公式精确抵消。若 $D$ 为垂直有限纤维分量 $F_{\mathfrak{p}}$，则有限位交数之和 $(F_{\mathfrak{p}} \cdot \operatorname{div}(f))_{\mathfrak{p}} = 0$ 而无穷位无贡献；至于对称性，在复纤维上由 Green 恒等式结合流方程 (15.8) 与归一化条件得 $g_{1,\sigma}(D_{2,\sigma}) = g_{2,\sigma}(D_{1,\sigma})$。高维递推的对称性与良定性类似，利用 Deligne 配对与 Poincaré–Lelong 方程 $\frac{i}{2\pi}\partial\bar\partial(-\log\|s\|^2) = c_1(\overline{\mathcal{L}}) - \delta_{\operatorname{div}(s)}$ 对维数 $d$ 归纳即得。 $\blacksquare$
 
 #### 例 15.13（射影直线 ${\mathbb{P}}^1_{\mathbb{Z}}$ 上 Fubini–Study 线丛的算术自交）
 
@@ -267,7 +267,7 @@ $$
   由此立得 ${\mathbb{P}}^1_{\mathbb{Q}}$ 的 Fubini–Study 算术高度 $h_{\overline{{\mathcal{O}}}(1)}({\mathbb{P}}^1_{\mathbb{Q}}) = \frac{1}{2 \cdot 1}\cdot\frac{1}{2} = \frac{1}{4}$；而对既约有理点 $P = [a : b] \in {\mathbb{P}}^1({\mathbb{Q}})$（$\gcd(a,b)=1$），其闭包算术度数恰为 $\widehat{\deg}(\overline{{\mathcal{O}}}(1)|_{\overline{P}}) = \frac{1}{2}\log(a^2 + b^2)$，严格等于欧氏 $L^2$-对数高度。
 
 > [!IMPORTANT] 定理 15.14（算术 Riemann–Roch、算术 Hodge 指标定理与算术 Miyaoka–Yau 猜想）
-> 设 $\pi\colon \mathcal{X} \to \operatorname{Spec} {\mathcal{O}}_K$ 为亏格 $g \ge 1$ 的半稳定正则算术曲面，相对对偶化层 $\omega_{\mathcal{X}/{\mathcal{O}}_K}$ 配以容许 Arakelov 度量。对容许 Hermite 线丛 $\overline{\mathcal{L}}$，定义其**算术 Euler 示性数** $\chi_{\mathrm{Ar}}(\overline{\mathcal{L}}) \coloneqq \widehat{\deg}(\det R\pi_*\overline{\mathcal{L}})$（行列式上同调配 Quillen 解析挠率度量，记 Faltings 局部奇异与解析不变量分别为 $\delta_{\mathrm{fin}}(\mathcal{X})$ 与 $\delta_\infty(\mathcal{X})$）。则：
+> 设 $\pi\colon \mathcal{X} \to \operatorname{Spec} {\mathcal{O}}_K$ 为亏格 $g \ge 1$ 的半稳定正则算术曲面，相对对偶化层 $\omega_{\mathcal{X}/{\mathcal{O}}_K}$ 配以容许 Arakelov 度量。对容许 Hermite 线丛 $\overline{\mathcal{L}}$，定义其**算术 Euler 示性数** $\chi_{\mathrm{Ar}}(\overline{\mathcal{L}}) \coloneqq \widehat{\deg}(\det R\pi_*\overline{\mathcal{L}})$（行列式上同调配 Faltings 度量，记 Faltings 局部奇异与解析不变量分别为 $\delta_{\mathrm{fin}}(\mathcal{X})$ 与 $\delta_\infty(\mathcal{X})$）。则：
 >
 > 1. **（Faltings 算术 Riemann–Roch 与 Noether 公式）**
 >
@@ -347,7 +347,7 @@ $$
   现逐项计算 $|E/\omega_n E|$（令 $n$ 充分大）：
 
 - 对项 $\Lambda/(p^m)$：因 $\omega_n(T)$ 为 $p^n$ 次区分多项式，Weierstrass 除法给出 $\Lambda/\omega_n\Lambda \cong {\mathbb{Z}}_p^{p^n}$，故 $\Lambda/(p^m, \omega_n) \cong ({\mathbb{Z}}/p^m{\mathbb{Z}})^{p^n}$，其 $p$-进阶指数恰为 $m\, p^n$。
-- 对项 $\Lambda/(P)$（其中 $P = f_j^{e_j}$ 为 $d = e_j\deg f_j$ 次区分多项式）：由 Weierstrass 除法，$\Lambda/(P) \cong {\mathbb{Z}}_p^d$。记 $p^{n+1}$ 次分圆多项式 $\nu_{n+1, n}(T) \coloneqq \omega_{n+1}(T)/\omega_n(T) = \sum_{k=0}^{p-1}(1+T)^{k p^n}$。注意到在 $\Lambda/(P)$ 中 $T^d \in p\,\Lambda/(P)$；取 $n_0$ 使 $p^{n_0} \ge d$，则对一切 $n \ge n_0$，在 $\Lambda/(P)$ 中有 $(1+T)^{p^n} \equiv 1 \pmod{p\,\Lambda/(P)}$，进一步按二项式展开易见 $\nu_{n+1,n}(T) \equiv p \pmod{p{\mathfrak{m}}}$。因此存在单位 $u_n \in (\Lambda/(P))^\times$ 使 $\nu_{n+1,n}(T) = p u_n$。只要 $\omega_n(T)$ 在 $\Lambda/(P)$ 中非零因子（否则 $A_n$ 将无限，已排除），短正合列立即给出
+- 对项 $\Lambda/(P)$（其中 $P = f_j^{e_j}$ 为 $d = e_j\deg f_j$ 次区分多项式）：由 Weierstrass 除法，$\Lambda/(P) \cong {\mathbb{Z}}_p^d$。记 $p^{n+1}$ 次分圆多项式 $\nu_{n+1, n}(T) \coloneqq \omega_{n+1}(T)/\omega_n(T) = \sum_{k=0}^{p-1}(1+T)^{k p^n}$。注意到在 $\Lambda/(P)$ 中 $T^d \in p\,\Lambda/(P)$；取 $n_0$ 使 $p^{n_0} > d$，则对一切 $n \ge n_0$，在 $\Lambda/(P)$ 中有 $T^{p^n} \in p{\mathfrak{m}}$ 从而 $\omega_n(T) = (1+T)^{p^n} - 1 \in p{\mathfrak{m}}$，故 $\nu_{n+1,n}(T) = \sum_{k=0}^{p-1}(1+\omega_n(T))^k \equiv p \pmod{p{\mathfrak{m}}}$。因此存在单位 $u_n \in (\Lambda/(P))^\times$ 使 $\nu_{n+1,n}(T) = p u_n$。只要 $\omega_n(T)$ 在 $\Lambda/(P)$ 中非零因子（否则 $A_n$ 将无限，已排除），短正合列立即给出
 
 $$
 \bigl|\Lambda/(P, \omega_{n+1})\bigr|
@@ -558,5 +558,5 @@ print("Irregular primes < 60:", irreg)
 2. **15.2** **[基础]**  考虑导子 $11$ 的模椭圆曲线 $E = 11\mathrm{a}1\colon y^2 + y = x^3 - x^2 - 10x - 20$。计算其 Weierstrass 不变量 $b_2, b_4, b_6, b_8, c_4, c_6$ 与判别式 $\Delta = -11^5$，由命题 15.6 确定其在 $p = 11$ 处的约化类型与 Tamagawa 因子 $c_{11} = 5$，并用良素数 $p = 2, 3$ 处的约化点数上界结合显式有理点 $(5, 5)$ 证明 $E({\mathbb{Q}})_{\mathrm{tors}} \cong {\mathbb{Z}}/5{\mathbb{Z}}$。
 3. **15.3** **[进阶]**  对秩 $1$ 椭圆曲线 $E = 37\mathrm{a}1\colon y^2 + y = x^3 - x$，检验其判别式 $\Delta = 37$ 与非分裂乘性约化（$a_{37} = -1$），由局部根数导出函数方程符号 $w_E = -1$ 从而 $L(E, 1) = 0$；再从完备化函数 $\Lambda(E, s)$ 的 Mellin 积分推导一阶导数级数 $L'(E, 1) = 2\sum_{n=1}^\infty \frac{a_n}{n} E_1(2\pi n/\sqrt{37})$，结合生成元 $P = (0, 0)$ 与实周期 $\Omega_E$ 给出 $L'(E, 1)/\Omega_E = \widehat{h}(P)$ 的数值核验要点。
 4. **15.4** **[进阶]**  证明 ${\mathbb{Z}}_p[[T]]$ 上的**Weierstrass 除法定理与预备定理**（定理 15.16(1)）：先证对任意 $f = \sum_{n=0}^\infty a_n T^n \in {\mathbb{Z}}_p[[T]]$（$p \nmid f$，$\lambda \coloneqq \min\{n : p \nmid a_n\}$）与任意 $g \in {\mathbb{Z}}_p[[T]]$，唯一存在 $q \in {\mathbb{Z}}_p[[T]]$ 与次数 $< \lambda$ 的多项式 $r \in {\mathbb{Z}}_p[T]$ 使 $g = q f + r$（提示：定义投影算子 $\alpha, \tau$ 并将问题化为 Banach/${\mathfrak{m}}$-进完备空间上的收缩映射）；由此取 $g = T^\lambda$ 导出唯一分解 $f = P u$，进而证明任意非零幂级数唯一分解为 $p^\mu P(T) u(T)$。
-5. **15.5** **[挑战]**  设奇素数 $p \ge 5$，两两互素非零整数 $a, b, c$ 满足 $a^p + b^p + c^p = 0$，且 $2 \mid b,\ a \equiv -1 \pmod 4$。对 Frey–Hellegouarch 曲线 $E\colon y^2 = x(x - a^p)(x + b^p)$：(1) 证明初始模型判别式为 $\Delta_0 = 16(abc)^{2p}$；(2) 作坐标变换 $x = 4X,\ y = 8Y + 4X$，验证所得整 Weierstrass 模型具不变量 $c_4 = a^{2p} + a^p b^p + b^{2p}$ 与 $\Delta_{\min} = 2^{-8}(abc)^{2p}$；(3) 证明对一切素数 $q$（含 $q = 2$）均有 $v_q(c_4) = 0$，从而该模型全局极小且 $E$ 处处半稳定；(4) 说明为何剩模表示 $\bar\rho_{E,p}$ 在 $q \ne 2, p$ 处非分歧并在 $p$ 处有限平坦。
+5. **15.5** **[挑战]**  设奇素数 $p \ge 5$，两两互素非零整数 $a, b, c$ 满足 $a^p + b^p + c^p = 0$，且 $2 \mid b,\ a \equiv -1 \pmod 4$。对 Frey–Hellegouarch 曲线 $E\colon y^2 = x(x - a^p)(x + b^p)$：(1) 证明初始模型判别式为 $\Delta_0 = 16(abc)^{2p}$；(2) 作坐标变换 $x = 4X,\ y = 8Y + 4X$，验证所得整 Weierstrass 模型具不变量 $c_4 = a^{2p} + a^p b^p + b^{2p}$ 与 $\Delta_{\min} = 2^{-8}(abc)^{2p}$；(3) 证明对一切素数 $q \mid abc$（含 $q = 2$）均有 $v_q(c_4) = 0$，从而 $\gcd(c_4, \Delta_{\min}) = 1$、该模型全局极小且 $E$ 处处半稳定；(4) 说明为何剩模表示 $\bar\rho_{E,p}$ 在 $q \ne 2, p$ 处非分歧并在 $p$ 处有限平坦。
 6. **15.6** **[编程]**  编写自包含 Python 程序：用精确有理数递推算出全部偶数指标 Bernoulli 数 $B_{2k}$（$2 \le 2k \le 96$），扫描全部奇素数 $p \le 100$，找出全部非正则素数 $(37, 59, 67)$ 及其对应的偶指标集合 $\{2k : p \mid \operatorname{num}(B_{2k})\}$ 与非正则指标 $i(p)$，打印每个非正则素数在 $\operatorname{Cl}({\mathbb{Q}}(\zeta_p))[p^\infty]$ 中对应的 Herbrand–Ribet 非平凡特征分支 $\omega^{p - 2k}$，并由 Kummer 判准与分圆主猜想输出类群 $p$-部分阶下界与 Iwasawa $\lambda$-不变量下界。

@@ -1,17 +1,17 @@
-# 第 7 章 超积、Ł o\'s 定理与非标准分析
+# 第 7 章 超积、Ł oś 定理与非标准分析
 
 > [!TIP] 用超滤子严格实现无穷小量与局部–整体极限
-> 超积（ultraproduct）将一族代数或分析结构的“几乎处处真值”凝聚为一个单一结构。借助 Ł{}o\'s 基本定理，它既在纯模型论内部给出紧致性的代数重证与 $\overline{{\mathbb{F}}_p}$ 到 ${\mathbb{C}}$、${\mathbb{Q}}_p$ 到 ${\mathbb{F}}_p((t))$ 的跨特征/跨局部域迁移桥梁（Lefschetz 原理与 Ax–Kochen–Ershov 原理），又通过在实数上取超幂构造严格含无穷小量与无穷大元的超实数 ${}^*{\mathbb{R}}$，结合饱和性与 Loeb 测度将随机游走直接化为标准布朗运动。
+> 超积（ultraproduct）将一族代数或分析结构的“几乎处处真值”凝聚为一个单一结构。借助 Ł{}oś 基本定理，它既在纯模型论内部给出紧致性的代数重证与 $\overline{{\mathbb{F}}_p}$ 到 ${\mathbb{C}}$、${\mathbb{Q}}_p$ 到 ${\mathbb{F}}_p((t))$ 的跨特征/跨局部域迁移桥梁（Lefschetz 原理与 Ax–Kochen–Ershov 原理），又通过在实数上取超幂构造严格含无穷小量与无穷大元的超实数 ${}^*{\mathbb{R}}$，结合饱和性与 Loeb 测度将随机游走直接化为标准布朗运动。
 
-## 7.1 超滤子、超积与 Ł o\'s 基本定理
+## 7.1 超滤子、超积与 Ł oś 基本定理
 
-### 7.1.1 非主超滤子、约化积与 Ł{}o\'s 定理
+### 7.1.1 非主超滤子、约化积与 Ł{}oś 定理
 
 设 $I$ 为无限指标集。由全部余有限子集组成的 **Fréchet 滤子** $\mathcal{F}_{\mathrm{cof}}\coloneqq\{S\subseteq I : I\setminus S \text{ 有限}\}$ 显然满足有限交性质。由 Zorn 引理，任意具备有限交性质的集族皆可扩张为一个极大真滤子——即**超滤子** $\mathcal{U}$。包含 $\mathcal{F}_{\mathrm{cof}}$ 的超滤子必不含任何单点集 $\{i\}$，称为**非主超滤子**（nonprincipal ultrafilter；相反，主超滤子形如 $\{S\subseteq I : i_0\in S\}$，对应的超积仅退化为单个因子 $\mathcal{M}_{i_0}$）。
 
 给定同一语言 $\mathcal{L}$ 的结构族 $\{\mathcal{M}_i\}_{i\in I}$ 与任意真滤子 $\mathcal{F}$，在笛卡尔积 $\prod_{i\in I} M_i$ 上按 $f\sim_{\mathcal{F}} g \iff \{i\in I : f(i)=g(i)\}\in\mathcal{F}$ 作商，并在 $\mathcal{F}$-大集上逐坐标解释常元、函数与关系，所得结构称为**约化积**；当 $\mathcal{F}=\mathcal{U}$ 为超滤子时，即称为**超积** $\mathcal{M}\coloneqq\prod_{i\in I}\mathcal{M}_i/\mathcal{U}$（若所有因子相同，称为**超幂** $\mathcal{M}_0^I/\mathcal{U}$）。
 
-第 1 章定理 1.6(2) 已陈述并证出了 **Ł{}o\'s 基本定理**：对一切一阶公式 $\varphi(x_1,\dots,x_k)$ 与等价类 $[f_1],\dots,[f_k]\in M$，
+第 1 章定理 1.6(2) 已陈述并证出了 **Ł{}oś 基本定理**：对一切一阶公式 $\varphi(x_1,\dots,x_k)$ 与等价类 $[f_1],\dots,[f_k]\in M$，
 
 $$
 \prod_{i\in I}\mathcal{M}_i/\mathcal{U} \models \varphi([f_1],\dots,[f_k])
@@ -24,7 +24,7 @@ $$
 
 超积将“在所有大素数 $p$ 上成立”转化为单一特征 $0$ 结构上的真值：
 
-1. **Lefschetz 原理**：令 $P$ 为全体素数集，$\mathcal{U}$ 为 $P$ 上非主超滤子。由 Ł{}o\'s 定理，超积 $K\coloneqq\prod_{p\in P}\overline{{\mathbb{F}}_p}/\mathcal{U}$ 满足一切代数闭域公理，且对每个素数 $q$ 均有 $\{p\in P : p\neq q\}\in\mathcal{U}$，故 $K$ 具有特征 $0$。又其基数为 $2^{\aleph_0}=|{\mathbb{C}}|$（因 $|K|\le\aleph_0^{\aleph_0}=2^{\aleph_0}$，且由 $\aleph_1$-饱和或计数易见 $|K|\ge 2^{\aleph_0}$）。由 $\mathrm{ACF}_0$ 不可数范畴性，立即得域同构
+1. **Lefschetz 原理**：令 $P$ 为全体素数集，$\mathcal{U}$ 为 $P$ 上非主超滤子。由 Ł{}oś 定理，超积 $K\coloneqq\prod_{p\in P}\overline{{\mathbb{F}}_p}/\mathcal{U}$ 满足一切代数闭域公理，且对每个素数 $q$ 均有 $\{p\in P : p\neq q\}\in\mathcal{U}$，故 $K$ 具有特征 $0$。又其基数为 $2^{\aleph_0}=|{\mathbb{C}}|$（因 $|K|\le\aleph_0^{\aleph_0}=2^{\aleph_0}$，且由 $\aleph_1$-饱和或计数易见 $|K|\ge 2^{\aleph_0}$）。由 $\mathrm{ACF}_0$ 不可数范畴性，立即得域同构
 
 $$
 \prod_{p\in P}\overline{{\mathbb{F}}_p}/\mathcal{U} \;\cong\; {\mathbb{C}}.
@@ -43,7 +43,7 @@ $$
 
 ### 7.2.1 超实数域、无穷小晕与标准部分映射
 
-在自然数集 ${\mathbb{N}}$ 上固定非主超滤子 $\mathcal{U}$，构造超幂 ${}^*{\mathbb{R}} \coloneqq {\mathbb{R}}^{\mathbb{N}} / \mathcal{U}$。通过常值序列 $r\mapsto [(r,r,r,\dots)]$ 将 ${\mathbb{R}}$ 初等嵌入 ${}^*{\mathbb{R}}$（以下视 ${\mathbb{R}}\subseteq {}^*{\mathbb{R}}$）。按 Ł{}o\'s 定理，${}^*{\mathbb{R}}$ 仍是一个有序域，且满足**迁移原理**（Transfer Principle）：任意一阶句子（允许以实数、实函数、实关系为符号，即超结构语言）在 ${\mathbb{R}}$ 中成立，当且仅当其带星号解释在 ${}^*{\mathbb{R}}$ 中成立。
+在自然数集 ${\mathbb{N}}$ 上固定非主超滤子 $\mathcal{U}$，构造超幂 ${}^*{\mathbb{R}} \coloneqq {\mathbb{R}}^{\mathbb{N}} / \mathcal{U}$。通过常值序列 $r\mapsto [(r,r,r,\dots)]$ 将 ${\mathbb{R}}$ 初等嵌入 ${}^*{\mathbb{R}}$（以下视 ${\mathbb{R}}\subseteq {}^*{\mathbb{R}}$）。按 Ł{}oś 定理，${}^*{\mathbb{R}}$ 仍是一个有序域，且满足**迁移原理**（Transfer Principle）：任意一阶句子（允许以实数、实函数、实关系为符号，即超结构语言）在 ${\mathbb{R}}$ 中成立，当且仅当其带星号解释在 ${}^*{\mathbb{R}}$ 中成立。
 
 因 $\mathcal{U}$ 非主，序列 $\varepsilon \coloneqq [(1, \frac{1}{2}, \frac{1}{3}, \dots)]$ 满足对一切正实数 $r>0$ 均有 $\{n : 0 < 1/n < r\}\in\mathcal{U}$，故 $0 < \varepsilon < r$（正**无穷小量**）；其倒数 $\omega = 1/\varepsilon = [(1,2,3,\dots)]$ 则为正**无限大元**。据此将 ${}^*{\mathbb{R}}$ 划分为三层：
 
@@ -64,10 +64,10 @@ $$
 - **外集**（external set）：无法表示为 $[A_n]$ 形式的集合，如标准自然数集 ${\mathbb{N}}\subset {}^*{\mathbb{N}}$ 与无穷小晕 $\mu(0)\subset {}^*{\mathbb{R}}$。
 
 > [!IMPORTANT] 引理 7.2（溢出原理与可数饱和性）
-> 1. **溢出原理（Overspill）**：若内集 $A\subseteq {}^*{\mathbb{N}}$ 包含所有标准自然数（${\mathbb{N}}\subseteq A$），则必存在某个无限大超自然数 $\nu\in {}^*{\mathbb{N}}\setminus{\mathbb{N}}$ 使得 $\{0,1,\dots,\nu\}\subseteq A$（否则 $\{x : \{0,\dots,x\}\subseteq A\}={\mathbb{N}}$ 将是内集，与 ${\mathbb{N}}$ 为外集矛盾，见习题 7.2）。
+> 1. **溢出原理（Overspill）**：若内集 $A\subseteq {}^*{\mathbb{N}}$ 包含所有标准自然数（${\mathbb{N}}\subseteq A$），则必存在某个无限大超自然数 $\nu\in {}^*{\mathbb{N}}\setminus{\mathbb{N}}$ 使得 $\{0,1,\dots,\nu\}\subseteq A$：内集 $\{x : \{0,\dots,x\}\subseteq A\}$ 包含 ${\mathbb{N}}$，而 ${\mathbb{N}}$ 是外集，两者不能相等（见习题 7.2）。
 > 2. **可数饱和性（$\aleph_1$-saturation）**：设 $\{A_k\}_{k<\omega}$ 为 ${}^*{\mathbb{R}}$ 中的可数递减非空内集族（$A_0\supseteq A_1\supseteq\cdots$）。则其交集必然非空：$\bigcap_{k<\omega} A_k \neq \emptyset$。
 
-**(2) 证明.** 将每个内集写成 $A_k = [A_{k,n}]$（$A_{k,n}\subseteq{\mathbb{R}}$）。因 $A_k$ 非空且递减，对每个 $k\ge 0$ 集合 $S_k \coloneqq \{n\in{\mathbb{N}} : A_{0,n}\cap\dots\cap A_{k,n}\neq\emptyset\}\cap\{n : n\ge k\}$ 均属于 $\mathcal{U}$（由于 $\{A_k\}$ 有限交非空，且 $\mathcal{U}$ 非主含所有尾集）。显然 $S_0\supseteq S_1\supseteq\cdots$ 且 $\bigcap_k S_k=\emptyset$。对每个 $n\in{\mathbb{N}}$，定义 $k(n)$ 为使 $n\in S_k$ 的最大下标（若 $n\notin S_0$ 记为无效）；在 $A_{0,n}\cap\dots\cap A_{k(n),n}$ 中挑选一点 $x_n\in{\mathbb{R}}$。对任意固定 $m\in{\mathbb{N}}$，只要 $n\in S_m$ 就有 $k(n)\ge m$，故 $x_n\in A_{m,n}$。因 $S_m\in\mathcal{U}$，由 Ł{}o\'s 定义立得 $x\coloneqq[x_n]\in A_m$（$\forall m$），即 $x\in\bigcap_{k<\omega} A_k$。 $\blacksquare$
+**(2) 证明.** 将每个内集写成 $A_k = [A_{k,n}]$（$A_{k,n}\subseteq{\mathbb{R}}$）。因 $A_k$ 非空且递减，对每个 $k\ge 0$ 集合 $S_k \coloneqq \{n\in{\mathbb{N}} : A_{0,n}\cap\dots\cap A_{k,n}\neq\emptyset\}\cap\{n : n\ge k\}$ 均属于 $\mathcal{U}$（由于 $\{A_k\}$ 有限交非空，且 $\mathcal{U}$ 非主含所有尾集）。显然 $S_0\supseteq S_1\supseteq\cdots$ 且 $\bigcap_k S_k=\emptyset$。对每个 $n\in{\mathbb{N}}$，定义 $k(n)$ 为使 $n\in S_k$ 的最大下标（若 $n\notin S_0$ 记为无效）；在 $A_{0,n}\cap\dots\cap A_{k(n),n}$ 中挑选一点 $x_n\in{\mathbb{R}}$。对任意固定 $m\in{\mathbb{N}}$，只要 $n\in S_m$ 就有 $k(n)\ge m$，故 $x_n\in A_{m,n}$。因 $S_m\in\mathcal{U}$，由 Ł{}oś 定义立得 $x\coloneqq[x_n]\in A_m$（$\forall m$），即 $x\in\bigcap_{k<\omega} A_k$。 $\blacksquare$
 
 ### 7.2.3 非标准微积分：紧致、连续与 Peano ODE 存在性
 
@@ -97,7 +97,7 @@ $$
 W(\omega, t) \;\coloneqq\; \frac{1}{\sqrt{H}}\sum_{k=1}^{\lfloor Ht \rfloor} \omega_k + \text{线性插值}.
 $$
 
-注意每一步的增量平方恰好确定地等于 $\bigl(\frac{\pm 1}{\sqrt{H}}\bigr)^2 = \frac{1}{H}$，累加至 $t$ 恰得二次变差 $[W]_t = t$。**Anderson 定理**证明：对 $\mu_L$-几乎所有样本路径 $\omega\in\Omega$，内部路径 $W(\omega,\cdot)$ 皆在 $[0,1]$ 上 $S$-连续（即 $s\approx t\implies W(\omega,s)\approx W(\omega,t)$），且其标准部分 $B(\omega, t)\coloneqq\operatorname{st}(W(\omega, t))$ 恰好构成一个**标准布朗运动**（回调卷七第 3 章），甚至能将 It\^o 随机积分 $\int H\,\mathrm{d} B$ 还原为普通超有限黎曼–Stieltjes 和的标准部分。
+注意每一步的增量平方恰好确定地等于 $\bigl(\frac{\pm 1}{\sqrt{H}}\bigr)^2 = \frac{1}{H}$，累加至 $t$ 恰得二次变差 $[W]_t = t$。**Anderson 定理**证明：对 $\mu_L$-几乎所有样本路径 $\omega\in\Omega$，内部路径 $W(\omega,\cdot)$ 皆在 $[0,1]$ 上 $S$-连续（即 $s\approx t\implies W(\omega,s)\approx W(\omega,t)$），且其标准部分 $B(\omega, t)\coloneqq\operatorname{st}(W(\omega, t))$ 恰好构成一个**标准布朗运动**（回调卷七第 3 章），甚至能将 Itô 随机积分 $\int H\,\mathrm{d} B$ 还原为普通超有限黎曼–Stieltjes 和的标准部分。
 
 同一超积范式也在组合与代数中催生了**伪有限群**与**超有限图极限**（如 Tao 利用超积把有限算术组合的 Balog–Szemerédi–Gowers 与正则性引理转化为 Loeb 测度空间上的遍历结构定理）。
 
@@ -150,7 +150,7 @@ for p in (3, 5, 7, 11, 13):
 
 ## 本章习题
 
-1. **7.1** **[基础]**  设 $P$ 为全体素数集，$\mathcal{U}$ 为 $P$ 上非主超滤子。直接利用 Ł{}o\'s 定理严格证明超积 $K\coloneqq\prod_{p\in P}\overline{{\mathbb{F}}_p}/\mathcal{U}$ 是特征 $0$ 的代数闭域（即 $K\models\mathrm{ACF}_0$）。
+1. **7.1** **[基础]**  设 $P$ 为全体素数集，$\mathcal{U}$ 为 $P$ 上非主超滤子。直接利用 Ł{}oś 定理严格证明超积 $K\coloneqq\prod_{p\in P}\overline{{\mathbb{F}}_p}/\mathcal{U}$ 是特征 $0$ 的代数闭域（即 $K\models\mathrm{ACF}_0$）。
 2. **7.2** **[基础]**  (1) 证明标准自然数集 ${\mathbb{N}}$ 是 ${}^*{\mathbb{N}}$ 的**外集**（提示：若 ${\mathbb{N}}$ 为内集，则由迁移原理它有非空补集 ${}^*{\mathbb{N}}\setminus{\mathbb{N}}$ 含最小元 $\nu_0$，考察 $\nu_0 - 1$ 导出矛盾）；(2) 据此完整证明溢出原理（引理 7.2(1)）。
 3. **7.3** **[进阶]**  利用第 7.2 节的非标准刻画，完整证明：闭区间 $[a,b]\subset{\mathbb{R}}$ 上的任意连续函数 $f:[a,b]\to{\mathbb{R}}$ 必在 $[a,b]$ 上一致连续（不直接引用 $\varepsilon$-$\delta$ 覆盖论证）。
 4. **7.4** **[进阶]**  利用超实数 ${}^*{\mathbb{R}}$ 的近标准刻画与迁移原理，证明闭区间 $[a,b]$ 的 Heine–Borel 有限子覆盖定理：若开集族 $\{U_i\}_{i\in I}$ 覆盖 $[a,b]$，则必存在有限子集 $I_0\subseteq I$ 使 $\{U_i\}_{i\in I_0}$ 覆盖 $[a,b]$（提示：反设无有限子覆盖，对每个有限集 $F\subseteq I$ 取 $x_F\in[a,b]\setminus\bigcup_{i\in F} U_i$，利用紧致性/饱和性在 ${}^*[a,b]$ 中找出避开全部 ${}^*U_i$ 的点 $x^*$，取 $r=\operatorname{st}(x^*)$ 导出矛盾）。

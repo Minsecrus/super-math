@@ -5,9 +5,9 @@
 \begin{solution}[\ref{ex:ch16-1}]
   在 Lean~4 中，\texttt{decide} 要求可判定命题 \texttt{p} 具有 \texttt{Decidable p} 实例，并通过\textbf{内核自带的归约引擎}将布尔计算 \texttt{decide p} 逐 $\beta\delta\iota$-步化简为 \texttt{true}，最后构造证明项 \texttt{of\_decide\_eq\_true rfl}；整个过程不引入任何额外公理，仅依赖约数千行内核代码。
 
-  相比之下，\texttt{native\_decide} 会把表达式 \texttt{decide p} 编译为原生 C/LLVM 机器码并直接执行，若运行结果返回 \texttt{true}，便以公理形式（旧版为 \texttt{Lean.ofReduceBool}，本书所用版本为每次调用生成的专用公理）强行断言 \texttt{decide p = true}。由此产生的信任链大幅扩张：不仅包含 Lean 编译器前端、代码生成器、优化器、C 编译器与运行时内存系统，甚至若用户先前声明了不安全的 \texttt{@[implemented\_by]} 外部函数替换，便可直接在内核中证出 \texttt{False}（无需任何 \texttt{sorry}）。
+  相比之下，\texttt{native\_decide} 会把表达式 \texttt{decide p} 编译为原生 C/LLVM 机器码并直接执行，若运行结果返回 \texttt{true}，便以一条随调用生成的专用公理强行断言 \texttt{decide p = true}。由此产生的信任链大幅扩张：不仅包含 Lean 编译器前端、代码生成器、优化器、C 编译器与运行时内存系统，甚至若用户先前声明了不安全的 \texttt{@[implemented\_by]} 外部函数替换，便可直接在内核中证出 \texttt{False}（无需任何 \texttt{sorry}）。
 
-  典型示例：对 \texttt{theorem eq\_ok : (17 * 19 == 323) = true := by decide}，\texttt{\#print axioms eq\_ok} 输出空集（零公理）；若改用 \texttt{by native\_decide}，则输出中会多出一条名为 \texttt{eq\_ok.\_native.native\_decide.ax\_1\_1} 的公理（旧版显示为 \texttt{Lean.ofReduceBool}）。
+  典型示例：对 \texttt{theorem eq\_ok : (17 * 19 == 323) = true := by decide}，\texttt{\#print axioms eq\_ok} 输出空集；改用 \texttt{by native\_decide} 后，输出中多出公理 \texttt{eq\_ok.\_native.native\_decide.ax\_1\_1}。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-2}]
@@ -52,7 +52,7 @@
   \textbf{案例 (b)：退化代数实例与类型类失配}。AI 自动形式化“每个有限整环均为域”或“非平凡环中 $1\neq 0$”时，常见错误声明：
   \begin{itemize}[leftmargin=1.6em]
     \item 错误版：\texttt{theorem unit\_ne\_zero (R : Type) [CommRing R] : (1 : R) != 0}——漏掉了 \texttt{[Nontrivial R]}（零环中 $1=0$，要么不可证，要么 AI 在误加 \texttt{h : (1 : R) != 0} 后写成同义反复）；另一类错误是在证明目标前私自构造一个单元素群 \texttt{Unit} 的具体实例充当“任意有限群”。
-    \item \textbf{修正版}：显式约束非平凡性与类型类变量绑定：\texttt{theorem finite\_domain\_is\_field (R : Type u) [CommRing R] [IsDomain R] [Finite R] : IsField R}（结论须写成命题 \texttt{IsField R}，而 \texttt{Field R} 是数据，不能作 \texttt{theorem} 的结论；确保 \texttt{R} 是全称泛化参数且含 \texttt{[IsDomain R]}，该实例内置 \texttt{exists\_pair\_ne} 即 $0\neq 1$），并在审计时人工核验全部隐式参数未被局部实例覆盖。
+    \item \textbf{修正版}：显式约束非平凡性与类型类变量绑定：\texttt{theorem finite\_domain\_is\_field (R : Type u) [CommRing R] [IsDomain R] [Finite R] : IsField R}。\texttt{Field R} 是数据，不能作 \texttt{theorem} 的结论，故结论取命题 \texttt{IsField R}；\texttt{R} 是全称泛化参数，实例 \texttt{[IsDomain R]} 内置 \texttt{exists\_pair\_ne}，即 $0\neq 1$。审计时还须人工核验全部隐式参数未被局部实例覆盖。
   \end{itemize}
 \end{solution}
 

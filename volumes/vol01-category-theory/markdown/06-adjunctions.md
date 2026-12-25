@@ -192,7 +192,7 @@ $$
 >
 > 特别地，若满子范畴包含 $i : \mathcal{D} \hookrightarrow \mathcal{C}$ 有左伴随 $L : \mathcal{C} \to \mathcal{D}$（称为**反射子**（reflector）或**局部化**），则称 $\mathcal{D}$ 为 $\mathcal{C}$ 的**反射子范畴**（reflective subcategory）。此时 $\mathcal{D}$ 继承 $\mathcal{C}$ 中全部极限与余极限：包含 $i$ 创造一切极限，且 $\mathcal{D}$ 中图的余极限等于先在 $\mathcal{C}$ 中取余极限再施加反射子 $L$。
 
-阿贝尔群 $\mathbf{Ab} \hookrightarrow \mathbf{Grp}$（反射子为阿贝尔化）、紧 Hausdorff 空间 $\mathbf{CptHff} \hookrightarrow \mathbf{Top}$（反射子为 Stone–\v{C}ech 紧化 $\beta$）、层范畴 $\mathbf{Sh}(X) \hookrightarrow [\mathcal{O}(X)^{\mathrm{op}}, \mathbf{Set}]$（反射子为层化函子）以及小范畴 $\mathbf{Cat} \hookrightarrow [\Delta^{\mathrm{op}}, \mathbf{Set}]$（神经嵌入的左伴随为同伦范畴 $\operatorname{ho}$，由此立得 $\mathbf{Cat}$ 既完备又余完备）都是这一原理的重要例证。
+阿贝尔群 $\mathbf{Ab} \hookrightarrow \mathbf{Grp}$（反射子为阿贝尔化）、紧 Hausdorff 空间 $\mathbf{CptHff} \hookrightarrow \mathbf{Top}$（反射子为 Stone–Čech 紧化 $\beta$）、层范畴 $\mathbf{Sh}(X) \hookrightarrow [\mathcal{O}(X)^{\mathrm{op}}, \mathbf{Set}]$（反射子为层化函子）以及小范畴 $\mathbf{Cat} \hookrightarrow [\Delta^{\mathrm{op}}, \mathbf{Set}]$（神经嵌入的左伴随为同伦范畴 $\operatorname{ho}$，由此立得 $\mathbf{Cat}$ 既完备又余完备）都是这一原理的重要例证。
 
 ## 6.4 RAPL 定理与伴随函子存在定理
 
@@ -302,7 +302,7 @@ $$
 
 故每个 $c \downarrow G$ 皆有始对象，$G$ 必存在左伴随。 $\blacksquare$
 
-#### 例 6.12（SAFT 与 Stone–\v{C}ech 紧化）
+#### 例 6.12（SAFT 与 Stone–Čech 紧化）
 
 考察紧 Hausdorff 空间满包含 $U : \mathbf{cHaus} \hookrightarrow \mathbf{Top}$（$\mathbf{cHaus}$ 亦记作 $\mathbf{CptHff}$）：
 
@@ -310,7 +310,7 @@ $$
 - **良幂性**：$\mathbf{cHaus}$ 中的单态射为单射连续映射，因源紧靶 Hausdorff 故必为闭嵌入，从而任一对象 $X$ 的子对象与其闭子集族一一对应（构成小集合），故良幂。
 - **单对象余生成集**：由 Urysohn 引理，任意紧 Hausdorff 空间皆正规，连续函数 $X \to [0, 1]$ 分离任意两点，因此单元素集 $\{[0, 1]\}$ 构成余生成集。
 
-由定理 6.11，包含函子 $U$ 必有左伴随反射子 $\beta : \mathbf{Top} \to \mathbf{cHaus}$，即 **Stone–\v{C}ech 紧化**（详见卷三第 2 章）；而且 SAFT 证明中的极小子对象构造直接给出了显式模型：$\beta X$ 恰为求值映射 $X \to [0, 1]^{\mathbf{Top}(X, [0, 1])}$ 之像在积空间中的闭包。
+由定理 6.11，包含函子 $U$ 必有左伴随反射子 $\beta : \mathbf{Top} \to \mathbf{cHaus}$，即 **Stone–Čech 紧化**（详见卷三第 2 章）；而且 SAFT 证明中的极小子对象构造直接给出了显式模型：$\beta X$ 恰为求值映射 $X \to [0, 1]^{\mathbf{Top}(X, [0, 1])}$ 之像在积空间中的闭包。
 
 ## 6.5 代码：Haskell 的 Adjunction 类型类与单子伏笔
 

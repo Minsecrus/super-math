@@ -17,7 +17,7 @@
   = \sum_{j \in O}\bigl(w_{ajij} - w_{ajji}\bigr)
   = \sum_{j \in O}\langle aj \| ij \rangle,
 \]
-故总单激发矩阵元恰为 Fock 矩阵元 $\langle \Phi_i^a \vert H \vert \Phi \rangle = \langle \phi_a \vert F_\gamma \vert \phi_i \rangle$（Brillouin 定理）。
+故总单激发矩阵元恰为 Fock 矩阵元 $\langle \Phi_i^a \vert H \vert \Phi \rangle = \langle \phi_a \vert F_\gamma \vert \phi_i \rangle$。对 Hartree--Fock 自洽解它恒为零，此即 Brillouin 定理。
 
 \textbf{(3) 相差 $2$ 个轨道（$\ket{\Phi'} = a_a^* a_b^* a_j a_i\ket{\Phi}$，$i \neq j \in O,\ a \neq b \notin O$）。}单体算符至多改 $1$ 个轨道故 $\langle \Phi' \vert \hat{O}_1 \vert \Phi \rangle = 0$；对 $\hat{O}_2$ 须 $\{p, q\} = \{a, b\}$ 且 $\{r, s\} = \{i, j\}$，四种排列化简为 $\langle \Phi' \vert \hat{O}_2 \vert \Phi \rangle = \frac{1}{2}(2w_{abij} - 2w_{abji}) = \langle ab \| ij \rangle$。
 
@@ -49,7 +49,7 @@
   -\int\frac{Z}{\abs{x}}\rho(x)\,\dd x &= -Z^{1 + 1/3 + 2 - 1}\int\frac{\rho_1(y)}{\abs{y}}\,\dd y = Z^{7/3} V_{\mathrm{ne}}^{\mathrm{TF}}[\rho_1; 1], \\
   D(\rho, \rho) &= \frac{1}{2} Z^{4 + 1/3 - 2}\iint\frac{\rho_1(y)\rho_1(y')}{\abs{y-y'}}\,\dd y\,\dd y' = Z^{7/3} D(\rho_1, \rho_1).
 \end{align*}
-因此 $\mathcal{E}^{\mathrm{TF}}_Z[\rho] = Z^{7/3}\mathcal{E}^{\mathrm{TF}}_1[\rho_1]$，取下确界立得 $E^{\mathrm{TF}}(Z) = Z^{7/3}E^{\mathrm{TF}}(1) \eqqcolon -c_0 Z^{7/3}$ 与 $\rho^{\mathrm{TF}}_Z(x) = Z^2\rho^{\mathrm{TF}}_1(Z^{1/3}x)$，特征电子云半径按 $Z^{-1/3}$ 收缩。取试探密度 $\lambda^3\rho_0(\lambda x)$（$\rho_0(y) = \frac{1}{4\pi}e^{-\abs{y}}$），当 $\lambda \to 0^+$ 时线性吸引项压倒二次动能项，故 $E^{\mathrm{TF}}(1) < 0$ 即 $c_0 > 0$。
+因此 $\mathcal{E}^{\mathrm{TF}}_Z[\rho] = Z^{7/3}\mathcal{E}^{\mathrm{TF}}_1[\rho_1]$，取下确界立得 $E^{\mathrm{TF}}(Z) = Z^{7/3}E^{\mathrm{TF}}(1) \eqqcolon -c_0 Z^{7/3}$ 与 $\rho^{\mathrm{TF}}_Z(x) = Z^2\rho^{\mathrm{TF}}_1(Z^{1/3}x)$，特征电子云半径按 $Z^{-1/3}$ 收缩。取试探密度 $\lambda^3\rho_0(\lambda x)$（$\rho_0(y) = \frac{1}{8\pi}e^{-\abs{y}}$，$\int\rho_0 = 1$）。由牛顿球壳定理 $D(\rho_0,\rho_0) \le \frac{1}{2}\int\frac{\rho_0(y)}{\abs{y}}\,\dd y$，故能量中 $\lambda$ 的一次项系数为负，当 $\lambda \to 0^+$ 时它压倒二次动能项，故 $E^{\mathrm{TF}}(1) < 0$ 即 $c_0 > 0$。
 
 \textbf{(2) Thomas--Fermi 位力定理。}对唯一极小元 $\rho^{\mathrm{TF}}$ 施加保质量伸缩 $\rho_\lambda(x) \coloneqq \lambda^3\rho^{\mathrm{TF}}(\lambda x)$（$\lambda > 0$，$\int\rho_\lambda = Z$），变量代换 $y = \lambda x$ 给出
 \[
@@ -88,10 +88,10 @@
   \int_{\R^3}\Bigl(\frac{1}{2}\abs{\nabla\phi}^2 + \frac{\Delta u}{2u}\abs{\phi}^2\Bigr)\dd x
   = \frac{1}{2}\int_{\R^3} u^2\abs{\nabla\eta}^2\,\dd x \ge 0.
 \]
-结合 $V_{\mathrm{ee}} \ge 0$ 知 $H(v_u) \ge 0$ 故 $E(v_u) \ge 0$，代入 \eqref{eq:ch9-flieb} 得 $F_{\mathrm{L}}(\rho) \ge -\int_{\R^3}\frac{\Delta u}{2u}\rho\,\dd x$。取非负光滑磨光核 $\eta_\varepsilon$ 记 $\rho_\varepsilon \coloneqq \rho * \eta_\varepsilon$；由 $F_{\mathrm{L}}$ 的平移不变性与凸性（Jensen 不等式），有 $F_{\mathrm{L}}(\rho_\varepsilon) \le F_{\mathrm{L}}(\rho)$。选截断函数 $\chi_R \in C_c^\infty(B_{2R})$（在 $B_R$ 上为 $1$），令 $u_{\varepsilon,\delta,R} \coloneqq \sqrt{\chi_R^2\rho_\varepsilon + \delta^2}$ 代入对 $\rho_\varepsilon$ 的下界并分部积分，依次令 $\delta \downarrow 0$、$R \to \infty$ 得
+结合 $V_{\mathrm{ee}} \ge 0$ 知 $H(v_u) \ge 0$ 故 $E(v_u) \ge 0$，代入 \eqref{eq:ch9-flieb} 得 $F_{\mathrm{L}}(\rho) \ge -\int_{\R^3}\frac{\Delta u}{2u}\rho\,\dd x$。取非负光滑磨光核 $\eta_\varepsilon$ 记 $\rho_\varepsilon \coloneqq \rho * \eta_\varepsilon$；由 $F_{\mathrm{L}}$ 的平移不变性与凸性（Jensen 不等式），有 $F_{\mathrm{L}}(\rho_\varepsilon) \le F_{\mathrm{L}}(\rho)$。选截断函数 $\chi_R \in C_c^\infty(B_{2R})$（在 $B_R$ 上为 $1$），令 $u_{\varepsilon,\delta,R} \coloneqq \delta + \chi_R\bigl(\sqrt{\rho_\varepsilon + \delta^2} - \delta\bigr)$，代入对 $\rho_\varepsilon$ 的下界并分部积分。先令 $R \to \infty$，由控制收敛定理得 $\frac{1}{8}\int_{\R^3}\frac{\rho_\varepsilon + 2\delta^2}{(\rho_\varepsilon + \delta^2)^2}\abs{\nabla\rho_\varepsilon}^2\,\dd x$；再令 $\delta \downarrow 0$，由单调收敛定理得
 \[
   F_{\mathrm{L}}(\rho) \ge F_{\mathrm{L}}(\rho_\varepsilon)
-  \ge -\lim_{R\to\infty}\lim_{\delta\downarrow 0}\int_{\R^3}\frac{\Delta u_{\varepsilon,\delta,R}}{2 u_{\varepsilon,\delta,R}}\rho_\varepsilon\,\dd x
+  \ge -\lim_{\delta\downarrow 0}\lim_{R\to\infty}\int_{\R^3}\frac{\Delta u_{\varepsilon,\delta,R}}{2 u_{\varepsilon,\delta,R}}\rho_\varepsilon\,\dd x
   = \frac{1}{2}\int_{\R^3}\abs{\nabla\sqrt{\rho_\varepsilon}}^2\,\dd x.
 \]
 由此 $\{\nabla\sqrt{\rho_\varepsilon}\}$ 在 $L^2(\R^3)$ 中一致有界，配合 $\sqrt{\rho_\varepsilon} \to \sqrt{\rho}$ 于 $L^2(\R^3)$ 与范数弱下半连续性即证 $\sqrt{\rho} \in H^1(\R^3)$（即 $\rho \in \mathcal{I}_N$）且 $F_{\mathrm{L}}(\rho) \ge \frac{1}{2}\int_{\R^3}\abs{\nabla\sqrt{\rho}}^2\,\dd x$。

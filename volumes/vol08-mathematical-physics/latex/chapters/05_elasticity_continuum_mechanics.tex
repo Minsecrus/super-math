@@ -327,7 +327,7 @@
 \begin{proof}
   \textbf{(1)} 展开散度后，二阶导数项因对称性与反对称性缩并为零，余下即 $(\operatorname{cof} F)_{i\alpha}$；结合 Piola 恒等式（命题~\ref{prop:ch5-polar-nanson}(3)）即得 $\det F$ 的散度表示。
 
-  \textbf{(2)} 回调卷三第~20 章的 div--curl 补偿紧性引理：每个 $2\times 2$ 余因子子式均可表为无旋场与无散场的内积，如 $\partial_2\varphi_{m,2}\partial_3\varphi_{m,3} - \partial_3\varphi_{m,2}\partial_2\varphi_{m,3} = u_m \cdot w_m$，其中 $u_m \coloneqq (0, \partial_2\varphi_{m,2}, \partial_3\varphi_{m,2})$ 满足 $\curl_X u_m = 0$（平面梯度）、$w_m \coloneqq (0, \partial_3\varphi_{m,3}, -\partial_2\varphi_{m,3})$ 满足 $\divv_X w_m = 0$。当 $p > 2$ 时由 div--curl 引理即得 $u_m\cdot w_m \to u\cdot w$ 于 $\mathcal{D}'(\Omega)$（当 $p = 2$ 时，由 Rellich--Kondrachov 紧嵌入 $\varphi_m \to \varphi$ 强收敛于 $L^2$，结合 (1) 的散度分部积分同样得 $\operatorname{cof}\nabla\varphi_m \to \operatorname{cof}\nabla\varphi$ 于 $\mathcal{D}'(\Omega)$），由分布极限唯一性知 $H = \operatorname{cof}\nabla\varphi$。
+  \textbf{(2)} 回调卷三第~20 章的 div--curl 补偿紧性引理：每个 $2\times 2$ 余因子子式均可表为无旋场与无散场的内积，如 $\partial_2\varphi_{m,2}\partial_3\varphi_{m,3} - \partial_3\varphi_{m,2}\partial_2\varphi_{m,3} = u_m \cdot w_m$，其中 $u_m \coloneqq \nabla\varphi_{m,2}$ 满足 $\curl_X u_m = 0$、$w_m \coloneqq (0, \partial_3\varphi_{m,3}, -\partial_2\varphi_{m,3})$ 满足 $\divv_X w_m = 0$。当 $p > 2$ 时由 div--curl 引理即得 $u_m\cdot w_m \to u\cdot w$ 于 $\mathcal{D}'(\Omega)$（当 $p = 2$ 时，由 Rellich--Kondrachov 紧嵌入 $\varphi_m \to \varphi$ 强收敛于 $L^2$，结合 (1) 的散度分部积分同样得 $\operatorname{cof}\nabla\varphi_m \to \operatorname{cof}\nabla\varphi$ 于 $\mathcal{D}'(\Omega)$），由分布极限唯一性知 $H = \operatorname{cof}\nabla\varphi$。
 
   对行列式，取无旋场 $U_m \coloneqq \nabla\varphi_{m,1}$ 与无散场 $W_m \coloneqq (\operatorname{cof}\nabla\varphi_m)_{1\cdot}$（由 Piola 恒等式分布无散）。因 $p \ge 2$ 且 $q \ge \frac{3}{2}$ 蕴含共轭指标 $q' \le 3 < 6 = p^*$，故 Sobolev 紧嵌入给出 $\varphi_{m,1} \to \varphi_1$ 强收敛于 $L^{q'}(\Omega)$。对任意 $\eta \in C_c^\infty(\Omega)$ 分部积分：
   \[
@@ -359,7 +359,7 @@
   设两马氏体变体 $U_1, U_2 \in \Sym^+(3)$，客观双井势能 $W \ge 0$ 满足 $W(F) = 0 \iff F \in K \coloneqq \SO(3) U_1 \cup \SO(3) U_2$。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
     \item \textbf{Hadamard 秩一相容条件}：两块常梯度 $A \in \SO(3) U_1$ 与 $B \in \SO(3) U_2$ 的晶体沿法向 $n \in \mathbb{S}^2$ 的平坦孪晶面连续拼接，当且仅当存在 $a \in \R^3\setminus\{0\}$ 使 $B - A = a \otimes n$（即 $Q U_2 - U_1 = a \otimes n$，$Q \in \SO(3)$）。
-    \item \textbf{层片微结构与 Young 测度}：取宏观仿射边界 $F_\theta \coloneqq \theta A + (1-\theta) B \notin K$（$\theta \in (0, 1)$）。任意单相光滑形变皆有 $I(\varphi) > 0$，但锯齿层片序列 $\varphi_k(X) = F_\theta X + \frac{1}{k} s(k X\cdot n) a$（经边界截断）满足 $\varphi_k \rightharpoonup F_\theta X$ 且 $I(\varphi_k) \to 0$，故下确界 $0$ 在古典空间中不可达。振荡梯度分布由参数化概率测度——\term{Young 测度}（Young measure）$\nu_X = \theta\delta_A + (1-\theta)\delta_B$ 刻画：对一切连续函数 $\Psi$ 有 $\Psi(\nabla\varphi_k) \stackrel{*}{\rightharpoonup} \theta\Psi(A) + (1-\theta)\Psi(B)$，而宏观梯度正是其重心 $\bar{\nu}_X = F_\theta$。
+    \item \textbf{层片微结构与 Young 测度}：取宏观仿射边界 $F_\theta \coloneqq \theta A + (1-\theta) B \notin K$（$\theta \in (0, 1)$）。任意容许的 $C^1$ 形变皆有 $I(\varphi) > 0$，但锯齿层片序列 $\varphi_k(X) = F_\theta X + \frac{1}{k} s(k X\cdot n) a$（经边界截断）满足 $\varphi_k \rightharpoonup F_\theta X$ 且 $I(\varphi_k) \to 0$，故下确界 $0$ 在 $C^1$ 形变中不可达。振荡梯度分布由参数化概率测度——\term{Young 测度}（Young measure）$\nu_X = \theta\delta_A + (1-\theta)\delta_B$ 刻画：对一切连续函数 $\Psi$ 有 $\Psi(\nabla\varphi_k) \stackrel{*}{\rightharpoonup} \theta\Psi(A) + (1-\theta)\Psi(B)$，而宏观梯度正是其重心 $\bar{\nu}_X = F_\theta$。
   \end{enumerate}
 \end{example}
 

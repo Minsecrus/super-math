@@ -41,7 +41,7 @@ Hoeffding 指数速率 $0.1250$ 严格弱于精确 Sanov 速率 $0.1308$：将 $
 
 \textbf{逆向失效原因与补充条件}：反之，若仅知 $\{\mu_n \circ f^{-1}\}$ 在 $\mathcal{Y}$ 上满足速率函数为 $J$ 的 LDP，而 $f^{-1}$ 不连续（典型如 $\mathcal{X}, \mathcal{Y}$ 为同一底集但 $\mathcal{X}$ 配更强的拓扑、$f = \id$），则 $\mathcal{X}$ 中存在比 $\mathcal{Y}$ 更多的闭集与开集，$\mathcal{Y}$ 中的闭集上界与开集下界无法自动移植至 $\mathcal{X}$（例如 $\{\mu_n\}$ 在强拓扑 $\mathcal{X}$ 下可能丧失指数紧性）。
 
-补充条件为要求 $\{\mu_n\}$ 在 $\mathcal{X}$ 中\textbf{指数紧}，即\term{逆收缩原理}（inverse contraction principle）。此时对任意紧集 $K \subset \mathcal{X}$，限制映射 $f|_K : K \to f(K)$ 是紧 Hausdorff 空间上的连续双射，故为同胚；由此可直接借 $\mathcal{Y}$ 上的 LDP 导出 $\{\mu_n\}$ 在 $\mathcal{X}$ 上的弱 LDP（速率函数 $I(x) = J(f(x))$），再由命题~\ref{prop:ch7-weak-to-full}(2) 利用指数紧性升级为 $\mathcal{X}$ 上的全 LDP。
+补充条件为要求 $\{\mu_n\}$ 在 $\mathcal{X}$ 中\textbf{指数紧}，即\term{逆收缩原理}（inverse contraction principle）。记 $I(x) \coloneqq J(f(x))$：一方面，紧集 $K \subset \mathcal{X}$ 的像 $f(K)$ 亦为 $\mathcal{Y}$ 中紧集（从而闭），直接由 $\mathcal{Y}$ 的闭集上界得 $\mathcal{X}$ 上的紧集上界；另一方面，对任意开集 $G\subseteq\mathcal{X}$ 及满足 $I(x)<\infty$ 的 $x\in G$，取 $M > I(x)$ 与指数紧性紧集 $K_M \subset \mathcal{X}$（不妨令 $x\in K_M$），因限制映射 $f|_{K_M} : K_M \to f(K_M)$ 是紧 Hausdorff 空间上的连续双射从而为同胚，存在 $\mathcal{Y}$ 中开集 $U$ 使 $G\cap K_M = f^{-1}(U)\cap K_M$，借 $\mu_n(G) \ge \mu_n(f^{-1}(U)) - \mu_n(K_M^c)$ 并令 $M\to\infty$ 即得开集下界，最后由命题~\ref{prop:ch7-weak-to-full}(2) 升级为 $\mathcal{X}$ 上的全 LDP。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch7-3}]
@@ -66,7 +66,7 @@ Hoeffding 指数速率 $0.1250$ 严格弱于精确 Sanov 速率 $0.1308$：将 $
 \]
 (3) 任取 $\mathcal{D}_\Lambda^\circ$ 中点列 $(\lambda_1^{(k)}, \lambda_2^{(k)}) \to (\bar{\lambda}_1, \frac{1}{2}) \in \partial\mathcal{D}_\Lambda$，第二分量满足 $\partial_{\lambda_2}\Lambda \ge (1 - 2\lambda_2^{(k)})^{-1} \to +\infty$，故 $\|\nabla\Lambda\|_2 \to +\infty$（满足陡峭性）。据定理~\ref{thm:ch7-gartner-ellis}(3)，$\{Z_n\}$ 满足良速率函数为 $\Lambda^*(u, v)$ 的全 LDP。
 
-计算凸共轭 $\Lambda^*(u, v) = \sup_{\lambda_1 \in \R,\; \lambda_2 < 1/2}\bigl(\lambda_1 u + \lambda_2 v + \frac{1}{2}\ln(1 - 2\lambda_2) - \frac{\lambda_1^2}{2(1-2\lambda_2)}\bigr)$：先对 $\lambda_1$ 极小化二次项，驻点为 $\lambda_1^* = u(1 - 2\lambda_2)$，代入化为
+计算凸共轭 $\Lambda^*(u, v) = \sup_{\lambda_1 \in \R,\; \lambda_2 < 1/2}\bigl(\lambda_1 u + \lambda_2 v + \frac{1}{2}\ln(1 - 2\lambda_2) - \frac{\lambda_1^2}{2(1-2\lambda_2)}\bigr)$：先对 $\lambda_1$ 极大化二次项，驻点为 $\lambda_1^* = u(1 - 2\lambda_2)$，代入化为
 \[
   \Lambda^*(u, v)
   = \sup_{\lambda_2 < 1/2}\left(\frac{1}{2}u^2 + \lambda_2(v - u^2) + \frac{1}{2}\ln(1 - 2\lambda_2)\right).

@@ -68,11 +68,11 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-4}]
-\textbf{(1) 显式 $\GL_3(\F_3)^{\times 3}$ 变换。}注意到 $T_{\mathrm{cap}}$ 是群代数 $\F_3[\Z/3\Z] \cong \F_3[x]/(x^3 - 1)$ 的结构张量（先在第三腿施用下标反演 $c \mapsto -c \pmod 3$ 化为 $\sum_{a+b\equiv c} e_a\otimes e_b\otimes e_c$）。因特征为 $3$，有恒等式 $x^3 - 1 = (x-1)^3$，令 $t \coloneqq x - 1$ 并在前两腿取新基 $f_0 = e_0,\ f_1 = e_1 - e_0,\ f_2 = e_2 + e_1 + e_0$（即 $1, t, t^2$），其在原基下的过渡矩阵为可逆矩阵
+\textbf{(1) 显式 $\GL_3(\F_3)^{\times 3}$ 变换。}注意到 $T_{\mathrm{cap}}$ 是群代数 $\F_3[\Z/3\Z] \cong \F_3[x]/(x^3 - 1)$ 的结构张量（先在第三腿施用下标反演 $c \mapsto -c \pmod 3$ 化为 $\sum_{a+b\equiv c} e_a\otimes e_b\otimes e_c$）。因特征为 $3$，有恒等式 $x^3 - 1 = (x-1)^3$，令 $t \coloneqq x - 1$ 并在代数 $A \coloneqq \F_3[x]/(x^3-1)$ 中取新基 $f_0 = e_0,\ f_1 = e_1 - e_0,\ f_2 = e_2 + e_1 + e_0$（即 $1, t, t^2$），其在原基下的过渡矩阵为可逆矩阵
 \[
   P = \begin{pmatrix} 1 & -1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix} \in \GL_3(\F_3) \qquad (\det P = 1).
 \]
-因 $t^a \cdot t^b = t^{a+b}$ 在 $a+b \le 2$ 时成立而在 $a+b \ge 3$ 时为零，在新基（前两腿取对偶基 $(P^{-1})^\top$，第三腿取 $P$ 后再置换指标 $c \mapsto 2 - c$）下，$T_{\mathrm{cap}}$ 精确化为
+因 $t^a \cdot t^b = t^{a+b}$ 在 $a+b \le 2$ 时成立而在 $a+b \ge 3$ 时为零，在 $A^*\otimes A^*\otimes A$ 的对应新基下（前两腿取对偶基 $(P^{-1})^\top$，第三腿取基 $P$ 后再置换指标 $c \mapsto 2 - c$；等价于对标准坐标施用 $\GL_3(\F_3)^{\times 3}$ 变换 $(P^\top, P^\top, K P^{-1} J)$，其中 $J, K$ 分别实现 $c\mapsto -c\pmod 3$ 与 $c\mapsto 2-c$），$T_{\mathrm{cap}}$ 精确化为
 \[
   T_{\Phi_3} = \sum_{\substack{a,b,c \in \{0,1,2\} \\ a+b+c=2}} e_a \otimes e_b \otimes e_c.
 \]

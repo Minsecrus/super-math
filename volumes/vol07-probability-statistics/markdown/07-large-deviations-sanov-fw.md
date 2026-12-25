@@ -35,7 +35,7 @@
 >
 >   则称 $\{\mu_n\}$ 以速度 $a_n$ 是**指数紧的**（exponentially tight）。
 
-在 Polish 空间中，速率函数不仅由测度列唯一决定，而且指数紧性是连接弱 LDP 与全 LDP 的充要桥梁。
+在 Polish 空间中，速率函数不仅由测度列唯一决定，而且指数紧性是连接弱 LDP 与良速率函数全 LDP 的充要桥梁。
 
 > [!IMPORTANT] 命题 7.2（唯一性、下半连续正则化与弱 LDP 升级）
 > 设 $\mathcal{X}$ 为 Polish 空间，$\{\mu_n\}$ 为其上的概率测度列，速度为 $a_n \to +\infty$。
@@ -74,7 +74,7 @@ $$
 
 #### 例 7.3（指数紧性缺失导致弱 LDP 成立而全 LDP 失效）
 
-在 $\mathcal{X} = {\mathbb{R}}$ 上构造测度列 $\mu_n \coloneqq (1 - e^{-n})\delta_0 + e^{-n}\delta_n$，取速度 $a_n = n$。考察良速率函数 $I(0) = 0$、$I(x) = +\infty$（$x \neq 0$）。对任意开集 $G \subseteq {\mathbb{R}}$：若 $0 \in G$，则 $\mu_n(G) \ge 1 - e^{-n} \to 1$，故 $\liminf \frac{1}{n}\ln\mu_n(G) = 0 = -\inf_G I$；若 $0 \notin G$，则 $-\inf_G I = -\infty$，下界自动成立。对任意紧集 $K \subseteq {\mathbb{R}}$：若 $0 \in K$，上界右端为 $0$ 自动成立；若 $0 \notin K$，因 $K$ 有界，当 $n > \sup K$ 时 $\mu_n(K) = 0$，故 $\limsup \frac{1}{n}\ln\mu_n(K) = -\infty = -\inf_K I$。因此 $\{\mu_n\}$ 满足速率函数为 $I$ 的**弱 LDP**。但取闭集 $F = [1, +\infty)$，恒有 $\mu_n(F) = e^{-n}$，导致 $\lim \frac{1}{n}\ln\mu_n(F) = -1 > -\infty = -\inf_F I$，全 LDP 失效。根源恰在于指数紧性被破坏：对任意紧集 $K \subset {\mathbb{R}}$，充分大的 $n$ 落入 $K^c$，使 $\limsup \frac{1}{n}\ln\mu_n(K^c) = -1$ 无法随 $K$ 扩大趋于 $-\infty$。
+在 $\mathcal{X} = {\mathbb{R}}$ 上构造测度列 $\mu_n \coloneqq (1 - e^{-n})\delta_0 + e^{-n}\delta_n$，取速度 $a_n = n$。考察良速率函数 $I(0) = 0$、$I(x) = +\infty$（$x \neq 0$）。对任意开集 $G \subseteq {\mathbb{R}}$：若 $0 \in G$，则 $\mu_n(G) \ge 1 - e^{-n} \to 1$，故 $\liminf \frac{1}{n}\ln\mu_n(G) = 0 = -\inf_G I$；若 $0 \notin G$，则 $-\inf_G I = -\infty$，下界自动成立。对任意紧集 $K \subseteq {\mathbb{R}}$：若 $0 \in K$，上界右端为 $0$ 自动成立；若 $0 \notin K$，因 $K$ 有界，当 $n > \sup K$ 时 $\mu_n(K) = 0$，故 $\limsup \frac{1}{n}\ln\mu_n(K) = -\infty = -\inf_K I$。因此 $\{\mu_n\}$ 满足速率函数为 $I$ 的**弱 LDP**。但取闭集 $F = [1, +\infty)$，恒有 $\mu_n(F) = e^{-n}$，导致 $\lim \frac{1}{n}\ln\mu_n(F) = -1 > -\infty = -\inf_F I$，全 LDP 失效。根源恰在于指数紧性被破坏：对任意紧集 $K \subset {\mathbb{R}}$，充分大的 $n$ 落入 $K^c$，使 $\limsup \frac{1}{n}\ln\mu_n(K^c) \ge -1$ 无法随 $K$ 扩大趋于 $-\infty$。
 
 在大偏差理论中，绝大多数复杂空间上的 LDP 并非从零证明，而是通过连续映射推送、指数等价逼近与投射极限自基本模型导出。
 
@@ -101,7 +101,7 @@ $$
 >
 >   的 LDP。
 
-**证明.** **(1) 收缩原理**：先证 $J$ 为良速率函数。因 $I$ 良，对任意 $y \in \mathcal{Y}$ 且 $J(y) < \infty$，存在极小化列 $x_k \in f^{-1}(y)$ 使 $I(x_k) \le J(y) + 1$。由于 $\Psi_I(J(y)+1)$ 紧，沿子列 $x_{k_m}\to x_0$；由 $f$ 连续知 $f(x_0) = y$，由 $I$ 下半连续知 $I(x_0) \le J(y)$，故 (7.4) 中的下确界必可达。于是对任意 $\alpha \in [0,\infty)$ 有 $\Psi_J(\alpha) = f(\Psi_I(\alpha))$，紧集的连续像必紧（在 Hausdorff 空间中亦闭），故 $J$ 为良速率函数。
+**证明.** **(1) 收缩原理**：先证 $J$ 为良速率函数。因 $I$ 良且 $\mathcal{Y}$ Hausdorff，对任意 $y \in \mathcal{Y}$ 且 $J(y) < \infty$，集合列 $K_k \coloneqq \Psi_I(J(y)+1/k)\cap f^{-1}(\{y\})$ 构成紧集 $\Psi_I(J(y)+1)$ 中的非空递减闭子集列；由紧集有限交性质知 $\bigcap_{k=1}^\infty K_k \neq \emptyset$，任取 $x_0 \in \bigcap_{k=1}^\infty K_k$ 即满足 $f(x_0) = y$ 且 $I(x_0) \le J(y)$，故 (7.4) 中的下确界必可达。于是对任意 $\alpha \in [0,\infty)$ 有 $\Psi_J(\alpha) = f(\Psi_I(\alpha))$，紧集的连续像必紧（在 Hausdorff 空间中亦闭），故 $J$ 为良速率函数。
 
 对任意闭集 $F\subseteq\mathcal{Y}$，$f^{-1}(F)$ 为 $\mathcal{X}$ 中闭集，故
 
@@ -184,7 +184,7 @@ $$
 
 故截断尾部满足 $\limsup \frac{1}{a_n}\ln \int_{\{f>L\}} e^{a_n f}\,\mathrm{d}\mu_n \le C - (\gamma - 1)L$。另一方面对有界连续函数 $f_L$ 已证上界 $\le \sup(f_L - I) \le \sup(f - I)$。合并后令 $L \to +\infty$ 即证 (7.7)。
 
-**(2) Bryc 逆定理（证明要点）**：由 $I$ 为一族连续函数 $x \mapsto f(x) - \Lambda_f$ 的上确界知其下半连续，且 $f \equiv 0$ 给出 $I \ge 0$。对紧集 $K$，任取 $\alpha < \inf_K I$，对每点 $y \in K$ 取 $f_y \in C_b(\mathcal{X})$ 使 $f_y(y) - \Lambda_{f_y} > \alpha$，由连续性与有限覆盖构造 $g \coloneqq \max_{1\le j\le N} f_{y_j}$ 并结合 Markov 不等式 $\mu_n(K) \le \sum_j e^{-a_n(\alpha + \Lambda_{f_{y_j}})}\int e^{a_n f_{y_j}}\,\mathrm{d}\mu_n$ 导出紧集上界；对开集 $G \ni x$ 构造取值为 $0$（在 $x$ 处）与 $-M$（在 $G^c$ 上）的连续截断函数 $h_M \in C_b(\mathcal{X})$，令 $M\to\infty$ 结合指数紧性即得开集下界，最终由命题 7.2(2) 升为全 LDP。 $\blacksquare$
+**(2) Bryc 逆定理（证明要点）**：由 $I$ 为一族连续函数 $x \mapsto f(x) - \Lambda_f$ 的上确界知其下半连续，且 $f \equiv 0$ 给出 $I \ge 0$。对紧集 $K$，任取 $\alpha < \inf_K I$，对每点 $y \in K$ 取 $f_y \in C_b(\mathcal{X})$ 使 $f_y(y) - \Lambda_{f_y} > \alpha$，由连续性取开覆盖 $U_y \coloneqq \{z : f_y(z) - \Lambda_{f_y} > \alpha\}$ 的有限子覆盖 $\{U_{y_j}\}_{j=1}^N$，结合 Markov 不等式 $\mu_n(K) \le \sum_j e^{-a_n(\alpha + \Lambda_{f_{y_j}})}\int e^{a_n f_{y_j}}\,\mathrm{d}\mu_n$ 导出紧集上界；对开集 $G \ni x$ 构造满足 $h_M \le 0$、$h_M(x) = 0$ 且 $h_M|_{G^c} \equiv -M$ 的连续截断函数 $h_M \in C_b(\mathcal{X})$，令 $M\to\infty$ 即得开集下界，最终结合指数紧性由命题 7.2(2) 升为全 LDP。 $\blacksquare$
 
 ## 7.2 Gärtner–Ellis 定理与 Sanov 经验测度定理
 
@@ -285,7 +285,7 @@ $$
 
 取 $\liminf \frac{1}{a_n}\ln$ 后令 $\delta \downarrow 0$，并利用 $\Lambda(\eta) = \langle\eta, x\rangle - \Lambda^*(x)$，即得 $\liminf \frac{1}{a_n}\ln\mu_n(G) \ge -\Lambda^*(x)$。对 $x\in G\cap\mathcal{F}$ 取上确界即证 (2)。
 
-**(3) 本性光滑性闭合全 LDP**：只需证对任意开集 $G$ 有 $\inf_{G \cap \mathcal{F}} \Lambda^* \le \inf_G \Lambda^*$。设 $x \in G$ 满足 $\Lambda^*(x) < \infty$。由凸分析，若 $x$ 落于有效定义域 $\mathcal{D}_{\Lambda^*}$ 的相对内部，则次微分 $\partial\Lambda^*(x)$ 非空；任取 $\eta \in \partial\Lambda^*(x)$，则 $\Lambda(\eta) = \Lambda^{**}(\eta) = \langle\eta, x\rangle - \Lambda^*(x) < \infty$，即 $\eta \in \mathcal{D}_\Lambda$。若 $\eta \in \partial\mathcal{D}_\Lambda$，按本性光滑的陡峭性与凸函数单调性必有 $\partial\Lambda(\eta) = \emptyset$，与 $x \in \partial\Lambda(\eta)$ 矛盾。故必有 $\eta \in \mathcal{D}_\Lambda^\circ$，又 $\Lambda$ 在 $\eta$ 处可微说明次微分 $\partial\Lambda(\eta) = \{\nabla\Lambda(\eta)\} = \{x\}$ 唯一，即 $x$ 是以 $\eta \in \mathcal{D}_\Lambda^\circ$ 为暴露超平面的暴露点，从而 $\mathrm{ri}(\mathcal{D}_{\Lambda^*}) \subseteq \mathcal{F}$。因凸函数 $\Lambda^*$ 在 $\mathcal{D}_{\Lambda^*}$ 内沿线段连续，对任意 $x \in G \cap \mathcal{D}_{\Lambda^*}$ 可沿连接内点与 $x$ 的线段取 $x_k \in G \cap \mathrm{ri}(\mathcal{D}_{\Lambda^*}) \subseteq G \cap \mathcal{F}$ 使 $\Lambda^*(x_k) \to \Lambda^*(x)$，从而 $\inf_{G \cap \mathcal{F}} \Lambda^* = \inf_G \Lambda^*$。 $\blacksquare$
+**(3) 本性光滑性闭合全 LDP**：只需证对任意开集 $G$ 有 $\inf_{G \cap \mathcal{F}} \Lambda^* \le \inf_G \Lambda^*$。设 $x \in G$ 满足 $\Lambda^*(x) < \infty$。由凸分析，若 $x$ 落于有效定义域 $\mathcal{D}_{\Lambda^*}$ 的相对内部，则次微分 $\partial\Lambda^*(x)$ 非空；任取 $\eta \in \partial\Lambda^*(x)$，则 $\Lambda(\eta) = \Lambda^{**}(\eta) = \langle\eta, x\rangle - \Lambda^*(x) < \infty$，即 $\eta \in \mathcal{D}_\Lambda$。若 $\eta \in \partial\mathcal{D}_\Lambda$，按本性光滑的陡峭性与凸函数单调性必有 $\partial\Lambda(\eta) = \emptyset$，与 $x \in \partial\Lambda(\eta)$ 矛盾。故必有 $\eta \in \mathcal{D}_\Lambda^\circ$，又 $\Lambda$ 在 $\eta$ 处可微说明次微分 $\partial\Lambda(\eta) = \{\nabla\Lambda(\eta)\} = \{x\}$ 唯一，即 $x$ 是以 $\eta \in \mathcal{D}_\Lambda^\circ$ 为暴露超平面的暴露点，从而 $\mathrm{ri}(\mathcal{D}_{\Lambda^*}) \subseteq \mathcal{F}$。因凸函数 $\Lambda^*$ 在 $\mathcal{D}_{\Lambda^*}$ 内沿线段连续，对任意 $x \in G \cap \mathcal{D}_{\Lambda^*}$ 可沿连接相对内点与 $x$ 的线段取 $x_k \in G \cap \mathrm{ri}(\mathcal{D}_{\Lambda^*}) \subseteq G \cap \mathcal{F}$ 使 $\Lambda^*(x_k) \to \Lambda^*(x)$，从而 $\inf_{G \cap \mathcal{F}} \Lambda^* = \inf_G \Lambda^*$。 $\blacksquare$
 
 #### 例 7.8（非可微 $\Lambda(\lambda)$ 导致上下界分离与一阶相变）
 
@@ -532,10 +532,10 @@ $$
 
 从而 $\lim_{m\to\infty}\limsup_{\varepsilon\to 0}\varepsilon\ln{\mathbb{P}}(\|W^\varepsilon - W^{\varepsilon,(m)}\|_\infty > \delta) = -\infty$。对任意闭集 $F$ 与 $\delta > 0$，由 ${\mathbb{P}}(W^\varepsilon \in F) \le {\mathbb{P}}(W^{\varepsilon,(m)} \in F^\delta) + {\mathbb{P}}(\|W^\varepsilon - W^{\varepsilon,(m)}\|_\infty > \delta)$ 先令 $\varepsilon \to 0^+$ 再令 $m \to \infty$ 得 $\limsup_{\varepsilon\to 0}\varepsilon\ln{\mathbb{P}}(W^\varepsilon \in F) \le -\inf_{F^\delta} I_W$。最后利用 $I_W$ 的良速率性令 $\delta \downarrow 0$ 即证闭集上界。 $\blacksquare$
 
-将 Schilder 定理沿 It\^o 微分方程映射推送，即得小噪声随机微分方程的路径大偏差原理。
+将 Schilder 定理沿 Itô 微分方程映射推送，即得小噪声随机微分方程的路径大偏差原理。
 
 > [!IMPORTANT] 定理 7.15（Freidlin–Wentzell 小噪声扩散大偏差定理）
-> 考察 $d$ 维小噪声 It\^o 随机微分方程（初值确定为 $x_0 \in {\mathbb{R}}^d$）：
+> 考察 $d$ 维小噪声 Itô 随机微分方程（初值确定为 $x_0 \in {\mathbb{R}}^d$）：
 >
 > $$
 > \mathrm{d} X^\varepsilon_t = b(X^\varepsilon_t)\,\mathrm{d} t + \sqrt{\varepsilon}\,\sigma(X^\varepsilon_t)\,\mathrm{d} B_t,
@@ -577,7 +577,7 @@ $$
 
 恰与 (7.15) 重合。
 
-**一般乘性噪声情形（证明要点）**：当 $\sigma(x)$ 依赖状态时，It\^o 积分 $\int_0^t \sigma(X^\varepsilon_s)\,\mathrm{d} W^\varepsilon_s$ 关于驱动路径 $W^\varepsilon$ 在一致范数下不再连续，无法直接套用收缩原理。标准处理是引入步长为 $T/m$ 的 Euler–Maruyama 离散化 $X^{\varepsilon,(m)}$（在每个子区间 $[t_{k-1},t_k]$ 冻结系数为 $\sigma(X^{\varepsilon,(m)}_{t_{k-1}})$）：对固定 $m$，映射 $W^\varepsilon \mapsto X^{\varepsilon,(m)}$ 仅依赖有限个节点增量，在一致范数下连续，借收缩原理立得其 LDP；再利用鞅指数不等式证明 $\lim_{m\to\infty}\limsup_{\varepsilon\to 0}\varepsilon\ln{\mathbb{P}}(\|X^\varepsilon - X^{\varepsilon,(m)}\|_\infty > \delta) = -\infty$（指数良逼近），取 $m\to\infty$ 即得 (7.15)。 $\blacksquare$
+**一般乘性噪声情形（证明要点）**：当 $\sigma(x)$ 依赖状态时，Itô 积分 $\int_0^t \sigma(X^\varepsilon_s)\,\mathrm{d} W^\varepsilon_s$ 关于驱动路径 $W^\varepsilon$ 在一致范数下不再连续，无法直接套用收缩原理。标准处理是引入步长为 $T/m$ 的 Euler–Maruyama 离散化 $X^{\varepsilon,(m)}$（在每个子区间 $[t_{k-1},t_k]$ 冻结系数为 $\sigma(X^{\varepsilon,(m)}_{t_{k-1}})$）：对固定 $m$，映射 $W^\varepsilon \mapsto X^{\varepsilon,(m)}$ 仅依赖有限个节点增量，在一致范数下连续，借收缩原理立得其 LDP；再利用鞅指数不等式证明 $\lim_{m\to\infty}\limsup_{\varepsilon\to 0}\varepsilon\ln{\mathbb{P}}(\|X^\varepsilon - X^{\varepsilon,(m)}\|_\infty > \delta) = -\infty$（指数良逼近），取 $m\to\infty$ 即得 (7.15)。 $\blacksquare$
 
 Freidlin–Wentzell 作用量不仅决定有限时间窗口内的罕见轨迹概率，更通过自由时间变分导出刻画长时亚稳态逃逸的准势函数与 Eyring–Kramers 定律。
 
@@ -599,7 +599,7 @@ Freidlin–Wentzell 作用量不仅决定有限时间窗口内的罕见轨迹概
 >
 >   最优时间参数化满足 $|\dot{\varphi}(t)| = |b(\varphi(t))|$。
 > 2. **正交非梯度分解**：若漂移可分解为 $b(x) = -\nabla V(x) + \ell(x)$ 且处处正交 $\langle\nabla V(x), \ell(x)\rangle = 0$，则对吸引子 $x_0$ 及其吸引域内任意点 $y$ 成立 $Q(x_0, y) \ge 2\bigl(V(y) - V(x_0)\bigr)$；若存在沿反势加旋流 $\dot{\varphi} = \nabla V(\varphi) + \ell(\varphi)$ 从 $x_0$ 趋向 $y$ 的异宿轨，则取等 $Q(x_0, y) = 2\bigl(V(y) - V(x_0)\bigr)$。
-> 3. **Eyring–Kramers 逃逸时间定律**：设 $D \subset {\mathbb{R}}^d$ 为光滑有界开域，包含确定性流 $\dot{x} = b(x)$ 的唯一渐近稳定平衡点 $x_0 \in D$，且边界 $\partial D$ 上漂移严格指向内部（$\langle b(x), n(x)\rangle < 0$）。记首出时 $\tau^\varepsilon \coloneqq \inf\{t \ge 0 : X^\varepsilon_t \notin D\}$，记最小势垒 $\bar{Q} \coloneqq \inf_{y \in \partial D} Q(x_0, y)$。则：
+> 3. **Eyring–Kramers 逃逸时间定律**：设 $D \subset {\mathbb{R}}^d$ 为光滑有界开域，其闭包 $\overline{D}$ 落在确定性流 $\dot{x} = b(x)$ 的渐近稳定平衡点 $x_0 \in D$ 的吸引域内（从 $\overline{D}$ 任一点出发的确定性轨线均收敛至 $x_0$），且边界 $\partial D$ 上漂移严格指向内部（$\langle b(x), n(x)\rangle < 0$）。记首出时 $\tau^\varepsilon \coloneqq \inf\{t \ge 0 : X^\varepsilon_t \notin D\}$，记最小势垒 $\bar{Q} \coloneqq \inf_{y \in \partial D} Q(x_0, y)$。则：
 >
 > $$
 > \lim_{\varepsilon\to 0^+} \varepsilon \ln \mathbb{E}_{x_0}[\tau^\varepsilon] = \bar{Q},

@@ -176,7 +176,7 @@ $$
 > $$
 > \frac{1}{2}\|u(t)\|_{L^2}^2 + \nu\int_0^t \|\nabla u(s)\|_{L^2}^2\,\mathrm{d} s \le \frac{1}{2}\|u_0\|_{L^2}^2.
 > $$
-> 2. **LPS 正则性判准**：若某光滑解 $u$ 在最大存在区间 $[0, T^*)$（$T^* < \infty$）满足 $u \in L^p(0, T^*; L^q(\mathbb{R}^3))$，其中 $\frac{2}{p} + \frac{3}{q} = 1$ 且 $3 < q \le \infty$（端点 $L^\infty_t L^3_x$ 亦由 Escauriaza–Seregin–Šver\'ak 2003 攻克），则 $u$ 可光滑延拓越过 $T^*$（不发生爆破）。
+> 2. **LPS 正则性判准**：若某光滑解 $u$ 在最大存在区间 $[0, T^*)$（$T^* < \infty$）满足 $u \in L^p(0, T^*; L^q(\mathbb{R}^3))$，其中 $\frac{2}{p} + \frac{3}{q} = 1$ 且 $3 < q \le \infty$（端点 $L^\infty_t L^3_x$ 亦由 Escauriaza–Seregin–Šverák 2003 攻克），则 $u$ 可光滑延拓越过 $T^*$（不发生爆破）。
 
 **非端点 LPS 判准 $3 < q \le \infty$ 的完整能量估计推导.** 取 $H^1$ 能量（涡量/拟能 enstrophy）恒等式：将 (20.6) 与 $-\Delta u$ 作 $L^2$ 内积，压项因 $\operatorname{div}\Delta u = 0$ 消去，得
   

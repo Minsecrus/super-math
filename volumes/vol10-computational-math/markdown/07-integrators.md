@@ -5,7 +5,7 @@
 >
 > 1. **刚性多尺度与代数约束**：化学反应动力学与热扩散半离散常微分方程同时包含毫秒级衰减的快瞬态与小时级演化的慢流形。即便快瞬态早已肉眼不可见，显式 Runge–Kutta 法仍被迫采用极小步长，否则舍入误差会迅速放大至溢出；而在带有代数守恒约束的微分代数方程（DAE）中，不满足相容初值或指标过高的格式更会产生显著数值漂移。
 > 2. **哈密顿系统长期保真**：天体力学与分子动力学须模拟成千上万个周期。经典四阶 Runge–Kutta（RK4）虽单步极准，却因微弱人工耗散导致能量与角动量随时间单调漂移；而二阶辛 Störmer–Verlet 格式每步仅算一次力场，却能严格保持一个邻近的修正哈密顿量，在极长时间积分中保持能量无单调漂移。
-> 3. **随机微积分与布朗路径**：在 It\^o 随机微分方程中，布朗增量满足二次变差 $(\mathrm{d} W_t)^2=\mathrm{d} t$，改变了 Taylor 展开的阶数计数。最直观的 Euler–Maruyama 格式在逐路径强收敛意义下仅有 $1/2$ 阶，在分布期望弱收敛意义下达 $1$ 阶；唯有补上 Iterated It\^o 积分修正（Milstein 格式），方能将强收敛提至 $1$ 阶。
+> 3. **随机微积分与布朗路径**：在 Itô 随机微分方程中，布朗增量满足二次变差 $(\mathrm{d} W_t)^2=\mathrm{d} t$，改变了 Taylor 展开的阶数计数。最直观的 Euler–Maruyama 格式在逐路径强收敛意义下仅有 $1/2$ 阶，在分布期望弱收敛意义下达 $1$ 阶；唯有补上 Iterated Itô 积分修正（Milstein 格式），方能将强收敛提至 $1$ 阶。
 >
 > 本章系统建立刚性 A/L-稳定性与 DAE 指标、保辛几何积分与后向修正能量，以及数值 SDE 的强/弱收敛与均方稳定理论。
 
@@ -367,7 +367,7 @@ $$
 
 ## 7.3 数值随机微分方程：强/弱收敛与均方稳定性
 
-本节先针对标量状态与单一标准布朗运动驱动，考察自治 It\^o 随机微分方程（SDE，见卷七第 3 章），多维推广与 Lévy 面积障碍则留待本节末注 7.18 展开：
+本节先针对标量状态与单一标准布朗运动驱动，考察自治 Itô 随机微分方程（SDE，见卷七第 3 章），多维推广与 Lévy 面积障碍则留待本节末注 7.18 展开：
 
 $$
 \mathrm{d} X_t = a(X_t)\,\mathrm{d} t + b(X_t)\,\mathrm{d} W_t,
@@ -404,16 +404,16 @@ $$
 >
 >   称格式具有**弱收敛阶** $\gamma_w$。
 
-Milstein 修正项中的系数 $\frac{1}{2}((\Delta W_n)^2-h)$ 来源于 It\^o 二重随机积分。
+Milstein 修正项中的系数 $\frac{1}{2}((\Delta W_n)^2-h)$ 来源于 Itô 二重随机积分。
 
-> [!IMPORTANT] 引理 7.15（It\^o 二重随机积分恒等式）
+> [!IMPORTANT] 引理 7.15（Itô 二重随机积分恒等式）
 > 对标准布朗运动 $W_s$ 与任意区间 $[t, t+h]$，记 $\Delta W \coloneqq W_{t+h}-W_t$，则几乎必然成立
 >
 > $$
 > \int_t^{t+h} (W_s - W_t)\,\mathrm{d} W_s = \frac{1}{2}\bigl((\Delta W)^2 - h\bigr). \tag{7.12}
 > $$
 
-**证明.** 对过程 $Y_s \coloneqq W_s - W_t$（$\mathrm{d} Y_s = \mathrm{d} W_s,\ (\mathrm{d} Y_s)^2 = \mathrm{d} s$）与光滑函数 $f(y)=\frac{1}{2}y^2$ 应用 It\^o 公式（卷七第 3 章）：
+**证明.** 对过程 $Y_s \coloneqq W_s - W_t$（$\mathrm{d} Y_s = \mathrm{d} W_s,\ (\mathrm{d} Y_s)^2 = \mathrm{d} s$）与光滑函数 $f(y)=\frac{1}{2}y^2$ 应用 Itô 公式（卷七第 3 章）：
 
 $$
 \mathrm{d}\Bigl(\frac{1}{2}(W_s-W_t)^2\Bigr)
@@ -423,12 +423,12 @@ $$
 
 从 $s=t$ 积分至 $s=t+h$，左端为 $\frac{1}{2}(\Delta W)^2 - 0$，移项即得 (7.12)。 $\blacksquare$
 
-借助该引理，可直接由 It\^o–Taylor 展开读出 EM 与 Milstein 强/弱收敛阶的精确来源，并在几何布朗运动上给出无渐近含糊的闭式验证。
+借助该引理，可直接由 Itô–Taylor 展开读出 EM 与 Milstein 强/弱收敛阶的精确来源，并在几何布朗运动上给出无渐近含糊的闭式验证。
 
-> [!IMPORTANT] 定理 7.16（It\^o–Taylor 展开与 EM / Milstein 强弱收敛阶）
+> [!IMPORTANT] 定理 7.16（Itô–Taylor 展开与 EM / Milstein 强弱收敛阶）
 > 设一维单噪声 SDE (7.9) 的漂移与扩散系数 $a,b$ 光滑且满足全局 Lipschitz 与有界导数条件。
 >
-> 1. 在单步区间 $[t,t+h]$ 上，精确解满足 **It\^o–Taylor 展开**：
+> 1. 在单步区间 $[t,t+h]$ 上，精确解满足 **Itô–Taylor 展开**：
 >
 > $$
 > X_{t+h} = X_t + a(X_t)h + b(X_t)\Delta W
@@ -439,7 +439,7 @@ $$
 > 2. **Euler–Maruyama** 丢弃了条件均值为零、在非加性噪声 $bb'\not\equiv 0$ 下条件方差与无条件方差均为 $\Theta(h^2)$ 的修正项 $\frac{1}{2}bb'((\Delta W)^2-h)$，故一般仅具全局**强收敛阶 $1/2$**（$O(h^{1/2})$），而全局**弱收敛阶为 $1$**（$O(h)$）。
 > 3. **Milstein 格式**保留了该修正项，将局部均方误差压至 $O(h^3)$，从而将全局**强收敛阶提升至 $1$**（$O(h)$）；特别地，当扩散系数为加性常数（$b'(x)\equiv 0$）时，EM 与 Milstein 重合且自动达到强 $1$ 阶。
 
-**证明.** (1) 由积分形式 $X_{t+h}=X_t+\int_t^{t+h} a(X_s)\,\mathrm{d} s + \int_t^{t+h} b(X_s)\,\mathrm{d} W_s$，对被积函数 $b(X_s)$ 应用 It\^o 公式得
+**证明.** (1) 由积分形式 $X_{t+h}=X_t+\int_t^{t+h} a(X_s)\,\mathrm{d} s + \int_t^{t+h} b(X_s)\,\mathrm{d} W_s$，对被积函数 $b(X_s)$ 应用 Itô 公式得
 
 $$
 b(X_s) = b(X_t) + \int_t^s \mathcal{L}_0 b(X_u)\,\mathrm{d} u + \int_t^s b'(X_u)b(X_u)\,\mathrm{d} W_u,
@@ -455,7 +455,7 @@ $$
 \end{aligned}
 $$
 
-利用 It\^o 等距性，逐项核对 $R_{\mathrm{loc}}$ 中全部剩余多重积分（含 $\int\int\mathrm{d} s\,\mathrm{d} s$、$\int\int\mathrm{d} s\,\mathrm{d} W_s$、$\int\int\mathrm{d} W_s\,\mathrm{d} s$ 与三重 $\int\int\int\mathrm{d} W\mathrm{d} W\mathrm{d} W$）：带纯 $\mathrm{d} s$ 的二重积分为 $O(h^2)$，混合与三重 It\^o 积分期望均为零且二阶矩为 $O(h^3)$，由此证得 (7.13)。
+利用 Itô 等距性，逐项核对 $R_{\mathrm{loc}}$ 中全部剩余多重积分（含 $\int\int\mathrm{d} s\,\mathrm{d} s$、$\int\int\mathrm{d} s\,\mathrm{d} W_s$、$\int\int\mathrm{d} W_s\,\mathrm{d} s$ 与三重 $\int\int\int\mathrm{d} W\mathrm{d} W\mathrm{d} W$）：带纯 $\mathrm{d} s$ 的二重积分为 $O(h^2)$，混合与三重 Itô 积分期望均为零且二阶矩为 $O(h^3)$，由此证得 (7.13)。
 
 (2)–(3) 记单步局部截断误差为 $\xi_n$。由离散 Gronwall 不等式（结合全局 Lipschitz 条件）：若局部均值误差 $|\mathbb{E}[\xi_n\mid\mathcal{F}_{t_n}]|=O(h^{p_1})$ 且局部均方误差 $\mathbb{E}[\xi_n^2\mid\mathcal{F}_{t_n}]=O(h^{2p_2})$，则 $N=T/h$ 步鞅项按平方和累加贡献 $N\cdot O(h^{2p_2}) = O(h^{2p_2-1})$，漂移偏差按线性累加贡献 $(N\cdot O(h^{p_1}))^2 = O(h^{2p_1-2})$，从而全局均方根强误差为 $O(h^{\min(p_1-1,\, p_2-1/2)})$。对 EM，丢弃的 Milstein 项满足 $\mathbb{E}[(\Delta W)^2-h]=0$ 与 $\mathbb{E}[((\Delta W)^2-h)^2]=3h^2-2h^2+h^2=2h^2$，故 $p_1=2,\ p_2=1$，强阶为 $\min(1,\frac{1}{2})=\frac{1}{2}$；而在弱误差（Kolmogorov 后向 PDE 展开）中，所有局部条件一阶矩误差为 $O(h^2)$，叠加 $N=T/h$ 步即得弱 $1$ 阶 $O(h)$。对 Milstein，保留二重积分后 $p_1=2,\ p_2=\frac{3}{2}$，故强阶跃升至 $\min(1,1)=1$。
 
@@ -481,7 +481,7 @@ $$
 > 0 < h < \frac{-(2\lambda + \mu^2)}{\lambda^2}. \tag{7.14}
 > $$
 
-**证明.** (1) 对 $f(x)=x^2$ 应用 It\^o 公式得 $\mathrm{d}(X_t^2) = (2\lambda+\mu^2)X_t^2\,\mathrm{d} t + 2\mu X_t^2\,\mathrm{d} W_t$。取期望消去鞅项得 $\frac{\mathrm{d}}{\mathrm{d} t}\mathbb{E}[X_t^2] = (2\lambda+\mu^2)\mathbb{E}[X_t^2]$，解出 $\mathbb{E}[X_t^2]=e^{(2\lambda+\mu^2)t}$。
+**证明.** (1) 对 $f(x)=x^2$ 应用 Itô 公式得 $\mathrm{d}(X_t^2) = (2\lambda+\mu^2)X_t^2\,\mathrm{d} t + 2\mu X_t^2\,\mathrm{d} W_t$。取期望消去鞅项得 $\frac{\mathrm{d}}{\mathrm{d} t}\mathbb{E}[X_t^2] = (2\lambda+\mu^2)\mathbb{E}[X_t^2]$，解出 $\mathbb{E}[X_t^2]=e^{(2\lambda+\mu^2)t}$。
 
 (2) 离散单步为 $\widehat{X}_{n+1} = (1+\lambda h + \mu\Delta W_n)\widehat{X}_n$。因 $\Delta W_n$ 独立于 $\widehat{X}_n$ 且 $\mathbb{E}[\Delta W_n]=0,\ \mathbb{E}[(\Delta W_n)^2]=h$，平方取期望得
 
@@ -496,7 +496,7 @@ $$
 可见乘性噪声 $\mu^2$ 直接压缩了原本属于确定性漂移的稳定步长上限 $2/|\lambda|$。
 
 > **注 7.18（多维 Stratonovich SDE 与 Lévy 面积障碍）**：
-考虑由 $m$ 维独立布朗运动 $W=(W^{(1)},\dots,W^{(m)})^T$ 驱动的 $d$ 维 It\^o SDE：$\mathrm{d} X_t = a(X_t)\,\mathrm{d} t + \sum_{r=1}^m b_r(X_t)\,\mathrm{d} W_t^{(r)}$。取中点 Riemann 和得到的 **Stratonovich 随机微分方程**写作 $\mathrm{d} X_t = \tilde{a}(X_t)\,\mathrm{d} t + \sum_{r=1}^m b_r(X_t)\circ\mathrm{d} W_t^{(r)}$，其与 It\^o 形式的等价漂移修正为 $\tilde{a}_i = a_i - \frac{1}{2}\sum_{r=1}^m\sum_{k=1}^d b_{k,r}\frac{\partial b_{i,r}}{\partial x_k}$。Stratonovich 微积分服从经典链式法则，因而在李群、球面与随机哈密顿系统等流形约束保结构积分（如随机中点法）中处于核心地位。
+考虑由 $m$ 维独立布朗运动 $W=(W^{(1)},\dots,W^{(m)})^T$ 驱动的 $d$ 维 Itô SDE：$\mathrm{d} X_t = a(X_t)\,\mathrm{d} t + \sum_{r=1}^m b_r(X_t)\,\mathrm{d} W_t^{(r)}$。取中点 Riemann 和得到的 **Stratonovich 随机微分方程**写作 $\mathrm{d} X_t = \tilde{a}(X_t)\,\mathrm{d} t + \sum_{r=1}^m b_r(X_t)\circ\mathrm{d} W_t^{(r)}$，其与 Itô 形式的等价漂移修正为 $\tilde{a}_i = a_i - \frac{1}{2}\sum_{r=1}^m\sum_{k=1}^d b_{k,r}\frac{\partial b_{i,r}}{\partial x_k}$。Stratonovich 微积分服从经典链式法则，因而在李群、球面与随机哈密顿系统等流形约束保结构积分（如随机中点法）中处于核心地位。
 
 然而在多维强 $1$ 阶 Milstein 展开中，会出现非对角二重随机积分 $I_{r,s} \coloneqq \int_t^{t+h}(W_u^{(r)}-W_t^{(r)})\,\mathrm{d} W_u^{(s)}$（$r\neq s$），其可分解为对称部分与反对称的 **Lévy 面积**（Lévy area）$A_{r,s} \coloneqq \frac{1}{2}(I_{r,s}-I_{s,r})$：
 
@@ -664,7 +664,7 @@ Slopes: EMs=0.50 Mils=0.99 EMw=0.92
 > [!NOTE] 多维视角与跨卷贯通：结构保持、随机采样与最优控制
 > 时间离散格式的选择反映出动力系统的几何与概率结构，并直接支撑本卷后续的核心算法：
 >
-> 1. **微分几何与随机分析接口**：保辛条件 (7.6) 正是卷五第 8 章辛流形上拉回保 $2$-形式 $\Phi_h^*\omega = \omega$ 的坐标表达；而引理 7.15 的 It\^o 二重积分直接脱胎于卷七第 3 章布朗运动二次变差理论。
+> 1. **微分几何与随机分析接口**：保辛条件 (7.6) 正是卷五第 8 章辛流形上拉回保 $2$-形式 $\Phi_h^*\omega = \omega$ 的坐标表达；而引理 7.15 的 Itô 二重积分直接脱胎于卷七第 3 章布朗运动二次变差理论。
 > 2. **与偏微分方程接口**：第 8 章在将抛物型热扩散或对流扩散 PDE 半离散为高维刚性常微分方程组（线方法）时，A/L-稳定性直接决定隐式时间推进（如 Crank–Nicolson vs BDF/Radau）是否抑制高频空间振荡。
 > 3. **与 MCMC 采样及扩散生成模型接口**：第 15 章的哈密顿蒙特卡洛（HMC）核心推进步骤正是定理 7.11 的蛙跳 Verlet 辛积分器（利用保体积与时间可逆性保证 Metropolis 接受率无 Jacobian 畸变且长期高接受率）；而无调整 Langevin 采样（LMC）与第 16 章得分扩散生成模型，本质上就是对 Langevin/逆时 SDE 执行 Euler–Maruyama 及其高阶指数/预测-校正离散。
 

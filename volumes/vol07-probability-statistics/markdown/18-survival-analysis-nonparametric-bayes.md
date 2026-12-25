@@ -4,7 +4,7 @@
 > 现代统计推断在离开“完整独立样本 + 有限维欧氏参数”的舒适区后，沿着两条代表性的无限维路径向前延展。第一条路径面对随访截断与中途失访带来的**右删失观测**：个体失效时间未能完整观测，传统的经验分布与似然展开不再直接适用；然而一旦把样本事件流改写为连续时间计数过程，借助第 2 章的 Doob–Meyer 分解，事件跳跃减去累积风险补偿子恰好构成零均值鞅，于是 Nelson–Aalen 累加风险估计、Kaplan–Meier 乘积限估计、Greenwood 方差、Log-rank 检验与 Cox 半参数偏似然均化为统一的鞅积分与 Rebolledo 中心极限定理推论。第二条路径将先验分布直接安置于无限维概率测度空间或函数空间之上：Dirichlet 过程通过有限维 Dirichlet 边际相容性、断棍构造与中餐馆聚簇机制，使后验更新保持封闭共轭，却又因几乎必然离散性而无法直接作为连续密度的先验；进一步，无限维先验在 Doob 意义下虽具先验几乎必然一致性，仍可能在特定真分布处彻底失效，必须借助 Schwartz 的 KL 支撑与指数检验机制、Ghosal–Ghosh–van der Vaart（GGV）度量熵收缩率定理以及高斯过程 RKHS 集中函数（衔接卷十第 6 章）建立严格的频率派大样本担保。本章将这两套工具并置展开：
 >
 > 1. **计数过程鞅与右删失生存分析**：建立独立右删失下的补偿子与鞅残差分解，经 Duhamel 恒等式、Rebolledo 鞅 CLT 与 Andersen–Gill 理论完整推导 KM、Greenwood、Log-rank 与 Cox 偏似然推断；
-> 2. **Dirichlet 过程与完全随机测度**：建立 Ferguson 公理、Gamma 完全随机测度归一化、后验共轭性、Sethuraman 断棍构造、P\'olya 坛/中餐馆过程、DP 混合模型与 Pitman–Yor 幂律推广；
+> 2. **Dirichlet 过程与完全随机测度**：建立 Ferguson 公理、Gamma 完全随机测度归一化、后验共轭性、Sethuraman 断棍构造、Pólya 坛/中餐馆过程、DP 混合模型与 Pitman–Yor 幂律推广；
 > 3. **非参数贝叶斯后验一致性与收缩率**：证明 Doob 定理与 Schwartz 定理，剖析 Freedman 不一致反例，建立 Le Cam Hellinger 检验引理、GGV 收缩率定理、高斯过程 RKHS 集中函数及无限维 Bernstein–von Mises 失效边界。
 
 ## 18.1 计数过程鞅与右删失生存分析
@@ -281,13 +281,13 @@ $$
 
 其中 $R_n(\beta)$ 为零均值鞅，其可预测二次变差为 $O_{\mathbb{P}}(n^{-1})$，由 Lenglart 不等式知对每个固定 $\beta\in\mathcal{B}$ 有 $R_n(\beta) \xrightarrow{{\mathbb{P}}} 0$。于是 $X_n(\beta) \xrightarrow{{\mathbb{P}}} A(\beta)$（将 $S^{(r)}$ 换为 $s^{(r)}$）。直接求导得 $\nabla A(\beta_0) = 0$ 且 $-\nabla^2 A(\beta_0) = \Sigma(\beta_0) \succ 0$，故 $\beta_0$ 是凹函数 $A(\beta)$ 的唯一严格极大值点。由凹函数逐点依概率收敛蕴含在紧集上一致收敛的经典凸分析引理，极大值点必满足 $\widehat\beta_n \xrightarrow{{\mathbb{P}}} \beta_0$。
 
-**渐近正态性**：对得分方程 $0 = U(\widehat\beta_n, \tau)$ 在 $\beta_0$ 处一阶 Taylor 展开，存在介于 $\beta_0$ 与 $\widehat\beta_n$ 间的 $\beta^*$ 使
+**渐近正态性**：对得分方程 $0 = U(\widehat\beta_n, \tau)$ 沿线段 $\beta_u \coloneqq \beta_0 + u(\widehat\beta_n - \beta_0)$（$u\in[0,1]$）应用积分中值公式，记 $\widetilde{\mathcal{I}}_n(\tau) \coloneqq \int_0^1 \mathcal{I}_n(\beta_u, \tau)\,\mathrm{d} u$，则精确有
 
 $$
-\frac{1}{\sqrt{n}} U(\beta_0, \tau) = \left(\frac{1}{n}\mathcal{I}_n(\beta^*, \tau)\right) \sqrt{n}(\widehat\beta_n - \beta_0).
+\frac{1}{\sqrt{n}} U(\beta_0, \tau) = \left(\frac{1}{n}\widetilde{\mathcal{I}}_n(\tau)\right) \sqrt{n}(\widehat\beta_n - \beta_0).
 $$
 
-由 (18.9) 知 $\langle n^{-1/2} U(\beta_0)\rangle(\tau) \xrightarrow{{\mathbb{P}}} \Sigma(\beta_0)$，且一致收敛条件蕴含跳跃 Lindeberg 条件成立；由 Rebolledo 定理得 $n^{-1/2} U(\beta_0, \tau) \xrightarrow{d} \mathcal{N}(0, \Sigma(\beta_0))$。另一方面，由 $\beta^* \xrightarrow{{\mathbb{P}}} \beta_0$、一致收敛性与 $\frac{1}{n}\mathrm{d} N(s)$ 的补偿子极限 $s^{(0)}(\beta_0, s)h_0(s)\,\mathrm{d} s$，得 $\frac{1}{n}\mathcal{I}_n(\beta^*, \tau) \xrightarrow{{\mathbb{P}}} \Sigma(\beta_0)$，取逆应用 Slutsky 定理即证 (18.10)。基准累加风险随之可由 **Breslow 估计** $\widehat{H}_0(t) \coloneqq \int_0^t \frac{\mathrm{d} N(s)}{n S^{(0)}(\widehat\beta_n, s)}$ 一致估计。 $\blacksquare$
+由 (18.9) 知 $\langle n^{-1/2} U(\beta_0)\rangle(\tau) \xrightarrow{{\mathbb{P}}} \Sigma(\beta_0)$，且一致收敛条件蕴含跳跃 Lindeberg 条件成立；由 Rebolledo 定理得 $n^{-1/2} U(\beta_0, \tau) \xrightarrow{d} \mathcal{N}(0, \Sigma(\beta_0))$。另一方面，由 $\widehat\beta_n \xrightarrow{{\mathbb{P}}} \beta_0$、一致收敛性与 $\frac{1}{n}\mathrm{d} N(s)$ 的补偿子极限 $s^{(0)}(\beta_0, s)h_0(s)\,\mathrm{d} s$，得 $\frac{1}{n}\widetilde{\mathcal{I}}_n(\tau) \xrightarrow{{\mathbb{P}}} \Sigma(\beta_0)$，取逆应用 Slutsky 定理即证 (18.10)。基准累加风险随之可由 **Breslow 估计** $\widehat{H}_0(t) \coloneqq \int_0^t \frac{\mathrm{d} N(s)}{n S^{(0)}(\widehat\beta_n, s)}$ 一致估计。 $\blacksquare$
 
 #### 例 18.6（删失误删偏倚与未观测脆弱性诱导的风险比交叉）
 
@@ -390,8 +390,8 @@ $$
 
 将共轭更新 (18.13) 中的潜在随机测度 $P$ 积分消去，便得到观测序列的边际预测律与聚簇划分过程；再将其与光滑核卷积，即可化解几乎必然离散性障碍，构建连续密度估计的核心模型。
 
-> [!IMPORTANT] 命题 18.10（Blackwell–MacQueen P\'olya 坛、CRP、DPMM 与 Pitman–Yor 推广）
-> 1. **P\'olya 坛预测律与中餐馆过程（CRP）**：设 $P\sim\mathrm{DP}(\alpha, G_0)$ 且 $X_1,\dots,X_n \mid P \stackrel{\mathrm{i.i.d.}}{\sim} P$。消去 $P$ 后的序贯预测分布满足 $X_1 \sim G_0$ 且
+> [!IMPORTANT] 命题 18.10（Blackwell–MacQueen Pólya 坛、CRP、DPMM 与 Pitman–Yor 推广）
+> 1. **Pólya 坛预测律与中餐馆过程（CRP）**：设 $P\sim\mathrm{DP}(\alpha, G_0)$ 且 $X_1,\dots,X_n \mid P \stackrel{\mathrm{i.i.d.}}{\sim} P$。消去 $P$ 后的序贯预测分布满足 $X_1 \sim G_0$ 且
 >
 > $$
 > X_{n+1} \mid X_1,\dots,X_n \sim \frac{\alpha}{\alpha + n} G_0 + \frac{1}{\alpha + n}\sum_{i=1}^n \delta_{X_i}. \tag{18.15}
@@ -467,7 +467,7 @@ $$
 定理 18.12 的核心局限在于“$\Pi$-零测集”在无限维空间中可以拓扑稠密甚至占据全部合理真分布：
 
 1. **Dirichlet 过程的强拓扑不一致**：设真分布 $P_0 = \mathrm{Unif}[0,1]$ 为连续分布，取先验 $\Pi = \mathrm{DP}(\alpha, \mathrm{Unif}[0,1])$。由定理 18.8 与大数律，后验在弱拓扑下一致（见习题 18.3）；但由定理 18.9，先验与任意有限样本后验均以概率 $1$ 赋予纯离散测度，而任意离散测度 $P$ 与连续 $P_0$ 均相互奇异，故 $\mathrm{TV}(P, P_0) = 1$ 且 $d_H(P, P_0) = 1$。于是 $\Pi_n(\{P : \mathrm{TV}(P, P_0) = 1\}\mid X_{1:n}) \equiv 1$，强一致性彻底失效——全部连续分布集合恰好落入 $\mathrm{DP}$ 的先验零测集之中。
-2. **Freedman 弱不一致与对称位置混合反例**：在离散空间 ${\mathbb{N}}$ 的概率测度空间 $\mathcal{P}({\mathbb{N}})$（赋以弱/$\ell^1$ 拓扑）上，即使先验 $\Pi$ 具有**全拓扑支集**（对每个非空开集均赋正概率），仍可构造在几何分布 $p_0(k)=2^{-k}$ 处后验不收敛且在多个分布邻域间无限震荡的先验；从 Baire 纲视角看，对典型（残集意义下）的先验，后验一致的真分布集合仅为第一纲贫集。同样，在半参数对称位置模型 $X_i = \theta + \varepsilon_i$（$\varepsilon_i\sim F$ 关于 $0$ 对称）中，若对 $F$ 赋予对称化 Dirichlet 过程先验且基测度为 Cauchy 分布，而真实噪声为双点分布 $F_0 = \frac{1}{2}\delta_{-1} + \frac{1}{2}\delta_{+1}$、真位置 $\theta_0 = 0$，则位置参数的边际后验非但未收敛于 $0$，反而集中于错误点 $\pm 1$ 附近。
+2. **Freedman 弱不一致与对称位置混合反例**：在离散空间 ${\mathbb{N}}$ 的概率测度空间 $\mathcal{P}({\mathbb{N}})$（赋以弱/$\ell^1$ 拓扑）上，即使先验 $\Pi$ 具有**全拓扑支集**（对每个非空开集均赋正概率），仍可构造在几何分布 $p_0(k)=2^{-k}$ 处后验不收敛且在多个分布邻域间无限震荡的先验；从 Baire 纲视角看，对典型（残集意义下）的先验，后验一致的真分布集合仅为第一纲贫集。同样，在半参数对称位置模型 $X_i = \theta + \varepsilon_i$（$\varepsilon_i\sim F$ 关于 $0$ 对称）中，若对 $F$ 赋予基测度为标准 Cauchy 分布的对称化 Dirichlet 过程先验，而真实噪声为紧集聚于 $\pm\sqrt{2}$ 附近的对称连续分布（如小方差双峰混合 $\frac{1}{2}\mathcal{N}(-\sqrt{2},\sigma^2)+\frac{1}{2}\mathcal{N}(\sqrt{2},\sigma^2)$）、真位置 $\theta_0 = 0$，则位置参数的边际后验非但未收敛于 $0$，反而集中于错误点 $\pm 1$ 附近。
 
 要对*预先指定的固定真密度* $p_0$ 确立严格一致性，不能仅依赖拓扑支集，而必须借助 Kullback–Leibler（KL）邻域的正先验质量控制 Bayes 分母下界，并辅以一致指数检验压制备择集上的分子。
 
@@ -486,7 +486,7 @@ $$
 >     \sup_{p \in U^c} \mathbb{E}_{P^n}[1 - \phi_n] \le C e^{-c n}.
 > $$
 >
-> 则后验强一致：$\Pi_n(U^c \mid X_{1:n}) \to 0$（$P_0^\infty$-a.s.）。
+> 则后验在邻域 $U$ 上几乎必然一致：$\Pi_n(U^c \mid X_{1:n}) \to 0$（$P_0^\infty$-a.s.）。
 
 **证明.** 记 (18.17) 的分母为 $D_n \coloneqq \int_{\mathcal{P}} \prod_{i=1}^n \frac{p(X_i)}{p_0(X_i)}\,\mathrm{d}\Pi(p)$，分子为 $N_n \coloneqq \int_{U^c} \prod_{i=1}^n \frac{p(X_i)}{p_0(X_i)}\,\mathrm{d}\Pi(p)$。
 
@@ -525,7 +525,7 @@ $$
 \Pi_n(U^c \mid X_{1:n}) \le e^{-c n / 2} + \frac{e^{-c n / 2}}{e^{-c n / 4}} = e^{-c n / 2} + e^{-c n / 4} \xrightarrow{n\to\infty} 0,
 $$
 
-即证后验 $P_0^\infty$-a.s. 强一致。 $\blacksquare$
+即证后验在 $U$ 上 $P_0^\infty$-a.s. 一致。 $\blacksquare$
 
 将 Schwartz 定理的邻域半径从固定常数收缩为样本量依赖序列 $\varepsilon_n \to 0$，便得到非参数贝叶斯收缩率理论。定义**Hellinger 距离**（Hellinger distance）与**Hellinger 亲和度**（Hellinger affinity）：
 
@@ -631,7 +631,7 @@ $$
 > 第 5 章指出，在有限维正则模型中后验以总变差距离逼近以 MLE 为中心的高斯分布，贝叶斯可信集同时构成渐近有效频率置信集。然而在无限维 Hilbert 空间（如高斯序列模型 $Y_k = \theta_k + n^{-1/2}Z_k,\, k\ge 1$）中，这一渐近等价性会根本失效：
 >
 > 1. **无紧极限障碍**：标准高斯白噪声 $(Z_k)_{k\ge 1}$ 几乎必然不落入 $\ell^2$，故在 $L^2$ 范数下既无紧的 MLE 极限分布，也不存在强 $L^2$-BvM 定理。
-> 2. **可信集频率覆盖率归零**：设独立高斯先验 $\theta_k \sim \mathcal{N}(0, \tau_k^2)$（$\tau_k = k^{-1/2-\alpha}$），真值 $\theta_0$ 属于 Sobolev 椭球 $\sum_k k^{2\beta}\theta_{0,k}^2 \le R^2$。后验均值为压缩估计 $\widehat\theta_k = \frac{n\tau_k^2}{1+n\tau_k^2}Y_k$，产生高频收缩偏倚 $b_k = -\frac{\theta_{0,k}}{1+n\tau_k^2}$。平方偏倚阶为 $O(n^{-2\beta/(2\alpha+1)})$，而后验半径平方阶为 $\sum_k \frac{\tau_k^2}{1+n\tau_k^2} \asymp n^{-2\alpha/(2\alpha+1)}$。一旦先验过光滑（$\alpha > \beta$），收缩偏倚严格主导后验扩散，名义 $95\%$ 贝叶斯 $L^2$-可信球的真实频率覆盖概率趋于 $0$；即便在匹配情形 $\alpha = \beta$，若真值处于边界正则性，偏倚与后验标准差同阶，仍可导致严重欠覆盖。仅当转向弱范数（如负指数 Besov 对偶空间）或光滑线性泛函 $\langle\psi,\theta\rangle$ 的半参数推断，或采用轻微欠光滑（$\alpha < \beta$）与经验贝叶斯通胀半径时，方能恢复频率派覆盖保证。
+> 2. **可信集频率覆盖率归零**：设独立高斯先验 $\theta_k \sim \mathcal{N}(0, \tau_k^2)$（$\tau_k = k^{-1/2-\alpha}$），真值 $\theta_0$ 属于 Sobolev 椭球 $\sum_k k^{2\beta}\theta_{0,k}^2 \le R^2$。后验均值为压缩估计 $\widehat\theta_k = \frac{n\tau_k^2}{1+n\tau_k^2}Y_k$，产生高频收缩偏倚 $b_k = -\frac{\theta_{0,k}}{1+n\tau_k^2}$。平方偏倚阶为 $O(n^{-2\min(\beta,\,2\alpha+1)/(2\alpha+1)})$，而后验半径平方阶为 $\sum_k \frac{\tau_k^2}{1+n\tau_k^2} \asymp n^{-2\alpha/(2\alpha+1)}$。一旦先验过光滑（$\alpha > \beta$），收缩偏倚严格主导后验扩散，名义 $95\%$ 贝叶斯 $L^2$-可信球的真实频率覆盖概率趋于 $0$；即便在匹配情形 $\alpha = \beta$，若真值处于边界正则性，偏倚与后验标准差同阶，仍可导致严重欠覆盖。仅当转向弱范数（如负指数 Besov 对偶空间）或光滑线性泛函 $\langle\psi,\theta\rangle$ 的半参数推断，或采用轻微欠光滑（$\alpha < \beta$）与经验贝叶斯通胀半径时，方能恢复频率派覆盖保证。
 
 ## 18.4 数值实验：右删失生存推断与 DPMM 塌缩 Gibbs 采样
 
@@ -826,7 +826,7 @@ clusters: [(-3.97, 50), (0.01, 49), (4.49, 49)]
 > [!NOTE] 多维视角与跨卷贯通：鞅微积分、随机划分与无穷维统计几何
 > 本章的两条主线在全书概率统计与计算数学架构中交汇出四条清晰接口：
 >
-> 1. **随机分析与点过程接口**：计数过程补偿子 $A(t)=\int_0^t Y h\,\mathrm{d} s$ 直接调用第 2 章 Doob–Meyer 分解，而 Gamma 完全随机测度则源自第 9–10 章的 Lévy–It\^o 跳跃测度与 Poisson 点过程构造；
+> 1. **随机分析与点过程接口**：计数过程补偿子 $A(t)=\int_0^t Y h\,\mathrm{d} s$ 直接调用第 2 章 Doob–Meyer 分解，而 Gamma 完全随机测度则源自第 9–10 章的 Lévy–Itô 跳跃测度与 Poisson 点过程构造；
 > 2. **可交换组合与随机树接口**：Blackwell–MacQueen 抽样诱导的中餐馆过程与 Pitman–Yor 两参数划分直接衔接第 8 章 Kingman 合并过程的 Ewens 抽样公式，将群体遗传学中的等位基因谱与现代贝叶斯聚类合为一体；
 > 3. **因果推断接口**：生存分析中的独立删失假设与风险比内生选择偏倚（碰撞节点效应）直接呼应第 15 章 DAG 识别理论与逆概率加权（IPCW），为动态时间依赖处理下的结构因果模型提供数学底座；
 > 4. **极小极大理论与计算数学接口**：GGV 定理中的 Hellinger 度量熵条件与第 6 章非参数极小极大下界互为镜像，高斯过程 RKHS 集中函数直接调用卷十第 6 章核空间与本卷第 4 章高斯等周不等式，而塌缩 Gibbs 采样与无限维后验算法则由卷十第 15 章 MCMC 与变分推断工具承接。

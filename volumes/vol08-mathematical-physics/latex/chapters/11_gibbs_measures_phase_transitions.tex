@@ -241,7 +241,7 @@ Dobrushin 判准仅给出唯一性与关联指数衰减，尚不能直接证明�
   \bigl|\phi^T(\gamma_0,\gamma_1,\dots,\gamma_n)\bigr|\prod_{i=1}^n |w(\gamma_i)|
   \le e^{a(\gamma_0)}.
 \end{equation}
-特别地，若复参数 $\beta$ 某开邻域内的聚合物权 $w_\beta(\gamma)$ 一致满足 \eqref{eq:ch11-kp}，则该模型的无限体自由能密度在该邻域内解析（高温自由能实解析性）。
+特别地，若平移不变格点模型的聚合物权 $w_\beta(\gamma)$ 在复参数 $\beta$ 的某开邻域内全纯且一致满足 \eqref{eq:ch11-kp}，则该模型的无限体自由能密度在该邻域内解析（高温自由能实解析性）。
 \end{theorem}
 
 \begin{proof}
@@ -350,7 +350,7 @@ Peierls 证明的关键依赖 $\Z_2$ 翻转对称性：$\tau_\gamma$ 在消除�
   H\bigl(\mu \mid \mu\circ T_{\varphi_L}^{-1}\bigr)
   \le \beta \sum_{\{x,y\}} |J(x-y)|\,\bigl(\varphi_L(x) - \varphi_L(y)\bigr)^2.
 \end{equation}
-在 $d=2$ 中，按步长 $h=y-x\in\Z^2$ 改写右端为 $\frac{\beta}{2}\sum_h |J(h)|\sum_x (\varphi_L(x+h)-\varphi_L(x))^2$。对给定 $h$，核心区 $\|x\|_2 \le 2\max(r_0,\|h\|_2)$ 由 $|\varphi_L(x+h)-\varphi_L(x)| \le \frac{|\alpha|\,\|h\|_2}{r_0\ln(L/r_0)}$ 给出 $O(\|h\|_2^2 (\ln(L/r_0))^{-2})$ 贡献（配合 $|\varphi_L|\le|\alpha|$ 处理截尾）；在环形主区 $2\max(r_0,\|h\|_2) \le \|x\|_2 \le L+\|h\|_2$ 上，中值定理给出 $|\varphi_L(x+h)-\varphi_L(x)| \le \frac{2|\alpha|\,\|h\|_2}{\|x\|_2\ln(L/r_0)}$，在二维格点上对 $\|x\|_2^{-2}$ 求和为 $O(\ln(L/r_0))$，故 $\sum_{x\in\Z^2}(\varphi_L(x+h)-\varphi_L(x))^2 \le C\alpha^2\|h\|_2^2/\ln(L/r_0)$。由控制收敛与 $\sum_h|J(h)|\,\|h\|_2^2 < \infty$，式~\eqref{eq:ch11-mw-energy} 右端以 $O((\ln L)^{-1})\to 0$（$d=1$ 以 $O(L^{-1})\to 0$）。在 $\mathcal{F}_\Delta$ 上 $T_{\varphi_L} = \mathcal{R}_{R_\alpha}$，由相对熵限制单调性与 Pinsker 不等式得 $\frac{1}{2}\|\mu|_{\mathcal{F}_\Delta} - (\mu\circ\mathcal{R}_{R_\alpha}^{-1})|_{\mathcal{F}_\Delta}\|_{\mathrm{TV}}^2 \le H(\mu\mid\mu\circ T_{\varphi_L}^{-1}) \to 0$，证毕式~\eqref{eq:ch11-mw-inv}；由 $R_\alpha\mu(S_x)=\mu(S_x)$ 立推 $\mu(S_x)=0$。
+在 $d=2$ 中，按步长 $h=y-x\in\Z^2$ 改写右端为 $\frac{\beta}{2}\sum_h |J(h)|\sum_x (\varphi_L(x+h)-\varphi_L(x))^2$。对给定 $h\neq 0$，记 $M \coloneqq \max(r_0,\|h\|_2)$。核心区 $\|x\|_2 \le 2M$ 上 $\|x+h\|_2 \le 3M$，故 $|\varphi_L(x+h)-\varphi_L(x)| \le \frac{|\alpha|}{\ln(L/r_0)}\bigl(\ln\frac{3M}{\max(\|x\|_2,1)} + \ln\frac{3M}{\max(\|x+h\|_2,1)}\bigr)$，平方求和贡献 $O(M^2(\ln(L/r_0))^{-2})$，而 $M^2 \le r_0^2\|h\|_2^2$；在环形主区 $2M \le \|x\|_2 \le L+\|h\|_2$ 上，中值定理给出 $|\varphi_L(x+h)-\varphi_L(x)| \le \frac{2|\alpha|\,\|h\|_2}{\|x\|_2\ln(L/r_0)}$，在二维格点上对 $\|x\|_2^{-2}$ 求和为 $O(\ln(L/r_0))$，故 $\sum_{x\in\Z^2}(\varphi_L(x+h)-\varphi_L(x))^2 \le C\alpha^2\|h\|_2^2/\ln(L/r_0)$。由控制收敛与 $\sum_h|J(h)|\,\|h\|_2^2 < \infty$，式~\eqref{eq:ch11-mw-energy} 右端以 $O((\ln L)^{-1})\to 0$（$d=1$ 以 $O(L^{-1})\to 0$）。在 $\mathcal{F}_\Delta$ 上 $T_{\varphi_L} = \mathcal{R}_{R_\alpha}$，由相对熵限制单调性与 Pinsker 不等式得 $\frac{1}{2}\|\mu|_{\mathcal{F}_\Delta} - (\mu\circ\mathcal{R}_{R_\alpha}^{-1})|_{\mathcal{F}_\Delta}\|_{\mathrm{TV}}^2 \le H(\mu\mid\mu\circ T_{\varphi_L}^{-1}) \to 0$，证毕式~\eqref{eq:ch11-mw-inv}；由 $R_\alpha\mu(S_x)=\mu(S_x)$ 立推 $\mu(S_x)=0$。
 \end{proof}
 
 \begin{remark}[二维 XY 模型的 BKT 拓扑相变与准长程序]\label{rem:ch11-bkt}\idxtarget{idx:ch11-bkt-transition}
@@ -531,7 +531,7 @@ assert np.min(np.abs(np.angle(r_lo))) < np.min(np.abs(np.angle(r_hi)))
 
 \begin{pitfall}[经典统计力学相变理论中的三类典型误区]
 \begin{enumerate}
-  \item \textbf{将“一维 Ising 无相变”误推广至长程相互作用}：一维最近邻（及任意有限程或满足 $\sum_{r\ge 1} r|J(r)|<\infty$）Ising 模型无相变，源于有限维严格正转移矩阵的 Perron--Frobenius 唯一主特征值（或单个畴壁仅耗有限能量、必被 $T\ln L$ 位置熵摧毁）。然而对长程幂律铁磁势 $J(r) = J_0 r^{-\alpha}$：当 $1<\alpha<2$ 时 Dyson 证明系统在低温存在相变；在临界指数 $\alpha=2$（一维长程 $1/r^2$ Ising 模型）处，两畴壁间距 $R$ 产生对数吸引能 $\sim 2J_0\ln R$ 与位置熵精确抗衡，Dyson--Fr\"ohlich--Spencer 严格证明其存在相变，且磁化强度在 $\beta_c$ 处出现不连续跳跃 $m(\beta_c^+)>0$（\term{Thouless 跳跃效应}）。
+  \item \textbf{将“一维 Ising 无相变”误推广至长程相互作用}：一维最近邻（及任意有限程或满足 $\sum_{r\ge 1} r|J(r)|<\infty$）Ising 模型无相变，源于有限维严格正转移矩阵的 Perron--Frobenius 唯一主特征值（或单个畴壁仅耗有限能量、必被 $T\ln L$ 位置熵摧毁）。然而对长程幂律铁磁势 $J(r) = J_0 r^{-\alpha}$：当 $1<\alpha<2$ 时 Dyson 证明系统在低温存在相变；在临界指数 $\alpha=2$（一维长程 $1/r^2$ Ising 模型）处，两畴壁间距 $R$ 产生对数吸引能 $\sim 4J_0\ln R$ 与位置熵精确抗衡，Fr\"ohlich--Spencer 严格证明其存在相变，Aizenman--Chayes--Chayes--Newman 进而证明磁化强度在 $\beta_c$ 处出现不连续跳跃 $m(\beta_c^+)>0$（\term{Thouless 跳跃效应}）。
   \item \textbf{以周期边界 $\langle\sigma_0\rangle_{\mathrm{per}}=0$ 或有限体光滑性否定相变}：有限体配分函数恒实解析，且保持 $\Z_2$ 对称的边界条件下有限体均值 $\langle\sigma_0\rangle_{\mathrm{per}}$ 恒为零。自发对称破缺必须在热力学极限下借边界条件敏感性（$\mu^+\neq\mu^-$）、非零远距关联 $\lim_{|x|\to\infty}\langle\sigma_0\sigma_x\rangle > 0$ 或双重极限 $\lim_{h\to 0^+}\lim_{\Lambda\uparrow\Z^d}\langle\sigma_0\rangle_{\Lambda,h} > 0$ 探测。
   \item \textbf{将 Mermin--Wagner--Hohenberg 定理误解为“二维连续对称系统无任何相变”}：该定理仅排除连续旋转对称性的自发破缺（保证一切 Gibbs 态皆 $SO(N)$-不变、真长程序为零），并不排除缺乏局域序参量的拓扑相变——二维 XY 模型的 BKT 相变即在保持完全 $SO(2)$ 对称性的前提下，完成关联函数从指数衰减到幂律准长程序的转变。
 \end{enumerate}

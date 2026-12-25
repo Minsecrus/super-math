@@ -10,7 +10,7 @@
 - **第二编：流体、连续介质与动理学（第 4–6 章）**：Euler/Navier–Stokes 方程、涡量几何与 Onsager 猜想，弹性应力、Korn 不等式与多凸变分，以及 Boltzmann/Landau/Vlasov 方程与 Landau 阻尼。参考 **D. Tong**、**T. Tao** 与 **C. Villani**。
 - **第三编：严格量子力学与量子统计（第 7–10 章）**：量子公理、Stone–von Neumann 与 Kato–Rellich 定理、散射波算子与量子遍历性、物质稳定性与 Hartree–Fock/DFT，以及 Lieb–Robinson 光锥、KMS 平衡态与开放量子系统。参考 **G. Teschl** 与 **D. Tong**。
 - **第四编：统计相变与量子场论（第 11–15 章）**：Gibbs 测度与相变存在性、Ising/Potts 模型、反射正性与重正化群，Wightman/OS 公理、重正化与构造场论，以及二维共形场论与顶点算子代数。参考 **D. Tong** 与 **V.G. Kac**。
-- **第五编：几何与拓扑物理（第 16–19 章）**：Yang–Mills 量子化、BRST 上同调与手征反常，超对称量子力学与 Witten–Morse 理论，Chern–Simons、拓扑场论与配边假说，以及 Gromov–Witten 不变量与同调镜像对称。参考 **D. Tong**、**N. Carqueville** 与 **Hori–Vafa**。
+- **第五编：几何与拓扑物理（第 16–19 章）**：Yang–Mills 量子化、BRST 上同调与手征反常，超对称量子力学与 Witten–Morse 理论，Chern–Simons、拓扑场论与配边假说，以及 Gromov–Witten 不变量与同调镜像对称。参考 **D. Tong**、**Carqueville–Runkel** 与 **Hori–Vafa**。
 
 ### 二、前置基础与阅读建议
 
@@ -24,7 +24,7 @@
 
 - **力学、流体与动理学**：作用量 $S[q]$、Poisson 括号 $\{f,g\}$、Lax 对 $(L,B)$ 与传递矩阵 $T(u)$；速度与涡量 $(u,\omega)$、形变梯度 $F=\nabla\varphi$、应力张量 $(T,P)$ 及相空间分布 $f(t,x,v)$。
 - **量子、多体与统计**：Hilbert 空间 ${\mathcal{H}}$、Fock 空间 ${\mathcal{F}}_\pm$、波算子 $\Omega_\pm$、散射矩阵 $S$ 与密度矩阵 $\gamma$；准局域代数 ${\mathcal{A}}$、$\beta$-KMS 态、Gibbs 规格 $\gamma_\Lambda$ 与配分函数 ${\mathcal{Z}}$。
-- **场论、规范与拓扑**：定义等号 $\coloneqq$；Wightman/OS 关联函数、Wick 正规序 $:\cdot:$、Virasoro 生成元 $L_n$ 与中心荷 $c$；规范联络与曲率 $(A,F_A)$、BRST 算子 $Q_B$、配边范畴 ${\mathbf{Cob}}_n$ 与量子上同调积 $\star$。
+- **场论、规范与拓扑**：定义等号 $\coloneqq$；Wightman/OS 关联函数、Wick 正规序 $:\cdot:$、Virasoro 生成元 $L_n$ 与中心荷 $c$；规范联络与曲率 $(A,F_A)$、BRST 算子 $Q_B$、配边范畴 $\mathbf{Bord}_n^{\mathrm{or}}$ 与量子上同调积 $\star$。
 - **跨卷指引**：正文径记“卷三第 $X$ 章”“卷五第 $Y$ 章”等，具体接口对照见附录 B。
 
 ### 四、贯穿全卷的六大核心标本

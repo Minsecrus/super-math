@@ -28,11 +28,11 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-2}]
-  (1) \textbf{单扭结与拓扑荷}：令 $\varphi_0 \equiv 0$ 代入 \eqref{eq:ch2-sg-backlund} 得 $\partial_\xi\varphi_1 = 2 b\sin(\varphi_1/2)$、$\partial_\eta\varphi_1 = \frac{2}{b}\sin(\varphi_1/2)$。利用 $\int\frac{\dd\varphi}{2\sin(\varphi/2)} = \ln|\tan\frac{\varphi}{4}|$ 积分并合并常数得 $\tan\frac{\varphi_1}{4} = \pm\exp(b\xi + b^{-1}\eta - \delta)$。对实参数 $b > 0$，令 $v \coloneqq \frac{1 - b^2}{1 + b^2}\in(-1, 1)$（即 $b = \sqrt{\frac{1-v}{1+v}}$），则
+  (1) \textbf{单扭结与拓扑荷}：令 $\varphi_0 \equiv 0$ 代入 \eqref{eq:ch2-sg-backlund} 得 $\partial_\xi\varphi_1 = 2 b\sin(\varphi_1/2)$、$\partial_\eta\varphi_1 = \frac{2}{b}\sin(\varphi_1/2)$。利用 $\int\frac{\dd\varphi}{2\sin(\varphi/2)} = \ln|\tan\frac{\varphi}{4}|$ 积分并合并常数得 $\tan\frac{\varphi_1}{4} = \exp(b\xi + b^{-1}\eta - \delta)$。对实参数 $b \neq 0$，令 $v \coloneqq \frac{1 - b^2}{1 + b^2}\in(-1, 1)$（即 $|b| = \sqrt{\frac{1-v}{1+v}}$），则
   \[
-    b\xi + b^{-1}\eta = \frac{b + b^{-1}}{2} x + \frac{b - b^{-1}}{2} t = \frac{x - v t}{\sqrt{1 - v^2}}.
+    b\xi + b^{-1}\eta = \frac{b + b^{-1}}{2} x + \frac{b - b^{-1}}{2} t = \pm\frac{x - v t}{\sqrt{1 - v^2}},
   \]
-  记 $x_0 \coloneqq \delta\sqrt{1 - v^2}$ 即得单扭结/反扭结解 $\varphi_1(x,t) = 4\arctan\exp\bigl(\pm\frac{x - v t - x_0}{\sqrt{1 - v^2}}\bigr)$。取正号时 $\varphi_1(-\infty, t) = 0$、$\varphi_1(+\infty, t) = 2\pi$，拓扑荷 $Q = \frac{1}{2\pi}\int_\R \varphi_{1,x}\,\dd x = +1$；取负号时 $Q = -1$。
+  正负号与 $b$ 的符号一致。记 $x_0 \coloneqq \pm\delta\sqrt{1 - v^2}$ 即得单扭结/反扭结解 $\varphi_1(x,t) = 4\arctan\exp\bigl(\pm\frac{x - v t - x_0}{\sqrt{1 - v^2}}\bigr)$。取正号时 $\varphi_1(-\infty, t) = 0$、$\varphi_1(+\infty, t) = 2\pi$，拓扑荷 $Q = \frac{1}{2\pi}\int_\R \varphi_{1,x}\,\dd x = +1$；取负号时 $Q = -1$。
 
   (2) \textbf{静止呼吸子}：在 Bianchi 公式 \eqref{eq:ch2-bianchi} 中取 $\varphi_0 \equiv 0$ 与复共轭参数 $b_1 = e^{\mathrm{i}\beta}$、$b_2 = e^{-\mathrm{i}\beta}$（$0 < \beta < \frac{\pi}{2}$），记 $\omega \coloneqq \sin\beta\in(0,1)$、$\kappa \coloneqq \cos\beta = \sqrt{1-\omega^2}$。对应复相位为 $\theta_1 = b_1\xi + b_1^{-1}\eta = \kappa x + \mathrm{i}\omega t$、$\theta_2 = \overline{\theta_1} = \kappa x - \mathrm{i}\omega t$。取 $\tan\frac{\varphi_j}{4} = e^{\theta_j}$，由正切差角公式算得
   \[
@@ -131,7 +131,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-6}]
-  将聚焦 NLS 方程 $\mathrm{i}\psi_t + \psi_{xx} + 2|\psi|^2\psi = 0$ 按对称二阶 Strang 顺序分裂为“半步线性色散 $\hat{\psi}\mapsto e^{-\mathrm{i}k^2\Delta t/2}\hat{\psi}$ $\to$ 整步非线性相位 $\psi\mapsto e^{2\mathrm{i}|\psi|^2\Delta t}\psi$ $\to$ 半步线性色散”。对速度 $v_1 > v_2$、振幅 $\eta_1, \eta_2 > 0$ 的两枚亮孤子 $\psi_j(x,0) = \eta_j\operatorname{sech}(\eta_j(x - x_{0j})) e^{\mathrm{i}v_j(x - x_{0j})/2}$，AKNS 离散谱为 $\lambda_j = \frac{v_j}{4} + \mathrm{i}\frac{\eta_j}{2}$，解析碰撞相移为
+  将聚焦 NLS 方程 $\mathrm{i}\psi_t + \psi_{xx} + 2|\psi|^2\psi = 0$ 按对称二阶 Strang 顺序分裂为“半步线性色散 $\hat{\psi}\mapsto e^{-\mathrm{i}k^2\Delta t/2}\hat{\psi}$ $\to$ 整步非线性相位 $\psi\mapsto e^{2\mathrm{i}|\psi|^2\Delta t}\psi$ $\to$ 半步线性色散”。对速度 $v_1 > v_2$、振幅 $\eta_1, \eta_2 > 0$ 的两枚亮孤子 $\psi_j(x,0) = \eta_j\operatorname{sech}(\eta_j(x - x_{0j})) e^{\mathrm{i}v_j(x - x_{0j})/2}$，AKNS 离散谱为 $\lambda_j = -\frac{v_j}{4} + \mathrm{i}\frac{\eta_j}{2}$，解析碰撞相移为
   \[
     \Delta x_1 = \frac{1}{\eta_1}\ln\frac{(v_1 - v_2)^2 + 4(\eta_1 + \eta_2)^2}{(v_1 - v_2)^2 + 4(\eta_1 - \eta_2)^2} > 0, \qquad
     \Delta x_2 = -\frac{\eta_1}{\eta_2}\Delta x_1 < 0.

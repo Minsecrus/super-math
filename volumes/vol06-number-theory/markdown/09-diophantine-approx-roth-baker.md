@@ -38,14 +38,14 @@ $$
   = \frac{\beta_j}{q_j^2} + \frac{\beta_{j-1}}{q_{j-1}^2}.
 $$
 
-反设 $\beta_j \ge 1/\sqrt{5}$ 对 $j = k-1, k, k+1$ 同时成立。令 $t \coloneqq q_k / q_{k-1}$，则上式化为 $t + t^{-1} \ge \sqrt{5}$，即 $t^2 - \sqrt{5}\,t + 1 \le 0$，从而
+反设 $\beta_j \ge 1/\sqrt{5}$ 对 $j = k-1, k, k+1$ 同时成立。令 $t \coloneqq q_k / q_{k-1}$，则上式化为 $t + t^{-1} \le \sqrt{5}$，即 $t^2 - \sqrt{5}\,t + 1 \le 0$，从而
 
 $$
 \frac{1}{\sqrt{5}}\Bigl(\frac{q_k}{q_{k-1}} + \frac{q_{k-1}}{q_k}\Bigr) \le 1
   \implies t = \frac{q_k}{q_{k-1}} < \frac{\sqrt{5} + 1}{2} = \varphi
 $$
 
-（因 $q_k/q_{k-1}$ 为有理数不可能等于无理数 $\varphi$，故严格不等号成立）。同理对 $(k, k+1)$ 有 $s \coloneqq q_{k+1}/q_k < \varphi$。但另一方面，递推式 $q_{k+1} = a_{k+1} q_k + q_{k-1} \ge q_k + q_{k-1}$ 两边除以 $q_k$ 给出 $s \ge 1 + t^{-1} > 1 + \varphi^{-1} = \varphi$，矛盾。故必有一项满足 $|\alpha - p_j/q_j| < \frac{1}{\sqrt{5}q_j^2}$。至于 $\varphi$ 的最优性：由 $F_{k+1}/F_k \to \varphi$ 与 $|F_k\varphi - F_{k-1}| = \varphi^{-k}$，有 $q_k^2|\varphi - p_k/q_k| = \frac{F_k}{\varphi^k} \to \frac{1}{\sqrt{5}}$，故对任何 $c > \sqrt{5}$，充分大的 $k$ 均违背 $|\varphi - p_k/q_k| < \frac{1}{cq_k^2}$；再结合 Legendre 判准（因 $c > \sqrt{5} > 2$，满足条件的分数必为渐近分数），仅有有限解。 $\blacksquare$
+（因 $q_k/q_{k-1}$ 为有理数不可能等于无理数 $\varphi$，故严格不等号成立）。同理对 $(k, k+1)$ 有 $s \coloneqq q_{k+1}/q_k < \varphi$。但另一方面，递推式 $q_{k+1} = a_{k+1} q_k + q_{k-1} \ge q_k + q_{k-1}$ 两边除以 $q_k$ 给出 $s \ge 1 + t^{-1} > 1 + \varphi^{-1} = \varphi$，矛盾。故必有一项满足 $|\alpha - p_j/q_j| < \frac{1}{\sqrt{5}q_j^2}$。至于 $\varphi$ 的最优性：其渐近分数为 $p_k/q_k = F_{k+2}/F_{k+1}$，由 $|F_{k+1}\varphi - F_{k+2}| = \varphi^{-(k+1)}$ 得 $q_k^2|\varphi - p_k/q_k| = \frac{F_{k+1}}{\varphi^{k+1}} \to \frac{1}{\sqrt{5}}$，故对任何 $c > \sqrt{5}$，充分大的 $k$ 均违背 $|\varphi - p_k/q_k| < \frac{1}{cq_k^2}$；再结合 Legendre 判准（因 $c > \sqrt{5} > 2$，满足条件的分数必为渐近分数），仅有有限解。 $\blacksquare$
 
 **Lagrange 谱、Markov 三元组与 Pell 方程。**对无理数 $\alpha$ 定义其 **Lagrange 常数**为 $L(\alpha) \coloneqq \liminf_{q\to\infty} q^2 |\alpha - p/q| \in [0, 1/\sqrt{5}]$。Markov 定理刻画了 $L(\alpha) > 1/3$ 的全部离散谱点：它们恰按降序排布为 $\frac{1}{\sqrt{9 - 4/z^2}}$，其中 $z$ 遍历**Markov 方程**
 
@@ -57,7 +57,7 @@ $$
 
 对于代数次数 $2$ 的实数，**Lagrange 周期定理**断言：$\alpha \in {\mathbb{R}}\setminus{\mathbb{Q}}$ 的简单连分数最终周期，当且仅当 $\alpha$ 是二次无理数。特别地，对非平方正整数 $d$，**Pell 方程** $x^2 - dy^2 = 1$ 的全部正整数解恰由 $\sqrt{d}$ 的周期连分数渐近分数 $(p_k, q_k)$ 生成（若最小周期长为 $L$，则首个解在 $k = L - 1$ 当 $L$ 偶、$k = 2L - 1$ 当 $L$ 奇处取得，且 $(x_m, y_m)$ 满足 $x_m + y_m\sqrt{d} = (x_1 + y_1\sqrt{d})^m$）。例如 $d = 61$ 的周期长为 $11$（奇数），导致最小正整数解竟高达 $x_1 = 1\,766\,319\,049,\ y_1 = 226\,153\,980$。
 
-**度量丢番图逼近：Khintchine 与 Duffin–Schaeffer。**转向 Lebesgue 几乎所有实数：设 $\psi : {\mathbb{Z}}_{>0} \to [0, \infty)$ 满足 $q\psi(q)$ 单调非增，**Khintchine 定理**断言不等式 $|\alpha - p/q| < \psi(q)/q$ 有无穷多整数解 $(p, q)$ 的集合测度为 $1$ 当且仅当 $\sum_{q=1}^\infty \psi(q) = \infty$（否则测度为 $0$）。若去掉单调性假设且限定既约分数 $\gcd(p, q) = 1$，则 **Duffin–Schaeffer 定理**（Koukoulopoulos–Maynard 证明）断言无穷多解的集合测度为 $1$ 当且仅当 $\sum_{q=1}^\infty \frac{\varphi(q)}{q}\psi(q) = \infty$。
+**度量丢番图逼近：Khintchine 与 Duffin–Schaeffer。**转向 $[0, 1]$ 上的 Lebesgue 测度：设 $\psi : {\mathbb{Z}}_{>0} \to [0, \infty)$ 满足 $q\psi(q)$ 单调非增，**Khintchine 定理**断言 $[0, 1]$ 中使不等式 $|\alpha - p/q| < \psi(q)/q$ 有无穷多整数解 $(p, q)$ 的集合测度为 $1$ 当且仅当 $\sum_{q=1}^\infty \psi(q) = \infty$（否则测度为 $0$）。若去掉单调性假设且限定既约分数 $\gcd(p, q) = 1$，则 **Duffin–Schaeffer 定理**（Koukoulopoulos–Maynard 证明）断言相应的 $[0, 1]$ 子集测度为 $1$ 当且仅当 $\sum_{q=1}^\infty \frac{\varphi(q)}{q}\psi(q) = \infty$。
 
 ## 9.2 Liouville 界、Thue–Siegel–Roth 定理与 Schmidt 子空间定理
 
@@ -132,7 +132,7 @@ $$
 \prod_{i=1}^n |L_i(x)| < \|x\|_\infty^{-\varepsilon}
 $$
 
-的非零整数向量 $x \in {\mathbb{Z}}^n\setminus\{0\}$ 均落入**有限多个** ${\mathbb{Q}}$-有理真子空间之内（进一步还可包含有限个 $p$-进位 $v \in S$）。这一强力几何定理（与第 19–20 章算术张量几何及 Vojta 猜想遥相呼应）立刻导出两个惊人推论：(1) 任意高阶 $S$-单位方程 $u_1 + u_2 + \cdots + u_n = 1$（要求无非空真子集满足 $\sum_{i\in I} u_i = 0$，其中 $u_i$ 为数域 $K$ 中 $S$-单位群元素）仅有有限解；(2) $n$ 维广义范数型方程亦仅有有限解。
+的非零整数向量 $x \in {\mathbb{Z}}^n\setminus\{0\}$ 均落入**有限多个** ${\mathbb{Q}}$-有理真子空间之内（进一步还可包含有限个 $p$-进位 $v \in S$）。这一强力几何定理（与第 19–20 章算术张量几何及 Vojta 猜想遥相呼应）立刻导出两个惊人推论：(1) 任意高阶 $S$-单位方程 $u_1 + u_2 + \cdots + u_n = 1$（要求无非空真子集满足 $\sum_{i\in I} u_i = 0$，其中 $u_i$ 为数域 $K$ 中 $S$-单位群元素）仅有有限解；(2) 非退化 $n$ 维广义范数型方程亦仅有有限解。
 
 ## 9.3 超越数论与 Baker 对数线性型
 
@@ -194,12 +194,12 @@ $$
 |\Lambda| \;>\; B^{-C(\alpha_1, \dots, \alpha_n)}, \tag{9.3}
 $$
 
-  其中常数 $C > 0$ 完全可由诸 $\alpha_i$ 的次数与高度显式算出（典型形式为 $C \cdot (\prod_i \ln A_i)\cdot \ln B$）。
+  其中常数 $C(\alpha_1, \dots, \alpha_n) > 0$ 完全可由诸 $\alpha_i$ 的次数与高度显式算出（典型形式为 $C_0(n, d)\prod_{i=1}^n \ln A_i$）。
 
-Baker 有效下界 (9.3) 直接催生了两项里程碑突破：(a) **Thue 方程有效求解**：对 $F(x, y) = k$（$\deg F \ge 3$），将单位群分解代入取对数得极小线性型 $|b_1\ln|\eta_1| + \cdots + b_r\ln|\eta_r| + \ln\gamma| \ll |y|^{-d}$，联立 (9.3) 立即锁死 $\max(|x|, |y|) \le C_{\mathrm{eff}}(F, k)$，化有限为可穷举；(b) **虚二次域类数 $1$ 问题**（Baker–Stark–Heegner 定理）：结合 $h(-d) = 1$ 时 $e^{\pi\sqrt{d}}$ 极度接近整数的性质（例如 $e^{\pi\sqrt{163}} \approx 640320^3 + 744 - 7.5\times 10^{-13}$），利用两/三项对数线性型下界一举锁死 $d$ 的显式上限，最终完全确立全部九个类数 $1$ 的虚二次域基本判别式为
+Baker 有效下界 (9.3) 直接催生了两项里程碑突破：(a) **Thue 方程有效求解**：对 $F(x, y) = k$（$\deg F \ge 3$），将单位群分解代入取对数得极小线性型 $|b_1\ln|\eta_1| + \cdots + b_r\ln|\eta_r| + \ln\gamma| \ll |y|^{-d}$，联立 (9.3) 立即锁死 $\max(|x|, |y|) \le C_{\mathrm{eff}}(F, k)$，化有限为可穷举；(b) **虚二次域类数 $1$ 问题**（Baker–Stark–Heegner 定理）：结合 $h(D) = 1$ 时 $e^{\pi\sqrt{|D|}}$ 极度接近整数的性质（例如 $e^{\pi\sqrt{163}} \approx 640320^3 + 744 - 7.5\times 10^{-13}$），利用两/三项对数线性型下界一举锁死 $|D|$ 的显式上限，最终完全确立全部九个类数 $1$ 的虚二次域基本判别式为
 
 $$
-d \in \{-3,\, -4,\, -7,\, -8,\, -11,\, -19,\, -43,\, -67,\, -163\}.
+D \in \{-3,\, -4,\, -7,\, -8,\, -11,\, -19,\, -43,\, -67,\, -163\}.
 $$
 
 > [!WARNING] 丢番图逼近与超越理论中的三类常见陷阱
@@ -293,4 +293,4 @@ assert Decimal("7e-13") < diff < Decimal("8e-13")
 3. **9.3** **[进阶]**  展开 $\sqrt{61}$ 的简单连分数（验证其周期长度为 $11$，回文对称），并核验 $x = 1\,766\,319\,049,\ y = 226\,153\,980$ 是 Pell 方程 $x^2 - 61y^2 = 1$ 的最小正整数解（说明为何第 $10$ 渐近分数给出的是 $x^2 - 61y^2 = -1$ 而须推进至第 $21$ 渐近分数）。
 4. **9.4** **[进阶]**  结合 Roth 定理 9.3 完整证明推论 9.4（Thue 方程 $F(x, y) = k$ 在 $\deg F \ge 3$ 且 $F$ 在 ${\mathbb{Q}}$ 上不可约时至多有有限组整解；特别给出 $x^3 - 2y^3 = k$ 的具体参数验证）。
 5. **9.5** **[挑战]**  证明 $\pi$ 是超越数（仿照定理 9.5(1) 的 Hermite 辅助积分法：反设 $\pi$ 代数，则 $\alpha \coloneqq i\pi$ 为代数数且满足 $e^\alpha + 1 = 0$，展开 $\prod_{j=1}^d (1 + e^{\alpha_j}) = 0$ 并构造对称辅助多项式导出非零整数与指数衰减上界的矛盾）。
-6. **9.6** **[编程]**  编写自包含 Python（`decimal` 高精度）程序：计算 $\alpha_1 = \sqrt[3]{2}$ 与 $\alpha_2 = \pi$ 的简单连分数渐近分数（扫描全部 $q \le 10^5$），逐一计算其有效逼近品质 $\mu_{\mathrm{eff}}(p/q) \coloneqq -\ln|\alpha - p/q|/\ln q$，验证 $\sqrt[3]{2}$ 逼近品质贴合 Roth 极限 $2$，而 $\pi$ 的异常好逼近 $355/113$（品质约 $3.18$）对应其连分数中的大偏商 $292$。
+6. **9.6** **[编程]**  编写自包含 Python（`decimal` 高精度）程序：计算 $\alpha_1 = \sqrt[3]{2}$ 与 $\alpha_2 = \pi$ 的简单连分数渐近分数（扫描全部 $q \le 10^5$），逐一计算其有效逼近品质 $\mu_{\mathrm{eff}}(p/q) \coloneqq -\ln|\alpha - p/q|/\ln q$，验证 $\sqrt[3]{2}$ 逼近品质贴合 Roth 极限 $2$，而 $\pi$ 的异常好逼近 $355/113$（品质约 $3.20$）对应其连分数中的大偏商 $292$。

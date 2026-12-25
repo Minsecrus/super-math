@@ -71,7 +71,7 @@
 \end{definition}
 
 \begin{theorem}[固定行列式正定整二次型类数有限性]\label{thm:ch8-finite-classes}
-对任意维数 $n \ge 1$ 与任意正整数 $d \ge 1$，判别式（Gram 行列式）满足 $\det(G) = d$ 的正定整二次型（等价地，整格）在 $\GL_n(\Z)$ 下的等价类总数必为有限。
+对任意维数 $n \ge 1$ 与任意正整数 $d \ge 1$，满足 $\det(G) = d$ 的正定整格（$G \in \Z^{n\times n}$）以及满足 $\det(2G) = d$ 的一般正定整二次型在 $\GL_n(\Z)$ 下的等价类总数必为有限。
 \end{theorem}
 
 \begin{proof}[证明要点]
@@ -169,7 +169,7 @@
   \]
   （对所有 $|b| \ge 2$ 成立）。将 $b'$ 抽出平方因子得无平方因子整数 $b''$（$|b''| \le |b'| < |b|$）。因为在域 $\Q$ 中有 $b b'' = (t^2 - a)\cdot s^2$（$s\in\Q^\times$），故对一切位 $v$ 都有 $(a, b'')_v = (a, b)_v (a, t^2 - a)_v = 1 \cdot 1 = 1$（因 $t^2 - a = \Nm_{\Q(\sqrt{a})/\Q}(t + \sqrt{a})$ 是范数）。由归纳假设，$x^2 - a y^2 - b'' z^2 = 0$ 在 $\Q$ 上有非零解，即 $b''$ 是 $\Q(\sqrt{a})/\Q$ 的范数；乘回范数 $t^2 - a$ 立得 $b$ 亦是 $\Q(\sqrt{a})/\Q$ 的范数，故 $x^2 - ay^2 - bz^2 = 0$ 有非零整体解。
   \item \textbf{$n = 4$（$a_1 x_1^2 + a_2 x_2^2 = -(a_3 x_3^2 + a_4 x_4^2)$）}：记 $f(x_1,x_2) = a_1 x_1^2 + a_2 x_2^2$、$g(x_3,x_4) = -(a_3 x_3^2 + a_4 x_4^2)$。置有限坏位集 $S$ 包含 $\infty, 2$ 及全部整除 $a_i$ 的奇素数。在每个位 $v \in S$ 上，由于 $f - g$ 局部表示 $0$，存在非零公共表示值 $c_v \in \Q_v^\times$ 使 $f$ 与 $g$ 在 $\Q_v$ 均表示 $c_v$（等价于 $(c_v, -a_1a_2)_v = (a_1, a_2)_v$ 与 $(c_v, -a_3a_4)_v = (-a_3, -a_4)_v$）。利用弱逼近与 Dirichlet 素数定理选取有理数 $c$ 落入上述诸局部开集并在 $S$ 外至多引入一个新素因子 $q$；在 $q$ 处由 Hilbert 互反律 \eqref{eq:ch8-hilbert-rec} 迫使 $(c, -a_1a_2)_q = 1$ 与 $(c, -a_3a_4)_q = 1$ 自动成立。对两个三元型 $f - cz^2$ 与 $g - cz^2$ 各应用一次 $n=3$ 归纳，即得整体非零公共值 $c$，拼合即为四元零解。
-  \item \textbf{$n \ge 5$（归纳至 $n - 1$）}：写 $Q = f(x_1, x_2) + g(x_3, \dots, x_n)$。置有限坏位集 $S$ 包含 $\infty, 2$ 及全部整除 $a_i$ 的奇素数。对每个 $v\in S$ 选取局部值使 $-c_v$ 同时被 $f$ 与 $g$ 在 $\Q_v$ 表示。因 $n - 2 \ge 3$，在 $S$ 外任何素数 $p\notin S$ 上 $g$ 含至少 $3$ 个单位系数，由 Chevalley--Warning 与 Hensel 引理自动表示一切整数。借助弱逼近与 Dirichlet 素数定理（使 $c = u\cdot q$ 仅在 $S$ 外引入一个新素数 $q$ 且满足 $-a_1 a_2$ 在 $\F_q$ 为平方），三元型 $f(x_1,x_2) + c z^2$ 在一切位上均表示 $0$；由 $n = 3$ 情形获得整体表示 $-c = f(x_1, x_2)$，再由 $n - 1$ 归纳假设解出 $g(x_3, \dots, x_n) = c$，合并即获整体零解。
+  \item \textbf{$n \ge 5$（归纳至 $n - 1$）}：写 $Q = f(x_1, x_2) + g(x_3, \dots, x_n)$。置有限坏位集 $S$ 包含 $\infty, 2$ 及全部整除 $a_i$ 的奇素数。对每个 $v\in S$ 选取非零局部值 $c_v \in \Q_v^\times$ 使 $f$ 表示 $-c_v$ 且 $g$ 表示 $c_v$。因 $n - 2 \ge 3$，在 $S$ 外任何素数 $p\notin S$ 上 $g$ 含至少 $3$ 个单位系数，由 Chevalley--Warning 与 Hensel 引理自动表示一切整数。借助弱逼近与 Dirichlet 素数定理（使 $c = u\cdot q$ 仅在 $S$ 外引入一个新素数 $q$ 且满足 $-a_1 a_2$ 在 $\F_q$ 为平方），三元型 $f(x_1,x_2) + c z^2$ 在一切位上均表示 $0$；由 $n = 3$ 情形获得整体表示 $-c = f(x_1, x_2)$，再由 $n - 1$ 归纳假设解出 $g(x_3, \dots, x_n) = c$，合并即获整体零解。
 \end{enumerate}
 \end{proof}
 
@@ -183,7 +183,7 @@
 \begin{proof}
 (1) 考察四元型 $Q(x, y, z, t) = x^2 + y^2 + z^2 - n t^2$。明显地 $Q$ 在 $\R$ 上不定（总有解），且对任意奇素数 $p$，因三元型 $x^2 + y^2 + z^2$ 含至少 $3$ 个单位系数，由 Chevalley--Warning 与 Hensel 引理在 $\Q_p$ 上恒表示一切非零元 $n$（故 $Q$ 在一切奇 $\Q_p$ 上有解）。仅需检验 $p = 2$：因三个平方之和模 $8$ 仅取 $\{0, 1, 2, 3, 4, 5, 6\}$（绝不取 $7$），且若 $n = 4m$ 则 $x, y, z$ 必全为偶数可同除 $4$ 归约，故结合 Hensel 引理知 $Q$ 在 $\Q_2$ 上有非零解 $\iff n \neq 4^a(8b+7)$（细节见习题~\ref{ex:ch8-4}）。由 Hasse--Minkowski 定理~\ref{thm:ch8-hasse-minkowski}，当 $n \neq 4^a(8b+7)$ 时存在有理点满足 $x^2 + y^2 + z^2 = n$；再由 Davenport--Cassels 整点化简引理立得整解。
 
-(2) 若 $n \not\equiv 7\pmod 8$ 归于 (1) 补 $0^2$；若 $n = 4^a(8b+7)$，则 $n - 4^a = 4^a(8b+6)$ 不再形如 $4^c(8d+7)$，由 (1) 可表为三平方之和，加上 $(2^a)^2$ 即证 Lagrange 四平方和定理。
+(2) 若 $n$ 不形如 $4^a(8b+7)$（含 $n = 0$），直接由 (1) 补 $0^2$；若 $n = 4^a(8b+7)$，则 $n - 4^a = 4^a(8b+6)$ 不再形如 $4^c(8d+7)$，由 (1) 可表为三平方之和，加上 $(2^a)^2$ 即证 Lagrange 四平方和定理。
 \end{proof}
 
 \begin{pitfall}[二次型与三次曲线：局部--整体原理的边界]
@@ -214,7 +214,7 @@
 \begin{itemize}[leftmargin=1.6em]
   \item $n = 8$：$m_8 = \frac{|B_4|}{8}\cdot\frac{|B_2|}{4}\frac{|B_4|}{8}\frac{|B_6|}{12} = \frac{1}{696\,729\,600} = \frac{1}{|W(E_8)|}$，单独一条公式便证明 $E_8$ 是 $8$ 维\textbf{唯一}偶幺模格（因为若还存在其他格，质量将严格大于 $1/|W(E_8)|$）。
   \item $n = 16$：$m_{16} = \frac{691}{277\,667\,181\,515\,243\,520\,000} = \frac{1}{2|W(E_8)|^2} + \frac{1}{2^{15}\cdot 16!} = \frac{1}{|\Aut(E_8\oplus E_8)|} + \frac{1}{|\Aut(D_{16}^+)|}$，完整封闭 $16$ 维分类（分子中出现了 Ramanujan $\tau$-函数对应的著名素数 $691$）。
-  \item $n = 24$：$m_{24} \approx 7.93678 \times 10^{-15}$ 远大于 $1/|\mathrm{Co}_0| \approx 1.20257\times 10^{-19}$，揭示 $24$ 维必然存在大量带根 Niemeier 格（精确计得 $24$ 个），且 Leech 格本身只占属质量的百万分之一点五。
+  \item $n = 24$：$m_{24} \approx 7.93678 \times 10^{-15}$ 远大于 $1/|\mathrm{Co}_0| \approx 1.20257\times 10^{-19}$，揭示 $24$ 维必然存在大量带根 Niemeier 格（精确计得 $24$ 个），且 Leech 格本身只占属质量的十万分之一点五。
 \end{itemize}
 
 \begin{codemirror}[Python / SymPy：约化二元型、Hilbert 符号与 Siegel 质量公式]
@@ -306,8 +306,8 @@ print(f"M_8={siegel_mass(8)}, M_16={m16}, M_24~{float(siegel_mass(24)):.5e}")
 
 \begin{exercises}
   \item \label{ex:ch8-1}\easy 枚举判别式 $D = -23$ 的全部本原正定约化二元整二次型（验证 $h(-23) = 3$），给出它们在 $\Cl(\Q(\sqrt{-23}))$ 中对应的三个理想代表，并验证群结构同构于 $\Z/3\Z$（指出互为逆元的一对约化型）。
-  \item \label{ex:ch8-2}\easy 使用定义~\ref{def:ch8-hilbert} 的显式公式计算方程 $x^2 + y^2 - 3z^2 = 0$ 相关的 Hilbert 符号 $(1, -3)_v$ 与 $(-1, 3)_v$（改写为 $x^2 + y^2 = 3z^2 \iff 3$ 为 $\Q_v(i)$ 范数，即算 $(-1, 3)_v$）在 $v = \infty, 2, 3$ 及其他奇素数上的值，判定该方程在 $\Q$ 上是否有非零有理点。
-  \item \label{ex:ch8-3}\med 针对 $p = 2$ 的 Hilbert 符号公式 $(a, b)_2 = (-1)^{\varepsilon(u)\varepsilon(v) + \alpha\omega(v) + \beta\omega(u)}$（$a = 2^\alpha u, b = 2^\beta v$），严格证明双线性性 $(aa', b)_2 = (a, b)_2 (a', b)_2$，并在全部 $8$ 类奇单位平方类代表 $u \in \{1, 3, 5, 7\}\times\{\pm 1\}$ 中验证 $(2, u)_2 = 1 \iff u \equiv \pm 1 \pmod 8$。
+  \item \label{ex:ch8-2}\easy 使用定义~\ref{def:ch8-hilbert} 的显式公式计算方程 $x^2 + y^2 - 3z^2 = 0$ 对应的 Hilbert 符号 $(-1, 3)_v$（改写为 $x^2 + y^2 = 3z^2$，等价于判定 $3$ 是否为 $\Q_v(i)$ 的范数）在 $v = \infty, 2, 3$ 及其他奇素数上的值，判定该方程在 $\Q$ 上是否有非零有理点。
+  \item \label{ex:ch8-3}\med 针对 $p = 2$ 的 Hilbert 符号公式 $(a, b)_2 = (-1)^{\varepsilon(u)\varepsilon(v) + \alpha\omega(v) + \beta\omega(u)}$（$a = 2^\alpha u, b = 2^\beta v$），严格证明双线性性 $(aa', b)_2 = (a, b)_2 (a', b)_2$，并在全部 $4$ 类奇单位平方类代表 $u \in \{1, 3, 5, 7\}$ 中验证 $(2, u)_2 = 1 \iff u \equiv \pm 1 \pmod 8$。
   \item \label{ex:ch8-4}\med 按推论~\ref{cor:ch8-three-four-squares}(1) 的提示补全 Legendre 三平方和定理中 $p = 2$ 的局部可解性分析：证明 $x^2 + y^2 + z^2 - n t^2 = 0$ 在 $\Q_2$ 上有非零解，当且仅当 $n \neq 4^a(8b + 7)$；并简要证明有理点化整的 Davenport--Cassels 论证（取最近整点使误差平方和 $\le 3/4 < 1$）。
   \item \label{ex:ch8-5}\hard 在定理~\ref{thm:ch8-8-div-n} 的证明基础上，验证在 $n = 8$ 时 $E_8$ 的 Jacobi $\theta$-级数 $\Theta_{E_8}(\tau)$ 是权 $4$、水平 $1$ 的全纯模形式（卷六第~3 章），并因 $\dim M_4(\SL_2(\Z)) = 1$ 直接导出恒等式 $\Theta_{E_8}(\tau) = E_4(\tau) = 1 + 240\sum_{m=1}^\infty \sigma_3(m) q^m$，据此算出 $E_8$ 中范数平方为 $2, 4, 6$ 的格向量精确个数。
   \item \label{ex:ch8-6}\codeex 编写自包含 Python（\texttt{fractions} 与 SymPy）程序：(a) 验证 $16$ 维两个偶幺模格 $E_8 \oplus E_8$ 与 $D_{16}^+$ 的自同构群阶分别为 $2|W(E_8)|^2$ 与 $2^{15}\cdot 16!$，核验其倒数和精确等于质量公式 $m_{16} = \frac{691}{277\,667\,181\,515\,243\,520\,000}$；(b) 利用 $\Theta_{E_8}^2 = E_4^2 = E_8^{\mathrm{Eis}}$ 计算 $E_8^2$ 与 $D_{16}^+$ 在范数平方 $2, 4, 6$ 处的表示数（证明 $r_{D_{16}^+}(2) = r_{E_8^2}(2) = 480$）。

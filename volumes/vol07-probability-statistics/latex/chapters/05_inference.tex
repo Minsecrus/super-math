@@ -84,7 +84,7 @@
 依据定理~\ref{thm:ch18-exp-duality}，独立同分布样本上的负平均对数似然 $-\frac{1}{n}\sum_{i=1}^n\log p_\theta(X_i) = A(\theta) - \langle\theta,\bar{T}_n\rangle + \text{const}$ 恒为凸函数。当 $\bar{T}_n\in\mathcal{M}^\circ$ 时，内点\term{极大似然解}\idxtarget{idx:ch18-maximum-likelihood-solution} $\widehat\theta_n$ 唯一存在，且满足\term{矩匹配方程} $\grad A(\widehat\theta_n) = \bar{T}_n$（即令模型均值坐标精确等于样本充分统计量均值）。将极大似然推广至任意光滑经验风险极小化，便得到 M-估计理论。
 
 \begin{proposition}[M-估计的渐近正态性与三明治协方差]\label{prop:ch18-m-est}\idxtarget{idx:ch18-m-estimator}\idxtarget{idx:ch18-asymptotic-covariance}
-设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} P$，损失函数 $\ell(\theta;x)$ 关于 $\theta\in\Theta\subseteq\R^d$ 二阶连续可微，总体真值 $\theta_0 \coloneqq \argmin_\theta \E[\ell(\theta;X)]$ 为 $\Theta$ 的内点，满足一阶条件 $\E[\grad\ell(\theta_0;X)]=0$。定义 M-估计量 $\widehat\theta_n \coloneqq \argmin_\theta \frac{1}{n}\sum_{i=1}^n \ell(\theta;X_i)$。假设 $\widehat\theta_n\xrightarrow{\Prob}\theta_0$，总体 Hessian $H \coloneqq \E[\Hess\ell(\theta_0;X)]$ 正定，得分协方差 $V \coloneqq \Cov(\grad\ell(\theta_0;X))$ 有限，且局部经验 Hessian 依概率一致收敛至 $H$。则
+设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} P$，损失函数 $\ell(\theta;x)$ 关于 $\theta\in\Theta\subseteq\R^d$ 二阶连续可微，总体真值 $\theta_0 \coloneqq \argmin_\theta \E[\ell(\theta;X)]$ 为 $\Theta$ 的内点，满足一阶条件 $\E[\grad\ell(\theta_0;X)]=0$。定义 M-估计量 $\widehat\theta_n \coloneqq \argmin_\theta \frac{1}{n}\sum_{i=1}^n \ell(\theta;X_i)$。假设 $\widehat\theta_n\xrightarrow{\Prob}\theta_0$，总体 Hessian $H(\theta) \coloneqq \E[\Hess\ell(\theta;X)]$ 在 $\theta_0$ 处连续且 $H \coloneqq H(\theta_0)$ 正定，得分协方差 $V \coloneqq \Cov(\grad\ell(\theta_0;X))$ 有限，且局部经验 Hessian $H_n(\theta)$ 在 $\theta_0$ 的邻域内依概率一致收敛至 $H(\theta)$。则
 \begin{equation}\label{eq:ch18-sandwich}
   \sqrt{n}(\widehat\theta_n - \theta_0)
   = -H^{-1}\frac{1}{\sqrt{n}}\sum_{i=1}^n \grad\ell(\theta_0;X_i) + o_{\Prob}(1)
@@ -99,7 +99,7 @@
   0 = g_n(\widehat\theta_n) = g_n(\theta_0) + \widetilde{H}_n (\widehat\theta_n - \theta_0),
   \qquad \widetilde{H}_n \coloneqq \int_0^1 H_n(\theta_t)\,\dd t.
 \]
-由 $\widehat\theta_n\xrightarrow{\Prob}\theta_0$ 及 $H_n$ 在 $\theta_0$ 邻域的一致收敛性，有 $\widetilde{H}_n\xrightarrow{\Prob} H$，从而以趋于 $1$ 的概率 $\widetilde{H}_n$ 可逆且 $\widetilde{H}_n^{-1}\xrightarrow{\Prob} H^{-1}$。两边左乘 $\sqrt{n}\,\widetilde{H}_n^{-1}$ 得 $\sqrt{n}(\widehat\theta_n-\theta_0) = -\widetilde{H}_n^{-1}\sqrt{n}\,g_n(\theta_0)$。而由多维中心极限定理，$\sqrt{n}\,g_n(\theta_0)\xrightarrow{d}\mathcal{N}(0,V)$；最后由 Slutsky 引理立得 \eqref{eq:ch18-sandwich}。
+由 $\widehat\theta_n\xrightarrow{\Prob}\theta_0$、$H_n$ 在 $\theta_0$ 邻域一致收敛至 $H(\theta)$ 以及 $H(\theta)$ 在 $\theta_0$ 处的连续性，有 $\widetilde{H}_n\xrightarrow{\Prob} H$，从而以趋于 $1$ 的概率 $\widetilde{H}_n$ 可逆且 $\widetilde{H}_n^{-1}\xrightarrow{\Prob} H^{-1}$。两边左乘 $\sqrt{n}\,\widetilde{H}_n^{-1}$ 得 $\sqrt{n}(\widehat\theta_n-\theta_0) = -\widetilde{H}_n^{-1}\sqrt{n}\,g_n(\theta_0)$。而由多维中心极限定理，$\sqrt{n}\,g_n(\theta_0)\xrightarrow{d}\mathcal{N}(0,V)$；最后由 Slutsky 引理立得 \eqref{eq:ch18-sandwich}。
 \end{proof}
 
 \begin{example}[Bernoulli、多元高斯与不等时长 Poisson 计数的充分统计量效率]\label{ex:ch18-bernoulli-gauss}
@@ -188,7 +188,7 @@
 当一维参数族具有\textbf{单调似然比}（MLR）性质（例如任意单参数正则指数族）时，\textbf{Karlin--Rubin 定理}将 Neyman--Pearson 引理直接推广至单侧复合假设 $H_0:\theta\le\theta_0$ 对 $H_1:\theta>\theta_0$，给出关于充分统计量 $T(X)$ 的单侧 UMP 检验。对于高维参数与一般光滑约束的复合假设检验，经典渐近统计给出了互为等价的三大检验统计量。
 
 \begin{proposition}[三大渐近检验：Wilks 似然比、Wald 与 Rao 得分检验]\label{prop:ch18-test-triad}\idxtarget{idx:ch18-lrt-wald-score}
-设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} p_\theta$ 为可识别正则参数族，其中 $\theta\in\Theta\subseteq\R^d$ 满足定义~\ref{def:ch18-fisher} 的正则条件，Fisher 信息阵 $I(\theta)\succ 0$ 在真值内点 $\theta_0\in\Theta$ 附近连续，且局部经验 Hessian $-\frac{1}{n}\Hess\ell_n(\theta)$ 在 $\theta_0$ 的邻域内依概率一致收敛至 $I(\theta)$，这里总对数似然记为 $\ell_n(\theta) \coloneqq \sum_{i=1}^n \log p_\theta(X_i)$。考虑连续可微等式约束零假设 $H_0: g(\theta) = 0$，其中 $g:\R^d\to\R^r$（$1\le r\le d$）在真值 $\theta_0$ 处的 Jacobian $J_g(\theta_0)\in\R^{r\times d}$ 行满秩。设无约束极大似然估计 $\widehat\theta_n$ 与约束 $g(\theta)=0$ 下的极大似然估计 $\widetilde\theta_n$ 在 $H_0$ 下皆相合，即 $\widehat\theta_n\xrightarrow{\Prob}\theta_0$ 且 $\widetilde\theta_n\xrightarrow{\Prob}\theta_0$。定义三大检验统计量：
+设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} p_\theta$ 为可识别正则参数族，其中 $\theta\in\Theta\subseteq\R^d$ 满足定义~\ref{def:ch18-fisher} 的正则条件，Fisher 信息阵 $I(\theta)\succ 0$ 在真值内点 $\theta_0\in\Theta$ 附近连续，且局部经验 Hessian $-\frac{1}{n}\Hess\ell_n(\theta)$ 在 $\theta_0$ 的邻域内依概率一致收敛至在 $\theta_0$ 处连续的 $H(\theta) \coloneqq -\E_{\theta_0}[\Hess\log p_\theta(X)]$（其中 $H(\theta_0)=I(\theta_0)$），这里总对数似然记为 $\ell_n(\theta) \coloneqq \sum_{i=1}^n \log p_\theta(X_i)$。考虑连续可微等式约束零假设 $H_0: g(\theta) = 0$，其中 $g:\R^d\to\R^r$（$1\le r\le d$）在真值 $\theta_0$ 处的 Jacobian $J_g(\theta_0)\in\R^{r\times d}$ 行满秩。设无约束极大似然估计 $\widehat\theta_n$ 与约束 $g(\theta)=0$ 下的极大似然估计 $\widetilde\theta_n$ 在 $H_0$ 下皆相合，即 $\widehat\theta_n\xrightarrow{\Prob}\theta_0$ 且 $\widetilde\theta_n\xrightarrow{\Prob}\theta_0$。定义三大检验统计量：
 \begin{enumerate}
   \item \textbf{Wilks 似然比统计量}（LRT）：$\Lambda_n \coloneqq 2\bigl[\ell_n(\widehat\theta_n) - \ell_n(\widetilde\theta_n)\bigr]$；
   \item \textbf{Wald 统计量}（仅需无约束解 $\widehat\theta_n$）：$W_n \coloneqq n\, g(\widehat\theta_n)^T \bigl[J_g(\widehat\theta_n) I(\widehat\theta_n)^{-1} J_g(\widehat\theta_n)^T\bigr]^{-1} g(\widehat\theta_n)$；
@@ -320,7 +320,7 @@
 \end{theorem}
 
 \begin{proof}
-记 $Z \coloneqq \widehat{g} - g(\theta)\in\R^m$ 与总得分 $S \coloneqq S_n(\theta) = \sum_{i=1}^n \grad_\theta\log p_\theta(X_i)\in\R^d$，则 $\E_\theta[Z]=0$、$\E_\theta[S]=0$ 且 $\E_\theta[SS^T] = n I(\theta)$。对无偏恒等式 $\int \widehat{g}(x) p_\theta^{(n)}(x)\,\dd x = g(\theta)$ 两端关于 $\theta$ 求 Jacobian 并利用 $\grad_\theta p_\theta^{(n)} = p_\theta^{(n)} S^T$，得交叉协方差恒等式
+记 $Z \coloneqq \widehat{g} - g(\theta)\in\R^m$ 与总得分 $S \coloneqq S_n(\theta) = \sum_{i=1}^n \grad_\theta\log p_\theta(X_i)\in\R^d$，则 $\E_\theta[Z]=0$、$\E_\theta[S]=0$ 且 $\E_\theta[SS^T] = n I(\theta)$。对无偏恒等式 $\int \widehat{g}(x) p_\theta^{(n)}(x)\,\dd x = g(\theta)$ 两端关于 $\theta$ 求 Jacobian 并利用 $\grad_\theta p_\theta^{(n)} = p_\theta^{(n)} S$，得交叉协方差恒等式
 \[
   \E_\theta[Z S^T]
   = \E_\theta[\widehat{g} S^T] - g(\theta)\E_\theta[S]^T

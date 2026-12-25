@@ -74,7 +74,7 @@ $$
 
 连续强制严格凹函数 $\widetilde{\ell}|_{L^\perp}$ 必在 $L^\perp$ 内部达到唯一极大值 $\widehat{\theta}$，即证 (1)。
 
-(2) 设 $F$ 为 $P_A$ 中唯一满足 $\bar{t}\in\mathrm{relint}(F)$ 的面，存在支撑超平面法向量 $w\in{\mathbb{R}}^d$ 使 $a_j\in F \iff \langle w,a_j\rangle = \alpha \coloneqq \max_k\langle w,a_k\rangle$。对任意满足 $Ap = \bar{t}$ 的 $p\in\Delta_{m-1}$，因 $\langle w, \bar{t}\rangle = \alpha$ 且 $\sum_{j=1}^m p_j(\alpha - \langle w, a_j\rangle) = 0$，必有 $p_j = 0$ 对一切 $a_j\notin F$ 成立。由此 $\overline{\mathcal{M}}_A$ 上所有满足 $Ap=\bar{t}$ 的候选分布皆支集落于 $F$ 内；将问题限制于子矩阵 $A_F$ 并应用 (1)，即得唯一解且其支集恰为 $F$。 $\blacksquare$
+(2) 设 $F$ 为 $P_A$ 中唯一满足 $\bar{t}\in\mathrm{relint}(F)$ 的面，存在支撑超平面法向量 $w\in{\mathbb{R}}^d$ 使 $a_j\in F \iff \langle w,a_j\rangle = \alpha \coloneqq \max_k\langle w,a_k\rangle$。由 $\langle w, A\bar{u}\rangle = \langle w, \bar{t}\rangle = \alpha$ 与 $\sum_{j=1}^m \bar{u}_j(\alpha - \langle w, a_j\rangle) = 0$，必有 $\bar{u}_j = 0$ 对一切 $a_j\notin F$ 成立。将 (1) 应用于面子矩阵 $A_F$，得唯一支集为 $F$ 的分布 $\widehat{p}\in\mathcal{M}_{A_F}$ 满足 $A\widehat{p}=\bar{t}$（令 $\theta_n = \widehat\theta + n w$ 取极限 $n\to\infty$ 即见 $\widehat{p}\in\overline{\mathcal{M}}_A$）。对任意 $p\in\mathcal{M}_A$，因 $\log p_j$ 为 $a_j$ 的仿射函数且 $A\bar{u}=A\widehat{p}$、$\mathbf{1}_m^T\bar{u}=\mathbf{1}_m^T\widehat{p}=1$，有 $\ell(p)=\sum_j \widehat{p}_j\log p_j$，同理 $\ell(\widehat{p})=\sum_{a_j\in F}\widehat{p}_j\log\widehat{p}_j$，故 $\ell(\widehat{p}) - \ell(p) = \mathrm{KL}(\widehat{p}\,\|\,p) \ge 0$。对闭包中任意满足 $\ell(p)>-\infty$ 的 $p\in\overline{\mathcal{M}}_A$ 取 $p^{(n)}\in\mathcal{M}_A$ 使 $p^{(n)}\to p$，取极限立得 $\ell(\widehat{p}) - \ell(p) = \mathrm{KL}(\widehat{p}\,\|\,p) \ge 0$，当且仅当 $p = \widehat{p}$ 时取等，即证 $\widehat{p}$ 为 $\overline{\mathcal{M}}_A$ 上唯一 MLE。 $\blacksquare$
 
 > **注 19.3（最大似然度（ML Degree）与代数似然方程）**：
 Birch 定理给出的是实单纯形内的唯一正实解，但若改以代数方程求解（对一般代数指数族，当重参数化 $g^{-1}$ 具有有理偏导且 $\zeta\circ g^{-1}$ 为有理映射时，似然临界方程经去分母与饱和化去边界超面后化为多项式方程组），其在复光滑轨迹 $X_{\mathrm{reg}}\setminus\{p_1\cdots p_m(\sum_j p_j)=0\}$ 上对一般数据 $u\in{\mathbb{C}}^m$ 的复临界点总数称为模型的**最大似然度**（maximum likelihood degree，记作 $\mathrm{MLdeg}$）。$\mathrm{MLdeg}=1$ 当且仅当 MLE 可表为数据的有理显式公式（如可分解图模型）；一旦 $\mathrm{MLdeg} > 1$，便不存在通式有理解，例如 $2\times 2\times 2$ 无三阶交互模型的 $\mathrm{MLdeg}=3$，而四变量单因子高斯分析模型 $\Sigma = \operatorname{diag}(\omega) + \lambda\lambda^T$（或等价精度阵形式 $\Sigma^{-1} = \operatorname{diag}(\tilde{\omega}) - \tilde{\lambda}\tilde{\lambda}^T$）经饱和化后存在 $57$ 个孤立复临界解（$28$ 对符号对称解与 $1$ 个零载荷解），在部分样本协方差阵下全部内部临界点均为鞍点，全局 MLE 被推至 $\omega_i = 0$ 的边界（Heywood 退化情形）。
@@ -137,14 +137,14 @@ I_A = \bigl\langle p_{000}p_{011}p_{101}p_{110} - p_{001}p_{010}p_{100}p_{111} \
 $$
 
   生成 $I_A$。任何单切片平面 $2\times 2$ 移动（如 $k=0$ 层的 $p_{000}p_{110}-p_{010}p_{100}$）都会破坏 $u_{ij+}$ 边缘和，故无法在纤维内行走；唯有 $4$ 阶循环移动 $\pm v^*$ 连通一切纤维。
-2. **最大似然度 $\mathrm{MLdeg} = 3$**：固定全部二维边缘和后，$p_{ijk}$ 仅余一维自由度 $p_{ijk} = m_{ijk} + (-1)^{i+j+k} x$，代入 $I_A$ 的四次方程时首项 $x^4$ 精确抵消，余下系数为 $N = \sum u_{ijk}\neq 0$ 的三次方程，故 $\mathrm{MLdeg} = 3$，MLE 无有理封闭解。
+2. **最大似然度 $\mathrm{MLdeg} = 3$**：固定全部二维边缘和后，$p_{ijk}$ 仅余一维自由度 $p_{ijk} = \bar{u}_{ijk} + (-1)^{i+j+k} x$，代入 $I_A$ 的四次方程时首项 $x^4$ 精确抵消，余下首项系数为 $\sum_{i,j,k}\bar{u}_{ijk} = 1$ 的三次方程，故 $\mathrm{MLdeg} = 3$，MLE 无有理封闭解。
 3. **全正边缘和下的 Birch 边界失效**：取列联表 $u_{000}=u_{111}=0$、其余 $6$ 格全为 $1$（总样本量 $N=6$）。尽管全部 $12$ 个二维边缘和均严格为正（取值 $1$ 或 $2$），但对任意 $p\in\Delta_7$ 恒有线性恒等式
 
 $$
 (p_{00+}+p_{0+0}+p_{+00}) + (p_{11+}+p_{1+1}+p_{+11}) - 1 = 2p_{000} + 2p_{111} \ge 0. \tag{19.4}
 $$
 
-  代入该表得左端为 $0$，迫使 $\mathcal{F}_A(Au)$ 中所有分布必满足 $p_{000}=p_{111}=0$。因此 $\bar{t}=A\bar{u}$ 落于 $P_A$ 的边界超面，由定理 19.2 知开模型 $\mathcal{M}_A$ 中不存在 MLE。
+  代入该表（$\bar{u}=u/6$）得左端为 $0$，迫使所有满足 $Ap=\bar{t}$ 的分布 $p\in\Delta_7$ 必满足 $p_{000}=p_{111}=0$。因此 $\bar{t}=A\bar{u}$ 落于 $P_A$ 的边界超面，由定理 19.2 知开模型 $\mathcal{M}_A$ 中不存在 MLE。
 
 ## 19.2 图模型条件独立性与潜变量可识别性
 
@@ -180,12 +180,12 @@ $$
   \log\frac{p(x_{R\cup\{u,v\}})\, p(x_R)}{p(x_{R\cup\{u\}})\, p(x_{R\cup\{v\}})}.
 $$
 
-对固定 $R\subseteq W$，上述四个状态在 $V\setminus\{u,v\}$ 上完全一致。由成对 Markov 性质 $X_u\perp\!\!\!\perp X_v \mid X_{V\setminus\{u,v\}}$ 及严格正性，条件分布 $p(x_u\mid x_v, x_{V\setminus\{u,v\}})$ 与 $x_v$ 无关，故
+对固定 $R\subseteq W$，上述四个状态在 $V\setminus\{u,v\}$ 上取相同的拼合配置 $y \coloneqq (x_R)_{V\setminus\{u,v\}}$。由成对 Markov 性质 $X_u\perp\!\!\!\perp X_v \mid X_{V\setminus\{u,v\}}$ 及严格正性，条件分布 $p(x_u\mid x_v, y)$ 与 $x_v$ 无关，故
 
 $$
 \frac{p(x_{R\cup\{u,v\}})}{p(x_{R\cup\{v\}})}
-  = \frac{p(x_u\mid x_v, x_{V\setminus\{u,v\}})}{p(x_u^*\mid x_v, x_{V\setminus\{u,v\}})}
-  = \frac{p(x_u\mid x_v^*, x_{V\setminus\{u,v\}})}{p(x_u^*\mid x_v^*, x_{V\setminus\{u,v\}})}
+  = \frac{p(x_u\mid x_v, y)}{p(x_u^*\mid x_v, y)}
+  = \frac{p(x_u\mid x_v^*, y)}{p(x_u^*\mid x_v^*, y)}
   = \frac{p(x_{R\cup\{u\}})}{p(x_R)}.
 $$
 
@@ -257,7 +257,7 @@ $$
 >   即 $\mathrm{Flat}_{A\mid B}(P)$ 的全部 $(k+1)\times(k+1)$ 子式均为该树拓扑的**系统发育不变量**（phylogenetic invariants）。
 
 **证明.** (1) 为代数几何中多项式映射闭像（Zariski 闭包）对应消元理想的标准结论。
-(2) 设内部边 $e$ 对应隐藏状态 $H_e\in[k]$，其边缘分布为 $\pi_s = {\mathbb{P}}(H_e = s)$。由树的无环结构，$H_e$ 在 $T$ 中分离叶子子集 $A$ 与 $B$，从而 $X_A\perp\!\!\!\perp X_B\mid H_e$。按全概率公式展开：
+(2) 取内部边 $e$ 的任一端点（必为内部节点），记其隐藏状态为 $H_e\in[k]$，其边缘分布为 $\pi_s = {\mathbb{P}}(H_e = s)$。由树的无环结构，$H_e$ 在 $T$ 中分离叶子子集 $A$ 与 $B$，从而 $X_A\perp\!\!\!\perp X_B\mid H_e$。按全概率公式展开：
 
 $$
 P(x_A, x_B) = \sum_{s=1}^k \pi_s\, P(x_A\mid H_e = s)\, P(x_B\mid H_e = s).
@@ -304,7 +304,7 @@ $$
 
 ## 19.3 奇异学习理论与实对数正则阈值
 
-前两节揭示，带潜变量、低秩结构或条件独立约束的统计模型天然形成带有自交、尖点与高阶退化方向的代数簇。在经典正则统计推断（第 5 章）中，设数据 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} q$，模型族 $\{p(x\mid w) : w\in W\subseteq{\mathbb{R}}^d\}$ 满足可识别性（真参数 $w_0$ 唯一）、内点性与 Fisher 信息阵正定性 $I(w_0)\succ 0$，则 KL 散度在 $w_0$ 处具非退化二次型展开 $K(w) \coloneqq \mathrm{KL}(q \,\|\, p(\cdot\mid w)) = \frac{1}{2}(w-w_0)^T I(w_0)(w-w_0) + o(\|w-w_0\|^2)$。此时 Laplace 近似给出经典自由能（负对数边缘似然）渐近式 $F_n = n S_n + \frac{d}{2}\log n + O_{{\mathbb{P}}}(1)$（BIC 依据）与贝叶斯泛化误差 $G_n = \frac{d}{2n} + o(1/n)$（AIC 依据）。
+前两节揭示，带潜变量、低秩结构或条件独立约束的统计模型天然形成带有自交、尖点与高阶退化方向的代数簇。在经典正则统计推断（第 5 章）中，设数据 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} q$，模型族 $\{p(x\mid w) : w\in W\subseteq{\mathbb{R}}^d\}$ 满足可识别性（真参数 $w_0$ 唯一）、内点性与 Fisher 信息阵正定性 $I(w_0)\succ 0$，则 KL 散度在 $w_0$ 处具非退化二次型展开 $K(w) \coloneqq \mathrm{KL}(q \,\|\, p(\cdot\mid w)) = \frac{1}{2}(w-w_0)^T I(w_0)(w-w_0) + o(\|w-w_0\|^2)$。此时 Laplace 近似给出经典自由能（负对数边缘似然）渐近式 $F_n = n S_n + \frac{d}{2}\log n + O_{{\mathbb{P}}}(1)$（BIC 依据）与期望贝叶斯泛化误差 $\mathbb{E}[G_n] = \frac{d}{2n} + o(1/n)$（AIC 依据）。
 
 然而在混合模型（分量权重归零或两分量重合）、低秩矩阵分解 $M = UV^T$（连续群对称与降秩退化）以及神经网络（隐节点置换/缩放对称与失活节点）中，真参数零集
 
@@ -326,7 +326,7 @@ $$
 定义状态体积函数 $V(t) \coloneqq \int_{K(w) < t} \varphi(w)\,\mathrm{d} w$（$t > 0$），则 $\zeta(z) = \int_0^\infty t^z\,\mathrm{d} V(t)$ 为 $V$ 的 Mellin 变换。由 Tauber 型反演，极点 $(-\lambda, m)$ 精确控制了 $W_0$ 邻域内的低损参数体积标度：当 $t\to 0^+$ 时，存在常数 $c>0$ 使 $V(t) \sim c\, t^\lambda (\log(1/t))^{m-1}$。
 
 > [!IMPORTANT] 定理 19.16（Hironaka 奇点消解与 RLCT 单项式公式）
-> 在定义 19.15 的假设下，由 Hironaka 实解析奇点消解定理，存在光滑实解析流形 $\mathcal{M}$ 与真（proper）实解析映射 $g:\mathcal{M}\to W$（由有限次沿光滑中心的吹胀复合而成），它在 $W\setminus W_0$ 上为解析微分同胚，且对每个与 $g^{-1}(W_0)$ 相交的局部坐标图卡 $U_\alpha\subset\mathcal{M}$（局部坐标 $u=(u_1,\dots,u_d)$），同时成立**法正交叉单项式标准形**（normal crossing form）：
+> 在定义 19.15 的假设下，由 Hironaka 实解析奇点消解定理，存在光滑实解析流形 $\mathcal{M}$ 与真（proper）实解析映射 $g:\mathcal{M}\to W$（由有限次沿光滑中心的吹胀复合而成），它在 $\mathcal{M}\setminus g^{-1}(W_0) \to W\setminus W_0$ 上为解析微分同胚，且对每个与 $g^{-1}(W_0)$ 相交的局部坐标图卡 $U_\alpha\subset\mathcal{M}$（局部坐标 $u=(u_1,\dots,u_d)$），同时成立**法正交叉单项式标准形**（normal crossing form）：
 >
 > $$
 > K(g(u)) = u_1^{2k_1}\cdots u_d^{2k_d}, \qquad
@@ -340,7 +340,7 @@ $$
 >   m = \max_{\alpha}\#\Bigl\{ j : k_j > 0,\; \frac{h_j + 1}{2k_j} = \lambda \Bigr\}. \tag{19.10}
 > $$
 >
-> 特别地，若存在 $w_0\in W_0$ 使 $\varphi(w_0)>0$，则恒有 $\lambda \le \frac{d}{2}$（正则非退化模型恰好取等 $\lambda = \frac{d}{2}, m = 1$）。
+> 特别地，若存在内点 $w_0\in W_0\cap\mathrm{int}(W)$ 使 $\varphi(w_0)>0$，则恒有 $\lambda \le \frac{d}{2}$（正则非退化模型恰好取等 $\lambda = \frac{d}{2}, m = 1$）。
 
 **证明.** 取紧集 $g^{-1}(W)$ 的有限开覆盖 $\{U_\alpha\}$（每片经重标同胚于立方体 $[-\varepsilon,\varepsilon]^d$ 且满足 (19.9)）及从属的光滑单位分解 $\{\rho_\alpha\}$，记 $\tilde{b}_\alpha(u) \coloneqq \rho_\alpha(u)b_\alpha(u)\ge 0$。作变量代换 $w = g(u)$ 得 $\zeta(z) = \sum_\alpha \zeta_\alpha(z)$，其中
 
@@ -348,14 +348,14 @@ $$
 \zeta_\alpha(z) = \int_{[-\varepsilon,\varepsilon]^d} \left(\prod_{j=1}^d |u_j|^{2k_j z + h_j}\right)\tilde{b}_\alpha(u)\,\mathrm{d} u.
 $$
 
-对每个因子 $|u_j|^{2k_j z + h_j}$，反复分部积分即可将 $\zeta_\alpha(z)$ 亚纯延拓至全 ${\mathbb{C}}$。具体考察在某点（不妨平移至 $u=0$，满足 $\tilde{b}_\alpha(0)>0$）的 Taylor 展开：高阶项 $u^\gamma$ 将对应坐标的指数 $h_j$ 提高 $\gamma_j\ge 1$，使极点向左移动至少 $\frac{1}{2k_j}$，故最右极点完全由常值主项 $\tilde{b}_\alpha(0)>0$ 决定。主项积分沿各坐标精确分离变量：
+记 $\lambda_\alpha \coloneqq \min_{k_j>0}\frac{h_j+1}{2k_j}$、$J_\alpha \coloneqq \{j : k_j > 0,\; \frac{h_j+1}{2k_j} = \lambda_\alpha\}$ 与 $m_\alpha \coloneqq |J_\alpha|$。对每个 $k_j > 0$ 的因子 $|u_j|^{2k_j z + h_j}$ 反复分部积分，即可将 $\zeta_\alpha(z)$ 亚纯延拓至全 ${\mathbb{C}}$。沿临界坐标 $u_{J_\alpha} = 0$ 展开 $\tilde{b}_\alpha(u)$：关于 $j\in J_\alpha$ 的任一高阶项都会消除该坐标极点或将其严格移至 $-\lambda_\alpha$ 左侧，而对其余坐标（$k_j=0$ 或 $\frac{h_j+1}{2k_j}>\lambda_\alpha$），$|u_j|^{2k_j z + h_j}$ 在 $z = -\lambda_\alpha$ 附近解析可积。主项沿 $J_\alpha$ 坐标分离变量计算得
 
 $$
 \int_{-\varepsilon}^{\varepsilon} |u_j|^{2k_j z + h_j}\,\mathrm{d} u_j
-  = \frac{2\,\varepsilon^{2k_j z + h_j + 1}}{2k_j z + h_j + 1}.
+  = \frac{2\,\varepsilon^{2k_j z + h_j + 1}}{2k_j z + h_j + 1}, \qquad j\in J_\alpha,
 $$
 
-当 $k_j = 0$ 时该因子关于 $z$ 整全纯；当 $k_j > 0$ 时它在 $z = -\frac{h_j+1}{2k_j}$ 处具有一阶极点，且留数严格为正。乘积在图卡 $U_\alpha$ 上的最大极点为 $-\lambda_\alpha \coloneqq -\min_{k_j>0}\frac{h_j+1}{2k_j}$，阶数为同取 $\lambda_\alpha$ 的指标个数 $m_\alpha$。由于全部图卡的领导项系数 $\tilde{b}_\alpha(0)$ 非负且至少一张图卡严格为正，求和 $\sum_\alpha \zeta_\alpha(z)$ 在最大极点 $-\lambda = -\min_\alpha\lambda_\alpha$ 处的极点留数不会正负抵消，即证 (19.10)。
+从而 $\zeta_\alpha(z)$ 的最右极点为 $-\lambda_\alpha$、阶数为 $m_\alpha$，且领导留数 $(z+\lambda_\alpha)^{m_\alpha}\zeta_\alpha(z)\big|_{z=-\lambda_\alpha}$ 正比于非负函数 $\tilde{b}_\alpha|_{u_{J_\alpha}=0}$ 在其余坐标上的加权积分。由于全部图卡的领导系数非负且在取到全局极小 $\lambda = \min_\alpha\lambda_\alpha$ 与最大阶数 $m$ 的图卡上严格为正，求和 $\sum_\alpha \zeta_\alpha(z)$ 在最大极点 $-\lambda$ 处的留数不会正负抵消，即证 (19.10)。
 
 对正则上界 $\lambda\le d/2$：因 $K\ge 0$ 且 $K(w_0)=0$，必有 $\nabla K(w_0)=0$，故在 $w_0$ 某邻域 $B_\delta(w_0)$ 内存在常数 $C>0$ 使 $K(w) \le C\|w-w_0\|_2^2$ 且 $\varphi(w)\ge c_0 > 0$。于是对充分小 $t>0$，$V(t) \ge \int_{\|w-w_0\|_2 < \sqrt{t/C}} c_0\,\mathrm{d} w = c_1 t^{d/2}$。若假设 $\lambda > d/2$，则 Mellin 积分 $\zeta(z) = \int_0^\infty t^z\,\mathrm{d} V(t)$ 在 $z = -d/2$ 处收敛，但分部积分显示 $\int_0^\eta t^{-d/2}\,\mathrm{d} V(t) \ge \frac{d}{2}\int_0^\eta t^{-d/2-1}V(t)\,\mathrm{d} t \ge \frac{d c_1}{2}\int_0^\eta t^{-1}\,\mathrm{d} t = +\infty$，矛盾。故必有 $\lambda \le d/2$。正则情形下 $K(w)=\|w\|^2$ 经原点一次球面吹胀（$w = r\theta$，Jacobian $r^{d-1}$）即化为 $k_1=1, h_1=d-1$，立得 $\lambda = \frac{(d-1)+1}{2} = \frac{d}{2}$ 与 $m=1$。 $\blacksquare$
 

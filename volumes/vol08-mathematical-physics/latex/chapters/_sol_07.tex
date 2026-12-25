@@ -152,7 +152,7 @@ $y^2$ 系数同理，$xy$ 交叉项系数为 $\frac{1}{\sinh(t+s)}$，从而精�
 \[
   u(t) \coloneqq \int_{\mathcal{C}} s^{-1 + i\gamma}\exp\!\left(i t s - \frac{i s^2}{2\alpha}\right)\dd s,
 \]
-其中围道 $\mathcal{C}$ 从第二象限无穷远 $\infty e^{-i5\pi/4}$ 出发，在原点下方穿过负虚轴后趋向第四象限无穷远 $\infty e^{-i\pi/4}$。沿两端射线均有 $\operatorname{Re}(-is^2/(2\alpha)) = -|s|^2/(2\alpha) \to -\infty$，故积分及任意阶导数均绝对收敛；将 $\ddot{u} - i\alpha t\dot{u} + \frac{\Delta^2}{4}u$ 写作积分并对 $-i\alpha t\dot{u} = \alpha\int_{\mathcal{C}} s\,f(s)\frac{\dd}{\dd s}(e^{its})\,\dd s$ 分部积分（边界项指数趋零），即验得被积函数满足 $(i\alpha s f' + (i\alpha + \frac{\Delta^2}{4} - s^2)f) \equiv 0$，因此 $u(t)$ 为精确解。同时，微分一次消去奇性因子 $s^{-1}$：
+其中围道 $\mathcal{C}$ 从第二象限无穷远 $\infty e^{-i5\pi/4}$ 出发，在原点下方穿过负虚轴后趋向第四象限无穷远 $\infty e^{-i\pi/4}$。沿两端射线均有 $\operatorname{Re}(-is^2/(2\alpha)) = -|s|^2/(2\alpha) \to -\infty$，故积分及任意阶导数均绝对收敛；将 $\ddot{u} - i\alpha t\dot{u} + \frac{\Delta^2}{4}u$ 写作积分并对 $-i\alpha t\dot{u} = -i\alpha\int_{\mathcal{C}} s\,f(s)\frac{\dd}{\dd s}(e^{its})\,\dd s$ 分部积分（边界项指数趋零），即验得被积函数满足 $(i\alpha s f' + (i\alpha + \frac{\Delta^2}{4} - s^2)f) \equiv 0$，因此 $u(t)$ 为精确解。同时，微分一次消去奇性因子 $s^{-1}$：
 \[
   i\dot{u}(t) = -\int_{\mathcal{C}} s^{i\gamma}\exp\!\left(i t s - \frac{i s^2}{2\alpha}\right)\dd s.
 \]

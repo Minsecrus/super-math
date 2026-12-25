@@ -24,6 +24,7 @@ SHARED_TOOLS = ROOT.parent.parent / "shared" / "tools"
 if str(SHARED_TOOLS) not in sys.path:
     sys.path.insert(0, str(SHARED_TOOLS))
 from render_tikz_svgs import markdown_svg_link, render_diagrams_to_svg, replace_tikz_blocks
+from tex_accents import convert_accents
 
 CHAPTER_SPECS = [
     ("00_preface.tex", "00-preface.md", None, "前言"),
@@ -749,16 +750,7 @@ def convert_inline_text(text: str, labels: Dict[str, str]) -> str:
     s = re.sub(r"\$([^$\n]+?)\$", protect_inline, s)
 
     # 重音符号转换（LaTeX 传统写法 -> Unicode，避免校验残留命令）
-    accent_map = [
-        (r"\\`a", "à"), (r"\\'e", "é"), (r"\\'E", "É"), (r"\\`e", "è"),
-        (r"\\^a", "â"), (r"\\^o", "ô"), (r"\\^i", "î"),
-        (r'\\"o', "ö"), (r'\\"u', "ü"), (r'\\"a', "ä"),
-        (r"\\v\{C\}", "Č"), (r"\\v\{c\}", "č"), (r"\\v\{S\}", "Š"), (r"\\v\{s\}", "š"),
-        (r"\\c\{c\}", "ç"), (r"\\aa(?![A-Za-z])", "å"), (r"\\AA(?![A-Za-z])", "Å"),
-        (r"\\l(?![A-Za-z])", "ł"), (r"\\L(?![A-Za-z])", "Ł"),
-    ]
-    for pat, rep in accent_map:
-        s = re.sub(pat, rep, s)
+    s = convert_accents(s)
 
     s = re.sub(r"\\label\{[^{}]+\}", "", s)
     s = re.sub(r"\\idxtarget\{[^{}]+\}", "", s)

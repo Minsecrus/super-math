@@ -5,9 +5,9 @@
 
 ## 5.1 模幂、二次剩余与素性判定
 
-数论算法的基础原语是高效模幂运算。对任意结合幺半群（如 ${\mathbb{Z}}_N$ 乘法、矩阵环或椭圆曲线群）中的元素 $a$ 与非负整数指数 $e=\sum_{j=0}^{L-1} e_j 2^j$（$e_j\in\{0,1\}$），**重复平方**（repeated squaring）通过递推 $a^{2^{j+1}}=(a^{2^j})^2$ 并在 $e_j=1$ 时累乘，仅需至多 $2\lfloor\log_2 e\rfloor$ 次群运算即算得 $a^e$；在 ${\mathbb{Z}}_N$ 中位复杂度为 $O(\log e\cdot M(\log N))$，其中 $M(b)$ 为 $b$ 位整数乘法代价。
+数论算法的基础原语是高效模幂运算。对任意结合幺半群（如 ${\mathbb{Z}}_N$ 乘法、矩阵环或椭圆曲线群）中的元素 $a$ 与正整数指数 $e=\sum_{j=0}^{L-1} e_j 2^j$（$e_j\in\{0,1\}$），**重复平方**（repeated squaring）通过递推 $a^{2^{j+1}}=(a^{2^j})^2$ 并在 $e_j=1$ 时累乘，仅需至多 $2\lfloor\log_2 e\rfloor$ 次群运算即算得 $a^e$；在 ${\mathbb{Z}}_N$ 中位复杂度为 $O(\log e\cdot M(\log N))$，其中 $M(b)$ 为 $b$ 位整数乘法代价。
 
-利用重复平方可在多项式时间内判定有限域中的平方元素并求其平方根。设 $p$ 为奇素数，定义**Legendre 符号**：对 $p\nmid a$，若存在 $x$ 使 $x^2\equiv a\pmod p$（称 $a$ 为二次剩余）则 $\left(\frac{a}{p}\right)\coloneqq1$，否则 $\left(\frac{a}{p}\right)\coloneqq-1$；规定 $\left(\frac{0}{p}\right)\coloneqq0$。由 Euler 判别准则，$\left(\frac{a}{p}\right)\equiv a^{(p-1)/2}\pmod p$。当 $p\equiv 3\pmod 4$ 时，$x=a^{(p+1)/4}$ 直接满足 $x^2=a^{(p+1)/2}=a\cdot a^{(p-1)/2}\equiv a\pmod p$；而当 $p\equiv 1\pmod 4$ 时，需系统消去 $p-1$ 中的 $2$-进因子。
+利用重复平方可在多项式时间内判定有限域中的平方元素并求其平方根。设 $p$ 为奇素数，定义**Legendre 符号**：对 $p\nmid a$，若存在 $x$ 使 $x^2\equiv a\pmod p$（称 $a$ 为二次剩余）则 $\left(\frac{a}{p}\right)\coloneqq1$，否则 $\left(\frac{a}{p}\right)\coloneqq-1$；规定 $\left(\frac{0}{p}\right)\coloneqq0$。由 Euler 判别准则，$\left(\frac{a}{p}\right)\equiv a^{(p-1)/2}\pmod p$。当 $p\equiv 3\pmod 4$ 时，对二次剩余 $a$，$x=a^{(p+1)/4}$ 直接满足 $x^2=a^{(p+1)/2}=a\cdot a^{(p-1)/2}\equiv a\pmod p$；而当 $p\equiv 1\pmod 4$ 时，需系统消去 $p-1$ 中的 $2$-进因子。
 
 > [!IMPORTANT] 定理 5.1（Tonelli–Shanks 模平方根算法）
 > 设 $p$ 为奇素数，写 $p-1 = 2^s q$（$q$ 为奇数，$s\ge 1$），给定二次剩余 $a\in{\mathbb{F}}_p^\times$ 与任一二次非剩余 $z\in{\mathbb{F}}_p^\times$。初始化
@@ -124,20 +124,21 @@ $$
 直接检验 (5.5) 需比较 $N+1$ 个系数，对输入位长 $\ell=\lceil\log_2 N\rceil$ 仍是指数时间。AKS 算法首先需确保存在不太大的好整数 $r$ 使 $N$ 模 $r$ 的乘法阶足够大。
 
 > [!IMPORTANT] 引理 5.7（AKS 小阶数寻找界）
-> 对任意整数 $N \ge 2$（记 $\ell \coloneqq \lceil\log_2 N\rceil$），存在满足 $r \le \max\{7, \lceil 9\ell^5\rceil\} = O(\ell^5)$ 的正整数 $r$，使得要么 $1 < \gcd(N, r) < N$（直接发现非平凡因子），要么 $\gcd(N, r) = 1$ 且 $\operatorname{ord}_r(N) > 4\ell^2$。
+> 对任意整数 $N \ge 2$（记 $\ell \coloneqq \lceil\log_2 N\rceil$），存在满足 $r \le 9\ell^5 = O(\ell^5)$ 的正整数 $r$，使得要么 $1 < \gcd(N, r) < N$（直接发现非平凡因子），要么 $\gcd(N, r) = 1$ 且 $\operatorname{ord}_r(N) > 4\ell^2$。
 
-**证明.** 对 $N = 2$（$\ell = 1$）取 $r = 9$ 即有 $\gcd(2,9)=1$ 且 $\operatorname{ord}_9(2) = 6 > 4 = 4\ell^2$；下设 $N \ge 3$（$\ell \ge 2$）。置 $L \coloneqq \lceil 9\ell^5\rceil \ge 288$，记 $P_L \coloneqq \operatorname{lcm}(1, 2, \dots, L)$。由习题 5.6（Nair 初等积分）知对一切 $L \ge 7$ 均有 $P_L \ge 2^L$。反设对每个 $r \in \{1, \dots, L\}$ 要么 $r\mid N$，要么 $\gcd(N,r)=1$ 且 $\operatorname{ord}_r(N) \le \lfloor 4\ell^2\rfloor$。于是每个 $r \le L$ 皆整除正整数
+**证明.** 对 $N = 2$（$\ell = 1$）取 $r = 9$ 即有 $\gcd(2,9)=1$ 且 $\operatorname{ord}_9(2) = 6 > 4 = 4\ell^2$；下设 $N \ge 3$（$\ell \ge 2$）。置 $L \coloneqq 9\ell^5 \ge 288$，记 $P_L \coloneqq \operatorname{lcm}(1, 2, \dots, L)$。由习题 5.6（Nair 初等积分）知对一切 $L \ge 7$ 均有 $P_L \ge 2^L$。反设命题对一切 $r \in \{1, \dots, L\}$ 均不成立，则每个 $r \le L$ 要么满足 $N \mid r$，要么满足 $\gcd(N,r)=1$ 且 $\operatorname{ord}_r(N) \le 4\ell^2$。任取素数幂 $q = p^k \le L$（$p$ 为素数，$k \ge 1$）：若 $p \mid N$，对 $r = p \le L$ 必有 $N \mid p$，故 $N = p$，从而 $q = N^k \le L$ 整除 $N^{\lfloor\log_2 L\rfloor}$；若 $p \nmid N$，则 $\gcd(N, q) = 1$ 且 $\operatorname{ord}_q(N) \le 4\ell^2$，故 $q$ 整除 $\prod_{j=1}^{4\ell^2}(N^j - 1)$。因 $P_L$ 恰为不超过 $L$ 的各最大素数幂之积，故 $P_L$ 整除正整数
 
 $$
-Q \coloneqq N \cdot \prod_{j=1}^{\lfloor 4\ell^2\rfloor} (N^j - 1)
-  < N^{1 + \frac{1}{2}\lfloor 4\ell^2\rfloor(\lfloor 4\ell^2\rfloor + 1)}
-  \le N^{8\ell^4 + 2\ell^2 + 1}
-  \le 2^{8\ell^5 + 2\ell^3 + \ell}.
+\begin{aligned}
+Q &\coloneqq N^{\lfloor\log_2 L\rfloor} \cdot \prod_{j=1}^{4\ell^2} (N^j - 1) \\
+  &< N^{\lfloor\log_2 L\rfloor + 8\ell^4 + 2\ell^2}
+  \le 2^{8\ell^5 + 2\ell^3 + \ell\lfloor\log_2(9\ell^5)\rfloor}.
+\end{aligned}
 $$
 
-因 $\ell \ge 2$ 时 $2\ell^3 + \ell \le \frac{1}{2}\ell^5 + \frac{1}{16}\ell^5 < \ell^5$，故 $Q < 2^{9\ell^5} \le 2^L \le P_L$。但另一方面，所有 $r \le L$ 均整除 $Q$ 推出 $P_L \mid Q$，从而 $P_L \le Q < P_L$，矛盾。因此必存在 $r \le L$ 使 $r \nmid N$ 且 $\operatorname{ord}_r(N) > 4\ell^2$（若 $1 < \gcd(N,r) < N$ 则直接暴露合数因子）。 $\blacksquare$
+因 $\ell \ge 2$ 时 $9\ell^5 < 16(2^{\ell-1})^5 = 2^{5\ell-1}$，有 $\lfloor\log_2(9\ell^5)\rfloor \le 5\ell - 2$，进而 $2\ell^3 + \ell(5\ell - 2) = \ell^5 - \ell(\ell-2)(\ell^3+2\ell^2+2\ell-1) \le \ell^5$，故 $Q < 2^{9\ell^5} = 2^L \le P_L$，与 $P_L \mid Q$ 矛盾。 $\blacksquare$
 
-AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检验排除完全幂 $N=a^b$（$b\ge 2$）；(2) 顺序寻找最小整数 $r>1$ 使 $N$ 在 ${\mathbb{Z}}_r^\times$ 中的乘法阶 $\operatorname{ord}_r(N) > 4\ell^2$（借助素数乘积的 Chebyshev 下界可证必存在满足 $r=O(\ell^5)$ 的好素数 $r$，若途中发现 $1<\gcd(N,r)<N$ 直接判合数）；(3) 将 (5.5) 压入小商环 ${\mathbb{Z}}_N[X]/(X^r-1)$ 中，对 $a=1,2,\dots,\lfloor 2\sqrt{r}\,\ell\rfloor+1$ 逐一用重复平方核验 $(X+a)^N \equiv X^N + a \pmod{X^r-1, N}$。其深刻之处在于反证合数无法全部通过：若合数 $N$ 通过全部同余检查，则商域 ${\mathbb{F}}_p[X]/(h(X))$（$p\mid N$ 为 $N$ 的任一素因子，$h$ 为 $r$-次分圆多项式的不可约因子）中由 $X+a$ 生成的乘法子群 $G$ 既因大量平移积线性独立而拥有指数下界，又因 Frobenius 自同态与 $N$-次幂诱导的有限倍数组合而受到严格上界约束，二者矛盾迫使 $N$ 必为 $p$ 的幂，与第一步无完全幂冲突。配合快速多项式乘法，AKS 算法在 $\widetilde{O}(\ell^6)$ 确定性时间内判定任意整数的素性。
+AKS 算法通过三步将检验压缩至多项式时间：(1) 先用二分根检验排除完全幂 $N=a^b$（$b\ge 2$）；(2) 顺序寻找最小整数 $r>1$ 使 $N$ 在 ${\mathbb{Z}}_r^\times$ 中的乘法阶 $\operatorname{ord}_r(N) > 4\ell^2$（由引理 5.7 知 $r=O(\ell^5)$，若途中发现 $1<\gcd(N,r)<N$ 直接判合数）；(3) 将 (5.5) 压入小商环 ${\mathbb{Z}}_N[X]/(X^r-1)$ 中，对 $a=1,2,\dots,\lfloor 2\sqrt{r}\,\ell\rfloor+1$ 逐一用重复平方核验 $(X+a)^N \equiv X^N + a \pmod{X^r-1, N}$。其深刻之处在于反证合数无法全部通过：若合数 $N$ 通过全部同余检查，则商域 ${\mathbb{F}}_p[X]/(h(X))$（$p\mid N$ 为 $N$ 的任一素因子，$h$ 为 $r$-次分圆多项式的不可约因子）中由 $X+a$ 生成的乘法子群 $G$ 既因大量平移积线性独立而拥有指数下界，又因 Frobenius 自同态与 $N$-次幂诱导的有限倍数组合而受到严格上界约束，二者矛盾迫使 $N$ 必为 $p$ 的幂，与第一步无完全幂冲突。配合快速多项式乘法，该算法在 $\widetilde{O}(\ell^{10.5})$ 确定性时间内判定任意整数的素性（经 Lenstra–Pomerance 高斯周期改进可进一步降至 $\widetilde{O}(\ell^6)$）。
 
 > [!WARNING] 根阶退化与 Fermat 伪素数的两类常见失误
 > 1. **NTT 仅检验 $\omega^n=1$ 导致变换塌缩**：若对 $n=2^s$ 误取 $\omega=1$（或任何阶严格整除 $n/2$ 的根，如 $n=4$ 时在 ${\mathbb{F}}_{17}$ 中取 $\omega=16=-1$），虽然满足 $\omega^n=1$，却违背本原根条件 $\omega^{n/2}=-1$。此时范德蒙矩阵降秩，例如在 ${\mathbb{F}}_{17}$ 中用 $\omega=-1$ 变换向量 $(1,0,-1,0)$ 得到全零向量 $(0,0,0,0)$，反演完全失效。此外，在卷九第 16.1 节负包裹卷积命题 的负包裹卷积中，若遗漏最终逐项乘以 $\psi^{-j}$ 的逆扭转，常数项看似正确而高次项全部偏移。
@@ -190,10 +191,10 @@ $$
 >     \qquad
 >     \sum_{j=0}^{d-1} c_j\theta^j \longmapsto \sum_{j=0}^{d-1} c_j m^j \bmod N.
 > $$
-> 2. **双侧平滑筛分**：选定平滑界 $B$，遍历互素整对 $(a,b)$（$b>0$），同步筛选满足以下两项条件的对：(a) *有理侧*：整数 $a - b m$ 关于有理素因子基 $\{p\le B\}$ 完全平滑；(b) *代数侧*：主理想 $(a-b\theta)\mathcal{O}_K$ 的绝对代数范数
+> 2. **双侧平滑筛分**：选定平滑界 $B$，遍历互素整对 $(a,b)$（$b>0$），同步筛选满足以下两项条件的对：(a) *有理侧*：整数 $a - b m$ 关于有理素因子基 $\{p\le B\}$ 完全平滑；(b) *代数侧*：主理想 $(a-b\theta)\mathcal{O}_K$ 的绝对范数
 >
 > $$
-> N_{K/{\mathbb{Q}}}(a - b\theta) = b^d f(a/b) \in {\mathbb{Z}}
+> |N_{K/{\mathbb{Q}}}(a - b\theta)| = |b^d f(a/b)| \in {\mathbb{Z}}_{>0}
 > $$
 >
 >   关于一级素理想因子基 $\{(p,r) : p\le B,\ f(r)\equiv 0\pmod p\}$ 完全平滑。因 $|a|, b$ 与 $m\approx N^{1/d}$ 均远小于 $N^{1/2}$，两侧待检整数之积仅为 $\exp\bigl(O((\ln N)^{2/3}(\ln\ln N)^{1/3})\bigr) = N^{o(1)}$。
@@ -227,9 +228,9 @@ $$
 
 筛取 $O(B)$ 条关系需耗费 $B/\rho(u)$ 次检验，与消元代价 $B^2$ 平衡要求 $\rho(u)^{-1} = B$（至多差多项式因子），即指数匹配 $\beta - \alpha = \alpha \implies \alpha = \beta/2$，且系数匹配 $\frac{\kappa\beta}{2 c_1} = c_1 \implies c_1 = \sqrt{\kappa\beta/2}$。代入总代价 $B^2 = \exp(2\ln B)$ 即得 $L_N[\beta/2, \sqrt{2\kappa\beta}]$（特例：二次筛法 $\beta=1, \kappa=1/2 \implies L_N[1/2, 1]$；指标演算法 $\beta=1, \kappa=1 \implies L_N[1/2, \sqrt{2}]$；在 GNFS 中取 $d = \delta(\ln N/\ln\ln N)^{1/3}$，两侧乘积规模 $\ln X \approx (\frac{2}{\delta} + c_1\delta)(\ln N)^{2/3}(\ln\ln N)^{1/3}$，对 $\delta$ 极小化得 $\delta = \sqrt{2/c_1}$ 及 $\kappa = 2\sqrt{2c_1}$，再由 $\frac{2\sqrt{2c_1}}{3c_1} = c_1$ 解得 $c_1 = (8/9)^{1/3}$ 与总复杂度 $L_N[1/3, 2c_1] = L_N[1/3, (64/9)^{1/3}]$）。 $\blacksquare$
 
-与整数分解并立的另一大数论问题是循环群中的离散对数问题（DLP）：
-
 ## 5.3 离散对数：BSGS、Pohlig–Hellman 与指标演算法
+
+与整数分解并立的另一大数论问题是循环群中的离散对数问题（DLP）：给定阶为 $m$ 的循环群 $G=\langle g\rangle$ 与目标元 $h\in G$，求唯一指数 $x\in\{0,1,\dots,m-1\}$ 使得 $g^x=h$。
 
 > [!IMPORTANT] 定理 5.10（大步小步法（Baby-Step Giant-Step, BSGS））
 > 设 $G=\langle g\rangle$ 是已知阶 $m$ 的循环群，$h\in G$。令 $b\coloneqq\lceil\sqrt{m}\rceil$，执行如下两阶段算法：
@@ -400,7 +401,7 @@ fn main() {
 ## 本章习题
 
 1. **5.1** **[基础]**  证明 $N=1729=7\cdot 13\cdot 19$ 是 Carmichael 数；再取底数 $a=2$ 手动执行 Miller–Rabin 检验（$1728=2^6\cdot 27$），不仅证伪其素性，且从平方链中直接提取 $1729$ 的非平凡因子。
-2. **5.2** **[进阶]**  设 $p$ 为奇素数，证明 ${\mathbb{F}}_p^\times$ 中的二次剩余构成指数为 $2$ 的子群（恰有 $(p-1)/2$ 个非零平方），进而证明 Euler 判别准则 $a^{(p-1)/2}\equiv \left(\frac{a}{p}\right)\pmod p$；最后证明当 $p\equiv 3\pmod 4$ 时 $x=a^{(p+1)/4}$ 确为 $a$ 的平方根，并说明为何该闭式在 $p\equiv 1\pmod 4$ 时失效。
+2. **5.2** **[进阶]**  设 $p$ 为奇素数，证明 ${\mathbb{F}}_p^\times$ 中的二次剩余构成指数为 $2$ 的子群（恰有 $(p-1)/2$ 个非零平方），进而证明 Euler 判别准则 $a^{(p-1)/2}\equiv \left(\frac{a}{p}\right)\pmod p$；最后证明当 $p\equiv 3\pmod 4$ 时，对二次剩余 $a$，$x=a^{(p+1)/4}$ 确为其模 $p$ 平方根，并说明为何该闭式在 $p\equiv 1\pmod 4$ 时失效。
 3. **5.3** **[挑战]**  设 $N=p_1 p_2\cdots p_r$（$r\ge 2$）为无平方因子奇合数，记 $N-1=2^h t$ 与 $p_i-1=2^{h_i}t_i$（$t,t_i$ 皆为奇数），令 $g\coloneqq\min\{h,h_1,\dots,h_r\}$。证明 Miller–Rabin 强伪素数底数集的精确基数公式（Monier–Rabin 公式）：
 
 $$

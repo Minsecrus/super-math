@@ -370,7 +370,7 @@ Beck 分配律同时刻画了复合单子、代数范畴提升与 Kleisli 范畴
     \textbf{Lens}（透镜） & 笛卡尔积 $(\cat{C}, \times)$ & \texttt{Strong}（\texttt{first'}） & $(S \to A) \times (S \times B \to T)$ \\
     \textbf{Prism}（棱镜） & 余积 $(\cat{C}, +)$ & \texttt{Choice}（\texttt{left'}） & $(S \to T + A) \times (B \to T)$ \\
     \textbf{Traversal}（遍历） & 有限幂 / \texttt{Traversable} & \texttt{Wander}（\texttt{wander}） & $S \to \sum_{n \ge 0} A^n \times (B^n \to T)$ \\
-    \textbf{Grate}（光栅） & 指数作用 $(-)^M$ & \texttt{Closed}（\texttt{closed}） & $((S \to A) \to B) \to T$ \\
+    \textbf{Grate}（光栅） & 逆变指数 $(\cat{C}\op, (-)^M)$ & \texttt{Closed}（\texttt{closed}） & $((S \to A) \to B) \to T$ \\
     \bottomrule
   \end{tabularx}
 \end{table}

@@ -465,7 +465,7 @@ if __name__ == "__main__":
 
 ### 3.1
 
-由定理 3.4（Tur\'an 定理），禁 $K_4$（即 $r=3$）的唯一极值图为 $T_{11,3}$。将 $11$ 尽可能均分为 $3$ 部，各部大小必为 $4,4,3$，故边数为
+由定理 3.4（Turán 定理），禁 $K_4$（即 $r=3$）的唯一极值图为 $T_{11,3}$。将 $11$ 尽可能均分为 $3$ 部，各部大小必为 $4,4,3$，故边数为
 
 $$
 \mathrm{ex}(11, K_4) = e(T_{11,3})
@@ -512,7 +512,7 @@ e(G) = \binom{r}{2} + e(K,U) + e(G[U])
   \le \binom{r}{2} + (r-1)(n-r) + e(T_{n-r, r}).
 $$
 
-另一方面，在 Tur\'an 图 $T_{n,r}$ 中从 $r$ 个独立部里各选 $1$ 个顶点构成一个 $r$-团 $K^*$，余下 $n-r$ 个顶点恰好诱导同构于 $T_{n-r, r}$ 的平衡完全 $r$-部图，且每个余下顶点恰与 $K^*$ 中不同部的 $r-1$ 个顶点相连。因此上式右端严格等于 $e(T_{n,r})$。故 $e(G)\le e(T_{n,r})$，归纳完成。
+另一方面，在 Turán 图 $T_{n,r}$ 中从 $r$ 个独立部里各选 $1$ 个顶点构成一个 $r$-团 $K^*$，余下 $n-r$ 个顶点恰好诱导同构于 $T_{n-r, r}$ 的平衡完全 $r$-部图，且每个余下顶点恰与 $K^*$ 中不同部的 $r-1$ 个顶点相连。因此上式右端严格等于 $e(T_{n,r})$。故 $e(G)\le e(T_{n,r})$，归纳完成。
 
 ### 3.4
 
@@ -551,7 +551,7 @@ $$
 
 ### 3.6
 
-利用 $\mathbb{F}_2$ 高斯消元（按位异或行消去）验证 Oddtown 与 Eventown 的矩阵秩对比，并在完全图、Tur\'an 图 $T_{n,3}$ 与固定种子伪随机图上计算精确三角形数与推论 3.25 的 Shearer 上界 $(2m)^{3/2}/6$ 之比。自包含 Python 程序如下：
+利用 $\mathbb{F}_2$ 高斯消元（按位异或行消去）验证 Oddtown 与 Eventown 的矩阵秩对比，并在完全图、Turán 图 $T_{n,3}$ 与固定种子伪随机图上计算精确三角形数与推论 3.25 的 Shearer 上界 $(2m)^{3/2}/6$ 之比。自包含 Python 程序如下：
 
 ```python
 import math
@@ -652,7 +652,7 @@ T(12,3)   |  48 |   64 |   156.8 | 0.4082
 G(24,.5)  | 154 |  348 |   900.9 | 0.3863
 ```
 
-实验结果清晰印证两类理论界：在 $n=8$ 上，Eventown 虽装入 $16=2^4$ 个偶交集合，但全部向量落在 $4$ 维自正交子空间（$MM^\top\equiv 0\pmod 2$）内；而在三角形计数中，完全图 $K_{12}$ 的比值已达 $0.8704$（随 $n\to\infty$，对 $K_n$ 有 $T/\bigl((2m)^{3/2}/6\bigr) = \frac{n(n-1)(n-2)}{(n(n-1))^{3/2}}\to 1$，表明 Shearer 上界常系数 $\frac{1}{6}$ 渐近严格不可改进），而三部 Tur\'an 图与随机图则显著低于该极值包络。
+实验结果清晰印证两类理论界：在 $n=8$ 上，Eventown 虽装入 $16=2^4$ 个偶交集合，但全部向量落在 $4$ 维自正交子空间（$MM^\top\equiv 0\pmod 2$）内；而在三角形计数中，完全图 $K_{12}$ 的比值已达 $0.8704$（随 $n\to\infty$，对 $K_n$ 有 $T/\bigl((2m)^{3/2}/6\bigr) = \frac{n(n-1)(n-2)}{(n(n-1))^{3/2}}\to 1$，表明 Shearer 上界常系数 $\frac{1}{6}$ 渐近严格不可改进），而三部 Turán 图与随机图则显著低于该极值包络。
 
 ## 第 4 章\quad概率方法与随机图相变
 
@@ -2161,7 +2161,7 @@ $$
 
 **(2) 有限图连通性不可由 $\mathrm{FO}$ 定义**：首先指出为何一阶逻辑紧致性定理不能直接否定*有限图*上的 $\mathrm{FO}$ 可定义性。若在包含无限图的全体图类上反设 $\varphi_{\mathrm{conn}}$ 刻画连通性，则令 $\Gamma\coloneqq\{\varphi_{\mathrm{conn}}\}\cup\{\neg\delta_m(c,d):m\ge 0\}$（其中 $\delta_m(c,d)$ 表达 $c,d$ 间存在长 $m$ 的路径）确可由紧致性得到满足 $\varphi_{\mathrm{conn}}$ 的不连通模型 $\mathcal{M}$（如卷二第 1 章习题 1.2(2)）；但 $\mathcal{M}$ 可以是*无限*不连通图，这与“$\varphi_{\mathrm{conn}}$ 在*有限图*上成立当且仅当该有限图连通”毫无矛盾。
 
-因此针对有限图类，必须改用有限模型论工具——卷二第 1 章卷二第 1 章超积定义 与卷二第 1 章 Ł o\'s 定理 的 Ehrenfeucht–Fra\"issé（EF）博弈。反设存在量词秩为 $q_0$ 的 $\mathrm{FO}$ 句 $\varphi_{\mathrm{conn}}$ 在全体有限图上刻画连通性，取 $q\coloneqq\max(1,q_0)$ 与 $N\coloneqq 2^{q+1}$。构造两张均含 $2N=2^{q+2}$ 个顶点的有限图：连通单圈 $G\coloneqq C_{2N}$ 与不连通双圈 $H\coloneqq C_N\sqcup C_N$。为每条圈固定一个正向（顺时针），则对任意同一圈上满足图距 $\operatorname{dist}(u,v)<N/2$ 的两点，其有向最短位移 $\overrightarrow{\operatorname{dist}}(u,v)\in(-(N/2),N/2)$ 唯一确定。下面证明复制者在 $q$-轮博弈 $\mathrm{EF}_q(G,H)$ 中存在必胜策略。
+因此针对有限图类，必须改用有限模型论工具——卷二第 1 章卷二第 1 章超积定义 与卷二第 1 章 Ł oś 定理 的 Ehrenfeucht–Fraïssé（EF）博弈。反设存在量词秩为 $q_0$ 的 $\mathrm{FO}$ 句 $\varphi_{\mathrm{conn}}$ 在全体有限图上刻画连通性，取 $q\coloneqq\max(1,q_0)$ 与 $N\coloneqq 2^{q+1}$。构造两张均含 $2N=2^{q+2}$ 个顶点的有限图：连通单圈 $G\coloneqq C_{2N}$ 与不连通双圈 $H\coloneqq C_N\sqcup C_N$。为每条圈固定一个正向（顺时针），则对任意同一圈上满足图距 $\operatorname{dist}(u,v)<N/2$ 的两点，其有向最短位移 $\overrightarrow{\operatorname{dist}}(u,v)\in(-(N/2),N/2)$ 唯一确定。下面证明复制者在 $q$-轮博弈 $\mathrm{EF}_q(G,H)$ 中存在必胜策略。
 
 令第 $r$ 轮（$0\le r\le q$）后的距离阈值为 $d_r\coloneqq 2^{q-r}$。复制者逐轮维护如下不变量 $\mathcal{I}(r)$：对已选出的 $r$ 对顶点 $(a_1,b_1),\dots,(a_r,b_r)\in V(G)\times V(H)$ 及任意 $1\le i,j\le r$，只要 $\operatorname{dist}_G(a_i,a_j)\le d_r$ 或 $\operatorname{dist}_H(b_i,b_j)\le d_r$，必有 $\operatorname{dist}_G(a_i,a_j)=\operatorname{dist}_H(b_i,b_j)$ 且有向位移 $\overrightarrow{\operatorname{dist}}_G(a_i,a_j)=\overrightarrow{\operatorname{dist}}_H(b_i,b_j)$；否则两者图距均严格大于 $d_r$。显然 $\mathcal{I}(0)$ 平凡成立。设第 $r-1$ 轮后 $\mathcal{I}(r-1)$ 成立（阈值 $d_{r-1}=2d_r$），在第 $r$ 轮（$1\le r\le q$）由对称性不妨设破坏者在 $G$ 中选点 $a_r$（若在 $H$ 中选 $b_r$，完全对称互换 $G,H$ 即可）：
 
@@ -2174,7 +2174,7 @@ $$
 
   因此复制者必能在 $V(H)\setminus\bigcup_{i=1}^{r-1} B_H(b_i,d_r)$ 中选出顶点 $b_r$，使 $\operatorname{dist}_H(b_r,b_i)>d_r$ 对一切 $i<r$ 成立，从而 $\mathcal{I}(r)$ 保持（在 $G$ 中对称选择 $a_r$ 时的计数上界完全相同）。
 
-经 $q$ 轮后 $\mathcal{I}(q)$ 以阈值 $d_q=2^0=1$ 成立：对一切 $1\le i,j\le q$，既有 $a_i=a_j\iff b_i=b_j$（距离 $0$），又有 $E^G(a_i,a_j)\iff E^H(b_i,b_j)$（距离 $1$），即映射 $a_i\mapsto b_i$ 为部分同构。故复制者在 $\mathrm{EF}_q(G,H)$ 中必胜，由卷二第 1 章 Ł o\'s 定理 推出 $G\models\varphi_{\mathrm{conn}}\iff H\models\varphi_{\mathrm{conn}}$，与 $G$ 连通而 $H$ 不连通矛盾。从而有限图连通性不可由任何 $\mathrm{FO}$ 语句定义。
+经 $q$ 轮后 $\mathcal{I}(q)$ 以阈值 $d_q=2^0=1$ 成立：对一切 $1\le i,j\le q$，既有 $a_i=a_j\iff b_i=b_j$（距离 $0$），又有 $E^G(a_i,a_j)\iff E^H(b_i,b_j)$（距离 $1$），即映射 $a_i\mapsto b_i$ 为部分同构。故复制者在 $\mathrm{EF}_q(G,H)$ 中必胜，由卷二第 1 章 Ł oś 定理 推出 $G\models\varphi_{\mathrm{conn}}\iff H\models\varphi_{\mathrm{conn}}$，与 $G$ 连通而 $H$ 不连通矛盾。从而有限图连通性不可由任何 $\mathrm{FO}$ 语句定义。
 
 **(3) 连通性在无序 $\mathrm{FO}(\mathrm{LFP})$ 中**：定义二元可达关系 $R(x,y) \coloneqq [\mathrm{lfp}_{R,x,y}\,(x=y \lor E(x,y) \lor \exists z\,(R(x,z)\land E(z,y)))](x,y)$（$R$ 仅正出现），则连通性即 $\forall x\forall y\,R(x,y)$，完全无需内置线序。
 

@@ -16,7 +16,7 @@
 | 普通与指数生成函数 OGF / EGF | $A(z)=\sum a_n z^n$（无标号）；$\widehat{A}(z)=\sum a_n z^n/n!$（有标号） | 指数公式 $\widehat{A}=\exp(\widehat{C})$ 联系集合与连通分量 | 标号连通图 $C=\log(\sum 2^{\binom{n}{2}}z^n/n!)$；切勿混用 OGF 与 EGF 卷积 |
 | 关联代数与 Möbius 反演 Incidence Algebra / Möbius | 局部有限偏序集上卷积 $(f*g)(x,y)=\sum_{x\le z\le y}f(x,z)g(z,y)$，$\mu=\zeta^{-1}$ | $g=f*\zeta \iff f=g*\mu$；布尔格 $\mu(S,T)=(-1)^{\|T\setminus S\|}$ | 非局部有限偏序集卷积和发散；数论整除偏序还原经典 $\mu(n)$ |
 | Sperner 与 Dilworth 定理 Sperner / Dilworth | 布尔格最大反链 $\binom{n}{\lfloor n/2\rfloor}$；一般偏序集最大反链 $=$ 最小链覆盖 | LYM 不等式推 Sperner；Dilworth 等价二分图 König 定理 | 构造反链仅取中层；$n$ 为奇数时存在两个等大中层反链 |
-| Burnside 与 P\'olya 定理 Burnside / P\'olya | $\|X/G\|=\frac{1}{\|G\|}\sum_{g\in G}\|X^g\|$；着色数 $=Z_G(q,\dots,q)$ | 轮换指标 $Z_G$ 按群元轮换型展开 | Rust 精确 `u128` 算 $C_n, D_n$ 颈链并与暴力最小表示核验 |
+| Burnside 与 Pólya 定理 Burnside / Pólya | $\|X/G\|=\frac{1}{\|G\|}\sum_{g\in G}\|X^g\|$；着色数 $=Z_G(q,\dots,q)$ | 轮换指标 $Z_G$ 按群元轮换型展开 | Rust 精确 `u128` 算 $C_n, D_n$ 颈链并与暴力最小表示核验 |
 | Joyal 组合种与 LGV 引理 Species / LGV Lemma | 组合种以函子统一 OGF/EGF；无圈有向图不相交路径族计数等于路径矩阵行列式 $\det(e(u_i,v_j))$ | 交叉对合抵消所有相交路径；经 Jacobi–Trudi 恒等式直连 Schur 多项式 | 须满足相容配对顺序条件；若非恒等置换也能无交叉连接则行列式带符号项 |
 | RSK 对应与 Young 表 RSK / Young Tableaux | 非负整数矩阵双射于同形半标准 Young 表偶 $(P,Q)$，排列满足 $\sum_\lambda (f^\lambda)^2=n!$ | Schensted 行插入导出 Cauchy 恒等式 $\prod(1-x_iy_j)^{-1}=\sum s_\lambda(x)s_\lambda(y)$ | 排列插入表首行长度等于最长递增子序列（LIS），支持 $O(n\log n)$ 耐心排序 |
 | 符号方法 Symbolic Method | 组合类算子 $\mathrm{SEQ}, \mathrm{SET}, \mathrm{CYC}, \mathrm{MSET}$ 直接转译为生成函数方程 | 无标号 $\mathrm{SEQ}(\mathcal{A})\mapsto (1-A)^{-1}$；有标号 $\mathrm{SET}\mapsto \exp$ | 一般平面有根树 $\mathcal{T}=\mathcal{Z}\times\mathrm{SEQ}(\mathcal{T})$ 直接解出 Catalan 数 |
@@ -34,12 +34,12 @@
 | 术语（中文 / English） | 数学定义与核心定理 | 结构与复杂度刻画 | Rust / Python 速查与反例 |
 | --- | --- | --- | --- |
 | Ramsey 与 Hales–Jewett Ramsey / Hales–Jewett | $R(s,t)$ 为使任意红蓝边着色含红 $K_s$ 或蓝 $K_t$ 的最小顶点数；Hales–Jewett 证高维立方必有单色组合直线 | $2^{k/2}\lesssim R(k,k)\le \binom{2k-2}{k-1}$；Hales–Jewett 一步推出 van der Waerden 定理 | $R(3,3)=6, R(3,4)=9$；Rust 局部搜索构造无单色团证下界 |
-| Tur\'an 与 ESS 定理 Tur\'an / Erd\H{o}s–Stone | 不含 $K_{r+1}$ 的最大边数由平衡 $r$-部图实现；$\mathrm{ex}(n,H)=(1-\frac{1}{\chi(H)-1}+o(1))\binom{n}{2}$ | 非二分图极值密度由色数决定，二分图退化为 $o(n^2)$ | $K_{2,2}=C_4$ 极值边数为 $\Theta(n^{3/2})$，不适用非退化渐近式 |
+| Turán 与 ESS 定理 Turán / Erdős–Stone | 不含 $K_{r+1}$ 的最大边数由平衡 $r$-部图实现；$\mathrm{ex}(n,H)=(1-\frac{1}{\chi(H)-1}+o(1))\binom{n}{2}$ | 非二分图极值密度由色数决定，二分图退化为 $o(n^2)$ | $K_{2,2}=C_4$ 极值边数为 $\Theta(n^{3/2})$，不适用非退化渐近式 |
 | Szemerédi 正则性引理 Szemerédi Regularity | 任意大图可划分为常数块，使几乎所有块对 $\varepsilon$-正则 | 能量增量至多 $O(\varepsilon^{-5})$ 轮，块数呈指数塔上界 | 推导出三角形移除引理与 Roth 3-AP；塔式界无法降至初等函数 |
 | 奇偶城与 Shearer 熵法 Oddtown / Shearer | 奇大小且两两偶交集族至多 $n$ 个（$\mathbb{F}_2^n$ 线性无关）；$kH(X)\le \sum H(X_{S_i})$ | 线性代数维度界与熵次可加性提供简洁组合上界 | Python $\mathbb{F}_2$ 秩检验奇偶城；Shearer 一步证三角形数 $\le (2m)^{3/2}/6$ |
 | EKR、Kruskal–Katona 与向日葵 EKR / KK / Sunflower | $n\ge 2k$ 时相交 $k$-均匀族最大为 $\binom{n-1}{k-1}$；影子 $\|\partial\mathcal{F}\|$ 由初段极小化；大族必含 $w$-瓣向日葵 | Katona 环排列证 EKR；KK 级联界控制层间扩张；向日葵引理支撑单调电路下界 | $n<2k$ 时任意两 $k$-集必交，EKR 退化为 $\binom{n}{k}$；向日葵界已由 ALWZ 改进 |
 | Robertson–Seymour 图子式 Graph Minors / Grid Minor | 有限图在子式偏序下构成良拟序（WQO），任意子式封闭族仅有有限禁用子式 | 高树宽必含大网格子式；任意子式封闭族成员判定均落入 $O(n^3)$ 多项式时间 | 平面图禁 $K_5,K_{3,3}$（Kuratowski/Wagner）为其特例；良拟序证明本身非构造 |
-| 完美图与 Lov\'asz $\vartheta$ 函数 Perfect Graph / Lov\'asz $\vartheta$ | 强完美图定理：图完美 $\iff$ 无奇洞与奇反洞；三明治界 $\omega(G)\le \vartheta(\overline{G})\le \chi(G)$ | $\vartheta$ 可经半正定规划（SDP）多项式时间求解，在完美图上精确给出 $\alpha$ 与 $\chi$ | $C_5$ 是最小非完美图，$\omega=2<\chi=3$ 而 $\vartheta(C_5)=\sqrt{5}$ |
+| 完美图与 Lovász $\vartheta$ 函数 Perfect Graph / Lovász $\vartheta$ | 强完美图定理：图完美 $\iff$ 无奇洞与奇反洞；三明治界 $\omega(G)\le \vartheta(\overline{G})\le \chi(G)$ | $\vartheta$ 可经半正定规划（SDP）多项式时间求解，在完美图上精确给出 $\alpha$ 与 $\chi$ | $C_5$ 是最小非完美图，$\omega=2<\chi=3$ 而 $\vartheta(C_5)=\sqrt{5}$ |
 | 区组设计 BIBD 与 Fisher BIBD / Fisher Inequality | $(v,k,\lambda)$-BIBD 满足 $bk=vr$ 与 $\lambda(v-1)=r(k-1)$；非退化设计必满足 $b\ge v$ | 关联阵 $MM^\top=(r-\lambda)I+\lambda J$ 满秩立证 Fisher；Steiner 系取 $\lambda=1$ | 正交拉丁方等价有限射影平面；$6$ 阶欧拉三十六军官问题无正交解 |
 
 
@@ -51,7 +51,7 @@
 | 术语（中文 / English） | 数学定义与核心定理 | 结构与复杂度刻画 | Rust / Python 速查与反例 |
 | --- | --- | --- | --- |
 | 一阶矩与二阶矩方法 First / Second Moment | $\mathbb{P}[X\ge 1]\le \mathbb{E}[X]$；$\mathbb{P}[X>0]\ge \frac{(\mathbb{E} X)^2}{\mathbb{E}[X^2]}$ | 刻画随机图 $G(n,p)$ 子图出现与孤立点 $\frac{\ln n}{n}$ 尖锐阈值 | $\mathbb{E}[X]\to\infty$ 不保证 $\mathbb{P}[X>0]\to 1$（须控方差 $\operatorname{Var}(X)=o(\mathbb{E}[X]^2)$） |
-| Lov\'asz 局部引理与 MT LLL / Moser–Tardos | 坏事件依赖度有限且满足局部权衡时，全不发生概率严格为正 | Moser–Tardos 随机重采样期望步数 $\le \sum \frac{x_i}{1-x_i}$ | Rust 见证树重采样解 $k$-SAT；打破对称性时须验证有向依赖图 |
+| Lovász 局部引理与 MT LLL / Moser–Tardos | 坏事件依赖度有限且满足局部权衡时，全不发生概率严格为正 | Moser–Tardos 随机重采样期望步数 $\le \sum \frac{x_i}{1-x_i}$ | Rust 见证树重采样解 $k$-SAT；打破对称性时须验证有向依赖图 |
 | $G(n,p)$ 巨分支相变 Giant Component Phase | $p=c/n$：$c<1$ 最大分支 $O(\ln n)$，$c>1$ 涌现线性规模巨分支 | Galton–Watson 分支过程灭绝概率不动点 $q=e^{-c(1-q)}$ | Rust 并查集扫描 $c\in[0.5,2.0]$ 复现 $c=1$ 处二阶相变 |
 | Roth 定理与切片秩 Roth / Slice Rank | 无 3-AP 子集密度趋零；$\mathbb{F}_3^n$ 中无 3-AP 的 Cap Set 大小 $\le 2.756^n$ | 有限阿贝尔群 Fourier 密度增量与三阶张量切片秩界 | Cap Set 上界在 $\mathbb{F}_3^n$ 获指数改进，避免正则性引理塔式损失 |
 | Gowers 范数与 Szemerédi Gowers $U^k$ / Szemerédi | 迭代离散乘法导数定义一致范数 $\\|f\\|_{U^k}$；广义 von Neumann 界以 $U^{k-1}$ 控制 $k$-AP 计数 | $U^2$ 等价 Fourier $L^4$ 范数，高阶 $U^k$ 逆定理（幂零序列）支撑 Szemerédi 与 Green–Tao | 仅控 $U^2$ 无法控制 $4$-AP（二次相位 $e^{2\pi i x^2/N}$ 的 $U^2$ 极小却有高 $U^3$ 相关性） |
@@ -99,7 +99,7 @@
 | --- | --- | --- | --- |
 | 拟阵与拟阵交 Matroid / Intersection | 遗传性与交换公理；Rado–Edmonds 贪心最优 $\iff$ 拟阵；$\max\|I\|=\min_A(r_1(A)+r_2(E\setminus A))$ | 两拟阵交多项式可解（辅助有向图最短增广路），三拟阵交 $\mathsf{NP}$-难 | Rust 图拟阵 $\times$ 划分拟阵求彩虹生成树；非拟阵上贪心失效 |
 | Tutte 多项式 Tutte Polynomial | $T_M(x,y)=\sum_{A\subseteq E}(x-1)^{r(E)-r(A)}(y-1)^{\|A\|-r(A)}$，满足删缩递推与唯一普适性 | 特化涵盖生成树数 $T(1,1)$、色多项式、流多项式、网络可靠度与 Potts 配分函数 | 除少量特殊点与双曲线外，一般点精确求值均为 $\sharpP$-难 |
-| 次模函数与 Lov\'asz 延拓 Submodularity / Lov\'asz | 边际递减 $f(A\cup\{e\})-f(A)\ge f(B\cup\{e\})-f(B)$；$f$ 次模 $\iff$ Lov\'asz 延拓为凸 | 单调次模最大化贪心达 $(1-1/e)$，且信息论最优 | 非单调次模须改用随机双贪心；连续多线性延拓支持拟阵约束 |
+| 次模函数与 Lovász 延拓 Submodularity / Lovász | 边际递减 $f(A\cup\{e\})-f(A)\ge f(B\cup\{e\})-f(B)$；$f$ 次模 $\iff$ Lovász 延拓为凸 | 单调次模最大化贪心达 $(1-1/e)$，且信息论最优 | 非单调次模须改用随机双贪心；连续多线性延拓支持拟阵约束 |
 | 原始-对偶与在线竞争比 Primal-Dual / Competitive | 同步抬升对偶变量构造近似解；在线算法代价相对离线最优之最坏比值 | 顶点覆盖 2-近似；确定分页 $\ge k$-竞争，随机 Marking 与在线覆盖规划达 $O(\ln k)$ | Python 对比 LRU/FIFO/Marking；随机滑雪最优竞争比 $\frac{e}{e-1}$ |
 | $k$-服务器与度量嵌入 $k$-Server / Metric Embeddings | 一般度量 $k$-服务器确定下界 $k$，直线双覆盖 $k$-竞争、工作函数 $2k-1$；Bourgain 欧氏嵌入与 FRT 概率树嵌入期望失真 $O(\log n)$ | 概率树嵌入把一般度量割与在线问题约化到树上，衔接最优近似与竞争算法 | 扩图最短路度量无法以 $o(\log n)$ 失真嵌入任何欧氏空间或树分布 |
 | 流式草图算法 Streaming Sketches | 单遍亚线性空间估流统计量：AMS $4$-独立估 $F_2$、FM/HyperLogLog 估基数 $F_0$、Count-Min 估点频 | 仅占 $O(\varepsilon^{-2}\log\delta^{-1})$ 或 $O(\varepsilon^{-1}\log\delta^{-1})$ 空间，线性草图支持合并与删除 | 单遍精确算 $F_0$ 或最大频率 $F_\infty$ 有通信复杂度 $\Omega(n)$ 空间下界 |
@@ -167,7 +167,7 @@
 | --- | --- | --- | --- |
 | $\sharpP$、积和式与 Toda 定理 #P / Permanent / Toda | 0-1 矩阵积和式计数二分完美匹配为 $\sharpP$-完全；$\mathsf{PH}\subseteq\mathsf{P}^{\sharpP}$ | Ryser 容斥 $O(n 2^n)$；Valiant–Vazirani 唯一化 + $\oplus\mathsf{P}$ 多项式放大 | 判定完美匹配在 $\mathsf{P}$，精确计数为 $\sharpP$-完全；DNF 可得 FPRAS |
 | 算术电路与 Schwartz–Zippel Arithmetic Circuits / PIT | 多项式度 $d$ 非零元在有限集 $S^n$ 上零点比例 $\le d/\|S\|$；$\mathsf{VP}$ vs $\mathsf{VNP}$ | 随机 Tutte 矩阵判完美匹配在 $\mathsf{RP}$；行列式 $\in\mathsf{VP}$ 而积和式 $\mathsf{VNP}$-完全 | Rust Gray 码 Ryser 积和式 + Python Tutte PIT 与 Karp–Luby FPRAS |
-| $\mathsf{BPP}$ 与 Sipser–G\'acs BPP / Derandomization | 双侧有界错概率多项式时间；$\mathsf{BPP}\subseteq\mathsf{P}/\mathsf{poly}$ 且 $\mathsf{BPP}\subseteq\Sigma_2^p\cap\Pi_2^p$ | Chernoff 放大误差至 $2^{-k}$；扩图随机游走省随机位；NW 伪随机生成 | 独立重复耗时随随机位线性增，扩图游走仅需 $O(n+k)$ 比特 |
+| $\mathsf{BPP}$ 与 Sipser–Gács BPP / Derandomization | 双侧有界错概率多项式时间；$\mathsf{BPP}\subseteq\mathsf{P}/\mathsf{poly}$ 且 $\mathsf{BPP}\subseteq\Sigma_2^p\cap\Pi_2^p$ | Chernoff 放大误差至 $2^{-k}$；扩图随机游走省随机位；NW 伪随机生成 | 独立重复耗时随随机位线性增，扩图游走仅需 $O(n+k)$ 比特 |
 | Sum-Check 与 $\mathsf{IP}=\mathsf{PSPACE}$ Sum-Check / Shamir | 交互验证有限域布尔超立方体上低次多项式和；Shamir 线性化算术化 TQBF | 轮数 $n$，可靠性误差 $\le nd/\|\mathbb{F}\|$；无线性化时量词嵌套致次数呈指数增长 | Python 实现有限域多线性扩张与交互 Sum-Check（诚实 vs 恶意作弊） |
 | $\mathsf{MIP}^*=\mathsf{RE}$ 与 $\mathsf{IOP}$ $\mathsf{MIP}^*=\mathsf{RE}$ / IOP | 经典多证明者 $\mathsf{MIP}=\mathsf{NEXP}$；共享量子纠缠推 $\mathsf{MIP}^*=\mathsf{RE}$；交互式预言机证明（$\mathsf{IOP}$）结合多轮与常数查询 | $\mathsf{MIP}^*=\mathsf{RE}$ 附带否定 Connes 嵌入猜想；$\mathsf{IOP}$ 经 Merkle 树编译为现代透明 STARK/SNARK | 若允许证明者彼此通信则 $\mathsf{MIP}$ 坍缩为 $\mathsf{IP}=\mathsf{PSPACE}$；量子纠缠反令表达力升至不可判定 |
 | PCP 定理与不可近似性 PCP / Inapproximability | $\mathsf{NP}=\mathrm{PCP}(O(\log n), O(1))$，等价于 Gap-3SAT $\mathsf{NP}$-难 | Hå{}stad 3-比特测试推 3-LIN 不可优于 $1/2+\varepsilon$、3-SAT 不可优于 $7/8+\varepsilon$ | 长码 + 布尔 Fourier 检验将第 5 章 BLR 升级为最优硬度归约 |
@@ -222,7 +222,7 @@
 | 零知识证明与 R1CS/QAP ZK / Sigma / SNARK | 完备性、知识可靠性（抽取器）与零知识性（无见证模拟器） | Schnorr $\Sigma$-协议 + Fiat–Shamir；R1CS 约束等价 QAP 多项式整除 | 复用随机数 $k$ 导致两次响应相减直接泄私钥；Python 验 QAP 整除 |
 | 门限共享与安全多方计算 Shamir Secret Sharing / MPC | $(t,n)$ 门限：$t-1$ 次随机多项式求值，少于 $t$ 份信息论零泄露 | 不经意传输（OT）+ Yao 混淆电路实现任意函数半诚实安全计算 | 必须在大素域 $\mathbb{F}_p$ 上执行插值，整数域会泄露商与范围信息 |
 | Impagliazzo 五世界与 UC 框架 Impagliazzo Worlds / UC | 依平均复杂度 $\mathsf{DistNP}$ 划分 Algorithmica 至 Cryptomania（Minicrypt 对称 vs Cryptomania 公钥）；UC 以环境区分器保并发任意组合安全 | 预言机分离揭示对称原语不足以黑盒构造公钥；UC 抵御多协议交错重放与并发攻击 | 纯标准模型下多项式时间 UC 实现一般两方计算不可能，须引入 CRS 等设立假设 |
-| 欧氏格、Minkowski 与 LLL Lattice / Minkowski / LLL | $\Lambda=B{\mathbb{Z}}^n$；Minkowski 界 $\lambda_1\le\sqrt{n}\det(\Lambda)^{1/n}$；LLL 满足尺度约简与 Lov\'asz 条件 | LLL 在多项式时间给出 $2^{(n-1)/2}$-近似最短向量 | 势能函数 $D$ 每次交换严格乘以 $<\sqrt{3/4}$（即 $D^2$ 乘以 $<3/4$）保证终止；Python LLL 求解背包实例 |
+| 欧氏格、Minkowski 与 LLL Lattice / Minkowski / LLL | $\Lambda=B{\mathbb{Z}}^n$；Minkowski 界 $\lambda_1\le\sqrt{n}\det(\Lambda)^{1/n}$；LLL 满足尺度约简与 Lovász 条件 | LLL 在多项式时间给出 $2^{(n-1)/2}$-近似最短向量 | 势能函数 $D$ 每次交换严格乘以 $<\sqrt{3/4}$（即 $D^2$ 乘以 $<3/4$）保证终止；Python LLL 求解背包实例 |
 | LWE 与全同态加密 LWE / GSW FHE | 给定 $(A, As+e\bmod q)$ 与均匀分布不可区分；量子/经典归约至最坏格问题 | GSW 特征向量密文支持不对称乘法噪声增长，自举刷新噪声 | 噪声累计超过 $q/4$ 导致解密失败；Python 追踪 LWE/GSW 噪声演化 |
 | McEliece、SPHINCS+ 与同源 McEliece / SPHINCS+ / Isogeny | Classic McEliece 依托隐藏二元 Goppa 码随机译码困难性；SPHINCS+ 以无状态超树与 FORS 仅靠哈希安全；同源密码依托超奇异曲线图寻路 | 与格并列后量子四大路线：McEliece 公钥大/密文极短，SPHINCS+ 公钥短，SQIsign 签名极短 | SIDH/SIKE 因公开挠点像已被经典多项式攻破，新方案须严格无挠点泄露 |
 | 高级密码原语：ABE、FE 与 iO ABE / FE / iO | ABE 按属性策略解密且抗合谋；FE 仅解密得函数值 $f(x)$；不可区分混淆（iO）使等价同规模电路混淆分布不可区分 | JLS 基于四项标准假设构出 iO，作为密码枢纽可导出 FE、NIZK 与 $\mathsf{PPAD}$ 难解性 | 更强的虚拟黑盒混淆（VBB）对一般电路不可能存在；纯格后量子 iO 仍为前沿难题 |

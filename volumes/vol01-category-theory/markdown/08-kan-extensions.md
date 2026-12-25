@@ -335,7 +335,7 @@ $$
 当 $F \dashv G$ 存在时，$G$ 作为右伴随保持右 Kan 扩张，故 $\operatorname{Ran}_G G \cong G \circ \operatorname{Ran}_G \mathrm{id}_{\mathcal{D}} \cong GF$，恰好复原了第 7 章的伴随诱导单子。当左伴随不存在时，余稠密单子依然可以非平凡地存在：
 
 - 域到交换环的嵌入 $I \colon \mathbf{Field} \hookrightarrow \mathbf{CRing}$ 没有左伴随（否则 $\mathbb{Z}$ 会有始域），但其余稠密单子存在且等于 $T^I(A) \cong \prod_{\mathfrak{p} \in \operatorname{Spec}(A)} \operatorname{Frac}(A/\mathfrak{p})$；
-- 有限集嵌入 $I \colon \mathbf{FinSet} \hookrightarrow \mathbf{Set}$ 同样没有左伴随，但它的余稠密单子 $\operatorname{Ran}_I I$ 恰好是**Stone–\v{C}ech 超滤子单子 $\beta$**（其 Eilenberg–Moore 代数正是紧 Hausdorff 空间 $\mathbf{cHaus}$）。
+- 有限集嵌入 $I \colon \mathbf{FinSet} \hookrightarrow \mathbf{Set}$ 同样没有左伴随，但它的余稠密单子 $\operatorname{Ran}_I I$ 恰好是**Stone–Čech 超滤子单子 $\beta$**（其 Eilenberg–Moore 代数正是紧 Hausdorff 空间 $\mathbf{cHaus}$）。
 
 同样地，同调代数与同伦论中的**总左/右导出函子** $\mathbf{L}F = \operatorname{Ran}_\gamma(\delta F)$ 与 $\mathbf{R}F = \operatorname{Lan}_\gamma(\delta F)$，本质上是沿着局部化函子 $\gamma \colon \mathcal{C} \to \operatorname{Ho}\mathcal{C}$ 所做的 Kan 扩张。
 

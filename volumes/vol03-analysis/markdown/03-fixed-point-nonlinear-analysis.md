@@ -130,7 +130,7 @@ $$
 
 由于 $Y$ 完备，$\mathcal{B}(X, Y)$ 本身也是 Banach 空间。记 $\mathrm{GL}(X, Y) \subseteq \mathcal{B}(X, Y)$ 为具有有界线性逆 $A^{-1} \in \mathcal{B}(Y, X)$ 的同构全体。
 
-> [!NOTE] 定义 3.7（Fréchet 微分与 G\^ateaux 变分）
+> [!NOTE] 定义 3.7（Fréchet 微分与 Gâteaux 变分）
 > 设 $U \subseteq X$ 为开集，$F : U \to Y$，$x \in U$。
 >
 > 1. 称 $F$ 在 $x$ 处 **Fréchet 可微**，若存在有界线性算子 $A \in \mathcal{B}(X, Y)$ 使得
@@ -140,7 +140,7 @@ $$
 > $$
 >
 >     此类 $A$ 若存在必唯一，记作 $DF(x)$ 或 $F'(x)$，称为 $F$ 在 $x$ 处的 **Fréchet 导数**。若 $x \mapsto DF(x)$ 为 $U \to \mathcal{B}(X, Y)$ 的连续映射，记 $F \in C^1(U, Y)$。
-> 2. 称 $F$ 在 $x$ 处沿方向 $h \in X$ 存在 **G\^ateaux 方向导数**，若极限
+> 2. 称 $F$ 在 $x$ 处沿方向 $h \in X$ 存在 **Gâteaux 方向导数**，若极限
 >
 > $$
 > \delta F(x; h) \coloneqq \lim_{t \to 0} \frac{F(x + t h) - F(x)}{t}
@@ -148,7 +148,7 @@ $$
 >
 >     在 $Y$ 中存在。
 
-显然 Fréchet 可微必蕴含在 $x$ 处连续且沿一切方向 G\^ateaux 可微（且 $\delta F(x; h) = DF(x)h$）。但反之远非如此：即使在 $\mathbb{R}^2$ 上，函数 $f(x, y) = \frac{x^2 y}{x^4 + y^2}$（$(x,y)\neq(0,0)$）、$f(0,0)=0$ 沿所有直线方向的 G\^ateaux 导数均存在，然而沿抛物线 $y = x^2$ 有 $f(x, x^2) = 1/2 \not\to 0$，连连续性都不成立。
+显然 Fréchet 可微必蕴含在 $x$ 处连续且沿一切方向 Gâteaux 可微（且 $\delta F(x; h) = DF(x)h$）。但反之远非如此：即使在 $\mathbb{R}^2$ 上，函数 $f(x, y) = \frac{x^2 y}{x^4 + y^2}$（$(x,y)\neq(0,0)$）、$f(0,0)=0$ 沿所有直线方向的 Gâteaux 导数均存在，然而沿抛物线 $y = x^2$ 有 $f(x, x^2) = 1/2 \not\to 0$，连连续性都不成立。
 
 > [!IMPORTANT] 命题 3.8（链式法则与 Banach 空间中值不等式）
 > 1. **链式法则**：若 $F : U \to V$ 在 $x \in U$ 处 Fréchet 可微且 $G : V \to Z$ 在 $F(x)$ 处 Fréchet 可微，则 $G \circ F$ 在 $x$ 处 Fréchet 可微且 $D(G \circ F)(x) = DG(F(x)) \circ DF(x)$。

@@ -344,14 +344,14 @@ $$
 >       \le \frac{w_G(K)}{w_G(B_2^d)}
 >       = \frac{W(K)}{W(B_2^d)}. \tag{18.12}
 > $$
-> 3. **（Blaschke–Santal\'o 不等式与极体宽度对偶）** 若 $K$ 关于原点中心对称（或将 Santal\'o 点移至原点），则体积乘积与高斯平均宽度乘积构成如下双向夹逼：
+> 3. **（Blaschke–Santaló 不等式与极体宽度对偶）** 若 $K$ 关于原点中心对称（或将 Santaló 点移至原点），则体积乘积与高斯平均宽度乘积构成如下双向夹逼：
 >
 > $$
 > \left(\frac{\operatorname{Vol}_d(K)\operatorname{Vol}_d(K^\circ)}{\operatorname{Vol}_d(B_2^d)^2}\right)^{1/d}
 >       \le 1
 >       \le \frac{w_G(K)\,w_G(K^\circ)}{w_G(B_2^d)^2}. \tag{18.13}
 > $$
-> 4. **（Brascamp–Lieb 泛函–熵对偶与张量容量）** 设 $B_j : {\mathbb{R}}^n \to {\mathbb{R}}^{n_j}$ 为满线性映射，$c_j > 0$（$1\le j\le m$）满足 $\sum_{j=1}^m c_j n_j = n$。最佳常数 $\operatorname{BL}(\mathbf{B}, \mathbf{c})$ 定义为使 $\int_{{\mathbb{R}}^n}\prod_{j=1}^m f_j(B_j x)^{c_j}\,\mathrm{d} x \le C\prod_{j=1}^m \|f_j\|_{L^1}^{c_j}$ 对一切非负可积 $f_j$ 成立的最小 $C$。则 $\operatorname{BL}(\mathbf{B}, \mathbf{c}) < \infty$ 当且仅当对一切子空间 $V\le{\mathbb{R}}^n$ 有 $\dim V \le \sum_j c_j\dim(B_j V)$；最优常数在中心高斯函数族上达到，且等于如下广义 Kempf–Ness 容量的倒数开方：
+> 4. **（Brascamp–Lieb 泛函–熵对偶与张量容量）** 设 $B_j : {\mathbb{R}}^n \to {\mathbb{R}}^{n_j}$ 为满线性映射，$c_j > 0$（$1\le j\le m$）满足 $\sum_{j=1}^m c_j n_j = n$。最佳常数 $\operatorname{BL}(\mathbf{B}, \mathbf{c})$ 定义为使 $\int_{{\mathbb{R}}^n}\prod_{j=1}^m f_j(B_j x)^{c_j}\,\mathrm{d} x \le C\prod_{j=1}^m \|f_j\|_{L^1}^{c_j}$ 对一切非负可积 $f_j$ 成立的最小 $C$。则 $\operatorname{BL}(\mathbf{B}, \mathbf{c}) < \infty$ 当且仅当对一切子空间 $V\le{\mathbb{R}}^n$ 有 $\dim V \le \sum_j c_j\dim(B_j V)$；最优常数由中心高斯函数族上的上确界决定，且等于如下广义 Kempf–Ness 容量的倒数开方：
 >
 > $$
 > \operatorname{BL}(\mathbf{B}, \mathbf{c})^{-2}
@@ -360,7 +360,7 @@ $$
 >
 >     等价地，该不等式对偶于微分熵次可加性 $h(X) \le \sum_{j=1}^m c_j h(B_j X) + \ln\operatorname{BL}(\mathbf{B},\mathbf{c})$（详见习题 18.5）。
 
-**证明.** (1) 为凸几何经典定理（可通过严格光滑支撑函数的椭圆型特征值扰动归纳导出）。由 (1) 立即推出 (2)：记第 $j$ 混合体积 $W_j(K) \coloneqq V(\underbrace{K,\dots,K}_{d-j}, \underbrace{B_2^d,\dots,B_2^d}_j)$，则 $W_0(K) = \operatorname{Vol}_d(K)$、$W_d(K) = \operatorname{Vol}_d(B_2^d)$，且平均宽度满足 $W_{d-1}(K)/\operatorname{Vol}_d(B_2^d) = w_G(K)/w_G(B_2^d)$。由 (1) 知数列 $j \mapsto W_j(K)$ 对数凹，即 $W_j(K)^2 \ge W_{j-1}(K)W_{j+1}(K)$，从而比值 $W_{j-1}(K)/W_j(K)$ 单调非增，推出
+**证明.** (1) 为凸几何经典定理（可通过严格光滑支撑函数的椭圆型特征值扰动归纳导出）。由 (1) 立即推出 (2)：记第 $j$ 混合体积 $W_j(K) \coloneqq V(\underbrace{K,\dots,K}_{d-j}, \underbrace{B_2^d,\dots,B_2^d}_j)$，则 $W_0(K) = \operatorname{Vol}_d(K)$、$W_d(K) = \operatorname{Vol}_d(B_2^d)$，且平均宽度满足 $W_{d-1}(K)/\operatorname{Vol}_d(B_2^d) = w_G(K)/w_G(B_2^d)$。由 (1) 知数列 $j \mapsto W_j(K)$ 对数凹，即 $W_j(K)^2 \ge W_{j-1}(K)W_{j+1}(K)$，从而比值 $W_{j-1}(K)/W_j(K)$ 单调非减，推出
 
 $$
 \frac{W_0(K)}{W_d(K)}
@@ -371,7 +371,7 @@ $$
 
   开 $d$ 次方即证 Urysohn 不等式 (18.12)。
 
-  (3) 左侧为经典 Blaschke–Santal\'o 不等式（经 Steiner 对称化归约至椭球）。右侧极体宽度下界甚至无需中心对称性，只需 $0\in\operatorname{int}(K)$：对任意 $g\neq 0$，令 $a \coloneqq s_{K^\circ}(g) > 0$，则 $\langle g/a, y\rangle \le 1$ 对一切 $y\in K^\circ$ 成立，由双极定理 $(K^\circ)^\circ = K$ 得 $g/a \in K$，从而 $s_K(g) \ge \langle g, g/a\rangle = \|g\|_2^2 / s_{K^\circ}(g)$。于是逐点有 $\|g\|_2 \le \sqrt{s_K(g)s_{K^\circ}(g)}$；取期望并应用 Cauchy–Schwarz 不等式立得
+  (3) 左侧为经典 Blaschke–Santaló 不等式（经 Steiner 对称化归约至椭球）。右侧极体宽度下界甚至无需中心对称性，只需 $0\in\operatorname{int}(K)$：对任意 $g\neq 0$，令 $a \coloneqq s_{K^\circ}(g) > 0$，则 $\langle g/a, y\rangle \le 1$ 对一切 $y\in K^\circ$ 成立，由双极定理 $(K^\circ)^\circ = K$ 得 $g/a \in K$，从而 $s_K(g) \ge \langle g, g/a\rangle = \|g\|_2^2 / s_{K^\circ}(g)$。于是逐点有 $\|g\|_2 \le \sqrt{s_K(g)s_{K^\circ}(g)}$；取期望并应用 Cauchy–Schwarz 不等式立得
 
 $$
 w_G(B_2^d) = \mathbb{E}\|g\|_2
@@ -397,7 +397,7 @@ $$
 > [!IMPORTANT] 命题 18.14（欧氏价格对渐近秩、矩阵乘法与交叉分解的定量界）
 > 设 $H(T; x)$ 为域 $k$ 上实 Hilbert 空间 $K$ 中的等距不变欧氏谱价格系统（定理 18.10(2)）。
 >
-> 1. **（渐近秩与次秩的几何夹逼）** 对任意非零 $k$ 阶张量 $T$ 及其在 $K$ 中正直径放置 $x = (x_1,\dots,x_r)$，渐近次秩与渐近秩满足
+> 1. **（渐近秩与次秩的几何夹逼）** 对任意非零 $r$ 阶张量 $T$ 及其在 $K$ 中正直径放置 $x = (x_1,\dots,x_r)$，渐近次秩与渐近秩满足
 >
 > $$
 > \log_2 \underset{\sim}{\mathrm{Q}}(T)

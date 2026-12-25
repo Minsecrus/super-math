@@ -33,7 +33,7 @@
 
 验证 Levinson 定理：固定 $k > 0$，记 $f_0(k) = e^{ika} g(k)$，其中 $g(k) = \cos(qa) - i\frac{k}{q}\sin(qa)$，且 $\delta_0(k) = -\arg f_0(k) = -ka - \arg g(k)$。考察参数 $k$ 从 $+\infty$ 连续降至 $0^+$ 时复向量 $f_0(k)$ 的辐角变化：
 \begin{enumerate}[leftmargin=1.8em]
-  \item 在 $k\to +\infty$ 时，$q = k + \frac{V_0}{2k} + O(k^{-3})$，故 $f_0(k) = 1 + \frac{i V_0 a}{2k} + O(k^{-2}) \to 1$，取 $\arg f_0(\infty) = 0$。
+  \item 在 $k\to +\infty$ 时，$q = k + \frac{V_0}{2k} + O(k^{-3})$，故 $f_0(k) = 1 - \frac{i V_0 a}{2k} + O(k^{-2}) \to 1$，取 $\arg f_0(\infty) = 0$。
   \item 令 $\theta(k) \coloneqq qa \in (X, \infty)$。注意到 $g(k)$ 穿越虚轴当且仅当 $\cos(qa) = 0$（此时 $\operatorname{Im} g(k) = -\frac{k}{q}\sin(qa)$）；穿越实轴当且仅当 $\sin(qa) = 0$。因 $\tan(ka+\delta_0) = \frac{k}{q}\tan(qa)$ 且在 $k\to\infty$ 时 $qa - (ka+\delta_0) \to 0$，又 $k/q \in (0, 1)$，故在每个使 $\cos(qa)=0$ 的点处 $\tan(ka+\delta_0)$ 同步发散，使差值 $qa - (ka + \delta_0(k))$ 对一切 $k > 0$ 恒严格保持在 $(-\frac{\pi}{2}, \frac{\pi}{2})$ 内而绝不跨越任何 $\frac{\pi}{2} + m\pi$ 支点。
   \item 当 $(n_0 - \frac{1}{2})\pi < X < (n_0 + \frac{1}{2})\pi$ 时，$k\to 0^+$ 时 $\frac{k}{q}\tan(qa) \to 0$，而 $qa \to X$ 落入 $\bigl((n_0-\frac{1}{2})\pi, (n_0+\frac{1}{2})\pi\bigr)$，因此同支连续极限迫使 $0 + \delta_0(0^+) = n_0\pi$，即 $\delta_0(0) - \delta_0(\infty) = \pi n_0$。
   \item 当处于临界点 $X = (m + \frac{1}{2})\pi$（$m\in\N_0$）时，恰有 $n_0 = m$ 个严格负能束缚态，而在 $k\to 0^+$ 时 $\cos(qa) = \cos\bigl(X + \frac{k^2 a}{2\sqrt{V_0}} + \cdots\bigr) = O(k^2)$，同时 $-\frac{ik}{q}\sin(qa) = (-1)^{m+1} i\frac{k}{\sqrt{V_0}} + O(k^3)$，故 $f_0(k) = (-1)^{m+1} i\frac{k}{\sqrt{V_0}} + O(k^2)$ 在原点有一阶零点，且 $\tan(ka + \delta_0(k)) = \frac{k}{q}\tan(qa) \sim \frac{k}{\sqrt{V_0}}\cdot\frac{2\sqrt{V_0}}{-k^2 a} \to -\infty$，由此 $ka + \delta_0(k) \to (m + \frac{1}{2})\pi$，精确验证 $\delta_0(0) - \delta_0(\infty) = \pi(n_0 + \frac{1}{2})$。
@@ -66,9 +66,9 @@
 \]
 于是 $\|V e^{-itH_0}\phi\|_{L^2(\R^3)} \ge \|V\mathbf{1}_{|x|\ge R_0}\psi(\cdot,t)\|_{L^2} \sim \frac{|\gamma|\,(2\pi^{3/2})^{1/2}}{2|t|}$。因 $\int_1^T t^{-1}\,\dd t = \ln T \to +\infty$，Cook 积分 $\int_1^\infty \|V e^{-itH_0}\phi\|_{L^2}\,\dd t$ 呈对数发散。
 
-更一般地，对任意非零 $\phi\in\Sch(\R^3)$ 与幂律衰减尾 $V(x) \sim \gamma |x|^{-\alpha}$（$\alpha > 0$），自由波包满足大时间渐近表示 $\psi(x,t) \sim (2it)^{-3/2}\widehat{\phi}(x/(2t)) e^{i|x|^2/(4t)}$（群速度分布 $x\approx 2\xi t$），作变量代换 $\xi = x/(2t)$ 得
+更一般地，对任意满足 $0\notin\supp\widehat{\phi}$ 的非零 $\phi\in\Sch(\R^3)$ 与幂律衰减尾 $V(x) \sim \gamma |x|^{-\alpha}$（$\alpha > 0$），自由波包满足大时间渐近表示 $\psi(x,t) \sim (2it)^{-3/2}\widehat{\phi}(x/(2t)) e^{i|x|^2/(4t)}$（群速度分布 $x\approx 2\xi t$），作变量代换 $\xi = x/(2t)$ 得
 \[
-  \bigl\||x|^{-\alpha} e^{-itH_0}\phi\bigr\|_{L^2(\R^3)}
+  \bigl\|\mathbf{1}_{|x|\ge R_0}|x|^{-\alpha} e^{-itH_0}\phi\bigr\|_{L^2(\R^3)}
   \sim \frac{1}{(2|t|)^\alpha}\left(\int_{\R^3}\frac{|\widehat{\phi}(\xi)|^2}{|\xi|^{2\alpha}}\,\dd^3\xi\right)^{1/2}
   = C_{\phi,\alpha}\,|t|^{-\alpha}.
 \]

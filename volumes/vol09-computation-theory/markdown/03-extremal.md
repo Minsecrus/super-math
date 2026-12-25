@@ -5,18 +5,18 @@
 >
 > 本章按三条互补的思想脉络展开极值与结构图论：
 >
-> 1. **极值与 Ramsey 刚性**：由局部鸽巢递推导出 Ramsey 数上界，再用归纳、Zykov 对称化与概率三种截然不同的证法确立 Tur\'an 定理，并经 Erd\H{o}s–Stone–Simonovits 定理将任意非二部禁图的渐近边密度完全化归为色数。
+> 1. **极值与 Ramsey 刚性**：由局部鸽巢递推导出 Ramsey 数上界，再用归纳、Zykov 对称化与概率三种截然不同的证法确立 Turán 定理，并经 Erdős–Stone–Simonovits 定理将任意非二部禁图的渐近边密度完全化归为色数。
 > 2. **正则分解与结构骨架**：Szemerédi 正则性引理揭示任何稠密图无论多么杂乱，都可划分为常数个类随机块，从而借三角形移除引理把“局部稀有”转化为“整体可删”；在稀疏侧，平面图 Euler 公式、五色定理与树宽则给出清晰的拓扑-树状骨架。
 > 3. **线性代数与信息论压缩**：当组合双计数触及瓶颈时，将集合族映入有限域向量空间（奇偶城、Frankl–Wilson 多项式方法）或引入随机变量的 Shannon 熵（Shearer 不等式），能以简洁的维数与熵的次可加性直接给出组合规模上界。
 
-## 3.1 Ramsey 上下界、Tur\'an 定理与 Erd\H{o}s–Stone–Simonovits
+## 3.1 Ramsey 上下界、Turán 定理与 Erdős–Stone–Simonovits
 
 约定本章讨论的图 $G=(V,E)$ 均为有限简单无向图，记顶点数 $v(G)=|V|$、边数 $e(G)=|E|$，补图为 $\overline{G}$。
 
 > [!NOTE] 定义 3.1（邻域、子图、独立集与极值数）
 > 设 $G=(V,E)$ 为简单图。顶点 $v\in V$ 的**开邻域**（open neighborhood）定义为 $N_G(v)\coloneqq\{u\in V : uv\in E\}$，度为 $d_G(v)\coloneqq|N_G(v)|$。称 $H=(V',E')$ 为 $G$ 的**子图**，若 $V'\subseteq V$ 且 $E'\subseteq E$；若 $E'$ 恰为 $E$ 中两端均落于 $V'$ 的全部边，则称 $H=G[V']$ 为由 $V'$ 张成的**诱导子图**（induced subgraph）。若 $I\subseteq V$ 内部无边，则称 $I$ 为**独立集**（independent set），最大独立集大小记为 $\alpha(G)$；若 $K\subseteq V$ 两两相邻，则称 $K$ 为团，最大团大小记为 $\omega(G)$。
 >
-> 给定禁图 $H$，称不含 $H$ 作为子图的图是 **$H$-自由**（$H$-free）的，并定义**极值数**（Tur\'an 数）为
+> 给定禁图 $H$，称不含 $H$ 作为子图的图是 **$H$-自由**（$H$-free）的，并定义**极值数**（Turán 数）为
 >
 > $$
 > \mathrm{ex}(n, H) \coloneqq \max\bigl\{e(G) : v(G)=n,\ G\text{ 为 }H\text{-自由}\bigr\}.
@@ -24,9 +24,9 @@
 
 在极值图论中，另一端的基本问题是保证必然出现同色子结构的最小规模。
 
-> [!NOTE] 定义 3.2（Ramsey 数与 Tur\'an 图）
+> [!NOTE] 定义 3.2（Ramsey 数与 Turán 图）
 > 1. 对正整数 $s,t\ge 1$，定义**Ramsey 数** $R(s,t)$ 为最小的正整数 $N$，使得对完全图 $K_N$ 的边作任意红蓝二着色，必存在红团 $K_s$ 或蓝团 $K_t$。
-> 2. 对整数 $n\ge 1$ 与 $r\ge 1$，定义 **Tur\'an 图** $T_{n,r}$ 为将 $n$ 个顶点尽可能均匀划分为 $r$ 个独立部（各部大小相差至多 $1$，即 $\lfloor n/r\rfloor$ 或 $\lceil n/r\rceil$）后，在所有不同部顶点间连满边所得的完全 $r$-部图。特别地，当 $r=2$ 时 $T_{n,2}=K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$ 为平衡**完全二部图**。
+> 2. 对整数 $n\ge 1$ 与 $r\ge 1$，定义 **Turán 图** $T_{n,r}$ 为将 $n$ 个顶点尽可能均匀划分为 $r$ 个独立部（各部大小相差至多 $1$，即 $\lfloor n/r\rfloor$ 或 $\lceil n/r\rceil$）后，在所有不同部顶点间连满边所得的完全 $r$-部图。特别地，当 $r=2$ 时 $T_{n,2}=K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$ 为平衡**完全二部图**。
 
 > [!IMPORTANT] 定理 3.3（Ramsey 递推上界与对角二项界）
 > 对所有整数 $s,t\ge 2$，Ramsey 数 $R(s,t)$ 存在且满足递推不等式
@@ -49,9 +49,9 @@
 
 作为对比，第 4 章将用概率一阶矩给出指数下界 $R(k,k) > 2^{k/2}$（对 $k\ge 3$），将对角 Ramsey 数夹在 $[2^{k/2}, 4^k]$ 之间。
 
-下面转入极值图论的核心结果——Tur\'an 定理。我们用三种不同方法给出完整证明，分别体现结构归纳、局部对称化与概率方法的思路。
+下面转入极值图论的核心结果——Turán 定理。我们用三种不同方法给出完整证明，分别体现结构归纳、局部对称化与概率方法的思路。
 
-> [!IMPORTANT] 定理 3.4（Tur\'an 定理）
+> [!IMPORTANT] 定理 3.4（Turán 定理）
 > 对任意整数 $n,r\ge 1$，任意 $n$-顶点 $K_{r+1}$-自由图 $G$ 满足
 >
 > $$
@@ -108,7 +108,7 @@ $$
 
 若禁图 $H$ 不再是完全图，而是任意一般简单图，其渐近极值密度如何？当 $H$ 为二部图（$\chi(H)=2$）时，边数为次二次阶；当 $\chi(H)\ge 3$ 时，色数唯一决定渐近密度。
 
-> [!IMPORTANT] 定理 3.5（K\H{o}v\'ari–S\'os–Tur\'an 与 Erd\H{o}s–Stone–Simonovits 定理）
+> [!IMPORTANT] 定理 3.5（Kővári–Sós–Turán 与 Erdős–Stone–Simonovits 定理）
 > 1. **KST 二部图上界**：对任意正整数 $2\le s\le t$，存在仅依赖 $s,t$ 的常数使
 >
 > $$
@@ -116,7 +116,7 @@ $$
 > $$
 >
 >   特别地，对 $4$-圈 $C_4=K_{2,2}$ 有精确界 $\mathrm{ex}(n, C_4) \le \frac{n}{4}\bigl(1+\sqrt{4n-3}\bigr)$。
-> 2. **Erd\H{o}s–Stone–Simonovits 定理**：对任意含至少一条边的固定图 $H$，
+> 2. **Erdős–Stone–Simonovits 定理**：对任意含至少一条边的固定图 $H$，
 >
 > $$
 > \mathrm{ex}(n, H) = \left(1 - \frac{1}{\chi(H)-1} + o(1)\right)\frac{n^2}{2}, \qquad n\to\infty. \tag{3.3}
@@ -136,7 +136,7 @@ $$
 
 取 $s$ 次方根即得 $\bar{d} \le (t-1)^{1/s} n^{1-1/s} + s-1$，乘以 $n/2$ 即证。对 $s=t=2$，直接展开 $\sum_v \binom{d(v)}{2} \ge \frac{n}{2}\bar{d}(\bar{d}-1)$ 与上界 $\binom{n}{2}$ 解二次不等式立得 $\mathrm{ex}(n,C_4)\le \frac{n}{4}(1+\sqrt{4n-3})$。
 
-**(2) 由 Erd\H{o}s–Stone 扩张定理推导 ESS**。记 $r\coloneqq\chi(H)-1\ge 1$。下界立得：Tur\'an 图 $T_{n,r}$ 色数为 $r<\chi(H)$，不可能包含 $H$ 作为子图，故 $\mathrm{ex}(n,H)\ge e(T_{n,r})=(1-\frac{1}{r}-o(1))\frac{n^2}{2}$。上界调用经典的 Erd\H{o}s–Stone 定理（亦可用第 3.2 节的正则性引理加 Tur\'an 计数直接导出）：对任意固定 $r\ge 1, t\ge 1$ 与 $\varepsilon>0$，当 $n$ 充分大时，任何边数超过 $(1-\frac{1}{r}+\varepsilon)\frac{n^2}{2}$ 的 $n$-顶点图必含完全 $(r+1)$-部扩张图 $K_{r+1}(t)$（每部大小 $t$）。令 $t\coloneqq v(H)$，则 $H$ 必是 $K_{\chi(H)}(t)=K_{r+1}(t)$ 的子图，故 $\mathrm{ex}(n,H)\le \mathrm{ex}(n, K_{r+1}(t)) \le (1-\frac{1}{r}+\varepsilon)\frac{n^2}{2}$。结合上下界即证 (3.3)。 $\blacksquare$
+**(2) 由 Erdős–Stone 扩张定理推导 ESS**。记 $r\coloneqq\chi(H)-1\ge 1$。下界立得：Turán 图 $T_{n,r}$ 色数为 $r<\chi(H)$，不可能包含 $H$ 作为子图，故 $\mathrm{ex}(n,H)\ge e(T_{n,r})=(1-\frac{1}{r}-o(1))\frac{n^2}{2}$。上界调用经典的 Erdős–Stone 定理（亦可用第 3.2 节的正则性引理加 Turán 计数直接导出）：对任意固定 $r\ge 1, t\ge 1$ 与 $\varepsilon>0$，当 $n$ 充分大时，任何边数超过 $(1-\frac{1}{r}+\varepsilon)\frac{n^2}{2}$ 的 $n$-顶点图必含完全 $(r+1)$-部扩张图 $K_{r+1}(t)$（每部大小 $t$）。令 $t\coloneqq v(H)$，则 $H$ 必是 $K_{\chi(H)}(t)=K_{r+1}(t)$ 的子图，故 $\mathrm{ex}(n,H)\le \mathrm{ex}(n, K_{r+1}(t)) \le (1-\frac{1}{r}+\varepsilon)\frac{n^2}{2}$。结合上下界即证 (3.3)。 $\blacksquare$
 
 #### 例 3.6（精确 Ramsey 值 $R(3,3)=6$、$R(3,4)=9$ 与 Fano 无 $C_4$ 极值构造）
 
@@ -162,7 +162,7 @@ $$
 
 将图的边（$2$-元子集）推广至 $k$-一致超图（即集合族 $\mathcal{F}\subseteq\binom{[n]}{k}$），便进入**极值集合论**（extremal set theory）的核心领域，以下三大定理分别刻画相交约束、影子压缩与无交花瓣结构。
 
-> [!IMPORTANT] 定理 3.8（Erd\H{o}s–Ko–Rado（EKR）相交族定理）
+> [!IMPORTANT] 定理 3.8（Erdős–Ko–Rado（EKR）相交族定理）
 > 设整数 $n\ge 2k\ge 2$，$\mathcal{F}\subseteq\binom{[n]}{k}$ 为**相交族**（即对任意 $A,B\in\mathcal{F}$ 均有 $A\cap B\neq\emptyset$）。则
 >
 > $$
@@ -182,14 +182,14 @@ $$
 
 比较两端立得 $|\mathcal{F}|\cdot k!(n-k)!\le k(n-1)!$，整理即证 $|\mathcal{F}|\le \frac{(n-1)!}{(k-1)!(n-k)!}=\binom{n-1}{k-1}$。 $\blacksquare$
 
-> [!IMPORTANT] 定理 3.9（Kruskal–Katona 影子定理与 Erd\H{o}s–Rado 向日葵引理）
+> [!IMPORTANT] 定理 3.9（Kruskal–Katona 影子定理与 Erdős–Rado 向日葵引理）
 > 1. **Kruskal–Katona 影子定理**：对 $k$-一致集合族 $\mathcal{F}\subseteq\binom{[n]}{k}$，定义其**下影子**（lower shadow）为 $\partial\mathcal{F}\coloneqq\{B\in\binom{[n]}{k-1} : \exists A\in\mathcal{F},\ B\subset A\}$。将 $|\mathcal{F}|$ 唯一表为 $k$-级联和 $|\mathcal{F}|=\binom{a_k}{k}+\binom{a_{k-1}}{k-1}+\dots+\binom{a_t}{t}$（$a_k>a_{k-1}>\dots>a_t\ge t\ge 1$），则
 >
 > $$
 > |\partial\mathcal{F}| \ge \binom{a_k}{k-1}+\binom{a_{k-1}}{k-2}+\dots+\binom{a_t}{t-1},
 > $$
 >
->   等号在反字典序（colex）初始段处取到。其光滑实数形式（Lov\'asz 形式）为：若 $|\mathcal{F}|=\binom{x}{k}\coloneqq\frac{x(x-1)\cdots(x-k+1)}{k!}$（实数 $x\ge k$），则 $|\partial\mathcal{F}|\ge \binom{x}{k-1}$。
+>   等号在反字典序（colex）初始段处取到。其光滑实数形式（Lovász 形式）为：若 $|\mathcal{F}|=\binom{x}{k}\coloneqq\frac{x(x-1)\cdots(x-k+1)}{k!}$（实数 $x\ge k$），则 $|\partial\mathcal{F}|\ge \binom{x}{k-1}$。
 > 2. **向日葵引理（Sunflower Lemma）**：称 $p$ 个互异集合 $S_1,\dots,S_p$ 构成一朵**$p$-向日葵**（$p$-sunflower），若存在公共**花芯** $Y$ 使一切 $i\neq j$ 均满足 $S_i\cap S_j=Y$（即花瓣 $S_i\setminus Y$ 两两不相交）。任意满足 $|\mathcal{F}| > k!\,(p-1)^k$ 的 $k$-一致集合族 $\mathcal{F}$ 必包含一朵 $p$-向日葵。
 
 **证明.** (1) Kruskal–Katona 定理的核心证法是**压缩移位**（shifting / compression）：反复用小指标替换集合中的大指标以把 $\mathcal{F}$ 推向左压缩族而不增大 $|\partial\mathcal{F}|$，再对维数作归纳。
@@ -326,9 +326,9 @@ $$
 
 另一类与树宽并行、却可包含任意稠密图的核心结构图类是完美图，其研究在组合结构与凸优化（半定规划）之间架起了直接桥梁。
 
-> [!NOTE] 定义 3.19（完美图、奇洞与 Lov\'asz $\vartheta$ 函数）
+> [!NOTE] 定义 3.19（完美图、奇洞与 Lovász $\vartheta$ 函数）
 > 1. 对任意图 $G$ 恒有 $\omega(G)\le \chi(G)$。若对 $G$ 的每一个诱导子图 $H$ 均满足等式 $\chi(H)=\omega(H)$，则称 $G$ 为**完美图**（perfect graph）。例如二部图、弦图与比较图（可比偏序图）均为完美图，而长 $2k+1\ge 5$ 的诱导奇圈称为**奇洞**（odd hole），其补图称为**奇反洞**（odd antihole），二者皆不完美（$\omega(C_{2k+1})=2<3=\chi(C_{2k+1})$）。
-> 2. 对 $n$ 顶点图 $G=(V,E)$，称单位向量族 $\{u_v\}_{v\in V}\subset{\mathbb{R}}^d$ 为 $G$ 的**标准正交表示**，若任意不相邻两顶点 $v\not\sim w$ 满足 $u_v^\top u_w=0$。定义 **Lov\'asz $\vartheta$ 函数**为
+> 2. 对 $n$ 顶点图 $G=(V,E)$，称单位向量族 $\{u_v\}_{v\in V}\subset{\mathbb{R}}^d$ 为 $G$ 的**标准正交表示**，若任意不相邻两顶点 $v\not\sim w$ 满足 $u_v^\top u_w=0$。定义 **Lovász $\vartheta$ 函数**为
 >
 > $$
 > \begin{aligned}
@@ -340,9 +340,9 @@ $$
 >
 >   其中 $J=\mathbf{1}\mathbf{1}^\top$，右端等价表述为标准半定规划（SDP，参见卷十第 11 章）。
 
-> [!IMPORTANT] 定理 3.20（强完美图定理与 Lov\'asz 三明治定理）
-> 1. **强完美图定理（SPGT）**：图 $G$ 为完美图当且仅当 $G$ 是 Berge 图，即 $G$ 既不含奇洞也不含奇反洞作为诱导子图（特别蕴含 Lov\'asz 弱完美图定理：$G$ 完美当且仅当其补图 $\overline{G}$ 完美）。
-> 2. **Lov\'asz $\vartheta$ 三明治定理**：对任意有限简单图 $G$，成立夹逼不等式
+> [!IMPORTANT] 定理 3.20（强完美图定理与 Lovász 三明治定理）
+> 1. **强完美图定理（SPGT）**：图 $G$ 为完美图当且仅当 $G$ 是 Berge 图，即 $G$ 既不含奇洞也不含奇反洞作为诱导子图（特别蕴含 Lovász 弱完美图定理：$G$ 完美当且仅当其补图 $\overline{G}$ 完美）。
+> 2. **Lovász $\vartheta$ 三明治定理**：对任意有限简单图 $G$，成立夹逼不等式
 >
 > $$
 > \omega(G) \le \vartheta(\overline{G}) \le \chi(G)
@@ -711,20 +711,20 @@ n=10 C4-free max edges: 16 (KST<=17)
 Fano 7x7 C4-free: 21 edges, maximal=true
 ```
 
-程序在毫秒级内完成了四项独立验证：遍历 $K_6$ 全部 $2^{15}=32\,768$ 种二着色后避免单色三角形的构型数为 $0$；$8$-点循环图 $M_8$ 同时避开红 $K_3$ 与蓝 $K_4$；在 $n=10$ 上局部搜索精准找到边数为 $33$ 的无 $K_4$ 图（恰等于 Tur\'an 图 $T_{10,3}=K_{4,3,3}$ 的精确极值）以及边数为 $16$ 的无 $C_4$ 图（精确值 $\mathrm{ex}(10,C_4)=16$，紧贴 KST 上界 $\lfloor\frac{10}{4}(1+\sqrt{37})\rfloor=17$）；最后 Fano $7\times 7$ 二部图补入任意一条缺边都会触发 $C_4$，直观展现了代数组合构造的饱和刚性。
+程序在毫秒级内完成了四项独立验证：遍历 $K_6$ 全部 $2^{15}=32\,768$ 种二着色后避免单色三角形的构型数为 $0$；$8$-点循环图 $M_8$ 同时避开红 $K_3$ 与蓝 $K_4$；在 $n=10$ 上局部搜索精准找到边数为 $33$ 的无 $K_4$ 图（恰等于 Turán 图 $T_{10,3}=K_{4,3,3}$ 的精确极值）以及边数为 $16$ 的无 $C_4$ 图（精确值 $\mathrm{ex}(10,C_4)=16$，紧贴 KST 上界 $\lfloor\frac{10}{4}(1+\sqrt{37})\rfloor=17$）；最后 Fano $7\times 7$ 二部图补入任意一条缺边都会触发 $C_4$，直观展现了代数组合构造的饱和刚性。
 
 > [!NOTE] 多维视角与跨卷贯通：极值结构与算法复杂度的双向桥接
 > 本章的极值、正则性与代数/熵方法在全书中承上启下：
 >
 > 1. **代数与线性空间接口**：奇偶城与 Frankl–Wilson 定理将卷四第 1 章的有限域矩阵秩与多线性多项式维数转化为紧致的组合上界，同一多项式方法亦将驱动第 13 章的 Schwartz–Zippel 检验与第 17 章的 Reed–Muller 码构造。
-> 2. **概率与随机图接口**：Tur\'an 定理的随机排列证法（Caro–Wei 型界）预演了第 4 章的概率方法；而 $R(k,k)$ 的指数下界与无短圈高色数图的存在性将在第 4 章通过一阶矩与删除法给出证明。
+> 2. **概率与随机图接口**：Turán 定理的随机排列证法（Caro–Wei 型界）预演了第 4 章的概率方法；而 $R(k,k)$ 的指数下界与无短圈高色数图的存在性将在第 4 章通过一阶矩与删除法给出证明。
 > 3. **性质检验与参数化算法接口**：三角形移除引理是第 5 章稠密图性质检验（常数次采样区分无三角形与远离无三角形）的直接理论基石；平面图结构与树宽 $\mathrm{tw}(G)$ 则为第 12 章的动态规划与固定参数可解（$\mathsf{FPT}$）算法提供结构参数。
 
 ## 本章习题
 
 1. **3.1** **[基础]**  计算 $n=11$ 顶点无 $K_4$ 简单图的最大边数 $\mathrm{ex}(11, K_4)$ 及 $n=7$ 顶点无三角形图的最大边数 $\mathrm{ex}(7, K_3)$，给出唯一的极值图结构并核对二次上界 $(1-1/r)n^2/2$ 的余差。
 2. **3.2** **[基础]**  证明任意 $n\ge 3$ 顶点的简单二部平面图满足 $e\le 2n-4$，由此推出 $K_{3,3}$ 非平面；设 Petersen 图 $P$ 以 $\{1,2,3,4,5\}$ 的全部 $2$-元子集为顶点，两顶点相邻当且仅当对应子集不相交，分别求五圈 $C_5$ 与 $P$ 的色数 $\chi$ 及边色数 $\chi'$。
-3. **3.3** **[进阶]**  设图 $G$ 为 $n$ 顶点 $K_{r+1}$-自由图，用数学归纳法（对 $n$ 每次删去一个 $r$-团 $K_r$，而非正文对 $r$ 的归纳）重新给出 Tur\'an 定理 $e(G)\le e(T_{n,r})$ 的完整证明。
+3. **3.3** **[进阶]**  设图 $G$ 为 $n$ 顶点 $K_{r+1}$-自由图，用数学归纳法（对 $n$ 每次删去一个 $r$-团 $K_r$，而非正文对 $r$ 的归纳）重新给出 Turán 定理 $e(G)\le e(T_{n,r})$ 的完整证明。
 4. **3.4** **[进阶]**  证明任意不含 $K_3$ 的 $n$ 顶点图满足边数 $m\le\lfloor n^2/4\rfloor$ 的另类 Cauchy–Schwarz 证法（对每条边 $uv$ 利用 $d(u)+d(v)\le n$），并严格证明当 $n=2k$ 为偶数时取等图在同构意义下唯一为 $K_{k,k}$。
 5. **3.5** **[挑战]**  证明三色三角形 Ramsey 数满足递推上界 $R(3,3,3)\le 17$（即对 $K_{17}$ 的边作红、蓝、绿三着色必现单色三角形）；并利用有限域 $\mathbb{F}_{16}$ 乘法群中的三次剩余陪集划分构造 $K_{16}$ 的三着色，说明 $R(3,3,3)=17$。
-6. **3.6** **[编程]**  编写自包含 Python（NumPy）程序实现两项代数与信息论核验：(1) 在 $\mathbb{F}_2$ 上编写高斯消元求秩函数，验证奇偶城满秩构造（$m=n$ 时 $MM^\top\equiv I_n\pmod 2$）与 Eventown 指数族（$n=8$ 时 $2^4=16$ 个偶交偶大小子集满足 $MM^\top\equiv 0\pmod 2$ 且 $\operatorname{rank}_{\mathbb{F}_2}(M)=4$）；(2) 在完全图 $K_n$、Tur\'an 图 $T_{n,3}$ 及伪随机稠密图上统计精确三角形数 $T(G)$，核对推论 3.25 的 Shearer 上界 $T(G)\le (2m)^{3/2}/6$ 并输出比值表（含 `assert` 核验）。
+6. **3.6** **[编程]**  编写自包含 Python（NumPy）程序实现两项代数与信息论核验：(1) 在 $\mathbb{F}_2$ 上编写高斯消元求秩函数，验证奇偶城满秩构造（$m=n$ 时 $MM^\top\equiv I_n\pmod 2$）与 Eventown 指数族（$n=8$ 时 $2^4=16$ 个偶交偶大小子集满足 $MM^\top\equiv 0\pmod 2$ 且 $\operatorname{rank}_{\mathbb{F}_2}(M)=4$）；(2) 在完全图 $K_n$、Turán 图 $T_{n,3}$ 及伪随机稠密图上统计精确三角形数 $T(G)$，核对推论 3.25 的 Shearer 上界 $T(G)\le (2m)^{3/2}/6$ 并输出比值表（含 `assert` 核验）。

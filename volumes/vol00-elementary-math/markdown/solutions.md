@@ -527,7 +527,7 @@ $$
 x^2 = u^2 - v^2, \qquad y^2 = 2uv, \qquad z = u^2 + v^2.
 $$
 
-  从第一式得 $x^2 + v^2 = u^2$，且因 $\gcd(u, v) = 1$，三元组 $(x, v, u)$ 再次构成**本原**勾股数组。又因 $x$ 为奇数，必然 $v$ 为偶数、$u$ 为奇数（$u, v$ 一奇一偶；若 $v$ 奇 $u$ 偶，则 $x^2 = u^2 - v^2 \equiv -1 \pmod{4}$，矛盾）。对 $(x, v, u)$ 第二次应用参数化，存在互素且一奇一偶的正整数 $r > s > 0$ 使得
+  从第一式得 $x^2 + v^2 = u^2$，且因 $\gcd(u, v) = 1$，三元组 $(x, v, u)$ 再次构成**本原**勾股数组。又因 $x$ 为奇数，$u, v$ 一奇一偶；若 $v$ 奇 $u$ 偶，则 $x^2 = u^2 - v^2 \equiv -1 \pmod{4}$，矛盾，故 $v$ 为偶数、$u$ 为奇数。对 $(x, v, u)$ 第二次应用参数化，存在互素且一奇一偶的正整数 $r > s > 0$ 使得
 
 $$
 x = r^2 - s^2, \qquad v = 2rs, \qquad u = r^2 + s^2.
@@ -1515,7 +1515,7 @@ $$
 \frac{x + \cos x}{x - \sin x} = \frac{1 + \frac{\cos x}{x}}{1 - \frac{\sin x}{x}}.
 $$
 
-  因 $|\cos x| \le 1, |\sin x| \le 1$，当 $x \to \infty$ 时 $\frac{\cos x}{x} \to 0$ 且 $\frac{\sin x}{x} \to 0$，故原极限等于 $\frac{1 + 0}{1 - 0} = 1$。若盲目套用 L'H\^opital 法则，导数之比为 $\frac{1 - \sin x}{1 - \cos x}$——分母在 $x = 2k\pi$ 处周期性为零（甚至连“分母导数非零”的条件都违背），且比值在 $[0, +\infty)$ 上剧烈震荡无极限，因此不能使用。
+  因 $|\cos x| \le 1, |\sin x| \le 1$，当 $x \to \infty$ 时 $\frac{\cos x}{x} \to 0$ 且 $\frac{\sin x}{x} \to 0$，故原极限等于 $\frac{1 + 0}{1 - 0} = 1$。若盲目套用 L'Hôpital 法则，导数之比为 $\frac{1 - \sin x}{1 - \cos x}$——分母在 $x = 2k\pi$ 处周期性为零（甚至连“分母导数非零”的条件都违背），且比值在 $[0, +\infty)$ 上剧烈震荡无极限，因此不能使用。
 
 ### 10.3
 
@@ -1559,7 +1559,7 @@ $$
 \int_1^R \frac{\ln x}{x^2}\,\mathrm{d} x = \left[-\frac{\ln x}{x}\right]_1^R + \int_1^R \frac{\mathrm{d} x}{x^2} = -\frac{\ln R}{R} + \left(1 - \frac{1}{R}\right).
 $$
 
-  当 $R \to \infty$ 时，由 L'H\^opital 法则 $\lim_{R\to\infty}\frac{\ln R}{R} = \lim_{R\to\infty}\frac{1/R}{1} = 0$，且 $1/R \to 0$。故该反常积分收敛，精确值为 $1$。
+  当 $R \to \infty$ 时，由 L'Hôpital 法则 $\lim_{R\to\infty}\frac{\ln R}{R} = \lim_{R\to\infty}\frac{1/R}{1} = 0$，且 $1/R \to 0$。故该反常积分收敛，精确值为 $1$。
 
 ### 10.5
 
@@ -1957,7 +1957,7 @@ exact_vol = 4.0 * math.pi / 3.0
 print(f"MC ball vol={est_vol:.5f}, exact={exact_vol:.5f}, rel_err={abs(est_vol-exact_vol)/exact_vol:.2e}")
 ```
 
-  运行结果显示：单位圆盘 Green 定理左右两端均与 $3\pi/2 \approx 4.71238898$ 吻合（网格误差约 $10^{-5}$ 以内）；漩涡场绕原点的环量等于 $2\pi$，而绕不包围原点的圆周 $(2, 0)$ 环量为浮点零（约 $10^{-16}$）；$200000$ 点蒙特卡洛采样估得单位球体积接近 $4\pi/3 \approx 4.18879$，相对误差在 $10^{-3}$ 量级（按 $O(N^{-1/2})$ 衰减）。
+  运行结果显示：单位圆盘 Green 定理左右两端均与 $3\pi/2 \approx 4.71238898$ 吻合，网格误差在 $10^{-5}$ 量级以内；漩涡场绕原点的环量等于 $2\pi$，而绕不包围原点的圆周 $(2, 0)$ 环量为浮点零（约 $10^{-16}$）；$200000$ 点蒙特卡洛采样估得单位球体积接近 $4\pi/3 \approx 4.18879$，相对误差在 $10^{-3}$ 量级（按 $O(N^{-1/2})$ 衰减）。
 
 ## 第 13 章
 

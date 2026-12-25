@@ -38,7 +38,7 @@
 4. $p\Vdash^* (\neg\varphi)$ 当且仅当不存在 $q\le p$ 使 $q\Vdash^*\varphi$；
 5. $p\Vdash^* (\exists x\,\varphi(x,\vec\tau))$ 当且仅当集合 $\{q\le p : \exists\sigma\in M^{\mathbb{P}}\,(q\Vdash^*\varphi(\sigma,\vec\tau))\}$ 在 $p$ 下方稠密。
 
-（因 (1)、(5) 采用“稠密”条款，$p\Vdash^*\varphi$ 与 $p\Vdash^*\neg\neg\varphi$ 等价，并与语义力迫一致；Cohen 最初的*强力迫*要求存在步直接给出见证，才须与之区分。）
+由于 (1)、(5) 采用“稠密”条款，$p\Vdash^*\varphi$ 与 $p\Vdash^*\neg\neg\varphi$ 等价，$\Vdash^*$ 与语义力迫一致。
 
 > [!IMPORTANT] 定理 9.2（可定义性引理、真理引理与最大原理）
 > 设 $M$ 为 CTM，$\mathbb{P}\in M$，$G$ 为 $M$-泛型滤子，$\varphi(\vec x)$ 为 $\mathcal{L}_\in$ 公式，$\vec\tau\in M^{\mathbb{P}}$。
@@ -123,15 +123,15 @@ $$
 **Martin 公理** $\mathrm{MA}(\kappa)$ 断言：对任意满足 c.c.c. 的偏序集 $\mathbb{P}$ 与任意基数 $\le\kappa$ 的稠密子集族 $\mathcal{D}$，存在滤子 $G\subseteq\mathbb{P}$ 与每个 $D\in\mathcal{D}$ 均相交。而 $\mathrm{MA}$ 表示 $\forall\kappa < 2^{\aleph_0},\;\mathrm{MA}(\kappa)$（注意 $\mathrm{MA}(\aleph_0)$ 就是 Rasiowa–Sikorski 引理，故在 CH 下 $\mathrm{MA}$ 毫无额外信息，通常研究 $\mathrm{MA}+\neg\mathrm{CH}$）。
 
 > [!IMPORTANT] 定理 9.6（Solovay–Tennenbaum, 1971）
-> 若 $\mathrm{ZFC}$ 相容，则 $\mathrm{ZFC} + \mathrm{MA} + (2^{\aleph_0}=\aleph_2)$ 亦相容（进而 $\mathrm{ZFC}+\mathrm{SH}$ 相容，因 $\mathrm{MA}(\aleph_1)$ 蕴含 Suslin 假设 SH）。
+> 若 $\mathrm{ZFC}$ 相容，则 $\mathrm{ZFC} + \mathrm{MA} + (2^{\aleph_0}=\aleph_2)$ 亦相容。由于 $\mathrm{MA}(\aleph_1)$ 蕴含 Suslin 假设 $\mathrm{SH}$，$\mathrm{ZFC}+\mathrm{SH}$ 随之相容。
 
 **构造轮廓.** 从 $M\models\mathrm{ZFC}+\mathrm{GCH}$ 出发，执行长度为 $\omega_2$ 的有限支撑 c.c.c. 迭代 $\{\mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha\}_{\alpha<\omega_2}$。在 $M[G_{\omega_2}]$ 中，通过 c.c.c. 与反射论证可知：$\mathrm{MA}(\aleph_1)$ 只需对所有基数 $\le\aleph_1$ 的 c.c.c. 偏序（从而可置其底层集合为 $\omega_1$ 的某个子集）成立即可。利用 $M\models 2^{\aleph_1}=\aleph_2$ 与账本枚举（bookkeeping），在 $\omega_2$ 个阶段内遍历全部中间模型中定义在 $\omega_1$ 上的 c.c.c. 偏序名字 $\dot{\mathbb{Q}}_\alpha$ 并逐一力迫加入泛型滤子。因 $\mathbb{P}_{\omega_2}$ 保持 c.c.c.，任意 $\le\aleph_1$ 个稠密子集都在某中间阶段 $\alpha<\omega_2$ 就已全部落入 $M[G_\alpha]$（因为 $\operatorname{cf}(\omega_2)=\omega_2>\omega_1$），故被后续某一步 $\dot{\mathbb{Q}}_\beta$ 击中。同时每步 Nice Name 计数控制住 $2^{\aleph_0}=\aleph_2$。结合习题 9.5 得 SH 独立于 ZFC（对比第 8 章 $\diamondsuit$ 构造 Suslin 树）。 $\blacksquare$
 
 ### 9.3.2 布尔值模型与力迫模态逻辑
 
-每个偏序集 $\mathbb{P}$ 均存在唯一的完备布尔代数完备化 $\mathbb{B}=\mathrm{RO}(\mathbb{P})$（取 $\mathbb{P}$ 序拓扑下的全部**正则开集**，即满足 $\operatorname{int}(\overline{U})=U$ 的开集），其中 $p\mapsto\operatorname{int}(\overline{p\downarrow})$ 为稠密同态（$\mathbb{P}$ 可分离时为嵌入）。据此也可绕开 CTM，直接在任意布尔完备代数 $\mathbb{B}$ 上构造布尔值模型 $V^{\mathbb{B}}$，将每条句子赋予真值 $[\![\varphi]\!]_{\mathbb{B}}\in\mathbb{B}$。
+每个偏序集 $\mathbb{P}$ 均存在唯一的完备布尔代数完备化 $\mathbb{B}=\mathrm{RO}(\mathbb{P})$（取 $\mathbb{P}$ 序拓扑下的全部**正则开集**，即满足 $\operatorname{int}(\overline{U})=U$ 的开集），其中 $p\mapsto\operatorname{int}(\overline{p\downarrow})$ 为稠密同态，当 $\mathbb{P}$ 可分离时为嵌入。据此也可绕开 CTM，直接在任意布尔完备代数 $\mathbb{B}$ 上构造布尔值模型 $V^{\mathbb{B}}$，将每条句子赋予真值 $[\![\varphi]\!]_{\mathbb{B}}\in\mathbb{B}$。
 
-最后，回到第 3 章的模态逻辑视角：**力迫模态逻辑**将全部（集合论的）力迫扩张视作 Kripke 框架，把 $\Box\varphi$ 解释为“在一切力迫扩张中 $\varphi$ 都成立”（可力迫必然），把 $\Diamond\varphi$ 解释为“存在某个力迫扩张使 $\varphi$ 成立”（可力迫可能）。**Hamkins–Löwe 定理**证明：在 ZFC 之上，一切力迫普遍有效的模态原则恰好等于系统 $\mathbf{S4.2}$（即 K、T、4 加上合流公理 $.2:\Diamond\Box p\to\Box\Diamond p$）：自反性对应平凡力迫 $\{1\}$，传递性对应两步迭代 $\mathbb{P}*\dot{\mathbb{Q}}$，合流性则来自积力迫：任意两个扩张都可经 $\mathbb{P}\times\mathbb{Q}$ 汇合。反过来，要证明没有更多有效原则，用的是彼此独立的“按钮”（一经力迫便永真，如 $\omega_n^L$ 被坍缩）与“开关”（可反复改变，如 $\mathrm{CH}$）。
+最后，回到第 3 章的模态逻辑视角：**力迫模态逻辑**将全部（集合论的）力迫扩张视作 Kripke 框架，把 $\Box\varphi$ 解释为“在一切力迫扩张中 $\varphi$ 都成立”（可力迫必然），把 $\Diamond\varphi$ 解释为“存在某个力迫扩张使 $\varphi$ 成立”（可力迫可能）。**Hamkins–Löwe 定理**证明：在 ZFC 之上，一切力迫普遍有效的模态原则恰好等于系统 $\mathbf{S4.2}$（即 K、T、4 加上合流公理 $.2:\Diamond\Box p\to\Box\Diamond p$）：自反性对应平凡力迫 $\{1\}$，传递性对应两步迭代 $\mathbb{P}*\dot{\mathbb{Q}}$，合流性则来自积力迫：任意两个扩张都可经 $\mathbb{P}\times\mathbb{Q}$ 汇合。反过来，要证明没有更多有效原则，用的是一族彼此独立的“按钮”与“开关”：按钮一经力迫便永真，例如“$\omega_n^L$ 被坍缩”；开关可反复改变，例如 $\mathrm{CH}$。
 
 ## 9.4 代码：有限偏序正则开集与 $\Delta$-系统
 

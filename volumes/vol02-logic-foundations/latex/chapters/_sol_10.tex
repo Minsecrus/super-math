@@ -68,7 +68,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-5}]
-  反设存在序数 $\lambda$ 与非平凡基本嵌入 $j:V_{\lambda+2}\to V_{\lambda+2}$。记临界点 $\kappa\coloneqq\operatorname{crit}(j)$（若 $j$ 固定所有序数，则对秩归纳可知 $j$ 为恒等，故 $\kappa$ 存在；又 $V_{\lambda+2}$ 的最大序数 $\lambda+1$ 及其前驱 $\lambda$ 必被 $j$ 固定，故 $\kappa<\lambda$）。
+  反设存在序数 $\lambda$ 与非平凡基本嵌入 $j:V_{\lambda+2}\to V_{\lambda+2}$。若 $j$ 固定所有序数，则对秩归纳可知 $j$ 为恒等，故临界点 $\kappa\coloneqq\operatorname{crit}(j)$ 存在；$V_{\lambda+2}$ 的最大序数 $\lambda+1$ 及其前驱 $\lambda$ 必被 $j$ 固定，故 $\kappa<\lambda$。
 
   \textbf{第 1 步：构造临界序列与强极限极限 $\lambda'$}。递归定义 $\kappa_0\coloneqq\kappa$，$\kappa_{n+1}\coloneqq j(\kappa_n)$。由 $j(\lambda)=\lambda$ 与初等性，$\kappa_0<\kappa_1<\kappa_2<\cdots<\lambda$。令 $\lambda'\coloneqq\sup_{n<\omega}\kappa_n\le\lambda$。若 $\lambda'<\lambda$，由下面验证的 $j(\lambda')=\lambda'$，$j\upharpoonright V_{\lambda'+2}:V_{\lambda'+2}\to V_{\lambda'+2}$ 仍是非平凡基本嵌入，可用 $\lambda'$ 代替 $\lambda$。故不妨设 $\lambda=\sup_{n<\omega}\kappa_n$，此时 $\operatorname{cf}(\lambda)=\omega$。
 
@@ -87,7 +87,7 @@
     c(t,\xi) \;\coloneqq\; \{e(\eta):\eta\in t\}\cup\{o(\xi)\} \;\subseteq\; \lambda,\qquad
     F \;\coloneqq\; \{c(t,f(t)) : t\in[\lambda]^\omega\}.
   \]
-  $c$ 为单射，且 $F\subseteq\mathcal{P}(\lambda)\subseteq V_{\lambda+1}$，故 $F\in V_{\lambda+2}$。“$F$ 编码一个 $\omega$-J\'onsson 函数”只须量化 $\lambda$ 的子集（“$|A|=\lambda$”与“$t$ 可数”所需的双射都是 $V_\lambda$ 的子集，已在 $V_{\lambda+1}$ 中），是 $V_{\lambda+2}$ 中关于 $F,\lambda$ 的一阶性质。因 $j(\lambda)=\lambda$，$j(F)$ 也编码一个 $\omega$-J\'onsson 函数 $f^*:[\lambda]^\omega\to\lambda$。
+  $c$ 为单射，且 $F\subseteq\mathcal{P}(\lambda)\subseteq V_{\lambda+1}$，故 $F\in V_{\lambda+2}$。“$|A|=\lambda$”与“$t$ 可数”所需的双射都是 $V_\lambda$ 的子集，属于 $V_{\lambda+1}$，故“$F$ 编码一个 $\omega$-J\'onsson 函数”是 $V_{\lambda+2}$ 中关于 $F,\lambda$ 的一阶性质。因 $j(\lambda)=\lambda$，$j(F)$ 也编码一个 $\omega$-J\'onsson 函数 $f^*:[\lambda]^\omega\to\lambda$。
 
   集合 $A\coloneqq j[\lambda] = \{j(\alpha):\alpha<\lambda\}$ 是 $\lambda$ 的子集且 $|A|=\lambda$（因 $j$ 单射）。由 $f^*$ 的 $\omega$-J\'onsson 性质，必存在可数子集 $t\in[j[\lambda]]^\omega$ 使得 $f^*(t) = \kappa$。将 $t$ 写为 $\{j(\alpha_n) : n<\omega\}$（$\alpha_n<\lambda$），并置 $s\coloneqq\{\alpha_n:n<\omega\}\in[\lambda]^\omega$。取枚举函数 $g:\omega\to\lambda$（$g(n)=\alpha_n$），则 $g\in V_{\lambda+1}$ 且 $j(g)(n)=j(g(n))=j(\alpha_n)$ 对一切 $n<\omega$ 成立（因 $j(\omega)=\omega$），从而
   \[

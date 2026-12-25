@@ -44,7 +44,7 @@
 | Klein 纲领与圆反演 | Erlangen Program / Inversion | 几何=变换群不变量；反演保广义圆且保角反向（卷四/五） |
 | Möbius 变换与交比 | Möbius Transform / Cross-Ratio | $\mathrm{PGL}(2,{\mathbb{C}})$ 三点唯一传递；交比射影不变（卷三/五） |
 | 射影平面与点线对偶 | Projective Plane / Duality | 齐次坐标 $[x:y:z]$；点与线均可由叉积求出（卷四/五） |
-| $\varepsilon$-$\delta$ 极限与中值定理 | $\varepsilon$-$\delta$ Limit / MVT | 矩形盒挑战；Rolle/Lagrange/Cauchy 与 L'H\^opital（卷三） |
+| $\varepsilon$-$\delta$ 极限与中值定理 | $\varepsilon$-$\delta$ Limit / MVT | 矩形盒挑战；Rolle/Lagrange/Cauchy 与 L'Hôpital（卷三） |
 | 微积分基本定理 | Fundamental Theorem of Calculus | $\int_a^b f'(x)\,\mathrm{d} x=f(b)-f(a)$；$p$-积分分界 $p=1$（卷三） |
 | Leibniz 判别与收敛半径 | Leibniz Test / Radius of Conv. | 交错级数误差 $\le b_{N+1}$；Cauchy–Hadamard 公式（卷三/九） |
 | Taylor 定理与 Euler 公式 | Taylor's Theorem / Euler's Formula | Peano/Lagrange 余项；$e^{ix}=\cos x+i\sin x$（卷三/十） |

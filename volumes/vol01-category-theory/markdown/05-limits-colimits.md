@@ -71,7 +71,7 @@
 
 1. **空乘积即 $1$，空和即 $0$**：当 $I = \emptyset$ 时，空对象族的锥就是单个顶点 $A$（无投影约束），故空积正是终对象 $1$（算术中空乘积为 $1$ 的范畴根源），空余积正是始对象 $0$。
 2. **集合 $\mathbf{Set}$ 与拓扑 $\mathbf{Top}$**：在 $\mathbf{Set}$ 中，$\prod_{i\in I} X_i$ 是笛卡尔积，$\coprod_{i\in I} X_i$ 是带标签的不交并。在 $\mathbf{Top}$ 中，任意族拓扑空间的积必须赋予**积拓扑**——即令所有投影 $\pi_k : \prod_i X_i \to X_k$ 连续的最粗拓扑；当 $I$ 无穷时，看似更直观的“箱拓扑（box topology）”会破坏泛性质。余积则赋予不交并拓扑。
-3. **向量空间 $\mathbf{Vect}_k$ 与矩阵乘法**：在 $\mathbf{Vect}_k$（以及 $\mathbf{Ab}$、$R$-$\mathbf{Mod}$）中，有限积与有限余积自然重合为**直和（双积）** $X \oplus Y$（既是积，带有投影 $p_1, p_2$；又是余积，带有嵌入 $i_1, i_2$）。结合两者泛性质，任何从余积到积的态射 $\bigoplus_{i\in I} A_i \to \bigoplus_{j\in J} B_j$ 都唯一对应于一个态射矩阵 $(f_{i,j} : A_i \to B_j)$，且态射复合恰为矩阵乘法。注意对无穷族而言，直积 $\prod_{i\in I} V_i$ 与直和 $\bigoplus_{i\in I} V_i$ 不再相同。
+3. **向量空间 $\mathbf{Vect}_k$ 与矩阵乘法**：在 $\mathbf{Vect}_k$（以及 $\mathbf{Ab}$、$R$-$\mathbf{Mod}$）中，有限积与有限余积自然重合为**直和（双积）** $X \oplus Y$（既是积，带有投影 $p_1, p_2$；又是余积，带有嵌入 $i_1, i_2$）。结合两者泛性质，任何有限双积间的态射 $\bigoplus_{i=1}^n A_i \to \bigoplus_{j=1}^m B_j$ 都唯一对应于一个 $m \times n$ 态射矩阵 $(f_{ji} : A_i \to B_j)$，且态射复合恰为矩阵乘法。注意对无穷族而言，直积 $\prod_{i\in I} V_i$ 与直和 $\bigoplus_{i\in I} V_i$ 不再相同。
 4. **偏序集 $\mathbf{Pos}$**：在偏序集 $(P, \le)$ 中，积即下确界（交 $\bigwedge$），余积即上确界（并 $\bigvee$）。具体地：在 $(\mathbb{R}, \le)$ 中是 $\inf / \sup$；在 $(\mathcal{P}(S), \subseteq)$ 中是 $\cap / \cup$（终对象 $S$，始对象 $\emptyset$）；在整除偏序 $(\mathbb{N}, \mid)$ 中，二元积是最大公约数 $\gcd(x, y)$，二元余积是最小公倍数 $\operatorname{lcm}(x, y)$，始对象是 $1$（$1$ 整除一切数），而终对象为 $0$（一切数整除 $0$）。
 
 #### 例 5.4（等化子与余等化子：方程解集与商构造）

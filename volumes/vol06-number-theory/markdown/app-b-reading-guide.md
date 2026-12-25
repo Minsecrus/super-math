@@ -21,11 +21,11 @@
 15. **[GKM 2012 / 2016]** Andrew Granville, Dimitris Koukoulopoulos & Kaisa Matomäki，*When the Sieve Works*（`arXiv:1205.0413`）；Andrew Granville, Dimitris Koukoulopoulos & James Maynard，*Sieve Weights and Their Smoothings*（`arXiv:1606.06781`）——第 11–12 章筛权光滑化、分布水平与奇偶性障碍。
 16. **[Chambert-Loir]** Antoine Chambert-Loir，*Arakelov Geometry, Heights, Equidistribution, and the Bogomolov Conjecture*（`arXiv:1904.05630`）——第 14–15、19 章高度机器、Arakelov 算术交截、斜率不等式与等分布理论。
 17. **[Greenberg]** Ralph Greenberg，*Iwasawa Theory for Elliptic Curves*（`arXiv:math/9809206`）——第 15 章椭圆曲线与分圆 ${\mathbb{Z}}_p$-扩张的 Iwasawa 理论、Selmer 群特征理想与主猜想。
-18. **[Jacinto–Williams]** Joaqu\'in Rodrigues Jacinto & Chris Williams，*An Introduction to $p$-adic $L$-Functions*（`arXiv:2309.15692`）——第 16 章 Mahler 基、Amice 变换、Mazur 测度、Kubota–Leopoldt 与模符号 $p$-进 $L$-函数。
+18. **[Jacinto–Williams]** Joaquín Rodrigues Jacinto & Chris Williams，*An Introduction to $p$-adic $L$-Functions*（`arXiv:2309.15692`）——第 16 章 Mahler 基、Amice 变换、Mazur 测度、Kubota–Leopoldt 与模符号 $p$-进 $L$-函数。
 19. **[Scholze]** Peter Scholze，*Étale Cohomology of Diamonds*（`arXiv:1709.07343`）——第 16 章类完美空间倾斜等价、几乎纯度、pro-étale/v-拓扑、钻石与 Shimura 簇接口。
 20. **[Wigderson–Zuiddam]** Avi Wigderson & Jeroen Zuiddam，*Asymptotic Spectra: Theory, Applications and Extensions*（IAS OA，*Bull. AMS* 2026）——第 17 章 Strassen 预序半环、渐近谱对偶定理、图 Shannon 容量与张量秩。
 21. **[CVZ]** Matthias Christandl, Péter Vrana & Jeroen Zuiddam，*Universal Points in the Asymptotic Spectrum of Tensors*（`arXiv:1709.07851`）——第 17 章 Strassen 支撑泛函、上/下量子泛函、通用谱点与量子边缘多面体。
-22. **[Zuiddam]** Jeroen Zuiddam，*The Asymptotic Spectrum of Tensors Is Connected*（`arXiv:2611.34664`）——第 17 章复张量渐近谱的道路连通性与可缩性定理。
+22. **[Zuiddam]** Péter Vrana & Jeroen Zuiddam，*The Asymptotic Spectrum of Tensors Is Connected*（`arXiv:2611.34664`）——第 17 章复张量渐近谱的道路连通性与可缩性定理。
 23. **[OpenAI Math ETG]** OpenAI Math，*Euclidean Geometry in the Asymptotic Spectrum of Tensors*（Nov 24, 2026，`openai/math` OA）——第 18 章矩映射、谱平坦 $\mathrm{CAT}(0)$ 空间、高斯平均宽度定价律与凸几何不等式簇。
 24. **[OpenAI Math ATG]** OpenAI Math，*Arithmetic Tensor Geometry*、*Adelic Comparison for Tensors and Hodge Filtrations*、*Simultaneous Adelic Comparison and Arithmetic Tensor Geometry*（Dec 11–14, 2026，`openai/math` OA）——第 19 章 Adèle Hermite 向量丛、Harder–Narasimhan 斜率滤过、张量 Adèle 比较与同时比较定理。
 25. **[OpenAI Math Apps]** OpenAI Math，*Schanuel's Conjecture*、*The $p$-adic Schanuel Conjecture*、*Vojta's Conjecture and Strong Bombieri–Lang*（Dec 11, 2026，`openai/math` OA）——第 20 章复与 $p$-进 Schanuel、有效截断 Vojta、强 Bombieri–Lang、abc/弱 BSD 依赖链与 Lean 4 审计协议。
@@ -65,7 +65,7 @@
 | 第 14 章 高度机器、Mordell–Weil 下降与 Faltings 路线 | Milne EC；Chambert-Loir 高度与算术几何；Faltings 模空间路线、Vojta 逼近与 Chabauty–Coleman | Python：Nagell–Lutz 挠点搜索、Néron–Tate 典范高度调节子与同余数椭圆曲线完全 2-下降；Faltings 非有效与 $\mathrm{III}$ 障碍 | 调用卷四第 6、12 章与本卷第 1、3、9 章；通往第 15、19–20 章 |  |
 | 第 15 章 模性定理、BSD、Arakelov 与 Iwasawa 理论 | Milne EC；Chambert-Loir Arakelov 讲义；Greenberg 椭圆曲线 Iwasawa 理论；Stein MF | Python：导子 $11a1, 37a1, 389a1$ BSD 精确定量核验（$\|\mathrm{III}\|=1$）与不规则素数 $p\le 100$ Herbrand–Ribet 指标扫描 | 调用卷四第 6 章与本卷第 3、10、14 章；通往第 16、19–20 章 |  |
 | 第 16 章 $p$-进 $L$-函数、$p$-进 Hodge、类完美空间与 Shimura 簇 | Jacinto–Williams $p$-进 $L$-函数；Scholze 钻石与类完美空间；Stein MF 模符号 | Python：Kummer 同余、Mazur 测度与 Leopoldt $L_5(1,\omega^2)$ 匹配、倾斜 Cauchy 列与 $\mathrm{SL}_2({\mathbb{Z}})$ 模符号维数校验 | 调用卷四第 12、21–22 章与卷五第 18 章；对接第 19–20 章 $p$-进过滤 |  |
-| 第 17 章 Strassen 张量渐近谱、通用点与连通性 | Wigderson–Zuiddam；CVZ 通用谱点；Zuiddam 渐近谱连通性定理 | Python：$W^{\otimes 2}$ 秩 $7$ 核验、Coppersmith–Winograd 激光界 $\omega\le 2.4036$、量子 Sinkhorn 与 $C_5/C_7$ Lov\'asz $\vartheta$ SDP 验证 | 调用卷七第 4、7 章与卷九第 5、20 章；支撑第 18–20 章 |  |
+| 第 17 章 Strassen 张量渐近谱、通用点与连通性 | Wigderson–Zuiddam；CVZ 通用谱点；Zuiddam 渐近谱连通性定理 | Python：$W^{\otimes 2}$ 秩 $7$ 核验、Coppersmith–Winograd 激光界 $\omega\le 2.4036$、量子 Sinkhorn 与 $C_5/C_7$ Lovász $\vartheta$ SDP 验证 | 调用卷七第 4、7 章与卷九第 5、20 章；支撑第 18–20 章 |  |
 | 第 18 章 欧氏张量几何：平均宽度定价与张量界估计 | OpenAI Math ETG（矩映射、$\mathrm{CAT}(0)$ 谱平坦空间、高斯平均宽度定价与凸几何不等式簇） | Python：$\mathrm{GHZ}/W$ 与随机复张量容量迭代、多面体高斯平均宽度采样与 Urysohn/极体不等式检验 | 调用卷五第 7 章、卷七第 4 章、卷九第 5、20 章；支撑第 19 章 ATG |  |
 | 第 19 章 算术张量几何（ATG）：Adèle 比较与 Hodge 滤过 | OpenAI Math ATG 三篇预印本；Chambert-Loir 斜率理论 | Python：二维 HN 斜率多边形、张量积度数恒等式、Smith 退化损失与 Bost–Chen 秩加强界对比、乘积公式平衡检验 | 承接第 7、14–15、17–18 章及卷九第 20 章；直接输出至第 20 章 |  |
 | 第 20 章 ATG 应用：Schanuel、Vojta、abc/弱 BSD 与 Lean 4 核验 | OpenAI Math Apps 三篇预印本（复/$p$-进 Schanuel、截断 Vojta、强 Bombieri–Lang）与形式化审计协议 | Python：$abc$ 极值三元组扫描（含 $q\approx 1.6299$ 记录）、$5$-进不动点迭代、非乘性反例与 Lean 4 零公理泄露四级审计清单 | 调用卷二第 16 章 Lean 4、卷四第 18 章与卷九第 20 章；收束全卷前沿 |  |

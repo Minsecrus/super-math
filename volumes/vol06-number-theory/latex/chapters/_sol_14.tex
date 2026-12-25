@@ -88,7 +88,7 @@
 \begin{solution}[\ref{ex:ch14-5}]
 按定理~\ref{thm:ch14-height-machine} 的构造，将 $h_L$ 先定义于极丰富线丛上，再线性延拓至整个 $\Pic$。分三步证明函子性 $h_{f^* L}(P) = h_L(f(P)) + O(1)$：
 
-\textbf{第一步（辅助引理：同一基点自由线丛的任意两组生成截面给出相差 $O(1)$ 的高度）。}设 $X$ 为光滑射影簇，$M \in \Pic(X)$ 为由全体截面生成的线丛。设 $s_0, \dots, s_m \in H^0(X, M)$ 与 $t_0, \dots, t_k \in H^0(X, M)$ 为两组无公共零点的整体截面，分别诱导态射 $\phi : X \to \PP^m$ 与 $\psi : X \to \PP^k$。任取 $X$ 的极丰富闭嵌入 $\iota : X \into \PP^N$，使 $M \cong \iota^* \OO(d)$（先取 $M$ 本身极丰富，或在嵌入后利用 Serre 消失定理对充分大 $r$ 乘以 $\OO(r)$）。更一般地，直接利用 $X$ 的仿射开覆盖与齐次化：令 $\mathcal{F} \coloneqq \OO_X$，将 $\phi$ 与 $\psi$ 合并为 $(\phi, \psi) : X \to \PP^m \times \PP^k$，在 $X$ 上局部比较 $s_i/t_j$。由于对任意给定 $j$，集合 $U_j \coloneqq \{t_j \neq 0\}$ 覆盖 $X$，考虑每个 $s_i$：在无公共零点的整体截面下，选取一个足够大的幂次 $r$ 使 $\OO_{\PP^m}(1)$ 与 $\OO_{\PP^k}(1)$ 在 $X$ 的固定射影嵌入 $X \subset \PP^N$ 上均由同次（设为 $d$ 次）齐次多项式组 $F_0, \dots, F_m$ 与 $G_0, \dots, G_k$ 表示且各无公共零点于 $X$。由命题~\ref{prop:ch14-morphism-height} 的 Hilbert 零点定理证明（在 $X$ 的齐次坐标环 $K[X_0,\dots,X_N]/I(X)$ 中，理想 $(F_0, \dots, F_m)$ 与 $(G_0, \dots, G_k)$ 均含齐次极大理想的高次幂），对一切 $P \in X(\Qbar)$ 同时有 $h(\phi(P)) = d\,h(\iota(P)) + O(1)$ 与 $h(\psi(P)) = d\,h(\iota(P)) + O(1)$，相减立得 $h(\phi(P)) = h(\psi(P)) + O(1)$。
+\textbf{第一步（辅助引理：同一基点自由线丛的任意两组生成截面给出相差 $O(1)$ 的高度）。}设 $X$ 为光滑射影簇，$M \in \Pic(X)$ 为由全体截面生成的线丛。设 $s_0, \dots, s_m \in H^0(X, M)$ 与 $t_0, \dots, t_k \in H^0(X, M)$ 为两组无公共零点的整体截面，分别诱导态射 $\phi : X \to \PP^m$ 与 $\psi : X \to \PP^k$。取有限维向量空间 $H^0(X, M)$ 的一组基 $u_0, \dots, u_N$，由于 $M$ 基点自由，它诱导态射 $\theta : X \to \PP^N$，且由 $X$ 的固有性知像 $Z \coloneqq \theta(X) \subset \PP^N$ 为闭射影子簇。将 $s_i = \sum_{j=0}^N a_{ij} u_j$ 写为 $u_j$ 的线性组合，则 $L_i(Y_0, \dots, Y_N) \coloneqq \sum_{j=0}^N a_{ij} Y_j$（$0 \le i \le m$）构成 $1$ 次齐次多项式组，因 $s_i$ 在 $X$ 上无公共零点，故 $L_0, \dots, L_m$ 在 $Z$ 上无公共零点，且 $\phi = [L_0 : \cdots : L_m] \circ \theta$。在 $Z$ 的齐次坐标环 $K[Y_0, \dots, Y_N]/I(Z)$ 中重复命题~\ref{prop:ch14-morphism-height} 的 Hilbert 零点定理估计（次数 $d = 1$），立即得 $h(\phi(P)) = h(\theta(P)) + O(1)$ 对一切 $P \in X(\Qbar)$ 成立。同理 $h(\psi(P)) = h(\theta(P)) + O(1)$，两式相减即证 $h(\phi(P)) = h(\psi(P)) + O(1)$。
 
 \textbf{第二步（$L$ 极丰富情形）。}设 $L \in \Pic(Y)$ 极丰富，选闭嵌入 $\iota_Y : Y \into \PP^m$ 使 $L \cong \iota_Y^* \OO_{\PP^m}(1)$，按定义 $h_L(Q) = h(\iota_Y(Q)) + O(1)$。令 $M \coloneqq f^* L = (\iota_Y \circ f)^* \OO_{\PP^m}(1)$，则 $M$ 在 $X$ 上基点自由。在 $X$ 上取极丰富线丛 $A$ 使 $M \otimes A$ 亦极丰富，由 Segre 嵌入 $\sigma : \PP^m \times \PP^r \into \PP^{(m+1)(r+1)-1}$（满足 $h(\sigma(u, v)) = h(u) + h(v)$），态射 $\sigma \circ (\iota_Y \circ f, \iota_A) : X \to \PP^{(m+1)(r+1)-1}$ 由 $M \otimes A$ 的无公共零点截面给出；由第一步引理，其高度与 $M \otimes A$ 的任意极丰富嵌入高度相差 $O(1)$：
 \[
@@ -188,7 +188,7 @@ def canon_h_mordell(P, b, steps=24):
     return h0 + 0.5 * (float(arch) + nonarch)
 
 def nt_pair(P, Q, b):
-    return 0.5 * (canon_h_mordell(ec_add(P, Q, b), b) - canon_h_mordell(P, b) - canon_h_mordell(Q, b))
+    return canon_h_mordell(ec_add(P, Q, b), b) - canon_h_mordell(P, b) - canon_h_mordell(Q, b)
 
 def find_nontorsion(k, max_u=120, max_d=4):
     pts, seen = [], set()
@@ -238,5 +238,5 @@ assert abs(det17) < 1e-10
 assert ec_add(ec_add(P1, P1, 17), P2, 17) == P3
 print(f"k=17 check: det(G3)={det17:.2e}, 2*(-2,3)+(-1,4)=(2,5)")
 \end{pythoncode}
-\textbf{说明}：程序对 $|k| \le 20$ 内搜索到的非挠有理点逐一装配 Gram 矩阵，按最小特征值正定判据提取线性无关基，确认 $k \in \{-11, 15, 17\}$ 均具有秩 $\ge 2$（其中最小高度基对应的椭圆调节子分别为 $R(E_{-11}/\Q) \approx 0.9093$、$R(E_{15}/\Q) \approx 0.9407$、$R(E_{17}/\Q) \approx 0.0876$），并对 $k = 17$ 上三点 $(-2,3), (-1,4), (2,5)$ 检测到 $3 \times 3$ Gram 行列式为零（精确对应群关系 $2(-2,3) + (-1,4) = (2,5)$）。
+\textbf{说明}：程序对 $|k| \le 20$ 内搜索到的非挠有理点逐一装配 Gram 矩阵，按最小特征值正定判据提取线性无关基，确认 $k \in \{-11, 15, 17\}$ 均具有秩 $\ge 2$（其中最小高度基对应的椭圆调节子分别为 $R(E_{-11}/\Q) \approx 3.6372$、$R(E_{15}/\Q) \approx 3.7626$、$R(E_{17}/\Q) \approx 0.3506$），并对 $k = 17$ 上三点 $(-2,3), (-1,4), (2,5)$ 检测到 $3 \times 3$ Gram 行列式为零（精确对应群关系 $2(-2,3) + (-1,4) = (2,5)$）。
 \end{solution}

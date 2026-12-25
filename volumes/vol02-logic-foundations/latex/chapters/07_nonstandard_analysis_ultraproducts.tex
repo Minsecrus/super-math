@@ -73,7 +73,7 @@
 
 \begin{lemma}[溢出原理与可数饱和性]\label{lem:ch7-overspill}\idxtarget{idx:ch7-overspill}
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{溢出原理（Overspill）}：若内集 $A\subseteq {}^*\N$ 包含所有标准自然数（$\N\subseteq A$），则必存在某个无限大超自然数 $\nu\in {}^*\N\setminus\N$ 使得 $\{0,1,\dots,\nu\}\subseteq A$（否则 $\{x : \{0,\dots,x\}\subseteq A\}=\N$ 将是内集，与 $\N$ 为外集矛盾，见习题~7.2）。
+    \item \textbf{溢出原理（Overspill）}：若内集 $A\subseteq {}^*\N$ 包含所有标准自然数（$\N\subseteq A$），则必存在某个无限大超自然数 $\nu\in {}^*\N\setminus\N$ 使得 $\{0,1,\dots,\nu\}\subseteq A$：内集 $\{x : \{0,\dots,x\}\subseteq A\}$ 包含 $\N$，而 $\N$ 是外集，两者不能相等（见习题~7.2）。
     \item \textbf{可数饱和性（$\aleph_1$-saturation）}：设 $\{A_k\}_{k<\omega}$ 为 ${}^*\R$ 中的可数递减非空内集族（$A_0\supseteq A_1\supseteq\cdots$）。则其交集必然非空：$\bigcap_{k<\omega} A_k \neq \emptyset$。
   \end{enumerate}
 \end{lemma}

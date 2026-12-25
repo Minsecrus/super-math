@@ -268,7 +268,7 @@ $$
 
 ### 2.5
 
-**(1) 鸽巢原理 $\mathrm{PHP}_n^{n+1}$ 的证明长度反差**：引入扩展变量（相当于允许在证明中使用定义引理 / Cut）时，可逐层构造“把 $n+1$ 只鸽子归约到 $n$ 只鸽子”的归纳映射：若鸽 $n+1$ 未占洞 $n$，则在前 $n$ 鸽中找占据洞 $n$ 的那只 $i$ 并把它改换至鸽 $n+1$ 所占之洞 $j$，从而将 $n+1\to n$ 的单射压为 $n\to (n-1)$ 的单射。如此仅需 $O(n)$ 轮嵌套引用，每轮为 $O(n^3)$ 条单射子句各推常数步，即可得规模 $O(n^4)$（多项式）的扩展归结 / 带切证明。相反，若禁用辅助定义并限制为树形无切 $\mathbf{LK}$ 或命题归结，由于每次分支仅能固定单个变量 $p_{i,j}$ 而无法复用“子规模鸽巢矛盾”这一归纳谓词，根据 Haken（1985）定理，任何命题归结反驳长度必达 $c^n$（$c>1$，指数级；树形无切更达 $2^{\Omega(n\log n)}$）。
+**(1) 鸽巢原理 $\mathrm{PHP}_n^{n+1}$ 的证明长度反差**：引入扩展变量（相当于允许在证明中使用定义引理 / Cut）时，可逐层构造“把 $n+1$ 只鸽子归约到 $n$ 只鸽子”的归纳映射：若鸽 $n+1$ 未占洞 $n$，则在前 $n$ 鸽中找占据洞 $n$ 的那只 $i$ 并把它改换至鸽 $n+1$ 所占之洞 $j$，从而将 $n+1\to n$ 的单射压为 $n\to (n-1)$ 的单射。如此仅需 $O(n)$ 轮嵌套引用，每轮为 $O(n^3)$ 条单射子句各推常数步，即可得规模 $O(n^4)$（多项式）的扩展归结 / 带切证明。相反，若禁用辅助定义并限制为树形无切 $\mathbf{LK}$ 或命题归结，由于每次分支仅能固定单个变量 $p_{i,j}$ 而无法复用“子规模鸽巢矛盾”这一归纳谓词，根据 Haken（1985）定理，任何命题归结反驳的长度至少为 $c^n$，其中 $c>1$ 为常数；树形无切推导的长度更达 $2^{\Omega(n\log n)}$。
 
   **(2) 指数塔压缩机制**：先验证 $A_{k+1}$ 继承两条性质。$A_{k+1}(0)$ 即 $\forall y\,(A_k(y)\to A_k(y+1))$，正是 $A_k$ 的第二条；若 $A_{k+1}(x)$ 成立，则由 $y+2^{x+1}=(y+2^x)+2^x$，连用两次 $A_{k+1}(x)$ 便得 $A_{k+1}(x+1)$。把 $A_k$ 的两条性质作为引理经 Cut 引用，每层只需常数步，故 $O(n)$ 步即得 $A_n(0)$。再逐层取 $y=0$ 下降：$A_{k+1}(t)$ 给出 $A_k(2^t)$，从 $A_n(0)$ 出发 $n$ 步便到达 $A_0(2_n(0))$。
 
@@ -455,7 +455,7 @@ ok2, bad2 = check_danos_regnier(nodes_ok, fixed_bad, pars_bad, ax_ok)
 print("Invalid net (A*B) par (Aperp * Bperp):", ok2, "failing switch:", bad2)
 ```
 
-  运行结果显示：合法证明网在全部 $2^2 = 4$ 种切换下均满足 $|E| = |V| - 1 = 6$ 且单连通（`True`）；非法结构在仅有的 $2$ 种切换下均出现 $6$-顶点环（`False`，因为 $7$ 个顶点上保留了 $7$ 条边，图连通但必含环），准确触发了 Danos–Regnier 否决条件。
+  运行结果显示：合法证明网在全部 $2^2 = 4$ 种切换下均满足 $|E| = |V| - 1 = 6$ 且单连通（`True`）；非法结构在仅有的 $2$ 种切换下，$7$ 个顶点上均保留 $7$ 条边，图连通而含有 $6$-顶点环（`False`），准确触发了 Danos–Regnier 否决条件。
 
 ## 第 4 章\quad模型论基础：紧致性、量词消去与范畴性
 
@@ -511,7 +511,7 @@ $$
       \;\to\; \bigl(\forall\vec{z}\,\exists\vec{x}\,(F_{\vec{c}}(\vec{x})=\vec{z})\bigr)\Bigr].
 $$
 2. **在每个 $\overline{{\mathbb{F}}_p}$ 上成立**：设素数 $p$ 给定，任取 $F_{\vec{c}}:\overline{{\mathbb{F}}_p}^n\to\overline{{\mathbb{F}}_p}^n$ 单射但非满射，即存在 $\vec{z}_0\in\overline{{\mathbb{F}}_p}^n$ 不在像中。将 $\vec{c}$ 与 $\vec{z}_0$ 的全部有限个坐标生成 ${\mathbb{F}}_p$ 上的有限子域 ${\mathbb{F}}_q$（因 $\overline{{\mathbb{F}}_p}$ 中每个元素都位于某个有限域 ${\mathbb{F}}_{p^r}$ 内，有限个元素并入同一有限域 ${\mathbb{F}}_q$）。此时 $F_{\vec{c}}$ 把有限集 ${\mathbb{F}}_q^n$ 映回自身，且作为原单射的限制仍为单射。由鸽巢原理，有限集上的单射必满射，故存在 $\vec{x}_0\in{\mathbb{F}}_q^n\subseteq\overline{{\mathbb{F}}_p}^n$ 使 $F_{\vec{c}}(\vec{x}_0)=\vec{z}_0$，矛盾。故对每个素数 $p$，有 $\overline{{\mathbb{F}}_p}\models\Phi_{n,d}$。
-3. **传递至 ${\mathbb{C}}$**：因 $\mathrm{ACF}_p$ 完备，故 $\mathrm{ACF}_p\vdash\Phi_{n,d}$（对一切素数 $p$）。反设 $\mathrm{ACF}_0\not\vdash\Phi_{n,d}$，则由 $\mathrm{ACF}_0$ 完备性，$\mathrm{ACF}_0\vdash\neg\Phi_{n,d}$。$\mathrm{ACF}_0$ 由 $\mathrm{ACF}$ 加上无穷句子集 $\{\chi_p : p\text{ 素数}\}$（$\chi_p$ 为 $p$ 个 $1$ 之和 $\neq 0$）组成，而证明仅用有限条公理，故存在有限素数集 $S$ 使 $\mathrm{ACF}\cup\{\chi_p : p\in S\}\vdash\neg\Phi_{n,d}$。挑选大于 $\max S$ 的素数 $p_0$，则 $\overline{{\mathbb{F}}_{p_0}}\models\mathrm{ACF}\cup\{\chi_p : p\in S\}$，故 $\overline{{\mathbb{F}}_{p_0}}\models\neg\Phi_{n,d}$，与 (2) 矛盾。因此 $\mathrm{ACF}_0\vdash\Phi_{n,d}$，特别地 ${\mathbb{C}}\models\Phi_{n,d}$，即任意单射多项式映射 ${\mathbb{C}}^n\to{\mathbb{C}}^n$ 必满射。
+3. **传递至 ${\mathbb{C}}$**：因 $\mathrm{ACF}_p$ 完备，故 $\mathrm{ACF}_p\vdash\Phi_{n,d}$（对一切素数 $p$）。反设 $\mathrm{ACF}_0\not\vdash\Phi_{n,d}$，则由 $\mathrm{ACF}_0$ 完备性，$\mathrm{ACF}_0\vdash\neg\Phi_{n,d}$。$\mathrm{ACF}_0$ 由 $\mathrm{ACF}$ 加上无穷句子集 $\{\chi_p : p\text{ 素数}\}$ 组成，其中 $\chi_p$ 断言 $p$ 个 $1$ 之和不为零。证明仅用有限条公理，故存在有限素数集 $S$ 使 $\mathrm{ACF}\cup\{\chi_p : p\in S\}\vdash\neg\Phi_{n,d}$。挑选大于 $\max S$ 的素数 $p_0$，则 $\overline{{\mathbb{F}}_{p_0}}\models\mathrm{ACF}\cup\{\chi_p : p\in S\}$，故 $\overline{{\mathbb{F}}_{p_0}}\models\neg\Phi_{n,d}$，与 (2) 矛盾。因此 $\mathrm{ACF}_0\vdash\Phi_{n,d}$，特别地 ${\mathbb{C}}\models\Phi_{n,d}$，即任意单射多项式映射 ${\mathbb{C}}^n\to{\mathbb{C}}^n$ 必满射。
 
 ### 4.6
 
@@ -635,7 +635,7 @@ $$
 
 ### 5.2
 
-**(1) 完备性**：任取两可数模型 $\mathcal{M},\mathcal{N}\models T_{\mathrm{eq},2}$。因每个等价类大小恰为 $2$ 且总模型可数无限，二者均恰好由 $\aleph_0$ 个两两不交的 $2$-元等价类组成。将各自等价类按 $\omega$ 编号并在每对内任意双射配对，即得同构 $\mathcal{M}\cong\mathcal{N}$。故 $T_{\mathrm{eq},2}$ 为 $\aleph_0$-范畴且无有限模型，由 Ł{}o\'s–Vaught 判准知其完备（且具量词消去：若给 $x\in A$ 补唯一配偶，可将 $E$ 视作固定对合函数）。
+**(1) 完备性**：任取两可数模型 $\mathcal{M},\mathcal{N}\models T_{\mathrm{eq},2}$。因每个等价类大小恰为 $2$ 且总模型可数无限，二者均恰好由 $\aleph_0$ 个两两不交的 $2$-元等价类组成。将各自等价类按 $\omega$ 编号并在每对内任意双射配对，即得同构 $\mathcal{M}\cong\mathcal{N}$。故 $T_{\mathrm{eq},2}$ 为 $\aleph_0$-范畴且无有限模型，由 Ł{}oś–Vaught 判准知其完备（且具量词消去：若给 $x\in A$ 补唯一配偶，可将 $E$ 视作固定对合函数）。
 
   **(2) $S_1(A)$ 计数**：设有限参数集 $A$ 恰好触及 $m$ 个不同的等价类，其中 $s$ 个等价类已在 $A$ 中完整出现（两个元素全在 $A$ 内），其余 $m-s$ 个等价类各仅含 $1$ 个元素在 $A$ 内。新元素 $x$ 的 $1$-型恰好分为：
 
@@ -811,7 +811,7 @@ $$
 \mathbb{M}\models \varphi(g_S, \vec{b}_i) \iff i\notin S \qquad (\forall S\subseteq\{1,\dots,n\},\;\forall i\in\{1,\dots,n\}).
 $$
 
-  这意味着固定公式 $\psi(\vec{y}, x) \coloneqq \neg\varphi(x, \vec{y})$ 能够在任意大尺寸 $n$ 上打碎 $\{\vec{b}_1,\dots,\vec{b}_n\}$（即具有独立性质 IP，从而特别地通过紧致性给出序性质 OP——仅取前缀集 $S_k=\{1,\dots,k\}$ 即得 $\varphi(g_{S_k}, \vec{b}_i) \iff k < i$）。这与背景理论 $T$ 的稳定性直接矛盾。故必存在统一上界 $n$（不超过 $\varphi$ 的对偶 VC 维，即 $\psi$ 的 VC 维）。（注意该证明甚至仅用到了 NIP 而非全部稳定性。）
+  这意味着固定公式 $\psi(\vec{y}, x) \coloneqq \neg\varphi(x, \vec{y})$ 能够在任意大尺寸 $n$ 上打碎 $\{\vec{b}_1,\dots,\vec{b}_n\}$，即具有独立性质 IP；取前缀集 $S_k=\{1,\dots,k\}$ 得 $\varphi(g_{S_k}, \vec{b}_i) \iff k < i$，再由紧致性即得序性质 OP。这与背景理论 $T$ 的稳定性直接矛盾。故必存在统一上界 $n$，且 $n$ 不超过 $\psi$ 的 VC 维；这一论证只用到 $T$ 具有 NIP。
 
 ### 6.6
 
@@ -861,7 +861,7 @@ for H in (10, 50, 200):
 
   运行结果显示：抛物线 $y=x^2$ 在 $H=10, 50, 200$ 上的有理点数从数个迅速增至百余个（按 $\Theta(H)$ 多项式增长），而超越曲线 $y=e^x$ 在全部测试高度下仅命中唯一平凡有理点 $(0, 1)$（事实上由 Lindemann–Weierstrass 定理，对一切非零有理数 $x$，$e^x$ 皆为超越数），鲜明印证了 Pila–Wilkie 定理对超越部分有理点稀疏性的刻画。
 
-## 第 7 章\quad超积、Ł o\'s 定理与非标准分析
+## 第 7 章\quad超积、Ł oś 定理与非标准分析
 
 ### 7.1
 
@@ -873,8 +873,8 @@ $$
 
   以及无穷多条特征 $0$ 公理 $\chi_m \coloneqq (\underbrace{1+\dots+1}_{m\text{ 次}} \neq 0)$（$m\ge 2$）。
 
-- **域公理与 $\rho_n$**：对任意素数 $p\in P$，代数闭域 $\overline{{\mathbb{F}}_p}$ 均满足全部域公理与每条 $\rho_n$。故对应指标集皆为全集 $P\in\mathcal{U}$。由 Ł{}o\'s 定理，$K\models\text{域公理}\cup\{\rho_n : n\ge 1\}$。
-- **特征 $0$ 公理 $\chi_m$**：固定任意 $m\ge 2$，使 $\overline{{\mathbb{F}}_p}\models\chi_m$ 失败的素数仅可能是 $m$ 的素因子（至多**有限**个）。因 $\mathcal{U}$ 是**非主超滤子**（包含全部余有限集），集合 $\{p\in P : p\nmid m\} = \{p\in P : \overline{{\mathbb{F}}_p}\models\chi_m\}$ 属于 $\mathcal{U}$。再由 Ł{}o\'s 定理，$K\models\chi_m$（$\forall m\ge 2$）。
+- **域公理与 $\rho_n$**：对任意素数 $p\in P$，代数闭域 $\overline{{\mathbb{F}}_p}$ 均满足全部域公理与每条 $\rho_n$。故对应指标集皆为全集 $P\in\mathcal{U}$。由 Ł{}oś 定理，$K\models\text{域公理}\cup\{\rho_n : n\ge 1\}$。
+- **特征 $0$ 公理 $\chi_m$**：固定任意 $m\ge 2$，使 $\overline{{\mathbb{F}}_p}\models\chi_m$ 失败的素数仅可能是 $m$ 的素因子（至多**有限**个）。因 $\mathcal{U}$ 是**非主超滤子**（包含全部余有限集），集合 $\{p\in P : p\nmid m\} = \{p\in P : \overline{{\mathbb{F}}_p}\models\chi_m\}$ 属于 $\mathcal{U}$。再由 Ł{}oś 定理，$K\models\chi_m$（$\forall m\ge 2$）。
 
   综上 $K\models\mathrm{ACF}_0$。
 
@@ -1031,9 +1031,9 @@ $$
 
 假设 $\mathrm{ZF}+(V=L)$（从而 AC 亦成立）。固定任意无限基数 $\kappa$，显然 $2^\kappa\ge\kappa^+$；以下证 $2^\kappa\le\kappa^+$，更具体地证明 $\mathcal{P}(\kappa)\subseteq L_{\kappa^+}$。
 
-  任取子集 $a\subseteq\kappa$。$a\in L_{\kappa^+}$ 正是要证的结论，不可预先假设；由 $V=L$，把反射原理用于层级 $\{L_\beta\}$，可取极限序数 $\theta>\kappa$ 使 $a\in L_\theta$ 且 $L_\theta\models T_0$（$T_0$ 为凝聚引理所用的有限 ZF 片段）。
+  任取子集 $a\subseteq\kappa$，要证 $a\in L_{\kappa^+}$。由 $V=L$，把反射原理用于层级 $\{L_\beta\}$，可取极限序数 $\theta>\kappa$ 使 $a\in L_\theta$ 且 $L_\theta\models T_0$（$T_0$ 为凝聚引理所用的有限 ZF 片段）。
 
-  令 $X\coloneqq\kappa\cup\{a\}\subseteq L_\theta$。对 $(L_\theta,\in)$ 的每条公式 $\exists y\,\varphi(y,\vec x)$ 配备 Skolem 函数（取 $<_L$-最小见证元），令 $M\prec L_\theta$ 为包含 $X$ 的最小初等子结构。因语言 $\mathcal{L}_\in$ 可数且 $|X|=\kappa\ge\aleph_0$，向下 Löwenheim–Skolem 估计给出
+  令 $X\coloneqq\kappa\cup\{a\}\subseteq L_\theta$。对 $(L_\theta,\in)$ 的每条公式 $\exists y\,\varphi(y,\vec x)$，以 $<_L$-最小见证元定义 Skolem 函数，令 $M\prec L_\theta$ 为包含 $X$ 的最小初等子结构。因语言 $\mathcal{L}_\in$ 可数且 $|X|=\kappa\ge\aleph_0$，向下 Löwenheim–Skolem 估计给出
 
 $$
 |M| \;=\; \max(|X|,\aleph_0) \;=\; \kappa.
@@ -1265,8 +1265,8 @@ print("Maximal antichains:", max_ac)
 
 **(a) $j(\kappa)>\kappa$**：考虑超幂中的恒等函数等价类 $[\mathrm{id}]_{\mathcal{U}}\in\mathrm{Ult}(V,\mathcal{U})$，记其 Mostowski 坍缩像为 $\xi\coloneqq\pi([\mathrm{id}]_{\mathcal{U}})$。
 
-- 对任意 $\alpha<\kappa$，由于 $\mathcal{U}$ 是 $\kappa$-完备非主超滤子，每个单点补集 $\kappa\setminus\{\beta\}\in\mathcal{U}$，故 $\{\eta<\kappa:\eta>\alpha\} = \bigcap_{\beta\le\alpha}(\kappa\setminus\{\beta\})\in\mathcal{U}$。按 Ł{}o\'s 定理，$M\models j(\alpha) < \xi$。因 $\operatorname{crit}(j)=\kappa$ 有 $j(\alpha)=\alpha$，故对一切 $\alpha<\kappa$ 均有 $\alpha<\xi$，即 $\kappa\le\xi$。
-- 又集合 $\{\eta<\kappa : \eta<\kappa\} = \kappa\in\mathcal{U}$，故按 Ł{}o\'s 定理，$M\models \xi < j(\kappa)$。
+- 对任意 $\alpha<\kappa$，由于 $\mathcal{U}$ 是 $\kappa$-完备非主超滤子，每个单点补集 $\kappa\setminus\{\beta\}\in\mathcal{U}$，故 $\{\eta<\kappa:\eta>\alpha\} = \bigcap_{\beta\le\alpha}(\kappa\setminus\{\beta\})\in\mathcal{U}$。按 Ł{}oś 定理，$M\models j(\alpha) < \xi$。因 $\operatorname{crit}(j)=\kappa$ 有 $j(\alpha)=\alpha$，故对一切 $\alpha<\kappa$ 均有 $\alpha<\xi$，即 $\kappa\le\xi$。
+- 又集合 $\{\eta<\kappa : \eta<\kappa\} = \kappa\in\mathcal{U}$，故按 Ł{}oś 定理，$M\models \xi < j(\kappa)$。
 
   合并立得 $\kappa\le\xi < j(\kappa)$，故 $j(\kappa) > \kappa$。（若 $\mathcal{U}$ 正规，则事实上 $\xi=\kappa$。）
 
@@ -1275,7 +1275,7 @@ print("Maximal antichains:", max_ac)
 - 因为 $M\subseteq V$ 是传递类且 $M$ 含所有序数，若 $M$ 内有从某 $\gamma<\kappa$ 到 $\kappa$ 的共尾映射，则在 $V$ 中亦为共尾映射，与 $\kappa$ 在 $V$ 中正则矛盾，故 $M\models\text{“}\kappa\text{ 正则”}$。
 - 对任意 $\lambda<\kappa$，任意 $X\in\mathcal{P}^M(\lambda)$ 亦属于 $\mathcal{P}^V(\lambda)$，即 $|\mathcal{P}^M(\lambda)|^M$ 不可能 $\ge\kappa$（否则在 $V$ 中有从 $\mathcal{P}^M(\lambda)$ 往 $\kappa$ 的满射，进而有 $2^\lambda\ge\kappa$，与 $\kappa$ 强极限矛盾），故 $M\models\text{“}\kappa\text{ 强极限”}$。
 
-  由此 $M\models\text{“}\kappa\text{ 强不可达”}$。因正规性保证 $\pi([\mathrm{id}]_{\mathcal{U}})=\kappa$，按 Ł{}o\'s 定理立得
+  由此 $M\models\text{“}\kappa\text{ 强不可达”}$。因正规性保证 $\pi([\mathrm{id}]_{\mathcal{U}})=\kappa$，按 Ł{}oś 定理立得
 
 $$
 \{\alpha<\kappa : \alpha\text{ 在 }V\text{ 中强不可达}\} \;\in\; \mathcal{U}.
@@ -1335,7 +1335,7 @@ $$
 
 ### 10.5
 
-反设存在序数 $\lambda$ 与非平凡基本嵌入 $j:V_{\lambda+2}\to V_{\lambda+2}$。记临界点 $\kappa\coloneqq\operatorname{crit}(j)$（若 $j$ 固定所有序数，则对秩归纳可知 $j$ 为恒等，故 $\kappa$ 存在；又 $V_{\lambda+2}$ 的最大序数 $\lambda+1$ 及其前驱 $\lambda$ 必被 $j$ 固定，故 $\kappa<\lambda$）。
+反设存在序数 $\lambda$ 与非平凡基本嵌入 $j:V_{\lambda+2}\to V_{\lambda+2}$。若 $j$ 固定所有序数，则对秩归纳可知 $j$ 为恒等，故临界点 $\kappa\coloneqq\operatorname{crit}(j)$ 存在；$V_{\lambda+2}$ 的最大序数 $\lambda+1$ 及其前驱 $\lambda$ 必被 $j$ 固定，故 $\kappa<\lambda$。
 
   **第 1 步：构造临界序列与强极限极限 $\lambda'$**。递归定义 $\kappa_0\coloneqq\kappa$，$\kappa_{n+1}\coloneqq j(\kappa_n)$。由 $j(\lambda)=\lambda$ 与初等性，$\kappa_0<\kappa_1<\kappa_2<\cdots<\lambda$。令 $\lambda'\coloneqq\sup_{n<\omega}\kappa_n\le\lambda$。若 $\lambda'<\lambda$，由下面验证的 $j(\lambda')=\lambda'$，$j\upharpoonright V_{\lambda'+2}:V_{\lambda'+2}\to V_{\lambda'+2}$ 仍是非平凡基本嵌入，可用 $\lambda'$ 代替 $\lambda$。故不妨设 $\lambda=\sup_{n<\omega}\kappa_n$，此时 $\operatorname{cf}(\lambda)=\omega$。
 
@@ -1343,7 +1343,7 @@ $$
 
   验证 $\kappa$（从而每 $\kappa_n=j^n(\kappa)$，进而 $\lambda$）为强极限基数：先证 $\kappa\notin\operatorname{ran}(j)$（若 $\beta<\kappa$ 则 $j(\beta)=\beta<\kappa$；若 $\beta\ge\kappa$ 则 $j(\beta)\ge j(\kappa)>\kappa$）。若存在 $\mu<\kappa$ 使 $2^\mu\ge\kappa$，取满射 $h:\mathcal{P}(\mu)\to\kappa$（显然 $h\in V_{\lambda+2}$）。因 $\mu<\kappa$，每个 $x\subseteq\mu$ 均满足 $j(x)=x$（因 $j$ 逐点固定 $\mu$ 且 $\sup j(x)\le j(\mu)=\mu$）。由初等性 $j(h):\mathcal{P}(\mu)\to j(\kappa)$ 为满射，故存在 $x\in\mathcal{P}(\mu)$ 使 $\kappa=j(h)(x)=j(h)(j(x))=j(h(x))\in\operatorname{ran}(j)$，矛盾。故 $\kappa$ 强极限，进而每个 $\kappa_n$ 强极限，从而极限 $\lambda=\sup_n\kappa_n$ 为强极限基数。
 
-  **第 2 步：构造 $\omega$-J\'onsson 函数 $f:[\lambda]^\omega\to\lambda$**。因 $\lambda=\sup_n\kappa_n$ 强极限且 $\operatorname{cf}(\lambda)=\omega$，有
+  **第 2 步：构造 $\omega$-Jónsson 函数 $f:[\lambda]^\omega\to\lambda$**。因 $\lambda=\sup_n\kappa_n$ 强极限且 $\operatorname{cf}(\lambda)=\omega$，有
 
 $$
 2^\lambda \;=\; \Bigl|\prod_{n<\omega}\mathcal{P}(\kappa_n)\Bigr| \;=\; \prod_{n<\omega} 2^{\kappa_n} \;\le\; \lambda^{\aleph_0} \;\le\; (2^\lambda)^{\aleph_0} \;=\; 2^\lambda,
@@ -1358,9 +1358,9 @@ c(t,\xi) \;\coloneqq\; \{e(\eta):\eta\in t\}\cup\{o(\xi)\} \;\subseteq\; \lambda
     F \;\coloneqq\; \{c(t,f(t)) : t\in[\lambda]^\omega\}.
 $$
 
-  $c$ 为单射，且 $F\subseteq\mathcal{P}(\lambda)\subseteq V_{\lambda+1}$，故 $F\in V_{\lambda+2}$。“$F$ 编码一个 $\omega$-J\'onsson 函数”只须量化 $\lambda$ 的子集（“$|A|=\lambda$”与“$t$ 可数”所需的双射都是 $V_\lambda$ 的子集，已在 $V_{\lambda+1}$ 中），是 $V_{\lambda+2}$ 中关于 $F,\lambda$ 的一阶性质。因 $j(\lambda)=\lambda$，$j(F)$ 也编码一个 $\omega$-J\'onsson 函数 $f^*:[\lambda]^\omega\to\lambda$。
+  $c$ 为单射，且 $F\subseteq\mathcal{P}(\lambda)\subseteq V_{\lambda+1}$，故 $F\in V_{\lambda+2}$。“$|A|=\lambda$”与“$t$ 可数”所需的双射都是 $V_\lambda$ 的子集，属于 $V_{\lambda+1}$，故“$F$ 编码一个 $\omega$-Jónsson 函数”是 $V_{\lambda+2}$ 中关于 $F,\lambda$ 的一阶性质。因 $j(\lambda)=\lambda$，$j(F)$ 也编码一个 $\omega$-Jónsson 函数 $f^*:[\lambda]^\omega\to\lambda$。
 
-  集合 $A\coloneqq j[\lambda] = \{j(\alpha):\alpha<\lambda\}$ 是 $\lambda$ 的子集且 $|A|=\lambda$（因 $j$ 单射）。由 $f^*$ 的 $\omega$-J\'onsson 性质，必存在可数子集 $t\in[j[\lambda]]^\omega$ 使得 $f^*(t) = \kappa$。将 $t$ 写为 $\{j(\alpha_n) : n<\omega\}$（$\alpha_n<\lambda$），并置 $s\coloneqq\{\alpha_n:n<\omega\}\in[\lambda]^\omega$。取枚举函数 $g:\omega\to\lambda$（$g(n)=\alpha_n$），则 $g\in V_{\lambda+1}$ 且 $j(g)(n)=j(g(n))=j(\alpha_n)$ 对一切 $n<\omega$ 成立（因 $j(\omega)=\omega$），从而
+  集合 $A\coloneqq j[\lambda] = \{j(\alpha):\alpha<\lambda\}$ 是 $\lambda$ 的子集且 $|A|=\lambda$（因 $j$ 单射）。由 $f^*$ 的 $\omega$-Jónsson 性质，必存在可数子集 $t\in[j[\lambda]]^\omega$ 使得 $f^*(t) = \kappa$。将 $t$ 写为 $\{j(\alpha_n) : n<\omega\}$（$\alpha_n<\lambda$），并置 $s\coloneqq\{\alpha_n:n<\omega\}\in[\lambda]^\omega$。取枚举函数 $g:\omega\to\lambda$（$g(n)=\alpha_n$），则 $g\in V_{\lambda+1}$ 且 $j(g)(n)=j(g(n))=j(\alpha_n)$ 对一切 $n<\omega$ 成立（因 $j(\omega)=\omega$），从而
 
 $$
 j(s) \;=\; j(\operatorname{ran}(g)) \;=\; \operatorname{ran}(j(g)) \;=\; \{j(\alpha_n):n<\omega\} \;=\; t.
@@ -1490,7 +1490,7 @@ $$
 
 ### 11.5
 
-**(a) $\omega$ 与 ${\mathbb{R}}$ 上无自由超滤子**：先用 AD 证明每个子集 $A\subseteq 2^\omega$ 具有 Baire 性质（把习题 11.4 的 Banach–Mazur 博弈限制在基本开集 $N_s$ 内：若 II 有必胜策略，则 $A$ 在 $N_s$ 中为来集；若 I 有必胜策略且首招为 $t\supseteq s$，则 $A$ 在 $N_t$ 中为贫集。令 $U$ 为所有使 $A$ 在其中为来集的 $N_s$ 之并，便知 $A\triangle U$ 为贫集）。
+**(a) $\omega$ 与 ${\mathbb{R}}$ 上无自由超滤子**：先用 AD 证明每个子集 $A\subseteq 2^\omega$ 具有 Baire 性质。把习题 11.4 的 Banach–Mazur 博弈限制在基本开集 $N_s$ 内：若 II 有必胜策略，则 $A$ 在 $N_s$ 中为来集；若 I 有必胜策略且首招为 $t\supseteq s$，则 $A$ 在 $N_t$ 中为贫集。令 $U$ 为所有使 $A$ 在其中为来集的 $N_s$ 之并，便知 $A\triangle U$ 为贫集。
 
   反设 $\mathcal{U}$ 是 $\omega$ 上的自由（非主）超滤子。经特征函数双射 $\mathcal{P}(\omega)\cong 2^\omega$ 将 $\mathcal{U}$ 视为 $2^\omega$ 的子集。
 
@@ -1504,7 +1504,7 @@ $$
 - 若不存在 $n\in\omega$ 使 $[-n,n]\in\mathcal{V}$，令 $g:{\mathbb{R}}\to\omega$ 为 $g(x)=\lfloor|x|\rfloor$，则前推超滤子 $g_*\mathcal{V}=\{S\subseteq\omega : g^{-1}(S)\in\mathcal{V}\}$ 在 $\omega$ 上非主（否则某 $g^{-1}(\{n\})\subseteq[-n-1,n+1]\in\mathcal{V}$），矛盾。
 - 若存在 $[-n_0,n_0]\in\mathcal{V}$，反复二分区间（利用 $\mathcal{V}$ 有限可加）得到一列长度趋于 $0$ 且皆在 $\mathcal{V}$ 中的闭区间 $I_0\supseteq I_1\supseteq\cdots$，交于唯一实数 $r\in{\mathbb{R}}$。因 $\mathcal{V}$ 非主，有 ${\mathbb{R}}\setminus\{r\}\in\mathcal{V}$。令 $h:{\mathbb{R}}\setminus\{r\}\to\omega$ 为 $h(x)=\max(0,\lfloor-\log_2|x-r|\rfloor)$，则 $h_*\mathcal{V}$ 为 $\omega$ 上超滤子且非主（对任意 $m\in\omega$，选取足够小的 $I_k\in\mathcal{V}$ 使直径 $<2^{-(m+1)}$，则 $I_k\cap h^{-1}(\{m\})=\emptyset$），矛盾。
 
-  **(b) 无 Vitali 不可测集与全实数集可测性**：先证任意 $A\subseteq{\mathbb{R}}$ 在 $\mathrm{ZF}+\mathrm{AD}$ 下均具有 Baire 性质（同上由 Banach–Mazur 博弈决定性），据此直接排除 Vitali 集（若 $V\subseteq{\mathbb{R}}$ 为 ${\mathbb{Q}}$-陪集代表元集且具 Baire 性质，则 ${\mathbb{R}}=\bigcup_{q\in{\mathbb{Q}}}(V+q)$ 使 $V$ 不能贫集，故在某开区间 $I$ 上来集；取足够小非零有理数 $q\neq 0$ 使 $(I\cap(I+q))\neq\emptyset$，则 $V$ 与 $V+q$ 在该开区间内交集来集故非空，与两两不交矛盾）。更进一步，利用 Mycielski–\'Swierczkowski 覆盖博弈（I 逐位给出一点 $x$，II 在第 $n$ 步给出测度至多 $\varepsilon/4^{n+1}$ 的有限区间并 $G_n$，I 胜当且仅当 $x\in A\setminus\bigcup_n G_n$；II 有必胜策略则 $A$ 的外测度至多为 $\varepsilon$，I 有必胜策略则 $A$ 含正测度的可测子集），在 AD 下可将决定性转化为任意 $A\subseteq{\mathbb{R}}$ 的内外 Lebesgue 测度相等，即全部实数子集皆 Lebesgue 可测（因而在 AD 下不可能存在任何不可测集）。
+  **(b) 无 Vitali 不可测集与全实数集可测性**：同 (a)，由 Banach–Mazur 博弈的决定性，任意 $A\subseteq{\mathbb{R}}$ 在 $\mathrm{ZF}+\mathrm{AD}$ 下均具有 Baire 性质，据此直接排除 Vitali 集：若 $V\subseteq{\mathbb{R}}$ 为 ${\mathbb{Q}}$-陪集代表元集且具 Baire 性质，则 ${\mathbb{R}}=\bigcup_{q\in{\mathbb{Q}}}(V+q)$ 使 $V$ 不能贫集，故在某开区间 $I$ 上来集；取足够小非零有理数 $q\neq 0$ 使 $(I\cap(I+q))\neq\emptyset$，则 $V$ 与 $V+q$ 在该开区间内交集来集故非空，与两两不交矛盾。更进一步，考虑 Mycielski–Świerczkowski 覆盖博弈：I 逐位给出一点 $x$，II 在第 $n$ 步给出测度至多 $\varepsilon/4^{n+1}$ 的有限区间并 $G_n$，I 胜当且仅当 $x\in A\setminus\bigcup_n G_n$。II 有必胜策略则 $A$ 的外测度至多为 $\varepsilon$，I 有必胜策略则 $A$ 含正测度的可测子集；于是在 AD 下任意 $A\subseteq{\mathbb{R}}$ 的内外 Lebesgue 测度相等，即全部实数子集皆 Lebesgue 可测。
 
 ### 11.6
 
@@ -1649,9 +1649,9 @@ $$
 
   现证引理 12.1：假设 $\mathrm{rk}(\varphi)=\rho$，且 $\vdash^\alpha_\rho \Gamma,\varphi$、$\vdash^\beta_\rho \Delta,\neg\varphi$。分两类：
 
-  **情形 1：$\rho=0$（$\varphi$ 为闭原子文字）**。必有 $\varphi$ 与 $\neg\varphi$ 中恰有一真一假。若 $\varphi$ 为真，则 $\neg\varphi$ 为假；在证明 $\vdash^\beta_0\Delta,\neg\varphi$ 中，$\neg\varphi$ 绝不可能成为公理的真文字，也不是任何逻辑规则的主公式（因无割或仅含原子文字），故直接从整棵树中删除 $\neg\varphi$ 得到 $\vdash^\beta_0\Delta$，经弱化得 $\vdash^{\alpha\#\beta}_0\Gamma,\Delta$（因 $\beta\le\alpha\#\beta$）。若 $\varphi$ 为假，对称删除 $\varphi$ 得 $\vdash^\alpha_0\Gamma$，经弱化得 $\vdash^{\alpha\#\beta}_0\Gamma,\Delta$。
+  **情形 1：$\rho=0$（$\varphi$ 为闭原子文字）**。必有 $\varphi$ 与 $\neg\varphi$ 中恰有一真一假。若 $\varphi$ 为真，则 $\neg\varphi$ 为假；无割证明 $\vdash^\beta_0\Delta,\neg\varphi$ 中，原子文字 $\neg\varphi$ 既不能充当公理的真文字，也不是任何逻辑规则的主公式，故直接从整棵树中删除 $\neg\varphi$ 得到 $\vdash^\beta_0\Delta$，由 $\beta\le\alpha\#\beta$ 弱化得 $\vdash^{\alpha\#\beta}_0\Gamma,\Delta$。若 $\varphi$ 为假，对称删除 $\varphi$ 得 $\vdash^\alpha_0\Gamma$，经弱化得 $\vdash^{\alpha\#\beta}_0\Gamma,\Delta$。
 
-  **情形 2：$\rho>0$**。$\alpha\#\beta$ 关于 $\alpha,\beta$ 对称，故不妨设 $\varphi$ 是 $\land$-型或 $\forall$-型公式（否则交换 $\varphi$ 与 $\neg\varphi$ 的角色）。对 $\beta$ 作超限归纳：
+  **情形 2：$\rho>0$**。$\alpha\#\beta$ 关于 $\alpha,\beta$ 对称，必要时交换 $\varphi$ 与 $\neg\varphi$ 的角色，可设 $\varphi$ 是 $\land$-型或 $\forall$-型公式。对 $\beta$ 作超限归纳：
 
 - *子情形 2a：末步为公理*。因 $\mathrm{rk}(\neg\varphi)=\rho>0$，$\neg\varphi$ 不是文字，故 $\Delta$ 本身含真原子文字，故 $\vdash^{\alpha\#\beta}_\rho\Gamma,\Delta$。
 - *子情形 2b：末步不以 $\neg\varphi$ 为主公式*。前提形如 $\vdash^{\beta_i}_\rho \Delta_i, \neg\varphi$（$\beta_i<\beta$）。由归纳假设得 $\vdash^{\alpha\#\beta_i}_\rho \Gamma, \Delta_i$，重施同规则（若是割规则，其割秩仍 $<\rho$）得高度 $\sup_i\bigl((\alpha\#\beta_i)+1\bigr)\le\alpha\#\beta$。
@@ -1808,7 +1808,7 @@ $$
 
 ### 13.3
 
-**($\Rightarrow$) $\mathrm{WKL}_0\implies$ 连续函数达最大值**：设 $f:[0,1]\to{\mathbb{R}}$ 连续（以连续码给出，不预设一致连续模）。由 $\mathrm{WKL}_0$ 得 Heine–Borel 紧致性。对每个 $n$，连续码所给出的、使 $f$ 振幅小于 $2^{-n}$ 的有理开区间覆盖 $[0,1]$；搜索一个有限子覆盖，便得 $f$ 的一致连续模。于是在充分细的有理网格上取最大值 $M_k$，误差小于 $2^{-k}$，得到快速 Cauchy 列，其极限 $M=\sup_{x\in[0,1]} f(x)$ 存在。
+**($\Rightarrow$) $\mathrm{WKL}_0\implies$ 连续函数达最大值**：设连续函数 $f:[0,1]\to{\mathbb{R}}$ 由连续码给出。由 $\mathrm{WKL}_0$ 得 Heine–Borel 紧致性。对每个 $n$，连续码所给出的、使 $f$ 振幅小于 $2^{-n}$ 的有理开区间覆盖 $[0,1]$；搜索一个有限子覆盖，便得 $f$ 的一致连续模。于是在充分细的有理网格上取最大值 $M_k$，误差小于 $2^{-k}$，得到快速 Cauchy 列，其极限 $M=\sup_{x\in[0,1]} f(x)$ 存在。
 
   若 $M$ 不被达到，则 $f(x)<M$ 处处成立，开集 $U_k=\{x\in[0,1] : f(x)<M-2^{-k}\}$（$k\in{\mathbb{N}}$）递增地覆盖 $[0,1]$。由有限子覆盖，存在 $K$ 使 $f<M-2^{-K}$ 处处成立，与 $M=\sup f$ 矛盾。故存在 $x^*\in[0,1]$ 使 $f(x^*)=M$。
 
@@ -1854,7 +1854,7 @@ $$
 
 ### 13.5
 
-**($\Leftarrow$) 素理想存在 $\implies \mathrm{WKL}_0$**：设 $T\subseteq 2^{<\omega}$ 为无限二元树。对 $\sigma\in 2^{<\omega}$，若有 $n>|\sigma|$ 使 $\sigma^\frown 0,\sigma^\frown 1$ 中恰有一个在 $T$ 中有长为 $n$ 的延伸，就说 $\sigma$ *已决*；取最小的这种 $n$ 记为 $n_\sigma$，并把没有延伸的一侧记为 $i_\sigma\in\{0,1\}$（一侧枯竭后不会复活，故 $i_\sigma$ 与 $n$ 的选取无关）。“$\sigma$ 已决”只是 $\Sigma^0_1$ 条件，$\mathrm{RCA}_0$ 未必能判定；下面的环把它藏进幂次。
+**($\Leftarrow$) 素理想存在 $\implies \mathrm{WKL}_0$**：设 $T\subseteq 2^{<\omega}$ 为无限二元树。对 $\sigma\in 2^{<\omega}$，若有 $n>|\sigma|$ 使 $\sigma^\frown 0,\sigma^\frown 1$ 中恰有一个在 $T$ 中有长为 $n$ 的延伸，就说 $\sigma$ *已决*；取最小的这种 $n$ 记为 $n_\sigma$，并把没有延伸的一侧记为 $i_\sigma\in\{0,1\}$；一侧枯竭后不会复活，故 $i_\sigma$ 与 $n$ 的选取无关。“$\sigma$ 已决”是 $\Sigma^0_1$ 条件，下面的环把它编码进幂次。
 
   对已决的 $\sigma$，令 $q_\sigma\coloneqq(x_\sigma-1)^{n_\sigma}$（$i_\sigma=0$）或 $q_\sigma\coloneqq x_\sigma^{n_\sigma}$（$i_\sigma=1$），并取
 
@@ -1864,7 +1864,7 @@ $$
 
   各 $q_\sigma$ 是不同变元的首一多项式，故每个元素有唯一的代表多项式，其中已决的 $x_\sigma$ 次数小于 $n_\sigma$。检验或化简一个多项式时，对其中次数为 $d$ 的 $x_\sigma$ 只需查看是否 $n_\sigma\le d$，这是有界搜索。故 $R_T$ 是 $\mathrm{RCA}_0$ 中存在的可数交换环，且 $1\neq 0$。
 
-  由假设取 $R_T$ 的素理想 $P$。若 $\sigma$ 已决且 $i_\sigma=1$，则 $x_\sigma^{n_\sigma}=0\in P$，故 $x_\sigma\in P$；若 $i_\sigma=0$，则 $x_\sigma-1\in P$，故 $x_\sigma\notin P$。递归定义 $f$：记 $\sigma=f\upharpoonright k$，令 $f(k)=0$ 当且仅当 $x_\sigma\in P$。于是 $\sigma$ 已决时 $f(k)=1-i_\sigma$，总是走向未枯竭的一侧。对 $k$ 归纳证明：$f\upharpoonright k$ 对一切 $n\ge k$ 在 $T$ 中都有长为 $n$ 的延伸（$\Pi^0_1$ 归纳，在 $\mathrm{RCA}_0$ 中可用）。$k=0$ 时由 $T$ 无限得出。设对 $\sigma=f\upharpoonright k$ 成立，若 $\sigma^\frown f(k)$ 没有某个长度 $n$ 的延伸，则另一侧必有，从而 $\sigma$ 已决且 $i_\sigma=f(k)$，矛盾。特别地，每个 $f\upharpoonright k\in T$，即 $f\in[T]$。
+  由假设取 $R_T$ 的素理想 $P$。若 $\sigma$ 已决且 $i_\sigma=1$，则 $x_\sigma^{n_\sigma}=0\in P$，故 $x_\sigma\in P$；若 $i_\sigma=0$，则 $x_\sigma-1\in P$，故 $x_\sigma\notin P$。递归定义 $f$：记 $\sigma=f\upharpoonright k$，令 $f(k)=0$ 当且仅当 $x_\sigma\in P$。于是 $\sigma$ 已决时 $f(k)=1-i_\sigma$，总是走向未枯竭的一侧。用 $\mathrm{RCA}_0$ 中的 $\Pi^0_1$ 归纳对 $k$ 证明：$f\upharpoonright k$ 对一切 $n\ge k$ 在 $T$ 中都有长为 $n$ 的延伸。$k=0$ 时由 $T$ 无限得出。设对 $\sigma=f\upharpoonright k$ 成立，若 $\sigma^\frown f(k)$ 没有某个长度 $n$ 的延伸，则另一侧必有，从而 $\sigma$ 已决且 $i_\sigma=f(k)$，矛盾。特别地，每个 $f\upharpoonright k\in T$，即 $f\in[T]$。
 
   **($\Rightarrow$) $\mathrm{WKL}_0\implies$ 素理想存在**：设 $R=\{r_0, r_1, \dots\}$ 为可数交换环且 $1\neq 0$。在 $\mathrm{RCA}_0$ 中引入命题变元 $p_r$（意指 $r\in P$）与公理集 $\Gamma$：
 
@@ -2490,9 +2490,9 @@ end HoTTProofs
 
 在 Lean 4 中，`decide` 要求可判定命题 `p` 具有 `Decidable p` 实例，并通过**内核自带的归约引擎**将布尔计算 `decide p` 逐 $\beta\delta\iota$-步化简为 `true`，最后构造证明项 `of_decide_eq_true rfl`；整个过程不引入任何额外公理，仅依赖约数千行内核代码。
 
-  相比之下，`native_decide` 会把表达式 `decide p` 编译为原生 C/LLVM 机器码并直接执行，若运行结果返回 `true`，便以公理形式（旧版为 `Lean.ofReduceBool`，本书所用版本为每次调用生成的专用公理）强行断言 `decide p = true`。由此产生的信任链大幅扩张：不仅包含 Lean 编译器前端、代码生成器、优化器、C 编译器与运行时内存系统，甚至若用户先前声明了不安全的 `@[implemented_by]` 外部函数替换，便可直接在内核中证出 `False`（无需任何 `sorry`）。
+  相比之下，`native_decide` 会把表达式 `decide p` 编译为原生 C/LLVM 机器码并直接执行，若运行结果返回 `true`，便以一条随调用生成的专用公理强行断言 `decide p = true`。由此产生的信任链大幅扩张：不仅包含 Lean 编译器前端、代码生成器、优化器、C 编译器与运行时内存系统，甚至若用户先前声明了不安全的 `@[implemented_by]` 外部函数替换，便可直接在内核中证出 `False`（无需任何 `sorry`）。
 
-  典型示例：对 `theorem eq_ok : (17 * 19 == 323) = true := by decide`，`#print axioms eq_ok` 输出空集（零公理）；若改用 `by native_decide`，则输出中会多出一条名为 `eq_ok._native.native_decide.ax_1_1` 的公理（旧版显示为 `Lean.ofReduceBool`）。
+  典型示例：对 `theorem eq_ok : (17 * 19 == 323) = true := by decide`，`#print axioms eq_ok` 输出空集；改用 `by native_decide` 后，输出中多出公理 `eq_ok._native.native_decide.ax_1_1`。
 
 ### 16.2
 
@@ -2542,7 +2542,7 @@ $$
   **案例 (b)：退化代数实例与类型类失配**。AI 自动形式化“每个有限整环均为域”或“非平凡环中 $1\neq 0$”时，常见错误声明：
 
 - 错误版：`theorem unit_ne_zero (R : Type) [CommRing R] : (1 : R) != 0`——漏掉了 `[Nontrivial R]`（零环中 $1=0$，要么不可证，要么 AI 在误加 `h : (1 : R) != 0` 后写成同义反复）；另一类错误是在证明目标前私自构造一个单元素群 `Unit` 的具体实例充当“任意有限群”。
-- **修正版**：显式约束非平凡性与类型类变量绑定：`theorem finite_domain_is_field (R : Type u) [CommRing R] [IsDomain R] [Finite R] : IsField R`（结论须写成命题 `IsField R`，而 `Field R` 是数据，不能作 `theorem` 的结论；确保 `R` 是全称泛化参数且含 `[IsDomain R]`，该实例内置 `exists_pair_ne` 即 $0\neq 1$），并在审计时人工核验全部隐式参数未被局部实例覆盖。
+- **修正版**：显式约束非平凡性与类型类变量绑定：`theorem finite_domain_is_field (R : Type u) [CommRing R] [IsDomain R] [Finite R] : IsField R`。`Field R` 是数据，不能作 `theorem` 的结论，故结论取命题 `IsField R`；`R` 是全称泛化参数，实例 `[IsDomain R]` 内置 `exists_pair_ne`，即 $0\neq 1$。审计时还须人工核验全部隐式参数未被局部实例覆盖。
 
 ### 16.5
 

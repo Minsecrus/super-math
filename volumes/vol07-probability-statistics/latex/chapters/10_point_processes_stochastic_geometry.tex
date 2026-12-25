@@ -65,7 +65,7 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
 \]
 恰为 \eqref{eq:ch10-ppp-laplace}。对一般非负可测 $f$，取单调递增非负简单函数列 $f_n\uparrow f$，由单调收敛定理与控制收敛定理（$e^{-\int f_n\,\dd\Phi}\in[0,1]$）取极限即得 \eqref{eq:ch10-ppp-laplace}。反之，在 \eqref{eq:ch10-ppp-laplace} 中代入 $f=\sum_{j=1}^m t_j\mathbf{1}_{B_j}$（$B_j$ 两两不交）得 $\E[e^{-\sum t_j\Phi(B_j)}] = \prod_{j=1}^m \exp(-\Lambda(B_j)(1-e^{-t_j}))$，由多元 Laplace 变换唯一性即知 $\Phi(B_j)$ 独立且服从 $\mathrm{Poisson}(\Lambda(B_j))$。
 
-(2) 考察事件类 $\mathcal{P} \coloneqq \{\{\mu\in\mathbf{N}(E) : \mu(U)=0\} : U\in\mathcal{U}\}$。因 $U_1,U_2\in\mathcal{U}$ 推出 $U_1\cup U_2\in\mathcal{U}$ 且 $\{\mu(U_1)=0\}\cap\{\mu(U_2)=0\} = \{\mu(U_1\cup U_2)=0\}$，故 $\mathcal{P}$ 为 $\pi$-系。对任意相对紧开集 $B$，取逐层细分的有限相对紧开覆盖族 $\mathcal{G}_m \subset\mathcal{U}$ 使网格直径趋于 $0$。在简单点过程支集 $\mathbf{N}_s(E)$ 上，由于 $B$ 内仅含有限个互异点，当 $m$ 充分大时各点落入互不相交的覆盖元内，故计数测度满足逐点极限 $\mu(B) = \lim_{m\to\infty}\sum_{G\in\mathcal{G}_m}\mathbf{1}_{\{\mu(G)>0\}}$，从而映射 $\mu\mapsto\mu(B)$ 关于 $\sigma(\mathcal{P})$ 可测。进一步，所有满足 $\mu\mapsto\mu(A)$ 为 $\sigma(\mathcal{P})$-可测的 $A\in\mathcal{B}_b(E)$ 构成 $\lambda$-系，包含全体相对紧开集，故 $\sigma(\mathcal{P})$ 在 $\mathbf{N}_s(E)$ 上与 $\mathcal{N}(E)$ 重合。由 Dynkin $\pi$-$\lambda$ 定理，两简单点过程在 $\mathcal{P}$ 上概率一致即蕴含同分布。若 $\Prob(\Phi(U)=0)=e^{-\Lambda(U)}$，将其与 $\mathrm{PPP}(\Lambda)$ 对比立得 $\Phi\sim\mathrm{PPP}(\Lambda)$。
+(2) 考察事件类 $\mathcal{P} \coloneqq \{\{\mu\in\mathbf{N}(E) : \mu(U)=0\} : U\in\mathcal{U}\}$。因 $U_1,U_2\in\mathcal{U}$ 推出 $U_1\cup U_2\in\mathcal{U}$ 且 $\{\mu(U_1)=0\}\cap\{\mu(U_2)=0\} = \{\mu(U_1\cup U_2)=0\}$，故 $\mathcal{P}$ 为 $\pi$-系。记生成 $\mathcal{U}$ 的可数相对紧开基为 $\mathcal{B}_0$。对任意相对紧开集 $B$ 与整数 $k\ge 1$，在简单点过程支集 $\mathbf{N}_s(E)$ 上，因 $E$ 为 Hausdorff 空间，$\mu(B)\ge k$ 当且仅当存在 $k$ 个两两不交的基元 $V_1,\dots,V_k\in\mathcal{B}_0$ 满足 $V_j\subseteq B$ 且 $\mu(V_j)>0$；由 $\mathcal{B}_0$ 可数，此为可数并事件，故映射 $\mu\mapsto\mu(B)$ 关于 $\sigma(\mathcal{P})$ 可测。进一步，对任意 $W\in\mathcal{U}$，由 $\mu(W)<\infty$ 知所有满足 $\mu\mapsto\mu(A)$ 为 $\sigma(\mathcal{P})$-可测的 $A\in\mathcal{B}(W)$ 构成包含 $W$ 内全体开集的 $\lambda$-系，从而涵盖 $\mathcal{B}(W)$；取递增覆盖 $W_n\uparrow E$ 即知 $\sigma(\mathcal{P})$ 在 $\mathbf{N}_s(E)$ 上与 $\mathcal{N}(E)$ 重合。由 Dynkin $\pi$-$\lambda$ 定理，两简单点过程在 $\mathcal{P}$ 上概率一致即蕴含同分布。若 $\Prob(\Phi(U)=0)=e^{-\Lambda(U)}$，将其与 $\mathrm{PPP}(\Lambda)$ 对比立得 $\Phi\sim\mathrm{PPP}(\Lambda)$。
 \end{proof}
 
 \begin{example}[反例：非简单点过程的空隙概率无法区分重数]\label{ex:ch10-non-simple-void}
@@ -317,7 +317,7 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
     = \frac{e^{i(n-1)(\theta-\phi)/2}}{2\pi}\cdot
       \frac{\sin\bigl(n(\theta-\phi)/2\bigr)}{\sin\bigl((\theta-\phi)/2\bigr)}
   \end{equation}
-  为核的 DPP。经微观缩放 $\theta_j = 2\pi x_j/n$ 后核收敛至正弦核 $K_{\sin}(x,y)=\frac{\sin(\pi(x-y))}{\pi(x-y)}$；更一般地，形如 $p_n(x)\propto \prod_{j<k}(x_j-x_k)^2\prod_j w(x_j)$ 的 $\beta=2$ 随机矩阵（如 GUE）均是以正交多项式 Christoffel--Darboux 核为核的投影 DPP（直连第~11 章）。
+  为核的 DPP。经微观缩放 $\theta_j = 2\pi x_j/n$ 后，重标度核与正弦核 $K_{\sin}(x,y)=\frac{\sin(\pi(x-y))}{\pi(x-y)}$ 仅差不改变行列式的规范相位因子 $e^{i\pi(x-y)}$，从而点过程收敛至 $K_{\sin}$ 对应的 DPP；更一般地，形如 $p_n(x)\propto \prod_{j<k}(x_j-x_k)^2\prod_j w(x_j)$ 的 $\beta=2$ 随机矩阵（如 GUE）均是以正交多项式 Christoffel--Darboux 核为核的投影 DPP（直连第~11 章）。
 \end{enumerate}
 \end{theorem}
 
@@ -413,12 +413,12 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
 每条边被两胞腔共享，故典型胞腔平均周长为 $\E[\operatorname{Per}(C_0)] = 2L_A/\lambda = 4/\sqrt{\lambda}$。
 \end{proof}
 
-若将点过程移至超平面参数空间，便得到与经典积分几何直接对接的 Poisson 超平面过程。在 $\R^d$ 中，每个不经过原点的超平面可由法向 $u\in S_+^{d-1}$（上半单位球面，赋归一化均匀概率测度 $\widetilde{\sigma}_{d-1}$）与有向距离 $p\in\R$ 唯一表示为 $H(p,u)\coloneqq \{x\in\R^d : \langle x,u\rangle = p\}$。称 $\R\times S_+^{d-1}$ 上强度测度为 $\Lambda(\dd p\,\dd u) = \gamma\,\dd p\,\widetilde{\sigma}_{d-1}(\dd u)$（$\gamma>0$）的 Poisson 点过程 $\mathcal{H}$ 为平稳各向同性\term{Poisson 超平面过程}（Poisson hyperplane process），其单位体积内超平面总 $(d-1)$-维面积恰为 $\gamma$。
+若将点过程移至超平面参数空间，便得到与经典积分几何直接对接的 Poisson 超平面过程。在 $\R^d$ 中，几乎每个超平面（除与 $e_d$ 平行者外）可由法向 $u\in S_+^{d-1}$（开上半单位球面 $\{u\in S^{d-1}:u_d>0\}$，赋归一化均匀概率测度 $\widetilde{\sigma}_{d-1}$）与有向距离 $p\in\R$ 唯一表示为 $H(p,u)\coloneqq \{x\in\R^d : \langle x,u\rangle = p\}$。称 $\R\times S_+^{d-1}$ 上强度测度为 $\Lambda(\dd p\,\dd u) = \gamma\,\dd p\,\widetilde{\sigma}_{d-1}(\dd u)$（$\gamma>0$）的 Poisson 点过程 $\mathcal{H}$ 为平稳各向同性\term{Poisson 超平面过程}（Poisson hyperplane process），其单位体积内超平面总 $(d-1)$-维面积恰为 $\gamma$。
 
 \begin{proposition}[Poisson 超平面相交公式、Cauchy--Crofton 公式与 Buffon 投针]\label{prop:ch10-crofton}\idxtarget{idx:ch10-crofton}
 设 $\mathcal{H}$ 为 $\R^d$ 上强度 $\gamma>0$ 的平稳各向同性 Poisson 超平面过程，$\kappa_m \coloneqq \pi^{m/2}/\Gamma(m/2+1)$ 为 $m$ 维单位球体积。
 \begin{enumerate}
-  \item \textbf{凸体平均宽度公式}：对任意紧凸体 $K\subset\R^d$，记支撑函数 $h_K(u)\coloneqq \sup_{x\in K}\langle x,u\rangle$ 及平均宽度 $\bar{b}(K)\coloneqq \int_{S^{d-1}}(h_K(u)+h_K(-u))\,\sigma_{d-1}(\dd u)$，则穿过 $K$ 的超平面数服从 $\mathrm{Poisson}(\gamma\bar{b}(K))$。
+  \item \textbf{凸体平均宽度公式}：对任意紧凸体 $K\subset\R^d$，记支撑函数 $h_K(u)\coloneqq \sup_{x\in K}\langle x,u\rangle$ 及平均宽度 $\bar{b}(K)\coloneqq \int_{S^{d-1}}(h_K(u)+h_K(-u))\,\sigma_{d-1}(\dd u)$（$\sigma_{d-1}$ 为 $S^{d-1}$ 上的归一化均匀概率测度），则穿过 $K$ 的超平面数服从 $\mathrm{Poisson}(\gamma\bar{b}(K))$。
   \item \textbf{Cauchy--Crofton 公式}：对任意可求长曲线 $C\subset\R^d$（弧长 $\ell(C)$），期望交点数满足
   \begin{equation}\label{eq:ch10-crofton}
     \E\!\left[\sum_{H\in\mathcal{H}} \#(C\cap H)\right]
@@ -462,7 +462,7 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
 \begin{proof}
 (1) 将 $(x_i,K_i)$ 视为乘积空间上的独立标记 Poisson 点过程，强度测度为 $\lambda\,\dd x\,\otimes\,\Law(K_0)$。事件 $\{Z\cap C=\emptyset\}$ 等价于区域 $\{(x,K) : (x+K)\cap C\neq\emptyset\} = \{(x,K): x\in C\oplus(-K)\}$ 内无任何标记点。由 Poisson 空隙概率立得 $\Prob(Z\cap C=\emptyset) = \exp(-\lambda\E[\mathrm{Vol}_d(C\oplus(-K_0))])$，即 \eqref{eq:ch10-boolean-cap}；代入 $C=\{0\}$ 与 Steiner 公式即得体积分数与球面接触分布。
 
-(2) 比面积即 $p_Z=1-e^{-\lambda\bar{A}}$。对边界长度，颗粒 $x_i+K_i$ 边界上某点属于 $\partial Z$ 当且仅当它不被其余颗粒覆盖（由 Slivnyak--Mecke 概率为 $e^{-\lambda\bar{A}}$），由 Campbell 公式得 $L_A=\lambda\bar{U}e^{-\lambda\bar{A}}$。对 $\chi_A$，沿竖直方向 $e_2$ 应用 Morse 极值计数：每个独立暴露的颗粒最低点贡献 $+1$（密度 $\lambda e^{-\lambda\bar{A}}$），而两颗粒边界相交形成向上凹陷的暴露下角点使下水平集两分量合并、贡献 $-1$。两颗粒外法向角 $\theta_1\in(-\pi,0),\theta_2\in(0,\pi)$ 满足 $\theta_2-\theta_1<\pi$ 且横截 Jacobian 为 $\sin(\theta_2-\theta_1)$，由各向同性平均 $(2\pi)^{-2}\iint_{u,v>0,\,u+v<\pi}\sin(u+v)\,\dd u\,\dd v = \frac{1}{4\pi}$，乘以 $\lambda^2\bar{U}^2$ 与暴露概率 $e^{-\lambda\bar{A}}$ 即得 $\chi_A$。
+(2) 比面积即 $p_Z=1-e^{-\lambda\bar{A}}$。对边界长度，颗粒 $x_i+K_i$ 边界上某点属于 $\partial Z$ 当且仅当它不被其余颗粒覆盖（由 Slivnyak--Mecke 概率为 $e^{-\lambda\bar{A}}$），由 Campbell 公式得 $L_A=\lambda\bar{U}e^{-\lambda\bar{A}}$。对 $\chi_A$，沿竖直方向 $e_2$ 应用 Morse 极值计数：每个独立暴露的颗粒最低点贡献 $+1$（密度 $\lambda e^{-\lambda\bar{A}}$），而两颗粒边界相交形成向上凹陷的暴露下角点使下水平集两分量合并、贡献 $-1$。两颗粒外法向角可写为 $\theta_1=\frac{3\pi}{2}-u$、$\theta_2=\frac{3\pi}{2}+v$（$u,v>0$ 且 $u+v<\pi$，确保空隙楔角完全朝下），横截 Jacobian 为 $\sin(\theta_2-\theta_1)=\sin(u+v)$，由各向同性平均 $(2\pi)^{-2}\iint_{u,v>0,\,u+v<\pi}\sin(u+v)\,\dd u\,\dd v = \frac{1}{4\pi}$，乘以 $\lambda^2\bar{U}^2$ 与暴露概率 $e^{-\lambda\bar{A}}$ 即得 $\chi_A$。
 
 (3) 证明 $0<\lambda_c(d)<\infty$。下界：两单位球相交当且仅当球心距 $\le 2$，故从原点球出发逐层探索相交球簇时，每步新增球数被独立 $\mathrm{Poisson}(\lambda\,\mathrm{Vol}_d(B_2^d))$ 随机控制。当 $\lambda\le (2^d\kappa_d)^{-1}$ 时对应 Galton--Watson 分枝过程亚临界/临界（第~8 章），几乎必然灭绝，从而 $\lambda_c(d)\ge (2^d\kappa_d)^{-1}>0$。上界：将 $\R^d$ 剖分为边长 $s = \frac{2}{\sqrt{d+3}}$ 的格网立方体 $Q_z = z + [0,s)^d$（$z\in s\Z^d$）。任意两个相邻立方体内的两点最大距离恰为 $\sqrt{(2s)^2+(d-1)s^2} = 2$，故其单位球必相交。令格点 $z$“开放”当且仅当 $\Phi(Q_z)\ge 1$，各格点独立开放概率 $p(\lambda)=1-e^{-\lambda s^d}$。当 $\lambda$ 充分大时 $p(\lambda)$ 超过 $\Z^d$ 位点渗流临界概率 $p_c^{\mathrm{site}}(\Z^d)<1$（如二维 Peierls 围道论证可证 $p_c^{\mathrm{site}}(\Z^2)<1$，详见第~12 章），从而导出 $Z$ 中的无穷连通分量，故 $\lambda_c(d)<\infty$。次临界相的指数衰减可借助网格逼近上的 OSSS 随机化决策树不等式证得（详见第~12 章），超临界唯一性由 Burton--Keane 遍历论证保证。
 \end{proof}
@@ -487,7 +487,7 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
 \end{proof}
 
 \begin{example}[无线传感器网络的渗流半径与全图连通半径对比]\label{ex:ch10-rgg-scale}
-考虑在单位面积区域 $\T^2$ 内随机部署 $n=10^4$ 个通信半径相同的无线传感器。若仅要求大部分节点互联（连续渗流巨分量出现），由二维单位圆盘布尔模型临界强度数值 $\lambda_c(2)\approx 1.128$（覆盖圆盘半径 $r/2$，等价于连边度数阈值 $\pi r^2 n \approx 4.512$），只需 $r_{\mathrm{perc}}\approx \sqrt{4.512/(\pi\cdot 10^4)}\approx 0.0120$，平均度数约 $4.51$。然而若要求\emph{全网连通无孤立节点}（成功率 $95\%$，对应 $\exp(-e^{-c})=0.95\implies c\approx 2.97$），定理~\ref{thm:ch10-rgg} 给出 $\pi r_{\mathrm{conn}}^2 n = \ln(10^4) + 2.97 \approx 12.18$，需 $r_{\mathrm{conn}}\approx 0.0197$——发射覆盖面积须扩大至渗流阈值的 $2.7$ 倍，且该倍率随 $n$ 按 $\Theta(\ln n)$ 持续增长。
+考虑在单位面积区域 $\T^2$ 内随机部署 $n=10^4$ 个通信半径相同的无线传感器。若仅要求大部分节点互联（连续渗流巨分量出现），由二维单位圆盘布尔模型临界约化面积密度 $\pi\lambda_c(2)\approx 1.128$（即 $\lambda_c(2)\approx 0.359$；覆盖圆盘半径取 $r/2$ 时，对应连边度数阈值 $\pi r^2 n = 4\pi\lambda_c(2)\approx 4.512$），只需 $r_{\mathrm{perc}}\approx \sqrt{4.512/(\pi\cdot 10^4)}\approx 0.0120$，平均度数约 $4.51$。然而若要求\emph{全网连通无孤立节点}（成功率 $95\%$，对应 $\exp(-e^{-c})=0.95\implies c\approx 2.97$），定理~\ref{thm:ch10-rgg} 给出 $\pi r_{\mathrm{conn}}^2 n = \ln(10^4) + 2.97 \approx 12.18$，需 $r_{\mathrm{conn}}\approx 0.0197$——发射覆盖面积须扩大至渗流阈值的 $2.7$ 倍，且该倍率随 $n$ 按 $\Theta(\ln n)$ 持续增长。
 \end{example}
 
 % ----------------------------------------------------------------------------

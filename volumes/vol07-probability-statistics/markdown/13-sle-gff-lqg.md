@@ -1,7 +1,7 @@
 # 第 13 章 Schramm–Loewner 演化（SLE）、高斯自由场（GFF）与 Liouville 量子引力
 
 > [!TIP] 以共形随机曲线与对数关联随机分布刻画二维临界几何
-> 二维格点统计物理模型在临界点处的宏观界面（如临界渗流簇边界、Ising 磁畴壁与均匀生成树 Peano 曲线）在标度极限下普遍呈现**共形不变性**。复分析中的 Riemann 映射定理（卷三第 7 章）允许将任意平面单连通区域共形归化至上半平面 $\mathbb{H}$，而随机分析中的布朗运动与 It\^o 微积分（第 3 章）则为动态演化的共形映射提供了唯一的无记忆随机驱动源。将两者合铸，便得到现代二维随机共形几何的三大支柱：
+> 二维格点统计物理模型在临界点处的宏观界面（如临界渗流簇边界、Ising 磁畴壁与均匀生成树 Peano 曲线）在标度极限下普遍呈现**共形不变性**。复分析中的 Riemann 映射定理（卷三第 7 章）允许将任意平面单连通区域共形归化至上半平面 $\mathbb{H}$，而随机分析中的布朗运动与 Itô 微积分（第 3 章）则为动态演化的共形映射提供了唯一的无记忆随机驱动源。将两者合铸，便得到现代二维随机共形几何的三大支柱：
 >
 > 1. **Schramm–Loewner 演化（$\mathrm{SLE}_\kappa$）**：将二维随机分形曲线的增长转化为一维实轴驱动函数 $W_t = \sqrt{\kappa}B_t$ 控制的确定性微分方程，仅由单个扩散参数 $\kappa > 0$ 分类全部共形不变且具域 Markov 性的随机界面，并精准刻画简单曲线、自交不自穿与空间填充三段相图；
 > 2. **二维高斯自由场（GFF）**：在二维空间中，Dirichlet 能量泛函恰为共形不变量，由此导出的 Green 核具有对数奇性 $G_D(x,y) \sim -\ln|x-y|$，迫使该高斯场不再是逐点函数而是负阶 Sobolev 分布；其圆平均过程精确同分布于标准一维布朗运动，而等高线与虚几何流线耦合则将全部 $\mathrm{SLE}_\kappa$ 纳入同一背景场的几何描述；
@@ -159,15 +159,15 @@ $$
   (\partial_t h_t')(W_t) = \frac{(h'')^2}{2 h'} - \frac{4}{3} h'''. \tag{13.7}
 $$
 
-第一式用于 It\^o 展开 $\widetilde{W}_t = h_t(W_t)$ 即推出局域性当且仅当 $\kappa = 6$（完整步骤见习题 13.4）。
+第一式用于 Itô 展开 $\widetilde{W}_t = h_t(W_t)$ 即推出局域性当且仅当 $\kappa = 6$（完整步骤见习题 13.4）。
 
-为证明 (2)，对 $h_t'(W_t)$ 应用 It\^o 公式并代入 (13.7) 第二式：
+为证明 (2)，对 $h_t'(W_t)$ 应用 Itô 公式并代入 (13.7) 第二式：
 
 $$
 \mathrm{d} h_t'(W_t) = h''\sqrt{\kappa}\,\mathrm{d} B_t + \left[\frac{(h'')^2}{2h'} + \left(\frac{\kappa}{2} - \frac{4}{3}\right)h'''\right]\mathrm{d} t.
 $$
 
-进而对幂函数 $M_t \coloneqq h_t'(W_t)^\alpha$（$\alpha > 0$）再施 It\^o 公式，其漂移项系数为
+进而对幂函数 $M_t \coloneqq h_t'(W_t)^\alpha$（$\alpha > 0$）再施 Itô 公式，其漂移项系数为
 
 $$
 \alpha (h')^{\alpha - 2}\!\left[\frac{1 + \kappa(\alpha - 1)}{2}(h'')^2 + \left(\frac{\kappa}{2} - \frac{4}{3}\right) h' h'''\right].
@@ -190,7 +190,7 @@ $$
 | $6$ | $0$ | $7/4$ | 三角格临界渗流界面（第 12 章）；局域性 |
 | $8$ | $-2$ | $2$ | 均匀生成树 Peano 空间填充曲线 |
 
-  作为共形限制性与局域性协同作用的里程碑应用，考虑平面标准布朗运动 $B[0, 1]$ 的**外边界**（frontier，即 ${\mathbb{C}} \setminus B[0, 1]$ 无界分支的边界）。因为平面布朗运动具有强 Markov 性与共形不变性，其包络在远离起点的紧包 $A$ 上满足与 $\mathrm{SLE}_6$ 完全相同的局域性，进而可证 $\mathrm{SLE}_6$ 包络 $K_t$ 的外边界局部与平面布朗外边界同分布；另一方面，由 Lawler–Schramm–Werner 对偶定理，$\mathrm{SLE}_6$ 包络的外边界正是单侧 $5/8$-限制测度对应的简单曲线 $\mathrm{SLE}_{8/3}$。结合 Beffara 维数公式 (13.3)（或布朗相交指数 $\xi(2, 1) = 2/3$），立得平面布朗外边界的精确 Hausdorff 维数为
+  作为共形限制性与局域性协同作用的里程碑应用，考虑平面标准布朗运动 $B[0, 1]$ 的**外边界**（frontier，即 ${\mathbb{C}} \setminus B[0, 1]$ 无界分支的边界）。因为平面布朗运动具有强 Markov 性与共形不变性，其包络在远离起点的紧包 $A$ 上满足与 $\mathrm{SLE}_6$ 完全相同的局域性，进而可证 $\mathrm{SLE}_6$ 包络 $K_t$ 的外边界局部与平面布朗外边界同分布；另一方面，由 Lawler–Schramm–Werner 对偶定理，$\mathrm{SLE}_6$ 包络的外边界局部绝对连续于 $\mathrm{SLE}_{8/3}$。结合 Beffara 维数公式 (13.3)（或平面布朗二路径不连通指数 $\xi(2, 0) = 2/3$），立得平面布朗外边界的精确 Hausdorff 维数为
 
 $$
 \dim_{\mathcal{H}}\bigl(\partial_{\mathrm{out}} B[0, 1]\bigr) = 1 + \frac{8/3}{8} = \frac{4}{3},
@@ -261,7 +261,7 @@ $$
 虽然二维 GFF 不能逐点取值，但其沿圆周的均匀平均是一个光滑良定的随机过程，且蕴含极简的布朗结构。
 
 > [!IMPORTANT] 命题 13.8（圆平均过程是标准一维布朗运动）
-> 设 $h$ 为 $D$ 上的零边界 GFF。对任意 $z \in D$ 及 $0 < \varepsilon < \operatorname{dist}(z, \partial D)$，记 $\rho_{z, \varepsilon}$ 为圆周 $\partial B(z, \varepsilon)$ 上的均匀概率测度，定义**圆平均** $h_\varepsilon(z) \coloneqq (h, \rho_{z, \varepsilon})$。则存在 $(z, \varepsilon) \mapsto h_\varepsilon(z)$ 的联合 $\eta$-Hölder 连续修正（对任意 $\eta < 1/2$），且对固定 $z \in D$ 与任意 $0 < \varepsilon_2 \le \varepsilon_1 < \operatorname{dist}(z, \partial D)$，精确成立
+> 设 $h$ 为单连通区域 $D$ 上的零边界 GFF。对任意 $z \in D$ 及 $0 < \varepsilon < \operatorname{dist}(z, \partial D)$，记 $\rho_{z, \varepsilon}$ 为圆周 $\partial B(z, \varepsilon)$ 上的均匀概率测度，定义**圆平均** $h_\varepsilon(z) \coloneqq (h, \rho_{z, \varepsilon})$。则存在 $(z, \varepsilon) \mapsto h_\varepsilon(z)$ 的联合 $\eta$-Hölder 连续修正（对任意 $\eta < 1/2$），且对固定 $z \in D$ 与任意 $0 < \varepsilon_2 \le \varepsilon_1 < \operatorname{dist}(z, \partial D)$，精确成立
 >
 > $$
 > \operatorname{Cov}\bigl(h_{\varepsilon_1}(z),\, h_{\varepsilon_2}(z)\bigr) = -\ln \varepsilon_1 + \ln R(z, D). \tag{13.11}
@@ -311,7 +311,7 @@ $$
 
 **耦合鞅恒等式验证与证明要点.** 核心机制是验证：对任意 $z, w \in \mathbb{H}$，$t \mapsto \mathfrak{h}_t(z)$ 是局部鞅，且其二次协变差精确抵消区域收缩带来的 Green 函数衰减 $\mathrm{d}\langle \mathfrak{h}(z), \mathfrak{h}(w)\rangle_t = -\mathrm{d} G_{\mathbb{H}_t}(z, w)$。
 
-简记 $f_t(z) \coloneqq g_t(z) - W_t$，则 $\mathrm{d} f_t(z) = \frac{2}{f_t(z)}\,\mathrm{d} t - \sqrt{\kappa}\,\mathrm{d} B_t$。将 (13.1) 对 $z$ 求导得 $\partial_t g_t'(z) = -\frac{2 g_t'(z)}{f_t(z)^2}$，故 $\mathrm{d}\ln g_t'(z) = -\frac{2}{f_t(z)^2}\,\mathrm{d} t$。对 $\ln f_t(z)$ 应用 It\^o 公式：
+简记 $f_t(z) \coloneqq g_t(z) - W_t$，则 $\mathrm{d} f_t(z) = \frac{2}{f_t(z)}\,\mathrm{d} t - \sqrt{\kappa}\,\mathrm{d} B_t$。将 (13.1) 对 $z$ 求导得 $\partial_t g_t'(z) = -\frac{2 g_t'(z)}{f_t(z)^2}$，故 $\mathrm{d}\ln g_t'(z) = -\frac{2}{f_t(z)^2}\,\mathrm{d} t$。对 $\ln f_t(z)$ 应用 Itô 公式：
 
 $$
 \mathrm{d}\ln f_t(z) = \left(2 - \frac{\kappa}{2}\right)\frac{1}{f_t(z)^2}\,\mathrm{d} t - \frac{\sqrt{\kappa}}{f_t(z)}\,\mathrm{d} B_t.
@@ -351,7 +351,7 @@ $$
   \liminf_{\varepsilon\downarrow 0} \frac{h_\varepsilon(z)}{\sqrt{2\ln(1/\varepsilon)\ln\ln\ln(1/\varepsilon)}} = -1.
 $$
 
-可见当 $\varepsilon \downarrow 0$ 时，圆平均 $h_\varepsilon(z)$ 在 $+\infty$ 与 $-\infty$ 之间无限次剧烈震荡，故 $h$ 绝不可能几乎必然由局部可积函数表示，更不存在逐点最大值。若转而考察 $N \times N$ 正方格上的离散零边界 GFF（$\operatorname{Cov}(h_N) = 2\pi(-\Delta_{\mathrm{disc}})^{-1}$，单点方差 $\operatorname{Var}(h_N(x)) = \ln N + O(1)$），共有 $N^2$ 个格点：独立同分布的 $N^2$ 个方差为 $\ln N$ 的高斯变量之最大值渐近为 $2\ln N - \frac{1}{4}\ln\ln N + O(1)$，而二维离散 GFF 的全局最大值却渐近为
+可见当 $\varepsilon \downarrow 0$ 时，圆平均 $h_\varepsilon(z)$ 在 $+\infty$ 与 $-\infty$ 之间无限次剧烈震荡，故 $h$ 绝不可能几乎必然由局部可积函数表示，更不存在逐点最大值。若转而考察 $N \times N$ 正方格上的离散零边界 GFF（$\operatorname{Cov}(h_N) = 2\pi(-\Delta_{\mathrm{disc}})^{-1}$，单点方差 $\operatorname{Var}(h_N(x)) = \ln N + O(1)$），共有 $N^2$ 个格点：独立同分布的 $N^2$ 个方差为 $\ln N$ 的高斯变量之最大值渐近为 $2\ln N - \frac{1}{4}\ln\ln N + O_{{\mathbb{P}}}(1)$，而二维离散 GFF 的全局最大值却渐近为
 
 $$
 \max_{x \in \{1,\dots,N-1\}^2} h_N(x) = 2\ln N - \frac{3}{4}\ln\ln N + O_{{\mathbb{P}}}(1).
@@ -648,7 +648,7 @@ GMC g=1.5: rooted=1.439 (th=1.500) dim=1.034 (th=0.875)
 > 本章构建的二维临界随机几何体系贯穿复分析、概率论与数学物理多个分支：
 >
 > 1. **复分析与泛函分布接口**：Loewner 链与 Koebe 畸变定理直接建立在卷三第 7 章全纯映射与调和位势之上；二维 GFF 的负阶 Sobolev 实现与 Weyl 谱渐近则衔接卷三第 9 章广义函数与卷三第 15–16 章 Sobolev 空间及椭圆算子理论。
-> 2. **本卷随机分析与临界相变闭环**：$\mathrm{SLE}_\kappa$ 相图、局域性与限制性全部依托第 3 章 It\^o 公式与 Bessel 扩散；$\mathrm{SLE}_6$ 局域性与 KPZ 渗流指数承接第 12 章 Smirnov Cardy 公式与 FK 随机簇模型；而对数关联场与随机几何思想将进一步延伸至第 14 章 KPZ 普适类与自旋玻璃理论。
+> 2. **本卷随机分析与临界相变闭环**：$\mathrm{SLE}_\kappa$ 相图、局域性与限制性全部依托第 3 章 Itô 公式与 Bessel 扩散；$\mathrm{SLE}_6$ 局域性与 KPZ 渗流指数承接第 12 章 Smirnov Cardy 公式与 FK 随机簇模型；而对数关联场与随机几何思想将进一步延伸至第 14 章 KPZ 普适类与自旋玻璃理论。
 > 3. **数学物理场论与共形对称接口**：$\mathrm{SLE}_\kappa$ 中心荷 $c(\kappa) = \frac{(3\kappa-8)(6-\kappa)}{2\kappa}$ 与 LQG 背景荷 $Q = \frac{2}{\gamma} + \frac{\gamma}{2}$ 是卷八第 15 章二维共形场论（CFT）Virasoro 代数表示的概率论实现，GMC 的指数重整化则与卷八第 12、14 章 Ising/Potts 重正化群及二维构造量子场论（$\phi^4_2$ / 正弦-Gordon 模型）遥相呼应。
 
 ## 本章习题
@@ -656,6 +656,6 @@ GMC g=1.5: rooted=1.439 (th=1.500) dim=1.034 (th=0.875)
 1. **13.1** **[基础]**  显式求解弦向 Loewner 微分方程 (13.1) 的两类确定性驱动：(a) 常数驱动 $W_t \equiv 0$，求共形映射 $g_t(z)$、紧包 $K_t$ 与轨迹 $\gamma(t)$；(b) 线性漂移驱动 $W_t = c t$（$c \neq 0$），设 $f_t(z) = g_t(z) - c t$，分离变量导出隐式解，并给出轨迹 $\gamma(t)$ 以虚部参数 $\eta \in (0, \pi)$ 表示的显式参数方程，证明当 $t \to \infty$ 时 $\gamma(t)$ 渐近趋于水平渐近线 $\operatorname{Im} z = 2\pi / |c|$。
 2. **13.2** **[基础]**  证明弦向 $\mathrm{SLE}_\kappa$ 满足布朗缩放不变性：对任意常数 $\lambda > 0$，定义重标度映射 $\tilde{g}_t(z) \coloneqq \lambda^{-1} g_{\lambda^2 t}(\lambda z)$，验证 $\tilde{g}_t$ 满足弦向 Loewner 方程 (13.1) 且其驱动函数为 $\widetilde{W}_t = \lambda^{-1} W_{\lambda^2 t}$，由此推出包族 $(\lambda^{-1} K_{\lambda^2 t})_{t\ge 0}$ 与 $(K_t)_{t\ge 0}$ 同分布。
 3. **13.3** **[进阶]**  设 $h$ 为有界单连通区域 $D \subset {\mathbb{C}}$ 上的零边界二维 GFF，其 Green 函数满足 (13.9)。对固定内点 $z \in D$ 及 $0 < \varepsilon_2 \le \varepsilon_1 < \operatorname{dist}(z, \partial D)$，直接利用 Jensen 公式（或复对数调和性）计算圆周积分 $\int_{\partial B(z,\varepsilon_1)} G_D(x, y)\,\mathrm{d}\rho_{z,\varepsilon_1}(x)$（对一切 $y \in \overline{B(z, \varepsilon_1)}$），由此严格证明 (13.11) 即 $\operatorname{Cov}(h_{\varepsilon_1}(z), h_{\varepsilon_2}(z)) = -\ln\varepsilon_1 + \ln R(z, D)$，并说明 $t \mapsto h_{e^{-t}}(z) - h_{e^{-t_0}}(z)$ 为标准布朗运动。
-4. **13.4** **[进阶]**  延续命题 13.4 证明中的记号（$A \subset \mathbb{H}$ 为远离 $0$ 的紧 $\mathbb{H}$-包，$\tilde{g}_t \circ \Phi_A = h_t \circ g_t$，$\widetilde{W}_t = h_t(W_t)$）：(a) 利用已导出的 $\dot{\tilde{a}}(t) = 2 h_t'(W_t)^2$ 与 $(\partial_t h_t)(W_t) = -3 h_t''(W_t)$，对 $\widetilde{W}_t$ 应用 It\^o 公式求其随机微分；(b) 验证在容量时间重参数化 $s(t) = \frac{1}{2}\tilde{a}(t)$ 下，$\widetilde{W}_{s^{-1}(\cdot)}$ 对一切远离 $0$ 的紧包 $A$ 均为局部鞅（从而与原 $\mathrm{SLE}_\kappa$ 驱动同分布）当且仅当 $\kappa = 6$，并构造具体包 $A$ 说明存在满足 $h_0''(0) \neq 0$ 的情形。
+4. **13.4** **[进阶]**  延续命题 13.4 证明中的记号（$A \subset \mathbb{H}$ 为远离 $0$ 的紧 $\mathbb{H}$-包，$\tilde{g}_t \circ \Phi_A = h_t \circ g_t$，$\widetilde{W}_t = h_t(W_t)$）：(a) 利用已导出的 $\dot{\tilde{a}}(t) = 2 h_t'(W_t)^2$ 与 $(\partial_t h_t)(W_t) = -3 h_t''(W_t)$，对 $\widetilde{W}_t$ 应用 Itô 公式求其随机微分；(b) 验证在容量时间重参数化 $s(t) = \frac{1}{2}\tilde{a}(t)$ 下，$\widetilde{W}_{s^{-1}(\cdot)}$ 对一切远离 $0$ 的紧包 $A$ 均为局部鞅（从而与原 $\mathrm{SLE}_\kappa$ 驱动同分布）当且仅当 $\kappa = 6$，并构造具体包 $A$ 说明存在满足 $h_0''(0) \neq 0$ 的情形。
 5. **13.5** **[挑战]**  设 $h$ 为单位正方形 $D = (0, 1)^2$ 上的零边界二维 GFF，$\gamma \in (0, 2)$。证明 $\gamma$-厚点集 $T_\gamma \coloneqq \{z \in D : \lim_{\varepsilon\downarrow 0} h_\varepsilon(z)/\ln(1/\varepsilon) = \gamma\}$ 的 Hausdorff 维数几乎必然为 $\dim_{\mathcal{H}}(T_\gamma) = 2 - \gamma^2/2$，且当 $\gamma > 2$ 时 $T_\gamma = \emptyset$ a.s.：（提示：上界借圆平均高斯尾界、尺度离散化与 Borel–Cantelli 覆盖论证给出完整证明；下界可经由二阶矩 / Frostman 能量方法或定理 13.12 中 GMC 测度 $\mu_\gamma$ 支承于 $T_\gamma$ 且局部质量满足 Hölder 界 $\mu_\gamma(B(z, r)) \lesssim r^{2 - \gamma^2/2 - \delta}$ 的质量分布原理完成。）
 6. **13.6** **[编程]**  考察上半平面中以 $x_0 = 1$ 为圆心、半径为 $r \in (0, 1)$ 的半圆形小凸起包 $A_r \coloneqq \{z \in \mathbb{H} : |z - 1| \le r\}$：(a) 验证 Joukowsky 映射 $\Phi_{A_r}(z) = z + \frac{r^2}{z - 1} + r^2$ 将 $\mathbb{H} \setminus A_r$ 共形映至 $\mathbb{H}$ 并固定 $0$ 与 $\infty$，由此按 (13.5) 写出 $\mathrm{SLE}_{8/3}$ 撞击 $A_r$ 的精确理论概率 $p_{\mathrm{hit}}(r) = 1 - (1 - r^2)^{5/8}$；(b) 编写自包含 Python 程序，采用分级时间步长逆狭缝映射模拟 $\mathrm{SLE}_{8/3}$ 样本曲线（并利用左右对称性合并 $\pm x_0$ 提升精度），对 $r \in \{0.50, 0.65, 0.80\}$ 计算经验撞击概率、绝对误差与经验限制指数 $\widehat{\alpha} = \ln(1 - \widehat{p}_{\mathrm{hit}})/\ln(1 - r^2)$，并与非限制参数 $\kappa = 4$ 对比。

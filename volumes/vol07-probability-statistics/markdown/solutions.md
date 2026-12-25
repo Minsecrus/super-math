@@ -154,7 +154,7 @@ if __name__ == "__main__":
     demo_cat_vs_rotation_mixing()
 ```
 
-  运行结果显示：(a) 对格点分布 $\mathrm{Bernoulli}(0.2)$ 于 $a = 0.5$，倾移参数满足 $e^\theta = 4$。偶数 $n = 20, 40, 80$ 下 $\lceil na \rceil = na$，精确尾概率依次为 $2.595 \times 10^{-3}$、$2.169 \times 10^{-5}$、$2.068 \times 10^{-9}$（指数倾移重要抽样对应给出 $2.608 \times 10^{-3}$、$2.178 \times 10^{-5}$、$2.068 \times 10^{-9}$），Bahadur–Rao 修正因子沿偶数子列单调逼近 $C_{\mathrm{even}} = \frac{4}{3}\sqrt{2/\pi} \approx 1.0638$（$1.0065 \to 1.0321 \to 1.0470$）；而在奇数 $n = 21, 41, 81$ 处存在格点半步偏移 $\lceil na \rceil - na = \frac{1}{2}$，精确尾概率为 $9.697 \times 10^{-4}$、$8.360 \times 10^{-6}$、$8.112 \times 10^{-10}$（重要抽样给出 $9.673 \times 10^{-4}$、$8.558 \times 10^{-6}$、$8.031 \times 10^{-10}$），因额外因子 $e^{-\theta/2} = \frac{1}{2}$ 使修正因子沿奇数子列趋近 $C_{\mathrm{odd}} = \frac{2}{3}\sqrt{2/\pi} \approx 0.5319$（$0.4818 \to 0.5034 \to 0.5165$），整列在两极限间振荡而非收敛于单一常数；(b) 在有限时窗 $k = 1, \dots, 5$ 内，拉伸丝间距 $\lambda_+^{-k} \ge \lambda_+^{-5} \approx 1/123$ 尚可被 $200 \times 200$ 网格分辨，猫映射自相关迅速衰减至近零（$N = 200$ 得 $[0.0,\, 7\times 10^{-5},\, -0.0029,\, 8\times 10^{-5},\, -6\times 10^{-5}]$，与加密网格 $N = 800$ 的 $[0.0,\, 2\times 10^{-5},\, -0.00289,\, -1\times 10^{-5},\, 0.0]$ 吻合），而无理旋转的自相关持续在 $[-0.235, 0.180]$ 间振荡不衰减。须同时看到固定有理网格的局限：至 $k = 6$ 时 $\lambda_+^{-6} \approx 1/322 < 1/200$ 已低于 $N = 200$ 分辨率（网格值 $-0.0005$ 明显偏离 $N = 800$ 下的 $0.0$ 及连续解析值 $-1.9 \times 10^{-5}$），且精确模 $400$ 整数算术证实 $200 \times 200$ 中点格点在猫映射下以周期 $300$ 严格复现（浮点迭代则在约 $38$ 步后受舍入放大支配），故有限网格采样仅在 $\lambda_+^k \ll N$ 的有限时窗内检验混合衰减。
+  运行结果显示：(a) 对格点分布 $\mathrm{Bernoulli}(0.2)$ 于 $a = 0.5$，倾移参数满足 $e^\theta = 4$。偶数 $n = 20, 40, 80$ 下 $\lceil na \rceil = na$，精确尾概率依次为 $2.595 \times 10^{-3}$、$2.169 \times 10^{-5}$、$2.068 \times 10^{-9}$（指数倾移重要抽样对应给出 $2.608 \times 10^{-3}$、$2.178 \times 10^{-5}$、$2.068 \times 10^{-9}$），Bahadur–Rao 修正因子沿偶数子列单调逼近 $C_{\mathrm{even}} = \frac{4}{3}\sqrt{2/\pi} \approx 1.0638$（$1.0065 \to 1.0321 \to 1.0470$）；而在奇数 $n = 21, 41, 81$ 处存在格点半步偏移 $\lceil na \rceil - na = \frac{1}{2}$，精确尾概率为 $9.697 \times 10^{-4}$、$8.360 \times 10^{-6}$、$8.112 \times 10^{-10}$（重要抽样给出 $9.673 \times 10^{-4}$、$8.558 \times 10^{-6}$、$8.031 \times 10^{-10}$），因额外因子 $e^{-\theta/2} = \frac{1}{2}$ 使修正因子沿奇数子列趋近 $C_{\mathrm{odd}} = \frac{2}{3}\sqrt{2/\pi} \approx 0.5319$（$0.4818 \to 0.5034 \to 0.5165$），整列在两极限间振荡而非收敛于单一常数；(b) 在有限时窗 $k = 1, \dots, 5$ 内，拉伸丝间距 $\lambda_+^{-k} \ge \lambda_+^{-5} \approx 1/123$ 尚可被 $200 \times 200$ 网格分辨，猫映射自相关迅速衰减至近零（$N = 200$ 得 $[0.0,\, 7\times 10^{-5},\, -0.0029,\, 8\times 10^{-5},\, -6\times 10^{-5}]$，与加密网格 $N = 800$ 的 $[0.0,\, 2\times 10^{-5},\, -0.00289,\, -1\times 10^{-5},\, 0.0]$ 吻合），而无理旋转的自相关持续在 $[-0.235, 0.180]$ 间振荡不衰减。须同时看到固定有理网格的局限：至 $k = 6$ 时 $\lambda_+^{-6} \approx 1/322 < 1/200$ 已低于 $N = 200$ 分辨率（网格值 $-0.0005$ 明显偏离 $N = 800$ 下的 $0.0$ 及连续解析值 $-1.98 \times 10^{-5}$），且精确模 $400$ 整数算术证实 $200 \times 200$ 中点格点在猫映射下以周期 $300$ 严格复现（浮点迭代则在约 $38$ 步后受舍入放大支配），故有限网格采样仅在 $\lambda_+^k \ll N$ 的有限时窗内检验混合衰减。
 
 ## 第 2 章\quad条件期望与鞅论
 
@@ -202,7 +202,7 @@ $$
 1 = \mathbb{E}[Z_\tau] = r^b\,{\mathbb{P}}(S_\tau = b) + r^{-a}\bigl(1 - {\mathbb{P}}(S_\tau = b)\bigr).
 $$
 
-  解出 ${\mathbb{P}}(S_\tau = b) = \frac{1 - r^{-a}}{r^b - r^{-a}} = \frac{r^a - 1}{r^{a+b} - 1} = \frac{1 - (q/p)^a}{1 - (q/p)^{a+b}}$。当 $p \to 1/2$ 时 $r = q/p \to 1$，由 L'H\^opital 法则立得极限为 $\lim_{r\to 1}\frac{-a r^{a-1}}{-(a+b)r^{a+b-1}} = \frac{a}{a+b}$。
+  解出 ${\mathbb{P}}(S_\tau = b) = \frac{1 - r^{-a}}{r^b - r^{-a}} = \frac{r^a - 1}{r^{a+b} - 1} = \frac{1 - (q/p)^a}{1 - (q/p)^{a+b}}$。当 $p \to 1/2$ 时 $r = q/p \to 1$，由 L'Hôpital 法则立得极限为 $\lim_{r\to 1}\frac{-a r^{a-1}}{-(a+b)r^{a+b-1}} = \frac{a}{a+b}$。
 
 ### 2.4
 
@@ -290,11 +290,11 @@ if __name__ == "__main__":
 
   实验结果清晰印证：(a) 在 $t = 10, 20, 30$ 处，实证尾概率 $0.161,\, 0.0200,\, 1.26 \times 10^{-3}$ 严格落于 Azuma–Hoeffding 理论界 $1.21,\, 0.271,\, 2.22 \times 10^{-2}$ 之内；(b) 随着截断上限 $T_{\max}$ 按 $10$ 倍扩增（$10^2 \to 10^3 \to 10^4$），命中 $+1$ 比例趋近 $1$（$0.9194 \to 0.9764 \to 0.9927$），截断平均停时按 $\sqrt{10} \approx 3.16$ 倍发散（$15.25 \to 47.67 \to 148.87$），而极少数未命中轨道的深幅回撤精确抵消了 $+1$ 盈利，使 $\mathbb{E}[S_{\tau \wedge T_{\max}}] \approx 0$ 始终守恒。
 
-## 第 3 章\quad布朗运动、It\^o 随机分析、随机控制/滤波与粗糙路径
+## 第 3 章\quad布朗运动、Itô 随机分析、随机控制/滤波与粗糙路径
 
 ### 3.1
 
-**(a) 几何布朗运动**：记 $Y_t = \ln X_t$（由停时局部化或直接验证下方显式解恒正）。套用 It\^o 公式（$f(x) = \ln x,\, f'(x) = 1/x,\, f''(x) = -1/x^2$）：
+**(a) 几何布朗运动**：记 $Y_t = \ln X_t$（由停时局部化或直接验证下方显式解恒正）。套用 Itô 公式（$f(x) = \ln x,\, f'(x) = 1/x,\, f''(x) = -1/x^2$）：
 
 $$
 \mathrm{d}(\ln X_t) = \frac{1}{X_t}\mathrm{d} X_t - \frac{1}{2 X_t^2}(\sigma X_t)^2\,\mathrm{d} t
@@ -303,13 +303,13 @@ $$
 
   两端积分并取指数即得唯一强解 $X_t = x_0 \exp\bigl((\mu - \frac{1}{2}\sigma^2)t + \sigma B_t\bigr)$。
 
-  **(b) Ornstein–Uhlenbeck 过程**：对 $f(t, u) = e^{\theta t} u$ 用 It\^o 公式（$\partial_{uu} f = 0$）：
+  **(b) Ornstein–Uhlenbeck 过程**：对 $f(t, u) = e^{\theta t} u$ 用 Itô 公式（$\partial_{uu} f = 0$）：
 
 $$
 \mathrm{d}(e^{\theta t} U_t) = \theta e^{\theta t} U_t\,\mathrm{d} t + e^{\theta t}(-\theta U_t\,\mathrm{d} t + \sigma\,\mathrm{d} B_t) = \sigma e^{\theta t}\,\mathrm{d} B_t.
 $$
 
-  两端积分并同乘 $e^{-\theta t}$ 得显式解 $U_t = e^{-\theta t} u_0 + \sigma \int_0^t e^{-\theta(t-s)}\,\mathrm{d} B_s$。确定性被积函数的 It\^o 积分为高斯变量，由 It\^o 等距立得
+  两端积分并同乘 $e^{-\theta t}$ 得显式解 $U_t = e^{-\theta t} u_0 + \sigma \int_0^t e^{-\theta(t-s)}\,\mathrm{d} B_s$。确定性被积函数的 Itô 积分为高斯变量，由 Itô 等距立得
 
 $$
 U_t \sim \mathcal{N}\!\left(e^{-\theta t} u_0,\; \sigma^2\int_0^t e^{-2\theta(t-s)}\,\mathrm{d} s\right)
@@ -320,7 +320,7 @@ $$
 
 ### 3.2
 
-对 $f(t, x) = x^3 - 3tx$ 应用 It\^o 公式：$\partial_t f = -3x,\, \partial_x f = 3x^2 - 3t,\, \partial_{xx} f = 6x$，于是漂移系数 $\partial_t f + \frac{1}{2}\partial_{xx} f = -3x + 3x \equiv 0$，故 $M_t = \int_0^t 3(B_s^2 - s)\,\mathrm{d} B_s$。因 $\mathbb{E}\bigl[\int_0^T (B_s^2 - s)^2\,\mathrm{d} s\bigr] < \infty$，由定理 3.7 知 $M_t$ 是真鞅。同理对 $g(t, x) = \exp(\lambda x - \frac{1}{2}\lambda^2 t)$ 有 $\partial_t g + \frac{1}{2}\partial_{xx} g = (-\frac{1}{2}\lambda^2 + \frac{1}{2}\lambda^2)g \equiv 0$，且 $\mathbb{E}\bigl[\int_0^T g(s, B_s)^2\,\mathrm{d} s\bigr] = \int_0^T e^{\lambda^2 s}\,\mathrm{d} s < \infty$，故 $N_t(\lambda)$ 为真鞅。按 $\lambda$ 展开（Hermite 生成函数）：
+对 $f(t, x) = x^3 - 3tx$ 应用 Itô 公式：$\partial_t f = -3x,\, \partial_x f = 3x^2 - 3t,\, \partial_{xx} f = 6x$，于是漂移系数 $\partial_t f + \frac{1}{2}\partial_{xx} f = -3x + 3x \equiv 0$，故 $M_t = \int_0^t 3(B_s^2 - s)\,\mathrm{d} B_s$。因 $\mathbb{E}\bigl[\int_0^T (B_s^2 - s)^2\,\mathrm{d} s\bigr] < \infty$，由定理 3.7 知 $M_t$ 是真鞅。同理对 $g(t, x) = \exp(\lambda x - \frac{1}{2}\lambda^2 t)$ 有 $\partial_t g + \frac{1}{2}\partial_{xx} g = (-\frac{1}{2}\lambda^2 + \frac{1}{2}\lambda^2)g \equiv 0$，且 $\mathbb{E}\bigl[\int_0^T g(s, B_s)^2\,\mathrm{d} s\bigr] = \int_0^T e^{\lambda^2 s}\,\mathrm{d} s < \infty$，故 $N_t(\lambda)$ 为真鞅。按 $\lambda$ 展开（Hermite 生成函数）：
 
 $$
 \begin{aligned}
@@ -479,7 +479,7 @@ if __name__ == "__main__":
     demo_lqr_and_ito_strat_sig()
 ```
 
-  数值实验印证：(a) Riccati 方程从 $\alpha(T) = 0.2$ 逆时演化至 $\alpha(0) = 0.9967$，叠加噪声成本 $\beta(0) = 0.7971$ 给出精确值函数 $V(0, 1.2) = 2.2323$；最优线性反馈控制的实证期望成本为 $2.2502$，远低于非最优常数增益控制的 $3.5679$；(b) Stratonovich 与 It\^o 二阶矩阵对称部之差均值精准收敛于 $\frac{1}{2} I_2$（实测对角 $0.4993, 0.4998$，非对角 $0.0002$），而反对称 Lévy 面积逐路径差不超过 $1.78 \times 10^{-15}$，验证了两种积分约定下反对称 Lévy 面积一致。
+  数值实验印证：(a) Riccati 方程从 $\alpha(T) = 0.2$ 逆时演化至 $\alpha(0) = 0.9967$，叠加噪声成本 $\beta(0) = 0.7971$ 给出精确值函数 $V(0, 1.2) = 2.2323$；最优线性反馈控制的实证期望成本为 $2.2502$，远低于非最优常数增益控制的 $3.5679$；(b) Stratonovich 与 Itô 二阶矩阵对称部之差均值精准收敛于 $\frac{1}{2} I_2$（实测对角 $0.4993, 0.4998$，非对角 $0.0002$），而反对称 Lévy 面积逐路径差不超过 $1.78 \times 10^{-15}$，验证了两种积分约定下反对称 Lévy 面积一致。
 
 ## 第 4 章\quad集中不等式、高维几何与随机矩阵
 
@@ -1030,7 +1030,7 @@ $$
 
 ### 6.6
 
-结合精确二项枚举、$12$ 点 Gauss–Legendre 数值求积（对最高 $23$ 次多项式精确，故对 $16$ 次二项风险乘二次先验的 $18$ 次多项式精确无误）以及题6.5 的精细 Fano 方程二分反演，编写自包含验证程序如下：
+结合精确二项枚举、$12$ 点 Gauss–Legendre 数值求积（对最高 $23$ 次多项式精确，故对 $n=16$ 二项平方风险乘二次先验所得至多 $19$ 次多项式精确无误）以及题6.5 的精细 Fano 方程二分反演，编写自包含验证程序如下：
 
 ```python
 import numpy as np
@@ -1153,7 +1153,7 @@ $$
 
 **逆向失效原因与补充条件**：反之，若仅知 $\{\mu_n \circ f^{-1}\}$ 在 $\mathcal{Y}$ 上满足速率函数为 $J$ 的 LDP，而 $f^{-1}$ 不连续（典型如 $\mathcal{X}, \mathcal{Y}$ 为同一底集但 $\mathcal{X}$ 配更强的拓扑、$f = \mathrm{id}$），则 $\mathcal{X}$ 中存在比 $\mathcal{Y}$ 更多的闭集与开集，$\mathcal{Y}$ 中的闭集上界与开集下界无法自动移植至 $\mathcal{X}$（例如 $\{\mu_n\}$ 在强拓扑 $\mathcal{X}$ 下可能丧失指数紧性）。
 
-补充条件为要求 $\{\mu_n\}$ 在 $\mathcal{X}$ 中**指数紧**，即**逆收缩原理**（inverse contraction principle）。此时对任意紧集 $K \subset \mathcal{X}$，限制映射 $f|_K : K \to f(K)$ 是紧 Hausdorff 空间上的连续双射，故为同胚；由此可直接借 $\mathcal{Y}$ 上的 LDP 导出 $\{\mu_n\}$ 在 $\mathcal{X}$ 上的弱 LDP（速率函数 $I(x) = J(f(x))$），再由命题 7.2(2) 利用指数紧性升级为 $\mathcal{X}$ 上的全 LDP。
+补充条件为要求 $\{\mu_n\}$ 在 $\mathcal{X}$ 中**指数紧**，即**逆收缩原理**（inverse contraction principle）。记 $I(x) \coloneqq J(f(x))$：一方面，紧集 $K \subset \mathcal{X}$ 的像 $f(K)$ 亦为 $\mathcal{Y}$ 中紧集（从而闭），直接由 $\mathcal{Y}$ 的闭集上界得 $\mathcal{X}$ 上的紧集上界；另一方面，对任意开集 $G\subseteq\mathcal{X}$ 及满足 $I(x)<\infty$ 的 $x\in G$，取 $M > I(x)$ 与指数紧性紧集 $K_M \subset \mathcal{X}$（不妨令 $x\in K_M$），因限制映射 $f|_{K_M} : K_M \to f(K_M)$ 是紧 Hausdorff 空间上的连续双射从而为同胚，存在 $\mathcal{Y}$ 中开集 $U$ 使 $G\cap K_M = f^{-1}(U)\cap K_M$，借 $\mu_n(G) \ge \mu_n(f^{-1}(U)) - \mu_n(K_M^c)$ 并令 $M\to\infty$ 即得开集下界，最后由命题 7.2(2) 升级为 $\mathcal{X}$ 上的全 LDP。
 
 ### 7.3
 
@@ -1184,7 +1184,7 @@ $$
 
 (3) 任取 $\mathcal{D}_\Lambda^\circ$ 中点列 $(\lambda_1^{(k)}, \lambda_2^{(k)}) \to (\bar{\lambda}_1, \frac{1}{2}) \in \partial\mathcal{D}_\Lambda$，第二分量满足 $\partial_{\lambda_2}\Lambda \ge (1 - 2\lambda_2^{(k)})^{-1} \to +\infty$，故 $\|\nabla\Lambda\|_2 \to +\infty$（满足陡峭性）。据定理 7.7(3)，$\{Z_n\}$ 满足良速率函数为 $\Lambda^*(u, v)$ 的全 LDP。
 
-计算凸共轭 $\Lambda^*(u, v) = \sup_{\lambda_1 \in {\mathbb{R}},\; \lambda_2 < 1/2}\bigl(\lambda_1 u + \lambda_2 v + \frac{1}{2}\ln(1 - 2\lambda_2) - \frac{\lambda_1^2}{2(1-2\lambda_2)}\bigr)$：先对 $\lambda_1$ 极小化二次项，驻点为 $\lambda_1^* = u(1 - 2\lambda_2)$，代入化为
+计算凸共轭 $\Lambda^*(u, v) = \sup_{\lambda_1 \in {\mathbb{R}},\; \lambda_2 < 1/2}\bigl(\lambda_1 u + \lambda_2 v + \frac{1}{2}\ln(1 - 2\lambda_2) - \frac{\lambda_1^2}{2(1-2\lambda_2)}\bigr)$：先对 $\lambda_1$ 极大化二次项，驻点为 $\lambda_1^* = u(1 - 2\lambda_2)$，代入化为
 
 $$
 \Lambda^*(u, v)
@@ -1468,7 +1468,7 @@ $$
 
 ### 8.3
 
-在连通 Hamming 图上，两构型 $x,y\in\mathcal{X}=\{1,\dots,q\}^V$ 相邻（$\rho(x,y)=1$）当且仅当它们仅在唯一顶点 $v\in V$ 处取值不同（$x(v)\neq y(v)$），其余顶点全同。记 $N(v)$ 为 $v$ 的邻点集，对任意顶点 $w$ 记其可用色集为 $A_w(x) \coloneqq \{1,\dots,q\}\setminus\{x(u) : u\in N(w)\}$，显然 $|A_w(x)| \ge q - \deg(w) \ge q - \Delta > \Delta \ge 1$。
+在连通 Hamming 图上，两构型 $x,y\in\mathcal{X}=\{1,\dots,q\}^V$ 相邻（$\rho(x,y)=1$）当且仅当它们仅在唯一顶点 $v\in V$ 处取值不同（$x(v)\neq y(v)$），其余顶点全同。记 $N(v)$ 为 $v$ 的邻点集，对任意顶点 $w$ 记其可用色集为 $A_w(x) \coloneqq \{1,\dots,q\}\setminus\{x(u) : u\in N(w)\}$，显然 $|A_w(x)| \ge q - \deg(w) \ge q - \Delta \ge 1$。
 
 构造 $P(x,\cdot)$ 与 $P(y,\cdot)$ 的一步耦合 $(X_1,Y_1)$：两链同时均匀选取同一待更新顶点 $w\in V$，按 $w$ 分类：
 
@@ -2062,7 +2062,7 @@ $$
 
 ### 10.4
 
-(a) 记窗口 $W_L \coloneqq [-L,L]^2$（面积 $4L^2$）。对任意点 $x\in\Phi$，若其 Voronoi 胞腔 $C(x,\Phi)$ 含某点 $y$ 满足 $\|y-x\|_2 > r$，则在以 $x$ 为心、张角为 $\pi/3$ 的 $6$ 个扇形中至少存在一个半径 $r$ 扇形 $S_k(x,r)$ 内不含任何 $\Phi\setminus\{x\}$ 的点（反证：若 $6$ 个扇形各含一点，则任意距 $x$ 超过 $r$ 的点 $y$ 必落在某扇形内，其到该扇形内点的距离严格小于 $\|y-x\|_2$，与 $y\in C(x,\Phi)$ 矛盾）。对每个扇形面积 $\frac{\pi}{6}r^2$ 应用 Slivnyak–Mecke 与并界，得典型胞腔外接半径 $R(C_0)$ 具高斯型尾界：
+(a) 记窗口 $W_L \coloneqq [-L,L]^2$（面积 $4L^2$）。对任意点 $x\in\Phi$，若其 Voronoi 胞腔 $C(x,\Phi)$ 含某点 $y$ 满足 $\|y-x\|_2 > r$，则在以 $x$ 为心、张角为 $\pi/3$ 的 $6$ 个扇形中至少存在一个半径 $r$ 扇形 $S_k(x,r)$ 内不含任何 $\Phi\setminus\{x\}$ 的点（反证：若 $6$ 个扇形各含一点，则任意距 $x$ 超过 $r$ 的点 $y$ 必落在某扇形所张的无穷角域内，其到该扇形内点的距离严格小于 $\|y-x\|_2$，与 $y\in C(x,\Phi)$ 矛盾）。对每个扇形面积 $\frac{\pi}{6}r^2$ 应用 Slivnyak–Mecke 与并界，得典型胞腔外接半径 $R(C_0)$ 具高斯型尾界：
 
 $$
 {\mathbb{P}}_\Phi^0\bigl(R(C_0) > r\bigr)
@@ -2074,7 +2074,7 @@ $$
 $$
 \begin{aligned}
 \mathbb{E}\bigl[|\mathcal{F}_{\partial}(L)|\bigr]
-  &= \lambda \int_{{\mathbb{R}}^2}{\mathbb{P}}_\Phi^0\bigl(R(C_0) \ge d(x)\bigr)\,\mathrm{d} x \\
+  &\le \lambda \int_{{\mathbb{R}}^2}{\mathbb{P}}_\Phi^0\bigl(R(C_0) \ge d(x)\bigr)\,\mathrm{d} x \\
   &\le 6\lambda \int_{{\mathbb{R}}^2} e^{-\frac{\lambda\pi}{6}d(x)^2}\,\mathrm{d} x
    = O(L),
 \end{aligned}
@@ -2941,7 +2941,7 @@ $$
 
 ### 13.4
 
-(a) 在 $t < \tau_A$ 内，$h_t(u)$ 关于 $(t, u)$ 在 $u = W_t$ 附近光滑，且 $W_t = \sqrt{\kappa}\,B_t$ 满足 $\mathrm{d}\langle W\rangle_t = \kappa\,\mathrm{d} t$。对 $\widetilde{W}_t = h_t(W_t)$ 应用 It\^o 公式，并代入命题 13.4 证明中导出的 $(\partial_t h_t)(W_t) = -3 h_t''(W_t)$：
+(a) 在 $t < \tau_A$ 内，$h_t(u)$ 关于 $(t, u)$ 在 $u = W_t$ 附近光滑，且 $W_t = \sqrt{\kappa}\,B_t$ 满足 $\mathrm{d}\langle W\rangle_t = \kappa\,\mathrm{d} t$。对 $\widetilde{W}_t = h_t(W_t)$ 应用 Itô 公式，并代入命题 13.4 证明中导出的 $(\partial_t h_t)(W_t) = -3 h_t''(W_t)$：
 
 $$
 \begin{aligned}
@@ -3126,7 +3126,7 @@ $$
 \partial_t h = \frac{1}{2}\partial_x^2 h + \frac{1}{2}(\partial_x h)^2 + \xi.
 $$
 
-再考察随机分析中的 It\^o 修正机制。将时空白噪声 $\xi$ 在空间上以对称光滑核 $\rho_\varepsilon(x) = \varepsilon^{-1}\rho(x/\varepsilon)$ 磨光，记空间光滑、时间白噪声场为 $\xi_\varepsilon(t, x) \coloneqq (\xi(t, \cdot) * \rho_\varepsilon)(x)$，其时间方向二次变差满足
+再考察随机分析中的 Itô 修正机制。将时空白噪声 $\xi$ 在空间上以对称光滑核 $\rho_\varepsilon(x) = \varepsilon^{-1}\rho(x/\varepsilon)$ 磨光，记空间光滑、时间白噪声场为 $\xi_\varepsilon(t, x) \coloneqq (\xi(t, \cdot) * \rho_\varepsilon)(x)$，其时间方向二次变差满足
 
 $$
 \mathrm{d}\langle \xi_\varepsilon(\cdot, x), \xi_\varepsilon(\cdot, y) \rangle_t
@@ -3134,7 +3134,7 @@ $$
   R_\varepsilon(z) \coloneqq (\rho_\varepsilon * \rho_\varepsilon)(z).
 $$
 
-在 It\^o 随机积分意义下，方程 $\mathrm{d} Z_\varepsilon = \frac{1}{2}\partial_x^2 Z_\varepsilon\,\mathrm{d} t + Z_\varepsilon\,\mathrm{d} W_\varepsilon$（其中 $\mathrm{d} W_\varepsilon = \xi_\varepsilon\,\mathrm{d} t$）对任意固定点 $x$ 满足二次变差 $\mathrm{d}\langle Z_\varepsilon(\cdot, x) \rangle_t = Z_\varepsilon(t, x)^2 R_\varepsilon(0)\,\mathrm{d} t$。对 $h_\varepsilon = \ln Z_\varepsilon$ 应用 It\^o 公式（第 3 章），除经典一阶链式法则项外，还多出二阶 It\^o 修正项 $-\frac{1}{2 Z_\varepsilon^2}\mathrm{d}\langle Z_\varepsilon \rangle_t = -\frac{1}{2} R_\varepsilon(0)\,\mathrm{d} t$，因而 $h_\varepsilon$ 实际满足
+在 Itô 随机积分意义下，方程 $\mathrm{d} Z_\varepsilon = \frac{1}{2}\partial_x^2 Z_\varepsilon\,\mathrm{d} t + Z_\varepsilon\,\mathrm{d} W_\varepsilon$（其中 $\mathrm{d} W_\varepsilon = \xi_\varepsilon\,\mathrm{d} t$）对任意固定点 $x$ 满足二次变差 $\mathrm{d}\langle Z_\varepsilon(\cdot, x) \rangle_t = Z_\varepsilon(t, x)^2 R_\varepsilon(0)\,\mathrm{d} t$。对 $h_\varepsilon = \ln Z_\varepsilon$ 应用 Itô 公式（第 3 章），除经典一阶链式法则项外，还多出二阶 Itô 修正项 $-\frac{1}{2 Z_\varepsilon^2}\mathrm{d}\langle Z_\varepsilon \rangle_t = -\frac{1}{2} R_\varepsilon(0)\,\mathrm{d} t$，因而 $h_\varepsilon$ 实际满足
 
 $$
 \partial_t h_\varepsilon
@@ -4278,7 +4278,7 @@ $$
 
 ### 17.4
 
-$\mathrm{MA}(1)$ 过程 $X_t=Z_t+\theta Z_{t-1}$ 的谱密度为 $f(\omega)=\frac{\sigma^2}{2\pi}|1+\theta e^{-i\omega}|^2$（$\omega\in[-\pi,\pi]$），无奇异谱测度。由 Szeg\H{o}–Kolmogorov 公式 (17.13)，
+$\mathrm{MA}(1)$ 过程 $X_t=Z_t+\theta Z_{t-1}$ 的谱密度为 $f(\omega)=\frac{\sigma^2}{2\pi}|1+\theta e^{-i\omega}|^2$（$\omega\in[-\pi,\pi]$），无奇异谱测度。由 Szegő–Kolmogorov 公式 (17.13)，
 
 $$
 \sigma_\infty^2
@@ -4340,7 +4340,7 @@ $$
         \int_0^1 B(s)^2\,\mathrm{d} s\right).
 $$
 
-因 ${\mathbb{P}}\bigl(\int_0^1 B(s)^2\,\mathrm{d} s > 0\bigr)=1$ 且 It\^o 公式给出 $\frac{1}{2}(B(1)^2-1)=\int_0^1 B(s)\,\mathrm{d} B(s)$，连续映射立得
+因 ${\mathbb{P}}\bigl(\int_0^1 B(s)^2\,\mathrm{d} s > 0\bigr)=1$ 且 Itô 公式给出 $\frac{1}{2}(B(1)^2-1)=\int_0^1 B(s)\,\mathrm{d} B(s)$，连续映射立得
 
 $$
 n(\widehat{\rho}_n - 1)
@@ -4388,7 +4388,7 @@ $$
 \end{aligned}
 $$
 
-同理 $\widehat{\sigma}_n^2\xrightarrow{{\mathbb{P}}}\sigma^2$，故极限中 $B(s)$ 整体替换为 $B_\mu(s)$。
+同理 $\widehat{\sigma}_n^2\xrightarrow{{\mathbb{P}}}\sigma^2$，故积分形式极限中的被积函数 $B(s)$ 替换为 $B_\mu(s)$（且分子可等价化为 $\frac{1}{2}\bigl(B_\mu(1)^2 - B_\mu(0)^2 - 1\bigr)$）。
 
 ### 17.6
 

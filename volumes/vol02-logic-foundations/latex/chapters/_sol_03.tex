@@ -113,5 +113,5 @@ pars_bad = [((6, 4), (6, 5))]
 ok2, bad2 = check_danos_regnier(nodes_ok, fixed_bad, pars_bad, ax_ok)
 print("Invalid net (A*B) par (Aperp * Bperp):", ok2, "failing switch:", bad2)
 \end{pythoncode}
-  运行结果显示：合法证明网在全部 $2^2 = 4$ 种切换下均满足 $|E| = |V| - 1 = 6$ 且单连通（\texttt{True}）；非法结构在仅有的 $2$ 种切换下均出现 $6$-顶点环（\texttt{False}，因为 $7$ 个顶点上保留了 $7$ 条边，图连通但必含环），准确触发了 Danos--Regnier 否决条件。
+  运行结果显示：合法证明网在全部 $2^2 = 4$ 种切换下均满足 $|E| = |V| - 1 = 6$ 且单连通（\texttt{True}）；非法结构在仅有的 $2$ 种切换下，$7$ 个顶点上均保留 $7$ 条边，图连通而含有 $6$-顶点环（\texttt{False}），准确触发了 Danos--Regnier 否决条件。
 \end{solution}

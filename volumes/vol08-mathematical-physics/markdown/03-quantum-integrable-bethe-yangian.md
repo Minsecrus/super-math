@@ -35,7 +35,7 @@ $$
 >
 >   此外，若存在非零标量 $c_0$ 使 $R(0) = c_0 P$，称 $R$ 满足**正则性**（regularity）；若存在标量函数 $\zeta(u)$ 使 $R_{12}(u) R_{21}(-u) = \zeta(u) I$（其中 $R_{21}(u) \coloneqq P R_{12}(u) P$），称 $R$ 满足**幺正性**（unitarity）。
 
-式 (3.2) 与 (3.3) 的等价性只需展开 $\check{R}_{12}(x) \check{R}_{23}(x+y) \check{R}_{12}(y) = P_{12} P_{23} P_{12} R_{23}(x) R_{13}(x+y) R_{12}(y)$ 并利用 $P_{12} P_{23} P_{12} = P_{23} P_{12} P_{23}$ 及替换 $(x, y) \mapsto (v, u-v)$ 即可验证。在三角解的渐近极限 $u, v \to \infty$ 下，式 (3.3) 退化为卷四第 15 章的常值辫关系 $\check{R}_{12}\check{R}_{23}\check{R}_{12} = \check{R}_{23}\check{R}_{12}\check{R}_{23}$。
+式 (3.2) 与 (3.3) 的等价性只需展开 $\check{R}_{12}(x) \check{R}_{23}(x+y) \check{R}_{12}(y) = P_{12} P_{23} P_{12} R_{23}(x) R_{13}(x+y) R_{12}(y)$ 并利用 $P_{12} P_{23} P_{12} = P_{23} P_{12} P_{23}$ 及替换 $(x, y) \mapsto (v, u-v)$ 即可验证。对三角解先以对角规范变换将两个非对角权重 $c$ 换为 $c\,e^{\pm iu}$，再令 $u$、$v$、$u - v$ 沿虚方向同趋无穷，式 (3.3) 便退化为卷四第 15 章的常值辫关系 $\check{R}_{12}\check{R}_{23}\check{R}_{12} = \check{R}_{23}\check{R}_{12}\check{R}_{23}$。
 
 在二维正方格点统计力学中，**六顶点模型**（six-vertex model）将每条边赋予二值箭头（等价于自旋状态 $\uparrow, \downarrow$），并在每个顶点处施加**冰规则**（ice rule）：进入顶点的箭头数等于离开顶点的箭头数（恰为 $2$ 进 $2$ 出）。满足冰规则的局部构型共有 $6$ 种；在箭头反转对称假设下，它们按成对 Boltzmann 权重 $a, b, c$ 归类，自然编码为 $\operatorname{End}({\mathbb{C}}^2 \otimes {\mathbb{C}}^2)$ 上的 $4 \times 4$ 矩阵
 
@@ -72,7 +72,7 @@ a_1 b_2 c_3 = a_2 b_1 c_3 + b_3 c_1 c_2, \quad
     a_3 b_2 c_1 = a_2 b_3 c_1 + b_1 c_2 c_3. \tag{3.7}
 $$
 
-  由第三式解得 $b_1 = \frac{a_3 b_2 - a_2 b_3}{c_2 c_3} c_1$，代入第一式得 $a_1 b_2 c_2 = \bigl(a_2 a_3 b_2 + b_3(c_2^2 - a_2^2)\bigr) c_1$。将二式代入第二式并同乘 $b_2 c_3 / c_1$，整理得 $a_2 b_2 (a_3^2 + b_3^2 - c_3^2) = a_3 b_3 (a_2^2 + b_2^2 - c_2^2)$，即 $\Delta_3 = \Delta_2$；交换下标同理得 $\Delta_1 = \Delta_2$。
+  由第三式解得 $b_1 = \frac{a_3 b_2 - a_2 b_3}{c_2 c_3} c_1$，代入第一式得 $a_1 b_2 c_2 c_3 = \bigl(a_2 a_3 b_2 + b_3(c_2^2 - a_2^2)\bigr) c_1$。将二式代入第二式并同乘 $b_2 c_3 / c_1$，整理得 $a_2 b_2 (a_3^2 + b_3^2 - c_3^2) = a_3 b_3 (a_2^2 + b_2^2 - c_2^2)$，即 $\Delta_3 = \Delta_2$；交换下标同理得 $\Delta_1 = \Delta_2$。
 
   (2) 对 $a(u) = \sin(u+\gamma)$、$b(u) = \sin u$、$c(u) = \sin\gamma$，由和差化积 $a(u)^2 + b(u)^2 - c(u)^2 = \sin^2(u+\gamma) + \sin(u+\gamma)\sin(u-\gamma) = 2\sin(u+\gamma)\sin u\cos\gamma$，故 $\Delta = \cos\gamma$。取 $u_1 = u - v$、$u_2 = u$、$u_3 = v$ 并约去 $\sin\gamma$，式 (3.7) 依次化为
 
@@ -411,10 +411,10 @@ $$
 > \frac{\lambda_1(u)}{\lambda_2(u)} = \frac{P(u + 1)}{P(u)}. \tag{3.36}
 > $$
 >
->     评估模 $V^{(m)}(a)$ 对应步长 $1$ 的算术弦 $P(u) = \prod_{k=0}^{m-1}(u - a + k)$；一般地，每一有限维不可约 $Y({\mathfrak{sl}}_2)$-模同构于按非相交算术弦分解 $P(u)$ 所得评估模的张量积。
+>     评估模 $V^{(m)}(a)$ 对应步长 $1$ 的算术弦 $P(u) = \prod_{k=0}^{m-1}(u - a + k)$；一般地，每一有限维不可约 $Y({\mathfrak{sl}}_2)$-模同构于评估模的张量积，各因子对应 $P(u)$ 根集分解出的一条算术弦，其中任意两弦或互相包含，或并集不成算术弦。
 
 **证明.** (1) 将 $t_{ij}(u) = \delta_{ij} + \frac{E_{ji}}{u - a}$ 代入 (3.34)，右端二次项相消，一次项合并为 $(\frac{1}{u-a} - \frac{1}{v-a})(\delta_{kj} E_{li} - \delta_{il} E_{jk}) = \frac{u-v}{(u-a)(v-a)}[E_{ji}, E_{lk}]$，与左端一致，故 $\mathrm{ev}_a$ 为满同态。在 $V^{(m)}(a)$ 最高权向量 $v_+$ 上 $E_{12} v_+ = 0$、$E_{11} v_+ = m v_+$、$E_{22} v_+ = 0$，故 $\lambda_1(u)/\lambda_2(u) = \frac{u - a + m}{u - a} = \frac{P(u+1)}{P(u)}$（$P(u) = \prod_{k=0}^{m-1}(u - a + k)$）。
-  (2) 完整分类论证依赖 Drinfeld 新呈示与 Chari–Pressley 不可约张量积判准：由余乘法，张量积的最高权比值等于各因子比值之积，对应 Drinfeld 多项式的乘积；反之有限维不可约模在 $U({\mathfrak{sl}}_2)$ 限制下必有极高权向量，经子商结构分析确定比值必具 (3.36) 形式，将 $P(u)$ 根集唯一分解为极大非相交算术弦即给出唯一的不可约评估张量积实现（细节从略）。 $\blacksquare$
+  (2) 完整分类论证依赖 Drinfeld 新呈示与 Chari–Pressley 不可约张量积判准：由余乘法，张量积的最高权比值等于各因子比值之积，对应 Drinfeld 多项式的乘积；反之有限维不可约模在 $U({\mathfrak{sl}}_2)$ 限制下必有极高权向量，经子商结构分析确定比值必具 (3.36) 形式，将 $P(u)$ 根集唯一分解为满足上述条件的算术弦即给出唯一的不可约评估张量积实现（细节从略）。 $\blacksquare$
 
 ### 3.3.2 量子仿射代数 $U_q(\widehat{{\mathfrak{sl}}}_2)$ 与 Baxter $TQ$-方程
 
@@ -483,13 +483,13 @@ $$
 > 1. 定义**随机六顶点 $R$-矩阵**（stochastic six-vertex $R$-matrix）
 >
 > $$
-> R^{\mathrm{st}}(z) \coloneqq \left(\begin{smallmatrix} 1 & 0 & 0 & 0 \\ 0 & b_2(z) & 1 - b_1(z) & 0 \\ 0 & 1 - b_2(z) & b_1(z) & 0 \\ 0 & 0 & 0 & 1 \end{smallmatrix}\right),
+> R^{\mathrm{st}}(z) \coloneqq \left(\begin{smallmatrix} 1 & 0 & 0 & 0 \\ 0 & b_1(z) & 1 - b_2(z) & 0 \\ 0 & 1 - b_1(z) & b_2(z) & 0 \\ 0 & 0 & 0 & 1 \end{smallmatrix}\right),
 >       \quad
 >       b_1(z) \coloneqq \frac{1 - z}{1 - \tau z},\quad b_2(z) \coloneqq \tau b_1(z). \tag{3.41}
 > $$
 >
 >     则 $R^{\mathrm{st}}(z)$ 每列之和恒为 $1$（$z \in [0, 1]$ 时非负），满足乘性 YBE $R_{12}^{\mathrm{st}}(z/w) R_{13}^{\mathrm{st}}(z) R_{23}^{\mathrm{st}}(w) = R_{23}^{\mathrm{st}}(w) R_{13}^{\mathrm{st}}(z) R_{12}^{\mathrm{st}}(z/w)$ 与正则性 $R^{\mathrm{st}}(1) = P$。
-> 2. 以 $\ket{0} = \ket{\uparrow}$ 表空位、$\ket{1} = \ket{\downarrow}$ 表粒子，在连续时间极限 $z = 1 - (1 - \tau)p\,\mathrm{d} t$ 下，$P R^{\mathrm{st}}(z) = I + M_{\mathrm{ASEP}}\,\mathrm{d} t + O(\mathrm{d} t^2)$，由 $-\left.(1 - \tau)p\frac{\mathrm{d}}{\mathrm{d} z}\ln t^{\mathrm{st}}(z)\right|_{z=1}$ 精确提取周期环上**非对称简单排斥过程**（ASEP）的 Markov 生成元 ${\mathcal{L}}_{\mathrm{ASEP}} = \sum_{n=1}^{L} M_{n,n+1}$，其中单键速率矩阵 $M_{n,n+1} = \left(\begin{smallmatrix} 0 & 0 & 0 & 0 \\ 0 & -q & p & 0 \\ 0 & q & -p & 0 \\ 0 & 0 & 0 & 0 \end{smallmatrix}\right)$。
+> 2. 以 $\ket{0} = \ket{\uparrow}$ 表空位、$\ket{1} = \ket{\downarrow}$ 表粒子，在连续时间极限 $z = 1 - (1 - \tau)p\,\mathrm{d} t$ 下，$R^{\mathrm{st}}(z) P = I + M_{\mathrm{ASEP}}\,\mathrm{d} t + O(\mathrm{d} t^2)$，由 $-\left.(1 - \tau)p\frac{\mathrm{d}}{\mathrm{d} z}\ln t^{\mathrm{st}}(z)\right|_{z=1}$ 精确提取周期环上**非对称简单排斥过程**（ASEP）的 Markov 生成元 ${\mathcal{L}}_{\mathrm{ASEP}} = \sum_{n=1}^{L} M_{n,n+1}$，其中单键速率矩阵 $M_{n,n+1} = \left(\begin{smallmatrix} 0 & 0 & 0 & 0 \\ 0 & -q & p & 0 \\ 0 & q & -p & 0 \\ 0 & 0 & 0 & 0 \end{smallmatrix}\right)$。
 > 3. 令对角规范矩阵 $D \coloneqq \bigotimes_{n=1}^{L} \operatorname{diag}(1, \alpha^n)$（$\alpha \coloneqq \sqrt{p/q}$）。对每条内部键 $(n, n+1)$（$1 \le n \le L-1$），相似变换将其化为铁磁 XXZ 相互作用加边界场（$\Delta_{\mathrm{ASEP}} \coloneqq \frac{p+q}{2\sqrt{pq}} \ge 1$）：
 >
 > $$
@@ -500,8 +500,14 @@ $$
 >
 >     周期环上 $\sum_{n=1}^L (\sigma_n^z - \sigma_{n+1}^z) = 0$，仅在闭合键 $(L, 1)$ 引入扭曲边界条件 $\sigma_{L+1}^\pm = (p/q)^{\mp L/2}\sigma_1^\pm$。
 
-**证明.** (1) 列和为 $1$ 与 $R^{\mathrm{st}}(1) = P$ 直接可见。作对角规范变换 $G = \operatorname{diag}(1, \tau^{-1/4}, \tau^{1/4}, 1)$ 并提取标量因子可将 $R^{\mathrm{st}}(z)$ 共轭为三角六顶点 $R$-矩阵的乘性形式（$z \leftrightarrow e^{2iu}, \tau \leftrightarrow e^{2i\gamma}$），因共轭保持 YBE，故 $R^{\mathrm{st}}(z)$ 满足乘性 YBE。
-  (2) 由 $b_1'(1) = -\frac{1}{1-\tau}$、$b_2'(1) = -\frac{\tau}{1-\tau}$，令 $z = 1 - (1-\tau)p\,\mathrm{d} t$ 得 $b_1 = p\,\mathrm{d} t + O(\mathrm{d} t^2)$、$b_2 = q\,\mathrm{d} t + O(\mathrm{d} t^2)$，故 $P R^{\mathrm{st}}(z) = I + M_{\mathrm{ASEP}}\,\mathrm{d} t + O(\mathrm{d} t^2)$，套用定理 3.4(2) 即得 ${\mathcal{L}}_{\mathrm{ASEP}}$。
+**证明.** (1) 列和为 $1$ 与 $R^{\mathrm{st}}(1) = P$ 直接可见。令 $z = e^{2iu}$、$\tau = e^{2i\gamma}$，三角六顶点 $R$-矩阵除以 $\sin(u + \gamma)$ 后写成乘性形式 $R^{\mathrm{sym}}(z) = R\bigl(1,\, \tau^{1/2} b_1(z),\, \frac{(1 - \tau) z^{1/2}}{1 - \tau z}\bigr)$。记 $K \coloneqq \operatorname{diag}(1, \tau^{1/2})$、$S(z) \coloneqq \operatorname{diag}(1, z^{1/2})$，逐元比较得
+
+$$
+R^{\mathrm{st}}(z/w) = (K \otimes I)\bigl(S(z) \otimes S(w)\bigr) R^{\mathrm{sym}}(z/w) \bigl(S(z) \otimes S(w)\bigr)^{-1} (I \otimes K^{-1}).
+$$
+
+  由冰规则，$R^{\mathrm{sym}}$ 与 $K \otimes K$ 交换，故这一扭转与规范变换均保持 YBE，$R^{\mathrm{st}}(z)$ 满足乘性 YBE。
+  (2) 由 $b_1'(1) = -\frac{1}{1-\tau}$、$b_2'(1) = -\frac{\tau}{1-\tau}$，令 $z = 1 - (1-\tau)p\,\mathrm{d} t$ 得 $b_1 = p\,\mathrm{d} t + O(\mathrm{d} t^2)$、$b_2 = q\,\mathrm{d} t + O(\mathrm{d} t^2)$，故 $R^{\mathrm{st}}(z) P = I + M_{\mathrm{ASEP}}\,\mathrm{d} t + O(\mathrm{d} t^2)$，套用定理 3.4(2) 即得 ${\mathcal{L}}_{\mathrm{ASEP}}$。
   (3) 在基 $\{\ket{00}, \ket{01}, \ket{10}, \ket{11}\}$ 下，$D$ 在键 $(n, n+1)$ 上为 $\operatorname{diag}(1, \alpha^{n+1}, \alpha^n, \alpha^{2n+1})$，故 $D^{-1} M_{n,n+1} D$ 的 $(01,10)$ 与 $(10,01)$ 元分别为 $p\alpha^{-1} = \sqrt{pq}$ 与 $q\alpha = \sqrt{pq}$，对角元保持 $(0, -q, -p, 0)$。右端 $\frac{p+q}{4}(\sigma_n^z\sigma_{n+1}^z - I) + \frac{p-q}{4}(\sigma_n^z - \sigma_{n+1}^z) = \operatorname{diag}(0, -q, -p, 0)$ 且非对角元由 $\frac{\sqrt{pq}}{2}(\sigma_n^x\sigma_{n+1}^x + \sigma_n^y\sigma_{n+1}^y)$ 给出 $\sqrt{pq}$，式 (3.42) 逐元成立；闭合键 $(L, 1)$ 上非对角元分别乘以 $\alpha^{\pm(L-1)}$，对应磁通扭曲 $(p/q)^{\mp L/2}$。 $\blacksquare$
 
 本章核心代数结构与物理、概率模型的对应关系汇聚为如下交换图：
@@ -519,7 +525,7 @@ $$
 > [!WARNING] Bethe 拟设的完备性陷阱：奇异根、最高权多重态与 MTV 代数判准
 > 直接求解有理 Bethe 方程 (3.27) 面临三类结构性陷阱：
 >   (1) **$\mathrm{SU}(2)$ 最高权缺失**：由有限、互异 Bethe 根构造的非零代数 Bethe 态 $\ket{\Phi(u_1,\dots,u_M)}$ 恒为全局 $\mathrm{SU}(2)$ 最高权向量（$S_{\mathrm{tot}}^+\ket{\Phi} = 0$，总自旋 $S = \frac{L}{2} - M$，故 $M \le \lfloor L/2 \rfloor$）。$M$ 扇区中最高权多重态重数为 $N(L, M) = \binom{L}{M} - \binom{L}{M-1}$，每一多重态内其余 $2S$ 个后代态须通过全局降算子 $S_{\mathrm{tot}}^- = \lim_{u \to \infty}\frac{1}{i u^{L-1}} B(u)$ 生成，等价于将部分 Bethe 根送至无穷远。
->   (2) **重复根与奇异 Bethe 根**：有理 BAE 存在相等根伪解（违背泡利排斥或导致态退化为零），也存在含**奇异根对** $\{\frac{i}{2}, -\frac{i}{2}\}$ 的解（两侧呈 $0/0$ 不定式，原态 $B(0)B(-i)\ket{\Omega}$ 退化）；且当 $L \ge 6$ 时存在**非物理奇异解**——虽满足形式正则化方程却不对应任何特征态。物理奇异根对须满足 Nepomechie–Wang 正则化判准（沿 $\lambda_{1,2} = \pm\frac{i}{2} + \varepsilon + c\varepsilon^L$ 取极限 $\varepsilon \to 0$ 时其余根满足 $(-\prod_{k \ge 3}\frac{\lambda_k + i/2}{\lambda_k - i/2})^L = 1$）。
+>   (2) **重复根与奇异 Bethe 根**：有理 BAE 存在相等根伪解（违背泡利排斥或导致态退化为零），也存在含**奇异根对** $\{\frac{i}{2}, -\frac{i}{2}\}$ 的解（两侧呈 $0/0$ 不定式，原态 $B(0)B(-i)\ket{\Omega}$ 退化）；且当 $L \ge 5$ 时存在**非物理奇异解**——虽满足形式正则化方程却不对应任何特征态。物理奇异根对须满足 Nepomechie–Wang 正则化判准：沿 $\lambda_1 = \frac{i}{2} + \varepsilon + c\varepsilon^L$、$\lambda_2 = -\frac{i}{2} + \varepsilon$ 取极限 $\varepsilon \to 0$ 时，其余根满足 $(-\prod_{k \ge 3}\frac{\lambda_k + i/2}{\lambda_k - i/2})^L = 1$。
 >   (3) **代数完备性判准（Mukhin–Tarasov–Varchenko 定理）**：消除奇异根歧义的严格途径是将有理 BAE 替换为多项式 $QQ$-系统 (3.39)：**第二解 $Q_2(\lambda)$（次数 $L - M + 1$）的多项式性**恰好滤除全部非物理奇异解并保留例 3.16 这样的真物理奇异态。由 **Mukhin–Tarasov–Varchenko（MTV）定理**，由转移矩阵系数生成的交换 **Bethe 代数**（Bethe algebra）$\mathcal{B} \subset \operatorname{End}({\mathcal{H}})$ 在最高权子空间上构成极大交换子代数（存在循环向量），对一般扭曲或非均匀参数具有单谱，且其全部联合特征值与离散 Wronskian 多项式解集（等价于实 Schubert 演算中的 Wronski 映射原像）一一对应，从而严格确立了代数完备性。
 
 ### Python / NumPy：XXX 链精确对角化与 Bethe 根比对、六顶点转移矩阵与 ASEP

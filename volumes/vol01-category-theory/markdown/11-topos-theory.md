@@ -45,7 +45,7 @@
 
 初等 Topos 的公理并未显式假定任何余极限存在，亦未规定切片范畴的封闭性；然而以下两条奠基性定理表明，有限余极限、像分解以及局部笛卡尔闭性皆由公理自动蕴含。
 
-> [!IMPORTANT] 定理 11.5（Par\'e 单子性定理与有限余完备性）
+> [!IMPORTANT] 定理 11.5（Paré 单子性定理与有限余完备性）
 > 设 $\mathcal{E}$ 为初等 Topos，记逆变幂对象函子为 $P = \Omega^{(-)} : \mathcal{E}^{\mathrm{op}} \to \mathcal{E}$。则 $P$ 构成自伴随对 $P^{\mathrm{op}} \dashv P$，并且 $P$ 是**单子性的**（monadic）。由此直接推出：
 >
 > 1. $\mathcal{E}$ 自动拥有**所有有限余极限**（始对象 $0$、二元余积、推出与余等化子）；
@@ -296,7 +296,7 @@ $$
 
 ### 11.3.2 Kripke–Joyal 力迫语义与三大逻辑定理
 
-在任意初等 Topos $\mathcal{E}$ 中，利用广义元素 $\alpha : U \to X$（称 $U$ 为**阶段**，stage），定义**力迫关系** $U \Vdash \varphi(\alpha)$ 表示 $\alpha$ 分解通过解释子对象 $[\![ x : X \mid \varphi(x) ]\!] \hookrightarrow X$。这就是 **Mitchell–B\'enabou 内部语言**的 **Kripke–Joyal 语义**，其递归展开法则归纳于表 11.1。
+在任意初等 Topos $\mathcal{E}$ 中，利用广义元素 $\alpha : U \to X$（称 $U$ 为**阶段**，stage），定义**力迫关系** $U \Vdash \varphi(\alpha)$ 表示 $\alpha$ 分解通过解释子对象 $[\![ x : X \mid \varphi(x) ]\!] \hookrightarrow X$。这就是 **Mitchell–Bénabou 内部语言**的 **Kripke–Joyal 语义**，其递归展开法则归纳于表 11.1。
 
   
   

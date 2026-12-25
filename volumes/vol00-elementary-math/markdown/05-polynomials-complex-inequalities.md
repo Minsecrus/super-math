@@ -201,7 +201,7 @@ $$
 
   消去 $4$ 即得结论。等号成立当且仅当 $\Delta = 0$，即存在 $t_0 \in {\mathbb{R}}$ 使 $q(t_0) = 0$，亦即对每个 $i$ 都有 $b_i = t_0 a_i$。
 
-  **证法二（几何内积）**：设 $\mathbf{a}, \mathbf{b} \in {\mathbb{R}}^n$ 非零（否则两边同为 $0$），在它们所在的平面内由余弦定理得 $\mathbf{a}\cdot\mathbf{b} = \|\mathbf{a}\|\,\|\mathbf{b}\|\cos\theta$（其中 $\theta$ 是夹角，见第 6、8 章）。由 $|\cos\theta| \le 1$ 立得 $|\mathbf{a}\cdot\mathbf{b}| \le \|\mathbf{a}\|\,\|\mathbf{b}\|$，平方即得；取等当且仅当零向量参与或 $\cos\theta = \pm 1$，即两向量共线。 $\blacksquare$
+  **证法二（几何内积）**：$\mathbf{a}, \mathbf{b}$ 中有零向量时两边同为 $0$。设 $\mathbf{a}, \mathbf{b} \in {\mathbb{R}}^n$ 均非零，在它们所在的平面内由余弦定理得 $\mathbf{a}\cdot\mathbf{b} = \|\mathbf{a}\|\,\|\mathbf{b}\|\cos\theta$（其中 $\theta$ 是夹角，见第 6、8 章）。由 $|\cos\theta| \le 1$ 立得 $|\mathbf{a}\cdot\mathbf{b}| \le \|\mathbf{a}\|\,\|\mathbf{b}\|$，平方即得；取等当且仅当零向量参与或 $\cos\theta = \pm 1$，即两向量共线。 $\blacksquare$
 
 （一个高频推论是 **Titu 引理**：对实数 $u_i$ 与正数 $v_i > 0$，取 $a_i = u_i/\sqrt{v_i}, b_i = \sqrt{v_i}$ 即得 $\sum \frac{u_i^2}{v_i} \ge \frac{(\sum u_i)^2}{\sum v_i}$。）
 

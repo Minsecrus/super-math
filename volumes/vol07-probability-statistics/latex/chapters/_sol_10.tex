@@ -69,7 +69,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-4}]
-(a) 记窗口 $W_L \coloneqq [-L,L]^2$（面积 $4L^2$）。对任意点 $x\in\Phi$，若其 Voronoi 胞腔 $C(x,\Phi)$ 含某点 $y$ 满足 $\|y-x\|_2 > r$，则在以 $x$ 为心、张角为 $\pi/3$ 的 $6$ 个扇形中至少存在一个半径 $r$ 扇形 $S_k(x,r)$ 内不含任何 $\Phi\setminus\{x\}$ 的点（反证：若 $6$ 个扇形各含一点，则任意距 $x$ 超过 $r$ 的点 $y$ 必落在某扇形内，其到该扇形内点的距离严格小于 $\|y-x\|_2$，与 $y\in C(x,\Phi)$ 矛盾）。对每个扇形面积 $\frac{\pi}{6}r^2$ 应用 Slivnyak--Mecke 与并界，得典型胞腔外接半径 $R(C_0)$ 具高斯型尾界：
+(a) 记窗口 $W_L \coloneqq [-L,L]^2$（面积 $4L^2$）。对任意点 $x\in\Phi$，若其 Voronoi 胞腔 $C(x,\Phi)$ 含某点 $y$ 满足 $\|y-x\|_2 > r$，则在以 $x$ 为心、张角为 $\pi/3$ 的 $6$ 个扇形中至少存在一个半径 $r$ 扇形 $S_k(x,r)$ 内不含任何 $\Phi\setminus\{x\}$ 的点（反证：若 $6$ 个扇形各含一点，则任意距 $x$ 超过 $r$ 的点 $y$ 必落在某扇形所张的无穷角域内，其到该扇形内点的距离严格小于 $\|y-x\|_2$，与 $y\in C(x,\Phi)$ 矛盾）。对每个扇形面积 $\frac{\pi}{6}r^2$ 应用 Slivnyak--Mecke 与并界，得典型胞腔外接半径 $R(C_0)$ 具高斯型尾界：
 \[
   \Prob_\Phi^0\bigl(R(C_0) > r\bigr)
   \le 6\exp\!\left(-\frac{\lambda\pi}{6}r^2\right).
@@ -77,7 +77,7 @@
 由此，所有与边界 $\partial W_L$ 相交的胞腔集合 $\mathcal{F}_{\partial}(L)$ 满足期望上界（令 $d(x)\coloneqq \dist(x,\partial W_L)$）：
 \begin{align*}
   \E\bigl[|\mathcal{F}_{\partial}(L)|\bigr]
-  &= \lambda \int_{\R^2}\Prob_\Phi^0\bigl(R(C_0) \ge d(x)\bigr)\,\dd x \\
+  &\le \lambda \int_{\R^2}\Prob_\Phi^0\bigl(R(C_0) \ge d(x)\bigr)\,\dd x \\
   &\le 6\lambda \int_{\R^2} e^{-\frac{\lambda\pi}{6}d(x)^2}\,\dd x
    = O(L),
 \end{align*}

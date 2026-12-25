@@ -53,7 +53,7 @@
 >
 >   此外，记 Frobenius 算子 $(\varphi F)(T) \coloneqq F((1+T)^p - 1)$ 与左逆 $\psi$（满足 $(\varphi\circ\psi)(F)(T) = \frac{1}{p}\sum_{\zeta \in \mu_p} F((1+T)\zeta - 1)$），则将 $\mu$ 限制于单位群 ${\mathbb{Z}}_p^\times$ 所得测度 $\mu|_{{\mathbb{Z}}_p^\times}$ 的 Amice 变换为 $(1 - \varphi\circ\psi) A_\mu(T)$。
 
-**证明.** (1) 经伸缩不妨设 $f \in C({\mathbb{Z}}_p, {\mathcal{O}}_L)$，则 $a_n(f) = \Delta^n f(0) \in {\mathcal{O}}_L$。首先证明 $a_n(f) \to 0$：任给整数 $m \ge 1$，因 $f$ 一致连续且 ${\mathbb{Z}}_p$ 紧致，存在 $r \ge 1$ 使得 $x \equiv y \pmod{p^r}$ 蕴含 $f(x) \equiv f(y) \pmod{p}$。记平移算子 $(Ef)(x) \coloneqq f(x+1)$，则 $\Delta = E - 1$。在模 $p$ 的环同态下 $\Delta^{p^r} = (E - 1)^{p^r} \equiv E^{p^r} - 1 \pmod p$，故对一切 $x \in {\mathbb{Z}}_p$ 均有 $(\Delta^{p^r} f)(x) \equiv f(x + p^r) - f(x) \equiv 0 \pmod p$。这表明 $p^{-1}\Delta^{p^r} f$ 仍落入 $C({\mathbb{Z}}_p, {\mathcal{O}}_L)$。对 $m$ 作归纳即得：对一切 $n \ge m p^r$ 均有 $|a_n(f)|_p \le p^{-m}$，故 $\lim_{n\to\infty} |a_n(f)|_p = 0$。
+**证明.** (1) 经伸缩不妨设 $f \in C({\mathbb{Z}}_p, {\mathcal{O}}_L)$，则 $a_n(f) = \Delta^n f(0) \in {\mathcal{O}}_L$。首先对 $m \ge 1$ 归纳证明存在 $N_m$ 使对一切 $n \ge N_m$ 有 $|a_n(f)|_p \le p^{-m}$：因 $f$ 一致连续且 ${\mathbb{Z}}_p$ 紧致，存在 $r \ge 1$ 使得 $x \equiv y \pmod{p^r}$ 蕴含 $f(x) \equiv f(y) \pmod{p}$。记平移算子 $(Ef)(x) \coloneqq f(x+1)$，则 $\Delta = E - 1$。在模 $p$ 的环同态下 $\Delta^{p^r} = (E - 1)^{p^r} \equiv E^{p^r} - 1 \pmod p$，故对一切 $x \in {\mathbb{Z}}_p$ 均有 $(\Delta^{p^r} f)(x) \equiv f(x + p^r) - f(x) \equiv 0 \pmod p$，即 $g \coloneqq p^{-1}\Delta^{p^r} f \in C({\mathbb{Z}}_p, {\mathcal{O}}_L)$。当 $m = 1$ 时取 $N_1 = p^r$ 即得 $|a_n(f)|_p = |(\Delta^{n-p^r}(\Delta^{p^r}f))(0)|_p \le p^{-1}$；当 $m > 1$ 时对 $g$ 施用归纳假设并取 $N_m = p^r + N_{m-1}(g)$ 即证，故 $\lim_{n\to\infty} |a_n(f)|_p = 0$。
 
 由此级数 $g(x) \coloneqq \sum_{n=0}^\infty a_n(f)\binom{x}{n}$ 在 ${\mathbb{Z}}_p$ 上一致收敛，定义连续函数 $g \in C({\mathbb{Z}}_p, {\mathcal{O}}_L)$。对任意非负整数 $k \in {\mathbb{N}}$，由于 $\binom{k}{n} = 0$（$n > k$），恒等式 $E^k = (1 + \Delta)^k = \sum_{n=0}^k \binom{k}{n}\Delta^n$ 在 $x = 0$ 处求值即得 $g(k) = \sum_{n=0}^k \binom{k}{n}(\Delta^n f)(0) = f(k)$。由 ${\mathbb{N}}$ 在 ${\mathbb{Z}}_p$ 中稠密推出 $g \equiv f$。等距性两向不等式（$|f(x)|_p \le \sup_n |a_n(f)|_p$ 与 $|\Delta^n f(0)|_p \le \|f\|_\infty$）立即可得（参见习题 16.3），且等距性自动导出展开的唯一性。
 
@@ -73,7 +73,7 @@ $$
 
 ![矢量示意图](./figures/tikz-45161dc7b8.svg)
 
-现在将这台测度机器用于 Riemann $\zeta$-函数与 Dirichlet $L$-函数的负整数特殊值。回忆 Bernoulli 数 $B_k \in {\mathbb{Q}}$ 由生成函数 $\frac{z}{e^z - 1} = \sum_{k=0}^\infty B_k \frac{z^k}{k!}$ 定义（$B_0 = 1, B_1 = -\frac{1}{2}, B_2 = \frac{1}{6}, B_4 = -\frac{1}{30}, B_6 = \frac{1}{42}$），其与 $\zeta$-函数负整数值的关系为 $\zeta(1-k) = -\frac{B_k}{k}$（$k \ge 1$）。对导子为 $N$ 的 Dirichlet 特征标 $\chi$，广义 Bernoulli 数 $B_{k,\chi}$ 由 $\sum_{a=1}^N \frac{\chi(a)\,z e^{az}}{e^{Nz}-1} = \sum_{k=0}^\infty B_{k,\chi}\frac{z^k}{k!}$ 给出，满足 $L(1-k, \chi) = -\frac{B_{k,\chi}}{k}$。对奇素数 $p$，乘法群典范分解为
+现在将这台测度机器用于 Riemann $\zeta$-函数与 Dirichlet $L$-函数的负整数特殊值。回忆 Bernoulli 数 $B_k \in {\mathbb{Q}}$ 由生成函数 $\frac{z}{e^z - 1} = \sum_{k=0}^\infty B_k \frac{z^k}{k!}$ 定义（$B_0 = 1, B_1 = -\frac{1}{2}, B_2 = \frac{1}{6}, B_4 = -\frac{1}{30}, B_6 = \frac{1}{42}$），其与 $\zeta$-函数非正整数值的关系为 $\zeta(1-k) = -\frac{B_k}{k}$（$k \ge 2$；$\zeta(0) = -\frac{1}{2}$）。对导子为 $N$ 的 Dirichlet 特征标 $\chi$，广义 Bernoulli 数 $B_{k,\chi}$ 由 $\sum_{a=1}^N \frac{\chi(a)\,z e^{az}}{e^{Nz}-1} = \sum_{k=0}^\infty B_{k,\chi}\frac{z^k}{k!}$ 给出，满足 $L(1-k, \chi) = -\frac{B_{k,\chi}}{k}$。对奇素数 $p$，乘法群典范分解为
 
 $$
 {\mathbb{Z}}_p^\times \;\cong\; \mu_{p-1} \times (1 + p{\mathbb{Z}}_p), \qquad x = \omega(x)\,\langle x \rangle,
@@ -87,7 +87,7 @@ $$
 > 1. **（Mazur 测度）**形式幂级数 $F_c(T) \coloneqq \frac{c}{(1+T)^c - 1} - \frac{1}{T}$ 落入 ${\mathbb{Z}}_p[[T]]$，对应的测度 $\mu_c \in \mathcal{D}({\mathbb{Z}}_p, {\mathbb{Z}}_p)$ 在紧开球上的显式取值为
 >
 > $$
-> \mu_c(a + p^n{\mathbb{Z}}_p) = \frac{c\,\langle c^{-1}a \rangle_{p^n} - a}{p^n} - \frac{c - 1}{2} \in \frac{1}{2}{\mathbb{Z}} \subset {\mathbb{Z}}_p, \tag{16.3}
+> \mu_c(a + p^n{\mathbb{Z}}_p) = \frac{c\,\langle c^{-1}a \rangle_{p^n} - \langle a \rangle_{p^n}}{p^n} - \frac{c - 1}{2} \in \frac{1}{2}{\mathbb{Z}} \subset {\mathbb{Z}}_p, \tag{16.3}
 > $$
 >
 >   且对一切正整数 $k \ge 1$ 满足
@@ -130,12 +130,14 @@ $$
 令 $1 + T = e^z$，则算子 $\partial = (1+T)\frac{\mathrm{d}}{\mathrm{d} T}$ 恰化为 $\frac{\mathrm{d}}{\mathrm{d} z}$，且
 
 $$
-F_c(e^z - 1) = \frac{c}{e^{cz}-1} - \frac{1}{e^z - 1}
-  = \sum_{k=1}^\infty (c^k - 1)\frac{B_k}{k}\frac{z^{k-1}}{(k-1)!}
-  = \sum_{k=1}^\infty (1 - c^k)\zeta(1-k)\frac{z^{k-1}}{(k-1)!}.
+\begin{aligned}
+F_c(e^z - 1) &= \frac{c}{e^{cz}-1} - \frac{1}{e^z - 1}
+  = \sum_{k=1}^\infty (c^k - 1)\frac{B_k}{k}\frac{z^{k-1}}{(k-1)!} \\
+  &= -\frac{c - 1}{2} + \sum_{k=2}^\infty (1 - c^k)\zeta(1-k)\frac{z^{k-1}}{(k-1)!}.
+\end{aligned}
 $$
 
-由定理 16.2(3) 知 $\int_{{\mathbb{Z}}_p} x^{k-1}\,\mathrm{d}\mu_c(x) = (\partial^{k-1} F_c)(0) = (1 - c^k)\zeta(1-k)$。又部分分式恒等式给出
+由定理 16.2(3) 知 $\int_{{\mathbb{Z}}_p} x^{k-1}\,\mathrm{d}\mu_c(x) = (\partial^{k-1} F_c)(0) = (c^k - 1)\frac{B_k}{k}$（当 $k \ge 2$ 时即 $(1 - c^k)\zeta(1-k)$）。又部分分式恒等式给出
 
 $$
 (\varphi\circ\psi)\!\left(\frac{1}{T}\right)
@@ -143,7 +145,7 @@ $$
   = \frac{1}{(1+T)^p - 1} = \varphi\!\left(\frac{1}{T}\right),
 $$
 
-由 $\varphi$ 的单射性得 $\psi(1/T) = 1/T$，进而 $\psi(F_c) = F_c$。因此限制到 ${\mathbb{Z}}_p^\times$ 给出 $(1 - \varphi\circ\psi)(F_c) = F_c - \varphi(F_c)$；而对任意幂级数有 $\partial^{k-1}(\varphi F)(0) = p^{k-1}(\partial^{k-1} F)(0)$，于是立即导出 (16.4)。显式公式 (16.3) 可通过检验 $B_1(x) = x - \frac{1}{2}$ 的 Raabe 分布关系 $\sum_{j=0}^{p-1} B_1(\frac{a+jp^n}{p^{n+1}}) = B_1(\frac{a}{p^n})$ 及对 $1 + T = \zeta_{p^n}$ 求值验证（$\mu_c(a+p^n{\mathbb{Z}}_p) = c B_1(\frac{\langle c^{-1}a\rangle_{p^n}}{p^n}) - B_1(\frac{a}{p^n})$）。
+由 $\varphi$ 的单射性得 $\psi(1/T) = 1/T$，进而 $\psi(F_c) = F_c$。因此限制到 ${\mathbb{Z}}_p^\times$ 给出 $(1 - \varphi\circ\psi)(F_c) = F_c - \varphi(F_c)$；而对任意幂级数有 $\partial^{k-1}(\varphi F)(0) = p^{k-1}(\partial^{k-1} F)(0)$，于是立即导出 (16.4)。显式公式 (16.3) 可通过检验 $B_1(x) = x - \frac{1}{2}$ 的 Raabe 分布关系 $\sum_{j=0}^{p-1} B_1(\frac{a+jp^n}{p^{n+1}}) = B_1(\frac{a}{p^n})$ 及对 $1 + T = \zeta_{p^n}$ 求值验证（$\mu_c(a+p^n{\mathbb{Z}}_p) = c B_1(\frac{\langle c^{-1}a\rangle_{p^n}}{p^n}) - B_1(\frac{\langle a\rangle_{p^n}}{p^n})$）。
 
 (2) 选取 $c \in {\mathbb{Z}}$ 为模 $p$ 的原根（满足 $p \nmid c$ 且 $c$ 模 $p$ 阶为 $p-1$）。因 $(p-1)\nmid k$，有 $c^k \not\equiv 1 \pmod p$，故 $1 - c^k \in {\mathbb{Z}}_p^\times$。由 Euler 定理，对一切 $x \in {\mathbb{Z}}_p^\times$ 及 $k \equiv k' \pmod{(p-1)p^m}$，有 $x^{k-1} \equiv x^{k'-1} \pmod{p^{m+1}}$（且 $1 - c^k \equiv 1 - c^{k'} \pmod{p^{m+1}}$）。由于 $\mu_c$ 是 ${\mathbb{Z}}_p$-值有界测度，积分保持模 $p^{m+1}$ 同余：
 
@@ -255,7 +257,7 @@ $$
 >
 > 其全体特征值（计重数）称为 $W$ 的广义 Hodge–Tate 权；$W$ 可分解为 $\bigoplus_r {\mathbb{C}}_p(r)^{h_r}$（即 Hodge–Tate 表示）当且仅当 $\Theta_{\mathrm{Sen}}$ 半单且所有特征值均属 ${\mathbb{Z}}$。
 
-**证明要点.** 核心机制在于分圆塔 $K_\infty/K$ 的*深度分歧*（deeply ramified）性质，即有限层 $K_n = K(\mu_{p^n})$ 的差理想满足 $v_p(\mathfrak{d}_{K_{n+1}/K_n}) = 1 - O(p^{-n})$，导致规范化迹映射 $R_n \coloneqq [K_{n+1}:K_n]^{-1}\operatorname{Tr}_{K_{n+1}/K_n} : {\mathcal{O}}_{K_{n+1}} \to {\mathcal{O}}_{K_n}$ 的核满足 $\|x\|_p \le p^{c} \|(\gamma_n - 1)x\|_p$（对 $\Gamma_K$ 的拓扑生成元 $\gamma_n$ 有一致常数 $c$）。由此：
+**证明要点.** 核心机制在于分圆塔 $K_\infty/K$ 的*深度分歧*（deeply ramified）性质，即有限层 $K_n = K(\mu_{p^n})$ 的差理想满足 $v_p(\mathfrak{d}_{K_{n+1}/K_n}) = 1 - O(p^{-n})$，导致规范化迹映射 $R_n \coloneqq [K_{n+1}:K_n]^{-1}\operatorname{Tr}_{K_{n+1}/K_n} : K_{n+1} \to K_n$ 的核满足 $\|x\|_p \le p^{c} \|(\gamma_n - 1)x\|_p$（对 $\Gamma_K$ 的拓扑生成元 $\gamma_n$ 有一致常数 $c$）。由此：
 (1) 利用近似迹的收缩界先证 $H^0(H_K, {\mathbb{C}}_p) = \widehat{K_\infty}$ 且 $H^1(H_K, {\mathbb{C}}_p) = 0$（几乎平展下降，亦即 Ax–Sen–Tate 定理）；
 (2) 借通胀–限制正合列归约到循环群 $\Gamma_K \cong {\mathbb{Z}}_p \times \Delta$ 上对 $\widehat{K_\infty}(r)$ 的上同调计算；对 $\gamma \in \Gamma_K$ 非挠拓扑生成元，考察算子 $\gamma - \chi_{\mathrm{cyc}}(\gamma)^r$ 在 $R_n$ 核空间与基底 $K_n$ 上的作用：当 $r \neq 0$ 时 $\chi_{\mathrm{cyc}}(\gamma)^r \neq 1$ 使该算子在 $K_n$ 与补空间上皆可逆，故 $H^0 = H^1 = 0$；当 $r = 0$ 时在补空间上仍可逆，在 $K$ 上为零算子，故 $H^0 = K$ 且 $H^1 \cong K / (\gamma - 1)K = K$。Sen 理论则是该下降机制在非交换矩阵系数 $\mathrm{GL}_d({\mathbb{C}}_p)$ 上的推广。 $\blacksquare$
 
@@ -296,7 +298,7 @@ $$
 A_{\inf}/(\xi, [p^\flat]) = A_{\inf}/(p, [p^\flat]) = {\mathcal{O}}_{{\mathbb{C}}_p}^\flat/(p^\flat) \;\xrightarrow{\;\sim\;}\; {\mathcal{O}}_{{\mathbb{C}}_p}/p.
 $$
 
-又因 $A_{\inf}/(\xi)$ 关于 $[p^\flat] = p$ 进完备且无 $p$-挠（否则若 $p y = \xi z$，模 $p$ 得 $-[p^\flat]z \equiv 0 \pmod p$，从而 $p^\flat \mid z \bmod p$，归纳即推出 $p \mid z$），故 $\bar{\theta}$ 模 $p$ 为同构自动蕴含 $\bar{\theta}$ 本身为同构，即 $\ker(\theta) = (\xi)$。对于 $\tilde{\xi} = \sum_{j=0}^{p-1}[\varepsilon^{j/p}]$，因 $\theta(\tilde{\xi}) = \sum_{j=0}^{p-1}\zeta_p^j = 0$ 且 $\tilde{\xi} \equiv p \pmod{[\varepsilon^{1/p}-1]}$，同法可证 $\tilde{\xi}$ 与 $\xi$ 相差 $A_{\inf}^\times$ 中的单位元。 $\blacksquare$
+又因 $A_{\inf}/(\xi)$ 关于 $[p^\flat] = p$ 进完备且无 $p$-挠（否则若 $p y = \xi z$，模 $p$ 得 $-[p^\flat]z \equiv 0 \pmod p$，从而 $p^\flat \mid z \bmod p$，归纳即推出 $p \mid z$），故 $\bar{\theta}$ 模 $p$ 为同构自动蕴含 $\bar{\theta}$ 本身为同构，即 $\ker(\theta) = (\xi)$。对于 $\tilde{\xi} = \sum_{j=0}^{p-1}[\varepsilon^{j/p}]$，因 $\theta(\tilde{\xi}) = \sum_{j=0}^{p-1}\zeta_p^j = 0$ 且 $\tilde{\xi} \equiv p \pmod{[\varepsilon^{1/p}]-1}$，同法可证 $\tilde{\xi}$ 与 $\xi$ 相差 $A_{\inf}^\times$ 中的单位元。 $\blacksquare$
 
 > [!NOTE] 定义 16.8（Fontaine 四级周期环塔）
 > 基于 $A_{\inf}$ 与 $\theta_{{\mathbb{Q}}} : A_{\inf}[1/p] \twoheadrightarrow {\mathbb{C}}_p$，依次构造四类周期环：
@@ -365,7 +367,7 @@ $$
 #### 例 16.10（分圆特征标与 Tate 椭圆曲线的 $p$-进 Hodge 不变量）
 
 1. **分圆特征标 ${\mathbb{Q}}_p(1)$**：以 $e_1$ 为 ${\mathbb{Q}}_p(1)$ 的基元，则 $v_0 \coloneqq t^{-1} \otimes e_1 \in \mathbf{B}_{\mathrm{cris}} \otimes_{{\mathbb{Q}}_p} {\mathbb{Q}}_p(1)$ 满足 $g(v_0) = (\chi_{\mathrm{cyc}}(g)^{-1} t^{-1}) \otimes (\chi_{\mathrm{cyc}}(g) e_1) = v_0$，故 $D_{\mathrm{cris}}({\mathbb{Q}}_p(1)) = K_0 v_0$ 维数为 $1$，从而 ${\mathbb{Q}}_p(1)$ 为晶态表示（详见习题 16.4）。其 Frobenius 为 $\varphi(v_0) = p^{-1}v_0$（Newton 斜率 $-1$），滤过在 $r = -1$ 处跃变（Hodge 斜率 $-1$，Hodge–Tate 权为 $+1$），恰满足弱可容许条件。
-2. **Tate 椭圆曲线 $E_q$**：设 $q \in K^\times$ 且 $v_p(q) > 0$，则 $E_q(\overline{K}) \cong \overline{K}^\times / q^{\mathbb{Z}}$ 具有乘性坏约化。其 $p$-进 Tate 模 $V_p(E_q)$ 嵌入非分裂短正合列 $0 \to {\mathbb{Q}}_p(1) \to V_p(E_q) \to {\mathbb{Q}}_p \to 0$，Kummer 类由 $q^{1/p^n}$ 决定。在 $\mathbf{B}_{\mathrm{st}}$ 中选取 $u_q \coloneqq \log([q^\flat]/q) \in \mathbf{B}_{\mathrm{st}}$（其中 $N(u_q) = -v_p(q) \neq 0$），可得二维 $K_0$-模 $D_{\mathrm{st}}(V_p(E_q)) = K_0 e_1 \oplus K_0 e_2$，其上 $\varphi(e_1) = p^{-1}e_1$、$\varphi(e_2) = e_2$，而单值算子满足 $N(e_2) = e_1 \neq 0$、$N(e_1) = 0$。故 $V_p(E_q)$ 是半稳定表示，但因 $N \neq 0$ 绝非晶态表示。
+2. **Tate 椭圆曲线 $E_q$**：设 $q \in K^\times$ 且 $v_p(q) > 0$，则 $E_q(\overline{K}) \cong \overline{K}^\times / q^{\mathbb{Z}}$ 具有乘性坏约化。其 $p$-进 Tate 模 $V_p(E_q)$ 嵌入非分裂短正合列 $0 \to {\mathbb{Q}}_p(1) \to V_p(E_q) \to {\mathbb{Q}}_p \to 0$，Kummer 类由 $q^{1/p^n}$ 决定。在 $\mathbf{B}_{\mathrm{st}}$ 中选取 $u_q \coloneqq \log([q^\flat]/q) + \log_p(q) \in \mathbf{B}_{\mathrm{st}}$（取 $\log_p(p) = 0$ 的 Iwasawa 分支，满足 $\varphi(u_q) = p u_q$ 且 $N(u_q) = -v_p(q) \neq 0$），可得二维 $K_0$-模 $D_{\mathrm{st}}(V_p(E_q)) = K_0 e_1 \oplus K_0 e_2$，其上 $\varphi(e_1) = p^{-1}e_1$、$\varphi(e_2) = e_2$，而单值算子满足 $N(e_2) = e_1 \neq 0$、$N(e_1) = 0$。故 $V_p(E_q)$ 是半稳定表示，但因 $N \neq 0$ 绝非晶态表示。
 
 ## 16.3 类完美空间、钻石与 Shimura 簇
 
@@ -453,7 +455,7 @@ $$
 >   将点 $x$ 映至万有 Abel 簇在 $x$ 处由 Hodge–Tate 分解导出的旗流形滤过位置。该映射的纤维在经典点处对应 Igusa 簇，将 $p$-进自守形式与旗流形 $\mathcal{F}\ell_{G,\mu}$ 上的相干层上同调贯通。
 > 4. **（局部 Langlands 对应的几何化鸟瞰）**对约化群 $G/{\mathbb{Q}}_p$，记 $\mathrm{Bun}_G$ 为将 $S \in \mathbf{Perf}$ 映至相对 Fargues–Fontaine 曲线 $X_{\mathrm{FF}, S}$ 上 $G$-主丛群胚的小 v-叠（其点集为 Kottwitz 集合 $B(G)$，开轨 $[\mathrm{Spec}\,{\mathbb{F}}_p / G({\mathbb{Q}}_p)]$ 承载光滑 $G({\mathbb{Q}}_p)$-表示）。借助钻石六函子体系，在导出平展层范畴 $D_{\mathrm{lis}}(\mathrm{Bun}_G, \overline{{\mathbb{Q}}}_\ell)$（$\ell \neq p$）上由几何 Satake 等价与 Hecke 对应构造游走算子（excursion operators），为每个不可约光滑 $G({\mathbb{Q}}_p)$-表示 $\pi$ 典范赋予半单 $L$-参数 $\varphi_\pi : W_{{\mathbb{Q}}_p} \to {}^L G(\overline{{\mathbb{Q}}}_\ell)$，将第 3 章的经典局部 Langlands 对应纳入 $p$-进几何 Langlands 纲领。
 
-**证明要点.** 对于 (1) 的钻石化函子：任取仿射解析随伴空间 $Z = \mathrm{Spa}(A, A^+)$，对 $A$ 迭代添加有限平展 $G_i$-挠子直到所得直极限 $A_\infty$ 无非平凡有限平展覆盖，其一致完备化 $\widehat{A}_\infty$ 为类完美 Tate 环，且 $\mathrm{Spa}(\widehat{A}_\infty^\flat, \widehat{A}_\infty^{\flat+}) \to Z^\Diamond$ 构成 $G = \varprojlim G_i$-挠子（亦为拟紧拟分离的 pro-étale 满射），故 $Z^\Diamond$ 为空间钻石；由有限平展范畴沿逆极限的 $2$-直极限相容性与 Galois 下降即得 $Z^\Diamond_{\text{ét}} \simeq Z_{\text{ét}}$。对于 (3)，无限层 Siegel 模簇的类完美性由标准反典范塔上的 Hasse 不变量截断结合局部模的 Frobenius 满射性证明；Hodge–Tate 周期映射 $\pi_{\mathrm{HT}}$ 则由万有 $p$-可除群的 Hodge–Tate 精确列 $0 \to \mathrm{Lie}(A)^\vee(1) \to T_p(A)\otimes {\mathcal{O}}_{\mathcal{S}_{K^p}} \to \mathrm{Lie}(A^\vee) \to 0$ 直接定义。 $\blacksquare$
+**证明要点.** 对于 (1) 的钻石化函子：任取仿射解析随伴空间 $Z = \mathrm{Spa}(A, A^+)$，对 $A$ 迭代添加有限平展 $G_i$-挠子直到所得直极限 $A_\infty$ 无非平凡有限平展覆盖，其一致完备化 $\widehat{A}_\infty$ 为类完美 Tate 环，且 $\mathrm{Spa}(\widehat{A}_\infty^\flat, \widehat{A}_\infty^{\flat+}) \to Z^\Diamond$ 构成 $G = \varprojlim G_i$-挠子（亦为拟紧拟分离的 pro-étale 满射），故 $Z^\Diamond$ 为空间钻石；由有限平展范畴沿逆极限的 $2$-直极限相容性与 Galois 下降即得 $Z^\Diamond_{\text{ét}} \simeq Z_{\text{ét}}$。对于 (3)，无限层 Siegel 模簇的类完美性由标准反典范塔上的 Hasse 不变量截断结合局部模的 Frobenius 满射性证明；Hodge–Tate 周期映射 $\pi_{\mathrm{HT}}$ 则由万有 $p$-可除群的 Hodge–Tate 精确列 $0 \to \mathrm{Lie}(A)(1) \to T_p(A)\otimes_{{\mathbb{Z}}_p} {\mathcal{O}}_{\mathcal{S}_{K^p}} \to \mathrm{Lie}(A^\vee)^\vee \to 0$ 直接定义。 $\blacksquare$
 
 钻石化与无限层 Shimura 簇的核心几何关系可归纳为如下交换图：
 

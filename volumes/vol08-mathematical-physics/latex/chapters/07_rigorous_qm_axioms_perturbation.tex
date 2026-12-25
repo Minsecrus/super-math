@@ -303,7 +303,7 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
 \begin{equation}\label{eq:ch7-anharmonic}
   H(\lambda) = p^2 + x^2 + \lambda x^4 = -\frac{\dd^2}{\dd x^2} + x^2 + \lambda x^4
 \end{equation}
-为例：$x^4$ 并非相对 $p^2 + x^2$ 有界，且对任意 $\lambda < 0$，势能 $x^2 - |\lambda|x^4 \to -\infty$ 导致束缚态经势垒隧穿演变为复共振态，虚部为 $\operatorname{Im} E(-|\lambda|+i0^+) \sim -\frac{4}{\sqrt{\pi|\lambda|}} e^{-2/(3|\lambda|)}$。在复 $\lambda$-平面的黎曼面上存在趋向原点的平方根分支点列（Bender--Wu 奇点），迫使基态微扰级数 $E(\lambda) \sim \sum_{n=0}^\infty a_n\lambda^n$（$a_0=1,\,a_1=\frac{3}{4},\,a_2=-\frac{21}{16},\,a_3=\frac{333}{64}$）在 $\lambda=0$ 收敛半径为零，并经色散关系呈阶乘发散：
+为例：$x^4$ 并非相对 $p^2 + x^2$ 有界，且对任意 $\lambda < 0$，势能 $x^2 - |\lambda|x^4 \to -\infty$ 导致束缚态经势垒隧穿演变为复共振态，虚部为 $\operatorname{Im} E(-|\lambda|+i0^+) \sim \frac{4}{\sqrt{\pi|\lambda|}} e^{-2/(3|\lambda|)}$。在复 $\lambda$-平面的黎曼面上存在趋向原点的平方根分支点列（Bender--Wu 奇点），迫使基态微扰级数 $E(\lambda) \sim \sum_{n=0}^\infty a_n\lambda^n$（$a_0=1,\,a_1=\frac{3}{4},\,a_2=-\frac{21}{16},\,a_3=\frac{333}{64}$）在 $\lambda=0$ 收敛半径为零，并经色散关系呈阶乘发散：
 \begin{equation}\label{eq:ch7-bw-asymp}
   a_n \sim (-1)^{n+1}\sqrt{\frac{24}{\pi^3}}\,\left(\frac{3}{2}\right)^n \Gamma\!\left(n + \frac{1}{2}\right),
   \qquad n \to \infty.
@@ -325,12 +325,17 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
 \end{theorem}
 
 \begin{proof}[核心证明（Nevanlinna--Sokal 反演框架）]
-由 \eqref{eq:ch7-gevrey1} 易得 $|a_n| \le C A^n n!$，故 $B(t)$ 在 $|t|<A^{-1}$ 绝对收敛。对任意 $\rho \in (0, R)$，在变量 $\zeta \coloneqq \lambda^{-1}$ 下沿竖直线 $\operatorname{Re}\zeta = \rho^{-1}$（自下而上）定义逆 Laplace 积分：
+由 \eqref{eq:ch7-gevrey1} 易得 $|a_n| \le C A^n n!$，故 $B(t)$ 在 $|t|<A^{-1}$ 绝对收敛。对任意 $\rho \in (0, R)$ 与 $s \ge 0$，在变量 $\zeta \coloneqq \lambda^{-1}$ 下沿竖直线 $\operatorname{Re}\zeta = \rho^{-1}$（自下而上）定义逆 Laplace 积分：
 \[
   \widetilde{B}(s)
-  \coloneqq \frac{1}{2\pi i}\int_{\operatorname{Re}\zeta = \rho^{-1}} e^{s\zeta}\,f(\zeta^{-1})\,\frac{\dd\zeta}{\zeta}.
+  \coloneqq a_0 + a_1 s + \frac{1}{2\pi i}\int_{\operatorname{Re}\zeta = \rho^{-1}} e^{s\zeta}\bigl(f(\zeta^{-1}) - a_0 - a_1\zeta^{-1}\bigr)\,\frac{\dd\zeta}{\zeta}.
 \]
-将 $f(\zeta^{-1}) = a_0 + g(\zeta)$（$g(\zeta) = O(|\zeta|^{-1})$）拆解可见积分绝对收敛且由 Cauchy 定理与 $\rho$ 无关；在带域 $|\operatorname{Im} s| < A^{-1},\,\operatorname{Re} s > 0$ 中结合 \eqref{eq:ch7-gevrey1} 平移路径并优化截断阶数 $N \approx (A|s|)^{-1}$，可证 $\widetilde{B}(s)$ 全纯且满足指数界 $|\widetilde{B}(s)| \le C_2 e^{\rho^{-1}\operatorname{Re} s}$。在 $|s|<A^{-1}$ 处将 \eqref{eq:ch7-gevrey1} 逐项代入并用 $\frac{1}{2\pi i}\int e^{s\zeta}\zeta^{-n-1}\,\dd\zeta = s^n/n!$ 即知 $\widetilde{B}(s) = B(s)$，完成解析延拓。对任意 $\operatorname{Re}(\lambda^{-1}) > \rho^{-1}$，由 Fubini 定理交换积分顺序并在右半平面顺时针闭合回路（拾取 $\zeta = \lambda^{-1}$ 处极点留数，顺时针负号与分母 $(\lambda^{-1}-\zeta)$ 负号相消）：
+由 \eqref{eq:ch7-gevrey1}，被积函数为 $O(|\zeta|^{-3})$，积分绝对收敛，且由 Cauchy 定理与 $\rho$ 无关。对每个 $N \ge 0$，利用 $\frac{1}{2\pi i}\int e^{s\zeta}\zeta^{-n-1}\,\dd\zeta = s^n/n!$ 从 $f$ 中减去前 $N+2$ 项，再在积分号下求导 $N$ 次，得
+\[
+  \widetilde{B}^{(N)}(s)
+  = a_N + a_{N+1}s + \frac{1}{2\pi i}\int_{\operatorname{Re}\zeta = \rho^{-1}} e^{s\zeta}\zeta^{N-1}\Bigl(f(\zeta^{-1}) - \sum_{n=0}^{N+1} a_n\zeta^{-n}\Bigr)\dd\zeta,
+\]
+故 $|\widetilde{B}^{(N)}(s)| \le C_2 A^N (N+2)!\,(1+s)\,e^{s/\rho}$。于是 $\widetilde{B}$ 在每个 $s \ge 0$ 处的 Taylor 级数收敛半径不小于 $A^{-1}$，这些级数拼成带域 $S_A$ 上的全纯函数。取 $s = 0$ 并在右半平面闭合回路，得 $\widetilde{B}^{(N)}(0) = a_N$，故在 $|s| < A^{-1}$ 上 $\widetilde{B} = B$，完成解析延拓。对任意 $\operatorname{Re}(\lambda^{-1}) > \rho^{-1}$，由 Fubini 定理交换积分顺序并在右半平面顺时针闭合回路（拾取 $\zeta = \lambda^{-1}$ 处极点留数，顺时针负号与分母 $(\lambda^{-1}-\zeta)$ 负号相消）：
 \[
   \frac{1}{\lambda}\int_0^\infty e^{-s/\lambda}\widetilde{B}(s)\,\dd s
   = \frac{1}{2\pi i}\int_{\operatorname{Re}\zeta=\rho^{-1}} \frac{f(\zeta^{-1})}{\lambda\zeta(\lambda^{-1}-\zeta)}\,\dd\zeta
@@ -350,7 +355,7 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
 则：
 \begin{enumerate}
   \item \textbf{精确交织性}：$W_T(s) P(0) = P(s) W_T(s)$ 对一切 $s\in[0,1]$ 恒成立；
-  \item \textbf{定量绝热估计（Kato / Avron--Seiler--Yaffe）}：存在常数 $C_A = O(g_0^{-2})$ 使
+  \item \textbf{定量绝热估计（Kato / Avron--Seiler--Yaffe）}：存在常数 $C_A = O(g_0^{-3})$ 使
   \begin{equation}\label{eq:ch7-adiab-err}
     \sup_{s\in[0,1]}\|U_T(s) - W_T(s)\| \le \frac{C_A}{T}
     \implies \bigl\|(I - P(s)) U_T(s) P(0)\bigr\| \le \frac{C_A}{T}.
@@ -383,7 +388,7 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
 \end{proof}
 
 \begin{example}[Bloch 球面自旋-$1/2$ 与磁单极 Chern 数]\label{ex:ch7-eg3}
-对单位球面 $\mathbb{S}^2$ 上的哈密顿量 $H(\mathbf{n}) = \mathbf{n}\cdot\vec{\sigma}$（$\mathbf{n} = (\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$），基态投影为 $P_-(\mathbf{n}) = \frac{1}{2}(I - \mathbf{n}\cdot\vec{\sigma})$。取北半球光滑规范 $\ket{\psi_-} = (\sin\frac{\theta}{2}, -\cos\frac{\theta}{2}e^{i\phi})^\top$，算得 $A = -\cos^2\frac{\theta}{2}\,\dd\phi$ 与
+对单位球面 $\mathbb{S}^2$ 上的哈密顿量 $H(\mathbf{n}) = \mathbf{n}\cdot\vec{\sigma}$（$\mathbf{n} = (\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$），基态投影为 $P_-(\mathbf{n}) = \frac{1}{2}(I - \mathbf{n}\cdot\vec{\sigma})$。取在 $\theta \neq 0$ 处光滑的规范 $\ket{\psi_-} = (\sin\frac{\theta}{2}, -\cos\frac{\theta}{2}e^{i\phi})^\top$，算得 $A = -\cos^2\frac{\theta}{2}\,\dd\phi$ 与
 \[
   F = \dd A = \frac{1}{2}\sin\theta\,\dd\theta\wedge\dd\phi
   = \frac{1}{2}\,\mathbf{n}\cdot(\partial_\theta\mathbf{n}\times\partial_\phi\mathbf{n})\,\dd\theta\wedge\dd\phi,
@@ -405,7 +410,7 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
     \qquad
     e^{-it(A+B)} = \operatorname*{s-lim}_{n\to\infty}\bigl(e^{-\frac{it}{n}A} e^{-\frac{it}{n}B}\bigr)^n.
   \end{equation}
-  （当 $A, B \ge 0$ 且 $\mathcal{Q}(A)\cap\mathcal{Q}(B)$ 稠密时，Kato 推广表明上式对形式和 $A\dot{+}B$ 亦成立。）
+  当 $A, B \ge 0$ 且 $\mathcal{Q}(A)\cap\mathcal{Q}(B)$ 稠密时，Kato 的推广表明其中的热半群公式对形式和 $A\dot{+}B$ 亦成立。
   \item \textbf{Feynman--Kac 表示}：设 $H_0 = -\frac{1}{2}\Delta$ 作用在 $L^2(\R^d)$ 上，实值势 $V \in C_b(\R^d)$（或更一般下有界 Kato 类势），$H = H_0 + V$。记 $(B_s)_{s\ge 0}$ 为从 $x\in\R^d$ 出发的标准 $d$ 维布朗运动（对应 Wiener 期望 $\E_x$，卷七第~3 章）。则对任意 $\psi \in L^2(\R^d)$ 与 $t > 0$，几乎处处成立
   \begin{equation}\label{eq:ch7-feynman-kac}
     \bigl(e^{-tH}\psi\bigr)(x)
@@ -420,7 +425,7 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
 \end{theorem}
 
 \begin{proof}
-对 (1)，平移常数设 $A, B \ge 0$，记压缩算子 $S_\tau \coloneqq e^{-\tau A}e^{-\tau B}$、$T_\tau \coloneqq e^{-\tau(A+B)}$（$\tau \coloneqq t/n$）。套叠求和 $(S_\tau^n - T_\tau^n)\psi = \sum_{k=0}^{n-1} S_\tau^{n-1-k}(S_\tau - T_\tau)T_{k\tau}\psi$ 给出 $\|(S_\tau^n - T_\tau^n)\psi\| \le t \sup_{s\in[0,t]}\|\tau^{-1}(S_\tau - T_\tau)e^{-s(A+B)}\psi\|$。对 $\phi \in \mathcal{D} \coloneqq \dom(A)\cap\dom(B)$，有 $\tau^{-1}(S_\tau - T_\tau)\phi \to 0$（$\tau\to 0^+$）。在 $A+B$ 于 $\mathcal{D}$ 上闭自伴的情形（如 Kato--Rellich），$\mathcal{D}$ 关于图范数 $\|\phi\|_\Gamma \coloneqq (\|\phi\|^2 + \|(A+B)\phi\|^2)^{1/2}$ 完备，由一致有界性原理知 $\|\tau^{-1}(S_\tau - T_\tau)\phi\| \le C\|\phi\|_\Gamma$ 对 $\tau\in(0,1]$ 一致成立；结合 $s\mapsto e^{-s(A+B)}\psi$ 在 $[0,t]$ 上关于图范数一致连续及 $\mathcal{D}$ 稠密性，立证 \eqref{eq:ch7-trotter}（一般本质自伴与形式和情形借 Chernoff 乘积引理经强预解收敛即得，酉群式同理）。
+对 (1)，平移常数设 $A, B \ge 0$，记压缩算子 $S_\tau \coloneqq e^{-\tau A}e^{-\tau B}$、$T_\tau \coloneqq e^{-\tau(A+B)}$（$\tau \coloneqq t/n$）。套叠求和 $(S_\tau^n - T_\tau^n)\psi = \sum_{k=0}^{n-1} S_\tau^{n-1-k}(S_\tau - T_\tau)T_{k\tau}\psi$ 给出 $\|(S_\tau^n - T_\tau^n)\psi\| \le t \sup_{s\in[0,t]}\|\tau^{-1}(S_\tau - T_\tau)e^{-s(A+B)}\psi\|$。对 $\phi \in \mathcal{D} \coloneqq \dom(A)\cap\dom(B)$，有 $\tau^{-1}(S_\tau - T_\tau)\phi \to 0$（$\tau\to 0^+$）。在 $A+B$ 于 $\mathcal{D}$ 上闭自伴的情形（如 Kato--Rellich），$\mathcal{D}$ 关于图范数 $\|\phi\|_\Gamma \coloneqq (\|\phi\|^2 + \|(A+B)\phi\|^2)^{1/2}$ 完备，由一致有界性原理知 $\|\tau^{-1}(S_\tau - T_\tau)\phi\| \le C\|\phi\|_\Gamma$ 对 $\tau\in(0,1]$ 一致成立；结合 $s\mapsto e^{-s(A+B)}\psi$ 在 $[0,t]$ 上关于图范数一致连续及 $\mathcal{D}$ 稠密性，立证 \eqref{eq:ch7-trotter}。一般本质自伴情形与形式和的热半群公式，由 Chernoff 乘积引理经强预解收敛得出；$A+B$ 本质自伴时的酉群公式同理。
 
 对 (2)，先设 $V \in C_b(\R^d)$、$\psi \in C_c^\infty(\R^d)$。展开 $n$ 步 Trotter 乘积并代入自由热核 $p_{t/n}$ 与布朗运动有限维高斯分布定义，得
 \begin{align*}
@@ -518,7 +523,7 @@ for lam in (0.5, 1.0):
 
 \begin{pitfall}[严格量子力学中的三类典型概念误区]
 \begin{enumerate}
-  \item \textbf{混淆对称与自伴及忽略交换子定义域}：对称算子未必生成酉演化群（如半直线动量算子无自伴扩张）；且例~\ref{ex:ch7-eg1} 表明，稠密核心上满足 $[X,P]=i\hbar I$ 并不能自动蕴含全局 Weyl 关系。
+  \item \textbf{混淆对称与自伴及忽略交换子定义域}：对称算子未必生成酉演化群（如半直线动量算子无自伴扩张）；且例~\ref{ex:ch7-eg1} 表明，稠密不变子空间上满足 $[X,P]=i\hbar I$ 并不能自动蕴含全局 Weyl 关系。
   \item \textbf{将非微扰隧穿与发散级数混同于解析收敛微扰}：双井隧穿劈裂 $\Delta E \propto e^{-S(a)}$ 在微扰展开中所有阶导数皆零，任何有限阶展开都无法捕捉；非谐振子级数随阶数增大反而急剧发散，须经最优截断或 Borel 重求和恢复精确谱。
   \item \textbf{将实时间 Feynman 路径积分误作 $\sigma$-可加测度}：振荡权重 $e^{\frac{i}{\hbar}\int \frac{1}{2}\dot{x}^2\dd s}$ 总变差无穷（Cameron 定理），唯有 Wick 旋转至虚时间才由 Wiener 测度建立严格的 Feynman--Kac 积分 \eqref{eq:ch7-feynman-kac}。
 \end{enumerate}
@@ -553,7 +558,7 @@ for lam in (0.5, 1.0):
 
   \item \label{ex:ch7-4}\med 考虑固定核（$Z=2$）的氦原子哈密顿量 $H_{\mathrm{He}} = -\Delta_1 - \Delta_2 - \frac{2}{|x_1|} - \frac{2}{|x_2|} + \frac{1}{|x_1-x_2|}$ 作用在 $L^2(\R^6)$ 上。应用定理~\ref{thm:ch7-coulomb-sa} 与 HVZ 定理（定理~\ref{thm:ch7-hvz}）证明 $H_{\mathrm{He}}$ 在 $H^2(\R^6)$ 上自伴且 $\sigma_{\mathrm{ess}}(H_{\mathrm{He}}) = [-1, \infty)$；再取归一化变分函数 $\psi_\alpha(x_1, x_2) = \frac{\alpha^3}{\pi} e^{-\alpha(|x_1|+|x_2|)}$（$\alpha > 0$），精确计算并极小化 $\langle\psi_\alpha, H_{\mathrm{He}}\psi_\alpha\rangle$，由极小--极大原理证 $H_{\mathrm{He}}$ 在本质谱下方至少存在一个离散束缚态。
 
-  \item \label{ex:ch7-5}\hard \textbf{（二能级 Landau--Zener 避交跃迁公式）}考虑时变二能级方程 $i\dot{\psi}(t) = H(t)\psi(t)$，其中 $\alpha, \Delta > 0$ 且 $H(t) = \frac{1}{2}\begin{pmatrix} \alpha t & \Delta \\ \Delta & -\alpha t \end{pmatrix}$。设 $t\to-\infty$ 时系统处于初始绝热基态（$|c_2(-\infty)|=1,\,c_1(-\infty)=0$）。将方程组化为二阶 ODE，借复平面 Laplace 积分表示与最速下降/Hankel 围道变形，严格证明当 $t\to+\infty$ 时发生非绝热避交跃迁的概率精确等于 $P_{\mathrm{LZ}} = \exp(-\pi\Delta^2 / 2\alpha)$，并验证另一通道概率为 $1 - P_{\mathrm{LZ}}$。
+  \item \label{ex:ch7-5}\hard \textbf{（二能级 Landau--Zener 避交跃迁公式）}考虑时变二能级方程 $i\dot{\psi}(t) = H(t)\psi(t)$，其中 $\alpha, \Delta > 0$ 且 $H(t) = \frac{1}{2}\begin{pmatrix} \alpha t & \Delta \\ \Delta & -\alpha t \end{pmatrix}$。设 $t\to-\infty$ 时系统处于绝热激发态（$|c_2(-\infty)|=1,\,c_1(-\infty)=0$）。将方程组化为二阶 ODE，借复平面 Laplace 积分表示与最速下降/Hankel 围道变形，严格证明当 $t\to+\infty$ 时发生非绝热避交跃迁的概率精确等于 $P_{\mathrm{LZ}} = \exp(-\pi\Delta^2 / 2\alpha)$，并验证另一通道概率为 $1 - P_{\mathrm{LZ}}$。
 
   \item \label{ex:ch7-6}\codeex 编写自包含 Python（NumPy/SciPy）程序，研究二维环面 $\T^2 = [0, 2\pi)^2$ 上的 $2\times 2$ 磁体（Chern 绝缘体）哈密顿量 $H(k_x, k_y) = \sin k_x\,\sigma_x + \sin k_y\,\sigma_y + (m + \cos k_x + \cos k_y)\,\sigma_z$。在 $M\times M$ 网格上以规范不变的 Fukui--Hatsugai--Suzuki 格点 Berry 曲率积分计算基态能带 Chern 数，并与连续公式 $F = \frac{1}{2}\hat{d}\cdot(\partial_{k_x}\hat{d}\times\partial_{k_y}\hat{d})$ 数值积分交叉验证；对 $m \in \{-1, +1, +3\}$ 以断言验证 Chern 数为 $+1, -1, 0$，并在相变点 $m \in \{-2, 0, 2\}$ 检验能隙闭合。
 \end{exercises}

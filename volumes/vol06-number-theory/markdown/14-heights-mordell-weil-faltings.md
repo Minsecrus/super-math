@@ -133,7 +133,7 @@ $$
 \widehat{h}(P) \coloneqq \widehat{h}_{(O)}(P) = \frac{1}{2}\lim_{n\to\infty} \frac{h_x(2^n P)}{4^n}, \tag{14.4}
 $$
 
-相应双线性配对为 $\langle P, Q \rangle \coloneqq \frac{1}{2}\bigl(\widehat{h}(P+Q) - \widehat{h}(P) - \widehat{h}(Q)\bigr)$。若 $P_1, \dots, P_r$ 是 $E(K)/E(K)_{\mathrm{tors}}$ 的一组 ${\mathbb{Z}}$-基，则其 Gram 行列式 $R(E/K) \coloneqq \det\bigl(\langle P_i, P_j \rangle\bigr)_{1 \le i,j \le r} > 0$ 称为 $E/K$ 的**椭圆调节子**（elliptic regulator），不依赖基的选取（当 $r = 0$ 时约定 $R(E/K) = 1$）；它将在第 15 章 Birch–Swinnerton-Dyer（BSD）公式中与 $\#\mathrm{III}(E/K)$ 一同刻画 $L(E, s)$ 在 $s = 1$ 处的首项系数。
+相应的 BSD 高度配对（对应除子 $2(O)$）为 $\langle P, Q \rangle \coloneqq \widehat{h}(P+Q) - \widehat{h}(P) - \widehat{h}(Q)$（故 $\langle P, P \rangle = 2\widehat{h}(P) = \lim_{n\to\infty} 4^{-n} h_x(2^n P)$）。若 $P_1, \dots, P_r$ 是 $E(K)/E(K)_{\mathrm{tors}}$ 的一组 ${\mathbb{Z}}$-基，则其 Gram 行列式 $R(E/K) \coloneqq \det\bigl(\langle P_i, P_j \rangle\bigr)_{1 \le i,j \le r} > 0$ 称为 $E/K$ 的**椭圆调节子**（elliptic regulator），不依赖基的选取（当 $r = 0$ 时约定 $R(E/K) = 1$）；它将在第 15 章 Birch–Swinnerton-Dyer（BSD）公式中与 $\#\mathrm{III}(E/K)$ 一同刻画 $L(E, s)$ 在 $s = 1$ 处的首项系数。
 
 **挠子群的算术有界层级。**结合定理 14.6(4) 与第 3 章结果，椭圆曲线有理挠点构成三条由特例至一致性的理论台阶：
 
@@ -188,7 +188,7 @@ $$
 > 0 \longrightarrow E(K)/mE(K) \xrightarrow{\;\delta\;} \mathrm{Sel}^{(m)}(E/K) \longrightarrow \mathrm{III}(E/K)[m] \longrightarrow 0. \tag{14.6}
 > $$
 
-从几何视角看，$H^1(K, E)$ 典范同构于 $E$ 的主齐性空间（即带 $E$-单传递作用的亏格 $1$ 光滑射影曲线 $C/K$，亦称 $E$-扭子）同构类构成的 **Weil–Ch\^atelet 群** $\mathrm{WC}(E/K)$，其中零元对应拥有 $K$-有理点的平凡扭子。因此，$\mathrm{III}(E/K)$ 精确参数化了所有**在每个完备化 $K_v$ 上都有有理点，但在整体数域 $K$ 上无有理点**的主齐性空间同构类——它正是亏格 $1$ 曲线偏离 Hasse 局部–整体原理的精确障碍群。
+从几何视角看，$H^1(K, E)$ 典范同构于 $E$ 的主齐性空间（即带 $E$-单传递作用的亏格 $1$ 光滑射影曲线 $C/K$，亦称 $E$-扭子）同构类构成的 **Weil–Châtelet 群** $\mathrm{WC}(E/K)$，其中零元对应拥有 $K$-有理点的平凡扭子。因此，$\mathrm{III}(E/K)$ 精确参数化了所有**在每个完备化 $K_v$ 上都有有理点，但在整体数域 $K$ 上无有理点**的主齐性空间同构类——它正是亏格 $1$ 曲线偏离 Hasse 局部–整体原理的精确障碍群。
 
 > [!IMPORTANT] 定理 14.9（Selmer 群有限性与 Mordell–Weil 定理）
 > 设 $E$ 为数域 $K$ 上的椭圆曲线，$m \ge 2$ 为整数。则：
@@ -278,7 +278,7 @@ $$
 ![矢量示意图](./figures/tikz-3797eb2bad.svg)
 
 > [!IMPORTANT] 定理 14.15（Faltings 同源高度比较与 Tate 同态定理）
-> 设 $A, B$ 为数域 $K$ 上的 $g$ 维 Abel 簇，取使 $A$ 具半稳定 Néron 模型 $\mathcal{A}/{\mathcal{O}}_K$ 的有限扩张 $L/K$，定义 **Faltings 模高度** $h_F(A) \coloneqq \frac{1}{[L:{\mathbb{Q}}]}\widehat{\deg}(\omega_{\mathcal{A}/{\mathcal{O}}_L})$（其中 $\omega_{\mathcal{A}/{\mathcal{O}}_L} = e^* \Omega^g_{\mathcal{A}/{\mathcal{O}}_L}$ 配以自然 $L^2$ Hermite 度量）。则：
+> 设 $A, B$ 为数域 $K$ 上的 $g$ 维 Abel 簇，取使 $A_L$ 具半稳定 Néron 模型 $\mathcal{A}/{\mathcal{O}}_L$ 的有限扩张 $L/K$，定义 **Faltings 模高度** $h_F(A) \coloneqq \frac{1}{[L:{\mathbb{Q}}]}\widehat{\deg}(\omega_{\mathcal{A}/{\mathcal{O}}_L})$（其中 $\omega_{\mathcal{A}/{\mathcal{O}}_L} = e^* \Omega^g_{\mathcal{A}/{\mathcal{O}}_L}$ 配以自然 $L^2$ Hermite 度量）。则：
 >
 > 1. **（高度有限性）** 对任意 $B_0 > 0$，满足 $h_F(A) \le B_0$ 的 $g$ 维主极化 Abel 簇 $A/K$ 的同构类仅有限个；
 > 2. **（同源高度比较）** 对任意同源 $\phi : A \to A'$，存在显式 Arakelov 比较公式
@@ -345,7 +345,7 @@ Faltings 路线与 Vojta 路线皆具**无效性**（与第 9 章 Roth 定理同
 考虑亏格 $g = 2$ 的超椭圆曲线 $C : y^2 = x^6 + 1$。两个度数为 $2$ 的态射 $(x, y) \mapsto (x^2, y)$ 与 $(x, y) \mapsto (x^{-2}, y x^{-3})$ 将 $C$ 映至椭圆曲线 $E : v^2 = u^3 + 1$，诱导出 ${\mathbb{Q}}$-同源 $J(C) \sim E \times E$。由 $2$-下降知 $\operatorname{rank} E({\mathbb{Q}}) = 0$（第 3 章已算出 $\#E({\mathbb{Q}})_{\mathrm{tors}} = 6$），故 $\operatorname{rank} J(C)({\mathbb{Q}}) = 0 < g = 2$。取好约化素数 $p = 5 > 2g = 4$，统计 $\widetilde{C}({\mathbb{F}}_5)$：当 $x = 0$ 时 $y = \pm 1$（$2$ 点）；$x = \pm 1$ 时 $x^6+1 = 2$ 非平方（$0$ 点）；$x = \pm 2$ 时 $x^6 + 1 \equiv 5 \equiv 0$（$2$ 点）；加无穷远两点 $\infty^\pm$，共 $\#\widetilde{C}({\mathbb{F}}_5) = 6$。由 (14.10) 立得 $\#C({\mathbb{Q}}) \le 6 + 2 = 8$（进一步由 $E({\mathbb{Q}})$ 的 $u \in \{-1, 0, 2\}$ 仅 $u = 0$ 为有理平方，直接确定 $C({\mathbb{Q}}) = \{\infty^+, \infty^-, (0, 1), (0, -1)\}$）。当 $\operatorname{rank} J({\mathbb{Q}}) = 1 < g = 2$ 时，唯一（差常数倍）零化微分 $\omega = (c_0 + c_1 x)\,\mathrm{d} x/y$ 的 $p$-进积分同样能用 (14.10) 有效截断全部有理点。
 
 > [!WARNING] 高度机器、下降法与 Faltings 证明中的四类常见误区
-> 1. **混淆朴素高度 $h_x$ 与典范高度 $\widehat{h}$ 的 $2$ 倍规范化**：本卷遵循 $\widehat{h}(P) = \frac{1}{2}\lim_{n\to\infty} 4^{-n} h_x(2^n P)$（对应除子 $(O)$），故双线性配对为 $\langle P, Q \rangle = \frac{1}{2}(\widehat{h}(P+Q)-\widehat{h}(P)-\widehat{h}(Q))$；另有一部分文献不乘 $\frac{1}{2}$，比对椭圆调节子 $R(E/{\mathbb{Q}})$ 时必须先核对规范化因子 $2^r$。
+> 1. **混淆典范高度的 $(O)$ 与 $2(O)$ 两种规范化**：本章取 $\widehat{h}(P) = \widehat{h}_{(O)}(P) = \frac{1}{2}\lim_{n\to\infty} 4^{-n} h_x(2^n P)$，其对应的 BSD 高度配对不带因子 $\frac{1}{2}$，即 $\langle P, Q \rangle = \widehat{h}(P+Q) - \widehat{h}(P) - \widehat{h}(Q)$；而第 3、15 章及部分文献直接取二倍规范化 $\widehat{h}_{2(O)}(P) = \lim_{n\to\infty} 4^{-n} h_x(2^n P)$ 并配以 $\frac{1}{2}\bigl(\widehat{h}_{2(O)}(P+Q)-\widehat{h}_{2(O)}(P)-\widehat{h}_{2(O)}(Q)\bigr)$，两者给出完全相同的高度配对与椭圆调节子 $R(E/{\mathbb{Q}})$，切忌同时乘以两个 $\frac{1}{2}$ 导致调节子偏差 $2^r$ 倍。
 > 2. **误以为 $\#\mathrm{Sel}^{(2)}(E/{\mathbb{Q}})$ 直接给出精确秩**：$\#\mathrm{Sel}^{(2)}(E/{\mathbb{Q}}) = 2^{r + \dim_{{\mathbb{F}}_2} E({\mathbb{Q}})[2] + \dim_{{\mathbb{F}}_2}\mathrm{III}(E/{\mathbb{Q}})[2]}$ 仅给出秩的**上界**；只有当构造出足够多线性无关有理点填满商群、或排除非平凡 $\mathrm{III}[2]$（如借助 $4$-下降或 Cassels–Tate 偶数维约束）后，才能锁定精确秩。
 > 3. **将 Faltings/Vojta 定理当作可计算高度上界**：与第 9 章 Roth 定理一样，Mordell 猜想的两条经典证明均无法输出 $h(P) \le C_{\mathrm{eff}}(C)$ 的显式高度界；实际穷举认证高亏格曲线全部有理点须求助于 Chabauty–Coleman（$\operatorname{rank} < g$）或二次 Chabauty 等有效 $p$-进方法。
 > 4. **在 Nagell–Lutz 判别式中漏检整点是否为无限阶**：$x, y \in {\mathbb{Z}}$ 且 $y^2 \mid D$ 仅为挠点的**必要条件**，例如 $y^2 = x^3 - 2$ 上的 $(3, 5)$ 满足 $5^2 \nmid 108$ 虽被排除，但 $y^2 = x^3 + 17$ 上整点 $(-2, 3)$ 满足 $3^2 \mid 27\cdot 17^2$ 却是无限阶点（须验算至 $12$ 倍点或计算 $\widehat{h}(P) > 0$）。

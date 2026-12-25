@@ -4,7 +4,7 @@
 \chapter{大基数层级、基本嵌入与内模型导引}\label{ch:10}
 
 \begin{intuition}[以更高强度的无穷公理校准相容性阶梯]
-  由 G\"odel 第二不完备性定理，ZFC 无法自证其相容性。大基数（large cardinal）公理通过在集合论宇宙顶部假定日益庞大的反射或基本嵌入性质，构建出一座几乎线性有序的相容性强度标尺：强不可达 $\to$ Mahlo $\to$ 弱紧 $\to$ $0^\#$（已迫使 $V\neq L$）$\to$ 可测 $\to$ 强基数 / Woodin 基数 $\to$ 超紧基数，并在 Kunen 不一致性定理（不存在 $j:V_{\lambda+2}\to V_{\lambda+2}$）处触及 ZFC 的天花板。
+  由 G\"odel 第二不完备性定理，ZFC 无法自证其相容性。大基数（large cardinal）公理通过在集合论宇宙顶部假定日益庞大的反射或基本嵌入性质，构建出一座几乎线性有序的相容性强度标尺：强不可达 $\to$ Mahlo $\to$ 弱紧 $\to$ $0^\#$ $\to$ 可测 $\to$ 强基数 / Woodin 基数 $\to$ 超紧基数。自 $0^\#$ 起即有 $V\neq L$；这把标尺在 Kunen 不一致性定理（不存在 $j:V_{\lambda+2}\to V_{\lambda+2}$）处触及 ZFC 的天花板。
 \end{intuition}
 
 % ----------------------------------------------------------------------------
@@ -69,7 +69,7 @@
 其\term{临界点}（critical point）$\operatorname{crit}(j)$ 定义为被 $j$ 移动的最小序数：
 \begin{itemize}[leftmargin=1.6em]
   \item 对任意 $\alpha<\kappa$，若 $[f]\mathrel{E}[c_\alpha]$，则 $\{\xi:f(\xi)<\alpha\}=\bigcup_{\beta<\alpha}\{\xi:f(\xi)=\beta\}\in\mathcal{U}$；因 $\alpha<\kappa$ 且 $\mathcal{U}$ 是 $\kappa$-完备，必存在某个 $\beta<\alpha$ 使 $\{\xi:f(\xi)=\beta\}\in\mathcal{U}$，即 $[f]=[c_\beta]$，从而归纳得 $j(\alpha)=\alpha$；
-  \item 考察恒等函数 $[\mathrm{id}]_{\mathcal{U}}$：对每个 $\alpha<\kappa$，因 $\mathcal{U}$ 非主且 $\kappa$-完备，$\{\xi:\xi>\alpha\}\in\mathcal{U}$，故 $\alpha = j(\alpha) < \pi([\mathrm{id}]) < j(\kappa)$。于是 $\operatorname{crit}(j)=\kappa$ 且 $j(\kappa)>\kappa$（若 $\mathcal{U}$ 正规，则 $\pi([\mathrm{id}])=\kappa$，且 $\mathcal{U} = \{X\subseteq\kappa : \kappa\in j(X)\}$）。
+  \item 考察恒等函数 $[\mathrm{id}]_{\mathcal{U}}$：对每个 $\alpha<\kappa$，因 $\mathcal{U}$ 非主且 $\kappa$-完备，$\{\xi:\xi>\alpha\}\in\mathcal{U}$，故 $\alpha = j(\alpha) < \pi([\mathrm{id}]) < j(\kappa)$。于是 $\operatorname{crit}(j)=\kappa$ 且 $j(\kappa)>\kappa$。当 $\mathcal{U}$ 正规时，$\pi([\mathrm{id}])=\kappa$，且 $\mathcal{U} = \{X\subseteq\kappa : \kappa\in j(X)\}$。
 \end{itemize}
 反之，任意非平凡基本嵌入 $j:V\to M$（$M$ 传递）的临界点 $\kappa=\operatorname{crit}(j)$ 必为可测基数（取 $\mathcal{U}=\{X\subseteq\kappa : \kappa\in j(X)\}$ 即可直接验证）。
 
@@ -80,7 +80,7 @@
   若存在可测基数，则 $V \neq L$。
 \end{theorem}
 
-进一步，Silver 将可测基数下的 $L$ 结构完全刻画：若存在可测基数（甚至更弱的 Ramsey 基数），则存在一个包含所有不可数基数的闭无界真类 $I\subseteq\mathrm{Ord}$，其中的序数是 $(L,\in)$ 的\term{Silver 不可辨识元}（indiscernibles）——即任两递增 $n$-元组在 $L$ 中满足完全相同的一阶公式。这些不可辨识元生成的唯一 Ehrenfeucht--Mostowski 理论（编码为一个实数，即 $\omega$ 的一个子集）记为 \term{$0^\#$}（zero sharp）。$0^\#$ 的存在等价于存在非平凡基本嵌入 $j:L\to L$（Kunen 定理），它表明 $L$ 与 $V$ 之间隔着一条根本鸿沟（例如在 $0^\#$ 存在下，每个不可数基数在 $L$ 中都是强不可达的）。
+进一步，Silver 将可测基数下的 $L$ 结构完全刻画：若存在 Ramsey 基数（可测基数皆为 Ramsey 基数），则存在一个包含所有不可数基数的闭无界真类 $I\subseteq\mathrm{Ord}$，其中的序数是 $(L,\in)$ 的\term{Silver 不可辨识元}（indiscernibles）——即任两递增 $n$-元组在 $L$ 中满足完全相同的一阶公式。这些不可辨识元生成的唯一 Ehrenfeucht--Mostowski 理论可编码为 $\omega$ 的一个子集，记为 \term{$0^\#$}（zero sharp）。$0^\#$ 的存在等价于存在非平凡基本嵌入 $j:L\to L$（Kunen 定理），它表明 $L$ 与 $V$ 之间隔着一条根本鸿沟：此时每个不可数基数在 $L$ 中都是强不可达的。
 
 在另一端，大基数也直接控制着实数集的可测性：\textbf{Solovay 定理}证明，从 $\mathrm{ZFC}+\exists\text{强不可达基数 }\kappa$ 出发，使用 L\'evy 坍缩 $\mathrm{Col}(\omega,<\kappa)$ 得到泛型扩张 $V[G]$，在其中包含全部实数的最小内模型 $L(\R)^{V[G]}$（满足 $\mathrm{ZF}+\mathrm{DC}$）内：\emph{每一个实数子集都是 Lebesgue 可测、具有 Baire 性质且具有完美集性质}（同时第~11 章将说明 $\mathrm{ZFC}$ 内无法做到这一点，因为 AC 构造 Vitali 集）。
 
@@ -106,7 +106,7 @@
   在 ZFC 中，对任意序数 $\lambda$，不存在非平凡基本嵌入 $j:V_{\lambda+2}\to V_{\lambda+2}$。
 \end{theorem}
 
-（有趣的是，该证明本质使用了选择公理来构造 $\omega$-J\'onsson 函数；在 ZF 中能否存在非平凡基本嵌入 $j:V\to V$，其临界点称为 \emph{Reinhardt 基数}，迄今仍是集合论重大开放问题。）
+该证明本质使用了选择公理来构造 $\omega$-J\'onsson 函数。非平凡基本嵌入 $j:V\to V$ 的临界点称为 \emph{Reinhardt 基数}，它在 ZF 中能否存在，迄今仍是集合论的重大开放问题。
 
 在 Kunen 天花板之下，\term{内模型纲领}（inner model program）致力于为每个大基数造出类似 $L$ 的典范精细结构内模型：Kunen 研究了含单一可测基数的内模型 $L[\mu]$（在其中 $V=L[\mu]$ 仍推出 GCH 与 $\Delta^1_3$ 良序）；Dodd--Jensen 建立了核心模型 $K$；Martin--Steel 与 Mitchell--Steel 推进到含多个 Woodin 基数的 $L[E]$ 模型，但构建含超紧基数的典范内模型仍是当代前沿。
 

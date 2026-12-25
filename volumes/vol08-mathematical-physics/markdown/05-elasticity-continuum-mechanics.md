@@ -306,7 +306,7 @@ $$
 
   “拟凸 $\implies$ 秩一凸”：固定 $F$、$a, b$（$|b| = 1$）与 $\theta \in (0, 1)$，记 $F_1 \coloneqq F + (1-\theta)a\otimes b$、$F_2 \coloneqq F - \theta a\otimes b$，故 $F = \theta F_1 + (1-\theta)F_2$。在单位立方体 $D$ 上取沿 $b$ 方向周期 $\varepsilon$ 的一维锯齿函数 $s_\varepsilon(X\cdot b)$（导数在体积比 $\theta$ 与 $1-\theta$ 的层内分别取 $1-\theta$ 与 $-\theta$，$|s_\varepsilon| \le \varepsilon$），乘以边界截断 $\eta_\delta \in C_c^\infty(D; [0, 1])$（距 $\partial D$ 大于 $\delta$ 处恒为 $1$），令 $\psi_{\varepsilon,\delta} \coloneqq \eta_\delta s_\varepsilon(X\cdot b) a$。先令 $\varepsilon \to 0^+$ 再令 $\delta \to 0^+$，误差梯度 $s_\varepsilon a\otimes\nabla\eta_\delta = O(\varepsilon/\delta) \to 0$，由拟凸性与控制收敛得 $W(F) \le \theta W(F_1) + (1-\theta) W(F_2)$。
 
-  逆命题不成立：$\det F$ 多凸而非凸；Alibert–Dacorogna–Marcellini 型多项式给出拟凸而非多凸之例；当 $m \ge 3, n \ge 2$ 时，Šver\'ak 在三维子空间 $L \coloneqq \{\bigl(\begin{smallmatrix} r & 0 \\ 0 & s \\ t & t \end{smallmatrix}\bigr) : r, s, t \in {\mathbb{R}}\} \subset {\mathbb{R}}^{3\times 2}$ 上取三次型 $g_0(r, s, t) \coloneqq -r s t$（因 $L$ 中任意秩一矩阵至少有两个参数为零，故 $g_0$ 沿 $L$ 中秩一方向仿射），构造四次多项式 $W(F) = g_0(P_L F) + \varepsilon(|F|^2 + |F|^4) + k|F - P_L F|^2$，对适当 $\varepsilon \ll 1 \ll k$ 证明其全局秩一凸，但在周期映射 $\psi(x_1, x_2) = \frac{1}{2\pi}(\sin 2\pi x_1, \sin 2\pi x_2, \sin 2\pi(x_1 + x_2))$ 上 $\int_{[0,1]^2} g_0(\nabla\psi)\,\mathrm{d} x = -\frac{1}{4} < 0$，破坏拟凸性。
+  逆命题不成立：$\det F$ 多凸而非凸；Alibert–Dacorogna–Marcellini 型多项式给出拟凸而非多凸之例；当 $m \ge 3, n \ge 2$ 时，Šverák 在三维子空间 $L \coloneqq \{\bigl(\begin{smallmatrix} r & 0 \\ 0 & s \\ t & t \end{smallmatrix}\bigr) : r, s, t \in {\mathbb{R}}\} \subset {\mathbb{R}}^{3\times 2}$ 上取三次型 $g_0(r, s, t) \coloneqq -r s t$（因 $L$ 中任意秩一矩阵至少有两个参数为零，故 $g_0$ 沿 $L$ 中秩一方向仿射），构造四次多项式 $W(F) = g_0(P_L F) + \varepsilon(|F|^2 + |F|^4) + k|F - P_L F|^2$，对适当 $\varepsilon \ll 1 \ll k$ 证明其全局秩一凸，但在周期映射 $\psi(x_1, x_2) = \frac{1}{2\pi}(\sin 2\pi x_1, \sin 2\pi x_2, \sin 2\pi(x_1 + x_2))$ 上 $\int_{[0,1]^2} g_0(\nabla\psi)\,\mathrm{d} x = -\frac{1}{4} < 0$，破坏拟凸性。
 
   **(2)** 若 $W$ 凸且客观并在某 $F_0 \in \mathrm{GL}^+(3)$ 处有限，取 $Q_\pi \coloneqq \operatorname{diag}(-1, -1, 1) \in \mathrm{SO}(3)$。沿线段 $F_t \coloneqq (1-t)F_0 + t Q_\pi F_0 = \operatorname{diag}(1-2t, 1-2t, 1) F_0$（$t \in [0, \frac{1}{2})$），当 $t \to \frac{1}{2}^-$ 时 $\det F_t = (1-2t)^2 \det F_0 \to 0^+$，由 (5.8) 得 $W(F_t) \to +\infty$，与凸性和客观性给出的 $W(F_t) \le (1-t)W(F_0) + t W(Q_\pi F_0) = W(F_0) < +\infty$ 矛盾。 $\blacksquare$
 
@@ -331,7 +331,7 @@ $$
 
 **证明.** **(1)** 展开散度后，二阶导数项因对称性与反对称性缩并为零，余下即 $(\operatorname{cof} F)_{i\alpha}$；结合 Piola 恒等式（命题 5.2(3)）即得 $\det F$ 的散度表示。
 
-  **(2)** 回调卷三第 20 章的 div–curl 补偿紧性引理：每个 $2\times 2$ 余因子子式均可表为无旋场与无散场的内积，如 $\partial_2\varphi_{m,2}\partial_3\varphi_{m,3} - \partial_3\varphi_{m,2}\partial_2\varphi_{m,3} = u_m \cdot w_m$，其中 $u_m \coloneqq (0, \partial_2\varphi_{m,2}, \partial_3\varphi_{m,2})$ 满足 $\operatorname{curl}_X u_m = 0$（平面梯度）、$w_m \coloneqq (0, \partial_3\varphi_{m,3}, -\partial_2\varphi_{m,3})$ 满足 $\operatorname{div}_X w_m = 0$。当 $p > 2$ 时由 div–curl 引理即得 $u_m\cdot w_m \to u\cdot w$ 于 $\mathcal{D}'(\Omega)$（当 $p = 2$ 时，由 Rellich–Kondrachov 紧嵌入 $\varphi_m \to \varphi$ 强收敛于 $L^2$，结合 (1) 的散度分部积分同样得 $\operatorname{cof}\nabla\varphi_m \to \operatorname{cof}\nabla\varphi$ 于 $\mathcal{D}'(\Omega)$），由分布极限唯一性知 $H = \operatorname{cof}\nabla\varphi$。
+  **(2)** 回调卷三第 20 章的 div–curl 补偿紧性引理：每个 $2\times 2$ 余因子子式均可表为无旋场与无散场的内积，如 $\partial_2\varphi_{m,2}\partial_3\varphi_{m,3} - \partial_3\varphi_{m,2}\partial_2\varphi_{m,3} = u_m \cdot w_m$，其中 $u_m \coloneqq \nabla\varphi_{m,2}$ 满足 $\operatorname{curl}_X u_m = 0$、$w_m \coloneqq (0, \partial_3\varphi_{m,3}, -\partial_2\varphi_{m,3})$ 满足 $\operatorname{div}_X w_m = 0$。当 $p > 2$ 时由 div–curl 引理即得 $u_m\cdot w_m \to u\cdot w$ 于 $\mathcal{D}'(\Omega)$（当 $p = 2$ 时，由 Rellich–Kondrachov 紧嵌入 $\varphi_m \to \varphi$ 强收敛于 $L^2$，结合 (1) 的散度分部积分同样得 $\operatorname{cof}\nabla\varphi_m \to \operatorname{cof}\nabla\varphi$ 于 $\mathcal{D}'(\Omega)$），由分布极限唯一性知 $H = \operatorname{cof}\nabla\varphi$。
 
   对行列式，取无旋场 $U_m \coloneqq \nabla\varphi_{m,1}$ 与无散场 $W_m \coloneqq (\operatorname{cof}\nabla\varphi_m)_{1\cdot}$（由 Piola 恒等式分布无散）。因 $p \ge 2$ 且 $q \ge \frac{3}{2}$ 蕴含共轭指标 $q' \le 3 < 6 = p^*$，故 Sobolev 紧嵌入给出 $\varphi_{m,1} \to \varphi_1$ 强收敛于 $L^{q'}(\Omega)$。对任意 $\eta \in C_c^\infty(\Omega)$ 分部积分：
 
@@ -362,7 +362,7 @@ $$
   设两马氏体变体 $U_1, U_2 \in \operatorname{Sym}^+(3)$，客观双井势能 $W \ge 0$ 满足 $W(F) = 0 \iff F \in K \coloneqq \mathrm{SO}(3) U_1 \cup \mathrm{SO}(3) U_2$。
 
 1. **Hadamard 秩一相容条件**：两块常梯度 $A \in \mathrm{SO}(3) U_1$ 与 $B \in \mathrm{SO}(3) U_2$ 的晶体沿法向 $n \in \mathbb{S}^2$ 的平坦孪晶面连续拼接，当且仅当存在 $a \in {\mathbb{R}}^3\setminus\{0\}$ 使 $B - A = a \otimes n$（即 $Q U_2 - U_1 = a \otimes n$，$Q \in \mathrm{SO}(3)$）。
-2. **层片微结构与 Young 测度**：取宏观仿射边界 $F_\theta \coloneqq \theta A + (1-\theta) B \notin K$（$\theta \in (0, 1)$）。任意单相光滑形变皆有 $I(\varphi) > 0$，但锯齿层片序列 $\varphi_k(X) = F_\theta X + \frac{1}{k} s(k X\cdot n) a$（经边界截断）满足 $\varphi_k \rightharpoonup F_\theta X$ 且 $I(\varphi_k) \to 0$，故下确界 $0$ 在古典空间中不可达。振荡梯度分布由参数化概率测度——**Young 测度**（Young measure）$\nu_X = \theta\delta_A + (1-\theta)\delta_B$ 刻画：对一切连续函数 $\Psi$ 有 $\Psi(\nabla\varphi_k) \stackrel{*}{\rightharpoonup} \theta\Psi(A) + (1-\theta)\Psi(B)$，而宏观梯度正是其重心 $\bar{\nu}_X = F_\theta$。
+2. **层片微结构与 Young 测度**：取宏观仿射边界 $F_\theta \coloneqq \theta A + (1-\theta) B \notin K$（$\theta \in (0, 1)$）。任意容许的 $C^1$ 形变皆有 $I(\varphi) > 0$，但锯齿层片序列 $\varphi_k(X) = F_\theta X + \frac{1}{k} s(k X\cdot n) a$（经边界截断）满足 $\varphi_k \rightharpoonup F_\theta X$ 且 $I(\varphi_k) \to 0$，故下确界 $0$ 在 $C^1$ 形变中不可达。振荡梯度分布由参数化概率测度——**Young 测度**（Young measure）$\nu_X = \theta\delta_A + (1-\theta)\delta_B$ 刻画：对一切连续函数 $\Psi$ 有 $\Psi(\nabla\varphi_k) \stackrel{*}{\rightharpoonup} \theta\Psi(A) + (1-\theta)\Psi(B)$，而宏观梯度正是其重心 $\bar{\nu}_X = F_\theta$。
 
 三维非线性弹性在薄板 $\Omega_h \coloneqq S \times (-h/2, h/2)$（$S \subset {\mathbb{R}}^2$ 为有界光滑中面，$h \ll 1$）厚度趋零极限下的二维板壳降维，可借助定量几何刚性定理与 $\Gamma$-收敛（衔接卷三第 20 章）加以严格刻画。
 
@@ -376,7 +376,7 @@ $$
 >
 > - **膜理论（$\beta = 0$）**：$E^h$ $\Gamma$-收敛至 $\int_S Q_{\mathrm{qc}} W_0(\nabla' y)\,\mathrm{d} x'$，其中 $W_0(F') \coloneqq \min_{b\in{\mathbb{R}}^3} W(F' \mid b)$，$Q_{\mathrm{qc}}$ 为拟凸包（反映薄膜受压起皱）。
 > - **Kirchhoff 弯曲板（$\beta = 2$）**：$h^{-2} E^h$ $\Gamma$-收敛至 $W^{2,2}$ 等距浸入（$(\nabla' y)^\top \nabla' y = I_2$）上的纯弯曲能量 $\frac{1}{24}\int_S Q_2(\mathrm{II}_y)\,\mathrm{d} x'$（$\mathrm{II}_y$ 为第二基本形式）。
-> - **Föppl–von K\'arm\'an 板（$\beta = 4$）**：记面内位移 $u^h \sim h^2$、横向挠度 $v^h \sim h$，则 $h^{-4} E^h$ $\Gamma$-收敛至 **Föppl–von K\'arm\'an 泛函**：
+> - **Föppl–von Kármán 板（$\beta = 4$）**：记面内位移 $u^h \sim h^2$、横向挠度 $v^h \sim h$，则 $h^{-4} E^h$ $\Gamma$-收敛至 **Föppl–von Kármán 泛函**：
 >
 > $$
 > I_{\mathrm{FvK}}(u, v) = \frac{1}{2}\int_S Q_2\Bigl(e'(u) + \frac{1}{2}\nabla' v \otimes \nabla' v\Bigr)\,\mathrm{d} x'
@@ -384,7 +384,7 @@ $$
 > $$
 
 > **注 5.19（几何刚性与 Korn 不等式及降维机制的对应）**：
-  在 (5.9) 中取 $\varphi_\varepsilon(X) = X + \varepsilon u(X)$ 并令 $\varepsilon \to 0^+$，由 $\dist(I + \varepsilon\nabla u, \mathrm{SO}(n)) = \varepsilon |e(u)| + O(\varepsilon^2)$ 与 $R_\varepsilon = \exp(\varepsilon A) = I + \varepsilon A + O(\varepsilon^2)$（$A \in {\mathfrak{so}}(n)$），(5.9) 恰好线性化为 Korn 不等式 $\inf_{A \in {\mathfrak{so}}(n)} \|\nabla u - A\|_{L^2} \le C(\Omega)\|e(u)\|_{L^2}$。在薄板 $\Omega_h$ 降维中，于边长 $h$ 的局部分块上施用与尺度无关的刚性估计 (5.9)，可将 $\nabla\varphi^h$ 逼近为光滑旋转场 $R^h(x') \in \mathrm{SO}(3)$ 且满足 $\|\nabla' R^h\|_{L^2(S)} \le C h^{-1} (E^h)^{1/2}$：$\beta = 2$ 时 $R^h$ 有界于 $H^1(S)$ 导出非线性弯曲理论；$\beta = 4$ 时 $R^h$ 距常旋转偏差为 $O(h)$，其一阶反对称部对应 $\nabla' v$，二阶对称项 $-\frac{1}{2}\nabla' v\otimes\nabla' v$ 精确生成 Föppl–von K\'arm\'an 耦合膜应变。
+  在 (5.9) 中取 $\varphi_\varepsilon(X) = X + \varepsilon u(X)$ 并令 $\varepsilon \to 0^+$，由 $\dist(I + \varepsilon\nabla u, \mathrm{SO}(n)) = \varepsilon |e(u)| + O(\varepsilon^2)$ 与 $R_\varepsilon = \exp(\varepsilon A) = I + \varepsilon A + O(\varepsilon^2)$（$A \in {\mathfrak{so}}(n)$），(5.9) 恰好线性化为 Korn 不等式 $\inf_{A \in {\mathfrak{so}}(n)} \|\nabla u - A\|_{L^2} \le C(\Omega)\|e(u)\|_{L^2}$。在薄板 $\Omega_h$ 降维中，于边长 $h$ 的局部分块上施用与尺度无关的刚性估计 (5.9)，可将 $\nabla\varphi^h$ 逼近为光滑旋转场 $R^h(x') \in \mathrm{SO}(3)$ 且满足 $\|\nabla' R^h\|_{L^2(S)} \le C h^{-1} (E^h)^{1/2}$：$\beta = 2$ 时 $R^h$ 有界于 $H^1(S)$ 导出非线性弯曲理论；$\beta = 4$ 时 $R^h$ 距常旋转偏差为 $O(h)$，其一阶反对称部对应 $\nabla' v$，二阶对称项 $-\frac{1}{2}\nabla' v\otimes\nabla' v$ 精确生成 Föppl–von Kármán 耦合膜应变。
 
 ## 5.4 数值实验与计算弹性力学
 

@@ -403,7 +403,7 @@ $$
 
 ### 13.3.3 Heegaard Floer 同调与纽结 Floer 同调
 
-将第 8 章的拉格朗日 Floer 交截同调思想与本节的 Heegaard 图相结合，Ozsv\'ath 与 Szab\'o 构造了三维流形与纽结的强力不变量——**Heegaard Floer 同调**（Heegaard Floer homology），它在保持与 Seiberg–Witten 规范理论等价威力的同时，拥有纯粹的组合与辛几何入口。
+将第 8 章的拉格朗日 Floer 交截同调思想与本节的 Heegaard 图相结合，Ozsváth 与 Szabó 构造了三维流形与纽结的强力不变量——**Heegaard Floer 同调**（Heegaard Floer homology），它在保持与 Seiberg–Witten 规范理论等价威力的同时，拥有纯粹的组合与辛几何入口。
 
 > [!NOTE] 定义 13.21（带基点 Heegaard 图、对称积与链复形 $\widehat{CF}$）
 > 设 $(\Sigma_g, \alpha, \beta, z)$ 为闭定向三维流形 $Y$ 的**带基点 Heegaard 图**，其中 $z \in \Sigma_g \setminus (\bigcup_i \alpha_i \cup \bigcup_j \beta_j)$ 为基点（当 $b_1(Y)>0$ 时附加标准容许性条件以保证求和有限）。
@@ -428,7 +428,7 @@ $$
 
 类似地，若不强加 $n_z(\phi)=0$ 而在 $\mathbb{F}_2[U]$-模（$\deg U = -2$）上以 $U^{n_z(\phi)}$ 加权计数，便得链复形 $CF^-$（及其局部化 $CF^\infty$ 与商复形 $CF^+$），它们经短正合列 $0\to CF^-\xrightarrow{\cdot U} CF^-\to\widehat{CF}\to 0$ 与 $\widehat{CF}$ 紧密耦合。每个交点 $\mathbf{x}\in{\mathbb{T}}_\alpha\cap{\mathbb{T}}_\beta$ 自然诱导出 $Y$ 上的一个 $\mathrm{Spin}^c$ 结构 $\mathfrak{s}_z(\mathbf{x})\in\mathrm{Spin}^c(Y)$（由关联的无零点向量场同伦类给出，参见第 16 章），且相连圆盘保持 $\mathrm{Spin}^c$ 结构不变，故链复形按 $\mathrm{Spin}^c(Y)$ 直和分解。
 
-> [!IMPORTANT] 定理 13.22（Heegaard Floer 同调拓扑不变性（Ozsv\'ath–Szab\'o））
+> [!IMPORTANT] 定理 13.22（Heegaard Floer 同调拓扑不变性（Ozsváth–Szabó））
 > 式 (13.9) 满足 $\partial^2 = 0$，其同调群
 >
 > $$
@@ -458,7 +458,7 @@ $$
 > $$
 > \Delta_K(t) = \sum_{m,a\in{\mathbb{Z}}} (-1)^m \dim_{\mathbb{F}_2}\widehat{HFK}_m(S^3, K, a)\,t^a. \tag{13.10}
 > $$
-> 2. **精准探测 Seifert 亏格（Ozsv\'ath–Szab\'o）**：Alexander 多项式仅给出下界 $\deg\Delta_K \le g(K)$，而纽结 Floer 同调精确锁定纽结亏格：
+> 2. **精准探测 Seifert 亏格（Ozsváth–Szabó）**：Alexander 多项式仅给出下界 $\deg\Delta_K \le g(K)$，而纽结 Floer 同调精确锁定纽结亏格：
 >
 > $$
 > g(K) = \max\bigl\{a \in {\mathbb{Z}} \;\big|\; \widehat{HFK}(S^3, K, a) \neq 0\bigr\}. \tag{13.11}

@@ -37,7 +37,7 @@ $$
 V(t,x) = \inf_u \mathbb{E}_{t,x}\!\left[\int_t^{t+h} \ell(s,X_s,u_s)\,\mathrm{d} s + V(t+h, X_{t+h})\right].
 $$
 
-对光滑值函数沿 (14.1) 施行 It\^o 展开并令 $h\to 0^+$，即得 HJB 方程；反之，若已知 HJB 方程的经典解，可通过下述验证定理直接确立全局最优性。
+对光滑值函数沿 (14.1) 施行 Itô 展开并令 $h\to 0^+$，即得 HJB 方程；反之，若已知 HJB 方程的经典解，可通过下述验证定理直接确立全局最优性。
 
 > [!IMPORTANT] 定理 14.2（HJB 验证定理与 Pontryagin 极大值原理）
 > 记受控扩散生成元为 $\mathcal{L}^u \phi(t,x) \coloneqq b(t,x,u)^T \nabla_x \phi + \frac{1}{2}\operatorname{Tr}\!\bigl(\sigma\sigma^T \nabla^2_{xx}\phi\bigr)$。
@@ -60,7 +60,7 @@ $$
 >
 >   且对所有 $t\in[0,T]$ 有 $u^*(t)\in\operatorname*{arg\,max}_{u\in U} H\bigl(t,x^*(t),u,p(t)\bigr)$。
 
-**证明.** (1) 在真鞅容许控制类 $\mathcal{K}$ 下，对 $v(s,X_s)$ 施以 It\^o 公式并结合 (14.2) 推出 $v(t,x)\le J(t,x;u)$ 及反馈律 $u^*$ 逐点取等的完整验证过程见卷七第 3 章（定理 21.17），此处径直调用，并将证明重心留给本定理新增的确定性 Pontryagin 极大值原理。
+**证明.** (1) 在真鞅容许控制类 $\mathcal{K}$ 下，对 $v(s,X_s)$ 施以 Itô 公式并结合 (14.2) 推出 $v(t,x)\le J(t,x;u)$ 及反馈律 $u^*$ 逐点取等的完整验证过程见卷七第 3 章（定理 21.17），此处径直调用，并将证明重心留给本定理新增的确定性 Pontryagin 极大值原理。
 
 (2) 当 $\sigma\equiv 0$ 时，HJB 方程化为 $\partial_t V(t,x) + \inf_{u\in U}\{\ell(t,x,u) + b(t,x,u)^T \nabla_x V(t,x)\} = 0$。代入 $p = -\nabla_x V$，最小化 $\ell - p^T b$ 等价于最大化 $H(t,x,u,p) = p^T b - \ell$，且记 $F(t,x) \coloneqq \partial_t V(t,x) + \ell(t,x,u^*) + b(t,x,u^*)^T \nabla_x V(t,x)$。由 $F(t,x)\ge 0$ 且在 $x=x^*(t)$ 处取最小值 $0$，其关于 $x$ 的梯度在 $x^*(t)$ 处必为零：
 
@@ -941,7 +941,7 @@ Baird TD: lam_max=0.2393 |w0|=10.34 |w200|=431.3
 > [!NOTE] 多维视角与跨卷贯通：最优控制、在线学习与动态规划的统一
 > 本章串联起经典控制论、统计在线学习与现代强化学习，并与全书前后章节构成深刻呼应：
 >
-> 1. **分析与随机微分方程接口**：HJB 方程是卷三第 17 章粘性解理论与卷七第 3 章 It\^o 随机控制的直接驱动源；Bellman 算子的 $\gamma$-压缩性是卷三第 3 章 Banach 不动点定理的典范应用，并与本卷第 1 章不动点隐式微分构成紧密对偶。
+> 1. **分析与随机微分方程接口**：HJB 方程是卷三第 17 章粘性解理论与卷七第 3 章 Itô 随机控制的直接驱动源；Bellman 算子的 $\gamma$-压缩性是卷三第 3 章 Banach 不动点定理的典范应用，并与本卷第 1 章不动点隐式微分构成紧密对偶。
 > 2. **优化与对偶接口**：EXP3 算法的指数权重更新本质上是单纯形上带负熵正则的在线镜像下降（第 12 章），而 LQR 有限时域问题等价于带等式约束的严格凸二次规划（第 11 章），其协态变量 $p_t$ 正是动力学约束的 Lagrange 乘子。
 > 3. **高维概率与采样接口**：`UCB1` 的置信区间推导直接依赖卷七第 4 章的 Hoeffding 与亚高斯集中不等式；Thompson 采样在大规模非共轭后验下的高效实现，则有赖第 15 章的 MCMC 与 Langevin 变分推断算法。
 

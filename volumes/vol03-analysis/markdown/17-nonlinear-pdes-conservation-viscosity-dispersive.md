@@ -382,7 +382,7 @@ $$
 
   两端开 $n$ 次方即证 (1)（常数 $C(n) = (n\omega_n^{1/n})^{-1}$）。
 
-  **(2)–(3) 骨架**：将 ABP 估计与第 10 章 Calder\'on–Zygmund 立方体分解结合，可证明非负超解若在某子集上具有正测度下界则必在更大球上整体抬升（弱 Harnack 测度增长引理），从而给出 Krylov–Safonov Harnack 与 $C^{0,\alpha}$ 振荡衰减。在 (3) 中，不妨设 $F$ 凸；对任意单位方向 $e$ 的二阶差分 $w_e^h(x) \coloneqq \frac{u(x+he) - 2u(x) + u(x-he)}{h^2}$，由 $F$ 的凸性知 $F(D^2 u(x + he)) + F(D^2 u(x - he)) \ge 2 F\bigl(\frac{D^2 u(x+he) + D^2 u(x-he)}{2}\bigr)$，令 $h \to 0$ 可见纯方向二阶导数 $u_{ee}$ 满足线性化非散度算子 $L_u(u_{ee}) \le 0$（次解）。对充分多方向同步应用 Krylov–Safonov 弱 Harnack 不等式，即可迫使整个 Hessian 矩阵 $D^2 u$ 的振荡按几何级数衰减，进而获得 $D^2 u \in C^{0,\alpha}_{\mathrm{loc}}$。 $\blacksquare$
+  **(2)–(3) 骨架**：将 ABP 估计与第 10 章 Calderón–Zygmund 立方体分解结合，可证明非负超解若在某子集上具有正测度下界则必在更大球上整体抬升（弱 Harnack 测度增长引理），从而给出 Krylov–Safonov Harnack 与 $C^{0,\alpha}$ 振荡衰减。在 (3) 中，不妨设 $F$ 凸；对任意单位方向 $e$ 的二阶差分 $w_e^h(x) \coloneqq \frac{u(x+he) - 2u(x) + u(x-he)}{h^2}$，由 $F$ 的凸性知 $F(D^2 u(x + he)) + F(D^2 u(x - he)) \ge 2 F\bigl(\frac{D^2 u(x+he) + D^2 u(x-he)}{2}\bigr)$，令 $h \to 0$ 可见纯方向二阶导数 $u_{ee}$ 满足线性化非散度算子 $L_u(u_{ee}) \le 0$（次解）。对充分多方向同步应用 Krylov–Safonov 弱 Harnack 不等式，即可迫使整个 Hessian 矩阵 $D^2 u$ 的振荡按几何级数衰减，进而获得 $D^2 u \in C^{0,\alpha}_{\mathrm{loc}}$。 $\blacksquare$
 
 粘性比较原理与变分法还共同引出了另一类基本非线性几何问题——**障碍问题与自由边界问题**（obstacle and free boundary problems）。给定有界开域 $\Omega \subset \mathbb{R}^n$、光滑障碍函数 $\psi \in C^2(\overline{\Omega})$ 与边界数据 $g \in H^1(\Omega)$（满足 $g \ge \psi$ 于 $\partial\Omega$），考虑在闭凸约束集
 
@@ -599,7 +599,7 @@ $$
 
 虽然 Vlasov 方程严格时间可逆且保持一切 Casimir 泛函 $\iint \Phi(f)\,\mathrm{d} x\,\mathrm{d} v$，但相空间丝化混合（phase mixing）仍可驱动宏观电场 $E(t, x)$ 衰减，即无碰撞**Landau 阻尼**（Landau damping）。
 
-**三、Calder\'on 反问题与 Carleman 估计**。正问题由介质系数求 PDE 解；**反问题**则由边界观测反演内部系数。在有界光滑域 $\Omega \subset \mathbb{R}^n$（$n \ge 3$）上，设未知正电导率 $\gamma \in C^2(\overline{\Omega})$，对任意边界电势 $g \in H^{1/2}(\partial\Omega)$ 求解 $\nabla\cdot(\gamma\nabla u) = 0$（$u|_{\partial\Omega} = g$），测得边界电流通量定义了 **Dirichlet-to-Neumann（DtN）映射** $\Lambda_\gamma(g) \coloneqq \gamma\frac{\partial u}{\partial\nu}\big|_{\partial\Omega} \in H^{-1/2}(\partial\Omega)$。**Calder\'on 反问题**询问：$\Lambda_\gamma$ 是否唯一确定 $\Omega$ 内部的 $\gamma$？借助 Liouville 变换 $v \coloneqq \gamma^{1/2} u$ 将方程化为 Schrödinger 方程 $(-\Delta + q)v = 0$（$q \coloneqq \gamma^{-1/2}\Delta(\gamma^{1/2})$），利用 Green 恒等式导出 Alessandrini 恒等式：
+**三、Calderón 反问题与 Carleman 估计**。正问题由介质系数求 PDE 解；**反问题**则由边界观测反演内部系数。在有界光滑域 $\Omega \subset \mathbb{R}^n$（$n \ge 3$）上，设未知正电导率 $\gamma \in C^2(\overline{\Omega})$，对任意边界电势 $g \in H^{1/2}(\partial\Omega)$ 求解 $\nabla\cdot(\gamma\nabla u) = 0$（$u|_{\partial\Omega} = g$），测得边界电流通量定义了 **Dirichlet-to-Neumann（DtN）映射** $\Lambda_\gamma(g) \coloneqq \gamma\frac{\partial u}{\partial\nu}\big|_{\partial\Omega} \in H^{-1/2}(\partial\Omega)$。**Calderón 反问题**询问：$\Lambda_\gamma$ 是否唯一确定 $\Omega$ 内部的 $\gamma$？借助 Liouville 变换 $v \coloneqq \gamma^{1/2} u$ 将方程化为 Schrödinger 方程 $(-\Delta + q)v = 0$（$q \coloneqq \gamma^{-1/2}\Delta(\gamma^{1/2})$），利用 Green 恒等式导出 Alessandrini 恒等式：
 
 $$
 \begin{aligned}

@@ -279,10 +279,10 @@ $\mathbf{qCat}$、$\mathbf{CSS}$、Segal 范畴与笛卡尔纤维化宇宙均满
 
 正如第 11 章将集合论升维为 1-层与 Grothendieck Topos、第 16 章将层升维为满足余圈下降的叠（1-截断），在 $(\infty, 1)$-范畴层面，将层取值于空间 $\infty$-范畴 $\mathcal{S}$（$\infty$-群胚）便得到 Lurie 的**$\infty$-Topos** 理论，并最终闭合第 16 章所预告的“HoTT 与 $\infty$-Topos 语义桥梁”。
 
-> [!NOTE] 定义 18.21（$\infty$-预层、$\infty$-层（\v{C}ech 下降与超下降）与 $\infty$-Topos）
+> [!NOTE] 定义 18.21（$\infty$-预层、$\infty$-层（Čech 下降与超下降）与 $\infty$-Topos）
 > 设 $\mathcal{C}$ 为小 $\infty$-范畴，其**$\infty$-预层范畴**定义为 $\mathcal{P}(\mathcal{C}) \coloneqq \operatorname{Fun}(\mathcal{C}^{\mathrm{op}}, \mathcal{S})$。设在 $h\mathcal{C}$ 上赋予 Grothendieck 拓扑 $J$：
 >
-> 1. 称 $F \in \mathcal{P}(\mathcal{C})$ 为**$\infty$-层**（满足**\v{C}ech 下降**），若对任意覆盖筛 $S \hookrightarrow \mathbf{y}(U)$，限制映射 $F(U) \to \lim_{V \in S^{\mathrm{op}}} F(V)$ 是 $\mathcal{S}$ 中的等价。具体对覆盖族 $\{U_i \to U\}$ 及其在 $\mathcal{P}(\mathcal{C})$ 中的 \v{C}ech 神经 $U_\bullet$（当 $\mathcal{C}$ 具拉回时 $U_n = \coprod \mathbf{y}(U_{i_0} \times_U \cdots \times_U U_{i_n})$，从而 $F(U_n) \simeq \prod F(U_{i_0} \times_U \cdots \times_U U_{i_n})$），这化为同伦极限总化条件：
+> 1. 称 $F \in \mathcal{P}(\mathcal{C})$ 为**$\infty$-层**（满足**Čech 下降**），若对任意覆盖筛 $S \hookrightarrow \mathbf{y}(U)$，限制映射 $F(U) \to \lim_{V \in S^{\mathrm{op}}} F(V)$ 是 $\mathcal{S}$ 中的等价。具体对覆盖族 $\{U_i \to U\}$ 及其在 $\mathcal{P}(\mathcal{C})$ 中的 Čech 神经 $U_\bullet$（当 $\mathcal{C}$ 具拉回时 $U_n = \coprod \mathbf{y}(U_{i_0} \times_U \cdots \times_U U_{i_n})$，从而 $F(U_n) \simeq \prod F(U_{i_0} \times_U \cdots \times_U U_{i_n})$），这化为同伦极限总化条件：
 >
 > $$
 > F(U) \;\xrightarrow{\;\sim\;}\; \lim_{[n] \in \mathbf{\Delta}} F(U_n).
@@ -298,7 +298,7 @@ $\mathbf{qCat}$、$\mathbf{CSS}$、Segal 范畴与笛卡尔纤维化宇宙均满
 >
 > 1. **余极限泛性**：$\mathcal{X}$ 中一切小余极限在沿任意态射拉回下保持不变；
 > 2. **余积不交性**：$\mathcal{X}$ 中所有小余积皆不交（对 $i \neq j$ 有 $X_i \times_{\coprod X_k} X_j \simeq \emptyset$）；
-> 3. **群胚对象有效性**：$\mathcal{X}$ 中每个**群胚对象** $U_\bullet : N(\mathbf{\Delta})^{\mathrm{op}} \to \mathcal{X}$ 都是**有效的**——即 $U_\bullet$ 恰为其几何实现（余极限）$U_0 \to |U_\bullet| = \operatorname{colim}_{\mathbf{\Delta}^{\mathrm{op}}} U_\bullet$ 的 \v{C}ech 神经（将 1-Topos 中的有效等价关系升维至 $\infty$-群胚）。
+> 3. **群胚对象有效性**：$\mathcal{X}$ 中每个**群胚对象** $U_\bullet : N(\mathbf{\Delta})^{\mathrm{op}} \to \mathcal{X}$ 都是**有效的**——即 $U_\bullet$ 恰为其几何实现（余极限）$U_0 \to |U_\bullet| = \operatorname{colim}_{\mathbf{\Delta}^{\mathrm{op}}} U_\bullet$ 的 Čech 神经（将 1-Topos 中的有效等价关系升维至 $\infty$-群胚）。
 
 > [!IMPORTANT] 命题 18.23（$\infty$-Topos 中的单值对象分类子 $\mathcal{U}_\kappa$）
 > 在 1-Topos 中，子对象分类子 $\Omega$ 分类单态射（$(-1)$-截断态射）。在任意 $\infty$-Topos $\mathcal{X}$ 中，对每个足够大的正则基数 $\kappa$，存在**对象分类子**（object classifier）$\mathcal{U}_\kappa \in \mathcal{X}$ 连同万有族 $\tilde{\mathcal{U}}_\kappa \to \mathcal{U}_\kappa$，使得对任意对象 $X \in \mathcal{X}$，沿万有族拉回诱导出空间等价：

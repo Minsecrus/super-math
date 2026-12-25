@@ -1530,7 +1530,7 @@ $$
 \end{aligned}
 $$
 
-  合并两种情形，对一切 $x \neq a, b$ 皆有 $H(\mathbf{1}_{[a, b]})(x) = \frac{1}{\pi}\ln\left|\frac{x-a}{x-b}\right|$。当 $x \to a$ 或 $x \to b$ 时该函数呈对数发散至 $\pm\infty$，故不在 $L^\infty(\mathbb{R})$ 中；当 $|x| \to \infty$ 时有渐近 $H(\mathbf{1}_{[a, b]})(x) = \frac{b-a}{\pi x} + O(x^{-2})$，因 $|x|^{-1}$ 在无穷远不可积，故亦不在 $L^1(\mathbb{R})$ 中。然而 $\mathbf{1}_{[a, b]} \in L^\infty(\mathbb{R})$，且 Hilbert 变换 $H$ 是 Calder\'on–Zygmund 奇异积分算子，由命题 10.15（或由习题 10.3(a) 中 $\ln|x| \in \mathrm{BMO}(\mathbb{R})$ 的平移线性组合）即得 $H(\mathbf{1}_{[a, b]}) \in \mathrm{BMO}(\mathbb{R})$。
+  合并两种情形，对一切 $x \neq a, b$ 皆有 $H(\mathbf{1}_{[a, b]})(x) = \frac{1}{\pi}\ln\left|\frac{x-a}{x-b}\right|$。当 $x \to a$ 或 $x \to b$ 时该函数呈对数发散至 $\pm\infty$，故不在 $L^\infty(\mathbb{R})$ 中；当 $|x| \to \infty$ 时有渐近 $H(\mathbf{1}_{[a, b]})(x) = \frac{b-a}{\pi x} + O(x^{-2})$，因 $|x|^{-1}$ 在无穷远不可积，故亦不在 $L^1(\mathbb{R})$ 中。然而 $\mathbf{1}_{[a, b]} \in L^\infty(\mathbb{R})$，且 Hilbert 变换 $H$ 是 Calderón–Zygmund 奇异积分算子，由命题 10.15（或由习题 10.3(a) 中 $\ln|x| \in \mathrm{BMO}(\mathbb{R})$ 的平移线性组合）即得 $H(\mathbf{1}_{[a, b]}) \in \mathrm{BMO}(\mathbb{R})$。
 
 **10.3.** **(a) 证明 $\ln|x| \in \mathrm{BMO}(\mathbb{R}^n)$。**采用等价的球面定义：只需证明存在常数 $C_n$ 使对任意球 $B = B_r(x_0)$ 均存在常数 $c_B$ 满足 $\frac{1}{|B|}\int_B |\ln|x| - c_B|\,\mathrm{d} x \le C_n$（三角不等式随即保证均值偏离 $\le 2C_n$）。分两类讨论：
   
@@ -1557,7 +1557,7 @@ $$
 
   故 $g \notin \mathrm{BMO}(\mathbb{R})$。
 
-**10.4.** **(a)** 设 $u \in C_c^\infty(\mathbb{R}^n) \subset \mathcal{S}(\mathbb{R}^n)$。由例 10.8，二阶偏导数与 Laplacian 满足算子恒等式 $\partial_j \partial_k u = -R_j R_k(\Delta u)$。因为每个 Riesz 变换 $R_j$ 都是定理 10.6 所涵盖的 Calder\'on–Zygmund 奇异积分算子，对任意 $1 < p < \infty$ 均存在 $M_{n,p} > 0$ 使 $\|R_j f\|_{L^p} \le M_{n,p}\|f\|_{L^p}$。复合两次得 $\|\partial_j\partial_k u\|_{L^p} \le M_{n,p}^2 \|\Delta u\|_{L^p}$，对 $1 \le j, k \le n$ 求和即得所求估计（$C_{n,p} = n^2 M_{n,p}^2$）。
+**10.4.** **(a)** 设 $u \in C_c^\infty(\mathbb{R}^n) \subset \mathcal{S}(\mathbb{R}^n)$。由例 10.8，二阶偏导数与 Laplacian 满足算子恒等式 $\partial_j \partial_k u = -R_j R_k(\Delta u)$。因为每个 Riesz 变换 $R_j$ 都是定理 10.6 所涵盖的 Calderón–Zygmund 奇异积分算子，对任意 $1 < p < \infty$ 均存在 $M_{n,p} > 0$ 使 $\|R_j f\|_{L^p} \le M_{n,p}\|f\|_{L^p}$。复合两次得 $\|\partial_j\partial_k u\|_{L^p} \le M_{n,p}^2 \|\Delta u\|_{L^p}$，对 $1 \le j, k \le n$ 求和即得所求估计（$C_{n,p} = n^2 M_{n,p}^2$）。
 
   **(b)** 当 $p = 2$ 时，由 Plancherel 定理（定理 9.11）与微分–乘法对偶 $\widehat{\partial_j\partial_k u}(\xi) = -4\pi^2\xi_j\xi_k\widehat{u}(\xi)$、$\widehat{\Delta u}(\xi) = -4\pi^2|\xi|^2\widehat{u}(\xi)$：
   
@@ -2973,7 +2973,7 @@ r_h(Z) &\coloneqq (a * G_h)(Z) - a(Z) \\
 \end{aligned}
 $$
 
-  令 $z = \sqrt{h}\, w$，因 $G_h(\sqrt{h}\, w)\,\mathrm{d} z = 2^n e^{-2\pi|w|^2}\,\mathrm{d} w$ 与 $h$ 无关，且 $|z|^2 = h|w|^2$，对任意多重指标 $\gamma$ 逐项微分（将导数作用在 $D^2 a$ 上）立得 $h^{-1} r_h$ 在 $S^0_{0,0}$ 中关于 $h \in (0, 1]$ 一致有界。套用半经典 Calder\'on–Vaillancourt 定理（定理 18.5(1)），存在常数 $C > 0$ 使 $\|\operatorname{Op}_h^w(r_h)\|_{\mathcal{B}(L^2)} \le C h$。最后结合 (a) 与 (b) 得出
+  令 $z = \sqrt{h}\, w$，因 $G_h(\sqrt{h}\, w)\,\mathrm{d} z = 2^n e^{-2\pi|w|^2}\,\mathrm{d} w$ 与 $h$ 无关，且 $|z|^2 = h|w|^2$，对任意多重指标 $\gamma$ 逐项微分（将导数作用在 $D^2 a$ 上）立得 $h^{-1} r_h$ 在 $S^0_{0,0}$ 中关于 $h \in (0, 1]$ 一致有界。套用半经典 Calderón–Vaillancourt 定理（定理 18.5(1)），存在常数 $C > 0$ 使 $\|\operatorname{Op}_h^w(r_h)\|_{\mathcal{B}(L^2)} \le C h$。最后结合 (a) 与 (b) 得出
   
 $$
 \begin{aligned}
@@ -3138,7 +3138,7 @@ $$
 **19.5.** **(a) 凸性与 $1$-Lipschitz 连续性。**
   对每个固定不变测度 $\mu \in \mathcal{M}(X, T)$，泛函 $L_\mu(\phi) \coloneqq h_\mu(T) + \int_X \phi\,\mathrm{d}\mu$ 关于 $\phi$ 仿射。由变分原理 $P(T, \phi) = \sup_{\mu \in \mathcal{M}(X, T)} L_\mu(\phi)$ 为一族仿射函数的逐点上确界，故 $P(T, \cdot)$ 必为凸泛函。又对任意 $\phi, \psi \in C(X, \mathbb{R})$ 与 $\mu \in \mathcal{M}(X, T)$，有 $\int \phi\,\mathrm{d}\mu \le \int \psi\,\mathrm{d}\mu + \|\phi - \psi\|_\infty$，两端加 $h_\mu(T)$ 并取上确界得 $P(T, \phi) \le P(T, \psi) + \|\phi - \psi\|_\infty$，对称交换 $\phi, \psi$ 即证 $|P(T, \phi) - P(T, \psi)| \le \|\phi - \psi\|_\infty$。
 
-  **(b) 唯一平衡态处的 G\^ateaux 可微性。**
+  **(b) 唯一平衡态处的 Gâteaux 可微性。**
   记 $g(t) \coloneqq P(T, \phi + t\psi)$，它是 $\mathbb{R}$ 上有限凸函数，故在 $t = 0$ 处左右导数 $g'_-(0) \le g'_+(0)$ 皆存在。一方面，对所有 $t \in \mathbb{R}$ 有 $g(t) \ge h_{\mu_\phi}(T) + \int (\phi + t\psi)\,\mathrm{d}\mu_\phi = g(0) + t\int \psi\,\mathrm{d}\mu_\phi$，故
   
 $$
@@ -3427,7 +3427,7 @@ $$
 
   其中 $\gamma_n \sim c_n \alpha^{-2}$ 且随能级序号 $n$ 按 $n^2$ 展宽（越低能级越难隧穿出高势垒腔体，寿命 $\propto \gamma_n^{-1} \propto \alpha^2$ 越长）。
 
-**21.6.** 下方自包含 Python 脚本同时绘制/定位方势垒实能透射峰并对比带噪声径向 Calder\'on 反演的无正则化 vs 微弱 Tikhonov 正则化稳定性。
+**21.6.** 下方自包含 Python 脚本同时绘制/定位方势垒实能透射峰并对比带噪声径向 Calderón 反演的无正则化 vs 微弱 Tikhonov 正则化稳定性。
 
 ```python
 import numpy as np
@@ -3473,7 +3473,7 @@ if __name__ == "__main__":
     demo_noisy_calderon()
 ```
 
-  实测前三个透射峰（$|T|^2 = 1$）位于 $k = 2.5444, 3.7253, 5.1180$，与共振极点实部（$2.3300, 3.3797, 4.7875$）一一对应并因非共振背景相干而微幅右移；在径向 Calder\'on 反演中，相对噪声从 $10^{-3}$ 增至 $10^{-2}$ 时无正则化 $\hat\sigma_0$ 标准差从 $0.0403$ 放大十倍至 $0.4183$（$\hat R$ 从 $0.0018$ 升至 $0.0182$），说明若需明显抑制方差，须选用与噪声尺度匹配的更强 Tikhonov 权重。
+  实测前三个透射峰（$|T|^2 = 1$）位于 $k = 2.5444, 3.7253, 5.1180$，与共振极点实部（$2.3300, 3.3797, 4.7875$）一一对应并因非共振背景相干而微幅右移；在径向 Calderón 反演中，相对噪声从 $10^{-3}$ 增至 $10^{-2}$ 时无正则化 $\hat\sigma_0$ 标准差从 $0.0403$ 放大十倍至 $0.4183$（$\hat R$ 从 $0.0018$ 升至 $0.0182$），说明若需明显抑制方差，须选用与噪声尺度匹配的更强 Tikhonov 权重。
 
 ## 第 22 章
 

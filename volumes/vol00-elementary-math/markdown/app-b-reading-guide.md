@@ -8,7 +8,7 @@
 - **初等数论**：William Stein, *Elementary Number Theory: Primes, Congruences, and Secrets*。
 - **具体线性代数**：Robert A. Beezer, *A First Course in Linear Algebra*；Sheldon Axler, *Linear Algebra Done Right* (4th ed.)。
 - **微积分、级数与初等 ODE**：Gilbert Strang, *Calculus* (MIT OCW / OpenStax)。
-- **概率与统计直觉**：Diez, \c{C}etinkaya-Rundel & Barr, *OpenIntro Statistics* (4th ed.)。
+- **概率与统计直觉**：Diez, Çetinkaya-Rundel & Barr, *OpenIntro Statistics* (4th ed.)。
 
 ### 逐章主系列衔接矩阵
 

@@ -338,7 +338,7 @@ Kirwan 凸性定理保证 $\Delta(T)$ 总是紧致凸多胞体；第~17 章中�
       \le 1
       \le \frac{w_G(K)\,w_G(K^\circ)}{w_G(B_2^d)^2}.
     \end{equation}
-    \item \textbf{（Brascamp--Lieb 泛函--熵对偶与张量容量）} 设 $B_j : \R^n \to \R^{n_j}$ 为满线性映射，$c_j > 0$（$1\le j\le m$）满足 $\sum_{j=1}^m c_j n_j = n$。最佳常数 $\operatorname{BL}(\mathbf{B}, \mathbf{c})$ 定义为使 $\int_{\R^n}\prod_{j=1}^m f_j(B_j x)^{c_j}\,\dd x \le C\prod_{j=1}^m \|f_j\|_{L^1}^{c_j}$ 对一切非负可积 $f_j$ 成立的最小 $C$。则 $\operatorname{BL}(\mathbf{B}, \mathbf{c}) < \infty$ 当且仅当对一切子空间 $V\le\R^n$ 有 $\dim V \le \sum_j c_j\dim(B_j V)$；最优常数在中心高斯函数族上达到，且等于如下广义 Kempf--Ness 容量的倒数开方：
+    \item \textbf{（Brascamp--Lieb 泛函--熵对偶与张量容量）} 设 $B_j : \R^n \to \R^{n_j}$ 为满线性映射，$c_j > 0$（$1\le j\le m$）满足 $\sum_{j=1}^m c_j n_j = n$。最佳常数 $\operatorname{BL}(\mathbf{B}, \mathbf{c})$ 定义为使 $\int_{\R^n}\prod_{j=1}^m f_j(B_j x)^{c_j}\,\dd x \le C\prod_{j=1}^m \|f_j\|_{L^1}^{c_j}$ 对一切非负可积 $f_j$ 成立的最小 $C$。则 $\operatorname{BL}(\mathbf{B}, \mathbf{c}) < \infty$ 当且仅当对一切子空间 $V\le\R^n$ 有 $\dim V \le \sum_j c_j\dim(B_j V)$；最优常数由中心高斯函数族上的上确界决定，且等于如下广义 Kempf--Ness 容量的倒数开方：
     \begin{equation}\label{eq:ch18-etg-bl-cap}
       \operatorname{BL}(\mathbf{B}, \mathbf{c})^{-2}
       = \inf_{A_j \succ 0} \frac{\det\bigl(\sum_{j=1}^m c_j B_j^\top A_j B_j\bigr)}{\prod_{j=1}^m (\det A_j)^{c_j}}.
@@ -348,7 +348,7 @@ Kirwan 凸性定理保证 $\Delta(T)$ 总是紧致凸多胞体；第~17 章中�
 \end{theorem}
 
 \begin{proof}
-  (1) 为凸几何经典定理（可通过严格光滑支撑函数的椭圆型特征值扰动归纳导出）。由 (1) 立即推出 (2)：记第 $j$ 混合体积 $W_j(K) \coloneqq V(\underbrace{K,\dots,K}_{d-j}, \underbrace{B_2^d,\dots,B_2^d}_j)$，则 $W_0(K) = \Vol_d(K)$、$W_d(K) = \Vol_d(B_2^d)$，且平均宽度满足 $W_{d-1}(K)/\Vol_d(B_2^d) = w_G(K)/w_G(B_2^d)$。由 (1) 知数列 $j \mapsto W_j(K)$ 对数凹，即 $W_j(K)^2 \ge W_{j-1}(K)W_{j+1}(K)$，从而比值 $W_{j-1}(K)/W_j(K)$ 单调非增，推出
+  (1) 为凸几何经典定理（可通过严格光滑支撑函数的椭圆型特征值扰动归纳导出）。由 (1) 立即推出 (2)：记第 $j$ 混合体积 $W_j(K) \coloneqq V(\underbrace{K,\dots,K}_{d-j}, \underbrace{B_2^d,\dots,B_2^d}_j)$，则 $W_0(K) = \Vol_d(K)$、$W_d(K) = \Vol_d(B_2^d)$，且平均宽度满足 $W_{d-1}(K)/\Vol_d(B_2^d) = w_G(K)/w_G(B_2^d)$。由 (1) 知数列 $j \mapsto W_j(K)$ 对数凹，即 $W_j(K)^2 \ge W_{j-1}(K)W_{j+1}(K)$，从而比值 $W_{j-1}(K)/W_j(K)$ 单调非减，推出
   \[
     \frac{W_0(K)}{W_d(K)}
     = \prod_{j=1}^d \frac{W_{j-1}(K)}{W_j(K)}
@@ -392,7 +392,7 @@ Kirwan 凸性定理保证 $\Delta(T)$ 总是紧致凸多胞体；第~17 章中�
 \begin{proposition}[欧氏价格对渐近秩、矩阵乘法与交叉分解的定量界]\label{prop:ch18-etg-spectral-bounds}\idxtarget{idx:ch18-etg-crossing-bound}
   设 $H(T; x)$ 为域 $k$ 上实 Hilbert 空间 $K$ 中的等距不变欧氏谱价格系统（定理~\ref{thm:ch18-etg-mean-width-pricing}(2)）。
   \begin{enumerate}[leftmargin=1.8em, label=(\arabic*)]
-    \item \textbf{（渐近秩与次秩的几何夹逼）} 对任意非零 $k$ 阶张量 $T$ 及其在 $K$ 中正直径放置 $x = (x_1,\dots,x_r)$，渐近次秩与渐近秩满足
+    \item \textbf{（渐近秩与次秩的几何夹逼）} 对任意非零 $r$ 阶张量 $T$ 及其在 $K$ 中正直径放置 $x = (x_1,\dots,x_r)$，渐近次秩与渐近秩满足
     \begin{equation}\label{eq:ch18-etg-rank-subrank}
       \log_2 \underset{\sim}{\mathrm{Q}}(T)
       \;\le\; \frac{H(T; x)}{W(\operatorname{conv}(x))}

@@ -55,7 +55,7 @@
 \[
   \int_{\beta x_k}^{x_k} \frac{g(t) - t}{t^2}\,\dd t
   \le \int_{\beta x_k}^{x_k} \left(\frac{\beta x_k}{t^2} - \frac{1}{t}\right)\dd t
-  = \beta - 1 - \ln\beta = -\phi(\beta) < 0
+  = 1 - \beta + \ln\beta = -\phi(\beta) < 0
 \]
 （因 $u \in (0,1)$ 时 $\phi'(u) = 1 - 1/u < 0$，故 $\phi(\beta) > \phi(1) = 0$），同样与左端趋于 $0$ 矛盾。合并上下极限得 $\lim_{x\to\infty} g(x)/x = 1$。
 
@@ -118,7 +118,7 @@
   \qquad
   \vartheta(x; 4, 3) = \frac{\vartheta_{\chi_0}(x) - \vartheta_{\chi_{-4}}(x)}{2}.
 \]
-由 Newman 定理知 $\vartheta_{\chi_0}(x)\sim x$ 且 $\vartheta_{\chi_{-4}}(x) = o(x)$，故 $\pi(x;4,1) \sim \pi(x;4,3) \sim \frac{x}{2\ln x}$。对 $q=3$（特征群 $\{\chi_0, \chi_{-3}\}$，$\varphi(3)=2$）完全同理，得 $\pi(x;3,1)\sim\pi(x;3,2)\sim\frac{x}{2\ln x}$。
+由定理~\ref{thm:ch8-newman-pnt}(1) 知 $\int_1^\infty \frac{\vartheta_{\chi_0}(x) - x}{x^2}\,\dd x$ 与 $\int_1^\infty \frac{\vartheta_{\chi_{-4}}(x)}{x^2}\,\dd x$ 均收敛，线性组合得 $\int_1^\infty \frac{\vartheta(x; 4, a) - x/2}{x^2}\,\dd x$（$a \in \{1, 3\}$）收敛；结合 $\vartheta(x; 4, a)$ 单调非降即证 $\vartheta(x; 4, a) \sim x/2$，从而 $\pi(x;4,1) \sim \pi(x;4,3) \sim \frac{x}{2\ln x}$。对 $q=3$（特征群 $\{\chi_0, \chi_{-3}\}$，$\varphi(3)=2$）完全同理，得 $\pi(x;3,1)\sim\pi(x;3,2)\sim\frac{x}{2\ln x}$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-6}]

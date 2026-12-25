@@ -77,7 +77,7 @@
 - **law of cosines & sines** — 余弦定理与正弦定理
 - **Legendre symbol & reciprocity** — Legendre 符号与二次互反律
 - **Leibniz alternating series test** — Leibniz 交错级数判别法
-- **L'H\^opital's rule** — L'H\^opital 法则
+- **L'Hôpital's rule** — L'Hôpital 法则
 - **logistic growth ODE** — Logistic 增长方程
 - **Lotka–Volterra system** — Lotka–Volterra 捕食者–猎物模型
 

@@ -34,7 +34,7 @@
 4. **[Hazan OCO]** Elad Hazan，*Introduction to Online Convex Optimization*（`arXiv:1909.05207`）——Ch. 2–3、5 在线梯度、正则化跟随领导与镜像遗憾界（第 12 章）；Ch. 6 老虎机反馈（第 14 章）。
 5. **[GG SGD]** Guillaume Garrigos & Robert M. Gower，*Handbook of Convergence Theorems for (Stochastic) Gradient Methods*（`arXiv:2301.11235`）——§2、9 光滑与强凸分析（第 12 章）；§2–5 非凸驻点、PL 条件与 SVRG（第 13 章）。
 6. **[Boumal Manifolds]** Nicolas Boumal，*An Introduction to Optimization on Smooth Manifolds*（EPFL 作者主页）——Ch. 3–4、7 嵌入子流形、回缩、Stiefel/Grassmann 切空间与黎曼梯度下降（第 13 章）。
-7. **[LS Bandits]** Tor Lattimore & Csaba Szepesv\'ari，*Bandit Algorithms*（`tor-lattimore.com`）——Ch. 7、11、15、36–38 UCB、EXP3、对抗遗憾与 Thompson 采样（第 14 章）。
+7. **[LS Bandits]** Tor Lattimore & Csaba Szepesvári，*Bandit Algorithms*（`tor-lattimore.com`）——Ch. 7、11、15、36–38 UCB、EXP3、对抗遗憾与 Thompson 采样（第 14 章）。
 8. **[SB RL]** Richard S. Sutton & Andrew G. Barto，*Reinforcement Learning: An Introduction*（2nd ed.）——Ch. 3–4、13 MDP、动态规划、Baird 死三角反例与策略梯度定理（第 14 章）。
 
 ### 采样、最优传输与深度学习理论（高维概率、随机矩阵与统计学习专著见卷七·附录 B）

@@ -1,23 +1,19 @@
 \section*{第~9 章\texorpdfstring{\quad}{ }连分数、Thue--Siegel--Roth 定理、Baker 对数线性型与 Subspace 定理}
 
 \begin{solution}[\ref{ex:ch9-1}]
-设 $\alpha = [a_0; a_1, \dots]$ 的渐近分数为 $p_k/q_k$（分母 $1 = q_0 \le q_1 < q_2 < \cdots$）。若 $\alpha$ 为有理数，只需考虑 $q \le q_N$（末端渐近分数即为 $\alpha$ 本身）；不失一般性设 $p/q \neq \alpha$。假设 $p/q$ 不是任何渐近分数，按 $q$ 的大小选取唯一指标 $k \ge 0$ 使 $q_k \le q < q_{k+1}$。
+设 $\alpha = [a_0; a_1, \dots]$ 的渐近分数为 $p_k/q_k$（分母 $1 = q_0 \le q_1 < q_2 < \cdots$）。若 $\alpha = p_N/q_N \in \Q$ 且 $p/q \neq \alpha$，由 $|\alpha - p/q| \ge \frac{1}{qq_N}$ 与 $|\alpha - p/q| < \frac{1}{2q^2}$ 知必有 $q < q_N$。不失一般性设 $p/q \neq \alpha$ 且非任何渐近分数，按 $q$ 的大小选取唯一指标 $k \ge 0$ 使 $q_k \le q < q_{k+1}$。
 
 先验证下界：因 $p/q \neq p_k/q_k$ 且二者为整分数，分子 $|p q_k - p_k q| \ge 1$，故
 \[
   \left|\frac{p}{q} - \frac{p_k}{q_k}\right| \ge \frac{1}{q q_k}.
 \]
-又因为 $\alpha$ 严格介于 $p_k/q_k$ 与 $p_{k+1}/q_{k+1}$ 之间，结合连分数行列式 \eqref{eq:ch9-cf-det} 有
-\[
-  \left|\alpha - \frac{p_k}{q_k}\right| < \left|\frac{p_{k+1}}{q_{k+1}} - \frac{p_k}{q_k}\right| = \frac{1}{q_k q_{k+1}}.
-\]
 现利用 $p/q$ 更靠近 $\alpha$ 的反证法（标准简化：检查 $|q\alpha - p|$ 与 $|q_k\alpha - p_k|$ 的极小性）：因 $q < q_{k+1}$，我们断言必有 $|q\alpha - p| \ge |q_k\alpha - p_k|$。事实上，行列式 $p_{k+1}q_k - p_k q_{k+1} = (-1)^k$ 表明 $(p_k, q_k)$ 与 $(p_{k+1}, q_{k+1})$ 构成 $\Z^2$ 的一组基，故唯一存在整数 $u, v$ 使 $p = u p_k + v p_{k+1}$、$q = u q_k + v q_{k+1}$。
 \begin{itemize}[leftmargin=1.6em]
   \item 若 $v = 0$，则 $p = up_k, q = uq_k$，由 $\gcd(p,q)=1$ 得 $u = \pm 1$，故 $p/q = p_k/q_k$，矛盾。
   \item 若 $u = 0$，则 $q = |v| q_{k+1} \ge q_{k+1}$，与 $q < q_{k+1}$ 矛盾。
-  \item 故 $u \neq 0$ 且 $v \neq 0$。因 $0 < q = uq_k + vq_{k+1} < q_{k+1}$，必有 $u, v$ \textbf{异号}。另一方面，由连分数交替性，$r_k \coloneqq q_k\alpha - p_k$ 与 $r_{k+1} \coloneqq q_{k+1}\alpha - p_{k+1}$ 亦异号。故 $ur_k$ 与 $vr_{k+1}$ \textbf{同号}，从而
+  \item 故 $u \neq 0$ 且 $v \neq 0$。因 $0 < q = uq_k + vq_{k+1} < q_{k+1}$，必有 $u, v$ \textbf{异号}。另一方面，由连分数交替性，$r_k \coloneqq q_k\alpha - p_k$ 与 $r_{k+1} \coloneqq q_{k+1}\alpha - p_{k+1}$ 满足 $r_k r_{k+1} \le 0$（当 $\alpha \in \Q$ 且 $k = N-1$ 时 $r_{k+1} = 0$）。故 $(ur_k)(vr_{k+1}) \ge 0$，从而
   \[
-    |q\alpha - p| = |u r_k + v r_{k+1}| = |u|\,|r_k| + |v|\,|r_{k+1}| > |r_k| = |q_k\alpha - p_k|.
+    |q\alpha - p| = |u r_k + v r_{k+1}| = |u|\,|r_k| + |v|\,|r_{k+1}| \ge |r_k| = |q_k\alpha - p_k|.
   \]
 \end{itemize}
 联立三角不等式立得：
@@ -95,11 +91,11 @@
 \[
   \prod_{j=1}^d (1 + e^{\alpha_j}) = 0.
 \]
-将其展开为指数之和：每个非空子集 $S \subseteq [d]$ 对应指数和 $\beta_S \coloneqq \sum_{j\in S} \alpha_j$。剔除其中所有恰好为零的指数 $\beta_S = 0$（它们与空集项 $1$ 合并为一个正整数 $c_0 \ge 1$，因空集贡献 $1 > 0$ 而任何零和项同样贡献 $+1 > 0$），其余非零互异指数记为 $\beta_1, \dots, \beta_m$，得到
+将其展开为指数之和：每个非空子集 $S \subseteq [d]$ 对应指数和 $\beta_S \coloneqq \sum_{j\in S} \alpha_j$。剔除其中所有恰好为零的指数 $\beta_S = 0$（它们与空集项 $1$ 合并为一个正整数 $c_0 \ge 1$，因空集贡献 $1 > 0$ 而任何零和项同样贡献 $+1 > 0$），其余全部非零指数（按重数计）记为 $\beta_1, \dots, \beta_m$，得到
 \[
   c_0 + \sum_{k=1}^m e^{\beta_k} = 0 \qquad (c_0 \in \Z_{>0},\ \beta_k \in \Qbar^\times),
 \]
-且关键对称性是集合 $\{\beta_1, \dots, \beta_m\}$ 对 $\Gal(\Qbar/\Q)$ 完全封闭（故其任意对称多项式均属 $\Q$）。
+且关键对称性是多重集 $\{\beta_1, \dots, \beta_m\}$ 对 $\Gal(\Qbar/\Q)$ 完全封闭（故其任意对称多项式均属 $\Q$）。
 
 选取共同正整数分母 $a \in \Z_{>0}$ 使全部 $a\alpha_j$（从而全部 $a\beta_k$）均为代数整数；特别地，置 $h(x) \coloneqq a^m \prod_{k=1}^m (x - \beta_k) \in \Z[x]$，记常数项系数 $b \coloneqq a^m \prod_{k=1}^m (-\beta_k) \in \Z\setminus\{0\}$。对充分大的素数 $p$，构造辅助多项式
 \[
@@ -110,7 +106,7 @@
   -\underbrace{\Bigl(c_0 F(0) + \sum_{k=1}^m F(\beta_k)\Bigr)}_{\eqqcolon\, I}
   = \underbrace{\sum_{k=1}^m e^{\beta_k}\int_0^{\beta_k} e^{-t} f(t)\,\dd t}_{\eqqcolon\, J}.
 \]
-\emph{整数性与非零性}：因 $h(x) = \prod_{k=1}^m (ax - a\beta_k)$ 中各 $a\beta_k$ 为代数整数，置 $q_k(x) \coloneqq h(x)/(x-\beta_k) = a\prod_{j\neq k}(ax - a\beta_j)$，其任意 $r$ 阶导数在 $\beta_k$ 处含因子 $a^{r+1}$。按 Leibniz 法则展开 $f^{(p+t)}(\beta_k) = p\cdot \frac{(p+t)!}{p!}\bigl(x^{p-1} q_k(x)^p\bigr)^{(t)}\big|_{x=\beta_k}$，因子 $a^p$ 恰好吸收 $x^{p-1}$ 在 $\beta_k$ 处的全部 $a^{-(p-1)}$ 分母并余留正幂 $a^{t+1}$，故 $F(\beta_k) \in p\Z[a\beta_k]$。由 $\{\beta_k\}$ 的 Galois 对称性，$\sum_{k=1}^m F(\beta_k)$ 为有理数且属代数整数，因而必是 $p$ 的整数倍。而在 $x = 0$ 处，对 $j \ge p$ 同样有 $p \mid f^{(j)}(0)$，对 $j < p-1$ 为零，仅余 $j = p - 1$ 项 $f^{(p-1)}(0) = h(0)^p = b^p$。故
+\emph{整数性与非零性}：因 $h(x) = \prod_{k=1}^m (ax - a\beta_k)$ 中各 $a\beta_k$ 为代数整数，置 $q_k(x) \coloneqq h(x)/(x-\beta_k) = a\prod_{j\neq k}(ax - a\beta_j)$，其任意 $r$ 阶导数在 $\beta_k$ 处含因子 $a^{r+1}$。按 Leibniz 法则展开 $f^{(p+t)}(\beta_k) = p\binom{p+t}{p}\bigl(x^{p-1} q_k(x)^p\bigr)^{(t)}\big|_{x=\beta_k}$，因子 $a^p$ 恰好吸收 $x^{p-1}$ 在 $\beta_k$ 处的全部 $a^{-(p-1)}$ 分母并余留正幂 $a^{t+1}$，故 $F(\beta_k) \in p\Z[a\beta_k]$。由 $\{\beta_k\}$ 的 Galois 对称性，$\sum_{k=1}^m F(\beta_k)$ 为有理数且属代数整数，因而必是 $p$ 的整数倍。而在 $x = 0$ 处，对 $j \ge p$ 同样有 $p \mid f^{(j)}(0)$，对 $j < p-1$ 为零，仅余 $j = p - 1$ 项 $f^{(p-1)}(0) = h(0)^p = b^p$。故
 \[
   I \equiv c_0 b^p \pmod p.
 \]
@@ -119,7 +115,7 @@
 \emph{解析界}：记 $M \coloneqq \max_k |\beta_k|$ 与 $H \coloneqq \max_{|t|\le M}|h(t)|$，沿直线段 $t \in [0, \beta_k]$ 估计得
 \[
   |J| \le \sum_{k=1}^m e^M \cdot M \cdot \frac{M^{p-1} H^p}{(p - 1)!}
-  = m M e^M \cdot \frac{(MH)^p}{(p - 1)!} \xrightarrow{p\to\infty} 0.
+  = m e^M \cdot \frac{(MH)^p}{(p - 1)!} \xrightarrow{p\to\infty} 0.
 \]
 当素数 $p$ 足够大时 $|J| < 1$，与 $|J| = |I| \ge 1$ 矛盾。因此 $\pi$ 必为超越数。
 \end{solution}
@@ -189,5 +185,5 @@ mu_pi = float(-err_pi.ln() / Decimal(113).ln())
 assert mu_pi > 3.1
 print(f"pi 355/113 check: err={float(err_pi):.3e}, mu_eff={mu_pi:.3f}")
 \end{pythoncode}
-  \textbf{说明}：程序在 $q \le 10^5$ 内清晰再现了代数数与超越数的典型逼近差异：$\sqrt[3]{2}$ 的全部渐近分数品质稳定压在 Roth 极限 $2$ 附近；而 $\pi$ 因出现罕见大偏商 $292$（紧跟 $355/113$ 之后），使 $355/113$ 的有效逼近品质跃升至约 $3.20$（误差仅 $2.67\times 10^{-7}$）。
+  \textbf{说明}：程序在 $q \le 10^5$ 内清晰再现了代数数与超越数的典型逼近差异：随分母 $q$ 增大，$\sqrt[3]{2}$ 的渐近分数品质迅速稳定在 Roth 极限 $2$ 附近（仅极小分母 $5/4$ 偏高）；而 $\pi$ 在较大分母处因出现罕见大偏商 $292$（紧跟 $355/113$ 之后），使 $355/113$ 的有效逼近品质仍跃升至约 $3.20$（误差仅 $2.67\times 10^{-7}$）。
 \end{solution}

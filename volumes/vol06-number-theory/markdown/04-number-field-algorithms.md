@@ -64,7 +64,7 @@ ${\mathcal{O}}_K$ 中作为 ${\mathbb{Z}}$-模秩为 $n$ 的子环称为**序**�
 
   **唯一**。设 $H, H'$ 为行格同为 $L$ 的两个行 Hermite 标准形，其秩必相等。记 $H_1, \dots, H_r$ 为 $H$ 的非零行。对非零向量 $w = \sum_{s=1}^r c_s H_s \in L$，取最小下标 $i_0$ 使 $c_{i_0} \ne 0$，则 $w$ 的首个非零坐标必在第 $j_{i_0}$ 列且为 $c_{i_0} h_{i_0, j_{i_0}}$。由此，全体非零向量 $w \in L$ 的首非零列指标集合恰为 $\{j_1, \dots, j_r\}$，故 $H$ 与 $H'$ 的主元列完全一致；且对每个 $i$，令 $L_{j_i} \coloneqq \{w \in L : w_1 = \cdots = w_{j_i - 1} = 0\}$，则 $h_{i, j_i} = \min\{w_{j_i} > 0 : w \in L_{j_i}\} = h'_{i, j_i}$。再对 $i = r, r - 1, \dots, 1$ 逆向归纳证明 $H_i = H'_i$：设 $t > i$ 时已有 $H_t = H'_t$。由于 $H_i - H'_i \in L_{j_i}$ 且其第 $j_i$ 坐标为零，可写 $H_i - H'_i = \sum_{t = i+1}^r c_t H_t$（$c_t \in {\mathbb{Z}}$）。若系数不全为零，取最小下标 $t_0 > i$ 使 $c_{t_0} \ne 0$，比较第 $j_{t_0}$ 坐标得 $h_{i, j_{t_0}} - h'_{i, j_{t_0}} = c_{t_0} h_{t_0, j_{t_0}}$，但 $|h_{i, j_{t_0}} - h'_{i, j_{t_0}}| < h_{t_0, j_{t_0}}$，矛盾。故 $H_i = H'_i$。最后，(1)(2) 由上三角基与首非零坐标刻画直接得出。 $\blacksquare$
 
-在矩阵消元中，朴素的整行变换可能引起中间系数指数膨胀；当已知满秩格指数的正整数倍数 $D$（例如数域序算法中的 $D = |\operatorname{disc}(f)|$）时，在模 $D$ 意义下执行消元（模行列式 HNF 算法），即可在关于 $m, n$ 与输入位长的多项式时间内算出 $H$，并给出三角整基 $\omega_i = (\sum_{j\le i} a_{ij}\alpha^{j-1})/N_i$。
+在矩阵消元中，朴素的整行变换可能引起中间系数指数膨胀；当已知满足 $D{\mathbb{Z}}^n \subseteq L$ 的正整数 $D$（如满秩格指数的倍数，或数域序算法中的 $D = |\operatorname{disc}(f)|$）时，在模 $D$ 意义下执行消元（模行列式 HNF 算法），即可在关于 $m, n$ 与输入位长的多项式时间内算出 $H$，并给出三角整基 $\omega_i = (\sum_{j\le i} a_{ij}\alpha^{j-1})/N_i$。
 
 #### 例 4.6（Dedekind 的三次域）
 
@@ -98,11 +98,11 @@ $$ $\blacksquare$
 > |\operatorname{disc}(f)| \le n^n \|f\|_2^{2n - 2}.
 > $$
 
-**证明.** 记 $f(x) = a_n x^n + \cdots + a_0$，$f'(x) = n a_n x^{n-1} + \cdots + a_1$。由 $\operatorname{disc}(f) = (-1)^{n(n-1)/2} a_n^{-1}\operatorname{Res}(f, f')$，写出 $(2n-1)\times(2n-1)$ 阶 Sylvester 矩阵 $S(f, f')$：前 $n-1$ 列由 $f$ 平移构成（每列 $\ell_2$-范数为 $\|f\|_2$），后 $n$ 列由 $f'$ 平移构成（每列 $\ell_2$-范数为 $\|f'\|_2$）。注意到第 $1$ 行仅有两处非零元：第 $1$ 列的 $a_n$ 与第 $n$ 列的 $n a_n$。从第 $n$ 列减去 $n$ 倍第 $1$ 列，第 $1$ 行仅余首元 $a_n$；按第 $1$ 行展开消去 $a_n^{-1}$ 后，剩余 $(2n-2)\times(2n-2)$ 子阵由 $n-2$ 列 $f$、$n-1$ 列 $f'$ 及 $1$ 列 $f' - n f/x$ 截尾向量 $v = (f' - nf)_+$（确切为系数 $(-a_{n-1}, -2a_{n-2}, \dots, -(n-1)a_1, -na_0)^\top$，满足 $\|v\|_2 \le n\|f\|_2$）组成。对这 $2n-2$ 列应用 Hadamard 不等式（并注意到 $\|f'\|_2 \le (n-1)\|f\|_2$，且当 $n\ge 2$ 时 $(n-1)^{n-1} n \le n^n$）即得
+**证明.** 记 $f(x) = a_n x^n + \cdots + a_0$，$f'(x) = n a_n x^{n-1} + \cdots + a_1$。由 $\operatorname{disc}(f) = (-1)^{n(n-1)/2} a_n^{-1}\operatorname{Res}(f, f')$，写出 $(2n-1)\times(2n-1)$ 阶 Sylvester 矩阵 $S(f, f')$：前 $n-1$ 列由 $f$ 平移构成（每列 $\ell_2$-范数为 $\|f\|_2$），后 $n$ 列由 $f'$ 平移构成（每列 $\ell_2$-范数为 $\|f'\|_2$）。注意到第 $1$ 行仅有两处非零元：第 $1$ 列的 $a_n$ 与第 $n$ 列的 $n a_n$。从第 $n$ 列减去 $n$ 倍第 $1$ 列，第 $1$ 行仅余首元 $a_n$；按第 $1$ 行展开消去 $a_n^{-1}$ 后，剩余 $(2n-2)\times(2n-2)$ 子阵由 $n-2$ 列 $f$、$n-1$ 列 $f'$ 及 $1$ 列多项式 $xf'(x) - nf(x)$ 的系数向量 $v$（非零分量为 $(-a_{n-1}, -2a_{n-2}, \dots, -(n-1)a_1, -na_0)^\top$，满足 $\|v\|_2 \le n\|f\|_2$）组成。对这 $2n-2$ 列应用 Hadamard 不等式（结合 $\|f'\|_2 \le n\|f\|_2$）即得
 
 $$
 |\operatorname{disc}(f)| \le \|f\|_2^{n-2} \cdot \|f'\|_2^{n-1} \cdot \|v\|_2
-  \le (n-1)^{n-1} n \|f\|_2^{2n-2} \le n^n \|f\|_2^{2n-2}.
+  \le n^n \|f\|_2^{2n-2}.
 $$ $\blacksquare$
 
 **素理想分解与约化有限代数拆分。**确定 ${\mathbb{Z}}[\alpha]$ 是 $p$-极大之后（定理 4.1），在 ${\mathbb{F}}_p[x]$ 中分解 $\bar f = \prod_i\bar g_i^{e_i}$，由第 1.2 节的 Dedekind–Kummer 定理得 $p{\mathcal{O}}_K = \prod_i(p, g_i(\alpha))^{e_i}$。当 $p \mid [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$ 时，设 $p{\mathcal{O}}_K = \prod_i{\mathfrak{P}}_i^{e_i}$，改为计算有限维 ${\mathbb{F}}_p$-代数 $A \coloneqq {\mathcal{O}}_K/p{\mathcal{O}}_K \cong \prod_i {\mathcal{O}}_K/{\mathfrak{P}}_i^{e_i}$ 及其约化商代数 $\bar A \coloneqq A / \mathrm{rad}(A) \cong \prod_{i=1}^g {\mathcal{O}}_K/{\mathfrak{P}}_i$（有限域之积）。
@@ -127,7 +127,7 @@ $$ $\blacksquare$
 
 ## 4.3 Landau–Mignotte 界与 LLL 多项式时间分解算法
 
-为了消除 Zassenhaus 因子重组的指数瓶颈，Lenstra–Lenstra–Lov\'asz 利用格基约化（第 6 章）将因子重组转化为低维格中的短向量搜索。其关键前置是一个完全初等的因子系数上界。
+为了消除 Zassenhaus 因子重组的指数瓶颈，Lenstra–Lenstra–Lovász 利用格基约化（第 6 章）将因子重组转化为低维格中的短向量搜索。其关键前置是一个完全初等的因子系数上界。
 
 > [!IMPORTANT] 引理 4.11（Mahler 测度与 Landau–Mignotte 不等式）
 > 对非零复多项式 $f(x) = a_n\prod_{i=1}^n(x - \alpha_i) \in {\mathbb{C}}[x]$（$a_n \neq 0$），定义其 **Mahler 测度**为 $M(f) \coloneqq |a_n|\prod_{i=1}^n \max(1, |\alpha_i|)$。则：
@@ -137,7 +137,7 @@ $$ $\blacksquare$
 
 **证明.** (1) 构造全纯函数 $h(x) \coloneqq a_n\prod_{|\alpha_i|>1}(1 - \bar\alpha_i x)\prod_{|\alpha_i|\le 1}(x - \alpha_i)$（即对单位圆外各根作反射 $\alpha_i \mapsto 1/\bar\alpha_i$）。在单位圆 $|x|=1$ 上，对每个 $|\alpha|>1$ 都有 $|1 - \bar\alpha x| = |\bar x - \bar\alpha| = |x - \alpha|$，故处处成立 $|h(x)| = |f(x)|$。由 Parseval 恒等式，两多项式系数平方和相等：$\|h\|_2^2 = \frac{1}{2\pi}\int_0^{2\pi}|h(e^{i\theta})|^2\,\mathrm{d}\theta = \frac{1}{2\pi}\int_0^{2\pi}|f(e^{i\theta})|^2\,\mathrm{d}\theta = \|f\|_2^2$。另一方面，$h(x)$ 的首项系数为 $a_n\prod_{|\alpha_i|>1}(-\bar\alpha_i)$，其模长恰好等于 $M(f)$。因此 $M(f) \le \|h\|_2 = \|f\|_2$。
 
-(2) 设 $g(x) = b_s\prod_{j=1}^s(x - \beta_j) \in {\mathbb{Z}}[x]$ 整除 $f$。因 $M$ 明显乘性且各根非负，有 $M(g) \le M(f) \le \|f\|_2$。按 Vieta 公式，第 $s-k$ 项系数满足
+(2) 设 $f = gq$，其中 $g(x) = b_s\prod_{j=1}^s(x - \beta_j)$ 与 $q$ 均为非零整系数多项式。因 $M$ 具乘性且 $M(q) \ge 1$，有 $M(g) \le M(g)M(q) = M(f) \le \|f\|_2$。按 Vieta 公式，第 $s-k$ 项系数满足
 
 $$
 |b_{s-k}| = |b_s|\left|\sum_{1\le j_1<\dots<j_k\le s}\beta_{j_1}\cdots\beta_{j_k}\right|

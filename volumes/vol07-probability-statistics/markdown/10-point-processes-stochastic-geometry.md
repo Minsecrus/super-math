@@ -5,7 +5,7 @@
 >
 > 本章将随机变量推广至随机计数测度与空间随机几何对象，沿三条主线展开：
 >
-> 1. **一般点过程与 Palm 条件理论**：以局部有限计数测度、Laplace 泛函与空隙概率（Rényi 定理）刻画点构型分布，经由 Campbell 公式、Palm 测度与 Slivnyak–Mecke 定理形式化“以典型点为中心观察宇宙”的条件视角，并建立 Poisson 空间上的 Wiener–It\^o 混沌与 Malliavin–Stein 正态逼近接口；
+> 1. **一般点过程与 Palm 条件理论**：以局部有限计数测度、Laplace 泛函与空隙概率（Rényi 定理）刻画点构型分布，经由 Campbell 公式、Palm 测度与 Slivnyak–Mecke 定理形式化“以典型点为中心观察宇宙”的条件视角，并建立 Poisson 空间上的 Wiener–Itô 混沌与 Malliavin–Stein 正态逼近接口；
 > 2. **行列式点过程（DPP）、积和式对偶与超均匀性**：给出 Macchi–Soshnikov 存在唯一性定理与投影混合结构，建立负关联性与超均匀边界方差定律，统一导出有限图均匀生成树（UST）、复 Ginibre 特征值系综与圆周酉群 CUE 三大核心模型，并与积和式点过程形成费米/玻色对偶；
 > 3. **随机几何与相变**：衔接计算几何（卷五第 20 章）推导二维 Poisson–Voronoi 典型胞腔的平均边数 $6$、面积与周长，建立 Poisson 超平面过程的 Cauchy–Crofton 积分几何公式，分析布尔模型的 Minkowski 泛函与连续渗流临界阈值，并揭示二维环面随机几何图连通性与孤立点消失的尖锐同阈定律 $\pi r_n^2 n = \ln n$。
 
@@ -60,7 +60,7 @@ $$
 
 恰为 (10.3)。对一般非负可测 $f$，取单调递增非负简单函数列 $f_n\uparrow f$，由单调收敛定理与控制收敛定理（$e^{-\int f_n\,\mathrm{d}\Phi}\in[0,1]$）取极限即得 (10.3)。反之，在 (10.3) 中代入 $f=\sum_{j=1}^m t_j\mathbf{1}_{B_j}$（$B_j$ 两两不交）得 $\mathbb{E}[e^{-\sum t_j\Phi(B_j)}] = \prod_{j=1}^m \exp(-\Lambda(B_j)(1-e^{-t_j}))$，由多元 Laplace 变换唯一性即知 $\Phi(B_j)$ 独立且服从 $\mathrm{Poisson}(\Lambda(B_j))$。
 
-(2) 考察事件类 $\mathcal{P} \coloneqq \{\{\mu\in\mathbf{N}(E) : \mu(U)=0\} : U\in\mathcal{U}\}$。因 $U_1,U_2\in\mathcal{U}$ 推出 $U_1\cup U_2\in\mathcal{U}$ 且 $\{\mu(U_1)=0\}\cap\{\mu(U_2)=0\} = \{\mu(U_1\cup U_2)=0\}$，故 $\mathcal{P}$ 为 $\pi$-系。对任意相对紧开集 $B$，取逐层细分的有限相对紧开覆盖族 $\mathcal{G}_m \subset\mathcal{U}$ 使网格直径趋于 $0$。在简单点过程支集 $\mathbf{N}_s(E)$ 上，由于 $B$ 内仅含有限个互异点，当 $m$ 充分大时各点落入互不相交的覆盖元内，故计数测度满足逐点极限 $\mu(B) = \lim_{m\to\infty}\sum_{G\in\mathcal{G}_m}\mathbf{1}_{\{\mu(G)>0\}}$，从而映射 $\mu\mapsto\mu(B)$ 关于 $\sigma(\mathcal{P})$ 可测。进一步，所有满足 $\mu\mapsto\mu(A)$ 为 $\sigma(\mathcal{P})$-可测的 $A\in\mathcal{B}_b(E)$ 构成 $\lambda$-系，包含全体相对紧开集，故 $\sigma(\mathcal{P})$ 在 $\mathbf{N}_s(E)$ 上与 $\mathcal{N}(E)$ 重合。由 Dynkin $\pi$-$\lambda$ 定理，两简单点过程在 $\mathcal{P}$ 上概率一致即蕴含同分布。若 ${\mathbb{P}}(\Phi(U)=0)=e^{-\Lambda(U)}$，将其与 $\mathrm{PPP}(\Lambda)$ 对比立得 $\Phi\sim\mathrm{PPP}(\Lambda)$。 $\blacksquare$
+(2) 考察事件类 $\mathcal{P} \coloneqq \{\{\mu\in\mathbf{N}(E) : \mu(U)=0\} : U\in\mathcal{U}\}$。因 $U_1,U_2\in\mathcal{U}$ 推出 $U_1\cup U_2\in\mathcal{U}$ 且 $\{\mu(U_1)=0\}\cap\{\mu(U_2)=0\} = \{\mu(U_1\cup U_2)=0\}$，故 $\mathcal{P}$ 为 $\pi$-系。记生成 $\mathcal{U}$ 的可数相对紧开基为 $\mathcal{B}_0$。对任意相对紧开集 $B$ 与整数 $k\ge 1$，在简单点过程支集 $\mathbf{N}_s(E)$ 上，因 $E$ 为 Hausdorff 空间，$\mu(B)\ge k$ 当且仅当存在 $k$ 个两两不交的基元 $V_1,\dots,V_k\in\mathcal{B}_0$ 满足 $V_j\subseteq B$ 且 $\mu(V_j)>0$；由 $\mathcal{B}_0$ 可数，此为可数并事件，故映射 $\mu\mapsto\mu(B)$ 关于 $\sigma(\mathcal{P})$ 可测。进一步，对任意 $W\in\mathcal{U}$，由 $\mu(W)<\infty$ 知所有满足 $\mu\mapsto\mu(A)$ 为 $\sigma(\mathcal{P})$-可测的 $A\in\mathcal{B}(W)$ 构成包含 $W$ 内全体开集的 $\lambda$-系，从而涵盖 $\mathcal{B}(W)$；取递增覆盖 $W_n\uparrow E$ 即知 $\sigma(\mathcal{P})$ 在 $\mathbf{N}_s(E)$ 上与 $\mathcal{N}(E)$ 重合。由 Dynkin $\pi$-$\lambda$ 定理，两简单点过程在 $\mathcal{P}$ 上概率一致即蕴含同分布。若 ${\mathbb{P}}(\Phi(U)=0)=e^{-\Lambda(U)}$，将其与 $\mathrm{PPP}(\Lambda)$ 对比立得 $\Phi\sim\mathrm{PPP}(\Lambda)$。 $\blacksquare$
 
 #### 例 10.3（反例：非简单点过程的空隙概率无法区分重数）
 
@@ -155,7 +155,7 @@ $$
 
 在随机几何应用中，诸如随机几何图边数、Voronoi 镶嵌总边长或布尔模型覆盖体积等泛函 $F=F(\Phi)$ 并非简单线性求和，而是依赖局域点群的非线性泛函。为建立其定量中心极限定理，需将高斯空间上的 Malliavin 微积分（第 3 章）移植到 Poisson 空间。
 
-> [!IMPORTANT] 命题 10.6（Poisson 空间上的 Wiener–It\^o 混沌与 Malliavin–Stein 逼近）
+> [!IMPORTANT] 命题 10.6（Poisson 空间上的 Wiener–Itô 混沌与 Malliavin–Stein 逼近）
 > 设 $\Phi\sim\mathrm{PPP}(\Lambda)$，记补偿测度 $\widehat{\Phi}\coloneqq \Phi-\Lambda$。对可测泛函 $F:\mathbf{N}(E)\to{\mathbb{R}}$，定义**加一差分算子**（add-one cost / Malliavin difference operator）
 >
 > $$
@@ -164,7 +164,7 @@ $$
 > $$
 >
 >
-> 1. **混沌分解与 Poincaré 不等式**：任意 $F\in L^2({\mathbb{P}})$ 具有正交 Wiener–It\^o 混沌展开 $F = \mathbb{E}[F] + \sum_{n=1}^\infty I_n(f_n)$，其中 $I_n$ 为关于 $\widehat{\Phi}^{\otimes n}$ 的 $n$ 重随机积分，对称核由 Stroock 公式 $f_n(x_1,\dots,x_n) = \frac{1}{n!}\mathbb{E}[D^n_{x_1,\dots,x_n} F]$ 唯一确定。若 $F\in\operatorname{dom}(D)$（即 $\mathbb{E}[\int_E (D_x F)^2\,\Lambda(\mathrm{d} x)]<\infty$），则成立 **Poisson Poincaré 不等式**：
+> 1. **混沌分解与 Poincaré 不等式**：任意 $F\in L^2({\mathbb{P}})$ 具有正交 Wiener–Itô 混沌展开 $F = \mathbb{E}[F] + \sum_{n=1}^\infty I_n(f_n)$，其中 $I_n$ 为关于 $\widehat{\Phi}^{\otimes n}$ 的 $n$ 重随机积分，对称核由 Stroock 公式 $f_n(x_1,\dots,x_n) = \frac{1}{n!}\mathbb{E}[D^n_{x_1,\dots,x_n} F]$ 唯一确定。若 $F\in\operatorname{dom}(D)$（即 $\mathbb{E}[\int_E (D_x F)^2\,\Lambda(\mathrm{d} x)]<\infty$），则成立 **Poisson Poincaré 不等式**：
 >
 > $$
 > \operatorname{Var}(F)
@@ -180,7 +180,7 @@ $$
 >       + \mathbb{E}\!\left[\int_E (D_x F)^2\, |D_x L^{-1}F|\,\Lambda(\mathrm{d} x)\right]. \tag{10.7}
 > $$
 
-**证明要点.** 对 $1$-Lipschitz 测试函数 $h:{\mathbb{R}}\to{\mathbb{R}}$，解 Stein 微分方程 $g'(w) - w g(w) = h(w) - \mathbb{E}[h(Z)]$，其唯一有界解满足 $\|g'\|_\infty\le 1$ 与 $\|g''\|_\infty\le 2$。由 Mecke 公式与 Wiener–It\^o 混沌正交性可建立分部积分恒等式 $\mathbb{E}[Fg(F)] = \mathbb{E}[\langle D g(F), -DL^{-1}F\rangle_{L^2(\Lambda)}]$。将差分 $D_x g(F) = g(F+D_x F) - g(F)$ 作二阶 Taylor 展开 $g'(F)D_x F + R_x$（余项满足 $|R_x|\le \frac{1}{2}\|g''\|_\infty (D_x F)^2 \le (D_x F)^2$），代入 $\mathbb{E}[h(F)-h(Z)] = \mathbb{E}[g'(F) - Fg(F)]$ 并对一切 $1$-Lipschitz 函数取上确界即得 (10.7)。当 $F$ 仅依赖局域点相互作用（即二阶差分 $D_{x,y}^2 F$ 仅在 $x,y$ 邻近时非零）时，借助 Mehler 表示将 (10.7) 进一步化为 $D_x F$ 与 $D_{x,y}^2 F$ 的纯四阶矩积，可一步导出随机几何统计量的 $O(|W|^{-1/2})$ 定量中心极限定理。 $\blacksquare$
+**证明要点.** 对 $1$-Lipschitz 测试函数 $h:{\mathbb{R}}\to{\mathbb{R}}$，解 Stein 微分方程 $g'(w) - w g(w) = h(w) - \mathbb{E}[h(Z)]$，其唯一有界解满足 $\|g'\|_\infty\le 1$ 与 $\|g''\|_\infty\le 2$。由 Mecke 公式与 Wiener–Itô 混沌正交性可建立分部积分恒等式 $\mathbb{E}[Fg(F)] = \mathbb{E}[\langle D g(F), -DL^{-1}F\rangle_{L^2(\Lambda)}]$。将差分 $D_x g(F) = g(F+D_x F) - g(F)$ 作二阶 Taylor 展开 $g'(F)D_x F + R_x$（余项满足 $|R_x|\le \frac{1}{2}\|g''\|_\infty (D_x F)^2 \le (D_x F)^2$），代入 $\mathbb{E}[h(F)-h(Z)] = \mathbb{E}[g'(F) - Fg(F)]$ 并对一切 $1$-Lipschitz 函数取上确界即得 (10.7)。当 $F$ 仅依赖局域点相互作用（即二阶差分 $D_{x,y}^2 F$ 仅在 $x,y$ 邻近时非零）时，借助 Mehler 表示将 (10.7) 进一步化为 $D_x F$ 与 $D_{x,y}^2 F$ 的纯四阶矩积，可一步导出随机几何统计量的 $O(|W|^{-1/2})$ 定量中心极限定理。 $\blacksquare$
 
 ## 10.2 行列式点过程（DPP）与超均匀性
 
@@ -340,7 +340,7 @@ $$
 >       \frac{\sin\bigl(n(\theta-\phi)/2\bigr)}{\sin\bigl((\theta-\phi)/2\bigr)} \tag{10.15}
 > $$
 >
->   为核的 DPP。经微观缩放 $\theta_j = 2\pi x_j/n$ 后核收敛至正弦核 $K_{\sin}(x,y)=\frac{\sin(\pi(x-y))}{\pi(x-y)}$；更一般地，形如 $p_n(x)\propto \prod_{j<k}(x_j-x_k)^2\prod_j w(x_j)$ 的 $\beta=2$ 随机矩阵（如 GUE）均是以正交多项式 Christoffel–Darboux 核为核的投影 DPP（直连第 11 章）。
+>   为核的 DPP。经微观缩放 $\theta_j = 2\pi x_j/n$ 后，重标度核与正弦核 $K_{\sin}(x,y)=\frac{\sin(\pi(x-y))}{\pi(x-y)}$ 仅差不改变行列式的规范相位因子 $e^{i\pi(x-y)}$，从而点过程收敛至 $K_{\sin}$ 对应的 DPP；更一般地，形如 $p_n(x)\propto \prod_{j<k}(x_j-x_k)^2\prod_j w(x_j)$ 的 $\beta=2$ 随机矩阵（如 GUE）均是以正交多项式 Christoffel–Darboux 核为核的投影 DPP（直连第 11 章）。
 
 **证明.** (1) 删去 $B$ 的任一行得满行秩矩阵 $\widetilde{B}\in{\mathbb{R}}^{(|V|-1)\times |E|}$，易验证 $\operatorname{im}(B^T)=\operatorname{im}(\widetilde{B}^T)$，故正交投影 $K_{\mathrm{UST}} = \widetilde{B}^T(\widetilde{B}\widetilde{B}^T)^{-1}\widetilde{B} = U^T U$，其中 $U \coloneqq (\widetilde{B}\widetilde{B}^T)^{-1/2}\widetilde{B}$ 满足 $U U^T = I_{|V|-1}$。由基尔霍夫矩阵树定理，对任意含 $|V|-1$ 条边的子集 $T\subseteq E$，$\det(\widetilde{B}_{:,T})^2 = \mathbf{1}_{\{T\text{ 为生成树}\}}$，且生成树总数为 $\tau(G) = \det(\widetilde{B}\widetilde{B}^T)$。因此
 
@@ -443,12 +443,12 @@ $$
 
 每条边被两胞腔共享，故典型胞腔平均周长为 $\mathbb{E}[\operatorname{Per}(C_0)] = 2L_A/\lambda = 4/\sqrt{\lambda}$。 $\blacksquare$
 
-若将点过程移至超平面参数空间，便得到与经典积分几何直接对接的 Poisson 超平面过程。在 ${\mathbb{R}}^d$ 中，每个不经过原点的超平面可由法向 $u\in S_+^{d-1}$（上半单位球面，赋归一化均匀概率测度 $\widetilde{\sigma}_{d-1}$）与有向距离 $p\in{\mathbb{R}}$ 唯一表示为 $H(p,u)\coloneqq \{x\in{\mathbb{R}}^d : \langle x,u\rangle = p\}$。称 ${\mathbb{R}}\times S_+^{d-1}$ 上强度测度为 $\Lambda(\mathrm{d} p\,\mathrm{d} u) = \gamma\,\mathrm{d} p\,\widetilde{\sigma}_{d-1}(\mathrm{d} u)$（$\gamma>0$）的 Poisson 点过程 $\mathcal{H}$ 为平稳各向同性**Poisson 超平面过程**（Poisson hyperplane process），其单位体积内超平面总 $(d-1)$-维面积恰为 $\gamma$。
+若将点过程移至超平面参数空间，便得到与经典积分几何直接对接的 Poisson 超平面过程。在 ${\mathbb{R}}^d$ 中，几乎每个超平面（除与 $e_d$ 平行者外）可由法向 $u\in S_+^{d-1}$（开上半单位球面 $\{u\in S^{d-1}:u_d>0\}$，赋归一化均匀概率测度 $\widetilde{\sigma}_{d-1}$）与有向距离 $p\in{\mathbb{R}}$ 唯一表示为 $H(p,u)\coloneqq \{x\in{\mathbb{R}}^d : \langle x,u\rangle = p\}$。称 ${\mathbb{R}}\times S_+^{d-1}$ 上强度测度为 $\Lambda(\mathrm{d} p\,\mathrm{d} u) = \gamma\,\mathrm{d} p\,\widetilde{\sigma}_{d-1}(\mathrm{d} u)$（$\gamma>0$）的 Poisson 点过程 $\mathcal{H}$ 为平稳各向同性**Poisson 超平面过程**（Poisson hyperplane process），其单位体积内超平面总 $(d-1)$-维面积恰为 $\gamma$。
 
 > [!IMPORTANT] 命题 10.14（Poisson 超平面相交公式、Cauchy–Crofton 公式与 Buffon 投针）
 > 设 $\mathcal{H}$ 为 ${\mathbb{R}}^d$ 上强度 $\gamma>0$ 的平稳各向同性 Poisson 超平面过程，$\kappa_m \coloneqq \pi^{m/2}/\Gamma(m/2+1)$ 为 $m$ 维单位球体积。
 >
-> 1. **凸体平均宽度公式**：对任意紧凸体 $K\subset{\mathbb{R}}^d$，记支撑函数 $h_K(u)\coloneqq \sup_{x\in K}\langle x,u\rangle$ 及平均宽度 $\bar{b}(K)\coloneqq \int_{S^{d-1}}(h_K(u)+h_K(-u))\,\sigma_{d-1}(\mathrm{d} u)$，则穿过 $K$ 的超平面数服从 $\mathrm{Poisson}(\gamma\bar{b}(K))$。
+> 1. **凸体平均宽度公式**：对任意紧凸体 $K\subset{\mathbb{R}}^d$，记支撑函数 $h_K(u)\coloneqq \sup_{x\in K}\langle x,u\rangle$ 及平均宽度 $\bar{b}(K)\coloneqq \int_{S^{d-1}}(h_K(u)+h_K(-u))\,\sigma_{d-1}(\mathrm{d} u)$（$\sigma_{d-1}$ 为 $S^{d-1}$ 上的归一化均匀概率测度），则穿过 $K$ 的超平面数服从 $\mathrm{Poisson}(\gamma\bar{b}(K))$。
 > 2. **Cauchy–Crofton 公式**：对任意可求长曲线 $C\subset{\mathbb{R}}^d$（弧长 $\ell(C)$），期望交点数满足
 >
 > $$
@@ -491,11 +491,11 @@ $$
 
 **证明.** (1) 将 $(x_i,K_i)$ 视为乘积空间上的独立标记 Poisson 点过程，强度测度为 $\lambda\,\mathrm{d} x\,\otimes\,\operatorname{Law}(K_0)$。事件 $\{Z\cap C=\emptyset\}$ 等价于区域 $\{(x,K) : (x+K)\cap C\neq\emptyset\} = \{(x,K): x\in C\oplus(-K)\}$ 内无任何标记点。由 Poisson 空隙概率立得 ${\mathbb{P}}(Z\cap C=\emptyset) = \exp(-\lambda\mathbb{E}[\mathrm{Vol}_d(C\oplus(-K_0))])$，即 (10.18)；代入 $C=\{0\}$ 与 Steiner 公式即得体积分数与球面接触分布。
 
-(2) 比面积即 $p_Z=1-e^{-\lambda\bar{A}}$。对边界长度，颗粒 $x_i+K_i$ 边界上某点属于 $\partial Z$ 当且仅当它不被其余颗粒覆盖（由 Slivnyak–Mecke 概率为 $e^{-\lambda\bar{A}}$），由 Campbell 公式得 $L_A=\lambda\bar{U}e^{-\lambda\bar{A}}$。对 $\chi_A$，沿竖直方向 $e_2$ 应用 Morse 极值计数：每个独立暴露的颗粒最低点贡献 $+1$（密度 $\lambda e^{-\lambda\bar{A}}$），而两颗粒边界相交形成向上凹陷的暴露下角点使下水平集两分量合并、贡献 $-1$。两颗粒外法向角 $\theta_1\in(-\pi,0),\theta_2\in(0,\pi)$ 满足 $\theta_2-\theta_1<\pi$ 且横截 Jacobian 为 $\sin(\theta_2-\theta_1)$，由各向同性平均 $(2\pi)^{-2}\iint_{u,v>0,\,u+v<\pi}\sin(u+v)\,\mathrm{d} u\,\mathrm{d} v = \frac{1}{4\pi}$，乘以 $\lambda^2\bar{U}^2$ 与暴露概率 $e^{-\lambda\bar{A}}$ 即得 $\chi_A$。
+(2) 比面积即 $p_Z=1-e^{-\lambda\bar{A}}$。对边界长度，颗粒 $x_i+K_i$ 边界上某点属于 $\partial Z$ 当且仅当它不被其余颗粒覆盖（由 Slivnyak–Mecke 概率为 $e^{-\lambda\bar{A}}$），由 Campbell 公式得 $L_A=\lambda\bar{U}e^{-\lambda\bar{A}}$。对 $\chi_A$，沿竖直方向 $e_2$ 应用 Morse 极值计数：每个独立暴露的颗粒最低点贡献 $+1$（密度 $\lambda e^{-\lambda\bar{A}}$），而两颗粒边界相交形成向上凹陷的暴露下角点使下水平集两分量合并、贡献 $-1$。两颗粒外法向角可写为 $\theta_1=\frac{3\pi}{2}-u$、$\theta_2=\frac{3\pi}{2}+v$（$u,v>0$ 且 $u+v<\pi$，确保空隙楔角完全朝下），横截 Jacobian 为 $\sin(\theta_2-\theta_1)=\sin(u+v)$，由各向同性平均 $(2\pi)^{-2}\iint_{u,v>0,\,u+v<\pi}\sin(u+v)\,\mathrm{d} u\,\mathrm{d} v = \frac{1}{4\pi}$，乘以 $\lambda^2\bar{U}^2$ 与暴露概率 $e^{-\lambda\bar{A}}$ 即得 $\chi_A$。
 
 (3) 证明 $0<\lambda_c(d)<\infty$。下界：两单位球相交当且仅当球心距 $\le 2$，故从原点球出发逐层探索相交球簇时，每步新增球数被独立 $\mathrm{Poisson}(\lambda\,\mathrm{Vol}_d(B_2^d))$ 随机控制。当 $\lambda\le (2^d\kappa_d)^{-1}$ 时对应 Galton–Watson 分枝过程亚临界/临界（第 8 章），几乎必然灭绝，从而 $\lambda_c(d)\ge (2^d\kappa_d)^{-1}>0$。上界：将 ${\mathbb{R}}^d$ 剖分为边长 $s = \frac{2}{\sqrt{d+3}}$ 的格网立方体 $Q_z = z + [0,s)^d$（$z\in s{\mathbb{Z}}^d$）。任意两个相邻立方体内的两点最大距离恰为 $\sqrt{(2s)^2+(d-1)s^2} = 2$，故其单位球必相交。令格点 $z$“开放”当且仅当 $\Phi(Q_z)\ge 1$，各格点独立开放概率 $p(\lambda)=1-e^{-\lambda s^d}$。当 $\lambda$ 充分大时 $p(\lambda)$ 超过 ${\mathbb{Z}}^d$ 位点渗流临界概率 $p_c^{\mathrm{site}}({\mathbb{Z}}^d)<1$（如二维 Peierls 围道论证可证 $p_c^{\mathrm{site}}({\mathbb{Z}}^2)<1$，详见第 12 章），从而导出 $Z$ 中的无穷连通分量，故 $\lambda_c(d)<\infty$。次临界相的指数衰减可借助网格逼近上的 OSSS 随机化决策树不等式证得（详见第 12 章），超临界唯一性由 Burton–Keane 遍历论证保证。 $\blacksquare$
 
-布尔模型刻画无限空间中常数尺度半径下的巨分量渗流相变；若将 $n$ 个点投放到二维单位环面 ${\mathbb{T}}^2=[0,1)^2$（赋环面欧氏距离 $d_{{\mathbb{T}}^2}$）上，并让连边半径 $r_n\to 0$ 以实现*全图连通*，则须将平均度数从常数阶提升至对数阶 $\ln n$，呈现与 Erd\H{o}s–Rényi 随机图平行的尖锐双指数阈值。
+布尔模型刻画无限空间中常数尺度半径下的巨分量渗流相变；若将 $n$ 个点投放到二维单位环面 ${\mathbb{T}}^2=[0,1)^2$（赋环面欧氏距离 $d_{{\mathbb{T}}^2}$）上，并让连边半径 $r_n\to 0$ 以实现*全图连通*，则须将平均度数从常数阶提升至对数阶 $\ln n$，呈现与 Erdős–Rényi 随机图平行的尖锐双指数阈值。
 
 > [!IMPORTANT] 定理 10.16（二维环面随机几何图连通尖锐阈值）
 > 设 $\mathcal{X}_n=\{X_1,\dots,X_n\}$ 为二维单位环面 ${\mathbb{T}}^2$ 上独立均匀分布的随机点集，**随机几何图**（random geometric graph，RGG）$G(\mathcal{X}_n, r_n)$ 在 $d_{{\mathbb{T}}^2}(X_i,X_j)\le r_n$ 时连边。对任意固定实数 $c\in{\mathbb{R}}$，取半径满足
@@ -516,13 +516,13 @@ $$
 
 #### 例 10.17（无线传感器网络的渗流半径与全图连通半径对比）
 
-考虑在单位面积区域 ${\mathbb{T}}^2$ 内随机部署 $n=10^4$ 个通信半径相同的无线传感器。若仅要求大部分节点互联（连续渗流巨分量出现），由二维单位圆盘布尔模型临界强度数值 $\lambda_c(2)\approx 1.128$（覆盖圆盘半径 $r/2$，等价于连边度数阈值 $\pi r^2 n \approx 4.512$），只需 $r_{\mathrm{perc}}\approx \sqrt{4.512/(\pi\cdot 10^4)}\approx 0.0120$，平均度数约 $4.51$。然而若要求*全网连通无孤立节点*（成功率 $95\%$，对应 $\exp(-e^{-c})=0.95\implies c\approx 2.97$），定理 10.16 给出 $\pi r_{\mathrm{conn}}^2 n = \ln(10^4) + 2.97 \approx 12.18$，需 $r_{\mathrm{conn}}\approx 0.0197$——发射覆盖面积须扩大至渗流阈值的 $2.7$ 倍，且该倍率随 $n$ 按 $\Theta(\ln n)$ 持续增长。
+考虑在单位面积区域 ${\mathbb{T}}^2$ 内随机部署 $n=10^4$ 个通信半径相同的无线传感器。若仅要求大部分节点互联（连续渗流巨分量出现），由二维单位圆盘布尔模型临界约化面积密度 $\pi\lambda_c(2)\approx 1.128$（即 $\lambda_c(2)\approx 0.359$；覆盖圆盘半径取 $r/2$ 时，对应连边度数阈值 $\pi r^2 n = 4\pi\lambda_c(2)\approx 4.512$），只需 $r_{\mathrm{perc}}\approx \sqrt{4.512/(\pi\cdot 10^4)}\approx 0.0120$，平均度数约 $4.51$。然而若要求*全网连通无孤立节点*（成功率 $95\%$，对应 $\exp(-e^{-c})=0.95\implies c\approx 2.97$），定理 10.16 给出 $\pi r_{\mathrm{conn}}^2 n = \ln(10^4) + 2.97 \approx 12.18$，需 $r_{\mathrm{conn}}\approx 0.0197$——发射覆盖面积须扩大至渗流阈值的 $2.7$ 倍，且该倍率随 $n$ 按 $\Theta(\ln n)$ 持续增长。
 
 ## 10.4 数值实验：精确 DPP 采样、超均匀标度与 Voronoi 几何
 
 本节以纯 Python（NumPy 与 SciPy，固定随机种子）实现三合一空间点过程与随机几何数值验证：
 
-1. **HKPV 精确有限 DPP 采样**：在 $14\times 14$ 二维环面格点上构造低通 Fourier 投影核（秩 $r=49$，密度 $\rho=1/4$），实现 Hough–Krishnapur–Peres–Vir\'ag（HKPV）谱分解 + 逐步 Gram–Schmidt 条件化采样算法，检验点总数恒等于 $49$、近邻对相关函数 $g(1)$ 严格匹配理论排斥值，且子区域计数方差远低于同密度独立二项采样；
+1. **HKPV 精确有限 DPP 采样**：在 $14\times 14$ 二维环面格点上构造低通 Fourier 投影核（秩 $r=49$，密度 $\rho=1/4$），实现 Hough–Krishnapur–Peres–Virág（HKPV）谱分解 + 逐步 Gram–Schmidt 条件化采样算法，检验点总数恒等于 $49$、近邻对相关函数 $g(1)$ 严格匹配理论排斥值，且子区域计数方差远低于同密度独立二项采样；
 2. **复 Ginibre vs Poisson 的 Ripley $K$-函数与超均匀标度**：对 $n=80$ 复 Ginibre 矩阵做 $160$ 次采样，在体域内对比 Ripley $K$-函数 $K(r) = \pi(r^2-1+e^{-r^2})$ 与 Poisson 的 $\pi r^2$，并在半径 $R\in[1.5, 5.5]$ 上拟合方差幂律斜率，直接印证 $\operatorname{Var}(N(B_R))\sim R/\sqrt{\pi}\propto R$ 对照 Poisson 的 $R^2$；
 3. **二维环面 Poisson–Voronoi 镶嵌**：通过 $3\times 3$ 周期镜像拼接与 `scipy.spatial.Voronoi` 精确计算环面上所有胞腔的边数直方图、面积均值与周长均值，验证定理 10.13 的平均边数 $6$ 与周长公式 $4/\sqrt{\lambda}$。
 

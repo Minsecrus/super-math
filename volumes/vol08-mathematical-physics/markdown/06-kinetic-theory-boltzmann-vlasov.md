@@ -7,7 +7,7 @@
 
 ## 6.1 BBGKY 层级、Boltzmann 方程与 Lanford 定理
 
-考虑 $d$ 维空间 $\Omega = {\mathbb{R}}^d$（或环面 ${\mathbb{T}}^d$）中 $N$ 个直径为 $\varepsilon > 0$ 的全同弹性硬球，相空间构型域为 $\mathcal{D}_N^\varepsilon \coloneqq \{(X_N,V_N)\in(\Omega\times{\mathbb{R}}^d)^N : |x_i-x_j|>\varepsilon,\ \forall i\neq j\}$，其中 $Z_N=(z_1,\dots,z_N),\,z_i=(x_i,v_i)$。对称联合密度 $F_N(t,Z_N)$ 在 $\mathcal{D}_N^\varepsilon$ 内满足 Liouville 方程 $\partial_t F_N + \sum_{i=1}^N v_i\cdot\nabla_{x_i} F_N = 0$，在接触边界 $|x_i-x_j|=\varepsilon$（法向 $\nu \coloneqq (x_i-x_j)/\varepsilon\in\mathbb{S}^{d-1}$）上满足镜面反射连续性 $F_N(t,Z_N')=F_N(t,Z_N)$，反射速度为
+考虑 $d \ge 2$ 维空间 $\Omega = {\mathbb{R}}^d$（或环面 ${\mathbb{T}}^d$）中 $N$ 个直径为 $\varepsilon > 0$ 的全同弹性硬球，相空间构型域为 $\mathcal{D}_N^\varepsilon \coloneqq \{(X_N,V_N)\in(\Omega\times{\mathbb{R}}^d)^N : |x_i-x_j|>\varepsilon,\ \forall i\neq j\}$，其中 $Z_N=(z_1,\dots,z_N),\,z_i=(x_i,v_i)$。对称联合密度 $F_N(t,Z_N)$ 在 $\mathcal{D}_N^\varepsilon$ 内满足 Liouville 方程 $\partial_t F_N + \sum_{i=1}^N v_i\cdot\nabla_{x_i} F_N = 0$，在接触边界 $|x_i-x_j|=\varepsilon$（法向 $\nu \coloneqq (x_i-x_j)/\varepsilon\in\mathbb{S}^{d-1}$）上满足镜面反射连续性 $F_N(t,Z_N')=F_N(t,Z_N)$，反射速度为
 
 $$
 v_i' \coloneqq v_i - \bigl((v_i-v_j)\cdot\nu\bigr)\nu,
@@ -102,7 +102,7 @@ $$
 
 **证明.** 对 $I[\varphi] \coloneqq \iiint B\,(f'f_*'-ff_*)\varphi(v)\,\mathrm{d}\sigma\,\mathrm{d} v_*\,\mathrm{d} v$ 依次施作两类保测对合：(1) 交换标签 $(v,v_*,\sigma)\mapsto(v_*,v,-\sigma)$，得 $I[\varphi]=\iiint B\,(f'f_*'-ff_*)\varphi(v_*)\,\mathrm{d}\sigma\,\mathrm{d} v_*\,\mathrm{d} v$；(2) 碰撞前后对合 $(v,v_*,\sigma)\mapsto(v',v_*',k)$（$k=(v-v_*)/|v-v_*|$，Jacobian 绝对值为 $1$），保持 $B$ 不变并将 $f'f_*'-ff_*$ 反号，得 $I[\varphi]=-\iiint B\,(f'f_*'-ff_*)\varphi(v')\,\mathrm{d}\sigma\,\mathrm{d} v_*\,\mathrm{d} v$，再与 (1) 复合得 $-\varphi(v_*')$ 项。四式取平均即证 (6.5)。
 
-对碰撞不变量刻画，充分性显然。必要性：令 $\psi(v)\coloneqq\varphi(v)-\varphi(0)$（$\psi(0)=0$）。对任意 $v\perp w$，弹性碰撞 $(v+w,0)\mapsto(v,w)$ 给出正交可加性 $\psi(v+w)=\psi(v)+\psi(w)$。拆为奇偶部 $\psi=\psi_{\mathrm{odd}}+\psi_{\mathrm{even}}$：对等长正交向量 $v,w$，碰撞 $(v,w)\mapsto(\frac{v+w}{\sqrt{2}},\frac{v-w}{\sqrt{2}})$ 表明 $\psi_{\mathrm{even}}(v)=g(|v|^2)$ 仅依赖模长，而正交可加性化为 $g(r_1+r_2)=g(r_1)+g(r_2)$，由连续性得 $\psi_{\mathrm{even}}(v)=c|v|^2$。对奇部，由正交可加性及对任意方向单位向量 $e\perp v$ 构造正交分解 $u_\pm=\frac{1}{2}(v\pm|v|e)$，结合连续性推出全可加性 $\psi_{\mathrm{odd}}(x+y)=\psi_{\mathrm{odd}}(x)+\psi_{\mathrm{odd}}(y)$，故存在 $b\in{\mathbb{R}}^d$ 使 $\psi_{\mathrm{odd}}(v)=b\cdot v$。 $\blacksquare$
+对碰撞不变量刻画，充分性显然。必要性：令 $\psi(v)\coloneqq\varphi(v)-\varphi(0)$（$\psi(0)=0$）。对任意 $v\perp w$，弹性碰撞 $(v+w,0)\mapsto(v,w)$ 给出正交可加性 $\psi(v+w)=\psi(v)+\psi(w)$。拆为奇偶部 $\psi=\psi_{\mathrm{odd}}+\psi_{\mathrm{even}}$：对等长向量 $v,w$，碰撞 $(v,-v)\mapsto(w,-w)$ 表明 $\psi_{\mathrm{even}}(v)=g(|v|^2)$ 仅依赖模长，而正交可加性化为 $g(r_1+r_2)=g(r_1)+g(r_2)$，由连续性得 $\psi_{\mathrm{even}}(v)=c|v|^2$。对奇部，取 $u_\perp\perp u$ 使 $|u_\perp|=|u|$，则对 $s,t>0$，$su+\sqrt{st}\,u_\perp$ 与 $tu-\sqrt{st}\,u_\perp$ 正交，由正交可加性与奇性得 $\psi_{\mathrm{odd}}((s+t)u)=\psi_{\mathrm{odd}}(su)+\psi_{\mathrm{odd}}(tu)$；结合连续性，$\psi_{\mathrm{odd}}$ 在每条过原点的直线上线性，再沿标准正交基用正交可加性，即得 $b\in{\mathbb{R}}^d$ 使 $\psi_{\mathrm{odd}}(v)=b\cdot v$。 $\blacksquare$
 
 > [!IMPORTANT] 定理 6.4（Boltzmann H-定理与 Maxwellian 平衡态唯一性）
 > 设 $f(t,x,v)>0$ 为 ${\mathbb{T}}^d\times{\mathbb{R}}^d$ 上光滑快速衰减的 Boltzmann 方程 (6.4) 解且 $B>0$。定义**Boltzmann H-泛函** $H(f)(t)\coloneqq\iint_{{\mathbb{T}}^d\times{\mathbb{R}}^d} f\ln f\,\mathrm{d} x\,\mathrm{d} v$ 与**熵耗散泛函**
@@ -129,7 +129,7 @@ $$
 
 **证明.** 求导并代入 (6.4) 得 $\frac{\mathrm{d} H}{\mathrm{d} t}=\iint (\ln f+1)(-v\cdot\nabla_x f + Q(f,f))\,\mathrm{d} x\,\mathrm{d} v$。输运项为散度 $-v\cdot\nabla_x(f\ln f)$，在 ${\mathbb{T}}^d$ 上积分为零；碰撞项对 $1$ 积分为零，对 $\varphi=\ln f$ 用式 (6.5) 得 $\int Q(f,f)\ln f\,\mathrm{d} v = -D(f)$，证毕 (6.6)。由 $(a-b)\ln(a/b)\ge 0$ 仅在 $a=b$ 取等，故 $D(f)=0 \iff \ln f'+\ln f_*'=\ln f+\ln f_*$；由引理 6.3 与可积性（$c<0$）配方即得 (6.7)。
 
-若 $f=M_{\rho,u,T}$ 满足 (6.4)，则 $(\partial_t + v\cdot\nabla_x)\ln M_{\rho,u,T}=0$ 对所有 $v$ 成立。按 $v$ 的次数比较：三次项给出 $\nabla_x T=0$；二次项给出 $\partial_i u_j+\partial_j u_i=\frac{1}{T}\partial_t T\,\delta_{ij}$，在 ${\mathbb{T}}^d$ 上对 $\operatorname{div}_x u=\frac{d}{2T}\partial_t T$ 积分得 $\partial_t T=0$，再由周期域 Korn 恒等式 $\int_{{\mathbb{T}}^d}|\nabla_x u|^2\,\mathrm{d} x = \frac{1}{2}\int_{{\mathbb{T}}^d}|\nabla_x u+(\nabla_x u)^T|^2\,\mathrm{d} x - \int_{{\mathbb{T}}^d}(\operatorname{div}_x u)^2\,\mathrm{d} x = 0$ 知 $\nabla_x u=0$；一次与零次项继而给出 $\partial_t u=0,\,\nabla_x\rho=0,\,\partial_t\rho=0$。 $\blacksquare$
+若 $f=M_{\rho,u,T}$ 满足 (6.4)，则 $(\partial_t + v\cdot\nabla_x)\ln M_{\rho,u,T}=0$ 对所有 $v$ 成立。按 $v$ 的次数比较：三次项给出 $\nabla_x T=0$；二次项给出 $\partial_i u_j+\partial_j u_i=-\frac{1}{T}\partial_t T\,\delta_{ij}$，在 ${\mathbb{T}}^d$ 上对 $\operatorname{div}_x u=-\frac{d}{2T}\partial_t T$ 积分得 $\partial_t T=0$，再由周期域 Korn 恒等式 $\int_{{\mathbb{T}}^d}|\nabla_x u|^2\,\mathrm{d} x = \frac{1}{2}\int_{{\mathbb{T}}^d}|\nabla_x u+(\nabla_x u)^T|^2\,\mathrm{d} x - \int_{{\mathbb{T}}^d}(\operatorname{div}_x u)^2\,\mathrm{d} x = 0$ 知 $\nabla_x u=0$；一次与零次项继而给出 $\partial_t u=0,\,\nabla_x\rho=0,\,\partial_t\rho=0$。 $\blacksquare$
 
 > **注 6.5（DiPerna–Lions 重正化弱解）**：
 对大初值非齐次 Boltzmann 方程，二次项 $Q(f,f)$ 缺乏先验 $L^2$ 界。在 Grad 角截断与有限质量、能量、熵初值下，DiPerna–Lions 建立全局**重正化弱解**（renormalized solution）：取次线性函数 $\beta(f)=\ln(1+f)$ 使 $\partial_t\beta(f)+v\cdot\nabla_x\beta(f)=\frac{Q(f,f)}{1+f}$。其核心为：(1) 借熵耗散 $D(f)\in L^1_{t,x}$ 与不等式 $f'f_*'\le K ff_*+(\ln K)^{-1}(f'f_*'-ff_*)\ln\frac{f'f_*'}{ff_*}$ 控制 $\frac{Q^\pm}{1+f}$ 的 $L^1_{\mathrm{loc}}$ 一致可积性；(2) 借输运算子的**速度平均引理**（velocity averaging lemma）获得速度矩 $\int f_n\psi(v)\,\mathrm{d} v$ 的 $L^1$ 强紧性以通过非线性极限。
@@ -254,7 +254,7 @@ Guillen–Silvestre 证明了 Fisher 信息单调递减，彻底排除了爆破�
 > \langle I'(f),\, Q_L(f,f)\rangle = \frac{1}{2}\langle I'(f\otimes f),\, \widetilde{Q}_L(f\otimes f)\rangle. \tag{6.11}
 > $$
 >
-> (2) **单调性与全局正则性**：在 $d=3$ 中对 $\Psi(|z|)=|z|^{\gamma+2}$，只要 $|\gamma+2|\le\sqrt{19}$（涵盖库仑情形 $\gamma=-3$），沿空间齐次 Landau 流恒有 $\frac{\mathrm{d}}{\mathrm{d} t}I(f(t))\le 0$。故任意有限质量、能量与有限 Fisher 信息 $I(f_0)<\infty$ 的初值皆产生全局 $C^\infty$ 光滑解。
+> (2) **单调性与全局正则性**：在 $d=3$ 中对 $\Psi(|z|)=|z|^{\gamma+2}$，只要 $|\gamma|\le\sqrt{19}$（涵盖库仑情形 $\gamma=-3$），沿空间齐次 Landau 流恒有 $\frac{\mathrm{d}}{\mathrm{d} t}I(f(t))\le 0$。故任意有限质量、能量与有限 Fisher 信息 $I(f_0)<\infty$ 的初值皆产生全局 $C^\infty$ 光滑解。
 
 **证明（提升恒等式与球面几何机制）.** 对零积分微扰 $g$，变分得 $\langle I'(f),g\rangle=\int g|\nabla\ln f|^2\,\mathrm{d} v + 2\int f\nabla\ln f\cdot\nabla(g/f)\,\mathrm{d} v$。令 $F=f\otimes f,\,G=\widetilde{Q}_L F$，因 $\nabla_V\ln F=(\nabla\ln f,\nabla\ln f_*)$ 且 $\nabla_v\ln f_*=0,\,\nabla_{v_*}\ln f=0$，展开得
 
@@ -268,7 +268,7 @@ $$
 
 由对称性 $G(v,v_*)=G(v_*,v)$ 先对 $v_*$ 积分即得 $2\langle I'(f),Q_L(f,f)\rangle$，证毕 (6.11)。
 
-对 (2)，在质心–相对坐标 $c=\frac{v+v_*}{2},\,z=v-v_*$ 下，$\widetilde{Q}_L$ 退化为每个固定 $(c,r=|z|)$ 球面上的加权 Laplace–Beltrami 算子 $4\Psi(r)\Delta_{\mathbb{S}^2_r}$。将总 Fisher 信息拆为质心、径向与球面分量：$\partial_c$ 与 $\widetilde{Q}_L$ 交换，故质心分量递减；$\partial_r$ 与 $\Psi(r)\Delta_{\mathbb{S}^2}$ 产生幅度正比于 $|r\Psi'(r)/\Psi(r)|=|\gamma+2|$ 的交换子项。利用球面 $\mathbb{S}^2$ 的正 Ricci 曲率与 Bakry–Émery 二阶梯度耗散，当 $|\gamma+2|\le\sqrt{19}$ 时球面耗散完全吸收径向交换子，从而 $\langle I'(F),\widetilde{Q}_L F\rangle\le 0$，由 (6.11) 得 $\frac{\mathrm{d}}{\mathrm{d} t}I(f)\le 0$。最后由三维 Sobolev 嵌入 $\dot{H}^1({\mathbb{R}}^3)\hookrightarrow L^6({\mathbb{R}}^3)$ 得 $\|f(t)\|_{L^3}=\|\sqrt{f}\|_{L^6}^2\le\frac{C_{\mathrm{Sob}}}{4}I(f_0)$，一致 $L^3$ 界排除了 (6.9) 中 $L^p$（$p>3/2$）爆破，确保 $\bar{a}[f]$ 局部一致椭圆且 Hölder 连续，经抛物 Schauder 估计自举即获全局光滑解。 $\blacksquare$
+对 (2)，在质心–相对坐标 $c=\frac{v+v_*}{2},\,z=v-v_*$ 下，$\widetilde{Q}_L$ 退化为每个固定 $(c,r=|z|)$ 球面上的加权 Laplace–Beltrami 算子 $4\Psi(r)\Delta_{\mathbb{S}^2_r}=4r^\gamma\Delta_{\mathbb{S}^2}$。将总 Fisher 信息拆为质心、径向与球面分量：$\partial_c$ 与 $\widetilde{Q}_L$ 交换，故质心分量递减；$\partial_r$ 与 $r^\gamma\Delta_{\mathbb{S}^2}$ 产生幅度正比于 $|\gamma|$ 的交换子项。利用球面 $\mathbb{S}^2$ 的正 Ricci 曲率与 Bakry–Émery 二阶梯度耗散，当 $|\gamma|\le\sqrt{19}$ 时球面耗散完全吸收径向交换子，从而 $\langle I'(F),\widetilde{Q}_L F\rangle\le 0$，由 (6.11) 得 $\frac{\mathrm{d}}{\mathrm{d} t}I(f)\le 0$。最后由三维 Sobolev 嵌入 $\dot{H}^1({\mathbb{R}}^3)\hookrightarrow L^6({\mathbb{R}}^3)$ 得 $\|f(t)\|_{L^3}=\|\sqrt{f}\|_{L^6}^2\le\frac{C_{\mathrm{Sob}}}{4}I(f_0)$，一致 $L^3$ 界排除了 (6.9) 中 $L^p$（$p>3/2$）爆破，确保 $\bar{a}[f]$ 局部一致椭圆且 Hölder 连续，经抛物 Schauder 估计自举即获全局光滑解。 $\blacksquare$
 
 转向空间非齐次动理学方程时，碰撞或扩散算子仅作用于速度 $v$ 而对空间 $x$ 退化。**亚热化**（hypocoercivity）框架通过退化耗散与自由输运的交换子恢复全相空间矫顽性，与卷十第 15 章欠阻尼 Langevin 采样器的相空间指数混合属于同一几何结构。
 
@@ -391,7 +391,7 @@ $$
 
 #### 例 6.12（BGK 模型与单原子气体 Prandtl 数对比）
 
-对单弛豫时间 BGK 算子 $\mathcal{L}_{\mathrm{BGK}}g\coloneqq\nu_0(g-P_{\operatorname{ker}}g)$，有 $\widehat{A}=\nu_0^{-1}A,\,\widehat{B}=\nu_0^{-1}B$。利用标准高斯矩 $\mathbb{E}[|V|^2]=d,\,\mathbb{E}[|V|^4]=d(d+2),\,\mathbb{E}[|V|^6]=d(d+2)(d+4)$ 算得 $\int A:A\,M_1=(d-1)(d+2)$ 与 $\int|B|^2 M_1=\frac{d(d+2)}{2}$，代入 (6.18) 得 $\mu_{\mathrm{BGK}}=p/\nu_0$、$\kappa_{\mathrm{BGK}}=\frac{d+2}{2}p/\nu_0$。三维定压比热 $c_p=\frac{5}{2}$，故 $\mathrm{Pr}_{\mathrm{BGK}}=\frac{c_p\mu}{\kappa}=1$；而真实 Maxwell 分子算子对二次、三次球谐特征函数 $A,B$ 的特征值比为 $\lambda_B/\lambda_A=\frac{2}{3}$，给出 $\mathrm{Pr}=\frac{2}{3}$，与单原子稀有气体实验一致。
+对单弛豫时间 BGK 算子 $\mathcal{L}_{\mathrm{BGK}}g\coloneqq\nu_0(g-P_{\operatorname{ker}}g)$，有 $\widehat{A}=\nu_0^{-1}A,\,\widehat{B}=\nu_0^{-1}B$。利用标准高斯矩 $\mathbb{E}[|V|^2]=d,\,\mathbb{E}[|V|^4]=d(d+2),\,\mathbb{E}[|V|^6]=d(d+2)(d+4)$ 算得 $\int A:A\,M_1=(d-1)(d+2)$ 与 $\int|B|^2 M_1=\frac{d(d+2)}{2}$，代入 (6.18) 得 $\mu_{\mathrm{BGK}}=p/\nu_0$、$\kappa_{\mathrm{BGK}}=\frac{d+2}{2}p/\nu_0$。三维定压比热 $c_p=\frac{5}{2}$，故 $\mathrm{Pr}_{\mathrm{BGK}}=\frac{c_p\mu}{\kappa}=1$；而真实 Maxwell 分子算子对二次、三次多项式特征函数 $A,B$ 的特征值比为 $\lambda_B/\lambda_A=\frac{2}{3}$，给出 $\mathrm{Pr}=\frac{2}{3}$，与单原子稀有气体实验一致。
 
 > [!IMPORTANT] 定理 6.13（BGL 不可压 NSF 标度与 Golse–Saint-Raymond 严格极限）
 > 在不可压扩散标度 $\mathrm{St}=\mathrm{Ma}=\mathrm{Kn}=\varepsilon$（$\mathrm{Re}=O(1)$）下，围绕全局 Maxwellian $M(v)=(2\pi)^{-d/2}e^{-|v|^2/2}$ 考虑涨落 $f_\varepsilon=M(1+\varepsilon g_\varepsilon)$ 满足的方程
@@ -462,15 +462,15 @@ $$
 >   D(k,\omega) \coloneqq 1 - \frac{1}{|k|^2}\int_{{\mathbb{R}}^d}\frac{k\cdot\nabla_v f^0(v)}{k\cdot v - \omega}\,\mathrm{d} v. \tag{6.24}
 > $$
 >
-> 记一维边缘分布 $f^0_{\hat{k}}(w)\coloneqq\int_{v\cdot\hat{k}=w} f^0(v)\,\mathrm{d} v_\perp$（$\hat{k}=k/|k|$）。则波数 $k$ 存在指数增长不稳定模（$\exists\operatorname{Im}\omega>0$ 使 $D(k,\omega)=0$），当且仅当 Nyquist 曲线 $\Lambda_{\hat{k}}(c)\coloneqq\mathrm{p.v.}\int_{\mathbb{R}}\frac{(f^0_{\hat{k}})'(w)}{w-c}\,\mathrm{d} w + i\pi(f^0_{\hat{k}})'(c)$ 在 $(|k|^2,+\infty)$ 处由下向上穿越实轴，特别地对应存在局部极小值点 $w_0$ 满足**Penrose 判准**：
+> 记一维边缘分布 $f^0_{\hat{k}}(w)\coloneqq\int_{v\cdot\hat{k}=w} f^0(v)\,\mathrm{d} v_\perp$（$\hat{k}=k/|k|$）。波数 $k$ 的指数增长不稳定模对应 $D(k,\omega)=0$ 在 $\operatorname{Im}\omega>0$ 中的根，其个数等于 Nyquist 曲线 $\Lambda_{\hat{k}}(c)\coloneqq\mathrm{p.v.}\int_{\mathbb{R}}\frac{(f^0_{\hat{k}})'(w)}{w-c}\,\mathrm{d} w + i\pi(f^0_{\hat{k}})'(c)$ 在射线 $(|k|^2,+\infty)$ 上由下向上与由上向下穿越实轴的次数之差。因此，不稳定模存在时必有局部极小值点 $w_0$ 满足**Penrose 判准**：
 >
 > $$
 > \int_{-\infty}^{+\infty}\frac{f^0_{\hat{k}}(w) - f^0_{\hat{k}}(w_0)}{(w - w_0)^2}\,\mathrm{d} w > |k|^2. \tag{6.25}
 > $$
 >
-> 特别地，一切单峰分布（如 Maxwellian）对所有波数均线性稳定。
+> 当 $f^0_{\hat{k}}$ 的极大值点均为全局最大值点时（如对称双峰分布），该判准也是充分的。特别地，一切单峰分布（如 Maxwellian）对所有波数均线性稳定。
 
-**证明.** 由 $\widetilde{E}_k=-\frac{ik}{|k|^2}\widetilde{\rho}_k$，变换 (6.23) 得 $(-i\omega+ik\cdot v)\widehat{h}_k-\frac{ik\cdot\nabla_v f^0}{|k|^2}\widehat{\rho}_k=\widetilde{h}_k(0,v)$；除以 $i(k\cdot v-\omega)$ 并对 $v$ 积分即证 (6.24)。沿 $v=w\hat{k}+v_\perp$ 分解得 $D(k,\omega)=1-|k|^{-2}G_{\hat{k}}(\omega/|k|)$，其中 $G_{\hat{k}}(\zeta)\coloneqq\int_{\mathbb{R}}\frac{(f^0_{\hat{k}})'(w)}{w-\zeta}\,\mathrm{d} w$ 在上半平面 $\mathbb{H}_+$ 全纯且 $|\zeta|\to\infty$ 时趋零。由 Sokhotski–Plemelj 公式得边界值 $G_{\hat{k}}(c+i0^+)=\Lambda_{\hat{k}}(c)$。依辐角原理，$G_{\hat{k}}(\zeta)=|k|^2$ 在 $\mathbb{H}_+$ 有根当且仅当闭曲线 $\Lambda_{\hat{k}}({\mathbb{R}})$ 环绕正实点 $|k|^2$。曲线仅在临界点 $(f^0_{\hat{k}})'(w_0)=0$ 交实轴，此处分部积分得 $\Lambda_{\hat{k}}(w_0)=\int_{\mathbb{R}}\frac{f^0_{\hat{k}}(w)-f^0_{\hat{k}}(w_0)}{(w-w_0)^2}\,\mathrm{d} w$。全局最大值点处该积分非正，故单峰分布必稳定；仅局部极小值点且满足 (6.25) 时曲线跨越 $(|k|^2,+\infty)$ 环绕 $|k|^2$，诱发不稳定根。 $\blacksquare$
+**证明.** 由 $\widetilde{E}_k=-\frac{ik}{|k|^2}\widetilde{\rho}_k$，变换 (6.23) 得 $(-i\omega+ik\cdot v)\widehat{h}_k-\frac{ik\cdot\nabla_v f^0}{|k|^2}\widehat{\rho}_k=\widetilde{h}_k(0,v)$；除以 $i(k\cdot v-\omega)$ 并对 $v$ 积分即证 (6.24)。沿 $v=w\hat{k}+v_\perp$ 分解得 $D(k,\omega)=1-|k|^{-2}G_{\hat{k}}(\omega/|k|)$，其中 $G_{\hat{k}}(\zeta)\coloneqq\int_{\mathbb{R}}\frac{(f^0_{\hat{k}})'(w)}{w-\zeta}\,\mathrm{d} w$ 在上半平面 $\mathbb{H}_+$ 全纯且 $|\zeta|\to\infty$ 时趋零。由 Sokhotski–Plemelj 公式得边界值 $G_{\hat{k}}(c+i0^+)=\Lambda_{\hat{k}}(c)$。依辐角原理，$G_{\hat{k}}(\zeta)=|k|^2$ 在 $\mathbb{H}_+$ 的根数等于闭曲线 $\Lambda_{\hat{k}}({\mathbb{R}})$ 关于正实点 $|k|^2$ 的卷绕数，即它在 $(|k|^2,+\infty)$ 上由下向上与由上向下穿越实轴的次数之差。曲线仅在临界点 $(f^0_{\hat{k}})'(w_0)=0$ 交实轴，此处分部积分得 $\Lambda_{\hat{k}}(w_0)=\int_{\mathbb{R}}\frac{f^0_{\hat{k}}(w)-f^0_{\hat{k}}(w_0)}{(w-w_0)^2}\,\mathrm{d} w$。曲线在局部极小值点处向上穿越，在局部极大值点处向下穿越，故有根时必存在满足 (6.25) 的极小值点。全局最大值点处该积分非正，故单峰分布必稳定；极大值点均为全局最大值点时，$(|k|^2,+\infty)$ 上没有向下的穿越，(6.25) 即保证卷绕数为正。 $\blacksquare$
 
 > [!IMPORTANT] 定理 6.16（线性与非线性 Landau 阻尼（Mouhot–Villani 定理））
 > (1) **线性 Landau 阻尼**：设 $f^0$ 满足一致 Penrose 稳定条件 $\inf_{k\neq 0,\operatorname{Im}\omega\ge 0}|D(k,\omega)|\ge\kappa_0>0$，且 $f^0$ 与 $h_0$ 在复带 $|\operatorname{Im} v|<\lambda$ 上解析。则存在 $\lambda'\in(0,\lambda)$ 使线性解 (6.23) 满足
@@ -481,9 +481,9 @@ $$
 >   \|E(t)\|_{L^2({\mathbb{T}}^d)}\le C e^{-\lambda' t}, \tag{6.26}
 > $$
 >
-> 而 $h(t,x,v)$ 呈相空间丝化振荡（$\|\nabla_v h(t)\|_{L^2}\sim t$），仅弱收敛至空间平均 $\int_{{\mathbb{T}}^d} h_0\,\mathrm{d} x$。
+> 而 $h(t,x,v)$ 呈相空间丝化振荡（$\|\nabla_v h(t)\|_{L^2}\sim t$），仅弱收敛至空间平均 $\frac{1}{|{\mathbb{T}}^d|}\int_{{\mathbb{T}}^d} h_0\,\mathrm{d} x$。
 >
-> (2) **非线性 Landau 阻尼**：若 $f^0$ 为解析或 Gevrey-$s$（$s<3$，即 $|\widehat{f^0}(\eta)|\lesssim e^{-\lambda|\eta|^{1/s}}$）稳定平衡态，则对充分小的同阶初始扰动 $h_0$，非线性 Vlasov–Poisson 解全局存在，电场以指数（或伸展指数 $e^{-\lambda' t^{1/s}}$）速率衰减至零，且 $f(t,x,v)\rightharpoonup f_\infty(v)$（$t\to\pm\infty$）。
+> (2) **非线性 Landau 阻尼**：若 $f^0$ 为解析或 Gevrey-$s$（$s<3$，即 $|\widehat{f^0}(\eta)|\lesssim e^{-\lambda|\eta|^{1/s}}$）稳定平衡态，则对充分小的同阶初始扰动 $h_0$，非线性 Vlasov–Poisson 解全局存在，电场以指数（或伸展指数 $e^{-\lambda' t^{1/s}}$）速率衰减至零，且 $f(t,x,v)\rightharpoonup f_{\pm\infty}(v)$（$t\to\pm\infty$）。
 
 **证明（线性机制与非线性回波概述）.** 对 (1)，纯自由输运解 $\widetilde{h}_k^{\mathrm{free}}(t,v)=\widetilde{h}_{0,k}(v)e^{-ik\cdot vt}$ 给出 $\widetilde{\rho}_k^{\mathrm{free}}(t)=\widehat{h}_{0,k}(kt)$，由解析性知 $|\widetilde{\rho}_k^{\mathrm{free}}(t)|\le C_0 e^{-\lambda|k|t}$。将 (6.24) 逆变换为 Volterra 方程 $\widetilde{\rho}_k(t)+\int_0^t K_k(t-s)\widetilde{\rho}_k(s)\,\mathrm{d} s=\widetilde{\rho}_k^{\mathrm{free}}(t)$，其中 $K_k(\tau)=\tau\widehat{f^0}(k\tau)=O(\tau e^{-\lambda|k|\tau})$。因 $D(k,\omega)=1+\int_0^\infty e^{i\omega\tau}K_k(\tau)\,\mathrm{d}\tau$ 在 $\operatorname{Im}\omega\ge 0$ 有一致下界 $\kappa_0$，其可解析延拓至某闭半平面 $\operatorname{Im}\omega\ge-\lambda'|k|$（$\lambda'\in(0,\lambda)$）且无零点。乘权 $e^{\lambda'|k|t}$ 后在 $L^2_t$ 中由 Plancherel 定理直接求逆，立证 (6.26)。
 
@@ -576,6 +576,6 @@ assert abs(l2_2[-1] - l2_2[0]) / l2_2[0] < 5e-3
 1. **6.1** **[基础]**  设碰撞核 $B(|v-v_*|,\cos\theta)>0$ 对几乎所有参数严格为正，$f(v)>0$ 为快速衰减光滑分布函数。请独立利用四重对合变量代换，验证 $\int_{{\mathbb{R}}^d} Q(f,f)\,\varphi(v)\,\mathrm{d} v = 0$ 对 $\varphi\in\{1,v_1,\dots,v_d,|v|^2\}$ 成立，并严格证明熵耗散 $D(f)=0$ 当且仅当 $f$ 为某个 Maxwellian 分布 $M_{\rho,u,T}(v)$。
 2. **6.2** **[基础]**  考虑空间齐次 BGK 松弛模型 $\partial_t f(t,v) = \nu\bigl(M[f](v) - f(t,v)\bigr)$（常数 $\nu>0$），其中 $M[f]$ 是与 $f$ 具有相同质量 $\rho$、体速度 $u$ 与温度 $T$ 的 Maxwellian 分布。证明 $\rho,u,T$ 随时间严格守恒，求出任意初值 $f_0(v)$ 时的精确闭式解 $f(t,v)$，并利用凸性证明相对熵 $H(f(t)\mid M[f_0])$ 以不低于 $\nu$ 的指数速率单调衰减。
 3. **6.3** **[进阶]**  对标度化 Boltzmann 方程 $\partial_t f_\varepsilon + v\cdot\nabla_x f_\varepsilon = \varepsilon^{-1} Q(f_\varepsilon,f_\varepsilon)$ 作 Hilbert 展开 $f_\varepsilon = f_0 + \varepsilon f_1 + \cdots$。已知零阶项为局域 Maxwellian $M_{\rho,u,T}(v)$，请直接计算 $M_{\rho,u,T}$ 的前几阶速度矩，由一阶方程的碰撞不变量正交条件完整导出 $d$ 维可压 Euler 方程组 (6.16)，并证明三维情形线性声波的绝热传播速度为 $c_s = \sqrt{\frac{5}{3} T}$。
-4. **6.4** **[进阶]**  对一维周期域上的 Vlasov–Poisson 方程在空间齐次平衡态 $f^0(v)$ 附近线性化，应用空间 Fourier 变换与时间 Laplace 变换推导色散函数 $D(k,\omega) = 1 - \frac{1}{k^2}\int_{\mathbb{R}}\frac{(f^0)'(v)}{v-\omega/k}\,\mathrm{d} v$（$\operatorname{Im}\omega>0$）。结合 Sokhotski–Plemelj 公式与辐角原理，证明 Penrose 稳定性判准 (6.25)，并对对称双峰分布说明不稳定波数区间 $(0, k_{\mathrm{crit}})$ 的产生机制。
+4. **6.4** **[进阶]**  对一维周期域上的 Vlasov–Poisson 方程在空间齐次平衡态 $f^0(v)$ 附近线性化，应用空间 Fourier 变换与时间 Laplace 变换推导色散函数 $D(k,\omega) = 1 - \frac{1}{k^2}\int_{\mathbb{R}}\frac{(f^0)'(v)}{v-\omega/k}\,\mathrm{d} v$（$\operatorname{Im}\omega>0$）。结合 Sokhotski–Plemelj 公式与辐角原理，证明不稳定模存在时必有局部极小值点满足 Penrose 判准 (6.25)，并对对称双峰分布说明不稳定波数区间 $(0, k_{\mathrm{crit}})$ 的产生机制。
 5. **6.5** **[挑战]**  考虑二维欧氏空间 ${\mathbb{R}}^2$ 上 Vlasov 方程的正则化库仑力核 $K_\delta(x) \coloneqq \frac{1}{2\pi}\frac{x}{|x|^2+\delta^2}$（$\delta>0$）。计算 $K_\delta$ 关于欧氏范数的精确 Lipschitz 常数 $L_\delta = \sup_x \|\nabla K_\delta(x)\|_2$，应用 Dobrušin 稳定性证明两弱解间的 $W_1$ 估计；进而设经验测度初值满足 $W_1(\mu_N(0),f_0)\le C N^{-\alpha}$（$\alpha>0$），求在有限时间 $[0,T]$ 上保证 $W_1(\mu_N^{\delta_N}(t), f^{\delta_N}(t))\to 0$ 所需的截断尺度 $\delta_N$ 下界阶，并说明其对数瓶颈的根源。
 6. **6.6** **[编程]**  编写自包含 Python（NumPy/SciPy）程序，用时间分裂半拉格朗日法模拟 1D1V 对称暖双流平衡态 $f^0(v)=\frac{1}{2\sqrt{2\pi}\sigma}\bigl(e^{-(v-u_0)^2/(2\sigma^2)}+e^{-(v+u_0)^2/(2\sigma^2)}\bigr)$（取 $u_0=1.5,\,\sigma=0.4,\,k=0.5$）在微小余弦扰动下的双流不稳定性。计算 Penrose 临界波数 $k_{\mathrm{crit}}$ 验证 $k < k_{\mathrm{crit}}$，借色散函数求根获得理论增长率 $\gamma_{\mathrm{th}}$，在指数增长窗口内拟合电场 $L^2$ 范数的数值增长率 $\gamma_{\mathrm{num}}$，并以断言验证相对误差小于 $1\%$ 且微观 $L^2$ 范数近似守恒。

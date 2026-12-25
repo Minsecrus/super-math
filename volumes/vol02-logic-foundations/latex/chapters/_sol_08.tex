@@ -60,9 +60,9 @@
 \begin{solution}[\ref{ex:ch8-5}]
   假设 $\mathrm{ZF}+(V=L)$（从而 AC 亦成立）。固定任意无限基数 $\kappa$，显然 $2^\kappa\ge\kappa^+$；以下证 $2^\kappa\le\kappa^+$，更具体地证明 $\mathcal{P}(\kappa)\subseteq L_{\kappa^+}$。
 
-  任取子集 $a\subseteq\kappa$。$a\in L_{\kappa^+}$ 正是要证的结论，不可预先假设；由 $V=L$，把反射原理用于层级 $\{L_\beta\}$，可取极限序数 $\theta>\kappa$ 使 $a\in L_\theta$ 且 $L_\theta\models T_0$（$T_0$ 为凝聚引理所用的有限 ZF 片段）。
+  任取子集 $a\subseteq\kappa$，要证 $a\in L_{\kappa^+}$。由 $V=L$，把反射原理用于层级 $\{L_\beta\}$，可取极限序数 $\theta>\kappa$ 使 $a\in L_\theta$ 且 $L_\theta\models T_0$（$T_0$ 为凝聚引理所用的有限 ZF 片段）。
 
-  令 $X\coloneqq\kappa\cup\{a\}\subseteq L_\theta$。对 $(L_\theta,\in)$ 的每条公式 $\exists y\,\varphi(y,\vec x)$ 配备 Skolem 函数（取 $<_L$-最小见证元），令 $M\prec L_\theta$ 为包含 $X$ 的最小初等子结构。因语言 $\mathcal{L}_\in$ 可数且 $|X|=\kappa\ge\aleph_0$，向下 L\"owenheim--Skolem 估计给出
+  令 $X\coloneqq\kappa\cup\{a\}\subseteq L_\theta$。对 $(L_\theta,\in)$ 的每条公式 $\exists y\,\varphi(y,\vec x)$，以 $<_L$-最小见证元定义 Skolem 函数，令 $M\prec L_\theta$ 为包含 $X$ 的最小初等子结构。因语言 $\mathcal{L}_\in$ 可数且 $|X|=\kappa\ge\aleph_0$，向下 L\"owenheim--Skolem 估计给出
   \[
     |M| \;=\; \max(|X|,\aleph_0) \;=\; \kappa.
   \]

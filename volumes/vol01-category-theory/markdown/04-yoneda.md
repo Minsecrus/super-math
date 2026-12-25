@@ -312,7 +312,7 @@ $$
 #### 例 4.14（经典泛元素一览）
 
 - 遗忘函子 $U : \mathbf{Grp} \to \mathbf{Set}$ 由 $\mathbb{Z}$ 表示，泛元素为生成元 $1 \in \mathbb{Z}$（对任意 $g \in G$ 有唯一群同态 $\phi : \mathbb{Z} \to G$ 使 $\phi(1) = g$）。另一生成元 $-1 \in \mathbb{Z}$ 同样是泛元素，且由推论 4.8 知 $H^{\mathbb{Z}} \cong U$ 的自然同构恰有 $|\operatorname{Aut}_{\mathbf{Grp}}(\mathbb{Z})| = 2$ 个，即对应 $\pm 1$。
-- 遗忘函子 $U : \mathbf{Ring} \to \mathbf{Set}$ 的泛元素是不定元 $x \in \mathbb{Z}[x]$；幂集函子 $\mathcal{P} : \mathbf{Set}^{\mathrm{op}} \to \mathbf{Set}$ 的泛元素是子集 $\{\top\} \in \mathcal{P}(\Omega)$（注意不是元素 $\top \in \Omega$，而是子集分类子 $\{\top\} \subseteq \Omega$）。
+- 遗忘函子 $U : \mathbf{Ring} \to \mathbf{Set}$ 的泛元素是不定元 $x \in \mathbb{Z}[x]$；幂集函子 $\mathcal{P} : \mathbf{Set}^{\mathrm{op}} \to \mathbf{Set}$ 的泛元素是子集 $\{\top\} \in \mathcal{P}(\Omega)$（注意是单点子集 $\{\top\} \subseteq \Omega$，而非元素 $\top \in \Omega$）。
 - 双线性函子 $\operatorname{Bilin}(V, W; -)$ 的泛元素正是泛双线性映射 $\otimes : V\times W \to V \otimes_k W$；拓扑积预层 $\mathbf{Top}(-, X) \times \mathbf{Top}(-, Y)$ 的泛元素正是双投影对 $(p_1 : X\times Y \to X,\; p_2 : X\times Y \to Y)$。
 - **$G$-扭子（$G$-torsor）与仿射空间**：左 $G$-集合 $E : BG \to \mathbf{Set}$ 可表当且仅当它是自由且传递的非空 $G$-集合，即“忘记了单位元的群”。例如 $n$ 维实仿射空间 $\mathbb{A}^n$ 是加法群 $\mathbb{R}^n$ 的扭子；任选一个原点 $o \in \mathbb{A}^n$ 作为泛元素，就建立了同构 $\mathbb{R}^n \cong \mathbb{A}^n$（坐标化）。
 

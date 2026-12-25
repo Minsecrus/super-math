@@ -355,7 +355,7 @@ Pell 方程的基本解与代数数的有理逼近由\idxtarget{idx:ch11-continu
 对奇素数 $p$ 与 $a \in \Z$，Legendre 符号 $\bigl(\frac ap\bigr)$ 在 $p \mid a$ 时为 $0$，在 $a$ 是模 $p$ 的非零平方时为 $1$，否则为 $-1$。
 
 \begin{proposition}[二次域中的分解律]\label{prop:ch11-quadratic-split}
-  设 $K = \Q(\sqrt d)$，$d$ 无平方因子。(1) 奇素数 $p$：若 $p \mid d$，则 $(p) = (p, \sqrt d)^2$ 分歧；若 $\bigl(\frac dp\bigr) = 1$，取 $a^2 \equiv d \pmod p$，则 $(p) = (p, a+\sqrt d)(p, a-\sqrt d)$ 分裂；若 $\bigl(\frac dp\bigr) = -1$，$(p)$ 惯性。(2) $p = 2$：$d \equiv 2, 3 \pmod 4$ 时分歧；$d \equiv 1 \pmod 8$ 时分裂；$d \equiv 5 \pmod 8$ 时惯性。特别地，$p$ 分歧当且仅当 $p \mid d_K$。
+  设 $d \neq 0, 1$ 为无平方因子整数，$K = \Q(\sqrt d)$。(1) 奇素数 $p$：若 $p \mid d$，则 $(p) = (p, \sqrt d)^2$ 分歧；若 $\bigl(\frac dp\bigr) = 1$，取 $a^2 \equiv d \pmod p$，则 $(p) = (p, a+\sqrt d)(p, a-\sqrt d)$ 分裂；若 $\bigl(\frac dp\bigr) = -1$，$(p)$ 惯性。(2) $p = 2$：$d \equiv 2, 3 \pmod 4$ 时分歧；$d \equiv 1 \pmod 8$ 时分裂；$d \equiv 5 \pmod 8$ 时惯性。特别地，$p$ 分歧当且仅当 $p \mid d_K$。
 \end{proposition}
 
 \begin{proof}
@@ -521,7 +521,7 @@ Pell 方程的基本解与代数数的有理逼近由\idxtarget{idx:ch11-continu
 在 Galois 扩张中，素理想的分裂、惯性与分歧行为完全由 Galois 群中的一串子群链控制。
 
 \begin{definition}[分解群、惯性群与高阶分歧群]\label{def:ch11-hilbert-groups}
-  \idxtarget{idx:ch11-hilbert-ramification}设 $L/K$ 为数域（或局部域）的有限 Galois 扩张，$G = \Gal(L/K)$，$\fP$ 为 $\OO_L$ 中位于 $\fp \subset \OO_K$ 上方的非零素理想，记剩余域 $\kappa_\fP = \OO_L/\fP$、$\kappa_\fp = \OO_K/\fp$。定义：
+  \idxtarget{idx:ch11-hilbert-ramification}设 $L/K$ 为数域（或非阿基米德局部域）的有限 Galois 扩张，$G = \Gal(L/K)$，$\fP$ 为 $\OO_L$ 中位于 $\fp \subset \OO_K$ 上方的非零素理想，记剩余域 $\kappa_\fP = \OO_L/\fP$、$\kappa_\fp = \OO_K/\fp$。定义：
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
     \item \textbf{分解群}（decomposition group）$D_\fP \coloneqq \{\sigma \in G : \sigma(\fP) = \fP\}$；
     \item \textbf{惯性群}（inertia group）$I_\fP \coloneqq \{\sigma \in D_\fP : \sigma(x) \equiv x \pmod\fP,\ \forall x \in \OO_L\}$；
@@ -551,7 +551,7 @@ Pell 方程的基本解与代数数的有理逼近由\idxtarget{idx:ch11-continu
 \begin{proof}
   (1) 由定理~\ref{thm:ch11-efg}，$G$ 在 $\fp$ 上方的 $g$ 个素理想上传递作用，稳定子恰为 $D_\fP$，故 $[G : D_\fP] = g$，$|D_\fP| = n/g = ef$；共轭公式直接验证。
 
-  (2) 约化同态的核按定义即 $I_\fP$。下证满射性：$\kappa_\fP/\kappa_\fp$ 是有限域的有限扩张，存在本原元 $\bar\alpha \in \kappa_\fP$ 使 $\kappa_\fP = \kappa_\fp(\bar\alpha)$。由中国剩余定理，取 $\alpha \in \OO_L$ 满足 $\alpha \bmod \fP = \bar\alpha$ 且对 $\fp$ 上方一切 $\fP' \neq \fP$ 有 $\alpha \in \fP'$。令 $P(x) = \prod_{\tau \in G}(x - \tau(\alpha)) \in \OO_K[x]$。若 $\tau \notin D_\fP$，则 $\tau^{-1}(\fP) \neq \fP$，故 $\alpha \in \tau^{-1}(\fP)$，即 $\tau(\alpha) \in \fP$。于是模 $\fP$ 后 $\bar P(x) = x^{n - |D_\fP|} \prod_{\tau \in D_\fP}(x - \overline{\tau(\alpha)})$。$\bar\alpha$ 在 $\kappa_\fp$ 上的极小多项式 $\bar m$ 整除 $\bar P$；因 $\bar\alpha \neq 0$，$\bar m$ 的每个根都是某个 $\overline{\tau(\alpha)}$（$\tau \in D_\fP$）。因此 $\Gal(\kappa_\fP/\kappa_\fp)$ 的每个元都将 $\bar\alpha$ 映至某个 $\overline{\tau(\alpha)}$，即由 $\tau \in D_\fP$ 的约化诱导。由此 $|I_\fP| = |D_\fP|/[\kappa_\fP : \kappa_\fp] = ef/f = e$。完备化同构由定理~\ref{thm:ch11-extension} 中 $[L_\fP : K_\fp] = ef = |D_\fP|$ 及 $D_\fP$ 连续作用于 $L_\fP$ 得出。
+  (2) 约化同态的核按定义即 $I_\fP$。下证满射性：$\kappa_\fP/\kappa_\fp$ 是有限域的有限扩张，存在非零本原元 $\bar\alpha \in \kappa_\fP^\times$ 使 $\kappa_\fP = \kappa_\fp(\bar\alpha)$。由中国剩余定理，取 $\alpha \in \OO_L$ 满足 $\alpha \bmod \fP = \bar\alpha$ 且对 $\fp$ 上方一切 $\fP' \neq \fP$ 有 $\alpha \in \fP'$。令 $P(x) = \prod_{\tau \in G}(x - \tau(\alpha)) \in \OO_K[x]$。若 $\tau \notin D_\fP$，则 $\tau^{-1}(\fP) \neq \fP$，故 $\alpha \in \tau^{-1}(\fP)$，即 $\tau(\alpha) \in \fP$。于是模 $\fP$ 后 $\bar P(x) = x^{n - |D_\fP|} \prod_{\tau \in D_\fP}(x - \overline{\tau(\alpha)})$。$\bar\alpha$ 在 $\kappa_\fp$ 上的极小多项式 $\bar m$ 整除 $\bar P$；因 $\bar\alpha \neq 0$，$\bar m$ 的每个根都是某个 $\overline{\tau(\alpha)}$（$\tau \in D_\fP$）。因此 $\Gal(\kappa_\fP/\kappa_\fp)$ 的每个元都将 $\bar\alpha$ 映至某个 $\overline{\tau(\alpha)}$，即由 $\tau \in D_\fP$ 的约化诱导。由此 $|I_\fP| = |D_\fP|/[\kappa_\fP : \kappa_\fp] = ef/f = e$。完备化同构由定理~\ref{thm:ch11-extension} 中 $[L_\fP : K_\fp] = ef = |D_\fP|$ 及 $D_\fP$ 连续作用于 $L_\fP$ 得出。
 
   (3) 在 $L/L^D$ 中，Galois 群为 $D_\fP$，$\fP$ 在 $\fP_D$ 上方唯一，故 $[L : L^D] = ef = e(\fP/\fP_D)f(\fP/\fP_D)$，结合乘性得 $e(\fP_D/\fp) = f(\fP_D/\fp) = 1$。在 $L/L^I$ 中，Galois 群 $I_\fP$ 在 $\kappa_\fP$ 上平凡作用，由 (2) 应用于 $L/L^I$ 得 $\kappa_\fP = \kappa_{\fP_I}$，即 $f(\fP/\fP_I) = 1$ 且 $e(\fP/\fP_I) = |I_\fP| = e$，从而 $e(\fP_I/\fP_D) = 1$、$f(\fP_I/\fP_D) = f$。
 

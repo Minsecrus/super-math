@@ -26,7 +26,7 @@
 | Stone–Weierstrass | Stone–Weierstrass Theorem | 紧 Hausdorff 空间上含常、分点（复情形自共轭）子代数一致稠密 | Bernstein / Chebyshev 逼近；复圆盘 $\bar{z}$ 反例 |
 | Banach 压缩映射 | Banach Contraction Principle | $d(Tx,Ty)\le q d(x,y)$（$q<1$）$\implies$ 唯一不动点与几何收敛界 | 须严格 $q<1$；Bielecki 加权范数证 ODE/Volterra 适定 |
 | Schauder / Leray–Schauder | Schauder / Leray–Schauder | 紧凸自映射有不动点；紧算子一致先验界 $\implies$ 解存在 | Schauder 有限维投影化归 Brouwer；非线性 PDE 核心 |
-| Fréchet / G\^ateaux 导数 | Fréchet / G\^ateaux Derivative | 一致线性逼近 $DF(x)\in\mathcal{B}(X,Y)$ vs 方向极限 $\delta F(x;h)$ | 变分泛函 $DJ(u), D^2J(u)$；$x^2y/(x^4+y^2)$ 警示 |
+| Fréchet / Gâteaux 导数 | Fréchet / Gâteaux Derivative | 一致线性逼近 $DF(x)\in\mathcal{B}(X,Y)$ vs 方向极限 $\delta F(x;h)$ | 变分泛函 $DJ(u), D^2J(u)$；$x^2y/(x^4+y^2)$ 警示 |
 | 反 / 隐函数定理 | Inverse / Implicit Function Thm. | $DF(x_0)\in\mathrm{GL} \implies$ 局部 $C^1$ 微分同胚；$Dg=-(D_y F)^{-1}D_x F$ | Neumann 级数 + 压缩迭代；Newton–Kantorovich 与伴随求导 |
 
 ## A.2 第二编：测度论、几何测度论与 $L^p$ 几何（第 4–6 章）
@@ -48,7 +48,7 @@
 | Hahn–Jordan 分解 | Hahn–Jordan Decomposition | 符号测度切分正负集 $\nu=\nu^+-\nu^-$，全变差 $\|\nu\|=\nu^++\nu^-$ | 离散经验测度与连续测度全变差恒为 $2$，须用弱收敛 |  |
 | Radon–Nikodym 分解 | Radon–Nikodym–Lebesgue | $\nu=\nu_a+\nu_s$（$\nu_a\ll\mu,\nu_s\perp\mu$），由 Hilbert 正交投影导出密度 | Cantor 魔鬼测度 $\mu_\varphi$ 是无原子的纯奇异连续测度 |  |
 | Besicovitch 覆盖与微分 | Besicovitch Covering / Diff. | $\mathbb{R}^n$ 闭球族拆为 $N(n)$ 族不交子族；任意两 Radon 测度几乎处处可微 | 不依赖加倍性质，较 Vitali 覆盖适用更广的奇异测度 |  |
-| Hausdorff 测度与维数 | Hausdorff Measure \ | Dim. | $\delta$-直径覆盖极限 $\mathcal{H}^s$ 精确度量分形与低维曲面 | Cantor 集维数 $\ln 2/\ln 3$；Sierpi\'nski 垫片 $\ln 3/\ln 2$ |
+| Hausdorff 测度与维数 | Hausdorff Measure \ | Dim. | $\delta$-直径覆盖极限 $\mathcal{H}^s$ 精确度量分形与低维曲面 | Cantor 集维数 $\ln 2/\ln 3$；Sierpiński 垫片 $\ln 3/\ln 2$ |
 | 面积与余面积公式 | Area \ | Coarea Formulas | Lipschitz 映射 $n\le m$ Jacobian 求面积、$n\ge m$ 沿水平集切片求积 | 取 $f(x)=\|x\|$ 即极坐标公式；BV 余面积打通等周与 $L^1$ Sobolev |
 | 有限周长集（Caccioppoli） | Set of Finite Perimeter | 分布梯度全变差 $P(E;\Omega)=\|D\mathbf{1}_E\|(\Omega)=\mathcal{H}^{n-1}(\partial^*E\cap\Omega)$ | 等周不等式 $m^n(E)^{(n-1)/n}\le (n\omega_n^{1/n})^{-1}P(E;\mathbb{R}^n)$ 球体取等 |  |
 | 整重流、变分流形与 Plateau | Currents / Varifolds / Plateau | 可求长 $k$-整重流 $T\in\mathbf{I}_k(U)$ 与无定向变分流形；Federer–Fleming 紧性 | 边界与质量一致有界子列弱收敛，求解高余维广义 Plateau 问题 |  |
@@ -113,8 +113,8 @@
 | 缓增分布与基本解 | Tempered Dist. \ | Green Fn. | $-\Delta G=\delta$：$n\ge 3$ 为 $\frac{\|x\|^{2-n}}{(n-2)\|S^{n-1}\|}$，$n=2$ 为 $-\frac{1}{2\pi}\ln\|x\|$ | $e^x\cos(e^x)\in\mathcal{S}'$ vs $e^{\|x\|^2}\notin\mathcal{S}'$；主值 $\widehat{\operatorname{p.v.}(1/x)}=-i\pi\operatorname{sgn}\xi$ |
 | Paley–Wiener 与不确定性 | Paley–Wiener \ | Heisenberg | $\\|x f\\|_{L^2}\\|\xi\widehat{f}\\|_{L^2}\ge\frac{1}{4\pi}\\|f\\|_{L^2}^2$；紧支 $\iff$ 指数型整函数 | 高斯波包唯一取等（比值 $1.0000$）；非零函数与变换不可同紧支 |
 | Vitali 覆盖与极大函数 | Vitali \ | HL Maximal Fn. | 贪心 $3B$ 抽不交子族；$Mf$ 弱 $(1,1)$ 界 $3^n/\lambda$ 及 $1<p\le\infty$ 强有界 | $Mf\ge c\|x\|^{-n}\notin L^1(\mathbb{R}^n)$；直接导出 Lebesgue 微分定理 |
-| Calder\'on–Zygmund 分解 | Calder\'on–Zygmund Decomp. | 停时二等分立方体将 $f\in L^1$ 拆为有界好部与零均值坏部 | 奇异积分弱 $(1,1)$ 与 John–Nirenberg 指数衰减核心引擎 |  |
-| C–Z 奇异积分算子 | Calder\'on–Zygmund Operator | $L^2$ 有界 + Hörmander 核条件 $\implies$ 弱 $(1,1)$ 与强 $L^p$（$1<p<\infty$） | 借 Marcinkiewicz 插值 + $T^*$ 对偶；端点 $p=1,\infty$ 失效 |  |
+| Calderón–Zygmund 分解 | Calderón–Zygmund Decomp. | 停时二等分立方体将 $f\in L^1$ 拆为有界好部与零均值坏部 | 奇异积分弱 $(1,1)$ 与 John–Nirenberg 指数衰减核心引擎 |  |
+| C–Z 奇异积分算子 | Calderón–Zygmund Operator | $L^2$ 有界 + Hörmander 核条件 $\implies$ 弱 $(1,1)$ 与强 $L^p$（$1<p<\infty$） | 借 Marcinkiewicz 插值 + $T^*$ 对偶；端点 $p=1,\infty$ 失效 |  |
 | Hilbert 与 Riesz 变换 | Hilbert \ | Riesz Transforms | $\widehat{Hf}=-i\operatorname{sgn}(\xi)\widehat{f}$，$\widehat{R_j f}=-i\frac{\xi_j}{\|\xi\|}\widehat{f}$；$\partial_j\partial_k u=-R_j R_k\Delta u$ | 交错半网格主值卷积误差 $6.5\times 10^{-6}$；2D Riesz 验 Hessian 等距 |
 | Littlewood–Paley 与乘子 | L–P \ | Mikhlin–Hörmander | 平方函数 $Sf\asymp\\|f\\|_{L^p}$；$\|\partial^\alpha m\|\le B\|\xi\|^{-\|\alpha\|}$（$\|\alpha\|\le\lfloor n/2\rfloor+1$）$\Rightarrow L^p$ 有界 | 球盘指示乘子在 $n\ge 2, p\neq 2$ 失界（Fefferman 反例） |
 | Besov、T–L 与 Bony 仿积 | Besov / T–L / Bony Paraprod. | $B^s_{p,q}, F^s_{p,q}$ 统一 Hölder/Sobolev；$fg = T_f g + T_g f + R(f,g)$ | 谐振项 $R(f,g)$ 要求 $s_1+s_2>0$，直指卷七第 3 章奇异 SPDE 障碍 |  |
@@ -196,7 +196,7 @@
 | ABP、K–S 与 Evans–Krylov | ABP / Krylov–Safonov / E–K | 上接触集 $L^n$ 界；非散度 $C^{0,\alpha}$ Harnack；凸凹 $F(D^2u)=0$ 的 $C^{2,\alpha}$ 正则 | 突破散度结构限制，奠定 HJB 与 Monge–Ampère 经典正则性 |  |
 | 障碍问题与自由边界 | Obstacle \ | Free Boundary | $\min(-\Delta u, u-\psi)=0$；变分不等式分出重合集与非重合集，交界为自由边界 $\Gamma$ | 跨界 $\Delta u$ 跳跃使最佳正则性封顶 $C^{1,1}_{\mathrm{loc}}$；对应美式期权 |
 | Strichartz 估计与 Leray–Hopf | Strichartz / Leray–Hopf | 可容许对 $\frac{2}{q}+\frac{n}{r}=\frac{n}{2}$ 混合时空估计；3D NS 全局能量弱解 | 分裂步长 Fourier 保模求解 NLS 孤子；3D NS 能量超临界 |  |
-| Lax 对、Boltzmann 与 Carleman | Lax Pair / Boltzmann / Carleman | $L_t=[P,L]$ 等谱孤子；$H$-定理 $\dot{H}\le 0$ 趋 Maxwellian；指数权 Carleman 估计 | IST 线性化 KdV；CGO 解证 $n\ge 3$ Calder\'on 反问题唯一性 |  |
+| Lax 对、Boltzmann 与 Carleman | Lax Pair / Boltzmann / Carleman | $L_t=[P,L]$ 等谱孤子；$H$-定理 $\dot{H}\le 0$ 趋 Maxwellian；指数权 Carleman 估计 | IST 线性化 KdV；CGO 解证 $n\ge 3$ Calderón 反问题唯一性 |  |
 | Hörmander 符号与 Weyl 演算 | Hörmander $S^m_{\rho,\delta}$ \ | Weyl | $\|\partial_x^\beta\partial_\xi^\alpha a\|\le C\langle\xi\rangle^{m-\rho\|\alpha\|+\delta\|\beta\|}$；$a\# b$ 交换子主符号 $\frac{1}{2\pi i}\{a,b\}$ | 临界 $S^0_{1,1}$ 中 C–V 有界失效；Weyl 实符号严格自伴 |
 | 参量、波前集与奇性传播 | Parametrix \ | Wavefront Set | $BA=I+R$（$R\in\Psi^{-\infty}$）；$\operatorname{WF}(u)+\operatorname{WF}(v)\not\ni 0$ 可乘；沿 $H_{p_m}$ 不变 | $(x-i0)^{-1}$ 单侧波前集；STFT 与 Wigner 分布追踪相空间轨道 |
 
@@ -219,7 +219,7 @@
 | 障碍问题与自由边界 | Obstacle / Free Boundary | $\Delta w=\mathbf{1}_{\{w>0\}}$；最优 $C^{1,1}$ 与 Caffarelli 二类爆破轮廓 | PSOR 精确还原 $a^*=1-\sqrt{3}/2$；$D^2 w$ 沿 $\Gamma$ 跳跃 |
 | Navier–Stokes LPS 判准 | LPS Regularity Criterion | $\frac{2}{p}+\frac{3}{q}=1$（$q\ge 3$）保证无爆破；能量标度指数 $-\frac{1}{2}$ 超临界 | Tao 平均化双线性算子借壳层二次门构造有限时间爆破 |
 | 波算子、共振与 Birman–Krein | Wave Ops / Resonances | $\Omega_\pm=\operatorname*{s-lim} e^{itH}e^{-itH_0}$；$\chi R_V(\lambda)\chi$ 下半平面亚纯极点 | 方势垒极点产生 Breit–Wigner 透射峰；Coulomb 长程失效 |
-| Calder\'on 反问题与 CGO | Calder\'on / CGO Solutions | $\Lambda_\sigma f=\sigma\partial_\nu u\|_{\partial\Omega}$；$\zeta_j\cdot\zeta_j=0$、$\zeta_1+\zeta_2=\xi$ | 径向模态按 $R^{2m}$ 衰减导致对数病态性，需正则化 |
+| Calderón 反问题与 CGO | Calderón / CGO Solutions | $\Lambda_\sigma f=\sigma\partial_\nu u\|_{\partial\Omega}$；$\zeta_j\cdot\zeta_j=0$、$\zeta_1+\zeta_2=\xi$ | 径向模态按 $R^{2m}$ 衰减导致对数病态性，需正则化 |
 | Tomita–Takesaki 与 KMS | Modular Theory / KMS | $S=J\Delta^{1/2}$、$\sigma_t^\varphi(x)=\Delta^{it}x\Delta^{-it}$；$\varphi(\sigma_{t+i}^\varphi(x)y)=\varphi(y\sigma_t^\varphi(x))$ | 有限维 $\Delta(a)=\rho a\rho^{-1}$ 复现 Heisenberg 热演化 |
 | Jones 次因子与 TL 代数 | Subfactor / Jones Index | $[M:N]\in\{4\cos^2(\pi/k):k\ge 3\}\cup[4,\infty]$；$e_i e_{i\pm 1}e_i=\lambda e_i$ | Wenzl 递推 $P_{k-1}(\tau)=0$ 排除 $(1,2)$ 与 $(2,\phi^2)$ |
 | 自由概率与 $R$-变换 | Free Prob. / $R$-Transform | 非交叉划分 $NC(n)$、自由 CLT 半圆律、$R_{\mu\boxplus\nu}=R_\mu+R_\nu$ | 自由 Bernoulli 卷积得 arcsine 律；大矩阵渐近自由 |

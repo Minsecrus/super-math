@@ -112,9 +112,9 @@
 - **Encrypt-then-MAC and IND-CCA** — 认证加密与 IND-CCA
 - **Entanglement** — 纠缠
 - **Erasure** — 擦除
-- **Erd\H{o}s–Ko–Rado (EKR) theorem** — Erd\H{o}s–Ko–Rado 相交族定理
-- **Erd\H{o}s–Rényi random graph** — Erd\H{o}s–Rényi 随机图
-- **Erd\H{o}s–Stone–Simonovits theorem** — Erd\H{o}s–Stone–Simonovits 定理
+- **Erdős–Ko–Rado (EKR) theorem** — Erdős–Ko–Rado 相交族定理
+- **Erdős–Rényi random graph** — Erdős–Rényi 随机图
+- **Erdős–Stone–Simonovits theorem** — Erdős–Stone–Simonovits 定理
 - **Error locator polynomial** — 错误定位多项式
 - **Evaluation point** — 求值点
 - **Evolutionarily stable strategy (ESS)** — 演化稳定策略
@@ -214,9 +214,9 @@
 - **Locally decodable code (LDC)** — 局部可译码
 - **Log-rank lower bound** — 对数秩下界
 - **Long code** — 长码与测试
-- **Lov\'asz $\vartheta$ function** — Lov\'asz $\vartheta$ 函数
-- **Lov\'asz extension** — Lov\'asz 延拓
-- **Lov\'asz local lemma** — Lov\'asz 局部引理
+- **Lovász $\vartheta$ function** — Lovász $\vartheta$ 函数
+- **Lovász extension** — Lovász 延拓
+- **Lovász local lemma** — Lovász 局部引理
 
 ## M
 
@@ -355,7 +355,7 @@
 - **Shearer's inequality** — Shearer 熵不等式
 - **Sigma-protocol ($\Sigma$-protocol)** — $\Sigma$-协议
 - **Singleton and Gilbert–Varshamov bounds** — Singleton 与 GV 界
-- **Sipser–G\'acs–Lautemann theorem** — Sipser–G\'acs–Lautemann 定理
+- **Sipser–Gács–Lautemann theorem** — Sipser–Gács–Lautemann 定理
 - **Ski rental problem** — 滑雪租赁问题
 - **Slepian–Wolf, MAC, and wiretap channel** — Slepian–Wolf、多址与窃听信道
 - **Slice rank** — 切片秩
@@ -378,7 +378,7 @@
 - **Submodularity** — 次模性
 - **Sum-check protocol** — 和校验
 - **Sum-check verifier** — 和校验验证协议
-- **Sunflower lemma (Erd\H{o}s–Rado)** — 向日葵引理
+- **Sunflower lemma (Erdős–Rado)** — 向日葵引理
 - **Switching lemma** — 切换引理
 - **Symbolic method** — 符号方法
 - **Szemerédi's regularity lemma** — Szemerédi 正则性引理
@@ -398,7 +398,7 @@
 - **Triangle removal lemma** — 三角形移除引理
 - **Triangle-free graph** — 无三角图
 - **True quantified Boolean formula (TQBF)** — 真量化布尔公式
-- **Tur\'an's theorem** — Tur\'an 定理
+- **Turán's theorem** — Turán 定理
 - **Turing degrees and priority method** — 图灵度与优先权法
 - **Turing machine** — 图灵机
 - **Tutte polynomial** — Tutte 多项式

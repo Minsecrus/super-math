@@ -6,7 +6,7 @@
 
 - [第 1 章 现代概率极限定理、遍历论与 Markov/Lévy 过程](./01-probability-ergodic-markov-levy.md)
 - [第 2 章 条件期望与鞅论](./02-conditional-expectation-martingales.md)
-- [第 3 章 布朗运动、It\^o 随机分析、随机控制/滤波与粗糙路径](./03-brownian-ito-control-rough-paths.md)
+- [第 3 章 布朗运动、Itô 随机分析、随机控制/滤波与粗糙路径](./03-brownian-ito-control-rough-paths.md)
 
 ## 高维概率、随机矩阵与现代统计理论
 

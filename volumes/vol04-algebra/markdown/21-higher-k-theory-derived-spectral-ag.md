@@ -131,7 +131,7 @@ $$
 2. **完全交与拟光滑性**：导出概形 $X$ 称为**拟光滑**（quasi-smooth，经典特例即局部完全交 l.c.i.），若 ${\mathbb{L}}_X$ 具 Tor-振幅 $[0, 1]$（即局部像两个向量丛之间的复形 $[E_1 \to E_0]$）。其欧氏示性数 $\operatorname{vdim}(X) \coloneqq \operatorname{rank} E_0 - \operatorname{rank} E_1$ 称为**虚维数**（virtual dimension）。
 3. **Behrend–Fantechi 完美障碍理论与虚基本类**：许多枚举几何模空间（如稳定映射空间 $\overline{\mathcal{M}}_{g, n}(V, \beta)$）实际维数可能高于预期维数且带有坏奇点；其自然导出增强 $\mathbf{R}\overline{\mathcal{M}}_{g,n}(V, \beta)$ 自动拟光滑，经典截断上的两项复形 $\mathbb{E} = {\mathbb{L}}^{\ge -1}$ 即完美障碍理论，通过内禀法锥交截给出预期维数同调类——**虚基本类** $[\overline{\mathcal{M}}_{g,n}(V, \beta)]^{\mathrm{vir}} \in A_{\mathrm{vdim}}$，成为卷八第 19 章 Gromov–Witten 不变量的代数基础。
 
-**PTVV $n$-位移辛几何（鸟瞰）**。Pantev–To\"en–Vaquié–Vezzosi 将经典辛形式推广至导出 Artin 叠 $\mathcal{X}$：一个 **$n$-位移辛结构**（$n$-shifted symplectic structure）是闭 $2$-形式 $\omega \in \mathcal{A}^{2, \mathrm{cl}}(\mathcal{X}, n)$（同调度数移位 $n$，注意导出语境下“闭”是额外数据而非单纯性质），诱导非退化准同构 $\mathbb{T}_{\mathcal{X}} \xrightarrow{\sim} {\mathbb{L}}_{\mathcal{X}}[n]$。三个典型例子揭示其威力：
+**PTVV $n$-位移辛几何（鸟瞰）**。Pantev–Toën–Vaquié–Vezzosi 将经典辛形式推广至导出 Artin 叠 $\mathcal{X}$：一个 **$n$-位移辛结构**（$n$-shifted symplectic structure）是闭 $2$-形式 $\omega \in \mathcal{A}^{2, \mathrm{cl}}(\mathcal{X}, n)$（同调度数移位 $n$，注意导出语境下“闭”是额外数据而非单纯性质），诱导非退化准同构 $\mathbb{T}_{\mathcal{X}} \xrightarrow{\sim} {\mathbb{L}}_{\mathcal{X}}[n]$。三个典型例子揭示其威力：
 
 - $n = 0$：经典光滑辛流形（及特征层叠）；
 - $n = 1$：约化群分类叠 $BG$（由 ${\mathfrak{g}}$ 上非退化 $\operatorname{Ad}$-不变双线性型诱导，$\mathbb{T}_{BG} \simeq {\mathfrak{g}}[1] \simeq {\mathfrak{g}}^*[1] \simeq {\mathbb{L}}_{BG}[1]$），而两个 $n$-位移辛叠的导出拉格朗日交截自动继承 $(n - 1)$-位移辛结构；

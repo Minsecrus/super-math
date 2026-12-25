@@ -78,9 +78,9 @@
 
   现证引理~\ref{lem:ch12-reduction}：假设 $\mathrm{rk}(\varphi)=\rho$，且 $\vdash^\alpha_\rho \Gamma,\varphi$、$\vdash^\beta_\rho \Delta,\neg\varphi$。分两类：
 
-  \textbf{情形 1：$\rho=0$（$\varphi$ 为闭原子文字）}。必有 $\varphi$ 与 $\neg\varphi$ 中恰有一真一假。若 $\varphi$ 为真，则 $\neg\varphi$ 为假；在证明 $\vdash^\beta_0\Delta,\neg\varphi$ 中，$\neg\varphi$ 绝不可能成为公理的真文字，也不是任何逻辑规则的主公式（因无割或仅含原子文字），故直接从整棵树中删除 $\neg\varphi$ 得到 $\vdash^\beta_0\Delta$，经弱化得 $\vdash^{\alpha\#\beta}_0\Gamma,\Delta$（因 $\beta\le\alpha\#\beta$）。若 $\varphi$ 为假，对称删除 $\varphi$ 得 $\vdash^\alpha_0\Gamma$，经弱化得 $\vdash^{\alpha\#\beta}_0\Gamma,\Delta$。
+  \textbf{情形 1：$\rho=0$（$\varphi$ 为闭原子文字）}。必有 $\varphi$ 与 $\neg\varphi$ 中恰有一真一假。若 $\varphi$ 为真，则 $\neg\varphi$ 为假；无割证明 $\vdash^\beta_0\Delta,\neg\varphi$ 中，原子文字 $\neg\varphi$ 既不能充当公理的真文字，也不是任何逻辑规则的主公式，故直接从整棵树中删除 $\neg\varphi$ 得到 $\vdash^\beta_0\Delta$，由 $\beta\le\alpha\#\beta$ 弱化得 $\vdash^{\alpha\#\beta}_0\Gamma,\Delta$。若 $\varphi$ 为假，对称删除 $\varphi$ 得 $\vdash^\alpha_0\Gamma$，经弱化得 $\vdash^{\alpha\#\beta}_0\Gamma,\Delta$。
 
-  \textbf{情形 2：$\rho>0$}。$\alpha\#\beta$ 关于 $\alpha,\beta$ 对称，故不妨设 $\varphi$ 是 $\land$-型或 $\forall$-型公式（否则交换 $\varphi$ 与 $\neg\varphi$ 的角色）。对 $\beta$ 作超限归纳：
+  \textbf{情形 2：$\rho>0$}。$\alpha\#\beta$ 关于 $\alpha,\beta$ 对称，必要时交换 $\varphi$ 与 $\neg\varphi$ 的角色，可设 $\varphi$ 是 $\land$-型或 $\forall$-型公式。对 $\beta$ 作超限归纳：
   \begin{itemize}[leftmargin=1.6em]
     \item \emph{子情形 2a：末步为公理}。因 $\mathrm{rk}(\neg\varphi)=\rho>0$，$\neg\varphi$ 不是文字，故 $\Delta$ 本身含真原子文字，故 $\vdash^{\alpha\#\beta}_\rho\Gamma,\Delta$。
     \item \emph{子情形 2b：末步不以 $\neg\varphi$ 为主公式}。前提形如 $\vdash^{\beta_i}_\rho \Delta_i, \neg\varphi$（$\beta_i<\beta$）。由归纳假设得 $\vdash^{\alpha\#\beta_i}_\rho \Gamma, \Delta_i$，重施同规则（若是割规则，其割秩仍 $<\rho$）得高度 $\sup_i\bigl((\alpha\#\beta_i)+1\bigr)\le\alpha\#\beta$。

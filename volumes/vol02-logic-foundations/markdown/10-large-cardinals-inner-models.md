@@ -1,7 +1,7 @@
 # 第 10 章 大基数层级、基本嵌入与内模型导引
 
 > [!TIP] 以更高强度的无穷公理校准相容性阶梯
-> 由 Gödel 第二不完备性定理，ZFC 无法自证其相容性。大基数（large cardinal）公理通过在集合论宇宙顶部假定日益庞大的反射或基本嵌入性质，构建出一座几乎线性有序的相容性强度标尺：强不可达 $\to$ Mahlo $\to$ 弱紧 $\to$ $0^\#$（已迫使 $V\neq L$）$\to$ 可测 $\to$ 强基数 / Woodin 基数 $\to$ 超紧基数，并在 Kunen 不一致性定理（不存在 $j:V_{\lambda+2}\to V_{\lambda+2}$）处触及 ZFC 的天花板。
+> 由 Gödel 第二不完备性定理，ZFC 无法自证其相容性。大基数（large cardinal）公理通过在集合论宇宙顶部假定日益庞大的反射或基本嵌入性质，构建出一座几乎线性有序的相容性强度标尺：强不可达 $\to$ Mahlo $\to$ 弱紧 $\to$ $0^\#$ $\to$ 可测 $\to$ 强基数 / Woodin 基数 $\to$ 超紧基数。自 $0^\#$ 起即有 $V\neq L$；这把标尺在 Kunen 不一致性定理（不存在 $j:V_{\lambda+2}\to V_{\lambda+2}$）处触及 ZFC 的天花板。
 
 ## 10.1 不可达、Mahlo 与弱紧基数
 
@@ -51,14 +51,14 @@
 给定 $\kappa$ 上 $\kappa$-完备非主超滤子 $\mathcal{U}$，构造类超幂 $\mathrm{Ult}(V,\mathcal{U})$：元素为从 $\kappa$ 到 $V$ 的函数（用 Scott 诡计取最小秩代表元使其成为集合）按 $f\sim_{\mathcal{U}} g \iff \{\alpha<\kappa : f(\alpha)=g(\alpha)\}\in\mathcal{U}$ 划分的等价类 $[f]_{\mathcal{U}}$，隶属关系 $[f]_{\mathcal{U}}\mathrel{E}[g]_{\mathcal{U}} \iff \{\alpha<\kappa : f(\alpha)\in g(\alpha)\}\in\mathcal{U}$。
 
 - 由 $\mathcal{U}$ 是**$\omega_1$-完备**（即对可数交封闭，因 $\kappa>\omega$），关系 $E$ 必**良基**（若存在无穷递降链 $[f_{n+1}]\mathrel{E}[f_n]$，取 $X_n=\{\alpha : f_{n+1}(\alpha)\in f_n(\alpha)\}\in\mathcal{U}$，由可数完备性得 $\bigcap_n X_n\neq\emptyset$，任取 $\alpha$ 在交集中即得 $V$ 内无穷递降 $\in$-链，矛盾）；
-- 由 Ł{}o\'s 定理，$E$ 满足外延性，且常值映射 $d:V\to\mathrm{Ult}(V,\mathcal{U})$（$x\mapsto [c_x]_{\mathcal{U}}$）是初等嵌入。
+- 由 Ł{}oś 定理，$E$ 满足外延性，且常值映射 $d:V\to\mathrm{Ult}(V,\mathcal{U})$（$x\mapsto [c_x]_{\mathcal{U}}$）是初等嵌入。
 
 应用 Mostowski 坍缩定理（定理 8.1 的类版本）得 $\pi:\mathrm{Ult}(V,\mathcal{U})\cong (M,\in)$，复合得非平凡**基本嵌入**（elementary embedding）$j\coloneqq \pi\circ d : V\to M$（其中 $M$ 为传递真类）。
 
 其**临界点**（critical point）$\operatorname{crit}(j)$ 定义为被 $j$ 移动的最小序数：
 
 - 对任意 $\alpha<\kappa$，若 $[f]\mathrel{E}[c_\alpha]$，则 $\{\xi:f(\xi)<\alpha\}=\bigcup_{\beta<\alpha}\{\xi:f(\xi)=\beta\}\in\mathcal{U}$；因 $\alpha<\kappa$ 且 $\mathcal{U}$ 是 $\kappa$-完备，必存在某个 $\beta<\alpha$ 使 $\{\xi:f(\xi)=\beta\}\in\mathcal{U}$，即 $[f]=[c_\beta]$，从而归纳得 $j(\alpha)=\alpha$；
-- 考察恒等函数 $[\mathrm{id}]_{\mathcal{U}}$：对每个 $\alpha<\kappa$，因 $\mathcal{U}$ 非主且 $\kappa$-完备，$\{\xi:\xi>\alpha\}\in\mathcal{U}$，故 $\alpha = j(\alpha) < \pi([\mathrm{id}]) < j(\kappa)$。于是 $\operatorname{crit}(j)=\kappa$ 且 $j(\kappa)>\kappa$（若 $\mathcal{U}$ 正规，则 $\pi([\mathrm{id}])=\kappa$，且 $\mathcal{U} = \{X\subseteq\kappa : \kappa\in j(X)\}$）。
+- 考察恒等函数 $[\mathrm{id}]_{\mathcal{U}}$：对每个 $\alpha<\kappa$，因 $\mathcal{U}$ 非主且 $\kappa$-完备，$\{\xi:\xi>\alpha\}\in\mathcal{U}$，故 $\alpha = j(\alpha) < \pi([\mathrm{id}]) < j(\kappa)$。于是 $\operatorname{crit}(j)=\kappa$ 且 $j(\kappa)>\kappa$。当 $\mathcal{U}$ 正规时，$\pi([\mathrm{id}])=\kappa$，且 $\mathcal{U} = \{X\subseteq\kappa : \kappa\in j(X)\}$。
 
 反之，任意非平凡基本嵌入 $j:V\to M$（$M$ 传递）的临界点 $\kappa=\operatorname{crit}(j)$ 必为可测基数（取 $\mathcal{U}=\{X\subseteq\kappa : \kappa\in j(X)\}$ 即可直接验证）。
 
@@ -69,7 +69,7 @@
 > [!IMPORTANT] 定理 10.1（Scott 定理）
 > 若存在可测基数，则 $V \neq L$。
 
-进一步，Silver 将可测基数下的 $L$ 结构完全刻画：若存在可测基数（甚至更弱的 Ramsey 基数），则存在一个包含所有不可数基数的闭无界真类 $I\subseteq\mathrm{Ord}$，其中的序数是 $(L,\in)$ 的**Silver 不可辨识元**（indiscernibles）——即任两递增 $n$-元组在 $L$ 中满足完全相同的一阶公式。这些不可辨识元生成的唯一 Ehrenfeucht–Mostowski 理论（编码为一个实数，即 $\omega$ 的一个子集）记为 **$0^\#$**（zero sharp）。$0^\#$ 的存在等价于存在非平凡基本嵌入 $j:L\to L$（Kunen 定理），它表明 $L$ 与 $V$ 之间隔着一条根本鸿沟（例如在 $0^\#$ 存在下，每个不可数基数在 $L$ 中都是强不可达的）。
+进一步，Silver 将可测基数下的 $L$ 结构完全刻画：若存在 Ramsey 基数（可测基数皆为 Ramsey 基数），则存在一个包含所有不可数基数的闭无界真类 $I\subseteq\mathrm{Ord}$，其中的序数是 $(L,\in)$ 的**Silver 不可辨识元**（indiscernibles）——即任两递增 $n$-元组在 $L$ 中满足完全相同的一阶公式。这些不可辨识元生成的唯一 Ehrenfeucht–Mostowski 理论可编码为 $\omega$ 的一个子集，记为 **$0^\#$**（zero sharp）。$0^\#$ 的存在等价于存在非平凡基本嵌入 $j:L\to L$（Kunen 定理），它表明 $L$ 与 $V$ 之间隔着一条根本鸿沟：此时每个不可数基数在 $L$ 中都是强不可达的。
 
 在另一端，大基数也直接控制着实数集的可测性：**Solovay 定理**证明，从 $\mathrm{ZFC}+\exists\text{强不可达基数 }\kappa$ 出发，使用 Lévy 坍缩 $\mathrm{Col}(\omega,<\kappa)$ 得到泛型扩张 $V[G]$，在其中包含全部实数的最小内模型 $L({\mathbb{R}})^{V[G]}$（满足 $\mathrm{ZF}+\mathrm{DC}$）内：*每一个实数子集都是 Lebesgue 可测、具有 Baire 性质且具有完美集性质*（同时第 11 章将说明 $\mathrm{ZFC}$ 内无法做到这一点，因为 AC 构造 Vitali 集）。
 
@@ -92,13 +92,13 @@
 > [!IMPORTANT] 定理 10.2（Kunen 不一致性定理）
 > 在 ZFC 中，对任意序数 $\lambda$，不存在非平凡基本嵌入 $j:V_{\lambda+2}\to V_{\lambda+2}$。
 
-（有趣的是，该证明本质使用了选择公理来构造 $\omega$-J\'onsson 函数；在 ZF 中能否存在非平凡基本嵌入 $j:V\to V$，其临界点称为 *Reinhardt 基数*，迄今仍是集合论重大开放问题。）
+该证明本质使用了选择公理来构造 $\omega$-Jónsson 函数。非平凡基本嵌入 $j:V\to V$ 的临界点称为 *Reinhardt 基数*，它在 ZF 中能否存在，迄今仍是集合论的重大开放问题。
 
 在 Kunen 天花板之下，**内模型纲领**（inner model program）致力于为每个大基数造出类似 $L$ 的典范精细结构内模型：Kunen 研究了含单一可测基数的内模型 $L[\mu]$（在其中 $V=L[\mu]$ 仍推出 GCH 与 $\Delta^1_3$ 良序）；Dodd–Jensen 建立了核心模型 $K$；Martin–Steel 与 Mitchell–Steel 推进到含多个 Woodin 基数的 $L[E]$ 模型，但构建含超紧基数的典范内模型仍是当代前沿。
 
 ## 10.4 代码：有限 Ramsey 界与大基数层级 DAG
 
-下面 Python 脚本展示两个直观计算：(1) 有限分划箭号关系 $R(k,k)$ 的 Erd\H{o}s 下界与 Erd\H{o}s–Szekeres 上界对照（反映 $\kappa\to(\kappa)^2_2$ 的有限前身）；(2) 大基数及决定性公理相容性强度有向无环图（DAG）的拓扑排序与传递闭包检验。
+下面 Python 脚本展示两个直观计算：(1) 有限分划箭号关系 $R(k,k)$ 的 Erdős 下界与 Erdős–Szekeres 上界对照（反映 $\kappa\to(\kappa)^2_2$ 的有限前身）；(2) 大基数及决定性公理相容性强度有向无环图（DAG）的拓扑排序与传递闭包检验。
 
 ```python
 import math
@@ -150,5 +150,5 @@ print("Cycle check passed:", all(u not in adj[u] for u in nodes))
 2. **10.2** **[基础]**  设 $\kappa$ 为可测基数，$\mathcal{U}$ 为 $\kappa$ 上正规 $\kappa$-完备非主超滤子，$j:V\to M\cong\mathrm{Ult}(V,\mathcal{U})$ 为其超幂嵌入（临界点 $\kappa$）。证明：(a) $j(\kappa)>\kappa$；(b) $\kappa$ 下方强不可达基数属于 $\mathcal{U}$（故 $\kappa$ 下方有 $\kappa$ 个强不可达基数）。
 3. **10.3** **[进阶]**  证明：若不可数基数 $\kappa>\omega$ 上存在 $\kappa$-完备非主超滤子 $\mathcal{U}$，则 $\kappa$ 必然是正则且强极限基数（即强不可达基数）。
 4. **10.4** **[进阶]**  完整证明 Scott 定理（定理 10.1）：若存在可测基数，则 $V\neq L$（提示：取最小可测基数 $\kappa$，证明若 $V=L$ 则超幂内模型 $M=L=V$，导出 $j(\kappa)$ 与最小性矛盾）。
-5. **10.5** **[挑战]**  完整证明 Kunen 不一致性定理（定理 10.2）：在 ZFC 中不存在非平凡基本嵌入 $j:V_{\lambda+2}\to V_{\lambda+2}$。步骤提示：(1) 令 $\kappa=\operatorname{crit}(j)$，$\lambda'=\sup_{n<\omega} j^n(\kappa)$，证明 $\lambda'$ 强极限、$\operatorname{cf}(\lambda')=\omega$ 且 $j(\lambda')=\lambda'$；(2) 利用 $(\lambda')^{\aleph_0}=2^{\lambda'}$ 构造 $\omega$-J\'onsson 函数 $f:[\lambda']^\omega\to\lambda'$；(3) 把 $f$ 编码为 $V_{\lambda'+2}$ 的元素后，将 $j(f)$ 应用于 $j[\lambda']$ 并证明 $\kappa\in\operatorname{ran}(j)$ 导矛盾。
+5. **10.5** **[挑战]**  完整证明 Kunen 不一致性定理（定理 10.2）：在 ZFC 中不存在非平凡基本嵌入 $j:V_{\lambda+2}\to V_{\lambda+2}$。步骤提示：(1) 令 $\kappa=\operatorname{crit}(j)$，$\lambda'=\sup_{n<\omega} j^n(\kappa)$，证明 $\lambda'$ 强极限、$\operatorname{cf}(\lambda')=\omega$ 且 $j(\lambda')=\lambda'$；(2) 利用 $(\lambda')^{\aleph_0}=2^{\lambda'}$ 构造 $\omega$-Jónsson 函数 $f:[\lambda']^\omega\to\lambda'$；(3) 把 $f$ 编码为 $V_{\lambda'+2}$ 的元素后，将 $j(f)$ 应用于 $j[\lambda']$ 并证明 $\kappa\in\operatorname{ran}(j)$ 导矛盾。
 6. **10.6** **[编程]**  编写 Python 脚本演示 König 无穷引理在有限高度二元树上的分枝追踪（验证任一可达高度 $h$ 的有限二元树均含长 $h$ 路径），并构造一棵经典有限截断示意说明为何高度为 $\omega$ 的有限分支树必有无限分枝（同时对比 Aronszajn 树：高度为 $\omega_1$、每层可数，却没有长为 $\omega_1$ 的分枝）。

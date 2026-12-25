@@ -80,7 +80,7 @@ $$
 既然任意两个单子未必存在分配律，函数式编程如何模块化地组合多种计算效应？两条主流技术路线依次登场：**单子变换器**（monad transformers）与基于**自由单子**的**代数效应与处理器**（algebraic effects and handlers）。
 
 > [!IMPORTANT] 定理 15.4（自由单子即初始代数与伴随构造）
-> 设范畴 $\mathcal{C}$ 具有二元余积，自函子 $F : \mathcal{C} \to \mathcal{C}$ 满足：对每个对象 $A \in \mathcal{C}$，自函子 $X \mapsto A + FX$ 皆有初始代数（例如当 $\mathcal{C}$ 余完备且 $F$ 保 $\omega$-过滤余极限时，结合第 7 章初始代数与第 14 章过滤余极限，由 Ad\'{a}mek 链 $X_0 = 0,\; X_{n+1} = A + FX_n$ 取余极限 $F^* A = \operatorname{colim}_n X_n$ 构造）。记
+> 设范畴 $\mathcal{C}$ 具有二元余积，自函子 $F : \mathcal{C} \to \mathcal{C}$ 满足：对每个对象 $A \in \mathcal{C}$，自函子 $X \mapsto A + FX$ 皆有初始代数（例如当 $\mathcal{C}$ 余完备且 $F$ 保 $\omega$-过滤余极限时，结合第 7 章初始代数与第 14 章过滤余极限，由 Adámek 链 $X_0 = 0,\; X_{n+1} = A + FX_n$ 取余极限 $F^* A = \operatorname{colim}_n X_n$ 构造）。记
 >
 > $$
 > F^*(A) \;\coloneqq\; \mu X.\, (A + FX),
@@ -288,7 +288,7 @@ $$ $\blacksquare$
 | **Lens**（透镜） | 笛卡尔积 $(\mathcal{C}, \times)$ | `Strong`（`first'`） | $(S \to A) \times (S \times B \to T)$ |
 | **Prism**（棱镜） | 余积 $(\mathcal{C}, +)$ | `Choice`（`left'`） | $(S \to T + A) \times (B \to T)$ |
 | **Traversal**（遍历） | 有限幂 / `Traversable` | `Wander`（`wander`） | $S \to \sum_{n \ge 0} A^n \times (B^n \to T)$ |
-| **Grate**（光栅） | 指数作用 $(-)^M$ | `Closed`（`closed`） | $((S \to A) \to B) \to T$ |
+| **Grate**（光栅） | 逆变指数 $(\mathcal{C}^{\mathrm{op}}, (-)^M)$ | `Closed`（`closed`） | $((S \to A) \to B) \to T$ |
 
 然而普通 Lens 有一个局限：无论当前处于何种状态 $s \in S$，允许写入的输入类型 $B$ 永远固定不变。若系统在**不同模式下允许接受不同输入**（如交互式菜单、协议状态机与依值容器），则自然引出**多项式函子范畴 $\mathbf{Poly}$**。
 

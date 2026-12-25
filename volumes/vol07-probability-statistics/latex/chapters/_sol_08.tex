@@ -64,7 +64,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-3}]
-在连通 Hamming 图上，两构型 $x,y\in\mathcal{X}=\{1,\dots,q\}^V$ 相邻（$\rho(x,y)=1$）当且仅当它们仅在唯一顶点 $v\in V$ 处取值不同（$x(v)\neq y(v)$），其余顶点全同。记 $N(v)$ 为 $v$ 的邻点集，对任意顶点 $w$ 记其可用色集为 $A_w(x) \coloneqq \{1,\dots,q\}\setminus\{x(u) : u\in N(w)\}$，显然 $|A_w(x)| \ge q - \deg(w) \ge q - \Delta > \Delta \ge 1$。
+在连通 Hamming 图上，两构型 $x,y\in\mathcal{X}=\{1,\dots,q\}^V$ 相邻（$\rho(x,y)=1$）当且仅当它们仅在唯一顶点 $v\in V$ 处取值不同（$x(v)\neq y(v)$），其余顶点全同。记 $N(v)$ 为 $v$ 的邻点集，对任意顶点 $w$ 记其可用色集为 $A_w(x) \coloneqq \{1,\dots,q\}\setminus\{x(u) : u\in N(w)\}$，显然 $|A_w(x)| \ge q - \deg(w) \ge q - \Delta \ge 1$。
 
 构造 $P(x,\cdot)$ 与 $P(y,\cdot)$ 的一步耦合 $(X_1,Y_1)$：两链同时均匀选取同一待更新顶点 $w\in V$，按 $w$ 分类：
 \begin{enumerate}

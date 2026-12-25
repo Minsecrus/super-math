@@ -97,7 +97,7 @@ $$
 
 值得指出，尽管定义 18.1 为确保全局一致估计要求符号关于 $x$ 一致有界，但积分表达式 (18.2)–(18.3) 以及上述实符号形式自伴性同样直接适用于关于 $(x, \xi)$ 呈多项式增长的光滑符号，在 $\mathcal{S}(\mathbb{R}^n)$ 上良定义并满足相同的有限项形式伴随与复合代数展开。例如多项式符号 $a(x, \xi) = x_j \xi_j$ 虽不属全域一致符号类 $S^1$，但在 $\mathcal{S}(\mathbb{R}^n)$ 上其左量子化给出非对称算子 $x_j D_{x_j}$，而 Weyl 量子化给出对称化算子 $\frac{1}{2}(x_j D_{x_j} + D_{x_j} x_j)$，详见习题 18.1。
 
-### 18.1.3 Kohn–Nirenberg 复合演算与 Calder\'on–Vaillancourt $L^2$ 有界性
+### 18.1.3 Kohn–Nirenberg 复合演算与 Calderón–Vaillancourt $L^2$ 有界性
 
 > [!IMPORTANT] 定理 18.4（Kohn–Nirenberg 复合演算与 Poisson 括号）
 > 设 $a \in S^{m_1}_{\rho,\delta}$、$b \in S^{m_2}_{\rho,\delta}$，其中 $0 \le \delta < \rho \le 1$。则：
@@ -146,8 +146,8 @@ $$
 
 接下来回答最根本的泛函分析问题：哪些符号生成的拟微分算子在 $L^2(\mathbb{R}^n)$ 上有界？
 
-> [!IMPORTANT] 定理 18.5（零阶算子与 Calder\'on–Vaillancourt $L^2$ 有界性）
-> 1. **Calder\'on–Vaillancourt 定理**：若 $a \in S^0_{0,0}(\mathbb{R}^n \times \mathbb{R}^n)$（即一切偏导 $\partial_x^\beta\partial_\xi^\alpha a$ 均有界），则 $\operatorname{Op}(a)$ 唯一延拓为有界算子 $L^2(\mathbb{R}^n) \to L^2(\mathbb{R}^n)$，且存在仅依赖维数 $n$ 的整数 $k(n)$ 与常数 $C_n$ 使 $\|\operatorname{Op}(a)\|_{\mathcal{B}(L^2)} \le C_n \sup_{|\alpha|+|\beta|\le k(n)} \|\partial_x^\beta\partial_\xi^\alpha a\|_\infty$（对半经典算子 $\operatorname{Op}_h(a)$ 亦关于 $h \in (0, 1]$ 一致成立）。
+> [!IMPORTANT] 定理 18.5（零阶算子与 Calderón–Vaillancourt $L^2$ 有界性）
+> 1. **Calderón–Vaillancourt 定理**：若 $a \in S^0_{0,0}(\mathbb{R}^n \times \mathbb{R}^n)$（即一切偏导 $\partial_x^\beta\partial_\xi^\alpha a$ 均有界），则 $\operatorname{Op}(a)$ 唯一延拓为有界算子 $L^2(\mathbb{R}^n) \to L^2(\mathbb{R}^n)$，且存在仅依赖维数 $n$ 的整数 $k(n)$ 与常数 $C_n$ 使 $\|\operatorname{Op}(a)\|_{\mathcal{B}(L^2)} \le C_n \sup_{|\alpha|+|\beta|\le k(n)} \|\partial_x^\beta\partial_\xi^\alpha a\|_\infty$（对半经典算子 $\operatorname{Op}_h(a)$ 亦关于 $h \in (0, 1]$ 一致成立）。
 > 2. **Sobolev 空间映射性**：对任意 $A \in \Psi^m$（$m \in \mathbb{R}$）与一切 $s \in \mathbb{R}$，$A$ 延拓为有界线性算子 $H^s(\mathbb{R}^n) \to H^{s-m}(\mathbb{R}^n)$。
 
 **$\Psi^0$ 情形的 Hörmander 平方根完整证明与推论.** 先证残余算子 $R \in \Psi^{-\infty}$ 在 $L^2$ 上有界：其 Schwartz 核 $K_R(x, y) = \int e^{2\pi i(x-y)\cdot\xi} r(x, \xi)\,\mathrm{d}\xi$ 通过反复对 $\xi$ 分部积分满足 $|K_R(x, y)| \le C_N \langle x - y \rangle^{-N}$；取 $N > n$，核的行、列 $L^1$ 积分一致有界，由第 6 章习题 6.3 的 Schur 检验即得 $R \in \mathcal{B}(L^2)$。
@@ -164,12 +164,12 @@ $$
 \|Au\|_{L^2}^2 = M\|u\|_{L^2}^2 - \|Bu\|_{L^2}^2 - \langle Ru, u\rangle_{L^2} \le \bigl(M + \|R\|_{\mathcal{B}(L^2)}\bigr)\|u\|_{L^2}^2,
 $$
 
-  立证 $A \in \mathcal{B}(L^2)$（对一般 $S^0_{0,0}$ 无法利用符号降阶，需将相空间切分为单位立方体分解 $a = \sum_\nu a_\nu$ 并借分部积分验证 $\|A_\mu^* A_\nu\| \le C\langle\mu-\nu\rangle^{-N}$，由 Cotlar–Stein 几乎正交引理证明 Calder\'on–Vaillancourt 定理）。
+  立证 $A \in \mathcal{B}(L^2)$（对一般 $S^0_{0,0}$ 无法利用符号降阶，需将相空间切分为单位立方体分解 $a = \sum_\nu a_\nu$ 并借分部积分验证 $\|A_\mu^* A_\nu\| \le C\langle\mu-\nu\rangle^{-N}$，由 Cotlar–Stein 几乎正交引理证明 Calderón–Vaillancourt 定理）。
 
   最后证 (2)：记 Bessel 势算子 $\langle D \rangle^s \coloneqq \operatorname{Op}(\langle\xi\rangle^s) \in \Psi^s$，它是 $H^s(\mathbb{R}^n) \to L^2(\mathbb{R}^n)$ 的等距同构。对 $A \in \Psi^m$，由复合定理 18.4 知共轭算子 $\langle D \rangle^{s-m} A \langle D \rangle^{-s} \in \Psi^0 \subset \mathcal{B}(L^2)$，故 $\|Au\|_{H^{s-m}} = \|\langle D \rangle^{s-m} A \langle D \rangle^{-s} (\langle D \rangle^s u)\|_{L^2} \le C \|u\|_{H^s}$。 $\blacksquare$
 
 > [!WARNING] 临界符号类 $S^0_{1,1}$ 的 $L^2$ 有界性失效
-> Calder\'on–Vaillancourt 定理的一般形式覆盖所有 $0 \le \delta \le \rho \le 1$ 且 $\delta < 1$ 的零阶符号，但在临界情形 $\rho = \delta = 1$（即 $S^0_{1,1}$）中 $L^2$ 有界性失效。构造 Ching 反例：$a(x, \xi) = \sum_{j=1}^\infty e^{-2\pi i \, 2^j x_1}\,\psi(2^{-j}\xi)$（其中 $\psi \in C_c^\infty$ 支于环带 $\frac{3}{4} \le |\xi| \le \frac{5}{4}$，且对第一坐标单位向量 $e_1$ 满足 $\psi(e_1) = 1$），每次求 $x$ 导数乘出 $2^j \asymp \langle\xi\rangle$，每次求 $\xi$ 导数乘出 $2^{-j} \asymp \langle\xi\rangle^{-1}$，故 $a \in S^0_{1,1}$；然而它把不同二进频带（集中在 $2^j e_1$ 附近）的 $\widehat{u}_j$ 高频能量全部搬移到零频附近发生相干叠加，$\|\operatorname{Op}(a) u\|_{L^2}$ 相对 $\|u\|_{L^2}$ 无界。
+> Calderón–Vaillancourt 定理的一般形式覆盖所有 $0 \le \delta \le \rho \le 1$ 且 $\delta < 1$ 的零阶符号，但在临界情形 $\rho = \delta = 1$（即 $S^0_{1,1}$）中 $L^2$ 有界性失效。构造 Ching 反例：$a(x, \xi) = \sum_{j=1}^\infty e^{-2\pi i \, 2^j x_1}\,\psi(2^{-j}\xi)$（其中 $\psi \in C_c^\infty$ 支于环带 $\frac{3}{4} \le |\xi| \le \frac{5}{4}$，且对第一坐标单位向量 $e_1$ 满足 $\psi(e_1) = 1$），每次求 $x$ 导数乘出 $2^j \asymp \langle\xi\rangle$，每次求 $\xi$ 导数乘出 $2^{-j} \asymp \langle\xi\rangle^{-1}$，故 $a \in S^0_{1,1}$；然而它把不同二进频带（集中在 $2^j e_1$ 附近）的 $\widehat{u}_j$ 高频能量全部搬移到零频附近发生相干叠加，$\|\operatorname{Op}(a) u\|_{L^2}$ 相对 $\|u\|_{L^2}$ 无界。
 
 ## 18.2 拟局部性、椭圆参量构造与椭圆正则性
 
@@ -447,7 +447,7 @@ if __name__ == "__main__":
 ——
 
 > [!NOTE] 多维视角贯通：微局部分析连接调和分析、量子力学与整体几何
-> - **泛函与 PDE 统一（第 9–16 章合流）**：拟微分算子将第 9 章常系数 Fourier 乘子、第 10 章 Calder\'on–Zygmund 奇异积分与第 16 章变系数椭圆正则性统一在同一框架内——参量构造可直接推出高阶椭圆正则性。
+> - **泛函与 PDE 统一（第 9–16 章合流）**：拟微分算子将第 9 章常系数 Fourier 乘子、第 10 章 Calderón–Zygmund 奇异积分与第 16 章变系数椭圆正则性统一在同一框架内——参量构造可直接推出高阶椭圆正则性。
 > - **量子–经典对应（第 12 章与卷五第 8 章辛几何）**：Weyl 量子化把 $T^*\mathbb{R}^n$ 上的经典可观测量映射为自伴算子，交换子主符号 $\frac{h}{2\pi i}\{a, b\}$ 表明 Poisson 几何是量子算子代数的 $O(h)$ 一阶近似，而 Hörmander 奇性传播定理正是几何光学与量子半经典对应（Egorov 定理）的严格分析表述。
 > - **迈向指标定理（卷五第 19 章）**：在紧流形上，椭圆拟微分算子的参量误差属于 $\Psi^{-\infty}$（从而为紧算子），直接证明任意椭圆算子皆为 Fredholm 算子，为 Atiyah–Singer 指标定理提供了核心分析工具。
 
@@ -487,6 +487,6 @@ $$
 
     (a) 证明 $\langle \operatorname{Op}_h^{\mathrm{AW}}(a) u, u \rangle_{L^2} \ge 0$ 对一切 $u \in \mathcal{S}(\mathbb{R}^n)$ 恒成立；
     (b) 证明 $\operatorname{Op}_h^{\mathrm{AW}}(a) = \operatorname{Op}_h^w(a * G_h)$，其中光滑高斯核为 $G_h(z) = (2/h)^n e^{-2\pi|z|^2/h}$（$z \in \mathbb{R}^{2n}$）；
-    (c) 展开并证明 $h^{-1}(a * G_h - a)$ 在 $S^0_{0,0}$ 中关于 $h \in (0, 1]$ 一致有界，结合 Calder\'on–Vaillancourt 定理（定理 18.5），导出**半经典锐 Gå rding 不等式**：存在常数 $C > 0$ 使 $\langle \operatorname{Op}_h^w(a) u, u\rangle_{L^2} \ge -C h\|u\|_{L^2}^2$。
+    (c) 展开并证明 $h^{-1}(a * G_h - a)$ 在 $S^0_{0,0}$ 中关于 $h \in (0, 1]$ 一致有界，结合 Calderón–Vaillancourt 定理（定理 18.5），导出**半经典锐 Gå rding 不等式**：存在常数 $C > 0$ 使 $\langle \operatorname{Op}_h^w(a) u, u\rangle_{L^2} \ge -C h\|u\|_{L^2}^2$。
 6. **18.6** **[编程]**
     编写自包含 Python（NumPy）脚本完成两项数值验证：(a) 在周期区间 $[0, 1)$ 的 $N = 128$ 均匀网格上矩阵化构造左量子化 $\operatorname{Op}_h(a)$ 与 Weyl 量子化 $\operatorname{Op}_h^w(a)$（取实符号 $a(x,\eta) = (1 + 0.5\cos 4\pi x)\langle\eta\rangle^{-1}$ 与 $b(x,\eta) = \sin(4\pi x)\,\eta\langle\eta\rangle^{-2}$），检验 $\operatorname{Op}_h^w(a)$ 在机器精度下严格 Hermite 而 $\operatorname{Op}_h(a)$ 非自伴，并取 $h = 0.1, 0.05, 0.025$ 在光滑振荡态上验证 $\frac{2\pi i}{h}[\operatorname{Op}_h(a), \operatorname{Op}_h(b)] - \operatorname{Op}_h(\{a, b\}) = O(h)$ 的一阶收敛率；(b) 求解一维波动方程 $u_{tt} = c^2 u_{xx}$（$c = 2$，$u_0(x) = e^{-x^2/(2\cdot 0.6^2)}\cos(2\pi \cdot 1.5 x)$，$u_t(x, 0) = 0$）至 $T = 2.0$，用 Gabor STFT 频谱图验证相空间能量分裂至四条双特征支路 $(\pm cT, \pm \xi_0) = (\pm 4.0, \pm 1.5)$。

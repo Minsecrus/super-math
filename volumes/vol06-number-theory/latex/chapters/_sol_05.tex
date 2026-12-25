@@ -208,5 +208,5 @@ $8$ 个解中恰好有 $6$ 个给出非平凡拆分（暴露全部素因子 $3, 
   \]
   故 $b_M$ 严格递增。又 $b_4 = 4\binom{8}{4}/256 = 280/256 > 1$，从而一切 $M \ge 4$ 均满足 $P_{2M} \ge M\binom{2M}{M} > 2^{2M}$。
 \end{itemize}
-最后核验引理~\ref{lem:ch5-aks-order}：对 $N \ge 3$（$\ell = \lceil\log_2 N\rceil \ge 2$），置 $B \coloneqq \lfloor 4\ell^2\rfloor$ 与 $L \coloneqq \lceil 9\ell^5\rceil \ge 288 \ge 7$。由于 $\sum_{j=1}^B j = \frac{1}{2}B(B+1) \le 8\ell^4 + 2\ell^2$，乘积 $Q = N\prod_{j=1}^B (N^j - 1)$ 严格小于 $N^{8\ell^4 + 2\ell^2 + 1} \le 2^{8\ell^5 + 2\ell^3 + \ell}$；因 $\ell \ge 2$ 时 $2\ell^3 + \ell < \ell^5$（核验：$\ell = 2$ 时 $18 < 32$），故 $Q < 2^{9\ell^5} \le 2^L \le P_L$，与 $P_L \mid Q$ 产生矛盾。
+最后核验引理~\ref{lem:ch5-aks-order}：对 $N \ge 3$（$\ell = \lceil\log_2 N\rceil \ge 2$），置 $B \coloneqq 4\ell^2$ 与 $L \coloneqq 9\ell^5 \ge 288 \ge 7$。由于 $\sum_{j=1}^B j = 8\ell^4 + 2\ell^2$ 且 $\lfloor\log_2(9\ell^5)\rfloor \le 5\ell - 2$，乘积 $Q = N^{\lfloor\log_2 L\rfloor}\prod_{j=1}^B (N^j - 1)$ 严格小于 $N^{8\ell^4 + 2\ell^2 + 5\ell - 2} \le 2^{8\ell^5 + 2\ell^3 + 5\ell^2 - 2\ell}$；因 $\ell \ge 2$ 时 $2\ell^3 + 5\ell^2 - 2\ell \le \ell^5$（$\ell = 2$ 时恰取等号 $32 = 2^5$），故 $Q < 2^{9\ell^5} = 2^L \le P_L$，与 $P_L \mid Q$ 产生矛盾。
 \end{solution}

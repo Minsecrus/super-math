@@ -146,7 +146,7 @@ $$
 > 3. 对 $\mathcal{A}$ 中每个态射 $f : x \to y$，典范态射 $\bar{f} : \operatorname{coim}(f) \to \operatorname{im}(f)$ 都是同构。
 
 > **注 10.9（阿贝尔范畴的等价纯范畴公理与自对偶性）**：
-  阿贝尔范畴还存在一个不预先假设 $\operatorname{Hom}$ 群结构的等价纯范畴公理体系：具有零对象、二元积与余积、所有核与余核，且**每个单态射都是某个态射的核，每个满态射都是某个态射的余核**。进一步地，这一公理体系还可继续精简：只需存在有限积（或余积），且每个态射都存在由一个余核后接一个核组成的正规分解。此外，由于上述公理体系在反转所有箭头后保持不变，直接得到**对偶原理**：$\mathcal{A}$ 是阿贝尔范畴当且仅当其反范畴 $\mathcal{A}^{\mathrm{op}}$ 是阿贝尔范畴。
+  阿贝尔范畴还存在一个不预先假设 $\operatorname{Hom}$ 群结构的等价纯范畴公理体系：具有零对象、二元积与余积、所有核与余核，且**每个单态射都是某个态射的核，每个满态射都是某个态射的余核**。进一步地，这一公理体系还可继续精简：只需存在零对象与有限积（或余积），且每个态射都存在由一个余核后接一个核组成的正规分解。此外，由于上述公理体系在反转所有箭头后保持不变，直接得到**对偶原理**：$\mathcal{A}$ 是阿贝尔范畴当且仅当其反范畴 $\mathcal{A}^{\mathrm{op}}$ 是阿贝尔范畴。
 
 > [!WARNING] 加性 + 核与余核存在 $\not\Rightarrow$ 阿贝尔范畴
 > 初学者常误以为“只要一个加性范畴里所有态射都有核和余核，它就是阿贝尔范畴”，忘记了关键公理 (A3)：$\operatorname{coim}(f) \xrightarrow{\cong} \operatorname{im}(f)$。
@@ -347,7 +347,7 @@ $$
 > 2. **Morita 等价**：称环 $R$ 与 $S$ 为**Morita 等价**的，若其模范畴等价（$\mathbf{Mod}_R \simeq \mathbf{Mod}_S$）。由 Eilenberg–Watts 定理，这等价于存在 $(S, R)$-双模 $P$ 与 $(R, S)$-双模 $Q$ 使 $P \otimes_R Q \cong S$ 且 $Q \otimes_S P \cong R$，亦等价于存在有限生成投射生成元（**投射生成子**，progenerator）$Q \in \mathbf{Mod}_R$ 使 $S \cong \operatorname{End}_R(Q)^{\mathrm{op}}$（此时取 $P = \operatorname{Hom}_R(Q, R)$）。特别地，对任意 $n \ge 1$，环 $R$ 与矩阵环 $M_n(R)$ 恒为 Morita 等价（取 $Q = R^n$）。
 
 > **注 10.21（Quillen 正合范畴）**：
-  许多重要数学对象所在范畴只是加性范畴而非阿贝尔范畴（如有限生成投射模范畴 $\mathbf{Proj}_R$、概形上的局部自由向量丛范畴、Banach / Fr\'echet 空间范畴）。**Quillen 正合范畴**（Quillen exact category）指配备一族特选核–余核对 $A \rightarrowtail B \twoheadrightarrow C$（称为**容许短正合列**，前箭称膨胀 inflation、后箭称紧缩 deflation）的加性范畴，要求其对同构封闭、包含一切分裂短正合列、膨胀与紧缩分别对复合封闭，且膨胀对推出稳定、紧缩对拉回稳定。Quillen 正合范畴足以定义 Yoneda $\operatorname{Ext}^1$、导出范畴以及代数 $K$-理论，是阿贝尔范畴向泛函分析与非交换几何延伸的标准载体。
+  许多重要数学对象所在范畴只是加性范畴而非阿贝尔范畴（如有限生成投射模范畴 $\mathbf{Proj}_R$、概形上的局部自由向量丛范畴、Banach / Fréchet 空间范畴）。**Quillen 正合范畴**（Quillen exact category）指配备一族特选核–余核对 $A \rightarrowtail B \twoheadrightarrow C$（称为**容许短正合列**，前箭称膨胀 inflation、后箭称紧缩 deflation）的加性范畴，要求其对同构封闭、包含一切分裂短正合列、膨胀与紧缩分别对复合封闭，且膨胀对推出稳定、紧缩对拉回稳定。Quillen 正合范畴足以定义 Yoneda $\operatorname{Ext}^1$、导出范畴以及代数 $K$-理论，是阿贝尔范畴向泛函分析与非交换几何延伸的标准载体。
 
 ## 10.4 正合函子、链复形与导出函子初探
 

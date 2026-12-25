@@ -262,7 +262,7 @@ Reimer 不等式突破了单调性限制（允许验证集同时包含开放边�
 \end{proof}
 
 \begin{example}[反例：非顺从正则树上的无穷多无穷团簇]\label{ex:ch12-tree-nonunique}
-  上述证明依赖 $\Z^d$ 的\term{顺从性}（amenability）：边界体积比 $|\partial\Lambda_n|/|\Lambda_{n-1}|\to 0$。考虑每个顶点度数为 $d+1$（$d\ge 2$）的无穷正则树 $\mathbb{T}_d$，其任意有限子树均满足 $|\partial F|/|F| \ge (d-1)/d > 0$（非顺从图）。在 $\mathbb{T}_d$ 上，原点团簇的逐层生长精确对应子代分布为 $\mathrm{Bin}(d, p)$ 的 Galton--Watson 分枝过程（见第~8 章），故临界概率为 $p_c(\mathbb{T}_d) = 1/d$；但对任意 $p\in(1/d, 1)$，删去任意关闭边都将树拆分为两个独立超临界分支，从而几乎必然存在无穷多个无穷团簇，唯一性阈值满足 $p_u(\mathbb{T}_d) = 1 > p_c(\mathbb{T}_d)$。
+  上述证明依赖 $\Z^d$ 的\term{顺从性}（amenability）：边界体积比 $|\partial\Lambda_n|/|\Lambda_{n-1}|\to 0$。考虑每个顶点度数为 $d+1$（$d\ge 2$）的无穷正则树 $\mathbb{T}_d$，其任意有限子树均满足 $|\partial F|/|F| \ge (d-1)/d > 0$（非顺从图）。在 $\mathbb{T}_d$ 上，原点沿 $d+1$ 条初边各自独立生长出子代分布为 $\mathrm{Bin}(d, p)$ 的 Galton--Watson 分枝树（见第~8 章），故临界概率为 $p_c(\mathbb{T}_d) = 1/d$；但对任意 $p\in(1/d, 1)$，删去任意关闭边都将树拆分为两个独立超临界分支，从而几乎必然存在无穷多个无穷团簇，唯一性阈值满足 $p_u(\mathbb{T}_d) = 1 > p_c(\mathbb{T}_d)$。
 \end{example}
 
 将锋利相变定理~\ref{thm:ch12-sharpness}、唯一性定理~\ref{thm:ch12-uniqueness} 与自对偶式 \eqref{eq:ch12-self-dual-half} 汇合，便一步得到平面渗流的里程碑定理。
@@ -299,7 +299,7 @@ Reimer 不等式突破了单调性限制（允许验证集同时包含开放边�
   \begin{enumerate}
     \item 对任意整数 $n\ge 1$，长宽比 $3:2$ 的矩形水平穿越满足一致下界 $\Prob_{1/2}\bigl(H(3n,2n)\bigr) \ge \frac{1}{128}$；更一般地，对任意长宽比 $\rho > 0$，存在仅依赖 $\rho$ 的常数 $c(\rho) > 0$ 使对一切 $n\ge 1$ 有
     \begin{equation}\label{eq:ch12-rsw}
-      c(\rho) \le \Prob_{1/2}\bigl(H(\lfloor \rho n\rfloor, n)\bigr) \le 1 - c(\rho);
+      c(\rho) \le \Prob_{1/2}\bigl(H(\lceil \rho n\rceil, n)\bigr) \le 1 - c(\rho);
     \end{equation}
     \item 存在绝对常数 $\alpha > 0$ 与 $C > 0$，使对一切 $n\ge 1$ 成立双侧幂律界
     \begin{equation}\label{eq:ch12-one-arm-poly}
@@ -328,7 +328,7 @@ Reimer 不等式突破了单调性限制（允许验证集同时包含开放边�
     \ge \Prob_{1/2}(H(S))\,\Prob_{1/2}(B)\,\Prob_{1/2}(B')
     \ge \frac{1}{2}\cdot\frac{1}{8}\cdot\frac{1}{8} = \frac{1}{128}.
   \]
-  对一般 $\rho > 1$，将宽度为 $\lfloor\rho n\rfloor$ 的长条用有限个沿水平步长 $n/2$ 重叠的 $3:2$ 矩形覆盖，并在每个重叠正方形处要求同时发生竖直穿越，重复应用 FKG 即得一致下界 $c(\rho) > 0$；对偶矩形的竖直穿越下界给出对称上界 $1 - c(\rho)$。
+  对一般 $\rho > 1$，将宽度为 $\lceil\rho n\rceil$ 的长条用有限个沿水平步长 $n/2$ 重叠的 $3:2$ 矩形覆盖，并在每个重叠正方形处要求同时发生竖直穿越，重复应用 FKG 即得一致下界 $c(\rho) > 0$；对偶矩形的竖直穿越下界给出对称上界 $1 - c(\rho)$。
 
   (2) 下界由 $n\,\theta_n(1/2) \ge \Prob_{1/2}(H_n) = 1/2$ 直接得出。对上界，对每个尺度 $m = 4^{k-1}$，在环域 $\Lambda_{3m}\setminus\Lambda_{2m}\subseteq\Lambda_{4m}\setminus\Lambda_m$ 内放置四条长宽比 $6:1$ 的对偶矩形带（如 $[-3m,3m]\times[2m,3m]$ 及其三个 $\pi/2$ 旋转）。当四条带均沿长方向存在对偶开放穿越时，它们在四角相交围成一条隔离 $\Lambda_m$ 与 $\partial\Lambda_{4m}$ 的对偶闭回路。由 (1) 的对偶版本与 FKG 不等式，该回路概率至少为 $c_0^4 > 0$，从而 $\Prob_{1/2}(\partial\Lambda_{4^{k-1}}\leftrightarrow\partial\Lambda_{4^k})\le 1 - c_0^4$。利用各环域边集互不相交的独立性，对 $k=1,\dots,\lfloor\log_4 n\rfloor$ 连乘即得 $\theta_n(1/2) \le (1-c_0^4)^{\lfloor\log_4 n\rfloor} \le C n^{-\alpha}$（$\alpha = -\log_4(1-c_0^4) > 0$）。
 \end{proof}
@@ -361,7 +361,7 @@ RSW 理论表明临界二维渗流在任意宏观拓扑矩形内的穿越概率�
     \]
     上式恰表明 $F^\delta$ 沿每个对偶基本三角形的离散围道积分为零，从而沿任意闭折线积分为零。
     \item \textbf{预紧性}：借助三角格上的 RSW 穿越估计（定理~\ref{thm:ch12-rsw} 的位渗流版本），$|F_a^\delta(z) - F_a^\delta(z')|$ 受控于某界面恰好分离 $z$ 与 $z'$ 的事件概率，故存在 $\alpha > 0$ 使 $|F^\delta(z) - F^\delta(z')|\le C|z-z'|^\alpha$ 一致成立。由 Arzel\`a--Ascoli 定理，$(F^\delta)_{\delta>0}$ 在紧子集上一致预紧。
-    \item \textbf{极限唯一识别}：由离散围道积分归零及经典 Morera 定理，任意子列极限 $F$ 在 $\Omega$ 内全纯，且将 $\partial\Omega$ 连续单射地映至 $\partial T$ 并满足 $(a,b,c)\mapsto(1,j,j^2)$。由复分析边界对应原理，$F$ 必唯一等于共形映射 $\Phi$。取 $z = d$ 的实部坐标即证 \eqref{eq:ch12-cardy}。
+    \item \textbf{极限唯一识别}：由离散围道积分归零及经典 Morera 定理，任意子列极限 $F$ 在 $\Omega$ 内全纯，且将 $\partial\Omega$ 连续单射地映至 $\partial T$ 并满足 $(a,b,c)\mapsto(1,j,j^2)$。由复分析边界对应原理，$F$ 必唯一等于共形映射 $\Phi$。比对 $z = d$ 在边 $[j^2, 1]$ 上的线性坐标即证 \eqref{eq:ch12-cardy}。
   \end{enumerate}
 \end{proof}
 
@@ -401,7 +401,7 @@ Bernoulli 渗流是边状态完全独立的乘积测度；统计物理中更广�
   其中 $|\omega| = \sum_{e\in E}\omega_e$ 为开放边数，$k^\xi(\omega)$ 为在边界条件 $\xi$ 下所得图 $(V,\omega)$ 的连通分支数，$Z^\xi(G,p,q)$ 为归一化配分函数。
 \end{definition}
 
-当 $q=1$ 时，$\phi_{G,p,1}^\xi$ 退化为独立 Bernoulli 键渗流 $\Prob_p$；当 $q\to 0^+$ 且按 $p/q\to 0$ 适当标度时，测度收敛于图 $G$ 上的均匀生成树（与第~10 章行列式点过程相通）。当 $q\ge 1$ 时，由于图拟阵的秩函数 $r^\xi(\omega) \coloneqq |V^\xi| - k^\xi(\omega)$ 次模，连通分支数 $k^\xi(\omega)$ 满足\term{超模性}（supermodularity）：
+当 $q=1$ 时，$\phi_{G,p,1}^\xi$ 退化为独立 Bernoulli 键渗流 $\Prob_p$；当 $p, q\to 0^+$ 且 $q/p\to 0$ 时，测度收敛于连通图 $G$ 上的均匀生成树（与第~10 章行列式点过程相通）。当 $q\ge 1$ 时，由于图拟阵的秩函数 $r^\xi(\omega) \coloneqq |V^\xi| - k^\xi(\omega)$ 次模，连通分支数 $k^\xi(\omega)$ 满足\term{超模性}（supermodularity）：
 \[
   k^\xi(\omega\vee\omega') + k^\xi(\omega\wedge\omega') \ge k^\xi(\omega) + k^\xi(\omega'),
 \]
@@ -502,10 +502,10 @@ Bernoulli 渗流是边状态完全独立的乘积测度；统计物理中更广�
 \begin{table}[H]
   \centering
   \footnotesize
-  \caption{Bernoulli 键渗流在二维与高维平均场区的精确临界指数对照}\label{tab:ch12-exponents}
+  \caption{Bernoulli 渗流在二维与高维平均场区的精确临界指数对照}\label{tab:ch12-exponents}
   \begin{tabular}{@{}lcc@{}}
     \toprule
-    临界指数与物理意义 & 二维（$d=2$，三角格） & 高维平均场（$d\ge 11$） \\
+    临界指数与物理意义 & 二维（$d=2$，三角格位渗流） & 高维平均场（$d\ge 11$，键渗流） \\
     \midrule
     $\beta$（渗流概率 $\theta(p)\sim (p-p_c)^\beta$） & $5/36$ & $1$ \\
     $\gamma$（磁化率 $\chi(p)\sim (p_c-p)^{-\gamma}$） & $43/18$ & $1$ \\

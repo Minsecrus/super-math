@@ -24,13 +24,13 @@
 > [!IMPORTANT] 定理 6.2（胞腔分解定理（Cell Decomposition））
 > 设 $\mathcal{M}$ 是 $o$-极小结构。对任意有限族可定义集 $A_1,\dots,A_m\subseteq M^n$，存在 $M^n$ 的有限划分 $\mathcal{D}$ 全部由可定义胞腔组成，使得每个 $A_j$ 均为 $\mathcal{D}$ 中部分胞腔的并（且各胞腔关于任意给定有限族可定义函数 $f_1,\dots,f_r:A_j\to M$ 连续）。
 
-**归纳框架.** $n=1$ 时直接由 $o$-极小性定义（及定理 6.1 对函数细分）即得。假设对 $n$ 维成立。对 $M^{n+1}$ 上任意可定义集 $A_1,\dots,A_m$，固定参数 $\vec{x}\in M^n$ 时，纤维 $(A_j)_{\vec{x}}\subseteq M$ 必为有限个点与开区间之并。利用**一致有界有限性**（纤维端点总个数存在不依赖 $\vec{x}$ 的统一上界 $N$；这是 $o$-极小性的非平凡推论，须与本定理同时归纳证出），按纤维端点个数及各端点所属的 $A_j$ 归属关系将投影底空间 $M^n$ 划分为有限个可定义集合，并对每份纤维按序抽取第 $k$ 个端点定义出函数 $f_k(\vec{x})$。对底空间 $M^n$ 上的这些划分集与端点函数 $f_k$ 调用 $n$ 维归纳假设（确保各 $f_k$ 在底胞腔 $C$ 上连续且两两不交或重合），随即将底胞腔 $C$ 提升为图像胞腔 $\Gamma(f_k|_C)$ 与开带胞腔 $(f_k|_C, f_{k+1}|_C)$，即完成 $M^{n+1}$ 胞腔分解。 $\blacksquare$
+**归纳框架.** $n=1$ 时直接由 $o$-极小性定义（及定理 6.1 对函数细分）即得。假设对 $n$ 维成立。对 $M^{n+1}$ 上任意可定义集 $A_1,\dots,A_m$，固定参数 $\vec{x}\in M^n$ 时，纤维 $(A_j)_{\vec{x}}\subseteq M$ 必为有限个点与开区间之并。与胞腔分解同步归纳可证**一致有界有限性**：纤维端点总个数有不依赖 $\vec{x}$ 的统一上界 $N$。据此按纤维端点个数及各端点所属的 $A_j$ 归属关系将投影底空间 $M^n$ 划分为有限个可定义集合，并对每份纤维按序抽取第 $k$ 个端点定义出函数 $f_k(\vec{x})$。对底空间 $M^n$ 上的这些划分集与端点函数 $f_k$ 调用 $n$ 维归纳假设（确保各 $f_k$ 在底胞腔 $C$ 上连续且两两不交或重合），随即将底胞腔 $C$ 提升为图像胞腔 $\Gamma(f_k|_C)$ 与开带胞腔 $(f_k|_C, f_{k+1}|_C)$，即完成 $M^{n+1}$ 胞腔分解。 $\blacksquare$
 
-胞腔分解赋予每个非空可定义集 $X\subseteq M^n$ 良定义的**维数** $\dim X \coloneqq \max\{\dim C : C\in\mathcal{D},\; C\subseteq X\}$（与分解选取无关，且满足 $\dim(X\cup Y)=\max(\dim X,\dim Y)$、边界降维 $\dim(\overline{X}\setminus X)<\dim X$），以及**$o$-极小 Euler 示性数** $\chi(X)\coloneqq\sum_{C\in\mathcal{D}, C\subseteq X} (-1)^{\dim C}$（可加，且在可定义双射下不变，呼应卷五第 10 章）。
+胞腔分解赋予每个非空可定义集 $X\subseteq M^n$ 与分解选取无关的**维数** $\dim X \coloneqq \max\{\dim C : C\in\mathcal{D},\; C\subseteq X\}$ 与**$o$-极小 Euler 示性数** $\chi(X)\coloneqq\sum_{C\in\mathcal{D}, C\subseteq X} (-1)^{\dim C}$。维数满足 $\dim(X\cup Y)=\max(\dim X,\dim Y)$ 与边界降维 $\dim(\overline{X}\setminus X)<\dim X$；Euler 示性数可加，且在可定义双射下不变（呼应卷五第 10 章）。
 
 ### 6.1.2 Wilkie 定理与 Pila–Wilkie 丢番图计数
 
-超越半代数集合后，实指数函数 $e^x$ 是否仍保持驯良？Wilkie（1996）证明了里程碑式的结论：**实指数域 ${\mathbb{R}}_{\exp}\coloneqq({\mathbb{R}},+,\cdot,<,0,1,\exp)$ 是模型完备且 $o$-极小的**（$o$-极小性由其模型完备性与 Khovanskii 的有限实根界定理合并得出）。进一步添入全部在 $[-1,1]^n$ 上收敛的限制解析函数所得结构 ${\mathbb{R}}_{\mathrm{an},\exp}$ 同样 $o$-极小。
+超越半代数集合后，实指数函数 $e^x$ 是否仍保持驯良？Wilkie（1996）证明了里程碑式的结论：**实指数域 ${\mathbb{R}}_{\exp}\coloneqq({\mathbb{R}},+,\cdot,<,0,1,\exp)$ 是模型完备的**，结合 Khovanskii 的有限实根界定理即知它 $o$-极小。进一步添入全部在 $[-1,1]^n$ 上收敛的限制解析函数所得结构 ${\mathbb{R}}_{\mathrm{an},\exp}$ 同样 $o$-极小。
 
 这一驯顺拓扑性质直接产生数论中的强力计数引擎——**Pila–Wilkie 定理**（2006）：对集合 $X\subseteq{\mathbb{R}}^n$，记其**代数部分** $X^{\mathrm{alg}}$ 为 $X$ 中所含全部正维连通半代数子集的并，记**超越部分** $X^{\mathrm{trans}}\coloneqq X\setminus X^{\mathrm{alg}}$；对有理点 $\mathbf{q}=(a_1/b_1,\dots,a_n/b_n)$（既约分数）定义高度 $H(\mathbf{q})\coloneqq\max_i\max(|a_i|,|b_i|)$。定理断言：若 $X$ 在某 $o$-极小结构（如 ${\mathbb{R}}_{\mathrm{an},\exp}$）中可定义，则对任意 $\varepsilon > 0$，存在常数 $c(X,\varepsilon)>0$ 使得
 
@@ -103,11 +103,11 @@ NIP 理论涵盖数学中最活跃的几大核心结构族：
 > 2. **可定义子群降链条件（DCC）**：若 $T$ 是 $\omega$-稳定的，则不存在无限严格递降的可定义子群链 $G > H_1 > H_2 > \cdots$（对应代数群 Zariski 闭集的 Noether 性，回调卷四第 15 章）。超稳定时只能排除每步指数都无限的递降链：$({\mathbb{Z}},+)$ 超稳定，却有 ${\mathbb{Z}}>2{\mathbb{Z}}>4{\mathbb{Z}}>\cdots$。
 > 3. **连通分支 $G^0$ 与泛型（Generic Types）**：在稳定群中，所有有限指数可定义子群之交 $G^0$ 为正规子群（在 $\omega$-稳定中自身即最小有限指数可定义子群）。称型 $p\in S_G(A)$ 为**左泛型**，若对一切 $\varphi(x)\in p$，有限个左平移 $g_1\varphi(G)\cup\dots\cup g_m\varphi(G)$ 即可覆盖全群 $G$。泛型必存在、左右重合，且恰好对应 $G/G^0$ 的各陪集（故 $G = G^0 \iff$ 全局泛型唯一）。
 
-在有限 Morley 秩群上，**Zilber 不可分解定理**给出强有力的构造工具：若 $\{X_i\}_{i\in I}$ 是一族包含单位元 $1$ 的可定义**不可分解**子集（即对每个可定义子群 $H\le G$，$X_i$ 或含于 $H$ 的单个陪集，或与 $H$ 的无穷多个陪集相交），则由它们生成的子群 $\langle\bigcup_{i\in I} X_i\rangle$ 本身即为一个**连通可定义子群**（且等于其中有限个 $X_i^{\pm 1}$ 的乘积）。
+在有限 Morley 秩群 $G$ 上，称可定义子集 $X$ 为**不可分解的**，若对每个可定义子群 $H\le G$，$X$ 或含于 $H$ 的单个陪集，或与 $H$ 的无穷多个陪集相交。**Zilber 不可分解定理**给出强有力的构造工具：若 $\{X_i\}_{i\in I}$ 是一族包含单位元 $1$ 的不可分解子集，则由它们生成的子群 $\langle\bigcup_{i\in I} X_i\rangle$ 本身即为一个**连通可定义子群**，且等于其中有限个 $X_i^{\pm 1}$ 的乘积。
 
 ### 6.3.2 微分闭域 $\mathrm{DCF}_0$ 与 Mordell–Lang 桥梁
 
-在特征 $0$ 域上添加满足 Leibniz 法则的导子 $\partial$ 并取模型完备化，得到**微分闭域** $\mathrm{DCF}_0$（$\omega$-稳定且具量词消去，含诸如 $\partial x = x$ 等微分方程的解）。在 $\mathrm{DCF}_0$ 中，常域 $\mathcal{C}=\{x : \partial x=0\}$ 是内嵌的 $\mathrm{ACF}_0$；而像**Manin 核**（不能下降到常域的单阿贝尔簇 $A$ 之最小 Zariski 稠密可定义子群）这类对象属于*局部模的*（非域型）强极小群（Hrushovski–Sokolovi\'c 分类）。正是借助 $\mathrm{DCF}_0$ 中微分代数群的 Zilber 不可分解性与局部模三分法（Hrushovski 二分定理），Hrushovski（1996）给出了函数域上 **Mordell–Lang 猜想**的模型论证明（回调卷六第 14 章：阿贝尔簇子簇与有限秩子群的交集必为有限个陪集并）。
+在特征 $0$ 域上添加满足 Leibniz 法则的导子 $\partial$ 并取模型完备化，得到**微分闭域** $\mathrm{DCF}_0$（$\omega$-稳定且具量词消去，含诸如 $\partial x = x$ 等微分方程的解）。在 $\mathrm{DCF}_0$ 中，常域 $\mathcal{C}=\{x : \partial x=0\}$ 是内嵌的 $\mathrm{ACF}_0$；而不能下降到常域的单阿贝尔簇 $A$ 的**Manin 核**，即 $A$ 的最小 Zariski 稠密可定义子群，由 Hrushovski–Sokolović 分类是*局部模的*（非域型）强极小群。正是借助 $\mathrm{DCF}_0$ 中微分代数群的 Zilber 不可分解性与局部模三分法（Hrushovski 二分定理），Hrushovski（1996）给出了函数域上 **Mordell–Lang 猜想**的模型论证明（回调卷六第 14 章：阿贝尔簇子簇与有限秩子群的交集必为有限个陪集并）。
 
 > [!WARNING] $o$-极小性与 NIP 中的两处易混淆点
 > (1) **将 ${\mathbb{R}}_{\exp}$ 与 ${\mathbb{R}}_{\sin}$ 混淆**：虽然 $({\mathbb{R}},+,\cdot,<,\exp)$ 是 $o$-极小的，但添入全局正弦函数 $\sin$ 会立即破坏 $o$-极小性——因为 $\sin(x)=0$ 定义出离散无限集 $\pi{\mathbb{Z}}$，由此可编码整个算术 $({\mathbb{N}},+,\cdot)$ 并遭遇 Gödel 不完备性。只能添入受限在紧集 $[-\pi,\pi]$ 上的限制三角函数（构成 ${\mathbb{R}}_{\mathrm{an}}$）。
@@ -175,13 +175,13 @@ print(f"Powerset on {len(U)} pts: |F|={len(powset)}, VC dim={vc_dim(U, powset)}"
   **运行结果与观察**：闭圆盘分解得 $2$ 个 $0$-胞腔、$2$ 个 $1$-胞腔、$1$ 个 $2$-胞腔，Euler 示性数 $\chi = 2 - 2 + 1 = 1$；闭圆环分解得 $8$ 个 $0$-胞腔、$12$ 个 $1$-胞腔、$4$ 个 $2$-胞腔，$\chi = 8 - 12 + 4 = 0$（精确匹配圆环与 $S^1$ 同伦等价）；$6$ 点上的闭区间族共有 $21$ 个集合，VC 维恰为 $2$，满足 Sauer–Shelah 上界 $\binom{6}{0}+\binom{6}{1}+\binom{6}{2}=22$。
 
 > [!NOTE] 从驯良模型论走向超积与非标准分析
-> 本章将模型论的一阶可定义性推进到了拓扑、学习理论（VC 维）与丢番图几何（Pila–Wilkie、Mordell–Lang）交叉前沿。下一章（第 7 章）将转入超滤子与超积的构造性力量：通过 Ł{}o\'s 定理不仅能用代数方法重证紧致性与 ${\mathbb{Q}}_p/{\mathbb{F}}_p((t))$ 渐近等价，更可建造超实数 ${}^*{\mathbb{R}}$ 与 Loeb 测度空间，使非标准分析直接构造布朗运动。
+> 本章将模型论的一阶可定义性推进到了拓扑、学习理论（VC 维）与丢番图几何（Pila–Wilkie、Mordell–Lang）交叉前沿。下一章（第 7 章）将转入超滤子与超积的构造性力量：通过 Ł{}oś 定理不仅能用代数方法重证紧致性与 ${\mathbb{Q}}_p/{\mathbb{F}}_p((t))$ 渐近等价，更可建造超实数 ${}^*{\mathbb{R}}$ 与 Loeb 测度空间，使非标准分析直接构造布朗运动。
 
 ## 本章习题
 
 1. **6.1** **[基础]**  利用实闭域 $({\mathbb{R}},+,\cdot,<,0,1)$ 的 $o$-极小性证明：整数集 ${\mathbb{Z}}\subseteq{\mathbb{R}}$（以及正弦函数 $\sin:{\mathbb{R}}\to{\mathbb{R}}$）均**不能**在该结构中一阶定义（哪怕允许使用任意实数参数）。
 2. **6.2** **[基础]**  证明 ${\mathbb{R}}^2$ 上全体闭半平面之族 $\mathcal{H}\coloneqq\{\{(x,y) : ax+by+c\ge 0\} : a,b,c\in{\mathbb{R}}\}$ 的 VC 维恰好等于 $3$（提示：验证不共线三点可被打碎；用 Radon 定理证任意四点集无法被打碎），由此说明半平面在 $\mathrm{RCF}$ 中为 NIP 公式族。
 3. **6.3** **[进阶]**  设 $(G,\cdot)$ 为定义在 $o$-极小结构上的 $1$-维可定义群（即 $\dim G = 1$）。证明：(1) 任何 $G$ 的可定义子群要么有限，要么在 $G$ 中包含一个非空开区间（从而在 $G$ 定义连通时等于 $G$）；(2) 因此 $G$ 满足可定义子群的降链条件（DCC），并证明当 $G$ 定义连通且无挠时必为阿贝尔群（提示：考虑中心化子 $C_G(g)$）。
-4. **6.4** **[进阶]**  （**边界降维定理**）利用胞腔分解定理 6.2 说明：对 $o$-极小结构中任意非空可定义集 $X\subseteq M^n$，其拓扑前沿 $\mathrm{fr}(X)\coloneqq\overline{X}\setminus X$ 的维数严格小于 $X$：$\dim(\overline{X}\setminus X) < \dim X$（先完整处理 $n=1$；高维对 $n$ 归纳，逐坐标比较“闭包的纤维”与“纤维的闭包”）。
+4. **6.4** **[进阶]**  （**边界降维定理**）利用胞腔分解定理 6.2 说明：对 $o$-极小结构中任意非空可定义集 $X\subseteq M^n$，其拓扑前沿 $\mathrm{fr}(X)\coloneqq\overline{X}\setminus X$ 的维数严格小于 $X$：$\dim(\overline{X}\setminus X) < \dim X$。先处理 $n=1$，再对 $n$ 归纳，逐坐标比较“闭包的纤维”与“纤维的闭包”。
 5. **6.5** **[挑战]**  证明稳定理论中的 **Baldwin–Saxl 引理**（定理 6.4(1)）：设 $\{H_{\vec{b}}=\varphi(G,\vec{b})\}$ 是一族一致可定义子群，反设不存在统一上界 $n$ 使任意有限交可缩减为至多 $n$ 个子群之交，利用紧致性与 Ramsey/不可辨识序列构造出无穷公式阶梯（违背稳定性序性质）导出矛盾。
 6. **6.6** **[编程]**  编写 Python 脚本对比超越曲线 $y = e^x$ 与代数抛物线 $y = x^2$ 在有理高度界 $H \in \{10, 50, 200\}$ 内的有理点计数（分别统计 $(p/q, r/s)$ 中 $|p|,q,|r|,s\le H$），实测印证 Pila–Wilkie 定理所示超越曲线有理点的极度稀疏性与代数曲线多项式增长的鲜明反差。

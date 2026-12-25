@@ -124,7 +124,7 @@
 \end{theorem}
 
 \begin{proof}
-  首先 $\sum_i \kappa_i \le \prod_i \lambda_i$（因 $\kappa_i<\lambda_i$，可视 $\kappa_i\subsetneq\lambda_i$ 并取基点 $b_i\in\lambda_i\setminus\kappa_i$，把 $a\in\kappa_i$ 送到第 $i$ 坐标为 $a$、其余坐标为基点的序列）。现用对角线法排除满射：设存在映射 $F:\bigsqcup_{i\in I} A_i \to \prod_{i\in I} B_i$，其中 $|A_i|=\kappa_i, |B_i|=\lambda_i$。对每个 $i\in I$，集合 $\{F(a)(i) : a\in A_i\}\subseteq B_i$ 的基数 $\le\kappa_i < \lambda_i = |B_i|$，故由 AC 可选出 $g(i)\in B_i\setminus\{F(a)(i) : a\in A_i\}$。所得函数 $g\in\prod_{i\in I} B_i$ 对任意 $i\in I$ 与 $a\in A_i$ 皆在第 $i$ 坐标不同于 $F(a)$，故 $g\notin\operatorname{ran}(F)$。
+  先证 $\sum_i \kappa_i \le \prod_i \lambda_i$：由 $\kappa_i<\lambda_i$ 视 $\kappa_i\subsetneq\lambda_i$，取基点 $b_i\in\lambda_i\setminus\kappa_i$，把 $a\in\kappa_i$ 送到第 $i$ 坐标为 $a$、其余坐标为基点的序列，即得单射。再用对角线法排除满射：设存在映射 $F:\bigsqcup_{i\in I} A_i \to \prod_{i\in I} B_i$，其中 $|A_i|=\kappa_i, |B_i|=\lambda_i$。对每个 $i\in I$，集合 $\{F(a)(i) : a\in A_i\}\subseteq B_i$ 的基数 $\le\kappa_i < \lambda_i = |B_i|$，故由 AC 可选出 $g(i)\in B_i\setminus\{F(a)(i) : a\in A_i\}$。所得函数 $g\in\prod_{i\in I} B_i$ 对任意 $i\in I$ 与 $a\in A_i$ 皆在第 $i$ 坐标不同于 $F(a)$，故 $g\notin\operatorname{ran}(F)$。
 
   推论：取 $I=\operatorname{cf}(\kappa)$ 及共尾递增序列 $\kappa_i < \kappa$（$\sup_i \kappa_i = \kappa$），令 $\lambda_i=\kappa$，得 $\kappa \le \sum_i \kappa_i < \prod_i \kappa = \kappa^{\operatorname{cf}(\kappa)}$。若反设 $\operatorname{cf}(2^\lambda)\le\lambda$，则
   \[

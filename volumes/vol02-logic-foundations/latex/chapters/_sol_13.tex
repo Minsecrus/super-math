@@ -43,7 +43,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-3}]
-  \textbf{($\Rightarrow$) $\mathrm{WKL}_0\implies$ 连续函数达最大值}：设 $f:[0,1]\to\R$ 连续（以连续码给出，不预设一致连续模）。由 $\mathrm{WKL}_0$ 得 Heine--Borel 紧致性。对每个 $n$，连续码所给出的、使 $f$ 振幅小于 $2^{-n}$ 的有理开区间覆盖 $[0,1]$；搜索一个有限子覆盖，便得 $f$ 的一致连续模。于是在充分细的有理网格上取最大值 $M_k$，误差小于 $2^{-k}$，得到快速 Cauchy 列，其极限 $M=\sup_{x\in[0,1]} f(x)$ 存在。
+  \textbf{($\Rightarrow$) $\mathrm{WKL}_0\implies$ 连续函数达最大值}：设连续函数 $f:[0,1]\to\R$ 由连续码给出。由 $\mathrm{WKL}_0$ 得 Heine--Borel 紧致性。对每个 $n$，连续码所给出的、使 $f$ 振幅小于 $2^{-n}$ 的有理开区间覆盖 $[0,1]$；搜索一个有限子覆盖，便得 $f$ 的一致连续模。于是在充分细的有理网格上取最大值 $M_k$，误差小于 $2^{-k}$，得到快速 Cauchy 列，其极限 $M=\sup_{x\in[0,1]} f(x)$ 存在。
 
   若 $M$ 不被达到，则 $f(x)<M$ 处处成立，开集 $U_k=\{x\in[0,1] : f(x)<M-2^{-k}\}$（$k\in\N$）递增地覆盖 $[0,1]$。由有限子覆盖，存在 $K$ 使 $f<M-2^{-K}$ 处处成立，与 $M=\sup f$ 矛盾。故存在 $x^*\in[0,1]$ 使 $f(x^*)=M$。
 
@@ -81,7 +81,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-5}]
-  \textbf{($\Leftarrow$) 素理想存在 $\implies \mathrm{WKL}_0$}：设 $T\subseteq 2^{<\omega}$ 为无限二元树。对 $\sigma\in 2^{<\omega}$，若有 $n>|\sigma|$ 使 $\sigma^\frown 0,\sigma^\frown 1$ 中恰有一个在 $T$ 中有长为 $n$ 的延伸，就说 $\sigma$ \emph{已决}；取最小的这种 $n$ 记为 $n_\sigma$，并把没有延伸的一侧记为 $i_\sigma\in\{0,1\}$（一侧枯竭后不会复活，故 $i_\sigma$ 与 $n$ 的选取无关）。“$\sigma$ 已决”只是 $\Sigma^0_1$ 条件，$\mathrm{RCA}_0$ 未必能判定；下面的环把它藏进幂次。
+  \textbf{($\Leftarrow$) 素理想存在 $\implies \mathrm{WKL}_0$}：设 $T\subseteq 2^{<\omega}$ 为无限二元树。对 $\sigma\in 2^{<\omega}$，若有 $n>|\sigma|$ 使 $\sigma^\frown 0,\sigma^\frown 1$ 中恰有一个在 $T$ 中有长为 $n$ 的延伸，就说 $\sigma$ \emph{已决}；取最小的这种 $n$ 记为 $n_\sigma$，并把没有延伸的一侧记为 $i_\sigma\in\{0,1\}$；一侧枯竭后不会复活，故 $i_\sigma$ 与 $n$ 的选取无关。“$\sigma$ 已决”是 $\Sigma^0_1$ 条件，下面的环把它编码进幂次。
 
   对已决的 $\sigma$，令 $q_\sigma\coloneqq(x_\sigma-1)^{n_\sigma}$（$i_\sigma=0$）或 $q_\sigma\coloneqq x_\sigma^{n_\sigma}$（$i_\sigma=1$），并取
   \[
@@ -89,7 +89,7 @@
   \]
   各 $q_\sigma$ 是不同变元的首一多项式，故每个元素有唯一的代表多项式，其中已决的 $x_\sigma$ 次数小于 $n_\sigma$。检验或化简一个多项式时，对其中次数为 $d$ 的 $x_\sigma$ 只需查看是否 $n_\sigma\le d$，这是有界搜索。故 $R_T$ 是 $\mathrm{RCA}_0$ 中存在的可数交换环，且 $1\neq 0$。
 
-  由假设取 $R_T$ 的素理想 $P$。若 $\sigma$ 已决且 $i_\sigma=1$，则 $x_\sigma^{n_\sigma}=0\in P$，故 $x_\sigma\in P$；若 $i_\sigma=0$，则 $x_\sigma-1\in P$，故 $x_\sigma\notin P$。递归定义 $f$：记 $\sigma=f\upharpoonright k$，令 $f(k)=0$ 当且仅当 $x_\sigma\in P$。于是 $\sigma$ 已决时 $f(k)=1-i_\sigma$，总是走向未枯竭的一侧。对 $k$ 归纳证明：$f\upharpoonright k$ 对一切 $n\ge k$ 在 $T$ 中都有长为 $n$ 的延伸（$\Pi^0_1$ 归纳，在 $\mathrm{RCA}_0$ 中可用）。$k=0$ 时由 $T$ 无限得出。设对 $\sigma=f\upharpoonright k$ 成立，若 $\sigma^\frown f(k)$ 没有某个长度 $n$ 的延伸，则另一侧必有，从而 $\sigma$ 已决且 $i_\sigma=f(k)$，矛盾。特别地，每个 $f\upharpoonright k\in T$，即 $f\in[T]$。
+  由假设取 $R_T$ 的素理想 $P$。若 $\sigma$ 已决且 $i_\sigma=1$，则 $x_\sigma^{n_\sigma}=0\in P$，故 $x_\sigma\in P$；若 $i_\sigma=0$，则 $x_\sigma-1\in P$，故 $x_\sigma\notin P$。递归定义 $f$：记 $\sigma=f\upharpoonright k$，令 $f(k)=0$ 当且仅当 $x_\sigma\in P$。于是 $\sigma$ 已决时 $f(k)=1-i_\sigma$，总是走向未枯竭的一侧。用 $\mathrm{RCA}_0$ 中的 $\Pi^0_1$ 归纳对 $k$ 证明：$f\upharpoonright k$ 对一切 $n\ge k$ 在 $T$ 中都有长为 $n$ 的延伸。$k=0$ 时由 $T$ 无限得出。设对 $\sigma=f\upharpoonright k$ 成立，若 $\sigma^\frown f(k)$ 没有某个长度 $n$ 的延伸，则另一侧必有，从而 $\sigma$ 已决且 $i_\sigma=f(k)$，矛盾。特别地，每个 $f\upharpoonright k\in T$，即 $f\in[T]$。
 
   \textbf{($\Rightarrow$) $\mathrm{WKL}_0\implies$ 素理想存在}：设 $R=\{r_0, r_1, \dots\}$ 为可数交换环且 $1\neq 0$。在 $\mathrm{RCA}_0$ 中引入命题变元 $p_r$（意指 $r\in P$）与公理集 $\Gamma$：
   \[

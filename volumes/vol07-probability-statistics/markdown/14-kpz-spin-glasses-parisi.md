@@ -25,7 +25,7 @@
 > \partial_t Z = \frac{1}{2}\partial_x^2 Z + Z\xi. \tag{14.2}
 > $$
 >
-> 在 It\^o 温和解（Duhamel）意义下，对给定非负初值测度 $Z_0$，(14.2) 具有唯一严格正的连续解
+> 在 Itô 温和解（Duhamel）意义下，对给定非负初值测度 $Z_0$，(14.2) 具有唯一严格正的连续解
 >
 > $$
 > Z(t,x) = \int_{\mathbb{R}} p_t(x-y) Z_0(\mathrm{d} y)
@@ -34,7 +34,7 @@
 >
 > 其中 $p_t(z) \coloneqq (2\pi t)^{-1/2} e^{-z^2/(2t)}$ 为一维热核。由此定义的 $h(t,x) \coloneqq \ln Z(t,x)$ 称为 KPZ 方程的**Cole–Hopf 解**（Cole–Hopf solution）。两类典范初值分别为：**窄楔初值**（narrow wedge）$Z_0 = \delta_0$，以及**平坦初值**（flat）$Z_0 \equiv 1$（即 $h_0 \equiv 0$）。
 
-从第 9 章奇异随机偏微分方程的正则性结构视角看，若将噪声光滑化为 $\xi_\varepsilon$ 并求解重整化方程 $\partial_t h_\varepsilon = \frac{1}{2}\partial_x^2 h_\varepsilon + \frac{1}{2}\bigl((\partial_x h_\varepsilon)^2 - C_\varepsilon\bigr) + \xi_\varepsilon$，其中发散常数 $C_\varepsilon \asymp \varepsilon^{-1}$ 精确抵消 It\^o–Stratonovich 转换产生的无穷漂移，则 $h_\varepsilon$ 在 $\varepsilon \downarrow 0$ 时的重整化极限恰与 Cole–Hopf 解 $h = \ln Z$ 一致。
+从第 9 章奇异随机偏微分方程的正则性结构视角看，若将噪声光滑化为 $\xi_\varepsilon$ 并求解重整化方程 $\partial_t h_\varepsilon = \frac{1}{2}\partial_x^2 h_\varepsilon + \frac{1}{2}\bigl((\partial_x h_\varepsilon)^2 - C_\varepsilon\bigr) + \xi_\varepsilon$，其中发散常数 $C_\varepsilon \asymp \varepsilon^{-1}$ 精确抵消 Itô–Stratonovich 转换产生的无穷漂移，则 $h_\varepsilon$ 在 $\varepsilon \downarrow 0$ 时的重整化极限恰与 Cole–Hopf 解 $h = \ln Z$ 一致。
 
 > [!IMPORTANT] 命题 14.2（KPZ 方程的重整化标度分析与 $1:2:3$ 指数）
 > 对实参数 $b, z \in {\mathbb{R}}$ 与 $\varepsilon > 0$，定义伸缩后的高度场
@@ -164,7 +164,7 @@ $$
 
 对 $u$ 求负导数即得宏观粒子密度 $\rho(t, x) = -\partial_x\bigl(N_t(x)/t\bigr) \to \frac{1 - x/t}{2}\,\mathbf{1}_{|x|\le t} + \mathbf{1}_{x < -t}$，恰好是无粘 Burgers 守恒律 $\partial_t \rho + \partial_x\bigl(\rho(1-\rho)\bigr) = 0$ 在初值 $\mathbf{1}_{x \le 0}$ 下的唯一熵解（稀疏波扇）。
 
-进一步考察原点 $x = 0$ 处的粒子流涨落：令 $k = \lfloor \frac{t}{4} - 2^{-4/3} s t^{1/3} \rfloor$，则 $4k = t - 2^{2/3} s t^{1/3} + O(1)$ 且 $2^{4/3} k^{1/3} = 2^{2/3} t^{1/3} + O(t^{-1/3})$。代入 (14.6) 与 (14.9) 得
+进一步考察原点 $x = 0$ 处的粒子流涨落：对充分大的 $t$ 令 $k = \lceil \frac{t}{4} - 2^{-4/3} s t^{1/3} \rceil$，则 $4k = t - 2^{2/3} s t^{1/3} + O(1)$ 且 $2^{4/3} k^{1/3} = 2^{2/3} t^{1/3} + O(t^{-1/3})$。代入 (14.6) 与 (14.9) 得
 
 $$
 {\mathbb{P}}\!\left(\frac{t/4 - N_t(0)}{2^{-4/3} t^{1/3}} \le s\right)
@@ -197,14 +197,14 @@ $H$-布朗 Gibbs 性质实质上是布朗运动 Markov 性在二维“曲线索�
 > 1. **KPZ 线系综与 Airy 线系综**：对每个 $t \ge 1$，存在 ${\mathbb{N}} \times {\mathbb{R}}$ 指标的连续线系综 $\mathcal{H}^t = (\mathcal{H}_n^t(x))_{n\ge 1}$ 满足：(a) 顶层曲线 $\mathcal{H}_1^t(x)$ 与窄楔初值 Cole–Hopf 解 $h(t, x) = \ln Z(t, x)$ 同分布；(b) $\mathcal{H}^t$ 关于势函数 $H_1(u) = e^u$ 满足 $H_1$-布朗 Gibbs 性质；(c) 经中心化与 $1:2:3$ 缩放的顶层增量过程
 >
 > $$
-> \widetilde{\mathcal{H}}_1^t(x) \coloneqq t^{-1/3}\Bigl(\mathcal{H}_1^t(t^{2/3} x) + \frac{t}{24}\Bigr)
+> \widetilde{\mathcal{H}}_1^t(x) \coloneqq (t/2)^{-1/3}\Bigl(\mathcal{H}_1^t\bigl(2(t/2)^{2/3} x\bigr) + \frac{t}{24}\Bigr)
 > $$
 >
 >   在任意有限区间 $[a, b]$ 上关于标准布朗桥（匹配扩散系数）具有对 $t \ge 1$ 一致紧的 Radon–Nikodym 导数。在 $t \to \infty$ 极限下，缩放线系综收敛至**抛物 Airy 线系综** $\mathcal{L}^{\mathrm{Airy}}_n(x) = \mathcal{A}_n(x) - x^2$（具有非交布朗 Gibbs 性质），其顶层平稳过程 $\mathcal{A}_2(x) \coloneqq \mathcal{A}_1(x)$ 即为**Airy$_2$ 过程**（单点边际为 $F_2$，小间距满足局部布朗规律 $\operatorname{Var}(\mathcal{A}_2(x+\delta)-\mathcal{A}_2(x)) \sim 2|\delta|$）。
 > 2. **KPZ 固定点的变分表示与转移核**：存在四参数随机场——**时空 Airy 曲面**（space-time Airy sheet）$\mathcal{A}(u, y; t, x)$（$u < t$，关于固定一端时为缩放 Airy$_2$ 过程，满足独立时间增量与 $1:2:3$ 伸缩不变性 $\mathcal{A}(0, y; t, x) \stackrel{d}{=} t^{1/3}\mathcal{A}(0, t^{-2/3} y; 1, t^{-2/3} x)$），使得在 $1:2:3$ 标度极限下，具一般上半连续初值 $h_0$ 的 KPZ 演化收敛至函数值 Markov 过程——**KPZ 固定点**（KPZ fixed point），其转移半群具有热带（max-plus）变分公式
 >
 > $$
-> h(t, x) = \sup_{y \in {\mathbb{R}}}\left\{h_0(y) - \frac{(x - y)^2}{2t} + \mathcal{A}(0, y; t, x)\right\}. \tag{14.11}
+> h(t, x) = \sup_{y \in {\mathbb{R}}}\left\{h_0(y) - \frac{(x - y)^2}{t} + \mathcal{A}(0, y; t, x)\right\}. \tag{14.11}
 > $$
 >
 >   同时，KPZ 固定点的任意有限维分布由 Fredholm 行列式转移核精确给出：对任意 $x_1 < \dots < x_m$ 与 $a_1, \dots, a_m \in {\mathbb{R}}$，
@@ -218,11 +218,11 @@ $H$-布朗 Gibbs 性质实质上是布朗运动 Markov 性在二维“曲线索�
 
 **证明要点.** 对于 (1)，先从 O'Connell–Yor 半离散布朗定向聚合物出发，利用量子 Toda 格哈密顿量的 Doob $h$-变换，构造出 $N$ 条曲线的扩散线系综 $\mathcal{H}^{t,N}$：其顶层曲线精确分布为有限维聚合物自由能，整体满足 $H_1$-布朗 Gibbs 性质。当 $N \to \infty$ 经弱噪声标度缩放时，顶层曲线收敛至窄楔初值 KPZ 方程，且已有精确单点分布公式给出紧性控制。借助 $H_1$-布朗 Gibbs 性质的**单调耦合**（抬高外部边界曲线使重采样后的内部曲线按随机序单调上升）以及布朗桥极大值估计，可将顶层单点紧性自上而下归纳传递至全部曲线 $\mathcal{H}_n^{t,N}$ 的紧致性，从而取列紧子列得到 $\mathcal{H}^t$ 并保持 $H_1$-布朗 Gibbs 性与对 $t \ge 1$ 一致的 Radon–Nikodym 紧性。在 $t \to \infty$ 时，势能缩放为 $t^{1/3}\exp\bigl(t^{1/3}(\mathcal{L}_{i+1}-\mathcal{L}_i)\bigr)$，在曲线交叉区域趋于 $+\infty$、非交区域趋于 $0$，软排斥遂硬化为 Airy 线系综的非交布朗 Gibbs 性质。
 
-对于 (2)，由随机热方程的线性叠加与 Feynman–Kac 表达，将窄楔初值解写成 $h(0, y; t, x) = -\frac{t}{24} - \frac{(x-y)^2}{2t} + \mathcal{A}_1(0, y; t, x)$，则一般初值 $h_0$ 下的中心化缩放解满足
+对于 (2)，由随机热方程的线性叠加与 Feynman–Kac 表达，将窄楔初值解写成 $h(0, Y; T, X) = -\frac{T}{24} - \frac{(X-Y)^2}{2T} + \mathcal{A}_1(0, Y; T, X)$，对匹配 (1) 的规范缩放 $\widetilde{\mathcal{R}}_\varepsilon \bar{h}(t, x) \coloneqq \varepsilon^{1/2}\bigl(h(2\varepsilon^{-3/2} t,\, 2\varepsilon^{-1} x) + \frac{\varepsilon^{-3/2} t}{12}\bigr)$（对应 $\widetilde{\mathcal{R}}_\varepsilon h_0(y) \coloneqq \varepsilon^{1/2} h_0(2\varepsilon^{-1} y)$），一般初值 $h_0$ 下的中心化缩放解满足
 
 $$
-\mathcal{R}_\varepsilon \bar{h}(t, x)
-  = \varepsilon^{1/2}\ln\int_{\mathbb{R}} \exp\!\left(\varepsilon^{-1/2}\Bigl[-\frac{(x-y)^2}{2t} + \mathcal{A}_\varepsilon(0, y; t, x) + \mathcal{R}_\varepsilon h_0(y)\Bigr]\right)\mathrm{d} y.
+\widetilde{\mathcal{R}}_\varepsilon \bar{h}(t, x)
+  = \varepsilon^{1/2}\ln\int_{\mathbb{R}} \exp\!\left(\varepsilon^{-1/2}\Bigl[-\frac{(x-y)^2}{t} + \mathcal{A}_\varepsilon(0, y; t, x) + \widetilde{\mathcal{R}}_\varepsilon h_0(y)\Bigr]\right)\mathrm{d} y + O(\varepsilon^{1/2}\ln\varepsilon^{-1}).
 $$
 
 当 $\varepsilon \downarrow 0$ 时，积分由 Laplace 渐近法热带化为上确界，立即给出变分公式 (14.11)；而由 TASEP 的双正交多点转移核经 $1:2:3$ 标度极限与布朗击中表示即推出 Fredholm 行列式公式 (14.12)。 $\blacksquare$
@@ -422,7 +422,7 @@ $$
 >   \qquad \Phi_\zeta(1, x) = \ln(2\cosh x) \tag{14.25}
 > $$
 >
-> 的唯一光滑弱解。特别地，当 $\zeta = \sum_{\ell=0}^k (m_{\ell+1} - m_\ell)\delta_{q_\ell}$（$0 \le q_0 < \dots < q_k \le 1$，$0 = m_0 < m_1 < \dots < m_k < m_{k+1} = 1$）为离散 $k$-RSB 测度时，令 $\theta(q) \coloneqq q\xi'(q) - \xi(q)$，经由 Cole–Hopf 变换 $\Phi_\zeta(q_\ell, x) = \frac{1}{m_\ell}\ln \mathbb{E}\exp\bigl(m_\ell \Phi_\zeta(q_{\ell+1}, x + \sqrt{\xi'(q_{\ell+1})-\xi'(q_\ell)}\,z)\bigr)$ 递推求解后，(14.24) 化为显式离散表示
+> 的唯一光滑弱解。特别地，当 $\zeta = \sum_{\ell=0}^k (m_{\ell+1} - m_\ell)\delta_{q_\ell}$（$0 \le q_0 < \dots < q_k \le 1$，$0 = m_0 < m_1 < \dots < m_k < m_{k+1} = 1$）为离散 $k$-RSB 测度时，令 $\theta(q) \coloneqq q\xi'(q) - \xi(q)$，经由 Cole–Hopf 变换 $\Phi_\zeta(q_{\ell-1}, x) = \frac{1}{m_\ell}\ln \mathbb{E}\exp\bigl(m_\ell \Phi_\zeta(q_\ell, x + \sqrt{\xi'(q_\ell)-\xi'(q_{\ell-1})}\,z)\bigr)$（$1\le\ell\le k+1$，约定 $q_{k+1}\coloneqq 1$）递推求解后，(14.24) 化为显式离散表示
 >
 > $$
 > \mathcal{P}(\zeta) = X_0(h) + \frac{1}{2}\Bigl(\xi(1) + \theta(q_k) - \xi'(q_k) - \sum_{\ell=1}^k m_\ell\bigl(\theta(q_\ell) - \theta(q_{\ell-1})\bigr)\Bigr), \tag{14.26}
@@ -489,7 +489,7 @@ $$
 > H_N^{\mathrm{pert}}(\sigma) \coloneqq H_N(\sigma) + \delta_N \sum_{p=1}^\infty x_p\, 2^{-p} H'_{N,p}(\sigma),
 > $$
 >
-> 其中 $N^{-1/2} \ll \delta_N \ll 1$（例如 $\delta_N = N^{-1/16}$），参数 $(x_p)_{p\ge 1} \in [1, 2]^{\mathbb{N}}$。则对几乎所有参数 $(x_p)$（或沿适当选取的确定性序列），自由能极限与未微扰模型一致，且在微扰 Gibbs 测度下的任意极限重叠阵列 $\mathbf{R} = (R_{\ell,\ell'})_{\ell,\ell'\ge 1}$（记前 $n$ 个复本的重叠子阵为 $\mathbf{R}^n$）满足：
+> 其中 $N^{-1/4} \ll \delta_N \ll 1$（例如 $\delta_N = N^{-1/16}$），参数 $(x_p)_{p\ge 1} \in [1, 2]^{\mathbb{N}}$。则对几乎所有参数 $(x_p)$（或沿适当选取的确定性序列），自由能极限与未微扰模型一致，且在微扰 Gibbs 测度下的任意极限重叠阵列 $\mathbf{R} = (R_{\ell,\ell'})_{\ell,\ell'\ge 1}$（记前 $n$ 个复本的重叠子阵为 $\mathbf{R}^n$）满足：
 >
 > 1. **Ghirlanda–Guerra（GG）恒等式**：对一切整数 $n \ge 2$、一切 $p \ge 1$ 及任意有界可测函数 $f(\mathbf{R}^n)$，
 >
@@ -512,7 +512,7 @@ $$
 \lim_{N\to\infty}\int_1^2 \mathbb{E}\left\langle \left|\frac{H'_{N,p}(\sigma^1)}{N} - \mathbb{E}\left\langle\frac{H'_{N,p}(\sigma^1)}{N}\right\rangle\right| \right\rangle \mathrm{d} x_p = 0 \tag{14.30}
 $$
 
-（因为热涨落方差受控于 $\frac{1}{N\delta_N^2} \to 0$，而无序涨落受控于 $\frac{1}{\sqrt{N}\delta_N} \to 0$）。对任意有界函数 $f(\mathbf{R}^n)$（$|f| \le 1$），(14.30) 意味着
+（由上述凸性控制，热涨落与无序涨落的 $L^1$ 误差除以 $s_N$ 分别受控于 $O(N^{-1/2}\delta_N^{-1})$ 与 $O(N^{-1/4}\delta_N^{-1})$，在 $N^{-1/4}\ll \delta_N\ll 1$ 下均趋于 $0$）。对任意有界函数 $f(\mathbf{R}^n)$（$|f| \le 1$），(14.30) 意味着
 
 $$
 \frac{1}{N}\mathbb{E}\bigl\langle f(\mathbf{R}^n)\, H'_{N,p}(\sigma^1) \bigr\rangle
@@ -579,14 +579,14 @@ Ghirlanda–Guerra 恒等式表面上仅约束单个新复本的条件矩，但�
 >   = \inf_{\zeta \in \mathcal{M}_1([0,1])} \mathcal{P}(\zeta).
 > $$
 
-**证明要点.** 对任意有限 $N$，恒有 $\frac{1}{N}\mathbb{E}\ln Z_N = \frac{1}{N}\sum_{k=0}^{N-1} (\mathbb{E}\ln Z_{k+1} - \mathbb{E}\ln Z_k)$，故 $\liminf_{N\to\infty} F_N \ge \liminf_{N\to\infty} (\mathbb{E}\ln Z_{N+1} - \mathbb{E}\ln Z_N)$。用高斯腔分解将 $H_{N+1}(\sigma, \varepsilon)$（$\sigma \in \Sigma_N, \varepsilon \in \{\pm 1\}$）与 $H_N(\sigma)$ 共同表示为共同体场 $H_N^{\mathrm{cav}}(\sigma)$（协方差 $(N+1)\xi(R_{1,2}) - \xi'(R_{1,2}) \approx N\xi(R_{1,2}) - \theta(R_{1,2})$）加独立腔场：对 $H_{N+1}$ 加上新自旋耦合 $\varepsilon G_{\xi'}(\sigma)$，对 $H_N$ 加上补偿场 $G_\theta(\sigma)$，取对数比值即得 $\mathbb{E}\ln Z_{N+1} - \mathbb{E}\ln Z_N = \mathcal{P}_{\mathrm{ASS}}(\mu_N) + o(1)$。取实现下极限的微扰极限阵列 $\mu \in \mathcal{M}_{\mathrm{inv}}$，由定理 14.15，该阵列必然超度量且可由 RPC 序列逼近；而对任意 RPC，由 (14.23) 直接计算知 $\mathcal{P}_{\mathrm{ASS}}(\mu_{\mathrm{RPC}})$ 精确等于 Parisi 泛函 (14.26)。结合定理 14.13(1) 的 Guerra 上界，上下界闭合，简洁重构 Parisi 公式。 $\blacksquare$
+**证明要点.** 对任意有限 $N$，恒有 $\frac{1}{N}\mathbb{E}\ln Z_N = \frac{1}{N}\sum_{k=0}^{N-1} (\mathbb{E}\ln Z_{k+1} - \mathbb{E}\ln Z_k)$，故 $\liminf_{N\to\infty} F_N \ge \liminf_{N\to\infty} (\mathbb{E}\ln Z_{N+1} - \mathbb{E}\ln Z_N)$。用高斯腔分解将 $H_{N+1}(\sigma, \varepsilon)$（$\sigma \in \Sigma_N, \varepsilon \in \{\pm 1\}$）与 $H_N(\sigma)$ 共同表示为共同体场 $H_N^{\mathrm{cav}}(\sigma)$（协方差 $(N+1)\xi(R_{1,2}) - R_{1,2}\xi'(R_{1,2}) = N\xi(R_{1,2}) - \theta(R_{1,2})$）加独立腔场：对 $H_{N+1}$ 加上新自旋耦合 $\varepsilon G_{\xi'}(\sigma)$，对 $H_N$ 加上补偿场 $G_\theta(\sigma)$，取对数比值即得 $\mathbb{E}\ln Z_{N+1} - \mathbb{E}\ln Z_N = \mathcal{P}_{\mathrm{ASS}}(\mu_N) + o(1)$。取实现下极限的微扰极限阵列 $\mu \in \mathcal{M}_{\mathrm{inv}}$，由定理 14.15，该阵列必然超度量且可由 RPC 序列逼近；而对任意 RPC，由 (14.23) 直接计算知 $\mathcal{P}_{\mathrm{ASS}}(\mu_{\mathrm{RPC}})$ 精确等于 Parisi 泛函 (14.26)。结合定理 14.13(1) 的 Guerra 上界，上下界闭合，简洁重构 Parisi 公式。 $\blacksquare$
 
 #### 例 14.17（稀释模型：随机 $k$-SAT、稀疏图极大割与 AMP 算法）
 
 自旋玻璃的腔方法与超度量层级自然延伸至现代组合优化与高维统计推断中的稀疏无序系统：
 
 1. **随机 $k$-SAT 与稀释 $p$-自旋模型**：在 $N$ 个布尔变量上独立均匀抽取 $\pi(\alpha N)$（子句密度 $\alpha > 0$）个 $k$-文字子句，其软约束哈密顿量写作 $-H_N(\sigma) = \sum_{a \le \pi(\alpha N)} \theta_a(\sigma_{i_{1,a}}, \dots, \sigma_{i_{k,a}})$，其中 $\theta_a(\sigma_1,\dots,\sigma_k) = -\beta \prod_{\ell=1}^k \frac{1 + J_{\ell,a}\sigma_\ell}{2}$（$J_{\ell,a} \stackrel{\text{i.i.d.}}{\sim} \mathrm{Unif}\{\pm 1\}$）。当 $\alpha$ 递增时，解空间依次经历聚类相变 $\alpha_d$（解集碎裂为指数多个离散簇）、凝聚相变 $\alpha_c$（$1$-RSB 权重集中于少数主导簇）与可满足性相变 $\alpha_s$；在树状局域图上执行 $1$-RSB 腔方程即得到著名的**调查传播**（survey propagation）算法。
-2. **稀疏图极大割与 Parisi 常数**：在平均度为 $d$ 的大型稀疏 Erd\H{o}s–Rényi 随机图或 $d$-正则图上，将 SK 哈密顿量的基态能量与边割联系起来（借由稀疏图的局部树状腔插值），可严格证明极大割边占比的渐近展开满足
+2. **稀疏图极大割与 Parisi 常数**：在平均度为 $d$ 的大型稀疏 Erdős–Rényi 随机图或 $d$-正则图上，将 SK 哈密顿量的基态能量与边割联系起来（借由稀疏图的局部树状腔插值），可严格证明极大割边占比的渐近展开满足
 
 $$
 \frac{\mathrm{MaxCut}(G_{N, d})}{d N / 2}
@@ -747,7 +747,7 @@ SK N=14 E0/N=-0.634 (Parisi=-0.763)
 
 ## 本章习题
 
-1. **14.1** **[基础]**  对一维乘性随机热方程 $\partial_t Z = \frac{1}{2}\partial_x^2 Z + Z\xi$ 作形式 Cole–Hopf 变换 $h \coloneqq \ln Z$，推导出 KPZ 方程 (14.1)；进一步对光滑化白噪声 $\xi_\varepsilon$ 讨论 It\^o 链式法则（二阶二次变差项），解释为何从 $\partial_t Z_\varepsilon = \frac{1}{2}\partial_x^2 Z_\varepsilon + Z_\varepsilon \xi_\varepsilon$ 过渡到 $h_\varepsilon = \ln Z_\varepsilon$ 时，在 $\varepsilon \downarrow 0$ 极限下必然出现发散的 Wick 减法漂移常数 $C_\varepsilon \to +\infty$。
+1. **14.1** **[基础]**  对一维乘性随机热方程 $\partial_t Z = \frac{1}{2}\partial_x^2 Z + Z\xi$ 作形式 Cole–Hopf 变换 $h \coloneqq \ln Z$，推导出 KPZ 方程 (14.1)；进一步对光滑化白噪声 $\xi_\varepsilon$ 讨论 Itô 链式法则（二阶二次变差项），解释为何从 $\partial_t Z_\varepsilon = \frac{1}{2}\partial_x^2 Z_\varepsilon + Z_\varepsilon \xi_\varepsilon$ 过渡到 $h_\varepsilon = \ln Z_\varepsilon$ 时，在 $\varepsilon \downarrow 0$ 极限下必然出现发散的 Wick 减法漂移常数 $C_\varepsilon \to +\infty$。
 2. **14.2** **[基础]**  对无外场（$h=0$）的 SK 模型 (14.13)：(a) 精确计算退火自由能 $F_N^{\mathrm{ann}}(\beta, 0) = \frac{1}{N}\ln\mathbb{E}[Z_N] = \ln 2 + \frac{\beta^2}{4}$，并指出不含对角项的版本相差精确修正项 $-\frac{\beta^2}{4N}$；(b) 计算二阶矩比 $\mathbb{E}[Z_N^2]/(\mathbb{E}[Z_N])^2$ 在 $\beta < 1$ 时的极限，借助 Paley–Zygmund 不等式与高斯集中说明高温区 $\beta < 1$ 满足 $\lim_{N\to\infty} F_N(\beta, 0) = \ln 2 + \frac{\beta^2}{4}$；(c) 计算退火热力学熵 $s_{\mathrm{ann}}(\beta) = F^{\mathrm{ann}} - \beta\partial_\beta F^{\mathrm{ann}}$，指出其在 $\beta > 2\sqrt{\ln 2}$ 出现负熵矛盾的必然意义。
 3. **14.3** **[进阶]**  (a) 由一维标准高斯分部积分引理 $\mathbb{E}[g f(g)] = \mathbb{E}[f'(g)]$（$g\sim\mathcal{N}(0,1)$）出发，通过线性正交分解严格证明多元中心高斯向量的分部积分恒等式 $\mathbb{E}[X_a f(X)] = \sum_{b} \operatorname{Cov}(X_a, X_b)\,\mathbb{E}[\partial_b f(X)]$；(b) 据此严格推导 SK 模型复本对称 Guerra 插值自由能 $\varphi(t) = \frac{1}{N}\mathbb{E}\ln\sum_\sigma \exp\bigl(\sqrt{t}\beta H_N(\sigma) + \sqrt{1-t}\beta\sqrt{q}\sum_{i=1}^N z_i\sigma_i + h\sum_{i=1}^N \sigma_i\bigr)$ 的精确导数公式 (14.20)。
 4. **14.4** **[进阶]**  设 $(v_\alpha)_{\alpha\in{\mathbb{N}}^k}$ 为定义 14.12 中参数为 $0 = m_0 < m_1 < \dots < m_k < m_{k+1} = 1$ 的 Ruelle 概率级联。(a) 对单层强度测度为 $m x^{-1-m}\,\mathrm{d} x$（$m\in(0,1)$）的 Poisson 点过程 $(u_j)_{j\ge 1}$ 与归一化权 $w_j = u_j / \sum_r u_r$（Poisson–Dirichlet 过程 $\mathrm{PD}(m, 0)$），利用恒等式 $S^{-2} = \int_0^\infty t e^{-t S}\,\mathrm{d} t$ 与 Laplace 泛函 $\mathbb{E}[e^{-t\sum u_j}] = \exp\bigl(-\Gamma(1-m) t^m\bigr)$ 证明两独立样本落于同一原子的概率为 $\mathbb{E}\sum_{j\ge 1} w_j^2 = 1 - m$；(b) 结合各层节点独立性，归纳证明两独立叶节点 $\alpha^1, \alpha^2$ 的公共前缀深度满足 $\mathbb{E}\sum_{\alpha^1\wedge\alpha^2 = \ell} v_{\alpha^1} v_{\alpha^2} = m_{\ell+1} - m_\ell$（$0\le\ell\le k$），即 RPC 的重叠分布恰为台阶分布 $\zeta = \sum_{\ell=0}^k (m_{\ell+1}-m_\ell)\delta_{q_\ell}$。

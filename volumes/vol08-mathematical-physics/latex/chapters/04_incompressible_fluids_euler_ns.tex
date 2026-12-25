@@ -38,7 +38,7 @@
     \begin{equation}\label{eq:ch4-vorticity-2d}
       \partial_t \omega + (u \cdot \nabla)\omega = 0, \qquad \omega(X_t(a), t) = \omega_0(a),
     \end{equation}
-    从而对任意有界 Borel 函数 $\Phi$，\term{Casimir 不变量}（Casimir invariant）$\int_\Omega \Phi(\omega)\,\dd x$ 守恒；特别地，一切 $\|\omega(t)\|_{L^p}$（$1 \le p \le \infty$）与 \term{拟能}（enstrophy）$Z(t) \coloneqq \frac{1}{2}\int_\Omega |\omega(x, t)|^2\,\dd x$ 均守恒。
+    从而对任意使积分收敛的 Borel 函数 $\Phi$，\term{Casimir 不变量}（Casimir invariant）$\int_\Omega \Phi(\omega)\,\dd x$ 守恒；特别地，一切 $\|\omega(t)\|_{L^p}$（$1 \le p \le \infty$）与 \term{拟能}（enstrophy）$Z(t) \coloneqq \frac{1}{2}\int_\Omega |\omega(x, t)|^2\,\dd x$ 均守恒。
     \item \textbf{Kelvin 环量定理}：对任意光滑闭合曲线 $C_0 \subset \Omega$ 及其随流物质回路 $C(t) \coloneqq X_t(C_0)$，环量 $\Gamma(t) \coloneqq \oint_{C(t)} u(\cdot, t) \cdot \dd x$ 满足 $\frac{\dd}{\dd t}\Gamma(t) = 0$。
     \item \textbf{Biot--Savart 卷积恢复}：设 $\Omega = \R^d$ 且 $\omega$ 适当衰减，记 $x^\perp \coloneqq (-x_2, x_1)$ 与 $\nabla^\perp \coloneqq (\partial_2, -\partial_1)$，则 $u = K_d * \omega$（带边界时相差调和势流 $\nabla\phi$）：
     \begin{align}
@@ -82,7 +82,7 @@
   \end{equation}
   其中 $M_0 \coloneqq \|\omega_0\|_{L^1} + \|\omega_0\|_{L^\infty}$。将 $u(x) - u(y) = \int_{\R^2}\bigl(K_2(x - z) - K_2(y - z)\bigr)\omega(z)\,\dd z$ 按 $|x - z| \le 2r$、$2r < |x - z| \le 1$ 与 $|x - z| > 1$（$r \coloneqq |x - y| \ll 1$）分三段估计：近场由 $|K_2(z)| \lesssim |z|^{-1}$ 得 $O(r\|\omega\|_{L^\infty})$，中场由 $|\nabla K_2(z)| \lesssim |z|^{-2}$ 得 $O(r\ln(r^{-1})\|\omega\|_{L^\infty})$，远场由 $\|\omega\|_{L^1}$ 控为 $O(r\|\omega\|_{L^1})$，于是 $u$ 满足 \term{对数 Lipschitz 估计}（log-Lipschitz estimate）$|u(x, t) - u(y, t)| \le C M_0 |x - y|(1 + \ln_+|x - y|^{-1})$。因 $\int_0^\delta \frac{\dd r}{r(1 + \ln r^{-1})} = \infty$，Osgood 定理保证唯一保测流映射 $X_t$ 满足 $\omega(\cdot, t) = \omega_0 \circ X_t^{-1}$。
 
-  \textbf{第二步：$L^2$ 能量差与唯一性}。设 $(u_1, p_1), (u_2, p_2)$ 同初值 $\omega_0$，记 $w \coloneqq u_1 - u_2$。因两解总环量相等，~\eqref{eq:ch4-bs-2d} 远场 $O(|x|^{-1})$ 主项抵消，故 $w \in L^\infty_{\mathrm{loc}}(\R_+; L^2 \cap L^\infty)$。两方程相减与 $w$ 作内积，由 $\divv w = 0$、H\"older 与插值不等式及~\eqref{eq:ch4-cz-lp}，对任意 $p \ge 2$：
+  \textbf{第二步：$L^2$ 能量差与唯一性}。设 $(u_1, p_1), (u_2, p_2)$ 同初值 $\omega_0$，记 $w \coloneqq u_1 - u_2$。由涡量方程得 $\omega_1 - \omega_2 = -\divv\int_0^t (u_1\omega_1 - u_2\omega_2)\,\dd s$，其中 $u_i\omega_i \in L^\infty(\R_+; L^2)$，故 $w = K_2 * (\omega_1 - \omega_2)$ 是该积分的零阶 Calder\'on--Zygmund 变换，从而 $w \in L^\infty_{\mathrm{loc}}(\R_+; L^2 \cap L^\infty)$。两方程相减与 $w$ 作内积，由 $\divv w = 0$、H\"older 与插值不等式及~\eqref{eq:ch4-cz-lp}，对任意 $p \ge 2$：
   \begin{align*}
     \frac{1}{2}\frac{\dd}{\dd t}\|w\|_{L^2}^2 &= -\int_{\R^2} \bigl((w \cdot \nabla) u_1\bigr) \cdot w\,\dd x \le \|\nabla u_1\|_{L^p}\,\|w\|_{L^{2p/(p-1)}}^2 \\
     &\le C p M_0 \|w\|_{L^\infty}^{2/p}\,\|w\|_{L^2}^{2 - 2/p}.
@@ -91,14 +91,15 @@
 \end{proof}
 
 \begin{theorem}[三维 Beale--Kato--Majda（BKM）爆破判准]\label{thm:ch4-bkm}
-  \idxtarget{idx:ch4-bkm-criterion}设 $u_0 \in H^s(\R^3)$（$s > 5/2$ 且 $\divv u_0 = 0$），$u \in C([0, T^*); H^s(\R^3))$ 为三维不可压 Euler 方程在最大存在区间 $[0, T^*)$ 上的光滑解。则 $T^* < \infty$ 当且仅当
+  \idxtarget{idx:ch4-bkm-criterion}设 $u_0 \in H^s(\R^3)$（$s > 5/2$ 且 $\divv u_0 = 0$），$u \in C([0, T); H^s(\R^3))$ 为三维不可压 Euler 方程在有限区间 $[0, T)$ 上的解。则 $u$ 可在 $H^s$ 类中延拓越过时刻 $T$，当且仅当
   \begin{equation}\label{eq:ch4-bkm}
-    \int_0^{T^*} \|\omega(t)\|_{L^\infty(\R^3)}\,\dd t = \infty.
+    \int_0^{T} \|\omega(t)\|_{L^\infty(\R^3)}\,\dd t < \infty.
   \end{equation}
+  因此，若最大存在时间 $T^*$ 有限，则 $\int_0^{T^*} \|\omega(t)\|_{L^\infty(\R^3)}\,\dd t = \infty$。
 \end{theorem}
 
 \begin{proof}
-  若解可延拓至 $[0, T^*]$，由 Sobolev 嵌入 $H^s(\R^3) \hookrightarrow W^{1,\infty}(\R^3)$（$s > 5/2$）立知必要性成立。下证充分性：反设 $M \coloneqq \int_0^{T^*}\|\omega(t)\|_{L^\infty}\,\dd t < \infty$。对三维涡量方程~\eqref{eq:ch4-vorticity-3d} 与 $\omega$ 作内积并利用 $\|\nabla u\|_{L^2} = \|\omega\|_{L^2}$，得 $\frac{1}{2}\frac{\dd}{\dd t}\|\omega\|_{L^2}^2 \le \|\omega\|_{L^\infty}\|\omega\|_{L^2}^2$，由 Gronwall 引理得 $\|\omega(t)\|_{L^2} \le \|\omega_0\|_{L^2} e^M \eqqcolon C_0$。其次，以 $\Lambda^s \coloneqq (1 - \Delta)^{s/2}$ 作用在~\eqref{eq:ch4-euler} 上并与 $\Lambda^s u$ 作内积，借助 Kato--Ponce 交换子估计 $\|[\Lambda^s, u \cdot \nabla] u\|_{L^2} \le C_s \|\nabla u\|_{L^\infty}\|u\|_{H^s}$，得
+  若解可延拓越过 $T$，由 Sobolev 嵌入 $H^s(\R^3) \hookrightarrow W^{1,\infty}(\R^3)$（$s > 5/2$）立知必要性成立。下证充分性：设 $M \coloneqq \int_0^{T}\|\omega(t)\|_{L^\infty}\,\dd t < \infty$。对三维涡量方程~\eqref{eq:ch4-vorticity-3d} 与 $\omega$ 作内积并利用 $\|\nabla u\|_{L^2} = \|\omega\|_{L^2}$，得 $\frac{1}{2}\frac{\dd}{\dd t}\|\omega\|_{L^2}^2 \le \|\omega\|_{L^\infty}\|\omega\|_{L^2}^2$，由 Gronwall 引理得 $\|\omega(t)\|_{L^2} \le \|\omega_0\|_{L^2} e^M \eqqcolon C_0$。其次，以 $\Lambda^s \coloneqq (1 - \Delta)^{s/2}$ 作用在~\eqref{eq:ch4-euler} 上并与 $\Lambda^s u$ 作内积，借助 Kato--Ponce 交换子估计 $\|[\Lambda^s, u \cdot \nabla] u\|_{L^2} \le C_s \|\nabla u\|_{L^\infty}\|u\|_{H^s}$，得
   \begin{equation}\label{eq:ch4-hs-est}
     \frac{\dd}{\dd t}\|u(t)\|_{H^s} \le C_s \|\nabla u(t)\|_{L^\infty}\,\|u(t)\|_{H^s}.
   \end{equation}
@@ -106,7 +107,7 @@
   \begin{equation}\label{eq:ch4-bkm-log}
     \|\nabla u\|_{L^\infty} \le C\Bigl(1 + \|\omega\|_{L^2} + \|\omega\|_{L^\infty}\bigl(1 + \ln_+\|u\|_{H^s}\bigr)\Bigr).
   \end{equation}
-  将~\eqref{eq:ch4-bkm-log} 代入~\eqref{eq:ch4-hs-est}，记 $Y(t) \coloneqq \ln\bigl(e + \|u(t)\|_{H^s}\bigr) \ge 1$ 并用 $\|\omega(t)\|_{L^2} \le C_0$，得 $\dot{Y}(t) \le C'\bigl(1 + \|\omega(t)\|_{L^\infty}\bigr) Y(t)$。再次应用 Gronwall 引理即得双重指数界 $\|u(t)\|_{H^s} \le \bigl(e + \|u_0\|_{H^s}\bigr)^{\exp(C'(T^* + M))} < \infty$，解可光滑延拓越过 $T^*$，矛盾。
+  将~\eqref{eq:ch4-bkm-log} 代入~\eqref{eq:ch4-hs-est}，记 $Y(t) \coloneqq \ln\bigl(e + \|u(t)\|_{H^s}\bigr) \ge 1$ 并用 $\|\omega(t)\|_{L^2} \le C_0$，得 $\dot{Y}(t) \le C'\bigl(1 + \|\omega(t)\|_{L^\infty}\bigr) Y(t)$。再次应用 Gronwall 引理即得双重指数界 $\|u(t)\|_{H^s} \le \bigl(e + \|u_0\|_{H^s}\bigr)^{\exp(C'(T + M))} < \infty$，由局部适定性，解可延拓越过 $T$。
 \end{proof}
 
 从微分几何视角看，理想不可压流体与刚体自由转动同源，皆为 Lie 群上单边不变黎曼度量的测地流。
@@ -123,7 +124,7 @@
     \begin{equation}\label{eq:ch4-t2-curv}
       K(\xi_k, \xi_l) = -\frac{(k \times l)^4}{2 |k|^2 |l|^2}\left(\frac{1}{|k + l|^2} + \frac{1}{|k - l|^2}\right) < 0.
     \end{equation}
-    更一般地，包含任一单模平行流 $\xi_k$ 的所有二维切平面满足 $K(\xi_k, v) \le 0$（等号仅当 $v$ 平行于 $k^\perp$ 时成立）。
+    更一般地，对任意与 $\xi_k$ 线性无关的零均值无散场 $v$，二者所张平面满足 $K(\xi_k, v) \le 0$，等号当且仅当 $v$ 处处平行于 $k^\perp$。
   \end{enumerate}
 \end{theorem}
 
@@ -135,18 +136,18 @@
   \end{align*}
   故 $B(u, u) = -\PP\bigl((u \cdot \nabla) u\bigr)$，驻点条件 $\delta\mathcal{E} = 0$ 即 Euler 方程。
   (2) 对右不变场 $u^R, v^R, w^R$，左作用复合给出 $[u^R, v^R]|_{\id} = [u, v]$。因内积在 $G$ 上为常值，Koszul 公式化简为 $\nabla_{u^R} v^R = \frac{1}{2}\bigl([u, v] - B(u, v) - B(v, u)\bigr) = \alpha - \delta$，且 $\nabla_{u^R} u^R = -B(u, u)$。代入 $R(u, v)v = \nabla_u\nabla_v v - \nabla_v\nabla_u v - \nabla_{[u, v]} v$，由度量相容性得 $\langle\nabla_u\nabla_v v, u\rangle = -\langle B(v, v), B(u, u)\rangle$、$-\langle\nabla_v\nabla_u v, u\rangle = \|\delta\|^2 - \|\alpha\|^2$ 及 $-\langle\nabla_{[u,v]}v, u\rangle = 2\langle\alpha,\beta\rangle - 2\|\alpha\|^2$，相加即得~\eqref{eq:ch4-arnold-curv}。
-  (3) 取复化基 $e_k(x) \coloneqq i\frac{k^\perp}{|k|}e^{i k \cdot x}$（满足 $\overline{e_k} = e_{-k}$ 与实配对 $(e_k, e_m) = \delta_{k+m,0}$），当 $k + l \neq 0$ 时算得 $[e_k, e_l] = -\frac{(k \times l)|k + l|}{|k||l|} e_{k+l}$ 与 $B(e_k, e_l) = -\frac{(k \times l)|k|}{|l||k + l|} e_{k+l}$。由 $B(\xi_k, \xi_k) = B(\xi_l, \xi_l) = 0$ 代入~\eqref{eq:ch4-arnold-curv}，$\pm(k+l)$ 与 $\pm(k-l)$ 模态的交叉项 $\mp 4(k \cdot l)$ 精确抵消（完整推导见习题~\ref{ex:ch4-3}），得~\eqref{eq:ch4-t2-curv}（未归一化面积 $S = 4\pi^2$ 时曲率整体乘 $S^{-1}$）。
+  (3) 取复化基 $e_k(x) \coloneqq i\frac{k^\perp}{|k|}e^{i k \cdot x}$（满足 $\overline{e_k} = e_{-k}$ 与实配对 $(e_k, e_m) = \delta_{k+m,0}$），当 $k + l \neq 0$ 时算得 $[e_k, e_l] = -\frac{(k \times l)|k + l|}{|k||l|} e_{k+l}$ 与 $B(e_k, e_l) = -\frac{(k \times l)|k|}{|l||k + l|} e_{k+l}$。由 $B(\xi_k, \xi_k) = B(\xi_l, \xi_l) = 0$ 代入~\eqref{eq:ch4-arnold-curv}，$\pm(k+l)$ 与 $\pm(k-l)$ 模态中正比于 $k \cdot l$ 的项异号相消（完整推导见习题~\ref{ex:ch4-3}），得~\eqref{eq:ch4-t2-curv}（未归一化面积 $S = 4\pi^2$ 时曲率整体乘 $S^{-1}$）。
 \end{proof}
 
 \begin{example}[Lagrangian 混沌与中长期天气预报可预测性极限]\label{ex:ch4-eg2}
-  由 Jacobi 方程 $\frac{D^2 J}{Dt^2} + R(J, \dot{\eta})\dot{\eta} = 0$，相邻测地线沿负曲率方向的偏差约按 $e^{\sqrt{-K}\,t}$ 指数放大。在~\eqref{eq:ch4-t2-curv} 中取正交大尺度模态 $k = (1, 0)$ 与 $l = (0, 1)$，归一化环面上 $K(\xi_k, \xi_l) = -\frac{1}{2}$；换算到半径 $R_E \approx 6.4 \times 10^6\,\mathrm{m}$、特征风速 $U \approx 20\,\mathrm{m/s}$ 的准二维大气环流，特征 $e$-折误差放大时间 $\tau \sim (-K U^2)^{-1/2} \approx 2\text{--}3$ 天。即便观测精度提高 $10^3$ 倍，确定性预报窗口至多延展约两周。尽管 $\mathrm{SDiff}(\T^2)$ 的多模叠加切平面中偶有正曲率方向，但绝大多数切方向均严格负曲率，这为流体 Lagrangian 混沌与大气可预测性极限提供了几何刻画。
+  由 Jacobi 方程 $\frac{D^2 J}{Dt^2} + R(J, \dot{\eta})\dot{\eta} = 0$，相邻测地线沿负曲率方向的偏差约按 $e^{\sqrt{-K}\,t}$ 指数放大。在~\eqref{eq:ch4-t2-curv} 中取正交大尺度模态 $k = (1, 0)$ 与 $l = (0, 1)$，归一化环面上 $K(\xi_k, \xi_l) = -\frac{1}{2}$；换算到半径 $R_E \approx 6.4 \times 10^6\,\mathrm{m}$、特征风速 $U \approx 20\,\mathrm{m/s}$ 的准二维大气环流，特征 $e$-折误差放大时间 $\tau \sim R_E\,(-K)^{-1/2} / U \approx 5$ 天，误差每月约放大 $10^{2.5}$ 倍。要将确定性预报窗口延长两个月，初始观测精度须提高约 $10^5$ 倍。尽管 $\mathrm{SDiff}(\T^2)$ 的多模叠加切平面中偶有正曲率方向，但绝大多数切方向均严格负曲率，这为流体 Lagrangian 混沌与大气可预测性极限提供了几何刻画。
 \end{example}
 
 % ============================================================================
 \section{Navier--Stokes 边界层与无粘极限}\label{sec:ch4-ns}
 % ============================================================================
 
-在牛顿流体中，粘性应力张量 $\sigma_{ij} = -p\delta_{ij} + 2\nu S_{ij}$（归一化密度 $\rho \equiv 1$，运动粘性系数 $\nu > 0$）给出 \term{不可压 Navier--Stokes 方程}（incompressible Navier--Stokes equations）：
+在牛顿流体中，应力张量 $\sigma_{ij} = -p\delta_{ij} + 2\nu S_{ij}$（归一化密度 $\rho \equiv 1$，运动粘性系数 $\nu > 0$）给出 \term{不可压 Navier--Stokes 方程}（incompressible Navier--Stokes equations）：
 \begin{equation}\label{eq:ch4-ns}
   \partial_t u + (u \cdot \nabla) u = -\nabla p + \nu \Delta u, \qquad \divv u = 0, \qquad u|_{\partial\Omega} = 0.
 \end{equation}
@@ -190,7 +191,7 @@
   \[
     f''' + \frac{m + 1}{2} f f'' + m\bigl(1 - (f')^2\bigr) = 0, \qquad f(0) = f'(0) = 0, \quad f'(\infty) = 1.
   \]
-  当 $m = 0$ 时退化为 \term{Blasius 方程} $f''' + \frac{1}{2} f f'' = 0$，存在唯一单调解，壁面切应力 $f''(0) \approx 0.3321$。当 $m < 0$（逆压梯度 $\partial_x p > 0$）时，由~\eqref{eq:ch4-wall-vorticity} 注入壁面的反向涡量使 $f''(0)$ 于临界值 $m_c \approx -0.0904$ 处归零，触发回流与 \term{边界层分离}（boundary layer separation），并在有限时间内爆发 Goldstein/van Dommelen--Shen 梯度奇性（$\partial_x u^{\mathrm{P}} \to \infty$）。在缺乏 Oleinik 单调性（$\partial_Y u^{\mathrm{P}} > 0$）的一般情形下，Prandtl 方程在 Sobolev 空间中强不适定（线性化具 $\sim e^{c\sqrt{|k|}t}$ 高频增长模态），构成由 Prandtl 展开直接证明无粘极限的根本障碍。
+  当 $m = 0$ 时退化为 \term{Blasius 方程} $f''' + \frac{1}{2} f f'' = 0$，存在唯一单调解，壁面切应力 $f''(0) \approx 0.3321$。当 $m < 0$（逆压梯度 $\partial_x p > 0$）时，由~\eqref{eq:ch4-wall-vorticity} 注入壁面的反向涡量使 $f''(0)$ 于临界值 $m_c \approx -0.0904$ 处归零，触发回流与 \term{边界层分离}（boundary layer separation）：定常解在分离点处呈 Goldstein 平方根奇性，非定常解则可在有限时间内爆发 van Dommelen--Shen 奇性，二者均使 $|\partial_x u^{\mathrm{P}}| \to \infty$。在缺乏 Oleinik 单调性（$\partial_Y u^{\mathrm{P}} > 0$）的一般情形下，Prandtl 方程在 Sobolev 空间中强不适定（线性化具 $\sim e^{c\sqrt{|k|}t}$ 高频增长模态），构成由 Prandtl 展开直接证明无粘极限的根本障碍。
 \end{example}
 
 尽管 Prandtl 展开在 Sobolev 空间受阻，Kato 证明：判定 $L^2$ 强无粘极限是否成立，等价于检验厚度仅为 $O(\nu)$（远薄于 Prandtl 厚度 $O(\nu^{1/2})$）的极薄粘性子层内的耗散消失。
@@ -226,14 +227,14 @@
   其余各分项经 Cauchy--Schwarz 与上述尺度界均控为 $o(1) + C\bigl(\nu\int_0^t\|\nabla u^\nu\|_{L^2(\Gamma_{c\nu})}^2\,\dd s\bigr)^{1/2}$（显式构造与逐项详证见习题~\ref{ex:ch4-5}）。结合假设 (4) 知 $\sup_{t \in [0, T]} |R_\nu(t)| \to 0$，由 $\|\nabla u^0\|_{L^\infty} \le C$ 与 Gronwall 引理即推得 (1)。
 \end{proof}
 
-当边界层从壁面分离并在零粘性极限下压缩为切向速度间断面时，形成二维 \term{涡片}（vortex sheet）：涡量集中为随流曲线 $\Sigma(t) = \{z(\alpha, t) \in \C\}$ 上的线测度 $\omega = \gamma(\alpha, t)\,\dd\alpha|_{\Sigma(t)}$，其中 $\gamma$ 为切向速度跃变强度。
+当边界层从壁面分离并在零粘性极限下压缩为切向速度间断面时，形成二维 \term{涡片}（vortex sheet）：涡量集中为曲线 $\Sigma(t) = \{z(\alpha, t) \in \C\}$ 上的线测度 $\omega = \gamma(\alpha)\,\dd\alpha|_{\Sigma(t)}$，其中 $\alpha$ 是随涡片两侧平均速度运动的物质标号，切向速度跃变为 $\gamma(\alpha)/|\partial_\alpha z(\alpha, t)|$。
 
 \begin{proposition}[Birkhoff--Rott 涡片方程与 Kelvin--Helmholtz 不稳定性]\label{prop:ch4-vortex-sheet-kh}
   \idxtarget{idx:ch4-kelvin-helmholtz}
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
     \item \textbf{Birkhoff--Rott 方程}：将~\eqref{eq:ch4-bs-2d} 写成复速度形式 $u_1 - i u_2 = \frac{1}{2\pi i}\int \frac{\omega(w)}{z - w}\,\dd^2 w$，在涡片 $\Sigma(t)$ 上取 Plemelj--Sokhotski 主值（上下极限均值），得 \term{Birkhoff--Rott 奇异积分方程}：
     \begin{equation}\label{eq:ch4-birkhoff-rott}
-      \partial_t \overline{z(\alpha, t)} = \frac{1}{2\pi i}\,\mathrm{p.v.}\int \frac{\gamma(\alpha', t)}{z(\alpha, t) - z(\alpha', t)}\,\dd\alpha'.
+      \partial_t \overline{z(\alpha, t)} = \frac{1}{2\pi i}\,\mathrm{p.v.}\int \frac{\gamma(\alpha')}{z(\alpha, t) - z(\alpha', t)}\,\dd\alpha'.
     \end{equation}
     \item \textbf{Kelvin--Helmholtz 不稳定性}：设上下两层无粘流体沿自由界面 $z = \eta(x, t)$ 作水平剪切运动（上层密度 $\rho_1$、速度 $U_1$，下层 $\rho_2$、$U_2$，重力 $g \ge 0$，表面张力 $\sigma \ge 0$）。对微扰 $\eta(x, t) = \eta_0 e^{i(kx - \omega t)}$（$k > 0$）线性化得色散关系
     \begin{equation}\label{eq:ch4-kh-disp}
@@ -322,7 +323,7 @@
 与刚性侧截然相反，当 $\beta < 1/3$ 时，三维 Euler 方程呈现类似 Nash--Kuiper $C^1$ 等距嵌入的 $h$-原理柔性。
 
 \begin{theorem}[De Lellis--Sz\'ekelyhidi--Isett 凸积分定理]\label{thm:ch4-convex-integration}
-  对任意 H\"older 指数 $0 < \beta < 1/3$ 与任意光滑正能量轮廓 $e \in C^\infty([0, T]; \R_{>0})$，存在无穷多个三维周期不可压 Euler 弱解 $u \in C^\beta(\T^3 \times [0, T])$ 满足 $\frac{1}{2}\int_{\T^3}|u(x, t)|^2\,\dd x = e(t)$（特别地，存在能量严格递减或时空紧支的非平凡 $C^\beta$ 弱解）。
+  对任意 H\"older 指数 $0 < \beta < 1/3$ 与任意光滑正能量轮廓 $e \in C^\infty([0, T]; \R_{>0})$，存在无穷多个三维周期不可压 Euler 弱解 $u \in C^\beta(\T^3 \times [0, T])$ 满足 $\frac{1}{2}\int_{\T^3}|u(x, t)|^2\,\dd x = e(t)$，特别地可取 $e$ 严格递减。此外，$\T^3 \times \R$ 上存在关于时间紧支的非平凡 $C^\beta$ 弱解。
 \end{theorem}
 
 \textbf{凸积分高频振荡叠加机制}：证明将~\eqref{eq:ch4-euler} 松弛为带对称无迹 Reynolds 应力 $\mathring{R}_q$ 的 \term{Euler--Reynolds 方程组}（Euler--Reynolds system）：

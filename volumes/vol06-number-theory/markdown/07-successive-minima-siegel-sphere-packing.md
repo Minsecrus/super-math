@@ -108,7 +108,7 @@ $$
 - 若 $v \in {\mathbb{Z}}^5\setminus\{0\}$，则 $\|v\|_2 \ge 1$，取等者恰为 $10$ 个标准基向量 $\pm e_1, \dots, \pm e_5$；
 - 若 $v \in {\mathbb{Z}}^5 + \frac{1}{2}(1,1,1,1,1)$，则每个坐标的绝对值至少为 $1/2$，故 $\|v\|_2 \ge \sqrt{5\cdot (1/2)^2} = \sqrt{5}/2 \approx 1.1180 > 1$。
 
-因此 $\Lambda_5$ 的全部 $5$ 个欧氏逐次极小均为 $\lambda_1 = \lambda_2 = \cdots = \lambda_5 = 1$；然而在 $\Lambda_5$ 中达到这些极小值的**唯一**线性无关五元组（至多差符号与排列）是 $\{e_1, \dots, e_5\}$，它们生成的只是指数为 $[\Lambda_5 : {\mathbb{Z}}^5] = 2$ 的真子格。对比二维、三维与四维情形，这揭示了高维格几何的一个本质突变：在维数 $n \ge 5$ 时，达到全部逐次极小的独立短向量组未必是格基。
+因此 $\Lambda_5$ 的全部 $5$ 个欧氏逐次极小均为 $\lambda_1 = \lambda_2 = \cdots = \lambda_5 = 1$；然而在 $\Lambda_5$ 中达到这些极小值的**唯一**线性无关五元组（至多差符号与排列）是 $\{e_1, \dots, e_5\}$，它们生成的只是指数为 $[\Lambda_5 : {\mathbb{Z}}^5] = 2$ 的真子格。与 $n \le 4$ 时总存在达到全部逐次极小的格基形成鲜明对比，这揭示了高维格几何的一个本质突变：从维数 $n = 5$ 起，格可能根本不存在达到全部逐次极小的格基。
 
 > [!IMPORTANT] 定理 7.5（Banaszczyk 高斯转移定理）
 > 对任意 $n$ 维满秩格 $\Lambda \subset {\mathbb{R}}^n$ 及其对偶格 $\Lambda^* = \{y\in{\mathbb{R}}^n : \langle y, x\rangle\in{\mathbb{Z}},\ \forall x\in\Lambda\}$，成立转移不等式
@@ -154,7 +154,7 @@ $$
 
 （因 $NH \ge 1$）。故 $|Q| = (B+1)^N > |A(Q)|$。由鸽巢原理，必存在两个互异点 $x^{(1)}, x^{(2)} \in Q$ 使 $Ax^{(1)} = Ax^{(2)}$。令 $x \coloneqq x^{(1)} - x^{(2)} \in {\mathbb{Z}}^N \setminus \{0\}$，则 $Ax = 0$ 且因 $x_j^{(1)}, x_j^{(2)} \in [0, B]$，有 $\|x\|_\infty \le B$。 $\blacksquare$
 
-（注意若将每行紧界 $L_i \coloneqq \sum_{j=1}^N |a_{ij}|$ 保留而不粗放为 $NH$，上式可收紧为 $\|x\|_\infty \le \bigl(\prod_{i=1}^M L_i\bigr)^{1/(N-M)}$；而进一步用几何数论替代鸽巢原理，可把 $NH$ 替换为 $\det(AA^\top)^{1/2}$。）
+（注意若 $A$ 无零行，将每行紧界 $L_i \coloneqq \sum_{j=1}^N |a_{ij}| \ge 1$ 保留而不粗放为 $NH$，上式可收紧为 $\|x\|_\infty \le \bigl(\prod_{i=1}^M L_i\bigr)^{1/(N-M)}$；而进一步用几何数论替代鸽巢原理，可把 $\prod_{i=1}^M L_i$ 替换为 $\det(AA^\top)^{1/2}$。）
 
 > [!IMPORTANT] 定理 7.7（Bombieri–Vaaler 几何强化版 Siegel 引理）
 > 设 $A \in {\mathbb{Z}}^{M \times N}$ 满行秩（$1 \le M < N$），记 $D(A)$ 为 $A$ 的全部 $M\times M$ 子式最大公因数。则在解格 $\Lambda \coloneqq \{x \in {\mathbb{Z}}^N : Ax = 0\}$（秩为 $d \coloneqq N - M$）中，存在 $d$ 个线性无关整解 $x^{(1)}, \dots, x^{(d)} \in \Lambda$ 满足
@@ -207,7 +207,7 @@ $$
 > 2. 对一切满足 $\|x\|_2 \ge r$ 的向量 $x \in {\mathbb{R}}^n$，均有 $f(x) \le 0$；
 > 3. 对一切向量 $\xi \in {\mathbb{R}}^n$，均有 $\widehat{f}(\xi) \ge 0$。
 >
-> 则 ${\mathbb{R}}^n$ 中任意球堆积的密度满足 $\Delta_n \le \operatorname{Vol}\bigl(B_2(0, r/2)\bigr)$（即中心密度满足 $\delta_n \le (r/2)^n$；若仅要求 $f(0) > 0, \widehat{f}(0) > 0$，则缩放后给出 $\delta_n \le \frac{f(0)}{\widehat{f}(0)}(r/2)^n$）。特别地，若某格 $\Lambda$ 的最小非零向量长为 $r$ 且 $\det(\Lambda) = (r/2)^n$，同时函数 $f$ 在所有 $x\in\Lambda\setminus\{0\}$ 处取零、在所有 $y\in\Lambda^*\setminus\{0\}$ 处有 $\widehat{f}(y) = 0$，则 $\Lambda$ 必为 $n$ 维最密球堆积。
+> 则 ${\mathbb{R}}^n$ 中任意球堆积的密度满足 $\Delta_n \le \operatorname{Vol}\bigl(B_2(0, r/2)\bigr)$（即中心密度满足 $\delta_n \le (r/2)^n$；若仅要求 $f(0) > 0, \widehat{f}(0) > 0$，则缩放后给出 $\delta_n \le \frac{f(0)}{\widehat{f}(0)}(r/2)^n$）。特别地，若某格 $\Lambda$ 的最小非零向量长为 $r$ 且 $\det(\Lambda) = 1$，同时函数 $f$ 在所有 $x\in\Lambda\setminus\{0\}$ 处取零、在所有 $y\in\Lambda^*\setminus\{0\}$ 处有 $\widehat{f}(y) = 0$，则 $\Lambda$ 必为 $n$ 维最密球堆积。
 
 **证明.** 先证格堆积情形（取 $\lambda_1(\Lambda) = r$，不妨缩放使 $r$ 即球直径）。对 $u = 0$ 应用 Poisson 求和公式：
 
@@ -240,16 +240,16 @@ $$
 - **根格 $E_8 \subset {\mathbb{R}}^8$**：$E_8 \coloneqq D_8 \cup \bigl(D_8 + \frac{1}{2}\mathbf{1}_8\bigr)$（其中 $D_8 = \{x\in{\mathbb{Z}}^8 : \sum x_i \equiv 0\pmod 2\}$）。它是自对偶偶幺模格（$\det(E_8) = 1$，$E_8^* = E_8$），最小向量共 $240$ 个（$112$ 个 $\pm e_i\pm e_j$ 加 $128$ 个 $\frac{1}{2}(\pm 1)^8$ 偶负号向量），$\lambda_1(E_8) = \sqrt{2}$。中心密度 $\delta(E_8) = (\sqrt{2}/2)^8 = 1/16$，密度 $\Delta(E_8) = \frac{\pi^4}{24}\cdot\frac{1}{16} = \frac{\pi^4}{384} \approx 0.25367$。
 - **Leech 格 $\Lambda_{24} \subset {\mathbb{R}}^{24}$**：它是 $24$ 维唯一无根偶幺模格（$\det(\Lambda_{24}) = 1$，$\Lambda_{24}^* = \Lambda_{24}$），最短非零向量范数平方为 $4$（$\lambda_1(\Lambda_{24}) = 2$，共 $196\,560$ 个最小向量，由扩展二元 Golay 码构造）。中心密度 $\delta(\Lambda_{24}) = (2/2)^{24} = 1$，密度 $\Delta(\Lambda_{24}) = \frac{\pi^{12}}{12!} \approx 0.00192957$。
 
-**$8$ 维与 $24$ 维“魔法函数”的模形式机制（证明要点）。**对于 $E_8$（$r = \sqrt{2}$）和 $\Lambda_{24}$（$r = 2$），定理 7.9 中的紧条件要求径向 Schwartz 函数 $f$ 与 $\widehat{f}$ 均在非零格点范数处出现**二重零点**（以便函数在超过 $r$ 后保持 $\le 0$ 而不穿过 $x$-轴；唯一例外是首零点 $r$ 处为单重零点，$f$ 穿过并保持非正）。在 $8$ 维中，利用径向 Fourier 变换在特征值 $+1$ 与 $-1$ 子空间上的分解 $f = \frac{1}{2}(a + b)$（$\widehat{a} = a, \widehat{b} = -b$），借助权 $2$ 拟模形式 $E_2$ 与权 $4$ 模形式 $E_4$ 以及 $\Gamma(2)$ 模形式 $h_2, h_3, h_4$ 的 Laplace 积分变换
+**$8$ 维与 $24$ 维“魔法函数”的模形式机制（证明要点）。**对于 $E_8$（$r = \sqrt{2}$）和 $\Lambda_{24}$（$r = 2$），定理 7.9 中的紧条件要求径向 Schwartz 函数 $f$ 与 $\widehat{f}$ 均在非零格点范数处出现**二重零点**（以便 $f$ 在超过 $r$ 后保持 $\le 0$、$\widehat{f}$ 处处保持 $\ge 0$；唯一例外是 $f$ 在首零点 $r$ 处为单重零点并由正转负）。在 $8$ 维中，利用径向 Fourier 变换在特征值 $+1$ 与 $-1$ 子空间上的分解 $f = \frac{1}{2}(a + b)$（$\widehat{a} = a, \widehat{b} = -b$），借助权 $2$ 拟模形式 $E_2$ 与权 $4$ 模形式 $E_4$ 以及 $\Gamma(2)$ 模形式 $h_2, h_3, h_4$ 的 Laplace 积分变换
 
 $$
-a(x) = -4i\sin^2\!\Bigl(\frac{\pi\|x\|_2^2}{2}\Bigr) \int_0^{i\infty} \varphi(z) e^{i\pi\|x\|_2^2 z}\,\mathrm{d} z,
+a(x) = -4i\sin^2\!\Bigl(\frac{\pi\|x\|_2^2}{2}\Bigr) \int_0^{i\infty} z^2\phi_0\!\Bigl(-\frac{1}{z}\Bigr) e^{i\pi\|x\|_2^2 z}\,\mathrm{d} z,
 $$
 
-其中 $\varphi(z) = \frac{(E_2 E_4 - E_6)^2}{\Delta(z)}$（在 $z\to i\infty$ 恰呈 $O(e^{2\pi i z})$ 衰减，确保积分收敛且通过 $S$-变换 $\tau\mapsto -1/\tau$ 验证 $\widehat{a} = a$），结合 $\Gamma(2)$ 分量给出的特征 $-1$ 函数 $b(x)$，精确实现了 $f(\sqrt{2k}) = \widehat{f}(\sqrt{2k}) = 0$（所有 $k \ge 1$，且 $k \ge 2$ 为二重零点）、$f(x) \le 0$（$\|x\|_2 \ge \sqrt{2}$）以及 $\widehat{f}(\xi) \ge 0$，从而无条件证明 $\Delta_8 = \pi^4/384$。相同架构推广到 $24$ 维（模权 $12$、$\Delta_{24}$ 奇点）证明 $\Delta_{24} = \pi^{12}/12!$，甚至进一步导出 $E_8$ 与 $\Lambda_{24}$ 对一切完全单调势能 $p(\|x\|_2^2)$ 均极小化能量的**泛最优性**（Universal Optimality）。
+对 $\|x\|_2 > \sqrt{2}$ 收敛并解析延拓至 ${\mathbb{R}}^8$，其中 $\phi_0(z) = \frac{(E_2 E_4 - E_6)^2}{\Delta(z)}$（由 $\phi_0(w) = O(e^{2\pi i w})$ 知被积核在 $z\to 0$ 超指数衰减、在 $z\to i\infty$ 呈 $O(e^{-2\pi i z})$ 增长，并由 $S$-变换验证 $\widehat{a} = a$）；结合 $\Gamma(2)$ 分量给出的特征 $-1$ 函数 $b(x)$，精确实现了 $f(\sqrt{2k}) = \widehat{f}(\sqrt{2k}) = 0$（所有 $k \ge 1$，其中 $f$ 仅在 $k = 1$ 为单重零点，其余与 $\widehat{f}$ 的全部零点皆为二重零点）、$f(x) \le 0$（$\|x\|_2 \ge \sqrt{2}$）以及 $\widehat{f}(\xi) \ge 0$，从而无条件证明 $\Delta_8 = \pi^4/384$。相同架构推广到 $24$ 维（以 $\Delta(z)^2$ 为分母奇点）证明 $\Delta_{24} = \pi^{12}/12!$，甚至进一步导出 $E_8$ 与 $\Lambda_{24}$ 对一切完全单调势能 $p(\|x\|_2^2)$ 均极小化能量的**泛最优性**（Universal Optimality）。
 
 > [!WARNING] 逐次极小、Siegel 界与 Fourier 规划中的三类陷阱
-> 1. **误以为达到 $\lambda_1, \dots, \lambda_n$ 的向量组必为格基**：例 7.4 表明从 $n = 5$ 开始就会出现指数为 $2$ 的反例；一般地，在维数 $n$ 中这些向量生成的子格指数可达 $\lfloor (n/2)^{n/2}\rfloor$ 量级（甚至随 $n$ 超指数增长）。
+> 1. **误以为达到 $\lambda_1, \dots, \lambda_n$ 的向量组必为格基**：例 7.4 表明从 $n = 5$ 起甚至可能不存在由逐次极小向量构成的格基（而在 $n = 4$ 的 $D_4^*$ 中已有达到逐次极小的四元组生成指数为 $2$ 的子格）；一般地，该子格指数可随 $n$ 超指数增长，但受 Minkowski 第二定理制约恒不超过 $2^n/\operatorname{Vol}(B_n)$。
 > 2. **混淆 Cohn–Elkies 中的 $f$ 符号与归一化**：若将 $f(x) \le 0$ 错放在 $\|x\|_2 \ge r/2$ 或忽视 $\widehat{f}(\xi) \ge 0$ 在大 $|\xi|$ 处的尾号，Poisson 求和立即失去单向不等号；此外在数值线性规划中，有限采样点上满足 $\widehat{f}(\xi) \ge 0$ 并不自动证明全域非负，严谨证明须用 Sturm 序列或正交多项式平方和证书验证全轴非负性。
 > 3. **误以为 Siegel 引理中的 $NH$ 可忽略常数因子**：当矩阵行稀疏或含极大公因数时，经典鸽巢界非常松弛；而真正驱动 Roth/Baker 的是“指数比 $\frac{M}{N-M}$ 可靠选取 $N \gg M$ 压至任意小 $\varepsilon > 0$”。
 

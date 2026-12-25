@@ -22,8 +22,8 @@
 | **第四卷** | 《超级代数学》 | [`volumes/vol04-algebra/sources/MANIFEST.md`](./volumes/vol04-algebra/sources/MANIFEST.md) | 47 部（标注页数合计 7,478 pp / 61.6 MB） | 2 项 |
 | **第五卷** | 《超级几何学》 | [`volumes/vol05-geometry/sources/MANIFEST.md`](./volumes/vol05-geometry/sources/MANIFEST.md) | 25 部（标注页数合计 5,368 pp / 85.0 MB） | — |
 | **第六卷** | 《超级数论》 | [`volumes/vol06-number-theory/sources/MANIFEST.md`](./volumes/vol06-number-theory/sources/MANIFEST.md) | 22 部（标注页数合计 1,838 pp / 20.3 MB） | 1 项 |
-| **第七卷** | 《超级概率统计》 | [`volumes/vol07-probability-statistics/sources/MANIFEST.md`](./volumes/vol07-probability-statistics/sources/MANIFEST.md) | 11 部（标注页数合计 1,077 pp / 32.8 MB） | — |
-| **第八卷** | 《超级数学物理》 | [`volumes/vol08-mathematical-physics/sources/MANIFEST.md`](./volumes/vol08-mathematical-physics/sources/MANIFEST.md) | 14 部（标注页数合计 2,024 pp / 26.9 MB） | — |
+| **第七卷** | 《超级概率统计》 | [`volumes/vol07-probability-statistics/sources/MANIFEST.md`](./volumes/vol07-probability-statistics/sources/MANIFEST.md) | 11 部（标注页数合计 1,077 pp / 32.6 MB） | — |
+| **第八卷** | 《超级数学物理》 | [`volumes/vol08-mathematical-physics/sources/MANIFEST.md`](./volumes/vol08-mathematical-physics/sources/MANIFEST.md) | 14 部（标注页数合计 2,052 pp / 27.2 MB） | — |
 | **第九卷** | 《超级计算理论》 | [`volumes/vol09-computation-theory/sources/MANIFEST.md`](./volumes/vol09-computation-theory/sources/MANIFEST.md) | 30 部（标注页数合计 12,196 pp / 155.2 MB） | 2 项 |
 | **第十卷** | 《超级计算数学》 | [`volumes/vol10-computational-math/sources/MANIFEST.md`](./volumes/vol10-computational-math/sources/MANIFEST.md) | 37 部（标注页数合计 11,410 pp / 339.2 MB） | — |
 
@@ -241,7 +241,7 @@
   - OpenAI Math — *Vojta's Conjecture and Strong Bombieri–Lang* (Dec 11, 2026)（113 pp / 1.11 MB；[`openai/math`](https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026)）
   - Peter Scholze — *Étale Cohomology of Diamonds*（168 pp / 1.36 MB；[`arXiv:1709.07343`](https://arxiv.org/pdf/1709.07343)）
   - Avi Wigderson & Jeroen Zuiddam — *Asymptotic Spectra: Theory, Applications and Extensions*（133 pp / 1.22 MB；[IAS OA (*Bull. AMS* 2026)](https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf)）
-  - Jeroen Zuiddam — *The Asymptotic Spectrum of Tensors Is Connected*（65 pp / 0.75 MB；[`arXiv:2611.34664`](https://arxiv.org/pdf/2611.34664)）
+  - Péter Vrana & Jeroen Zuiddam — *The Asymptotic Spectrum of Tensors Is Connected*（65 pp / 0.75 MB；[`arXiv:2611.34664`](https://arxiv.org/pdf/2611.34664)）
   - Manindra Agrawal, Neeraj Kayal & Nitin Saxena — *PRIMES Is in P*（9 pp / 0.19 MB；[IIT Kanpur OA](https://www.cse.iitk.ac.in/users/manindra/algebra/primality_v6.pdf)）
   - Andrew Granville, Dimitris Koukoulopoulos & James Maynard — *Sieve Weights and Their Smoothings*（85 pp / 0.81 MB；[`arXiv:1606.06781`](https://arxiv.org/pdf/1606.06781)）
 - **待补录 / 可选扩展（1 项）**：
@@ -254,7 +254,7 @@
 - **原典归档清单**：[`volumes/vol07-probability-statistics/sources/MANIFEST.md`](./volumes/vol07-probability-statistics/sources/MANIFEST.md)
 - **跨卷复用**：另复用已归档原典：`vol03/sources/`（Durrett、van Handel、Chevyrev–Kormilitzin、Hairer）及 `vol10/sources/`（Vershynin、Tropp、Tao RMT、Duchi、Levin–Peres、Blei）。
 - **已归档【OA】原典（11 部）**：
-  - Nathanaël Berestycki — *The Rohde–Schramm Theorem, via the Gaussian Free Field*（17 pp / 0.26 MB；[`arXiv:1703.00682`](https://arxiv.org/pdf/1703.00682)）
+  - Nathanaël Berestycki & Henry Jackson — *The Rohde–Schramm Theorem, via the Gaussian Free Field*（17 pp / 0.26 MB；[`arXiv:1703.00682`](https://arxiv.org/pdf/1703.00682)）
   - Ivan Corwin & Alan Hammond — *KPZ Line Ensemble*（96 pp / 1.27 MB；[`arXiv:1312.2600`](https://arxiv.org/pdf/1312.2600)）
   - Ivan Corwin, Jeremy Quastel & Daniel Remenik — *Renormalization Fixed Point of the KPZ Universality Class*（19 pp / 0.27 MB；[`arXiv:1103.3422`](https://arxiv.org/pdf/1103.3422)）
   - Mathias Drton & Seth Sullivant — *Algebraic Statistical Models*（26 pp / 0.26 MB；[`arXiv:math/0703609`](https://arxiv.org/pdf/math/0703609)）
@@ -264,7 +264,7 @@
   - Jonas Peters, Peter Bühlmann & Nicolai Meinshausen — *Causal Inference Using Invariant Prediction*（51 pp / 4.31 MB；[`arXiv:1501.01332`](https://arxiv.org/pdf/1501.01332)）
   - Firas Rassoul-Agha & Timo Seppäläinen — *Process-Level Quenched Large Deviations*（28 pp / 0.42 MB；[`arXiv:0909.0973`](https://arxiv.org/pdf/0909.0973)）
   - Nathanaël Berestycki & Ellen Powell — *Gaussian Free Field and Liouville Quantum Gravity*（376 pp / 12.65 MB；[`arXiv:2404.16642`](https://arxiv.org/pdf/2404.16642)）
-  - Hugo Duminil-Copin — *Introduction to Bernoulli Percolation*（30 pp / 1.07 MB；[IHES Author Page](https://www.ihes.fr/~duminil/publi/2017percolation.pdf)）
+  - Hugo Duminil-Copin — *Introduction to Bernoulli Percolation*（30 pp / 0.85 MB；[IHES Author Page](https://www.ihes.fr/~duminil/publi/2017percolation.pdf)）
 - **【出版标杆】**：Le Gall（GTM 274）、Karatzas & Shreve、Bertoin（*Lévy Processes*）、Friz & Hairer（*A Course on Rough Paths*）、Kallenberg（*Foundations of Modern Probability*）、Dembo & Zeitouni（*Large Deviations Techniques and Applications*）、Martin Wainwright（*High-Dimensional Statistics*）、Shun-ichi Amari（*Information Geometry and Its Applications*）、Pearl / Imbens–Rubin（*Causal Inference*）、Seth Sullivant（*Algebraic Statistics*）。
 - **【代码实现与形式化】**：Python（`NumPy` / `SciPy` / `JAX` / `Diffrax` / `iisignature`）。
 
@@ -273,9 +273,9 @@
 - **原典归档清单**：[`volumes/vol08-mathematical-physics/sources/MANIFEST.md`](./volumes/vol08-mathematical-physics/sources/MANIFEST.md)
 - **跨卷复用**：另复用已归档原典：`vol03/sources/teschl_quantum_mechanics.pdf`（370 pp，含散射理论）与 `vol03/sources/tao_ns_blowup.pdf`（77 pp）。
 - **已归档【OA】原典（14 部）**：
-  - Nils Carqueville — *Introductory Lectures on Topological Quantum Field Theory*（48 pp / 0.50 MB；[`arXiv:1705.05734`](https://arxiv.org/pdf/1705.05734)）
+  - Nils Carqueville & Ingo Runkel — *Introductory Lectures on Topological Quantum Field Theory*（48 pp / 0.50 MB；[`arXiv:1705.05734`](https://arxiv.org/pdf/1705.05734)）
   - Maciej Dunajski — *Integrable Systems*（90 pp / 0.56 MB；[`arXiv:2601.04077`](https://arxiv.org/pdf/2601.04077)）
-  - Freed, Hopkins, Lurie & Teleman — *Topological Quantum Field Theories from Compact Lie Groups*（11 pp / 0.18 MB；[`arXiv:0906.5491`](https://arxiv.org/pdf/0906.5491)）
+  - Freed, Hopkins, Lurie & Teleman — *Topological Quantum Field Theories from Compact Lie Groups*（39 pp / 0.51 MB；[`arXiv:0905.0731`](https://arxiv.org/pdf/0905.0731)）
   - Kentaro Hori & Cumrun Vafa — *Mirror Symmetry*（92 pp / 0.64 MB；[`arXiv:hep-th/0002222`](https://arxiv.org/pdf/hep-th/0002222)）
   - Victor G. Kac — *Introduction to Vertex Algebras, Poisson Vertex Algebras, and Integrable Hamiltonian PDE*（50 pp / 0.53 MB；[`arXiv:1512.00821`](https://arxiv.org/pdf/1512.00821)）
   - David Tong — *TASI Lectures on Solitons*（139 pp / 1.30 MB；[`arXiv:hep-th/0509216`](https://arxiv.org/pdf/hep-th/0509216)）

@@ -83,7 +83,7 @@ $$
 
   想象口袋里有两枚硬币：一枚均匀（正反各 $1/2$），一枚双面为正（正为 $1$，反为 $0$）；先等概率随机抽一枚硬币再抛掷，这就定义了一个“分布上的分布” $\pi \in \mathcal{D}^2\{\text{正},\text{反}\}$，而乘法 $E$ 算出的正是总分布 $(3/4\text{ 正}, 1/4\text{ 反})$。将其推广到可测空间范畴 $\mathbf{Meas}$ 并用积分 $E(\pi)(A) = \int_{\operatorname{Prob}(X)} p(A)\,d\pi(p)$ 替换求和，便得到著名的 **Giry 单子**。
 4. **Writer（日志/作用）单子与 State（状态）单子**：固定一个加法幺半群 $(M, +, 0)$，函子 $T_M(X) = X \times M$ 以 $\eta_X(x) = (x,0)$、$\mu_X(x,m,n) = (x, m+n)$ 构成单子，单子律直接归结于 $M$ 的幺半群律。另一方面，在 $\mathbf{Set}$（或任意笛卡尔闭范畴）中，固定状态对象 $S$，伴随 $S \times - \dashv (-)^S$ 通过定理 7.3 直接生成**状态单子**（State monad） $T(A) = (S \times A)^S$。
-5. **续延单子、双对偶与 Stone–\v{C}ech 超滤子单子**：对任意固定集合 $S$，逆变伴随 $S^{(-)} \dashv S^{(-)} \colon \mathbf{Set}^{\mathrm{op}} \to \mathbf{Set}$ 诱导**续延单子**（continuation monad） $A \mapsto S^{S^A}$；当 $S = \Omega = \{0,1\}$ 时得双幂集单子 $\mathcal{P}^2$，将其限制在超滤子上即得紧 Hausdorff 空间伴随 $\mathbf{Set} \rightleftarrows \mathbf{Top} \rightleftarrows \mathbf{cHaus}$ 诱导的**超滤子单子** $\beta$；在 $\mathbf{Vect}_k$ 中以基域 $k$ 替代 $S$ 得双对偶单子 $(-)^{**}$。
+5. **续延单子、双对偶与 Stone–Čech 超滤子单子**：对任意固定集合 $S$，逆变伴随 $S^{(-)} \dashv S^{(-)} \colon \mathbf{Set}^{\mathrm{op}} \to \mathbf{Set}$ 诱导**续延单子**（continuation monad） $A \mapsto S^{S^A}$；当 $S = \Omega = \{0,1\}$ 时得逆变双幂集单子 $\Omega^{\Omega^{(-)}}$，将其限制在超滤子上即得紧 Hausdorff 空间伴随 $\mathbf{Set} \rightleftarrows \mathbf{Top} \rightleftarrows \mathbf{cHaus}$ 诱导的**超滤子单子** $\beta$；在 $\mathbf{Vect}_k$ 中以基域 $k$ 替代 $S$ 得双对偶单子 $(-)^{**}$。
 6. **偏序集上的单子 = 闭包算子**：在偏序集 $(P, \le)$ 上，单子是一个保序映射 $T \colon P \to P$，满足扩张性 $p \le Tp$ 与 $T^2 p \le Tp$；由保序与反对称性立得幂等性 $T^2 p = Tp$，即**Moore 闭包算子**（如拓扑闭包 $A \mapsto \overline{A}$、欧氏空间凸包、向量空间线性张成）。推而广之，一般范畴中若 $\mu \colon T^2 \Rightarrow T$ 为自然同构，则称 $T$ 为**幂等单子**（如度量空间 Cauchy 完备化、群的阿贝尔化）。
 
 ## 7.2 从单子重构伴随：Kleisli 范畴与 Eilenberg–Moore 范畴
@@ -394,7 +394,7 @@ $$
 
 Lambek 引理指出了始 $F$-代数一旦存在就必为不动点，但何时能够保证始 $F$-代数确实存在？当 $F$ 保持可数链余极限时，可以通过逐步迭代显式构造出来：
 
-> [!IMPORTANT] 定理 7.20（Ad\'amek 始代数定理）
+> [!IMPORTANT] 定理 7.20（Adámek 始代数定理）
 > 设范畴 $\mathcal{C}$ 具有始对象 $0$ 以及所有 $\omega$-链（$X_0 \to X_1 \to X_2 \to \cdots$）的余极限。对自函子 $F \colon \mathcal{C} \to \mathcal{C}$，归纳定义其**初始链**（initial chain）：
 >
 > $$

@@ -19,7 +19,7 @@
 | EF 博弈与量词消去 EF Games / QE | $r$ 轮复制者必胜 $\iff$ 量词深度 $\le r$ 初等等价；Tarski–Vaught 判据与子结构嵌入刻画 QE | $\mathrm{DLO}, \mathrm{ACF}_p, \mathrm{RCF}$ 具备 QE；Ryll–Nardzewski 刻画 $\aleph_0$-范畴 | Python Fourier–Motzkin 实线性 QE 与有限线性序 EF 阈值 |
 | Morley 范畴与分叉稳定性 Morley / Stability / Forking | 不可数某基数范畴 $\Rightarrow$ 一切不可数基数范畴；$\kappa$-稳定性控制类型空间基数 | Morley 秩、强极小集与非分叉独立关系满足对称/传递/基性公理 | Python ${\mathbb{F}}_2$ 空间 `acl` 交换律与 Paley 图 $k$-扩张检验 |
 | o-极小性、NIP 与模型论群 o-Minimality / NIP / Groups | 线性序结构中可定义子集皆为有限点与开区间之并；NIP 排除独立性质（有限 VC 维） | 胞腔分解、Sauer–Shelah 引理与 Pila–Wilkie 超越曲线有理点稀疏界 | Python 二维圆环 CAD 欧拉特征数与 $y=e^x$ vs $y=x^2$ 计数 |
-| 超积、Ł{}o\'s 与 Loeb 测度 Ultraproduct / Loeb Measure | 超积真值 $\iff$ $\mathcal{U}$-大集逐点真值；超实数 ${}^*{\mathbb{R}}$ 的 $\aleph_1$-饱和性与溢出原理 | 导出 Lefschetz/Ax–Kochen 迁移与超有限随机游走之标准布朗运动 | NumPy 大样本随机游走极大值验证反射原理 $\operatorname{erfc}(a/\sqrt{2})$ |
+| 超积、Ł{}oś 与 Loeb 测度 Ultraproduct / Loeb Measure | 超积真值 $\iff$ $\mathcal{U}$-大集逐点真值；超实数 ${}^*{\mathbb{R}}$ 的 $\aleph_1$-饱和性与溢出原理 | 导出 Lefschetz/Ax–Kochen 迁移与超有限随机游走之标准布朗运动 | NumPy 大样本随机游走极大值验证反射原理 $\operatorname{erfc}(a/\sqrt{2})$ |
 
 ## 公理集合论、力迫法、大基数与描述集合论（第 8–11 章）
 

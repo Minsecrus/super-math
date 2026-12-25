@@ -126,7 +126,7 @@
 \begin{example}[三大典范半环的统一：张量、图强积与 Cap Set]\label{ex:ch17-spec-eg1}
 \begin{enumerate}[leftmargin=1.8em, label=(\arabic*)]
   \item \textbf{$k$ 阶张量半环与矩阵乘法}：固定域 $\F$ 与阶数 $k \ge 3$。考察有限维向量空间张量积中的非零 $k$ 阶张量 $T \in V_1 \otimes \cdots \otimes V_k$。若存在线性映射 $A_i : V_i \to W_i$ 使 $S = (A_1 \otimes \cdots \otimes A_k) T$，称 $S$ 是 $T$ 的 \term{限制}（restriction），记作 $S \le T$。非零 $k$ 阶张量的限制等价类在直和 $\oplus$ 与 Kronecker 积 $\otimes$ 下构成交换半环 $\mathcal{T}_k(\F)$，自然数 $r$ 对应 \term{单位张量}（unit tensor）$\langle r\rangle \coloneqq \sum_{j=1}^r e_j^{\otimes k}$。易验 $\le$ 为 Strassen 预序，其秩 $\mathrm{R}(T)$ 即张量秩、次秩 $\mathrm{Q}(T)$ 即能限制出的最大单位张量规模。
-  对任意 $T \in \mathcal{T}_k(\F)$ 与第 $i$ 条腿，记其第 $i$ 展平秩（$i$-flattening rank）为 $\mathrm{R}_i(T) \coloneqq \rank\bigl(T : V_i^* \to \bigotimes_{j\neq i} V_j\bigr)$。易验 $\mathrm{R}_i \in \Delta(\mathcal{T}_k(\F))$。特别当 $k=3$ 时，任意 $T \in \mathcal{T}_3(\F)$ 均满足间隔条件：若某个 $\mathrm{R}_i(T) = 1$ 则取 $\phi = \mathrm{R}_i$ 有 $\phi(T) = 1$；若三个展平秩均 $\ge 2$，则存在切片泛函将 $T$ 限制到矩阵张量 $\langle 2,1,1\rangle$ 与 $\langle 1,2,1\rangle$（否则所有 $V_3^*$-切片秩 $\le 1$ 将迫使 $\mathrm{R}_1(T)=1$ 或 $\mathrm{R}_2(T)=1$），从而 $T^{\otimes 2} \ge \langle 2,1,1\rangle \otimes \langle 1,2,1\rangle = \langle 2,2,1\rangle \ge \langle 2\rangle$。
+  对任意 $T \in \mathcal{T}_k(\F)$ 与第 $i$ 条腿，记其第 $i$ 展平秩（$i$-flattening rank）为 $\mathrm{R}_i(T) \coloneqq \rank\bigl(T : V_i^* \to \bigotimes_{j\neq i} V_j\bigr)$。易验 $\mathrm{R}_i \in \Delta(\mathcal{T}_k(\F))$。特别当 $k=3$ 时，任意 $T \in \mathcal{T}_3(\F)$ 均满足间隔条件：若某个 $\mathrm{R}_i(T) = 1$ 则取 $\phi = \mathrm{R}_i$ 有 $\phi(T) = 1$；若三个展平秩均 $\ge 2$，则存在切片泛函将 $T$ 限制到矩阵张量 $\langle 2,1,1\rangle$ 与 $\langle 1,2,1\rangle$（否则所有 $V_3^*$-切片秩 $\le 1$ 将迫使 $\mathrm{R}_1(T)=1$ 或 $\mathrm{R}_2(T)=1$），从而 $T^{\otimes 2} \ge \langle 2,1,1\rangle \otimes \langle 1,2,1\rangle = \langle 2,2,1\rangle \ge \langle 2\rangle$。对一般 $k \ge 3$，若存在非平凡二分割使展平秩 $\mathrm{R}_{I\mid I^c}(T) = 1$，则该谱点取值为 $1$；否则可限制出二元连线张量的指标对在 $[k]$ 上连通，沿生成树取积即得 $T^{\otimes (k-1)} \ge \langle 2\rangle$，故全体 $k$ 阶张量皆满足间隔条件。
   特别地，记 $n_1\times n_2$ 与 $n_2\times n_3$ 矩阵乘法张量为
   \[
     \langle n_1, n_2, n_3 \rangle \coloneqq \sum_{x=1}^{n_1}\sum_{y=1}^{n_2}\sum_{z=1}^{n_3} e_{xy} \otimes e_{yz} \otimes e_{zx} \in \F^{n_1 n_2} \otimes \F^{n_2 n_3} \otimes \F^{n_3 n_1}.
@@ -142,7 +142,7 @@
 \[
   \bigl(A_1(\varepsilon) \otimes \cdots \otimes A_k(\varepsilon)\bigr) T = \varepsilon^e S + O(\varepsilon^{e+1})
 \]
-（几何上等价于 $S$ 落在轨道 $\mathrm{End}(V_1)\times\cdots\times\mathrm{End}(V_k)\cdot T$ 的 Zariski 闭包或欧氏闭包中）。对应的最小 $r$ 使 $T \trianglelefteq \langle r\rangle$ 称为 \term{边界秩}（border rank）$\underline{\mathrm{R}}(T)$。利用多项式系数提取（按 $\varepsilon$ 的次数插值，仅引入多项式因子 $O(e+1)$），若 $S \trianglelefteq T$ 的逼近阶为 $e$，则 $S \le (e+1) T$；取 $n$ 次张量幂后因子 $(ne+1)$ 仅为次指数项 $2^{o(n)}$。因此，$\le$ 与 $\trianglelefteq$ 诱导出\textbf{完全相同的渐近闭包与渐近谱}，且任何渐近谱点 $\phi \in \Delta(\mathcal{T}_k(\C))$ 自动关于退化预序 $\trianglelefteq$ 单调，满足 $\underset{\sim}{\mathrm{R}}(T) = \lim_{n\to\infty}\underline{\mathrm{R}}(T^{\otimes n})^{1/n}$。
+（几何上等价于 $S$ 落在轨道 $\mathrm{End}(V_1)\times\cdots\times\mathrm{End}(V_k)\cdot T$ 的 Zariski 闭包或欧氏闭包中）。对应的最小 $r$ 使 $T \trianglelefteq \langle r\rangle$ 称为 \term{边界秩}（border rank）$\underline{\mathrm{R}}(T)$。利用多项式系数提取（将各 $A_i(\varepsilon)$ 截断至次数 $\le e$ 后按 $\varepsilon$ 插值），若 $S \trianglelefteq T$ 的逼近阶为 $e$，则 $S \le \bigl((k-1)e+1\bigr) T$；取 $n$ 次张量幂后因子 $\bigl((k-1)ne+1\bigr)$ 仅为次指数项 $2^{o(n)}$。因此，$\le$ 与 $\trianglelefteq$ 诱导出\textbf{完全相同的渐近闭包与渐近谱}，且任何渐近谱点 $\phi \in \Delta(\mathcal{T}_k(\C))$ 自动关于退化预序 $\trianglelefteq$ 单调，满足 $\underset{\sim}{\mathrm{R}}(T) = \lim_{n\to\infty}\underline{\mathrm{R}}(T^{\otimes n})^{1/n}$。
 \end{remark}
 
 % ----------------------------------------------------------------------------
@@ -302,8 +302,8 @@
 \midrule
 $\langle r\rangle$ & $r$ & $r$ & $r$ & $r$ & $r$ & $r$ \\
 $W$ & $3$ & $2$ & $1$ & $2^{h(1/3)}\approx 1.890$ & $2^{h(1/3)}$ & $2$ \\
-$\langle 2,2,2\rangle$ & $7$ & $7$ & $3$ & $4$ & $4$ & $2^\omega$ \\
-$\mathrm{cw}_2$ & $5$ & $4$ & $2$ & $3$ & $3$ & $\in [3, 4]$ \\
+$\langle 2,2,2\rangle$ & $7$ & $7$ & $2$ & $4$ & $4$ & $2^\omega$ \\
+$\mathrm{cw}_2$ & $4$ & $4$ & $2$ & $3$ & $3$ & $\in [3, 4]$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -311,7 +311,7 @@ $\mathrm{cw}_2$ & $5$ & $4$ & $2$ & $3$ & $3$ & $\in [3, 4]$ \\
 表中呈现出三项极具启发性的现象：
 \begin{enumerate}[leftmargin=1.8em, label=(\arabic*)]
   \item \textbf{单位张量的刚性}：$\langle r\rangle$ 在全体谱点上取值恒定为 $r$，故 $\Delta(\langle r\rangle) = \{r\}$；
-  \item \textbf{矩阵乘法张量 $\langle 2,2,2\rangle$ 的谱隙与障碍}：单拷贝 Strassen 分解给出最优秩与边界秩 $\mathrm{R}(\langle 2,2,2\rangle) = \underline{\mathrm{R}}(\langle 2,2,2\rangle) = 7$（对应指数 $\log_2 7 \approx 2.8074$），其普通次秩为 $3$，而渐近次秩则跃升至 $\underset{\sim}{\mathrm{Q}}(\langle 2,2,2\rangle) = 2^2 = 4$（对数尺度下恰对应下界指数 $2$）。但所有通用量子泛函与展平秩在 $\langle 2,2,2\rangle$ 上恒取最小值 $4$（因为 $\langle 2,2,2\rangle$ 对称且三条腿的约化密度矩阵均为 $I_4/4$，故 $F^\theta(\langle 2,2,2\rangle) \equiv 4$）。这揭示了一个深刻壁垒：仅靠已知的量子泛函无法区分 $\omega = 2$ 与 $\omega > 2$，必须寻找落在 $\Delta(\langle 2,2,2\rangle) \subseteq [4, 2^\omega]$ 右端的新谱点；
+  \item \textbf{矩阵乘法张量 $\langle 2,2,2\rangle$ 的谱隙与障碍}：单拷贝 Strassen 分解给出最优秩与边界秩 $\mathrm{R}(\langle 2,2,2\rangle) = \underline{\mathrm{R}}(\langle 2,2,2\rangle) = 7$（对应指数 $\log_2 7 \approx 2.8074$），其普通次秩为 $2$，而渐近次秩则跃升至 $\underset{\sim}{\mathrm{Q}}(\langle 2,2,2\rangle) = 2^2 = 4$（对数尺度下恰对应下界指数 $2$）。但所有通用量子泛函与展平秩在 $\langle 2,2,2\rangle$ 上恒取最小值 $4$（因为 $\langle 2,2,2\rangle$ 对称且三条腿的约化密度矩阵均为 $I_4/4$，故 $F^\theta(\langle 2,2,2\rangle) \equiv 4$）。这揭示了一个深刻壁垒：仅靠已知的量子泛函无法区分 $\omega = 2$ 与 $\omega > 2$，必须寻找落在 $\Delta(\langle 2,2,2\rangle) \subseteq [4, 2^\omega]$ 右端的新谱点；
   \item \textbf{$W$-张量的严格裂隙}：$\mathrm{R}(W) = 3$ 而 $\underline{\mathrm{R}}(W) = \underset{\sim}{\mathrm{R}}(W) = 2$（因 $W \trianglelefteq \langle 2\rangle$ 且 $\mathrm{R}_i(W) = 2$），同时 $\mathrm{Q}(W) = 1 < \underset{\sim}{\mathrm{Q}}(W) = 2^{h(1/3)} < 2$，说明 $W$ 在谱空间中占据非退化闭区间 $[2^{h(1/3)}, 2]$。
 \end{enumerate}
 \end{example}

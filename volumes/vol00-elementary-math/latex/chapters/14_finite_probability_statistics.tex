@@ -119,7 +119,7 @@
     \Prob(|X - \mu| \ge k\sigma) = \Prob\bigl((X - \mu)^2 \ge k^2\sigma^2\bigr) \le \frac{\E[(X - \mu)^2]}{k^2\sigma^2} = \frac{\sigma^2}{k^2\sigma^2} = \frac{1}{k^2}.
   \]
 
-  \textbf{(3)} 由独立性知 $\E[\bar{X}_n] = \mu$、$\Var(\bar{X}_n) = \frac{1}{n^2}\sum_{i=1}^n \sigma^2 = \frac{\sigma^2}{n}$。对 $\bar{X}_n$ 套用 (2)（取 $k\sigma_{\bar{X}_n} = \varepsilon$；$\sigma = 0$ 时 $\bar{X}_n$ 以概率 $1$ 等于 $\mu$，结论平凡）：
+  \textbf{(3)} 由独立性知 $\E[\bar{X}_n] = \mu$、$\Var(\bar{X}_n) = \frac{1}{n^2}\sum_{i=1}^n \sigma^2 = \frac{\sigma^2}{n}$。$\sigma = 0$ 时 $\bar{X}_n$ 以概率 $1$ 等于 $\mu$，结论显然成立。$\sigma > 0$ 时对 $\bar{X}_n$ 套用 (2) 并取 $k\sigma_{\bar{X}_n} = \varepsilon$，得
   \[
     \Prob(|\bar{X}_n - \mu| \ge \varepsilon) \le \frac{\Var(\bar{X}_n)}{\varepsilon^2} = \frac{\sigma^2}{n\varepsilon^2} \xrightarrow{n\to\infty} 0. \qedhere
   \]

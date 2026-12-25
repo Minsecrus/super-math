@@ -38,7 +38,7 @@
 - **Cauchy–Crofton formula and Buffon's needle** — Cauchy–Crofton 公式与 Buffon 投针
 - **central limit theorem (CLT)** — 中心极限定理
 - **characteristic function** — 特征函数
-- **Chinese restaurant process (CRP), P\'olya urn, and Pitman–Yor** — 中国餐馆过程、P\'olya 坛与 Pitman–Yor 推广
+- **Chinese restaurant process (CRP), Pólya urn, and Pitman–Yor** — 中国餐馆过程、Pólya 坛与 Pitman–Yor 推广
 - **Christoffel–Darboux kernel (Gaudin–Mehta)** — Gaudin–Mehta 行列式结构与 Christoffel–Darboux 核
 - **Circle average process (GFF)** — 高斯自由场圆平均过程
 - **Classification error rate** — 识别错误率
@@ -138,8 +138,8 @@
 - **Imaginary geometry and Schramm–Sheffield level lines** — 虚几何流线与 Schramm–Sheffield 等高线耦合
 - **Infinitely divisible distribution and Lévy triplet** — 无限可分分布与 Lévy 特征三元组
 - **Invariant causal prediction (ICP)** — 不变因果预测（ICP）
-- **It\^o's formula** — It\^o 公式
-- **It\^o stochastic integral / isometry** — It\^o 随机积分与 It\^o 等距
+- **Itô's formula** — Itô 公式
+- **Itô stochastic integral / isometry** — Itô 随机积分与 Itô 等距
 
 ## J
 
@@ -170,7 +170,7 @@
 - **Lasso error bound** — Lasso 误差界
 - **Le Cam two-point method** — Le Cam 两点法
 - **Lévy continuity theorem** — Lévy 连续性定理
-- **Lévy–It\^o path decomposition** — Lévy–It\^o 路径分解定理
+- **Lévy–Itô path decomposition** — Lévy–Itô 路径分解定理
 - **Lévy–Khintchine formula** — Lévy–Khintchine 表示公式
 - **Lévy martingale characterization** — Lévy 鞅特征定理
 - **Likelihood ratio** — 似然比
@@ -195,7 +195,7 @@
 - **Markov chain recurrence & stationary dist.** — Markov 链常返性与平稳遍历收敛
 - **martingale / sub- / supermartingale** — 鞅、下鞅与上鞅
 - **martingale convergence theorem (Doob)** — Doob 鞅收敛定理
-- **martingale representation theorem (It\^o)** — It\^o 鞅表示定理
+- **martingale representation theorem (Itô)** — Itô 鞅表示定理
 - **martingale transform** — 鞅变换（离散随机积分）
 - **Mating of trees and Brownian map** — 配对树定理与布朗地图
 - **Matrix Bernstein inequality** — 矩阵 Bernstein 不等式
@@ -294,7 +294,7 @@
 - **Sufficient statistic** — 充分统计量
 - **Survival analysis (Kaplan–Meier and Cox)** — 生存分析（Kaplan–Meier 与 Cox 模型）
 - **SUTVA, conditional ignorability, and overlap** — SUTVA、条件可忽略性与重叠性
-- **Szeg\H{o}–Kolmogorov prediction error formula** — Szeg\H{o}–Kolmogorov 一步预测误差公式
+- **Szegő–Kolmogorov prediction error formula** — Szegő–Kolmogorov 一步预测误差公式
 
 ## T
 

@@ -277,11 +277,13 @@ $$
 > \widehat{f}_h(x) \coloneqq \frac{1}{n h^d}\sum_{i=1}^n K\!\left(\frac{x - X_i}{h}\right).
 > $$
 >
->   对偏差作 $\beta$ 阶 Taylor 展开得 $\bigl|\mathbb{E}[\widehat{f}_h(x)] - f(x)\bigr| = O(L h^\beta)$，独立同分布方差满足 $\operatorname{Var}(\widehat{f}_h(x)) = O\bigl((n h^d)^{-1}\bigr)$。平衡平方偏差与方差 $h^{2\beta} \asymp (n h^d)^{-1}$ 得最优带宽 $h^* \asymp n^{-1/(2\beta+d)}$，从而积分均方误差达到
+>   对偏差作 $\beta$ 阶 Taylor 展开得 $\bigl|\mathbb{E}[\widehat{f}_h(x)] - f(x)\bigr| = O(L h^\beta)$，独立同分布方差满足 $\operatorname{Var}(\widehat{f}_h(x)) = O\bigl((n h^d)^{-1}\bigr)$。平衡平方偏差与方差 $h^{2\beta} \asymp (n h^d)^{-1}$ 得最优带宽 $h^* \asymp n^{-1/(2\beta+d)}$，从而逐点均方误差达到
 >
 > $$
-> \mathbb{E}\bigl[\|\widehat{f}_{h^*} - f\|_{L^2}^2\bigr] = O\!\left(n^{-\frac{2\beta}{2\beta + d}}\right).
+> \mathbb{E}\bigl[(\widehat{f}_{h^*}(x) - f(x))^2\bigr] = O\!\left(n^{-\frac{2\beta}{2\beta + d}}\right)
 > $$
+>
+>   （若 $f$ 与 $K$ 均具紧支集，积分均方误差 $\mathbb{E}\bigl[\|\widehat{f}_{h^*} - f\|_{L^2}^2\bigr]$ 亦达同阶速率）。
 > 2. **局部多项式回归**（Local Polynomial Regression）：设 $[0,1]^d$ 上的独立同分布回归观测 $(X_i, Y_i)_{i=1}^n$ 满足 $Y_i = f(X_i) + \varepsilon_i$，其中 $f\in\Sigma(\beta,L)$，噪声满足 $\mathbb{E}[\varepsilon_i\mid X_i]=0$ 与 $\operatorname{Var}(\varepsilon_i\mid X_i)\le\sigma^2$，且设计点 $X_i$ 的边缘密度 $p_X$ 在 $[0,1]^d$ 上满足一致双边正界 $0 < p_{\min} \le p_X(x) \le p_{\max} < \infty$。选取紧支有界且在原点某球邻域内一致为正的非负核函数 $K$，如箱核或 Epanechnikov 核，在每个查询点 $x\in[0,1]^d$ 处用核权重 $K_h(X_i - x) \coloneqq h^{-d} K\bigl(\frac{X_i - x}{h}\bigr)$ 拟合 $s$ 阶局部加权多项式：
 >
 > $$
@@ -459,7 +461,7 @@ $$
 > \Pi_{\mathcal{H}}(m) \le \sum_{i=0}^{V} \binom{m}{i}, \tag{6.15}
 > $$
 >
-> 且当 $m\ge V\ge 1$ 时有 $\sum_{i=0}^V\binom{m}{i}\le \bigl(\frac{em}{V}\bigr)^V$。结合 Massart 有限类引理，立得经验 Rademacher 复杂度上界 $\widehat{\mathfrak{R}}_n(\mathcal{H}; S) \le \sqrt{\frac{2 V\log(en/V)}{n}}$（$n\ge V$）。
+> 且当 $m\ge V\ge 1$ 时有 $\sum_{i=0}^V\binom{m}{i}\le \bigl(\frac{em}{V}\bigr)^V$。结合 Massart 有限类引理，立得经验 Rademacher 复杂度上界 $\widehat{\mathfrak{R}}_n(\mathcal{H}; S) \le \sqrt{\frac{2 V\log(en/V)}{n}}$（$n\ge V\ge 1$）。
 
 **证明.** 我们用对点数 $m$ 的数学归纳法证明更强的组合命题（Pajor 引理）：对任意有限集 $C=\{x_1,\dots,x_m\}$ 与任意假设类 $\mathcal{H}$，总有
 
@@ -493,7 +495,7 @@ $$
   \le \bigl|\{B\subseteq C : x_1\in B,\ \mathcal{H}\text{ 打散 }B\}\bigr|.
 $$
 
-将两不等式相加即得 $|\mathcal{H}_C| = |Y_0| + |Y_1| \le |\{B\subseteq C : \mathcal{H}\text{ 打散 }B\}|$，归纳完毕。既然 $\operatorname{VC}(\mathcal{H})\le V$，任何被 $\mathcal{H}$ 打散的 $B\subseteq C$ 必满足 $|B|\le V$，故此类子集总数至多为 $\sum_{i=0}^V\binom{m}{i}$，证得 (6.15)。对 $m\ge V$，因 $(\frac{V}{m})^V\sum_{i=0}^V\binom{m}{i} \le \sum_{i=0}^m\binom{m}{i}(\frac{V}{m})^i = (1+\frac{V}{m})^m \le e^V$，即得 $(\frac{em}{V})^V$。最后由引理 6.15，有限集 $A=\mathcal{H}_S\subseteq [0,1]^n$ 满足 $R\le\sqrt{n}$ 与 $|A|\le (\frac{en}{V})^V$，故 $\widehat{\mathfrak{R}}_n(\mathcal{H};S)\le \frac{\sqrt{n}}{n}\sqrt{2 V\log(en/V)} = \sqrt{\frac{2 V\log(en/V)}{n}}$。 $\blacksquare$
+将两不等式相加即得 $|\mathcal{H}_C| = |Y_0| + |Y_1| \le |\{B\subseteq C : \mathcal{H}\text{ 打散 }B\}|$，归纳完毕。既然 $\operatorname{VC}(\mathcal{H})\le V$，任何被 $\mathcal{H}$ 打散的 $B\subseteq C$ 必满足 $|B|\le V$，故此类子集总数至多为 $\sum_{i=0}^V\binom{m}{i}$，证得 (6.15)。对 $m\ge V\ge 1$，因 $(\frac{V}{m})^V\sum_{i=0}^V\binom{m}{i} \le \sum_{i=0}^m\binom{m}{i}(\frac{V}{m})^i = (1+\frac{V}{m})^m \le e^V$，即得 $(\frac{em}{V})^V$。最后由引理 6.15，有限集 $A=\mathcal{H}_S\subseteq [0,1]^n$ 满足 $R\le\sqrt{n}$ 与 $|A|\le (\frac{en}{V})^V$，故 $\widehat{\mathfrak{R}}_n(\mathcal{H};S)\le \frac{\sqrt{n}}{n}\sqrt{2 V\log(en/V)} = \sqrt{\frac{2 V\log(en/V)}{n}}$。 $\blacksquare$
 
 #### 例 6.17（大间隔线性分类器的维数无关泛化界）
 
@@ -564,7 +566,7 @@ Dudley 熵积分立即带来两项推论：(1) 结合 Haussler 覆盖数界 $\lo
 另一方面，全局 Rademacher 泛化界 (6.14) 只能给出 $O(n^{-1/2})$ 慢速率；当损失函数满足方差受期望控制的几何曲率时，只需在最优假设附近的小邻域内评估复杂度，即可获得 $O(1/n)$ 或至多相差对数因子的快收敛率。
 
 > [!IMPORTANT] 命题 6.20（局部 Rademacher 复杂度与快收敛率）
-> 设损失函数类 $\mathcal{L} \subseteq [0,1]^{\mathcal{Z}}$ 具有最优解 $f^*\in\operatorname*{arg\,min}_{f\in\mathcal{L}} Pf$，记超额损失类 $\mathcal{G} \coloneqq \{g_f = f - f^* : f\in\mathcal{L}\}$。假设满足 **Bernstein 方差–期望条件**：存在常数 $B > 0$ 使对一切 $f\in\mathcal{L}$ 均有 $P(f - f^*)^2 \le B\, P(f - f^*)$（例如有界凸类上的平方损失、强凸损失或满足 Tsybakov 间隔条件的分类问题）。定义方差截断局部类 $\mathcal{G}_r \coloneqq \{g\in\mathcal{G} : P g^2 \le r\}$，设非负次根（sub-root）函数 $\psi(r)$（满足 $\psi(r)/\sqrt{r}$ 单调非增）控制局部复杂度：$\psi(r) \ge B\,\mathfrak{R}_n(\mathcal{G}_r)$，记其唯一正不动点为 $r^*$（$\psi(r^*) = r^*$）。则以至少 $1-\delta$ 的概率，经验风险极小化器 $\widehat{f}_n$ 满足快收敛超额风险界：
+> 设损失函数类 $\mathcal{L} \subseteq [0,1]^{\mathcal{Z}}$ 具有最优解 $f^*\in\operatorname*{arg\,min}_{f\in\mathcal{L}} Pf$，记超额损失类 $\mathcal{G} \coloneqq \{g_f = f - f^* : f\in\mathcal{L}\}$。假设满足 **Bernstein 方差–期望条件**：存在常数 $B > 0$ 使对一切 $f\in\mathcal{L}$ 均有 $P(f - f^*)^2 \le B\, P(f - f^*)$（例如有界凸类上的平方损失、强凸损失或满足 Massart 间隔条件的分类问题）。定义方差截断局部类 $\mathcal{G}_r \coloneqq \{g\in\mathcal{G} : P g^2 \le r\}$，设非恒为零的非负次根（sub-root）函数 $\psi(r)$（单调非减且 $\psi(r)/\sqrt{r}$ 单调非增）控制局部复杂度：$\psi(r) \ge B\,\mathfrak{R}_n(\mathcal{G}_r)$，记其唯一正不动点为 $r^*$（$\psi(r^*) = r^*$）。则以至少 $1-\delta$ 的概率，经验风险极小化器 $\widehat{f}_n$ 满足快收敛超额风险界：
 >
 > $$
 > P(\widehat{f}_n - f^*) \le C_1\, r^* + C_2\,\frac{\log(1/\delta)}{n}, \tag{6.18}
@@ -624,7 +626,7 @@ $$
 除 PAC–Bayes 之外，另一条绕开函数族一致收敛、直接刻画具体优化算法泛化能力的基石理论是 **Bousquet–Elisseeff 算法稳定性**：只要替换训练集中单个样本对算法输出预测损失的影响足够小，算法便自动具有良好的泛化能力。
 
 > [!IMPORTANT] 定理 6.22（Bousquet–Elisseeff 一致稳定性与泛化界）
-> 设随机或确定性学习算法 $\mathcal{A}$ 将 $n$ 样本训练集 $S=(Z_1,\dots,Z_n)\sim P^{\otimes n}$ 映为假设 $\mathcal{A}(S)\in\mathcal{H}$，损失函数 $\ell(h,z)\in[0,M]$。记 $S^{(i)}$ 为将 $S$ 中第 $i$ 个样本 $Z_i$ 替换为独立同分布新样本 $Z'_i$ 后所得的相邻数据集。称算法 $\mathcal{A}$ 具有**$\beta$-一致稳定性**（$\beta$-uniform stability），若对一切相邻数据集 $(S, S^{(i)})$ 与一切测试点 $z\in\mathcal{Z}$ 均满足
+> 设确定性学习算法 $\mathcal{A}$ 将 $n$ 样本训练集 $S=(Z_1,\dots,Z_n)\sim P^{\otimes n}$ 映为假设 $\mathcal{A}(S)\in\mathcal{H}$，损失函数 $\ell(h,z)\in[0,M]$。记 $S^{(i)}$ 为将 $S$ 中第 $i$ 个样本 $Z_i$ 替换为独立同分布新样本 $Z'_i$ 后所得的相邻数据集。称算法 $\mathcal{A}$ 具有**$\beta$-一致稳定性**（$\beta$-uniform stability），若对一切相邻数据集 $(S, S^{(i)})$ 与一切测试点 $z\in\mathcal{Z}$ 均满足
 >
 > $$
 > \bigl|\ell(\mathcal{A}(S), z) - \ell(\mathcal{A}(S^{(i)}), z)\bigr| \le \beta. \tag{6.21}
@@ -640,6 +642,8 @@ $$
 >     \le \widehat{L}_n(\mathcal{A}(S)) + \beta
 >         + (2 n\beta + M)\sqrt{\frac{\log(1/\delta)}{2 n}}. \tag{6.22}
 > $$
+>
+>   （若 $\mathcal{A}$ 为随机算法且对内部随机性取期望后满足期望一致稳定性 $|\mathbb{E}_{\mathcal{A}}[\ell(\mathcal{A}(S), z)] - \mathbb{E}_{\mathcal{A}}[\ell(\mathcal{A}(S^{(i)}), z)]| \le \beta$，则上述两界对 $\mathbb{E}_{\mathcal{A}}[L(\mathcal{A}(S))]$ 与 $\mathbb{E}_{\mathcal{A}}[\widehat{L}_n(\mathcal{A}(S))]$ 原样成立。）
 
 **证明.** (1) 引入独立同分布鬼样本 $S'=(Z'_1,\dots,Z'_n)\sim P^{\otimes n}$。由样本同分布对称性，对每个 $i=1,\dots,n$，$(S, Z'_i)$ 与 $(S^{(i)}, Z_i)$ 具有完全相同的联合分布，故 $\mathbb{E}_{S,S'}[\ell(\mathcal{A}(S), Z'_i)] = \mathbb{E}_{S,S'}[\ell(\mathcal{A}(S^{(i)}), Z_i)]$。于是
 
@@ -666,7 +670,7 @@ $$
 因此 $\Phi(S)$ 的单坐标有界差分常数至多为 $c_i \coloneqq 2\beta + \frac{M}{n}$。直接应用第 4 章 McDiarmid 不等式（命题 4.3）得 ${\mathbb{P}}\bigl(\Phi(S) - \mathbb{E}[\Phi(S)] \ge t\bigr) \le \exp\bigl(-\frac{2 t^2}{n(2\beta + M/n)^2}\bigr)$。令右端等于 $\delta$ 解出 $t = (2n\beta + M)\sqrt{\frac{\log(1/\delta)}{2n}}$，并结合 (1) 的 $\mathbb{E}[\Phi(S)]\le\beta$ 即证 (6.22)。 $\blacksquare$
 
 > **注 6.23（算法稳定性的三大现代接口：强凸正则、随机梯度下降与差分隐私）**：
-定理 6.22 表明只要稳定性满足 $\beta = O(1/n)$，无需任何假设空间维数或 Rademacher 复杂度限制即可获得 $O(n^{-1/2})$ 泛化保证：(1) 对 $G$-Lipschitz 凸损失施加 $\frac{\lambda}{2}\|w\|_2^2$ Tikhonov 正则化的经验风险极小化，其一致稳定性精确满足 $\beta \le \frac{2 G^2}{\lambda n}$；(2) 对 $G$-Lipschitz、$L$-光滑凸损失运行步长 $\eta_t \le 2/L$ 的 $T$ 步随机梯度下降（SGD），由于每步梯度更新非扩张，单样本扰动仅在抽中该样本的步中累积，导出稳定性界 $\beta \le \frac{2 G^2}{n}\sum_{t=1}^T \eta_t$，从理论上证明了**早停（early stopping）本身即隐式正则化**；(3) 若随机算法满足 **$\varepsilon$-差分隐私**（differential privacy，即对任意相邻数据集 $S,S^{(i)}$ 与可测输出集 $E$ 满足 ${\mathbb{P}}(\mathcal{A}(S)\in E) \le e^\varepsilon {\mathbb{P}}(\mathcal{A}(S^{(i)})\in E)$），则算法天然具备期望稳定性 $\beta \le (e^\varepsilon - 1) M$，从而防止自适应数据分析中的重复查询过拟合。
+定理 6.22 表明只要稳定性满足 $\beta = O(1/n)$，无需任何假设空间维数或 Rademacher 复杂度限制即可获得 $O(n^{-1/2})$ 泛化保证：(1) 对 $G$-Lipschitz 凸损失施加 $\frac{\lambda}{2}\|w\|_2^2$ Tikhonov 正则化的经验风险极小化，其一致稳定性精确满足 $\beta \le \frac{2 G^2}{\lambda n}$；(2) 对 $G$-Lipschitz、$L$-光滑凸损失运行步长 $\eta_t \le 2/L$ 的 $T$ 步随机梯度下降（SGD），由于每步梯度更新非扩张，单样本扰动仅在抽中该样本的步中累积，导出期望稳定性界 $\beta \le \frac{2 G^2}{n}\sum_{t=1}^T \eta_t$，从理论上证明了**早停（early stopping）本身即隐式正则化**；(3) 若随机算法满足 **$\varepsilon$-差分隐私**（differential privacy，即对任意相邻数据集 $S,S^{(i)}$ 与可测输出集 $E$ 满足 ${\mathbb{P}}(\mathcal{A}(S)\in E) \le e^\varepsilon {\mathbb{P}}(\mathcal{A}(S^{(i)})\in E)$），则算法天然具备期望稳定性 $\beta \le (e^\varepsilon - 1) M$，从而防止自适应数据分析中的重复查询过拟合。
 
 > [!WARNING] 反例：一致收敛无法解释过参数化模型的良性过拟合
 > 经典 VC 维与 Rademacher 泛化界 (6.14) 依赖**算法无关的一致收敛**（即要求整个假设族上 $\sup_{f\in\mathcal{F}}|Pf - P_n f|\to 0$），但在现代过参数化机器学习中这一前提不再成立。考察带 $15\%$ 标签翻转噪声的二分类问题：假设高维过参数化分类器族 $\mathcal{H}\subseteq\{\pm 1\}^{\mathcal{X}}$ 足够丰富，能够以*零训练误差*精确插值任意随机标记（正如深层神经网络或高维核插值器在随机标签实验中所表现的那样）。一方面，经验风险 $\widehat{L}_n(\widehat{h})=0$ 而任意模型的贝叶斯最优总体风险至少为 $0.15$，甚至插值函数在噪声之外仍可取得接近 $0.15$ 的良好泛化（良性过拟合）；另一方面，既然 $\mathcal{H}$ 能插值任意 Rademacher 符号 $\sigma\in\{\pm 1\}^n$，其复杂度达 $\widehat{\mathfrak{R}}_n(\mathcal{H};S)=\mathbb{E}_\sigma[\sup_{h\in\mathcal{H}}\frac{1}{n}\sum_i\sigma_i h(x_i)]=1$，从而诱导的 $0\text{--}1$ 损失类 $\mathcal{F}\coloneqq\{(x,y)\mapsto\frac{1-yh(x)}{2}:h\in\mathcal{H}\}\subseteq\{0,1\}^{\mathcal{Z}}$ 复杂度退化至平凡最大值 $\widehat{\mathfrak{R}}_n(\mathcal{F};S)=\frac{1}{2}$，使 (6.14) 给出平凡的 $>1$ 泛化上界。这一反例说明仅靠一致收敛框架不足以刻画过参数化学习，需要转向依赖优化轨迹与数据分布的 PAC–Bayes 界及卷十第 17 章的隐式偏置与良性过拟合理论。

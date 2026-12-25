@@ -31,7 +31,7 @@
 | 第 4 章 模型论与量词消去 | OLP Full | Python：Fourier–Motzkin QE 与 EF 阈值 | 承卷四第 7–8 章 $\mathrm{ACF}/\mathrm{RCF}$；启第 5 章 |
 | 第 5 章 稳定性、分叉与 Morley | Pillay MTG | Python：${\mathbb{F}}_2$ `acl` 交换律与 Paley 图 | 承卷四第 7 章代数闭包；启第 6 章 |
 | 第 6 章 o-极小性、NIP 与模型论群 | Pillay MTG | Python：CAD 欧拉特征、VC 维与 Pila–Wilkie | 承卷四第 17 章 CAD；卷七第 6 章学习理论 |
-| 第 7 章 超积、Ł{}o\'s 与非标准分析 | OLP Full | NumPy：随机游走极大值反射原理检验 | 承卷三第 4 章测度；卷六第 1 章；卷七第 3 章 |
+| 第 7 章 超积、Ł{}oś 与非标准分析 | OLP Full | NumPy：随机游走极大值反射原理检验 | 承卷三第 4 章测度；卷六第 1 章；卷七第 3 章 |
 | 第 8 章 ZFC 与可构造宇宙 $L$ | OLP ST | Python：CNF 算术、Ackermann 与 Mostowski 坍缩 | 承卷三第 1 章；启第 9–10 章 |
 
 

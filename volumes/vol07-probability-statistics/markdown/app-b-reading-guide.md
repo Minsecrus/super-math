@@ -9,19 +9,19 @@
 1. **[Rassoul-Agha–Seppäläinen]** Firas Rassoul-Agha & Timo Seppäläinen，*Process-Level Quenched Large Deviations*（`arXiv:0909.0973`）——第 7 章相对熵、Sanov 与过程级大偏差框架。
 2. **[Duminil-Copin 60Y]** Hugo Duminil-Copin，*Sixty Years of Percolation*（`arXiv:1712.04651`）——第 12 章渗流锋利相变、RSW、临界指数与高维行为综述。
 3. **[Duminil-Copin Notes]** Hugo Duminil-Copin，*Introduction to Bernoulli Percolation*（IHES 作者主页 OA）——第 12 章 FKG/BK/Margulis–Russo、OSSS 锋利相变、Kesten 定理与 FK 随机簇耦合。
-4. **[Berestycki RS]** Nathana\"el Berestycki，*The Rohde–Schramm Theorem, via the Gaussian Free Field*（`arXiv:1703.00682`）——第 13 章经由二维 GFF 与虚几何耦合证明 $\mathrm{SLE}_\kappa$ 轨迹存在性。
-5. **[Berestycki–Powell]** Nathana\"el Berestycki & Ellen Powell，*Gaussian Free Field and Liouville Quantum Gravity*（`arXiv:2404.16642`）——第 13 章二维 GFF 圆平均、GMC 存在与相变、LQG 共形协变、KPZ 关系与配对树。
+4. **[Berestycki RS]** Nathanaël Berestycki & Henry Jackson，*The Rohde–Schramm Theorem, via the Gaussian Free Field*（`arXiv:1703.00682`）——第 13 章经由二维 GFF 与虚几何耦合证明 $\mathrm{SLE}_\kappa$ 轨迹存在性。
+5. **[Berestycki–Powell]** Nathanaël Berestycki & Ellen Powell，*Gaussian Free Field and Liouville Quantum Gravity*（`arXiv:2404.16642`）——第 13 章二维 GFF 圆平均、GMC 存在与相变、LQG 共形协变、KPZ 关系与配对树。
 6. **[Corwin–Hammond]** Ivan Corwin & Alan Hammond，*KPZ Line Ensemble*（`arXiv:1312.2600`）——第 14 章线系综、$H$-布朗 Gibbs 重采样性质与 Airy/KPZ 线系综。
 7. **[CQR KPZ]** Ivan Corwin, Jeremy Quastel & Daniel Remenik，*Renormalization Fixed Point of the KPZ Universality Class*（`arXiv:1103.3422`）——第 14 章 KPZ 普适类标度与 KPZ 固定点重正化结构。
 8. **[Panchenko]** Dmitry Panchenko，*Spin Glass Models from the Point of View of Spin Distributions*（`arXiv:1005.2720`）——第 14 章 SK 模型、Guerra 插值、Ruelle 概率级联、Ghirlanda–Guerra 恒等式与超度量性。
-9. **[Hern\'an–Robins]** Miguel A. Hern\'an & James M. Robins，*Causal Inference: What If*（2026 ed.，`miguelhernan.org` OA）——第 15–16、18 章潜在结果、倾向得分、IPW/AIPW、DAG 碰撞与删失因果识别。
+9. **[Hernán–Robins]** Miguel A. Hernán & James M. Robins，*Causal Inference: What If*（2026 ed.，`miguelhernan.org` OA）——第 15–16、18 章潜在结果、倾向得分、IPW/AIPW、DAG 碰撞与删失因果识别。
 10. **[Peters ICP]** Jonas Peters, Peter Bühlmann & Nicolai Meinshausen，*Causal Inference Using Invariant Prediction*（`arXiv:1501.01332`）——第 15 章多环境不变因果预测（ICP）与因果父节点置信识别。
 11. **[Drton–Sullivant]** Mathias Drton & Seth Sullivant，*Algebraic Statistical Models*（`arXiv:math/0703609`）——第 19 章环面统计模型、Birch 定理、Markov 基、图模型条件独立理想与潜变量可识别性。
 
 ### 二、复用第三卷与第十卷开放获取原典
 
 1. **[Durrett PTE]** Rick Durrett，*Probability: Theory and Examples*（5th ed.，Duke OA，复用卷三）——第 1–3、7–9 章测度概率、极限定理、遍历论、鞅论、布朗运动与大偏差基础。
-2. **[van Handel]** Ramon van Handel，*Stochastic Calculus, Filtering, and Stochastic Control*（Princeton OA，复用卷三）——第 2–3、17 章 It\^o 积分、SDE、Girsanov、Kallianpur–Striebel/Kalman–Bucy 滤波与 HJB 控制。
+2. **[van Handel]** Ramon van Handel，*Stochastic Calculus, Filtering, and Stochastic Control*（Princeton OA，复用卷三）——第 2–3、17 章 Itô 积分、SDE、Girsanov、Kallianpur–Striebel/Kalman–Bucy 滤波与 HJB 控制。
 3. **[Chevyrev–Kormilitzin]** Ilya Chevyrev & Andrey Kormilitzin，*A Primer on the Signature Method in Machine Learning*（`arXiv:1603.03788`，复用卷三）——第 3 章粗糙路径、Chen 恒等式、路径 Signature 与洗牌积。
 4. **[Hairer RegStruct]** Martin Hairer，*Introduction to Regularity Structures*（`arXiv:1401.3014`，复用卷三）——第 3、9 章奇异 SPDE、Wick 重正化、正则性结构与重构定理。
 5. **[Speicher]** Roland Speicher，*Lecture Notes on Free Probability Theory*（`arXiv:1908.08125`，复用卷三）——第 4、11 章非交换概率、自由累积量、$R$-变换与 $S$-变换。
@@ -46,7 +46,7 @@
 | --- | --- | --- | --- |
 | 第 1 章 现代概率极限定理、遍历论与 Markov/Lévy 过程 | Durrett PTE Ch. 1–3, 6–7；Levin–Peres Ch. 1–4 | Python：Cramér 倾移抽样、无理旋转遍历收敛与重尾 Lévy 跳跃；重尾破坏大偏差 | 调用卷三第 4–7、9、12、14、16、18 章与卷九第 17 章；输出至本卷第 2–3、7–9 章与卷十第 15 章 |
 | 第 2 章 条件期望与鞅论 | Durrett PTE Ch. 4；van Handel Ch. 2–3 | Python：双边界赌徒破产停时核验与非 UI 乘性鞅质量逃逸；无界停时倍投陷阱 | 调用卷三第 4–7、10、12、17 章；输出至本卷第 3–4、8、16、18 章 |
-| 第 3 章 布朗运动、It\^o 随机分析、随机控制/滤波与粗糙路径 | Durrett PTE Ch. 7；van Handel Ch. 4–7；Chevyrev–Kormilitzin；Hairer RegStruct | Python：布朗二次变差、It\^o vs Stratonovich 积分、Girsanov 漂移消除与 Kalman–Bucy 滤波 | 调用卷三第 2–5、12–13、15–18 章；对接本卷第 7、9、13–14、17 章与卷十第 14 章 |
+| 第 3 章 布朗运动、Itô 随机分析、随机控制/滤波与粗糙路径 | Durrett PTE Ch. 7；van Handel Ch. 4–7；Chevyrev–Kormilitzin；Hairer RegStruct | Python：布朗二次变差、Itô vs Stratonovich 积分、Girsanov 漂移消除与 Kalman–Bucy 滤波 | 调用卷三第 2–5、12–13、15–18 章；对接本卷第 7、9、13–14、17 章与卷十第 14 章 |
 | 第 4 章 集中不等式、高维几何与随机矩阵 | Vershynin HDP Ch. 2–5；Tropp Matrix Ch. 1, 3, 6；Tao RMT Ch. 2；Speicher | Python：Wigner/MP 谱拟合、JL 保距与矩阵 Bernstein 尾界；弱收敛直方图屏蔽尖峰离群值 | 调用卷九第 1 章与本卷第 2 章；输出至本卷第 5–6、11 章与卷十第 4、15–17 章 |
 | 第 5 章 现代数理统计推断、高维估计与信息几何 | Duchi InfoStat Ch. 3, 5；Bach LTFP Ch. 8；Vershynin HDP Ch. 10 | Python：高斯自然梯度加速、高维 Lasso $\sqrt{s\log d/n}$ 标度与 James–Stein 占优；奇异模型 Fisher 退化 | 调用卷五第 4 章与卷十第 10–12、15 章；衔接本卷第 6、15–19 章 |
 | 第 6 章 信息论极小极大下界与统计学习理论 | Duchi InfoStat Ch. 2, 4, 9；SSBD UML Ch. 6, 26；Bach LTFP Ch. 4, 15 | Python：高维均值极小极大斜率、Rademacher 与 PAC–Bayes 界对比；良性过拟合打破一致收敛界 | 调用卷三第 15 章、卷九第 17 章与本卷第 2 章；对接卷十第 9、17 章与本卷第 18–19 章 |
@@ -76,8 +76,8 @@
 
 | 本卷章节 | 主要数学原著定位 | 数值实验与反例要点 | 跨卷接口（向上调用 / 向下输出） |
 | --- | --- | --- | --- |
-| 第 15 章 因果推断：潜在结果、结构因果图与不变预测 | Hern\'an–Robins What If；Peters ICP；Pearl SCM 与 DML 文献 | Python：AIPW/DML 双重稳健对照、$d$-分离后门枚举、ICP 父节点识别与 Berkson 碰撞陷阱 | 调用本卷第 5–6 章与卷十第 15、17 章；支撑第 16、18–19 章 |
-| 第 16 章 实验设计、自适应推断与多重假设检验（FDR） | Duchi InfoStat；Hern\'an–Robins；BH/Knockoff/e-过程/保形文献 | Python：可选窥探 e-过程、相关特征 Knockoff+、异方差局部保形预测与 Kiefer–Wolfowitz D/G-最优验证 | 调用本卷第 2、5–6 章与卷十第 11、14 章；衔接第 15、18 章临床试验 |
+| 第 15 章 因果推断：潜在结果、结构因果图与不变预测 | Hernán–Robins What If；Peters ICP；Pearl SCM 与 DML 文献 | Python：AIPW/DML 双重稳健对照、$d$-分离后门枚举、ICP 父节点识别与 Berkson 碰撞陷阱 | 调用本卷第 5–6 章与卷十第 15、17 章；支撑第 16、18–19 章 |
+| 第 16 章 实验设计、自适应推断与多重假设检验（FDR） | Duchi InfoStat；Hernán–Robins；BH/Knockoff/e-过程/保形文献 | Python：可选窥探 e-过程、相关特征 Knockoff+、异方差局部保形预测与 Kiefer–Wolfowitz D/G-最优验证 | 调用本卷第 2、5–6 章与卷十第 11、14 章；衔接第 15、18 章临床试验 |
 | 第 17 章 时间序列分析：ARMA/GARCH、谱密度与状态空间滤波 | Särkkä–Svensson；van Handel 滤波；经典谱分析与协整文献 | Python：AR(2) Bartlett/Welch 一致谱估计、Kalman–RTS 缺测平滑、GARCH(1,1) 与虚假回归检验 | 调用卷三第 5、7、9、12 章与卷十第 2、10、14–15 章；承接本卷第 3 章 |
-| 第 18 章 生存分析、鞅残差估计与非参数贝叶斯（DP） | Hern\'an–Robins；Blei VI；计数过程鞅与 Ghosal–van der Vaart 框架 | Python：右删失 KM/Greenwood/Log-rank/Cox 求解器、交叉风险失效对照与 DPMM 塌缩 Gibbs 采样 | 调用本卷第 2、5–6 章与卷十第 6、15 章；对接第 19 章贝叶斯自由能 |
+| 第 18 章 生存分析、鞅残差估计与非参数贝叶斯（DP） | Hernán–Robins；Blei VI；计数过程鞅与 Ghosal–van der Vaart 框架 | Python：右删失 KM/Greenwood/Log-rank/Cox 求解器、交叉风险失效对照与 DPMM 塌缩 Gibbs 采样 | 调用本卷第 2、5–6 章与卷十第 6、15 章；对接第 19 章贝叶斯自由能 |
 | 第 19 章 代数统计、图模型 Markov 性质与奇异学习理论 | Drton–Sullivant；Watanabe 奇异学习理论框架 | Python：环面理想 Gröbner 基与纤维连通性、尖点/低秩 RLCT 估算与 1 隐层网络 WBIC 实测 | 调用卷四第 9、17 章与卷十第 4、11、15、17 章；收束全卷现代统计扩展 |

@@ -189,7 +189,7 @@ $$
 
 - 若 $R$ 是单前提规则且不以 $A$ 为主公式（例如 $(\land\mathrm{L}),(\mathrm{WL}),(\mathrm{CR}),(\forall\mathrm{R}^*)$ 等，必要时先将 $(\forall\mathrm{R}^*)$ 特征变元重命名使其不在 $\Pi,\Lambda$ 自由出现），先将左前提的子前提与右前提 $\Pi\Rightarrow\Lambda$ 作 $\mathrm{Mix}(A)$（此时左秩至少减 $1$、右秩不变、度不变），再施以规则 $R$ 并做交换/收缩，即得原结论。
 - 若 $R$ 是双前提规则（如 $(\land\mathrm{R}),(\to\mathrm{L})$），将含 $A$ 于后件的那个或两个子前提分别与右前提作 $\mathrm{Mix}(A)$（秩严格下降），再重施 $R$ 并用收缩合并重复的 $\Pi_A,\Lambda$。
-- 若 $R$ 以 $A$ 为主公式，而 $A$ 在其前提后件中另有副出现，则先如上对含 $A$ 的前提作 $\mathrm{Mix}(A)$ 消去副出现，再施以 $R$ 重新引入单个 $A$；此时左秩为 $1$，与右前提再作一次 $\mathrm{Mix}(A)$ 的总秩 $1+r_R<r$，仍可用归纳假设。（若 $R$ 是作用于 $A$ 的弱化或收缩，对其前提作一次 $\mathrm{Mix}(A)$ 即已得结论。）
+- 若 $R$ 以 $A$ 为主公式，而 $A$ 在其前提后件中另有副出现，则先如上对含 $A$ 的前提作 $\mathrm{Mix}(A)$ 消去副出现，再施以 $R$ 重新引入单个 $A$；此时左秩为 $1$，与右前提再作一次 $\mathrm{Mix}(A)$ 的总秩 $1+r_R<r$，仍可用归纳假设；若 $R$ 是作用于 $A$ 的弱化或收缩，对其前提作一次 $\mathrm{Mix}(A)$ 即得结论。
 
   由于 $\bigl(d(A), r\bigr)$ 所在的 ${\mathbb{N}}\times{\mathbb{N}}$ 按字典序良基，递归必终止，得出无 Mix 推导。 $\blacksquare$
 
@@ -202,7 +202,7 @@ $$
 
 **(3) 证明要点（中矢列定理）.** 对结论仅含前束范式句子的无切 $\mathbf{LK}$ 推导，利用量词规则与命题规则的可交换性将全部量词引入规则统一下移至推导底部，形成一条纯由无量词公式构成的**中矢列**（midsequent）$\Rightarrow \psi(\vec{t}^{(1)}),\dots,\psi(\vec{t}^{(m)})$。中矢列之上完全由命题规则推得，故 $\bigvee_{j=1}^m \psi(\vec{t}^{(j)})$ 必为命题重言式。 $\blacksquare$
 
-虽然切消保持可导定理集合不变，但在证明复杂度上付出极大代价：记 $2_0(n)=n$、$2_{k+1}(n)=2^{2_k(n)}$ 为指数塔函数。Statman 与 Orevkov 构造出一族仅需 $O(n)$ 步带切证明（通过反复复合自应用引理实现压缩）的一阶矢列，其任何无切推导的长度都至少为指数塔 $2_n(c)$ 量级（**非初等膨胀**, nonelementary blow-up；命题片段的膨胀则至多为单指数）。这一现象在日常数学中对应直观事实：复用中间引理能够指数级缩短论证篇幅。
+虽然切消保持可导定理集合不变，但在证明复杂度上付出极大代价：记 $2_0(n)=n$、$2_{k+1}(n)=2^{2_k(n)}$ 为指数塔函数。Statman 与 Orevkov 构造出一族仅需 $O(n)$ 步带切证明（通过反复复合自应用引理实现压缩）的一阶矢列，其任何无切推导的长度都至少为指数塔 $2_n(c)$ 量级，此即**非初等膨胀**（nonelementary blow-up）；命题片段的膨胀至多为单指数。这一现象在日常数学中对应直观事实：复用中间引理能够指数级缩短论证篇幅。
 
 > [!WARNING] 切消、规则错误与 $(\forall\mathrm{R}^*)$ 特征变元陷阱
 > (1) **遗忘特征变元限制导致伪证**：若在 $(\forall\mathrm{R}^*)$ 中允许 $y$ 在左端自由出现，便可从 $A(y)\Rightarrow A(y)$ 错误推出 $A(y)\Rightarrow \forall x\,A(x)$，进而在带切后导出 $A(t)\Rightarrow\forall x\,A(x)$；在切消推越 $(\forall\mathrm{R}^*)$ 时同样必须先对特征变元做 $\alpha$-重命名，避开右前提中所有自由变元。
@@ -312,7 +312,7 @@ print(f"Nested before: size={size(nested)}, height={height(nested)}, has_cut={ha
 print(f"Nested after : size={size(cf_nested)}, height={height(cf_nested)}, has_cut={has_cut(cf_nested)}")
 ```
 
-  **运行结果与观察**：简单 $(\land\mathrm{R})/(\land\mathrm{L}_1)$ 带切推导从 `size=6, height=3` 直接约简为公理 `size=1, height=1`（`has_cut=False`；所得 $A\Rightarrow A$ 比原结论 $A,B\Rightarrow A$ 更强，补一次左弱化即还原）；嵌套的 $(\to\mathrm{R})/(\to\mathrm{L})$ 推导经切降阶与右规则上移，从 `size=13, height=5` 约简为 `size=1, height=1` 且无任何切残留，直观印证了主规则对消如何逐步降低切公式复杂度。
+  **运行结果与观察**：简单 $(\land\mathrm{R})/(\land\mathrm{L}_1)$ 带切推导从 `size=6, height=3` 直接约简为公理 $A\Rightarrow A$（`size=1, height=1`，`has_cut=False`），再作一次左弱化即得原结论 $A,B\Rightarrow A$；嵌套的 $(\to\mathrm{R})/(\to\mathrm{L})$ 推导经切降阶与右规则上移，从 `size=13, height=5` 约简为 `size=1, height=1` 且无任何切残留，直观印证了主规则对消如何逐步降低切公式复杂度。
 
 ### Lean 4：无 `Classical` 公理的构造性命题自然演绎证明
 

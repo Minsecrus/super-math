@@ -43,7 +43,7 @@ $$
 
 ### 14.2.1 归纳类型、W-类型与严格正性
 
-良基归纳数据结构可通过 Martin-Löf 的 **W-类型** $W_{x:A} B(x)$ 统一生成（其中 $a:A$ 为节点标签，$B(a)$ 为分支指标集；引入子 $\mathrm{sup}(a, f)$ 要求 $f:B(a)\to W_{x:A} B(x)$，对应自然数、列表与良基树）。为保证集合语义存在且归约强正规化，任何归纳定义 `T` 的构造子参数必须满足**严格正性条件**（strict positivity）：正在定义的类型 `T` 不得出现在构造子任何参数类型中箭头的左侧（例如构造子不得形如 `(T -> A) -> T`）。一旦允许这种负出现（见习题 14.3），即可不用显式递归写出空类型 $\bot$ 的闭项，完全摧毁逻辑相容性。
+良基归纳数据结构可通过 Martin-Löf 的 **W-类型** $W_{x:A} B(x)$ 统一生成（其中 $a:A$ 为节点标签，$B(a)$ 为分支指标集；引入子 $\mathrm{sup}(a, f)$ 要求 $f:B(a)\to W_{x:A} B(x)$，对应自然数、列表与良基树）。为保证集合语义存在且归约强正规化，任何归纳定义 `T` 的构造子参数必须满足**严格正性条件**（strict positivity）：正在定义的类型 `T` 不得出现在构造子任何参数类型中箭头的左侧，形如 `(T -> A) -> T` 的构造子由此被排除。一旦允许这种负出现，即可不用显式递归写出空类型 $\bot$ 的闭项（见习题 14.3），完全摧毁逻辑相容性。
 
 ### 14.2.2 恒等类型 $\mathrm{Id}_A(a,b)$ 与 $J$-消去子
 
@@ -69,7 +69,7 @@ $$
 依值类型论作为证明系统与编程语言的可靠性依赖两大元理论支柱：
 
 1. **强正规化（Strong Normalization）**：在无递归失控的 CIC / MLTT 中，每个良类型项的一切 $\beta$-归约序列均在有限步内终止。证明沿用第 2 章之外延化的 **Tait/Girard 可归约候选法**（reducibility candidates）：为每个类型关联一组满足封闭性、中性项包含与强正规性的项集，将归纳步推广至依值族 $\Pi,\Sigma$ 与宇宙层次。强正规化保证了闭项逻辑相容性（空类型 $\bot$ 无任何闭项）与判断相等算法的可判定性。
-2. **非直谓 `Prop` 的大消去限制**：在 Lean 4 与 Coq 中，命题宇宙 `Prop` 是**非直谓的**（impredicative：若 $P:A\to\mathrm{Prop}$，即使 $A:\mathrm{Type}_u$，全称量化 $\forall x:A,\,P(x)$ 仍落回 `Prop`）。为避免与排中律或强选择公理合流产生不相容（例如 Berardi 悖论），系统禁止从 `Prop` 析取/存在命题向 `Type` 作**大消去**（large elimination；仅至多一个构造子、且其非参数的自变量或在 `Prop` 中、或已由结论的指标确定的命题，如 `False`, `Eq`, `And`，允许大消去）。
+2. **非直谓 `Prop` 的大消去限制**：在 Lean 4 与 Coq 中，命题宇宙 `Prop` 是**非直谓的**（impredicative）：对 $P:A\to\mathrm{Prop}$，即使 $A:\mathrm{Type}_u$，全称量化 $\forall x:A,\,P(x)$ 仍落回 `Prop`。为避免与排中律或强选择公理合流产生不相容（例如 Berardi 悖论），系统禁止从 `Prop` 析取/存在命题向 `Type` 作**大消去**（large elimination）；允许大消去的是构造子至多一个，且其非参数的自变量或在 `Prop` 中、或已由结论的指标确定的命题，例如 `False`、`Eq` 与 `And`。
 
 在范畴语义侧，Seely 最初试图用**局部笛卡尔闭范畴**（LCCC，回调卷一第 16 章）直接解释依值类型论，但拉回函子 $f^*$ 仅在*同构*意义下满足 $(g\circ f)^*\cong f^*\circ g^*$，破坏了语法替换的严格等式。Dybjer 的**范畴族**（Categories with Families, **CwF**）通过将类型族与项显式抽象为逆变函子 $\mathrm{Ty}:\mathcal{C}^{\mathrm{op}}\to\mathbf{Set}$ 与依赖项族 $\mathrm{Tm}:(\int\mathrm{Ty})^{\mathrm{op}}\to\mathbf{Set}$ 并配上下文扩展对象 $\Gamma.A$，配合 Hofmann 严格化构造，完全解决了替换相干性问题。
 
@@ -77,7 +77,7 @@ $$
 
 ## 14.4 代码：迷你依值类型论 NbE 与双向类型检查器
 
-下面自包含 Python 代码实现了一个支持两个宇宙（`U0`, `U1`）、依值函数 `Pi`、自然数 `Nat`（带原始递归子 `natRec`）与恒等类型 `Id`（带 `refl` 与 `J` 的归约；`J` 的类型检查见习题 14.6）的迷你依值类型论内核，采用 **Normalization-by-Evaluation (NbE)** 计算判断相等，并配合**双向类型检查**（bidirectional type checking）验证项的良类型性（`check` 与 `infer`）。
+下面自包含 Python 代码实现了一个支持两个宇宙（`U0`, `U1`）、依值函数 `Pi`、自然数 `Nat`（带原始递归子 `natRec`）与恒等类型 `Id`（带 `refl` 与 `J` 的归约）的迷你依值类型论内核，采用 **Normalization-by-Evaluation (NbE)** 计算判断相等，并配合**双向类型检查**（bidirectional type checking）验证项的良类型性（`check` 与 `infer`），其中 `J` 的类型检查规则留作习题 14.6。
 
 ```python
 # Mini Dependent Type Theory kernel: NbE + Bidirectional Type Checking

@@ -13,7 +13,7 @@
 - [第 4 章 模型论基础：紧致性、量词消去与范畴性](./04-model-theory-quantifier-elimination.md)
 - [第 5 章 类型空间、Morley 秩与稳定理论导引](./05-stability-forking-morley.md)
 - [第 6 章 o-极小性、NIP 理论与模型论群](./06-ominimality-nip-model-groups.md)
-- [第 7 章 超积、Ł o\'s 定理与非标准分析](./07-nonstandard-analysis-ultraproducts.md)
+- [第 7 章 超积、Ł oś 定理与非标准分析](./07-nonstandard-analysis-ultraproducts.md)
 
 ## 公理集合论、力迫法与描述集合论
 

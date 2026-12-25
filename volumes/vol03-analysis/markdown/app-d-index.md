@@ -29,7 +29,7 @@
 - **Besicovitch covering & differentiation** — Besicovitch 覆盖与微分定理
 - **Besov ($B^s_{p,q}$) & Triebel–Lizorkin ($F^s_{p,q}$)** — Besov 与 Triebel–Lizorkin 空间
 - **Birkhoff pointwise ergodic theorem** — Birkhoff 逐点遍历定理与平均遍历
-- **Birman–Kre\u{\i}n formula** — Birman–Kre\u{\i}n 散射行列式公式
+- **Birman–Kreĭn formula** — Birman–Kreĭn 散射行列式公式
 - **Bochner's theorem (positive-definite)** — Bochner 正定函数表示定理
 - **Boltzmann equation, $H$-theorem & Vlasov** — Boltzmann 方程、$H$-定理与 Vlasov 系统
 - **Bony paraproduct decomposition** — Bony 仿积分解
@@ -41,11 +41,11 @@
 
 - **$C_0$-semigroup (strongly continuous)** — 强连续（$C_0$-）半群
 - **Caffarelli blow-up classification (obstacle)** — Caffarelli 爆破分类与自由边界正则性
-- **Calder\'on inverse problem & Carleman estimate** — Calder\'on 反问题与 Carleman 估计
-- **Calder\'on problem (Sylvester–Uhlmann CGO)** — Sylvester–Uhlmann 唯一性与 CGO 解
-- **Calder\'on–Vaillancourt $L^2$ boundedness** — Calder\'on–Vaillancourt $L^2$ 有界性
-- **Calder\'on–Zygmund cube decomposition** — Calder\'on–Zygmund 立方体分解
-- **Calder\'on–Zygmund singular integral operator** — Calder\'on–Zygmund 奇异积分算子
+- **Calderón inverse problem & Carleman estimate** — Calderón 反问题与 Carleman 估计
+- **Calderón problem (Sylvester–Uhlmann CGO)** — Sylvester–Uhlmann 唯一性与 CGO 解
+- **Calderón–Vaillancourt $L^2$ boundedness** — Calderón–Vaillancourt $L^2$ 有界性
+- **Calderón–Zygmund cube decomposition** — Calderón–Zygmund 立方体分解
+- **Calderón–Zygmund singular integral operator** — Calderón–Zygmund 奇异积分算子
 - **$C^*$-algebra ($C^*$-identity)** — $C^*$-代数（$C^*$-恒等式）
 - **$C^*$-algebra state / positive functional** — 正泛函、态与纯态
 - **Cantor ternary set** — Cantor 三分集
@@ -115,7 +115,7 @@
 
 ## G
 
-- **G\^ateaux directional derivative** — G\^ateaux 方向导数
+- **Gâteaux directional derivative** — Gâteaux 方向导数
 - **Gagliardo–Nirenberg–Sobolev inequality** — Gagliardo–Nirenberg–Sobolev 不等式
 - **Gamma function and reflection formula** — Euler $\Gamma$ 函数与余元公式
 - **Gelfand transform & maximal ideal space** — 极大理想空间与 Gelfand 变换

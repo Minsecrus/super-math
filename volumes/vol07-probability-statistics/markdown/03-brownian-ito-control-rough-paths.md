@@ -1,9 +1,9 @@
-# 第 3 章 布朗运动、It\^o 随机分析、随机控制/滤波与粗糙路径
+# 第 3 章 布朗运动、Itô 随机分析、随机控制/滤波与粗糙路径
 
 > [!TIP] 路径粗糙度与现代随机分析框架
 > 经典牛顿–莱布尼茨微积分建立在光滑曲线之上：一阶增量为 $O(\Delta t)$，二阶增量为 $O(\Delta t^2)$，沿加密分划求和后二阶项趋于零。然而在分子热运动、金融噪声与量子场论的随机模型中，**布朗运动**的典型涨落服从扩散标度 $\Delta B_t \sim \sqrt{\Delta t}$：其轨道几乎必然连续却处处不可微，全变差无穷而**二次变差严格等于时间** $[B]_t = t$。这一几何特征深刻改变了微积分的基本法则：
 >
-> - **It\^o 随机微积分与 PDE 对偶**：$(\mathrm{d} B_t)^2 = \mathrm{d} t$ 导致含二阶导数修正的 **It\^o 公式**，借 **Feynman–Kac 公式**与 **Kolmogorov/Fokker–Planck 方程**将随机微分方程与卷三第 16 章抛物 PDE 紧密联系起来；
+> - **Itô 随机微积分与 PDE 对偶**：$(\mathrm{d} B_t)^2 = \mathrm{d} t$ 导致含二阶导数修正的 **Itô 公式**，借 **Feynman–Kac 公式**与 **Kolmogorov/Fokker–Planck 方程**将随机微分方程与卷三第 16 章抛物 PDE 紧密联系起来；
 > - **随机滤波与最优控制**：借 **Girsanov 测度变换**建立非线性贝叶斯滤波的 **Kallianpur–Striebel 公式**与线性高斯的 **Kalman–Bucy 滤波**，并通过动态规划将随机最优控制化归为基于卷三第 17 章粘性解框架的二阶非线性 **HJB 方程**；
 > - **超越半鞅框架**：对不满足半鞅结构的粗糙信号与时空白噪声，**Lyons 粗糙路径与 Signature** 及 **Hairer 正则性结构**借迭代面积与重整化反项重建了确定性连续解映射。
 
@@ -181,7 +181,7 @@ $$
 
   **(3)** 由 (1) 的强 Markov 性，在事件 $\{\tau_a \le t\} = \{M_t \ge a\}$ 上，停时之后过程 $\widetilde{B}_s = B_{\tau_a + s} - a$ 独立于 $\mathcal{F}_{\tau_a+}^B$ 且对称分布（$-\widetilde{B} \stackrel{d}{=} \widetilde{B}$）。故反射后的轨道在时刻 $t$ 满足 $\widetilde{B}_{t-\tau_a} \le x - a$（即 $B_t \le x$）与 $\widetilde{B}_{t-\tau_a} \ge a - x$（即 $B_t \ge 2a - x$，此事件自动蕴含 $M_t \ge a$）具有相同概率，即得 ${\mathbb{P}}(M_t \ge a,\, B_t \le x) = {\mathbb{P}}(B_t \ge 2a - x)$；取 $x = a$ 并相加得 ${\mathbb{P}}(M_t \ge a) = {\mathbb{P}}(M_t \ge a, B_t \le a) + {\mathbb{P}}(B_t > a) = 2{\mathbb{P}}(B_t \ge a)$。
 
-  **(4)** 当 $d \ge 2$ 时，借卷三第 16 章 Laplace 算子径向调和基本解 $h(r)$（$d = 2$ 时 $h(r) = \ln r$；$d \ge 3$ 时 $h(r) = r^{2-d}$），由下方 It\^o 公式（定理 3.8）与 $\Delta(h(|x|)) = 0$（$x \neq 0$）知 $h(|B_t|)$ 在球壳 $0 < r < |x| < R$ 内是局部鞅。记球面首中停时 $\tau_\rho \coloneqq \inf\{t \ge 0 \mid |B_t| = \rho\}$，对有界停止鞅 $h(|B_{t \wedge \tau_r \wedge \tau_R}|)$ 应用第 2 章可选停时定理，解得精确逃逸概率：
+  **(4)** 当 $d \ge 2$ 时，借卷三第 16 章 Laplace 算子径向调和基本解 $h(r)$（$d = 2$ 时 $h(r) = \ln r$；$d \ge 3$ 时 $h(r) = r^{2-d}$），由下方 Itô 公式（定理 3.8）与 $\Delta(h(|x|)) = 0$（$x \neq 0$）知 $h(|B_t|)$ 在球壳 $0 < r < |x| < R$ 内是局部鞅。记球面首中停时 $\tau_\rho \coloneqq \inf\{t \ge 0 \mid |B_t| = \rho\}$，对有界停止鞅 $h(|B_{t \wedge \tau_r \wedge \tau_R}|)$ 应用第 2 章可选停时定理，解得精确逃逸概率：
 
 $$
 {\mathbb{P}}_x(\tau_r < \tau_R) = \frac{h(R) - h(|x|)}{h(R) - h(r)}.
@@ -189,16 +189,16 @@ $$
 
   在 $d = 2$ 时：先固定 $r > 0$ 令 $R \to \infty$ 得 ${\mathbb{P}}_x(\tau_r < \infty) = \lim_{R\to\infty}\frac{\ln R - \ln|x|}{\ln R - \ln r} = 1$（邻域常返）；反之先固定 $R > |x|$ 令 $r \downarrow 0$ 得 ${\mathbb{P}}_x(\tau_0 < \tau_R) = 0$，再令 $R \to \infty$ 知 ${\mathbb{P}}_x(\tau_0 < \infty) = 0$（单点极性）。在 $d \ge 3$ 时，令 $R \to \infty$ 得 ${\mathbb{P}}_x(\tau_r < \infty) = (r/|x|)^{d-2} < 1$，表明轨道以正概率永不回访 $B_r(0)$；结合强 Markov 性沿指数递增球面迭代并用 Borel–Cantelli 立证 $|B_t| \to +\infty$ a.s.。 $\blacksquare$
 
-## 3.2 It\^o 随机微积分、SDE、Girsanov 与 PDE 对偶
+## 3.2 Itô 随机微积分、SDE、Girsanov 与 PDE 对偶
 
-### 3.2.1 It\^o 随机积分、It\^o 等距与 It\^o 公式
+### 3.2.1 Itô 随机积分、Itô 等距与 Itô 公式
 
-因布朗路径全变差无穷，对一般连续被积过程 $H_s$，经典 Riemann–Stieltjes 积分 $\int_0^T H_s\,\mathrm{d} B_s$ 失效——左端点、中点与右端点取样将收敛于不同极限。It\^o 积分坚持**非预见性（左端点取样）**，在布朗滤子 $(\mathcal{F}_t)$ 上将积分构造为保内积的 Hilbert 等距算子：
+因布朗路径全变差无穷，对一般连续被积过程 $H_s$，经典 Riemann–Stieltjes 积分 $\int_0^T H_s\,\mathrm{d} B_s$ 失效——左端点、中点与右端点取样将收敛于不同极限。Itô 积分坚持**非预见性（左端点取样）**，在布朗滤子 $(\mathcal{F}_t)$ 上将积分构造为保内积的 Hilbert 等距算子：
 
-> [!IMPORTANT] 定理 3.7（It\^o 随机积分与 It\^o 等距）
+> [!IMPORTANT] 定理 3.7（Itô 随机积分与 Itô 等距）
 > 记 $L^2_{\mathrm{prog}}([0, T] \times \Omega)$ 为全体 $(\mathcal{F}_t)$-循序可测且满足 $\mathbb{E}\bigl[\int_0^T H_s^2\,\mathrm{d} s\bigr] < \infty$ 的过程空间。
 >
-> 1. 对初等适应阶梯过程 $H_t = \sum_{k=0}^{m-1} \xi_k \mathbf{1}_{(t_k, t_{k+1}]}(t)$（$0 = t_0 < \dots < t_m = T$，$\xi_k \in \mathcal{F}_{t_k}$ 有界），定义 $I(H) \coloneqq \sum_{k=0}^{m-1} \xi_k (B_{t_{k+1}} - B_{t_k})$。则满足**零均值**与 **It\^o 等距**：
+> 1. 对初等适应阶梯过程 $H_t = \sum_{k=0}^{m-1} \xi_k \mathbf{1}_{(t_k, t_{k+1}]}(t)$（$0 = t_0 < \dots < t_m = T$，$\xi_k \in \mathcal{F}_{t_k}$ 有界），定义 $I(H) \coloneqq \sum_{k=0}^{m-1} \xi_k (B_{t_{k+1}} - B_{t_k})$。则满足**零均值**与 **Itô 等距**：
 >
 > $$
 > \mathbb{E}[I(H)] = 0, \qquad \mathbb{E}\bigl[I(H)^2\bigr] = \mathbb{E}\!\left[\int_0^T H_s^2\,\mathrm{d} s\right].
@@ -211,9 +211,9 @@ $$
 \mathbb{E}\bigl[I(H)^2\bigr] = \sum_{k=0}^{m-1} \mathbb{E}\bigl[\xi_k^2 (\Delta B_k)^2\bigr] + 2 \sum_{0 \le j < k < m} \mathbb{E}\bigl[\xi_j \xi_k \Delta B_j \Delta B_k\bigr].
 $$
 
-  对每一交叉项（$j < k$），$\xi_j \xi_k \Delta B_j$ 均 $\mathcal{F}_{t_k}$-可测，取条件期望 $\mathbb{E}[\cdot \mid \mathcal{F}_{t_k}]$ 得 $\mathbb{E}[\xi_j \xi_k \Delta B_j \mathbb{E}[\Delta B_k \mid \mathcal{F}_{t_k}]] = 0$。对每一对角项同样取 $\mathbb{E}[\cdot \mid \mathcal{F}_{t_k}]$ 得 $\mathbb{E}[\xi_k^2 \Delta t_k]$。求和即证 It\^o 等距 $\mathbb{E}[I(H)^2] = \sum_k \mathbb{E}[\xi_k^2]\Delta t_k = \mathbb{E}[\int_0^T H_s^2\,\mathrm{d} s]$。
+  对每一交叉项（$j < k$），$\xi_j \xi_k \Delta B_j$ 均 $\mathcal{F}_{t_k}$-可测，取条件期望 $\mathbb{E}[\cdot \mid \mathcal{F}_{t_k}]$ 得 $\mathbb{E}[\xi_j \xi_k \Delta B_j \mathbb{E}[\Delta B_k \mid \mathcal{F}_{t_k}]] = 0$。对每一对角项同样取 $\mathbb{E}[\cdot \mid \mathcal{F}_{t_k}]$ 得 $\mathbb{E}[\xi_k^2 \Delta t_k]$。求和即证 Itô 等距 $\mathbb{E}[I(H)^2] = \sum_k \mathbb{E}[\xi_k^2]\Delta t_k = \mathbb{E}[\int_0^T H_s^2\,\mathrm{d} s]$。
 
-  通过截断、时间磨光卷积与阶梯逼近易证初等过程在 $L^2_{\mathrm{prog}}$ 中稠密（完备性使等距算子 $I$ 唯一延拓）。对逼近初等列 $H^{(n)} \to H$，记 $M_t^{(n)} = \int_0^t H_s^{(n)}\,\mathrm{d} B_s$ 为连续鞅；对差鞅应用第 2 章 Doob $L^2$ 极大不等式（定理 2.6）与 It\^o 等距：
+  通过截断、时间磨光卷积与阶梯逼近易证初等过程在 $L^2_{\mathrm{prog}}$ 中稠密（完备性使等距算子 $I$ 唯一延拓）。对逼近初等列 $H^{(n)} \to H$，记 $M_t^{(n)} = \int_0^t H_s^{(n)}\,\mathrm{d} B_s$ 为连续鞅；对差鞅应用第 2 章 Doob $L^2$ 极大不等式（定理 2.6）与 Itô 等距：
 
 $$
 \begin{aligned}
@@ -225,11 +225,11 @@ $$
 
   抽取快速子列使右端 $\le 2^{-n}$，由 Borel–Cantelli 立得在 $[0, T]$ 上几乎必然一致收敛于连续鞅 $M_t$。最后通过停时局部化（$\tau_R = \inf\{t \mid \int_0^t H_s^2\,\mathrm{d} s \ge R\}$）可将积分延拓至一切满足 $\int_0^T H_s^2\,\mathrm{d} s < \infty$ a.s. 的过程，得到局部鞅。 $\blacksquare$
 
-> [!WARNING] It\^o 积分 vs Stratonovich 积分：鞅性与坐标不变性的抉择
-> 比较布朗自积分 $\int_0^T B_s\,\mathrm{d} B_s$ 的两种离散化：左端点 It\^o 和满足代数恒等式 $\sum B_{t_k}\Delta B_k = \frac{1}{2}B_T^2 - \frac{1}{2}\sum(\Delta B_k)^2 \xrightarrow{L^2} \frac{1}{2}(B_T^2 - T)$，是零均值鞅；而中点 **Stratonovich 积分** $\sum \frac{B_{t_k}+B_{t_{k+1}}}{2}\Delta B_k = \frac{1}{2}B_T^2 \eqqcolon \int_0^T B_s \circ \mathrm{d} B_s$ 严格保留经典 Newton 链式法则（从而在光滑流形坐标变换下保持不变，直连卷五微分几何与 Wong–Zakai 光滑噪声逼近极限），却**丧失了鞅性**（期望为 $\frac{1}{2}T \neq 0$）。一般地，对半鞅 $H$ 有换算律 $\int_0^t H_s \circ \mathrm{d} B_s = \int_0^t H_s\,\mathrm{d} B_s + \frac{1}{2}\langle H, B\rangle_t$。
+> [!WARNING] Itô 积分 vs Stratonovich 积分：鞅性与坐标不变性的抉择
+> 比较布朗自积分 $\int_0^T B_s\,\mathrm{d} B_s$ 的两种离散化：左端点 Itô 和满足代数恒等式 $\sum B_{t_k}\Delta B_k = \frac{1}{2}B_T^2 - \frac{1}{2}\sum(\Delta B_k)^2 \xrightarrow{L^2} \frac{1}{2}(B_T^2 - T)$，是零均值鞅；而中点 **Stratonovich 积分** $\sum \frac{B_{t_k}+B_{t_{k+1}}}{2}\Delta B_k = \frac{1}{2}B_T^2 \eqqcolon \int_0^T B_s \circ \mathrm{d} B_s$ 严格保留经典 Newton 链式法则（从而在光滑流形坐标变换下保持不变，直连卷五微分几何与 Wong–Zakai 光滑噪声逼近极限），却**丧失了鞅性**（期望为 $\frac{1}{2}T \neq 0$）。一般地，对半鞅 $H$ 有换算律 $\int_0^t H_s \circ \mathrm{d} B_s = \int_0^t H_s\,\mathrm{d} B_s + \frac{1}{2}\langle H, B\rangle_t$。
 
-> [!IMPORTANT] 定理 3.8（It\^o 公式）
-> 设 $X_t = X_0 + \int_0^t b_s\,\mathrm{d} s + \int_0^t \sigma_s\,\mathrm{d} B_s$ 为一维 It\^o 过程（$b, \sigma$ 循序可测且 $\int_0^T (|b_s| + \sigma_s^2)\,\mathrm{d} s < \infty$ a.s.），$f \in C^{1,2}([0, T] \times {\mathbb{R}})$。则几乎必然对一切 $t \in [0, T]$ 成立
+> [!IMPORTANT] 定理 3.8（Itô 公式）
+> 设 $X_t = X_0 + \int_0^t b_s\,\mathrm{d} s + \int_0^t \sigma_s\,\mathrm{d} B_s$ 为一维 Itô 过程（$b, \sigma$ 循序可测且 $\int_0^T (|b_s| + \sigma_s^2)\,\mathrm{d} s < \infty$ a.s.），$f \in C^{1,2}([0, T] \times {\mathbb{R}})$。则几乎必然对一切 $t \in [0, T]$ 成立
 >
 > $$
 > \begin{aligned}
@@ -254,7 +254,7 @@ $$
 
   其中 $\theta_k$ 介于 $B_{t_k}$ 与 $B_{t_{k+1}}$ 之间。因 $f', f'', f'''$ 一致有界且连续：
 
-1. 由 It\^o 等距与控制收敛，$\mathbb{E}\bigl[\bigl(I_1 - \int_0^t f'(B_s)\,\mathrm{d} B_s\bigr)^2\bigr] = \mathbb{E}\bigl[\sum_k \int_{t_k}^{t_{k+1}} (f'(B_{t_k}) - f'(B_s))^2\,\mathrm{d} s\bigr] \to 0$，故 $I_1 \xrightarrow{L^2} \int_0^t f'(B_s)\,\mathrm{d} B_s$。
+1. 由 Itô 等距与控制收敛，$\mathbb{E}\bigl[\bigl(I_1 - \int_0^t f'(B_s)\,\mathrm{d} B_s\bigr)^2\bigr] = \mathbb{E}\bigl[\sum_k \int_{t_k}^{t_{k+1}} (f'(B_{t_k}) - f'(B_s))^2\,\mathrm{d} s\bigr] \to 0$，故 $I_1 \xrightarrow{L^2} \int_0^t f'(B_s)\,\mathrm{d} B_s$。
 2. 将 $I_2$ 拆成 Riemann 和 $\frac{1}{2}\sum_k f''(B_{t_k})\Delta t_k \to \frac{1}{2}\int_0^t f''(B_s)\,\mathrm{d} s$（逐点连续函数积分）与零均值差项 $D_\Pi \coloneqq \frac{1}{2}\sum_k f''(B_{t_k})((\Delta B_k)^2 - \Delta t_k)$。利用条件期望易见 $D_\Pi$ 各项两两正交，故
 
 $$
@@ -266,9 +266,9 @@ $$
 $$
 3. 三阶余项受限于 $|I_3| \le \frac{1}{6}\|f'''\|_\infty \bigl(\max_k |\Delta B_k|\bigr)\,Q_\Pi$。因 $\max_k |\Delta B_k| \to 0$ a.s. 且 $Q_\Pi \xrightarrow{L^2} t$，立得 $I_3 \xrightarrow{{\mathbb{P}}} 0$。
 
-  合并三项并令 $|\Pi| \to 0$ 即证 $f(B_t) - f(B_0) = \int_0^t f'(B_s)\,\mathrm{d} B_s + \frac{1}{2}\int_0^t f''(B_s)\,\mathrm{d} s$。通过光滑磨光逼近 $C^{1,2}$、停时局部化 $\tau_R = \inf\{t \mid |X_t| \ge R\}$ 去除有界性限制，并对简单 It\^o 过程取极限，即推广至一般公式 (3.1)。 $\blacksquare$
+  合并三项并令 $|\Pi| \to 0$ 即证 $f(B_t) - f(B_0) = \int_0^t f'(B_s)\,\mathrm{d} B_s + \frac{1}{2}\int_0^t f''(B_s)\,\mathrm{d} s$。通过光滑磨光逼近 $C^{1,2}$、停时局部化 $\tau_R = \inf\{t \mid |X_t| \ge R\}$ 去除有界性限制，并对简单 Itô 过程取极限，即推广至一般公式 (3.1)。 $\blacksquare$
 
-It\^o 公式立刻交付两个极为基础的推论：其一仅凭鞅性与二次变差即可唯一识别布朗运动（下文 Girsanov 定理的证明枢纽）；其二将 It\^o 公式从 $C^2$ 延拓至带尖角凸函数（如 $|x - a|$），引出刻画轨道停留密度的**布朗局部时**。
+Itô 公式立刻交付两个极为基础的推论：其一仅凭鞅性与二次变差即可唯一识别布朗运动（下文 Girsanov 定理的证明枢纽）；其二将 Itô 公式从 $C^2$ 延拓至带尖角凸函数（如 $|x - a|$），引出刻画轨道停留密度的**布朗局部时**。
 
 > [!IMPORTANT] 定理 3.9（Lévy 鞅特征定理）
 > 设 $M_t = (M_t^1, \dots, M_t^d)$ 为初值 $M_0 = 0$ 的连续 $(\mathcal{F}_t)$-局部鞅。则 $M$ 是标准 $d$ 维 $(\mathcal{F}_t)$-布朗运动，当且仅当其二次协变差矩阵满足
@@ -277,7 +277,7 @@ It\^o 公式立刻交付两个极为基础的推论：其一仅凭鞅性与二�
 > \langle M^i, M^j \rangle_t = \delta_{ij}\,t \qquad (\forall t \ge 0,\; 1 \le i, j \le d).
 > $$
 
-**证明.** 必要性由定理 3.5(3) 及分量独立性立得。证充分性：任固定 $\theta \in {\mathbb{R}}^d$，构造复值过程 $Z_t \coloneqq \exp\!\bigl(i\theta\cdot M_t + \frac{1}{2}|\theta|^2 t\bigr)$。对其实部与虚部应用多维 It\^o 公式（定理 3.8）并代入 $\mathrm{d}\langle M^j, M^k\rangle_t = \delta_{jk}\,\mathrm{d} t$：
+**证明.** 必要性由定理 3.5(3) 及分量独立性立得。证充分性：任固定 $\theta \in {\mathbb{R}}^d$，构造复值过程 $Z_t \coloneqq \exp\!\bigl(i\theta\cdot M_t + \frac{1}{2}|\theta|^2 t\bigr)$。对其实部与虚部应用多维 Itô 公式（定理 3.8）并代入 $\mathrm{d}\langle M^j, M^k\rangle_t = \delta_{jk}\,\mathrm{d} t$：
 
 $$
 \begin{aligned}
@@ -308,7 +308,7 @@ $$
 > \int_0^t g(B_s)\,\mathrm{d} s = \int_{\mathbb{R}} g(a)\,L_t^a\,\mathrm{d} a.
 > $$
 
-  **证明机制与凸函数推广**：函数 $f(x) = |x - a|$ 的分布二阶导数为 $2\delta_a$。选取对称光滑磨光核 $\rho_\varepsilon$ 构造光滑凸逼近 $f_\varepsilon(x)$ 使 $f_\varepsilon''(x) = 2\rho_\varepsilon(x - a)$ 且 $f_\varepsilon'(x) \to \operatorname{sgn}(x - a)$。对 $f_\varepsilon(B_t)$ 套用 It\^o 公式得 $f_\varepsilon(B_t) - f_\varepsilon(B_0) = \int_0^t f_\varepsilon'(B_s)\,\mathrm{d} B_s + \int_0^t \rho_\varepsilon(B_s - a)\,\mathrm{d} s$；当 $\varepsilon \to 0^+$ 时，由 It\^o 等距与控制收敛知随机积分项在 $L^2$ 中收敛于 $\int_0^t \operatorname{sgn}(B_s - a)\,\mathrm{d} B_s$，从而迫使漂移项 $\int_0^t \rho_\varepsilon(B_s - a)\,\mathrm{d} s$ 同样收敛于连续递增过程 $L_t^a$。更一般地，对任意凸函数 $f$（分布二阶导数为正 Radon 测度 $\mu_f = f''$，左导数为 $f'_-$），成立 **It\^o–Tanaka–Meyer 公式**：
+  **证明机制与凸函数推广**：函数 $f(x) = |x - a|$ 的分布二阶导数为 $2\delta_a$。选取对称光滑磨光核 $\rho_\varepsilon$ 构造光滑凸逼近 $f_\varepsilon(x)$ 使 $f_\varepsilon''(x) = 2\rho_\varepsilon(x - a)$ 且 $f_\varepsilon'(x) \to \operatorname{sgn}(x - a)$。对 $f_\varepsilon(B_t)$ 套用 Itô 公式得 $f_\varepsilon(B_t) - f_\varepsilon(B_0) = \int_0^t f_\varepsilon'(B_s)\,\mathrm{d} B_s + \int_0^t \rho_\varepsilon(B_s - a)\,\mathrm{d} s$；当 $\varepsilon \to 0^+$ 时，由 Itô 等距与控制收敛知随机积分项在 $L^2$ 中收敛于 $\int_0^t \operatorname{sgn}(B_s - a)\,\mathrm{d} B_s$，从而迫使漂移项 $\int_0^t \rho_\varepsilon(B_s - a)\,\mathrm{d} s$ 同样收敛于连续递增过程 $L_t^a$。更一般地，对任意凸函数 $f$（分布二阶导数为正 Radon 测度 $\mu_f = f''$，左导数为 $f'_-$），成立 **Itô–Tanaka–Meyer 公式**：
 
 $$
 f(B_t) - f(B_0) = \int_0^t f'_-(B_s)\,\mathrm{d} B_s + \frac{1}{2}\int_{\mathbb{R}} L_t^a\,\mu_f(\mathrm{d} a).
@@ -325,7 +325,7 @@ $$
 > [!IMPORTANT] 定理 3.11（SDE 全局 Lipschitz 适定性）
 > 设系数 $b : [0, T] \times {\mathbb{R}}^d \to {\mathbb{R}}^d$ 与 $\sigma : [0, T] \times {\mathbb{R}}^d \to {\mathbb{R}}^{d \times m}$ 满足一致全局 Lipschitz 与线性增长条件：$|b(t, x) - b(t, y)| + \|\sigma(t, x) - \sigma(t, y)\|_{\mathrm{F}} \le L|x - y|$，且 $|b(t, x)| + \|\sigma(t, x)\|_{\mathrm{F}} \le L(1 + |x|)$。则 SDE (3.2) 存在路径唯一的连续适应强解，满足 $\mathbb{E}\bigl[\sup_{0 \le t \le T} |X_t|^2\bigr] < \infty$。
 
-  **证明主干（卷三第 3 章 Banach 不动点 + 第 2 章 Doob 极大不等式）**：在完备空间 $\mathcal{H}_T \coloneqq \{X \text{ 适应连续} \mid \|X\|_{\mathcal{H}_T}^2 \coloneqq \mathbb{E}[\sup_{t\le T}|X_t|^2] < \infty\}$ 上定义 Picard 算子 $(\Phi X)_t \coloneqq \xi + \int_0^t b(s, X_s)\,\mathrm{d} s + \int_0^t \sigma(s, X_s)\,\mathrm{d} B_s$。结合 $(u+v)^2 \le 2u^2 + 2v^2$、Cauchy–Schwarz、Doob $L^2$ 极大不等式（常数 $4$）与 It\^o 等距，得对任意 $t \in [0, T]$，
+  **证明主干（卷三第 3 章 Banach 不动点 + 第 2 章 Doob 极大不等式）**：在完备空间 $\mathcal{H}_T \coloneqq \{X \text{ 适应连续} \mid \|X\|_{\mathcal{H}_T}^2 \coloneqq \mathbb{E}[\sup_{t\le T}|X_t|^2] < \infty\}$ 上定义 Picard 算子 $(\Phi X)_t \coloneqq \xi + \int_0^t b(s, X_s)\,\mathrm{d} s + \int_0^t \sigma(s, X_s)\,\mathrm{d} B_s$。结合 $(u+v)^2 \le 2u^2 + 2v^2$、Cauchy–Schwarz、Doob $L^2$ 极大不等式（常数 $4$）与 Itô 等距，得对任意 $t \in [0, T]$，
 
 $$
 \mathbb{E}\Bigl[\sup_{s \le t}|(\Phi X)_s - (\Phi Y)_s|^2\Bigr]
@@ -349,7 +349,7 @@ $$
 >
 >   是标准 $m$ 维布朗运动。
 
-**核心验证（借 It\^o 乘积法则与 Lévy 鞅特征）.** 由 It\^o 公式立验 $\mathrm{d} Z_t = -Z_t \theta_t \cdot \mathrm{d} B_t$，故 $Z_t$ 为非负局部鞅；Novikov 条件保证其一致可积从而为真鞅（$\mathbb{Q}(\Omega) = \mathbb{E}[Z_T] = 1$）。为证 $\widetilde{B}_t$ 是 $\mathbb{Q}$-布朗运动，按 **Lévy 鞅特征定理**（定理 3.9），只需验证 $\widetilde{B}_t$ 是 $\mathbb{Q}$-局部鞅（二次变差因等价测度不变而恒为 $\langle \widetilde{B}\rangle_t = \langle B \rangle_t = t I_m$）。由 Bayes 条件期望法则（见下节定理 3.15 的证明），$\widetilde{B}_t$ 为 $\mathbb{Q}$-局部鞅等价于乘积 $Z_t \widetilde{B}_t$ 为 ${\mathbb{P}}$-局部鞅。直接套用 It\^o 乘积法则（以 $m=1$ 为例）：
+**核心验证（借 Itô 乘积法则与 Lévy 鞅特征）.** 由 Itô 公式立验 $\mathrm{d} Z_t = -Z_t \theta_t \cdot \mathrm{d} B_t$，故 $Z_t$ 为非负局部鞅；Novikov 条件保证其一致可积从而为真鞅（$\mathbb{Q}(\Omega) = \mathbb{E}[Z_T] = 1$）。为证 $\widetilde{B}_t$ 是 $\mathbb{Q}$-布朗运动，按 **Lévy 鞅特征定理**（定理 3.9），只需验证 $\widetilde{B}_t$ 是 $\mathbb{Q}$-局部鞅（二次变差因等价测度不变而恒为 $\langle \widetilde{B}\rangle_t = \langle B \rangle_t = t I_m$）。由 Bayes 条件期望法则（见下节定理 3.15 的证明），$\widetilde{B}_t$ 为 $\mathbb{Q}$-局部鞅等价于乘积 $Z_t \widetilde{B}_t$ 为 ${\mathbb{P}}$-局部鞅。直接套用 Itô 乘积法则（以 $m=1$ 为例）：
 
 $$
 \begin{aligned}
@@ -361,7 +361,7 @@ $$
 
   漂移项 $+Z_t \theta_t\,\mathrm{d} t$ 与二次协变差项 $-Z_t \theta_t\,\mathrm{d} t$ **精确抵消**。故 $Z_t \widetilde{B}_t$ 为 ${\mathbb{P}}$-局部鞅，证毕。 $\blacksquare$
 
-Girsanov 定理是第 1 章 Cramér 指数倾移在连续时间路径空间上的无穷维推广：通过更换等价测度，可以添加或消除漂移项。将 It\^o 扩散 (3.2) 的无穷小生成元 $\mathcal{L} u \coloneqq b \cdot \nabla u + \frac{1}{2}\operatorname{tr}(\sigma\sigma^\top \nabla^2 u)$ 与卷三第 16 章抛物 PDE 对接，便建立了概率论与偏微分方程之间的核心桥梁：
+Girsanov 定理是第 1 章 Cramér 指数倾移在连续时间路径空间上的无穷维推广：通过更换等价测度，可以添加或消除漂移项。将 Itô 扩散 (3.2) 的无穷小生成元 $\mathcal{L} u \coloneqq b \cdot \nabla u + \frac{1}{2}\operatorname{tr}(\sigma\sigma^\top \nabla^2 u)$ 与卷三第 16 章抛物 PDE 对接，便建立了概率论与偏微分方程之间的核心桥梁：
 
 > [!IMPORTANT] 定理 3.13（Feynman–Kac 公式与 Kolmogorov/Fokker–Planck 前后向对偶）
 > 1. **Feynman–Kac 表示**（Kolmogorov 后向方程）：设 SDE 系数满足定理 3.11 的条件，$u \in C^{1,2}([0, T] \times {\mathbb{R}}^d)$ 具有多项式增长，且解终值抛物 PDE（势函数 $V \ge -C$ 连续）：
@@ -384,7 +384,7 @@ Girsanov 定理是第 1 章 Cramér 指数倾移在连续时间路径空间上�
 > \end{aligned}
 > $$
 
-**证明.** (1) 令 $E_s \coloneqq \exp(-\int_t^s V(X_r)\,\mathrm{d} r)$ 并考察 $Y_s \coloneqq E_s u(s, X_s)$（$s \in [t, T]$）。由 It\^o 公式，
+**证明.** (1) 令 $E_s \coloneqq \exp(-\int_t^s V(X_r)\,\mathrm{d} r)$ 并考察 $Y_s \coloneqq E_s u(s, X_s)$（$s \in [t, T]$）。由 Itô 公式，
 
 $$
 \begin{aligned}
@@ -394,7 +394,7 @@ $$
 $$
 
   因 $u$ 满足后向 PDE，漂移项恒为零。故 $Y_s$ 为局部鞅；利用多项式增长与停时局部化取期望即得 $u(t, x) = Y_t = \mathbb{E}^{t,x}[Y_T]$。
-  (2) 对任意测试函数 $\varphi \in C_c^\infty({\mathbb{R}}^d)$，It\^o 公式给出 $\frac{\mathrm{d}}{\mathrm{d} t}\mathbb{E}[\varphi(X_t)] = \mathbb{E}[\mathcal{L}\varphi(X_t)]$；写成密度积分并作第 9/16 章的分部积分即得 $\int \varphi\,(\partial_t p)\,\mathrm{d} x = \int (\mathcal{L}\varphi)\,p\,\mathrm{d} x = \int \varphi\,(\mathcal{L}^* p)\,\mathrm{d} x$，由 $\varphi$ 任意性立得 $\partial_t p = \mathcal{L}^* p$。 $\blacksquare$
+  (2) 对任意测试函数 $\varphi \in C_c^\infty({\mathbb{R}}^d)$，Itô 公式给出 $\frac{\mathrm{d}}{\mathrm{d} t}\mathbb{E}[\varphi(X_t)] = \mathbb{E}[\mathcal{L}\varphi(X_t)]$；写成密度积分并作第 9/16 章的分部积分即得 $\int \varphi\,(\partial_t p)\,\mathrm{d} x = \int (\mathcal{L}\varphi)\,p\,\mathrm{d} x = \int \varphi\,(\mathcal{L}^* p)\,\mathrm{d} x$，由 $\varphi$ 任意性立得 $\partial_t p = \mathcal{L}^* p$。 $\blacksquare$
 
 ### 3.2.3 Malliavin 随机变分演算与 Hörmander 次椭圆性概率证明
 
@@ -415,13 +415,13 @@ $$
 $$
 
 对一切 $F \in \mathbb{D}^{1,2}$ 与 $u \in \operatorname{Dom}(\delta)$ 成立。
-散度算子 $\delta$ 将 It\^o 随机积分推广至非适应过程：对任意适应过程 $u \in L^2_{\mathrm{prog}}([0, T]\times\Omega; {\mathbb{R}}^m)$，恰有 $u \in \operatorname{Dom}(\delta)$ 且 $\delta(u) = \int_0^T u_s \cdot \mathrm{d} B_s$。此外，由对偶公式立得 **Clark–Ocone 公式**：对任意 $F \in \mathbb{D}^{1,2}$，
+散度算子 $\delta$ 将 Itô 随机积分推广至非适应过程：对任意适应过程 $u \in L^2_{\mathrm{prog}}([0, T]\times\Omega; {\mathbb{R}}^m)$，恰有 $u \in \operatorname{Dom}(\delta)$ 且 $\delta(u) = \int_0^T u_s \cdot \mathrm{d} B_s$。此外，由对偶公式立得 **Clark–Ocone 公式**：对任意 $F \in \mathbb{D}^{1,2}$，
 
 $$
 F = \mathbb{E}[F] + \int_0^T \mathbb{E}\bigl[D_t F \mid \mathcal{F}_t^B\bigr]\cdot\mathrm{d} B_t,
 $$
 
-为第 2 章 It\^o 鞅表示定理（定理 2.15）给出了被积过程的显式解析表达式。
+为第 2 章 Itô 鞅表示定理（定理 2.15）给出了被积过程的显式解析表达式。
 
 对向量值光滑泛函 $F = (F^1, \dots, F^d) \in (\mathbb{D}^\infty)^d$，定义对称半正定的 **Malliavin 协方差矩阵** $\gamma_F \coloneqq \bigl(\langle DF^i, DF^j \rangle_H\bigr)_{1 \le i,j \le d}$。利用链式法则 $D(\varphi(F)) = \sum_j (\partial_j\varphi)(F) DF^j$ 与对偶式 (3.3)，立即导出 Malliavin 分部积分及其在退化 PDE 正则性中的重要应用：
 
@@ -470,7 +470,7 @@ $$
 \end{aligned}
 $$ $\blacksquare$
 
-由于在参考测度 $\mathbb{Q}$ 下 $X$ 与 $Y$ 独立，对未归一化滤波测度 $\rho_t(f)$ 应用 It\^o 公式立刻得到**线性 Zakai 方程** $\mathrm{d}\rho_t(f) = \rho_t(\mathcal{L} f)\,\mathrm{d} t + \rho_t(h^\top f)\,\mathrm{d} Y_t$（归一化即得非线性 Kushner–Stratonovich 方程）。在线性高斯情形，Zakai 密度方程保持精确的高斯封闭解，从而缩约成有限维闭式滤波：
+由于在参考测度 $\mathbb{Q}$ 下 $X$ 与 $Y$ 独立，对未归一化滤波测度 $\rho_t(f)$ 应用 Itô 公式立刻得到**线性 Zakai 方程** $\mathrm{d}\rho_t(f) = \rho_t(\mathcal{L} f)\,\mathrm{d} t + \rho_t(h^\top f)\,\mathrm{d} Y_t$（归一化即得非线性 Kushner–Stratonovich 方程）。在线性高斯情形，Zakai 密度方程保持精确的高斯封闭解，从而缩约成有限维闭式滤波：
 
 > [!IMPORTANT] 定理 3.16（Kalman–Bucy 线性高斯滤波方程）
 > 考察线性高斯系统 $\mathrm{d} X_t = A X_t\,\mathrm{d} t + G\,\mathrm{d} W_t$（$X_0 \sim \mathcal{N}(m_0, P_0)$ 且与 $W, V$ 独立）与线性观测 $\mathrm{d} Y_t = C X_t\,\mathrm{d} t + R^{1/2}\,\mathrm{d} V_t$（$R \succ 0$）。则条件分布 ${\mathbb{P}}(X_t \in \cdot \mid \mathcal{Y}_t)$ 恒为高斯分布 $\mathcal{N}(\hat{X}_t, P_t)$，其中最优滤波均值 $\hat{X}_t = \mathbb{E}[X_t \mid \mathcal{Y}_t]$（$\hat{X}_0 = m_0$）与确定性误差协方差矩阵 $P_t = \mathbb{E}[(X_t - \hat{X}_t)(X_t - \hat{X}_t)^\top]$ 满足耦合 SDE 与矩阵 **Riccati 微分方程**：
@@ -505,7 +505,7 @@ $$
 > 1. 对一切 $u \in \mathcal{K}$ 均有 $W(t, x) \le J(t, x; u)$（取容许控制类 $\mathcal{U} = \mathcal{K}$ 时即有 $W \le V$）；
 > 2. 若存在反馈映射 $a^*(s, x) \in \arg\min_{a \in U}\{\mathcal{L}^a W(s, x) + \ell(s, x, a)\}$ 使得闭环控制 $u_s^* \coloneqq a^*(s, X_s^{u^*})$ 诱导唯一强解且 $u^* \in \mathcal{K}$，则 $W(t, x) = J(t, x; u^*) = V(t, x)$，且 Markov 反馈策略 $u^*$ 在**全体适应控制类 $\mathcal{K}$ 中达到全局最优**。
 
-**证明.** 任取 $u \in \mathcal{K}$。将 It\^o 公式（定理 3.8）应用于 $W(s, X_s^u)$ 于 $[t, T]$ 上并取期望，利用真鞅条件使随机积分期望严格归零：
+**证明.** 任取 $u \in \mathcal{K}$。将 Itô 公式（定理 3.8）应用于 $W(s, X_s^u)$ 于 $[t, T]$ 上并取期望，利用真鞅条件使随机积分期望严格归零：
 
 $$
 \mathbb{E}^{t,x}\bigl[W(T, X_T^u)\bigr] - W(t, x)
@@ -531,7 +531,7 @@ $$
 
 ### 3.4.1 Lyons 粗糙路径与路径 Signature 代数
 
-当驱动噪声不再是半鞅时——例如 Hurst 指数 $H \in (1/3, 1/2)$ 的反持续性负相关分数布朗运动 $B^H$，其轨道比布朗运动更粗糙，也不同于 $H \in (1/2, 1)$ 时的长程正相关情形——鞅论与 It\^o 等距便不再适用。古典 Young 积分定理指出：对 $X \in C^\alpha,\, Y \in C^\beta$，当 $\alpha + \beta > 1$ 时 Riemann–Stieltjes 积分 $(X, Y) \mapsto \int Y\,\mathrm{d} X$ 可连续定义，但当 $\alpha \le 1/2$（如布朗运动 $C^{1/2-\varepsilon}$）时，朴素路径积分一般不再能作为连续双线性映射延拓。Lyons 粗糙路径理论的核心思想在于：若希望受控微分方程 $\mathrm{d} Y_t = f(Y_t)\,\mathrm{d} X_t$ 的解映射 $X \mapsto Y$ 恢复**确定性连续性**，只需在 Hölder 指数 $\alpha \in (1/3, 1/2]$ 时为路径 $X$ **补充二阶迭代面积**。
+当驱动噪声不再是半鞅时——例如 Hurst 指数 $H \in (1/3, 1/2)$ 的反持续性负相关分数布朗运动 $B^H$，其轨道比布朗运动更粗糙，也不同于 $H \in (1/2, 1)$ 时的长程正相关情形——鞅论与 Itô 等距便不再适用。古典 Young 积分定理指出：对 $X \in C^\alpha,\, Y \in C^\beta$，当 $\alpha + \beta > 1$ 时 Riemann–Stieltjes 积分 $(X, Y) \mapsto \int Y\,\mathrm{d} X$ 可连续定义，但当 $\alpha \le 1/2$（如布朗运动 $C^{1/2-\varepsilon}$）时，朴素路径积分一般不再能作为连续双线性映射延拓。Lyons 粗糙路径理论的核心思想在于：若希望受控微分方程 $\mathrm{d} Y_t = f(Y_t)\,\mathrm{d} X_t$ 的解映射 $X \mapsto Y$ 恢复**确定性连续性**，只需在 Hölder 指数 $\alpha \in (1/3, 1/2]$ 时为路径 $X$ **补充二阶迭代面积**。
 
 > [!NOTE] 定义 3.19（$\alpha$-粗糙路径与路径 Signature）
 > 1. 设 $\alpha \in (1/3, 1/2]$。称二元组 $\mathbf{X} = (X, \mathbb{X})$ 为 ${\mathbb{R}}^d$ 上的 **$\alpha$-粗糙路径**，若一阶增量 $X_{s,t} = X_t - X_s \in {\mathbb{R}}^d$ 与二阶张量场 $\mathbb{X}_{s,t} \in {\mathbb{R}}^d \otimes {\mathbb{R}}^d$（直观代表 $\int_s^t X_{s,u}\otimes\mathrm{d} X_u$）满足解析界 $|X_{s,t}| \lesssim |t-s|^\alpha$、$|\mathbb{X}_{s,t}| \lesssim |t-s|^{2\alpha}$，以及代数拼接律——**Chen 恒等式**：
@@ -545,7 +545,7 @@ $$
 > S(X)^{i_1, \dots, i_k}_{a,b} \coloneqq \int_{a < u_1 < \dots < u_k < b} \mathrm{d} X^{i_1}_{u_1} \cdots \mathrm{d} X^{i_k}_{u_k}.
 > $$
 
-在增强路径 $\mathbf{X} = (X, \mathbb{X})$ 上，对满足 Gubinelli 导数 $Y' \in C^\alpha$ 且具有局域展开 $Y_t = Y_s + Y'_s X_{s,t} + R^Y_{s,t}$ 及余项界 $|R^Y_{s,t}| = O(|t-s|^{2\alpha})$ 的**受控粗糙路径** $(Y, Y')$，结合 Chen 恒等式可得补偿局域近似 $\Xi_{s,t} \coloneqq Y_s X_{s,t} + Y'_s \mathbb{X}_{s,t}$ 的三点拼接误差为 $\Xi_{s,t} - \Xi_{s,u} - \Xi_{u,t} = -R^Y_{s,u} X_{u,t} - (Y'_u - Y'_s)\mathbb{X}_{u,t} = O(|t-s|^{3\alpha})$。因 $3\alpha > 1$，由缝合引理知补偿 Riemann 和 $\sum (Y_{t_k} X_{t_k, t_{k+1}} + Y'_{t_k} \mathbb{X}_{t_k, t_{k+1}})$ 必然收敛，这正是 **Lyons 万有极限定理**的核心机制：It\^o 积分与 Stratonovich 积分的分野，在粗糙路径视角下不过是对同一条布朗轨道选取了两种相差 $\frac{1}{2}(t-s)I_d$ 的二阶提升 $\mathbb{B}^{\text{Strat}}_{s,t} = \mathbb{B}^{\text{Itô}}_{s,t} + \frac{1}{2}(t-s)I_d$（二者反对称 **Lévy 有向面积**完全相同）。
+在增强路径 $\mathbf{X} = (X, \mathbb{X})$ 上，对满足 Gubinelli 导数 $Y' \in C^\alpha$ 且具有局域展开 $Y_t = Y_s + Y'_s X_{s,t} + R^Y_{s,t}$ 及余项界 $|R^Y_{s,t}| = O(|t-s|^{2\alpha})$ 的**受控粗糙路径** $(Y, Y')$，结合 Chen 恒等式可得补偿局域近似 $\Xi_{s,t} \coloneqq Y_s X_{s,t} + Y'_s \mathbb{X}_{s,t}$ 的三点拼接误差为 $\Xi_{s,t} - \Xi_{s,u} - \Xi_{u,t} = -R^Y_{s,u} X_{u,t} - (Y'_u - Y'_s)\mathbb{X}_{u,t} = O(|t-s|^{3\alpha})$。因 $3\alpha > 1$，由缝合引理知补偿 Riemann 和 $\sum (Y_{t_k} X_{t_k, t_{k+1}} + Y'_{t_k} \mathbb{X}_{t_k, t_{k+1}})$ 必然收敛，这正是 **Lyons 万有极限定理**的核心机制：Itô 积分与 Stratonovich 积分的分野，在粗糙路径视角下不过是对同一条布朗轨道选取了两种相差 $\frac{1}{2}(t-s)I_d$ 的二阶提升 $\mathbb{B}^{\text{Strat}}_{s,t} = \mathbb{B}^{\text{Itô}}_{s,t} + \frac{1}{2}(t-s)I_d$（二者反对称 **Lévy 有向面积**完全相同）。
 
 对于几何路径的 Signature，不仅满足张量乘法形式的 Chen 恒等式 $S(X)_{a,c} = S(X)_{a,b} \otimes S(X)_{b,c}$，还满足如下**洗牌积恒等式**（Shuffle Product）：对任意两个词 $I = (i_1,\dots,i_k)$ 与 $J = (j_1,\dots,j_m)$，
 
@@ -557,7 +557,7 @@ $$
 
 ### 3.4.2 半线性 SPDE：Da Prato–Zabczyk 温和解与随机热方程
 
-在探讨需要重整化的奇异随机偏微分方程之前，先在可分 Hilbert 空间 $H$（如 $L^2({\mathbb{T}}^d)$）上建立**经典半线性随机偏微分方程**（SPDE）的半群框架，它自然综合了卷三第 16 章的 Hille–Yosida $C_0$-半群与本章的 It\^o 随机积分。
+在探讨需要重整化的奇异随机偏微分方程之前，先在可分 Hilbert 空间 $H$（如 $L^2({\mathbb{T}}^d)$）上建立**经典半线性随机偏微分方程**（SPDE）的半群框架，它自然综合了卷三第 16 章的 Hille–Yosida $C_0$-半群与本章的 Itô 随机积分。
 
 设 $U$ 为可分 Hilbert 空间，$Q \in \mathcal{B}(U)$ 为非负自伴算子（特征基 $\{e_k\}$ 对应特征值 $\lambda_k \ge 0$）。当 $\operatorname{tr}(Q) = \sum_k \lambda_k < \infty$ 时，级数 $W_t \coloneqq \sum_{k=1}^\infty \sqrt{\lambda_k}\,\beta_k(t)e_k$（$\{\beta_k\}$ 为独立一维标准布朗运动）在 $L^2(\Omega; U)$ 中收敛，称为 **$Q$-Wiener 过程**；若取 $Q = I$，则级数仅在更宽广的分布空间中收敛，称为**圆柱 Wiener 过程**（其时间形式导数即**时空白噪声** $\xi = \dot{W}$）。考虑无穷维抽象半线性 SPDE：
 
@@ -580,11 +580,11 @@ $$
 \end{aligned}
 $$
 
-时，在 $C([0, T]; L^2(\Omega; H))$ 中采用与定理 3.11 平行的 Banach 不动点与 Bielecki 范数论证，即可证得 (3.5) 存在唯一均方连续的温和解；特别在加性噪声 $B \equiv I$ 情形，上述核条件简化为线性随机卷积 $W_A(t) \coloneqq \int_0^t S(t - s)\,\mathrm{d} W_s$ 的有限性条件 $\int_0^T \|S(s)Q^{1/2}\|_{\mathrm{HS}}^2\,\mathrm{d} s < \infty$。需注意随机卷积的被积核显含终点时间 $t$，过程本身一般并非鞅，不能直接套用定理 3.11 中的 Doob 极大不等式；若进一步存在 $\alpha \in (0, 1/2)$ 满足加权条件 $\int_0^T s^{-2\alpha}\kappa(s)^2\,\mathrm{d} s < \infty$，则可借助 Da Prato–Kwapie\'n–Zabczyk 随机因子分解法将温和解提升为具有几乎必然连续轨道的 $H$-值过程。
+时，在 $C([0, T]; L^2(\Omega; H))$ 中采用与定理 3.11 平行的 Banach 不动点与 Bielecki 范数论证，即可证得 (3.5) 存在唯一均方连续的温和解；特别在加性噪声 $B \equiv I$ 情形，上述核条件简化为线性随机卷积 $W_A(t) \coloneqq \int_0^t S(t - s)\,\mathrm{d} W_s$ 的有限性条件 $\int_0^T \|S(s)Q^{1/2}\|_{\mathrm{HS}}^2\,\mathrm{d} s < \infty$。需注意随机卷积的被积核显含终点时间 $t$，过程本身一般并非鞅，不能直接套用定理 3.11 中的 Doob 极大不等式；若进一步存在 $\alpha \in (0, 1/2)$ 满足加权条件 $\int_0^T s^{-2\alpha}\kappa(s)^2\,\mathrm{d} s < \infty$，则可借助 Da Prato–Kwapień–Zabczyk 随机因子分解法将温和解提升为具有几乎必然连续轨道的 $H$-值过程。
 
 #### 例 3.20（随机热方程（SHE）与函数值解的维数临界 $d = 1$）
 
-  在 $d$ 维环面 ${\mathbb{T}}^d = ({\mathbb{R}}/{\mathbb{Z}})^d$ 上考察由时空白噪声 $\xi$（$Q = I$）驱动的**随机热方程**（stochastic heat equation）$\partial_t u = \Delta u + f(u) + \sigma(u)\xi$，此处 $A = \Delta$ 在 $L^2({\mathbb{T}}^d)$ 上的特征基为 $e_k(x) = e^{2\pi i k\cdot x}$（$k \in {\mathbb{Z}}^d$），对应特征值 $-\mu_k = -4\pi^2|k|^2$。直接由 It\^o 等距计算线性随机卷积 $W_\Delta(t) = \int_0^t e^{(t-s)\Delta}\,\mathrm{d} W_s$ 的 $L^2({\mathbb{T}}^d)$ 均方范数：
+  在 $d$ 维环面 ${\mathbb{T}}^d = ({\mathbb{R}}/{\mathbb{Z}})^d$ 上考察由时空白噪声 $\xi$（$Q = I$）驱动的**随机热方程**（stochastic heat equation）$\partial_t u = \Delta u + f(u) + \sigma(u)\xi$，此处 $A = \Delta$ 在 $L^2({\mathbb{T}}^d)$ 上的特征基为 $e_k(x) = e^{2\pi i k\cdot x}$（$k \in {\mathbb{Z}}^d$），对应特征值 $-\mu_k = -4\pi^2|k|^2$。直接由 Itô 等距计算线性随机卷积 $W_\Delta(t) = \int_0^t e^{(t-s)\Delta}\,\mathrm{d} W_s$ 的 $L^2({\mathbb{T}}^d)$ 均方范数：
 
 $$
 \mathbb{E}\bigl[\|W_\Delta(t)\|_{L^2({\mathbb{T}}^d)}^2\bigr]
@@ -607,7 +607,7 @@ $$
 
 其中 $\xi_\varepsilon = \delta_\varepsilon * \xi$ 为时空白噪声 $\xi$ 的抛物磨光（时间按 $\varepsilon^2$、空间按 $\varepsilon$ 标度，故三维空间加时间具有**有效抛物维数 $5$**）。在此标度下，$\xi \in C^{-\frac{5}{2}-}$；即使对线性热方程 $(\partial_t - \Delta)\Psi = \xi$，Schauder 估计提升 $2$ 阶正则性后仍仅得分布解 $\Psi \in C^{-\frac{1}{2}-}$。根据分布乘法障碍定理（$C^{-\alpha} \times C^\beta \to {\mathcal{S}}'$ 连续存在当且仅当 $\beta - \alpha > 0$），$(\partial_x h)^2$ 与 $\Phi^3$ 均属于病态的负正则分布乘积，直接令 $\varepsilon \to 0$ 必然发散。
 
-Martin Hairer 创立的**正则性结构**（Regularity Structures）用三元组 $\mathcal{T} = (A, T, G)$ 推广了局域 Taylor 展开：不再仅用光滑多项式 $X^k$ 展开奇异解，而是以负齐次噪声符号 $\Xi$ 与热核卷积树生成分次模型空间 $T = \bigoplus_{\alpha \in A} T_\alpha$，配备结构群 $G$（满足基点重展开下三角律 $\Gamma\tau - \tau \in \bigoplus_{\beta < \alpha} T_\beta$）与具体**模型** $(\Pi, \Gamma)$（满足 $\Pi_x \Gamma_{xy} = \Pi_y$ 与局域缩放界 $|(\Pi_x \tau)(\phi_x^\lambda)| \lesssim \lambda^\alpha$）。在模型化分布空间 $\mathcal{D}^\gamma$ 上，核心的**重构定理**（Reconstruction Theorem）（当 $\gamma > 0$ 时）构造了唯一连续线性算子 $\mathcal{R} : \mathcal{D}^\gamma \to {\mathcal{S}}'({\mathbb{R}}^d)$ 满足 $|(\mathcal{R}f - \Pi_x f(x))(\phi_x^\lambda)| \lesssim \lambda^\gamma$，从而把原奇异方程的解映射分解为
+Martin Hairer 创立的**正则性结构**（Regularity Structures）用三元组 $\mathcal{T} = (A, T, G)$ 推广了局域 Taylor 展开：不再仅用光滑多项式 $X^k$ 展开奇异解，而是以负齐次噪声符号 $\Xi$ 与热核卷积树生成分次模型空间 $T = \bigoplus_{\alpha \in A} T_\alpha$，配备结构群 $G$（满足基点重展开下三角律 $\Gamma\tau - \tau \in \bigoplus_{\beta < \alpha} T_\beta$）与具体**模型** $(\Pi, \Gamma)$（满足 $\Pi_x \Gamma_{xy} = \Pi_y$ 与局域缩放界 $|(\Pi_x \tau)(\phi_x^\lambda)| \lesssim \lambda^\alpha$）。在模型化分布空间 $\mathcal{D}^\gamma$ 上，核心的**重构定理**（Reconstruction Theorem）（当 $\gamma > 0$ 时）构造了唯一连续线性算子 $\mathcal{R} : \mathcal{D}^\gamma \to \mathcal{D}'({\mathbb{R}}^d)$ 满足 $|(\mathcal{R}f - \Pi_x f(x))(\phi_x^\lambda)| \lesssim \lambda^\gamma$，从而把原奇异方程的解映射分解为
 
 $$
 (\Phi_0, \xi_\varepsilon) \;\longmapsto\; (\Phi_0, M_\varepsilon \iota\xi_\varepsilon) \;\longmapsto\; \Phi_\varepsilon \in \mathcal{D}^\gamma \;\longmapsto\; \mathcal{R}\Phi_\varepsilon.
@@ -628,7 +628,7 @@ $$
 
 ### Python / NumPy：随机分析全链路数值验证
 
-下方自包含脚本同步检验本章四大数值支柱：(1) 布朗运动二次变差收敛于 $T = 1$ 而全变差按 $O(\sqrt{N})$ 发散；(2) 几何布朗运动上 Euler–Maruyama（强收敛阶 $1/2$）与引入 It\^o–Taylor 二次项的 Milstein 格式（强收敛阶 $1$）实测对比；(3) 一维线性 Kalman–Bucy 滤波追踪 Ornstein–Uhlenbeck 隐信号并检验 Riccati 协方差收束至稳态根 $P_\infty$；(4) 二维布朗路径二阶截断 Stratonovich Signature 的 Chen 恒等式、洗牌对称部与有向 Lévy 面积计算。
+下方自包含脚本同步检验本章四大数值支柱：(1) 布朗运动二次变差收敛于 $T = 1$ 而全变差按 $O(\sqrt{N})$ 发散；(2) 几何布朗运动上 Euler–Maruyama（强收敛阶 $1/2$）与引入 Itô–Taylor 二次项的 Milstein 格式（强收敛阶 $1$）实测对比；(3) 一维线性 Kalman–Bucy 滤波追踪 Ornstein–Uhlenbeck 隐信号并检验 Riccati 协方差收束至稳态根 $P_\infty$；(4) 二维布朗路径二阶截断 Stratonovich Signature 的 Chen 恒等式、洗牌对称部与有向 Lévy 面积计算。
 
 ```python
 import numpy as np
@@ -720,9 +720,9 @@ if __name__ == "__main__":
 ## 本章习题
 
 1. **3.1** **[基础]**
-    利用 It\^o 公式（定理 3.8）显式求解下列两类核心 SDE：(a) 几何布朗运动 $\mathrm{d} X_t = \mu X_t\,\mathrm{d} t + \sigma X_t\,\mathrm{d} B_t$（$X_0 = x_0 > 0$，提示：对 $\ln X_t$ 求微分）；(b) Ornstein–Uhlenbeck 均值回归过程 $\mathrm{d} U_t = -\theta U_t\,\mathrm{d} t + \sigma\,\mathrm{d} B_t$（$U_0 = u_0,\, \theta > 0$，提示：对 $e^{\theta t} U_t$ 求微分），并计算 $U_t$ 当 $t \to \infty$ 时的平稳分布。
+    利用 Itô 公式（定理 3.8）显式求解下列两类核心 SDE：(a) 几何布朗运动 $\mathrm{d} X_t = \mu X_t\,\mathrm{d} t + \sigma X_t\,\mathrm{d} B_t$（$X_0 = x_0 > 0$，提示：对 $\ln X_t$ 求微分）；(b) Ornstein–Uhlenbeck 均值回归过程 $\mathrm{d} U_t = -\theta U_t\,\mathrm{d} t + \sigma\,\mathrm{d} B_t$（$U_0 = u_0,\, \theta > 0$，提示：对 $e^{\theta t} U_t$ 求微分），并计算 $U_t$ 当 $t \to \infty$ 时的平稳分布。
 2. **3.2** **[基础]**
-    设 $(B_t)_{t \ge 0}$ 为标准一维布朗运动。利用 It\^o 公式验证 $M_t \coloneqq B_t^3 - 3t B_t$ 与指数过程 $N_t(\lambda) \coloneqq \exp(\lambda B_t - \frac{1}{2}\lambda^2 t)$（$\forall \lambda \in {\mathbb{R}}$）均为鞅；进一步将 $N_t(\lambda) = \sum_{n=0}^\infty \frac{\lambda^n}{n!} H_n(t, B_t)$ 按 $\lambda$ 幂级数展开，写出 $n = 1, 2, 3, 4$ 阶 Hermite 多项式鞅。
+    设 $(B_t)_{t \ge 0}$ 为标准一维布朗运动。利用 Itô 公式验证 $M_t \coloneqq B_t^3 - 3t B_t$ 与指数过程 $N_t(\lambda) \coloneqq \exp(\lambda B_t - \frac{1}{2}\lambda^2 t)$（$\forall \lambda \in {\mathbb{R}}$）均为鞅；进一步将 $N_t(\lambda) = \sum_{n=0}^\infty \frac{\lambda^n}{n!} H_n(t, B_t)$ 按 $\lambda$ 幂级数展开，写出 $n = 1, 2, 3, 4$ 阶 Hermite 多项式鞅。
 3. **3.3** **[进阶]**
     （**Girsanov 测度变换与带漂移布朗运动的越界概率**）设 $X_t \coloneqq \mu t + B_t$（$\mu \in {\mathbb{R}}$），令 $M_T \coloneqq \sup_{0 \le t \le T} X_t$。对任意阈值 $a > 0$，利用 Girsanov 定理构造测度 $\mathbb{Q}$ 使 $X_t$ 成为 $\mathbb{Q}$-标准布朗运动，再结合无漂移布朗运动的反射原理（$\mathbb{Q}(M_T \ge a,\, X_T \in \mathrm{d} x) = \mathbb{Q}(X_T \in 2a - \mathrm{d} x)$ 对 $x \le a$），推导联合密度表达式，并显式算得
 
@@ -745,4 +745,4 @@ $$
    (a) 证明 Chen 恒等式：$X^2_{s,t} = X^2_{s,u} + X^2_{u,t} + X^1_{s,u} \otimes X^1_{u,t}$（$\forall 0 \le s \le u \le t \le T$）；
    (b) 借助分部积分证明对称部满足洗牌积恒等式 $X^{2; i,j}_{s,t} + X^{2; j,i}_{s,t} = X^{1; i}_{s,t} X^{1; j}_{s,t}$，而反对称部 $A^{i,j}_{s,t} \coloneqq \frac{1}{2}(X^{2; i,j}_{s,t} - X^{2; j,i}_{s,t})$ 在 $d = 2$ 时由 Green 公式恰等于曲线 $(X^1, X^2)$ 与首尾弦围成的有向面积（Lévy 面积）。
 6. **3.6** **[编程]**
-    编写 Python 脚本：(a) 用四阶 Runge–Kutta 法逆时求解习题 3.4 的 Riccati 方程（取 $q = 2.0,\, r = 0.5,\, c = 0.2,\, \sigma = 0.8,\, T = 1.5,\, x_0 = 1.2$），通过 Monte Carlo 验证最优反馈策略 $u^*(t, x) = -(\alpha(t)/r)x$ 的期望成本精确吻合解析值 $\alpha(0)x_0^2 + \beta(0)$ 且显著优于常数增益 $u = -0.5 x$；(b) 对 $400$ 条二维布朗运动路径同时计算 It\^o 近似与 Stratonovich 近似的二阶面积矩阵，验证二者对称部之差均值收敛于 $\frac{1}{2} I_2$ 而反对称 Lévy 面积逐路径完全一致。
+    编写 Python 脚本：(a) 用四阶 Runge–Kutta 法逆时求解习题 3.4 的 Riccati 方程（取 $q = 2.0,\, r = 0.5,\, c = 0.2,\, \sigma = 0.8,\, T = 1.5,\, x_0 = 1.2$），通过 Monte Carlo 验证最优反馈策略 $u^*(t, x) = -(\alpha(t)/r)x$ 的期望成本精确吻合解析值 $\alpha(0)x_0^2 + \beta(0)$ 且显著优于常数增益 $u = -0.5 x$；(b) 对 $400$ 条二维布朗运动路径同时计算 Itô 近似与 Stratonovich 近似的二阶面积矩阵，验证二者对称部之差均值收敛于 $\frac{1}{2} I_2$ 而反对称 Lévy 面积逐路径完全一致。

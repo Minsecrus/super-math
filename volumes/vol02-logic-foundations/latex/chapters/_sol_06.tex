@@ -47,7 +47,7 @@
   \[
     \mathbb{M}\models \varphi(g_S, \vec{b}_i) \iff i\notin S \qquad (\forall S\subseteq\{1,\dots,n\},\;\forall i\in\{1,\dots,n\}).
   \]
-  这意味着固定公式 $\psi(\vec{y}, x) \coloneqq \neg\varphi(x, \vec{y})$ 能够在任意大尺寸 $n$ 上打碎 $\{\vec{b}_1,\dots,\vec{b}_n\}$（即具有独立性质 IP，从而特别地通过紧致性给出序性质 OP——仅取前缀集 $S_k=\{1,\dots,k\}$ 即得 $\varphi(g_{S_k}, \vec{b}_i) \iff k < i$）。这与背景理论 $T$ 的稳定性直接矛盾。故必存在统一上界 $n$（不超过 $\varphi$ 的对偶 VC 维，即 $\psi$ 的 VC 维）。（注意该证明甚至仅用到了 NIP 而非全部稳定性。）
+  这意味着固定公式 $\psi(\vec{y}, x) \coloneqq \neg\varphi(x, \vec{y})$ 能够在任意大尺寸 $n$ 上打碎 $\{\vec{b}_1,\dots,\vec{b}_n\}$，即具有独立性质 IP；取前缀集 $S_k=\{1,\dots,k\}$ 得 $\varphi(g_{S_k}, \vec{b}_i) \iff k < i$，再由紧致性即得序性质 OP。这与背景理论 $T$ 的稳定性直接矛盾。故必存在统一上界 $n$，且 $n$ 不超过 $\psi$ 的 VC 维；这一论证只用到 $T$ 具有 NIP。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-6}]

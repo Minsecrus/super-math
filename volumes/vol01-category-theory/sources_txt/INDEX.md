@@ -249,3 +249,41 @@
   L284: Appendix D. The Combinatorics of (Marked) Simplicial Sets
   L300: Appendix E. ∞-Cosmoi Found in Nature
   L310: Appendix F. The Analytic Theory of Quasi-Categories
+
+## stacks_homological.txt (6033 lines, 82 pp)
+
+  L1 (p.2): 1. Introduction
+  L1 (p.2): 2. Basic notions
+  L1 (p.2): 3. Preadditive and additive categories
+  L1 (p.6): 4. Karoubian categories
+  L1 (p.7): 5. Abelian categories
+  L1 (p.14): 6. Extensions
+  L1 (p.16): 7. Additive functors
+  L1 (p.19): 8. Localization
+  L1 (p.21): 9. Jordan-Hölder
+  L1 (p.23): 10. Serre subcategories
+  L1 (p.25): 11. K-groups
+  L1 (p.28): 12. Cohomological delta-functors
+  L1 (p.30): 13. Complexes
+  L1 (p.35): 14. Homotopy and the shift functor
+  L1 (p.38): 15. Truncation of complexes
+  L1 (p.39): 16. Graded objects
+  L1 (p.41): 17. Additive monoidal categories
+  L1 (p.42): 18. Double complexes and associated total complexes
+  L1 (p.48): 19. Filtrations
+  L1 (p.53): 20. Spectral sequences
+  L1 (p.54): 21. Spectral sequences: exact couples
+  L1 (p.56): 22. Spectral sequences: differential objects
+  L1 (p.58): 23. Spectral sequences: filtered differential objects
+  L1 (p.61): 24. Spectral sequences: filtered complexes
+  L1 (p.67): 25. Spectral sequences: double complexes
+  L1 (p.69): 26. Double complexes of abelian groups
+  L1 (p.72): 27. Injectives
+  L1 (p.73): 28. Projectives
+  L1 (p.74): 29. Injectives and adjoint functors
+  L1 (p.76): 30. Essentially constant systems
+  L1 (p.77): 31. Inverse systems
+  L1 (p.80): 32. Exactness of products
+  L1 (p.80): 33. Other chapters
+  L1 (p.82): References
+

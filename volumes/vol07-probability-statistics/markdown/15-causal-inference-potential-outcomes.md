@@ -97,7 +97,7 @@ $$
 
 对 $(1-A)Y/(1-e(X))$ 同理，两式相减即得 (15.4)。 $\blacksquare$
 
-在有限样本估计中，直接替换未知干扰函数得到**结果回归估计量** $\widehat\tau_{\mathrm{OR}} = \frac{1}{n}\sum_{i=1}^n \bigl(\widehat\mu_1(X_i) - \widehat\mu_0(X_i)\bigr)$ 与 Horvitz–Thompson 型 IPW 估计量 $\widehat\tau_{\mathrm{IPW}} = \frac{1}{n}\sum_{i=1}^n \bigl(\frac{A_i Y_i}{\widehat e(X_i)} - \frac{(1-A_i)Y_i}{1-\widehat e(X_i)}\bigr)$（工程上常归一化权重为 H\'ajek 稳定化 IPW，以降低极端权重方差并保持平移等变性）。然而 $\widehat\tau_{\mathrm{OR}}$ 在结果模型误设时不一致，$\widehat\tau_{\mathrm{IPW}}$ 在倾向模型误设时不一致且在近似违背重叠性时方差剧增。将两者结合并对结果回归残差施以逆概率加权纠偏，便得到兼具稳健性与效率的**增广逆概率加权**（AIPW）估计量。
+在有限样本估计中，直接替换未知干扰函数得到**结果回归估计量** $\widehat\tau_{\mathrm{OR}} = \frac{1}{n}\sum_{i=1}^n \bigl(\widehat\mu_1(X_i) - \widehat\mu_0(X_i)\bigr)$ 与 Horvitz–Thompson 型 IPW 估计量 $\widehat\tau_{\mathrm{IPW}} = \frac{1}{n}\sum_{i=1}^n \bigl(\frac{A_i Y_i}{\widehat e(X_i)} - \frac{(1-A_i)Y_i}{1-\widehat e(X_i)}\bigr)$（工程上常归一化权重为 Hájek 稳定化 IPW，以降低极端权重方差并保持平移等变性）。然而 $\widehat\tau_{\mathrm{OR}}$ 在结果模型误设时不一致，$\widehat\tau_{\mathrm{IPW}}$ 在倾向模型误设时不一致且在近似违背重叠性时方差剧增。将两者结合并对结果回归残差施以逆概率加权纠偏，便得到兼具稳健性与效率的**增广逆概率加权**（AIPW）估计量。
 
 > [!IMPORTANT] 定理 15.3（增广逆概率加权（AIPW）与双重稳健性）
 > 在定义 15.1 的假设下，对任意确定性（或基于独立辅助样本训练的）候选结果函数 $\widetilde\mu = (\widetilde\mu_0,\widetilde\mu_1)$ 与满足 $\widetilde e(X)\in[\eta',1-\eta']$（$\eta'>0$）的候选倾向得分 $\widetilde e$，定义 AIPW 影响得分
@@ -250,12 +250,12 @@ $$
 >   在潜在结果语言中，对节点 $X$ 分裂为随机部分 $X$ 与固定干预部分 $x$ 所得的**单世界干预图**（SWIG）将 $Y_{\mathrm{do}(X=x)}$ 与潜在结果 $Y(x)$ 严格对齐，使条件可忽略性直接转化为图上的 $d$-分离判定。
 > 3. **$d$-分离与三类基本路径结构**：设 $\pi$ 为 $G$ 中连接节点 $a,b$ 的一条无向路径，$Z\subseteq V\setminus\{a,b\}$。称 $\pi$ 被 $Z$ **阻断**（blocked），若 $\pi$ 上存在节点 $w$ 满足下述两者之一：
 >
-> - $w$ 为**链（中介）** $u\to w\to v$ 或**分叉（混杂）** $u\leftarrow w\to v$，且 $w\in Z$；
+> - $w$ 为非碰撞节点（**链（中介）** $u\to w\to v$、**分叉（混杂）** $u\leftarrow w\to v$，在 ADMG 中亦含 $u\leftrightarrow w\to v$），且 $w\in Z$；
 > - $w$ 为**碰撞节点**（collider）$u\to w\leftarrow v$（在 ADMG 中亦包括 $u\to w\leftrightarrow v$ 等双箭头汇入结构），且 $w$ 本身及其全部后代节点均不属于 $Z$。
 >
 >   若不相交节点集 $A,B$ 间所有路径均被 $Z$ 阻断，称 $Z$ 在 $G$ 中**$d$-分离** $A$ 与 $B$，记作 $(A\perp B\mid Z)_G$。在 Markov 兼容分布中，$(A\perp B\mid Z)_G$ 严格蕴含概率条件独立 $A\perp B\mid Z$。
 
-上述三类基本路径（分叉混杂、链式中介、碰撞节点）及含未观测混杂的前门结构对比如下：
+上述三类基本路径（分叉混杂、链式中介、碰撞节点）结构对比如下：
 
 ![矢量示意图](./figures/tikz-c857c8f091.svg)
 
@@ -312,7 +312,7 @@ $$
 > 设 $G=(V,E)$ 为半 Markovian 图（含双向虚边集 $E_{\leftrightarrow}$）。
 >
 > 1. 将 $V$ 按双向虚边连通性划分为等价类，每个极大双向连通分量称为一个**$c$-分量**（confounded component / district），记 $G$ 的 $c$-分量划分为 $\mathcal{C}(G)$。
-> 2. 称子图 $F$ 为以非空节点集 $R\subseteq V$ 为根的**$R$-根 $C$-森林**（$R$-rooted $C$-forest），若 $F$ 仅构成单个 $c$-分量，且 $F$ 中每个非根节点均有向路径指向 $R$，同时 $F$ 中所有节点的有向父节点均包含在 $F$ 中（无孤立根外终端）。
+> 2. 称 $G$ 的子图 $F$ 为以非空节点集 $R\subseteq V(F)$ 为根的**$R$-根 $C$-森林**（$R$-rooted $C$-forest），若 $F$ 仅构成单个 $c$-分量，且 $F$ 中每个节点至多有一条有向出边、$R$ 恰好为 $F$ 中无有向出边（无子节点）的节点集（从而 $F$ 的有向边构成指向 $R$ 的森林，每个非根节点均有有向路径指向 $R$）。
 > 3. 设 $F, F'$ 为两个具有相同根集 $R$ 的 $C$-森林满足 $F'\subsetneq F$，且 $R\subseteq\mathrm{An}_{G_{\overline{X}}}(Y)$、$F\cap X \neq \varnothing$、$F'\cap X = \varnothing$。称有序对 $(F, F')$ 为针对干预查询 $p(y\mid\mathrm{do}(x))$ 的一个**树篱**（hedge）。
 
 > [!IMPORTANT] 定理 15.10（非参数可识别性的完备图论判据与 ID 算法）
@@ -562,7 +562,7 @@ $$
 >
 > - 对每个非目标节点 $j\in\{2,\dots,p+1\}$ 至少存在一个单节点硬干预环境 $\mathrm{do}(X_j = a_j^e)$，且 $a_j^e \neq \mathbb{E}[X_j^1]$；
 > - 对每个非目标节点至少存在一个单节点软噪声干预（方差缩放因子 $A_j^e$ 满足 $1\neq\mathbb{E}[(A_j^e)^2]<\infty$，或加性平移 $C_j^e$ 满足 $\mathbb{E}[C_j^e]\neq 0$ 或 $0<\operatorname{Var}(C_j^e)<\infty$）；
-> - 两环境同时噪声干预（$|\mathcal{E}|=2$，对所有非目标节点噪声同时施加独立的连续随机尺度缩放或平移）。
+> - 两环境同时噪声干预（$|\mathcal{E}|=2$，对所有非目标节点噪声同时施加独立抽自连续分布的随机尺度缩放或平移，此时以概率 $1$ 实现完全识别）。
 > 3. **隐混杂推广与分布外泛化稳健性**：当存在未观测混杂 $H$ 与反馈结构 $Y^e = X^e\gamma^* + g(H^e,\varepsilon^e)$（$H^e,\varepsilon^e$ 分布跨环境不变，且环境指标独立于 $(H,\varepsilon)$）时，将 (15.21) 放宽为“残差 $Y^e - X^e\gamma$ 的边际分布跨环境不变”（$H_{0,S,\mathrm{hidden}}(\mathcal{E})$），其交集估计量依然精确保持 ${\mathbb{P}}(\widehat S(\mathcal{E})\subseteq S^*)\ge 1-\alpha$。此外，在允许对非目标变量施加任意强度干预的环境族 $\mathcal{E}_{\mathrm{all}}$ 上，真因果系数 $\gamma^*$ 唯一达到**分布外极小极大最优风险**：
 >
 > $$
@@ -822,7 +822,7 @@ Berkson corr: uncond=0.0116 cond(C=1)=-0.5254
 ## 本章习题
 
 1. **15.1** **[基础]**  构造一个由 $N=1000$ 名个体构成的显式数值三元列联表 $(Z,A,Y)\in\{0,1\}^3$（按 $Z=0$ 与 $Z=1$ 各 $500$ 人分层），使其呈现严格的**辛普森悖论**：在两个分层内部条件风险差 ${\mathbb{P}}(Y=1\mid A=1, Z=z) - {\mathbb{P}}(Y=1\mid A=0, Z=z)$ 均为正值 $+0.10$，而总体边际风险差 ${\mathbb{P}}(Y=1\mid A=1) - {\mathbb{P}}(Y=1\mid A=0)$ 严格为负。分别在“(a) 混杂图 $Z\to A, Z\to Y, A\to Y$”与“(b) 中介图 $A\to Z\to Y, A\to Y$”两种因果结构下，计算并解释正确的平均处理效应 ATE。
-2. **15.2** **[基础]**  在定义 15.1 的强可忽略识别假设下，设 $(\widetilde\mu_0,\widetilde\mu_1)$ 与 $\widetilde e\in[\eta',1-\eta']$ 为固定候选函数，不直接引用定理 15.3，通过逐层条件期望拆解独立证明 AIPW 估计量满足乘积误差恒等式 (15.6)，并据此说明为何当且仅当结果模型与倾向模型同时误设时才会产生一阶期望偏差。
+2. **15.2** **[基础]**  在定义 15.1 的强可忽略识别假设下，设 $(\widetilde\mu_0,\widetilde\mu_1)$ 与 $\widetilde e\in[\eta',1-\eta']$ 为固定候选函数，不直接引用定理 15.3，通过逐层条件期望拆解独立证明 AIPW 估计量满足乘积误差恒等式 (15.6)，并据此说明为何仅当结果模型与倾向模型同时误设时才可能产生非零期望偏差。
 3. **15.3** **[进阶]**  考察含不可观测混杂 $U$ 的经典前门因果图（有向边 $U\to X, U\to Y, X\to M, M\to Y$，其中 $U$ 不可观测，$X,M,Y$ 离散且联合分布严格为正）。(a) 直接从全图 Markov 因子分解 $p(u,x,m,y) = p(u)p(x\mid u)p(m\mid x)p(y\mid m,u)$ 与截断因子分解 (15.11) 出发（不调用 $do$-演算规则），消去隐变量 $U$ 推导前门调整公式 $p(y\mid\mathrm{do}(x)) = \sum_m p(m\mid x)\sum_{x'} p(y\mid m, x')p(x')$；(b) 若在图中额外添加一条直接有向边 $X\to Y$，指出上述推导哪一步中断，并说明此时 $p(y\mid\mathrm{do}(x))$ 为何不再满足前门公式。
 4. **15.4** **[进阶]**  在二元工具变量模型 $(Z,A,Y)$ 中，设定理 15.4 的四项条件（独立性、排他限制、相关性与单调性 $A(1)\ge A(0)$）全部成立。(a) 证明二元工具变量下两阶段最小二乘（2SLS）总体斜率估计量 $\tau_{\mathrm{2SLS}} = \operatorname{Cov}(\widehat A, Y)/\operatorname{Var}(\widehat A)$（其中 $\widehat A = \mathbb{E}[A\mid Z]$）与 Wald 比值完全相等，且精确识别依从者局部平均处理效应 $\mathrm{LATE}$；(b) 进一步推导出依从者群体中处理组与对照组潜在结果均值 $\mathbb{E}[Y(1)\mid A(1)>A(0)]$ 与 $\mathbb{E}[Y(0)\mid A(1)>A(0)]$ 各自的观测识别公式。
 5. **15.5** **[挑战]**  考察部分线性模型 $Y = \tau_0 A + g_0(X) + \varepsilon$，其中 $\mathbb{E}[\varepsilon\mid A, X] = 0$，记 $m_0(X) \coloneqq \mathbb{E}[A\mid X]$、$\ell_0(X) \coloneqq \mathbb{E}[Y\mid X] = \tau_0 m_0(X) + g_0(X)$，并记 $V \coloneqq A - m_0(X)$（假设 $\mathbb{E}[V^2]>0$）。(a) 在同方差条件 $\mathbb{E}[\varepsilon^2\mid A, X] \equiv \sigma^2$ 下，通过构造保持部分线性模型结构的一维正则参数子模型（或计算参数 $\tau$ 的得分函数向干扰切空间的投影残差），证明 $\tau_0$ 的半参数有效影响函数为 $\phi_{\mathrm{eff}}(W) = \frac{V\bigl(Y - \ell_0(X) - \tau_0 V\bigr)}{\mathbb{E}[V^2]}$，并写出其有效方差下界；(b) 证明 Robinson 消去得分 $\psi(W;\tau,(\ell,m)) \coloneqq \bigl(Y - \ell(X) - \tau(A - m(X))\bigr)(A - m(X))$ 满足 Neyman 正交性 (15.18)，精确计算任意固定候选函数 $(\ell, m)$ 处的期望偏差 $\mathbb{E}[\psi(W;\tau_0,(\ell,m))]$，说明为何非参数干扰估计仅需 $o_{{\mathbb{P}}}(n^{-1/4})$ 速率即可保证交叉拟合 DML 估计量的 $\sqrt{n}$-渐近正态性。
