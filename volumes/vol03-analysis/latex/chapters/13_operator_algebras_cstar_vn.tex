@@ -30,7 +30,7 @@
   \end{enumerate}
 \end{definition}
 
-$C^*$-恒等式~\eqref{eq:ch13-cstar-id} 对范数施加了极强约束：它不仅推出 $\|a^*\| = \|a\|$，而且表明 $C^*$-代数上的范数由其纯代数结构唯一决定（见习题~13.1）。最基本的范例是紧 Hausdorff 空间上的 $C(K)$（对合取复共轭，交换）以及 Hilbert 空间上的 $\mathcal{B}(\mathcal{H})$ 及其任意范数闭 $*$-子代数（非交换）。
+$C^*$-恒等式~\eqref{eq:ch13-cstar-id} 对范数施加了极强约束：它不仅推出 $\|a^*\| = \|a\|$，而且表明 $C^*$-代数上的范数由其纯代数结构唯一决定（见习题~13.1）。最基本的范例是紧 Hausdorff 空间上的 $C(K)$（对合取复共轭，交换）以及 Hilbert 空间上的 $\mathcal{B}(\mathcal{H})$ 及其任意范数闭 $*$-子代数（可非交换）。
 
 复分析中的 Liouville 定理、Laurent 展开与第~11 章的一致有界性原理，共同构成 Banach 代数谱理论的三个基本定理：
 
@@ -60,7 +60,7 @@ $C^*$-恒等式~\eqref{eq:ch13-cstar-id} 对范数施加了极强约束：它不
 \[
   \Delta(A) \coloneqq \bigl\{\chi : A \to \C \;\big|\; \chi \text{ 为非零代数同态}\bigr\}.
 \]
-注意我们甚至\emph{无需事先假设 $\chi$ 连续}：因为任意 $\chi \in \Delta(A)$ 必满足 $\chi(1) = 1$ 且 $a - \chi(a)1 \in \ker\chi$ 必不可逆（否则 $1 \in \ker\chi$），故 $\chi(a) \in \sigma_A(a)$，立得自动连续界 $|\chi(a)| \le r(a) \le \|a\|$ 且 $\|\chi\|_{A^*} = 1$。而且映射 $\chi \mapsto \ker\chi$ 建立起 $\Delta(A)$ 与 $A$ 的全体极大理想 $\operatorname{Max}(A)$ 之间的一一对应（若 $\mathfrak{m}$ 为极大理想，其闭包因不含可逆元开球 $B_1(1)$ 故仍为真理想，因此 $\mathfrak{m}$ 自动闭；商空间 $A/\mathfrak{m}$ 为 Banach 域，由 Gelfand--Mazur 定理~\ref{thm:ch13-gelfand-mazur}(2) 得 $A/\mathfrak{m} \cong \C$，商投影即为对应特征标 $\chi$）。
+注意我们甚至\emph{无需事先假设 $\chi$ 连续}：因为任意 $\chi \in \Delta(A)$ 必满足 $\chi(1) = 1$ 且 $a - \chi(a)1 \in \ker\chi$ 必不可逆（否则 $1 \in \ker\chi$），故 $\chi(a) \in \sigma_A(a)$，立得自动连续界 $|\chi(a)| \le r(a) \le \|a\|$ 且 $\|\chi\|_{A^*} = 1$。而且映射 $\chi \mapsto \ker\chi$ 建立起 $\Delta(A)$ 与 $A$ 的全体极大理想 $\operatorname{Max}(A)$ 之间的一一对应（若 $\mathfrak{m}$ 为极大理想，其闭包因与可逆元开球 $B_1(1)$ 不交 故仍为真理想，因此 $\mathfrak{m}$ 自动闭；商空间 $A/\mathfrak{m}$ 为 Banach 域，由 Gelfand--Mazur 定理~\ref{thm:ch13-gelfand-mazur}(2) 得 $A/\mathfrak{m} \cong \C$，商投影即为对应特征标 $\chi$）。
 
 进一步，$\Delta(A)$ 作为对偶闭单位球 $B_{A^*}$ 中的子集，由条件 $\chi(1) = 1$ 与 $\chi(ab) - \chi(a)\chi(b) = 0$（$\forall a, b \in A$）截出，因而在弱$^*$ 拓扑 $\sigma(A^*, A)$ 下必为闭集——由 Banach--Alaoglu 定理（定理~\ref{thm:ch11-banach-alaoglu}），\textbf{$\Delta(A)$ 是非空紧致 Hausdorff 空间}。定义 \idxtarget{idx:gelfand_transform}\textbf{Gelfand 变换} $\Gamma : A \to C(\Delta(A))$ 为
 \[
@@ -107,9 +107,9 @@ $C^*$-恒等式~\eqref{eq:ch13-cstar-id} 对范数施加了极强约束：它不
 \end{tikzcd}
 \end{adjustbox}
 \]
-其中紧 Hausdorff 空间上的连续映射 $\phi : K_1 \to K_2$ 精确对应拉回 $*$-同态 $\phi^* : C(K_2) \to C(K_1)$，而空集 $\emptyset$ 对应零代数 $\{0\}$、单点空间对应 $\C$、闭子集对应闭理想商、开子集 $U \subseteq K$ 对应闭理想 $C_0(U) \trianglelefteq C(K)$；特别地，局部紧 Hausdorff 空间的稠密开嵌入即紧化对应于本质理想及其单位化扩张，这构成了非交换几何的出发点。
+其中紧 Hausdorff 空间上的连续映射 $\phi : K_1 \to K_2$ 精确对应拉回 $*$-同态 $\phi^* : C(K_2) \to C(K_1)$，而空集 $\emptyset$ 对应零代数 $\{0\}$、单点空间对应 $\C$、闭子集对应闭理想商、开子集 $U \subseteq K$ 对应闭理想 $C_0(U) \trianglelefteq C(K)$；特别地，局部紧 Hausdorff 空间 $U$ 的紧化 $K$ 对应于以 $C_0(U)$ 为本质理想的交换幺扩张 $C(K)$，这构成了非交换几何的出发点。
 
-作为直接推论，即便在\textbf{非交换}幺 $C^*$-代数 $A$ 中，任意单个\textbf{正规元} $a$（满足 $a^* a = a a^*$）与 $1$ 生成的闭 $*$-子代数 $C^*(1, a)$ 都是交换的，且求值映射 $\chi \mapsto \chi(a)$ 将 $\Delta(C^*(1, a))$ 同胚映为 $\sigma_A(a)$（注：子 $C^*$-代数中的谱与大代数谱恒相等，称为\textbf{谱不变性}）。由此立即导出第~12.3 节所调用的\textbf{连续函数演算}：
+作为直接推论，即便在\textbf{非交换}幺 $C^*$-代数 $A$ 中，任意单个\textbf{正规元} $a$（满足 $a^* a = a a^*$）与 $1$ 生成的闭 $*$-子代数 $C^*(1, a)$ 都是交换的，且求值映射 $\chi \mapsto \chi(a)$ 将 $\Delta(C^*(1, a))$ 同胚映为 $\sigma_A(a)$（注：含同一单位元的 $C^*$-子代数中的谱与大代数谱相等，称为\textbf{谱不变性}）。这里可直接验证所需的谱不变性。若 $\lambda=\chi(a)$，在 $\Delta(C^*(1,a))$ 上取 $f_n=\max\{0,1-n|\widehat a-\lambda|\}$，其原像 $b_n$ 满足 $\|b_n\|=1$ 且 $\|(a-\lambda 1)b_n\|\le 1/n$，所以 $a-\lambda 1$ 在 $A$ 中不可逆。反向包含显然，而特征标由它在 $a$ 上的值唯一决定。由此得到第~12.3 节所调用的\textbf{连续函数演算}：
 
 \begin{corollary}[连续函数演算]\label{cor:ch13-cont-fc}
   设 $a$ 为幺 $C^*$-代数 $A$ 中的正规元。存在唯一的等距 $*$-同构
@@ -130,10 +130,12 @@ $C^*$-恒等式~\eqref{eq:ch13-cstar-id} 对范数施加了极强约束：它不
 \begin{definition}[正元、正泛函与态]\label{def:ch13-pos-state}
   \idxtarget{idx:cstar_state}设 $A$ 为幺 $C^*$-代数。
   \begin{enumerate}[leftmargin=1.8em]
-    \item 元素 $a \in A$ 称为\textbf{正元}（positive element），记 $a \ge 0$，若 $a = a^*$ 且 $\sigma_A(a) \subseteq [0, \infty)$。由推论~\ref{cor:ch13-cont-fc} 施加函数 $\sqrt{t}$，正元等价于存在唯一正平方根 $a^{1/2} \ge 0$ 使 $a = (a^{1/2})^2$（也等价于 $a = b^* b$，$b \in A$）。
+    \item 元素 $a \in A$ 称为\textbf{正元}（positive element），记 $a \ge 0$，若 $a = a^*$ 且 $\sigma_A(a) \subseteq [0, \infty)$。由推论~\ref{cor:ch13-cont-fc} 施加函数 $\sqrt{t}$，正元等价于存在唯一正平方根 $a^{1/2} \ge 0$ 使 $a = (a^{1/2})^2$，也等价于 $a = b^* b$，其中 $b \in A$。
     \item 线性泛函 $\omega : A \to \C$ 称为\textbf{正泛函}，若对一切 $a \in A$ 均有 $\omega(a^* a) \ge 0$。若正泛函还满足归一化条件 $\omega(1) = 1$，则称 $\omega$ 为 $A$ 上的\textbf{态}（state）。全体态构成 $B_{A^*}$ 中的弱$^*$ 紧凸子集 $\mathcal{S}(A)$，其 Krein--Milman 极点（定理~\ref{thm:ch11-krein-milman}）称为\textbf{纯态}（pure states）。
   \end{enumerate}
 \end{definition}
+
+说明为何 $b^*b$ 总是正元。对自伴元 $x$，由连续函数演算知 $x\ge0$ 等价于某个 $r\ge0$ 满足 $\|r1-x\|\le r$，故正元对加法封闭。取 $h=\max\{-b^*b,0\}$（连续函数演算），令 $c=bh$，则 $c^*c=-h^3\le0$。又 $cc^*$ 与 $c^*c$ 的非零谱相同，故 $cc^*\le0$（若 $1-uv$ 可逆，则 $(1-vu)^{-1}=1+v(1-uv)^{-1}u$）。写 $c=x+iy$，其中 $x,y$ 自伴，则 $0\ge c^*c+cc^*=2(x^2+y^2)\ge0$，从而 $h=0$，即 $b^*b\ge0$。
 
 正泛函在幺 $C^*$-代数上具有三条基本性质：(1) \textbf{半内积 Cauchy--Schwarz 不等式}：$|\omega(a^* b)|^2 \le \omega(a^* a)\,\omega(b^* b)$ 且 $\omega(a^*) = \overline{\omega(a)}$（由 $\omega((a + t b)^*(a + tb)) \ge 0$ 对任意 $t \in \C$ 成立立得）；(2) \textbf{自动有界}：$\|\omega\|_{A^*} = \omega(1)$（证：对任意 $a \in A$，因 $\|a\|^2 1 - a^* a \ge 0$ 有 $\omega(a^* a) \le \|a\|^2 \omega(1)$，结合 $|\omega(a)|^2 = |\omega(1^* a)|^2 \le \omega(1)\,\omega(a^* a) \le \|a\|^2 \omega(1)^2$ 即得）；(3) \textbf{关键左乘控制界}：对一切 $a, b \in A$，
 \begin{equation}\label{eq:ch13-gns-bound}
@@ -143,7 +145,7 @@ $C^*$-恒等式~\eqref{eq:ch13-cstar-id} 对范数施加了极强约束：它不
 
 \subsection{GNS 构造与非交换 Gelfand--Naimark 定理}
 
-量子力学中一个密度矩阵或期待值泛函 $\omega$，本身就蕴含着重构整个 Hilbert 态空间的全部信息，这就是算子代数中的 \textbf{GNS 构造}：
+给定可观测量代数 $A$ 和态 $\omega$，可以在酉等价意义下唯一重构实现该态的循环表示，这就是算子代数中的 \textbf{GNS 构造}：
 
 \begin{theorem}[GNS 表示构造定理（Gelfand--Naimark--Segal）]\label{thm:ch13-gns}
   \idxtarget{idx:gns_construction}设 $\omega$ 为幺 $C^*$-代数 $A$ 上的任意态。则存在三元组 $(\mathcal{H}_\omega, \pi_\omega, \Omega_\omega)$，其中 $\mathcal{H}_\omega$ 为 Hilbert 空间，$\pi_\omega : A \to \mathcal{B}(\mathcal{H}_\omega)$ 为保单位 $*$-同态（称为\textbf{表示}），$\Omega_\omega \in \mathcal{H}_\omega$ 为单位\textbf{循环向量}（即 $\overline{\pi_\omega(A)\Omega_\omega} = \mathcal{H}_\omega$），使得
@@ -277,7 +279,7 @@ $C^*$-代数只要求范数闭，常常缺少足够的投影（例如 $C([0,1])$
   \[
     \sum_{k=1}^{n} \|A x_k - T x_k\|^2 = \bigl\|A^{\oplus n}\tilde{x} - T^{\oplus n}\tilde{x}\bigr\|_{\widetilde{\mathcal{H}}}^2 < \varepsilon^2.
   \]
-  这就证明了 $T \in \overline{M}^{\mathrm{SOT}}$，证毕。
+  这就证明了 $T \in \overline{M}^{\mathrm{SOT}}$。同一论证对可数直和及平方可和向量族 $(x_k)$ 仍成立，因为交换性可逐个矩阵元检验。于是 $\sum_k\|(A-T)x_k\|^2$ 可任意小，配合 Cauchy--Schwarz 不等式便同时控制有限多个超弱半范数（把各向量族并成一列）。故超弱闭包也等于 $M''$。
 \end{proof}
 
 与双交换子定理配套的 Kaplansky 稠密性定理进一步保证，SOT 逼近可以在\textbf{不放大算子范数}的前提下完成：
@@ -294,7 +296,7 @@ $C^*$-代数只要求范数闭，常常缺少足够的投影（例如 $C([0,1])$
   \idxtarget{idx:factor_classification}设 $M \subseteq \mathcal{B}(\mathcal{H})$ 为 von Neumann 代数，其\textbf{中心}为 $Z(M) \coloneqq M \cap M'$。若 $Z(M) = \C I$，则称 $M$ 为\textbf{因子}（factor）。在 $M$ 的投影格 $\mathcal{P}(M) = \{p \in M \mid p^2 = p = p^*\}$ 上定义 \textbf{Murray--von Neumann 等价}：$p \sim q$ 当且仅当存在部分等距 $v \in M$ 使 $v^* v = p$ 且 $v v^* = q$；据此在 $\mathcal{P}(M)$ 上定义预序 $p \precsim q \iff \exists q_0 \le q,\, p \sim q_0$，它在等价类商集 $\mathcal{P}(M)/\!\sim$ 上诱导偏序关系。称投影 $p$ \textbf{有限}，若不存在真子投影 $q < p$ 使 $q \sim p$（Dedekind 有限性）；称非零投影 $p$ \textbf{极小}，若 $0 < q \le p \Rightarrow q = p$。
 \end{definition}
 
-在因子中，任意两个投影总可比较（$p \precsim q$ 或 $q \precsim p$），而一般 von Neumann 代数则可唯一中心分解为四大纯型直和 $M = M P_{\mathrm{I}} \oplus M P_{\mathrm{II}_1} \oplus M P_{\mathrm{II}_\infty} \oplus M P_{\mathrm{III}}$。对因子而言，恰好落入如下四类之一：
+在因子中，任意两个投影总可比较（$p \precsim q$ 或 $q \precsim p$），而一般 von Neumann 代数则可唯一中心分解为四大纯型直和 $M = M P_{\mathrm{I}} \oplus M P_{\mathrm{II}_1} \oplus M P_{\mathrm{II}_\infty} \oplus M P_{\mathrm{III}}$。对因子而言，恰好落入如下四类之一（表中相对维数按可分 Hilbert 空间列出）：
 
 \begin{table}[H]
   \centering
@@ -378,7 +380,7 @@ if __name__ == "__main__":
     gns_construct(np.diag([0.5, 0.3, 0.2]).astype(complex), "Mixed rk3")
 \end{pythoncode}
 
-  \textbf{现象解读}：输出清晰验证了 GNS 构造的商空间几何规律 $\dim \mathcal{H}_\omega = 3\,\operatorname{rank}(\rho)$ 与 $\dim N_\omega = 9 - 3\,\operatorname{rank}(\rho)$：对秩 $1$ 纯态，高达 $6$ 维的左核理想 $N_\omega$ 被商去，所得表示空间 $\mathcal{H}_\omega \cong \C^3$ 恰为不可约定义表示；对秩 $2$ 混合态得到 $6$ 维可约表示（$\C^3 \oplus \C^3$）；对满秩混合态 $N_\omega = \{0\}$，GNS 空间恰为 $9$ 维 Hilbert--Schmidt 空间 $\C^3 \otimes \C^3$。三种情形下 $\|\Omega_\omega\| = 1.00000$，且 GNS 期望与量子纯化期望均以机器精度（$0$ 至 $5.55\times 10^{-16}$）精确复现 $\operatorname{Tr}(\rho X)$；由此可见，\textbf{量子信息中的混合态纯化正是 GNS 构造的有限维特例}。
+  \textbf{现象解读}：输出清晰验证了 GNS 构造的商空间几何规律 $\dim \mathcal{H}_\omega = 3\,\operatorname{rank}(\rho)$ 与 $\dim N_\omega = 9 - 3\,\operatorname{rank}(\rho)$：对秩 $1$ 纯态，高达 $6$ 维的左核理想 $N_\omega$ 被商去，所得表示空间 $\mathcal{H}_\omega \cong \C^3$ 恰为不可约定义表示；对秩 $2$ 混合态得到 $6$ 维可约表示（$\C^3 \oplus \C^3$）；对满秩混合态 $N_\omega = \{0\}$，GNS 空间恰为 $9$ 维 Hilbert--Schmidt 空间 $\C^3 \otimes \C^3$。三种情形下 $\|\Omega_\omega\| = 1.00000$，且 GNS 期望与量子纯化期望均以机器精度（$0$ 至 $5.55\times 10^{-16}$）精确复现 $\operatorname{Tr}(\rho X)$；映射 $[B]\mapsto\operatorname{vec}(B\rho^{1/2})$ 将 GNS 空间等距映到纯化矢量在 $X\otimes I_3$ 作用下生成的循环子空间。只有满秩时，这个子空间才是整个 $\C^3\otimes\C^3$。
 \end{codemirror}
 
 \begin{masterbox}[知识脉络与跨章联系：算子代数框架]
@@ -414,6 +416,6 @@ if __name__ == "__main__":
 
   \item \codeex
     编写 Python 脚本完成以下两项算子代数数值验证：
-    (a) 在 $M_5(\C)$ 中考察 $5$ 维含幺 $*$-子代数 $M = \{\operatorname{diag}(A, A, b) \mid A \in M_2(\C),\, b \in \C\}$。把交换方程 $X B_j - B_j X = 0$ 写成 Kronecker 线性方程组并用 SVD 求出交换子 $M'$ 的一组基，再同理求 $M''$ 的基，验证 $\dim M = \dim M' = \dim M'' = 5$ 且子空间重合误差 $< 10^{-14}$（有限维双交换子定理实测）；
+    (a) 在 $M_5(\C)$ 中考察 $5$ 维含幺 $*$-子代数 $M = \{\operatorname{diag}(A, A, b) \mid A \in M_2(\C),\, b \in \C\}$。把交换方程 $X B_j - B_j X = 0$ 写成 Kronecker 线性方程组并用 SVD 求出交换子 $M'$ 的一组基，再同理求 $M''$ 的基，验证 $\dim M = \dim M' = \dim M'' = 5$ 且 $M''$ 与 $M$ 的子空间重合误差 $< 10^{-14}$（有限维双交换子定理实测）；
     (b) 在有限维截断空间 $\C^N$ 上用切片移位近似 $\ell^2(\N)$ 的右移位 $S$ 与左移位 $S^*$：取归一化衰减矢量 $x_j \propto j^{-3/2}$ 与 $y_j \propto j^{-6/5}$，对 $k \in \{1, 5, 20, 60, 200\}$ 选取同步增长的截断维数 $N = \max(1000, 40k)$ 以维持渐近窗口 $k \ll N$，对比 $\|(S^*)^k x\|_2$、$\|S^k x\|_2$ 与 $|\langle y, S^k x\rangle|$，并与固定维数 $N = 200$ 上幂零截断阵 $S_{200}^{200} = 0$ 对照，说明为何 SOT 与 WOT 的严格分离是真正的无穷维现象。
 \end{exercises}

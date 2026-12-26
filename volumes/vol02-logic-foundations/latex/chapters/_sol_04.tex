@@ -21,7 +21,7 @@
 \begin{solution}[\ref{ex:ch4-3}]
   \textbf{(1) $\mathrm{Th}(\Z,<)$ 无 QE}：考察含两自由变元的公式 $\varphi(x,y)\coloneqq \exists z\,(x < z \land z < y)$（即“$x,y$ 之间存在元素”）。在 $\Z$ 中取两对元素 $(0,1)$ 与 $(0,2)$：它们均满足 $x < y$ 且 $x\neq y$，故在语言 $\{<\}$ 中满足完全相同的无量词公式。然而 $\Z\not\models\varphi(0,1)$ 而 $\Z\models\varphi(0,2)$。因此 $\varphi(x,y)$ 不等价于任何无量词公式。
 
-  \textbf{(2) $\mathrm{Th}(\Z,<,S,P,0)$ 有 QE}：任意闭项/多项式型项均化归为 $S^k(x)$ 或 $S^k(0)$（$k\in\Z$，负幂代表 $P^{|k|}$）。单个存在公式 $\exists x\,\psi(x,\vec{y})$ 化为有限合取：含 $x$ 的原子（或其否定）全部可化简为
+  \textbf{(2) $\mathrm{Th}(\Z,<,S,P,0)$ 有 QE}：任意闭项/多项式型项均化归为 $S^k(x)$ 或 $S^k(0)$（$k\in\Z$，负幂代表 $P^{|k|}$）。对 $\exists x\,\psi(x,\vec{y})$ 先将无量词部分写成析取范式，逐个处理合取分支。保留不含 $x$ 的条件，按偏移量直接判定两端都含 $x$ 的比较，其他含 $x$ 的原子（或其否定）全部可化简为
   \[
     x = t_i,\qquad S^k(x) < t_j,\qquad t_\ell < S^k(x)
   \]
@@ -30,7 +30,6 @@
     \item 若存在等式 $x = t_i$，直接将全部 $x$ 替换为 $t_i$，量词瞬间消除；
     \item 否则仅含有限组严格下界 $L_a < x$（$a\in I$）与有限组严格上界 $x < U_b$（$b\in J$）。在离散无端点线性序 $(\Z,<,S,P,0)$ 中：若 $I$ 或 $J$ 为空则存在性恒真（$\top$）；若均非空，存在整数 $x$ 严格夹在所有 $L_a$ 与 $U_b$ 之间，当且仅当每个下界到每个上界至少相距 $2$，即无量词公式 $\bigwedge_{a\in I}\bigwedge_{b\in J} S(L_a) < U_b$。
   \end{itemize}
-  （注：亦可用引理~\ref{lem:ch4-qe-crit} 检验公共子结构延拓：子结构对 $S,P$ 封闭故含整个 $\Z$-拷贝，任意新 $\Z$-拷贝均可无冲突插入。）
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-4}]
@@ -74,7 +73,7 @@ def fm_eliminate(ineqs, var_idx):
     for r in out:
         if all(v == 0 for v in r[:-1]):
             if r[-1] < 0:
-                return [(Fraction(0), Fraction(-1))]
+                return [(Fraction(0),) * (len(r)-1) + (Fraction(-1),)]
             continue
         cleaned.append(r)
     return list(set(cleaned))

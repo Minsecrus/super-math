@@ -125,7 +125,7 @@ t^\top C_\times
 \end{aligned}
 $$
 
-由于 $G^{-1}(C_2)\in\{0,1\}^{N\times N}$ 每个矩阵元皆为 $0$ 或 $1$，其任意一列与 $e_1^\top$ 的内积绝对值至多 $N\|e_1\|_\infty$。结合三角不等式立得 (19.2)。对于 $\mathrm{NAND}$ 门，$t^\top(G-C_\times) \equiv (1-\mu_1\mu_2)t^\top G - e_\times^\top\pmod q$，噪声范数界与 $C_\times$ 完全相同。解密时取 $C$ 末块中对应 $2^k$（$k\coloneqq\lfloor\log_2 q\rfloor-1$，故 $0\le k\le \ell-1$ 且 $q/4<2^k\le q/2$；当 $q=2^\ell$ 时即末列 $2^{\ell-1}=q/2$）的那一列 $c^*$，因 $t_{n+1}=1$ 有 $t^\top c^*\equiv \mu\cdot 2^k + (e_C)_*\pmod q$，且 $\|2^k\|_q=2^k$；只要 $\|e_C\|_\infty < 2^{k-1}$（当 $q=2^\ell$ 时即 $\|e_C\|_\infty<q/4$），由圆周三角不等式比较圆周距离 $\|t^\top c^*\|_q$ 与 $2^{k-1}$ 即可精确读出 $\mu$。
+由于 $G^{-1}(C_2)\in\{0,1\}^{N\times N}$ 每个矩阵元皆为 $0$ 或 $1$，其任意一列与 $e_1^\top$ 的内积绝对值至多 $N\|e_1\|_\infty$。结合三角不等式立得 (19.2)。对于 $\mathrm{NAND}$ 门，$t^\top(G-C_\times) \equiv (1-\mu_1\mu_2)t^\top G - e_\times^\top\pmod q$，噪声范数界与 $C_\times$ 完全相同。对明文仍为比特的密文，解密时取 $C$ 末块中对应 $2^k$（$k\coloneqq\lfloor\log_2 q\rfloor-1$，故 $0\le k\le \ell-1$ 且 $q/4<2^k\le q/2$；当 $q=2^\ell$ 时即末列 $2^{\ell-1}=q/2$）的那一列 $c^*$，因 $t_{n+1}=1$ 有 $t^\top c^*\equiv \mu\cdot 2^k + (e_C)_*\pmod q$，且 $\|2^k\|_q=2^k$；只要 $\|e_C\|_\infty < 2^{k-1}$（当 $q=2^\ell$ 时即 $\|e_C\|_\infty<q/4$），由圆周三角不等式比较圆周距离 $\|t^\top c^*\|_q$ 与 $2^{k-1}$ 即可精确读出 $\mu$。
 
 (2) 在右结合乘法链中，每次放在左操作数位置的均为新鲜密文 $C_{\mathrm{fresh},j}$（$\mu_j\in\{0,1\}$ 且 $\|e_{\mathrm{fresh},j}\|_\infty\le B_{\mathrm{fresh}}$），因此由 (19.2) 得递推
 
@@ -136,7 +136,7 @@ $$
 
 归纳即得 $\|e^{(d)}\|_\infty \le (d N + 1) B_{\mathrm{fresh}}$。 $\blacksquare$
 
-若待求值电路深度超过预设的分层噪声预算，则需借助 Gentry **自举技术**（bootstrapping）：在公钥中额外附上私钥比特的加密副本（循环安全假设），每当密文噪声逼近 $q/4$ 之前，在密文域内同态执行该方案自身的**解密电路**（例如把浅层解密电路由 Barrington 定理译为多项式长度置换矩阵右结合连乘，利用定理 19.6(2) 仅耗多项式噪声），即可将老密文刷新为保持同一明文、噪声重回初始小界的新鲜密文，实现无界深度全同态计算。
+若待求值电路深度超过预设的分层噪声预算，则需借助 Gentry **自举技术**（bootstrapping）：在公钥中额外附上私钥比特的加密副本（循环安全假设），在密文仍能正确解密时，在密文域内同态执行该方案自身的**解密电路**（例如把浅层解密电路由 Barrington 定理译为多项式长度置换矩阵右结合连乘，利用定理 19.6(2) 仅耗多项式噪声），若求值后的噪声还允许继续执行至少一层门，就能反复刷新密文，保持同一明文并实现任意深度的全同态计算。
 
 
 
@@ -150,16 +150,22 @@ $$
 | BGV / BFV | $R_q={\mathbb{Z}}_q[X]/(X^n+1)$ | 乘积（需模切换） | 需重线性化 |
 | GSW FHE | ${\mathbb{Z}}_q^{(n+1)\times N}$ 小工具 | 不对称准线性 | 无（特征值） |
 
-> [!IMPORTANT] 引理 19.7（模数切换的噪声等比缩放）
-> 设 $q > p \ge 2$，秘密向量 $s\in{\mathbb{Z}}^n$ 满足 $\|s\|_1 \le B_s$。给定满足 $\langle c, s\rangle \equiv m + e\pmod q$ 的整数密文 $c\in{\mathbb{Z}}_q^{n+1}$，置 $c' \coloneqq \lfloor \frac{p}{q} c \rceil \in {\mathbb{Z}}_p^{n+1}$（逐分量四舍五入至最近整数，若需保留明文奇偶模 $2$ 则取同余类内最近整数）。则舍入误差 $\delta \coloneqq c' - \frac{p}{q} c$ 满足 $\|\delta\|_\infty \le 1/2$（保奇偶时 $\le 1$），从而新密文噪声满足
+> [!IMPORTANT] 引理 19.7（模数切换的噪声界）
+> 设 $q>p\ge 2$，$s\in{\mathbb{Z}}^{n+1}$。给定满足 $\langle c,s\rangle\equiv m+e\pmod q$ 的密文 $c\in{\mathbb{Z}}_q^{n+1}$，取其整数代表，逐分量舍入到最近整数，令 $\tilde c\coloneqq \lfloor\frac pq c\rceil$，$c'\coloneqq\tilde c\bmod p$。记 $\|u\|_p=\min_{j\in{\mathbb{Z}}}|u-jp|$（$u\in{\mathbb{R}}$），则
 >
 > $$
-> \bigl|\langle c', s\rangle \bmod p - \tfrac{p}{q}(m + e)\bigr| \le \tfrac{1}{2}\|s\|_1.
+> \bigl\|\langle c',s\rangle-\tfrac pq(m+e)\bigr\|_p\le\tfrac12\|s\|_1.
 > $$
 >
-> 只要新模数 $p$ 满足 $\frac{p}{q}|e| + \frac{1}{2}\|s\|_1 < p/4$（即把绝对噪声界从 $q$ 尺度等比压缩至 $p$ 尺度而相对信噪比几乎保持），即可在无需秘密密钥的情况下完成模数压缩。
+> 特别地，若 $p,q$ 均为偶数，$m=\mu q/2$，$\mu\in\{0,1\}$，则只要 $\frac pq|e|+\frac12\|s\|_1<p/4$，切换后的密文便可按新中心 $0,p/2$ 正确解密。
 
-**证明.** 由定义 $c' = \frac{p}{q} c + \delta$（$\|\delta\|_\infty \le 1/2$），两端与 $s$ 作内积得 $\langle c', s\rangle = \frac{p}{q}\langle c, s\rangle + \langle \delta, s\rangle$。因为 $\langle c, s\rangle = kq + m + e$ 对某整数 $k$ 成立，故 $\langle c', s\rangle = kp + \frac{p}{q}(m+e) + \langle\delta, s\rangle$。模 $p$ 约简精确消去 $kp$，而 Hölder 不等式给出 $|\langle \delta, s\rangle| \le \|\delta\|_\infty \|s\|_1 \le \frac{1}{2}\|s\|_1$，即证结论。 $\blacksquare$
+**证明.** 令 $\delta=\tilde c-\frac pq c$，则 $\|\delta\|_\infty\le 1/2$。由 $\langle c,s\rangle=kq+m+e$（$k\in{\mathbb{Z}}$）得到
+
+$$
+\langle\tilde c,s\rangle=kp+\tfrac pq(m+e)+\langle\delta,s\rangle.
+$$
+
+取模 $p$ 下的圆周距离，右端的 $kp$ 不影响距离，舍入项满足 $|\langle\delta,s\rangle|\le\|\delta\|_\infty\|s\|_1\le\frac12\|s\|_1$。当 $m=\mu q/2$ 时，再用三角不等式，便得新密文距 $\mu p/2$ 至多 $\frac pq|e|+\frac12\|s\|_1$。 $\blacksquare$
 
 ## 19.3 后量子密码版图与高级密码原语前沿
 
@@ -177,7 +183,7 @@ $$
 >
 > - *Lamport 一次性签名（OTS）*：对 $b$ 位消息摘要，私钥为 $2b$ 个独立随机串 $(x_{i,0}, x_{i,1})$，公钥为哈希像 $(y_{i,0}, y_{i,1})\coloneqq(H(x_{i,0}), H(x_{i,1}))$；签名位串 $m=(m_1,\dots,m_b)$ 时揭露半数原像 $(x_{1,m_1},\dots,x_{b,m_b})$，验证者逐位比对哈希值。单向性直接保证单次使用不可伪造（Winternitz OTS 进一步以长度 $w$ 的哈希链显著缩短签名）。
 > - *Merkle 认证树*：把 $2^h$ 个独立 OTS 公钥作为叶节点构建深度 $h$ 的二叉树哈希，以单一根哈希作为长期公钥；每次签名附带所用 OTS 公钥与长 $h$ 的兄弟哈希认证路径，但须严格维护叶索引状态以防重用。
-> - *无状态超树（SPHINCS+ / SLH-DSA）*：将多层 Merkle 树嵌套为总叶数逾 $2^{60}$ 的虚拟超树，并在最底层配备少量次签名（FORS）；每次签名由消息与私钥经伪随机函数确定性选出一片随机叶，碰撞概率可忽略，从而彻底摆脱状态同步隐患并成为标准化后量子无状态哈希签名方案。
+> - *无状态超树（SPHINCS+ / SLH-DSA）*：将多层 Merkle 树嵌套为虚拟超树，在最底层配备少量次签名（FORS）。签名时由消息摘要中的相应比特选取底层树与叶位置，无须跨次记录叶索引。
 > 3. **基于同源的密码概览**（Isogeny-based Cryptography）：依托有限域 $\mathbb{F}_{p^2}$ 上**超奇异椭圆曲线**（衔卷六第 3 章）之间低次有理同态——**同源映射**（isogeny）——所构成的 Ramanujan 扩图（第 6 章）上的寻路困难性。同源体制以极短密钥与密文尺寸著称；早期在协议中公开特定挠点像的密钥交换方案（SIDH / SIKE）已于 2022 年被 Castryck–Decru 等人借助高维阿贝尔簇中的 Kani 定理在经典多项式时间内攻破，当代研究遂转向不泄露挠点辅助信息的无挠点协议（例如利用四元数代数理想与 Deuring 对应构造的极短签名方案 SQIsign）。
 
 
@@ -207,7 +213,7 @@ $$
 
 > [!WARNING] 格算法与同态加密的三类典型陷阱
 > 1. **混淆实可逆与幺模整可逆**：对基矩阵右乘行列式为 $2$ 的整矩阵（如将某列乘 $2$）虽不改变实张成空间 ${\mathbb{R}}^n$，却使基本体积翻倍并丢失原格一半陪集；一切格基变换必须严格限于 $\mathrm{GL}_n({\mathbb{Z}})$。
-> 2. **忽视模 $q$ 圆周拓扑与噪声边界**：在模 $q=64$ 下收到 $61$ 时，普通整数距离 $|61-0|=61$ 极大，但圆周距离 $\|61\|_{64}=3$ 极小，解密必须采用圆周距离；此外，自举刷新只能在当前密文尚未越过 $q/4$ 边界前执行，已经越界的密文自举后只会保留翻转后的错误比特。
+> 2. **忽视模 $q$ 圆周拓扑与噪声边界**：在模 $q=64$ 下收到 $61$ 时，普通整数距离 $|61-0|=61$ 极大，但圆周距离 $\|61\|_{64}=3$ 极小，解密必须采用圆周距离；此外，自举以当前解密结果为准，若越界已导致错误判决，刷新也会保留该错误比特。
 > 3. **将 Ring-LWE 直接等同于标准 LWE**：尽管 Ring-LWE 可借负包裹 NTT 加速，其展开矩阵的行间存在强代数耦合，不能仅由矩阵展开推出其安全性等价于一般 LWE，须明确建立在理想格困难假设之上。
 
 ## 19.4 算法实现：Python LWE 与 GSW 同态噪声追踪
@@ -293,7 +299,7 @@ print(f"GSW chain ||e||_inf (d=0..3): {norms}, NAND(1,1)={gsw_dec(C_nand)}")
 
 1. **19.1** **[进阶]**  设模数 $q=64$，定义模 $q$ 圆周距离 $\|a\|_q \coloneqq \min_{k\in{\mathbb{Z}}}|a-kq|$。证明圆周距离满足三角不等式 $\|a+b\|_q \le \|a\|_q + \|b\|_q$；进而判断：当两份 LWE 密文各自的绝对噪声满足 $|e_1|, |e_2|\le 7$ 时，其和能否在最近中心译码下保证无误？若放宽至 $|e_1|,|e_2|\le 8$ 会发生什么？
 2. **19.2** **[基础]**  设满秩格 $\Lambda = \mathcal{L}(B) \subset {\mathbb{R}}^n$（$B\in\GL_n({\mathbb{R}})$）。(a) 证明对偶格满足 $\Lambda^* = \mathcal{L}(B^{-\top})$、$(\Lambda^*)^* = \Lambda$ 与 $\det(\Lambda^*) = \det(\Lambda)^{-1}$；(b) 求二维格基 $B = \left(\begin{smallmatrix}2 & 1 \\ 0 & 3\end{smallmatrix}\right)$ 的对偶格基与对偶行列式，并核验 $\langle y, x\rangle \in {\mathbb{Z}}$。
-3. **19.3** **[基础]**  按定理 19.5 的 Regev 加密体制，取参数 $q = 128$、样本数 $m = 20$，假定公钥中每个误差项 $|e_i| \le 1$。(a) 证明对任意随机比特向量 $x\in\{0,1\}^m$ 均有 $|\langle e, x\rangle| \le 20 < 32 = q/4$，故解密 $100\%$ 正确；(b) 若 $m$ 增至 $40$ 而误差界仍为 $|e_i| \le 1$，试估算最坏噪声与均匀 $x$ 下的方差，说明为何实际参数选取只需按亚高斯界而非最坏界定 $q$。
-4. **19.4** **[进阶]**  按定理 19.6 的 GSW 方案验证同态门 $\mathrm{NAND}(\mu_1, \mu_2) = 1 - \mu_1\mu_2$：(a) 证明 $C_{\mathrm{NAND}} = G - C_1\cdot G^{-1}(C_2)\bmod q$ 确满足近似左特征方程 $t^\top C_{\mathrm{NAND}} \equiv (1 - \mu_1\mu_2) t^\top G + e_{\mathrm{NAND}}^\top\pmod q$ 并写出 $e_{\mathrm{NAND}}$ 的显式表达式；(b) 推导在仅用同态 $\mathrm{NAND}$ 门构建深度为 $d$ 的**平衡二叉树**电路时，左结合/右结合顺序下噪声上界增长的差异（对比最坏 $N^d B$ vs 链式 $(dN+1)B$）。
+3. **19.3** **[基础]**  按定理 19.5 的 Regev 加密体制，取参数 $q = 128$、样本数 $m = 20$，假定公钥中每个误差项 $|e_i| \le 1$。(a) 证明对任意随机比特向量 $x\in\{0,1\}^m$ 均有 $|\langle e, x\rangle| \le 20 < 32 = q/4$，故解密 $100\%$ 正确；(b) 若 $m$ 增至 $40$ 而误差界仍为 $|e_i| \le 1$，试估算最坏噪声与均匀 $x$ 下的方差，并用以均值为中心的集中不等式估计解密失败概率的上界。
+4. **19.4** **[进阶]**  按定理 19.6 的 GSW 方案验证同态门 $\mathrm{NAND}(\mu_1, \mu_2) = 1 - \mu_1\mu_2$：(a) 证明 $C_{\mathrm{NAND}} = G - C_1\cdot G^{-1}(C_2)\bmod q$ 确满足近似左特征方程 $t^\top C_{\mathrm{NAND}} \equiv (1 - \mu_1\mu_2) t^\top G + e_{\mathrm{NAND}}^\top\pmod q$ 并写出 $e_{\mathrm{NAND}}$ 的显式表达式；(b) 设新鲜密文的噪声范数至多为 $B$，分别推导深度为 $d$、有 $2^d$ 片叶子的满二叉树和每步左输入均为新鲜密文的 $d$ 级长链中，$\mathrm{NAND}$ 门的输出噪声上界。
 5. **19.5** **[挑战]**  设 Lamport 一次性签名使用理想随机预言机模型下的哈希函数 $H:\{0,1\}^\kappa\to\{0,1\}^\kappa$（$\kappa$ 为安全参数），签发一条 $b$ 比特消息 $m$。(a) 证明若攻击者能对另一条不同消息 $m' \neq m$ 伪造合法签名，则至少须在某一位 $i$ 处找到 $H(x'_{i, m'_i}) = y_{i, m'_i}$ 的原像；(b) 若同一个 Lamport 密钥对被误用于签发两条随机不同消息 $m^{(1)}, m^{(2)}$，计算攻击者可直接零哈希调用地伪造多少条新消息（期望意义下），说明“一次性”约束为何不可或缺。
-6. **19.6** **[编程]**  扩展第 19.4 节 Python 代码，完成以下实验：(a) 在 $q = 4096, n = 3$ 下验证二进制小工具分解 $G\cdot G^{-1}(M) \equiv M \pmod q$ 对随机矩阵 $M$ 精确成立；(b) 对全部 $4$ 组真值 $(\mu_1, \mu_2) \in \{0, 1\}^2$ 测试 GSW 的同态 $\mathrm{NAND}$ 门输出与噪声范数 $\|e_{\mathrm{NAND}}\|_\infty$；(c) 实测模数切换（引理 19.7）将 $q = 4096$ 压缩至 $p = 256$ 后，Regev 密文解密结果保持完全正确且噪声显著下降。
+6. **19.6** **[编程]**  扩展第 19.4 节 Python 代码，完成以下实验：(a) 在 $q = 4096, n = 3$ 下验证二进制小工具分解 $G\cdot G^{-1}(M) \equiv M \pmod q$ 对随机矩阵 $M$ 精确成立；(b) 对全部 $4$ 组真值 $(\mu_1, \mu_2) \in \{0, 1\}^2$ 测试 GSW 的同态 $\mathrm{NAND}$ 门输出与噪声范数 $\|e_{\mathrm{NAND}}\|_\infty$；(c) 实测模数切换（引理 19.7）将 $q = 4096$ 压缩至 $p = 256$ 后 Regev 密文的解密结果与噪声，并核验引理中的误差界。

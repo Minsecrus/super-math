@@ -8,7 +8,7 @@
 \[
   g_t(z) = \sqrt{z^2 + 4t},
 \]
-其中平方根取在 $\mathbb{H}$ 上保上半平面且满足 $g_t(z) = z + \frac{2t}{z} + O(|z|^{-2})$ 的解析分支。点 $z \in \mathbb{H}$ 在时刻 $t$ 被吞没当且仅当 $z^2 + 4t = 0$，即 $z = 2i\sqrt{t}$。故紧包为垂直狭缝 $K_t = (0, 2i\sqrt{t}]$，生成曲线为垂直射线 $\gamma(t) = 2i\sqrt{t}$。
+其中平方根取在 $\mathbb{H}\setminus(0,2i\sqrt t]$ 上保上半平面且满足 $g_t(z) = z + \frac{2t}{z} + O(|z|^{-2})$ 的解析分支。点 $z \in \mathbb{H}$ 在时刻 $t$ 被吞没当且仅当 $z^2 + 4t = 0$，即 $z = 2i\sqrt{t}$。故紧包为垂直狭缝 $K_t = (0, 2i\sqrt{t}]$，生成曲线为垂直射线 $\gamma(t) = 2i\sqrt{t}$。
 
 (b) 当 $W_t = c t$（先设 $c > 0$）时，令 $f_t(z) \coloneqq g_t(z) - c t$，则 $f_0(z) = z$ 且
 \[
@@ -125,49 +125,54 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-5}]
-以下分上界（对一切 $\gamma > 0$，含 $\gamma > 2$ 为空）与下界（$\gamma \in (0, 2)$）两部分完成证明。由域 Markov 性与紧穷竭，只需在严格内含紧正方形 $K \subset D = (0, 1)^2$ 上证明 $\dim_{\mathcal{H}}(T_\gamma \cap K) = (2 - \gamma^2/2)_+$（且 $\gamma > 2$ 时为空）。
+取开正方形 $U$ 使 $\overline U\subset D$，记 $r_n\coloneqq 2^{-n}$、$L_n\coloneqq\ln(1/r_n)$。以下只用充分大的 $n$，使所取圆周均在 $D$ 内。
 
-\textbf{第一步（覆盖上界与 $\gamma > 2$ 为空）}：固定任意小量 $\delta > 0$，选取多尺度序列 $r_n \coloneqq n^{-K_0}$（$K_0 > 2/\delta$ 待定足够大）。对每个 $n \ge 1$，将 $K$ 用边长为 $r_n / (\ln n)^2$ 的格点网 $\mathcal{G}_n$ 覆盖，网点数 $|\mathcal{G}_n| \asymp r_n^{-2}(\ln n)^4$。借助圆平均过程的联合连续模（类似 L\'evy 连续模：对任意 $\eta < 1/2$ 与 $\zeta, \varepsilon > 0$，几乎必然存在有限随机常数 $M$ 使 $|h_r(z) - h_s(w)| \le M(\ln\frac{1}{r})^\zeta \frac{(|z-w| + |r-s|)^\eta}{r^{\eta+\varepsilon}}$ 对 $r/s \in [1/2, 2]$ 一致成立），只要 $z \in T_\gamma \cap K$，对充分大 $n$ 必可在距 $z$ 不超过 $r_n / (\ln n)^2$ 的网点 $w \in \mathcal{G}_n$ 处保证 $h_{r_n}(w) \ge (\gamma - \delta)\ln(1/r_n)$。
+\textbf{第一步（覆盖上界）}。用边长 $r_n$ 的二进正方形覆盖 $U$。先控制一个方格内圆平均的振荡。对 $U$ 附近的 $z,w$，有
+\[
+  \Var\bigl(h_r(z)-h_r(w)\bigr)\le C\,|z-w|/r.
+\]
+事实上，对数核 $-\ln|x-y|$ 关于 $x$ 在 $\partial B(z,r)$ 上的平均为 $-\ln\max(r,|z-y|)$。当 $y\in\partial B(w,r)$ 时，它与 $-\ln r$ 相差至多 $\ln(1+|z-w|/r)$，而 Green 函数的光滑部分只贡献 $O(|z-w|)$。
 
-对单个网点 $w \in \mathcal{G}_n$，因 $h_{r_n}(w) \sim \mathcal{N}(0, \ln(1/r_n) + O(1))$，标准高斯尾界给出
+固定圆半径 $r_n$，把每个方格逐层四等分。第 $j$ 层小格中心与其父格中心间的圆平均之差为中心高斯变量，方差至多 $C2^{-j}$。这样的中心对至多有 $C4^{n+j}$ 个，故其中任一差的绝对值超过 $A\sqrt{(n+j)2^{-j}}$ 的概率至多为 $C4^{n+j}e^{-A^2(n+j)/(2C)}$。取 $A$ 足够大，此界对 $n,j\ge1$ 可和。由 Borel--Cantelli 引理及圆平均的连续性，几乎必然对充分大的 $n$，每个方格 $Q$ 及其中心 $w_Q$ 都满足
 \[
-  \Prob\Bigl(h_{r_n}(w) \ge (\gamma - \delta)\ln\frac{1}{r_n}\Bigr)
-  \le C\,r_n^{(\gamma - \delta)^2 / 2}.
+  \sup_{z\in Q}|h_{r_n}(z)-h_{r_n}(w_Q)|
+  \le A\sum_{j\ge1}\sqrt{(n+j)2^{-j}}=O(\sqrt n)=o(L_n).
 \]
-记 $N_n \coloneqq \sum_{w \in \mathcal{G}_n} \mathbf{1}_{\{h_{r_n}(w) \ge (\gamma-\delta)\ln(1/r_n)\}}$，其期望满足
-\[
-  \E[N_n] \le C\,r_n^{-2 + (\gamma - \delta)^2 / 2} (\ln n)^4.
-\]
-\begin{itemize}[leftmargin=1.5em]
-  \item 若 $\gamma > 2$，取 $\delta$ 使 $(\gamma - \delta)^2/2 > 2$，再选 $K_0$ 足够大使 $\sum_{n=1}^\infty \E[N_n] < \infty$。由 Markov 不等式与 Borel--Cantelli 引理，几乎必然仅有有限个 $n$ 满足 $N_n \ge 1$，故 $T_\gamma \cap K = \emptyset$ a.s.。
-  \item 若 $\gamma \in (0, 2]$，对任意维数测试指数 $s > 2 - \frac{(\gamma-\delta)^2}{2}$，用半径 $2 r_n / (\ln n)^2$ 的圆盘覆盖所有坏网点，其 $s$-维 Hausdorff 覆盖和的期望为
-  \[
-    \E\!\left[\sum_{w \text{ 坏}} \left(\frac{2 r_n}{(\ln n)^2}\right)^s\right]
-    \le C'\,r_n^{s - 2 + (\gamma-\delta)^2/2} (\ln n)^{4 - 2s}.
-  \]
-  选 $K_0$ 充分大使幂次 $K_0(s - 2 + (\gamma-\delta)^2/2) > 1$，则该期望关于 $n$ 可和。由 Borel--Cantelli 引理推知 $T_\gamma \cap K$ 的 $s$-维 Hausdorff 测度几乎必然为零。令 $\delta \downarrow 0$ 与 $s \downarrow 2 - \gamma^2/2$，即证 $\dim_{\mathcal{H}}(T_\gamma) \le 2 - \gamma^2/2$ a.s.。
-\end{itemize}
 
-\textbf{第二步（下界：GMC 质量分布原理 / Frostman 能量法）}：设 $\gamma \in (0, 2)$。由定理~\ref{thm:ch13-gmc-existence-cov}，亚临界 Liouville 测度 $\mu_\gamma$ 几乎必然满足 $\mu_\gamma(K) > 0$ 且完全支承于 $\gamma$-厚点集 $T_\gamma$ 上（即 $\mu_\gamma(K \setminus T_\gamma) = 0$）。欲由 Frostman 引理导出 $\dim_{\mathcal{H}}(T_\gamma \cap K) \ge 2 - \gamma^2/2$，只需对任意 $s \in (0, 2 - \gamma^2/2)$ 验证能量积分有限或等价地验证 $\mu_\gamma$ 局部质量对 $\mu_\gamma$-几乎所有点满足 H\"older 指数 $2 - \gamma^2/2$。
+固定 $0<\delta<\gamma$，保留满足 $h_{r_n}(w_Q)\ge(\gamma-\delta)L_n$ 的方格，记其数目为 $N_n$。每个 $\gamma$-厚点最终都落在保留的方格中。由 \eqref{eq:ch13-circ-cov}，各中心的圆平均方差为 $L_n+O(1)$，高斯尾界给出
+\[
+  \E[N_n]\le C r_n^{-2+(\gamma-\delta)^2/2}.
+\]
+若 $\gamma>2$，取 $\gamma-\delta>2$，则 $\sum_n\E[N_n]<\infty$，几乎必然最终无格可留，故 $T_\gamma\cap U=\emptyset$。若 $0<\gamma<2$，则对任意 $s>2-(\gamma-\delta)^2/2$，有 $\sum_n\E[N_n](\sqrt 2\,r_n)^s<\infty$。从任意尺度起取所有保留的方格便覆盖 $T_\gamma\cap U$，其 $s$ 维覆盖和随起始尺度趋细而趋于零。沿可数序列令 $\delta\downarrow0$，再以这样的 $U$ 可数穷竭 $D$，即得所求上界及 $\gamma>2$ 时的空集结论。
 
-直接借 Girsanov 根测度验证局部质量衰减：在以 $\mu_\gamma$ 倾斜的根测度 $\widehat{\Prob}$ 下采样典型点 $Z \in K$，按命题~\ref{prop:ch13-circle-average} 及其 Girsanov 漂移性质，条件场 $h$ 等于一个普通 GFF $\tilde{h}$ 加上对数奇点 $\gamma G_D(Z, \cdot) \approx -\gamma\ln|\cdot - Z|$。考察小圆盘 $B(Z, r)$ 上的量子质量：在尺度 $r$ 处，对数奇点贡献因子 $r^{-\gamma^2}$，同时共形协变律 \eqref{eq:ch13-lqg-coord} 给出背景面积缩放因子 $r^{\gamma Q} = r^{2 + \gamma^2/2}$，两因子相乘得
+\textbf{第二步（截断能量下界）}。设 $0<\gamma<2$，记 $\mu\coloneqq\mu_\gamma$。由定理~\ref{thm:ch13-gmc-existence-cov}，$\mu$ 几乎必然非零、无原子，且 $\mu(D\setminus T_\gamma)=0$。固定 $0<s<2-\gamma^2/2$，选取 $0<\delta<\gamma$ 使
 \[
-  \mu_\gamma\bigl(B(Z, r)\bigr)
-  \asymp r^{2 + \gamma^2/2 - \gamma^2}\,e^{\gamma \tilde{h}_r(Z)}\,\widetilde{M}_r
-  = r^{2 - \gamma^2/2}\,e^{\gamma \tilde{h}_r(Z)}\,\widetilde{M}_r.
+  b\coloneqq 2-s-\gamma^2+(\gamma-\delta)^2/2>0.
 \]
-由于 $\tilde{h}_r(Z) = o(\ln(1/r))$ a.s.（布朗运动大数律）且 $\ln \widetilde{M}_r = o(\ln(1/r))$，立即有
+对 $r=r_n$，在圆环 $r/3<|z-w|<r$ 上只计入满足 $h_{2r}(z)<(\gamma+\delta)L_n$ 的点对，记这些 $(z,w)\in U^2$ 构成的开集为 $E_n$。我们证明
 \[
-  \lim_{r\downarrow 0} \frac{\ln \mu_\gamma(B(Z, r))}{\ln r} = 2 - \frac{\gamma^2}{2} \qquad \text{$\mu_\gamma$-a.e.}
+  \E\!\iint_{E_n}|z-w|^{-s}\,\dd\mu(z)\,\dd\mu(w)\le C r_n^b.
 \]
-由几何测度论中的质量分布原理（Rogers--Taylor 密度定理，卷三第~5 章），若非零有限测度 $\mu_\gamma$ 支承于 $T_\gamma \cap K$ 且几乎处处具有局部维数 $2 - \gamma^2/2$，则必有 $\dim_{\mathcal{H}}(T_\gamma \cap K) \ge 2 - \gamma^2/2$ a.s.（若绕开 GMC 亦可在 $L^2$-截断好事件上对满足 $h_{r_n}(w) \approx \gamma\ln(1/r_n)$ 的二进网格计数直接做二阶矩能量估计，利用两点协方差 $G_D(x, y) \approx -\ln|x - y|$ 同样给出 $\E[\iint |x-y|^{-s}\dd\nu_n(x)\dd\nu_n(y)] < \infty$ 对一切 $s < 2 - \gamma^2/2$）。合并上下界即得 $\dim_{\mathcal{H}}(T_\gamma) = 2 - \gamma^2/2$ a.s.。
+
+先以 \eqref{eq:ch13-gmc-approx} 的近似测度 $\mu_{\gamma,\varepsilon}$ 代替 $\mu$，取 $\varepsilon<r/8$。在上述圆环内，两个小圆互不相交，故两点质量乘积的期望密度由 $C e^{\gamma^2 G_D(z,w)}\le C' r^{-\gamma^2}$ 控制。以这两个密度的乘积归一化后作高斯倾斜，$h_{2r}(z)$ 的方差仍为 $L_n+O(1)$，均值变为
+\[
+  \gamma\Cov\bigl(h_{2r}(z),h_\varepsilon(z)+h_\varepsilon(w)\bigr)
+  =2\gamma L_n+O(1),
+\]
+因为两个小圆都在 $B(z,2r)$ 内。于是倾斜后满足截断条件的概率至多为 $C r^{(\gamma-\delta)^2/2}$。再乘以圆环面积 $O(r^2)$ 和能量核上界 $(3/r)^s$ 即得所需估计，且常数与 $\varepsilon$ 无关。沿二进尺度令 $\varepsilon\downarrow0$，由开集上的弱收敛下界及 Fatou 引理，估计对 $\mu$ 仍成立。
+
+因 $\sum_n r_n^b<\infty$，上述截断能量之和几乎必然有限。令
+\[
+  F_m\coloneqq\{z\in T_\gamma\cap U:h_{2r_n}(z)<(\gamma+\delta)L_n,\ \forall n\ge m\}.
+\]
+由厚点定义，$F_m\uparrow T_\gamma\cap U$。若 $\mu(U)>0$，则某个 $F_m$ 有正质量。限制测度 $\mu|_{F_m}$ 的 $s$ 阶能量有限，因为距离小于 $r_m$ 的非重合点对已由上述圆环覆盖，较远处核有界，且对角线的乘积测度为零。由 Frostman 能量判据，$\dim_{\mathcal H}(T_\gamma)\ge s$。在可数穷竭中几乎必然有某个 $U$ 满足 $\mu(U)>0$，沿可数序列令 $s\uparrow2-\gamma^2/2$ 即得下界。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-6}]
 (a) 检验 Joukowsky 映射 $\Phi_{A_r}(z) = (z - 1) + \frac{r^2}{z - 1} + 1 + r^2 = z + \frac{r^2}{z - 1} + r^2$：
 \begin{itemize}[leftmargin=1.5em]
   \item 在半圆弧 $z = 1 + r e^{i\theta}$（$\theta \in (0, \pi)$）上，$\Phi_{A_r}(z) = 1 + r^2 + 2r\cos\theta \in \R$；
-  \item 对 $z \in \mathbb{H} \setminus A_r$，记 $z - 1 = \rho e^{i\theta}$（$\rho > r, \theta \in (0, \pi)$），则 $\operatorname{Im}\Phi_{A_r}(z) = (\rho - r^2/\rho)\sin\theta > 0$，且为 $\mathbb{H}\setminus A_r \to \mathbb{H}$ 的共形双射；
+  \item 对 $z \in \mathbb{H} \setminus A_r$，记 $z - 1 = \rho e^{i\theta}$（$\rho > r, \theta \in (0, \pi)$），则 $\operatorname{Im}\Phi_{A_r}(z) = (\rho - r^2/\rho)\sin\theta > 0$，反之，对 $w\in\mathbb H$，方程 $\zeta+r^2/\zeta=w-1-r^2$ 的两根之积为 $r^2$ 且均不在圆 $|\zeta|=r$ 上，故恰有一根模大于 $r$，由虚部公式它在上半平面。因此 $\Phi_{A_r}$ 为 $\mathbb{H}\setminus A_r \to \mathbb{H}$ 的共形双射；
   \item 满足归一化 $\Phi_{A_r}(0) = 0$ 与 $\Phi_{A_r}(z) = z + r^2 + O(|z|^{-1})$（$z \to \infty$）。
 \end{itemize}
 求导得 $\Phi_{A_r}'(z) = 1 - \frac{r^2}{(z - 1)^2}$，故 $\Phi_{A_r}'(0) = 1 - r^2$。代入 \eqref{eq:ch13-restriction-58}，立得弦向 $\mathrm{SLE}_{8/3}$ 撞击 $A_r$ 的精确理论概率为
@@ -176,7 +181,7 @@
 \]
 对 $r \in \{0.50, 0.65, 0.80\}$，精确理论值分别为 $0.1646$、$0.2905$ 与 $0.4719$。
 
-(b) 下面给出自包含 Python 验证程序：采用四段分级时间步长（近原点细步长 $\Delta t = 0.0015$ 精确分辨贴近实轴的掠碰，远端增步至总容时 $T \approx 36.5$ 确保曲线已远离凸起），通过逆狭缝映射生成 $\mathrm{SLE}_{8/3}$ 样本曲线，计算折线段到圆心 $\pm 1$ 的精确最短欧氏距离以利用对称性降低蒙特卡洛方差，并与 $\kappa = 4$ 对比：
+(b) 下面给出自包含 Python 验证程序：采用四段分级时间步长（近原点细步长 $\Delta t = 0.0015$ 精确分辨贴近实轴的掠碰，远端增步至总容时 $T \approx 36.5$ 以减少漏计后期撞击的概率），通过逆狭缝映射生成 $\mathrm{SLE}_{8/3}$ 样本曲线，计算折线段到圆心 $\pm 1$ 的精确最短欧氏距离以利用对称性降低蒙特卡洛方差，并与 $\kappa = 4$ 对比：
 
 \begin{pythoncode}
 import numpy as np
@@ -249,5 +254,5 @@ r=0.50: p=0.1442 th=0.1646 err=0.0204 a=0.541 k4=0.2750
 r=0.65: p=0.2731 th=0.2905 err=0.0174 a=0.581 k4=0.4363
 r=0.80: p=0.4664 th=0.4719 err=0.0055 a=0.615 k4=0.6238
 \end{verbatim}
-实验结果表明：(1) 在 $r = 0.80$ 处，经验撞击概率 $0.4664$ 与共形限制精确值 $0.4719$ 仅相差 $0.0055$，经验限制指数 $\widehat{\alpha} = 0.615$ 紧贴理论值 $5/8 = 0.625$；(2) 随着凸起半径缩小至 $r = 0.50$，有限离散步长（单步狭缝高度 $2\sqrt{\Delta t} \approx 0.077$）对贴近实轴的微小掠碰存在轻微低估偏倚，经验误差为 $0.0204$（继续加密 $\Delta t$ 误差单调趋零）；(3) 相比之下，非限制参数 $\kappa = 4$ 的撞击概率（$0.2750, 0.4363, 0.6238$）系统性高出 $\mathrm{SLE}_{8/3}$ 逾 $13\text{--}16$ 个百分点，直接印证了 $5/8$-共形限制律对 $\kappa = 8/3$ 的唯一刻画。
+实验结果表明：(1) 在 $r = 0.80$ 处，经验撞击概率 $0.4664$ 与共形限制精确值 $0.4719$ 仅相差 $0.0055$，经验限制指数 $\widehat{\alpha} = 0.615$ 紧贴理论值 $5/8 = 0.625$；(2) 随着凸起半径缩小至 $r = 0.50$，有限离散步长（单步狭缝高度 $2\sqrt{\Delta t} \approx 0.077$）对贴近实轴的微小掠碰存在轻微低估偏倚，经验误差为 $0.0204$，其中还包含时间截断和抽样误差；(3) 相比之下，非限制参数 $\kappa = 4$ 的撞击概率（$0.2750, 0.4363, 0.6238$）系统性高出 $\mathrm{SLE}_{8/3}$ 约 $13\text{--}16$ 个百分点，与两类曲线的限制性质不同相符。
 \end{solution}

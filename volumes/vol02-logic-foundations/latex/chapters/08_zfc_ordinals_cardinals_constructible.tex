@@ -120,13 +120,13 @@
   \[
     \sum_{i\in I} \kappa_i \;<\; \prod_{i\in I} \lambda_i.
   \]
-  特别地，对任意无限基数 $\kappa$ 均有 $\kappa < \kappa^{\operatorname{cf}(\kappa)}$，进而 $\operatorname{cf}(2^\lambda) > \lambda$。
+  特别地，对任意无限基数 $\kappa$ 均有 $\kappa < \kappa^{\operatorname{cf}(\kappa)}$，进而对任意无限基数 $\lambda$ 有 $\operatorname{cf}(2^\lambda)>\lambda$。
 \end{theorem}
 
 \begin{proof}
   先证 $\sum_i \kappa_i \le \prod_i \lambda_i$：由 $\kappa_i<\lambda_i$ 视 $\kappa_i\subsetneq\lambda_i$，取基点 $b_i\in\lambda_i\setminus\kappa_i$，把 $a\in\kappa_i$ 送到第 $i$ 坐标为 $a$、其余坐标为基点的序列，即得单射。再用对角线法排除满射：设存在映射 $F:\bigsqcup_{i\in I} A_i \to \prod_{i\in I} B_i$，其中 $|A_i|=\kappa_i, |B_i|=\lambda_i$。对每个 $i\in I$，集合 $\{F(a)(i) : a\in A_i\}\subseteq B_i$ 的基数 $\le\kappa_i < \lambda_i = |B_i|$，故由 AC 可选出 $g(i)\in B_i\setminus\{F(a)(i) : a\in A_i\}$。所得函数 $g\in\prod_{i\in I} B_i$ 对任意 $i\in I$ 与 $a\in A_i$ 皆在第 $i$ 坐标不同于 $F(a)$，故 $g\notin\operatorname{ran}(F)$。
 
-  推论：取 $I=\operatorname{cf}(\kappa)$ 及共尾递增序列 $\kappa_i < \kappa$（$\sup_i \kappa_i = \kappa$），令 $\lambda_i=\kappa$，得 $\kappa \le \sum_i \kappa_i < \prod_i \kappa = \kappa^{\operatorname{cf}(\kappa)}$。若反设 $\operatorname{cf}(2^\lambda)\le\lambda$，则
+  推论：取 $I=\operatorname{cf}(\kappa)$ 及共尾递增的序数序列 $\langle\alpha_i:i\in I\rangle$，其中 $\alpha_i<\kappa$。令 $\kappa_i=|\alpha_i|$，$\lambda_i=\kappa$。因 $\bigcup_{i\in I}\alpha_i=\kappa$，得 $\kappa \le \sum_i \kappa_i < \prod_i \kappa = \kappa^{\operatorname{cf}(\kappa)}$。若反设 $\operatorname{cf}(2^\lambda)\le\lambda$，则
   \[
     2^\lambda \;<\; (2^\lambda)^{\operatorname{cf}(2^\lambda)} \;\le\; (2^\lambda)^\lambda \;=\; 2^{\lambda\cdot\lambda} \;=\; 2^\lambda,
   \]
@@ -172,7 +172,7 @@ Club 集对 $<\kappa$ 个交以及对角交封闭（见习题~8.3）。若函数
 \[
   \operatorname{Def}(M) \;\coloneqq\; \bigl\{\{a\in M : (M,\in)\models \varphi(a,\vec p)\} : \varphi\in\mathcal{L}_\in,\; \vec p\in M^{<\omega}\bigr\}.
 \]
-因可满足性关系 $\models$ 可在 ZF 内通过有限公式编码递归定义，$\operatorname{Def}(M)$ 是 ZF 内的集合，满足 $\operatorname{Def}(M)\subseteq\mathcal{P}(M)$，且 $M$ 传递时 $M\subseteq\operatorname{Def}(M)$，且对无限 $M$ 满足 $|\operatorname{Def}(M)| = |M|$。按超限递归定义 G\"odel \term{可构造层级}（constructible hierarchy）：
+因可满足性关系 $\models$ 可在 ZF 内通过有限公式编码递归定义，$\operatorname{Def}(M)$ 是 ZF 内的集合，满足 $\operatorname{Def}(M)\subseteq\mathcal{P}(M)$，且 $M$ 传递时 $M\subseteq\operatorname{Def}(M)$，对可良序的无限集 $M$，由公式与有限参数组的计数及单点集的可定义性得 $|\operatorname{Def}(M)| = |M|$。按超限递归定义 G\"odel \term{可构造层级}（constructible hierarchy）：
 \[
   L_0 \coloneqq \emptyset,\qquad L_{\alpha+1} \coloneqq \operatorname{Def}(L_\alpha),\qquad L_\lambda \coloneqq \bigcup_{\alpha<\lambda} L_\alpha \quad (\lambda\text{ 极限}),\qquad L \coloneqq \bigcup_{\alpha\in\mathrm{Ord}} L_\alpha.
 \]
@@ -198,7 +198,7 @@ Club 集对 $<\kappa$ 个交以及对角交封闭（见习题~8.3）。若函数
 \begin{proof}[证明主干]
   \textbf{(1) $L\models\mathrm{ZF}+V=L$}：外延与基础由 $L$ 传递性及 $V$ 中基础公理直接获得；空、对、并、无穷由 $L_{\omega+1}$ 与 $\operatorname{Def}$ 封闭性直接验证。对\emph{分离}：若 $a\in L_\alpha$ 且 $\varphi(z,\vec p)$ 含参数 $\vec p\in L_\alpha$，应用反射原理到层级 $\{L_\beta\}_{\beta\in\mathrm{Ord}}$ 选取 $\beta>\alpha$ 使 $L_\beta$ 反射 $\varphi$，则 $\{z\in a : \varphi^L(z,\vec p)\} = \{z\in a : (L_\beta,\in)\models\varphi(z,\vec p)\}\in\operatorname{Def}(L_\beta)=L_{\beta+1}\subseteq L$。对\emph{幂集}：对 $x\in L$，集合 $\mathcal{P}(x)\cap L$ 是 $V$ 中集合，由替换公理存在 $\beta$ 使得 $\mathcal{P}(x)\cap L\subseteq L_\beta$，从而 $\mathcal{P}(x)\cap L = \{y\in L_\beta : y\subseteq x\}\in L_{\beta+1}\subseteq L$。对\emph{替换}：给定 $a\in L$ 与在 $L$ 内定义的函数关系，在 $V$ 中用替换取 $\beta$ 使所有像元素落入 $L_\beta$，再对 $L_\beta\in L$ 用已证的分离，即得像集在 $L$ 中。最后由 $T_0$ 的绝对性，对每个 $\alpha$ 有 $L_\alpha^L = L_\alpha$，故 $L\models V=L$。
 
-  \textbf{(2) $V=L\implies\mathrm{AC}$}：在每个后继阶段 $L_{\alpha+1}=\operatorname{Def}(L_\alpha)$，按（公式的 G\"odel 编码，参数组按先前层级字典序 $<_\alpha$）定义良好良序 $<_{\alpha+1}$ 延长 $<_\alpha$；由于全过程在 $L$ 内可定义，这给出一个覆盖整个宇宙 $L$ 的全局可定义良序 $<_L$，从而立即推出 AC。
+  \textbf{(2) $V=L\implies\mathrm{AC}$}：在每个后继阶段 $L_{\alpha+1}=\operatorname{Def}(L_\alpha)$，保留 $L_\alpha$ 的良序 $<_\alpha$ 作为初段，将新增元素按各自最小的定义代码排序（先比较公式编号，再按 $<_\alpha$ 字典序比较定长参数组），在极限步取并；由于全过程在 $L$ 内可定义，这给出一个覆盖整个宇宙 $L$ 的全局可定义良序 $<_L$，从而立即推出 AC。
 
   \textbf{(3) $V=L\implies\mathrm{GCH}$}：见习题~8.5 的完整证明（要点：设 $a\subseteq\kappa$，取足够大的极限序数 $\theta$ 使 $a\in L_\theta$ 且 $L_\theta\models T_0$，构造包含 $\kappa\cup\{a\}$ 的初等子结构 $M\prec L_\theta$ 且 $|M|=\kappa$，坍缩得 $L_\alpha$ 后必有 $a\in L_\alpha$ 且 $\alpha<\kappa^+$，故 $\mathcal{P}(\kappa)\subseteq L_{\kappa^+}$，从而 $2^\kappa\le|L_{\kappa^+}|=\kappa^+$）。
 
@@ -287,7 +287,7 @@ for n in (0, 1, 2, 3, 7):
 print("Ackermann check passed for n=0,1,2,3,7; decode(7) has rank size", len(ack_decode(7)))
 \end{pythoncode}
 
-作为形式化接口对照，下列 Lean~4 片段展示了序数与基数核心接口（已通过 \texttt{leanprover/lean4:v4.37.0-rc2} 编译）：
+以下 Lean~4 代码展示序数与基数的基本接口，编译版本为 \texttt{leanprover/lean4:v4.37.0-rc2}。
 \begin{leancode}
 -- Lean 4 interface sketch for Ordinal and Cardinal (Mathlib style)
 structure WellOrderSet where
@@ -304,7 +304,7 @@ def IsInitial (_a : Nat) : Prop := True -- conceptual placeholder
 \begin{exercises}
   \item \easy\label{ex:ch8-1} 利用基础（正则）公理与替换公理，证明 ZF 中不存在无穷递降隶属链 $\cdots\in x_2\in x_1\in x_0$。
   \item \easy\label{ex:ch8-2} 证明序数乘法满足左分配律 $\alpha\cdot(\beta+\gamma)=\alpha\cdot\beta+\alpha\cdot\gamma$，但一般不满足右分配律；具体计算 $(\omega+1)\cdot\omega$、$\omega\cdot(\omega+1)$ 与 $\omega\cdot\omega + 1\cdot\omega$ 的 Cantor 范式。
-  \item \med\label{ex:ch8-3} 证明：对任意不可数正则基数 $\kappa$（特别地 $\kappa=\omega_1$），(a) 任意 $<\kappa$ 个 Club 子集之交仍是 Club；(b) 任意族 $\{C_\alpha\}_{\alpha<\kappa}$ 的对角交 $\triangle_{\alpha<\kappa} C_\alpha$ 仍是 Club。
+  \item \med\label{ex:ch8-3} 证明：对任意不可数正则基数 $\kappa$（特别地 $\kappa=\omega_1$），(a) 任意 $<\kappa$ 个 Club 子集之交仍是 Club；(b) 任意 Club 集族 $\{C_\alpha\}_{\alpha<\kappa}$ 的对角交 $\triangle_{\alpha<\kappa} C_\alpha$ 仍是 Club。
   \item \med\label{ex:ch8-4} 利用 K\"onig 不等式（定理~\ref{thm:ch8-konig}）证明 $2^{\aleph_0}\neq\aleph_\omega$，并进一步说明 $2^{\aleph_0}$ 不能等于任何共尾性为 $\omega$ 的基数（如 $\aleph_{\omega_1+\omega}$）。
   \item \hard\label{ex:ch8-5} 结合凝聚引理（引理~\ref{lem:ch8-condensation}）与 Skolem 壳基数估计，完整证明在 $\mathrm{ZF} + (V=L)$ 下对一切无限基数 $\kappa$ 均有 $2^\kappa = \kappa^+$（即 $\mathrm{GCH}$）。提示：明确验证坍缩同构 $\pi$ 在 $\kappa$ 上为恒等映射，并说明为何 $\alpha<\kappa^+$。
   \item \codeex\label{ex:ch8-6} 编写 Python 函数 \texttt{mostowski\_collapse(nodes, edges)}：输入有限有向图 $(A,E)$（边 $(u,v)$ 表示 $u\mathrel{E} v$），先检验良基性（无环）与外延性，再按拓扑顺序计算 Mostowski 坍缩，输出各节点的规范 von Neumann 集合记号以及其在 $V_\omega$ 中的 Ackermann 自然数编码；用包含 $4$ 个节点的有限链（对应序数 $4$）与非外延反例分别测试。

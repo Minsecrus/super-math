@@ -68,7 +68,7 @@ $$
 
 依值类型论作为证明系统与编程语言的可靠性依赖两大元理论支柱：
 
-1. **强正规化（Strong Normalization）**：在无递归失控的 CIC / MLTT 中，每个良类型项的一切 $\beta$-归约序列均在有限步内终止。证明沿用第 2 章之外延化的 **Tait/Girard 可归约候选法**（reducibility candidates）：为每个类型关联一组满足封闭性、中性项包含与强正规性的项集，将归纳步推广至依值族 $\Pi,\Sigma$ 与宇宙层次。强正规化保证了闭项逻辑相容性（空类型 $\bot$ 无任何闭项）与判断相等算法的可判定性。
+1. **强正规化（Strong Normalization）**：在无递归失控的 CIC / MLTT 中，每个良类型项的一切 $\beta$-归约序列均在有限步内终止。证明沿用第 2 章之外延化的 **Tait/Girard 可归约候选法**（reducibility candidates）：为每个类型关联一组满足封闭性、中性项包含与强正规性的项集，将归纳步推广至依值族 $\Pi,\Sigma$ 与宇宙层次。在无额外公理的纯系统中，强正规化与典范形引理一起保证空类型 $\bot$ 无闭项；再结合合流性和正规形的有效比较，可判定判断相等。
 2. **非直谓 `Prop` 的大消去限制**：在 Lean 4 与 Coq 中，命题宇宙 `Prop` 是**非直谓的**（impredicative）：对 $P:A\to\mathrm{Prop}$，即使 $A:\mathrm{Type}_u$，全称量化 $\forall x:A,\,P(x)$ 仍落回 `Prop`。为避免与排中律或强选择公理合流产生不相容（例如 Berardi 悖论），系统禁止从 `Prop` 析取/存在命题向 `Type` 作**大消去**（large elimination）；允许大消去的是构造子至多一个，且其非参数的自变量或在 `Prop` 中、或已由结论的指标确定的命题，例如 `False`、`Eq` 与 `And`。
 
 在范畴语义侧，Seely 最初试图用**局部笛卡尔闭范畴**（LCCC，回调卷一第 16 章）直接解释依值类型论，但拉回函子 $f^*$ 仅在*同构*意义下满足 $(g\circ f)^*\cong f^*\circ g^*$，破坏了语法替换的严格等式。Dybjer 的**范畴族**（Categories with Families, **CwF**）通过将类型族与项显式抽象为逆变函子 $\mathrm{Ty}:\mathcal{C}^{\mathrm{op}}\to\mathbf{Set}$ 与依赖项族 $\mathrm{Tm}:(\int\mathrm{Ty})^{\mathrm{op}}\to\mathbf{Set}$ 并配上下文扩展对象 $\Gamma.A$，配合 Hofmann 严格化构造，完全解决了替换相干性问题。

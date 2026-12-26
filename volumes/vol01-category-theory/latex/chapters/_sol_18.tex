@@ -741,7 +741,7 @@ for (const [name, C] of [
 
 \textbf{(2)Haskell 中仅用 \texttt{elimJ} 实现 \texttt{cong} 及函子性／输运复合律断言：}
 \begin{haskellcode}
-{-# LANGUAGE GADTs, RankNTypes #-}
+{-# LANGUAGE GADTs, RankNTypes, KindSignatures, FlexibleContexts #-}
 import Data.Proxy (Proxy(..))
 
 -- 等式类型、路径归纳、输运与路径串联 (续本章定义)
@@ -769,10 +769,10 @@ congAs :: Proxy f -> Id a b -> Id (f a) (f b)
 congAs _ = cong
 
 -- 函子性断言: 保恒等路径与保串联
-lawCongId :: Proxy f -> Id a a -> Bool
+lawCongId :: Proxy (f :: * -> *) -> Id a a -> Bool
 lawCongId pf p = congAs pf (asTypeOf Refl p) == Refl
 
-lawCongComp :: Proxy f -> Id a b -> Id b c -> Bool
+lawCongComp :: Proxy (f :: * -> *) -> Id a b -> Id b c -> Bool
 lawCongComp pf p q =
   congAs pf (concatP p q)
     == concatP (congAs pf p) (congAs pf q)

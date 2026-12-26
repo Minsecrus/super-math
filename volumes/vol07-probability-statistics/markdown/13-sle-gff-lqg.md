@@ -1,10 +1,10 @@
 # 第 13 章 Schramm–Loewner 演化（SLE）、高斯自由场（GFF）与 Liouville 量子引力
 
 > [!TIP] 以共形随机曲线与对数关联随机分布刻画二维临界几何
-> 二维格点统计物理模型在临界点处的宏观界面（如临界渗流簇边界、Ising 磁畴壁与均匀生成树 Peano 曲线）在标度极限下普遍呈现**共形不变性**。复分析中的 Riemann 映射定理（卷三第 7 章）允许将任意平面单连通区域共形归化至上半平面 $\mathbb{H}$，而随机分析中的布朗运动与 Itô 微积分（第 3 章）则为动态演化的共形映射提供了唯一的无记忆随机驱动源。将两者合铸，便得到现代二维随机共形几何的三大支柱：
+> 二维格点统计物理模型在临界点处的宏观界面（如临界渗流簇边界、Ising 磁畴壁与均匀生成树 Peano 曲线）在标度极限下普遍呈现**共形不变性**。复分析中的 Riemann 映射定理（卷三第 7 章）允许将任意真单连通平面区域共形归化至上半平面 $\mathbb{H}$，而随机分析中的布朗运动与 Itô 微积分（第 3 章）则为动态演化的共形映射提供了唯一的无记忆随机驱动源。将两者合铸，便得到现代二维随机共形几何的三大支柱：
 >
 > 1. **Schramm–Loewner 演化（$\mathrm{SLE}_\kappa$）**：将二维随机分形曲线的增长转化为一维实轴驱动函数 $W_t = \sqrt{\kappa}B_t$ 控制的确定性微分方程，仅由单个扩散参数 $\kappa > 0$ 分类全部共形不变且具域 Markov 性的随机界面，并精准刻画简单曲线、自交不自穿与空间填充三段相图；
-> 2. **二维高斯自由场（GFF）**：在二维空间中，Dirichlet 能量泛函恰为共形不变量，由此导出的 Green 核具有对数奇性 $G_D(x,y) \sim -\ln|x-y|$，迫使该高斯场不再是逐点函数而是负阶 Sobolev 分布；其圆平均过程精确同分布于标准一维布朗运动，而等高线与虚几何流线耦合则将全部 $\mathrm{SLE}_\kappa$ 纳入同一背景场的几何描述；
+> 2. **二维高斯自由场（GFF）**：在二维空间中，Dirichlet 能量泛函恰为共形不变量，由此导出的 Green 核具有对数奇性 $G_D(x,y) \sim -\ln|x-y|$，迫使该高斯场不再是逐点函数而是负阶 Sobolev 分布；其圆平均在对数尺度上减去初值后精确同分布于标准一维布朗运动，而等高线与虚几何流线耦合则将全部 $\mathrm{SLE}_\kappa$ 纳入同一背景场的几何描述；
 > 3. **Gaussian Multiplicative Chaos（GMC）与 Liouville 量子引力（LQG）**：借助对数关联场的正则化指数重整化，可在随机分布的 $\gamma$-厚点集上构造非平凡随机面积测度 $\mu_\gamma(\mathrm{d} z) = \lim_{\varepsilon\downarrow 0}\varepsilon^{\gamma^2/2} e^{\gamma h_\varepsilon(z)}\,\mathrm{d} z$，其共形协变律、KPZ 二次维数关系与配对树结构搭建起连续量子曲面与离散随机平面地图之间的桥梁。
 
 ## 13.1 Loewner 微分方程与 $\mathrm{SLE}_\kappa$ 相图
@@ -40,10 +40,10 @@ $$
 > [!IMPORTANT] 定理 13.2（Schramm 分类原理）
 > 设 $(K_t)_{t\ge 0}$ 是 $(\mathbb{H}; 0, \infty)$ 上由连续实值随机过程 $(W_t)_{t\ge 0}$（$W_0 = 0$）经弦向 Loewner 方程 (13.1) 生成的随机增长包族，记 $\mathcal{F}_t \coloneqq \sigma(W_s : 0 \le s \le t)$。若 $(K_t)$ 满足：
 >
-> 1. **域 Markov 性**（domain Markov property）：对任意固定 $s \ge 0$，给定 $\mathcal{F}_s$ 时，剩余区域在 $g_s - W_s$ 下的像包 $\widetilde{K}_t^{(s)} \coloneqq \overline{g_s(K_{s+t}\setminus K_s)} - W_s$（$t \ge 0$）与 $\mathcal{F}_s$ 独立，且与 $(K_t)_{t\ge 0}$ 同分布；
+> 1. **域 Markov 性**（domain Markov property）：对任意固定 $s \ge 0$，给定 $\mathcal{F}_s$ 时，剩余区域在 $g_s - W_s$ 下的像包 $\widetilde{K}_t^{(s)} \coloneqq g_s(K_{s+t}\setminus K_s) - W_s$（$t \ge 0$）与 $\mathcal{F}_s$ 独立，且与 $(K_t)_{t\ge 0}$ 同分布；
 > 2. **共形（伸缩）不变性**与**左右反射对称性**：对任意 $\lambda > 0$，伸缩包族 $(\lambda^{-1} K_{\lambda^2 t})_{t\ge 0}$ 及镜像包族 $(-\overline{K_t})_{t\ge 0}$ 均与 $(K_t)_{t\ge 0}$ 同分布。
 >
-> 则存在唯一常数 $\kappa \ge 0$ 与标准布朗运动 $(B_t)_{t\ge 0}$，使得 $W_t = \sqrt{\kappa}\,B_t$ 对所有 $t \ge 0$ 几乎必然成立。
+> 则存在唯一常数 $\kappa \ge 0$ 及标准布朗运动（$\kappa=0$ 时可扩充概率空间） $(B_t)_{t\ge 0}$，使得 $W_t = \sqrt{\kappa}\,B_t$ 对所有 $t \ge 0$ 几乎必然成立。
 
 **证明.** 对固定 $s \ge 0$ 与任意 $t \ge 0$，定义共形映射 $\tilde{g}_t^{(s)}(w) \coloneqq g_{s+t}\bigl(g_s^{-1}(w + W_s)\bigr) - W_s$。将 $z = g_s^{-1}(w + W_s)$ 代入 (13.1) 并对 $t$ 求导：
 
@@ -74,9 +74,9 @@ $$
 > \dim_{\mathcal{H}}\bigl(\gamma([0, \infty))\bigr) = \min\!\left(1 + \frac{\kappa}{8},\; 2\right). \tag{13.3}
 > $$
 
-**证明要点.** 我们先完整证明决定 $\kappa = 4$ 相变点的 Bessel 过程机制，再勾勒基于逆 $\mathrm{SLE}$–GFF 耦合证明 Rohde–Schramm 导数尾界的核心链条。
+**证明要点.** 我们先说明决定 $\kappa = 4$ 相变点的 Bessel 过程机制，再勾勒基于逆 $\mathrm{SLE}$ 流证明 Rohde–Schramm 导数尾界的核心链条。
 
-**第一步（$\kappa = 4$ 简单性阈值的完整论证）**：任取实轴上一点 $x > 0$，在吞没时刻 $\tau_x$ 之前令 $X_t \coloneqq (g_t(x) - W_t)/\sqrt{\kappa} > 0$。由 (13.1) 与 $W_t = \sqrt{\kappa}B_t$，
+**第一步（$\kappa = 4$ 简单性阈值的边界判据）**：任取实轴上一点 $x > 0$，在吞没时刻 $\tau_x$ 之前令 $X_t \coloneqq (g_t(x) - W_t)/\sqrt{\kappa} > 0$。由 (13.1) 与 $W_t = \sqrt{\kappa}B_t$，
 
 $$
 \mathrm{d} X_t = \frac{2/\kappa}{X_t}\,\mathrm{d} t - \mathrm{d} B_t.
@@ -92,33 +92,33 @@ s(r) =
   \end{cases}
 $$
 
-由一维扩散撞击边界的标度判据（第 3 章）：当且仅当 $\lim_{r\downarrow 0} s(r) > -\infty$ 时，$X_t$ 几乎必然在有限时间内击中 $0$；而 $\lim_{r\downarrow 0} s(r) > -\infty \iff 1 - \frac{4}{\kappa} > 0 \iff \kappa > 4$。因此：(a) 若 $\kappa \le 4$，对任意 $x \in {\mathbb{R}} \setminus \{0\}$ 均有 $\tau_x = \infty$ a.s.，结合有理点稠密性与域 Markov 性推知曲线永不触碰 ${\mathbb{R}} \setminus \{0\}$ 且无自交；(b) 若 $\kappa > 4$，每个实轴点 $x$ 均几乎必然在有限时间内被吞没，曲线反复回触实轴并产生自交气泡。进一步考察内点 $z \in \mathbb{H}$ 的幅角演化 $\theta_t \coloneqq \arg(g_t(z) - W_t)$，相应超几何鞅给出 ${\mathbb{P}}(\gamma \text{ 击中 } z)$ 在 $\kappa < 8$ 时为零而在 $\kappa \ge 8$ 时为 $1$，由此区分 $4 < \kappa < 8$ 与空间填充相 $\kappa \ge 8$。
+对这一 Bessel 过程，速度密度正比于 $r^{4/\kappa}$，当 $s(0+)$ 有限时，$(s(r)-s(0+))r^{4/\kappa}$ 在零点附近可积且 $s(\infty)=\infty$。由一维扩散撞击边界的标度判据（第 3 章）：当且仅当 $\lim_{r\downarrow 0} s(r) > -\infty$ 时，$X_t$ 几乎必然在有限时间内击中 $0$；而 $\lim_{r\downarrow 0} s(r) > -\infty \iff 1 - \frac{4}{\kappa} > 0 \iff \kappa > 4$。因此：(a) 若 $\kappa \le 4$，对任意 $x \in {\mathbb{R}} \setminus \{0\}$ 均有 $\tau_x = \infty$ a.s.，结合有理点稠密性与域 Markov 性推知曲线永不触碰 ${\mathbb{R}} \setminus \{0\}$ 且无自交；(b) 若 $\kappa > 4$，每个实轴点 $x$ 均几乎必然在有限时间内被吞没，曲线反复回触实轴，其中 $4<\kappa<8$ 时会产生自交气泡。进一步考察内点 $z \in \mathbb{H}$ 的幅角演化 $\theta_t \coloneqq \arg(g_t(z) - W_t)$，相应超几何鞅给出 ${\mathbb{P}}(\gamma \text{ 击中 } z)$ 在 $\kappa < 8$ 时为零而在 $\kappa \ge 8$ 时为 $1$，由此区分 $4 < \kappa < 8$ 与空间填充相 $\kappa \ge 8$。
 
-**第二步（Rohde–Schramm 曲线存在性的逆向耦合导数估计）**：欲证 $\hat{f}_t(iy)$ 在 $y \downarrow 0$ 时一致 Cauchy 收敛（关于 $t \in [0, 1]$），由 Koebe 畸变定理（卷三第 7 章）只需对导数尾概率建立幂律衰减：对 $\kappa \neq 8$ 及任意 $\delta > 0$，存在 $\varepsilon, C > 0$ 使得
+**第二步（Rohde–Schramm 曲线存在性的逆流导数估计）**：欲证 $\hat{f}_t(iy)$ 在 $y \downarrow 0$ 时一致 Cauchy 收敛（关于 $t \in [0, 1]$），由 Koebe 畸变定理（卷三第 7 章）只需对导数尾概率建立幂律衰减：对 $\kappa \neq 8$ 及任意 $\delta > 0$，存在 $\varepsilon, C > 0$ 使得
 
 $$
 {\mathbb{P}}\Bigl(|\hat{f}_t'(iy)| > y^{-(1-\varepsilon)}\Bigr) \le C\,y^{q - \delta},
   \qquad q \coloneqq \frac{4}{\kappa} + \frac{\kappa}{16} + 1. \tag{13.4}
 $$
 
-注意到对一切 $\kappa \neq 8$ 均有 $q - 2 = (\frac{2}{\sqrt{\kappa}} - \frac{\sqrt{\kappa}}{4})^2 > 0$，即指数 $q$ 严格大于 $2$。对二进尺度 $y_n = 2^{-n}$ 与 $2^{2n}$ 个时间网格点应用并界与 Borel–Cantelli 引理，只要 $q > 2$ 即可推出 $|\hat{f}_t'(iy)|$ 在所有二进点上一致受控于 $y^{-(1-\varepsilon)}$，从而积分 $\int_0^y |\hat{f}_t'(iu)|\,\mathrm{d} u = O(y^\varepsilon)$ 给出 $\hat{f}_t(iy)$ 的 Hölder 连续延拓。
+注意到对一切 $\kappa \neq 8$ 均有 $q - 2 = (\frac{2}{\sqrt{\kappa}} - \frac{\sqrt{\kappa}}{4})^2 > 0$，即指数 $q$ 严格大于 $2$。固定 $0<\delta<q-2$。对二进尺度 $y_n=2^{-n}$ 与间距为 $y_n^2$ 的时间网格应用并界与 Borel–Cantelli 引理，即得网格点上的导数界。再利用布朗运动的连续模，长度 $y_n^2$ 的时间区间上驱动函数振幅为 $O(y_n\sqrt n)$。由 Loewner 流的复合律与 Koebe 畸变定理插值，至多损失 $n$ 的固定次幂，缩小 $\varepsilon$ 后仍有 $\int_0^y|\hat f_t'(iu)|\,\mathrm{d} u=O(y^\varepsilon)$，从而得到连续延拓。
 
-建立 (13.4) 的现代路径利用**逆向 $\mathrm{SLE}_\kappa$ 流** $f_t$（满足 $\partial_t f_t(z) = -\frac{2}{f_t(z) - \xi_t}$，固定 $t$ 时 $f_t \stackrel{d}{=} \hat{f}_t$）与下节 Neumann 边界高斯自由场 $h$ 的 LQG 逆耦合：设 $Q = \frac{2}{\sqrt{\kappa}} + \frac{\sqrt{\kappa}}{2}$，存在与 $h$ 同分布的场 $h'$ 及次指数尾随机常数 $b_t$，使得调和函数满足恒等式
+为证 (13.4)，将固定时长内的布朗增量倒序。由逆向 Loewner 方程，$\hat f_t$ 与下列中心化逆流 $F_t$ 在每个固定时刻同分布：$\mathrm{d} F_t=-2\,\mathrm{d} t/F_t+\sqrt\kappa\,\mathrm{d} B_t$，$F_0(z)=z$。写 $F_t(iy)=X_t+iY_t$、$U_t=X_t/Y_t$。取 $r=4/\kappa+1/2$，$\lambda=r+\kappa r(2-r)/8$，$\zeta=r-\kappa r^2/8$，则
 
 $$
-Q \ln |f_t'(z)| = \operatorname{Harm}_{\mathbb{H}}(h')(z) - \operatorname{Harm}_{\mathbb{H}}(h \circ f_t)(z) + \frac{2}{\sqrt{\kappa}}\ln\frac{|z|}{|f_t(z)|} + b_t.
+M_t=|F_t'(iy)|^\lambda (Y_t/y)^\zeta (1+U_t^2)^{r/2}
 $$
 
-在 $z = iy$ 处，$h'$ 与 $h \circ f_t$ 的调和延拓均为高斯变量，利用 $\operatorname{Im} f_t(iy) \ge y$ 及 Cauchy–Schwarz/指数矩分离两个相关高斯场，即可精确复现最优 Rohde–Schramm 指数 $q = \frac{4}{\kappa} + \frac{\kappa}{16} + 1$。至于临界情形 $\kappa = 8$（此时 $q = 2$ 失效），须通过平面均匀生成树 Peano 探索路径的标度极限另行确立曲线连续性。
+是初值为 $1$ 的正局部鞅。事实上，在时间 $\mathrm{d} s=\mathrm{d} t/Y_t^2$ 下，$U$ 的漂移为 $-4U/(1+U^2)$、扩散系数为 $\sqrt\kappa$，而 $\ln Y$ 与 $\ln|F'|$ 的导数分别为 $2/(1+U^2)$ 和 $2(U^2-1)/(1+U^2)^2$，代入 Itô 公式即得。由 Schwarz–Pick 引理，$|F_t'(iy)|\le Y_t/y$，且 $Y_t^2\le y^2+4t$。故当 $0<y<1$、$t\le1$ 且 $|F_t'(iy)|>y^{-1+\varepsilon}$ 时，$M_t\ge c\,y^{-q+\varepsilon(\lambda+\max(\zeta,0))}$，其中 $q=\lambda+\zeta$。利用 $\mathbb{E} M_t\le1$ 并取 $\varepsilon$ 充分小即得所求界。$\kappa=8$ 时 $q=2$，可另由均匀生成树 Peano 探索路径的标度极限确立连续性。
 
 **第三步（Beffara 维数）**：通过估计曲线进入小圆盘 $B(z, \varepsilon)$ 的一点绿函数 ${\mathbb{P}}(\operatorname{dist}(z, \gamma) \le \varepsilon) \asymp \varepsilon^{1 - \kappa/8}$（$\kappa < 8$）即得上界 $\dim_{\mathcal{H}}(\gamma) \le 1 + \kappa/8$；配合两点绿函数的分离界与二阶矩法（Frostman 能量测度）即可完成下界证明。 $\blacksquare$
 
 $\mathrm{SLE}_\kappa$ 家族中有两个特殊参数具有极强的几何刚性，分别对应统计物理中的渗流与自避游走：其一是感知不到远处边界形变的**局域性**（$\kappa = 6$），其二是对子区域条件化后与原测度保持绝对连续的**共形限制性**（$\kappa = 8/3$）。
 
 > [!IMPORTANT] 命题 13.4（局域性（$\kappa = 6$）、共形限制性（$\kappa = 8/3$）与中心荷）
-> 设 $A \subset \mathbb{H}$ 为远离原点的紧 $\mathbb{H}$-包（$0 \notin \overline{A}$），$\Phi_A : \mathbb{H}\setminus A \to \mathbb{H}$ 为满足 $\Phi_A(0) = 0$ 与 $\Phi_A(z) = z + O(1)$（$z \to \infty$）的共形同构。设 $\gamma$ 为弦向 $\mathrm{SLE}_\kappa$，记首中时刻 $\tau_A \coloneqq \inf\{t \ge 0 : K_t \cap A \neq \emptyset\}$。
+> 设 $A \subset \mathbb{H}$ 为远离原点的紧 $\mathbb{H}$-包（$0 \notin \overline{A}$），$\Phi_A : \mathbb{H}\setminus A \to \mathbb{H}$ 为满足 $\Phi_A(0) = 0$ 与 $\Phi_A(z) = z + O(1)$（$z \to \infty$）的共形同构。设 $\gamma$ 为弦向 $\mathrm{SLE}_\kappa$，记首中时刻 $\tau_A \coloneqq \inf\{t \ge 0 : \overline{K_t} \cap \overline A \neq \emptyset\}$。
 >
-> 1. **局域性**（locality）：对一切此类包 $A$，像曲线 $\Phi_A(\gamma[0, \tau_A))$ 在时间重参数化意义下与 $(\mathbb{H}; 0, \infty)$ 中的标准 $\mathrm{SLE}_\kappa$（截断至撞击边界）同分布，当且仅当 $\kappa = 6$。
+> 1. **局域性**（locality）：对一切此类包 $A$，像曲线 $\Phi_A(\gamma[0, \tau_A))$ 在时间重参数化意义下与 $(\mathbb{H}; 0, \infty)$ 中的标准 $\mathrm{SLE}_\kappa$（停在像包首次触及由 $A$ 产生的边界部分时）同分布，当且仅当 $\kappa = 6$。
 > 2. **共形限制性**（conformal restriction）：当 $\kappa = 8/3$ 时，对一切远离 $0$ 的紧 $\mathbb{H}$-包 $A$，精确成立避碰概率公式
 >
 > $$
@@ -133,7 +133,7 @@ $\mathrm{SLE}_\kappa$ 家族中有两个特殊参数具有极强的几何刚性�
 > c(\kappa) \coloneqq \frac{(3\kappa - 8)(6 - \kappa)}{2\kappa},
 > $$
 >
-> 则限制鞅因子含 Schwarzian 导数积分 $\exp\bigl(-\frac{c(\kappa)}{6}\int_0^t S h_s(W_s)\,\mathrm{d} s\bigr)$，其中 $c(\kappa) = 0$ 恰发生在 $\kappa = 8/3$ 与 $\kappa = 6$ 两点。
+> 则限制鞅因子含 Schwarzian 导数积分 $\exp\bigl(-\frac{c(\kappa)}{6}\int_0^t S h_s(W_s)\,\mathrm{d} s\bigr)$，其中将公式延拓到 $\kappa>0$ 后，$c(\kappa) = 0$ 恰发生在 $\kappa = 8/3$ 与 $\kappa = 6$ 两点。
 
 **证明.** 对 $t < \tau_A$，记像包 $\widetilde{K}_t \coloneqq \Phi_A(K_t)$ 的容量为 $\tilde{a}(t) \coloneqq \operatorname{hcap}(\widetilde{K}_t)$，其流体力学映射为 $\tilde{g}_t : \mathbb{H}\setminus\widetilde{K}_t \to \mathbb{H}$；再令 $A_t \coloneqq g_t(A)$ 及 $h_t \coloneqq \tilde{g}_t \circ \Phi_A \circ g_t^{-1} : \mathbb{H}\setminus A_t \to \mathbb{H}$，于是恒有 $\tilde{g}_t \circ \Phi_A = h_t \circ g_t$，且 $\widetilde{K}_t$ 的驱动函数为 $\widetilde{W}_t \coloneqq h_t(W_t)$。将 $\tilde{g}_t(\Phi_A(z)) = h_t(g_t(z))$ 对 $t$ 求导并在 $u = g_t(z)$ 处改写：
 
@@ -173,7 +173,7 @@ $$
 \alpha (h')^{\alpha - 2}\!\left[\frac{1 + \kappa(\alpha - 1)}{2}(h'')^2 + \left(\frac{\kappa}{2} - \frac{4}{3}\right) h' h'''\right].
 $$
 
-欲使 $M_t$ 对任意包 $A$ 皆为局部鞅，方括号内两项系数须同时为零：由第二项得 $\kappa = 8/3$，代入第一项解得 $\alpha = 1 - \frac{1}{\kappa} = \frac{5}{8}$。由 Schwarz 引理与调和测度单调性可知 $0 < h_t'(W_t) \le 1$ 恒有界，故 $M_t = h_t'(W_t)^{5/8}$ 是一致有界鞅。在事件 $\{\gamma \cap A = \emptyset\}$ 上，$A_t$ 相对 $W_t$ 缩至无穷远，故 $h_t'(W_t) \to 1$；而在事件 $\{\gamma \cap A \neq \emptyset\}$ 上，当 $t \uparrow \tau_A$ 时 $W_t$ 逼近 $A_t$ 导致 $h_t'(W_t) \to 0$。由有界收敛定理（可选停时定理）即得 ${\mathbb{P}}(\gamma \cap A = \emptyset) = \mathbb{E}[M_{\tau_A}] = M_0 = \Phi_A'(0)^{5/8}$。对一般 $\kappa \in (0, 4]$，用 Schwarzian 导数 $S h = \frac{h'''}{h'} - \frac{3}{2}(\frac{h''}{h'})^2$ 抵消漂移即得 $\alpha(\kappa) = \frac{6-\kappa}{2\kappa}$ 与中心荷 $c(\kappa)$。 $\blacksquare$
+欲使 $M_t$ 对任意包 $A$ 皆为局部鞅，方括号内两项系数须同时为零：由第二项得 $\kappa = 8/3$，代入第一项解得 $\alpha = 1 - \frac{1}{\kappa} = \frac{5}{8}$。由 Schwarz 引理与调和测度单调性可知 $0 < h_t'(W_t) \le 1$ 恒有界，故 $M_t = h_t'(W_t)^{5/8}$ 是一致有界鞅。在事件 $\{\gamma \cap A = \emptyset\}$ 上，$A_t$ 相对 $W_t$ 缩至无穷远，故 $h_t'(W_t) \to 1$；而在事件 $\{\gamma \cap A \neq \emptyset\}$ 上，当 $t \uparrow \tau_A$ 时 $W_t$ 逼近 $A_t$ 导致 $h_t'(W_t) \to 0$。由有界收敛定理（可选停时定理）即得 ${\mathbb{P}}(\gamma \cap A = \emptyset) = \mathbb{E}[M_{\tau_A}] = M_0 = \Phi_A'(0)^{5/8}$。再以 $M_t/M_0$ 为密度作条件化，Girsanov 变换使 $\widetilde W_t$ 的漂移系数变成 $(\kappa/2-3+5\kappa/8)h''=0$，经容量时间变换即得像曲线的分布。对一般 $\kappa \in (0, 4]$，用 Schwarzian 导数 $S h = \frac{h'''}{h'} - \frac{3}{2}(\frac{h''}{h'})^2$ 抵消漂移即得 $\alpha(\kappa) = \frac{6-\kappa}{2\kappa}$ 与中心荷 $c(\kappa)$。 $\blacksquare$
 
 #### 例 13.5（二维临界统计物理模型字典与布朗外边界维数 $4/3$）
 
@@ -190,13 +190,13 @@ $$
 | $6$ | $0$ | $7/4$ | 三角格临界渗流界面（第 12 章）；局域性 |
 | $8$ | $-2$ | $2$ | 均匀生成树 Peano 空间填充曲线 |
 
-  作为共形限制性与局域性协同作用的里程碑应用，考虑平面标准布朗运动 $B[0, 1]$ 的**外边界**（frontier，即 ${\mathbb{C}} \setminus B[0, 1]$ 无界分支的边界）。因为平面布朗运动具有强 Markov 性与共形不变性，其包络在远离起点的紧包 $A$ 上满足与 $\mathrm{SLE}_6$ 完全相同的局域性，进而可证 $\mathrm{SLE}_6$ 包络 $K_t$ 的外边界局部与平面布朗外边界同分布；另一方面，由 Lawler–Schramm–Werner 对偶定理，$\mathrm{SLE}_6$ 包络的外边界局部绝对连续于 $\mathrm{SLE}_{8/3}$。结合 Beffara 维数公式 (13.3)（或平面布朗二路径不连通指数 $\xi(2, 0) = 2/3$），立得平面布朗外边界的精确 Hausdorff 维数为
+  作为共形限制性与局域性协同作用的里程碑应用，考虑平面标准布朗运动 $B[0, 1]$ 的**外边界**（frontier，即 ${\mathbb{C}} \setminus B[0, 1]$ 无界分支的边界）。Lawler–Schramm–Werner 利用 $\mathrm{SLE}_6$ 的局域性与共形限制方法算得平面布朗运动的双路径不连通指数 $\xi(2,0)=2/3$。由布朗前沿的维数与不连通指数的关系，几乎必然有
 
 $$
-\dim_{\mathcal{H}}\bigl(\partial_{\mathrm{out}} B[0, 1]\bigr) = 1 + \frac{8/3}{8} = \frac{4}{3},
+\dim_{\mathcal{H}}\bigl(\partial_{\mathrm{out}} B[0, 1]\bigr) = 2-\xi(2,0) = \frac{4}{3},
 $$
 
-严格证实了 Mandelbrot 关于布朗前沿与自避游走同维的著名猜想。
+这证实了 Mandelbrot 关于布朗前沿维数的猜想，也与自避游走的猜想极限 $\mathrm{SLE}_{8/3}$ 的维数一致。
 
 ## 13.2 二维高斯自由场（GFF）与局部集耦合
 
@@ -244,7 +244,7 @@ $$
 \mathbb{E}\bigl[\|h_M - h_N\|_{H^{-s}}^2\bigr] = 2\pi \sum_{n=N+1}^M \lambda_n^{-1 - s}.
 $$
 
-由二维 Weyl 特征值渐近律 $\lambda_n \asymp n$（卷三第 16 章），级数 $\sum_{n=1}^\infty n^{-1-s}$ 收敛当且仅当 $s > 0$。故 $(h_N)$ 为 $L^2(\Omega; H^{-s}(D))$ 中的 Cauchy 列，结合独立和的 Kolmogorov 三级数定理即得几乎必然收敛。对于任意另一组 $H_0^1(D)$ 标准正交基，配对 $(h, \rho)$ 均为零均值高斯过程且共享相同协方差 $\iint \rho_1 G_D \rho_2$，故分布唯一。
+由二维 Weyl 特征值渐近律 $\lambda_n \asymp n$（卷三第 16 章），级数 $\sum_{n=1}^\infty n^{-1-s}$ 收敛当且仅当 $s > 0$。故嵌入 $H_0^1(D)\to H^{-s}(D)$ 是 Hilbert–Schmidt 算子，对任意标准正交基均有 $\sum_n\|f_n\|_{H^{-s}}^2<\infty$。部分和构成二阶矩有界的 Hilbert 空间值鞅，故几乎必然收敛。对于任意另一组 $H_0^1(D)$ 标准正交基，配对 $(h, \rho)$ 均为零均值高斯过程且共享相同协方差 $\iint \rho_1 G_D \rho_2$，故分布唯一。
 
 (2) 设 $\varphi : D \to D'$ 共形，对任意 $f, g \in C_c^\infty(D')$，由 Cauchy–Riemann 方程知 Jacobi 行列式满足 $|\det D\varphi| = |\varphi'|^2$ 且 $\nabla(f \circ \varphi) \cdot \nabla(g \circ \varphi) = |\varphi'|^2\bigl((\nabla f \cdot \nabla g)\circ \varphi\bigr)$。变量替换 $x' = \varphi(x)$ 时，两处的 $|\varphi'|^2$ 恰好在 $d = 2$ 维精确相消：
 
@@ -258,10 +258,10 @@ $$
 
 (3) 将 $H_0^1(U)$ 通过零延拓视为 $H_0^1(D)$ 的闭子空间，记其 $\nabla$-正交补为 $\mathrm{Harm}(U)$。对任意 $u \in H_0^1(D)$，$u \in \mathrm{Harm}(U)$ 当且仅当对所有 $\psi \in C_c^\infty(U)$ 均有 $0 = (u, \psi)_\nabla = -\frac{1}{2\pi}\int_U u\Delta\psi\,\mathrm{d} x$，由 Weyl 椭圆正则性引理等价于 $u$ 在 $U$ 内光滑调和。选取 $H_0^1(U)$ 与 $\mathrm{Harm}(U)$ 各自的标准正交基 $(u_k)$ 与 $(v_j)$ 合并为 $H_0^1(D)$ 的标准正交基，相应独立标准正态系数 $(X_k)$ 与 $(Y_j)$ 立即给出正交独立分解 $h = \sum_k X_k u_k + \sum_j Y_j v_j \eqqcolon h_U + \mathfrak{h}_U$。由于调和函数在紧子集上 $C^\infty$ 范数受负阶 Sobolev 范数控制，$\mathfrak{h}_U$ 在 $U$ 内几乎必然为经典调和函数。 $\blacksquare$
 
-虽然二维 GFF 不能逐点取值，但其沿圆周的均匀平均是一个光滑良定的随机过程，且蕴含极简的布朗结构。
+虽然二维 GFF 不能逐点取值，但其沿圆周的均匀平均是一个连续良定的随机过程，且蕴含极简的布朗结构。
 
 > [!IMPORTANT] 命题 13.8（圆平均过程是标准一维布朗运动）
-> 设 $h$ 为单连通区域 $D$ 上的零边界 GFF。对任意 $z \in D$ 及 $0 < \varepsilon < \operatorname{dist}(z, \partial D)$，记 $\rho_{z, \varepsilon}$ 为圆周 $\partial B(z, \varepsilon)$ 上的均匀概率测度，定义**圆平均** $h_\varepsilon(z) \coloneqq (h, \rho_{z, \varepsilon})$。则存在 $(z, \varepsilon) \mapsto h_\varepsilon(z)$ 的联合 $\eta$-Hölder 连续修正（对任意 $\eta < 1/2$），且对固定 $z \in D$ 与任意 $0 < \varepsilon_2 \le \varepsilon_1 < \operatorname{dist}(z, \partial D)$，精确成立
+> 设 $h$ 为单连通区域 $D$ 上的零边界 GFF。对任意 $z \in D$ 及 $0 < \varepsilon < \operatorname{dist}(z, \partial D)$，记 $\rho_{z, \varepsilon}$ 为圆周 $\partial B(z, \varepsilon)$ 上的均匀概率测度，定义**圆平均** $h_\varepsilon(z) \coloneqq (h, \rho_{z, \varepsilon})$。则存在 $(z, \varepsilon) \mapsto h_\varepsilon(z)$ 的联合局部 $\eta$-Hölder 连续修正（对任意 $\eta < 1/2$），且对固定 $z \in D$ 与任意 $0 < \varepsilon_2 \le \varepsilon_1 < \operatorname{dist}(z, \partial D)$，精确成立
 >
 > $$
 > \operatorname{Cov}\bigl(h_{\varepsilon_1}(z),\, h_{\varepsilon_2}(z)\bigr) = -\ln \varepsilon_1 + \ln R(z, D). \tag{13.11}
@@ -309,7 +309,7 @@ $$
 >
 >   在共形变换 $\psi$ 下按弯曲角律 $\tilde{h} = h \circ \psi^{-1} - \chi \arg(\psi^{-1})'$ 变换。反向追踪相应边界条件则同时耦合出对偶空间非简单曲线 $\mathrm{SLE}_{\kappa'}$（$\kappa' = 16/\kappa$），称作**逆流线**（counterflow line）。
 
-**耦合鞅恒等式验证与证明要点.** 核心机制是验证：对任意 $z, w \in \mathbb{H}$，$t \mapsto \mathfrak{h}_t(z)$ 是局部鞅，且其二次协变差精确抵消区域收缩带来的 Green 函数衰减 $\mathrm{d}\langle \mathfrak{h}(z), \mathfrak{h}(w)\rangle_t = -\mathrm{d} G_{\mathbb{H}_t}(z, w)$。
+**耦合鞅恒等式验证与证明要点.** 核心机制是验证：对任意不同的 $z, w \in \mathbb{H}$，$t \mapsto \mathfrak{h}_t(z)$ 是局部鞅，且其二次协变差精确抵消区域收缩带来的 Green 函数衰减 $\mathrm{d}\langle \mathfrak{h}(z), \mathfrak{h}(w)\rangle_t = -\mathrm{d} G_{\mathbb{H}_t}(z, w)$。
 
 简记 $f_t(z) \coloneqq g_t(z) - W_t$，则 $\mathrm{d} f_t(z) = \frac{2}{f_t(z)}\,\mathrm{d} t - \sqrt{\kappa}\,\mathrm{d} B_t$。将 (13.1) 对 $z$ 求导得 $\partial_t g_t'(z) = -\frac{2 g_t'(z)}{f_t(z)^2}$，故 $\mathrm{d}\ln g_t'(z) = -\frac{2}{f_t(z)^2}\,\mathrm{d} t$。对 $\ln f_t(z)$ 应用 Itô 公式：
 
@@ -340,7 +340,7 @@ $$
 \end{aligned}
 $$
 
-因此对任意 $\rho \in C_c^\infty(\mathbb{H})$，当 $t < \tau_{\operatorname{supp}(\rho)}$ 时，$M_t(\rho) \coloneqq \exp\!\bigl(i(\mathfrak{h}_t, \rho) - \frac{1}{2}\iint \rho\,G_{\mathbb{H}_t}\rho\bigr)$ 是有界鞅；取期望并令 $t \to \infty$（或在停时处）即验证 $h = h_{\mathbb{H}_t} + \mathfrak{h}_t$ 的特征函数恒等式，从而建立耦合。由 $h$ 确定性地重建 $\gamma$ 还需结合两曲线交叉的局部集极小性论证。 $\blacksquare$
+因此对任意 $\rho \in C_c^\infty(\mathbb{H})$，当 $t < \tau_{\operatorname{supp}(\rho)}$ 时，$M_t(\rho) \coloneqq \exp\!\bigl(i(\mathfrak{h}_t, \rho) - \frac{1}{2}\iint \rho\,G_{\mathbb{H}_t}\rho\bigr)$ 是有界鞅；在触及测试函数支集前停下并取期望，即得局部的条件特征函数恒等式。全局耦合还需要这些局部条件分布的相容性及延拓，而由 $h$ 重建 $\gamma$ 还需局部集的唯一性论证。 $\blacksquare$
 
 #### 例 13.10（反例与病理：二维 GFF 的非逐点性与对数关联极值）
 
@@ -351,7 +351,7 @@ $$
   \liminf_{\varepsilon\downarrow 0} \frac{h_\varepsilon(z)}{\sqrt{2\ln(1/\varepsilon)\ln\ln\ln(1/\varepsilon)}} = -1.
 $$
 
-可见当 $\varepsilon \downarrow 0$ 时，圆平均 $h_\varepsilon(z)$ 在 $+\infty$ 与 $-\infty$ 之间无限次剧烈震荡，故 $h$ 绝不可能几乎必然由局部可积函数表示，更不存在逐点最大值。若转而考察 $N \times N$ 正方格上的离散零边界 GFF（$\operatorname{Cov}(h_N) = 2\pi(-\Delta_{\mathrm{disc}})^{-1}$，单点方差 $\operatorname{Var}(h_N(x)) = \ln N + O(1)$），共有 $N^2$ 个格点：独立同分布的 $N^2$ 个方差为 $\ln N$ 的高斯变量之最大值渐近为 $2\ln N - \frac{1}{4}\ln\ln N + O_{{\mathbb{P}}}(1)$，而二维离散 GFF 的全局最大值却渐近为
+可见当 $\varepsilon \downarrow 0$ 时，圆平均 $h_\varepsilon(z)$ 在 $+\infty$ 与 $-\infty$ 之间无限次剧烈震荡，这与局部可积性矛盾。事实上圆平均在 $L^1_{\mathrm{loc}}$ 中是近似恒等算子，若有局部可积表示，则在固定内部小方块上独立均匀抽取 $z$ 时，圆平均会依概率收敛到有限值；而此处高斯方差在该方块上一致趋于无穷。故 $h$ 不能由局部可积函数表示，更不存在逐点最大值。若转而考察 $N \times N$ 正方格上的离散零边界 GFF（$\operatorname{Cov}(h_N) = 2\pi(-\Delta_{\mathrm{disc}})^{-1}$，远离边界的体部单点方差 $\operatorname{Var}(h_N(x)) = \ln N + O(1)$），共有 $N^2$ 个格点：独立同分布的 $N^2$ 个方差为 $\ln N$ 的高斯变量之最大值渐近为 $2\ln N - \frac{1}{4}\ln\ln N + O_{{\mathbb{P}}}(1)$，而二维离散 GFF 的全局最大值却渐近为
 
 $$
 \max_{x \in \{1,\dots,N-1\}^2} h_N(x) = 2\ln N - \frac{3}{4}\ln\ln N + O_{{\mathbb{P}}}(1).
@@ -389,10 +389,10 @@ $$
 > [!IMPORTANT] 定理 13.12（亚临界 GMC 存在性、临界相变与共形协变律）
 > 设 $h$ 为 $D$ 上的零边界 GFF。
 >
-> 1. **亚临界相（$0 < \gamma < 2$）**：当 $\varepsilon \downarrow 0$ 时，近似测度 $\mu_{\gamma, \varepsilon}$ 在弱收敛拓扑下依概率（沿二进尺度几乎必然）收敛至一个非零、无原子的随机 Borel 测度 $\mu_\gamma = \mu_\gamma^h$，称为**Liouville 量子引力测度**。特别地，对任意紧子集 $S \subset D$：
+> 1. **亚临界相（$0 < \gamma < 2$）**：当 $\varepsilon \downarrow 0$ 时，近似测度 $\mu_{\gamma, \varepsilon}$ 在局部弱收敛拓扑下依概率（沿二进尺度几乎必然）收敛至一个非零、无原子的随机 Borel 测度 $\mu_\gamma = \mu_\gamma^h$，称为**Liouville 量子引力测度**。特别地，对任意紧子集 $S \subset D$：
 >
 > - 当 $\gamma \in (0, \sqrt{2})$（$L^2$-子相）时，$\mu_{\gamma, \varepsilon}(S) \to \mu_\gamma(S)$ 在 $L^2$ 中收敛；
-> - 当 $\gamma \in [\sqrt{2}, 2)$ 时，$\mu_{\gamma, \varepsilon}(S) \to \mu_\gamma(S)$ 在 $L^1$ 中收敛但二阶矩发散；
+> - 当 $\gamma \in [\sqrt{2}, 2)$ 时，$\mu_{\gamma, \varepsilon}(S) \to \mu_\gamma(S)$ 在 $L^1$ 中收敛，若 $S$ 有正面积则二阶矩发散；
 > - 几乎必然地，$\mu_\gamma$ 完全支承于 $\gamma$-厚点集 $T_\gamma$ 上（$\mu_\gamma(D \setminus T_\gamma) = 0$，且 $\dim_{\mathcal{H}}(T_\gamma) = 2 - \gamma^2/2$，见习题 13.5）。
 > 2. **临界与超临界退化（$\gamma \ge 2$）**：当 $\gamma \ge 2$ 时，$\mu_{\gamma, \varepsilon} \to 0$ 依概率退化为零测度（临界点 $\gamma = 2$ 处需引入 Seneta–Heyde 对数修正 $\sqrt{\ln(1/\varepsilon)}\,\varepsilon^2 e^{2 h_\varepsilon(z)}\,\mathrm{d} z$ 方可获得非平凡临界 GMC 测度）。
 > 3. **共形协变公式**：设 $\varphi : D \to D'$ 为共形同构，$h' \coloneqq h \circ \varphi^{-1}$，则几乎必然成立
@@ -410,18 +410,18 @@ $$
   = \iint_{S \times S} e^{\gamma^2 K_{\varepsilon,\delta}(z, w)}\,R(z, D)^{\gamma^2/2} R(w, D)^{\gamma^2/2}\,\mathrm{d} z\,\mathrm{d} w.
 $$
 
-当 $|z - w| > \varepsilon + \delta$ 时，由圆周调和平均性质精确有 $K_{\varepsilon,\delta}(z, w) = G_D(z, w) \le -\ln|z - w| + C_S$；而当 $|z - w| \le \varepsilon + \delta$ 时，$K_{\varepsilon,\delta}(z, w) \le -\ln\max(\varepsilon, \delta) + C_S \le -\ln|z - w| + C_S'$。因此被积函数一致受控于 $C |z - w|^{-\gamma^2}$。在二维极坐标下 $\int_0^1 r^{-\gamma^2} r\,\mathrm{d} r < \infty \iff \gamma^2 < 2 \iff \gamma < \sqrt{2}$。由控制收敛定理，当 $\varepsilon, \delta \downarrow 0$ 时 $\mathbb{E}[\mu_{\gamma,\varepsilon}(S)\mu_{\gamma,\delta}(S)]$ 趋于有限极限 $\iint_{S\times S} e^{\gamma^2 G_D(z, w)} R(z, D)^{\gamma^2/2} R(w, D)^{\gamma^2/2}\,\mathrm{d} z\,\mathrm{d} w$，由此 $\mathbb{E}[(\mu_{\gamma,\varepsilon}(S) - \mu_{\gamma,\delta}(S))^2] \to 0$，即 $(\mu_{\gamma,\varepsilon}(S))$ 在 $L^2$ 中 Cauchy 收敛，且极限期望为 $\int_S R(z, D)^{\gamma^2/2}\,\mathrm{d} z > 0$。
+当 $|z - w| > \varepsilon + \delta$ 时，由圆周调和平均性质精确有 $K_{\varepsilon,\delta}(z, w) = G_D(z, w) \le -\ln|z - w| + C_S$；而当 $|z - w| \le \varepsilon + \delta$ 时，$K_{\varepsilon,\delta}(z, w) \le -\ln\max(\varepsilon, \delta) + C_S \le -\ln|z - w| + C_S'$。因此被积函数一致受控于 $C |z - w|^{-\gamma^2}$。在二维极坐标下 $\int_0^1 r^{-\gamma^2} r\,\mathrm{d} r < \infty \iff \gamma^2 < 2 \iff \gamma < \sqrt{2}$。由控制收敛定理，当 $\varepsilon, \delta \downarrow 0$ 时 $\mathbb{E}[\mu_{\gamma,\varepsilon}(S)\mu_{\gamma,\delta}(S)]$ 趋于有限极限 $\iint_{S\times S} e^{\gamma^2 G_D(z, w)} R(z, D)^{\gamma^2/2} R(w, D)^{\gamma^2/2}\,\mathrm{d} z\,\mathrm{d} w$，由此 $\mathbb{E}[(\mu_{\gamma,\varepsilon}(S) - \mu_{\gamma,\delta}(S))^2] \to 0$，即 $(\mu_{\gamma,\varepsilon}(S))$ 在 $L^2$ 中 Cauchy 收敛，且极限期望为 $\int_S R(z, D)^{\gamma^2/2}\,\mathrm{d} z$，当 $S$ 有正面积时严格为正。
 
-**第二步（全亚临界相 $\gamma \in (0, 2)$ 的 Girsanov 根测度机制）**：对 $\gamma \in [\sqrt{2}, 2)$，二阶矩发散源于极罕见的 $\alpha$-厚点（$\alpha > 2$ 在典型样本中并不出现却主导二阶矩）。引入截断好事件 $G_\varepsilon^\alpha(z) \coloneqq \{\forall r \in [\varepsilon, \varepsilon_0],\; h_r(z) \le \alpha\ln(1/r)\}$（取 $\gamma < \alpha < 2$）。由 Girsanov 定理，将测度按 $\varepsilon^{\gamma^2/2}e^{\gamma h_\varepsilon(z)}$ 倾斜后，圆平均布朗运动 $t \mapsto h_{e^{-t}}(z)$ 获得精确漂移 $+\gamma t$（故在根测度下典型点几乎必然是 $\gamma$-厚点，即 $h_\varepsilon(z)/\ln(1/\varepsilon) \to \gamma$）。因 $\gamma < \alpha$，该漂移布朗运动几乎不越过斜率 $\alpha$ 的边界，从而截断部分承接几乎全部一阶质量，同时截断压制了极端峰值使二阶矩保持有限（需要 $2\gamma\alpha - \alpha^2/2$ 满足阈值，在 $\gamma < 2$ 时总可选取合适 $\alpha$），由此推出一致可积性与 $L^1$ 收敛。相反，当 $\gamma > 2$ 时 $T_\gamma = \emptyset$ a.s.（习题 13.5），无厚点可支撑测度，故必退化为零。
+**第二步（全亚临界相的截断）**：设 $\sqrt2\le\gamma<2$，取 $\gamma<\alpha<2$。只保留在 $\varepsilon\le r\le\varepsilon_0$ 上满足 $h_r(z)\le\alpha\ln(1/r)$ 的质量。用归一化密度 $e^{\gamma h_\varepsilon(z)}/\mathbb{E}[e^{\gamma h_\varepsilon(z)}]$ 倾斜后，$h_r(z)$ 的均值为 $\gamma\ln(R(z,D)/r)$，故令 $\varepsilon_0\downarrow0$ 时被舍去质量的期望一致趋于零。在交叉二阶矩中按两点密度的乘积倾斜，尺度 $r=2\max(|z-w|,\varepsilon,\delta)$ 上的均值为 $2\gamma\ln(1/r)+O(1)$。于是截断把近对角奇性降到 $O(r^{-\gamma^2+(2\gamma-\alpha)^2/2})$，取 $\alpha$ 充分靠近 $\gamma$ 即可积。结合远离对角线时截断交叉矩的逐点收敛，得截断后的 $L^2$ 收敛，去掉截断即得 $L^1$ 收敛。根测度下的对数尺度布朗漂移为 $\gamma$，故极限质量几乎处处落在 $\gamma$-厚点上。临界和超临界的退化另用 GMC 相变定理。
 
-**第三步（共形协变公式的完整证明）**：圆平均本身并非严格共形不变，因此改用 $H_0^1(D)$ 标准正交基截断 $h_N \coloneqq \sum_{n=1}^N X_n f_n$（$\mathcal{F}_N \coloneqq \sigma(X_1, \dots, X_N)$）。分解 $h_\varepsilon = h_{N,\varepsilon} + h'_\varepsilon$（$h'_\varepsilon$ 独立于 $\mathcal{F}_N$），对 $\mu_{\gamma,\varepsilon}(S)$ 取条件期望并令 $\varepsilon \downarrow 0$（利用 $L^1$ 收敛与 $h_N$ 光滑性），即得鞅逼近
+**第三步（共形协变公式的完整证明）**：圆平均本身并非严格共形不变，因此改用 $H_0^1(D)$ 的光滑标准正交基截断 $h_N \coloneqq \sum_{n=1}^N X_n f_n$（$\mathcal{F}_N \coloneqq \sigma(X_1, \dots, X_N)$）。分解 $h_\varepsilon = h_{N,\varepsilon} + h'_\varepsilon$（$h'_\varepsilon$ 独立于 $\mathcal{F}_N$），对 $\mu_{\gamma,\varepsilon}(S)$ 取条件期望并令 $\varepsilon \downarrow 0$（利用 $L^1$ 收敛与 $h_N$ 光滑性），即得鞅逼近
 
 $$
 \mu_{\gamma, N}(S) \coloneqq \mathbb{E}\bigl[\mu_\gamma^h(S) \mid \mathcal{F}_N\bigr]
   = \int_S \exp\!\left(\gamma h_N(z) - \frac{\gamma^2}{2}\operatorname{Var}(h_N(z))\right) R(z, D)^{\gamma^2/2}\,\mathrm{d} z.
 $$
 
-在共形映射 $\varphi : D \to D'$ 下，$(f_n \circ \varphi^{-1})$ 为 $H_0^1(D')$ 的标准正交基，故 $h'_N \coloneqq h_N \circ \varphi^{-1}$ 正是 $h' = h \circ \varphi^{-1}$ 的正交截断。对任意 Borel 集 $S' \subset D'$，作变量替换 $z = \varphi^{-1}(z')$，利用面积 Jacobi 因子 $\mathrm{d} z = |(\varphi^{-1})'(z')|^2\,\mathrm{d} z'$ 与共形半径变换律 $R(\varphi^{-1}(z'), D) = |(\varphi^{-1})'(z')|\,R(z', D')$：
+在共形映射 $\varphi : D \to D'$ 下，$(f_n \circ \varphi^{-1})$ 为 $H_0^1(D')$ 的标准正交基，故 $h'_N \coloneqq h_N \circ \varphi^{-1}$ 正是 $h' = h \circ \varphi^{-1}$ 的正交截断。对任意相对紧 Borel 集 $S' \subset D'$，作变量替换 $z = \varphi^{-1}(z')$，利用面积 Jacobi 因子 $\mathrm{d} z = |(\varphi^{-1})'(z')|^2\,\mathrm{d} z'$ 与共形半径变换律 $R(\varphi^{-1}(z'), D) = |(\varphi^{-1})'(z')|\,R(z', D')$：
 
 $$
 \begin{aligned}
@@ -440,25 +440,26 @@ Knizhnik–Polyakov–Zamolodchikov（KPZ）关系是二维量子引力最具预
 > 设 $\gamma \in (0, 2)$，$\mu_\gamma$ 为 $D$ 上零边界 GFF 的 Liouville 测度。设 $A \subset D$ 为紧包含于 $D$ 内的确定性（或独立于 $h$ 的随机）有界 Borel 集。
 >
 > - 定义 $A$ 的**欧氏标度指数** $x \in [0, 1]$ 满足 $\dim_{\mathcal{H}}(A) = 2(1 - x)$（或在二进方块覆盖意义下欧氏 Minkowski 维数分数 $d_M = 1 - x_M \in [0, 1]$，其中方块权为 $\mathrm{Leb}(S_i)^\delta = 2^{-2n\delta}$）；
-> - 定义 $A$ 的**量子标度指数** $\Delta \in [0, 1]$ 满足 $\dim_{\mathcal{H},\gamma}(A) = 1 - \Delta$，其中量子 Hausdorff 维数定义为使 $\inf\sum_i \mu_\gamma(B(x_i, r_i))^\delta = 0$ 的下确界（相应期望量子 Minkowski 维数为 $q_M = 1 - \Delta_M \coloneqq \inf\{\delta > 0 : \limsup_{n\to\infty}\sum_{S_i \cap A \neq \emptyset}\mathbb{E}[\mu_\gamma(S_i)^\delta] < \infty\}$）。
+> - 定义 $A$ 的**量子标度指数** $\Delta \in [0, 1]$ 满足 $\dim_{\mathcal{H},\gamma}(A) = 1 - \Delta$，其中量子 Hausdorff 维数定义为使 $\inf\sum_i \mu_\gamma(B(x_i, r_i))^\delta = 0$ 的 $\delta>0$ 的下确界，内层下确界遍历 $A$ 的可数球覆盖（相应期望量子 Minkowski 维数为 $q_M = 1 - \Delta_M \coloneqq \inf\{\delta > 0 : \limsup_{n\to\infty}\sum_{S_i \cap A \neq \emptyset}\mathbb{E}[\mu_\gamma(S_i)^\delta] < \infty\}$）。
 >
 > 则几乎必然成立**KPZ 二次关系**：
 >
 > $$
 > x = \frac{\gamma^2}{4}\Delta^2 + \left(1 - \frac{\gamma^2}{4}\right)\Delta
->   \quad\Longleftrightarrow\quad
+>   \qquad\text{及}\qquad
 >   d_M = \left(1 + \frac{\gamma^2}{4}\right) q_M - \frac{\gamma^2}{4} q_M^2. \tag{13.16}
 > $$
 
-**期望 Minkowski 维数情形的完整证明.** 对每个 $n \ge 1$，记 $\mathcal{S}_n$ 为 $D$ 的边长 $2^{-n}$ 的二进正方形网格。任取与 $A$ 相交的方块 $S_i \in \mathcal{S}_n$（记中心为 $z_i$，因 $\overline{A} \subset D$，对充分大 $n$ 均有 $B(z_i, 2^{-n}) \subset D$）。在 $U_i \coloneqq B(z_i, 2^{-n+1})$ 上由 GFF 域 Markov 性分解 $h = h_{U_i} + \mathfrak{h}_{U_i}$，其中 $\mathfrak{h}_{U_i}$ 独立于 $h_{U_i}$ 且在 $S_i$ 上一致接近圆平均值 $h_{2^{-n}}(z_i) \sim \mathcal{N}(0, n\ln 2 + O(1))$。对 $h_{U_i}$ 施加缩放映射 $\varphi(z) = 2^n(z - z_i)$ 并应用共形协变律 (13.15)，注意到 $|(\varphi^{-1})'| \equiv 2^{-n}$ 与 $\gamma Q = 2 + \gamma^2/2$，立得近似同分布分解
+**期望 Minkowski 维数情形的完整证明.** 对每个 $n \ge 1$，记 $\mathcal{S}_n$ 为 $D$ 的边长 $2^{-n}$ 的二进正方形网格。任取与 $A$ 相交的方块 $S_i \in \mathcal{S}_n$（记中心为 $z_i$，因 $\overline{A} \subset D$，对充分大 $n$ 均有 $B(z_i, 2^{-n}) \subset D$）。在 $U_i \coloneqq B(z_i, 2^{-n+1})$ 上由 GFF 域 Markov 性分解 $h = h_{U_i} + \mathfrak{h}_{U_i}$，其中 $\mathfrak{h}_{U_i}$ 独立于 $h_{U_i}$ 且在 $S_i$ 上的中心值为 $H_i=h_{2^{-n+1}}(z_i) \sim \mathcal{N}(0, n\ln 2 + O(1))$。对 $h_{U_i}$ 施加缩放映射 $\varphi(z) = 2^n(z - z_i)$ 并应用共形协变律 (13.15)，注意到 $|(\varphi^{-1})'| \equiv 2^{-n}$ 与 $\gamma Q = 2 + \gamma^2/2$，得
 
 $$
-\mu_\gamma(S_i) \asymp 2^{-n(2 + \gamma^2/2)}\,e^{\gamma h_{2^{-n}}(z_i)}\,\widetilde{M}_i,
+\mu_\gamma(S_i)=2^{-n(2+\gamma^2/2)} e^{\gamma H_i}
+  \int_{[-1/2,1/2]^2} e^{\gamma D_i(u)}\,\mathrm{d}\widetilde\mu_i(u),
 $$
 
-其中 $\widetilde{M}_i$ 与标准单位方块上的 Liouville 总质量同分布且独立于 $h_{2^{-n}}(z_i)$（严格论证需用 $\mathfrak{h}_{U_i}$ 的上确界高斯尾控制误差因子，该误差仅贡献 $O(1)$ 乘子）。
+其中 $\widetilde\mu_i$ 是半径 $2$ 圆盘中零边界 GFF 的 Liouville 测度，独立于调和部分，记其在单位方块上的质量为 $\widetilde M_i$。写 $D_i(u)=\mathfrak h_{U_i}(z_i+2^{-n}u)-H_i$。由协方差 $G_D-G_{U_i}$ 的显式缩放，$D_i$ 在方块上的方差、与 $H_i$ 的协方差及其一阶导数的方差一致有界。故 $\sup|D_i|$ 有一致高斯尾界，按 $e^{\gamma\delta H_i}$ 倾斜仅平移有界均值，用 $e^{\pm\gamma\sup|D_i|}$ 夹住误差因子即可。
 
-对任意 $\delta \in (0, 1]$，由于 $\gamma < 2$ 保证 $\delta < 4/\gamma^2$，经典 GMC 正阶矩有限性给出 $0 < \mathbb{E}[\widetilde{M}_i^\delta] < \infty$。利用对数正态矩公式 $\mathbb{E}\bigl[e^{\gamma\delta\, h_{2^{-n}}(z_i)}\bigr] \asymp 2^{n \gamma^2 \delta^2 / 2}$：
+对任意 $\delta \in (0, 1]$，由于 $\gamma < 2$ 保证 $\delta < 4/\gamma^2$，经典 GMC 正阶矩有限性给出 $0 < \mathbb{E}[\widetilde{M}_i^\delta] < \infty$。利用对数正态矩公式 $\mathbb{E}\bigl[e^{\gamma\delta\, H_i}\bigr] \asymp 2^{n \gamma^2 \delta^2 / 2}$：
 
 $$
 \mathbb{E}\bigl[\mu_\gamma(S_i)^\delta\bigr]
@@ -493,7 +494,7 @@ $$
 LQG 不仅是分析构造的随机测度，它更与离散随机平面地图的标度极限深度等价。连接两者的核心桥梁是**配对树定理**（Mating-of-Trees）：沿一条独立的空间填充 $\mathrm{SLE}_{\kappa'}$ 曲线探索量子曲面，可将整个二维随机几何无损编码为一对相关的连续随机树（CRT）。
 
 > [!IMPORTANT] 定理 13.15（配对树定理与布朗地图的 $\gamma = \sqrt{8/3}$ LQG 等价性）
-> 设 $\gamma \in (0, 2)$，$\kappa' \coloneqq \frac{16}{\gamma^2} > 4$。在 $\gamma$-量子锥 $({\mathbb{C}}, h)$ 上独立叠加一条从 $\infty$ 出发并按 $\gamma$-Liouville 面积参数化（即 $\mu_\gamma(\eta'[s, t]) = t - s$）的空间填充 $\mathrm{SLE}_{\kappa'}$ 曲线 $\eta' : {\mathbb{R}} \to {\mathbb{C}}$。记 $L_t, R_t$ 分别为时刻 $t$ 相对时刻 $0$ 的已探索区域 $\eta'(-\infty, t]$ 左右边界的 $\gamma$-LQG 量子长度变化量。
+> 设 $\gamma \in (0, 2)$，$\kappa' \coloneqq \frac{16}{\gamma^2} > 4$。在 $\gamma$-量子锥 $({\mathbb{C}}, h)$ 上独立叠加一条从 $\infty$ 出发并按 $\gamma$-Liouville 面积参数化（即 $\mu_\gamma(\eta'[s, t]) = t - s$）、取 $\eta'(0)=0$ 的空间填充 $\mathrm{SLE}_{\kappa'}$ 曲线 $\eta' : {\mathbb{R}} \to {\mathbb{C}}$。记 $L_t, R_t$ 分别为时刻 $t$ 相对时刻 $0$ 的已探索区域 $\eta'(-\infty, t]$ 左右边界的 $\gamma$-LQG 量子长度变化量。
 >
 > 1. **Duplantier–Miller–Sheffield 配对树定理**：存在仅依赖 $\gamma$ 的常数 $a = a(\gamma) > 0$，使得过程 $(L_t, R_t)_{t\in{\mathbb{R}}}$ 是一个双边二维相关布朗运动，满足
 >
@@ -503,15 +504,15 @@ LQG 不仅是分析构造的随机测度，它更与离散随机平面地图的�
 > $$
 >
 >   反向地，几乎必然可由这对布朗运动 $(L, R)$ 唯一重构出原量子曲面与空间填充曲线 $(h, \eta')$（即两棵连续随机树沿轮廓拓扑粘合的商空间）。
-> 2. **FK 随机平面地图与布朗地图等价性**：对集群权重 $q \in (0, 4)$ 的临界 Fortuin–Kasteleyn 加权随机平面地图（第 12 章），其 Mullin–Bernardi–Sheffield 双射对应离散游走标度极限的协方差与 (13.17) 通过关系 $q = 2 + 2\cos(\pi\gamma^2/2) = 4\cos^2(4\pi/\kappa')$ 精确匹配：
+> 2. **FK 随机平面地图与布朗地图等价性**：对集群权重 $q \in (0, 4)$ 的临界 Fortuin–Kasteleyn 加权随机平面地图（第 12 章），其 Mullin–Bernardi–Sheffield 双射对应离散游走标度极限的协方差与 (13.17) 在 $\sqrt2<\gamma<2$ 的分支上通过关系 $q = 2 + 2\cos(\pi\gamma^2/2) = 4\cos^2(4\pi/\kappa')$ 精确匹配：
 >
 > - $\gamma = \sqrt{2}$（$\kappa' = 8, q = 0$）：左右布朗运动相互独立（$\cos(\pi/2) = 0$），对应均匀生成树装饰的随机平面地图；
-> - $\gamma = \sqrt{8/3}$（$\kappa' = 6, q = 1$）：相关系数为 $+1/2$，对应的单位面积 $\sqrt{8/3}$-LQG 量子球面作为随机度量空间与**布朗地图**（Brownian map，均匀随机平面四边剖分在 Gromov–Hausdorff 拓扑下的普适标度极限，Hausdorff 维数为 $4$）几乎必然等距同构。
+> - $\gamma = \sqrt{8/3}$（$\kappa' = 6, q = 1$）：相关系数为 $+1/2$，对应的单位面积 $\sqrt{8/3}$-LQG 量子球面作为随机度量空间与**布朗地图**（Brownian map，均匀随机平面四边剖分在 Gromov–Hausdorff 拓扑下的普适标度极限，Hausdorff 维数为 $4$）在适当的度量归一化下同分布。
 
 > [!WARNING] 二维随机共形几何中的三类高频概念与数值陷阱
-> 1. **朴素指数发散与超临界坍缩**：因二维 GFF 单点方差发散，直接定义 $e^{\gamma h(z)}$ 毫无意义；即使经 $\varepsilon^{\gamma^2/2}$ 重整化，当 $\gamma \ge 2$ 时 $\gamma$-厚点集已为空集（或零容），近似测度反而坍缩为零，绝非直觉上“$\gamma$ 越大测度越暴涨”。
+> 1. **朴素指数发散与超临界坍缩**：因二维 GFF 单点方差发散，直接定义 $e^{\gamma h(z)}$ 毫无意义；即使经 $\varepsilon^{\gamma^2/2}$ 重整化，当 $\gamma \ge 2$ 时近似测度也会坍缩为零。$\gamma>2$ 时厚点集几乎必然为空，$\gamma=2$ 时尚有维数为零的临界厚点，须另作临界重整化。
 > 2. **Dirichlet 归一化因子混淆**：若将内积写成 $\int_D \nabla f \cdot \nabla g$（省略 $\frac{1}{2\pi}$），则场值整体缩小 $\sqrt{2\pi}$ 倍，相应临界耦合阈值变为 $\gamma_c = \sqrt{8\pi}$，等高线边界值由 $\lambda = \frac{\pi}{2}$ 变为 $\sqrt{\frac{\pi}{8}}$，圆平均布朗运动方差缩为 $(2\pi)^{-1} t$。在不同归一化约定间换算时须首先核对 Green 核对数奇性的系数。
-> 3. **均匀容量步长对 $\mathrm{SLE}_\kappa$ 盒维数的低估偏倚**：离散逆狭缝映射采用等半平面容量步长 $\Delta t$，但当 $\kappa \ge 4$ 时，曲线在自触峡湾处会出现大尺度欧氏跃迁，等 $\Delta t$ 采样点在欧氏平面上分布极不均匀；直接对离散顶点做盒计数会系统性低估 $1 + \kappa/8$，须对长线段做子剖分或采用自适应容量步长。
+> 3. **均匀容量步长对 $\mathrm{SLE}_\kappa$ 盒维数的低估偏倚**：离散逆狭缝映射采用等半平面容量步长 $\Delta t$，但当 $\kappa > 4$ 时，曲线在自触峡湾处会出现大尺度欧氏跃迁，等 $\Delta t$ 采样点在欧氏平面上分布极不均匀；直接对离散顶点做盒计数会系统性低估 $\min(1 + \kappa/8,2)$，须对长线段做子剖分或采用自适应容量步长。
 
 ## 13.4 数值实验：逆狭缝 $\mathrm{SLE}_\kappa$、FFT 高斯自由场与 GMC
 
@@ -657,5 +658,5 @@ GMC g=1.5: rooted=1.439 (th=1.500) dim=1.034 (th=0.875)
 2. **13.2** **[基础]**  证明弦向 $\mathrm{SLE}_\kappa$ 满足布朗缩放不变性：对任意常数 $\lambda > 0$，定义重标度映射 $\tilde{g}_t(z) \coloneqq \lambda^{-1} g_{\lambda^2 t}(\lambda z)$，验证 $\tilde{g}_t$ 满足弦向 Loewner 方程 (13.1) 且其驱动函数为 $\widetilde{W}_t = \lambda^{-1} W_{\lambda^2 t}$，由此推出包族 $(\lambda^{-1} K_{\lambda^2 t})_{t\ge 0}$ 与 $(K_t)_{t\ge 0}$ 同分布。
 3. **13.3** **[进阶]**  设 $h$ 为有界单连通区域 $D \subset {\mathbb{C}}$ 上的零边界二维 GFF，其 Green 函数满足 (13.9)。对固定内点 $z \in D$ 及 $0 < \varepsilon_2 \le \varepsilon_1 < \operatorname{dist}(z, \partial D)$，直接利用 Jensen 公式（或复对数调和性）计算圆周积分 $\int_{\partial B(z,\varepsilon_1)} G_D(x, y)\,\mathrm{d}\rho_{z,\varepsilon_1}(x)$（对一切 $y \in \overline{B(z, \varepsilon_1)}$），由此严格证明 (13.11) 即 $\operatorname{Cov}(h_{\varepsilon_1}(z), h_{\varepsilon_2}(z)) = -\ln\varepsilon_1 + \ln R(z, D)$，并说明 $t \mapsto h_{e^{-t}}(z) - h_{e^{-t_0}}(z)$ 为标准布朗运动。
 4. **13.4** **[进阶]**  延续命题 13.4 证明中的记号（$A \subset \mathbb{H}$ 为远离 $0$ 的紧 $\mathbb{H}$-包，$\tilde{g}_t \circ \Phi_A = h_t \circ g_t$，$\widetilde{W}_t = h_t(W_t)$）：(a) 利用已导出的 $\dot{\tilde{a}}(t) = 2 h_t'(W_t)^2$ 与 $(\partial_t h_t)(W_t) = -3 h_t''(W_t)$，对 $\widetilde{W}_t$ 应用 Itô 公式求其随机微分；(b) 验证在容量时间重参数化 $s(t) = \frac{1}{2}\tilde{a}(t)$ 下，$\widetilde{W}_{s^{-1}(\cdot)}$ 对一切远离 $0$ 的紧包 $A$ 均为局部鞅（从而与原 $\mathrm{SLE}_\kappa$ 驱动同分布）当且仅当 $\kappa = 6$，并构造具体包 $A$ 说明存在满足 $h_0''(0) \neq 0$ 的情形。
-5. **13.5** **[挑战]**  设 $h$ 为单位正方形 $D = (0, 1)^2$ 上的零边界二维 GFF，$\gamma \in (0, 2)$。证明 $\gamma$-厚点集 $T_\gamma \coloneqq \{z \in D : \lim_{\varepsilon\downarrow 0} h_\varepsilon(z)/\ln(1/\varepsilon) = \gamma\}$ 的 Hausdorff 维数几乎必然为 $\dim_{\mathcal{H}}(T_\gamma) = 2 - \gamma^2/2$，且当 $\gamma > 2$ 时 $T_\gamma = \emptyset$ a.s.：（提示：上界借圆平均高斯尾界、尺度离散化与 Borel–Cantelli 覆盖论证给出完整证明；下界可经由二阶矩 / Frostman 能量方法或定理 13.12 中 GMC 测度 $\mu_\gamma$ 支承于 $T_\gamma$ 且局部质量满足 Hölder 界 $\mu_\gamma(B(z, r)) \lesssim r^{2 - \gamma^2/2 - \delta}$ 的质量分布原理完成。）
+5. **13.5** **[挑战]**  设 $h$ 为单位正方形 $D = (0, 1)^2$ 上的零边界二维 GFF，$\gamma \in (0, 2)$。证明 $\gamma$-厚点集 $T_\gamma \coloneqq \{z \in D : \lim_{\varepsilon\downarrow 0} h_\varepsilon(z)/\ln(1/\varepsilon) = \gamma\}$ 的 Hausdorff 维数几乎必然为 $\dim_{\mathcal{H}}(T_\gamma) = 2 - \gamma^2/2$，且当 $\gamma > 2$ 时 $T_\gamma = \emptyset$ a.s.：（提示：上界借圆平均高斯尾界、尺度离散化与 Borel–Cantelli 覆盖论证给出完整证明；下界可将定理 13.12 中的 $\mu_\gamma$ 限制到一族正质量子集，在各小尺度上截去圆平均过大的点，再用 Frostman 能量判据。）
 6. **13.6** **[编程]**  考察上半平面中以 $x_0 = 1$ 为圆心、半径为 $r \in (0, 1)$ 的半圆形小凸起包 $A_r \coloneqq \{z \in \mathbb{H} : |z - 1| \le r\}$：(a) 验证 Joukowsky 映射 $\Phi_{A_r}(z) = z + \frac{r^2}{z - 1} + r^2$ 将 $\mathbb{H} \setminus A_r$ 共形映至 $\mathbb{H}$ 并固定 $0$ 与 $\infty$，由此按 (13.5) 写出 $\mathrm{SLE}_{8/3}$ 撞击 $A_r$ 的精确理论概率 $p_{\mathrm{hit}}(r) = 1 - (1 - r^2)^{5/8}$；(b) 编写自包含 Python 程序，采用分级时间步长逆狭缝映射模拟 $\mathrm{SLE}_{8/3}$ 样本曲线（并利用左右对称性合并 $\pm x_0$ 提升精度），对 $r \in \{0.50, 0.65, 0.80\}$ 计算经验撞击概率、绝对误差与经验限制指数 $\widehat{\alpha} = \ln(1 - \widehat{p}_{\mathrm{hit}})/\ln(1 - r^2)$，并与非限制参数 $\kappa = 4$ 对比。

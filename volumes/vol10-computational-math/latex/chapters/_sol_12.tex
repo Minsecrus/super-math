@@ -6,7 +6,7 @@
 \begin{solution}[\ref{ex:ch12-1}]
 (1) 当 $h(x)=\frac{1}{2}\|x\|_2^2$ 时，$\grad h(y)=y$，得 $D_h(x,y)=\frac{1}{2}\|x\|_2^2-\frac{1}{2}\|y\|_2^2-\langle y, x-y\rangle=\frac{1}{2}\|x-y\|_2^2$。代入 \eqref{eq:ch12-omd-update} 并配方得 $\eta\langle g_t, x\rangle + \frac{1}{2}\|x-x_t\|_2^2 = \frac{1}{2}\|x-(x_t-\eta g_t)\|_2^2 + \text{常数}$，故极小点为欧氏投影 $x_{t+1} = \Proj_{\mathcal{X}}(x_t - \eta g_t)$。
 
-(2) 当 $\mathcal{X}=\Delta_d$ 且 $h(x)=\sum_{i=1}^d x_i\log x_i$（$0\log 0=0$）时，$\grad h(y)_i = 1+\log y_i$。因 $\sum_i x_i=\sum_i y_i=1$，常数项相消得
+(2) 当 $\mathcal{X}=\Delta_d$ 且 $h(x)=\sum_{i=1}^d x_i\log x_i$（$0\log 0=0$）时，对严格正的 $y\in\Delta_d$ 有 $\grad h(y)_i = 1+\log y_i$。因 $\sum_i x_i=\sum_i y_i=1$，常数项相消得
 \[
   D_h(x,y)
   = \sum_{i=1}^d x_i\log x_i - \sum_{i=1}^d y_i\log y_i - \sum_{i=1}^d (1+\log y_i)(x_i-y_i)
@@ -17,7 +17,7 @@
   x_{t+1,i} = \frac{x_{t,i}\exp(-\eta g_{t,i})}{\sum_{j=1}^d x_{t,j}\exp(-\eta g_{t,j})},
   \qquad i=1,\dots,d,
 \]
-自动保持 $x_{t+1}\in\operatorname{int}\Delta_d$。
+从严格正的初值出发自动保持 $x_{t+1}\in\ri\Delta_d$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-2}]
@@ -35,7 +35,7 @@
 \]
 当 $\cond=100$ 时，$r = 99/101$。要求 $r^{2k}\le 10^{-6}$ 即
 \[
-  k \ge \frac{\ln(10^{-6})}{2\ln(99/101)} = \frac{-13.81551\dots}{-0.0400053\dots} \approx 345.34,
+  k \ge \frac{\ln(10^{-6})}{2\ln(99/101)} = \frac{-13.81551\dots}{-0.0400013\dots} \approx 345.38,
 \]
 故最少需 $k = 346$ 步精确线搜索。
 \end{solution}

@@ -70,11 +70,11 @@
   \item $e = 1$：\textbf{抛物线}（parabola），标准形 $y^2 = 4px$（焦点 $(p, 0)$、准线 $x = -p$）；
   \item $e > 1$：\textbf{双曲线}（hyperbola），标准形 $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$（$c = \sqrt{a^2 + b^2}, e = c/a$），等价于两焦点距离之差 $|PF_1 - PF_2| = 2a$。
 \end{itemize}
-若把原点放在焦点 $F$，令准线为 $x = d$（$d > 0$），设 $p \coloneqq ed$（半通径），则极坐标下 $PF = r$ 与 $d(P, \ell) = d - r\cos\theta$，解出统一的极坐标方程
+以焦点 $F$ 为极点，取准线 $x=d$（$d>0$），记半通径 $p\coloneqq ed$。由定义 $r=e|d-r\cos\theta|$。在准线靠焦点一侧的半平面 $x<d$ 内，解得
 \[
-  r = \frac{p}{1 + e\cos\theta}
+  r=\frac{p}{1+e\cos\theta}.
 \]
-当 $e > 1$ 时，$r > 0$ 的部分给出双曲线靠近 $F$ 的一支。这个方程在卷八第~1 章中直接描述 Kepler 行星轨道与散射双曲线轨迹。
+取正的向径，这个方程给出整条椭圆、整条抛物线或双曲线靠近 $F$ 的一支。双曲线的另一支位于 $x>d$，相应地有 $r=p/(e\cos\theta-1)$。前一个方程在卷八第~1 章中直接描述 Kepler 行星轨道与散射双曲线轨迹。
 
 \textbf{光学反射性质}：在三类曲线上任意一点 $P$ 作切线，焦点光线均满足“入射角等于反射角”：
 (1) 抛物线：来自焦点 $F$ 的光线经曲线反射后，严格平行于对称轴射出；
@@ -175,6 +175,7 @@ A, B, C, rhs = 5.0, -4.0, 5.0, 18.0
 disc = B * B - 4 * A * C
 M = np.array([[A, B / 2], [B / 2, C]])
 vals, Q = np.linalg.eigh(M)
+Q[:, 1] *= np.sign(np.linalg.det(Q))  # 取正定向的主轴
 semi_axes = np.sqrt(rhs / vals)
 kind = "ellipse" if disc < 0 else ("parabola" if abs(disc) < 1e-12 else "hyperbola")
 print(f"disc={disc} ({kind}), eigs={vals}, semi-axes={np.round(semi_axes, 4)}")

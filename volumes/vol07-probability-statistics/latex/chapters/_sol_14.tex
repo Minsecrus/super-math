@@ -15,9 +15,9 @@
   \partial_t h = \frac{1}{2}\partial_x^2 h + \frac{1}{2}(\partial_x h)^2 + \xi.
 \]
 
-再考察随机分析中的 It\^o 修正机制。将时空白噪声 $\xi$ 在空间上以对称光滑核 $\rho_\varepsilon(x) = \varepsilon^{-1}\rho(x/\varepsilon)$ 磨光，记空间光滑、时间白噪声场为 $\xi_\varepsilon(t, x) \coloneqq (\xi(t, \cdot) * \rho_\varepsilon)(x)$，其时间方向二次变差满足
+再考察随机分析中的 It\^o 修正机制。将时空白噪声 $\xi$ 在空间上以对称光滑核 $\rho_\varepsilon(x) = \varepsilon^{-1}\rho(x/\varepsilon)$ 磨光，记空间光滑、时间白噪声场为 $\xi_\varepsilon(t, x) \coloneqq (\xi(t, \cdot) * \rho_\varepsilon)(x)$，其时间积分 $W_\varepsilon(t,x)=\int_0^t \xi_\varepsilon(s,x)\,\dd s$ 的二次协变差满足
 \[
-  \dd\langle \xi_\varepsilon(\cdot, x), \xi_\varepsilon(\cdot, y) \rangle_t
+  \dd\langle W_\varepsilon(\cdot, x), W_\varepsilon(\cdot, y) \rangle_t
   = R_\varepsilon(x - y)\,\dd t, \qquad
   R_\varepsilon(z) \coloneqq (\rho_\varepsilon * \rho_\varepsilon)(z).
 \]
@@ -57,7 +57,7 @@
   = \frac{\beta^2}{2 N^3}\sum_{i,j=1}^N \langle \sigma_i\sigma_j \rangle^2
   \le \frac{\beta^2}{2 N},
 \]
-即 $\frac{1}{N}\ln Z_N$ 是 $L = \frac{\beta}{\sqrt{2N}}$-Lipschitz 函数。由第~4 章高斯 Lipschitz 集中不等式，$\Prob\bigl(|\frac{1}{N}\ln Z_N - F_N| \ge \varepsilon\bigr) \le 2\exp(-N\varepsilon^2/\beta^2) \to 0$。该事件与上述具有正下界概率的事件 $\{Z_N \ge \frac{1}{2}\E[Z_N]\}$ 必相交，迫使 $F_N \ge F_N^{\mathrm{ann}} - \frac{\ln 2}{N} - \varepsilon$。结合 Jensen 上界 $F_N \le F_N^{\mathrm{ann}}$，立得 $\lim_{N\to\infty} F_N(\beta, 0) = \ln 2 + \frac{\beta^2}{4}$（$\beta < 1$）。
+即 $\frac{1}{N}\ln Z_N$ 是 $L = \frac{\beta}{\sqrt{2N}}$-Lipschitz 函数。由第~4 章高斯 Lipschitz 集中不等式，$\Prob\bigl(|\frac{1}{N}\ln Z_N - F_N| \ge \varepsilon\bigr) \le 2\exp(-N\varepsilon^2/\beta^2) \to 0$。对充分大的 $N$，该小概率事件的补集与上述具有正下界概率的事件 $\{Z_N \ge \frac{1}{2}\E[Z_N]\}$ 必相交，迫使 $F_N \ge F_N^{\mathrm{ann}} - \frac{\ln 2}{N} - \varepsilon$。结合 Jensen 上界 $F_N \le F_N^{\mathrm{ann}}$，立得 $\lim_{N\to\infty} F_N(\beta, 0) = \ln 2 + \frac{\beta^2}{4}$（$\beta < 1$）。
 
 (c) 对退火自由能 $F^{\mathrm{ann}}(\beta) = \ln 2 + \frac{\beta^2}{4}$ 计算热力学熵：
 \[
@@ -212,7 +212,7 @@
 \[
   \mathcal{P}_{1\text{-RSB}}(q_0, q_1; m_1) < \mathcal{P}_{\mathrm{RS}}(q_{\mathrm{RS}}) = \inf_{s \in [0, 1]} \mathcal{P}_{\mathrm{RS}}(s)
 \]
-（且 $0 < q_0 < q_1 < 1$）。任取 $m_2 \in (m_1, 1)$ 与 $q_2 \in (q_1, 1)$，考察严格非退化的 $2$-RSB 泛函 $\mathcal{P}_{2\text{-RSB}}(q_0, q_1, q_2; m_1, m_2)$。由 \eqref{eq:ch14-parisi-disc}，内层函数 $X_2(x; q_2) = \frac{1}{m_2}\ln\E_z[\cosh^{m_2}(x + \beta\sqrt{q_2 - q_1}\,z)] + \ln 2$ 满足一致增长控制 $|X_2(x; q_2)| \le |x| + \ln 2 + \frac{1}{2}m_2\beta^2$，且当 $q_2 \downarrow q_1$ 时逐点收敛于 $\ln(2\cosh x)$。连续两次应用控制收敛定理即得
+（且 $0 < q_0 < q_1 < 1$）。任取 $m_2 \in (m_1, 1)$ 与 $q_2 \in (q_1, 1)$，考察严格非退化的 $2$-RSB 泛函 $\mathcal{P}_{2\text{-RSB}}(q_0, q_1, q_2; m_1, m_2)$。由 \eqref{eq:ch14-parisi-disc}，内层函数 $X_2(x; q_2) = \frac{1}{m_2}\ln\E_z[\cosh^{m_2}(x + \beta\sqrt{q_2 - q_1}\,z)] + \ln 2$ 满足一致增长控制 $|X_2(x; q_2)| \le |x| + \ln 2 + \frac{1}{2}\beta^2$，且当 $q_2 \downarrow q_1$ 时逐点收敛于 $\ln(2\cosh x)$。连续两次应用控制收敛定理即得
 \[
   \lim_{q_2 \downarrow q_1} \mathcal{P}_{2\text{-RSB}}(q_0, q_1, q_2; m_1, m_2)
   = \mathcal{P}_{1\text{-RSB}}(q_0, q_1; m_1) < \inf_{s \in [0, 1]} \mathcal{P}_{\mathrm{RS}}(s).
@@ -300,5 +300,5 @@ N=200 sc_x=54.3 corr=[0.845, 0.578, 0.393, 0.164]
   loc_BM=[0.813, 0.609, 0.449, 0.461] diff_c=0.492
 KPZ collapse max_gap=0.073 (PASS)
 \end{verbatim}
-实验结果清晰验证了 Airy$_2$ 过程的 $t^{2/3}$ 空间关联标度律：(1) 当尺寸由 $N=50$ 增大四倍至 $N=200$ 时，横向 KPZ 特征尺度由 $21.5$ 增长至 $54.3$，但在无量纲坐标 $\tau \in \{0.15, 0.5, 1.0, 1.5\}$ 下两条空间自相关曲线高度塌缩（最大偏差仅 $0.073$，在 $\tau=0.15$ 处均为 $0.845$）；(2) 作为反照，若按扩散标度 $\Delta u = 3\sqrt{N}$ 固定偏移，相关系数由 $0.333$ 显著抬升至 $0.492$，排除 $N^{1/2}$ 标度；(3) 在最小间距 $\tau = 0.15$ 处，增量方差比 $\Var(h_N(\Delta u)-h_N(0))/(2\Delta\tau)$ 在两尺寸上稳定于 $0.810$ 与 $0.813$，随 $\Delta\tau \downarrow 0$ 趋向布朗极限值 $1$，直接印证了定理~\ref{thm:ch14-kpz-line-fixed-point}(1) 的局部布朗绝对连续性。
+实验结果清晰验证了 Airy$_2$ 过程的 $t^{2/3}$ 空间关联标度律：(1) 当尺寸由 $N=50$ 增大四倍至 $N=200$ 时，横向 KPZ 特征尺度由 $21.5$ 增长至 $54.3$，但在无量纲坐标 $\tau \in \{0.15, 0.5, 1.0, 1.5\}$ 下两条空间自相关曲线高度塌缩（最大偏差仅 $0.073$，在 $\tau=0.15$ 处均为 $0.845$）；(2) 作为反照，若按扩散标度 $\Delta u = 3\sqrt{N}$ 固定偏移，相关系数由 $0.333$ 显著抬升至 $0.492$，与上述两条曲线靠拢的情形不同；(3) 在最小间距 $\tau = 0.15$ 处，增量方差比 $\Var(h_N(\Delta u)-h_N(0))/(2\Delta\tau)$ 在两尺寸上稳定于 $0.810$ 与 $0.813$，均比更大间距处接近布朗极限值 $1$。有限组方差数据只能检验这一趋势。
 \end{solution}

@@ -50,15 +50,15 @@ $$
 
 **一般 $L\log L$ 阈值的脊柱分解**：在带根平面树空间上以鞅 $W_n$ 为 Radon–Nikodym 导数对 Galton–Watson 树测度 $\mu$ 作倾斜，得**规模偏置树**（size-biased tree）测度 $\widehat{\mu}$：它含有一条无限**脊柱**（spine）$(v_0,v_1,\dots)$，脊柱节点 $v_k$ 的后代数 $\widehat{\xi}_k$ 独立服从 $\widehat{p}_j\coloneqq j p_j/m$，从中均匀选一子女作下一代脊柱节点 $v_{k+1}$，其余 $\widehat{\xi}_k-1$ 个旁支节点独立生长为普通 Galton–Watson 子树。
 
-沿脊柱分解第 $n$ 代规模，结合独立性与 Kolmogorov $0$-$1$ 律，尾事件 $\{\limsup_{n\to\infty} W_n=\infty\}$ 在 $\widehat{\mu}$ 下的概率非 $0$ 即 $1$，且由 Borel–Cantelli 引理恰由 $\sum_{k=0}^\infty m^{-k}\widehat{\xi}_k$ 的敛散性控制：
+在 $\widehat{\mu}$ 下，对不记录脊柱的有限代树所生成的滤过，$1/W_n$ 是非负上鞅（换回 $\mu$ 时须乘上 $\mathbf{1}_{\{W_n>0\}}$），故 $W_n$ 几乎必然有极限，允许取值 $+\infty$。由独立性、Borel–Cantelli 引理及对数矩的尾和判据，对任意 $b>1$ 几乎必然有
 
 $$
-\limsup_{k\to\infty}\frac{\widehat{\xi}_k}{m^k} > 0
-  \iff \sum_{k=0}^\infty {\mathbb{P}}(\widehat{\xi}_k > m^k) = \infty
+\{\widehat{\xi}_k>b^k\}\ \text{发生无穷多次}
+  \iff \sum_{k=0}^\infty {\mathbb{P}}(\widehat{\xi}_k > b^k) = \infty
   \iff \mathbb{E}[\ln^+\widehat{\xi}_0] = \infty.
 $$
 
-因 $\mathbb{E}[\ln^+\widehat{\xi}_0] = \frac{1}{m}\mathbb{E}[\xi\ln^+\xi]$：若 $\mathbb{E}[\xi\ln^+\xi]=\infty$，则 $W_n\to\infty$ $\widehat{\mu}$-a.s.，由 Lebesgue 分解知 $\widehat{\mu}\perp\mu$，故 $\mathbb{E}_\mu[W]=0$ 即 $W=0$ $\mu$-a.s.；若 $\mathbb{E}[\xi\ln^+\xi]<\infty$，则对脊柱条件化估算期望得 $\limsup W_n<\infty$ $\widehat{\mu}$-a.s.，于是 $\widehat{\mu}\ll\mu$ 且 $\mathbb{E}_\mu[W]=1$，由此 (1)$\iff$(2)$\iff$(3) 全部成立。 $\blacksquare$
+由于 $\mathbb{E}[\ln^+\widehat{\xi}_0]=m^{-1}\mathbb{E}[\xi\ln^+\xi]$，若此矩无穷，取 $b=m^2$，由 $W_{k+1}\ge\widehat{\xi}_k/m^{k+1}$ 知 $W_n\to\infty$ $\widehat{\mu}$-a.s.，故 $\widehat{\mu}\perp\mu$，由测度分解得 $\mathbb{E}_\mu[W]=0$。若此矩有限，取 $1<b<m$，则最终 $\widehat{\xi}_k\le b^k$。条件于脊柱各代后代数，$W_n$ 的期望为 $m^{-n}+\sum_{k<n}m^{-k-1}(\widehat{\xi}_k-1)$，对 $n$ 一致有界。条件 Fatou 引理遂给出 $\lim W_n<\infty$ $\widehat{\mu}$-a.s.，从而 $\widehat{\mu}\ll\mu$ 且 $\mathbb{E}_\mu[W]=1$。结合前述不动点结构即得结论。 $\blacksquare$
 
 #### 例 8.4（反例：超临界存续却满足 $W = 0$ a.s.）
 
@@ -104,8 +104,8 @@ $$
 右端恰为 $\mathrm{Exp}(2/\sigma^2)$ 的 Laplace 变换，由 Lévy 连续性定理证毕。 $\blacksquare$
 
 > [!NOTE] 定义 8.6（Aldous 连续随机树（CRT）与超布朗运动概览）
-> 1. **连续游程编码的实树与 CRT**：对连续函数 $g:[0,1]\to[0,\infty)$（$g(0)=g(1)=0$），定义伪度量 $d_g(s,t)\coloneqq g(s)+g(t)-2\inf_{u\in[s\wedge t,s\vee t]}g(u)$，商空间 $(\mathcal{T}_g,d_g)\coloneqq([0,1]/\{d_g=0\},d_g)$ 为紧测地实树。设 $T_k$ 为临界 Galton–Watson 树（$m=1, 0<\sigma^2<\infty$）条件于总节点数 $\#T_k=k$ 时的随机树，$C_k:[0,2k]\to[0,\infty)$ 为其深度优先轮廓函数，则 $\bigl(\frac{\sigma}{2\sqrt{k}} C_k(2kt)\bigr)_{t\in[0,1]} \xrightarrow{d} (\mathbf{e}_t)_{t\in[0,1]}$ 于 $C([0,1])$，其中 $\mathbf{e}$ 为标准布朗游程（第 3 章）。随机实树 $(\mathcal{T}_{2\mathbf{e}}, d_{2\mathbf{e}})$ 称为 **Aldous 连续随机树**（continuum random tree, CRT），其 Hausdorff 维数几乎必然为 $2$。
-> 2. **Feller 扩散与超布朗运动**：临界过程按宏观规模 $N$ 标度（$Z_0^{(N)}=\lfloor N x_0\rfloor$）得 $\bigl(N^{-1}Z_{\lfloor Nt\rfloor}^{(N)}\bigr)_{t\ge 0} \xrightarrow{d} X_t$，后者满足 **Feller 分枝扩散** $\mathrm{d} X_t = \sqrt{\sigma^2 X_t}\,\mathrm{d} B_t$（第 3 章 Yamada–Watanabe 路径唯一，有限时间吸收于 $0$）。若粒子同时在 ${\mathbb{R}}^d$ 中作独立布朗运动，标度经验测度收敛于测度值 Markov 过程 **Dawson–Watanabe 超布朗运动** $(\mu_t)_{t\ge 0}$，其对数 Laplace 泛函 $\mathbb{E}_{\mu_0}[e^{-\langle\mu_t,\varphi\rangle}] = e^{-\langle\mu_0,u(t,\cdot)\rangle}$ 满足半线性偏微分方程 $\partial_t u = \frac{1}{2}\Delta u - \frac{\sigma^2}{2} u^2$（$u(0,\cdot)=\varphi\ge 0$）。
+> 1. **连续游程编码的实树与 CRT**：对连续函数 $g:[0,1]\to[0,\infty)$（$g(0)=g(1)=0$），定义伪度量 $d_g(s,t)\coloneqq g(s)+g(t)-2\inf_{u\in[s\wedge t,s\vee t]}g(u)$，商空间 $(\mathcal{T}_g,d_g)\coloneqq([0,1]/\{d_g=0\},d_g)$ 为紧测地实树。设 $T_k$ 为临界 Galton–Watson 树（$m=1, 0<\sigma^2<\infty$）条件于总节点数 $\#T_k=k$ 时的随机树，$C_k:[0,2(k-1)]\to[0,\infty)$ 为其深度优先轮廓函数。沿条件事件概率为正的 $k$ 令 $k\to\infty$，则 $\bigl(\frac{\sigma}{2\sqrt{k}} C_k(2(k-1)t)\bigr)_{t\in[0,1]} \xrightarrow{d} (\mathbf{e}_t)_{t\in[0,1]}$ 于 $C([0,1])$，其中 $\mathbf{e}$ 为标准布朗游程（第 3 章）。随机实树 $(\mathcal{T}_{2\mathbf{e}}, d_{2\mathbf{e}})$ 称为 **Aldous 连续随机树**（continuum random tree, CRT），其 Hausdorff 维数几乎必然为 $2$。
+> 2. **Feller 扩散与超布朗运动**：同样设 $0<\sigma^2<\infty$。临界过程按宏观规模 $N$ 标度（$Z_0^{(N)}=\lfloor N x_0\rfloor$）得 $\bigl(N^{-1}Z_{\lfloor Nt\rfloor}^{(N)}\bigr)_{t\ge 0} \xrightarrow{d} X_t$，后者满足 **Feller 分枝扩散** $\mathrm{d} X_t = \sqrt{\sigma^2 X_t}\,\mathrm{d} B_t$（第 3 章 Yamada–Watanabe 路径唯一，有限时间吸收于 $0$）。若粒子同时在 ${\mathbb{R}}^d$ 中作独立布朗运动，标度经验测度收敛于测度值 Markov 过程 **Dawson–Watanabe 超布朗运动** $(\mu_t)_{t\ge 0}$，其对数 Laplace 泛函 $\mathbb{E}_{\mu_0}[e^{-\langle\mu_t,\varphi\rangle}] = e^{-\langle\mu_0,u(t,\cdot)\rangle}$ 满足半线性偏微分方程 $\partial_t u = \frac{1}{2}\Delta u - \frac{\sigma^2}{2} u^2$（$u(0,\cdot)=\varphi\ge 0$）。
 
 ## 8.2 Kingman 合并过程与可交换随机划分
 
@@ -170,9 +170,9 @@ $$ $\blacksquare$
 > $$
 >
 >   总基因型数 $K_n\coloneqq\sum_{j=1}^n A_j \stackrel{d}{=} \sum_{i=1}^n \mathrm{Bernoulli}\bigl(\frac{\theta}{\theta+i-1}\bigr)$（独立和），故 $\mathbb{E}[K_n]\sim\theta\ln n$。
-> 3. **Poisson–Dirichlet 分布与第 18 章接口**：延拓至 ${\mathbb{N}}_{>0}$ 后，由 Kingman 漆盒表示定理，各块渐近相对频率降序排列 $(P_1\ge P_2\ge\cdots)$ 服从 **Poisson–Dirichlet 分布** $\mathrm{PD}(\theta)$，恰为断棍分布 $\mathrm{GEM}(\theta)$（$W_k\coloneqq V_k\prod_{i=1}^{k-1}(1-V_i)$，$V_i\stackrel{\text{i.i.d.}}{\sim}\mathrm{Beta}(1,\theta)$）的排序，直接给出第 18 章 Dirichlet 过程 $\mathrm{DP}(\theta,G_0)$ 的原子权重。
+> 3. **Poisson–Dirichlet 分布与第 18 章接口**：延拓至 ${\mathbb{N}}_{>0}$ 后，由 Kingman 漆盒表示定理，各块渐近相对频率降序排列 $(P_1\ge P_2\ge\cdots)$ 服从 **Poisson–Dirichlet 分布** $\mathrm{PD}(\theta)$，恰为断棍分布 $\mathrm{GEM}(\theta)$（$W_k\coloneqq V_k\prod_{i=1}^{k-1}(1-V_i)$，$V_i\stackrel{\text{i.i.d.}}{\sim}\mathrm{Beta}(1,\theta)$）的排序，当 $G_0$ 无原子时直接给出第 18 章 Dirichlet 过程 $\mathrm{DP}(\theta,G_0)$ 的原子权重。
 
-**证明.** (1) 在有 $k$ 条活跃谱系时，合并总速率 $\binom{k}{2}$ 与突变总速率 $k\theta/2$ 竞争：下一次事件为突变的概率为 $\frac{k\theta/2}{\binom{k}{2}+k\theta/2}=\frac{\theta}{\theta+k-1}$（随机选定一枝固化为新基因型），为成对合并的概率为 $\frac{k-1}{\theta+k-1}$（两枝共享基因型）。正向递推即：新增第 $k$ 个样本以概率 $\frac{\theta}{\theta+k-1}$ 获新基因型，以概率 $\frac{k-1}{\theta+k-1}\cdot\frac{n_j}{k-1}=\frac{n_j}{\theta+k-1}$ 归入规模 $n_j$ 的旧类，即 $\mathrm{CRP}(\theta)$。累乘各步概率——新开 $r$ 桌贡献 $\theta^r$，第 $i$ 桌从 $1$ 增至 $n_i$ 贡献 $(n_i-1)!$，分母累乘为 $\theta_{(n)}$——即得 (8.7)。
+**证明.** (1) 对样本数 $n$ 归纳，$n=1$ 时显然。固定一个划分，记式 (8.7) 右端为 $p$。沿谱系向后追溯，首次事件只能是某个单元素块发生突变，或同一块中的两条谱系合并。总速率为 $n(\theta+n-1)/2$。指定一个单元素块，其突变概率为 $\theta/[n(\theta+n-1)]$，删去该块后由归纳假设，余下划分的概率为 $p(\theta+n-1)/\theta$，故贡献 $p/n$。对大小 $n_j\ge2$ 的块，块内首次合并的概率为 $2\binom{n_j}{2}/[n(\theta+n-1)]$，合并后所需划分的概率为 $p(\theta+n-1)/(n_j-1)$，故贡献 $n_jp/n$。相加恰得 $p$。取相邻样本数的划分概率之比，即得新样本开新桌的概率 $\theta/(\theta+n)$ 与加入第 $j$ 桌的概率 $n_j/(\theta+n)$。
 
 (2) $[n]$ 上具块大小分布 $(a_1,\dots,a_n)$ 的划分共有 $\frac{n!}{\prod_{j=1}^n (j!)^{a_j}a_j!}$ 个，乘以式 (8.7) 并约去 $\frac{(j-1)!}{j!}=\frac{1}{j}$ 即得 (8.8)；$K_n$ 的独立 Bernoulli 分解由每步新开一桌事件独立直接成立。(3) 式 (8.7) 保证可交换性，首桌频率 $\mathrm{Beta}(1,\theta)$ 的自相似剩余性质直接导出 $\mathrm{GEM}(\theta)$ 与 $\mathrm{PD}(\theta)$。 $\blacksquare$
 
@@ -260,7 +260,7 @@ $$
 
 (3) 令 $f=1+\delta h$（$\mathbb{E}_\pi[h]=0$，$\delta\to 0$），Taylor 展开得 $\mathrm{Ent}_\pi(f^2)=2\delta^2\operatorname{Var}_\pi(h)+O(\delta^3)$ 与 $\mathcal{E}(f,f)=\delta^2\mathcal{E}(h,h)$，取 $\delta\to 0$ 及下确界即证 $\alpha_{\mathrm{LS}}\le\gamma/2$。 $\blacksquare$
 
-称一族链 $(P_n,\pi_n)$ 在 $t_n$ 处以窗宽 $w_n=o(t_n)$ 呈现 **Cutoff 截断现象**（cutoff phenomenon），若
+以下设 $t_{\mathrm{mix}}^{(n)}\to\infty$，离散时间取整。称一族链 $(P_n,\pi_n)$ 在 $t_n$ 处以窗宽 $w_n=o(t_n)$ 呈现 **Cutoff 截断现象**（cutoff phenomenon），若
 
 $$
 \lim_{\alpha\to-\infty}\liminf_{n\to\infty} d_n(t_n+\alpha w_n)=1,
@@ -268,7 +268,7 @@ $$
   \lim_{\alpha\to+\infty}\limsup_{n\to\infty} d_n(t_n+\alpha w_n)=0, \tag{8.14}
 $$
 
-等价于对任意 $\varepsilon\in(0,1)$ 有 $t_{\mathrm{mix}}^{(n)}(\varepsilon)/t_{\mathrm{mix}}^{(n)}(1-\varepsilon)\to 1$。由 (8.13) 的下界立得可逆链存在截断的**必要乘积条件**：
+存在这样的截断时刻和窗宽等价于对任意 $\varepsilon\in(0,1)$ 有 $t_{\mathrm{mix}}^{(n)}(\varepsilon)/t_{\mathrm{mix}}^{(n)}(1-\varepsilon)\to 1$。由 (8.13) 的下界立得可逆链存在截断的**必要乘积条件**：
 
 $$
 \text{存在 Cutoff} \implies \lim_{n\to\infty}\frac{t_{\mathrm{mix}}^{(n)}}{t_{\mathrm{rel}}^{(n)}-1}=\infty
@@ -310,7 +310,7 @@ $$
 
 *下界*：从全 $1$ 态 $\mathbf{1}$ 出发，各坐标独立以速率 $1/n$ 翻转，时刻 $t$ 仍为 $1$ 的概率为 $p_t\coloneqq\frac{1+e^{-2t/n}}{2}$，故 Hamming 权重 $W(X_t)\sim\mathrm{Bin}(n,p_t)$ 满足 $\mu_t\coloneqq\mathbb{E}_{\mathbf{1}}[W(X_t)]=\frac{n}{2}(1+e^{-2t/n})$ 与 $\operatorname{Var}_{\mathbf{1}}(W(X_t))\le n/4$，而平稳下 $W\sim\mathrm{Bin}(n,1/2)$ 具方差 $n/4$。取 $t=\frac{1}{4}n\ln n-cn$（$\mu_t-\frac{n}{2}=\frac{1}{2}e^{2c}\sqrt{n}$）与测试集 $A\coloneqq\{W(x)>\frac{n}{2}+\frac{1}{4}e^{2c}\sqrt{n}\}$，对两端应用 Chebyshev 不等式均得尾界 $\frac{n/4}{\frac{1}{16}e^{4c}n}=4e^{-4c}$，故 $d_n(t)\ge{\mathbb{P}}_{\mathbf{1}}(X_t\in A)-\pi(A)\ge 1-8e^{-4c}$。(3) 的完整离散证明见习题 8.5。 $\blacksquare$
 
-最后证明 **Gilbert–Shannon–Reeds（GSR）鸽尾洗牌**（riffle shuffle）的精确分布与 $\frac{3}{2}\log_2 n$ 截断：一次 GSR 洗牌按 $\mathrm{Bin}(n,1/2)$ 切为两叠，再按两叠当前余牌比例交替落下。记 $\sigma\in S_n$ 的上升序列数（极长连续数值增子序列数）为 $r(\sigma)$，它等于 $\sigma^{-1}$ 的下降数 $\mathrm{des}(\sigma^{-1})\coloneqq\#\{j:\sigma^{-1}(j)>\sigma^{-1}(j+1)\}$ 加 $1$；具 $r-1$ 个下降的置换个数即 **Eulerian 数** $A(n,r)$（递推 $A(n,r)=r A(n-1,r)+(n-r+1)A(n-1,r-1)$，$A(1,1)=1$）。
+最后证明 **Gilbert–Shannon–Reeds（GSR）鸽尾洗牌**（riffle shuffle）的精确分布与 $\frac{3}{2}\log_2 n$ 截断：一次 GSR 洗牌按 $\mathrm{Bin}(n,1/2)$ 切为两叠，再按两叠当前余牌比例交替落下。记 $\sigma\in S_n$ 的上升序列数（编号连续、在牌堆中依序出现的极大子序列数，位置不必相邻）为 $r(\sigma)$，它等于 $\sigma^{-1}$ 的下降数 $\mathrm{des}(\sigma^{-1})\coloneqq\#\{j:\sigma^{-1}(j)>\sigma^{-1}(j+1)\}$ 加 $1$；具 $r-1$ 个下降的置换个数即 **Eulerian 数** $A(n,r)$（递推 $A(n,r)=r A(n-1,r)+(n-r+1)A(n-1,r-1)$，$A(1,1)=1$）。
 
 > [!IMPORTANT] 定理 8.19（Bayer–Diaconis 鸽尾洗牌精确分布与 $\frac{3}{2}\log_2 n$ 截断）
 > 记 $Q_a$ 为 $S_n$ 上的 $a$-重鸽尾洗牌（$k$ 次独立 GSR 洗牌卷积为 $Q_{2^k}$），$U_{S_n}$ 为均匀分布。则：
@@ -323,19 +323,19 @@ $$
 >     d_{\mathrm{GSR}}^{(n)}(k)
 >     = \frac{1}{2}\sum_{r=1}^n A(n,r)\left|\frac{\binom{2^k+n-r}{n}}{2^{kn}} - \frac{1}{n!}\right|. \tag{8.16}
 > $$
-> 2. **$\frac{3}{2}\log_2 n$ 截断与极限轮廓**：令 $k_n(c)\coloneqq\frac{3}{2}\log_2 n+\log_2 c$（即 $a=2^{k_n}=c n^{3/2}$，$c>0$），则
+> 2. **$\frac{3}{2}\log_2 n$ 截断与极限轮廓**：令正整数 $a_n\sim c n^{3/2}$，其中 $c>0$，则
 >
 > $$
-> d_{\mathrm{GSR}}^{(n)}\bigl(k_n(c)\bigr)
+> \|Q_{a_n}-U_{S_n}\|_{\mathrm{TV}}
 >     \xrightarrow{n\to\infty} 1 - 2\Phi\!\left(-\frac{1}{4\sqrt{3}\,c}\right)
 >     = \operatorname{erf}\!\left(\frac{1}{4\sqrt{6}\,c}\right). \tag{8.17}
 > $$
 >
->   故 GSR 洗牌在 $\frac{3}{2}\log_2 n$ 处呈常数窗宽 $O(1)$ 的 Cutoff（对 $n=52$ 张牌，$\frac{3}{2}\log_2 52\approx 8.55$，全变差距离在第 $6,7,8$ 次洗牌附近由 $0.614$ 骤降至 $0.334$ 与 $0.167$）。
+>   对于整数次洗牌 $k$，该极限适用于 $2^k/n^{3/2}\to c$ 的子列。由轮廓在 $c\downarrow0$ 和 $c\to\infty$ 时分别趋于 $1$ 和 $0$，可知 GSR 洗牌在 $\frac{3}{2}\log_2 n$ 处呈常数窗宽 $O(1)$ 的 Cutoff（对 $n=52$ 张牌，$\frac{3}{2}\log_2 52\approx 8.55$，全变差距离在第 $6,7,8$ 次洗牌附近由 $0.614$ 骤降至 $0.334$ 与 $0.167$）。
 
 **证明.** (1) $Q_2$ 的时间反转（逆洗牌）给每张牌独立赋等概率比特 $0/1$ 并稳定排序，故 $k$ 次逆洗牌等价于给每张牌独立赋 $\{0,\dots,a-1\}$（$a=2^k$）均匀标签后稳定升序排列得 $\pi=\sigma^{-1}$。标签 $(d_{\pi_1},\dots,d_{\pi_n})$ 生成 $\pi$（具 $r-1$ 个下降）当且仅当 $0\le d_{\pi_1}\le\cdots\le d_{\pi_n}\le a-1$ 且全部 $r-1$ 个下降位处取严格不等号。在每个强制严格不等号后将后续各项递减 $1$，即与无约束非降序列 $0\le z_1\le\cdots\le z_n\le a-r$ 一一对应，共有 $\binom{a+n-r}{n}$ 种，除以 $a^n$ 并按 $r$ 合并即得 (8.16)。
 
-(2) 对 $\Pi\sim U_{S_n}$ 记 $R\coloneqq\mathrm{des}(\Pi)+1$ 与似然比 $L_n\coloneqq\frac{n!}{a^n}\binom{a+n-R}{n}=\prod_{j=0}^{n-1}(1+\frac{n-R-j}{a})$，则 $d_{\mathrm{GSR}}^{(n)}(k_n)=\frac{1}{2}\mathbb{E}|L_n-1|$。由 Eulerian 分布与 Irwin–Hall 和等价性，$R-1\stackrel{d}{=}\lfloor\sum_{i=1}^n U_i\rfloor$（$U_i\stackrel{\text{i.i.d.}}{\sim}\mathrm{Unif}(0,1)$），故由中心极限定理，$Z_n\coloneqq\frac{R-(n+1)/2}{\sqrt{n/12}}\xrightarrow{d}Z\sim\mathcal{N}(0,1)$。代入 $a=cn^{3/2}$ 对 $\ln L_n$ 作二阶展开：
+(2) 取 $a=a_n$，对 $\Pi\sim U_{S_n}$ 记 $R\coloneqq\mathrm{des}(\Pi)+1$ 与似然比 $L_n\coloneqq\frac{n!}{a^n}\binom{a+n-R}{n}=\prod_{j=0}^{n-1}(1+\frac{n-R-j}{a})$，则 $\|Q_{a_n}-U_{S_n}\|_{\mathrm{TV}}=\frac{1}{2}\mathbb{E}|L_n-1|$。由 Eulerian 分布与 Irwin–Hall 和等价性，$R-1\stackrel{d}{=}\lfloor\sum_{i=1}^n U_i\rfloor$（$U_i\stackrel{\text{i.i.d.}}{\sim}\mathrm{Unif}(0,1)$），故由中心极限定理，$Z_n\coloneqq\frac{R-(n+1)/2}{\sqrt{n/12}}\xrightarrow{d}Z\sim\mathcal{N}(0,1)$。利用 $a\sim cn^{3/2}$ 对 $\ln L_n$ 作二阶展开：
 
 $$
 \begin{aligned}
@@ -348,7 +348,7 @@ $$
 \end{aligned}
 $$
 
-故 $L_n\xrightarrow{d} L\coloneqq\exp(-\sigma_c Z-\frac{1}{2}\sigma_c^2)$。由 $L_n\ge 0$ 且 $\mathbb{E}[L_n]=1=\mathbb{E}[L]$，应用 Scheffé 引理得 $L^1$ 收敛，于是 $\lim_{n\to\infty} d_{\mathrm{GSR}}^{(n)}(k_n(c)) = \frac{1}{2}\mathbb{E}|e^{-\sigma_c Z-\sigma_c^2/2}-1| = 1-2\Phi(-\sigma_c/2)$，式 (8.17) 得证。 $\blacksquare$
+故 $L_n\xrightarrow{d} L\coloneqq\exp(-\sigma_c Z-\frac{1}{2}\sigma_c^2)$。由于 $L_n\ge 0$ 且 $\mathbb{E}[L_n]=1=\mathbb{E}[L]$，可在 $[0,\infty)$ 上使用有界连续函数 $x\mapsto(1-x)_+$，得 $\frac12\mathbb{E}|L_n-1|=\mathbb{E}[(1-L_n)_+]\to\mathbb{E}[(1-L)_+]=1-2\Phi(-\sigma_c/2)$，式 (8.17) 得证。 $\blacksquare$
 
 ## 8.4 数值实验：Kingman 谱系树长、超立方体与鸽尾洗牌截断
 

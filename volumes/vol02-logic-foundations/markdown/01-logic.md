@@ -67,7 +67,15 @@ $$
 #### 例 1.4（紧致性的两个典型应用与二阶逻辑的反例）
 
 1. **De Bruijn–Erdős 无限图着色定理**：设无向图 $G=(V,E)$ 的每个有限导出子图均可 $k$-着色。为每点 $v\in V$ 与每色 $j\in[k]$ 引入命题变元（零元谓词）$P_{v,j}$，写入句子集 $\Gamma$：每点至少一色 $\bigvee_{j=1}^k P_{v,j}$，至多一色 $\neg(P_{v,j}\land P_{v,\ell})$（$j\neq\ell$），每条边 $uv\in E$ 两端异色 $\neg(P_{u,j}\land P_{v,j})$。任意有限子集 $\Gamma_0\subseteq\Gamma$ 仅涉及有限顶点集 $V_0$，由 $G[V_0]$ 的 $k$-着色即得模型。由紧致性，$\Gamma$ 有全局模型，直接读出整张无限图 $G$ 的 $k$-着色。
-2. **非标准算术模型与二阶逻辑紧致性失效**：设 $\mathrm{Th}({\mathbb{N}})$ 为标准自然数结构 $({\mathbb{N}},0,S,+,\cdot,<)$ 上全体真一阶句子之集。引入新常元 $c$ 并令 $\Gamma\coloneqq\mathrm{Th}({\mathbb{N}})\cup\{c>\overline{n} : n\in{\mathbb{N}}\}$。任意有限子集 $\Gamma_0$ 仅含有限个不等式 $c>\overline{n_1},\dots,c>\overline{n_r}$，在 ${\mathbb{N}}$ 中将 $c$ 解释为 $1+\max n_j$ 即可满足。由紧致性，$\Gamma$ 存在模型 $\mathcal{M}$：它与 ${\mathbb{N}}$ 满足完全相同的一阶句子，却包含大于一切标准数码 $\overline{n}$ 的“非标准无穷大元”$c^{\mathcal{M}}$。相反，在*二阶逻辑*中允许对任意子集量化，二阶归纳公理在同构意义下唯一刻画 ${\mathbb{N}}$，故上述 $\Gamma$ 在二阶逻辑中虽有限可满足却无模型——这构成二阶逻辑丧失紧致性与完备性的经典反例。
+2. **非标准算术模型与二阶逻辑紧致性失效**：设 $\mathrm{Th}({\mathbb{N}})$ 为标准自然数结构 $({\mathbb{N}},0,S,+,\cdot,<)$ 上全体真一阶句子之集。引入新常元 $c$ 并令 $\Gamma\coloneqq\mathrm{Th}({\mathbb{N}})\cup\{c>\overline{n} : n\in{\mathbb{N}}\}$。在 ${\mathbb{N}}$ 中把 $c$ 取为足够大的自然数，即可满足 $\Gamma$ 的任意给定有限子集。由紧致性，$\Gamma$ 有模型 $\mathcal{M}$，其算术部分与 ${\mathbb{N}}$ 初等等价，而 $c^{\mathcal{M}}$ 大于一切标准数码 $\overline{n}$。
+
+  现在向 $\Gamma$ 加入二阶归纳公理
+
+$$
+\forall X\,\bigl((X(0)\land\forall x\,(X(x)\to X(Sx)))\to\forall x\,X(x)\bigr).
+$$
+
+  所得句集的每个有限子集仍可在 ${\mathbb{N}}$ 中满足。在完全二阶语义下，$X$ 可取所有标准数码的解释组成的集合。该集合含 $0$ 且对 $S$ 封闭，故由归纳公理等于整个论域。这就要求 $c$ 等于某个 $\overline{n}$，与 $c>\overline{n}$ 矛盾。因此完全二阶逻辑不具紧致性，也就不存在可靠且强完备的有穷推演系统。
 
 完备性与紧致性构成了现代**模型论**（model theory）的起点。模型论进一步借助组合博弈刻画一阶语言的表达极限，通过超积给出紧致性的纯代数构造，并按完备理论在不同基数上的同构刚性（范畴性）与可定义集几何（稳定性与 $o$-极小性）对数学结构进行精细分类。
 
@@ -191,7 +199,7 @@ $$
 > 在惰性 `DPLL(T)` 框架中，布尔 SAT 核心（DPLL/CDCL）将背景理论 $T$ 的每个原子公式 $A_i$ 抽象为命题变元 $p_i$ 并维护合取范式（CNF）子句库；每当布尔搜索形成部分或完整赋值 $\alpha$，理论求解器 $T$ 检验对应文字合取 $\bigwedge_{\alpha(p_i)=1} A_i \land \bigwedge_{\alpha(p_j)=0} \neg A_j$ 的理论可满足性：
 >
 > - 若一致，则继续布尔分支或在全赋值处返回模型；
-> - 若冲突，则抽出极小不可满足子集 $\{l_1,\dots,l_k\}$ 并向布尔核心注入**理论冲突子句**（theory lemma）$\neg l_1\lor\dots\lor\neg l_k$，永久剪除整族同类冲突赋值并回溯。
+> - 若冲突，则抽出一个不可满足子集 $\{l_1,\dots,l_k\}$ 并向布尔核心注入**理论冲突子句**（theory lemma）$\neg l_1\lor\dots\lor\neg l_k$，永久剪除整族同类冲突赋值并回溯。
 >
 > 两类最重要的可判定无量词背景理论为：
 >
@@ -350,7 +358,7 @@ Hilbert–Bernays–Löb 条件 (D1)–(D3) 与 Löb 定理具有纯粹的模态
 > 1. **Kripke 完备性与框架对应**：$\mathbf{K}$ 对全体 Kripke 框架可靠且完备，可由极大一致集构成的典范模型获证；在 $\mathbf{K}$ 上附加公理 $\mathbf{T}:\Box\varphi\to\varphi$ 对应自反框架，$\mathbf{4}:\Box\varphi\to\Box\Box\varphi$ 对应传递框架，组合 $\mathbf{K}+\mathbf{T}+\mathbf{4}$ 即得经典系统 $\mathbf{S4}$ 与预序框架；再添入对应欧几里得框架的公理 $\mathbf{5}:\Diamond\varphi\to\Box\Diamond\varphi$，或在 $\mathbf{S4}$ 上等价地添入对应对称框架的公理 $\mathbf{B}:\varphi\to\Box\Diamond\varphi$，便得经典系统 $\mathbf{S5}$ 与等价关系框架。
 > 2. **Gödel–Löb 可证性逻辑 $\mathbf{GL}$ 与 Solovay 定理**：在 $\mathbf{K}$ 上添入 **Löb 公理** $\Box(\Box\varphi\to\varphi)\to\Box\varphi$ 得系统 $\mathbf{GL}$（可推出 $\mathbf{4}$ 但拒绝 $\mathbf{T}$）。$\mathbf{GL}$ 对一切*有限、反自反且传递*的 Kripke 框架（即有限严格偏序集；经展开亦对有限严格偏序树）可靠且完备；进一步，**Solovay 算术完备性定理**断言：模态公式 $A$ 在 $\mathbf{GL}$ 中可证，当且仅当对任意将命题变元映为 $\mathcal{L}_A$-句子、将 $\Box$ 解释为 $\mathrm{Prov}_{\mathrm{PA}}$ 的算术实现 $*$，均有 $\mathrm{PA}\vdash A^*$。
 
-作为对角引理的另一项重要推论，算术语言不仅无法完备公理化自身定理，甚至无法在标准模型 ${\mathbb{N}}$ 中用任何一阶公式*定义*自身的“真句子集合”。
+作为对角引理的另一项重要推论，标准模型 ${\mathbb{N}}$ 的全部真句子不仅无法有效公理化，其编码集合甚至不能由算术语言中的任何一阶公式定义。
 
 > [!IMPORTANT] 定理 1.24（Tarski 真理不可定义定理）
 > 不存在任何单自由变元 $\mathcal{L}_A$-公式 $\mathrm{Tr}(x)$，使得对一切 $\mathcal{L}_A$-句子 $\varphi$ 均有 ${\mathbb{N}}\models\varphi \leftrightarrow \mathrm{Tr}(\overline{\ulcorner\varphi\urcorner})$。
@@ -408,7 +416,7 @@ def dpll_t(n_vars, init_clauses, check_theory):
             return None
         ok, info = check_theory(a)
         if not ok:
-            # 注入极小理论冲突子句并剪枝回溯
+            # 注入理论冲突子句并剪枝回溯
             clauses.append([-lit for lit in info])
             stats["lemmas"] += 1
             return None
@@ -468,8 +476,11 @@ def make_idl_checker(atoms):
 # 理论求解器 2: 未解释函数等式同余闭包 (EUF)
 def make_euf_checker(apps, atoms):
     # apps 元素为 (项编号, 函数名, 参数编号元组)
-    n_t = max([i for i, _, _ in apps]
-              + [a for p in atoms.values() for a in p]) + 1
+    ids = {t for pair in atoms.values() for t in pair}
+    for tid, fn, args in apps:
+        ids.add(tid)
+        ids.update(args)
+    n_t = max(ids, default=0) + 1
     def check(assign):
         q = list(range(n_t))
         def join(a, b):
@@ -485,7 +496,7 @@ def make_euf_checker(apps, atoms):
             old = q.copy()
             sig = {}
             for tid, fn, args in apps:
-                key = (fn, tuple(q[j] for j in args))
+                key = (fn, tuple(old[j] for j in args))
                 join(tid, sig.setdefault(key, tid))
             if q == old:
                 break

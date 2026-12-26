@@ -19,7 +19,7 @@
 严格量子力学的运动学与统计公理由下列对象构成：
 \begin{enumerate}
   \item \textbf{态与密度算子}：系统的\term{量子态}（quantum state）为正迹类算子 $\rho \in \mathcal{S}_1(\cH)$，满足 $\rho \ge 0$ 且 $\Tr(\rho) = 1$。全体态构成凸集，其极端点恰为秩一正交投影 $\rho = \ket{\psi}\bra{\psi}$（$\|\psi\|=1$），称为\term{纯态}（pure state）；一般凸组合 $\rho = \sum_k p_k \ket{\psi_k}\bra{\psi_k}$ 称为\term{混合态}（mixed state）。
-  \item \textbf{可观测量与 Born 规则}：锐测量可观测量由自伴算子 $A$ 表示；在态 $\rho$ 下测量 $A$ 结果落入 Borel 集 $\Delta \subseteq \R$ 的概率为 $\Prob_\rho(A \in \Delta) \coloneqq \Tr(\rho E_A(\Delta))$，期望为 $\langle A\rangle_\rho \coloneqq \int_\R \lambda\,\dd\Tr(\rho E_A(\lambda))$。
+  \item \textbf{可观测量与 Born 规则}：锐测量可观测量由自伴算子 $A$ 表示；在态 $\rho$ 下测量 $A$ 结果落入 Borel 集 $\Delta \subseteq \R$ 的概率为 $\Prob_\rho(A \in \Delta) \coloneqq \Tr(\rho E_A(\Delta))$，一阶绝对矩有限时，期望为 $\langle A\rangle_\rho \coloneqq \int_\R \lambda\,\dd\Tr(\rho E_A(\lambda))$。
   \item \textbf{POVM 广义测量}：设 $(S, \Sigma)$ 为可测结果空间，映射 $F : \Sigma \to \mathcal{B}(\cH)$ 若满足 $F(B) \ge 0$、$F(\emptyset)=0$、$F(S)=I$ 且对两两不交集列 $\{B_k\}$ 在强算子拓扑下有 $F(\bigsqcup_k B_k) = \sum_k F(B_k)$，则称 $F$ 为\term{正算子值测度}（positive operator-valued measure，\term{POVM}），统计律为 $\Prob_\rho(B) = \Tr(\rho F(B))$。由 Naimark 扩张定理，任意 POVM 均可实现为扩大空间 $\cH \otimes \cH_{\mathrm{anc}}$ 上投影值测度的约化。
   \item \textbf{动力演化}：孤立系统时间演化由自伴哈密顿算子 $H$ 生成的强连续单参数酉群 $U(t) = e^{-itH/\hbar}$ 驱动，纯态满足 $\psi(t) = U(t)\psi(0)$，混合态满足 von Neumann 方程 $\rho(t) = U(t)\rho(0)U(t)^*$。
 \end{enumerate}
@@ -69,7 +69,7 @@ Gleason 定理表明在 $\dim\cH \ge 3$ 时，Born 规则并非外加假设，�
 \begin{equation}\label{eq:ch7-weyl-prod}
   W(a,b)W(a',b') = e^{\frac{i}{2}(a'\cdot b - a\cdot b')}\,W(a+a', b+b').
 \end{equation}
-借弱积分（Bochner 积分）定义高斯平均算子
+对每个向量取 $\cH$ 值 Bochner 积分，定义高斯平均算子
 \[
   P_0 \coloneqq (2\pi)^{-d}\int_{\R^{2d}} e^{-\frac{1}{4}(|a|^2+|b|^2)}\,W(a,b)\,\dd a\,\dd b \in \mathcal{B}(\cH).
 \]
@@ -103,7 +103,7 @@ Gleason 定理表明在 $\dim\cH \ge 3$ 时，Born 规则并非外加假设，�
 \end{proof}
 
 \begin{remark}[无限自由度失效与 Haag 定理伏笔]\label{rem:ch7-haag}
-定理~\ref{thm:ch7-stone-von-neumann} 依赖有限维相空间 $\R^{2d}$ 上的平移不变 Lebesgue 测度 $\dd a\,\dd b$ 与非退化高斯投影 $P_0$。在无限自由度量子场论中（$d=\infty$），不存在无限维 Lebesgue 测度，不同质量或相互作用对应的 Fock 真空高斯测度彼此奇异，从而存在无穷多个彼此酉不等价的不可约 Weyl 表示——这正是第~13 章公理化量子场论中 Haag 定理的算子代数根源。
+定理~\ref{thm:ch7-stone-von-neumann} 依赖有限维相空间 $\R^{2d}$ 上的平移不变 Lebesgue 测度 $\dd a\,\dd b$ 与非退化高斯投影 $P_0$。在无限自由度量子场论中（$d=\infty$），不存在无限维 Lebesgue 测度，无限体积下不同质量的自由场真空高斯测度可彼此奇异，从而存在无穷多个彼此酉不等价的不可约 Weyl 表示——这正是第~13 章公理化量子场论中 Haag 定理的算子代数根源。
 \end{remark}
 
 \begin{example}[有限区间与圆周上的动量算子：边界拓扑对 Weyl 关系的制约]\label{ex:ch7-eg1}
@@ -128,7 +128,7 @@ Gleason 定理表明在 $\dim\cH \ge 3$ 时，Born 规则并非外加假设，�
 \end{theorem}
 
 \begin{proof}
-由 \eqref{eq:ch7-rel-bound} 知 $A$ 的图范数控制 $B$ 与 $A+B$ 的图范数，故不妨设 $A$ 自伴。记预解式 $R_A(z) \coloneqq (A - z)^{-1}$。对任意 $\lambda > 0$ 与 $\phi \in \cH$，由谱定理有 $\|A R_A(\pm i\lambda)\| \le 1$ 及 $\|R_A(\pm i\lambda)\| \le \lambda^{-1}$，代入 \eqref{eq:ch7-rel-bound} 得 $\|B R_A(\pm i\lambda)\| \le a + b/\lambda$。因 $a < 1$，取 $\lambda > \frac{b}{1-a}$ 使 $\|B R_A(\pm i\lambda)\| < 1$，由 Neumann 级数知 $I + B R_A(\pm i\lambda)$ 在 $\cH$ 上可逆满射。恒等式 $A + B \pm i\lambda = (I + B R_A(\pm i\lambda))(A \pm i\lambda)$ 立证 $\Ran(A+B\pm i\lambda) = \cH$（从而 $A+B$ 自伴），且将 $A$ 的核心映为稠密像。若 $A \ge \gamma I$，对 $-\lambda < \gamma$ 由谱定理得
+由 \eqref{eq:ch7-rel-bound} 知 $A$ 的图范数控制 $B$ 与 $A+B$ 的图范数，故不妨设 $A$ 自伴。记预解式 $R_A(z) \coloneqq (A - z)^{-1}$。对任意 $\lambda > 0$ 与 $\phi \in \cH$，由谱定理有 $\|A R_A(\pm i\lambda)\| \le 1$ 及 $\|R_A(\pm i\lambda)\| \le \lambda^{-1}$，代入 \eqref{eq:ch7-rel-bound} 得 $\|B R_A(\pm i\lambda)\| \le a + b/\lambda$。因 $a < 1$，取 $\lambda > \frac{b}{1-a}$ 使 $\|B R_A(\pm i\lambda)\| < 1$，由 Neumann 级数知 $I + B R_A(\pm i\lambda)$ 在 $\cH$ 上可逆满射。恒等式 $A + B \mp i\lambda = (I + B R_A(\pm i\lambda))(A \mp i\lambda)$ 立证 $\Ran(A+B\pm i\lambda) = \cH$（从而 $A+B$ 自伴），且将 $A$ 的核心映为稠密像。若 $A \ge \gamma I$，对 $-\lambda < \gamma$ 由谱定理得
 \[
   \|B R_A(-\lambda)\|
   \le a\max\!\left\{1, \frac{|\gamma|}{\lambda+\gamma}\right\} + \frac{b}{\lambda+\gamma}.
@@ -185,13 +185,13 @@ Gleason 定理表明在 $\dim\cH \ge 3$ 时，Born 规则并非外加假设，�
 
 \begin{example}[一维 $\delta$-势与三维反平方势：Kato--Rellich 与 KLMN 的界限]\label{ex:ch7-eg2}
 (1) 一维 $H = -\frac{\dd^2}{\dd x^2} - \alpha\delta(x)$（$\alpha > 0$）无法以 Kato--Rellich 处理；但对 $\psi\in H^1(\R)$，由 $|\psi(0)|^2 \le 2\|\psi\|_2\|\psi'\|_2 \le \varepsilon\|\psi'\|_2^2 + \varepsilon^{-1}\|\psi\|_2^2$ 知 $-\alpha|\psi(0)|^2$ 相对 $-\frac{\dd^2}{\dd x^2}$ 形式界为 $0$，故 KLMN 定理给出唯一自伴算子（原点跃变条件 $\psi'(0^+) - \psi'(0^-) = -\alpha\psi(0)$，唯一束缚态 $E_0 = -\alpha^2/4$）。
-(2) 三维反平方势 $-\lambda/|x|^2 \notin L^2_{\mathrm{loc}}(\R^3)$，但三维 Hardy 不等式 $\int |x|^{-2}|\psi|^2\,\dd x \le 4\int|\nabla\psi|^2\,\dd x$ 表明其形式界为 $4\lambda$：$\lambda < \frac{1}{4}$ 时 KLMN 确保下有界自伴，而 $\lambda > \frac{1}{4}$ 时二次型无下界，发生量子“跌落中心”奇性。
+(2) 三维反平方势 $-\lambda/|x|^2$（$\lambda>0$）不属于 $L^2_{\mathrm{loc}}(\R^3)$，但三维 Hardy 不等式 $\int |x|^{-2}|\psi|^2\,\dd x \le 4\int|\nabla\psi|^2\,\dd x$ 表明其形式界为 $4\lambda$：$\lambda < \frac{1}{4}$ 时 KLMN 确保下有界自伴，而 $\lambda > \frac{1}{4}$ 时二次型无下界，发生量子“跌落中心”奇性。
 \end{example}
 
 对自伴算子 $A$，定义\term{离散谱}（discrete spectrum）$\sigma_{\mathrm{disc}}(A)$ 为全体有限重孤立特征值，\term{本质谱}（essential spectrum）为 $\sigma_{\mathrm{ess}}(A) \coloneqq \sigma(A)\setminus\sigma_{\mathrm{disc}}(A)$。
 
 \begin{theorem}[Weyl 本质谱判准与极小--极大原理]\label{thm:ch7-weyl-minmax}\idxtarget{idx:ch7-weyl-minmax}
-设 $A$ 为可分 Hilbert 空间 $\cH$ 上的自伴算子。
+设 $A$ 为无限维可分 Hilbert 空间 $\cH$ 上的自伴算子。
 \begin{enumerate}
   \item \textbf{奇异 Weyl 序列判准}：$\lambda \in \sigma_{\mathrm{ess}}(A)$ 当且仅当存在\term{奇异 Weyl 序列} $\{\psi_n\} \subset \dom(A)$，满足 $\|\psi_n\|=1$、$\psi_n \rightharpoonup 0$ 且 $\|(A-\lambda)\psi_n\| \to 0$。
   \item \textbf{Weyl 相对紧微扰不变性}：若对称算子 $B$ 相对 $A$ 紧（存在 $z\in\rho(A)$ 使 $B R_A(z)$ 紧），则 $B$ 相对 $A$ 界为 $0$、$A+B$ 自伴，且 $\sigma_{\mathrm{ess}}(A+B) = \sigma_{\mathrm{ess}}(A)$。
@@ -210,7 +210,7 @@ Gleason 定理表明在 $\dim\cH \ge 3$ 时，Born 规则并非外加假设，�
 \begin{proof}
 (1) 若 $\lambda\in\sigma_{\mathrm{ess}}(A)$，则 $\Ran E_A((\lambda-1/n, \lambda+1/n))$ 无穷维，可递归取正交单位列 $\psi_n$，自动弱趋零且 $\|(A-\lambda)\psi_n\| \le 1/n$。反之，若 $\lambda\notin\sigma_{\mathrm{ess}}(A)$，则存在 $\delta>0$ 使 $P \coloneqq E_A((\lambda-\delta,\lambda+\delta))$ 有限秩；对任意弱趋零单位列有 $\|P\psi_n\|\to 0$，故 $\|(A-\lambda)\psi_n\| \ge \delta\|(I-P)\psi_n\| \to \delta > 0$。
 
-(2) 当 $B R_A(z)$ 紧时，由 $(A-z)R_A(i\tau) \xrightarrow{s} 0$（$\tau\to\infty$）与紧算子把强收敛转为范数收敛，知 $\|B R_A(i\tau)\|\to 0$，故相对界为 $0$ 且 $A+B$ 自伴。取 $z = i \in \rho(A)\cap\rho(A+B)$，则第二预解式方程 $R_{A+B}(i) - R_A(i) = -R_{A+B}(i)B R_A(i)$ 为紧算子。对 $\lambda\in\sigma_{\mathrm{ess}}(A)$ 的奇异 Weyl 序列 $\{\psi_n\}$，因紧算子把弱趋零列映为强趋零列，有
+(2) 当 $B R_A(z)$ 紧时，记 $T_\tau=(A-z)R_A(i\tau)$。由谱定理知 $T_\tau^*\xrightarrow{s}0$（$\tau\to\infty$），故对紧算子 $(B R_A(z))^*$ 有 $\|T_\tau^*(B R_A(z))^*\|\to0$。取伴随，知 $\|B R_A(i\tau)\|\to 0$，故相对界为 $0$ 且 $A+B$ 自伴。取 $z = i \in \rho(A)\cap\rho(A+B)$，则第二预解式方程 $R_{A+B}(i) - R_A(i) = -R_{A+B}(i)B R_A(i)$ 为紧算子。对 $\lambda\in\sigma_{\mathrm{ess}}(A)$ 的奇异 Weyl 序列 $\{\psi_n\}$，因紧算子把弱趋零列映为强趋零列，有
 \[
   \bigl(R_{A+B}(i) - (\lambda-i)^{-1}\bigr)\psi_n
   = \bigl(R_{A+B}(i) - R_A(i)\bigr)\psi_n + R_A(i)\frac{\lambda - A}{\lambda - i}\psi_n \to 0,
@@ -221,17 +221,17 @@ Gleason 定理表明在 $\dim\cH \ge 3$ 时，Born 规则并非外加假设，�
 \end{proof}
 
 \begin{proposition}[Birman--Schwinger 原理与 CLR 束缚态上界]\label{prop:ch7-clr}
-设 $d \ge 3$，实势 $V$ 的负部 $V_- \coloneqq \max(-V, 0) \in L^{d/2}(\R^d)$，负离散特征值总重数记作 $N_-(-\Delta + V) \coloneqq \operatorname{rank} E_{-\Delta+V}((-\infty, 0))$。定义正自伴紧算子\term{Birman--Schwinger 核} $K_E \coloneqq V_-^{1/2}(-\Delta + E)^{-1} V_-^{1/2}$（$E > 0$）。则 $-E$ 是 $-\Delta - V_-$ 的特征值当且仅当 $1$ 是 $K_E$ 的特征值（重数相同），且
+设 $d \ge 3$，实势 $V$ 的正部局部可积，负部 $V_- \coloneqq \max(-V, 0) \in L^{d/2}(\R^d)$，负离散特征值总重数记作 $N_-(-\Delta + V) \coloneqq \operatorname{rank} E_{-\Delta+V}((-\infty, 0))$。定义正自伴紧算子\term{Birman--Schwinger 核} $K_E \coloneqq V_-^{1/2}(-\Delta + E)^{-1} V_-^{1/2}$（$E > 0$）。则 $-E$ 是 $-\Delta - V_-$ 的特征值当且仅当 $1$ 是 $K_E$ 的特征值（重数相同），且
 \begin{equation}\label{eq:ch7-clr}
   N_-(-\Delta + V)
-  \le \lim_{E\to 0^+} \#\bigl\{\lambda \in \sigma(K_E) : \lambda > 1\bigr\}
+  \le \lim_{E\to 0^+} \operatorname{rank} E_{K_E}((1,\infty))
   \le L_{0,d}\int_{\R^d} V_-(x)^{d/2}\,\dd x,
 \end{equation}
 后者即\term{Cwickel--Lieb--Rozenblum（CLR）不等式}（常数 $L_{0,d}>0$ 仅依赖维数 $d \ge 3$）。
 \end{proposition}
 
 \begin{proof}[核心机理与维数临界说明]
-映射 $\psi \mapsto \phi = V_-^{1/2}\psi$ 与 $\phi \mapsto \psi = (-\Delta+E)^{-1}V_-^{1/2}\phi$ 给出特征空间同构，且 $E\mapsto K_E$ 严格单调递减，结合极小--极大原理得第一不等式。进一步，将 $(-\Delta+E)^{-1} = \int_0^\infty e^{-t(-\Delta+E)}\,\dd t$ 结合第~\ref{sec:ch7-fk} 节 Feynman--Kac 热核路径积分（或 $L^{d/2}$ 弱型插值），对非负凸阈值函数 $g$ 用 Jensen 不等式控制 $\Tr\,g(K_0)$，导出与半经典 Weyl 相空间体积 $(2\pi)^{-d}\omega_d \int V_-^{d/2}\,\dd x$ 同阶的 CLR 上界 \eqref{eq:ch7-clr}（渐近精确常数见第~8 章）。在 $d=1, 2$ 时 $(-\Delta+E)^{-1}(x,y)$ 在 $E\to 0^+$ 发散，任意微弱非零负势都存在束缚态，故 CLR 不等式在低维失效。
+映射 $\psi \mapsto \phi = V_-^{1/2}\psi$ 与 $\phi \mapsto \psi = (-\Delta+E)^{-1}V_-^{1/2}\phi$ 给出特征空间同构，且 $E\mapsto K_E$ 在 $(\Ker V_-)^\perp$ 上严格单调递减，结合极小--极大原理得第一不等式。进一步，将 $(-\Delta+E)^{-1} = \int_0^\infty e^{-t(-\Delta+E)}\,\dd t$ 结合第~\ref{sec:ch7-fk} 节 Feynman--Kac 热核路径积分（或 $L^{d/2}$ 弱型插值），对非负凸阈值函数 $g$ 用 Jensen 不等式控制 $\Tr\,g(K_0)$，导出与半经典 Weyl 相空间体积 $(2\pi)^{-d}\omega_d \int V_-^{d/2}\,\dd x$ 同阶的 CLR 上界 \eqref{eq:ch7-clr}（渐近精确常数见第~8 章）。在 $d=1, 2$ 时 $(-\Delta+E)^{-1}(x,y)$ 在 $E\to 0^+$ 发散，任意微弱非零负势都存在束缚态，故 CLR 不等式在低维失效。
 \end{proof}
 
 对于多电子原子，排斥势 $|x_j-x_k|^{-1}$ 在 $\R^{3N}$ 中并非相对 $H_0^{(N)}$ 紧，本质谱起点由最小电离阈值决定。
@@ -241,7 +241,7 @@ Gleason 定理表明在 $\dim\cH \ge 3$ 时，Born 规则并非外加假设，�
 \begin{equation}\label{eq:ch7-hvz}
   \sigma_{\mathrm{ess}}\bigl(H^{(N)}\bigr) = [\Sigma_N, \infty).
 \end{equation}
-一般地，质心分离后的 $N$-体系统本质谱为 $[\Sigma, \infty)$，其中 $\Sigma = \min_{D}\inf\sigma(H_D)$ 取遍全部非平凡二团簇分解 $D=(C_1,C_2)$。
+一般地，对两体势相对各自的自由相对运动算子紧的 $N$-体系统，分离质心后的本质谱为 $[\Sigma, \infty)$，其中 $\Sigma = \min_{D}\inf\sigma(H_D)$ 取遍全部非平凡二团簇分解 $D=(C_1,C_2)$。
 \end{theorem}
 
 \begin{proof}
@@ -253,7 +253,7 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
 \[
   H^{(N)} = \sum_{j=1}^N \varphi_j H^{(N,j)} \varphi_j + P - K,
 \]
-其中 $P \coloneqq \sum_{j=1}^N \varphi_j^2 \sum_{\ell\neq j}|x_j-x_\ell|^{-1} \ge 0$，$K \coloneqq \sum_{j=1}^N(\varphi_j^2 Z/|x_j| + |\nabla\varphi_j|^2)$。在 $|x|\ge R \ge 1$ 上由支集条件得 $|x_j|\ge CR$，故 $\|\chi_{|x|\ge R} K\|_\infty \to 0$（$R\to\infty$）；结合 $K$ 相对 $H_0^{(N)}$ 界为 $0$ 知 $K$ 相对 $H^{(N)}$ 紧。由定理~\ref{thm:ch7-weyl-minmax} 得 $\sigma_{\mathrm{ess}}(H^{(N)}) = \sigma_{\mathrm{ess}}(H^{(N)}+K)$。又每个 $H^{(N,j)}$ 均满足 $H^{(N,j)} \ge \Sigma_N I$，从而对任意 $\psi\in H^2(\R^{3N})$ 有
+其中 $P \coloneqq \sum_{j=1}^N \varphi_j^2 \sum_{\ell\neq j}|x_j-x_\ell|^{-1} \ge 0$，$K \coloneqq \sum_{j=1}^N(\varphi_j^2 Z/|x_j| + |\nabla\varphi_j|^2)$。在 $|x|\ge R \ge 1$ 上由支集条件得 $|x_j|\ge CR$，故 $\|\chi_{|x|\ge R} K\|_\infty \to 0$（$R\to\infty$）；在有界球内取光滑截断 $\chi$，由 Rellich 紧嵌入，$\psi\mapsto\chi\psi$ 从 $H^2$ 到 $H^1$ 紧，三维 Hardy 不等式又使 $K:H^1\to L^2$ 有界。结合无穷远估计和图范数等价性知 $K$ 相对 $H^{(N)}$ 紧。由定理~\ref{thm:ch7-weyl-minmax} 得 $\sigma_{\mathrm{ess}}(H^{(N)}) = \sigma_{\mathrm{ess}}(H^{(N)}+K)$。又每个 $H^{(N,j)}$ 均满足 $H^{(N,j)} \ge \Sigma_N I$，从而对任意 $\psi\in H^2(\R^{3N})$ 有
 \[
   \langle\psi, (H^{(N)}+K)\psi\rangle
   = \sum_{j=1}^N \langle\varphi_j\psi, H^{(N,j)}\varphi_j\psi\rangle + \langle\psi, P\psi\rangle
@@ -292,7 +292,7 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
   = R_0(z)\bigl(I + \lambda V R_0(z)\bigr)^{-1}
   = \sum_{n=0}^\infty (-\lambda)^n R_0(z)\bigl(V R_0(z)\bigr)^n.
 \]
-代入 \eqref{eq:ch7-riesz-proj} 即知 $P(\lambda) = \sum_{n=0}^\infty \lambda^n P_n$ 解析，缩小 $r_0$ 使 $\|P(\lambda)-P_0\| < 1$，由投影连续秩不变性得 $\operatorname{rank} P(\lambda) \equiv 1$，故 $\psi(\lambda) \coloneqq P(\lambda)\psi_0 \neq 0$ 为唯一特征向量且 $E(\lambda) - E_0 = \langle\psi_0, \lambda V P(\lambda)\psi_0\rangle / \langle\psi_0, P(\lambda)\psi_0\rangle$。将 $R_0(z) = -\frac{P_0}{z-E_0} + S + O(|z-E_0|)$ 代入一阶留数，得
+代入 \eqref{eq:ch7-riesz-proj} 即知 $P(\lambda) = \sum_{n=0}^\infty \lambda^n P_n$ 解析，缩小 $r_0$ 使 $\|P(\lambda)-P_0\| < 1$，由投影连续秩不变性得 $\operatorname{rank} P(\lambda) \equiv 1$，故 $\psi(\lambda) \coloneqq P(\lambda)\psi_0 \neq 0$ 张成该特征空间且 $E(\lambda) - E_0 = \langle\psi_0, \lambda V P(\lambda)\psi_0\rangle / \langle\psi_0, P(\lambda)\psi_0\rangle$。将 $R_0(z) = -\frac{P_0}{z-E_0} + S + O(|z-E_0|)$ 代入一阶留数，得
 \[
   P_1 = \frac{1}{2\pi i}\oint_\Gamma R_0(z) V R_0(z)\,\dd z = -(P_0 V S + S V P_0).
 \]
@@ -318,10 +318,10 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
 \end{equation}
 则其\term{Borel 变换} $B(t) \coloneqq \sum_{n=0}^\infty \frac{a_n}{n!} t^n$ 在 $|t| < A^{-1}$ 收敛且解析延拓至带域 $S_A \coloneqq \{t\in\C : \dist(t, [0,\infty)) < A^{-1}\}$，并对一切 $\lambda \in D_R$ 由 Laplace--Borel 积分唯一重构：
 \begin{equation}\label{eq:ch7-borel-sum}
-  f(\lambda) = \int_0^\infty e^{-t}\,B(\lambda t)\,\dd t
+  f(\lambda)
   = \frac{1}{\lambda}\int_0^\infty e^{-s/\lambda}\,B(s)\,\dd s.
 \end{equation}
-特别地，四次非谐振子 \eqref{eq:ch7-anharmonic} 的基态能量 $E(\lambda)$ 在 $\C\setminus(-\infty, 0]$ 上解析并满足 \eqref{eq:ch7-gevrey1}，故其微扰级数对一切 $\lambda > 0$ 严格\term{Borel 可和}于 $E(\lambda)$。
+当 $\lambda>0$ 时，换元 $s=\lambda t$ 又可写成 $\int_0^\infty e^{-t}B(\lambda t)\,\dd t$。特别地，四次非谐振子 \eqref{eq:ch7-anharmonic} 的基态能量 $E(\lambda)$ 在 $\C\setminus(-\infty, 0]$ 上解析并在每个 $D_R$ 上满足 \eqref{eq:ch7-gevrey1}，故其微扰级数对一切 $\lambda > 0$ 严格\term{Borel 可和}于 $E(\lambda)$。
 \end{theorem}
 
 \begin{proof}[核心证明（Nevanlinna--Sokal 反演框架）]
@@ -347,7 +347,7 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
 转向缓慢含时哈密顿量 $H(s)$（标度时间 $s \coloneqq t/T \in [0,1]$，$T\to\infty$）：当瞬时特征值保持开启谱隙时，绝热定理以 $O(T^{-1})$ 精度锁定态演化并导出拓扑相位。
 
 \begin{theorem}[量子绝热定理与 Berry 曲率、Chern 数]\label{thm:ch7-adiabatic-berry}\idxtarget{idx:ch7-adiabatic-berry}
-设自伴算子族 $H(s)$（$s\in[0,1]$）具公共定义域且预解式 $C^2$ 光滑，$E(s)$ 为 $H(s)$ 的孤立特征值，谱投影为 $P(s)$，均匀谱隙 $\dist(E(s), \sigma(H(s))\setminus\{E(s)\}) \ge g_0 > 0$。记真实演化 $i\partial_s U_T(s) = T H(s) U_T(s)$ 与\term{Kato 绝热演化}
+设自伴算子族 $H(s)$（$s\in[0,1]$）在公共定义域（配 $H(0)$ 的图范数）到 $\cH$ 的算子范数下为 $C^2$ 族，$E(s)$ 为 $H(s)$ 的连续孤立特征值分支，谱投影为 $P(s)$，均匀谱隙 $\dist(E(s), \sigma(H(s))\setminus\{E(s)\}) \ge g_0 > 0$。记真实演化 $i\partial_s U_T(s) = T H(s) U_T(s)$ 与\term{Kato 绝热演化}
 \begin{equation}\label{eq:ch7-kato-adiab}
   i\partial_s W_T(s) = \bigl(T H(s) + i[\dot{P}(s), P(s)]\bigr) W_T(s),
   \qquad U_T(0) = W_T(0) = I.
@@ -355,12 +355,12 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
 则：
 \begin{enumerate}
   \item \textbf{精确交织性}：$W_T(s) P(0) = P(s) W_T(s)$ 对一切 $s\in[0,1]$ 恒成立；
-  \item \textbf{定量绝热估计（Kato / Avron--Seiler--Yaffe）}：存在常数 $C_A = O(g_0^{-3})$ 使
+  \item \textbf{定量绝热估计（Kato / Avron--Seiler--Yaffe）}：存在常数 $C_A$（依赖谱隙与算子族） 使
   \begin{equation}\label{eq:ch7-adiab-err}
     \sup_{s\in[0,1]}\|U_T(s) - W_T(s)\| \le \frac{C_A}{T}
     \implies \bigl\|(I - P(s)) U_T(s) P(0)\bigr\| \le \frac{C_A}{T}.
   \end{equation}
-  \item \textbf{Berry 曲率与第一 Chern 数}：若 $E(\xi)$ 在光滑参数流形 $M$ 上保持单重，局部取光滑单位特征截面 $\ket{\psi(\xi)}$，则沿闭路 $\gamma \subset M$ 绝热演化一周附加纯几何\term{Berry 相位} $\gamma_{\mathrm{Berry}} = \oint_\gamma A$，其中\term{Berry 联络}与规范不变\term{Berry 曲率}分别为
+  \item \textbf{Berry 曲率与第一 Chern 数}：若 $E(\xi)$ 在光滑参数流形 $M$ 上保持单重，局部取光滑单位特征截面 $\ket{\psi(\xi)}$，则沿闭路 $\gamma \subset M$ 取沿路单值的规范，绝热演化一周附加纯几何\term{Berry 相位} $\gamma_{\mathrm{Berry}} = \oint_\gamma A$，其中\term{Berry 联络}与规范不变\term{Berry 曲率}分别为
   \begin{equation}\label{eq:ch7-berry-curv}
     A \coloneqq i\langle\psi(\xi), \dd\psi(\xi)\rangle,
     \qquad
@@ -411,7 +411,7 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
     e^{-it(A+B)} = \operatorname*{s-lim}_{n\to\infty}\bigl(e^{-\frac{it}{n}A} e^{-\frac{it}{n}B}\bigr)^n.
   \end{equation}
   当 $A, B \ge 0$ 且 $\mathcal{Q}(A)\cap\mathcal{Q}(B)$ 稠密时，Kato 的推广表明其中的热半群公式对形式和 $A\dot{+}B$ 亦成立。
-  \item \textbf{Feynman--Kac 表示}：设 $H_0 = -\frac{1}{2}\Delta$ 作用在 $L^2(\R^d)$ 上，实值势 $V \in C_b(\R^d)$（或更一般下有界 Kato 类势），$H = H_0 + V$。记 $(B_s)_{s\ge 0}$ 为从 $x\in\R^d$ 出发的标准 $d$ 维布朗运动（对应 Wiener 期望 $\E_x$，卷七第~3 章）。则对任意 $\psi \in L^2(\R^d)$ 与 $t > 0$，几乎处处成立
+  \item \textbf{Feynman--Kac 表示}：设 $H_0 = -\frac{1}{2}\Delta$ 作用在 $L^2(\R^d)$ 上，实值势 $V \in C_b(\R^d)$（或更一般下有界 Kato 类势），$H = H_0 \dot{+} V$。记 $(B_s)_{s\ge 0}$ 为从 $x\in\R^d$ 出发的标准 $d$ 维布朗运动（对应 Wiener 期望 $\E_x$，卷七第~3 章）。则对任意 $\psi \in L^2(\R^d)$ 与 $t > 0$，几乎处处成立
   \begin{equation}\label{eq:ch7-feynman-kac}
     \bigl(e^{-tH}\psi\bigr)(x)
     = \E_x\!\left[\exp\!\left(-\int_0^t V(B_s)\,\dd s\right)\psi(B_t)\right].
@@ -433,7 +433,7 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
   &= \int_{\R^{nd}}\!\left(\prod_{k=1}^n p_{t/n}(x_{k-1},x_k)e^{-\frac{t}{n}V(x_k)}\right)\psi(x_n)\,\dd x_1\cdots\dd x_n \\
   &= \E_x\!\left[\exp\!\left(-\frac{t}{n}\sum_{k=1}^n V(B_{kt/n})\right)\psi(B_t)\right]
 \end{align*}
-（其中 $x_0 \coloneqq x$）。由布朗路径几乎必然连续性，黎曼和几乎必然收敛至 $\int_0^t V(B_s)\,\dd s$，且被积变量受 $e^{t\|V\|_\infty}\|\psi\|_\infty$ 一致控制。由控制收敛定理与 \eqref{eq:ch7-trotter} 的 $L^2$ 强收敛（取子列几乎处处收敛）证得 \eqref{eq:ch7-feynman-kac}；按终点 $B_t=y$ 取条件期望即得 \eqref{eq:ch7-fk-kernel}。一般下有界势经截断逼近 $V_m = \max(-m,\min(m,V))$ 延拓。
+（其中 $x_0 \coloneqq x$）。由布朗路径几乎必然连续性，黎曼和几乎必然收敛至 $\int_0^t V(B_s)\,\dd s$，且被积变量受 $e^{t\|V\|_\infty}\|\psi\|_\infty$ 一致控制。由控制收敛定理与 \eqref{eq:ch7-trotter} 的 $L^2$ 强收敛（取子列几乎处处收敛）证得 \eqref{eq:ch7-feynman-kac}；按终点 $B_t=y$ 取条件期望即得 \eqref{eq:ch7-fk-kernel}。有界可测势先用一致有界的光滑函数几乎处处逼近，再对下有界 Kato 类势用单调形式收敛及截断 $V_m = \max(-m,\min(m,V))$ 延拓。
 \end{proof}
 
 \begin{proposition}[Mehler 热核与基态严格正性（Perron--Frobenius--Faris 定理）]\label{prop:ch7-mehler-pf}
@@ -444,7 +444,7 @@ $N=1$ 时 $-Z/|x|$ 相对 $-\Delta$ 紧，故 $\sigma_{\mathrm{ess}}(H^{(1)}) = 
     = \frac{1}{\sqrt{2\pi\sinh t}}
     \exp\!\left(-\frac{(x^2 + y^2)\cosh t - 2xy}{2\sinh t}\right).
   \end{equation}
-  \item \textbf{Perron--Frobenius 基态唯一性}：设 $H = -\frac{1}{2}\Delta + V$ 自伴、下有界且具 Feynman--Kac 核表示 \eqref{eq:ch7-fk-kernel}，其下界 $E_0 \coloneqq \inf\sigma(H)$ 为特征值。则 $e^{-tH}$（$t>0$）为\term{增正算子}（positivity improving，即对任意几乎处处非负且非零的 $\psi\in L^2(\R^d)$，恒有 $(e^{-tH}\psi)(x) > 0$ a.e.），进而 $E_0$ 必为\term{单重特征值}，且唯一归一化基态可取几乎处处严格正（$\psi_0(x) > 0$ a.e.）。
+  \item \textbf{Perron--Frobenius 基态唯一性}：设 $H = -\frac{1}{2}\Delta + V$ 自伴、下有界且具 Feynman--Kac 核表示 \eqref{eq:ch7-fk-kernel}，且对几乎处处的端点，桥上 $\int_0^t |V(B_s)|\,\dd s$ 几乎必然有限。若其下界 $E_0 \coloneqq \inf\sigma(H)$ 为特征值，则 $e^{-tH}$（$t>0$）为\term{增正算子}（positivity improving，即对任意几乎处处非负且非零的 $\psi\in L^2(\R^d)$，恒有 $(e^{-tH}\psi)(x) > 0$ a.e.），进而 $E_0$ 必为\term{单重特征值}，且唯一归一化基态可取几乎处处严格正（$\psi_0(x) > 0$ a.e.）。
 \end{enumerate}
 \end{proposition}
 
@@ -524,7 +524,7 @@ for lam in (0.5, 1.0):
 \begin{pitfall}[严格量子力学中的三类典型概念误区]
 \begin{enumerate}
   \item \textbf{混淆对称与自伴及忽略交换子定义域}：对称算子未必生成酉演化群（如半直线动量算子无自伴扩张）；且例~\ref{ex:ch7-eg1} 表明，稠密不变子空间上满足 $[X,P]=i\hbar I$ 并不能自动蕴含全局 Weyl 关系。
-  \item \textbf{将非微扰隧穿与发散级数混同于解析收敛微扰}：双井隧穿劈裂 $\Delta E \propto e^{-S(a)}$ 在微扰展开中所有阶导数皆零，任何有限阶展开都无法捕捉；非谐振子级数随阶数增大反而急剧发散，须经最优截断或 Borel 重求和恢复精确谱。
+  \item \textbf{将非微扰隧穿与发散级数混同于解析收敛微扰}：双井隧穿劈裂 $\Delta E \propto e^{-S(a)}$ 在 $a\to\infty$ 时比 $1/a$ 的任意幂更小，任何有限阶的 $1/a$ 展开都无法捕捉；非谐振子级数随阶数增大反而急剧发散，须经最优截断或 Borel 重求和恢复精确谱。
   \item \textbf{将实时间 Feynman 路径积分误作 $\sigma$-可加测度}：振荡权重 $e^{\frac{i}{\hbar}\int \frac{1}{2}\dot{x}^2\dd s}$ 总变差无穷（Cameron 定理），唯有 Wick 旋转至虚时间才由 Wiener 测度建立严格的 Feynman--Kac 积分 \eqref{eq:ch7-feynman-kac}。
 \end{enumerate}
 \end{pitfall}
@@ -552,7 +552,7 @@ for lam in (0.5, 1.0):
 \begin{exercises}
   \item \label{ex:ch7-1}\easy \textbf{（Wielandt--Wintner 障碍）}证明在任意非零复 Banach 代数（含有限维矩阵代数与 $\mathcal{B}(\cH)$）中，不存在满足 $[X, P] = i I$ 的元素对 $(X, P)$。分别给出有限维迹证明与一般有界范数归纳证明，并说明无界算子定义域如何绕开这一障碍。
 
-  \item \label{ex:ch7-2}\easy 借三维 Hardy 不等式 $\int_{\R^3}\frac{|\psi(x)|^2}{|x|^2}\,\dd x \le 4\int_{\R^3}|\nabla\psi(x)|^2\,\dd x$（$\psi\in H^1(\R^3)$）证明三维库仑势 $V(x) = -Z/|x|$（$Z>0$）相对 $-\Delta$ 的相对形式界为 $0$，应用 KLMN 定理（定理~\ref{thm:ch7-klmn}）说明氢原子哈密顿量 $H = -\Delta - Z/|x|$ 在形式域 $H^1(\R^3)$ 上自伴，并给出由 Hardy 不等式直接导出的基态能量下界 $H \ge -Z^2 I$（对比精确基态 $-Z^2/4$）。
+  \item \label{ex:ch7-2}\easy 借三维 Hardy 不等式 $\int_{\R^3}\frac{|\psi(x)|^2}{|x|^2}\,\dd x \le 4\int_{\R^3}|\nabla\psi(x)|^2\,\dd x$（$\psi\in H^1(\R^3)$）证明三维库仑势 $V(x) = -Z/|x|$（$Z>0$）相对 $-\Delta$ 的相对形式界为 $0$，应用 KLMN 定理（定理~\ref{thm:ch7-klmn}）说明氢原子哈密顿量 $H = -\Delta - Z/|x|$ 由形式域为 $H^1(\R^3)$ 的闭型唯一确定为自伴算子，并给出由 Hardy 不等式直接导出的基态能量下界 $H \ge -Z^2 I$（对比精确基态 $-Z^2/4$）。
 
   \item \label{ex:ch7-3}\med 对一维量子谐振子 $H_{\mathrm{osc}} = \frac{1}{2}(-\frac{\dd^2}{\dd x^2} + x^2)$，利用升降算符 $a = \frac{1}{\sqrt{2}}(x + \partial_x)$ 与 $a^\dagger = \frac{1}{\sqrt{2}}(x - \partial_x)$ 求基态波函数 $\psi_0$ 与全部离散特征值 $E_n = n + \frac{1}{2}$；进而直接验证 Mehler 热核 \eqref{eq:ch7-mehler} 满足虚时间热方程、半群 Chapman--Kolmogorov 卷积恒等式 $\int_\R K_t(x,z)K_s(z,y)\,\dd z = K_{t+s}(x,y)$ 与初值极限 $K_t(\cdot, y)\to\delta_y$，并由 $t\to+\infty$ 渐近展开重获 $E_0$ 与 $\psi_0$。
 

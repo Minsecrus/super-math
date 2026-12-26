@@ -148,7 +148,7 @@
 \[
   \det[X_1, X_2, B_1, B_2] = \sec^4\phi \ge 1 > 0.
 \]
-特别在原点 $q_0=(0,0,0,0)$ 处四向量依次为 $e_1,e_4,-e_3,e_2$，矩阵满秩为 $4$。由于 $\{X_1,X_2,B_1,B_2\}$ 在连通构型空间上处处满秩，控制分布处处满足 H\"ormander 括号生成条件；由定理~\ref{thm:ch2-chow-rashevskii} 知，前轮转向汽车仅靠前进与打方向盘即可在全局上到达任意目标姿态。
+特别在原点 $q_0=(0,0,0,0)$ 处四向量依次为 $e_1,e_4,-e_3,e_2$，矩阵满秩为 $4$。由于 $\{X_1,X_2,B_1,B_2\}$ 在连通构型空间上处处满秩，控制分布处处满足 H\"ormander 括号生成条件；由定理~\ref{thm:ch2-chow-rashevskii} 知，前轮转向汽车通过进退和转向即可到达任意目标姿态。
 
 由于侧移 $B_2=[X_1,[X_1,X_2]]$ 属二阶嵌套括号，令一阶交换子 $C(\varepsilon)=\Phi_{X_2}^{-\varepsilon}\Phi_{X_1}^{-\varepsilon}\Phi_{X_2}^{\varepsilon}\Phi_{X_1}^{\varepsilon}$（近似 $\Phi_{B_1}^{\varepsilon^2}$），再构造 10 段嵌套控制环路 $C^{-1}(\varepsilon)\circ\Phi_{X_1}^{-\varepsilon}\circ C(\varepsilon)\circ\Phi_{X_1}^{\varepsilon}(q_0)$。解析积分可知其精确终点满足 $\Delta x=\varepsilon\bigl(1-\cos(\varepsilon\tan\varepsilon)\bigr)=\tfrac{1}{2}\varepsilon^5+O(\varepsilon^7)$、$\Delta y=\varepsilon\sin(\varepsilon\tan\varepsilon)=\varepsilon^3+O(\varepsilon^5)$ 与 $\Delta\theta=\Delta\phi=0$，主导位移恰为 $+\varepsilon^3[X_1,B_1]_{q_0}=(0,+\varepsilon^3,0,0)$。自包含代码如下：
 

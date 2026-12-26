@@ -20,7 +20,7 @@
 
 ### 10.1.2 Mahlo 基数与弱紧基数
 
-称基数 $\kappa$ 为 **Mahlo 基数**，若 $\kappa$ 不可数正则（从而可推强不可达）且其下方全体强不可达基数集合 $I_\kappa\coloneqq\{\alpha<\kappa : \alpha\text{ 为强不可达基数}\}$ 是 $\kappa$ 中的**驻留集**。最小强不可达基数绝非 Mahlo 基数（习题 10.1）。
+称基数 $\kappa$ 为 **Mahlo 基数**，若 $\kappa$ 不可数正则且其下方全体强不可达基数集合 $I_\kappa\coloneqq\{\alpha<\kappa : \alpha\text{ 为强不可达基数}\}$ 是 $\kappa$ 中的**驻留集**。由 $I_\kappa$ 无界知 $\kappa$ 也是强极限，因而强不可达。最小强不可达基数绝非 Mahlo 基数（习题 10.1）。
 
 进一步，称不可数基数 $\kappa$ 为**弱紧基数**（weakly compact），若它满足下列在 ZFC 中两两等价的六项经典刻画之一：
 
@@ -35,7 +35,7 @@
 
 **$\kappa\to(\kappa)^2_2 \implies \kappa$ 具有树性质.** 设 $(T,<_T)$ 为 $\kappa$-树。先知 $\kappa$ 不可数正则（若 $\kappa$ 为 $\gamma<\kappa$ 个基数 $<\kappa$ 集合之并，给同组染 $0$、跨组染 $1$ 即无 $\kappa$ 大小同色集）。在每层 $T_\alpha$（$\alpha<\kappa$）上固定一个良序 $\prec_\alpha$，在 $T$ 上定义全序 $<_L$：$x<_L y$ 当且仅当 $x<_T y$，或者在两人前驱首次分岔的最小高度 $\beta$ 处有 $x\upharpoonright\beta \prec_\beta y\upharpoonright\beta$（此处 $x\upharpoonright\beta$ 表示 $x$ 在第 $\beta$ 层的唯一祖先或自身）。因 $|T|=\kappa$，取双射将节点编号为 $\kappa$，对任意高度严格递增的一对节点 $x,y$（$\operatorname{ht}(x)<\operatorname{ht}(y)$），染颜色 $0$ 若 $x<_L y$，染颜色 $1$ 若 $y<_L x$（若同层则任意染 $1$）。
 
-  由 $\kappa\to(\kappa)^2_2$，得大小为 $\kappa$ 的同色子集 $H\subseteq T$。因每层基数 $<\kappa$ 且 $\kappa$ 正则，$H$ 的节点高度在 $\kappa$ 中无界（且任意两点高度可取严格递增子集，故不妨假设 $H$ 内节点高度互不相同）。按超限递归对 $\alpha<\kappa$ 断言：存在唯一 $b_\alpha\in T_\alpha$ 及阈值 $\theta_\alpha<\kappa$，使得对一切 $y\in H$（$\operatorname{ht}(y)>\theta_\alpha$）均有 $y\upharpoonright\alpha = b_\alpha$。证明：假设对所有 $\gamma<\alpha$ 成立，因 $\alpha<\kappa$ 且 $\kappa$ 正则，置 $\theta\coloneqq\max(\alpha,\sup_{\gamma<\alpha}\theta_\gamma)<\kappa$。对任意 $y,z\in H$ 满足 $\theta<\operatorname{ht}(y)<\operatorname{ht}(z)$，两者在全部层 $\gamma<\alpha$ 上一致（均等于 $b_\gamma$）。因此比较 $y,z$ 的 $<_L$-关系完全取决于第 $\alpha$ 层：
+  由 $\kappa\to(\kappa)^2_2$，得大小为 $\kappa$ 的同色子集 $H\subseteq T$。因每层基数 $<\kappa$ 且 $\kappa$ 正则，$H$ 的节点高度在 $\kappa$ 中无界（且任意两点高度可取严格递增子集，故不妨假设 $H$ 内节点高度互不相同）。按超限递归对 $\alpha<\kappa$ 断言：存在唯一 $b_\alpha\in T_\alpha$ 及阈值 $\theta_\alpha<\kappa$，使得对一切 $y\in H$（$\operatorname{ht}(y)>\theta_\alpha$）均有 $y\upharpoonright\alpha = b_\alpha$。证明：假设对所有 $\gamma<\alpha$ 成立，因 $\alpha<\kappa$ 且 $\kappa$ 正则，置 $\theta\coloneqq\max(\alpha,\sup_{\gamma<\alpha}\theta_\gamma)<\kappa$。对任意 $y,z\in H$ 满足 $\theta<\operatorname{ht}(y)<\operatorname{ht}(z)$，两者在全部层 $\gamma<\alpha$ 上一致（均等于 $b_\gamma$）。因此第 $\alpha$ 层的投影若不同，其顺序便决定 $y,z$ 的 $<_L$-关系：
 
 - 若 $H$ 同色为 $0$，则 $y<_L z\implies y\upharpoonright\alpha \preceq_\alpha z\upharpoonright\alpha$（弱递增）；因 $(T_\alpha,\prec_\alpha)$ 是基数 $<\kappa$ 的良序而 $\kappa$ 正则，该映射不可能在 $\kappa$ 长的高度序列上不断严格递增，故必自某 $\theta_\alpha\ge\theta$ 起恒等于常元 $b_\alpha$。
 - 若 $H$ 同色为 $1$，则 $z<_L y\implies z\upharpoonright\alpha \preceq_\alpha y\upharpoonright\alpha$（弱递减）；因 $\prec_\alpha$ 是良序不存在无穷严格递降链，故亦必自某 $\theta_\alpha\ge\theta$ 起恒等于常元 $b_\alpha$。

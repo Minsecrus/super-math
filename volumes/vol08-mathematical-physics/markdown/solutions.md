@@ -292,7 +292,7 @@ $$
 
 ### 1.6
 
-自包含 Python（NumPy）程序如下：在相等力求值代价下，对含慢变频率 $\omega(t) = 1 + 0.5\sin(\varepsilon t)$ 的一维谐振子对比 Störmer–Verlet（$h = 0.05$）与 RK4（$h = 0.20$）长达两个慢周期 $T = 4\pi/\varepsilon$ 的作用量绝热不变量保持精度。
+自包含 Python（NumPy）程序如下：在近似相等的力求值代价下，对含慢变频率 $\omega(t) = 1 + 0.5\sin(\varepsilon t)$ 的一维谐振子对比 Störmer–Verlet（$h = 0.05$）与 RK4（$h = 0.20$）长达两个慢周期 $T = 4\pi/\varepsilon$ 的作用量绝热不变量保持精度。
 
 ```python
 import numpy as np
@@ -301,16 +301,20 @@ def omega_fn(t, eps):
     return 1.0 + 0.5 * np.sin(eps * t)
 
 def run_oscillator(method, eps, h, T):
-    steps = int(round(T / h))
+    steps = int(np.ceil(T / h))
+    h = T / steps
     q, p, w0 = 1.0, 0.0, omega_fn(0.0, eps)
     I0 = (0.5 * p * p + 0.5 * (w0 * q) ** 2) / w0
     max_dI, I_n = 0.0, I0
+    if method == "verlet":
+        force = -w0**2 * q
     for n in range(steps):
         t = n * h
         if method == "verlet":
-            p -= 0.5 * h * (omega_fn(t, eps) ** 2) * q
+            p += 0.5 * h * force
             q += h * p
-            p -= 0.5 * h * (omega_fn(t + h, eps) ** 2) * q
+            force = -(omega_fn(t + h, eps) ** 2) * q
+            p += 0.5 * h * force
         else:
             f = lambda tau, qv, pv: (pv, -(omega_fn(tau, eps) ** 2) * qv)
             k1q, k1p = f(t, q, p)
@@ -339,7 +343,7 @@ assert sv_max[0] > 1.7 * sv_max[1] and sv_max[1] > 1.7 * sv_max[2]
 assert rk_max[2] > rk_max[1] > rk_max[0] and rk_max[2] > 10.0 * sv_max[2]
 ```
 
-**数值结论**：当慢变参数 $\varepsilon$ 逐次减半（$0.02 \to 0.01 \to 0.005$）而总积分时长 $T = 4\pi/\varepsilon$ 加倍时，辛 Störmer–Verlet 格式的最大作用量偏差按 $O(\varepsilon)$ 近似减半（约 $4.35\times 10^{-3} \to 2.26\times 10^{-3} \to 1.21\times 10^{-3}$），且终端偏差回落至 $10^{-4}$ 量级；相反，非辛 RK4 格式在单步中引入 $O(h^6)$ 数值耗散，随时间尺度 $T \propto \varepsilon^{-1}$ 单调累积，最大偏差反由 $8.56\times 10^{-3}$ 劣化至 $1.85\times 10^{-2}$（超辛格式逾 $15$ 倍），彻底破坏了理论绝热不变量标度。
+**数值结论**：本例按步长上限选取整数步数，使两种方法都正好到达 $T$。当慢变参数 $\varepsilon$ 逐次减半（$0.02 \to 0.01 \to 0.005$）而总积分时长 $T = 4\pi/\varepsilon$ 加倍时，辛 Störmer–Verlet 格式的最大作用量偏差按 $O(\varepsilon)$ 近似减半（约 $4.35\times 10^{-3} \to 2.26\times 10^{-3} \to 1.21\times 10^{-3}$），且终端偏差回落至 $10^{-4}$ 量级；相反，非辛 RK4 格式在单步中引入 $O(h^6)$ 数值耗散，随时间尺度 $T \propto \varepsilon^{-1}$ 单调累积，最大偏差反由 $8.56\times 10^{-3}$ 劣化至 $1.85\times 10^{-2}$（超辛格式逾 $15$ 倍），在此范围内偏离了理论标度。这里的 $O(\varepsilon)$ 律针对连续系统，固定步长下不能忽略 Verlet 本身的离散化误差。
 
 ## 第 2 章\quad经典可积系统：Lax 对、反散射法与孤子方程
 
@@ -495,7 +499,7 @@ $$
 (2 U + z) U'' - (U')^2 - U' - U(2 U + z)^2 = -\alpha(\alpha + 1). \tag{0.2}
 $$
 
-  (3) **与 $\mathrm{P_{II}}$ 的双有理等价**：若 $V$ 满足 $\mathrm{P_{II}}$：$V'' = z V + 2 V^3 + \alpha$，令 $U \coloneqq V^2 + V'$，求导并消去 $V''$ 得 $U' = 2 V(U - V^2) + z V + 2 V^3 + \alpha = (2 U + z) V + \alpha$，立得逆式 $V = \frac{U' - \alpha}{2 U + z}$。再对 $U' = (2 U + z) V + \alpha$ 求导并代入 $V' = U - V^2$、$(2 U + z) V = U' - \alpha$，得
+  (3) **与 $\mathrm{P_{II}}$ 的双有理等价**：若 $V$ 满足 $\mathrm{P_{II}}$：$V'' = z V + 2 V^3 + \alpha$，令 $U \coloneqq V^2 + V'$，求导并消去 $V''$ 得 $U' = 2 V(U - V^2) + z V + 2 V^3 + \alpha = (2 U + z) V + \alpha$，在 $2U+z\ne0$ 处得逆式 $V = \frac{U' - \alpha}{2 U + z}$。再对 $U' = (2 U + z) V + \alpha$ 求导并代入 $V' = U - V^2$、$(2 U + z) V = U' - \alpha$，得
 
 $$
 (2 U + z) U'' = (2 U' + 1)(U' - \alpha) + U(2 U + z)^2 - (U' - \alpha)^2,
@@ -602,7 +606,7 @@ $$
     &\quad - \bigl(v P_{12}P_{13} + u P_{12}P_{23} + (u-v)P_{13}P_{23}\bigr) - i P_{12}P_{13}P_{23}, \\
     \text{RHS}
     &= (u-v)uv\, I + i\bigl(uv P_{12} + (u-v)v P_{13} + (u-v)u P_{23}\bigr) \\
-    &\quad - \bigl(v P_{23}P_{13} + u P_{23}P_{12} + (u-v)P_{13}P_{12}\bigr) - i P_{23}P_{13}P_{12}.
+    &\quad - \bigl((u-v) P_{23}P_{13} + u P_{23}P_{12} + v P_{13}P_{12}\bigr) - i P_{23}P_{13}P_{12}.
 \end{aligned}
 $$
 
@@ -611,7 +615,7 @@ $$
 $$
 \begin{aligned}
 v P_{12}P_{13} + u P_{12}P_{23} + (u-v)P_{13}P_{23} &= u(C_+ + C_-), \\
-    v P_{23}P_{13} + u P_{23}P_{12} + (u-v)P_{13}P_{12} &= u(C_+ + C_-).
+    (u-v) P_{23}P_{13} + u P_{23}P_{12} + v P_{13}P_{12} &= u(C_+ + C_-).
 \end{aligned}
 $$
 
@@ -723,7 +727,7 @@ $$
 \end{aligned}
 $$
 
-  两式相加得 $t(u) B(u_1) B(u_2)\ket{\Omega}$。令 $B(u)B(u_2)\ket{\Omega}$ 与 $B(u)B(u_1)\ket{\Omega}$ 的系数分别为零，约去 $\frac{i}{u-u_j}$ 与分母 $u_1 - u_2$ 即独立导出 $M = 2$ Bethe 方程：
+  两式相加得 $t(u) B(u_1) B(u_2)\ket{\Omega}$。令 $B(u)B(u_2)\ket{\Omega}$ 与 $B(u)B(u_1)\ket{\Omega}$ 的系数分别为零，对互异的 $u_j$，得到 $\alpha(u_j)(u_j-u_k-i)=\delta(u_j)(u_j-u_k+i)$（$k\ne j$）。若 $u_1,u_2\notin\{0,-i\}$ 且 $u_1-u_2\ne\pm i$，便得到 $M=2$ 的分式 Bethe 方程：
 
 $$
 \frac{\alpha(u_1)}{\delta(u_1)} = \frac{u_1 - u_2 + i}{u_1 - u_2 - i},
@@ -886,6 +890,8 @@ $$
 \nabla_{e_k} e_l = -\frac{(k \times l)\bigl(l \cdot (k + l)\bigr)}{|k||l||k + l|} e_{k+l}.
 $$
 
+  若 $l=-k$，括号与联络均为零，而由常向量场配对得 $B(e_k,e_{-k})=ik$。
+
   **(2) 单模正交对截面曲率**：显然 $B(\xi_k, \xi_k) = B(\xi_l, \xi_l) = 0$。在输出模态 $+(k + l)$ 处（记 $A \coloneqq |k|^2 + |l|^2$，$D \coloneqq 2 k \cdot l$，则 $|k + l|^2 = A + D$ 且 $4(k \times l)^2 = 4|k|^2|l|^2 - D^2$），有 $\alpha_{k+l} = -\frac{(k\times l)|k+l|}{4|k||l|}$、$\delta_{k+l} = \frac{(k\times l)(|l|^2 - |k|^2)}{4|k||l||k+l|}$、$\beta_{k+l} = -\frac{(k\times l)(|k|^2 + |l|^2)}{4|k||l||k+l|}$，其对 (4.12) 的贡献为
 
 $$
@@ -898,7 +904,7 @@ $$
 
   模态 $-(k + l)$ 贡献相同；模态 $\pm(k - l)$ 以 $-l$ 代 $l$ 使 $-4D$ 翻号为 $+4D$。四项相加后 $\mp 4D$ 相消，即得式 (4.13)；等号成立当且仅当 $k \times l = 0$（$l \parallel k$，两平行剪切流交换子为零）。
 
-  **(3) 一般切方向非正曲率**：仍有 $B(\xi_k, \xi_k) = 0$。对输出模态 $q \in {\mathbb{Z}}^2 \setminus \{0\}$，仅有 $m_1 \coloneqq q - k$ 与 $m_2 \coloneqq q + k$ 落入 $e_q$。记 $s \coloneqq k \times q$ 与 $\tilde{c}_j \coloneqq c_{m_j}/|m_j|$（$c_0 \coloneqq 0$）。对角项 $\mp 2 k \cdot m$ 在 $q = m \pm k$ 两处相消；模态 $q$ 处 $2\operatorname{Re}(\tilde{c}_1\overline{\tilde{c}_2})$ 的交叉系数由 $|m_1|^2 + |m_2|^2 = 2(|q|^2 + |k|^2)$ 及 $(|m_1|^2 - |k|^2)(|m_2|^2 - |k|^2) = |q|^4 - 4(q\cdot k)^2$ 化为 $\frac{s^2}{8|k|^2|q|^2}\bigl[-(|q|^4 - 4(q\cdot k)^2) - 2|q|^4 - 4|q|^2|k|^2 + 3|q|^4\bigr] = -\frac{s^4}{2|k|^2|q|^2}$。合并对角与交叉项即得完全平方和公式：
+  **(3) 一般切方向非正曲率**：仍有 $B(\xi_k, \xi_k) = 0$。零模上括号与 $B$ 的对称部分都为零，对曲率无贡献。对输出模态 $q \in {\mathbb{Z}}^2 \setminus \{0\}$，仅有 $m_1 \coloneqq q - k$ 与 $m_2 \coloneqq q + k$ 落入 $e_q$。记 $s \coloneqq k \times q$ 与 $\tilde{c}_j \coloneqq c_{m_j}/|m_j|$（约定 $m_j=0$ 时该商为零）。对角项 $\mp 2 k \cdot m$ 在 $q = m \pm k$ 两处相消；模态 $q$ 处 $2\operatorname{Re}(\tilde{c}_1\overline{\tilde{c}_2})$ 的交叉系数由 $|m_1|^2 + |m_2|^2 = 2(|q|^2 + |k|^2)$ 及 $(|m_1|^2 - |k|^2)(|m_2|^2 - |k|^2) = |q|^4 - 4(q\cdot k)^2$ 化为 $\frac{s^2}{8|k|^2|q|^2}\bigl[-(|q|^4 - 4(q\cdot k)^2) - 2|q|^4 - 4|q|^2|k|^2 + 3|q|^4\bigr] = -\frac{s^4}{2|k|^2|q|^2}$。合并对角与交叉项即得完全平方和公式：
 
 $$
 K(\xi_k, v) = -\frac{1}{2}\sum_{q \in {\mathbb{Z}}^2 \setminus \{0\}} \frac{(k \times q)^4}{|k|^2 |q|^2}\left|\frac{c_{q - k}}{|q - k|} + \frac{c_{q + k}}{|q + k|}\right|^2 \le 0.
@@ -918,7 +924,7 @@ $$
 \end{aligned}
 $$
 
-  **(2) $\alpha > 1/3$ 精细估计**：记 $[u(t)]_{C^\alpha} \coloneqq \sup_{x \neq y}|u(x, t) - u(y, t)| / |x - y|^\alpha$、$M_\alpha \coloneqq \int_{{\mathbb{R}}^3}\rho(z)|z|^{2\alpha}\,\mathrm{d} z$ 及 $N_\alpha \coloneqq \int_{{\mathbb{R}}^3}|\nabla\rho(z)||z|^\alpha\,\mathrm{d} z$。由 $|u(x, t) - u_\ell(x, t)| \le \ell^\alpha M_{\alpha/2}[u(t)]_{C^\alpha}$ 代入 (4.24) 并取 $L^{3/2}({\mathbb{T}}^3)$ 范数（$\operatorname{Vol}({\mathbb{T}}^3) = (2\pi)^3$），及对 $\nabla u_\ell(x, t) = \int \nabla\rho_\ell(y)\,\delta_y u(x, t)\,\mathrm{d} y$ 取 $L^3({\mathbb{T}}^3)$ 范数，分别得
+  **(2) $\alpha > 1/3$ 精细估计**：必要时先降低指数至 $1/3<\alpha<1$。记 $[u(t)]_{C^\alpha} \coloneqq \sup_{x \neq y}|u(x, t) - u(y, t)| / |x - y|^\alpha$、$M_\alpha \coloneqq \int_{{\mathbb{R}}^3}\rho(z)|z|^{2\alpha}\,\mathrm{d} z$ 及 $N_\alpha \coloneqq \int_{{\mathbb{R}}^3}|\nabla\rho(z)||z|^\alpha\,\mathrm{d} z$。由 $|u(x, t) - u_\ell(x, t)| \le \ell^\alpha M_{\alpha/2}[u(t)]_{C^\alpha}$ 代入 (4.24) 并取 $L^{3/2}({\mathbb{T}}^3)$ 范数（$\operatorname{Vol}({\mathbb{T}}^3) = (2\pi)^3$），及对 $\nabla u_\ell(x, t) = \int \nabla\rho_\ell(y)\,\delta_y u(x, t)\,\mathrm{d} y$ 取 $L^3({\mathbb{T}}^3)$ 范数，分别得
 
 $$
 \|r_\ell(u, u)(t)\|_{L^{3/2}} \le (2\pi)^2\bigl(M_\alpha + M_{\alpha/2}^2\bigr)\ell^{2\alpha}[u(t)]_{C^\alpha}^2, \qquad
@@ -935,7 +941,7 @@ $$
 
   当 $\alpha > 1/3$ 时令 $\ell \to 0^+$，结合 $u_\ell \to u$ 于 $L^2({\mathbb{T}}^3 \times [0, T])$ 得 $\int_0^T \phi'(t)\|u(t)\|_{L^2}^2\,\mathrm{d} t = 0$，即 $\|u(t)\|_{L^2}^2$ 几乎处处为常数。
 
-  **(3) 临界指数 $\alpha = 1/3$ 与能流**：记 $\omega_3(\ell) \coloneqq \sup_{|y| \le \ell}\bigl(\int_0^T \|\delta_y u(t)\|_{L^3}^3\,\mathrm{d} t\bigr)^{1/3}$（设 $\operatorname{supp}\rho \subset B_1(0)$）。由 Minkowski 与 Hölder 不等式得 $\bigl|\int_0^T \phi(t)\Pi_\ell(t)\,\mathrm{d} t\bigr| \le C(\rho)\|\phi\|_{L^\infty}\ell^{-1}\omega_3(\ell)^3$。当满足小振荡条件 $\omega_3(\ell) = o(\ell^{1/3})$ 时右端仍趋于零，能量守恒；反之在临界 $B^{1/3}_{3,\infty}$ 上 $\Pi_\ell$ 可具 $O(1)$ 非零极限，分布极限 $D(u) \coloneqq \lim_{\ell \to 0^+}(-r_\ell(u, u) : \nabla u_\ell)$ 满足局域能量平衡 $\partial_t(\frac{1}{2}|u|^2) + \operatorname{div}\bigl((\frac{1}{2}|u|^2 + p)u\bigr) = -D(u)$，其空间均值即三维异常耗散率 $\varepsilon = \lim_{\ell \to 0^+}\langle \Pi_\ell \rangle$。
+  **(3) 临界指数 $\alpha = 1/3$ 与能流**：记 $\omega_3(\ell) \coloneqq \sup_{|y| \le \ell}\bigl(\int_0^T \|\delta_y u(t)\|_{L^3}^3\,\mathrm{d} t\bigr)^{1/3}$（设 $\operatorname{supp}\rho \subset B_1(0)$）。由 Minkowski 与 Hölder 不等式得 $\bigl|\int_0^T \phi(t)\Pi_\ell(t)\,\mathrm{d} t\bigr| \le C(\rho)\|\phi\|_{L^\infty}\ell^{-1}\omega_3(\ell)^3$。当满足小振荡条件 $\omega_3(\ell) = o(\ell^{1/3})$ 时右端仍趋于零，能量守恒。仅有临界 $L^3_t B^{1/3}_{3,\infty}$ 界时，上述估计只给出 $O(1)$，不能排除非零极限。分布极限 $D(u) \coloneqq \lim_{\ell \to 0^+}(-r_\ell(u, u) : \nabla u_\ell)$ 满足局域能量平衡 $\partial_t(\frac{1}{2}|u|^2) + \operatorname{div}\bigl((\frac{1}{2}|u|^2 + p)u\bigr) = -D(u)$，其空间均值为 $(2\pi)^{-3}\lim_{\ell \to 0^+}\Pi_\ell$（时间分布意义），对应的平均异常耗散率为 $\varepsilon = (2\pi)^{-3}\lim_{\ell \to 0^+}\langle \Pi_\ell \rangle$。
 
 ### 4.5
 
@@ -1352,11 +1358,11 @@ $$
 \nabla g(w) - \nabla g(w_*) = \alpha(w, w_*)(w - w_*).
 $$
 
-在 $w_*\neq w$ 处两边取关于 $w$ 的旋度（或比较混合偏导 $\partial_i(\nabla g)_j = \partial_j(\nabla g)_i$），并在 $w_*\to w$ 时可见 $\nabla^2 g(w)$ 为标量矩阵 $2c(w) I_d$。由 $\partial_j(2c\,\delta_{ik}) = \partial_k(2c\,\delta_{ij})$（取 $i=k\neq j$）立即推出 $\partial_j c = 0$，故 $c$ 为常数。积分两次得 $g(v) = a + b\cdot v + c|v|^2$；由 $\int f\,\mathrm{d} v < \infty$ 必有 $c < 0$，配方即得唯一形式 $f(v) = M_{\rho,u,T}(v)$。反之，任何 Maxwellian 满足 $f'f_*'=ff_*$，显然 $D(M)=0$。
+令 $w_*=w+t\xi$，两边除以 $-t$ 后令 $t\to0$，得 $\nabla^2 g(w)\xi$ 平行于任意给定的 $\xi\ne0$，故 $\nabla^2 g(w)$ 为标量矩阵 $2c(w) I_d$。由 $\partial_j(2c\,\delta_{ik}) = \partial_k(2c\,\delta_{ij})$（取 $i=k\neq j$）立即推出 $\partial_j c = 0$，故 $c$ 为常数。积分两次得 $g(v) = a + b\cdot v + c|v|^2$；由 $\int f\,\mathrm{d} v < \infty$ 必有 $c < 0$，配方即得唯一形式 $f(v) = M_{\rho,u,T}(v)$。反之，任何 Maxwellian 满足 $f'f_*'=ff_*$，显然 $D(M)=0$。
 
 ### 6.2
 
-按定义，$M[f]$ 与 $f$ 具有完全相同的零阶、一阶与二阶速度矩：对任意 $\varphi\in\{1, v, |v|^2\}$ 恒有 $\int_{{\mathbb{R}}^d} (M[f](v) - f(t,v))\varphi(v)\,\mathrm{d} v = 0$。将 BGK 方程 $\partial_t f = \nu(M[f] - f)$ 两端乘以 $\varphi(v)$ 并关于 $v$ 积分，立得
+按定义，$M[f]$ 与 $f$ 具有完全相同的质量、动量与总动能：对任意 $\varphi\in\{1, v, |v|^2\}$ 恒有 $\int_{{\mathbb{R}}^d} (M[f](v) - f(t,v))\varphi(v)\,\mathrm{d} v = 0$。将 BGK 方程 $\partial_t f = \nu(M[f] - f)$ 两端乘以 $\varphi(v)$ 并关于 $v$ 积分，立得
 
 $$
 \frac{\mathrm{d}}{\mathrm{d} t}\int_{{\mathbb{R}}^d} f(t,v)\varphi(v)\,\mathrm{d} v
@@ -1442,11 +1448,11 @@ $$
 
   代入 $\varphi = \frac{1}{2}|v|^2$ 即得 $d$ 维可压 Euler 方程组 (6.16)。
 
-在三维（$d=3$）中，将连续性与动量方程代入能量方程可化为熵方程 $(\partial_t + u\cdot\nabla_x)(\rho T^{-3/2}) = 0$，结合 $p = \rho T$ 得绝热关系 $p \rho^{-5/3} = \mathrm{const}$，即绝热指数 $\gamma_{\mathrm{ad}} = \frac{5}{3}$。围绕静止均匀态 $(\bar{\rho}, 0, \bar{T})$ 线性化，有 $\delta p = \gamma_{\mathrm{ad}}\bar{T}\,\delta\rho = \frac{5}{3}\bar{T}\,\delta\rho$，联立 $\partial_t\delta\rho + \bar{\rho}\operatorname{div}_x\delta u = 0$ 与 $\bar{\rho}\partial_t\delta u + \nabla_x\delta p = 0$ 消去 $\delta u$，得波动方程 $\partial_{tt}\delta\rho = \frac{5}{3}\bar{T}\Delta_x\delta\rho$，故线性声速为 $c_s = \sqrt{\frac{5}{3}\bar{T}}$。
+在三维（$d=3$）中，将连续性与动量方程代入能量方程可化为熵方程 $(\partial_t + u\cdot\nabla_x)(\rho T^{-3/2}) = 0$，结合 $p = \rho T$ 得沿每条质点轨迹的绝热关系 $p \rho^{-5/3} = \mathrm{const}$，即绝热指数 $\gamma_{\mathrm{ad}} = \frac{5}{3}$。围绕静止均匀态 $(\bar{\rho}, 0, \bar{T})$ 考虑等熵声波的线性化，有 $\delta p = \gamma_{\mathrm{ad}}\bar{T}\,\delta\rho = \frac{5}{3}\bar{T}\,\delta\rho$，联立 $\partial_t\delta\rho + \bar{\rho}\operatorname{div}_x\delta u = 0$ 与 $\bar{\rho}\partial_t\delta u + \nabla_x\delta p = 0$ 消去 $\delta u$，得波动方程 $\partial_{tt}\delta\rho = \frac{5}{3}\bar{T}\Delta_x\delta\rho$，故线性声速为 $c_s = \sqrt{\frac{5}{3}\bar{T}}$。
 
 ### 6.4
 
-一维周期域 $[0,L]$ 上的线性化 Vlasov–Poisson 方程为 $\partial_t h + v\partial_x h + E[h](f^0)'(v) = 0$，其中 $\partial_x E[h] = \int_{\mathbb{R}} h\,\mathrm{d} v$。对空间作 Fourier 级数展开 $\widetilde{h}_k(t,v) \coloneqq \frac{1}{L}\int_0^L e^{-ikx} h(t,x,v)\,\mathrm{d} x$（模态 $k\neq 0$），Poisson 方程给出 $ik\widetilde{E}_k = \widetilde{\rho}_k \implies \widetilde{E}_k = -\frac{i}{k}\widetilde{\rho}_k$。再对 $t\ge 0$ 作 Laplace 变换 $\widehat{h}_k(\omega,v) \coloneqq \int_0^\infty e^{i\omega t}\widetilde{h}_k(t,v)\,\mathrm{d} t$（$\operatorname{Im}\omega > 0$）：
+一维周期域 $[0,L]$ 上的线性化 Vlasov–Poisson 方程为 $\partial_t h + v\partial_x h + E[h](f^0)'(v) = 0$，其中 $\partial_x E[h] = \int_{\mathbb{R}} h\,\mathrm{d} v$。对空间作 Fourier 级数展开 $\widetilde{h}_k(t,v) \coloneqq \frac{1}{L}\int_0^L e^{-ikx} h(t,x,v)\,\mathrm{d} x$（模态 $k\neq 0$），Poisson 方程给出 $ik\widetilde{E}_k = \widetilde{\rho}_k \implies \widetilde{E}_k = -\frac{i}{k}\widetilde{\rho}_k$。再对 $t\ge 0$ 作 Laplace 变换 $\widehat{h}_k(\omega,v) \coloneqq \int_0^\infty e^{i\omega t}\widetilde{h}_k(t,v)\,\mathrm{d} t$（先取 $\operatorname{Im}\omega$ 足够大）：
 
 $$
 (-i\omega + i k v)\widehat{h}_k(\omega,v) - \frac{i}{k}\widehat{\rho}_k(\omega)(f^0)'(v)
@@ -1478,7 +1484,7 @@ $$
 
 当 $c$ 递增越过局部极大值点时，$(f^0)'(c)$ 由正变负（曲线由上向下穿实轴）；越过局部极小值点 $v_0$ 时，$(f^0)'(c)$ 由负变正（曲线由下向上穿实轴）。卷绕数等于 $\Gamma$ 在 $(k^2, +\infty)$ 上向上与向下穿越的次数之差，故有根时至少存在一个极小值点 $v_0$ 满足 $\Lambda(v_0) > k^2$，即 Penrose 判准 (6.25)。
 
-对对称双峰分布（如两对称偏移的高斯峰），$v_0 = 0$ 为唯一局部极小值点，两峰同为全局最大值点，$\Lambda$ 在其处非正，故 $\Gamma$ 在正实轴上只有 $\Lambda(0)$ 处的一次向上穿越。随着两峰间距 $2u_0$ 增大，中央谷底 $f^0(0)$ 骤降，使 Penrose 积分 $P \coloneqq \Lambda(0) = \int_{\mathbb{R}} \frac{f^0(v)-f^0(0)}{v^2}\,\mathrm{d} v > 0$。故临界波数为 $k_{\mathrm{crit}} = \sqrt{P}$：一切满足 $0 < |k| < k_{\mathrm{crit}}$ 的长波模态均位于曲线内部而指数增长，而短波模态 $|k| > k_{\mathrm{crit}}$ 落在曲线外部保持稳定。
+对对称双峰分布（如两对称偏移的高斯峰），$v_0 = 0$ 为唯一局部极小值点，两峰同为全局最大值点，$\Lambda$ 在其处非正，故 $\Gamma$ 在正实轴上至多有 $\Lambda(0)$ 处的一次向上穿越。记 Penrose 积分为 $P \coloneqq \Lambda(0) = \int_{\mathbb{R}} \frac{f^0(v)-f^0(0)}{v^2}\,\mathrm{d} v$。若 $P\le 0$，则无不稳定模。若 $P>0$（例如两高斯峰充分分离时），则临界波数为 $k_{\mathrm{crit}} = \sqrt{P}$：一切满足 $0 < |k| < k_{\mathrm{crit}}$ 的长波模态均位于曲线内部而指数增长，而短波模态 $|k| > k_{\mathrm{crit}}$ 落在曲线外部保持稳定。
 
 ### 6.5
 
@@ -1532,14 +1538,14 @@ $$
 
 ### 6.6
 
-对对称双高斯分布 $f^0(v) = \frac{1}{2\sqrt{2\pi}\sigma}\bigl(e^{-(v-u_0)^2/(2\sigma^2)} + e^{-(v+u_0)^2/(2\sigma^2)}\bigr)$，由对称性，不稳定模态为纯增长模 $\omega = i\gamma$（$\gamma > 0$）。作变换 $\zeta_\pm \coloneqq \frac{i\gamma/k \mp u_0}{\sqrt{2}\sigma}$，直接将例 6.17 中的等离子体色散函数 $Z(\zeta) = i\sqrt{\pi} w(\zeta)$ 叠加即得色散方程：
+对对称双高斯分布 $f^0(v) = \frac{1}{2\sqrt{2\pi}\sigma}\bigl(e^{-(v-u_0)^2/(2\sigma^2)} + e^{-(v+u_0)^2/(2\sigma^2)}\bigr)$，由上半平面根的唯一性及对称性，不稳定模态为纯增长模 $\omega = i\gamma$（$\gamma > 0$）。作变换 $\zeta_\pm \coloneqq \frac{i\gamma/k \mp u_0}{\sqrt{2}\sigma}$，直接将例 6.17 中的等离子体色散函数 $Z(\zeta) = i\sqrt{\pi} w(\zeta)$ 叠加即得色散方程：
 
 $$
 D(k, i\gamma)
   = 1 + \frac{1}{2k^2\sigma^2}\bigl(2 + \zeta_+ Z(\zeta_+) + \zeta_- Z(\zeta_-)\bigr) = 0,
 $$
 
-其在纯虚轴上恒取实值，可用 Brent 求根法高精度求解。当 $u_0=1.5,\,\sigma=0.4,\,k=0.5$ 时，Penrose 积分给出 $P \approx 0.6106$、临界波数 $k_{\mathrm{crit}} \approx 0.7814 > 0.5$，理论增长率 $\gamma_{\mathrm{th}} \approx 0.3055$。采用 Strang 分裂半拉格朗日求解器验证如下：
+其在纯虚轴上恒取实值，可用 Brent 求根法高精度求解。当 $u_0=1.5,\,\sigma=0.4,\,k=0.5$ 时，Penrose 积分给出 $P \approx 0.6104$、临界波数 $k_{\mathrm{crit}} \approx 0.7813 > 0.5$，理论增长率 $\gamma_{\mathrm{th}} \approx 0.3055$。采用 Strang 分裂半拉格朗日求解器验证如下：
 
 ```python
 import numpy as np
@@ -1559,6 +1565,8 @@ vv = np.linspace(-10.0, 10.0, 200000)
 dvv = vv[1] - vv[0]
 m = np.abs(vv) > 1e-6
 P_val = float(np.sum((f0_fun(vv[m]) - f0_fun(0.0)) / vv[m] ** 2) * dvv)
+# 远尾的高斯项可忽略，但常数项仍有可积的代数尾。
+P_val -= 2.0 * f0_fun(0.0) / (vv[-1] + 0.5 * dvv)
 k_crit = np.sqrt(P_val)
 assert k < k_crit
 
@@ -1675,7 +1683,7 @@ $$
 由于 $H_0 = -\Delta \ge 0$ 的形式域为 $\mathcal{Q}(H_0) = H^1({\mathbb{R}}^3)$，且上述估计中可取任意 $\varepsilon \in (0,1)$，应用 KLMN 定理（定理 7.7）即知 $H = -\Delta \dot{+} (-Z/|x|)$ 在形式域 $H^1({\mathbb{R}}^3)$ 上唯一确定一个下有界自伴算子。为求由 Hardy 不等式直接给出的最佳下界，无需引入 Young 参数 $\varepsilon$，直接配方即可：
 
 $$
-\langle\psi, H\psi\rangle
+q_H(\psi,\psi)
   \ge \|\nabla\psi\|_2^2 - 2Z\|\nabla\psi\|_2\|\psi\|_2
   = \bigl(\|\nabla\psi\|_2 - Z\|\psi\|_2\bigr)^2 - Z^2\|\psi\|_2^2
   \ge -Z^2\|\psi\|_2^2.
@@ -1692,7 +1700,7 @@ a^\dagger a = \frac{1}{2}(x - \partial_x)(x + \partial_x)
   = \frac{1}{2}\bigl(-\partial_x^2 + x^2 - 1\bigr) = H_{\mathrm{osc}} - \frac{1}{2}I,
 $$
 
-故 $H_{\mathrm{osc}} = a^\dagger a + \frac{1}{2}I \ge \frac{1}{2}I$。基态满足 $a\psi_0 = 0 \iff \psi_0' + x\psi_0 = 0$，唯一归一化实正解为 $\psi_0(x) = \pi^{-1/4} e^{-x^2/2}$，对应 $E_0 = \frac{1}{2}$。定义 $\psi_n \coloneqq (n!)^{-1/2}(a^\dagger)^n\psi_0$（$n \ge 0$），由 $[H_{\mathrm{osc}}, a^\dagger] = a^\dagger$ 得 $H_{\mathrm{osc}}\psi_n = (n+\frac{1}{2})\psi_n$，且由 Hermite 多项式在 $L^2({\mathbb{R}})$ 中的完备性知 $\{\psi_n\}_{n=0}^\infty$ 构成标准正交基，从而 $\sigma(H_{\mathrm{osc}}) = \{n+\frac{1}{2} : n\in{\mathbb{N}}\}$ 全部为单重离散特征值。
+故 $H_{\mathrm{osc}} = a^\dagger a + \frac{1}{2}I \ge \frac{1}{2}I$。基态满足 $a\psi_0 = 0 \iff \psi_0' + x\psi_0 = 0$，唯一归一化实正解为 $\psi_0(x) = \pi^{-1/4} e^{-x^2/2}$，对应 $E_0 = \frac{1}{2}$。定义 $\psi_n \coloneqq (n!)^{-1/2}(a^\dagger)^n\psi_0$（$n \ge 0$），由 $[H_{\mathrm{osc}}, a^\dagger] = a^\dagger$ 得 $H_{\mathrm{osc}}\psi_n = (n+\frac{1}{2})\psi_n$，且由 Hermite 多项式在 $L^2({\mathbb{R}},e^{-x^2}\mathrm{d} x)$ 中的完备性知 $\{\psi_n\}_{n=0}^\infty$ 构成标准正交基，从而 $\sigma(H_{\mathrm{osc}}) = \{n+\frac{1}{2} : n\in{\mathbb{N}}\}$ 全部为单重离散特征值。
 
 **(2) Mehler 热核验证**：将 (7.26) 写作 $K_t(x,y) = e^{u(t,x,y)}$，其中
 
@@ -1834,7 +1842,7 @@ u(t) &= O(|t|^{-1}) \longrightarrow 0, \\
 $$
 
   故此解精确满足初态 $c_1(-\infty) = 0$ 与 $|c_2(-\infty)| = \frac{2}{\Delta}\sqrt{2\pi\alpha}\,e^{\pi\gamma}$。
-2. **当 $t \to +\infty$ 时**：交点 $i\alpha t$ 移至正虚轴（支割线上方），将 $\mathcal{C}$ 变形至 $\mathcal{C}_{\mathrm{SD}}(t)$ 必额外分出一个沿支割线 $+i{\mathbb{R}}_+$ 左侧（$\arg s = -\frac{3\pi}{2}$）下行、绕原点逆时针转回右侧（$\arg s = \frac{\pi}{2}$）上行的 Hankel 围道 $\mathcal{H}$。
+2. **当 $t \to +\infty$ 时**：交点 $i\alpha t$ 移至正虚轴（支割线上），将 $\mathcal{C}$ 变形至 $\mathcal{C}_{\mathrm{SD}}(t)$ 必额外分出一个从交点沿支割线左侧（$\arg s = -\frac{3\pi}{2}$）下行、绕原点逆时针转回右侧（$\arg s = \frac{\pi}{2}$）上行至交点的 Hankel 围道 $\mathcal{H}$。
   在 $i\dot{u}(t)$ 中，Hankel 围道上令 $s = i\tau/t$ 知其贡献为 $O(t^{-1})\to 0$，仅余鞍点 $s_0 = \alpha t > 0$（此处 $\arg s_0 = 0$，$|s_0^{i\gamma}| = 1$）的主部：
 
 $$
@@ -1848,7 +1856,7 @@ P_{\mathrm{LZ}} = \frac{|c_2(+\infty)|^2}{|c_2(-\infty)|^2}
     = e^{-2\pi\gamma} = \exp\!\left(-\frac{\pi\Delta^2}{2\alpha}\right).
 $$
 
-  最后校核另一通道 $c_1(+\infty)$ 的酉守恒：在 $u(t)$ 中，鞍点贡献为 $O(t^{-1})$，主部来自 Hankel 围道 $\mathcal{H}$（令 $s = i\tau/t$ 得 $e^{its}=e^{-\tau}$、$e^{-is^2/(2\alpha)}\to 1$）：
+  最后校核另一通道 $c_1(+\infty)$ 的酉守恒：在 $u(t)$ 中，鞍点贡献为 $O(t^{-1})$，主部来自 Hankel 围道 $\mathcal{H}$。令 $s = i\tau/t$，令绕原点的小圆在 $\tau$ 平面中保持固定半径。两条直线段上 $e^{its}=e^{-\tau}$、$|e^{-is^2/(2\alpha)}|=1$，故可在提取 $t^{-i\gamma}$ 后用控制收敛。极限 Hankel 积分先将指数 $i\gamma$ 换成 $\operatorname{Re} z>0$ 的 $z$，缩小圆弧，用 Gamma 积分计算，再由解析延拓取 $z=i\gamma$，得：
 
 $$
 u_{\mathcal{H}}(t)
@@ -1867,7 +1875,7 @@ $$
 
 ### 7.6
 
-将 $H(k_x, k_y) = \mathbf{d}(k)\cdot\vec{\sigma}$ 记作 $\mathbf{d}(k) = (\sin k_x, \sin k_y, m + \cos k_x + \cos k_y)$，能隙为 $2|\mathbf{d}(k)|$。在四个时间反演不变动量点 $(0,0), (\pi,0), (0,\pi), (\pi,\pi)$ 上，$\sin k_x = \sin k_y = 0$ 且 $\cos k_x + \cos k_y \in \{2, 0, 0, -2\}$，因此能隙恰在 $m \in \{-2, 0, 2\}$ 处闭合。在非奇异区域，记单位矢量 $\hat{d} = \mathbf{d}/|\mathbf{d}|$，由式 (7.21) 与例 7.16 知基态能带的连续 Berry 曲率为 $F(k_x, k_y) = \frac{1}{2}\hat{d}\cdot(\partial_{k_x}\hat{d}\times\partial_{k_y}\hat{d})$。在离散 $M\times M$ 网格上，Fukui–Hatsugai–Suzuki 格点方法取相邻链变量 $U_\mu(k) \coloneqq \langle\psi_-(k)\vert\psi_-(k+\Delta k_\mu)\rangle$，则每个小方格内的离散 Berry 通量
+将 $H(k_x, k_y) = \mathbf{d}(k)\cdot\vec{\sigma}$ 记作 $\mathbf{d}(k) = (\sin k_x, \sin k_y, m + \cos k_x + \cos k_y)$，能隙为 $2|\mathbf{d}(k)|$。在四个时间反演不变动量点 $(0,0), (\pi,0), (0,\pi), (\pi,\pi)$ 上，$\sin k_x = \sin k_y = 0$ 且 $\cos k_x + \cos k_y \in \{2, 0, 0, -2\}$，因此能隙恰在 $m \in \{-2, 0, 2\}$ 处闭合。在非奇异区域，记单位矢量 $\hat{d} = \mathbf{d}/|\mathbf{d}|$，由式 (7.21) 与例 7.16 知基态能带的连续 Berry 曲率为 $F(k_x, k_y) = \frac{1}{2}\hat{d}\cdot(\partial_{k_x}\hat{d}\times\partial_{k_y}\hat{d})$。在能隙开启且相邻态内积非零的 $M\times M$ 网格上，Fukui–Hatsugai–Suzuki 格点方法取相邻链变量 $U_\mu(k) \coloneqq \langle\psi_-(k)\vert\psi_-(k+\Delta k_\mu)\rangle$，则每个小方格内的离散 Berry 通量
 
 $$
 \widetilde{F}_{ij}
@@ -1894,6 +1902,8 @@ def chern_fhs(m, M=32):
             vals, vecs = eigh(H)
             psi[i, j] = vecs[:, 0]
             min_gap = min(min_gap, float(vals[1] - vals[0]))
+    if min_gap < 1e-12:
+        return np.nan, min_gap  # 简并点处单带 Chern 数无定义
     flux = 0.0
     for i in range(M):
         ip = (i + 1) % M
@@ -1938,7 +1948,7 @@ for m_crit in (-2.0, 0.0, 2.0):
 
 ### 8.1
 
-记阱内波数 $q \coloneqq \sqrt{k^2 + V_0}$（在 ${\mathbb{C}}_+$ 内取满足 $q(0) = \sqrt{V_0} > 0$ 的主支；对最终 $f_0(k)$ 而言仅依赖 $q^2$，故在全复平面解析）。在 $[0,a]$ 上，满足 $\varphi_0(k,0)=0,\,\varphi_0'(k,0)=1$ 的正则解为 $\varphi_0(k,r) = \frac{\sin(qr)}{q}$；在 $[a,\infty)$ 上，外行 Jost 解为 $f_0(k,r) = e^{ikr}$。由于 Wronskian 与 $r$ 无关且解在 $r=a$ 处 $C^1$ 连续，直接在 $r=a$ 处计算式 (8.19) 即得精确 Jost 函数：
+记阱内波数 $q \coloneqq \sqrt{k^2 + V_0}$（在 $k=0$ 附近取 $q(0) = \sqrt{V_0} > 0$ 的分支；对最终 $f_0(k)$ 而言仅依赖 $q^2$，故在全复平面解析）。在 $[0,a]$ 上，满足 $\varphi_0(k,0)=0,\,\varphi_0'(k,0)=1$ 的正则解为 $\varphi_0(k,r) = \frac{\sin(qr)}{q}$；在 $[a,\infty)$ 上，外行 Jost 解为 $f_0(k,r) = e^{ikr}$。由于 Wronskian 与 $r$ 无关且解在 $r=a$ 处 $C^1$ 连续，直接在 $r=a$ 处计算式 (8.19) 即得精确 Jost 函数：
 
 $$
 f_0(k)
@@ -1964,7 +1974,7 @@ $$
 
 其中 $\delta_0(k)$ 取从 $\lim_{k\to\infty}\delta_0(k) = 0$ 出发的连续支。
 
-在物理上半平面 $\operatorname{Im} k > 0$ 中，$S_0(k)$ 的极点即 $f_0(k) = 0$ 的零点。因自伴算子束缚态能量 $E = k^2 < 0$，设 $k = i\kappa$（$\kappa > 0$），则 $q = \sqrt{V_0 - \kappa^2}$ 须为正实数（若 $\kappa \ge \sqrt{V_0}$ 则 $q = i\beta$ 使 $\cosh(\beta a) + \frac{\kappa}{\beta}\sinh(\beta a) > 0$ 无解）。代入 $f_0(i\kappa)=0$ 得束缚态超越方程：
+在物理上半平面 $\operatorname{Im} k > 0$ 中，$S_0(k)$ 的极点即 $f_0(k) = 0$ 的零点。因自伴算子束缚态能量 $E = k^2 < 0$，设 $k = i\kappa$（$\kappa > 0$），则 $q = \sqrt{V_0 - \kappa^2}$ 须为正实数（若 $\kappa=\sqrt{V_0}$，则括号内为 $1+\kappa a>0$；若 $\kappa > \sqrt{V_0}$ 则 $q = i\beta$ 使 $\cosh(\beta a) + \frac{\kappa}{\beta}\sinh(\beta a) > 0$ 无解）。代入 $f_0(i\kappa)=0$ 得束缚态超越方程：
 
 $$
 q\cot(qa) = -\kappa = -\sqrt{V_0 - q^2},
@@ -2013,7 +2023,7 @@ $$
   \sim \frac{2\pi^{3/2}\gamma^2}{4t^2}.
 $$
 
-于是 $\|V e^{-itH_0}\phi\|_{L^2({\mathbb{R}}^3)} \ge \|V\mathbf{1}_{|x|\ge R_0}\psi(\cdot,t)\|_{L^2} \sim \frac{|\gamma|\,(2\pi^{3/2})^{1/2}}{2|t|}$。因 $\int_1^T t^{-1}\,\mathrm{d} t = \ln T \to +\infty$，Cook 积分 $\int_1^\infty \|V e^{-itH_0}\phi\|_{L^2}\,\mathrm{d} t$ 呈对数发散。
+于是 $\|V e^{-itH_0}\phi\|_{L^2({\mathbb{R}}^3)} \ge \|V\mathbf{1}_{|x|\ge R_0}\psi(\cdot,t)\|_{L^2} \sim \frac{|\gamma|\,(2\pi^{3/2})^{1/2}}{2|t|}$。内区则因 $V$ 局部平方可积，范数为 $O(|t|^{-3/2})$。因 $\int_1^T t^{-1}\,\mathrm{d} t = \ln T \to +\infty$，Cook 积分 $\int_1^\infty \|V e^{-itH_0}\phi\|_{L^2}\,\mathrm{d} t$ 呈对数发散。
 
 更一般地，对任意满足 $0\notin\operatorname{supp}\widehat{\phi}$ 的非零 $\phi\in{\mathcal{S}}({\mathbb{R}}^3)$ 与幂律衰减尾 $V(x) \sim \gamma |x|^{-\alpha}$（$\alpha > 0$），自由波包满足大时间渐近表示 $\psi(x,t) \sim (2it)^{-3/2}\widehat{\phi}(x/(2t)) e^{i|x|^2/(4t)}$（群速度分布 $x\approx 2\xi t$），作变量代换 $\xi = x/(2t)$ 得
 
@@ -2023,7 +2033,7 @@ $$
   = C_{\phi,\alpha}\,|t|^{-\alpha}.
 $$
 
-函数 $|t|^{-\alpha}$ 在 $[1,\infty)$ 上 Lebesgue 可积当且仅当 $\alpha > 1$。这正是短程势（$\alpha > 1$）与临界库仑长程势（$\alpha = 1$）的分水岭：在 $\alpha \le 1$ 时沿经典自由逃逸轨线积累的势能相位 $\int^t V(2|\xi|s)\,\mathrm{d} s$ 发散，普通波算子不复存在，必须引入 Dollard 修正相位（定理 8.3）。
+函数 $|t|^{-\alpha}$ 在 $[1,\infty)$ 上 Lebesgue 可积当且仅当 $\alpha > 1$。这正是短程势（$\alpha > 1$）与临界库仑长程势（$\alpha = 1$）的分水岭：在 $\alpha \le 1$ 时沿经典自由逃逸轨线积累的势能相位 $\int^t V(2|\xi|s)\,\mathrm{d} s$ 发散，上述 Cook 积分判据失效。普通波算子不存在还需另证；库仑情形可用定理 8.3 中的 Dollard 修正。
 
 ### 8.3
 
@@ -2041,36 +2051,43 @@ $$
   = \frac{k}{4\pi}\int_{\mathbb{S}^2}\overline{f(k\theta, k\omega')}\,f(k\theta, k\omega)\,\mathrm{d}\theta.
 $$
 
-令 $\omega' = \omega = \hat{k}$（前向散射），左端化为 $\operatorname{Im} f(k, k)$，右端为 $\frac{k}{4\pi}\sigma_{\mathrm{tot}}(k)$，由此证得标准光学定理 $\sigma_{\mathrm{tot}}(k) = \frac{4\pi}{k}\operatorname{Im} f(k, k)$。
+令 $\omega' = \omega = p/k$（前向散射），左端化为 $\operatorname{Im} f(p, p)$，右端为 $\frac{k}{4\pi}\sigma_{\mathrm{tot}}(p)$，由此证得标准光学定理 $\sigma_{\mathrm{tot}}(p) = \frac{4\pi}{k}\operatorname{Im} f(p, p)$。
 
-现将势替换作 $g V$（$g\in{\mathbb{R}}$），对 Lippmann–Schwinger 方程 $\psi_k^+ = \phi_k - g G_0^+(k) V \psi_k^+$（其中 $\phi_k(x) = e^{ik\cdot x}$，$G_0^+(k) = (-\Delta - k^2 - i0)^{-1}$）作 Neumann 展开 $\psi_k^+ = \phi_k - g G_0^+(k) V \phi_k + O(g^2)$，代入式 (8.14) 得散射振幅幂级数 $f(k',k) = g f^{(1)}(k',k) + g^2 f^{(2)}(k',k) + O(g^3)$：
+现将势替换作 $g V$（$g\in{\mathbb{R}}$），对 Lippmann–Schwinger 方程 $\psi_p^+ = \phi_p - g G_0^+(k) V \psi_p^+$（其中 $\phi_p(x) = e^{ip\cdot x}$，$G_0^+(k) = (-\Delta - k^2 - i0)^{-1}$）作 Neumann 展开 $\psi_p^+ = \phi_p - g G_0^+(k) V \phi_p + O(g^2)$，代入式 (8.14) 得散射振幅幂级数 $f(p',p) = g f^{(1)}(p',p) + g^2 f^{(2)}(p',p) + O(g^3)$：
 
 $$
 \begin{aligned}
-f^{(1)}(k', k) &= -\frac{1}{4\pi}\int_{{\mathbb{R}}^3} e^{-i(k'-k)\cdot y} V(y)\,\mathrm{d} y = -\frac{1}{4\pi}\widehat{V}(k' - k), \\
-  f^{(2)}(k', k) &= \frac{1}{4\pi}\int_{{\mathbb{R}}^3} e^{-ik'\cdot x} V(x) \bigl(G_0^+(k) V\phi_k\bigr)(x)\,\mathrm{d} x.
+f^{(1)}(p', p) &= -\frac{1}{4\pi}\int_{{\mathbb{R}}^3} e^{-i(p'-p)\cdot y} V(y)\,\mathrm{d} y = -\frac{1}{4\pi}\widehat{V}(p' - p), \\
+  f^{(2)}(p', p) &= \frac{1}{4\pi}\int_{{\mathbb{R}}^3} e^{-ip'\cdot x} V(x) \bigl(G_0^+(k) V\phi_p\bigr)(x)\,\mathrm{d} x.
 \end{aligned}
 $$
 
-因 $V$ 为实值函数，前向一阶振幅 $f^{(1)}(k, k) = -\frac{1}{4\pi}\int_{{\mathbb{R}}^3} V(y)\,\mathrm{d} y \in {\mathbb{R}}$ 恒为实数，故 $\operatorname{Im} f^{(1)}(k, k) = 0$。若仅保留一阶 Born 近似，光学定理左端 $\sigma_{\mathrm{tot}}^{\mathrm{Born}} = g^2\int_{\mathbb{S}^2}|f^{(1)}|^2\,\mathrm{d}\omega > 0$（对 $V\not\equiv 0$）而右端为零，故一阶近似单独违背精确幺正性。
-
-按耦合常数 $g$ 展开光学定理至 $O(g^2)$ 阶，微扰幺正性要求 $\operatorname{Im} f^{(2)}(k, k) = \frac{k}{4\pi}\int_{\mathbb{S}^2}|f^{(1)}(k\omega, k)|^2\,\mathrm{d}\omega$。直接借 Parseval 等式在动量空间计算 $f^{(2)}(k, k)$：记 $\eta(y) \coloneqq V(y)e^{ik\cdot y}$，其 Fourier 变换为 $\widehat{\eta}(q) = \widehat{V}(q - k)$，且 $\widehat{G_0^+(k)\eta}(q) = \frac{\widehat{V}(q-k)}{q^2 - k^2 - i0}$。从而
+因 $V$ 实值，$f^{(1)}(p,p)=-\widehat V(0)/(4\pi)\in{\mathbb{R}}$。将 $g f^{(1)}$ 代入光学定理，右端为零，左端为
 
 $$
-f^{(2)}(k, k)
-  = \frac{1}{4\pi}\int_{{\mathbb{R}}^3} \frac{\overline{\widehat{V}(q-k)}\,\widehat{V}(q-k)}{q^2 - k^2 - i0}\,\frac{\mathrm{d}^3 q}{(2\pi)^3}
-  = \frac{1}{32\pi^4}\int_{{\mathbb{R}}^3} \frac{|\widehat{V}(q-k)|^2}{q^2 - k^2 - i0}\,\mathrm{d}^3 q.
+\sigma_{\mathrm{tot}}^{\mathrm{Born}}(p)
+  =\frac{g^2}{16\pi^2}\int_{\mathbb S^2}|\widehat V(k\omega-p)|^2\,\mathrm{d}\omega.
+$$
+
+由 $V\in L^1$ 知 $\widehat V$ 连续，故当 $g\ne 0$ 时，只要有一个方向满足 $\widehat V(k\omega-p)\ne 0$，该积分就严格为正。若 $\widehat V$ 在所有允许的动量转移处都为零，则两端同为零。
+
+按耦合常数 $g$ 展开光学定理至 $O(g^2)$ 阶，微扰幺正性要求 $\operatorname{Im} f^{(2)}(p, p) = \frac{k}{4\pi}\int_{\mathbb{S}^2}|f^{(1)}(k\omega, p)|^2\,\mathrm{d}\omega$。直接借 Parseval 等式在动量空间计算 $f^{(2)}(p, p)$：记 $\eta(y) \coloneqq V(y)e^{ip\cdot y}$，其 Fourier 变换为 $\widehat{\eta}(q) = \widehat{V}(q - p)$，且 $\widehat{G_0^+(k)\eta}(q) = \frac{\widehat{V}(q-p)}{q^2 - k^2 - i0}$。从而
+
+$$
+f^{(2)}(p, p)
+  = \frac{1}{4\pi}\int_{{\mathbb{R}}^3} \frac{\overline{\widehat{V}(q-p)}\,\widehat{V}(q-p)}{q^2 - k^2 - i0}\,\frac{\mathrm{d}^3 q}{(2\pi)^3}
+  = \frac{1}{32\pi^4}\int_{{\mathbb{R}}^3} \frac{|\widehat{V}(q-p)|^2}{q^2 - k^2 - i0}\,\mathrm{d}^3 q.
 $$
 
 应用 Sokhotski–Plemelj 公式 $\operatorname{Im}\frac{1}{q^2 - k^2 - i0} = \pi\delta(q^2 - k^2) = \frac{\pi}{2k}\delta(|q| - k)$，并在球坐标 $q = r\omega$ 中完成径向积分：
 
 $$
 \begin{aligned}
-\operatorname{Im} f^{(2)}(k, k)
-  &= \frac{1}{32\pi^4}\int_0^\infty r^2\,\mathrm{d} r \int_{\mathbb{S}^2}\mathrm{d}\omega\,|\widehat{V}(r\omega - k)|^2\,\frac{\pi}{2k}\delta(r - k) \\
-  &= \frac{k}{64\pi^3}\int_{\mathbb{S}^2} |\widehat{V}(k\omega - k)|^2\,\mathrm{d}\omega
-   = \frac{k}{4\pi}\int_{\mathbb{S}^2} \left|-\frac{\widehat{V}(k\omega - k)}{4\pi}\right|^2 \mathrm{d}\omega \\
-  &= \frac{k}{4\pi}\int_{\mathbb{S}^2} |f^{(1)}(k\omega, k)|^2\,\mathrm{d}\omega.
+\operatorname{Im} f^{(2)}(p, p)
+  &= \frac{1}{32\pi^4}\int_0^\infty r^2\,\mathrm{d} r \int_{\mathbb{S}^2}\mathrm{d}\omega\,|\widehat{V}(r\omega - p)|^2\,\frac{\pi}{2k}\delta(r - k) \\
+  &= \frac{k}{64\pi^3}\int_{\mathbb{S}^2} |\widehat{V}(k\omega - p)|^2\,\mathrm{d}\omega
+   = \frac{k}{4\pi}\int_{\mathbb{S}^2} \left|-\frac{\widehat{V}(k\omega - p)}{4\pi}\right|^2 \mathrm{d}\omega \\
+  &= \frac{k}{4\pi}\int_{\mathbb{S}^2} |f^{(1)}(k\omega, p)|^2\,\mathrm{d}\omega.
 \end{aligned}
 $$
 
@@ -2124,13 +2141,13 @@ $$
 $$
 \begin{aligned}
 \frac{\partial\Phi_{\mathrm{in}}}{\partial k}\Big|_{k_0} = 0
-  &\implies r_{\mathrm{in}}(t) = -v t \quad (t < 0 \text{ 入射，于 } t_{\mathrm{in}}=0 \text{ 达原点}), \\
+  &\implies r_{\mathrm{in}}(t) = -v t \quad (t < 0 \text{ 入射，于 } t_{\mathrm{in}}=0 \text{ 按外区轨迹外推至原点}), \\
   \frac{\partial\Phi_{\mathrm{out}}}{\partial k}\Big|_{k_0} = 0
   &\implies r_{\mathrm{out}}(t) = v\bigl(t - 2\hbar\delta'(E_0)\bigr).
 \end{aligned}
 $$
 
-因此出射波包峰值离开原点的时刻比自由反射波包（$\delta\equiv 0$ 时在 $t=0$ 离开）推迟了
+因此出射波包峰值外推至原点的时刻比自由反射波包（$\delta\equiv 0$ 时在 $t=0$ 离开）推迟了
 
 $$
 \tau(E_0) = 2\hbar\frac{\mathrm{d}\delta}{\mathrm{d} E}(E_0)
@@ -2174,14 +2191,14 @@ $$
 
 ### 8.6
 
-对径向 $s$-波方程 $-u'' + V(r)u = k^2 u$（$u(0)=0$），作参数变易 $u(r) = A(r)\sin(kr + \delta(r))$、$u'(r) = k A(r)\cos(kr + \delta(r))$，消去 $A'(r)$ 立得一阶非奇异 Calogero 变相方程：
+对径向 $s$-波方程 $-u'' + V(r)u = k^2 u$（$u(0)=0$），作参数变易 $u(r) = A(r)\sin(kr + \delta(r))$、$u'(r) = k A(r)\cos(kr + \delta(r))$，消去 $A'(r)$ 立得一阶 Calogero 变相方程：
 
 $$
 \delta'(r) = -\frac{V(r)}{k}\sin^2\bigl(kr + \delta(r)\bigr),
   \qquad \delta(0) = 0.
 $$
 
-尽管 Yukawa 势 $V(r) = g e^{-\mu r}/r$ 在原点具 $r^{-1}$ 奇性，但因 $\sin^2(kr+\delta(r)) = O(r^2)$，右端在 $r\to 0^+$ 为 $O(r)$ 光滑有界，且当 $r\to\infty$ 时 $\delta(r)$ 指数收敛至连续精确相移 $\delta_0(k)$。同时通过 $r_0 = 10^{-6}$ 处的 Frobenius 级数 $u(r) = r + \frac{g}{2}r^2 + O(r^3)$ 直接积分二阶 Schrödinger 方程作独立交叉检验，完整程序如下：
+尽管 Yukawa 势 $V(r) = g e^{-\mu r}/r$ 在原点具 $r^{-1}$ 奇性，但对由原点正则解导出的相位，$\delta(r)=O(r^2)$，故 $\sin^2(kr+\delta(r)) = O(r^2)$，右端在 $r\to 0^+$ 为 $O(r)$ 光滑有界，且当 $r\to\infty$ 时 $\delta(r)$ 指数收敛至连续精确相移 $\delta_0(k)$。同时通过 $r_0 = 10^{-6}$ 处的 Frobenius 级数 $u(r) = r + \frac{g}{2}r^2 + O(r^3)$ 直接积分二阶 Schrödinger 方程作独立交叉检验，完整程序如下：
 
 ```python
 import numpy as np
@@ -2283,7 +2300,7 @@ $$
 
 $$
 P = -\frac{\partial T_0}{\partial V} = \frac{2}{3}\frac{T_0}{V}
-  = \frac{1}{5}(6\pi^2)^{2/3} q^{-2/3}\rho^{5/3} > 0.
+  \sim \frac{1}{5}(6\pi^2)^{2/3} q^{-2/3}\rho^{5/3} > 0.
 $$
 
 **与玻色子对照**：无相互作用玻色子可全部凝聚于最低单粒子态，周期边界条件下 $T_0^{\mathrm{bos}} = 0$（Dirichlet 边界条件下最低态 $\mathbf{n} = (1,1,1)$ 能量 $\frac{3\pi^2}{2L^2}$，故 $T_0^{\mathrm{bos}} = \frac{3\pi^2}{2}\frac{N}{L^2} \propto N L^{-2}$），远弱于费米子的 $N^{5/3}L^{-2}$。费米动量球半径 $k_F \propto \rho^{1/3}$ 导致单位体积动能正比于 $\rho^{5/3}$，这正是 Lieb–Thirring 不等式 (9.10) 幂次的微观来源。
@@ -2329,14 +2346,14 @@ $$
   \qquad E_0 = \sqrt{\bar{\omega}^2 - g^2} - \bar{\omega}.
 $$
 
-两准粒子频率均严格为正当且仅当 $\sqrt{\bar{\omega}^2 - g^2} > \abs{\delta} \iff g^2 < \bar{\omega}^2 - \delta^2 = \omega_1\omega_2 \iff \abs{g} < \sqrt{\omega_1\omega_2}$。此时唯一离散基态 $\ket{\Omega_\theta}$（$b_1\ket{\Omega_\theta} = b_2\ket{\Omega_\theta} = 0$）具精确能量 $E_0 < 0$，且平均原始玻色子数为
+两准粒子频率均严格为正当且仅当 $\sqrt{\bar{\omega}^2 - g^2} > \abs{\delta} \iff g^2 < \bar{\omega}^2 - \delta^2 = \omega_1\omega_2 \iff \abs{g} < \sqrt{\omega_1\omega_2}$。此时唯一离散基态 $\ket{\Omega_\theta}$（$b_1\ket{\Omega_\theta} = b_2\ket{\Omega_\theta} = 0$）具精确能量 $E_0 \le 0$（仅当 $g=0$ 取等），且平均原始玻色子数为
 
 $$
 \langle \Omega_\theta \vert a_1^* a_1 + a_2^* a_2 \vert \Omega_\theta \rangle
   = 2v^2 = \cosh(2\theta) - 1 = \frac{\bar{\omega}}{\sqrt{\bar{\omega}^2 - g^2}} - 1.
 $$
 
-当 $\abs{g} = \sqrt{\omega_1\omega_2}$ 时，若 $\omega_1 \neq \omega_2$ 则 $\abs{g} < \bar{\omega}$，一模频率为零、另一模为 $2\abs{\delta} > 0$，故 $H \ge -\min(\omega_1,\omega_2)$ 下有界；若 $\omega_1 = \omega_2 = \omega$ 则 $H = \omega(a_1^* \pm a_2)(a_1 \pm a_2^*) - \omega \ge -\omega$ 亦下有界。反之，若 $\abs{g} > \sqrt{\omega_1\omega_2}$，在双模相干态 $\ket{\alpha_1,\alpha_2}$ 上期望为实二次型 $\omega_1\abs{\alpha_1}^2 + \omega_2\abs{\alpha_2}^2 + 2g\operatorname{Re}(\bar{\alpha}_1\bar{\alpha}_2)$，其行列式 $\omega_1\omega_2 - g^2 < 0$，沿负特征方向令振幅趋于无穷即证 $H$ 下无界。
+当 $\abs{g} = \sqrt{\omega_1\omega_2}$ 时，若 $\omega_1 \neq \omega_2$ 则 $\abs{g} < \bar{\omega}$，一模频率为零、另一模为 $2\abs{\delta} > 0$，故 $H \ge -\min(\omega_1,\omega_2)$ 下有界；若 $\omega_1 = \omega_2 = \omega$ 则 $H = \omega(a_1^* \pm a_2)(a_1 \pm a_2^*) - \omega \ge -\omega$ 亦下有界。此时令挤压参数沿 $g$ 的符号趋于无穷，挤压真空的能量趋于 $-\omega$，但零模条件 $(a_1\pm a_2^*)\Psi=0$ 没有非零可归一化解（在位置表象下要求波函数支承在 $x_1\pm x_2=0$ 上）。反之，若 $\abs{g} > \sqrt{\omega_1\omega_2}$，在双模相干态 $\ket{\alpha_1,\alpha_2}$ 上期望为实二次型 $\omega_1\abs{\alpha_1}^2 + \omega_2\abs{\alpha_2}^2 + 2g\operatorname{Re}(\bar{\alpha}_1\bar{\alpha}_2)$，限制到实振幅后，二次型矩阵的行列式 $\omega_1\omega_2 - g^2 < 0$，沿负特征方向令振幅趋于无穷即证 $H$ 下无界。
 
 ### 9.5
 
@@ -2364,6 +2381,7 @@ $$
 ### 9.6
 
 自包含 Python（NumPy / SciPy）程序如下：在 STO-3G 基组（$\zeta = 1.24$）下同步求解 $\mathrm{H}_2$ 的 RHF 与破缺对称 UHF，二分定位 Coulson–Fischer 分岔点，并量化大键长下的离解能量与自旋污染 $\langle \hat{S}^2 \rangle = 1 - \operatorname{Tr}(P^\alpha S P^\beta S)$。
+取对称、反对称归一化轨道 $g,u$，令两自旋轨道的空间部分为 $\sqrt{1-x}\,g\pm\sqrt{x}\,u$。由对称性，能量是 $x\in[0,1]$ 的二次式，其端点导数 $E'(0)=2[h_{uu}-h_{gg}+(gg|uu)-2(gu|gu)-(gg|gg)]$ 变号处即分岔点。这里 $(pq|rs)$ 表示两轨道乘积 $pq,rs$ 间的库仑积分。用该二次式的极小点初始化 UHF 迭代，以避免临界附近的慢收敛。
 
 ```python
 import numpy as np
@@ -2426,8 +2444,19 @@ def solve_h2(R):
             E_rhf = E_n
             break
         E_rhf = E_n
-    # UHF with broken-symmetry initial guess
-    Pa, Pb, E_uhf = np.array([[1.0, 0.0], [0.0, 0.0]]), np.array([[0.0, 0.0], [0.0, 1.0]]), 0.0
+    # Symmetry-adapted UHF starting orbitals and bifurcation criterion
+    g = np.array([1.0, 1.0]) / np.sqrt(2 * (S[0, 0] + S[0, 1]))
+    u = np.array([1.0, -1.0]) / np.sqrt(2 * (S[0, 0] - S[0, 1]))
+    def coul(a, b, c, d):
+        return np.einsum("i,j,k,l,ijkl", a, b, c, d, ERI)
+    Jgg, Juu = coul(g, g, g, g), coul(u, u, u, u)
+    mix = coul(g, g, u, u) - 2 * coul(g, u, g, u)
+    slope = 2 * (u @ Hcore @ u - g @ Hcore @ g + mix - Jgg)
+    quad = Jgg + Juu - 2 * mix
+    assert quad > 0
+    x = np.clip(-slope / (2 * quad), 0.0, 1.0)
+    a, b = np.sqrt(1 - x) * g, np.sqrt(x) * u
+    Pa, Pb, E_uhf = np.outer(a+b, a+b), np.outer(a-b, a-b), 0.0
     for it in range(300):
         Pt = Pa + Pb
         J = np.einsum("ls,ijls->ij", Pt, ERI)
@@ -2437,13 +2466,20 @@ def solve_h2(R):
         _, Cb = eigh(Fb, S)
         Pa = 0.5 * Pa + 0.5 * np.outer(Ca[:, 0], Ca[:, 0])
         Pb = 0.5 * Pb + 0.5 * np.outer(Cb[:, 0], Cb[:, 0])
-        E_n = 0.5 * float(np.sum(Pt * Hcore) + np.sum(Pa * Fa) + np.sum(Pb * Fb)) + Enn
+        E_n = 0.5 * float(np.sum((Pa + Pb) * Hcore) + np.sum(Pa * Fa) + np.sum(Pb * Fb)) + Enn
         if it > 10 and abs(E_n - E_uhf) < 1e-12:
             E_uhf = E_n
             break
         E_uhf = E_n
+    Pt = Pa + Pb
+    J = np.einsum("ls,ijls->ij", Pt, ERI)
+    Fa = Hcore + J - np.einsum("ls,iljs->ij", Pa, ERI)
+    Fb = Hcore + J - np.einsum("ls,iljs->ij", Pb, ERI)
+    for P, F in ((Pa, Fa), (Pb, Fb)):
+        assert np.linalg.norm(F @ P @ S - S @ P @ F) < 1e-9
+    E_uhf = 0.5 * np.sum(Pa * (Hcore + Fa) + Pb * (Hcore + Fb)) + Enn
     s2 = 1.0 - float(np.trace(Pa @ S @ Pb @ S))
-    return E_rhf, E_uhf, s2
+    return E_rhf, E_uhf, s2, slope
 
 # Isolated H atom energy in STO-3G (zeta=1.24)
 a = A0 * (1.24 ** 2)
@@ -2458,7 +2494,7 @@ E_2H = 2.0 * (Th + Vh) / Sh
 
 res = {}
 for R in (1.0, 1.4, 2.0, 2.2, 2.4, 3.0, 5.0, 10.0):
-    er, eu, s2 = solve_h2(R)
+    er, eu, s2, _ = solve_h2(R)
     res[R] = (er, eu, s2)
     print(f"R={R:4.1f} | RHF={er:.6f} | UHF={eu:.6f} | <S2>={s2:.4f}")
 
@@ -2466,7 +2502,7 @@ for R in (1.0, 1.4, 2.0, 2.2, 2.4, 3.0, 5.0, 10.0):
 lo, hi = 2.0, 2.5
 for _ in range(25):
     mid = 0.5 * (lo + hi)
-    if solve_h2(mid)[2] > 1e-4:
+    if solve_h2(mid)[3] < 0:
         hi = mid
     else:
         lo = mid
@@ -2478,7 +2514,7 @@ assert res[10.0][0] - E_2H > 0.33
 assert abs(res[10.0][1] - E_2H) < 1e-5 and res[10.0][2] > 0.999
 ```
 
-**数值结论**：在平衡键长 $R = 1.4$ Bohr 处，RHF 与 UHF 严格重合（$E = -1.116714$ Hartree，$\langle \hat{S}^2 \rangle = 0$）；当键长越过 Coulson–Fischer 分岔点 $R_{\mathrm{CF}} \approx 2.13$ Bohr 后，UHF 通过自旋对称性破缺将 $\alpha, \beta$ 电子分别定域于左右两氢核，至 $R = 10.0$ Bohr 精确收敛至双孤立氢原子极限 $2E_{\mathrm{STO-3G}}(\mathrm{H}) = -0.933164$ Hartree（误差 $< 10^{-6}$ Hartree），而 RHF 滞留于 $-0.595971$ Hartree，高估逾 $0.337$ Hartree；代价是 UHF 波函数退化为单重态与三重态等权混合，自旋污染 $\langle \hat{S}^2 \rangle \to 1$。
+**数值结论**：在平衡键长 $R = 1.4$ Bohr 处，RHF 与 UHF 严格重合（$E = -1.116714$ Hartree，$\langle \hat{S}^2 \rangle = 0$）；当键长越过 Coulson–Fischer 分岔点 $R_{\mathrm{CF}} \approx 2.1797$ Bohr 后，UHF 通过自旋对称性破缺将 $\alpha, \beta$ 电子分别定域于左右两氢核，至 $R = 10.0$ Bohr 精确收敛至双孤立氢原子极限 $2E_{\mathrm{STO-3G}}(\mathrm{H}) = -0.933164$ Hartree（误差 $< 10^{-6}$ Hartree），而 RHF 滞留于 $-0.595971$ Hartree，高估逾 $0.337$ Hartree；代价是 UHF 波函数趋于单重态与三重态的等权叠加，自旋污染 $\langle \hat{S}^2 \rangle \to 1$。
 
 ## 第 10 章\quad量子统计力学、$C^*$-代数表述与 KMS 平衡态
 
@@ -2518,7 +2554,7 @@ $$
 \omega_\beta(a_k^* a_k) = \frac{1}{e^{\beta(\varepsilon_k - \mu)} + 1}.
 $$
 
-当 $k\neq l$ 时（特别地 $\varepsilon_k\neq\varepsilon_l$），$\delta_{kl}=0$ 且 $1 + e^{-\beta(\varepsilon_k-\mu)} > 0$ 强制给出 $\omega_\beta(a_k^* a_l) = 0$（亦可直接由定态性 $e^{it(\varepsilon_k-\varepsilon_l)}\omega_\beta(a_k^* a_l)=\omega_\beta(a_k^* a_l)$ 导出）。
+当 $k\neq l$ 时（特别地 $\varepsilon_k\neq\varepsilon_l$），$\delta_{kl}=0$ 且 $1 + e^{-\beta(\varepsilon_k-\mu)} > 0$ 强制给出 $\omega_\beta(a_k^* a_l) = 0$（当 $\varepsilon_k\ne\varepsilon_l$ 时亦可直接由定态性 $e^{it(\varepsilon_k-\varepsilon_l)}\omega_\beta(a_k^* a_l)=\omega_\beta(a_k^* a_l)$ 导出）。
 
 若改用玻色正则对易关系 $b_l b_k^* = \delta_{kl} I + b_k^* b_l$，上述推导中的负号翻转为正号，得到
 
@@ -2590,7 +2626,7 @@ $$
 
 Kraus 算子为 $K_0(t) = \sqrt{\frac{1+e^{-\gamma_\phi t}}{2}}\,I$ 与 $K_1(t) = \sqrt{\frac{1-e^{-\gamma_\phi t}}{2}}\,\sigma_z$（满足 $K_0^*K_0 + K_1^*K_1 = I$）。在基 $\{\ket{00},\ket{01},\ket{10},\ket{11}\}$ 下，Choi 矩阵的非零元素位于角部 $2\times 2$ 子块 $\frac{1}{2}\begin{pmatrix} 1 & e^{-\gamma_\phi t} \\ e^{-\gamma_\phi t} & 1\end{pmatrix}$，非零特征值为 $\frac{1\pm e^{-\gamma_\phi t}}{2} \ge 0$（$t\ge 0$）且 $\operatorname{Tr}_1(C_{\mathcal{E}_t^\phi}) = \frac{1}{2}I_2$，严格 CPTP。
 
-(2) **广义振幅阻尼信道**：记 $\Gamma \coloneqq \gamma_\downarrow + \gamma_\uparrow > 0$，$p \coloneqq \gamma_\uparrow/\Gamma$，$q \coloneqq 1-p = \gamma_\downarrow/\Gamma$，$\eta \coloneqq 1 - e^{-\Gamma t} \in [0,1)$。利用 $\sigma_-\rho\sigma_+ = \rho_{00}\ket{1}\bra{1}$、$\sigma_+\rho\sigma_- = \rho_{11}\ket{0}\bra{0}$ 与 $\sigma_+\sigma_- = \ket{0}\bra{0}$、$\sigma_-\sigma_+ = \ket{1}\bra{1}$，将主方程 $\dot{\rho} = {\mathcal{L}}_{\mathrm{amp}}(\rho)$ 分量展开为
+(2) **广义振幅阻尼信道**：记 $\Gamma \coloneqq \gamma_\downarrow + \gamma_\uparrow$。若 $\Gamma=0$，信道为恒等映射，唯一需要的 Kraus 算子为 $I$，Choi 矩阵为 $\ket{\Omega_+}\bra{\Omega_+}$。此时任意态都不变，速率等式和细致平衡均成立。以下设 $\Gamma>0$，令 $p \coloneqq \gamma_\uparrow/\Gamma$，$q \coloneqq 1-p = \gamma_\downarrow/\Gamma$，$\eta \coloneqq 1 - e^{-\Gamma t} \in [0,1)$。利用 $\sigma_-\rho\sigma_+ = \rho_{00}\ket{1}\bra{1}$、$\sigma_+\rho\sigma_- = \rho_{11}\ket{0}\bra{0}$ 与 $\sigma_+\sigma_- = \ket{0}\bra{0}$、$\sigma_-\sigma_+ = \ket{1}\bra{1}$，将主方程 $\dot{\rho} = {\mathcal{L}}_{\mathrm{amp}}(\rho)$ 分量展开为
 
 $$
 \dot{\rho}_{00} = -\gamma_\downarrow\rho_{00} + \gamma_\uparrow\rho_{11},
@@ -2631,9 +2667,9 @@ C_{\mathcal{E}_t^{\mathrm{amp}}}
   \end{pmatrix},
 $$
 
-其中心对角元 $p\eta, q\eta \ge 0$，角部 $2\times 2$ 子块迹为 $2-\eta > 0$、行列式为 $(1-q\eta)(1-p\eta)-(1-\eta) = pq\eta^2 \ge 0$，故对一切 $t\ge 0$ 半正定且保迹（$\operatorname{Tr}_1(C_{\mathcal{E}_t^{\mathrm{amp}}}) = \frac{1}{2}I_2$）。
+暂略去公因子 $1/2$，其中心对角元 $p\eta, q\eta \ge 0$，角部 $2\times 2$ 子块迹为 $2-\eta > 0$、行列式为 $(1-q\eta)(1-p\eta)-(1-\eta) = pq\eta^2 \ge 0$，故对一切 $t\ge 0$ 半正定且保迹（$\operatorname{Tr}_1(C_{\mathcal{E}_t^{\mathrm{amp}}}) = \frac{1}{2}I_2$）。
 
-对 Gibbs 态 $\rho_\beta = \frac{1}{Z}\operatorname{diag}(e^{-\beta\omega_0/2}, e^{\beta\omega_0/2})$，稳态条件 ${\mathcal{L}}_{\mathrm{amp}}(\rho_\beta)=0$ 化为 $\gamma_\downarrow e^{-\beta\omega_0/2} = \gamma_\uparrow e^{\beta\omega_0/2}$，当且仅当 $\gamma_\uparrow/\gamma_\downarrow = e^{-\beta\omega_0}$。此时 $\rho_\beta = \operatorname{diag}(p, q)$ 满足 $p\gamma_\downarrow = q\gamma_\uparrow$，对任意 $A, B\in M_2({\mathbb{C}})$ 直接计算 GNS 内积：
+对 Gibbs 态 $\rho_\beta = \frac{1}{Z}\operatorname{diag}(e^{-\beta\omega_0/2}, e^{\beta\omega_0/2})$，稳态条件 ${\mathcal{L}}_{\mathrm{amp}}(\rho_\beta)=0$ 化为 $\gamma_\downarrow e^{-\beta\omega_0/2} = \gamma_\uparrow e^{\beta\omega_0/2}$，当且仅当 $\gamma_\uparrow = e^{-\beta\omega_0}\gamma_\downarrow$。此时 $\rho_\beta = \operatorname{diag}(p, q)$ 满足 $p\gamma_\downarrow = q\gamma_\uparrow$，对任意 $A, B\in M_2({\mathbb{C}})$ 直接计算 GNS 内积：
 
 $$
 \operatorname{Tr}\bigl(\rho_\beta A^*{\mathcal{L}}_{\mathrm{amp}}^*(B)\bigr)
@@ -2664,7 +2700,7 @@ $$
   \le 2\|A\|\,\|B\|\,\frac{(6JT)^r}{r!}\,e^{6JT},
 $$
 
-其中第二步用了初等 Taylor 余项界 $\sum_{n=r}^\infty \frac{x^n}{n!} = \frac{x^r}{r!}\sum_{m=0}^\infty \frac{r! x^m}{(r+m)!} \le \frac{x^r}{r!} e^x$（$x\ge 0$）。结合 Stirling 下界 $r! \ge (r/e)^r$，当 $r > 6eJ|t|$ 时上界为 $2\|A\|\|B\|\exp(-r\ln\frac{r}{6eJ|t|} + 6J|t|)$，呈现按 $r\ln r$ 加速的阶乘超指数衰减，严格强于普通指数衰减且与单点场强无关。
+其中第二步用了初等 Taylor 余项界 $\sum_{n=r}^\infty \frac{x^n}{n!} = \frac{x^r}{r!}\sum_{m=0}^\infty \frac{r! x^m}{(r+m)!} \le \frac{x^r}{r!} e^x$（$x\ge 0$）。结合 Stirling 下界 $r! \ge (r/e)^r$，固定 $t$ 时上界为 $2\|A\|\|B\|\exp(-r\ln\frac{r}{6eJ|t|} + 6J|t|)$，呈现按 $r\ln r$ 加速的阶乘超指数衰减，严格强于普通指数衰减且与单点场强无关。
 
 ### 10.6
 
@@ -2819,7 +2855,7 @@ $$
   = \frac{2(2q^2 - q^3)}{3(1-q)^2}.
 $$
 
-取闭式充分条件 $q\le\frac{1}{3}$，即 $\beta J \ge \frac{1}{4}\ln 27 = \frac{3}{4}\ln 3 \approx 0.82396$，右端不超过 $\frac{5}{18} < \frac{1}{2}$，立得 $\mu^+(\sigma_0) \ge \frac{4}{9} > 0$（精确求解右端 $<\frac{1}{2}$ 得 $q<0.40715$，即 $\beta J > 0.77408$）。
+取闭式充分条件 $q\le\frac{1}{3}$，即 $\beta J \ge \frac{1}{4}\ln 27 = \frac{3}{4}\ln 3 \approx 0.82396$，右端不超过 $\frac{5}{18} < \frac{1}{2}$，立得 $\mu^+(\sigma_0) \ge \frac{4}{9} > 0$（精确求解右端 $<\frac{1}{2}$ 得 $q<q_*$，其中 $q_*\approx0.406930$ 为相应等号在 $(0,1)$ 内的唯一根，即 $\beta J > \frac14\ln(9/q_*)$）。
 
 ### 11.4
 
@@ -2849,7 +2885,7 @@ $$
 
 ### 11.5
 
-不妨设 $r_0 \ge 2$ 且 $L \ge 2r_0$，记 $\Lambda_L \coloneqq \{x\in{\mathbb{Z}}^2:\|x\|_2\le L\}$。扭转变换 $(T_{\pm\varphi_L}\theta)_x = \theta_x\pm\varphi_L(x)\pmod{2\pi}$ 固定 $\Lambda_L^c$、在 $\Delta\subset B_{r_0}$ 上与 $\mathcal{R}_{\pm\alpha}$ 重合，且保持单格点归一化 Lebesgue 测度 $\lambda_0^{\otimes\Lambda_L}$ 不变。由 DLR 方程 $\mu=\mu\gamma_{\Lambda_L}$ 与相对熵联合凸性，将 $\pm\varphi_L$ 两式相加并利用 $H(\mu\mid\mu\circ T_{-\varphi_L}^{-1})\ge 0$ 得
+不妨设 $r_0 \ge 2$ 且 $L \ge 2r_0$，记 $\Lambda_L \coloneqq \{x\in{\mathbb{Z}}^2:\|x\|_2\le L\}$。扭转变换 $(T_{\pm\varphi_L}\theta)_x = \theta_x\pm\varphi_L(x)\pmod{2\pi}$ 固定 $\Lambda_L^c$、在 $\Delta\subset\{x:\|x\|_2\le r_0\}$ 上与 $\mathcal{R}_{\pm\alpha}$ 重合，且保持单格点归一化 Lebesgue 测度 $\lambda_0^{\otimes\Lambda_L}$ 不变。由 DLR 方程 $\mu=\mu\gamma_{\Lambda_L}$ 与相对熵联合凸性，将 $\pm\varphi_L$ 两式相加并利用 $H(\mu\mid\mu\circ T_{-\varphi_L}^{-1})\ge 0$ 得
 
 $$
 H\bigl(\mu \mid \mu\circ T_{\varphi_L}^{-1}\bigr)
@@ -2971,7 +3007,7 @@ W_3(v_H) &\coloneqq (1 + v_H)^3 + (q - 1) = v_H^3 + 3v_H^2 + 3v_H + q && (\sigma
 \end{aligned}
 $$
 
-另一方面，对三角格 $\mathbb{T}$ 上以 $\sigma_a, \sigma_b, \sigma_c$ 为顶点的三角形单元（三条边权均为 $v_T$），对应三种模式的边权乘积分别为 $(1 + v_T)^3$、$1 + v_T$ 与 $1$。星–三角精确等价要求存在常数 $R > 0$ 使 $W_3 = R(1 + v_T)^3$、$W_2 = R(1 + v_T)$ 与 $W_1 = R$ 同时成立。
+另一方面，对三角格 $\mathbb{T}$ 上以 $\sigma_a, \sigma_b, \sigma_c$ 为顶点的三角形单元（三条边权均为 $v_T$），对应三种模式的边权乘积分别为 $(1 + v_T)^3$、$1 + v_T$ 与 $1$。星–三角精确等价要求存在常数 $R > 0$ 使 $W_3 = R(1 + v_T)^3$、$W_2 = R(1 + v_T)$ 与 $W_1 = R$ 同时成立。为涵盖 $q<3$ 或非整数的情形，直接在随机簇展开中按三个端点的连通分划比较。星形的全分离、指定一对连通、全连通三类权重分别为 $q+3v_H,v_H^2,v_H^3$，其中孤立中心点贡献 $q$。三角形的对应权重为 $1,v_T,3v_T^2+v_T^3$。这三组权重按同一比例匹配，正好给出上述三个等式，且不再依赖颜色数必须为整数。
 
 由后两式之比立得 $1 + v_T = \frac{W_2}{W_1} = 1 + \frac{v_H^2}{3v_H + q}$，即
 
@@ -2997,7 +3033,7 @@ W_3 &= v_H^3 + 3v_H^2 + W_1
 \end{aligned}
 $$
 
-因此星–三角变换在 $(v_T, v_H)$ 处对一切 $q \ge 1$ 严格闭合，将蜂窝格 Potts 模型经星–三角变换映回三角格，再经平面图对偶映回自身，锁定其唯一自映射临界点。
+这说明两条三次方程的正根给出唯一的星–三角自对偶权重。要把它们识别为临界权重，还需用 Duminil-Copin、Li 与 Manolescu 关于等半径圆内接格的随机簇临界性定理。该定理的标准权重满足平面对偶与星–三角关系，在正三角格和蜂窝格上各为常数，故由正根唯一性恰为上述权重。
 
 **二、特例核验。**(1) $q = 1$（键渗流，$v = \frac{p}{1-p}$）：$v_T^3 + 3v_T^2 = 1$ 代入 $v_T = \frac{p}{1-p}$ 化为 $p^3 + 3p^2(1-p) = (1-p)^3$，即 $p^3 - 3p + 1 = 0$。令 $p = 2\sin\theta$，利用三倍角公式 $3\sin\theta - 4\sin^3\theta = \sin 3\theta$ 得 $\sin 3\theta = \frac{1}{2}$，取落在 $(0,1)$ 内的唯一根 $\theta = \frac{\pi}{18}$ 得 $p_c(\mathbb{T}) = 2\sin\frac{\pi}{18} \approx 0.347296$，而对偶蜂窝格 $p_c(\mathbb{H}) = 1 - p_c(\mathbb{T}) \approx 0.652704$。(2) $q = 2$（Ising 模型，$v = e^{2\beta_{\mathrm{Ising}}} - 1$）：$v_T^3 + 3v_T^2 - 2 = (v_T + 1)(v_T^2 + 2v_T - 2) = 0$，取正根 $v_T = \sqrt{3} - 1$，故 $e^{2\beta_c(\mathbb{T})} = \sqrt{3} \implies \beta_c(\mathbb{T}) = \frac{1}{4}\ln 3$；对偶参数 $v_H = \frac{2}{\sqrt{3}-1} = \sqrt{3} + 1$，故 $e^{2\beta_c(\mathbb{H})} = 2 + \sqrt{3}$，从而 $\sinh(2\beta_c(\mathbb{H})) = \frac{(2+\sqrt{3}) - (2-\sqrt{3})}{2} = \sqrt{3}$。
 
@@ -3010,7 +3046,7 @@ $$
   \ln\Bigl[1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)\Bigr]\,\frac{\mathrm{d} p_1\,\mathrm{d} p_2}{(2\pi)^2}.
 $$
 
-对 $\beta$ 求导得内能 $u(\beta) = -\psi'(\beta)$。利用 $\frac{\mathrm{d}}{\mathrm{d}\beta}\ln c = \frac{2s}{c}$、$\frac{\mathrm{d}\kappa}{\mathrm{d}\beta} = \frac{4c^3 - 8s^2 c}{c^4} = -\frac{4\kappa'}{c}$ 以及 $\frac{\mathrm{d}}{\mathrm{d}\beta}\bigl(\frac{1}{2}\ln[1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)]\bigr) = \frac{\kappa'}{c}\frac{\cos p_1 + \cos p_2}{1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)}$，有
+在 $\beta\ne\beta_c$ 时对 $\beta$ 求导得内能 $u(\beta) = -\psi'(\beta)$。利用 $\frac{\mathrm{d}}{\mathrm{d}\beta}\ln c = \frac{2s}{c}$、$\frac{\mathrm{d}\kappa}{\mathrm{d}\beta} = \frac{4c^3 - 8s^2 c}{c^4} = -\frac{4\kappa'}{c}$ 以及 $\frac{\mathrm{d}}{\mathrm{d}\beta}\bigl(\frac{1}{2}\ln[1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)]\bigr) = \frac{\kappa'}{c}\frac{\cos p_1 + \cos p_2}{1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)}$，有
 
 $$
 u(\beta) = -\frac{2s}{c} - \frac{\kappa'}{c}\int_{[-\pi,\pi]^2}
@@ -3036,7 +3072,7 @@ u(\beta)
 \end{aligned}
 $$
 
-**二、临界内能与比热对数发散系数。**当 $\beta \to \beta_c$（$s \to 1,\, c \to \sqrt{2}$）时，$\kappa' = \frac{s^2 - 1}{c^2} = 2\sqrt{2}(\beta - \beta_c) + O((\beta - \beta_c)^2)$，而 $K(\kappa) = \ln\frac{4}{|\kappa'|} + O((\kappa')^2\ln|\kappa'|)$。因 $\kappa'\ln|\kappa'| \to 0$，故 $u(\beta_c) = -\coth(2\beta_c) = -\sqrt{2}$。再对 $u(\beta)$ 求导计算 $c_v(\beta) = -\beta^2 u'(\beta)$：唯一发散项来自对 $\kappa' K(\kappa)$ 求导，
+**二、临界内能与比热对数发散系数。**当 $\beta \to \beta_c$（$s \to 1,\, c \to \sqrt{2}$）时，$\kappa' = \frac{s^2 - 1}{c^2} = 2\sqrt{2}(\beta - \beta_c) + O((\beta - \beta_c)^2)$，而 $K(\kappa) = \ln\frac{4}{|\kappa'|} + O((\kappa')^2\ln|\kappa'|)$。因 $\kappa'\ln|\kappa'| \to 0$，故 $u(\beta_c) = -\coth(2\beta_c) = -\sqrt{2}$。再对 $u(\beta)$ 求导计算 $c_v(\beta) = -\beta^2 u'(\beta)$：由 $\frac{\mathrm{d} K}{\mathrm{d}\kappa}=\frac{E(\kappa)}{\kappa(1-\kappa^2)}-\frac{K(\kappa)}{\kappa}$ 及 $E(\kappa)\to1$，唯一发散项来自对 $\kappa' K(\kappa)$ 求导，
 
 $$
 \frac{\mathrm{d}}{\mathrm{d}\beta}\bigl(\kappa' K(\kappa)\bigr)
@@ -3095,7 +3131,7 @@ $$
 
 ### 12.4
 
-**一、Simon–Lieb 不等式的随机电流推导。**在随机电流表示中，$\langle\sigma_x\sigma_y\rangle_G = Z_G(\{x,y\}) / Z_G(\emptyset)$。任取图 $G$ 上一条满足 $\partial\mathbf{n}_1 = \{x, y\}$ 的电流 $\mathbf{n}_1$，令 $C_B(\mathbf{n}_1) \subseteq B$ 为 $x$ 在限制子图电流 $\mathbf{n}_1|_{E(B)}$ 中的连通分支。因 $y \notin B$，顶点 $x$ 是 $\mathbf{n}_1$ 在 $C_B(\mathbf{n}_1)$ 内的唯一奇度源点，且没有 $\mathbf{n}_1|_{E(B)}$ 的开放边跨越 $C_B(\mathbf{n}_1)$ 与 $B \setminus C_B(\mathbf{n}_1)$；由握手引理，跨越边界 $\partial_e B$ 并连向 $C_B(\mathbf{n}_1)$ 的电流总和必为奇数，故至少存在一条边界边 $e = \{u, v\} \in \partial_e B$（$u \in B,\, v \notin B$）同时满足 $u \xleftrightarrow{\mathbf{n}_1|_{E(B)}} x$ 与 $n_{1,e} \ge 1$。对所有 $e \in \partial_e B$ 取并界，并两边乘以诱导子图 $G_B$ 上的无源配分函数 $Z_{G_B}(\emptyset) = \sum_{\partial\mathbf{n}_2 = \emptyset \text{ on } G_B} w(\mathbf{n}_2)$：
+**一、Simon–Lieb 不等式的随机电流推导。**以下源点对 $\{a,b\}$ 表示单点集的对称差 $\{a\}\triangle\{b\}$，当 $a=b$ 时为空集。在随机电流表示中，$\langle\sigma_x\sigma_y\rangle_G = Z_G(\{x,y\}) / Z_G(\emptyset)$。任取图 $G$ 上一条满足 $\partial\mathbf{n}_1 = \{x, y\}$ 的电流 $\mathbf{n}_1$，令 $C_B(\mathbf{n}_1) \subseteq B$ 为 $x$ 在限制子图电流 $\mathbf{n}_1|_{E(B)}$ 中的连通分支。因 $y \notin B$，顶点 $x$ 是 $\mathbf{n}_1$ 在 $C_B(\mathbf{n}_1)$ 内的唯一奇度源点，且没有 $\mathbf{n}_1|_{E(B)}$ 的开放边跨越 $C_B(\mathbf{n}_1)$ 与 $B \setminus C_B(\mathbf{n}_1)$；由握手引理，跨越边界 $\partial_e B$ 并连向 $C_B(\mathbf{n}_1)$ 的电流总和必为奇数，故至少存在一条边界边 $e = \{u, v\} \in \partial_e B$（$u \in B,\, v \notin B$）同时满足 $u \xleftrightarrow{\mathbf{n}_1|_{E(B)}} x$ 与 $n_{1,e} \ge 1$。对所有 $e \in \partial_e B$ 取并界，并两边乘以诱导子图 $G_B$ 上的无源配分函数 $Z_{G_B}(\emptyset) = \sum_{\partial\mathbf{n}_2 = \emptyset \text{ on } G_B} w(\mathbf{n}_2)$：
 
 $$
 Z_G(\{x,y\}) Z_{G_B}(\emptyset)
@@ -3118,7 +3154,7 @@ $$
 
 代入前式并两边除以 $Z_G(\emptyset) Z_{G_B}(\emptyset)$ 即得 Simon–Lieb 不等式。
 
-**二、指数衰减迭代。**设平移不变格点 ${\mathbb{Z}}^d$ 上存在半径 $R \ge 1$ 使得 $\theta \coloneqq \sum_{e=\{u,v\}\in\partial_e\Lambda_R} \tanh(\beta J_e)\langle\sigma_0\sigma_u\rangle_{\Lambda_R} < 1$。对任意 $\|y\|_\infty > R$，取 $B = \Lambda_R$ 应用 Simon–Lieb 不等式得 $\langle\sigma_0\sigma_y\rangle \le \theta \max_{v\in\partial_{\mathrm{ext}}\Lambda_R} \langle\sigma_v\sigma_y\rangle$；因每步使 $\|y - v\|_\infty$ 至多减少 $R + 1$，迭代 $k = \lfloor \|y\|_\infty / (R + 1) \rfloor$ 次即得 $\langle\sigma_0\sigma_y\rangle \le \theta^{\lfloor \|y\|_\infty / (R+1)\rfloor} \le \theta^{-1}\exp(-m\|y\|_\infty)$（$m \coloneqq \frac{-\ln\theta}{R+1} > 0$），严格确立高温指数衰减。
+**二、指数衰减迭代。**在 ${\mathbb{Z}}^d$ 的平移不变最近邻模型上，令 $\Lambda_R=\{x:\|x\|_\infty\le R\}$。设存在整数半径 $R \ge 1$ 使得 $\theta \coloneqq \sum_{e=\{u,v\}\in\partial_e\Lambda_R} \tanh(\beta J_e)\langle\sigma_0\sigma_u\rangle_{\Lambda_R} < 1$。若 $\theta=0$，盒外关联均为零。以下设 $\theta>0$。对任意 $\|y\|_\infty > R$，取 $B = \Lambda_R$ 应用 Simon–Lieb 不等式得 $\langle\sigma_0\sigma_y\rangle \le \theta \max_{v\in\partial_{\mathrm{ext}}\Lambda_R} \langle\sigma_v\sigma_y\rangle$；因每步使 $\|y - v\|_\infty$ 至多减少 $R + 1$，迭代 $k = \lfloor \|y\|_\infty / (R + 1) \rfloor$ 次即得 $\langle\sigma_0\sigma_y\rangle \le \theta^{\lfloor \|y\|_\infty / (R+1)\rfloor} \le \theta^{-1}\exp(-m\|y\|_\infty)$（$m \coloneqq \frac{-\ln\theta}{R+1} > 0$），严格确立高温指数衰减。
 
 ### 12.5
 
@@ -3128,7 +3164,7 @@ $$
 -H_m(\phi) = A_+(\phi_+) + (\Theta A_+)(\phi_-) + \sum_{\substack{\{x,\vartheta x\}\in\Pi \\ x\in{\mathbb{T}}_+}} \phi_x\,(\Theta\phi_x),
 $$
 
-其中 $A_+(\phi_+) \coloneqq -\frac{1}{2}\sum_{\{x,y\}\subset{\mathbb{T}}_+}(\phi_x - \phi_y)^2 - \frac{1}{2}\sum_{\{x,\vartheta x\}\in\Pi, x\in{\mathbb{T}}_+}\phi_x^2 - \frac{m^2}{2}\sum_{x\in{\mathbb{T}}_+}\phi_x^2 \in \mathcal{F}_+$。全部跨面交叉项形如 $+c_\alpha C_\alpha\Theta C_\alpha$（系数 $c_\alpha = 1 > 0$），且 Lebesgue 测度为反射不变乘积测度，故由定义 12.9 的充分判准知该高斯自由场关于所有切边反射面均满足反射正性。
+其中 $A_+(\phi_+) \coloneqq -\frac{1}{2}\sum_{\{x,y\}\subset{\mathbb{T}}_+}(\phi_x - \phi_y)^2 - \frac{1}{2}\sum_{\{x,\vartheta x\}\in\Pi, x\in{\mathbb{T}}_+}\phi_x^2 - \frac{m^2}{2}\sum_{x\in{\mathbb{T}}_+}\phi_x^2 $。全部跨面交叉项形如 $+c_\alpha C_\alpha\Theta C_\alpha$（系数 $c_\alpha = 1 > 0$）。先把各格点的积分限制在 $[-R,R]$，由定义 12.9 的充分判准知截断测度反射正。再由高斯权可积和检验函数有界，令 $R\to\infty$，反射正性由控制收敛传至原测度。
 
 **(2) 平移配分函数精确闭式与高斯支配。**记 $B \coloneqq -\Delta$ 与 $A \coloneqq B + m^2 I$。平移配分函数的指数项为 $-\frac{\beta}{2}\langle\phi - h, B(\phi - h)\rangle - \frac{\beta m^2}{2}\langle\phi, \phi\rangle$。对 $\phi$ 配方（利用 $A$ 与 $B$ 可交换）：
 
@@ -3147,7 +3183,7 @@ $$
 
 因为 $\varepsilon(k) \ge 0$ 且 $m > 0$，立即验证高斯支配不等式 $Z_m(\mathbf{h}) \le Z_m(\mathbf{0})$（等号当且仅当 $h$ 为常函数时成立）。
 
-**(3) 无质量极限红外界饱和与三维有限方差。**高斯测度 $\exp(-\frac{\beta}{2}\langle\phi, A\phi\rangle)$ 的协方差矩阵为 $(\beta A)^{-1}$，故对每个动量 $k \in {\mathbb{T}}_L^*$ 有精确 Fourier 两点函数 $\widehat{G}_{\beta, m, L}(k) = \frac{1}{\beta(\varepsilon(k) + m^2)}$（亦可通过对上述精确比值 $\ln Z_m(\varepsilon h)$ 在 $\varepsilon = 0$ 求二阶导直接读出）。令 $m \to 0^+$，对一切非零动量 $k \in {\mathbb{T}}_L^* \setminus \{0\}$ 立得
+**(3) 无质量极限红外界饱和与三维有限方差。**高斯测度 $\exp(-\frac{\beta}{2}\langle\phi, A\phi\rangle)$ 的协方差矩阵为 $(\beta A)^{-1}$，故对每个动量 $k \in {\mathbb{T}}_L^*$ 有精确 Fourier 两点函数 $\widehat{G}_{\beta, m, L}(k) = \frac{1}{\beta(\varepsilon(k) + m^2)}$（非零模也可通过对 $\ln Z_m(\varepsilon h)$ 求二阶导读出）。令 $m \to 0^+$，对一切非零动量 $k \in {\mathbb{T}}_L^* \setminus \{0\}$ 立得
 
 $$
 \lim_{m \to 0^+} \widehat{G}_{\beta, m, L}(k) = \frac{1}{\beta\,\varepsilon(k)},
@@ -3266,7 +3302,7 @@ for beta in (0.20, bc, 0.70):
 
 由定义，$W_2(z) = \int_{{\mathbb{R}}^3}\frac{\mathrm{d}^3\mathbf{p}}{(2\pi)^3 2\omega_{\mathbf{p}}} e^{-i\omega_{\mathbf{p}} z^0 + i\mathbf{p}\cdot\mathbf{z}}$，其中测度 $\mathrm{d}\mu_m(p) = \frac{\mathrm{d}^3\mathbf{p}}{(2\pi)^3 2\omega_{\mathbf{p}}}$ 在正时固有 Lorentz 群 $L_+^\uparrow$ 下不变。设 $z = x - y$ 类空，记 $r \coloneqq \sqrt{-z^2} > 0$。因 $L_+^\uparrow$ 在类空双曲面 $\{z^2 = -r^2\}$ 上传递，存在 $\Lambda\in L_+^\uparrow$ 使 $\Lambda z = (0, 0, 0, r)$，故 $W_2(z) = W_2(\Lambda z) = \int_{{\mathbb{R}}^3}\frac{\mathrm{d}^3\mathbf{p}}{(2\pi)^3 2\omega_{\mathbf{p}}} e^{i p_3 r}$。作替换 $\mathbf{p}\mapsto -\mathbf{p}$ 得 $W_2(z) = \overline{W_2(z)} = W_2(-z)$，即在一切类空分离下 $W_2(z)$ 取实值且偶对称。于是自由实标量场满足类空微因果性 $[\phi(x), \phi(y)] = (W_2(x-y) - W_2(y-x)) I = 0$（$(x-y)^2 < 0$）。
 
-在球坐标 $(p,\theta,\varphi)$ 中对极角积分（$p = |\mathbf{p}|$）：
+以下振荡积分与微分按分布理解（亦可先插入 $e^{-\varepsilon\omega_{\mathbf p}}$ 再取 $\varepsilon\downarrow0$）。在球坐标 $(p,\theta,\varphi)$ 中对极角积分（$p = |\mathbf{p}|$）：
 
 $$
 \begin{aligned}
@@ -3276,7 +3312,7 @@ W_2(z)
 \end{aligned}
 $$
 
-作双曲换元 $p = m\sinh u$（$\mathrm{d} p/\sqrt{p^2+m^2} = \mathrm{d} u$），在复 $u$-平面将积分路径沿虚轴上移 $+i\pi/2$ 化为实衰减积分，得修正 Bessel 函数积分表示：
+作双曲换元 $p = m\sinh u$（$\mathrm{d} p/\sqrt{p^2+m^2} = \mathrm{d} u$），在复 $u$-平面将对应指数函数的全实轴积分路径沿虚轴上移 $+i\pi/2$ 化为实衰减积分，得修正 Bessel 函数积分表示：
 
 $$
 \int_0^\infty \frac{\cos(p r)}{\sqrt{p^2+m^2}}\,\mathrm{d} p
@@ -3295,7 +3331,7 @@ $$
 
 ### 13.2
 
-利用 Schwinger 参数 $\frac{1}{|p|^2 + m^2} = \int_0^\infty e^{-t(|p|^2+m^2)}\,\mathrm{d} t$，对 $x\neq 0$ 交换积分顺序并完成二维高斯积分：
+利用 Schwinger 参数 $\frac{1}{|p|^2 + m^2} = \int_0^\infty e^{-t(|p|^2+m^2)}\,\mathrm{d} t$，先取 $t\ge\varepsilon>0$ 交换积分顺序，再在分布意义下令 $\varepsilon\downarrow0$，对 $x\neq0$ 可在完成高斯积分后逐点取极限。于是：
 
 $$
 G_E(x) = \int_0^\infty e^{-m^2 t}\!\left(\int_{{\mathbb{R}}^2}\frac{\mathrm{d}^2 p}{(2\pi)^2} e^{-t|p|^2 + ip\cdot x}\right)\mathrm{d} t
@@ -3502,7 +3538,7 @@ assert rel_spec < 3e-3
 assert rel_X < 3e-3 and rel_P < 3e-3
 ```
 
-在 $L=60,\,m=0.15$ 处，精确半链单粒子纠缠谱为 $\epsilon_{1..5} \approx (2.4811,\, 7.4432,\, 12.4053,\, 17.3675,\, 22.3296)$，与奇数倍线性律 $(2n-1)\varepsilon_0$（$\varepsilon_0 \approx 2.4811$）的相对偏差低至 $1.6\times 10^{-6}$；线性斜坡格点模哈密顿量 $\mathcal{K}_{\mathrm{BW}}$ 给出的前五阶模能级与精确谱相对误差仅为 $0.14\%$（源于 $O(m^2)$ 格点色散修正），且其 $\beta=1$ 热协方差 $(X_{\mathrm{BW}}, P_{\mathrm{BW}})$ 与精确半链约化态 $(X_A, P_A)$ 的全矩阵最大元素相对偏差分别低于 $0.20\%$ 与 $0.09\%$，直接印证了 Bisognano–Wichmann 定理预言的线性斜坡律。
+在 $L=60,\,m=0.15$ 处，精确半链单粒子纠缠谱为 $\epsilon_{1..5} \approx (2.4811,\, 7.4432,\, 12.4053,\, 17.3675,\, 22.3297)$，与奇数倍线性律 $(2n-1)\varepsilon_0$（$\varepsilon_0 \approx 2.4811$）的相对偏差低至 $1.6\times 10^{-6}$；线性斜坡格点模哈密顿量 $\mathcal{K}_{\mathrm{BW}}$ 给出的前五阶模能级与精确谱相对误差仅为 $0.14\%$（源于 $O(m^2)$ 格点色散修正），且其 $\beta=1$ 热协方差 $(X_{\mathrm{BW}}, P_{\mathrm{BW}})$ 与精确半链约化态 $(X_A, P_A)$ 的全矩阵最大元素相对偏差分别低于 $0.20\%$ 与 $0.09\%$，直接印证了 Bisognano–Wichmann 定理预言的线性斜坡律。
 
 ## 第 14 章\quad微扰量子场论、重正化与构造场论（$\phi^4_2 / \phi^4_3$）导引
 
@@ -3572,12 +3608,12 @@ $$
     - \int_0^1 \ln\frac{m^2 + x(1-x)p^2}{\mu^2}\,\mathrm{d} x\right) + O(\varepsilon).
 $$
 
-在高能极限 $p^2 \gg m^2$ 下，直接计算积分 $\int_0^1 \ln\bigl(x(1-x)\bigr)\,\mathrm{d} x = 2\int_0^1 \ln x\,\mathrm{d} x = -2$，故有限对数项化为 $-\ln\frac{p^2}{\mu^2} + 2 + O(m^2/p^2)$，由此得高能渐近：
+在高能极限 $p^2 \gg m^2$ 下，直接计算积分 $\int_0^1 \ln\bigl(x(1-x)\bigr)\,\mathrm{d} x = 2\int_0^1 \ln x\,\mathrm{d} x = -2$，令 $r=m^2/p^2$，因 $\int_0^1 (r+x(1-x))^{-1}\,\mathrm{d} x=O(\ln(1/r))$（在两端分别与 $(r+x/2)^{-1}$ 及其反射比较），从 $0$ 积分到 $r$ 可知端点修正为 $O(r\ln(1/r))$。先作 Laurent 展开，再取高能极限，得到
 
 $$
 \mu^\varepsilon B(p)
   = \frac{1}{(4\pi)^2}\!\left(\frac{2}{\varepsilon} - \gamma_E + \ln(4\pi) + 2
-    - \ln\frac{p^2}{\mu^2}\right) + O\!\left(\frac{m^2}{p^2},\,\varepsilon\right).
+    - \ln\frac{p^2}{\mu^2}\right) + O\!\left(\frac{m^2}{p^2}\ln\frac{p^2}{m^2}\right)+O_p(\varepsilon).
 $$
 
 ### 14.3
@@ -3651,7 +3687,7 @@ V_{\Lambda,\kappa}(\phi)
 $$
 
   在二维中 $c_\kappa = \frac{1}{2\pi}\ln\kappa + O(1)$，故存在常数 $B > 0$ 与 $\kappa_0 \ge 2$，使一切 $\kappa \ge \kappa_0$ 均满足 $V_{\Lambda,\kappa}(\phi) \ge -B(\ln\kappa)^2$。
-2. 因 $V_\Lambda - V_{\Lambda,\kappa} \in \mathcal{P}_{\le 4}$（次数不超过 $M = 4$ 的 Wiener 混沌），对任意偶数阶矩 $q = 2k \ge 2$，由引理 14.15 的式 (14.24) 立即给出
+2. 因 $V_\Lambda - V_{\Lambda,\kappa} \in \mathcal{P}_{\le 4}$（次数不超过 $M = 4$ 的 Wiener 混沌），对任意偶数阶矩 $q = 2k \ge 2$，由引理 14.15 的式 (14.24) 及定理 14.16 第二步的 $L^2$ 估计（可取 $\alpha=1/2$）给出
 
 $$
 \|V_\Lambda - V_{\Lambda,\kappa}\|_{L^{2k}(\mu_C)}
@@ -3705,7 +3741,7 @@ $$
                {\sqrt{2\pi n}\,(n/e)^n \cdot \sqrt{4\pi n}\,(2n/e)^{2n} \cdot 96^n} \\
     &= \frac{1}{\sqrt{\pi n}}
        \left(\frac{4^4}{2^2 \cdot 96}\right)^n \left(\frac{n}{e}\right)^n
-     = \frac{1}{\pi\sqrt{2}\,n}\left(\frac{2}{3}\right)^n n!.
+     \sim \frac{1}{\pi\sqrt{2}\,n}\left(\frac{2}{3}\right)^n n!.
 \end{aligned}
 $$
 
@@ -3747,7 +3783,7 @@ $$
     \le |c_N|\,|\lambda|^N.
 $$
 
-  同样地，在 $Z(\lambda)$ 中对 $e^{-w}$（$w = \frac{\lambda x^4}{24},\,\operatorname{Re} w \ge 0$）用余项界 $|e^{-w} - \sum_{n=0}^{N-1}\frac{(-w)^n}{n!}| \le \frac{|w|^N}{N!}$ 积分得完全相同的一致余项界 $|Z(\lambda) - \sum_{n=0}^{N-1} c_n\lambda^n| \le |c_N|\,|\lambda|^N$。从而差函数 $h(\lambda) \coloneqq Z(\lambda) - F(\lambda)$ 在 $\operatorname{Re}\lambda > 0$ 全纯有界且满足 $|h(\lambda)| \le 2|c_N||\lambda|^N \le C(\frac{2}{3}|\lambda|)^N N!$。作变量代换 $\zeta \coloneqq \lambda^{-1}$（$\operatorname{Re}\zeta > 0$）并记 $g(\zeta) \coloneqq h(\zeta^{-1})$，取最优阶 $N = \lfloor \frac{3}{2}|\zeta|\rfloor$ 由 Stirling 估计得 $|g(\zeta)| \le C' e^{-\frac{3}{2}|\zeta|}$。任取 $A > 0$，选 $\eta \in (0, \pi/2)$ 使 $A\sin\eta < \frac{3}{2}$。在角域 $\Sigma_\eta \coloneqq \{\zeta : |\arg(\zeta - 1)| \le \frac{\pi}{2} - \eta\}$ 的两条边界射线上，$|e^{A(\zeta - 1)} g(\zeta)| \le C' e^{A\sin\eta} e^{(A\sin\eta - 3/2)|\zeta|} \le C' e^{3/2}$ 一致有界，且域内增长阶不超过 $1 < \frac{\pi}{\pi - 2\eta}$。由 Phragmén–Lindelöf 原理得 $|e^{A(\zeta - 1)} g(\zeta)| \le C' e^{3/2}$ 在 $\Sigma_\eta$ 内恒成立；特别对任意实数 $x > 1$ 有 $|g(x)| \le C' e^{3/2 - A(x - 1)}$。令 $A \to +\infty$ 得 $g(x) = 0$（$\forall x > 1$），由解析延拓唯一性即证 $Z(\lambda) = \int_0^\infty e^{-t}\mathcal{B}(\lambda t)\,\mathrm{d} t$ 对一切 $\operatorname{Re}\lambda > 0$ 成立。
+  同样地，在 $Z(\lambda)$ 中对 $e^{-w}$（$w = \frac{\lambda x^4}{24},\,\operatorname{Re} w \ge 0$）用余项界 $|e^{-w} - \sum_{n=0}^{N-1}\frac{(-w)^n}{n!}| \le \frac{|w|^N}{N!}$ 积分得完全相同的一致余项界 $|Z(\lambda) - \sum_{n=0}^{N-1} c_n\lambda^n| \le |c_N|\,|\lambda|^N$。从而差函数 $h(\lambda) \coloneqq Z(\lambda) - F(\lambda)$ 在 $\operatorname{Re}\lambda > 0$ 全纯有界且满足 $|h(\lambda)| \le 2|c_N||\lambda|^N \le C(\frac{2}{3}|\lambda|)^N N!/N$。作变量代换 $\zeta \coloneqq \lambda^{-1}$（$\operatorname{Re}\zeta > 0$）并记 $g(\zeta) \coloneqq h(\zeta^{-1})$，取最优阶 $N = \lfloor \frac{3}{2}|\zeta|\rfloor$ 由 Stirling 估计得 $|g(\zeta)| \le C' e^{-\frac{3}{2}|\zeta|}$。任取 $A > 0$，选 $\eta \in (0, \pi/2)$ 使 $A\sin\eta < \frac{3}{2}$。在角域 $\Sigma_\eta \coloneqq \{\zeta : |\arg(\zeta - 1)| \le \frac{\pi}{2} - \eta\}$ 的两条边界射线上，$|e^{A(\zeta - 1)} g(\zeta)| \le C' e^{A\sin\eta} e^{(A\sin\eta - 3/2)|\zeta|} \le C' e^{3/2}$ 一致有界，且域内增长阶不超过 $1 < \frac{\pi}{\pi - 2\eta}$。由 Phragmén–Lindelöf 原理得 $|e^{A(\zeta - 1)} g(\zeta)| \le C' e^{3/2}$ 在 $\Sigma_\eta$ 内恒成立；特别对任意实数 $x > 1$ 有 $|g(x)| \le C' e^{3/2 - A(x - 1)}$。令 $A \to +\infty$ 得 $g(x) = 0$（$\forall x > 1$），由解析延拓唯一性即证 $Z(\lambda) = \int_0^\infty e^{-t}\mathcal{B}(\lambda t)\,\mathrm{d} t$ 对一切 $\operatorname{Re}\lambda > 0$ 成立。
 
 ### 14.6
 
@@ -3833,7 +3869,7 @@ assert (m2_bare - m2_wick) > 0.12
 
 ### 15.1
 
-对全纯准主场 $\phi_i(z_i)$（权 $h_i$），全局 Möbius 生成元 $L_{-1}, L_0, L_1$ 对应的无穷小变换为 $\varepsilon(z) = 1, z, z^2$，由式 (15.7)（要求 $T(z) = O(z^{-4})$ 在 $z \to \infty$ 处正则，故无围道边界项）给出三条线性偏微分方程：
+对全纯准主场 $\phi_i(z_i)$（权 $h_i$），全局 Möbius 生成元 $L_{-1}, L_0, L_1$ 对应的无穷小变换为 $\varepsilon(z) = 1, z, z^2$，由准主场的全局变换律 (15.4) 线性化给出三条线性偏微分方程：
 
 $$
 \begin{aligned}
@@ -3860,7 +3896,7 @@ $$
 
 由于 $z_1, z_2, z_3$ 独立，三个系数全为零，唯一解出 $\alpha = h_1 + h_2 - h_3$、$\beta = h_2 + h_3 - h_1$、$\gamma = h_1 + h_3 - h_2$。又因 Möbius 群 $\mathrm{PSL}_2({\mathbb{C}})$ 在 $\widehat{{\mathbb{C}}}$ 的有序三元组上严可迁，任意解与该幂次因子的比值必为常数 $C_{123}$。
 
-**三、四点函数（$n = 4$）。**由于 $\dim_{\mathbb{C}} \mathrm{PSL}_2({\mathbb{C}}) = 3$，任意四个互异点总能由唯一 Möbius 变换映至 $(\eta, 0, \infty, 1)$，其中交比 $\eta \coloneqq \frac{z_{12}z_{34}}{z_{13}z_{24}}$ 是唯一的独立 Möbius 不变量。选取任意满足 $\sum_{j \neq i} \mu_{ij} = 2h_i$（$\mu_{ij} = \mu_{ji}$）的幂次组合（例如 $\mu_{ij} = \frac{1}{3}\sum_k h_k - h_i - h_j$ 的负值，或全同权时的 $(z_{13}z_{24})^{-2h}$），其与任意仅依赖 $\eta$ 的函数 $g(\eta)$ 的乘积皆满足全部三条全局 Ward 方程，故全球共形对称性仅能把四点函数锁定至待定单变量函数 $g(\eta)$。
+**三、四点函数（$n = 4$）。**由于 $\dim_{\mathbb{C}} \mathrm{PSL}_2({\mathbb{C}}) = 3$，任意四个互异点总能由唯一 Möbius 变换映至 $(\eta, 0, \infty, 1)$，其中交比 $\eta \coloneqq \frac{z_{12}z_{34}}{z_{13}z_{24}}$ 是唯一的独立 Möbius 不变量。选取任意满足 $\sum_{j \neq i} \mu_{ij} = 2h_i$（$\mu_{ij} = \mu_{ji}$）的幂次组合 $\prod_{i<j}z_{ij}^{-\mu_{ij}}$（例如 $\mu_{ij}=h_i+h_j-\frac13\sum_k h_k$，或全同权时的 $(z_{13}z_{24})^{-2h}$），其与任意仅依赖 $\eta$ 的函数 $g(\eta)$ 的乘积皆满足全部三条全局 Ward 方程，故全球共形对称性仅能把四点函数锁定至待定单变量函数 $g(\eta)$。
 
 ### 15.2
 
@@ -3925,7 +3961,7 @@ $$
   = 32h\Bigl(h - \frac{1}{2}\Bigr)\Bigl(h - \frac{1}{16}\Bigr) = 0,
 $$
 
-解得 $h \in \{0, \frac{1}{2}, \frac{1}{16}\}$。对非零根，求解 $G^{(2)}\binom{1}{\alpha} = 0$ 得 $\alpha = -\frac{3}{2(2h+1)}$：
+解得 $h \in \{0, \frac{1}{2}, \frac{1}{16}\}$。其中 $h=0$ 的二级零向量 $L_{-1}^2\ket{0}$ 是一级奇异向量的后代，本身未被 $L_1$ 湮灭。对非零根，求解 $G^{(2)}\binom{1}{\alpha} = 0$ 得 $\alpha = -\frac{3}{2(2h+1)}$：
 
 - $h = \frac{1}{2}$：$\alpha = -\frac{3}{4}$，奇异向量 $\ket{\chi_2^{(\varepsilon)}} = \bigl(L_{-2} - \frac{3}{4}L_{-1}^2\bigr)\ket{\frac{1}{2}}$。验算：
   $L_1\ket{\chi_2^{(\varepsilon)}} = \bigl(3 - \frac{3}{4}\cdot 4\bigr)L_{-1}\ket{\frac{1}{2}} = 0$，
@@ -3971,17 +4007,13 @@ $$
 :a(z_2)b(z_2): = \frac{1}{N!}\,\partial_{z_1}^N\bigl((z_1 - z_2)^N a(z_1)b(z_2)\bigr)\big|_{z_1 = z_2}.
 $$
 
-对 $(z_2 - z_3)^{3N} :a(z_2)b(z_2): c(z_3)$ 应用 Leibniz 展开并将 $(z_2 - z_3)^{3N}$ 拆为 $(z_2 - z_3)^N (z_1 - z_3)^{2N}\big|_{z_1 = z_2}$：
+由 $c$ 与 $a,b$ 的局域性有 $(z_1-z_3)^N(z_2-z_3)^N[F,c(z_3)]=0$。逐次对 $z_1$ 求导，每次再乘以 $(z_1-z_3)$ 消去低阶导数项。如此 $N$ 次后得
 
 $$
-\begin{aligned}
-&(z_2 - z_3)^{3N} :a(z_2)b(z_2): c(z_3) \\
-  &\quad= \sum_{i=0}^N \binom{N}{i} \left.(z_2 - z_3)^N (z_1 - z_3)^{2N} (z_1 - z_2)^{N-i}
-    \frac{\partial_{z_1}^{N-i} a(z_1)}{(N-i)!}\,b(z_2)c(z_3)\right|_{z_1 = z_2}.
-\end{aligned}
+(z_1-z_3)^{2N}(z_2-z_3)^N[\partial_{z_1}^N F,c(z_3)]=0.
 $$
 
-首先利用 $(z_2 - z_3)^N b(z_2)c(z_3) = (z_2 - z_3)^N c(z_3)b(z_2)$ 将 $c(z_3)$ 越过 $b(z_2)$；其次对 $(z_1 - z_3)^N[a(z_1), c(z_3)] = 0$ 关于 $z_1$ 连续求导 $r \coloneqq N - i \le N$ 次并乘以 $(z_1 - z_3)^r$，经归纳立知 $(z_1 - z_3)^{N+r}[\partial_{z_1}^r a(z_1), c(z_3)] = 0$。由于 $N + r \le 2N$，因子 $(z_1 - z_3)^{2N}$ 保证可将 $c(z_3)$ 继续越过 $\partial_{z_1}^{N-i}a(z_1)$ 移至最左端。最后令 $z_1 = z_2$ 合并，即得
+对整体导数令 $z_1=z_2$ 并除以 $N!$，即得
 
 $$
 (z_2 - z_3)^{3N}\bigl[:a(z_2)b(z_2):,\, c(z_3)\bigr] = 0.
@@ -4246,7 +4278,7 @@ $$
   = \left(+\frac{1}{6},\ -\frac{2}{3},\ +\frac{1}{3},\ -\frac{1}{2},\ +1\right).
 $$
 
-（若 $Y_Q = 0$，则由 (0.4)–(0.5) 仅得轻子全中性、夸克纯矢量耦合的退化解 $Y_L = Y_{e^c} = 0$、$Y_{u^c} = -Y_{d^c}$。）
+（若 $Y_Q = 0$，则由 (0.4)–(0.5) 仅得轻子全中性、两个右手共轭夸克超荷相反的退化解 $Y_L = Y_{e^c} = 0$、$Y_{u^c} = -Y_{d^c}$。）
 
 ### 16.2
 
@@ -4366,7 +4398,7 @@ s^2\psi &= i(s c^a) T^a\psi - i c^a T^a(i c^b T^b\psi) \\
 \end{aligned}
 $$
 
-(5) **有效作用量不变性与 $Q_B^2 = 0$**：在 $(A_\mu,\psi)$ 上 $s$ 等价于以奇场 $c$ 为参数的无穷小规范变换，故经典规范不变部分满足 $s(S_{\mathrm{YM}} + S_{\mathrm{matter}}) = 0$；结合 $s^2 = 0$ 得 $s S_{\mathrm{eff}} = 0 + s^2\Psi = 0$。由 Noether 定理得守恒费米荷 $Q_B$ 满足 $[Q_B, \Phi]_\mp = -i s\Phi$。应用分次 Jacobi 恒等式对任意局域场算符 $\Phi$：
+(5) **有效作用量不变性与 $Q_B^2 = 0$**：在 $(A_\mu,\psi)$ 上 $s$ 等价于以奇场 $c$ 为参数的无穷小规范变换，故经典规范不变部分满足 $s(S_{\mathrm{YM}} + S_{\mathrm{matter}}) = 0$；结合 $s^2 = 0$ 得 $s S_{\mathrm{eff}} = 0 + s^2\Psi = 0$。在 BRST 对称性无量子反常且由守恒荷实现的假定下，费米荷 $Q_B$ 满足 $[Q_B, \Phi]_\mp = -i s\Phi$。应用分次 Jacobi 恒等式对任意局域场算符 $\Phi$：
 
 $$
 \bigl[Q_B^2, \Phi\bigr] = \bigl[\tfrac{1}{2}\{Q_B, Q_B\}, \Phi\bigr]
@@ -4435,7 +4467,7 @@ $$
 
 ### 16.5
 
-固定单格点 $x_0\in\Lambda$，记以 $x_0$ 为端点的 $2d$ 条连线集为 $E(x_0)$。对任意 $g\in G$，构造仅支于单格点 $x_0$ 的局域规范变换 $\tau_g$：
+固定单格点 $x_0\in\Lambda$。对任意 $g\in G$，构造仅支于单格点 $x_0$ 的局域规范变换 $\tau_g$：
 
 $$
 \phi_{x_0}\mapsto g\phi_{x_0},\qquad
@@ -4443,41 +4475,22 @@ $$
   U_\mu(x_0 - a\hat\mu)\mapsto U_\mu(x_0 - a\hat\mu) g^{-1},
 $$
 
-其余所有格点变量 $\phi_x$（$x\neq x_0$）与连线变量 $U_\ell$（$\ell\notin E(x_0)$）保持不变。在此变换下，规范不变作用量 $S_0[U,\phi]$ 与乘积 Haar–球面测度 $\mathcal{D}U\,\mathcal{D}\phi$ 均严格不变；而外场项 $S_h = -h\sum_{x\in\Lambda}\operatorname{Re}(\mathbf{v}^\dagger\phi_x)$ 仅在 $x = x_0$ 处改变，记其改变量为 $\Delta_g \coloneqq h\operatorname{Re}\bigl(\mathbf{v}^\dagger(g\phi_{x_0} - \phi_{x_0})\bigr)$。因 $|\phi_{x_0}| = 1$ 且 $g$ 酉，成立与格点总体积 $|\Lambda|$ 无关的一致界：
+其余格点和连线变量保持不变。由规范不变性，$\tau_g$ 保持 $S_0$ 和乘积 Haar–球面测度，外场中也只有 $x_0$ 处的一项会改变。
+
+固定其余格点的外场为 $h$，单独让 $x_0$ 处的场强从 $0$ 变到 $h$。记 $X=\operatorname{Re}(\mathbf v^\dagger\phi_{x_0})$，以 $\langle\cdot\rangle_t$ 表示作用量 $S_0+S_h+(h-t)X$ 下的期望，令 $m(t)=\langle\phi_{x_0}\rangle_t$。当 $t=0$ 时，换元 $\tau_g$ 得 $m(0)=g\,m(0)$ 对所有 $g\in G$ 成立。表示没有非零不变向量，故 $m(0)=0$。
+
+对归一化期望求导，由 Cauchy–Schwarz 不等式及 $|\phi_{x_0}|=1$ 得
 
 $$
-|\Delta_g| \le \varepsilon \coloneqq 2|\mathbf{v}|\,|h|
-  \qquad (\forall g\in G,\ \forall\Lambda).
+|m'(t)|
+  =\bigl|\langle\phi_{x_0}(X-\langle X\rangle_t)\rangle_t\bigr|
+  \le \bigl(\langle X^2\rangle_t-\langle X\rangle_t^2\bigr)^{1/2}
+  \le |\mathbf v|.
 $$
 
-（注意 $2d$ 条邻接连线的变化已被 $S_0$ 的规范不变性完全吸收；若外场同时作用在连线变量上，如 $h\sum_\ell\operatorname{Re}\operatorname{tr} U_\ell$，则 $\varepsilon$ 相应增加 $4d N|h|$ 项，仍完全独立于 $|\Lambda|$。）
+从 $0$ 到 $h$ 积分即得 $|\langle\phi_{x_0}\rangle_{\Lambda,h}|=|m(h)|\le|\mathbf v|\,|h|$。于是 $\lim_{h\to0}\sup_\Lambda|\langle\phi_{x_0}\rangle_{\Lambda,h}|=0$，特别地，在热力学极限存在时 $\lim_{h\to 0}\lim_{|\Lambda|\to\infty}\langle\phi_{x_0}\rangle_{\Lambda,h}=0$。
 
-记归一概率测度 $\mathrm{d}\nu \coloneqq Z_{\Lambda,h}^{-1}\mathcal{D}U\,\mathcal{D}\phi\, e^{-S_0 - S_h}$。在期望值定义中作换元 $(U,\phi)\mapsto\tau_g(U,\phi)$，得
-
-$$
-\langle\phi_{x_0}\rangle_{\Lambda,h}
-  = \frac{\int (g\phi_{x_0})\, e^{\Delta_g}\,\mathrm{d}\nu}{\int e^{\Delta_g}\,\mathrm{d}\nu}.
-$$
-
-由 $e^{-\varepsilon} \le e^{\Delta_g} \le e^\varepsilon$ 与 $|e^{\Delta_g}-1| \le e^\varepsilon - 1$，结合 $|\phi_{x_0}| = 1$ 及 $|\langle\phi_{x_0}\rangle_{\Lambda,h}| \le 1$ 估计：
-
-$$
-\begin{aligned}
-\bigl|\langle\phi_{x_0}\rangle_{\Lambda,h} - g\langle\phi_{x_0}\rangle_{\Lambda,h}\bigr|
-  &= \frac{\bigl|\int g\bigl(\phi_{x_0} - \langle\phi_{x_0}\rangle_{\Lambda,h}\bigr)(e^{\Delta_g} - 1)\,\mathrm{d}\nu\bigr|}{\int e^{\Delta_g}\,\mathrm{d}\nu} \\
-  &\le \frac{2(e^\varepsilon - 1)}{e^{-\varepsilon}} = 2 e^\varepsilon(e^\varepsilon - 1).
-\end{aligned}
-$$
-
-在小外场邻域 $|h| \le (2|\mathbf{v}|)^{-1}$（即 $\varepsilon \le 1$）内，由凸性 $e^\varepsilon - 1 \le e\varepsilon$ 得 $2 e^\varepsilon(e^\varepsilon - 1) \le 2 e^2\varepsilon = 4 e^2|\mathbf{v}|\,|h|$。对两端关于 $g\in G$ 施以归一 Haar 积分：因 $\phi_{x_0}$ 处于非平凡基本表示，由正交性 $\int_G g\,\mathrm{d}\mu_H(g) = 0$，立得对一切有限体积 $\Lambda$ 一致成立的上界（取 $C = 4 e^2 |\mathbf{v}|$）：
-
-$$
-\bigl|\langle\phi_{x_0}\rangle_{\Lambda,h}\bigr| \le 4 e^2 |\mathbf{v}|\,|h|.
-$$
-
-先令 $|\Lambda|\to\infty$，该上界不随体积增长；再令 $h\to 0$，严格证得 $\lim_{h\to 0}\lim_{|\Lambda|\to\infty}\langle\phi_{x_0}\rangle_{\Lambda,h} = 0$。
-
-该论证对全局 ${\mathbb{Z}}_2$ 对称的自旋 Ising 模型失效：若仅翻转单格点自旋 $\sigma_{x_0}\mapsto -\sigma_{x_0}$，最近邻铁磁作用量 $-J\sum_{\langle x,y\rangle}\sigma_x\sigma_y$ 并不保持不变，产生 $O(J d)$ 的有限能障而不随 $h\to 0$ 消失；反之，若为保持 $S_0$ 不变而全局翻转全体自旋，则外场改变量 $\Delta S_h = O(h|\Lambda|)$ 正比于系统体积 $|\Lambda|$，先取热力学极限 $|\Lambda|\to\infty$ 时上界发散，因而全局对称性在低温下可自发破缺。
+该论证对全局 ${\mathbb{Z}}_2$ 对称的自旋 Ising 模型失效：若仅翻转单格点自旋 $\sigma_{x_0}\mapsto -\sigma_{x_0}$，最近邻铁磁作用量 $-J\sum_{\langle x,y\rangle}\sigma_x\sigma_y$ 并不保持不变，产生 $O(J d)$ 的有限能障而不随 $h\to 0$ 消失；反之，若为保持 $S_0$ 不变而全局翻转全体自旋，则外场改变量 $\Delta S_h = O(h|\Lambda|)$ 正比于系统体积 $|\Lambda|$，先取热力学极限 $|\Lambda|\to\infty$ 时上界发散，故该证明不能排除整体对称性破缺（例如 $d\ge2$ 时的低温铁磁相）。
 
 ### 16.6
 
@@ -4487,7 +4500,7 @@ $$
 Q \coloneqq \frac{1}{2\pi}\sum_P \bar\theta_P = -\sum_P n_P \in {\mathbb{Z}}
 $$
 
-对任意格点构型均严格取整数。由 Poisson 求和公式，在 $V\to\infty$ 极限下带 $\theta$-角的自由能密度为 $f(\theta_{\mathrm{top}}) = -\ln\int_{-\pi}^\pi\frac{\mathrm{d}\varphi}{2\pi} e^{\beta\cos\varphi + i\frac{\theta_{\mathrm{top}}}{2\pi}\varphi}$，二次求导给出精确拓扑磁化率 $\chi_t^{\mathrm{ex}}(\beta) = \frac{1}{4\pi^2 I_0(\beta)}\int_{-\pi}^\pi\frac{\mathrm{d}\varphi}{2\pi}\varphi^2 e^{\beta\cos\varphi}$；当 $\beta\gg 1$ 时 $e^{\beta\cos\varphi}\approx e^\beta e^{-\beta\varphi^2/2}$，给出高斯渐近值 $\frac{1}{4\pi^2\beta}$。完整验证程序如下：
+对任意格点构型均严格取整数。由 Poisson 求和公式，在 $V\to\infty$ 极限下，$\theta_{\mathrm{top}}=0$ 附近的主导 Fourier 模为零模，故带 $\theta$-角的自由能密度略去与角度无关的常数后为 $f(\theta_{\mathrm{top}}) = -\ln\int_{-\pi}^\pi\frac{\mathrm{d}\varphi}{2\pi} e^{\beta\cos\varphi + i\frac{\theta_{\mathrm{top}}}{2\pi}\varphi}$，二次求导给出精确拓扑磁化率 $\chi_t^{\mathrm{ex}}(\beta) = \frac{1}{4\pi^2 I_0(\beta)}\int_{-\pi}^\pi\frac{\mathrm{d}\varphi}{2\pi}\varphi^2 e^{\beta\cos\varphi}$；当 $\beta\gg 1$ 时 $e^{\beta\cos\varphi}\approx e^\beta e^{-\beta\varphi^2/2}$，给出高斯渐近值 $\frac{1}{4\pi^2\beta}$。完整验证程序如下：
 
 ```python
 import numpy as np
@@ -4527,7 +4540,7 @@ for beta in (1.0, 2.0, 3.0):
     Qs = sample_bl_charge(L, beta, 300, 1000, 3)
     # 1. 核验全部构型拓扑荷严格取整数
     assert float(np.max(np.abs(Qs - np.round(Qs)))) < 1e-11
-    # 2. 核验拓扑荷分布关于零对称
+    # 2. 核验拓扑荷样本均值接近零
     assert abs(float(np.mean(Qs))) < 0.25
     # 3. 核验拓扑磁化率与解析公式及高斯渐近吻合度
     chi_num = float(np.mean(Qs ** 2) / (L * L))
@@ -4537,12 +4550,14 @@ for beta in (1.0, 2.0, 3.0):
     chi_g = 1.0 / (4.0 * np.pi ** 2 * beta)
     assert abs(chi_num - chi_ex) / chi_ex < 0.12
     ratios.append(chi_ex / chi_g)
+    print(f"beta={beta}, chi={chi_num:.6f}, exact={chi_ex:.6f}, "
+          f"integer error={np.max(np.abs(Qs-np.round(Qs))):.2e}")
 
 # 验证随耦合 beta 增大, 精确值与高斯渐近比值单调趋近 1
 assert ratios[0] > ratios[1] > ratios[2] > 1.0
 ```
 
-采样结果显示全部构型的拓扑荷与整数偏差均小于 $3\times 10^{-14}$；在 $\beta = 1.0, 2.0, 3.0$ 下，数值拓扑磁化率依次为 $\chi_t \approx 0.0416, 0.0208, 0.0117$，与精确解析值 $0.0406, 0.0194, 0.0111$ 均在统计涨落范围内一致，且比值 $\chi_t^{\mathrm{ex}}(\beta)/(4\pi^2\beta)^{-1}$ 由 $1.60$ 单调降至 $1.53$ 与 $1.31$，稳步逼近弱耦合高斯极限 $1$。
+采样结果显示全部构型的拓扑荷与整数偏差均小于 $3\times 10^{-14}$；在 $\beta = 1.0, 2.0, 3.0$ 下，数值拓扑磁化率依次为 $\chi_t \approx 0.0413, 0.0194, 0.0108$，与精确解析值 $0.0406, 0.0194, 0.0111$ 的相对偏差均小于 $3\%$，且比值 $\chi_t^{\mathrm{ex}}(\beta)/(4\pi^2\beta)^{-1}$ 由 $1.60$ 单调降至 $1.53$ 与 $1.31$，稳步逼近弱耦合高斯极限 $1$。
 
 ## 第 17 章\quad超对称量子力学与 Witten–Morse 理论
 
@@ -4632,7 +4647,7 @@ Z_0(t) = e^{2t}\int_{-\infty}^{+\infty} e^{-t u^2}\,\mathrm{d} u\cdot\bigl(1 + O
          = \sqrt{\frac{\pi}{t}}\,e^{2t}\bigl(1 + O(t^{-1})\bigr),
 $$
 
-同理 $Z_1(t) = \sqrt{\frac{\pi}{t}}\,e^{2t}(1 + O(t^{-1}))$（极大值在 $\theta = 0$，且 $2\cos\theta = 2 - \theta^2 + O(\theta^4)$）。代回归一化基底，在临界点附近呈现精确的高斯局域化主项：
+同理 $Z_1(t) = \sqrt{\frac{\pi}{t}}\,e^{2t}(1 + O(t^{-1}))$（极大值在 $\theta = 0$，且 $2\cos\theta = 2 - \theta^2 + O(\theta^4)$）。代回归一化基底，在距临界点 $O(t^{-1/2})$ 范围内呈现精确的高斯局域化主项：
 
 $$
 \begin{aligned}
@@ -4653,7 +4668,7 @@ $$
 
 即 $T_t \circ \mathrm{d} = \mathrm{d}_t \circ T_t$。由于 $f \in C^\infty(M, {\mathbb{R}})$，$T_{-t}(\eta) = e^{tf}\eta$ 是 $T_t$ 的双边逆映射且同样光滑，故 $T_t$ 是上链复形同构 $(\Omega^\bullet(M), \mathrm{d}) \xrightarrow{\sim} (\Omega^\bullet(M), \mathrm{d}_t)$。它在每阶诱导线性同构 $H_{\mathrm{dR}}^k(M; {\mathbb{R}}) \xrightarrow{\sim} H^k(\Omega^\bullet(M), \mathrm{d}_t)$。
 
-**(2) Witten–Hodge 分解与 $\dim\ker\Delta_t^{(k)}$ 的 $t$-无关性。**由命题 17.6(2)，$\Delta_t^{(k)} = \Delta^{(k)} + t^2\abs{\mathrm{d} f}_g^2 + t L_f$ 与 Hodge 拉普拉斯算子 $\Delta^{(k)}$ 仅相差零阶光滑对称丛自同态，因而具有相同的二阶主象征 $\sigma_2(\Delta_t^{(k)})(x, \xi) = \abs{\xi}_g^2\,\mathrm{id}$。作为闭黎曼流形上的对称二阶椭圆微分算子，$\Delta_t^{(k)}$ 在 $L^2\Omega^k(M)$ 上本质自伴，具有紧预解式、有限维光滑核 $\ker\Delta_t^{(k)} \subset \Omega^k(M)$，且谱为离散无界正序列 $0 \le \lambda_0 \le \lambda_1 \le \cdots \to +\infty$（椭圆正则性与 Fredholm 择一性见卷五第 19 章）。特别地，$0$ 为 $\operatorname{Spec}(\Delta_t^{(k)})$ 中的孤立点，存在有界 Green 算子 $G_t^{(k)} : (\ker\Delta_t^{(k)})^\perp \to (\ker\Delta_t^{(k)})^\perp$（并将光滑形式映为光滑形式）满足 $\Delta_t^{(k)} G_t^{(k)} = \mathrm{id} - \Pi_0$。对任意 $\omega \in \Omega^k(M)$，记 $\omega_0 \coloneqq \Pi_0\omega \in \ker\Delta_t^{(k)}$，则
+**(2) Witten–Hodge 分解与 $\dim\ker\Delta_t^{(k)}$ 的 $t$-无关性。**由命题 17.6(2)，$\Delta_t^{(k)} = \Delta^{(k)} + t^2\abs{\mathrm{d} f}_g^2 + t L_f$ 与 Hodge 拉普拉斯算子 $\Delta^{(k)}$ 仅相差零阶光滑对称丛自同态，因而具有相同的二阶主象征 $\sigma_2(\Delta_t^{(k)})(x, \xi) = \abs{\xi}_g^2\,\mathrm{id}$。作为闭黎曼流形上的对称二阶椭圆微分算子，$\Delta_t^{(k)}$ 在 $L^2\Omega^k(M)$ 上本质自伴，具有紧预解式、有限维光滑核 $\ker\Delta_t^{(k)} \subset \Omega^k(M)$，且谱为离散无界正序列 $0 \le \lambda_0 \le \lambda_1 \le \cdots \to +\infty$（椭圆正则性与 Fredholm 择一性见卷五第 19 章）。特别地，正谱与 $0$ 有正距离，存在有界 Green 算子 $G_t^{(k)} : (\ker\Delta_t^{(k)})^\perp \to (\ker\Delta_t^{(k)})^\perp$（并将光滑形式映为光滑形式）满足 $\Delta_t^{(k)} G_t^{(k)} = \mathrm{id} - \Pi_0$。对任意 $\omega \in \Omega^k(M)$，记 $\omega_0 \coloneqq \Pi_0\omega \in \ker\Delta_t^{(k)}$，则
 
 $$
 \omega = \omega_0 + \mathrm{d}_t\bigl(\mathrm{d}_t^* G_t^{(k)}(\omega - \omega_0)\bigr)
@@ -4701,7 +4716,7 @@ $$
 **(2) 南北极正定向旋转权。**球面 $S^2$ 的标准定向由面积形式 $\omega = \sin\theta\,\mathrm{d}\theta\wedge\mathrm{d}\varphi$ 确定。
 
 - 在北极 $N$（$\theta = 0$）附近取测地法坐标 $x = \theta\cos\varphi, y = \theta\sin\varphi$，算得 $\mathrm{d} x\wedge\mathrm{d} y = \theta\,\mathrm{d}\theta\wedge\mathrm{d}\varphi$，与 $\omega$ 同定向；此时 $X = \partial_\varphi = -y\partial_x + x\partial_y$，故 $L_N(\partial_x) = [X, \partial_x]|_N = -\partial_y$、$L_N(\partial_y) = +\partial_x$，在正定向基 $(\partial_x, \partial_y)$ 下矩阵为 $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$，旋转权 $w(N) = +1$。
-- 在南极 $S$（$\theta = \pi$）附近置 $\rho \coloneqq \pi - \theta > 0$，为保持与 $\sin\theta\,\mathrm{d}\theta\wedge\mathrm{d}\varphi = -\rho\,\mathrm{d}\rho\wedge\mathrm{d}\varphi$ 同定向，取正定向坐标 $\tilde{x} = \rho\cos\varphi, \tilde{y} = -\rho\sin\varphi$（核验 $\mathrm{d}\tilde{x}\wedge\mathrm{d}\tilde{y} = -\rho\,\mathrm{d}\rho\wedge\mathrm{d}\varphi = +\rho\,\mathrm{d}\theta\wedge\mathrm{d}\varphi$）。在此坐标中 $X = \partial_\varphi = -\rho\sin\varphi\,\partial_{\tilde{x}} - \rho\cos\varphi\,\partial_{\tilde{y}} = \tilde{y}\partial_{\tilde{x}} - \tilde{x}\partial_{\tilde{y}} = -(-\tilde{y}\partial_{\tilde{x}} + \tilde{x}\partial_{\tilde{y}})$，矩阵为 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$，旋转权 $w(S) = -1$。
+- 在南极 $S$（$\theta = \pi$）附近置 $\rho \coloneqq \pi - \theta > 0$，为保持与 $\sin\theta\,\mathrm{d}\theta\wedge\mathrm{d}\varphi = -\sin\rho\,\mathrm{d}\rho\wedge\mathrm{d}\varphi$ 同定向，取正定向坐标 $\tilde{x} = \rho\cos\varphi, \tilde{y} = -\rho\sin\varphi$（核验 $\mathrm{d}\tilde{x}\wedge\mathrm{d}\tilde{y} = -\rho\,\mathrm{d}\rho\wedge\mathrm{d}\varphi = +\rho\,\mathrm{d}\theta\wedge\mathrm{d}\varphi$）。在此坐标中 $X = \partial_\varphi = -\rho\sin\varphi\,\partial_{\tilde{x}} - \rho\cos\varphi\,\partial_{\tilde{y}} = \tilde{y}\partial_{\tilde{x}} - \tilde{x}\partial_{\tilde{y}} = -(-\tilde{y}\partial_{\tilde{x}} + \tilde{x}\partial_{\tilde{y}})$，矩阵为 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$，旋转权 $w(S) = -1$。
 
 **(3) ABBV 面积计算与 Duistermaat–Heckman 验证。**对 $\alpha = \omega + H$（最高次分量为 $\omega$，$0$-形式分量为 $H$，$m = 1$）应用定理 17.16：
 
@@ -4752,7 +4767,7 @@ $$
 S_E[\gamma_\pm] = t\bigl(f(q) - f(p_\pm)\bigr) = \frac{t}{4}.
 $$
 
-记 $f_1(x) \coloneqq \frac{1}{4}(x^2 - 1)^2$，因 $f(x, y) = f_1(x) + \frac{1}{2}y^2$ 分离变量，$y$ 方向在唯一归一化零模 $\psi_{0,y}(y) = (t/\pi)^{1/4} e^{-ty^2/2}$ 上解耦。在 $x$ 方向，由 $f_1''(\pm 1) = 2$、$f_1''(0) = -1$ 及引理 17.7，在临界点附近的归一化 WKB 试探态为
+记 $f_1(x) \coloneqq \frac{1}{4}(x^2 - 1)^2$，因 $f(x, y) = f_1(x) + \frac{1}{2}y^2$ 分离变量，$y$ 方向在唯一归一化零模 $\psi_{0,y}(y) = (t/\pi)^{1/4} e^{-ty^2/2}$ 上解耦。在 $x$ 方向，由 $f_1''(\pm 1) = 2$、$f_1''(0) = -1$ 及引理 17.7，在临界点附近的已按主项归一化的 WKB 试探态为
 
 $$
 \phi_{t,p_\pm}(x, y) = \chi_\pm(x)\left(\frac{2t}{\pi}\right)^{1/4} e^{-t f_1(x)}\psi_{0,y}(y),
@@ -4760,7 +4775,7 @@ $$
   \phi_{t,q}(x, y) = \chi_q(x)\left(\frac{t}{\pi}\right)^{1/4} e^{t(f_1(x) - 1/4)}\psi_{0,y}(y)\,\mathrm{d} x,
 $$
 
-其中光滑截断 $\chi_+(x)$ 在 $x > \delta$ 恒为 $1$、在 $x < -\delta$ 恒为 $0$，$\chi_-(x) \coloneqq 1 - \chi_+(x)$，而 $\chi_q$ 支于 $(-1, 1)$ 且在 $[-\delta, \delta]$ 上恒为 $1$（$0 < \delta < 1$）。利用 $\mathrm{d}_t(e^{-tf_1}\psi_{0,y}) = 0$，得 $\mathrm{d}_t\phi_{t,p_\pm} = \chi_\pm'(x)(2t/\pi)^{1/4}e^{-tf_1}\psi_{0,y}\,\mathrm{d} x$。与 $\phi_{t,q}$ 作内积（$y$ 积分归一化为 $1$，且 $\int_{-\delta}^\delta \chi_\pm'(x)\,\mathrm{d} x = \pm 1$），得到 WKB 隧穿矩阵元：
+其中光滑截断 $\chi_+(x)$ 在 $x > \delta$ 恒为 $1$、在 $x < -\delta$ 恒为 $0$，$\chi_-(x) \coloneqq 1 - \chi_+(x)$，而 $\chi_q$ 支于 $(-1, 1)$ 且在 $[-b,b]$ 上恒为 $1$（$0<\delta<b<1$），取 $\chi_+(-x)=\chi_-(x)$。利用 $\mathrm{d}_t(e^{-tf_1}\psi_{0,y}) = 0$，得 $\mathrm{d}_t\phi_{t,p_\pm} = \chi_\pm'(x)(2t/\pi)^{1/4}e^{-tf_1}\psi_{0,y}\,\mathrm{d} x$。与 $\phi_{t,q}$ 作内积（$y$ 积分归一化为 $1$，且 $\int_{-\delta}^\delta \chi_\pm'(x)\,\mathrm{d} x = \pm 1$），得到 WKB 隧穿矩阵元：
 
 $$
 \langle \mathrm{d}_t\phi_{t,p_\pm}, \phi_{t,q}\rangle
@@ -4768,7 +4783,9 @@ $$
   = \pm \frac{2^{1/4}\sqrt{t}}{\sqrt{\pi}}\,e^{-t/4}\bigl(1 + O(t^{-1})\bigr).
 $$
 
-转到对称与反对称正交基 $\phi_{\mathrm{sym}} \coloneqq \frac{1}{\sqrt{2}}(\phi_{t,p_+} + \phi_{t,p_-})$、$\phi_{\mathrm{anti}} \coloneqq \frac{1}{\sqrt{2}}(\phi_{t,p_+} - \phi_{t,p_-})$：前者对应精确零模 $e^{-tf}$（矩阵元严格抵消为零），后者满足 $\langle \mathrm{d}_t\phi_{\mathrm{anti}}, \phi_{t,q}\rangle = \frac{2^{3/4}\sqrt{t}}{\sqrt{\pi}}e^{-t/4}(1 + O(t^{-1}))$。取模平方即得 $\Delta_t^{(0)}$ 第一正特征值（亦为 $\Delta_t^{(1)}$ 最低特征值）的精确渐近劈裂阶：
+两井试探态由反射对称性有相同范数 $1+O(t^{-1})$，内积指数小。其和正比于精确零模 $e^{-tf}$，而归一化的差与鞍点试探态的微分矩阵元为 $\frac{2^{3/4}\sqrt{t}}{\sqrt{\pi}}e^{-t/4}(1 + O(t^{-1}))$。
+
+  为将矩阵元用于真实特征值，须投影到低能空间。分离变量后只需考虑 $x$ 方向。由 IMS 局域化和谐振子比较，低能 $0$-形式、$1$-形式空间分别为二维、一维，其余谱至少为 $ct$（在半径 $t^{-2/5}$ 的临界点邻域内，势能 Taylor 误差及截断误差均为 $o(t)$，外部势能至少为常数乘 $t^{6/5}$）。由截断导数的支集，$\|\mathrm{d}_t\phi_{t,p_\pm}\|$ 和 $\|\mathrm{d}_t^*\phi_{t,q}\|$ 分别至多为 $e^{-tf_1(\delta)}$ 和 $e^{-t(1/4-f_1(b))}$ 乘以 $t$ 的多项式。谱投影与微分交换，故矩阵元舍去的高能部分至多为这两个界之积除以 $\sqrt{ct}$。因 $f_1(\delta)>f_1(b)$，该误差相对主项指数小。投影归一化后取非零奇异值的平方，得到 $\Delta_t^{(0)}$ 第一正特征值（亦为 $\Delta_t^{(1)}$ 最低特征值）的渐近式：
 
 $$
 \lambda_1(t) = \frac{2\sqrt{2}\,t}{\pi}\,e^{-t/2}\bigl(1 + O(t^{-1})\bigr) \qquad (t \to +\infty).
@@ -4801,8 +4818,12 @@ def verify_circle(name, fp, fpp):
         H1 = -D2 + np.diag((t * fp) ** 2 + t * fpp)
         e0_b, e1_b = eigvalsh(H0), eigvalsh(H1)
         assert abs(e0_b[0]) < 1e-10 and abs(e1_b[0]) < 1e-10
-        max_pair = max(max_pair, float(np.max(np.abs(e0_b[:20] - e1_b[:20]))))
-        lam1_hist.append(float(e0_b[1]))
+        for a, b in ((e0_b, e1_b), (e0_f, e1_f)):
+            max_pair = max(max_pair, float(np.max(np.abs(a[:20] - b[:20]))))
+        # Resolve a tiny gap before squaring the singular values.
+        sv = np.linalg.svd(Dt, compute_uv=False)
+        assert np.count_nonzero(sv < 1e-10) == 1
+        lam1_hist.append(float(sv[-2] ** 2))
         for beta in (0.05, 0.2, 1.0, 5.0):
             wi_f = abs(float(np.sum(np.exp(-beta * e0_f) - np.exp(-beta * e1_f))))
             wi_b = abs(float(np.sum(np.exp(-beta * e0_b) - np.exp(-beta * e1_b))))
@@ -4820,9 +4841,11 @@ h2 = verify_circle(
 )
 # Perfect Morse function gap grows linearly; double-well lam1 decays exponentially
 assert h1[-1] > 19.0 and h2[2] < 1e-3 and h2[3] < 1e-7
+assert 1e-14 < h2[-1] < 1e-12
+print("double-well gaps:", [f"{v:.4e}" for v in h2])
 ```
 
-**数值结论**：在全部 $(t, \beta)$ 组合与两种离散化下，圆周 $S^1$ 的 Witten 指标最大绝对偏差均不超过 $2\times 10^{-11}$，且直接 Bochner 离散化前 $20$ 个特征值的玻色–费米配对误差低于 $2\times 10^{-12}$，精确印证 $\operatorname{Ind}_W(\Delta_t) = \chi(S^1) = 0$。对完备函数 $f_1(\theta) = \cos\theta$，第一激发能级从 $1.00$ 单调增长至 $t = 10$ 处的 $19.48$；对非对称双井函数 $f_2(\theta) = \cos(2\theta) + 0.4\sin\theta$，次低能级在 $t = 3, 6$ 分别指数衰减至 $10^{-4}$ 与 $10^{-8}$ 以下，但在玻色与费米扇区严格等值并相互抵消，不改变零指标。
+**数值结论**：在全部 $(t, \beta)$ 组合与两种离散化下，圆周 $S^1$ 的 Witten 指标最大绝对偏差均不超过 $10^{-10}$，且两种离散化前 $20$ 个特征值的玻色–费米配对误差低于 $10^{-10}$，精确印证 $\operatorname{Ind}_W(\Delta_t) = \chi(S^1) = 0$。对完备函数 $f_1(\theta) = \cos\theta$，第一激发能级从 $1.00$ 单调增长至 $t = 10$ 处的 $19.48$；对非对称双井函数 $f_2(\theta) = \cos(2\theta) + 0.4\sin\theta$，次低能级在 $t = 3, 6$ 分别指数衰减至 约 $4.15\times10^{-4}$ 与 $5.08\times10^{-8}$。当 $t=10$ 时，次低能级约为 $2.01\times10^{-13}$，直接用 $10^{-10}$ 作特征值阈值会把它误判为零模。对 $D_t$ 先求奇异值，两个最小奇异值中只有一个低于 $10^{-10}$。
 
 ## 第 18 章\quadChern–Simons 理论、拓扑量子场论（TQFT）与配边假说
 
@@ -4913,7 +4936,7 @@ $$
 \int_{S^3} \operatorname{Tr}\!\left((g_0^{-1}\mathrm{d} g_0)^3\right) = 12 \cdot 2\pi^2 = 24\pi^2.
 $$
 
-  对一般闭定向 $3$-流形 $M$ 与光滑映射 $g : M \to \mathrm{SU}(N)$，Stokes 定理消去边界全微分项，且 $\deg(g) = \frac{1}{24\pi^2}\int_M \operatorname{Tr}((g^{-1}\mathrm{d} g)^3) \in {\mathbb{Z}}$（通过 $\pi_3(\mathrm{SU}(2)) \xrightarrow{\sim} \pi_3(\mathrm{SU}(N)) \cong {\mathbb{Z}}$ 取遍一切整数），故
+  对一般闭定向 $3$-流形 $M$ 与光滑映射 $g : M \to \mathrm{SU}(N)$，Stokes 定理消去边界全微分项，且 $\deg(g) = \frac{1}{24\pi^2}\int_M \operatorname{Tr}((g^{-1}\mathrm{d} g)^3) \in {\mathbb{Z}}$。事实上，标准嵌入 $\mathrm{SU}(2)\hookrightarrow\mathrm{SU}(N)$ 在 $\pi_3$ 上诱导同构，两群又均为 $2$-连通，故由 Hurewicz 定理，上述归一化闭形式在 $H_3(\mathrm{SU}(N);{\mathbb{Z}})$ 的生成元上积分为 $1$。将 $M$ 中一个闭球的边界及其外部压成一点，再复合 $S^3$ 上任意度的自映射和标准嵌入并作光滑逼近，即可取遍一切整数，故
 
 $$
 S_{\mathrm{CS}}(A^g) - S_{\mathrm{CS}}(A)
@@ -5024,29 +5047,29 @@ $$
 
 ### 18.5
 
-**(1) 一维配边假说的严格证明**：在 $\mathbf{Bord}_1^{\mathrm{or}}$ 中，对象是带符号有限点集（由正点 $\mathrm{pt}_+$ 与负点 $\mathrm{pt}_-$ 经 $\sqcup$ 生成），态射是紧致定向带边 $1$-流形（定向区间与定向圆周的不相交并）的边界相对微分同胚类。所有连通 $1$-配边仅由恒等区间 $\mathrm{id}_{\mathrm{pt}_\pm}$、对称辫、弯曲区间 $\operatorname{coev} : \varnothing \to \mathrm{pt}_+ \sqcup \mathrm{pt}_-$ 与 $\operatorname{ev} : \mathrm{pt}_- \sqcup \mathrm{pt}_+ \to \varnothing$ 及闭圆周 $S^1 = \operatorname{ev} \circ \beta \circ \operatorname{coev}$ 生成，完备关系仅为两条蛇形三角恒等式。
+**(1) 一维配边假说的严格证明**：在 $\mathbf{Bord}_1^{\mathrm{or}}$ 中，对象是带符号有限点集（由正点 $\mathrm{pt}_+$ 与负点 $\mathrm{pt}_-$ 经 $\sqcup$ 生成），态射是紧致定向带边 $1$-流形（定向区间与定向圆周的不相交并）的边界相对微分同胚类。所有连通 $1$-配边仅由恒等区间 $\mathrm{id}_{\mathrm{pt}_\pm}$、对称辫、弯曲区间 $\operatorname{coev} : \varnothing \to \mathrm{pt}_+ \sqcup \mathrm{pt}_-$ 与 $\operatorname{ev} : \mathrm{pt}_- \sqcup \mathrm{pt}_+ \to \varnothing$ 及闭圆周 $S^1 = \operatorname{ev} \circ \beta \circ \operatorname{coev}$ 生成，除对称幺半公理外只需两条蛇形三角恒等式。事实上，每个复合图均由若干路径和闭圈组成。沿每条路径用蛇形恒等式消去相邻的弯折，沿每个闭圈消至只剩一对弯折，再用对称性整理各分支次序。所得图仅由带号端点的配对和闭圈数决定，这正是定向一维配边的分类数据。
 
   设 $Z : \mathbf{Bord}_1^{\mathrm{or}} \to {\mathbf{Vect}}_k$ 为 1D TQFT，则由命题 18.2(1) 与 (4)，$U \coloneqq Z(\mathrm{pt}_+)$ 为有限维向量空间，$Z(\mathrm{pt}_-) \cong U^*$，且任意对称幺半自然变换 $\Phi : Z \Rightarrow Z'$ 的分量 $\Phi_{\mathrm{pt}_+} : Z(\mathrm{pt}_+) \to Z'(\mathrm{pt}_+)$ 是线性同构，由此定义求值函子 $\mathrm{Ev}_+ : \operatorname{Fun}^{\otimes,\mathrm{sym}}(\mathbf{Bord}_1^{\mathrm{or}}, {\mathbf{Vect}}_k) \to ({\mathbf{FdVect}}_k)^\sim$。
 
 - **本质满性**：任取有限维 $k$-向量空间 $U \in {\mathbf{FdVect}}_k$，规定 $Z_U(\mathrm{pt}_+) \coloneqq U$、$Z_U(\mathrm{pt}_-) \coloneqq U^*$，置 $Z_U(\operatorname{ev})(f \otimes u) \coloneqq f(u)$ 与 $Z_U(\operatorname{coev})(1) \coloneqq \sum_{i=1}^d e_i \otimes e^i$（$\{e_i\}, \{e^i\}$ 为互对偶基，与基选择无关）。直接核验两条蛇形恒等式皆成立，从而由 $\mathbf{Bord}_1^{\mathrm{or}}$ 的生成元与关系泛性质唯一延拓为对称幺半函子 $Z_U$，满足 $\mathrm{Ev}_+(Z_U) = U$。
-- **全忠实性**：设 $\Phi, \Psi : Z \Rightarrow Z'$ 为对称幺半自然变换。因自然性要求 $\Phi_{\mathrm{pt}_-}$ 为对偶逆映射 $(\Phi_{\mathrm{pt}_+}^{-1})^*$（利用 $\Phi$ 保 $\operatorname{ev}$ 与 $\operatorname{coev}$），且幺半性决定 $\Phi$ 在一切对象 $\mathrm{pt}_+^{\sqcup p} \sqcup \mathrm{pt}_-^{\sqcup q}$ 上的值，故 $\Phi$ 由 $\Phi_{\mathrm{pt}_+}$ 唯一确定（忠实性）。反之，对任意线性同构 $\alpha : Z(\mathrm{pt}_+) \xrightarrow{\sim} Z'(\mathrm{pt}_+)$，置 $\Phi_{\mathrm{pt}_+} \coloneqq \alpha$、$\Phi_{\mathrm{pt}_-} \coloneqq (\alpha^{-1})^*$（在典范同构 $Z(\mathrm{pt}_-) \cong Z(\mathrm{pt}_+)^*$ 下）并按张量积延拓；因 $(\alpha^{-1})^* \otimes \alpha$ 保持典范配对 $\operatorname{ev}$ 与余配对 $\operatorname{coev}$，$\Phi$ 与 $\mathbf{Bord}_1^{\mathrm{or}}$ 的全部生成态射交换，故为合法对称幺半自然同构（满性）。
+- **全忠实性**：设 $\Phi, \Psi : Z \Rightarrow Z'$ 为对称幺半自然变换。因自然性要求 $\Phi_{\mathrm{pt}_-}$ 为对偶逆映射 $(\Phi_{\mathrm{pt}_+}^{-1})^*$（利用 $\Phi$ 保 $\operatorname{ev}$ 与 $\operatorname{coev}$），且幺半性决定 $\Phi$ 在一切对象 $\mathrm{pt}_+^{\sqcup p} \sqcup \mathrm{pt}_-^{\sqcup q}$ 上的值，故 $\Phi$ 由 $\Phi_{\mathrm{pt}_+}$ 唯一确定（忠实性）。反之，对任意线性同构 $\alpha : Z(\mathrm{pt}_+) \xrightarrow{\sim} Z'(\mathrm{pt}_+)$，置 $\Phi_{\mathrm{pt}_+} \coloneqq \alpha$、$\Phi_{\mathrm{pt}_-} \coloneqq (\alpha^{-1})^*$（在典范同构 $Z(\mathrm{pt}_-) \cong Z(\mathrm{pt}_+)^*$ 下）并按张量积延拓；因 $(\alpha^{-1})^* \otimes \alpha$ 保持配对 $\operatorname{ev}$，而 $\alpha\otimes(\alpha^{-1})^*$ 保持余配对 $\operatorname{coev}$，$\Phi$ 与 $\mathbf{Bord}_1^{\mathrm{or}}$ 的全部生成态射交换，故为合法对称幺半自然同构（满性）。
 
   综上，$\mathrm{Ev}_+$ 构成群胚等价 $\operatorname{Fun}^{\otimes,\mathrm{sym}}(\mathbf{Bord}_1^{\mathrm{or}}, {\mathbf{Vect}}_k) \simeq ({\mathbf{FdVect}}_k)^\sim$。
 
   **(2) 2D 扩展 TQFT 与半单性约束**：在 Morita $2$-范畴 $\mathbf{Alg}_{\mathbb{C}}$ 中，每个结合代数 $B$ 的 $1$-对偶均为反代数 $B^{\mathrm{op}}$，其 $1$-态射 $\operatorname{ev}_B = {}_{B^{\mathrm{op}}\otimes B} B_{\mathbb{C}}$（将 $B$ 视为左 $B^e \coloneqq B \otimes_{\mathbb{C}} B^{\mathrm{op}}$-模）与 $\operatorname{coev}_B = {}_{\mathbb{C}} B_{B \otimes B^{\mathrm{op}}}$ 组成 $1$-对偶数据。依定义 18.15，$B$ 为 $2$-全可对偶对象当且仅当 $\operatorname{ev}_B$ 与 $\operatorname{coev}_B$ 同时存在左、右伴随 $1$-态射。在双模范畴中：
 
 - $\operatorname{ev}_B : B^e \to {\mathbb{C}}$ 有右伴随等价于 $B$ 作为右 ${\mathbb{C}}$-模（即复向量空间）有限维：$\dim_{\mathbb{C}} B < \infty$；
-- $\operatorname{ev}_B$ 有左伴随等价于 $B$ 作为左 $B^e$-模有限生成投射，这正是**可分代数**（separable algebra）的定义：存在可分幂等元 $e = \sum_i x_i \otimes y_i \in B \otimes_{\mathbb{C}} B^{\mathrm{op}}$ 满足 $\sum_i x_i y_i = 1_B$ 且对一切 $b \in B$ 有 $be = eb$（等价于乘法 $B \otimes_{\mathbb{C}} B \to B$ 在 $B^e$-模范畴中分裂）。
+- $\operatorname{ev}_B$ 有左伴随等价于 $B$ 作为左 $B^e$-模有限生成投射，这正是**可分代数**（separable algebra）的定义：存在可分幂等元 $e = \sum_i x_i \otimes y_i \in B \otimes_{\mathbb{C}} B^{\mathrm{op}}$ 满足 $\sum_i x_i y_i = 1_B$ 且对一切 $b \in B$ 有 $\sum_i bx_i\otimes y_i=\sum_i x_i\otimes y_i b$（等价于乘法 $B \otimes_{\mathbb{C}} B \to B$ 在 $B^e$-模范畴中分裂）。
 
   在特征为零的代数闭域 ${\mathbb{C}}$ 上，Wedderburn–Malcev 与 Artin–Wedderburn 定理保证有限维代数可分当且仅当它**半单**，即 $B \cong \bigoplus_{\alpha=1}^r M_{n_\alpha}({\mathbb{C}})$。
 
-  由配边假说，完全扩展二维定向 TQFT $Z : \mathbf{Bord}_{2,1,0}^{\mathrm{or}} \to \mathbf{Alg}_{\mathbb{C}}$ 必将点映至这样的半单代数 $B$（并由 $\mathrm{SO}(2)$-同伦不动点数据赋予对称 Frobenius 迹）。将 $S^1$ 视作复合 $\operatorname{ev}_{\mathrm{pt}} \circ \operatorname{coev}_{\mathrm{pt}}$，得到 $Z$ 在圆周上的取值（对应零阶 Hochschild 同调）：
+  由配边假说，完全扩展二维定向 TQFT $Z : \mathbf{Bord}_{2,1,0}^{\mathrm{or}} \to \mathbf{Alg}_{\mathbb{C}}$ 必将点映至这样的半单代数 $B$（并由 $\mathrm{SO}(2)$-同伦不动点数据赋予对称 Frobenius 迹）。将 $S^1$ 视作复合 $\operatorname{ev}_{\mathrm{pt}} \circ \beta \circ \operatorname{coev}_{\mathrm{pt}}$，得到 $Z$ 在圆周上的取值（对应零阶 Hochschild 同调）：
 
 $$
 Z(S^1) \cong B \otimes_{B^e} B \cong \mathrm{HH}_0(B) = B / [B, B] \cong Z(B) \cong {\mathbb{C}}^r,
 $$
 
-  必为**半单**交换 Frobenius 代数。反之，非半单交换 Frobenius 代数 $A = {\mathbb{C}}[x]/(x^2)$（具非零幂零根 $(x)$）虽按定理 18.4 唯一确定非扩展的闭 2D TQFT，却不可能同构于任何半单复代数的中心 ${\mathbb{C}}^r$，故无法作为完全扩展 2D TQFT 延拓至 $0$-维点。
+  这里最后的中心识别要计入裤管乘法。将 $B$ 按单块作 Morita 约化后，各块给出一维圆周空间，裤管在不同块间的乘积为零，每块按单位元归一化后即为 ${\mathbb{C}}$。故圆周值必为**半单**交换 Frobenius 代数。反之，非半单交换 Frobenius 代数 $A = {\mathbb{C}}[x]/(x^2)$（具非零幂零根 $(x)$）虽按定理 18.4 唯一确定非扩展的闭 2D TQFT，却不可能同构于任何半单复代数的中心 ${\mathbb{C}}^r$，故无法作为完全扩展 2D TQFT 延拓至 $0$-维点。
 
 ### 18.6
 
@@ -5159,7 +5182,7 @@ $$
 H^{\star(n+1)} = H \star H^n = \langle H, H^n, H^n\rangle_{0,1}^{\mathbb{CP}^n}\, q \cdot 1.
 $$
 
-  应用除子公理（$\int_{[\text{line}]} H = 1$），得 $\langle H, [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n} = \langle [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n}$。因 $\mathbb{CP}^n$ 为凸簇（$H^1(\mathbb{CP}^1, u^*T\mathbb{CP}^n) = 0$），模空间光滑且经过两个互异点的射影直线唯一存在并横截相交，故 $\langle [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n} = 1$，于是 $H^{\star(n+1)} = q$。
+  应用除子公理（$\int_{[\text{line}]} H = 1$），得 $\langle H, [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n} = \langle [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n}$。因 $\mathbb{CP}^n$ 为凸簇（$H^1(\mathbb{CP}^1, u^*T\mathbb{CP}^n) = 0$），模空间光滑。双点评价映射在两点互异的开集上是同构，其逆给两点配上经过它们的唯一直线并作相应标记，故 $\langle [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n} = 1$，于是 $H^{\star(n+1)} = q$。
 
 由此自然同态 ${\mathbb{C}}[H, q]/(H^{n+1}-q) \to QH^*(\mathbb{CP}^n)$ 将 $H^k$ 映为基向量 $H^{\star k}$（$0\le k\le n$），必为 ${\mathbb{C}}[q]$-代数同构；顺便由结合律亦知，当 $a+b+c = 2n+1$ 时 $\langle H^a, H^b, H^c\rangle_{0,1}^{\mathbb{CP}^n} = 1$。
 
@@ -5250,7 +5273,7 @@ $$
 
 与 $K_{ttt}(q) = 5 + \sum_{d\ge 1} d^3 N_{0,d} q^d$ 逐项比较，得 $N_{0,1} = 2875$ 及 $N_{0,2} = \frac{4876875}{2^3} = \frac{4874000 + 2875}{8} = 609250 + \frac{2875}{8}$。
 
-**多覆叠解释与 $d=3$ 关系**：一般五次超曲面上的 $n_1 = 2875$ 条孤立直线均以法丛 ${\mathcal{O}}(-1)\oplus{\mathcal{O}}(-1)$ 刚性嵌入。按 Aspinwall–Morrison 公式，每条直线上的 $2$ 次分支覆叠 $\mathbb{CP}^1 \to \mathbb{CP}^1$ 对 $N_{0,2}$ 贡献 $\frac{1}{2^3} = \frac{1}{8}$，总计贡献 $\frac{2875}{8}$；扣除后余下的 $n_2 = 609250$ 即为真正的不可约光滑圆锥曲线条数。类似地，因 $3$ 为素数，$d=3$ 阶多覆叠仅来自 $2875$ 条直线的 $3$ 重覆叠，故精确关系为 $N_{0,3} = n_3 + \frac{n_1}{3^3} = 317206375 + \frac{2875}{27}$。
+**多覆叠解释与 $d=3$ 关系**：一般五次超曲面上的 $n_1 = 2875$ 条孤立直线均以法丛 ${\mathcal{O}}(-1)\oplus{\mathcal{O}}(-1)$ 刚性嵌入。按 Aspinwall–Morrison 公式，每条直线上的全部 $2$ 次分支覆叠 $\mathbb{CP}^1 \to \mathbb{CP}^1$ 对 $N_{0,2}$ 合计贡献 $\frac{1}{2^3} = \frac{1}{8}$，总计贡献 $\frac{2875}{8}$；扣除后余下的 $n_2 = 609250$ 即为真正的不可约光滑圆锥曲线条数。类似地，因 $3$ 为素数，$d=3$ 阶多覆叠仅来自 $2875$ 条直线的 $3$ 重覆叠，故精确关系为 $N_{0,3} = n_3 + \frac{n_1}{3^3} = 317206375 + \frac{2875}{27}$。
 
 ### 19.4
 
@@ -5323,7 +5346,7 @@ $$
 \det(B_k - A,\; C_k - A) = \Bigl(k - \tfrac{m}{2}\Bigr)(2k - m) = 2\Bigl(k - \tfrac{m}{2}\Bigr)^2 \ge 0,
 $$
 
-每个 $k \in {\mathbb{Z}}$ 均给出唯一逆时针定向（$A\xrightarrow{L_0} B_k \xrightarrow{L_1} C_k \xrightarrow{L_2} A$）的全纯三角形 $\Delta_{k,m}$，面积为 $(k - \frac{m}{2})^2$（$k=m=0$ 退化为常三角形，面积为 $0$）。带入权重 $e^{2\pi i \rho \operatorname{Area}(\Delta_{k,m})}$ 求和得
+除 $k=m=0$ 外，每个 $k \in {\mathbb{Z}}$ 均给出唯一逆时针定向（$A\xrightarrow{L_0} B_k \xrightarrow{L_1} C_k \xrightarrow{L_2} A$）的全纯三角形 $\Delta_{k,m}$，面积为 $(k - \frac{m}{2})^2$（$k=m=0$ 退化为常三角形，面积为 $0$，在相同的定向约定下贡献 $1$）。带入权重 $e^{2\pi i \rho \operatorname{Area}(\Delta_{k,m})}$ 求和得
 
 $$
 m_2(q_0, p_0)
@@ -5348,7 +5371,7 @@ $$
 
 ### 19.6
 
-对于四类光滑单参数加权射影 Calabi–Yau 三维超曲面 $X_d \subset \mathbb{WP}^4_{w_1,\dots,w_5}$（$d = \sum_{i=1}^5 w_i$），经典三次交数为 $\kappa = \frac{d}{\prod_{i=1}^5 w_i}$，基本周期系数 $a_n = \frac{(dn)!}{\prod_{i=1}^5 (w_i n)!}$ 满足递推比值 $\frac{a_{n+1}}{a_n} = c\frac{\prod_{j=1}^4(n+\alpha_j)}{(n+1)^4}$，其中判别常数 $c = \frac{d^d}{\prod_{i=1}^5 w_i^{w_i}}$ 且指标满足 $\sum_{j=1}^4 \alpha_j = 2$（四类情形的 $(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ 依次为 $(\frac{1}{5},\frac{2}{5},\frac{3}{5},\frac{4}{5})$、$(\frac{1}{6},\frac{1}{3},\frac{2}{3},\frac{5}{6})$、$(\frac{1}{8},\frac{3}{8},\frac{5}{8},\frac{7}{8})$、$(\frac{1}{10},\frac{3}{10},\frac{7}{10},\frac{9}{10})$）。由定理 19.12 同样的 Griffiths 横截性推导，未规范化 Yukawa 耦合统一为 $K_{zzz} = \frac{\kappa}{z^3(1 - cz)}$，对数周期部系数为 $b_n = a_n\bigl(d H_{dn} - \sum_{i=1}^5 w_i H_{w_i n}\bigr)$。以下自包含 Python 程序精确验证全部四类超曲面的 Picard–Fuchs 方程并提取前四阶整数瞬子数：
+对于四类光滑单参数加权射影 Calabi–Yau 三维超曲面 $X_d \subset \mathbb{WP}^4_{w_1,\dots,w_5}$（$d = \sum_{i=1}^5 w_i$），经典三次交数为 $\kappa = \frac{d}{\prod_{i=1}^5 w_i}$，基本周期系数 $a_n = \frac{(dn)!}{\prod_{i=1}^5 (w_i n)!}$ 满足递推比值 $\frac{a_{n+1}}{a_n} = c\frac{\prod_{j=1}^4(n+\alpha_j)}{(n+1)^4}$，其中判别常数 $c = \frac{d^d}{\prod_{i=1}^5 w_i^{w_i}}$ 且指标满足 $\sum_{j=1}^4 \alpha_j = 2$（四类情形的 $(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ 依次为 $(\frac{1}{5},\frac{2}{5},\frac{3}{5},\frac{4}{5})$、$(\frac{1}{6},\frac{1}{3},\frac{2}{3},\frac{5}{6})$、$(\frac{1}{8},\frac{3}{8},\frac{5}{8},\frac{7}{8})$、$(\frac{1}{10},\frac{3}{10},\frac{7}{10},\frac{9}{10})$）。由定理 19.12 同样的 Griffiths 横截性推导，未规范化 Yukawa 耦合统一为 $K_{zzz} = \frac{\kappa}{z^3(1 - cz)}$，对数周期部系数为 $b_n = a_n\bigl(d H_{dn} - \sum_{i=1}^5 w_i H_{w_i n}\bigr)$。以下自包含 Python 程序逐项核验四类超曲面的 Picard–Fuchs 方程至截断阶并提取前四阶整数瞬子数：
 
 ```python
 from fractions import Fraction

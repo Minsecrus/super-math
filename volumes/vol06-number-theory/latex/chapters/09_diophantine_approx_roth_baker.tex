@@ -52,11 +52,15 @@
 （因 $q_k/q_{k-1}$ 为有理数不可能等于无理数 $\varphi$，故严格不等号成立）。同理对 $(k, k+1)$ 有 $s \coloneqq q_{k+1}/q_k < \varphi$。但另一方面，递推式 $q_{k+1} = a_{k+1} q_k + q_{k-1} \ge q_k + q_{k-1}$ 两边除以 $q_k$ 给出 $s \ge 1 + t^{-1} > 1 + \varphi^{-1} = \varphi$，矛盾。故必有一项满足 $|\alpha - p_j/q_j| < \frac{1}{\sqrt{5}q_j^2}$。至于 $\varphi$ 的最优性：其渐近分数为 $p_k/q_k = F_{k+2}/F_{k+1}$，由 $|F_{k+1}\varphi - F_{k+2}| = \varphi^{-(k+1)}$ 得 $q_k^2|\varphi - p_k/q_k| = \frac{F_{k+1}}{\varphi^{k+1}} \to \frac{1}{\sqrt{5}}$，故对任何 $c > \sqrt{5}$，充分大的 $k$ 均违背 $|\varphi - p_k/q_k| < \frac{1}{cq_k^2}$；再结合 Legendre 判准（因 $c > \sqrt{5} > 2$，满足条件的分数必为渐近分数），仅有有限解。
 \end{proof}
 
-\textbf{Lagrange 谱、Markov 三元组与 Pell 方程。}对无理数 $\alpha$ 定义其 \term{Lagrange 常数}为 $L(\alpha) \coloneqq \liminf_{q\to\infty} q^2 |\alpha - p/q| \in [0, 1/\sqrt{5}]$。Markov 定理刻画了 $L(\alpha) > 1/3$ 的全部离散谱点：它们恰按降序排布为 $\frac{1}{\sqrt{9 - 4/z^2}}$，其中 $z$ 遍历\textbf{Markov 方程}
+\textbf{Lagrange 谱、Markov 三元组与 Pell 方程。}无理数 $\alpha$ 的 \term{Lagrange 常数}定义为
+\[
+  L(\alpha) \coloneqq \liminf_{q\to\infty} q^2 \min_{p\in\Z}|\alpha - p/q| \in [0, 1/\sqrt{5}].
+\]
+由 Markov 定理，大于 $1/3$ 的谱点恰为 $1/\sqrt{9 - 4/z^2}$，其中 $z$ 是\textbf{Markov 方程}
 \[
   x^2 + y^2 + z^2 = 3xyz \qquad (x, y, z \in \Z_{>0},\ x \le y \le z)
 \]
-的全部正整数解（前数个为 $(1,1,1)\to 1/\sqrt{5}$、$(1,1,2)\to 1/\sqrt{8}$、$(1,2,5)\to 5/\sqrt{221}$、$(1,5,13)\to 13/\sqrt{1517}$，构成单株三叉 Vieta 跳变树，极限恰为 $1/3$）。
+的正整数解中的最大分量（前数个为 $(1,1,1)\to 1/\sqrt{5}$、$(1,1,2)\to 1/\sqrt{8}$、$(1,2,5)\to 5/\sqrt{221}$、$(1,5,13)\to 13/\sqrt{1517}$，构成单株三叉 Vieta 跳变树，极限恰为 $1/3$）。
 
 对于代数次数 $2$ 的实数，\textbf{Lagrange 周期定理}断言：$\alpha \in \R\setminus\Q$ 的简单连分数最终周期，当且仅当 $\alpha$ 是二次无理数。特别地，对非平方正整数 $d$，\textbf{Pell 方程} $x^2 - dy^2 = 1$ 的全部正整数解恰由 $\sqrt{d}$ 的周期连分数渐近分数 $(p_k, q_k)$ 生成（若最小周期长为 $L$，则首个解在 $k = L - 1$ 当 $L$ 偶、$k = 2L - 1$ 当 $L$ 奇处取得，且 $(x_m, y_m)$ 满足 $x_m + y_m\sqrt{d} = (x_1 + y_1\sqrt{d})^m$）。例如 $d = 61$ 的周期长为 $11$（奇数），导致最小正整数解竟高达 $x_1 = 1\,766\,319\,049,\ y_1 = 226\,153\,980$。
 
@@ -130,7 +134,7 @@
 详见习题~\ref{ex:ch9-4}（将 $F(x, y) = a_0\prod_{i=1}^d (x - \alpha_i y) = k$ 除以 $y^d$，最近根 $\alpha_j$ 满足 $|\alpha_j - x/y| \ll |k| |y|^{-d}$；因 $d \ge 3$，取 $\varepsilon = 1/2$ 即可由 Roth 定理判定只有有限个解）。
 \end{proof}
 
-\textbf{高维推广：Schmidt 子空间定理与 $S$-单位方程。}Roth 定理的高维多线性型推广是 \textbf{Schmidt 子空间定理}：设 $L_1, \dots, L_n$ 是 $\R^n$ 中 $n$ 个线性无关的代数系数线性型，则对任意 $\varepsilon > 0$，所有满足
+\textbf{高维推广：Schmidt 子空间定理与 $S$-单位方程。}Roth 定理的高维多线性型推广是 \textbf{Schmidt 子空间定理}：设 $n\ge 2$，$L_1, \dots, L_n$ 是 $\R^n$ 中 $n$ 个线性无关的代数系数线性型，则对任意 $\varepsilon > 0$，所有满足
 \[
   \prod_{i=1}^n |L_i(x)| < \|x\|_\infty^{-\varepsilon}
 \]
@@ -199,8 +203,8 @@ Baker 有效下界 \eqref{eq:ch9-baker} 直接催生了两项里程碑突破：(
 
 \begin{pitfall}[丢番图逼近与超越理论中的三类常见陷阱]
 \begin{enumerate}
-  \item \textbf{误将 Roth 定理当作有效终止判据}：尽管 Roth 证明了 $|\sqrt[3]{2} - p/q| < q^{-2.01}$ 仅有限解，但绝不可仅凭 Roth 宣称某界以外无解；若需显式上界 $q \le Q_0$，必须调用 Baker 对数线性型（或特定低次超几何 Pad\'e 逼近方法）。
-  \item \textbf{忽视 $S$-单位方程的“退化子集”条件}：在 $u_1 + u_2 + u_3 = 1$ 中，若允许部分和为零（如 $u_1 = 1,\ u_2 = -u_3$），则 $u_2$ 可取任意 $S$-单位从而产生无穷多解；定理仅排除非退化本原解。
+  \item \textbf{误将 Roth 定理当作有效终止判据}：尽管 Roth 证明了 $|\sqrt[3]{2} - p/q| < q^{-2.01}$ 仅有限解，但绝不可仅凭 Roth 宣称某界以外无解；若需显式上界 $q \le Q_0$，另需在这一指数下有效的逼近估计。Thue 方程中使用的 Baker 界并不直接给出这样的估计。
+  \item \textbf{忽视 $S$-单位方程的“退化子集”条件}：在 $u_1 + u_2 + u_3 = 1$ 中，若允许部分和为零（如 $u_1 = 1,\ u_2 = -u_3$），则 $u_2$ 可取任意 $S$-单位，当 $S$-单位群无限时就有无穷多解。定理只保证非退化解的集合有限。
   \item \textbf{误以为 $e^{\pi\sqrt{163}}$ 是整数或误用 Gelfond--Schneider}：Ramanujan 近似整数 $e^{\pi\sqrt{163}}$ 与 $640320^3 + 744$ 相差约 $7.5\times 10^{-13}$（绝非零，实际上 $e^{\pi\sqrt{163}} = (-1)^{-i\sqrt{163}}$ 由 Gelfond--Schneider 定理确为超越数）。
 \end{enumerate}
 \end{pitfall}
@@ -284,7 +288,7 @@ assert Decimal("7e-13") < diff < Decimal("8e-13")
 
 \begin{masterbox}[多维视角与跨卷贯通：丢番图逼近、类数与算术几何前沿]
 \begin{enumerate}
-  \item \textbf{与卷六前八章的闭环}：第~7 章 Siegel 引理驱动本章 Roth 定理的多变量辅助多项式；第~8 章不定二元型与类数 $h(-d)=1$ 直接与本章 Pell 方程周期和 Heegner 数 $e^{\pi\sqrt{163}}$ 合流；第~1 章单位定理与 $S$-单位群是 Thue 方程有效化的代数框架。
+  \item \textbf{与卷六前八章的闭环}：第~7 章 Siegel 引理驱动本章 Roth 定理的多变量辅助多项式；第~8 章不定二元型与类数 $h(-d)=1$ 直接与本章 Pell 方程周期和 Heegner 数 $163$ 对应的近似整数 $e^{\pi\sqrt{163}}$ 合流；第~1 章单位定理与 $S$-单位群是 Thue 方程有效化的代数框架。
   \item \textbf{通往第~14--20 章前沿}：Roth 与 Schmidt 子空间定理将在第~14 章升级为曲线上的 Faltings 定理与高度机器，并在第~19--20 章的算术张量几何与 Schanuel/Vojta 猜想路线中得到全新几何视角。
 \end{enumerate}
 \end{masterbox}

@@ -43,7 +43,7 @@
 由 \eqref{eq:ch9-ccr-car} 立得费米子情形的\term{Pauli 不相容原理}代数形式 $a^*(f)^2 = 0$，且 $a^*(f)a(f) + a(f)a^*(f) = \norm{f}^2 I$ 迫使 $\norm{a(f)} = \norm{a^*(f)} = \norm{f}$，故费米产生湮灭算符有界并生成 $C^*$-代数 $\mathrm{CAR}(\cH_1)$；相反，玻色产生湮灭算符无界，须在粒子数算符 $\mathcal{N} \coloneqq \bigoplus_{N=0}^\infty N\,I_{\cH_+^{(N)}}$ 的稠密定义域上作用。取 $\cH_1$ 的标准正交基 $\{e_k\}_{k \ge 1}$，简记 $a_k \coloneqq a(e_k)$、$a_k^* \coloneqq a^*(e_k)$。
 
 \begin{proposition}[二次量子化与单/双体约化密度矩阵]\label{prop:ch9-second-quant}
-设 $h$ 为 $\cH_1$ 上的单粒子自伴算符，$w(x - y)$ 为实对称二体相互作用势，在 $\cH_\pm^{(N)}$ 上定义 $H_N \coloneqq \sum_{i=1}^N h_i + \sum_{1 \le i < j \le N} w(x_i - x_j)$。则在 $\cF_\pm(\cH_1)$ 上，其\term{二次量子化}（second quantization）形式为
+设 $h$ 为 $\cH_1$ 上的单粒子自伴算符，$w(x - y)$ 为实对称二体相互作用势，在 $\cH_\pm^{(N)}$ 上定义 $H_N \coloneqq \sum_{i=1}^N h_i + \sum_{1 \le i < j \le N} w(x_i - x_j)$。以下等式先在使各矩阵元有定义的有限轨道展开上理解，无界算符的能量等式限于相应的型域。则在 $\cF_\pm(\cH_1)$ 上，其\term{二次量子化}（second quantization）形式为
 \begin{equation}\label{eq:ch9-second-quant}
   \mathbb{H} = \sum_{p, q} h_{pq} a_p^* a_q
   + \frac{1}{2}\sum_{p, q, r, s} w_{pqrs}\,a_p^* a_q^* a_s a_r,
@@ -129,7 +129,7 @@
 \]
 调用 \textbf{Teller 不成键定理}（Thomas--Fermi 理论中分子的极小能量不低于各孤立原子极小能量之和）及单原子标度 $E^{\mathrm{TF}}_\gamma(Z_a) = -c(\gamma) Z_a^{7/3}$（见第~\ref{sec:ch9-hf} 节与习题~\ref{ex:ch9-3}），得 $\mathcal{E}^{\mathrm{TF}}_\gamma[\rho_\Psi; \{R_a, Z_a\}] \ge -\sum_{a=1}^K c(\gamma) Z_a^{7/3} \ge -c(\gamma) Z_{\max}^{7/3} K$，合并即证 \eqref{eq:ch9-stability-bound}。
 
-(2) 对 $N$ 个单位负电玻色子与 $N$ 个等质量单位正电玻色子，缺乏 Pauli 排斥允许所有粒子共处于半径 $R$ 的宏观波包（密度 $n \sim N / R^3$），总动能仅需 $O(N/R^2)$；利用 Bogoliubov 对关联试探波函数引入短程等离子体屏蔽关联能（每粒子 $-c_1 n^{1/4}$），得能量上界 $E^{\mathrm{bos}}(R) \le c_0 N R^{-2} - c_1 N^{5/4} R^{-3/4}$。对 $R$ 极小化得最优坍缩尺度 $R_* \sim N^{-1/5} \to 0$ 与 $E^{\mathrm{bos}}(R_*) \sim -c N^{7/5}$，表明玻色物质在宏观合并时会剧烈内爆。
+(2) 对 $N$ 个单位负电玻色子与 $N$ 个等质量单位正电玻色子，缺乏 Pauli 排斥允许所有粒子共处于半径 $R$ 的宏观波包（密度 $n \sim N / R^3$），总动能仅需 $O(N/R^2)$；利用 Bogoliubov 对关联试探波函数引入短程等离子体屏蔽关联能（每粒子 $-c_1 n^{1/4}$），可从标度上理解 Dyson 能量上界 $E^{\mathrm{bos}}(R) \le c_0 N R^{-2} - c_1 N^{5/4} R^{-3/4}$。对 $R$ 极小化得最优坍缩尺度 $R_* \sim N^{-1/5} \to 0$ 与 量级为 $-N^{7/5}$ 的上界。再用 Conlon--Lieb--Yau 的下界 $E_0^{\mathrm{bos}}(N)\ge-CN^{7/5}$，即得所述标度。
 \end{proof}
 
 \begin{example}[氦原子屏蔽指数与第一类稳定性显式下界]\label{ex:ch9-eg1}
@@ -173,7 +173,7 @@
 \begin{proof}
 (1) 因 $t \mapsto t^{5/3}$ 严格凸且由 Plancherel 定理 $D(\rho, \rho) = \frac{1}{2}\int_{\R^3}\frac{4\pi}{\abs{k}^2}\abs{\hat{\rho}(k)}^2\frac{\dd^3 k}{(2\pi)^3} \ge 0$ 为正定凸二次型，故 $\mathcal{E}^{\mathrm{TF}}$ 严格凸且弱下半连续。将 $1/\abs{x-R_a}$ 拆为紧支 $L^{5/2}$ 奇异部与有界部，由 H\"older 不等式得 $\int V\rho \ge -\varepsilon\int \rho^{5/3} - C_\varepsilon\bigl(1 + \int\rho\bigr)$，确立 $L^{5/3}$ 强制性，遂由直接变分法得唯一极小元 $\rho_*$ 与乘子方程 \eqref{eq:ch9-tf-el}。
 
-记 $M \coloneqq \int\rho_*$，方程 \eqref{eq:ch9-tf-el} 蕴含分布 Poisson 方程 $-\Delta\Phi_{\mathrm{TF}} = 4\pi(\sum_a Z_a\delta_{R_a} - \rho_*)$。若 $M > Z_{\mathrm{tot}}$，则当 $\abs{x} \to \infty$ 时球平均 $\bar{\Phi}_{\mathrm{TF}}(r) \sim \frac{Z_{\mathrm{tot}} - M}{r} < 0$；但在开集 $\{\Phi_{\mathrm{TF}} < 0\}$ 上 $\rho_* = 0$，故 $\Phi_{\mathrm{TF}}$ 在其中调和，在其边界上为零且在无穷远处趋零，由极大值原理该开集为空，矛盾。反之若 $M < \min(N, Z_{\mathrm{tot}})$，则必有 $\mu = 0$ 且无穷远处 $\Phi_{\mathrm{TF}}(x) \sim \frac{Z_{\mathrm{tot}} - M}{\abs{x}} > 0$，代入 \eqref{eq:ch9-tf-el} 导出 $\rho_*(x) \sim c\abs{x}^{-3/2} \notin L^1(\R^3)$，亦矛盾。因此必有 $M = \min(N, Z_{\mathrm{tot}})$。
+记 $M \coloneqq \int\rho_*$，方程 \eqref{eq:ch9-tf-el} 蕴含分布 Poisson 方程 $-\Delta\Phi_{\mathrm{TF}} = 4\pi(\sum_a Z_a\delta_{R_a} - \rho_*)$。若 $M > Z_{\mathrm{tot}}$，则当 $\abs{x} \to \infty$ 时球平均 $\bar{\Phi}_{\mathrm{TF}}(r) \sim \frac{Z_{\mathrm{tot}} - M}{r} < 0$；但在开集 $\{\Phi_{\mathrm{TF}} < 0\}$ 上 $\rho_* = 0$，故 $\Phi_{\mathrm{TF}}$ 在其中调和，在其边界上为零且在无穷远处趋零，由极大值原理该开集为空，矛盾。反之若 $M < \min(N, Z_{\mathrm{tot}})$，则必有 $\mu = 0$ ，而由牛顿球壳定理，包围所有原子核的球面上有 $\bar{\Phi}_{\mathrm{TF}}(r)\ge (Z_{\mathrm{tot}}-M)/r$。由 Jensen 不等式和 \eqref{eq:ch9-tf-el}，球平均 $\overline{\rho_*}(r)\ge c r^{-3/2}$，与可积性矛盾。因此 $M = \min(N, Z_{\mathrm{tot}})$。若 $M=Z_{\mathrm{tot}}$ 且 $\mu>0$，则 $\rho_*$ 有紧支集，远处球面上的平均势为零。因势处处非负，它在外部恒为零，调和延拓至 $\{\Phi_{\mathrm{TF}}<\mu\}$ 的无界分支后与边界值 $\mu$ 矛盾。
 
 (2) 标度律 $E^{\mathrm{TF}}(Z) = Z^{7/3}E^{\mathrm{TF}}(1)$ 的直接推导见习题~\ref{ex:ch9-3}。在重原子极限下，将 $\R^3$ 按特征尺度 $Z^{-1/3}$ 剖分为边长 $\ell \ll Z^{-1/3}$ 的 Dirichlet/Neumann 小立方体，配合相干态局域化分别给出匹配半经典常数的上下界 $E^{\mathrm{QM}}(Z) = E^{\mathrm{TF}}(Z) + o(Z^{7/3})$；将外势微扰 $V \mapsto V + \lambda Z^{4/3}W(Z^{1/3}x)$ 代入同一极限并对凹函数在 $\lambda = 0$ 处应用导数收敛定理，即证重标密度的弱收敛。
 \end{proof}
@@ -287,10 +287,10 @@
   \frac{N(N-1)}{2}\int_{\R^3}\bigl(\abs{\nabla f_N}^2 + v_N\abs{f_N}^2\bigr)\dd z \int_{\R^3}\abs{\phi}^4\,\dd x
   = 2\pi a N \int_{\R^3}\abs{\phi}^4\,\dd x + o(N).
 \]
-这揭示了有效耦合 $2\pi a\int\abs{\phi}^4$ 实为“裸势能 + 短程关联动能”之重整化总和。反向能量下界由 Dyson 引理将硬核势 $v_N$ 替换为积分值恰为 $4\pi a_N$ 的较软势，代价是用去高动量部分的动能，再经相干态局域化归结至 $\mathcal{E}^{\mathrm{GP}}_a$，最后由 $\mathcal{E}^{\mathrm{GP}}_a$ 对 $\abs{\phi}^2$ 的严格凸性导出 \eqref{eq:ch9-complete-bec}。
+这揭示了有效耦合 $2\pi a\int\abs{\phi}^4$ 实为“裸势能 + 短程关联动能”之重整化总和。反向能量下界由 Dyson 引理将硬核势 $v_N$ 替换为积分值恰为 $4\pi a_N$ 的较软势，代价是用去高动量部分的动能，再经相干态局域化归结至 $\mathcal{E}^{\mathrm{GP}}_a$，完全凝聚还需要控制非凝聚部分。在能量下界中加入单体有限秩扰动后考察基态能量的一阶变化，可由 GP 极小元的唯一性识别 1-RDM 的极限，进而得到 \eqref{eq:ch9-complete-bec}。
 \end{proof}
 
-为刻画凝聚体之上的元激发谱，转至周期立方盒 $\Lambda = [0, L]^3$（体积 $V = L^3$，均匀密度 $\rho = N/V$，倒格矢 $k \in \Lambda^* \coloneqq \frac{2\pi}{L}\Z^3$）中具非负实偶 Fourier 变换 $\hat{v}(k) \ge 0$ 的弱排斥玻色气体，其二次量子化哈密顿量为
+为刻画凝聚体之上的元激发谱，转至周期立方盒 $\Lambda = [0, L]^3$（体积 $V = L^3$，均匀密度 $\rho = N/V$，倒格矢 $k \in \Lambda^* \coloneqq \frac{2\pi}{L}\Z^3$）中具非负实偶 Fourier 变换 $\hat{v}(k) \ge 0$ 的弱排斥玻色气体，假定势在盒中平方可积，以保证下文能量修正项可求和。其二次量子化哈密顿量为
 \begin{equation}\label{eq:ch9-bose-k}
   H = \sum_{k \in \Lambda^*} \frac{\abs{k}^2}{2} a_k^* a_k
   + \frac{1}{2V} \sum_{k, p, q \in \Lambda^*} \hat{v}(q)\,a_{p+q}^* a_{k-q}^* a_k a_p.
@@ -311,7 +311,7 @@
     \qquad \omega(k) \coloneqq \sqrt{\frac{\abs{k}^4}{4} + \rho\hat{v}(k)\abs{k}^2},
   \end{equation}
   其中 $E_{\mathrm{Bog}} = \frac{1}{2}\rho N\hat{v}(0) + \frac{1}{2}\sum_{k\neq 0}\bigl(\omega(k) - A_k\bigr)$。
-  \item \textbf{（声子线性色散与 Landau 超流判准）} 若 $\hat{v} \in C^2$ 且 $\hat{v}(0) > 0$，则长波极限呈现线性声子色散 $\omega(k) = c_s\abs{k} + O(\abs{k}^3)$（声速 $c_s \coloneqq \sqrt{\rho\hat{v}(0)} > 0$），且流体相对管壁无耗散流动的\term{Landau 临界速度}严格为正：
+  \item \textbf{（声子线性色散与 Landau 超流判准）} 在热力学极限下视 $k\in\R^3$ 为连续变量，设势各向同性。若 $\hat{v} \in C^2$ 且 $\hat{v}(0) > 0$，则长波极限呈现线性声子色散 $\omega(k) = c_s\abs{k} + O(\abs{k}^3)$（声速 $c_s \coloneqq \sqrt{\rho\hat{v}(0)} > 0$），且流体相对管壁无耗散流动的\term{Landau 临界速度}严格为正：
   \begin{equation}\label{eq:ch9-landau-crit}
     v_c \coloneqq \inf_{k \neq 0} \frac{\omega(k)}{\abs{k}}
     = \inf_{k \neq 0}\sqrt{\frac{\abs{k}^2}{4} + \rho\hat{v}(k)} > 0.
@@ -323,11 +323,11 @@
 \begin{proof}
 (1) 由 $u_k = u_{-k}$、$v_k = v_{-k}$ 与 $u_k^2 - v_k^2 = 1$ 立验 $[b_k, b_p^*] = (u_k^2 - v_k^2)\delta_{kp} = \delta_{kp}$ 与 $[b_k, b_p] = (u_k v_p - v_k u_p)\delta_{k,-p} = 0$。反解 $a_k = u_k b_k - v_k b_{-k}^*$ 代入 \eqref{eq:ch9-hbog} 并利用 $b_{-k} b_{-k}^* = b_{-k}^* b_{-k} + 1$、$u_k^2 + v_k^2 = \cosh(2\theta_k)$、$2u_k v_k = \sinh(2\theta_k)$：非对角项 $b_k^* b_{-k}^* + b_k b_{-k}$ 的系数为 $-A_k\sinh(2\theta_k) + B_k\cosh(2\theta_k) = 0$；对角项 $b_k^* b_k + b_{-k}^* b_{-k}$ 系数为 $A_k\cosh(2\theta_k) - B_k\sinh(2\theta_k) = \sqrt{A_k^2 - B_k^2} = \omega(k)$；常数项为 $A_k(\cosh(2\theta_k) - 1) - B_k\sinh(2\theta_k) = \omega(k) - A_k$。对全体 $k \neq 0$ 求和并乘以 $1/2$ 即得 \eqref{eq:ch9-bog-diag}。
 
-(2) 流体相对静止管壁以速度 $\mathbf{v}$ 运动时，在流体静止系中激发出动量为 $\mathbf{k}$、能量为 $\omega(\mathbf{k})$ 的准粒子，经伽利略变换回到管壁系后总能量改变量为 $\Delta E = \omega(\mathbf{k}) + \mathbf{k}\cdot\mathbf{v}$。耗散在能量--动量守恒下被禁止当且仅当对一切 $\mathbf{k} \neq 0$ 有 $\Delta E > 0$，即 $\abs{\mathbf{v}} < \inf_{k \neq 0}\frac{\omega(k)}{\abs{k}}$。因 $\hat{v} \ge 0$ 连续且 $\hat{v}(0) > 0$，$\frac{\omega(k)}{\abs{k}} = \sqrt{\frac{\abs{k}^2}{4} + \rho\hat{v}(k)}$ 在 $k = 0$ 附近与远离 $k = 0$ 处均有正下界，即 $v_c > 0$。该式在 $\abs{k} \to 0$ 时趋于 $c_s = \sqrt{\rho\hat{v}(0)}$，而当 $\rho(\hat{v}(0) - \hat{v}(k)) \le \frac{1}{4}\abs{k}^2$ 时处处不小于 $c_s$，此时 $v_c = c_s$。
+(2) 流体相对静止管壁以速度 $\mathbf{v}$ 运动时，在流体静止系中激发出动量为 $\mathbf{k}$、能量为 $\omega(\mathbf{k})$ 的准粒子，经伽利略变换回到管壁系后总能量改变量为 $\Delta E = \omega(\mathbf{k}) + \mathbf{k}\cdot\mathbf{v}$。当 $\abs{\mathbf{v}}<v_c$ 时这一改变量恒正，无法以产生此类激发降低能量。当 $\abs{\mathbf{v}}>v_c$ 时，由各向同性可取与流速反向的动量使 $\Delta E<0$。在等号情形，是否存在非零动量使 $\Delta E=0$ 取决于下确界是否达到。因 $\hat{v} \ge 0$ 连续且 $\hat{v}(0) > 0$，$\frac{\omega(k)}{\abs{k}} = \sqrt{\frac{\abs{k}^2}{4} + \rho\hat{v}(k)}$ 在 $k = 0$ 附近与远离 $k = 0$ 处均有正下界，即 $v_c > 0$。该式在 $\abs{k} \to 0$ 时趋于 $c_s = \sqrt{\rho\hat{v}(0)}$，而当 $\rho(\hat{v}(0) - \hat{v}(k)) \le \frac{1}{4}\abs{k}^2$ 时处处不小于 $c_s$，此时 $v_c = c_s$。
 \end{proof}
 
 \begin{example}[硬球玻色气体散射长度与理想 BEC 非超流性]\label{ex:ch9-eg2}
-(1) 对半径 $R_0 > 0$ 的三维硬球势（$\abs{x} < R_0$ 时 $v = +\infty$，$\abs{x} > R_0$ 时 $v = 0$），\eqref{eq:ch9-scat-eq} 在球外为 $r^{-2}(r^2 f')' = 0$ 附 $f(R_0) = 0,\ f(\infty) = 1$，唯一解 $f(r) = 1 - R_0/r$ 给出 $a = R_0$。将 Bogoliubov 能量中的裸耦合 $\hat{v}(0)$ 替换为散射长度 $4\pi a$ 的二阶 Born 展开以抵消紫外发散，在热力学极限得 Lee--Huang--Yang 公式 $E/V = 2\pi a\rho^2\bigl(1 + \frac{128}{15\sqrt{\pi}}\sqrt{\rho a^3} + o(\sqrt{\rho a^3})\bigr)$。
+(1) 对半径 $R_0 > 0$ 的三维硬球势（$\abs{x} < R_0$ 时 $v = +\infty$，$\abs{x} > R_0$ 时 $v = 0$），\eqref{eq:ch9-scat-eq} 在球外为 $r^{-2}(r^2 f')' = 0$ 附 $f(R_0) = 0,\ f(\infty) = 1$，唯一解 $f(r) = 1 - R_0/r$ 给出 $a = R_0$。硬球势本身没有有限的裸势积分。取热力学极限后，在稀薄极限 $\rho a^3\to0$ 下，以散射长度表示相互作用，得到 Lee--Huang--Yang 公式 $E/V = 2\pi a\rho^2\bigl(1 + \frac{128}{15\sqrt{\pi}}\sqrt{\rho a^3} + o(\sqrt{\rho a^3})\bigr)$。
 (2) 对比理想无相互作用玻色气体（$\hat{v} \equiv 0$）：尽管 $T < T_c$ 发生 BEC，但其自由抛物色散 $\omega(k) = \abs{k}^2/2$ 导致 Landau 临界速度 $v_c = \inf_{k\neq 0}\frac{\abs{k}}{2} = 0$，故理想 BEC 不具超流性；排斥相互作用正是将二次色散撑开为线性声子锥的决定因素。
 \end{example}
 
@@ -364,7 +364,7 @@
 \end{proof}
 
 \begin{example}[$v$-可表示性障碍的显式反例]\label{ex:ch9-eg3}
-物理自然的\term{$N$-可表示密度集}为 $\mathcal{I}_N \coloneqq \{\rho \in L^1(\R^3) : \rho \ge 0,\ \sqrt{\rho} \in H^1(\R^3),\ \int_{\R^3}\rho = N\} \subset X$，但纯态 $v$-可表示集 $\mathcal{V}_N \subsetneq \mathcal{I}_N$ 既非凸亦无显式刻画：(1) 任取在某非空开球 $B \subset \R^3$ 上恒为零的光滑密度 $\rho \in \mathcal{I}_N$，可在 $\R^3 \setminus B$ 上由 $N$ 个正交光滑轨道构造对应 Slater 行列式，却不可能是任何满足 UCP 的势 $v \in X^*$ 的基态密度；(2) 若 $H(v)$ 具简并基态（如开壳层原子 $2p$ 多重态）且各纯态密度 $\rho_1, \dots, \rho_d$ 不全相同，其系综凸组合 $\bar{\rho} = \sum_k w_k \rho_k$ 一般不由任意纯基态实现，且按 HK 第一定理的系综版无法靠微调外势变为纯态 $v$-可表示。
+物理自然的\term{$N$-可表示密度集}为 $\mathcal{I}_N \coloneqq \{\rho \in L^1(\R^3) : \rho \ge 0,\ \sqrt{\rho} \in H^1(\R^3),\ \int_{\R^3}\rho = N\} \subset X$。若只考虑满足 UCP 的外势，基态密度还必须几乎处处为正。例如，取支集避开某个开球的 $N$ 个正交光滑紧支轨道，所成 Slater 行列式的密度属于 $\mathcal I_N$，却不可能是这类势的基态密度。简并也会带来困难。简并基态密度的凸组合总能由系综实现，但判断能否由纯态实现，还须考虑叠加态中的干涉项。
 \end{example}
 
 为消除 $\mathcal{V}_N$ 的定义域障碍并建立完整凸对偶结构（衔接卷十第~11 章），记 $\mathcal{D}_N$ 为 $N$ 费米子有限动能密度矩阵 $\Gamma = \sum_k w_k \ket{\Psi_k}\bra{\Psi_k}$（$w_k \ge 0,\ \sum w_k = 1$）构成的凸集。在 $X$ 上定义 \term{Levy--Lieb 纯态泛函} $F_{\mathrm{LL}}$、系综搜索泛函 $F_{\mathrm{DM}}$ 与 \term{Lieb 凸对偶泛函} $F_{\mathrm{L}}$（$\rho \notin \mathcal{I}_N$ 时搜索泛函取 $+\infty$）：
@@ -387,47 +387,47 @@
 \end{theorem}
 
 \begin{proof}
-(1) 作为仿射泛函族 $v \mapsto \langle \Psi \vert H_0 \vert \Psi \rangle + \int v\rho_\Psi$ 的下确界，$E(v)$ 在 $X^*$ 上凹；由三维 Sobolev 嵌入与 Hoffmann--Ostenhof 不等式 $\frac{1}{2}\int_{\R^3}\abs{\nabla\sqrt{\rho_\Psi}}^2\,\dd x \le T_\Psi$，得 $\norm{\rho_\Psi}_{L^3} = \norm{\sqrt{\rho_\Psi}}_{L^6}^2 \le C_S T_\Psi$，故 $E(v)$ 在 $X^*$ 上局部下有界从而连续（$F_{\mathrm{L}}$ 的凸性、弱下半连续性与有限性域 $\mathcal{I}_N$ 的直接证明见习题~\ref{ex:ch9-5}）。
+(1) 作为仿射泛函族 $v \mapsto \langle \Psi \vert H_0 \vert \Psi \rangle + \int v\rho_\Psi$ 的下确界，$E(v)$ 在 $X^*$ 上凹；由三维 Sobolev 嵌入与 Hoffmann--Ostenhof 不等式 $\frac{1}{2}\int_{\R^3}\abs{\nabla\sqrt{\rho_\Psi}}^2\,\dd x \le T_\Psi$，得 $\norm{\rho_\Psi}_{L^3} = \norm{\sqrt{\rho_\Psi}}_{L^6}^2 \le C_S T_\Psi$。将 $v$ 分解为有界部分与 $L^{3/2}$ 范数小于 $1/(2C_S)$ 的部分，后者的吸引能可由动能吸收，故 $E(v)$ 在 $X^*$ 上局部下有界从而连续（$F_{\mathrm{L}}$ 的凸性、弱下半连续性与有限性域 $\mathcal{I}_N$ 的必要条件见习题~\ref{ex:ch9-5}，充分性由 Harriman--Lieb 的有限动能轨道构造给出）。
 
-(2)--(3) 将 $\inf_{\Gamma \in \mathcal{D}_N}\Tr(H(v)\Gamma) = E(v)$ 按固定单体密度分层，得 $E(v) = \inf_{\rho \in \mathcal{I}_N}\{F_{\mathrm{DM}}(\rho) + \int v\rho\}$。置 $G \coloneqq F_{\mathrm{DM}}$，其 Legendre--Fenchel 共轭（卷十第~11 章）为 $G^*(u) = \sup_{\rho \in X}\{\int u\rho - G(\rho)\} = -E(-u)$，从而 $F_{\mathrm{L}}(\rho) = \sup_{u\in X^*}\{\int u\rho - G^*(u)\} = G^{**}(\rho)$。因 $\mathcal{D}_N$ 凸且 $\Gamma \mapsto (\Tr(H_0\Gamma), \rho_\Gamma)$ 线性，$F_{\mathrm{DM}}$ 为凸泛函。若 $\rho_n \rightharpoonup \rho$ 于 $X$ 且 $F_{\mathrm{DM}}(\rho_n) \le M$，取近极小化序列 $\Gamma_n \in \mathcal{D}_N$ 满足 $\rho_{\Gamma_n} = \rho_n$ 与 $\Tr(T\Gamma_n) \le M + 1/n$；在迹类弱-* 拓扑抽子列 $\Gamma_n \rightharpoonup \Gamma_* \ge 0$，配合 Hoffmann--Ostenhof 界、Rellich 紧性与 Fatou 引理得 $\rho_{\Gamma_*} = \rho$ 且 $\Tr(H_0\Gamma_*) \le \liminf \Tr(H_0\Gamma_n)$，故 $F_{\mathrm{DM}}$ 弱下半连续且下确界可达。由 Fenchel--Moreau 二次共轭定理立得 $F_{\mathrm{L}} = G^{**} = F_{\mathrm{DM}}$ 与 \eqref{eq:ch9-fm-duality}。最后，$-v \in \partial F_{\mathrm{L}}(\rho) \iff \forall\,\rho',\, F_{\mathrm{L}}(\rho') + \int v\rho' \ge F_{\mathrm{L}}(\rho) + \int v\rho \iff F_{\mathrm{L}}(\rho) + \int v\rho = E(v)$，即 $\rho$ 为系综基态密度。
+(2)--(3) 将 $\inf_{\Gamma \in \mathcal{D}_N}\Tr(H(v)\Gamma) = E(v)$ 按固定单体密度分层，得 $E(v) = \inf_{\rho \in \mathcal{I}_N}\{F_{\mathrm{DM}}(\rho) + \int v\rho\}$。置 $G \coloneqq F_{\mathrm{DM}}$，其 Legendre--Fenchel 共轭（卷十第~11 章）为 $G^*(u) = \sup_{\rho \in X}\{\int u\rho - G(\rho)\} = -E(-u)$，从而 $F_{\mathrm{L}}(\rho) = \sup_{u\in X^*}\{\int u\rho - G^*(u)\} = G^{**}(\rho)$。因 $\mathcal{D}_N$ 凸且 $\Gamma \mapsto (\Tr(H_0\Gamma), \rho_\Gamma)$ 线性，$F_{\mathrm{DM}}$ 为凸泛函。若 $\rho_n \to \rho$ 于 $X$ 且 $F_{\mathrm{DM}}(\rho_n) \le M$，取近极小化序列 $\Gamma_n \in \mathcal{D}_N$ 满足 $\rho_{\Gamma_n} = \rho_n$ 与 $\Tr(H_0\Gamma_n) \le M + 1/n$；在迹类弱-* 拓扑抽子列 $\Gamma_n \rightharpoonup \Gamma_* \ge 0$，由 $\rho_n$ 的 $L^1$ 收敛，至少有一粒子在半径 $R$ 球外的概率一致趋零。结合动能有界与局部 Rellich 紧性，可用有限秩投影一致逼近这些态，从而子列在迹范数下收敛。对有界单体观测取极限，对 $H_0$ 先作谱截断再取上确界，即得 $\rho_{\Gamma_*} = \rho$ 且 $\Tr(H_0\Gamma_*) \le \liminf \Tr(H_0\Gamma_n)$，故 $F_{\mathrm{DM}}$ 范数下半连续，由凸性亦弱下半连续。取 $\rho_n=\rho$ 与 $M=F_{\mathrm{DM}}(\rho)$ 即得下确界可达。由 Fenchel--Moreau 二次共轭定理立得 $F_{\mathrm{L}} = G^{**} = F_{\mathrm{DM}}$ 与 \eqref{eq:ch9-fm-duality}。最后，$-v \in \partial F_{\mathrm{L}}(\rho) \iff \forall\,\rho',\, F_{\mathrm{L}}(\rho') + \int v\rho' \ge F_{\mathrm{L}}(\rho) + \int v\rho \iff F_{\mathrm{L}}(\rho) + \int v\rho = E(v)$，即 $\rho$ 为系综基态密度。
 \end{proof}
 
 实用 DFT 通过 Kohn--Sham 轨道分解将主体动能精确剥离；而在相反的强关联半经典极限 $\hbar \to 0$ 下，库仑排斥将泛函精确转化为多边缘最优传输问题。
 
 \begin{proposition}[Kohn--Sham 分解与强关联 SCE-DFT 的多边缘最优传输等价]\label{prop:ch9-ks-sce}\idxtarget{idx:ch9-kohn-sham}
 \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-  \item \textbf{（Kohn--Sham 方程）} 定义无相互作用动能泛函 $T_s(\rho) \coloneqq \inf\{\Tr(-\frac{1}{2}\Delta\gamma) : \gamma \in \mathcal{K}_N,\ \rho_\gamma = \rho\}$ 与\term{交换关联泛函} $E_{\mathrm{xc}}(\rho) \coloneqq F_{\mathrm{L}}(\rho) - T_s(\rho) - D(\rho, \rho)$。设非相互作用 $v$-可表示性与泛函导数 $v_{\mathrm{xc}}[\rho] \coloneqq \frac{\delta E_{\mathrm{xc}}}{\delta \rho}$ 存在，则极小化 \eqref{eq:ch9-fm-duality} 等价于自洽求解 \term{Kohn--Sham 方程}：
+  \item \textbf{（Kohn--Sham 方程）} 定义无相互作用动能泛函 $T_s(\rho) \coloneqq \inf\{\Tr(-\frac{1}{2}\Delta\gamma) : \gamma \in \mathcal{K}_N,\ \rho_\gamma = \rho\}$ 与\term{交换关联泛函} $E_{\mathrm{xc}}(\rho) \coloneqq F_{\mathrm{L}}(\rho) - T_s(\rho) - D(\rho, \rho)$。设非相互作用 $v$-可表示性与泛函导数 $v_{\mathrm{xc}}[\rho] \coloneqq \frac{\delta E_{\mathrm{xc}}}{\delta \rho}$ 存在，则极小化 \eqref{eq:ch9-fm-duality} 要求自洽求解 \term{Kohn--Sham 方程}：
   \begin{equation}\label{eq:ch9-ks-eq}
     \left(-\frac{1}{2}\Delta + v(x) + \int_{\R^3}\frac{\rho(y)}{\abs{x-y}}\,\dd y + v_{\mathrm{xc}}[\rho](x)\right)\phi_i(x) = \varepsilon_i\phi_i(x),
   \end{equation}
-  $\rho(x) = \sum_{i=1}^N \abs{\phi_i(x)}^2$。代表性近似包括\term{局域密度近似}（LDA）：$E_{\mathrm{xc}}^{\mathrm{LDA}}(\rho) = \int \rho(x)\varepsilon_{\mathrm{xc}}^{\mathrm{unif}}(\rho(x))\,\dd x$（三维均匀气 Dirac 交换密度 $\varepsilon_x^{\mathrm{unif}}(\rho) = -\frac{3}{4}(3/\pi)^{1/3}\rho^{1/3}$）与\term{广义梯度近似}（GGA）：$E_{\mathrm{xc}}^{\mathrm{GGA}}(\rho) = \int f(\rho, \abs{\nabla\rho})\,\dd x$。
-  \item \textbf{（SCE-DFT 与多边缘最优传输等价）} 记动能带系数 $\hbar^2$ 的 Lieb 泛函为 $F_{\mathrm{L}}^\hbar(\rho)$。在强关联极限 $\hbar \to 0$ 下，
+  按能量从低到高填充，$\rho(x)=\sum_i n_i\abs{\phi_i(x)}^2$，其中 $0\le n_i\le1$、$\sum_i n_i=N$，费米能级简并时允许分数占据。代表性近似包括\term{局域密度近似}（LDA）：$E_{\mathrm{xc}}^{\mathrm{LDA}}(\rho) = \int \rho(x)\varepsilon_{\mathrm{xc}}^{\mathrm{unif}}(\rho(x))\,\dd x$（三维均匀气 Dirac 交换密度 $\varepsilon_x^{\mathrm{unif}}(\rho) = -\frac{3}{4}(3/\pi)^{1/3}\rho^{1/3}$）与\term{广义梯度近似}（GGA）：$E_{\mathrm{xc}}^{\mathrm{GGA}}(\rho) = \int f(\rho, \abs{\nabla\rho})\,\dd x$。
+  \item \textbf{（SCE-DFT 与多边缘最优传输等价）} 对 $\rho\in\mathcal I_N$，记动能带系数 $\hbar^2$ 的 Lieb 泛函为 $F_{\mathrm{L}}^\hbar(\rho)$。在强关联极限 $\hbar \to 0$ 下，
   \begin{equation}\label{eq:ch9-sce-mot}
     \lim_{\hbar \to 0} F_{\mathrm{L}}^\hbar(\rho)
     = V_{\mathrm{ee}}^{\mathrm{SCE}}(\rho)
     \coloneqq \inf_{\Prob \in \Pi_N(\rho/N)} \int_{\R^{3N}} \sum_{1 \le i < j \le N}\frac{1}{\abs{x_i - x_j}}\,\dd\Prob,
   \end{equation}
-  其中 $\Pi_N(\rho/N)$ 是各单边际均等于 $\frac{\rho}{N}\,\dd x$ 的对称 $N$ 粒子概率测度集——即库仑排斥代价下的\term{多边缘最优传输}（multi-marginal optimal transport，衔接卷十第~16 章），其 Kantorovich 对偶势恰为强关联有效势 $u^* = \frac{\delta V_{\mathrm{ee}}^{\mathrm{SCE}}}{\delta \rho}$。
-  \item \textbf{（一维两电子精确共动映射）} 在 $\R$ 上，对正连续密度 $\rho$（$\int_\R \rho = 2$，累积分布 $F(x) \coloneqq \frac{1}{2}\int_{-\infty}^x\rho(t)\,\dd t$）及严格凸递减势 $w(\abs{x-y})$（$w' < 0,\ w'' > 0$），\eqref{eq:ch9-sce-mot} 的唯一最优传输计划支集集中在确定性\term{共动映射} $y = T(x) \coloneqq F^{-1}\bigl((F(x) + \tfrac{1}{2})\bmod 1\bigr)$ 的图上。
+  其中 $\Pi_N(\rho/N)$ 是各单边际均等于 $\frac{\rho}{N}\,\dd x$ 的对称 $N$ 粒子概率测度集——即库仑排斥代价下的\term{多边缘最优传输}（multi-marginal optimal transport，衔接卷十第~16 章），其 Kantorovich 对偶最优势是 $V_{\mathrm{ee}}^{\mathrm{SCE}}$ 在 $\rho$ 处的次梯度，可微时给出泛函导数（相差常数）。
+  \item \textbf{（一维两电子精确共动映射）} 在 $\R$ 上，对正连续密度 $\rho$（$\int_\R \rho = 2$，累积分布 $F(x) \coloneqq \frac{1}{2}\int_{-\infty}^x\rho(t)\,\dd t$）及有下界的严格凸递减势 $w(\abs{x-y})$（$w' < 0,\ w'' > 0$），\eqref{eq:ch9-sce-mot} 的唯一最优传输计划支集集中在确定性\term{共动映射} $y = T(x) \coloneqq F^{-1}\bigl((F(x) + \tfrac{1}{2})\bmod 1\bigr)$ 的图上。
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) 将 $F_{\mathrm{L}} = T_s + D + E_{\mathrm{xc}}$ 代入 \eqref{eq:ch9-fm-duality}，对正交轨道 $\{\phi_i\}_{i=1}^N$（约束 $\braket{\phi_i}{\phi_j} = \delta_{ij}$）变分并酉对角化乘子矩阵即得 \eqref{eq:ch9-ks-eq}。
-(2) 由动能非负，任意 $\Gamma \in \mathcal{D}_N$ 诱导的对称概率测度 $\Prob_\Gamma \in \Pi_N(\rho/N)$ 立即给出 $F_{\mathrm{L}}^\hbar(\rho) \ge V_{\mathrm{ee}}^{\mathrm{SCE}}(\rho)$；反之，将任意 $\Prob \in \Pi_N(\rho/N)$ 与尺度 $\hbar^{1/2}$ 高斯核卷积，将边际密度校正回 $\rho$ 后构造反对称化波包，在远离对角集处交换干涉指数衰减而动能趋零，即证上界收敛。
+(1) 在 $\mathcal K_N$ 上极小化 $\Tr(-\tfrac12\Delta\gamma)+\int v\rho_\gamma+D(\rho_\gamma,\rho_\gamma)+E_{\mathrm{xc}}(\rho_\gamma)$。沿极小元至任一容许矩阵的线段取单侧导数，知极小元也使由 \eqref{eq:ch9-ks-eq} 左端算子给出的线性单体能量最小。谱变分原理即给出轨道方程与占据规则。
+(2) 由动能非负，任意 $\Gamma \in \mathcal{D}_N$ 诱导的对称概率测度 $\Prob_\Gamma \in \Pi_N(\rho/N)$ 立即给出 $F_{\mathrm{L}}^\hbar(\rho) \ge V_{\mathrm{ee}}^{\mathrm{SCE}}(\rho)$；反向采用 Lewin 的保持边际的混合态构造。库仑最优计划的支集与碰撞对角集相距一个正距离，故在尺度 $\varepsilon$ 充分小时可用支集互不相交的局域波包作反对称化。保持原边际的正则化给出库仑能误差 $O(\varepsilon^2)$ 与动能上界 $O(\hbar^2(1+\varepsilon^{-2}))$。取 $\varepsilon=\sqrt{\hbar}$ 即得上界。
 (3) 记中位数 $a \coloneqq F^{-1}(1/2)$，则 $T$ 为保测对合映射，将 $(-\infty, a)$ 单调递增映至 $(a, \infty)$。构造 Kantorovich 对偶势 $u \in C(\R) \cap C^1(\R\setminus\{a\})$ 使 $u'(x) = -w'(T(x)-x) > 0$（$x < a$）且 $u'(x) = w'(x - T(x)) < 0$（$x > a$），调节常项使 $u(x) + u(T(x)) = w(\abs{x - T(x)})$（对 $x < a$ 求导得 $u'(x) + u'(T(x))T'(x) - w'(T(x)-x)(T'(x)-1) \equiv 0$，故全直线成立）。检验 $g_x(y) \coloneqq u(x) + u(y) - w(\abs{x-y}) \le 0$：固定 $x < a$，在 $(a, \infty)$ 上 $g_x'(y) = w'(y - T(y)) - w'(y - x)$，由 $T$ 递增及 $w'' > 0$ 知其在 $(a, T(x))$ 正、在 $(T(x), \infty)$ 负，故在 $y = T(x)$ 处取唯一最大值 $0$；在 $(x, a)$ 上 $g_x'(y) = -w'(T(y)-y) - w'(y-x) > 0$，故 $g_x(y) < g_x(a) < 0$；对 $y < x < a$ 由对称性 $g_x(y) = g_y(x) < 0$，同理可证 $a < x < y$ 时 $g_x(y) < 0$。故 $u$ 对偶容许且在 $\Prob_T = (\id, T)_\#(\frac{\rho}{2}\,\dd x)$ 支集上取等，证毕最优性。
 \end{proof}
 
 \begin{pitfall}[量子多体、Hartree--Fock 与 DFT 中的四类常见误区]
 \begin{enumerate}
   \item \textbf{混淆第一类与第二类物质稳定性}：单原子下有界仅依赖不确定性原理，对玻色子亦成立；真正阻止宏观坍缩的是与粒子数成线性比例的第二类稳定性 \eqref{eq:ch9-second-stability}，它高度依赖 Pauli 原理与 Lieb--Thirring 动能下界。
-  \item \textbf{误将受限 Hartree--Fock（RHF）用于化学键大距离离解}：对闭壳层 $\mathrm{H}_2$，RHF 强制双电子共享同一成键轨道，$R \to \infty$ 时混入 $50\%$ 离子项 $\mathrm{H}^+\mathrm{H}^- + \mathrm{H}^-\mathrm{H}^+$，离解能高估逾 $0.33$ Hartree；破缺对称 UHF 恢复精确离解能却引入自旋污染 $\langle \hat{S}^2 \rangle \to 1$（习题~\ref{ex:ch9-6}）。
+  \item \textbf{误将受限 Hartree--Fock（RHF）用于化学键大距离离解}：对闭壳层 $\mathrm{H}_2$，RHF 强制双电子共享同一成键轨道，$R \to \infty$ 时混入 $50\%$ 离子项 $\mathrm{H}^+\mathrm{H}^- + \mathrm{H}^-\mathrm{H}^+$，在习题的 STO-3G 最小基中，大距离总能高出同基组孤立原子极限逾 $0.33$ Hartree；破缺对称 UHF 恢复同基组的离解极限却引入自旋污染 $\langle \hat{S}^2 \rangle \to 1$（习题~\ref{ex:ch9-6}）。
   \item \textbf{在 GP 极限中用裸势积分替代散射长度，或将理想 BEC 混同超流体}：短程关联洞将相互作用重整化为 $4\pi a = \int v f < \int v$；同时理想玻色气体虽具 BEC，其抛物色散给出 Landau 临界速度 $v_c = 0$，绝非超流体。
   \item \textbf{误把 Kohn--Sham 特征值等同于准粒子激发能}：除精确泛函下的最高占据轨道（$\varepsilon_{\mathrm{HOMO}} = -I$）外，Kohn--Sham 特征值仅为辅助无相互作用体系的乘子；半局域 LDA/GGA 还存在残余自相互作用误差与导数不连续性缺失。
 \end{enumerate}
 \end{pitfall}
 
-以下自包含 Python 脚本同步完成两项核心数值实验：(a) 向量化实现 STO-3G 最小基组受限 Hartree--Fock（RHF）求解器，计算氦原子与 $\mathrm{H}_2$ 势能曲线并暴露 RHF 拉键离解失效；(b) 对一维软库仑两电子氦模型执行稀疏精确对角化，并与纯 Hartree 及第一性原理一维 Kohn--Sham LDA 对比总能量与密度 $L^1$ 误差。
+以下自包含 Python 脚本同步完成两项核心数值实验：(a) 向量化实现 STO-3G 最小基组受限 Hartree--Fock（RHF）求解器，计算氦原子与 $\mathrm{H}_2$ 势能曲线并暴露 RHF 拉键离解失效；(b) 对一维软库仑两电子氦模型执行稀疏精确对角化，并与纯 Hartree 及仅含交换项的一维 Kohn--Sham LDA 对比总能量与密度 $L^1$ 误差。
 
 \begin{codemirror}[Python（NumPy / SciPy）：STO-3G RHF 与 1D 软库仑 Kohn--Sham LDA]
 \begin{pythoncode}
@@ -574,5 +574,5 @@ assert err_lda < 0.02 and err_har > 10.0 * err_lda and abs(E_lda - E_ex) < 0.10
   \item \label{ex:ch9-3}\med 考察单原子（核电荷 $Z > 0$ 置于原点）的 Thomas--Fermi 泛函 \eqref{eq:ch9-tf-func}（$U_{\mathrm{nn}} = 0$）。(1) 施加伸缩变换 $\rho(x) = Z^2 \rho_1(Z^{1/3} x)$，严格证明中性原子基态能量按 $E^{\mathrm{TF}}(Z) = Z^{7/3} E^{\mathrm{TF}}(1) = -c_0 Z^{7/3}$（$c_0 > 0$）标度且特征原子半径按 $Z^{-1/3}$ 收缩；(2) 对唯一极小元施加保质量伸缩 $\rho_\lambda(x) \coloneqq \lambda^3 \rho^{\mathrm{TF}}(\lambda x)$，严格导出 Thomas--Fermi 位力定理 $2 T^{\mathrm{TF}} + V_{\mathrm{ne}}^{\mathrm{TF}} + V_{\mathrm{ee}}^{\mathrm{TF}} = 0$ 与 $E^{\mathrm{TF}} = -T^{\mathrm{TF}}$。
   \item \label{ex:ch9-4}\med 考虑双模挤压玻色哈密顿量 $H \coloneqq \omega_1 a_1^* a_1 + \omega_2 a_2^* a_2 + g(a_1^* a_2^* + a_1 a_2)$（$\omega_1, \omega_2 > 0$，$g \in \R$，$[a_i, a_j^*] = \delta_{ij}$）。构造双模 Bogoliubov 变换 $b_1 = u a_1 + v a_2^*$、$b_2 = u a_2 + v a_1^*$（$u = \cosh\theta,\ v = \sinh\theta$）将 $H$ 对角化：证明 $H$ 具有严格正准粒子能隙的充要条件为 $\abs{g} < \sqrt{\omega_1\omega_2}$（下有界充要条件为 $\abs{g} \le \sqrt{\omega_1\omega_2}$），求准粒子频率 $\tilde{\omega}_1, \tilde{\omega}_2$、基态能量 $E_0$ 以及新真空态 $\ket{\Omega_\theta}$ 中的平均原始玻色子数 $\langle \Omega_\theta \vert a_1^* a_1 + a_2^* a_2 \vert \Omega_\theta \rangle$。
   \item \label{ex:ch9-5}\hard 仅从 Lieb 泛函的定义 \eqref{eq:ch9-flieb}（$F_{\mathrm{L}}(\rho) = \sup_{v \in X^*}\{E(v) - \int_{\R^3} v\rho\}$，$X = L^1(\R^3) \cap L^3(\R^3)$）出发，不预设定理~\ref{thm:ch9-lieb-duality}(2)，严格证明：(1) $F_{\mathrm{L}}$ 在 $X$ 上凸且关于弱拓扑 $\sigma(X, X^*)$ 下半连续；(2) 若 $\rho < 0$ 在正测度集上成立或 $\int_{\R^3}\rho \neq N$，则 $F_{\mathrm{L}}(\rho) = +\infty$；(3) 若 $F_{\mathrm{L}}(\rho) < \infty$，利用势 $v_u \coloneqq \frac{\Delta u}{2u}$（$u > 0$，$u - \delta \in C_c^\infty(\R^3)$）与基态表示恒等式直接证明 $F_{\mathrm{L}}(\rho) \ge \frac{1}{2}\int_{\R^3}\abs{\nabla\sqrt{\rho}}^2\,\dd x$，从而 $\rho \in \mathcal{I}_N$。
-  \item \label{ex:ch9-6}\codeex 编写自包含 Python（NumPy / SciPy）程序，在 STO-3G 最小基组（$\zeta = 1.24$）下同步实现 $\mathrm{H}_2$ 分子的受限 Hartree--Fock（RHF）与破缺对称非受限 Hartree--Fock（UHF）自洽场求解器。扫描键长 $R \in [1.0, 10.0]$ Bohr，二分定位 Coulson--Fischer 分岔点 $R_{\mathrm{CF}}$，定量验证：(1) 在 $R = 10.0$ Bohr 时 RHF 能量高出双孤立氢原子极限 $2 E_{\mathrm{STO-3G}}(\mathrm{H})$ 逾 $0.33$ Hartree；(2) UHF 在 $R < R_{\mathrm{CF}}$ 时与 RHF 重合，在 $R > R_{\mathrm{CF}}$ 时自发破缺并精确收敛至 $2 E_{\mathrm{STO-3G}}(\mathrm{H})$（误差 $< 10^{-5}$ Hartree），同时自旋污染 $\langle \hat{S}^2 \rangle = 1 - \Tr(P^\alpha S P^\beta S) \to 1$。
+  \item \label{ex:ch9-6}\codeex 编写自包含 Python（NumPy / SciPy）程序，在 STO-3G 最小基组（$\zeta = 1.24$）下同步实现 $\mathrm{H}_2$ 分子的受限 Hartree--Fock（RHF）与破缺对称非受限 Hartree--Fock（UHF）自洽场求解器。扫描键长 $R \in [1.0, 10.0]$ Bohr，二分定位 Coulson--Fischer 分岔点 $R_{\mathrm{CF}}$，定量验证：(1) 在 $R = 10.0$ Bohr 时 RHF 能量高出双孤立氢原子极限 $2 E_{\mathrm{STO-3G}}(\mathrm{H})$ 逾 $0.33$ Hartree；(2) UHF 在 $R < R_{\mathrm{CF}}$ 时与 RHF 重合，在 $R > R_{\mathrm{CF}}$ 时自发破缺，至 $R=10.0$ Bohr 时能量接近 $2 E_{\mathrm{STO-3G}}(\mathrm{H})$（误差 $< 10^{-5}$ Hartree），同时自旋污染 $\langle \hat{S}^2 \rangle = 1 - \Tr(P^\alpha S P^\beta S) \to 1$。
 \end{exercises}

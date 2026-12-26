@@ -19,7 +19,7 @@
     = \frac{1}{\pi}\operatorname{Re}\!\int_0^\infty e^{-(t + ix)\theta}\,\dd\theta
     = \frac{t}{\pi(t^2 + x^2)}.
   \]
-  当 $t = 1$ 时，$f_{C_1}(x) = \frac{1}{\pi(1 + x^2)}$。因为 $|x|^p (1 + x^2)^{-1} \sim |x|^{p - 2}$（$|x| \to \infty$），绝对矩积分 $\E[|C_1|^p] = \frac{2}{\pi}\int_0^\infty \frac{x^p}{1 + x^2}\,\dd x$ 收敛当且仅当 $p - 2 < -1$，即 $p \in (-1, 1)$（对正指数 $p > 0$ 为 $0 < p < 1$）；特别地，均值与方差均不存在。
+  当 $t = 1$ 时，$f_{C_1}(x) = \frac{1}{\pi(1 + x^2)}$。因为 $|x|^p (1 + x^2)^{-1} \sim |x|^{p - 2}$（$|x| \to \infty$），绝对矩积分 $\E[|C_1|^p] = \frac{2}{\pi}\int_0^\infty \frac{x^p}{1 + x^2}\,\dd x$ 收敛须同时满足原点处 $p>-1$ 与无穷远处 $p-2<-1$，这两条件也充分，即 $p \in (-1, 1)$（对正指数 $p > 0$ 为 $0 < p < 1$）；特别地，均值与方差均不存在。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-2}]
@@ -55,7 +55,7 @@
 \begin{solution}[\ref{ex:ch9-3}]
   对任意 $u \in \Sch(\R^d)$，按给定 Fourier 约定，Plancherel 定理为 $\int_{\R^d} |f(x)|^2\,\dd x = (2\pi)^{-d}\int_{\R^d} |\widehat{f}(\xi)|^2\,\dd\xi$。令平移差分 $f_h(x) \coloneqq u(x + h) - u(x)$，则 $\widehat{f_h}(\xi) = (e^{i\xi\cdot h} - 1)\widehat{u}(\xi)$，且 $|e^{i\xi\cdot h} - 1|^2 = 2\bigl(1 - \cos(\xi\cdot h)\bigr)$。令 $y = x + h$ 并应用 Tonelli 定理与 Plancherel 定理：
   \begin{align*}
-    \frac{1}{2}\iint_{\R^d \times \R^d} \frac{(u(x) - u(y))^2}{|x - y|^{d+\alpha}}\,\dd x\,\dd y
+    \frac{1}{2}\iint_{\R^d \times \R^d} \frac{|u(x) - u(y)|^2}{|x - y|^{d+\alpha}}\,\dd x\,\dd y
     &= \frac{1}{2}\int_{\R^d} \frac{\dd h}{|h|^{d+\alpha}}\int_{\R^d} |u(x + h) - u(x)|^2\,\dd x \\
     &= \frac{1}{(2\pi)^d}\int_{\R^d} |\widehat{u}(\xi)|^2 I(\xi)\,\dd\xi,
   \end{align*}
@@ -81,7 +81,7 @@
   \]
   从而 $I(e_1) = \frac{\pi^{d/2}\Gamma(1 - \alpha/2)}{\alpha 2^{\alpha - 1}\Gamma((d+\alpha)/2)}$。令 $c_{d,\alpha} \coloneqq I(e_1)^{-1} = \frac{\alpha 2^{\alpha - 1}\Gamma((d+\alpha)/2)}{\pi^{d/2}\Gamma(1 - \alpha/2)}$，即有
   \[
-    \frac{c_{d,\alpha}}{2}\iint_{\R^d\times\R^d} \frac{(u(x)-u(y))^2}{|x-y|^{d+\alpha}}\,\dd x\,\dd y
+    \frac{c_{d,\alpha}}{2}\iint_{\R^d\times\R^d} \frac{|u(x)-u(y)|^2}{|x-y|^{d+\alpha}}\,\dd x\,\dd y
     = \frac{1}{(2\pi)^d}\int_{\R^d} |\xi|^\alpha |\widehat{u}(\xi)|^2\,\dd\xi
     = \bigl\langle (-\Delta)^{\alpha/2} u,\, u\bigr\rangle_{L^2}.
   \]
@@ -99,7 +99,7 @@
          = \frac{1}{4\pi}\ln\!\left(1 + \frac{4\pi^2 N^2}{m^2}\right) + O(1)
          = \frac{1}{2\pi}\ln N + O(1).
   \end{align*}
-  故 $C_N = \Theta(\ln N) \to \infty$。特别地，$\E[\langle X_N^2, 1\rangle] = C_N \to \infty$，说明不减常数时 $X_N^2$ 在分布意义下发散。
+  故 $C_N = \Theta(\ln N) \to \infty$。特别地，$\E[\langle X_N^2, 1\rangle] = C_N \to \infty$，而下文 (b) 取 $n=0$ 给出方差至多 $2\sum_k\sigma_k^4<\infty$。由 Chebyshev 不等式，$\langle X_N^2,1\rangle$ 依概率趋于 $+\infty$，故 $X_N^2$ 不能依概率收敛为随机分布。
 
   (b) 记 $\widehat{X}_k \coloneqq \sigma_k \xi_k$，则 $\E[\widehat{X}_k \widehat{X}_\ell] = \delta_{k+\ell,0}\,\sigma_k^2$。展开 Wick 平方的 Fourier 系数：
   \[
@@ -151,19 +151,19 @@
     = (-d - 2\kappa) - \left(-\frac{d+2}{2} - \kappa\right)
     = 1 - \frac{d}{2} - \kappa.
   \]
-  当 $d = 1$ 且取 $\kappa < \frac{1}{2}$ 时，$\Delta_{\mathrm{tree}} = \frac{1}{2} - \kappa > 0$，故任意给定阈值 $\gamma$ 以下仅存在有限个树符号，模型空间各齐次层有限维且 $A$ 无聚点。反之当 $d = 2$ 时，形式齐次度增量 $1 - \frac{d}{2} = 0$（计入 $-\kappa$ 甚至为 $-\kappa < 0$），沿链条 $\Xi \to (\mathcal{I}'(\Xi))^2 \to \mathcal{I}'(\Xi)\mathcal{I}'((\mathcal{I}'(\Xi))^2) \to \cdots$ 生成无穷多个齐次度均为 $-2$（或向 $-\infty$ 漂移）的树符号，破坏了 $A$ 下有界且每层有限维的正则性结构基石。
+  当 $d = 1$ 且取 $\kappa < \frac{1}{2}$ 时，$\Delta_{\mathrm{tree}} = \frac{1}{2} - \kappa > 0$，故任意给定阈值 $\gamma$ 以下仅存在有限个树符号，模型空间各齐次层有限维且 $A$ 无聚点。反之当 $d = 2$ 时，形式齐次度增量 $1 - \frac{d}{2} = 0$（计入 $-\kappa$ 甚至为 $-\kappa < 0$），沿链条 $\Xi \to (\mathcal{I}'(\Xi))^2 \to \mathcal{I}'(\Xi)\mathcal{I}'((\mathcal{I}'(\Xi))^2) \to \cdots$ 生成无穷多个齐次度均为 $-2$（或向 $-\infty$ 漂移）的树符号，使常规的亚临界构造无法在有限阶截断中只保留有限个符号。
 
-  (c) 在 $d = 1$ 中，记 $|\Xi| = -\frac{3}{2} - \kappa$、$|\mathcal{I}'(\Xi)| = -\frac{1}{2} - \kappa$（$\mathcal{I}'$ 提升齐次度 $+1$）。按齐次度从小到大，1D KPZ 方程右端 $(\partial_x h)^2 + \Xi$ 展开出的前四个负齐次度核心树符号依次为：
+  (c) 在 $d = 1$ 中，记 $|\Xi| = -\frac{3}{2} - \kappa$、$|\mathcal{I}'(\Xi)| = -\frac{1}{2} - \kappa$（$\mathcal{I}'$ 提升齐次度 $+1$）。仅计噪声叶与二元分叉，按分叉次数从少到多，1D KPZ 方程右端 $(\partial_x h)^2 + \Xi$ 展开出的前四组负齐次度核心树符号依次为：
   \begin{enumerate}[leftmargin=1.8em]
     \item $\Xi$：齐次度 $-\frac{3}{2} - \kappa$；
     \item $\bigl(\mathcal{I}'(\Xi)\bigr)^2$：齐次度 $-1 - 2\kappa$；
-    \item $\mathcal{I}'(\Xi)\,\mathcal{I}'\bigl((\mathcal{I}'(\Xi))^2\bigr)$（与单因子项 $\mathcal{I}'(\Xi)$ 同级）：齐次度 $-\frac{1}{2} - 3\kappa$（单因子 $\mathcal{I}'(\Xi)$ 为 $-\frac{1}{2} - \kappa$）；
+    \item $\mathcal{I}'(\Xi)\,\mathcal{I}'\bigl((\mathcal{I}'(\Xi))^2\bigr)$：齐次度 $-\frac{1}{2} - 3\kappa$（单因子 $\mathcal{I}'(\Xi)$ 为 $-\frac{1}{2} - \kappa$）；
     \item $\bigl(\mathcal{I}'((\mathcal{I}'(\Xi))^2)\bigr)^2$ 与 $\mathcal{I}'(\Xi)\,\mathcal{I}'\bigl(\mathcal{I}'(\Xi)\,\mathcal{I}'((\mathcal{I}'(\Xi))^2)\bigr)$：齐次度均为 $-4\kappa$。
   \end{enumerate}
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-6}]
-  对 $\alpha = 1/2, \beta = 1$，取 $B_{\alpha,\beta} = \alpha^{-1}\arctan(\beta\tan(\frac{\pi\alpha}{2})) = \frac{\pi}{2}$ 与 $S_{\alpha,\beta} = (1 + \beta^2\tan^2(\frac{\pi\alpha}{2}))^{1/(2\alpha)} = 2$，一般 CMS 抽样公式对 $t = 1$ 生成 $1/2$-稳定下属过程变量 $\tau_1$，其精确分布与标准布朗运动首达水平 $1$ 的首达时 $T_1 \stackrel{d}{=} 1/Z^2$ 完全一致。在一维布朗路径模拟中，若相邻网格点均满足 $b_0, b_1 < 1$，步内布朗桥越过水平 $1$ 的精确概率为 $\exp\bigl(-2(1 - b_0)(1 - b_1)/\Delta t\bigr)$，加入该修正可消除离散网格对首达时的系统高估。自包含验证程序如下：
+  对 $\alpha = 1/2, \beta = 1$，取 $B_{\alpha,\beta} = \alpha^{-1}\arctan(\beta\tan(\frac{\pi\alpha}{2})) = \frac{\pi}{2}$ 与 $S_{\alpha,\beta} = (1 + \beta^2\tan^2(\frac{\pi\alpha}{2}))^{1/(2\alpha)} = 2$，一般 CMS 抽样公式对 $t = 1$ 生成 $1/2$-稳定下属过程变量 $\tau_1$，其精确分布与标准布朗运动首达水平 $1$ 的首达时 $T_1 \stackrel{d}{=} 1/Z^2$ 完全一致。在一维布朗路径模拟中，若相邻网格点均满足 $b_0, b_1 < 1$，步内布朗桥越过水平 $1$ 的精确概率为 $\exp\bigl(-2(1 - b_0)(1 - b_1)/\Delta t\bigr)$，加入该修正即可准确判定首达时所在的网格区间。以区间中点近似首达时不影响网格端点上的分布函数估计。自包含验证程序如下：
 
 \begin{pythoncode}
 import numpy as np
@@ -194,10 +194,10 @@ def levy_pdf(s):
 ks_cms = stats.kstest(tau_cms, levy_cdf)
 cnt, ed = np.histogram(tau_cms, bins=40, range=(0.1, 6.0))
 emp_pdf = cnt / (M_cms * np.diff(ed))
-xc = 0.5 * (ed[:-1] + ed[1:])
-l1_cms = float(np.sum(np.abs(emp_pdf - levy_pdf(xc))
-                      * np.diff(ed)))
-assert ks_cms.statistic < 0.01 and l1_cms < 0.03
+width = np.diff(ed)
+pts = ed[:-1, None] + (np.arange(256) + 0.5) * width[:, None] / 256
+l1_cms = float(width @ np.abs(emp_pdf[:, None] - levy_pdf(pts)).mean(axis=1))
+assert ks_cms.statistic < 0.01 and l1_cms < 0.04
 print(f"CMS 1/2-stable: KS={ks_cms.statistic:.4f} "
       f"(p={ks_cms.pvalue:.3f}) L1={l1_cms:.4f}")
 
@@ -252,9 +252,9 @@ print(f"Subord BM -> Cauchy: KS={ks_c.statistic:.4f} "
 
 \textbf{实际运行输出与解读}：
 \begin{verbatim}
-CMS 1/2-stable: KS=0.0028 (p=0.557) L1=0.0143
+CMS 1/2-stable: KS=0.0028 (p=0.557) L1=0.0343
 BM hit: max_CDF_err=0.0064 P(T<=1)=0.3169 (th=0.3173)
 Subord BM -> Cauchy: KS=0.0019 (p=0.933)
 \end{verbatim}
-实验精确验证了三者等价性：(1) CMS 生成的 $80{,}000$ 个 $1/2$-稳定下属过程样本与精确 L\'evy 分布的 KS 统计量仅为 $0.0028$（$p = 0.557$），直方图与 L\'evy 密度在 $[0.1, 6.0]$ 上的 $L^1$ 误差仅为 $0.0143$；(2) $15{,}000$ 条布朗路径经步内桥修正后的首达时经验分布函数在跨度超过两百倍的 $7$ 个测试点上与 L\'evy 分布函数最大绝对误差仅 $0.0064$（$P(T_1 \le 1) = 0.3169$ 紧贴理论值 $0.3173$）；(3) 独立正态变量按 $\sqrt{\tau_1}$ 缩放后与标准 Cauchy 分布的 KS 统计量为 $0.0019$（$p = 0.933$），数值上直观印证了习题~\ref{ex:ch9-1} 的从属表示。
+实验结果与理论相符：(1) CMS 生成的 $80{,}000$ 个 $1/2$-稳定下属过程样本与精确 L\'evy 分布的 KS 统计量仅为 $0.0028$（$p = 0.557$），直方图与 L\'evy 密度在 $[0.1, 6.0]$ 上的 $L^1$ 误差按每箱 $256$ 个中点求积，约为 $0.0343$；(2) $15{,}000$ 条布朗路径经步内桥修正后的首达时经验分布函数在跨度为 $140$ 倍的 $7$ 个测试点上与 L\'evy 分布函数最大绝对误差仅 $0.0064$（$P(T_1 \le 1) = 0.3169$ 紧贴理论值 $0.3173$）；(3) 独立正态变量按 $\sqrt{\tau_1}$ 缩放后与标准 Cauchy 分布的 KS 统计量为 $0.0019$（$p = 0.933$），数值上直观印证了习题~\ref{ex:ch9-1} 的从属表示。
 \end{solution}

@@ -32,7 +32,7 @@
 >
 >   则称 $(H, H_0)$ 满足**渐近完备性**（asymptotic completeness）。
 
-由酉群性质，等式 $\psi = \Omega_\pm\psi_\pm$ 等价于 $\lim_{t\to\pm\infty}\|e^{-itH}\psi - e^{-itH_0}\psi_\pm\| = 0$，即初态 $\psi$ 在遥远过去（$t\to-\infty$，对应 $\Omega_-$）或遥远未来（$t\to+\infty$，对应 $\Omega_+$）渐近逼近自由演化态。物理文献亦常采用相反下标约定 $\widetilde{\Omega}_\pm \coloneqq \operatorname*{s-lim}_{t\to\mp\infty} e^{itH}e^{-itH_0}P_{\mathrm{ac}}(H_0)$（即 $\widetilde{\Omega}_\pm = \Omega_\mp$）；本章采用式 (8.1) 与卷三第 21 章保持一致，使从入射态到出射态的散射算子直接写作 $S = \Omega_+^*\Omega_-$。
+对 $\psi_\pm\in{\mathcal{H}}_{\mathrm{ac}}(H_0)$，由酉群性质，等式 $\psi = \Omega_\pm\psi_\pm$ 等价于 $\lim_{t\to\pm\infty}\|e^{-itH}\psi - e^{-itH_0}\psi_\pm\| = 0$，即初态 $\psi$ 在遥远过去（$t\to-\infty$，对应 $\Omega_-$）或遥远未来（$t\to+\infty$，对应 $\Omega_+$）渐近逼近自由演化态。物理文献亦常采用相反下标约定 $\widetilde{\Omega}_\pm \coloneqq \operatorname*{s-lim}_{t\to\mp\infty} e^{itH}e^{-itH_0}P_{\mathrm{ac}}(H_0)$（即 $\widetilde{\Omega}_\pm = \Omega_\mp$）；本章采用式 (8.1) 与卷三第 21 章保持一致，使从入射态到出射态的散射算子直接写作 $S = \Omega_+^*\Omega_-$。
 
 在讨论特定势函数的波算子之前，需先从纯谱论角度阐明“束缚态”与“逃逸态”的动力学对应，这就是 Ruelle–Amrein–Georgescu–Enss 定理。
 
@@ -65,7 +65,13 @@ $$
 
 再证式 (8.5) 正向：设 $\psi\in{\mathcal{H}}_{\mathrm{pp}}(H)$ 按标准正交特征基展开为 $\psi = \sum_{j=1}^\infty c_j \varphi_j$（$H\varphi_j = \lambda_j\varphi_j$），则 $e^{-itH}\psi = \sum_j c_j e^{-it\lambda_j}\varphi_j$。由一致有界性原理 $\sup_n \|K_n\| \le M < \infty$。对任意 $\varepsilon > 0$，先取 $N$ 使 $\sum_{j>N}|c_j|^2 < \varepsilon^2/(2(1+M))^2$；再由 $K_n\xrightarrow{\mathrm{s}} I$ 取 $n_0$ 使 $n\ge n_0$ 时 $\sum_{j=1}^N |c_j|\|(I-K_n)\varphi_j\| < \varepsilon/2$，从而对一切 $t\in{\mathbb{R}}$ 与 $n\ge n_0$ 有 $\|(I-K_n)e^{-itH}\psi\| < \varepsilon$。
 
-最后证反向：任取 $\psi = \psi_{\mathrm{pp}} + \psi_{\mathrm{c}}$。若 $\psi\notin{\mathcal{H}}_{\mathrm{c}}(H)$ 则 $\psi_{\mathrm{pp}}\neq 0$；由式 (8.5)，取足够大 $n$ 使 $\sup_t \|(I-K_n)e^{-itH}\psi_{\mathrm{pp}}\| \le \frac{1}{2}\|\psi_{\mathrm{pp}}\|$，从而 $\|K_n e^{-itH}\psi_{\mathrm{pp}}\| \ge \frac{1}{2}\|\psi_{\mathrm{pp}}\|$，结合 $K_n e^{-itH}\psi_{\mathrm{c}}$ 均方趋零得 $\liminf_{T\to\infty}\bigl(\frac{1}{T}\int_0^T \|K_n e^{-itH}\psi\|^2\,\mathrm{d} t\bigr)^{1/2} \ge \frac{1}{2}\|\psi_{\mathrm{pp}}\| > 0$。反之若 $\psi\notin{\mathcal{H}}_{\mathrm{pp}}(H)$ 则 $\psi_{\mathrm{c}}\neq 0$；对任意 $n$，
+最后证反向：任取 $\psi = \psi_{\mathrm{pp}} + \psi_{\mathrm{c}}$。若 $\psi\notin{\mathcal{H}}_{\mathrm{c}}(H)$ 则 $\psi_{\mathrm{pp}}\neq 0$；由式 (8.5)，取足够大 $n$ 使 $\sup_t \|(I-K_n)e^{-itH}\psi_{\mathrm{pp}}\| \le \frac{1}{2}\|\psi_{\mathrm{pp}}\|$，从而 $\|K_n e^{-itH}\psi_{\mathrm{pp}}\| \ge \frac{1}{2}\|\psi_{\mathrm{pp}}\|$，结合 $K_n e^{-itH}\psi_{\mathrm{c}}$ 均方趋零，由三角不等式得
+
+$$
+\liminf_{T\to\infty}\bigl(\frac{1}{T}\int_0^T \|K_n e^{-itH}\psi\|^2\,\mathrm{d} t\bigr)^{1/2} \ge \frac{1}{2}\|\psi_{\mathrm{pp}}\| > 0.
+$$
+
+反之若 $\psi\notin{\mathcal{H}}_{\mathrm{pp}}(H)$ 则 $\psi_{\mathrm{c}}\neq 0$；对任意 $n$，
 
 $$
 \sup_{t\in{\mathbb{R}}}\|(I-K_n)e^{-itH}\psi_{\mathrm{c}}\|
@@ -96,7 +102,7 @@ $$
 >
 >   则**Dollard 修正波算子** $\Omega_\pm^{\mathrm{D}} \coloneqq \operatorname*{s-lim}_{t\to\pm\infty} e^{itH} U_{\mathrm{D}}(t)$ 在 $L^2({\mathbb{R}}^3)$ 上存在、满足交织关系 $H\Omega_\pm^{\mathrm{D}} = \Omega_\pm^{\mathrm{D}} H_0$，且渐近完备（$\operatorname{Ran}\Omega_\pm^{\mathrm{D}} = {\mathcal{H}}_{\mathrm{c}}(H) = {\mathcal{H}}_{\mathrm{ac}}(H)$）。
 
-**证明.** (1) 令 $W(t) \coloneqq e^{itH}e^{-itH_0}$。对 $\phi\in\mathcal{D}$，强导数 $\frac{\mathrm{d}}{\mathrm{d} t}W(t)\phi = i e^{itH}V e^{-itH_0}\phi$ 在 $[t_0,\infty)$ 上 Bochner 可积；由 $e^{itH}$ 酉性，
+**证明（修正波算子的完备性引用 Dollard 定理）.** (1) 令 $W(t) \coloneqq e^{itH}e^{-itH_0}$。对 $\phi\in\mathcal{D}$，强导数 $\frac{\mathrm{d}}{\mathrm{d} t}W(t)\phi = i e^{itH}V e^{-itH_0}\phi$ 在 $[t_0,\infty)$ 上 Bochner 可积；由 $e^{itH}$ 酉性，
 
 $$
 \|W(t_2)\phi - W(t_1)\phi\| \le \int_{t_1}^{t_2}\|V e^{-isH_0}\phi\|\,\mathrm{d} s \xrightarrow{t_1,t_2\to\infty} 0.
@@ -111,7 +117,7 @@ $$
   = i e^{itH}\left(\frac{\gamma}{|x|} - \frac{\gamma}{2|p||t|}\right) U_{\mathrm{D}}(t)\phi.
 $$
 
-对 $\phi\in{\mathcal{S}}({\mathbb{R}}^3)$ 且 $0\notin\operatorname{supp}\widehat{\phi}$，波包集中在 $|x - 2pt| \lesssim |t|^{1/2}$，差项带来额外衰减，使 $\bigl\|\bigl(\gamma/|x| - \gamma/(2|p||t|)\bigr) U_{\mathrm{D}}(t)\phi\bigr\|_{L^2} = O(|t|^{-3/2}\ln|t|) \in L^1([1,\infty))$，故 $\Omega_\pm^{\mathrm{D}}$ 存在。又因 $\ln(4|t+s|H_0) - \ln(4|t|H_0) = O(|t|^{-1})\to 0$，立得交织关系 $e^{-isH}\Omega_\pm^{\mathrm{D}} = \Omega_\pm^{\mathrm{D}} e^{-isH_0}$。 $\blacksquare$
+对 $\phi\in{\mathcal{S}}({\mathbb{R}}^3)$ 且 $0\notin\operatorname{supp}\widehat{\phi}$，波包集中在 $|x - 2pt| \lesssim |t|^{1/2}$，差项带来额外衰减，使 $\bigl\|\bigl(\gamma/|x| - \gamma/(2|p||t|)\bigr) U_{\mathrm{D}}(t)\phi\bigr\|_{L^2} = O(|t|^{-3/2}\ln|t|) \in L^1([1,\infty))$，故 $\Omega_\pm^{\mathrm{D}}$ 存在。又因 $\ln(4|t+s|H_0) - \ln(4|t|H_0) = O(|t|^{-1})\to 0$，立得交织关系 $e^{-isH}\Omega_\pm^{\mathrm{D}} = \Omega_\pm^{\mathrm{D}} e^{-isH_0}$。若普通波算子也存在，则对任意 $\psi,\phi$，$\langle\Omega_\pm^{\mathrm D}\psi,\Omega_\pm\phi\rangle$ 等于 $\langle U_{\mathrm D}(t)\psi,e^{-itH_0}\phi\rangle$ 的极限。后者在动量表象中以 $1/|p|$ 为径向变量，由 Riemann–Lebesgue 引理趋零。由修正波算子完备性，普通波算子的值域既包含于 ${\mathcal{H}}_{\mathrm{ac}}(H)$ 又与之正交，这与其等距性矛盾。 $\blacksquare$
 
 波算子存在仅保证 $\operatorname{Ran}\Omega_\pm \subseteq {\mathcal{H}}_{\mathrm{ac}}(H)$；证明反向包含（渐近完备性）与排除奇异连续谱则困难得多。经典路径有二：一是基于微扰迹类的 Kato–Birman 纯算子论路线，二是 Enss 面向短程 Schrödinger 算子的几何相空间分离法。
 
@@ -135,7 +141,7 @@ $$
 \bigl\|\mathbf{1}_{|x|<2a|t|} e^{-itH_0} f(H_0) P_\pm\bigr\| \le C_N (1 + |t|)^{-N}, \qquad \pm t \ge 0. \tag{8.9}
 $$
 
-由此立得推论：$P_\mp f(H_0) e^{-itH_0} \xrightarrow{\mathrm{s}} 0$（$t\to\pm\infty$）。由式 (8.8) 与 Cook 判准可证 $\Omega_\pm$ 全空间存在；进一步将 $R_H(z)(\Omega_\pm - I)f(H_0)P_\pm = i\int_0^{\pm\infty} e^{isH} R_H(z) V e^{-isH_0} f(H_0) P_\pm\,\mathrm{d} s$ 按 $|x| < 2a|s|$ 与 $|x|\ge 2a|s|$ 拆分，配合式 (8.9)、式 (8.8) 及 $R_H(z)V R_{H_0}(z)$ 的紧性，由控制收敛定理证得**核心紧性**：
+由此立得推论：$P_\mp f(H_0) e^{-itH_0} \xrightarrow{\mathrm{s}} 0$（$t\to\pm\infty$）。由式 (8.8) 与 Cook 判准可证 $\Omega_\pm$ 全空间存在；进一步将 $R_H(z)(\Omega_\pm - I)f(H_0)P_\pm = i\int_0^{\pm\infty} e^{isH} R_H(z) V e^{-isH_0} f(H_0) P_\pm\,\mathrm{d} s$ 按 $|x| < 2a|s|$ 与 $|x|\ge 2a|s|$ 拆分，配合式 (8.9)、式 (8.8) 及 $R_H(z)V R_{H_0}(z)$ 的紧性，先得左端为紧算子。再用交织关系，将 $f(\lambda)$ 换作 $(\lambda-z)f(\lambda)$，并用预解式差紧及连续函数演算，得到**核心紧性**：
 
 $$
 (\Omega_\pm - I) f(H_0) P_\pm \quad \text{与} \quad f(H) - f(H_0) \quad \text{均为紧算子。} \tag{8.10}
@@ -173,8 +179,8 @@ $$
 >     \bigl\|(A^2 + I)^{-s/2} (H - \lambda \mp i\varepsilon)^{-1} (A^2 + I)^{-s/2}\bigr\| < \infty,
 > $$
 >
->   从而 $\sigma_{\mathrm{sc}}(H) \cap I = \emptyset$。对单体短程势 $H = -\Delta + V$ 取 $A = D$，由 $i[-\Delta, D] = 2(-\Delta)$ 立即在任意紧区间 $I \subset (0,\infty)$ 上验证式 (8.11)。
-> 2. **多通道 $N$-体散射与 Sigal–Soffer 渐近完备性**：考虑去除质心运动后的 $N$-体哈密顿量 $H = -\Delta_X + \sum_{1\le i<j\le N} V_{ij}(x_i - x_j)$（短程对势）。对粒子集 $\{1,\dots,N\}$ 的每一团簇划分 $a = \{C_1,\dots,C_k\}$（$k \ge 2$），拆出团簇间相互作用 $I_a \coloneqq \sum_{(i,j)\not\subset a} V_{ij}$ 与团簇哈密顿量 $H_a \coloneqq H - I_a = H^a \otimes I + I \otimes T_a$（$H^a$ 为内部哈密顿量，$T_a$ 为团簇间相对动能）。**散射通道**（scattering channel）$\alpha = (a, \eta_\alpha)$ 由划分 $a$ 及 $H^a$ 的归一化束缚态 $\eta_\alpha$（阈值 $E_\alpha \in \sigma_{\mathrm{pp}}(H^a)$，对应第 7 章 HVZ 阈值集 $\mathcal{T}$）确定，投影 $P_\alpha \coloneqq |\eta_\alpha\rangle\langle\eta_\alpha|\otimes I$。通道波算子 $\Omega_\alpha^\pm \coloneqq \operatorname*{s-lim}_{t\to\pm\infty} e^{itH} e^{-itH_a} P_\alpha$ 均存在且不同通道值域两两正交。借非阈值能量上的归纳 $N$-体 Mourre 估计与相空间传播观测量，Sigal–Soffer 证明了短程 $N$-体系统的**多通道渐近完备性**：
+>   从而 $\sigma_{\mathrm{sc}}(H) \cap I = \emptyset$。例如对光滑紧支势 $H = -\Delta + V$ 取 $A = D$，则 $i[H,D]=2H-2V-x\cdot\nabla V$。后两项在谱截断后为紧算子，从而在任意紧区间 $I \subset (0,\infty)$ 上验证式 (8.11)。
+> 2. **多通道 $N$-体散射与 Sigal–Soffer 渐近完备性**：考虑去除质心运动后的 $N$-体哈密顿量 $H = -\Delta_X + \sum_{1\le i<j\le N} V_{ij}(x_i - x_j)$（短程对势）。对粒子集 $\{1,\dots,N\}$ 的每一团簇划分 $a = \{C_1,\dots,C_k\}$（$k \ge 2$），拆出团簇间相互作用 $I_a \coloneqq \sum_{(i,j)\not\subset a} V_{ij}$ 与团簇哈密顿量 $H_a \coloneqq H - I_a = H^a \otimes I + I \otimes T_a$（$H^a$ 为内部哈密顿量，$T_a$ 为团簇间相对动能）。**散射通道**（scattering channel）$\alpha = (a, \eta_\alpha)$ 由划分 $a$ 及 $H^a$ 的点谱子空间中一组固定标准正交特征基的元素 $\eta_\alpha$（阈值 $E_\alpha \in \sigma_{\mathrm{pp}}(H^a)$，对应第 7 章 HVZ 阈值集 $\mathcal{T}$）确定，投影 $P_\alpha \coloneqq |\eta_\alpha\rangle\langle\eta_\alpha|\otimes I$。通道波算子 $\Omega_\alpha^\pm \coloneqq \operatorname*{s-lim}_{t\to\pm\infty} e^{itH} e^{-itH_a} P_\alpha$ 均存在且不同通道值域两两正交。借非阈值能量上的归纳 $N$-体 Mourre 估计与相空间传播观测量，Sigal–Soffer 证明了短程 $N$-体系统的**多通道渐近完备性**：
 >
 > $$
 > \bigoplus_{\alpha} \operatorname{Ran}\Omega_\alpha^+ = \bigoplus_{\alpha} \operatorname{Ran}\Omega_\alpha^- = {\mathcal{H}}_{\mathrm{c}}(H) = {\mathcal{H}}_{\mathrm{pp}}(H)^\perp. \tag{8.12}
@@ -187,7 +193,7 @@ $$
 当波算子 $\Omega_\pm$ 完备时，散射过程将遥远过去的自由入射态 $\psi_-$ 映为遥远未来的自由出射态 $\psi_+ = \Omega_+^*\Omega_-\psi_-$。为联系实验可测的微分截面、分波相移与复能量共振极点，需将时变算子转译为定态积分方程与解析函数理论。
 
 > [!IMPORTANT] 命题 8.6（散射算子幺正性、Lippmann–Schwinger 方程与光学定理）
-> 设三维短程势 $V\in L^1({\mathbb{R}}^3)\cap L^2({\mathbb{R}}^3)$（或 $|V(x)|\le C(1+|x|)^{-3-\varepsilon}$）使波算子完备，定义**散射算子**（scattering operator）$S \coloneqq \Omega_+^*\Omega_-$。则：
+> 设三维短程势 $V\in L^1({\mathbb{R}}^3)\cap L^2({\mathbb{R}}^3)$ 在无穷远满足 $|V(x)|\le C(1+|x|)^{-3-\varepsilon}$，且波算子完备，定义**散射算子**（scattering operator）$S \coloneqq \Omega_+^*\Omega_-$。则：
 >
 > 1. $S$ 为 $L^2({\mathbb{R}}^3)$ 上的酉算子且与 $H_0$ 对易（$S H_0 = H_0 S$），故在能量–方向直积分分解 $L^2({\mathbb{R}}^3) \cong \int_0^\infty L^2(\mathbb{S}^2)\,\mathrm{d} E$ 中纤维化为能量壳上的酉**$S$-矩阵**（$S$-matrix）$S(E)\in\mathcal{U}(L^2(\mathbb{S}^2))$（$E = k^2 > 0$）。
 > 2. 对入射波矢 $k\in{\mathbb{R}}^3$（$|k| = \sqrt{E}$），外行散射广义特征态 $\psi_k^+$ 满足**Lippmann–Schwinger 积分方程**：
@@ -217,7 +223,13 @@ $$
 
 (2) 自由预解式 $(H_0 - E - i0)^{-1}$ 的三维核为 $\frac{e^{i|k||x-y|}}{4\pi|x-y|}$，故式 (8.13) 等价于 $(-\Delta - k^2)\psi_k^+ = -V\psi_k^+$ 且散射部分满足 Sommerfeld 外行辐射条件。当 $|x|\to\infty$ 时，$|x-y| = |x| - \hat{x}\cdot y + O(|x|^{-1})$，代入式 (8.13) 即得远场渐近式与式 (8.14)。
 
-(3) 下面给出式 (8.16) 的两种等价证法。(a) **算子幺正性证法**：记球面算子 $(F(E)g)(\omega') \coloneqq \int_{\mathbb{S}^2} f(|k|\omega',|k|\omega)g(\omega)\,\mathrm{d}\omega$，则 $S(E) = I + \frac{i|k|}{2\pi}F(E)$。展开 $S(E)^*S(E) = I$ 得 $\frac{1}{2i}(F(E) - F(E)^*) = \frac{|k|}{4\pi} F(E)^* F(E)$，取积分核对角元 $\omega' = \omega = \hat{k}$ 即得式 (8.16)。(b) **概率流守恒证法**：由 $V, |k|^2 \in {\mathbb{R}}$，定态概率流 $j[\psi_k^+] \coloneqq 2\operatorname{Im}(\overline{\psi_k^+}\nabla\psi_k^+)$ 无散。对半径 $R\to\infty$ 的球 $B_R$ 用 Gauss 散度定理得 $\int_{\partial B_R}\operatorname{Im}(\overline{\psi_k^+}\partial_r\psi_k^+)\,\mathrm{d} S = 0$。代入远场展开后，纯入射项积分为零，纯散射项给出 $|k|\sigma_{\mathrm{tot}}(k)$；交叉项以 $u \coloneqq \hat{k}\cdot\omega\in[-1,1]$ 分部积分，背向端点 $u=-1$ 产生的 $e^{\pm 2i|k|R}$ 项互为共轭而虚部精确抵消，仅余前向端点 $u=1$ 贡献 $-4\pi\operatorname{Im} f(k,k)$，同样得到式 (8.16)。 $\blacksquare$
+(3) 下面给出式 (8.16) 的两种等价证法。(a) **算子幺正性证法**。记球面算子
+
+$$
+(F(E)g)(\omega') \coloneqq \int_{\mathbb{S}^2} f(|k|\omega',|k|\omega)g(\omega)\,\mathrm{d}\omega,
+$$
+
+则 $S(E) = I + \frac{i|k|}{2\pi}F(E)$。展开 $S(E)^*S(E) = I$ 得 $\frac{1}{2i}(F(E) - F(E)^*) = \frac{|k|}{4\pi} F(E)^* F(E)$，取积分核对角元 $\omega' = \omega = \hat{k}$ 即得式 (8.16)。(b) **概率流守恒证法**：由 $V, |k|^2 \in {\mathbb{R}}$，定态概率流 $j[\psi_k^+] \coloneqq 2\operatorname{Im}(\overline{\psi_k^+}\nabla\psi_k^+)$ 无散。对半径 $R\to\infty$ 的球 $B_R$ 用 Gauss 散度定理得 $\int_{\partial B_R}\operatorname{Im}(\overline{\psi_k^+}\partial_r\psi_k^+)\,\mathrm{d} S = 0$。代入远场展开后，纯入射项积分为零，纯散射项给出 $|k|\sigma_{\mathrm{tot}}(k)$；交叉项以 $u \coloneqq \hat{k}\cdot\omega\in[-1,1]$ 分部积分，背向端点 $u=-1$ 产生的 $e^{\pm 2i|k|R}$ 项互为共轭而虚部精确抵消，仅余前向端点 $u=1$ 贡献 $-4\pi\operatorname{Im} f(k,k)$，同样得到式 (8.16)。 $\blacksquare$
 
 #### 例 8.7（三维 Yukawa 势的一阶 Born 近似）
 
@@ -260,15 +272,15 @@ $$
 >     S_\ell(k) = e^{2i\delta_\ell(k)} = \frac{f_\ell(-k)}{f_\ell(k)}, \tag{8.20}
 > $$
 >
->   而散射振幅与总截面展开为 $f(\theta) = \sum_{\ell=0}^\infty (2\ell+1)\frac{e^{2i\delta_\ell(k)}-1}{2ik} P_\ell(\cos\theta)$ 与 $\sigma_{\mathrm{tot}}(k) = \frac{4\pi}{k^2}\sum_{\ell=0}^\infty (2\ell+1)\sin^2\delta_\ell(k)$。
+>   若势在无穷远还满足命题 8.6 的衰减条件，则散射振幅与总截面展开为 $f(\theta) = \sum_{\ell=0}^\infty (2\ell+1)\frac{e^{2i\delta_\ell(k)}-1}{2ik} P_\ell(\cos\theta)$ 与 $\sigma_{\mathrm{tot}}(k) = \frac{4\pi}{k^2}\sum_{\ell=0}^\infty (2\ell+1)\sin^2\delta_\ell(k)$。
 
 Jost 函数在复波数平面上的零点完整编码了束缚态、散射共振与相移总变化量，构成了连接谱论与复分析的典范桥梁。
 
 > [!IMPORTANT] 定理 8.9（Jost 函数解析结构、Breit–Wigner 共振与 Levinson 定理）
-> 在定义 8.8 的 Bargmann 条件下（且 $\int_0^\infty r^2|V(r)|\,\mathrm{d} r < \infty$ 保证零能正则性）：
+> 在定义 8.8 的 Bargmann 条件下（且 $\int_0^\infty r^2|V(r)|\,\mathrm{d} r < \infty$ 以控制零能极限）：
 >
 > 1. **物理上半平面与束缚态**：$f_\ell(k)$ 在 ${\mathbb{C}}_+ \coloneqq \{\operatorname{Im} k > 0\}$ 全纯、连续延拓至 $\overline{{\mathbb{C}}_+}$，且 $|k|\to\infty$（$\operatorname{Im} k \ge 0$）时 $f_\ell(k) \to 1$。其在 ${\mathbb{C}}_+$ 内的零点恰为有限个正虚轴单零点 $k_j = i\kappa_j$（$\kappa_j > 0,\,j=1,\dots,n_\ell$），与 $\ell$ 通道离散束缚态特征值 $E_j = -\kappa_j^2$ 一一对应。
-> 2. **非物理下半平面与 Breit–Wigner 共振**：若 $V$ 紧支或指数衰减 $|V(r)|\le C e^{-\alpha r}$，则 $f_\ell(k)$ 全纯延拓至下半平面（${\mathbb{C}}$ 或 $\operatorname{Im} k > -\alpha/2$），$S_\ell(k) = f_\ell(-k)/f_\ell(k)$ 在 $\operatorname{Im} k < 0$ 的极点（$f_\ell(k_0)=0$）恰对应卷三第 21 章的散射共振。若极点 $k_0 = k_r - i\gamma$（$k_r>0,\,\gamma>0$ 很小）紧邻实轴，则复能量 $E_0 = k_0^2 \eqqcolon E_r - i\Gamma/2$（$\Gamma \approx 4k_r\gamma$）附近具**Breit–Wigner 形式**：
+> 2. **非物理下半平面与 Breit–Wigner 共振**：若 $V$ 紧支或指数衰减 $|V(r)|\le C e^{-\alpha r}$，则 $f_\ell(k)$ 全纯延拓至下半平面（${\mathbb{C}}$ 或 $\operatorname{Im} k > -\alpha/2$），$S_\ell(k) = f_\ell(-k)/f_\ell(k)$ 在延拓域内 $\operatorname{Im} k < 0$ 的极点（$f_\ell(k_0)=0$）恰对应卷三第 21 章的散射共振。若孤立单极点 $k_0 = k_r - i\gamma$（$k_r>0,\,\gamma>0$ 很小）紧邻实轴，则复能量 $E_0 = k_0^2 \eqqcolon E_r - i\Gamma/2$（$\Gamma = 4k_r\gamma$）附近具**Breit–Wigner 形式**：
 >
 > $$
 > S_\ell(E) \approx e^{2i\delta_{\mathrm{bg}}}\,\frac{E - E_r - i\Gamma/2}{E - E_r + i\Gamma/2}, \qquad
@@ -284,7 +296,7 @@ Jost 函数在复波数平面上的零点完整编码了束缚态、散射共振
 
 **证明.** (1) 对 Volterra 方程作 Picard 迭代，由 $\int_0^\infty r|V(r)|\,\mathrm{d} r < \infty$ 知级数在 $\overline{{\mathbb{C}}_+}$ 一致绝对收敛，故 $f_\ell(k)$ 在 ${\mathbb{C}}_+$ 全纯且 $|k|\to\infty$ 趋于 $1$。若 $k_0\in{\mathbb{C}}_+$ 使 $f_\ell(k_0)=0$，则 $\varphi_\ell(k_0, r) = c_0 f_\ell(k_0, r) \in L^2({\mathbb{R}}_+)$ 同时满足原点正则条件与无穷远指数衰减，故 $E_0 = k_0^2$ 为自伴算子 $H_\ell$ 的负特征值，即 $k_0 = i\kappa_0$（$\kappa_0 > 0$）。对式 (8.18) 关于 $k$ 求导并与原方程作 Wronskian 积分，算得 $\dot{f}_\ell(i\kappa_0) = -2i\kappa_0^{\ell+1} c_0^{-1} \int_0^\infty \varphi_\ell(i\kappa_0, r)^2\,\mathrm{d} r \neq 0$，故所有束缚态零点均严格简单且总数有限。
 
-(2) 在单零点 $k_0 = k_r - i\gamma$ 附近展开 $f_\ell(k) \approx c(k - k_0)$，由 Schwarz 对称 $f_\ell(-k) = \overline{f_\ell(\bar{k})}$ 得 $f_\ell(-k) \approx \bar{c}(k - k_r - i\gamma)$。令 $e^{2i\delta_{\mathrm{bg}}} \coloneqq \bar{c}/c$ 并代入 $k - k_r \approx (E - E_r)/(2k_r)$ 即得式 (8.21)，半高全宽恰为 $\Gamma = -2\operatorname{Im} E_0$。
+(2) 在单零点 $k_0 = k_r - i\gamma$ 附近展开 $f_\ell(k) \approx c(k - k_0)$，由 Schwarz 对称 $f_\ell(-k) = \overline{f_\ell(\bar{k})}$ 得 $f_\ell(-k) \approx \bar{c}(k - k_r - i\gamma)$。令 $e^{2i\delta_{\mathrm{bg}}} \coloneqq \bar{c}/c$ 并代入 $k - k_r \approx (E - E_r)/(2k_r)$ 即得式 (8.21)，其中 $\sigma_\ell^{\mathrm{res}}$ 只计共振项，若背景相移不可忽略，完整截面还含干涉项。共振项的半高全宽在冻结 $k^{-2}$ 因子时为 $\Gamma = -2\operatorname{Im} E_0$。
 
 (3) 先设 $f_\ell(0)\neq 0$。沿 ${\mathbb{C}}_+$ 内实轴 $[-R, R]$ 与上半圆弧 $C_R = \{Re^{i\theta} : \theta\in[0,\pi]\}$ 组成的正向闭围道 $\Gamma_R$ 用辐角原理：
 
@@ -352,7 +364,7 @@ B'(s) = e^{\frac{is}{\hbar}H_\hbar}\Bigl(\frac{i}{\hbar}\bigl[H_\hbar, \mathrm{O
   - \mathrm{Op}_\hbar^{\mathrm{W}}\bigl(\{a_{t-s}, h\}\bigr)\Bigr) e^{-\frac{is}{\hbar}H_\hbar}.
 $$
 
-因 $\frac{i}{\hbar}[H_\hbar, A] = \frac{1}{i\hbar}[A, H_\hbar]$，由式 (8.24) 与 Calderón–Vaillancourt 定理得 $\sup_{|s|\le T}\|B'(s)\|_{L^2\to L^2} \le C'_T\hbar^2$。对 $s$ 从 $0$ 积至 $t$ 即得 $\|B(t) - B(0)\|_{L^2\to L^2} \le C'_T |t|\hbar^2$，证毕。若流 $\Phi^t$ 具最大正 Lyapunov 指数 $\lambda_{\max} > 0$，则 $a\circ\Phi^t$ 高阶导数按 $e^{k\lambda_{\max}|t|}$ 增长，误差维持 $o(1)$ 的时间上限即**Ehrenfest 时间**（Ehrenfest time）$t_E \sim c\lambda_{\max}^{-1}\ln(1/\hbar)$。 $\blacksquare$
+因 $\frac{i}{\hbar}[H_\hbar, A] = \frac{1}{i\hbar}[A, H_\hbar]$，由式 (8.24) 与 Calderón–Vaillancourt 定理得 $\sup_{|s|\le T}\|B'(s)\|_{L^2\to L^2} \le C'_T\hbar^2$。对 $s$ 从 $0$ 积至 $t$ 即得 $\|B(t) - B(0)\|_{L^2\to L^2} \le C'_T |t|\hbar^2$，证毕。若流 $\Phi^t$ 具最大正 Lyapunov 指数 $\lambda_{\max} > 0$，则 $a\circ\Phi^t$ 高阶导数按 $e^{k\lambda_{\max}|t|}$ 增长，这类估计通常能保证误差维持 $o(1)$ 的时间尺度称为**Ehrenfest 时间**（Ehrenfest time）$t_E \sim c\lambda_{\max}^{-1}\ln(1/\hbar)$。 $\blacksquare$
 
 由量子算子的相空间局域化进一步导出宏观谱密度律，并在完全可积系统中精确给出半经典能级量子化条件。
 
@@ -379,18 +391,18 @@ $$
 当经典系统非可积而呈现双曲混沌时，不再存在填充相空间的不变环面，此时量子谱密度的涨落不再由环面作用量决定，而由经典孤立周期轨道的总和支配。
 
 > [!IMPORTANT] 命题 8.14（Gutzwiller 周期轨道迹公式）
-> 设半经典哈密顿量 $H_\hbar = -\hbar^2\Delta + V(x)$（或紧流形上的 $-\hbar^2\Delta_g$）在能量 $E$ 附近的经典流 $\Phi^t$ 仅含孤立非退化（例如双曲）周期轨道。将能级密度 $d(E) \coloneqq \sum_j \delta(E - E_j(\hbar))$ 拆为 Weyl 平滑主项 $\bar{d}(E) \coloneqq \frac{\mathrm{d}}{\mathrm{d} E}\bigl[(2\pi\hbar)^{-d}\operatorname{Vol}\{h\le E\}\bigr]$ 与振荡余项 $d_{\mathrm{osc}}(E)$。在 $\hbar \to 0$ 的半经典渐近下（对光滑测试函数 $\rho\in C_c^\infty$ 卷积平均后在 Duistermaat–Guillemin 框架下严格成立），成立**Gutzwiller 迹公式**（Gutzwiller trace formula）：
+> 设具有光滑约束势的半经典哈密顿量 $H_\hbar = -\hbar^2\Delta + V(x)$（或紧流形上的 $-\hbar^2\Delta_g$）在紧致正则能量面 $h^{-1}(E)$ 附近的经典流 $\Phi^t$ 仅含孤立非退化（例如双曲）周期轨道。将能级密度 $d(E) \coloneqq \sum_j \delta(E - E_j(\hbar))$ 拆为 Weyl 平滑主项 $\bar{d}(E) \coloneqq \frac{\mathrm{d}}{\mathrm{d} E}\bigl[(2\pi\hbar)^{-d}\operatorname{Vol}\{h\le E\}\bigr]$ 与振荡余项 $d_{\mathrm{osc}}(E)$。取实偶光滑截断 $\chi\in C_c^\infty({\mathbb{R}}\setminus\{0\})$，将能量局域化后的谱密度在时间 Fourier 表象中乘以 $\chi(t)$，所得振荡部分记为 $d_{\mathrm{osc},\chi}(E)$。其半经典主项由**Gutzwiller 迹公式**（Gutzwiller trace formula）给出：
 >
 > $$
-> d_{\mathrm{osc}}(E)
->   \sim \frac{1}{\pi\hbar}\sum_{\gamma\text{ 本原}}\sum_{r=1}^{\infty}
->   \frac{T_\gamma}{\sqrt{\bigl|\det(M_\gamma^r - I)\bigr|}}
->   \cos\!\left(\frac{r S_\gamma(E)}{\hbar} - \frac{\pi}{2} r \nu_\gamma\right), \tag{8.28}
+> d_{\mathrm{osc},\chi}(E)
+>   = \frac{1}{\pi\hbar}\sum_{\gamma\text{ 本原}}\sum_{r=1}^{\infty}
+>   \frac{\chi(rT_\gamma) T_\gamma}{\sqrt{\bigl|\det(M_\gamma^r - I)\bigr|}}
+>   \cos\!\left(\frac{r S_\gamma(E)}{\hbar} - \frac{\pi}{2} \nu_{\gamma^r}\right) + O(1), \tag{8.28}
 > $$
 >
-> 其中外层对所有经典本原周期轨道 $\gamma$ 求和，$r\ge 1$ 为重复遍历次数，$S_\gamma(E) \coloneqq \oint_\gamma \xi\cdot\mathrm{d} x$ 为约化作用量，$T_\gamma \coloneqq \frac{\partial S_\gamma}{\partial E}$ 为本原周期，$M_\gamma \in \mathrm{Sp}(2(d-1),{\mathbb{R}})$ 为垂直于能量面与轨线方向的线性化 Poincaré 单值矩阵，$\nu_\gamma \in {\mathbb{Z}}$ 为周期轨道的 Maslov 指标。
+> 其中外层对所有经典本原周期轨道 $\gamma$ 求和，$r\ge 1$ 为重复遍历次数，$S_\gamma(E) \coloneqq \oint_\gamma \xi\cdot\mathrm{d} x$ 为约化作用量，$T_\gamma \coloneqq \frac{\partial S_\gamma}{\partial E}$ 为本原周期，$M_\gamma \in \mathrm{Sp}(2(d-1),{\mathbb{R}})$ 为横截面上线性化的 Poincaré 回归映射，$\nu_{\gamma^r} \in {\mathbb{Z}}$ 为第 $r$ 次遍历的 Maslov 指标。
 
-**驻相启发推导与精确化注记.** 将能级密度表达为传播子核 $K_\hbar(x,y;t) \coloneqq e^{-\frac{i}{\hbar}t H_\hbar}(x,y)$ 的空间对角积分 $d(E) = \frac{1}{2\pi\hbar}\int_{-\infty}^{+\infty} e^{\frac{i}{\hbar}Et}\bigl(\int_{{\mathbb{R}}^d} K_\hbar(x, x; t)\,\mathrm{d} x\bigr)\mathrm{d} t$。在 $\hbar\to 0$ 下代入 Van Vleck–Gutzwiller 半经典传播子
+**驻相启发推导与精确化注记.** 取在 $E$ 附近恒为 $1$ 的光滑紧支能量截断 $\eta$，将截断后的振荡部分表达为传播子核 $K_\hbar(x,y;t) \coloneqq (\eta(H_\hbar)e^{-\frac{i}{\hbar}t H_\hbar})(x,y)$ 的空间对角积分 $d_{\mathrm{osc},\chi}(E) = \frac{1}{2\pi\hbar}\int_{-\infty}^{+\infty} \chi(t)e^{\frac{i}{\hbar}Et}\bigl(\int_{{\mathbb{R}}^d} K_\hbar(x, x; t)\,\mathrm{d} x\bigr)\mathrm{d} t$。在 $\hbar\to 0$ 下代入 Van Vleck–Gutzwiller 半经典传播子
 
 $$
 K_\hbar(x, y; t)
@@ -399,7 +411,7 @@ K_\hbar(x, y; t)
   \exp\!\left(\frac{i}{\hbar} R(x,y;t) - i\frac{\pi}{2}\mu\right),
 $$
 
-其中 $R(x,y;t) \coloneqq \int_0^t L(q,\dot{q})\,\mathrm{d} s$ 为 Hamilton 主函数。先对空间变量 $x$ 作驻相积分：驻相条件 $(\partial_x R + \partial_y R)|_{y=x} = p_{\mathrm{fin}} - p_{\mathrm{ini}} = 0$ 挑选出初末位置与动量均重合的**周期轨道**；再对时间 $t$ 作驻相积分，条件 $E + \partial_t R = E - H = 0$ 经 Legendre 变换将作用量转为约化作用量 $S(E) = R + Et$，并将沿轨线积分的周期因子 $T_\gamma$ 与横向 $2(d-1)$ 维高斯 Hessian 行列式合并为稳定性因子 $|\det(M_\gamma^r - I)|^{-1/2}$。$t=0$ 零长轨道贡献 Weyl 项 $\bar{d}(E)$，$t=\pm r T_\gamma$ 成对驻相点合成余弦项，即得式 (8.28)。当 $(M, g)$ 为常负曲率 $-1$ 紧双曲曲面时，周期轨道与素闭测地线一一对应且半经典余项精确抵消，式 (8.28) 升华为严格无误差的**Selberg 迹公式**（卷六第 13 章）。 $\blacksquare$
+其中 $R(x,y;t) \coloneqq \int_0^t L(q,\dot{q})\,\mathrm{d} s$ 为 Hamilton 主函数。先对空间变量 $x$ 作驻相积分：驻相条件 $(\partial_x R + \partial_y R)|_{y=x} = p_{\mathrm{fin}} - p_{\mathrm{ini}} = 0$ 挑选出初末位置与动量均重合的**周期轨道**；再对时间 $t$ 作驻相积分，条件 $E + \partial_t R = E - H = 0$ 经 Legendre 变换将作用量转为约化作用量 $S(E) = R + Et$，并将沿轨线积分的周期因子 $T_\gamma$ 与横向 $2(d-1)$ 维高斯 Hessian 行列式合并为稳定性因子 $|\det(M_\gamma^r - I)|^{-1/2}$。截断 $\chi$ 排除了 $t=0$ 的 Weyl 项，$t=\pm r T_\gamma$ 成对驻相点合成余弦项，即得式 (8.28)。在常负曲率 $-1$ 紧双曲曲面上，周期轨道对应闭测地线。以 $\sqrt{\lambda_j-1/4}$ 为谱参数的 Selberg 迹公式给出了相应的精确谱几何恒等式（卷六第 13 章）。 $\blacksquare$
 
 若经典测地流不仅是混沌的，更是遍历的，则 Egorov 定理与局部 Weyl 律共同迫使几乎全部高频特征函数在相空间中按 Liouville 测度均匀分布。
 
@@ -430,8 +442,8 @@ $$
 
 考虑二维 Dirichlet Laplacian $-\Delta u = \lambda u$ 在两类经典台球域上的高频特征态：
 
-1. **圆形台球**（完全可积）：角动量守恒使特征函数分离变量为 $J_m(j_{m,n} r) e^{im\theta}$。当 $m$ 接近根 $j_{m,n}$ 时，特征态形成高度局域在边界圆环 $r\in[m/j_{m,n}, 1]$ 内的**回音壁模**（whispering-gallery modes），完全违背空间均匀分布，且展开后相邻能级间距服从无排斥的 Poisson 分布。
-2. **Bunimovich 体育场台球**（由边长 $2L\times 2R$ 矩形两端拼接半径 $R$ 半圆构成，测地流遍历且混杂）：依据定理 8.15，典型高频特征态在全域近均匀铺开、空间区域权重聚集在经典面积比附近，相邻能级呈现随机矩阵 GOE 排斥；然而中央矩形上下直边之间的中性垂直往返轨道族（**弹跳球轨道**，bouncing-ball orbits）及低周期不稳定周期轨道附近仍会孕育出幅值异常增强的**量子疤痕**（quantum scarring）例外特征态。
+1. **圆形台球**（完全可积）：角动量守恒使特征函数分离变量为 $J_m(j_{m,n} r) e^{im\theta}$。当 $m$ 接近根 $j_{m,n}$ 时，特征态形成高度局域在边界圆环 $r\in[m/j_{m,n}, 1]$ 内的**回音壁模**（whispering-gallery modes），完全违背空间均匀分布，且 $m$ 和 $-m$ 给出同一能级。分析间距统计时必须先处理这种简并。
+2. **Bunimovich 体育场台球**（由边长 $2L\times 2R$ 矩形两端拼接半径 $R$ 半圆构成，测地流遍历且混杂）：依据定理 8.15，典型高频特征态在全域近均匀铺开、空间区域权重聚集在经典面积比附近，分离对称性后，相邻能级的统计通常预期呈现随机矩阵 GOE 排斥；然而中央矩形上下直边之间的中性垂直往返轨道族（**弹跳球轨道**，bouncing-ball orbits）及低周期不稳定周期轨道附近仍会孕育出幅值异常增强的**量子疤痕**（quantum scarring）例外特征态。
 
 ## 8.4 数值实验：双势垒散射共振与台球量子遍历性
 
@@ -534,23 +546,23 @@ assert abs(rect_w.mean() - rect_frac) < 0.02 and rect_w.std() < 0.13
 assert rect_w.max() > 0.85
 ```
 
-在参数 $V_0=25,\,a=1.0,\,b=0.6$ 下，前两个透射共振位于 $E_r \approx 1.7039$（$\Gamma_{\mathrm{pole}} \approx 0.003366$，与直接半高全宽相对误差 $< 10^{-5}$）与 $E_r \approx 6.7276$（$\Gamma_{\mathrm{pole}} \approx 0.03925$，相对误差 $\approx 1.3\times 10^{-4}$）。在二维台球对比中，圆形台球外环（$r>0.7$，面积比 $0.514$）特征态权重标准差达 $0.237$ 且最高达 $0.976$（典型回音壁局域），而体育场台球直边矩形区（面积比 $0.561$）权重均值 $0.558$ 高度贴合 Liouville 均分、标准差降至 $0.103$，同时最高权重达 $0.898$ 的孤立弹跳球疤痕态清晰浮现。
+在参数 $V_0=25,\,a=1.0,\,b=0.6$ 下，前两个透射共振位于 $E_r \approx 1.7039$（$\Gamma_{\mathrm{pole}} \approx 0.003366$，与直接半高全宽相对误差 $< 10^{-5}$）与 $E_r \approx 6.7276$（$\Gamma_{\mathrm{pole}} \approx 0.03925$，相对误差 $\approx 1.3\times 10^{-4}$）。在二维台球对比中，圆形台球外环（$r>0.7$，网格点占比 $0.514$）特征态权重标准差达 $0.237$ 且最高达 $0.976$（典型回音壁局域），而体育场台球直边矩形区（网格点占比 $0.561$）权重均值 $0.558$ 高度贴合 Liouville 均分、标准差降至 $0.103$，同时最高权重达 $0.898$ 的孤立弹跳球疤痕态清晰浮现。
 
 > [!WARNING] 量子散射与半经典渐近中的三类典型误区
 > 1. **将长程库仑势套用经典 M\o ller 波算子与普通相移**：衰减指数恰为临界 $-1$ 导致对数相位滑移，经典强极限 $\Omega_\pm$ 不存在，且普通分波渐近相位混入发散项 $-\frac{\gamma}{2k}\ln(2kr)$，必须改用 Dollard 修正波算子或以库仑波函数作参考提取短程附加相移。
-> 2. **误以为一阶 Born 近似满足精确光学定理或适用于低能共振区**：对实值短程势，一阶前向振幅 $f_{\mathrm{Born}}(k,k) = -\frac{1}{4\pi}\widehat{V}(0)$ 恒为实数、虚部为零，不能单独匹配正的总截面；微扰幺正性只在将二阶 Born 虚部 $\operatorname{Im} f^{(2)}(k,k)$ 与一阶总截面 $\sigma_{\mathrm{tot}}^{\mathrm{Born}}$ 同阶对齐时成立（习题 8.3）。此外，当势阱存在束缚态或近零能共振时，低能 Born 级数发散。
-> 3. **混淆量子遍历性（QE）与量子唯一遍历性（QUE），或超逾 Ehrenfest 时间外推 Egorov 定理**：QE 仅断言密度为 $1$ 的特征态子列等分布，体育场台球中的弹跳球疤痕例外子列并不违背 QE；而在正 Lyapunov 指数的混沌系统中，Egorov 近似误差随时间指数增长，仅在对数尺度的 Ehrenfest 时间 $t_E \sim \lambda_{\max}^{-1}\ln(1/\hbar)$ 内成立。
+> 2. **误以为一阶 Born 近似总满足精确光学定理或适用于低能共振区**：对实值短程势，一阶前向振幅 $f_{\mathrm{Born}}(k,k) = -\frac{1}{4\pi}\widehat{V}(0)$ 为实数。若一阶振幅在能量壳上不恒为零，由它算出的总截面为正，须由二阶前向振幅的虚部与之匹配（习题 8.3）。此外，当势阱存在束缚态或近零能共振时，低能 Born 级数可能发散。
+> 3. **混淆量子遍历性（QE）与量子唯一遍历性（QUE），或超逾 Ehrenfest 时间外推 Egorov 定理**：QE 仅断言密度为 $1$ 的特征态子列等分布，体育场台球中的弹跳球疤痕例外子列并不违背 QE；而在正 Lyapunov 指数的混沌系统中，Egorov 近似的标准误差界通常随时间指数增长，因而一般只保证近似在对数尺度的 Ehrenfest 时间 $t_E \sim \lambda_{\max}^{-1}\ln(1/\hbar)$ 内成立。
 
 > [!NOTE] 散射谱论、共振与半经典渐近的多维结构图谱
 > ![矢量示意图](./figures/tikz-3490cbfd0e.svg)
 >
-> 本章在全书体系中起承上启下的枢纽作用：(1) 时变散射与 Mourre 正交换子理论直接建立在第 7 章自伴性、Kato–Rellich 与 HVZ 本质谱定理之上，而 Jost 函数与紧支势预解式亚纯延拓共同深化卷三第 21 章短程散射共振分析；(2) 半经典 Weyl 量子化与 Egorov 演算是卷三第 18 章微局部分析在量子动力学中的核心落点，并将第 1 章经典可积环面与混沌 Hamilton 流转译为可检验的量子谱结构；(3) Gutzwiller 周期轨道迹公式在常负曲率双曲曲面上退化为精确的 Selberg 迹公式，与量子唯一遍历性（QUE）一道接入卷六第 11、13 章自守形式谱论与 $L$-函数解析数论前沿。
+> 本章在全书体系中起承上启下的枢纽作用：(1) 时变散射与 Mourre 正交换子理论直接建立在第 7 章自伴性、Kato–Rellich 与 HVZ 本质谱定理之上，而 Jost 函数与紧支势预解式亚纯延拓共同深化卷三第 21 章短程散射共振分析；(2) 半经典 Weyl 量子化与 Egorov 演算是卷三第 18 章微局部分析在量子动力学中的核心落点，并将第 1 章经典可积环面与混沌 Hamilton 流转译为可检验的量子谱结构；(3) Gutzwiller 周期轨道迹公式在常负曲率双曲曲面上与精确的 Selberg 迹公式相呼应，与量子唯一遍历性（QUE）一道接入卷六第 11、13 章自守形式谱论与 $L$-函数解析数论前沿。
 
 ## 本章习题
 
 1. **8.1** **[基础]**  考虑半直线 $[0,\infty)$ 上带 Dirichlet 边界条件 $u(0)=0$ 的一维（即三维径向 $s$-波）吸引方势阱 $V(r) = -V_0\mathbf{1}_{[0,a]}(r)$（$V_0, a > 0$），对应算子 $-\frac{\mathrm{d}^2}{\mathrm{d} r^2} + V(r)$。求精确 Jost 函数 $f_0(k)$、散射矩阵 $S_0(k) = f_0(-k)/f_0(k)$ 与相移 $\delta_0(k)$ 的显式表达式；确定 $S_0(k)$ 在物理上半平面 $\operatorname{Im} k > 0$ 的全部极点（束缚态）所满足的超越方程，并直接验证 Levinson 定理 $\delta_0(0) - \delta_0(\infty) = \pi n_0$ 以及临界情形 $\sqrt{V_0}a = (m + \frac{1}{2})\pi$（$m\in{\mathbb{N}}_0$）的半整数修正 $\pi(n_0 + \frac{1}{2})$。
-2. **8.2** **[基础]**  设 $H_0 = -\Delta$ 作用于 $L^2({\mathbb{R}}^3)$，势函数在远场具有库仑尾 $V(x) = \gamma/|x|$（$|x|\ge R_0,\,\gamma\neq 0$）。选取高斯初态 $\phi(x) = e^{-|x|^2/2} \in {\mathcal{S}}({\mathbb{R}}^3)$，显式求出自由演化 $(e^{-itH_0}\phi)(x)$ 并精确计算 $\||\cdot|^{-1} e^{-itH_0}\phi\|_{L^2({\mathbb{R}}^3)}$，由此验证 Cook 积分 $\int_1^\infty \|V e^{-itH_0}\phi\|_{L^2}\,\mathrm{d} t$ 呈对数发散；进一步说明一般幂律衰减尾 $V(r) \sim \gamma r^{-\alpha}$ 使 Cook 判准成立的临界衰减指数为何恰为 $\alpha > 1$。
-3. **8.3** **[进阶]**  从能量壳上 $S$-矩阵关系 $S(E) = I + \frac{ik}{2\pi}F(E)$ 的幺正性 $S(E)^*S(E) = I$ 出发，严格推导广义光学定理与标准光学定理 $\sigma_{\mathrm{tot}}(k) = \frac{4\pi}{k}\operatorname{Im} f(k,k)$。设短程实值势写作 $g V$（耦合常数 $g\in{\mathbb{R}}$），验证一阶 Born 前向振幅 $f^{(1)}(k,k)$ 为纯实数（从而一阶近似单独不满足精确光学定理），并将 Lippmann–Schwinger 方程展开至 $O(g^2)$ 阶，借 Sokhotski–Plemelj 公式证明微扰幺正恒等式 $\operatorname{Im} f^{(2)}(k,k) = \frac{k}{4\pi}\int_{\mathbb{S}^2}|f^{(1)}(k\omega, k)|^2\,\mathrm{d}\omega$。
+2. **8.2** **[基础]**  设 $H_0 = -\Delta$ 作用于 $L^2({\mathbb{R}}^3)$，势函数 $V\in L^2_{\mathrm{loc}}({\mathbb{R}}^3)$ 在远场具有库仑尾 $V(x) = \gamma/|x|$（$|x|\ge R_0,\,\gamma\neq 0$）。选取高斯初态 $\phi(x) = e^{-|x|^2/2} \in {\mathcal{S}}({\mathbb{R}}^3)$，显式求出自由演化 $(e^{-itH_0}\phi)(x)$ 并精确计算 $\||\cdot|^{-1} e^{-itH_0}\phi\|_{L^2({\mathbb{R}}^3)}$，由此验证 Cook 积分 $\int_1^\infty \|V e^{-itH_0}\phi\|_{L^2}\,\mathrm{d} t$ 呈对数发散；进一步说明一般幂律衰减尾 $V(r) \sim \gamma r^{-\alpha}$ 使 Cook 判准成立的临界衰减指数为何恰为 $\alpha > 1$。
+3. **8.3** **[进阶]**  记入射波矢为 $p$，波数为 $k=|p|>0$。从能量壳上 $S$-矩阵 $S(E) = I + \frac{ik}{2\pi}F(E)$ 的幺正性出发，推导广义光学定理与标准光学定理 $\sigma_{\mathrm{tot}}(p) = \frac{4\pi}{k}\operatorname{Im} f(p,p)$。设势为 $gV$，其中 $g\in{\mathbb{R}}$，$V$ 为实值短程势，满足命题 8.6 的条件。验证一阶 Born 前向振幅 $f^{(1)}(p,p)$ 为实数，并说明当 $g\ne 0$ 且 $\widehat V$ 在动量转移集合 $\{k\omega-p:\omega\in\mathbb S^2\}$ 上不恒为零时，单用一阶近似无法满足精确光学定理。再将 Lippmann–Schwinger 方程迭代至振幅的 $g^2$ 项，借 Sokhotski–Plemelj 公式证明微扰幺正恒等式 $\operatorname{Im} f^{(2)}(p,p) = \frac{k}{4\pi}\int_{\mathbb{S}^2}|f^{(1)}(k\omega,p)|^2\,\mathrm{d}\omega$。
 4. **8.4** **[进阶]**  设 $H = -\Delta + V$ 为 $L^2({\mathbb{R}}^d)$ 上的自伴 Schrödinger 算子，实值势 $V$ 相对 $-\Delta$ 有界且相对界小于 $1$。先证明对任意有限半径 $R > 0$，球特征函数乘子 $\chi_R \coloneqq \mathbf{1}_{|x|\le R}$ 满足 $\chi_R(H - i)^{-1}$ 为紧算子；再利用 RAGE 定理证明对一切 $\psi \in {\mathcal{H}}_{\mathrm{c}}(H)$ 有 $\lim_{T\to\infty}\frac{1}{T}\int_0^T \|\chi_R e^{-itH}\psi\|_{L^2}^2\,\mathrm{d} t = 0$，并进一步说明当 $\psi \in {\mathcal{H}}_{\mathrm{ac}}(H)$ 时，借助 Riemann–Lebesgue 引理可得更强的逐点逃逸极限 $\lim_{|t|\to\infty}\|\chi_R e^{-itH}\psi\|_{L^2} = 0$。
-5. **8.5** **[挑战]**  考虑半直线 $r \ge 0$ 上具紧支势（$\operatorname{supp} V \subset [0,a]$）与 $u(0)=0$ 的一维量子散射，$H = -\frac{\hbar^2}{2m}\frac{\mathrm{d}^2}{\mathrm{d} r^2} + V(r)$，$E = \frac{\hbar^2 k^2}{2m}$，$S(E) = e^{2i\delta(E)}$。构造集中在 $k_0 > 0$（$E_0 = \frac{\hbar^2 k_0^2}{2m}$）附近的窄带波包 $\psi(r,t) = \int_0^\infty A(k)\bigl(e^{-ikr} - e^{2i\delta(E)}e^{ikr}\bigr)e^{-iEt/\hbar}\,\mathrm{d} k$：(1) 由入射与出射波包的驻相条件推导**Eisenbud–Wigner 散射时间延迟公式** $\tau(E_0) = 2\hbar\delta'(E_0) = -i\hbar\,S(E_0)^* S'(E_0)$；(2) 计算孤立 Breit–Wigner 共振峰处的最大时间延迟 $\tau(E_r) = 4\hbar/\Gamma$；(3) 利用径向方程关于 $k$ 求导后的 Wronskian 恒等式，证明 Wigner 因果下界 $\tau(E) \ge -(2a + k^{-1})/v$（其中群速度 $v = \hbar k/m$）。
+5. **8.5** **[挑战]**  考虑半直线 $r \ge 0$ 上具紧支势（$\operatorname{supp} V \subset [0,a]$）与 $u(0)=0$ 的一维量子散射，$H = -\frac{\hbar^2}{2m}\frac{\mathrm{d}^2}{\mathrm{d} r^2} + V(r)$，$E = \frac{\hbar^2 k^2}{2m}$，$S(E) = e^{2i\delta(E)}$。在势区外 $r\ge a$ 构造集中在 $k_0 > 0$（$E_0 = \frac{\hbar^2 k_0^2}{2m}$）附近的窄带波包 $\psi(r,t) = \int_0^\infty A(k)\bigl(e^{-ikr} - e^{2i\delta(E)}e^{ikr}\bigr)e^{-iEt/\hbar}\,\mathrm{d} k$：(1) 由入射与出射波包的驻相条件推导**Eisenbud–Wigner 散射时间延迟公式** $\tau(E_0) = 2\hbar\delta'(E_0) = -i\hbar\,S(E_0)^* S'(E_0)$；(2) 忽略背景相移的变化，计算孤立 Breit–Wigner 共振峰处的最大时间延迟 $\tau(E_r) = 4\hbar/\Gamma$；(3) 利用径向方程关于 $k$ 求导后的 Wronskian 恒等式，证明 Wigner 因果下界 $\tau(E) \ge -(2a + k^{-1})/v$（其中群速度 $v = \hbar k/m$）。
 6. **8.6** **[编程]**  编写自包含 Python（NumPy/SciPy）程序，在单位 $\hbar = 2m = 1$ 下对三维 Yukawa 势 $V(r) = g e^{-\mu r}/r$（取 $g = -1.5,\,\mu = 1.0$）数值求解 $\ell = 0$ 精确相移 $\delta_0(k)$（在波数 $k \in \{0.5, 1.0, 2.0, 5.0, 10.0, 20.0\}$ 处），并同时用 Calogero 变相方程 $\delta'(r) = -\frac{V(r)}{k}\sin^2(kr + \delta(r))$（$\delta(0)=0$）与直接径向 Schrödinger 方程积分交叉验证数值一致性（偏差 $< 10^{-6}$）。将精确相移与例 8.7 的一阶 Born 闭式相移 $\delta_0^{\mathrm{Born}}(k) = -\frac{g}{4k}\ln(1 + 4k^2/\mu^2)$ 对比，以断言验证低能偏差显著（$k=0.5$ 时相对误差 $> 10\%$）而高频精度单调提升且在 $k=20$ 时相对误差低于 $1\%$。

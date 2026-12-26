@@ -10,7 +10,7 @@
 
 ## 14.1 Lawvere 理论与有限积草图
 
-在经典 Birkhoff 泛代数中，一个代数理论由运算符号集（signature）与等式公理集给出。然而同一个群理论既可以用 $(m, e, i)$ 表示，也可以只用一个二元除法 $x/y = xy^{-1}$ 表示，类似于用不同坐标系描述同一几何流形。Lawvere 理论给出了泛代数的无坐标公理化表述：**代数理论本身是一个具有有限积的范畴，而代数模型即保有限积函子（函子语义，functorial semantics）**。
+在经典 Birkhoff 泛代数中，一个代数理论由运算符号集（signature）与等式公理集给出。然而同一个群理论既可以用 $(m, e, i)$ 表示，也可以用单位元 $e$ 与二元除法 $x/y = xy^{-1}$ 表示，因为 $x^{-1}=e/x$ 且 $xy=x/(e/y)$，类似于用不同坐标系描述同一几何流形。Lawvere 理论给出了泛代数的无坐标公理化表述：**代数理论本身是一个具有有限积的范畴，而代数模型即保有限积函子（函子语义，functorial semantics）**。
 
 > [!NOTE] 定义 14.1（Lawvere 理论与模型范畴）
 > 记 $\mathbf{FinSet}_{\mathrm{sk}}$ 为有限集范畴的骨架，其对象为 $\mathbf{n} = \{1, \dots, n\}$（$n \in \mathbb{N}$）。因 $\mathbf{FinSet}_{\mathrm{sk}}$ 中 $\mathbf{n} = \coprod_{i=1}^n \mathbf{1}$，对偶范畴 $\mathbf{FinSet}_{\mathrm{sk}}^{\mathrm{op}}$ 正是由单个对象 $1$ 自由生成的有限积范畴（对象 $n$ 即 $n$ 重积 $1^n$）。
@@ -127,7 +127,7 @@ $$
 
   
 1. **自同态算畴与算畴代数**：对闭对称幺半范畴 $\mathcal{V}$ 中对象 $X$，定义其**$\mathcal{V}$-自同态算畴** $\mathcal{E}\mathrm{nd}_X(n) \coloneqq [X^{\otimes n}, X]$（其底 $\mathbf{Set}$-算畴为 $\mathcal{V}(X^{\otimes n}, X)$，复合由普通复合与张量积给出，$S_n$ 置换因子）。对象 $X$ 上的**$\mathcal{O}$-代数**结构正是一条算畴态射 $\mathcal{O} \to \mathcal{E}\mathrm{nd}_X$（类比群表示 $G \to \operatorname{Aut}(V)$）。
-2. **三大经典线性算畴**（丰富于 $\mathbf{Vect}_k$）：**结合算畴** $\mathsf{Ass}(n) = k[S_n]$（平面版 $\mathsf{Ass}(n) = k$），代数为结合幺代数；**交换算畴** $\mathsf{Com}(n) = k$（平凡 $S_n$-作用），代数为交换代数；**李算畴** $\mathsf{Lie}$ 由反对称括号 $[-,-]$ 模去 Jacobi 恒等式生成，满足 $\mathsf{Lie}(0) = 0$ 且对 $n \ge 1$ 有 $\dim_k \mathsf{Lie}(n) = (n-1)!$，代数为李代数。
+2. **三大经典线性算畴**（丰富于 $\mathbf{Vect}_k$）：**结合算畴** $\mathsf{Ass}(n) = k[S_n]$（平面版 $\mathsf{Ass}(n) = k$），代数为结合幺代数；**交换算畴** $\mathsf{Com}(n) = k$（平凡 $S_n$-作用），代数为交换代数；**李算畴** $\mathsf{Lie}$（这里取 $\operatorname{char} k\ne 2$）由反对称括号 $[-,-]$ 模去 Jacobi 恒等式生成，满足 $\mathsf{Lie}(0) = 0$ 且对 $n \ge 1$ 有 $\dim_k \mathsf{Lie}(n) = (n-1)!$，代数为李代数。
 3. **小 $n$-圆盘算畴 $E_n$**：在 $\mathbf{Top}$ 中，$E_n(k)$ 是 $k$ 个内部互不相交的 $n$ 维圆盘 $D^n$ 沿保定向平移缩放嵌入外层 $D^n$ 的构型空间，$\gamma$ 即嵌套式圆盘嵌入。$E_1$（小区间）刻画**$A_\infty$-空间**，其群状（grouplike）代数识别一重环路空间 $\Omega X$；$E_2(k)$（小 2-圆盘）的基本群是纯辫群 $P_k$，模去 $S_k$ 对称作用后的 $E_2(k)/S_k$ 基本群为辫群 $B_k$，刻画**辫幺半结构**与二重环路空间 $\Omega^2 X$；$E_\infty = \operatorname{colim}_n E_n$ 刻画**同伦交换代数**，其群状代数识别无穷环路空间（May 识别定理）。
 4. **抽象语法树**（AST）**与接线图**：多元构造子签名自由生成的算畴恰由**有根平面树**（AST）组成，$\gamma$ 即子树替换（宏展开）；应用范畴论中开放动力系统的**接线图**（wiring diagrams）也构成彩色算畴，其代数即具体动力学方程。
 
@@ -209,7 +209,7 @@ $$
 
 ## 14.4 过滤余极限与局部可表示 / 可及范畴
 
-在代数学中，任意群都是有限表示群的定向并（过滤余极限）。本节建立过滤余极限与局部可表示范畴理论，一方面补全定理 14.3 所需的交换定理，另一方面将第 6 章的伴随函子定理简化为更易验证的形式。
+在代数学中，任意群都是有限表示群的过滤余极限。把生成元和关系逐步加入时，过渡同态可能有非平凡的核。本节建立过滤余极限与局部可表示范畴理论，一方面补全定理 14.3 所需的交换定理，另一方面将第 6 章的伴随函子定理简化为更易验证的形式。
 
 > [!NOTE] 定义 14.14（过滤范畴与过滤余极限）
 > 称小范畴 $\mathcal{J}$ 为**过滤范畴**（filtered category），若：(1) $\mathcal{J}$ 非空；(2) 对任意对象 $j, j'$ 存在 $j \to k \leftarrow j'$；(3) 对任意平行对 $u, v : j \rightrightarrows j'$ 存在 $w : j' \to k$ 使 $w \circ u = w \circ v$。特例：偏序集为过滤范畴当且仅当它是**有向偏序集**。以过滤范畴为指标的余极限称为**过滤余极限**。更一般地，对正则基数 $\lambda$，若任意态射数 $< \lambda$ 的图表 $D : \mathcal{K} \to \mathcal{J}$ 皆在 $\mathcal{J}$ 中有余锥，则称 $\mathcal{J}$ 为**$\lambda$-过滤范畴**（普通过滤即 $\aleph_0$-过滤）。
@@ -283,7 +283,7 @@ $$
 
   即 $F \dashv G$。
 
-  **右伴随判定**：若 $L \dashv R$，因 $\mathcal{D}$ 的生成集 $\mathcal{G}_{\mathcal{D}}$ 为小集合，可取充分大正则基数 $\mu$ 使 $\mathcal{C}, \mathcal{D}$ 皆局部 $\mu$-可表示且 $L(\mathcal{G}_{\mathcal{D}}) \subseteq \mathcal{C}_\mu$。对任意 $\mu$-过滤图表 $(C_i)$ 及 $G \in \mathcal{G}_{\mathcal{D}}$：
+  **右伴随判定**：若 $L \dashv R$，取 $\mathcal{D}$ 在某一可表示秩下的可表示对象小骨架 $\mathcal{G}_{\mathcal{D}}$，它在 $\mathcal{D}$ 中稠密。取充分大正则基数 $\mu$，使 $\mathcal{C}, \mathcal{D}$ 皆局部 $\mu$-可表示，且 $\mathcal{G}_{\mathcal{D}}\subseteq\mathcal{D}_\mu$、$L(\mathcal{G}_{\mathcal{D}}) \subseteq \mathcal{C}_\mu$。对任意 $\mu$-过滤图表 $(C_i)$ 及 $G \in \mathcal{G}_{\mathcal{D}}$：
   
 $$
 \begin{aligned}
@@ -300,7 +300,7 @@ $$
 > 3. **Lawvere 理论 vs 有限极限草图**：切勿试图用 Lawvere 理论刻画偏定义运算（如 $\mathbf{Cat}$ 的复合，需升至 FL-草图）或带析取公理的结构（如域论 $x=0 \lor \exists y.\, xy=1$，需升至几何草图与一般可及范畴）。
 
 > [!NOTE] 从泛代数到 Topos 与高阶代数的统一框架
-> - **横向统一**：代数簇 $\mathbf{Mod}(\mathcal{T})$、Grothendieck 阿贝尔范畴（第 10 章）与 Grothendieck Topos（第 11 章）全部共享 Barr-正合性与局部可表示性；只需“保余极限即左伴随”，即可直接得到层化函子、自由代数函子与张量–Hom 伴随。
+> - **横向统一**：代数簇 $\mathbf{Mod}(\mathcal{T})$、Grothendieck 阿贝尔范畴（第 10 章）与 Grothendieck Topos（第 11 章）全部共享 Barr-正合性与局部可表示性；由包含函子和遗忘函子保极限且可及，可分别推出层化函子和自由代数函子的存在。若张量函子保余极限，则它有内部 Hom 作为右伴随。
 > - **纵向升维**：把 $\mathbf{Set}$-算畴换作拓扑/单纯算畴，即进入高阶代数中的**$\infty$-算畴**（$E_n$-代数统一结合、交换与同伦环路代数）；把局部可表示范畴推广为**可表示 $\infty$-范畴** $\mathrm{Pr}^L$ 后，定理 14.19 的伴随函子定理在 $\infty$-范畴意义下依然成立。
 
 ——
@@ -426,4 +426,4 @@ function filteredColimit(
 3. **14.3** **[进阶]**  **有限极限草图刻画偏序集与小范畴**：仿照例 14.5 构造有限极限草图 $\mathcal{S}_{\mathbf{Pos}}$，使得 $\mathbf{Mod}(\mathcal{S}_{\mathbf{Pos}}, \mathbf{Set}) \simeq \mathbf{Pos}$（提示：取两个对象 $P$ 与 $R$，利用拉回把单射 $\langle r_1, r_2 \rangle : R \hookrightarrow P \times P$ 表达为“核对投影相等”，再用拉回表述自反、反对称与传递公理）。说明为何 $\mathbf{Pos}$ 不能被任何单类 Lawvere 理论刻画。
 4. **14.4** **[进阶]**  **正则范畴中的满–单同构与强满态射**：设 $\mathcal{C}$ 为正则范畴。(1) 利用定理 14.12 证明：$\mathcal{C}$ 中一条态射是同构，当且仅当它既是正则满态射又是单态射；(2) 证明 $\mathcal{C}$ 中的正则满态射恰好等于**强满态射**（即对所有单态射左正交的态射：$\mathrm{RegEpi} = {}^\perp\mathrm{Mono}$）。
 5. **14.5** **[挑战]**  **无穷积不与过滤余极限交换，及 $\mathbf{Grp}$ 中有限可表示对象的刻画**：(1) 在 $\mathbf{Set}$ 中构造一个可数离散索引集 $\mathcal{I} = \mathbb{N}$（可数无穷积）与有向偏序集 $\mathcal{J} = (\mathbb{N}, \le)$ 上的图表 $D : \mathcal{I} \times \mathcal{J} \to \mathbf{Set}$，明确证明 $\operatorname{colim}_j \prod_i D(i, j) \not\cong \prod_i \operatorname{colim}_j D(i, j)$；(2) 利用定义 14.17 证明：在群范畴 $\mathbf{Grp}$ 中，一个群 $G$ 是有限可表示对象（$\aleph_0$-可表示）当且仅当 $G$ 可由有限个生成元与有限条关系给出（即经典意义下的有限表示群）。
-6. **14.6** **[编程]**  **算畴树复合与正则像分解编程实验**：(1) 扩展本章 Haskell 代码，为 `OpTree` 实现对称群置换作用及树嫁接结合律的自动化性质测试（验证三层算畴树两种嫁接次序得到完全相同的树与求值结果）；(2) 运行本章 TypeScript 的 `imageFactorize` 与 `diagonalLift`，构造一对具体的有限映射交换方框并验证唯一对角填充，同时用 `filteredColimit` 计算嵌套有限集链 $X_n = \{0, \dots, n\}$ 模去 $x \sim x+2$ 尾映射的过滤余极限。
+6. **14.6** **[编程]**  **算畴树复合与正则像分解编程实验**：(1) 扩展本章 Haskell 代码，为 `OpTree` 实现对称群置换作用及树嫁接结合律的自动化性质测试（验证三层算畴树两种嫁接次序得到完全相同的树与求值结果）；(2) 运行本章 TypeScript 的 `imageFactorize` 与 `diagonalLift`，构造一对具体的有限映射交换方框并验证唯一对角填充，同时用 `filteredColimit` 计算有限集链 $X_n = \{0, \dots, n\}$ 的过滤余极限，其中过渡映射 $t_n:X_n\to X_{n+1}$ 在 $x\ge 2$ 时取 $x-2$，在 $x=0,1$ 时取 $x$。

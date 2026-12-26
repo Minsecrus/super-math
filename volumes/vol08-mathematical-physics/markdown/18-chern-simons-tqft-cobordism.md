@@ -73,7 +73,7 @@ $$
 在 $n = 2$ 时，任意紧致无边定向 $1$-流形均保定向微分同胚于有限个定向圆周 $S^1$ 的不相交并，故 $\mathbf{Bord}_2^{\mathrm{or}}$ 的对象由单一对象 $S^1$ 经 $\sqcup$ 自由生成。
 
 > [!NOTE] 定义 18.3（Frobenius 代数）
-> 域 $k$ 上的一个**Frobenius 代数**（Frobenius algebra）是一个六元组 $(A, \mu, \eta, \Delta, \varepsilon)$，其中：
+> 域 $k$ 上的一个**Frobenius 代数**（Frobenius algebra）是一个五元组 $(A, \mu, \eta, \Delta, \varepsilon)$，其中：
 >
 > 1. $(A, \mu : A \otimes_k A \to A,\, \eta : k \to A)$ 是带单位元 $1_A \coloneqq \eta(1)$ 的结合 $k$-代数；
 > 2. $(A, \Delta : A \to A \otimes_k A,\, \varepsilon : A \to k)$ 是带余单位的余结合 $k$-余代数，即 $(\Delta \otimes \mathrm{id}_A)\circ \Delta = (\mathrm{id}_A \otimes \Delta)\circ \Delta$ 与 $(\varepsilon \otimes \mathrm{id}_A)\circ \Delta = \mathrm{id}_A = (\mathrm{id}_A \otimes \varepsilon)\circ \Delta$；
@@ -121,7 +121,7 @@ $$
   (4) 指标 $1$ 鞍点（一分二倒裤管）：$\Delta_{\mathrm{top}} : S^1 \to S^1 \sqcup S^1$。
   配合对称幺半范畴自带的恒等柱面 $\mathrm{id}_{S^1}$ 与扭转柱面 $\beta_{S^1, S^1}$，这四个基本配边在复合与 $\sqcup$ 下生成全部二维配边。
 
-  进一步，二维紧致定向曲面由边界入/出圆周数 $(p, q)$ 与连通分支各自的亏格 $g_i$ 唯一决定保定向微分同胚类。任意两种将同一配边分解为基本生成元的方案，经 Morse 理论中的 Cerf 路径（临界值交换与指标消去）均可化归为如下完备关系集：
+  进一步，二维紧致定向配边的相对边界微分同胚类由各连通分支的亏格以及每条带标号的入、出圆周所属的分支唯一确定。任意两种将同一配边分解为基本生成元的方案，经 Morse 理论中的 Cerf 路径（临界值交换与指标消去）均可化归为如下完备关系集：
   (i) 单位与余单位律（指标 $0$/$1$ 与 $1$/$2$ 临界点消去）：$\mu_{\mathrm{top}} \circ (\eta_{\mathrm{top}} \sqcup \mathrm{id}) = \mathrm{id} = \mu_{\mathrm{top}} \circ (\mathrm{id} \sqcup \eta_{\mathrm{top}})$ 及对偶余单位律；
   (ii) 交换与余交换律（将裤管的两条裤腿经三维空间光滑半转）：$\mu_{\mathrm{top}} \circ \beta_{S^1, S^1} = \mu_{\mathrm{top}}$ 及 $\beta_{S^1, S^1} \circ \Delta_{\mathrm{top}} = \Delta_{\mathrm{top}}$；
   (iii) 结合律与余结合律（四孔球面 $\Sigma_{0, 3 \to 1}$ 沿不同闭曲线切分为两对裤管）；
@@ -133,7 +133,7 @@ $$
 
   这是因为任意连通带边曲面 $\Sigma_{g, p \to q}$ 可利用 (i)–(iv) 唯一化为**标准范式**（normal form）：先以迭代 $\mu_{\mathrm{top}}$ 将 $p$ 个入圆周合并为单个圆周（$p = 0$ 时置 $\eta_{\mathrm{top}}$），继而串接 $g$ 个“柄算子” $H_{\mathrm{top}} \coloneqq \mu_{\mathrm{top}} \circ \Delta_{\mathrm{top}} : S^1 \to S^1$，最后以迭代 $\Delta_{\mathrm{top}}$ 分裂为 $q$ 个出圆周（$q = 0$ 时置 $\varepsilon_{\mathrm{top}}$）。利用交换律与 Frobenius 关系可将任意两裤管与倒裤管之复合压回标准范式，故 (i)–(iv) 构成 $\mathbf{Bord}_2^{\mathrm{or}}$ 作为自由对称幺半范畴的完整定义关系。
 
-  **第二步：群胚等价。**给定任意 2D TQFT $Z$，令 $A \coloneqq Z(S^1)$，并将 $\mu, \eta, \Delta, \varepsilon$ 分别定义为 $Z$ 在四个基本配边上的像，则 (i)–(iv) 直接转化为 $A \in \mathbf{cFrob}_k$ 的全部公理；对称幺半自然变换 $\Phi : Z \Rightarrow Z'$ 在 $S^1$ 上的分量 $\Phi_{S^1} : Z(S^1) \to Z'(S^1)$ 因自然性必与 $\mu, \eta, \Delta, \varepsilon$ 交换，恰为 $\mathbf{cFrob}_k$ 中的态射（由命题 18.2(4) 自动为同构）。反之，由 $\mathbf{Bord}_2^{\mathrm{or}}$ 的生成元与关系泛性质，任给 $A \in \mathbf{cFrob}_k$，必存在在对称幺半自然同构意义下唯一的对称幺半函子 $Z_A : \mathbf{Bord}_2^{\mathrm{or}} \to {\mathbf{Vect}}_k$ 使 $Z_A(S^1) = A$，从而 $\mathrm{Ev}_{S^1}$ 本质满且全忠实，诱导群胚等价 (18.3)。
+  **第二步：群胚等价。**给定任意 2D TQFT $Z$，令 $A \coloneqq Z(S^1)$，并将 $\mu, \eta, \Delta, \varepsilon$ 分别定义为 $Z$ 在四个基本配边上的像，则 (i)–(iv) 直接转化为 $A \in \mathbf{cFrob}_k$ 的全部公理；对称幺半自然变换 $\Phi : Z \Rightarrow Z'$ 在 $S^1$ 上的分量 $\Phi_{S^1} : Z(S^1) \to Z'(S^1)$ 因自然性必与 $\mu, \eta, \Delta, \varepsilon$ 交换，恰为 $\mathbf{cFrob}_k$ 中的态射（由命题 18.2(4) 自动为同构）。反之，由 $\mathbf{Bord}_2^{\mathrm{or}}$ 的生成元与关系泛性质，任给 $A \in \mathbf{cFrob}_k$，必存在在对称幺半自然同构意义下唯一的对称幺半函子 $Z_A : \mathbf{Bord}_2^{\mathrm{or}} \to {\mathbf{Vect}}_k$ 使 $Z_A(S^1) = A$。保持四个结构映射的同构按张量幂唯一延拓，因其与所有生成元交换，所得变换自然。从而 $\mathrm{Ev}_{S^1}$ 本质满且全忠实，诱导群胚等价 (18.3)。
 
   **第三步：闭曲面公式。**由标准范式，闭定向亏格 $g$ 曲面 $\Sigma_g$ 分解为 $\varepsilon_{\mathrm{top}} \circ H_{\mathrm{top}}^g \circ \eta_{\mathrm{top}}$。在代数 $A$ 中，由 Frobenius 关系 (18.2)，对任意 $a \in A$ 有
 
@@ -276,7 +276,7 @@ $$
 
   当 $\partial M = \varnothing$ 时，Stokes 定理消去全微分项 $\mathrm{d}\operatorname{Tr}(g^{-1}\mathrm{d} g \wedge A)$。为证 $\deg(g) \in {\mathbb{Z}}$ 且为满射，在 $G = \mathrm{SU}(2) \cong S^3$ 上取单位映射 $g_0 = \mathrm{id} : S^3 \to \mathrm{SU}(2)$，在点 $I \in \mathrm{SU}(2)$ 附近写 $g_0 = x_0 I + i\sum_{a=1}^3 x_a \sigma_a$（$x_0 = \sqrt{1 - \abs{x}^2}$，定向 $\mathrm{d} x_1 \wedge \mathrm{d} x_2 \wedge \mathrm{d} x_3$），则 $g_0^{-1}\mathrm{d} g_0|_I = i\sum_{a=1}^3 \sigma_a \mathrm{d} x_a$，因 $\sigma_1\sigma_2\sigma_3 = iI$、$\operatorname{Tr}(I) = 2$ 且 $6$ 个排列同号叠加，得 $\operatorname{Tr}((g_0^{-1}\mathrm{d} g_0)^3)|_I = 6 i^3 (2i)\,\mathrm{vol}_{S^3} = 12\,\mathrm{vol}_{S^3}$。利用左不变性及 $\operatorname{Vol}(S^3) = 2\pi^2$，有 $\int_{S^3}\operatorname{Tr}((g_0^{-1}\mathrm{d} g_0)^3) = 24\pi^2$，即 $\deg(g_0) = 1$。对一般 $N \ge 2$，由同伦长正合列知标准块嵌入 $\mathrm{SU}(2) \hookrightarrow \mathrm{SU}(N)$ 诱导同构 $\pi_3(\mathrm{SU}(2)) \xrightarrow{\sim} \pi_3(\mathrm{SU}(N)) \cong {\mathbb{Z}}$，且基础迹拉回不变，故闭流形上 $\frac{1}{24\pi^2}\operatorname{Tr}((g^{-1}\mathrm{d} g)^3)$ 代表 $H^3(\mathrm{SU}(N); {\mathbb{Z}}) \cong {\mathbb{Z}}$ 的生成元，任意光滑映射 $g : M \to \mathrm{SU}(N)$ 皆满足 $\deg(g) \in {\mathbb{Z}}$（且可借助度 $d$ 映射 $M \to S^3 \hookrightarrow \mathrm{SU}(N)$ 实现一切整数）。代入 (18.9) 即得 $S_{\mathrm{CS}}(A^g) - S_{\mathrm{CS}}(A) = \frac{k}{12\pi}(24\pi^2 \deg(g)) = 2\pi k\deg(g)$，故 $e^{i S_{\mathrm{CS}}(A^g)} = e^{i S_{\mathrm{CS}}(A)}$ 当且仅当 $k \in {\mathbb{Z}}$。 $\blacksquare$
 
-对于阿贝尔群 $G = \mathrm{U}(1)$，虽然 $\pi_3(\mathrm{U}(1)) = 0$，但在拓扑非平凡背景通量下仍出现能级量子化：在 $M = S^1 \times S^2$ 上置单位 Dirac 磁通 $\frac{1}{2\pi}\int_{S^2} \mathrm{d} a = 1$，绕 $S^1$ 缠绕一圈的大规范变换 $a \mapsto a + \mathrm{d}\varphi$（$\int_{S^1}\mathrm{d}\varphi = 2\pi$）使 $S_{\mathrm{CS}}^{\mathrm{U}(1)}(a) = \frac{k}{4\pi}\int_M a \wedge \mathrm{d} a$（按分部积分化为 $\frac{k}{2\pi}\int_{S^1} a_0\,\mathrm{d} x^0 \int_{S^2} F_{12}$）改变 $2\pi k$，要求 $k \in {\mathbb{Z}}$。进一步，若要求配分函数在四维延拓 $S_{\mathrm{CS}}^{\mathrm{U}(1)} = \frac{k}{4\pi}\int_W F \wedge F = \pi k \int_W c_1^2$ 下与所选紧致定向（未必自旋的）四维流形 $W$ 无关，因一般闭定向四维流形（如 ${\mathbb{C}} P^2$）的相交型可为奇数（$\int_{{\mathbb{C}} P^2} c_1^2 = 1$），玻色定向 $\mathrm{U}(1)_k$ TQFT 必须满足偶能级 $k \in 2{\mathbb{Z}}$；而奇数 $k$ 仅在自旋四维流形（偶相交型）上无歧义，定义**自旋 TQFT**（spin TQFT）。
+对于阿贝尔群 $G = \mathrm{U}(1)$，虽然 $\pi_3(\mathrm{U}(1)) = 0$，但在拓扑非平凡背景通量下仍出现能级量子化。在 $M = S^1 \times S^2$ 上置单位 Dirac 磁通 $\frac{1}{2\pi}\int_{S^2} F = 1$，此时势 $a$ 只能局部定义。设大规范变换为 $a \mapsto a + \mathrm{d}\varphi$，其中 $\mathrm{d}\varphi$ 为全局闭形式，$\int_{S^1}\mathrm{d}\varphi = 2\pi$。用联络 $a_s = a + s\,\mathrm{d}\varphi$ 在 $[0,1]\times M$ 上插值，曲率为 $F+\mathrm{d} s\wedge\mathrm{d}\varphi$，故由四维延拓得作用量之差 $\Delta S = \frac{k}{4\pi}\int_{[0,1]\times M}(F+\mathrm{d} s\wedge\mathrm{d}\varphi)^2=\frac{k}{2\pi}\int_M \mathrm{d}\varphi\wedge F=2\pi k$，要求 $k\in{\mathbb{Z}}$。进一步，若要求配分函数在四维延拓 $S_{\mathrm{CS}}^{\mathrm{U}(1)} = \frac{k}{4\pi}\int_W F \wedge F = \pi k \int_W c_1^2$ 下与所选紧致定向（未必自旋的）四维流形 $W$ 无关，因一般闭定向四维流形（如 ${\mathbb{C}} P^2$）的相交型可为奇数（$\int_{{\mathbb{C}} P^2} c_1^2 = 1$），玻色定向 $\mathrm{U}(1)_k$ TQFT 必须满足偶能级 $k \in 2{\mathbb{Z}}$；而奇数 $k$ 仅在自旋四维流形（偶相交型）上无歧义，定义**自旋 TQFT**（spin TQFT）。
 
 ### 18.2.2 平坦联络模空间、环面量子化与边界 WZW 手征代数
 
@@ -287,6 +287,8 @@ $$
 $$
 
 > [!IMPORTANT] 命题 18.8（平坦联络模空间与环面正则量子化）
+> 以下设 $k\ne 0$。
+>
 > 1. 在无边流形 $M$ 上，Chern–Simons 作用量的 Euler–Lagrange 运动方程即为**平坦联络方程**（flatness equation）$F_A = \mathrm{d} A + A \wedge A = 0$。
 > 2. 在柱面时空 $M = \Sigma \times {\mathbb{R}}$（$\Sigma$ 为闭定向曲面，时间坐标 $t$）中分解 $A = A_t\,\mathrm{d} t + \tilde{A}$、$\mathrm{d} = \mathrm{d} t\,\partial_t + \tilde{\mathrm{d}}$，作用量写为
 >
@@ -294,8 +296,8 @@ $$
 > S_{\mathrm{CS}}(A) = \frac{k}{4\pi} \int_{{\mathbb{R}}} \mathrm{d} t \int_{\Sigma} \operatorname{Tr}\!\left(2 A_t \tilde{F} - \tilde{A} \wedge \partial_t \tilde{A}\right). \tag{18.13}
 > $$
 >
->     时间分量 $A_t$ 为拉格朗日乘子，施加 Gauss 定律约束 $\tilde{F} = 0$；对规范群 $\mathcal{G}_\Sigma$ 做辛约化后，约化相空间恰为紧致有限维**平坦联络模空间** ${\mathcal{M}}_{\mathrm{flat}}(\Sigma, G) \coloneqq \operatorname{Hom}(\pi_1(\Sigma), G)/G$，配以 Atiyah–Bott 辛形式 $\omega_{\mathrm{AB}}(\delta_1 \tilde{A}, \delta_2 \tilde{A}) = -\frac{k}{2\pi}\int_\Sigma \operatorname{Tr}(\delta_1 \tilde{A} \wedge \delta_2 \tilde{A})$，且经典哈密顿量 $H \equiv 0$。
-> 3. 对阿贝尔 $\mathrm{U}(1)_k$（$k \in {\mathbb{Z}}_{>0}$）置于环面 $\Sigma = T^2 = S^1 \times S^1$，沿两基本圈 $\gamma_1, \gamma_2$ 的和乐算符 $W_j \coloneqq \exp\bigl(i\oint_{\gamma_j} a\bigr)$（$j = 1, 2$）满足有限 Heisenberg–Weyl 代数
+>     时间分量 $A_t$ 为拉格朗日乘子，施加 Gauss 定律约束 $\tilde{F} = 0$；对规范群 $\mathcal{G}_\Sigma$ 做辛约化后，约化相空间恰为紧致有限维**平坦联络模空间** ${\mathcal{M}}_{\mathrm{flat}}(\Sigma, G) \coloneqq \operatorname{Hom}(\pi_1(\Sigma), G)/G$，在各光滑分层上配以 Atiyah–Bott 辛形式 $\omega_{\mathrm{AB}}(\delta_1 \tilde{A}, \delta_2 \tilde{A}) = -\frac{k}{2\pi}\int_\Sigma \operatorname{Tr}(\delta_1 \tilde{A} \wedge \delta_2 \tilde{A})$，且经典哈密顿量 $H \equiv 0$。
+> 3. 对阿贝尔 $\mathrm{U}(1)_k$（$k \in {\mathbb{Z}}_{>0}$，奇数能级先固定自旋结构）置于环面 $\Sigma = T^2 = S^1 \times S^1$，沿两基本圈 $\gamma_1, \gamma_2$ 的和乐算符 $W_j \coloneqq \exp\bigl(i\oint_{\gamma_j} a\bigr)$（$j = 1, 2$）经适当相位归一化后满足有限 Heisenberg–Weyl 代数
 >
 > $$
 > W_1 W_2 = e^{-2\pi i / k}\, W_2 W_1, \qquad W_1^k = W_2^k = 1, \tag{18.14}
@@ -305,9 +307,9 @@ $$
 
 **证明.** (1) 由变分公式 (18.12) 在 $\partial M = \varnothing$ 时对任意 $\delta A$ 恒为零，结合 $\operatorname{Tr}$ 在 ${\mathfrak{su}}(N)$ 上非退化立得 $F_A = 0$。
 
-  (2) 将 $A = A_t\mathrm{d} t + \tilde{A}$ 代入 (18.9) 并对空间全微分 $\tilde{\mathrm{d}}\operatorname{Tr}(A_t\tilde{A})$ 在闭曲面 $\Sigma$ 上积分为零，直接得到 (18.13)。该作用量关于时间导数一阶线性，无二次动能项，故 $H \equiv 0$；对 $A_t$ 变分得空间平坦约束 $\tilde{F} = 0$，由和乐映射（卷五第 15 章）模去规范等价等价于同态共轭类 $\operatorname{Hom}(\pi_1(\Sigma), G)/G$。一阶动力学项 $-\frac{k}{4\pi}\int \operatorname{Tr}(\tilde{A}\wedge \partial_t\tilde{A})\mathrm{d} t$ 的预辛 $1$-形式为 $\theta(\delta\tilde{A}) = -\frac{k}{4\pi}\int_\Sigma \operatorname{Tr}(\tilde{A}\wedge \delta\tilde{A})$，取外微分 $\omega_{\mathrm{AB}} = \delta\theta$ 即得所述辛形式。
+  (2) 将 $A = A_t\mathrm{d} t + \tilde{A}$ 代入 (18.9) 并对空间全微分 $\tilde{\mathrm{d}}\operatorname{Tr}(A_t\tilde{A})$ 在闭曲面 $\Sigma$ 上积分为零，直接得到 (18.13)。作用量中除一阶时间导数项外只剩乘子项。对 $A_t$ 变分得空间平坦约束 $\tilde{F} = 0$，故约化后 $H \equiv 0$，由和乐映射（卷五第 15 章）模去规范等价等价于同态共轭类 $\operatorname{Hom}(\pi_1(\Sigma), G)/G$。一阶动力学项 $-\frac{k}{4\pi}\int \operatorname{Tr}(\tilde{A}\wedge \partial_t\tilde{A})\mathrm{d} t$ 的预辛 $1$-形式为 $\theta(\delta\tilde{A}) = -\frac{k}{4\pi}\int_\Sigma \operatorname{Tr}(\tilde{A}\wedge \delta\tilde{A})$，取外微分 $\omega_{\mathrm{AB}} = \delta\theta$ 即得所述辛形式。
 
-  (3) 对 $\mathrm{U}(1)_k$ 作用量 $S = \frac{k}{4\pi}\int \mathrm{d} t\,\mathrm{d}^2x\,(2 a_0 f_{12} + a_2 \dot{a}_1 - a_1 \dot{a}_2)$，分部积分得动能项 $\frac{k}{2\pi} a_2 \dot{a}_1$，故 $a_1$ 的共轭动量为 $\Pi^1 = \frac{k}{2\pi} a_2$，正则对易关系为 $[a_1(x), a_2(y)] = \frac{2\pi i}{k}\delta^{(2)}(x - y)$。置 $w_j \coloneqq \oint_{\gamma_j} a$（规范周期 $w_j \sim w_j + 2\pi$），因 $\gamma_1, \gamma_2$ 恰横截相交一点（定向相交数 $+1$），积分得 $[w_1, w_2] = \frac{2\pi i}{k}$。由 Baker–Campbell–Hausdorff 公式 $e^{i w_1} e^{i w_2} = e^{-[w_1, w_2]} e^{i w_2} e^{i w_1}$，得 $W_1 W_2 = e^{-2\pi i/k} W_2 W_1$；又 $W_2^k$、$W_1^k$ 分别生成大规范变换 $w_1 \mapsto w_1 - 2\pi$ 与 $w_2 \mapsto w_2 + 2\pi$，在规范不变态上取为恒等，即证式 (18.14)。在不可约表示中，$W_1$ 特征值构成公比 $e^{2\pi i/k}$ 的循环轨道 $\{\ket{0}, \dots, \ket{k-1}\}$，$W_1\ket{n} = e^{2\pi i n/k}\ket{n}$、$W_2\ket{n} = \ket{n - 1 \bmod k}$，维数恒为 $k$。在 $\Sigma_g$ 上，$H_1(\Sigma_g; {\mathbb{Z}}) \cong {\mathbb{Z}}^{2g}$ 分解为 $g$ 组互不相交的辛对偶圈对 $(\alpha_r, \beta_r)$，对应 $g$ 个相互对易的同构代数之张量积，故态空间维数为 $k^g$。 $\blacksquare$
+  (3) 对 $\mathrm{U}(1)_k$ 作用量 $S = \frac{k}{4\pi}\int \mathrm{d} t\,\mathrm{d}^2x\,(2 a_0 f_{12} + a_2 \dot{a}_1 - a_1 \dot{a}_2)$，分部积分得动能项 $\frac{k}{2\pi} a_2 \dot{a}_1$，故 $a_1$ 的共轭动量为 $\Pi^1 = \frac{k}{2\pi} a_2$，正则对易关系为 $[a_1(x), a_2(y)] = \frac{2\pi i}{k}\delta^{(2)}(x - y)$。置 $w_j \coloneqq \oint_{\gamma_j} a$（规范周期 $w_j \sim w_j + 2\pi$），因 $\gamma_1, \gamma_2$ 恰横截相交一点（定向相交数 $+1$），在普适覆盖上形式地积分得 $[w_1, w_2] = \frac{2\pi i}{k}$。有限维空间上对易子的迹为零，故只能把指数算符的关系降到量子环面。由 Baker–Campbell–Hausdorff 公式 $e^{i w_1} e^{i w_2} = e^{-[w_1, w_2]} e^{i w_2} e^{i w_1}$，得 $W_1 W_2 = e^{-2\pi i/k} W_2 W_1$；又 $W_2^k$、$W_1^k$ 分别生成大规范变换 $w_1 \mapsto w_1 - 2\pi$ 与 $w_2 \mapsto w_2 + 2\pi$，在不可约表示中为中心相位，可重定 $W_1,W_2$ 的相位使二者皆为恒等，即证式 (18.14)。在不可约表示中，$W_1$ 特征值构成公比 $e^{2\pi i/k}$ 的循环轨道 $\{\ket{0}, \dots, \ket{k-1}\}$，$W_1\ket{n} = e^{2\pi i n/k}\ket{n}$、$W_2\ket{n} = \ket{n - 1 \bmod k}$，维数恒为 $k$。在 $\Sigma_g$ 上，$H_1(\Sigma_g; {\mathbb{Z}}) \cong {\mathbb{Z}}^{2g}$ 分解为 $g$ 组互不相交的辛对偶圈对 $(\alpha_r, \beta_r)$，对应 $g$ 个相互对易的同构代数之张量积，故态空间维数为 $k^g$。 $\blacksquare$
 
 当三维流形 $M$ 存在非空边界 $\partial M$ 时，变分公式 (18.12) 的边界项不再自动消失，须施加相容边界条件；此时原本在体内部纯属规范冗余的自由度在边界上“活化”为动力学手征场，精确重现第 15 章的二维 WZW 共形场论。
 
@@ -351,7 +353,7 @@ $$
 
 ### 18.3.1 Wilson 圈、框化反常与 Jones 多项式绞结关系
 
-设 $L = K_1 \cup \dots \cup K_m \subset M$ 为定向三维流形 $M$ 中的定向光滑链环，为每个分支 $K_r$ 指派紧李群 $G$ 的不可约表示 $R_r$。定义**Wilson 圈算符**（Wilson loop operator）及其拓扑期望值为
+设 $L = K_1 \cup \dots \cup K_m \subset M$ 为定向三维球面 $M=S^3$ 中的定向光滑链环，为每个分支 $K_r$ 指派紧李群 $G$ 的不可约表示 $R_r$。定义**Wilson 圈算符**（Wilson loop operator）及其拓扑期望值为
 
 $$
 W_{R_r}(K_r) \coloneqq \operatorname{Tr}_{R_r}\!\left(\mathcal{P}\exp\!\left(-\oint_{K_r} A\right)\right),
@@ -364,13 +366,13 @@ $$
 > [!IMPORTANT] 定理 18.10（$\mathrm{SU}(2)_k$ Wilson 圈与 Jones 多项式绞结关系）
 > 取 $G = \mathrm{SU}(2)$、能级 $k \ge 1$，记量子形变参数 $q \coloneqq e^{\frac{2\pi i}{k+2}}$，并为定向链环 $L \subset S^3$ 的每个分支赋予基础表示 $j = \frac{1}{2}$。
 >
-> 1. （黑板框化半辫特征值）在仅含单个交叉点的三维球体 $B^3$ 边界 $S^2$（带 $4$ 个自旋 $\frac{1}{2}$ 刺孔）上，物理态空间 ${\mathcal{H}}(S^2; \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2})$ 维数为 $2$（对应融合通道 $\frac{1}{2}\otimes\frac{1}{2} = 0 \oplus 1$，$k \ge 2$）。将两股向右半扭转（正交叉）的辫算子 $R_{1/2, 1/2}$ 在通道 $0, 1$ 上的特征值分别为
+> 1. （黑板框化半辫特征值）当 $k\ge 2$ 时，在仅含单个交叉点的三维球体 $B^3$ 边界 $S^2$（带 $4$ 个自旋 $\frac{1}{2}$ 刺孔）上，物理态空间 ${\mathcal{H}}(S^2; \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2})$ 维数为 $2$（对应融合通道 $\frac{1}{2}\otimes\frac{1}{2} = 0 \oplus 1$）。将两股向右半扭转（正交叉）的辫算子 $R_{1/2, 1/2}$ 在通道 $0, 1$ 上的特征值分别为
 >
 > $$
 > R_{1/2, 1/2}^{0} = -q^{-3/4}, \qquad R_{1/2, 1/2}^{1} = q^{1/4}, \tag{18.17}
 > $$
 >
->     满足平衡关系 $(R_{1/2,1/2}^c)^2 = \theta_c / \theta_{1/2}^2$（$\theta_0 = 1, \theta_{1/2} = q^{3/4}, \theta_1 = q^2$）。
+>     满足平衡关系 $(R_{1/2,1/2}^c)^2 = \theta_c / \theta_{1/2}^2$（$\theta_0 = 1, \theta_{1/2} = q^{3/4}, \theta_1 = q^2$）。 当 $k=1$ 时态空间为一维，仅保留通道 $0$ 及相应的特征值。
 > 2. （绞结关系）记 $L_+, L_-, L_0$ 为仅在一个局部三维球体内分别取正交叉、负交叉与定向平滑解开的三个链环，各取其 Seifert 曲面诱导的框化，此时分支 $K_r$ 的框化数为 $-\sum_{s \neq r}\operatorname{lk}(K_r, K_s)$，对纽结即为零框化。则 Wilson 圈期望值满足
 >
 > $$
@@ -384,15 +386,15 @@ $$
 > t^{-1} V_{L_+}(t) - t V_{L_-}(t) = \bigl(t^{1/2} - t^{-1/2}\bigr) V_{L_0}(t), \qquad V_U(t) = 1. \tag{18.19}
 > $$
 
-**证明.** (1) 在带 $4$ 个刺孔 $j = \frac{1}{2}$ 的球面 $S^2$ 上，由 WZW 融合规则 $\frac{1}{2} \otimes \frac{1}{2} = 0 \oplus 1$（当 $k = 1$ 时仅通道 $0$ 存活，维数为 $1$，下式自动退化成立），共形块空间 ${\mathcal{H}}(S^2; \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}) \cong \operatorname{Hom}(\frac{1}{2}\otimes\frac{1}{2}, \frac{1}{2}\otimes\frac{1}{2})$ 维数为 $2$。考察将入边两刺孔逆时针半扭转的辫操作 $B_{\mathrm{bb}} \equiv R_{1/2, 1/2}$：两次半扭转等价于将两股整体右旋一周（施加 $\theta_c$）同时扣除各自框化右旋一周（施加 $\theta_{1/2}^{-2}$），故通道 $c \in \{0, 1\}$ 上必有 $(R_{1/2, 1/2}^c)^2 = \theta_c / \theta_{1/2}^2$。代入 $\theta_0 = 1, \theta_{1/2} = q^{3/4}, \theta_1 = q^2$ 得 $(R^0)^2 = q^{-3/2}$、$(R^1)^2 = q^{1/2}$；在经典极限 $k \to \infty$（$q \to 1$）下，${\mathbb{C}}^2 \otimes {\mathbb{C}}^2 = \Lambda^2({\mathbb{C}}^2) \oplus \operatorname{Sym}^2({\mathbb{C}}^2)$ 中置换算子在反对称单态 $c = 0$ 上取 $-1$、在对称三重态 $c = 1$ 上取 $+1$，由此唯一确定符号 $R_{1/2, 1/2}^0 = -q^{-3/4}$ 与 $R_{1/2, 1/2}^1 = q^{1/4}$。
+**证明.** (1) 在带 $4$ 个刺孔 $j = \frac{1}{2}$ 的球面 $S^2$ 上，由 WZW 融合规则 $\frac{1}{2} \otimes \frac{1}{2} = 0 \oplus 1$（当 $k = 1$ 时仅通道 $0$ 存活，维数为 $1$，下式自动退化成立），共形块空间 ${\mathcal{H}}(S^2; \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}) \cong \operatorname{Hom}(\frac{1}{2}\otimes\frac{1}{2}, \frac{1}{2}\otimes\frac{1}{2})$ 在 $k\ge2$ 时维数为 $2$。考察将入边两刺孔逆时针半扭转的辫操作 $B_{\mathrm{bb}} \equiv R_{1/2, 1/2}$：两次半扭转等价于将两股整体右旋一周（施加 $\theta_c$）同时扣除各自框化右旋一周（施加 $\theta_{1/2}^{-2}$），故通道 $c \in \{0, 1\}$ 上必有 $(R_{1/2, 1/2}^c)^2 = \theta_c / \theta_{1/2}^2$。代入 $\theta_0 = 1, \theta_{1/2} = q^{3/4}, \theta_1 = q^2$ 得 $(R^0)^2 = q^{-3/2}$、$(R^1)^2 = q^{1/2}$；在经典极限 $k \to \infty$（$q \to 1$）下，${\mathbb{C}}^2 \otimes {\mathbb{C}}^2 = \Lambda^2({\mathbb{C}}^2) \oplus \operatorname{Sym}^2({\mathbb{C}}^2)$ 中置换算子在反对称单态 $c = 0$ 上取 $-1$、在对称三重态 $c = 1$ 上取 $+1$，由此唯一确定符号 $R_{1/2, 1/2}^0 = -q^{-3/4}$ 与 $R_{1/2, 1/2}^1 = q^{1/4}$。
 
-  (2) 将球体 $B^3$ 内三个构型 $L_+, L_-, L_0$ 视作二维向量空间 ${\mathcal{H}}(S^2; \frac{1}{2}^{\otimes 4})$ 中的三个态向量，因 Seifert 框化下各框化数与两两环绕数之和 $\sum_r f_r + 2\sum_{r<s}\operatorname{lk}(K_r, K_s) = 0$，其期望值等于黑板框化期望值乘以 $\theta_{1/2}^{-w}$，其中 $w$ 为投影图全部交叉点的符号和。每个正交叉使 $w$ 增加 $1$，故记归一化半扭转算子为 $B \coloneqq \theta_{1/2}^{-1} R_{1/2, 1/2}$，则 $L_+, L_0, L_-$ 分别对应算子 $B, I, B^{-1}$ 作用于同一基准态。在通道基 $\{0, 1\}$ 下，
+  (2) 将球体 $B^3$ 内三个构型 $L_+, L_-, L_0$ 视作向量空间 ${\mathcal{H}}(S^2; \frac{1}{2}^{\otimes 4})$ 中的三个态向量，因 Seifert 框化下各框化数与两两环绕数之和 $\sum_r f_r + 2\sum_{r<s}\operatorname{lk}(K_r, K_s) = 0$，其期望值等于黑板框化期望值乘以 $\theta_{1/2}^{-w}$，其中 $w$ 为投影图全部交叉点的符号和。每个正交叉使 $w$ 增加 $1$，故记归一化半扭转算子为 $B \coloneqq \theta_{1/2}^{-1} R_{1/2, 1/2}$，则 $L_+, L_0, L_-$ 分别对应算子 $B, I, B^{-1}$ 作用于同一基准态。当 $k\ge 2$ 时，在通道基 $\{0, 1\}$ 下，
 
 $$
 B = \operatorname{diag}\bigl(-q^{-3/2},\, q^{-1/2}\bigr).
 $$
 
-  直接验证该 $2 \times 2$ 对角矩阵满足特征方程 $(B + q^{-3/2} I)(B - q^{-1/2} I) = 0$，即 $B^2 + (q^{-3/2} - q^{-1/2}) B - q^{-2} I = 0$。两端同乘 $q B^{-1}$，得到
+  当 $k=1$ 时只取首个对角元。两种情形下 $B$ 均满足 $(B + q^{-3/2} I)(B - q^{-1/2} I) = 0$，即 $B^2 + (q^{-3/2} - q^{-1/2}) B - q^{-2} I = 0$。两端同乘 $q B^{-1}$，得到
 
 $$
 q B - q^{-1} B^{-1} = \bigl(q^{1/2} - q^{-1/2}\bigr) I.
@@ -451,7 +453,7 @@ $$
 > (S T)^3 = \Theta\, S^2. \tag{18.22}
 > $$
 >
->     若定义平移矩阵 $\widehat{T} \coloneqq e^{-2\pi i c_- / 24} T$，则 $(S\widehat{T})^3 = S^2$ 且 $S^4 = I$，给出 $\mathrm{SL}_2({\mathbb{Z}})$ 的真线性酉表示。
+>     选定 $c_-$ 的一个实数代表，定义平移矩阵 $\widehat{T} \coloneqq e^{-2\pi i c_- / 24} T$，则 $(S\widehat{T})^3 = S^2$ 且 $S^4 = I$，给出 $\mathrm{SL}_2({\mathbb{Z}})$ 的真线性酉表示。
 > 2. **Verlinde 公式**：矩阵 $S$ 同步对角化全部融合矩阵 $(N_a)_{bc} \coloneqq N_{ab}^c$，特征值为 $\frac{S_{ax}}{S_{0x}}$，且
 >
 > $$
@@ -467,7 +469,7 @@ $$
 >
 >     则 $\mathrm{RT}_{\mathcal{C}}(M_L)$ 在 Kirby I 移动（增添孤立 $\pm 1$-框化平凡结）与 Kirby II 移动（柄滑移）下严格不变，仅依赖于闭三维流形 $M$ 的保定向同胚类（附典范 $2$-框化）。
 
-**证明.** (1)–(2) 在带状范畴图形演算中，将涂色为 $a$ 的闭圈绕过涂色为 $x$ 的直股等价于乘以标量 $\lambda_a^{(x)} \coloneqq \widetilde{S}_{ax} / d_x = S_{ax} / S_{0x}$（因单对象 $x$ 的自同态空间为一维）。将两条平行闭圈 $a, b$ 同时绕过直股 $x$，既可按顺序作用得 $\lambda_a^{(x)} \lambda_b^{(x)}$，亦可先将 $a \otimes b$ 融合为 $\bigoplus_c N_{ab}^c c$ 再绕过 $x$ 得 $\sum_c N_{ab}^c \lambda_c^{(x)}$，故
+**证明.** (1)–(2) 记 $\widetilde S=\mathcal D S$。依式 (18.20) 取负向环绕，则将涂色为 $a$ 的闭圈绕过涂色为 $x$ 的直股等价于乘以标量 $\lambda_a^{(x)} \coloneqq \widetilde{S}_{ax} / d_x = S_{ax} / S_{0x}$（因单对象 $x$ 的自同态空间为一维）。将两条同向平行闭圈 $a, b$ 同时绕过直股 $x$，既可按顺序作用得 $\lambda_a^{(x)} \lambda_b^{(x)}$，亦可先将 $a \otimes b$ 融合为 $\bigoplus_c N_{ab}^c c$ 再绕过 $x$ 得 $\sum_c N_{ab}^c \lambda_c^{(x)}$，故
 
 $$
 \frac{S_{ax}}{S_{0x}}\frac{S_{bx}}{S_{0x}} = \sum_{c \in I} N_{ab}^c\, \frac{S_{cx}}{S_{0x}},
@@ -479,7 +481,23 @@ $$
 (S^2)_{xy} = \mathcal{D}^{-2}\sum_{a,c \in I} d_a N_{xy}^c\,\widetilde{S}_{ac} = N_{xy}^0 = \delta_{y,\bar{x}}.
 $$
 
-  再由 $\overline{S_{ab}} = S_{a\bar{b}}$ 知 $S$ 为对称酉矩阵。由 $S$ 的酉性（$\sum_x S_{cx}\overline{S_{dx}} = \delta_{cd}$）两端同乘 $S_{0x}\overline{S_{dx}}$ 并对 $x$ 求和，立证 Verlinde 公式 (18.23)。再将 (18.20) 与平衡关系结合，展开 $(STS)_{ab} = \sum_x S_{ax} \theta_x S_{xb}$ 并与 $T^{-1} S^{-1} T^{-1}$ 比对：对 $a = b = 0$，$(STS)_{00} = \sum_x S_{0x}^2 \theta_x = \mathcal{D}^{-2}\sum_x d_x^2 \theta_x = p_+/\mathcal{D}^2 = \Theta\, S_{00}$，而 $(T^{-1} S T^{-1})_{00} = S_{00}$；一般分量由带状扭转的 Kirby 滑移恒等式给出 $S T S = \Theta\, T^{-1} S^{-1} T^{-1} C = \Theta\, T^{-1} S T^{-1}$（注意 $S^{-1} C = S$），右乘 $T S T$ 立得 $(ST)^3 = \Theta\, S^2$；两端均为酉矩阵的倍数，故 $\abs{\Theta} = 1$，即 $p_+ p_- = \abs{p_+}^2 = \mathcal{D}^2$。代入 $\widehat{T} = e^{-2\pi i c_-/24} T$，相位 $e^{-2\pi i c_-/8}$ 精确抵消 $\Theta = e^{2\pi i c_-/8}$，故 $(S\widehat{T})^3 = S^2$。
+  再由 $\overline{S_{ab}} = S_{a\bar{b}}$ 知 $S$ 为对称酉矩阵。将上述融合特征值等式两端同乘 $S_{0x}\overline{S_{dx}}$ 并对 $x$ 求和，利用酉性即得 Verlinde 公式 (18.23)。又由 (18.20) 及 $\sum_x d_x N_{c\bar x}^y=d_c d_y$ 得
+
+$$
+\sum_x S_{0x}S_{cx}\theta_x
+    =\frac{1}{\mathcal D^2\theta_c}\sum_{x,y} d_x N_{c\bar x}^y\theta_y d_y
+    =\frac{p_+ d_c}{\mathcal D^2\theta_c}.
+$$
+
+  据此再用融合特征值等式和 (18.20) 的复共轭式，
+
+$$
+(STS)_{ab}=\sum_c N_{ab}^c\sum_x S_{0x}S_{cx}\theta_x
+    =\frac{p_+}{\mathcal D^2}\sum_c N_{ab}^c\frac{d_c}{\theta_c}
+    =\Theta\,\frac{S_{ab}}{\theta_a\theta_b}.
+$$
+
+  故 $S T S = \Theta\, T^{-1} S T^{-1}$。右乘 $T S T$，利用 $S^2=C$ 与 $CT=TC$，得 $(ST)^3 = \Theta\, S^2$。由酉性知 $\abs{\Theta} = 1$，即 $p_+ p_- = \abs{p_+}^2 = \mathcal{D}^2$。代入 $\widehat{T} = e^{-2\pi i c_-/24} T$，相位 $e^{-2\pi i c_-/8}$ 抵消 $\Theta$，故 $(S\widehat{T})^3 = S^2$。
 
   (3) Kirby 定理保证两个框化链环给出保定向同胚的手术流形当且仅当它们由有限步 Kirby I、II 移动相连。首先核验**Kirby I（稳定化）不变性**：向链环 $L$ 增添一个不与 $L$ 相链的 $(\pm 1)$-框化平凡结 $U_{\pm 1}$ 后，分量数 $m \mapsto m + 1$，环绕矩阵增直和块 $(\pm 1)$ 故 $\sigma \mapsto \sigma \pm 1$，而 $U_{\pm 1}$ 对求和项的乘性贡献恰为
 
@@ -521,7 +539,7 @@ $$
 
 **证明.** (1) 设三对角环绕矩阵 $A_r$ 对角元为 $a_1, \dots, a_r \ge 2$，次对角元为 $-1$（对应相邻 Hopf 环绕）。由归纳法，其各阶顺序主子式即连分数渐近分子 $p_1 = a_1 \ge 2$、$p_j = a_j p_{j-1} - p_{j-2} > p_{j-1} > 0$（$p_r = p$），据 Sylvester 判准 $A_r$ 严格正定，故符号差 $\sigma = +r$。将该 $r$ 节链环的框化期望值代入 (18.24)：每个分量 $a_j$ 贡献自扭转 $\theta_{c_j}^{a_j}$，首尾与真空相连提供 $d_{c_1}/\mathcal{D} = S_{0, c_1}$ 与 $d_{c_r}/\mathcal{D} = S_{c_r, 0}$，相邻节点 $(c_j, c_{j+1})$ 的 Hopf 链环缩并提供因子 $\mathcal{D}^{-1} \widetilde{S}_{c_j, c_{j+1}} = S_{c_j, c_{j+1}}$，因此总和恰好等于矩阵元 $\bra{0} S T^{a_1} S \cdots T^{a_r} S \ket{0}$；乘以符号差修正 $\Theta^{-r}$ 即得 (18.25)。取 $r = 1, a_1 = 1$（$L(1,1) = S^3$）验证：$\Theta^{-1}\bra{0} S T S \ket{0} = \Theta^{-1}(\Theta S_{00}) = S_{00} = \mathrm{RT}_{\mathcal{C}}(S^3)$。
 
-  (2) Drinfeld 中心 ${\mathcal{Z}}(\mathcal{F})$ 的对象为 $(X, \gamma_X)$（$X \in \mathcal{F}$，半辫自然同构 $\gamma_{X,Y} : X \otimes Y \xrightarrow{\sim} Y \otimes X$）。当 $\mathcal{F}$ 为球面融合范畴时，Müger 定理保证 ${\mathcal{Z}}(\mathcal{F})$ 为模张量范畴，且其总量子维数满足 $\mathcal{D}_{{\mathcal{Z}}(\mathcal{F})} = \mathcal{D}_{\mathcal{F}}^2$，高斯和 $p_+({\mathcal{Z}}(\mathcal{F})) = \mathcal{D}_{\mathcal{F}}^2 > 0$，故 $\Theta = 1$（$c_- \equiv 0 \pmod 8$，无框化反常）。将 $M$ 分解为柄体并用 $6j$-符号等价转化为弦网空间上的投影迹，即可确立状态和与手术不变量的等价性 (18.26)（Balsam–Kirillov / Turaev–Virelizier 定理）。当 $\mathcal{C}$ 已为 MTC 时，函子 $\mathcal{C} \boxtimes \mathcal{C}^{\mathrm{rev}} \to {\mathcal{Z}}(\mathcal{C})$、$X \boxtimes Y \mapsto (X \otimes Y,\, (c_{-,Y}^{-1}\otimes\mathrm{id})\circ(\mathrm{id}\otimes c_{X,-}))$ 因 $\mathcal{C}$ 非退化且双侧 Frobenius–Perron 维数同为 $\mathcal{D}_{\mathcal{C}}^4$ 而是带状等价，从而 $\mathrm{RT}_{{\mathcal{Z}}(\mathcal{C})}(M) = \mathrm{RT}_{\mathcal{C}}(M)\,\mathrm{RT}_{\mathcal{C}^{\mathrm{rev}}}(M) = \mathrm{RT}_{\mathcal{C}}(M)\overline{\mathrm{RT}_{\mathcal{C}}(M)} = |\mathrm{RT}_{\mathcal{C}}(M)|^2$。 $\blacksquare$
+  (2) Drinfeld 中心 ${\mathcal{Z}}(\mathcal{F})$ 的对象为 $(X, \gamma_X)$（$X \in \mathcal{F}$，半辫自然同构 $\gamma_{X,Y} : X \otimes Y \xrightarrow{\sim} Y \otimes X$）。当 $\mathcal{F}$ 为球面融合范畴时，Müger 定理保证 ${\mathcal{Z}}(\mathcal{F})$ 为模张量范畴，且其总量子维数满足 $\mathcal{D}_{{\mathcal{Z}}(\mathcal{F})} = \mathcal{D}_{\mathcal{F}}^2$，高斯和 $p_+({\mathcal{Z}}(\mathcal{F})) = \mathcal{D}_{\mathcal{F}}^2 > 0$，故 $\Theta = 1$（$c_- \equiv 0 \pmod 8$，无框化反常）。将 $M$ 分解为柄体并用 $6j$-符号等价转化为弦网空间上的投影迹，即可确立状态和与手术不变量的等价性 (18.26)（Balsam–Kirillov / Turaev–Virelizier 定理）。当 $\mathcal{C}$ 已为 MTC 时，函子 $\mathcal{C} \boxtimes \mathcal{C}^{\mathrm{rev}} \to {\mathcal{Z}}(\mathcal{C})$、$X \boxtimes Y \mapsto (X \otimes Y,\, (c_{X,-}\otimes\mathrm{id}_Y)\circ(\mathrm{id}_X\otimes c_{-,Y}^{-1}))$ 因 $\mathcal{C}$ 非退化且双侧 Frobenius–Perron 维数同为 $\mathcal{D}_{\mathcal{C}}^4$ 而是带状等价，从而 $\mathrm{RT}_{{\mathcal{Z}}(\mathcal{C})}(M) = \mathrm{RT}_{\mathcal{C}}(M)\,\mathrm{RT}_{\mathcal{C}^{\mathrm{rev}}}(M) = \mathrm{RT}_{\mathcal{C}}(M)\overline{\mathrm{RT}_{\mathcal{C}}(M)} = |\mathrm{RT}_{\mathcal{C}}(M)|^2$。 $\blacksquare$
 
 ## 18.4 扩展 TQFT、配边假说与凝聚态拓扑相
 
@@ -529,7 +547,7 @@ $$
 
 ### 18.4.1 完全扩展 TQFT、全可对偶对象与配边假说
 
-将配边范畴向上逐层添加高阶态射：在三维中，先引入单步扩展双范畴 $\mathbf{Bord}_{3,2,1}^{\mathrm{or}}$（对象为闭定向 $1$-流形，$1$-态射为二维配边，$2$-态射为带角三维配边），此时圆周 $S^1$ 再次成为唯一生成元，以有限半单线性范畴构成的对称幺半 $2$-范畴 $\mathbf{LinCat}_k^{\mathrm{ss}}$ 为目标的扩展三维 TQFT（$Z : \mathbf{Bord}_{3,2,1}^{\mathrm{or}} \to \mathbf{LinCat}_k^{\mathrm{ss}}$）恰好由无反常模张量范畴分类（$Z(S^1) = \mathcal{C}$）。若将切割一直推进到 $0$-维点，便得到对称幺半 $(\infty, n)$-范畴 $\mathbf{Bord}_n^{\mathrm{fr}}$（带 $n$-框化的 $k$-维带角配边作为 $k$-态射，$0 \le k \le n$，高阶 $m$-态射（$m > n$）为配边间的微分同胚与同伦，全可逆）。
+将配边范畴向上逐层添加高阶态射：在三维中，先引入单步扩展双范畴 $\mathbf{Bord}_{3,2,1}^{\mathrm{or}}$（对象为闭定向 $1$-流形，$1$-态射为二维配边，$2$-态射为带角三维配边），此时圆周 $S^1$ 再次成为唯一生成元，在 $k={\mathbb{C}}$ 且圆周值的张量单位为单对象时，以有限半单线性范畴构成的对称幺半 $2$-范畴 $\mathbf{LinCat}_k^{\mathrm{ss}}$ 为目标的扩展三维 TQFT（$Z : \mathbf{Bord}_{3,2,1}^{\mathrm{or}} \to \mathbf{LinCat}_k^{\mathrm{ss}}$）恰好由满足 $p_+=p_-$ 的无反常模张量范畴分类（$Z(S^1) = \mathcal{C}$）。若将切割一直推进到 $0$-维点，便得到对称幺半 $(\infty, n)$-范畴 $\mathbf{Bord}_n^{\mathrm{fr}}$（带 $n$-框化的 $k$-维带角配边作为 $k$-态射，$0 \le k \le n$，高阶 $m$-态射（$m > n$）为配边间的微分同胚与同伦，全可逆）。
 
 > [!NOTE] 定义 18.15（对偶对象与 $n$-全可对偶对象）
 > 设 $\mathcal{C}$ 为对称幺半 $(\infty, n)$-范畴。
@@ -555,21 +573,21 @@ $$
 > $$
 > \operatorname{Fun}^\otimes\bigl(\mathbf{Bord}_n^{G},\, \mathcal{C}\bigr) \;\simeq\; \bigl(\mathcal{C}^{\mathrm{fd}}\bigr)^{hG}. \tag{18.29}
 > $$
-> 3. **三维到二维的 $S^1$ 降维**：将由无反常 MTC $\mathcal{C}$ 定义的扩展三维 TQFT 沿 $S^1$ 做维度约化（命题 18.2(3)），所得二维 TQFT 对应的交换 Frobenius 代数恰为 $\mathcal{C}$ 的复化 Grothendieck 融合环 $A = K_0(\mathcal{C}) \otimes_{\mathbb{Z}} {\mathbb{C}}$，配对为 $\langle [a], [b] \rangle = \dim_{\mathbb{C}} \operatorname{Hom}_{\mathcal{C}}(a \otimes b, \mathbf{1}) = \delta_{a, \bar{b}}$（由 Verlinde 公式，其正交幂等元基为 $e_x \coloneqq S_{0x} \sum_{a \in I} \overline{S_{ax}} [a]$，满足 $\varepsilon(e_x) = S_{0x}^2$，故闭曲面维数精确为 $Z_{\mathcal{C}}(\Sigma_g \times S^1) = \dim_{\mathbb{C}} {\mathcal{H}}_{\mathcal{C}}(\Sigma_g) = \sum_{x \in I} S_{0x}^{2 - 2g}$）。
+> 3. **三维到二维的 $S^1$ 降维**：将由满足 $\Theta=1$ 的幺正 MTC $\mathcal{C}$ 定义的扩展三维 TQFT 沿 $S^1$ 做维度约化（命题 18.2(3)），所得二维 TQFT 对应的交换 Frobenius 代数恰为 $\mathcal{C}$ 的复化 Grothendieck 融合环 $A = K_0(\mathcal{C}) \otimes_{\mathbb{Z}} {\mathbb{C}}$，配对为 $\langle [a], [b] \rangle = \dim_{\mathbb{C}} \operatorname{Hom}_{\mathcal{C}}(a \otimes b, \mathbf{1}) = \delta_{a, \bar{b}}$（由 Verlinde 公式，其正交幂等元基为 $e_x \coloneqq S_{0x} \sum_{a \in I} \overline{S_{ax}} [a]$，满足 $\varepsilon(e_x) = S_{0x}^2$，故闭曲面维数精确为 $Z_{\mathcal{C}}(\Sigma_g \times S^1) = \dim_{\mathbb{C}} {\mathcal{H}}_{\mathcal{C}}(\Sigma_g) = \sum_{x \in I} S_{0x}^{2 - 2g}$）。
 
-式 (18.28)–(18.29) 揭示了不同维度 TQFT 之间的统一结构：当 $n = 1$ 时，$\mathrm{SO}(1) = \{1\}$，配边假说退化为有限维向量空间对偶分类（习题 18.5）；当 $n = 2$、$\mathcal{C} = \mathbf{Alg}_{\mathbb{C}}$ 时，$\mathrm{SO}(2)$ 同伦不动点结构把 $2$-可对偶半单代数 $B$ 装备上对称 Frobenius 迹，其中强可分的迹给出命题 18.6 的状态和模型，且其圆周值 $Z(S^1) = \mathrm{HH}_0(B) \cong Z(B)$ 为半单交换 Frobenius 代数；当 $n = 3$ 时，球面融合范畴 $\mathcal{F}$ 作为 Fusion $3$-范畴中的 $3$-可对偶对象经 Drinfeld 中心生成 Turaev–Viro 理论。各核心数学结构之间的桥梁汇于如下交换图：
+式 (18.28)–(18.29) 揭示了不同维度 TQFT 之间的统一结构：当 $n = 1$ 时，$\mathrm{SO}(1) = \{1\}$，配边假说退化为有限维向量空间对偶分类（习题 18.5）；当 $n = 2$、$\mathcal{C} = \mathbf{Alg}_{\mathbb{C}}$ 时，$\mathrm{SO}(2)$ 同伦不动点结构把 $2$-可对偶半单代数 $B$ 装备上对称 Frobenius 迹，其中强可分的迹给出命题 18.6 的状态和模型，且其圆周值 $Z(S^1) = \mathrm{HH}_0(B) \cong Z(B)$ 为半单交换 Frobenius 代数；当 $n = 3$ 时，球面融合范畴 $\mathcal{F}$ 作为 Fusion $3$-范畴中的 $3$-可对偶对象经 Drinfeld 中心生成 Turaev–Viro 理论。下图列出几个相关构造。只有具备相应扩展数据的理论才能延拓至点。
 
-![矢量示意图](./figures/tikz-c965910332.svg)
+![矢量示意图](./figures/tikz-2978dd9a47.svg)
 
 ### 18.4.2 紧李群规范 TQFT 与三维凝聚态拓扑序
 
 上述高阶范畴与 Chern–Simons 框架不仅涵盖经典拓扑不变量，更成为统一**紧李群规范 TQFT** 与**二维空间（$(2+1)$ 维时空）凝聚态拓扑序**的共同语言。
 
-对有限群 $G$ 与群上同调类 $\omega \in H^3(BG, \mathrm{U}(1))$，三维 **Dijkgraaf–Witten 规范 TQFT** 对闭连通流形赋平坦 $G$-丛加权计数 $Z_G^\omega(M) = \frac{1}{|G|} \sum_{\gamma \in \operatorname{Hom}(\pi_1(M), G)} \langle \gamma^*\omega, [M] \rangle$，作为完全扩展三维 TQFT，它在点上取 $\omega$-扭曲 $G$-分次向量空间融合范畴 ${\mathbf{Vect}}_G^\omega$，在圆周 $S^1$ 上取其 Drinfeld 中心 ${\mathcal{Z}}({\mathbf{Vect}}_G^\omega) \simeq \operatorname{Rep}(D^\omega(G))$（扭曲量子偶表示范畴）。将其从有限群推至紧致连通李群 $G$（带水平类 $k \in H^4(BG; {\mathbb{Z}})$），三维规范扩展 TQFT 将圆周 $S^1$ 映至环路群 $LG$ 的能级 $k$ 正能量表示范畴（与能级 $k$ 仿射 Kac–Moody 模张量范畴等价），且其 Grothendieck 融合环同构于群 $G$ 在共轭作用下的**扭曲等变 $K$-理论** $K_G^{\tau(k) + \dim G}(G)$，从而用纯粹的几何与代数拓扑重构了三维 Chern–Simons 的全部 Verlinde 代数。
+对有限群 $G$ 与群上同调类 $\omega \in H^3(BG, \mathrm{U}(1))$，三维 **Dijkgraaf–Witten 规范 TQFT** 对闭连通流形赋平坦 $G$-丛加权计数 $Z_G^\omega(M) = \frac{1}{|G|} \sum_{\gamma \in \operatorname{Hom}(\pi_1(M), G)} \langle \gamma^*\omega, [M] \rangle$，作为完全扩展三维 TQFT，它在点上取 $\omega$-扭曲 $G$-分次向量空间融合范畴 ${\mathbf{Vect}}_G^\omega$，在圆周 $S^1$ 上取其 Drinfeld 中心 ${\mathcal{Z}}({\mathbf{Vect}}_G^\omega) \simeq \operatorname{Rep}(D^\omega(G))$（扭曲量子偶表示范畴）。对紧致、单连通的单李群 $G$ 和正整数能级 $k$，相应的 Chern–Simons 理论在圆周上给出能级 $k$ 的环路群正能量表示范畴（取有限直和，并计入框化反常）。其 Grothendieck 融合环由 Freed–Hopkins–Teleman 定理同构于共轭作用下的**扭曲等变 $K$-理论** $K_G^{\tau(k)+\dim G}(G)$，其中扭曲类 $\tau(k)$ 是基本类的 $k+h^\vee$ 倍。
 
-在凝聚态物理中，有能隙的 $(2+1)$ 维量子多体系统的长程纠缠基态不具备局域序参量，而由低能有效三维 TQFT（即某个幺正 MTC $\mathcal{C}$）刻画，称为**拓扑序**（topological order）。其核心物理可观测量与 MTC 数据一一对应：
+在凝聚态物理中，考虑无须对称性保护的玻色型拓扑序。有能隙的 $(2+1)$ 维量子多体系统的**拓扑序**（topological order）不能单靠局域序参量刻画。其任意子数据可由幺正 MTC $\mathcal{C}$ 描述。
 (1) **拓扑基态简并度**：亏格 $g$ 闭曲面上的基态简并度由 Verlinde 维数公式 $\dim{\mathcal{H}}_{\mathcal{C}}(\Sigma_g) = \sum_{a \in I} S_{0a}^{2-2g}$ 锁定（在环面 $T^2$ 上恰等于任意子种数 $|I|$），对局域微扰具指数级鲁棒性；
-(2) **任意子（anyons）融合与辫统计**：点状准粒子激发对应单对象 $a \in I$，自交换相位由 $\theta_a$ 决定，阿贝尔任意子相互绕行（双辫）的相位为 $\overline{S_{ab}}\,S_{00}/(S_{0a} S_{0b})$；当存在 $d_a > 1$ 的**非阿贝尔任意子**时，固定位置的多任意子融合空间维数随粒子数指数增长（渐近 $\sim d_a^N$），辫群 $B_N$ 在该融合空间上的表示提供天然容错的拓扑量子门。
+(2) **任意子（anyons）融合与辫统计**：点状准粒子激发对应单对象 $a \in I$，拓扑自旋为 $\theta_a$，交换算子由各融合通道的 $R$-符号给出，阿贝尔任意子相互绕行（双辫）的相位为 $\overline{S_{ab}}\,S_{00}/(S_{0a} S_{0b})$；当存在 $d_a > 1$ 的**非阿贝尔任意子**时，固定位置的多任意子融合空间维数随粒子数指数增长（对所有总荷求和，增长量级为 $d_a^N$），辫群 $B_N$ 在该融合空间上的表示提供天然容错的拓扑量子门。
 
 #### 例 18.17（Toric Code、Ising 与 Fibonacci 任意子模型）
 
@@ -584,7 +602,7 @@ F_{\sigma\sigma\sigma}^\sigma = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -
       R_{\sigma\sigma}^1 = e^{-i\pi/8},\quad R_{\sigma\sigma}^\psi = e^{3\pi i/8},\quad R_{\sigma\psi}^\sigma = -i.
 $$
 
-    Ising 任意子对应拓扑超导体涡旋中的 Majorana 零模，其辫群表示仅生成 Clifford 群，尚不足以单独实现通用量子计算。需注意 $\mathrm{SU}(2)_2$ 虽与 Ising 共享完全相同的融合环与 $S$-矩阵，但具有相反的 Frobenius–Schur 指标 $\kappa_{1/2} = -1$、不同的拓扑自旋 $\theta_{1/2} = e^{3\pi i/8}$ 与手征中心荷 $c_- = \frac{3}{2}$。
+    Ising 任意子对应拓扑超导体涡旋中的 Majorana 零模，其辫群表示在常用编码下只能实现 Clifford 门，其中三个及以上逻辑量子比特时只能生成 Clifford 群的真子群，尚不足以单独实现通用量子计算。需注意 $\mathrm{SU}(2)_2$ 虽与 Ising 共享完全相同的融合环与 $S$-矩阵，但具有相反的 Frobenius–Schur 指标 $\kappa_{1/2} = -1$、不同的拓扑自旋 $\theta_{1/2} = e^{3\pi i/8}$ 与手征中心荷 $c_- = \frac{3}{2}$。
 3. **Fibonacci 任意子**：单对象集仅 $\{1, \tau\}$，非平凡融合规则为 $\tau \otimes \tau = 1 \oplus \tau$，于是 $d_\tau^2 = 1 + d_\tau$，解得黄金分割 $d_\tau = \phi \coloneqq \frac{1 + \sqrt{5}}{2}$，总量子维数 $\mathcal{D} = \sqrt{1 + \phi^2} = \sqrt{2 + \phi}$。$N$ 个 $\tau$ 任意子在总荷为 $\tau$ 时的融合空间维数恰为第 $N$ 个 Fibonacci 数 $F_N$（$F_1 = F_2 = 1$）。作为 $\mathrm{SU}(2)_3$ 的整数自旋子范畴 $\{0, 1\}$，它具有 $\theta_\tau = e^{4\pi i/5}$、$c_- = \frac{14}{5}$，以及
 
 $$
@@ -600,13 +618,13 @@ $$
 > [!WARNING] 框化反常、能级奇偶性与非半单扩展障碍
 > 运用 Chern–Simons 理论与高阶 TQFT 分类定理时，须警惕三类高频误区：
 >
-> 1. **忽略 $2$-框化与链环框化反常**：当手征中心荷 $c_- \not\equiv 0 \pmod 8$（如 $\mathrm{SU}(2)_k$、Ising、Fibonacci）时，RT 不变量依赖于 $3$-流形的 $2$-框化，改变一单位引入相位 $e^{2\pi i c_-/24}$，而无反常理论（如 Drinfeld 中心与 Turaev–Viro 模型，$\Theta = 1$）没有这种依赖。链环框化的依赖由拓扑自旋决定，只要着色满足 $\theta_a \neq 1$（如 Toric Code 的 $\psi$）就会出现，与 $c_-$ 是否为零无关。
+> 1. **忽略 $2$-框化与链环框化反常**：当手征中心荷 $c_- \not\equiv 0 \pmod 8$（如 $\mathrm{SU}(2)_k$、Ising、Fibonacci）时，选定 $c_-$ 的提升后，未作典范框化修正的配分函数依赖于 $3$-流形的 $2$-框化，改变一单位引入相位 $e^{2\pi i c_-/24}$，而无反常理论（如 Drinfeld 中心与 Turaev–Viro 模型，$\Theta = 1$）可取 $c_-=0$ 而消去这种依赖。链环框化的依赖由拓扑自旋决定，只要着色满足 $\theta_a \neq 1$（如 Toric Code 的 $\psi$）就会出现，与 $c_-$ 是否为零无关。
 > 2. **混淆阿贝尔 $\mathrm{U}(1)_m$ 玻色与自旋 TQFT 的能级条件**：虽然 $S^1 \times S^2$ 上的大规范变换仅约束 $m \in {\mathbb{Z}}$，但 $\theta_a = e^{\pi i a^2 / m}$ 满足 $\theta_{a+m} = (-1)^m \theta_a$，仅当 $m \in 2{\mathbb{Z}}$ 为偶数时才在 ${\mathbb{Z}}/m{\mathbb{Z}}$ 上良定义并给出定向（玻色）模张量范畴；奇数 $m$（如 $\nu = 1/3$ Laughlin 态的 $\mathrm{U}(1)_3$）本质上依赖流形的自旋结构。
 > 3. **误将融合环等同于 MTC，或误认一切 2D TQFT 均可完全扩展**：Ising 与 $\mathrm{SU}(2)_2$ 拥有相同的融合规则与 $S$-矩阵，却在 $F$-符号、$\theta$-扭转与透镜空间 RT 不变量上截然不同；另一方面，非半单交换 Frobenius 代数（如 ${\mathbb{C}}[x]/(x^2)$）虽定义合法的闭 2D TQFT，却不满足 $2$-全可对偶性，无法作为完全扩展 2D TQFT 延拓至 $0$-维点。
 
 ### Python / NumPy：$\mathrm{SU}(2)_k$ 与 Ising / Fibonacci 模张量范畴、$F/R$-符号与 RT 不变量
 
-下方自包含脚本构造 $\mathrm{SU}(2)_k$（$k = 1, 2, 3$）、Ising 与 Fibonacci 五个模张量范畴的 $S, T$ 矩阵与 $F, R$-符号，完成四项核心检验：(1) 验证酉性、对称性、射影模关系 $(ST)^3 = \Theta S^2$、线性 $\mathrm{SL}_2({\mathbb{Z}})$ 关系 $(S\widehat{T})^3 = S^2$ 与 Verlinde 融合系数非负整性；(2) 验证 $F$-矩阵酉性与六边形方程 $R_{\mathrm{in}} F R_{\mathrm{in}} = F R_{\mathrm{out}} F$；(3) 由 $R$-矩阵 Markov 迹自动计算零框化右手三叶结 $3_1$ 不变量并与 Jones 多项式 $V_{3_1}(q^{-1}) = q^{-1} + q^{-3} - q^{-4}$ 核对；(4) 计算 Hopf 链环与透镜空间 $L(p, 1)$（$p = 1, 2, 3, 5$）的 RT 不变量，并量化区分 $\mathrm{SU}(2)_2$ 与 Ising 范畴。
+下方自包含脚本构造 $\mathrm{SU}(2)_k$（$k = 1, 2, 3$）、Ising 与 Fibonacci 五个模张量范畴的 $S, T$ 矩阵与部分 $F, R$-符号，完成四项核心检验：(1) 验证酉性、对称性、射影模关系 $(ST)^3 = \Theta S^2$、线性 $\mathrm{SL}_2({\mathbb{Z}})$ 关系 $(S\widehat{T})^3 = S^2$ 与 Verlinde 融合系数非负整性；(2) 验证 $F$-矩阵酉性与六边形方程 $R_{\mathrm{in}} F R_{\mathrm{in}} = F R_{\mathrm{out}} F$；(3) 由 $R$-矩阵 Markov 迹自动计算零框化右手三叶结 $3_1$ 不变量并与 Jones 多项式 $V_{3_1}(q^{-1}) = q^{-1} + q^{-3} - q^{-4}$ 核对；(4) 计算 Hopf 链环与透镜空间 $L(p, 1)$（$p = 1, 3, 5$）的 RT 不变量，并量化区分 $\mathrm{SU}(2)_2$ 与 Ising 范畴。
 
 ```python
 import numpy as np
@@ -716,12 +734,12 @@ if __name__ == "__main__":
 ## 本章习题
 
 1. **18.1** **[基础]**  设 $k$ 为任意域，$n \ge 1$ 为正整数，考察循环群代数 $A \coloneqq k[{\mathbb{Z}}/n{\mathbb{Z}}] \cong k[t]/(t^n - 1)$，并在群基 $\{1, t, \dots, t^{n-1}\}$ 上定义线性泛函 $\varepsilon(t^r) \coloneqq \delta_{r, 0}$。证明 $(A, \mu, \eta, \varepsilon)$ 确定一个交换 Frobenius 代数；显式求出其余乘法 $\Delta$ 与柄元 $H = (\mu\circ\Delta)(1)$，并计算任意亏格 $g \ge 0$ 闭定向曲面 $\Sigma_g$ 的 2D TQFT 配分函数 $Z(\Sigma_g)$（在 $k = {\mathbb{C}}$ 时并利用本原幂等元基做交叉验算）。
-2. **18.2** **[基础]**  设 $M$ 为紧致定向三维光滑流形，$A \in \Omega^1(M, {\mathfrak{su}}(N))$ 为反 Hermite 联络，$S_{\mathrm{CS}}(A) = \frac{k}{4\pi}\int_M \operatorname{Tr}(A \wedge \mathrm{d} A + \frac{2}{3} A^3)$。采用右规范变换 $A^g \coloneqq g^{-1} A g + g^{-1} \mathrm{d} g$（$g : M \to \mathrm{SU}(N)$），从零推导变换公式 $\mathrm{CS}(A^g) = \mathrm{CS}(A) - \mathrm{d}\operatorname{Tr}(\mathrm{d} g\, g^{-1} \wedge A) - \frac{1}{3}\operatorname{Tr}((g^{-1}\mathrm{d} g)^3)$；并在 $M = S^3 \cong \mathrm{SU}(2)$ 上利用四元数球面坐标显式计算 $\int_{S^3}\operatorname{Tr}((g_0^{-1}\mathrm{d} g_0)^3) = 24\pi^2$（$g_0 = \mathrm{id}$），由此证明闭流形上 $S_{\mathrm{CS}}(A^g) - S_{\mathrm{CS}}(A) = -2\pi k \cdot \deg(g)$ 及量子化条件 $k \in {\mathbb{Z}}$。
+2. **18.2** **[基础]**  设 $M$ 为紧致定向三维光滑流形，$A \in \Omega^1(M, {\mathfrak{su}}(N))$ 为反 Hermite 联络（$N\ge 2$），$S_{\mathrm{CS}}(A) = \frac{k}{4\pi}\int_M \operatorname{Tr}(A \wedge \mathrm{d} A + \frac{2}{3} A^3)$。采用右规范变换 $A^g \coloneqq g^{-1} A g + g^{-1} \mathrm{d} g$（$g : M \to \mathrm{SU}(N)$），从零推导变换公式 $\mathrm{CS}(A^g) = \mathrm{CS}(A) - \mathrm{d}\operatorname{Tr}(\mathrm{d} g\, g^{-1} \wedge A) - \frac{1}{3}\operatorname{Tr}((g^{-1}\mathrm{d} g)^3)$；并在 $M = S^3 \cong \mathrm{SU}(2)$ 上利用四元数球面坐标显式计算 $\int_{S^3}\operatorname{Tr}((g_0^{-1}\mathrm{d} g_0)^3) = 24\pi^2$（$g_0 = \mathrm{id}$），由此证明闭流形上 $S_{\mathrm{CS}}(A^g) - S_{\mathrm{CS}}(A) = -2\pi k \cdot \deg(g)$ 及量子化条件 $k \in {\mathbb{Z}}$。
 3. **18.3** **[进阶]**  设 $k \ge 1$，考察 $\mathrm{SU}(2)_k$ 模张量范畴的单对象 $j \in \{0, \frac{1}{2}, \dots, \frac{k}{2}\}$ 及其量子维数 $d_j = \frac{\sin(\pi(2j+1)/(k+2))}{\sin(\pi/(k+2))}$。
     (1) 用三角积化和差与对称抵消严格证明融合同态关系 $d_{j_1} d_{j_2} = \sum_{j = |j_1-j_2|}^{\min(j_1+j_2,\, k-j_1-j_2)} d_j$；
     (2) 证明总量子维数平方的闭式公式 $\mathcal{D}^2 \coloneqq \sum_{j=0}^{k/2} d_j^2 = \frac{k+2}{2\sin^2(\pi/(k+2))}$，并显式给出 $k = 1, 2, 3$ 的精确代数数值。
 4. **18.4** **[进阶]**  在命题 18.6 的二维状态和模型中，设 $B$ 为有限维对称 Frobenius 代数（配对 $\lambda$、度规 $g_{ij} = \lambda(e_i e_j)$、三角形张量 $C_{ijk} = \lambda(e_i e_j e_k)$）。
-    (1) 直接由代数指标缩并完整证明 Pachner $2$–$2$ 移动与 $1$–$3$ 移动的不变性，并指明两类移动分别对应 $B$ 的哪两条代数公理；
+    (1) 由代数指标缩并证明 Pachner $2$–$2$ 移动的不变性，求出 $1$–$3$ 移动不变所需的附加条件，并指明两类移动分别对应的代数恒等式；
     (2) 对 $B = M_n({\mathbb{C}})$（取 $\lambda(X) = n\operatorname{Tr}(X)$），分别利用 2-三角形球面剖分、4-三角形四面体剖分与 2-三角形环面剖分直接求和计算 $Z_B(S^2)$ 与 $Z_B(T^2)$，验证结果与公式 (18.8) 一致。
 5. **18.5** **[挑战]**  (1) 严格证明 $n = 1$ 维的配边假说：证明在正定向点 $\mathrm{pt}_+$ 处求值给出群胚等价 $\operatorname{Fun}^{\otimes,\mathrm{sym}}(\mathbf{Bord}_1^{\mathrm{or}}, {\mathbf{Vect}}_k) \simeq ({\mathbf{FdVect}}_k)^\sim$（有限维向量空间与线性同构构成的群胚），包括由 $\mathbf{Bord}_1^{\mathrm{or}}$ 的生成元与关系直接重构函子；
     (2) 考察以 Morita $2$-范畴 $\mathbf{Alg}_{\mathbb{C}}$ 为目标的完全扩展二维定向 TQFT $Z : \mathbf{Bord}_{2,1,0}^{\mathrm{or}} \to \mathbf{Alg}_{\mathbb{C}}$。论证点上的值 $B = Z(\mathrm{pt}_+)$ 必为有限维半单（可分）复代数，并说明由此限制到 $\mathbf{Bord}_{2,1}^{\mathrm{or}}$ 所得的闭 2D TQFT 对应半单交换 Frobenius 代数 $Z(S^1) \cong Z(B)$，因而非半单交换 Frobenius 代数（如 ${\mathbb{C}}[x]/(x^2)$）不能扩展为完全局域的二维 TQFT。

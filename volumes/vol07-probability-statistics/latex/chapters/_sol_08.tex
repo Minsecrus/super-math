@@ -76,7 +76,7 @@
     \item 若 $U = x(v)$ 且 $|A_w(x)| < |A_w(y)|$，此时必有 $|A_w(y)| = |A_w(x)| + 1$ 且 $A_w(x) = A_w(y)\setminus\{x(v)\}$，独立均匀抽取 $X_1(w)\sim\mathrm{Unif}(A_w(x))$。
   \end{itemize}
 \end{enumerate}
-检验边缘分布正确性：当 $|A_w(x)|=|A_w(y)|=m$ 时，每个 $c\in A_w(x)\cap A_w(y)$ 被选概率为 $1/m$，而 $y(v)$ 被选概率为 $\Prob(U=x(v))=1/m$；当 $|A_w(y)|=m+1$ 且 $|A_w(x)|=m$ 时，每个 $c\in A_w(x)$ 被选概率为 $\frac{1}{m+1} + \frac{1}{m+1}\cdot\frac{1}{m} = \frac{1}{m}$，故 $X_1(w)\sim\mathrm{Unif}(A_w(x))$ 精确成立。
+检验边缘分布正确性：若两集合相同，两链取同一均匀颜色。若两集合不同且 $|A_w(x)|=|A_w(y)|=m$ 时，每个 $c\in A_w(x)\cap A_w(y)$ 被选概率为 $1/m$，而 $y(v)$ 被选概率为 $\Prob(U=x(v))=1/m$；当 $|A_w(y)|=m+1$ 且 $|A_w(x)|=m$ 时，每个 $c\in A_w(x)$ 被选概率为 $\frac{1}{m+1} + \frac{1}{m+1}\cdot\frac{1}{m} = \frac{1}{m}$，故 $X_1(w)\sim\mathrm{Unif}(A_w(x))$ 精确成立。
 
 在 $w\in N(v)$ 情形下，距离由 $1$ 增至 $2$ 仅可能发生在 $U = x(v)$ 时，其条件概率至多为 $\frac{1}{|A_w(y)|} \le \frac{1}{q-\Delta}$。综合全部 $w\in V$，
 \begin{align*}

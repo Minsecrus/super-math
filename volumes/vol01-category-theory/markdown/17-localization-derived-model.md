@@ -60,7 +60,7 @@ $$
 
 ## 17.2 同伦范畴 $K(\mathcal{A})$、导出范畴 $D(\mathcal{A})$ 与三角范畴
 
-回到第 10 章的阿贝尔范畴 $\mathcal{A}$。采用上链复形记号：$X^\bullet \in \mathbf{Ch}(\mathcal{A})$ 具微分 $d_X^n : X^n \to X^{n+1}$ 满足 $d_X^{n+1} d_X^n = 0$（与链复形仅差反号 $X^n = X_{-n}$）。直接对 $\mathbf{Ch}(\mathcal{A})$ 中的拟同构作局部化并不满足 (RF3)，故需先商去链同伦：
+回到第 10 章的阿贝尔范畴 $\mathcal{A}$。采用上链复形记号：$X^\bullet \in \mathbf{Ch}(\mathcal{A})$ 具微分 $d_X^n : X^n \to X^{n+1}$ 满足 $d_X^{n+1} d_X^n = 0$（与链复形仅差反号 $X^n = X_{-n}$）。可以直接将 $\mathbf{Ch}(\mathcal{A})$ 中的拟同构局部化，但它们一般不满足 (RF3)。例如取非零对象 $A$，令 $D$ 为第 $-1,0$ 阶上的复形 $A\xrightarrow{\mathrm{id}}A$。包含 $A[0]\to D$ 和零映射经拟同构 $D\to 0$ 后相等，若预合成 $s:X\to A[0]$ 后相等，则 $s^0=0$，故 $s$ 不可能是拟同构。为使用分式演算，先商去链同伦：
 
 - **链同伦范畴 $K(\mathcal{A})$**：$\operatorname{Hom}_{K(\mathcal{A})}(X, Y) \coloneqq \operatorname{Hom}_{\mathbf{Ch}(\mathcal{A})}(X, Y)/\!\sim_{\mathrm{htpy}}$（商去零同伦 $f^n = d_Y^{n-1} h^n + h^{n+1} d_X^n$）。
 - **平移函子 $[1]$**：$X[1]^n \coloneqq X^{n+1}$，$d_{X[1]}^n \coloneqq -d_X^{n+1}$。
@@ -128,7 +128,7 @@ $$
 > $$
 
 > **注 17.8（三角范畴的根本缺陷：锥的非函子性与稳定 $\infty$-范畴）**：
-  公理 (TR3) 的核心局限在于填补态射 $h : Z \to Z'$ 仅**存在而不唯一**：在 $K(\mathcal{A})$ 与 $D(\mathcal{A})$ 中，不同的链同伦见证 $gu \sim u'f$ 会诱导出不等价的 $h : \operatorname{Cone}(u) \to \operatorname{Cone}(u')$，故**映射锥在三角范畴上不具函子性**。其根源在于商去链同伦时丢弃了高阶同伦信息；代数与几何中绝大多数自然出现的三角范畴都源自预三角 dg-范畴或第 18 章**稳定 $\infty$-范畴的同伦范畴**，在这些高阶增强中映射锥恢复了完全的函子性。需要留意的是，这一关系并非双向等价：例如谱的同伦范畴 $\mathrm{Ho}(\mathbf{Sp})$ 具有稳定 $\infty$-范畴增强却无 dg-增强，而 Muro–Schwede–Strickland 更构造出了不具备任何稳定 $\infty$-范畴或模型范畴增强的奇异三角范畴。
+  公理 (TR3) 的核心局限在于填补态射 $h : Z \to Z'$ 仅**存在而不唯一**：在 $K(\mathcal{A})$ 与 $D(\mathcal{A})$ 中，不同的链同伦见证 $gu \sim u'f$ 可能诱导出不同的 $h : \operatorname{Cone}(u) \to \operatorname{Cone}(u')$。因此，**仅凭三角范畴公理无法得到函子性的映射锥**。其根源在于商去链同伦时丢弃了高阶同伦信息；代数与几何中绝大多数自然出现的三角范畴都源自预三角 dg-范畴或第 18 章**稳定 $\infty$-范畴的同伦范畴**，在这些高阶增强中映射锥恢复了完全的函子性。需要留意的是，这一关系并非双向等价：例如谱的同伦范畴 $\mathrm{Ho}(\mathbf{Sp})$ 具有稳定 $\infty$-范畴增强却无 dg-增强，而 Muro–Schwede–Strickland 更构造出了不具备任何稳定 $\infty$-范畴或模型范畴增强的奇异三角范畴。
 
 ### 17.2.1 Verdier 商范畴、$t$-结构与阿贝尔心
 
@@ -141,7 +141,7 @@ $$
 >
 >   可以证明 $S(\mathcal{N})$ 同时容许左、右分式演算，且局部化 $\mathcal{T}/\mathcal{N} \coloneqq \mathcal{T}[S(\mathcal{N})^{-1}]$ 典范继承三角范畴结构，称为**Verdier 商**（Verdier quotient）；它在泛性质上将一切把 $\mathcal{N}$ 映为零的三角函子唯一分解。例如，取 $\mathcal{N} = K_{\mathrm{ac}}(\mathcal{A})$（无环复形满子范畴），则导出范畴恰为 Verdier 商 $D(\mathcal{A}) \cong K(\mathcal{A})/K_{\mathrm{ac}}(\mathcal{A})$。
 
-虽然导出范畴 $D(\mathcal{A})$ 本身不再是阿贝尔范畴，但只要在三角范畴中指定一套“非正/非负次数截断”，便可从其中无损回收原阿贝尔范畴——乃至切出全新的阿贝尔范畴（如反常层范畴）。
+虽然导出范畴 $D(\mathcal{A})$ 通常不再是阿贝尔范畴，但只要在三角范畴中指定一套“非正/非负次数截断”，便可从其中无损回收原阿贝尔范畴——乃至切出全新的阿贝尔范畴（如反常层范畴）。
 
 > [!IMPORTANT] 定理 17.10（$t$-结构与阿贝尔心（Beilinson–Bernstein–Deligne））
 > 三角范畴 $\mathcal{T}$ 上的一个**$t$-结构**（$t$-structure）是一对严格满子范畴 $(\mathcal{T}^{\le 0}, \mathcal{T}^{\ge 0})$，记 $\mathcal{T}^{\le n} \coloneqq \mathcal{T}^{\le 0}[-n]$、$\mathcal{T}^{\ge n} \coloneqq \mathcal{T}^{\ge 0}[-n]$，满足：
@@ -173,7 +173,7 @@ $$
 > d(g \circ f) \;=\; (dg) \circ f + (-1)^{|g|} g \circ (df).
 > $$
 >
->     取 $0$-阶闭态射得底层范畴 $Z^0(\mathcal{A})$；取 $0$-阶上同调得**同伦范畴** $H^0(\mathcal{A})$（$\operatorname{Hom}_{H^0(\mathcal{A})}(X, Y) \coloneqq H^0(\operatorname{Hom}_{\mathcal{A}}(X, Y))$）。若 $\mathcal{A}$ 对平移与函子性 dg-映射锥封闭，称其为**预三角 dg-范畴**，此时 $H^0(\mathcal{A})$ 自动构成三角范畴；若给定三角等价 $H^0(\mathcal{A}) \simeq \mathcal{T}$，称 $\mathcal{A}$ 为 $\mathcal{T}$ 的**dg-增强**（如由 $K$-内射或 $K$-投射复形构成的 $\mathcal{D}_{\mathrm{dg}}(\mathcal{A})$ 即为 $D(\mathcal{A})$ 的标准 dg-增强）。
+>     取 $0$-阶闭态射得底层范畴 $Z^0(\mathcal{A})$；取 $0$-阶上同调得**同伦范畴** $H^0(\mathcal{A})$（$\operatorname{Hom}_{H^0(\mathcal{A})}(X, Y) \coloneqq H^0(\operatorname{Hom}_{\mathcal{A}}(X, Y))$）。若 $\mathcal{A}$ 对平移与函子性 dg-映射锥封闭，称其为**预三角 dg-范畴**，此时 $H^0(\mathcal{A})$ 自动构成三角范畴；若给定三角等价 $H^0(\mathcal{A}) \simeq \mathcal{T}$，称 $\mathcal{A}$ 为 $\mathcal{T}$ 的**dg-增强**（如在有足够多 $K$-内射或 $K$-投射分解时，由相应复形构成的 $\mathcal{D}_{\mathrm{dg}}(\mathcal{A})$ 即为 $D(\mathcal{A})$ 的标准 dg-增强）。
 > 2. **$A_\infty$-范畴**：进一步将 dg-范畴中态射复合的严格结合律松弛为无穷多阶同伦相干多元运算
 >
 > $$
@@ -196,7 +196,7 @@ $$
 > 1. 任意将小余积映为小积的逆变上同调函子 $H : \mathcal{T}^{\mathrm{op}} \to \mathbf{Ab}$ 皆**可表**，即存在 $E \in \mathcal{T}$ 使 $H(-) \cong \operatorname{Hom}_{\mathcal{T}}(-, E)$；
 > 2. 任意保持小余积的三角函子 $F : \mathcal{T} \to \mathcal{S}$ 皆存在右伴随 $G : \mathcal{S} \to \mathcal{T}$。
 
-在稳定同伦范畴 $\operatorname{Ho}(\mathbf{Sp})$ 中（以球谱 $\mathbb{S}$ 为单紧生成元），Brown 可表性定理立得：每一种广义上同调理论（如 $K$-理论、配边理论，见卷五第 12 章）皆由某个谱 $E$ 唯一表出；在导出范畴 $D(R)$（以 $R$ 为紧生成元）及拟紧拟分离概形的拟凝聚导出范畴 $D_{\mathrm{qc}}(X)$ 中，对拟紧拟分离态射 $f$ 由此直接导出 Grothendieck 对偶中的右伴随 $f^!$。
+在稳定同伦范畴 $\operatorname{Ho}(\mathbf{Sp})$ 中（以球谱 $\mathbb{S}$ 为单紧生成元），Brown 可表性定理立得：每一种广义上同调理论（如 $K$-理论、配边理论，见卷五第 12 章）皆由某个谱 $E$ 唯一表出；在导出范畴 $D(R)$（以 $R$ 为紧生成元）及拟紧拟分离概形的拟凝聚导出范畴 $D_{\mathrm{qc}}(X)$ 中，对拟紧拟分离态射 $f$，由 $\mathbf{R}f_*$ 保持小余积可得其右伴随 $f^\times$。在诺特概形间的固有态射情形，这正是 Grothendieck 对偶中的 $f^!$。
 
 ## 17.3 Quillen 模型范畴与弱分解系统
 
@@ -258,7 +258,7 @@ $$
 >     \partial_n \;\coloneqq\; d_0|_{N(A)_n}.
 > $$
 >
->   则 $N$ 构成范畴等价 $N : \mathbf{s}\mathcal{A} \xrightarrow{\simeq} \mathbf{Ch}_{\ge 0}(\mathcal{A}) : \Gamma$，并且（当 $\mathcal{A} = \mathbf{Ab}$ 或 $\mathbf{Mod}_R$ 时）将单纯同伦群自然同构地映为链同调群：$\pi_n(A) \cong H_n(N(A))$。特别地，当 $\mathcal{A} = \mathbf{Mod}_R$ 时，该等价将 $\mathbf{Ch}_{\ge 0}(R)$ 上的投射模型结构与 $\mathbf{s}\mathbf{Mod}_R$ 上由 $\mathbf{sSet}_{\mathrm{KQ}}$ 转移的 Kan–Quillen 模型结构严格等同，并给出 Quillen 伴随 $\mathbb{Z}[-] \dashv U : \mathbf{sSet}_{\mathrm{KQ}} \rightleftarrows \mathbf{s}\mathbf{Ab} \simeq \mathbf{Ch}_{\ge 0}(\mathbf{Ab})$（其全左导出函子计算拓扑空间的奇异同调）。
+>   则 $N$ 构成范畴等价 $N : \mathbf{s}\mathcal{A} \xrightarrow{\simeq} \mathbf{Ch}_{\ge 0}(\mathcal{A}) : \Gamma$，并且（当 $\mathcal{A} = \mathbf{Ab}$ 或 $\mathbf{Mod}_R$ 时）将单纯同伦群自然同构地映为链同调群：$\pi_n(A) \cong H_n(N(A))$。特别地，当 $\mathcal{A} = \mathbf{Mod}_R$ 时，该等价将 $\mathbf{Ch}_{\ge 0}(R)$ 上的投射模型结构与 $\mathbf{s}\mathbf{Mod}_R$ 上由 $\mathbf{sSet}_{\mathrm{KQ}}$ 转移的 Kan–Quillen 模型结构严格等同，并给出 Quillen 伴随 $\mathbb{Z}[-] \dashv U : \mathbf{sSet}_{\mathrm{KQ}} \rightleftarrows \mathbf{s}\mathbf{Ab} \simeq \mathbf{Ch}_{\ge 0}(\mathbf{Ab})$（对空间的奇异单纯集应用全左导出函子，再取链同调，即得奇异同调）。
 
 ## 17.4 同伦极限、同伦余极限与 Quillen 伴随
 
@@ -337,7 +337,7 @@ $$
 
 #### 映射锥、拟同构检测与右分式屋顶演算的实现
 
-下面先用 TypeScript 在 $\mathbf{Ch}(\mathbf{FdVect}_\mathbb{Q})$ 上构造精确移位的**映射锥 $\operatorname{Cone}(f)$**（含 $-1$ 阶项）并凭“映射锥无环 $\iff$ 拟同构”判定拟同构；再用 Haskell 实现基于 Ore 条件的右分式屋顶演算（以整数局部化 $\mathbb{Z}[S^{-1}]$ 为例）。
+下面先用 TypeScript 在 $\mathbf{Ch}(\mathbf{FdVect}_\mathbb{Q})$ 上构造精确移位的**映射锥 $\operatorname{Cone}(f)$**（含 $-1$ 阶项）并凭“映射锥无环 $\iff$ 拟同构”判定拟同构；示例用浮点消元计算秩，对一般有理矩阵须改用精确运算。再用 Haskell 实现基于 Ore 条件的右分式屋顶演算（以整数局部化 $\mathbb{Z}[S^{-1}]$ 为例）。
 
   **TypeScript 实现**（有理上链复形、映射锥分块矩阵与拟同构检测）：
 

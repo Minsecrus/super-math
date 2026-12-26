@@ -9,7 +9,7 @@
 > **简单类型 $\lambda$-演算（类型与程序）** $\;\longleftrightarrow\;$
 > **笛卡尔闭范畴（对象与态射）**
 >
-> 三者并非表面类比，而是数学上严格等价的同一结构。而在本章末尾，Lawvere 不动点定理与 $\omega$-CPO 语义还将进一步揭示：CCC 不仅支撑了强类型编程的静态安全，还用简短的对角线论证统一了 Cantor 定理、Gödel 不完备定理与递归计算的 $Y$-组合子。
+> 这里取含 $\top,\wedge,\Rightarrow$ 的逻辑片段，并按相应的等式规则识别证明和程序。若再加入 $\bot,\vee$，则类型中须有空类型与和类型，范畴中须有有限余积。而在本章末尾，Lawvere 不动点定理与 $\omega$-CPO 语义还将进一步揭示：CCC 不仅支撑了强类型编程的静态安全，还用简短的对角线论证统一了 Cantor 定理、Gödel 不完备定理与递归计算的 $Y$-组合子。
 
 ## 9.1 笛卡尔闭范畴与指数算术律
 
@@ -137,7 +137,7 @@ $\lambda$-演算是函数式编程的形式语法基础，而带乘积与单位�
 > - 若 $a \colon A,\; b \colon B$，则有配对 $(a, b) \colon A \times B$；若 $c \colon A \times B$，则有投影 $\pi_1(c) \colon A,\; \pi_2(c) \colon B$；
 > - **函数应用**：若 $f \colon [A \to B]$ 且 $a \colon A$，则有项 $f\,a \colon B$；
 > - **$\lambda$-抽象**：若 $x \colon A$ 为变量且 $\varphi(x) \colon B$ 为项，则有项 $(\lambda x \in A.\,\varphi(x)) \colon [A \to B]$（其中 $x$ 成为约束变量）。
-> 3. **核心等式公理**（除自反、对称、传递、上下文弱化及合同律外）：
+> 3. **核心等式公理**（除自反、对称、传递、上下文弱化、无捕获替换及合同律外）：
 >
 > $$
 > \begin{aligned}
@@ -154,7 +154,7 @@ $\lambda$-演算是函数式编程的形式语法基础，而带乘积与单位�
 
 > [!IMPORTANT] 定理 9.6（Lambek 等价定理）
 > 1. **语法范畴 $\mathcal{C}(\mathcal{L})$**：给定任意简单类型 $\lambda$-演算 $\mathcal{L}$，以 $\mathcal{L}$ 的类型为对象，以“含至多一个自由变量 $x \colon A$ 的 $B$ 类型项 $\varphi(x)$ 在 $\alpha$-重命名与等式公理 $=_{\{x\}}$ 下的等价类 $[\varphi(x)]$”作为从 $A$ 到 $B$ 的态射；恒等态射为 $[x]$，态射 $[\varphi(x)] \colon A \to B$ 与 $[\psi(y)] \colon B \to C$ 的复合定义为替换 $[\psi(\varphi(x))]$。则 $\mathcal{C}(\mathcal{L})$ 是一个笛卡尔闭范畴。
-> 2. **内语言 $\mathcal{L}(\mathcal{C})$**：反之，任意配备指定有限积与指数的 CCC $\mathcal{C}$ 都可构造其**内语言** $\mathcal{L}(\mathcal{C})$（以 $\mathcal{C}$ 的对象为类型，以态射解释带自由变量上下文的项），并且由内语言重构出的语法范畴与原范畴等价：
+> 2. **内语言 $\mathcal{L}(\mathcal{C})$**：反之，任意配备指定有限积与指数的 CCC $\mathcal{C}$ 都可构造其**内语言** $\mathcal{L}(\mathcal{C})$（以 $\mathcal{C}$ 的对象为类型，为每个态射引入相应的项，并把同一上下文中解释为相同态射的项视为相等），并且由内语言重构出的语法范畴与原范畴等价：
 >
 > $$
 > \mathcal{C}\bigl(\mathcal{L}(\mathcal{C})\bigr) \simeq \mathcal{C}.
@@ -203,13 +203,13 @@ $$
 一个**形式演绎系统**（deduction system）若以公式（命题）为对象，以“从前提 $A$ 推出结论 $B$ 的有效证明 $p \colon A \to B$”为态射，要求存在平凡证明 $\mathrm{id}_A \colon A \to A$ 且证明可满足结合律地串联拼接（三段论 / 切规则），它就已经构成了一个范畴。
 
 - 引入真命题 $\top$（任何前提都唯一推出 $\top$）与合取 $A \wedge B$（带消除规则 $p_1 \colon A \wedge B \to A,\; p_2 \colon A \wedge B \to B$ 与引入规则 $\langle q_1, q_2 \rangle \colon X \to A \wedge B$），就得到了带有限积的范畴（亦称为**合取演算**）；
-- 再引入析取 $A \vee B$ 与假命题 $\bot$（空前提爆炸原理 $\mathrm{absurd} \colon \bot \to A$），就得到了有限余积；
+- 再引入析取 $A \vee B$ 与假命题 $\bot$（从假命题推出任意命题的爆炸原理 $\mathrm{absurd} \colon \bot \to A$），就得到了有限余积；
 - 引入**逻辑蕴涵** $A \Rightarrow B$ 后，CCC 的指数公理直接对应自然演绎中蕴涵的两条核心推理规则：
   
 1. 求值态射 $\operatorname{ev} \colon (A \Rightarrow B) \wedge A \to B$ 正是**肯定前件律**（Modus Ponens）：“若 $A \Rightarrow B$ 且 $A$ 成立，则 $B$ 成立”；
 2. 柯里化对应 $\frac{f \colon C \wedge A \to B}{\lambda f \colon C \to (A \Rightarrow B)}$ 正是自然演绎的**蕴涵引入规则（演绎定理）**：“若在假设 $C$ 与 $A$ 下可证 $B$，则在假设 $C$ 下可证 $A \Rightarrow B$”。
 
-由此建立起直觉主义逻辑、简单类型 $\lambda$-演算与双笛卡尔闭范畴之间的 **Curry–Howard–Lambek 对应**：
+由此建立起直觉主义命题逻辑、带空类型与和类型的简单类型 $\lambda$-演算与双笛卡尔闭范畴之间的 **Curry–Howard–Lambek 对应**：
 
 | 直觉主义逻辑 | 简单类型 $\lambda$-演算 | 双笛卡尔闭范畴 |
 | --- | --- | --- |
@@ -249,7 +249,7 @@ $$
 h \coloneqq \Bigl(A \xrightarrow{\;\Delta_A\;} A \times A \xrightarrow{\;\tilde{g}\;} Y \xrightarrow{\;t\;} Y\Bigr).
 $$
 
-因为 $\tilde{g}$ 是点满射（在 CCC 中即存在 $a \colon 1 \to A$ 使 $g \circ a = \ulcorner h \urcorner$，等价于 $\tilde{g} \circ \langle a \circ !_A, \mathrm{id}_A \rangle = h$），我们可以取到见证 $h$ 的点 $a \colon 1 \to A$，特别地在点 $a \colon 1 \to A$ 处取值满足：
+由点满射性取见证 $h$ 的点 $a \colon 1 \to A$，在定义中令 $x=a$ 即得
 
 $$
 \tilde{g} \circ \langle a, a \rangle = h \circ a.
@@ -266,11 +266,11 @@ $$
 由定理 9.9 的**逆否命题**（若 $Y$ 上存在无不动点的自态射 $t \colon Y \to Y$，则不存在点满射 $A \to Y^A$）与**正向命题**，立得：
 
 1. **Cantor 定理**：在 $\mathbf{Set}$ 中取 $Y = \mathbf{2} = \{0,1\}$ 与布尔否定 $t = \neg$（无不动点），故对任何集合 $A$ 均不存在满射 $A \twoheadrightarrow \mathbf{2}^A \cong \mathcal{P}(A)$。
-2. **Russell 悖论与 Tarski 不可定义性 / Gödel 对角引理**：在形式逻辑中，若公式编码集 $A$ 允许通过“满足关系”$\tilde{g} \colon A \times A \to \Omega$ 表达自身全体谓词，那么逻辑否定 $\neg \colon \Omega \to \Omega$ 必有不动点 $P \leftrightarrow \neg P$（Russell 悖论或说谎者句）；而在 Gödel 算术中把 $t$ 换成“不可证”，便直接导出 Gödel 不完备句 $G \leftrightarrow \neg \mathrm{Prov}(\ulcorner G \urcorner)$。
-3. **停机问题不可判定性**：取 $A$ 为程序编码集、$Y = \mathbf{2}$，若存在总能停机的通用判定程序 $\tilde{g}$，则把 $t = \neg$ 代入立即产生自我矛盾的停机反例程序。
-4. **正向解读——Scott 域与 $Y$-组合子**：若一个 CCC 中存在非平凡的**自反对象**（reflexive object） $D$（满足 $D^D$ 是 $D$ 的收缩，即存在分裂满态射 $g \colon D \twoheadrightarrow D^D$，伴随截面 $s \colon D^D \to D$ 使 $g \circ s = \mathrm{id}_{D^D}$，从而自动为点满射），那么 Lawvere 定理正向给出：**每个自态射 $t \colon D \to D$ 都有不动点**。把证明中的步骤翻译回 $\lambda$-演算：$h = \lambda x.\, t(\tilde{g}(x, x))$，$a = \ulcorner h \urcorner$，不动点 $y = \tilde{g}(a, a) = h(a) = (\lambda x.\, t(x\,x))\,(\lambda x.\, t(x\,x))$——**Lawvere 证明里造出的点 $y$ 恰好就是 Curry 的 $Y$-组合子。**
+2. **Russell 悖论与 Tarski 不可定义性 / Gödel 对角引理**：在形式逻辑中，若公式编码集 $A$ 允许通过“满足关系”$\tilde{g} \colon A \times A \to \Omega$ 表达自身全体谓词，那么逻辑否定 $\neg \colon \Omega \to \Omega$ 必有不动点 $P \leftrightarrow \neg P$（Russell 悖论或说谎者句）。Gödel 的对角论证则在公式编码上进行。设 $d(n)$ 是把编号为 $n$ 的一元公式作用于数码 $\bar n$ 所得句子的编码。在能表示这一代入运算的算术中，令 $\varphi(x)$ 表示 $\neg\mathrm{Prov}(d(x))$，取 $m=\ulcorner\varphi\urcorner$，则 $G=\varphi(\bar m)$ 的编码恰为 $d(m)$，从而可证 $G \leftrightarrow \neg \mathrm{Prov}(\ulcorner G \urcorner)$。
+3. **停机问题不可判定性**：若有总能停机的程序 $H(p,x)$ 判断程序 $p$ 在输入 $x$ 上是否停机，就可构造程序 $D(x)$，当 $H(x,x)$ 答“是”时永远循环，答“否”时立即停机。令 $d$ 为 $D$ 的编码，则 $D(d)$ 停机当且仅当它不停机。
+4. **正向解读——Scott 域与 $Y$-组合子**：若一个 CCC 中存在非平凡的**自反对象**（reflexive object） $D$（满足 $D^D$ 是 $D$ 的收缩，即存在分裂满态射 $g \colon D \twoheadrightarrow D^D$，伴随截面 $s \colon D^D \to D$ 使 $g \circ s = \mathrm{id}_{D^D}$，从而自动为点满射），那么 Lawvere 定理正向给出：**每个自态射 $t \colon D \to D$ 都有不动点**。把证明中的步骤翻译回 $\lambda$-演算：$h = \lambda x.\, t(\tilde{g}(x, x))$，$a = s \circ \ulcorner h \urcorner$，不动点 $y = \tilde{g}(a, a) = h(a) = (\lambda x.\, t(x\,x))\,(\lambda x.\, t(x\,x))$——**这个点 $y$ 正是 Curry 的 $Y$-组合子作用于 $t$ 的结果。**
 
-那么，既然简单类型 $\lambda$-演算禁止任意自反类型（否则逻辑将不一致），真实的类型化函数式编程语言又该如何在 CCC 框架下获得合法的递归语义？Scott 域理论对此给出了经典解答——**只对 $\omega$-完备偏序（$\omega$-CPO）对象上的 $\omega$-连续算子取最小不动点**：
+那么，既然简单类型 $\lambda$-演算没有一般的自应用规则，真实的类型化函数式编程语言又该如何在 CCC 框架下获得合法的递归语义？Scott 域理论对此给出了经典解答——**只对 $\omega$-完备偏序（$\omega$-CPO）对象上的 $\omega$-连续算子取最小不动点**：
 
 > [!IMPORTANT] 命题 9.10（CCC 中 $\omega$-CPO 对象的 Kleene 最小不动点定理）
 > 在笛卡尔闭范畴 $\mathcal{C}$ 中，称对象 $D$ 为**严格 $\omega$-CPO 对象**，如果每个 $\operatorname{Hom}_{\mathcal{C}}(A, D)$ 都带有被预复合保持的偏序，其中任意可数递增链都有上确界，且存在最小整体元素 $\bot \colon 1 \to D$（对任意 $f \colon A \to D$ 有 $\bot \circ !_A \le f$）。若自态射 $f \colon D \to D$ 是 $\omega$-连续的（保持可数递增链的上确界），则存在最小不动点 $\operatorname{fix}(f) \colon 1 \to D$ 满足 $f \circ \operatorname{fix}(f) = \operatorname{fix}(f)$。
@@ -289,7 +289,7 @@ $$
 
 （因首项 $\bot \le f(\bot)$ 不影响上确界）。若另有不动点 $d \colon 1 \to D$（$f \circ d = d$），从 $\bot \le d$ 起归纳得对一切 $n$ 有 $f^n(\bot) \le f^n(d) = d$，故 $\operatorname{fix}(f) = \bigsqcup_n f^n(\bot) \le d$，确为最小不动点。 $\blacksquare$
 
-在实际程序语义中，给任意基础数据类型 $D$ 添上代表“不终止/发散”的底元素 $\bot$ 形成平坦 CPO $D_\bot = D + \{\bot\}$；在 CCC 中函数对象 $[A \to D_\bot]$ 自动继承逐点 $\omega$-CPO 结构（偏序恰为偏函数定义域的延拓），于是像阶乘、循环等递归方程 $f = H(f)$ 便作为 $[A \to D_\bot]$ 上 $\omega$-连续泛函 $H$ 的最小不动点 $\operatorname{fix}(H)$ 获得了完全严谨的数学意义。
+在实际程序语义中，给任意基础数据类型 $D$ 添上代表“不终止/发散”的底元素 $\bot$ 形成平坦 CPO $D_\bot = D + \{\bot\}$；在 $\omega$-CPO 与连续映射构成的 CCC 中，函数对象 $[A \to D_\bot]$ 自动继承逐点 $\omega$-CPO 结构（偏序恰为偏函数定义域的延拓），于是像阶乘、循环等递归方程 $f = H(f)$ 便作为 $[A \to D_\bot]$ 上 $\omega$-连续泛函 $H$ 的最小不动点 $\operatorname{fix}(H)$ 获得了完全严谨的数学意义。
 
 ——
 
@@ -374,8 +374,8 @@ const fact = Z<number, number>((rec) => (n) => (n <= 1 ? 1 : n * rec(n - 1)));
 ——
 
 > [!WARNING] 编程语言的 $\bot$ 漏洞与“内化 Hom”的误判
-> 1. **为什么 Haskell 与 TypeScript 不是可靠的定理证明器？**Haskell 的 `fix id :: a` 或 TypeScript 的 `const loop = (): never => loop()` 能够为*任何*类型（包括空类型 `Void`/`never`）提供“居民”，从而在逻辑上对应“证明了假命题 $\bot$”，导致系统不一致。只有禁绝无界递归、保证所有程序皆强规范化（停机）的类型系统（如简单类型 $\lambda$-演算、System F，以及带停机检查的 Agda/Coq/Lean），其 Curry–Howard 对应才构成可靠的数学证明系统。
-> 2. **切勿仅凭“能不能给 $\operatorname{Hom}(A,B)$ 赋予同种结构”判断是否 CCC**：在 $\mathbf{Vect}_k$ 中 $\operatorname{Hom}(V,W)$ 明明天然是向量空间，但 $\mathbf{Vect}_k$ *不是* CCC（因为直和不对空余积吸收）；相反，在有向多重图范畴 $\mathbf{Grph}$ 与一般预层范畴 $\widehat{\mathcal{A}}$ 中，指数对象 $Z^Y$ 的底层元素*并非* $\operatorname{Hom}(Y, Z)$，它们却都是真正的 CCC。检验 CCC 的充要标准始终是伴随 $(- \times A) \dashv (-)^A$。
+> 1. **为什么 Haskell 与 TypeScript 不是可靠的定理证明器？**Haskell 的 `fix id :: a` 或 TypeScript 的 `const loop = (): never => loop()` 能够为*任何*类型（包括空类型 `Void`/`never`）提供“居民”，从而在逻辑上对应“证明了假命题 $\bot$”，导致系统不一致。因此，利用 Curry–Howard 对应做证明时，必须区分真正的构造与发散的程序。简单类型 $\lambda$-演算和 System F 的强规范化定理就排除了这种发散。
+> 2. **切勿仅凭“能不能给 $\operatorname{Hom}(A,B)$ 赋予同种结构”判断是否 CCC**：在 $\mathbf{Vect}_k$ 中 $\operatorname{Hom}(V,W)$ 明明天然是向量空间，但 $\mathbf{Vect}_k$ *不是* CCC（因为直和不对空余积吸收）；相反，在有向多重图范畴 $\mathbf{Grph}$ 与一般预层范畴 $\widehat{\mathcal{A}}$ 中，指数预层在单个对象上的取值通常不同于 $\operatorname{Hom}(Y,Z)$，而其整体元素仍与 $\operatorname{Hom}(Y,Z)$ 自然一一对应。对有有限积的范畴，检验 CCC 的充要条件是对每个 $A$ 都有伴随 $(- \times A) \dashv (-)^A$。
 
 > [!NOTE] 笛卡尔闭范畴的三重视角
 > **形式语法与指称语义视角**从演绎系统的范畴化出发，严格建立内部 Hom 函子、指数律、简单类型 $\lambda$-演算及 Lambek 等价定理，以 $x^2+3xy$ 透视无变量箭矢与带变量项在变量捕获和并行性上的分歧，并以 $\omega$-CPO 最小不动点理论为递归计算奠基；**纯范畴伴随与米田视角**以伴随保始对象简明否定了 $\mathbf{Vect}_k$ 的 CCC 性，并用米田同构链证明全体预层范畴皆为 CCC，为第 11 章的 Topos 理论埋下伏笔；**编程与构造性逻辑视角**则借由查找表类比、代数数据类型指数法则与函数式程序，将“写程序即写构造性证明”的 Curry–Howard–Lambek 对应落到实处。

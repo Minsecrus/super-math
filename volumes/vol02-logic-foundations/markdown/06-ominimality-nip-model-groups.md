@@ -24,7 +24,7 @@
 > [!IMPORTANT] 定理 6.2（胞腔分解定理（Cell Decomposition））
 > 设 $\mathcal{M}$ 是 $o$-极小结构。对任意有限族可定义集 $A_1,\dots,A_m\subseteq M^n$，存在 $M^n$ 的有限划分 $\mathcal{D}$ 全部由可定义胞腔组成，使得每个 $A_j$ 均为 $\mathcal{D}$ 中部分胞腔的并（且各胞腔关于任意给定有限族可定义函数 $f_1,\dots,f_r:A_j\to M$ 连续）。
 
-**归纳框架.** $n=1$ 时直接由 $o$-极小性定义（及定理 6.1 对函数细分）即得。假设对 $n$ 维成立。对 $M^{n+1}$ 上任意可定义集 $A_1,\dots,A_m$，固定参数 $\vec{x}\in M^n$ 时，纤维 $(A_j)_{\vec{x}}\subseteq M$ 必为有限个点与开区间之并。与胞腔分解同步归纳可证**一致有界有限性**：纤维端点总个数有不依赖 $\vec{x}$ 的统一上界 $N$。据此按纤维端点个数及各端点所属的 $A_j$ 归属关系将投影底空间 $M^n$ 划分为有限个可定义集合，并对每份纤维按序抽取第 $k$ 个端点定义出函数 $f_k(\vec{x})$。对底空间 $M^n$ 上的这些划分集与端点函数 $f_k$ 调用 $n$ 维归纳假设（确保各 $f_k$ 在底胞腔 $C$ 上连续且两两不交或重合），随即将底胞腔 $C$ 提升为图像胞腔 $\Gamma(f_k|_C)$ 与开带胞腔 $(f_k|_C, f_{k+1}|_C)$，即完成 $M^{n+1}$ 胞腔分解。 $\blacksquare$
+**归纳框架.** $n=1$ 时直接由 $o$-极小性定义（及定理 6.1 对函数细分）即得。假设对 $n$ 维成立。对 $M^{n+1}$ 上任意可定义集 $A_1,\dots,A_m$，固定参数 $\vec{x}\in M^n$ 时，纤维 $(A_j)_{\vec{x}}\subseteq M$ 必为有限个点与开区间之并。与胞腔分解同步归纳可证**一致有界有限性**：纤维端点总个数有不依赖 $\vec{x}$ 的统一上界 $N$。据此按纤维端点的个数、相对次序，以及各端点与相邻开区间在各 $A_j$ 中的归属关系将投影底空间 $M^n$ 划分为有限个可定义集合，并对每份纤维按序抽取第 $k$ 个端点定义出函数 $f_k(\vec{x})$。对底空间 $M^n$ 上的这些划分集与端点函数 $f_k$ 调用 $n$ 维归纳假设（确保各 $f_k$ 在底胞腔 $C$ 上连续且两两不交或重合），随即将底胞腔 $C$ 提升为图像胞腔 $\Gamma(f_k|_C)$ 与开带胞腔 $(f_k|_C, f_{k+1}|_C)$，即完成 $M^{n+1}$ 胞腔分解。 $\blacksquare$
 
 胞腔分解赋予每个非空可定义集 $X\subseteq M^n$ 与分解选取无关的**维数** $\dim X \coloneqq \max\{\dim C : C\in\mathcal{D},\; C\subseteq X\}$ 与**$o$-极小 Euler 示性数** $\chi(X)\coloneqq\sum_{C\in\mathcal{D}, C\subseteq X} (-1)^{\dim C}$。维数满足 $\dim(X\cup Y)=\max(\dim X,\dim Y)$ 与边界降维 $\dim(\overline{X}\setminus X)<\dim X$；Euler 示性数可加，且在可定义双射下不变（呼应卷五第 10 章）。
 
@@ -32,13 +32,13 @@
 
 超越半代数集合后，实指数函数 $e^x$ 是否仍保持驯良？Wilkie（1996）证明了里程碑式的结论：**实指数域 ${\mathbb{R}}_{\exp}\coloneqq({\mathbb{R}},+,\cdot,<,0,1,\exp)$ 是模型完备的**，结合 Khovanskii 的有限实根界定理即知它 $o$-极小。进一步添入全部在 $[-1,1]^n$ 上收敛的限制解析函数所得结构 ${\mathbb{R}}_{\mathrm{an},\exp}$ 同样 $o$-极小。
 
-这一驯顺拓扑性质直接产生数论中的强力计数引擎——**Pila–Wilkie 定理**（2006）：对集合 $X\subseteq{\mathbb{R}}^n$，记其**代数部分** $X^{\mathrm{alg}}$ 为 $X$ 中所含全部正维连通半代数子集的并，记**超越部分** $X^{\mathrm{trans}}\coloneqq X\setminus X^{\mathrm{alg}}$；对有理点 $\mathbf{q}=(a_1/b_1,\dots,a_n/b_n)$（既约分数）定义高度 $H(\mathbf{q})\coloneqq\max_i\max(|a_i|,|b_i|)$。定理断言：若 $X$ 在某 $o$-极小结构（如 ${\mathbb{R}}_{\mathrm{an},\exp}$）中可定义，则对任意 $\varepsilon > 0$，存在常数 $c(X,\varepsilon)>0$ 使得
+这一驯顺拓扑性质直接产生数论中的强力计数引擎——**Pila–Wilkie 定理**（2006）：对集合 $X\subseteq{\mathbb{R}}^n$，记其**代数部分** $X^{\mathrm{alg}}$ 为 $X$ 中所含全部正维连通半代数子集的并，记**超越部分** $X^{\mathrm{trans}}\coloneqq X\setminus X^{\mathrm{alg}}$；对有理点 $\mathbf{q}=(a_1/b_1,\dots,a_n/b_n)$（既约分数）定义高度 $H(\mathbf{q})\coloneqq\max_i\max(|a_i|,|b_i|)$。定理断言：若 $X$ 在实有序域的某个 $o$-极小扩张（如 ${\mathbb{R}}_{\mathrm{an},\exp}$）中可定义，则对任意 $\varepsilon > 0$，存在常数 $c(X,\varepsilon)>0$ 使得
 
 $$
 \bigl|\{\mathbf{q}\in X^{\mathrm{trans}}\cap{\mathbb{Q}}^n : H(\mathbf{q})\le T\}\bigr| \;\le\; c(X,\varepsilon)\, T^\varepsilon \qquad (\forall T\ge 1). \tag{6.1}
 $$
 
-即超越曲线或曲面上有理点随高度呈**次多项式稀疏增长**（例如 $y=e^x$ 上除 $(0,1)$ 外无其他有理点；该定理在卷六中支撑 André–Oort 猜想与 Manin–Mumford 型丢番图结果）。
+即可定义集的超越部分上的有理点数随高度呈**次多项式稀疏增长**（例如 $y=e^x$ 上除 $(0,1)$ 外无其他有理点；该定理在卷六中支撑 André–Oort 猜想与 Manin–Mumford 型丢番图结果）。
 
 ## 6.2 NIP 理论与 VC 维对应
 
@@ -62,7 +62,7 @@ $$
 > 设集合族 $\mathcal{F}\subseteq\mathcal{P}(X)$ 的 VC 维至多为 $d$。则对任意大小为 $n$ 的有限集 $A\subseteq X$，迹集族 $\mathcal{F}\cap A\coloneqq\{F\cap A : F\in\mathcal{F}\}$ 的大小满足
 >
 > $$
-> |\mathcal{F}\cap A| \;\le\; \sum_{i=0}^d \binom{n}{i} \qquad (\text{当 }n\ge d\text{ 时 }\le \bigl(\tfrac{en}{d}\bigr)^d).
+> |\mathcal{F}\cap A| \;\le\; \sum_{i=0}^d \binom{n}{i} \qquad (\text{当 }n\ge d\ge 1\text{ 时 }\le \bigl(\tfrac{en}{d}\bigr)^d).
 > $$
 
 **证明.** 对 $(n, d)$ 作归纳（$n=0$ 或 $d=0$ 显然：均至多 $1$ 个集合）。设 $n,d\ge 1$，任选一元素 $x\in A$，记 $A'\coloneqq A\setminus\{x\}$（$|A'|=n-1$）。将 $\mathcal{G}\coloneqq\mathcal{F}\cap A$ 按删去 $x$ 后的投影划分为两部分：
@@ -78,7 +78,7 @@ $$
     = \sum_{i=0}^d \binom{n}{i}.
 $$ $\blacksquare$
 
-（由此推出任意 NIP 理论在参数集 $A$ 上的 $\varphi$-型个数仅随 $|A|$ 作*多项式*增长，而非 $2^{|A|}$ 指数爆炸。）
+（将此界用于对偶公式，可知任意 NIP 理论在有限参数集 $A$ 上的 $\varphi$-型个数仅随 $|A|$ 作*多项式*增长，而非 $2^{|A|}$ 指数爆炸。）
 
 ### 6.2.2 外部可定义集与典型 NIP 结构
 
@@ -94,14 +94,14 @@ NIP 理论涵盖数学中最活跃的几大核心结构族：
 
 ### 6.3.1 稳定群降链条件、连通分支 $G^0$ 与泛型
 
-若群 $(G,\cdot)$ 及其群运算在某个模型 $\mathcal{M}\models T$ 中一阶可定义，称为**可定义群**（例如代数群在 $\mathrm{ACF}$ 中、实李群在 $\mathrm{RCF}$ 中）。当背景理论 $T$ 稳定时，代数群的许多 Zariski 拓扑性质竟能纯由一阶逻辑恢复：
+若群 $(G,\cdot)$ 及其群运算在某个模型 $\mathcal{M}\models T$ 中一阶可定义，称为**可定义群**（例如代数群在 $\mathrm{ACF}$ 中、半代数群在 $\mathrm{RCF}$ 中）。当背景理论 $T$ 稳定时，代数群的许多 Zariski 拓扑性质竟能纯由一阶逻辑恢复：
 
 > [!IMPORTANT] 定理 6.4（Baldwin–Saxl 一致有限交与稳定群 DCC）
 > 设 $G$ 为稳定理论中的可定义群，$\{H_{\vec{b}} = \varphi(G,\vec{b})\}$ 为一族一致可定义子群。则：
 >
 > 1. **Baldwin–Saxl 性质**：存在统一正整数 $n$，使得任意有限交 $\bigcap_{i=1}^m H_{\vec{b}_i}$ 均等于其中**至多 $n$ 个**子群的交。
 > 2. **可定义子群降链条件（DCC）**：若 $T$ 是 $\omega$-稳定的，则不存在无限严格递降的可定义子群链 $G > H_1 > H_2 > \cdots$（对应代数群 Zariski 闭集的 Noether 性，回调卷四第 15 章）。超稳定时只能排除每步指数都无限的递降链：$({\mathbb{Z}},+)$ 超稳定，却有 ${\mathbb{Z}}>2{\mathbb{Z}}>4{\mathbb{Z}}>\cdots$。
-> 3. **连通分支 $G^0$ 与泛型（Generic Types）**：在稳定群中，所有有限指数可定义子群之交 $G^0$ 为正规子群（在 $\omega$-稳定中自身即最小有限指数可定义子群）。称型 $p\in S_G(A)$ 为**左泛型**，若对一切 $\varphi(x)\in p$，有限个左平移 $g_1\varphi(G)\cup\dots\cup g_m\varphi(G)$ 即可覆盖全群 $G$。泛型必存在、左右重合，且恰好对应 $G/G^0$ 的各陪集（故 $G = G^0 \iff$ 全局泛型唯一）。
+> 3. **连通分支 $G^0$ 与泛型（Generic Types）**：在稳定群中，所有有限指数可定义子群之交 $G^0$ 为正规子群（在 $\omega$-稳定中自身即最小有限指数可定义子群）。称型 $p\in S_G(A)$ 为**左泛型**，若对一切 $\varphi(x)\in p$，有限个左平移 $g_1\varphi(G)\cup\dots\cup g_m\varphi(G)$ 即可覆盖全群 $G$。泛型必存在、左右重合，且全局泛型恰好对应 $G/G^0$ 的各陪集（故 $G = G^0 \iff$ 全局泛型唯一）。
 
 在有限 Morley 秩群 $G$ 上，称可定义子集 $X$ 为**不可分解的**，若对每个可定义子群 $H\le G$，$X$ 或含于 $H$ 的单个陪集，或与 $H$ 的无穷多个陪集相交。**Zilber 不可分解定理**给出强有力的构造工具：若 $\{X_i\}_{i\in I}$ 是一族包含单位元 $1$ 的不可分解子集，则由它们生成的子群 $\langle\bigcup_{i\in I} X_i\rangle$ 本身即为一个**连通可定义子群**，且等于其中有限个 $X_i^{\pm 1}$ 的乘积。
 

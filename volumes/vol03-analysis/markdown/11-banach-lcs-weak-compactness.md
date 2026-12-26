@@ -1,7 +1,7 @@
 # 第 11 章 Banach 空间、局部凸空间与弱紧性
 
 > [!TIP] 无穷维线性空间的特征与核心定理
-> 在有限维空间 $\mathbb{R}^d$ 或 $\mathbb{C}^d$ 中，一切范数皆等价、一切线性映射皆连续、闭单位球皆紧致，且任何空间与二次对偶自然等同。然而一旦踏入无穷维函数空间（如 $C([0,1])$、$L^p(\Omega)$ 或 $\mathcal{S}(\mathbb{R}^n)$），这些有限维性质均不再成立：
+> 在有限维空间 $\mathbb{R}^d$ 或 $\mathbb{C}^d$ 中，一切范数皆等价、一切线性映射皆连续、闭单位球皆紧致，且任何空间与二次对偶自然等同。然而一旦踏入无穷维函数空间（如 $C([0,1])$、$L^p(\Omega)$ 或 $\mathcal{S}(\mathbb{R}^n)$），这些有限维性质不再普遍成立：
 >
 > 1. 借助 Hamel 基可以造出处处不连续的线性泛函，因此“存在足够多*连续*线性泛函来分离点”绝非显然；
 > 2. 闭单位球不再紧致（Riesz 引理），使得直接从有界极小化序列抽取强收敛子列的路径失效；
@@ -187,7 +187,7 @@ $$
 $$
 
     不难证明 $\|\Lambda_N\|_{C(\mathbb{T})^*} = \|D_N\|_{L^1(\mathbb{T})} = \frac{4}{\pi^2}\ln N + O(1) \to \infty$（见习题 11.6 数值验证）。若每个连续周期函数的 Fourier 级数都在 $0$ 点收敛，则 $\{\Lambda_N\}$ 逐点有界，与定理 11.5 矛盾。事实上，令开集 $U_k = \{f \in C(\mathbb{T}) \mid \sup_N |\Lambda_N(f)| > k\}$，上述论证结合 Baire 纲表明 $\bigcap_{k=1}^\infty U_k$ 在 $C(\mathbb{T})$ 中构成稠密 $G_\delta$ 残差集，表明**绝大多数连续函数的 Fourier 级数在原点发散**。
-3. **Runge 等距插值发散**（呼应第 2.4 节）：类似地，$n + 1$ 个等距节点上的 $n$ 次 Lagrange 插值算子 $P_n : C([0,1]) \to C([0,1])$ 的算子范数（Lebesgue 常数）按 $\Lambda_n \sim \frac{2^{n+1}}{e\,n\ln n}$ 呈指数增长，故由一致有界性原理必存在连续函数使其等距插值一致发散。
+3. **Runge 等距插值发散**（呼应第 2.4 节）：类似地，$n + 1$ 个等距节点上的 $n$ 次 Lagrange 插值算子 $P_n : C([0,1]) \to C([0,1])$ 的算子范数（Lebesgue 常数）按 $\Lambda_n \sim \frac{2^{n+1}}{e\,n\ln n}$ 呈指数增长，故由一致有界性原理必存在连续函数 $f$ 使 $\sup_n\|P_nf\|_\infty=\infty$。
 
 ### 11.2.2 开映射定理、有界逆定理与闭图像定理
 
@@ -271,7 +271,7 @@ $$
 > 1. $X$ 上的**弱拓扑**（weak topology） $\sigma(X, X^*)$ 是使全部 $\varphi \in X^*$ 保持连续的最粗拓扑（初拓扑）。网 $(x_\alpha)$ 弱收敛于 $x$（记 $x_\alpha \rightharpoonup x$），当且仅当 $\varphi(x_\alpha) \to \varphi(x)$（$\forall \varphi \in X^*$）。
 > 2. 对偶空间 $X^*$ 上的**弱$^*$ 拓扑**（weak$^*$ topology） $\sigma(X^*, X)$ 是使全部求值映射 $Jx : \varphi \mapsto \varphi(x)$（$x \in X$）保持连续的最粗拓扑。网 $(\varphi_\alpha)$ 弱$^*$ 收敛于 $\varphi$（记 $\varphi_\alpha \stackrel{*}{\rightharpoonup} \varphi$），当且仅当 $\varphi_\alpha(x) \to \varphi(x)$（$\forall x \in X$）。
 
-由推论 11.3(2)，$X^*$ 分离 $X$ 的点，故 $\sigma(X, X^*)$ 与 $\sigma(X^*, X)$ 皆为 Hausdorff 拓扑，但当 $\dim X = \infty$ 时二者均**不可度量化**（须用第 2 章的网与滤子刻画闭包）。然而对**凸集**而言，严格几何分离定理 11.4(2) 立即给出 **Mazur 引理**：*凸子集 $C \subseteq X$ 在范数拓扑下闭，当且仅当它在弱拓扑 $\sigma(X, X^*)$ 下闭*。因此只要 $x_n \rightharpoonup x$，必存在有限凸组合列 $y_k \in \operatorname{conv}\{x_n \mid n \ge k\}$ 在**范数意义下强收敛**于 $x$。
+由推论 11.3(2)，$X^*$ 分离 $X$ 的点，故 $\sigma(X, X^*)$ 与 $\sigma(X^*, X)$ 皆为 Hausdorff 拓扑，当 $X$ 是无穷维 Banach 空间时，二者在各自的整个空间上均**不可度量化**。若只要求 $X$ 为无穷维赋范空间，则弱$^*$ 拓扑可能可度量化，例如 $X=c_{00}$ 时，它就是 $X^*$ 上逐坐标收敛的拓扑。然而对**凸集**而言，严格几何分离定理 11.4(2) 立即给出 **Mazur 引理**：*凸子集 $C \subseteq X$ 在范数拓扑下闭，当且仅当它在弱拓扑 $\sigma(X, X^*)$ 下闭*。因此只要 $x_n \rightharpoonup x$，必存在有限凸组合列 $y_k \in \operatorname{conv}\{x_n \mid n \ge k\}$ 在**范数意义下强收敛**于 $x$。
 
 借助第 2 章的 Tychonoff 乘积紧致性定理（定理 2.12），可以简明地证明对偶闭单位球的弱$^*$ 紧致性：
 
@@ -352,7 +352,19 @@ $$
   在有界集 $K$ 上，余项 $\sum_{m > N} 2^{-m}|\varphi_m(u - v)| \le 2M \cdot 2^{-N}$ 一致趋于 $0$，且每项 $\varphi_m$ 弱连续，故恒等双射 $\mathrm{id} : (K, \sigma(Y, Y^*)) \to (K, d)$ 连续。从紧空间到 Hausdorff 空间的连续双射必为同胚（习题 2.1），故 $(K, \sigma(Y, Y^*))$ 是紧致度量空间，从而序列 $(x_n) \subseteq K$ 必含弱收敛子列。
 
   **(ii) $\Rightarrow$ (iii)** 显然。
-  **(iii) $\Rightarrow$ (i)（证明骨架）**：若 $A$ 弱相对可数紧，则每个 $\varphi \in X^*$ 在 $A$ 上有界，由一致有界性原理知 $A$ 范数有界，故由 Banach–Alaoglu 定理 11.12，其弱$^*$ 闭包 $K^{**} \coloneqq \overline{J(A)}^{\sigma(X^{**}, X^*)} \subseteq X^{**}$ 弱$^*$ 紧。只需证明 $K^{**} \subseteq J(X)$：任取 $\Lambda \in K^{**}$，通过有限维 $\varepsilon$-网归纳构造递增有限维子空间 $E_1 \subseteq E_2 \subseteq \cdots \subseteq X^*$ 与点列 $(x_n) \subseteq A$，使 $\Lambda$ 在 $E_n$ 上被 $J x_n$ 在 $1/n$ 内逼近且 $E_n$ 几乎测准 $\operatorname{span}\{\Lambda, J x_1, \dots, J x_n\}$ 的范数。由 (iii)，$(x_n)$ 有弱聚点 $x \in X$；验证 $\Lambda - Jx$ 在 $\bigcup_n E_n$ 上为零，进而按范数构造迫使 $\|\Lambda - Jx\|_{X^{**}} = 0$，即 $\Lambda = Jx \in J(X)$。于是 $J^{-1}(K^{**}) = \overline{A}^w$ 弱紧。 $\blacksquare$
+  **(iii) $\Rightarrow$ (i)（证明骨架）**：若 $A$ 弱相对可数紧，则每个 $\varphi \in X^*$ 在 $A$ 上有界，由一致有界性原理知 $A$ 范数有界，故由 Banach–Alaoglu 定理 11.12，其弱$^*$ 闭包 $K^{**} \coloneqq \overline{J(A)}^{\sigma(X^{**}, X^*)} \subseteq X^{**}$ 弱$^*$ 紧。只需证明 $K^{**} \subseteq J(X)$：任取 $\Lambda \in K^{**}$，令 $E_0=\{0\}$。已知有限维子空间 $E_{n-1}\subseteq X^*$ 后，由弱$^*$ 闭包的定义及有限维空间上范数的等价性，取 $x_n\in A$ 使
+
+$$
+\sup_{\varphi\in B_{E_{n-1}}}|(\Lambda-Jx_n)(\varphi)|\le 1/n.
+$$
+
+  再令 $F_n=\operatorname{span}\{\Lambda,Jx_1,\ldots,Jx_n\}$。由 $F_n$ 的单位球面紧，可选有限个 $\varphi\in B_{X^*}$，使每个单位向量 $\Psi\in F_n$ 都对其中某个 $\varphi$ 满足 $|\Psi(\varphi)|>1/2$。将这些泛函加入 $E_{n-1}$ 并取线性张成得到 $E_n$，则
+
+$$
+\|\Psi\|\le 2\sup_{\varphi\in B_{E_n}}|\Psi(\varphi)|\qquad(\Psi\in F_n).
+$$
+
+  由 (iii)，$(x_n)$ 有弱聚点 $x\in X$，故 $\Lambda-Jx$ 在每个 $E_n$ 上均为零。又 $\overline{\operatorname{span}}\{x_n\}$ 弱闭，故含 $x$，从而 $\Lambda-Jx\in\overline{\bigcup_n F_n}$。上式将右端的 $B_{E_n}$ 换为 $\bigcup_n B_{E_n}$ 后可由连续性延拓到此闭包，故 $\|\Lambda-Jx\|=0$。于是 $J^{-1}(K^{**}) = \overline{A}^w$ 弱紧。 $\blacksquare$
 
 怎样不直接计算 $X^{**}$ 就能判定一个 Banach 空间自反？下面的几何定理揭示：单位球的定量严格圆润性自动蕴含自反性，它与第 6 章 Clarkson 不等式（定理 6.10）联手给出了 $L^p$（$1 < p < \infty$）自反性的纯几何证明。
 
@@ -397,7 +409,7 @@ $$
 对于 $C^\infty(\Omega)$ 或快速下降函数空间 $\mathcal{S}(\mathbb{R}^n)$（第 9 章），我们不再有单一范数，而是有一族半范数刻画各阶导数与权衰减。
 
 > [!NOTE] 定义 11.18（局部凸空间与 Fréchet 空间）
-> 设 $X$ 为 $\mathbb{K}$-向量空间，$\{p_\alpha\}_{\alpha \in A}$ 为 $X$ 上一族**分离点的半范数**（即 $\forall \alpha,\, p_\alpha(x) = 0 \Rightarrow x = 0$）。由全体有限交半范数球 $V_{\alpha_1,\dots,\alpha_m;\,\varepsilon} = \{x \in X \mid \max_{1\le j\le m} p_{\alpha_j}(x) < \varepsilon\}$ 作为原点邻域基生成的拓扑使 $X$ 成为 Hausdorff **局部凸拓扑向量空间**（LCS）（同时构成第 2.1 节的一致空间）。若半范数族可数 $\{p_k\}_{k=1}^\infty$ 且 $X$ 关于诱导平移不变度量
+> 设 $X$ 为 $\mathbb{K}$-向量空间，$\{p_\alpha\}_{\alpha \in A}$ 为 $X$ 上一族**分离点的半范数**（即 $\bigcap_{\alpha\in A}\ker p_\alpha=\{0\}$）。由全体有限交半范数球 $V_{\alpha_1,\dots,\alpha_m;\,\varepsilon} = \{x \in X \mid \max_{1\le j\le m} p_{\alpha_j}(x) < \varepsilon\}$ 作为原点邻域基生成的拓扑使 $X$ 成为 Hausdorff **局部凸拓扑向量空间**（LCS）（同时构成第 2.1 节的一致空间）。若半范数族可数 $\{p_k\}_{k=1}^\infty$ 且 $X$ 关于诱导平移不变度量
 >
 > $$
 > d(x, y) \coloneqq \sum_{k=1}^\infty 2^{-k} \frac{p_k(x - y)}{1 + p_k(x - y)}
@@ -462,7 +474,7 @@ Krein–Milman 定理在后续各章有重要应用：与 Banach–Alaoglu 定�
 
 #### Python / NumPy / SciPy：$\ell^1$ 极点凸组合与 $L^2(0,1)$ 弱收敛检验
 
-下面脚本完成两组核心数值验证：(1) 展示 $\mathbb{R}^4$ 中 $\ell^1$ 闭单位球 $B_{\ell^1_4}$ 仅需 $2d = 8$ 个极点 $\{\pm e_j\}$ 即可精确凸重构内部任意点，并通过 `scipy.optimize.linprog` 求解欠定方程 $\min \|x\|_1$（Basis Pursuit），直观呈现 $\ell^1$ 极点几何如何自动诱导出稀疏解（对比 $\ell^2$ 稠密解）；(2) 在 $L^2(0,1)$ 中构造标准正交高频振荡序列 $e_n(x) = \sqrt{2}\sin(n\pi x)$，验证其 $L^2$-范数恒为 $1$（绝不强收敛于 $0$），而与测试函数的内积趋于 $0$（弱收敛于 $0$），并实测 Mazur 引理所保证的 Cesàro 凸平均按 $N^{-1/2}$ 强收敛于 $0$。
+下面脚本完成两组核心数值验证：(1) 展示 $\mathbb{R}^4$ 中 $\ell^1$ 闭单位球 $B_{\ell^1_4}$ 仅需 $2d = 8$ 个极点 $\{\pm e_j\}$ 即可精确凸重构内部任意点，并通过 `scipy.optimize.linprog` 求解欠定方程 $\min \|x\|_1$（Basis Pursuit），直观呈现 $\ell^1$ 极点几何如何自动诱导出稀疏解（对比 $\ell^2$ 稠密解）；(2) 在 $L^2(0,1)$ 中构造标准正交高频振荡序列 $e_n(x) = \sqrt{2}\sin(n\pi x)$，验证其 $L^2$-范数恒为 $1$（绝不强收敛于 $0$），而与测试函数的内积趋于 $0$（弱收敛于 $0$），并实测 由正交性得到的 Cesàro 凸平均按 $N^{-1/2}$ 强收敛于 $0$。
 
 ```python
 import numpy as np
@@ -519,12 +531,12 @@ def demo_weak_vs_strong() -> None:
         ip2 = float(np.sum(w * en * f2))
         print(f"  n={n:3d}: ||en||2={norm_en:.5f}, "
               f"<en,x^2>={ip1:+.5f}, <en,f2>={ip2:+.5f}")
-    # Mazur 凸组合: Cesaro 平均按 1/sqrt(N) 强收敛于 0
+    # 正交列的凸组合: Cesaro 平均按 1/sqrt(N) 强收敛于 0
     for N in [10, 40, 160]:
         avg = sum(np.sqrt(2.0) * np.sin(n * np.pi * x)
                   for n in range(1, N + 1)) / N
         norm_avg = float(np.sqrt(np.sum(w * avg * avg)))
-        print(f"  Mazur N={N:3d}: ||avg||2={norm_avg:.5f} "
+        print(f"  Cesaro N={N:3d}: ||avg||2={norm_avg:.5f} "
               f"(1/sqrt(N)={N ** -0.5:.5f})")
 
 if __name__ == "__main__":
@@ -532,7 +544,7 @@ if __name__ == "__main__":
     demo_weak_vs_strong()
 ```
 
-  **现象解读**：在第一组实验中，$B_{\ell^1_4}$ 的 $8$ 个极点以机器精度（$0.00\times 10^0$）重构内部向量，而欠定 $\ell^1$ 规划自动停驻在仅含 $3$ 个非零坐标的极点面上（相比之下 $\ell^2$ 极小范数解 $8$ 个分量全非零），这正是压缩感知与稀疏优化（直供卷十）的 Krein–Milman 几何本质。在第二组实验中，高频振荡列 $e_n$ 的 $L^2$-范数始终保持为 $1.00000$，而与 $x^2$ 及指示函数 $\mathbf{1}_{[0.15, 0.73]}$ 的内积随 $n$ 迅速衰减至 $O(1/n)$（弱收敛的“能量逃往高频”图景）；一旦按 Mazur 引理取 Cesàro 凸平均，不同频率的干涉相消立刻使 $L^2$-范数严格按 $N^{-1/2}$ 强收敛于 $0$（$N=10, 40, 160$ 时分别为 $0.31623, 0.15811, 0.07906$）。
+  **现象解读**：在第一组实验中，$B_{\ell^1_4}$ 的 $8$ 个极点以机器精度（$0.00\times 10^0$）重构内部向量，而本例中 $\ell^1$ 极小解仅含 $3$ 个非零坐标（相比之下 $\ell^2$ 极小范数解 $8$ 个分量全非零），这正是压缩感知与稀疏优化（直供卷十）的 Krein–Milman 几何本质。在第二组实验中，高频振荡列 $e_n$ 的 $L^2$-范数始终保持为 $1.00000$，而与 $x^2$ 及指示函数 $\mathbf{1}_{[0.15, 0.73]}$ 的内积随 $n$ 迅速衰减至 $O(1/n)$（弱收敛的“能量逃往高频”图景）；由正交性，前 $N$ 项的 Cesàro 平均满足 $\|N^{-1}\sum_{n=1}^N e_n\|_2=N^{-1/2}$（$N=10, 40, 160$ 时分别为 $0.31623, 0.15811, 0.07906$）。一般的 Mazur 引理只保证存在强收敛的尾部凸组合，并未指定平均方式或收敛速度。
 
 ——
 

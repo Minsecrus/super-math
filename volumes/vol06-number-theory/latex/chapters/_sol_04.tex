@@ -140,7 +140,16 @@ print(f"(a) disc(O_K)={disc_ok}, idempotents in O_K/2O_K = {idem_cnt}/8")
 def disc_companion(coeffs):
     f = sp.Poly(coeffs, x, domain=sp.ZZ)
     n = f.degree()
-    res = int(sp.resultant(f, f.diff(), x))
+    assert f.LC() == 1
+    C = sp.zeros(n)
+    for j in range(n - 1):
+        C[j + 1, j] = 1
+    C[:, n - 1] = -sp.Matrix(f.all_coeffs()[:0:-1])
+    D = sp.zeros(n)
+    for a in f.diff().all_coeffs():
+        D = D * C + a * sp.eye(n)
+    res = int(D.det())
+    assert res == sp.resultant(f, f.diff(), x)
     return ((-1) ** (n * (n - 1) // 2)) * res
 
 d1 = disc_companion([1, 0, 10, 1])

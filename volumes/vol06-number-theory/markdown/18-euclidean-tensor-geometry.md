@@ -84,9 +84,9 @@ $$
 
   最后一步由 Cauchy–Schwarz 不等式直接成立。
 
-  (2) 由 Cartan 极分解 $G_0 = K_{\mathrm{c}}\exp\bigl(\bigoplus_j i\,\mathfrak{su}(V_j)\bigr)$ 及 $K_{\mathrm{c}}$-不变性，任取 $g = u e^X \in G_0$（$u\in K_{\mathrm{c}}$），均有 $\|g\cdot T\|_F = \|e^X\cdot T\|_F$。若 $T$ 在 $G_0\cdot T$ 上达到范数极小，则对所有无迹 Hermite 元组 $X$ 必有 $\varphi'(0) = 0$。由于 $\operatorname{Tr}(X_j) = 0$，这等价于每个 $\rho_j(T)$ 与 $i\,\mathfrak{su}(V_j)$ 正交，即 $\rho_j(T)$ 为单位矩阵标量倍；结合 $\operatorname{Tr}(\rho_j(T)) = 1$ 得 $\rho_j(T) = I_{d_j}/d_j$，即 $\mu(T) = 0$。反之，若 $\mu(T) = 0$，则对任意 $X \in \bigoplus_j i\,\mathfrak{su}(V_j)$ 均有 $\varphi'(0) = 0$；由 (1) 的凸性推出 $\varphi(1) \ge \varphi(0)$，从而 $\|u e^X\cdot T\|_F = \|e^X\cdot T\|_F \ge \|T\|_F$，故 $T$ 为全局极小范数点。
+  (2) 由 Cartan 极分解 $G_0 = (K_{\mathrm{c}}\cap G_0)\exp\bigl(\bigoplus_j i\,\mathfrak{su}(V_j)\bigr)$ 及 $K_{\mathrm{c}}$-不变性，任取 $g = u e^X \in G_0$（$u\in K_{\mathrm{c}}$），均有 $\|g\cdot T\|_F = \|e^X\cdot T\|_F$。若 $T$ 在 $G_0\cdot T$ 上达到范数极小，则对所有无迹 Hermite 元组 $X$ 必有 $\varphi'(0) = 0$。由于 $\operatorname{Tr}(X_j) = 0$，这等价于每个 $\rho_j(T)$ 与 $i\,\mathfrak{su}(V_j)$ 正交，即 $\rho_j(T)$ 为单位矩阵标量倍；结合 $\operatorname{Tr}(\rho_j(T)) = 1$ 得 $\rho_j(T) = I_{d_j}/d_j$，即 $\mu(T) = 0$。反之，若 $\mu(T) = 0$，则对任意 $X \in \bigoplus_j i\,\mathfrak{su}(V_j)$ 均有 $\varphi'(0) = 0$；由 (1) 的凸性推出 $\varphi(1) \ge \varphi(0)$，从而 $\|u e^X\cdot T\|_F = \|e^X\cdot T\|_F \ge \|T\|_F$，故 $T$ 为全局极小范数点。
 
-  (3) *（证明要点）* 若 $G_0\cdot T$ 闭，则在非空闭轨道上连续函数 $\|U\|_F$ 必在某点 $U_0$ 达到正极小值，由 (2) 得 $\mu(U_0) = 0$。若 $U_1 = e^X U_0$ 亦达到极小值，则凸函数 $\varphi(t) = \ln\|e^{tX}U_0\|_F^2$ 在 $[0,1]$ 上常值，迫使 $\varphi''(0) = 0$，由 Cauchy–Schwarz 等号条件得 $AU_0 = \lambda U_0$；结合 $\varphi'(0) = 2\lambda = 0$ 知 $AU_0 = 0$，故 $U_1 = U_0$，即极小范数点在 $K_{\mathrm{c}}$-作用下唯一。反之，若 $\mu(U_0) = 0$，沿切空间垂直方向分析二阶变分并在极分解中取局部切片可证 $G_0\cdot U_0$ 必为闭轨道；而一般半稳定情形则在非零最小范数极限点 $U_* \in \overline{G_0\cdot T}\setminus\{0\}$ 处由 (2) 得 $\mu(U_*) = 0$。 $\blacksquare$
+  (3) *（证明要点）* 若 $G_0\cdot T$ 闭，则在非空闭轨道上连续函数 $\|U\|_F$ 必在某点 $U_0$ 达到正极小值，由 (2) 得 $\mu(U_0) = 0$。若 $U_1 = e^X U_0$ 亦达到极小值，则凸函数 $\varphi(t) = \ln\|e^{tX}U_0\|_F^2$ 在 $[0,1]$ 上常值，迫使 $\varphi''(0) = 0$，由 Cauchy–Schwarz 等号条件得 $AU_0 = \lambda U_0$；结合 $\varphi'(0) = 2\lambda = 0$ 知 $AU_0 = 0$，故 $U_1 = U_0$，即极小范数点在 $K_{\mathrm{c}}$-作用下唯一。反之，若 $\mu(U_0) = 0$，沿切空间垂直方向分析二阶变分并在极分解中取局部切片可证 $G_0\cdot U_0$ 必为闭轨道；而一般半稳定情形则在非零最小范数极限点 $U_* \in \overline{G_0\cdot T}\setminus\{0\}$ 处由 (2) 得 $\mu(U_*) = 0$。反过来，若均匀谱元组在 $\Delta(T)$ 内，则有非零矩映射零点在 $\overline{G\cdot T}$ 内。由 (2) 该点不属于 $G_0$ 的零锥，而零锥是 $G$-不变闭集，故 $T$ 半稳定。 $\blacksquare$
 
 #### 例 18.3（三量子比特 $\mathrm{GHZ}$ 态、$W$ 态与严格半稳定态）
 
@@ -104,7 +104,7 @@ $$
 $$
 
     恰好位于超平面 $p_1+p_2+p_3 \le 1$ 一侧，避开了极大混合顶点 $(\frac{1}{2},\frac{1}{2},\frac{1}{2}) \in \Delta(\mathrm{GHZ})$；若改取偏移目标谱 $\lambda^* = (2/3, 1/3)$，则 $W$ 在该偏移特征标下恰好满足偏移矩映射零点条件。
-3. **严格半稳定但非极稳定态（$3\times 3\times 3$ 情形）**：由于 $2\times 2\times 2$ 空间中仅有单一不变多项式 $\operatorname{Det}$，所有 $\operatorname{Det}(T)\neq 0$ 的三量子比特张量均落在 $c\,\mathrm{GHZ}$ 的闭轨道内，故无严格半稳定态；该现象首次出现于 ${\mathbb{C}}^3\otimes{\mathbb{C}}^3\otimes{\mathbb{C}}^3$。置 $T_{\mathrm{ss}} \coloneqq |000\rangle+|111\rangle+|222\rangle+|012\rangle$，取 $g(t) = \operatorname{diag}(t, t^{-1}, 1)\otimes\operatorname{diag}(1, t, t^{-1})\otimes\operatorname{diag}(t^{-1}, 1, t) \in \mathrm{SL}_3({\mathbb{C}})^{\times 3}$，则 $g(t)\cdot T_{\mathrm{ss}} = \Delta_3 + t^3|012\rangle \to \Delta_3 \coloneqq |000\rangle+|111\rangle+|222\rangle$（$t\to 0$）。因 $\Delta_3$ 极稳定且 $\operatorname{cap}(\Delta_3)=\sqrt{3}$，故 $\operatorname{cap}(T_{\mathrm{ss}})=\sqrt{3}>0$（半稳定）；但 $T_{\mathrm{ss}}$ 的第三指标切片张成空间 $\operatorname{span}(e_{00}, e_{11}, e_{22}+e_{01})$ 中仅有两枚线性无关的秩一矩阵，从而 $\operatorname{rank}(T_{\mathrm{ss}})=4>3=\operatorname{rank}(\Delta_3)$，表明 $\Delta_3\notin\mathrm{SL}_3({\mathbb{C}})^{\times 3}\cdot T_{\mathrm{ss}}$，轨道不闭。
+3. **严格半稳定但非极稳定态（$3\times 3\times 3$ 情形）**：由三量子比特的轨道分类，所有 $\operatorname{Det}(T)\neq 0$ 的三量子比特张量均落在 $c\,\mathrm{GHZ}$ 的闭轨道内，故无严格半稳定态；在更高维可见此现象，例如 ${\mathbb{C}}^3\otimes{\mathbb{C}}^3\otimes{\mathbb{C}}^3$。置 $T_{\mathrm{ss}} \coloneqq |000\rangle+|111\rangle+|222\rangle+|012\rangle$，取 $g(t) = \operatorname{diag}(t, t^{-1}, 1)\otimes\operatorname{diag}(1, t, t^{-1})\otimes\operatorname{diag}(t^{-1}, 1, t) \in \mathrm{SL}_3({\mathbb{C}})^{\times 3}$，则 $g(t)\cdot T_{\mathrm{ss}} = \Delta_3 + t^3|012\rangle \to \Delta_3 \coloneqq |000\rangle+|111\rangle+|222\rangle$（$t\to 0$）。因 $\Delta_3$ 极稳定且 $\operatorname{cap}(\Delta_3)=\sqrt{3}$，故 $\operatorname{cap}(T_{\mathrm{ss}})=\sqrt{3}>0$（半稳定）；但 $T_{\mathrm{ss}}$ 的第三指标切片张成空间 $\operatorname{span}(e_{00}, e_{11}, e_{22}+e_{01})$ 中仅有两枚线性无关的秩一矩阵，从而 $\operatorname{rank}(T_{\mathrm{ss}})=4>3=\operatorname{rank}(\Delta_3)$，表明 $\Delta_3\notin\mathrm{SL}_3({\mathbb{C}})^{\times 3}\cdot T_{\mathrm{ss}}$，轨道不闭。
 
 ### 18.1.2 对数渐近谱坐标、谱空间与 $\mathrm{CAT}(0)$ 非正曲率
 
@@ -194,9 +194,9 @@ $$
 
 **证明要点.** 分三步串联代数构造与度量几何：
 
-1. *单点扩张与外代数凸性*：给定两点 $a, b$ 及 $\lambda_a + \lambda_b = d(a,b)$，通过 Strassen 严格谱比较引理（第 17 章）在张量半环中检验新增生成元 $E_{pa}(2), E_{pb}(2)$ 的目标值 $2^{\lambda_a}, 2^{\lambda_b}$ 在所有沿新点 $p$ 的余向量缩并下均相容，从而扩张谱点使 $d(a,p)=\lambda_a$、$d(p,b)=\lambda_b$。反复插入中点并取完备化得 $\widehat{X}$。对指标从 $a$ 移至 $b$，在 $k^Q$（$Q=q^n$）的 $l$ 阶外幂 $\bigwedge^l k^Q$ 上利用生成与湮灭算子的反交换关系 $D_j L_i + L_i D_j = \delta_{ij} I$，将 $T^{\otimes n}\otimes E_{ab}(\binom{Q}{l})$ 拆为两项并分别经 $\binom{Q}{l+1}$ 与 $\binom{Q}{l-1}$ 维连线实现，优化 $l$ 即得单指标凸性 $F(T_C)\le F(T_A)^{1-u}F(T_B)^u$；逐坐标迭代并将联合分布化为可加函数期望即得联合凸性。
-2. *整系数交叉恒等式与范数刚性*：在 ${\mathbb{Z}}$ 上的无限维外代数中定义自由费米子生成/湮灭场 $\psi(z), \psi^*(w)$ 与能量分级 $h(I)=\sum_{i\in I}(i+1/2)$，利用配对恒等式将两算子乘积与逆序乘积之差提取得标量核，按能量截断 $E+H\pm s$ 分别在两个交叉割上因式分解；由费米子配分函数 $Z(\lambda)=\prod_{i\ge 0}(1+e^{-\lambda(i+1/2)})$ 的渐近估计 $\log_2 D(H)\sim c\sqrt{H}$ 取 $H=(nt/c)^2$、$E=(nu/c)^2$、$s=\lfloor\delta n^2/c^2\rfloor$，即得 (2)。由此，若实赋范平面中任意开集的有限子集可由谱连线度规实现，则一旦对偶范数违背平行四边形法则 $\|tf+ug\|_*^2+\|tf-ug\|_*^2\le 2(t^2+u^2)$，便可选取平移参数 $\delta$ 与中心点 $\pm\varepsilon z_\pm$ 使 $T_+, T_-$ 两者价格均严格低于双连线价格，与求和界 (18.5) 矛盾，故该平面必为欧氏内积平面（范数刚性）。
-3. *切锥与 $\mathrm{CAT}(0)$ 曲率*：对 $\widehat{X}$ 中三点 $x, y, z$ 与中点 $m$，将距离放大整数倍 $j\to\infty$ 取带基点 $m$ 的度量超极限，谱结构在超极限下保持。由测地距离凸性，三射线的两两距离比单调递增并在极限处呈线性，从而张成由范数刚性保证为欧氏扇形的平面区域。在切锥中比较余弦角即得 (18.6)，再对 $A, C$ 及其它两点 $B, D$ 应用 (18.6) 并消去中点项即得四点不等式 (18.7)。 $\blacksquare$
+1. *单点扩张与外代数凸性*：给定两点 $a, b$ 及 $\lambda_a,\lambda_b\ge0$、$\lambda_a + \lambda_b = d(a,b)$，通过 Strassen 严格谱比较引理（第 17 章）在张量半环中检验新增生成元 $E_{pa}(2), E_{pb}(2)$ 的目标价格 $\lambda_a,\lambda_b$ 在所有沿新点 $p$ 的余向量缩并下均相容，从而扩张谱点使 $d(a,p)=\lambda_a$、$d(p,b)=\lambda_b$。反复插入中点并取完备化得 $\widehat{X}$。对指标从 $a$ 移至 $b$，在 $k^Q$（$Q=q^n$）的 $l$ 阶外幂 $\bigwedge^l k^Q$ 上利用生成与湮灭算子的反交换关系 $D_j L_i + L_i D_j = \delta_{ij} I$，将 $T^{\otimes n}\otimes E_{ab}(\binom{Q}{l})$ 拆为两项并分别经 $\binom{Q}{l+1}$ 与 $\binom{Q}{l-1}$ 维连线实现，优化 $l$ 即得单指标凸性 $F(T_C)\le F(T_A)^{1-u}F(T_B)^u$；逐坐标迭代先得到独立选点的结论。要处理任意耦合，记除以 $n$ 并扣除辅助连线价格后的端点上界表为 $N$。沿一坐标切为 $N_0,N_1$，选 $l$ 使 $(d(a,b)/n)\log_2(\binom{Q}{l\pm1}/\binom Ql)=\pm c+o(1)$，其中 $c$ 为 $D=N_0-N_1$ 的最大、最小值的中点。两支可分别用 $(\min(N_0,N_1+c),N_1)$ 与 $(N_0,\min(N_1,N_0-c))$ 作上界，故差值改为 $\min(D,c)$ 与 $\max(D,c)$。这样差值的振幅减半，其余坐标的振幅不增。反复操作后各叶表任意接近单变量函数之和，对边缘相同的所有分布期望相同。固定分解深度令 $n\to\infty$ 消去普通求和误差，再令逼近误差趋于零即得结论。
+2. *整系数交叉恒等式与范数刚性*：在 ${\mathbb{Z}}$ 上的无限维外代数中定义自由费米子场 $\psi(z)=\sum_{i\ge0}(c_i z^i+a_i z^{-i-1})$（$c_i,a_i$ 为生成、湮灭算子） 与能量分级 $h(I)=\sum_{i\in I}(i+1/2)$，对场的各阶差商导数取正规序乘积，用配对恒等式从正序与带分次符号的逆序乘积之差中提取标量核，按能量截断 $E+H\pm s$ 分别在两个交叉割上因式分解；由费米子配分函数 $Z(\lambda)=\prod_{i\ge 0}(1+e^{-\lambda(i+1/2)})$ 的渐近估计 $\log_2 D(H)\sim c\sqrt{H}$ 取 $H=(nt/c)^2$、$E=(nu/c)^2$、$s=\lfloor\delta n^2/c^2\rfloor$，即得 (2)。由此，若实赋范平面中任意开集的有限子集可由谱连线度规实现，则一旦对偶范数违背平行四边形法则 $\|tf+ug\|_*^2+\|tf-ug\|_*^2\le 2(t^2+u^2)$，便可选取平移参数 $\delta$ 与中心点 $\pm\varepsilon z_\pm$ 使 $T_+, T_-$ 两者价格均严格低于双连线价格，与求和界 (18.5) 矛盾，故该平面必为欧氏内积平面（范数刚性）。
+3. *切锥与 $\mathrm{CAT}(0)$ 曲率*：对 $\widehat{X}$ 中三点 $x, y, z$ 与中点 $m$，将距离放大整数倍 $j\to\infty$ 取带基点 $m$ 的度量超极限，谱结构在超极限下保持。由测地距离凸性，三射线的两两距离比单调递增并在极限处呈线性。每对射线因而张成一个由范数刚性保证为欧氏的扇形，三个扇形不必共面。设 $A=d(x,m)=d(y,m)$、$B=d(z,m)$，排除平凡的 $AB=0$，并记 $z$ 射线与另外两条射线所夹角的余弦为 $u,v$。在两条反向射线上各取距离 $TA$ 的点，经第三条射线上距离 $B$ 的点用三角不等式及余弦定理，得 $2TA\le 2TA-B(u+v)+O(T^{-1})$，故 $u+v\le0$。由距离比单调性，原两距离的平方和至少为 $2(A^2+B^2)-2AB(u+v)$，即得 (18.6)，再对 $A, C$ 及其它两点 $B, D$ 应用 (18.6) 并消去中点项即得四点不等式 (18.7)。 $\blacksquare$
 
 ## 18.2 平均宽度定价与欧氏凸几何不等式
 
@@ -277,9 +277,9 @@ $$
 
 **证明.** (1) 先证 $\delta(S)$ 仅依赖于凸包 $K \coloneqq \operatorname{conv}(S)$：将 $\Delta_S(2)$ 追加一个位于 $z$ 处的标签副本，其价格是 $z$ 的凸函数（定理 18.6(1)），在 $S$ 的每个顶点处可在局部免费复制，故取值皆等于 $\delta(S)$；由凸性知在 $\operatorname{conv}(S)$ 内处处 $\le \delta(S)$，而抛弃 $z$ 给出反向不等式，于是 $\delta(S)$ 仅由 $K$ 决定，记作 $\delta(K)$。
 
-  先假定 $\delta$ 满足正齐次性 $\delta(tK) = t\delta(K)$（$t>0$）与平移不变性。对多胞体 $K, L$（顶点为 $x_i, y_j$），考虑带 $(i,j)$ 标记指标的对角张量，将其分别置于 $x_i$ 与 $y_j$ 并取中点放置 $\frac{1}{2}(x_i+y_j)$，其凸包为 $\frac{1}{2}(K+L)$；联合凸性与齐次性立得 Minkowski 次可加性 $\delta(K+L) \le \delta(K)+\delta(L)$，进而 $\delta$ 关于 Hausdorff 距离 Lipschitz 连续。
+  沿同一方向平移全部顶点，价格关于平移量是凸函数，且由生成树界在整条直线上有界，故具有平移不变性。先假定 $\delta$ 满足正齐次性 $\delta(tK) = t\delta(K)$（$t>0$）。对多胞体 $K, L$（顶点为 $x_i, y_j$），考虑带 $(i,j)$ 标记指标的对角张量，将其分别置于 $x_i$ 与 $y_j$ 并取中点放置 $\frac{1}{2}(x_i+y_j)$，其凸包为 $\frac{1}{2}(K+L)$；联合凸性与齐次性立得 Minkowski 次可加性 $\delta(K+L) \le \delta(K)+\delta(L)$，进而 $\delta$ 关于 Hausdorff 距离 Lipschitz 连续。
 
-  *线段可加性*：对任意向量 $v\in{\mathbb{R}}^D$ 与整数 $m\ge 1$，逐次将 $S + jv$ 并入 $\bigcup_{l=0}^{j-1}(S+lv)$，相邻并集的交至少含 $S+(j-1)v$。由命题 18.8 的次模性与平移不变性得
+  *线段可加性*：对任意向量 $v\in{\mathbb{R}}^D$ 与整数 $m\ge 1$，逐次将 $(S+(j-1)v)\cup(S+jv)$ 并入 $\bigcup_{l=0}^{j-1}(S+lv)$，相邻并集的交至少含 $S+(j-1)v$。由命题 18.8 的次模性与平移不变性得
 
 $$
 m\|v\| \le \delta\bigl(K + [0, mv]\bigr)
@@ -299,18 +299,18 @@ $$
 
   夹逼得 $\delta(K+\triangle) = \delta(K) + W(\triangle)$（退化三角形由线段可加性直接成立）。
 
-  *一般多胞体与去齐次化*：对任意多胞体 $K$ 与 $\varepsilon > 0$，由引理 18.9 用三角形支撑函数的线性组合以一致误差 $\varepsilon$ 逼近 $s_K$，按正负系数分组写为 $s_{P_+} - s_{P_-}$（$P_\pm$ 为缩放三角形的 Minkowski 和），则 $K + P_-$ 与 $P_+$ 的 Hausdorff 距离 $\le \varepsilon$。利用 $\delta$ 与 $W$ 的三角形可加性及 Hausdorff 连续性，令 $\varepsilon\to 0$ 即得 $\delta(K) = W(K)$。对于未假定齐次性的原始价格，由于 $t\mapsto \delta(tK)/t$ 单调非减，两端极限 $t\downarrow 0$ 与 $t\to\infty$ 均定义正齐次谱平坦价格系统，从而两端值皆等于 $W(K)$，迫使 $t=1$ 处亦满足 $\delta(K) = W(K)$。
+  *一般多胞体与去齐次化*：对任意多胞体 $K$ 与 $\varepsilon > 0$，由引理 18.9 用三角形支撑函数的线性组合以一致误差 $\varepsilon$ 逼近 $s_K$，按正负系数分组写为 $s_{P_+} - s_{P_-}$（$P_\pm$ 为缩放三角形的 Minkowski 和），则 $K + P_-$ 与 $P_+$ 的 Hausdorff 距离 $\le \varepsilon$。利用 $\delta$ 与 $W$ 的三角形可加性及 Hausdorff 连续性，令 $\varepsilon\to 0$ 即得 $\delta(K) = W(K)$。对于未假定齐次性的原始价格，由于任一非零张量放置的价格 $H(T;tx)$ 关于 $t$ 凸且在原点为零，$H(T;tx)/t$ 在 $t>0$ 上单调非减，又由搬运界有界。对角张量的相应比值还以原放置的直径为下界，故正直径时归一化后的极限仍为谱点，两端极限 $t\downarrow 0$ 与 $t\to\infty$ 均定义正齐次谱平坦价格系统，从而两端值皆等于 $W(K)$，迫使 $t=1$ 处亦满足 $\delta(K) = W(K)$。
 
   (2) *（证明要点）* 核心由两层构成：首先，在任意域 $k$ 上存在任意有限维数 $N$ 的谱平坦空间 ${\mathbb{R}}^N$。其证明采用反证法：先经素域特征转移引理将反例归约至存在最大谱平坦维数 $k_{\max}\ge 1$ 的有限素域 ${\mathbb{F}}_p$，从而 $(k_{\max}+1)$ 维单位立方体的距离矩阵在所有 $\mathrm{CAT}(0)$ 谱空间中被一致排除；利用该立方体排除性同时构造非线性谱图（端口图）与局部探测路由协议，经借用催化剂连线近似标签置换门并将任意有界度张量网络压缩至均摊规模 $V/(\log V)^A$，最后在通用网格计算上执行对角化自指论证导出严格价格矛盾。其次，在已有任意维数齐次谱平坦空间 $({\mathbb{R}}^N, H_N)$ 的前提下，对有限维子空间 $E\subset K$（$\dim E = m$）取标准高斯随机矩阵 $G\in{\mathbb{R}}^{N\times m}$ 与 $A \coloneqq G/\sqrt{N}$。由搬运界 (18.4)，函数 $f_x(G) \coloneqq H_N(T; Ax)$ 关于 Frobenius 范数具 Lipschitz 常数 $L \le N^{-1/2}\sum_i (\log_2 q_i)\|x_i\|$。引入独立副本 $G'$ 与插值 $Z_s \coloneqq G\cos s + G'\sin s$，由高斯 Poincaré 方差估计（呼应卷七第 4 章）得
 
 $$
 2\operatorname{Var} f_x(G)
-    = \mathbb{E}\bigl[f_x(G') - f_x(G)\bigr]^2
+    = \mathbb{E}\bigl[(f_x(G') - f_x(G))^2\bigr]
     \le \frac{\pi}{2}\int_0^{\pi/2}\mathbb{E}\langle\nabla f_x(Z_s), \dot{Z}_s\rangle^2\,\mathrm{d} s
     \le \frac{\pi^2}{4}L^2,
 $$
 
-  即 $\operatorname{Var} f_x(G) = O(N^{-1})$。全等放置 $x, y$ 具相同期望且极因子 $J = A(A^*A)^{-1/2}$ 依概率收敛至等距嵌入，故对任意有限全等比较族均可找到单次等距映射使其差小于 $\varepsilon$；沿有向族取紧致子网极限即得整个 Hilbert 空间 $K$ 上的等距不变相容价格系统。最后，任一收缩算子（$\|L\|\le 1$）在有限维子空间上经奇异值分解可表为正交算子的凸组合，由等距不变性与联合凸性立即导出 (18.11)。 $\blacksquare$
+  即 $\operatorname{Var} f_x(G) = O(N^{-1})$。全等放置 $x, y$ 具相同期望且$A^*A$ 依概率收敛到 $I_m$，故极因子 $J=A(A^*A)^{-1/2}$ 几乎必然为等距嵌入且 $\|J-A\|\to0$ 依概率成立，故对任意有限全等比较族均可找到单次等距映射使其差小于 $\varepsilon$；沿有向族取紧致子网极限即得整个 Hilbert 空间 $K$ 上的等距不变相容价格系统。最后，任一收缩算子（$\|L\|\le 1$）在有限维子空间上经奇异值分解可表为正交算子的凸组合，由等距不变性与联合凸性立即导出 (18.11)。 $\blacksquare$
 
 #### 例 18.11（平面三角形张量对比与典型凸体平均宽度）
 
@@ -384,9 +384,9 @@ $$
 > [!IMPORTANT] 推论 18.13（极体宽度的 John 椭球定位）
 > 对任意中心对称凸体 $K \subset {\mathbb{R}}^d$，其极大内接椭球（John 椭球）$E \subseteq K \subseteq \sqrt{d}\,E$ 在经线性白化化为 $B_2^d \subseteq TK \subseteq \sqrt{d}\,B_2^d$ 后，立刻给出白化平均宽度夹逼 $w_G(B_2^d) \le w_G(TK) \le \sqrt{d}\,w_G(B_2^d)$；而结合 Urysohn 不等式 (18.12)，任何边缘多面体 $\Delta(T)$ 的体积上界皆可由其支撑函数的单一高斯期望直接封顶。
 
-以下交换图总览了本章欧氏张量几何的四重结构关联：
+以下示意图列出本章的两种几何构造：
 
-![矢量示意图](./figures/tikz-ae18fa3055.svg)
+![矢量示意图](./figures/tikz-d42132d5ef.svg)
 
 ## 18.3 复杂度接口、张量界估计与非阿基米德推广动机
 
@@ -405,14 +405,14 @@ $$
 >       \;\le\; \log_2 \underset{\sim}{\mathrm{R}}(T). \tag{18.15}
 > $$
 >
->     特别地，将矩阵乘法张量 $\langle n, m, p\rangle$ 置于边长为 $a, b, c$ 的三角形顶点上，得精确价格 $H(\langle n,m,p\rangle) = a\log_2 n + b\log_2 m + c\log_2 p$，从而 $\log_2 \underset{\sim}{\mathrm{R}}(\langle n,m,p\rangle) \ge \frac{2(a\log_2 n + b\log_2 m + c\log_2 p)}{a+b+c}$；取 $n=m=p$ 立即给出矩阵乘法指数下界 $\omega \ge 2$。
+>     特别地，将矩阵乘法张量 $\langle n, m, p\rangle$ 置于边长为 $a=d_{31}, b=d_{12}, c=d_{23}$ 的三角形顶点上，得精确价格 $H(\langle n,m,p\rangle) = a\log_2 n + b\log_2 m + c\log_2 p$，从而 $\log_2 \underset{\sim}{\mathrm{R}}(\langle n,m,p\rangle) \ge \frac{2(a\log_2 n + b\log_2 m + c\log_2 p)}{a+b+c}$；取 $n=m=p$ 立即给出矩阵乘法指数下界 $\omega \ge 2$。
 > 2. **（精确交叉分解指数）** 固定 $t, u > 0$ 及定理 18.6(2) 中的连线维数 $d_X, d_Y$（$\delta = 0$）。记 $R_n$ 为将双连线张量 $E_{X_+X_-}(d_X)\otimes E_{Y_+Y_-}(d_Y)$ 表为两项之和 $T_+ + T_-$ 且两项沿交叉割 $X_+Y_+\mid X_-Y_-$ 与 $X_+Y_-\mid X_-Y_+$ 的展开秩皆 $\le R$ 所需的最小 $R$。则在任意域 $k$ 上（乃至代数闭包的 Zariski 闭包下），精确极限为
 >
 > $$
 > \lim_{n\to\infty} \frac{\log_2 R_n}{n} = \sqrt{t^2 + u^2}. \tag{18.16}
 > $$
 
-**证明.** (1) 若 $\Delta_S(q) \le T^{\otimes n} \le \Delta_S(r)$，对放置 $x$（支集 $S$）取谱价格并应用定理 18.10(1) 得 $W(S)\log_2 q \le n H(T; x) \le W(S)\log_2 r$，除以 $n W(S)$ 并取渐近极限即得 (18.15)。矩阵乘法张量 $\langle n,m,p\rangle$ 恰为三条独立连线 $E_{12}(n)\otimes E_{23}(m)\otimes E_{31}(p)$ 之积，其价格相加得 $a\log_2 n+b\log_2 m+c\log_2 p$，而三角形平均宽度为 $(a+b+c)/2$，代入 (18.15) 即得所述下界。
+**证明.** (1) 若 $\Delta_S(q) \le T^{\otimes n} \le \Delta_S(r)$，对放置 $x$（支集 $S$）取谱价格并应用定理 18.10(1) 得 $W(S)\log_2 q \le n H(T; x) \le W(S)\log_2 r$，除以 $n W(S)$ 并取渐近极限即得 (18.15)。矩阵乘法张量 $\langle n,m,p\rangle$ 恰为三条独立连线 $E_{31}(n)\otimes E_{12}(m)\otimes E_{23}(p)$ 之积，其价格相加得 $a\log_2 n+b\log_2 m+c\log_2 p$，而三角形平均宽度为 $(a+b+c)/2$，代入 (18.15) 即得所述下界。
 
   (2) 记 $a \coloneqq \sqrt{t^2+u^2}$。上界直接来自定理 18.6(2)（取 $\delta=0$）。为证下界，在二维谱欧氏平面 ${\mathbb{R}}^2$ 中取标准正交基 $e_1, e_2$，将四端点置于 $X_\pm = \pm e_1$、$Y_\pm = \pm e_2$，则目标双连线的价格为 $2n(t+u) + o(n)$。任取 $\rho < a$，反设两交叉割展开秩均 $\le 2^{n\rho}$。在两个割上分别引入辅助中心 $\pm\varepsilon z_+$ 与 $\pm\varepsilon z_-$，其中单位向量 $z_\pm \coloneqq (t e_1 \pm u e_2)/a$。每个展开秩 $\le 2^{n\rho}$ 的项均可经由同侧端点连至对应中心、两中心间以 $2^{n\rho}$ 维连线相接而局部限制得到，其价格除以 $2n$ 至多为
 
@@ -431,8 +431,8 @@ $$
 
 欧氏平均宽度定价为组合极值与代数计算复杂度提供了统一的几何下界框架（衔接卷九第 5 章与卷九第 20 章）：
 
-- **Cap Set、三元无角集与向日葵族**：如第 17 章所示，${\mathbb{F}}_3^n$ 中无三项等差数列集合（Cap Set）与 $[N]^2$ 中三元无角集（corner-free set）的最大规模可归约为对应三方张量的渐近次秩上界。借助 (18.15)，对任意紧支撑组合张量 $T$ 只需在 Hilbert 空间中构造恰当放置 $x$（或退化限制）压低比值 $H(T; x)/W(x)$，即可导出指数衰减界；更一般地，对于多方共享标签构成的 $r$-向日葵无族问题，定理 18.10(1) 给出的凸包平均宽度增量 $\bigl(W(I\cup\{z\})-W(I)\bigr)\log_2 q$ 精确刻画了向日葵花瓣间共享核心的信息代价，导出向日葵无集族规模的指数上界。
-- **算术电路与张量网络下界**：一个规模为 $V$ 的有界度算术电路（或张量网络）可展开为以边连线粘合的局部低阶张量。将其节点嵌入高维欧氏谱平坦空间 ${\mathbb{R}}^D$，则整个网络输出张量的欧氏价格不超过全部内部连线的长度加权和（另加局部节点常数）；一旦目标张量在该高维放置下的欧氏价格（借助多方向割分离与共享标签宽度）严格超过任何小规模网络的连线预算，即直接确立代数电路下界（衔接卷九第 20 章）。
+- **Cap Set、三元无角集与向日葵族**：若一个组合构型的无解集给出张量的对角限制，就可以用 (18.15) 控制其大小。例如第 17 章的 Cap Set 有 $|A|\le 2^{nH(T_{\mathrm{cap}};x)/W(x)}$。要得到严格的指数改进，还须找到使这一比值低于平凡界的放置。无角集或向日葵问题也须分别验证对应限制和价格估计。
+- **算术电路与张量网络下界**：若张量由放置于欧氏谱平坦空间中的局部张量沿边缩并得到，且输出指标留在各自节点，则输出价格至多为 $\sum_e \ell(e)\log_2 q_e$，其中 $\ell(e)$ 与 $q_e$ 分别为边长和连线维数。这直接给出网络连线代价的下界；要推广到算术电路，还需证明从相应电路模型到网络的模拟及其代价界。
 
 **从阿基米德位到非阿基米德位：通往算术张量几何。** 当张量 $T$ 定义在数域 $K$ 上而非单一实/复域上时，仅依赖无穷位（阿基米德）欧氏范数会遗漏关键算术信息。例如对素数 $p$，对角矩阵 $\operatorname{diag}(1, p^m)$ 在 ${\mathbb{Q}}$ 上秩为 $2$、模 $p$ 约化后秩骤降为 $1$，纯代数秩虽能察觉素数 $p$ 却完全无法分辨幂次 $m$；唯有引入乘积公式 $\sum_v \ln|\det|_v = 0$，才能使有限位上的 $-m\ln p$ 与无穷位上的 $+m\ln p$ 精确平衡。对高阶张量与非方阵，表 18.1 对照了阿基米德与非阿基米德两类局部结构。
 
@@ -445,7 +445,7 @@ $$
 | 结构要素 | 阿基米德位（本章） | 非阿基米德位 $v\mid p$（第 19 章） |
 | --- | --- | --- |
 | 系数范数 $F_v(T)$ | Hilbert–Schmidt 范数 $\\|T\\|_F$ | 超度量极大范数 $\max_I \|T_I\|_v$ |
-| 对称空间 | 黎曼对称空间 $\mathrm{GL}_d({\mathbb{C}})/\mathrm{U}(d)$ | Bruhat–Tits 建筑 $\mathrm{GL}_d(K_v)/\mathrm{GL}_d({\mathcal{O}}_v)$ |
+| 对称空间 | 黎曼对称空间 $\mathrm{GL}_d({\mathbb{C}})/\mathrm{U}(d)$ | Bruhat–Tits 建筑（顶点为格的位似类） |
 | 曲率性质 | $\mathrm{CAT}(0)$ 非正曲率 | $\mathrm{CAT}(0)$ 局部有限单纯建筑 |
 | 局部测度对象 | 欧氏价格 $H(T;x)$ 与平均宽度 $W$ | 模 $p^m$ 格滤过与 $p$-进局部泛函 $P_v$ |
 
@@ -453,7 +453,7 @@ $$
 
 > [!WARNING] 欧氏张量几何中的三类易混误区
 > 1. **误将割展平对数秩的平均当作合法谱价格**：如例 18.15 所示，对多割矩阵秩取几何平均虽能在线性连线上拼出距离，却在直和上破坏谱点可加性，且常诱导违反 $\mathrm{CAT}(0)$ 四点不等式 (18.7) 的非欧氏度规。
-> 2. **混淆 $W$ 态的无偏移不稳定与偏移半稳定**：三量子比特 $W$ 态的边缘态为 $\operatorname{diag}(2/3, 1/3)$，在无偏移 $\mathrm{SL}_2^{\times 3}$ 作用下 $0 \in \overline{\mathrm{SL}_2^{\times 3}\cdot W}$，因此其无偏移容量 $\operatorname{cap}(W) = 0$（落入零锥）；它仅在偏移目标谱 $(2/3, 1/3)$ 下半稳定，切勿将其与 ${\mathbb{C}}^3\otimes{\mathbb{C}}^3\otimes{\mathbb{C}}^3$ 中 $T_{\mathrm{ss}} = \Delta_3 + |012\rangle$ 这类无偏移严格半稳定态混为一谈。
+> 2. **混淆 $W$ 态的无偏移不稳定与偏移半稳定**：三量子比特 $W$ 态的边缘态为 $\operatorname{diag}(2/3, 1/3)$，在无偏移 $\mathrm{SL}_2^{\times 3}$ 作用下 $0 \in \overline{\mathrm{SL}_2^{\times 3}\cdot W}$，因此其无偏移容量 $\operatorname{cap}(W) = 0$（落入零锥）；它在偏移目标谱 $(2/3, 1/3)$ 下半稳定，切勿将其与 ${\mathbb{C}}^3\otimes{\mathbb{C}}^3\otimes{\mathbb{C}}^3$ 中 $T_{\mathrm{ss}} = \Delta_3 + |012\rangle$ 这类无偏移严格半稳定态混为一谈。
 > 3. **混淆两种平均宽度归一化与对数底**：高斯平均宽度 $w_G(K) = \mathbb{E} s_K(g)$ 与线段归一化平均宽度 $W(K) = \sqrt{2\pi}\,w_G(K)$ 相差因子 $\sqrt{2\pi}$；同时谱价格 $H(T) = \log_2 F(T)$ 以 $2$ 为底对应比特代价，而 Kempf–Ness 函数与微分熵通常以自然对数 $\ln$ 计，跨公式联立时须显式换底。
 
 ## 18.4 算法实现与多维视角贯通
@@ -568,5 +568,5 @@ print(f"d={d}: wG(B2)={wG_b2:.4f}, wG(B1)*wG(Binf)={prod_w:.3f} >= {wG_b2**2:.3f
 2. **18.2** **[基础]**  对 $d$ 维单位欧氏球 $B_2^d$、$\ell_1$ 球 $B_1^d = \{x\in{\mathbb{R}}^d : \|x\|_1 \le 1\}$ 及其极体立方体 $B_\infty^d = [-1,1]^d$：(1) 推导 $w_G(B_2^d) = \sqrt{2}\,\Gamma(\frac{d+1}{2})/\Gamma(\frac{d}{2})$ 并证明 $\frac{d}{\sqrt{d+1}} \le w_G(B_2^d) \le \sqrt{d}$；(2) 精确计算 $w_G(B_\infty^d)$ 与 $W(B_\infty^d)$；(3) 用指数矩上界与 Mills 比下界证明 $w_G(B_1^d) = \sqrt{2\ln d}\,(1 + o(1))$（$d\to\infty$），并核验极体宽度不等式 $w_G(B_1^d)\,w_G(B_\infty^d) \ge w_G(B_2^d)^2$。
 3. **18.3** **[进阶]**  设 $G_0 = \mathrm{SL}(V_1)\times\cdots\times\mathrm{SL}(V_k)$ 作用于非零复张量 $T \in V_1\otimes\cdots\otimes V_k$。直接证明 Kempf–Ness 函数 $f_T(g) = \ln\|g\cdot T\|_F^2$ 沿任意单参数子群 $t \mapsto e^{tX} g$（$X \in \bigoplus_{j=1}^k i\,\mathfrak{su}(V_j)$）的测地凸性，并精确刻画 $\varphi(t) \coloneqq f_T(e^{tX}g)$ 何时为 $t$ 的线性函数、何时严格凸；进而说明为何任意极小范数点必位于所有无迹 Hermite 方向的一阶临界点。
 4. **18.4** **[进阶]**  利用 Urysohn 不等式 (18.12)，将 $d$ 维凸体 $K$ 的体积上界显式表为 $w_G(K)$ 与 $d$ 的初等/Gamma 函数表达式，并给出当 $d\to\infty$ 时其与 $\bigl(\frac{\sqrt{2\pi e}}{d}\,w_G(K)\bigr)^d$ 的渐近关系；随后将该体积上界应用于例 18.3 中的三量子比特 $W$ 态矩多面体 $\Delta(W) \subset {\mathbb{R}}^3$，并将其与 $\Delta(W)$ 的精确体积 $1/24$ 及外接球体积进行比较。
-5. **18.5** **[挑战]**  证明 Brascamp–Lieb 不等式的泛函–熵对偶等价性：设 $B_j : {\mathbb{R}}^n \to {\mathbb{R}}^{n_j}$ 为满线性映射，$c_j > 0$（$1\le j\le m$），$C > 0$ 为固定常数。证明对一切非负可积函数 $f_j \in L^1({\mathbb{R}}^{n_j})$ 成立 $\int_{{\mathbb{R}}^n}\prod_{j=1}^m f_j(B_j x)^{c_j}\,\mathrm{d} x \le C\prod_{j=1}^m \|f_j\|_{L^1}^{c_j}$，当且仅当对一切具光滑正密度与有限微分熵的 ${\mathbb{R}}^n$ 上随机向量 $X$ 均成立 $h(X) \le \sum_{j=1}^m c_j h(B_j X) + \ln C$；进而说明取 $X$ 为凸体 $K$ 上的均匀分布时该熵不等式退化为广义投影–体积不等式，以及高斯极值与 Kempf–Ness 容量的联系。
-6. **18.6** **[编程]**  编写自包含 Python（`numpy`）程序：随机生成若干 $2\times 2\times 2$ 实张量与复张量（同时纳入 $\mathrm{GHZ}$、$W$ 及 $3\times 3\times 3$ 严格半稳定张量 $T_{\mathrm{ss}} = \Delta_3+|012\rangle$），通过量子 Sinkhorn 交替算子缩放计算 Kempf–Ness 极小化前后的 Frobenius 范数 $\|T\|_F$ 与张量容量 $\operatorname{cap}(T) = \inf_{g\in\mathrm{GL}^3}\|g\cdot T\|_F/\prod_{j=1}^3|\det g_j|^{1/d_j}$，逐一验证各边缘密度矩阵收敛至 $I_{d_j}/d_j$ 的误差，与 $2\times 2\times 2$ 情形的 Cayley 超行列式精确公式 $\sqrt{2}\,|\operatorname{Det}(T)|^{1/4}$（含 $\operatorname{Det}(T) < 0$ 的实张量）高精度比对，并对比极稳定轨道与严格半稳定轨道的收敛速率差异。
+5. **18.5** **[挑战]**  证明 Brascamp–Lieb 不等式的泛函–熵对偶等价性：设 $B_j : {\mathbb{R}}^n \to {\mathbb{R}}^{n_j}$ 为满线性映射，$c_j > 0$（$1\le j\le m$），$C > 0$ 为固定常数。证明对一切非负可积函数 $f_j \in L^1({\mathbb{R}}^{n_j})$ 成立 $\int_{{\mathbb{R}}^n}\prod_{j=1}^m f_j(B_j x)^{c_j}\,\mathrm{d} x \le C\prod_{j=1}^m \|f_j\|_{L^1}^{c_j}$，当且仅当对一切具光滑正密度且 $h(X)$ 与各 $h(B_j X)$ 均有限的 ${\mathbb{R}}^n$ 上随机向量 $X$ 均成立 $h(X) \le \sum_{j=1}^m c_j h(B_j X) + \ln C$；进而说明取 $X$ 为凸体 $K$ 上的均匀分布时该熵不等式退化为广义投影–体积不等式，以及高斯极值与 Kempf–Ness 容量的联系。
+6. **18.6** **[编程]**  编写自包含 Python（`numpy`）程序：随机生成若干 $2\times 2\times 2$ 实张量与复张量（同时纳入 $\mathrm{GHZ}$、$W$ 及 $3\times 3\times 3$ 严格半稳定张量 $T_{\mathrm{ss}} = \Delta_3+|012\rangle$），通过量子 Sinkhorn 交替算子缩放计算 Kempf–Ness 极小化前后的 Frobenius 范数 $\|T\|_F$ 与张量容量 $\operatorname{cap}(T) = \inf_{g\in\mathrm{GL}^3}\|g\cdot T\|_F/\prod_{j=1}^3|\det g_j|^{1/d_j}$，对半稳定样本核验各边缘密度矩阵趋于 $I_{d_j}/d_j$ 的误差，与 $2\times 2\times 2$ 情形的 Cayley 超行列式精确公式 $\sqrt{2}\,|\operatorname{Det}(T)|^{1/4}$（含 $\operatorname{Det}(T) < 0$ 的实张量）高精度比对，并对比极稳定轨道与严格半稳定轨道的收敛速率差异。

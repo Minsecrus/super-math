@@ -9,7 +9,7 @@
   \end{itemize}
   在任何阿贝尔范畴中，既是单态射又是满态射的态射必为同构（因为 $\Ker f = 0 \implies \Coim f = \R_{\mathrm{disc}}$ 且 $\Coker f = 0 \implies \Img f = \R$，而公理要求 $\Coim f \to \Img f$ 为同构）。故 $\mathbf{TopAb}$ 不是阿贝尔范畴。
 
-  \textbf{(b)} 在 $\mathbf{CondAb}$ 中，一个态射 $\underline{f} : \underline{\R}_{\mathrm{disc}} \to \underline{\R}$ 为满射（余核为零），当且仅当对其局部截面存在覆盖：即对任意射有限集 $S$ 与任意连续映射 $\gamma : S \to \R$，存在有限联合满射覆盖 $\{p_i : S_i \twoheadrightarrow S\}_{i=1}^m$，使每个复合 $\gamma \circ p_i : S_i \to \R_{\mathrm{disc}}$ 均连续（等价于每个 $\gamma \circ p_i$ 局部常值，因 $S_i$ 紧致故值域必为\textbf{有限集}。）取 $S = \{0, 1\}^{\N}$（Cantor 集，射有限集）以及连续单射 $\gamma : S \hookrightarrow [0, 1] \subset \R$（例如 $\gamma((a_k)) = \sum_{k \ge 1} 2 a_k / 3^k$）。由于 $S$ 不可数而 $\{p_i\}$ 仅有限个且联合满射，至少存在某个 $S_i$ 像 $\gamma(p_i(S_i))$ 为无限集（实际上不可数），故 $\gamma \circ p_i$ 绝不可能取值有限，从而不可能连续映入 $\R_{\mathrm{disc}}$。因此 $\underline{f}$ 在 $\mathbf{CondAb}$ 中不是满射，即 $\Coker(\underline{f}) \ne 0$（事实上在单点 $\gamma \in \underline{\R}(S)$ 处留下非平凡商）。
+  \textbf{(b)} 在 $\mathbf{CondAb}$ 中，一个态射 $\underline{f} : \underline{\R}_{\mathrm{disc}} \to \underline{\R}$ 为满射（余核为零），当且仅当对其局部截面存在覆盖：即对任意射有限集 $S$ 与任意连续映射 $\gamma : S \to \R$，存在有限联合满射覆盖 $\{p_i : S_i \to S\}_{i=1}^m$，使每个复合 $\gamma \circ p_i : S_i \to \R_{\mathrm{disc}}$ 均连续（等价于每个 $\gamma \circ p_i$ 局部常值，因 $S_i$ 紧致故值域必为\textbf{有限集}。）取 $S = \{0, 1\}^{\N}$（Cantor 集，射有限集）以及连续单射 $\gamma : S \hookrightarrow [0, 1] \subset \R$（例如 $\gamma((a_k)) = \sum_{k \ge 1} 2 a_k / 3^k$）。由于 $S$ 不可数而 $\{p_i\}$ 仅有限个且联合满射，至少存在某个 $S_i$ 像 $\gamma(p_i(S_i))$ 为无限集（实际上不可数），故 $\gamma \circ p_i$ 绝不可能取值有限，从而不可能连续映入 $\R_{\mathrm{disc}}$。因此 $\underline{f}$ 在 $\mathbf{CondAb}$ 中不是满射，即 $\Coker(\underline{f}) \ne 0$（$\gamma$ 在 $\Coker(\underline f)(S)$ 中的像非零）。
 \end{solution}
 
 \begin{solution}[22.2]
@@ -25,9 +25,9 @@
   \[
     V_1 \coloneqq S \setminus p(K_0 \setminus U_1), \qquad V_2 \coloneqq S \setminus p(K_0 \setminus U_2).
   \]
-  因 $K_0 \setminus U_i$ 紧致故 $p(K_0 \setminus U_i)$ 闭，从而 $V_1, V_2$ 均是 $S$ 的开集。若 $x \in V_1 \cap V_2$，则 $p^{-1}(x) \cap K_0 \subseteq U_1 \cap U_2 = \emptyset$，与 $p(K_0) = S$ 矛盾，故 $V_1 \cap V_2 = \emptyset$。另一方面，证 $s \in \overline{V_1}$：若 $W \ni s$ 为任意开集且 $W \cap V_1 = \emptyset$，则对每个 $x \in W$ 皆存在 $z \in K_0 \setminus U_1$ 使 $p(z) = x$，于是 $K_0 \setminus U_1$ 是 $K_0$ 的真闭子集且像覆盖 $S$（与 $K_0$ 极小矛盾。）同理 $s \in \overline{V_2}$。但这与习题~22.2(b)（不相交开集闭包不相交）矛盾。故 $p|_{K_0} : K_0 \to S$ 是连续双射；由 $K_0$ 紧、$S$ Hausdorff 知它为同胚，其逆 $s \coloneqq (p|_{K_0})^{-1} : S \to S'$ 即为所需连续截面。
+  因 $K_0 \setminus U_i$ 紧致故 $p(K_0 \setminus U_i)$ 闭，从而 $V_1, V_2$ 均是 $S$ 的开集。若 $x \in V_1 \cap V_2$，则 $p^{-1}(x) \cap K_0 \subseteq U_1 \cap U_2 = \emptyset$，与 $p(K_0) = S$ 矛盾，故 $V_1 \cap V_2 = \emptyset$。另一方面，证 $s \in \overline{V_1}$：若 $W \ni s$ 为任意开集且 $W \cap V_1 = \emptyset$，则对每个 $x \in W$ 皆存在 $z \in K_0 \setminus U_1$ 使 $p(z) = x$，故 $K'=K_0\setminus(U_1\cap p^{-1}(W))$ 的像覆盖 $W$。对 $W$ 外的点，$K'$ 保留了 $K_0$ 中的全部原像。于是 $K'$ 是遗漏 $y_1$ 且仍映满 $S$ 的真闭子集，与 $K_0$ 的极小性矛盾。同理 $s \in \overline{V_2}$。但这与习题~22.2(b)（不相交开集闭包不相交）矛盾。故 $p|_{K_0} : K_0 \to S$ 是连续双射；由 $K_0$ 紧、$S$ Hausdorff 知它为同胚，其逆 $s \coloneqq (p|_{K_0})^{-1} : S \to S'$ 即为所需连续截面。
 
-  \textbf{(b)} 设 $\alpha : M \to N$ 是 $\mathbf{CondAb}$ 中的满射（层满射）。任取极不连通集 $S$ 与元素 $y \in N(S)$。按层满射定义，存在有限联合满射覆盖 $\{p_i : S_i \twoheadrightarrow S\}_{i=1}^m$，使每个 $p_i^*(y) \in N(S_i)$ 都落在 $\alpha(M(S_i))$ 内。将有限无交并记作 $S' \coloneqq \bigsqcup_{i=1}^m S_i$（它仍是射有限集。），合并映射 $p : S' \twoheadrightarrow S$ 为连续满射，且由层公理 (2) 知 $p^*(y) = (p_i^*(y))_i \in N(S')$ 存在原像 $x' \in M(S')$ 使 $\alpha_{S'}(x') = p^*(y)$。由 (a) 取连续截面 $s : S \to S'$（$p \circ s = \id_S$），令 $x \coloneqq s^*(x') \in M(S)$，由自然性得
+  \textbf{(b)} 设 $\alpha : M \to N$ 是 $\mathbf{CondAb}$ 中的满射（层满射）。任取极不连通集 $S$ 与元素 $y \in N(S)$。按层满射定义，存在有限联合满射覆盖 $\{p_i : S_i \to S\}_{i=1}^m$，使每个 $p_i^*(y) \in N(S_i)$ 都落在 $\alpha(M(S_i))$ 内。将有限无交并记作 $S' \coloneqq \bigsqcup_{i=1}^m S_i$（它仍是射有限集。），合并映射 $p : S' \twoheadrightarrow S$ 为连续满射，且由层公理 (2) 知 $p^*(y) = (p_i^*(y))_i \in N(S')$ 存在原像 $x' \in M(S')$ 使 $\alpha_{S'}(x') = p^*(y)$。由 (a) 取连续截面 $s : S \to S'$（$p \circ s = \id_S$），令 $x \coloneqq s^*(x') \in M(S)$，由自然性得
   \[
     \alpha_S(x) = s^*(\alpha_{S'}(x')) = s^*(p^*(y)) = (p \circ s)^*(y) = y.
   \]
@@ -41,7 +41,7 @@
   \[
     M(\mathbb{G}_m) \longrightarrow M(U_0) \oplus M(U_1) \longrightarrow M(\PP^1_k) \longrightarrow M(\mathbb{G}_m)[1].
   \]
-  利用 $\mathbb{A}^1$-同伦不变性 $M(U_0) \simeq M(U_1) \simeq M(\Spec k) = \Z$，且 $M(\mathbb{G}_m) \simeq \Z \oplus \Z(1)[1]$（由基点 $1 \in \mathbb{G}_m$ 分裂出常值直和项 $\Z$，余下即为约化动机 $\widetilde{M}(\mathbb{G}_m) = \Z(1)[1]$）。第一支映射 $\Z \oplus \Z(1)[1] \to \Z \oplus \Z$ 在 $\Z$ 上为对角嵌入 $1 \mapsto (1, -1)$（其在 $\Z \oplus \Z$ 上的余核为 $\Z$），而在 $\Z(1)[1]$ 上必为零（因为 $\Hom_{\mathbf{DM}(k)}(\Z(1)[1], \Z) = H^{-1, -1}_{\mathcal{M}}(k, \Z) = 0$，亦可由 $\mathbb{A}^1$ 收缩直接看出）。因此区分三角分裂，得到
+  利用 $\mathbb{A}^1$-同伦不变性 $M(U_0) \simeq M(U_1) \simeq M(\Spec k) = \Z$，且 $M(\mathbb{G}_m) \simeq \Z \oplus \Z(1)[1]$（由基点 $1 \in \mathbb{G}_m$ 分裂出常值直和项 $\Z$，余下即为约化动机 $\widetilde{M}(\mathbb{G}_m) = \Z(1)[1]$）。第一支映射 $\Z \oplus \Z(1)[1] \to \Z \oplus \Z$ 在 $\Z$ 上为对角嵌入 $1 \mapsto (1, -1)$（其在 $\Z \oplus \Z$ 上的余核为 $\Z$），而在 $\Z(1)[1]$ 上必为零（因为 $\Hom_{\mathbf{DM}(k)}(\Z(1)[1], \Z) = H^{-1, -1}_{\mathcal{M}}(k, \Z) = 0$，亦可由 $\mathbb{A}^1$ 收缩直接看出）。在靶的两个直和项间换基，第一支映射成为 $\id_{\Z}$ 与零映射 $\Z(1)[1]\to\Z$ 的直和。取映射锥得
   \[
     M(\PP^1_k) \simeq \Z \oplus \Z(1)[2].
   \]
@@ -50,18 +50,16 @@
   \[
     H^{p, q}_{\mathcal{M}}(\PP^1_k, \Z) \cong H^{p, q}_{\mathcal{M}}(\Spec k, \Z) \oplus H^{p - 2, q - 1}_{\mathcal{M}}(\Spec k, \Z).
   \]
-  对 $q = 0$：第二项权重 $-1$ 全为零（因 $\Z(-1) = 0$），故 $H^{0, 0}_{\mathcal{M}}(\PP^1_k, \Z) \cong \Z$，其余 $p \ne 0$ 全为零——匹配 $H^p_{\mathrm{Zar}}(\PP^1_k, \Z)$（$\PP^1_k$ 连通）。
+  对 $q = 0$：第二项权重 $-1$ 全为零（负余维的循环群为零，稳定范畴中的 $\Z(-1)$ 本身仍是可逆对象），故 $H^{0, 0}_{\mathcal{M}}(\PP^1_k, \Z) \cong \Z$，其余 $p \ne 0$ 全为零——匹配 $H^p_{\mathrm{Zar}}(\PP^1_k, \Z)$（$\PP^1_k$ 不可约，故常值层为松层）。
   对 $q = 1$：第一项为 $H^{p, 1}_{\mathcal{M}}(\Spec k, \Z)$（仅 $p = 1$ 非零，等于 $k^\times = H^0(\PP^1_k, \OO^*)$）；第二项为 $H^{p - 2, 0}_{\mathcal{M}}(\Spec k, \Z)$（仅 $p = 2$ 非零，等于 $\Z = \Pic(\PP^1_k)$）。其余 $p$ 全为零。与定理~\ref{thm:ch22-motivic-comp}(1) 的 $H^{p, 1}_{\mathcal{M}}(X, \Z) \cong H^{p-1}_{\mathrm{Zar}}(X, \OO_X^*)$ 完全一致。
 \end{solution}
 
 \begin{solution}[22.5]
-  \textbf{(a)} 记实二次型环 $\mathrm{GW}(\R)$ 的生成元为 $\langle 1 \rangle$ 与 $\langle -1 \rangle$（因为 $\R^\times/(\R^\times)^2 = \{+1, -1\}$）。由 Sylvester 惯性定理（第~1.2 节），每个 $n$ 维非退化实二次型等距同构于唯一标准型 $p\langle 1 \rangle + s\langle -1 \rangle$（$p, s \in \Z_{\ge 0}, p + s = n$）。故其 Grothendieck 群作为阿贝尔群是自由秩 $2$ 的群 $\Z\langle 1 \rangle \oplus \Z\langle -1 \rangle \cong \Z^2$（任意元素唯一写成 $a\langle 1 \rangle + b\langle -1 \rangle$，$a, b \in \Z$）。
-
-  考虑映射 $\Phi = (\rank, \sgn) : \mathrm{GW}(\R) \to \Z \times \Z$，其中 $\rank(a\langle 1 \rangle + b\langle -1 \rangle) = a + b$，$\sgn(a\langle 1 \rangle + b\langle -1 \rangle) = a - b$。首先验证它是环同态（目标环 $\Z \times \Z$ 赋予逐分量加法与乘法）：显然 $\Phi$ 可加、保单位 $\Phi(\langle 1 \rangle) = (1, 1)$；在生成元乘法上，$\Phi(\langle \varepsilon_1 \rangle \langle \varepsilon_2 \rangle) = \Phi(\langle \varepsilon_1 \varepsilon_2 \rangle) = (1, \varepsilon_1 \varepsilon_2) = (1, \varepsilon_1)(1, \varepsilon_2)$（$\varepsilon_i \in \{\pm 1\}$），故 $\Phi$ 为环同态。若 $\Phi(a\langle 1 \rangle + b\langle -1 \rangle) = (0, 0)$，则 $a + b = a - b = 0 \implies a = b = 0$，故 $\Phi$ 单射。其像集恰为纤维积子环
+  \textbf{(a)} 由 Sylvester 惯性定理，非退化实二次型的等距类在正交直和下构成由 $\langle 1\rangle,\langle-1\rangle$ 自由生成的交换幺半群。群完备化后，每个元素唯一写成 $a\langle 1\rangle+b\langle-1\rangle$，其中 $a,b\in\Z$。秩与符号差分别为
   \[
-    \Img(\Phi) = \bigl\{(r, s) \in \Z \times \Z \;\big|\; r \equiv s \pmod 2\bigr\} \cong \Z \times_{\Z/2} \Z
+    r=a+b,\qquad s=a-b.
   \]
-  （它作为抽象交换环仍与 $\Z^2$ 作为阿贝尔群同构：$(a, b) \mapsto (a + b, a - b)$；特别提醒：$\Img(\Phi)$ 是 $\Z \times \Z$ 中指数为 $2$ 的子环，而不是全部 $\Z \times \Z$，因为秩 $r$ 与符号差 $s$ 必须同奇偶）。
+  由于 $\langle 1\rangle$ 是乘法单位且 $\langle-1\rangle^2=\langle 1\rangle$，这两个坐标在张量积下分别相乘。反解得 $a=(r+s)/2$、$b=(r-s)/2$，恰在 $r,s$ 同奇偶时均为整数，故得所求环同构。
 
   \textbf{(b)} 对任意实光滑三次曲面 $S \subset \PP^3_\R$，设 $27$ 条复直线中有 $h$ 条双曲实直线（$\operatorname{type} = \langle 1 \rangle$）、$e$ 条椭圆实直线（$\operatorname{type} = \langle -1 \rangle$）与 $c$ 对复共轭直线对（$h + e + 2c = 27$）。每对复共轭直线定义域为 $\kappa(L) = \C$；因 $\C$ 上唯一 $1$ 维非退化型为 $\langle 1 \rangle$，迹形式 $\operatorname{Tr}_{\C/\R}(z \mapsto z^2)$ 在 $\R$-基 $\{1, i\}$ 下等于 $2(u^2 - v^2) \cong \langle 1 \rangle + \langle -1 \rangle = \mathbb{H}$，其符号差为 $\sgn(\mathbb{H}) = 1 - 1 = 0$。对 Kass--Wickelgren 等式 $\sum_L \operatorname{Tr}(\operatorname{type}(L)) = 15\langle 1 \rangle + 12\langle -1 \rangle$ 两端施加环同态 $\sgn : \mathrm{GW}(\R) \to \Z$，得
   \[
@@ -77,7 +75,7 @@
 \end{solution}
 
 \begin{solution}[22.6]
-  下方脚本在奇素数域 $\F_q$（$q = 5, 7, 11, 13, 17, 19, 23, 29, 31$）上实现 $\mathrm{GW}(\F_q)$ 的秩--判别式等价判准，检验全部二元型分类、$2\langle 1 \rangle = 2\langle u \rangle$ 以及光滑 Fermat 三次曲面的 $(27, +1)$ 守恒律。
+  下方脚本在奇素数域 $\F_q$（$q = 5, 7, 11, 13, 17, 19, 23, 29, 31$）上实现 $\mathrm{GW}(\F_q)$ 的秩--判别式等价判准，检验全部非退化二元型分类、$2\langle 1 \rangle = 2\langle u \rangle$ 以及光滑 Fermat 三次曲面的 $(27, +1)$ 守恒律。对首向量 $(x,y)$，若 $c=ax^2+by^2\ne0$，其正交补由 $(-by,ax)$ 张成，后者的型值为 $abc$。故只需枚举所有可取的 $c$，再让第二个向量乘以任意非零标量，就得到全部可能的对角型 $\langle c,d\rangle$。
 \begin{pythoncode}
 def legendre(a, q):
     a %= q
@@ -97,7 +95,17 @@ def is_isometric_fq(form1, form2, q):
 
 for q in [5, 7, 11, 13, 17, 19, 23, 29, 31]:
     u = next(a for a in range(2, q) if legendre(a, q) == -1)
-    # Verify <a, b> ~= <c, d> iff Legendre(ab/q) == Legendre(cd/q) directly by checking 1-D representation:
+    # Enumerate orthogonal bases independently of the discriminant test.
+    nonzero = range(1, q)
+    squares = {k*k % q for k in nonzero}
+    for a in nonzero:
+        for b in nonzero:
+            values = {(a*x*x + b*y*y) % q for x in range(q) for y in range(q)}
+            for c in nonzero:
+                ds = {k*a*b*c % q for k in squares} if c in values else set()
+                for d in nonzero:
+                    assert is_isometric_fq([a,b], [c,d], q) == (d in ds)
+    assert any((x*x + y*y) % q == u for x in range(q) for y in range(q))
     assert is_isometric_fq([1, 1], [u, u], q)  # 2<1> == 2<u>
     # Check hyperbolic plane H = <1, -1> has disc = (-1 / q)
     h_cls = gw_class([1, -1], q)
@@ -112,5 +120,5 @@ for q in [5, 7, 11, 13, 17, 19, 23, 29, 31]:
     assert tot_cls == target == (27, 1)
     print(f"F_{q:2d} (u={u}): H={h_cls}, 2<1>==2<u> OK, Fermat={n_rat}+2x{n_pairs} -> {tot_cls}")
 \end{pythoncode}
-  \textbf{说明}：对于全部 $9$ 个奇素数域 $\F_q$：(a) 非平方元 $u$ 满足 $\left(\frac{u^2}{q}\right) = 1 = \left(\frac{1}{q}\right)$，断言 $2\langle 1 \rangle = 2\langle u \rangle$ 均通过；(b) 双曲平面 $\mathbb{H} = \langle 1, -1 \rangle$ 的判别式在 $q \equiv 1 \pmod 4$ 时为 $+1$（$-1$ 为平方，故 $\mathbb{H} = 2\langle 1 \rangle$），而在 $q \equiv 3 \pmod 4$ 时为 $-1$（故 $\mathbb{H} \ne 2\langle 1 \rangle$，恰等于 $\operatorname{Tr}_{\F_{q^2}/\F_q}(\langle 1 \rangle)$）；(c) 全部 $9$ 个域上 Fermat 三次曲面的 $27$ 条直线加权和均精确等于 $(27, +1) = 15\langle 1 \rangle + 12\langle -1 \rangle$。
+  \textbf{说明}：对于全部 $9$ 个奇素数域 $\F_q$：(a) 正交基枚举与秩、判别式判准完全吻合。对所取非平方元 $u$，还能找到 $x^2+y^2=u$，故 $(x,y),(-y,x)$ 直接给出 $2\langle 1\rangle=2\langle u\rangle$；(b) 双曲平面 $\mathbb{H} = \langle 1, -1 \rangle$ 的判别式在 $q \equiv 1 \pmod 4$ 时为 $+1$（$-1$ 为平方，故 $\mathbb{H} = 2\langle 1 \rangle$），而在 $q \equiv 3 \pmod 4$ 时为 $-1$（故 $\mathbb{H} \ne 2\langle 1 \rangle$，恰等于 $\operatorname{Tr}_{\F_{q^2}/\F_q}(\langle 1 \rangle)$）；(c) 全部 $9$ 个域上 Fermat 三次曲面的 $27$ 条直线加权和均精确等于 $(27, +1) = 15\langle 1 \rangle + 12\langle -1 \rangle$。
 \end{solution}

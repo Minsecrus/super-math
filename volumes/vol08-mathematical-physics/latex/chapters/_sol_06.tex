@@ -26,11 +26,11 @@
 \[
   \nabla g(w) - \nabla g(w_*) = \alpha(w, w_*)(w - w_*).
 \]
-在 $w_*\neq w$ 处两边取关于 $w$ 的旋度（或比较混合偏导 $\partial_i(\nabla g)_j = \partial_j(\nabla g)_i$），并在 $w_*\to w$ 时可见 $\nabla^2 g(w)$ 为标量矩阵 $2c(w) I_d$。由 $\partial_j(2c\,\delta_{ik}) = \partial_k(2c\,\delta_{ij})$（取 $i=k\neq j$）立即推出 $\partial_j c = 0$，故 $c$ 为常数。积分两次得 $g(v) = a + b\cdot v + c|v|^2$；由 $\int f\,\dd v < \infty$ 必有 $c < 0$，配方即得唯一形式 $f(v) = M_{\rho,u,T}(v)$。反之，任何 Maxwellian 满足 $f'f_*'=ff_*$，显然 $D(M)=0$。
+令 $w_*=w+t\xi$，两边除以 $-t$ 后令 $t\to0$，得 $\nabla^2 g(w)\xi$ 平行于任意给定的 $\xi\ne0$，故 $\nabla^2 g(w)$ 为标量矩阵 $2c(w) I_d$。由 $\partial_j(2c\,\delta_{ik}) = \partial_k(2c\,\delta_{ij})$（取 $i=k\neq j$）立即推出 $\partial_j c = 0$，故 $c$ 为常数。积分两次得 $g(v) = a + b\cdot v + c|v|^2$；由 $\int f\,\dd v < \infty$ 必有 $c < 0$，配方即得唯一形式 $f(v) = M_{\rho,u,T}(v)$。反之，任何 Maxwellian 满足 $f'f_*'=ff_*$，显然 $D(M)=0$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-2}]
-按定义，$M[f]$ 与 $f$ 具有完全相同的零阶、一阶与二阶速度矩：对任意 $\varphi\in\{1, v, |v|^2\}$ 恒有 $\int_{\R^d} (M[f](v) - f(t,v))\varphi(v)\,\dd v = 0$。将 BGK 方程 $\partial_t f = \nu(M[f] - f)$ 两端乘以 $\varphi(v)$ 并关于 $v$ 积分，立得
+按定义，$M[f]$ 与 $f$ 具有完全相同的质量、动量与总动能：对任意 $\varphi\in\{1, v, |v|^2\}$ 恒有 $\int_{\R^d} (M[f](v) - f(t,v))\varphi(v)\,\dd v = 0$。将 BGK 方程 $\partial_t f = \nu(M[f] - f)$ 两端乘以 $\varphi(v)$ 并关于 $v$ 积分，立得
 \[
   \frac{\dd}{\dd t}\int_{\R^d} f(t,v)\varphi(v)\,\dd v
   = \nu\int_{\R^d}\bigl(M[f](v) - f(t,v)\bigr)\varphi(v)\,\dd v = 0.
@@ -94,11 +94,11 @@
   \end{align*}
   代入 $\varphi = \frac{1}{2}|v|^2$ 即得 $d$ 维可压 Euler 方程组 \eqref{eq:ch6-euler}。
 \end{enumerate}
-在三维（$d=3$）中，将连续性与动量方程代入能量方程可化为熵方程 $(\partial_t + u\cdot\nabla_x)(\rho T^{-3/2}) = 0$，结合 $p = \rho T$ 得绝热关系 $p \rho^{-5/3} = \mathrm{const}$，即绝热指数 $\gamma_{\mathrm{ad}} = \frac{5}{3}$。围绕静止均匀态 $(\bar{\rho}, 0, \bar{T})$ 线性化，有 $\delta p = \gamma_{\mathrm{ad}}\bar{T}\,\delta\rho = \frac{5}{3}\bar{T}\,\delta\rho$，联立 $\partial_t\delta\rho + \bar{\rho}\divv_x\delta u = 0$ 与 $\bar{\rho}\partial_t\delta u + \nabla_x\delta p = 0$ 消去 $\delta u$，得波动方程 $\partial_{tt}\delta\rho = \frac{5}{3}\bar{T}\Delta_x\delta\rho$，故线性声速为 $c_s = \sqrt{\frac{5}{3}\bar{T}}$。
+在三维（$d=3$）中，将连续性与动量方程代入能量方程可化为熵方程 $(\partial_t + u\cdot\nabla_x)(\rho T^{-3/2}) = 0$，结合 $p = \rho T$ 得沿每条质点轨迹的绝热关系 $p \rho^{-5/3} = \mathrm{const}$，即绝热指数 $\gamma_{\mathrm{ad}} = \frac{5}{3}$。围绕静止均匀态 $(\bar{\rho}, 0, \bar{T})$ 考虑等熵声波的线性化，有 $\delta p = \gamma_{\mathrm{ad}}\bar{T}\,\delta\rho = \frac{5}{3}\bar{T}\,\delta\rho$，联立 $\partial_t\delta\rho + \bar{\rho}\divv_x\delta u = 0$ 与 $\bar{\rho}\partial_t\delta u + \nabla_x\delta p = 0$ 消去 $\delta u$，得波动方程 $\partial_{tt}\delta\rho = \frac{5}{3}\bar{T}\Delta_x\delta\rho$，故线性声速为 $c_s = \sqrt{\frac{5}{3}\bar{T}}$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-4}]
-一维周期域 $[0,L]$ 上的线性化 Vlasov--Poisson 方程为 $\partial_t h + v\partial_x h + E[h](f^0)'(v) = 0$，其中 $\partial_x E[h] = \int_\R h\,\dd v$。对空间作 Fourier 级数展开 $\widetilde{h}_k(t,v) \coloneqq \frac{1}{L}\int_0^L e^{-ikx} h(t,x,v)\,\dd x$（模态 $k\neq 0$），Poisson 方程给出 $ik\widetilde{E}_k = \widetilde{\rho}_k \implies \widetilde{E}_k = -\frac{i}{k}\widetilde{\rho}_k$。再对 $t\ge 0$ 作 Laplace 变换 $\widehat{h}_k(\omega,v) \coloneqq \int_0^\infty e^{i\omega t}\widetilde{h}_k(t,v)\,\dd t$（$\operatorname{Im}\omega > 0$）：
+一维周期域 $[0,L]$ 上的线性化 Vlasov--Poisson 方程为 $\partial_t h + v\partial_x h + E[h](f^0)'(v) = 0$，其中 $\partial_x E[h] = \int_\R h\,\dd v$。对空间作 Fourier 级数展开 $\widetilde{h}_k(t,v) \coloneqq \frac{1}{L}\int_0^L e^{-ikx} h(t,x,v)\,\dd x$（模态 $k\neq 0$），Poisson 方程给出 $ik\widetilde{E}_k = \widetilde{\rho}_k \implies \widetilde{E}_k = -\frac{i}{k}\widetilde{\rho}_k$。再对 $t\ge 0$ 作 Laplace 变换 $\widehat{h}_k(\omega,v) \coloneqq \int_0^\infty e^{i\omega t}\widetilde{h}_k(t,v)\,\dd t$（先取 $\operatorname{Im}\omega$ 足够大）：
 \[
   (-i\omega + i k v)\widehat{h}_k(\omega,v) - \frac{i}{k}\widehat{\rho}_k(\omega)(f^0)'(v)
   = \widetilde{h}_k(0,v).
@@ -122,7 +122,7 @@
 \]
 当 $c$ 递增越过局部极大值点时，$(f^0)'(c)$ 由正变负（曲线由上向下穿实轴）；越过局部极小值点 $v_0$ 时，$(f^0)'(c)$ 由负变正（曲线由下向上穿实轴）。卷绕数等于 $\Gamma$ 在 $(k^2, +\infty)$ 上向上与向下穿越的次数之差，故有根时至少存在一个极小值点 $v_0$ 满足 $\Lambda(v_0) > k^2$，即 Penrose 判准 \eqref{eq:ch6-penrose}。
 
-对对称双峰分布（如两对称偏移的高斯峰），$v_0 = 0$ 为唯一局部极小值点，两峰同为全局最大值点，$\Lambda$ 在其处非正，故 $\Gamma$ 在正实轴上只有 $\Lambda(0)$ 处的一次向上穿越。随着两峰间距 $2u_0$ 增大，中央谷底 $f^0(0)$ 骤降，使 Penrose 积分 $P \coloneqq \Lambda(0) = \int_\R \frac{f^0(v)-f^0(0)}{v^2}\,\dd v > 0$。故临界波数为 $k_{\mathrm{crit}} = \sqrt{P}$：一切满足 $0 < |k| < k_{\mathrm{crit}}$ 的长波模态均位于曲线内部而指数增长，而短波模态 $|k| > k_{\mathrm{crit}}$ 落在曲线外部保持稳定。
+对对称双峰分布（如两对称偏移的高斯峰），$v_0 = 0$ 为唯一局部极小值点，两峰同为全局最大值点，$\Lambda$ 在其处非正，故 $\Gamma$ 在正实轴上至多有 $\Lambda(0)$ 处的一次向上穿越。记 Penrose 积分为 $P \coloneqq \Lambda(0) = \int_\R \frac{f^0(v)-f^0(0)}{v^2}\,\dd v$。若 $P\le 0$，则无不稳定模。若 $P>0$（例如两高斯峰充分分离时），则临界波数为 $k_{\mathrm{crit}} = \sqrt{P}$：一切满足 $0 < |k| < k_{\mathrm{crit}}$ 的长波模态均位于曲线内部而指数增长，而短波模态 $|k| > k_{\mathrm{crit}}$ 落在曲线外部保持稳定。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-5}]
@@ -165,12 +165,12 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-6}]
-对对称双高斯分布 $f^0(v) = \frac{1}{2\sqrt{2\pi}\sigma}\bigl(e^{-(v-u_0)^2/(2\sigma^2)} + e^{-(v+u_0)^2/(2\sigma^2)}\bigr)$，由对称性，不稳定模态为纯增长模 $\omega = i\gamma$（$\gamma > 0$）。作变换 $\zeta_\pm \coloneqq \frac{i\gamma/k \mp u_0}{\sqrt{2}\sigma}$，直接将例~\ref{ex:ch6-eg3} 中的等离子体色散函数 $Z(\zeta) = i\sqrt{\pi} w(\zeta)$ 叠加即得色散方程：
+对对称双高斯分布 $f^0(v) = \frac{1}{2\sqrt{2\pi}\sigma}\bigl(e^{-(v-u_0)^2/(2\sigma^2)} + e^{-(v+u_0)^2/(2\sigma^2)}\bigr)$，由上半平面根的唯一性及对称性，不稳定模态为纯增长模 $\omega = i\gamma$（$\gamma > 0$）。作变换 $\zeta_\pm \coloneqq \frac{i\gamma/k \mp u_0}{\sqrt{2}\sigma}$，直接将例~\ref{ex:ch6-eg3} 中的等离子体色散函数 $Z(\zeta) = i\sqrt{\pi} w(\zeta)$ 叠加即得色散方程：
 \[
   D(k, i\gamma)
   = 1 + \frac{1}{2k^2\sigma^2}\bigl(2 + \zeta_+ Z(\zeta_+) + \zeta_- Z(\zeta_-)\bigr) = 0,
 \]
-其在纯虚轴上恒取实值，可用 Brent 求根法高精度求解。当 $u_0=1.5,\,\sigma=0.4,\,k=0.5$ 时，Penrose 积分给出 $P \approx 0.6106$、临界波数 $k_{\mathrm{crit}} \approx 0.7814 > 0.5$，理论增长率 $\gamma_{\mathrm{th}} \approx 0.3055$。采用 Strang 分裂半拉格朗日求解器验证如下：
+其在纯虚轴上恒取实值，可用 Brent 求根法高精度求解。当 $u_0=1.5,\,\sigma=0.4,\,k=0.5$ 时，Penrose 积分给出 $P \approx 0.6104$、临界波数 $k_{\mathrm{crit}} \approx 0.7813 > 0.5$，理论增长率 $\gamma_{\mathrm{th}} \approx 0.3055$。采用 Strang 分裂半拉格朗日求解器验证如下：
 
 \begin{pythoncode}
 import numpy as np
@@ -190,6 +190,8 @@ vv = np.linspace(-10.0, 10.0, 200000)
 dvv = vv[1] - vv[0]
 m = np.abs(vv) > 1e-6
 P_val = float(np.sum((f0_fun(vv[m]) - f0_fun(0.0)) / vv[m] ** 2) * dvv)
+# 远尾的高斯项可忽略，但常数项仍有可积的代数尾。
+P_val -= 2.0 * f0_fun(0.0) / (vv[-1] + 0.5 * dvv)
 k_crit = np.sqrt(P_val)
 assert k < k_crit
 

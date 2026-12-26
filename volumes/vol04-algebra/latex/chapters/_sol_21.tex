@@ -33,9 +33,9 @@
 \end{solution}
 
 \begin{solution}[21.2]
-  \textbf{(a)} 因 $\Z$ 为 PID，任意有限生成投射 $\Z$-模均自由且有唯一秩（$\rank_\Z : \mathbf{Proj}_{\mathrm{fg}}(\Z) \to \Z_{\ge 0}$ 在直和下可加并诱导同构）。由 $K_0$ 泛性质得 $K_0(\Z) \cong \Z$。对于 $K_1(\Z)$：行列式给出满射 $\det : K_1(\Z) \to \Z^\times = \{\pm 1\}$（因 $\det(-1) = -1$）。证明其核 $SK_1(\Z) = \SL(\Z)/E(\Z)$ 为平凡群：对任意 $A \in \SL_n(\Z)$，第一列不全为零；反复用 Euclid 带余除法（即左乘初等矩阵 $e_{ij}(q)$ 把绝对值最大的非零元化小，并用两行初等变换交换位置——注意 $\begin{psmallmatrix} 0 & -1 \\ 1 & 0 \end{psmallmatrix} = e_{12}(-1) e_{21}(1) e_{12}(-1) \in E_2(\Z)$），可将第一列约化为 $\pm e_1$（若为 $-e_1$ 可借第二列用 $\operatorname{diag}(-1, -1) \in E_2(\Z)$ 变号，此时 $n \ge 2$），再消去第一行其余元素化为 $\operatorname{diag}(1, A')$（$A' \in \SL_{n-1}(\Z)$）。对 $n$ 归纳立得 $A \in E_n(\Z)$，故 $K_1(\Z) \cong \{\pm 1\}$。
+  \textbf{(a)} 因 $\Z$ 为 PID，任意有限生成投射 $\Z$-模均自由且有唯一秩（$\rank_\Z : \mathbf{Proj}_{\mathrm{fg}}(\Z) \to \Z_{\ge 0}$ 在直和下可加并诱导同构）。由 $K_0$ 泛性质得 $K_0(\Z) \cong \Z$。对于 $K_1(\Z)$：行列式给出满射 $\det : K_1(\Z) \to \Z^\times = \{\pm 1\}$（因 $\det(-1) = -1$）。证明其核 $SK_1(\Z) = \SL(\Z)/E(\Z)$ 为平凡群：对任意 $A \in \SL_n(\Z)$，第一列各项的最大公约数为 $1$（按该列展开行列式）；反复用 Euclid 带余除法（即左乘初等矩阵 $e_{ij}(q)$ 把绝对值最大的非零元化小，并用两行初等变换交换位置——注意 $\begin{psmallmatrix} 0 & -1 \\ 1 & 0 \end{psmallmatrix} = e_{12}(-1) e_{21}(1) e_{12}(-1) \in E_2(\Z)$），可将第一列约化为 $\pm e_1$（若为 $-e_1$ 可借第二行用 $\operatorname{diag}(-1, -1) \in E_2(\Z)$ 变号，此时 $n \ge 2$），再消去第一行其余元素化为 $\operatorname{diag}(1, A')$（$A' \in \SL_{n-1}(\Z)$）。对 $n$ 归纳立得 $A \in E_n(\Z)$，故 $K_1(\Z) \cong \{\pm 1\}$。
 
-  \textbf{(b)} 由 Quillen--Suslin 定理，$k[x, y]$ 上每一个有限生成投射模均为自由模；由于 $k[x, y]$ 为交换整环（满足不变基数性 IBN），自由模的同构类由秩 $\Z_{\ge 0}$ 唯一决定，因此 $K_0(k[x, y]) \cong \Z$。此外，$k[x, y]$ 是正则 Noether 环（整体维数为 $2$，见第~10 章），故 Quillen 分解定理与 Bass 根本定理依次给出：
+  \textbf{(b)} 由 Quillen--Suslin 定理，$k[x, y]$ 上每一个有限生成投射模均为自由模；由于 $k[x, y]$ 为交换整环（满足不变基数性 IBN），自由模的同构类由秩 $\Z_{\ge 0}$ 唯一决定，因此 $K_0(k[x, y]) \cong \Z$。此外，$k[x, y]$ 是正则 Noether 环（整体维数为 $2$，见第~10 章），由 Hilbert 合冲定理，每个有限生成模有有限投射分解。故 Quillen 分解定理与同伦不变性依次给出：
   \[
     G_n(k[x, y]) \cong K_n(k[x, y]) \cong K_n(k) \qquad (\forall n \ge 0).
   \]
@@ -53,7 +53,7 @@
   \[
     \chi(\OO(a), \OO(b)) = b - a + 1.
   \]
-  在基 $\{[\OO], [\OO(1)]\}$ 下，欧氏配对矩阵 $E_{ij} = \chi(e_i, e_j)$ 为
+  在基 $\{[\OO], [\OO(1)]\}$ 下，Euler 配对矩阵 $E_{ij} = \chi(e_i, e_j)$ 为
   \[
     E_{\{\OO, \OO(1)\}} = \begin{pmatrix} \chi(\OO, \OO) & \chi(\OO, \OO(1)) \\ \chi(\OO(1), \OO) & \chi(\OO(1), \OO(1)) \end{pmatrix}
     = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}.
@@ -62,7 +62,7 @@
   \[
     E_{\{\OO, k(p)\}} = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}.
   \]
-  两个矩阵皆为行列式 $1$ 的非对称整矩阵（其反对称化体现 $\PP^1$ 的 $1$-维 Serre 对偶：$\chi(\mathcal{F}, \mathcal{G}) = -\chi(\mathcal{G}, \mathcal{F} \otimes \OO(-2))$）。
+  两个矩阵皆为行列式 $1$ 的非对称整矩阵（其配对满足 $\PP^1$ 的 $1$-维 Serre 对偶：$\chi(\mathcal{F}, \mathcal{G}) = -\chi(\mathcal{G}, \mathcal{F} \otimes \OO(-2))$）。
 \end{solution}
 
 \begin{solution}[21.4]
@@ -80,7 +80,7 @@
   \[
     0 \longrightarrow k[x] \xrightarrow{\ \cdot 0\ } k[x] \longrightarrow 0.
   \]
-  立得 $\Tor_0^R = k[x]$、$\Tor_1^R = k[x]$、$\Tor_{\ge 2}^R = 0$。高阶 $\Tor_1$ 恰是该直线在 $\A^2$ 中法丛（余法层 $\mathcal{I}/\mathcal{I}^2 = (y)/(y^2) \cong k[x]$）的截面。
+  立得 $\Tor_0^R = k[x]$、$\Tor_1^R = k[x]$、$\Tor_{\ge 2}^R = 0$。高阶 $\Tor_1$ 恰是该直线在 $\A^2$ 中余法丛（ $\mathcal{I}/\mathcal{I}^2 = (y)/(y^2) \cong k[x]$）的截面。
 
   对 $S = k[x, y, z]$ 中两条相交直线 $L_1 = V(x, z)$ 与 $L_2 = V(y, z)$，因 $(y, z)$ 是正则序列，取 $S/(y, z)$ 的 Koszul 自由分解：
   \[
@@ -96,7 +96,7 @@
     \item $\Tor_1^S = \Ker\bigl((y, 0)\bigr) / \Img\bigl(\binom{0}{y}\bigr) = (0 \oplus k[y]) / (0 \oplus y k[y]) \cong k$（$1$ 维）；
     \item $\Tor_2^S = \Ker\bigl(\binom{0}{y}\bigr) = 0$。
   \end{itemize}
-  Serre 交数公式给出 $\sum_i (-1)^i \dim_k \Tor_i^S = 1 - 1 + 0 = 0$。这精确反映几何事实：在三维空间中将 $L_2$ 沿 $z$ 方向平移至 $V(y, z - \varepsilon)$（$\varepsilon \ne 0$）即与 $L_1$ 彻底脱开，真实交点数为 $0$；经典纤维积只看到 $1$ 个孤立点，而导出纤维积用 $\Tor_1 = k$ 精确补偿了过量相交的亏格。
+  Serre 交数公式给出 $\sum_i (-1)^i \dim_k \Tor_i^S = 1 - 1 + 0 = 0$。这精确反映几何事实：在三维空间中将 $L_2$ 沿 $z$ 方向平移至 $V(y, z - \varepsilon)$（$\varepsilon \ne 0$）即与 $L_1$ 彻底脱开，真实交点数为 $0$；经典纤维积只看到 $1$ 个孤立点，而导出纤维积用 $\Tor_1 = k$ 精确补偿了过量相交带来的额外贡献。
 \end{solution}
 
 \begin{solution}[21.5]
@@ -115,7 +115,7 @@
   \begin{itemize}[leftmargin=1.6em]
     \item 首先看 $m = 0$：$L_0 = \langle \{-1, -1\}\rangle$。因 $\{-1, -1\}^2 = \{1, -1\} = 1$，有 $|L_0| \le 2$；而 $\partial_\infty(\{-1, -1\}) = -1 \ne 1$，故 $L_0 \cong \Z/2$。
     \item 归纳证对每个 $m \ge 1$（记 $p = p_m$），驯符号 $\partial_p$ 诱导出同构 $L_m / L_{m-1} \xrightarrow{\sim} \F_p^\times$（并注意 $L_{m-1} \subseteq \Ker \partial_p$，因小于 $p$ 的素数对 $v_p$ 全为零）。\emph{满射性}：对任意 $1 \le a \le p - 1$，$\{a, p\} \in L_m$ 且 $\partial_p(\{a, p\}) = a \bmod p$。\emph{单射性}：只需证明符号映射 $\psi_p : \F_p^\times \to L_m / L_{m-1}$，$\bar a \mapsto \{a, p\} \bmod L_{m-1}$（取 $1 \le a \le p - 1$）是群同态且为满射（因一旦 $\psi_p$ 为满同态，$\partial_p \circ \psi_p = \id_{\F_p^\times}$ 立得二者互逆同构）。
-    验证 $L_m/L_{m-1}$ 由 $\{a, p\}$（$1 \le a < p$）生成：因 $\{p, p\} = \{-1, p\}$，且用 $\{x, y\} = \{y, x\}^{-1}$ 与双可乘性将任何 $p$-项移到第二位置即可。验证 $\psi_p(\bar a \bar b) = \psi_p(\bar a) + \psi_p(\bar b)$（即对 $1 \le a, b < p$ 若 $ab = qp + r$，则 $0 \le q < p$ 且 $1 \le r < p$，欲证 $\{ab, p\} \equiv \{r, p\} \pmod{L_{m-1}}$）：若 $q = 0$ 则平凡；若 $q > 0$，利用 Steinberg 关系 $\bigl\{\frac{r}{ab}, \frac{qp}{ab}\bigr\} = 1$（因 $\frac{r}{ab} + \frac{qp}{ab} = 1$。），展开并模去 $L_{m-1}$（其中不含 $p$ 的符号全归零）：
+    验证 $L_m/L_{m-1}$ 由 $\{a, p\}$（$1 \le a < p$）生成：由 $\{x,1-x\}=\{x^{-1},1-x^{-1}\}=1$ 得 $\{x,-x\}=1$（$x=1$ 时显然），再对 $xy$ 展开这一式得 $\{x,y\}=\{y,x\}^{-1}$。故可把 $p$ 移到第二位置；又 $\{p,p\}=\{-1,p\}=\{p-1,p\}$，最后一个等式用 $\{1-p,p\}=1$ 及 $\{-1,p\}^2=1$。验证 $\psi_p(\bar a \bar b) = \psi_p(\bar a)\psi_p(\bar b)$（即对 $1 \le a, b < p$ 若 $ab = qp + r$，则 $0 \le q < p$ 且 $1 \le r < p$，欲证 $\{ab, p\} \equiv \{r, p\} \pmod{L_{m-1}}$）：若 $q = 0$ 则平凡；若 $q > 0$，利用 Steinberg 关系 $\bigl\{\frac{r}{ab}, \frac{qp}{ab}\bigr\} = 1$（因 $\frac{r}{ab} + \frac{qp}{ab} = 1$。），展开并模去 $L_{m-1}$（只含更小素因子的符号均变为幺元）：
     \[
       1 = \left\{\frac{r}{ab},\; p\right\} \cdot \left\{\frac{r}{ab},\; \frac{q}{ab}\right\} \equiv \{r, p\}\{ab, p\}^{-1} \pmod{L_{m-1}},
     \]
@@ -180,6 +180,8 @@ for n in (1, 2, 3):
     iota_n[r0:r0+C_dim[n], :] = np.eye(C_dim[n], dtype=int)
     for i in range(1, n + 1):
         assert np.all(D[(n, i)] @ iota_n == 0)  # image lies in N-n
+    K = sp.Matrix(np.vstack([D[(n, i)] for i in range(1, n + 1)]))
+    assert dw - K.rank() == C_dim[n]
     iota_prev = np.zeros((cw, C_dim[n-1]), dtype=int)
     rp = co[(n-1, tuple(range(n)))]
     iota_prev[rp:rp+C_dim[n-1], :] = np.eye(C_dim[n-1], dtype=int)
@@ -190,11 +192,16 @@ print("(a) Dold-Kan differentials d_0|_{N_n} == C_d[n] verified for n=1,2,3!")
 # (b) Cusp curve y**2 - x**3 = 0 meeting y = 0 and self-intersection
 x, y = sp.symbols("x y")
 # Koszul differential of (y**2 - x**3) reduced mod (y) gives -x**3 : k[x] -> k[x]
-d_cusp = sp.rem(y**2 - x**3, y, y)
+def restrict_curve(f, g):
+    return sp.rem(f, g, y)
+
+d_cusp = restrict_curve(y**2 - x**3, y)
+assert d_cusp == -x**3
 print(f"(b1) cusp cap line: d = {d_cusp}, Tor_0 = k[x]/({d_cusp}) (mult = {sp.Poly(d_cusp, x).degree()}), Tor_1 = 0")
 # Self-intersection: (y**2 - x**3) reduced mod (y**2 - x**3) gives 0 : A -> A
-d_self = sp.rem(y**2 - x**3, y**2 - x**3, y)
+d_self = restrict_curve(y**2 - x**3, y**2 - x**3)
+assert d_self == 0
 print(f"(b2) cusp self-intersection: d = {d_self}, Tor_0 = A, Tor_1 = A (equal ranks!)")
 \end{pythoncode}
-  \textbf{运行说明}：第 (a) 问确认了恒等满射直和项 $C_n \hookrightarrow \Gamma(C)_n$ 精确落在 $\bigcap_{i=1}^n \Ker d_i = N_n(\Gamma(C))$ 内（且结合第~\ref{sec:ch21-code} 节秩相等性知它就是整同构 $C_n = N_n(\Gamma(C))$），并满足 $d_0 \circ \iota_n = \iota_{n-1} \circ C_d[n]$（对 $n = 1, 2, 3$ 断言均通过）；第 (b) 问输出尖点曲线与 $x$-轴相交的导出微分 $d = -x^3$（$\Tor_0 = k[x]/(x^3)$，相交重数 $3$，$\Tor_1 = 0$），以及尖点曲线自交的导出微分 $d = 0$（$\Tor_0 \cong \Tor_1 \cong k[x, y]/(y^2 - x^3)$）。
+  \textbf{运行说明}：第 (a) 问确认了恒等满射直和项 $C_n \hookrightarrow \Gamma(C)_n$ 精确落在 $\bigcap_{i=1}^n \Ker d_i = N_n(\Gamma(C))$ 内（该分量是整个自由阿贝尔群的直和项，故商 $N_n/\iota_n(C_n)$ 无挠；又由秩相等知商为零），并满足 $d_0 \circ \iota_n = \iota_{n-1} \circ C_d[n]$（对 $n = 1, 2, 3$ 断言均通过）；第 (b) 问输出尖点曲线与 $x$-轴相交的导出微分 $d = -x^3$（$\Tor_0 = k[x]/(x^3)$，相交重数 $3$，$\Tor_1 = 0$），以及尖点曲线自交的导出微分 $d = 0$（$\Tor_0 \cong \Tor_1 \cong k[x, y]/(y^2 - x^3)$）。
 \end{solution}

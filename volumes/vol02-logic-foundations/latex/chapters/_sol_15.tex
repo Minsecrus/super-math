@@ -62,7 +62,7 @@
       \item $n=-(k+1)$（$k\ge 0$）：同理利用 $\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^{-1}, m)=m-1$ 归纳得 $-k-1$。
     \end{itemize}
   \end{enumerate}
-  综上 $(\mathrm{base}=_{S^1}\mathrm{base}) \simeq \Z$，因 $\Z$ 是 $0$-集合，故 $\pi_1(S^1,\mathrm{base})\simeq\Z$。
+  综上 $(\mathrm{base}=_{S^1}\mathrm{base}) \simeq \Z$。固定 $m$，对 $n$ 作正负归纳，由结合律及逆元律得 $\mathrm{loop}^{m+n}=\mathrm{loop}^m\cdot\mathrm{loop}^n$，故解码将整数加法送到环路拼接。因 $\Z$ 是 $0$-集合，故 $\pi_1(S^1,\mathrm{base})\simeq\Z$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch15-5}]
@@ -182,7 +182,12 @@ end HoTTProofs
 -- helix base = Int
 -- helix (loop i) = ua sucEquiv i
 -- encode (x : S1) (p : base == x) = transp (fun i => helix (p i)) i0 (pos 0)
--- Under Cubical TT, encode base (loop . loop . loop) reduces strictly to (pos 3)
+-- step n : transport (ua sucEquiv) n == n + 1
+-- step n = ua-beta sucEquiv n
+-- decode : (x : S1) -> helix x -> base == x
+-- decode base n = loopPower n
+-- decode (loop i) = decodePath i
+-- decodePath uses funExt and loopPower (n - 1) . loop == loopPower n
 \end{leancode}
   说明：在 Lean~4 中显式定义 \texttt{Type u} 值的归纳路径类型 \texttt{Path} 后，\texttt{cases} 直接对端点与路径作归纳即可给出无 UIP、零公理的 Eckmann--Hilton 与 $\mathrm{isProp}\Rightarrow\mathrm{isSet}$ 证明；而在 Cubical 类型论中，区间变元 \texttt{i : I} 使 \texttt{transp} 沿 \texttt{ua} 直接完成计算归约，恢复了闭自然数项的规范性。
 \end{solution}

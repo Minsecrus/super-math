@@ -127,7 +127,7 @@
 \end{theorem}
 
 \begin{proof}[证明要点]
-(1) 将回路 $f:I\to X$ 视作奇异 $1$-单纯形（$\Delta^1\cong I$），它是 $1$-循环。逐条验证：常道路是边缘；$f\eqv g$（定端点）时 $f-g$ 是边缘；$f\cdot g-f-g$ 是以 $g,\,f\cdot g,\,f$ 为三边的奇异 $2$-单纯形之边缘；从而 $\bar f\equiv -f$。故 $h$ 是良定义同态，且经阿贝尔化 $\pi_1^{\mathrm{ab}}$ 分解。满射：对 $1$-循环 $\sum n_i\sigma_i$，取 $x_0$ 到每个端点 $x$ 的道路 $\gamma_x$，令回路 $\hat\sigma_i=\gamma_{\sigma_i(0)}\cdot\sigma_i\cdot\bar\gamma_{\sigma_i(1)}$，由循环条件端点修正项相消，$\sum n_i\sigma_i$ 与 $\sum n_i\hat\sigma_i$ 同调，即为 $h(\prod_i[\hat\sigma_i]^{n_i})$。核：若 $f=\partial\bigl(\sum m_j\tau_j\bigr)$，对每个奇异 $2$-单纯形 $\tau_j$ 的三条边作同样修正，所得三条回路之积沿 $\tau_j$ 零伦；在阿贝尔群 $\pi_1^{\mathrm{ab}}$ 中把这些平凡关系按 $m_j$ 相加，各边成对抵消后恰剩 $[f]$，故 $[f]=1\in\pi_1^{\mathrm{ab}}$。下证 (2) 与 (3)，其中所用输入 $\pi_k(S^k)\iso\Z$（由映射度给出）可由 $\pi_2(S^2)\iso\Z$（例~\ref{ex:ch11-hopf}）与第~12 章 Freudenthal 悬置定理得到，不依赖本定理。对任意空间取 CW 逼近（存在弱同伦等价 $Z\to X$，诱导同伦与同调同构），可不失一般性设 $X$ 为 CW 复形。因 $X$ 是 $(n-1)$-连通的，可逐维压缩 $(n-1)$-骨架至单点而将 $X$ 替换为同伦等价的 CW 复形，其 $(n-1)$-骨架为单点 $x_0$。立得对 $i<n$ 有 $C_i^{\mathrm{CW}}(X)=0$，故 $\tilde H_i(X;\Z)=0$。
+(1) 将回路 $f:I\to X$ 视作奇异 $1$-单纯形（$\Delta^1\cong I$），它是 $1$-循环。逐条验证：常道路是边缘；$f\eqv g$（定端点）时 $f-g$ 是边缘；$g-f\cdot g+f$ 是以 $g,\,f\cdot g,\,f$ 为三边的奇异 $2$-单纯形之边缘；从而 $\bar f\equiv -f$。故 $h$ 是良定义同态，且经阿贝尔化 $\pi_1^{\mathrm{ab}}$ 分解。满射：对 $1$-循环 $\sum n_i\sigma_i$，取 $x_0$ 到每个端点 $x$ 的道路 $\gamma_x$，令回路 $\hat\sigma_i=\gamma_{\sigma_i(0)}\cdot\sigma_i\cdot\bar\gamma_{\sigma_i(1)}$，由循环条件端点修正项相消，$\sum n_i\sigma_i$ 与 $\sum n_i\hat\sigma_i$ 同调，即为 $h(\prod_i[\hat\sigma_i]^{n_i})$。核：若 $f=\partial\bigl(\sum m_j\tau_j\bigr)$，对每个奇异 $2$-单纯形 $\tau_j$ 的三条边作同样修正，所得三条回路之积沿 $\tau_j$ 零伦；在阿贝尔群 $\pi_1^{\mathrm{ab}}$ 中把这些平凡关系按 $m_j$ 相加，各边成对抵消后恰剩 $[f]$，故 $[f]=1\in\pi_1^{\mathrm{ab}}$。下证 (2) 与 (3)，其中所用输入 $\pi_k(S^k)\iso\Z$（由映射度给出）可由 $\pi_2(S^2)\iso\Z$（例~\ref{ex:ch11-hopf}）与第~12 章 Freudenthal 悬置定理得到，不依赖本定理。对 $(n-1)$-连通的 $X$，从基点 $x_0\to X$ 出发作 CW 逼近：从 $k=n$ 起，逐维添入 $k$-球面使 $\pi_k$ 上满射，再沿核中的代表贴入 $(k+1)$-胞腔，并以零伦延拓映射。所得弱同伦等价 $Z\to X$ 亦诱导同调同构，故可用 $Z$ 代替 $X$，从而 $(n-1)$-骨架仅有单点 $x_0$。立得对 $0<i<n$ 有 $C_i^{\mathrm{CW}}(X)=0$，故 $\tilde H_i(X;\Z)=0$。
 
 考察 $(n+1)$-骨架 $X^{n+1}=\bigl(\bigvee_\alpha S^n_\alpha\bigr)\cup_{\{\varphi_\beta\}} \bigsqcup_\beta e^{n+1}_\beta$。由胞腔逼近，高于 $n+1$ 维的胞腔不影响 $\pi_n$ 与 $H_n$，故可设 $X=X^{n+1}$。一方面，由切平（同伦切除）定理，商映射诱导同构 $\pi_{n+1}(X,X^n)\xrightarrow{\sim}\pi_{n+1}(X/X^n)\iso\pi_{n+1}(\bigvee_\beta S^{n+1}_\beta)\iso\bigoplus_\beta\Z$（利用 $\pi_k(S^k)\iso\Z$ 由映射度给出，结合有限楔和嵌入乘积 $\bigvee S^k\into\prod S^k$ 的 $(2k-1)$-连通性）。于是空间对 $(X,X^n)$ 的同伦长正合列尾部与胞腔链复形构成自然交换图：
 \[
@@ -229,7 +229,7 @@
 \end{enumerate}
 \end{theorem}
 
-特别地，若 $Y$ 是 $(n-1)$-连通空间，任何 $A\to Y$ 都可无障碍延拓至 $X^{(n)}\cup A$，遇到的首个非平凡障碍落入 $H^{n+1}(X,A;\pi_n(Y))$（称为\term{第一障碍}）；当 $Y=K(G,n)$ 时更高维同伦群全为零，从而第一障碍之后再无延拓障碍，这从障碍理论角度直接解释了定理~\ref{thm:ch11-em-rep} 的可表性（而将其推广至纤维丛截面延拓问题，则在第~16 章直接导出向量丛的 Euler 类与 Stiefel--Whitney 类）。
+特别地，若单空间 $Y$ 是 $(n-1)$-连通的，任何 $A\to Y$ 都可无障碍延拓至 $X^{(n)}\cup A$，遇到的首个非平凡障碍落入 $H^{n+1}(X,A;\pi_n(Y))$（称为\term{第一障碍}）；当 $Y=K(G,n)$ 时更高维同伦群全为零，从而第一障碍之后再无延拓障碍，这从障碍理论角度直接解释了定理~\ref{thm:ch11-em-rep} 的可表性（而将其推广至纤维丛截面延拓问题，则在第~16 章直接导出向量丛的 Euler 类与 Stiefel--Whitney 类）。
 
 有了纤维化与上同调，便需要系统计算纤维化 $F\to E\xrightarrow{p} B$ 的总空间上同调环。核心代数工具是\term{正合偶}与\term{谱序列}。
 
@@ -311,7 +311,7 @@
     \cdots\to H^{n-k-1}(B;R)\xrightarrow{\;\smile e\;} H^n(B;R)\xrightarrow{\;p^*\;}\\
     H^n(E;R)\to H^{n-k}(B;R)\xrightarrow{\;\smile e\;} H^{n+1}(B;R)\to\cdots.
   \end{multline*}
-  \item \textbf{Wang 序列}：设 $F\into E\xrightarrow{p} S^k$（$k\ge 2$）为底空间是球面的纤维化。因 $E_2$ 仅含 $p=0,k$ 两列，唯一非零微分 $\dd_k:H^q(F;R)\to H^{q-k+1}(F;R)$（记作 $\theta$）是次数为 $1-k$ 的分次导子，拼接 $0\to E_\infty^{k,n-k}\to H^n(E;R)\to E_\infty^{0,n}\to 0$ 得正合列：
+  \item \textbf{Wang 序列}：设 $F\into E\xrightarrow{p} S^k$（$k\ge 2$）为底空间是球面的纤维化。因 $E_2$ 仅含 $p=0,k$ 两列，唯一可能非零的微分 $\dd_k:H^q(F;R)\to H^{q-k+1}(F;R)$（记作 $\theta$）是次数为 $1-k$ 的分次导子，拼接 $0\to E_\infty^{k,n-k}\to H^n(E;R)\to E_\infty^{0,n}\to 0$ 得正合列：
   \[
     \cdots\to H^n(E;R)\xrightarrow{\;i^*\;} H^n(F;R)\xrightarrow{\;\theta\;} H^{n-k+1}(F;R)\to H^{n+1}(E;R)\to\cdots.
   \]
@@ -345,14 +345,16 @@
 \begin{proof}[纤维化构造与非球面性证明]
 给定底点 $\mathbf{p}=(p_1,\dots,p_k)\in\mathrm{Conf}_k(M)$，选取两两不相交的坐标开球 $B_1,\dots,B_k\subset M$ 使 $p_i\in B_i$。存在光滑映射族 $\phi\colon (B_1\times\cdots\times B_k)\times M\to M$，使对每个 $\mathbf{x}=(x_1,\dots,x_k)\in\prod B_i$，$\phi_{\mathbf{x}}\in\Diff_c(M)$ 支集落在 $\bigsqcup B_i$ 内且将 $p_i$ 映至 $x_i$（在各独立坐标球上作紧支平移同痕拼合即得）。由此映射 $(\mathbf{x}, y_{k+1},\dots,y_n)\mapsto\bigl(x_1,\dots,x_k,\phi_{\mathbf{x}}(y_{k+1}),\dots,\phi_{\mathbf{x}}(y_n)\bigr)$ 给出 $\pi_{n,k}$ 在开邻域 $\prod_{i=1}^k B_i$ 上的显式局部平凡化。
 
-对 (1)，取 $M=\C$ 与 $k=n-1$，纤维化 \eqref{eq:ch11-fadell-neuwirth} 的纤维是挖去 $n-1$ 个点的复平面 $\C\setminus\{p_1,\dots,p_{n-1}\}\simeq\bigvee_{r=1}^{n-1} S^1$，其万有覆叠为树（可缩），故 $\pi_m=0$（$m\ge 2$）。对 $n$ 归纳（$n=1$ 时 $\mathrm{Conf}_1(\C)=\C$ 可缩），代入定理~\ref{thm:ch11-fibration-les} 的纤维化同伦长正合列立得 $\pi_m(\mathrm{Conf}_n(\C))=0$（$\forall\,m\ge 2$）；由 $n!$-叶覆叠定理~\ref{thm:ch11-abelian}(2) 知 $\mathrm{UConf}_n(\C)$ 亦非球面且诱导出短正合列 $1\to P_n\to B_n\to S_n\to 1$（该辫群恰为第~13 章纽结与链环的辫表示基础）。对 (2)，在 $\C\setminus\{p_1,\dots,p_{n-1}\}$ 上利用 $\omega_{ij}$ 的外代数关系与 Serre 谱序列在 $E_2$ 页坍塌归纳即得 Poincar\'e 多项式与 Arnold 展示。
+对 (1)，取 $M=\C$ 与 $k=n-1$，纤维化 \eqref{eq:ch11-fadell-neuwirth} 的纤维是挖去 $n-1$ 个点的复平面 $\C\setminus\{p_1,\dots,p_{n-1}\}\simeq\bigvee_{r=1}^{n-1} S^1$，圆周楔和的万有覆叠为树（可缩），故 $\pi_m=0$（$m\ge 2$）。对 $n$ 归纳（$n=1$ 时 $\mathrm{Conf}_1(\C)=\C$ 可缩），代入定理~\ref{thm:ch11-fibration-les} 的纤维化同伦长正合列立得 $\pi_m(\mathrm{Conf}_n(\C))=0$（$\forall\,m\ge 2$）；由 $n!$-叶覆叠定理~\ref{thm:ch11-abelian}(2) 知 $\mathrm{UConf}_n(\C)$ 亦非球面且诱导出短正合列 $1\to P_n\to B_n\to S_n\to 1$（该辫群恰为第~13 章纽结与链环的辫表示基础）。
+
+对 (2)，$\omega_{in}$ 是沿 $z_i-z_n$ 拉回的 $\C^\times$ 上的整生成元（$1\le i<n$）。它们限制到纤维上恰为绕各穿孔小圆的对偶基，故单值作用平凡，且这组基均存活至 $E_\infty$。由乘法性，谱序列在 $E_2$ 页坍塌，总空间的上同调作为底空间上同调的模以 $1,\omega_{1n},\ldots,\omega_{n-1,n}$ 为基。归纳即得所述多项式及无挠性。将三个对数形式通分，利用 $(z_i-z_j)+(z_j-z_k)+(z_k-z_i)=0$ 即得 Arnold 关系，因无挠而在整系数下也成立。借此关系可把含两个下标 $n$ 的乘积改写为每项至多含一个下标 $n$ 的和；由上述模基及归纳假设，再无其他独立关系。
 \end{proof}
 
 % ============================================================================
 \section{有理同伦论导引：Sullivan 极小模型}\label{sec:ch11-rational-homotopy}
 % ============================================================================
 
-球面同伦群中的有限挠部分十分复杂，但一旦与 $\Q$ 作张量积滤去全部挠元，单连通空间的\term{有理同伦类型}即可由交换微分分次代数（CDGA，参见卷四第~16 章）完全刻画。障碍在于奇异上链复形 $C^*(X;\Q)$ 的杯积仅在同调层交换，上链层并不严格分次交换；而第~3 章光滑流形上的 de Rham 复形 $(\Omega^\bullet(M),\dd)$ 虽严格分次交换，却限于实系数与光滑流形。Sullivan 的突破是用单纯形上的多项式微分形式弥合二者。
+球面同伦群中的有限挠部分十分复杂，但一旦与 $\Q$ 作张量积滤去全部挠元，有限有理型单连通空间的\term{有理同伦类型}即可由交换微分分次代数（CDGA，参见卷四第~16 章）完全刻画。障碍在于奇异上链复形 $C^*(X;\Q)$ 的杯积仅在同调层交换，上链层并不严格分次交换；而第~3 章光滑流形上的 de Rham 复形 $(\Omega^\bullet(M),\dd)$ 虽严格分次交换，却限于实系数与光滑流形。Sullivan 的突破是用单纯形上的多项式微分形式弥合二者。
 
 \begin{definition}[分段线性多项式微分形式与 Sullivan 极小模型]\label{def:ch11-sullivan}
 \idxtarget{idx:ch11-apl-forms}%
@@ -427,13 +429,13 @@
 (3) 对 $\CP^n$，取 $\omega\in A_{\mathrm{PL}}^2(\CP^n)$ 代表 $H^2(\CP^n;\Q)$ 生成元。因 $H^*(\CP^n;\Q)\iso\Q[u]/(u^{n+1})$，必有 $[\omega^{n+1}]=0$，故存在 $\xi\in A_{\mathrm{PL}}^{2n+1}(\CP^n)$ 满足 $\dd\xi=\omega^{n+1}$。置 $\varphi(u)=\omega,\varphi(x)=\xi$ 并令 $\dd u=0,\dd x=u^{n+1}\in\Lambda^{\ge 2}V$。在基 $\{u^m,u^m x\}_{m\ge 0}$ 上 $\dd(u^m x)=u^{m+n+1}$，恰将一切 $u^r$（$r\ge n+1$）消为零且不产生奇维上同调，故 $\varphi$ 为拟同构。对 $\CP^\infty$，$H^*(\CP^\infty;\Q)=\Q[u]$ 无截断关系，直接由 $(\Lambda(u_2),0)$ 建模。
 \end{proof}
 
-命题~\ref{prop:ch11-sullivan-calc}(1)--(2) 用不到十行纯代数运算便再现了 Serre 有限性定理的有理核心：对一切 $i>n$，$\pi_i(S^n)$ 全为有限群，\textbf{唯一例外}是偶维球面上的 $\pi_{4k-1}(S^{2k})$（秩为 $1$，含一个 $\Z$ 直和项，在 $k=1,2$ 时正由复与四元数 Hopf 映射生成）。
+命题~\ref{prop:ch11-sullivan-calc}(1)--(2) 结合单连通有限 CW 复形的各阶同伦群有限生成这一事实，便给出了 Serre 有限性定理的有理核心：对一切 $i>n$，$\pi_i(S^n)$ 全为有限群，\textbf{唯一例外}是偶维球面上的 $\pi_{4k-1}(S^{2k})$（秩为 $1$，含一个 $\Z$ 直和项，在 $k=1,2$ 时正由复与四元数 Hopf 映射生成）。
 
 \begin{masterbox}[两套视角贯通：几何纤维化、上同调可表性与模型范畴代数化]
 回顾本章三条主线，它们共同勾勒出“从几何到代数再回几何”的闭环：
 \begin{enumerate}
   \item \textbf{映射方向的对偶性}：同伦群 $\pi_n(X)=[S^n,X]_*$ 从球面\emph{映入} $X$，因球面自身高阶同伦结构复杂而难以直接计算；上同调 $H^n(X;G)\iso[X,K(G,n)]$ 则是从 $X$ \emph{映出}到仅在单维非平凡的 $K(G,n)$，借助胞腔与线性代数则易于计算。
-  \item \textbf{局部到整体的谱序列机制}：纤维化把复杂空间拆成底空间 $B$ 与纤维 $F$；同伦群用长正合列精确耦合（每三项相接），上同调则用 Serre 谱序列逐页逼近（微分 $\dd_r$ 精确度量空间偏离直积 $B\times F$ 的整体扭曲障碍）。
+  \item \textbf{局部到整体的谱序列机制}：纤维化把复杂空间拆成底空间 $B$ 与纤维 $F$；同伦群用长正合列精确耦合（每三项相接），上同调则用 Serre 谱序列逐页逼近（微分 $\dd_r$ 能够检测某些整体扭曲，即使各页微分全为零，仍可能有非平凡的乘法扩张）。
   \item \textbf{有理化的 Quillen 等价}：结合卷一第~17 章模型范畴与卷四第~16 章 CDGA，一旦与 $\Q$ 张量舍弃素数挠，单连通有限型空间的全部有理同伦信息便无损压缩进极小模型 $(\Lambda V,\dd)$——余下的素数挠部分，将在第~12 章的 Steenrod 代数与稳定同伦论中进一步研究。
 \end{enumerate}
 \end{masterbox}
@@ -460,7 +462,7 @@ $6$ & $0$ & $0$ & $0$ & $0$ & $0$ & $\Z$ & $\Z/2$ & $\Z/2$ \\
 \end{tabularx}
 \end{center}
 
-Hopf 映射 $\eta:S^3\to S^2$ 之所以代表 $\pi_3(S^2)\iso\Z$ 的生成元，有一个直观的三维几何刻画：对底球面 $S^2$ 上任意两个不同正则值 $p_1,p_2$，其原像纤维圆环 $F_{p_1},F_{p_2}\subset S^3$ 经球极投影 $\sigma:S^3\setminus\{N\}\to\R^3$ 变为两条互不相交的空间闭合曲线 $\gamma_1,\gamma_2\subset\R^3$，它们的 \term{Gauss 环绕数}
+Hopf 映射 $\eta:S^3\to S^2$ 之所以代表 $\pi_3(S^2)\iso\Z$ 的生成元，有一个直观的三维几何刻画：对底球面 $S^2$ 上任意两个不同正则值 $p_1,p_2$，其原像纤维圆环 $F_{p_1},F_{p_2}\subset S^3$。选取两条纤维之外的极点 $N$，经球极投影 $\sigma:S^3\setminus\{N\}\to\R^3$，两条纤维变为互不相交的空间闭合曲线 $\gamma_1,\gamma_2\subset\R^3$，它们的 \term{Gauss 环绕数}
 \[
   \lk(\gamma_1,\gamma_2)=\frac{1}{4\pi}\oint_{\gamma_1}\oint_{\gamma_2}
   \frac{(\gamma_1(s)-\gamma_2(t))\cdot(\gamma_1'(s)\times\gamma_2'(t))}{\|\gamma_1(s)-\gamma_2(t)\|^3}\,\dd s\,\dd t

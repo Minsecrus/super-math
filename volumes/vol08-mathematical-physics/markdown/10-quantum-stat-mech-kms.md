@@ -1,9 +1,9 @@
 # 第 10 章 量子统计力学、$C^*$-代数表述与 KMS 平衡态
 
 > [!TIP] 以算子代数时间演化群解析延拓定义热力学平衡与量子相变
-> 在有限维量子力学中，逆温度 $\beta$ 下的热力学平衡态由 Gibbs 密度矩阵 $\rho_\beta = e^{-\beta H}/\operatorname{Tr}(e^{-\beta H})$ 给出，体系遵循 Heisenberg 演化 $\alpha_t(A) = e^{itH} A e^{-itH}$。然而一旦进入热力学极限（格点数 $|\Lambda|\to\infty$），这一有限体表述立即遭遇根本障碍：全局能量随体积发散，Hamilton 算子 $H$ 不再作为任何单一 Hilbert 空间上的自伴算子存在，配分函数 $\operatorname{Tr}(e^{-\beta H}) = \infty$ 失去意义；更本质地，不同温度或同一低温下的不同纯相对应的 GNS 表示彼此酉不等价（有限温下通常生成无迹的 III 型 von Neumann 因子）。
+> 在有限维量子力学中，逆温度 $\beta$ 下的热力学平衡态由 Gibbs 密度矩阵 $\rho_\beta = e^{-\beta H}/\operatorname{Tr}(e^{-\beta H})$ 给出，体系遵循 Heisenberg 演化 $\alpha_t(A) = e^{itH} A e^{-itH}$。然而一旦进入热力学极限（格点数 $|\Lambda|\to\infty$），这一有限体表述立即遭遇根本障碍：有限体 Hamilton 算子通常随体积增长，不再有可直接代入 Gibbs 公式的全局算子。即便能在某个表示中用自伴算子实施时间演化，其 Boltzmann 因子也未必有有限迹。不同温度或同一低温下不同纯相的 GNS 表示可以彼此酉不等价（有限温下通常生成无迹的 III 型 von Neumann 因子）。
 >
-> 算子代数框架（衔接卷三第 13、22 章）从根本上重塑了量子统计力学：以**准局域 $C^*$-代数** ${\mathcal{A}}$ 承载全部局域可观测量，利用 **Lieb–Robinson 局域光锥**确立热力学极限下的强连续时间演化自同构群 $\alpha_t\in\operatorname{Aut}({\mathcal{A}})$；进而以复带解析延拓条件——Kubo–Martin–Schwinger（KMS）条件——直接定义热力学平衡，使无限体纯相分解、自发对称破缺、热力学第二定律（Pusz–Woronowicz 被动性）与 Tomita–Takesaki 模流 $\sigma_t^\omega = \alpha_{-\beta t}$ 汇聚于同一数学结构之中。另一方面，当有限量子系统与无限热浴弱耦合时，约化动力学在 van Hove 标度下收敛至满足完全正保迹性（CPTP）与量子细致平衡的 GKSL/Lindblad 半群，驱动任意初态不可逆地返衡至 Gibbs–KMS 稳态。
+> 算子代数框架（衔接卷三第 13、22 章）从根本上重塑了量子统计力学：以**准局域 $C^*$-代数** ${\mathcal{A}}$ 承载全部局域可观测量，利用 **Lieb–Robinson 局域光锥**确立热力学极限下的强连续时间演化自同构群 $\alpha_t\in\operatorname{Aut}({\mathcal{A}})$；进而以复带解析延拓条件——Kubo–Martin–Schwinger（KMS）条件——直接定义热力学平衡，使无限体纯相分解、自发对称破缺、热力学第二定律（Pusz–Woronowicz 被动性）与 Tomita–Takesaki 模流 $\sigma_t^\omega = \alpha_{-\beta t}$ 汇聚于同一数学结构之中。另一方面，在满足混合条件的热浴弱耦合极限中，约化动力学在 van Hove 标度下收敛至满足完全正保迹性（CPTP）与量子细致平衡的 GKSL/Lindblad 半群，在有效跃迁算子满足不可约条件时驱动任意初态返衡至 Gibbs–KMS 稳态。
 
 ## 10.1 准局域 $C^*$-代数与 Lieb–Robinson 局域光锥
 
@@ -193,7 +193,9 @@ $$
 >   \qquad \forall A\in{\mathcal{A}},\ B\in{\mathcal{A}}_\alpha. \tag{10.8}
 > $$
 >
-> 极限情形：(1) 满足 $\omega(AB)=\omega(BA)$ 的迹态称为**$0$-KMS 态**（无限高温）；(2) 对一切 $A\in D(\delta)$ 满足 $-i\,\omega(A^*\delta(A)) \ge 0$ 的态称为**基态**（ground state，亦称 $\infty$-KMS 态），等价于每个 $F_{A,B}$ 可有界全纯延拓至整个上半平面 $\operatorname{Im} z > 0$。
+> 在逆温度的两个端点，采用以下约定。
+> (1) 满足 $\omega(AB)=\omega(BA)$ 与 $\omega\circ\alpha_t=\omega$（$\forall t\in{\mathbb{R}}$）的态称为**$0$-KMS 态**（无限高温），即时间不变迹态。
+> (2) 对一切 $A\in D(\delta)$ 满足 $-i\,\omega(A^*\delta(A)) \ge 0$ 的态称为**基态**（ground state，亦称 $\infty$-KMS 态），等价于每个 $F_{A,B}$ 可有界全纯延拓至整个上半平面 $\operatorname{Im} z > 0$。
 
 先验证 KMS 条件在一般 $C^*$-动力系统上自动蕴含定态性，并在有限维矩阵代数上精确还原唯一 Gibbs 密度矩阵。
 
@@ -263,7 +265,7 @@ $$
 > 设 $({\mathcal{A}}, \alpha)$ 为含单位元可分 $C^*$-动力系统，$\beta > 0$。则全体 $\beta$-KMS 态之集 $K_\beta \subset \mathcal{S}({\mathcal{A}})$ 满足：
 >
 > 1. $K_\beta$ 是弱-$*$ 紧凸集；对准局域自旋系统（定理 10.3），任意有限体 Gibbs 态列 $\omega_\beta^{\Lambda_n}$ 的弱-$*$ 聚点均属于 $K_\beta$，故 $K_\beta \neq \emptyset$。
-> 2. $K_\beta$ 是**Choquet 单纯形**（Choquet simplex）：每个 $\omega\in K_\beta$ 均唯一表示为极端 KMS 态集 $\partial_e K_\beta$ 上的重心积分
+> 2. 若 $K_\beta\ne\emptyset$，则它是**Choquet 单纯形**（Choquet simplex）：每个 $\omega\in K_\beta$ 均唯一表示为极端 KMS 态集 $\partial_e K_\beta$ 上的重心积分
 >
 > $$
 > \omega = \int_{\partial_e K_\beta}\varphi\,\mathrm{d}\mu_\omega(\varphi). \tag{10.12}
@@ -285,8 +287,8 @@ $$
 > $$
 >
 >   则称 $\omega$ 为**被动状态**（passive state）。若对一切 $n\ge 1$，$\omega^{\otimes n}$ 在 $({\mathcal{A}}^{\otimes n}, \alpha^{\otimes n})$ 上均为被动状态，则称 $\omega$ 为**完全被动状态**（completely passive state）。
-> 2. 任意 $\beta$-KMS 态（$\beta \in (0, +\infty]$，含基态）与 $0$-KMS 迹态均为完全被动状态。
-> 3. 反之（在有限维 $\mathcal{B}({\mathcal{H}})$ 上无条件成立；在一般 $C^*$-动力系统上对完全被动态或弱聚类被动态成立），任何完全被动状态必为某个逆温度 $\beta\in[0, +\infty]$ 的 $\beta$-KMS 态（或基态）。
+> 2. 任意 $\beta$-KMS 态均为完全被动状态，包括 $\beta=0$ 的时间不变迹态和 $\beta=\infty$ 的基态。
+> 3. 反之，任何完全被动状态必为某个逆温度 $\beta\in[0,+\infty]$ 的 $\beta$-KMS 态。
 
 **证明.** (2) 若 $\omega$ 是 $\beta$-KMS 态（$0<\beta<\infty$），则 $\omega^{\otimes n}$ 仍是 $({\mathcal{A}}^{\otimes n},\alpha^{\otimes n})$ 的 $\beta$-KMS 态，故仅需证明 $\omega$ 自身满足 (10.13)。在 GNS 表示中，对任意酉元 $U\in D(\delta)$ 令 $v \coloneqq \pi_\omega(U)\Omega_\omega$（$\|v\|=1$）。由 $\pi_\omega(\delta(U))\Omega_\omega = i H_\omega \pi_\omega(U)\Omega_\omega$ 与定理 10.8 (2) 的 $\Delta = e^{-\beta H_\omega}$，有 $v\in D(S) = D(\Delta^{1/2})$ 且 $\|\Delta^{1/2}v\|^2 = \|Sv\|^2 = \|\pi_\omega(U^*)\Omega_\omega\|^2 = \omega(UU^*) = 1 = \|v\|^2$。记 $\mu_v$ 为 $\Delta$ 在 $v$ 处的谱测度，利用 $-\ln\lambda \ge 1 - \lambda$：
 
@@ -297,13 +299,32 @@ $$
   \ge \frac{1}{\beta}\bigl(\|v\|^2 - \|\Delta^{1/2}v\|^2\bigr) = 0.
 $$
 
-基态 $\beta=\infty$（$H_\omega\ge 0$）与迹态 $\beta=0$ 情形显然成立。
+基态的张量幂仍为基态，因为各副本的非负生成元之和仍非负（习题 10.3）。若 $\beta=0$，时间不变性给出 $\omega(\delta(A))=0$（$A\in D(\delta)$）。由导子法则与迹性，$W(U)\coloneqq -i\,\omega(U^*\delta(U))$ 满足 $W(UV)=W(U)+W(V)$，且对 $A=A^*\in D(\delta)$ 有
 
-(3) 下面给出有限维 ${\mathcal{H}}\cong{\mathbb{C}}^d$（$H = \sum_{k=1}^d E_k\ket{k}\bra{k}$，$E_1\le\cdots\le E_d$）的完整证明。在 (10.13) 中取 $U_\varepsilon = e^{i\varepsilon K}$（$K=K^*,\,\varepsilon\in{\mathbb{R}}$），展开至一阶得 $\varepsilon\,\operatorname{Tr}(\rho i[H, K]) + O(\varepsilon^2) \ge 0$，故 $[\rho, H]=0$，可在 $H$ 特征基下对角化 $\rho = \sum_k p_k\ket{k}\bra{k}$。取对换两能级的酉置换，由 $\operatorname{Tr}(U\rho U^* H)\ge\operatorname{Tr}(\rho H)$ 立得 $E_j < E_k \implies p_j \ge p_k$。完全被动性要求对一切 $N\ge 1$，只要 $\sum_{r=1}^N E_{j_r} < \sum_{r=1}^N E_{k_r}$ 即有 $\prod_{r=1}^N p_{j_r} \ge \prod_{r=1}^N p_{k_r}$。若存在 $E_m > E_1$ 使 $p_m = 0$ 而某 $E_j > E_1$ 有 $p_j > 0$，选正整数 $a,b$ 使 $a E_1 + b E_m < (a+b) E_j$ 即得 $0 = p_1^a p_m^b \ge p_j^{a+b} > 0$ 矛盾；故要么为基态（$\beta=\infty$），要么全部 $p_k > 0$。在全正情形下，对任意三能级 $E_i < E_j < E_k$ 及有理数 $p/q < \frac{E_k - E_j}{E_j - E_i}$（$p,q\in{\mathbb{N}}_+$），由 $p E_i + q E_k > (p+q) E_j$ 推出 $p_i^p p_k^q \le p_j^{p+q}$；双向有理逼近即得斜率常数 $\beta \coloneqq \frac{\ln p_i - \ln p_j}{E_j - E_i} = \frac{\ln p_j - \ln p_k}{E_k - E_j} \ge 0$，从而 $\rho = e^{-\beta H}/\operatorname{Tr}(e^{-\beta H})$。一般无限维情形借 GNS 谱测度卷积与弱聚类性完成同样论证。 $\blacksquare$
+$$
+W(e^{iA})=\int_0^1\omega\bigl(e^{-isA}\delta(A)e^{isA}\bigr)\,\mathrm{d} s
+  =\omega(\delta(A))=0.
+$$
+
+单位元连通分支内的 $U\in D(\delta)$ 可写成有限个这样的指数的乘积。事实上，沿连接 $I$ 与 $U$ 的酉路径细分，用 $D(\delta)$ 中的元素逼近各中间分点并取极分解的酉部（由全纯函数演算仍在 $D(\delta)$ 中），使相邻两点 $U_j,U_{j+1}$ 满足 $\|I-U_j^*U_{j+1}\|<1$，即可逐段用对数级数取 $A_j=-i\log(U_j^*U_{j+1})\in D(\delta)$。故 $W(U)=0$。张量幂仍为时间不变迹态，完全被动性随之成立。
+
+(3) 下面给出有限维 ${\mathcal{H}}\cong{\mathbb{C}}^d$（$H = \sum_{k=1}^d E_k\ket{k}\bra{k}$，$E_1\le\cdots\le E_d$）的完整证明。在 (10.13) 中取 $U_\varepsilon = e^{i\varepsilon K}$（$K=K^*,\,\varepsilon\in{\mathbb{R}}$），展开至一阶得 $\varepsilon\,\operatorname{Tr}(\rho i[H, K]) + O(\varepsilon^2) \ge 0$，故 $[\rho, H]=0$，可在 $H$ 特征基下对角化 $\rho = \sum_k p_k\ket{k}\bra{k}$。取对换两能级的酉置换，由 $\operatorname{Tr}(U\rho U^* H)\ge\operatorname{Tr}(\rho H)$ 立得 $E_j < E_k \implies p_j \ge p_k$。完全被动性要求对一切 $N\ge 1$，只要 $\sum_{r=1}^N E_{j_r} < \sum_{r=1}^N E_{k_r}$ 即有 $\prod_{r=1}^N p_{j_r} \ge \prod_{r=1}^N p_{k_r}$。
+
+若 $\omega$ 不是基态，取 $E_j>E_1$ 且 $p_j>0$。任给 $m$，取 $N$ 足够大使 $NE_1+E_m<(N+1)E_j$，则 $p_1^N p_m\ge p_j^{N+1}>0$。同一能级 $E_a=E_b$ 上，由 $NE_a+E_1<NE_b+E_j$ 得 $p_a^N p_1\ge p_b^N p_j$。取 $N$ 次方根并令 $N\to\infty$，再交换 $a,b$，得 $p_a=p_b$。
+
+令 $\beta=(\ln p_1-\ln p_d)/(E_d-E_1)\ge0$。对任意中间能级 $E_1<E_m<E_d$ 和正整数 $a,b$，比较 $aE_1+bE_d$ 与 $(a+b)E_m$，由完全被动性得
+
+$$
+\frac{a}{a+b}>\frac{E_d-E_m}{E_d-E_1}
+  \quad\Longrightarrow\quad
+  \frac{a\ln p_1+b\ln p_d}{a+b}\ge\ln p_m.
+$$
+
+反向严格不等式给出相反的布居不等式。由有理数从两侧逼近得 $\ln p_m=\ln p_1-\beta(E_m-E_1)$，故 $\rho=e^{-\beta H}/\operatorname{Tr}(e^{-\beta H})$。一般 $C^*$-动力系统的逆向结论见 Pusz–Woronowicz 定理的原证明。 $\blacksquare$
 
 #### 例 10.11（自由费米气体的 CAR 准自由 KMS 态与 Fermi–Dirac 分布）
 
-设单粒子自伴 Hamilton 算子 $h$ 作用于 ${\mathfrak{h}}$，化学势 $\mu\in{\mathbb{R}}$，在 CAR 代数 ${\mathcal{A}}_{\mathrm{CAR}}({\mathfrak{h}})$ 上定义准自由动力学 $\alpha_t(a^*(f)) \coloneqq a^*(e^{it(h-\mu)} f)$。对 $\beta > 0$，由 (10.8) 与反对易关系 (10.2) 得
+设单粒子自伴 Hamilton 算子 $h$ 作用于 ${\mathfrak{h}}$，化学势 $\mu\in{\mathbb{R}}$，在 CAR 代数 ${\mathcal{A}}_{\mathrm{CAR}}({\mathfrak{h}})$ 上定义准自由动力学 $\alpha_t(a^*(f)) \coloneqq a^*(e^{it(h-\mu)} f)$。对 $\beta > 0$，先取 $h$ 的有界谱区间内的 $f,g$。由 (10.8) 与反对易关系 (10.2) 得
 
 $$
 \omega_\beta\bigl(a^*(f) a(g)\bigr)
@@ -311,11 +332,11 @@ $$
   = \langle e^{-\beta(h-\mu)}g, f\rangle_{\mathfrak{h}} - \omega_\beta\bigl(a^*(f)a(e^{-\beta(h-\mu)}g)\bigr),
 $$
 
-唯一解得**准自由 $\beta$-KMS 态**的两点函数 $\omega_\beta(a^*(f)a(g)) = \langle g, (I + e^{\beta(h-\mu)})^{-1} f\rangle_{\mathfrak{h}}$，高阶关联按 Wick 行列式展开。对自由费米气体 $E_k = \frac{\hbar^2|k|^2}{2m}$，单模占据数恰为 Fermi–Dirac 分布 $n_k = (e^{\beta(E_k-\mu)}+1)^{-1}$，且对一切 $\mu\in{\mathbb{R}}$ 平衡态唯一。相反，自由玻色子（CCR/Weyl 代数）对应 Bose–Einstein 分布 $(e^{\beta(E_k-\mu)}-1)^{-1}$，要求 $\mu \le \inf\operatorname{Spec}(h) = 0$；当空间维数 $\nu \ge 3$ 且粒子密度超临界时，在 $\mu\to 0^-$ 发生 Bose–Einstein 凝聚，$K_\beta$ 出现 $U(1)$ 规范对称性自发破缺的无穷多极端纯相。
+解出两点函数后由连续性延拓到任意 $f,g\in{\mathfrak{h}}$，得**准自由 $\beta$-KMS 态**的两点函数 $\omega_\beta(a^*(f)a(g)) = \langle g, (I + e^{\beta(h-\mu)})^{-1} f\rangle_{\mathfrak{h}}$，高阶关联按 Wick 行列式展开。对自由费米气体 $E_k = \frac{\hbar^2|k|^2}{2m}$，单模占据数恰为 Fermi–Dirac 分布 $n_k = (e^{\beta(E_k-\mu)}+1)^{-1}$，且对一切 $\mu\in{\mathbb{R}}$ 平衡态唯一。相反，自由玻色子（CCR/Weyl 代数）对应 Bose–Einstein 分布 $(e^{\beta(E_k-\mu)}-1)^{-1}$，要求 $\mu \le \inf\operatorname{Spec}(h) = 0$；当空间维数 $\nu \ge 3$ 且粒子密度超临界时，在 $\mu\to 0^-$ 发生 Bose–Einstein 凝聚，$K_\beta$ 出现 $U(1)$ 规范对称性自发破缺的无穷多极端纯相。
 
 ## 10.3 量子开放系统：CPTP 半群与 GKSL/Lindblad 方程
 
-当有限维量子系统 $S$（${\mathcal{H}}_S\cong{\mathbb{C}}^d$）与无限热浴耦合时，对环境求偏迹后的约化动力学不再是可逆酉群，而是保持完全正性与迹的耗散量子动力学半群。
+设有限维系统 $S$（${\mathcal{H}}_S\cong{\mathbb{C}}^d$）与热浴的初态为乘积态，热浴初态固定。消去热浴自由度后，每个时刻的约化演化都完全正且保迹。热浴可能保留系统过去的信息，因此这些映射通常不满足半群律。以下研究 Markov 极限中出现的量子动力学半群。
 
 > [!NOTE] 定义 10.12（完全正保迹映射与量子动力学半群）
 > 设 $\mathcal{E}:\mathcal{B}({\mathcal{H}}_S)\to\mathcal{B}({\mathcal{H}}_S)$ 为线性映射。
@@ -367,7 +388,7 @@ $$
 > 则称 ${\mathcal{L}}^*$ 关于 $\sigma$ 满足**GNS（相应地，KMS）量子细致平衡条件**（quantum detailed balance, QDB）。由 (10.16) 取 $A=I$ 立得 ${\mathcal{L}}(\sigma)=0$；且 GNS-QDB 蕴含 $\mathcal{D}^*$ 与模流 $\sigma_t^\sigma(A)=\sigma^{it} A\sigma^{-it}$ 对易并自动蕴含 KMS-QDB。
 
 > [!IMPORTANT] 定理 10.15（弱耦合 Davies 极限与返衡定理）
-> 设有限系统 $S$（Hamilton 算子 $H_S$）与处于 $\beta$-KMS 态 $\omega_B$ 的无限热浴 $B$ 经弱耦合 $H_\lambda = H_S + H_B + \lambda\sum_\alpha S_\alpha\otimes B_\alpha$（$S_\alpha=S_\alpha^*,\,B_\alpha=B_\alpha^*,\,\omega_B(B_\alpha)=0$）相互作用，且热浴关联 $h_{\alpha\gamma}(t) \coloneqq \omega_B(\alpha_t^B(B_\alpha) B_\gamma)$ 满足 $\int_{\mathbb{R}} (1+|t|)|h_{\alpha\gamma}(t)|\,\mathrm{d} t < \infty$。按 Bohr 跃迁频率分解 $S_\alpha(\omega) \coloneqq \sum_{E'-E=\omega} P_E S_\alpha P_{E'}$（故 $e^{itH_S} S_\alpha(\omega) e^{-itH_S} = e^{-i\omega t} S_\alpha(\omega)$ 且 $S_\alpha(-\omega) = S_\alpha(\omega)^*$），记谱密度 $\widehat{h}_{\alpha\gamma}(\omega) \coloneqq \int_{\mathbb{R}} e^{i\omega t} h_{\alpha\gamma}(t)\,\mathrm{d} t$。则：
+> 设有限系统 $S$（Hamilton 算子 $H_S$）与处于 $\beta$-KMS 态 $\omega_B$（$0<\beta<\infty$）的无限热浴 $B$ 经弱耦合 $H_\lambda = H_S + H_B + \lambda\sum_\alpha S_\alpha\otimes B_\alpha$（$S_\alpha=S_\alpha^*,\,B_\alpha=B_\alpha^*,\,\omega_B(B_\alpha)=0$）相互作用。取乘积初态 $\rho_S(0)\otimes\omega_B$。考虑有界耦合算子 $B_\alpha$ 的准自由热浴模型，假定这些算子的多时关联满足 Wick 配对法则，且两点关联 $h_{\alpha\gamma}(t) \coloneqq \omega_B(\alpha_t^B(B_\alpha) B_\gamma)$ 满足 $\int_{\mathbb{R}} (1+|t|)|h_{\alpha\gamma}(t)|\,\mathrm{d} t < \infty$。按 Bohr 跃迁频率分解 $S_\alpha(\omega) \coloneqq \sum_{E'-E=\omega} P_E S_\alpha P_{E'}$（故 $e^{itH_S} S_\alpha(\omega) e^{-itH_S} = e^{-i\omega t} S_\alpha(\omega)$ 且 $S_\alpha(-\omega) = S_\alpha(\omega)^*$），记谱密度 $\widehat{h}_{\alpha\gamma}(\omega) \coloneqq \int_{\mathbb{R}} e^{i\omega t} h_{\alpha\gamma}(t)\,\mathrm{d} t$。则：
 >
 > 1. **Davies 弱耦合极限**：在重标时间 $\tau = \lambda^2 t$ 下，令 $\lambda\to 0$，相互作用绘景约化态 $\widetilde{\rho}_S^\lambda(\tau/\lambda^2)$ 在紧 $\tau$-区间上一致收敛至 GKSL 半群 $e^{\tau{\mathcal{L}}_D}(\rho_S(0))$，其**Davies 生成元**为
 >
@@ -386,9 +407,16 @@ $$
 > $$
 >
 >   由此 ${\mathcal{L}}_D^*$ 关于 $\rho_\beta = e^{-\beta H_S}/Z$ 严格满足 GNS 量子细致平衡，且 ${\mathcal{L}}_D(\rho_\beta) = 0$。
-> 3. **返衡（Return to Equilibrium）与 Spohn 熵产生**：若不可约条件 $\{H_S, S_\alpha(\omega) : \widehat{h}(\omega)\neq 0\}' = {\mathbb{C}} I$ 成立，则 $\rho_\beta$ 为唯一稳态；存在谱隙 $\lambda_1 > 0$ 使任意初态满足 $\|\mathcal{E}_\tau(\rho(0)) - \rho_\beta\|_1 \le C e^{-\lambda_1\tau}$，且相对熵沿轨迹单调递减，满足 Spohn 熵产生不等式 $-\frac{\mathrm{d}}{\mathrm{d}\tau} S_{\mathrm{rel}}(\rho(\tau)\mid\rho_\beta) \ge 0$。
+> 3. **返衡（Return to Equilibrium）与 Spohn 熵产生**。对每个 $\omega$ 作谱分解 $\widehat h(\omega)=\sum_r \gamma_{\omega r} u_{\omega r}u_{\omega r}^*$，只保留 $\gamma_{\omega r}>0$ 的项。定义有效跃迁算子
+>
+> $$
+> L_{\omega r}\coloneqq\sqrt{\gamma_{\omega r}}\sum_\alpha
+>        \overline{(u_{\omega r})_\alpha}\, S_\alpha(\omega).
+> $$
+>
+>   若 $\{L_{\omega r},L_{\omega r}^*:\omega,r\}'={\mathbb{C}} I$，则 $\rho_\beta$ 是唯一稳态，且存在 $C,\lambda_1>0$ 使任意初态满足 $\|e^{\tau{\mathcal{L}}_D}(\rho(0))-\rho_\beta\|_1\le C e^{-\lambda_1\tau}$。相对熵沿轨迹单调不增，满足 Spohn 熵产生不等式 $-\frac{\mathrm{d}}{\mathrm{d}\tau} S_{\mathrm{rel}}(\rho(\tau)\mid\rho_\beta)\ge 0$。
 
-**证明（KMS 频域对称性与 GNS 细致平衡严格验证）.** 式 (10.17) 的弱耦合极限由 Dyson 展开结合 Riemann–Lebesgue 引理消去非共振快振荡交叉项证得。对 (2)，由热浴 $\beta$-KMS 条件 (10.7)，记 $F_{\gamma,\alpha}(z)$ 满足 $F_{\gamma,\alpha}(t) = h_{\gamma\alpha}(-t)$ 与 $F_{\gamma,\alpha}(t+i\beta) = h_{\alpha\gamma}(t)$。在闭带 $\overline{S_\beta}$ 上沿水平轮廓平移 $t\mapsto s - i\beta$，得
+**证明（KMS 频域对称性与 GNS 细致平衡严格验证）.** (1) 引用 Davies 弱耦合极限定理。Wick 展开使高阶关联可由两点关联控制，重标时间下不同 Bohr 频率的交叉项因快速振荡而消失。对 (2)，由热浴 $\beta$-KMS 条件 (10.7)，记 $F_{\gamma,\alpha}(z)$ 满足 $F_{\gamma,\alpha}(t) = h_{\gamma\alpha}(-t)$ 与 $F_{\gamma,\alpha}(t+i\beta) = h_{\alpha\gamma}(t)$。在闭带 $\overline{S_\beta}$ 上沿水平轮廓平移 $t\mapsto s - i\beta$，得
 
 $$
 \widehat{h}_{\alpha\gamma}(\omega)
@@ -408,11 +436,29 @@ $$
 \end{aligned}
 $$
 
-反交换子项亦直接对称，故 $\langle A, \mathcal{D}_D^*(B)\rangle_{\mathrm{GNS}} = \langle \mathcal{D}_D^*(A), B\rangle_{\mathrm{GNS}}$ 且 ${\mathcal{L}}_D(\rho_\beta)=0$。对 (3)，在 GNS 空间上 $\mathcal{D}_D^*$ 为负半定自伴算子，其核由与全部 $S_\alpha(\omega)$（$\widehat{h}(\omega)\neq 0$）对易之元组成；结合不可约条件得 $\ker({\mathcal{L}}_D^*) = {\mathbb{C}} I$，即 $0$ 为单重特征值、其余特征值实部严格为负，导出指数返衡。最后由 CPTP 相对熵单调性 $S_{\mathrm{rel}}(\mathcal{E}_\delta(\rho)\mid\rho_\beta) \le S_{\mathrm{rel}}(\rho\mid\rho_\beta)$ 令 $\delta\to 0^+$ 即得 Spohn 不等式。 $\blacksquare$
+反交换子项亦直接对称，故 $\langle A, \mathcal{D}_D^*(B)\rangle_{\mathrm{GNS}} = \langle \mathcal{D}_D^*(A), B\rangle_{\mathrm{GNS}}$ 且 ${\mathcal{L}}_D(\rho_\beta)=0$。
+
+对 (3)，将谱分解代入 (10.17) 即得以 $L_{\omega r}$ 为跃迁算子的 GKSL 形式。展开 ${\mathcal{L}}_D^*(A^*A)-{\mathcal{L}}_D^*(A^*)A-A^*{\mathcal{L}}_D^*(A)$，对不变态 $\rho_\beta$ 取期望，得
+
+$$
+-2\operatorname{Re}\langle A,{\mathcal{L}}_D^*(A)\rangle_{\mathrm{GNS}}
+    =\sum_{\omega,r}\|[L_{\omega r},A]\|_{\mathrm{GNS}}^2.
+$$
+
+左端等于 $-2\langle A,\mathcal{D}_D^*(A)\rangle_{\mathrm{GNS}}$，因为 $H_{\mathrm{LS}}$ 与 $\rho_\beta$ 对易。故 $-\mathcal{D}_D^*$ 自伴且非负。若 $A$ 在其核中，则 $A^*$ 也在核中。对二者应用上式，由 $\rho_\beta$ 忠实知 $A$ 与所有 $L_{\omega r}$ 及其伴随对易，故 $A$ 为标量。
+
+于是 $-\mathcal{D}_D^*$ 在 $I^\perp=\{A:\operatorname{Tr}(\rho_\beta A)=0\}$ 上有严格正下界 $\lambda_1$。此空间在 $e^{\tau{\mathcal{L}}_D^*}$ 下不变，故对其中的 $A$，令 $A_\tau=e^{\tau{\mathcal{L}}_D^*}(A)$ 即得
+
+$$
+\frac{\mathrm{d}}{\mathrm{d}\tau}\|A_\tau\|_{\mathrm{GNS}}^2
+  \le -2\lambda_1\|A_\tau\|_{\mathrm{GNS}}^2.
+$$
+
+积分后由对偶性及有限维范数等价性得所述指数返衡估计，稳态唯一性随之成立。最后对 $\rho(\tau)$ 与 $\rho_\beta$ 同施 CPTP 映射 $e^{s{\mathcal{L}}_D}$，由相对熵单调性知 $S_{\mathrm{rel}}(\rho(\tau+s)\mid\rho_\beta)\le S_{\mathrm{rel}}(\rho(\tau)\mid\rho_\beta)$，取右导数即得 Spohn 不等式。 $\blacksquare$
 
 #### 例 10.16（热浴耦合双能级量子比特的 Davies 弛豫与 KMS 边界检验）
 
-考虑二能级量子比特 $H_S = \frac{\omega_0}{2}\sigma_z$（$\omega_0 > 0$），通过 $\sigma_x = \sigma_+ + \sigma_-$（$\sigma_\pm = \frac{1}{2}(\sigma_x\pm i\sigma_y)$）弱耦合于逆温度 $\beta$ 热浴，并附加纯退相位 $L_z = \sqrt{\gamma_\phi/2}\,\sigma_z$。因 $[H_S, \sigma_-] = -\omega_0\sigma_-$，Davies 主方程 (10.17) 给出跃迁算子 $L_- = \sqrt{\gamma_\downarrow}\,\sigma_-$ 与 $L_+ = \sqrt{\gamma_\uparrow}\,\sigma_+$，速率严格满足 KMS 细致平衡比 $\gamma_\uparrow = e^{-\beta\omega_0}\gamma_\downarrow$。在 Bloch 球坐标 $\rho(t) = \frac{1}{2}(I + r_x\sigma_x + r_y\sigma_y + r_z\sigma_z)$ 下，方程精确解耦为
+考虑二能级量子比特 $H_S = \frac{\omega_0}{2}\sigma_z$（$\omega_0 > 0$），通过 $\sigma_x = \sigma_+ + \sigma_-$（$\sigma_\pm = \frac{1}{2}(\sigma_x\pm i\sigma_y)$）弱耦合于逆温度 $\beta$ 热浴，并附加纯退相位 $L_z = \sqrt{\gamma_\phi/2}\,\sigma_z$。因 $[H_S, \sigma_-] = -\omega_0\sigma_-$，Davies 主方程 (10.17) 给出跃迁算子 $L_- = \sqrt{\gamma_\downarrow}\,\sigma_-$ 与 $L_+ = \sqrt{\gamma_\uparrow}\,\sigma_+$，速率严格满足 KMS 细致平衡比 $\gamma_\uparrow = e^{-\beta\omega_0}\gamma_\downarrow$。回到 Schrödinger 绘景并略去 Lamb 移位，在 Bloch 球坐标 $\rho(t) = \frac{1}{2}(I + r_x\sigma_x + r_y\sigma_y + r_z\sigma_z)$ 下，方程精确解耦为
 
 $$
 \dot{r}_z = -T_1^{-1}\bigl(r_z - r_z^{\mathrm{eq}}\bigr),
@@ -505,7 +551,11 @@ def rel_entropy(rho, sig):
 
 s_vals, dists = [], []
 for t in np.linspace(0.0, 12.0, 61):
-    rt = (expm(t * L_sup) @ rho0.reshape(-1)).reshape(2, 2)
+    channel = expm(t * L_sup)
+    choi = channel.reshape(2, 2, 2, 2).transpose(0, 2, 1, 3) / 2
+    assert np.min(np.linalg.eigvalsh(choi.reshape(4, 4))) > -1e-12
+    assert np.allclose(np.trace(choi, axis1=0, axis2=2), I2 / 2, atol=1e-12, rtol=0)
+    rt = (channel @ rho0.reshape(-1)).reshape(2, 2)
     rt = 0.5 * (rt + rt.conj().T)
     assert np.min(np.linalg.eigvalsh(rt)) > -1e-12
     assert abs(np.trace(rt) - 1.0) < 1e-12
@@ -538,9 +588,9 @@ for t in [0.0, 0.7, 1.9]:
 数值验证显示：临界 TFIM 的前沿传播速度 $v_{\mathrm{num}} = 2.000$（$R^2 = 1.0000$），精确吻合 Jordan–Wigner 群速度 $v_{\mathrm{JW}} = 2.0$ 并远低于上界 $v_{\mathrm{LR}} \approx 23.66$；量子比特的相对熵严格单调衰减、迹距离收敛至 $10^{-4}$ 以下，且 GNS 细致平衡与 KMS 解析边界恒等式均在 $10^{-12}$ 机器精度内成立。
 
 > [!WARNING] 量子统计力学与开放系统中的三类典型概念误区
-> 1. **将有限体 Gibbs 密度矩阵直接外推至无限体**：热力学极限中全局 Hamilton 算子发散、$\operatorname{Tr}(e^{-\beta H})=\infty$，不同温度或纯相对应的 GNS 表示酉不等价（有限温常生成无迹 III 型因子）。无限体平衡态必须由 KMS 解析带条件而非公式 $e^{-\beta H}/Z$ 定义。
+> 1. **将有限体 Gibbs 密度矩阵直接外推至无限体**。热力学极限中的时间演化可以在不同的 GNS 表示中由不同的自伴算子实施。一般无法用同一个有有限配分函数的 Hamilton 算子描述各个纯相，KMS 条件则可直接在准局域代数上表述。
 > 2. **混淆正映射（P）与完全正映射（CP）**：开放系统动力学须在与任意未耦合辅助系统纠缠时仍保持联合态正定（矩阵转置正但非 CP）。非旋转波近似的 Redfield 方程在短时可违背 Kossakowski 矩阵半正定性而出现负特征值，唯有 GKSL 形式保证对一切 $t\ge 0$ 严格 CPTP。
-> 3. **将单副本被动性等同于热力学平衡**：单副本被动态仅要求能级布居随能量单调非增（$d\ge 3$ 存在大量非 Gibbs 被动态）；但对多个独立副本联合施加全局酉循环操作时，非 Gibbs 态均可通过高维能级重排提取净功，故热力学第二定律严格等价于完全被动性即 KMS 条件。
+> 3. **将单副本被动性等同于热力学平衡**。有限维被动态与 Hamilton 算子对易，且能级布居随能量升高而不增。若这样的态既非基态，也不具有任何有限逆温度 $\beta\ge0$ 下的 Gibbs 分布，则对足够多的独立副本联合施加酉循环操作，仍能提取净功。
 
 > [!NOTE] 代数统计力学、模理论与开放量子系统的跨卷结构图谱
 > 本章建立起从微观局域相互作用到宏观平衡态、相变与不可逆热弛豫的统一算子代数架构：
@@ -554,7 +604,7 @@ for t in [0.0, 0.7, 1.9]:
 1. **10.1** **[基础]**  设 ${\mathcal{H}} \cong {\mathbb{C}}^d$（$d<\infty$），$H = H^*\in M_d({\mathbb{C}})$，$\alpha_t(A) = e^{itH} A e^{-itH}$。不直接引用命题 10.7 (2)，在 $H$ 的特征基下逐矩阵元检验 $\beta$-KMS 解析边界条件 (10.7)，独立证明唯一满足 $\beta$-KMS 条件的态是 Gibbs 态 $\rho_\beta = e^{-\beta H}/\operatorname{Tr}(e^{-\beta H})$，并验证对任意 $A,B\in M_d({\mathbb{C}})$ 其关联函数在闭带 $\overline{S_\beta}$ 上满足最大模界 $\sup_{z\in\overline{S_\beta}}|F_{A,B}(z)| \le \|A\|\,\|B\|$。
 2. **10.2** **[基础]**  在 CAR 代数 ${\mathcal{A}}_{\mathrm{CAR}}({\mathfrak{h}})$ 上取具有离散谱 $h e_k = \varepsilon_k e_k$ 的自由费米气体动力学 $\alpha_t(a_k^*) = e^{it(\varepsilon_k - \mu)} a_k^*$（$a_k \coloneqq a(e_k)$）。直接由 $\beta$-KMS 条件与正则反对易关系 $\{a_k, a_l^*\} = \delta_{kl} I$ 推导单模两点占据数 $\omega_\beta(a_k^* a_k) = (e^{\beta(\varepsilon_k-\mu)}+1)^{-1}$ 并证明交叉关联 $\omega_\beta(a_k^* a_l) = 0$（$\varepsilon_k \neq \varepsilon_l$）；进而改用玻色正则对易关系 $[b_k, b_l^*] = \delta_{kl} I$ 重复同样推导，说明 Bose–Einstein 分布与化学势约束 $\mu < \inf_k \varepsilon_k$ 的代数来源。
 3. **10.3** **[进阶]**  设 $\omega$ 为 $C^*$-动力系统 $({\mathcal{A}}, \alpha)$ 的基态（$\beta = \infty$ KMS 态，即对一切 $A\in D(\delta)$ 有 $-i\,\omega(A^*\delta(A)) \ge 0$）。证明：(1) $\omega$ 为时间不变态，且其 GNS 酉群生成元 $H_\omega$ 满足 $H_\omega \ge 0$ 及 $H_\omega\Omega_\omega = 0$；(2) $\omega$ 满足 Pusz–Woronowicz 被动性条件 (10.13)；(3) 对任意 $n\ge 1$，张量积态 $\omega^{\otimes n}$ 仍是 $({\mathcal{A}}^{\otimes n}, \alpha^{\otimes n})$ 的基态，从而 $\omega$ 满足完全被动性。
-4. **10.4** **[进阶]**  考虑单量子比特（$H_S = \frac{\omega_0}{2}\sigma_z$）上的两个基本 GKSL 耗散通道：(1) 纯退相位 ${\mathcal{L}}_\phi(\rho) = \frac{\gamma_\phi}{2}(\sigma_z\rho\sigma_z - \rho)$；(2) 广义振幅阻尼 ${\mathcal{L}}_{\mathrm{amp}}(\rho) = \gamma_\downarrow(\sigma_-\rho\sigma_+ - \frac{1}{2}\{\sigma_+\sigma_-,\rho\}) + \gamma_\uparrow(\sigma_+\rho\sigma_- - \frac{1}{2}\{\sigma_-\sigma_+,\rho\})$（$\gamma_\phi,\gamma_\downarrow,\gamma_\uparrow \ge 0$）。分别显式求解 $\mathcal{E}_t = e^{t{\mathcal{L}}}$，写出其 Kraus 算子与 Choi 矩阵 $C_{\mathcal{E}_t}$ 验证对一切 $t\ge 0$ 为 CPTP；并证明 $\rho_\beta = e^{-\beta H_S}/\operatorname{Tr}(e^{-\beta H_S})$ 为 ${\mathcal{L}}_{\mathrm{amp}}$ 稳态当且仅当 $\gamma_\uparrow/\gamma_\downarrow = e^{-\beta\omega_0}$，同时直接验证该条件下 ${\mathcal{L}}_{\mathrm{amp}}^*$ 满足 GNS 量子细致平衡。
+4. **10.4** **[进阶]**  考虑单量子比特（$H_S = \frac{\omega_0}{2}\sigma_z$）上的两个基本 GKSL 耗散通道：(1) 纯退相位 ${\mathcal{L}}_\phi(\rho) = \frac{\gamma_\phi}{2}(\sigma_z\rho\sigma_z - \rho)$；(2) 广义振幅阻尼 ${\mathcal{L}}_{\mathrm{amp}}(\rho) = \gamma_\downarrow(\sigma_-\rho\sigma_+ - \frac{1}{2}\{\sigma_+\sigma_-,\rho\}) + \gamma_\uparrow(\sigma_+\rho\sigma_- - \frac{1}{2}\{\sigma_-\sigma_+,\rho\})$（$\gamma_\phi,\gamma_\downarrow,\gamma_\uparrow \ge 0$）。分别显式求解 $\mathcal{E}_t = e^{t{\mathcal{L}}}$，写出其 Kraus 算子与 Choi 矩阵 $C_{\mathcal{E}_t}$ 验证对一切 $t\ge 0$ 为 CPTP；并证明 $\rho_\beta = e^{-\beta H_S}/\operatorname{Tr}(e^{-\beta H_S})$ 为 ${\mathcal{L}}_{\mathrm{amp}}$ 稳态当且仅当 $\gamma_\uparrow = e^{-\beta\omega_0}\gamma_\downarrow$，同时直接验证该条件下 ${\mathcal{L}}_{\mathrm{amp}}^*$ 满足 GNS 量子细致平衡。
 5. **10.5** **[挑战]**  考虑一维格点 ${\mathbb{Z}}$ 上的短程量子自旋链，仅含单点项 $\Phi(\{j\})$ 与近邻键项 $\Phi(\{j,j+1\})$ 且 $\sup_{j\in{\mathbb{Z}}}\|\Phi(\{j,j+1\})\| \le J$。对任意 $A\in{\mathcal{A}}_{\{0\}}$ 与 $B\in{\mathcal{A}}_{\{r\}}$（$r\ge 1$），先将所有单点项 $H_0 = \sum_j\Phi(\{j\})$ 吸收进相互作用绘景以保持单点支集，再对近邻键项施行有限步 Dyson 迭代展开，严格证明与单点场强无关的显式 Lieb–Robinson 界
 
 $$
@@ -563,5 +613,5 @@ $$
     \le 2\|A\|\,\|B\|\,\frac{(6J|t|)^r}{r!}\,e^{6J|t|},
 $$
 
-  并说明当 $r > 6eJ|t|$ 时对易子呈现比普通指数更强的阶乘超指数衰减。
+  并说明当 $t$ 固定、$r\to\infty$ 时，对易子范数的上界为何比任意指数都衰减得快。
 6. **10.6** **[编程]**  编写自包含 Python（NumPy）程序，在 $L=8$ 的一维非可积自旋链 $H = -\sum_{j=0}^{L-2}\sigma_j^z\sigma_{j+1}^z - h_x\sum_{j=0}^{L-1}\sigma_j^x - h_z\sum_{j=0}^{L-1}\sigma_j^z$（取 $h_x=1.05,\, h_z=0.5$）上精确对角化并计算：(1) 基态与 Néel 乘积态 $\ket{01010101}$ 淬火演化下，子系统 $A=\{0,\dots,\ell-1\}$（$\ell=1,2,3,4$）的二分纠缠熵 $S_A(t)$，对比基态一维面积律与淬火长时体积律；(2) 非局域海森堡算子 $\alpha_t(\sigma_0^z)$ 经 Hilbert–Schmidt 归一向量化后的二分算子纠缠熵 $S_{\mathrm{op}}(\ell, t)$；以断言验证 $S_{\mathrm{op}}(\ell,0)=0$、短时受局域光锥约束（$t=0.5$ 时深切口 $\ell=3,4$ 近零）以及长时呈现随 $\ell$ 线性递增的体积律增长（逼近理论极大值 $\ell\ln 4$）。

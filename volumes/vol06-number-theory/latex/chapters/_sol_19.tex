@@ -100,11 +100,11 @@
 \begin{solution}[\ref{ex:ch19-4}]
   将 $\overline{\mathcal{E}} = (\Z^2, \|\cdot\|)$ 等距嵌入标准欧氏平面 $(\R^2, \|\cdot\|_2)$ 为二维格 $L$，其基本域余体积满足 $\operatorname{covol}(L) = e^{-\widehat{\deg}(\overline{\mathcal{E}})}$，单位圆盘 $B = \{x \in \R^2 : \|x\|_2 \le 1\}$ 的面积为 $\Vol(B) = \pi$。记 $N \coloneqq \#(L \cap B)$，则 $h^0(\overline{\mathcal{E}}) = \ln N$。
 
-  \textbf{第一步（利用 Minkowski 第二定理证第一个下界）}：因 $0 \in L \cap B$，平凡有 $N \ge 1$，故 $h^0(\overline{\mathcal{E}}) \ge 0$。取实现逐次极小 $\lambda_1 \le \lambda_2$ 的两个线性无关格向量 $v_1, v_2 \in L$（满足 $\|v_1\| = \lambda_1,\ \|v_2\| = \lambda_2$）。注意对任意非零整向量 $v \in L$ 均有 $\|v\| \ge \lambda_1$，故任意秩 $1$ 饱和子丛 $\Z v$ 的斜率为 $-\ln\|v\| \le -\ln\lambda_1$，从而 $\widehat{\mu}_{\max}(\overline{\mathcal{E}}) = -\ln\lambda_1$（即 $1/\lambda_1 = e^{\widehat{\mu}_{\max}(\overline{\mathcal{E}})}$）。
+  \textbf{第一步（利用 Minkowski 第二定理证第一个下界）}：因 $0 \in L \cap B$，平凡有 $N \ge 1$，故 $h^0(\overline{\mathcal{E}}) \ge 0$。取实现逐次极小 $\lambda_1 \le \lambda_2$ 的两个线性无关格向量 $v_1, v_2 \in L$（满足 $\|v_1\| = \lambda_1,\ \|v_2\| = \lambda_2$）。注意对任意非零整向量 $v \in L$ 均有 $\|v\| \ge \lambda_1$，故任意秩 $1$ 饱和子丛 $\Z v$ 的斜率为 $-\ln\|v\| \le -\ln\lambda_1$，从而 $\widehat{\mu}_{\mathrm{line}}(\overline{\mathcal{E}}) = -\ln\lambda_1$（即 $1/\lambda_1 = e^{\widehat{\mu}_{\mathrm{line}}(\overline{\mathcal{E}})}$）。
 
   先验证初等不等式：对一切非负实数 $x \ge 0$，置 $m = \lfloor x \rfloor \in \Z_{\ge 0}$，必有 $2\lfloor x \rfloor + 1 = 2m + 1 \ge m + 1 > x$。
   \begin{itemize}[leftmargin=1.6em]
-    \item 考察一维链 $\{k v_1 : k \in \Z,\ |k| \le \lfloor 1/\lambda_1\rfloor\} \subseteq L \cap B$，点数为 $2\lfloor 1/\lambda_1\rfloor + 1 > 1/\lambda_1 = e^{\widehat{\mu}_{\max}(\overline{\mathcal{E}})}$，取对数即得 $h^0(\overline{\mathcal{E}}) \ge \widehat{\mu}_{\max}(\overline{\mathcal{E}})$。
+    \item 考察一维链 $\{k v_1 : k \in \Z,\ |k| \le \lfloor 1/\lambda_1\rfloor\} \subseteq L \cap B$，点数为 $2\lfloor 1/\lambda_1\rfloor + 1 > 1/\lambda_1 = e^{\widehat{\mu}_{\mathrm{line}}(\overline{\mathcal{E}})}$，取对数即得 $h^0(\overline{\mathcal{E}}) \ge \widehat{\mu}_{\mathrm{line}}(\overline{\mathcal{E}})$。
     \item 考察二维格盒 $\{k_1 v_1 + k_2 v_2 : |k_i| \le \lfloor \frac{1}{2\lambda_i}\rfloor\}$：由三角不等式，其中每个向量满足 $\|k_1 v_1 + k_2 v_2\| \le |k_1|\lambda_1 + |k_2|\lambda_2 \le \frac{1}{2} + \frac{1}{2} = 1$，故全部落入 $L \cap B$；由 $v_1, v_2$ 线性无关，这些格点互异。利用上述初等不等式并代入第~7 章二维 Minkowski 第二定理 $\lambda_1\lambda_2 \le 2^2\frac{\operatorname{covol}(L)}{\Vol(B)} = \frac{4}{\pi}e^{-\widehat{\deg}(\overline{\mathcal{E}})}$, 得到
     \[
       N \ge \left(2\left\lfloor\frac{1}{2\lambda_1}\right\rfloor + 1\right)\left(2\left\lfloor\frac{1}{2\lambda_2}\right\rfloor + 1\right)
@@ -121,11 +121,13 @@
     = \int_{\R^2} \mathbf{1}_{\frac{1}{2}B}(y)\,\dd y
     = \frac{\pi}{4}.
   \]
-  由积分中值原理，必存在平移点 $x_0 \in D$ 使有限集 $S \coloneqq (x_0 + L) \cap \frac{1}{2}B$ 的基数满足
+  因此存在 $x_0 \in D$ 使有限集 $S \coloneqq (x_0 + L) \cap \frac{1}{2}B$ 的基数满足
   \[
     \# S \ge \frac{\pi/4}{\Vol(D)} = \frac{\pi}{4}\, e^{\widehat{\deg}(\overline{\mathcal{E}})}.
   \]
-  固定一点 $u_0 \in S$（若 $\# S = 0$ 则下界为负平凡成立，事实上 $\frac{\pi}{4}e^{\widehat{\deg}} > 0$ 迫使 $\# S \ge 1$）。对一切 $u \in S$，显然 $u - u_0 \in L$ 且由三角不等式有 $\|u - u_0\| \le \|u\| + \|u_0\| \le \frac{1}{2} + \frac{1}{2} = 1$，故 $u - u_0 \in L \cap B$。因映射 $u \mapsto u - u_0$ 单射，立得 $N \ge \# S \ge \frac{\pi}{4} e^{\widehat{\deg}(\overline{\mathcal{E}})}$，取对数即证 $h^0(\overline{\mathcal{E}}) \ge \widehat{\deg}(\overline{\mathcal{E}}) + \ln\frac{\pi}{4}$。
+  取 $u_0\in S$。同一格陪集内的两点之差属于 $L$，而 $\tfrac12 B$ 的直径为 $1$，故 $S-u_0\subseteq L\cap B$。于是 $N\ge\#S$，取对数即得 $h^0(\overline{\mathcal{E}})\ge\widehat{\deg}(\overline{\mathcal{E}})+\ln\frac{\pi}{4}$。
+
+  最后取两基向量等长 $a=21/20$、夹角 $\pi/3$ 的三角格。最短非零向量长度为 $a>1$，故 $h^0=0$；而余体积 $a^2\sqrt3/2<1$，所以 $\widehat\mu_{\max}\ge\widehat\mu=-\frac12\ln(a^2\sqrt3/2)>0$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-5}]
@@ -240,7 +242,7 @@ def sample_family(kind, trials=12):
             if np.linalg.matrix_rank(M) != 4:
                 continue
         else:
-            # Low-rank (CP rank 2) 2x2x2 integer tensor flattened to 2x4
+            # Low-rank (CP rank at most 2) 2x2x2 integer tensor flattened to 2x4
             T = np.zeros((2, 2, 2), dtype=int)
             for scale in (1, 10):
                 a = rng.integers(-2, 3, size=2)
@@ -274,5 +276,5 @@ q_id, _, _, deg_id, ng_id, bg_id = analyze_matrix(np.eye(4, dtype=int), lam=1.0)
 assert q_id == 4 and abs(bg_id) < 1e-12
 print(f"Identity I_4 sharpness: deg={deg_id:.5f}, naive gap={ng_id:.5f}, BC gap={bg_id:.2e}")
 \end{pythoncode}
-  \textbf{说明}：三类样本全部严格满足 Ad\`ele 比较不等式~\eqref{eq:ch19-atg-matrix-comp} 与 Bost--Chen 秩加强斜率界~\eqref{eq:ch19-atg-bost-chen}；引入 $-\frac{1}{2}\ln q$ 修正后，满秩 $4\times 4$ 矩阵的平均斜率界松弛量相比朴素高度界严格收缩 $\frac{1}{2}\ln 4 = \ln 2 \approx 0.6931$，且单位阵 $I_4$ 处 Bost--Chen 紧度差精确归零。
+  \textbf{说明}：三类样本在所选的四个素数上均满足 Ad\`ele 比较不等式~\eqref{eq:ch19-atg-matrix-comp} 与 Bost--Chen 秩加强斜率界~\eqref{eq:ch19-atg-bost-chen}；引入 $-\frac{1}{2}\ln q$ 修正后，满秩 $4\times 4$ 矩阵的平均斜率界松弛量相比朴素高度界严格收缩 $\frac{1}{2}\ln 4 = \ln 2 \approx 0.6931$，且单位阵 $I_4$ 处 Bost--Chen 紧度差精确归零。
 \end{solution}

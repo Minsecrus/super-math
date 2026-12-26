@@ -439,7 +439,7 @@
 - **Weyl character formula** — Weyl 特征标公式
 - **Weyl dimension formula** — Weyl 维数公式
 - **Weyl's complete reducibility theorem** — Weyl 完全可约定理
-- **Whitehead group $K_1(R)$ and Milnor $K_2(R)$** — Whitehead 群 $K_1(R)$ 与 Milnor $K_2(R)$
+- **Whitehead group $K_1(R)$ and $K_2(R)$** — Whitehead 群 $K_1(R)$ 与 $K_2(R)$
 - **Whitehead lemma and Quillen $+$-/$Q$-construction** — Whitehead 引理与 Quillen $+$-/$Q$-构造
 - **Whitehead's first and second lemmas** — Whitehead 第一与第二引理
 - **Witt cancellation theorem** — Witt 消去定理

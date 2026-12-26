@@ -68,7 +68,7 @@ ${\mathcal{O}}_K$ 中作为 ${\mathbb{Z}}$-模秩为 $n$ 的子环称为**序**�
 
 #### 例 4.6（Dedekind 的三次域）
 
-  $f = x^3 + x^2 - 2x + 8$，$\operatorname{disc}(f) = -2012 = -2^2\cdot503$，只需检查 $p = 2$。$\bar f = x^2(x + 1)$，取 $g_1 = x$（$e_1 = 2$），$g_2 = x + 1$，$f - x^2(x + 1) = -2x + 8$，$F = -x + 4$，$\bar F = x$ 被 $\bar g_1$ 整除，故 $2 \mid [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$。$\bar T = x$，$U = x^2 + x$，$\beta = (\alpha^2 + \alpha)/2 \in {\mathcal{O}}_K$，其极小多项式为 $x^3 - 2x^2 + 3x - 10$。${\mathbb{Z}} + {\mathbb{Z}}\alpha + {\mathbb{Z}}\beta$ 的判别式为 $-2012/4 = -503$，无平方因子，故它就是 ${\mathcal{O}}_K$，$d_K = -503$。对二次域 ${\mathbb{Q}}(\sqrt d)$，同样的计算表明 ${\mathbb{Z}}[\sqrt d]$ 是 $2$-极大的当且仅当 $d \not\equiv 1 \pmod 4$，与第 1.1 节一致。
+  $f = x^3 + x^2 - 2x + 8$，$\operatorname{disc}(f) = -2012 = -2^2\cdot503$，只需检查 $p = 2$。$\bar f = x^2(x + 1)$，取 $g_1 = x$（$e_1 = 2$），$g_2 = x + 1$，$f - x^2(x + 1) = -2x + 8$，$F = -x + 4$，$\bar F = x$ 被 $\bar g_1$ 整除，故 $2 \mid [{\mathcal{O}}_K : {\mathbb{Z}}[\alpha]]$。$\bar T = x$，$U = x^2 + x$，$\beta = (\alpha^2 + \alpha)/2 \in {\mathcal{O}}_K$，其极小多项式为 $x^3 - 2x^2 + 3x - 10$。${\mathbb{Z}} + {\mathbb{Z}}\alpha + {\mathbb{Z}}\beta$ 的判别式为 $-2012/4 = -503$，无平方因子，故它就是 ${\mathcal{O}}_K$，$d_K = -503$。对二次域 ${\mathbb{Q}}(\sqrt d)$（$d$ 无平方因子），同样的计算表明 ${\mathbb{Z}}[\sqrt d]$ 是 $2$-极大的当且仅当 $d \not\equiv 1 \pmod 4$，与第 1.1 节一致。
 
 ## 4.2 范数、迹、结式与素理想分解
 
@@ -116,7 +116,7 @@ $$ $\blacksquare$
 >
 > 恰好同构于 ${\mathbb{F}}_p^g$（从而 $\dim_{{\mathbb{F}}_p}\mathcal{B} = g$ 给出 $p{\mathcal{O}}_K$ 的互异素理想因子个数）。进一步，任取非平凡元 $h \in \mathcal{B} \setminus {\mathbb{F}}_p\cdot 1$，则存在至少两个 $c \in {\mathbb{F}}_p$ 使商分量 $\bar A / \bar A(h - c)$ 非零，从而中国剩余定理分解 $\bar A \cong \bigoplus_{c\in{\mathbb{F}}_p} \bar A / \bar A(h - c)$ 将 $\bar A$ 严格拆为更小的直积。
 
-**证明.** 在每个有限域因子 $K_i$ 中，方程 $x^p - x = 0$ 的解集恰为素域 ${\mathbb{F}}_p$。因 Frobenius 映射 $x\mapsto x^p$ 在直积上逐分量作用，故 $\mathcal{B} = \prod_{i=1}^g {\mathbb{F}}_p \cong {\mathbb{F}}_p^g$，维数恰好为 $g$。由于 $x\mapsto x^p - x$ 是 ${\mathbb{F}}_p$-线性映射，$\mathcal{B}$ 可经 ${\mathbb{F}}_p$ 上高斯消元在多项式时间内求出一组基。若 $g \ge 2$，任取 $h = (c_1,\dots,c_g)\in\mathcal{B}\setminus{\mathbb{F}}_p\cdot 1$，其各分量 $c_i \in {\mathbb{F}}_p$ 不全相等；于是由中国剩余定理，成对互素的幂等理想 $(h-c)$（对所有 $c\in{\mathbb{F}}_p$）诱导直积分解 $\bar A \cong \bigoplus_{c\in{\mathbb{F}}_p} \bar A/\bar A(h-c)$，且至少存在两个非零分量，严格降低了因子个数。递归拆分即得全部剩余域 $K_i = {\mathcal{O}}_K/{\mathfrak{P}}_i$，再拉回原像即获素理想 ${\mathfrak{P}}_i$ 及分歧指数 $e_i$。 $\blacksquare$
+**证明.** 在每个有限域因子 $K_i$ 中，方程 $x^p - x = 0$ 的解集恰为素域 ${\mathbb{F}}_p$。因 Frobenius 映射 $x\mapsto x^p$ 在直积上逐分量作用，故 $\mathcal{B} = \prod_{i=1}^g {\mathbb{F}}_p \cong {\mathbb{F}}_p^g$，维数恰好为 $g$。由于 $x\mapsto x^p - x$ 是 ${\mathbb{F}}_p$-线性映射，$\mathcal{B}$ 可经 ${\mathbb{F}}_p$ 上高斯消元在多项式时间内求出一组基。若 $g \ge 2$，任取 $h = (c_1,\dots,c_g)\in\mathcal{B}\setminus{\mathbb{F}}_p\cdot 1$，其各分量 $c_i \in {\mathbb{F}}_p$ 不全相等；于是由中国剩余定理，成对互素的幂等理想 $(h-c)$（对所有 $c\in{\mathbb{F}}_p$）诱导直积分解 $\bar A \cong \bigoplus_{c\in{\mathbb{F}}_p} \bar A/\bar A(h-c)$，且至少存在两个非零分量，严格降低了因子个数。递归拆分即得全部剩余域 $K_i = {\mathcal{O}}_K/{\mathfrak{P}}_i$，再将各分量投影的核拉回 ${\mathcal{O}}_K$ 即得素理想 ${\mathfrak{P}}_i$。分歧指数由原代数 $A$ 恢复：$A$ 在相应极大理想处的局部化同构于 ${\mathcal{O}}_K/{\mathfrak{P}}_i^{e_i}$，其 ${\mathbb{F}}_p$-维数为 $e_i[K_i:{\mathbb{F}}_p]$。 $\blacksquare$
 
 #### 例 4.10（判别式相同的两个三次域）
 

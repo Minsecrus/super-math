@@ -51,7 +51,15 @@
 > 1. $\mathcal{E}$ 自动拥有**所有有限余极限**（始对象 $0$、二元余积、推出与余等化子）；
 > 2. $\mathcal{E}$ 是正则且 Barr-正合范畴（第 14 章），每条态射皆有唯一的满–单分解，且同时为满态射与单态射的态射皆为同构（平衡性）。
 
-**证明梗概.** 由 $\operatorname{Hom}_{\mathcal{E}}(X, PY) \cong \operatorname{Sub}(X \times Y) \cong \operatorname{Hom}_{\mathcal{E}}(Y, PX) = \operatorname{Hom}_{\mathcal{E}^{\mathrm{op}}}(PX, Y)$ 立得 $P^{\mathrm{op}} \dashv P$。应用第 7 章的 Beck 单子性定理（定理 7.12）：首先，由单点嵌入 $\{\cdot\}_A : A \hookrightarrow PA$（分类对角线 $\Delta_A \hookrightarrow A \times A$）为单态射且 $P$ 在单态射上反映相等性，可证 $P$ 保守（反映同构）；其次，利用幂对象对拉回与子对象分类子的内蕴刻画，可验证对任何 $P$-分裂平行对 $A \rightrightarrows B$，其在 $\mathcal{E}$ 中的等化子（即 $\mathcal{E}^{\mathrm{op}}$ 中的余等化子）被 $P$ 创造。故 $P$ 单子性。由于单子性函子创造所有极限，而 $\mathcal{E}$ 具有所有有限极限，从而 $\mathcal{E}^{\mathrm{op}}$ 亦具有所有有限极限，即 $\mathcal{E}$ 拥有所有有限余极限。 $\blacksquare$
+**证明梗概.** 由 $\operatorname{Hom}_{\mathcal{E}}(X, PY) \cong \operatorname{Sub}(X \times Y) \cong \operatorname{Hom}_{\mathcal{E}}(Y, PX) = \operatorname{Hom}_{\mathcal{E}^{\mathrm{op}}}(PX, Y)$ 立得 $P^{\mathrm{op}} \dashv P$。应用第 7 章的 Beck 单子性定理（定理 7.12）：若 $Pf$ 为同构，其中 $f:A\to B$，则沿 $\mathrm{id}_X\times f$ 拉回子对象对每个 $X$ 都给出双射。取 $X=A$，对角线 $\Delta_A$ 是某子对象的原像，因而 $f(a)=f(a')$ 蕴含 $a=a'$（这里用广义元素），故 $f$ 单。取 $X=1$，子对象 $f$ 与整个 $B$ 的原像相同，故 $f$ 是同构。
+
+  设 $e:E\hookrightarrow A$ 是 $u,v:A\rightrightarrows B$ 的等化子，$q:PA\to Q$ 是 $Pu,Pv$ 的分裂余等化子。要证 $Pe$ 也是余等化子，关键是 $q(E)=q(A)$。事实上，
+
+$$
+E=\{a\in A\mid \forall S\in PB,\ (u(a)\in S)\leftrightarrow(v(a)\in S)\},
+$$
+
+  反向包含只需取单点集 $S=\{u(a)\}$。交、逐点等价与按 $PB$ 取交都是由 $\Omega$ 上的运算逐点给出的（等价分类对角线，取交由 $\Omega^{PB}$ 中的常真点分类），故 $Pu,Pv$ 保持这些运算。分裂余等化子在取有限积和取 $PB$ 次幂后仍是余等化子，故这些运算沿 $q$ 下降到 $Q$。由 $qPu=qPv$，上式中的 $Pv$ 可换成 $Pu$，所以 $q(E)=q(A)$。于是 $q(T)=q(T\cap E)$。把 $E$ 的子对象沿 $e$ 复合视为 $A$ 的子对象，给出 $Pe$ 的截面，故 $q$ 经 $Pe$ 唯一分解。再由 $Pe$ 也等化 $Pu,Pv$，即得所需的保持性。故 $P$ 单子性。由于单子性函子创造所有极限，而 $\mathcal{E}$ 具有所有有限极限，从而 $\mathcal{E}^{\mathrm{op}}$ 亦具有所有有限极限，即 $\mathcal{E}$ 拥有所有有限余极限。 $\blacksquare$
 
 > [!IMPORTANT] 定理 11.6（Topos 理论基本定理）
 > 设 $\mathcal{E}$ 为初等 Topos，$B \in \operatorname{Ob}(\mathcal{E})$ 为任意对象。则：
@@ -106,7 +114,7 @@ $$
 - $\mathcal{C} = \mathbf{1}$（单对象平凡范畴）：$\widehat{\mathbf{1}} \cong \mathbf{Set}$，$\Omega(*) = \{\emptyset, \{\mathrm{id}_*\}\} = 2$，回归经典二值集合宇宙；类似地，有限集合范畴 $\mathbf{FinSet}$ 也是初等 Topos（但非完备）。
 - $\mathcal{C} = I$（离散集合）：$\widehat{I} = \mathbf{Set}^I$（$I$-指标集族），$\Omega$ 为常值族 $(2)_{i \in I}$。特别地 $\mathbf{Set}^{\mathbb{N}}$ 可视为随离散时间演化的集合。
 - $\mathcal{C} = BG$（群 $G$ 视为单对象范畴）：$\widehat{BG} \simeq G\text{-}\mathbf{Set}$（$G$-作用集合），因每个态射可逆，筛只有空筛与全筛，$\Omega = 2$（带平凡 $G$-作用）。但若换成非群幺半群 $M$（如时间流逝 $(\mathbb{N}, +, 0)$），筛就对应 $M$ 的右理想，于是真值不再只有两个。
-- **有向多重图范畴 $\mathbf{Grph} = [\mathbf{Par}^{\mathrm{op}}, \mathbf{Set}]$**：底范畴 $\mathbf{Par}$（即第 4 章引入的平行箭头范畴）有两个对象 $V, E$ 与两个平行箭头 $s, t : V \rightrightarrows E$。计算筛立得 $\Omega_{\mathbf{Grph}}(V)$ 有 $2$ 个顶点（真/假：顶点是否在子图 $H$ 内），而 $\Omega_{\mathbf{Grph}}(E)$ 有 **$5$ 条边**。因为一条边 $e$ 若在 $H$ 中，其源与靶必在 $H$ 中，记作 $(V, V; A)$；若 $e$ 不在 $H$ 中，仍需区分四种部分成立情形：源在靶在 $(V,V;0)$、仅源在 $(V,0;0)$、仅靶在 $(0,V;0)$、皆不在 $(0,0;0)$。可见在图 Topos 中，真值分裂为五级。
+- **有向多重图范畴 $\mathbf{Grph} = [\mathbf{Par}^{\mathrm{op}}, \mathbf{Set}]$**：底范畴 $\mathbf{Par}$（即第 4 章引入的平行箭头范畴）有两个对象 $V, E$ 与两个平行箭头 $s, t : V \rightrightarrows E$。计算筛立得 $\Omega_{\mathbf{Grph}}(V)$ 有 $2$ 个顶点（真/假：顶点是否在子图 $H$ 内），而 $\Omega_{\mathbf{Grph}}(E)$ 有 **$5$ 条边**。因为一条边 $e$ 若在 $H$ 中，其源与靶必在 $H$ 中，记作 $(V, V; A)$；若 $e$ 不在 $H$ 中，仍需区分四种部分成立情形：源在靶在 $(V,V;0)$、仅源在 $(V,0;0)$、仅靶在 $(0,V;0)$、皆不在 $(0,0;0)$。这五种情况是边上的局部真值，其中“仅源在”和“仅靶在”互不可比。
 
 ## 11.2 从预层到层与 Grothendieck Topos
 
@@ -222,7 +230,7 @@ $$
 > - $\Rightarrow : \Omega \times \Omega \to \Omega$ 分类序关系子对象 $\le \; = \mathrm{eq}(\land, \pi_1) \hookrightarrow \Omega \times \Omega$；
 > - $\neg : \Omega \to \Omega$ 分类单态射 $\mathrm{false} : 1 \hookrightarrow \Omega$（等价于 $- \Rightarrow \mathrm{false}$）。
 
-**证明.** 核心在于证明 $\operatorname{Sub}_{\mathcal{E}}(A)$ 上的蕴含 $B \Rightarrow_A C$ 满足伴随律 $D \le (B \Rightarrow_A C) \iff D \land B \le C$。在 $\operatorname{Sub}_{\mathcal{E}}(A) \cong \operatorname{Hom}_{\mathcal{E}}(A, \Omega)$ 下，两个子对象 $B, C$ 的交 $B \land C$（拉回）与并 $B \lor C$（像推出）在沿任意态射 $f : A' \to A$ 拉回时均被保持（因拉回函子 $f^* : \mathcal{E}/A \to \mathcal{E}/A'$ 同时有左伴随 $\Sigma_f$ 与右伴随 $\Pi_f$）。由等化子定义 $\le \; \hookrightarrow \Omega \times \Omega$，对任意子对象 $B, C, D \subseteq A$，沿 $D \hookrightarrow A$ 拉回保持一切 Heyting/格运算，于是立刻有
+**证明.** 核心在于证明 $\operatorname{Sub}_{\mathcal{E}}(A)$ 上的蕴含 $B \Rightarrow_A C$ 满足伴随律 $D \le (B \Rightarrow_A C) \iff D \land B \le C$。在 $\operatorname{Sub}_{\mathcal{E}}(A) \cong \operatorname{Hom}_{\mathcal{E}}(A, \Omega)$ 下，两个子对象 $B, C$ 的交 $B \land C$（拉回）与并 $B \lor C$（像推出）在沿任意态射 $f : A' \to A$ 拉回时均被保持（因拉回函子 $f^* : \mathcal{E}/A \to \mathcal{E}/A'$ 同时有左伴随 $\Sigma_f$ 与右伴随 $\Pi_f$）。将 $\langle\chi_B,\chi_C\rangle$ 沿 $D\hookrightarrow A$ 限制，得到 $D\land B,D\land C$ 在 $D$ 上的特征态射对。由 $\Rightarrow$ 分类等化子 $\operatorname{eq}(\land,\pi_1)$ 可得
   
 $$
 \begin{aligned}
@@ -233,7 +241,7 @@ D \le (B \Rightarrow_A C)
 \end{aligned}
 $$
 
-  由此立得 $\operatorname{Sub}_{\mathcal{E}}(A)$ 为 Heyting 代数，再取 $A = \Omega$（结合米田引理）即得 $\Omega$ 上的内部 Heyting 代数结构。 $\blacksquare$
+  由此立得 $\operatorname{Sub}_{\mathcal{E}}(A)$ 为 Heyting 代数，由于这些运算对所有 $A$ 自然，由米田引理即得 $\Omega$ 上的内部 Heyting 代数结构。 $\blacksquare$
 
 下面在拓扑层 Topos $\mathbf{Sh}(X)$ 中考察直觉主义逻辑的具体表现。对全局开集真值 $U, V \in \Omega(X) = \mathrm{Open}(X)$：
 
@@ -292,7 +300,7 @@ $$
 > 1. 对任意 Lawvere–Tierney 拓扑 $j$，$j$-层满子范畴 $\mathbf{Sh}_j(\mathcal{E}) \hookrightarrow \mathcal{E}$ 是 $\mathcal{E}$ 的左正合反射子 Topos；反之，$\mathcal{E}$ 的一切子 Topos 皆唯一对应于一个 Lawvere–Tierney 拓扑 $j$（在预层 Topos $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 中，Lawvere–Tierney 拓扑与 $\mathcal{C}$ 上的 Grothendieck 拓扑 $J$ 一一对应）。
 > 2. 双重否定算子 $j = \neg\neg : \Omega \to \Omega$ 恒为 Lawvere–Tierney 拓扑，且其层范畴 $\mathbf{Sh}_{\neg\neg}(\mathcal{E})$ 必为**布尔 Topos**（满足排中律）。
 
-**双否定力迫法梗概**：给定偏序条件集 $(\mathbb{P}, \le)$（如连续统假设独立性证明中从 $\aleph_2 \times \mathbb{N}$ 到 $\{0, 1\}$ 的有限偏函数偏序），先构造预层 Topos $[\mathbb{P}^{\mathrm{op}}, \mathbf{Set}]$，再取双否定子 Topos $\mathcal{F} \coloneqq \mathbf{Sh}_{\neg\neg}([\mathbb{P}^{\mathrm{op}}, \mathbf{Set}])$。由命题 11.20(2)，$\mathcal{F}$ 是满足经典排中律的布尔 Topos；将偏序上的泛型滤子化为内部单射，即可在 $\mathcal{F}$ 内构造 $\aleph_2 \hookrightarrow 2^{\mathbb{N}}$ 同时保持选择公理与基数不坍缩，这正是集合论 Cohen 力迫法的范畴化表述。
+**双否定力迫法梗概**：给定偏序条件集 $(\mathbb{P}, \le)$（如连续统假设独立性证明中从 $\aleph_2 \times \mathbb{N}$ 到 $\{0, 1\}$ 的有限偏函数偏序），先构造预层 Topos $[\mathbb{P}^{\mathrm{op}}, \mathbf{Set}]$，再取双否定子 Topos $\mathcal{F} \coloneqq \mathbf{Sh}_{\neg\neg}([\mathbb{P}^{\mathrm{op}}, \mathbf{Set}])$。由命题 11.20(2)，$\mathcal{F}$ 是满足经典排中律的布尔 Topos；对上述有限偏函数偏序，以延拓为加强，泛型并在每个坐标上都有定义，且任意两行都可通过加强条件使之相异，从而得到内部单射 $\aleph_2 \hookrightarrow 2^{\mathbb{N}}$。在基模型满足 ZFC 时，力迫扩张仍满足选择公理，而基数的保持还用到了这一偏序的可数链条件，这正是集合论 Cohen 力迫法的范畴化表述。
 
 ### 11.3.2 Kripke–Joyal 力迫语义与三大逻辑定理
 
@@ -314,14 +322,14 @@ $$
 | $\forall y : Y,\, \varphi(\alpha, y)$ | 对任意 $p : V \to U$ 与 $\beta : V \to Y$，皆有 $V \Vdash \varphi(\alpha p, \beta)$ |
 | $\exists y : Y,\, \varphi(\alpha, y)$ | 存在覆盖 $\{p_i : U_i \to U\}$ 及局部见证 $\beta_i : U_i \to Y$，使对每个 $i$ 有 $U_i \Vdash \varphi(\alpha p_i, \beta_i)$ |
 
-表 11.1 中存在量词 $\exists$ 的语义尤为关键：$U \Vdash \exists y\,\varphi(\alpha, y)$ 并不意味着在整体阶段 $U$ 上存在单个全局见证 $\beta : U \to Y$，而只要求在某个**覆盖**上存在**局部见证**（例如复变函数在 $\mathbb{C} \setminus \{0\}$ 上局部处处有平方根，却无全局连续平方根）。
+表 11.1 中存在量词 $\exists$ 的语义尤为关键：$U \Vdash \exists y\,\varphi(\alpha, y)$ 并不意味着在整体阶段 $U$ 上存在单个全局见证 $\beta : U \to Y$，而只要求在某个**覆盖**上存在**局部见证**（例如恒等函数 $z\mapsto z$ 在 $\mathbb{C} \setminus \{0\}$ 上局部处处有平方根，却无全局连续平方根）。
 
 在 Topos 内部逻辑与经典逻辑之间，以下三条深刻定理刻画了选择公理、点完备性与保守扩张的边界：
 
 > [!IMPORTANT] 定理 11.21（Diaconescu 定理、Deligne 完备性定理与 Barr 定理）
 > 1. **Diaconescu 定理（选择公理蕴含排中律）**：若初等 Topos $\mathcal{E}$ 满足选择公理（每条满态射皆有截面），则 $\mathcal{E}$ 必为**布尔 Topos**，即排中律 $\forall p \in \Omega,\, (p \lor \neg p)$ 在内部逻辑中成立。
 > 2. **Deligne 完备性定理**：任何**凝聚 Grothendieck Topos**（coherent topos，特别是一切有限一阶凝聚理论的分类 Topos）皆拥有**足够多的点**——即点逆像族 $\{x^* : \mathcal{E} \to \mathbf{Set}\}$ 联合反映同构（逻辑上对应一阶凝聚/有穷几何理论的 Gödel 完备性定理）。
-> 3. **Barr 定理**：对任意 Grothendieck Topos $\mathcal{E}$，存在某个完备布尔代数 $B$（使 $\mathbf{Sh}(B)$ 满足选择公理与排中律）以及一条**满几何态射** $p : \mathbf{Sh}(B) \twoheadrightarrow \mathcal{E}$（即逆像 $p^*$ 忠实且反映同构）。由此推出**Barr 元定理**：任何几何理论中的几何相继式若在经典逻辑与选择公理（如 ZFC 框架）下可证，则它亦在无选择公理的直觉主义几何逻辑中成立（从而对所有 Grothendieck Topos 成立）。
+> 3. **Barr 定理**：对任意 Grothendieck Topos $\mathcal{E}$，存在某个完备布尔代数 $B$（使 $\mathbf{Sh}(B)$ 满足选择公理与排中律）以及一条**满几何态射** $p : \mathbf{Sh}(B) \twoheadrightarrow \mathcal{E}$（即逆像 $p^*$ 忠实且反映同构）。由此推出**Barr 元定理**：若某几何相继式对一切满足选择公理的布尔 Grothendieck Topos 中的理论模型成立，则它对任意 Grothendieck Topos 中的模型也成立。因为 $p^*$ 保持几何公式的解释并反映子对象之间的包含关系。
 
 **Diaconescu 定理的内部语言证明.** 在 $\mathcal{E}$ 的内部语言中，令 $2 \coloneqq 1 + 1 = \{0, 1\}$（其上等词可判定：$0 \neq 1$ 且 $\forall x, y \in 2,\, x = y \lor x \neq y$）。任取真值 $p \in \Omega$，构造 $2$ 的两个非空子集
   
@@ -339,8 +347,8 @@ $$
 
 凭借内部语言与 Kripke–Joyal 语义，Topos 在基础数学与工程建模中展现出三类典型应用：
 
-1. **用初等集合语言证明任意 Topos 中的定理**：利用广义元素 $x : S \to X$，任意一条**构造性证明**（不使用排中律与选择公理）都自动在一切 Topos 中成立。例如，要证明任意有限积范畴里的内部群满足 $(xy)^{-1} = y^{-1}x^{-1}$，用纯交换图需拼接十余个小方框，但在内部语言中只需直接写出逐元素推导 $(xy)(y^{-1}x^{-1}) = x(yy^{-1})x^{-1} = e$ 即可严格完成。
-2. **集合范畴初等理论**（ETCS）：在初等 Topos 之上追加四条公理——(1) 终对象 $1$ 为分离元（函数由全局元素决定），(2) $0 \ncong 1$（以上两条合称**良点 Topos**，well-pointed），(3) 存在自然数对象 $(N, 0, s)$（初始递推代数），(4) 选择公理（所有满态射分裂）——即得 Lawvere 集合范畴初等理论（**ETCS**）。它与有界量词 Zermelo 集合论等价（补充替换/余完备公理模式后与 ZFC 等强），以函数复合替代隶属关系 $\in$，直接刻画集合与映射的常规操作。
+1. **用初等集合语言证明任意 Topos 中的定理**：利用广义元素 $x : S \to X$，仅依赖初等 Topos 内部语言规则的**构造性证明**在一切初等 Topos 中成立。例如，要证明任意有限积范畴里的内部群满足 $(xy)^{-1} = y^{-1}x^{-1}$，用纯交换图需拼接十余个小方框，但在内部语言中只需直接写出逐元素推导 $(xy)(y^{-1}x^{-1}) = x(yy^{-1})x^{-1} = e$ 即可严格完成。
+2. **集合范畴初等理论**（ETCS）：在初等 Topos 之上追加四条公理——(1) 终对象 $1$ 为分离元（函数由全局元素决定），(2) $0 \ncong 1$（以上两条合称**良点 Topos**，well-pointed），(3) 存在自然数对象 $(N, 0, s)$（初始递推代数），(4) 选择公理（所有满态射分裂）——即得 Lawvere 集合范畴初等理论（**ETCS**）。它与带选择公理、分离公理模式限于有界公式的 Zermelo 集合论等强（补充适当的替换公理模式后与 ZFC 等强），以函数复合替代隶属关系 $\in$，直接刻画集合与映射的常规操作。
 3. **面向工程的时序行为 Topos**：将区间域 $\mathbb{IR} = \{[d, u] \subseteq \mathbb{R} \mid d \le u\}$ 作为底空间，可以构造出面向时序系统的**行为类型 Topos** $\mathbf{BT} = \mathbf{Sh}(\mathbb{IR})$。传感器、控制器与电机都是该 Topos 中的层，而安全契约（如“一旦仪表异常，1 秒内启动推进器并维持 5 秒”）直接写成内部逻辑公式并附带时间邻域模态 $@_t$，使得自动驾驶与航空系统的组合安全性验证具有严密的层论语义。
 
 > [!NOTE] Topos 理论的四种视角
@@ -449,4 +457,4 @@ function glueSections<X extends string, Y>(
 3. **11.3** **[进阶]**  **简单空间上的层范畴辨识**：(1) 证明单点空间 $\{*\}$ 上的层范畴 $\mathbf{Sh}(\{*\})$ 等价于 $\mathbf{Set}$，且 $\Omega(\{*\})$ 对应经典二元布尔集；(2) 证明 Sierpiński 空间 $S$ 上的层范畴 $\mathbf{Sh}(S)$ 等价于箭头范畴 $\mathbf{Set}^{\to}$（对象为集合映射 $A \to B$，态射为交换方框）。提示：注意检查空集覆盖条件 $F(\emptyset) \cong 1$。
 4. **11.4** **[进阶]**  **离散动力系统 Topos 的子对象分类子**：将加法幺半群 $M = (\mathbb{N}, +, 0)$ 视为单对象范畴 $BM$，则预层范畴 $\mathbf{Set}^{BM^{\mathrm{op}}}$ 的对象恰为带自映射的集合 $(X, \alpha : X \to X)$（离散动力系统）。利用米田公式 $\Omega(*) = \mathrm{Sieve}(*)$ 计算子对象分类子 $\Omega$，证明其底层集合同构于 $\mathbb{N} \cup \{\infty\}$（记录“经过多少步演化才落入不变子系统”），并写出其上的演化映射与真值态射 $\mathrm{true} : 1 \to \Omega$。
 5. **11.5** **[挑战]**  **切片 Topos 与 Giraud 公理**：设 $\mathcal{E}$ 是满足 Giraud 公理（定理 11.14）的 Grothendieck Topos，$B \in \operatorname{Ob}(\mathcal{E})$。利用 Giraud 公理证明切片范畴 $\mathcal{E}/B$ 依然是一个 Grothendieck Topos（这是定理 11.6 的 Grothendieck 版本）。
-6. **11.6** **[编程]**  **有限拓扑的 Heyting 伴随与布尔性检测程序**：扩展本章的 Haskell 或 TypeScript 代码，对任意给定有限拓扑 $\mathrm{Open}(X)$ 穷举验证伴随律 $c \le (a \Rightarrow b) \iff (a \land c) \le b$ 与三重否定恒等式 $\neg\neg\neg a = \neg a$，并编写判定函数检查 $\mathrm{Open}(X)$ 何时退化为布尔代数（提示：测试离散拓扑、平庸拓扑、Sierpiński 拓扑以及 $X = \{1, 2, 3\}$ 上的三开集链 $\{\emptyset, \{1\}, \{1,2\}, X\}$）。
+6. **11.6** **[编程]**  **有限拓扑的 Heyting 伴随与布尔性检测程序**：扩展本章的 Haskell 或 TypeScript 代码，对任意给定有限拓扑 $\mathrm{Open}(X)$ 穷举验证伴随律 $c \le (a \Rightarrow b) \iff (a \land c) \le b$ 与三重否定恒等式 $\neg\neg\neg a = \neg a$，并编写判定函数检查 $\mathrm{Open}(X)$ 何时退化为布尔代数（提示：测试离散拓扑、平庸拓扑、Sierpiński 拓扑以及 $X = \{1, 2, 3\}$ 上的四开集链 $\{\emptyset, \{1\}, \{1,2\}, X\}$）。

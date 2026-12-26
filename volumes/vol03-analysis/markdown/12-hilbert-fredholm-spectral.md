@@ -111,7 +111,7 @@ $$
 \begin{aligned}
 \Bigl\|K x - \sum_{k=1}^N \lambda_k \langle e_k, x\rangle e_k\Bigr\|
     &= \|K r_N\| \le \|K|_{H_{N+1}}\|\,\|r_N\| \\
-    &= |\lambda_{N+1}|\,\|x\| \xrightarrow{N\to\infty} 0.
+    &\le |\lambda_{N+1}|\,\|x\| \xrightarrow{N\to\infty} 0.
 \end{aligned}
 $$
 
@@ -173,7 +173,7 @@ $$
 
 ### 12.1.4 迹类算子、Schatten $\mathcal{S}_p$ 理想与 Fredholm 行列式
 
-在紧算子理想 $\mathcal{K}(H)$ 内部，按奇异值的衰减速度可细化出一族与序列空间 $\ell^p$ 精确对应的非交换理想——**Schatten–von Neumann 理想**，它是定义无穷维算子迹与行列式的舞台。
+以下均在复 Hilbert 空间上讨论。在紧算子理想 $\mathcal{K}(H)$ 内部，按奇异值的衰减速度可细化出一族与序列空间 $\ell^p$ 精确对应的非交换理想——**Schatten–von Neumann 理想**，它是定义无穷维算子迹与行列式的舞台。
 
 > [!NOTE] 定义 12.8（Schatten–von Neumann 理想 $\mathcal{S}_p(H)$ 与算子迹）
 > 对紧算子 $T \in \mathcal{K}(H)$，令正自伴紧算子 $|T| \coloneqq (T^* T)^{1/2}$ 的非零特征值降序排列为 $T$ 的**奇异值** $s_1(T) \ge s_2(T) \ge \cdots > 0$（计重数，参见习题 12.3 的 Schmidt 分解）。对 $1 \le p < \infty$，定义 **Schatten 理想**（Schatten–von Neumann class）为
@@ -201,7 +201,7 @@ $$
 >
 >     它给出复平面上的整函数，满足 $|\det(I+A)| \le e^{\|A\|_{\mathcal{S}_1}}$、乘法律 $\det((I+A)(I+B)) = \det(I+A)\det(I+B)$、Jacobi 变分公式 $\frac{\mathrm{d}}{\mathrm{d} z}\ln\det(I + zA) = \operatorname{Tr}(A(I+zA)^{-1})$，以及可逆判准：$I + A$ 在 $\mathcal{B}(H)$ 中可逆当且仅当 $\det(I + A) \neq 0$。
 
-迹类算子在跨学科领域处于枢纽位置：在**卷五第 19 章**中，闭流形椭圆算子热核 $e^{-t D^2} \in \mathcal{S}_1$ 的超迹 $\operatorname{Str}(e^{-t D^2})$（McKean–Singer 公式）是证明 Atiyah–Singer 指标定理的核心桥梁；而在**卷九第 15 章**中，量子混合态定义为单位迹正算子 $\rho \in \mathcal{S}_1(H)_+$（$\operatorname{Tr}\rho = 1$），量子信道即保迹完全正映射，态间可区分度由迹范数距离 $\|\rho - \sigma\|_{\mathcal{S}_1}$ 刻画。
+迹类算子在跨学科领域处于枢纽位置：在**卷五第 19 章**中，闭流形上奇自伴椭圆算子 $D$ 的热核 $e^{-t D^2} \in \mathcal{S}_1$ 的超迹 $\operatorname{Str}(e^{-t D^2})$（McKean–Singer 公式）是证明 Atiyah–Singer 指标定理的核心桥梁；而在**卷九第 15 章**中，量子混合态定义为单位迹正算子 $\rho \in \mathcal{S}_1(H)_+$（$\operatorname{Tr}\rho = 1$），量子信道即保迹完全正映射，态间可区分度由迹范数距离 $\|\rho - \sigma\|_{\mathcal{S}_1}$ 刻画。
 
 ## 12.2 无界闭算子、定义域陷阱与 von Neumann 亏指数
 
@@ -253,7 +253,7 @@ $$
 
 ### 12.2.2 自伴基本判准与 von Neumann 亏指数理论
 
-如何不硬算 $\mathcal{D}(T^*)$ 而判定对称算子是否自伴，又如何完全分类其全部自伴扩张？关键在于实对称算子偏移虚数 $\pm i I$ 后的几何毕达哥拉斯等式：对一切 $x \in \mathcal{D}(T)$，
+如何不硬算 $\mathcal{D}(T^*)$ 而判定对称算子是否自伴，又如何完全分类其全部自伴扩张？关键在于对称算子偏移虚数 $\pm i I$ 后的几何毕达哥拉斯等式：对一切 $x \in \mathcal{D}(T)$，
 
 $$
 \begin{aligned}
@@ -348,7 +348,7 @@ $$
 
   若进一步有 $A \ge m I$，记非负自伴算子 $\widetilde{A} \coloneqq A - m I \ge 0$，则对一切 $x \in \mathcal{D}(A)$ 有 $\|Bx\| \le a\|\widetilde{A}x\| + (b + a|m|)\|x\|$。对任意 $\mu > 0$，利用 $\widetilde{A} \ge 0$ 可验证 $\|\widetilde{A}(\widetilde{A} + \mu I)^{-1}\| \le 1$ 与 $\|(\widetilde{A} + \mu I)^{-1}\| \le \mu^{-1}$，故 $\|B(\widetilde{A} + \mu I)^{-1}\| \le a + \frac{b + a|m|}{\mu}$。只要 $\mu > \frac{b + a|m|}{1 - a}$，算子 $\widetilde{A} + B + \mu I = \bigl(I + B(\widetilde{A}+\mu I)^{-1}\bigr)(\widetilde{A}+\mu I)$ 就有界可逆，即 $(-\infty, m - \frac{b + a|m|}{1 - a}) \subseteq \rho(A + B)$，由谱定理知 $A + B \ge \bigl(m - \frac{b + a|m|}{1 - a}\bigr) I$。 $\blacksquare$
 
-当对称算子并非自伴算子的小微扰（例如带奇异边值条件的椭圆微分算子），只要其能量有下界，即可借助二次型完备化构造出**保持下界不变的唯一典范自伴扩张**：
+当对称算子并非自伴算子的小微扰（例如带奇异边值条件的椭圆微分算子），只要其能量有下界，即可借助二次型完备化构造出**保持下界且定义域包含于能量空间的唯一自伴扩张**：
 
 > [!NOTE] 定义 12.13（下半有界二次型与闭性）
 > 称稠定对称算子 $(T, \mathcal{D}(T))$ **下半有界**（semibounded below），若存在常数 $\gamma \in \mathbb{R}$ 使 $\langle x, Tx\rangle \ge \gamma\|x\|^2$（$\forall x \in \mathcal{D}(T)$），记作 $T \ge \gamma I$。定义于稠密子空间 $\mathcal{Q}(q) \subseteq H$ 上的对称半双线性型 $q : \mathcal{Q}(q) \times \mathcal{Q}(q) \to \mathbb{C}$ 称为**下半有界**，若 $q(x, x) \ge \gamma\|x\|^2$；若 $\mathcal{Q}(q)$ 关于内积 $\langle x, y\rangle_q \coloneqq q(x, y) + (1 - \gamma)\langle x, y\rangle$ 完备，称 $q$ 为**闭二次型**（closed quadratic form）。
@@ -454,7 +454,7 @@ $$
 T = i(I + U)(I - U)^{-1} \qquad \text{于 } \mathcal{D}(T) = \operatorname{ran}(I - U).
 $$
 
-  **第二步（有界酉算子的谱测度）**：在 $\mathcal{B}(H)$ 中考虑由 $I, U, U^*$ 生成的交换 $C^*$-代数 $C^*(I, U)$。由第 13 章交换 Gelfand–Naimark 定理（定理 13.3 与推论 13.4），连续函数演算给出等距 $*$-同构 $C(\sigma(U)) \xrightarrow{\sim} C^*(I, U)$（$\sigma(U) \subseteq S^1$）。对任意 $x, y \in H$，有界泛函 $g \mapsto \langle x, g(U)y\rangle$ 由第 5 章 Riesz–Markov 表示定理唯一对应 $S^1$ 上复正则 Borel 测度 $\nu_{x,y}$；再对有界 Borel 函数 $h$ 定义有界半双线性型 $B_h(x, y) = \int_{S^1} h(z)\,\mathrm{d}\nu_{x,y}(z)$，经 Riesz 表示（定理 12.2）即得投影值测度 $E_U(\Omega) \coloneqq \mathbf{1}_\Omega(U)$，满足 $U = \int_{S^1} z\,\mathrm{d} E_U(z)$ 且因 $1 \notin \sigma_p(U)$ 故 $E_U(\{1\}) = 0$。
+  **第二步（有界酉算子的谱测度）**：在 $\mathcal{B}(H)$ 中考虑由 $I, U, U^*$ 生成的交换 $C^*$-代数 $C^*(I, U)$。由第 13 章交换 Gelfand–Naimark 定理（定理 13.3 与推论 13.4），连续函数演算给出等距 $*$-同构 $C(\sigma(U)) \xrightarrow{\sim} C^*(I, U)$（$\sigma(U) \subseteq S^1$）。对任意 $x, y \in H$，有界泛函 $g \mapsto \langle x, g(U)y\rangle$ 由第 5 章 Riesz–Markov 表示定理唯一对应 $S^1$ 上复正则 Borel 测度 $\nu_{x,y}$；再对有界 Borel 函数 $h$ 定义有界半双线性型 $B_h(x, y) = \int_{S^1} h(z)\,\mathrm{d}\nu_{x,y}(z)$，经 Riesz 表示（定理 12.2）得到 $h(U)$。若 $g$ 连续，则由连续函数演算与表示测度的唯一性有 $\mathrm{d}\nu_{x,g(U)y}=g\,\mathrm{d}\nu_{x,y}$，故 $h(U)g(U)=(hg)(U)$。取伴随可交换两者次序，再用测度的唯一性得 $\mathrm{d}\nu_{x,h(U)y}=h\,\mathrm{d}\nu_{x,y}$，从而乘法公式对两个有界 Borel 函数也成立。于是各指示函数对应两两按交集相乘的正交投影，可数可加性由标量测度的可数可加性及不交集对应的投影正交得到。故有投影值测度 $E_U(\Omega) \coloneqq \mathbf{1}_\Omega(U)$，满足 $U = \int_{S^1} z\,\mathrm{d} E_U(z)$ 且因 $1 \notin \sigma_p(U)$ 故 $E_U(\{1\}) = 0$。
 
   **第三步（经 Möbius 映射拉回至实轴）**：映射 $\kappa : \mathbb{R} \xrightarrow{\sim} S^1 \setminus \{1\},\; \kappa(\lambda) = \frac{\lambda - i}{\lambda + i}$ 是同胚，逆映射 $\kappa^{-1}(z) = i\frac{1+z}{1-z}$。定义拉回 PVM：$E(\Delta) \coloneqq E_U(\kappa(\Delta))$（$\Delta \in \mathcal{B}(\mathbb{R})$）。检验 $T = i(I + U)(I - U)^{-1} = \int_{S^1\setminus\{1\}} \kappa^{-1}(z)\,\mathrm{d} E_U(z) = \int_\mathbb{R} \lambda\,\mathrm{d} E(\lambda)$ 及其精确定义域（$x \in \operatorname{ran}(I - U) \iff \int |1-z|^{-2}\,\mathrm{d}\|E_U(z)x\|^2 < \infty \iff \int (1 + \lambda^2)\,\mathrm{d}\|E(\lambda)x\|^2 < \infty$），唯一性则由预解式 $R_z(T) = \int_\mathbb{R} (\lambda - z)^{-1}\,\mathrm{d} E(\lambda)$（$z \in \mathbb{C} \setminus \mathbb{R}$）经 Stieltjes 反演唯一决定测度 $\mu_x$ 保证。 $\blacksquare$
 
@@ -467,7 +467,7 @@ $$
 >
 > 1. **（Weyl 谱判准）** $\lambda \in \sigma(T)$ 当且仅当存在 **Weyl 序列** $(x_n) \subseteq \mathcal{D}(T)$ 满足 $\|x_n\| = 1$ 且 $\|(T - \lambda I)x_n\| \to 0$。
 > 2. **（Weyl 本质谱判准）** $\lambda \in \sigma_{\mathrm{ess}}(T)$ 当且仅当存在**奇异 Weyl 序列** $(x_n) \subseteq \mathcal{D}(T)$ 满足 $\|x_n\| = 1$、弱收敛 $x_n \rightharpoonup 0$ 且 $\|(T - \lambda I)x_n\| \to 0$。
-> 3. **（Weyl 本质谱稳定性定理）** 设 $A, B$ 均为自伴算子。若对某（从而对一切）$z \in \rho(A) \cap \rho(B)$ 预解之差 $R_z(B) - R_z(A) \in \mathcal{K}(H)$ 为紧算子（特别地，当 $B = A + K$ 且 $K$ 紧自伴，或 $V$ 关于 $A$ 相对紧即 $V(A + iI)^{-1} \in \mathcal{K}(H)$ 时），则
+> 3. **（Weyl 本质谱稳定性定理）** 设 $A, B$ 均为自伴算子。若对某（从而对一切）$z \in \rho(A) \cap \rho(B)$ 预解之差 $R_z(B) - R_z(A) \in \mathcal{K}(H)$ 为紧算子（特别地，当 $B = A + K$ 且 $K$ 紧自伴，或 $B=A+V$ 且 $V$ 关于 $A$ 相对紧即 $V(A + iI)^{-1} \in \mathcal{K}(H)$ 时），则
 >
 > $$
 > \sigma_{\mathrm{ess}}(B) = \sigma_{\mathrm{ess}}(A).
@@ -506,7 +506,7 @@ $$
 
 ### 12.3.4 Stone 单参数强连续酉群定理与量子演化
 
-在量子力学中，孤立系统的态矢量 $\psi(t) \in H$ 随时间的演化必须保持总概率 $\|\psi(t)\|^2 = \|\psi(0)\|^2$ 守恒并满足时间平移不变性——这恰好定义了一个**单参数强连续酉群**。Stone 定理给出了它与自伴哈密顿算子之间的严格一一对应：
+在量子力学中，孤立系统的态矢量 $\psi(t) \in H$ 随时间的演化必须保持总概率 $\|\psi(t)\|^2 = \|\psi(0)\|^2$ 守恒，且演化是线性的、关于时间强连续并满足时间平移群律——这恰好定义了一个**单参数强连续酉群**。Stone 定理给出了它与自伴哈密顿算子之间的严格一一对应：
 
 > [!IMPORTANT] 定理 12.21（Stone 单参数强连续酉群定理）
 > 称一族酉算子 $\{U(t)\}_{t \in \mathbb{R}} \subseteq \mathcal{B}(H)$ 为**单参数强连续酉群**，若满足 $U(0) = I$、$U(t + s) = U(t) U(s)$（$\forall t, s \in \mathbb{R}$），且对每个 $x \in H$ 映射 $t \mapsto U(t)x$ 强连续。
@@ -562,7 +562,7 @@ $$
 
   因 $\psi(0) = 0$，立得 $\psi(t) \equiv 0$，由 $\mathcal{D}(A)$ 稠密即 $U(t) = V(t)$；再对照 (1) 中 $V(t)$ 的精确生成元恰为 $\overline{A}$，得 $A = \overline{A}$ 本身即为自伴算子。 $\blacksquare$
 
-在量子力学中，Stone 定理为含时 Schrödinger 方程 $i\partial_t \psi(t) = H\psi(t)$（$\hbar = 1$）确立了全局适定性：只要哈密顿算子 $H$ 自伴，酉群 $e^{-itH}$ 就保证概率守恒与能量期望 $\langle \psi(t), H\psi(t)\rangle = \langle \psi_0, H\psi_0\rangle$ 守恒。将酉群推广为非自伴耗散压缩半群 $e^{tA}$（$t \ge 0$），便是第 16.3 节抛物方程的 **Hille–Yosida 半群理论**。
+在量子力学中，Stone 定理为含时 Schrödinger 方程 $i\partial_t \psi(t) = H\psi(t)$（$\hbar = 1$）确立了全局适定性：只要哈密顿算子 $H$ 自伴，酉群 $e^{-itH}$ 就保证概率守恒。若 $\psi_0\in\mathcal D(H)$，还有能量期望 $\langle \psi(t), H\psi(t)\rangle = \langle \psi_0, H\psi_0\rangle$ 守恒。将酉群推广为非自伴耗散压缩半群 $e^{tA}$（$t \ge 0$），便是第 16.3 节抛物方程的 **Hille–Yosida 半群理论**。
 
 ## 12.4 数值实验：非正规伪谱放大与离散 Schrödinger 演化
 
@@ -570,7 +570,7 @@ $$
 
 #### Python / NumPy / SciPy：非正规算子伪谱与 1D 量子谐振子酉演化
 
-对于正规（特别是自伴）算子 $H$，预解范数严格服从 $\|(zI - H)^{-1}\|_2 = 1/\operatorname{dist}(z, \sigma(H))$，谱对微扰绝对稳定；但一旦失去正规性，仅靠特征值可能产生严重误判，需要考察**$\varepsilon$-伪谱** $\sigma_\varepsilon(A) = \{z \in \mathbb{C} \mid \|(zI - A)^{-1}\|_2 \ge \varepsilon^{-1}\}$。下方脚本对比：(1) 非正规上三角 Toeplitz 矩阵 $A_N$（全部特征值均为 $0$）在固定点 $z = 0.7$ 处的预解范数随维数 $N$ 呈指数增长，仅 $10^{-8}$ 的角点微扰就使特征值偏移至半径近 $1.0$ 处，与对称化矩阵 $H_N$ 形成强烈反差；(2) 一维离散量子谐振子 $H = -\frac{1}{2}\Delta_h + \frac{1}{2}x^2$ 的谱分解与 Stone 酉演化 $e^{-itH}\psi_0$，检验能级 $E_n = n + \frac{1}{2}$、概率守恒与 Ehrenfest 质心振荡 $\langle x\rangle(t) = 1.5\cos t$。
+对于正规（特别是自伴）算子 $H$，预解范数严格服从 $\|(zI - H)^{-1}\|_2 = 1/\operatorname{dist}(z, \sigma(H))$，谱对微扰绝对稳定；但一旦失去正规性，仅靠特征值可能产生严重误判，需要考察**$\varepsilon$-伪谱** $\sigma_\varepsilon(A) = \sigma(A)\cup\{z \in \rho(A) \mid \|(zI - A)^{-1}\|_2 \ge \varepsilon^{-1}\}$。下方脚本对比：(1) 非正规上三角 Toeplitz 矩阵 $A_N$（全部特征值均为 $0$）在固定点 $z = 0.7$ 处的预解范数随维数 $N$ 呈指数增长，仅 $10^{-8}$ 的角点微扰就使特征值偏移至半径近 $1.0$ 处，与对称化矩阵 $H_N$ 形成强烈反差；(2) 一维离散量子谐振子 $H = -\frac{1}{2}\Delta_h + \frac{1}{2}x^2$ 的谱分解与 Stone 酉演化 $e^{-itH}\psi_0$，对照连续模型的能级 $E_n = n + \frac{1}{2}$、概率守恒与 Ehrenfest 质心振荡 $\langle x\rangle(t) = 1.5\cos t$。
 
 ```python
 import numpy as np
@@ -621,7 +621,7 @@ if __name__ == "__main__":
     demo_schrodinger_evolution()
 ```
 
-  **现象解读**：在非正规实验中，尽管 $A_N$ 的谱仅含单点 $\{0\}$，在距原点 $0.7$ 处的预解范数却从 $N=10$ 时的 $3.70\times 10^2$ 增至 $N=40$ 时的 $2.38\times 10^{10}$ 与 $N=60$ 时的 $3.82\times 10^{15}$；仅 $10^{-8}$ 的左下角微扰便使 $N=60$ 的特征值移至半径 $0.9947$ 处。而 Hermite 对称矩阵 $H_N$ 在所有维数下均满足 $\|R_z(H_N)\|_2 = 1/\operatorname{dist}(z, \sigma(H_N))$ 毫无偏差（警示流体转捩与非正规算子稳定性分析中，伪谱远比特征值关键）。在谐振子实验中，前四能级精确逼近 $0.5, 1.5, 2.5, 3.5$（误差仅 $O(h^2)$），酉演化全程将总概率 $\|\psi(t)\|_2^2$ 保持在 $1.000000000000002$（机器精度），波包质心 $\langle x\rangle$ 在 $t = \pi/2, \pi, 2\pi$ 处精准复现简谐振荡 $0.0040, -1.5000, +1.4999$。
+  **现象解读**：在非正规实验中，尽管 $A_N$ 的谱仅含单点 $\{0\}$，在距原点 $0.7$ 处的预解范数却从 $N=10$ 时的 $3.70\times 10^2$ 增至 $N=40$ 时的 $2.38\times 10^{10}$ 与 $N=60$ 时的 $3.82\times 10^{15}$；仅 $10^{-8}$ 的左下角微扰便使 $N=60$ 的最大特征值模达到 $0.9947$。而 Hermite 对称矩阵 $H_N$ 在所有维数下均满足 $\|R_z(H_N)\|_2 = 1/\operatorname{dist}(z, \sigma(H_N))$ 毫无偏差（警示流体转捩与非正规算子稳定性分析中，伪谱远比特征值关键）。在谐振子实验中，前四能级精确逼近 $0.5, 1.5, 2.5, 3.5$（误差仅 $O(h^2)$），酉演化在各采样时刻将总概率 $\|\psi(t)\|_2^2$ 保持在 $1$ 附近（机器精度），波包质心 $\langle x\rangle$ 在 $t = \pi/2, \pi, 2\pi$ 处精准复现简谐振荡 $0.0040, -1.5000, +1.4999$。
 
 ——
 

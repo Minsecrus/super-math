@@ -61,9 +61,9 @@
 
   (2) 先证 $K = \Q$：取开邻域 $W \coloneqq (-1, 1) \times \widehat{\Z} \subset \A_\Q$（其中 $\widehat{\Z} = \prod_p \Z_p$），若 $q \in \Q \cap W$，则 $q \in \bigcap_p \Z_p \cap \Q = \Z$ 且 $|q|_\infty < 1$，故 $q = 0$，从而 $\Q$ 离散。由部分分式分解，$\A_\Q = \Q + (\R \times \widehat{\Z})$ 且 $\Q \cap (\R \times \widehat{\Z}) = \Z$（详见习题~\ref{ex:ch10-1}），故 $\A_\Q/\Q$ 是紧集 $[0, 1] \times \widehat{\Z}$ 的连续满像，因而紧。对一般数域 $K$，取 $\Q$-基 $\{\omega_1, \dots, \omega_n\}$ 给出拓扑群同构 $\A_K \cong \A_\Q \otimes_\Q K \cong \A_\Q^n$，该同构将 $K$ 映至 $\Q^n$，立得 $K$ 离散且 $\A_K/K \cong (\A_\Q/\Q)^n$ 紧。
 
-  对 $K^\times \into \mathbb{I}_K^1$，若 $x \in K^\times$ 满足 $|x - 1|_v < 1$（$v \in M_K^\infty$）且 $x \in \OO_v^\times$（$v \in M_K^0$），则由乘积公式于 $x - 1$ 处（若 $x \neq 1$）得 $1 = \prod_v |x-1|_v < 1$，矛盾，故 $K^\times$ 离散。$C_K^1$ 的紧性将第~1 章的理想类数有限性与 Dirichlet 单位定理合一：记 $U_K \coloneqq \prod_{v \in M_K^\infty} K_v^\times \times \prod_{v \in M_K^0} \OO_v^\times$ 及 $U_K^1 \coloneqq U_K \cap \mathbb{I}_K^1$，则满同态 $C_K^1 \onto \mathbb{I}_K^1/(K^\times U_K^1) \cong \Cl(K)$ 有有限像，且其核为 $U_K^1/\OO_K^\times$；对数映射将 $U_K^1/\OO_K^\times$ 映到零和超平面模去满秩单位格的紧环面与紧群 $\prod_{v \in M_K^0}\OO_v^\times \times \{\pm 1\}^{r_1} \times (S^1)^{r_2}$ 的扩张，故 $C_K^1$ 紧。
+  对 $K^\times \into \mathbb{I}_K^1$，若 $x \in K^\times$ 满足 $|x - 1|_v < 1$（$v \in M_K^\infty$）且 $x \in \OO_v^\times$（$v \in M_K^0$），则由乘积公式于 $x - 1$ 处（若 $x \neq 1$）得 $1 = \prod_v |x-1|_v < 1$，矛盾，故 $K^\times$ 离散。$C_K^1$ 的紧性将第~1 章的理想类数有限性与 Dirichlet 单位定理合一：记 $U_K \coloneqq \prod_{v \in M_K^\infty} K_v^\times \times \prod_{v \in M_K^0} \OO_v^\times$ 及 $U_K^1 \coloneqq U_K \cap \mathbb{I}_K^1$，则满同态 $C_K^1 \onto \mathbb{I}_K^1/(K^\times U_K^1) \cong \Cl(K)$ 有有限像，且其核为 $U_K^1/\OO_K^\times$；对数映射将 $U_K^1/\OO_K^\times$ 映到零和超平面模去满秩单位格的紧环面与紧群 $\bigl(\prod_{v \in M_K^0}\OO_v^\times \times \{\pm 1\}^{r_1} \times (S^1)^{r_2}\bigr)/\mu_K$ 的扩张（$\mu_K$ 为 $K$ 中的单位根群），故 $C_K^1$ 紧。
 
-  (3) 固定 $v_0 \in M_K$ 与 $\A_K$ 上任一非零 Haar 测度 $\mu$。因 $\A_K/K$ 紧，存在紧盒 $C = \prod_{v \in M_K} C_v \subset \A_K$（对有限集 $S_0$ 外的 $v$ 有 $C_v = \OO_v$）满足 $\A_K = K + C$。任取 $x \in \A_K^{v_0}$ 与零元的基本开邻域 $U = \prod_{v \in S} U_v \times \prod_{v \notin S \cup \{v_0\}} \OO_v \subset \A_K^{v_0}$，不妨扩大有限集 $S \not\ni v_0$ 使 $S \supseteq (S_0 \cup M_K^\infty) \setminus \{v_0\}$。对每个 $v \in S$，由 $C_v$ 紧性存在 $\delta_v > 0$ 使 $|a|_v < \delta_v \Rightarrow a C_v \subseteq U_v$；对 $v \notin S \cup \{v_0\}$，$C_v = \OO_v = U_v$。构造可测盒
+  (3) 固定 $v_0 \in M_K$ 与 $\A_K$ 上任一非零 Haar 测度 $\mu$。因 $\A_K/K$ 紧，存在紧盒 $C = \prod_{v \in M_K} C_v \subset \A_K$（对有限集 $S_0$ 外的 $v$ 有 $C_v = \OO_v$）满足 $\A_K = K + C$。任取 $x \in \A_K^{v_0}$ 与零元的对称基本开邻域 $U = \prod_{v \in S} U_v \times \prod_{v \notin S \cup \{v_0\}} \OO_v \subset \A_K^{v_0}$，不妨扩大有限集 $S \not\ni v_0$ 使 $S \supseteq (S_0 \cup M_K^\infty) \setminus \{v_0\}$。对每个 $v \in S$，由 $C_v$ 紧性存在 $\delta_v > 0$ 使 $|a|_v < \delta_v \Rightarrow a C_v \subseteq U_v$；对 $v \notin S \cup \{v_0\}$，$C_v = \OO_v = U_v$。构造可测盒
   \[
     B_R \coloneqq \prod_{v \in S} \bigl\{t \in K_v : |t|_v < \tfrac{\delta_v}{4}\bigr\}
     \times \prod_{v \notin S \cup \{v_0\}} \OO_v
@@ -106,7 +106,7 @@
 \end{theorem}
 
 \begin{proof}
-  (1) 对 $\operatorname{Re} s > 0$，由于 $f$ 在无穷远处速降（或紧支）且在原点附近有界，绝对值积分在原点附近由 $\int_{|x|_v \le 1} |x|_v^{\operatorname{Re} s - 1}\,\dd x < \infty$ 控制，故绝对收敛。在非阿基米德情形，$f$ 是紧开子集的有限线性组合，按赋值分层求和：大 $n$（接近 $0$）时 $f$ 取常数 $f(0)$，给出 $\sum_{n \ge N} f(0)\int_{\varpi_v^n \OO_v^\times} \chi_v(x) q_v^{-ns}\,\dd^\times x$。若 $\chi_v$ 分歧，单位群积分恒为零，和为有限项 Laurent 多项式；若 $\chi_v$ 不分歧，尾和恰为等比级数 $f(0) \frac{(\chi_v(\varpi_v)q_v^{-s})^N}{1 - \chi_v(\varpi_v)q_v^{-s}}$，乘以 $L_v(s, \chi_v)^{-1}$ 即为 Laurent 多项式。阿基米德情形在 $x = 0$ 处按 Taylor 展开结合分部积分即可得极点与 $\Gamma$-因子完全抵消。
+  (1) 对 $\operatorname{Re} s > 0$，由于 $f$ 在无穷远处速降（或紧支）且在原点附近有界，绝对值积分在原点附近由 $\int_{|x|_v \le 1} |x|_v^{\operatorname{Re} s - 1}\,\dd x < \infty$ 控制，故绝对收敛。在非阿基米德情形，$f$ 是紧开子集的有限线性组合，按赋值分层求和：大 $n$（接近 $0$）时 $f$ 取常数 $f(0)$，给出 $\sum_{n \ge N} f(0)\int_{\varpi_v^n \OO_v^\times} \chi_v(x) q_v^{-ns}\,\dd^\times x$。若 $\chi_v$ 分歧，单位群积分恒为零，和为有限项 Laurent 多项式；若 $\chi_v$ 不分歧，尾和恰为等比级数 $f(0) \frac{(\chi_v(\varpi_v)q_v^{-s})^N}{1 - \chi_v(\varpi_v)q_v^{-s}}$，乘以 $L_v(s, \chi_v)^{-1}$ 即为 Laurent 多项式。阿基米德情形在 $x = 0$ 处按 Taylor 展开结合分部积分即可得极点与 $\Gamma$-因子完全抵消。非阿基米德位可取 $f_0=\mathbf{1}_{\OO_v}$（不分歧）或 $f_0=\chi_v^{-1}\mathbf{1}_{\OO_v^\times}$（分歧）。标准迹特征下实位取 $x^\delta e^{-\pi x^2}$，复位取 $\pi^{-1}|z|^{|m|}(z/|z|)^{-m}e^{-2\pi|z|^2}$（在原点连续补值），用极坐标及自对偶测度 $2\,\dd\Re z\,\dd\Im z$ 即得所需因子。改变加法特征后按测度之比调整常数。
 
   (2) 固定带状区域 $0 < \operatorname{Re} s < 1$。对任意 $f, g \in \mathcal{S}(F)$，积分 $Z_v(f, \chi_v, s)$ 与 $Z_v(\widehat{g}, \chi_v^{-1}, 1-s)$ 均绝对收敛。令 $I(f, g) \coloneqq Z_v(f, \chi_v, s)\,Z_v(\widehat{g}, \chi_v^{-1}, 1-s)$，通过 Fubini 定理与变量替换 $y = ux$（固定 $x$ 时 $\dd^\times y = \dd^\times u$，且 $|x|_v\,\dd^\times x = c_v\,\dd x$）化简：
   \begin{align*}
@@ -126,7 +126,7 @@
     Z_v(f, \chi_v, s)\,Z_v(\widehat{g}, \chi_v^{-1}, 1-s)
     = Z_v(g, \chi_v, s)\,Z_v(\widehat{f}, \chi_v^{-1}, 1-s).
   \]
-  选取使 $Z_v(g, \chi_v, s) \not\equiv 0$ 的 $g$，则商 $\gamma(s, \chi_v, \psi_v) \coloneqq Z_v(\widehat{g}, \chi_v^{-1}, 1-s)/Z_v(g, \chi_v, s)$ 与 $f$ 无关，由解析延拓在整个 $\C$ 上成立 \eqref{eq:ch10-local-fe}。连续两次应用 \eqref{eq:ch10-local-fe} 并代入 Fourier 反演 $\widehat{\widehat{f}}(x) = f(-x)$（导致因子 $\chi_v(-1)$），立即得到 $\gamma(s, \chi_v, \psi_v)\gamma(1-s, \chi_v^{-1}, \psi_v) = \chi_v(-1)$，从而 $\varepsilon$ 因子无零点无极点且满足相同乘积关系。
+  选取使 $Z_v(g, \chi_v, s) \not\equiv 0$ 的 $g$，则商 $\gamma(s, \chi_v, \psi_v) \coloneqq Z_v(\widehat{g}, \chi_v^{-1}, 1-s)/Z_v(g, \chi_v, s)$ 与 $f$ 无关，由解析延拓在整个 $\C$ 上成立 \eqref{eq:ch10-local-fe}。连续两次应用 \eqref{eq:ch10-local-fe} 并代入 Fourier 反演 $\widehat{\widehat{f}}(x) = f(-x)$（导致因子 $\chi_v(-1)$），立即得到 $\gamma(s, \chi_v, \psi_v)\gamma(1-s, \chi_v^{-1}, \psi_v) = \chi_v(-1)$，故 $\varepsilon$ 因子满足相同乘积关系。取 (1) 中的 $f_0$，则 $\varepsilon(s,\chi_v,\psi_v)=Z_v(\widehat f_0,\chi_v^{-1},1-s)/L_v(1-s,\chi_v^{-1})$ 为整函数，乘积关系再排除零点。有限位上它是可逆 Laurent 多项式，故为单项式。阿基米德位上，标准迹特征下的高斯单项式经 Fourier 变换成为对偶特征的相应测试函数乘以常数，改用 $\psi_v(ax)$ 则另乘 $\chi_v(a)|a|_v^{s-1/2}$。
 \end{proof}
 
 \begin{example}[阿基米德位与 $\Q_p$ 上的局部 $\zeta$-积分与 $\varepsilon$-因子]\label{ex:ch10-local-factors}
@@ -140,7 +140,7 @@
   \end{enumerate}
 \end{example}
 
-现在转向\textbf{整体理论}。在 $\A_\Q$ 上定义标准加法特征 $\psi_\Q((x_v)_v) \coloneqq e^{-2\pi i x_\infty}\prod_p e^{2\pi i \{x_p\}_p}$；因对每个 $q \in \Q$ 均有 $q \equiv \sum_p \{q\}_p \pmod{\Z}$，$\psi_\Q$ 在 $\Q$ 上恒为 $1$，是非平凡特征 $\A_\Q/\Q \to S^1$。对一般数域 $K$，复合迹映射定义 $\psi_K \coloneqq \psi_\Q \circ \Tr_{K/\Q} : \A_K/K \to S^1$，它分解为局部特征之积 $\psi_K = \prod_{v \in M_K} \psi_v$。由于对几乎一切有限位 $v$，$\OO_v$ 恰为 $\psi_v$ 的极大平凡子群（准确地说，在逆差理想 $\mathfrak{D}_K^{-1}$ 处，局部自对偶测度满足 $\mu_v(\OO_v) = |d_{K_v}|_p^{1/2}$，仅在有限个分歧素理想处异于 $1$），局部自对偶测度的乘积 $\dd x = \prod_v \dd x_v$ 在 $\A_K$ 上良定义且自对偶；由 Pontryagin 对偶下 $K^\perp = K$，商群体积自动正规化为 $\Vol(\A_K/K) = 1$。整体 Bruhat--Schwartz 空间 $\mathcal{S}(\A_K)$ 由形如 $f(x) = \prod_v f_v(x_v)$（$f_v \in \mathcal{S}(K_v)$，且对几乎一切有限位 $f_v = \mathbf{1}_{\OO_v}$）的纯张量线性张成，整体 Fourier 变换满足 $\widehat{f} = \prod_v \widehat{f}_v$。
+现在转向\textbf{整体理论}。在 $\A_\Q$ 上定义标准加法特征 $\psi_\Q((x_v)_v) \coloneqq e^{-2\pi i x_\infty}\prod_p e^{2\pi i \{x_p\}_p}$；因对每个 $q \in \Q$ 均有 $q \equiv \sum_p \{q\}_p \pmod{\Z}$，$\psi_\Q$ 在 $\Q$ 上恒为 $1$，是非平凡特征 $\A_\Q/\Q \to S^1$。对一般数域 $K$，复合迹映射定义 $\psi_K \coloneqq \psi_\Q \circ \Tr_{K/\Q} : \A_K/K \to S^1$，它分解为局部特征之积 $\psi_K = \prod_{v \in M_K} \psi_v$。由于对几乎一切有限位 $v$，$\OO_v$ 恰为 $\psi_v$ 在其上平凡的最大分式理想（准确地说，在逆差理想 $\mathfrak{D}_K^{-1}$ 处，局部自对偶测度满足 $\mu_v(\OO_v) = |d_{K_v}|_p^{1/2}$，仅在有限个分歧素理想处异于 $1$），局部自对偶测度的乘积 $\dd x = \prod_v \dd x_v$ 在 $\A_K$ 上良定义且自对偶；由 Pontryagin 对偶下 $K^\perp = K$，商群体积自动正规化为 $\Vol(\A_K/K) = 1$。本节在整体 Bruhat--Schwartz 空间中取由形如 $f(x) = \prod_v f_v(x_v)$（$f_v \in \mathcal{S}(K_v)$，且对几乎一切有限位 $f_v = \mathbf{1}_{\OO_v}$）的纯张量线性张成的测试空间，纯张量的整体 Fourier 变换满足 $\widehat{f} = \prod_v \widehat{f}_v$。
 
 设 $\chi : C_K = \mathbb{I}_K/K^\times \to S^1$ 为连续酉\term{Hecke 特征}（Hecke character，或 Id\`ele 类特征）。选定实轴嵌入 $\R_{>0} \into \mathbb{I}_K$（将 $t > 0$ 映至阿基米德分量全为 $t^{1/n}$、有限分量全为 $1$ 的 Id\`ele，故 $|t|_{\A_K} = t$），实现直积分解 $\mathbb{I}_K = \R_{>0} \times \mathbb{I}_K^1$ 与测度分解 $\dd^\times x = \frac{\dd t}{t}\,\dd^\times_1 y$。通过平移 $s$，不妨正规化使 $\chi|_{\R_{>0}} = 1$。记全体局部因子之积为\term{完备 Hecke $L$-函数}（completed Hecke $L$-function）$\Lambda(s, \chi) \coloneqq \prod_{v \in M_K} L_v(s, \chi_v)$（对 $\operatorname{Re} s > 1$ 绝对收敛）。
 
@@ -182,7 +182,7 @@
   \]
   因 $f, \widehat{f} \in \mathcal{S}(\A_K)$，级数 $\sum_{\alpha \in K} |\widehat{f}(\alpha)| < \infty$，由紧群上的 Fourier 反演（且 $\Vol(\A_K/K) = 1$）得 $F(0) = \sum_{\alpha \in K} \widehat{f}(\alpha)$。对一般 $t \in \mathbb{I}_K$，令 $f_t(x) \coloneqq f(tx)$，直接换元得 $\widehat{f}_t(y) = |t|_{\A_K}^{-1}\widehat{f}(t^{-1}y)$，代入 $t = 1$ 公式即得 \eqref{eq:ch10-poisson}。
 
-  (2) 在 $\operatorname{Re} s > 1$ 处，由局部积分计算知乘积 $\prod_v Z_v(f_v, \chi_v, s)$ 绝对收敛且等于整体积分 $Z(f, \chi, s)$。按 $|x|_{\A_K} \ge 1$ 与 $|x|_{\A_K} < 1$ 将积分拆为 $Z_+ + Z_-$。其中 $Z_+(f, \chi, s) = \int_{|x|\ge 1} f(x)\chi(x)|x|_{\A_K}^s\,\dd^\times x$ 因 $f$ 速降而在整个 $\C$ 上绝对一致收敛为整函数。对 $Z_-$ 利用分解 $\mathbb{I}_K = \R_{>0} \times \mathbb{I}_K^1$ 并按离散子群 $K^\times \subset \mathbb{I}_K^1$ 折叠积分，注意到 $\chi$ 在 $K^\times$ 与 $\R_{>0}$ 上均平凡：
+  (2) 在 $\operatorname{Re} s > 1$ 处，由局部积分计算知乘积 $\prod_v Z_v(f_v, \chi_v, s)$ 绝对收敛且等于整体积分 $Z(f, \chi, s)$。按 $|x|_{\A_K} \ge 1$ 与 $|x|_{\A_K} < 1$ 将积分拆为 $Z_+ + Z_-$。其中 $Z_+(f, \chi, s) = \int_{|x|\ge 1} f(x)\chi(x)|x|_{\A_K}^s\,\dd^\times x$ 因 $f$ 速降而在 $\C$ 的任意紧子集上绝对一致收敛为整函数。对 $Z_-$ 利用分解 $\mathbb{I}_K = \R_{>0} \times \mathbb{I}_K^1$ 并按离散子群 $K^\times \subset \mathbb{I}_K^1$ 折叠积分，注意到 $\chi$ 在 $K^\times$ 与 $\R_{>0}$ 上均平凡：
   \[
     Z_-(f, \chi, s)
     = \int_0^1 t^s \left(\int_{C_K^1} \sum_{\alpha \in K^\times} f(t\alpha y)\chi(y)\,\dd^\times_1 y\right)\frac{\dd t}{t}.
@@ -229,7 +229,7 @@
   \end{itemize}
   给定任意 $u \in \OO_K^\times$，逐阶选取 $x_0 \in \OO_L^\times$ 与 $x_m \in U_L^{(m)}$ 使 $u \cdot \Nm(x_0\cdots x_m)^{-1} \in U_K^{(m+1)}$；由 $L$ 的完备性，乘积 $x = \prod_{m=0}^\infty x_m \in \OO_L^\times$ 收敛且满足 $\Nm_{L/K}(x) = u$。
 
-  (2) 由 $L^\times \cong \OO_L^\times \times \Z$ 及 $\widehat{H}^r(G, \OO_L^\times) = 0$，赋值 $\ord_L$ 诱导 $H^2(G, L^\times) \xrightarrow{\sim} H^2(G, \Z)$。短正合列 $0 \to \Z \to \Q \to \Q/\Z \to 0$ 因 $\Q$ 唯一可除而给出连接同构 $\delta : H^1(G, \Q/\Z) = \Hom(G, \Q/\Z) \xrightarrow{\sim} H^2(G, \Z)$；在生成元 $\Frob_{L/K}$ 处求值即得 $\frac{1}{n}\Z/\Z$。最后，任意中心除环 $D/K$（维数 $m^2$）的极大子域必含次数 $m$ 的非分歧子域（利用 $D$ 上唯一延拓赋值及剩余除环为有限域——由 Wedderburn 小定理必交换），从而 $D$ 被非分歧扩张分裂，即 $\Br(K) = \Br(K^{\mathrm{un}}/K)$。
+  (2) 由 $L^\times \cong \OO_L^\times \times \Z$ 及 $\widehat{H}^r(G, \OO_L^\times) = 0$，赋值 $\ord_L$ 诱导 $H^2(G, L^\times) \xrightarrow{\sim} H^2(G, \Z)$。短正合列 $0 \to \Z \to \Q \to \Q/\Z \to 0$ 因 $\Q$ 唯一可除而给出连接同构 $\delta : H^1(G, \Q/\Z) = \Hom(G, \Q/\Z) \xrightarrow{\sim} H^2(G, \Z)$；在生成元 $\Frob_{L/K}$ 处求值即得 $\frac{1}{n}\Z/\Z$。最后，任意中心除环 $D/K$（维数 $m^2$）均含一个次数为 $m$ 的非分歧极大子域。事实上延拓赋值的分歧指数 $e$ 由约化范数公式知至多为 $m$，剩余除环由 Wedderburn 小定理为有限域，剩余次数 $f$ 满足 $ef=m^2$。提升剩余域生成元至 $D$，所得交换子域次数至少为 $f$，又至多为 $m$，故 $e=f=m$ 且该子域非分歧，从而 $D$ 被非分歧扩张分裂，即 $\Br(K) = \Br(K^{\mathrm{un}}/K)$。
 \end{proof}
 
 由 Brauer 群直达互反映射的同调桥梁正是 Tate--Nakayama 定理。
@@ -262,7 +262,7 @@
       \item 对任意有限非分歧扩张 $L/K$ 与任意一致化元 $\varpi \in K^\times$，$\operatorname{rec}_K(\varpi)|_L = \Frob_{L/K}$；
       \item 对任意有限阿贝尔扩张 $L/K$，$\operatorname{rec}_K$ 诱导同构 $\operatorname{rec}_{L/K} : K^\times/\Nm_{L/K}(L^\times) \xrightarrow{\sim} \Gal(L/K)$。
     \end{itemize}
-    \item \textbf{（函子性）}对有限扩张 $E/K$，有 $\operatorname{rec}_K \circ \Nm_{E/K} = \operatorname{res}_{E^{\mathrm{ab}}/K^{\mathrm{ab}}} \circ \operatorname{rec}_E$；对有限 Galois 扩张 $L/K$，核为 $\Nm_{L/K}(L^\times)$ 且 $K^\times/\Nm_{L/K}(L^\times) \cong \Gal(L/K)^{\mathrm{ab}}$。
+    \item \textbf{（函子性）}对有限扩张 $E/K$，有 $\operatorname{rec}_K \circ \Nm_{E/K} = \operatorname{res}_{E^{\mathrm{ab}}/K^{\mathrm{ab}}} \circ \operatorname{rec}_E$；对有限 Galois 扩张 $L/K$，$\operatorname{rec}_K$ 投影到 $\Gal((L\cap K^{\mathrm{ab}})/K)$ 后的核为 $\Nm_{L/K}(L^\times)$ 且 $K^\times/\Nm_{L/K}(L^\times) \cong \Gal(L/K)^{\mathrm{ab}}$。
     \item \textbf{（局部存在定理）}映射 $L \mapsto \Nm_{L/K}(L^\times)$ 建立 $K$ 的有限阿贝尔扩张与 $K^\times$ 的有限指数开子群之间的反序双射（当 $\Char K = 0$ 时，$K^\times$ 的每个有限指数子群自动是开子群）。
   \end{enumerate}
 \end{theorem}
@@ -306,7 +306,7 @@
 \end{theorem}
 
 \begin{proof}[证明要点]
-  核心代数引理是：对任意 $f, g \in \mathcal{F}_\varpi$ 与线性型 $L(X_1, \dots, X_m) = \sum c_i X_i \in \OO_K[X_1, \dots, X_m]$，存在唯一幂级数 $\Phi \in \OO_K[\![X_1, \dots, X_m]\!]$ 满足 $\Phi \equiv L \pmod{\deg 2}$ 且 $f(\Phi(X)) = \Phi(g(X_1), \dots, g(X_m))$。归纳逐次定系数即可：若已定到 $r$ 次，比较 $r+1$ 次齐次项，条件 $f \equiv X^q \pmod{\varpi}$ 迫使差项系数在模 $\varpi$ 下为零，除以 $\varpi - \varpi^{r+1} = \varpi(1 - \varpi^r)$（其中 $1 - \varpi^r \in \OO_K^\times$）唯一确定 $r+1$ 次项。应用此引理：(i) 取 $g = f$、$L = X + Y$ 得形式群律 $F_f$（唯一性自动推出结合律与交换律）；(ii) 取 $L = aX$ 得 $\OO_K$-作用 $[a]_f$；(iii) 对不同 $f, g \in \mathcal{F}_\varpi$ 取 $L = X$ 得形式群同构 $\theta : F_g \xrightarrow{\sim} F_f$，故 $K_{\varpi, n}$ 不依赖 $f$。选定多项式 $f(X) = \varpi X + X^q \in \mathcal{F}_\varpi$，由 Eisenstein 判准知 $f^{(n)}(X)/f^{(n-1)}(X)$ 为次数 $q^{n-1}(q-1)$ 的 Eisenstein 多项式，立得 $K_{\varpi, n}/K$ 全分歧，且一致化元 $\pi_n \in \Lambda_{f, n}\setminus \Lambda_{f, n-1}$ 满足 $\Nm_{K_{\varpi, n}/K}(-\pi_n) = \varpi$（由 Eisenstein 极小多项式 $f^{(n)}(X)/f^{(n-1)}(X)$ 的常数项为 $\varpi$ 立得）。再因 $\Gal(K_{\varpi, n}/K)$ 忠实作用于自由秩 $1$ 的 $\OO_K/\varpi^n\OO_K$-模 $\Lambda_{f, n}$，同态 $\OO_K^\times \to \Aut_{\OO_K}(\Lambda_{f, n}) \cong (\OO_K/\varpi^n\OO_K)^\times$ 满射且比较次数即同构。最后，因 $\langle \varpi^m \rangle \times U_K^{(n)} = \Nm(K_{\varpi, n} \cdot K^{\mathrm{un}}_m)$ 构成 $K^\times$ 的有限指数开子群余终族，结合定理~\ref{thm:ch10-lcft-main} 立得 $K^{\mathrm{ab}} = K_\varpi \cdot K^{\mathrm{un}}$。
+  核心代数引理是：对任意 $f, g \in \mathcal{F}_\varpi$ 与线性型 $L(X_1, \dots, X_m) = \sum c_i X_i \in \OO_K[X_1, \dots, X_m]$，存在唯一幂级数 $\Phi \in \OO_K[\![X_1, \dots, X_m]\!]$ 满足 $\Phi \equiv L \pmod{\deg 2}$ 且 $f(\Phi(X)) = \Phi(g(X_1), \dots, g(X_m))$。归纳逐次定系数即可：若已定到 $r$ 次，比较 $r+1$ 次齐次项，条件 $f \equiv X^q \pmod{\varpi}$ 迫使差项系数在模 $\varpi$ 下为零，除以 $\varpi - \varpi^{r+1} = \varpi(1 - \varpi^r)$（其中 $1 - \varpi^r \in \OO_K^\times$）唯一确定 $r+1$ 次项。应用此引理：(i) 取 $g = f$、$L = X + Y$ 得形式群律 $F_f$（唯一性自动推出结合律与交换律）；(ii) 取 $L = aX$ 得 $\OO_K$-作用 $[a]_f$；(iii) 对不同 $f, g \in \mathcal{F}_\varpi$ 取 $L = X$ 得形式群同构 $\theta : F_g \xrightarrow{\sim} F_f$，故 $K_{\varpi, n}$ 不依赖 $f$。选定多项式 $f(X) = \varpi X + X^q \in \mathcal{F}_\varpi$，由 Eisenstein 判准知 $f^{(n)}(X)/f^{(n-1)}(X)$ 为次数 $q^{n-1}(q-1)$ 的 Eisenstein 多项式，立得 $K_{\varpi, n}/K$ 全分歧，且一致化元 $\pi_n \in \Lambda_{f, n}\setminus \Lambda_{f, n-1}$ 满足 $\Nm_{K_{\varpi, n}/K}(-\pi_n) = \varpi$（由 Eisenstein 极小多项式 $f^{(n)}(X)/f^{(n-1)}(X)$ 的常数项为 $\varpi$ 立得）。因 $\pi_n$ 的零化理想为 $(\varpi^n)$，其生成的子模有 $q^n$ 个元素，已穷尽 $f^{(n)}$ 的根，故 $K_{\varpi,n}=K(\pi_n)$。于是 $\Gal(K_{\varpi,n}/K)$ 忠实作用于 $\Lambda_{f,n}$，比较阶数即得它与 $\Aut_{\OO_K}(\Lambda_{f,n})\cong(\OO_K/\varpi^n\OO_K)^\times$ 同构。单位群到该自同构群的映射核为 $U_K^{(n)}$。由 Lubin--Tate 显式互反律，$\operatorname{rec}_K(u)$ 在此模上作用为 $[u^{-1}]_f$，结合 $\varpi$ 是范数即得上述范数群。最后，因 $\langle \varpi^m \rangle \times U_K^{(n)} = \Nm(K_{\varpi, n} \cdot K^{\mathrm{un}}_m)$ 构成 $K^\times$ 的有限指数开子群余终族，结合定理~\ref{thm:ch10-lcft-main} 立得 $K^{\mathrm{ab}} = K_\varpi \cdot K^{\mathrm{un}}$。
 \end{proof}
 
 \begin{corollary}[局部 Kronecker--Weber 定理]\label{cor:ch10-local-kw}
@@ -321,7 +321,7 @@
 \end{proof}
 
 \begin{remark}[局部 Lubin--Tate 构造与全局 Hilbert 第十二问题]\label{rem:ch10-hilbert-12}
-  Lubin--Tate 定理彻底解决了任意局部域的最大阿贝尔扩张显式生成问题：仅需将一致化元 $\varpi$ 对应的形式群挠点添入即可。与之形成鲜明对比的是数域上的 \term{Hilbert 第十二问题}（Hilbert's twelfth problem，“青春之梦”）：寻求解析函数的特殊值显式生成任意数域 $K$ 的最大阿贝尔扩张 $K^{\mathrm{ab}}$。目前仅在 $K = \Q$（指数函数 $e^{2\pi i z}$ 在有理点的值给出分圆域）与虚二次域 $K = \Q(\sqrt{-d})$（复乘椭圆曲线的 $j$-不变量与 Weber 函数挠点值，参见第~3 章与第~15 章）两类情形得到完全解答；对实二次域与一般数域仍是代数数论的核心悬案。
+  Lubin--Tate 定理彻底解决了任意局部域的最大阿贝尔扩张显式生成问题：在最大非分歧扩张上添入一致化元 $\varpi$ 对应的形式群挠点即可。与之形成鲜明对比的是数域上的 \term{Hilbert 第十二问题}（Hilbert's twelfth problem，“青春之梦”）：寻求解析函数的特殊值显式生成任意数域 $K$ 的最大阿贝尔扩张 $K^{\mathrm{ab}}$。目前仅在 $K = \Q$（指数函数 $e^{2\pi i z}$ 在有理点的值给出分圆域）与虚二次域 $K = \Q(\sqrt{-d})$（复乘椭圆曲线的 $j$-不变量与 Weber 函数挠点值，参见第~3 章与第~15 章）两类情形得到完全解答；对实二次域与一般数域仍是代数数论的核心悬案。
 \end{remark}
 
 % ----------------------------------------------------------------------------
@@ -360,7 +360,13 @@
   \end{itemize}
   两式相除即得 $h(C_L) = n$。
 
-  (2) \textbf{（第二不等式证明要点）}将一般循环扩张按合成列与 Sylow 归约至素数次循环扩张 $L/K$（$[L:K] = \ell$），进一步向基域添加 $\ell$ 次本原单位根（因 $[K(\zeta_\ell):K]$ 与 $\ell$ 互素，不改变 $\ell$-部分范数指数），从而归约至 Kummer 扩张 $L = K(a^{1/\ell})$。代数路径通过选取含 $M_K^\infty$、$\ell$ 上方诸位及 $a$ 之支撑的有限位集 $S$ 并利用 $S$-单位的局部幂次满射性，构造扩张 $\mathbb{I}_K = K^\times \cdot \Nm_{L/K}(\mathbb{I}_L) \cdot U_T$，由局部范数指数精确压出 $[C_K : \Nm_{L/K}(C_L)] \le \ell$（解析路径则借助 $L(s, \chi)$ 在 $s = 1$ 处的有界性与 $\zeta_L(s)$ 仅有单极点导出同一界）。结合 $H^1(G, C_L) = 0$ 对循环群成立，对一般有限 Galois 扩张通过 Sylow 子群的可解性（子群逐层扩张为循环商）及膨胀--限制正合列归纳即得 $H^1(\Gal(L/K), C_L) = 0$ 且 $|H^2(\Gal(L/K), C_L)| \mid [L:K]$。
+  (2) 记 $X$ 为 $C_K/\Nm_{L/K}(C_L)$ 的特征群，阶为 $h$。此商由 (1) 有限，且范数像在 $C_K$ 中闭（范数一部分紧，正实因子上满射），故这些特征都是连续的。对完全分裂的有限位 $v$，局部范数满射，故每个 $\chi\in X$ 在该位都平凡。由特征正交性，其余不分歧位的一阶 Euler 项求和非负。于是当实数 $s\to1^+$ 时，取有限位 $L$-函数，有
+  \[
+    \log\left|\prod_{\chi\in X} L(s,\chi)\right|
+    \ge h\sum_{v\ \text{完全分裂}} q_v^{-s}+O(1)
+    =\frac hn\log\zeta_L(s)+O(1).
+  \]
+  末式因非完全分裂的不分歧位的剩余次数至少为 $2$，高次项之和有界。由定理~\ref{thm:ch10-global-tate}，左端至多为 $\log(1/(s-1))+O(1)$，而 $\zeta_L$ 在 $1$ 有单极点，故 $h\le n$。结合 (1) 得循环情形。对一般有限 Galois 群，先对各 Sylow 子群按循环商逐层用膨胀--限制正合列归纳（$C_L^H=C_{L^H}$ 由 Hilbert 定理~90 得出），再以限制与余限制控制各素数部分，即得 $H^1(G,C_L)=0$ 且 $|H^2(G,C_L)|\mid |G|$。
 \end{proof}
 
 由命题~\ref{prop:ch10-first-second-ineq}，对任意循环分圆扩张（进而一切有限 Galois 扩张）可把局部不变量之和拼合为整体基本类，一举确立 Brauer 群的局部--整体正合列与整体 Artin 互反律。
@@ -374,7 +380,7 @@
       \xrightarrow{\ \sum_v \operatorname{inv}_v\ } \Q/\Z \longrightarrow 0.
     \end{equation}
     特别地，中心单 $K$-代数在 $K$ 上分裂当且仅当它在所有完备化 $K_v$ 上分裂（包含二次型与四元数代数的 Hasse 原理）。
-    \item \textbf{（整体 Id\`ele 互反律）}定义整体互反映射 $\operatorname{rec}_K : \mathbb{I}_K \to \Gal(K^{\mathrm{ab}}/K)$ 为局部互反映射的有限积 $\operatorname{rec}_K((x_v)_v) \coloneqq \prod_{v \in M_K} \operatorname{rec}_{K_v}(x_v)$。则 $\operatorname{rec}_K$ 在主 Id\`ele 群 $K^\times$ 上恒为 $1$（\term{互反律乘积公式}），从而诱导具有稠密像的连续同态 $\operatorname{rec}_K : C_K = \mathbb{I}_K/K^\times \to \Gal(K^{\mathrm{ab}}/K)$，对任意有限阿贝尔扩张 $L/K$ 给出同构
+    \item \textbf{（整体 Id\`ele 互反律）}定义整体互反映射 $\operatorname{rec}_K : \mathbb{I}_K \to \Gal(K^{\mathrm{ab}}/K)$ 为局部互反映射的乘积（在每个有限阿贝尔子扩张上仅有有限项非平凡） $\operatorname{rec}_K((x_v)_v) \coloneqq \prod_{v \in M_K} \operatorname{rec}_{K_v}(x_v)$。则 $\operatorname{rec}_K$ 在主 Id\`ele 群 $K^\times$ 上恒为 $1$（\term{互反律乘积公式}），从而诱导具有稠密像的连续同态 $\operatorname{rec}_K : C_K = \mathbb{I}_K/K^\times \to \Gal(K^{\mathrm{ab}}/K)$，对任意有限阿贝尔扩张 $L/K$ 给出同构
     \[
       \operatorname{rec}_{L/K} : C_K/\Nm_{L/K}(C_L) \xrightarrow{\ \sim\ } \Gal(L/K).
     \]
@@ -493,6 +499,13 @@
     [C_G(\sigma) : \langle \sigma \rangle] = \frac{|C_G(\sigma)|}{f} = \frac{|G|/|C|}{f}
   \]
   个。由 (a) 与 (b)，$\sum_{\fq \in T_{M, \sigma}} \Nm(\fq)^{-s} = \frac{|G|}{|C| f}\sum_{\fp \in T_C} \Nm(\fp)^{-s}$。两边除以 $\ln\frac{1}{s-1}$ 并令 $s \to 1^+$，得 $\frac{1}{f} = \frac{|G|}{|C| f}\delta(T_C)$，即 $\delta(T_C) = |C|/|G|$。
+
+  自然密度也可沿同一归约得到。阿贝尔情形下，$\zeta_L$ 在 $\operatorname{Re}s=1$ 上除单极点外无零点（第~2 章对 Euler 乘积使用 $3+4\cos t+\cos 2t\ge0$ 的论证同样适用）。由上述分解，各 $L(s,\chi)$ 在这条直线上也无零点。对固定 $\sigma$，由特征正交性，
+  \[
+    \sum_{\Frob_\fp=\sigma}\frac{\log\Nm(\fp)}{\Nm(\fp)^s}
+    =-\frac1{|G|}\sum_\chi\overline{\chi(\sigma)}\frac{L'}{L}(s,\chi)+H(s),
+  \]
+  其中 $H$ 仅涉及分歧位和高次幂，在 $\operatorname{Re}s>1/2$ 全纯。右端在直线 $\operatorname{Re}s=1$ 上仅有留数 $1/|G|$ 的单极点。由 Wiener--Ikehara 定理及分部求和，范数不超过 $X$ 的相应素理想数渐近于 $X/(|G|\log X)$。一般情形应用第二步的计数双射，略去的高剩余次数素理想仅有 $O(\sqrt X)$ 个，即得自然密度 $|C|/|G|$。
 \end{proof}
 
 \begin{example}[{非阿贝尔 $S_3$ 分裂域 $\Q(\sqrt[3]{2}, \omega)/\Q$ 的素数分裂密度}]\label{ex:ch10-s3-chebotarev}
@@ -512,7 +525,7 @@
   \begin{enumerate}
     \item \textbf{混淆 Id\`ele 群拓扑与 Ad\`ele 子空间拓扑}：在 $\A_\Q$ 的子空间拓扑中，序列 $x^{(n)} \coloneqq (1, \dots, 1, p_n, 1, \dots)$（仅在第 $n$ 个素数 $p_n$ 处取 $p_n$，其余位全为 $1$）收敛于 $1$（对任意有限位集 $S$，当 $p_n \notin S$ 时 $p_n \in \Z_{p_n}$）；但逆序列 $(x^{(n)})^{-1}$ 在 $p_n$ 处取 $p_n^{-1} \notin \Z_{p_n}$，绝不收敛于 $1$。因此子空间拓扑无法使 $\mathbb{I}_\Q$ 成为拓扑群，必须采用限制直积拓扑 $\prod'(K_v^\times, \OO_v^\times)$。
     \item \textbf{混淆 Hilbert 类域与窄 Hilbert 类域}：Hilbert 类域要求在\emph{所有}位（包括实位）均不分歧，对应普通理想类群 $\Cl(K)$；若允许实位分歧为复位（即取模 $\fm = \prod_{v \text{ 实}} v$），得到的\term{窄 Hilbert 类域}（narrow Hilbert class field）对应窄类群 $\Cl^+(K)$。例如 $K = \Q(\sqrt{3})$ 的类数 $h_K = 1$（基本单位 $2+\sqrt{3}$ 范数为 $+1$），故其 Hilbert 类域就是 $K$ 本身；但窄类数 $h_K^+ = 2$，其窄 Hilbert 类域为 $\Q(\sqrt{3}, i) = \Q(\zeta_{12})$，在所有有限素理想不分歧却在两个实位分歧。
-    \item \textbf{误将非阿贝尔素数分裂归结为模 $m$ 同余条件}：在阿贝尔扩张中，Artin 互反律表明素数分裂完全由模导子 $m$ 的同余类决定（如二次与分圆扩张）；但在例~\ref{ex:ch10-s3-chebotarev} 的非阿贝尔 $S_3$ 扩张 $\Q(\sqrt[3]{2}, \omega)/\Q$ 中，$p \equiv 1 \pmod 3$ 能否使 $2$ 为模 $p$ 立方并非任何整数模 $m$ 的同余条件，而是等价于 $p = a^2 + 27b^2$（需上升至 $\Q(\omega)$ 上应用三次互反律或借助权 $1$ 模形式刻画）。
+    \item \textbf{误将非阿贝尔素数分裂归结为模 $m$ 同余条件}：在 $\Q$ 的阿贝尔扩张中，Artin 互反律表明不分歧素数的分裂完全由模导子 $m$ 的同余类决定（如二次与分圆扩张）；但在例~\ref{ex:ch10-s3-chebotarev} 的非阿贝尔 $S_3$ 扩张 $\Q(\sqrt[3]{2}, \omega)/\Q$ 中，$p \equiv 1 \pmod 3$ 能否使 $2$ 为模 $p$ 立方并非任何整数模 $m$ 的同余条件，而是等价于 $p = a^2 + 27b^2$（需上升至 $\Q(\omega)$ 上应用三次互反律或借助权 $1$ 模形式刻画）。
   \end{enumerate}
 \end{pitfall}
 

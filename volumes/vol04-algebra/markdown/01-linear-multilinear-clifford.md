@@ -3,7 +3,7 @@
 > [!TIP] 本章要解决的三个分类问题
 > 线性代数的高等部分围绕三个分类问题展开。第一，给定有限维向量空间 $V$ 上的线性算子 $T$，在相似变换 $T \mapsto S T S^{-1}$ 下它的完全不变量是什么；第二，给定 $V$ 上的双线性型，在基变换 $G \mapsto P^{\mathsf T} G P$（合同）下它的完全不变量是什么；第三，如何从 $V$ 出发，以泛性质而非坐标构造出张量积、张量代数、对称代数、外代数与 Clifford 代数，并在其中读出行列式与旋量。
 >
->   本卷的三大试水宇宙为这些问题提供对照。在算术宇宙中，有限阿贝尔群即有限的 ${\mathbb{Z}}$-模，${\mathbb{Z}}/4$ 与 ${\mathbb{Z}}/2 \oplus {\mathbb{Z}}/2$ 阶相同而不同构；二次域 ${\mathbb{Q}}(\sqrt d)$ 的范数 $x^2 - d y^2$ 是一个二元二次型，其判别式 $-d$ 在模平方的意义下决定了这个二次域。在几何宇宙中，把 $T$ 作用下的 $V$ 看成多项式环 $k[x]$ 上的模 $V_T$，其支集由 $m_T$ 的不可约因子组成（$k$ 代数闭时即 $T$ 的特征值）；$\operatorname{Sym}(V^*) \cong k[x_1, \dots, x_n]$ 是 $V$ 上的多项式函数环，二次型是其中的二次齐次元。在非交换线性宇宙中，$M_n(k)$ 中的相似类就是 $\mathrm{GL}_n(k)$ 的共轭轨道，而 $\operatorname{C\ell}({\mathbb{R}}^2, -x^2-y^2)$ 恰好是四元数代数 $\mathbb{H}$。三者的共同点是：$k[x]$-模的不变因子与 ${\mathbb{Z}}$-模的不变因子遵循同一个 PID 结构定理（第 5.1 节），而 ${\mathbb{Z}}/4 \not\cong {\mathbb{Z}}/2\oplus{\mathbb{Z}}/2$ 与 $J_2(1) \not\sim I_2$ 是同一现象在 ${\mathbb{Z}}$ 与 $k[x]$ 上的两种表现。
+>   本卷的三大试水宇宙为这些问题提供对照。在算术宇宙中，有限阿贝尔群即有限的 ${\mathbb{Z}}$-模，${\mathbb{Z}}/4$ 与 ${\mathbb{Z}}/2 \oplus {\mathbb{Z}}/2$ 阶相同而不同构；二次域 ${\mathbb{Q}}(\sqrt d)$ 的范数 $x^2 - d y^2$ 是一个二元二次型，其判别式 $-d$ 在模平方的意义下决定了这个二次域。在几何宇宙中，把 $T$ 作用下的 $V$ 看成多项式环 $k[x]$ 上的模 $V_T$，其支集由 $m_T$ 的不可约因子组成（$k$ 代数闭时即 $T$ 的特征值）；$\operatorname{Sym}(V^*) \cong k[x_1, \dots, x_n]$ 是仿射空间 $V$ 的坐标环，二次型是其中的二次齐次元。在非交换线性宇宙中，$M_n(k)$ 中的相似类就是 $\mathrm{GL}_n(k)$ 的共轭轨道，而 $\operatorname{C\ell}({\mathbb{R}}^2, -x^2-y^2)$ 恰好是四元数代数 $\mathbb{H}$。三者的共同点是：$k[x]$-模的不变因子与 ${\mathbb{Z}}$-模的不变因子遵循同一个 PID 结构定理（第 5.1 节），而 ${\mathbb{Z}}/4 \not\cong {\mathbb{Z}}/2\oplus{\mathbb{Z}}/2$ 与 $J_2(1) \not\sim I_2$ 是同一现象在 ${\mathbb{Z}}$ 与 $k[x]$ 上的两种表现。
 
 本章 $k$ 表示域，$V$ 表示 $k$ 上的 $n$ 维向量空间，$T \in \operatorname{End}_k(V)$。矩阵 $A \in M_n(k)$ 等同于 $k^n$ 上的算子 $v \mapsto Av$。特征多项式记 $\chi_T(x) = \det(xI - T)$，它是首一 $n$ 次多项式。
 
@@ -487,7 +487,7 @@ $s(q)$ 与正交基的选取无关（可由 Witt 链等价验证，或由 $c(q)$
 
 **证明.** 若某 $v_i$ 是其余的线性组合，展开后每项含重复因子，故为 $0$。若线性无关，扩充为基，则 $v_1 \wedge \dots \wedge v_j$ 是定理 1.51 中的基元素，非零。 $\blacksquare$
 
-几何宇宙中，$\operatorname{Sym}(V^*)$ 是 $V$ 上的多项式函数环；$\bigwedge(V^*)$ 中的元素在卷五第 3 章成为微分形式的逐点值。$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 都是二次代数（由一次元生成、关系为二次），并且互为 Koszul 对偶；二者的 Hilbert 级数分别为 $(1-t)^{-n}$ 与 $(1+t)^n$，满足 $H_{\operatorname{Sym}}(t)\,H_{\bigwedge}(-t) = 1$。一般理论见第 16.2 节。
+几何宇宙中，$\operatorname{Sym}(V^*)$ 是仿射空间 $V$ 的坐标环。若 $k$ 是无限域，代入 $V$ 的点即可区分不同的多项式，而在 ${\mathbb{F}}_q$ 上 $x^q-x$ 与零多项式给出相同的函数。$\bigwedge(V^*)$ 中的元素在卷五第 3 章成为微分形式的逐点值。$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 都是二次代数（由一次元生成、关系为二次），并且互为 Koszul 对偶；二者的 Hilbert 级数分别为 $(1-t)^{-n}$ 与 $(1+t)^n$，满足 $H_{\operatorname{Sym}}(t)\,H_{\bigwedge}(-t) = 1$。一般理论见第 16.2 节。
 
 ### 1.3.3 行列式作为顶次外幂上的作用
 
@@ -695,7 +695,7 @@ print("inertia:", sig(d), "eigen:", sig(ev))
 
 > [!NOTE] 分类不变量账本与跨章联系
 > - **算子的相似分类与谱理论**：域 $k$ 上有限维空间的线性算子在相似下由不变因子组 $d_1 \mid \cdots \mid d_r$ 完全分类（等价地由初等因子；$\chi$ 分裂时由 Jordan 块的多重集），$\chi_T = \prod d_i$，$m_T = d_r$；相似性不随域扩张而改变。这是第 5.1 节 PID 结构定理在 $k[x]$ 上的情形，其 ${\mathbb{Z}}$ 上的对应物是有限生成阿贝尔群的分类。可对角化的交换族可同时对角化；Jordan–Chevalley 分解 $T = S + N$ 在第 13.2 节推广为半单李代数中的抽象 Jordan 分解。配备内积时，正规/实对称算子的谱定理导出极分解 $T = UP$ 与奇异值分解 $A = U\Sigma V^*$（卷十第 2 章）；非负不可约矩阵的主谱由 Perron–Frobenius 定理控制。
-> - **双线性型的合同分类**：交错型在任意域上仅由秩分类；$\operatorname{char} k \ne 2$ 时对称型经 Schur 补分块合同可逐块正交分裂：${\mathbb{C}}$ 上由秩，${\mathbb{R}}$ 上由 $(p, s, z)$，${\mathbb{F}}_q$ 上由秩与判别式分类；正交群 $\mathrm{O}(V, q)$ 由至多 $n$ 个反射生成（Cartan–Dieudonné 定理）。一般域上由 Witt 指数与各向异性核分类，后者的总体由 Witt 环刻画：$W({\mathbb{C}}) \cong {\mathbb{Z}}/2$，$W({\mathbb{R}}) \cong {\mathbb{Z}}$，$|W({\mathbb{F}}_q)| = 4$；其基本理想滤过 $I(k)^m$ 由 $m$-重 Pfister 型生成，二次层不变量由 Hasse–Witt / Clifford 不变量给出（${\mathbb{Q}}$ 上对 $\langle a_1, \dots, a_n\rangle$ 为 $\prod_{i<j}(a_i, a_j)_\ell$，见例 1.56 与第 4.2 节），并由 Hasse–Minkowski 原理拼合（卷六第 1.3 节）。
+> - **双线性型的合同分类**：交错型在任意域上仅由秩分类；$\operatorname{char} k \ne 2$ 时对称型经 Schur 补分块合同可逐块正交分裂：${\mathbb{C}}$ 上由秩，${\mathbb{R}}$ 上由 $(p, s, z)$，${\mathbb{F}}_q$ 上由秩与判别式分类；非退化时，$\mathrm{O}(V, q)$ 的每个元素都是至多 $n$ 个反射之积（Cartan–Dieudonné 定理）。一般域上由 Witt 指数与各向异性核分类，后者的总体由 Witt 环刻画：$W({\mathbb{C}}) \cong {\mathbb{Z}}/2$，$W({\mathbb{R}}) \cong {\mathbb{Z}}$，$|W({\mathbb{F}}_q)| = 4$；其基本理想滤过 $I(k)^m$ 由 $m$-重 Pfister 型生成，二次层不变量由 Hasse–Witt / Clifford 不变量给出（${\mathbb{Q}}$ 上对 $\langle a_1, \dots, a_n\rangle$ 为 $\prod_{i<j}(a_i, a_j)_\ell$，见例 1.56 与第 4.2 节），并由 Hasse–Minkowski 原理拼合（卷六第 1.3 节）。
 > - **多重线性构造**：张量积由卷一第 2 章的泛性质刻画；$\operatorname{Sym}(V) \cong k[x_1,\dots,x_n]$ 是几何宇宙的坐标环（第 9、12 章）；$\bigwedge V$ 给出行列式与子式，从而给出行列式因子；$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 互为 Koszul 对偶（第 16.2 节）；$\operatorname{C\ell}(V,q)$ 是 $\bigwedge V$ 的形变，其可逆元给出 $\mathrm{Spin}(n) \to \mathrm{SO}(n)$ 的二重覆叠，供卷五第 16 章构造旋量与 Dirac 算子。
 
 ## 本章习题

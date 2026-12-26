@@ -6,8 +6,8 @@
 \begin{intuition}[三类基本方程的不同分析性质]
   二阶线性偏微分方程按主部符号的特征值签名划分为三大原型，它们不仅代数形式迥异，也分别对应着不同的正则性、传播速度与时间可逆性特征：
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{椭圆型（平衡态，$-\Delta u = f$）}：主部正定，解的能量受梯度完全控制；边界数据瞬时决定全域状态，且内部解具有\textbf{椭圆正则性提升}——即便扩散系数仅有界可测，弱解仍自动 H\"older 连续。
-    \item \textbf{双曲型（波传播，$u_{tt} - c^2\Delta u = f$）}：时间可逆、能量严格守恒、\textbf{不抹平奇性}；扰动被限制在特征光锥内以\textbf{有限速度 $c$} 传播，三维与二维波尾呈现不同的 Huygens 几何特征。
+    \item \textbf{椭圆型（平衡态，$-\Delta u = f$）}：主部正定，解的能量受梯度完全控制；边界数据瞬时决定全域状态，且内部解具有\textbf{椭圆正则性提升}——对齐次散度型方程，即便一致椭圆的扩散系数仅有界可测，弱解仍局部 H\"older 连续。
+    \item \textbf{双曲型（波传播，$u_{tt} - c^2\Delta u = f$）}：自由波时间可逆、能量严格守恒、\textbf{不抹平奇性}；扰动被限制在特征光锥内以\textbf{有限速度 $c$} 传播，三维与二维波尾呈现不同的 Huygens 几何特征。
     \item \textbf{抛物型（热扩散，$u_t - \Delta u = 0$）}：时间不可逆、高频模式按 $e^{-4\pi^2|\xi|^2 t}$ 指数衰减；粗糙初值在任意 $t > 0$ 即变为\textbf{无穷次光滑}且扰动以\textbf{无限速度}传播，逆时间问题则呈严重病态。
   \end{itemize}
 \end{intuition}
@@ -62,7 +62,7 @@
 \begin{corollary}[一致椭圆弱解存在唯一性与 Fredholm 择一性]\label{cor:ch16-elliptic-fredholm}
   对式~\eqref{eq:ch16-bilinear} 所示一致椭圆双线性型 $B$ 于 $H_0^1(\Omega)$：
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{G\aa rding 能量不等式}：取平移常数 $\gamma_0 \coloneqq \frac{1}{2\theta}\|b\|_{L^\infty}^2 + \max\bigl(0, -\inf_\Omega c\bigr)$，则对一切 $u \in H_0^1(\Omega)$ 均有
+    \item \textbf{G\aa rding 能量不等式}：取平移常数 $\gamma_0 \coloneqq \frac{1}{2\theta}\|b\|_{L^\infty}^2 + \max\bigl(0, -\operatorname*{ess\,inf}_\Omega c\bigr)$，则对一切 $u \in H_0^1(\Omega)$ 均有
     \[
       B[u, u] + \gamma_0\|u\|_{L^2(\Omega)}^2 \ge \frac{\theta}{2}\|\nabla u\|_{L^2(\Omega)}^2.
     \]
@@ -73,7 +73,7 @@
 
 \noindent\textbf{证明补充}（G\aa rding 估计）：由一致椭圆性与 Cauchy--Schwarz / Young $\varepsilon$-不等式，
 \[
-  \theta\|\nabla u\|_2^2 \le B[u, u] + \|b\|_\infty\|\nabla u\|_2\|u\|_2 - (\inf c)\|u\|_2^2
+  \theta\|\nabla u\|_2^2 \le B[u, u] + \|b\|_\infty\|\nabla u\|_2\|u\|_2 - (\operatorname*{ess\,inf} c)\|u\|_2^2
   \le B[u, u] + \frac{\theta}{2}\|\nabla u\|_2^2 + \gamma_0\|u\|_2^2,
 \]
 移项即得 (1)。顺带一提，当 $L = -\Delta$ 且 $\partial\Omega$ 光滑时，逆算子 $(-\Delta)^{-1}$ 可由第~9 章基本解 $\Phi(x-y)$ 减去调和边界校正项 $\phi^x(y)$ 合成的 \textbf{Green 函数} $G(x, y) = \Phi(x - y) - \phi^x(y)$ 显式表示为 $u(x) = \int_\Omega G(x, y)f(y)\,\dd y$。
@@ -96,7 +96,7 @@ Lax--Milgram 交付的弱解起初仅属 $H^1(\Omega)$——二阶弱导数是�
   \begin{equation}\label{eq:ch16-weak-main}
     \sum_{i,j=1}^{n} \int_\Omega a_{ij}\,\partial_j u\,\partial_i v\,\dd x = \int_\Omega \tilde{f}\,v\,\dd x, \qquad \forall v \in H_0^1(\Omega).
   \end{equation}
-  在 $V$ 与 $W$ 之间取中间开集 $V \Subset W_1 \Subset W$ 及光滑截断函数 $\zeta \in C_c^\infty(W_1)$ 满足 $0 \le \zeta \le 1$ 且 $\zeta \equiv 1$ 于 $V$。对充分小 $|h| < \frac{1}{2}\dist(W_1, \partial W)$，构造合法检验函数（注意到差分商保持 $H_0^1$）：
+  在 $V$ 与 $W$ 之间取中间开集 $V \Subset W_1 \Subset W$ 及光滑截断函数 $\zeta \in C_c^\infty(W_1)$ 满足 $0 \le \zeta \le 1$ 且 $\zeta \equiv 1$ 于 $V$。对充分小 $|h| < \frac{1}{2}\dist(W_1, \partial W)$，构造合法检验函数（截断后的小平移仍紧支于 $W$）：
   \[
     v \coloneqq -D_k^{-h}\bigl(\zeta^2 D_k^h u\bigr) \in H_0^1(W) \subset H_0^1(\Omega).
   \]
@@ -150,7 +150,7 @@ Lax--Milgram 交付的弱解起初仅属 $H^1(\Omega)$——二阶弱导数是�
 \end{theorem}
 
 \begin{remark}[Hilbert 第 19 问题的解决与跨卷输出]\label{rem:ch16-hilbert19}
-  De Giorgi--Nash--Moser 定理解决了 \textbf{Hilbert 第 19 问题}（一致凸光滑变分泛函 $\int_\Omega F(\nabla u)\,\dd x$ 的极小元是否必为光滑或解析函数）：对 Euler--Lagrange 方程 $\nabla\cdot(\nabla F(\nabla u)) = 0$ 作方向求导，可知 $w = \partial_k u$ 满足散度型线性方程 $-\nabla\cdot\bigl(D^2 F(\nabla u)\nabla w\bigr) = 0$。此时系数 $A_{ij} = \partial_{p_i p_j}F(\nabla u)$ 起初仅属 $L^\infty$；De Giorgi--Nash--Moser 定理将 $w = \partial_k u$ 提升至 $C^{0,\alpha}$，从而使 $A_{ij} \in C^{0,\alpha}$，随后由散度型 Schauder 估计得 $w \in C^{1,\alpha}$（即 $u \in C^{2,\alpha}$），进而经由 Schauder 自举提升至 $C^\infty$。此外，本章椭圆正则性与 Fredholm 理论直接输出至\textbf{卷五第~17 章 Hodge 调和分解}以及\textbf{卷十第~9 章有限元方法}。
+  De Giorgi 与 Nash 的正则性理论是解决\textbf{Hilbert 第 19 问题}的关键。以标量泛函 $\int_\Omega F(\nabla u)\,\dd x$ 为例，设 $F$ 光滑且 $\theta I\preceq D^2F\preceq\Lambda I$。用差分商法可得极小元 $u\in H^2_{\Loc}$，对 Euler--Lagrange 方程 $\nabla\cdot(\nabla F(\nabla u)) = 0$ 作方向求导，可知 $w = \partial_k u$ 满足散度型线性方程 $-\nabla\cdot\bigl(D^2 F(\nabla u)\nabla w\bigr) = 0$。此时系数 $A_{ij} = \partial_{p_i p_j}F(\nabla u)$ 起初仅属 $L^\infty$；De Giorgi--Nash--Moser 定理将 $w = \partial_k u$ 提升至 $C^{0,\alpha}$，从而使 $A_{ij} \in C^{0,\alpha}$，随后由散度型 Schauder 估计得 $w \in C^{1,\alpha}$（即 $u \in C^{2,\alpha}$），进而经由 Schauder 自举提升至 $C^\infty$。此外，本章椭圆正则性与 Fredholm 理论直接输出至\textbf{卷五第~17 章 Hodge 调和分解}以及\textbf{卷十第~9 章有限元方法}。
 \end{remark}
 
 \subsection{椭圆极值原理、Hopf 边界点引理与 Harnack 不等式}
@@ -397,7 +397,7 @@ Lax--Milgram 交付的弱解起初仅属 $H^1(\Omega)$——二阶弱导数是�
   因 $\overline{U}_T$ 紧致，$v_\varepsilon$ 必在某点 $(x_0, t_0) \in \overline{U}_T$ 取达最大值。断言 $(x_0, t_0) \in \Gamma_T$。反证假设 $(x_0, t_0) \in U_T = \Omega \times (0, T]$：
   \begin{itemize}[leftmargin=1.6em]
     \item 因为 $x_0 \in \Omega$ 是空间开集内点，函数 $x \mapsto v_\varepsilon(x, t_0)$ 在 $x_0$ 取极大值，故 Hessian 矩阵 $D_x^2 v_\varepsilon(x_0, t_0) \preceq 0$，从而迹 $\Delta v_\varepsilon(x_0, t_0) \le 0$；
-    \item 若 $t_0 \in (0, T)$，则 $\partial_t v_\varepsilon(x_0, t_0) = 0$；若 $t_0 = T$（顶盖），由左侧趋近 $T^-$ 单调上行必有 $\partial_t v_\varepsilon(x_0, T) \ge 0$。
+    \item 若 $t_0 \in (0, T)$，则 $\partial_t v_\varepsilon(x_0, t_0) = 0$；若 $t_0 = T$（顶盖），由左差商非负可知 $\partial_t v_\varepsilon(x_0, T) \ge 0$。
   \end{itemize}
   无论哪种情形均有 $\partial_t v_\varepsilon(x_0, t_0) - \Delta v_\varepsilon(x_0, t_0) \ge 0$，与先前严格小于 $0$ 矛盾。因此 $\max_{\overline{U}_T} v_\varepsilon = \max_{\Gamma_T} v_\varepsilon \le \max_{\Gamma_T} u$。于是对一切 $(x, t) \in \overline{U}_T$ 有 $u(x, t) \le \max_{\Gamma_T} u + \varepsilon T$，令 $\varepsilon \to 0^+$ 即得证。将结论同时应用于 $w = u_1 - u_2$ 与 $-w$ 立得唯一性与 $L^\infty$ 压缩稳定界。
 \end{proof}
@@ -456,7 +456,7 @@ Lax--Milgram 交付的弱解起初仅属 $H^1(\Omega)$——二阶弱导数是�
     \bigl\|e^{t A_\lambda}\bigr\| = e^{-\lambda t}\bigl\|e^{t\lambda^2 R(\lambda, A)}\bigr\|
     \le e^{-\lambda t} \exp\!\bigl(t\lambda^2 \|R(\lambda, A)\|\bigr) \le e^{-\lambda t} e^{\lambda t} = 1.
   \]
-  由 $\lambda R(\lambda, A)x - x = R(\lambda, A)Ax \to 0$（对 $x \in D(A)$）与一致有界性，得强收敛 $\lambda R(\lambda, A) \to I$，进而对一切 $x \in D(A)$ 有 $A_\lambda x = \lambda R(\lambda, A)Ax \to Ax$。因为 $A_\lambda, A_\mu$ 彼此可交换，中值不等式给出 $\|T_\lambda(t)x - T_\mu(t)x\| \le t\|A_\lambda x - A_\mu x\| \to 0$，从而对稠密子集 $D(A)$（并由一致压缩性延拓至全空间 $X$），极限 $T(t)x \coloneqq \lim_{\lambda\to+\infty} T_\lambda(t)x$ 在紧时间区间上一致存在，构成以 $A$ 为生成元的压缩 $C_0$-半群。
+  由 $\lambda R(\lambda, A)x - x = R(\lambda, A)Ax \to 0$（对 $x \in D(A)$）与一致有界性，得强收敛 $\lambda R(\lambda, A) \to I$，进而对一切 $x \in D(A)$ 有 $A_\lambda x = \lambda R(\lambda, A)Ax \to Ax$。因为 $A_\lambda, A_\mu$ 彼此可交换，中值不等式给出 $\|T_\lambda(t)x - T_\mu(t)x\| \le t\|A_\lambda x - A_\mu x\| \to 0$，从而对稠密子集 $D(A)$（并由一致压缩性延拓至全空间 $X$），极限 $T(t)x \coloneqq \lim_{\lambda\to+\infty} T_\lambda(t)x$ 在紧时间区间上一致存在，构成压缩 $C_0$-半群。记其生成元为 $G$。对 $x\in D(A)$，在 $T_\lambda(t)x-x=\int_0^t T_\lambda(s)A_\lambda x\,\dd s$ 中取极限得 $T(t)x-x=\int_0^t T(s)Ax\,\dd s$，故 $G$ 延拓 $A$。因 $I-A$ 满射而 $I-G$ 单射，必有 $G=A$。
 \end{proof}
 
 在实操中，\textbf{Lumer--Phillips 定理}把 Hille--Yosida 化为更易用能量估计检验的\textbf{极大耗散（$m$-dissipative）判准}：闭稠定算子 $A$ 生成压缩 $C_0$-半群，当且仅当 $\lambda\|x\| \le \|(\lambda I - A)x\|$（$\forall \lambda > 0, x \in D(A)$）且对某一个 $\lambda_0 > 0$ 有 $\operatorname{im}(\lambda_0 I - A) = X$（例如 $L^2(\R^n)$ 上 $A = \Delta,\; D(A) = H^2(\R^n)$ 分部积分立得 $\|(\lambda I - \Delta)u\|_2^2 = \lambda^2\|u\|_2^2 + 2\lambda\|\nabla u\|_2^2 + \|\Delta u\|_2^2 \ge \lambda^2\|u\|_2^2$）。注意对比：热方程只生成不可逆的压缩半群 $e^{t\Delta}$，而波方程与 Schr\"odinger 方程通过第~12 章 Stone 定理生成时间双向可逆的 $C_0$-酉群。Hille--Yosida 理论将在\textbf{卷七第~1 章}直接应用于 Feller--Markov 概率转移半群的构造（借极值原理自动保证 $C_0(E)$ 上的压缩性），并在\textbf{卷五第~19 章}经由热核超迹 $\operatorname{str}(e^{-t D^2})$ 通往 Atiyah--Singer 指标定理。
@@ -465,7 +465,7 @@ Lax--Milgram 交付的弱解起初仅属 $H^1(\Omega)$——二阶弱导数是�
 \section{数值实验：热核平滑、波动依赖域与间断系数椭圆解}\label{sec:ch16-code}
 % ============================================================================
 
-下面脚本以纯 NumPy/SciPy（在实际高维 PDE 求解或逆问题自动微分中，可平滑迁移至 JAX/GPU 加速）并行复现三大线性范式的核心特征：(1) 周期热方程 FFT 精确演化抹平方波奇性，量化对比高频模式 $e^{-4\pi^2 k^2 t}$ 衰减与逆时间指数放大；(2) 一维波动方程检验精确特征光锥（CFL $\nu = 1.0$ vs $\nu = 0.5$）有限传播速度；(3) 间断扩散系数 $a(x) \in \{1, 4\}$ 椭圆方程 $-(a u')' = 1$ 的 $P_1$ 有限元弱解在界面处导数精确跳跃 $4$ 倍却保持连续。
+下面脚本以纯 NumPy/SciPy（在实际高维 PDE 求解或逆问题自动微分中，可平滑迁移至 JAX/GPU 加速）并行复现三大线性范式的核心特征：(1) 周期热方程 FFT 精确演化抹平方波奇性，量化对比高频模式 $e^{-4\pi^2 k^2 t}$ 衰减与逆时间指数放大；(2) 一维波动方程检验精确特征光锥（CFL $\nu = 1.0$ vs $\nu = 0.5$）有限传播速度；(3) 间断扩散系数 $a(x) \in \{1, 4\}$ 椭圆方程 $-(a u')' = 1$ 的弱解在界面处连续，用 $P_1$ 有限元节点值重构的两侧导数之比为 $4$。
 
 \begin{codemirror}[Python / NumPy / SciPy：三大线性 PDE 范式核心数值对照]
 \begin{pythoncode}

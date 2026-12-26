@@ -3,7 +3,7 @@
 > [!TIP] 从多项式乘法到算术困难性：代数算法的双翼
 > 现代计算理论与密码系统依托两类相辅相成的代数方法：一方面将高次多项式与大整数乘法加速至近线性时间，另一方面刻画整数分解与离散对数的算法边界，为安全参数提供定量尺度。
 >
-> 1. **有限域求值与精确蝶形**：用系数表示计算两个 $n$ 次多项式乘积需要 $O(n^2)$ 次运算；若改在 $2n$ 个**求值点**上记录函数值，乘积便化简为 $O(n)$ 次逐点相乘。在复平面 ${\mathbb{C}}$ 上借助单位根做快速 Fourier 变换会引入浮点舍入误差，而在素数有限域 $\mathbb{F}_p$（满足 $n\mid p-1$）中选取本原单位根，便能在零舍入误差下完成 $O(n\log n)$ 精确卷积。
+> 1. **有限域求值与精确蝶形**：用系数表示计算两个次数小于 $n$ 的多项式的乘积需要 $O(n^2)$ 次运算；若改在 $2n$ 个**求值点**上记录函数值，乘积便化简为 $O(n)$ 次逐点相乘。在复平面 ${\mathbb{C}}$ 上借助单位根做快速 Fourier 变换会引入浮点舍入误差，而在素数有限域 $\mathbb{F}_p$（取 $n$ 为 $2$ 的幂且 $2n\mid p-1$）中选取本原 $2n$ 次单位根，便能在零舍入误差下完成 $O(n\log n)$ 精确卷积。
 > 2. **任意长度、负包裹卷积与多模数重建**：借助 Bluestein 变换处理非 $2$-幂长度，以扭转因子在商环 $\mathbb{F}_p[X]/(X^n+1)$ 内直接完成负包裹卷积，并用混合基 Garner 中国剩余定理突破单素数容量上限。
 > 3. **近线性多项式算术引擎**：依托 Newton 倍增求逆将形式逆元、带余除法与子积树多点求值/插值统一压至近线性时间，直接服务于本卷第 1 章生成函数与后续编码、格环乘运算。
 >
@@ -63,7 +63,7 @@ $$
 当 $n=2^s$ 为 $2$ 的幂时，求值点集 $\{1,\omega,\dots,\omega^{n-1}\}$ 的平方恰折半为 $\{\omega^{2k}\}_{k=0}^{n/2-1}$，由此产生著名的 Cooley–Tukey 分治与原地迭代算法。
 
 > [!IMPORTANT] 定理 16.3（Cooley–Tukey 递归与迭代位反转蝶形）
-> 设 $n = 2^s$（$s\ge 1$），$\omega\in R^\times$ 是本原 $n$ 次单位根（在域中只需验证 $\omega^{n/2}=-1$）。将多项式 $A(X)$ 按下标奇偶拆分为 $A(X)=A_{\mathrm{e}}(X^2)+X A_{\mathrm{o}}(X^2)$，其中 $A_{\mathrm{e}}, A_{\mathrm{o}}$ 次数小于 $n/2$。则对每个 $0\le k < n/2$，成立**蝶形关系**：
+> 设 $n = 2^s$（$s\ge 1$），$\omega\in R^\times$ 是本原 $n$ 次单位根（在特征不为 $2$ 的域中只需验证 $\omega^{n/2}=-1$）。将多项式 $A(X)$ 按下标奇偶拆分为 $A(X)=A_{\mathrm{e}}(X^2)+X A_{\mathrm{o}}(X^2)$，其中 $A_{\mathrm{e}}, A_{\mathrm{o}}$ 次数小于 $n/2$。则对每个 $0\le k < n/2$，成立**蝶形关系**：
 >
 > $$
 > \begin{aligned}
@@ -74,21 +74,21 @@ $$
 >
 > 进一步，定义 $s$ 位**位反转置换** $\mathrm{rev}_s\!\left(\sum_{t=0}^{s-1} b_t 2^t\right) \coloneqq \sum_{t=0}^{s-1} b_t 2^{s-1-t}$。先按 $a_j \mapsto a_{\mathrm{rev}_s(j)}$ 重排输入数组，再对步长 $L=2,4,\dots,n$ 自底向上原地执行 (16.4) 的旋转蝶形合并，可在 $O(n\log n)$ 次环运算与 $O(1)$ 额外空间内精确计算 $\mathrm{NTT}_{n,\omega}(a)$。
 
-**证明.** 因 $\omega$ 是本原 $n$ 次单位根且 $n$ 为偶数，$(\omega^{n/2}-1)(\omega^{n/2}+1)=\omega^n-1=0$；在域中由 $\omega^{n/2}\neq 1$ 立即推出 $\omega^{n/2}=-1$（在一般交换环中假设 $\omega^{n/2}=-1$ 即可）。于是对 $0\le k < n/2$ 有 $\omega^{k+n/2} = -\omega^k$，从而 $(\omega^{k+n/2})^2 = \omega^{2k}$，代入 $A(X)=A_{\mathrm{e}}(X^2)+X A_{\mathrm{o}}(X^2)$ 立即得到 (16.4)。注意到 $\omega^2$ 是本原 $(n/2)$ 次单位根，两半子问题结构完全相同，故总运算量满足 $T(n)=2T(n/2)+\Theta(n)$，由主定理得 $T(n)=\Theta(n\log n)$。
+**证明.** 因 $\omega$ 是本原 $n$ 次单位根且 $n$ 为偶数，$(\omega^{n/2}-1)(\omega^{n/2}+1)=\omega^n-1=0$；由定义 $\omega^{n/2}-1$ 可逆，故 $\omega^{n/2}=-1$。于是对 $0\le k < n/2$ 有 $\omega^{k+n/2} = -\omega^k$，从而 $(\omega^{k+n/2})^2 = \omega^{2k}$，代入 $A(X)=A_{\mathrm{e}}(X^2)+X A_{\mathrm{o}}(X^2)$ 立即得到 (16.4)。注意到 $\omega^2$ 是本原 $(n/2)$ 次单位根，两半子问题结构完全相同，故总运算量满足 $T(n)=2T(n/2)+\Theta(n)$，由主定理得 $T(n)=\Theta(n\log n)$。
 
 关于迭代位反转的正确性，对层数 $s$ 归纳。在递归顶层，所有偶数下标（二进制最低位 $b_0=0$）进入左半树，所有奇数下标（$b_0=1$）进入右半树；次层再按 $b_1$ 分入左半或右半，依此类推。因此叶节点从左到右排列的原始下标，恰好是把 $(b_{s-1},\dots,b_1,b_0)$ 倒序读作 $(b_0,b_1,\dots,b_{s-1})$ 所对应的位置 $\mathrm{rev}_s(j)$。由于 $\mathrm{rev}_s$ 是对合置换（$\mathrm{rev}_s\circ\mathrm{rev}_s=\mathrm{id}$），预先将下标 $j<\mathrm{rev}_s(j)$ 的元素原地互换，即令长度为 $1$ 的叶块各就各位；随后在第 $r$ 阶段（$L=2^r$）相邻两段长为 $L/2$ 的数组恰好存着对应的偶、奇子变换，用 $L$ 次单位根 $\omega_L = \omega^{n/L}$ 原地覆盖成 $(u+w\cdot v,\, u-w\cdot v)$，至 $L=n$ 即得完整 $\mathrm{NTT}_{n,\omega}(a)$。 $\blacksquare$
 
 若要计算两个长度分别为 $n_a, n_b$ 的序列之**普通卷积**（非循环多项式乘法 $A(X)B(X)\in R[X]$），乘积最高次数为 $n_a + n_b - 2$，必须采用**补零**（zero padding）将两序列末尾补 $0$ 至满足 $n \ge n_a + n_b - 1$ 的最小 $2$ 的幂，以免高次项经 $X^n\equiv 1$ 折回污染低次系数。
 
 > [!IMPORTANT] 命题 16.4（Bluestein chirp-$z$ 任意长度变换）
-> 设域 $\mathbb{F}$ 中存在本原 $2m$ 次单位根 $\zeta$（$m\ge 1$ 不必为 $2$ 的幂），记 $\omega \coloneqq \zeta^2$（阶为 $m$）。则对任意向量 $a=(a_0,\dots,a_{m-1})\in\mathbb{F}^m$，变换 $\widehat{a}_k = \sum_{j=0}^{m-1} a_j \omega^{jk} = \sum_{j=0}^{m-1} a_j \zeta^{2jk}$ 可化归为一次长度 $N \ge 2m-1$（$N$ 为 $2$ 的幂）的普通卷积，从而在 $O(m\log m)$ 次域运算内完成：
+> 设域 $\mathbb{F}$ 中存在本原 $2m$ 次单位根 $\zeta$（$m\ge 1$ 不必为 $2$ 的幂），记 $\omega \coloneqq \zeta^2$（阶为 $m$）。则对任意向量 $a=(a_0,\dots,a_{m-1})\in\mathbb{F}^m$，变换 $\widehat{a}_k = \sum_{j=0}^{m-1} a_j \omega^{jk} = \sum_{j=0}^{m-1} a_j \zeta^{2jk}$ 可化归为一次长度分别为 $m$ 与 $2m-1$ 的序列的普通卷积。令 $N$ 为不小于 $3m-2$ 的最小 $2$ 的幂，若 $\mathbb{F}$ 还含有本原 $N$ 次单位根，则可在 $O(m\log m)$ 次域运算内完成。变换公式为：
 >
 > $$
 > \widehat{a}_k = \zeta^{k^2} \sum_{j=0}^{m-1} \bigl(a_j \zeta^{j^2}\bigr)\cdot \zeta^{-(k-j)^2}
 >   \qquad (k = 0, 1, \dots, m-1).
 > $$
 
-**证明.** 利用恒等式 $2jk = j^2 + k^2 - (k - j)^2$，直接得 $\zeta^{2jk} = \zeta^{k^2}\zeta^{j^2}\zeta^{-(k-j)^2}$。置序列 $u_j \coloneqq a_j\zeta^{j^2}$（$0\le j<m$）与 $v_r \coloneqq \zeta^{-(r-(m-1))^2}$（$0\le r\le 2m-2$），则两序列普通卷积的第 $k + m - 1$ 项恰好为 $\sum_{j=0}^{m-1} u_j v_{k+m-1-j} = \sum_{j=0}^{m-1} a_j \zeta^{j^2}\zeta^{-(k-j)^2}$；再乘以 $\zeta^{k^2}$ 即得 $\widehat{a}_k$。选取满足 $N\ge 3m-2$ 的最小 $2$ 的幂并补零执行 Cooley–Tukey 变换，总耗时 $O(m\log m)$。 $\blacksquare$
+**证明.** 利用恒等式 $2jk = j^2 + k^2 - (k - j)^2$，直接得 $\zeta^{2jk} = \zeta^{k^2}\zeta^{j^2}\zeta^{-(k-j)^2}$。置序列 $u_j \coloneqq a_j\zeta^{j^2}$（$0\le j<m$）与 $v_r \coloneqq \zeta^{-(r-(m-1))^2}$（$0\le r\le 2m-2$），则两序列普通卷积的第 $k + m - 1$ 项恰好为 $\sum_{j=0}^{m-1} u_j v_{k+m-1-j} = \sum_{j=0}^{m-1} a_j \zeta^{j^2}\zeta^{-(k-j)^2}$；再乘以 $\zeta^{k^2}$ 即得 $\widehat{a}_k$。若有上述本原 $N$ 次单位根，补零至 $N$ 后执行 Cooley–Tukey 变换，总耗时 $O(m\log m)$。 $\blacksquare$
 
 ## 16.2 负包裹卷积与多模数 CRT 重建
 
@@ -129,7 +129,7 @@ $$
 >   \quad (j = 2, \dots, k).
 > $$
 >
-> 则 $u \coloneqq v_1 + v_2 p_1 + v_3 p_1 p_2 + \dots + v_k \prod_{t=1}^{k-1} p_t$ 恰好是满足 $u\equiv r_j\pmod{p_j}$（$\forall j$）且 $0\le u < M$ 的唯一整数，且全程只需单模数小整数运算。
+> 则 $u \coloneqq v_1 + v_2 p_1 + v_3 p_1 p_2 + \dots + v_k \prod_{t=1}^{k-1} p_t$ 恰好是满足 $u\equiv r_j\pmod{p_j}$（$\forall j$）且 $0\le u < M$ 的唯一整数，且求混合基数字只需单模数小整数运算，显式展开 $u$ 时须留足容纳 $M-1$ 的位数。
 
 **证明.** 由归纳法核验范围：$0\le v_j \le p_j - 1$ 推出
 
@@ -141,13 +141,13 @@ $$
 
 > [!WARNING] FFT / NTT 实现中的四类常见陷阱
 > 1. **未补零导致的循环混叠**：两个 $n$ 项多项式若直接作 $n$ 点 NTT，次数 $\ge n$ 的高次项会按 $X^n \equiv 1$ 折回覆盖低次项；普通卷积务必补零至满足 $N\ge n_a+n_b-1$ 的最小 $2$ 的幂。
-> 2. **混淆本原根与普通单位根**：若素数 $p$ 满足 $2^s \nmid (p-1)$，则 $\mathbb{F}_p^\times$ 中不存在本原 $2^s$ 次根；即使对任意 $g$ 取 $\omega = g^{(p-1)/n}$ 也可能因 $\gcd$ 或 $g$ 非原根导致 $\omega^{n/2}\neq -1$，使正交反演失效。
-> 3. **中间乘积溢出与负余数**：在 $64$ 位无符号整数下直接算 `a * b % P`（$P\approx 10^9$）安全，但若两 $30$ 位或更大 NTT 素数相乘则必须使用 `u128` 防止溢出；蝶形减法须写 `(u + MOD - v) % MOD` 防止无符号下溢。
-> 4. **忽略单模数容量上限 $M > 2B$**：如命题 16.7 所示，用单个素数重建带符号整数卷积若出现 $|c_m|\ge P/2$，正负符号将发生静音翻转；此时必须采用多模数 CRT（Garner 算法）扩容。
+> 2. **混淆本原根与普通单位根**：若素数 $p$ 满足 $2^s \nmid (p-1)$，则 $\mathbb{F}_p^\times$ 中不存在本原 $2^s$ 次根。即使 $n=2^s\mid(p-1)$，若 $g$ 非原根，取 $\omega = g^{(p-1)/n}$ 也可能导致 $\omega^{n/2}\neq -1$，使正交反演失效。
+> 3. **中间乘积溢出与负余数**：在 $64$ 位无符号整数下直接算 `a * b % P`（$P\approx 10^9$）安全，两个 $30$ 位素数之积也只需至多 $60$ 位。合并三个 $30$ 位模数时可用 `u128` 容纳至多 $90$ 位的乘积；蝶形减法须写 `(u + MOD - v) % MOD` 防止无符号下溢。
+> 4. **忽略单模数容量上限 $M > 2B$**：如命题 16.7 所示，用单个素数重建带符号整数卷积若出现 $|c_m|\ge P/2$，居中恢复可能给出错误的符号或数值；此时必须采用多模数 CRT（Garner 算法）扩容。
 
 ## 16.3 形式幂级数 Newton 求逆、带余除法与多点求值
 
-设 $M(n)$ 表示在域 $\mathbb{F}$ 上计算两个次数 $<n$ 多项式乘积的算术运算数（经 NTT 加速为 $M(n) = O(n\log n)$）。借助第 1 章的形式幂级数结构与 Newton 迭代，一整族看似 $O(n^2)$ 的代数操作均可压至近线性时间。
+设 $M(n)$ 表示在域 $\mathbb{F}$ 上计算两个次数 $<n$ 多项式乘积的算术运算数，按惯例取 $M(n)/n$ 非降且 $M(2n)=O(M(n))$。下文的 $O(n\log n)$ 乘法界均假设域中具有所需的变换长度和本原单位根。借助第 1 章的形式幂级数结构与 Newton 迭代，一整族看似 $O(n^2)$ 的代数操作均可压至近线性时间。
 
 > [!IMPORTANT] 定理 16.9（多项式 Newton 求逆与带余除法）
 > 1. **形式逆元**：设 $A(X)\in\mathbb{F}[X]$ 满足常数项 $a_0 \neq 0$。从 $B_0(X) \coloneqq a_0^{-1}$ 出发作倍增迭代
@@ -169,7 +169,7 @@ $$
 **证明.** (1) 归纳：$k=0$ 时 $A B_0 = a_0 a_0^{-1} + O(X) \equiv 1\pmod X$。假设 $A B_k \equiv 1\pmod{X^{2^k}}$，则 $(1 - A B_k)^2 \equiv 0\pmod{X^{2^{k+1}}}$，展开得
 
 $$
-1 - A B_{k+1} = 1 - A B_k(2 - A B_k) = (1 - A B_k)^2 \equiv 0 \pmod{X^{2^{k+1}}}.
+1 - A B_{k+1} \equiv 1 - A B_k(2 - A B_k) = (1 - A B_k)^2 \equiv 0 \pmod{X^{2^{k+1}}}.
 $$
 
 第 $k$ 步乘法规模为 $2^{k+1}$，由 $M(n)$ 的超线性性总开销为 $\sum_{k=0}^{\lceil\log_2 n\rceil-1} O(M(2^{k+1})) = O(M(n))$。
@@ -217,7 +217,8 @@ fn pow_mod(mut a: u64, mut e: u64, m: u64) -> u64 {
 
 fn ntt(a: &mut [u64], invert: bool) {
     let n = a.len();
-    assert!(n.is_power_of_two());
+    assert!(n.is_power_of_two() && n <= (1 << 23));
+    for x in a.iter_mut() { *x %= MOD; }
     let mut j = 0usize;
     for i in 1..n {
         let mut bit = n >> 1;
@@ -249,6 +250,7 @@ fn ntt(a: &mut [u64], invert: bool) {
 }
 
 fn poly_mul(a: &[u64], b: &[u64]) -> Vec<u64> {
+    if a.is_empty() || b.is_empty() { return vec![]; }
     let sz = (a.len() + b.len() - 1).next_power_of_two();
     let mut fa = vec![0u64; sz];
     let mut fb = vec![0u64; sz];
@@ -264,7 +266,7 @@ fn poly_mul(a: &[u64], b: &[u64]) -> Vec<u64> {
 
 fn negacyclic_mul(a: &[u64], b: &[u64]) -> Vec<u64> {
     let n = a.len();
-    assert!(n == b.len() && n.is_power_of_two());
+    assert!(n == b.len() && n.is_power_of_two() && n <= (1 << 22));
     let psi = pow_mod(PRIMITIVE_ROOT, (MOD - 1) / (2 * n as u64), MOD);
     let inv_psi = pow_mod(psi, MOD - 2, MOD);
     let mut fa = vec![0u64; n];
@@ -307,5 +309,5 @@ fn main() {
 2. **16.2** **[进阶]**  针对命题 16.7，构造一个违反 $M>2B$ 导致带符号整数恢复失败的具体反例；再对两模数 $M=p_1 p_2$（$\gcd(p_1,p_2)=1$），推导无须对 $M$ 取模的 Garner 重建公式 $u = r_1 + p_1\bigl((r_2-r_1)p_1^{-1}\bmod p_2\bigr)$ 并证明其落在 $[0, p_1 p_2-1]$ 且满足同余条件。
 3. **16.3** **[基础]**  设 $m = 3$，$P = 7$，验证 $\zeta = 3$ 是 $\mathbb{F}_7^\times$ 的本原 $6$ 次单位根（$\omega = \zeta^2 = 2$ 为本原 $3$ 次根）。按命题 16.4（Bluestein chirp-$z$ 恒等式）手算向量 $a = (1, 2, 4)$ 的 $3$ 点 NTT $\widehat{a}$，并直接代入定义 $\widehat{a}_k = \sum_{j=0}^2 a_j 2^{jk}\bmod 7$ 核对结果。
 4. **16.4** **[进阶]**  对形式幂级数 $A(X) = 1 - X - X^2 \in \mathbb{F}_{998244353}[[X]]$，按定理 16.9(1) 从 $B_0(X) = 1$ 出发手动执行 $k = 0, 1, 2$ 三步 Newton 倍增迭代求出 $B_3(X) \equiv A(X)^{-1} \pmod{X^8}$，并验证所得系数恰为 Fibonacci 数列 $F_1,\dots,F_8$（即 $1, 1, 2, 3, 5, 8, 13, 21$）。
-5. **16.5** **[挑战]**  证明若 $A(X)\in\mathbb{F}[X]$（$\mathrm{char}(\mathbb{F}) = 0$ 或 $\mathrm{char}(\mathbb{F}) > n$）且 $A(0) = 1$，则可借助定理 16.9(1) 在 $O(M(n))$ 时间内计算形式指数 $\exp(A(X) - 1) \bmod X^n$：写出基于 $\log G = A - 1$ 的二次收敛 Newton 迭代 $G_{k+1} \equiv G_k(A - \log G_k)\pmod{X^{2^{k+1}}}$（其中 $\log G = \int (G'/G)\,\mathrm{d} X$），证明每步误差精度翻倍并分析总运算量为 $O(M(n))$。
+5. **16.5** **[挑战]**  证明若 $A(X)\in\mathbb{F}[X]$（$\mathrm{char}(\mathbb{F}) = 0$ 或 $\mathrm{char}(\mathbb{F}) > n$）且 $A(0) = 1$，则可借助定理 16.9(1) 在 $O(M(n))$ 时间内计算形式指数 $\exp(A(X) - 1) \bmod X^n$：写出基于 $\log G = A - 1$ 的二次收敛 Newton 迭代 $G_{k+1} \equiv G_k(A - \log G_k)\pmod{X^{2^{k+1}}}$（其中 $\log G = \int (G'/G)\,\mathrm{d} X$，末步精度截至 $X^n$），证明每步误差精度翻倍并分析总运算量为 $O(M(n))$。
 6. **16.6** **[编程]**  扩展第 16.4 节的 Rust 代码，实现基于定理 16.9(1) 的模 $P=998\,244\,353$ 多项式 Newton 求逆函数 `poly_inv`，并在如下测试上断言验证：(a) $A(X) = 1 - X - X^2$ 求逆至 $X^{16}$ 精准输出前 $16$ 项 Fibonacci 数；(b) 对随机 $n=16$ 次多项式 $R(X)$（$R(0)=1$），断言 $R(X)\cdot R^{-1}(X) \equiv 1 \pmod{X^{16}}$；(c) 在 $n=8$ 处验证 `negacyclic_mul` 与朴素 $O(n^2)$ 模 $X^8+1$ 乘法完全一致。

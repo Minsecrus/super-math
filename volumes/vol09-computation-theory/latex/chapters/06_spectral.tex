@@ -7,7 +7,7 @@
 在 $n$ 顶点环 $C_n$ 上作随机游走，即使走上数千步仍滞留在起点附近；而若保持每个顶点的度数仅为常数 $d$，将边重新织成一张高度连通的稀疏网络，随机游走只需 $O(\log n)$ 步便几乎均匀覆盖全图。谱图论揭示了图的线性代数特征值与组合几何瓶颈之间的精确对应：
 \begin{enumerate}
   \item \textbf{二次型与代数连通度}：图 Laplacian 的二次型 $x^\top L x=\sum_{uv\in E}(x_u-x_v)^2$ 度量顶点势函数的离散 Dirichlet 能量。Courant--Fischer 极小极大原理将第二小特征值 $\lambda_2$ 刻画为一切非平凡势函数的最小能量商；$\lambda_2>0$ 当且仅当图连通，且 $\lambda_2$ 越大，图越难被低代价切开。
-  \item \textbf{Cheeger 等周界与游走混合}：离散 Cheeger 双边不等式 $\frac{h^2}{2}\le \lambda_2\le 2h$ 将难以直接计算的组合电导 $h(G)$ 与多项式时间可求的谱隙 $\lambda_2$ 建立定量联系，其证明本身更直接给出基于 Fiedler 向量排序的扫面割算法；同一谱隙亦通过 Expander Mixing Lemma 保证边分布的伪随机性，并控制懒惰游走的总变差收敛速率。
+  \item \textbf{Cheeger 等周界与游走混合}：离散 Cheeger 双边不等式 $\frac{h^2}{2}\le \lambda_2\le 2h$ 将难以直接计算的组合电导 $h(G)$ 与多项式时间可求的谱隙 $\lambda_2$ 建立定量联系，其证明本身更直接给出基于 Fiedler 向量排序的扫面割算法；该谱隙还控制懒惰游走的总变差收敛速率。在正则图上，同时控制两端的非平凡邻接特征值可由 Expander Mixing Lemma 得到边分布的伪随机性。
   \item \textbf{谱隙极限与组合构造}：有限正则图的谱隙不能无限增大——普遍覆盖树上的 Catalan 闭走计数迫使非平凡特征值渐近不小于 $2\sqrt{d-1}$（Alon--Boppana 界）。达到此极限的 Ramanujan 图具有最优扩张，而 Zig-Zag 乘积仅用初等组合迭代即可显式构造常数度扩图族。
 \end{enumerate}
 \end{intuition}
@@ -114,12 +114,19 @@
 则称 $H$ 为 $G$ 的 \term{$(1\pm\varepsilon)$-谱稀疏化图}（spectral sparsifier）。
 \end{definition}
 
-谱稀疏化严格强于割稀疏化（后者仅对指示向量 $x\in\{0,1\}^n$ 要求近似）：由 Courant--Fischer 变分原理，\eqref{eq:ch6-spec-spar} 同时在 $1\pm\varepsilon$ 因子内保持全部 Laplacian 特征值、任意割容量、任意顶点对的有效电阻以及二次型能量。下面的定理表明，任何稠密至 $\Theta(n^2)$ 条边的图都存在近线性乃至严格线性边数的谱稀疏化图。
+谱稀疏化在 $1\pm\varepsilon$ 因子内保持每个向量 $x$ 的能量 $x^\top L_G x$。取 $x$ 为顶点子集的指示向量，便得到相应割容量的近似界。割稀疏化仅对这类向量要求近似，因而严格弱于谱稀疏化。由 Courant--Fischer 变分原理，全部 Laplacian 特征值也满足 $1\pm\varepsilon$ 的近似界。若 $G$ 连通，则在 $\mathbf{1}^\perp$ 上对 \eqref{eq:ch6-spec-spar} 中的矩阵取逆使 Loewner 序反向，故任意两点 $u,v$ 间的有效电阻满足
+\[
+  \frac{R_{\mathrm{eff}}^G(u,v)}{1+\varepsilon}
+  \le R_{\mathrm{eff}}^H(u,v)
+  \le \frac{R_{\mathrm{eff}}^G(u,v)}{1-\varepsilon}.
+\]
+
+下面的定理表明，即使 $G$ 有 $\Theta(n^2)$ 条边，也能将其谱稀疏化到近线性乃至线性规模。
 
 \begin{theorem}[有效电阻采样与 BSS 线性规模谱稀疏化定理]\label{thm:ch6-spectral-sparsification}\idxtarget{idx:ch6-bss-sparsification}
 设 $G=(V,E,w)$ 为 $n$ 顶点正权连通无向图，$\varepsilon\in(0,1)$。
 \begin{enumerate}
-  \item \textbf{有效电阻采样（$O(n\log n/\varepsilon^2)$ 条边）}：按概率分布 $p_e\coloneqq \frac{w_e R_{\mathrm{eff}}(e)}{n-1}$（由 \eqref{eq:ch6-foster} 归一化）独立有放回抽取 $q\ge \lceil 6\varepsilon^{-2}(n-1)\ln(2n/\delta)\rceil$ 条边 $e_1,\dots,e_q$，每次将所抽边以重加权系数 $\frac{w_{e_t}}{q p_{e_t}}$ 累加入图 $H$（即 $L_H=\frac{1}{q}\sum_{t=1}^q \frac{w_{e_t}}{p_{e_t}} b_{e_t} b_{e_t}^\top$）。则以至少 $1-\delta$ 的概率，$H$ 是 $G$ 的 $(1\pm\varepsilon)$-谱稀疏化图（合并重边后至多含 $q=O(\varepsilon^{-2}n\log n)$ 条边）。
+  \item \textbf{有效电阻采样（$O(n\log n/\varepsilon^2)$ 条边）}：取失效概率 $\delta\in(0,1)$，按概率分布 $p_e\coloneqq \frac{w_e R_{\mathrm{eff}}(e)}{n-1}$（由 \eqref{eq:ch6-foster} 归一化）独立有放回抽取 $q\ge \lceil 6\varepsilon^{-2}(n-1)\ln(2n/\delta)\rceil$ 条边 $e_1,\dots,e_q$，每次将所抽边以重加权系数 $\frac{w_{e_t}}{q p_{e_t}}$ 累加入图 $H$（即 $L_H=\frac{1}{q}\sum_{t=1}^q \frac{w_{e_t}}{p_{e_t}} b_{e_t} b_{e_t}^\top$）。则以至少 $1-\delta$ 的概率，$H$ 是 $G$ 的 $(1\pm\varepsilon)$-谱稀疏化图。取满足条件的最小 $q$ 时，合并重边后至多含 $O(\varepsilon^{-2}n\log(n/\delta))$ 条边，固定 $\delta$ 即得上述规模。
   \item \textbf{Batson--Spielman--Srivastava（BSS）线性规模谱稀疏化（$O(n/\varepsilon^2)$ 条边）}：对任意参数 $d>1$，存在可在多项式时间内确定性构造的重加权子图 $H$，其边数至多为 $\lceil d(n-1)\rceil$，且满足谱近似界
   \begin{equation}\label{eq:ch6-bss}
     \left(1 - \frac{1}{\sqrt{d}}\right)^2 L_G
@@ -143,7 +150,7 @@
   \qquad
   \|Y_t\|_2 = \frac{\|v_{e_t}\|_2^2}{q p_{e_t}} = \frac{n-1}{q} \eqqcolon R.
 \]
-按有效电阻采样恰使每个随机秩一矩阵 $Y_t$ 的算子范数都精准对齐为同一极小常数 $R=(n-1)/q$（参见卷十第~4 章杠杆分数采样）。调用矩阵 Chernoff 不等式（卷七第~4 章）：对独立半正定矩阵之和 $\sum_{t=1}^q Y_t$（满足 $0\preceq Y_t\preceq R\Pi$ 与 $\E[\sum Y_t]=\Pi$），其全部非零特征值偏离 $1$ 超过 $\varepsilon$ 的概率满足
+按有效电阻采样恰使每个随机秩一矩阵 $Y_t$ 的算子范数都精准对齐为同一极小常数 $R=(n-1)/q$（参见卷十第~4 章杠杆分数采样）。调用矩阵 Chernoff 不等式（卷七第~4 章）：对独立半正定矩阵之和 $\sum_{t=1}^q Y_t$（满足 $0\preceq Y_t\preceq R\Pi$ 与 $\E[\sum Y_t]=\Pi$），其在 $\mathbf{1}^\perp$ 上至少一个特征值偏离 $1$ 超过 $\varepsilon$ 的概率满足
 \[
   \Prob\!\bigl[\|\textstyle\sum_{t=1}^q Y_t - \Pi\|_2 > \varepsilon\bigr]
   \le 2(n-1)\exp\!\left(-\frac{\varepsilon^2}{3R}\right)
@@ -253,7 +260,7 @@
      = \sqrt{2\rho'}\,(z^\top D z).
   \end{align*}
 \end{enumerate}
-综合两项得 $\E_\tau\bigl[\sqrt{2\rho'}\min(\operatorname{vol}(S_\tau),\operatorname{vol}(V\setminus S_\tau)) - |\partial S_\tau|\bigr]\ge 0$。由于在概率为 $1$ 的开区间 $(z_1,z_n)$ 内 $S_\tau$ 必非空且为真子集，必存在某个阈值 $\tau\in(z_1,z_n)$ 满足 $|\partial S_\tau|\le \sqrt{2\rho'}\min(\operatorname{vol}(S_\tau),\operatorname{vol}(V\setminus S_\tau))$，即 $\phi(S_\tau)\le \sqrt{2\rho'}\le \sqrt{2\rho}$。随 $\tau$ 变化，$S_\tau$ 恰遍历按 $y$ 排序的前缀割 $S_1,\dots,S_{n-1}$，故扫面割必能找到满足 $\phi(S_k)\le\sqrt{2\rho}$ 的割。
+综合两项得 $\E_\tau\bigl[\sqrt{2\rho'}\min(\operatorname{vol}(S_\tau),\operatorname{vol}(V\setminus S_\tau)) - |\partial S_\tau|\bigr]\ge 0$。由于在概率为 $1$ 的开区间 $(z_1,z_n)$ 内 $S_\tau$ 必非空且为真子集，必存在某个阈值 $\tau\in(z_1,z_n)$ 满足 $|\partial S_\tau|\le \sqrt{2\rho'}\min(\operatorname{vol}(S_\tau),\operatorname{vol}(V\setminus S_\tau))$，即 $\phi(S_\tau)\le \sqrt{2\rho'}\le \sqrt{2\rho}$。每个这样的 $S_\tau$ 都是按 $y$ 排序的某个前缀割，故扫面割必能找到满足 $\phi(S_k)\le\sqrt{2\rho}$ 的割。
 \end{proof}
 
 由例~\ref{ex:ch6-cycle-cube}(1) 可见，在 $n$-圈 $C_n$ 上电导为 $h(C_n)=\frac{2}{2\lfloor n/2\rfloor}=\Theta(n^{-1})$，而 $\lambda_2(C_n)=\Theta(n^{-2})$，表明 Cheeger 下界 $\lambda_2\ge h^2/2$ 的平方阶对一般图不可改进。除了控制最坏割，正则图若具有一致较小的非平凡谱半径 $\alpha(G)=\max(|\alpha_2|,|\alpha_n|)$，其任意两个子集间的边数都会紧密贴合随机图期望。
@@ -333,7 +340,7 @@
 
 \begin{pitfall}[谱图论中的两类经典误用]
 \begin{enumerate}
-  \item \textbf{用普通随机游走忽略负特征值 $-1$}：在连通二部图上，普通随机游走矩阵 $M=\frac{1}{d}A$ 虽有第二大特征值 $1-\lambda_2<1$，但最小特征值为 $-1$（周期为 $2$），致使偶步与奇步分布永不收敛至 $\pi$。必须改用懒惰游走 $P=\frac{1}{2}(I+M)$（或同时控制 $\max(|\alpha_2|,|\alpha_n|)$）才能确保总变差指数衰减。
+  \item \textbf{用普通随机游走忽略负特征值 $-1$}：在连通正则二部图上，普通随机游走矩阵 $M=\frac{1}{d}A$ 虽有第二大特征值 $1-\lambda_2<1$，但最小特征值为 $-1$（周期为 $2$），从单个顶点出发时，分布在两侧交替，无法收敛至 $\pi$。必须改用懒惰游走 $P=\frac{1}{2}(I+M)$（或同时控制 $\max(|\alpha_2|,|\alpha_n|)$）才能确保总变差指数衰减。
   \item \textbf{将组合 Laplacian 的加边单调性误搬到归一化谱}：命题~\ref{prop:ch6-alg-conn}(3) 依赖 $L'=L+(e_u-e_v)(e_u-e_v)^\top$ 仅增大分子而不改动分母 $\|x\|_2^2$；在归一化商 $\frac{y^\top Ly}{y^\top Dy}$ 中，新增边同时增大了端点度数（即增大分母），因此添边反而可能\emph{降低} $\lambda_2$。
 \end{enumerate}
 \end{pitfall}
@@ -413,7 +420,7 @@ Zig-Zag 单步转移可由如下算子复合图直观呈现：两次云内小图
   \coloneqq \frac{\alpha+\beta^2 + \sqrt{(\alpha-\beta^2)^2 + 4\beta^2}}{2}
   \le \max(\alpha,\beta^2) + \beta \le \alpha + \beta + \beta^2.
 \end{equation}
-进而，只要固定一张 $(D^4, D, 1/5)$-基础扩图 $H$，令 $G_1\coloneqq H^2$ 并按 $G_{k+1}\coloneqq G_k^2\mathbin{\textcircled{z}} H$ 迭代（$G^2$ 为二步路径图，度平方、谱扩张平方），则 $\{G_k\}_{k\ge 1}$ 构成显式 $(D^{4k}, D^2, 1/2)$-常数度扩图族。
+进而，只要固定一张 $(D^4, D, 1/5)$-基础扩图 $H$，令 $G_1\coloneqq H^2$ 并按 $G_{k+1}\coloneqq G_k^2\mathbin{\textcircled{z}} H$ 迭代（$G^2$ 按二步游走计边，保留重边和自环，每条有向游走占一个出发端口，故邻接阵为 $A_G^2$，度数和归一化谱半径均平方），则 $\{G_k\}_{k\ge 1}$ 构成显式 $(D^{4k}, D^2, 1/2)$-常数度扩图族。
 \end{theorem}
 
 \begin{proof}
@@ -455,7 +462,7 @@ Zig-Zag 单步转移可由如下算子复合图直观呈现：两次云内小图
 
 本节用 Python（NumPy 与 SciPy，固定随机种子）完成三项核心谱图实验：
 \begin{enumerate}
-  \item 在同一框架下比较 $4$-正则随机图（$n=40$）、Paley 图 $P_{17}$（$n=17,d=8$）以及 Zig-Zag 乘积 $P_{13}\mathbin{\textcircled{z}} K_6$（$N=13\times 6=78, d^2=25$，小图 $K_6$ 满足 $\beta=1/5$）的非平凡谱半径 $\alpha(G)$ 与 Alon--Boppana 界 $2\sqrt{d-1}$，并校验定理~\ref{thm:ch6-zigzag-thm} 的理论谱界 $\varphi(\alpha,\beta)$；
+  \item 在同一框架下比较 随机置换生成的 $4$-正则多图（$n=40$）、Paley 图 $P_{17}$（$n=17,d=8$）以及 Zig-Zag 乘积 $P_{13}\mathbin{\textcircled{z}} K_6$（$N=13\times 6=78, d^2=25$，小图 $K_6$ 满足 $\beta=1/5$）的非平凡谱半径 $\alpha(G)$ 与 Alon--Boppana 界 $2\sqrt{d-1}$，并校验定理~\ref{thm:ch6-zigzag-thm} 的理论谱界 $\varphi(\alpha,\beta)$；
   \item 在 $7$-正则哑铃图 $D_8$（$n=16$）上运行基于 Fiedler 向量的扫面割算法，验证 Cheeger 双边不等式 $\frac{\phi^2}{2}\le \lambda_2\le 2\phi$；
   \item 追踪懒惰随机游走总变差距离 $\|p_t-\pi\|_{\mathrm{TV}}$ 随步数 $t$ 的衰减曲线，直观对照正则扩图与哑铃图的混合速率差异。
 \end{enumerate}
@@ -474,13 +481,11 @@ def rand_reg(n, m):
         p = rng.permutation(n)
         for i in range(n):
             u, v = i, int(p[i])
-            if u != v and A[u, v] == 0:
-                A[u, v] = A[v, u] = 1.0
-    # 补齐自环保证每行度数严格等于 2m
-    d = 2 * m
-    for i in range(n):
-        A[i, i] += d - A[i].sum()
-    return A, d
+            # 置换边及其反向各计一次，保留自环和重边
+            A[u, v] += 1.0
+            A[v, u] += 1.0
+    assert np.all(A.sum(axis=1) == 2 * m)
+    return A, 2 * m
 
 def paley_graph(q):
     qr = {(x * x) % q for x in range(1, q)}
@@ -598,7 +603,7 @@ for tag, A, d in [("Paley17", A_p17, d_p17),
 \textbf{实际运行输出与解读}：
 \begin{verbatim}
 Graph       n  d  alpha  2sqrt(d-1) gamma
-RandReg  40  4  3.557    3.464   0.889
+RandReg  40  4  3.507    3.464   0.877
 Paley17  17  8  2.562    5.292   0.320
 ZigZag   78 25 11.403    9.798   0.456
 ZZ gamma=0.4561 <= phi(0.384,0.200)=0.4756
@@ -607,13 +612,13 @@ TV(t) t=5,15,30,60:
   Paley17: 0.0885 0.0005 0.0000 0.0000
   D8     : 0.3558 0.2627 0.1668 0.0673
 \end{verbatim}
-输出精确印证了本章全部定量理论：Paley 图 $P_{17}$ 的非平凡谱半径 $\alpha=\frac{\sqrt{17}+1}{2}\approx 2.562$ 远低于 Alon--Boppana 极限 $2\sqrt{7}\approx 5.292$，是严格 Ramanujan 图；$4$-正则随机图 $\alpha=3.557$ 紧贴 $2\sqrt{3}\approx 3.464$；Zig-Zag 乘积 $P_{13}\mathbin{\textcircled{z}} K_6$ 实测归一化扩张 $\gamma=0.4561$ 紧密满足定理~\ref{thm:ch6-zigzag-thm} 上界 $\varphi(0.384,0.200)=0.4756<1$；在哑铃图 $D_8$ 上，扫面割准确切开左右两团，达到精确最优电导 $\phi=\frac{2}{56}=0.0357$，满足 Cheeger 双边不等式 $\frac{\phi^2}{2}\approx 0.00064\le \lambda_2=0.0596\le 2\phi=0.0714$ 且 $\phi\le\sqrt{2\lambda_2}=0.3453$；而在懒惰随机游走中，$P_{17}$ 仅用 $15$ 步总变差即降至 $0.0005$，哑铃图 $D_8$ 在 $60$ 步后仍有 $0.0673$ 的显著偏差，定量验证了谱隙与混合时间的反比律。
+输出精确印证了本章全部定量理论：Paley 图 $P_{17}$ 的非平凡谱半径 $\alpha=\frac{\sqrt{17}+1}{2}\approx 2.562$ 远低于 Alon--Boppana 极限 $2\sqrt{7}\approx 5.292$，是严格 Ramanujan 图；随机置换生成的 $4$-正则多图的 $\alpha=3.507$ 紧贴 $2\sqrt{3}\approx 3.464$；Zig-Zag 乘积 $P_{13}\mathbin{\textcircled{z}} K_6$ 实测归一化扩张 $\gamma=0.4561$ 紧密满足定理~\ref{thm:ch6-zigzag-thm} 上界 $\varphi(0.384,0.200)=0.4756<1$；在哑铃图 $D_8$ 上，扫面割准确切开左右两团，达到精确最优电导 $\phi=\frac{2}{56}=0.0357$，满足 Cheeger 双边不等式 $\frac{\phi^2}{2}\approx 0.00064\le \lambda_2=0.0596\le 2\phi=0.0714$ 且 $\phi\le\sqrt{2\lambda_2}=0.3453$；而在懒惰随机游走中，$P_{17}$ 仅用 $15$ 步总变差即降至 $0.0005$，哑铃图 $D_8$ 在 $60$ 步后仍有 $0.0673$ 的显著偏差，体现了谱隙对混合速度的影响。
 
 \begin{masterbox}[多维视角与跨卷贯通：从离散微积分到伪随机性与对数空间]
 谱图论位于连续几何、代数组合与计算复杂度的枢纽位置：
 \begin{enumerate}
   \item \textbf{几何与微分接口}：组合 Laplacian $L=B^\top B$ 是卷五第~20 章离散外微分的 $0$-形式 Hodge Laplacian $\dd_0^*\dd_0$，Cheeger 不等式 \eqref{eq:ch6-cheeger} 则是黎曼流形上 Cheeger 等周不等式 $\lambda_1(M)\ge h(M)^2/4$ 的离散镜像。
-  \item \textbf{Fourier 与近似算法接口}：在 Cayley 图上，邻接算子的特征基即第~5 章有限群特征标；扫面割（定理~\ref{thm:ch6-cheeger}）与第~8 章半定规划（SDP）共同构成图划分近似算法的核心谱松弛方法。
+  \item \textbf{Fourier 与近似算法接口}：在有限阿贝尔群的 Cayley 图上，第~5 章的群特征标构成邻接算子的特征基；扫面割（定理~\ref{thm:ch6-cheeger}）与第~8 章半定规划（SDP）共同构成图划分近似算法的核心谱松弛方法。
   \item \textbf{复杂度与去随机化接口}：扩图上长 $t$ 的随机游走仅需 $\log n + O(t)$ 比特随机性却能达到独立采样的 Chernoff 级集中度；而定理~\ref{thm:ch6-zigzag-thm} 的 Zig-Zag 乘积正是证明无向图连通性属于对数空间（$\mathsf{SL}=\cL$，其中对数空间类 $\cL$ 见第~11 章）的决定性组合工具。
 \end{enumerate}
 \end{masterbox}

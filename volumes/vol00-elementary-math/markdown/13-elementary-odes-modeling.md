@@ -88,7 +88,7 @@ $$
 
 任意二阶方程都能降为一阶向量组：令 $x_1 = x,\; x_2 = \dot{x}$，则 $m\ddot{x} + c\dot{x} + kx = 0$ 化为 $\dot{\mathbf{x}} = A\mathbf{x}$，其中 $A = \begin{pmatrix} 0 & 1 \\ -k/m & -c/m \end{pmatrix}$。
 
-对于一般 $2 \times 2$ 实矩阵系统 $\dot{\mathbf{x}} = A\mathbf{x}$，若 $A$ 有两个独立特征向量 $\mathbf{v}_1, \mathbf{v}_2$（特征值 $\lambda_1, \lambda_2$），通解直接为 $\mathbf{x}(t) = c_1 e^{\lambda_1 t}\mathbf{v}_1 + c_2 e^{\lambda_2 t}\mathbf{v}_2$。特征方程为 $\lambda^2 - \tau\lambda + \Delta = 0$，其中 $\tau \coloneqq \operatorname{tr} A = \lambda_1 + \lambda_2$、$\Delta \coloneqq \det A = \lambda_1 \lambda_2$。曲线 $\Delta = 0$、$\tau^2 = 4\Delta$ 与半轴 $\tau = 0,\ \Delta > 0$ 划分 $(\tau, \Delta)$ 平面，由点 $(\tau, \Delta)$ 的位置即可分类原点相图：
+对于一般 $2 \times 2$ 实矩阵系统 $\dot{\mathbf{x}} = A\mathbf{x}$，若 $A$ 有两个独立特征向量 $\mathbf{v}_1, \mathbf{v}_2$（特征值 $\lambda_1, \lambda_2$），通解直接为 $\mathbf{x}(t) = c_1 e^{\lambda_1 t}\mathbf{v}_1 + c_2 e^{\lambda_2 t}\mathbf{v}_2$。特征方程为 $\lambda^2 - \tau\lambda + \Delta = 0$，其中 $\tau \coloneqq \operatorname{tr} A = \lambda_1 + \lambda_2$、$\Delta \coloneqq \det A = \lambda_1 \lambda_2$。曲线 $\Delta = 0$、$\tau^2 = 4\Delta$ 与半轴 $\tau = 0,\ \Delta > 0$ 划分 $(\tau, \Delta)$ 平面，各区域对应如下典型相图：
 
 - $\Delta < 0$（$\lambda_1 < 0 < \lambda_2$）：**鞍点**（saddle，沿一特征方向吸引、另一方向排斥，不稳定）；
 - $\Delta > 0,\; \tau^2 > 4\Delta$（同号实根）：**节点**（node；$\tau < 0$ 稳定汇，$\tau > 0$ 不稳定源）；
@@ -113,7 +113,7 @@ $$
   H(x, y) \coloneqq \delta x - \gamma\ln x + \beta y - \alpha\ln y = C.
 $$
 
-函数 $H(x, y)$ 在共存平衡点 $(x^*, y^*) = (\gamma/\delta, \alpha/\beta)$ 处取严格全局极小（见习题 13.5），因此其等高线是一族套在 $(x^*, y^*)$ 周围的封闭环——这无需显式求解即严格证明了捕食者与猎物种群必然呈现**周期性循环振荡**。
+从共存平衡点 $(\gamma/\delta,\alpha/\beta)$ 沿任一射线走向坐标轴或无穷远，严格凸的 $H$ 从最小值一路增至无穷大（见习题 13.5）。所以每条高于最小值的等高线都是环绕平衡点的光滑闭曲线。沿这条曲线，速度大小连续且处处为正，有一个正的下界，故种群状态在有限时间内转完一圈，随后**周期性地循环**。
 
 ## 13.4 代码：Euler 与 RK4 能量漂移、Logistic 与共振
 
@@ -144,7 +144,7 @@ def simulate_ho(method, dt=0.05, steps=400):
 
 xe, ve, Ee = simulate_ho("euler")
 xr, vr, Er = simulate_ho("rk4")
-print(f"t=20 Euler: E={Ee:.4f} (drift={Ee-0.5:+.4f}), exp(dt*T)={0.5*math.exp(0.05*20):.4f}")
+print(f"t=20 Euler: E={Ee:.4f} (drift={Ee-0.5:+.4f}), E0*(1+dt^2)^N={0.5*(1+0.05**2)**400:.4f}")
 print(f"t=20 RK4  : E={Er:.10f} (drift={Er-0.5:+.2e})")
 print(f"t=20 exact: x={math.cos(20):.6f}, rk4_x={xr:.6f}")
 
@@ -152,9 +152,13 @@ print(f"t=20 exact: x={math.cos(20):.6f}, rk4_x={xr:.6f}")
 for t in (0.0, 2.0, 5.0):
     y = 10.0 / (1.0 + 9.0 * math.exp(-t))
     print(f"Logistic t={t:.0f}: y={y:.4f}")
+# 共振解 y=t sin(t)/2 与包络的接触点
+for k in range(3):
+    t = (k + 0.5) * math.pi
+    print(f"t={t:.4f}: |y|={abs(t * math.sin(t) / 2):.4f}")
 ```
 
-  **运行结果与观察**：在 $t = 20$（约 $3.2$ 个周期）后，前向 Euler 的总能量从 $0.5$ 虚假增长至约 $1.36$（每步切线都朝椭圆外侧偏出），而 RK4 的能量漂移仅为 $-4.34\times 10^{-8}$，位置精度与 $\cos(20)$ 吻合至小数点后五位；Logistic 曲线从 $y(0) = 1$ 平滑升至 $y(2) \approx 4.5085$、$y(5) \approx 9.4283$ 逼近承载力 $10$。
+  **运行结果与观察**：在 $t = 20$（约 $3.2$ 个周期）后，前向 Euler 的总能量从 $0.5$ 虚假增长至约 $1.36$（每步切线都朝椭圆外侧偏出），而 RK4 的能量漂移仅为 $-4.34\times 10^{-8}$，位置精度与 $\cos(20)$ 吻合至小数点后五位；Logistic 曲线从 $y(0) = 1$ 平滑升至 $y(2) \approx 4.5085$、$y(5) \approx 9.4283$ 逼近承载力 $10$。共振解在 $t=\pi/2,3\pi/2,5\pi/2$ 处依次碰到上下包络，位移的绝对值均为 $t/2$。
 
 > [!WARNING] ODE 求解与建模中的两处常见陷阱
 > (1) **非齐次特解忘乘 $t$**：例如解 $y'' + y = \cos t$ 时，若仍设 $y_p = A\cos t + B\sin t$，代入左端恒为 $0$ 无解；必须检查驱动项是否出现在齐次解中，若出现则乘以 $t$（重根乘 $t^2$）；
@@ -174,7 +178,7 @@ for t in (0.0, 2.0, 5.0):
     (b) $y'' + 4y' + 4y = 0$（临界阻尼）；
     (c) $y'' + 2y' + 5y = 0$（欠阻尼）。
 3. **13.3** **[进阶]**
-    (a) 完整用部分分式分离变量法推导 Logistic 方程 $y' = ry(1 - y/K)$ 的解 $y(t) = \frac{K}{1 + (K/y_0 - 1)e^{-rt}}$，并证明二阶导 $y'' = 0$ 恰在 $y = K/2$ 处（增速最大点）；
+    (a) 设种群沿 S 形曲线增长，记 $y(0)=y_0$。用分离变量和部分分式法推导 Logistic 方程 $y' = ry(1 - y/K)$ 的解 $y(t) = \frac{K}{1 + (K/y_0 - 1)e^{-rt}}$，并证明二阶导 $y'' = 0$ 恰在 $y = K/2$ 处（增速最大点）；
     (b) 画出并分析自治方程 $y' = y(1 - y)(y - 2)$ 的三个平衡解 $y^* = 0, 1, 2$，判定各自是稳定还是不稳定。
 4. **13.4** **[进阶]**
     考虑受迫简谐振子 $y'' + \omega_0^2 y = \cos(\omega t)$（初始静止：$y(0) = y'(0) = 0$）。

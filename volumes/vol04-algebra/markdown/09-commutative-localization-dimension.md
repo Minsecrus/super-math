@@ -1,7 +1,7 @@
 # 第 9 章 交换代数核心：局部化、准素分解与维数理论
 
 > [!TIP] 从素因子分解到簇的维数
-> 整数的算术依赖三件事：可以只看一个素数 $p$（把与 $p$ 互素的整数都视为可逆）；每个整数唯一地分解为素数幂之积；素理想链至多只有 $0 \subsetneq (p)$ 一层，即 ${\mathbb{Z}}$ 是一维的。本章把这三件事推广到一般交换环。**局部化**把“只看一个素理想附近”变成环的构造；**准素分解**把素因子分解推广为理想的有限交分解，并确定其中与分解方式无关的部分；**Krull 维数**以素理想链的长度度量环的大小，它在域上有限生成的整环上等于分式域的超越次数，在 Noether 局部环上等于 Hilbert–Samuel 多项式的次数。贯穿三部分的工具是 Nakayama 引理、Noether 条件与整扩张。
+> 整数的算术依赖三件事：可以只看一个素数 $p$（把与 $p$ 互素的整数都视为可逆）；每个大于 $1$ 的整数唯一地分解为不同素数的幂之积；素理想链至多只有 $0 \subsetneq (p)$ 一层，即 ${\mathbb{Z}}$ 是一维的。本章把这三件事推广到一般交换环。**局部化**把“只看一个素理想附近”变成环的构造；**准素分解**把素因子分解推广为理想的有限交分解，并确定其中与分解方式无关的部分；**Krull 维数**以素理想链的长度度量环的大小，它在域上有限生成的整环上等于分式域的超越次数，在 Noether 局部环上等于 Hilbert–Samuel 多项式的次数。贯穿三部分的工具是 Nakayama 引理、Noether 条件与整扩张。
 >
 >   三大试水宇宙中，同一组概念的形态如下。
 >
@@ -185,7 +185,7 @@ $$
 I = x{\mathfrak{m}} = (x) \cap (x^2, y) = (x) \cap {\mathfrak{m}}^2,
 $$
 
-  两者都是极小准素分解（$(x^2, y)$ 与 ${\mathfrak{m}}^2$ 的根为极大理想 ${\mathfrak{m}}$，由引理 9.17(1) 是准素的）。$\operatorname{Ass}(A/I) = \{(x), {\mathfrak{m}}\}$ 分别由 $(I : y) = (x)$ 与 $(I : x) = {\mathfrak{m}}$ 实现。$V(I)$ 只是直线 $x = 0$，嵌入素理想 ${\mathfrak{m}}$ 对应原点处的“嵌入点”：$\bar x \neq 0$ 于 $A/I$，但它被 ${\mathfrak{m}}$ 零化。孤立分支 $(x)$ 是唯一的；嵌入分支不唯一：对每个 $c \in k$，同样的论证给出 $I = (x) \cap (x^2, y + cx)$。
+  两者都是极小准素分解（$(x^2, y)$ 与 ${\mathfrak{m}}^2$ 的根为极大理想 ${\mathfrak{m}}$，由引理 9.17(1) 是准素的）。$\operatorname{Ass}(A/I) = \{(x), {\mathfrak{m}}\}$ 分别由 $(I : y) = (x)$ 与 $(I : x) = {\mathfrak{m}}$ 实现。$V(I)$ 只是直线 $x = 0$，嵌入素理想 ${\mathfrak{m}}$ 对应原点处的“嵌入点”：$\bar x \neq 0$ 于 $A/I$，但它被 ${\mathfrak{m}}$ 零化。孤立分支 $(x)$ 是唯一的；嵌入分支却有无穷多个。事实上，对每个 $n \ge 1$，${\mathfrak{q}}_n = (x^2, xy, y^n)$ 的根都是 ${\mathfrak{m}}$，而 $(x) \cap {\mathfrak{q}}_n = I$。
 
   在其余两个宇宙中：${\mathbb{Z}}$ 中 $(n) = \bigcap_i (p_i^{e_i})$ 没有嵌入素理想。对 $T \in M_n(k)$，若 $m_T = \prod_i (t - \lambda_i)^{e_i}$（$\lambda_i$ 互异），则 $(m_T) = \bigcap_i ((t - \lambda_i)^{e_i})$，中国剩余定理给出
   
@@ -200,7 +200,7 @@ $$
 >
 >   (2) *准素理想不必是素理想的幂。*$(x^2, y) \subseteq k[x,y]$ 是 ${\mathfrak{m}}$-准素的，但 ${\mathfrak{m}}^2 \subsetneq (x^2, y) \subsetneq {\mathfrak{m}}$。
 >
->   (3) *嵌入分支不唯一。*例 9.21 中有无穷多个不同的嵌入分支 $(x^2, y + cx)$。
+>   (3) *嵌入分支不唯一。*例 9.21 中，嵌入分支 ${\mathfrak{q}}_n$ 模去 $(x)$ 后依次为 $(y^n)$，因而两两不同。
 >
 >   度量这些现象的不变量是 $\operatorname{Ass}(A/I)$ 与 $I$ 的极小素理想集之差：差集非空时，$I$ 带有 $V(I)$ 看不见的嵌入信息，只有根集与孤立分支由 $I$ 唯一确定。
 
@@ -392,7 +392,7 @@ $$
 > [!IMPORTANT] 定理 9.47（Krull 交定理）
 > 设 $A$ 为 Noether 环，$I$ 为理想，$M$ 为有限生成 $A$-模，$N = \bigcap_n I^nM$。则存在 $a \in I$ 使 $(1 + a)N = 0$。因此：若 $I \subseteq \operatorname{Jac}(A)$，则 $N = 0$，特别地 Noether 局部环满足 $\bigcap_n {\mathfrak{m}}^n = 0$，$A \to \widehat A$ 是单射；若 $A$ 是整环且 $I \neq A$，则 $\bigcap_n I^n = 0$。
 
-**证明.** 对一切 $n$ 有 $N = I^nM \cap N$。取 Artin–Rees 引理中的 $c$，则 $N = I^{c+1}M \cap N = I(I^cM \cap N) \subseteq IN \subseteq N$，故 $N = IN$。$N$ 有限生成，由定理 9.8(1) 得结论。整环情形：$1 + a \neq 0$（因 $I \neq A$），由 $(1 + a)N = 0$ 得 $N = 0$。 $\blacksquare$
+**证明.** 对一切 $n$ 有 $N = I^nM \cap N$。取 Artin–Rees 引理中的 $c$，则 $N = I^{c+1}M \cap N = I(I^cM \cap N) \subseteq IN \subseteq N$，故 $N = IN$。$N$ 有限生成，由定理 9.8(1) 得结论。当 $A$ 是整环、$I$ 是真理想时，取 $M=A$。此时 $1+a\ne 0$，故 $N=0$。 $\blacksquare$
 
 Noether 条件不可省：在原点处光滑函数芽构成的局部环中，$f(x) = e^{-1/x^2}$（$f(0) = 0$）的各阶导数在 $0$ 处为零，于是对每个 $n$，$f = x^n \cdot (f/x^n)$ 且 $f/x^n$ 是光滑芽，$f \in \bigcap_n {\mathfrak{m}}^n$ 但 $f \neq 0$。
 
@@ -456,9 +456,9 @@ $$
 \ell(M/(xM + {\mathfrak{m}}^nM)) \le \chi^M_{\mathfrak{m}}(n) - \chi^M_{\mathfrak{m}}(n - c),
 $$
 
-  右端对大的 $n$ 是次数 $d(M) - 1$ 的多项式，从而 $d(A/({\mathfrak{p}}_0 + xA)) \le d(A) - 1$。链 ${\mathfrak{p}}_1 \subsetneq \cdots \subsetneq {\mathfrak{p}}_e$ 在 $A/({\mathfrak{p}}_0 + xA)$ 中给出长为 $e - 1$ 的链，由归纳假设 $e - 1 \le d(A) - 1$。(iii) 由素理想回避逐个选取 $x_1, \dots, x_{\dim A} \in {\mathfrak{m}}$，使每一步避开所有使维数达到最大的极小素理想，从而 $\dim A/(x_1, \dots, x_i) = \dim A - i$，最后得到由 $\dim A$ 个元素生成的 ${\mathfrak{m}}$-准素理想。 $\blacksquare$
+  右端对大的 $n$ 是次数 $d(M) - 1$ 的多项式，从而 $d(A/({\mathfrak{p}}_0 + xA)) \le d(A) - 1$。链 ${\mathfrak{p}}_1 \subsetneq \cdots \subsetneq {\mathfrak{p}}_e$ 在 $A/({\mathfrak{p}}_0 + xA)$ 中给出长为 $e - 1$ 的链，由归纳假设 $e - 1 \le d(A) - 1$。(iii) 由高度定理 9.39(3)，${\mathfrak{m}}$ 是某个由 $\dim A$ 个元素生成的理想的极小素理想。因 $A$ 是局部环，该理想的根就是 ${\mathfrak{m}}$，故它是 ${\mathfrak{m}}$-准素的。 $\blacksquare$
 
-由此重新得到 $\dim A < \infty$、$\dim A \le \dim_\kappa {\mathfrak{m}}/{\mathfrak{m}}^2$ 与高度定理。又因 $A/{\mathfrak{m}}^n \cong \widehat A/\widehat{\mathfrak{m}}^n$，$A$ 与其 ${\mathfrak{m}}$-进完备化有相同的 Hilbert–Samuel 函数，故 $\dim \widehat A = \dim A$。对 $S_0 = k$ 且由有限个 $1$ 次元素生成的分次 $k$-代数 $S$，把定理用于 $S$ 在 $S_+$ 处的局部化可以证明：$\dim S = \deg P_S + 1$，且 $P_S$ 的首项系数乘以 $(\deg P_S)!$ 是 $\operatorname{Proj} S$ 的次数（证明从略）。
+由此也可看出 $\dim A \le \dim_\kappa {\mathfrak{m}}/{\mathfrak{m}}^2 < \infty$。又因 $A/{\mathfrak{m}}^n \cong \widehat A/\widehat{\mathfrak{m}}^n$，$A$ 与其 ${\mathfrak{m}}$-进完备化有相同的 Hilbert–Samuel 函数，故 $\dim \widehat A = \dim A$。设 $S$ 为标准分次 $k$-代数，即 $S_0=k$ 且 $S$ 由有限个一次元生成。$S_{S_+}$ 的 Hilbert–Samuel 函数为 $\sum_{t=0}^{n-1}H_S(t)$。当 $\operatorname{Proj} S$ 非空时，由此得 $\dim S=\deg P_S+1$，且 $P_S$ 的首项系数乘以 $(\deg P_S)!$ 就是 $\operatorname{Proj} S$ 的次数。
 
 #### 例 9.54（光滑点、结点与尖点）
 

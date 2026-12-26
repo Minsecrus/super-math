@@ -54,7 +54,7 @@
 \]
 故 $[c]+d[b]+e[a]+de$ 是 $xy$ 的有效 $(t,n)$-门限共享，完全避免了直接相乘导致的次数翻倍。
 
-\textbf{(2) 信息论隐私}：设任意联盟 $U$ 满足 $|U|\le t-1$。记联盟在协议前持有的初始份额为 $V_U = (f_x|_U, f_y|_U, f_a|_U, f_b|_U, f_c|_U)$。在线阶段新增公开值为 $(d, e)=(x-a, y-b)$。固定任意输入 $(x,y)$ 与联盟观察到的份额 $(f_a|_U, f_b|_U, f_c|_U)$：由于 $a, b$ 是独立均匀于 $\F_q$ 的一次性随机掩码，在定理~\ref{thm:ch19-shamir} 下，给定任意联盟份额 $f_a|_U$（点数 $|U|\le t-1$），秘密 $a=f_a(0)$ 的条件分布依然严格均匀于 $\F_q$（$b$ 同理，且 $c=ab$ 由 $f_c|_U$ 结合随机系数隐藏了 $ab$）。因此对固定 $(x,y)$，$(d, e)=(x-a, y-b)$ 条件于联盟初始份额仍严格服从 $\F_q^2$ 上的均匀分布，与 $(x, y)$ 完全统计独立，零信息泄露。
+\textbf{(2) 信息论隐私}。固定联盟 $U$，$|U|<t$。给定任意 $x,y,a,b$ 和 $c=ab$，由定理~\ref{thm:ch19-shamir} 及五次共享的独立随机性，联盟原有的五组份额联合均匀，且这个分布与四个给定值无关。因此在给定输入和这些份额后，$a,b$ 仍独立均匀，$(d,e)$ 也联合均匀。若重构时还公开差多项式的取值，可将 $U$ 补足至 $t-1$ 人。对补足后的联盟，已知的 $t-1$ 个差份额和常数项 $d,e$ 分别唯一决定两个差多项式，因此全部重构消息和联盟新份额都可由原份额与 $(d,e)$ 算出。该联盟的联合视图与输入独立，原联盟的边缘视图也如此。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-5}]
@@ -84,7 +84,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-6}]
-自包含 Python 程序如下：在安全素数群（$p=2039, q=1019, g=4$）中实现两轮 DDH-OT，并以 SHA-256 作为对称密钥派生函数实现含点选颜色位（point-and-permute）的单个 Yao 混淆 \texttt{AND} 门，对全部 $4$ 组输入 $(x,y)\in\{0,1\}^2$ 逐一核对：
+自包含 Python 程序如下：在安全素数群（$p=2039, q=1019, g=4$）中实现三消息 DDH-OT，并以 SHA-256 作为对称密钥派生函数实现含点选颜色位（point-and-permute）的单个 Yao 混淆 \texttt{AND} 门，对全部 $4$ 组输入 $(x,y)\in\{0,1\}^2$ 逐一核对：
 
 \begin{pythoncode}
 import hashlib
@@ -101,9 +101,9 @@ def xor_bytes(a, b):
 
 def ddh_ot(m0, m1, choice_b):
     # 1-out-of-2 DDH OT in order-q subgroup
-    a = rng.randrange(1, Q)
+    a = rng.randrange(Q)
     A = pow(G, a, P)
-    k = rng.randrange(1, Q)
+    k = rng.randrange(Q)
     gk = pow(G, k, P)
     B = gk if choice_b == 0 else (A * gk) % P
     K0 = kdf_group(pow(B, a, P))
@@ -164,5 +164,5 @@ x=0, y=1 -> row=1, AND=0
 x=1, y=0 -> row=3, AND=0
 x=1, y=1 -> row=2, AND=1
 \end{verbatim}
-对全部 $4$ 组输入，接收者借助 DDH-OT 精确取回所选导线标签 $W_v^y$，并仅凭点选颜色位直接定位并解开混淆表中的唯一一行（行号随机置换，未泄露明文真值位置），最终译码结果与明文 $x\wedge y$ 逐一吻合。
+对全部 $4$ 组输入，接收者借助 DDH-OT 精确取回所选导线标签 $W_v^y$，并仅凭点选颜色位直接定位并解开混淆表中的唯一一行（本例固定种子和小参数仅用于复核运算），最终译码结果与明文 $x\wedge y$ 逐一吻合。
 \end{solution}

@@ -110,7 +110,7 @@ def demo_fatou_vs_scheffe() -> None:
         gn = (1.0 + 1.0 / n) * (x ** (1.0 / n))
         l1_err = float(np.trapezoid(np.abs(gn - 1.0), x))
         print(
-            f"n={n:4d}: spike={int_spike:.4f} (lim 0), "
+            f"n={n:4d}: spike integral={int_spike:.4f} (exact 1), "
             f"Scheffe L1={l1_err:.5f}"
         )
 
@@ -177,7 +177,7 @@ if __name__ == "__main__":
   \]
   令 $k \to \infty$ 得 $\mathcal{H}^s(S) \le \omega_s 2^{-s} < \infty$，故 $\dim_{\mathcal{H}}(S) \le s$。
 
-  \textbf{下界（自相似测度与面积堆积）}：在 $S$ 上构造唯一自相似 Borel 概率测度 $\mu$，使其赋予每个 $k$ 阶子三角形 $T_\sigma$ 相等质量 $\mu(T_\sigma) = 3^{-k}$（可由将 $S$ 映射自符号空间 $\{1,2,3\}^\N$ 上 $(1/3,1/3,1/3)$ 乘积测度的推前获得）。任取覆盖集 $U \subseteq \R^2$ 满足 $0 < \diam U < 1$，取唯一整数 $k \ge 0$ 使 $2^{-(k+1)} < \diam U \le 2^{-k}$。若 $U \cap S \neq \emptyset$，任取一点 $x_0 \in U \cap S$。任何与 $U$ 相交的 $k$ 阶子三角形 $T_\sigma$（直径 $2^{-k}$）皆完全落入圆盘 $B_{2 \cdot 2^{-k}}(x_0)$ 内。因为所有 $k$ 阶子三角形内部两两不交且各自面积为 $\frac{\sqrt{3}}{4} 4^{-k}$，而该圆盘面积为 $4\pi \cdot 4^{-k}$，故与 $U$ 相交的 $k$ 阶子三角形个数至多为常数 $M \coloneqq \lfloor \frac{16\pi}{\sqrt{3}} \rfloor = 29$（完全独立于 $k$）。由此立得质量分布界：
+  \textbf{下界（自相似测度与面积堆积）}：在 $S$ 上构造唯一自相似 Borel 概率测度 $\mu$，使其赋予每个 $k$ 阶子三角形 $T_\sigma$ 相等质量 $\mu(T_\sigma) = 3^{-k}$（可由将 $S$ 映射自符号空间 $\{1,2,3\}^\N$ 上 $(1/3,1/3,1/3)$ 乘积测度的推前获得）。取闭包不改变直径，故可任取闭覆盖集 $U \subseteq \R^2$ 满足 $0 < \diam U < 1$，取唯一整数 $k \ge 0$ 使 $2^{-(k+1)} < \diam U \le 2^{-k}$。若 $U \cap S \neq \emptyset$，任取一点 $x_0 \in U \cap S$。任何与 $U$ 相交的 $k$ 阶子三角形 $T_\sigma$（直径 $2^{-k}$）皆完全落入闭圆盘 $\overline B_{2 \cdot 2^{-k}}(x_0)$ 内。因为所有 $k$ 阶子三角形内部两两不交且各自面积为 $\frac{\sqrt{3}}{4} 4^{-k}$，而该圆盘面积为 $4\pi \cdot 4^{-k}$，故与 $U$ 相交的 $k$ 阶子三角形个数至多为常数 $M \coloneqq \lfloor \frac{16\pi}{\sqrt{3}} \rfloor = 29$（完全独立于 $k$）。由此立得质量分布界：
   \[
     \mu(U) \le M \cdot 3^{-k} = 3M \cdot 3^{-(k+1)} = 3M\,\bigl(2^{-(k+1)}\bigr)^s \le 3M\,(\diam U)^s.
   \]
@@ -238,6 +238,7 @@ if __name__ == "__main__":
   \[
     M_m = \frac{1}{2(1 - 3^{-m})} \sum_{j=0}^{m-1} \binom{m}{j} \Bigl(\frac{2}{3}\Bigr)^{m-j} \Bigl(\frac{1}{3}\Bigr)^j M_j.
   \]
+  逐次代入得 $(M_1,\ldots,M_6)=(1/2,3/8,5/16,87/320,31/128,10215/46592)$。
   完整 Python 验证脚本如下：
 \begin{pythoncode}
 from math import comb
@@ -299,7 +300,7 @@ if __name__ == "__main__":
     demo_cantor_moments()
     demo_exp_w1_rate()
 \end{pythoncode}
-  数值结果显示：Cantor 测度前六阶矩分别为 $0.50000000$、$0.37500000$、$0.31250000$、$0.27187500$、$0.24218750$ 与 $0.21924365$，$k=12$ 阶中点原子逼近误差均低于 $2 \times 10^{-12}$，其中六阶矩误差最大，实测为 $1.805 \times 10^{-12}$。对于指数分布经验测度，由 Donsker 定理可知随机变量 $\sqrt{N}\,W_1(\hat{\mu}_N, \mathrm{Exp}(1))$ 弱收敛至非退化随机变量 $\int_0^1 \frac{|B(u)|}{1-u}\,\dd u$，其本身不趋于确定常数，而其数学期望趋于 $\sqrt{\pi/2} \approx 1.2533$；对各规模独立重复 $400$ 次精确分段分位数积分后，实测均值与标准误依次为 $1.2346 \pm 0.0224$、$1.2607 \pm 0.0237$、$1.2459 \pm 0.0220$ 与 $1.2653 \pm 0.0233$，均落于理论极限 $\sqrt{\pi/2}$ 的一个标准误之内，在期望意义下确认了 $O(N^{-1/2})$ 收敛率。
+  数值结果显示：Cantor 测度前六阶矩分别为 $0.50000000$、$0.37500000$、$0.31250000$、$0.27187500$、$0.24218750$ 与 $0.21924365$，$k=12$ 阶中点原子逼近误差均低于 $2 \times 10^{-12}$，其中六阶矩误差最大，实测为 $1.805 \times 10^{-12}$。对指数分布，令 $G_N(u)=\sqrt N(F_N(F^{-1}(u))-u)$。由分布函数积分公式，$\sqrt N\,W_1=\int_0^1 |G_N(u)|/(1-u)\,\dd u$。在截断区间 $[0,1-\delta]$ 上，Donsker 定理给出以布朗桥 $B$ 替换 $G_N$ 的分布极限。又因 $\E G_N(u)^2=u(1-u)$，尾段积分的期望一致不超过 $\int_{1-\delta}^1\sqrt{u/(1-u)}\,\dd u\to0$，故极限可延至全区间。逐点由二阶矩界得 $\E |G_N(u)|\to\E |B(u)|$，再用控制收敛得 $\E[\sqrt N\,W_1]\to\sqrt{2/\pi}\int_0^1\sqrt{u/(1-u)}\,\dd u=\sqrt{\pi/2}$。对各规模独立重复 $400$ 次精确分段分位数积分后，实测均值与标准误依次为 $1.2346 \pm 0.0224$、$1.2607 \pm 0.0237$、$1.2459 \pm 0.0220$ 与 $1.2653 \pm 0.0233$，均落于理论极限 $\sqrt{\pi/2}$ 的一个标准误之内，在期望意义下确认了 $O(N^{-1/2})$ 收敛率。
 \end{solution}
 
 % ============================================================================
@@ -430,8 +431,12 @@ def demo_sharp_hardy_constant() -> None:
                 f * t, s, initial=0.0
             )
             hf = cum / t
-            norm_f = (np.trapezoid((f ** p) * t, s)) ** (1.0 / p)
-            norm_hf = (np.trapezoid((hf ** p) * t, s)) ** (1.0 / p)
+            tail = t[0] ** (p * eps) / (p * eps)
+            norm_f = (tail + np.trapezoid((f ** p) * t, s)) ** (1.0 / p)
+            norm_hf = (
+                tail / (1.0 + alpha) ** p
+                + np.trapezoid((hf ** p) * t, s)
+            ) ** (1.0 / p)
             ratios.append(norm_hf / norm_f)
         vals = ", ".join(f"{v:.4f}" for v in ratios)
         print(f"p={p:.1f} (sharp={sharp:.4f}): {vals}")
@@ -463,5 +468,5 @@ if __name__ == "__main__":
     demo_sharp_hardy_constant()
     demo_dft_riesz_thorin()
 \end{pythoncode}
-  实验结果清晰证实：(a) 计入 $[0, e^{-200}]$ 上的解析初值积分后，随 $\varepsilon = 0.2, 0.05, 0.01$ 递降，测试族 $f_\varepsilon(x) = x^{-1/p + \varepsilon}$ 在 $(0, 1]$ 上的 Hardy 范数比精确复现解析值 $(1 - 1/p + \varepsilon)^{-1}$ 并单调逼近尖锐常数 $p/(p-1)$，实测为 $p=1.5$ 对应 $1.8750 \to 2.6087 \to 2.9126 \uparrow 3.0$，$p=2$ 对应 $1.4286 \to 1.8182 \to 1.9608 \uparrow 2.0$，$p=3$ 对应 $1.1539 \to 1.3954 \to 1.4778 \uparrow 1.5$；(b) 归一化 DFT 矩阵 $F_{16}$ 满足两端界 $\|F_{16}\|_{1\to\infty} = 0.25$ 与 $\|F_{16}\|_{2\to 2} = 1.0$，所有中间指标随机向量的比值均严格落入 Riesz--Thorin 上界 $16^{\frac{1}{2}-\frac{1}{p}}$（依次为 $0.2500, 0.4353, 0.6300, 0.8203, 1.0000$）之下，且标准基向量 $e_0$ 精确取达等号（离散 Hausdorff--Young 极值性）。
+  实验结果清晰证实：(a) 计入 $[0, e^{-200}]$ 上的解析初值积分后，随 $\varepsilon = 0.2, 0.05, 0.01$ 递降，测试族 $f_\varepsilon(x) = x^{-1/p + \varepsilon}$ 在 $(0, 1]$ 上的 Hardy 范数比在数值误差内符合解析值 $(1 - 1/p + \varepsilon)^{-1}$ 并单调逼近尖锐常数 $p/(p-1)$，实测为 $p=1.5$ 对应 $1.8750 \to 2.6087 \to 2.9126 \uparrow 3.0$，$p=2$ 对应 $1.4286 \to 1.8182 \to 1.9608 \uparrow 2.0$，$p=3$ 对应 $1.1539 \to 1.3954 \to 1.4778 \uparrow 1.5$；(b) 归一化 DFT 矩阵 $F_{16}$ 满足两端界 $\|F_{16}\|_{1\to\infty} = 0.25$ 与 $\|F_{16}\|_{2\to 2} = 1.0$，所有中间指标随机向量的比值均严格落入 Riesz--Thorin 上界 $16^{\frac{1}{2}-\frac{1}{p}}$（依次为 $0.2500, 0.4353, 0.6300, 0.8203, 1.0000$）之下，且标准基向量 $e_0$ 精确取达等号（离散 Hausdorff--Young 极值性）。
 \end{solution}

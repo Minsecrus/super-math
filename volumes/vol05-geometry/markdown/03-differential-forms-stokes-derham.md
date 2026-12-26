@@ -3,7 +3,7 @@
 > [!TIP] 从微积分基本定理到整体拓扑障碍
 > 在欧氏空间中，梯度、旋度与散度貌似三个互不相干的微分算子，并分别配有 Newton–Leibniz 公式、Green 公式、经典 Stokes 公式与 Gauss 散度定理。进入光滑流形后，只要将标量函数、协变向量场与通量密度统一表述为**微分 $k$-形式**，上述算子便坍缩为唯一一个与坐标和度规无关的外微分算子 $\mathrm{d}$，而 $\operatorname{curl}\operatorname{grad} = 0$ 与 $\operatorname{div}\operatorname{curl} = 0$ 共同化归为代数恒等式 $\mathrm{d}^2 = 0$，所有微积分积分定理则凝练为唯一的广义 Stokes 公式 $\int_M \mathrm{d}\omega = \int_{\partial M}\omega$。
 >
-> 回到四大几何标本更能看清分析与拓扑的咬合：在圆周 $S^1$ 上，角形式 $\mathrm{d}\theta$ 局部处处是函数的微分，却因 $\int_{S^1}\mathrm{d}\theta = 2\pi \neq 0$ 而无法写成整体函数的微分；在球面 $S^2$ 与环面 $T^2$ 上，处处非零的面积形式赋予流形定向并生成非平凡的顶阶上同调类，而在实射影空间 ${\mathbb{RP}}^{2m}$ 上对径映射翻转定向，故不存在整体体积形式。刻画“闭形式是否必为恰当形式”的商空间 $H^k_{\mathrm{dR}}(M)$，正是将微积分转化为同伦不变拓扑不变量的桥梁。
+> 回到四大几何标本更能看清分析与拓扑的咬合：在圆周 $S^1$ 上，角形式 $\mathrm{d}\theta$ 局部处处是函数的微分，却因 $\int_{S^1}\mathrm{d}\theta = 2\pi \neq 0$ 而无法写成整体函数的微分；在球面 $S^2$ 与环面 $T^2$ 上，处处非零的面积形式赋予流形定向并生成非平凡的顶阶上同调类，而 $S^{2m}$ 上的对径映射翻转定向，故实射影空间 ${\mathbb{RP}}^{2m}$（$m\ge 1$）不存在整体体积形式。刻画“闭形式是否必为恰当形式”的商空间 $H^k_{\mathrm{dR}}(M)$，正是将微积分转化为同伦不变拓扑不变量的桥梁。
 
 ## 3.1 微分 $k$-形式、拉回、外微分与 Cartan 魔术公式
 
@@ -259,7 +259,7 @@ $$
 
 (1) 单位球面 $S^n \subset {\mathbb{R}}^{n+1}$ 可定向：取径向外法场 $N = \sum_{i=1}^{n+1} x^i \partial_{x^i}$，限制 $n$-形式 $\mu_{S^n} \coloneqq (\iota_N(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}))|_{S^n}$ 到 $S^n$ 上，因 $N$ 处处横截于 $S^n$，故 $\mu_{S^n}$ 处处非零。
 (2) 环面 $T^2 = S^1 \times S^1$ 配备全局无奇点的 $2$-形式 $\mathrm{d}\theta^1 \wedge \mathrm{d}\theta^2$，故可定向。
-(3) 实射影空间 ${\mathbb{RP}}^n = S^n / \{x \sim -x\}$ 的对径映射 $a(x) = -x$ 在 ${\mathbb{R}}^{n+1}$ 上拉回体积形式满足 $a^*(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}) = (-1)^{n+1}\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}$，且 $a_* N = N$，因而 $a^*\mu_{S^n} = (-1)^{n+1}\mu_{S^n}$。当 $n = 2m \ge 2$ 为正偶数时，$S^{2m}$ 连通且 $a$ 翻转 $\mu_{S^{2m}}$ 的符号，故 ${\mathbb{RP}}^{2m}$ 不存在处处非零的 $2m$-形式，从而**不可定向**；当 $n = 2m+1$ 为奇数（或退化情形 $n = 0$）时，${\mathbb{RP}}^n$ 可定向。类似地，尽管 Möbius 带的边界 $S^1$ 本身可定向，带面却因绕中心圆一周翻转法向而不可定向。
+(3) 考察商映射 $S^n \to {\mathbb{RP}}^n = S^n / \{x \sim -x\}$。球面上的对径映射 $a(x) = -x$ 在 ${\mathbb{R}}^{n+1}$ 上拉回体积形式满足 $a^*(\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}) = (-1)^{n+1}\mathrm{d} x^1 \wedge \cdots \wedge \mathrm{d} x^{n+1}$，且 $a_* N = N$，因而 $a^*\mu_{S^n} = (-1)^{n+1}\mu_{S^n}$。当 $n = 2m \ge 2$ 为正偶数时，$S^{2m}$ 连通且 $a$ 翻转 $\mu_{S^{2m}}$ 的符号，故 ${\mathbb{RP}}^{2m}$ 不存在处处非零的 $2m$-形式，从而**不可定向**；当 $n = 2m+1$ 为奇数（或退化情形 $n = 0$）时，${\mathbb{RP}}^n$ 可定向。类似地，尽管 Möbius 带的边界 $S^1$ 本身可定向，带面却因绕中心圆一周翻转法向而不可定向。
 
 > [!NOTE] 定义 3.10（带边流形与外法向优先边界定向）
 > 记闭上半空间为 ${\mathbb{R}}^n_+ \coloneqq \{(x^1,\dots,x^n) \in {\mathbb{R}}^n : x^n \ge 0\}$。**$n$ 维带边光滑流形** $M$ 是指第二可数 Hausdorff 空间，配备映射到 ${\mathbb{R}}^n_+$ 中开集的图卡图册，且转移映射可局部光滑延拓至 ${\mathbb{R}}^n$ 中的开集。所有映射到边界超平面 $\{x^n = 0\}$ 的点组成其**边界** $\partial M$，它自然成为无边 $(n-1)$ 维光滑流形。
@@ -453,13 +453,13 @@ $$
 (2) 若 $S^{2m} \subset {\mathbb{R}}^{2m+1}$ 上存在处处非零切向量场，归一化后得光滑映射 $v : S^{2m} \to S^{2m}$ 满足 $x \cdot v(x) = 0$。定义同伦 $F(x, t) = \cos(\pi t)\,x + \sin(\pi t)\,v(x) \in S^{2m}$，连接 $F_0 = \mathrm{id}$ 与对径映射 $F_1 = a$。由例 3.9，标准体积形式满足 $a^*\mu = (-1)^{2m+1}\mu = -\mu$。于是定理 3.16 蕴含 $[\mu] = F_0^*[\mu] = F_1^*[\mu] = -[\mu]$，故 $[\mu] = 0$，与推论 3.14(1) 矛盾。 $\blacksquare$
 
 > [!WARNING] 闭形式未必恰当：穿孔平面中的整体障碍
-> 由 Poincaré 引理，任何闭形式在每个小坐标球内都局部恰当，但这一结论不能自动延拓到整体。典型反例是穿孔平面 $M = {\mathbb{R}}^2 \setminus \{0\}$ 上的角 $1$-形式
+> 由 Poincaré 引理，正次数的闭形式在每个小坐标球内都恰当，但这一结论不能自动延拓到整体。典型反例是穿孔平面 $M = {\mathbb{R}}^2 \setminus \{0\}$ 上的角 $1$-形式
 >
 > $$
 > \omega = \frac{-y\,\mathrm{d} x + x\,\mathrm{d} y}{x^2 + y^2} \in \Omega^1({\mathbb{R}}^2 \setminus \{0\}).
 > $$
 >
-> 直接微分可验 $\partial_x\bigl(\frac{x}{x^2+y^2}\bigr) = \frac{y^2-x^2}{(x^2+y^2)^2} = \partial_y\bigl(\frac{-y}{x^2+y^2}\bigr)$，故 $\mathrm{d}\omega = 0$。然而沿单位圆 $S^1$（参数 $x=\cos t, y=\sin t$）积分得 $\int_{S^1}\omega = \int_0^{2\pi} \mathrm{d} t = 2\pi \neq 0$。若存在整体光滑函数 $f \in C^\infty({\mathbb{R}}^2\setminus\{0\})$ 使 $\omega = \mathrm{d} f$，则由 Stokes 定理必有 $\int_{S^1}\omega = \int_{S^1}\mathrm{d} f = 0$，矛盾。只有挖去一条射线（如负实轴）得到星形开集 ${\mathbb{R}}^2 \setminus {\mathbb{R}}_{\le 0}$ 后，$\omega$ 才可写成极角函数的微分 $\mathrm{d}\theta$。因此 $S^1$ 上习称的“$\mathrm{d}\theta$”实质上是一个非恰当的闭 $1$-形式，而非任何单值整体函数的外微分。
+> 直接微分可验 $\partial_x\bigl(\frac{x}{x^2+y^2}\bigr) = \frac{y^2-x^2}{(x^2+y^2)^2} = \partial_y\bigl(\frac{-y}{x^2+y^2}\bigr)$，故 $\mathrm{d}\omega = 0$。然而沿单位圆 $S^1$（参数 $x=\cos t, y=\sin t$）积分得 $\int_{S^1}\omega = \int_0^{2\pi} \mathrm{d} t = 2\pi \neq 0$。若存在整体光滑函数 $f \in C^\infty({\mathbb{R}}^2\setminus\{0\})$ 使 $\omega = \mathrm{d} f$，则由 Stokes 定理必有 $\int_{S^1}\omega = \int_{S^1}\mathrm{d} f = 0$，矛盾。在沿负实轴割开的星形开集 ${\mathbb{R}}^2 \setminus {\mathbb{R}}_{\le 0}$ 上，$\omega$ 可写成极角函数的微分 $\mathrm{d}\theta$。因此 $S^1$ 上习称的“$\mathrm{d}\theta$”实质上是一个非恰当的闭 $1$-形式，而非任何单值整体函数的外微分。
 
 为系统计算复杂流形的 de Rham 上同调，需要将流形分解为简单开集的并并追踪交集上的粘贴障碍。
 
@@ -598,7 +598,7 @@ print(f'Stokes: surf={s_val:.10f}, bdy={b_val:.10f}, '
 | `C4_outside` | $0.000000000$ | $0.0000$ | 零伦闭环，由 Stokes 积分为 $0$ |
 | `Stokes` | $4.7123889804$ | 误差 $0.00\times 10^{0}$ | 曲面与边界积分均精确等于 $\frac{3\pi}{2}$ |
 
-可见周期平滑闭曲线上的梯形积分以指数速度收敛至机器精度；尽管 $C_1$ 与 $C_2$ 的几何形状与曲率截然不同，但因二者在 ${\mathbb{R}}^2\setminus\{0\}$ 中同伦，闭形式 $\omega$ 的周期积分严格保持为 $2\pi$；而在不包围原点的 $C_4$ 上，$\omega$ 在所围单连通区域内恰当，积分为零。
+这四条环路上的被积函数都是解析周期函数，故周期梯形公式的误差随节点数增加而指数衰减，直至达到舍入误差量级；尽管 $C_1$ 与 $C_2$ 的几何形状与曲率截然不同，但因二者在 ${\mathbb{R}}^2\setminus\{0\}$ 中同伦，闭形式 $\omega$ 的周期积分严格保持为 $2\pi$；而在不包围原点的 $C_4$ 上，$\omega$ 在所围单连通区域内恰当，积分为零。
 
 ——
 

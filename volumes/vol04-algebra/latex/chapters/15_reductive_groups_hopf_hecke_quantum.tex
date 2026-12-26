@@ -22,7 +22,7 @@
 \end{definition}
 
 \begin{example}[基本例子]\label{ex:ch16-basic-groups}
-  (1) 加法群 $\Ga(R)=(R,+)$：$\OO(\Ga)=k[T]$，余乘法 $\Delta T=T\otimes1+1\otimes T$，余单位 $\varepsilon(T)=0$，对极 $S(T)=-T$。(2) 乘法群 $\Gm(R)=R^\times$：$\OO(\Gm)=k[T,T^{-1}]$，$\Delta T=T\otimes T$，$\varepsilon(T)=1$，$S(T)=T^{-1}$。(3) 单位根群 $\mu_n(R)=\{r\in R\mid r^n=1\}$：$\OO(\mu_n)=k[T]/(T^n-1)$，结构由 $\Gm$ 诱导。(4) $\GL_n$：$\OO(\GL_n)=k[T_{ij}][1/\det]$，泛元素是矩阵 $(T_{ij})\in\GL_n(\OO(\GL_n))$——每个 $g\in\GL_n(R)$ 对应唯一的同态 $T_{ij}\mapsto g_{ij}$；矩阵乘法对偶为 $\Delta(T_{ij})=\sum_{l}T_{il}\otimes T_{lj}$，$\varepsilon(T_{ij})=\delta_{ij}$，$S(T_{ij})$ 是 $(T_{ij})^{-1}=\det^{-1}\operatorname{adj}(T_{ij})$ 的 $(i,j)$ 元。$\SL_n$ 的坐标环为 $k[T_{ij}]/(\det-1)$。(5) 对 $C\in\GL_n(k)$，$G(R)=\{A\in\GL_n(R)\mid A^{\mathsf T}CA=C\}$ 由多项式方程定义，是 $\GL_n$ 的闭子群；$C$ 取对称或交错非退化矩阵时得到正交群与辛群。
+  (1) 加法群 $\Ga(R)=(R,+)$：$\OO(\Ga)=k[T]$，余乘法 $\Delta T=T\otimes1+1\otimes T$，余单位 $\varepsilon(T)=0$，对极 $S(T)=-T$。(2) 乘法群 $\Gm(R)=R^\times$：$\OO(\Gm)=k[T,T^{-1}]$，$\Delta T=T\otimes T$，$\varepsilon(T)=1$，$S(T)=T^{-1}$。(3) 单位根群 $\mu_n(R)=\{r\in R\mid r^n=1\}$：$\OO(\mu_n)=k[T]/(T^n-1)$，结构由 $\Gm$ 诱导。(4) $\GL_n$：$\OO(\GL_n)=k[T_{ij}][1/\det]$，泛元素是矩阵 $(T_{ij})\in\GL_n(\OO(\GL_n))$——每个 $g\in\GL_n(R)$ 对应唯一的同态 $T_{ij}\mapsto g_{ij}$；矩阵乘法对偶为 $\Delta(T_{ij})=\sum_{l}T_{il}\otimes T_{lj}$，$\varepsilon(T_{ij})=\delta_{ij}$，$S(T_{ij})$ 是 $(T_{ij})^{-1}=\det^{-1}\operatorname{adj}(T_{ij})$ 的 $(i,j)$ 元。$\SL_n$ 的坐标环为 $k[T_{ij}]/(\det-1)$。(5) 对 $C\in\GL_n(k)$，$G(R)=\{A\in\GL_n(R)\mid A^{\mathsf T}CA=C\}$ 由多项式方程定义，是 $\GL_n$ 的闭子群；$C$ 为非退化交错矩阵时得到辛群，为非退化对称矩阵且 $\Char k\neq2$ 时得到正交群。
 
   (6)（算术例子）设 $d$ 为非平方整数，$k=\Q$。\textbf{范数一环面}（norm-one torus）$T_d(R)=\{(x,y)\in R^2\mid x^2-dy^2=1\}$ 以 $(x,y)(x',y')=(xx'+dyy',\ xy'+x'y)$ 为乘法，单位 $(1,0)$，逆 $(x,-y)$；$\OO(T_d)=\Q[X,Y]/(X^2-dY^2-1)$，$\Delta X=X\otimes X+dY\otimes Y$，$\Delta Y=X\otimes Y+Y\otimes X$。对应 $(x,y)\leftrightarrow x+y\sqrt d$ 把 $T_d(\Q)$ 等同于 $\Q(\sqrt d)$ 中范数为 $1$ 的元素；同一方程在 $\Z$ 上定义群概形，其 $\Z$-点是 $\Z[\sqrt d]$ 中范数为 $1$ 的单位，$d>0$ 时它们恰为 $\pm\eta^m$（$m\in\Z$），$\eta$ 为 Pell 方程 $x^2-dy^2=1$ 的基本解（卷六第~1.2 节）。在包含 $\sqrt d$ 的域上，$(x,y)\mapsto x+y\sqrt d$ 给出同构 $T_d\cong\Gm$，逆为 $u\mapsto\bigl(\frac{u+u^{-1}}2,\frac{u-u^{-1}}{2\sqrt d}\bigr)$。但在 $\Q$ 上 $T_d\not\cong\Gm$：$\Q$ 上的同态 $T_d\to\Gm$ 由 $T$ 的像决定，它是 $\OO(T_d)$ 中满足 $\Delta a=a\otimes a$、$\varepsilon(a)=1$ 的类群元。基变换到 $\Q(\sqrt d)$ 后 $\OO(T_d)\otimes\Q(\sqrt d)=\Q(\sqrt d)[u,u^{-1}]$，$u=X+Y\sqrt d$，$\Delta u=u\otimes u$；比较 $\Delta(\sum_mc_mu^m)=\sum_mc_mu^m\otimes u^m$ 的系数知类群元恰为 $u^m$（$m\in\Z$）。共轭 $\sqrt d\mapsto-\sqrt d$ 把 $u$ 变为 $X-Y\sqrt d=u^{-1}$，故 $u^m$ 属于 $\OO(T_d)$ 当且仅当 $m=0$。于是 $T_d$ 在 $\Q$ 上只有平凡特征标，而 $\Gm$ 有特征标 $t\mapsto t$。$d<0$ 时也可直接看出：$T_d(\R)$ 是紧圆周，而 $\Gm(\R)=\R^\times$ 不紧。
 \end{example}
@@ -69,7 +69,7 @@
   (1) $\Lie(\GL_n)=M_n(k)=\fgl_n(k)$。(2) 由 Leibniz 展开，$\det(I+\delta X)$ 中恒等置换的项是 $\prod_i(1+\delta x_{ii})=1+\delta\tr X$，其余置换至少含两个非对角因子，每个都是 $\delta$ 的倍数，乘积为零；故 $\det(I+\delta X)=1+\delta\tr X$，$\Lie(\SL_n)=\fsl_n(k)$。(3) $(I+\delta X)^{\mathsf T}C(I+\delta X)=C+\delta(X^{\mathsf T}C+CX)$，故例~\ref{ex:ch16-basic-groups}(5) 中群的李代数是 $\{X\mid X^{\mathsf T}C+CX=0\}$，与第~13.1 节的正交与辛李代数一致。(4) $\Lie(\Ga)=\Lie(\Gm)=k$。(5) $(1+\delta a)^n=1+n\delta a$，故 $\Lie(\mu_n)=\{a\in k\mid na=0\}$：$\Char k\nmid n$ 时为零，$\Char k=p\mid n$ 时为 $k$。
 \end{example}
 
-括号的内在定义不依赖于嵌入：$G(R)$ 在 $\Lie(G)\otimes R\subseteq G(R[\delta])$ 上的共轭作用给出伴随表示 $\Ad\colon G\to\GL_{\Lie(G)}$，其微分 $\ad=\Lie(\Ad)$ 定义 $[X,Y]=\ad(X)(Y)$；由于每个仿射代数群都是某个 $\GL_n$ 的闭子群（第~\ref{subsec:ch16-comodules} 小节），这与命题~\ref{prop:ch16-lie-descriptions}(2) 一致。一般地 $\dim\Lie(G)\ge\dim G$，等号成立当且仅当 $G$ 光滑；特征 $0$ 时每个仿射代数群都光滑（Cartier 定理，证明从略）。
+对仿射代数群 $G$，括号的内在定义不依赖于嵌入：$G(R)$ 在 $\Lie(G)\otimes R\subseteq G(R[\delta])$ 上的共轭作用给出伴随表示 $\Ad\colon G\to\GL_{\Lie(G)}$，其微分 $\ad=\Lie(\Ad)$ 定义 $[X,Y]=\ad(X)(Y)$；由于每个仿射代数群都是某个 $\GL_n$ 的闭子群（第~\ref{subsec:ch16-comodules} 小节），这与命题~\ref{prop:ch16-lie-descriptions}(2) 一致。一般地 $\dim\Lie(G)\ge\dim G$，等号成立当且仅当 $G$ 光滑；特征 $0$ 时每个仿射代数群都光滑（Cartier 定理，证明从略）。
 
 \begin{pitfall}[群概形不由域上的点决定；特征 $p$ 的两个障碍]
   (1) 设 $\Char k=p>0$。由于 $T^p-1=(T-1)^p$，对任意域 $K\supseteq k$ 都有 $\mu_p(K)=\{1\}$，但 $\OO(\mu_p)=k[T]/(T-1)^p\neq k$，且 $\Lie(\mu_p)=k\neq0$。Frobenius 同态 $F\colon\Gm\to\Gm$，$t\mapsto t^p$，在完全域的点上是双射，却不是同构：它的核是 $\mu_p$，其微分 $(1+\delta a)\mapsto(1+\delta a)^p=1$ 为零。只看域值点会把 $F$ 误认为同构；区分二者的不变量是核的坐标环中的幂零元，等价地是李代数上的微分。(2) 特征 $0$ 时半单李代数的有限维表示完全可约（第~13.2 节），连通约化群亦然；特征 $p$ 时这一点失效。取 $G=\SL_2$ 作用于 $V=\Sym^p(k^2)$（$x,y$ 的 $p$ 次型）。由 $(ax+cy)^p=a^px^p+c^py^p$，$W=\langle x^p,y^p\rangle$ 是子表示。若 $W'$ 是 $G$-稳定补，它在对角环面下是权空间之和；$V$ 的各权空间 $\langle x^iy^{p-i}\rangle$ 是一维且两两不同，故 $W'=\langle x^iy^{p-i}\mid0<i<p\rangle$。但取 $u\in G$ 使 $x\mapsto x$、$y\mapsto x+y$，则 $u(xy^{p-1})=x(x+y)^{p-1}$ 中 $x^p$ 的系数为 $1$，不在 $W'$ 中，矛盾。这个不分裂扩张在 $\Ext^1_G(V/W,W)$ 中给出非零类，度量了完全可约性的失效。
@@ -77,7 +77,7 @@
 
 \subsection{Borel 子群、抛物子群与约化群}
 
-本小节设 $k$ 代数闭，$G$ 为连通的光滑仿射代数群（群簇）。$G$ 的元素 $g$ 称为\textbf{幺幂的}（unipotent），若在某个（从而每个）忠实表示中 $g-1$ 幂零；所有元素幺幂的群称为幺幂群，它可共轭到对角元全为 $1$ 的上三角矩阵群 $U_n$ 中。\textbf{环面}（torus）是同构于 $\Gm^r$ 的群。
+本小节设 $k$ 代数闭，$G$ 为连通的光滑仿射代数群（群簇），本小节的闭子群均取光滑闭子群。$G$ 的元素 $g$ 称为\textbf{幺幂的}（unipotent），若在某个（从而每个）忠实表示中 $g-1$ 幂零；所有元素幺幂的群称为幺幂群，它可共轭到对角元全为 $1$ 的上三角矩阵群 $U_n$ 中。\textbf{环面}（torus）是同构于 $\Gm^r$ 的群。
 
 \begin{definition}[Borel 子群、抛物子群与约化群]\label{def:ch16-borel-reductive}
   \idxtarget{idx:ch16-borel-subgroup}\idxtarget{idx:ch16-reductive-group}$G$ 的\textbf{Borel 子群}（Borel subgroup）是极大的连通可解闭子群（光滑）。闭子群 $P$ 称为\textbf{抛物子群}（parabolic subgroup），若商簇 $G/P$ 完备（等价地，射影）。$G$ 的\textbf{根基}（radical）$R(G)$ 是极大的连通可解正规闭子群，\textbf{幺幂根基}（unipotent radical）$R_u(G)$ 是极大的连通幺幂正规闭子群。若 $R_u(G)=1$，称 $G$ 为\textbf{约化群}（reductive group）；若 $R(G)=1$，称 $G$ 为\textbf{半单群}（semisimple group）。
@@ -94,11 +94,11 @@
 \end{theorem}
 
 \begin{proof}[证明要点]
-  证明从略。关键困难在 (1)：需要 Borel 不动点定理——连通可解群作用在非空完备簇上必有不动点。它对群的维数归纳证明：借助导出子群可证，对连通可解群 $H$ 及其任一闭子群 $H_0$，$H/H_0$ 不含正维数的完备子簇；而维数最小的轨道是闭的，从而完备，只能是一点。把它用于 $\GL_n$ 的完全旗簇，即得 Lie--Kolchin 定理（Lie 定理（第~13.1 节）的群版本：$\GL_n(k)$ 的连通可解闭子群可同时上三角化）。再取维数最大的连通可解闭子群 $B$，由 Chevalley 定理取表示 $V$ 与直线 $L$ 使 $B$ 是 $L$ 的稳定子群；由 Lie--Kolchin 定理，$B$ 稳定 $V$ 中以 $L$ 开头的某个完全旗 $f$，其稳定子群恰为 $B$。$G\cdot f$ 在旗簇中是闭轨道：其边界中的轨道维数更小，稳定子群可解（含于某个旗的稳定子群）且维数大于 $\dim B$，与 $B$ 的选取矛盾。于是 $G\cdot f$ 完备，双射态射 $G/B\to G\cdot f$ 给出 $G/B$ 的完备性。(4) 的分类需要把问题约化到秩 $1$ 的群 $\SL_2$、$\PGL_2$，并验证根数据决定群的乘法规则。
+  证明从略。关键困难在 (1)：需要 Borel 不动点定理——连通可解群作用在非空完备簇上必有不动点。它对群的维数归纳证明：借助导出子群可证，对连通可解群 $H$ 及其任一闭子群 $H_0$，$H/H_0$ 不含正维数的完备子簇；而维数最小的轨道是闭的，从而完备，只能是一点。把它用于 $\GL_n$ 的完全旗簇，即得 Lie--Kolchin 定理（Lie 定理（第~13.1 节）的群版本：$\GL_n(k)$ 的连通可解闭子群可同时上三角化）。再取维数最大的连通可解闭子群 $B$，由 Chevalley 定理取忠实表示 $V$ 与直线 $L$ 使 $B$ 是 $L$ 的概形论稳定子群（必要时直和一个忠实表示）；由 Lie--Kolchin 定理，$B$ 稳定 $V$ 中以 $L$ 开头的某个完全旗 $f$，其稳定子群恰为 $B$。$G\cdot f$ 在旗簇中是闭轨道：其边界中的轨道维数更小，稳定子群可解（含于某个旗的稳定子群）且维数大于 $\dim B$，与 $B$ 的选取矛盾。于是 $G\cdot f$ 完备，由齐性空间同构 $G/B\simeq G\cdot f$ 得到 $G/B$ 的完备性。(4) 的分类需要把问题约化到秩 $1$ 的群 $\SL_2$、$\PGL_2$，并验证根数据决定群的乘法规则。
 \end{proof}
 
 \begin{proposition}[$\GL_n$ 的 Borel 子群与约化性]\label{prop:ch16-gln-borel}
-  设 $B\subseteq\GL_n$ 为上三角矩阵群，$T$ 为对角矩阵群，$U=U_n$。(1) $\GL_n$ 的 Borel 子群恰为完全旗的稳定子群，即 $B$ 的共轭；包含 $B$ 的抛物子群是分块上三角群（部分旗的稳定子群）。(2) $R_u(\GL_n)=1$，$R(\GL_n)$ 为纯量矩阵群 $\Gm$，故 $\GL_n$ 约化而不半单；$\SL_n$ 半单。(3) $B$ 可解但不约化：$R_u(B)=U$。
+  设 $n\ge2$，$B\subseteq\GL_n$ 为上三角矩阵群，$T$ 为对角矩阵群，$U=U_n$。(1) $\GL_n$ 的 Borel 子群恰为完全旗的稳定子群，即 $B$ 的共轭；包含 $B$ 的抛物子群是分块上三角群（部分旗的稳定子群）。(2) $R_u(\GL_n)=1$，$R(\GL_n)$ 为纯量矩阵群 $\Gm$，故 $\GL_n$ 约化而不半单；$\SL_n$ 半单。(3) $B$ 可解但不约化：$R_u(B)=U$。
 \end{proposition}
 
 \begin{proof}
@@ -151,7 +151,7 @@ $\GL_n$ 的根数据是 $(\Z^n,\{e_i-e_j\}_{i\neq j},\Z^n,\{e_i-e_j\}_{i\neq j})
 \end{example}
 
 \begin{remark}[Schubert 胞腔与 Tits 系]\label{rem:ch16-tits}
-  对任意域 $k$，令 $U_w=\{u\in U\mid u_{ab}=0\text{ 除非 }a<b,\ w^{-1}(a)>w^{-1}(b)\}\cong k^{\ell(w)}$，则 $u\mapsto u\dot wB$ 给出双射 $U_w\to B\dot wB/B$，旗簇 $G/B$ 分解为仿射空间 $\A^{\ell(w)}$ 之并（Schubert 胞腔）。抽象地，四元组 $(G,B,N,S)$（$N$ 为单项矩阵群，$S=\{s_i\}$）满足 \textbf{Tits 系}（Tits system，又称 BN 对）公理：$B,N$ 生成 $G$，$B\cap N=T\trianglelefteq N$，$W=N/T$ 由对合 $S$ 生成，$sBw\subseteq BwB\cup BswB$，$sBs\not\subseteq B$；由这些公理即可推出 $G=\bigsqcup_wBwB$。定理~\ref{thm:ch16-structure}(4) 的 Bruhat 分解就是这样得到的。
+  对任意域 $k$，令 $U_w=\{u\in U\mid u_{ab}=0\text{ 若 }a<b\text{ 且 }w^{-1}(a)<w^{-1}(b)\}\cong k^{\ell(w)}$，则 $u\mapsto u\dot wB$ 给出双射 $U_w\to B\dot wB/B$，旗簇 $G/B$ 分解为仿射空间 $\A^{\ell(w)}$ 之并（Schubert 胞腔）。抽象地，四元组 $(G,B,N,S)$（$N$ 为单项矩阵群，$S=\{s_i\}$）满足 \textbf{Tits 系}（Tits system，又称 BN 对）公理：$B,N$ 生成 $G$，$B\cap N=T\trianglelefteq N$，$W=N/T$ 由对合 $S$ 生成，$sBw\subseteq BwB\cup BswB$，$sBs\not\subseteq B$；由这些公理即可推出 $G=\bigsqcup_wBwB$。定理~\ref{thm:ch16-structure}(4) 的 Bruhat 分解就是这样得到的。
 \end{remark}
 
 \subsection{经典不变量理论与几何不变量理论（GIT）}\label{subsec:ch16-invariant-git}
@@ -167,7 +167,7 @@ $\GL_n$ 的根数据是 $(\Z^n,\{e_i-e_j\}_{i\neq j},\Z^n,\{e_i-e_j\}_{i\neq j})
   \[
     f = R(f) = \sum_{i=1}^m R(h_i)\,f_i.
   \]
-  每个 $R(h_i) \in S^G$ 的次数严格小于 $d$，由归纳假设属于 $k[f_1, \dots, f_m]$，故 $f \in k[f_1, \dots, f_m]$。对一般有限生成代数 $A$，将生成元张成的有限维 $G$-不变子空间记为 $W$，得 $G$-等变满同态 $\pi \colon \Sym(W) \onto A$。因 $R$ 保持短正合列（线性约化性），$\pi(\Sym(W)^G) = A^G$，故 $A^G$ 是有限生成代数 $\Sym(W)^G$ 的商，亦有限生成。
+  每个 $R(h_i) \in S^G$ 的次数严格小于 $d$，由归纳假设属于 $k[f_1, \dots, f_m]$，故 $f \in k[f_1, \dots, f_m]$。对一般有限生成代数 $A$，由作用的有理性可取包含一组有限生成元的有限维 $G$-不变子空间 $W$，得 $G$-等变满同态 $\pi \colon \Sym(W) \onto A$。因取 $G$-不变量是正合函子（线性约化性），$\pi(\Sym(W)^G) = A^G$，故 $A^G$ 是有限生成代数 $\Sym(W)^G$ 的商，亦有限生成。
 \end{proof}
 
 若 $G$ 不约化，结论可能失效：Nagata 构造了幺幂群 $\Ga^r$ 在多项式环上的线性作用使其不变量环不是有限生成的（Hilbert 第 14 问题的反例）。在有限群情形，不变量环的 Hilbert 级数与多项式结构由以下两条经典结果刻画。
@@ -312,7 +312,7 @@ $\GL_n$ 的根数据是 $(\Z^n,\{e_i-e_j\}_{i\neq j},\Z^n,\{e_i-e_j\}_{i\neq j})
 对 $k[G]$ 这给出群表示的对角张量积；对 $U(\fg)$ 给出 $x(v\otimes w)=xv\otimes w+v\otimes xw$（第~14.2 节）；对 $k^G$，模就是 $G$-分次向量空间，张量积的次数相乘。
 
 \begin{theorem}[Tannaka 重构]\label{thm:ch16-tannaka}
-  \idxtarget{idx:ch16-tannaka}(1) 设 $A$ 为 $k$-代数，$F\colon A\text{-}\Mod\to\Vect_k$ 为遗忘函子。则 $a\mapsto(v\mapsto av)_V$ 是代数同构 $A\cong\End(F)$。(2) 若 $H$ 是双代数，则 $\Delta(a)\in H\otimes H$ 等于 $a$ 在张量积模 $H\otimes H$ 上作用于 $1\otimes1$ 所得，$\varepsilon(a)\in k$ 等于 $a$ 在单位对象 $\mathbf{1}=k$ 上作用于 $1$ 所得，因而余乘法与余单位均由模范畴的幺半结构唯一决定；若 $H$ 进一步是 Hopf 代数，其对极 $S$ 作为 $\id_H$ 的卷积逆已由双代数结构唯一确定，且当 $H$ 有限维时，对极亦可直接由对偶模 $H^*$ 上的作用读取。(3) 设 $G$ 为域 $k$ 上的仿射群概形，$\omega\colon\Rep(G)\to\Vect_k$ 为有限维表示范畴上的遗忘函子。则对每个 $R$，$G(R)$ 同构于满足 $\lambda_{V\otimes W}=\lambda_V\otimes\lambda_W$、$\lambda_{\mathbf1}=\id$ 的自然自同构族 $(\lambda_V\in\Aut_R(V\otimes R))_V$ 之群。
+  \idxtarget{idx:ch16-tannaka}(1) 设 $A$ 为 $k$-代数，$F\colon A\text{-}\Mod\to\Vect_k$ 为遗忘函子。则 $a\mapsto(v\mapsto av)_V$ 是代数同构 $A\cong\End(F)$。(2) 若 $H$ 是双代数，则 $\Delta(a)\in H\otimes H$ 等于 $a$ 在张量积模 $H\otimes H$ 上作用于 $1\otimes1$ 所得，$\varepsilon(a)\in k$ 等于 $a$ 在单位对象 $\mathbf{1}=k$ 上作用于 $1$ 所得，因而余乘法与余单位均由模范畴的幺半结构连同幺半遗忘函子唯一决定；若 $H$ 进一步是 Hopf 代数，其对极 $S$ 作为 $\id_H$ 的卷积逆已由双代数结构唯一确定，且当 $H$ 有限维时，对极亦可直接由对偶模 $H^*$ 上的作用读取。(3) 设 $G$ 为域 $k$ 上的仿射群概形，$\omega\colon\Rep(G)\to\Vect_k$ 为有限维表示范畴上的遗忘函子。则对每个 $R$，$G(R)$ 同构于满足 $\lambda_{V\otimes W}=\lambda_V\otimes\lambda_W$、$\lambda_{\mathbf1}=\id$ 的自然自同构族 $(\lambda_V\in\Aut_R(V\otimes R))_V$ 之群。
 \end{theorem}
 
 \begin{proof}[证明要点]
@@ -415,7 +415,7 @@ $q=1$ 时二次关系变为 $T_i^2=1$，$H_1(S_n)=A[S_n]$。若 $q\in A^\times$�
 于是 $H_q(S_n)$ 是 $\Z[S_n]$ 的一个“平坦形变”：$q=1$ 时回到群代数，$q$ 为素数幂时是 $\GL_n(\F_q)$ 的 $B$-双不变算子代数。可以证明，对 $q\in\C^\times$，$H_q(S_n)\otimes\C$ 半单当且仅当 $\sum_{w}q^{\ell(w)}=\prod_{i=1}^n(1+q+\dots+q^{i-1})\neq0$，此时它作为代数同构于 $\C[S_n]$（证明从略），其不可约表示仍以 $n$ 的分拆为指标（第~3.3 节）。
 
 \begin{pitfall}[单位根处的退化与辫结构的非对称性]
-  (1) 上述半单性判据在单位根处失效。最小的例子是 $n=2$、$q=-1$：$H_{-1}(S_2)=\C[T]/(T+1)^2$ 含非零幂零元 $T+1$，不半单；障碍正是 $\sum_wq^{\ell(w)}=1+q$ 在 $q=-1$ 处为零。这与第~3.3 节中 $\Char k$ 整除 $|G|$ 时 Maschke 定理失效的现象平行。(2) 辫群不是对称群：$\sigma_i^2\neq1$。在下文的辫幺半范畴中，双重辫 $c_{W,V}c_{V,W}$（单值化，monodromy）一般不是恒等映射，它偏离恒等的程度正是链环不变量能够区分 Hopf 链环与平凡链环的来源；若 $c_{W,V}c_{V,W}=\id$ 恒成立，则范畴是对称的，辫群作用经 $S_n$ 分解，所得“链环不变量”只依赖于分支数。
+  (1) 由上述判据，$q$ 为阶在 $2$ 到 $n$ 之间的单位根时，半单性失效。最小的例子是 $n=2$、$q=-1$：$H_{-1}(S_2)=\C[T]/(T+1)^2$ 含非零幂零元 $T+1$，不半单；障碍正是 $\sum_wq^{\ell(w)}=1+q$ 在 $q=-1$ 处为零。这与第~3.3 节中 $\Char k$ 整除 $|G|$ 时 Maschke 定理失效的现象平行。(2) 辫群不是对称群：$\sigma_i^2\neq1$。在下文的辫幺半范畴中，双重辫 $c_{W,V}c_{V,W}$（单值化，monodromy）一般不是恒等映射，它偏离恒等的程度正是链环不变量能够区分 Hopf 链环与平凡链环的来源；若 $c_{W,V}c_{V,W}=\id$ 恒成立，则范畴是对称的，辫群作用经 $S_n$ 分解，所得“链环不变量”只依赖于分支数。
 \end{pitfall}
 
 Iwahori--Hecke 代数在一般 Coxeter 群 $(W, S)$ 上同样存在，且除标准基 $\{T_w\}$ 外，还有一组编码 Schubert 簇奇点与 BGG 范畴 $\mathcal{O}$ 重数的典范基。在 $\mathcal{H} \coloneqq H_q(W) \otimes_{\Z[q]} \Z[q^{1/2}, q^{-1/2}]$ 上存在唯一的环对合 $h \mapsto \overline{h}$（\textbf{杆对合}，bar involution），满足 $\overline{q^{1/2}} = q^{-1/2}$ 与 $\overline{T_w} = (T_{w^{-1}})^{-1}$（对单反射即 $\overline{T_s} = T_s^{-1} = q^{-1}T_s - (1 - q^{-1})$）。记 $y \le w$ 为 $W$ 上的 \textbf{Bruhat 偏序}（$y$ 可由 $w$ 的某既约表达式删去若干因子得到）。
@@ -436,7 +436,7 @@ Iwahori--Hecke 代数在一般 Coxeter 群 $(W, S)$ 上同样存在，且除标�
 证明从略（由归纳地以 $C'_s = q^{-1/2}(T_s + 1)$ 左乘并扣除高次误差项构造存在性，唯一性来自次数界与自对偶性）。例如在 $S_3$ 中一切 $P_{y, w}(q) = 1$（反映 $\GL_3/B$ 的所有 Schubert 簇光滑），而在 $S_4$ 中首次出现非常数多项式 $P_{s_2, s_2 s_1 s_3 s_2}(q) = 1 + q$（对应 $\GL_4/B$ 中第一个奇异 Schubert 簇）。几何上，$P_{y, w}(q)$ 的系数是 Schubert 簇 $\overline{B\dot wB/B}$ 在点 $\dot y B$ 处交上同调的维数，故系数皆非负（对一般 Coxeter 群的非负性由 Elias--Williamson 经 Soergel 双模证明）；表示论上，Kazhdan--Lusztig 猜想断言第~14.2 节 BGG 范畴 $\mathcal{O}_0$ 中 Verma 模与单模的转换重数恰由 $P_{y, w}(1)$ 给出。
 
 \begin{remark}[$D$-模、特征簇与 Riemann--Hilbert 对应]\label{rem:ch16-d-modules}
-  \idxtarget{idx:ch16-d-modules}连接第~14.2 节 BGG 范畴 $\mathcal{O}$ 与上述 Schubert 簇几何的桥梁是 \textbf{$D$-模理论}（theory of $D$-modules）。设 $X$ 为 $\C$ 上 $n$ 维光滑代数簇，$\mathcal{D}_X$ 为 $X$ 上代数线性微分算子层（在 $X = \A^n$ 上，整体截面即第~14.2 节 Weyl 代数的 $n$ 元版本 $A_n = \C\langle x_1, \dots, x_n, \partial_1, \dots, \partial_n\rangle/([x_i, x_j] = 0,\ [\partial_i, \partial_j] = 0,\ [\partial_i, x_j] = \delta_{ij})$）。按微分阶数的滤过 $F_\bullet \mathcal{D}_X$ 的相伴分次层同构于余切丛上的函数层 $\gr^F \mathcal{D}_X \cong \pi_*\OO_{T^*X}$。对凝聚 $\mathcal{D}_X$-模 $\mathcal{M}$ 取好滤过 $F_\bullet \mathcal{M}$，则 $\gr^F \mathcal{M}$ 在 $T^*X$ 中的支集与好滤过选取无关，称为 $\mathcal{M}$ 的\textbf{特征簇}（characteristic variety）$\operatorname{Ch}(\mathcal{M}) \subseteq T^*X$。由 Gabber 对合性定理，$\operatorname{Ch}(\mathcal{M})$ 在辛流形 $T^*X$ 中余迷向，特别地对非零 $\mathcal{M}$ 成立 \textbf{Bernstein 不等式} $\dim \operatorname{Ch}(\mathcal{M}) \ge \dim X = n$；达到极小维数 $\dim \operatorname{Ch}(\mathcal{M}) = n$ 者称为\textbf{完整 $D$-模}（holonomic $D$-module，对应解空间局部有限维的最大过定线性偏微分方程组）。Kashiwara--Mebkhout 的 \textbf{Riemann--Hilbert 对应}断言，de Rham 函子 $\mathrm{DR}$ 给出 $X$ 上正则完整 $\mathcal{D}_X$-模范畴到 $X^{\mathrm{an}}$ 上 $\C$-系数反常层范畴 $\mathrm{Perv}(X^{\mathrm{an}}, \C)$（第~12.3 节）的等价（对偶地，解复形函子给出反等价）。在旗簇 $X = G/B$ 上，Beilinson--Bernstein 局部化将具有固定平凡中心特征标 $\chi_0$ 的 $U(\fg)$-模范畴等价于准凝聚 $\mathcal{D}_{G/B}$-模范畴；对一般的支配正则中心特征标 $\chi_\lambda$，相应的等价需采用 $G/B$ 上的扭曲微分算子层 $\mathcal{D}_\lambda$。注意第~14.2 节主块 $\mathcal{O}_0$ 是按广义中心特征标定义的，整体并不落入固定中心特征标子范畴，但其中全部 Verma 模 $M(w \cdot 0)$ 与单模 $L(w \cdot 0)$ 均具有严格的中心特征标 $\chi_0$，它们在局部化与 Riemann--Hilbert 对应下恰化为沿 Bruhat 胞腔构造的反常层与交上同调，由此证明了 Kazhdan--Lusztig 猜想。
+  \idxtarget{idx:ch16-d-modules}连接第~14.2 节 BGG 范畴 $\mathcal{O}$ 与上述 Schubert 簇几何的桥梁是 \textbf{$D$-模理论}（theory of $D$-modules）。设 $X$ 为 $\C$ 上 $n$ 维光滑代数簇，$\mathcal{D}_X$ 为 $X$ 上代数线性微分算子层（在 $X = \A^n$ 上，整体截面即第~14.2 节 Weyl 代数的 $n$ 元版本 $A_n = \C\langle x_1, \dots, x_n, \partial_1, \dots, \partial_n\rangle/([x_i, x_j] = 0,\ [\partial_i, \partial_j] = 0,\ [\partial_i, x_j] = \delta_{ij})$）。按微分阶数的滤过 $F_\bullet \mathcal{D}_X$ 的相伴分次层同构于余切丛上的函数层 $\gr^F \mathcal{D}_X \cong \pi_*\OO_{T^*X}$。对凝聚 $\mathcal{D}_X$-模 $\mathcal{M}$ 取好滤过 $F_\bullet \mathcal{M}$，则 $\gr^F \mathcal{M}$ 在 $T^*X$ 中的支集与好滤过选取无关，称为 $\mathcal{M}$ 的\textbf{特征簇}（characteristic variety）$\operatorname{Ch}(\mathcal{M}) \subseteq T^*X$。由 Gabber 对合性定理，$\operatorname{Ch}(\mathcal{M})$ 在辛流形 $T^*X$ 中余迷向，特别地对非零 $\mathcal{M}$ 成立 \textbf{Bernstein 不等式} $\dim \operatorname{Ch}(\mathcal{M}) \ge \dim X = n$；达到极小维数 $\dim \operatorname{Ch}(\mathcal{M}) = n$ 者称为\textbf{完整 $D$-模}（holonomic $D$-module，对应解空间局部有限维的最大过定线性偏微分方程组）。Kashiwara--Mebkhout 的 \textbf{Riemann--Hilbert 对应}断言，de Rham 函子 $\mathrm{DR}$ 给出 $X$ 上正则完整 $\mathcal{D}_X$-模范畴到 $X^{\mathrm{an}}$ 上代数可构造的 $\C$-系数反常层范畴 $\mathrm{Perv}(X^{\mathrm{an}}, \C)$（第~12.3 节）的等价（对偶地，解复形函子给出反等价）。在旗簇 $X = G/B$ 上，Beilinson--Bernstein 局部化将具有固定平凡中心特征标 $\chi_0$ 的 $U(\fg)$-模范畴等价于准凝聚 $\mathcal{D}_{G/B}$-模范畴；对一般的支配正则中心特征标 $\chi_\lambda$，相应的等价需采用 $G/B$ 上的扭曲微分算子层 $\mathcal{D}_\lambda$。注意第~14.2 节主块 $\mathcal{O}_0$ 是按广义中心特征标定义的，整体并不落入固定中心特征标子范畴，但其中全部 Verma 模 $M(w \cdot 0)$ 与单模 $L(w \cdot 0)$ 均具有严格的中心特征标 $\chi_0$，它们在局部化与 Riemann--Hilbert 对应下恰化为沿 Bruhat 胞腔构造的反常层与交上同调，由此证明了 Kazhdan--Lusztig 猜想。
 \end{remark}
 
 \subsection{量子包络代数 \texorpdfstring{$U_q(\fsl_2)$}{Uq(sl2)}}\label{subsec:ch16-uq}
@@ -484,7 +484,7 @@ Iwahori--Hecke 代数在一般 Coxeter 群 $(W, S)$ 上同样存在，且除标�
   $K$ 的两条关系由权的移动 $q^{\pm2}$ 立得。$[E,F]v_j=([j+1][n-j]-[j][n-j+1])v_j$，而展开分子可得恒等式 $[j+1][n-j]-[j][n-j+1]=[n-2j]=\frac{q^{n-2j}-q^{2j-n}}{q-q^{-1}}$，正是 $\frac{K-K^{-1}}{q-q^{-1}}$ 在 $v_j$ 上的值。$q$ 非单位根时 $[m]\neq0$（$m\ge1$）且诸 $q^{n-2j}$ 两两不同，任一非零子模含某个 $v_j$，再用 $E,F$ 得到全部基向量。分类与第~14.2 节 $\fsl_2$ 的情形平行：$K$ 的特征向量经 $E$ 提升权 $q^2$ 倍，有限维迫使存在 $Ev=0$ 的最高权向量；由 $EF^jv=[j](\lambda q^{1-j}-\lambda^{-1}q^{j-1})/(q-q^{-1})\,F^{j-1}v$（$Kv=\lambda v$）与 $F^{n+1}v=0$ 得 $\lambda=\pm q^n$。完全可约性用量子 Casimir 元（习题~\ref{ex:ch15-5}）。
 \end{proof}
 
-对一般的复单李代数 $\fg$（Cartan 矩阵 $a_{ij}=\langle\alpha_i,\alpha_j^\vee\rangle$，第~13.3 节），Drinfeld--Jimbo 量子群 $U_q(\fg)$ 由 $E_i,F_i,K_i^{\pm1}$ 生成，记 $q_i=q^{(\alpha_i,\alpha_i)/2}$，关系为 $K_iE_jK_i^{-1}=q^{(\alpha_i,\alpha_j)}E_j$、$K_iF_jK_i^{-1}=q^{-(\alpha_i,\alpha_j)}F_j$、$[E_i,F_j]=\delta_{ij}\frac{K_i-K_i^{-1}}{q_i-q_i^{-1}}$，以及量子 Serre 关系（$i\neq j$，$m=1-a_{ji}$）
+对一般的复单李代数 $\fg$（Cartan 矩阵 $a_{ij}=\langle\alpha_i,\alpha_j^\vee\rangle$，第~13.3 节），取 $q$ 为不定元，归一化使最短根的长度平方为 $2$。Drinfeld--Jimbo 量子群 $U_q(\fg)$ 由 $E_i,F_i,K_i^{\pm1}$ 生成，记 $q_i=q^{(\alpha_i,\alpha_i)/2}$，诸 $K_i$ 两两交换，其余关系为 $K_iE_jK_i^{-1}=q^{(\alpha_i,\alpha_j)}E_j$、$K_iF_jK_i^{-1}=q^{-(\alpha_i,\alpha_j)}F_j$、$[E_i,F_j]=\delta_{ij}\frac{K_i-K_i^{-1}}{q_i-q_i^{-1}}$，以及量子 Serre 关系（$i\neq j$，$m=1-a_{ji}$）
 \[
   \sum_{r=0}^{m}(-1)^r\begin{bmatrix}m\\ r\end{bmatrix}_{q_i}E_i^{m-r}E_jE_i^r=0,\qquad \begin{bmatrix}m\\ r\end{bmatrix}_{q}=\frac{[m]_q!}{[r]_q![m-r]_q!},
 \]
@@ -672,9 +672,9 @@ theorem bruhat_F3 : 216 * poin 3 = (27 - 1) * (27 - 3) * (27 - 9) := by decide
 \begin{masterbox}[分类不变量账本与跨章贯通]
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{群与 Hopf 代数}：仿射群概形与交换 Hopf 代数反等价（米田引理，卷一第~4 章；仿射概形与交换环的反等价，第~11.1 节）。群的表示等同于坐标环的余模，$\Gm^r$ 的表示等同于 $\Z^r$-分次。李代数由对偶数点给出，但在特征 $p$ 下域值点与李代数都不足以决定群（$\mu_p$）。
-    \item \textbf{约化群的完全不变量}：代数闭域上连通约化群在同构下由根数据 $(X^*,\Phi,X_*,\Phi^\vee)$ 完全分类；半单部分的根系回到第~13.3 节的 Dynkin 图，而根数据还记录了中心与基本群（$\SL_n$ 与 $\PGL_n$ 的区别）。旗对的 $G$-轨道由 Weyl 群完全分类（Bruhat 分解），胞腔大小 $|B|q^{\ell(w)}$ 使 $|G(\F_q)|$ 与旗簇点数成为 $q$ 的多项式；旗簇的点数 $\sum_wq^{\ell(w)}$ 与第~12.3 节 Weil 猜想的框架一致：它的 $\ell$-进上同调集中在偶数次，第 $2i$ 个 Betti 数为长度等于 $i$ 的 $w$ 的个数。
-    \item \textbf{表示范畴与不变量}：双代数给出幺半范畴，Hopf 代数给出刚性，准三角结构给出辫结构，三角结构给出对称结构（卷一第~12 章）；Tannaka 重构从带纤维函子的张量范畴恢复 Hopf 代数，但 Grothendieck 环不够（$D_4$ 与 $Q_8$）。在几何作用一侧，线性约化群的不变量环有限生成（Hilbert），伪反射群给出多项式不变量环（Chevalley--Shephard--Todd），GIT 商 $X/\!\!/_{\!L}\,G$ 借助 Hilbert--Mumford 数值判据为第~12.3 节商叠 $[X/G]$ 提供射影概形模型。
-    \item \textbf{形变与 $D$-模}：Hecke 代数 $H_q(S_n)$ 是 $\Z[S_n]$ 的平坦形变，$q$ 为素数幂时等于 $\End_G(\Ind_B^G\mathbf1)$，其 Kazhdan--Lusztig 基与多项式 $P_{y,w}(q)$ 经完整 $D$-模、Beilinson--Bernstein 局部化与 Riemann--Hilbert 对应连通 Schubert 簇交上同调与 BGG 范畴 $\mathcal{O}$；$q=1$ 回到第~3.3 节的对称群表示，单位根处的不半单性与模表示中 Maschke 定理的失效平行。$U_q(\fg)$ 是 $U(\fg)$（第~14.2 节）的形变，$q$ 非单位根时 $U_q(\fsl_2)$ 的有限维不可约表示由 $(n,\pm)$ 完全分类，与 $\fsl_2$ 平行。
+    \item \textbf{约化群的完全不变量}：代数闭域上连通约化群在同构下由根数据 $(X^*,\Phi,X_*,\Phi^\vee)$ 完全分类；半单部分的根系回到第~13.3 节的 Dynkin 图，而根数据还记录了中心与基本群（$\SL_n$ 与 $\PGL_n$ 的区别）。旗对的 $G$-轨道由 Weyl 群完全分类（Bruhat 分解），在分裂约化群的情形，双陪集大小 $|B|q^{\ell(w)}$ 使 $|G(\F_q)|$ 与旗簇点数成为 $q$ 的多项式；旗簇的点数 $\sum_wq^{\ell(w)}$ 与第~12.3 节 Weil 猜想的框架一致：它的 $\ell$-进上同调集中在偶数次，第 $2i$ 个 Betti 数为长度等于 $i$ 的 $w$ 的个数。
+    \item \textbf{表示范畴与不变量}：双代数给出幺半范畴，对极可逆的 Hopf 代数使有限维模范畴具有刚性，准三角结构给出辫结构，三角结构给出对称结构（卷一第~12 章）；Tannaka 重构从带纤维函子的张量范畴恢复 Hopf 代数，但 Grothendieck 环不够（$D_4$ 与 $Q_8$）。在几何作用一侧，线性约化群的不变量环有限生成（Hilbert），伪反射群给出多项式不变量环（Chevalley--Shephard--Todd），GIT 商 $X/\!\!/_{\!L}\,G$ 借助 Hilbert--Mumford 数值判据为第~12.3 节商叠 $[X/G]$ 提供射影概形模型。
+    \item \textbf{形变与 $D$-模}：Hecke 代数 $H_q(S_n)$ 是 $\Z[S_n]$ 的平坦形变，$q$ 为素数幂时等于 $\End_G(\Ind_B^G\mathbf1)$，其 Kazhdan--Lusztig 基与多项式 $P_{y,w}(q)$ 经完整 $D$-模、Beilinson--Bernstein 局部化与 Riemann--Hilbert 对应连通 Schubert 簇交上同调与 BGG 范畴 $\mathcal{O}$；$q=1$ 回到第~3.3 节的对称群表示，某些单位根处的不半单性与模表示中 Maschke 定理的失效平行。$U_q(\fg)$ 是 $U(\fg)$（第~14.2 节）的形变，$q$ 非单位根时 $U_q(\fsl_2)$ 的有限维不可约表示由 $(n,\pm)$ 完全分类，与 $\fsl_2$ 平行。
     \item \textbf{辫与纽结}：泛 $R$-矩阵满足 Yang--Baxter 方程，给出辫群表示；二维表示上它经 $H_{q^2}(S_n)$ 分解，量子化 Schur--Weyl 对偶，并以加权迹给出 Jones 多项式（卷五第~13 章）。
   \end{itemize}
 \end{masterbox}

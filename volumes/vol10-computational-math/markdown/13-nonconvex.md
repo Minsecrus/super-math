@@ -100,10 +100,10 @@ $$
 >   x_{t+1} = x_t - \eta v_t, \tag{13.4}
 > $$
 >
-> 轮末取平均 $\tilde{x}^{(s+1)} \coloneqq \frac{1}{K}\sum_{t=0}^{K-1} x_t$。取 $\eta = \frac{1}{10L}$ 与 $K = 20\kappa$，则每轮严格几何收缩
+> 轮末取平均 $\tilde{x}^{(s+1)} \coloneqq \frac{1}{K}\sum_{t=0}^{K-1} x_t$。取 $\eta = \frac{1}{10L}$ 与 $K = \lceil 20\kappa\rceil$，则给定本轮快照后的条件期望满足
 >
 > $$
-> \mathbb{E}\bigl[f(\tilde{x}^{(s+1)}) - f^*\bigr]
+> \mathbb{E}\bigl[f(\tilde{x}^{(s+1)}) - f^*\mid\tilde{x}^{(s)}\bigr]
 >   \le \frac{7}{8}\bigl(f(\tilde{x}^{(s)}) - f^*\bigr). \tag{13.5}
 > $$
 >
@@ -134,19 +134,19 @@ $$
   \le \left(\frac{2}{\mu} + 4\eta^2 L K\right)\bigl(f(\tilde{x})-f^*\bigr).
 $$
 
-两边同除以 $2\eta(1-2\eta L)K$ 并由 Jensen 不等式 $f(\tilde{x}^{(s+1)})\le\frac{1}{K}\sum_{t=0}^{K-1}f(x_t)$，得收缩因子 $\frac{1}{\mu\eta(1-2\eta L)K}+\frac{2\eta L}{1-2\eta L}$。代入 $\eta=\frac{1}{10L}$ 与 $K=\frac{20L}{\mu}$，该因子恰等于 $\frac{1}{1.6}+\frac{0.2}{0.8} = \frac{5}{8}+\frac{2}{8} = \frac{7}{8}$，证毕。 $\blacksquare$
+两边同除以 $2\eta(1-2\eta L)K$ 并由 Jensen 不等式 $f(\tilde{x}^{(s+1)})\le\frac{1}{K}\sum_{t=0}^{K-1}f(x_t)$，得收缩因子 $\frac{1}{\mu\eta(1-2\eta L)K}+\frac{2\eta L}{1-2\eta L}$。代入 $\eta=\frac{1}{10L}$ 与 $K\ge\frac{20L}{\mu}$，该因子至多为 $\frac{1}{1.6}+\frac{0.2}{0.8} = \frac{5}{8}+\frac{2}{8} = \frac{7}{8}$，证毕。 $\blacksquare$
 
 > **注 13.6（有限和复杂度对比与非凸 SVRG 推广）**：
-在现代大规模经验风险最小化中，常见样本量 $m=10^6$、条件数 $\kappa=10^4$。三类一阶算法的单样本梯度求值复杂度对比鲜明：全梯度下降需 $O(m\kappa\log\frac{1}{\varepsilon})\approx 10^{10}\log\frac{1}{\varepsilon}$ 次分量求值；普通 SGD 摆脱了 $m$ 的线性依赖，却因常方差 $\sigma^2$ 退化为次线性 $O(\sigma^2/(\mu\varepsilon))$；而 SVRG 每轮仅耗 $m+2K=m+40\kappa$ 次求值，总代价 $O\bigl((m+\kappa)\log\frac{1}{\varepsilon}\bigr)\approx 10^6\log\frac{1}{\varepsilon}$，相比全梯度法提速近四个数量级。即使放弃凸性，将 SVRG 运用于一般非凸 $L$-光滑有限和问题（轮长取 $K\sim m^{2/3}$），亦可把寻找 $\varepsilon$-驻点的分量求值复杂度从确定性 GD 的 $O(m/\varepsilon^2)$ 降至 $O(m + m^{2/3}/\varepsilon^2)$。
+在现代大规模经验风险最小化中，常见样本量 $m=10^6$、条件数 $\kappa=10^4$。三类一阶算法的单样本梯度求值复杂度对比鲜明：全梯度下降需 $O(m\kappa\log\frac{1}{\varepsilon})\approx 10^{10}\log\frac{1}{\varepsilon}$ 次分量求值；普通 SGD 摆脱了 $m$ 的线性依赖，却因常方差 $\sigma^2$ 退化为次线性 $O(\sigma^2/(\mu\varepsilon))$；而 SVRG 每轮仅耗 $m+2K=m+2\lceil 20\kappa\rceil$ 次求值，总代价 $O\bigl((m+\kappa)\log\frac{1}{\varepsilon}\bigr)\approx 10^6\log\frac{1}{\varepsilon}$，相比全梯度法提速近四个数量级。即使放弃凸性，将 SVRG 运用于一般非凸 $L$-光滑有限和问题（各分量均 $L$-光滑，轮长取 $K\asymp m$、步长取适当小常数乘以 $1/(Lm^{2/3})$ 并随机选择输出点），亦可把寻找 $\varepsilon$-驻点的分量求值复杂度从确定性 GD 的 $O(m/\varepsilon^2)$ 降至 $O(m + m^{2/3}/\varepsilon^2)$。
 
-最后，在一般非凸光滑优化中，梯度法虽不会落入不稳定局部极大点，但若初值恰好落在严格鞍点的稳定流形上，确定性梯度下降将陷入永久停滞。
+最后，在一般非凸光滑优化中，若初值恰好落在严格鞍点的稳定流形上，确定性梯度下降可能收敛至鞍点。
 
 > [!NOTE] 定义 13.7（严格鞍点、负曲率方向与扰动梯度下降）
 > 设 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 为 $C^2$ 且具有 $L$-Lipschitz 梯度与 $\rho$-Lipschitz Hessian。
 >
 > 1. 若 $\nabla f(x_s)=0$ 且 $\lambda_{\min}(\nabla^2 f(x_s)) = -\gamma < 0$，称 $x_s$ 为**严格鞍点**，对应最小特征值的单位特征向量 $e_1$ 为**负曲率逃逸方向**。
-> 2. 若点 $x$ 满足 $\|\nabla f(x)\|_2\le\varepsilon$ 且 $\lambda_{\min}(\nabla^2 f(x))\ge -\sqrt{\rho\varepsilon}$，称其为**$\varepsilon$-二阶驻点**（在所有鞍点皆严格的“严格鞍函数”——如矩阵分解、字典学习与相位恢复——中，二阶驻点即局部极小点）。
-> 3. **扰动梯度下降**（PGD）：每当检测到 $\|\nabla f(x_t)\|_2\le g_{\mathrm{th}}$ 且距上次扰动已过 $t_{\mathrm{th}}$ 步时，向迭代点注入小半径各向同性球面均匀扰动 $\xi\sim\mathrm{Unif}(B(0,r))$，随后继续运行标准 GD。
+> 2. 若点 $x$ 满足 $\|\nabla f(x)\|_2\le\varepsilon$ 且 $\lambda_{\min}(\nabla^2 f(x))\ge -\sqrt{\rho\varepsilon}$，称其为**$\varepsilon$-二阶驻点**。若每个非极小驻点均有负曲率，则精确二阶驻点必为局部极小点。
+> 3. **扰动梯度下降**（PGD）：每当检测到 $\|\nabla f(x_t)\|_2\le g_{\mathrm{th}}$ 且距上次扰动已过 $t_{\mathrm{th}}$ 步时，向迭代点注入小半径各向同性球内均匀扰动 $\xi\sim\mathrm{Unif}(B(0,r))$，随后继续运行标准 GD。
 
 在严格鞍点 $x_s$ 的局部二次近似 $f(x_s+\delta)\approx f(x_s)+\frac{1}{2}\delta^T H \delta$ 下，沿负曲率特征方向 $e_1$（特征值 $-\gamma<0$），每步梯度更新将分量按 $\delta_{t+1,1}=(1+\eta\gamma)\delta_{t,1}$ 指数放大。下面的命题在考虑三阶 Hessian 变化的前提下，定量刻画了扰动梯度下降如何以高概率迅速逃离严格鞍点。
 
@@ -158,7 +158,7 @@ $$
 >   \qquad \forall t\le T. \tag{13.6}
 > $$
 >
-> 由此推出当 $\frac{\gamma}{\rho r_0}\ge e$ 时，取 $T_s \coloneqq \bigl\lceil\frac{2}{\eta\gamma}\ln\frac{\gamma}{\rho r_0}\bigr\rceil$ 与对应半径 $R_s \coloneqq \frac{1}{3\eta\rho T_s} = \Theta\!\left(\frac{\gamma}{\rho\ln(\gamma/(\rho r_0))}\right)$，至少有一条轨迹必在 $T_s$ 步内逃出 $B(x_s, R_s)$；因而在球 $B(x_s, r)$ 内被困于鞍点附近的“滞留区域”沿 $e_1$ 方向的切片厚度至多为 $O(r_0)$，取 $r_0 = \delta_{\mathrm{fail}}\, r/\sqrt{d}$ 即可保证单次均匀球扰动以至少 $1-\delta_{\mathrm{fail}}$ 的概率在 $\widetilde{O}(1/(\eta\gamma))$ 步内成功逃逸。
+> 由此推出当 $\frac{\gamma}{\rho r_0}\ge e$ 时，取 $T_s \coloneqq \bigl\lceil\frac{2}{\eta\gamma}\ln\frac{\gamma}{\rho r_0}\bigr\rceil$ 与对应半径 $R_s \coloneqq \frac{1}{3\eta\rho T_s} = \Theta\!\left(\frac{\gamma}{\rho\ln(\gamma/(\rho r_0))}\right)$，至少有一条轨迹必在 $T_s$ 步内逃出 $B(x_s, R_s)$；因而在球 $B(x_s, r)$ 内被困于鞍点附近的“滞留区域”沿 $e_1$ 方向的切片厚度至多为 $r_0$，若 $0<\delta_{\mathrm{fail}}<1$，且下述 $r_0$ 仍满足上述比值条件，取 $r_0 = \delta_{\mathrm{fail}}\, r/\sqrt{d}$ 即可保证单次均匀球扰动以至少 $1-\delta_{\mathrm{fail}}$ 的概率在 $\widetilde{O}(1/(\eta\gamma))$ 步内成功逃逸。
 
 **证明.** 记 $H \coloneqq \nabla^2 f(x_s)$ 与 $M \coloneqq I - \eta H$。由微积分基本定理，两轨迹之差满足线性化误差方程
 
@@ -182,7 +182,9 @@ $$
 \end{aligned}
 $$
 
-最后一步用到 $3\eta\rho R T = 1$。由三角不等式得 $\|w_t\|_2 \ge \|p_t\|_2 - \|q_t\|_2 \ge \frac{1}{2}(1+\eta\gamma)^t r_0$，即证 (13.6)。最后，因 $\gamma\le L$ 故 $0<\eta\gamma\le 1$，从而 $\ln(1+\eta\gamma)>\frac{\eta\gamma}{2}$；取 $T=T_s=\bigl\lceil\frac{2}{\eta\gamma}\ln\frac{\gamma}{\rho r_0}\bigr\rceil$（$\frac{\gamma}{\rho r_0}\ge e$）得 $\|w_{T_s}\|_2 > \frac{1}{2}\exp(\frac{\eta\gamma}{2}T_s)r_0 \ge \frac{\gamma}{2\rho}$，而 $2R_s = \frac{2}{3\eta\rho T_s} \le \frac{\gamma}{3\rho\ln(\gamma/(\rho r_0))} \le \frac{\gamma}{3\rho} < \frac{\gamma}{2\rho}$，与两轨迹同留 $B(x_s, R_s)$ 必有 $\|w_{T_s}\|_2\le 2R_s$ 矛盾，故至少一条轨迹必在 $T_s$ 步内逃出。 $\blacksquare$
+最后一步用到 $3\eta\rho R T = 1$。由三角不等式得 $\|w_t\|_2 \ge \|p_t\|_2 - \|q_t\|_2 \ge \frac{1}{2}(1+\eta\gamma)^t r_0$，即证 (13.6)。最后，因 $\gamma\le L$ 故 $0<\eta\gamma\le 1$，从而 $\ln(1+\eta\gamma)>\frac{\eta\gamma}{2}$；取 $T=T_s=\bigl\lceil\frac{2}{\eta\gamma}\ln\frac{\gamma}{\rho r_0}\bigr\rceil$（$\frac{\gamma}{\rho r_0}\ge e$）得 $\|w_{T_s}\|_2 > \frac{1}{2}\exp(\frac{\eta\gamma}{2}T_s)r_0 \ge \frac{\gamma}{2\rho}$，而 $2R_s = \frac{2}{3\eta\rho T_s} \le \frac{\gamma}{3\rho\ln(\gamma/(\rho r_0))} \le \frac{\gamma}{3\rho} < \frac{\gamma}{2\rho}$，与两轨迹同留 $B(x_s, R_s)$ 必有 $\|w_{T_s}\|_2\le 2R_s$ 矛盾，故至少一条轨迹必在 $T_s$ 步内逃出。
+
+同一论证对初始间距至少为 $r_0$ 的任意两点仍成立，故滞留区域的每条平行于 $e_1$ 的切片直径至多为 $r_0$。记 $v_d$ 为单位球体积，由截面积分及 $v_{d-1}/v_d=\Gamma(1+d/2)/(\sqrt\pi\,\Gamma((d+1)/2))\le\sqrt d$（用 Gamma 函数的对数凸性），滞留概率不超过 $r_0 v_{d-1}/(r v_d)\le\delta_{\mathrm{fail}}$。 $\blacksquare$
 
 ### 13.1.1 约束非线性规划、非光滑非凸优化与结构化拓展
 
@@ -202,7 +204,7 @@ $$
 > 1. **约束规范（Constraint Qualifications）**：为使非线性约束流形在 $x^*$ 处的切锥与线性化可行方向锥重合从而保证 KKT 为局部极小必要条件，两类最核心的正则性假设为：
 >
 > - **线性无关约束规范（LICQ）**：活动约束梯度族 $\{\nabla c_i(x^*) : i\in\mathcal{A}(x^*)\}$ 线性无关。LICQ 蕴含 KKT 必要条件成立且 Lagrange 乘子向量 $\lambda^*$ *唯一*；
-> - **Mangasarian–Fromovitz 约束规范（MFCQ）**：等式约束梯度 $\{\nabla c_i(x^*) : i\in\mathcal{E}\}$ 线性无关，且存在方向 $d\in{\mathbb{R}}^n$ 满足 $\nabla c_i(x^*)^T d = 0$（$i\in\mathcal{E}$）及 $\nabla c_i(x^*)^T d < 0$（$i\in\mathcal{A}(x^*)\cap\mathcal{I}$）。按定义即有 $\text{LICQ}\Rightarrow\text{MFCQ}$，而 MFCQ 充要刻画了 KKT 乘子集合非空且*有界*。
+> - **Mangasarian–Fromovitz 约束规范（MFCQ）**：等式约束梯度 $\{\nabla c_i(x^*) : i\in\mathcal{E}\}$ 线性无关，且存在方向 $d\in{\mathbb{R}}^n$ 满足 $\nabla c_i(x^*)^T d = 0$（$i\in\mathcal{E}$）及 $\nabla c_i(x^*)^T d < 0$（$i\in\mathcal{A}(x^*)\cap\mathcal{I}$）。按定义即有 $\text{LICQ}\Rightarrow\text{MFCQ}$，而在局部极小点处，MFCQ 充要刻画了 KKT 乘子集合非空且*有界*。
 > 2. **序贯二次规划（SQP）与活动集 / 增广 Lagrange 法**：**SQP** 在每步 $(x_k, \lambda_k)$ 对 Lagrange 函数作二次近似、对约束作一阶线性化，用活动集或内点法求解二次规划子问题
 >
 > $$
@@ -214,7 +216,7 @@ $$
 >     \end{cases}
 > $$
 >
->   其中 $H_k \approx \nabla^2_{xx} L(x_k, \lambda_k)$（精确 Hessian 或阻尼 BFGS 近似），全局化常采用精确 $\ell_1$ 评价函数 $\phi_1(x;\mu) = f(x) + \mu\bigl(\sum_{i\in\mathcal{E}}|c_i(x)| + \sum_{i\in\mathcal{I}}\max(0,c_i(x))\bigr)$（$\mu>\|\lambda^*\|_\infty$）配线搜索或滤子法；在 LICQ 与二阶充分条件下，SQP 局部等价于对 KKT 系统施以 Newton 法，达局部二次收敛。对超大规模问题，**非凸增广 Lagrange 法（ALM）**极小化 $L_\rho(x,\lambda) = f(x) + \lambda^T c(x) + \frac{\rho}{2}\|c(x)\|_2^2$（不等式引入松弛或采用 Powell–Hestenes–Rockafellar 截断形式）并更新 $\lambda_{k+1} = \lambda_k + \rho c(x_{k+1})$，在二阶充分条件下只需*有限*罚参数 $\rho > \rho_0$ 即可局部精确收敛，避免纯二次罚函数 $\rho\to\infty$ 导致的严重病态。
+>   其中 $H_k \approx \nabla^2_{xx} L(x_k, \lambda_k)$（精确 Hessian 或阻尼 BFGS 近似），全局化常采用精确 $\ell_1$ 评价函数 $\phi_1(x;\mu) = f(x) + \mu\bigl(\sum_{i\in\mathcal{E}}|c_i(x)| + \sum_{i\in\mathcal{I}}\max(0,c_i(x))\bigr)$（$\mu>\|\lambda^*\|_\infty$）配线搜索或滤子法；在 LICQ、严格互补、二阶充分条件与二阶导数局部 Lipschitz 条件下，采用精确 Hessian 和单位步长的 SQP 局部等价于对 KKT 系统施以 Newton 法，达局部二次收敛。对超大规模问题，**非凸增广 Lagrange 法（ALM）**极小化 $L_\rho(x,\lambda) = f(x) + \lambda^T c(x) + \frac{\rho}{2}\|c(x)\|_2^2$（不等式引入松弛或采用 Powell–Hestenes–Rockafellar 截断形式）。对等式约束更新 $\lambda_{k+1} = \lambda_k + \rho c(x_{k+1})$，在上述正则条件及局部子问题精确求解下只需*有限*罚参数 $\rho > \rho_0$ 即可局部精确收敛，避免纯二次罚函数 $\rho\to\infty$ 导致的严重病态。
 
 当非凸目标同时丧失连续可微性（如含绝对值、铰链损失、神经网络 ReLU 或特征值极值）时，凸次微分不再适用，需要借助几乎处处可微性建立广义次微分体系。
 
@@ -238,19 +240,19 @@ $$
 > $$
 >
 >   对 $C^1$ 函数有 $\partial_C f(x) = \{\nabla f(x)\}$；对凸函数它与普通次微分 $\partial f(x)$ 一致；任何局部极小点 $x^*$ 必满足 **Clarke 驻点条件** $0\in\partial_C f(x^*)$。
-> 2. **$\rho$-弱凸函数与近端平滑化**：若存在 $\rho>0$ 使 $x\mapsto f(x) + \frac{\rho}{2}\|x\|_2^2$ 为凸函数，称 $f$ **$\rho$-弱凸**（典型涵盖凸 Lipschitz 与光滑映射的复合 $h(c(x))$，如相位恢复与鲁棒 $\ell_1$ 回归）。只要取步长 $\lambda < \rho^{-1}$，Moreau 包络 $e_\lambda f(x) = \inf_z\{f(z)+\frac{1}{2\lambda}\|z-x\|_2^2\}$ 仍处处 $C^1$ 光滑，且 $\|\nabla e_\lambda f(x)\|_2 \le \varepsilon$ 直接保证 $x$ 在半径 $O(\lambda\varepsilon)$ 内临近一个近似 Clarke 驻点，从而随机近端次梯度法能以 $O(\varepsilon^{-4})$ 复杂度找到近似驻点。
-> 3. **DC 规划与束方法**：若非凸目标可写作两凸函数之差 $f(x) = g(x) - h(x)$（**DC 规划**，Difference of Convex），**凸–凹过程（DCA / CCCP）**每步取 $s_k\in\partial h(x_k)$ 并将凹部线性化，求解凸子问题 $x_{k+1}\in\operatorname*{arg\,min}_x\{g(x) - \langle s_k, x\rangle\}$，严格保证函数值单调不增且聚点为临界点；对一般非光滑非凸函数，**束方法**（bundle methods）累积历史次梯度构造分段线性切平面模型并辅以近端信赖域稳定项控制步长。
+> 2. **$\rho$-弱凸函数与近端平滑化**：若存在 $\rho>0$ 使 $x\mapsto f(x) + \frac{\rho}{2}\|x\|_2^2$ 为凸函数，称 $f$ **$\rho$-弱凸**（典型涵盖凸 Lipschitz 与Jacobian 为 Lipschitz 的光滑映射的复合 $h(c(x))$，如相位恢复与鲁棒 $\ell_1$ 回归）。只要取步长 $0<\lambda < \rho^{-1}$，Moreau 包络 $e_\lambda f(x) = \inf_z\{f(z)+\frac{1}{2\lambda}\|z-x\|_2^2\}$ 仍处处 $C^1$ 光滑，且 $\|\nabla e_\lambda f(x)\|_2 \le \varepsilon$ 直接保证 $x$ 在半径 $O(\lambda\varepsilon)$ 内临近一个近似 Clarke 驻点。在目标下有界、随机次梯度无偏且二阶矩一致有界并适当选取步长时，随机次梯度法能以 $O(\varepsilon^{-4})$ 复杂度找到近似驻点。
+> 3. **DC 规划与束方法**：若非凸目标可写作两凸函数之差 $f(x) = g(x) - h(x)$（**DC 规划**，Difference of Convex），**凸–凹过程（DCA / CCCP）**每步取 $s_k\in\partial h(x_k)$ 并将凹部线性化，求解凸子问题 $x_{k+1}\in\operatorname*{arg\,min}_x\{g(x) - \langle s_k, x\rangle\}$，保证函数值单调不增；若 $g,h$ 在全空间有限且其中之一强凸，则每个聚点 $\bar{x}$ 均满足 $\partial g(\bar{x})\cap\partial h(\bar{x})\ne\emptyset$；对一般非光滑非凸函数，**束方法**（bundle methods）累积历史次梯度构造分段线性切平面模型并辅以近端信赖域稳定项控制步长。
 
 最后，本节将非凸与对偶分析拓展至三类广泛出现在机器学习、控制与运筹决策中的结构化优化范式。
 
 > [!IMPORTANT] 命题 13.11（Wasserstein 分布鲁棒优化（DRO）、双层优化（MPEC）与 Pareto 最优性）
-> 1. **鲁棒优化与 Wasserstein DRO（衔接第 16 章最优传输）**：在数据分布存在偏移风险时，围绕经验测度 $\widehat{\mathbb{P}}_n \coloneqq \frac{1}{n}\sum_{i=1}^n \delta_{\xi_i}$ 构造半径 $\varepsilon>0$ 的 $1$-Wasserstein 球 $\mathcal{B}_\varepsilon(\widehat{\mathbb{P}}_n) \coloneqq \{\mathbb{Q} : W_1(\mathbb{Q}, \widehat{\mathbb{P}}_n)\le\varepsilon\}$（底层样本度量由范数 $\|\cdot\|$ 诱导，详见第 16 章），定义**分布鲁棒优化（DRO）**极小极大目标
+> 1. **鲁棒优化与 Wasserstein DRO（衔接第 16 章最优传输）**：在数据分布存在偏移风险时，围绕经验测度 $\widehat{\mathbb{P}}_n \coloneqq \frac{1}{n}\sum_{i=1}^n \delta_{\xi_i}$ 构造半径 $\varepsilon>0$ 的 $1$-Wasserstein 球 $\mathcal{B}_\varepsilon(\widehat{\mathbb{P}}_n) \coloneqq \{\mathbb{Q} : W_1(\mathbb{Q}, \widehat{\mathbb{P}}_n)\le\varepsilon\}$（样本空间为 ${\mathbb{R}}^d$，距离由范数 $\|\cdot\|$ 诱导），定义**分布鲁棒优化（DRO）**极小极大目标
 >
 > $$
 > \min_{x\in\mathcal{X}}\; \sup_{\mathbb{Q}\in\mathcal{B}_\varepsilon(\widehat{\mathbb{P}}_n)} \mathbb{E}_{\xi\sim\mathbb{Q}}\bigl[\ell(x, \xi)\bigr].
 > $$
 >
->   由强对偶定理，内层无穷维测度上确界等价化归为有限维标量对偶问题
+>   设 $\ell(x,\cdot)$ 连续且至多线性增长。由强对偶定理，内层最坏期望可写为
 >
 > $$
 > \sup_{\mathbb{Q}\in\mathcal{B}_\varepsilon(\widehat{\mathbb{P}}_n)} \mathbb{E}_{\mathbb{Q}}[\ell(x,\xi)]
@@ -258,7 +260,7 @@ $$
 >       \sup_{\xi}\bigl(\ell(x, \xi) - \lambda\|\xi - \xi_i\|\bigr)\right\}. \tag{13.8}
 > $$
 >
->   特别地，当损失为线性或 $L_\phi$-Lipschitz 标量损失复合线性预测（如 $\ell(x,\xi)=x^T\xi$，其关于 $\xi$ 的 $\|\cdot\|$-Lipschitz 常数为对偶范数 $\|x\|_*$）时，式 (13.8) 精确退化为**显式对偶范数正则化**：
+>   若 $\ell(x,\xi)=\phi(x^T\xi)$，且 $\phi$ 为 $L_\phi$-Lipschitz 函数，则在式 (13.8) 中取 $\lambda=L_\phi\|x\|_*$，可知最坏期望至多比经验平均损失高 $\varepsilon L_\phi\|x\|_*$。对线性损失 $\ell(x,\xi)=x^T\xi$，取 $L_\phi=1$ 即可达到上界，得到**显式对偶范数正则化**
 >
 > $$
 > \sup_{W_1(\mathbb{Q},\widehat{\mathbb{P}}_n)\le\varepsilon} \mathbb{E}_{\mathbb{Q}}[x^T \xi]
@@ -273,10 +275,14 @@ $$
 >     = \nabla_x F(x, y^*) - \nabla^2_{xy} f(x, y^*)\bigl[\nabla^2_{yy} f(x, y^*)\bigr]^{-1}\nabla_y F(x, y^*).
 > $$
 >
->   若下层含不等式约束 $g(x,y)\le 0$，将其替换为下层 KKT 系统便导出含互补约束 $0\le\lambda\perp -g(x,y)\ge 0$ 的**带均衡约束数学规划（MPEC）**。因互补流形在双活动点（$\lambda_i = g_i = 0$）处呈十字折角，MPEC 在几乎每个可行点处均违背 MFCQ，必须采用正则化松弛（如 Scholtes 松弛 $\lambda_i(-g_i)\le t,\ t\downarrow 0$）或 Mordukhovich 驻点分析。
-> 3. **多目标优化与 Pareto 最优性**：面对冲突的向量目标 $F(x)=(f_1(x),\dots,f_m(x))^T$（$x\in\mathcal{X}$），称 $x^*\in\mathcal{X}$ 为 **Pareto 最优解**（非支配解），若不存在 $x\in\mathcal{X}$ 使所有 $f_j(x)\le f_j(x^*)$ 且至少一项严格小于；全体 Pareto 最优像点构成 **Pareto 前沿**。正权线性标量化 $\min_{x\in\mathcal{X}}\sum_{j=1}^m w_j f_j(x)$（$w>0$）所得极小解恒为 Pareto 最优，并在凸问题中可扫描完整前沿，但在非凸前沿的凹陷段会全部漏失；改用**加权切比雪夫标量化** $\min_{x\in\mathcal{X}}\max_{1\le j\le m} w_j(f_j(x) - z_j^{\mathrm{utop}})$（$z_j^{\mathrm{utop}} < \inf_{x\in\mathcal{X}} f_j(x)$ 为理想参考点）或 $\varepsilon$-约束法，则可在非凸情形下同样无遗漏地恢复任意 Pareto 最优解。
+>   若下层含不等式约束 $g(x,y)\le 0$，在下层凸且满足 Slater 条件时，将最优性等价替换为下层 KKT 系统便导出含互补约束 $0\le\lambda\perp -g(x,y)\ge 0$ 的**带均衡约束数学规划（MPEC）**。若将互补性写成乘积等式并保留两项非负约束，则在双活动点处乘积梯度为零，在单活动点处乘积梯度与活动约束梯度成比例，故处处违背 MFCQ。可采用正则化松弛（如 Scholtes 松弛 $\lambda_i(-g_i)\le t,\ t\downarrow 0$）或 Mordukhovich 驻点分析。
+> 3. **多目标优化与 Pareto 最优性**：考虑同时极小化 $F(x)=(f_1(x),\dots,f_m(x))^T$，其中 $x\in\mathcal{X}$。若不存在 $x\in\mathcal{X}$ 使所有 $f_j(x)\le f_j(x^*)$ 且至少一项严格小于，则称 $x^*\in\mathcal{X}$ 为 **Pareto 最优解**（非支配解）。全体 Pareto 最优解的像构成 **Pareto 前沿**。
+>
+>   当各 $w_j>0$ 时，加权和 $\sum_j w_j f_j(x)$ 的每个极小解都是 Pareto 最优解。若 $\mathcal{X}$ 为凸集且各 $f_j$ 均为凸函数，则对任意 Pareto 最优解，都存在一组非负且不全为零的权重，使它成为加权和的极小解。例如在 $[0,1]$ 上同时极小化 $t^2$ 与 $(1-t)^2$ 时，区间内每一点都是 Pareto 最优解，而加权和的极小点 $t=w_2/(w_1+w_2)$ 只有在某个权重为零时才能取到端点。
+>
+>   对非凸问题，线性标量化可能遗漏部分前沿。取参考点 $z_j^{\mathrm{utop}} < \inf_{x\in\mathcal{X}} f_j(x)$，通过选择适当的正权重，**加权切比雪夫标量化** $\min_{x\in\mathcal{X}}\max_j w_j(f_j(x)-z_j^{\mathrm{utop}})$ 可恢复任意 Pareto 最优解。
 
-**证明.** 仅验证式 (13.9)（一般对偶式 (13.8) 由无穷维 Kantorovich 运输计划对偶推出，见第 16 章）与线性标量化性质。由 Kantorovich–Rubinstein 对偶定理（第 16 章），$W_1(\mathbb{Q}, \widehat{\mathbb{P}}_n) = \sup_{\|h\|_{\mathrm{Lip}}\le 1}\bigl(\mathbb{E}_{\mathbb{Q}}[h] - \mathbb{E}_{\widehat{\mathbb{P}}_n}[h]\bigr)$。因线性函数 $\xi\mapsto x^T\xi$ 关于范数 $\|\cdot\|$ 的最佳 Lipschitz 常数恰为对偶范数 $\|x\|_*$，对任意 $\mathbb{Q}\in\mathcal{B}_\varepsilon(\widehat{\mathbb{P}}_n)$ 立即有
+**证明.** 先证式 (13.9)。由第 16 章 Kantorovich–Rubinstein 对偶定理及 $\xi\mapsto x^T\xi$ 的 Lipschitz 常数 $\|x\|_*$，对任意 $\mathbb{Q}\in\mathcal{B}_\varepsilon(\widehat{\mathbb{P}}_n)$ 有
 
 $$
 \mathbb{E}_{\mathbb{Q}}[x^T\xi] - \frac{1}{n}\sum_{i=1}^{n} x^T\xi_i
@@ -284,7 +290,11 @@ $$
   \le \varepsilon \|x\|_*.
 $$
 
-反之，取满足 $\|v\|=1$ 且 $x^T v = \|x\|_*$ 的对偶极值方向 $v$，构造平移经验测度 $\mathbb{Q}^* \coloneqq \frac{1}{n}\sum_{i=1}^n \delta_{\xi_i + \varepsilon v}$。直接可见将每个样本平移 $\varepsilon v$ 的运输代价不超过 $\varepsilon\|v\|=\varepsilon$，故 $W_1(\mathbb{Q}^*,\widehat{\mathbb{P}}_n)\le\varepsilon$ 且 $\mathbb{E}_{\mathbb{Q}^*}[x^T\xi] = \frac{1}{n}\sum_{i=1}^n x^T\xi_i + \varepsilon\|x\|_*$ 精确达到上界，证得 (13.9)。对于多目标线性标量化，若 $x^*$ 极小化 $\sum_{j=1}^m w_j f_j(x)$（$w_j > 0$）却非 Pareto 最优，则存在 $x\in\mathcal{X}$ 使 $f_j(x)\le f_j(x^*)$ 且某分量严格小于，加权求和立得 $\sum_j w_j f_j(x) < \sum_j w_j f_j(x^*)$ 矛盾；同理若 $x^*$ 为 Pareto 最优解，令 $w_j \coloneqq (f_j(x^*)-z_j^{\mathrm{utop}})^{-1} > 0$，若存在 $x\in\mathcal{X}$ 使 $\max_j w_j(f_j(x)-z_j^{\mathrm{utop}}) < 1$，则对全部 $j$ 皆有 $f_j(x) < f_j(x^*)$ 与 Pareto 最优性矛盾，故 $x^*$ 必为该加权切比雪夫问题的全局极小解（加入微小增广线性项即可保证所有极小解严格 Pareto 最优）。 $\blacksquare$
+取 $\|v\|=1$ 且 $x^T v = \|x\|_*$，将每个样本 $\xi_i$ 平移至 $\xi_i+\varepsilon v$。这一运输方案的代价为 $\varepsilon$，线性损失的均值增加了 $\varepsilon\|x\|_*$，恰好达到上界。
+
+再看多目标优化。若 $x$ 支配 $x^*$，则任意严格正权的加权和在 $x$ 处都更小，故其极小解必为 Pareto 最优。反过来，在凸问题中，若 $x^*$ 为 Pareto 最优解，则凸集 $F(\mathcal{X})+{\mathbb{R}}_+^m$ 与开凸集 $\{y:y_j<f_j(x^*)\ \forall j\}$ 不相交。取分离超平面的法向量 $w\ne 0$ 指向前者。由前者沿各坐标正向无界知 $w\ge 0$，而 $F(x^*)$ 位于两集合的公共边界上，故 $w^T F(x)\ge w^T F(x^*)$ 对所有可行 $x$ 成立。
+
+对加权切比雪夫标量化，取 $w_j\coloneqq(f_j(x^*)-z_j^{\mathrm{utop}})^{-1}$，则目标值在 $x^*$ 处为 $1$。若某个可行点的目标值小于 $1$，其各分量就都严格优于 $x^*$，与 Pareto 最优性矛盾。 $\blacksquare$
 
 ## 13.2 极小极大鞍点博弈、外梯度法与极限环陷阱
 
@@ -301,14 +311,14 @@ $$
 >
 > 1. **同时梯度下降-上升**（Sim-GDA）：$z_{k+1} = z_k - \eta F(z_k)$；
 > 2. **交替梯度下降-上升**（Alt-GDA）：$x_{k+1}=x_k-\eta\nabla_x f(x_k,y_k)$，$y_{k+1}=y_k+\eta\nabla_y f(x_{k+1},y_k)$；
-> 3. **Korpelevich 外梯度法**（EG）：先试探预测一步中点 $w_k$，再用中点处的向量场从原点 $z_k$ 修正更新：
+> 3. **Korpelevich 外梯度法**（EG）：先用完整步长得到预测点 $w_k$，再用预测点处的向量场从原点 $z_k$ 修正更新：
 >
 > $$
 > w_k = z_k - \eta F(z_k),\qquad
 >     z_{k+1} = z_k - \eta F(w_k). \tag{13.10}
 > $$
 
-外梯度法本质上是用中点显式二阶 Runge–Kutta 步逼近隐式近端点法（第 7 章），在旋转向量场上精确注入了向心阻尼。
+外梯度法可以看成以 $z_k$ 为初值，对隐式近端点方程 $z=z_k-\eta F(z)$ 作两次不动点迭代。它用完整步长预测，在旋转向量场上能产生向心阻尼。
 
 > [!IMPORTANT] 定理 13.13（双线性博弈膨胀 vs 外梯度法收缩与一般单调算子收敛）
 > 1. **单位双线性博弈** $f(x,y)=x y$（$F(z)=Jz$，其中 $J=\begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix}$ 满足 $J^2=-I$）：对任意步长 $\eta>0$，
@@ -359,10 +369,10 @@ $$
 > 在零和博弈 $f(x,y)=xy$ 上，连续时间梯度流 $\dot{x}=-y,\ \dot{y}=x$ 是哈密顿系统（守恒量 $H=\frac{1}{2}(x^2+y^2)$），轨迹永不衰减地绕原点作匀速圆周运动。离散化后的两种朴素格式各有典型失效机制：
 >
 > - **Sim-GDA 螺线发散**：显式 Euler 离散 $z_{k+1}=(I-\eta J)z_k$ 的特征值为 $1\pm i\eta$，模长 $\sqrt{1+\eta^2}>1$，每步沿圆切线迈出必然偏离当前圆周，无论步长多小均呈指数发散。
-> - **Alt-GDA 不变椭圆绕行陷阱**：交替更新矩阵 $M_{\mathrm{alt}}=\begin{pmatrix}1 & -\eta \\ \eta & 1-\eta^2\end{pmatrix}$ 恰为辛 Euler 格式（第 7 章），其行列式 $\det M_{\mathrm{alt}}=1$、迹 $\operatorname{Tr} M_{\mathrm{alt}}=2-\eta^2$。当 $0<\eta<2$ 时，两特征值共轭且*精确落在单位圆上*，模长 $|\lambda_\pm|=1$，轨迹沿同心修正能量椭圆族 $x^2 + y^2 - \eta xy = \text{常数}$ 作永不收敛的周期或拟周期绕行；严格而言，这族连续中心轨道不同于非线性博弈中常见的孤立**极限环**，却同样阻断向鞍点收敛。当临界步长 $\eta=2$ 时，二重特征值 $-1$ 伴随非平凡 Jordan 块使轨道按 $\Theta(k)$ 线性发散；当 $\eta>2$ 时则呈指数发散。唯有外梯度法或乐观梯度下降（OGDA，$z_{k+1}=z_k - 2\eta F(z_k) + \eta F(z_{k-1})$，每步仅需一次算子求值）能打破保面积守恒、引入向心收缩。
+> - **Alt-GDA 不变椭圆绕行陷阱**：交替更新矩阵 $M_{\mathrm{alt}}=\begin{pmatrix}1 & -\eta \\ \eta & 1-\eta^2\end{pmatrix}$ 恰为辛 Euler 格式（第 7 章），其行列式 $\det M_{\mathrm{alt}}=1$、迹 $\operatorname{Tr} M_{\mathrm{alt}}=2-\eta^2$。当 $0<\eta<2$ 时，两特征值共轭且*精确落在单位圆上*，模长 $|\lambda_\pm|=1$，轨迹沿同心修正能量椭圆族 $x^2 + y^2 - \eta xy = \text{常数}$ 作永不收敛的周期或拟周期绕行；严格而言，这族连续中心轨道不同于非线性博弈中常见的孤立**极限环**，却同样阻断向鞍点收敛。当临界步长 $\eta=2$ 时，二重特征值 $-1$ 伴随非平凡 Jordan 块使一般初值的轨道按 $\Theta(k)$ 线性发散；当 $\eta>2$ 时除稳定特征方向外轨道呈指数发散。采用适当步长的外梯度法或乐观梯度下降（OGDA，$z_{k+1}=z_k - 2\eta F(z_k) + \eta F(z_{k-1})$，每步仅需一次算子求值）能打破保面积守恒、引入向心收缩。
 
 > **注 13.14（多维双线性博弈的条件数平方效应）**：
-对一般矩阵双线性博弈 $f(x,y)=x^T B y$（$B\in{\mathbb{R}}^{m\times n}$ 具非零奇异值 $\sigma_1\ge\dots\ge\sigma_r>0$），经奇异值分解解耦后各模式独立服从定理 13.13(1)。为同时保证最大奇异模式 $\sigma_1$ 稳定，步长须满足 $0<\eta < 1/\sigma_1$；在平衡最大与最小非零模式的最优步长 $\eta^* = (\sigma_1^2+\sigma_r^2)^{-1/2}$ 下，最慢单步平方收缩因子为 $1 - \frac{\kappa(B)^2}{(\kappa(B)^2+1)^2} \approx 1 - \kappa(B)^{-2}$，故达到精度 $\varepsilon$ 需 $O(\kappa(B)^2\log(1/\varepsilon))$ 步（若对拉回算子采用外推动量或切比雪夫加速，可进一步改善至 $O(\kappa(B)\log(1/\varepsilon))$）。
+对一般矩阵双线性博弈 $f(x,y)=x^T B y$（$B\in{\mathbb{R}}^{m\times n}$ 具非零奇异值 $\sigma_1\ge\dots\ge\sigma_r>0$），经奇异值分解解耦后各非零模式独立服从定理 13.13(1)，零模式保持不变。记 $\kappa(B)=\sigma_1/\sigma_r$。为同时保证最大奇异模式 $\sigma_1$ 稳定，步长须满足 $0<\eta < 1/\sigma_1$；在平衡最大与最小非零模式的最优步长 $\eta^* = (\sigma_1^2+\sigma_r^2)^{-1/2}$ 下，到鞍点集距离的最慢单步平方收缩因子为 $1 - \frac{\kappa(B)^2}{(\kappa(B)^2+1)^2} \approx 1 - \kappa(B)^{-2}$，故达到精度 $\varepsilon$ 需 $O(\kappa(B)^2\log(1/\varepsilon))$ 步（若对拉回算子采用外推动量或切比雪夫加速，可进一步改善至 $O(\kappa(B)\log(1/\varepsilon))$）。
 
 ## 13.3 黎曼流形优化（Stiefel/Grassmann）与零阶、贝叶斯优化
 
@@ -547,9 +557,9 @@ $$
 
 本节用纯 Python（NumPy / SciPy，固定种子）构建三合一数值验证实验：
 
-1. **双线性博弈三法对比**：在 $f(x,y)=xy$ 上取步长 $\eta=0.5$，对比 Sim-GDA 半径指数膨胀 $(1.25)^k$、Alt-GDA 陷入有界不变椭圆绕行（能量永不趋零）与外梯度法严格收缩 $(0.8125)^k\to 0$；
-2. **Stiefel 流形 $\operatorname{St}(8,3)$ 黎曼梯度上升求解 Brockett / PCA**：执行正交切投影与正对角 QR 回缩，校验正交约束残差 $\|X^T X - I_3\|_\infty < 10^{-14}$ 以及目标函数收敛至精确前 $3$ 大特征值加权和；
-3. **扰动梯度下降逃离严格鞍点**（PGD）：在双阱鞍点函数 $f(x_1,x_2)=\frac{1}{4}x_1^4 - \frac{1}{2}x_1^2 + \frac{1}{2}x_2^2$ 上从严格鞍点稳定流形上的初值 $(0, 0.5)$ 出发，对比纯 GD 长期滞留于鞍点 $(0,0)$（$f=0$）与 PGD 注入微小扰动 $r=10^{-4}$ 后沿负曲率迅速逃逸至全局极小值 $f^*=-0.25$。
+1. **双线性博弈三法对比**：在 $f(x,y)=xy$ 上取步长 $\eta=0.5$，对比 Sim-GDA 半径平方指数膨胀 $(1.25)^k$、Alt-GDA 陷入有界不变椭圆绕行（能量永不趋零）与外梯度法严格收缩 $(0.8125)^k\to 0$；
+2. **Stiefel 流形 $\operatorname{St}(8,3)$ 黎曼梯度上升求解 Brockett / PCA**：执行正交切投影与正对角 QR 回缩，校验正交约束残差 $\max_{i,j}|(X^T X - I_3)_{ij}| < 10^{-14}$ 以及目标函数收敛至前 $3$ 大特征值加权和的一半；
+3. **扰动梯度下降逃离严格鞍点**（PGD）：在双阱鞍点函数 $f(x_1,x_2)=\frac{1}{4}x_1^4 - \frac{1}{2}x_1^2 + \frac{1}{2}x_2^2$ （在所考察的有界邻域内满足所需光滑性）上从严格鞍点稳定流形上的初值 $(0, 0.5)$ 出发，对比纯 GD 长期滞留于鞍点 $(0,0)$（$f=0$）与 PGD 注入微小扰动 $r=10^{-4}$ 后沿负曲率迅速逃逸至全局极小值 $f^*=-0.25$。
 
 ### 双线性博弈三法、Stiefel 黎曼 PCA 与扰动梯度逃离鞍点
 
@@ -577,7 +587,7 @@ r2_alt = float(z_alt @ z_alt)
 r2_eg = float(z_eg @ z_eg)
 assert np.isclose(r2_sim, 1.25 ** 30)
 assert np.isclose(r2_eg, (1 - 0.25 + 0.0625) ** 30)
-assert 0.5 < r2_alt < 2.0
+assert np.isclose(r2_alt - eta * z_alt[0] * z_alt[1], 1.0)
 print(f"Game r2(k=30): Sim={r2_sim:.2e} "
       f"Alt={r2_alt:.3f} EG={r2_eg:.2e}")
 
@@ -604,7 +614,8 @@ for it in range(1, 351):
     if it in (10, 60, 350):
         val = 0.5 * float(np.trace(X.T @ A @ X @ N_w))
         orth = float(np.max(np.abs(X.T @ X - np.eye(p))))
-        gn = float(np.linalg.norm(grad_r))
+        G = A @ X @ N_w
+        gn = float(np.linalg.norm(G - X @ ((X.T @ G + G.T @ X) / 2)))
         print(f"St(8,3) it={it:3d} gap={opt_val-val:.2e} "
               f"orth={orth:.1e} |g|={gn:.1e}")
 
@@ -625,7 +636,9 @@ for t in range(1, 121):
     z_gd = z_gd - 0.2 * g_sad(z_gd)
     g = g_sad(z_pgd)
     if not perturbed and np.linalg.norm(g) < 1e-3:
-        z_pgd = z_pgd + rng.uniform(-1e-4, 1e-4, size=2)
+        theta = rng.uniform(0.0, 2.0 * np.pi)
+        radius = 1e-4 * np.sqrt(rng.random())
+        z_pgd = z_pgd + radius * np.array([np.cos(theta), np.sin(theta)])
         perturbed = True
     z_pgd = z_pgd - 0.2 * g_sad(z_pgd)
 
@@ -639,13 +652,13 @@ print(f"Saddle f(T=120): GD={f_sad(z_gd):.2e} "
 
 ```text
 Game r2(k=30): Sim=8.08e+02 Alt=0.807 EG=1.97e-03
-St(8,3) it= 10 gap=4.83e-01 orth=4.4e-16 |g|=1.1e+00
-St(8,3) it= 60 gap=7.26e-03 orth=4.4e-16 |g|=8.4e-02
-St(8,3) it=350 gap=2.92e-12 orth=4.4e-16 |g|=1.7e-06
+St(8,3) it= 10 gap=4.83e-01 orth=4.4e-16 |g|=9.8e-01
+St(8,3) it= 60 gap=7.26e-03 orth=4.4e-16 |g|=8.1e-02
+St(8,3) it=350 gap=2.92e-12 orth=4.4e-16 |g|=1.6e-06
 Saddle f(T=120): GD=6.89e-25 PGD=-0.250000
 ```
 
-三组实验以双精度定量印证了本章理论：(1) 在双线性博弈 $f(x,y)=xy$ 上，步长 $\eta=0.5$ 运行 $30$ 步后，Sim-GDA 半径平方如理论精确膨胀至 $1.25^{30}\approx 8.08\times 10^2$，Alt-GDA 则在不变椭圆轨道上维持半径平方 $0.807$ 附近的持续有界振荡，而外梯度法按 $(13/16)^{30}\approx 1.97\times 10^{-3}$ 指数收缩向唯一鞍点；(2) 在 $\operatorname{St}(8,3)$ 黎曼梯度上升中，正对角 QR 回缩全程将正交性残差保持在机器精度 $4.4\times 10^{-16}$（远小于 $10^{-14}$），目标误差在 $350$ 步内从 $4.83\times 10^{-1}$ 压至 $2.92\times 10^{-12}$，黎曼梯度范数同步降至 $1.7\times 10^{-6}$；(3) 从严格鞍点稳定流形上的 $(0,0.5)$ 出发，纯 GD 在 $120$ 步后仍滞留于鞍点（$f=6.89\times 10^{-25}$），而 PGD 在梯度落入阈值后注入 $10^{-4}$ 微扰，迅速沿负曲率 $e_1$ 指数逃逸并收敛至全局极小值 $f^*=-0.250000$。
+三组实验以双精度定量印证了本章理论：(1) 在双线性博弈 $f(x,y)=xy$ 上，步长 $\eta=0.5$ 运行 $30$ 步后，Sim-GDA 半径平方如理论精确膨胀至 $1.25^{30}\approx 8.08\times 10^2$，Alt-GDA 则在不变椭圆轨道上作有界振荡，此时半径平方为 $0.807$，而外梯度法按 $(13/16)^{30}\approx 1.97\times 10^{-3}$ 指数收缩向唯一鞍点；(2) 在 $\operatorname{St}(8,3)$ 黎曼梯度上升中，正对角 QR 回缩在三个检查点将正交性残差保持在机器精度 $4.4\times 10^{-16}$（远小于 $10^{-14}$），目标误差在 $350$ 步内从 $4.83\times 10^{-1}$ 压至 $2.92\times 10^{-12}$，黎曼梯度范数同步降至 $1.6\times 10^{-6}$；(3) 从严格鞍点稳定流形上的 $(0,0.5)$ 出发，纯 GD 在 $120$ 步后仍滞留于鞍点（$f=6.89\times 10^{-25}$），而 PGD 在梯度落入阈值后注入 $10^{-4}$ 微扰，迅速沿负曲率 $e_1$ 指数逃逸并收敛至全局极小值 $f^*=-0.250000$。
 
 > [!NOTE] 多维视角与跨卷贯通：微分几何、哈密顿动力学与深度学习地貌
 > 本章将优化视野延伸至非凸、博弈与弯曲流形，与全书多卷形成立体交汇：
@@ -658,7 +671,7 @@ Saddle f(T=120): GD=6.89e-25 PGD=-0.250000
 
 1. **13.1** **[基础]**  对双线性博弈 $f(x,y) = a x y$（$a\neq 0$），求外梯度法 (13.10) 的精确稳定步长区间及最优单步收缩常步长 $\eta^*$；若改用交替 GDA，求其保持全体轨道有界的精确正步长区间并写出离散守恒二次型。
 2. **13.2** **[基础]**  设 $f:{\mathbb{R}}^d\to{\mathbb{R}}$ 可微且 $\mu$-强凸。证明 $f$ 必满足 $\mu$-PL 条件 (13.3)；再验证一维非凸函数 $f(t)=t^2 + 3\sin^2 t$ 虽存在无穷多个凹区间（$f''(t)<0$），却全局满足 PL 条件（并求显式下界常数 $\mu>0$）。
-3. **13.3** **[进阶]**  在 SVRG 更新 (13.4) 中，若把快照项与当前项改用两个*独立*抽取的样本 $i_t, j_t$，即令 $\tilde{v}_t=\nabla f_{i_t}(x_t)-\nabla f_{j_t}(\tilde{x})+\nabla f(\tilde{x})$，计算 $\tilde{v}_t$ 的期望与在 $x_t=\tilde{x}=x^*$ 处的方差；据此说明在最优点处单样本梯度方差非零的非插值情形下，为何共享同一样本 $i_t$ 是方差趋零的必要前提，并指出插值情形下的例外表现。
+3. **13.3** **[进阶]**  在 SVRG 更新 (13.4) 中，若把快照项与当前项改用两个*独立*抽取的样本 $i_t, j_t$，即令 $\tilde{v}_t=\nabla f_{i_t}(x_t)-\nabla f_{j_t}(\tilde{x})+\nabla f(\tilde{x})$，计算 $\tilde{v}_t$ 的期望与在 $x_t=\tilde{x}=x^*$ 处的方差；据此说明在最优点处单样本梯度方差非零的非插值情形下，为何独立抽样无法像共享同一样本 $i_t$ 那样使方差趋零，并指出插值情形下的例外表现。
 4. **13.4** **[进阶]**  对任意 $X\in\operatorname{St}(n,p)$ 与切向量 $Z\in T_X\operatorname{St}(n,p)$，证明极分解回缩 $R_X^{\mathrm{pol}}(Z)=(X+Z)(I_p+Z^T Z)^{-1/2}$ 严格满足 $R_X^{\mathrm{pol}}(Z)^T R_X^{\mathrm{pol}}(Z)=I_p$；再以单位圆 $\operatorname{St}(2,1)$ 上 $A=\operatorname{diag}(3,1)$、起点 $v=(\frac{3}{5},\frac{4}{5})^T$ 为例，手算一步单位化回缩与同弧长测地线终点的夹角差，验证二者在零点附近相差三阶小量。
 5. **13.5** **[挑战]**  考虑一般矩形矩阵 $B\in{\mathbb{R}}^{m\times n}$（$m>n$ 且列满秩）上的双线性博弈 $f(x,y)=x^T B y$。刻画全部鞍点集合，利用奇异值分解 $B=U\Sigma V^T$ 证明当 $0<\eta<1/\|B\|_2$ 时，外梯度法从任意初值 $(x_0,y_0)$ 均线性收敛至 $(P_{\operatorname{null}(B^T)} x_0,\, 0)$；进一步求出任意合法步长 $\eta$ 下的精确最慢单步收缩因子，指明何时由最小奇异值 $\sigma_{\min}(B)$ 主导、何时由最大奇异值 $\sigma_{\max}(B)$ 主导，并求出使最慢收缩因子达到极小的最优步长 $\eta^*$。
-6. **13.6** **[编程]**  编写自包含 Python 程序实现两项验证：（a）在 $d=32$ 维线性目标 $f(x)=e_1^T x$ 与非线性目标 $g(x)=x_1+x_1^3$ 上验证两点 Rademacher 零阶梯度估计的零偏差与均方误差公式 $\mathbb{E}\|\hat{g}-a\|_2^2 = (d-1)\|a\|_2^2$（对比命题 13.21 中高斯估计的 $(d+1)\|a\|_2^2$，并检验随样本数 $m$ 按 $1/m$ 衰减），并测出非线性偏差 $O(h^2)$；（b）在单位圆主成分问题 $A=\operatorname{diag}(3,1)$ 上，从零切梯度驻点 $(0,1)$ 对比无微扰停滞与 $10^{-3}$ 微扰后迅速收敛至全局极大点 $(1,0)$。
+6. **13.6** **[编程]**  编写自包含 Python 程序实现两项验证：（a）在 $d=32$ 维线性目标 $f(x)=e_1^T x$ 上验证两点 Rademacher 零阶梯度估计的零偏差与均方误差公式 $\mathbb{E}\|\hat{g}-a\|_2^2 = (d-1)\|a\|_2^2$（对比命题 13.21 中高斯估计的 $(d+1)\|a\|_2^2$，并检验随样本数 $m$ 按 $1/m$ 衰减），并在非线性目标 $g(x)=x_1+x_1^3$ 的原点处测出偏差 $O(h^2)$；（b）在单位圆主成分问题 $A=\operatorname{diag}(3,1)$ 上，从零切梯度驻点 $(0,1)$ 对比无微扰停滞与 $10^{-3}$ 微扰后迅速收敛至全局极大点 $(1,0)$。

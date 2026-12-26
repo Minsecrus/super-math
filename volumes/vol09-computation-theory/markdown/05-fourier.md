@@ -89,18 +89,27 @@ E(A,A) = |G|^3 \sum_{\chi\in\widehat{G}} |\widehat{\mathbf{1}_A}(\chi)|^4,
   = \frac{|A|^4}{|A+A|}, \tag{5.3}
 $$
 
-其中右侧由 Cauchy–Schwarz 不等式给出。可见小倍增常数必蕴含高加性能量，从而存在若干显著的非零 Fourier 系数。不过，功率谱 $|\widehat{\mathbf{1}_A}(\chi)|^2$ 本身并不总是唯一决定集合（即便在平移与反射等价类意义下亦然）。
+其中右侧由 Cauchy–Schwarz 不等式给出。令 $\alpha=|A|/|G|$。扣除平凡特征标的贡献 $\alpha^4$，再由 Parseval 恒等式可得
+
+$$
+\alpha^3(1/K-\alpha)
+  \le\sum_{\chi\ne 1}|\widehat{\mathbf{1}_A}(\chi)|^4
+  \le\alpha(1-\alpha)\max_{\chi\ne 1}|\widehat{\mathbf{1}_A}(\chi)|^2
+  \qquad (0<\alpha<1).
+$$
+
+因此当 $K\alpha<1$ 时，这一估计给出了非平凡频率上的正下界。不过，功率谱 $|\widehat{\mathbf{1}_A}(\chi)|^2$ 本身并不总是唯一决定集合（即便在平移与反射等价类意义下亦然）。
 
 #### 例 5.4（${\mathbb{Z}}/12{\mathbb{Z}}$ 上的等谱异构和弦：相位丢失的反例）
 
-在 $G={\mathbb{Z}}/12{\mathbb{Z}}$（十二平均律音高类群）中取两个 $4$-元子集 $A=\{0,1,4,6\}$ 与 $B=\{0,1,3,7\}$。直接统计有序差值 $r_{S-S}(d)=\sum_{x\in{\mathbb{Z}}/12{\mathbb{Z}}}\mathbf{1}_S(x)\mathbf{1}_S(x+d)$ 可见：两者的 $6$ 条无序弦长按圆周短距计恰好各涵盖 $\{1,2,3,4,5,6\}$ 一次，因此 $r_{A-A}(d)=r_{B-B}(d)$ 对全部 $d\in{\mathbb{Z}}/12{\mathbb{Z}}$ 完全相等（$d=0$ 为 $4$，$d=6$ 为 $2$，其余皆为 $1$），其加性能量皆为 $4^2+2^2+10\cdot 1^2=30$。对 $r_{S-S}$ 取未归一化变换 $F_S(k)\coloneqq12\widehat{\mathbf{1}_S}(k)$，由卷积定理得功率谱
+在 $G={\mathbb{Z}}/12{\mathbb{Z}}$（十二平均律音高类群）中取两个 $4$-元子集 $A=\{0,1,4,6\}$ 与 $B=\{0,1,3,7\}$。直接统计有序差值 $r_{S-S}(d)=\sum_{x\in{\mathbb{Z}}/12{\mathbb{Z}}}\mathbf{1}_S(x)\mathbf{1}_S(x+d)$ 可见：两者的 $6$ 条无序弦长按圆周短距计恰好各涵盖 $\{1,2,3,4,5,6\}$ 一次，因此 $r_{A-A}(d)=r_{B-B}(d)$ 对全部 $d\in{\mathbb{Z}}/12{\mathbb{Z}}$ 完全相等（$d=0$ 为 $4$，$d=6$ 为 $2$，其余皆为 $1$），其加性能量皆为 $4^2+2^2+10\cdot 1^2=30$。记 $\mathbf{1}_S$ 的未归一化 Fourier 变换为 $F_S(k)\coloneqq12\widehat{\mathbf{1}_S}(k)$，由卷积定理得功率谱
 
 $$
 |F_A(k)|^2 = |F_B(k)|^2 = \sum_{d=0}^{11} r_{S-S}(d)\,e^{-2\pi i kd/12}
   = 3 + 12\mathbf{1}_{k=0} + (-1)^k,
 $$
 
-满足 Parseval 和 $\sum_{k=0}^{11}|F_S(k)|^2 = 36+12+0 = 48 = 12|S|$。然而沿圆周升序排列的相邻间隙分别为 $(1,3,2,6)$ 与 $(1,2,4,5)$，任何仿射变换 $x\mapsto \pm x+t\pmod{12}$ 仅循环移位或翻转间隙表，故 $A$ 与 $B$ 绝非仿射等价。事实上，三阶关联计数 $|\{x\in S : x+1,x+3\in S\}|$ 在 $A$ 上为 $0$、在 $B$ 上为 $1$，表明三阶谱（bispectrum）才能捕捉二阶功率谱所遗失的相位信息。
+满足 Parseval 和 $\sum_{k=0}^{11}|F_S(k)|^2 = 36+12+0 = 48 = 12|S|$。沿圆周依次读出 $A$ 与 $B$ 的相邻间隙，分别得到 $(1,3,2,6)$ 与 $(1,2,4,5)$。平移和反射 $x\mapsto \pm x+t\pmod{12}$ 只能使间隙表循环移位或反向，故无法将 $A$ 变为 $B$。三阶关联计数 $|\{x\in S : x+1,x+3\in S\}|$ 在 $A$ 上为 $0$、在 $B$ 上为 $1$，可见三阶谱（bispectrum）能捕捉二阶功率谱所遗失的相位信息。
 
 下面转向加性组合的核心结果：不含非平凡 $3$-AP 的子集必然稀疏。在有限域模型 $\mathbb{F}_3^n$ 中，密度增量论证的结构最为清晰。
 
@@ -256,7 +265,7 @@ $$
 
 对 $g(t)=(1+t+t^2)t^{-2/3}$ 求导得驻点满足 $4t^2+t-2=0$，正根为 $t_*=\frac{\sqrt{33}-1}{8}\approx 0.5931$，代入得 $g(t_*)\approx 2.7551 < 2.756$（即便简取 $t=1/2$ 亦已有 $7\cdot 4^{-2/3}<2.778$）。于是 $|A|\le 3 c^n$ 获证。 $\blacksquare$
 
-定理 5.5 借助线性特征标控制了 $3$-AP，但当等差数列长度增至 $k\ge 4$ 时，普通线性 Fourier 变换不再足够：例如在 ${\mathbb{Z}}/N{\mathbb{Z}}$（$N$ 奇素数）上取二次相位函数 $f(x)=e^{2\pi i x^2/N}$，其全部线性 Fourier 系数均满足 $|\widehat{f}(r)|=N^{-1/2}\to 0$（呈“线性伪随机”），但它沿 $4$-AP 满足二次恒等式 $x^2-3(x+d)^2+3(x+2d)^2-(x+3d)^2\equiv 0$，导致 $4$-AP 计数与随机模型彻底偏离。为捕捉高次多项式相关性，Gowers 引入了高阶一致范数。
+定理 5.5 借助线性特征标控制了 $3$-AP，但当等差数列长度增至 $k\ge 4$ 时，普通线性 Fourier 变换不再足够：例如在 ${\mathbb{Z}}/N{\mathbb{Z}}$（$N$ 奇素数）上取二次相位函数 $f(x)=e^{2\pi i x^2/N}$，其全部线性 Fourier 系数均满足 $|\widehat{f}(r)|=N^{-1/2}\to 0$（呈“线性伪随机”），但它沿 $4$-AP 满足二次恒等式 $x^2-3(x+d)^2+3(x+2d)^2-(x+3d)^2\equiv 0$，故沿 $4$-AP 的乘积 $f(x)f(x+d)^{-3}f(x+2d)^3f(x+3d)^{-1}$ 恒为 $1$。当 $N>3$ 时，这四个函数各自的线性 Fourier 系数却都只有 $N^{-1/2}$ 的模。为捕捉高次多项式相关性，Gowers 引入了高阶一致范数。
 
 > [!NOTE] 定义 5.10（离散乘法导数与 Gowers 一致范数 $U^k$）
 > 设 $G$ 为有限阿贝尔群，$f:G\to{\mathbb{C}}$。对步长 $h\in G$，定义**乘法离散导数** $(\Delta_h f)(x)\coloneqq f(x+h)\overline{f(x)}$。对正整数 $k\ge 1$，定义 $f$ 的 **Gowers $U^k$-一致范数**（Gowers uniformity norm）为
@@ -311,9 +320,9 @@ $$
   = \|f_{k-1}\|_{U^{k-1}}^2.
 $$
 
-在 (2) 中，记平衡函数 $f\coloneqq \mathbf{1}_A - \delta$，展开 $\Lambda_k(\mathbf{1}_A)-\delta^k$ 为 $2^k-1$ 项含至少一个 $f$ 的 $\Lambda_k$ 之和。由 (5.8) 形成“伪随机—结构”二分法：若 $\|f\|_{U^{k-1}}$ 极小，则 $\Lambda_k(\mathbf{1}_A)\approx\delta^k$ 直接保证大量 $k$-AP；若 $\|f\|_{U^{k-1}}$ 显著大于零，**Gowers 逆定理**（$U^3$ 对应二次相位与局部二次型，一般 $U^{k-1}$ 对应 $(k-2)$-步幂零流形上的 nilsequence）保证 $f$ 与某低复杂度高阶结构相关，从而可在长子等差数列上获得密度增量，有限步迭代终止即证 Szemerédi 定理。
+在 (2) 的循环群模型中，记 $A$ 的实际密度为 $\delta$，令 $f\coloneqq \mathbf{1}_A - \delta$，展开 $\Lambda_k(\mathbf{1}_A)-\delta^k$ 为 $2^k-1$ 项含至少一个 $f$ 的 $\Lambda_k$ 之和。由 (5.8) 形成“伪随机—结构”二分法：若 $\|f\|_{U^{k-1}}$ 极小，则 $\Lambda_k(\mathbf{1}_A)\approx\delta^k$ 直接保证大量 $k$-AP；若 $\|f\|_{U^{k-1}}$ 显著大于零，**Gowers 逆定理**（$U^3$ 对应二次相位与局部二次型，一般 $U^{k-1}$ 对应 $(k-2)$-步幂零流形上的 nilsequence）保证 $f$ 与某低复杂度高阶结构相关，从而可在长子等差数列上获得密度增量，有限步迭代终止即证 Szemerédi 定理。
 
-对于 (3)，素数在 $[N]$ 中的密度约 $1/\ln N\to 0$，不能直接套用 Szemerédi 定理。Green 与 Tao 引入满足线性形式与关联条件的伪随机覆盖权（majorant）$\nu:[N]\to{\mathbb{R}}_{\ge 0}$（由 Selberg 筛法加权的 $W$-技巧构造），使得素数指示函数相对于 $\nu$ 具有正相对密度，再建立相对 Szemerédi 转移原理（将稠密界从均匀测度转移至伪随机权 $\nu$），即得素数中任意长等差数列的存在性。 $\blacksquare$
+对于 (3)，素数在 $[N]$ 中的密度约 $1/\ln N\to 0$，不能直接套用 Szemerédi 定理。Green 与 Tao 引入满足线性形式与关联条件的伪随机覆盖权（majorant）$\nu:[N]\to{\mathbb{R}}_{\ge 0}$（由 Selberg 筛法加权的 $W$-技巧构造），使得适当归一化的素数权函数受 $\nu$ 控制且均值有正的常数下界，再建立相对 Szemerédi 转移原理（将稠密界从均匀测度转移至伪随机权 $\nu$），即得素数中任意长等差数列的存在性。 $\blacksquare$
 
 ## 5.2 布尔超立方体 Walsh–Hadamard 展开、噪声稳定性与 KKL 定理
 
@@ -523,7 +532,7 @@ $$
 > 1. **完备性**：若 $f\in\mathcal{P}$，则 $\mathbb{P}[\mathcal{T}^f\text{ 接受}]\ge 2/3$（若恒等于 $1$ 则称单边误差检测器）；
 > 2. **可靠性**：若 $\operatorname{dist}(f,\mathcal{P})\ge\varepsilon$，则 $\mathbb{P}[\mathcal{T}^f\text{ 拒绝}]\ge 2/3$。
 
-布尔函数 Fourier 分析最经典的应用，是线性性质（全体群特征标集合 $\mathcal{L}=\{\chi_S : S\subseteq[n]\}$）的 $3$-查询单边检测器。
+布尔函数 Fourier 分析最经典的应用，是线性性质（全体群特征标集合 $\mathcal{L}=\{\chi_S : S\subseteq[n]\}$）的单边误差检测器，每轮只需查询 $3$ 次。
 
 > [!IMPORTANT] 定理 5.18（BLR（Blum–Luby–Rubinfeld）线性测试）
 > 对黑盒函数 $f:\mathbb{F}_2^n\to\{-1,1\}$，单轮 **BLR 测试**独立均匀抽取 $x,y\in\mathbb{F}_2^n$，查询 $f(x), f(y), f(x+y)$，并在 $f(x)f(y)=f(x+y)$ 时接受、否则拒绝。记单轮拒绝概率为 $\delta\coloneqq\mathbb{P}_{x,y}[f(x)f(y)\neq f(x+y)]$。则：
@@ -564,7 +573,7 @@ $$
 
 **证明.** 若 $G$ 无三角形，任何抽样都不可能见三角形，故接受概率恒为 $1$。若 $G$ 距无三角形至少 $\varepsilon$-远，由三角形移除引理，单次均匀抽取无序三元组命中三角形的概率至少为 $\delta(\varepsilon)$，因此 $r$ 次独立重复全部落空的概率至多 $(1-\delta(\varepsilon))^r\le e^{-\delta(\varepsilon)r}\le 1/3$，拒绝概率至少 $2/3$。 $\blacksquare$
 
-值得注意的是，虽然命题 5.19 的查询次数与 $n$ 无关，它对 $\varepsilon$ 的依赖却与 BLR 的 $O(1/\varepsilon)$ 截然不同：利用整数集中 Behrend 构造的高密度无 $3$-AP 子集（大小 $N\exp(-c\sqrt{\ln N})$）可编码出三部图，使每条边仅属唯一三角形却距无三角形 $\varepsilon$-远，从而迫使任何无三角形检测器的查询复杂度下界超越一切 $\operatorname{poly}(1/\varepsilon)$（达 $\varepsilon^{-\Omega(\log(1/\varepsilon))}$）。这一非多项式障碍与第 5.1 节的 $3$-AP 极值问题遥相呼应。
+值得注意的是，虽然命题 5.19 的查询次数与 $n$ 无关，它对 $\varepsilon$ 的依赖却与 BLR 的 $O(1/\varepsilon)$ 截然不同：利用整数集中 Behrend 构造的高密度无 $3$-AP 子集（大小 $N\exp(-c\sqrt{\ln N})$）可编码出三部图，使每条边仅属唯一三角形却距无三角形 $\varepsilon$-远。对顶点作随机重标号后，单边误差检测器必须实际发现一个三角形才能拒绝。查询 $q$ 条边至多涉及 $2q$ 个顶点，按首次访问次序揭示这些顶点时，它们的原标号相当于均匀无放回抽样。由并界，命中三角形的概率至多为 $\binom{2q}{3}$ 乘以三角形密度。由此得到无三角形单边误差检测器的查询复杂度下界，超越一切 $\operatorname{poly}(1/\varepsilon)$（达 $\varepsilon^{-\Omega(\log(1/\varepsilon))}$）。这一非多项式障碍与第 5.1 节的 $3$-AP 极值问题遥相呼应。
 
 除了线性性与稠密图性质，性质检测的另外两类核心范式分别是布尔函数**单调性检测**（monotonicity testing）与离散概率分布的**亚线性样本检测**（sublinear distribution testing）。
 
@@ -715,7 +724,7 @@ $$
 对三人多数决 $\mathrm{Maj}_3(x)=\frac{1}{2}(x_1+x_2+x_3-x_1x_2x_3)$，有 $W^1[\mathrm{Maj}_3]=3/4$、$W^3[\mathrm{Maj}_3]=1/4$，从而 $\operatorname{Stab}_{-1/3}(\mathrm{Maj}_3)=\frac{3}{4}(-\frac{1}{3})+\frac{1}{4}(-\frac{1}{27})=-\frac{7}{27}$，代入得 $\mathbb{P}[\text{循环}]=\frac{1-7/9}{4}=\frac{1}{18}$。直接计数 $6^3=216$ 种选民配置：唯有 $(abc,bca,cab)$ 的 $6$ 种排列与 $(acb,cba,bac)$ 的 $6$ 种排列产生循环，恰为 $12/216=1/18$，与谱公式完全一致。
 
 > [!WARNING] 两类高频结构陷阱：仿射偏移与非平移不变模式
-> 1. **混淆线性特征标与仿射布尔函数**：常值函数 $f\equiv -1$（或负特征标 $-\chi_S$）在 $\mathbb{F}_2$-模 $2$ 意义下是仿射函数，但对任意 $x,y$ 均有 $f(x)f(y)=1\neq -1=f(x+y)$，BLR 线性测试的拒绝概率高达 $\delta=1$，而其所有 $\widehat{f}(S)\le 0$ 恰印证 $1-2\delta=-1=\sum_S \widehat{f}(S)^3$。若欲测试仿射性（允许常数偏置），须改用 $4$-查询测试 $f(x)f(y)f(z)=f(x+y+z)$。
+> 1. **混淆线性特征标与仿射布尔函数**：负特征标 $f=-\chi_S$（含 $S=\emptyset$ 时的常值函数 $-1$）对应 $\mathbb{F}_2$ 上的仿射函数。对任意 $x,y$ 均有 $f(x)f(y)=\chi_S(x+y)=-f(x+y)$，故 BLR 线性测试的拒绝概率高达 $\delta=1$，而其所有 $\widehat{f}(S)\le 0$ 恰印证 $1-2\delta=-1=\sum_S \widehat{f}(S)^3$。若欲测试仿射性（允许常数偏置），须改用 $4$-查询测试 $f(x)f(y)f(z)=f(x+y+z)$。
 > 2. **在非平移不变模式上套用 Roth 密度增量**：定理 5.5 的超平面归约关键依赖 $3$-AP 方程 $x+y-2z=0$ 系数和为零（平移不变）。若改禁非平移不变模式 $x+y=z$（Schur 三元组），子集 $A=\{x\in\mathbb{F}_3^n : x_1=1\}$ 密度恒达 $1/3$ 却完全不含解，且将 $A\cap H_j$ 平移回原点会破坏无解性。
 
 ## 5.4 代码：Rust 原地 FWHT 谱能量、影响力与部落函数 KKL 对比
@@ -842,4 +851,4 @@ Maj3 Stab(-1/3)=-0.259259, P(cycle)=0.055556
 $$
 \max_{1\le k\le N-1} |\widehat{\mathbf{1}_A}(k)| \ge \frac{\alpha^2 - 1/N}{1-\alpha}.
 $$
-6. **5.6** **[编程]**  编写自包含 Python 程序（固定随机种子），在 $n=6$ 维空间 $\mathbb{F}_2^6$ 上构造四类布尔函数：(a) 线性特征标 $\chi_S$；(b) 将线性特征标随机翻转 $10\%$ 真值项的扰动函数；(c) 二次弯曲函数（Bent 函数）$b(x)=(-1)^{x_0 x_1+x_2 x_3+x_4 x_5}$；(d) 前 $5$ 位多数函数 $\mathrm{Maj}_5$。分别计算其精确 Walsh–Hadamard 谱、最近线性距离 $\min_S\operatorname{dist}(f,\chi_S)$、BLR 理论接受率 $\frac{1}{2}+\frac{1}{2}\sum_S\widehat{f}(S)^3$，并与 $M=20\,000$ 次蒙特卡洛 $3$-查询抽样结果逐项核对。
+6. **5.6** **[编程]**  编写自包含 Python 程序（固定随机种子），在 $n=6$ 维空间 $\mathbb{F}_2^6$ 上构造四类布尔函数：(a) 线性特征标 $\chi_S$；(b) 将线性特征标的 $64$ 项真值随机翻转 $6$ 项（约 $10\%$）的扰动函数；(c) 二次弯曲函数（Bent 函数）$b(x)=(-1)^{x_0 x_1+x_2 x_3+x_4 x_5}$；(d) 前 $5$ 位多数函数 $\mathrm{Maj}_5$。分别计算其精确 Walsh–Hadamard 谱、最近线性距离 $\min_S\operatorname{dist}(f,\chi_S)$、BLR 理论接受率 $\frac{1}{2}+\frac{1}{2}\sum_S\widehat{f}(S)^3$，并与 $M=20\,000$ 次蒙特卡洛 $3$-查询抽样结果逐项核对。

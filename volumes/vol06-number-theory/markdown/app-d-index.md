@@ -30,7 +30,7 @@
 - **Blichfeldt's principle** — Blichfeldt 体积叠加原理
 - **bounded gaps between primes** — 有界素数间隔（Maynard–Tao 变分界）
 - **Brauer–Manin obstruction** — Brauer–Manin 障碍
-- **Brun's pure sieve and twin primes** — Brun 纯筛与孪生素数定理
+- **Brun's pure sieve and twin primes** — Brun 纯筛与孪生素数倒数和收敛
 
 ## C
 
@@ -77,7 +77,7 @@
 - **Fargues–Fontaine curve and Shimura varieties** — Fargues–Fontaine 曲线与 Shimura 簇
 - **Fontaine period rings** — Fontaine 四级周期环塔
 - **Fontaine–Wintenberger tilting equivalence** — Fontaine–Wintenberger 倾斜等价
-- **four exponentials theorem** — 四指数定理
+- **four exponentials conjecture** — 四指数猜想
 - **fractional ideal** — 分式理想
 - **Full-rank lattice** — 满秩格
 - **Fundamental parallelepiped** — 基本平行体
@@ -219,7 +219,7 @@
 - **Strassen asymptotic spectrum duality** — Strassen 渐近谱对偶定理
 - **Strassen preordered semiring and asymptotic rank** — Strassen 预序半环与渐近秩/次秩
 - **Strassen support functionals and tight tensors** — Strassen 支撑泛函、斜交与紧张量
-- **strong Bombieri–Lang theorem** — 强 Bombieri–Lang 定理与几何例外轨迹
+- **strong Bombieri–Lang conjecture** — 强 Bombieri–Lang 猜想与几何例外轨迹
 - **successive minima** — 逐次极小值
 - **support function, polar body and mean width** — 支撑函数、极体与高斯平均宽度
 

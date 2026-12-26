@@ -213,7 +213,7 @@ $$
 > [!IMPORTANT] 推论 10.18
 > 设 $(A, {\mathfrak{m}}, \kappa)$ 为 Noether 局部环。
 >
-> 1. 若 $x \in {\mathfrak{m}}$ 是 $M \ne 0$ 上的非零因子，则 $\operatorname{depth}(M/xM) = \operatorname{depth} M - 1$。
+> 1. 若 $x \in {\mathfrak{m}}$ 是非零有限模 $M$ 上的非零因子，则 $\operatorname{depth}(M/xM) = \operatorname{depth} M - 1$。
 > 2. 对非零有限模的短正合列 $0 \to N' \to N \to N'' \to 0$，有 $\operatorname{depth} N \ge \min\{\operatorname{depth} N', \operatorname{depth} N''\}$，$\operatorname{depth} N'' \ge \min\{\operatorname{depth} N, \operatorname{depth} N' - 1\}$，$\operatorname{depth} N' \ge \min\{\operatorname{depth} N, \operatorname{depth} N'' + 1\}$。
 
 **证明.** (1) 已在上一证明中得到。(2) 由定理 10.17 与 $\operatorname{Ext}^\bullet_A(\kappa, -)$ 的长正合列逐项读出。 $\blacksquare$
@@ -302,7 +302,7 @@ $$
 
 **证明.** 由定理 10.27，$A/{\mathfrak{p}}$ 有有限长自由分解；局部化正合，它在 ${\mathfrak{p}}$ 处给出 $(A/{\mathfrak{p}})_{\mathfrak{p}} = \kappa({\mathfrak{p}})$ 在 $A_{\mathfrak{p}}$ 上的有限长自由分解，故 $\operatorname{pd}_{A_{\mathfrak{p}}} \kappa({\mathfrak{p}}) < \infty$，再用定理 10.27。 $\blacksquare$
 
-这一推论的直接证明并不容易，定理 10.27 用同调条件“$\operatorname{pd} \kappa < \infty$”替代了对生成元个数的计数，而前者在局部化下保持。另一个用同调方法证明的经典结论是：正则局部环是唯一因子分解整环。证明从略，其要点是对维数归纳：取 $x \in {\mathfrak{m}} \setminus {\mathfrak{m}}^2$，则 $xA$ 是素理想；由推论 10.28 与归纳假设，$A_x$ 在各素理想处的局部化都是唯一因子分解整环，故对高度为 $1$ 的素理想 ${\mathfrak{p}}$，${\mathfrak{p}} A_x$ 是秩 $1$ 的投射 $A_x$-模；${\mathfrak{p}}$ 在 $A$ 上有有限自由分解，由此 ${\mathfrak{p}} A_x$ 是稳定自由模，而秩 $1$ 的稳定自由模是自由模，于是 ${\mathfrak{p}} A_x$ 是主理想，$A_x$ 是唯一因子分解整环；最后由 $x$ 是素元推出 $A$ 是唯一因子分解整环。
+这一推论的直接证明并不容易，定理 10.27 把正则性转化为整体维数有限，从而可将 $A/{\mathfrak{p}}$ 的有限自由分解局部化，得到 $\kappa({\mathfrak{p}})$ 的有限自由分解。另一个用同调方法证明的经典结论是：正则局部环是唯一因子分解整环。证明从略，其要点是对维数归纳：取 $x \in {\mathfrak{m}} \setminus {\mathfrak{m}}^2$，则 $xA$ 是素理想；由推论 10.28 与归纳假设，$A_x$ 在各素理想处的局部化都是唯一因子分解整环，故对高度为 $1$ 的素理想 ${\mathfrak{p}}$，${\mathfrak{p}} A_x$ 是秩 $1$ 的投射 $A_x$-模；${\mathfrak{p}}$ 在 $A$ 上有有限自由分解，由此 ${\mathfrak{p}} A_x$ 是稳定自由模，而秩 $1$ 的稳定自由模是自由模，于是 ${\mathfrak{p}} A_x$ 是主理想，$A_x$ 是唯一因子分解整环；最后由 $x$ 是素元推出 $A$ 是唯一因子分解整环。
 
 > [!IMPORTANT] 定理 10.29（Hilbert 合冲定理）
 > 设 $k$ 为域，$S = k[x_1, \dots, x_n]$，则 $\operatorname{gl.dim} S = n$。
@@ -458,7 +458,16 @@ $$
 
 **(1) 的证明.** 由引理 10.33（$\dim A/{\mathfrak{m}}^s = 0$），$\operatorname{Ext}^i_A(A/{\mathfrak{m}}^s, M) = 0$ 对 $i < t$ 成立，取正向极限得消失性。非消失性对 $t$ 归纳：$t = 0$ 时 $\Gamma_{\mathfrak{m}}(M) \supseteq (0 :_M {\mathfrak{m}}) \ne 0$。$t \ge 1$ 时取 $M$-正则元 $x \in {\mathfrak{m}}$，短正合列 $0 \to M \xrightarrow{x} M \to M/xM \to 0$ 给出正合列 $0 = H^{t-1}_{\mathfrak{m}}(M) \to H^{t-1}_{\mathfrak{m}}(M/xM) \to H^t_{\mathfrak{m}}(M) \xrightarrow{x} H^t_{\mathfrak{m}}(M)$。由推论 10.18，$\operatorname{depth} M/xM = t - 1$，归纳假设给出 $H^{t-1}_{\mathfrak{m}}(M/xM) \ne 0$，故 $x$ 在 $H^t_{\mathfrak{m}}(M)$ 上有非零核，$H^t_{\mathfrak{m}}(M) \ne 0$。 $\blacksquare$
 
-**(2) 的证明要点.** 取 $x_1, \dots, x_d \in {\mathfrak{m}}$ 使 $\dim M/(\mathbf x)M = 0$，则 $\sqrt{(\mathbf x) + \operatorname{Ann} M} = {\mathfrak{m}}$。局部上同调只依赖于 $M$ 作为 $A/\operatorname{Ann} M$-模的结构，故可在 $A/\operatorname{Ann} M$ 上用 $\mathbf x$ 的像计算，命题 10.41 中长度为 $d$ 的 Čech 复形给出 $i > d$ 时的消失性。由 Čech 复形的最高次项，$H^d_{\mathfrak{m}}(M) \cong \varinjlim_s M/(x_1^s, \dots, x_d^s)M$，转移映射为乘以 $x_1\cdots x_d$。$M$ 为 Cohen–Macaulay 模时 $\mathbf x$ 是 $M$-正则序列，这些转移映射都是单射，故极限非零。一般情形证明从略：关键困难在于说明 $M/(\mathbf x)M$ 中的元素不会在极限中消失；标准做法是完备化后由 Cohen 结构定理（定理 9.50）把 $\hat A$ 写成完备正则局部环 $R$ 的商，由局部对偶把 $H^d_{\mathfrak{m}}(M)$ 的 Matlis 对偶化为 $\operatorname{Ext}^{\dim R - d}_R(M, R)$，再由 $R$ 为 Cohen–Macaulay 环得到后者非零。 $\blacksquare$
+**(2) 的证明要点.** 取 $A/\operatorname{Ann} M$ 的一组参数 $x_1,\dots,x_d$。它们生成的理想以该环的极大理想为根，故可用这 $d$ 个元素的 Čech 复形计算 $H^i_{\mathfrak{m}}(M)$（命题 10.41）。复形止于第 $d$ 项，故 $i>d$ 时上同调为零。
+
+  为证第 $d$ 次上同调非零，注意完备化保持维数，且由平坦性与 Čech 复形有 $H^d_{\mathfrak{m}}(M)\otimes_A\hat A\cong H^d_{{\mathfrak{m}}\hat A}(\hat M)$。由 Cohen 结构定理（定理 9.50），$\hat A$ 是完备正则局部环 $R$ 的商。令 $c=\dim R-d$，取 ${\mathfrak{p}}\in\operatorname{Supp}_R\hat M$ 使 $\dim R/{\mathfrak{p}}=d$，则 $\operatorname{ht}{\mathfrak{p}}=c$，且 $\hat M_{\mathfrak{p}}$ 是非零有限长度模。它在 $R_{\mathfrak{p}}$ 上的深度为零，由 Auslander–Buchsbaum 公式与正则性，投射维数为 $c$。取极小自由分解的对偶，末项非零而前一微分的像落在极大理想倍中，故
+
+$$
+\operatorname{Ext}^c_R(\hat M,R)_{\mathfrak{p}}
+       \cong \operatorname{Ext}^c_{R_{\mathfrak{p}}}(\hat M_{\mathfrak{p}},R_{\mathfrak{p}})\ne0.
+$$
+
+  在 $R$ 上应用下节的局部对偶，即得 $H^d_{{\mathfrak{m}}\hat A}(\hat M)\ne 0$。 $\blacksquare$
 
 #### 例 10.43（局部上同调的计算）
 
@@ -622,10 +631,10 @@ end KoszulMirror
 ——
 
 > [!NOTE] 分类不变量账本与跨章联系：深度、维数与同调维数
-> - **深度的等价刻画**：对 Noether 局部环上的有限模 $M$，$\operatorname{depth} M$ 等于 ${\mathfrak{m}}$ 中极大 $M$-正则序列的公共长度，等于 $\min\{i : \operatorname{Ext}^i_A(\kappa, M) \ne 0\}$，等于 $n - \max\{i : H_i(\mathbf x; M) \ne 0\}$（$\mathbf x$ 生成 ${\mathfrak{m}}$），也等于 $\min\{i : H^i_{\mathfrak{m}}(M) \ne 0\}$；而 $\dim M = \max\{i : H^i_{\mathfrak{m}}(M) \ne 0\}$。
-> - **同调维数**：有限模的投射维数由 Betti 数 $\dim_\kappa \operatorname{Tor}_i^A(\kappa, M)$ 决定，Auslander–Buchsbaum 公式 $\operatorname{pd} M + \operatorname{depth} M = \operatorname{depth} A$ 把它与深度联系起来；局部环的整体维数等于 $\operatorname{pd} \kappa$。
-> - **分层**：正则（$\operatorname{gl.dim} A < \infty$，等价地 $\operatorname{pd} \kappa < \infty$）$\Rightarrow$ 完全交 $\Rightarrow$ Gorenstein（$\operatorname{inj.dim} A < \infty$，等价地 Cohen–Macaulay 且型为 $1$）$\Rightarrow$ Cohen–Macaulay（$\operatorname{depth} = \dim$，等价地局部上同调只在一个次数非零）。三大宇宙中的代表：${\mathbb{Z}}_{(p)}$ 与 $k[x_1, \dots, x_n]$ 正则；${\mathbb{Z}}[\sqrt5]_{(2, 1+\sqrt5)}$ 与尖点是完全交而非正则；$k[x,y]/(x,y)^2$ 是 Cohen–Macaulay 而非 Gorenstein；$k[x,y]/(x^2, xy)$ 与两张平面不是 Cohen–Macaulay；半单的 $M_n(k)$ 整体维数为 $0$。
-> - **跨章接口**：$\operatorname{Ext}$、$\operatorname{Tor}$ 与维数移位见第 5 章，Krull 维数、高度定理、平坦 Going-down 与 Cohen 结构定理见第 9 章；导出函子的一般框架见卷一第 10 章。平坦性的局部判据与切片法则（定理 10.31、推论 10.32）支撑第 12.2 节对光滑与平展态射的刻画；局部对偶与典范模在第 12.1 节化为射影概形上的 Serre 对偶。$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 的 Koszul 复形及 Hilbert 级数恒等式 $H_{\bigwedge V^*}(-t) H_{\operatorname{Sym} V}(t) = 1$ 是第 16 章 Koszul 对偶的出发点。对上同调集中在偶数次的闭定向流形，例如 $H^*({\mathbb{C}}\mathrm{P}^n; k) = k[h]/(h^{n+1})$，Poincaré 对偶表现为这个 Artin 局部环的基座一维，即 Gorenstein 性（见卷五第 10 章）。
+> - **深度的等价刻画**：对 Noether 局部环上的非零有限模 $M$，$\operatorname{depth} M$ 等于 ${\mathfrak{m}}$ 中极大 $M$-正则序列的公共长度，等于 $\min\{i : \operatorname{Ext}^i_A(\kappa, M) \ne 0\}$，等于 $n - \max\{i : H_i(\mathbf x; M) \ne 0\}$（$\mathbf x$ 生成 ${\mathfrak{m}}$），也等于 $\min\{i : H^i_{\mathfrak{m}}(M) \ne 0\}$；而 $\dim M = \max\{i : H^i_{\mathfrak{m}}(M) \ne 0\}$。
+> - **同调维数**：有限模的投射维数由 Betti 数 $\dim_\kappa \operatorname{Tor}_i^A(\kappa, M)$ 决定。对投射维数有限的非零模，Auslander–Buchsbaum 公式 $\operatorname{pd} M + \operatorname{depth} M = \operatorname{depth} A$ 把它与深度联系起来；局部环的整体维数等于 $\operatorname{pd} \kappa$。
+> - **分层**：在 Noether 局部环中，正则（$\operatorname{gl.dim} A < \infty$，等价地 $\operatorname{pd} \kappa < \infty$）$\Rightarrow$ 完全交 $\Rightarrow$ Gorenstein（$\operatorname{inj.dim} A < \infty$，等价地 Cohen–Macaulay 且型为 $1$）$\Rightarrow$ Cohen–Macaulay（$\operatorname{depth} = \dim$，等价地局部上同调只在一个次数非零）。三大宇宙中的代表：${\mathbb{Z}}_{(p)}$ 与 $k[x_1, \dots, x_n]$ 正则；${\mathbb{Z}}[\sqrt5]_{(2, 1+\sqrt5)}$ 与尖点是完全交而非正则；$k[x,y]/(x,y)^2$ 是 Cohen–Macaulay 而非 Gorenstein；$k[x,y]/(x^2, xy)$ 与两张平面不是 Cohen–Macaulay；半单的 $M_n(k)$ 整体维数为 $0$。
+> - **跨章接口**：$\operatorname{Ext}$、$\operatorname{Tor}$ 与维数移位见第 5 章，Krull 维数、高度定理、平坦 Going-down 与 Cohen 结构定理见第 9 章；导出函子的一般框架见卷一第 10 章。平坦性的局部判据与切片法则（定理 10.31、推论 10.32）支撑第 12.2 节对光滑与平展态射的刻画；局部对偶与典范模在第 12.1 节化为射影概形上的 Serre 对偶。$\operatorname{Sym}(V)$ 与 $\bigwedge(V^*)$ 的 Koszul 复形及 Hilbert 级数恒等式 $H_{\bigwedge V^*}(-t) H_{\operatorname{Sym} V}(t) = 1$ 是第 16 章 Koszul 对偶的出发点。对上同调集中在偶数次的连通闭定向流形，例如 $H^*({\mathbb{C}}\mathrm{P}^n; k) = k[h]/(h^{n+1})$，Poincaré 对偶表现为这个 Artin 局部环的基座一维，即 Gorenstein 性（见卷五第 10 章）。
 
 ## 本章习题
 
@@ -646,4 +655,4 @@ $$
 5. **10.5** **[挑战]**
     （**Rees 引理与型**）设 $(A, {\mathfrak{m}}, \kappa)$ 为 Noether 局部环，$M$ 为有限模，$N$ 为 $A$-模。(a) 设 $x \in \operatorname{Ann} N$ 同时是 $A$ 与 $M$ 上的非零因子，证明 $\operatorname{Hom}_A(N, M) = 0$，且对一切 $i \ge 0$ 有 $\operatorname{Ext}^{i+1}_A(N, M) \cong \operatorname{Ext}^i_{A/xA}(N, M/xM)$（提示：两边都是 $A/xA$-模范畴上的逆变 $\delta$-函子，比较 $i = 0$ 的情形，并验证 $i \ge 1$ 时左边在自由 $A/xA$-模上为零）。(b) 不假设诸元素是 $A$ 上的非零因子，直接用长正合列证明：若 $x_1, \dots, x_r \in \operatorname{Ann} N$ 是 $M$-正则序列，则 $\operatorname{Ext}^i_A(N, M) = 0$（$i < r$）且 $\operatorname{Ext}^r_A(N, M) \cong \operatorname{Hom}_A(N, M/(\mathbf x)M)$。(c) 设 $A$ 为维数 $d$ 的 Cohen–Macaulay 局部环、$\mathbf x$ 为参数系，证明 $\operatorname{Ext}^d_A(\kappa, A)$ 同构于 $A/(\mathbf x)$ 的基座，从而基座维数与参数系的选取无关。
 6. **10.6** **[编程]**
-    推广第 10.4 节的脚本到四个变量 $x, y, z, w$。(a) 对扭三次曲线的理想 $I = (xz - y^2,\ xw - yz,\ yw - z^2)$ 计算三个生成元的 Koszul 同调在多项式次数 $0 \le t \le 7$ 处的各分次片维数，验证该范围内 $(H_2)_t = (H_3)_t = 0$ 恒成立，且 $(H_1)_t$ 自 $t = 3$ 起非零，从而 $H_1 \ne 0$；再证明 $xz - y^2,\ xw - yz$ 是 $I$ 中的正则序列，结合定理 10.13 得 $\operatorname{depth}_I S = 2$；最后说明这三个生成元不构成正则序列，且 $I$ 不能由 $2$ 个元素生成（提示：考虑 $\dim_k I/{\mathfrak{m}} I$，${\mathfrak{m}} = (x, y, z, w)$）；(b) 对 $(x^2, y^2, z^2, w^2)$ 验证其 Koszul 复形在一切正同调次数 $i \ge 1$ 皆有 $H_i = 0$，从而增广复形 $K_\bullet \to S/I \to 0$ 正合，且 $H_0 = S/I$ 在次数 $t = 0, \dots, 4$ 的维数依次为 $1, 4, 6, 4, 1$，并与习题 10.4 的公式对照。
+    设 $S=k[x,y,z,w]$，将第 10.4 节的脚本推广到四个变量（计算时取 $k={\mathbb{Q}}$）。(a) 对扭三次曲线的理想 $I = (xz - y^2,\ xw - yz,\ yw - z^2)$ 计算三个生成元的 Koszul 同调在多项式次数 $0 \le t \le 7$ 处的各分次片维数，验证该范围内 $(H_2)_t = (H_3)_t = 0$ 恒成立，且 $(H_1)_t$ 自 $t = 3$ 起非零，从而 $H_1 \ne 0$；再证明 $xz - y^2,\ xw - yz$ 是 $I$ 中的正则序列，结合定理 10.13 得 $\operatorname{depth}_I S = 2$；最后说明这三个生成元不构成正则序列，且 $I$ 不能由 $2$ 个元素生成（提示：考虑 $\dim_k I/{\mathfrak{m}} I$，${\mathfrak{m}} = (x, y, z, w)$）；(b) 令 $J=(x^2, y^2, z^2, w^2)$，验证这四个生成元的 Koszul 复形在一切正同调次数 $i \ge 1$ 皆有 $H_i = 0$，从而增广复形 $K_\bullet \to S/J \to 0$ 正合，且 $H_0 = S/J$ 在次数 $t = 0, \dots, 4$ 的维数依次为 $1, 4, 6, 4, 1$，并与习题 10.4 的公式对照。

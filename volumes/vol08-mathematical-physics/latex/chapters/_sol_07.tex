@@ -46,7 +46,7 @@
 
 由于 $H_0 = -\Delta \ge 0$ 的形式域为 $\mathcal{Q}(H_0) = H^1(\R^3)$，且上述估计中可取任意 $\varepsilon \in (0,1)$，应用 KLMN 定理（定理~\ref{thm:ch7-klmn}）即知 $H = -\Delta \dot{+} (-Z/|x|)$ 在形式域 $H^1(\R^3)$ 上唯一确定一个下有界自伴算子。为求由 Hardy 不等式直接给出的最佳下界，无需引入 Young 参数 $\varepsilon$，直接配方即可：
 \[
-  \langle\psi, H\psi\rangle
+  q_H(\psi,\psi)
   \ge \|\nabla\psi\|_2^2 - 2Z\|\nabla\psi\|_2\|\psi\|_2
   = \bigl(\|\nabla\psi\|_2 - Z\|\psi\|_2\bigr)^2 - Z^2\|\psi\|_2^2
   \ge -Z^2\|\psi\|_2^2.
@@ -60,7 +60,7 @@
   a^\dagger a = \frac{1}{2}(x - \partial_x)(x + \partial_x)
   = \frac{1}{2}\bigl(-\partial_x^2 + x^2 - 1\bigr) = H_{\mathrm{osc}} - \frac{1}{2}I,
 \]
-故 $H_{\mathrm{osc}} = a^\dagger a + \frac{1}{2}I \ge \frac{1}{2}I$。基态满足 $a\psi_0 = 0 \iff \psi_0' + x\psi_0 = 0$，唯一归一化实正解为 $\psi_0(x) = \pi^{-1/4} e^{-x^2/2}$，对应 $E_0 = \frac{1}{2}$。定义 $\psi_n \coloneqq (n!)^{-1/2}(a^\dagger)^n\psi_0$（$n \ge 0$），由 $[H_{\mathrm{osc}}, a^\dagger] = a^\dagger$ 得 $H_{\mathrm{osc}}\psi_n = (n+\frac{1}{2})\psi_n$，且由 Hermite 多项式在 $L^2(\R)$ 中的完备性知 $\{\psi_n\}_{n=0}^\infty$ 构成标准正交基，从而 $\sigma(H_{\mathrm{osc}}) = \{n+\frac{1}{2} : n\in\N\}$ 全部为单重离散特征值。
+故 $H_{\mathrm{osc}} = a^\dagger a + \frac{1}{2}I \ge \frac{1}{2}I$。基态满足 $a\psi_0 = 0 \iff \psi_0' + x\psi_0 = 0$，唯一归一化实正解为 $\psi_0(x) = \pi^{-1/4} e^{-x^2/2}$，对应 $E_0 = \frac{1}{2}$。定义 $\psi_n \coloneqq (n!)^{-1/2}(a^\dagger)^n\psi_0$（$n \ge 0$），由 $[H_{\mathrm{osc}}, a^\dagger] = a^\dagger$ 得 $H_{\mathrm{osc}}\psi_n = (n+\frac{1}{2})\psi_n$，且由 Hermite 多项式在 $L^2(\R,e^{-x^2}\dd x)$ 中的完备性知 $\{\psi_n\}_{n=0}^\infty$ 构成标准正交基，从而 $\sigma(H_{\mathrm{osc}}) = \{n+\frac{1}{2} : n\in\N\}$ 全部为单重离散特征值。
 
 \textbf{(2) Mehler 热核验证}：将 \eqref{eq:ch7-mehler} 写作 $K_t(x,y) = e^{u(t,x,y)}$，其中
 \[
@@ -166,7 +166,7 @@ $y^2$ 系数同理，$xy$ 交叉项系数为 $\frac{1}{\sinh(t+s)}$，从而精�
   \end{align*}
   故此解精确满足初态 $c_1(-\infty) = 0$ 与 $|c_2(-\infty)| = \frac{2}{\Delta}\sqrt{2\pi\alpha}\,e^{\pi\gamma}$。
 
-  \item \textbf{当 $t \to +\infty$ 时}：交点 $i\alpha t$ 移至正虚轴（支割线上方），将 $\mathcal{C}$ 变形至 $\mathcal{C}_{\mathrm{SD}}(t)$ 必额外分出一个沿支割线 $+i\R_+$ 左侧（$\arg s = -\frac{3\pi}{2}$）下行、绕原点逆时针转回右侧（$\arg s = \frac{\pi}{2}$）上行的 Hankel 围道 $\mathcal{H}$。
+  \item \textbf{当 $t \to +\infty$ 时}：交点 $i\alpha t$ 移至正虚轴（支割线上），将 $\mathcal{C}$ 变形至 $\mathcal{C}_{\mathrm{SD}}(t)$ 必额外分出一个从交点沿支割线左侧（$\arg s = -\frac{3\pi}{2}$）下行、绕原点逆时针转回右侧（$\arg s = \frac{\pi}{2}$）上行至交点的 Hankel 围道 $\mathcal{H}$。
   在 $i\dot{u}(t)$ 中，Hankel 围道上令 $s = i\tau/t$ 知其贡献为 $O(t^{-1})\to 0$，仅余鞍点 $s_0 = \alpha t > 0$（此处 $\arg s_0 = 0$，$|s_0^{i\gamma}| = 1$）的主部：
   \[
     i\dot{u}(t) = -\sqrt{2\pi\alpha}\,e^{-i\pi/4}(\alpha t)^{i\gamma} e^{\frac{i}{2}\alpha t^2}\bigl(1 + o(1)\bigr),
@@ -176,7 +176,7 @@ $y^2$ 系数同理，$xy$ 交叉项系数为 $\frac{1}{\sinh(t+s)}$，从而精�
     P_{\mathrm{LZ}} = \frac{|c_2(+\infty)|^2}{|c_2(-\infty)|^2}
     = e^{-2\pi\gamma} = \exp\!\left(-\frac{\pi\Delta^2}{2\alpha}\right).
   \]
-  最后校核另一通道 $c_1(+\infty)$ 的酉守恒：在 $u(t)$ 中，鞍点贡献为 $O(t^{-1})$，主部来自 Hankel 围道 $\mathcal{H}$（令 $s = i\tau/t$ 得 $e^{its}=e^{-\tau}$、$e^{-is^2/(2\alpha)}\to 1$）：
+  最后校核另一通道 $c_1(+\infty)$ 的酉守恒：在 $u(t)$ 中，鞍点贡献为 $O(t^{-1})$，主部来自 Hankel 围道 $\mathcal{H}$。令 $s = i\tau/t$，令绕原点的小圆在 $\tau$ 平面中保持固定半径。两条直线段上 $e^{its}=e^{-\tau}$、$|e^{-is^2/(2\alpha)}|=1$，故可在提取 $t^{-i\gamma}$ 后用控制收敛。极限 Hankel 积分先将指数 $i\gamma$ 换成 $\operatorname{Re} z>0$ 的 $z$，缩小圆弧，用 Gamma 积分计算，再由解析延拓取 $z=i\gamma$，得：
   \[
     u_{\mathcal{H}}(t)
     = \bigl(e^{-\frac{\pi}{2}\gamma} - e^{\frac{3\pi}{2}\gamma}\bigr) t^{-i\gamma}\Gamma(i\gamma)\bigl(1+o(1)\bigr).
@@ -192,7 +192,7 @@ $y^2$ 系数同理，$xy$ 交叉项系数为 $\frac{1}{\sinh(t+s)}$，从而精�
 \end{solution}
 
 \begin{solution}[\ref{ex:ch7-6}]
-将 $H(k_x, k_y) = \mathbf{d}(k)\cdot\vec{\sigma}$ 记作 $\mathbf{d}(k) = (\sin k_x, \sin k_y, m + \cos k_x + \cos k_y)$，能隙为 $2|\mathbf{d}(k)|$。在四个时间反演不变动量点 $(0,0), (\pi,0), (0,\pi), (\pi,\pi)$ 上，$\sin k_x = \sin k_y = 0$ 且 $\cos k_x + \cos k_y \in \{2, 0, 0, -2\}$，因此能隙恰在 $m \in \{-2, 0, 2\}$ 处闭合。在非奇异区域，记单位矢量 $\hat{d} = \mathbf{d}/|\mathbf{d}|$，由式~\eqref{eq:ch7-berry-curv} 与例~\ref{ex:ch7-eg3} 知基态能带的连续 Berry 曲率为 $F(k_x, k_y) = \frac{1}{2}\hat{d}\cdot(\partial_{k_x}\hat{d}\times\partial_{k_y}\hat{d})$。在离散 $M\times M$ 网格上，Fukui--Hatsugai--Suzuki 格点方法取相邻链变量 $U_\mu(k) \coloneqq \langle\psi_-(k)\vert\psi_-(k+\Delta k_\mu)\rangle$，则每个小方格内的离散 Berry 通量
+将 $H(k_x, k_y) = \mathbf{d}(k)\cdot\vec{\sigma}$ 记作 $\mathbf{d}(k) = (\sin k_x, \sin k_y, m + \cos k_x + \cos k_y)$，能隙为 $2|\mathbf{d}(k)|$。在四个时间反演不变动量点 $(0,0), (\pi,0), (0,\pi), (\pi,\pi)$ 上，$\sin k_x = \sin k_y = 0$ 且 $\cos k_x + \cos k_y \in \{2, 0, 0, -2\}$，因此能隙恰在 $m \in \{-2, 0, 2\}$ 处闭合。在非奇异区域，记单位矢量 $\hat{d} = \mathbf{d}/|\mathbf{d}|$，由式~\eqref{eq:ch7-berry-curv} 与例~\ref{ex:ch7-eg3} 知基态能带的连续 Berry 曲率为 $F(k_x, k_y) = \frac{1}{2}\hat{d}\cdot(\partial_{k_x}\hat{d}\times\partial_{k_y}\hat{d})$。在能隙开启且相邻态内积非零的 $M\times M$ 网格上，Fukui--Hatsugai--Suzuki 格点方法取相邻链变量 $U_\mu(k) \coloneqq \langle\psi_-(k)\vert\psi_-(k+\Delta k_\mu)\rangle$，则每个小方格内的离散 Berry 通量
 \[
   \widetilde{F}_{ij}
   = -\arg\Bigl(U_x(i,j)\,U_y(i+1,j)\,U_x(i,j+1)^*\,U_y(i,j)^*\Bigr) \in (-\pi, \pi]
@@ -216,6 +216,8 @@ def chern_fhs(m, M=32):
             vals, vecs = eigh(H)
             psi[i, j] = vecs[:, 0]
             min_gap = min(min_gap, float(vals[1] - vals[0]))
+    if min_gap < 1e-12:
+        return np.nan, min_gap  # 简并点处单带 Chern 数无定义
     flux = 0.0
     for i in range(M):
         ip = (i + 1) % M

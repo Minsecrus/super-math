@@ -436,7 +436,7 @@
   e_1 = \begin{pmatrix} 0 & I_2 \\ -I_2 & 0 \end{pmatrix}, \qquad
   e_2 = \begin{pmatrix} 0 & J \\ J & 0 \end{pmatrix}.
 \]
-易见 $e_1^2 = e_2^2 = -I_4$，且 $e_1 e_2 = \operatorname{diag}(J, -J) = -e_2 e_1$（另外，在实域 $\R$ 上 $(e_1 e_2)^2 = -I_4$ 的特征值必成共轭对 $\pm i$，故其偶、奇两块的普通迹均为 $0$，从而 $\operatorname{str}(e_1 e_2) = 0$）。在 \texttt{SuperMap} 引擎中编程验证全部关系及定理~\ref{thm:ch13-super-interchange} 的超互换律：
+易见 $e_1^2 = e_2^2 = -I_4$，且 $e_1 e_2 = \operatorname{diag}(J, -J) = -e_2 e_1$（偶、奇两块 $J$ 与 $-J$ 的对角元全为 $0$，从而 $\operatorname{str}(e_1 e_2) = 0$）。在 \texttt{SuperMap} 引擎中编程验证全部关系及定理~\ref{thm:ch13-super-interchange} 的超互换律：
 
 \begin{tscode}
 interface SuperMap {
@@ -592,7 +592,7 @@ introLeft :: f a -> Day Identity f a
 introLeft fa = Day (Identity ()) fa (\_ a -> a)
 
 -- 验证结果:
--- pureFromDay a == ZipList (repeat a)
+-- take 3 (getZip (pureFromDay 7)) == [7, 7, 7]
 -- apFromDay (ZipList fs) (ZipList xs) == ZipList (zipWith id fs xs)
 -- apFromDay (ZipList [(+1), (*10), (+100)]) (ZipList [2, 3, 4])
 --   == ZipList [3, 30, 104]

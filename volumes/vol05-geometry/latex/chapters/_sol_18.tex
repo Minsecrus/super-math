@@ -15,7 +15,7 @@
   = \det(A+iB)\overline{\det(A+iB)}
   = |\det(A+iB)|^2 > 0.
 \]
-对任意殆复流形 $(M^{2n},J)$，每点切空间均具复标架 $\{e_1,Je_1,\dots,e_n,Je_n\}$，任意两个此种标架间的实过渡矩阵必形如 $\begin{pmatrix}A&-B\\ B&A\end{pmatrix}$（因与 $J_0$ 交换），行列式恒正。由此在全流形上拼出一致定向，故殆复流形典范可定向。
+对任意殆复流形 $(M^{2n},J)$，局部可选取实标架 $\{e_1,Je_1,\dots,e_n,Je_n\}$。把两组标架都依次重排为先列 $e_j$、再列 $Je_j$，过渡矩阵的行列式不变，而矩阵必形如 $\begin{pmatrix}A&-B\\ B&A\end{pmatrix}$（因与 $J_0$ 交换），行列式恒正。由此在全流形上拼出一致定向，故殆复流形典范可定向。
 
 (2) 设 $\dim_\C M = 1$（实维数 $2$）。基本 $(1,1)$-形式 $\omega\in\Omega^2(M)$ 是一个实 $2$-形式，其外微分 $\dd\omega\in\Omega^3(M)$。因 $\dim_\R M=2$，一切 $3$-形式恒为零（$\Omega^3(M)=0$），故 $\dd\omega\equiv 0$ 自动成立，任意 Hermite 度规皆为 K\"ahler 度规。
 \end{solution}
@@ -123,7 +123,7 @@ Hodge 菱形由上至下为 $1$；$0,0$；$0,2,0$；$0,0$；$1$，关于水平�
   \]
 \end{itemize}
 
-(2) 设 $M$ 是复维数 $n\ge 3$ 的严格 Calabi--Yau 流形，赋予其唯一 Ricci 平坦 K\"ahler 度规（$\Hol(M)=\SU(n)$）。在 Ricci 平坦 K\"ahler 流形上，对任意全纯 $(p,0)$-形式 $\alpha\in\mathcal{H}^{p,0}_{\dbar}(M)$，由 Bochner 恒等式（因 $\Ric=0$）有 $\int_M |\nabla\alpha|^2\,\dd\Vol = \int_M \langle\Delta_{\dd}\alpha,\alpha\rangle\,\dd\Vol = 0$，故每个全纯 $(2,0)$-形式必全局平行，从而其在基点的值在 $\Hol(M)=\SU(n)$ 作用下不变。
+(2) 设 $M$ 是复维数 $n\ge 3$ 的严格 Calabi--Yau 流形，固定一个 K\"ahler 类，赋予该类中唯一的 Ricci 平坦 K\"ahler 度规（$\Hol(M)=\SU(n)$）。在 Ricci 平坦 K\"ahler 流形上，对任意全纯 $(p,0)$-形式 $\alpha\in\mathcal{H}^{p,0}_{\dbar}(M)$，由 Bochner 恒等式（因 $\Ric=0$）有 $\int_M |\nabla\alpha|^2\,\dd\Vol = \int_M \langle\Delta_{\dd}\alpha,\alpha\rangle\,\dd\Vol = 0$，故每个全纯 $(2,0)$-形式必全局平行，从而其在基点的值在 $\Hol(M)=\SU(n)$ 作用下不变。
 
 现检验 $\SU(n)$（$n\ge 3$）在 $\Lambda^{2,0}\C^n$ 上无非零不动点。考虑极大环面中的对角元 $D=\mathrm{diag}(e^{i\theta_1},\dots,e^{i\theta_n})$（$\sum_\ell\theta_\ell\in 2\pi\Z$），它在基元 $\dd z^j\wedge\dd z^k$（$j<k$）上作用为乘以 $e^{-i(\theta_j+\theta_k)}$，故这些基元是 $D$ 的公共特征向量，一个 $(2,0)$-余向量 $\sum_{j<k}a_{jk}\dd z^j\wedge\dd z^k$ 在全体 $D$ 下不变当且仅当对每个 $a_{jk}\neq 0$ 的指标对，$e^{-i(\theta_j+\theta_k)}=1$ 对全体 $D$ 成立。但对任意 $j<k$，因 $n\ge 3$ 可另取 $\ell\notin\{j,k\}$，令 $\theta_j=\theta_k=\pi/3$、$\theta_\ell=-2\pi/3$、其余为 $0$，则 $D\in\SU(n)$ 且 $e^{-i(\theta_j+\theta_k)}=e^{-2\pi i/3}\neq 1$。故所有 $a_{jk}=0$，不存在非零平行 $(2,0)$-形式，即 $h^{2,0}(M) = h^{0,2}(M) = 0$。（$n=2$ 时 $\theta_1+\theta_2\equiv 0$，$\dd z^1\wedge\dd z^2$ 不变，与 $K3$ 曲面 $h^{2,0}=1$ 相符。）
 

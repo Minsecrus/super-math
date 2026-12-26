@@ -176,7 +176,7 @@ $$
 
 ### 3.2.1 坐标 Bethe 拟设、两磁振子散射与弦假设
 
-令全向上铁磁参考态 $\ket{\Omega} \coloneqq \ket{\uparrow\uparrow\cdots\uparrow} \in {\mathcal{H}}$，则 $H_{\mathrm{XXX}}\ket{\Omega} = \frac{L}{4}\ket{\Omega}$。因 $H_{\mathrm{XXX}}$ 与全局 $\mathrm{SU}(2)$ 生成元 $S_{\mathrm{tot}}^\alpha \coloneqq \sum_{n=1}^L S_n^\alpha$ 对易，${\mathcal{H}}$ 按向下自旋数分解为 ${\mathcal{H}} = \bigoplus_{M=0}^{L} {\mathcal{H}}_M$，其中 ${\mathcal{H}}_M$ 由 $\ket{n_1,\dots,n_M} \coloneqq \sigma_{n_1}^-\cdots\sigma_{n_M}^-\ket{\Omega}$（$1 \le n_1 < \dots < n_M \le L$）张成。在单磁振子扇区 $M = 1$，平移不变性决定全部特征态为平面波 $\ket{\psi(p)} = \sum_{n=1}^L e^{ipn}\ket{n}$（$e^{ipL} = 1$），直接作用得
+令全向上铁磁参考态 $\ket{\Omega} \coloneqq \ket{\uparrow\uparrow\cdots\uparrow} \in {\mathcal{H}}$，则 $H_{\mathrm{XXX}}\ket{\Omega} = \frac{L}{4}\ket{\Omega}$。因 $H_{\mathrm{XXX}}$ 与全局 $\mathrm{SU}(2)$ 生成元 $S_{\mathrm{tot}}^\alpha \coloneqq \sum_{n=1}^L S_n^\alpha$ 对易，${\mathcal{H}}$ 按向下自旋数分解为 ${\mathcal{H}} = \bigoplus_{M=0}^{L} {\mathcal{H}}_M$，其中 ${\mathcal{H}}_M$ 由 $\ket{n_1,\dots,n_M} \coloneqq \sigma_{n_1}^-\cdots\sigma_{n_M}^-\ket{\Omega}$（$1 \le n_1 < \dots < n_M \le L$）张成。在单磁振子扇区 $M = 1$，可取平面波作为平移与能量的共同本征基 $\ket{\psi(p)} = \sum_{n=1}^L e^{ipn}\ket{n}$（$e^{ipL} = 1$），直接作用得
 
 $$
 H_{\mathrm{XXX}}\ket{\psi(p)} = \Bigl(\frac{L}{4} - \varepsilon_1(p)\Bigr)\ket{\psi(p)},
@@ -303,7 +303,7 @@ $$
 
 **证明.** (1) 反复应用 (3.22) 将 $A(u)$ 右移穿过 $B(u_1)\cdots B(u_M)$。每步产生两支：首支保持 $B$ 的参数，次支将 $A$ 与 $B$ 的参数对换。故结果必为 $\ket{\Phi(\{u_k\})}$ 与 $M$ 个状态 $B(u)\prod_{k\neq j} B(u_k)\ket{\Omega}$ 的线性组合。保持全部参数不变需每步取首支，末步 $A(u)\ket{\Omega} = \alpha(u)\ket{\Omega}$ 给出有用项系数。计算 $M_1(u)$：穿越 $B(u_1)$ 取次支得 $\frac{i}{u-u_1} B(u) A(u_1) B(u_2)\cdots B(u_M)\ket{\Omega}$；随后欲使结果不含 $B(u_1)$（即保留全部 $B(u_2)\cdots B(u_M)$），$A(u_1)$ 穿越其余 $M-1$ 个算子时须全取首支系数，因为一旦某步将 $u_1$ 与 $u_k$ 对换，结果中将重新出现 $B(u_1)$。由此唯一确定 $M_1(u) = \frac{i}{u-u_1}\alpha(u_1)\prod_{k=2}^M \frac{u_1 - u_k - i}{u_1 - u_k}$。对一般 $j$，利用 $[B(u), B(v)] = 0$ 先将 $B(u_j)$ 移至最左端再重复论证即得 $M_j(u)$。由 (3.23) 同理得 (3.26) 与 $N_j(u)$。
 
-  (2) 两式相加，令 $M_j(u) + N_j(u) = 0$ 并约去公因子 $\frac{i}{u-u_j}$ 及分母 $\prod_{k\neq j}(u_j - u_k)$ 即得 (3.27)，有用项之和即为 (3.28)。
+  (2) 将式 (3.27) 交叉相乘，得 $\alpha(u_j)\prod_{k\ne j}(u_j-u_k-i)=\delta(u_j)\prod_{k\ne j}(u_j-u_k+i)$，故 $M_j(u)+N_j(u)=0$，有用项之和即为 (3.28)。
 
   (3) 令 $\lambda_j = u_j + \frac{i}{2}$。因 $L \ge 2$ 且 $u_k \neq 0$，式 (3.28) 右端第二项为 $O(u^L)$，在 $u = 0$ 处值与一阶导数均消失。故 $\Lambda(0) = i^L \prod_{k=1}^M \frac{u_k + i}{u_k} = i^L \prod_{k=1}^M \frac{\lambda_k + i/2}{\lambda_k - i/2}$，由 $U_L = i^{-L} t(0)$ 得总动量；再由 (3.13) 求对数导数：
 
@@ -376,7 +376,7 @@ $$
 
 #### 例 3.10（$L = 4, M = 2$ 的精确实根与奇异单态）
 
-  对 $L = 4, M = 2$，$S = 0$ 最高权单态共有 $N(4, 2) = \binom{4}{2} - \binom{4}{1} = 2$ 个。(1) 反铁磁基态对应 $I_{1,2} = \mp \frac{1}{2}$，由对称性 $\lambda_2 = -\lambda_1 = \lambda > 0$，式 (3.30) 化为 $6\arctan(2\lambda) = \pi$，解得 $\lambda = \frac{1}{2\sqrt{3}}$，代入 (3.29) 得精确基态能量 $E_0 = 1 - \frac{1}{1/12 + 1/4} = -2$。(2) 另一 $S = 0$ 单态能量为 $E = 0$，对应奇异根对 $\lambda_{1,2} = \pm \frac{i}{2}$（$u_1 = 0, u_2 = -i$），式 (3.27) 出现 $0/0$ 奇性，须借助下节的 Baxter $TQ$-方程与离散 Wronskian 严格刻画。
+  对 $L = 4, M = 2$，$S = 0$ 最高权单态共有 $N(4, 2) = \binom{4}{2} - \binom{4}{1} = 2$ 个。(1) 反铁磁基态对应 $I_{1,2} = \mp \frac{1}{2}$，由对称性 $\lambda_2 = -\lambda_1 = \lambda > 0$，式 (3.30) 化为 $6\arctan(2\lambda) = \pi$，解得 $\lambda = \frac{1}{2\sqrt{3}}$，代入 (3.29) 得精确基态能量 $E_0 = 1 - \frac{1}{1/12 + 1/4} = -2$。(2) 另一 $S = 0$ 单态能量为 $E = 0$，对应奇异根对 $\lambda_{1,2} = \pm \frac{i}{2}$（$u_1 = 0, u_2 = -i$），式 (3.27) 在 $u_1=0$ 处两边的分母都为零，须借助下节的 Baxter $TQ$-方程与离散 Wronskian 严格刻画。
 
 ## 3.3 Yangian 代数、仿射量子群与可积概率
 
@@ -434,7 +434,13 @@ $$
 > $$
 >
 >     （XXZ 链对应 $\Lambda_{\mathrm{XXZ}}(u) Q(u) = \sin^L(u+\gamma) Q(u-\gamma) + \sin^L(u) Q(u+\gamma)$，其中 $Q(u) = \prod_{k=1}^M \sin(u - u_k)$。）
-> 2. 当 $Q(u)$ 仅有单零点时，式 (3.37) 中 $\Lambda(u)$ 为多项式等价于 $Q(u)$ 的零点满足 BAE (3.27)。
+> 2. 若 $Q$ 的零点均为单根，则式 (3.37) 中 $\Lambda$ 为多项式当且仅当
+>
+> $$
+> (u_j+i)^L Q(u_j-i)+u_j^L Q(u_j+i)=0,\qquad j=1,\dots,M.
+> $$
+>
+>     当 $u_j\notin\{0,-i\}$ 且 $u_j-u_k\ne\pm i$（$j\ne k$）时，这组条件等价于分式 BAE (3.27)。
 > 3. （离散 Wronskian / $QQ$-系统）若存在多项式 $Q_1(\lambda)$（次数 $M$）、$Q_2(\lambda)$（次数 $L - M + 1$）及常数 $c \neq 0$，满足
 >
 > $$
@@ -446,7 +452,15 @@ $$
 >     则 $\widetilde{\Lambda}(\lambda) \coloneqq c^{-1}\bigl(Q_1(\lambda + i) Q_2(\lambda - i) - Q_1(\lambda - i) Q_2(\lambda + i)\bigr)$ 自动为 $L$ 次多项式，且 $Q_1, Q_2$ 同为 (3.38) 的线性无关解。
 
 **证明.** (1) 由 $Q(u \mp i)/Q(u) = \prod_{k=1}^M \frac{u - u_k \mp i}{u - u_k}$，式 (3.28) 同乘 $Q(u)$ 得 (3.37)，替换 $u = \lambda - \frac{i}{2}$ 得 (3.38)。
-  (2) 在单零点 $u = u_j$ 处左端为零，右端为零等价于 $(u_j + i)^L Q(u_j - i) + u_j^L Q(u_j + i) = 0$，由 $\frac{Q(u_j + i)}{Q(u_j - i)} = -\prod_{k\neq j}\frac{u_j - u_k + i}{u_j - u_k - i}$ 即等价于 (3.27)；反之右端被 $Q(u)$ 整除故 $\Lambda(u)$ 为多项式。
+  (2) 因 $Q$ 只有单根，式 (3.37) 右端能被 $Q$ 整除当且仅当它在每个 $u_j$ 处为零。在上述非奇异条件下，除以 $u_j^L Q(u_j-i)$ 即得
+
+$$
+\left(\frac{u_j+i}{u_j}\right)^L
+    =-\frac{Q(u_j+i)}{Q(u_j-i)}
+    =\prod_{k\ne j}\frac{u_j-u_k+i}{u_j-u_k-i}.
+$$
+
+  例 3.10 中 $Q(u)=u(u+i)$ 满足整除条件，但在 $u_j=0$ 处不能作此除法。
   (3) 对 $\alpha \in \{1, 2\}$，将两行相同的恒零行列式
 
 $$
@@ -525,8 +539,8 @@ $$
 > [!WARNING] Bethe 拟设的完备性陷阱：奇异根、最高权多重态与 MTV 代数判准
 > 直接求解有理 Bethe 方程 (3.27) 面临三类结构性陷阱：
 >   (1) **$\mathrm{SU}(2)$ 最高权缺失**：由有限、互异 Bethe 根构造的非零代数 Bethe 态 $\ket{\Phi(u_1,\dots,u_M)}$ 恒为全局 $\mathrm{SU}(2)$ 最高权向量（$S_{\mathrm{tot}}^+\ket{\Phi} = 0$，总自旋 $S = \frac{L}{2} - M$，故 $M \le \lfloor L/2 \rfloor$）。$M$ 扇区中最高权多重态重数为 $N(L, M) = \binom{L}{M} - \binom{L}{M-1}$，每一多重态内其余 $2S$ 个后代态须通过全局降算子 $S_{\mathrm{tot}}^- = \lim_{u \to \infty}\frac{1}{i u^{L-1}} B(u)$ 生成，等价于将部分 Bethe 根送至无穷远。
->   (2) **重复根与奇异 Bethe 根**：有理 BAE 存在相等根伪解（违背泡利排斥或导致态退化为零），也存在含**奇异根对** $\{\frac{i}{2}, -\frac{i}{2}\}$ 的解（两侧呈 $0/0$ 不定式，原态 $B(0)B(-i)\ket{\Omega}$ 退化）；且当 $L \ge 5$ 时存在**非物理奇异解**——虽满足形式正则化方程却不对应任何特征态。物理奇异根对须满足 Nepomechie–Wang 正则化判准：沿 $\lambda_1 = \frac{i}{2} + \varepsilon + c\varepsilon^L$、$\lambda_2 = -\frac{i}{2} + \varepsilon$ 取极限 $\varepsilon \to 0$ 时，其余根满足 $(-\prod_{k \ge 3}\frac{\lambda_k + i/2}{\lambda_k - i/2})^L = 1$。
->   (3) **代数完备性判准（Mukhin–Tarasov–Varchenko 定理）**：消除奇异根歧义的严格途径是将有理 BAE 替换为多项式 $QQ$-系统 (3.39)：**第二解 $Q_2(\lambda)$（次数 $L - M + 1$）的多项式性**恰好滤除全部非物理奇异解并保留例 3.16 这样的真物理奇异态。由 **Mukhin–Tarasov–Varchenko（MTV）定理**，由转移矩阵系数生成的交换 **Bethe 代数**（Bethe algebra）$\mathcal{B} \subset \operatorname{End}({\mathcal{H}})$ 在最高权子空间上构成极大交换子代数（存在循环向量），对一般扭曲或非均匀参数具有单谱，且其全部联合特征值与离散 Wronskian 多项式解集（等价于实 Schubert 演算中的 Wronski 映射原像）一一对应，从而严格确立了代数完备性。
+>   (2) **重复根与奇异 Bethe 根**：有理 BAE 存在相等根伪解（违背泡利排斥或导致态退化为零），清除分母后的方程还可能有含**奇异根对** $\{\frac{i}{2}, -\frac{i}{2}\}$ 的解（分式方程无定义，原态 $B(0)B(-i)\ket{\Omega}$ 退化）；且当 $L \ge 5$ 时存在**非物理奇异解**——虽满足形式正则化方程却不对应任何特征态。物理奇异根对须满足 Nepomechie–Wang 正则化判准：沿 $\lambda_1 = \frac{i}{2} + \varepsilon + c\varepsilon^L$、$\lambda_2 = -\frac{i}{2} + \varepsilon$ 取极限 $\varepsilon \to 0$ 时，其余根满足 $(-\prod_{k \ge 3}\frac{\lambda_k + i/2}{\lambda_k - i/2})^L = 1$。
+>   (3) **代数完备性判准（Mukhin–Tarasov–Varchenko 定理）**：消除奇异根歧义的严格途径是将有理 BAE 替换为多项式 $QQ$-系统 (3.39)：**第二解 $Q_2(\lambda)$（次数 $L - M + 1$）的多项式性**恰好滤除全部非物理奇异解并保留例 3.16 这样的真物理奇异态。由 **Mukhin–Tarasov–Varchenko（MTV）定理**，由转移矩阵系数生成的交换 **Bethe 代数**（Bethe algebra）$\mathcal{B} \subset \operatorname{End}({\mathcal{H}})$ 在最高权子空间上构成极大交换子代数（存在循环向量），对一般扭曲或非均匀参数具有单谱。在此处的周期情形，联合特征值与离散 Wronskian 条件所确定的二维多项式空间 $\operatorname{span}\{Q_1,Q_2\}$ 一一对应（例如 $Q_2$ 加上 $Q_1$ 的常数倍不改变该空间），从而严格确立了代数完备性。
 
 ### Python / NumPy：XXX 链精确对角化与 Bethe 根比对、六顶点转移矩阵与 ASEP
 

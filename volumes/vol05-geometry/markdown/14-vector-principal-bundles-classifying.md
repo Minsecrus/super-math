@@ -146,7 +146,7 @@ $$
 > 2. 设 $P \to B$ 为主 $G$-丛，$F$ 为左 $G$-空间，记 $G$-等变映射空间为
 >
 > $$
-> C_G(P, F) = \bigl\{\tilde s: P \to F \mid \tilde s(p\cdot g) = \rho(g^{-1})\,\tilde s(p)\bigr\}.
+> C_G(P, F) = \bigl\{\tilde s\in C(P,F) \mid \tilde s(p\cdot g) = \rho(g^{-1})\,\tilde s(p)\bigr\}.
 > $$
 >
 >   则存在典范双射 $\Psi: C_G(P, F) \xrightarrow{\sim} \Gamma(P\times_G F)$，由 $\Psi(\tilde s)(\pi(p)) = [p, \tilde s(p)]$ 给出。
@@ -187,7 +187,7 @@ $$
 
 故 $\hat s: U \to Q$ 为 $Q$ 的局部光滑截面，赋予 $Q$ 主 $H$-子丛结构，过渡函数自动落入 $H$。 $\blacksquare$
 
-借助定理 14.9，光滑流形 $M$ 上几乎一切经典几何结构都统一化归为切标架丛 $\mathrm{Fr}(TM)$ 的结构群约化（或覆盖提升），汇总如表 14.1。特别地，对正交标架丛 $\mathrm{O}(M) \to M$，正交矩阵行列式 $\det g_{\alpha\beta} \in \{\pm 1\} = {\mathbb{Z}}/2$ 定义了上同调类 $w_1(M) \in \check{H}^1(M;{\mathbb{Z}}/2)$（第一 Stiefel–Whitney 类），其为零当且仅当结构群可约化至 $\mathrm{SO}(n)$（定向）。更进一步，欲沿双重覆盖 $\mathrm{Spin}(n) \to \mathrm{SO}(n)$ 提升 $\mathrm{SO}(n)$-上循环 $\{g_{\alpha\beta}\}$ 至 $\tilde g_{\alpha\beta} \in \mathrm{Spin}(n)$，三重点偏差 $f_{\alpha\beta\gamma} = \tilde g_{\alpha\beta}\tilde g_{\beta\gamma}\tilde g_{\gamma\alpha} \in \ker(\mathrm{Spin}(n)\to\mathrm{SO}(n)) \cong {\mathbb{Z}}/2$ 定义了第二 Stiefel–Whitney 类 $w_2(M) \in \check{H}^2(M;{\mathbb{Z}}/2)$——它恰是第 16 章旋量结构的全部拓扑障碍。
+借助定理 14.9，光滑流形 $M$ 上几乎一切经典几何结构都统一化归为切标架丛 $\mathrm{Fr}(TM)$ 的结构群约化（或覆盖提升），汇总如表 14.1。特别地，对正交标架丛 $\mathrm{O}(M) \to M$，正交矩阵行列式 $\det g_{\alpha\beta} \in \{\pm 1\} = {\mathbb{Z}}/2$ 定义了上同调类 $w_1(M) \in \check{H}^1(M;{\mathbb{Z}}/2)$（第一 Stiefel–Whitney 类），其为零当且仅当结构群可约化至 $\mathrm{SO}(n)$（定向）。更进一步，欲沿双重覆盖 $\mathrm{Spin}(n) \to \mathrm{SO}(n)$ 提升 $\mathrm{SO}(n)$-上循环 $\{g_{\alpha\beta}\}$ 至 $\tilde g_{\alpha\beta} \in \mathrm{Spin}(n)$，可先在好覆盖上逐片选取满足 $\tilde g_{\beta\alpha}=\tilde g_{\alpha\beta}^{-1}$ 的提升。三重点偏差 $f_{\alpha\beta\gamma} = \tilde g_{\alpha\beta}\tilde g_{\beta\gamma}\tilde g_{\gamma\alpha} \in \ker(\mathrm{Spin}(n)\to\mathrm{SO}(n)) \cong {\mathbb{Z}}/2$ 定义了第二 Stiefel–Whitney 类 $w_2(M) \in \check{H}^2(M;{\mathbb{Z}}/2)$——它恰是第 16 章旋量结构的全部拓扑障碍。
 
 **表 14.1：切标架丛结构群约化与经典几何结构字典**
 
@@ -240,7 +240,7 @@ $$
 >   E\mathrm{O}(k) \coloneqq V_k({\mathbb{R}}^\infty) = \varinjlim_N V_k({\mathbb{R}}^N),
 > $$
 >
-> 连同万有主 $\mathrm{O}(k)$-丛 $\pi: E\mathrm{O}(k) \to B\mathrm{O}(k)$ 与万有秩 $k$ 实向量丛 $\gamma^k_{\mathbb{R}} \to B\mathrm{O}(k)$。将 ${\mathbb{R}}$ 换为 ${\mathbb{C}}$ 同样得到 $E\mathrm{U}(k) = V_k({\mathbb{C}}^\infty) \to B\mathrm{U}(k) = \operatorname{Gr}_k({\mathbb{C}}^\infty)$。（等价的解析模型是以可分 Hilbert 空间 $\mathcal{H}$ 上的满秩单射标架空间 $\mathrm{St}_k(\mathcal{H}) \to \operatorname{Gr}_k(\mathcal{H})$ 替代直极限，二者同伦等价。另参见卷四第 11 章中 $\operatorname{Gr}(k,N)$ 的射影簇与 Plücker 嵌入构造，以及卷十第 13 章中的黎曼流形优化——注意卷十以环境维数居前而记作 $\operatorname{Gr}(N,k)$ 与 $\operatorname{St}(N,k)$。）
+> 连同万有主 $\mathrm{O}(k)$-丛 $\pi: E\mathrm{O}(k) \to B\mathrm{O}(k)$ 与万有秩 $k$ 实向量丛 $\gamma^k_{\mathbb{R}} \to B\mathrm{O}(k)$。将 ${\mathbb{R}}$ 换为 ${\mathbb{C}}$ 同样得到 $E\mathrm{U}(k) = V_k({\mathbb{C}}^\infty) \to B\mathrm{U}(k) = \operatorname{Gr}_k({\mathbb{C}}^\infty)$。（等价的解析模型是以无穷维可分 Hilbert 空间 $\mathcal{H}$ 上的标准正交标架空间 $\mathrm{St}_k(\mathcal{H}) \to \operatorname{Gr}_k(\mathcal{H})$ 替代直极限，二者同伦等价。另参见卷四第 11 章中 $\operatorname{Gr}(k,N)$ 的射影簇与 Plücker 嵌入构造，以及卷十第 13 章中的黎曼流形优化——注意卷十以环境维数居前而记作 $\operatorname{Gr}(N,k)$ 与 $\operatorname{St}(N,k)$。）
 
 > [!IMPORTANT] 定理 14.12（无穷 Stiefel 空间的可缩性）
 > 对任意 $k \ge 1$，无穷 Stiefel 空间 $V_k({\mathbb{R}}^\infty)$（以及 $V_k({\mathbb{C}}^\infty)$）可缩。
@@ -285,7 +285,7 @@ $$
 >   \operatorname{Vect}^k_{\mathbb{C}}(M) \cong [M, \operatorname{Gr}_k({\mathbb{C}}^\infty)].
 > $$
 
-**证明.** 由定理 14.10，$\Theta$ 良定义（同伦映射拉回同构的主 $G$-丛）。下面证明双射性。注意到主 $G$-丛 $P \to M$ 同构于 $f^*EG$ 当且仅当存在 $G$-等变映射 $\tilde f: P \to EG$ 覆盖 $f: M \to BG$；而由命题 14.7(2)，$G$-等变映射 $\tilde f: P \to EG$ 与伴随纤维丛 $P \times_G EG \to M$（典型纤维为 $EG$）的全局截面一一对应（覆盖映射 $f$ 恰为 $\tilde f$ 在 $G$-轨道商 $M = P/G \to EG/G = BG$ 上的诱导映射）。
+**证明.** 由定理 14.10，$\Theta$ 良定义（同伦映射拉回同构的主 $G$-丛）。下面证明双射性。注意到主 $G$-丛 $P \to M$ 同构于 $f^*EG$ 当且仅当存在 $G$-等变映射 $\tilde f: P \to EG$ 覆盖 $f: M \to BG$；而由命题 14.7(2)，$G$-等变映射 $\tilde f: P \to EG$ 与伴随纤维丛 $P \times_G EG \to M$（将 $EG$ 的右作用改写为左作用 $g\cdot e=e g^{-1}$）的全局截面一一对应（覆盖映射 $f$ 恰为 $\tilde f$ 在 $G$-轨道商 $M = P/G \to EG/G = BG$ 上的诱导映射）。
 
 **满射性**：给定主 $G$-丛 $P \to M$（不妨设 $M$ 为 CW 复形：若仿紧空间 $M$ 与 CW 复形 $K$ 同伦等价，由于 CW 复形仿紧，定理 14.10 说明沿同伦等价的拉回在 $\operatorname{Prin}_G(M)$ 与 $\operatorname{Prin}_G(K)$ 之间互逆，而 $[M, BG] \cong [K, BG]$ 显然；仿紧性在此不可省略），欲构造 $P \times_G EG \to M$ 的全局截面。按骨架 $M^{(0)} \subset M^{(1)} \subset \cdots$ 归纳：在每个 $0$-胞腔上任选纤维中一点；设已在 $(n-1)$-骨架 $M^{(n-1)}$ 上构造出连续截面 $s_{n-1}$。对每个特征映射 $\chi: (D^n, S^{n-1}) \to (M^{(n)}, M^{(n-1)})$，因 $D^n$ 可缩，拉回丛 $\chi^*(P\times_G EG) \cong D^n \times EG$ 平凡。此时将 $s_{n-1}\circ\chi|_{S^{n-1}}$ 延拓至 $D^n$ 等价于把连续映射 $S^{n-1} \to EG$ 延拓至 $D^n$，而由 $\pi_{n-1}(EG) = 0$ 该延拓必存在。因 CW 复形赋予弱拓扑，逐骨架延拓粘合为全局连续截面，对应 $G$-等变映射 $\tilde f: P \to EG$ 及其诱导分类映射 $f: M \to BG$，满足 $P \cong f^*EG$。
 
@@ -307,24 +307,24 @@ $$
 | $\mathrm{U}(k)$ | $V_k({\mathbb{C}}^\infty)$ | $\operatorname{Gr}_k({\mathbb{C}}^\infty)$ | 秩 $k$ 复向量丛 |
 
 > [!WARNING] 向量丛中的三类常见误区
-> 1. **稳定平凡 $\not\Rightarrow$ 平凡**：在 $S^1$ 上 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}} \cong \underline{{\mathbb{R}}}^2$，在 $S^2$ 上 $TS^2 \oplus \underline{{\mathbb{R}}} \cong \underline{{\mathbb{R}}}^3$，但 $\gamma^1_{\mathbb{R}}$ 与 $TS^2$ 均非平凡。因此向量丛直和没有消去律（这正是 $K$-理论仅对稳定等价类构造 Grothendieck 群的原因）。
-> 2. **非紧基空间无稳定逆**：定理 14.5(3) 的紧性假设不可或缺。在非紧（无穷维）空间 ${\mathbb{RP}}^\infty$ 上，重言线丛 $\gamma^1_{\mathbb{R}}$ 没有任何有限秩补丛 $E'$ 使其直和平凡（否则全 Stiefel–Whitney 类 $(1+a)\smile w(E') = 1$ 将迫使 $w(E') = 1+a+a^2+\cdots$ 在无穷高维仍非零，与 $E'$ 有限秩矛盾）。
+> 1. **稳定平凡 $\not\Rightarrow$ 平凡**：在 $S^2$ 上，$TS^2 \oplus \underline{{\mathbb{R}}} \cong \underline{{\mathbb{R}}}^2\oplus\underline{{\mathbb{R}}}$，而毛球定理说明 $TS^2\not\cong\underline{{\mathbb{R}}}^2$，故向量丛直和没有消去律。另须留意，虽有 $\gamma^1_{\mathbb{R}}\oplus\gamma^1_{\mathbb{R}}\cong\underline{{\mathbb{R}}}^2$，Möbius 丛本身却连稳定平凡也做不到：添入任意多条平凡线丛后，行列式丛仍为 $\gamma^1_{\mathbb{R}}$。
+> 2. **非紧基空间上未必有有限秩补丛**：定理 14.5(3) 的紧性假设不可或缺。在非紧（无穷维）空间 ${\mathbb{RP}}^\infty$ 上，重言线丛 $\gamma^1_{\mathbb{R}}$ 没有任何有限秩补丛 $E'$ 使其直和平凡（否则全 Stiefel–Whitney 类 $(1+a)\smile w(E') = 1$ 将迫使 $w(E') = 1+a+a^2+\cdots$ 在无穷高维仍非零，与 $E'$ 有限秩矛盾）。
 > 3. **实、复标架群连通性之别**：$\mathrm{GL}_n({\mathbb{C}})$ 道路连通，故 $S^1$ 上所有复向量丛皆平凡；而 $\mathrm{GL}_n({\mathbb{R}})$ 有两个连通分支（$\det > 0$ 与 $\det < 0$），故 $S^1$ 上每阶实向量丛恰有两类（可定向平凡丛与不可定向扭转丛）。
 
 > [!NOTE] 从 Grothendieck 纤维化到规范场与示性类：纤维丛的三大视野
 > 本章的分类定理 $[M, BG] \xrightarrow{\sim} \operatorname{Prin}_G(M)$ 将三个数学分支合为一炉：
 >
 > 1. **范畴视角（卷一第 4 章，拉回丛纤维化另见卷一第 16 章）**：逆变函子 $\operatorname{Prin}_G(-): \mathrm{hCW}^{\mathrm{op}} \to {\mathbf{Set}}_*$ 被对象 $BG$ **可表**（Yoneda 引理），万有主丛 $EG \to BG$ 恰是泛元素。
-> 2. **微分几何视角（第 15 章）**：在主 $G$-丛上引入联络 $1$-形式 $A \in \Omega^1(P;{\mathfrak{g}})$ 与曲率 $F = \mathrm{d} A + \frac{1}{2}[A,A]$，局部规范变换正是上循环共轭 $g'_{\alpha\beta} = h_\alpha g_{\alpha\beta} h_\beta^{-1}$ 的无穷小版本。
-> 3. **代数拓扑视角（第 16 章）**：由于每个主 $G$-丛都由唯一同伦类 $f: M \to BG$ 拉回，万有上同调类 $c \in H^*(BG)$ 的拉回 $f^*(c) \in H^*(M)$ 自动给出自然**示性类**（Stiefel–Whitney 类、Chern 类、Pontryagin 类），并通过 Chern–Weil 同态与曲率多项式精确吻合。
+> 2. **微分几何视角（第 15 章）**：在主 $G$-丛上引入联络 $1$-形式 $A \in \Omega^1(P;{\mathfrak{g}})$ 与曲率 $F = \mathrm{d} A + \frac{1}{2}[A,A]$，局部联络形式 $A_\alpha=s_\alpha^*A$ 随截面变换 $s_\beta=s_\alpha g_{\alpha\beta}$ 而满足 $A_\beta=\operatorname{Ad}_{g_{\alpha\beta}^{-1}}A_\alpha+g_{\alpha\beta}^{-1}\mathrm{d} g_{\alpha\beta}$。
+> 3. **代数拓扑视角（第 16 章）**：由于每个主 $G$-丛都由唯一同伦类 $f: M \to BG$ 拉回，万有上同调类 $c \in H^*(BG)$ 的拉回 $f^*(c) \in H^*(M)$ 自动给出自然**示性类**（Stiefel–Whitney 类、Chern 类、Pontryagin 类），其中 Chern 类与 Pontryagin 类的实系数像可由 Chern–Weil 理论用曲率多项式表示。
 
-## 14.4 数值实验：开覆盖过渡函数、Möbius 线丛稳定平凡化与 ${\mathbb{RP}}^2$ 上循环检验
+## 14.4 数值实验：开覆盖过渡函数、Möbius 线丛的二重直和平凡化与 ${\mathbb{RP}}^2$ 上循环检验
 
 ——
 
 #### 过渡函数、截面零点扫描与 ${\mathbb{RP}}^2$ 三重点上循环数值验证
 
-本节用纯 `numpy` 数值构建并检验三个核心对象：(1) 将 $S^1$ 覆以两片开弧 $U_0 = (-\frac{\pi}{4}, \frac{5\pi}{4})$ 与 $U_1 = (\frac{3\pi}{4}, \frac{9\pi}{4})$，比较平凡圆柱（$g_{01}\equiv +1$）与 Möbius 线丛 $\gamma^1_{\mathbb{R}}$（在 $\theta=0$ 邻域 $g_{01}=+1$，在 $\theta=\pi$ 邻域 $g_{01}=-1$）；验证 1-上循环相容性，并对 Möbius 丛的连续整体截面（等价于 $[0,2\pi]$ 上反周期函数 $s(2\pi) = -s(0)$）执行数值零点扫描，由介值定理印证任意非零整体截面必变号归零；(2) 对直和 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}}$（反周期条件 $e(2\pi) = -e(0)$），构造显式全局标架 $e_1(\theta) = (\cos\frac{\theta}{2}, \sin\frac{\theta}{2})$ 与 $e_2(\theta) = (-\sin\frac{\theta}{2}, \cos\frac{\theta}{2})$，验证其行列式恒为 $1$（证明稳定平凡）；(3) 在 ${\mathbb{RP}}^2 = S^2/\{\pm 1\}$ 的三片仿射图 $U_i = \{x_i\neq 0\}$ 上用偶函数 $g_{ij}([x]) = x_j/x_i$ 构造 $\gamma^1_{\mathbb{R}} \to {\mathbb{RP}}^2$，批量抽样验证三重点上循环 $g_{01}g_{12}g_{20}=1$、对径不变性，以及张量平方 $(\gamma^1_{\mathbb{R}})^{\otimes 2} \cong \underline{{\mathbb{R}}}$ 的显式 $0$-上链平凡化 $g_{ij}^2 = h_i / h_j$（其中 $h_i([x]) = \|x\|^2 / x_i^2$）。
+本节用纯 `numpy` 数值构建并检验三个核心对象：(1) 将 $S^1$ 覆以两片开弧 $U_0 = (-\frac{\pi}{4}, \frac{5\pi}{4})$ 与 $U_1 = (\frac{3\pi}{4}, \frac{9\pi}{4})$，比较平凡圆柱（$g_{01}\equiv +1$）与 Möbius 线丛 $\gamma^1_{\mathbb{R}}$（在 $\theta=0$ 邻域 $g_{01}=+1$，在 $\theta=\pi$ 邻域 $g_{01}=-1$）；验证 1-上循环相容性，并对 Möbius 丛的连续整体截面（等价于 $[0,2\pi]$ 上反周期函数 $s(2\pi) = -s(0)$）执行数值零点扫描，由介值定理印证任意整体截面必有零点；(2) 对直和 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}}$（反周期条件 $e(2\pi) = -e(0)$），构造显式全局标架 $e_1(\theta) = (\cos\frac{\theta}{2}, \sin\frac{\theta}{2})$ 与 $e_2(\theta) = (-\sin\frac{\theta}{2}, \cos\frac{\theta}{2})$，验证其行列式恒为 $1$（给出直和丛的平凡化）；(3) 在 ${\mathbb{RP}}^2 = S^2/\{\pm 1\}$ 的三片仿射图 $U_i = \{x_i\neq 0\}$ 上取局部标架 $s_i([x])=x_ix/\|x\|^2$，用偶函数 $g_{ij}([x]) = x_j/x_i$ 构造 $\gamma^1_{\mathbb{R}} \to {\mathbb{RP}}^2$，批量抽样验证三重点上循环 $g_{01}g_{12}g_{20}=1$、对径不变性，以及张量平方 $(\gamma^1_{\mathbb{R}})^{\otimes 2} \cong \underline{{\mathbb{R}}}$ 的显式 $0$-上链平凡化 $g_{ij}^2 = h_i / h_j$（其中 $h_i([x]) = \|x\|^2 / x_i^2$）。
 
 ——
 
@@ -345,8 +345,10 @@ th = np.linspace(0.0, 2.0 * np.pi, 1001)
 s_cyl = np.ones_like(th)
 s_mob = np.cos(0.5 * th) + 0.3 * np.sin(1.5 * th)
 idx = np.where(s_mob[:-1] * s_mob[1:] <= 0.0)[0]
+j = idx[0]
+root = th[j] - s_mob[j] * (th[j+1]-th[j]) / (s_mob[j+1]-s_mob[j])
 print(f"cyl min={s_cyl.min():.2f}; mob s(0)={s_mob[0]:.3f}, "
-      f"s(2pi)={s_mob[-1]:.3f}, zero at th={th[idx[0]]:.4f}")
+      f"s(2pi)={s_mob[-1]:.3f}, zero at th={root:.4f}")
 
 # 验证 Mobius 直和两倍的全局线性无关二维标架
 dets = [np.linalg.det(np.array([
@@ -373,12 +375,12 @@ print(f"RP2 cocycle={e_tri:.2e}, even={e_ant:.2e}, "
 
 ```text
 S1 Mobius cocycle max err: 0.00e+00
-cyl min=1.00; mob s(0)=1.000, s(2pi)=-1.000, zero at th=2.6766
+cyl min=1.00; mob s(0)=1.000, s(2pi)=-1.000, zero at th=2.6772
 mob+mob frame det: [1.000000, 1.000000]
 RP2 cocycle=2.22e-16, even=0.00e+00, L^2 cob=5.68e-14
 ```
 
-输出清晰呈现几何本质：圆柱丛容许处处等于 $1.00$ 的无零截面，而 Möbius 丛的任一整体截面因反周期条件 $s(2\pi) = -s(0)$ 必在区间 $[0,2\pi]$ 内穿过零点（示例中于 $\theta \approx 2.6766$ 处归零）；但两份 Möbius 丛的直和存在行列式恒为 $1.000000$ 的全局二维标架，从数值上确证 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}} \cong \underline{{\mathbb{R}}}^2$。在 ${\mathbb{RP}}^2$ 的三重交叠上，重言线丛过渡函数以机器精度 $2.22\times 10^{-16}$ 满足 1-上循环恒等式，严格对径不变（偶性误差 $0$），且其张量平方 $g_{01}^2$ 精确分解为全局正函数商 $h_0/h_1$（上边缘误差 $5.68\times 10^{-14}$），证实 $(\gamma^1_{\mathbb{R}})^{\otimes 2} \cong \underline{{\mathbb{R}}}$。
+输出清晰呈现几何本质：圆柱丛容许处处等于 $1.00$ 的无零截面，而 Möbius 丛的任一整体截面因反周期条件 $s(2\pi) = -s(0)$ 必在区间 $[0,2\pi]$ 内取到零值（示例中线性插值得 $\theta \approx 2.6772$）；但两份 Möbius 丛的直和存在行列式恒为 $1.000000$ 的全局二维标架，从数值上确证 $\gamma^1_{\mathbb{R}} \oplus \gamma^1_{\mathbb{R}} \cong \underline{{\mathbb{R}}}^2$。在 ${\mathbb{RP}}^2$ 的三重交叠上，重言线丛过渡函数以机器精度 $2.22\times 10^{-16}$ 满足 1-上循环恒等式，严格对径不变（偶性误差 $0$），且其张量平方 $g_{01}^2$ 精确分解为局部正函数之商 $h_0/h_1$（上边缘误差 $5.68\times 10^{-14}$），证实 $(\gamma^1_{\mathbb{R}})^{\otimes 2} \cong \underline{{\mathbb{R}}}$。
 
 ## 本章习题
 

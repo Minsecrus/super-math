@@ -47,12 +47,12 @@
   \begin{itemize}[leftmargin=1.6em]
     \item 错误版 1：\texttt{theorem inf\_primes : forall n : Nat, exists p, p > n -> Nat.Prime p}（把合取 $\land$ 误写成蕴涵 $\to$。只需取 $p=0$，对所有 $n$ 均有 $0>n$ 为假，蕴涵空真，用 \texttt{omega} 即可直接导出假定理）。
     \item 错误版 2：\texttt{theorem foo (p : Nat) (h : p < 0) : ...}（前提自相矛盾，空真通过）。
-    \item \textbf{修正版}：\texttt{theorem inf\_primes : forall n : Nat, exists p, p > n /\ Nat.Prime p}（或用 Mathlib 集合无限性 \texttt{Set.Infinite \{p : Nat | Nat.Prime p\}}）。
+    \item \textbf{修正版}：\texttt{theorem inf\_primes : forall n : Nat, exists p, p > n $\land$ Nat.Prime p}（或用 Mathlib 集合无限性 \texttt{Set.Infinite \{p : Nat | Nat.Prime p\}}）。
   \end{itemize}
   \textbf{案例 (b)：退化代数实例与类型类失配}。AI 自动形式化“每个有限整环均为域”或“非平凡环中 $1\neq 0$”时，常见错误声明：
   \begin{itemize}[leftmargin=1.6em]
-    \item 错误版：\texttt{theorem unit\_ne\_zero (R : Type) [CommRing R] : (1 : R) != 0}——漏掉了 \texttt{[Nontrivial R]}（零环中 $1=0$，要么不可证，要么 AI 在误加 \texttt{h : (1 : R) != 0} 后写成同义反复）；另一类错误是在证明目标前私自构造一个单元素群 \texttt{Unit} 的具体实例充当“任意有限群”。
-    \item \textbf{修正版}：显式约束非平凡性与类型类变量绑定：\texttt{theorem finite\_domain\_is\_field (R : Type u) [CommRing R] [IsDomain R] [Finite R] : IsField R}。\texttt{Field R} 是数据，不能作 \texttt{theorem} 的结论，故结论取命题 \texttt{IsField R}；\texttt{R} 是全称泛化参数，实例 \texttt{[IsDomain R]} 内置 \texttt{exists\_pair\_ne}，即 $0\neq 1$。审计时还须人工核验全部隐式参数未被局部实例覆盖。
+    \item 错误版：\texttt{theorem unit\_ne\_zero (R : Type) [CommRing R] : Ne (1 : R) 0}——漏掉了 \texttt{[Nontrivial R]}（零环中 $1=0$，若直接添加 \texttt{h : Ne (1 : R) 0} 则成了同义反复）；另一类错误是在证明目标前私自构造一个单元素群 \texttt{Unit} 的具体实例充当“任意有限群”。
+    \item \textbf{修正版}：对单位元命题补入非平凡性，写成 \texttt{theorem unit\_ne\_zero (R : Type) [CommRing R] [Nontrivial R] : Ne (1 : R) 0}。有限整环命题则写成 \texttt{theorem finite\_domain\_is\_field (R : Type u) [CommRing R] [IsDomain R] [Finite R] : IsField R}。\texttt{Field R} 是数据，不能作 \texttt{theorem} 的结论，故结论取命题 \texttt{IsField R}；\texttt{R} 是全称泛化参数，实例 \texttt{[IsDomain R]} 内置 \texttt{exists\_pair\_ne}，即 $0\neq 1$。审计时还须人工核验全部隐式参数未被局部实例覆盖。
   \end{itemize}
 \end{solution}
 
@@ -68,21 +68,21 @@
     \[
       \widetilde{\ell}_{i,j}(\vec x') \;\coloneqq\; \frac{1}{a_{in}}\ell_i(\vec x) + \frac{1}{-a_{jn}}\ell_j(\vec x) \;\le\; 0
     \]
-    （其 $x_n$ 系数恰消去为 $0$）。显然新系统在 $\Q^{n-1}$ 上必然无解（否则任一解 $\vec x'$ 满足 $\max_{j\in N} l_j(\vec x') \le \min_{i\in P} u_i(\vec x')$，因 $\Q$ 稠密/有序必可选取 $x_n\in\Q$ 构成原系统之解，矛盾）。
+    （其 $x_n$ 系数恰消去为 $0$）。显然新系统在 $\Q^{n-1}$ 上必然无解（否则任一解 $\vec x'$ 在 $P,N$ 均非空时满足 $\max_{j\in N} l_j(\vec x') \le \min_{i\in P} u_i(\vec x')$，可令 $x_n$ 等于最大下界；只有一侧时取该侧任一最紧的界，均无界时任取 $x_n\in\Q$ 构成原系统之解，矛盾）。
     应用归纳假设于新系统，得非负有理乘子 $w_k\ge 0$（$k\in Z$）与 $w_{i,j}\ge 0$（$(i,j)\in P\times N$）使 $\sum_{k\in Z} w_k\ell_k + \sum_{i,j} w_{i,j}\widetilde{\ell}_{i,j} \equiv c > 0$。展开 $\widetilde{\ell}_{i,j}$ 即得原不等式的非负有理组合系数 $y_k=w_k,\; y_i=\sum_{j\in N} w_{i,j}/a_{in},\; y_j=\sum_{i\in P} w_{i,j}/(-a_{jn})\ge 0$，满足 $\sum_{i=1}^m y_i\ell_i(\vec x)\equiv c>0$。
   \end{itemize}
 
-  \textbf{(2) \texttt{linarith} 内核证明项重构}：当目标为反证一组假设 $h_1:\ell_1(\vec x)\le 0,\dots,h_m:\ell_m(\vec x)\le 0$（严格不等式 $<$ 同理）时，外部过程算出证书 $y_1,\dots,y_m\in\Q_{\ge 0}$（常通分转为正整数 $c_i\in\N_{>0}$），然后向 Lean~4 内核仅提交一段极短证明项：
+  \textbf{(2) \texttt{linarith} 内核证明项重构}。对假设 $\ell_i(\vec x)\le 0$，外部过程找到上述证书后，通分得到非负整数乘子 $c_i$。省去零乘子对应的项，余下的证明可由 Lean~4 内核逐步检验。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item 对每个 $c_i > 0$，由单调性引理证得 $c_i\cdot\ell_i(\vec x)\le 0$，累加得 $h_{\mathrm{sum}} : \sum_{i=1}^m c_i\ell_i(\vec x) \le 0$；
-    \item 由环正规化策略（\texttt{ring}-式等式证明）证得 $h_{\mathrm{id}} : \sum_{i=1}^m c_i\ell_i(\vec x) = C$（其中 $C>0$ 为具体有理常数）；
-    \item 改写得 $C \le 0$，最后由具体常数判定 \texttt{norm\_num} 导出 \texttt{False}。
+    \item 由乘法单调性将各不等式乘以相应的 $c_i$，相加得 $\sum_i c_i\ell_i(\vec x)\le 0$。
+    \item 用环正规化（\texttt{ring}）证明恒等式 $\sum_i c_i\ell_i(\vec x)=C$，其中 $C$ 为具体的正有理数。
+    \item 代入得到 $C\le 0$，由 \texttt{norm\_num} 验证矛盾。
   \end{enumerate}
-  可见寻找 $\vec y$ 的复杂运算完全被排除在 TCB 之外，内核只检验线性恒等式与正数非负性。
+  若假设还含严格不等式，且其中至少一条的乘子为正，则求和得到严格不等式，故 $C=0$ 也足以导出矛盾。例如 $x<0$ 与 $-x<0$ 相加即得 $0<0$。整个过程中，内核只需检查给定证书所导出的证明项，证书的搜索算法无需纳入可信计算基。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-6}]
-  下面 Python 脚本实现多文件静态源码扫描与定理依赖有向图传递公理闭包审计器 \texttt{audit\_lean\_project}，精确定位间接引入 \texttt{sorryAx}、自定义 \texttt{axiom} 与 \texttt{native\_decide} 的调用链。
+  下列 Python 函数 \texttt{audit\_lean\_project} 扫描各源文件，沿定理依赖图追溯间接引入 \texttt{sorryAx}、自定义 \texttt{axiom} 与 \texttt{native\_decide} 的调用链。
 \begin{pythoncode}
 import re
 from collections import deque
@@ -110,7 +110,10 @@ def find_chain(graph, start, targets):
                 q.append((nxt, path + [nxt]))
     return None
 
-def audit_lean_project(files_dict, dep_graph, declared_axioms, targets):
+def audit_lean_project(files_dict, export_graph):
+    dep_graph = export_graph["deps"]
+    declared_axioms = export_graph["axioms"]
+    targets = export_graph["targets"]
     reports = []
     # 1. Static source scan
     for fname, src in files_dict.items():
@@ -143,21 +146,25 @@ def audit_lean_project(files_dict, dep_graph, declared_axioms, targets):
     return reports
 
 files = {
-    "Core.lean": "theorem lem_a : True := by trivial\n",
+    "Core.lean": "theorem lem_a : True := by trivial\naxiom extra : False\n",
     "Helper.lean": "theorem lem_b : 1 + 1 = 2 := by sorry\n",
-    "Main.lean": "theorem target_clean : True := lem_a\ntheorem target_dirty : 1 + 1 = 2 := lem_b\ntheorem target_nd : (3==3)=true := by native_decide\n",
+    "Main.lean": "theorem target_clean : True := lem_a\ntheorem target_dirty : 1 + 1 = 2 := lem_b\ntheorem target_nd : (3==3)=true := by native_decide\ntheorem target_ax : False := extra\n",
 }
 dep_graph = {
     "target_clean": ["lem_a"],
     "lem_a": ["propext"],
     "target_dirty": ["lem_b"],
     "lem_b": ["sorryAx"],
-    "target_nd": ["Lean.ofReduceBool"],
+    "target_nd": ["target_nd._native.native_decide.ax_1_1"],
+    "target_ax": ["extra"],
 }
-all_axioms = {"propext", "Quot.sound", "Classical.choice", "sorryAx", "Lean.ofReduceBool"}
-
-for line in audit_lean_project(files, dep_graph, all_axioms, ["target_clean", "target_dirty", "target_nd"]):
+export_graph = {
+    "deps": dep_graph,
+    "axioms": ALLOWED | {"sorryAx", "extra", "target_nd._native.native_decide.ax_1_1"},
+    "targets": ["target_clean", "target_dirty", "target_nd", "target_ax"],
+}
+for line in audit_lean_project(files, export_graph):
     print(line)
 \end{pythoncode}
-  运行结果显示，脚本准确放行 \texttt{target\_clean}，并对 \texttt{target\_dirty} 输出 \texttt{target\_dirty -> lem\_b -> sorryAx} 完整违规调用链，对 \texttt{target\_nd} 输出 \texttt{target\_nd -> Lean.ofReduceBool} 报警。
+  运行结果显示，脚本准确放行 \texttt{target\_clean}，并对 \texttt{target\_dirty} 输出 \texttt{target\_dirty -> lem\_b -> sorryAx} 完整违规调用链，并报告 \texttt{target\_nd} 的原生判定公理与 \texttt{target\_ax -> extra}。这里假设输入已完整列出依赖及公理节点，源码正则匹配仅用于提示。
 \end{solution}

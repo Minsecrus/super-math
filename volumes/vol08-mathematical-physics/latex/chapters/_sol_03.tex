@@ -8,12 +8,12 @@
     &\quad - \bigl(v P_{12}P_{13} + u P_{12}P_{23} + (u-v)P_{13}P_{23}\bigr) - i P_{12}P_{13}P_{23}, \\
     \text{RHS}
     &= (u-v)uv\, I + i\bigl(uv P_{12} + (u-v)v P_{13} + (u-v)u P_{23}\bigr) \\
-    &\quad - \bigl(v P_{23}P_{13} + u P_{23}P_{12} + (u-v)P_{13}P_{12}\bigr) - i P_{23}P_{13}P_{12}.
+    &\quad - \bigl((u-v) P_{23}P_{13} + u P_{23}P_{12} + v P_{13}P_{12}\bigr) - i P_{23}P_{13}P_{12}.
   \end{align*}
   $I$ 项与 $O(i)$ 一次置换项两端相同。记 $3$-循环置换 $C_+(x\otimes y\otimes z) = y\otimes z\otimes x$ 与 $C_-(x\otimes y\otimes z) = z\otimes x\otimes y$，在 $S_3$ 中验证有 $P_{12}P_{13} = P_{13}P_{23} = P_{23}P_{12} = C_+$、$P_{12}P_{23} = P_{23}P_{13} = P_{13}P_{12} = C_-$ 及 $P_{12}P_{13}P_{23} = P_{23}P_{13}P_{12} = P_{13}$。代入二次置换项：
   \begin{align*}
     v P_{12}P_{13} + u P_{12}P_{23} + (u-v)P_{13}P_{23} &= u(C_+ + C_-), \\
-    v P_{23}P_{13} + u P_{23}P_{12} + (u-v)P_{13}P_{12} &= u(C_+ + C_-).
+    (u-v) P_{23}P_{13} + u P_{23}P_{12} + v P_{13}P_{12} &= u(C_+ + C_-).
   \end{align*}
   三次项亦同为 $-iP_{13}$，故 $\text{LHS} = \text{RHS}$。正则性 $R(0) = iP$ 直接可见；由 $R_{21}(-u) = P R_{12}(-u) P = -uI + iP$ 及 $P^2 = I$，得幺正性 $R_{12}(u) R_{21}(-u) = (uI + iP)(-uI + iP) = -(u^2 + 1)I$。
 \end{solution}
@@ -93,7 +93,7 @@
     &= \frac{-i(u - u_1)(u_1 - u_2 - i)}{(u - u_1)(u - u_2)(u_1 - u_2)}
      = -g(u, u_2)\tilde{f}(u_2, u_1).
   \end{align*}
-  两式相加得 $t(u) B(u_1) B(u_2)\ket{\Omega}$。令 $B(u)B(u_2)\ket{\Omega}$ 与 $B(u)B(u_1)\ket{\Omega}$ 的系数分别为零，约去 $\frac{i}{u-u_j}$ 与分母 $u_1 - u_2$ 即独立导出 $M = 2$ Bethe 方程：
+  两式相加得 $t(u) B(u_1) B(u_2)\ket{\Omega}$。令 $B(u)B(u_2)\ket{\Omega}$ 与 $B(u)B(u_1)\ket{\Omega}$ 的系数分别为零，对互异的 $u_j$，得到 $\alpha(u_j)(u_j-u_k-i)=\delta(u_j)(u_j-u_k+i)$（$k\ne j$）。若 $u_1,u_2\notin\{0,-i\}$ 且 $u_1-u_2\ne\pm i$，便得到 $M=2$ 的分式 Bethe 方程：
   \[
     \frac{\alpha(u_1)}{\delta(u_1)} = \frac{u_1 - u_2 + i}{u_1 - u_2 - i},
     \qquad

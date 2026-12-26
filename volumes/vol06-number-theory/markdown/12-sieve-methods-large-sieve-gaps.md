@@ -51,7 +51,7 @@ S(\mathcal{A}, \mathcal{P}, z)
     + \sum_{d \mid P(z)} \mu(d)\, r_d.
 $$
 
-记 $V(z) \coloneqq \prod_{p < z,\, p \in \mathcal{P}} (1 - g(p))$。在理想情形 $r_d = 0$ 下，主项恰为 $X V(z)$；然而当 $z$ 略大时，余项和包含 $2^{\pi(z)}$ 项。即便每个 $|r_d| \le 1$，只要 $z > 3\ln X\ln\ln X$，平凡三角界 $2^{\pi(z)} \gg X^2$ 便远远压倒主项 $X V(z)$，这就是**容斥组合爆炸陷阱**。解决途径是用支集受控的截断权重替代精确的 Möbius 函数。
+记 $V(z) \coloneqq \prod_{p < z,\, p \in \mathcal{P}} (1 - g(p))$。在理想情形 $r_d = 0$ 下，主项恰为 $X V(z)$；然而当 $z$ 略大时，余项和包含 $2^{\#\{p<z:\,p\in\mathcal P\}}$ 项。以全体素数为筛素数集时，即便每个 $|r_d| \le 1$，只要 $z > 3\ln X\ln\ln X$，平凡三角界 $2^{\pi(z)} \gg X^2$ 便远远压倒主项 $X V(z)$，这就是**容斥组合爆炸陷阱**。解决途径是用支集受控的截断权重替代精确的 Möbius 函数。
 
 > [!NOTE] 定义 12.2（上界筛权与下界筛权）
 > 设序列 $\lambda^\pm = (\lambda_d^\pm)_{d \mid P(z)}$ 满足 $\lambda_1^\pm = 1$ 且当 $d > D$ 时 $\lambda_d^\pm = 0$。若对一切正整数 $n \mid P(z)$ 均有
@@ -106,15 +106,14 @@ $$
 
 取 $m = 2r$ 时右端非负（$\ge 0 = \mathbf{1}_{k=0}$），取 $m = 2r - 1$ 时右端非正（$\le 0 = \mathbf{1}_{k=0}$），故 $\lambda^\pm$ 满足定义 12.2。
 
-主项与 $X V(z)$ 之差受尾部绝对和所控：
+对每个 $p\mid P(z)$，独立地以概率 $g(p)$ 选中 $p$，则一个也未选中的概率为 $V(z)$。把上述交错恒等式用于选中素数的个数并取期望，得
 
 $$
-\Bigl|\sum_{\substack{d \mid P(z) \\ \omega(d) > m}} \mu(d) g(d)\Bigr|
-  \le \sum_{j = m + 1}^\infty \sum_{\substack{d \mid P(z) \\ \omega(d) = j}} g(d)
-  \le \sum_{j = m + 1}^\infty \frac{S_g(z)^j}{j!}.
+\sum_{d\mid P(z)}\lambda_d^- g(d) \le V(z) \le
+  \sum_{d\mid P(z)}\lambda_d^+ g(d).
 $$
 
-余项绝对和至多包含 $\sum_{j=0}^{2r} \binom{\pi(z)}{j} \le z^{2r}$ 个无平方因子 $d$，结合 $|r_d| \le C^{\omega(d)} \le C^{2r}$ 即得误差界 $O((Cz)^{2r})$（主项尾和在 $2r > e S_g(z)$ 时由几何级数主导为首项 $O(S_g(z)^{2r}/(2r)!)$）。
+两端之差为 $\sum_{d\mid P(z),\,\omega(d)=2r}g(d)\le S_g(z)^{2r}/(2r)!$。两组权重涉及的 $d$ 均不超过 $z^{2r}$，故余项绝对和为 $O((Cz)^{2r})$。
 
 (2) 对孪生素数取 $\mathcal{A} \coloneqq \{n(n+2) : 1 \le n \le x\}$、$\mathcal{P}$ 为全部素数，$X = x$。同余 $n(n+2) \equiv 0 \pmod p$ 在 $p = 2$ 时有 $1$ 解，在奇素数 $p \ge 3$ 时有 $2$ 解，故 $g(2) = 1/2$、$g(p) = 2/p$（$p \ge 3$），且 $|r_d| \le 2^{\omega(d)}$（取 $C = 2$，筛维数 $\kappa = 2$）。由 Mertens 估计（见第 2 章），
 
@@ -159,7 +158,7 @@ $$
 X V(z) F(2) \sim X \cdot \frac{e^{-\gamma}}{\frac{1}{2}\ln D} \cdot e^\gamma = \frac{2 X}{\ln D}.
 $$
 
-这正是著名 **Brun–Titchmarsh 不等式**中系数 $2$ 的深层来源（对等差数列 $n \equiv a \pmod q$，分布规模约为 $D \approx x/q$，故 $\pi(x; q, a) \le \frac{2x}{\varphi(q)\ln(x/q)}$，其严格推导见第 12.2 节推论 12.7）。
+这正是著名 **Brun–Titchmarsh 不等式**中系数 $2$ 的深层来源（对等差数列 $n \equiv a \pmod q$，分布规模约为 $D \approx x/q$，故 $\pi(x; q, a) \le \frac{(2+o(1))x}{\varphi(q)\ln(x/q)}$，这里 $x/q\to\infty$，推导见第 12.2 节推论 12.7）。
 
 为何线性筛下界 $f(s)$ 在 $s = 2$ 处戛然而止，而上界 $F(s)$ 始终难以把因子 $2$ 压低至 $1$？这并非技巧不足，而是由乘性结构决定的固有障碍。
 
@@ -174,11 +173,11 @@ $$
 > 则：
 >
 > 1. $a_n^+$ 仅支集于含偶数个素因子的整数，从而对一切素数 $p$ 恒有 $a_p^+ = 0$；$a_n^-$ 仅支集于含奇数个素因子的整数，从而对一切素数 $p$ 恒有 $a_p^- = 2$。
-> 2. 对任意固定的分布水平 $\theta < 1$ 与任意 $A > 0$（以及每个无平方因子 $d \le x^\theta$，在等价的广义 Riemann 假设或 Bombieri–Vinogradov 对应平均 $\theta = 1/2$ 下），$\mathcal{A}^+$ 与 $\mathcal{A}^-$ 满足完全相同的 I 型同余主项 $g(d) = 1/d$ 与可忽略余项：
+> 2. 对任意固定的分布水平 $0<\theta<1$ 与任意 $A>0$，$\mathcal{A}^+$ 与 $\mathcal{A}^-$ 无条件地满足完全相同的 I 型同余主项 $g(d) = 1/d$ 与可忽略余项：
 >
 > $$
 > \sum_{\substack{n \le x \\ d \mid n}} a_n^\pm = \frac{x}{d} + r_d^\pm, \qquad
->     \sum_{d \le x^{1/2} / (\ln x)^B} |r_d^\pm| \ll_A \frac{x}{(\ln x)^A}.
+>     \sum_{d \le x^\theta} |r_d^\pm| \ll_{A,\theta} \frac{x}{(\ln x)^A}.
 > $$
 > 3. 因此，任何仅依赖 I 型整除公理 (12.1)（不区分奇偶素因子个数）的通用筛法，对素数计数的最尖锐下界恒为 $0$，最尖锐上界恒不优于真实密度的 $2$ 倍。
 
@@ -190,12 +189,12 @@ $$
 \sum_{n = 1}^\infty \frac{\lambda(n)}{n^s} = \frac{\zeta(2s)}{\zeta(s)}.
 $$
 
-由素数定理（第 2 章无零点区域）给出经典相消界 $\bigl|\sum_{m \le y} \lambda(m)\bigr| \ll_A y / (\ln(y + 2))^A$ 对一切 $y \ge 1$ 成立（无条件成立，且在任意 $\theta < 1$ 下对 $d \le x^\theta$ 均有 $y = x/d \ge x^{1-\theta}$）。代入并对 $d \le x^\theta$ 求和得
+由素数定理（第 2 章无零点区域）给出经典相消界 $\bigl|\sum_{m \le y} \lambda(m)\bigr| \ll_A y / (\ln(y + 2))^A$ 对一切 $y \ge 1$ 成立（无条件成立，且在任意 $\theta < 1$ 下对 $d \le x^\theta$ 均有 $y = x/d \ge x^{1-\theta}$）。以 $A+1$ 代替 $A$，代入并对 $d \le x^\theta$ 求和得
 
 $$
 \sum_{d \le x^\theta} |r_d^\pm|
-  \ll_A \sum_{d \le x^\theta} \frac{x}{d\,(\ln(x/d))^A} + x^\theta
-  \ll_A \frac{x}{(\ln x)^{A - 1}}.
+  \ll_A \sum_{d \le x^\theta} \frac{x}{d\,(\ln(x/d))^{A+1}} + x^\theta
+  \ll_{A,\theta} \frac{x}{(\ln x)^A}.
 $$
 
 故对任意 $\theta < 1$，$\mathcal{A}^+$ 与 $\mathcal{A}^-$ 甚至无条件地共享完全一致的 I 型分布水平与密度函数 $g(d) = 1/d$。
@@ -214,7 +213,7 @@ $$
       \xi_m \kappa_n (a_{mn} - b_{mn})\Bigr| \le \frac{x}{(\ln x)^B}
 $$
 
-  （$|\xi_m| \le \tau^B(m),\, |\kappa_n| \le \tau^B(n)$）时，双线性结构耦合了两个相近尺度的因子，有效打破 Liouville 函数 $\lambda(mn) = \lambda(m)\lambda(n)$ 在单变量上的奇偶隐蔽。当 $\gamma + \nu > 1$ 时 Vaughan 恒等式直接给出素数渐近；而即便 $\gamma + \nu \le 1$，通过高维单步优化筛仍可确定保证 $\sum_p a_p \ge c_- \sum_p b_p$（$c_- > 0$）的参数区域，且对任意 $\gamma < 1$ 都存在严格的最小 II 型宽度 $\nu_0(\gamma) > 0$ 使 $\nu \le \nu_0(\gamma)$ 时必有类 Liouville 反例令 $c_- = 0$。另一方面，当筛素数集 $\mathcal{P}^c$ 包含超过 $\sqrt{x}$ 的大素数时，记 $\Psi(x; \mathcal{P}) \coloneqq |\{n \le x : p \mid n \Rightarrow p \in \mathcal{P}\}|$，其最坏情形受 Dickman–de Bruijn 函数 $\rho(u)$ 下界制约（$u \rho'(u) = -\rho(u-1)$），而记 $e^{-v} \coloneqq \prod_{p \le x,\, p \notin \mathcal{P}}(1 - 1/p)$，大素数筛选保持预期量级 $\Psi(x; \mathcal{P}) \asymp x e^{-v}$ 的核心判据在于尾部倒数和 $\sum_{p \in \mathcal{P},\, x^{1/e^v} < p \le x} 1/p$ 是否严格超过临界阈值 $1$。
+  （$|\xi_m| \le \tau^B(m),\, |\kappa_n| \le \tau^B(n)$）时，双线性结构耦合了两个相近尺度的因子，有效打破 Liouville 函数 $\lambda(mn) = \lambda(m)\lambda(n)$ 在单变量上的奇偶隐蔽。能否据此推出素数计数的正下界，还取决于两类估计覆盖的因子范围。另一方面，若允许的素因子集合为 $\mathcal P$，记 $\Psi(x; \mathcal P)=|\{n\le x:p\mid n\Rightarrow p\in\mathcal P\}|$。以 $\mathcal P=\{p:p\le x^{1/u}\}$ 为例，对固定的 $u\ge1$，有 $\Psi(x;\mathcal P)\sim x\rho(u)$。这里 Dickman–de Bruijn 函数在 $[0,1]$ 上为 $1$，对 $u>1$ 满足 $u\rho'(u)=-\rho(u-1)$。
 
 ## 12.2 Selberg $\Lambda^2$-筛与解析大筛法
 
@@ -323,7 +322,7 @@ $$
 >   \;\le\; \frac{\bigl(2 + o(1)\bigr)\, x}{\varphi(q)\ln(x/q)}.
 > $$
 
-**证明.** 取 $\mathcal{A} = \{n \in (y, y+x] : n \equiv a \pmod q\}$、$\mathcal{P} = \{p : p \nmid q\}$ 与 $z = D$。对无平方因子 $d \mid P(D)$ 有 $(d, q) = 1$，故 $|\mathcal{A}_d| = \frac{x}{qd} + r_d$（$X = x/q,\, g(d) = 1/d,\, |r_d| \le 1$），且 $h(m) = \prod_{p \mid m} \frac{1}{p - 1} = \frac{1}{\varphi(m)}$。由 Euler 乘积展开，每个正整数 $n \le D$ 唯一分解为 $n = n_1 n_2$（$n_1$ 仅含 $q$ 的素因子，$(n_2, q) = 1$，且 $n_2$ 的无平方因子核 $m \le D$ 满足 $(m, q) = 1$），故
+**证明.** 取 $\mathcal{A} = \{n \in (y, y+x] : n \equiv a \pmod q\}$、$\mathcal{P} = \{p : p \nmid q\}$ 与 $z=\lfloor D\rfloor+1$，记 $G_q(D)=G(D,z)$。对无平方因子 $d \mid P(z)$ 有 $(d, q) = 1$，故 $|\mathcal{A}_d| = \frac{x}{qd} + r_d$（$X = x/q,\, g(d) = 1/d,\, |r_d| \le 1$），且 $h(m) = \prod_{p \mid m} \frac{1}{p - 1} = \frac{1}{\varphi(m)}$。由 Euler 乘积展开，每个正整数 $n \le D$ 唯一分解为 $n = n_1 n_2$（$n_1$ 仅含 $q$ 的素因子，$(n_2, q) = 1$，且 $n_2$ 的无平方因子核 $m \le D$ 满足 $(m, q) = 1$），故
 
 $$
 \begin{aligned}
@@ -389,35 +388,35 @@ $$
 >   \;\le\; \bigl(N - 1 + Q^2\bigr) \sum_{n = M + 1}^{M + N} |a_n|^2. \tag{12.10}
 > $$
 
-**证明.** 通过给 $a_n$ 乘以模为 $1$ 的相位因子，不失一般性设求和指标对称平移为 $n \in [-L, L] \cap {\mathbb{Z}}$（允许半整数平移，长度 $2L = N - 1$）。定义算子 $(Ta)_r \coloneqq S(\alpha_r)$。由引理 12.9(2)，证明常数 $\Delta$ 的不等式 (12.9) 等价于对一切 $c_1, \dots, c_R \in {\mathbb{C}}$ 证明对偶不等式
+**证明.** 令 $L=(N-1)/2$，$c=M+(N+1)/2$，则原求和区间的整数恰为满足 $|n-c|\le L$ 的 $n$。定义算子 $(Ta)_r \coloneqq S(\alpha_r)$。由引理 12.9(2)，证明常数 $\Delta$ 的不等式 (12.9) 等价于对一切 $c_1, \dots, c_R \in {\mathbb{C}}$ 证明对偶不等式
 
 $$
-\sum_{|n| \le L} \Bigl|\sum_{r = 1}^R c_r e(-n\alpha_r)\Bigr|^2
+\sum_{|n-c| \le L} \Bigl|\sum_{r = 1}^R c_r e(-n\alpha_r)\Bigr|^2
   \;\le\; \Delta \sum_{r = 1}^R |c_r|^2.
 $$
 
-任取可积实函数 $\Phi \in L^1({\mathbb{R}})$ 满足两个条件：(i) 对一切 $x \in {\mathbb{R}}$ 有 $\Phi(x) \ge \mathbf{1}_{[-L, L]}(x)$；(ii) 其 Fourier 变换 $\widehat{\Phi}(\xi) \coloneqq \int_{\mathbb{R}} \Phi(x) e(-x\xi)\,\mathrm{d} x$ 连续且支集包含于 $[-\delta, \delta]$（从而 $\widehat{\Phi}(\xi) = 0$ 对一切 $|\xi| \ge \delta$）。将有限和用 $\Phi$ 放大至全体整数并应用 Poisson 求和公式：
+任取连续实函数 $\Phi(x)=O((1+|x|)^{-2})$ 满足两个条件：(i) 对一切 $x \in {\mathbb{R}}$ 有 $\Phi(x) \ge \mathbf{1}_{[-L, L]}(x)$；(ii) 其 Fourier 变换 $\widehat{\Phi}(\xi) \coloneqq \int_{\mathbb{R}} \Phi(x) e(-x\xi)\,\mathrm{d} x$ 连续且支集包含于 $[-\delta, \delta]$（从而 $\widehat{\Phi}(\xi) = 0$ 对一切 $|\xi| \ge \delta$）。将有限和用 $\Phi$ 放大至全体整数并应用 Poisson 求和公式：
 
 $$
 \begin{aligned}
-\sum_{|n| \le L} \Bigl|\sum_{r = 1}^R c_r e(-n\alpha_r)\Bigr|^2
-  &\le \sum_{n \in {\mathbb{Z}}} \Phi(n) \Bigl|\sum_{r = 1}^R c_r e(-n\alpha_r)\Bigr|^2 \\
-  &= \sum_{r, s = 1}^R c_r \overline{c_s} \sum_{n \in {\mathbb{Z}}} \Phi(n) e\bigl(n(\alpha_s - \alpha_r)\bigr) \\
-  &= \sum_{r, s = 1}^R c_r \overline{c_s} \sum_{m \in {\mathbb{Z}}} \widehat{\Phi}(\alpha_r - \alpha_s + m).
+\sum_{|n-c| \le L} \Bigl|\sum_{r = 1}^R c_r e(-n\alpha_r)\Bigr|^2
+  &\le \sum_{n \in {\mathbb{Z}}} \Phi(n-c) \Bigl|\sum_{r = 1}^R c_r e(-n\alpha_r)\Bigr|^2 \\
+  &= \sum_{r, s = 1}^R c_r \overline{c_s} \sum_{n \in {\mathbb{Z}}} \Phi(n-c) e\bigl(n(\alpha_s - \alpha_r)\bigr) \\
+  &= \sum_{r, s = 1}^R c_r \overline{c_s} \sum_{m \in {\mathbb{Z}}} e\bigl(-c(\alpha_r-\alpha_s+m)\bigr)\widehat{\Phi}(\alpha_r - \alpha_s + m).
 \end{aligned}
 $$
 
 关键步骤在于良分离性：当 $r \neq s$ 时，对任意 $m \in {\mathbb{Z}}$ 均有 $|\alpha_r - \alpha_s + m| \ge \delta$，从而 $\widehat{\Phi}(\alpha_r - \alpha_s + m) = 0$；当 $r = s$ 且 $m \neq 0$ 时，$|\alpha_r - \alpha_r + m| = |m| \ge 1 > \delta$，同样全部为零。故双重求和精确坍缩为对角项 $r = s,\, m = 0$：
 
 $$
-\sum_{|n| \le L} \Bigl|\sum_{r = 1}^R c_r e(-n\alpha_r)\Bigr|^2
+\sum_{|n-c| \le L} \Bigl|\sum_{r = 1}^R c_r e(-n\alpha_r)\Bigr|^2
   \;\le\; \widehat{\Phi}(0) \sum_{r = 1}^R |c_r|^2.
 $$
 
-至此，解析大筛法完全归结为 Fourier 极值问题 $\Delta = \inf\{\widehat{\Phi}(0)\}$。
+因此，只要构造满足上述条件的 $\Phi$，即可取 $\Delta=\widehat{\Phi}(0)$。
 
 - *初等自包含构造*：取 Fejér 核 $\Phi_0(x) \coloneqq \bigl(\frac{\sin(\pi\delta x)}{\pi\delta x}\bigr)^2$（其 Fourier 变换 $\widehat{\Phi_0}(\xi) = \delta^{-1}(1 - |\xi|/\delta)_+$ 支集恰为 $[-\delta, \delta]$），并与区间指示函数 $g = \mathbf{1}_{[-A, A]}$（$A \coloneqq L + \delta^{-1}$）作卷积。则 $\widehat{g * \Phi_0} = \widehat{g}\cdot\widehat{\Phi_0}$ 仍支集于 $[-\delta, \delta]$，且对任意 $|x| \le L$ 有 $(g * \Phi_0)(x) \ge \int_{-1/\delta}^{1/\delta}\Phi_0(t)\,\mathrm{d} t = \delta^{-1} I_1$（其中 $I_1 \coloneqq \int_{-1}^1 (\frac{\sin(\pi u)}{\pi u})^2\mathrm{d} u > 0.902$）。置 $\Phi \coloneqq (\delta / I_1)(g * \Phi_0)$，立得 $\widehat{\Phi}(0) = \frac{2A}{I_1} < 1.11(N - 1 + 2\delta^{-1})$。
-- *精确最优常数*：采用 **Beurling–Selberg 极值函数**（以指数型 $2\pi\delta$ 的整函数精准逼近区间指示函数 $\mathbf{1}_{[-L, L]}$，其极值构造满足 $\Phi_{\mathrm{BS}}(x) \ge \mathbf{1}_{[-L, L]}(x)$ 且 $\operatorname{supp}\widehat{\Phi}_{\mathrm{BS}} \subseteq [-\delta, \delta]$），可将 $\widehat{\Phi}(0)$ 严格压缩至精确下确界 $2L + \delta^{-1} = N - 1 + \delta^{-1}$，即证 (12.9) 与 (12.10)。
+- *改进常数*：采用 **Beurling–Selberg 极值函数**（以指数型 $2\pi\delta$ 的整函数精准逼近区间指示函数 $\mathbf{1}_{[-L, L]}$，其极值构造满足 $\Phi_{\mathrm{BS}}(x) \ge \mathbf{1}_{[-L, L]}(x)$ 且 $\operatorname{supp}\widehat{\Phi}_{\mathrm{BS}} \subseteq [-\delta, \delta]$），得到 $\widehat{\Phi}_{\mathrm{BS}}(0) = 2L + \delta^{-1} = N - 1 + \delta^{-1}$，即证 (12.9) 与 (12.10)。
 
 （此外，若直接以引理 12.9(1) 应用于 $f(\alpha) = |S(\alpha)|^2$，亦可不经对偶与 Poisson 求和而立得经典常数 $\pi(N - 1) + Q^2$，详见习题 12.4。） $\blacksquare$
 
@@ -504,7 +503,7 @@ $$
 
 1. $(0, 2, 4)$ 模 $3$ 的像为 $\{0, 2, 1\}$，覆盖全部 $3$ 个剩余类（$\nu(3) = 3$），故**非容许**：对一切整数 $n$，三数 $n, n+2, n+4$ 必有一数为 $3$ 的倍数，唯一全素数平移仅为 $(3, 5, 7)$。
 2. $(0, 2, 6)$ 模 $2$ 仅占 $\{0\}$、模 $3$ 仅占 $\{0, 2\}$，容许，直径为 $6 = H(3)$；$(0, 2, 6, 8)$ 容许，直径为 $8 = H(4)$；$(0, 2, 6, 8, 12)$ 容许，直径为 $12 = H(5)$（详见习题 12.1）。
-3. 取区间 $[37, 283]$ 内连续 $50$ 个素数并平移 $-37$，得 $\mathcal{H}_{50} = \{p - 37 : p \text{ prime},\, 37 \le p \le 283\}$：因其中一切素数均 $\ge 37$，对 $p \le 31$ 恒避开 $-37 \bmod p$，经逐一核验对 $p \in \{37, 41, 43, 47\}$ 亦满足 $\nu(p) < p$，故 $\mathcal{H}_{50}$ 为直径恰等于 $283 - 37 = 246 = H(50)$ 的最小容许 $50$-元组。
+3. 取区间 $[37, 283]$ 内连续 $50$ 个素数并平移 $-37$，得 $\mathcal{H}_{50} = \{p - 37 : p \text{ prime},\, 37 \le p \le 283\}$：因其中一切素数均 $\ge 37$，对 $p \le 31$ 恒避开 $-37 \bmod p$，经逐一核验对 $p \in \{37, 41, 43, 47\}$ 亦满足 $\nu(p) < p$，故 $\mathcal{H}_{50}$ 为直径恰等于 $283 - 37 = 246$ 的容许 $50$-元组。最小性 $H(50)=246$ 另见 Polymath8b 论文定理 3.3。
 
 在固定容许 $k$-元组 $\mathcal{H} = \{h_1, \dots, h_k\}$ 上，核心策略是构造非负权重 $w_n \ge 0$ 集中于“$n + h_1, \dots, n + h_k$ 几乎无小素因子”的整数，并考察检测和
 
@@ -570,18 +569,18 @@ y_{r_1, \dots, r_k} \coloneqq \Bigl(\prod_{i = 1}^k \mu(r_i) \varphi(r_i)\Bigr)
       \frac{\lambda_{d_1, \dots, d_k}}{\prod_{i = 1}^k d_i},
 $$
 
-  并将 $y_{r_1, \dots, r_k}$ 显式指定为光滑函数采样 $y_{r_1, \dots, r_k} \coloneqq F\bigl(\frac{\ln r_1}{\ln R}, \dots, \frac{\ln r_k}{\ln R}\bigr)$（当 $r_1 \cdots r_k < R$ 且两两互素、与 $W$ 互素时）。由多维 Möbius 反演，反解出的 $\lambda_{d_1, \dots, d_k}$ 自动满足支集约束 $d_1 \cdots d_k < R$ 与可控上界 $|\lambda_{\mathbf{d}}| \ll (\ln R)^k$。
-3. *主项渐近与分布水平匹配*：分别计算 $S_1 \coloneqq \sum_{n \equiv v_0 \pmod W} w_n$ 与 $S_2^{(i)} \coloneqq \sum_{n \equiv v_0 \pmod W} \mathbf{1}_{\mathcal{P}}(n + h_i) w_n$。展开平方后，涉及的最小公倍数模长均不超过 $W R^2 \approx N^{\theta - 2\varepsilon}$。在 $S_1$ 中仅需初等整除计数，直接将对角和转为 $k$ 重 Riemann 积分得
+  并将 $y_{r_1, \dots, r_k}$ 显式指定为光滑函数采样 $y_{r_1, \dots, r_k} \coloneqq F\bigl(\frac{\ln r_1}{\ln R}, \dots, \frac{\ln r_k}{\ln R}\bigr)$（当 $r_1 \cdots r_k < R$ 且该乘积无平方因子、与 $W$ 互素时，其余取零）。由多维 Möbius 反演，反解出的 $\lambda_{d_1, \dots, d_k}$ 自动满足支集约束 $d_1 \cdots d_k < R$ 与可控上界 $|\lambda_{\mathbf{d}}| \ll (\ln R)^k$。
+3. *主项渐近与分布水平匹配*：分别计算 $S_1 \coloneqq \sum_{\substack{N<n\le2N\\n\equiv v_0\bmod W}} w_n$ 与 $S_2^{(i)} \coloneqq \sum_{\substack{N<n\le2N\\n\equiv v_0\bmod W}} \mathbf{1}_{\mathcal{P}}(n + h_i) w_n$。展开平方后，涉及的最小公倍数模长均不超过 $W R^2 \approx N^{\theta - 2\varepsilon}$。在 $S_1$ 中仅需初等整除计数，直接将对角和转为 $k$ 重 Riemann 积分得
 
 $$
 S_1 = \bigl(1 + o(1)\bigr) \frac{\varphi(W)^k}{W^{k + 1}} N (\ln R)^k\, I_k(F).
 $$
 
-  在 $S_2^{(i)}$ 中，因 $n + h_i$ 为素数（$> R$），平方内仅 $d_i = 1$ 项存活；固定其余 $k - 1$ 个因子后，由 $n + h_i$ 落入等差数列的素数分布水平 $\theta$（模长 $< W R^2 < N^{\theta - \varepsilon}$ 可由 Bombieri–Vinogradov 统一控制余项），沿第 $i$ 维对 $y$-坐标执行一次离散求和即转为内层积分 $\int_0^{1 - \sum_{j \neq i} t_j} F\,\mathrm{d} t_i$，从而
+  在 $S_2^{(i)}$ 中，因 $n + h_i$ 为素数（$> R$），平方内仅 $d_i = 1$ 项存活；固定其余 $k - 1$ 个因子后，由 $n + h_i$ 落入等差数列的素数分布水平 $\theta$（模长 $< W R^2 < N^{\theta - \varepsilon}$ ，当 $\theta=1/2$ 时可由 Bombieri–Vinogradov 统一控制余项），沿第 $i$ 维对 $y$-坐标执行一次离散求和即转为内层积分 $\int_0^{1 - \sum_{j \neq i} t_j} F\,\mathrm{d} t_i$，从而
 
 $$
-S_2^{(i)} = \bigl(1 + o(1)\bigr) \frac{\varphi(W)^k}{W^{k + 1}}
-    \frac{N}{\ln N} (\ln R)^{k + 1}\, J_k^{(i)}(F).
+S_2^{(i)} = \frac{\varphi(W)^k}{W^{k + 1}}
+    \frac{N}{\ln N} (\ln R)^{k + 1}\, \bigl(J_k^{(i)}(F)+o(1)\bigr).
 $$
 4. *比值判别*：两式相除并代入 $\frac{\ln R}{\ln N} = \frac{\theta}{2} - \varepsilon$，得
 
@@ -706,12 +705,12 @@ $$
 对任意 $m \ge 2$，只需取足够大的 $k$（典型量级 $k \asymp m^2 e^{4m}$）使 $M_k > 4(m - 1)$，任取一个容许 $k$-元组（例如大于 $k$ 的连续 $k$ 个素数），代入定理 12.14（$\theta = 1/2$）即确立有界常数 $C_m$。 $\blacksquare$
 
 > [!IMPORTANT] 推论 12.17（无条件与条件素数间隔量化界）
-> 1. **（无条件界）** 在标准单纯形 $\Delta_k$ 上取有限维对称多项式基极大化 Rayleigh 商 $M_k(F)$，当 $k = 105$ 时已满足 $M_{105} > 4$，给出 $\liminf_{n \to \infty}(p_{n+1} - p_n) \le H(105) = 600$。进一步，Polymath8b 通过将测试函数支集扩展至扩大区域 $\mathcal{R}_k^{\mathrm{ext}} \coloneqq \{t \in [0, 1]^k : \sum_{i = 1}^k t_i - \max_i t_i \le 1\}$ 并将变分上限推进至 $k = 50$，结合例 12.13(3) 的最小容许 $50$-元组确立无条件记录
+> 1. **（无条件界）** 在标准单纯形 $\Delta_k$ 上取有限维对称多项式基极大化 Rayleigh 商 $M_k(F)$，当 $k = 105$ 时已满足 $M_{105} > 4$，给出 $\liminf_{n \to \infty}(p_{n+1} - p_n) \le H(105) \le 600$。Polymath8b 在定理 3.12、3.13 中将测试函数支集扩大至 $(1+\varepsilon)\Delta_k$，同时把 $J_k^{(i)}$ 的外层积分域缩小至 $(1-\varepsilon)\Delta_{k-1}$。取 $\varepsilon=1/25$ 时，修正后的变分商上确界满足 $M_{50,1/25}>4.0043$。结合例 12.13(3) 的容许 $50$-元组，得到无条件界
 >
 > $$
 > \liminf_{n \to \infty}(p_{n + 1} - p_n) \;\le\; H(50) = 246.
 > $$
-> 2. **（条件界）** 假定 **Elliott–Halberstam 猜想**（素数在等差数列中达到极限分布水平 $\theta = 1$），门槛 (12.15) 降至 $M_k > 2$：在 $k = 5$ 处即有 $M_5 > 2.006 > 2$，导出 $\liminf_{n \to \infty}(p_{n+1} - p_n) \le H(5) = 12$；若进一步假定**广义 Elliott–Halberstam 猜想**（GEH，对双线性卷积序列具有分布水平 $\theta = 1$），结合局部奇偶破缺细化可将维数降至 $k = 3$，给出 $\liminf_{n \to \infty}(p_{n+1} - p_n) \le H(3) = 6$。
+> 2. **（条件界）** 假定 **Elliott–Halberstam 猜想**（素数在等差数列中具有任意分布水平 $0<\theta<1$），门槛 (12.15) 降至 $M_k > 2$：在 $k = 5$ 处即有 $M_5 > 2.006 > 2$，导出 $\liminf_{n \to \infty}(p_{n+1} - p_n) \le H(5) = 12$；若进一步假定**广义 Elliott–Halberstam 猜想**（GEH，对双线性卷积序列具有任意分布水平 $0<\theta<1$），借助带积分消失条件的分段多项式权重可将维数降至 $k = 3$，给出 $\liminf_{n \to \infty}(p_{n+1} - p_n) \le H(3) = 6$。
 
 > [!WARNING] 筛法与素数间隔中的三类典型误区
 > 1. **误将上界筛当作下界工具或忽视奇偶性障碍**：Selberg $\Lambda^2$-筛因其平方非负性天生只给**上界**，无法直接给出素数下界；即便是组合下界筛，在仅具备 I 型等差数列信息时也必受定理 12.4 制约，无法单凭筛法直接推出孪生素数无穷性。
@@ -720,7 +719,7 @@ $$
 
 ## 12.4 算法实现与跨卷贯通
 
-下面的自包含 Python 脚本分三部分实现本章核心计算：(1) 精确构造 Selberg $\Lambda^2$-筛最优权重 $\lambda_d$，核验对角化等式 $Q(\lambda^*) = 1/G(D)$ 与 $|\lambda_d| \le 1$，并对比区间 $[10^5, 2\times 10^5]$ 的孪生素数计数、Hardy–Littlewood 预测与 Selberg 上界；(2) 在二维生成对称多项式子空间 $\phi_{a,b}(t) = (1 - \sum t_i)^a (\sum t_i^2)^b$ 上以精确单纯形积分组装广义特征值问题 $M_J c = \lambda M_I c$，对 $k = 5, 10, 50, 105$ 数值求解 Maynard–Tao Rayleigh 商极大值，当场复现 $M_5 > 2$（EH 阈值）与 $M_{105} > 4$（无条件 Bombieri–Vinogradov 阈值）；(3) 构造并逐一核验直径 $246$ 的最小容许 $50$-元组。
+下面的自包含 Python 脚本分三部分实现本章核心计算：(1) 精确构造 Selberg $\Lambda^2$-筛最优权重 $\lambda_d$，核验对角化等式 $Q(\lambda^*) = 1/G(D)$ 与 $|\lambda_d| \le 1$，并对比区间 $[10^5, 2\times 10^5]$ 的孪生素数计数、Hardy–Littlewood 预测与 Selberg 上界的主项；(2) 在二维生成对称多项式子空间 $\phi_{a,b}(t) = (1 - \sum t_i)^a (\sum t_i^2)^b$ 上以精确单纯形积分组装广义特征值问题 $M_J c = \lambda M_I c$，对 $k = 5, 10, 50, 105$ 数值求解 Maynard–Tao Rayleigh 商极大值，当场复现 $M_5 > 2$（EH 阈值）与 $M_{105} > 4$（无条件 Bombieri–Vinogradov 阈值）；(3) 构造并逐一核验直径 $246$ 的最小容许 $50$-元组。
 
 ### Python (`NumPy`/`SciPy`)：Selberg 最优权、Maynard–Tao 广义特征值与 $50$-元组核验
 

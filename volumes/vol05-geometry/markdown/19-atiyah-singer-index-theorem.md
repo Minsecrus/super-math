@@ -141,7 +141,7 @@ $$
 $$
 
   因此 $\mathrm{d}+\mathrm{d}^*$ 及 Hodge–Laplacian $\Delta = (\mathrm{d}+\mathrm{d}^*)^2$ 均为椭圆算子。
-3. **Dolbeault 算子**：设 $M$ 为带复结构 $J$ 与 Hermite 度规 $h$（实部为黎曼度规 $g$）的复流形，记 $\eta = J\xi$，则 $\xi\perp\eta$ 且 $|\xi|=|\eta|$。将 $\xi$ 分解出 $(0,1)$-分量 $\xi^{0,1} = \frac{1}{2}(\xi + i\eta)$，则 $\sigma_1(\bar{\partial})(\xi) = \xi^{0,1}\wedge$，而 $\sigma_1(\bar{\partial}^*)(\xi) = -\frac{1}{2}(\iota_{\xi^\sharp}-i\iota_{\eta^\sharp})$。于是
+3. **Dolbeault 算子**：设 $M$ 为带复结构 $J$ 与 Hermite 度规 $h$（实部为黎曼度规 $g$）的复流形，记 $\eta=J^*\xi$（即 $\eta(v)=\xi(Jv)$），则 $\xi\perp\eta$ 且 $|\xi|=|\eta|$。将 $\xi$ 分解出 $(0,1)$-分量 $\xi^{0,1} = \frac{1}{2}(\xi + i\eta)$，则 $\sigma_1(\bar{\partial})(\xi) = \xi^{0,1}\wedge$，而 $\sigma_1(\bar{\partial}^*)(\xi) = -\frac{1}{2}(\iota_{\xi^\sharp}-i\iota_{\eta^\sharp})$。于是
   
 $$
 \sigma_1\bigl(\sqrt{2}(\bar{\partial}+\bar{\partial}^*)\bigr)(\xi)
@@ -175,7 +175,7 @@ $$
 > 2. **紧扰动与低阶不变性**：若 $B \in \mathrm{PDO}^{(m-1)}(E,F)$ 为任意低阶微分算子，则 $D+B$ 仍椭圆且 $\operatorname{ind}(D+B) = \operatorname{ind}(D)$。
 > 3. **同伦不变性**：若 $\{D_t\}_{t\in[0,1]} \subset \mathrm{PDO}^{(m)}(E,F)$ 是一族系数连续依赖于 $t$ 的椭圆微分算子，则 $\operatorname{ind}(D_0) = \operatorname{ind}(D_1)$。特别地，$\operatorname{ind}(D)$ 仅取决于主符号 $\sigma_m(D)$ 在椭圆符号中的同伦类；允许伪微分算子后，它进一步仅取决于紧支 $K$-理论类 $[\sigma_m(D)] \in K(T^*M)$。
 
-**证明.** (1) 由紧流形上的椭圆正则性与 Gå{}rding 先验估计（参见卷三第 16 章），对任意 $s\in{\mathbb{R}}$ 存在常数 $C_s>0$ 使得
+**证明.** (1) 零阶椭圆算子是丛同构，此时结论显然。以下设 $m\ge1$。由紧流形上的椭圆正则性与 Gå{}rding 先验估计（参见卷三第 16 章），对任意 $s\in{\mathbb{R}}$ 存在常数 $C_s>0$ 使得
 
 $$
 \|u\|_{H^{s+m}} \le C_s\bigl(\|Du\|_{H^s} + \|u\|_{H^s}\bigr),
@@ -184,7 +184,7 @@ $$
 
 在 $\ker D$ 上有 $\|u\|_{H^{s+m}} \le C_s \|u\|_{H^s}$。由 Rellich–Kondrachov 紧嵌入定理（$M$ 紧致），嵌入 $H^{s+m}(E) \hookrightarrow H^s(E)$ 是紧算子，故 $\ker D$ 中的闭单位球在 $H^{s+m}$ 中紧致，从而 $\dim\ker D < \infty$；递推使用正则性可得 $\ker D \subset \bigcap_s H^s(E) = \Gamma(E)$。因 $\sigma_m(D^*)(\xi) = (-1)^m\sigma_m(D)(\xi)^*$ 对 $\xi\neq 0$ 亦为同构，故 $D^*$ 同样椭圆，$\dim\ker D^* < \infty$ 且 $\ker D^* \subset \Gamma(F)$。
 
-其次证明 $\operatorname{im} D$ 在 $L^2(F)$ 中闭。取正交补 $V = (\ker D)^\perp \subset H^m(E)$，断言存在 $c>0$ 使 $\|u\|_{H^m} \le c\|Du\|_{L^2}$ 对一切 $u\in V$ 成立。如若不然，存在单位列 $\{u_k\}\subset V$（$\|u_k\|_{H^m}=1$）满足 $Du_k \to 0$ 于 $L^2$。由 Rellich 紧性，提取子列使 $u_{k_j}$ 在 $L^2$ 中收敛；再据 (19.2) 知 $\{u_{k_j}\}$ 在 $H^m$ 中 Cauchy 收敛至某 $u\in V$，满足 $\|u\|_{H^m}=1$ 且 $Du=0$，与 $u\in (\ker D)^\perp$ 矛盾。该估计立即推出 $\operatorname{im} D$ 闭，从而 $\operatorname{coker} D \cong (\operatorname{im} D)^\perp = \ker D^*$，故 $D$ 为 Fredholm 算子且 $\operatorname{ind}(D) = \dim\ker D - \dim\ker D^*$。
+其次证明 $\operatorname{im} D$ 在 $L^2(F)$ 中闭。取正交补 $V = (\ker D)^\perp \subset H^m(E)$，断言存在 $c>0$ 使 $\|u\|_{H^m} \le c\|Du\|_{L^2}$ 对一切 $u\in V$ 成立。如若不然，存在单位列 $\{u_k\}\subset V$（$\|u_k\|_{H^m}=1$）满足 $Du_k \to 0$ 于 $L^2$。由 Rellich 紧性，提取子列使 $u_{k_j}$ 在 $L^2$ 中收敛；再据 (19.2) 知 $\{u_{k_j}\}$ 在 $H^m$ 中 Cauchy 收敛至某 $u\in V$，满足 $\|u\|_{H^m}=1$ 且 $Du=0$，与 $u\in (\ker D)^\perp$ 矛盾。该估计立即推出 $\operatorname{im} D$ 闭，从而 $\operatorname{coker} D \cong (\operatorname{im} D)^\perp = \ker D^*$，对任意 $s$，同样的反证法给出 $H^s$ 中的闭值域；其在 $H^{-s}$ 中的零化子由椭圆正则性仍是光滑的 $\ker D^*$。故 $D$ 为 Fredholm 算子且 $\operatorname{ind}(D) = \dim\ker D - \dim\ker D^*$。
 
 (2) 任一 $B\in\mathrm{PDO}^{(m-1)}(E,F)$ 作为映射 $H^m(E)\to H^1(F) \hookrightarrow L^2(F)$ 是有界算子与紧嵌入的复合，因而是紧算子。调用卷三第 12 章中 Fredholm 指标的紧扰动不变性（与连续扰动局部常值性），立即得出 $\operatorname{ind}(D+B) = \operatorname{ind}(D)$。
 
@@ -196,7 +196,7 @@ $$
 > 1. **形式自伴算子指标恒为零**：若 $E=F$ 且 $D = D^*$，则 $\ker D = \ker D^*$，故 $\operatorname{ind}(D) = 0$。例如未分次的 Hodge 算子 $\mathrm{d}+\mathrm{d}^*: \Omega^\bullet(M)\to\Omega^\bullet(M)$ 以及完整的 Spin Dirac 算子 $D: \Gamma(\mathbb{S})\to\Gamma(\mathbb{S})$ 都是形式自伴的，指标皆为零。唯有利用 ${\mathbb{Z}}/2$-分次 $E = E^+ \oplus E^-$（要求 $D$ 为奇算子，把正部映到负部），限制出非自伴的手征分量 $D^+: \Gamma(E^+)\to\Gamma(E^-)$（其伴随为 $D^-: \Gamma(E^-)\to\Gamma(E^+)$），才可能得到非零的指标 $\operatorname{ind}(D^+)$。
 > 2. **奇数维闭流形上所有局部微分算子指标恒为零**：设 $\dim M = 2k+1$ 为奇数，$D\in\mathrm{PDO}^{(m)}(E,F)$ 为任意椭圆线性微分算子，则必有 $\operatorname{ind}(D)=0$。其根源在于主符号的齐次宇称：$\sigma_m(D)(x,-\xi) = (-1)^m\sigma_m(D)(x,\xi)$。在余切球丛 $S(T^*M)$ 中，纤维是偶数维球面 $S^{2k}$，纤维上的对跖映射 $\xi\mapsto -\xi$ 反转定向（映射度 $(-1)^{2k+1}=-1$），因此 $S(T^*M)$ 上对跖自同胚反转总空间定向，却只将符号类 $[\sigma_m(D)]$ 乘以可同伦于恒等的常数标量变换，从而在指标积分中迫使 $\operatorname{ind}(D) = -\operatorname{ind}(D) \implies \operatorname{ind}(D)=0$。
 >
-> 值得对照的是：圆周 $S^1$ 上带 Hardy 投影 $P_+$ 的 Toeplitz 算子 $T_a = P_+ m_a P_+$ 并不是局部微分算子，而是**伪微分算子**——其主符号在零维余切球面 $S^0 = \{+1, -1\}$ 上分别取 $a(\theta)$ 与 $1$，打破了正负频率间的多项式对称性，因此可以产生非零指标 $-\mathrm{wind}(a)$（第 19.4 节代码将直接演示这一现象）。
+> 值得对照的是：对圆周 $S^1$ 上的光滑非零值函数 $a$，把 Hardy 空间上的 Toeplitz 算子 $T_a=P_+m_a|_{\operatorname{im} P_+}$ 在负频率空间上按恒等延拓，得到指标不变的零阶**伪微分算子** $P_+m_aP_++(1-P_+)$。其主符号在零维余切球面 $S^0 = \{+1, -1\}$ 上分别取 $a(\theta)$ 与 $1$，打破了正负频率间的多项式对称性，因此可以产生非零指标 $-\mathrm{wind}(a)$（第 19.4 节代码将直接演示这一现象）。
 
 ## 19.2 四大经典几何特例的统一
 
@@ -220,7 +220,7 @@ $$
 >
 >   其中 $\widehat{A}(TM) \in H^{4\bullet}(M;{\mathbb{Q}})$ 为 Hirzebruch $\widehat{A}$-类（取最高 $2m$ 次分量积分）。
 
-即便 $M$ 不是 Spin 流形，局部地总可以把任一几何 Dirac 丛写成 $\mathbb{S}\otimes E_{\mathrm{loc}}$，而形式上的示性形式 $\widehat{A}(TM)\,\operatorname{ch}(E_{\mathrm{loc}})$ 仍是全局良定的闭微分形式，故公式 (19.4) 经分裂原理可直接统一导出整体微分几何与代数几何中的四大支柱定理。设 $TM\otimes{\mathbb{C}}$ 在分裂原理（参见第 16.2 节）下分解为形式 Chern 根 $\pm x_1, \dots, \pm x_m$（其中 $x_j$ 为 2 次上同调类，Pontrjagin 类由 $\prod_{j=1}^m (1+x_j^2) = 1 + p_1 + p_2 + \cdots$ 确定，Euler 类 $e(TM) = \prod_{j=1}^m x_j$）。回顾 Hirzebruch 乘性特征类的生成幂级数：
+在偶数维定向流形上，即便没有整体 Spin 结构，几何 Dirac 丛仍可局部写成 $\mathbb{S}\otimes E_{\mathrm{loc}}$。更换局部旋量提升时出现的符号不影响扭转曲率的迹，因而 $\operatorname{ch}(E_{\mathrm{loc}})$ 仍有全局意义（分次扭转时取超迹）。一般指标公式 (19.3) 的 Clifford 模版本仍以 $\widehat{A}(TM)\,\operatorname{ch}(E_{\mathrm{loc}})$ 为被积式。设 $TM\otimes{\mathbb{C}}$ 在分裂原理（参见第 16.2 节）下分解为形式 Chern 根 $\pm x_1, \dots, \pm x_m$（其中 $x_j$ 为 2 次上同调类，Pontrjagin 类由 $\prod_{j=1}^m (1+x_j^2) = 1 + p_1 + p_2 + \cdots$ 确定，Euler 类 $e(TM) = \prod_{j=1}^m x_j$）。回顾 Hirzebruch 乘性特征类的生成幂级数：
 
 $$
 \begin{aligned}
@@ -357,7 +357,7 @@ $$
 > h^0(C,L) - h^1(C,L) = \deg(L) + 1 - g.
 > $$
 
-**证明.** 由复流形上的 Dolbeault–Hodge 定理（参见第 17.1 节与第 18.2 节），$\ker D_E^+ \cong \bigoplus_{q\text{ 偶}} H^{0,q}_{\bar{\partial}}(M,E)$ 且 $\ker D_E^- \cong \bigoplus_{q\text{ 奇}} H^{0,q}_{\bar{\partial}}(M,E)$，故 $\operatorname{ind}(D_E^+) = \chi(M,E)$。在拓扑侧，反全纯外代数丛 $\Lambda^{0,\bullet}T^*M$ 构成一个典范的 $\mathrm{Spin}^c$ 旋量丛：若记 $T^{1,0}M$ 的形式 Chern 根为 $x_1,\dots,x_m$，则 $K_M = \det(T^{*1,0}M)$ 的第一 Chern 类为 $-\sum_j x_j$，局部上有同构 $\Lambda^{0,\bullet}T^*M \cong \mathbb{S}\otimes K_M^{-1/2}$。于是以 $E$ 扭转对应于向 $\mathbb{S}$ 乘上虚拟丛 $K_M^{-1/2}\otimes E$，其 Chern 特征含因子 $\operatorname{ch}(K_M^{-1/2}) = \prod_{j=1}^m e^{x_j/2}$。代入 (19.4) 计算乘积：
+**证明.** 由复流形上的 Dolbeault–Hodge 定理（参见第 17.1 节与第 18.2 节），$\ker D_E^+ \cong \bigoplus_{q\text{ 偶}} H^{0,q}_{\bar{\partial}}(M,E)$ 且 $\ker D_E^- \cong \bigoplus_{q\text{ 奇}} H^{0,q}_{\bar{\partial}}(M,E)$，故 $\operatorname{ind}(D_E^+) = \chi(M,E)$。在拓扑侧，反全纯外代数丛 $\Lambda^{0,\bullet}T^*M$ 构成一个典范的 $\mathrm{Spin}^c$ 旋量丛：若记 $T^{1,0}M$ 的形式 Chern 根为 $x_1,\dots,x_m$，则 $K_M = \det(T^{*1,0}M)$ 的第一 Chern 类为 $-\sum_j x_j$，局部上有同构 $\Lambda^{0,\bullet}T^*M \cong \mathbb{S}\otimes K_M^{-1/2}$。于是以 $E$ 扭转对应于向 $\mathbb{S}$ 乘上局部扭转丛 $K_M^{-1/2}\otimes E$，其 Chern 特征含因子 $\operatorname{ch}(K_M^{-1/2}) = \prod_{j=1}^m e^{x_j/2}$。代入 (19.4) 计算乘积：
 
 $$
 \widehat{A}(TM)\,\operatorname{ch}(K_M^{-1/2})
@@ -382,7 +382,7 @@ $$
 
 **证明.** 反设 $M$ 上存在黎曼度规 $g$ 满足 $\operatorname{Scal}_g \ge 0$ 且不恒为零。直接调用第 16 章的 Lichnerowicz 消失定理（推论 16.19），立得 $\ker D^+ = \ker D^- = 0$。结合指标公式 (19.9)，推出 $\widehat{A}(M) = \operatorname{ind}(D^+) = 0$，与假设矛盾。
 
-对 $K3$ 曲面（可实现为 ${\mathbb{CP}}^3$ 中光滑 4 次超曲面 $X_4$），由伴随公式 $T{\mathbb{CP}}^3|_{X_4} \cong TX_4 \oplus {\mathcal{O}}(4)|_{X_4}$ 得全 Chern 类
+所有 $K3$ 曲面彼此微分同胚，故可取 ${\mathbb{CP}}^3$ 中光滑 4 次超曲面 $X_4$ 作计算。由法丛正合列的光滑分裂 $T{\mathbb{CP}}^3|_{X_4} \cong TX_4 \oplus {\mathcal{O}}(4)|_{X_4}$ 得全 Chern 类
 
 $$
 c(TX_4) = \frac{(1+h)^4}{1+4h}\Big|_{X_4} = 1 + 6h^2\big|_{X_4}.
@@ -432,7 +432,7 @@ D = \begin{pmatrix} 0 & D^- \\ D^+ & 0 \end{pmatrix},
   \quad D^2 = \begin{pmatrix} D^- D^+ & 0 \\ 0 & D^+ D^- \end{pmatrix}.
 $$
 
-记 $\Delta^+ \coloneqq D^- D^+$、$\Delta^- \coloneqq D^+ D^-$，二者皆为二阶非负自伴椭圆算子。由紧流形上椭圆算子谱定理（参见第 17.1 节与卷三第 12、16 章），$L^2(E^\pm)$ 有由光滑特征截面构成的标准正交基，对应离散特征值 $0 \le \lambda_0^\pm \le \lambda_1^\pm \le \cdots \to +\infty$，且由第 17.1 节的 Weyl 特征值渐近律（定理 17.9）满足 $N(\Lambda) \coloneqq \#\{\lambda_j \le \Lambda\} \sim \frac{\omega_n}{(2\pi)^n}\operatorname{rank}(E^\pm)\operatorname{Vol}(M)\,\Lambda^{n/2}$。因此对任意 $t>0$，热半群 $e^{-t D^2}$ 皆为迹类算子（级数 $\sum_j e^{-t\lambda_j}$ 绝对收敛），且具有光滑积分核（热核）$k_t(x,y) \in \operatorname{Hom}(E_y, E_x)$，满足
+记 $\Delta^+ \coloneqq D^- D^+$、$\Delta^- \coloneqq D^+ D^-$，二者皆为二阶非负自伴椭圆算子。由紧流形上椭圆算子谱定理（参见第 17.1 节与卷三第 12、16 章），$L^2(E^\pm)$ 有由光滑特征截面构成的标准正交基，对应离散特征值 $0 \le \lambda_0^\pm \le \lambda_1^\pm \le \cdots \to +\infty$，且由椭圆算子的 Weyl 律有 $N(\Lambda) \coloneqq \#\{\lambda_j \le \Lambda\}=O(\Lambda^{n/2})$。当 $D$ 为 Dirac 型时，$D^2$ 具有与标量 Laplacian 相同的主符号乘以恒等，故同定理 17.9 有 $N(\Lambda)\sim \frac{\omega_n}{(2\pi)^n}\operatorname{rank}(E^\pm)\operatorname{Vol}(M)\,\Lambda^{n/2}$。因此对任意 $t>0$，热半群 $e^{-t D^2}$ 皆为迹类算子（级数 $\sum_j e^{-t\lambda_j}$ 绝对收敛），且具有光滑积分核（热核）$k_t(x,y) \in \operatorname{Hom}(E_y, E_x)$，满足
 
 $$
 \bigl(e^{-t D^2} u\bigr)(x) = \int_M k_t(x,y)\,u(y)\,\mathrm{d}\operatorname{Vol}_g(y),
@@ -466,7 +466,7 @@ $$
 \dim E_\lambda^+ = \dim E_\lambda^-. \tag{19.11}
 $$
 
-又由 $\Delta^\pm$ 的特征空间分解及热迹级数的绝对收敛性（由定理 17.9 的 Weyl 渐近律保证），对任意 $t > 0$ 可将两项绝对收敛级数按特征值 $\lambda$ 合并：
+又由 $\Delta^\pm$ 的特征空间分解及热迹级数的绝对收敛性（由上述计数函数估计保证），对任意 $t > 0$ 可将两项绝对收敛级数按特征值 $\lambda$ 合并：
 
 $$
 \begin{aligned}
@@ -491,20 +491,20 @@ $$
 $$
 \frac{\mathrm{d}}{\mathrm{d} t}\operatorname{str}\bigl(e^{-t D^2}\bigr)
   = -\operatorname{str}\bigl(D^2 e^{-t D^2}\bigr)
-  = -\frac{1}{2}\operatorname{str}\Bigl(\bigl[D,\, D e^{-t D^2}\bigr]_s\Bigr) = 0,
+  = -\frac{1}{2}\operatorname{str}\Bigl(\bigl[D e^{-t D^2/2},\, D e^{-t D^2/2}\bigr]_s\Bigr) = 0,
 $$
 
-因为 $D$ 与 $D e^{-t D^2}$ 皆为奇算子，其超换位子恰为 $2D^2 e^{-t D^2}$。令 $t\to +\infty$ 时所有正特征值指数衰减，直接回归 $\dim\ker D^+ - \dim\ker D^-$；而令 $t\to 0^+$ 时热核高度局部化于对角线附近，把整体解析指标转化为纯局部几何积分。
+因为 $D e^{-t D^2/2}$ 是迹类奇算子，它与自身的超换位子恰为 $2D^2 e^{-t D^2}$。令 $t\to +\infty$ 时所有正特征值指数衰减，直接回归 $\dim\ker D^+ - \dim\ker D^-$；而令 $t\to 0^+$ 时热核高度局部化于对角线附近，把整体解析指标转化为纯局部几何积分。
 
 ### 19.3.2 热核渐近展开、超迹抵消与两条证明路线
 
-由紧流形上二阶广义 Laplacian $D^2$ 的热核渐近理论（Minakshisundaram–Pleijel 参数核展开，其欧氏原型为卷三第 16.3 节的 Gauss 热核），当 $t\to 0^+$ 时，对角热核 $k_t(x,x)\in\operatorname{End}(E_x)$ 具有一致渐近展开
+以下设 $D$ 为 Dirac 型算子。由紧流形上二阶广义 Laplacian $D^2$ 的热核渐近理论（Minakshisundaram–Pleijel 参数核展开，其欧氏原型为卷三第 16.3 节的 Gauss 热核），当 $t\to 0^+$ 时，对角热核 $k_t(x,x)\in\operatorname{End}(E_x)$ 具有一致渐近展开
 
 $$
 k_t(x,x) \sim (4\pi t)^{-n/2} \sum_{j=0}^{\infty} a_j(x)\,t^j, \tag{19.12}
 $$
 
-其中系数 $a_j(x) \in \operatorname{End}(E_x)$ 完全由 $x$ 点处度规、联络与曲率张量的有限阶协变导数通过普适代数多项式决定（例如标量 Laplacian 有 $a_0=1$、$a_1=\frac{1}{6}\operatorname{Scal}$）。对 (19.12) 取超迹并在 $M$ 上积分，结合 McKean–Singer 公式 (19.10) 得到
+其中系数 $a_j(x) \in \operatorname{End}(E_x)$ 完全由 $x$ 点处度规、联络、零阶势及曲率张量的有限阶协变导数通过普适代数多项式决定（例如标量 Laplacian 有 $a_0=1$、$a_1=\frac{1}{6}\operatorname{Scal}$）。对 (19.12) 取超迹并在 $M$ 上积分，结合 McKean–Singer 公式 (19.10) 得到
 
 $$
 \operatorname{ind}(D^+) \sim (4\pi)^{-n/2} \sum_{j=0}^\infty t^{j - n/2}
@@ -512,9 +512,9 @@ $$
   \quad (t \to 0^+).
 $$
 
-由于左端为常数整数，右端一切含负幂 $t^{j-n/2}$（$j < n/2$）的奇异项积分必定全部消失，仅当 $n=2m$ 为偶数且 $j=m$ 时余下常数项 $\operatorname{ind}(D^+) = (4\pi)^{-m}\int_M \operatorname{str}(a_m(x))\,\mathrm{d}\operatorname{Vol}_g(x)$。顺便指出，若对式 (19.12) 不取超迹而取普通迹 $\operatorname{tr}(e^{-t\Delta}) \sim (4\pi t)^{-n/2}\sum_{j=0}^\infty t^j \int_M \operatorname{tr}(a_j(x))\,\mathrm{d}\operatorname{Vol}_g(x)$，其首项 $\int_M a_0 = \operatorname{Vol}(M)$ 经第 17.1 节 Karamata Tauber 定理即直接给出 Weyl 特征值渐近律，次项 $\int_M a_1 = \frac{1}{6}\int_M \operatorname{Scal}\,\mathrm{d}\operatorname{Vol}_g$ 则给出总标量曲率的谱不变量刻画——局部热核展开由此同时统领了谱几何与指标理论。
+由于左端为常数整数，右端一切含负幂 $t^{j-n/2}$（$j < n/2$）的奇异项积分必定全部消失，仅当 $n=2m$ 为偶数且 $j=m$ 时余下常数项 $\operatorname{ind}(D^+) = (4\pi)^{-m}\int_M \operatorname{str}(a_m(x))\,\mathrm{d}\operatorname{Vol}_g(x)$。顺便指出，对标量 Laplacian，若对式 (19.12) 不取超迹而取普通迹 $\operatorname{tr}(e^{-t\Delta}) \sim (4\pi t)^{-n/2}\sum_{j=0}^\infty t^j \int_M \operatorname{tr}(a_j(x))\,\mathrm{d}\operatorname{Vol}_g(x)$，其首项 $\int_M a_0 = \operatorname{Vol}(M)$ 经第 17.1 节 Karamata Tauber 定理即直接给出 Weyl 特征值渐近律，次项 $\int_M a_1 = \frac{1}{6}\int_M \operatorname{Scal}\,\mathrm{d}\operatorname{Vol}_g$ 则给出总标量曲率的谱不变量刻画——局部热核展开由此同时统领了谱几何与指标理论。
 
-从表面上看，系数 $a_m(x)$ 涉及高阶曲率导数，其复杂度随维数急剧增长；然而对几何 Dirac 算子而言，实际上连**逐点超迹** $\operatorname{str}(a_j(x))$ 对一切 $j < m$ 皆恒等于零，且 $j=m$ 时曲率导数项全部相消，仅留存 Chern–Weil 曲率多项式。这一现象在文献中常称为热核展开的**超迹抵消**（fantastic cancellations），构成了**局部指标定理**的核心：
+从表面上看，系数 $a_m(x)$ 涉及高阶曲率导数，其复杂度随维数急剧增长；然而对由相容联络构造的几何 Dirac 算子而言（下式以旋量丛扭转 $E$ 为例），实际上连**逐点超迹** $\operatorname{str}(a_j(x))$ 对一切 $j < m$ 皆恒等于零，且 $j=m$ 时曲率导数项全部相消，仅留存 Chern–Weil 曲率多项式。这一现象在文献中常称为热核展开的**超迹抵消**（fantastic cancellations），构成了**局部指标定理**的核心：
 
 $$
 \lim_{t\to 0^+} \operatorname{str}\bigl(k_t(x,x)\bigr)\,\mathrm{d}\operatorname{Vol}_g(x)
@@ -540,7 +540,7 @@ $$
 
 标准 Atiyah–Singer 指标定理要求流形无边且针对单个固定算子；当流形带有非空边界，或算子沿参数空间连续变动时，指标理论分别延伸出边界谱不对称修正项与 $K$-理论族指标两项核心推广。
 
-**带边流形与 APS 边界条件**：设 $(W^{2m}, g)$ 为紧定向偶数维带边黎曼流形，边界 $\partial W = Y^{2m-1}$，并设度规与向量丛在边界领口邻域 $Y\times[0,1)$（$u\in[0,1)$ 为内法向坐标）上呈乘积形式。在此领口上，手征扭转 Dirac 算子分解为
+**带边流形与 APS 边界条件**：设 $(W^{2m}, g)$ 为紧定向偶数维带边 Spin 黎曼流形，边界 $\partial W = Y^{2m-1}$，并设度规与扭转丛联络在边界领口邻域 $Y\times[0,1)$（$u\in[0,1)$ 为内法向坐标）上呈乘积形式。在此领口上，手征扭转 Dirac 算子分解为
 
 $$
 D^+ = \sigma\Bigl(\frac{\partial}{\partial u} + A\Bigr),
@@ -572,17 +572,17 @@ $$
 >   = \int_W \widehat{A}(\Omega^{TW})\,\operatorname{ch}(F^E) - \frac{h(A) + \eta(A)}{2}. \tag{19.14}
 > $$
 >
-> 特别地，应用于 $4k$ 维紧定向带边流形 $W^{4k}$ 上的符号差算子时，零模项自动与上同调边界贡献抵消，给出带边 **Hirzebruch 符号差亏格公式**：
+> 在一般 Clifford 模版本中，应用于 $4k$ 维紧定向带边流形 $W^{4k}$ 上的符号差算子时，零模项自动与上同调边界贡献抵消，给出带边 **Hirzebruch 符号差亏格公式**：
 >
 > $$
 > \sigma(W^{4k}) = \int_W \mathrm{L}(\Omega^{TW}) - \eta(A_{\mathrm{sig}}),
 > $$
 >
-> 其中 $A_{\mathrm{sig}}$ 是边界 $Y^{4k-1}$ 上的奇符号差算子（在偶次形式上取 $(-1)^{k+p+1}(*\mathrm{d} - \mathrm{d}*)$）。
+> 其中 $A_{\mathrm{sig}}$ 是边界 $Y^{4k-1}$ 上的奇符号差算子（在 $2p$ 次形式上取 $(-1)^{k+p+1}(*\mathrm{d} - \mathrm{d}*)$）。
 
-式 (19.14) 中整数指标减去局部积分恰锁定了约化 $\eta$-不变量 $\frac{h(A)+\eta(A)}{2}\bmod{\mathbb{Z}}$ 的几何意义：当边界度规连续形变而引起特征值穿越零点时，若计重数共有 $m_+$ 个特征值自负向正穿越零点、$m_-$ 个自正向负穿越零点，则 $\eta(A)$ 的净跳跃量等于两倍**谱流**（spectral flow），即 $2(m_+ - m_-) \in 2{\mathbb{Z}}$；特别在单个单重特征值穿越零点时跳跃恰为 $\pm 2$，而双向重数相抵时跳跃可为零。无论何种情形，$\frac{h(A)+\eta(A)}{2}\bmod{\mathbb{Z}}$ 始终随度规光滑变化，从而与 Chern–Simons 二次示性类直接相连。
+式 (19.14) 中局部积分减去整数指标恰锁定了约化 $\eta$-不变量 $\frac{h(A)+\eta(A)}{2}\bmod{\mathbb{Z}}$ 的几何意义：当边界度规连续形变而引起特征值穿越零点时，若计重数共有 $m_+$ 个特征值自负向正穿越零点、$m_-$ 个自正向负穿越零点，则 $\eta(A)$ 的净跳跃量等于两倍**谱流**（spectral flow），即 $2(m_+ - m_-) \in 2{\mathbb{Z}}$；特别在单个单重特征值穿越零点时跳跃恰为 $\pm 2$，而双向重数相抵时跳跃可为零。无论何种情形，$\frac{h(A)+\eta(A)}{2}\bmod{\mathbb{Z}}$ 始终随度规光滑变化，从而与 Chern–Simons 二次示性类直接相连。
 
-**参数族上的族指标定理**：现在设 $\pi\colon X\to B$ 是光滑纤维丛，底空间 $B$ 紧致，典型纤维 $Z$ 为偶数维闭流形，记铅直切丛为 $T^{\mathrm{vert}}X \coloneqq \ker(\mathrm{d}\pi)\subset TX$。给定 $X$ 上的扭转旋量丛 $S^\pm\otimes E$ 与一族沿每条纤维 $Z_b = \pi^{-1}(b)$ 作用的连续变分椭圆 Dirac 算子 $D = \{D_b^+\}_{b\in B}$。尽管单个维数 $\dim\ker D_b^+$ 与 $\dim\operatorname{coker} D_b^+$ 随 $b\in B$ 变化时可能发生跳跃（因此 $\ker D_b^+$ 未必直接拼成向量丛），但因两者的差局部稳定，借由在紧底空间 $B$ 上添加足够高秩的平凡丛对 $D_b^+$ 作稳定满射化后，形式差 $[\ker D] - [\operatorname{coker} D]$ 唯一确定了底空间复 $K$-群中的一个元素，称为**解析族指标** $\operatorname{ind}(D) \in K^0(B)$（当 $B=\mathrm{pt}$ 时 $K^0(\mathrm{pt})\cong{\mathbb{Z}}$ 即退化为单个整数指标）。
+**参数族上的族指标定理**：现在设 $\pi\colon X\to B$ 是光滑纤维丛，底空间 $B$ 紧致，典型纤维 $Z$ 为偶数维闭流形，记铅直切丛为 $T^{\mathrm{vert}}X \coloneqq \ker(\mathrm{d}\pi)\subset TX$。设铅直切丛带有 Spin 结构，给定 $X$ 上的扭转旋量丛 $S^\pm\otimes E$ 与一族沿每条纤维 $Z_b = \pi^{-1}(b)$ 作用的连续变分椭圆 Dirac 算子 $D = \{D_b^+\}_{b\in B}$。尽管单个维数 $\dim\ker D_b^+$ 与 $\dim\operatorname{coker} D_b^+$ 随 $b\in B$ 变化时可能发生跳跃（因此 $\ker D_b^+$ 未必直接拼成向量丛），但因两者的差局部稳定，借由在紧底空间 $B$ 上添加足够高秩的平凡丛对 $D_b^+$ 作稳定满射化后，形式差 $[\ker D] - [\operatorname{coker} D]$ 唯一确定了底空间复 $K$-群中的一个元素，称为**解析族指标** $\operatorname{ind}(D) \in K^0(B)$（当 $B=\mathrm{pt}$ 时 $K^0(\mathrm{pt})\cong{\mathbb{Z}}$ 即退化为单个整数指标）。
 
 > [!IMPORTANT] 定理 19.16（Atiyah–Singer 族指标定理）
 > 设 $\pi\colon X\to B$ 如上，记 $\pi_!\colon H^\bullet(X;{\mathbb{Q}})\to H^{\bullet-\dim Z}(B;{\mathbb{Q}})$ 为沿纤维 $Z$ 的积分映射（上同调推前）。则解析族指标的 Chern 示性标满足
@@ -592,7 +592,7 @@ $$
 >   = \pi_!\bigl(\widehat{A}(T^{\mathrm{vert}}X)\,\operatorname{ch}(E)\bigr) \in H^{\mathrm{even}}(B;{\mathbb{Q}}). \tag{19.15}
 > $$
 
-在 $0$ 次分量上，式 (19.15) 还原单条纤维的指标公式 (19.4)；在 $2$ 次分量上，它精确给出**指标行列式线丛** $\det(\operatorname{ind} D) \coloneqq \det(\ker D)\otimes\det(\operatorname{coker} D)^* \to B$ 的第一 Chern 类 $c_1(\det\operatorname{ind} D) = \bigl[\pi_!(\widehat{A}(T^{\mathrm{vert}}X)\operatorname{ch}(E))\bigr]_2$（其对偶 $\det(\ker D)^*\otimes\det(\operatorname{coker} D)$ 即 Quillen 行列式线丛，第一 Chern 类差一负号；在量子场论中精确刻画手征费米子的非微扰规范反常），而 Bismut 进一步借超联络（superconnection）曲率给出了式 (19.15) 在微分形式层的局部几何证明。
+在 $0$ 次分量上，式 (19.15) 还原单条纤维的指标公式 (19.4)；在 $2$ 次分量上，它精确给出**指标行列式线丛** $\det(\operatorname{ind} D) \coloneqq \det(\ker D)\otimes\det(\operatorname{coker} D)^* \to B$ 的第一 Chern 类 $c_1(\det\operatorname{ind} D) = \bigl[\pi_!(\widehat{A}(T^{\mathrm{vert}}X)\operatorname{ch}(E))\bigr]_2$（其对偶 $\det(\ker D)^*\otimes\det(\operatorname{coker} D)$ 即 Quillen 行列式线丛，第一 Chern 类差一负号；研究手征费米子的整体规范反常还需考察线丛联络的沿路平行移动），而 Bismut 进一步借超联络（superconnection）曲率给出了式 (19.15) 在微分形式层的局部几何证明。
 
 > [!NOTE] 热核分析证明与 $K$-理论拓扑证明的双重视角
 > Atiyah–Singer 指标定理之所以成为现代几何的枢纽，在于它拥有两条相得益彰的证明路线，打通了全卷几乎所有核心分支：
@@ -602,7 +602,7 @@ $$
 
 ## 19.4 数值实验：Gauss–Bonnet 刚性与超迹不变性
 
-本节用自包含的 `numpy`/`scipy` 数值实验验证本章两大核心机制：(1) 在单位球面 $S^2$、三轴椭球与环面 $T^2$ 上，对比连续高精度求积与多层级离散三角网格的 Gauss–Bonnet 积分，检验局部曲率密度的 $O(h^2)$ 收敛阶及全局拓扑和在任意粗糙网格下的精确刚性；(2) 在圆周 $S^1$ 的 Hardy 空间上构造带非平凡耦合势的 Toeplitz–Dirac 分次算子，经 Fourier 截断数值验证 McKean–Singer 超迹 $\operatorname{str}(e^{-t D^2})$ 在跨越 500 倍的时间尺度上恒等于解析指标 $\operatorname{ind}(D^+)$。
+本节用自包含的 `numpy`/`scipy` 数值实验验证本章两大核心机制：(1) 在单位球面 $S^2$、三轴椭球与环面 $T^2$ 上，计算连续积分，并在球面和环面上比较多层级离散三角网格的 Gauss–Bonnet 积分，检验局部曲率密度的 $O(h^2)$ 收敛阶及全局拓扑和在任意粗糙网格下的精确刚性；(2) 在圆周 $S^1$ 的 Hardy 空间上构造带非平凡耦合势的 Toeplitz–Dirac 分次算子，经与频移相配的 Fourier 截断演示 McKean–Singer 超迹 $\operatorname{str}(e^{-t D^2})$ 在跨越 500 倍的时间尺度上恒等于解析指标 $\operatorname{ind}(D^+)$。
 
 ——
 
@@ -757,8 +757,8 @@ for k in [0, 2]:
 上述脚本的实际运行输出如下：
 
 - **连续高精度 Gauss–Bonnet 积分**：单位球面 $S^2$ 得 $2.00000000000000$，三轴椭球 $(a,b,c)=(1.5,1.0,0.7)$ 得 $1.99999999999999$，环面 $T^2$ 得 $-0.00000000000001$，全部精确到 $10^{-14}$ 级别，直观展示拓扑积分对度规形变的绝对刚性。
-- **离散角亏与局部曲率收敛**：在球面细分网格（$32, 128, 512, 2048$ 个三角形）上，离散角亏总和 $\frac{1}{2\pi}\sum_v d(v)$ 在每一层级皆为 $2.0000000000000$（即便仅 32 个面亦无离散化误差），同时基于 Voronoi 对偶面积的局部曲率 $L^2$ 误差依次为 $6.716\times 10^{-1}, 1.790\times 10^{-1}, 4.578\times 10^{-2}, 1.154\times 10^{-2}$，每加密一倍误差缩小近 $4$ 倍（精确二阶收敛 $O(h^2)$）。在环面 $T^2$ 的 $N\times N$ 均匀网格（$N=16,32,64$）上，$\chi$ 依次为 $-1.10\times 10^{-14}, -3.80\times 10^{-14}, -1.61\times 10^{-13}$（纯舍入误差），最大局部曲率误差依次为 $1.6337\times 10^{-2}, 4.3651\times 10^{-3}, 1.1094\times 10^{-3}$，实测收敛阶由 $1.90$ 趋近 $1.98$（严格 $O(h^2)$）。
-- **圆周 $S^1$ 上的 McKean–Singer 超迹**：当 $k=0$（无频移）时，对 $t\in\{0.01,0.10,1.00,5.00\}$ 正负热迹同步从 $8.7894$ 衰减至 $0.0109$，超迹恒为 $0.0000000000$；当 $k=2$（缠绕数为 $-2$ 的 Toeplitz–Dirac 算子，带耦合势 $\varepsilon=0.3$）时，在 $t=0.01, 0.10, 1.00, 5.00$ 处 $(\operatorname{tr} e^{-tD^-D^+},\ \operatorname{tr} e^{-tD^+D^-})$ 依次为 $(8.8412, 6.8412)$、$(2.8609, 0.8609)$、$(2.0005, 0.0005)$、$(2.0000, 0.0000)$，尽管两项热迹随 $t$ 剧烈变化，但它们的差值 $\operatorname{str}(e^{-tD^2})$ 始终精确锁定于解析指标 $2.0000000000$。
+- **离散角亏与局部曲率收敛**：在球面细分网格（$32, 128, 512, 2048$ 个三角形）上，离散角亏总和 $\frac{1}{2\pi}\sum_v d(v)$ 在每一层级皆为 $2.0000000000000$（即便仅 32 个面亦无离散化误差），同时基于 Voronoi 对偶面积的局部曲率 $L^2$ 误差依次为 $6.716\times 10^{-1}, 1.790\times 10^{-1}, 4.578\times 10^{-2}, 1.154\times 10^{-2}$，每加密一倍误差缩小近 $4$ 倍（呈现二阶收敛趋势）。在环面 $T^2$ 的 $N\times N$ 均匀网格（$N=16,32,64$）上，$\chi$ 依次为 $-1.10\times 10^{-14}, -3.80\times 10^{-14}, -1.61\times 10^{-13}$（纯舍入误差），最大局部曲率误差依次为 $1.6337\times 10^{-2}, 4.3651\times 10^{-3}, 1.1094\times 10^{-3}$，实测收敛阶由 $1.90$ 趋近 $1.98$（接近二阶）。
+- **圆周 $S^1$ 上的 McKean–Singer 超迹**：当 $k=0$（无频移）时，对 $t\in\{0.01,0.10,1.00,5.00\}$ 正负热迹同步从 $8.7894$ 衰减至 $0.0109$，超迹恒为 $0.0000000000$；当 $k=2$（缠绕数为 $-2$ 的 Toeplitz–Dirac 算子，带耦合势 $\varepsilon=0.3$）时，在 $t=0.01, 0.10, 1.00, 5.00$ 处 $(\operatorname{tr} e^{-tD^-D^+},\ \operatorname{tr} e^{-tD^+D^-})$ 依次为 $(8.8412, 6.8412)$、$(2.8609, 0.8609)$、$(2.0005, 0.0005)$、$(2.0000, 0.0000)$，尽管两项热迹随 $t$ 剧烈变化，但它们的差值 $\operatorname{str}(e^{-tD^2})$ 始终精确锁定于解析指标 $2.0000000000$。这里无限维指标由符号 $e^{-ik\theta}(1+\varepsilon\cos\theta)$ 的缠绕数 $-k$ 给出，权重 $n+1$ 在相应 Sobolev 空间间是同构。代码按频移保留 $N$ 列、$N-k$ 行，有限矩阵的正奇异值自动配对，故超迹就是列数与行数之差 $k$。实验演示的是这种配对消去；若截成方阵，超迹就恒为零。
 
 ## 本章习题
 

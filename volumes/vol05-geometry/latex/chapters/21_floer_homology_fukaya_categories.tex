@@ -7,7 +7,7 @@
 \begin{intuition}[无限维回路空间上的 Morse 理论与伪全纯多边形代数]
   第~8 章介绍了辛流形、拉格朗日子流形、Gromov 非挤压定理与 Arnold 猜想导引，第~17 章建立了有限维流形上的 Morse 句柄理论与 Morse--Smale 复形。本章将这两条主线推进至现代辛拓扑的核心结构：
   \begin{itemize}[leftmargin=1.6em]
-    \item \textbf{伪全纯曲线与 Gromov 紧性}：借助与辛形式 $\omega$ 相容的近复结构 $J$，Cauchy--Riemann 方程 $\dbar_J u = 0$ 的解满足“Dirichlet 能量等于辛面积”恒等式；结合椭圆正则性、单调性引理与奇点移去定理，一致能量有界的曲线序列在 Gromov 拓扑下仅通过球面或圆盘气泡退化而紧致化。
+    \item \textbf{伪全纯曲线与 Gromov 紧性}：当近复结构 $J$ 与辛形式 $\omega$ 相容时，Cauchy--Riemann 方程 $\dbar_J u = 0$ 的解满足能量恒等式 $E(u) = \int_\Sigma u^*\omega$。固定定义域的拓扑型并给定能量上界后，曲线序列的共形结构退化可产生节点，能量集中可产生球面或圆盘气泡。
     \item \textbf{Hamiltonian 与 Lagrangian Floer 同调}：在可缩环路空间或两条横截 Lagrangian 子流形的路径空间上，辛作用泛函的 $L^2$-负梯度流恰为带微扰伪全纯圆柱或条带方程。Hamiltonian 情形（半正流形）中球面气泡具余维 $\ge 2$，不破坏 $\partial^2 = 0$，经 PSS 同构得出 $HF^*(M, H) \cong QH^*(M)$ 与 Arnold 猜想；Lagrangian 情形中余维 $1$ 圆盘气泡生成曲率障碍 $\mathfrak{m}_0$，须引入弱无障碍条件或 FOOO 边界形变消去障碍。
     \item \textbf{Fukaya $A_\infty$-范畴与正合三角}：计数带面积权重 $T^{\omega(u)}$ 的刚性伪全纯 $(k+1)$-边形得到高阶运算 $\mu^k$，Stasheff 结合多面体边界分解自动给出 $A_\infty$-关系（呼应卷一第~14、17 章与卷四第~16、20 章）；经扭曲复形与映射锥可将拉格朗日球面 Dehn 扭转表达为精确三角。在二维辛环面 $\T^2$ 上，乘积 $\mu^2$ 显式给出带特征的 Jacobi $\theta$-函数，直接通往卷八第~19 章同调镜像对称。
   \end{itemize}
@@ -33,7 +33,7 @@
 \end{definition}
 
 \begin{proposition}[能量--辛面积恒等式]\label{prop:ch21-energy}
-  设 $J \in \mathcal{J}(M, \omega)$，$g_J(v, w) = \omega(v, Jw)$。赋予 $\Sigma$ 任意共形相容度规，定义映射 $u : \Sigma \to M$ 的 Dirichlet 能量为 $E(u) \coloneqq \frac{1}{2}\int_\Sigma |\dd u|_{g_J}^2\,\dd\Vol_\Sigma$（在二维定义域上，该积分仅依赖共形类 $j$ 而与具体度规选取无关）。则恒有
+  设 $J \in \mathcal{J}(M, \omega)$，$g_J(v, w) = \omega(v, Jw)$。赋予 $\Sigma$ 任意共形相容度规，定义映射 $u : \Sigma \to M$ 的 Dirichlet 能量为 $E(u) \coloneqq \frac{1}{2}\int_\Sigma |\dd u|_{g_J}^2\,\dd\Vol_\Sigma$（在二维定义域上，该积分仅依赖共形类 $j$ 而与具体度规选取无关）。对有限能量映射恒有
   \begin{equation}\label{eq:ch21-energy-id}
     E(u) = \int_\Sigma u^*\omega + \int_\Sigma |\dbar_J u|_{g_J}^2\,\dd\Vol_\Sigma,
   \end{equation}
@@ -56,18 +56,21 @@
 \end{proof}
 
 \begin{lemma}[单调性引理与能量量子化]\label{lem:ch21-monotonicity}
-  设 $(M, \omega)$ 为闭辛流形，$J \in \mathcal{J}(M, \omega)$，且 $L \subset M$ 为闭 Lagrangian 子流形。存在常数 $C_0, r_0 > 0$（仅依赖 $(M, \omega, J, L)$ 的有界几何量），使得对任意真 $J$-全纯曲线 $u : (\Sigma, \partial\Sigma) \to (M, L)$ 及任意 $x = u(z_0) \in M$，只要 $0 < r < r_0$ 且边界 $\Sigma$ 满足 $u(\partial\Sigma \setminus u^{-1}(L)) \cap B_r(x) = \emptyset$（其中 $B_r(x)$ 为 $g_J$-测地球），就有局部面积下界
+  设 $(M, \omega)$ 为闭辛流形，$J \in \mathcal{J}(M, \omega)$，$L \subset M$ 为闭 Lagrangian 子流形。存在仅依赖于 $(M,\omega,J,L)$ 的常数 $C_0,r_0>0$，使得对任意定义在连通曲面上的非常值真 $J$-全纯映射 $u\colon(\Sigma,\partial\Sigma)\to(M,L)$、任意 $x\in u(\Sigma)$ 及 $0<r<r_0$，在 $g_J$-测地球 $B_r(x)$ 内均有面积下界
   \[
     \int_{u^{-1}(B_r(x))} u^*\omega \ge C_0 r^2.
   \]
   由此推得\textbf{能量量子化}：存在常数 $\hbar = \hbar(M, \omega, J, L) > 0$，使任意非常值闭 $J$-全纯球面 $v : S^2 \to M$ 或边界落于 $L$ 的非常值 $J$-全纯圆盘 $w : (\mathbb{D}, \partial\mathbb{D}) \to (M, L)$ 均满足 $E(v) \ge \hbar$ 与 $E(w) \ge \hbar$。
 \end{lemma}
 \begin{proof}[证明要点]
-  在 $x$ 附近的 Darboux 球内（当 $x \in L$ 时取 Weinstein 局部坐标使 $L$ 落为实线性子空间 $\R^n \subset \C^n$），将局部面积函数记为 $a(r) \coloneqq \int_{u^{-1}(B_r(x))} u^*\omega$。因 $u$ 为 $J$-全纯曲线，它在 $g_J$ 下是\textbf{共形极小浸入}（忽略孤立临界点）。对近欧氏情形（$J \equiv J_0$），用径向李雅普诺夫向量场 $Y = \frac{1}{2}\sum y^k\partial_{y^k}$ 得 $\omega = \dd(\iota_Y \omega)$，结合 Stokes 定理与共余面积公式得
+  先考虑球心 $x$ 在 $u(\partial\Sigma)$ 上，或球内没有边界像的情形。取以 $x$ 为原点的 Darboux 坐标，使 $g_J(0)$ 为欧氏度规，前一情形还可使 $L$ 局部化为 $\R^n\subset\C^n$。记 $\rho=|y|$，$Y=\frac12\sum_k y^k\partial_{y^k}$，则 $\lambda=\iota_Y\omega$ 满足 $\dd\lambda=\omega$，且在实平面上消失。记 $a(t)=\int_{\{\rho\circ u<t\}}u^*\omega$。由 Stokes 定理、共形性与余面积公式，对几乎所有充分小的 $t$ 有
   \[
-    a(r) = \int_{u^{-1}(\partial B_r(x))} \iota_Y\omega \le \frac{r}{2} \Len\bigl(u(\partial\Sigma_r)\bigr) \le \frac{r}{2} a'(r),
+    a(t)=\int_{\{\rho\circ u=t\}}u^*\lambda
+    \le \frac{t}{2}(1+Ct)\,a'(t).
   \]
-  故 $\frac{\dd}{\dd r}\bigl(r^{-2} a(r)\bigr) \ge 0$。令 $r \to 0^+$，由 $u$ 过球心 $x$ 且在孤立临界点处重数 $m \ge 1$ 得 $\lim_{r\to 0^+} r^{-2} a(r) = m\pi \ge \pi$（内点）或 $\ge m\pi/2$（边界点，因 $L$ 局部将球切半），即 $a(r) \ge \pi r^2$。一般曲率与非恒定 $J$ 情形引入指数误差项 $e^{Kr} r^{-2} a(r)$ 仍单调不减，在 $r < r_0$ 给出 $a(r) \ge C_0 r^2$。对于非常值紧曲线 $v$（无自由边界），若其直径 $< r_0$ 则局部 $\omega = \dd\lambda$（或对圆盘取 $\lambda|_L = 0$）迫使面积为零，矛盾；故必有某点 $x$ 使像集跨出 $B_{r_0/2}(x)$，代入即得 $\hbar \coloneqq C_0 (r_0/2)^2 > 0$。
+  这里用到 $g_J(y)=g_J(0)+O(\rho)$，故在 $\rho=t$ 上 $|\lambda|\le \frac{t}{2}(1+O(t))$、$|\dd\rho|\le 1+O(t)$。于是 $e^{2Ct}a(t)/t^2$ 单调不减。由局部首项 $z\mapsto vz^m$（$v\ne 0$），过球心的分支对极限密度 $\lim_{t\downarrow 0}a(t)/t^2$ 的贡献在内点为 $m\pi$，在边界点为 $m\pi/2$。由紧性可统一选取坐标半径和比较常数，换回测地球即得所需下界。
+
+  一般地，若 $B_{r/2}(x)$ 不遇边界像，就在此球应用内点估计。否则取 $x'\in B_{r/2}(x)\cap u(\partial\Sigma)$，在 $B_{r/2}(x')\subset B_r(x)$ 应用边界估计。两种情形均可取同一常数 $C_0>0$。令 $r=r_0/2$ 并用能量恒等式，即得 $\hbar=C_0r_0^2/4$。
 \end{proof}
 
 \begin{theorem}[椭圆正则性、奇点移去与 Gromov 紧性]\label{thm:ch21-gromov}
@@ -75,22 +78,24 @@
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
     \item \textbf{椭圆正则性}：若 $u \in W^{1, p}_{\mathrm{loc}}(\Sigma, M)$（$p > 2$，使 Sobolev 嵌入给出 $u$ 连续）弱满足 $\dbar_J u = 0$（并在 $\partial\Sigma$ 上满足 $u(\partial\Sigma) \subset L$），则 $u \in C^\infty(\Sigma, M)$。
     \item \textbf{奇点移去定理}：若 $u : \mathbb{D} \setminus \{0\} \to M$（或穿孔半圆盘 $\mathbb{D}_+ \setminus \{0\} \to (M, L)$，实轴落入 $L$）为有限能量（$E(u) < \infty$）的 $J$-全纯曲线，则 $u$ 连续且光滑延拓至原点 $0$。
-    \item \textbf{Gromov 紧性定理}：设 $u_\nu : (\Sigma_\nu, j_\nu) \to M$ 为一族一致能量有界（$E(u_\nu) \le E_0$）的闭 $J$-全纯曲线或带边界条件 $u_\nu(\partial\Sigma_\nu) \subset L$ 的 $J$-全纯曲线。则在经过子列筛选后，$u_\nu$ 在 \textbf{Gromov 拓扑}下收敛于一条带有限个球面气泡与圆盘气泡的节点 $J$-全纯稳定映射 $u_\infty : \Sigma_\infty \to M$，且总能量严格守恒：
+    \item \textbf{Gromov 紧性定理}：设 $u_\nu\colon(\Sigma_\nu,j_\nu)\to M$ 为一列稳定的 $J$-全纯映射（即保持映射的定义域自同构群有限），定义域为拓扑型固定的紧连通 Riemann 面，允许有边界且 $u_\nu(\partial\Sigma_\nu)\subset L$。若 $E(u_\nu)\le E_0$，则可取子列，经重参数化后在 \textbf{Gromov 拓扑}下收敛于稳定映射 $u_\infty\colon\Sigma_\infty\to M$。极限曲面允许有节点及有限个球面或圆盘气泡。记各分支上的映射为 $u_{\infty,\alpha}$，则能量与同调类满足
     \[
       \sum_\alpha E(u_{\infty, \alpha}) = \lim_{\nu \to \infty} E(u_\nu), \qquad
-      \sum_\alpha [u_{\infty, \alpha}] = [u_\nu].
+      \sum_\alpha [u_{\infty, \alpha}] = [u_\nu]\quad(\nu\gg 1).
     \]
   \end{enumerate}
 \end{theorem}
 \begin{proof}[证明要点]
   \textbf{(1)} 方程 $\partial_s u + J(u)\partial_t u = 0$ 的主符号恰为标准 Cauchy--Riemann 算子（椭圆，回调卷三第~16 章）；因 $p > 2$ 时 $W^{1,p}$ 在二维为 Banach 代数，$J(u) \in W^{1,p}$ 保证对微分作自举（bootstrapping）迭代提升至 $W^{k, p}$ 对一切 $k \ge 1$，由 Sobolev 嵌入即得 $C^\infty$。
 
-  \textbf{(2)} 改用圆柱坐标 $z = e^{-(s+it)}$（$s \in [0, \infty)$），有限能量等价于 $\int_0^\infty \int_{S^1} |\partial_s u|^2\,\dd t\,\dd s < \infty$。结合 $\varepsilon$-正则性估计（能量小于某阈值 $\varepsilon_0$ 的球上导数一致受控于 $C\sqrt{E}$），当 $s \to \infty$ 时尾部能量趋零迫使 $|\partial_s u(s, t)| \le C \sqrt{E([s-1, s+1]\times S^1)} \to 0$，由等周不等式推出指数衰减 $|\dd u(s, t)| \le C e^{-\delta s}$（$\delta \in (0, 1)$），转回圆盘坐标即得 $u \in W^{1, p}(\mathbb{D})$（$p > 2$），再调用 (1) 得原点光滑。
+  \textbf{(2)} 改用圆柱坐标 $z = e^{-(s+it)}$（$s \in [0, \infty)$），有限能量等价于 $\int_0^\infty \int_{S^1} |\partial_s u|^2\,\dd t\,\dd s < \infty$。结合 $\varepsilon$-正则性估计（能量小于某阈值 $\varepsilon_0$ 的球上导数一致受控于 $C\sqrt{E}$），当 $s \to \infty$ 时尾部能量趋零迫使 $|\partial_s u(s, t)| \le C \sqrt{E([s-1, s+1]\times S^1)} \to 0$，由等周不等式推出指数衰减 $|\dd u(s, t)| \le C e^{-\delta s}$（$\delta \in (0, 1)$），转回圆盘坐标有 $|\dd u(z)|=O(|z|^{\delta-1})$，故 $u \in W^{1, p}(\mathbb{D})$（取 $2<p<2/(1-\delta)$），再调用 (1) 得原点光滑。
 
-  \textbf{(3)} 若 $|\dd u_\nu|$ 一致有界，由 Arzel\`a--Ascoli 定理（卷三第~2 章）与椭圆先验估计立得 $C^\infty$ 收敛子列。若 $M_\nu \coloneqq \sup_{\Sigma_\nu} |\dd u_\nu| = |\dd u_\nu(z_\nu)| \to \infty$，在爆破点 $z_\nu$ 按尺度 $\varepsilon_\nu = M_\nu^{-1} \to 0$ 作重标度 $\tilde u_\nu(w) \coloneqq u_\nu(z_\nu + \varepsilon_\nu w)$（若 $z_\nu$ 到边界距离 $d_\nu$ 满足 $d_\nu/\varepsilon_\nu \to \infty$ 则定义域扩充为 $\C$，若 $d_\nu/\varepsilon_\nu$ 有界则扩充为上半平面 $\mathbb{H}_+$）。重标度后 $|\dd \tilde u_\nu| \le 1$、$|\dd \tilde u_\nu(0)| = 1$ 且因能量共形不变而保持 $E(\tilde u_\nu) \le E_0$。抽取紧致一致收敛极限 $\tilde u : \C \to M$（或 $\mathbb{H}_+ \to (M, L)$），其非常值（$|\dd \tilde u(0)| = 1$）且有限能量；由 (2) 移去无穷远奇点即得非常值 $J$-全纯球面（$S^2 = \C \cup \{\infty\}$）或圆盘（$\mathbb{D} \cong \mathbb{H}_+ \cup \{\infty\}$）。由引理~\ref{lem:ch21-monotonicity}，每个气泡至少带走能量 $\hbar > 0$，故爆破过程至多迭代 $\lfloor E_0/\hbar \rfloor$ 次即终止。同时若定义域共形类退化（颈部拉长），有限能量与指数衰减确保相邻分支在节点处连续拼接并守恒总能量与同调类。
+  \textbf{(3)} 固定亏格与边界分量数，必要时添加辅助标记点使定义域稳定。由 Deligne--Mumford 紧性，取子列并作重参数化后，定义域的共形结构在有限个退化颈部之外局部光滑收敛。在导数一致有界的区域，Arzel\`a--Ascoli 定理与椭圆估计给出映射的局部 $C^\infty$ 收敛。
+
+  在能量集中点附近选取局部导数峰值 $M_\nu=|\dd u_\nu(z_\nu)|\to\infty$，以 $M_\nu^{-1}$ 为尺度重标度。由局部导数估计和对角线法得到定义在 $\C$ 或半平面上的有限能量极限，视重标度后边界距 $z_\nu$ 是否趋于无穷而定。极限在基点的导数范数为 $1$，由 (2) 移去无穷远奇点便得到非常值球面或圆盘。由引理~\ref{lem:ch21-monotonicity}，这样的气泡至多有 $\lfloor E_0/\hbar\rfloor$ 个。取尽气泡后，长颈上的小能量衰减估计保证颈部能量与像的直径均趋于零，故相邻分支在节点处相接，能量与同调类相加。最后忘掉辅助标记并收缩不稳定的常值分支。
 \end{proof}
 
-\textbf{线性化 Fredholm 算子与一般 $J$ 横截性}。将 $\dbar_J$ 在解 $u$ 处线性化（使用 $g_J$ 的 Levi-Civita 联络或任意无挠联络 $\nabla$），得到一阶实线性 Cauchy--Riemann 型算子 $D_u : W^{1, p}(\Sigma, u^*TM) \to L^p(\Sigma, \Omega^{0,1}_\Sigma \otimes u^*TM)$，写成 $D_u\xi = (\nabla\xi)^{0,1} + \frac{1}{2}(\nabla_\xi J) \circ \dd u \circ j$。因主符号与标准 $\dbar$ 相同，$D_u$ 是 Fredholm 算子（卷三第~12 章）。由第~19 章 Riemann--Roch 指标定理：
+\textbf{线性化 Fredholm 算子与一般 $J$ 横截性}。设 $\Sigma$ 紧致，并在有边界时要求变分截面满足 $\xi|_{\partial\Sigma}\in u^*TL$。将 $\dbar_J$ 在解 $u$ 处线性化（使用 $g_J$ 的 Levi-Civita 联络或任意无挠联络 $\nabla$），得到一阶实线性 Cauchy--Riemann 型算子 $D_u : W^{1, p}(\Sigma, u^*TM) \to L^p(\Sigma, \Omega^{0,1}_\Sigma \otimes u^*TM)$，写成 $D_u\xi = (\nabla\xi)^{0,1} + \frac{1}{2}(\nabla_\xi J) \circ \dd u \circ j$。因主符号与标准 $\dbar$ 相同，$D_u$ 是 Fredholm 算子（卷三第~12 章）。由第~19 章 Riemann--Roch 指标定理：
 \begin{itemize}[leftmargin=1.6em]
   \item 若 $\Sigma$ 为亏格 $g$ 的闭 Riemann 面，则实指标为
   \[
@@ -98,7 +103,7 @@
   \]
   \item 若 $\Sigma = \mathbb{D}$ 且边界条件为 $u(\partial\mathbb{D}) \subset L$，则实指标由边界 Lagrangian 子空间环路 $t \mapsto T_{u(e^{it})} L \subset u^*TM$ 的 \term{Maslov 指标} $\mu(u) \in \Z$ 给出：$\ind_\R(D_u) = n + \mu(u)$。
 \end{itemize}
-若曲线 $u$ 是\term{单曲线}（somewhere injective，即存在内点 $z_0$ 使 $\dd u(z_0) \ne 0$ 且 $u^{-1}(u(z_0)) = \{z_0\}$），则由 Sard--Smale 定理（无限维版本，回调第~1.3 节），对 Baire 第二纲意义下一般 $J \in \mathcal{J}(M, \omega)$，$D_u$ 处处满射（横截正则），故模空间成为维数等于 $\ind_\R(D_u)$ 的光滑流形。然而\term{多覆叠球面}（如 $u = v \circ \varphi$，其中 $\deg\varphi = m \ge 2$ 且 $c_1(v) < 0$）破坏一般 $J$ 横截性，因为其预期维数 $2n + 2m c_1(v)$ 可能远低于底曲线 $v$ 所在模空间的维数 $2n + 2c_1(v)$；此时需借半正条件规避，或采用 Kuranishi 结构 / 虚拟基本循环（virtual perturbation）定义计数。
+若曲线 $u$ 是\term{单曲线}（somewhere injective，即存在内点 $z_0$ 使 $\dd u(z_0) \ne 0$ 且 $u^{-1}(u(z_0)) = \{z_0\}$），则由 Sard--Smale 定理（无限维版本，回调第~1.3 节），对 Baire 第二纲意义下一般 $J \in \mathcal{J}(M, \omega)$，$D_u$ 处处满射（横截正则），故固定复结构、保留参数的单曲线模空间在此处为维数 $\ind_\R(D_u)$ 的光滑流形。然而\term{多覆叠球面}（如 $u = v \circ \varphi$，其中 $\deg\varphi = m \ge 2$ 且 $c_1(v) < 0$）破坏一般 $J$ 横截性，因为其预期维数 $2n + 2m c_1(v)$ 可能远低于底曲线 $v$ 所在模空间的维数 $2n + 2c_1(v)$；此时需借半正条件规避，或采用 Kuranishi 结构 / 虚拟基本循环（virtual perturbation）定义计数。
 
 % ============================================================================
 \section{Hamiltonian 与 Lagrangian Floer 同调及障碍曲率}\label{sec:ch21-floer}
@@ -106,7 +111,7 @@
 
 \subsection{辛作用泛函、Hamiltonian Floer 同调与 Arnold 猜想}
 
-设 $(M, \omega)$ 为闭辛流形，$H : S^1 \times M \to \R$（$S^1 = \R/\Z$）为 $1$-周期光滑 Hamiltonian 函数，Hamiltonian 向量场 $X_{H_t}$ 由 $\iota_{X_{H_t}}\omega = -\dd H_t$（第~8.1 节）定义，其时间-$1$ 流记为 $\varphi_H^1 \in \Ham(M, \omega)$。假定 $\varphi_H^1$ 的全部不动点皆\term{非退化}（即对每个 $x \in \mathrm{Fix}(\varphi_H^1)$ 有 $\det(\dd\varphi_H^1(x) - I) \ne 0$，由紧性故仅有限个）。
+设 $(M, \omega)$ 为闭辛流形，$H : S^1 \times M \to \R$（$S^1 = \R/\Z$）为 $1$-周期光滑 Hamiltonian 函数，本章取 $\iota_{X_{H_t}}\omega=-\dd H_t$ 定义 Hamiltonian 向量场 $X_{H_t}$（相当于第~8.1 节中 $-H_t$ 的向量场），其时间-$1$ 流记为 $\varphi_H^1 \in \Ham(M, \omega)$。假定 $\varphi_H^1$ 的全部不动点皆\term{非退化}（即对每个 $x \in \mathrm{Fix}(\varphi_H^1)$ 有 $\det(\dd\varphi_H^1(x) - I) \ne 0$，由紧性故仅有限个）。
 
 \begin{definition}[辛作用泛函与 Floer 圆柱方程]\label{def:ch21-action}
   \idxtarget{idx:ch21-ham-floer}设 $\mathcal{L}_0 M$ 为 $M$ 中全体可缩光滑环路空间。考虑覆叠空间 $\widetilde{\mathcal{L}}_0 M$，其元素为加帽环路 $\tilde x = [x, \bar x]$（$x : S^1 \to M$，$\bar x : \mathbb{D} \to M$ 满足 $\bar x|_{\partial\mathbb{D}} = x$，等价关系 $[x, \bar x] \sim [x, \bar x']$ 当且仅当拼接球面 $A = \bar x \# (-\bar x') \in \pi_2(M)$ 满足 $\omega(A) = 0$ 且 $\langle c_1(TM), A\rangle = 0$；甲板群为 $\Gamma = \pi_2(M)/(\Ker[\omega] \cap \Ker c_1)$）。定义\term{辛作用泛函}
@@ -138,7 +143,7 @@
     = -\int_0^1 \omega\bigl(\xi(t), \dot x(t)\bigr)\,\dd t
     = \int_0^1 \omega\bigl(\dot x(t), \xi(t)\bigr)\,\dd t.
   \]
-  另一方面，按本卷第~8.1 节约定 $\iota_{X_{H_t}}\omega = -\dd H_t$，有
+  另一方面，按本章约定 $\iota_{X_{H_t}}\omega = -\dd H_t$，有
   \[
     \frac{\dd}{\dd\tau}\Big|_{\tau=0}\int_0^1 H_t(x_\tau(t))\,\dd t
     = \int_0^1 \dd H_t(\xi(t))\,\dd t
@@ -158,21 +163,21 @@
 \[
   \Lambda_{\mathrm{Nov}} \coloneqq \Bigl\{\sum_{i=0}^\infty a_i T^{\lambda_i} \;\Big|\; a_i \in \mathbb{F},\ \lambda_i \in \R,\ \lambda_i \to +\infty\Bigr\}
 \]
-（当考虑 $\Z$-分次或 $\Gamma$-作用时亦可取 $\Gamma$ 上按 $\omega(A) \to +\infty$ 完备化的群环 $\Lambda_\Gamma$）。Floer 复形 $CF^*(M, H)$ 由可缩非退化加帽轨道生成，其微分 $\partial$ 计数模去 $\R$-平移后 Fredholm 指标为 $1$ 的刚性 Floer 圆柱模空间 $\mathcal{M}(\tilde x_-, \tilde x_+)/\R$ 的带符号点数：
+（当考虑 $\Z$-分次或 $\Gamma$-作用时亦可取 $\Gamma$ 上按 $\omega(A) \to +\infty$ 完备化的群环 $\Lambda_\Gamma$）。采用上链约定，令 $|\tilde x|=\mu_{\mathrm{CZ}}(\tilde x)+n$，沿作用值趋于 $+\infty$ 的方向完备化。对每条可缩轨道选一个参考帽盘，重新加帽 $A$ 记作乘以群环中对应于 $-A$ 的元素；只保留奇偶分次时，可将此元素映为 $T^{-\omega(A)}$，再扩张系数到 $\Lambda_{\mathrm{Nov}}$。这样 $CF^*(M,H)$ 在该域上每条轨道只有一个生成元。微分 $\partial$ 计数 Fredholm 指标为 $1$、模去 $\R$-平移后为零维的刚性 Floer 圆柱模空间 $\mathcal{M}(\tilde x_-, \tilde x_+)/\R$ 的带符号点数：
 \[
   \partial \tilde x_+ \coloneqq \sum_{\mu_{\mathrm{CZ}}(\tilde x_-) - \mu_{\mathrm{CZ}}(\tilde x_+) = 1} \#\bigl(\mathcal{M}(\tilde x_-, \tilde x_+)/\R\bigr)\,\tilde x_-.
 \]
 
 \begin{theorem}[Floer 同调良定义性、PSS 同构与 Arnold 猜想]\label{thm:ch21-arnold}
-  \idxtarget{idx:ch21-arnold-conj}设 $(M, \omega)$ 为闭\term{半正}（weakly monotone）辛流形，即对任意 $A \in \pi_2(M)$，只要 $\omega(A) > 0$ 且 $c_1(A) \ge 3 - n$，就必有 $c_1(A) \ge 0$（例如 $\omega|_{\pi_2(M)} = 0$ 的辛非球流形、单调辛流形 $c_1 = \kappa[\omega]$ 及全部 $2n \le 6$ 维闭辛流形皆自动半正；一般闭辛流形需虚拟扰动理论）。则：
+  \idxtarget{idx:ch21-arnold-conj}取系数域 $\mathbb{F}=\Q$。设 $(M, \omega)$ 为闭\term{半正}（weakly monotone）辛流形，即对任意 $A \in \pi_2(M)$，只要 $\omega(A) > 0$ 且 $c_1(A) \ge 3 - n$，就必有 $c_1(A) \ge 0$（例如 $\omega|_{\pi_2(M)} = 0$ 的辛非球流形、单调辛流形 $c_1 = \kappa[\omega]$ 及全部 $2n \le 6$ 维闭辛流形皆自动半正；一般闭辛流形需虚拟扰动理论）。则：
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
     \item \textbf{$\partial^2 = 0$ 与 Hamiltonian 不变性}：对一般正则 $J_t$，指标差为 $2$ 的 $1$-维模空间 $\mathcal{M}(\tilde x_-, \tilde x_+)/\R$ 的 Gromov--Floer 紧致化边界恰由一次断裂的两段指标差 $1$ 圆柱组成：
     \[
       \partial\overline{\bigl(\mathcal{M}(\tilde x_-, \tilde x_+)/\R\bigr)}
       = \bigsqcup_{\mu_{\mathrm{CZ}}(\tilde y) - \mu_{\mathrm{CZ}}(\tilde x_+) = 1} \bigl(\mathcal{M}(\tilde x_-, \tilde y)/\R\bigr) \times \bigl(\mathcal{M}(\tilde y, \tilde x_+)/\R\bigr).
     \]
-    因紧致定向 $1$-维带边流形的带符号边界点数之和为零，故 $\partial^2 = 0$。进一步，任意连接 $(H_0, J_0)$ 与 $(H_1, J_1)$ 的正则 $s$-依赖延拓路径 $(H_s, J_s)$ 诱导链映射 $\Phi_{10} : CF^*(H_0, J_0) \to CF^*(H_1, J_1)$，而路径间同伦给出链同伦，故 \term{Hamiltonian Floer 上同调} $HF^*(M; \Lambda_{\mathrm{Nov}}) \coloneqq H^*(CF^*(M, H), \partial)$ 不依赖于 $(H, J)$。
-    \item \textbf{PSS 同构}（Piunikhin--Salamon--Schwarz）：计数“一端渐近于 $1$-周期轨道、另一端为封闭帽且落入 Morse 不稳定流形”的带尖峰半无限圆柱，给出自然环同构
+    因紧致定向 $1$-维带边流形的带符号边界点数之和为零，故 $\partial^2 = 0$。进一步，任意连接 $(H_0, J_0)$ 与 $(H_1, J_1)$ 的正则 $s$-依赖延拓路径 $(H_s, J_s)$（按上链约定，$s\to+\infty$ 时取数据 $0$，$s\to-\infty$ 时取数据 $1$） 诱导链映射 $\Phi_{10} : CF^*(H_0, J_0) \to CF^*(H_1, J_1)$，而路径间同伦给出链同伦，故 \term{Hamiltonian Floer 上同调} $HF^*(M; \Lambda_{\mathrm{Nov}}) \coloneqq H^*(CF^*(M, H), \partial)$ 不依赖于 $(H, J)$。
+    \item \textbf{PSS 同构}（Piunikhin--Salamon--Schwarz）：计数“一端渐近于 $1$-周期轨道、另一端封帽，帽尖落入 Morse 稳定流形”的带尖峰半无限圆柱，给出自然环同构
     \[
       \mathrm{PSS} : QH^*(M; \Lambda_{\mathrm{Nov}}) \;\xrightarrow{\ \sim\ }\; HF^*(M; \Lambda_{\mathrm{Nov}}),
     \]
@@ -184,11 +189,11 @@
   \end{enumerate}
 \end{theorem}
 \begin{proof}[证明要点（核心机制：为何半正性排除球面气泡）]
-  在 $1$-维 Floer 圆柱序列 $u_\nu \in \mathcal{M}(\tilde x_-, \tilde x_+)/\R$（$\mu_{\mathrm{CZ}}(\tilde x_-) - \mu_{\mathrm{CZ}}(\tilde x_+) = 2$）的 Gromov--Floer 紧致化中，除了圆柱断裂外，还可能出现能量 $\omega(A) > 0$ 的 $J_{t_0}$-全纯球面气泡 $v : S^2 \to M$，带走 Chern 指标 $2c_1(A)$ 后余下主圆柱 $u_0$ 的指标降为 $2 - 2c_1(A)$。记该气泡对应的约化单球面为 $v_{\mathrm{simp}}$（类 $B$，满足 $A = mB, m \ge 1$）。因 $v_{\mathrm{simp}}$ 为单曲线，对一般 $1$-参数族 $J_t$，其模空间及求值像在 $M$ 中的维数最多为 $(2n + 2c_1(B) - 6) + 2 + 1 = 2n + 2c_1(B) - 3$（含 $t_0 \in S^1$ 参数与去 $\PSL_2(\C)$ 重参数化）。欲使 $v_{\mathrm{simp}}$ 的像能与 $u_0$（模 $\R$-平移维数为 $2 - 2c_1(A) - 1 = 1 - 2c_1(A)$）的像在 $2n$ 维流形 $M$ 中横截相交，必有
+  在 $1$-维 Floer 圆柱序列 $u_\nu \in \mathcal{M}(\tilde x_-, \tilde x_+)/\R$（$\mu_{\mathrm{CZ}}(\tilde x_-) - \mu_{\mathrm{CZ}}(\tilde x_+) = 2$）的 Gromov--Floer 紧致化中，除了圆柱断裂外，还可能出现能量 $\omega(A) > 0$ 的 $J_{t_0}$-全纯球面气泡 $v : S^2 \to M$，带走 Chern 指标 $2c_1(A)$ 后余下主圆柱 $u_0$ 的指标降为 $2 - 2c_1(A)$。记该气泡对应的约化单球面为 $v_{\mathrm{simp}}$（类 $B$，满足 $A = mB, m \ge 1$）。因 $v_{\mathrm{simp}}$ 为单曲线，对一般 $1$-参数族 $J_t$，其带一个标记点的模空间及在 $S^1\times M$ 中的求值像维数至多为 $(2n + 2c_1(B) - 6) + 2 + 1 = 2n + 2c_1(B) - 3$（含 $t_0 \in S^1$ 参数与去 $\PSL_2(\C)$ 重参数化）。若主圆柱随 $s$ 非常值，其模去平移后的维数为 $1-2c_1(A)$。在附着点既要匹配像，又要匹配时间参数 $t_0$，故在 $S^1\times M$ 中横截相交要求
   \[
-    (1 - 2c_1(A)) + 2 + (2n + 2c_1(B) - 3) \ge 2n \iff c_1(B) \ge c_1(A).
+    (1 - 2c_1(A)) + 2 + (2n + 2c_1(B) - 3) \ge 2n+1 \iff 2c_1(B)-2c_1(A)\ge1.
   \]
-  若 $c_1(B) \le 0$，因一般 $1$-参数族 $J_t$ 下未参数化的单球面模空间维数为 $2n + 2c_1(B) - 6 + 1 = 2n + 2c_1(B) - 5$，其非空必迫使 $2n + 2c_1(B) - 5 \ge 0$，即整数 $c_1(B) \ge 3 - n$；由半正性假设 $\omega(B) > 0$ 蕴含 $c_1(B) \ge 0$，且若 $c_1(B) = 0$ 则求值像维数为 $2n - 3$（余维至少为 $3$，即使与圆柱求值像相交也至多余维 $2$ 发生，不会落在余维 $1$ 边界上；当 $c_1(B) > 0$ 时 $c_1(A) = m c_1(B) \ge 1$，使主圆柱指标 $2 - 2c_1(A) \le 0$，同样排除余维 $1$ 冒泡）。于是余维 $1$ 边界仅余圆柱断裂，结合 Floer 粘合定理即证 $\partial^2 = 0$。同伦延拓 $\Phi_{10}$ 满足 $\partial_1 \Phi_{10} = \Phi_{10} \partial_0$ 同理来自指标差 $1$ 延拓圆柱模空间的边界分解。最后 (3) 由代数基本事实 $\dim_{\Lambda_{\mathrm{Nov}}} H^*(CF^*) \le \rank_{\Lambda_{\mathrm{Nov}}} CF^*$ 与 (2) 中的同构立得。
+  然而，因一般 $1$-参数族 $J_t$ 下未参数化的单球面模空间维数为 $2n + 2c_1(B) - 6 + 1 = 2n + 2c_1(B) - 5$，其非空必迫使 $2n + 2c_1(B) - 5 \ge 0$，即整数 $c_1(B) \ge 3 - n$；由半正性假设 $\omega(B) > 0$ 蕴含 $c_1(B) \ge 0$，故 $c_1(A)=m c_1(B)\ge c_1(B)$，与上式矛盾。若有一树气泡，各分支的 Chern 数均非负，取直接附着的单球面与全树的总类作同样比较即可。若主圆柱与 $s$ 无关，则全树的 Chern 数为 $1$，直接附着的单球面求值像维数至多 $2n-1$，一般位置下与一维轨道图像在 $S^1\times M$ 中仍不相交。于是余维 $1$ 边界仅余圆柱断裂，结合 Floer 粘合定理即证 $\partial^2 = 0$。同伦延拓 $\Phi_{10}$ 满足 $\partial_1 \Phi_{10} = \Phi_{10} \partial_0$ 同理来自指标差 $1$ 延拓圆柱模空间的边界分解。最后 (3) 由代数基本事实 $\dim_{\Lambda_{\mathrm{Nov}}} H^*(CF^*) \le \rank_{\Lambda_{\mathrm{Nov}}} CF^*$ 与 (2) 中的同构立得。
 \end{proof}
 
 \subsection{Lagrangian Floer 同调、Maslov 指标与障碍曲率 \texorpdfstring{$\mathfrak{m}_0$}{m0}}
@@ -200,9 +205,9 @@
 （当 $L_0, L_1$ 装备平坦 $\U(1)$-线丛或一般局域系统 $\mathcal{E}_0, \mathcal{E}_1$ 时，还需附加沿边界弧平行移动的 holonomy 权重）。
 
 \begin{definition}[Maslov 指标、Lagrangian 分次与相对 Spin 定向]\label{def:ch21-maslov-grading}
-  \idxtarget{idx:ch21-maslov-index}设 $(M, \omega)$ 满足 $2c_1(TM, J) = 0$，从而复行列式线丛 $(\bigwedge^n_\C TM)^{\otimes 2}$ 存在无处为零的全局全纯截面 $\Omega^2$（如 Calabi--Yau 流形中的全纯体积形式，回调第~18.3 节）。对每个 Lagrangian 子流形 $L \subset M$，定义平方相角映射
+  \idxtarget{idx:ch21-maslov-index}设 $(M, \omega)$ 满足 $2c_1(TM, J) = 0$，从而典范线丛的平方 $(\bigwedge^{n,0}T^*M)^{\otimes 2}$ 存在无处为零的全局光滑截面 $\Omega^2$（如 Calabi--Yau 流形中全纯体积形式的张量平方，回调第~18.3 节）。对每个 Lagrangian 子流形 $L \subset M$，定义平方相角映射
   \[
-    \alpha_L : L \longrightarrow S^1 = \R/\Z, \qquad \alpha_L(p) \coloneqq \frac{1}{\pi}\arg\bigl(\Omega^2_p(e_1, \dots, e_n)\bigr) \pmod 1,
+    \alpha_L : L \longrightarrow S^1 = \R/\Z, \qquad \alpha_L(p) \coloneqq \frac{1}{2\pi}\arg\bigl(\Omega^2_p((e_1\wedge\cdots\wedge e_n)^{\otimes 2})\bigr) \pmod 1,
   \]
   其中 $(e_1, \dots, e_n)$ 为 $T_p L$ 的任意实基（换基时行列式平方为正实数，故 $\alpha_L$ 良定义）。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
@@ -211,19 +216,19 @@
     \[
       \deg(p) \coloneqq n + \tilde\alpha_1(p) - \tilde\alpha_0(p) - \sum_{j=1}^n \theta_j \;\in\; \Z.
     \]
-    此时连接 $y$ 到 $x$ 的任意 $J$-全纯条带 $u$ 的 Fredholm 指标精确等于 $\ind(u) = \deg(y) - \deg(x)$，使 $\mu^1$ 严格升阶 $+1$（否则仅有 $\Z/2$-分次，由交截符号决定）。
-    \item \textbf{相对 Spin 定向}：若 $L_0, L_1$ 配备相容的\term{相对 Spin 结构}（回调第~16.3 节，即 $w_2(TL_i)$ 等于某背景类 $\mathrm{st} \in H^2(M; \Z/2)$ 的限制且选定提升），则每个正则伪全纯条带或多边形模空间均获得典范相干定向，从而允许在任意特征域 $\mathbb{F}$（如 $\Q, \C$）上赋予 $\pm 1$ 符号；无相对 Spin 结构时须在 $\Z/2$ 系数上工作。
+    此时连接 $y$ 到 $x$ 的任意 $J$-全纯条带 $u$ 的 Fredholm 指标精确等于 $\ind(u) = \deg(y) - \deg(x)$，使 $\mu^1$ 严格升阶 $+1$（未选整数分次时，对定向子流形仍可由交截符号得到奇偶分次）。
+    \item \textbf{相对 Spin 定向}：若 $L_0, L_1$ 配备相容的\term{相对 Spin 结构}（回调第~16.3 节，即 $w_2(TL_i)$ 等于某背景类 $\mathrm{st} \in H^2(M; \Z/2)$ 的限制且选定提升），则每个正则伪全纯条带或多边形模空间均获得典范相干定向，从而允许在任意特征域 $\mathbb{F}$（如 $\Q, \C$）上赋予 $\pm 1$ 符号；未配备定向数据时可在 $\Z/2$ 系数上工作。
   \end{enumerate}
 \end{definition}
 
 \begin{pitfall}[盘冒泡与障碍曲率 $\mathfrak{m}_0$：$S^2$ 赤道与非赤道纬圆对比]
-  与闭圆柱仅出现余维 $\ge 2$ 的球面气泡不同，Lagrangian 条带的 $1$-维模空间边界会以\textbf{余维 $1$} 发生\term{边界圆盘冒泡}（disk bubbling）：当 $y = x$ 时，条带序列可退化为常值条带与一个过点 $x$ 的 Maslov 指标 $2$ 的 $J$-全纯圆盘（边界完全落在 $L_0$ 或 $L_1$ 上）的节点并集。记 $\mathfrak{m}_0(L_i) \in CF^2(L_i, L_i)$ 为经一般点 $p \in L_i$ 的全部 Maslov-$2$ 圆盘按面积与 holonomy 加权之计数（当其与单元 $\mathbf{1}_{L_i}$ 成比例，即 $\mathfrak{m}_0(L_i) = W(L_i)\cdot\mathbf{1}_{L_i}$ 时，称 $L_i$ 为\term{弱无障碍的}，$W(L_i) \in \Lambda_{\mathrm{Nov}}$ 称为 Landau--Ginzburg \term{超势}）。此时精确恒等式为
+  与闭圆柱仅出现余维 $\ge 2$ 的球面气泡不同，Lagrangian 条带的 $1$-维模空间边界会以\textbf{余维 $1$} 发生\term{边界圆盘冒泡}（disk bubbling）：当 $y = x$ 时，条带序列可退化为常值条带与一个过点 $x$ 的 Maslov 指标 $2$ 的 $J$-全纯圆盘（边界完全落在 $L_0$ 或 $L_1$ 上）的节点并集。记圆盘给出的曲率上链为 $\mathfrak{m}_0(L_i)\in CF^2(L_i,L_i)$。在下面的圆周例子中，它等于通过一般点的 Maslov-$2$ 圆盘按面积与 holonomy 加权的计数乘以单元（当其与单元 $\mathbf{1}_{L_i}$ 成比例，即 $\mathfrak{m}_0(L_i) = W(L_i)\cdot\mathbf{1}_{L_i}$ 时，称 $L_i$ 为\term{弱无障碍的}，$W(L_i) \in \Lambda_{\mathrm{Nov}}$ 称为 Landau--Ginzburg \term{超势}）。此时精确恒等式为
   \[
-    \bigl(\mu^1\bigr)^2(x) = \bigl(\mathfrak{m}_0(L_1) - \mathfrak{m}_0(L_0)\bigr)\,x
+    \bigl(\mu^1\bigr)^2(x) = \bigl(W(L_1) - W(L_0)\bigr)\,x
   \]
-  （右端取 $\mu^2$ 左/右乘作用）。在面积为 $4\pi$ 的单位球面 $(S^2, \omega)$ 上对比两类闭圆周（赋予 $S^1$ 标准 bounding Spin 结构与平坦 $\U(1)$-线丛 holonomy $\zeta \in \U(1)$；任意纬圆 $L_\theta = \{z = \cos\theta\}$ 将 $S^2$ 切为面积 $A_+ = 2\pi(1-\cos\theta)$ 与 $A_- = 2\pi(1+\cos\theta)$ 的北、南两球帽，分别对应过 $p \in L_\theta$ 的唯一一对 Maslov-$2$ 圆盘，边界定向相反）：
+  其中右端来自两端曲率上链的左、右乘作用。在面积为 $4\pi$ 的单位球面 $(S^2, \omega)$ 上对比两类闭圆周（取 $\mathbb F=\C$，选取使两球帽计数均为 $+1$ 的 Spin 结构，并赋予平坦 $\U(1)$-线丛 holonomy $\zeta \in \U(1)$；任意纬圆 $L_\theta = \{z = \cos\theta\}$ 将 $S^2$ 切为面积 $A_+ = 2\pi(1-\cos\theta)$ 与 $A_- = 2\pi(1+\cos\theta)$ 的北、南两球帽，分别对应过 $p \in L_\theta$ 的唯一一对 Maslov-$2$ 圆盘，边界定向相反）：
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{赤道 $L_{\pi/2}$}（$A_+ = A_- = 2\pi$）：其超势为 $W(\zeta) = \zeta T^{2\pi} + \zeta^{-1} T^{2\pi}$。自配对时 $(\mu^1)^2 = (W(\zeta) - W(\zeta))x = 0$；取小 Morse 微扰（一极大 $q = \mathbf{1}_L$、一极小 $p$），两条连接 $p$ 到 $q$ 的全纯条带给出 $\mu^1(p) = (\zeta T^{2\pi} - \zeta^{-1} T^{2\pi})\,q$。恰在 $\zeta = \pm 1$ 处（也正是 $W(z) = z + T^{4\pi}/z$ 的两个临界点），两项相消得 $\mu^1 = 0$ 且 $HF^*((L_{\pi/2}, \pm 1), (L_{\pi/2}, \pm 1)) \cong H^*(S^1; \Lambda_{\mathrm{Nov}}) \ne 0$（注意此时 $\mathfrak{m}_0 = \pm 2T^{2\pi}\mathbf{1}_L \ne 0$，属于弱无障碍而非 $\mathfrak{m}_0 = 0$），因而赤道不可被 Hamiltonian 同痕移离自身。
+    \item \textbf{赤道 $L_{\pi/2}$}（$A_+ = A_- = 2\pi$）：其超势为 $W(\zeta) = \zeta T^{2\pi} + \zeta^{-1} T^{2\pi}$。自配对时 $(\mu^1)^2 = (W(\zeta) - W(\zeta))x = 0$；在以普通上同调为底空间的自 Floer 复形中取 $q=\mathbf{1}_L$ 与 $H^1(S^1)$ 的生成元 $p$，两球帽的边界方向相反，给出 $\mu^1(p) = (\zeta T^{2\pi} - \zeta^{-1} T^{2\pi})\,q$。恰在 $\zeta = \pm 1$ 处（即 $z=\zeta T^{2\pi}$ 为 $W(z) = z + T^{4\pi}/z$ 的临界点），两项相消得 $\mu^1 = 0$ 且 $HF^*((L_{\pi/2}, \pm 1), (L_{\pi/2}, \pm 1)) \cong H^*(S^1; \Lambda_{\mathrm{Nov}}) \ne 0$（注意此时 $\mathfrak{m}_0 = \pm 2T^{2\pi}\mathbf{1}_L \ne 0$，属于弱无障碍而非 $\mathfrak{m}_0 = 0$），因而赤道不可被 Hamiltonian 同痕移离自身。
     \item \textbf{非赤道纬圆 $L_{\pi/3}$}（$A_+ = \pi, A_- = 3\pi$）：其超势为 $W(\zeta) = \zeta T^\pi + \zeta^{-1} T^{3\pi}$。尽管自配对仍满足 $(\mu^1)^2 = 0$，但微分 $\mu^1(p) = (\zeta T^\pi - \zeta^{-1} T^{3\pi})\,q$ 中的两项幂指数 $\pi \ne 3\pi$ 互异，对任意 $\zeta \in \U(1)$ 该系数都是 $\Lambda_{\mathrm{Nov}}$ 中的可逆元，故 $\mathbf{1}_L = q$ 为恰当元，$HF^*(L_{\pi/3}, L_{\pi/3}) = 0$。这与绕 $x$-轴旋转 $\pi$ 的 Hamiltonian 等距将 $L_{\pi/3}$ 完全推至 $L_{2\pi/3}$ 而不相交的事实一致。
   \end{enumerate}
   一般情形下，FOOO 理论引入\term{边界形变上链}（bounding cochain）$b \in CF^1(L, L)$（要求具正能量估值以保级数收敛）求解曲率 Maurer--Cartan 方程 $\sum_{k \ge 0} \mu^k(b, \dots, b) = W(L, b)\cdot\mathbf{1}_L$；满足 $W(L_0, b_0) = W(L_1, b_1)$ 的一对对象即恢复 $(\mu^1_{b_0, b_1})^2 = 0$。
@@ -235,7 +240,7 @@
 
 \subsection{\texorpdfstring{$A_\infty$}{A-infinity}-范畴公理与 Stasheff 多面体}
 
-回调卷一第~14、17 章（算畴与 $A_\infty$-增强）、卷四第~16 章（DGA）与第~20 章（Stasheff 结合多面体 $K_k$）。对于给定的无障碍（如满足 $[\omega]\cdot\pi_2(M, L) = 0$，或固定超势值 $W(L) = w$）闭辛流形 $(M, \omega)$，\term{Fukaya 范畴} $\mathcal{F}uk(M)$ 是一个 $\Lambda_{\mathrm{Nov}}$-线性\term{$A_\infty$-范畴}：
+回调卷一第~14、17 章（算畴与 $A_\infty$-增强）、卷四第~16 章（DGA）与第~20 章（Stasheff 结合多面体 $K_k$）。在闭辛流形 $(M, \omega)$ 中选取无障碍对象（如满足 $[\omega]\cdot\pi_2(M, L) = 0$），或选取超势值同为 $w$ 的弱无障碍对象，\term{Fukaya 范畴} $\mathcal{F}uk(M)$ 是一个 $\Lambda_{\mathrm{Nov}}$-线性\term{$A_\infty$-范畴}：
 \begin{itemize}[leftmargin=1.6em]
   \item \textbf{对象}：赋予相对 Spin 结构、分次与平坦 $\U(1)$-联络（或边界形变上链）的无障碍闭 Lagrangian 子流形 $L$；
   \item \textbf{态射空间}：分次自由 $\Lambda_{\mathrm{Nov}}$-模 $\hom(L_0, L_1) \coloneqq CF^*(L_0, L_1)$（若 $L_0, L_1$ 非横截，则引入相容的小 Hamiltonian 微扰数据使之横截）；
@@ -259,7 +264,7 @@
   假设对象族 $\{L_i\}$ 满足 $[\omega]\cdot\pi_2(M, L_i) = 0$（从而排除圆盘与球面气泡）且已选取正则相容扰动数据。则通过计数指标为 $2 - k$ 的刚性伪全纯 $(k+1)$-边形定义的运算 $\{\mu^k\}_{k \ge 1}$ 满足全部 $A_\infty$-关系~\eqref{eq:ch21-ainfty-rel}。
 \end{theorem}
 \begin{proof}[证明要点]
-  带 $k+1$ 个逆时针边界标记点的圆盘共形模空间 $\mathcal{M}_{0, k+1}$（模去 $\PSL_2(\R)$ 作用）维数为 $k - 2$，其 Deligne--Mumford--Stasheff 紧致化 $\overline{\mathcal{M}}_{0, k+1}$ 恰同胚于 $(k-2)$-维 Stasheff 结合多面体 $K_k$：余维 $1$ 边面一一对应于圆盘分裂为节点并集 $\mathbb{D}_1 \cup \mathbb{D}_2$（其中一盘携带连续输入 $z_{j+1}, \dots, z_{j+\ell}$ 与节点，另一盘携带其余输入、输出 $z_0$ 与节点，且两盘各自至少含 $3$ 个特殊点，对应 $2 \le \ell \le k - 1$）。
+  当 $k=1$ 时，关系由一维条带模空间的断裂给出。设 $k\ge 2$，带 $k+1$ 个逆时针边界标记点的圆盘共形模空间 $\mathcal{M}_{0, k+1}$（模去 $\PSL_2(\R)$ 作用）维数为 $k - 2$，其 Deligne--Mumford--Stasheff 紧致化 $\overline{\mathcal{M}}_{0, k+1}$ 恰同胚于 $(k-2)$-维 Stasheff 结合多面体 $K_k$：余维 $1$ 边面一一对应于圆盘分裂为节点并集 $\mathbb{D}_1 \cup \mathbb{D}_2$（其中一盘携带连续输入 $z_{j+1}, \dots, z_{j+\ell}$ 与节点，另一盘携带其余输入、输出 $z_0$ 与节点，且两盘各自至少含 $3$ 个特殊点，对应 $2 \le \ell \le k - 1$）。
 
   固定输入 $a_1, \dots, a_k$ 与输出 $y$，考虑预期维数为 $1$（即 $\ind(u) = 3 - k$）的模空间 $\mathcal{M}(y; a_k, \dots, a_1)$。由定理~\ref{thm:ch21-gromov} 与排除气泡假设，其紧致化为紧致定向 $1$-维带边流形，余维 $1$ 边界仅来自两类退化：(1) 定义域不变，而在某输入或输出尖点处发生一条指标 $1$ 的伪全纯条带断裂（分别对应 $\ell = 1$ 的 $\mu^{k}(\dots, \mu^1(a_{j+1}), \dots)$ 与 $\ell = k$ 的 $\mu^1(\mu^k(a_k, \dots, a_1))$）；(2) 定义域退化至 $\partial\overline{\mathcal{M}}_{0, k+1}$ 的某余维 $1$ 边面，分裂成一对指标分别为 $2 - \ell$ 与 $1 + \ell - k$ 的刚性多边形（对应 $2 \le \ell \le k - 1$ 的各项 $\mu^{k+1-\ell}(\dots, \mu^\ell(\dots), \dots)$）。由相对 Spin 相干定向算得符号为 $(-1)^{\|a_1\|+\cdots+\|a_j\|}$，边界带符号点数之和为零即证式~\eqref{eq:ch21-ainfty-rel}。
 \end{proof}
@@ -283,13 +288,13 @@
 \subsection{扭曲复形、Dehn 扭转正合三角与环面 \texorpdfstring{$\T^2$}{T2} 显式算例}
 
 \begin{definition}[扭曲复形、映射锥与分裂闭导出 Fukaya 范畴]\label{def:ch21-twisted}
-  \idxtarget{idx:ch21-twisted-complex}给定 $A_\infty$-范畴 $\mathcal{A}$，定义其\term{扭曲复形}（twisted complexes）范畴 $\mathrm{Tw}\,\mathcal{A}$：对象为有限形式直和 $X = \bigoplus_{i=1}^r L_i[n_i]$（$[n_i]$ 为分次平移）连同一个严格上三角矩阵 $\delta = (\delta_{ji}) \in \bigoplus_{j > i} \hom^1(L_i[n_i], L_j[n_j])$，满足广义 Maurer--Cartan 方程 $\sum_{k \ge 1} \mu^k(\delta, \dots, \delta) = 0$（因严格上三角故仅有限项非零）。特别地，给定闭态射 $f \in \hom^0(A, B)$，其\term{映射锥}为 $\mathrm{Cone}(f) \coloneqq \bigl(A[1] \oplus B,\, \begin{psmallmatrix} 0 & 0 \\ f & 0 \end{psmallmatrix}\bigr)$，构成三角化 $A_\infty$-范畴中的正合三角 $A \xrightarrow{f} B \to \mathrm{Cone}(f) \to A[1]$。再取 Karoubi（幂等元）分裂闭包，得到\term{分裂闭导出 Fukaya 范畴} $D^\pi\mathcal{F}uk(M)$。
+  \idxtarget{idx:ch21-twisted-complex}给定 $A_\infty$-范畴 $\mathcal{A}$，定义其\term{扭曲复形}（twisted complexes）范畴 $\mathrm{Tw}\,\mathcal{A}$：对象为有限形式直和 $X = \bigoplus_{i=1}^r L_i[n_i]$（$[n_i]$ 为分次平移）连同一个严格下三角矩阵 $\delta = (\delta_{ji}) \in \bigoplus_{j > i} \hom^1(L_i[n_i], L_j[n_j])$，满足广义 Maurer--Cartan 方程 $\sum_{k \ge 1} \mu^k(\delta, \dots, \delta) = 0$（因严格下三角故仅有限项非零）。特别地，给定闭态射 $f \in \hom^0(A, B)$，其\term{映射锥}为 $\mathrm{Cone}(f) \coloneqq \bigl(A[1] \oplus B,\, \begin{psmallmatrix} 0 & 0 \\ f & 0 \end{psmallmatrix}\bigr)$，构成三角化 $A_\infty$-范畴中的正合三角 $A \xrightarrow{f} B \to \mathrm{Cone}(f) \to A[1]$。对 $\mathcal A=\mathcal{F}uk(M)$，再取 $H^0(\mathrm{Tw}\,\mathcal A)$ 的 Karoubi（幂等元）分裂闭包，得到\term{分裂闭导出 Fukaya 范畴} $D^\pi\mathcal{F}uk(M)$。
 \end{definition}
 
-对任意闭 Lagrangian 球面 $S \subset (M, \omega)$（$\dim S = n \ge 2$ 或 $n = 1$ 的圆周），由 Weinstein 邻域定理其管状邻域辛同胚于余切丛 $T^*S^n$ 的零截面邻域。在 $T^*S^n \setminus S^n$ 上利用沿余球面规范测地流的径向 Hamiltonian $h(\|p\|)$（从 $h(0) = \pi$ 光滑降至支撑边界外的 $0$），可在球面邻域内支集地定义辛微分同胚——\term{广义 Dehn 扭转}（Dehn twist）$\tau_S \in \Symp(M, \omega)$（其把 $S$ 对径映回自身，且与 $\tau_S$ 同痕类无关）。
+对任意闭 Lagrangian 球面 $S \subset (M, \omega)$（$\dim S = n \ge 2$ 或 $n = 1$ 的圆周），由 Weinstein 邻域定理其管状邻域辛同胚于余切丛 $T^*S^n$ 的零截面邻域。固定球面的参数化，在 $T^*S^n \setminus S^n$ 上沿单位速度测地流行进时间 $\rho(\|p\|)$，其中光滑截断函数 $\rho$ 在零截面附近恒为 $\pi$、在邻域外为 $0$。在零截面附近恰为对径映射的余切提升，故可光滑延拓为支撑在该邻域内的辛微分同胚——\term{广义 Dehn 扭转}（Dehn twist）$\tau_S \in \Symp(M, \omega)$（其把 $S$ 对径映回自身，其辛同痕类与截断函数的选取无关）。
 
 \begin{theorem}[Seidel 正合三角与拉格朗日手术]\label{thm:ch21-seidel-triangle}
-  \idxtarget{idx:ch21-seidel-triangle}设 $S \subset (M, \omega)$ 为 Lagrangian 球面，$L$ 为 $\mathcal{F}uk(M)$ 中的任意对象。则在 $\mathrm{Tw}\,\mathcal{F}uk(M)$ 中存在典范正合三角
+  \idxtarget{idx:ch21-seidel-triangle}这里取正合情形：设 $M$ 为 Liouville 流形，$S$ 为带参数化的紧致正合 Lagrangian 球面，$L$ 为紧致正合 Lagrangian 子流形，二者配备相容的分次与定向数据。则在 $H^0(\mathrm{Tw}\,\mathcal{F}uk(M))$ 中存在典范正合三角
   \[
     \begin{tikzcd}
       HF^*(S, L) \otimes S \ar[rr, "\mathrm{ev}"] && L \ar[dl] \\
@@ -301,14 +306,14 @@
     \cdots \longrightarrow HF^*(S, L) \otimes HF^*(T, S) \xrightarrow{\ \mu^2\ } HF^*(T, L) \longrightarrow HF^*(T, \tau_S(L)) \longrightarrow \cdots.
   \]
 \end{theorem}
-（当 $L$ 与 $S$ 仅在单点横截相交时，$\tau_S(L)$ 恰 Hamiltonian 同痕于局部粘合颈管 $y_i = \varepsilon x_i/\|x\|^2$ 构造的\textbf{拉格朗日连通和（手术）} $L \# S$；在二维曲面情形 $\tau_S$ 退化为经典 Dehn 扭转，在 $D^\pi\mathcal{F}uk(M)$ 中诱导 Picard--Lefschetz 单值作用，亦为证明 Lefschetz 纤维化消失闭链生成定理的核心工具。此外，对非紧 Liouville 流形如余切丛 $T^*Q$，通过在柱端添加二次 Hamiltonian 绕转定义\term{缠绕 Fukaya 范畴} $\mathcal{W}(T^*Q)$，其单个余切纤维 $T_q^*Q$ 的自同态 $A_\infty$-代数拟同构于基空间底环路空间链代数 $C_{-*}(\Omega_q Q)$，并经由 Yoneda 嵌入连通 Heegaard Floer 拓扑不变量。）
+（当 $L$ 与 $S$ 仅在单点横截相交时，适当选择手术方向与颈部参数，可用局部粘合颈管构造的\textbf{拉格朗日连通和（手术）} $L \# S$ 表示 $\tau_S(L)$；在二维曲面情形 $\tau_S$ 退化为经典 Dehn 扭转，在 $D^\pi\mathcal{F}uk(M)$ 中诱导 Picard--Lefschetz 单值作用，亦为证明 Lefschetz 纤维化消失闭链生成定理的核心工具。此外，对非紧 Liouville 流形如余切丛 $T^*Q$，取闭连通底流形 $Q$ 和相容的背景类，通过在柱端添加二次 Hamiltonian 绕转定义\term{缠绕 Fukaya 范畴} $\mathcal{W}(T^*Q)$，其单个余切纤维 $T_q^*Q$ 的自同态 $A_\infty$-代数拟同构于基空间底环路空间链代数 $C_{-*}(\Omega_q Q)$。）
 
 \begin{example}[二维辛环面 $\T^2$ 上的 Polishchuk--Zaslow 三角形乘积与 Jacobi $\theta$-函数]\label{ex:ch21-torus-theta}
-  取平坦辛环面 $\T^2 = \R^2/\Z^2$，配备标准辛形式 $\omega = \alpha\,\dd x \wedge \dd y$（面积 $\alpha > 0$）与相容复结构 $J\partial_x = \partial_y$（万有覆叠为 $\C$）。考虑全部负整数斜率带平移的闭测地线（Lagrangian 圆周）
+  取平坦辛环面 $\T^2 = \R^2/\Z^2$，配备标准辛形式 $\omega = \alpha\,\dd x \wedge \dd y$（面积 $\alpha > 0$）与相容复结构 $J\partial_x = \partial_y$（万有覆叠为 $\C$）。考虑整数斜率带平移的闭测地线（Lagrangian 圆周）
   \[
     L_{m, b} \coloneqq \bigl\{\,(x, y) \in \T^2 \;\big|\; y \equiv -m x + b \pmod 1\,\bigr\} \qquad (m \in \Z,\ b \in \R/\Z).
   \]
-  （取负斜率记号 $-m$ 恰好使 $m_0 < m_1 < m_2$ 时三角形边界按 $L_0 \to L_1 \to L_2$ 严格逆时针排列。）因万有覆叠 $\R^2$ 中两条不平行直线至多交于一点且直线自身可缩，不存在任何非常值全纯双角形或全纯圆盘（$\mathfrak{m}_0 \equiv 0$，详见习题~21.1），故对任意 $m_0 \ne m_1$ 恒有
+  （取分次 $\tilde\alpha_m=-\arctan(m)/\pi$，则 $m_i<m_j$ 时从 $L_i$ 到 $L_j$ 的交点均为零次，非退化三角形的边界按 $L_0\to L_1\to L_2$ 逆时针排列。）因万有覆叠 $\R^2$ 中两条不平行直线至多交于一点且直线自身可缩，不存在任何非常值全纯双角形或全纯圆盘（$\mathfrak{m}_0 \equiv 0$，详见习题~21.1），故对任意 $m_0 \ne m_1$ 恒有
   \[
     \mu^1 = 0, \qquad HF^*(L_{m_0, b_0}, L_{m_1, b_1}) = CF^*(L_{m_0, b_0}, L_{m_1, b_1}) \cong \Lambda_{\mathrm{Nov}}^{|m_1 - m_0|}.
   \]
@@ -318,24 +323,24 @@
     x_{12} = -\frac{b_1 + n_1 - b_2 - n_3}{d_{12}}, \qquad
     x_{02} = -\frac{b_0 - b_2 - n_3}{d_{02}} = \frac{d_{01} x_{01} + d_{12} x_{12}}{d_{02}}.
   \]
-  因为 $p_{12} - p_{01}$ 斜率为 $-m_1$ 而 $p_{02} - p_{01}$ 斜率为 $-m_0$，且 $x_{02} - x_{01} = \frac{d_{12}}{d_{02}}(x_{12} - x_{01})$，围成三角形 $p_{02} \xrightarrow{L_0} p_{01} \xrightarrow{L_1} p_{12} \xrightarrow{L_2} p_{02}$ 的带符号辛面积恒为非负（严格逆时针定向）：
+  因为 $p_{12} - p_{01}$ 斜率为 $-m_1$ 而 $p_{02} - p_{01}$ 斜率为 $-m_0$，且 $x_{02} - x_{01} = \frac{d_{12}}{d_{02}}(x_{12} - x_{01})$，围成三角形 $p_{02} \xrightarrow{L_0} p_{01} \xrightarrow{L_1} p_{12} \xrightarrow{L_2} p_{02}$ 的带符号辛面积恒为非负（非退化时严格逆时针定向）：
   \[
     \Area(\Delta) = \frac{\alpha}{2}\det\begin{pmatrix} x_{12}-x_{01} & x_{02}-x_{01} \\ -m_1(x_{12}-x_{01}) & -m_0(x_{02}-x_{01}) \end{pmatrix}
     = \frac{\alpha}{2}\,\frac{d_{01} d_{12}}{d_{02}}\,(x_{12} - x_{01})^2 \ge 0.
   \]
-  特取 $(m_0, m_1, m_2) = (0, 1, 2)$（$d_{01} = d_{12} = 1, d_{02} = 2$，写 $n_1 = 0, n_3 = 2r + k$，$k \in \{0, 1\}, r \in \Z$）并置 $c \coloneqq 2b_1 - b_0 - b_2$，则 $x_{12} - x_{01} = 2r + k - c$，面积化为 $\alpha\bigl(r + \frac{k - c}{2}\bigr)^2$。于是 $\mu^2(e_{12}, e_{01}) = \sum_{k=0, 1} c_k\,e_{02}^{(k)}$ 的系数恰为带特征的 \textbf{Jacobi $\theta$-函数}（取 $q \coloneqq T^\alpha = e^{\pi i\tau}$，$\operatorname{Im}\tau > 0$）：
+  特取 $(m_0, m_1, m_2) = (0, 1, 2)$（$d_{01} = d_{12} = 1, d_{02} = 2$，写 $n_1 = 0, n_3 = 2r + k$，$k \in \{0, 1\}, r \in \Z$）并置 $c \coloneqq 2b_1 - b_0 - b_2$，则 $x_{12} - x_{01} = 2r + k - c$，面积化为 $\alpha\bigl(r + \frac{k - c}{2}\bigr)^2$。于是 $\mu^2(e_{12}, e_{01}) = \sum_{k=0, 1} c_k\,e_{02}^{(k)}$ 的系数恰为带特征的 \textbf{Jacobi $\theta$-函数}（在收敛的面积级数中取 $q \coloneqq T^\alpha = e^{2\pi i\tau}$，$\operatorname{Im}\tau > 0$）：
   \[
     c_k = \sum_{r \in \Z} q^{\bigl(r + \frac{k - c}{2}\bigr)^2} = \sum_{r \in \Z} q^{\bigl(r + \frac{k + c}{2}\bigr)^2}
-    = \vartheta\!\left[\begin{smallmatrix} (k+c)/2 \\ 0 \end{smallmatrix}\right]\!(0,\, \tau)
+    = \vartheta\!\left[\begin{smallmatrix} (k+c)/2 \\ 0 \end{smallmatrix}\right]\!(0,\, 2\tau)
   \]
-  （第二等式来自对 $k=0$ 取 $r \mapsto -r$、对 $k=1$ 取 $r \mapsto -r - 1$；若进一步在 $L_j$ 上赋予平坦 $\U(1)$ 联络 $e^{2\pi i\phi_j}$，则增加相位因子成为 $\vartheta\!\left[\begin{smallmatrix} (k+c)/2 \\ 0 \end{smallmatrix}\right]\!(z, \tau)$，其中 $z = 2\phi_1 - \phi_0 - \phi_2$）。对于四条严格递增斜率如 $(0, 1, 2, 3)$ 的直线（无非平凡 $\mu^3$），$A_\infty$-结合律 $\mu^2(\mu^2(a, b), c) = \mu^2(a, \mu^2(b, c))$ 精确等价于 Riemann 二次 $\theta$-加法恒等式，从而实现 Polishchuk--Zaslow 同调镜像等价 $\mathcal{F}uk(\T^2) \simeq D^b\mathrm{Coh}(E_\tau)$（将 $L_{m, b}$ 映为镜像椭圆曲线 $E_\tau$ 上 $m$ 次线丛 $\OO(m) \otimes \mathcal{L}_b$，直通卷八第~19 章）；反之，对非单调斜率顺序如 $(0, 1, 0, 1)$，四边形计数给出非平凡 $\mu^3$ Massey 乘积（详见习题~21.5）。
+  （第二等式来自对 $k=0$ 取 $r \mapsto -r$、对 $k=1$ 取 $r \mapsto -r - 1$；若进一步在 $L_j$ 上赋予平坦 $\U(1)$ 联络 $e^{2\pi i\phi_j}$，则沿三条边平行移动为第一式的各项乘以 $e^{2\pi i(r+(k-c)/2)z}$，得到 $\vartheta\!\left[\begin{smallmatrix} (k-c)/2 \\ 0 \end{smallmatrix}\right]\!(z,2\tau)$，其中 $z = 2\phi_1 - \phi_0 - \phi_2$）。对于四条参数 $m$ 严格递增如 $(0,1,2,3)$ 的直线（输入与输出交点全为零次，故 $\mu^3=0$），$A_\infty$-结合律 $\mu^2(\mu^2(a, b), c) = \mu^2(a, \mu^2(b, c))$ 精确等价于 Riemann 二次 $\theta$-加法恒等式，展示了 Polishchuk--Zaslow 同调镜像对应在态射乘积上的表现。取相应复系数与面积权重后，导出范畴层面的等价写作 $D^\pi\mathcal{F}uk(\T^2) \simeq D^b\mathrm{Coh}(E_\tau)$（将 $L_{m, b}$ 映为镜像椭圆曲线 $E_\tau$ 上 $m$ 次线丛 $\OO(m[0]) \otimes \mathcal{L}_b$，直通卷八第~19 章）；反之，对非单调斜率顺序如 $(0, 1, 0, 1)$，四边形计数给出非平凡 $\mu^3$ Massey 乘积（详见习题~21.5）。
 \end{example}
 
 \begin{example}[单调与非单调情形对比：$\CP^1$ 与 $\T^2$ 的 Fukaya 范畴特征]\label{ex:ch21-cp1-vs-t2}
   将 $\T^2$ 与单位面积为 $4\pi$ 的 $\CP^1 \cong S^2$ 并列对比，可直观呈现“无障碍”与“弱无障碍”两类 Fukaya 范畴的本质差异：
   \begin{itemize}[leftmargin=1.6em]
     \item $\T^2$ 满足 $c_1(T\T^2) = 0$ 且 $\pi_2(\T^2) = 0$，所有不可缩直线 Lagrangian $L_{m, b}$ 皆严格无障碍（$\mathfrak{m}_0 = 0$）且可赋予 $\Z$-分次；其镜像是光滑复椭圆曲线 $E_\tau$，属于紧 Calabi--Yau 镜像对称；
-    \item $\CP^1$ 满足 $c_1(T\CP^1) = 2[\mathrm{pt}]$（正单调 Fano 情形），不可缩圆周仅赤道 $L_{\pi/2}$ 配备 holonomy $\zeta = \pm 1$ 时非零（$HF^* \cong H^*(S^1; \Lambda_{\mathrm{Nov}})$），且分裂为两个超势特征值 $W = \pm 2T^{2\pi}$ 的正交分块 $\mathcal{F}uk(\CP^1) = \mathcal{F}uk_{+2T^{2\pi}} \oplus \mathcal{F}uk_{-2T^{2\pi}}$；其镜像是带超势函数 $W(z) = z + T^{4\pi}/z$ 的 Landau--Ginzburg 模型 $(\Lambda_{\mathrm{Nov}}^\times, W)$，两个临界点 $z = \pm T^{2\pi}$ 一一对应 $\CP^1$ 的两支赤道对象与量子上同调 $QH^*(\CP^1) \cong \Lambda_{\mathrm{Nov}}[H]/(H^2 - T^{4\pi})$ 的两枚幂等元。
+    \item $\CP^1$ 满足 $c_1(T\CP^1) = 2[\mathrm{pt}]$（正单调 Fano 情形），在各条纬圆中，仅赤道 $L_{\pi/2}$ 配备 holonomy $\zeta = \pm 1$ 时自 Floer 上同调非零（$HF^* \cong H^*(S^1; \Lambda_{\mathrm{Nov}})$），且分裂为两个超势特征值 $W = \pm 2T^{2\pi}$ 的正交分块 $\mathcal{F}uk(\CP^1) = \mathcal{F}uk_{+2T^{2\pi}} \oplus \mathcal{F}uk_{-2T^{2\pi}}$；其镜像是带超势函数 $W(z) = z + T^{4\pi}/z$ 的 Landau--Ginzburg 模型 $(\Lambda_{\mathrm{Nov}}^\times, W)$，两个临界点 $z = \pm T^{2\pi}$ 一一对应 $\CP^1$ 的两支赤道对象与量子上同调 $QH^*(\CP^1) \cong \Lambda_{\mathrm{Nov}}[H]/(H^2 - T^{4\pi})$ 的两枚本原幂等元。
   \end{itemize}
 \end{example}
 
@@ -403,23 +408,23 @@ print("(0,1,2,4) max assoc err =", np.max(np.abs(lhs2 - rhs2)))
   \begin{itemize}[leftmargin=1.4em]
     \item \textbf{从有限维 Morse 到无限维 Floer}。第~17 章 Morse 复形计有限维流形上梯度流线，本章 Floer 复形计 $\dbar_J u = 0$（或其微扰方程）的伪全纯圆柱/条带；在无坐标表述下，前者是实值函数 $f$ 的负梯度流，后者是辛作用泛函 $\mathcal{A}_H$ 在 $\widetilde{\mathcal{L}}_0 M$ 上的负梯度流。
     \item \textbf{气泡余维与代数变形}。闭曲面球面气泡在半正流形中余维 $\ge 2$，不破坏 Hamiltonian 情形 $\partial^2 = 0$；边界圆盘气泡余维为 $1$，产生曲率障碍 $\mathfrak{m}_0$（如 $\CP^1$ 上赤道弱无障碍而纬圆 $HF^* = 0$）。
-    \item \textbf{跨卷接口}。Fredholm 指标调用第~19 章与卷三第~12、16 章；相对 Spin 定向调用第~16 章；$A_\infty$-增强、算畴与 Stasheff 多面体分别呼应卷一第~14、17 章与卷四第~16、20 章；$\mathcal{F}uk(\T^2) \simeq D^b\mathrm{Coh}(E_\tau)$ 直接通往卷八第~19 章同调镜像对称。
+    \item \textbf{跨卷接口}。Fredholm 指标调用第~19 章与卷三第~12、16 章；相对 Spin 定向调用第~16 章；$A_\infty$-增强、算畴与 Stasheff 多面体分别呼应卷一第~14、17 章与卷四第~16、20 章；$D^\pi\mathcal{F}uk(\T^2) \simeq D^b\mathrm{Coh}(E_\tau)$ 直接通往卷八第~19 章同调镜像对称。
   \end{itemize}
 \end{masterbox}
 
 % ============================================================================
 \begin{exercises}
   \item \easy
-    设平坦辛环面 $\T^2 = \R^2 / \Z^2$ 配备标准相容复结构 $J$ 与两条非平行直线 $L_0, L_1$。利用万有覆叠 $\pi : \R^2 \to \T^2$ 与圆盘 $\mathbb{D}$ 的单连通性，证明不存在任何非常值 $J$-全纯双角形（连接 $x, y \in L_0 \cap L_1$ 且两边界分别落于 $L_0, L_1$），从而 $\mu^1 = 0$；同理证明不存在任何以 $L_0$ 为边界的非常值 $J$-全纯圆盘（故 $\mathfrak{m}_0(L_0) = 0$）。
+    设平坦辛环面 $\T^2 = \R^2 / \Z^2$ 配备标准相容复结构 $J$ 与两条非平行闭直线 $L_0, L_1$。利用万有覆叠 $\pi : \R^2 \to \T^2$ 与圆盘 $\mathbb{D}$ 的单连通性，证明不存在任何非常值 $J$-全纯双角形（连接 $x, y \in L_0 \cap L_1$ 且两边界分别落于 $L_0, L_1$），从而 $\mu^1 = 0$；同理证明不存在任何以 $L_0$ 为边界的非常值 $J$-全纯圆盘（故 $\mathfrak{m}_0(L_0) = 0$）。
 
   \item \easy
-    在面积为 $4\pi$ 的单位球面 $(S^2, \omega)$ 上，赋予闭圆周标准 bounding Spin 结构与平坦 $\U(1)$-线丛（holonomy $\zeta \in \U(1)$）。比较两类闭 Lagrangian 圆周：(a) 赤道 $L_{\pi/2}$，计算两球帽面积均为 $2\pi$，写出超势 $W(\zeta)$ 与自 Floer 微分 $\mu^1(p) = (\zeta T^{2\pi} - \zeta^{-1} T^{2\pi})\,q$，说明恰在 $\zeta = \pm 1$ 时 $L_{\pi/2}$ 弱无障碍且 $HF^*((L_{\pi/2}, \pm 1), (L_{\pi/2}, \pm 1)) \cong H^*(S^1; \Lambda_{\mathrm{Nov}}) \ne 0$；(b) 纬圆 $L_{\pi/3} = \{z = \frac{1}{2}\}$，计算两球帽面积为 $\pi$ 与 $3\pi$，验证对任意 $\zeta \in \U(1)$ 均有 $\zeta T^\pi - \zeta^{-1} T^{3\pi}$ 为 $\Lambda_{\mathrm{Nov}}$ 可逆元故 $HF^*(L_{\pi/3}, L_{\pi/3}) = 0$，并显式构造将 $L_{\pi/3}$ 推离自身的 Hamiltonian 等距。
+    在面积为 $4\pi$ 的单位球面 $(S^2, \omega)$ 上，采用正文中两球帽同取正号的 Spin 结构与平坦 $\U(1)$-线丛（holonomy $\zeta \in \U(1)$）。比较两类闭 Lagrangian 圆周：(a) 赤道 $L_{\pi/2}$，计算两球帽面积均为 $2\pi$，写出超势 $W(\zeta)$ 与自 Floer 微分 $\mu^1(p) = (\zeta T^{2\pi} - \zeta^{-1} T^{2\pi})\,q$，说明 $L_{\pi/2}$ 对所有 $\zeta$ 都弱无障碍，且恰在 $\zeta=\pm1$ 时 $HF^*((L_{\pi/2}, \pm 1), (L_{\pi/2}, \pm 1)) \cong H^*(S^1; \Lambda_{\mathrm{Nov}}) \ne 0$；(b) 纬圆 $L_{\pi/3} = \{z = \frac{1}{2}\}$，计算两球帽面积为 $\pi$ 与 $3\pi$，验证对任意 $\zeta \in \U(1)$ 均有 $\zeta T^\pi - \zeta^{-1} T^{3\pi}$ 为 $\Lambda_{\mathrm{Nov}}$ 可逆元故 $HF^*(L_{\pi/3}, L_{\pi/3}) = 0$，并显式构造将 $L_{\pi/3}$ 推离自身的 Hamiltonian 等距。
 
   \item \med
-    按定义~\ref{def:ch21-ainfty}（约定 $\mu^0 = 0$ 与约化度数 $\|a\| = |a| - 1$），显式展开 $k = 1, 2, 3$ 三条 $A_\infty$-关系。进一步证明：若在 $HF^*(L_0, L_1) \coloneqq \Ker\mu^1 / \Img\mu^1$ 上定义乘积 $[a_2] \cdot [a_1] \coloneqq (-1)^{|a_1|}[\mu^2(a_2, a_1)]$，则 (a) 该乘积在同调类上良定义；(b) 它在 $H^*(\mathcal{F}uk(M))$ 上严格满足结合律 $([a_3]\cdot[a_2])\cdot[a_1] = [a_3]\cdot([a_2]\cdot[a_1])$。
+    按定义~\ref{def:ch21-ainfty}（约定 $\mu^0 = 0$ 与约化度数 $\|a\| = |a| - 1$），显式展开 $k = 1, 2, 3$ 三条 $A_\infty$-关系。进一步证明：若对可复合的齐次 Floer 上同调类定义乘积 $[a_2] \cdot [a_1] \coloneqq (-1)^{|a_1|}[\mu^2(a_2, a_1)]$，则 (a) 该乘积在同调类上良定义；(b) 它在 $H^*(\mathcal{F}uk(M))$ 上严格满足结合律 $([a_3]\cdot[a_2])\cdot[a_1] = [a_3]\cdot([a_2]\cdot[a_1])$。
 
   \item \med
-    设 $(M, \omega)$ 为闭辛流形，$J$ 为 $\omega$-相容近复结构，$u : (\Sigma, j) \to M$ 是闭 Riemann 面到 $M$ 的 $J$-全纯曲线。(a) 利用命题~\ref{prop:ch21-energy} 证明若 $\omega$ 是恰当形式（$\omega = \dd\lambda$）或 $[u] = 0 \in H_2(M; \R)$，则 $u$ 必为常值映射（特别地，满足 $\omega|_{\pi_2(M)} = 0$ 的闭辛流形不含非常值 $J$-全纯球面）；(b) 对余切丛 $T^*Q$ 上的标准恰当辛形式 $\omega = -\dd\theta$，验证任何闭 Lagrangian 零截面 $Q$ 上不含非常值 $J$-全纯圆盘（$\mathfrak{m}_0(Q) = 0$）。
+    设 $(M, \omega)$ 为辛流形，$J$ 为 $\omega$-相容近复结构，$u : (\Sigma, j) \to M$ 是闭连通 Riemann 面到 $M$ 的 $J$-全纯曲线。(a) 利用命题~\ref{prop:ch21-energy} 证明若 $\omega$ 是恰当形式（$\omega = \dd\lambda$）或 $[u] = 0 \in H_2(M; \R)$，则 $u$ 必为常值映射（特别地，满足 $\omega|_{\pi_2(M)} = 0$ 的闭辛流形不含非常值 $J$-全纯球面）；(b) 对余切丛 $T^*Q$ 上的标准恰当辛形式 $\omega = -\dd\theta$，验证任何闭 Lagrangian 零截面 $Q$ 上不含非常值 $J$-全纯圆盘（$\mathfrak{m}_0(Q) = 0$）。
 
   \item \hard
     （\textbf{环面 $\T^2$ 上的四边平行四边形与非平凡 $\mu^3$ Massey 乘积}）在单位面积平坦辛环面 $\T^2 = \R^2 / \Z^2$（$\omega = \dd x \wedge \dd y$）上，取四条斜率为 $(0, 1, 0, 1)$ 的平移直线：

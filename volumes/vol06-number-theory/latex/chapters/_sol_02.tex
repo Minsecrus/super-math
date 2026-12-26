@@ -86,7 +86,7 @@
   &\le \bigl(xM(x) + xM(x)^2\bigr) - 2M(x)\bigl(xM(x) + O(x)\bigr) + xM(x)^2 \\
   &= xM(x) + O\bigl(x M(x)\bigr) = O(x\ln\ln x).
 \end{align*}
-因 $|M(x) - \ln\ln x| = O(1)$，由 $(a+b)^2\le 2a^2+2b^2$ 得 $\frac{1}{x}\sum_{n\le x}(\omega(n) - \ln\ln x)^2 = O(\ln\ln x)$（更精细的展开显示精确主项恰为 $x\ln\ln x$，由此配合 Chebyshev 不等式立刻推出著名的 Hardy--Ramanujan 正常阶定理：几乎所有 $n$ 均有 $\omega(n) = (1+o(1))\ln\ln n$）。
+因 $|M(x) - \ln\ln x| = O(1)$，由 $(a+b)^2\le 2a^2+2b^2$ 得 $\frac{1}{x}\sum_{n\le x}(\omega(n) - \ln\ln x)^2 = O(\ln\ln x)$（更精细的展开显示这个平均值的主项为 $\ln\ln x$，由此配合 Chebyshev 不等式立刻推出著名的 Hardy--Ramanujan 正常阶定理：几乎所有 $n$ 均有 $\omega(n) = (1+o(1))\ln\ln n$）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch2-5}]
@@ -112,7 +112,7 @@
 \]
 （其中积分与求和交换顺序因各项非负 $(t^{3k}-t^{3k+1})\ge 0$ 而受单调收敛定理严格保证。）
 
-\textbf{(2) 等差数列素数密度}：对 $q=4$，特征群仅有 $\chi_0, \chi_{-4}$ 两元素（$\varphi(4)=2$）。按定理~\ref{thm:ch2-l1-nonzero}(2)，因 $L(1+it, \chi_{-4}) \neq 0$（对 $t=0$ 更已直接算出 $\pi/4 > 0$），故
+\textbf{(2) 等差数列素数密度}：对 $q=4$，特征群仅有 $\chi_0, \chi_{-4}$ 两元素（$\varphi(4)=2$）。按定理~\ref{thm:ch2-l1-nonzero}(1)，有 $L(1+it, \chi_{-4}) \neq 0$（对 $t=0$ 更已直接算出 $\pi/4 > 0$）。由正交性得
 \[
   \vartheta(x; 4, 1) = \frac{\vartheta_{\chi_0}(x) + \vartheta_{\chi_{-4}}(x)}{2},
   \qquad

@@ -132,17 +132,12 @@ tree = build_finite_binary_tree(5, alive)
 branch = trace_branch(tree, 5)
 print("Tree size:", len(tree), "| Traced height-5 branch:", branch)
 
-# Verify an Aronszajn-like finite truncation: every node has height-h extension,
-# yet all nodes are pairwise almost-equal (illustrating coherent sequences over Q)
-def aronszajn_finite_level(n):
-    # Increasing rational sequences of length n in [0, 1)
-    # In true omega-1-Aronszajn construction, levels are indexed by countable ordinals
-    # and sequences are strictly increasing bounded sequences of rationals;
-    # at limit ordinals one preserves a tail-equivalence class so no cofinal branch exists.
-    return [(k / (n + 2)) for k in range(1, n + 1)]
-
-print("Sample coherent bounded Q-sequence at level 5:", aronszajn_finite_level(5))
-print("Why Konig fails at omega_1: levels are countable, not finite, so pigeonhole breaks at limits.")
+# Finite truncations of a tree with main branch 000... and short side branches
+for h in (3, 5, 8):
+    nodes = build_finite_binary_tree(h, {"0" * h} | {"0" * k + "1" for k in range(h)})
+    path = trace_branch(nodes, h)
+    assert len(path) == h + 1 and all(t in nodes for t in path)
+    print("Depth:", h, "branch:", path)
 \end{pythoncode}
-  该演示说明：在有限高度乃至 $\omega$-高度的有限分支树中，每个节点的后代集按有限个子节点划分，鸽巢原理保证必有至少一个子节点通达无限深处，从而递推得到一条无限分枝；而在 $\omega_1$-Aronszajn 树中，每层虽至多可数，但在可数极限层处需要从无穷多条路径中仅挑选可数个节点延拓，从而可通过“几乎一致的有理数递增序列”避免产生任何长度为 $\omega_1$ 的共尾分枝。
+  在有限截断中，每次选择仍有后代达到目标深度的孩子。对于高度为 $\omega$ 的有限分支树，若当前节点的后代可达任意有限深度，则至少有一个孩子也有这一性质，否则有限多个深度上界的最大值就给出了整棵子树的上界。从根开始递推，即得无限分枝。对于 $\omega_1$-树，即使能选出一条长为 $\omega$ 的链，也不能保证在第 $\omega$ 层有节点延伸这条链。例如在以严格递增有理数序列为节点的 Aronszajn 树构造中，各层只保留可数多个序列，而共尾分枝将给出从 $\omega_1$ 到 $\Q$ 的单射，这是不可能的。
 \end{solution}

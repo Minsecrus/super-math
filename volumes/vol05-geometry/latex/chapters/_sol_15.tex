@@ -124,7 +124,14 @@
 \[
   (\dd_A^+\circ \dd_A)\xi = P_+(\dd_A^2\xi) = P_+([F_A, \xi]) = [P_+(F_A), \xi] = [F_A^+, \xi] = 0.
 \]
-故 $0\to\Omega^0(M;\Ad P)\xrightarrow{\dd_A}\Omega^1(M;\Ad P)\xrightarrow{\dd_A^+}\Omega^2_+(M;\Ad P)\to 0$ 构成三项椭圆上链复形，称为 ASD 瞬子变形复形。几何上，单参数规范变换 $u_t = \exp(t\xi)$ 在 $A$ 处诱导出切向量 $\left.\frac{\dd}{\dd t}\right|_{t=0}(u_t^*A) = \dd\xi + [A,\xi] = \dd_A\xi$，故 $\Img\dd_A$ 正是规范轨道 $\Gau(P)\cdot A$ 在 $A$ 处的切空间；而 $\ker\dd_A^+$ 是所有保持一阶 ASD 条件的联络切向量。要使商空间 $H^1_A = \ker\dd_A^+ / \Img\dd_A$ 精确成为瞬子模空间 $\mathcal{M}_{\mathrm{ASD}} = \{F_A^+=0\}/\Gau(P)$ 在 $[A]$ 处的切空间，须满足两项正则性条件：第一，$A$ 不可约，即 $H^0_A = \ker\dd_A = 0$，保证规范群稳定子离散（在半单群如 $\SU(2)$ 下仅为群中心），从而规范商在 $[A]$ 附近不出现可约奇点；第二，$A$ 无障碍，即 $H^2_A = \Coker\dd_A^+ = 0$，保证线性化算子 $\dd_A^+$ 满射而消去 Kuranishi 障碍，使 Banach 隐函数定理确保任意一阶 ASD 变形均可积分为真实 ASD 联络族。在这两项条件下，$\mathcal{M}_{\mathrm{ASD}}$ 在 $[A]$ 邻域内光滑且 $T_{[A]}\mathcal{M}_{\mathrm{ASD}} \cong H^1_A$。
+这就得到一个上链复形。为证椭圆性，固定 $0\neq\zeta\in T_x^*M$，略去公共的伴随丛因子和符号约定中的 $i$。主符号序列为
+\[
+  0\to\R\xrightarrow{\;c\mapsto c\zeta\;} T_x^*M
+  \xrightarrow{\;a\mapsto P_+(\zeta\wedge a)\;} \Lambda^2_+T_x^*M\to 0.
+\]
+取定向标准正交余标架使 $\zeta=|\zeta|e^1$。第一箭头单射，第二箭头将 $e^1$ 映为零，将 $e^2,e^3,e^4$ 映为自对偶二形式空间的一组基。故符号序列正合，所得椭圆复形称为 ASD 瞬子变形复形。
+
+几何上，单参数规范变换 $u_t = \exp(t\xi)$ 在 $A$ 处诱导出切向量 $\left.\frac{\dd}{\dd t}\right|_{t=0}(u_t^*A) = \dd\xi + [A,\xi] = \dd_A\xi$，故 $\Img\dd_A$ 正是规范轨道 $\Gau(P)\cdot A$ 在 $A$ 处的切空间；而 $\ker\dd_A^+$ 是所有保持一阶 ASD 条件的联络切向量。要使商空间 $H^1_A = \ker\dd_A^+ / \Img\dd_A$ 精确成为瞬子模空间 $\mathcal{M}_{\mathrm{ASD}} = \{F_A^+=0\}/\Gau(P)$ 在 $[A]$ 处的切空间，须满足两项正则性条件：第一，$A$ 不可约，即 $H^0_A = \ker\dd_A = 0$，保证规范群稳定子离散（在 $\SU(n)$ 情形，由不可约性及 Schur 引理知稳定子恰为群中心），从而规范商在 $[A]$ 附近不出现可约奇点；第二，$A$ 无障碍，即 $H^2_A = \Coker\dd_A^+ = 0$，保证线性化算子 $\dd_A^+$ 满射而消去 Kuranishi 障碍，在 Coulomb 规范切片上应用 Banach 隐函数定理即知任意一阶 ASD 变形均可积分为真实 ASD 联络族。在这两项条件下，$\mathcal{M}_{\mathrm{ASD}}$ 在 $[A]$ 邻域内光滑且 $T_{[A]}\mathcal{M}_{\mathrm{ASD}} \cong H^1_A$。
 \end{solution}
 
 \begin{solution}[15.6]
@@ -195,7 +202,7 @@ print(f"k ={k:.10f} err={abs(k - 1.0):.3e}")
 
 \textbf{实测输出与解读}：
 \begin{itemize}
-  \item 在采样点 $(0.3,-0.5,0.7,0.2)$ 与 $(1.2,0.4,-0.8,0.9)$ 处，完整非阿贝尔曲率的自对偶残差分别为 $8.682\times 10^{-11}$ 与 $7.963\times 10^{-11}$，与解析模方 $48/(r^2+1)^4$ 的偏差为 $1.571\times 10^{-10}$ 与 $2.644\times 10^{-11}$（达到中心差分截断精度 $O(h^2)$）；若删去交换子 $[A_\mu, A_\nu]$，自对偶残差立刻增大至 $7.037\times 10^{-1}$ 与 $5.259\times 10^{-1}$，证实 BPST 瞬子是本质非阿贝尔解。
+  \item 在采样点 $(0.3,-0.5,0.7,0.2)$ 与 $(1.2,0.4,-0.8,0.9)$ 处，完整非阿贝尔曲率的自对偶残差分别为 $8.682\times 10^{-11}$ 与 $7.963\times 10^{-11}$，与解析模方 $48/(r^2+1)^4$ 的偏差为 $1.571\times 10^{-10}$ 与 $2.644\times 10^{-11}$（误差同时受中心差分截断与浮点舍入影响）；若删去交换子 $[A_\mu, A_\nu]$，自对偶残差立刻增大至 $7.037\times 10^{-1}$ 与 $5.259\times 10^{-1}$，证实 BPST 瞬子是本质非阿贝尔解。
   \item 径向数值积分给出 $\mathcal{YM}(A) = 39.4784176033$（与 $4\pi^2 = 39.4784176044$ 偏差 $1.017\times 10^{-9}$），拓扑荷 $k = 1.0000000000$（与整数 $1$ 偏差 $2.575\times 10^{-11}$），精确饱和了 BPS 拓扑能量下界。
 \end{itemize}
 \end{solution}

@@ -1,7 +1,7 @@
 # 第 8 章 根式可解、Kummer 理论、射有限群与实闭域
 
 > [!TIP] 从“能否用根号写出”到“能否写成平方和”
-> 第 7 章建立了有限 Galois 扩张的中间域与子群之间的反序对应。本章用这一对应回答几类具体问题：哪些复数可以用直尺圆规作出，哪些多项式方程可以用根式求解，哪些扩张由一个 $n$ 次根生成；随后把对应推广到无限扩张，并用纯代数的方式刻画“与实数域相像”的域。处理方式是一致的：把扩张的性质翻译为群的性质。可作图对应 Galois 闭包的群是 $2$-群，根式可解对应可解群，在基域含 $n$ 次单位根时由 $n$ 次根生成的扩张对应指数整除 $n$ 的交换群，无限扩张的中间域对应射有限群的闭子群，而实闭域恰是绝对 Galois 群为 ${\mathbb{Z}}/2$ 的域。
+> 第 7 章建立了有限 Galois 扩张的中间域与子群之间的反序对应。本章用这一对应回答几类具体问题：哪些复数可以用直尺圆规作出，哪些多项式方程可以用根式求解，哪些扩张由一个 $n$ 次根生成；随后把对应推广到无限扩张，并用纯代数的方式刻画“与实数域相像”的域。处理方式是一致的：把扩张的性质翻译为群的性质。可作图对应 Galois 闭包的群是 $2$-群，根式可解对应可解群，当基域含本原 $n$ 次单位根时，添加一个 $n$ 次根得到循环扩张，添加有限多个则得到指数整除 $n$ 的交换扩张，无限扩张的中间域对应射有限群的闭子群，而实闭域恰是绝对 Galois 群为 ${\mathbb{Z}}/2$ 的域。
 >
 >   在三大试水宇宙中，这些现象各有对应。算术的 ${\mathbb{Q}}(\sqrt d)$：二次域由 $d$ 在 ${\mathbb{Q}}^\times/{\mathbb{Q}}^{\times 2}$ 中的类唯一决定，这是 $n = 2$ 的 Kummer 理论；${\mathbb{Q}}(\sqrt d)$ 中范数为 $1$ 的元素都形如 $\beta/\sigma(\beta)$（$\sigma$ 为非平凡自同构），这是 Hilbert 定理 90，它给出二次曲线 $x^2 - dy^2 = 1$ 的有理参数化；${\mathbb{Z}}_p$ 与 $\widehat{{\mathbb{Z}}}$ 作为逆向极限出现在分圆域与有限域的 Galois 群中。几何的 $k[x_1, \dots, x_n]$：特征 $p$ 的函数域 ${\mathbb{F}}_p(t)$ 上方程 $y^p - y = t$ 给出 Kummer 理论无法描述的 $p$ 次循环扩张；实系数非负多项式能否写成平方和，是 Hilbert 第 17 问题。非交换线性的 $M_n(k)$：$n$ 次多项式的 Galois 群经置换矩阵嵌入 $\mathrm{GL}_n(k)$；Hilbert 定理 90 的矩阵形式 $H^1(G, \mathrm{GL}_n(L)) = 1$ 即向量空间的 Galois 下降；“多项式是平方和”等价于某个 Gram 矩阵半正定，这使检验问题可以交给半定规划。
 
@@ -156,7 +156,7 @@ $$
 > [!IMPORTANT] 命题 8.18
 > 设 $p$ 为素数。(1) $S_p$ 由任意一个对换与任意一个 $p$-循环生成。(2) 若 $f \in {\mathbb{Q}}[x]$ 不可约，次数为 $p$，且在 ${\mathbb{C}}$ 中恰有两个非实根，则 $G_f = S_p$。
 
-**证明.** (1) 重新编号使对换为 $(1\,2)$。$p$-循环 $\sigma$ 的某个幂把 $1$ 映到 $2$，因 $p$ 是素数它仍是 $p$-循环；再重新编号使之为 $(1\,2\,\cdots\,p)$。于是 $\sigma^k (1\,2) \sigma^{-k} = (k{+}1\ \ k{+}2)$，这些相邻对换生成 $S_p$。(2) 对根 $\alpha$，$p = [{\mathbb{Q}}(\alpha) : {\mathbb{Q}}]$ 整除 $|G_f|$，由 Cauchy 定理（第 2.1 节）$G_f$ 含 $p$ 阶元，而 $S_p$ 中的 $p$ 阶元只有 $p$-循环。复共轭限制在 ${\mathbb{Q}}_f \subset {\mathbb{C}}$ 上，交换两个非实根而固定其余根，是一个对换。由 (1)，$G_f = S_p$。 $\blacksquare$
+**证明.** (1) 重新编号使对换为 $(1\,2)$。在所给的 $p$-循环生成的群中，取将 $1$ 映到 $2$ 的幂 $\sigma$。因 $p$ 是素数，$\sigma$ 仍是 $p$-循环，沿它的轨道编号便有 $\sigma=(1\,2\,\cdots\,p)$。于是 $\sigma^k (1\,2) \sigma^{-k} = (k{+}1\ \ k{+}2)$，这些相邻对换生成 $S_p$。(2) 对根 $\alpha$，$p = [{\mathbb{Q}}(\alpha) : {\mathbb{Q}}]$ 整除 $|G_f|$，由 Cauchy 定理（第 2.1 节）$G_f$ 含 $p$ 阶元，而 $S_p$ 中的 $p$ 阶元只有 $p$-循环。复共轭限制在 ${\mathbb{Q}}_f \subset {\mathbb{C}}$ 上，交换两个非实根而固定其余根，是一个对换。由 (1)，$G_f = S_p$。 $\blacksquare$
 
 #### 例 8.19（$x^5 - 6x + 3$ 不能用根式求解）
 
@@ -393,7 +393,7 @@ $$
 \chi : \operatorname{Gal}({\mathbb{Q}}(\zeta_{p^\infty})/{\mathbb{Q}}) \xrightarrow{\sim} {\mathbb{Z}}_p^\times, \qquad \sigma(\zeta) = \zeta^{\chi(\sigma)} \ (\zeta \in \mu_{p^\infty}),
 $$
 
-  称为**分圆特征标**（cyclotomic character）。$p$ 为奇素数时 ${\mathbb{Z}}_p^\times \cong {\mathbb{Z}}/(p-1) \times {\mathbb{Z}}_p$（习题 8.5），${\mathbb{Q}}(\zeta_{p^\infty})$ 含唯一的子域 ${\mathbb{Q}}_\infty$ 使 $\operatorname{Gal}({\mathbb{Q}}_\infty/{\mathbb{Q}}) \cong {\mathbb{Z}}_p$。一般地，连续同态 $\operatorname{Gal}({\overline{\mathbb{Q}}}/{\mathbb{Q}}) \to \mathrm{GL}_n({\mathbb{Z}}_\ell)$ 称为 $\ell$-进 Galois 表示，$\chi$（与限制映射复合）是 $n = 1$、$\ell = p$ 的情形；第 13.3、18.3 节由平展上同调与椭圆曲线的挠点构造高维的例子。把所有分圆域合在一起，$\operatorname{Gal}({\mathbb{Q}}^{\mathrm{ab}}/{\mathbb{Q}}) \cong \widehat{{\mathbb{Z}}}^\times$，其中 ${\mathbb{Q}}^{\mathrm{ab}} = \bigcup_n {\mathbb{Q}}(\zeta_n)$ 由 Kronecker–Weber 定理是 ${\mathbb{Q}}$ 的最大交换扩张（陈述，见卷六第 1.3 节）。
+  称为**分圆特征标**（cyclotomic character）。$p$ 为奇素数时 ${\mathbb{Z}}_p^\times \cong {\mathbb{Z}}/(p-1) \times {\mathbb{Z}}_p$（习题 8.5），${\mathbb{Q}}(\zeta_{p^\infty})$ 含唯一的子域 ${\mathbb{Q}}_\infty$ 使 $\operatorname{Gal}({\mathbb{Q}}_\infty/{\mathbb{Q}}) \cong {\mathbb{Z}}_p$。一般地，连续同态 $\operatorname{Gal}({\overline{\mathbb{Q}}}/{\mathbb{Q}}) \to \mathrm{GL}_n({\mathbb{Z}}_\ell)$ 称为 $\ell$-进 Galois 表示，$\chi$（与限制映射复合）是 $n = 1$、$\ell = p$ 的情形；本卷第 12.3 节与卷六第 3.3 节分别从平展上同调与椭圆曲线的挠点构造高维的例子。把所有分圆域合在一起，$\operatorname{Gal}({\mathbb{Q}}^{\mathrm{ab}}/{\mathbb{Q}}) \cong \widehat{{\mathbb{Z}}}^\times$，其中 ${\mathbb{Q}}^{\mathrm{ab}} = \bigcup_n {\mathbb{Q}}(\zeta_n)$ 由 Kronecker–Weber 定理是 ${\mathbb{Q}}$ 的最大交换扩张（陈述，见卷六第 1.3 节）。
 
 > **注 8.44（射有限群的上同调与 Kummer 理论）**：
   对射有限群 $G$ 与离散 $G$-模 $M$（每个元素的稳定子群为开子群），用连续上链定义 $H^r(G, M)$；可以证明 $H^r(G, M) = \varinjlim_U H^r(G/U, M^U)$，$U$ 跑遍开正规子群，右边是第 6.1 节的有限群上同调经膨胀映射构成的正向极限。取极限，定理 8.25 给出 $H^1(G_K, (K^{\mathrm{sep}})^\times) = 1$。当 $\operatorname{char} K \nmid n$ 时，正合列 $1 \to \mu_n \to (K^{\mathrm{sep}})^\times \xrightarrow{x^n} (K^{\mathrm{sep}})^\times \to 1$ 的长正合列给出
@@ -447,7 +447,7 @@ $$
 
 **证明要点.** 存在性：在 $\bar K$ 中用 Zorn 引理取 $(K, P)$ 的极大有序代数扩张 $(R, P_R)$。有序域的序可以延拓到添加正元素平方根所得的扩张上，也可以延拓到任一奇数次扩张上，故由极大性，$R$ 的正元素都是平方、奇数次多项式都有根，即 $R$ 满足定理 8.48(2)。唯一性的关键是 Sturm 定理：它只用 $K$ 中的序就算出 $K[x]$ 中多项式在实闭包中的根的个数与相对位置，由此逐个元素地构造保序的 $K$-同构。 $\blacksquare$
 
-${\mathbb{Q}}$ 的实闭包是实代数数域 ${\overline{\mathbb{Q}}} \cap {\mathbb{R}}$。${\mathbb{Q}}(\sqrt 2)$ 的两个序的实闭包作为域都是 ${\overline{\mathbb{Q}}} \cap {\mathbb{R}}$，但作为 ${\mathbb{Q}}(\sqrt 2)$ 的扩张不同构：两种嵌入相差 $\sqrt 2 \mapsto -\sqrt 2$。实闭包依赖于序，而不仅依赖于域。实闭域不必阿基米德：在 Puiseux 级数域 $\bigcup_n {\mathbb{R}}((t^{1/n}))$ 中令 $t$ 为正无穷小，它是实闭域。Artin 与 Schreier 还证明了逆命题：若域 $K$ 的可分闭包 $K^{\mathrm{sep}}$ 是 $K$ 的有限非平凡扩张，则 $\operatorname{char} K = 0$，$K$ 实闭，且 $K^{\mathrm{sep}} = \bar K = K(\sqrt{-1})$（证明从略：用 Artin–Schreier 理论排除 $\operatorname{char} K$ 次的循环子扩张，用 Kummer 理论排除其余素数次的循环子扩张）。因此有限的绝对 Galois 群只能是平凡群或 ${\mathbb{Z}}/2$。
+${\mathbb{Q}}$ 的实闭包是实代数数域 ${\overline{\mathbb{Q}}} \cap {\mathbb{R}}$。${\mathbb{Q}}(\sqrt 2)$ 的两个序的实闭包作为域都是 ${\overline{\mathbb{Q}}} \cap {\mathbb{R}}$，但作为 ${\mathbb{Q}}(\sqrt 2)$ 的扩张不同构：两种嵌入相差 $\sqrt 2 \mapsto -\sqrt 2$。实闭包依赖于序，而不仅依赖于域。实闭域不必阿基米德：在 Puiseux 级数域 $\bigcup_n {\mathbb{R}}((t^{1/n}))$ 中令 $t$ 为正无穷小，它是实闭域。Artin 与 Schreier 还证明了逆命题：若域 $K$ 的可分闭包 $K^{\mathrm{sep}}$ 是 $K$ 的有限非平凡扩张，则 $\operatorname{char} K = 0$，$K$ 实闭，且 $K^{\mathrm{sep}} = \bar K = K(\sqrt{-1})$（证明从略）。因此有限的绝对 Galois 群只能是平凡群或 ${\mathbb{Z}}/2$。
 
 #### 例 8.50（单变量非负多项式是两个平方之和）
 
@@ -629,10 +629,10 @@ example : forall a : ZMod 5, Not (a ^ 5 - a - 1 = 0) := by decide
 ——
 
 > [!NOTE] 分类不变量账本与跨章联系
-> - **扩张的分类账本**：设 $\operatorname{char} K \nmid n$ 且 $\mu_n \subseteq K$，则 $\bar K$ 中指数整除 $n$ 的有限交换扩张由 $K^\times/K^{\times n}$ 的有限子群完全分类，$n$ 次循环扩张由其中的 $n$ 阶循环子群分类；特征 $p$ 下指数 $p$ 的交换扩张由 $K/\wp(K)$ 的有限子群分类。一般地 $K^\times/K^{\times n} \cong H^1(G_K, \mu_n)$。
-> - **低次 Galois 群与微分 Galois 理论**：不可约三次式的 Galois 群由“$D$ 是否为平方”决定；不可约四次式的 Galois 群由三元组（预解三次式的分解型、$D$ 是否为平方、$f$ 在 $F(\sqrt D)$ 上是否不可约）完全决定。可作图与根式可解分别由“Galois 群是 $2$-群”“Galois 群可解”刻画；线性微分方程的平行理论由 Picard–Vessiot 扩张与线性代数群 $\operatorname{Gal}_\partial(E/K)$（第 15.1 节）给出，Liouville 初等可解性等价于连通分支 $G^\circ$ 可解（Kolchin 定理）。
+> - **扩张的分类账本**：设 $\operatorname{char} K \nmid n$ 且 $\mu_n \subseteq K$，则 $\bar K$ 中指数整除 $n$ 的有限交换扩张由 $K^\times/K^{\times n}$ 的有限子群完全分类，$n$ 次循环扩张由其中的 $n$ 阶循环子群分类；去掉单位根假设，仍有 $K^\times/K^{\times n} \cong H^1(G_K, \mu_n)$。特征 $p$ 下，指数整除 $p$ 的有限交换扩张由 $K/\wp(K)$ 的有限子群分类。
+> - **低次 Galois 群与微分 Galois 理论**：在特征零的域上，不可约三次式的 Galois 群由“$D$ 是否为平方”决定；不可约四次式的 Galois 群由三元组（预解三次式的分解型、$D$ 是否为平方、$f$ 在 $F(\sqrt D)$ 上是否不可约）完全决定。尺规作图看正规闭包的 Galois 群是否为 $2$-群，根式求解看分裂域的 Galois 群是否可解；线性微分方程的平行理论由 Picard–Vessiot 扩张与线性代数群 $\operatorname{Gal}_\partial(E/K)$（第 15.1 节）给出，Liouville 初等可解性等价于连通分支 $G^\circ$ 可解（Kolchin 定理）。
 > - **无限扩张与序**：Galois 扩张的中间域与闭子群一一对应；有序域的实闭包由序唯一决定，实闭域由“绝对 Galois 群 $\cong {\mathbb{Z}}/2$”刻画；对形式实域 $K$，在每个序下都为正的元素恰为非零平方和。
-> - **本卷内的联系**：$H^1$ 的消失与第 6.1 节的群上同调；$H^2(\operatorname{Gal}(L/K), L^\times)$ 一般不为零，它同构于相对 Brauer 群 $\operatorname{Br}(L/K) = \operatorname{ker}(\operatorname{Br}(K) \to \operatorname{Br}(L))$（Brauer 群见第 4.2 节）；${\mathbb{Z}}_p$、Hensel 引理与 Kronecker–Weber 定理见卷六第 1.3 节；射有限群的 $\ell$-进表示见第 13.3、18.3 节；第 1.2 节的 Sylvester 惯性定理与 $W({\mathbb{R}}) \cong {\mathbb{Z}}$ 只用到 ${\mathbb{R}}^\times/{\mathbb{R}}^{\times 2} = \{\pm 1\}$ 与序，故对任意实闭域 $R$ 同样有 $W(R) \cong {\mathbb{Z}}$；柱形代数分解见第 17.2 节。
+> - **本卷内的联系**：$H^1$ 的消失与第 6.1 节的群上同调；$H^2(\operatorname{Gal}(L/K), L^\times)$ 一般不为零，它同构于相对 Brauer 群 $\operatorname{Br}(L/K) = \operatorname{ker}(\operatorname{Br}(K) \to \operatorname{Br}(L))$（Brauer 群见第 4.2 节）；${\mathbb{Z}}_p$、Hensel 引理与 Kronecker–Weber 定理见卷六第 1.3 节；射有限群的 $\ell$-进表示见本卷第 12.3 节与卷六第 3.3 节；第 1.2 节的 Sylvester 惯性定理与 $W({\mathbb{R}}) \cong {\mathbb{Z}}$ 只用到 ${\mathbb{R}}^\times/{\mathbb{R}}^{\times 2} = \{\pm 1\}$ 与序，故对任意实闭域 $R$ 同样有 $W(R) \cong {\mathbb{Z}}$；柱形代数分解见第 17.2 节。
 > - **跨卷联系**：实闭域的量词消去与 Tarski 判定定理见本卷第 17.2 节，二次方程的消去实例见卷二第 1 章；平方和、Gram 矩阵与 Positivstellensatz 层级通往卷十第 11 章的半定规划；逆向极限是卷一第 5 章意义下的极限。
 
 ## 本章习题

@@ -90,7 +90,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch4-5}]
-为每个顶点 $v\in V(G)$ 独立均匀随机地从其列表 $C(v)$ 中选取一个颜色 $X_v\in C(v)$（每个颜色被选中概率为 $1/L$）。对每条边 $e=uv\in E(G)$ 及任意共享颜色 $c\in C(u)\cap C(v)$，定义坏事件
+若 $D=0$，相邻顶点的列表互不相交，任意选色即可。下设 $D\ge1$。为每个顶点 $v\in V(G)$ 独立均匀随机地从其列表 $C(v)$ 中选取一个颜色 $X_v\in C(v)$（每个颜色被选中概率为 $1/L$）。对每条边 $e=uv\in E(G)$ 及任意共享颜色 $c\in C(u)\cap C(v)$，定义坏事件
 \[
   A_{e,c} \coloneqq \{X_u = c \text{ 且 } X_v = c\}.
 \]
@@ -110,7 +110,7 @@
 \]
 只要 $L \ge 2eD$，便有 $e\,p\,(d+1)\le 1$，对称 LLL 立即保证合法列表着色必然存在。
 
-在 Moser--Tardos 变量模型中，取独立变量集 $\{X_v\}_{v\in V}$，对称参数 $x_{e,c} = \frac{1}{d+1} = \frac{1}{2LD}$。每条边 $e$ 至多对应 $L$ 个共享颜色事件，全图坏事件总数 $m \le L|E|$。由定理~\ref{thm:ch4-moser-tardos}，期望总重采样步数为
+在 Moser--Tardos 变量模型中，取独立变量集 $\{X_v\}_{v\in V}$，用 $2LD-1$ 作为依赖度上界，取对称参数 $x_{e,c} = \frac{1}{2LD}$。每条边 $e$ 至多对应 $L$ 个共享颜色事件，全图坏事件总数 $m \le L|E|$。由定理~\ref{thm:ch4-moser-tardos}，期望总重采样步数为
 \[
   \E[N] \le m\cdot\frac{x}{1-x}
   \le L|E|\cdot \frac{1}{2LD - 1} = O\!\left(\frac{|E|}{D}\right) \le O(|E|).
@@ -129,8 +129,8 @@ impl Rng {
         self.0 = x; x
     }
     fn f64(&mut self) -> f64 {
-        let v = (self.next_u64() >> 11) as f64;
-        (v + 0.5) / ((1u64 << 53) as f64)
+        let v = (self.next_u64() >> 12) as f64;
+        (v + 0.5) / ((1u64 << 52) as f64)
     }
 }
 

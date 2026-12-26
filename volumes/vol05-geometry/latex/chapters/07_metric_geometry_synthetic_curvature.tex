@@ -3,7 +3,7 @@
 \begin{intuition}[把曲率从微分算子解放为三角形与最优传输]
 第~4--6 章将曲率刻画为 Levi-Civita 联络的二阶微分不变量。然而当把视野投向本书的四个核心试水标本时，光滑微分框架的边界立刻显现：单位球面 $S^2$ 上任何测地三角形都比欧氏平面中的同边长三角形“更胖”；平坦环面 $T^2$ 局部满足欧氏三角形恒等式，但大三角形会因非平凡环路而绕转；实射影空间 $\RP^n = S^n/\{\pm 1\}$ 作为等距商继承了曲率下界 $+1$；而令平坦环面 $S^1_1 \times S^1_\varepsilon$ 的细半径 $\varepsilon \to 0^+$，流形将塌缩为一维圆周 $S^1_1$，维数发生跃降。更一般地，一列满足一致 Ricci 曲率下界的 Riemann 流形在度量极限下可能退化为不再光滑的奇异空间，Christoffel 符号与曲率张量无从谈起。
 
-本章建立两套完全不依赖光滑坐标的“综合曲率”语言：其一是以常曲率模型平面 $M^2_k$ 中的比较三角形定义曲率上界 $\CAT(k)$ 与曲率下界 $\mathrm{CBB}(k)$ 的 Alexandrov 比较几何；其二是借助 Gromov--Hausdorff 距离度量“所有紧度量空间组成的空间”并建立预紧性；其三是以 2-Wasserstein 最优传输与熵泛函的位移凸性定义综合 Ricci 曲率界 $\CD(K,N)$，使 Bishop--Gromov 体积比较与 Bonnet--Myers 直径界在非光滑度量测度空间上得以延续。
+本章从三个角度研究不依赖光滑坐标的几何：其一是以常曲率模型平面 $M^2_k$ 中的比较三角形定义曲率上界 $\CAT(k)$ 与曲率下界 $\mathrm{CBB}(k)$ 的 Alexandrov 比较几何；其二是借助 Gromov--Hausdorff 距离度量“所有紧度量空间组成的空间”并建立预紧性；其三是以 2-Wasserstein 最优传输与熵泛函的位移凸性定义综合 Ricci 曲率界 $\CD(K,N)$，使 Bishop--Gromov 体积比较与 Bonnet--Myers 直径界在非光滑度量测度空间上得以延续。
 \end{intuition}
 
 % ============================================================================
@@ -136,13 +136,21 @@ d\bigl(H(x,t), H(y,s)\bigr)
 \end{theorem}
 
 \begin{proof}[证明概要]
-关键在于证明：在任意完备连通的局部 $\CAT(0)$ 空间 $X$ 中，固定基点 $x_0$，每个同伦类 $[\alpha] \in \pi_1(X; x_0, x)$ 中存在唯一的\term{局部测地线}（即每点小邻域内均为极小测地线的常速曲线），且该局部测地线关于终点在覆叠拓扑下连续依赖。
+固定 $p\in X$，将所有从 $p$ 出发的常速局部测地线 $\gamma\colon[0,1]\to X$ 组成的空间 $E_p$ 赋以一致距离，考察终点映射 $e(\gamma)=\gamma(1)$。
 
-步骤 1（局部测地线与 Birkhoff 缩短）：利用局部 $\CAT(0)$ 性，在每点小凸球内两点由唯一测地线相连且中点映射连续。给定任意定端点同伦类中的分段测地曲线，可交替在偶数段与奇数段中点之间重连唯一局部测地线（Birkhoff 曲线缩短过程）。由完备性与局部距离凸性，缩短列一致收敛到该同伦类中的唯一局部测地线。
+\textbf{终点的局部扰动。}沿 $\gamma$ 作足够细的 $m$ 等分，使每两个相邻小段都落在同一 $\CAT(0)$ 凸球内。起点固定，终点稍作移动，将各内分点同时替换为其两邻点的中点。由中点凸性，此操作保持各分点附近等半径的小闭球之积，且在加权距离
+\[
+  \max_{1\le j<m}\frac{d(x_j,y_j)}{\sin(j\pi/m)}
+\]
+下压缩比至多为 $\cos(\pi/m)<1$。完备性给出唯一不动点，连接相邻分点便得到唯一邻近的局部测地线。对两条足够接近的局部测地线 $\gamma,\eta\in E_p$，相应短段同处一个凸球，故 $t\mapsto d(\gamma(t),\eta(t))$ 局部凸，从而整体凸。于是
+\[
+  d(\gamma(t),\eta(t))\le t\,d(e(\gamma),e(\eta)).
+\]
+这说明 $e$ 是局部等距。取充分小的 $t>0$，比较两条起始段的长度，还得 $|\Len(\gamma)-\Len(\eta)|\le d(e(\gamma),e(\eta))$。
 
-步骤 2（局部等距覆叠）：以基点 $x_0$ 出发的全部局部测地线端点构成的空间（按同伦类标号）恰为万有覆叠 $\widetilde{X}$。对 $\widetilde{X}$ 中任意两条局部测地线 $\tilde{\gamma}_1, \tilde{\gamma}_2$，因局部满足 $\CAT(0)$ 距离凸性，函数 $f(t) \coloneqq d_{\widetilde{X}}(\tilde{\gamma}_1(t), \tilde{\gamma}_2(t))$ 局部凸（在足够小区间上满足中点凸性），从而在 $[0,1]$ 上整体凸。这立刻推出 $\widetilde{X}$ 中任意两点间局部测地线唯一且即为极小测地线。
+\textbf{覆叠与极小性。}一致极限仍是局部测地线，因为在极限曲线的每个短段附近都可在同一 $\CAT(0)$ 球内取极限，故 $E_p$ 完备。可求长道路的提升由局部等距保持长度，因完备性可延拓到终点。沿小凸球的径向测地线逐一提升，便得到各原像处互不相交的局部逆，故 $e$ 为覆叠。由 $\gamma(t)\mapsto\gamma(st)$（$0\le s\le1$）知 $E_p$ 可缩，故为万有覆叠。上一段的长度估计沿提升道路求和，说明每条局部测地线在其定端同伦类中最短。于是 $\widetilde X$ 中任意两点间存在唯一测地线。
 
-步骤 3（局部到整体三角形比较）：对 $\widetilde{X}$ 中任意测地三角形 $\triangle(pxy)$，用有限个小测地三角形将其剖分使每个小三角形都落于局部 $\CAT(0)$ 球内（先沿边 $[xy]$ 插入分点，再用局部测地线连向 $p$，递归细分直至每块直径小于局部 $\CAT(0)$ 半径）。对每个小三角形应用局部细瘦不等式，并通过 Alexandrov 拼接引理（若两个欧氏三角形沿公共边粘合后两相邻角之和 $\ge \pi$，拉直折边会增大对边或顶点距）逐层合并，即得大三角形 $\triangle(pxy)$ 满足整体 $\CAT(0)$ 不等式 \eqref{eq:ch7-cat-ineq}。
+\textbf{三角形比较。}沿连接两个终点的测地线逐段应用上述距离估计，得到同一起点的两条测地线在比例 $t$ 处的距离至多为终点距离的 $t$ 倍。现将三角形一边的中点连到对顶点，再把其余两边的中点分别连到第一个中点，最后平分第一条中线并将分点连到后两个中点。由上述估计和三角不等式，所得小三角形的直径至多为原来的一半。有限次细分后每块都落在某个 $\CAT(0)$ 球内。否则可逐层选出一列始终无法完成细分的子三角形，其顶点由直径的几何衰减和覆叠长度度量的完备性趋于同一点，与该点的局部比较矛盾。逐层逆用 Alexandrov 三角形拼接引理即可将局部 $\CAT(0)$ 比较合并为整体比较。
 \end{proof}
 
 \begin{example}[度量树与欧氏圆锥面]\label{ex:ch7-trees-and-cones}
@@ -166,7 +174,7 @@ d\bigl(H(x,t), H(y,s)\bigr)
 \end{pitfall}
 
 \begin{remark}[Finsler 度量：非内积型光滑长度空间]\label{rem:ch7-finsler}
-在黎曼流形与一般长度空间之间存在一类重要的光滑中间结构——\term{Finsler 流形}（Finsler manifold）。流形 $M$ 上的\term{Finsler 度量}是连续函数 $F\colon TM \to [0,\infty)$，满足：(1) 在去零切丛 $TM\setminus 0$ 上光滑；(2) 正一阶齐次：$F(x,\lambda v) = \lambda F(x,v)$（$\forall\lambda > 0$）；(3) 强凸性：基本张量 $g_{ij}(x,v) \coloneqq \frac{1}{2}\frac{\partial^2(F^2)}{\partial v^i\partial v^j}(x,v)$ 在 $TM\setminus 0$ 上处处正定（等价于每点切空间中的单位球 $\{v\in T_x M : F(x,v)\le 1\}$ 为严格凸体）。曲线弧长定义为 $L_F(\gamma) \coloneqq \int_a^b F(\gamma(t),\dot\gamma(t))\,\dd t$，诱导长度空间结构（若 $F(x,-v)\neq F(x,v)$，如带有漂移项的 Randers 度量 $F(x,v)=\sqrt{g_x(v,v)}+\beta_x(v)$，$|\beta|_g < 1$，则诱导非对称度量）。黎曼度量恰是 $g_{ij}(x,v)$ 不依赖方向 $v$ 的二次特例，而一般有限维 Banach 空间 $(\R^n,\|\cdot\|)$（Minkowski 空间）构成平坦 Finsler 几何模型，这正对应第~7.3 节 $\CD(K,N)$ 与 $\mathrm{RCD}(K,N)$ 的关键分水岭。
+在黎曼流形与一般长度空间之间存在一类重要的光滑中间结构——\term{Finsler 流形}（Finsler manifold）。流形 $M$ 上的\term{Finsler 度量}是连续函数 $F\colon TM \to [0,\infty)$，满足：(1) 在去零切丛 $TM\setminus 0$ 上光滑；(2) 正一阶齐次：$F(x,\lambda v) = \lambda F(x,v)$（$\forall\lambda > 0$）；(3) 强凸性：基本张量 $g_{ij}(x,v) \coloneqq \frac{1}{2}\frac{\partial^2(F^2)}{\partial v^i\partial v^j}(x,v)$ 在 $TM\setminus 0$ 上处处正定（因而每点切空间中的单位球 $\{v\in T_x M : F(x,v)\le 1\}$ 严格凸）。曲线弧长定义为 $L_F(\gamma) \coloneqq \int_a^b F(\gamma(t),\dot\gamma(t))\,\dd t$，诱导长度空间结构（若 $F(x,-v)\neq F(x,v)$，如带有漂移项的 Randers 度量 $F(x,v)=\sqrt{g_x(v,v)}+\beta_x(v)$，$|\beta|_g < 1$，则诱导非对称度量）。黎曼度量恰是 $g_{ij}(x,v)$ 不依赖方向 $v$ 的二次特例，而由光滑强凸范数赋予度量的 $(\R^n,\|\cdot\|)$ 构成平坦 Finsler 几何模型，这正对应第~7.3 节 $\CD(K,N)$ 与 $\mathrm{RCD}(K,N)$ 的关键分水岭。
 \end{remark}
 
 % ============================================================================
@@ -367,10 +375,10 @@ W_2(\mu_0, \mu_1)
     & K > 0,\; 0 < \theta < \pi\sqrt{N/K}, \\[8pt]
   t, & K = 0 \text{ 或 } \theta = 0, \\[4pt]
   \dfrac{\sinh\bigl(t\theta\sqrt{-K/N}\bigr)}{\sinh\bigl(\theta\sqrt{-K/N}\bigr)},
-    & K < 0,
+    & K < 0,\; \theta>0,
 \end{cases}
 \]
-（当 $K>0$ 且 $\theta \ge \pi\sqrt{N/K}$ 时令 $\sigma^{(t)}_{K,N}(\theta) \coloneqq +\infty$），并定义\term{曲率-维数变形系数}
+（当 $K>0$ 且 $\theta \ge \pi\sqrt{N/K}$ 时，取 $0<t<1$ 令 $\sigma^{(t)}_{K,N}(\theta) \coloneqq +\infty$；端点处统一取 $\sigma^{(0)}=0$、$\sigma^{(1)}=1$），并定义\term{曲率-维数变形系数}
 \[
 \tau^{(t)}_{K,N}(\theta)
 \coloneqq t^{1/N}\bigl(\sigma^{(t)}_{K,N-1}(\theta)\bigr)^{1-1/N}.
@@ -385,7 +393,7 @@ W_2(\mu_0, \mu_1)
 \end{align}
 \end{definition}
 
-当 $K = 0$ 时，$\tau^{(t)}_{0,N'}(\theta) \equiv t$，不等式 \eqref{eq:ch7-cd-kn} 退化为 R\'enyi 熵 $\mathcal{S}_{N'}(\mu_t|\mathfrak{m})$（或等价地 $H_{N',\mathfrak{m}}(\mu) \coloneqq N' + N'\mathcal{S}_{N'}(\mu|\mathfrak{m}) \ge 0$）沿 $W_2$-测地线的普通位移凸性。由对数极限 $\lim_{N'\to\infty} N'(1 - r^{-1/N'}) = \ln r$ 可知，任何 $\CD(K, N)$ 空间必满足 $\CD(K, \infty)$。
+当 $K = 0$ 时，$\tau^{(t)}_{0,N'}(\theta) \equiv t$，不等式 \eqref{eq:ch7-cd-kn} 退化为 R\'enyi 熵 $\mathcal{S}_{N'}(\mu_t|\mathfrak{m})$（或等价地 $H_{N',\mathfrak{m}}(\mu) \coloneqq N' + N'\mathcal{S}_{N'}(\mu|\mathfrak{m})$）沿 $W_2$-测地线的普通位移凸性。由对数极限 $\lim_{N'\to\infty} N'(1 - r^{-1/N'}) = \ln r$ 可知，任何 $\CD(K, N)$ 空间必满足 $\CD(K, \infty)$。
 
 为何最优传输下的熵凸性恰好捕捉了 Ricci 曲率张量？下面定理及其 Jacobian 凹性推导揭示了这一直接联系。
 
@@ -438,21 +446,21 @@ U'(t) + U(t)^2 + R(t) = 0.
 \end{theorem}
 
 \begin{proof}
-(1) 证明脉络：对极限空间中的 $\mu_0, \mu_1 \in \mathcal{P}_2(X)$，沿 $\varepsilon_i$-等距的近似逆拉回并适当光滑化，在 $X_i$ 上取出满足 \eqref{eq:ch7-cd-kn} 的最优动态传输计划 $\Pi_i$。由于曲线空间上紧致性（广义 Arzel\`a--Ascoli 引理），$(f_i)_*\Pi_i$ 存在弱-$*$ 收敛子列 $\Pi$ 给出 $X$ 中的 $W_2$-测地线 $\{\mu_t\}$。关键分析事实在于：作为凸函数 $U(r) = r\ln r$ 与 $U(r) = -r^{1-1/N'}$ 生成的泛函，Boltzmann 熵 $\operatorname{Ent}_{\mathfrak{m}}$ 与 R\'enyi 熵 $\mathcal{S}_{N'}$ 关于 $(\mu, \mathfrak{m})$ 的联合弱-$*$ 收敛均下半连续，因此将 $X_i$ 上的位移凸不等式取下极限即得极限空间上的 $\CD(K, N)$ 不等式。
+(1) 证明脉络：把 $X_i$ 与 $X$ 等距嵌入同一紧度量空间，使空间按 Hausdorff 距离收敛且参考测度弱收敛。先取相对于 $\mathfrak m$ 具有连续正密度的两个端点测度，将密度正连续地延拓到公共空间，限制到 $X_i$ 并归一化。相应最优动态计划集中在一致 Lipschitz 的曲线上，由 Arzel`a--Ascoli 定理可抽出弱收敛子列，其极限仍集中在 $X$ 的测地线上，且由紧空间上 $W_2$ 的连续性保持最优。Boltzmann 熵与 R\'enyi 熵关于测度和参考测度联合下半连续，而 \eqref{eq:ch7-cd-kn} 右端积分中的非负被积函数下半连续，故取极限保持不等式。最后以连续正密度逼近一般端点密度，使其在 $L^1(\mathfrak m)$ 中收敛（无限维情形同时逼近熵）。有限维时，先截断变形系数并用有界连续函数逼近端点权重，再由单调收敛去掉截断，便得到一般情形。
 
-(2) 完整证明 $\CD(0, N)$ 情形：若 $\mathfrak{m} = \delta_x$ 则 \eqref{eq:ch7-nonsmooth-bg} 平凡成立；否则由 $\CD(0,N)$ 易知 $\mathfrak{m}$ 无原子（否则向单点与余集作位移插值会导出矛盾）。固定 $x \in \supp(\mathfrak{m})$ 与 $0 < r_1 \le r_2$，取 $\mu_0 = \delta_x$（用半径 $\delta \to 0^+$ 的小球上均匀测度逼近）与 $\mu_1 = \frac{1}{\mathfrak{m}(B_{r_2}(x))}\mathbf{1}_{B_{r_2}(x)}\mathfrak{m}$。易算得 $\mathcal{S}_N(\mu_0|\mathfrak{m}) = 0$（对 $\delta$-逼近极限趋于 $0$），而
+(2) 证明 $\CD(0, N)$ 情形。固定 $x \in \supp(\mathfrak{m})$ 与 $0 < r_1 \le r_2$，任取 $0<t<r_1/r_2$，并取 $\delta>0$ 使 $\delta+t(r_2+\delta)<r_1$。令 $\mu_0,\mu_1$ 分别为 $B_\delta(x)$ 与 $B_{r_2}(x)$ 上的归一化参考测度，则 $\mathcal{S}_N(\mu_0|\mathfrak{m})\le 0$，且
 \[
 \mathcal{S}_N(\mu_1|\mathfrak{m})
 = -\int_{B_{r_2}(x)} \mathfrak{m}\bigl(B_{r_2}(x)\bigr)^{-(1-1/N)}\,\dd\mathfrak{m}
 = -\mathfrak{m}\bigl(B_{r_2}(x)\bigr)^{1/N}.
 \]
-沿 $\CD(0, N)$ 给出的 $W_2$-测地线 $\{\mu_t\}$（$\tau^{(t)}_{0,N} = t$），在时刻 $t = r_1/r_2$ 有
+沿 $\CD(0,N)$ 给出的 $W_2$-测地线 $\{\mu_t\}$，由 $\tau^{(t)}_{0,N}=t$ 得
 \[
 \mathcal{S}_N(\mu_t|\mathfrak{m})
 \le t\,\mathcal{S}_N(\mu_1|\mathfrak{m})
-= -\frac{r_1}{r_2}\,\mathfrak{m}\bigl(B_{r_2}(x)\bigr)^{1/N}.
+= -t\,\mathfrak{m}\bigl(B_{r_2}(x)\bigr)^{1/N}.
 \]
-另一方面，由于 $\mu_t = (e_t)_*\Pi$ 沿以 $x$ 为起点、长度 $\le r_2$ 的极小测地线传输，故 $\supp(\mu_t) \subset B_{t r_2}(x) = B_{r_1}(x)$（严格地说，对 $\delta$-逼近测度只有 $\supp(\mu_t) \subset \bar{B}_{r_1+2\delta}(x)$；对该球做下述估计，令 $\delta \to 0^+$ 得到 $\mathfrak{m}(\bar{B}_{r_1}(x))$ 的界，再以 $r_1' \uparrow r_1$ 代替 $r_1$ 即回到开球）。记 $\mu_t = \rho_t\mathfrak{m} + \mu_t^s$，由 H\"older 不等式得
+每条传输测地线长度至多为 $r_2+\delta$，故 $\supp(\mu_t)\subseteq \bar B_{\delta+t(r_2+\delta)}(x)\subset B_{r_1}(x)$。记 $\mu_t = \rho_t\mathfrak{m} + \mu_t^s$，由 H\"older 不等式得
 \begin{align*}
 -\mathcal{S}_N(\mu_t|\mathfrak{m})
 &= \int_{B_{r_1}(x)} \rho_t^{1-1/N}\,\dd\mathfrak{m} \\
@@ -460,9 +468,9 @@ U'(t) + U(t)^2 + R(t) = 0.
      \mathfrak{m}\bigl(B_{r_1}(x)\bigr)^{1/N}
  \le \mathfrak{m}\bigl(B_{r_1}(x)\bigr)^{1/N}.
 \end{align*}
-合并上下界即得 $\frac{r_1}{r_2}\mathfrak{m}(B_{r_2}(x))^{1/N} \le \mathfrak{m}(B_{r_1}(x))^{1/N}$，两边取 $N$ 次幂即证 \eqref{eq:ch7-nonsmooth-bg}。
+合并两式并令 $t\uparrow r_1/r_2$，得到 $\frac{r_1}{r_2}\mathfrak{m}(B_{r_2}(x))^{1/N} \le \mathfrak{m}(B_{r_1}(x))^{1/N}$，两边取 $N$ 次幂即证 \eqref{eq:ch7-nonsmooth-bg}。
 
-(3) 反证：若存在 $x_0, x_1 \in \supp(\mathfrak{m})$ 满足 $d(x_0, x_1) > \pi\sqrt{(N-1)/K}$，则存在 $\varepsilon > 0$ 使 $B_\varepsilon(x_0)$ 与 $B_\varepsilon(x_1)$ 之间任意两点距离仍严格大于 $\pi\sqrt{(N-1)/K}$。取 $\mu_0, \mu_1$ 分别为两小球上的归一化参考测度，此时在 $\pi$ 支集上处处有 $\tau^{(1/2)}_{K,N}(d(y_0,y_1)) = +\infty$，于是 \eqref{eq:ch7-cd-kn} 右端为 $-\infty$，与有限概率测度满足 $\mathcal{S}_N(\mu_{1/2}|\mathfrak{m}) \ge -1$ 矛盾。
+(3) 反证：若存在 $x_0, x_1 \in \supp(\mathfrak{m})$ 满足 $d(x_0, x_1) > \pi\sqrt{(N-1)/K}$，则存在 $\varepsilon > 0$ 使 $B_\varepsilon(x_0)$ 与 $B_\varepsilon(x_1)$ 之间任意两点距离仍严格大于 $\pi\sqrt{(N-1)/K}$。取 $\mu_0, \mu_1$ 分别为两小球上的归一化参考测度，此时在 $\pi$ 支集上处处有 $\tau^{(1/2)}_{K,N}(d(y_0,y_1)) = +\infty$，于是 \eqref{eq:ch7-cd-kn} 右端为 $-\infty$，与 $\mu_{1/2}$ 具有紧支集、因而 $\mathcal{S}_N(\mu_{1/2}|\mathfrak{m})>-\infty$ 矛盾。
 \end{proof}
 
 \subsection{凸几何、凸多胞形与积分几何}\label{subsec:ch7-convex-integral}
@@ -493,12 +501,12 @@ U'(t) + U(t)^2 + R(t) = 0.
   \begin{equation}\label{eq:ch7-brunn-minkowski}
     \Vol_n(A + B)^{1/n} \ge \Vol_n(A)^{1/n} + \Vol_n(B)^{1/n}.
   \end{equation}
-  当 $\Vol_n(A), \Vol_n(B) > 0$ 时，对紧集 $A, B$，等号成立当且仅当 $A, B$ 本身严格为位似凸体，即存在 $\lambda > 0$ 与 $v \in \R^n$ 使 $B = \lambda A + v$；对一般可测集，等号成立当且仅当存在位似凸体 $K_A, K_B \in \mathcal{K}^n$ 满足 $A \subseteq K_A$、$B \subseteq K_B$ 且 $\Vol_n(K_A \setminus A) = \Vol_n(K_B \setminus B) = 0$，即只能从位似凸体中删去零测集，而不能在凸体外增添哪怕单个孤立点。取 $B = \varepsilon B_1^n$ 并令 $\varepsilon \to 0^+$，立即给出外 Minkowski 容度的下界：
+  当 $A,B$ 的体积均正且有限时，对紧集 $A, B$，等号成立当且仅当 $A, B$ 本身严格为位似凸体，即存在 $\lambda > 0$ 与 $v \in \R^n$ 使 $B = \lambda A + v$；对一般可测集，等号成立当且仅当存在位似凸体 $K_A, K_B \in \mathcal{K}^n$ 满足 $A \subseteq K_A$、$B \subseteq K_B$ 且 $\Vol_n(K_A \setminus A) = \Vol_n(K_B \setminus B) = 0$，即只能从位似凸体中删去零测集，而不能在凸体外增添哪怕单个孤立点。取 $B = \varepsilon B_1^n$ 并令 $\varepsilon \to 0^+$，立即给出外 Minkowski 容度的下界：
   \[
     \liminf_{\varepsilon \to 0^+} \frac{\Vol_n(A + \varepsilon B_1^n) - \Vol_n(A)}{\varepsilon}
     \ge n\,\alpha_n^{1/n}\Vol_n(A)^{(n-1)/n},
   \]
-  其中 $\alpha_k \coloneqq \Vol_k(B_1^k)$；当 $A$ 为凸体或具光滑、分片光滑边界的紧致区域时，左端外 Minkowski 容度恰等于边界面积 $\Area(\partial A)$，由此得到经典的\term{欧氏等周不等式} $\Area(\partial A) \ge n\,\alpha_n^{1/n}\Vol_n(A)^{(n-1)/n}$。同时，等价形式 $\Vol_n((1-t)A+tB)^{1/n} \ge (1-t)\Vol_n(A)^{1/n} + t\Vol_n(B)^{1/n}$ 正是欧氏空间满足 $\CD(0,n)$ 条件 \eqref{eq:ch7-cd-kn} 的几何源头。
+  其中 $\alpha_k \coloneqq \Vol_k(B_1^k)$；当 $A$ 为有内点的凸体或具光滑、分片光滑边界的紧致区域时，左端外 Minkowski 容度恰等于边界面积 $\Area(\partial A)$，由此得到经典的\term{欧氏等周不等式} $\Area(\partial A) \ge n\,\alpha_n^{1/n}\Vol_n(A)^{(n-1)/n}$。同时，等价形式 $\Vol_n((1-t)A+tB)^{1/n} \ge (1-t)\Vol_n(A)^{1/n} + t\Vol_n(B)^{1/n}$ 正是欧氏空间满足 $\CD(0,n)$ 条件 \eqref{eq:ch7-cd-kn} 的几何源头。
   \item \textbf{混合体积与 Steiner 公式}：对 $K_1,\dots,K_m \in \mathcal{K}^n$ 与 $\lambda_1,\dots,\lambda_m \ge 0$，体积展开为 $n$ 次齐次多项式
   \[
     \Vol_n\Bigl(\sum_{i=1}^m \lambda_i K_i\Bigr)
@@ -510,7 +518,7 @@ U'(t) + U(t)^2 + R(t) = 0.
     = \sum_{j=0}^n \binom{n}{j} W_j(K)\,r^j
     = \sum_{k=0}^n \alpha_{n-k} V_k(K)\,r^{n-k},
   \end{equation}
-  其中 $W_j(K) \coloneqq V(K,\dots,K,B_1^n,\dots,B_1^n)$（含 $j$ 个单位球）称为横截积分（Quermassintegral），$V_k(K) \coloneqq \frac{\binom{n}{k}}{\alpha_{n-k}}W_{n-k}(K)$ 称为不依赖环境维数的\term{内蕴体积}（intrinsic volume：$V_n = \Vol_n$，$V_{n-1} = \frac{1}{2}\Area(\partial K)$，$V_0 = \chi(K) = 1$）。
+  其中 $W_j(K) \coloneqq V(K,\dots,K,B_1^n,\dots,B_1^n)$（含 $j$ 个单位球）称为横截积分（Quermassintegral），$V_k(K) \coloneqq \frac{\binom{n}{k}}{\alpha_{n-k}}W_{n-k}(K)$ 称为不依赖环境维数的\term{内蕴体积}（intrinsic volume：$V_n = \Vol_n$，$V_0 = \chi(K) = 1$，当 $K$ 有内点时还满足 $V_{n-1} = \frac{1}{2}\Area(\partial K)$）。
 \end{enumerate}
 \end{theorem}
 
@@ -578,7 +586,7 @@ U'(t) + U(t)^2 + R(t) = 0.
 \end{tabularx}}
 \vspace{3pt}
 
-需要警惕的是，单纯的 $\CD(K,N)$ 允许\term{非黎曼的 Finsler 空间}：例如赋以 $\ell_\infty$ 范数的欧氏空间 $(\R^n, \|\cdot\|_\infty, \mathcal{L}^n)$ 亦满足 $\CD(0, n)$——事实上，对任意严格凸范数 $\|\cdot\|_p$（$1 < p < \infty$），最优传输均沿仿射直线进行，由线性空间中的 Brunn--Minkowski 与 Borell--Brascamp--Lieb 不等式可推出 $(\R^n, \|\cdot\|_p, \mathcal{L}^n)$ 满足 $\CD(0, n)$，令 $p \to \infty$ 并借助直线最优传输计划的弱极限与 $\CD(0, n)$ 的稳定性，立知 $(\R^n, \|\cdot\|_\infty, \mathcal{L}^n)$ 同样满足 $\CD(0, n)$；但其度量并不由内积诱导，Cheeger 能量并非二次型。为在非光滑世界精确分离出“无穷小 Hilbert 型”的广义黎曼空间，现代理论在 $\CD(K,N)$ 上追加\term{无穷小 Hilbert 条件}（即 Sobolev 空间 $W^{1,2}(X,d,\mathfrak{m})$ 是 Hilbert 空间），从而定义\term{$\mathrm{RCD}(K,N)$ 空间}；在此框架下，Cheeger--Gromoll 分裂定理与光滑 Ricci 极限空间的结构理论得以完整重建。
+需要警惕的是，单纯的 $\CD(K,N)$ 允许非黎曼的 Finsler 空间，甚至允许范数不光滑的例子。以 $n\ge2$ 为例，$(\R^n,\|\cdot\|_\infty,\mathcal L^n)$ 满足 $\CD(0,n)$。事实上，可用光滑强凸范数一致逼近单位球上的 $\|\cdot\|_\infty$，例如取 $\bigl(\|v\|_{2j}^2+j^{-1}|v|^2\bigr)^{1/2}$。这些平坦 Finsler 空间满足 $\CD(0,n)$，其闭立方体为凸集，直线位移插值留在其中，故可在每个闭立方体上应用测度 $\dGH$ 稳定性。任意两个紧支集测度的支集都包含在某个这样的立方体内，从而得到全空间的 $\CD(0,n)$ 条件。对 $\ell_\infty$ 范数而言，其度量并不由内积诱导，Cheeger 能量并非二次型。为在非光滑世界精确分离出“无穷小 Hilbert 型”的广义黎曼空间，现代理论在 $\CD(K,N)$ 上追加\term{无穷小 Hilbert 条件}（即 Sobolev 空间 $W^{1,2}(X,d,\mathfrak{m})$ 是 Hilbert 空间），从而定义\term{$\mathrm{RCD}(K,N)$ 空间}；在此框架下，Cheeger--Gromoll 分裂定理与光滑 Ricci 极限空间的结构理论得以完整重建。
 \end{masterbox}
 
 % ============================================================================
@@ -685,7 +693,7 @@ Tree: n=1812 viol=0 min=-20.7529 max=1.07e-14
 S1:   n=6648 viol=2254 min=-3.55e-15 max=9.7478
 \end{verbatim}
 
-结果清晰印证了理论断言：(1) 随着细半径 $\varepsilon$ 从 $0.50$ 降至 $0.01$，环面塌缩的投影上界精确服从 $\frac{\pi}{2}\varepsilon$（$0.78540 \to 0.01571$），直径下界服从 $\frac{\pi}{2}(\sqrt{1+\varepsilon^2}-1)$ 阶的 $O(\varepsilon^2)$ 衰减；在不提供投影先验的盲搜优化中，贪心对齐与坐标下降自动找回了精确最优值 $0.15708 = \frac{\pi}{2}\times 0.10$。(2) 在加权树图的 1812 次细瘦三角形检验中违背次数严格为 $0$（最大缺陷为浮点舍入 $1.07\times 10^{-14}$，最小达 $-20.7529$，反映三叉星的强烈负曲率细瘦效应）；相反，单位圆周 $S^1$ 在 6648 次检验中出现 2254 次违背，最大正缺陷达 $+9.7478 \approx \pi^2$（对应近对径测地弧与对侧顶点），直观刻画了“局部平坦却因非单连通而丧失整体 $\CAT(0)$ 性”的拓扑障碍。
+结果清晰印证了理论断言：(1) 随着细半径 $\varepsilon$ 从 $0.50$ 降至 $0.01$，环面塌缩的投影上界精确服从 $\frac{\pi}{2}\varepsilon$（$0.78540 \to 0.01571$），直径下界服从 $\frac{\pi}{2}(\sqrt{1+\varepsilon^2}-1)$ 阶的 $O(\varepsilon^2)$ 衰减；在不提供投影先验的盲搜优化中，贪心对齐与坐标下降也得到 $8\times4$ 网格的投影上界 $0.05\pi\approx 0.15708$。这恰是离散问题的最优值，因为同一纤维内相距 $0.10\pi$ 的两点在 $8$ 点圆周上对应的点距只能为零或至少 $\pi/4$，任何对应的失真度都不小于 $0.10\pi$。(2) 在加权树图的 1812 次细瘦三角形检验中违背次数严格为 $0$（最大缺陷为浮点舍入 $1.07\times 10^{-14}$，最小达 $-20.7529$，反映三叉星的强烈负曲率细瘦效应）；相反，单位圆周 $S^1$ 在 6648 次检验中出现 2254 次违背，最大正缺陷达 $+9.7478 \approx \pi^2$（对应近对径测地弧与对侧顶点），直观刻画了“局部平坦却因非单连通而丧失整体 $\CAT(0)$ 性”的拓扑障碍。
 
 % ============================================================================
 \begin{exercises}

@@ -6,7 +6,7 @@
   \[ cc = (ab)(ab) = a\bigl((ba)b\bigr) = a(eb) = ab = c. \]
   再取 $d$ 使 $dc = e$，则
   \[ c = ec = (dc)c = d(cc) = dc = e, \]
-  即 $ab = e$。于是 $ae = a(ba) = (ab)a = ea = a$。所以 $e$ 是两侧单位元，$b$ 是 $a$ 的两侧逆元；$S$ 含 $e$ 故非空，从而 $S$ 是以 $e$ 为单位元的群。与命题~\ref{prop:ch20-left-inverse} 的证明相比，差别只在于计算 $cc$ 时用的是左单位律 $eb = b$。两步的次序不能颠倒：右单位律 $ae = a$ 的证明用到了已证的 $ab = e$。
+  即 $ab = e$。于是 $ae = a(ba) = (ab)a = ea = a$。所以 $e$ 是两侧单位元，$b$ 是 $a$ 的两侧逆元；$S$ 含 $e$ 故非空，从而 $S$ 是以 $e$ 为单位元的群。与命题~\ref{prop:ch20-left-inverse} 的证明相比，差别只在于计算 $cc$ 时用的是左单位律 $eb = b$。这里由两侧逆元推出右单位律，未预设 $ae=a$。
 
   \textbf{(b)} 结合律：$(ab)c = c$，$a(bc) = bc = c$。对任意 $e$，$ea = a$ 由定义成立，所以每个元素都是左单位元。固定 $e$，对每个 $a$ 取 $b = e$，则 $ab = b = e$。若 $S$ 在此运算下是群，设其单位元为 $1$，则对一切 $a$ 有 $a = a \cdot 1 = 1$，于是 $|S| = 1$，与 $|S| \ge 2$ 矛盾。（也可以看消去律：取 $x \ne y$，则 $xa = a = ya$，右消去律不成立。）
 
@@ -71,9 +71,9 @@ example {R : Type} [CommRing R] (a b c : R) (h : a + b + c = 0) :
 
   \textbf{(b)} 在 $\R$ 上，$0 \le x^2 = -y^2 \le 0$，故 $x^2 = 0$，从而 $x = 0$。另一方面，设 $x^N = c\,(x^2 + y^2)$，$c \in \R[x, y]$。把 $\R[x, y]$ 看作 $\C[x, y]$ 的子环并在 $(x, y) = (i, 1)$ 处求值，得 $i^N = c(i, 1) \cdot 0 = 0$，矛盾。所以 $x^N \notin (x^2 + y^2)$。
 
-  \texttt{linear\_combination (exp := N) e} 检查的是 $x^N - (e_{\mathrm{lhs}} - e_{\mathrm{rhs}})$ 经 \texttt{ring1} 化为零。无论 $e$ 如何由 $h$ 构造（乘以或除以表达式、相加减、两个等式相乘），$e_{\mathrm{lhs}} - e_{\mathrm{rhs}}$ 总属于 $x^2 + y^2$ 生成的理想，因为 $a_1a_2 - b_1b_2 = a_1(a_2 - b_2) + b_2(a_1 - b_1)$，而除以 $p$ 就是乘以 $p^{-1}$。\texttt{ring1} 把不是环运算的子表达式（如 $\sqrt 2$、$\pi$、$\sin x$，以及不能化为数字的逆元 $p^{-1}$）当作原子 $t_1, \dots, t_k$；它成功意味着 $x^N = c\,(x^2 + y^2)$ 在多项式环 $\Q[x, y, t_1, \dots, t_k]$ 中成立，把各 $t_j$ 代以任意实数即得 $\R[x, y]$ 中的同样等式，与上面矛盾。所以对任何指数都没有证书，即使系数取任意实数。这一推理依赖 $\R$ 的序，应交给平方和类型的证书（\texttt{nlinarith}、\texttt{positivity}）。
+  \texttt{linear\_combination (exp := N) e} 检查的是 $x^N - (e_{\mathrm{lhs}} - e_{\mathrm{rhs}})$ 经 \texttt{ring1} 化为零。无论 $e$ 如何由 $h$ 构造（乘以或除以表达式、相加减），$e_{\mathrm{lhs}} - e_{\mathrm{rhs}}$ 总属于 $x^2 + y^2$ 生成的理想，其中除以 $p$ 就是乘以 $p^{-1}$。\texttt{ring1} 把不是环运算的子表达式（如 $\sqrt 2$、$\pi$、$\sin x$，以及不能化为数字的逆元 $p^{-1}$）当作原子 $t_1, \dots, t_k$；它成功意味着 $x^N = c\,(x^2 + y^2)$ 在多项式环 $\Q[x, y, t_1, \dots, t_k]$ 中成立，把各 $t_j$ 代以任意实数即得 $\R[x, y]$ 中的同样等式，与上面矛盾。所以对任何指数都没有证书，即使系数取任意实数。这一推理依赖 $\R$ 的序，应交给平方和类型的证书（\texttt{nlinarith}、\texttt{positivity}）。
 
-  \textbf{(c)} 在 $\Z/4$ 中取 $x = 2$，$2^2 = 0$ 而 $2 \ne 0$；在 $\Q[\varepsilon]/(\varepsilon^2)$ 中取 $x = \varepsilon$。命题~\ref{prop:ch20-certificate}(2) 的证明取 $R = \Z[x]/(x^2)$，$\rho(x) = \bar x$：假设 $x^2 = 0$ 成立，而 $x \notin (x^2)$ 说明结论 $\bar x = 0$ 不成立。它是普遍的反例：对任意交换环 $T$ 及 $t \in T$，$t^2 = 0$，由多项式环的泛性质有唯一的环同态 $\Z[x]/(x^2) \to T$，$\bar x \mapsto t$。上面两个反例都是它的像：$\bar x \mapsto 2$ 给出满同态 $\Z[x]/(x^2) \to \Z/4$，核为 $(x^2, x - 2)/(x^2)$，而 $(x^2, x - 2) = (4, x - 2)$（因 $x^2 = (x - 2)(x + 2) + 4$）；$\bar x \mapsto \varepsilon$ 给出单同态 $a + b\bar x \mapsto a + b\varepsilon$，$\Q[\varepsilon]/(\varepsilon^2)$ 是它对非零整数的局部化。若结论在 $\Z[x]/(x^2)$ 中成立，经这些同态就在一切交换环中成立，所以“是否存在反例”只需在这个环中检验。三者中的障碍相同：$\bar x$、$2$、$\varepsilon$ 都是非零的幂零元，即落在 $\nil(R) \setminus \{0\}$ 中。
+  \textbf{(c)} 在 $\Z/4$ 中取 $x = 2$，$2^2 = 0$ 而 $2 \ne 0$；在 $\Q[\varepsilon]/(\varepsilon^2)$ 中取 $x = \varepsilon$。命题~\ref{prop:ch20-certificate}(2) 的证明取 $R = \Z[x]/(x^2)$，$\rho(x) = \bar x$：假设 $x^2 = 0$ 成立，而 $x \notin (x^2)$ 说明结论 $\bar x = 0$ 不成立。它是普遍的反例：对任意交换环 $T$ 及 $t \in T$，$t^2 = 0$，由多项式环的泛性质有唯一的环同态 $\Z[x]/(x^2) \to T$，$\bar x \mapsto t$。上面两个反例中的幂零元都是 $\bar x$ 的像：$\bar x \mapsto 2$ 给出满同态 $\Z[x]/(x^2) \to \Z/4$，核为 $(x^2, x - 2)/(x^2)$，而 $(x^2, x - 2) = (4, x - 2)$（因 $x^2 = (x - 2)(x + 2) + 4$）；$\bar x \mapsto \varepsilon$ 给出单同态 $a + b\bar x \mapsto a + b\varepsilon$，$\Q[\varepsilon]/(\varepsilon^2)$ 是它对非零整数的局部化。若结论在 $\Z[x]/(x^2)$ 中成立，经这些同态就在一切交换环中成立，所以“是否存在反例”只需在这个环中检验。三者中的障碍相同：$\bar x$、$2$、$\varepsilon$ 都是非零的幂零元，即落在 $\nil(R) \setminus \{0\}$ 中。
 \end{solution}
 
 \begin{solution}[18.5]
@@ -170,7 +170,7 @@ def check_lc(goal, hyps, coeffs, n):
 a, b, c = (var(i) for i in range(3))
 goal, h = (a**3 + b**3 + c**3, 3*a*b*c), (a + b + c, 0)
 cert = a**2 + b**2 + c**2 - a*b - b*c - c*a
-print("20.4(a):", check_lc(goal, [h], [cert], 3),
+print("18.4(a):", check_lc(goal, [h], [cert], 3),
       "| wrong cofactor:", check_lc(goal, [h], [a**2 + b**2 + c**2], 3))
 
 # (c) Groebner 基判定成员，再以待定系数求原生成元下的余因子
@@ -206,9 +206,9 @@ for f in [y**3 - 1, x - 1]:
     else:
         print("  cofactors of degree <= 4:", any(cofactors(f, d) for d in range(5)))
 \end{pythoncode}
-  {\raggedright\textbf{运行输出}（SymPy 1.14）共七行：\texttt{Euler: True | monomials: 16 16 | one sign flipped: 3}；\texttt{20.4(a): True | wrong cofactor: False}；\texttt{Groebner basis: [x - y**2, y**3 - 1]}；随后两行为 \texttt{y**3 - 1 | remainder: 0 | member: True} 与 \texttt{degree 2 cofactors: [-y**2, x*y + 1] | checker: True}；最后两行为 \texttt{x - 1 | remainder: y**2 - 1 | member: False} 与 \texttt{cofactors of degree <= 4: False}。\par}
+  {\raggedright\textbf{运行输出}（SymPy 1.14）共七行：\texttt{Euler: True | monomials: 16 16 | one sign flipped: 3}；\texttt{18.4(a): True | wrong cofactor: False}；\texttt{Groebner basis: [x - y**2, y**3 - 1]}；随后两行为 \texttt{y**3 - 1 | remainder: 0 | member: True} 与 \texttt{degree 2 cofactors: [-y**2, x*y + 1] | checker: True}；最后两行为 \texttt{x - 1 | remainder: y**2 - 1 | member: False} 与 \texttt{cofactors of degree <= 4: False}。\par}
 
   \textbf{解读。}(a) 两侧的范式都恰有 $16$ 个单项式 $a_i^2b_j^2$，差的范式为空，Euler 四平方恒等式成立；右侧展开后的交叉项 $\pm 2a_ib_ja_kb_l$ 全部抵消。把 $c_4$ 中 $-a_3b_2$ 的符号改为正，差的范式为 $c_4^2 - c_4'^2 = -4a_3b_2(a_1b_4 + a_2b_3 + a_4b_1)$，恰有 $3$ 项，检查立即发现错误。(b) 习题~18.4(a) 的证书通过检查，把余因子误写为 $a^2 + b^2 + c^2$ 则不通过。(c) 约化 Gröbner 基为 $\{x - y^2,\ y^3 - 1\}$。$y^3 - 1$ 的余式为 $0$，属于 $I$；次数不超过 $2$ 时首次有解，余因子为
   \[ y^3 - 1 = -y^2\,(x^2 - y) + (xy + 1)(xy - 1), \]
-  并通过 (b) 的检查器。这与手算一致：$S(f_1, f_2) = yf_1 - xf_2 = x - y^2$，而 $y^3 - 1 = f_2 - y(x - y^2)$，代入即得上式。余因子不唯一，可以相差合冲 $p\,(f_2, -f_1)$；次数不超过 $2$ 时解集是单参数族 $(-y^2 + t f_2,\ xy + 1 - t f_1)$，随 $t$ 变化的系数都是 $\pm t$，自由参数取零即 $t = 0$。$x - 1$ 的余式为 $y^2 - 1 \ne 0$，故不属于 $I$；与此相符，待定系数法在次数不超过 $4$ 时也无解。几何上，$V(I) = \{(\omega, \omega^2) : \omega^3 = 1\}$，$y^3 - 1$ 在三个点上都为零，$x - 1$ 在 $\omega \ne 1$ 的两点不为零，所以 $x - 1$ 连 $I$ 的根式也不属于。
+  并通过 (b) 的检查器。这与手算一致：$S(f_1, f_2) = yf_1 - xf_2 = x - y^2$，而 $y^3 - 1 = f_2 - y(x - y^2)$，代入即得上式。余因子不唯一，可以相差合冲 $p\,(f_2, -f_1)$；次数不超过 $2$ 时解集是单参数族 $(-y^2 + t f_2,\ xy + 1 - t f_1)$，随 $t$ 变化的系数都是 $\pm t$，自由参数取零即 $t = 0$。$x - 1$ 的余式为 $y^2 - 1 \ne 0$，故不属于 $I$；与此相符，待定系数法在次数不超过 $4$ 时也无解。在 $\C$ 上看零点集，$V(I) = \{(\omega, \omega^2) : \omega^3 = 1\}$，$y^3 - 1$ 在三个点上都为零，$x - 1$ 在 $\omega \ne 1$ 的两点不为零，所以 $x - 1$ 连 $I$ 的根式也不属于。
 \end{solution}

@@ -15,7 +15,7 @@
 
 > [!NOTE] 定义 16.1（$p$-进测度、差分算子与 Amice 变换）
 > 1. $G$ 上的一个**${\mathcal{O}}_L$-值 $p$-进测度**（$p$-adic measure）是指连续 ${\mathcal{O}}_L$-线性泛函 $\mu : C(G, {\mathcal{O}}_L) \to {\mathcal{O}}_L$，记全体测度构成的空间为 $\mathcal{D}(G, {\mathcal{O}}_L) \coloneqq \operatorname{Hom}_{{\mathcal{O}}_L}^{\mathrm{cts}}(C(G, {\mathcal{O}}_L), {\mathcal{O}}_L)$，并记 $\int_G f(x)\,\mathrm{d}\mu(x) \coloneqq \mu(f)$。
-> 2. 由于局部常值函数在 $C(G, {\mathcal{O}}_L)$ 中稠密，$\mathcal{D}(G, {\mathcal{O}}_L)$ 典范同构于 $G$ 的全体紧开子集上的 ${\mathcal{O}}_L$-值有限可加函数空间：$\mu(U) \coloneqq \int_G \mathbf{1}_U(x)\,\mathrm{d}\mu(x)$；两个测度的**卷积**（convolution）定义为
+> 2. 由于局部常值函数在 $C(G, {\mathcal{O}}_L)$ 中稠密，$\mathcal{D}(G, {\mathcal{O}}_L)$ 典范同构于 $G$ 的全体紧开子集上的 ${\mathcal{O}}_L$-值有限可加函数空间：$\mu(U) \coloneqq \int_G \mathbf{1}_U(x)\,\mathrm{d}\mu(x)$；两个测度的**卷积**（convolution）用加法记号定义为
 >
 > $$
 > \int_G f(z)\,\mathrm{d}(\mu * \nu)(z) \coloneqq \int_G \!\left(\int_G f(x+y)\,\mathrm{d}\nu(y)\right)\!\mathrm{d}\mu(x),
@@ -32,14 +32,14 @@
 由于 $\binom{x}{n}$ 在非负整数上取整值且 ${\mathbb{N}}$ 在 ${\mathbb{Z}}_p$ 中稠密，连续性保证 $\binom{x}{n} \in C({\mathbb{Z}}_p, {\mathbb{Z}}_p)$ 且 $\|\binom{\cdot}{n}\|_\infty = 1$。以下定理奠定了 $p$-进函数分析与 Iwasawa 代数的桥梁。
 
 > [!IMPORTANT] 定理 16.2（Mahler 正交基定理与 Amice 变换同构）
-> 1. **（Mahler 定理）**任意连续函数 $f \in C({\mathbb{Z}}_p, L)$ 具有唯一的绝对一致收敛展开
+> 1. **（Mahler 定理）**任意连续函数 $f \in C({\mathbb{Z}}_p, L)$ 具有唯一的一致收敛展开
 >
 > $$
 > f(x) = \sum_{n=0}^\infty a_n(f)\binom{x}{n}, \qquad a_n(f) \coloneqq (\Delta^n f)(0) = \sum_{j=0}^n (-1)^{n-j}\binom{n}{j}f(j), \tag{16.1}
 > $$
 >
 >   满足 $\lim_{n\to\infty} |a_n(f)|_p = 0$，且具有非阿基米德等距性 $\|f\|_\infty = \sup_{n \ge 0} |a_n(f)|_p$。
-> 2. **（Amice–Mahler 同构）**令 $\Lambda({\mathbb{Z}}_p) \coloneqq \varprojlim_n {\mathcal{O}}_L[{\mathbb{Z}}_p/p^n{\mathbb{Z}}_p]$ 为 ${\mathbb{Z}}_p$ 的 Iwasawa 代数。则自然映射 $\delta_a \mapsto [a]$ 与 Amice–Mahler 变换 $\mu \mapsto A_\mu(T)$ 诱导出连续 ${\mathcal{O}}_L$-代数同构
+> 2. **（Amice–Mahler 同构）**令 $\Lambda({\mathbb{Z}}_p) \coloneqq \varprojlim_n {\mathcal{O}}_L[{\mathbb{Z}}_p/p^n{\mathbb{Z}}_p]$ 为 ${\mathbb{Z}}_p$ 的 Iwasawa 代数。测度取弱拓扑，${\mathcal{O}}_L[[T]]$ 取 $(p,T)$-进拓扑。自然映射 $\delta_a \mapsto [a]$ 与 Amice–Mahler 变换 $\mu \mapsto A_\mu(T)$ 诱导出连续 ${\mathcal{O}}_L$-代数同构
 >
 > $$
 > \mathcal{D}({\mathbb{Z}}_p, {\mathcal{O}}_L) \;\xrightarrow{\;\sim\;}\; \Lambda({\mathbb{Z}}_p) \;\xrightarrow{\;\sim\;}\; {\mathcal{O}}_L[[T]],
@@ -57,7 +57,13 @@
 
 由此级数 $g(x) \coloneqq \sum_{n=0}^\infty a_n(f)\binom{x}{n}$ 在 ${\mathbb{Z}}_p$ 上一致收敛，定义连续函数 $g \in C({\mathbb{Z}}_p, {\mathcal{O}}_L)$。对任意非负整数 $k \in {\mathbb{N}}$，由于 $\binom{k}{n} = 0$（$n > k$），恒等式 $E^k = (1 + \Delta)^k = \sum_{n=0}^k \binom{k}{n}\Delta^n$ 在 $x = 0$ 处求值即得 $g(k) = \sum_{n=0}^k \binom{k}{n}(\Delta^n f)(0) = f(k)$。由 ${\mathbb{N}}$ 在 ${\mathbb{Z}}_p$ 中稠密推出 $g \equiv f$。等距性两向不等式（$|f(x)|_p \le \sup_n |a_n(f)|_p$ 与 $|\Delta^n f(0)|_p \le \|f\|_\infty$）立即可得（参见习题 16.3），且等距性自动导出展开的唯一性。
 
-(2) 局部常值函数空间 $C^{\mathrm{lc}}({\mathbb{Z}}_p, {\mathcal{O}}_L) = \varinjlim_n C({\mathbb{Z}}_p/p^n{\mathbb{Z}}_p, {\mathcal{O}}_L)$ 取连续对偶即得 $\mathcal{D}({\mathbb{Z}}_p, {\mathcal{O}}_L) \cong \varprojlim_n {\mathcal{O}}_L[{\mathbb{Z}}_p/p^n{\mathbb{Z}}_p] = \Lambda({\mathbb{Z}}_p)$，且 Dirac 测度 $\delta_a$ 映至群元 $[a]$。另一方面，由 (1) 的正交规范基性质，连续线性泛函 $\mu \in \mathcal{D}({\mathbb{Z}}_p, {\mathcal{O}}_L)$ 与其在基元 $\binom{x}{n}$ 上的有界取值序列 $(c_n)_{n\ge 0} \in {\mathcal{O}}_L^{{\mathbb{N}}}$ 一一对应，故 $A : \mathcal{D}({\mathbb{Z}}_p, {\mathcal{O}}_L) \to {\mathcal{O}}_L[[T]]$ 为 ${\mathcal{O}}_L$-模同构。验证其为代数同态只需在稠密生成元 $\{\delta_a : a \in {\mathbb{Z}}_p\}$ 上检验：$A_{\delta_a * \delta_b}(T) = A_{\delta_{a+b}}(T) = (1+T)^{a+b} = A_{\delta_a}(T) A_{\delta_b}(T)$，故三者构成交换的拓扑 ${\mathcal{O}}_L$-代数同构三角。
+(2) 局部常值函数空间 $C^{\mathrm{lc}}({\mathbb{Z}}_p, {\mathcal{O}}_L) = \varinjlim_n C({\mathbb{Z}}_p/p^n{\mathbb{Z}}_p, {\mathcal{O}}_L)$ 取连续对偶即得
+
+$$
+\mathcal{D}({\mathbb{Z}}_p, {\mathcal{O}}_L) \cong \varprojlim_n {\mathcal{O}}_L[{\mathbb{Z}}_p/p^n{\mathbb{Z}}_p] = \Lambda({\mathbb{Z}}_p),
+$$
+
+其中 Dirac 测度 $\delta_a$ 映至群元 $[a]$。另一方面，由 (1) 的正交规范基性质，连续线性泛函 $\mu \in \mathcal{D}({\mathbb{Z}}_p, {\mathcal{O}}_L)$ 与其在基元 $\binom{x}{n}$ 上的有界取值序列 $(c_n)_{n\ge 0} \in {\mathcal{O}}_L^{{\mathbb{N}}}$ 一一对应，故 $A : \mathcal{D}({\mathbb{Z}}_p, {\mathcal{O}}_L) \to {\mathcal{O}}_L[[T]]$ 为 ${\mathcal{O}}_L$-模同构。验证其为代数同态只需在稠密生成元 $\{\delta_a : a \in {\mathbb{Z}}_p\}$ 上检验：$A_{\delta_a * \delta_b}(T) = A_{\delta_{a+b}}(T) = (1+T)^{a+b} = A_{\delta_a}(T) A_{\delta_b}(T)$，故三者构成交换的拓扑 ${\mathcal{O}}_L$-代数同构三角。
 
 (3) 由 $\partial((1+T)^x) = (1+T)\frac{\mathrm{d}}{\mathrm{d} T}(1+T)^x = x(1+T)^x$，对测度 $\mu$ 逐项积分即得 $A_{x\mu}(T) = \partial A_\mu(T)$；迭代 $m$ 次并令 $T = 0$ 即得 (16.2)。最后，单位根正交性 $\frac{1}{p}\sum_{\zeta \in \mu_p} \zeta^x = \mathbf{1}_{p{\mathbb{Z}}_p}(x)$ 表明
 
@@ -103,10 +109,10 @@ $$
 > 3. **（Kubota–Leopoldt $p$-进 $L$-函数）**设 $\chi$ 为偶本原 Dirichlet 特征标（分解为 $\chi = \chi_p \eta$，其中 $\eta$ 导子 $D$ 与 $p$ 互素，$\chi_p$ 导子为 $p$-幂）。则存在唯一的 $p$-进亚纯函数 $L_p(s, \chi)$（$s \in {\mathbb{Z}}_p$，当 $\chi \neq \mathbf{1}$ 时解析；当 $\chi = \mathbf{1}$ 时记作 $\zeta_p(s)$，仅在 $s=1$ 处有一阶极点且留数为 $1 - p^{-1}$），对一切正整数 $k \ge 1$ 满足插值公式
 >
 > $$
-> L_p(1 - k, \chi) = \bigl(1 - (\chi\omega^{-k})(p)\,p^{k-1}\bigr)\,L(1 - k, \chi\omega^{-k}). \tag{16.6}
+> L_p(1 - k, \chi) = \bigl(1 - (\chi\omega^{-k})(p)\,p^{k-1}\bigr)\,L(1 - k, \chi\omega^{-k}), \tag{16.6}
 > $$
 >
->   特别地，若 $\chi$ 导子整除 $p$（即 $\eta = \mathbf{1}$），其显式 Mellin 积分表达式为
+>   其中乘积特征标取其本原代表。若 $\chi$ 的导子为 $p$ 的幂（含 $1$，即 $\eta = \mathbf{1}$），有下列 Mellin 积分公式（分母为零处按亚纯延拓理解）：
 >
 > $$
 > L_p(s, \chi) = \frac{1}{1 - \chi(c)\langle c \rangle^{1-s}} \int_{{\mathbb{Z}}_p^\times} \chi(x)\,\omega(x)^{-1}\langle x \rangle^{-s}\,\mathrm{d}\mu_c(x). \tag{16.7}
@@ -156,13 +162,31 @@ $$
 
 两端同除以单位 $1 - c^k \equiv 1 - c^{k'} \pmod{p^{m+1}}$ 即得 Kummer 同余 (16.5)。
 
-(3) 对导子整除 $p$ 的 $\chi$，在 (16.7) 中令 $s = 1 - k$，利用 $\chi(x)\omega(x)^{-1}\langle x \rangle^{k-1} = (\chi\omega^{-k})(x)\,x^{k-1}$ 与 (16.4)（当 $\chi\omega^{-k}$ 非平凡时引入相应的广义 Bernoulli 测度扭转），即验证插值公式 (16.6)；对含素于 $p$ 导子 $D > 1$ 的 $\eta$，将 $F_c(T)$ 替换为扭转幂级数 $F_{\eta}(T) = -\frac{1}{G(\eta^{-1})}\sum_{a\in({\mathbb{Z}}/D{\mathbb{Z}})^\times} \frac{\eta^{-1}(a)}{(1+T)\zeta_D^a - 1} \in {\mathcal{O}}_L[[T]]$ 即可无极点构造。在 $s = 1$ 处，利用反导数幂级数 $\widetilde{F}_\chi(T) \coloneqq -\frac{1}{G(\chi^{-1})}\sum_{a\in({\mathbb{Z}}/N{\mathbb{Z}})^\times}\chi^{-1}(a)\log_p((1+T)\zeta_N^a - 1)$ 满足 $\partial \widetilde{F}_\chi = F_\chi$，再作用限制算子 $(1 - \varphi\circ\psi)$ 并令 $T = 0$，即得 Leopoldt 公式。 $\blacksquare$
+(3) 对导子为 $p$ 的幂的 $\chi$，在 (16.7) 中令 $s = 1 - k$，则被积函数为 $\rho(x)x^{k-1}$，其中 $\rho=\chi\omega^{-k}$。当 $\rho$ 平凡时用 (16.4)；若 $\rho$ 的导子为 $q=p^n>1$，将 $F_c$ 中的 $1+T$ 换成 $\zeta_q^a e^z$，按 $\rho^{-1}(a)/G(\rho^{-1})$ 加权求和，即得
+
+$$
+(1-c\rho(c)\,\mathcal{S}_c)\left(-\sum_{a=1}^q \frac{\rho(a)e^{az}}{e^{qz}-1}\right),\qquad
+  (\mathcal{S}_c h)(z)=h(cz).
+$$
+
+比较 $z^{k-1}/(k-1)!$ 的系数，得 $(1-\rho(c)c^k)L(1-k,\rho)$，故插值式成立。对非平凡 $\chi$ 可选 $\chi(c)\ne 1$，在 ${\mathbb{Z}}_p$ 上分母无零点。对 $\chi=\mathbf{1}$，$s=1$ 处分母有单零点，留数由插值式取 $k=(p-1)p^m\to0$ 算出：$-kL_p(1-k,\mathbf{1})=(1-p^{k-1})B_k\to1-p^{-1}$，其中 Bernoulli 数的极限见下。
+确实，Faulhaber 公式给出 $B_k=\lim_{n\to\infty}p^{-n}\sum_{a=0}^{p^n-1}a^k$。对 $k\ge2$，相邻两层平均之差属于 $k{\mathbb{Z}}_p$：将 $(a+bp^n)^k$ 展开，一阶项用 $\sum_{b=0}^{p-1}b=p(p-1)/2$，其余项用 $\binom{k}{j}=(k/j)\binom{k-1}{j-1}$（$n\ge1$）。故沿上述序列 $B_k$ 与第一层平均有相同极限。
+
+若 $\eta$ 的导子 $D>1$ 与 $p$ 互素，改用测度的 Amice 变换
+
+$$
+F_{\eta}(T) = -\frac{1}{G(\eta^{-1})}\sum_{a\in({\mathbb{Z}}/D{\mathbb{Z}})^\times} \frac{\eta^{-1}(a)}{(1+T)\zeta_D^a - 1} \in {\mathcal{O}}_L[[T]]
+$$
+
+（必要时扩大 $L$），在积分中用 $\chi_p$ 代替 $\chi$ 并去掉平滑分母。相同的 Gauss 和计算给出插值式。若 $(N,p)=1$，则
+$\widetilde{F}_\chi(T)=-G(\chi^{-1})^{-1}\sum_{a\in({\mathbb{Z}}/N{\mathbb{Z}})^\times}\chi^{-1}(a)\log_p(1-(1+T)\zeta_N^a)$
+满足 $\partial \widetilde{F}_\chi = F_\chi$。作用限制算子 $1-\varphi\circ\psi$ 并令 $T=0$，利用 $\prod_{\zeta\in\mu_p}(1-\zeta\zeta_N^a)=1-\zeta_N^{ap}$ 即得 Leopoldt 公式。$p\mid N$ 时直接引用 Leopoldt 公式。 $\blacksquare$
 
 #### 例 16.4（$p=5$ 与 $\chi = \omega^2 = \bigl(\frac{\cdot}{5}\bigr)$ 的 Kubota–Leopoldt 插值与类数公式）
 
 取 $p = 5$，Teichmüller 特征标的平方 $\omega^2$ 恰为实二次域 ${\mathbb{Q}}(\sqrt{5})$（类数 $h = 1$，基本单位 $\varepsilon = \frac{1+\sqrt{5}}{2}$）的 Legendre 特征标 $\chi_5(a) = (\frac{a}{5})$。由 (16.6)：
 
-- 当 $k \equiv 2 \pmod 4$ 时，$\omega^{2-k} = \mathbf{1}$，故 $L_5(1-k, \omega^2) = -(1 - 5^{k-1})\frac{B_k}{k}$；例如 $k = 2$ 时 $L_5(-1, \omega^2) = -(1-5)\frac{1/6}{2} = \frac{1}{3} \equiv 2 + 3\cdot 5 + 1\cdot 5^2 + \cdots \pmod{5^4}$。
+- 当 $k \equiv 2 \pmod 4$ 时，$\omega^{2-k} = \mathbf{1}$，故 $L_5(1-k, \omega^2) = -(1 - 5^{k-1})\frac{B_k}{k}$；例如 $k = 2$ 时 $L_5(-1, \omega^2) = -(1-5)\frac{1/6}{2} = \frac{1}{3} \equiv 2 + 3\cdot 5 + 1\cdot 5^2 + 3\cdot 5^3 \pmod{5^4}$。
 - 当 $k \equiv 0 \pmod 4$ 时，$\omega^{2-k} = \omega^2$（导子 $5$，故 $\omega^2(5)=0$），有 $L_5(1-k, \omega^2) = -\frac{B_{k,\omega^2}}{k}$；直接算得 $B_{4,\omega^2} = -8$，故 $L_5(-3, \omega^2) = 2$。
 - 在 $s = 1$ 处，由 Leopoldt 公式化简（实二次域 $G(\chi_5) = \sqrt{5}$）得 $p$-进类数公式：
 
@@ -188,11 +212,17 @@ $$
 一般层级 $\Gamma_0(N)$ 上 Manin 符号由 ${\mathbb{P}}^1({\mathbb{Z}}/N{\mathbb{Z}})$ 指标化，同样仅由二项与三项关系完全确定。
 
 > [!IMPORTANT] 命题 16.5（模符号分布与 Mazur–Swinnerton-Dyer $p$-进 $L$-函数）
-> 设 $f \in S_k(\Gamma_0(N))$ 为新形式（$p \nmid N$），$T_p f = a_p f$，记 $\alpha \in \overline{{\mathbb{Q}}}_p$ 为 Hecke 多项式 $X^2 - a_p X + p^{k-1}$ 的一个根，并设 $v \coloneqq v_p(\alpha) < k - 1$（非临界斜率）。令 $\Omega_f^\pm \in {\mathbb{C}}^\times$ 为 $f$ 的正负实周期，对 $r \in {\mathbb{Q}}$ 与 $0 \le j \le k-2$ 定义规范化模符号 $\lambda_f^\pm(r; j) \coloneqq \frac{1}{2\Omega_f^\pm}\bigl(\int_\infty^r f(z)(z-r)^j\,\mathrm{d} z \pm \int_\infty^{-r} f(z)(z+r)^j\,\mathrm{d} z\bigr) \in {\mathcal{O}}_L$（至多差有限分母）。则在 ${\mathbb{Z}}_p$ 的紧开球上定义
+> 设 $f \in S_k(\Gamma_0(N))$ 为新形式（$p \nmid N$），$T_p f = a_p f$，记 $\alpha \in \overline{{\mathbb{Q}}}_p$ 为 Hecke 多项式 $X^2 - a_p X + p^{k-1}$ 的一个根，并设 $v \coloneqq v_p(\alpha) < k - 1$（非临界斜率）。对 $r \in {\mathbb{Q}}$，选取周期 $\Omega_f^\pm \in {\mathbb{C}}^\times$，使
 >
 > $$
-> \mu_{f,\alpha}^\pm(a + p^n{\mathbb{Z}}_p) \coloneqq \frac{1}{\alpha^n}\lambda_f^\pm\!\left(\frac{a}{p^n}; 0\right)
->   - \frac{p^{k-2}}{\alpha^{n+1}}\lambda_f^\pm\!\left(\frac{a}{p^{n-1}}; 0\right) \tag{16.9}
+> \lambda_f^\pm(r) \coloneqq \frac{1}{2\Omega_f^\pm}\left(\int_\infty^r f(z)\,\mathrm{d} z \pm \int_\infty^{-r} f(z)\,\mathrm{d} z\right)
+> $$
+>
+> 为代数数，在固定的 $p$-进嵌入下取值于 $L$ 的一个有界格（必要时扩大 $L$）。则在 ${\mathbb{Z}}_p$ 的紧开球上定义
+>
+> $$
+> \mu_{f,\alpha}^\pm(a + p^n{\mathbb{Z}}_p) \coloneqq \frac{1}{\alpha^n}\lambda_f^\pm\!\left(\frac{a}{p^n}\right)
+>   - \frac{p^{k-2}}{\alpha^{n+1}}\lambda_f^\pm\!\left(\frac{a}{p^{n-1}}\right) \tag{16.9}
 > $$
 >
 > 满足有限可加分布条件 $\sum_{b=0}^{p-1}\mu_{f,\alpha}^\pm(a + b p^n + p^{n+1}{\mathbb{Z}}_p) = \mu_{f,\alpha}^\pm(a + p^n{\mathbb{Z}}_p)$，且增长阶为 $O(p^{nv})$：
@@ -203,7 +233,12 @@ $$
 > L_p(E, \alpha, s) \coloneqq \int_{{\mathbb{Z}}_p^\times} \langle x \rangle^{s-1}\,\mathrm{d}\mu_{f,\alpha}^+(x)
 > $$
 >
->   给出解析的 Mazur–Swinnerton-Dyer $p$-进 $L$-函数，插值一切扭转临界值 $L(E, \chi, 1)/\Omega_E^\pm$（具插值因子 $\alpha^{-\operatorname{ord}_p(\chi)}$ 与 $(1 - \alpha^{-1})^2$）。
+>   给出解析的 Mazur–Swinnerton-Dyer $p$-进 $L$-函数。取 $2\pi i\Omega_f^+=\Omega_E$，则 $L_p(E,\alpha,1)=(1-\alpha^{-1})^2L(E,1)/\Omega_E$。对导子为 $p^n$（$n\ge1$）的本原特征标 $\chi$，按 $\epsilon=\chi(-1)$ 选取符号，扭转插值公式为
+>
+> $$
+> \int_{{\mathbb{Z}}_p^\times}\chi(x)\,\mathrm{d}\mu_{f,\alpha}^{\epsilon}(x)
+>     =\frac{G(\chi)}{\alpha^n}\frac{L(f,\chi^{-1},1)}{2\pi i\Omega_f^{\epsilon}}.
+> $$
 > 2. **（超奇异约化情形，$v_p(a_p) > 0$）**对 $k=2$ 椭圆曲线，两根 $\alpha, \beta$ 均满足 $v_p(\alpha) = v_p(\beta) = \frac{1}{2} < 1$，分布 $\mu_{f,\alpha}^\pm$ 无界但属 $1/2$-容许分布（Amice–Vélu / Vishik 理论），唯一确定对数阶增长的解析函数 $L_p(E, \alpha, s), L_p(E, \beta, s)$；当 $a_p = 0$ 时经有理分圆对数分解可得到一对有界测度 $L_p^\pm(E, s)$，对接第 15 章的超奇异 Iwasawa 主猜想。
 
 **证明.** 仅验证 $k = 2$ 时 (16.9) 的分布相容性（一般偶权 $k$ 只需在多项式模 $V_{k-2}$ 上并作二项展开）。由 Hecke 算子作用 $(T_p f)(z) = p f(pz) + \frac{1}{p}\sum_{b=0}^{p-1} f(\frac{z+b}{p}) = a_p f(z)$，沿路径从 $\infty$ 到 $\frac{a}{p^n}$ 积分并作变量代换：
@@ -232,7 +267,7 @@ $$
 \end{aligned}
 $$
 
-因 $\lambda_f^\pm(r)$ 取值于有界格，立得 $|\mu_{f,\alpha}^\pm(a+p^n{\mathbb{Z}}_p)|_p \le C\cdot p^{nv}$。当 $v = 0$ 时 $\mu_{f,\alpha}^\pm$ 有界即构成 $p$-进测度；当 $0 < v < k-1$ 时满足 $v$-容许增长条件，可对一切局部解析函数（特别含 $\langle x \rangle^{s-1}$）作积分，且所得函数被插值条件唯一确定。 $\blacksquare$
+因 $\lambda_f^\pm(r)$ 取值于有界格，立得 $|\mu_{f,\alpha}^\pm(a+p^n{\mathbb{Z}}_p)|_p \le C\cdot p^{nv}$。当 $v = 0$ 时 $\mu_{f,\alpha}^\pm$ 有界即构成 $p$-进测度；当 $0 < v < 1$ 时，上述球值及增长界给出对局部解析函数的唯一 $v$-容许积分。对一般权的 $1\le v<k-1$，还需由带多项式的模符号给出至 $\lfloor v\rfloor$ 阶的局部矩，才能应用 Amice–Vélu 与 Vishik 的延拓定理。 $\blacksquare$
 
 ## 16.2 Fontaine 周期环与 $p$-进 Hodge 理论
 
@@ -249,7 +284,7 @@ $$
 >   H^1(G_K, {\mathbb{C}}_p(r)) \cong \begin{cases} K, & r = 0, \\ 0, & r \neq 0, \end{cases} \tag{16.10}
 > $$
 >
-> 其中 $r = 0$ 时的 $H^1(G_K, {\mathbb{C}}_p)$ 由 $1$-上循环 $\log_p \circ \chi_{\mathrm{cyc}} \in \operatorname{Hom}_{\mathrm{cts}}(G_K, {\mathbb{Q}}_p)$ 张成。进一步，记分圆塔 $K_\infty \coloneqq K(\mu_{p^\infty})$、$H_K \coloneqq \operatorname{Gal}(\overline{K}/K_\infty)$ 与 $\Gamma_K \coloneqq \operatorname{Gal}(K_\infty/K)$。对任意有限维半线性 ${\mathbb{C}}_p$-表示 $W$，记 $W_{\mathrm{fin}}$ 为 $W^{H_K}$ 中 $\Gamma_K$-轨道位于有限维 $K_\infty$-子空间内的元素之并，则 $W_{\mathrm{fin}}$ 上存在典范 $K_\infty$-线性 **Sen 算子**（Sen operator）
+> 其中 $r = 0$ 时的 $H^1(G_K, {\mathbb{C}}_p)$ 由 $1$-上循环 $\log_p \circ \chi_{\mathrm{cyc}} \in \operatorname{Hom}_{\mathrm{cts}}(G_K, {\mathbb{Q}}_p)$ 张成。进一步，记分圆塔 $K_\infty \coloneqq K(\mu_{p^\infty})$、$H_K \coloneqq \operatorname{Gal}(\overline{K}/K_\infty)$ 与 $\Gamma_K \coloneqq \operatorname{Gal}(K_\infty/K)$。对任意有限维半线性 ${\mathbb{C}}_p$-表示 $W$，记 $W_{\mathrm{fin}}$ 为 $W^{H_K}$ 中 $\Gamma_K$-轨道位于有限维 $K$-子空间内的元素之并，则 $W_{\mathrm{fin}}$ 上存在典范 $K_\infty$-线性 **Sen 算子**（Sen operator）
 >
 > $$
 > \Theta_{\mathrm{Sen}}(w) \coloneqq \lim_{\gamma \to 1} \frac{\gamma(w) - w}{\log_p \chi_{\mathrm{cyc}}(\gamma)},
@@ -257,9 +292,9 @@ $$
 >
 > 其全体特征值（计重数）称为 $W$ 的广义 Hodge–Tate 权；$W$ 可分解为 $\bigoplus_r {\mathbb{C}}_p(r)^{h_r}$（即 Hodge–Tate 表示）当且仅当 $\Theta_{\mathrm{Sen}}$ 半单且所有特征值均属 ${\mathbb{Z}}$。
 
-**证明要点.** 核心机制在于分圆塔 $K_\infty/K$ 的*深度分歧*（deeply ramified）性质，即有限层 $K_n = K(\mu_{p^n})$ 的差理想满足 $v_p(\mathfrak{d}_{K_{n+1}/K_n}) = 1 - O(p^{-n})$，导致规范化迹映射 $R_n \coloneqq [K_{n+1}:K_n]^{-1}\operatorname{Tr}_{K_{n+1}/K_n} : K_{n+1} \to K_n$ 的核满足 $\|x\|_p \le p^{c} \|(\gamma_n - 1)x\|_p$（对 $\Gamma_K$ 的拓扑生成元 $\gamma_n$ 有一致常数 $c$）。由此：
-(1) 利用近似迹的收缩界先证 $H^0(H_K, {\mathbb{C}}_p) = \widehat{K_\infty}$ 且 $H^1(H_K, {\mathbb{C}}_p) = 0$（几乎平展下降，亦即 Ax–Sen–Tate 定理）；
-(2) 借通胀–限制正合列归约到循环群 $\Gamma_K \cong {\mathbb{Z}}_p \times \Delta$ 上对 $\widehat{K_\infty}(r)$ 的上同调计算；对 $\gamma \in \Gamma_K$ 非挠拓扑生成元，考察算子 $\gamma - \chi_{\mathrm{cyc}}(\gamma)^r$ 在 $R_n$ 核空间与基底 $K_n$ 上的作用：当 $r \neq 0$ 时 $\chi_{\mathrm{cyc}}(\gamma)^r \neq 1$ 使该算子在 $K_n$ 与补空间上皆可逆，故 $H^0 = H^1 = 0$；当 $r = 0$ 时在补空间上仍可逆，在 $K$ 上为零算子，故 $H^0 = K$ 且 $H^1 \cong K / (\gamma - 1)K = K$。Sen 理论则是该下降机制在非交换矩阵系数 $\mathrm{GL}_d({\mathbb{C}}_p)$ 上的推广。 $\blacksquare$
+**证明要点.** 核心机制在于分圆塔 $K_\infty/K$ 的*深度分歧*（deeply ramified）性质，即有限层 $K_n = K(\mu_{p^n})$ 的差理想满足 $v_p(\mathfrak{d}_{K_{n+1}/K_n}) = 1 - O(p^{-n})$，导致规范化迹映射 $R_n \coloneqq [K_{n+1}:K_n]^{-1}\operatorname{Tr}_{K_{n+1}/K_n} : K_{n+1} \to K_n$ 的核满足 $\|x\|_p \le p^{c} \|(\gamma_n - 1)x\|_p$（对充分大的 $n$ 及 $\operatorname{Gal}(K_\infty/K_n)$ 的拓扑生成元 $\gamma_n$ 有一致常数 $c$）。由此：
+(1) 利用近似迹的收缩界先证 $H^0(H_K, {\mathbb{C}}_p) = \widehat{K_\infty}$ 且 $H^1(H_K, {\mathbb{C}}_p) = 0$（前者为 Ax–Sen–Tate 定理，后者用 Tate 的上同调消失定理）；
+(2) 借通胀–限制正合列归约到 $\Gamma_K$ 上对 $\widehat{K_\infty}(r)$ 的上同调计算。先取充分大的 $n$，对开子群 $\operatorname{Gal}(K_\infty/K_n)\cong{\mathbb{Z}}_p$ 考察算子 $\chi_{\mathrm{cyc}}(\gamma_n)^r\gamma_n-1$。在到 $K_n$ 的规范化迹的核上，Tate 的估计保证该算子可逆；在 $K_n$ 上，它是标量 $\chi_{\mathrm{cyc}}(\gamma_n)^r-1$，恰在 $r=0$ 时为零。由此算出核与余核，再取有限商 $\operatorname{Gal}(K_n/K)$ 的不动点即得 (16.10)。Sen 理论则是该下降机制在非交换矩阵系数 $\mathrm{GL}_d({\mathbb{C}}_p)$ 上的推广。 $\blacksquare$
 
 为构造超越 $\mathbf{B}_{\mathrm{HT}}$ 的精细周期环，需先从 ${\mathcal{O}}_{{\mathbb{C}}_p}$ 构造特征 $p$ 的**倾斜环**（tilt）
 
@@ -286,19 +321,19 @@ $$
 >   \qquad \sum_{n=0}^\infty [r_n]\,p^n \longmapsto \sum_{n=0}^\infty r_n^\sharp\, p^n.
 > $$
 >
-> 任取兼容 $p$-幂根序列 $p^\flat \coloneqq (p, p^{1/p}, p^{1/p^2}, \dots) \in {\mathcal{O}}_{{\mathbb{C}}_p}^\flat$ 与非平凡兼容 $p$-幂单位根序列 $\varepsilon \coloneqq (1, \zeta_p, \zeta_{p^2}, \dots) \in {\mathcal{O}}_{{\mathbb{C}}_p}^\flat$，则 $\ker(\theta)$ 是由非零因子 $\xi \coloneqq p - [p^\flat]$（亦可换作 $\tilde{\xi} \coloneqq \frac{[\varepsilon]-1}{[\varepsilon^{1/p}]-1} = \sum_{j=0}^{p-1}[\varepsilon^{j/p}]$）生成的主理想。
+> 任取兼容 $p$-幂根序列 $p^\flat \coloneqq (p, p^{1/p}, p^{1/p^2}, \dots) \in {\mathcal{O}}_{{\mathbb{C}}_p}^\flat$ 与兼容的本原 $p$-幂单位根序列 $\varepsilon \coloneqq (1, \zeta_p, \zeta_{p^2}, \dots) \in {\mathcal{O}}_{{\mathbb{C}}_p}^\flat$，则 $\ker(\theta)$ 是由非零因子 $\xi \coloneqq p - [p^\flat]$（亦可换作 $\tilde{\xi} \coloneqq \frac{[\varepsilon]-1}{[\varepsilon^{1/p}]-1} = \sum_{j=0}^{p-1}[\varepsilon^{j/p}]$）生成的主理想。
 
 **证明.** *环同态性*：对每个 $m \ge 1$，记 Witt 向量第 $m$ 个幽灵映射 $w_m : W({\mathcal{O}}_{{\mathbb{C}}_p}) \to {\mathcal{O}}_{{\mathbb{C}}_p}/p^m$，$(a_0, a_1, \dots) \mapsto \sum_{n=0}^{m-1} a_n^{p^{m-1-n}} p^n$。因 $a \equiv b \pmod p \implies a^{p^r} \equiv b^{p^r} \pmod{p^{r+1}}$，该环同态唯一分解通过 $W({\mathcal{O}}_{{\mathbb{C}}_p}/p)$。将其与第 $(m-1)$ 分量映射诱导的环同态 $W({\mathcal{O}}_{{\mathbb{C}}_p}^\flat) \to W({\mathcal{O}}_{{\mathbb{C}}_p}/p)$ 复合，直接验证即与 $\theta \bmod p^m$ 一致；取逆极限得 $\theta$ 为环同态。
 
-*满射性*：因 ${\mathcal{O}}_{{\mathbb{C}}_p}$ 代数闭，每个元素皆有 $p$-幂根，故 ${\mathcal{O}}_{{\mathbb{C}}_p}^\flat \to {\mathcal{O}}_{{\mathbb{C}}_p}/p$ 满射，从而 $\theta \bmod p$ 满射；由 $A_{\inf}$ 与 ${\mathcal{O}}_{{\mathbb{C}}_p}$ 的 $p$-进完备性即得 $\theta$ 满射。
+*满射性*：因 ${\mathbb{C}}_p$ 代数闭，其整数环中的每个元素皆有 $p$-幂根，故 ${\mathcal{O}}_{{\mathbb{C}}_p}^\flat \to {\mathcal{O}}_{{\mathbb{C}}_p}/p$ 满射，从而 $\theta \bmod p$ 满射；由 $A_{\inf}$ 与 ${\mathcal{O}}_{{\mathbb{C}}_p}$ 的 $p$-进完备性即得 $\theta$ 满射。
 
-*主理想核*：显然 $\theta(\xi) = p - (p^\flat)^\sharp = 0$。先证 $\xi$ 是非零因子：若 $\xi \sum_{n\ge 0}[c_n]p^n = 0$，模 $[p^\flat]$ 得 $\sum_{n\ge 0}[c_n]p^{n+1} \equiv 0 \pmod{[p^\flat]}$，即所有 $c_n \in p^\flat {\mathcal{O}}_{{\mathbb{C}}_p}^\flat$；同除 $[p^\flat]$ 归纳即得全部 $c_n = 0$。考察满同态 $\bar{\theta} : A_{\inf}/(\xi) \twoheadrightarrow {\mathcal{O}}_{{\mathbb{C}}_p}$。模 $[p^\flat]$ 后有
+*主理想核*：显然 $\theta(\xi) = p - (p^\flat)^\sharp = 0$。模 $p$ 后，$\xi$ 的像是整环 ${\mathcal{O}}_{{\mathbb{C}}_p}^\flat$ 中的非零元 $-p^\flat$。因 $A_{\inf}$ 无 $p$-挠且 $p$-进分离，$\xi$ 是非零因子。又有
 
 $$
-A_{\inf}/(\xi, [p^\flat]) = A_{\inf}/(p, [p^\flat]) = {\mathcal{O}}_{{\mathbb{C}}_p}^\flat/(p^\flat) \;\xrightarrow{\;\sim\;}\; {\mathcal{O}}_{{\mathbb{C}}_p}/p.
+A_{\inf}/(\xi,p) = {\mathcal{O}}_{{\mathbb{C}}_p}^\flat/(p^\flat) \;\xrightarrow{\;\sim\;}\; {\mathcal{O}}_{{\mathbb{C}}_p}/p.
 $$
 
-又因 $A_{\inf}/(\xi)$ 关于 $[p^\flat] = p$ 进完备且无 $p$-挠（否则若 $p y = \xi z$，模 $p$ 得 $-[p^\flat]z \equiv 0 \pmod p$，从而 $p^\flat \mid z \bmod p$，归纳即推出 $p \mid z$），故 $\bar{\theta}$ 模 $p$ 为同构自动蕴含 $\bar{\theta}$ 本身为同构，即 $\ker(\theta) = (\xi)$。对于 $\tilde{\xi} = \sum_{j=0}^{p-1}[\varepsilon^{j/p}]$，因 $\theta(\tilde{\xi}) = \sum_{j=0}^{p-1}\zeta_p^j = 0$ 且 $\tilde{\xi} \equiv p \pmod{[\varepsilon^{1/p}]-1}$，同法可证 $\tilde{\xi}$ 与 $\xi$ 相差 $A_{\inf}^\times$ 中的单位元。 $\blacksquare$
+故任意 $y\in\ker\theta$ 可写成 $y=\xi z_0+p y_1$，而 ${\mathcal{O}}_{{\mathbb{C}}_p}$ 无 $p$-挠，故 $y_1\in\ker\theta$。迭代并取极限得 $y=\xi\sum_{i\ge0}p^i z_i$。最后 $\theta(\tilde{\xi})=\sum_{j=0}^{p-1}\zeta_p^j=0$，且 $\tilde{\xi}\bmod p=(\varepsilon^{1/p}-1)^{p-1}$ 与 $p^\flat$ 的赋值均为 $1$，故 $\tilde{\xi}/\xi$ 模 $p$ 为单位，从而在 $A_{\inf}$ 中也是单位。 $\blacksquare$
 
 > [!NOTE] 定义 16.8（Fontaine 四级周期环塔）
 > 基于 $A_{\inf}$ 与 $\theta_{{\mathbb{Q}}} : A_{\inf}[1/p] \twoheadrightarrow {\mathbb{C}}_p$，依次构造四类周期环：
@@ -324,9 +359,9 @@ $$
 > N\varphi = p\,\varphi N, \qquad \mathbf{B}_{\mathrm{st}}^{N=0} = \mathbf{B}_{\mathrm{cris}}, \qquad (\mathbf{B}_{\mathrm{st}})^{G_K} = K_0. \tag{16.12}
 > $$
 
-四类周期环及其附加结构的层次关系由如下交换图刻画：
+下面示意四类周期环的关系，右侧竖线表示取相伴分次，并非环同态。
 
-![矢量示意图](./figures/tikz-28e5c9a308.svg)
+![矢量示意图](./figures/tikz-e3387b29f0.svg)
 
 对上述四个周期环 $B \in \{\mathbf{B}_{\mathrm{HT}}, \mathbf{B}_{\mathrm{dR}}, \mathbf{B}_{\mathrm{st}}, \mathbf{B}_{\mathrm{cris}}\}$（令 $E \coloneqq B^{G_K}$，分别为 $K, K, K_0, K_0$），任意有限维连续 $p$-进 Galois 表示 $V \in {\mathbf{Rep}}_{{\mathbb{Q}}_p}(G_K)$ 均可赋予 $E$-向量空间（附带相应的分次、滤过、$(\varphi, N)$ 结构）
 
@@ -343,7 +378,7 @@ $$
 > \text{晶态} \;\Longrightarrow\; \text{半稳定} \;\Longrightarrow\; \text{de Rham} \;\Longrightarrow\; \text{Hodge--Tate}.
 > $$
 >
->   更深地：**$p$-进单值定理**断言 $V$ 是 de Rham 表示当且仅当 $V$ 是**潜在半稳定**的（限制到某有限扩张 $K'/K$ 的 Galois 群后半稳定）；**Colmez–Fontaine 定理**断言 $D_{\mathrm{st}}$（及 $D_{\mathrm{cris}}$）给出半稳定（及晶态）表示范畴到弱可容许滤过 $(\varphi, N)$-模（及滤过 $\varphi$-模）范畴的等价（弱可容许指 Newton 多边形始终位于 Hodge 多边形上方且终点重合）。
+>   更深地：**$p$-进单值定理**断言 $V$ 是 de Rham 表示当且仅当 $V$ 是**潜在半稳定**的（限制到某有限扩张 $K'/K$ 的 Galois 群后半稳定）；**Colmez–Fontaine 定理**断言 $D_{\mathrm{st}}$（及 $D_{\mathrm{cris}}$）给出半稳定（及晶态）表示范畴到弱可容许滤过 $(\varphi, N)$-模（及滤过 $\varphi$-模）范畴的等价（弱可容许要求 $t_H(D)=t_N(D)$，且对每个稳定子对象 $D'$，用诱导滤过计算有 $t_H(D')\le t_N(D')$，其中 $t_H,t_N$ 分别为 Hodge 与 Newton 斜率之和）。
 > 2. **（$p$-进 Hodge 比较定理 $C_{\mathrm{dR}}, C_{\mathrm{cris}}, C_{\mathrm{st}}$）**设 $X$ 为 $K$ 上光滑射影簇。则对一切 $i \ge 0$，$V \coloneqq H^i_{\text{ét}}(X_{\overline{K}}, {\mathbb{Q}}_p)$ 是 de Rham 表示，且存在典范 $G_K$-等变、保滤过的 **$C_{\mathrm{dR}}$ 比较同构**：
 >
 > $$
@@ -358,9 +393,9 @@ $$
 > $$
 >
 >   （半稳定情形以 Hyodo–Kato 上同调与 $\mathbf{B}_{\mathrm{st}}$ 替换）。
-> 3. **（棱镜上同调概览）**一个**棱镜**（prism）是指对偶 $(A, I)$，其中 $A$ 为配备 Frobenius 提升算子 $\delta$（满足 $\varphi(x) = x^p + p\delta(x)$）的 $\delta$-环，$I \subset A$ 为 Cartier 除子理想且 $A$ 关于 $(p, I)$ 导出完备、满足 $p \in I + \varphi(I)A$（典范例为 $(A_{\inf}, (\xi))$）。对 $A/I$ 上光滑形式概形 $\mathfrak{X}$，存在统一的整系数**棱镜上同调**（prismatic cohomology）$R\Gamma_{\triangle}(\mathfrak{X}/A)$，其在不同基换下同时回收 de Rham（模 $I$）、Hodge–Tate（模 $I$ 加共轭滤过）、晶态（在晶态棱镜 $(W(k), (p))$ 处）与 $p$-进平展上同调（反转 $I$ 并取 $\varphi$-不动点），且通过 Nygaard 滤过与拓扑循环同调 $\mathrm{TC}^-$/$\mathrm{THH}$ 的圆周等变结构相连（衔接卷四第 21 章的谱代数几何迹方法）。
+> 3. **（棱镜上同调概览）**一个**棱镜**（prism）是指对偶 $(A, I)$，其中 $A$ 为配备 $p$-导子 $\delta$（满足 $\varphi(x) = x^p + p\delta(x)$）的 $\delta$-环，$I \subset A$ 为 Cartier 除子理想且 $A$ 关于 $(p, I)$ 导出完备、满足 $p \in I + \varphi(I)A$（典范例为 $(A_{\inf}, (\xi))$）。设棱镜有界，即 $A/I$ 的 $p$-幂挠元被某个固定的 $p$ 的幂零化。对 $A/I$ 上光滑 $p$-进形式概形 $\mathfrak{X}$，存在统一的整系数**棱镜上同调**（prismatic cohomology）$R\Gamma_{\triangle}(\mathfrak{X}/A)$，其在不同基换下同时回收 de Rham（沿 $A\xrightarrow{\varphi}A\to A/I$ 作导出基换）、Hodge–Tate（沿 $A\to A/I$ 作导出基换并赋予共轭滤过）、晶态（在晶态棱镜 $(W(k), (p))$ 处）与 $p$-进平展上同调（在 $A_{\inf}$ 情形，反转 $I$、作导出 $p$-进完备化并取 $\varphi$ 的同伦不动点），且通过 Nygaard 滤过与拓扑循环同调 $\mathrm{TC}^-$/$\mathrm{THH}$ 的圆周等变结构相连（衔接卷四第 21 章的谱代数几何迹方法）。
 
-**证明要点.** (1) 包含关系由 $\mathbf{B}_{\mathrm{cris}} \subset \mathbf{B}_{\mathrm{st}} \subset \mathbf{B}_{\mathrm{dR}}$ 及取相伴分次 $\mathbf{B}_{\mathrm{HT}} = \mathrm{gr}^\bullet \mathbf{B}_{\mathrm{dR}}$ 立刻导出（若 $B_1 \subset B_2$ 且 $\dim D_{B_1}(V) = \dim V$，则 $B_2 \otimes_{E_1} D_{B_1}(V) \cong B_2 \otimes_{{\mathbb{Q}}_p} V$，取 $G_K$-不动点立得 $\dim_{E_2} D_{B_2}(V) = \dim V$）。严格性可由显式低维反例见证：例 16.10 的 Tate 椭圆曲线是半稳定但非晶态的；经非平凡有限特征标扭转后的晶态表示是 de Rham 但非半稳定的；而 $H^1(G_K, {\mathbb{Q}}_p(r))$ 在 $r \ge 2$ 非零，构造出的非分裂扩张 $0 \to {\mathbb{Q}}_p(r) \to V \to {\mathbb{Q}}_p \to 0$ 是 Hodge–Tate 但非 de Rham 的。
+**证明要点.** (1) 包含关系由 $\mathbf{B}_{\mathrm{cris}} \subset \mathbf{B}_{\mathrm{st}} \subset \mathbf{B}_{\mathrm{dR}}$ 及取相伴分次 $\mathbf{B}_{\mathrm{HT}} = \mathrm{gr}^\bullet \mathbf{B}_{\mathrm{dR}}$ 立刻导出（若 $B_1 \subset B_2$ 且 $\dim D_{B_1}(V) = \dim V$，则 $B_2 \otimes_{E_1} D_{B_1}(V) \cong B_2 \otimes_{{\mathbb{Q}}_p} V$，取 $G_K$-不动点立得 $\dim_{E_2} D_{B_2}(V) = \dim V$）。严格性可由显式低维反例见证：例 16.10 的 Tate 椭圆曲线是半稳定但非晶态的；有分歧的有限阶特征标是 de Rham 但非半稳定的。再由局部 Euler 示性数公式，$H^1(G_K,{\mathbb{Q}}_p(-1))\neq0$。取非分裂扩张 $0\to{\mathbb{Q}}_p(-1)\to V\to{\mathbb{Q}}_p\to0$，由 (16.10) 知它在 ${\mathbb{C}}_p$ 上分裂，故为 Hodge–Tate 表示。若它是 de Rham 表示，则在某有限 Galois 扩张上半稳定。此时对应模的斜率 $1$ 子空间来自 ${\mathbb{Q}}_p(-1)$，也是 $\mathrm{Fil}^1$ 在标量扩张后所给的直线；斜率 $0$ 的补空间被 $N$ 零化，因为 $N$ 降斜率 $1$。于是模按斜率分裂，表示也在该有限扩张上分裂。对截面取有限 Galois 群平均即得原扩张分裂，矛盾。
 
 (2) $C_{\mathrm{dR}}$ 与 $C_{\mathrm{cris}}$ 的证明（Faltings 几乎平展法、Tsuji 合成上同调法或基于第 16.3 节的 pro-étale 层法）均围绕局部构造进行：在 $X$ 的 pro-étale 位点上引入周期环层 $\mathbb{B}_{\mathrm{dR}}^+$ 与带联络的相对 de Rham 周期层 $\mathcal{O}\mathbb{B}_{\mathrm{dR}}^+$，借局部 Poincaré 引理给出正合列 $0 \to \mathbb{B}_{\mathrm{dR}}^+ \to \mathcal{O}\mathbb{B}_{\mathrm{dR}}^+ \xrightarrow{\nabla} \mathcal{O}\mathbb{B}_{\mathrm{dR}}^+ \otimes \Omega^1_X \to \cdots$；随后由几乎纯度定理将局部上同调计算化归至几乎零消失，并经类完美覆叠的投影公式推出整体比较同构 (16.13)。 $\blacksquare$
 
@@ -381,7 +416,7 @@ $$
 > \Phi : R^\circ/\varpi \;\xrightarrow{\;\sim\;}\; R^\circ/\varpi^p, \qquad x \longmapsto x^p
 > $$
 >
->   为同构（等价于 $\Phi : R^\circ/p \to R^\circ/p$ 满射）。
+>   为同构（在保留 $\varpi^p\mid p$ 的条件下，等价于 $\Phi : R^\circ/p \to R^\circ/p$ 满射）。
 > 3. 对类完美 Tate 环 $R$，定义其**倾斜**（tilt）为拓扑环 $R^\flat \coloneqq \varprojlim_{x\mapsto x^p} R$，具有逐分量乘法与特征 $p$ 加法 $(x+y)^{(i)} \coloneqq \lim_{n\to\infty}(x^{(i+n)}+y^{(i+n)})^{p^n}$，构成特征 $p$ 的完美类完美 Tate 环，且 $(R^\flat)^\circ \cong \varprojlim_\Phi R^\circ/\varpi$。
 
 注意当 $\operatorname{char}(R) = p$ 时，条件 $\varpi^p \mid 0$ 平凡成立，故特征 $p$ 的类完美 Tate 环恰为完美完备 Tate 环（如 ${\mathbb{F}}_p((t^{1/p^\infty}))^\wedge$）。而任何离散赋值域（如 ${\mathbb{Q}}_p$ 或其有限扩张）皆*不是*类完美域：若 $\varpi$ 为非零极大理想元，则 ${\mathcal{O}}_K/\varpi$ 与 ${\mathcal{O}}_K/\varpi^p$ 作为 Artin 局部环长度不等，Frobenius 绝非同构。
@@ -401,7 +436,7 @@ $$
 #### 例 16.13（两类典型类完美域及其倾斜）
 
 1. **Kummer 塔完备化** $K_{\mathrm{Kum}} \coloneqq {\mathbb{Q}}_p(p^{1/p^\infty})^\wedge$：值群为 $p^{{\mathbb{Z}}[1/p]}$（非离散），${\mathcal{O}}_{K_{\mathrm{Kum}}}/p \cong {\mathbb{F}}_p[t^{1/p^\infty}]/(t)$（$t = p^\flat$），故其倾斜为 $K_{\mathrm{Kum}}^\flat \cong {\mathbb{F}}_p((t^{1/p^\infty}))^\wedge$。
-2. **分圆塔完备化** $K_{\mathrm{cyc}} \coloneqq {\mathbb{Q}}_p(\zeta_{p^\infty})^\wedge$：同样是类完美域，且取 $t \coloneqq \varepsilon - 1 \in {\mathcal{O}}_{K_{\mathrm{cyc}}}^\flat$ 亦得 $K_{\mathrm{cyc}}^\flat \cong {\mathbb{F}}_p((t^{1/p^\infty}))^\wedge$（完整证明见习题 16.5）。由此可见两个在特征 $0$ 中互不同构的类完美域（$K_{\mathrm{Kum}} \not\cong K_{\mathrm{cyc}}$）可以拥有同构的特征 $p$ 倾斜，二者对应 $W({\mathcal{O}}_{K^\flat})$ 上两个不同的 $1$ 次本原理想 $(p - [t])$ 与 $(\tilde{\xi})$；再由定理 16.12(1) 立刻推出非平凡结论 $\operatorname{Gal}(\overline{{\mathbb{Q}}_p}/{\mathbb{Q}}_p(p^{1/p^\infty})) \cong \operatorname{Gal}(\overline{{\mathbb{Q}}_p}/{\mathbb{Q}}_p(\zeta_{p^\infty}))$。
+2. **分圆塔完备化** $K_{\mathrm{cyc}} \coloneqq {\mathbb{Q}}_p(\zeta_{p^\infty})^\wedge$：同样是类完美域，且取 $t \coloneqq \varepsilon - 1 \in {\mathcal{O}}_{K_{\mathrm{cyc}}}^\flat$ 亦得 $K_{\mathrm{cyc}}^\flat \cong {\mathbb{F}}_p((t^{1/p^\infty}))^\wedge$（完整证明见习题 16.5）。由此可见两个在特征 $0$ 中互不同构的类完美域（$K_{\mathrm{Kum}} \not\cong K_{\mathrm{cyc}}$）可以拥有同构的特征 $p$ 倾斜，二者对应 $W({\mathcal{O}}_{K^\flat})$ 上两个不同的 $1$ 次本原理想 $(p - [t])$ 与 $(\tilde{\xi})$；再由定理 16.12(1) 与 Krasner 引理（Hensel 域完备化不改变有限可分扩张范畴）推出 $\operatorname{Gal}(\overline{{\mathbb{Q}}_p}/{\mathbb{Q}}_p(p^{1/p^\infty})) \cong \operatorname{Gal}(\overline{{\mathbb{Q}}_p}/{\mathbb{Q}}_p(\zeta_{p^\infty}))$。
 
 为将代数理论几何化，需引入 Huber 随伴空间框架。对一个 **Huber 对**（Huber pair）$(R, R^+)$（$R$ 为 Tate 环，$R^+ \subset R^\circ$ 为开整闭子环），其**随伴谱**（adic spectrum）$\mathrm{Spa}(R, R^+)$ 定义为 $R$ 上满足 $|R^+|_x \le 1$ 的连续赋值 $x$ 的等价类集合，以**有理开子集**
 
@@ -418,9 +453,9 @@ $$
 
 **证明要点.** (1) 由有理开集的乘性逼近引理：任意 $f \in R$ 可在局部由倾斜元之像 $g^\sharp$ 逼近，确保有理开集在 $|X| \leftrightarrow |X^\flat|$ 下精确对应；局部完美化则利用定理 16.12(2) 将特征 $p$ 上熟知的 Tate 无环性经逆倾斜拉回特征 $0$。
 (2) 先用有限平展扩张在特征 $p$ 完美环上自动完美且几乎平展的性质，再借倾斜等价把 $X^\flat_{\mathrm{f\text{ét}}} \simeq X_{\mathrm{f\text{ét}}}$ 与 $H^i(X^\flat, {\mathcal{O}}_{X^\flat}^+/\varpi^\flat)^a = 0$ 经 $S^+/\varpi \cong S^{\flat+}/\varpi^\flat$ 与 $\varpi$-进极限搬回特征 $0$。
-(3) 关键步骤是将任意仿射类完美空间经 pro-étale 覆盖拉回至**严格完全不连通**（strictly totally disconnected）类完美空间（其每个连通分支均为 $\mathrm{Spa}(C, C^+)$，$C$ 代数闭）：在此基底上，任何满态射模 $\varpi$ 自动忠实平坦，从而由经典 fpqc 下降导出 v-拓扑上的结构层下降与高阶几乎消失。 $\blacksquare$
+(3) 关键步骤是将任意仿射类完美空间经 pro-étale 覆盖拉回至**严格完全不连通**（strictly totally disconnected）类完美空间（其每个连通分支均为 $\mathrm{Spa}(C, C^+)$，$C$ 代数闭）：在此基底上，对仿射类完美空间的满射 $\mathrm{Spa}(S,S^+)\to\mathrm{Spa}(R,R^+)$，映射 $R^+/\varpi\to S^+/\varpi$ 忠实平坦，从而由经典 fpqc 下降导出 v-拓扑上的结构层下降与高阶几乎消失。 $\blacksquare$
 
-> **注 16.15（在高维权–单值猜想中的应用）**：设 $X \subset {\mathbb{P}}^n_K$ 为光滑射影完全交超曲面，旨在证明其 $\ell$-进平展上同调 $H^i_{\text{ét}}(X_{\overline{K}}, {\mathbb{Q}}_\ell)$（$\ell \neq p$）的单值滤过与 Frobenius 权滤过一致（**权–单值猜想**）。借助射影空间沿 Frobenius 提升 $[x_0:\cdots:x_n] \mapsto [x_0^p:\cdots:x_n^p]$ 的逆极限得到类完美射影空间 $\widetilde{{\mathbb{P}}}^n_K \sim \varprojlim {\mathbb{P}}^n_K$，其倾斜恰为 $\widetilde{{\mathbb{P}}}^n_{K^\flat}$。将 $X$ 拉回 $\widetilde{{\mathbb{P}}}^n_K$ 得到闭子空间 $\widetilde{X}$，虽未必光滑，却可用倾斜等价在特征 $p$ 的 $\widetilde{{\mathbb{P}}}^n_{K^\flat}$ 中找到任意靠近 $\widetilde{X}^\flat$ 的光滑代数超曲面 $Y \subset {\mathbb{P}}^n_{K^\flat}$；由管状邻域的平展上同调比较把 $H^i_{\text{ét}}(X_{\overline{K}}, {\mathbb{Q}}_\ell)$ 嵌入 $H^i_{\text{ét}}(Y_{\overline{K^\flat}}, {\mathbb{Q}}_\ell)$，最终归约至已由 Deligne 证明的等特征 $p$ 权–单值定理。
+> **注 16.15（在高维权–单值猜想中的应用）**：设 $K/{\mathbb{Q}}_p$ 为有限扩张，$X\subset{\mathbb{P}}^n_K$ 为光滑射影完全交。权–单值猜想预言 $H^i_{\text{ét}}(X_{\overline K},{\mathbb{Q}}_\ell)$（$\ell\ne p$）的单值滤过经平移后与 Frobenius 权滤过一致。取一致化元 $\pi$，先扩张到类完美域 $L=K(\pi^{1/p^\infty})^\wedge$。射影空间沿坐标 $p$ 次幂映射的逆极限给出类完美空间 $\widetilde{{\mathbb{P}}}^n_L$，其倾斜为 $\widetilde{{\mathbb{P}}}^n_{L^\flat}$。Scholze 的方法是把 $X$ 的充分小管状开邻域拉回这座塔，再在倾斜一侧用代数方程逼近，得到落入相应开邻域的等维代数簇。必要时对它作改换（alteration）得到光滑射影簇 $Y$。利用邻域上同调比较及 Poincaré 对偶，可将 $X$ 的上同调实现为 $Y$ 的上同调的直和因子，最终归约至 Deligne 的等特征 $p$ 权–单值定理。
 
 普通刚性解析簇（如 $\mathrm{Spa}({\mathbb{Q}}_p, {\mathbb{Z}}_p)$ 或 ${\mathbb{P}}^n_{{\mathbb{Q}}_p}$）并非类完美空间，却总能被类完美空间作 pro-étale 覆盖（如沿无限 Galois 覆叠取逆极限）。若类比代数空间之于概形，允许对类完美空间作 pro-étale 商，即得**钻石**理论。
 
@@ -437,7 +472,7 @@ $$
 >   其中 $(X^\sharp, \iota)$ 是 $X$ 的一个逆倾斜（即类完美空间 $X^\sharp$ 配同构 $\iota : (X^\sharp)^\flat \xrightarrow{\sim} X$），$f$ 为随伴空间态射。
 
 > [!IMPORTANT] 定理 16.17（钻石基本定理、Fargues–Fontaine 曲线与 Shimura 簇）
-> 1. **（钻石层与六函子形式体系）**任意钻石自动为 v-拓扑层；对 ${\mathbb{Z}}_p$ 上解析随伴空间 $Z$，$Z^\Diamond$ 为局部空间钻石，且保持底层空间与平展位点：$|Z^\Diamond| = |Z|$，$Z^\Diamond_{\text{ét}} \simeq Z_{\text{ét}}$。进一步，对任意小 v-叠 $Y$ 与 $p$ 互素的挠系数环 $\Lambda$，其左完备导出平展范畴 $D_{\text{ét}}(Y, \Lambda) \subset D(Y_v, \Lambda)$ 具备完整的六函子形式体系（$\otimes^{\mathbf{L}}_\Lambda, R\mathcal{H}om_\Lambda, f^*, Rf_*, Rf_!, Rf^!$），对 $\ell$-上同调光滑态射成立 Poincaré 对偶与基换定理。
+> 1. **（钻石层与六函子形式体系）**任意钻石自动为 v-拓扑层；对 ${\mathbb{Z}}_p$ 上解析随伴空间 $Z$，$Z^\Diamond$ 为局部空间钻石，且保持底层空间与平展位点：$|Z^\Diamond| = |Z|$，$Z^\Diamond_{\text{ét}} \simeq Z_{\text{ét}}$。进一步，对任意小 v-叠 $Y$ 与 $p$ 互素的挠系数环 $\Lambda$，其左完备导出平展范畴 $D_{\text{ét}}(Y, \Lambda) \subset D(Y_v, \Lambda)$ 具备完整的六函子形式体系（$\otimes^{\mathbf{L}}_\Lambda, R\mathcal{H}om_\Lambda, f^*, Rf_*, Rf_!, Rf^!$），其中使用 $Rf_!,Rf^!$ 时要求 $f$ 满足相应条件，例如可由局部空间钻石表示、可紧化且相对极限维数有限。对 $\ell$-上同调光滑态射成立 Poincaré 对偶与基换定理。
 > 2. **（Fargues–Fontaine 曲线）**设 $F$ 为特征 $p$ 代数闭类完美域（如 $F = {\mathbb{C}}_p^\flat$），令 $Y_{\mathrm{FF}} \coloneqq \mathrm{Spa}(W({\mathcal{O}}_F)) \setminus V(p[\varpi])$，商去自由真不连续的 Frobenius 作用 $\varphi$ 得到一维解析随伴空间（亦可代数化为一维正则 Noether 概形）
 >
 > $$
@@ -445,17 +480,17 @@ $$
 >     \qquad X_{\mathrm{FF}}^\Diamond \;\cong\; \bigl(\mathrm{Spd}\,{\mathbb{Q}}_p \times \mathrm{Spa}(F, {\mathcal{O}}_F)\bigr) / \varphi^{\mathbb{Z}}.
 > $$
 >
->   $X_{\mathrm{FF}}$ 的闭点在 $\varphi^{\mathbb{Z}}$ 意义下与 $F$ 的特征 $0$ 逆倾斜 $F^\sharp$ 一一对应；$X_{\mathrm{FF}}$ 上每个向量丛按斜率 $\lambda = d/r \in {\mathbb{Q}}$ 的半稳定丛 ${\mathcal{O}}(\lambda)$ 唯一分解（Harder–Narasimhan 分类），而 $p$-进 Hodge 理论中的弱可容许滤过 $\varphi$-模恰对应 $X_{\mathrm{FF}}$ 上由 $\mathbf{B}_{\mathrm{dR}}^+$-格修饰的半稳定（斜率为 $0$）向量丛。
-> 3. **（无限层 Shimura 簇与 Hodge–Tate 周期映射）**设 $(G, X)$ 为 Hodge 型 Shimura 数据（典型如 $G = \mathrm{GSp}_{2g}$ 的 Siegel 模簇），固定素于 $p$ 的充分小开紧子群 $K^p \subset G({\mathbb{A}}_f^p)$。沿 $p$-处层群 $K_p \to \{1\}$ 取逆极限得到类完美空间 $\mathcal{S}_{K^p} \sim \varprojlim_{K_p} \mathcal{S}_{K^p K_p}$，并存在典范的 $G({\mathbb{Q}}_p)$-等变 **Hodge–Tate 周期映射**（Hodge–Tate period map）
+>   $X_{\mathrm{FF}}$ 的闭点在 $\varphi^{\mathbb{Z}}$ 意义下与 $F$ 的特征 $0$ 逆倾斜 $F^\sharp$ 一一对应；$X_{\mathrm{FF}}$ 上每个向量丛可分解为斜率 $\lambda=d/r\in{\mathbb{Q}}$ 的稳定丛 ${\mathcal{O}}(\lambda)$ 的直和，斜率与重数唯一确定（Fargues–Fontaine 分类）。对有限扩张 $K/{\mathbb{Q}}_p$ 上的滤过 $\varphi$-模，由其等晶体构造向量丛，再用滤过在对应点给出的 $\mathbf{B}_{\mathrm{dR}}^+$-格作修饰；弱可容许等价于修饰后的向量丛半稳定且斜率为 $0$。
+> 3. **（无限层 Shimura 簇与 Hodge–Tate 周期映射）**设 $(G, X)$ 为 Hodge 型 Shimura 数据（典型如 $G = \mathrm{GSp}_{2g}$ 的 Siegel 模簇），固定素于 $p$ 的充分小开紧子群 $K^p \subset G({\mathbb{A}}_f^p)$。在 ${\mathbb{C}}_p$ 上，沿 $p$-处层群 $K_p \to \{1\}$ 取逆极限得到类完美空间 $\mathcal{S}_{K^p} \sim \varprojlim_{K_p} \mathcal{S}_{K^p K_p}$，并存在典范的 $G({\mathbb{Q}}_p)$-等变 **Hodge–Tate 周期映射**（Hodge–Tate period map）
 >
 > $$
 > \pi_{\mathrm{HT}} : \mathcal{S}_{K^p} \longrightarrow \mathcal{F}\ell_{G,\mu}, \tag{16.15}
 > $$
 >
 >   将点 $x$ 映至万有 Abel 簇在 $x$ 处由 Hodge–Tate 分解导出的旗流形滤过位置。该映射的纤维在经典点处对应 Igusa 簇，将 $p$-进自守形式与旗流形 $\mathcal{F}\ell_{G,\mu}$ 上的相干层上同调贯通。
-> 4. **（局部 Langlands 对应的几何化鸟瞰）**对约化群 $G/{\mathbb{Q}}_p$，记 $\mathrm{Bun}_G$ 为将 $S \in \mathbf{Perf}$ 映至相对 Fargues–Fontaine 曲线 $X_{\mathrm{FF}, S}$ 上 $G$-主丛群胚的小 v-叠（其点集为 Kottwitz 集合 $B(G)$，开轨 $[\mathrm{Spec}\,{\mathbb{F}}_p / G({\mathbb{Q}}_p)]$ 承载光滑 $G({\mathbb{Q}}_p)$-表示）。借助钻石六函子体系，在导出平展层范畴 $D_{\mathrm{lis}}(\mathrm{Bun}_G, \overline{{\mathbb{Q}}}_\ell)$（$\ell \neq p$）上由几何 Satake 等价与 Hecke 对应构造游走算子（excursion operators），为每个不可约光滑 $G({\mathbb{Q}}_p)$-表示 $\pi$ 典范赋予半单 $L$-参数 $\varphi_\pi : W_{{\mathbb{Q}}_p} \to {}^L G(\overline{{\mathbb{Q}}}_\ell)$，将第 3 章的经典局部 Langlands 对应纳入 $p$-进几何 Langlands 纲领。
+> 4. **（局部 Langlands 对应的几何化鸟瞰）**对约化群 $G/{\mathbb{Q}}_p$，记 $\mathrm{Bun}_G$ 为将 $S \in \mathbf{Perf}$ 映至相对 Fargues–Fontaine 曲线 $X_{\mathrm{FF}, S}$ 上 $G$-主丛群胚的小 v-叠（其点集为 Kottwitz 集合 $B(G)$，平凡丛所对应的开子叠 $[*/G({\mathbb{Q}}_p)]$ 承载光滑 $G({\mathbb{Q}}_p)$-表示）。借助钻石六函子体系，在导出平展层范畴 $D_{\mathrm{lis}}(\mathrm{Bun}_G, \overline{{\mathbb{Q}}}_\ell)$（$\ell \neq p$）上由几何 Satake 等价与 Hecke 对应构造游走算子（excursion operators），为每个不可约光滑 $G({\mathbb{Q}}_p)$-表示 $\pi$ 典范赋予半单 $L$-参数 $\varphi_\pi : W_{{\mathbb{Q}}_p} \to {}^L G(\overline{{\mathbb{Q}}}_\ell)$，将第 3 章的经典局部 Langlands 对应纳入 $p$-进几何 Langlands 纲领。
 
-**证明要点.** 对于 (1) 的钻石化函子：任取仿射解析随伴空间 $Z = \mathrm{Spa}(A, A^+)$，对 $A$ 迭代添加有限平展 $G_i$-挠子直到所得直极限 $A_\infty$ 无非平凡有限平展覆盖，其一致完备化 $\widehat{A}_\infty$ 为类完美 Tate 环，且 $\mathrm{Spa}(\widehat{A}_\infty^\flat, \widehat{A}_\infty^{\flat+}) \to Z^\Diamond$ 构成 $G = \varprojlim G_i$-挠子（亦为拟紧拟分离的 pro-étale 满射），故 $Z^\Diamond$ 为空间钻石；由有限平展范畴沿逆极限的 $2$-直极限相容性与 Galois 下降即得 $Z^\Diamond_{\text{ét}} \simeq Z_{\text{ét}}$。对于 (3)，无限层 Siegel 模簇的类完美性由标准反典范塔上的 Hasse 不变量截断结合局部模的 Frobenius 满射性证明；Hodge–Tate 周期映射 $\pi_{\mathrm{HT}}$ 则由万有 $p$-可除群的 Hodge–Tate 精确列 $0 \to \mathrm{Lie}(A)(1) \to T_p(A)\otimes_{{\mathbb{Z}}_p} {\mathcal{O}}_{\mathcal{S}_{K^p}} \to \mathrm{Lie}(A^\vee)^\vee \to 0$ 直接定义。 $\blacksquare$
+**证明要点.** 对于 (1)，在仿射开集 $Z=\mathrm{Spa}(A,A^+)$ 上，按 Scholze 的钻石化构造（*Étale Cohomology of Diamonds*，引理 15.3 与命题 15.4），取相容的有限平展挠子塔，使其直极限不再有非平凡的有限平展覆盖。该直极限的一致完备化为类完美环，相应空间的倾斜给出 $Z^\Diamond$ 的 pro-étale 覆盖；再沿塔作平展下降得到 $Z^\Diamond_{\text{ét}}\simeq Z_{\text{ét}}$。对于 (3)，无限层 Siegel 模簇的类完美性由标准反典范塔上的 Hasse 不变量截断结合局部模的 Frobenius 满射性证明；Hodge–Tate 周期映射 $\pi_{\mathrm{HT}}$ 则由万有 $p$-可除群的 Hodge–Tate 精确列 $0 \to \mathrm{Lie}(A)(1) \to T_p(A)\otimes_{{\mathbb{Z}}_p} {\mathcal{O}}_{\mathcal{S}_{K^p}} \to \mathrm{Lie}(A^\vee)^\vee \to 0$ 直接定义。 $\blacksquare$
 
 钻石化与无限层 Shimura 簇的核心几何关系可归纳为如下交换图：
 
@@ -465,7 +500,7 @@ $$
 
 > [!WARNING] $p$-进测度、周期环与类完美几何中的三类常见误区
 > 1. **混淆实值 Haar 测度与 $p$-进测度**：${\mathbb{Z}}_p$ 上的实值 Haar 测度满足 $\mu_{\mathrm{Haar}}(a + p^n{\mathbb{Z}}_p) = p^{-n}$，在 $p$-进范数下 $|p^{-n}|_p = p^n \to \infty$ 无界，故它*不是* $p$-进测度（也无法直接积分连续函数）。这正是构造 Kubota–Leopoldt $p$-进 $L$-函数必须引入平滑因子 $c$（Mazur 测度）的原因。
-> 2. **误将 ${\mathbb{Q}}_p$ 当作类完美域，或将逆倾斜投影 $x \mapsto x^\sharp$ 当作环同态**：任何离散赋值域（如 ${\mathbb{Q}}_p$ 或有限扩张 $K/{\mathbb{Q}}_p$）均非类完美域，须经深度分歧无限塔（如 ${\mathbb{Q}}_p(\zeta_{p^\infty})^\wedge$）方能成为类完美域；且投影 $(\cdot)^\sharp : R^\flat \to R$ 仅保持乘法，绝不保持加法（两端的加法仅在模 $\varpi$ 后一致）。
+> 2. **误将 ${\mathbb{Q}}_p$ 当作类完美域，或将逆倾斜投影 $x \mapsto x^\sharp$ 当作环同态**：任何离散赋值域（如 ${\mathbb{Q}}_p$ 或有限扩张 $K/{\mathbb{Q}}_p$）均非类完美域，须经深度分歧无限塔（如 ${\mathbb{Q}}_p(\zeta_{p^\infty})^\wedge$）方能成为类完美域；且投影 $(\cdot)^\sharp : R^\flat \to R$ 保持乘法，在混合特征下不保持加法（模 $\varpi$ 后保持加法），在特征 $p$ 下则为同构。
 > 3. **混淆四级周期环的附加结构**：$\mathbf{B}_{\mathrm{dR}}$ 上虽有滤过与 $G_K$-作用，却*不存在*与 $G_K$ 交换的连续 Frobenius 自同态（Frobenius 仅存在于子环 $\mathbf{B}_{\mathrm{cris}} \subset \mathbf{B}_{\mathrm{st}}$ 上）；同时 $\mathbf{B}_{\mathrm{HT}}$ 丢失非分裂扩张信息，故 Hodge–Tate 表示严格宽于 de Rham 表示。
 
 ### Python (`sympy` / 精确整数)：Kummer 同余、Mazur 测度、截断倾斜与 Manin 模符号
@@ -558,12 +593,12 @@ def ppow(a, e):
     return res
 def pvp(a):
     vals = []
-    for c in a:
+    for i, c in enumerate(a):
         if c % MT:
             v, t = 0, c
             while t % PT == 0: v, t = v + 1, t // PT
-            vals.append(v)
-    return min(vals) if vals else 99
+            vals.append(v + Fraction(i, DEG))
+    return min(vals) if vals else float("inf")
 
 one = [1] + [0] * (DEG - 1)
 yseq = [[3] + [0] * 26, [0] * 9 + [1] + [0] * 17, [0] * 3 + [1] + [0] * 23, [0, 1] + [0] * 25]

@@ -17,7 +17,7 @@
 \section{时间与空间层级定理、\texorpdfstring{$\cP/\cNP$}{P/NP} 与多项式归约}\label{sec:ch12-hierarchy-pnp}
 % ----------------------------------------------------------------------------
 
-按输入位长 $n=|x|$ 计价计算资源。为测度亚线性空间（如 $S(n)=O(\log n)$），约定空间受限图灵机配备一条只读输入带与一条可读写工作带，空间开销仅计工作带上访问过的带格数。满足 $T(n)\ge n$ 的函数 $T:\N\to\N$ 称为\term{时间可构造的}，若存在图灵机在输入 $1^n$ 上恰以 $O(T(n))$ 时间输出 $T(n)$ 的二进制表示（常见函数 $n\log n, n^c, 2^n$ 均满足）；类似定义\term{空间可构造的} $S(n)\ge\log n$。
+按输入位长 $n=|x|$ 计价计算资源。为测度亚线性空间（如 $S(n)=O(\log n)$），约定空间受限图灵机配备一条有左右端标的只读输入带与一条可读写工作带，空间开销仅计工作带上访问过的带格数。满足 $T(n)\ge n$ 的函数 $T:\N\to\N$ 称为\term{时间可构造的}，若存在图灵机在输入 $1^n$ 上恰以 $O(T(n))$ 时间输出 $T(n)$ 的二进制表示（常见函数 $n\log n, n^c, 2^n$ 均满足）；类似定义\term{空间可构造的} $S(n)\ge\log n$。
 
 \begin{definition}[时间与空间复杂度类、格局图与多项式归约]\label{def:ch12-classes}\idxtarget{idx:ch12-classes}\idxtarget{idx:ch12-certificate}\idxtarget{idx:ch12-polynomial-time-many-one-reduction}
 \begin{enumerate}
@@ -47,11 +47,11 @@
 \end{theorem}
 
 \begin{proof}
-(1) 构造配备只读输入带的确定多带对角化机 $D$：在输入 $x\in\{0,1\}^*$（设 $|x|=n$）上，$D$ 先用 $O(n)\le O(g(n))$ 步扫描输入带，将 $x$ 解析为 $\langle M\rangle 10^k$（把末尾的 $10^k$ 视作任意长度填充，若格式不合则拒绝），把转移表 $\langle M\rangle$ 抄入专用表带并将只读输入带读写头复位至 $x$ 首位，同时在 $O(g(n))$ 时间内算出步数预算 $B \coloneqq g(n)$。随后 $D$ 调用定理~\ref{thm:ch11-utm} 中带按需懒读输入带的多带通用模拟机，在以二进制时钟计数不超过 $B$ 步的前提下模拟 $M(x)$：每步递减时钟均摊仅耗 $O(1)$ 步，且仅当 $M$ 实际访问到 $x$ 的新位置时才懒读该位，避免在预算内预先重写长为 $n$ 的整串输入。若 $M(x)$ 在预算内停机并输出 $b\in\{0,1\}$，则 $D$ 翻转输出 $1-b$；若预算耗尽仍未停机，$D$ 直接输出 $0$。预处理与受限模拟均耗时 $O(g(n))$，故 $L(D)\in\mathsf{DTIME}(g(n))$。
+(1) 构造配备只读输入带的确定多带对角化机 $D$：在输入 $x\in\{0,1\}^*$（设 $|x|=n$）上，$D$ 先用 $O(n)\le O(g(n))$ 步扫描输入带，将 $x$ 解析为 $\langle M\rangle 10^k$（把末尾的 $10^k$ 视作任意长度填充，若格式不合则拒绝），把候选转移表 $\langle M\rangle$ 抄入专用表带（详细的合法性检查计入后续模拟预算）并将只读输入带读写头复位至 $x$ 首位，同时在 $O(g(n))$ 时间内算出步数预算 $B \coloneqq g(n)$。随后 $D$ 调用定理~\ref{thm:ch11-utm} 中带按需懒读输入带的多带通用模拟机，在以二进制时钟计数不超过 $B$ 步的前提下模拟 $M(x)$：每步递减时钟均摊仅耗 $O(1)$ 步，且仅当 $M$ 实际访问到 $x$ 的新位置时才懒读该位，避免在预算内预先重写长为 $n$ 的整串输入。若 $M(x)$ 在预算内停机并输出 $b\in\{0,1\}$，则 $D$ 翻转输出 $1-b$；若预算耗尽仍未停机，$D$ 直接输出 $0$。预处理与受限模拟均耗时 $O(g(n))$，故 $L(D)\in\mathsf{DTIME}(g(n))$。
 
 反设 $L(D)\in\mathsf{DTIME}(f(n))$，则存在确定多带机 $M$ 在不超过 $c_M f(n)$ 步内判定 $L(D)$。按定理~\ref{thm:ch11-utm}，懒读模拟 $M(x)$ 的总步数开销至多为 $c_U c_M\bigl(f(n)+1\bigr)\log\bigl(f(n)+2\bigr)$，其中常数 $c_U$ 仅依赖 $\langle M\rangle$ 的带数、字母表与状态数，不含 $\Theta(n)$ 项。因 $g(n)\ge n\to\infty$ 且 $f(n)\log f(n)=o(g(n))$，分 $f(n)=1$ 与 $f(n)\ge 2$ 即知 $\bigl(f(n)+1\bigr)\log\bigl(f(n)+2\bigr)=o(g(n))$；只要填充 $0^k$ 足够长使 $n=|\langle M\rangle 10^k|$ 满足 $c_U c_M\bigl(f(n)+1\bigr)\log\bigl(f(n)+2\bigr) < g(n)$，则 $D$ 在输入 $x^*\coloneqq\langle M\rangle 10^k$ 上必在预算内完整模拟 $M(x^*)$ 并翻转其答案，即 $D(x^*)=1-M(x^*)$，与 $L(M)=L(D)$ 矛盾。
 
-(2) 空间情形的构造完全平行：机 $D$ 先用 $O(g(n))$ 空间在工作带上标出 $g(n)$ 个格子的界标，再模拟 $M(x)$。与时间模拟不同，工作带每格仅需将 $M$ 的带符用常数位编码，故模拟开销为线性 $c_M f(n)$ 而无对数因子；同时需另设长 $O(g(n))$ 位的步数计数器以防 $M(x)$ 陷入死循环（超过 $2^{c' g(n)}$ 步必已重复格局，直接强停输出 $0$）。取充分长填充使 $c_M f(n) < g(n)$，在 $x^*=\langle M\rangle 10^k$ 上再次推出 $D(x^*)=1-M(x^*)$ 的矛盾。
+(2) 空间情形的构造完全平行：机 $D$ 先用 $O(g(n))$ 空间在工作带上标出 $g(n)$ 个格子的界标，在此界内保存转移表及模拟格局，超界则输出 $0$。固定 $M$ 后，工作带的每个带符仅需常数位，故所需格数至多为 $c_M(f(n)+1)$；同时需另设长 $O(g(n))$ 位的步数计数器以防 $M(x)$ 陷入死循环（超过 $2^{c' g(n)}$ 步必已重复格局，直接强停输出 $0$）。取充分长填充使 $c_M(f(n)+1) < g(n)$，在 $x^*=\langle M\rangle 10^k$ 上再次推出 $D(x^*)=1-M(x^*)$ 的矛盾。
 \end{proof}
 
 由此立得 $\cP\subsetneq\mathsf{EXP}$ 与 $\cL\subsetneq\cPSPACE$。既然对角化能严格分离同类资源层级，能否直接用它分离 $\cP$ 与 $\cNP$？带\term{神谕机}（oracle TM，可在单步内向固定集合 $O\subseteq\{0,1\}^*$ 询问 $q\in O$ 否）的计算模型给出了否定的方法论判决。
@@ -68,7 +68,7 @@
 \[
   A \coloneqq \bigl\{\langle M,x,1^t\rangle : M\text{ 为确定机且在 }2^t\text{ 步内接受 }x\bigr\}.
 \]
-显然 $\cP^A\subseteq\cNP^A$。反之，任取 $L\in\cNP^A$，设非确定神谕机 $N^A$ 在时间 $n^c$ 内判定 $L$。构造确定机 $D$ 模拟 $N^A(x)$：依次穷举全部至多 $2^{n^c}$ 条非确定计算分支；每当分支向 $A$ 询问长为 $m\le n^c$ 的串 $\langle M',y,1^t\rangle$（故 $t\le n^c$），$D$ 直接在 $2^t\le 2^{n^c}$ 步内算出答案。整个模拟耗时 $2^{O(n^c)}$，故 $L\in\mathsf{EXP}$。既然 $A$ 是 $\mathsf{EXP}$-完全的，只需一次多项式归约再询问 $A$ 即可判定 $L$，因此 $\cNP^A\subseteq\mathsf{EXP}\subseteq\cP^A$。
+显然 $\cP^A\subseteq\cNP^A$。反之，任取 $L\in\cNP^A$，设非确定神谕机 $N^A$ 在时间 $n^c$ 内判定 $L$。构造确定机 $D$ 模拟 $N^A(x)$：依次穷举全部至多 $2^{n^c}$ 条非确定计算分支；每当分支向 $A$ 询问长为 $m\le n^c$ 的串 $\langle M',y,1^t\rangle$（故 $t\le n^c$），$D$ 通用模拟 $M'(y)$ 至多 $2^t$ 个原机步骤，在 $2^{O(n^c)}$ 时间内算出答案。整个模拟耗时 $2^{O(n^c)}$，故 $L\in\mathsf{EXP}$。既然 $A$ 是 $\mathsf{EXP}$-完全的，只需一次多项式归约再询问 $A$ 即可判定 $L$，因此 $\cNP^A\subseteq\mathsf{EXP}\subseteq\cP^A$。
 
 \textbf{构造神谕 $B$ 使 $\cP^B\neq\cNP^B$}：对任意集合 $B$，定义一元语言
 \[
@@ -84,7 +84,7 @@
 对任意多项式时间神谕机 $M^B$（运行时间 $p(n)$），取其出现的满足 $p(n_i)\le 2^{n_i/10}$ 的阶段 $i$，则 $M^B(1^{n_i})$ 必在步限内停机且输出与 $U_B(1^{n_i})$ 相反，故 $U_B\notin\cP^B$，即 $\cP^B\neq\cNP^B$。
 \end{proof}
 
-定理~\ref{thm:ch12-hierarchy} 以及后文 Savitch 与 Immerman--Szelepcs\'enyi 定理的证明对任意神谕 $O$ 皆原封不动成立（称为\term{相对化}技术）；定理~\ref{thm:ch12-bgs} 表明，任何能相对化的证明策略都不可能解决 $\cP$ 与 $\cNP$ 问题——真正突破必须像 Cook--Levin 定理那样深入剖析计算的局部代数或组合结构。
+定理~\ref{thm:ch12-hierarchy} 以及后文 Savitch 与 Immerman--Szelepcs\'enyi 定理的证明在查询带计入相应资源、查询内容包含在格局中的模型下对任意神谕 $O$ 仍成立（称为\term{相对化}技术）；定理~\ref{thm:ch12-bgs} 表明，任何能相对化的证明策略都不可能解决 $\cP$ 与 $\cNP$ 问题——真正突破必须像 Cook--Levin 定理那样深入剖析计算的局部代数或组合结构。
 
 % ----------------------------------------------------------------------------
 \section{Cook--Levin 定理、经典归约网络与 Fagin 定理}\label{sec:ch12-cook-levin-fagin}
@@ -126,7 +126,7 @@ $\mathrm{SAT}$ 与 $\mathrm{3SAT}$ 均为 $\cNP$-完全语言。
 \[
   (\ell_1\lor\ell_2\lor y_1)\land(\neg y_1\lor\ell_3\lor y_2)\land\cdots\land(\neg y_{r-3}\lor\ell_{r-1}\lor\ell_r).
 \]
-（若原文字全假则 $y_1,\dots,y_{r-3}$ 被迫依次取真，末子句矛盾；若某 $\ell_t$ 为真，则令 $y_1=\dots=y_{t-2}=1$ 且 $y_{t-1}=\dots=y_{r-3}=0$ 满足全部子句。）多项式规模保持，故 $\mathrm{3SAT}$ 亦 $\cNP$-完全。
+（若原文字全假则 $y_1,\dots,y_{r-3}$ 被迫依次取真，末子句矛盾；若某 $\ell_t$ 为真，则对 $1\le j\le r-3$ 取 $y_j=\mathbf{1}_{j\le t-2}$，即可满足全部子句。）多项式规模保持，故 $\mathrm{3SAT}$ 亦 $\cNP$-完全。
 \end{proof}
 
 有了 $\mathrm{3SAT}$ 作为锚点，一张由多项式归约织成的网络便将图论、组合优化与整数算术中的大量核心问题同时锁定为 $\cNP$-完全：
@@ -144,13 +144,13 @@ $\mathrm{SAT}$ 与 $\mathrm{3SAT}$ 均为 $\cNP$-完全语言。
 \begin{proof}
 四者均显然在 $\cNP$ 中（直接以子集或着色映射为证书）。
 \begin{enumerate}
-  \item \textbf{$\mathrm{3SAT}\le_p\mathrm{CLIQUE}\le_p\mathrm{IS}\le_p\mathrm{VC}$}：给定含 $m$ 个子句 $C_1,\dots,C_m$ 的 $3$-CNF $\varphi$，为每个子句 $C_r$ 中的每个文字位置 $(r,j)$ 建一个顶点；在不同子句的顶点 $(r,j)$ 与 $(s,k)$（$r\neq s$）之间连边，当且仅当二者对应的文字不互补（非 $x$ 与 $\neg x$）。若 $\varphi$ 可满足，在每子句取一个真文字即得无冲突的 $m$-团；反之任何 $m$-团因同子句无边必每子句恰选一点，且两两不互补，直接扩充为满足赋值。随后，图 $G$ 含 $k$-团当且仅当补图 $\overline{G}$ 含 $k$-独立集；$S\subseteq V$ 是独立集当且仅当 $V\setminus S$ 是大小 $|V|-k$ 的顶点覆盖。
-  \item \textbf{$\mathrm{3SAT}\le_p\mathrm{3COL}$}：先建三色基准三角形 $\{T,F,B\}$（分别代表真、假、基底色）。对每个变元 $x_i$ 建两个相邻顶点 $x_i,\neg x_i$ 并皆连向 $B$，迫使二者恰取 $T,F$ 之一且互反。对每个 $3$-子句 $(\ell_1\lor\ell_2\lor\ell_3)$，接入一个标准 $5$ 顶点\term{或门构件}（两级三角形与辅助点串联），其性质为：若三输入端点皆染 $F$，则输出端必被迫染 $F$，而输出端额外连向 $F$ 与 $B$（强制染 $T$），从而产生染色冲突；只要三输入至少有一者染 $T$，内部辅助点总存在合法 $3$-着色使输出端染 $T$。由此 $\varphi$ 可满足当且仅当所构图可 $3$-着色。
+  \item \textbf{$\mathrm{3SAT}\le_p\mathrm{CLIQUE}\le_p\mathrm{IS}\le_p\mathrm{VC}$}：给定含 $m$ 个子句 $C_1,\dots,C_m$ 的 $3$-CNF $\varphi$，为每个子句 $C_r$ 中的每个文字位置 $(r,j)$ 建一个顶点；在不同子句的顶点 $(r,j)$ 与 $(s,k)$（$r\neq s$）之间连边，当且仅当二者对应的文字不互补（非 $x$ 与 $\neg x$）。若 $\varphi$ 可满足，在每子句取一个真文字即得无冲突的 $m$-团；反之任何 $m$-团因同子句无边必每子句恰选一点，且两两不互补，直接扩充为满足赋值。随后，图 $G$ 含 $k$-团当且仅当补图 $\overline{G}$ 含 $k$-独立集；对 $|S|=k$ 的点集 $S\subseteq V$，$S$ 是独立集当且仅当 $V\setminus S$ 是大小 $|V|-k$ 的顶点覆盖。
+  \item \textbf{$\mathrm{3SAT}\le_p\mathrm{3COL}$}：先建三色基准三角形 $\{T,F,B\}$（分别代表真、假、基底色）。对每个变元 $x_i$ 建两个相邻顶点 $x_i,\neg x_i$ 并皆连向 $B$，迫使二者恰取 $T,F$ 之一且互反。对每个子句 $(\ell_1\lor\ell_2\lor\ell_3)$（不足三个文字时重复末文字，若有空子句则直接输出 $K_4$），加入五个新顶点 $a,b,c,d,e$ 组成\term{或门构件}。连成两个三角形 $abc$ 和 $deT$，再连 $a\ell_1,b\ell_2,dc,e\ell_3$。若前两个输入同色，$c$ 只能取该色，若异色，$c$ 可任选三色之一。第二个三角形对 $c,\ell_3$ 同理，但输出已固定为 $T$。因此全假时无解，其余情形取 $c$ 为前两文字的逻辑或即可完成着色。由此 $\varphi$ 可满足当且仅当所构图可 $3$-着色。
 \end{enumerate}
 \end{proof}
 
 \begin{example}[$\mathrm{3SAT}\le_p\mathrm{SUBSET\text{-}SUM}$ 的无进位十进制列编码]\label{ex:ch12-subset-sum}
-给定含 $n$ 个变元 $x_1,\dots,x_n$ 与 $m$ 个子句 $C_1,\dots,C_m$ 的 $3$-CNF $\varphi$，构造 $2n+2m$ 个 $n+m$ 位十进制正整数与目标和 $t$：前 $n$ 列对应各变元（目标位均为 $1$），后 $m$ 列对应各子句（目标位均为 $4$）。对每个变元 $x_i$ 造两数 $v_i, v_i'$：二者第 $i$ 列均填 $1$，$v_i$ 在含正文字 $x_i$ 的子句列填 $1$，$v_i'$ 在含负文字 $\neg x_i$ 的子句列填 $1$；再为每个子句 $C_j$ 增设两个松弛数 $s_j, s_j'$，仅在第 $n+j$ 列分别填 $1$ 与 $2$。由于每列至多叠加 $2$（变元列）或 $3+1+2=6<10$（子句列），\emph{任何子集求和皆不发生十进制进位}。于是前 $n$ 列迫使每对 $\{v_i,v_i'\}$ 恰选其一（给出真值赋值）；对每个子句 $C_j$，若其真文字数为 $r\in\{0,1,2,3\}$，需借松弛数 $\{0,1,2,3\}$ 补齐至 $4$，当且仅当 $r\ge 1$ 可行。例如 $3$ 变元 $2$ 子句公式 $(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)$ 对应十个数 $10001,10010,01000,01011,00110,00101,10,20,1,2$ 与目标 $11144$，恰有 $6$ 个子集和解一一对应 $6$ 组满足赋值。整数位数线性于 $n+m$，但数值 $t\approx 10^{n+m}$ 呈指数级。
+给定含 $n$ 个变元 $x_1,\dots,x_n$ 与 $m$ 个子句 $C_1,\dots,C_m$ 的 $3$-CNF $\varphi$，构造 $2n+2m$ 个 $n+m$ 位十进制正整数与目标和 $t$：前 $n$ 列对应各变元（目标位均为 $1$），后 $m$ 列对应各子句（目标位均为 $4$）。对每个变元 $x_i$ 造两数 $v_i, v_i'$：二者第 $i$ 列均填 $1$，各子句列中 $v_i$ 填正文字 $x_i$ 的出现次数，$v_i'$ 填负文字 $\neg x_i$ 的出现次数；再为每个子句 $C_j$ 增设两个松弛数 $s_j, s_j'$，仅在第 $n+j$ 列分别填 $1$ 与 $2$。由于每列至多叠加 $2$（变元列）或 $3+1+2=6<10$（子句列），\emph{任何子集求和皆不发生十进制进位}。于是前 $n$ 列迫使每对 $\{v_i,v_i'\}$ 恰选其一（给出真值赋值）；对每个子句 $C_j$，若其真文字数为 $r\in\{0,1,2,3\}$，需借松弛数 $\{0,1,2,3\}$ 补齐至 $4$，当且仅当 $r\ge 1$ 可行。例如 $3$ 变元 $2$ 子句公式 $(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)$ 对应十个数 $10001,10010,01000,01011,00110,00101,10,20,1,2$ 与目标 $11144$，恰有 $6$ 个子集和解一一对应 $6$ 组满足赋值。整数位数线性于 $n+m$，但数值 $t\approx 10^{n+m}$ 呈指数级。
 \end{example}
 
 若不依赖图灵机、纸带与步数时钟，而仅用数理逻辑（卷二第~1 章）的表达力衡量计算难度，仍能精确刻画经典复杂度类——这便是\term{描述复杂度}（descriptive complexity）的核心结果。
@@ -168,7 +168,7 @@ $\mathrm{SAT}$ 与 $\mathrm{3SAT}$ 均为 $\cNP$-完全语言。
 \end{theorem}
 
 \begin{proof}
-（$\Leftarrow$）设 $\Phi = \exists P_1\cdots\exists P_s\,\psi$，其中 $P_j$ 元数为 $a_j$，$\psi$ 含 $q$ 个一阶量词。给定论域大小为 $n$ 的结构 $\mathcal{A}$，非确定图灵机只需猜出各 $P_j\subseteq A^{a_j}$ 的真值表（总长 $\sum n^{a_j}=\poly(n)$ 比特），随后通过 $q$ 层嵌套枚举检验固定一阶公式 $\psi$ 是否在 $(\mathcal{A},P_1,\dots,P_s)$ 上成立，耗时 $O(n^q)$。故 $\mathcal{K}\in\cNP$。
+（$\Leftarrow$）设 $\Phi = \exists P_1\cdots\exists P_s\,\psi$，其中 $P_j$ 元数为 $a_j$，$\psi$ 含 $q$ 个一阶量词。给定论域大小为 $n$ 的结构 $\mathcal{A}$，非确定图灵机只需猜出各 $P_j\subseteq A^{a_j}$ 的真值表（总长 $\sum n^{a_j}=\poly(n)$ 比特），随后通过 $q$ 层嵌套枚举检验固定一阶公式 $\psi$ 是否在 $(\mathcal{A},P_1,\dots,P_s)$ 上成立，共需考察 $O(n^q)$ 组赋值，每次查表耗时至多为多项式。故 $\mathcal{K}\in\cNP$。
 
 （$\Rightarrow$）设 $\mathcal{K}\in\cNP$ 由单带非确定机 $M$ 在时间 $n^k - 1$ 内判定（$n=|A|\ge 2$；$n=1$ 的有限情形单列处理）。利用存在二阶量词，先存在量化一个二元关系 $<$ 并用一阶句 $\psi_{\mathrm{ord}}(<)$ 断言 $<$ 是论域 $A$ 上的严格线性序（反自反、传递、完全）。该线序在 $k$-元组 $A^k$ 上通过字典序诱导出 $[0, n^k-1]$ 的一阶可定义编号（零元 $\vec{0}$、末元 $\vec{m}$ 与后继谓词 $\mathrm{Succ}(\vec{u},\vec{v})$ 均可由固定 $\mathrm{FO}$ 公式写出）。
 
@@ -176,7 +176,7 @@ $\mathrm{SAT}$ 与 $\mathrm{3SAT}$ 均为 $\cNP$-完全语言。
 \begin{itemize}
   \item $\forall\vec{t}\,\forall\vec{p}$ 每格恰属唯一一个 $T_s$；
   \item $\vec{t}=\vec{0}$ 时初行按线序 $<$ 精确编码输入结构 $\mathcal{A}$ 的关系真值表；
-  \item 对所有 $\mathrm{Succ}(\vec{t},\vec{t}')$ 及相邻三格 $\mathrm{Succ}(\vec{p}_1,\vec{p}_2)\land\mathrm{Succ}(\vec{p}_2,\vec{p}_3)$，禁止全部非法 $2\times 3$ 窗口；
+  \item 对所有 $\mathrm{Succ}(\vec{t},\vec{t}')$ 及相邻三格 $\mathrm{Succ}(\vec{p}_1,\vec{p}_2)\land\mathrm{Succ}(\vec{p}_2,\vec{p}_3)$，禁止全部非法 $2\times 3$ 窗口，另在带首、带尾用虚拟哨兵补齐窗口；
   \item $\exists\vec{p}$ 在末行 $\vec{m}$ 满足某接受符 $T_{(q_{\mathrm{acc}},a)}(\vec{m},\vec{p})$。
 \end{itemize}
 将上述二阶存在量词与一阶合取封装即得 $\Phi\in\exists\mathrm{SO}$ 精确刻画 $\mathcal{K}$。
@@ -265,7 +265,7 @@ Fagin 定理无需输入自带线序（因 $\exists\mathrm{SO}$ 可以自己猜�
     &\quad \lor (D_1=C''\land D_2=C')\bigr) \to \psi_{k-1}(D_1,D_2)\Bigr].
 \end{aligned}
 \end{equation}
-这里 $D_1=C$ 是 $\bigwedge_{j=1}^m (D_{1,j}\leftrightarrow C_j)$ 的简写。直接检查逻辑等价性：\eqref{eq:ch12-tqbf-trick} 要求对选定的中点 $C''$，不论 $(D_1,D_2)$ 取 $(C,C'')$ 还是 $(C'',C')$，均须满足 $\psi_{k-1}(D_1,D_2)$。由于 $\psi_{k-1}$ 仅出现\emph{一次}，每层仅增加 $O(m)$ 符号，故总规模 $|\psi_m|=O(m^2)=O(s(n)^2)$，多项式时间即可化为前束范式并完成归约。
+这里 $D_1=C$ 是 $\bigwedge_{j=1}^m (D_{1,j}\leftrightarrow C_j)$ 的简写。直接检查逻辑等价性：\eqref{eq:ch12-tqbf-trick} 要求对选定的中点 $C''$，不论 $(D_1,D_2)$ 取 $(C,C'')$ 还是 $(C'',C')$，均须满足 $\psi_{k-1}(D_1,D_2)$。由于 $\psi_{k-1}$ 仅出现\emph{一次}，每层仅增加 $O(m)$ 符号，故总规模 $|\psi_m|=|\psi_0|+O(m^2)=\poly(n)$，多项式时间即可化为前束范式并完成归约。
 \end{proof}
 
 \begin{proposition}[$\cPH$ 坍缩准则与经典复杂度包含链]\label{prop:ch12-ph-collapse}
@@ -323,7 +323,7 @@ Fagin 定理无需输入自带线序（因 $\exists\mathrm{SO}$ 可以自己猜�
 (2) 逐段验证包含关系：
 \begin{itemize}
   \item $\NC^1\subseteq\cL$：对深度 $d\le c\log_2 n$、扇入至多 $2$ 的一致电路 $C_n$，使用深度优先递归求值器从输出门向下计算；每个递归层级仅需记录当前走左输入还是右输入（$1$ 比特）以及求得的布尔值（$1$ 比特），工作带总空间 $O(d)=O(\log n)$（配合对数空间一致性动态查询门连接）。
-  \item $\cNL\subseteq\NC^2$：对 $\cNL$-完全问题 $\mathrm{PATH}$，设 $n$ 顶点有向图的带自环邻接布尔矩阵为 $A\in\{0,1\}^{n\times n}$，则 $s$ 可达 $t$ 当且仅当布尔矩阵幂 $(A^{2^{\lceil\log_2 n\rceil}})_{s,t}=1$。单次 $n\times n$ 布尔矩阵乘法 $(M^2)_{i,j}=\bigvee_{r=1}^n (M_{i,r}\land M_{r,j})$ 可用深度 $1+\lceil\log_2 n\rceil$、规模 $O(n^3)$ 的二叉树电路并行完成；串联 $\lceil\log_2 n\rceil$ 次反复平方即得深度 $O(\log^2 n)$、规模 $O(n^3\log n)$ 的对数空间一致电路，故 $\mathrm{PATH}\in\NC^2$。
+  \item $\cNL\subseteq\NC^2$：对 $\cNL$-完全问题 $\mathrm{PATH}$，设 $n$ 顶点有向图的带自环邻接布尔矩阵为 $A\in\{0,1\}^{n\times n}$，则 $s$ 可达 $t$ 当且仅当布尔矩阵幂 $(A^{2^{\lceil\log_2 n\rceil}})_{s,t}=1$。单次 $n\times n$ 布尔矩阵乘法 $(M^2)_{i,j}=\bigvee_{r=1}^n (M_{i,r}\land M_{r,j})$ 可用深度 $1+\lceil\log_2 n\rceil$、规模 $O(n^3)$ 的二叉树电路并行完成；串联 $\lceil\log_2 n\rceil$ 次反复平方即得深度 $O(\log^2 n)$、规模 $O(n^3\log n)$ 的对数空间一致电路，故 $\mathrm{PATH}\in\NC^2$。对任意固定的非确定对数空间机，直接对其多项式规模的配置图做同一构造即可。每个邻接位只需核验两格局及输入头所指的一个输入位，故仍满足深度与一致性要求。
   \item $\NC\subseteq\cP$：由对数空间一致性可在多项式时间内显式生成电路 $C_n$（规模 $\poly(n)$），再按拓扑序线性扫描逐门求值即可在多项式时间内判定。
 \end{itemize}
 \end{proof}
@@ -662,7 +662,7 @@ PHP(5->4): UNSAT (dec=36, conf=37)
 PHP(6->5): UNSAT (dec=148, conf=149)
 PHP(7->6): UNSAT (dec=589, conf=590)
 \end{verbatim}
-CDCL 求解器借两监视文字单元传播仅经 $6$ 次决策、零次冲突便求出 Petersen 图的合法 $3$-着色并经逐边校验无误，经 $6$ 次冲突即证伪 $K_4$ 的 $3$-可着色性。更值得深思的是鸽笼原理 $\mathrm{PHP}_n^{n+1}$ 的冲突曲线：$n=3,4,5,6$ 时冲突数从 $9$ 依次增至 $37, 149, 590$，每增一洞几乎增长约 $4$ 倍。原因并非求解器实现低效，而是 CDCL 每次冲突学习本质上都在生成一条\term{归结反驳}；第~12 章的 Haken 定理将严格证明，任何针对 $\mathrm{PHP}_n^{n+1}$ 的归结证明都必然付出指数级步数。
+CDCL 求解器借两监视文字单元传播仅经 $6$ 次决策、零次冲突便求出 Petersen 图的合法 $3$-着色并经逐边校验无误，经 $6$ 次冲突即证伪 $K_4$ 的 $3$-可着色性。更值得深思的是鸽笼原理 $\mathrm{PHP}_n^{n+1}$ 的冲突曲线：$n=3,4,5,6$ 时冲突数从 $9$ 依次增至 $37, 149, 590$，每增一洞几乎增长约 $4$ 倍。原因并非求解器实现低效，而是 CDCL 的每次冲突学习都能展开为一段多项式长度的归结推导，最终根层冲突给出完整的\term{归结反驳}；第~12 章的 Haken 定理将严格证明，任何针对 $\mathrm{PHP}_n^{n+1}$ 的归结证明都必然付出指数级步数。
 
 \begin{masterbox}[多维视角与跨卷贯通：从逻辑归结、计算局部性到证明复杂度与交互证明]
 本章的资源复杂度与逻辑刻画为后续计算理论诸章奠定了直接枢纽：

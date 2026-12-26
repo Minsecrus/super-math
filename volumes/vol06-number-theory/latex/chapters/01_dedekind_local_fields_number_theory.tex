@@ -258,7 +258,7 @@ Minkowski 凸体定理给出格中最短非零向量长度的上界，其在格�
 设 $u_1, \dots, u_{r+s-1}$ 是一组\textbf{基本单位}（fundamental units），即 $\OO_K^\times/\mu_K$ 的基。删去 $\ell(u_i)$ 的任一坐标后所得方阵行列式的绝对值与所删坐标无关，称为 $K$ 的\textbf{调节子}（regulator）$R_K$。
 
 \begin{example}[实二次域与 Pell 方程]\label{ex:ch11-pell}
-  实二次域有 $r = 2$，$s = 0$，$\OO_K^\times = \{\pm\varepsilon^k : k \in \Z\}$，基本单位 $\varepsilon > 1$，$R_K = \log\varepsilon$。当 $d \equiv 2, 3 \pmod 4$ 时，单位就是 Pell 方程 $x^2 - dy^2 = \pm 1$ 的整数解 $x + y\sqrt d$。例如 $\Q(\sqrt2)$：$\varepsilon = 1 + \sqrt2$，$\Nm\varepsilon = -1$；$\Q(\sqrt3)$：$\varepsilon = 2 + \sqrt3$；$\Q(\sqrt5)$：$\varepsilon = \frac{1+\sqrt5}{2}$；$\Q(\sqrt{94})$：$\varepsilon = 2143295 + 221064\sqrt{94}$。$x^2 - 61y^2 = 1$ 的最小正解为 $(1766319049, 226153980)$，它对应 $\varepsilon^6$，其中 $\varepsilon = \frac{39+5\sqrt{61}}{2}$，$\Nm\varepsilon = -1$。在几何宇宙中，$k[x]^\times = k^\times$ 没有自由部分；与 $\OO_K^\times$ 对应的是允许在若干点有极点的函数，例如 $k[x, x^{-1}]^\times = k^\times\times x^\Z$。
+  实二次域有 $r = 2$，$s = 0$，$\OO_K^\times = \{\pm\varepsilon^k : k \in \Z\}$，基本单位 $\varepsilon > 1$，$R_K = \log\varepsilon$。当 $d \equiv 2, 3 \pmod 4$ 时，单位就是 Pell 方程 $x^2 - dy^2 = \pm 1$ 的整数解 $x + y\sqrt d$。例如 $\Q(\sqrt2)$：$\varepsilon = 1 + \sqrt2$，$\Nm\varepsilon = -1$；$\Q(\sqrt3)$：$\varepsilon = 2 + \sqrt3$；$\Q(\sqrt5)$：$\varepsilon = \frac{1+\sqrt5}{2}$；$\Q(\sqrt{94})$：$\varepsilon = 2143295 + 221064\sqrt{94}$。$x^2 - 61y^2 = 1$ 的最小正解为 $(1766319049, 226153980)$，它对应 $\varepsilon^6$，其中 $\varepsilon = \frac{39+5\sqrt{61}}{2}$，$\Nm\varepsilon = -1$。在几何宇宙中，$k[x]^\times = k^\times$ 只含常数单位；与 $\OO_K^\times$ 对应的是允许在若干点有极点的函数，例如 $k[x, x^{-1}]^\times = k^\times\times x^\Z$。
 \end{example}
 
 \subsection{连分数、Diophantine 逼近与超越数}\label{subsec:ch11-diophantine}
@@ -279,7 +279,7 @@ Pell 方程的基本解与代数数的有理逼近由\idxtarget{idx:ch11-continu
   将区间 $[0, 1)$ 均分为 $Q$ 个左闭右开子区间 $[j/Q, (j+1)/Q)$（$0 \le j < Q$）。考察 $Q + 1$ 个小数部分 $\{k\alpha\} = k\alpha - \lfloor k\alpha\rfloor \in [0, 1)$（$0 \le k \le Q$）。由抽屉原理，存在 $0 \le k_1 < k_2 \le Q$ 使 $\{k_1\alpha\}$ 与 $\{k_2\alpha\}$ 落入同一子区间。令 $q = k_2 - k_1 \in \{1, \dots, Q\}$ 与 $p = \lfloor k_2\alpha\rfloor - \lfloor k_1\alpha\rfloor \in \Z$，则 $|q\alpha - p| = |\{k_2\alpha\} - \{k_1\alpha\}| < 1/Q$。若 $\alpha$ 无理，则每次所得 $q\alpha - p \neq 0$，迭代取 $Q' > |q\alpha - p|^{-1}$ 即得无穷多个不同的既约逼近分数。
 \end{proof}
 
-在无理数情形，Hurwitz 定理进一步说明常数 $1$ 可改进为 $1/\sqrt5$，而对黄金比例 $\phi = \frac{1+\sqrt5}{2} = [1; \overline{1}]$ 该常数最优。反之，代数数的逼近指数存在下界。
+在无理数情形，Hurwitz 定理进一步说明常数 $1$ 可改进为 $1/\sqrt5$，而对黄金比例 $\phi = \frac{1+\sqrt5}{2} = [1; \overline{1}]$ 该常数最优。反之，代数无理数的有理逼近误差有幂次下界。
 
 \begin{theorem}[Liouville 逼近定理]\label{thm:ch11-liouville}
   设 $\alpha \in \R$ 是次数为 $d \ge 2$ 的代数数。则存在常数 $c(\alpha) > 0$，使对一切有理数 $p/q$（$q \ge 1$）有
@@ -477,10 +477,10 @@ Pell 方程的基本解与代数数的有理逼近由\idxtarget{idx:ch11-continu
 \end{theorem}
 
 \begin{proof}[证明要点]
-  $\OO_L$ 是 Dedekind 整环（与定理~\ref{thm:ch11-ok-dedekind} 同理）。关键在于极大理想 $\fp \subset \OO$ 在 $\OO_L$ 中只有一个素因子：若 $\fP_1 \neq \fP_2$ 都在 $\fp$ 上方，取 $\beta \in \fP_1\setminus\fP_2$，其极小多项式 $g \in \OO[x]$ 不可约；Hensel 引理的因式分解形式（模 $\fp$ 互素的分解可以提升）表明 $\bar g$ 是 $\kappa[x]$ 中某个不可约多项式的幂，于是 $\OO[\beta]/\fp\OO[\beta] \cong \kappa[x]/(\bar g)$ 是局部环，这与它有两个不同的极大理想 $\fP_i\cap\OO[\beta]$ 矛盾。于是 $\OO_L$ 是 DVR，给出延拓 $|\cdot|$ 的绝对值。在 $L$ 的 Galois 闭包上，每个 $|\sigma(\cdot)|$ 也是延拓，由唯一性彼此相同，故 $|\Nm\beta| = \prod_\sigma|\sigma\beta| = |\beta|^n$。$n = ef$ 是定理~\ref{thm:ch11-efg} 在 $g = 1$ 时的情形。
+  $\OO_L$ 是 Dedekind 整环（与定理~\ref{thm:ch11-ok-dedekind} 同理）。关键在于极大理想 $\fp \subset \OO$ 在 $\OO_L$ 中只有一个素因子：若 $\fP_1 \neq \fP_2$ 都在 $\fp$ 上方，取 $\beta \in \fP_1\setminus\fP_2$，其极小多项式 $g \in \OO[x]$ 不可约；Hensel 引理的因式分解形式（模 $\fp$ 互素的分解可以提升）表明 $\bar g$ 是 $\kappa[x]$ 中某个不可约多项式的幂，于是 $\OO[\beta]/\fp\OO[\beta] \cong \kappa[x]/(\bar g)$ 是局部环，这与它有两个不同的极大理想 $\fP_i\cap\OO[\beta]$ 矛盾。于是 $\OO_L$ 是 DVR。若 $\varpi$ 是 $\OO$ 的一致化元、$\pi$ 是 $\OO_L$ 的一致化元，则 $\varpi=u\pi^e$，$u\in\OO_L^\times$。任一延拓均为非阿基米德绝对值，故整元的绝对值不超过 $1$，单位的绝对值等于 $1$。因此 $|\pi|_L=|\varpi|^{1/e}$，这唯一确定了延拓，且按此给赋值定标即得其存在性。$\OO_L$ 是完备环 $\OO$ 上的有限自由模，$\varpi$ 进拓扑与 $\pi$ 进拓扑一致，故 $\OO_L$ 及 $L$ 完备。在 $L$ 的 Galois 闭包上，每个 $|\sigma(\cdot)|$ 也是延拓，由唯一性彼此相同，故 $|\Nm\beta| = \prod_\sigma|\sigma\beta| = |\beta|^n$。$n = ef$ 是定理~\ref{thm:ch11-efg} 在 $g = 1$ 时的情形。
 \end{proof}
 
-对数域 $K$，绝对值的等价类称为\textbf{位}（place）。Ostrowski 定理推广为：$K$ 的位恰为每个非零素理想 $\fp$ 给出的有限位，以及 $r$ 个实位与 $s$ 个复位。完备化 $K_\fp$ 是 $\Q_p$ 的 $e(\fp/p)f(\fp/p)$ 次扩张，且 $K\otimes_\Q\Q_p \cong \prod_{\fp\mid p}K_\fp$，与 $K\otimes_\Q\R \cong \R^r\times\C^s$ 平行，这是 $\sum e_if_i = n$ 的局部解释。取规范化 $|x|_\fp = \Nm(\fp)^{-v_\fp(x)}$、实位 $|\sigma x|$、复位 $|\sigma x|^2$，乘积公式 $\prod_v|x|_v = 1$ 成立：有限位之积是 $\Nm(x\OO_K)^{-1} = |\Nm_{K/\Q}(x)|^{-1}$（命题~\ref{prop:ch11-norm}），无限位之积是 $|\Nm_{K/\Q}(x)|$。
+对数域 $K$，非平凡绝对值的等价类称为\textbf{位}（place）。Ostrowski 定理推广为：$K$ 的位恰为每个非零素理想 $\fp$ 给出的有限位，以及 $r$ 个实位与 $s$ 个复位。完备化 $K_\fp$ 是 $\Q_p$ 的 $e(\fp/p)f(\fp/p)$ 次扩张，且 $K\otimes_\Q\Q_p \cong \prod_{\fp\mid p}K_\fp$，与 $K\otimes_\Q\R \cong \R^r\times\C^s$ 平行，这是 $\sum e_if_i = n$ 的局部解释。取规范化 $|x|_\fp = \Nm(\fp)^{-v_\fp(x)}$、实位 $|\sigma x|$、复位 $|\sigma x|^2$，乘积公式 $\prod_v|x|_v = 1$ 成立：有限位之积是 $\Nm(x\OO_K)^{-1} = |\Nm_{K/\Q}(x)|^{-1}$（命题~\ref{prop:ch11-norm}），无限位之积是 $|\Nm_{K/\Q}(x)|$。
 
 为了将所有局部完备化 $K_v$ 同时装入一个局部紧拓扑对象，需采用限制直积构造 Ad\`ele 环与 Id\`ele 群。记 $M_K = M_K^\infty \sqcup M_K^0$ 为数域 $K$ 的全体位之集，其中 $M_K^\infty$ 为阿基米德位，$M_K^0$ 为有限位；对 $v \in M_K^0$ 记 $\OO_v$ 为 $K_v$ 的赋值环。
 
@@ -658,7 +658,7 @@ Hasse--Minkowski 定理对更高次的型不成立。Selmer 的例子 $3x^3 + 4y
 
 \subsection{约化二元二次型、类数与 Hensel 提升}
 
-设 $K$ 是虚二次域，$d_K < 0$。对分式理想 $\fa$ 取定向的 $\Z$-基 $(\alpha, \beta)$（$\operatorname{Im}(\bar\alpha\beta) > 0$），令 $Q_\fa(x, y) = \Nm(\alpha x + \beta y)/\Nm(\fa)$，它是判别式为 $d_K$ 的本原正定整系数二元二次型。换基对应于 $\SL_2(\Z)$ 的作用：把 $Q = ax^2 + bxy + cy^2$ 看作对称矩阵 $M_Q = \begin{psmallmatrix} a & b/2\\ b/2 & c\end{psmallmatrix}$，$g \in \SL_2(\Z)$ 作用为 $M_Q \mapsto g^\top M_Qg$。经典的 Gauss--Dedekind 对应（陈述）断言：$[\fa] \mapsto [Q_\fa]$ 是 $\Cl(K)$ 到判别式 $d_K$ 的本原正定型的 $\SL_2(\Z)$-等价类集合的双射。称 $(a, b, c)$ 为\textbf{约化型}（reduced form），若 $|b| \leq a \leq c$，且当 $|b| = a$ 或 $a = c$ 时 $b \geq 0$。每个等价类恰含一个约化型（证明要点：交替使用 $S : (a, b, c) \mapsto (c, -b, a)$ 与平移 $T^k : (a, b, c) \mapsto (a, b + 2ka, ak^2 + bk + c)$，可使 $a$ 严格下降直至约化；唯一性通过比较约化型所表示的最小值与次小值得到）。由 $|d_K| = 4ac - b^2 \geq 3a^2$ 得 $a \leq \sqrt{|d_K|/3}$，于是 $h_K$ 等于有限个整数三元组的计数。
+设 $K$ 是虚二次域，$d_K < 0$。对分式理想 $\fa$ 取定向的 $\Z$-基 $(\alpha, \beta)$（$\operatorname{Im}(\bar\alpha\beta) > 0$），令 $Q_\fa(x, y) = \Nm(\alpha x + \beta y)/\Nm(\fa)$，它是判别式为 $d_K$ 的本原正定整系数二元二次型。换基对应于 $\SL_2(\Z)$ 的作用：把 $Q = ax^2 + bxy + cy^2$ 看作对称矩阵 $M_Q = \begin{psmallmatrix} a & b/2\\ b/2 & c\end{psmallmatrix}$，$g \in \SL_2(\Z)$ 作用为 $M_Q \mapsto g^\top M_Qg$。经典的 Gauss--Dedekind 对应（陈述）断言：$[\fa] \mapsto [Q_\fa]$ 是 $\Cl(K)$ 到判别式 $d_K$ 的本原正定型的 $\SL_2(\Z)$-等价类集合的双射。称 $(a, b, c)$ 为\textbf{约化型}（reduced form），若 $|b| \leq a \leq c$，且当 $|b| = a$ 或 $a = c$ 时 $b \geq 0$。每个等价类恰含一个约化型（证明要点：交替使用 $S : (a, b, c) \mapsto (c, -b, a)$ 与平移 $T^k : (a, b, c) \mapsto (a, b + 2ka, ak^2 + bk + c)$，可使 $a$ 严格下降直至约化；唯一性由模群基本域的边界约定得到，见第~8 章）。由 $|d_K| = 4ac - b^2 \geq 3a^2$ 得 $a \leq \sqrt{|d_K|/3}$，于是 $h_K$ 等于有限个整数三元组的计数。
 
 \begin{codemirror}[SymPy：约化型计数类数、模 $p$ 分解与 Newton 提升]
   脚本完成三件事：(1) 按约化条件计数 $h(D)$，并列出 $-200 < D < 0$ 中类数为 $1$ 的基本判别式；(2) 对 $\Q(\sqrt{-5})$ 在 $\F_p$ 上分解 $x^2 + 5$，与 Legendre 符号对照（定理~\ref{thm:ch11-dedekind-kummer}），并检验 $p$ 能否写成 $a^2 + 5b^2$；(3) 对 $f = x^2 - c$ 用有理数精确地做 $4$ 次 Newton 迭代（定理~\ref{thm:ch11-hensel}），约化到模 $p^{16}$ 后读出前 $8$ 位 $p$ 进数字，并与 SymPy 的模 $7^4$ 开方结果比对。
@@ -745,7 +745,7 @@ example : forall x : Nat, x < 8 -> x % 2 = 1 -> x * x % 8 = 1 := by decide
     \item \textbf{理想}：Dedekind 整环 $A$ 的分式理想由赋值向量 $(v_\fp(I))_\fp \in \bigoplus_\fp\Z$ 完全确定（定理~\ref{thm:ch11-factorization}）；理想离主理想有多远由 $\Cl(A)$ 度量，数域时为有限群，阶为类数 $h_K$。
     \item \textbf{单位}：$\OO_K^\times \cong \mu_K\times\Z^{r+s-1}$，对数嵌入的像 $\ell(\OO_K^\times)$ 是超平面 $H$ 中的格，删去一个坐标后其协体积即调节子 $R_K$；$h_K$、$R_K$、$w_K$、$d_K$ 一同进入解析类数公式。
     \item \textbf{素数的分解与分歧群}：$p\OO_K$ 的分解型 $(e_i, f_i)$ 满足 $\sum e_if_i = n$；分歧素数恰为 $d_K$ 的素因子；Galois 扩张中分解群 $D_\fP$、惯性群 $I_\fP$ 与高阶分歧群 $G_i$ 将分裂、驯分歧与野分歧逐层拆解，不分歧处的 Frobenius 元 $\Frob_\fP$ 既经 Dedekind 定理联系多项式模 $p$ 分解的循环型，也在 Abel 扩张中给出 Artin 符号与 Id\`ele 类群互反同构。
-    \item \textbf{局部域、Ad\`ele 与局部--整体}：$\Q$ 的完备化只有 $\R$ 与诸 $\Q_p$（Ostrowski）；Ad\`ele 环 $\A_K$ 与 Id\`ele 群 $\A_K^\times$ 统一封装所有位，支撑 Tate 论文调和分析与整体类域论；$\Q$ 上二次型服从 Hasse--Minkowski 原理，而高次簇的局部--整体障碍由 Brauer--Manin 集 $X(\A_K)^{\Br}$ 刻画；实数与代数数的有理逼近由连分数、Dirichlet、Liouville、Thue--Siegel--Roth 与 Lindemann--Weierstrass 构成完整谱系。
+    \item \textbf{局部域、Ad\`ele 与局部--整体}：$\Q$ 的完备化只有 $\R$ 与诸 $\Q_p$（Ostrowski）；Ad\`ele 环 $\A_K$ 与 Id\`ele 群 $\A_K^\times$ 统一封装所有位，支撑 Tate 论文调和分析与整体类域论；$\Q$ 上二次型服从 Hasse--Minkowski 原理，而 Brauer--Manin 集 $X(\A_K)^{\Br}$ 可检测高次簇的部分局部--整体障碍；实数与代数数的有理逼近由连分数、Dirichlet、Liouville、Thue--Siegel--Roth 与 Lindemann--Weierstrass 构成完整谱系。
     \item \textbf{跨章}：整性、Nakayama 引理与维数取自卷四第~9 章，Smith 标准形取自卷四第~5.1 节；$\Cl(\OO_K) = \Pic(\Spec\OO_K)$ 与曲线的除子类群同属卷四第~11.3 节的框架，有限域上曲线的 $\zeta$ 函数（卷四第~12.3 节）是 $\zeta_K$ 的函数域类比；$\Z_p = \varprojlim\Z/p^k$ 与 $\Gal(\bar\F_p/\F_p) \cong \hat\Z$ 见卷四第~8.3 节；Hilbert 符号与四元数代数、Brauer 群的联系见卷四第~4.2 节；$\zeta_K$ 与 $L$ 函数衔接卷三第~8 章与本卷第~3 章，后者把类域论作为 Langlands 纲领的 $\GL_1$ 情形；数域整基、素理想分解与模 $p$ 多项式分解算法见卷四第~17.3 节。有限域上的数论变换与格基约化分别见卷九第~16、19 章。
   \end{itemize}
 \end{masterbox}

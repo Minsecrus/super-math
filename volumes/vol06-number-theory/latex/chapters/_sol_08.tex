@@ -47,7 +47,7 @@
 \textbf{(1) $\Q_2$ 局部可解性}：因方程 $x^2 + y^2 + z^2 - nt^2 = 0$ 为齐次的，缩放 $n$ 以平方因子 $4^a$ 不改变可解性，故设 $4 \nmid n$。
 \begin{itemize}[leftmargin=1.6em]
   \item 若 $n \equiv 7 \pmod 8$：反设存在本原 $2$-进整解 $(x, y, z, t) \in \Z_2^4$（至少一坐标奇）。若 $t$ 奇，则 $nt^2 \equiv 7\pmod 8$，而三个平方之和模 $8$ 仅取 $\{0,1,2,3,4,5,6\}$（绝不取 $7$），矛盾；若 $t$ 偶，则 $nt^2 \equiv 0$ 或 $4\pmod 8$，而若 $x,y,z$ 中有奇数则三平方和模 $8$ 取 $1,2,3,5,6$（均非 $0,4$；若两奇一偶取 $2$ 或 $6$，一奇两偶取 $1$ 或 $5$，三奇取 $3$），故 $x,y,z$ 亦全偶，违背本原性。因此 $n \equiv 7\pmod 8$ 时在 $\Q_2$ 上无解。
-  \item 若 $4 \nmid n$ 且 $n \not\equiv 7\pmod 8$：则 $n \bmod 8 \in \{1, 2, 3, 5, 6\}$。按模 $8$ 分别取初值并令 $t = 1$：$n\equiv 1\Rightarrow (0,0,1)$；$n\equiv 2\Rightarrow (1,1,0)$；$n\equiv 3\Rightarrow (1,1,1)$；$n\equiv 5\Rightarrow (2,1,0)$；$n\equiv 6\Rightarrow (2,1,1)$。每一组均至少有一个奇坐标（如 $z_0 = 1$ 或 $x_0 = 1$），从而满足 $f(z) = z^2 - (nt^2 - x^2 - y^2) \equiv 0\pmod 8$ 且 $|f'(z_0)|_2 = |2z_0|_2 = 1/2$，$|f(z_0)|_2 \le 1/8 < 1/4 = |f'(z_0)|_2^2$。由 Hensel 引理（第~1 章）立即提升为 $\Z_2$ 中精确解。
+  \item 若 $n \equiv 1,2,3,5,6 \pmod 8$，则 $n-1$ 模 $8$ 分别为 $0,1,2,4,5$，都可写成两个平方之和 $x^2+y^2$。取 $t=1$，令 $f(z)\coloneqq z^2+x^2+y^2-n$。由 $f(1)\equiv 0\pmod 8$ 及 $f'(1)=2$，有 $|f(1)|_2\le 1/8<|f'(1)|_2^2$。Hensel 引理给出一个根 $z\in\Z_2$。
 \end{itemize}
 故 $x^2+y^2+z^2-nt^2 = 0$ 在 $\Q_2$ 有非零解当且仅当 $n \neq 4^a(8b+7)$。
 

@@ -1,7 +1,7 @@
 # 第 17 章 Hodge 理论与 Morse 理论
 
 > [!TIP] 从谐振子与等高线读出流形拓扑
-> 一个闭流形的 Betti 数 $b_k(M)$ 是纯粹的拓扑不变量，却能通过两种截然不同的微分结构精准读出。第一条道路来自**椭圆分析**（Hodge 理论）：给流形赋予 Riemann 度规 $g$ 后，每个 de Rham 上同调类中存在唯一使 $L^2$ 能量最小的代表元——调和形式（$\Delta\omega=0$）。在 $S^1$ 上常系数 $1$-形式 $\mathrm{d}\theta$ 是唯一的调和 $1$-形式；在 $T^2$ 上 $\mathrm{d}\theta_1,\mathrm{d}\theta_2$ 张成二维调和 $1$-形式空间；在 $S^2$ 上不存在非零调和 $1$-形式（$b_1(S^2)=0$）。第二条道路来自**变分与动力系统**（Morse 理论）：在流形上任取一个临界点均非退化的光滑高度函数 $f\colon M\to{\mathbb{R}}$，沿高度从下往上扫描子水平集 $M^a=\{f\le a\}$。每越过一个负特征值个数为 $\lambda$ 的临界点，流形就附着一个 $\lambda$-维句柄（同伦意义下附着一个 $\lambda$-胞腔）。直立的 $S^2$ 仅有南北两极（指标 $0,2$），给出 $b_0=b_2=1,b_1=0$；倾斜的 $T^2$ 恰有 $1$ 个极小、$2$ 个鞍点、$1$ 个极大（指标 $0,1,1,2$），直接读出 $b_0=1,b_1=2,b_2=1$；实射影空间 ${\mathbb{RP}}^n$ 的标准二次型高度函数恰有指标 $0,1,\dots,n$ 的各一个临界点，揭示了 $\mathbb{F}_2$ 系数与 ${\mathbb{Q}}$ 系数上同调的精细差异。本章系统建立这两大理论，并展示它们在椭圆正则性、句柄手术与计算几何中的统一。
+> 一个闭流形的 Betti 数 $b_k(M)$ 是纯粹的拓扑不变量，却能通过两种截然不同的微分结构精准读出。第一条道路来自**椭圆分析**（Hodge 理论）：给流形赋予 Riemann 度规 $g$ 后，每个 de Rham 上同调类中存在唯一使 $L^2$ 能量最小的代表元——调和形式（$\Delta\omega=0$）。在标准圆 $S^1$ 上，调和 $1$-形式恰为 $\mathrm{d}\theta$ 的常数倍；在平坦环面 $T^2$ 上 $\mathrm{d}\theta_1,\mathrm{d}\theta_2$ 张成二维调和 $1$-形式空间；在 $S^2$ 上不存在非零调和 $1$-形式（$b_1(S^2)=0$）。第二条道路来自**变分与动力系统**（Morse 理论）：在流形上任取一个临界点均非退化的光滑高度函数 $f\colon M\to{\mathbb{R}}$，沿高度从下往上扫描子水平集 $M^a=\{f\le a\}$。每越过一个负特征值个数为 $\lambda$ 的临界点，流形就附着一个指标为 $\lambda$ 的句柄（同伦意义下附着一个 $\lambda$-胞腔）。直立的 $S^2$ 仅有南北两极（指标 $0,2$），给出 $b_0=b_2=1,b_1=0$；倾斜的 $T^2$ 恰有 $1$ 个极小、$2$ 个鞍点、$1$ 个极大（指标 $0,1,1,2$），直接读出 $b_0=1,b_1=2,b_2=1$；实射影空间 ${\mathbb{RP}}^n$ 的标准二次型高度函数恰有指标 $0,1,\dots,n$ 的各一个临界点，揭示了 $\mathbb{F}_2$ 系数与 ${\mathbb{Q}}$ 系数上同调的精细差异。本章系统建立这两大理论，并展示它们在椭圆正则性、句柄手术与计算几何中的统一。
 
 ## 17.1 Hodge 星算子、余微分与 Hodge 分解定理
 
@@ -190,7 +190,7 @@ $$
   \qquad \forall\,\alpha\in W^{2,2}\Omega^k. \tag{17.4}
 $$
 
-此式首先表明 $\Delta\colon W^{2,2}\Omega^k\subset L^2\Omega^k\to L^2\Omega^k$ 是闭稠定自伴算子。设 $(\alpha_m)\subset\ker\Delta$ 在 $L^2$ 中有界，则由 (17.4) 知 $(\alpha_m)$ 在 $W^{2,2}$ 中有界；由 Rellich–Kondrachov 紧嵌入 $W^{2,2}\Omega^k\hookrightarrow L^2\Omega^k$，存在 $L^2$-收敛子列。故闭子空间 $\ker\Delta$ 的单位球紧致，由 Riesz 引理得 $\dim\ker\Delta < \infty$。再由 Weyl 椭圆正则性（$\Delta\alpha=0$ 的弱解必光滑），$\ker\Delta = \mathcal{H}^k(M)\subset\Omega^k(M)$。
+此式首先表明 $\Delta\colon W^{2,2}\Omega^k\subset L^2\Omega^k\to L^2\Omega^k$ 是闭稠定对称算子。若 $\beta$ 属于其伴随算子的定义域，则分布意义下 $\Delta\beta\in L^2$，由椭圆正则性 $\beta\in W^{2,2}$，故该算子自伴。设 $(\alpha_m)\subset\ker\Delta$ 在 $L^2$ 中有界，则由 (17.4) 知 $(\alpha_m)$ 在 $W^{2,2}$ 中有界；由 Rellich–Kondrachov 紧嵌入 $W^{2,2}\Omega^k\hookrightarrow L^2\Omega^k$，存在 $L^2$-收敛子列。故闭子空间 $\ker\Delta$ 的单位球紧致，由 Riesz 引理得 $\dim\ker\Delta < \infty$。再由 Weyl 椭圆正则性（$\Delta\alpha=0$ 的弱解必光滑），$\ker\Delta = \mathcal{H}^k(M)\subset\Omega^k(M)$。
 
 *第二步（Poincaré 不等式与闭值域）。*断言存在 $C_1>0$，对所有 $\alpha\in W^{2,2}\Omega^k\cap \mathcal{H}^k(M)^\perp$ 成立
 
@@ -266,7 +266,7 @@ $$
 
 ### 17.1.1 黎曼流形的谱几何：Weyl 渐近律、Cheeger–Buser 不等式与等谱流形
 
-定理 17.6 不仅刻画了 $\Delta$ 的零特征空间（调和形式），由椭圆先验估计 (17.4) 与 Rellich–Kondrachov 紧嵌入可知，预解算子 $(\Delta + \mathrm{id})^{-1}\colon L^2\Omega^k(M)\to L^2\Omega^k(M)$ 是紧自伴算子。调用卷三第 12 章紧自伴算子谱定理，立得闭定向 Riemann 流形 $(M^n,g)$ 上标量 Laplace–Beltrami 算子 $\Delta = \mathrm{d}^*\mathrm{d} = -\operatorname{div}\operatorname{grad}$ 的特征值构成离散非负递增列（计重数）
+定理 17.6 不仅刻画了 $\Delta$ 的零特征空间（调和形式），由椭圆先验估计 (17.4) 与 Rellich–Kondrachov 紧嵌入可知，预解算子 $(\Delta + \mathrm{id})^{-1}\colon L^2\Omega^k(M)\to L^2\Omega^k(M)$ 是紧自伴算子。调用卷三第 12 章紧自伴算子谱定理，立得闭连通定向 Riemann 流形 $(M^n,g)$ 上标量 Laplace–Beltrami 算子 $\Delta = \mathrm{d}^*\mathrm{d} = -\operatorname{div}\operatorname{grad}$ 的特征值构成离散非负递增列（计重数）
 
 $$
 0 = \lambda_0 < \lambda_1 \le \lambda_2 \le \cdots \le \lambda_j \to +\infty
@@ -390,11 +390,11 @@ $$
 
 例如，取 $G = \mathrm{SL}_3(\mathbb{F}_2)$（$168$ 阶单群）及其两个互不共轭但 Gassmann 等价的 $24$ 阶子群（均同构于 $S_4$、指数为 $7$，分别对应 Fano 射影平面的点稳定子与线稳定子），便可系统构造出等谱不等距的闭双曲曲面，进一步结合折纸对称反射甚至可构造出平面上等谱不同形的欧氏多边形区域，从几何上否定了“特征值谱唯一决定黎曼度规”的直觉猜想。
 
-> [!WARNING] 非紧流形与不可定向流形上 Hodge 理论的失效
-> 定理 17.6 强烈依赖流形的**紧致无边**与**可定向**条件：
+> [!WARNING] 非紧流形与不可定向流形上的 Hodge 理论
+> 定理 17.6 中的紧致无边条件与定向条件作用不同：
 >
-> 1. **非紧致性破坏分部积分与紧嵌入**：在 Euclid 空间 ${\mathbb{R}}^n$（$n\ge 1$）上，线性函数 $f(x)=x^1$ 满足 $\Delta f = 0$，但 $\mathrm{d} f = \mathrm{d} x^1 \neq 0$，引理 17.5(1) 失效。即使限定 $L^2$ 调和形式，在 ${\mathbb{R}}^n$ 上常数函数仅 $0$ 属于 $L^2({\mathbb{R}}^n)$，故 $\mathcal{H}^0_{L^2}({\mathbb{R}}^n)=\{0\}$，与 $H^0_{\mathrm{dR}}({\mathbb{R}}^n)\cong{\mathbb{R}}$ 不再同构。
-> 2. **不可定向性阻断全局星算子**：在偶维实射影空间 ${\mathbb{RP}}^{2m}$ 上不存在全局非零体积形式，无法定义全局 $*:\Omega^k\to\Omega^{n-k}$。处理之道是引入定向线丛扭转的伪微分形式，或拉回至定向二重覆盖 $\pi\colon S^{2m}\to{\mathbb{RP}}^{2m}$，此时 $H^k_{\mathrm{dR}}({\mathbb{RP}}^{2m})$ 同构于 $S^{2m}$ 上在对径映射 $\tau$ 下不变的调和 $k$-形式空间（例如当 $k=2m$ 时 $\tau^*(\mathrm{d}\operatorname{Vol})=-\mathrm{d}\operatorname{Vol}$，故 $b_{2m}({\mathbb{RP}}^{2m})=0$）。
+> 1. **非紧致性破坏分部积分与紧嵌入**：在 Euclid 空间 ${\mathbb{R}}^n$（$n\ge 1$）上，线性函数 $f(x)=x^1$ 满足 $\Delta f = 0$，但 $\mathrm{d} f = \mathrm{d} x^1 \neq 0$，引理 17.5(1) 失效。即使限定 $L^2$ 调和形式，对 ${\mathbb{R}}^n$ 上的 $L^2$ 调和函数，由球平均值公式有 $|f(x)|\le\operatorname{Vol}(B_R)^{-1/2}\|f\|_2\to0$（$R\to\infty$），故 $\mathcal{H}^0_{L^2}({\mathbb{R}}^n)=\{0\}$，与 $H^0_{\mathrm{dR}}({\mathbb{R}}^n)\cong{\mathbb{R}}$ 不再同构。
+> 2. **不可定向性阻断全局星算子**：在偶维实射影空间 ${\mathbb{RP}}^{2m}$ 上不存在全局非零体积形式，无法定义全局 $*:\Omega^k\to\Omega^{n-k}$。但利用 Riemann 体积密度定义 $L^2$ 内积及 $\mathrm{d}$ 的伴随，闭不可定向流形上的 Hodge 分解仍然成立。也可把度规拉回至定向二重覆盖 $\pi\colon S^{2m}\to{\mathbb{RP}}^{2m}$，此时 $H^k_{\mathrm{dR}}({\mathbb{RP}}^{2m})$ 同构于 $S^{2m}$ 上在对径映射 $\tau$ 下不变的调和 $k$-形式空间（例如当 $k=2m$ 时 $\tau^*(\mathrm{d}\operatorname{Vol})=-\mathrm{d}\operatorname{Vol}$，故 $b_{2m}({\mathbb{RP}}^{2m})=0$）。
 
 ## 17.2 Morse 函数、Hessian 指标与 Morse 引理
 
@@ -477,7 +477,7 @@ $$
 > [!IMPORTANT] 推论 17.14（临界点孤立性与有限性）
 > 光滑函数的非退化临界点必为孤立临界点。特别地，紧流形上任意 Morse 函数的临界点集 $\operatorname{Crit}(f)$ 必为有限集。
 
-**证明.** 在 Morse 坐标 (17.12) 中，$\mathrm{d} f = 2\bigl(-\sum_{i=1}^\lambda y^i\mathrm{d} y^i + \sum_{j=\lambda+1}^n y^j\mathrm{d} y^j\bigr)$ 仅在 $y=0$ 处为零，故 $p$ 在邻域 $U$ 内无其他临界点。当 $M$ 紧致时，由离散子集的紧致性即知 $\operatorname{Crit}(f)$ 有限。 $\blacksquare$
+**证明.** 在 Morse 坐标 (17.12) 中，$\mathrm{d} f = 2\bigl(-\sum_{i=1}^\lambda y^i\mathrm{d} y^i + \sum_{j=\lambda+1}^n y^j\mathrm{d} y^j\bigr)$ 仅在 $y=0$ 处为零，故 $p$ 在邻域 $U$ 内无其他临界点。当 $M$ 紧致时，临界点集是 $\mathrm{d} f$ 的零集，因而闭且紧致，再由离散性即知 $\operatorname{Crit}(f)$ 有限。 $\blacksquare$
 
 Morse 函数不仅存在，而且在函数空间中是稠密的：
 
@@ -569,7 +569,15 @@ $$
 $$
 M^{c+\varepsilon} = \{F\le c+\varepsilon\} \cong \{F\le c-\varepsilon\}.
 $$
-4. **强形变收缩至胞腔附着与句柄识别**：记核心 $\lambda$-胞腔 $e^\lambda \coloneqq \{(y_-,0)\in U \mid |y_-|^2\le \varepsilon\}$，其边界 $\partial e^\lambda = \{|y_-|^2=\varepsilon,y_+=0\}\subset \{f=c-\varepsilon\}=\partial M^{c-\varepsilon}$。检验 $e^\lambda\subset \{F\le c-\varepsilon\}$：因 $F(y_-,0)=c-|y_-|^2-\mu(|y_-|^2)$，其对 $|y_-|^2$ 的导数为 $-(1+\mu')<0$，而在 $|y_-|^2=0$ 处 $F(0)=c-\mu(0)<c-\varepsilon$，故沿 $e^\lambda$ 恒有 $F\le c-\varepsilon$。最后，记 $H \coloneqq \overline{\{F\le c-\varepsilon\}\setminus M^{c-\varepsilon}}$；因在 $\xi\ge 2\varepsilon$ 处 $F=f$，故 $H\subset\{\xi\le 2\varepsilon\}\subset U$，且 $H\subset\{f\ge c-\varepsilon\}$。注意 $\partial F/\partial(|y_+|^2) = 1-2\mu'(\xi)>0$，故缩小 $|y_+|$ 时 $F$ 与 $f$ 均不增。对 $t\in[0,1]$ 定义 $r_t$：在 $M^{c-\varepsilon}$ 上恒等；在 $H\cap\{|y_-|^2\le\varepsilon\}$ 上令 $r_t(y_-,y_+) \coloneqq (y_-,ty_+)$，此时 $f(y_-,ty_+)\ge c-|y_-|^2\ge c-\varepsilon$，$t=0$ 时落在 $e^\lambda$ 上；在 $H\cap\{|y_-|^2\ge\varepsilon\}$ 上（此处 $f\ge c-\varepsilon$ 给出 $|y_+|^2\ge|y_-|^2-\varepsilon$）令 $r_t(y_-,y_+) \coloneqq (y_-,s_t y_+)$，其中 $s_t \coloneqq t+(1-t)\bigl((|y_-|^2-\varepsilon)/|y_+|^2\bigr)^{1/2}\in[0,1]$，即把 $|y_+|$ 线性缩至 $(|y_-|^2-\varepsilon)^{1/2}$，$t=0$ 时恰落在 $\{f=c-\varepsilon\}=\partial M^{c-\varepsilon}$ 上。两种情形在 $|y_-|^2=\varepsilon$ 处吻合，且在 $H\cap\partial M^{c-\varepsilon}$ 上 $s_t\equiv 1$，故 $r_t$ 连续、$r_1=\mathrm{id}$、$r_t$ 在 $M^{c-\varepsilon}\cup e^\lambda$ 上恒等、$r_0$ 的像为 $M^{c-\varepsilon}\cup e^\lambda$。这就构造了 $\{F\le c-\varepsilon\}$ 到 $M^{c-\varepsilon}\cup e^\lambda$ 的强形变收缩，证毕 (1)。同时在径向坐标 $(r_-,r_+)=(|y_-|,|y_+|)$ 平面中，$H$ 恰为双曲线 $r_+^2-r_-^2\ge -\varepsilon$ 与光滑曲线 $r_+^2-r_-^2-\mu(r_-^2+2r_+^2)\le -\varepsilon$ 所夹区域，它同胚（棱角光滑化后微分同胚）于 $D^\lambda\times D^{n-\lambda}$，从而证毕 (2)。 $\blacksquare$
+4. **强形变收缩至胞腔附着与句柄识别**：记核心 $\lambda$-胞腔 $e^\lambda \coloneqq \{(y_-,0)\in U \mid |y_-|^2\le \varepsilon\}$，其边界 $\partial e^\lambda = \{|y_-|^2=\varepsilon,y_+=0\}\subset \{f=c-\varepsilon\}=\partial M^{c-\varepsilon}$。检验 $e^\lambda\subset \{F\le c-\varepsilon\}$：因 $F(y_-,0)=c-|y_-|^2-\mu(|y_-|^2)$，其对 $|y_-|^2$ 的导数为 $-(1+\mu')<0$，而在 $|y_-|^2=0$ 处 $F(0)=c-\mu(0)<c-\varepsilon$，故沿 $e^\lambda$ 恒有 $F\le c-\varepsilon$。最后，记 $H \coloneqq \overline{\{F\le c-\varepsilon\}\setminus M^{c-\varepsilon}}$；因在 $\xi\ge 2\varepsilon$ 处 $F=f$，故 $H\subset\{\xi\le 2\varepsilon\}\subset U$，且 $H\subset\{f\ge c-\varepsilon\}$。注意 $\partial F/\partial(|y_+|^2) = 1-2\mu'(\xi)>0$，故缩小 $|y_+|$ 时 $F$ 与 $f$ 均不增。对 $t\in[0,1]$ 定义 $r_t$：在 $M^{c-\varepsilon}$ 上恒等；在 $H\cap\{|y_-|^2\le\varepsilon\}$ 上令 $r_t(y_-,y_+) \coloneqq (y_-,ty_+)$，此时 $f(y_-,ty_+)\ge c-|y_-|^2\ge c-\varepsilon$，$t=0$ 时落在 $e^\lambda$ 上；在 $H\cap\{|y_-|^2\ge\varepsilon\}$ 上（此处 $f\ge c-\varepsilon$ 给出 $|y_+|^2\ge|y_-|^2-\varepsilon$）令 $r_t(y_-,y_+) \coloneqq (y_-,s_t y_+)$，其中 $s_t \coloneqq t+(1-t)\bigl((|y_-|^2-\varepsilon)/|y_+|^2\bigr)^{1/2}\in[0,1]$，在 $y_+=0$ 时约定 $s_t=1$（因 $|s_t y_+|\le |y_+|$，乘积在此连续）。这就把 $|y_+|$ 线性缩至 $(|y_-|^2-\varepsilon)^{1/2}$，$t=0$ 时恰落在 $\{f=c-\varepsilon\}=\partial M^{c-\varepsilon}$ 上。两种情形在 $|y_-|^2=\varepsilon$ 处吻合，且在 $H\cap\partial M^{c-\varepsilon}$ 上 $s_t\equiv 1$，故 $r_t$ 连续、$r_1=\mathrm{id}$、$r_t$ 在 $M^{c-\varepsilon}\cup e^\lambda$ 上恒等、$r_0$ 的像为 $M^{c-\varepsilon}\cup e^\lambda$。这就构造了 $\{F\le c-\varepsilon\}$ 到 $M^{c-\varepsilon}\cup e^\lambda$ 的强形变收缩，证毕 (1)。
+
+  为证 (2)，取充分小的 $\delta>0$ 使 $|y_+|^2\le\delta$ 时 $F(0,y_+)<c-\varepsilon$。因 $F$ 随 $|y_-|^2$ 严格递减，故
+
+$$
+H_\delta=\{ |y_+|^2\le\delta,\ |y_-|^2\le\varepsilon+|y_+|^2\}\subset\{F<c-\varepsilon\}.
+$$
+
+  把 $y_-$ 除以 $\sqrt{\varepsilon+|y_+|^2}$、$y_+$ 除以 $\sqrt\delta$，即把 $H_\delta$ 连同它与 $M^{c-\varepsilon}$ 的交化为 $(D^\lambda\times D^{n-\lambda},\partial D^\lambda\times D^{n-\lambda})$。在新旧边界之间，向量场 $(y_-,-y_+)$ 使 $F,f$ 均严格下降，并在 $|y_+|^2=\delta$ 处指向句柄内部。故将 $M^{c-\varepsilon}\cup H_\delta$ 的棱角沿此流光滑化后，两条边界在流线坐标中只差一段可伸缩的领邻域，在 $F=f$ 处保持不动，遂得所需微分同胚。 $\blacksquare$
 
 若同一临界值 $c$ 处有多个非退化临界点 $p_1,\dots,p_r$，因它们彼此孤立，可在互不相交的 Morse 坐标球上同步实施上述构造，结果等价于同时附着 $r$ 个对应指标的胞腔（或句柄）。由此立得两项重要推论：
 
@@ -750,10 +758,10 @@ $$
 H_t = \sum_{i=1}^n \Bigl(-\partial_i^2 + 4t^2(y^i)^2 + 2t\,\varepsilon_i\bigl[e^i\wedge,\iota_{e_i}\bigr]\Bigr).
 $$
 
-一维谐振子 $-\partial_i^2 + 4t^2(y^i)^2$ 的特征值为 $2t(2m_i+1)$（$m_i\in{\mathbb{Z}}_{\ge 0}$），叠加自旋项 $\pm 2t$ 后总特征值为 $2t\sum_{i=1}^n(2m_i + 1 \pm 1)\ge 0$。零特征值当且仅当所有 $m_i=0$ 且每个 $i$ 均取负号（即 $i\in I \iff \varepsilon_i=-1$）时唯一取到——恰对应唯一的 $\lambda$-形式高斯基态 $\psi_p = e^{-t|y|^2}\mathrm{d} y^1\wedge\cdots\wedge\mathrm{d} y^\lambda$。因此每个指标为 $k$ 的临界点精确贡献一个近似零特征形式，而所有激发态能量均 $\ge 4t$，由此得到 $\dim\Omega^k_{\mathrm{small}}(t)=c_k(f)$ 与有限维复形 $(\Omega^\bullet_{\mathrm{small}}(t),\mathrm{d}_t)$。 $\blacksquare$
+一维谐振子 $-\partial_i^2 + 4t^2(y^i)^2$ 的特征值为 $2t(2m_i+1)$（$m_i\in{\mathbb{Z}}_{\ge 0}$），叠加自旋项 $\pm 2t$ 后总特征值为 $2t\sum_{i=1}^n(2m_i + 1 \pm 1)\ge 0$。零特征值当且仅当所有 $m_i=0$ 且每个 $i$ 均取负号（即 $i\in I \iff \varepsilon_i=-1$）时唯一取到——恰对应唯一的 $\lambda$-形式高斯基态 $\psi_p = e^{-t|y|^2}\mathrm{d} y^1\wedge\cdots\wedge\mathrm{d} y^\lambda$。这一模型中所有激发态能量均 $\ge 4t$。把各高斯基态截断在互不相交的坐标球中，Rayleigh 商指数小；在其正交补上，用单位分解局部化，谐振子谱隙与球外的势能下界控制住有界的截断误差，得到 $C_0t$ 的下界。一般度规下可用极小极大原理比较：$\Delta_t$ 的正谱由相邻两级 $\mathrm{d}_t$ 的非零奇异值平方组成，而商空间模去 $\ker\mathrm{d}_t$ 前后的两套 $L^2$ 范数都一致等价，谱界只差与 $t$ 无关的常数因子。由此得到 $\dim\Omega^k_{\mathrm{small}}(t)=c_k(f)$；又 $\mathrm{d}_t$ 与 $\Delta_t$ 交换，故小特征空间组成有限维复形。 $\blacksquare$
 
 > **注 17.24（奇异分层空间上的相交同调与反常层桥梁）**：
-定理 17.6 与 Poincaré 对偶均以流形光滑无奇点为前提；在带奇点的代数簇或 $n$ 维分层伪流形 $X$（如奇异射影超曲面、圆锥空间）上，普通奇异同调与上同调一般不再满足 Poincaré 对偶与硬 Lefschetz 定理。Goresky 与 MacPherson 引入**反常度**（perversity）函数 $\bar p\colon{\mathbb{Z}}_{\ge 2}\to{\mathbb{Z}}_{\ge 0}$ 满足 $\bar p(2)=0$ 与 $\bar p(c)\le \bar p(c+1)\le \bar p(c)+1$，将普通链复形限制为**容许链**构成的子复形：一条 $k$-链 $\xi$ 称为 $\bar p$-容许的，当且仅当 $\xi$ 本身及其边界 $\partial\xi$ 对每个余维 $c\ge 2$ 的奇异层 $S_{n-c}$ 同时满足维数截断
+Poincaré 对偶也适用于拓扑流形，但在带奇点的代数簇或 $n$ 维分层伪流形 $X$（如奇异射影超曲面、圆锥空间）上，普通奇异同调与上同调一般不再满足 Poincaré 对偶与硬 Lefschetz 定理。Goresky 与 MacPherson 引入**反常度**（perversity）函数 $\bar p\colon{\mathbb{Z}}_{\ge 2}\to{\mathbb{Z}}_{\ge 0}$ 满足 $\bar p(2)=0$ 与 $\bar p(c)\le \bar p(c+1)\le \bar p(c)+1$，在与分层相容的三角剖分下，将分片线性链复形限制为**容许链**构成的子复形：一条 $k$-链 $\xi$ 称为 $\bar p$-容许的，当且仅当 $\xi$ 本身及其边界 $\partial\xi$ 对每个余维 $c\ge 2$ 的奇异层 $S_{n-c}$ 同时满足维数截断
 
 $$
 \dim\bigl(|\xi|\cap S_{n-c}\bigr) \le k - c + \bar p(c),
@@ -761,12 +769,12 @@ $$
   \dim\bigl(|\partial\xi|\cap S_{n-c}\bigr) \le (k-1) - c + \bar p(c),
 $$
 
-由此保证边缘算子 $\partial$ 保持容许性并定义**相交同调**（intersection homology）$IH^{\bar p}_k(X;{\mathbb{Q}})$。它不仅为满足 $\bar p+\bar q=\bar t$（$\bar t(c)=c-2$）的互补反常度精确恢复了广义 Poincaré 对偶 $IH^{\bar p}_k(X;{\mathbb{Q}})\cong IH^{\bar q}_{n-k}(X;{\mathbb{Q}})$，而且在可构层导出范畴 $D^b_c(X)$（参见卷一第 17 章与卷四第 12 章）中，由中反常 $t$-结构切出的阿贝尔子范畴构成**反常层范畴**（perverse sheaves）$\mathrm{Perv}(X)$。$\mathrm{Perv}(X)$ 的全部单对象正是由 $X$ 中任意光滑不可约局部闭子簇 $Z\subseteq X$ 及其上任意不可约局部系统 $\mathcal{L}$ 决定的相交上同调复形 $\mathrm{IC}(\overline{Z},\mathcal{L})$；特别地，当 $X$ 不可约时，常系数中反常度相交上同调对应的 $\mathrm{IC}_X = \mathrm{IC}(X,{\mathbb{Q}})$ 是支撑于全空间的典型单对象。Beilinson–Bernstein–Deligne–Gabber 分解定理进一步将光滑 Kähler 流形的 Hodge 理论与硬 Lefschetz 定理整体推广到了奇异射影簇的 $\mathrm{IC}(\overline{Z},\mathcal{L})$ 上。
+由此保证边缘算子 $\partial$ 保持容许性并定义**相交同调**（intersection homology）$IH^{\bar p}_k(X;{\mathbb{Q}})$。对紧致定向无边分层伪流形，满足 $\bar p+\bar q=\bar t$（$\bar t(c)=c-2$）的互补反常度给出广义 Poincaré 对偶 $IH^{\bar p}_k(X;{\mathbb{Q}})\cong IH^{\bar q}_{n-k}(X;{\mathbb{Q}})^\vee$。对复代数簇 $X$，在可构层导出范畴 $D^b_c(X)$（参见卷一第 17 章与卷四第 12 章）中，由中反常 $t$-结构切出的阿贝尔子范畴构成**反常层范畴**（perverse sheaves）$\mathrm{Perv}(X)$。$\mathrm{Perv}(X)$ 的全部单对象正是由 $X$ 中任意光滑不可约局部闭子簇 $Z\subseteq X$ 及其上任意不可约局部系统 $\mathcal{L}$ 决定的相交上同调复形 $\mathrm{IC}(\overline{Z},\mathcal{L})$；特别地，当 $X$ 不可约时，常系数中反常度相交上同调对应的 $\mathrm{IC}_X = \mathrm{IC}(X,{\mathbb{Q}})$ 是支撑于全空间的典型单对象。借助 Beilinson–Bernstein–Deligne–Gabber 分解定理与纯 Hodge 模理论，奇异复射影簇的常系数相交上同调同样具有纯 Hodge 结构并满足硬 Lefschetz 定理。
 
 > [!NOTE] 从 Hodge 与 Morse 到 Morse–Smale 复形、Floer 同调与 Witten 形变
 > Hodge 理论与 Morse 理论看似分别来自分析与拓扑两个方向，但在以下两方面密切贯通：
 >
-> 1. **Morse–Smale 链复形与无穷维推广**：选取度规 $g$ 使任意临界点 $p,q$ 的不稳定流形 $W^u(p)$（$-\operatorname{grad} f$ 离开 $p$ 的流线簇）与稳定流形 $W^s(q)$（流入 $q$ 的流线簇）横截相交（$W^u(p)\pitchfork W^s(q)$，称为 Morse–Smale 条件）。记 $C_k^{\mathrm{Morse}}(f)\coloneqq\bigoplus_{\lambda(p)=k}{\mathbb{Z}}\cdot p$，当 $\lambda(p)-\lambda(q)=1$ 时统计带定向符号的负梯度流线数 $n(p,q)$，定义边缘算子 $\partial p \coloneqq \sum_{\lambda(q)=k-1} n(p,q)\,q$。可证 $\partial^2=0$（来自二维流线模空间的紧化边界），且其同调 $H_*(C_\bullet^{\mathrm{Morse}}(f),\partial)\cong H_*(M;{\mathbb{Z}})$。第 12 章的 $h$-配边定理正是通过抵消相邻指标临界点间的唯一梯度流线得以实现；而第 8 章的辛 Floer 同调，则将此框架推广至自由环路空间上的辛作用量泛函。
+> 1. **Morse–Smale 链复形与无穷维推广**：选取度规 $g$ 使任意临界点 $p,q$ 的不稳定流形 $W^u(p)$（$-\operatorname{grad} f$ 离开 $p$ 的流线簇）与稳定流形 $W^s(q)$（流入 $q$ 的流线簇）横截相交（$W^u(p)\pitchfork W^s(q)$，称为 Morse–Smale 条件）。记 $C_k^{\mathrm{Morse}}(f)\coloneqq\bigoplus_{\lambda(p)=k}{\mathbb{Z}}\cdot p$，当 $\lambda(p)-\lambda(q)=1$ 时统计带定向符号的负梯度流线数 $n(p,q)$，定义边缘算子 $\partial p \coloneqq \sum_{\lambda(q)=k-1} n(p,q)\,q$。可证 $\partial^2=0$（来自模去时间平移后的一维流线模空间的紧化边界），且其同调 $H_*(C_\bullet^{\mathrm{Morse}}(f),\partial)\cong H_*(M;{\mathbb{Z}})$。第 12 章的 $h$-配边定理正是通过抵消相邻指标临界点间的唯一梯度流线得以实现；而第 8 章的辛 Floer 同调，则将此框架推广至自由环路空间上的辛作用量泛函。
 > 2. **Witten 超对称形变**：对参数 $t>0$ 构造共轭外微分 $\mathrm{d}_t \coloneqq e^{-tf}\mathrm{d} e^{tf} = \mathrm{d} + t\,\mathrm{d} f\wedge$ 及其形变 Hodge–Laplacian $\Delta_t = \mathrm{d}_t\mathrm{d}_t^* + \mathrm{d}_t^*\mathrm{d}_t = \Delta + t^2|\mathrm{d} f|^2 + t(\mathcal{L}_{\operatorname{grad} f} + \mathcal{L}_{\operatorname{grad} f}^*)$。其核维数 $\dim\ker\Delta_t|_{\Omega^k} = b_k(M)$ 恒定不变；当 $t\to+\infty$ 时，势能项 $t^2|\mathrm{d} f|^2$ 将低能本征态局部化到 $\operatorname{Crit}(f)$ 附近，每个指标为 $k$ 的临界点恰好给出一个近似零模（量子谐振子基态），高阶量子隧穿（瞬子）矩阵元恰好重现 Morse–Smale 边界算子 $\partial$——Hodge 理论的椭圆分析与 Morse 理论的临界点拓扑由此贯通。
 
 ## 17.4 数值实验：环面与球面 Morse 指标及离散 Hodge 分解

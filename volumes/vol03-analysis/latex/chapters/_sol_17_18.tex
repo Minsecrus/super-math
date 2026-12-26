@@ -16,7 +16,7 @@
     \[
       u_0'\!\left(\frac{1}{\sqrt{3}}\right) = \frac{-2/\sqrt{3}}{(4/3)^2} = -\frac{3\sqrt{3}}{8}.
     \]
-    由此得精确梯度爆破时刻 $T^* = \frac{8}{3\sqrt{3}} = \frac{8\sqrt{3}}{9}$，对应特征线出发位置 $x_0^* = \frac{1}{\sqrt{3}}$，解自此时起形成激波。
+    由此得精确梯度爆破时刻 $T^* = \frac{8}{3\sqrt{3}} = \frac{8\sqrt{3}}{9}$，对应特征线出发位置 $x_0^* = \frac{1}{\sqrt{3}}$，此后形成激波。
     \item 对 $u_0(x) = -\arctan x$，一阶导数 $u_0'(x) = -(1 + x^2)^{-1}$ 显然在 $x_0^* = 0$ 处达到全局极小值 $-1$，故 $T^* = 1$，梯度率先在从 $x_0^* = 0$ 出发的特征线上爆破，解自 $t > 1$ 起演化出间断激波。
   \end{enumerate}
 \end{solution}
@@ -220,7 +220,7 @@ if __name__ == "__main__":
     demo_kruzhkov_contraction()
     demo_two_soliton_collision()
 \end{pythoncode}
-  运行结果验证：(a) 两组初值各自的梯度爆破时刻分别为 $T^*_u = 1/\pi \approx 0.3183$ 与 $T^*_v = 4/(3\pi) \approx 0.4244$；演进至同时越过二者的 $T = 0.6$ 后，Godunov 格式中变号扰动的 $L^1$ 距离由 $0.31832$ 严格收缩至 $0.13882$（缩减约 $56\%$），直观验证了激波吸收特征信息带来的 $L^1$ 耗散；(b) 两支 NLS 孤子于 $t = 2.5$ 附近穿越彼此后保持各自峰值 $\sqrt{2} \approx 1.4142$，无论全程最大偏差还是首末偏差，质量漂移均维持在 $1.69 \times 10^{-12}$；对于哈密顿能量，首末差 $|E(5) - E(0)| = 3.51 \times 10^{-9}$，而逐时刻监测显示演化全程的最大能量偏差达 $1.244 \times 10^{-3}$（出现在 $t = 2.325$ 孤子强烈重叠的碰撞瞬间），这源于时间可逆 Strang 分裂保持的是 $O(\Delta t^2)$ 修正哈密顿量，碰撞期间的瞬态偏差在两孤子对称分离后相互抵消。
+  运行结果验证：(a) 两组初值各自的梯度爆破时刻分别为 $T^*_u = 1/\pi \approx 0.3183$ 与 $T^*_v = 4/(3\pi) \approx 0.4244$；演进至同时越过二者的 $T = 0.6$ 后，Godunov 格式中变号扰动的 $L^1$ 距离由 $0.31832$ 严格收缩至 $0.13882$（缩减约 $56\%$），直观验证了激波吸收特征信息带来的 $L^1$ 耗散；(b) 两支 NLS 孤子于 $t = 2.5$ 附近穿越彼此后保持各自峰值 $\sqrt{2} \approx 1.4142$，无论全程最大偏差还是首末偏差，质量漂移均维持在 $1.69 \times 10^{-12}$；对于哈密顿能量，首末差 $|E(5) - E(0)| = 3.51 \times 10^{-9}$，而逐时刻监测显示演化全程的最大能量偏差达 $1.244 \times 10^{-3}$（出现在 $t = 2.325$ 孤子强烈重叠的碰撞瞬间），将时间步长减半并迭代 $2000$ 步，最大能量偏差降至 $3.117\times10^{-4}$，与 Strang 分裂的二阶精度吻合。
 \end{solution}
 
 % ============================================================================
@@ -291,7 +291,7 @@ if __name__ == "__main__":
   回代检验复合残差（在 $|\xi| \ge 1$ 上）：
   \begin{align*}
     (b_0 + b_1 + b_2) \# a - 1
-    &= \sum_{j=1}^n (\partial_{\xi_j} b_0)(D_{x_j} V) + b_2 V \\
+    &\sim \sum_{j=1}^n (\partial_{\xi_j} b_0)(D_{x_j} V) + b_2 V \\
     &\quad + \sum_{|\alpha|\ge 2}\frac{1}{\alpha!}(\partial_\xi^\alpha b_0)(D_x^\alpha V)
            + \sum_{|\alpha|\ge 1}\frac{1}{\alpha!}(\partial_\xi^\alpha b_2)(D_x^\alpha V),
   \end{align*}
@@ -342,7 +342,7 @@ if __name__ == "__main__":
   \]
 
   \textbf{(b) 验证 $\operatorname{Op}_h^{\mathrm{AW}}(a) = \operatorname{Op}_h^w(a * G_h)$。}
-  引入半经典 Wigner 分布 $W_u^h(X, \eta) \coloneqq h^{-n}\int_{\R^n} e^{-\frac{2\pi i}{h}v\cdot\eta} u(X + \frac{v}{2})\overline{u(X - \frac{v}{2})}\,\dd v$。如同换元 $X = \frac{x+y}{2},\; v = y - x$，有精确对偶 $\langle \operatorname{Op}_h^w(b) u, u\rangle_{L^2} = \iint b(X, \eta) W_u^h(X, \eta)\,\dd X\,\dd\eta$ 及 \textbf{Moyal 正交恒等式}：
+  引入半经典 Wigner 分布 $W_u^h(X, \eta) \coloneqq h^{-n}\int_{\R^n} e^{-\frac{2\pi i}{h}v\cdot\eta} u(X + \frac{v}{2})\overline{u(X - \frac{v}{2})}\,\dd v$。如同换元 $X = \frac{x+y}{2},\; v = y - x$，有精确对偶 $\langle u,\operatorname{Op}_h^w(b) u\rangle_{L^2} = \iint b(X, \eta) W_u^h(X, \eta)\,\dd X\,\dd\eta$ 及 \textbf{Moyal 正交恒等式}：
   \[
     \iint_{\R^{2n}} W_u^h(X, \eta)\, W_w^h(X, \eta)\,\dd X\,\dd\eta = h^{-n}\bigl|\langle u, w\rangle_{L^2}\bigr|^2.
   \]

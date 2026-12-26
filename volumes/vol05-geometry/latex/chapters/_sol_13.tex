@@ -17,7 +17,7 @@
 \]
 方程恰有两个相异实根（即 $\partial\mathcal{U}^2$ 上两个相异不动点）当且仅当 $\Delta > 0$，即 $|\tr g| = |a+d| > 2$。（当 $\Delta = 0$ 时恰有一个实不动点；当 $\Delta < 0$ 时有一对共轭复根，恰有一个落在 $\mathcal{U}^2$ 内部。）
 
-(b) 设 $|\tr A| > 2$，其两个相异实不动点为 $x_-, x_+ \in \R\cup\{\infty\}$。因 $\PSL_2(\R)$ 在 $\partial\mathcal{U}^2$ 的有序三元组上传递，可取 $h \in \PSL_2(\R)$ 将 $x_-, x_+$ 分别映至 $0, \infty$。共轭变换 $hgh^{-1}$ 保持共轭不变量 $|\tr g|$ 与平移长度 $\ell(g)$，且固定 $0$ 与 $\infty$，必形如伸缩变换 $w \mapsto \lambda^2 w$（$\lambda > 0, \lambda \neq 1$），对应矩阵
+(b) 设 $|\tr A| > 2$，其两个相异实不动点为 $x_-, x_+ \in \R\cup\{\infty\}$。因 $\PSL_2(\R)$ 在 $\partial\mathcal{U}^2$ 的相异两点组成的有序对上传递，可取 $h \in \PSL_2(\R)$ 将 $x_-, x_+$ 分别映至 $0, \infty$。共轭变换 $hgh^{-1}$ 保持共轭不变量 $|\tr g|$ 与平移长度 $\ell(g)$，且固定 $0$ 与 $\infty$，必形如伸缩变换 $w \mapsto \lambda^2 w$（$\lambda > 0, \lambda \neq 1$），对应矩阵
 \[
   h A h^{-1} = \pm \begin{pmatrix} \lambda & 0 \\ 0 & \lambda^{-1} \end{pmatrix}.
 \]
@@ -44,7 +44,7 @@
 \end{align*}
 故映射 $x \mapsto b^{-1}a,\; y \mapsto a^{-1}b^2$ 与 $a \mapsto xyx,\; b \mapsto xy$ 互为群同态逆，证得 $G \cong \langle a, b \mid a^2 = b^3 \rangle$。
 
-中心元检验：令 $z = a^2 = b^3$，则 $z a = a^3 = a z$ 且 $z b = b^4 = b z$，故 $z \in Z(G)$。由自然满同态 $G \onto \langle a,b \mid a^2 = b^3 = 1 \rangle \cong \Z/2 * \Z/3 \cong \PSL_2(\Z)$（其核恰由 $z$ 生成）或 $a \mapsto 3, b \mapsto 2$ 映到 $\Z$ 知 $z \mapsto 6 \neq 0$，故 $z \neq 1$，中心非平凡。
+中心元检验：令 $z = a^2 = b^3$，则 $z a = a^3 = a z$ 且 $z b = b^4 = b z$，故 $z \in Z(G)$。由 $a \mapsto 3, b \mapsto 2$ 定义的同态 $G\to\Z$ 可知 $z \mapsto 6 \neq 0$，故 $z \neq 1$，中心非平凡。
 
 交换化计算：在阿贝尔群中 $a^2 = b^3$ 记为 $2a = 3b$。引入新基 $u = a - b$、$v = 3b - 2a = 0$，反解 $a = 3u$、$b = 2u$，故 $G/[G,G] \cong \langle u \rangle \cong \Z$（等价地由 $xyx = yxy$ 交换化即得 $x = y$，同构于 $\Z$）。
 \end{solution}

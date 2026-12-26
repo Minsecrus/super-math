@@ -82,7 +82,7 @@ E_X(\pi)(x) \coloneqq \sum_{p \in \mathcal{D} X} \pi(p)\, p(x).
 $$
 
   想象口袋里有两枚硬币：一枚均匀（正反各 $1/2$），一枚双面为正（正为 $1$，反为 $0$）；先等概率随机抽一枚硬币再抛掷，这就定义了一个“分布上的分布” $\pi \in \mathcal{D}^2\{\text{正},\text{反}\}$，而乘法 $E$ 算出的正是总分布 $(3/4\text{ 正}, 1/4\text{ 反})$。将其推广到可测空间范畴 $\mathbf{Meas}$ 并用积分 $E(\pi)(A) = \int_{\operatorname{Prob}(X)} p(A)\,d\pi(p)$ 替换求和，便得到著名的 **Giry 单子**。
-4. **Writer（日志/作用）单子与 State（状态）单子**：固定一个加法幺半群 $(M, +, 0)$，函子 $T_M(X) = X \times M$ 以 $\eta_X(x) = (x,0)$、$\mu_X(x,m,n) = (x, m+n)$ 构成单子，单子律直接归结于 $M$ 的幺半群律。另一方面，在 $\mathbf{Set}$（或任意笛卡尔闭范畴）中，固定状态对象 $S$，伴随 $S \times - \dashv (-)^S$ 通过定理 7.3 直接生成**状态单子**（State monad） $T(A) = (S \times A)^S$。
+4. **Writer（日志/作用）单子与 State（状态）单子**：固定幺半群 $(M,\cdot,1)$，令 $T_M(X) = X \times M$，单位为 $\eta_X(x) = (x,1)$，乘法为 $\mu_X((x,n),m) = (x,mn)$。外层日志 $m$ 与内层日志 $n$ 按计算顺序拼接，单子律即 $M$ 的幺半群律。另一方面，在 $\mathbf{Set}$（或任意笛卡尔闭范畴）中，固定状态对象 $S$，伴随 $S \times - \dashv (-)^S$ 通过定理 7.3 直接生成**状态单子**（State monad） $T(A) = (S \times A)^S$。
 5. **续延单子、双对偶与 Stone–Čech 超滤子单子**：对任意固定集合 $S$，逆变伴随 $S^{(-)} \dashv S^{(-)} \colon \mathbf{Set}^{\mathrm{op}} \to \mathbf{Set}$ 诱导**续延单子**（continuation monad） $A \mapsto S^{S^A}$；当 $S = \Omega = \{0,1\}$ 时得逆变双幂集单子 $\Omega^{\Omega^{(-)}}$，将其限制在超滤子上即得紧 Hausdorff 空间伴随 $\mathbf{Set} \rightleftarrows \mathbf{Top} \rightleftarrows \mathbf{cHaus}$ 诱导的**超滤子单子** $\beta$；在 $\mathbf{Vect}_k$ 中以基域 $k$ 替代 $S$ 得双对偶单子 $(-)^{**}$。
 6. **偏序集上的单子 = 闭包算子**：在偏序集 $(P, \le)$ 上，单子是一个保序映射 $T \colon P \to P$，满足扩张性 $p \le Tp$ 与 $T^2 p \le Tp$；由保序与反对称性立得幂等性 $T^2 p = Tp$，即**Moore 闭包算子**（如拓扑闭包 $A \mapsto \overline{A}$、欧氏空间凸包、向量空间线性张成）。推而广之，一般范畴中若 $\mu \colon T^2 \Rightarrow T$ 为自然同构，则称 $T$ 为**幂等单子**（如度量空间 Cauchy 完备化、群的阿贝尔化）。
 
@@ -186,7 +186,7 @@ $$
 
 - **Maybe 单子 $(-)^+$**：结构映射 $a \colon A \sqcup \{*\} \to A$ 在 $A$ 上必须是恒等（单位律），唯一自由度是指定基点 $a(*) \in A$，且结合律自动成立。故 $\mathbf{Set}^{(-)^+} \cong \mathbf{Set}_*$（带基点集范畴）。
 - **自由幺半群（列表）单子 $T(A) = \coprod_{n \ge 0} A^n$**：$a \colon \coprod_{n\ge 0} A^n \to A$ 的 $0$-元分量 $a_0 \colon 1 \to A$ 选出单位元，$2$-元分量 $a_2 \colon A^2 \to A$ 给出二元乘法，结合方图迫使 $a_2(a_2(x,y),z) = a_3(x,y,z) = a_2(x,a_2(y,z))$ 并验证单位律。故 $\mathbf{Set}^T \cong \mathbf{Mon}$。类似地，自由阿贝尔群单子的代数范畴同构于 $\mathbf{Ab}$，$\mathbf{Ab}$ 上单子 $R \otimes_{\mathbb{Z}} -$ 的代数范畴同构于左 $R$-模范畴 ${}_R\mathbf{Mod}$。
-- **Writer（作用）单子 $T_M(A) = M \times A$**：结构映射 $e \colon M \times A \to A$ 记作 $(m,a) \mapsto m \cdot a$，两条代数公理正好写成 $1 \cdot a = a$ 与 $(mn) \cdot a = m \cdot (n \cdot a)$，因此 $\mathbf{Set}^{T_M}$ 恰好是**$M$-集合（带幺半群作用的集合）与等变映射的范畴** $\operatorname{Fun}(\mathbf{B}M, \mathbf{Set})$。
+- **Writer（作用）单子 $T_M(A) = A \times M$**：将结构映射 $e \colon A \times M \to A$ 写作 $e(a,m) = m \cdot a$，两条代数公理正好写成 $1 \cdot a = a$ 与 $(mn) \cdot a = m \cdot (n \cdot a)$，因此 $\mathbf{Set}^{T_M}$ 恰好是**左 $M$-集合与等变映射的范畴** $\operatorname{Fun}(\mathbf{B}M, \mathbf{Set})$。
 - **概率分布单子 $\mathcal{D}$**：其代数是可以实际计算有限加权平均的**凸空间**（如闭区间 $[0,1]$ 或向量空间中的任意凸子集，自由代数 $\mathcal{D} X$ 则是以 $X$ 为顶点的单纯形）。
 - **拓扑闭包算子（偏序单子）**：$\overline{A} \subseteq A$ 即 $A = \overline{A}$，故其代数恰好是拓扑空间中的**闭集**。
 
@@ -241,13 +241,13 @@ $$
 
 (3) **全忠实性**：特别取 $\mathcal{D} = \mathcal{C}_T$，比较函子 $\Phi \coloneqq K \circ J \colon \mathcal{C}_T \to \mathcal{C}^T$ 将 $X$ 映为自由代数 $(TX, \mu_X)$。对任意 $X, Y \in \mathcal{C}$，映射 $\Phi_{X,Y} \colon \mathcal{C}_T(X, Y) \to \mathcal{C}^T((TX, \mu_X), (TY, \mu_Y))$ 与伴随转置双射 $\mathcal{C}_T(X, Y) \cong \mathcal{C}(X, TY) \cong \mathcal{C}^T(F^T X, (TY, \mu_Y))$ 交换，因此 $\Phi_{X,Y}$ 是双射，即 $\Phi$ 全忠实。 $\blacksquare$
 
-由此立刻可见：Kleisli 范畴与 Eilenberg–Moore 范畴等价，当且仅当所有 $T$-代数都是自由代数——例如域 $k$ 上每个向量空间都有基（都是自由模），于是自由向量空间单子的 Kleisli 范畴与 $\mathbf{Vect}_k$ 等价；又如 Maybe 单子的 Kleisli 范畴 $\mathbf{Set}_\partial$ 与其代数范畴 $\mathbf{Set}_*$ 等价。
+由此立刻可见：典范比较函子 $\mathcal{C}_T \to \mathcal{C}^T$ 是等价，当且仅当所有 $T$-代数都是自由代数——例如域 $k$ 上每个向量空间都有基（都是自由模），于是自由向量空间单子的 Kleisli 范畴与 $\mathbf{Vect}_k$ 等价；又如 Maybe 单子的 Kleisli 范畴 $\mathbf{Set}_\partial$ 与其代数范畴 $\mathbf{Set}_*$ 等价。
 
 ### 7.2.4 单子性与 Beck 单子性定理概览
 
 若伴随 $F \dashv U \colon \mathcal{D} \to \mathcal{C}$ 的比较函子 $K \colon \mathcal{D} \to \mathcal{C}^T$ 是**范畴等价**（或同构），则称右伴随 $U$ 是**单子性的**（monadic）（或严格单子性的）。这意味着 $\mathcal{D}$ 完全可以视作 $\mathcal{C}$ 上某种广义代数理论的模型范畴。如何不手算整个 $\mathcal{C}^T$ 就直接判别 $U$ 是否单子性？关键在于观察到任意 $T$-代数 $(A, a)$ 都有一个典范的“自由代数商展示”：
 
-![矢量示意图](./figures/tikz-5615709c82.svg)
+![矢量示意图](./figures/tikz-dd46f94eb5.svg)
 
 在底层范畴 $\mathcal{C}$ 中，这个叉图不仅是一个余等化子，而且带有一组截面（$\eta_A \colon A \to TA$ 与 $\eta_{TA} \colon TA \to T^2 A$）构成**分裂余等化子**（split coequalizer）：即形如 $f, g \colon x \rightrightarrows y$ 与 $h \colon y \to z$ 附带截面 $s \colon z \to y$、$t \colon y \to x$ 满足 $hf=hg$、$hs=\mathrm{id}_z$、$gt=\mathrm{id}_y$、$ft=sh$ 的图。分裂余等化子是**绝对余极限**——任何函子都保持它。
 
@@ -256,9 +256,9 @@ $$
 > [!IMPORTANT] 定理 7.12（Beck 单子性定理）
 > 右伴随函子 $U \colon \mathcal{D} \to \mathcal{C}$ 是单子性的（相应地，严格单子性的），当且仅当 $U$ **创造（相应地，严格创造）所有 $U$-分裂对的余等化子**。
 
-**证明核心思路.** 必要性由 $U^T \colon \mathcal{C}^T \to \mathcal{C}$ 严格创造 $U^T$-分裂对余等化子这一事实经等价 $K$ 传递即得：由于 $T$ 保持 $\mathcal{C}$ 中的分裂余等化子 $A \rightrightarrows B \xrightarrow{h} C$，故 $Th$ 仍是 $Tf, Tg$ 的余等化子，从而由 $h \circ b$ 的万有性唯一诱导出 $C$ 上的代数结构映射 $c \colon TC \to C$。
+**证明核心思路.** 必要性由 $U^T \colon \mathcal{C}^T \to \mathcal{C}$ 严格创造 $U^T$-分裂对余等化子这一事实经等价 $K$ 传递即得：设代数同态 $f,g \colon (A,a) \rightrightarrows (B,b)$ 在底层范畴中有分裂余等化子 $h \colon B \to C$。由于 $hb \circ Tf = hfa = hga = hb \circ Tg$，而 $Th$ 是 $Tf,Tg$ 的余等化子，故有唯一的 $c \colon TC \to C$ 满足 $c \circ Th = h \circ b$。分别预合成满态射 $h$ 与 $T^2h$，便由 $b$ 的两条代数公理得到 $c$ 的单位律与结合律。同样，预合成 $Th$ 即可验证余等化子诱导的映射是代数同态。
 
-充分性：假设 $U$ 创造 $U$-分裂对余等化子，欲构造比较函子 $K \colon \mathcal{D} \to \mathcal{C}^T$ 的拟逆 $L \colon \mathcal{C}^T \to \mathcal{D}$。对任意 $T$-代数 $(A, a)$，它在 $\mathcal{C}^T$ 中表现为平行对 $(Ta, \mu_A)$ 的典范余等化子；据此我们在 $\mathcal{D}$ 中统一考察平行对 $Fa, \varepsilon_{FA} \colon FUFA \rightrightarrows FA$。该对经 $U$ 映出后恰为 $\mathcal{C}$ 中以 $a \colon TA \to A$ 为分裂余等化子的 $U$-分裂对 $(Ta, \mu_A)$，故按假设它在 $\mathcal{D}$ 中存在余等化子。为每个 $(A, a)$ 选定这样一个余等化子对象并统一记为 $L(A, a)$，再由余等化子的泛性质唯一诱导 $L$ 对代数同态的作用；特别在自由代数 $(TA, \mu_A)$ 处，由于 $F\mu_A, \varepsilon_{FTA} \rightrightarrows FTA \xrightarrow{\varepsilon_{FA}} FA$ 本身已是 $\mathcal{D}$ 中的分裂余等化子，自动有自然同构 $L(TA, \mu_A) \cong FA$。由于 $U$ 创造该余等化子，故 $UL(A, a) \cong A$ 且代数结构相容，从而得到自然同构 $KL \cong \mathrm{id}_{\mathcal{C}^T}$；另一方面，对任意 $D \in \mathcal{D}$，典范图 $FUFUD \rightrightarrows FUD \xrightarrow{\varepsilon_D} D$ 经 $U$ 后为分裂余等化子，故 $\varepsilon_D$ 自身已是 $(FU\varepsilon_D, \varepsilon_{FUD})$ 的余等化子，由此诱导自然同构 $LK \cong \mathrm{id}_{\mathcal{D}}$。若 $U$ 严格创造 $U$-分裂对余等化子，则按提升的唯一性，上述两个同构均升级为严格等式 $KL = \mathrm{id}_{\mathcal{C}^T}$ 与 $LK = \mathrm{id}_{\mathcal{D}}$。 $\blacksquare$
+充分性：假设 $U$ 创造 $U$-分裂对余等化子，欲构造比较函子 $K \colon \mathcal{D} \to \mathcal{C}^T$ 的拟逆 $L \colon \mathcal{C}^T \to \mathcal{D}$。对任意 $T$-代数 $(A, a)$，它在 $\mathcal{C}^T$ 中表现为平行对 $(Ta, \mu_A)$ 的典范余等化子；据此我们在 $\mathcal{D}$ 中统一考察平行对 $Fa, \varepsilon_{FA} \colon FUFA \rightrightarrows FA$。该对经 $U$ 映出后恰为 $\mathcal{C}$ 中以 $a \colon TA \to A$ 为分裂余等化子的 $U$-分裂对 $(Ta, \mu_A)$，故按假设它在 $\mathcal{D}$ 中存在余等化子。为每个 $(A, a)$ 选定这样一个余等化子对象并统一记为 $L(A, a)$，再由余等化子的泛性质唯一诱导 $L$ 对代数同态的作用。由于 $U$ 创造该余等化子，故 $UL(A, a) \cong A$ 且代数结构相容，从而得到自然同构 $KL \cong \mathrm{id}_{\mathcal{C}^T}$；另一方面，对任意 $D \in \mathcal{D}$，典范图 $FUFUD \rightrightarrows FUD \xrightarrow{\varepsilon_D} D$ 经 $U$ 后为分裂余等化子，故 $\varepsilon_D$ 自身已是 $(FU\varepsilon_D, \varepsilon_{FUD})$ 的余等化子，由此诱导自然同构 $LK \cong \mathrm{id}_{\mathcal{D}}$。若 $U$ 严格创造 $U$-分裂对余等化子，则按提升的唯一性，上述两个同构均升级为严格等式 $KL = \mathrm{id}_{\mathcal{C}^T}$ 与 $LK = \mathrm{id}_{\mathcal{D}}$。 $\blacksquare$
 
 凭借 Beck 定理，我们可以统一证明 $\mathbf{Mon}, \mathbf{Grp}, \mathbf{Ab}, \mathbf{Ring}, {}_R\mathbf{Mod}, \mathbf{Vect}_k, \mathbf{Set}_*$ 在 $\mathbf{Set}$ 上皆为单子性的；进一步地，利用 Kuratowski 闭包公理与紧 Hausdorff 空间连续映射必为闭映射的性质，可以证明遗忘函子 $U \colon \mathbf{cHaus} \to \mathbf{Set}$ 也是单子性的（其单子正是超滤子单子 $\beta$）。这表明**紧 Hausdorff 拓扑空间可视为一种带有无穷元运算的代数结构**。相反，拓扑空间遗忘函子 $\mathbf{Top} \to \mathbf{Set}$ 和域范畴（甚至没有左伴随）都不是单子性的。
 
@@ -355,7 +355,7 @@ $$
 $$
 
   它把“按坐标 $S$ 索引的容器 $S \to A$”与“当前光标位置 $s \in S$”配对。取 $S = \mathbb{Z} \times \mathbb{Z}$ 与 $A = \mathbf{Bool}$，即得 Conway 生命游戏（Conway's Game of Life）的网格模型；而一个满足余代数公理的映射 $A \to \mathrm{Store}_S(A)$ 恰好等价于一对满足 Lens 定律的 `get :: a -> s` 与 `set :: a -> s -> a`。
-5. **万有覆叠余单子**：在道路连通局部可缩带基点空间范畴上，取万有覆叠 $U(X, x)$（以从 $x$ 出发道路的同伦类为点），覆叠投影 $p \colon UX \to X$ 为余单位，它构成幂等余单子，其余代数是单连通空间。复对数 $\log z = \int_1^z \frac{dz'}{z'}$ 和周期势中电子的 Bloch 波函数都不是普通函数，而是万有覆叠余单子的**余 Kleisli 态射**——因为结果依赖于“绕原点或晶胞走了多少圈”这一拓扑历史信息。
+5. **万有覆叠余单子**：在道路连通局部可缩带基点空间范畴上，取万有覆叠 $U(X, x)$（以从 $x$ 出发道路的同伦类为点），覆叠投影 $p \colon UX \to X$ 为余单位，它构成幂等余单子，其余代数是单连通空间。例如，在 $\mathbb{C}^\times$ 上从 $1$ 出发沿道路 $\gamma$ 积分，所得复对数值只依赖于道路的保端点同伦类。于是 $[\gamma]\mapsto\int_\gamma dz/z$ 给出从 $(\mathbb{C}^\times,1)$ 到 $(\mathbb{C},0)$ 的**余 Kleisli 态射**。
 
 ## 7.4 $F$-代数、Lambek 引理与递归方案
 
@@ -413,7 +413,7 @@ $$
 
 因 $(F\kappa_n)$ 为余极限锥，联合消去即得 $h \circ \mathrm{in} = \alpha \circ Fh$，即 $h$ 是 $F$-代数同态。若另有同态 $h' \colon (I, \mathrm{in}) \to (A, \alpha)$，归纳得 $h' \circ \kappa_0 = {!_A} = h_0$ 且 $h' \circ \kappa_{n+1} = h' \circ \mathrm{in} \circ F\kappa_n = \alpha \circ F(h' \circ \kappa_n) = h_{n+1}$，由余极限唯一性必有 $h' = h$。 $\blacksquare$
 
-例如，在 $\mathbf{Set}$ 中，一切由常对象、恒等、有限积与任意余积复合而成的**多项式自函子**（如 $F(X) = 1 + E \times X$）皆保持过滤余极限（详见第 14 章），因而必为 $\omega$-余连续的，其始代数由初始链并集给出（例如 $\mu(1 + E \times -) = \bigcup_{n \ge 0} \mathrm{List}_{\le n}(E)$），并且这正是第 15 章（定理 15.4）构造自由单子的基础。相反，协变幂集函子 $\mathcal{P} \colon \mathbf{Set} \to \mathbf{Set}$ 不保持 $\omega$-链余极限，由 Cantor 定理知它根本不存在始代数。对偶地，若 $\mathcal{C}$ 具终对象 $1$ 且 $F$ 保持 $\omega^{\mathrm{op}}$-链极限，则终链 $1 \leftarrow F1 \leftarrow F^2 1 \leftarrow \cdots$ 的极限给出终 $F$-余代数 $\nu F$。
+例如，在 $\mathbf{Set}$ 中，一切由常对象、恒等、有限积与任意余积复合而成的**多项式自函子**（如 $F(X) = 1 + E \times X$）皆保持过滤余极限（详见第 14 章），因而必为 $\omega$-余连续的，其始代数由初始链并集给出（例如 $\mu(1 + E \times -) = \bigcup_{n \ge 0} \mathrm{List}_{\le n}(E)$），并且这正是第 15 章（定理 15.4）构造自由单子的基础。相反，协变幂集函子 $\mathcal{P} \colon \mathbf{Set} \to \mathbf{Set}$ 不保持 $\omega$-链余极限，由 Cantor 定理知它根本不存在始代数。对偶地，若 $\mathcal{C}$ 具终对象 $1$ 与所有 $\omega^{\mathrm{op}}$-链极限，且 $F$ 保持这些极限，则终链 $1 \leftarrow F1 \leftarrow F^2 1 \leftarrow \cdots$ 的极限给出终 $F$-余代数 $\nu F$。
 
 ——
 
@@ -519,7 +519,7 @@ const cataRing = <A>(alg: (r: RingF<A>) => A) =>
 
 > [!WARNING] 单子代数 vs $F$-代数，以及 $\mathbf{Hask}$ 中的不动点幻觉
 > 1. **切勿混淆“单子 $T$-代数”与“自函子 $F$-代数”**：两者都以映射 $FA \to A$ 出现，但 $T$-代数必须服从 $a \circ \eta_A = \mathrm{id}_A$ 与 $a \circ \mu_A = a \circ Ta$，刻画的是带有等式公理（如结合律、交换律）的代数系统；而一般自函子的 $F$-代数不带任何等式约束，刻画的是自由语法树与递归数据结构。前者对应 Eilenberg–Moore 范畴与 Beck 单子性，后者对应始代数、Lambek 引理与 `cata`/`ana`。
-> 2. **最小不动点 $\mu F$ 与最大不动点 $\nu F$ 的混同**：在集合范畴 $\mathbf{Set}$ 中，$F_E(X) = 1 + E \times X$ 的始代数 $\mu F_E$ 是*有限*列表，而终余代数 $\nu F_E$ 是*有限或无限*列表，两者并不同构。在惰性求值的 Haskell 中，由于每个类型都包含发散值 $\bot$，最小与最大不动点在同一个 `Fix f` 中重合了。在做严谨语义推理（或使用 Agda/Coq 等全函数依赖类型语言）时，必须严格区分归纳（`data`）与共归纳（`codata`）。
+> 2. **最小不动点 $\mu F$ 与最大不动点 $\nu F$ 的混同**：在集合范畴 $\mathbf{Set}$ 中，$F_E(X) = 1 + E \times X$ 的始代数 $\mu F_E$ 是*有限*列表，而终余代数 $\nu F_E$ 是*有限或无限*列表。例如，当 $E$ 有两个元素时，前者可数，后者不可数。惰性求值让 Haskell 的同一个类型 `Fix f` 可以同时表示有限列表与无限列表。在做严谨语义推理（或使用 Agda/Coq 等全函数依赖类型语言）时，必须严格区分归纳（`data`）与共归纳（`codata`）。
 > 3. **右伴随未必是单子性的**：许多自由–遗忘伴随（如 $\mathbf{Top} \to \mathbf{Set}$，或偏序集遗忘函子 $\mathbf{Pos} \to \mathbf{Set}$）虽然存在左伴随，但并非单子性的——因为单子性函子必然反映同构，而双射连续映射或双射保序映射未必是同构。
 
 > [!NOTE] 单子与余单子的三重视角

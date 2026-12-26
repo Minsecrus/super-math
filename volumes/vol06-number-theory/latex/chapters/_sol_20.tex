@@ -1,7 +1,7 @@
 \section*{第~20 章\texorpdfstring{\quad}{ }算术张量几何应用：Schanuel、Vojta、abc/弱 BSD 路线与 Lean 4 核验}
 
 \begin{solution}[\ref{ex:ch20-1}]
-  在定理~\ref{thm:ch20-atgapp-schanuel} 中取 $m = 2$ 及复数元组 $(z_1, z_2) \coloneqq (1, i\pi)$。先验证有理线性无关性：设 $q_1 \cdot 1 + q_2(i\pi) = 0$（$q_1, q_2 \in \Q$），比较实部与虚部立刻得 $q_1 = 0$ 且 $q_2 \pi = 0$，因 $\pi \neq 0$ 故 $q_2 = 0$。于是 $\mathrm{rk}_\Q(1, i\pi) = 2$。
+  在题设的复 Schanuel 猜想中取 $m = 2$ 及复数元组 $(z_1, z_2) \coloneqq (1, i\pi)$。先验证有理线性无关性：设 $q_1 \cdot 1 + q_2(i\pi) = 0$（$q_1, q_2 \in \Q$），比较实部与虚部立刻得 $q_1 = 0$ 且 $q_2 \pi = 0$，因 $\pi \neq 0$ 故 $q_2 = 0$。于是 $\mathrm{rk}_\Q(1, i\pi) = 2$。
 
   计算对应指数值：$e^{z_1} = e$，$e^{z_2} = e^{i\pi} = -1$。代入复 Schanuel 不等式 \eqref{eq:ch20-atgapp-schanuel} 得
   \[
@@ -46,7 +46,7 @@
     N_\varnothing^{(1)}(D, x) = \sum_{p \mid abc} \ln p = \ln\operatorname{rad}(abc).
   \]
 
-  \textbf{第三步（套用截断 Vojta 并吸收例外集）}：给定任意 $\varepsilon > 0$，置 $\delta \coloneqq \frac{\varepsilon}{1 + \varepsilon} \in (0, 1)$，对 $r = 1$ 与容差 $\delta$ 调用定理~\ref{thm:ch20-atgapp-vojta}。得到真闭 $\Q$-子集 $Z \subsetneq \PP^1$（有限点集）与常数 $C_1 > 0$，使对一切 $x \in (\PP^1 \setminus Z)(\Q)$ 均有
+  \textbf{第三步（套用截断 Vojta 并吸收例外集）}：只需考虑有理数 $\varepsilon > 0$（实容差可改用更小的正有理数），置 $\delta \coloneqq \frac{\varepsilon}{1 + \varepsilon} \in (0, 1)$，对 $r = 1$ 与容差 $\delta$ 应用假设 \eqref{eq:ch20-atgapp-vojta-trunc}。得到真闭 $\Q$-子集 $Z \subsetneq \PP^1$（有限点集）与常数 $C_1 > 0$，使对一切 $x \in (\PP^1 \setminus Z)(\Q)$ 均有
   \[
     h(x) \le 0 + N_\varnothing^{(1)}(D, x) + \delta h(x) + C_1.
   \]
@@ -135,17 +135,17 @@
   \]
   乘以公分母 $D \in \Z_{>0}$ 化为整数关系 $m_1 \ln 2 + m_2 \ln 3 + m_3 \ln 5 = 0$（$m_j = D q_j \in \Z$）。两端取指数得 $2^{m_1} 3^{m_2} 5^{m_3} = 1$。将负指数项移至等号右端，由整数唯一素因子分解（算术基本定理）立刻得出 $m_1 = m_2 = m_3 = 0$，从而 $q_1 = q_2 = q_3 = 0$。故 $\ln 2, \ln 3, \ln 5$ 在 $\Q$ 上线性无关。
 
-  \textbf{第二步（套用复 Schanuel 猜想）}：在定理~\ref{thm:ch20-atgapp-schanuel} 中取 $m = 3$ 与 $(z_1, z_2, z_3) \coloneqq (\ln 2, \ln 3, \ln 5)$。由第一步有 $\mathrm{rk}_\Q(z) = 3$，而对应指数元组为 $(e^{z_1}, e^{z_2}, e^{z_3}) = (2, 3, 5) \in \Q^3$。代入 \eqref{eq:ch20-atgapp-schanuel} 得
+  \textbf{第二步（套用复 Schanuel 猜想）}：在题设的复 Schanuel 猜想中取 $m = 3$ 与 $(z_1, z_2, z_3) \coloneqq (\ln 2, \ln 3, \ln 5)$。由第一步有 $\mathrm{rk}_\Q(z) = 3$，而对应指数元组为 $(e^{z_1}, e^{z_2}, e^{z_3}) = (2, 3, 5) \in \Q^3$。代入 \eqref{eq:ch20-atgapp-schanuel} 得
   \[
     \mathrm{tr.deg}_\Q \Q(\ln 2, \ln 3, \ln 5)
     = \mathrm{tr.deg}_\Q \Q(\ln 2, \ln 3, \ln 5, 2, 3, 5) \ge 3.
   \]
   由于生成元仅有 $3$ 个，故 $\mathrm{tr.deg}_\Q \Q(\ln 2, \ln 3, \ln 5) = 3$，即 $\ln 2, \ln 3, \ln 5$ 在 $\Q$ 上代数无关。
 
-  \textbf{第三步（与第~9 章 Baker 对数线性型定理的对比）}：第~9 章的 Baker 定理在\textbf{无条件}情形下证明：若 $\ln\alpha_1, \dots, \ln\alpha_n$（$\alpha_j \in \Qbar^\times$）在 $\Q$ 上线性无关，则它们连同 $1$ 在 $\Qbar$ 上\textbf{线性无关}，并且任意非零线性型 $\Lambda = \beta_0 + \beta_1\ln 2 + \beta_2\ln 3 + \beta_3\ln 5$（$\beta_j \in \Qbar$）满足显式有效下界 $|\Lambda| > B^{-C}$。但 Baker 定理仍存在以下局限：
+  \textbf{第三步（与第~9 章 Baker 对数线性型定理的对比）}：Baker 定理的定性形式在\textbf{无条件}情形下证明：若 $\ln\alpha_1, \dots, \ln\alpha_n$（$\alpha_j \in \Qbar^\times$）在 $\Q$ 上线性无关，则它们连同 $1$ 在 $\Qbar$ 上\textbf{线性无关}。第~9 章所用的定量形式对非零整系数线性型 $\Lambda = b_1\ln 2 + b_2\ln 3 + b_3\ln 5$ 给出有效下界 $|\Lambda| > B^{-C}$，其中 $B=\max(2,|b_1|,|b_2|,|b_3|)$，$C$ 由三个固定对数确定。但 Baker 定理仍存在以下局限：
   \begin{enumerate}[leftmargin=1.8em, label=(\arabic*)]
-    \item Baker 方法构造的辅助函数只针对一次线性型 $\sum \beta_j \ln\alpha_j$（对应的单项式为 $\alpha_1^{z_1}\cdots\alpha_n^{z_n}$），不能处理对数乘积（如二次关系 $(\ln 2)(\ln 3) - (\ln 5)^2 = 0$，其本质是判定三个一次型构成的 $2 \times 2$ 行列式或高次对称式是否为零）；
-    \item 对于两个数 $\ln 2, \ln 3$，Baker 定理（或更早的 Gelfond--Schneider 定理）已能推出 $\ln 2 / \ln 3$ 为超越数（因若 $\ln 2 / \ln 3 = \beta \in \Qbar$ 则 $\ln 2 - \beta\ln 3 = 0$ 违背 $\Qbar$-线性无关）；但对三个数 $\ln 2, \ln 3, \ln 5$，Baker 定理只能排除形如 $\beta_1 \ln 2 + \beta_2 \ln 3 + \beta_3 \ln 5 = \beta_0$（$\beta_j \in \Qbar$）的线性关系，完全无法排除二次关系 $(\ln 2)(\ln 3) = (\ln 5)^2$ 或一般高次多项式关系 $P(\ln 2, \ln 3, \ln 5) = 0$（$\deg P \ge 2$）；
+    \item 线性无关与二次关系可以共存。例如取超越数 $t$，则 $1,t,t^2,t^3$ 在 $\Qbar$ 上线性无关，但 $t\cdot t^3=(t^2)^2$。因此单凭线性无关不能排除形如 $XZ-Y^2=0$ 的关系。
+    \item 对于两个数 $\ln 2, \ln 3$，Baker 定理（或更早的 Gelfond--Schneider 定理）已能推出 $\ln 2 / \ln 3$ 为超越数（因若 $\ln 2 / \ln 3 = \beta \in \Qbar$ 则 $\ln 2 - \beta\ln 3 = 0$ 违背 $\Qbar$-线性无关）；这也排除了这两个对数之间的非零齐次多项式关系，但不足以推出一般的代数无关性。具体的等式往往另有简单判据，如由 $0<\ln 2<\ln 3<\ln 5$ 直接得到 $(\ln 2)(\ln 3)<(\ln 5)^2$。
     \item Schanuel 猜想通过将所有 $2n$ 个量置于统一超越次数下界中，因 $e^{z_j} = \alpha_j \in \Qbar$ 贡献 $0$ 超越次数，一次性将全部 $n$ 维超越自由度压到对数坐标 $(\ln\alpha_1, \dots, \ln\alpha_n)$ 上，从而同时排除\textbf{一切任意次数}的非零多项式关系。
   \end{enumerate}
 \end{solution}

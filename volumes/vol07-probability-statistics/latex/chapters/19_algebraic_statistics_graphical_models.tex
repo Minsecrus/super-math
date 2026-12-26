@@ -4,7 +4,7 @@
 \chapter{代数统计、图模型 Markov 性质与奇异学习理论}\label{ch:19}
 
 \begin{intuition}[用交换代数、环面理想与奇点消解刻画统计模型]
-经典参数统计推断（第~5 章）依托两条隐含假设：参数空间局部同胚于欧氏开集，且真值处 Fisher 信息阵严格正定。一旦进入高维列联表、条件独立图模型、隐变量混合、低秩矩阵分解与神经网络，这两条前提同时动摇：模型不再是光滑流形，而是由多项式方程与不等式截出的实半代数集；参数对称性与节点退化导致 Fisher 信息阵奇异，经典极大似然渐近正态性与 AIC/BIC 复杂度惩罚不再成立。
+经典参数统计推断（第~5 章）依托两条隐含假设：参数空间局部同胚于欧氏开集，且真值处 Fisher 信息阵严格正定。一旦进入高维列联表、条件独立图模型、隐变量混合、低秩矩阵分解与神经网络，这些前提可能失效。许多离散模型可用多项式方程与不等式刻画，其参数空间可出现奇点；连续参数对称性与节点退化也可能导致 Fisher 信息阵奇异，经典极大似然渐近正态性与 AIC/BIC 复杂度惩罚不再成立。
 
 本章将第~5--6 章、第~15 章的概率统计主线与卷四第~9、17 章的交换代数及计算代数几何工具汇合，循三条轴线展开：
 \begin{enumerate}
@@ -75,7 +75,7 @@
 \end{proof}
 
 \begin{remark}[最大似然度（ML Degree）与代数似然方程]\label{rem:ch19-algstat-mldegree}
-Birch 定理给出的是实单纯形内的唯一正实解，但若改以代数方程求解（对一般代数指数族，当重参数化 $g^{-1}$ 具有有理偏导且 $\zeta\circ g^{-1}$ 为有理映射时，似然临界方程经去分母与饱和化去边界超面后化为多项式方程组），其在复光滑轨迹 $X_{\mathrm{reg}}\setminus\{p_1\cdots p_m(\sum_j p_j)=0\}$ 上对一般数据 $u\in\C^m$ 的复临界点总数称为模型的\term{最大似然度}（maximum likelihood degree，记作 $\mathrm{MLdeg}$）。$\mathrm{MLdeg}=1$ 当且仅当 MLE 可表为数据的有理显式公式（如可分解图模型）；一旦 $\mathrm{MLdeg} > 1$，便不存在通式有理解，例如 $2\times 2\times 2$ 无三阶交互模型的 $\mathrm{MLdeg}=3$，而四变量单因子高斯分析模型 $\Sigma = \diag(\omega) + \lambda\lambda^T$（或等价精度阵形式 $\Sigma^{-1} = \diag(\tilde{\omega}) - \tilde{\lambda}\tilde{\lambda}^T$）经饱和化后存在 $57$ 个孤立复临界解（$28$ 对符号对称解与 $1$ 个零载荷解），在部分样本协方差阵下全部内部临界点均为鞍点，全局 MLE 被推至 $\omega_i = 0$ 的边界（Heywood 退化情形）。
+Birch 定理给出的是实单纯形内的唯一正实解，但若改以代数方程求解（对一般代数指数族，当重参数化 $g^{-1}$ 具有有理偏导且 $\zeta\circ g^{-1}$ 为有理映射时，似然临界方程经去分母与饱和化去边界超面后化为多项式方程组），其在复射影簇的光滑部分 $X_{\mathrm{reg}}\setminus\{p_1\cdots p_m(\sum_j p_j)=0\}$ 上对一般数据 $u\in\C^m$ 的复临界点总数称为模型的\term{最大似然度}（maximum likelihood degree，记作 $\mathrm{MLdeg}$）。$\mathrm{MLdeg}=1$ 当且仅当 MLE 可表为数据的有理显式公式（如可分解图模型）；一旦 $\mathrm{MLdeg} > 1$，便不存在通式有理解，例如 $2\times 2\times 2$ 无三阶交互模型的 $\mathrm{MLdeg}=3$，而四变量单因子高斯分析模型 $\Sigma = \diag(\omega) + \lambda\lambda^T$（或等价精度阵形式 $\Sigma^{-1} = \diag(\tilde{\omega}) - \tilde{\lambda}\tilde{\lambda}^T$）的参数似然方程经饱和化后存在 $57$ 个孤立复临界解（$28$ 对符号对称解与 $1$ 个零载荷解，这里计数的是参数解），在部分样本协方差阵下全部内部临界点均为鞍点，全局 MLE 被推至 $\omega_i = 0$ 的边界（Heywood 退化情形）。
 \end{remark}
 
 除点估计外，离散列联表精确拟合优度检验（广义 Fisher 精确检验）要求在给定观测充分统计量 $b = Au$ 的条件下，从条件超几何分布
@@ -256,7 +256,7 @@ $(2)\Rightarrow(3)$：固定参考状态 $x^* = (x_v^*)_{v\in V}\in\mathcal{X}$�
 \end{proof}
 
 \begin{example}[潜变量边缘化的非平凡半代数不等式约束]\label{ex:ch19-algstat-nonneg-rank}
-设离散三元组 $(X_1,X_2,X_3)$ 满足 $X_1\perp\!\!\!\perp X_2\mid X_3$（$m_1=m_2=4, m_3=3$），边缘化潜变量 $X_3$ 后，观测矩阵 $P=(p_{ij})\in\R_{\ge 0}^{4\times 4}$ 的消元理想由单个 $4\times 4$ 行列式 $\det(P)=0$ 生成（即 $\rank(P)\le 3$）。但仅满足 $P\ge 0$、$\sum p_{ij}=1$ 与 $\det(P)=0$ 并不足以保证 $P$ 落入边缘模型。取充分小 $\varepsilon > 0$ 与循环对称概率矩阵
+设离散三元组 $(X_1,X_2,X_3)$ 满足 $X_1\perp\!\!\!\perp X_2\mid X_3$（$m_1=m_2=4, m_3=3$），边缘化潜变量 $X_3$ 后，观测矩阵 $P=(p_{ij})\in\R_{\ge 0}^{4\times 4}$ 在归一化超平面 $\sum p_{ij}=1$ 上的消元理想由单个 $4\times 4$ 行列式 $\det(P)=0$ 生成（即 $\rank(P)\le 3$）。但仅满足 $P\ge 0$、$\sum p_{ij}=1$ 与 $\det(P)=0$ 并不足以保证 $P$ 落入边缘模型。取充分小 $\varepsilon > 0$ 与循环对称概率矩阵
 \[
   P_\varepsilon \coloneqq \frac{1}{8(1+\varepsilon)}
   \begin{pmatrix}
@@ -266,10 +266,10 @@ $(2)\Rightarrow(3)$：固定参考状态 $x^* = (x_v^*)_{v\in V}\in\mathcal{X}$�
     1 & \varepsilon & \varepsilon & 1
   \end{pmatrix}.
 \]
-直接验证得 $\rank(P_\varepsilon) = 3$（行和交错相消），但其\term{非负秩}（nonnegative rank，即最少非负秩-$1$ 矩阵之和）严格等于 $4$（几何上，三维锥内无法用三顶点单纯形夹在同心正方形内外切之间）。因此，潜变量模型的完整刻画不仅需要消元理想的多项式等式，往往还包含高度非平凡的半代数不等式约束。
+直接验证得 $\rank(P_\varepsilon) = 3$（行和交错相消），但其\term{非负秩}（nonnegative rank，即最少非负秩-$1$ 矩阵之和）严格等于 $4$。事实上，$P_0$ 的四个对角元不能由少于四个非负秩-$1$ 项覆盖，因为任意两个对角元之间至少有一个对应的交叉元为零。非负秩至多为 $3$ 的概率矩阵构成闭集，它是混合权重及三对概率向量所在紧单纯形之积的连续像。因此充分小的正 $\varepsilon$ 仍有同样结论。因此，潜变量模型的完整刻画不仅需要消元理想的多项式等式，往往还包含高度非平凡的半代数不等式约束。
 \end{example}
 
-从观测分布反推潜变量参数是否唯一（可识别性）时，二元观测矩阵分解 $P = M^{(1)}\diag(\pi)(M^{(2)})^T$ 因任意可逆变换 $M^{(1)}R, M^{(2)}R^{-T}$ 而严重不可识别；但一旦将观测视图增至三个（如三步隐 Markov 链或三星形混合树），高阶张量分解的刚性立即恢复全局可识别性。
+二元观测模型 $P = M^{(1)}\diag(\pi)(M^{(2)})^T$ 通常不可识别。令 $U=M^{(1)}\diag(\pi)$、$V=M^{(2)}$，则 $UV^T=(UR)(VR^{-T})^T$。若原因子严格为正，取充分接近单位阵的可逆阵 $R$，新因子仍为正，逐列归一化后可将列和的乘积吸收入混合权重。引入第三个条件独立的观测视图后，在一定秩条件下可恢复参数的可识别性。
 
 \begin{theorem}[Kruskal 张量唯一分解定理与潜变量可识别性]\label{thm:ch19-algstat-kruskal}\idxtarget{idx:ch19-algstat-kruskal-uniqueness}
 对矩阵 $M\in\R^{m\times r}$，定义其\term{Kruskal 秩}（Kruskal rank）$k_M$ 为最大整数 $k$，使 $M$ 的任意 $k$ 列线性无关。设三阶张量（衔接卷十第~4 章张量 CP 分解）
@@ -286,7 +286,13 @@ $(2)\Rightarrow(3)$：固定参考状态 $x^* = (x_v^*)_{v\in V}\in\mathcal{X}$�
 \end{theorem}
 
 \begin{proof}[证明要点]
-核心机制为 Kruskal 置换引理：对任意向量 $w\in\R^{m_3}$，沿第三模缩并得到矩阵切片 $\mathcal{T}(w) \coloneqq \sum_{s=1}^r (w^T c_s) a_s b_s^T = A\diag(C^T w)B^T$。记向量非零分量数为 $\omega(v)$。若 $(\tilde{A},\tilde{B},\tilde{C})$ 为另一组分解，由 \eqref{eq:ch19-algstat-kruskal-cond} 可证：凡令 $\tilde{C}^T w$ 具较多零分量的向量 $w$，必然同步使 $\rank(\mathcal{T}(w))$ 跌落，进而通过比较 $A\diag(C^T w)B^T$ 与 $\tilde{A}\diag(\tilde{C}^T w)\tilde{B}^T$ 的秩下界，可推出对一切 $w\in\R^{m_3}$ 均有 $\omega(C^T w) \le \omega(\tilde{C}^T w)$（若 $\omega(\tilde{C}^T w) \le r - k_C + 1$）。置换引理表明，满足此单调支撑性质且列无零向量的矩阵 $\tilde{C}$ 必与 $C$ 在列置换与标量缩放意义下一致（$\tilde{C} = C\Pi\Lambda_3$）；随后取仅保留第 $s$ 个切片分量的线性泛函，即可逐个分离出秩-$1$ 矩阵 $a_s b_s^T$，从而唯一定出 $\tilde{A}, \tilde{B}$。在潜变量模型中，令 $A = M^{(1)}\diag(\pi)$、$B = M^{(2)}$、$C = M^{(3)}$，由 $\mathbf{1}^T\mu_s^{(j)}=1$ 立即唯一锁定所有缩放因子与 $\pi_s$。
+沿第三模用 $w$ 缩并，得 $\mathcal T(w)=A\diag(C^Tw)B^T$。记 $s$ 和 $\tilde s$ 分别为 $C^Tw$ 和 $\tilde C^Tw$ 的非零分量数，令 $l=r-k_C+1$。由 \eqref{eq:ch19-algstat-kruskal-cond} 有 $\min(k_A,k_B)\ge l+1$，$k_A+k_B\ge r+l+1$。在非零分量上用 Sylvester 秩不等式，得到
+\[
+ \tilde s\ge\rank\mathcal T(w)\ge\min(s,k_A)+\min(s,k_B)-s\ge\min(s,l+1).
+\]
+故 $\tilde s\le l$ 时必有 $s\le\tilde s$。特别地 $\ker\tilde C^T\subseteq\ker C^T$，所以 $r-\rank\tilde C+1\le l$。由 Kruskal 置换引理，$\tilde C$ 与 $C$ 仅差列置换及缩放。对其他两模同理。
+
+还须说明三者的置换一致。将第三模的列先对齐。任取大小为 $l$ 的指标集 $S$，可令 $w$ 恰好正交于 $S$ 外的 $k_C-1$ 列，因为其余每列都不属于这些列的张成空间。此时 $\mathcal T(w)$ 的列空间和行空间分别由 $A$ 和 $B$ 在 $S$ 中的列张成。由于 $k_A,k_B\ge l+1$，两个空间均不含相应矩阵的其他列，因此前两模的置换必须保持每个这样的 $S$，只能为恒等置换。再利用这两组列的线性无关性逐项比较系数，便知每项的三个缩放因子乘积为 $1$。在潜变量模型中，将条件概率向量归一化即可确定混合权重。
 \end{proof}
 
 % ----------------------------------------------------------------------------
@@ -299,10 +305,10 @@ $(2)\Rightarrow(3)$：固定参考状态 $x^* = (x_v^*)_{v\in V}\in\mathcal{X}$�
 \[
   W_0 \coloneqq \bigl\{ w\in W : K(w) = 0 \bigr\}
 \]
-是非光滑实解析簇，其上各点满足 $\det I(w_0) = 0$。此时 Cram\'er--Rao 下界失去意义，后验不再渐近正态，经典 $\frac{d}{2}$ 维数计数彻底失效。Watanabe 奇异学习理论（Singular Learning Theory, SLT）以代数几何中的奇点消解取代局部二次展开，用双有理不变量精确刻画奇异模型的贝叶斯自由能与泛化误差。
+可能含有奇点或正维分支，真参数处可能出现 $\det I(w_0) = 0$。单纯的有限标签置换并不必然导致这种退化。在信息阵奇异时， Cram\'er--Rao 下界失去意义，后验不再渐近正态，经典 $\frac{d}{2}$ 维数计数彻底失效。Watanabe 奇异学习理论（Singular Learning Theory, SLT）以代数几何中的奇点消解取代局部二次展开，用双有理不变量精确刻画奇异模型的贝叶斯自由能与泛化误差。
 
 \begin{definition}[状态 Zeta 函数与实对数正则阈值（RLCT）]\label{def:ch19-algstat-rlct}\idxtarget{idx:ch19-algstat-rlct}\idxtarget{idx:ch19-algstat-zeta-function}
-设紧参数域 $W\subset\R^d$ 上赋予非负实解析先验密度 $\varphi(w)$（$\int_W \varphi(w)\,\dd w = 1$），KL 散度 $K(w) = \int q(x)\log\frac{q(x)}{p(x\mid w)}\,\dd x \ge 0$ 在 $W$ 的邻域上实解析且模型可实现（$W_0 = \{w\in W : K(w)=0\}\neq\emptyset$）。对复变量 $\operatorname{Re}(z) > 0$，定义模型的\term{状态 Zeta 函数}（state zeta function）为
+设紧半解析参数域 $W\subset\R^d$ 为其内部的闭包，在 $W$ 上赋予非负实解析先验密度 $\varphi(w)$（$\int_W \varphi(w)\,\dd w = 1$），KL 散度 $K(w) = \int q(x)\log\frac{q(x)}{p(x\mid w)}\,\dd x \ge 0$ 在 $W$ 的邻域上非负且实解析，$K$ 与先验密度在每个连通分支上都不恒为零，且模型可实现（$W_0 = \{w\in W : K(w)=0\}\neq\emptyset$）。对复变量 $\operatorname{Re}(z) > 0$，定义模型的\term{状态 Zeta 函数}（state zeta function）为
 \begin{equation}\label{eq:ch19-algstat-zeta}
   \zeta(z) \coloneqq \int_W K(w)^z \,\varphi(w)\,\dd w.
 \end{equation}
@@ -312,7 +318,7 @@ $(2)\Rightarrow(3)$：固定参考状态 $x^* = (x_v^*)_{v\in V}\in\mathcal{X}$�
 定义状态体积函数 $V(t) \coloneqq \int_{K(w) < t} \varphi(w)\,\dd w$（$t > 0$），则 $\zeta(z) = \int_0^\infty t^z\,\dd V(t)$ 为 $V$ 的 Mellin 变换。由 Tauber 型反演，极点 $(-\lambda, m)$ 精确控制了 $W_0$ 邻域内的低损参数体积标度：当 $t\to 0^+$ 时，存在常数 $c>0$ 使 $V(t) \sim c\, t^\lambda (\log(1/t))^{m-1}$。
 
 \begin{theorem}[Hironaka 奇点消解与 RLCT 单项式公式]\label{thm:ch19-algstat-hironaka-rlct}\idxtarget{idx:ch19-algstat-hironaka-resolution}
-在定义~\ref{def:ch19-algstat-rlct} 的假设下，由 Hironaka 实解析奇点消解定理，存在光滑实解析流形 $\mathcal{M}$ 与真（proper）实解析映射 $g:\mathcal{M}\to W$（由有限次沿光滑中心的吹胀复合而成），它在 $\mathcal{M}\setminus g^{-1}(W_0) \to W\setminus W_0$ 上为解析微分同胚，且对每个与 $g^{-1}(W_0)$ 相交的局部坐标图卡 $U_\alpha\subset\mathcal{M}$（局部坐标 $u=(u_1,\dots,u_d)$），同时成立\term{法正交叉单项式标准形}（normal crossing form）：
+在定义~\ref{def:ch19-algstat-rlct} 的假设下，由 Hironaka 实解析奇点消解定理，存在光滑实解析流形 $\mathcal{M}$ 与真（proper）实解析映射 $g:\mathcal M\to U$，其中 $U$ 为 $W$ 的一个开邻域，$g$ 由有限次沿光滑中心的吹胀复合而成，同时消解 $K$、先验和边界的局部定义函数。去掉零测的例外集合后，$g$ 为解析微分同胚。在 $g^{-1}(W_0)$ 附近可选取局部坐标图卡 $U_\alpha\subset\mathcal{M}$（局部坐标 $u=(u_1,\dots,u_d)$），使积分域局部为若干坐标卦限之并，且同时成立\term{法正交叉单项式标准形}（normal crossing form）：
 \begin{equation}\label{eq:ch19-algstat-normal-crossing}
   K(g(u)) = u_1^{2k_1}\cdots u_d^{2k_d}, \qquad
   \varphi(g(u))\,|\det g'(u)| = b_\alpha(u)\,|u_1^{h_1}\cdots u_d^{h_d}|,
@@ -326,14 +332,14 @@ $(2)\Rightarrow(3)$：固定参考状态 $x^* = (x_v^*)_{v\in V}\in\mathcal{X}$�
 \end{theorem}
 
 \begin{proof}
-取紧集 $g^{-1}(W)$ 的有限开覆盖 $\{U_\alpha\}$（每片经重标同胚于立方体 $[-\varepsilon,\varepsilon]^d$ 且满足 \eqref{eq:ch19-algstat-normal-crossing}）及从属的光滑单位分解 $\{\rho_\alpha\}$，记 $\tilde{b}_\alpha(u) \coloneqq \rho_\alpha(u)b_\alpha(u)\ge 0$。作变量代换 $w = g(u)$ 得 $\zeta(z) = \sum_\alpha \zeta_\alpha(z)$，其中
+在 $g^{-1}(W_0)$ 附近选取有限个中心落在积分域内部闭包中的图卡 $\{U_\alpha\}$（每片经重标同胚于立方体 $[-\varepsilon,\varepsilon]^d$ 且满足 \eqref{eq:ch19-algstat-normal-crossing}）及在相应中心为正的从属光滑单位分解 $\{\rho_\alpha\}$，记 $\tilde{b}_\alpha(u) \coloneqq \rho_\alpha(u)b_\alpha(u)\ge 0$。作变量代换 $w = g(u)$，远离零集的部分为整函数。将积分域分卦限反射至正卦限，其余部分为如下局部积分之和
 \[
-  \zeta_\alpha(z) = \int_{[-\varepsilon,\varepsilon]^d} \left(\prod_{j=1}^d |u_j|^{2k_j z + h_j}\right)\tilde{b}_\alpha(u)\,\dd u.
+  \zeta_\alpha(z) = \int_{[0,\varepsilon]^d} \left(\prod_{j=1}^d |u_j|^{2k_j z + h_j}\right)\tilde{b}_\alpha(u)\,\dd u.
 \]
 记 $\lambda_\alpha \coloneqq \min_{k_j>0}\frac{h_j+1}{2k_j}$、$J_\alpha \coloneqq \{j : k_j > 0,\; \frac{h_j+1}{2k_j} = \lambda_\alpha\}$ 与 $m_\alpha \coloneqq |J_\alpha|$。对每个 $k_j > 0$ 的因子 $|u_j|^{2k_j z + h_j}$ 反复分部积分，即可将 $\zeta_\alpha(z)$ 亚纯延拓至全 $\C$。沿临界坐标 $u_{J_\alpha} = 0$ 展开 $\tilde{b}_\alpha(u)$：关于 $j\in J_\alpha$ 的任一高阶项都会消除该坐标极点或将其严格移至 $-\lambda_\alpha$ 左侧，而对其余坐标（$k_j=0$ 或 $\frac{h_j+1}{2k_j}>\lambda_\alpha$），$|u_j|^{2k_j z + h_j}$ 在 $z = -\lambda_\alpha$ 附近解析可积。主项沿 $J_\alpha$ 坐标分离变量计算得
 \[
-  \int_{-\varepsilon}^{\varepsilon} |u_j|^{2k_j z + h_j}\,\dd u_j
-  = \frac{2\,\varepsilon^{2k_j z + h_j + 1}}{2k_j z + h_j + 1}, \qquad j\in J_\alpha,
+  \int_{0}^{\varepsilon} |u_j|^{2k_j z + h_j}\,\dd u_j
+  = \frac{\varepsilon^{2k_j z + h_j + 1}}{2k_j z + h_j + 1}, \qquad j\in J_\alpha,
 \]
 从而 $\zeta_\alpha(z)$ 的最右极点为 $-\lambda_\alpha$、阶数为 $m_\alpha$，且领导留数 $(z+\lambda_\alpha)^{m_\alpha}\zeta_\alpha(z)\big|_{z=-\lambda_\alpha}$ 正比于非负函数 $\tilde{b}_\alpha|_{u_{J_\alpha}=0}$ 在其余坐标上的加权积分。由于全部图卡的领导系数非负且在取到全局极小 $\lambda = \min_\alpha\lambda_\alpha$ 与最大阶数 $m$ 的图卡上严格为正，求和 $\sum_\alpha \zeta_\alpha(z)$ 在最大极点 $-\lambda$ 处的留数不会正负抵消，即证 \eqref{eq:ch19-algstat-rlct-formula}。
 
@@ -358,7 +364,7 @@ $(2)\Rightarrow(3)$：固定参考状态 $x^* = (x_v^*)_{v\in V}\in\mathcal{X}$�
 以及经验熵 $S_n \coloneqq -\frac{1}{n}\sum_{i=1}^n\log q(X_i)$（其期望 $S \coloneqq \E[S_n]$）与贝叶斯训练误差 $T_n \coloneqq \frac{1}{n}\sum_{i=1}^n \log\frac{q(X_i)}{p^*(X_i\mid X_{1:n})}$。
 
 \begin{theorem}[Watanabe 奇异学习主定理]\label{thm:ch19-algstat-watanabe}\idxtarget{idx:ch19-algstat-watanabe-thm}
-在可实现奇异模型与标准解析正则条件（对数似然比平方可积且解析展开受控）下，设状态 Zeta 函数的 RLCT 为 $\lambda$、多重数为 $m$。则当 $n\to\infty$ 时：
+在可实现奇异模型与标准解析正则条件（包括对数似然比关于参数的 $L^s(q)$ 值解析性，$s\ge 6$，以及 $W_0$ 附近 $\E_q[(\log(q/p_w))^2]\le C K(w)$）下，设状态 Zeta 函数的 RLCT 为 $\lambda$、多重数为 $m$。则当 $n\to\infty$ 时：
 \begin{enumerate}
   \item \textbf{自由能渐近展开}：对任意固定逆温度 $\beta > 0$，
   \begin{equation}\label{eq:ch19-algstat-free-energy}
@@ -379,17 +385,23 @@ $(2)\Rightarrow(3)$：固定参考状态 $x^* = (x_v^*)_{v\in V}\in\mathcal{X}$�
 \]
 其中经验过程 $\tilde{\xi}_n(u) \coloneqq \frac{1}{\sqrt{n}}\sum_{i=1}^n \bigl(\E[a(X,u)] - a(X_i,u)\bigr)$ 依分布弱收敛至 $\mathcal{M}$ 上的连续高斯过程 $\xi(u)$（第~6 章 Donsker 经验过程定理）。
 
-(2) 令标度变量 $t = n u^{2k}$，则 $\beta n K_n(g(u)) = \beta(t - \sqrt{t}\,\tilde{\xi}_n(u))$。对状态密度 $\int \delta(t - u^{2k})|u|^h \tilde{b}(u)\,\dd u \sim C t^{\lambda - 1}(\log(1/t))^{m-1}$ 作渐近积分，配分函数析出主阶因子 $n^{-\lambda}(\log n)^{m-1}$ 与随机 $O_{\Prob}(1)$ 积分系数，取负对数立得 \eqref{eq:ch19-algstat-free-energy}（注意主项系数 $\lambda\log n$ 对固定 $\beta>0$ 不变）。
+(2) 分卦限积分，将 $u^k$ 的符号吸收到 $\tilde{\xi}_n$ 中。令标度变量 $t = n u^{2k}$，则 $\beta n K_n(g(u)) = \beta(t - \sqrt{t}\,\tilde{\xi}_n(u))$。对状态密度 $\int \delta(t - u^{2k})|u|^h \tilde{b}(u)\,\dd u \sim C t^{\lambda - 1}(\log(1/t))^{m-1}$ 作渐近积分，配分函数析出主阶因子 $n^{-\lambda}(\log n)^{m-1}$ 与收敛到严格正且有限的随机变量（依分布）的积分系数，取负对数立得 \eqref{eq:ch19-algstat-free-energy}（注意主项系数 $\lambda\log n$ 对固定 $\beta>0$ 不变）。
 
 (3) 对泛化误差，由贝叶斯预测密度的望远镜恒等式 $p^*(X_{n+1}\mid X_{1:n}) = \frac{Z_{n+1}(1)}{Z_n(1)}$，取期望立得精确关系
 \[
   \E[G_n] = \E\bigl[-\log p^*(X_{n+1}\mid X_{1:n})\bigr] - S
   = \E\bigl[F_{n+1}(1) - F_n(1)\bigr] - S.
 \]
-代入 \eqref{eq:ch19-algstat-free-energy} 的期望展开，因 $\log(n+1) - \log n = \frac{1}{n} + O(n^{-2})$ 而 $\log\log(n+1) - \log\log n = O(\frac{1}{n\log n}) = o(\frac{1}{n})$，直接得出 $\E[G_n] = \frac{\lambda}{n} + o(1/n)$；类似借二阶累积量展开即得 $\E[T_n]$ 中的奇异涨落项 $-2\nu/n$。
+要确定 $1/n$ 项，还需要控制余项，单凭 \eqref{eq:ch19-algstat-free-energy} 中的 $O_\Prob(1)$ 不能直接作差。这里调用 Watanabe 的学习状态方程（2010 年关于贝叶斯交叉验证与 WAIC 渐近等价的论文，引理 3）。若以逆温度 $\beta$ 的后验定义预测误差 $G_n^{(\beta)},T_n^{(\beta)}$，则
+\[
+ \lim_{n\to\infty} n\E[G_n^{(\beta)}]=\frac{\lambda-\nu(\beta)}{\beta}+\nu(\beta),
+ \qquad
+ \lim_{n\to\infty} n\E[T_n^{(\beta)}]=\frac{\lambda-\nu(\beta)}{\beta}-\nu(\beta).
+\]
+其中 $\nu(\beta)$ 是训练样本对数似然逐项后验方差之和的期望极限乘以 $\beta/2$。取 $\beta=1$、$\nu=\nu(1)$ 即得 \eqref{eq:ch19-algstat-gen-err}。
 \end{proof}
 
-由于 $\lambda \le d/2$，定理~\ref{thm:ch19-algstat-watanabe} 表明奇异模型的贝叶斯泛化误差往往远小于正则模型所预测的 $\frac{d}{2n}$：参数冗余与高维奇点反而在积分后验中扮演了隐式奥卡姆剃刀的角色。实际应用中对深层神经网络解析计算 Hironaka 消解几乎不可行，但如下两条信息准则完全无须预先知晓 $\lambda$ 即可从后验样本直接估计泛化误差与自由能。
+在真参数为内点、先验密度在该处为正时，由于 $\lambda \le d/2$，定理~\ref{thm:ch19-algstat-watanabe} 表明奇异模型的贝叶斯泛化误差往往远小于正则模型所预测的 $\frac{d}{2n}$：参数冗余与高维奇点反而在积分后验中扮演了隐式奥卡姆剃刀的角色。实际应用中对深层神经网络解析计算 Hironaka 消解几乎不可行，但如下两条信息准则完全无须预先知晓 $\lambda$ 即可从后验样本直接估计泛化误差与自由能。
 
 \begin{proposition}[无须先知 $\lambda$ 的奇异信息准则：WAIC 与 WBIC]\label{prop:ch19-algstat-waic-wbic}\idxtarget{idx:ch19-algstat-waic-wbic}
 记经验负对数似然 $L_n(w) \coloneqq -\frac{1}{n}\sum_{i=1}^n \log p(X_i\mid w)$。
@@ -408,12 +420,19 @@ $(2)\Rightarrow(3)$：固定参考状态 $x^* = (x_v^*)_{v\in V}\in\mathcal{X}$�
     \mathrm{WBIC}_n = n S_n + \lambda\log n + O_{\Prob}(\sqrt{\log n})
     = F_n(1) + O_{\Prob}(\sqrt{\log n}).
   \]
-  更一般地，对 $\beta\asymp 1/\log n$ 成立 $\E_{w\mid X_{1:n}}^{(\beta)}[n L_n(w)] = n L_n(w_0) + \frac{\lambda}{\beta} + O_{\Prob}(\beta^{-1/2})$，由此沿多个逆温度 $\beta$ 对后验平均负对数似然关于 $1/\beta$ 作线性回归，其斜率即给出 RLCT $\lambda$ 的局部 MCMC 数值估计量 $\widehat{\lambda}$。
+  更一般地，对 $\beta=c/\log n$（$c>0$ 固定） 成立 $\E_{w\mid X_{1:n}}^{(\beta)}[n L_n(w)] = n L_n(w_0) + \frac{\lambda}{\beta} + O_{\Prob}(\beta^{-1/2})$，由此沿多个逆温度 $\beta$ 对后验平均负对数似然关于 $1/\beta$ 作线性回归，其斜率即给出 RLCT $\lambda$ 的局部 MCMC 数值估计量 $\widehat{\lambda}$。
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}[WBIC 渐近律的简明推导]
-由自由能定义直接求导得热力学恒等式 $\frac{\partial F_n(\beta)}{\partial\beta} = \E_w^{(\beta)}[n L_n(w)]$。在重标度逆温度 $\beta$ 下，$F_n(\beta) = \beta n S_n + \lambda\log(\beta n) - (m-1)\log\log(\beta n) + O_{\Prob}(1)$（其中 $\beta n$ 为有效样本量）。对 $\beta$ 形式微分得 $\E_w^{(\beta)}[n L_n(w)] = n S_n + \frac{\lambda}{\beta} + O_{\Prob}(\beta^{-1/2})$；代入临界逆温度 $\beta_n = \frac{1}{\log n}$，即见 $\frac{\lambda}{\beta_n} = \lambda\log n$，无需任何额外维数惩罚项便自动复现自由能 \eqref{eq:ch19-algstat-free-energy} 的精确主阶展开。
+由自由能定义得 $\partial_\beta F_n(\beta)=\E_w^{(\beta)}[nL_n(w)]$。为估计右端，需直接展开后验积分的分子与分母，固定温度下的有界余项并不能逐项求导。取 $\beta=c/\log n$，令 $t=n\beta u^{2k}$，则指数中的经验扰动为 $O_\Prob(\sqrt{\beta t})$。由 Watanabe 的 WBIC 渐近定理（2013，定理 4），在上述解析条件下所得比值满足
+\[
+ \beta\,\E_w^{(\beta)}[n K_n(w)]
+ =\frac{\int_0^\infty t^\lambda e^{-t}\,\dd t}
+ {\int_0^\infty t^{\lambda-1}e^{-t}\,\dd t}+O_\Prob(\sqrt\beta)
+ =\lambda+O_\Prob(\sqrt\beta).
+\]
+因 $L_n=S_n+K_n$，取 $c=1$ 即得所述展开。
 \end{proof}
 
 \begin{pitfall}[奇异模型上的 AIC/BIC 过惩罚与点估计坍缩陷阱]
@@ -588,5 +607,5 @@ LowRank RLCT: est=1.0211 (exact=1.0000, d/2=2.50)
   \item \label{ex:ch19-3}\med 考察 $2\times 2\times 2$ 无三阶交互列联表设计矩阵 $A\in\{0,1\}^{12\times 8}$：(a) 确定边缘多面体 $P_A\subset\R^{12}$ 的仿射维数、全部 $8$ 个顶点及唯一仿射电路关系，并说明其 $16$ 个维面（facets）如何由删除奇偶两侧各一顶点得到；(b) 构造列联表 $u$ 使 $u_{000}=u_{111}=0$ 而其余 $6$ 格均为 $1$，验证全部 $12$ 个二维边缘和严格为正，再利用恒等式 \eqref{eq:ch19-algstat-222-facet} 与 Birch 定理严格证明开模型 $\mathcal{M}_A$ 上 MLE 不存在，并求扩展闭包 $\overline{\mathcal{M}}_A$ 上的精确 MLE。
   \item \label{ex:ch19-4}\med 对二维尖点奇点模型 $K(x,y) = (x^2 - y^3)^2$（紧域 $W = [-1,1]^2$ 上取均匀先验 $\varphi\equiv\frac{1}{4}$），通过显式构造三步吹胀序列将 $K(g(u))$ 与 Jacobian 行列式 $|\det g'(u)|$ 在全部覆盖图卡上同时化为法正交叉单项式形式，用公式 \eqref{eq:ch19-algstat-rlct-formula} 严格算出 $\lambda = \frac{5}{12}$ 与多重数 $m = 1$，并与二维正则值 $\frac{d}{2}=1$ 对照说明奇点对泛化误差阶的影响。
   \item \label{ex:ch19-5}\hard 设非负整数矩阵 $A\in\Z_{\ge 0}^{d\times m}$ 满足 $\mathbf{1}_m^T\in\mathrm{row}(A)$：(a) 完整证明 Diaconis--Sturmfels 定理的两个方向——有限移动集 $\mathcal{B}\subset\ker_\Z(A)$ 连通一切非空纤维 $\mathcal{F}_A(b)$ 当且仅当对应二项式集合在多项式环 $\K[p_1,\dots,p_m]$ 中生成环面理想 $I_A$；(b) 对矩阵 $A = \bigl(\begin{smallmatrix}1&1&1&1\\0&1&2&3\end{smallmatrix}\bigr)$，验证 $v_1=(1,-2,1,0), v_2=(0,1,-2,1)$ 生成整数核格 $\ker_\Z(A)$ 却无法连通纤维 $\mathcal{F}_A((2,3)^T)$，并明确指出 $I_A$ 的完整生成元及格基仅在 Laurent 环 $\K[p^{\pm 1}]$ 中生成理想的代数原因。
-  \item \label{ex:ch19-6}\codeex 编写自包含 Python（NumPy）程序，在真实零参数点 $w_0=0$ 处生成高斯回归样本 $y_i\stackrel{\mathrm{i.i.d.}}{\sim}\mathcal{N}(0,\sigma^2)$（$x_i\sim\mathcal{N}(0,1)$），考察 1 隐层 $H=3$ 节点小神经网络 $f(x;w) = \sum_{j=1}^H a_j\sigma(b_j x)$（参数维数 $d=2H=6$，分别测试 $\tanh$ 与 $\mathrm{ReLU}$ 激活函数）及同维数 $d=6$ 的正交基正则线性模型：以临界逆温度 $\beta_n = 1/\log n$ 附近的多组逆温度运行局部 MCMC，用命题~\ref{prop:ch19-algstat-waic-wbic} 的 WBIC 斜率回归估计有效学习系数 $\widehat{\lambda}$，验证正则线性模型满足 $\widehat{\lambda}\approx d/2 = 3$，而两类神经网络的 $\widehat{\lambda}$ 均严格小于 $d/2$。
+  \item \label{ex:ch19-6}\codeex 编写自包含 Python（NumPy）程序，在真实零参数点 $w_0=0$ 处生成高斯回归样本 $y_i\stackrel{\mathrm{i.i.d.}}{\sim}\mathcal{N}(0,\sigma^2)$（$x_i\sim\mathcal{N}(0,1)$），考察 1 隐层 $H=3$ 节点小神经网络 $f(x;w) = \sum_{j=1}^H a_j\sigma(b_j x)$（参数维数 $d=2H=6$，分别测试 $\tanh$ 与 $\mathrm{ReLU}$ 激活函数）及同维数 $d=6$ 的正交基正则线性模型：以临界逆温度 $\beta_n = 1/\log n$ 附近的多组逆温度运行局部 MCMC，参考命题~\ref{prop:ch19-algstat-waic-wbic} 的 WBIC 斜率回归估计有效学习系数 $\widehat{\lambda}$，比较有限样本下的估计结果，观察正则线性模型满足 $\widehat{\lambda}\approx d/2 = 3$，而两类神经网络的 $\widehat{\lambda}$ 均严格小于 $d/2$。
 \end{exercises}

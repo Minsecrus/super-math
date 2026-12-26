@@ -136,7 +136,7 @@
 
   **第二步（纤维化转伪函子）**：由选择公理，对纤维化 $p : \mathcal{E} \to \mathcal{B}$ 任取劈裂 $\{\tilde{u}_Y : u^*(Y) \to Y\}$。令 $\Psi_p(I) \coloneqq \mathcal{E}_I$，由笛卡尔泛性质定义重索引函子 $u^* : \mathcal{E}_J \to \mathcal{E}_I$；利用命题 16.2(1)(3) 比较 $\mathrm{id}_X$ 与 $\widetilde{\mathrm{id}_I}_X$、$\tilde{v}_Z \circ \tilde{u}_{v^*(Z)}$ 与 $\widetilde{v \circ u}_Z$，唯一确定竖直同构 $\iota_I$ 与 $\gamma_{u,v}$，相干律由笛卡尔提升的唯一性自动成立。
 
-  **第三步（往返等价）**：定义 $E : \int_{\mathcal{B}} \Psi_p \to \mathcal{E}$ 为 $E(I, X) \coloneqq X$，$E(u, \alpha) \coloneqq \tilde{u}_Y \circ \alpha$。显然 $p \circ E = \pi_{\Psi_p}$ 且 $E$ 对象双射；对任意位于 $u$ 之上的 $g : X \to Y$，由 $\tilde{u}_Y$ 笛卡尔性存在唯一竖直 $\alpha : X \to u^*(Y)$ 使 $\tilde{u}_Y \circ \alpha = g$，故 $E$ 全忠实且恰保笛卡尔态射。反方向 $\Psi_{\pi_\Phi} \simeq \Phi$ 同理得证。 $\blacksquare$
+  **第三步（往返等价）**：定义 $E : \int_{\mathcal{B}} \Psi_p \to \mathcal{E}$ 为 $E(I, X) \coloneqq X$，$E(u, \alpha) \coloneqq \tilde{u}_Y \circ \alpha$。显然 $p \circ E = \pi_{\Psi_p}$ 且 $E$ 对象双射；对任意位于 $u$ 之上的 $g : X \to Y$，由 $\tilde{u}_Y$ 笛卡尔性存在唯一竖直 $\alpha : X \to u^*(Y)$ 使 $\tilde{u}_Y \circ \alpha = g$，故 $E$ 全忠实且恰保笛卡尔态射。反方向 $\Psi_{\pi_\Phi} \simeq \Phi$ 同理得证。又，笛卡尔函子 $H$ 限制到各纤维给出函子 $H_I$，比较笛卡尔提升即得相干同构 $H_I u^* \cong u^* H_J$。反过来，给定这样的伪自然变换，只须将 $(u,\alpha)$ 的第二分量换作 $H_I(\alpha)$ 再接上述同构，便得到笛卡尔函子，相干律恰保证其保单位与复合。两者间的竖直自然变换按纤维限制，恰对应伪自然变换间的修饰。 $\blacksquare$
 
 > **注 16.10（纤维化的分裂化定理（Giraud–Bénabou））**：每个纤维化 $p : \mathcal{E} \to \mathcal{B}$ 都等价于一个**分裂纤维化** $\mathcal{E}^{\mathrm{spl}}$（利用 2-范畴米田嵌入：令 $\mathcal{E}^{\mathrm{spl}}_I \coloneqq \mathbf{Fib}(\mathcal{B})(\mathcal{B}/I, \mathcal{E})$，重索引由预复合严格给出）。这一技巧在依值类型论的严格替换语义中至关重要。
 
@@ -306,7 +306,7 @@ Martin-Löf 依值类型论与 LCCC 的语义对应总览如下：
 > \end{aligned}
 > $$
 
-利用 Giraud–Bénabou 分裂化（Hofmann 严格化定理），任意 LCCC 均可严格化为配备完整 $\Sigma, \Pi, \mathrm{Id}$ 结构的 CwF（分裂理解范畴），从而为 **Lean 4**、**Coq**（Rocq）与 **Agda** 提供严密的范畴语义基础。
+利用 Giraud–Bénabou 分裂化（Hofmann 严格化定理），任意 LCCC 均可严格化为配备 $\Sigma, \Pi$ 和外延等式类型 $\mathrm{Id}$ 的 CwF。这里等式类型由对角态射解释，而 **Lean 4**、**Coq**（Rocq）与 **Agda** 等系统所用的内涵类型论还须区分命题相等与判断相等。
 
 ## 16.5 下降理论、单子下降与叠（Stacks）
 
@@ -361,7 +361,7 @@ Martin-Löf 依值类型论与 LCCC 的语义对应总览如下：
 >     是景 $(\mathcal{B}/X, J|_X)$ 上的**层**（即每个覆盖族皆为下降态射：局部相容的态射唯一粘合）。
 > 2. 称 $\mathcal{E}$ 为**叠**（stack），若它是预叠，且对每个覆盖族 $\{u_i : U_i \to X\} \in J(X)$，比较函子 $\mathcal{E}_X \to \mathrm{Desc}(\{u_i\}, \mathcal{E})$ 皆为范畴等价（即一切覆盖族皆为**有效下降覆盖**：局部相容对象与粘合同构在唯一同构意义下粘合为整体对象）。
 
-由例 16.22，拟凝聚层纤维化 $\mathbf{QCoh} \to \mathbf{Aff}_{\mathrm{fpqc}}$ 是 fpqc 拓扑下的叠；类似地，主 $G$-丛分类叠 $BG = \mathbf{Tors}_G$ 与亏格 $g$ 光滑曲线模叠 $\mathcal{M}_g$ 皆因对象存在非平凡自同构而无法由普通层（0-截断）表示，必须升维至叠（1-截断）。在第 18 章中，这一谱系将进一步升维至满足无穷阶同伦相干下降的**$\infty$-层与 $\infty$-Topos**。
+由例 16.22，拟凝聚层纤维化 $\mathbf{QCoh} \to \mathbf{Aff}_{\mathrm{fpqc}}$ 是 fpqc 拓扑下的叠；类似地，非平凡群 $G$ 的主丛分类叠 $BG = \mathbf{Tors}_G$ 与亏格 $g$ 光滑曲线模叠 $\mathcal{M}_g$ 皆因对象存在非平凡自同构而无法由普通层（0-截断）表示，必须升维至叠（1-截断）。在第 18 章中，这一谱系将进一步升维至满足无穷阶同伦相干下降的**$\infty$-层与 $\infty$-Topos**。
 
 > **注 16.24（Grothendieck 伽罗瓦范畴与基本群）**：
   下降理论与纤维函子思想的另一大结晶是**Grothendieck 伽罗瓦范畴**（Galois category）：本质小范畴 $\mathcal{C}$ 连同正合保守纤维函子 $F : \mathcal{C} \to \mathbf{FinSet}$（满足有限极限/余极限、有限群商与连通分解六条公理）。此时自然自同构群 $\pi_1(\mathcal{C}, F) \coloneqq \operatorname{Aut}(F)$ 自然成为**射有限群**（profinite group），且 $F$ 诱导出范畴等价
@@ -370,7 +370,7 @@ $$
 \mathcal{C} \;\simeq\; \mathbf{FinSet}_{\mathrm{cont}}^{\pi_1(\mathcal{C}, F)}
 $$
 
-  （连续有限 $\pi_1$-集合范畴）。这一纯范畴定理精确统一了域论的无限 Galois 理论（$\mathcal{C} = \mathbf{F\acute{E}t}(K)$ 为有限可分 $K$-代数的反范畴，即 $\operatorname{Spec} K$ 上有限平展概形范畴，$\pi_1 = \operatorname{Gal}(K^{\mathrm{sep}}/K)$，参见卷四第 8 章）、拓扑学中的有限覆叠空间分类（$\mathcal{C} = \mathbf{FCov}(X)$，$\pi_1 = \widehat{\pi_1(X, x_0)}$，参见卷五第 9 章）以及概形上的**平展基本群** $\pi_1^{\mathrm{\acute{e}t}}(X, \bar{x})$（参见卷四第 12 章）。
+  （连续有限 $\pi_1$-集合范畴）。这一纯范畴定理精确统一了域论的无限 Galois 理论（$\mathcal{C} = \mathbf{F\acute{E}t}(K)$ 为有限可分 $K$-代数的反范畴，即 $\operatorname{Spec} K$ 上有限平展概形范畴，$\pi_1 = \operatorname{Gal}(K^{\mathrm{sep}}/K)$，参见卷四第 8 章）、道路连通、局部道路连通且半局部单连通空间的有限覆叠分类（$\mathcal{C} = \mathbf{FCov}(X)$，$\pi_1 = \widehat{\pi_1(X, x_0)}$，参见卷五第 9 章）以及连通概形上的**平展基本群** $\pi_1^{\mathrm{\acute{e}t}}(X, \bar{x})$（参见卷四第 12 章）。
 
 > [!WARNING] 纤维化与依值类型语义中的三大常见陷阱
 > 1. **混淆拉回同构与严格替换**：在 LCCC 中任选拉回解释依值代换会使 $A[\tau][\sigma]$ 与 $A[\tau \circ \sigma]$ 仅同构而非相等，必须经 Hofmann 分裂化或 CwF 严格化才能稳健解释语法。

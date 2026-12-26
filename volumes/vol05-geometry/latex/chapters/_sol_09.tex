@@ -33,7 +33,7 @@
 \end{solution}
 
 \begin{solution}[9.3]
-记 $X=S^1\vee S^1$，由推论~\ref{cor:ch9-graphs-spheres} 知 $\pi_1(X,x_0)\iso F_2=\langle a,b\rangle$。由定理~\ref{thm:ch9-classification} 与命题~\ref{prop:ch9-inj-sheets}(2)，$X$ 的 $d$ 叶连通覆叠同构类与 $F_2$ 中指标为 $d$ 的子群共轭类一一对应。等价地，右作用 $H\backslash F_2$ 给出传递同态 $\rho:F_2\to S_d$（由 $(\sigma_a,\sigma_b)\in S_d^2$ 决定），子群共轭类对应传递置换对在 $S_d$ 同时共轭下的轨道。
+记 $X=S^1\vee S^1$，由推论~\ref{cor:ch9-graphs-spheres} 知 $\pi_1(X,x_0)\iso F_2=\langle a,b\rangle$。由定理~\ref{thm:ch9-classification} 与命题~\ref{prop:ch9-inj-sheets}(2)，$X$ 的 $d$ 叶连通覆叠同构类与 $F_2$ 中指标为 $d$ 的子群共轭类一一对应。等价地，在 $H\backslash F_2$ 上令 $\rho(g)(Hx)=Hxg^{-1}$，得到传递同态 $\rho:F_2\to S_d$（由 $(\sigma_a,\sigma_b)\in S_d^2$ 决定），子群共轭类对应传递置换对在 $S_d$ 同时共轭下的轨道。
 
 \textbf{情形 $d=2$}：任意指标 $2$ 子群均正规，故 $H=\Ker(\phi:F_2\onto\Z/2)$。满同态 $\phi:F_2\to\Z/2$ 由非零对 $(\phi(a),\phi(b))\in(\Z/2)^2\setminus\{(0,0)\}$ 唯一确定，共 $2^2-1=3$ 个，且 $\Aut(\Z/2)=1$。因此 $S^1\vee S^1$ 恰有 $3$ 个 $2$ 叶连通覆叠（全部正规），覆叠变换群均为 $\Z/2$。
 
@@ -91,21 +91,22 @@
 \end{solution}
 
 \begin{solution}[9.6]
-利用 \texttt{itertools.permutations} 枚举 $S_d\times S_d$，筛出传递置换对 $(\sigma_a,\sigma_b)$；通过遍历 $g\in S_d$ 取字典序最小共轭对 $(g\sigma_a g^{-1},g\sigma_b g^{-1})$ 归并无基点同构类，并用唯一提升法统计覆叠变换群阶数。完整自包含 Python 代码如下：
+利用 \texttt{itertools.permutations} 枚举 $S_d\times S_d$，从顶点 $0$ 沿正向边遍历（有限置换的逆是其正整数次幂），筛出传递置换对 $(\sigma_a,\sigma_b)$，同时数出非树边以验证秩公式；通过遍历 $g\in S_d$ 取字典序最小共轭对 $(g\sigma_a g^{-1},g\sigma_b g^{-1})$ 归并无基点同构类，并用唯一提升法统计覆叠变换群阶数。完整自包含 Python 代码如下：
 \begin{pythoncode}
 from itertools import permutations
 from math import factorial
 
-def is_connected(sa, sb, d):
-    seen, stack = {0}, [0]
+def cover_rank(sa, sb, d):
+    seen, stack, rank = {0}, [0], 0
     while stack:
         u = stack.pop()
-        for p in (sa, sb):
-            for v in (p[u], p.index(u)):
-                if v not in seen:
-                    seen.add(v)
-                    stack.append(v)
-    return len(seen) == d
+        for v in (sa[u], sb[u]):
+            if v in seen:
+                rank += 1
+            else:
+                seen.add(v)
+                stack.append(v)
+    return rank if len(seen) == d else None
 
 def deck_order(sa, sb, d):
     cnt = 0
@@ -144,8 +145,10 @@ for d in (2, 3, 4):
     hom_cnt = 0
     for sa in perms:
         for sb in perms:
-            if not is_connected(sa, sb, d):
+            rank = cover_rank(sa, sb, d)
+            if rank is None:
                 continue
+            assert rank == 1 + d
             hom_cnt += 1
             rep = canon(sa, sb, d, perms)
             if rep not in classes:

@@ -5,7 +5,7 @@
 
 ## 19.1 稳定映射模空间、虚基本类与 GW 不变量
 
-设目标空间 $X$ 为紧致光滑复射影簇（更一般地，紧致辛流形 $(X,\omega)$ 配以相容殆复结构 $J$）。从二维 $\mathcal{N}=(2,2)$ 超对称场论出发，其超对称代数由四个超荷 $Q_\pm, \overline{Q}_\pm$ 及矢量、轴矢 $U(1)_V \times U(1)_A$ $R$-对称生成元 $F_V, F_A$ 生成，满足 $Q_\pm^2 = \overline{Q}_\pm^2 = 0$ 与 $\{Q_\pm, \overline{Q}_\pm\} = 2(H \mp P)$。利用 $F_V$ 或 $F_A$ 重定自旋后，分别得到两类幂零 BRST 荷：
+设目标空间 $X$ 为紧致光滑复射影簇（更一般地，紧致辛流形 $(X,\omega)$ 配以相容殆复结构 $J$）。下述场论取 Kähler 靶空间，A-模型的数学构造则允许更一般的辛靶空间。从二维 $\mathcal{N}=(2,2)$ 超对称场论出发，其超对称代数由四个超荷 $Q_\pm, \overline{Q}_\pm$ 及矢量、轴矢 $U(1)_V \times U(1)_A$ $R$-对称生成元 $F_V, F_A$ 生成，满足 $Q_\pm^2 = \overline{Q}_\pm^2 = 0$ 与 $\{Q_\pm, \overline{Q}_\pm\} = 2(H \mp P)$。利用 $F_V$ 或 $F_A$ 重定自旋后，分别得到两类幂零 BRST 荷：
 
 $$
 Q_A \coloneqq \overline{Q}_+ + Q_-, \qquad Q_B \coloneqq \overline{Q}_+ + \overline{Q}_-.
@@ -56,7 +56,7 @@ $$
 \end{aligned}
 $$
 
-相加即得式 (19.2)。当源曲线退化为节点曲线时，$\operatorname{Ext}^1(\Omega_C(D),{\mathcal{O}}_C)$ 自动包含节点光滑化参数，而平坦族中 Euler 示性数不变，故式 (19.2) 在整个紧化模空间成立。 $\blacksquare$
+相加即得式 (19.2)。对含 $r$ 个节点、$s$ 个不可约分支的源曲线，设各正规化分支的亏格与特殊点数为 $g_\alpha,k_\alpha$。计入每个节点的一个光滑化参数，源曲线的形变维数减自同构维数为 $\sum_\alpha(3g_\alpha-3+k_\alpha)+r=3g-3+n$，其中 $\sum_\alpha k_\alpha=n+2r$、$g=\sum_\alpha g_\alpha+r-s+1$。正规化正合列仍给出相同的 $\chi(C,u^*TX)$，故虚维数公式不变。 $\blacksquare$
 
 实际模空间 $\overline{{\mathcal{M}}}_{g,n}(X,\beta)$ 的真实维数常高于虚维数（如多覆叠分支导致 $H^1(C, u^*TX) \neq 0$）且可能含奇点。利用泛稳定映射 $\mathcal{C} \xrightarrow{f} X$ 与 $\pi_{\mathcal{C}} \colon \mathcal{C} \to \overline{{\mathcal{M}}}_{g,n}(X,\beta)$，以 $\mathfrak{M}_{g,n}$ 记预稳定曲线的光滑 Artin 叠，复形 $\mathbb{E}^\bullet \coloneqq (R\pi_{\mathcal{C},*} f^*TX)^\vee$ 给出 Behrend–Fantechi 意义下的相对**完美障碍理论**（perfect obstruction theory）$\mathbb{E}^\bullet \to \mathbb{L}^\bullet_{\overline{{\mathcal{M}}}_{g,n}(X,\beta)/\mathfrak{M}_{g,n}}$（从导出代数几何视角，见卷四第 21 章，它是导出稳定映射叠的相对余切复形在经典截断上的限制），将内在法锥与零截面相交即构造出期望维数上的有理 Chow 类——**虚基本类**（virtual fundamental class）$[\overline{{\mathcal{M}}}_{g,n}(X,\beta)]^{\mathrm{vir}} \in A_{\mathrm{vdim}}(\overline{{\mathcal{M}}}_{g,n}(X,\beta); {\mathbb{Q}})$。当 $H^1(C, u^*TX)=0$ 处处成立时它退化为普通基本类；当模空间光滑且障碍空间构成向量丛 $\mathcal{O}b$ 时，它等于 $e(\mathcal{O}b) \cap [\overline{{\mathcal{M}}}_{g,n}(X,\beta)]$。
 
@@ -71,14 +71,14 @@ $$
 >
 > 其仅在满足**维数选择律** $\frac{1}{2}\sum_{i=1}^n \deg(\gamma_i) = \operatorname{vdim}_{\mathbb{C}} \overline{{\mathcal{M}}}_{g,n}(X,\beta)$（$\deg$ 为实次数）时可能非零。进一步插入标记点余切线丛的第一 Chern 类 $\psi_i \coloneqq c_1(\mathbb{L}_i)$，即得**后代 GW 不变量** $\langle \tau_{k_1}(\gamma_1),\dots,\tau_{k_n}(\gamma_n)\rangle_{g,\beta}^X \coloneqq \int_{[\overline{{\mathcal{M}}}_{g,n}(X,\beta)]^{\mathrm{vir}}} \prod_i \psi_i^{k_i}\operatorname{ev}_i^*(\gamma_i)$。
 >
-> 以下假定 $H^*(X;{\mathbb{Q}})$ 仅含偶次上同调（一般情形按超交换符号处理），取齐次基 $\{T_0=1, T_1,\dots,T_m\}$、Poincaré 配对 $g_{ab} \coloneqq \int_X T_a\cup T_b$ 及其逆 $(g^{ab})$。令 $\gamma = \sum_{a=0}^m t^a T_a$，定义**零亏格 Gromov–Witten 势函数**（genus-zero potential）为
+> 以下在偶次上同调上书写公式（计入奇次类时须按超交换符号处理），取齐次基 $\{T_0=1, T_1,\dots,T_m\}$、Poincaré 配对 $g_{ab} \coloneqq \int_X T_a\cup T_b$ 及其逆 $(g^{ab})$。令 $\gamma = \sum_{a=0}^m t^a T_a$，定义**零亏格 Gromov–Witten 势函数**（genus-zero potential）为
 >
 > $$
 > F_0(t) \coloneqq \sum_{\beta \in \mathrm{NE}(X)} \sum_{n \ge 0}
 >   \frac{q^\beta}{n!}\,\langle \underbrace{\gamma,\dots,\gamma}_{n}\rangle_{0,\beta}^X, \tag{19.4}
 > $$
 >
-> 其中 $\mathrm{NE}(X) \subset H_2(X;{\mathbb{Z}})$ 为有效曲线锥，且 $\beta=0, n<3$ 的不稳定项不计入求和。
+> 其中 $\mathrm{NE}(X) \subset H_2(X;{\mathbb{Z}})$ 为有效整曲线类组成的幺半群，且 $\beta=0, n<3$ 的不稳定项不计入求和。
 
 由于虚基本类在辛形变下不变，GW 不变量是目标流形 $(X,\omega)$ 的辛形变不变量。它们服从由遗忘态射与边界粘合诱导的一组基本公理。
 
@@ -109,7 +109,7 @@ $$
 
 (3) 当 $g=0,\beta=0$ 时，$\overline{{\mathcal{M}}}_{0,n}(X,0) \cong \overline{{\mathcal{M}}}_{0,n} \times X$ 且障碍 $H^1(C, {\mathcal{O}}_C^{\oplus \dim_{\mathbb{C}} X})=0$。所有 $\operatorname{ev}_i$ 仅依赖向 $X$ 的投影，故仅当 $\dim_{\mathbb{C}}\overline{{\mathcal{M}}}_{0,n} = n - 3 = 0$（$n=3$）时积分非零，且退化为 $\int_X \gamma_1\cup\gamma_2\cup\gamma_3$。
 
-(4) 沿对角线 $\Delta_X \subset X\times X$ 粘合两侧映射的节点，给出满态射 $h \colon \bigsqcup_{\beta_1+\beta_2=\beta} \bigl(\overline{{\mathcal{M}}}_{g_1,n_1+1}(X,\beta_1)\times_X \overline{{\mathcal{M}}}_{g_2,n_2+1}(X,\beta_2)\bigr) \to \bigl(\overline{{\mathcal{M}}}_{g_1,n_1+1}\times\overline{{\mathcal{M}}}_{g_2,n_2+1}\bigr)\times_{\overline{{\mathcal{M}}}_{g,n}}\overline{{\mathcal{M}}}_{g,n}(X,\beta)$。节点正合列 $0 \to {\mathcal{O}}_C \to {\mathcal{O}}_{C_1}\oplus{\mathcal{O}}_{C_2} \to {\mathcal{O}}_{\mathrm{node}} \to 0$ 使两侧障碍理论相容，导出虚基本类公式 $\xi^![\overline{{\mathcal{M}}}_{g,n}(X,\beta)]^{\mathrm{vir}} = h_*\sum_{\beta_1+\beta_2=\beta}\Delta_X^!\bigl([\overline{{\mathcal{M}}}_{g_1,n_1+1}(X,\beta_1)]^{\mathrm{vir}}\times[\overline{{\mathcal{M}}}_{g_2,n_2+1}(X,\beta_2)]^{\mathrm{vir}}\bigr)$，代入 Künneth 分解 $[\Delta_X]=\sum_{a,b} g^{ab}\, T_a\otimes T_b$ 即证式 (19.6)。 $\blacksquare$
+(4) 沿对角线 $\Delta_X \subset X\times X$ 粘合两侧映射的节点，给出满态射 $h \colon \bigsqcup_{\beta_1+\beta_2=\beta} \bigl(\overline{{\mathcal{M}}}_{g_1,n_1+1}(X,\beta_1)\times_X \overline{{\mathcal{M}}}_{g_2,n_2+1}(X,\beta_2)\bigr) \to \bigl(\overline{{\mathcal{M}}}_{g_1,n_1+1}\times\overline{{\mathcal{M}}}_{g_2,n_2+1}\bigr)\times_{\overline{{\mathcal{M}}}_{g,n}}\overline{{\mathcal{M}}}_{g,n}(X,\beta)$。节点正合列 $0 \to {\mathcal{O}}_C \to {\mathcal{O}}_{C_1}\oplus{\mathcal{O}}_{C_2} \to {\mathcal{O}}_{\mathrm{node}} \to 0$ 使两侧障碍理论相容，导出虚基本类公式 $\xi^![\overline{{\mathcal{M}}}_{g,n}(X,\beta)]^{\mathrm{vir}} = h_*\sum_{\beta_1+\beta_2=\beta}\Delta_X^!\bigl([\overline{{\mathcal{M}}}_{g_1,n_1+1}(X,\beta_1)]^{\mathrm{vir}}\times[\overline{{\mathcal{M}}}_{g_2,n_2+1}(X,\beta_2)]^{\mathrm{vir}}\bigr)$。在零亏格、偶次插入时，单个奇次节点类与其余偶次插入组成的积分必为零。代入 Künneth 分解 $[\Delta_X]=\sum_{a,b} g^{ab}\, T_a\otimes T_b$（对角类取全上同调的基，奇次类按分次符号处理）即证式 (19.6)。 $\blacksquare$
 
 结合点映射公理，零亏格势函数 (19.4) 自然拆分为经典三次项与量子瞬子修正之和：
 
@@ -122,7 +122,7 @@ $$
 
 #### 例 19.5（凸射影空间与 Calabi–Yau 三维流形的虚维数对比）
 
-(1) 对 $X = \mathbb{CP}^n$，由 Euler 正合列 $0 \to {\mathcal{O}} \to {\mathcal{O}}(1)^{\oplus(n+1)} \to T\mathbb{CP}^n \to 0$，对任意有理映射 $u \colon \mathbb{CP}^1 \to \mathbb{CP}^n$，因 $H^1(\mathbb{CP}^1, u^*{\mathcal{O}}(1)) = 0$，必有 $H^1(\mathbb{CP}^1, u^*T\mathbb{CP}^n) = 0$（称为**凸簇**（convex variety））。故 $\overline{{\mathcal{M}}}_{0,k}(\mathbb{CP}^n, d)$ 为光滑 Deligne–Mumford 叠，其真实维数等于虚维数 $(n-3) + (n+1)d + k$；特别地，对 $\mathbb{CP}^2$ 取 $n_{\mathrm{pt}}$ 个点约束（每个 $[\mathrm{pt}] \in H^4(\mathbb{CP}^2)$ 复次数为 $2$），维数匹配 $2 n_{\mathrm{pt}} = -1 + 3d + n_{\mathrm{pt}}$ 给出 $n_{\mathrm{pt}} = 3d - 1$，故 $N_d \coloneqq \langle [\mathrm{pt}]^{\otimes(3d-1)}\rangle_{0,d}^{\mathbb{CP}^2} \in {\mathbb{Z}}_{>0}$ 严格计数经过 $3d-1$ 个一般点的 $d$ 次平面有理曲线。
+(1) 对 $X = \mathbb{CP}^n$，由 Euler 正合列 $0 \to {\mathcal{O}} \to {\mathcal{O}}(1)^{\oplus(n+1)} \to T\mathbb{CP}^n \to 0$，对任意有理映射 $u \colon \mathbb{CP}^1 \to \mathbb{CP}^n$，因 $H^1(\mathbb{CP}^1, u^*{\mathcal{O}}(1)) = 0$，必有 $H^1(\mathbb{CP}^1, u^*T\mathbb{CP}^n) = 0$（称为**凸簇**（convex variety））。节点树上各分支的拉回丛均由全局截面生成，由叶端依次粘合，正规化正合列给出同样的消失性。故 $\overline{{\mathcal{M}}}_{0,k}(\mathbb{CP}^n, d)$ 为光滑 Deligne–Mumford 叠，其真实维数等于虚维数 $(n-3) + (n+1)d + k$；特别地，对 $\mathbb{CP}^2$ 取 $n_{\mathrm{pt}}$ 个点约束（每个 $[\mathrm{pt}] \in H^4(\mathbb{CP}^2)$ 复次数为 $2$），维数匹配 $2 n_{\mathrm{pt}} = -1 + 3d + n_{\mathrm{pt}}$ 给出 $n_{\mathrm{pt}} = 3d - 1$，对 $d\ge1$，再由一般位置下的横截性和边界、非单覆叠轨迹维数较低，知 $N_d \coloneqq \langle [\mathrm{pt}]^{\otimes(3d-1)}\rangle_{0,d}^{\mathbb{CP}^2} \in {\mathbb{Z}}_{>0}$ 严格计数经过 $3d-1$ 个一般点的 $d$ 次平面有理曲线。
 
 (2) 对一般五次三维超曲面 $X_5 \subset \mathbb{CP}^4$，$\dim_{\mathbb{C}} X_5 = 3$ 且 $c_1(TX_5) = 0$，故 $\operatorname{vdim}_{\mathbb{C}} \overline{{\mathcal{M}}}_{0,0}(X_5, d) = 0$。即便 $d=1$ 对应 $2875$ 条孤立刚性直线，其 $k \ge 2$ 重分支覆叠 $\mathbb{CP}^1 \to \mathbb{CP}^1 \hookrightarrow X_5$ 仍构成复 $(2k-2)$ 维分支，需要靠障碍丛 Euler 类积分得到有理数 $N_{0,d} \in {\mathbb{Q}}$。
 
@@ -190,7 +190,7 @@ $$
 
 对右侧 $\pi^* D(2,3 \mid 1,4)$ 施作同样操作，只需将 $(a,b,c,d)$ 替换为 $(b,c,a,d)$。两端同乘 $\frac{q^\beta}{n!}$ 并对所有 $n \ge 0$ 与 $\beta \in \mathrm{NE}(X)$ 求和，利用 $\frac{1}{n!}\binom{n}{n_1} = \frac{1}{n_1!\,n_2!}$ 与 $q^\beta = q^{\beta_1} q^{\beta_2}$ 的柯西乘积结构，立刻得到式 (19.11)。 $\blacksquare$
 
-WDVV 方程将大量子上同调组织成**Dubrovin Frobenius 流形**（Frobenius manifold）$(M, g, \star, e, E)$：复流形 $M$ 配以平坦非退化对称度量 $g$（Levi-Civita 联络 $\nabla$ 平坦）、切丛上的交换结合 Frobenius 乘积 $\star$、平行单位向量场 $e$（$\nabla e = 0$）以及满足 $\nabla(\nabla E)=0$、$\mathcal{L}_E g = (2-d_F)g$、$\mathcal{L}_E(\star)=\star$ 的 Euler 向量场 $E$（量子上同调中 $d_F = \dim_{\mathbb{C}} X$），且三阶张量 $c(X,Y,Z)\coloneqq g(X\star Y,Z)$ 满足**势性**（$\nabla_W c(X,Y,Z)$ 全对称，局部等价于 $c_{abc} = \partial_a\partial_b\partial_c F_0$）。在切丛 $TM$ 上引入单参数**Dubrovin 变形联络**（Dubrovin connection）：
+WDVV 方程将大量子上同调组织成形式的**Dubrovin Frobenius 流形**（Frobenius manifold）$(M, g, \star, e, E)$：在势函数收敛时，复流形 $M$ 配以平坦非退化对称度量 $g$（Levi-Civita 联络 $\nabla$ 平坦）、切丛上的交换结合 Frobenius 乘积 $\star$、平行单位向量场 $e$（$\nabla e = 0$）以及满足 $\nabla(\nabla E)=0$、$\mathcal{L}_E g = (2-d_F)g$、$\mathcal{L}_E(\star)=\star$ 的 Euler 向量场 $E$（量子上同调中 $d_F = \dim_{\mathbb{C}} X$），且三阶张量 $c(X,Y,Z)\coloneqq g(X\star Y,Z)$ 满足**势性**（$\nabla_W c(X,Y,Z)$ 全对称，局部等价于 $c_{abc} = \partial_a\partial_b\partial_c F_0$）。在切丛 $TM$ 上引入单参数**Dubrovin 变形联络**（Dubrovin connection）：
 
 $$
 \nabla^\lambda_X Y \coloneqq \nabla_X Y + \lambda\, X \star Y \qquad (\lambda \in {\mathbb{C}}). \tag{19.12}
@@ -211,7 +211,7 @@ $$
 
 曲率对一切 $\lambda \in {\mathbb{C}}$ 恒为零，当且仅当 $\lambda^1$ 与 $\lambda^2$ 项系数分别消失：与 $\partial_d$ 作 $g$-内积后，$\lambda^1$ 项为零等价于 $\partial_a c_{bcd} = \partial_b c_{acd}$（即势性）；利用交换律重写 $\partial_a \star (\partial_b \star \partial_c) = (\partial_b \star \partial_c) \star \partial_a$，$\lambda^2$ 项为零恰等价于乘积 $\star$ 的结合律，从而与 WDVV 方程 (19.11) 完全等价。 $\blacksquare$
 
-这一平坦联络把 WDVV 方程嵌入了经典可积系统的等单值形变框架（呼应第 2 章 Lax 对与零曲率方程），其平直截面由下节 Givental $J$-函数的导数给出。作为 WDVV 方程威力的经典示范，下面完整推导复射影平面 $\mathbb{CP}^2$ 上所有次数的有理曲线枚举递推公式。
+这一平坦联络把 WDVV 方程嵌入了经典可积系统的等单值形变框架（呼应第 2 章 Lax 对与零曲率方程），相应的平直坐标可由 Givental 大 $J$-函数得到。按下节首项为 $1$ 的归一化，其分量满足 $\hbar\,\partial_a\partial_b J=\sum_c (\star_t)_{ab}^{c}\partial_c J$，故这些分量的微分是 $\lambda=1/\hbar$ 时的平行余向量。作为 WDVV 方程威力的经典示范，下面完整推导复射影平面 $\mathbb{CP}^2$ 上所有次数的有理曲线枚举递推公式。
 
 > [!IMPORTANT] 定理 19.9（Kontsevich 平面有理曲线计数递推公式）
 > 记 $N_d \coloneqq \langle [\mathrm{pt}]^{\otimes (3d-1)}\rangle_{0,d}^{\mathbb{CP}^2}$ 为 $\mathbb{CP}^2$ 中经过 $3d-1$ 个一般点的 $d$ 次有理曲线条数（$d \ge 1$）。以 $N_1 = 1$（两点唯一确定一条直线）为初值，对一切 $d \ge 2$ 成立递推关系
@@ -266,7 +266,7 @@ $$
 - $d=3$：$N_3 = 1\cdot\bigl[4\binom{5}{1} - 2\binom{5}{2}\bigr] + 1\cdot\bigl[4\binom{5}{4} - 8\binom{5}{5}\bigr] = 0 + 12 = 12$（经八个一般点的节点三次曲线恰有 $12$ 条，吻合经典射影几何）；
 - $d=4, 5, 6$：依次得 $N_4 = 620$、$N_5 = 87304$、$N_6 = 26312976$。
 
-此外，令 $t^0 = t^2 = 0$，只留三点不变量，因 $\langle H, H^2, H^2\rangle_{0,1}^{\mathbb{CP}^2} = N_1 = 1$，小量子积给出 $H \star H = H^2$ 与 $H \star H^2 = q$，从而 $QH^*(\mathbb{CP}^2) \cong {\mathbb{C}}[H, q]/(H^3 - q)$。
+此外，令 $t^0 = t^2 = 0$，只留三点不变量，因 $\langle H, H^2, H^2\rangle_{0,1}^{\mathbb{CP}^2} = N_1 = 1$，小量子积给出 $H \star H = H^2$ 与 $H \star H^2 = q$。以下射影空间的小量子积均只含有限项，取多项式系数环 ${\mathbb{C}}[q]$（按 Novikov 环完备化时改用 ${\mathbb{C}}[[q]]$），从而 $QH^*(\mathbb{CP}^2) \cong {\mathbb{C}}[H, q]/(H^3 - q)$。
 
 ## 19.3 经典镜像对称：Calabi–Yau 周期与五次超曲面
 
@@ -287,7 +287,7 @@ $$
 > \Delta^\circ \coloneqq \bigl\{v \in N_{\mathbb{R}} : \langle m, v\rangle \ge -1,\ \forall m \in \Delta\bigr\} \tag{19.16}
 > $$
 >
-> 亦为 $N_{\mathbb{R}}$ 中的格多面体（等价于 $\Delta$ 的每个维面到原点的格距均为 $1$，且 $(\Delta^\circ)^\circ = \Delta$）。对 $\Delta^\circ$ 取极大射影 crepant 部分三角剖分，得环面簇 ${\mathbb{P}}_{\Delta^\circ}$ 中的一般反典范 Calabi–Yau 超曲面 $X_\Delta \subset {\mathbb{P}}_{\Delta^\circ}$；交换 $\Delta \leftrightarrow \Delta^\circ$ 即得其镜像 $X_{\Delta^\circ} \subset {\mathbb{P}}_\Delta$。
+> 亦为 $N_{\mathbb{R}}$ 中的格多面体（等价于 $\Delta$ 的每个余维一面到原点的格距均为 $1$，且 $(\Delta^\circ)^\circ = \Delta$）。在下文所需的 $d=4$ 情形，对 $\Delta^\circ$ 取极大射影 crepant 部分三角剖分，得环面簇 ${\mathbb{P}}_{\Delta^\circ}$ 中的一般反典范 Calabi–Yau 超曲面 $X_\Delta \subset {\mathbb{P}}_{\Delta^\circ}$；交换 $\Delta \leftrightarrow \Delta^\circ$ 给出候选镜像 $X_{\Delta^\circ} \subset {\mathbb{P}}_\Delta$。
 
 在 $d=4$（三维 Calabi–Yau 超曲面）情形，Batyrev 证明了如下组合 Hodge 数公式（记 $\ell(\cdot)$ 为闭格点数，$\ell^*(\cdot)$ 为相对内格点数，$\theta, \theta^\circ$ 遍历对偶面）：
 
@@ -353,7 +353,7 @@ $$
   = \sum_{n=0}^\infty \frac{(5n)!}{(n!)^5}(5\psi)^{-5n}
 $$
 
-（$\abs{\psi}$ 充分大时展开几何级数并取常数项）。因 $\dim H^3(X_5^\vee;{\mathbb{C}}) = 2 + 2h^{2,1}(X_5^\vee) = 4$，$\Omega_z$ 的全部周期满足一个阶数不超过 $4$ 的线性方程，它零化 $\varpi_0$；而超几何算子 $\mathcal{L}_{\mathrm{PF}}$ 在 $z = 0$ 与 $z = \infty$ 处的指标 $0$ 与 $\frac{j}{5}$（$1 \le j \le 4$）之差均非整数，故不可约，零化 $\varpi_0$ 的方程必被它右整除，两方程因而一致。
+（$\abs{\psi}$ 充分大时展开几何级数并取常数项）。因 $\dim H^3(X_5^\vee;{\mathbb{C}}) = 2 + 2h^{2,1}(X_5^\vee) = 4$，$\Omega_z$ 的全部周期满足一个阶数不超过 $4$ 的有理函数系数线性方程（由 Gauss–Manin 联络给出），它零化 $\varpi_0$；而超几何算子 $\mathcal{L}_{\mathrm{PF}}$ 在 $z = 0$ 与 $z = \infty$ 处的指标 $0$ 与 $\frac{j}{5}$（$1 \le j \le 4$）之差均非整数，故不可约，零化 $\varpi_0$ 的方程必被它右整除，两方程因而一致。
 
 (2) 令 $u = \ln z$（$\theta = \frac{\mathrm{d}}{\mathrm{d} u}$）及 $K(u) \coloneqq -\int_{X_5^\vee} \Omega_z \wedge \theta^3\Omega_z = z^3 K_{zzz}$。由 Griffiths 横截性 $\theta^k\Omega_z \in F^{3-k}H^3(X_5^\vee;{\mathbb{C}})$，对 $k=0,1,2$ 有 $\int \Omega_z \wedge \theta^k\Omega_z = 0$。对 $k=2$ 连续两次求 $\theta$-导数并利用 $3$-形式反对称性（$\theta^2\Omega_z \wedge \theta^2\Omega_z = 0$），依次得 $\int \theta\Omega_z \wedge \theta^2\Omega_z = K$ 与 $\int \theta\Omega_z \wedge \theta^3\Omega_z = \theta K$；再对 $K$ 求导得 $\theta K = -\theta K - \int \Omega_z \wedge \theta^4\Omega_z$，即 $2\,\theta K = -\int \Omega_z \wedge \theta^4\Omega_z$。将 Picard–Fuchs 方程 (19.18) 展开为
 
@@ -361,9 +361,9 @@ $$
 (1 - 3125z)\theta^4\Omega_z = 3125z\bigl(2\,\theta^3\Omega_z + \tfrac{7}{5}\theta^2\Omega_z + \tfrac{2}{5}\theta\Omega_z + \tfrac{24}{625}\Omega_z\bigr)
 $$
 
-（因 $\frac{1+2+3+4}{5}=2$），左楔 $\Omega_z$ 积分并由 Griffiths 横截性消去低阶项，得 $(1 - 3125z)\int \Omega_z \wedge \theta^4\Omega_z = -2\cdot 3125z\, K$。联立 $2\,\theta K = -\int \Omega_z\wedge\theta^4\Omega_z$ 即得 $\theta\ln\bigl((1-3125z)K\bigr)=0$，由经典极限 $K(0)=\int_{X_5} H^3 = 5$ 定出 $K(u)=\frac{5}{1-3125z}$ 与式 (19.21)。 $\blacksquare$
+（因 $\frac{1+2+3+4}{5}=2$），左楔 $\Omega_z$ 积分并由 Griffiths 横截性消去低阶项，得 $(1 - 3125z)\int \Omega_z \wedge \theta^4\Omega_z = -2\cdot 3125z\, K$。联立 $2\,\theta K = -\int \Omega_z\wedge\theta^4\Omega_z$ 即得 $\theta\ln\bigl((1-3125z)K\bigr)=0$，由经典极限 $\lim_{z\to 0}K(\ln z)=\int_{X_5}H^3=5$ 定出 $K(u)=\frac{5}{1-3125z}$ 与式 (19.21)。 $\blacksquare$
 
-由式 (19.19) 与 (19.20) 定义单值规范下的复化 Kähler 坐标——即**镜像映射**（mirror map）：
+由式 (19.19) 与 (19.20) 在选定的对数分支上定义复化 Kähler 坐标——即**镜像映射**（mirror map）：
 
 $$
 t(z) \coloneqq \frac{\varpi_1(z)}{\varpi_0(z)} = \ln z + \frac{\widetilde{\varpi}_1(z)}{\varpi_0(z)},
@@ -371,7 +371,7 @@ t(z) \coloneqq \frac{\varpi_1(z)}{\varpi_0(z)} = \ln z + \frac{\widetilde{\varpi
   q(z) \coloneqq e^{t(z)} = z\exp\!\left(\frac{\widetilde{\varpi}_1(z)}{\varpi_0(z)}\right), \tag{19.22}
 $$
 
-其中 $\widetilde{\varpi}_1(z) \coloneqq \varpi_1(z) - \varpi_0(z)\ln z$ 为 $z=0$ 处的无常数项全纯级数。将 B-模型 Yukawa 耦合施以全纯规范变换 $\Omega_z \mapsto \Omega_z/\varpi_0(z)$（带来因子 $\varpi_0^{-2}$）与坐标变换 $z \mapsto t(z)$（带来 $(\frac{\mathrm{d} z}{\mathrm{d} t})^3 = z^3(\frac{\mathrm{d} t}{\mathrm{d}\ln z})^{-3}$），便导出著名的 Candelas–de la Ossa–Green–Parkes 镜像预测，随后由 Givental 与 Lian–Liu–Yau 给出严格数学证明。
+绕原点一周，$t$ 增加 $2\pi i$，而 $q$ 单值。这里 $\widetilde{\varpi}_1(z) \coloneqq \varpi_1(z) - \varpi_0(z)\ln z$ 为 $z=0$ 处的无常数项全纯级数。将 B-模型 Yukawa 耦合施以全纯规范变换 $\Omega_z \mapsto \Omega_z/\varpi_0(z)$（带来因子 $\varpi_0^{-2}$）与坐标变换 $z \mapsto t(z)$（带来 $(\frac{\mathrm{d} z}{\mathrm{d} t})^3 = z^3(\frac{\mathrm{d} t}{\mathrm{d}\ln z})^{-3}$），便导出著名的 Candelas–de la Ossa–Green–Parkes 镜像预测，随后由 Givental 与 Lian–Liu–Yau 给出严格数学证明。
 
 > [!IMPORTANT] 定理 19.13（五次三维超曲面镜像定理与 Givental / Lian–Liu–Yau 证明纲要）
 > 在镜像映射 (19.22) 的逆变换 $z = z(q)$ 下，五次三维超曲面 $X_5 \subset \mathbb{CP}^4$ 的 A-模型零亏格量子 Yukawa 耦合 $K_{ttt}(q) \coloneqq \frac{\mathrm{d}^3 F_0}{\mathrm{d} t^3}$ 与规范化 B-模型 Yukawa 耦合完全一致：
@@ -385,9 +385,9 @@ $$
 > \end{aligned} \tag{19.23}
 > $$
 >
-> 其中 $N_{0,d} \coloneqq \langle\rangle_{0,d}^{X_5} \in {\mathbb{Q}}$ 为零亏格 $d$ 次 GW 不变量，$n_k \in {\mathbb{Z}}$ 为由 Aspinwall–Morrison 公式 $N_{0,d} = \sum_{k\mid d} n_k/(d/k)^3$ 剥离多覆叠后的整曲线（瞬子）数。
+> 其中 $N_{0,d} \coloneqq \langle\rangle_{0,d}^{X_5} \in {\mathbb{Q}}$ 为零亏格 $d$ 次 GW 不变量，$n_k \in {\mathbb{Z}}$ 为按多覆叠关系 $N_{0,d} = \sum_{k\mid d} n_k/(d/k)^3$ 定义的零亏格瞬子数。其整性是另一个定理，也不能由此断言任意次数的瞬子数都直接计数孤立光滑曲线。
 
-**证明纲要（Givental $I/J$-函数与等变局域化策略）.** (1) **引入 $J$-函数与超几何 $I$-函数**：以单点后代 GW 不变量定义取值于 $H^*(X_5;{\mathbb{Q}})[t][[\hbar^{-1}, q]]$ 的**Givental $J$-函数**：
+**证明纲要（Givental $I/J$-函数与等变局域化策略）.** (1) **引入 $J$-函数与超几何 $I$-函数**：在除子方向取 $q=e^t$，$F_0(t)=5t^3/6+\sum_{d\ge1}N_{0,d}q^d$，以单点后代 GW 不变量定义取值于 $H^*(X_5;{\mathbb{Q}})[t][[\hbar^{-1}, q]]$ 的**Givental $J$-函数**：
 
 $$
 \begin{aligned}
@@ -399,7 +399,7 @@ J_{X_5}(t,\hbar)
 \end{aligned}
 $$
 
-其中利用了 $g^{12}=g^{03}=\frac{1}{5}$、除子公理 $\langle H\rangle_{0,d} = d N_{0,d}$ 及 $\langle \psi_1\rangle_{0,d} = -2 N_{0,d}$。另一方面，在 B-侧以超几何级数定义**$I$-函数**：
+其中利用了 $g^{12}=g^{03}=\frac{1}{5}$、除子公理 $\langle H\rangle_{0,d} = d N_{0,d}$ 及膨胀方程 $\langle \psi_1\rangle_{0,d} = -2 N_{0,d}$。另一方面，在 B-侧以超几何级数定义**$I$-函数**：
 
 $$
 I_{X_5}(z,\hbar) \coloneqq e^{H\ln z/\hbar}\sum_{n=0}^\infty z^n
@@ -408,15 +408,22 @@ $$
 
 其关于 $H/\hbar$ 的展开系数依次为 $\varpi_0(z),\, \varpi_1(z),\, \frac{1}{2}\varpi_2(z),\, \frac{1}{6}\varpi_3(z)$，故 $I_{X_5}$ 恰为量子化 Picard–Fuchs 方程的解。
 
-(2) **凸障碍丛提升与图空间等变局域化**：对 $\mathbb{CP}^4$ 上稳定映射，线丛 ${\mathcal{O}}(5)$ 的拉回无高阶上同调，构成秩 $5d+1$ 的凸向量丛 $\mathcal{E}_d \coloneqq R^0\pi_{\mathcal{C},*} f^*{\mathcal{O}}_{\mathbb{CP}^4}(5)$，满足量子 Lefschetz 恒等式 $i_*[\overline{{\mathcal{M}}}_{0,n}(X_5,d)]^{\mathrm{vir}} = e(\mathcal{E}_d) \cap [\overline{{\mathcal{M}}}_{0,n}(\mathbb{CP}^4, d)]$。进而引入自然环面 $({\mathbb{C}}^\times)^5$ 作用与图模空间 $G_d \coloneqq \overline{{\mathcal{M}}}_{0,0}(\mathbb{CP}^4 \times \mathbb{CP}^1, (d,1))$。
+(2) **凸障碍丛提升与图空间等变局域化**：对 $\mathbb{CP}^4$ 上稳定映射，线丛 ${\mathcal{O}}(5)$ 的拉回无高阶上同调，构成秩 $5d+1$ 的凸向量丛 $\mathcal{E}_d \coloneqq R^0\pi_{\mathcal{C},*} f^*{\mathcal{O}}_{\mathbb{CP}^4}(5)$，满足量子 Lefschetz 恒等式 $i_*[\overline{{\mathcal{M}}}_{0,n}(X_5,d)]^{\mathrm{vir}} = e(\mathcal{E}_d) \cap [\overline{{\mathcal{M}}}_{0,n}(\mathbb{CP}^4, d)]$。进而引入图模空间 $G_d \coloneqq \overline{{\mathcal{M}}}_{0,0}(\mathbb{CP}^4 \times \mathbb{CP}^1, (d,1))$，使 $({\mathbb{C}}^\times)^5$ 作用于 $\mathbb{CP}^4$，另一个 ${\mathbb{C}}^\times$ 旋转 $\mathbb{CP}^1$，其等变参数为 $\hbar$。
 
-(3) **等变递推唯一性与镜像变换**：对 $G_d$ 上的等变 Euler 类积分应用 Atiyah–Bott 局域化定理，证明等变 $J$-函数被三项性质唯一刻画（多项式性、由两类不动点分支粘合导出的二次递推关系、以及 $\hbar\to\infty$ 的渐近初值）。显式核验等变 $I$-函数满足相同的局域化多项式性与二次递推关系，仅在 $\hbar\to\infty$ 展开中多出标量因子 $\varpi_0(z)$ 与 $\hbar^{-1}$ 项偏移 $\widetilde{\varpi}_1(z)/\varpi_0(z)$。消去这一唯一 Birkhoff 规范自由度（即施加镜像映射 $t(z)=\varpi_1/\varpi_0$ 并除以 $\varpi_0$），取非等变极限即得恒等式
+(3) **等变递推唯一性与镜像变换**：Givental 的局域化论证将等变 $J$-函数归结为三项条件，即不动点处的留数递推、由图空间积分得到的二次表达式的多项式性，以及 $\hbar\to\infty$ 时的渐近初值。这三项条件唯一确定级数。等变 $I$-函数满足相同的递推与多项式性，作标量归一化、坐标变换和等变指数修正即可匹配渐近初值。在非等变极限中只需除去首项 $\varpi_0(z)$ 并将 $H/\hbar$ 的系数作为新坐标 $t(z)=\varpi_1/\varpi_0$，得到
 
 $$
 J_{X_5}\bigl(t(z), \hbar\bigr) = \frac{I_{X_5}(z, \hbar)}{\varpi_0(z)}.
 $$
 
-比较两端 $H^2/\hbar^2$ 系数即得 $\partial_t F_0$ 与 B-模型周期之比相等，求导两次，并代入定理 19.12(2) 的 Yukawa 耦合在规范 $\Omega_z/\varpi_0$ 与坐标 $t$ 下的表达式，即得式 (19.23)。 $\blacksquare$
+比较 $H^2/\hbar^2$ 和 $H^3/\hbar^3$ 的系数可知，令 $u=\ln z$、$w=\varpi_0$，将周期除以 $w$ 并换元到 $t$，便得到四个解 $1,t,f=F_0'/5,h=(tF_0'-2F_0)/5$（撇号表示对 $t$ 求导）。原方程关于 $u$ 的最高阶项归一化后，三阶项系数为 $-2\cdot3125z/(1-3125z)$，故由 Abel 恒等式，四个原周期的 Wronskian 为 $C/(1-3125z)^2$。每个解除以 $w$ 并换元到 $t$，行列式相应乘以 $w^{-4}(\mathrm{d} t/\mathrm{d} u)^{-6}$。另一方面，$h''=t f''$，故
+
+$$
+\operatorname{Wr}_t(1,t,f,h)=f''h'''-f'''h''=(f'')^2
+  =\left(\frac{\partial_t^3 F_0}{5}\right)^2.
+$$
+
+由 $z\to0$ 时 $w,\mathrm{d} t/\mathrm{d} u,f''$ 均趋于 $1$，得到 $C=1$ 并确定平方根分支，即得式 (19.23)。 $\blacksquare$
 
 #### 例 19.14（五次超曲面的前四阶瞬子数提取）
 
@@ -446,37 +453,37 @@ $$
 
 ## 19.4 SYZ 对偶、Landau–Ginzburg 与同调镜像对称（HMS）
 
-经典镜像对称将两类流形的上同调与周期数匹配起来，而几何、场论与范畴三个层面共同揭示了镜像对偶的深层生成机制。设 $(X, \omega, \Omega)$ 为 Calabi–Yau $n$-维流形，全纯体积形式按 $\frac{\omega^n}{n!} = (-1)^{n(n-1)/2}(\frac{i}{2})^n \Omega \wedge \overline{\Omega}$ 归一化。实 $n$-维定向子流形 $L \subset X$ 称为相位 $\theta_0 \in {\mathbb{R}}/2\pi{\mathbb{Z}}$ 的**特殊拉格朗日子流形**（special Lagrangian submanifold），若满足
+经典镜像对称将两类流形的上同调与周期数匹配起来，而几何、场论与范畴三个层面共同揭示了镜像对偶的深层生成机制。设 $(X, \omega, \Omega)$ 为取 Ricci 平坦度量的 Calabi–Yau $n$-维流形，全纯体积形式按 $\frac{\omega^n}{n!} = (-1)^{n(n-1)/2}(\frac{i}{2})^n \Omega \wedge \overline{\Omega}$ 归一化。紧致无边的实 $n$-维定向子流形 $L \subset X$ 称为相位 $\theta_0 \in {\mathbb{R}}/2\pi{\mathbb{Z}}$ 的**特殊拉格朗日子流形**（special Lagrangian submanifold），若满足
 
 $$
-\omega|_L = 0, \qquad \operatorname{Im}\bigl(e^{-i\theta_0}\Omega\bigr)\big|_L = 0. \tag{19.25}
+\omega|_L = 0, \qquad \operatorname{Im}\bigl(e^{-i\theta_0}\Omega\bigr)\big|_L = 0,\qquad \operatorname{Re}(e^{-i\theta_0}\Omega)|_L>0. \tag{19.25}
 $$
 
-此时 $\operatorname{Re}(e^{-i\theta_0}\Omega)$ 为校准形式，故 $L$ 在同调类中体积最小；由 McLean 形变定理，其光滑形变空间实维数等于 $b_1(L)$。**Strominger–Yau–Zaslow（SYZ）猜想**指出：在大复结构极限附近，紧致 Calabi–Yau 流形 $X$ 容许特殊拉格朗日环面纤维化 $\pi \colon X \to B$，底空间 $B$ 为实 $n$-维整仿射流形（奇异纤维位于实余维 $2$ 判别轨迹 $\Delta \subset B$ 上）。在光滑底域 $B_0 \coloneqq B \setminus \Delta$ 上，镜像开部 $X_0^\vee$ 由**逐纤维对偶环面**（即 $L_b$ 上平坦 $U(1)$-线丛的模空间）给出：
+此时 $\operatorname{Re}(e^{-i\theta_0}\Omega)$ 为校准形式，故 $L$ 在同调类中体积最小；由 McLean 形变定理，其光滑形变空间实维数等于 $b_1(L)$。**Strominger–Yau–Zaslow（SYZ）猜想**指出：在大复结构极限附近，紧致 Calabi–Yau 流形 $X$ 容许特殊拉格朗日环面纤维化 $\pi \colon X \to B$，底空间 $B$ 在奇异纤维的判别集 $\Delta$ 之外带有整仿射结构（在常用的极限模型中 $\Delta$ 为实余维 $2$）。在光滑底域 $B_0 \coloneqq B \setminus \Delta$ 上，镜像开部 $X_0^\vee$ 由**逐纤维对偶环面**（即 $L_b$ 上平坦 $U(1)$-线丛的模空间）给出：
 
 $$
 X_0^\vee \coloneqq \bigcup_{b \in B_0} H^1(L_b; {\mathbb{R}}/{\mathbb{Z}})
   = \bigcup_{b \in B_0} \operatorname{Hom}\bigl(\pi_1(L_b), U(1)\bigr). \tag{19.26}
 $$
 
-半平坦近似通过对纤维 $L_b \cong T^n$ 施行 T-对偶互换辛结构与复结构，而穿越 $\Delta$ 时的单值阻碍须由边界落在 $L_b$ 上、Maslov 指标为零的伪全纯盘诱导穿墙自同构（Gross–Siebert 散射图）加以量子修正，方得紧致镜像 $X^\vee$。在物理场论中，将 T-对偶推广到二维 $\mathcal{N}=(2,2)$ **规范线性 $\sigma$-模型**（GLSM），可直接推出环面簇及其超曲面的镜像 Landau–Ginzburg 超势。
+半平坦近似通过对纤维 $L_b \cong T^n$ 施行 T-对偶互换辛结构与复结构，而在光滑底域上也可出现纤维围出 Maslov 指标为零的伪全纯盘的墙。跨墙时须修正局部坐标的粘合（参见 Gross–Siebert 散射图），再处理奇异纤维附近的紧化。在物理场论中，将 T-对偶推广到二维 $\mathcal{N}=(2,2)$ **规范线性 $\sigma$-模型**（GLSM），可直接推出环面簇及其超曲面的镜像 Landau–Ginzburg 超势。
 
 > [!IMPORTANT] 命题 19.15（二维 T-对偶与 Hori–Vafa 超势镜像构造）
-> 1. **圆周 T-对偶**：二维闭曲面 $W$ 上半径为 $R$ 的圆周目标 $\sigma$-模型 $S_\phi = \frac{1}{4\pi}\int_W R^2 |\mathrm{d}\phi|^2\,\mathrm{d}\mathrm{vol}_W$（$\phi \sim \phi + 2\pi$）等价于半径为 $1/R$ 的对偶圆周模型 $S_\vartheta = \frac{1}{4\pi}\int_W R^{-2}|\mathrm{d}\vartheta|^2\,\mathrm{d}\mathrm{vol}_W$（$\vartheta \sim \vartheta + 2\pi$），且关系 $R\,\mathrm{d}\phi = \frac{i}{R}*\mathrm{d}\vartheta$ 互换动量与缠绕数。在 $\mathcal{N}=(2,2)$ 超空间中，该对偶把柱面 ${\mathbb{C}}^\times = {\mathbb{R}} \times S^1$ 上的手征超场 $\Phi$ 映为扭曲手征超场 $Y \sim Y + 2\pi i$。
-> 2. **Hori–Vafa 对偶**：考虑以 $U(1)^k$ 为规范群、含 $N$ 个电荷矩阵为 $(Q_i^a)$（$1\le i\le N,\, 1\le a\le k$）的手征物质场与复化 Fayet–Iliopoulos 参数 $t^a = r^a - i\theta^a$ 的 GLSM，其经典 Higgs 支为 $N-k$ 维环面簇 $X = \{\sum_i Q_i^a |\phi_i|^2 = r^a\}/U(1)^k$。对各物质场相位施行 T-对偶并计入涡旋瞬子动力学修正，得到精确对偶扭曲超势：
+> 1. **圆周 T-对偶**：略去仅依赖半径及 Euler 示性数的归一化因子，二维闭定向曲面 $W$ 上半径为 $R$ 的圆周目标 $\sigma$-模型 $S_\phi = \frac{1}{4\pi}\int_W R^2 |\mathrm{d}\phi|^2\,\mathrm{d}\mathrm{vol}_W$（$\phi \sim \phi + 2\pi$）等价于半径为 $1/R$ 的对偶圆周模型 $S_\vartheta = \frac{1}{4\pi}\int_W R^{-2}|\mathrm{d}\vartheta|^2\,\mathrm{d}\mathrm{vol}_W$（$\vartheta \sim \vartheta + 2\pi$），且欧氏路径积分中的对偶关系 $R\,\mathrm{d}\phi = \frac{i}{R}*\mathrm{d}\vartheta$ 互换动量与缠绕数。在 $\mathcal{N}=(2,2)$ 超空间中，该对偶把柱面 ${\mathbb{C}}^\times = {\mathbb{R}} \times S^1$ 上的手征超场 $\Phi$ 映为扭曲手征超场 $Y \sim Y + 2\pi i$。
+> 2. **Hori–Vafa 对偶**：考虑以 $U(1)^k$ 为规范群、含 $N$ 个电荷矩阵为 $(Q_i^a)$（$1\le i\le N,\, 1\le a\le k$）的手征物质场与复化 Fayet–Iliopoulos 参数 $t^a = r^a - i\theta^a$ 的 GLSM。取光滑环面簇的标准商表示，规范群在非空矩映射水平集上自由作用，其经典 Higgs 支为 $N-k$ 维环面簇 $X = \{\sum_i Q_i^a |\phi_i|^2 = r^a\}/U(1)^k$。对各物质场相位施行 T-对偶并计入涡旋瞬子动力学修正，得到精确对偶扭曲超势：
 >
 > $$
 > \widetilde{W} = \sum_{a=1}^k \Sigma_a\left(\sum_{i=1}^N Q_i^a Y_i - t^a\right)
 >     + \mu \sum_{i=1}^N e^{-Y_i}. \tag{19.27}
 > $$
 >
->   在低能极限积出规范场强 $\Sigma_a$ 得约束 $\sum_{i=1}^N Q_i^a Y_i = t^a$。取核格基 $v_i = (v_i^A) \in N \cong {\mathbb{Z}}^{N-k}$ 满足 $\sum_{i=1}^N v_i^A Q_i^a = 0$（恰为环面簇 $X$ 的扇射线），以 $Y_i = \sum_A v_i^A \Theta_A + t_i$（其中 $\sum_i Q_i^a t_i = t^a$）参数化解空间 $({\mathbb{C}}^\times)^{N-k}$，得环面簇 $X$ 的**Landau–Ginzburg 镜像超势**（取 $\mu=1,\, x_A \coloneqq e^{\Theta_A}$）：
+>   在低能极限积出规范场强 $\Sigma_a$ 得约束 $\sum_{i=1}^N Q_i^a Y_i = t^a$。取电荷映射 ${\mathbb{Z}}^N\to{\mathbb{Z}}^k$ 的整数核的一组基 $(v_i^A)_{i=1}^N$（$A=1,\dots,N-k$），满足 $\sum_{i=1}^N v_i^A Q_i^a = 0$。其各行 $v_i=(v_i^A)_{A=1}^{N-k}$ 为扇射线的本原生成元，以 $Y_i = \sum_A v_i^A \Theta_A + t_i$（其中 $\sum_i Q_i^a t_i = t^a$）参数化解空间 $({\mathbb{C}}^\times)^{N-k}$，得环面簇 $X$ 的**Landau–Ginzburg 镜像超势**（取 $\mu=1,\, x_A \coloneqq e^{\Theta_A}$）：
 >
 > $$
 > W(x_1,\dots,x_{N-k}) = \sum_{i=1}^N e^{-t_i} \prod_{A=1}^{N-k} x_A^{-v_i^A}. \tag{19.28}
 > $$
 
-**证明.** (1) 引入辅助 $1$-形式场 $B$ 与一阶作用量 $S'[B,\phi] \coloneqq \frac{1}{2\pi}\int_W \bigl(\frac{1}{2R^2}\, B \wedge *B + i\, B \wedge \mathrm{d}\phi\bigr)$。先对 $B$ 配方积分，极值方程 $B = i R^2 *\mathrm{d}\phi$ 代回立即还原 $S_\phi$。交换积分次序先对 $\phi$ 路径积分：在亏格 $g$ 曲面 $W$ 上取整周期基 $\omega_1,\dots,\omega_{2g}$（交数矩阵 $J_{ij} = \int_W \omega_i \wedge \omega_j \in \mathrm{Sp}_{2g}({\mathbb{Z}})$），周期场分解为 $\mathrm{d}\phi = \mathrm{d}\phi_0 + 2\pi\sum_{i=1}^{2g} n_i \omega_i$（$n_i \in {\mathbb{Z}}$）。对单值部 $\phi_0$ 积分迫使 $\mathrm{d} B = 0$，故 $B = \mathrm{d}\vartheta_0 + \sum_i a_i \omega_i$；耦合项化为 $i\sum_{i,j} a_i J_{ij} n_j$。由 Poisson 求和 $\sum_{n\in{\mathbb{Z}}} e^{i a n} = 2\pi\sum_{m\in{\mathbb{Z}}}\delta(a - 2\pi m)$ 及 $\det J = 1$，对所有整数 $n_j$ 求和强迫 $a_i \in 2\pi{\mathbb{Z}}$，从而 $B = \mathrm{d}\vartheta$ 为 $2\pi$-周期标量场 $\vartheta$ 的微分，代回 $S'$ 即得半径 $1/R$ 的作用量 $S_\vartheta$。
+**证明.** (1) 引入辅助 $1$-形式场 $B$ 与一阶作用量 $S'[B,\phi] \coloneqq \frac{1}{2\pi}\int_W \bigl(\frac{1}{2R^2}\, B \wedge *B + i\, B \wedge \mathrm{d}\phi\bigr)$。先对 $B$ 配方积分，极值方程 $B = i R^2 *\mathrm{d}\phi$ 代回立即还原 $S_\phi$。交换积分次序先对 $\phi$ 路径积分：在亏格 $g$ 曲面 $W$ 上取辛整周期基 $\omega_1,\dots,\omega_{2g}$（交数矩阵 $J_{ij} = \int_W \omega_i \wedge \omega_j \in \mathrm{Sp}_{2g}({\mathbb{Z}})$），周期场分解为 $\mathrm{d}\phi = \mathrm{d}\phi_0 + 2\pi\sum_{i=1}^{2g} n_i \omega_i$（$n_i \in {\mathbb{Z}}$）。对单值部 $\phi_0$ 积分迫使 $\mathrm{d} B = 0$，故 $B = \mathrm{d}\vartheta_0 + \sum_i a_i \omega_i$；耦合项化为 $i\sum_{i,j} a_i J_{ij} n_j$。由 Poisson 求和 $\sum_{n\in{\mathbb{Z}}} e^{i a n} = 2\pi\sum_{m\in{\mathbb{Z}}}\delta(a - 2\pi m)$ 及 $\det J = 1$，对所有整数 $n_j$ 求和强迫 $a_i \in 2\pi{\mathbb{Z}}$，从而 $B = \mathrm{d}\vartheta$ 为 $2\pi$-周期标量场 $\vartheta$ 的微分，代回 $S'$ 即得半径 $1/R$ 的作用量 $S_\vartheta$。
 
 (2) 在超空间中将每个复场 $\Phi_i$ 的极角施行上述 T-对偶并保留规范耦合，经典层级产生 Lagrange 乘子项 $\sum_a \Sigma_a(\sum_i Q_i^a Y_i - t^a)$；二维规范理论中单位磁通涡旋在每个 $Y_i$ 方向贡献单瞬子手征项 $\mu e^{-Y_i}$，由全纯性与 $R$-荷守恒知式 (19.27) 在非微扰层级无更高阶修正。红外区 $e \to \infty$ 时重模 $\Sigma_a$ 解耦，变分 $\partial_{\Sigma_a}\widetilde{W}=0$ 严格施加线性约束 $\sum_i Q_i^a Y_i = t^a$，将 $Y_i = \sum_A v_i^A \Theta_A + t_i$ 代入 $\sum_i e^{-Y_i}$ 即得式 (19.28)。 $\blacksquare$
 
@@ -486,12 +493,12 @@ $$
 W(x_1,\dots,x_{N-1}) = x_1 + \cdots + x_{N-1} + \frac{q}{x_1 \cdots x_{N-1}}, \tag{19.29}
 $$
 
-其临界点方程 $x_j \partial_{x_j} W = 0$ 导出 $x_1 = \cdots = x_{N-1} = q/(x_1\cdots x_{N-1})$，即 $x_1^N = q$，临界环 $\mathrm{Jac}(W)$ 恰好同构于小量子上同调环 $QH^*(\mathbb{CP}^{N-1}) \cong {\mathbb{C}}[H]/(H^N - q)$，且非退化临界点数 $N = \chi(\mathbb{CP}^{N-1})$。若进一步在 $\mathbb{CP}^{N-1}$ 中考察 $d$ 次超曲面，可在 GLSM 中引入一个电荷为 $-d$ 的手征场 $P$，约束变为 $\sum_{i=1}^N Y_i - d Y_P = t$；经变量代换 $e^{-Y_i} = X_i^d$ 与 $e^{-Y_P} = e^{t/d} X_1\cdots X_N$（模去保持 $\prod X_i$ 不变的群 $({\mathbb{Z}}/d{\mathbb{Z}})^{N-1}$），便导出 Landau–Ginzburg 轨形超势 $W_{\mathrm{LG}} = \sum_{i=1}^N X_i^d + e^{t/d}\prod_{i=1}^N X_i$，当 $d = N = 5$ 时精确再现 Greene–Plesser 五次镜像族 (19.17)。
+其临界点方程 $x_j \partial_{x_j} W = 0$ 导出 $x_1 = \cdots = x_{N-1} = q/(x_1\cdots x_{N-1})$，即 $x_1^N = q$，固定 $q\in{\mathbb{C}}^\times$ 后，临界环 $\mathrm{Jac}(W)$ 恰好同构于小量子上同调环 $QH^*(\mathbb{CP}^{N-1}) \cong {\mathbb{C}}[H]/(H^N - q)$，且非退化临界点数 $N = \chi(\mathbb{CP}^{N-1})$。若进一步在 $\mathbb{CP}^{N-1}$ 中考察 $d$ 次超曲面，可在 GLSM 中引入一个电荷为 $-d$ 的手征场 $P$，并加入超势 $P G_d(\Phi)$ 以施加超曲面方程 $G_d=0$。此时对偶规范约束变为 $\sum_{i=1}^N Y_i - d Y_P = t$；经变量代换 $e^{-Y_i} = X_i^d$ 与 $e^{-Y_P} = e^{t/d} X_1\cdots X_N$（模去保持 $\prod X_i$ 不变的群 $({\mathbb{Z}}/d{\mathbb{Z}})^{N-1}$），便导出 Landau–Ginzburg 轨形超势 $W_{\mathrm{LG}} = \sum_{i=1}^N X_i^d + e^{t/d}\prod_{i=1}^N X_i$，当 $d = N = 5$ 时令 $e^{t/5}=-5\psi$，将 $W_{\mathrm{LG}}=0$ 射影化（此时对角 ${\mathbb{Z}}/5{\mathbb{Z}}$ 作用平凡）并作 crepant 消解，即得到 Greene–Plesser 五次镜像族 (19.17)。
 
 将镜像对称从闭合弦态空间（上同调/周期）提升至开弦边界条件（A-膜与 B-膜），即得范畴层面的核心猜想。
 
 > [!NOTE] 定义 19.16（Kontsevich 同调镜像对称（HMS）猜想）
-> 对紧致辛流形 $(X, \omega_{\mathbb{C}})$，其**Fukaya 范畴** $\mathcal{F}uk(X, \omega_{\mathbb{C}})$ 是一个 $A_\infty$-范畴（详参卷五第 21 章）：对象为配备分次、自旋结构与平坦酉局部系统的无阻碍拉格朗日子流形，态射复形为 Floer 链复形 $CF^*(L_0, L_1) = \bigoplus_{p\in L_0\cap L_1} {\mathbb{C}}\cdot p$，高阶复合 $m_k \colon CF^*(L_{k-1},L_k)\otimes\cdots\otimes CF^*(L_0,L_1) \to CF^*(L_0,L_k)[2-k]$ 通过计数以 $L_0,\dots,L_k$ 为边界的伪全纯 $(k+1)$-边形并赋予辛面积权重 $\exp(2\pi i \int_u \omega_{\mathbb{C}})$ 定义。记 $D^\pi \mathcal{F}uk(X, \omega_{\mathbb{C}})$ 为其分裂闭导出三角范畴（经扭曲复形与 Karoubi 幂等完备化所得）。
+> 对这里的 Calabi–Yau 辛流形 $(X, \omega_{\mathbb{C}})$，其**Fukaya 范畴** $\mathcal{F}uk(X, \omega_{\mathbb{C}})$ 是一个 $A_\infty$-范畴（详参卷五第 21 章）：对象为配备分次、自旋结构与平坦酉局部系统的无阻碍拉格朗日子流形，横截扰动后态射复形为 Floer 链复形 $CF^*(L_0, L_1) = \bigoplus_{p\in L_0\cap L_1} \operatorname{Hom}((E_0)_p,(E_1)_p)$（$E_j$ 为局部系统，必要时取 Novikov 系数），高阶复合 $m_k \colon CF^*(L_{k-1},L_k)\otimes\cdots\otimes CF^*(L_0,L_1) \to CF^*(L_0,L_k)[2-k]$ 通过计数以 $L_0,\dots,L_k$ 为边界的伪全纯 $(k+1)$-边形并计入局部系统沿边界的平行移动及辛面积权重 $\exp(2\pi i \int_u \omega_{\mathbb{C}})$ 定义。记 $D^\pi \mathcal{F}uk(X, \omega_{\mathbb{C}})$ 为其分裂闭导出三角范畴（经扭曲复形与 Karoubi 幂等完备化所得）。
 >
 > **Kontsevich 同调镜像对称（HMS）猜想**断言：对于 Calabi–Yau 镜像对 $(X, X^\vee)$，存在三角（或预三角 $A_\infty$）范畴等价
 >
@@ -499,9 +506,9 @@ $$
 > D^\pi \mathcal{F}uk(X, \omega_{\mathbb{C}}) \;\simeq\; D^b \mathrm{Coh}(X^\vee), \tag{19.30}
 > $$
 >
-> 其中右侧为镜像复流形 $X^\vee$ 上凝聚层的有界导出范畴（参看卷一第 17 章）。对于 Fano 流形 $X$ 与其 Landau–Ginzburg 镜像 $(Y, W)$，等价推广为 $D^\pi \mathcal{F}uk(X) \simeq \mathrm{MF}(Y, W)$（矩阵分解范畴）与 $D^b\mathrm{Coh}(X) \simeq D^\pi\mathcal{F}uk^\to(Y, W)$（Fukaya–Seidel 范畴）。
+> 其中右侧为镜像复流形 $X^\vee$ 上凝聚层的有界导出范畴（参看卷一第 17 章）。对于 Fano 流形 $X$ 与其 Landau–Ginzburg 镜像 $(Y, W)$，相应的猜想通常将单调 Fukaya 范畴按势值 $\lambda$ 分块，给出 $D^\pi \mathcal{F}uk(X)_\lambda \simeq \mathrm{MF}(Y, W-\lambda)$（对应临界值 $\lambda$ 的矩阵分解范畴）与 $D^b\mathrm{Coh}(X) \simeq D^\pi\mathcal{F}uk^\to(Y, W)$（Fukaya–Seidel 范畴）。
 
-HMS 在概念上蕴含了经典镜像对称：对式 (19.30) 两端取 Hochschild 上同调，辛侧的闭–开映射给出 $HH^*(\mathcal{F}uk(X)) \cong QH^*(X)$，而复侧的 Hochschild–Kostant–Rosenberg（HKR）同构结合 Calabi–Yau 体积形式 $\Omega$ 给出 $HH^*(D^b\mathrm{Coh}(X^\vee)) \cong \bigoplus_{p,q} H^q(X^\vee, \bigwedge^p T_{X^\vee}) \cong \bigoplus_{p,q} H^{n-p,q}(X^\vee)$，比较两侧次数得 $b_i(X) = \sum_{p+q=i} h^{n-p,q}(X^\vee)$，当 $n = 3$ 时即为 Hodge 菱形翻转 (19.15)。下面在最核心的紧致实例——二维环面（椭圆曲线）上给出显式核验。
+在 $A_\infty$ 增强层面，HMS 可给出经典镜像对称的数值检验。对式 (19.30) 两端取 Hochschild 上同调，若辛侧满足非退化性条件（开–闭映射的像包含量子上同调的单位元），则闭–开映射给出 $HH^*(\mathcal{F}uk(X)) \cong QH^*(X)$，而复侧的 Hochschild–Kostant–Rosenberg（HKR）同构结合 Calabi–Yau 体积形式 $\Omega$ 给出 $HH^*(D^b\mathrm{Coh}(X^\vee)) \cong \bigoplus_{p,q} H^q(X^\vee, \bigwedge^p T_{X^\vee}) \cong \bigoplus_{p,q} H^{n-p,q}(X^\vee)$，比较两侧次数得 $b_i(X) = \sum_{p+q=i} h^{n-p,q}(X^\vee)$，当 $n = 3$ 时即为 Hodge 菱形翻转 (19.15)。下面在最核心的紧致实例——二维环面（椭圆曲线）上给出显式核验。
 
 > [!IMPORTANT] 定理 19.17（Polishchuk–Zaslow 椭圆曲线同调镜像对称核验）
 > 设 A-侧为复化辛环面 $E_\rho \coloneqq ({\mathbb{R}}^2/{\mathbb{Z}}^2,\, \omega_{\mathbb{C}} = \rho\,\mathrm{d} x\wedge\mathrm{d} y)$（$\operatorname{Im}\rho > 0$），B-侧为复椭圆曲线 $E_\tau^\vee \coloneqq {\mathbb{C}}/({\mathbb{Z}} + \tau{\mathbb{Z}})$ 且镜像匹配 $\tau = \rho$。对 $k \in {\mathbb{Z}}$，令 A-侧拉格朗日斜线为 $L_k \coloneqq \{(x, -kx) \bmod {\mathbb{Z}}^2 : x \in {\mathbb{R}}/{\mathbb{Z}}\}$（配平凡平坦线丛），B-侧为度数 $k$ 的全纯线丛 ${\mathcal{L}}^{\otimes k}$（其中 ${\mathcal{L}}$ 以自守因子 $e^{-\pi i \tau - 2\pi i z}$ 定义，记 $k>0$ 时 $H^0(E_\tau^\vee, {\mathcal{L}}^{\otimes k})$ 的标准基为 $k$ 阶 Jacobi $\theta$-函数
@@ -533,7 +540,7 @@ $$
   = 2\Bigl(k - \tfrac{m}{2}\Bigr)^2 \ge 0.
 $$
 
-对一切 $k \in {\mathbb{Z}}$（除退化常三角形 $k=m=0$ 外），该行列式严格为正，表明沿边界逆时针依次经过 $A \xrightarrow{L_0} B \xrightarrow{L_1} C \xrightarrow{L_2} A$，每个 $\Delta_{k,m}$ 均代表唯一全纯三角形，欧氏面积为 $\operatorname{Area}(\Delta_{k,m}) = (k - \frac{m}{2})^2$。赋权 $\exp(2\pi i \rho \operatorname{Area}(\Delta_{k,m}))$ 并对 $k \in {\mathbb{Z}}$ 求和即得式 (19.31)：
+对一切 $k \in {\mathbb{Z}}$（除退化常三角形 $k=m=0$ 外），该行列式严格为正，表明沿边界逆时针依次经过 $A \xrightarrow{L_0} B \xrightarrow{L_1} C \xrightarrow{L_2} A$，每个 $\Delta_{k,m}$ 均代表唯一全纯三角形，欧氏面积为 $\operatorname{Area}(\Delta_{k,m}) = (k - \frac{m}{2})^2$。常三角形按标准分次与定向约定贡献 $1$（也可将中间直线略作平移后取极限）。赋权 $\exp(2\pi i \rho \operatorname{Area}(\Delta_{k,m}))$ 并对 $k \in {\mathbb{Z}}$ 求和即得式 (19.31)：
 
 $$
 m_2(q_0, p_0) = \sum_{m\in\{0,1\}} \left(\sum_{k\in{\mathbb{Z}}} e^{2\pi i \rho(k - m/2)^2}\right) r_m
@@ -629,7 +636,7 @@ assert [inst[d] for d in range(1, 5)] == [2875, 609250, 317206375, 242467530000]
 > [!NOTE] 镜像对称的四重等价网与全卷跨学科收束
 > 从二维拓扑场论到高阶范畴等价，镜像对称把辛几何、代数几何与数学物理编织成如下对偶图景：
 >
-> ![矢量示意图](./figures/tikz-65a05eb0aa.svg)
+> ![矢量示意图](./figures/tikz-6d9e8ffdf2.svg)
 >
 > 跨卷坐标与全卷收束：(1) 虚基本类的完美障碍理论直接调用卷四第 21 章的导出概形与余切复形，Dubrovin 平坦联络则回响本卷第 2 章可积系统零曲率结构；(2) Calabi–Yau 几何与 Fukaya $A_\infty$-范畴承接卷五第 18 章与第 21 章，B-侧凝聚层导出范畴衔接卷一第 17 章三角范畴与导出函子；(3) A/B-型拓扑扭曲与超对称局域化紧扣本卷第 15 章二维共形场论、第 17 章 Witten–Morse 理论以及第 18 章拓扑量子场论，形成现代数学物理的核心汇流点。
 
@@ -638,6 +645,6 @@ assert [inst[d] for d in range(1, 5)] == [2875, 609250, 317206375, 242467530000]
 1. **19.1** **[基础]**  设 $X = \mathbb{CP}^n$，$H \in H^2(\mathbb{CP}^n;{\mathbb{Z}})$ 为超平面类，$q$ 为对应直线类的 Novikov 变量。利用稳定映射模空间虚维数公式 (19.2)、除子公理与凸性，严格计算所有可能非零的三点零亏格 GW 不变量 $\langle H^a, H^b, H^c\rangle_{0,d}^{\mathbb{CP}^n}$，并证明其小量子上同调环满足代数同构 $QH^*(\mathbb{CP}^n) \cong {\mathbb{C}}[H, q]/(H^{n+1} - q)$。
 2. **19.2** **[基础]**  从初值 $N_1 = 1$ 出发，利用 Kontsevich 递推公式 (19.13) 完整手算 $\mathbb{CP}^2$ 上 $d = 2, 3, 4$ 次有理曲线条数 $N_2 = 1,\, N_3 = 12,\, N_4 = 620$，并结合射影平面上的曲线线性系维度解释 $N_1 = 1,\, N_2 = 1$ 与 $N_3 = 12$ 的经典代数几何含义。
 3. **19.3** **[进阶]**  对五次 Calabi–Yau 三维超曲面 $X_5 \subset \mathbb{CP}^4$，将基本周期 $\varpi_0(z)$、对数周期部 $\widetilde{\varpi}_1(z)$ 与镜像映射 $q(z)$ 显式展开至 $z^2$（及 $q^2$）阶。代入式 (19.23) 手算 $K_{ttt}(q)$ 至 $q^2$ 项，验证 $N_{0,2} = \frac{4876875}{8} = 609250 + \frac{2875}{8}$；再结合 Aspinwall–Morrison 多覆叠公式解释 $\frac{2875}{8}$ 的几何来源，并写出 $d=3$ 阶时 $N_{0,3}$ 与 $n_3, n_1$ 的精确关系。
-4. **19.4** **[进阶]**  从 $\mathbb{CP}^2$ 的环面扇射线 $v_1=(1,0),\, v_2=(0,1),\, v_3=(-1,-1)$ 与反射多面体 $\Delta^\circ = \operatorname{conv}\{v_1,v_2,v_3\}$ 出发，写出由 Hori–Vafa / Batyrev 构造给出的镜像 Landau–Ginzburg 超势 $W(x,y) = x + y + \frac{q}{xy}$（定义于 $({\mathbb{C}}^\times)^2$）。求出全部临界点并验证其非退化性与个数等于 $\chi(\mathbb{CP}^2) = 3$；进而计算 Jacobi（临界）环 $\mathrm{Jac}(W) = {\mathbb{C}}[x^{\pm 1}, y^{\pm 1}]/(x\partial_x W, y\partial_y W)$ 及其 Grothendieck 留数配对，证明其作为 Frobenius 代数同构于 $(QH^*(\mathbb{CP}^2), g)$。
-5. **19.5** **[挑战]**  在镜像椭圆曲线对 $(E_\rho, E_\tau^\vee)$（$\tau = \rho \in \mathbb{H}$）上，考虑斜率为 $0, -1, -2$ 的三条拉格朗日斜线 $L_0, L_1, L_2$ 以及全纯线丛 ${\mathcal{O}}, {\mathcal{L}}, {\mathcal{L}}^{\otimes 2}$（$\deg {\mathcal{L}} = 1$）。独立验证：(1) 各对线丛间的 $\operatorname{Ext}^i({\mathcal{L}}^{\otimes a}, {\mathcal{L}}^{\otimes b})$（$i=0,1$，$0\le a < b \le 2$）维数与对应拉格朗日交点数一致；(2) $\vartheta_{m,k}(z,\tau)$ 满足线丛 ${\mathcal{L}}^{\otimes k}$ 的准周期变换律；(3) 通过直接枚举万有覆叠 ${\mathbb{R}}^2$ 中以 $\widetilde{L}_0, \widetilde{L}_1, \widetilde{L}_2$ 为边的全纯三角形并验证正定向与面积公式，证明 $m_2$ 乘积系数精确给出 Jacobi $\theta$-恒等式 $\vartheta_{0,1}(z,\tau)^2 = \vartheta_{0,2}(0,\tau)\vartheta_{0,2}(z,\tau) + \vartheta_{1,2}(0,\tau)\vartheta_{1,2}(z,\tau)$。
-6. **19.6** **[编程]**  编写自包含 Python 程序（标准库 `fractions` 与 `sympy`），实现单参数加权射影 Calabi–Yau 三维超曲面 $X_d \subset \mathbb{WP}^4_{w_1,w_2,w_3,w_4,w_5}$（$d = \sum_{i=1}^5 w_i$）的统一 Picard–Fuchs 基本周期提取器。对全部四类光滑单参数超曲面 $X_5(1,1,1,1,1)$、$X_6(1,1,1,1,2)$、$X_8(1,1,1,1,4)$ 与 $X_{10}(1,1,1,2,5)$，分别验证 $\varpi_0(z) = \sum_{n\ge 0} \frac{(dn)!}{\prod_i (w_i n)!} z^n$ 满足四阶超几何 Picard–Fuchs 方程 $\bigl[\theta^4 - c z \prod_{j=1}^4(\theta+\alpha_j)\bigr]\varpi_0 = 0$，经由镜像映射 $q(z)$、Yukawa 耦合 $K_{ttt}(q)$ 与 Aspinwall–Morrison 剥离精确提取前四阶整数瞬子数 $n_1, n_2, n_3, n_4$，并以断言核验 $n_1, n_2$ 的精确值与整性。
+4. **19.4** **[进阶]**  从 $\mathbb{CP}^2$ 的环面扇射线 $v_1=(1,0),\, v_2=(0,1),\, v_3=(-1,-1)$ 与反射多面体 $\Delta^\circ = \operatorname{conv}\{v_1,v_2,v_3\}$ 出发，固定 $q\in{\mathbb{C}}^\times$，写出由 Hori–Vafa / Batyrev 构造给出的镜像 Landau–Ginzburg 超势 $W(x,y) = x + y + \frac{q}{xy}$（定义于 $({\mathbb{C}}^\times)^2$）。求出全部临界点并验证其非退化性与个数等于 $\chi(\mathbb{CP}^2) = 3$；进而计算 Jacobi（临界）环 $\mathrm{Jac}(W) = {\mathbb{C}}[x^{\pm 1}, y^{\pm 1}]/(x\partial_x W, y\partial_y W)$ 及其 Grothendieck 留数配对，证明其作为 Frobenius 代数同构于 $(QH^*(\mathbb{CP}^2), g)$。
+5. **19.5** **[挑战]**  在镜像椭圆曲线对 $(E_\rho, E_\tau^\vee)$（$\tau = \rho \in \mathbb{H}$）上，考虑斜率为 $0, -1, -2$ 的三条拉格朗日斜线 $L_0, L_1, L_2$ 以及全纯线丛 ${\mathcal{O}}, {\mathcal{L}}, {\mathcal{L}}^{\otimes 2}$（$\deg {\mathcal{L}} = 1$）。独立验证：(1) 当 $0\le a<b\le2$ 时，$\operatorname{Ext}^0({\mathcal{L}}^{\otimes a},{\mathcal{L}}^{\otimes b})$ 的维数与对应拉格朗日交点数一致，且 $\operatorname{Ext}^1$ 消失；(2) $\vartheta_{m,k}(z,\tau)$ 满足线丛 ${\mathcal{L}}^{\otimes k}$ 的准周期变换律；(3) 通过直接枚举万有覆叠 ${\mathbb{R}}^2$ 中以 $\widetilde{L}_0, \widetilde{L}_1, \widetilde{L}_2$ 为边的全纯三角形并验证正定向与面积公式，证明 $m_2$ 乘积系数精确给出 Jacobi $\theta$-恒等式 $\vartheta_{0,1}(z,\tau)^2 = \vartheta_{0,2}(0,\tau)\vartheta_{0,2}(z,\tau) + \vartheta_{1,2}(0,\tau)\vartheta_{1,2}(z,\tau)$。
+6. **19.6** **[编程]**  编写自包含 Python 程序（标准库 `fractions` 与 `sympy`），实现单参数加权射影 Calabi–Yau 三维超曲面 $X_d \subset \mathbb{WP}^4_{w_1,w_2,w_3,w_4,w_5}$（$d = \sum_{i=1}^5 w_i$）的统一 Picard–Fuchs 基本周期提取器。对以下四类光滑单参数超曲面 $X_5(1,1,1,1,1)$、$X_6(1,1,1,1,2)$、$X_8(1,1,1,1,4)$ 与 $X_{10}(1,1,1,2,5)$，分别验证 $\varpi_0(z) = \sum_{n\ge 0} \frac{(dn)!}{\prod_i (w_i n)!} z^n$ 满足四阶超几何 Picard–Fuchs 方程 $\bigl[\theta^4 - c z \prod_{j=1}^4(\theta+\alpha_j)\bigr]\varpi_0 = 0$，经由镜像映射 $q(z)$、Yukawa 耦合 $K_{ttt}(q)$ 与 Aspinwall–Morrison 剥离精确提取前四阶整数瞬子数 $n_1, n_2, n_3, n_4$，并以断言核验 $n_1, n_2$ 的精确值与整性。

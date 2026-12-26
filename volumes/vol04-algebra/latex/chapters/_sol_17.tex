@@ -50,7 +50,7 @@
   \[ w_\lambda = \bigl(1,\ \lambda,\ 2/\lambda,\ 5 - \lambda^2\bigr), \]
   最后一个方程化为 $\lambda^4 - 5\lambda^2 + 4 = 0$，成立。四个特征值互异，各特征空间一维，故 $\ev_p$ 正是 $\lambda = x(p)$ 时的 $w_\lambda$，且 $y(p) = 2/\lambda$；验证 $w_\lambda m_y = (2/\lambda)w_\lambda$ 同样归结为 $\lambda^4 - 5\lambda^2 + 4 = 0$。由命题~\ref{prop:ch19-eigen}，每个特征值都来自 $V(I)$ 中的点，于是
   \[ V(I) = \{(1, 2),\ (2, 1),\ (-1, -2),\ (-2, -1)\}. \]
-  核对：$2x + y^3 - 5y = g_3 \in I$，$y^4 - 5y^2 + 4 = yg_3 - 2g_2 \in I$。记 $J$ 为这两个元素生成的理想。lex 下它们的首单项式 $x$ 与 $y^4$ 互素，由乘积判据（习题~16.4(a) 与定理~\ref{thm:ch19-buchberger-criterion}）它们构成 $J$ 的 Gröbner 基，标准单项式为 $1, y, y^2, y^3$；于是 $J \subseteq I$ 且 $\dim_\C\C[x, y]/J = 4 = \dim_\C\C[x, y]/I$，故 $J = I$，题中所给确是 $I$ 的 lex Gröbner 基。由 $y^4 - 5y^2 + 4 = (y^2 - 1)(y^2 - 4)$ 得 $y \in \{\pm1, \pm2\}$，再由 $x = (5y - y^3)/2$ 得 $V(I)$ 含于上面四点之中；而这四点都满足 $x^2 + y^2 = 5$、$xy = 2$，两种方法结果相同。$|V(I)| = 4 = \dim_\C\C[x, y]/I$，与 $I$ 是根理想一致。
+  核对：$2x + y^3 - 5y = g_3 \in I$，$y^4 - 5y^2 + 4 = yg_3 - 2g_2 \in I$。记 $J$ 为这两个元素生成的理想。lex 下它们的首单项式 $x$ 与 $y^4$ 互素，由乘积判据（习题~17.4(a) 与定理~\ref{thm:ch19-buchberger-criterion}）它们构成 $J$ 的 Gröbner 基，标准单项式为 $1, y, y^2, y^3$；于是 $J \subseteq I$ 且 $\dim_\C\C[x, y]/J = 4 = \dim_\C\C[x, y]/I$，故 $J = I$，题中所给确是 $I$ 的 lex Gröbner 基。由 $y^4 - 5y^2 + 4 = (y^2 - 1)(y^2 - 4)$ 得 $y \in \{\pm1, \pm2\}$，再由 $x = (5y - y^3)/2$ 得 $V(I)$ 含于上面四点之中；而这四点都满足 $x^2 + y^2 = 5$、$xy = 2$，两种方法结果相同。$|V(I)| = 4 = \dim_\C\C[x, y]/I$，与 $I$ 是根理想一致。
 \end{solution}
 
 \begin{solution}[17.4]
@@ -62,7 +62,7 @@
 
   \textbf{(c)} 记 $D = d_1\cdots d_n$。设 $p_1, \dots, p_N \in V(I)$ 互异。$g \in I$ 时 $g(p_j) = 0$，故 $\ev_{p_j} : S/I \to k$，$[g] \mapsto g(p_j)$ 是定义良好的线性泛函。对 $i \ne j$ 取坐标 $l$ 使 $p_{i,l} \ne p_{j,l}$，令
   \[ \textstyle h_j = \prod_{i \ne j}\dfrac{x_l - p_{i,l}}{p_{j,l} - p_{i,l}}\quad(l = l(i, j)), \]
-  则 $h_j(p_i) = \delta_{ij}$。若 $\sum_jc_j\ev_{p_j} = 0$，作用在 $[h_i]$ 上得 $c_i = 0$。所以 $\ev_{p_1}, \dots, \ev_{p_N}$ 在 $(S/I)^*$ 中线性无关，$N \le \dim_k(S/I)^* = D$。这对 $V(I)$ 的任意有限子集成立，故 $V(I)$ 有限且 $|V(I)| \le D$。论证不用 $k$ 代数闭。由于 $d_i = \deg\LM(f_i) \le \deg f_i$，这在本题情形下证明了第~16.2 节所说的 Bézout 型上界 $\prod_i\deg f_i$（单项式序为分次序时 $d_i = \deg f_i$）。在 $k$ 代数闭的假设下，上界可以达到：$\Char k \nmid d_i$ 时取 $f_i = x_i^{d_i} - 1$，$V(I)$ 由各坐标取遍 $d_i$ 次单位根的 $D$ 个点组成；也可以严格：$d_i$ 不全为 $1$ 时取 $f_i = x_i^{d_i}$，$V(I) = \{0\}$ 只有一个点，此时 $I$ 不是根理想。
+  则 $h_j(p_i) = \delta_{ij}$。若 $\sum_jc_j\ev_{p_j} = 0$，作用在 $[h_i]$ 上得 $c_i = 0$。所以 $\ev_{p_1}, \dots, \ev_{p_N}$ 在 $(S/I)^*$ 中线性无关，$N \le \dim_k(S/I)^* = D$。这对 $V(I)$ 的任意有限子集成立，故 $V(I)$ 有限且 $|V(I)| \le D$。论证不用 $k$ 代数闭。由于 $d_i = \deg\LM(f_i) \le \deg f_i$，这在本题情形下证明了第~17.2 节所说的 Bézout 型上界 $\prod_i\deg f_i$（单项式序为分次序时 $d_i = \deg f_i$）。在 $k$ 代数闭的假设下，上界可以达到：$\Char k \nmid d_i$ 时取 $f_i = x_i^{d_i} - 1$，$V(I)$ 由各坐标取遍 $d_i$ 次单位根的 $D$ 个点组成；也可以严格：$d_i$ 不全为 $1$ 时取 $f_i = x_i^{d_i}$，$V(I) = \{0\}$ 只有一个点，此时 $I$ 不是根理想。
 \end{solution}
 
 \begin{solution}[17.5]
@@ -74,7 +74,7 @@ from functools import reduce
 from itertools import combinations
 from math import comb
 from operator import mul
-from sympy import symbols, Poly, ZZ, discriminant, factor_list, primerange
+from sympy import symbols, Poly, ZZ, discriminant, factor_list, primerange, nextprime
 
 x = symbols('x')
 rng = random.Random(19)
@@ -128,7 +128,9 @@ def lift_all(f, fs, p, k):  # 逐个剥离第一个因子
 
 def zassenhaus(f, p=None):
     D, B = discriminant(f.as_expr(), x), max(abs(c) for c in f.all_coeffs()[1:])
-    p = p or next(q for q in primerange(3, 10**4) if D % q)
+    if p is None:
+        p = 3
+        while D % p == 0: p = nextprime(p)
     fs = factor_mod(f.as_expr(), p); r = len(fs)
     ms = {sum(fs[i].degree() for i in S) for s in range(1, r) for S in combinations(range(r), s)}
     C = max([comb(m, j) * (1 + B)**j for m in ms for j in range(m + 1)], default=1)
@@ -163,7 +165,7 @@ check(f, 23)
 
   (a) $x^4 + 1$：模 $9$ 的提升为 $x^2 + 4x - 1$ 与 $x^2 - 4x - 1$；系数界 $C = 4$，$p^k = 9$，与例~\ref{ex:ch19-zassenhaus} 相同；两个单元子集试除都失败（\texttt{tried=2}），输出 $x^4 + 1$ 本身，即它在 $\Z[x]$ 中不可约。$x^4 + 4$：模 $9$ 的提升为 $x^2 \pm 2x + 2$，与例中相同；这里 $B = 4$，$C = \binom22 5^2 = 25$，脚本提升到 $p^k = 81$，所得提升仍是 $x^2 \pm 2x + 2$（它们是 $\Z[x]$ 中的真因子，由提升的唯一性，模 $3^k$ 的提升就是它们模 $3^k$ 的约化，$k \ge 2$ 时取对称代表即为它们本身），第一次试除即成功（\texttt{tried=1}）。
 
-  (b) 八次多项式 $x^8 + 3x^6 + 2x^5 - x^4 + 6x^3 - 2x^2 + 3$ 的判别式为 $-222192612096$，被 $3$ 整除（$x^2 + 3$ 的判别式是 $-12$），脚本取 $p = 5$。模 $5$ 有 $r = 4$ 个因子：$x^2 + 3$ 与 $x^3 + x + 1$ 模 $5$ 仍不可约，而 $x^3 - x + 1 \equiv (x + 2)(x^2 + 3x + 3)$。$C = 7^7 = 823543$，$p^k = 5^9 = 1953125$；后两个模 $5$ 因子的提升为 $x + 942522$ 与 $x^2 - 942522x + 64233$，系数很大，都不是 $\Z[x]$ 中的因子，它们的乘积才给出 $x^3 - x + 1$。共试除 $7$ 次，得到 $(x^2 + 3)(x^3 + x + 1)(x^3 - x + 1)$。对 $x^4 - 10x^2 + 1$，判别式 $147456 = 2^{14}3^2$，$p = 5$，$r = 2$，$C = 121$，$p^k = 625$，提升为 $x^2 + 213$ 与 $x^2 - 223$（乘积 $x^4 - 10x^2 - 47499$，模 $625$ 同余于 $f$），两次试除失败，故 $f$ 不可约。
+  (b) 八次多项式 $x^8 + 3x^6 + 2x^5 - x^4 + 6x^3 - 2x^2 + 3$ 的判别式为 $-222192612096$，被 $3$ 整除（$x^2 + 3$ 的判别式是 $-12$），脚本取 $p = 5$。模 $5$ 有 $r = 4$ 个因子：$x^2 + 3$ 与 $x^3 + x + 1$ 模 $5$ 仍不可约，而 $x^3 - x + 1 \equiv (x + 2)(x^2 + 3x + 3)$。$C = 7^7 = 823543$，$p^k = 5^9 = 1953125$；后两个模 $5$ 因子的提升为 $x + 942522$ 与 $x^2 - 942522x + 64233$，系数很大，都不是 $\Z[x]$ 中的因子，把乘积的系数模 $5^9$ 取对称代表才得到 $x^3 - x + 1$。共试除 $7$ 次，得到 $(x^2 + 3)(x^3 + x + 1)(x^3 - x + 1)$。对 $x^4 - 10x^2 + 1$，判别式 $147456 = 2^{14}3^2$，$p = 5$，$r = 2$，$C = 121$，$p^k = 625$，提升为 $x^2 + 213$ 与 $x^2 - 223$（乘积 $x^4 - 10x^2 - 47499$，模 $625$ 同余于 $f$），两次试除失败，故 $f$ 不可约。
 
   (c) 在 $5 \le p < 200$ 的 $44$ 个素数中，模 $p$ 的不可约因子个数为 $2$ 的有 $36$ 个，为 $4$ 的有 $8$ 个（$p = 23, 47, 71, 73, 97, 167, 191, 193$），从未出现 $1$ 或 $3$。原因如下。由恒等式
   \[ \begin{aligned} f &= (x^2 - 1)^2 - 8x^2 = (x^2 + 1)^2 - 12x^2 \\ &= (x^2 - 5)^2 - 24, \end{aligned} \]
@@ -188,7 +190,7 @@ check(f, 23)
   \textbf{(c)} 记 $I = (f_1, f_2)$，其中 $f_1 = x^2 y$，$f_2 = xy^2 - x^2$。先计算关于 $x$ 的逐次商（注意 $xy^3 = y f_2 + f_1 \in I$ 且 $x^3 = y f_1 - x f_2 \in I$）：
   \begin{itemize}[leftmargin=1.6em]
     \item \emph{$I : x$}：显有 $x - y^2 = -f_2/x \in I : x$ 及 $y^3 = (xy^3)/x \in I : x$。反之若 $xh = a f_1 + b f_2$，则 $x \mid (a x^2 y + b(xy^2 - x^2))$，消去 $x$ 得 $h = a xy + b(y^2 - x)$。又 $xy = y(x - y^2) + y^3 \in (x - y^2, y^3)$，故 $I : x = (x - y^2, y^3)$（它已是 lex 下 $x > y$ 的约化 Gr\"obner 基）。
-    \item \emph{$I : x^2$}：由 $x^2 \cdot y = f_1 \in I$ 与 $x^2 \cdot x = x^3 \in I$ 知 $x, y \in I : x^2$；而 $1 \notin I : x^2$（因为 $x^2 \notin I$：$f_1, f_2$ 的每一项次数至少为 $3$）。极大理想 $(x, y)$ 无真上理想，故 $I : x^2 = (x, y)$。
+    \item \emph{$I : x^2$}：由 $x^2 \cdot y = f_1 \in I$ 与 $x^2 \cdot x = x^3 \in I$ 知 $x, y \in I : x^2$；而 $1 \notin I : x^2$（由上一步，$S/(I:x)\cong k[y]/(y^3)$ 中 $x$ 的像为 $y^2\ne0$，故 $x\notin I:x$，即 $x^2\notin I$）。极大理想 $(x, y)$ 无真上理想，故 $I : x^2 = (x, y)$。
     \item \emph{$I : x^3$}：因 $x^3 = y f_1 - x f_2 \in I$，立得 $1 \in I : x^3$，故 $I : x^3 = (1)$，此后稳定，于是 $I : x^\infty = (1)$。
   \end{itemize}
   再计算关于 $y$ 的逐次商：
@@ -199,5 +201,5 @@ check(f, 23)
   \end{itemize}
   用 (a) 验证：在 $k[t, x, y]$ 中取 lex（$t > x > y$）。对 $g = x$，$J_x = (x^2 y, xy^2 - x^2, 1 - tx)$ 中由 $x^3 \in I$ 得 $1 = t^3 x^3 + (1 - t^3 x^3) \in J_x$，故消元理想 $J_x \cap k[x, y] = (1) = I : x^\infty$。对 $g = y$，$J_y = (x^2 y, xy^2 - x^2, 1 - ty)$ 中由 $xy^3 \in I$ 得 $x = t^3(xy^3) + (1 - t^3 y^3)x \in J_y$，从而 $J_y = (x, 1 - ty)$（首单项式 $x$ 与 $ty$ 互素，由乘积判据已构成 Gr\"obner 基），由定理~\ref{thm:ch19-elimination} 得 $J_y \cap k[x, y] = (x) = I : y^\infty$。
 
-  几何验证：方程 $x^2 y = 0$ 与 $x(y^2 - x) = 0$ 若 $x \ne 0$，则 $y = 0$ 继而 $x = 0$，矛盾；故 $V(I) = V(x)$（$y$ 轴，并在原点处带有嵌入分支）。因此 $V(I) \setminus V(x) = \emptyset$，匹配 $I : x^\infty = (1)$；而 $V(I) \setminus V(y) = V(x) \setminus \{(0, 0)\}$ 的 Zariski 闭包仍为 $V(x)$，匹配 $I : y^\infty = (x)$（饱和恰剥离了原点处的嵌入分支）。
+  几何验证（在代数闭域上）：方程 $x^2 y = 0$ 与 $x(y^2 - x) = 0$ 若 $x \ne 0$，则 $y = 0$ 继而 $x = 0$，矛盾；故 $V(I) = V(x)$（$y$ 轴，并在原点处带有嵌入分支）。因此 $V(I) \setminus V(x) = \emptyset$，匹配 $I : x^\infty = (1)$；而 $V(I) \setminus V(y) = V(x) \setminus \{(0, 0)\}$ 的 Zariski 闭包仍为 $V(x)$，匹配 $I : y^\infty = (x)$（饱和恰剥离了原点处的嵌入分支）。
 \end{solution}

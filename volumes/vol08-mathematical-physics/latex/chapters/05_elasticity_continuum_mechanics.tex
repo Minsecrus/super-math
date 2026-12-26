@@ -61,7 +61,7 @@
 \end{align}
 
 \begin{theorem}[Cauchy 四面体定理、应力对称性与 Piola 变换]\label{thm:ch5-cauchy-tetrahedron}
-  \idxtarget{idx:ch5-cauchy-stress-tensor}\idxtarget{idx:ch5-piola-kirchhoff-stress}设 $\rho, v, b$ 连续，面力 $t(x, n)$ 关于 $x$ 连续可微且关于 $n \in \mathbb{S}^2$ 连续，并满足 \eqref{eq:ch5-lin-mom}--\eqref{eq:ch5-ang-mom}。则：
+  \idxtarget{idx:ch5-cauchy-stress-tensor}\idxtarget{idx:ch5-piola-kirchhoff-stress}设 $\rho, v$ 连续可微、$b$ 连续，面力 $t(x, n)$ 关于 $x$ 连续可微且关于 $n \in \mathbb{S}^2$ 连续，并满足 \eqref{eq:ch5-lin-mom}--\eqref{eq:ch5-ang-mom}。则：
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
     \item \textbf{Cauchy 应力张量}：存在唯一张量场 $\sigma : \Omega_t \to \R^{3\times 3}$，称为\term{Cauchy 应力张量}（Cauchy stress tensor），使 $t(x, n) = \sigma(x) n$（$\forall (x, n) \in \Omega_t \times \mathbb{S}^2$）；局部动量方程为 $\rho \dot{v} = \divv_x \sigma + \rho b$（其中 $(\divv_x \sigma)_i \coloneqq \sum_j \partial_{x_j}\sigma_{ij}$，$\dot{v} = \partial_t v + (v\cdot\nabla_x)v$）。
     \item \textbf{对称性}：角动量守恒 \eqref{eq:ch5-ang-mom} 等价于 $\sigma(x)^\top = \sigma(x)$。
@@ -230,7 +230,7 @@
 \begin{proposition}[P/S 弹性体波分解与 Rayleigh 表面波]\label{prop:ch5-elastic-waves}
   \idxtarget{idx:ch5-rayleigh-surface-wave}设均匀各向同性弹性体满足 $\rho > 0$、$\mu > 0$、$3\lambda + 2\mu > 0$。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{体波分解}：作 Helmholtz 分解 $u = \nabla\phi + \curl\psi$（$\divv\psi = 0$），则 \eqref{eq:ch5-dyn-nl} 解耦为 $\partial_t^2\phi = c_P^2\Delta\phi$ 与 $\partial_t^2\psi = c_S^2\Delta\psi$，对应无旋纵波（\term{P 波}）与等容横波（\term{S 波}），波速与速比为
+    \item \textbf{体波分解}：在全空间取适当衰减的 Helmholtz 分解 $u = \nabla\phi + \curl\psi$（$\divv\psi = 0$），则 \eqref{eq:ch5-dyn-nl} 解耦为 $\partial_t^2\phi = c_P^2\Delta\phi$ 与 $\partial_t^2\psi = c_S^2\Delta\psi$，对应无旋纵波（\term{P 波}）与等容横波（\term{S 波}），波速与速比为
     \[
       c_P \coloneqq \sqrt{\frac{\lambda + 2\mu}{\rho}} > c_S \coloneqq \sqrt{\frac{\mu}{\rho}}, \qquad
       \kappa \coloneqq \frac{c_S}{c_P} = \sqrt{\frac{1 - 2\nu}{2(1 - \nu)}} \in \Bigl(0, \frac{\sqrt{3}}{2}\Bigr).
@@ -244,7 +244,7 @@
 \end{proposition}
 
 \begin{proof}
-  \textbf{(1)} 将 $u = \nabla\phi + \curl\psi$ 代入 \eqref{eq:ch5-dyn-nl}，利用 $\divv(\curl\psi) = 0$、$\curl(\nabla\phi) = 0$ 及 $-\curl(\curl(\curl\psi)) = \curl(\Delta\psi)$，得 $\nabla(\rho\partial_t^2\phi - (\lambda + 2\mu)\Delta\phi) + \curl(\rho\partial_t^2\psi - \mu\Delta\psi) = 0$，即解耦为两波动方程。由 $3\lambda + 2\mu > 0$ 得 $\lambda + 2\mu > \frac{4}{3}\mu$，故 $\kappa^2 < \frac{3}{4}$。
+  \textbf{(1)} 将 $u = \nabla\phi + \curl\psi$ 代入 \eqref{eq:ch5-dyn-nl}，利用 $\divv(\curl\psi) = 0$、$\curl(\nabla\phi) = 0$ 及 $-\curl(\curl(\curl\psi)) = \curl(\Delta\psi)$，得 $\nabla(\rho\partial_t^2\phi - (\lambda + 2\mu)\Delta\phi) + \curl(\rho\partial_t^2\psi - \mu\Delta\psi) = 0$，由全空间衰减条件下 Helmholtz 分解的唯一性，梯度项与旋度项分别为零。再用 $\divv\psi=0$ 和衰减条件即得两波动方程。由 $3\lambda + 2\mu > 0$ 得 $\lambda + 2\mu > \frac{4}{3}\mu$，故 $\kappa^2 < \frac{3}{4}$。
 
   \textbf{(2)} 设波数 $k > 0$，取势函数 $\phi = A e^{-q_P z} e^{ik(x - ct)}$ 与 $\psi = (0, B e^{-q_S z} e^{ik(x - ct)}, 0)$，其中 $q_P \coloneqq k\sqrt{1 - c^2/c_P^2} > 0$、$q_S \coloneqq k\sqrt{1 - c^2/c_S^2} > 0$。于是 $u_x = \partial_x\phi - \partial_z\psi_y$、$u_z = \partial_z\phi + \partial_x\psi_y$，在 $z = 0$ 处算得
   \begin{align*}
@@ -293,14 +293,14 @@
       \text{凸性} \implies \text{多凸性} \implies \text{拟凸性} \implies \text{秩一凸性},
     \]
     且当 $m \ge 3, n \ge 2$ 时三个逆命题均严格不成立。
-    \item \textbf{经典凸性的失效}：不存在同时满足材质客观性 $W(Q F) = W(F)$（$\forall Q \in \SO(3)$）与体积坍缩禁则 \eqref{eq:ch5-blowup} 的凸函数 $W : \R^{3\times 3} \to \R \cup \{+\infty\}$（除非 $W \equiv +\infty$）；此外经典凸性亦禁止弹性屈曲中的非唯一解。
+    \item \textbf{经典凸性的失效}：不存在同时满足材质客观性 $W(Q F) = W(F)$（$\forall Q \in \SO(3)$）与体积坍缩禁则 \eqref{eq:ch5-blowup} 的凸函数 $W : \R^{3\times 3} \to \R \cup \{+\infty\}$（除非 $W \equiv +\infty$）；此外，在凸的容许类上，凸总势能的极小元若不唯一，则其间整条线段也由极小元组成。
   \end{enumerate}
 \end{theorem}
 
 \begin{proof}
   \textbf{(1)} “凸 $\implies$ 多凸”取 $g(F, H, \delta) \coloneqq W(F)$ 即得。“多凸 $\implies$ 拟凸”：对有限值凸函数 $g$，在 $M_0 \coloneqq (F_0, \operatorname{cof} F_0, \det F_0)$ 处取支撑仿射泛函 $L$ 使 $g(M) \ge g(M_0) + \langle L, M - M_0\rangle$。记 $M(X) \coloneqq (F_0 + \nabla\psi, \operatorname{cof}(F_0 + \nabla\psi), \det(F_0 + \nabla\psi))$（$\psi \in C_c^\infty(D; \R^3)$），由引理~\ref{lem:ch5-null-lagrangians}(1) 的零拉格朗日量性质知 $\frac{1}{|D|}\int_D M\,\dd X = M_0$，积分即得 $\frac{1}{|D|}\int_D W(F_0 + \nabla\psi)\,\dd X \ge W(F_0)$。
 
-  “拟凸 $\implies$ 秩一凸”：固定 $F$、$a, b$（$|b| = 1$）与 $\theta \in (0, 1)$，记 $F_1 \coloneqq F + (1-\theta)a\otimes b$、$F_2 \coloneqq F - \theta a\otimes b$，故 $F = \theta F_1 + (1-\theta)F_2$。在单位立方体 $D$ 上取沿 $b$ 方向周期 $\varepsilon$ 的一维锯齿函数 $s_\varepsilon(X\cdot b)$（导数在体积比 $\theta$ 与 $1-\theta$ 的层内分别取 $1-\theta$ 与 $-\theta$，$|s_\varepsilon| \le \varepsilon$），乘以边界截断 $\eta_\delta \in C_c^\infty(D; [0, 1])$（距 $\partial D$ 大于 $\delta$ 处恒为 $1$），令 $\psi_{\varepsilon,\delta} \coloneqq \eta_\delta s_\varepsilon(X\cdot b) a$。先令 $\varepsilon \to 0^+$ 再令 $\delta \to 0^+$，误差梯度 $s_\varepsilon a\otimes\nabla\eta_\delta = O(\varepsilon/\delta) \to 0$，由拟凸性与控制收敛得 $W(F) \le \theta W(F_1) + (1-\theta) W(F_2)$。
+  “拟凸 $\implies$ 秩一凸”：固定 $F$、$a, b$（$|b| = 1$）与 $\theta \in (0, 1)$，记 $F_1 \coloneqq F + (1-\theta)a\otimes b$、$F_2 \coloneqq F - \theta a\otimes b$，故 $F = \theta F_1 + (1-\theta)F_2$。在单位立方体 $D$ 上取沿 $b$ 方向周期 $\varepsilon$ 的一维锯齿函数 $s_\varepsilon(X\cdot b)$（导数在体积比 $\theta$ 与 $1-\theta$ 的层内分别取 $1-\theta$ 与 $-\theta$，$|s_\varepsilon| \le \varepsilon$），乘以边界截断 $\eta_\delta \in C_c^\infty(D; [0, 1])$（距 $\partial D$ 大于 $\delta$ 处恒为 $1$），令 $\psi_{\varepsilon,\delta} \coloneqq \eta_\delta s_\varepsilon(X\cdot b) a$。先令 $\varepsilon \to 0^+$ 再令 $\delta \to 0^+$，误差梯度 $s_\varepsilon a\otimes\nabla\eta_\delta = O(\varepsilon/\delta) \to 0$，对锯齿函数先磨光再取极限以应用拟凸性。由内层的周期平均与边界层的 $O(\delta)$ 积分界得 $W(F) \le \theta W(F_1) + (1-\theta) W(F_2)$。
 
   逆命题不成立：$\det F$ 多凸而非凸；Alibert--Dacorogna--Marcellini 型多项式给出拟凸而非多凸之例；当 $m \ge 3, n \ge 2$ 时，\v{S}ver\'ak 在三维子空间 $L \coloneqq \{\bigl(\begin{smallmatrix} r & 0 \\ 0 & s \\ t & t \end{smallmatrix}\bigr) : r, s, t \in \R\} \subset \R^{3\times 2}$ 上取三次型 $g_0(r, s, t) \coloneqq -r s t$（因 $L$ 中任意秩一矩阵至少有两个参数为零，故 $g_0$ 沿 $L$ 中秩一方向仿射），构造四次多项式 $W(F) = g_0(P_L F) + \varepsilon(|F|^2 + |F|^4) + k|F - P_L F|^2$，对适当 $\varepsilon \ll 1 \ll k$ 证明其全局秩一凸，但在周期映射 $\psi(x_1, x_2) = \frac{1}{2\pi}(\sin 2\pi x_1, \sin 2\pi x_2, \sin 2\pi(x_1 + x_2))$ 上 $\int_{[0,1]^2} g_0(\nabla\psi)\,\dd x = -\frac{1}{4} < 0$，破坏拟凸性。
 
@@ -319,7 +319,7 @@
       \det F &= \frac{1}{3}\operatorname{Div}_X\bigl((\operatorname{cof} F)^\top \varphi\bigr)
       = \operatorname{Div}_X\bigl(\varphi_1 (\operatorname{cof} F)_{1\cdot}\bigr).
     \end{align*}
-    故 $\int_\Omega \operatorname{cof}(\nabla\varphi)\,\dd X$ 与 $\int_\Omega \det(\nabla\varphi)\,\dd X$ 仅依赖于 $\varphi|_{\partial\Omega}$。
+    故在形变光滑至边界时，$\int_\Omega \operatorname{cof}(\nabla\varphi)\,\dd X$ 与 $\int_\Omega \det(\nabla\varphi)\,\dd X$ 仅依赖于 $\varphi|_{\partial\Omega}$。
     \item \textbf{弱连续性}：设 $p \ge 2$，序列 $\varphi_m \rightharpoonup \varphi$ 于 $W^{1,p}(\Omega; \R^3)$。若 $\operatorname{cof}\nabla\varphi_m \rightharpoonup H$ 于 $L^q(\Omega; \R^{3\times 3})$（$q \ge \frac{p}{p-1}$ 且 $q \ge \frac{3}{2}$），且 $\det\nabla\varphi_m \rightharpoonup \delta$ 于 $L^r(\Omega)$（$r > 1$），则 $H = \operatorname{cof}\nabla\varphi$ 且 $\delta = \det\nabla\varphi$ a.e. 于 $\Omega$。
   \end{enumerate}
 \end{lemma}
@@ -327,9 +327,9 @@
 \begin{proof}
   \textbf{(1)} 展开散度后，二阶导数项因对称性与反对称性缩并为零，余下即 $(\operatorname{cof} F)_{i\alpha}$；结合 Piola 恒等式（命题~\ref{prop:ch5-polar-nanson}(3)）即得 $\det F$ 的散度表示。
 
-  \textbf{(2)} 回调卷三第~20 章的 div--curl 补偿紧性引理：每个 $2\times 2$ 余因子子式均可表为无旋场与无散场的内积，如 $\partial_2\varphi_{m,2}\partial_3\varphi_{m,3} - \partial_3\varphi_{m,2}\partial_2\varphi_{m,3} = u_m \cdot w_m$，其中 $u_m \coloneqq \nabla\varphi_{m,2}$ 满足 $\curl_X u_m = 0$、$w_m \coloneqq (0, \partial_3\varphi_{m,3}, -\partial_2\varphi_{m,3})$ 满足 $\divv_X w_m = 0$。当 $p > 2$ 时由 div--curl 引理即得 $u_m\cdot w_m \to u\cdot w$ 于 $\mathcal{D}'(\Omega)$（当 $p = 2$ 时，由 Rellich--Kondrachov 紧嵌入 $\varphi_m \to \varphi$ 强收敛于 $L^2$，结合 (1) 的散度分部积分同样得 $\operatorname{cof}\nabla\varphi_m \to \operatorname{cof}\nabla\varphi$ 于 $\mathcal{D}'(\Omega)$），由分布极限唯一性知 $H = \operatorname{cof}\nabla\varphi$。
+  \textbf{(2)} 回调卷三第~20 章的 div--curl 补偿紧性引理：每个 $2\times 2$ 余因子子式均可表为无旋场与无散场的内积，如 $\partial_2\varphi_{m,2}\partial_3\varphi_{m,3} - \partial_3\varphi_{m,2}\partial_2\varphi_{m,3} = u_m \cdot w_m$，其中 $u_m \coloneqq \nabla\varphi_{m,2}$ 满足 $\curl_X u_m = 0$、$w_m \coloneqq (0, \partial_3\varphi_{m,3}, -\partial_2\varphi_{m,3})$ 满足 $\divv_X w_m = 0$。当 $p > 2$ 时由 div--curl 引理即得 $u_m\cdot w_m \to u\cdot w$ 于 $\mathcal{D}'(\Omega)$（当 $p = 2$ 时，由 Rellich--Kondrachov 紧嵌入 $\varphi_m \to \varphi$ 强收敛于 $L^2_{\mathrm{loc}}(\Omega)$，结合 (1) 的散度分部积分同样得 $\operatorname{cof}\nabla\varphi_m \to \operatorname{cof}\nabla\varphi$ 于 $\mathcal{D}'(\Omega)$），由分布极限唯一性知 $H = \operatorname{cof}\nabla\varphi$。
 
-  对行列式，取无旋场 $U_m \coloneqq \nabla\varphi_{m,1}$ 与无散场 $W_m \coloneqq (\operatorname{cof}\nabla\varphi_m)_{1\cdot}$（由 Piola 恒等式分布无散）。因 $p \ge 2$ 且 $q \ge \frac{3}{2}$ 蕴含共轭指标 $q' \le 3 < 6 = p^*$，故 Sobolev 紧嵌入给出 $\varphi_{m,1} \to \varphi_1$ 强收敛于 $L^{q'}(\Omega)$。对任意 $\eta \in C_c^\infty(\Omega)$ 分部积分：
+  对行列式，取无旋场 $U_m \coloneqq \nabla\varphi_{m,1}$ 与无散场 $W_m \coloneqq (\operatorname{cof}\nabla\varphi_m)_{1\cdot}$（由 Piola 恒等式分布无散）。因 $q\ge p/(p-1)$，有 $q'\le p$，故局部紧嵌入给出 $\varphi_{m,1} \to \varphi_1$ 强收敛于 $L^{q'}_{\mathrm{loc}}(\Omega)$。对任意 $\eta \in C_c^\infty(\Omega)$，以 $\eta\varphi_{m,1}\in W^{1,q'}_0(\Omega)$ 测试 $W_m$ 的无散条件并分部积分：
   \[
     \int_\Omega (\det\nabla\varphi_m)\,\eta\,\dd X
     = -\int_\Omega \varphi_{m,1}\,(\operatorname{cof}\nabla\varphi_m)_{1\cdot}\cdot\nabla\eta\,\dd X
@@ -353,13 +353,13 @@
   将 $g$ 在 $\delta \le 0$ 时延拓为 $+\infty$，得 $\R^{19}$ 上非负下半连续凸函数。对弱收敛序列 $(\nabla\varphi_m, \operatorname{cof}\nabla\varphi_m, \det\nabla\varphi_m)$ 施用 Mazur 引理转化为凸组合强收敛，再由 Fatou 引理及 $g$ 的凸性与下半连续性得 $\int_\Omega g(\nabla\varphi^*, \operatorname{cof}\nabla\varphi^*, \det\nabla\varphi^*)\,\dd X \le \liminf_{m\to\infty}\int_\Omega W(\nabla\varphi_m)\,\dd X$。结合外力项弱连续性得 $I(\varphi^*) \le m_0 < +\infty$，由此 $g < +\infty$ a.e. 推出 $\det\nabla\varphi^* > 0$ a.e.，故 $\varphi^* \in \mathcal{A}$ 为极小元。
 \end{proof}
 
-当晶体发生固态相变（如形状记忆合金的奥氏体—马氏体转变）时，势能具多个旋转不变势井而丧失拟凸性，极小化序列可能失去强收敛性并形成精细空间振荡微结构。
+当晶体发生固态相变（如形状记忆合金的奥氏体—马氏体转变）时，势能具多个旋转不变势井，可能丧失拟凸性，极小化序列可能失去强收敛性并形成精细空间振荡微结构。
 
 \begin{example}[马氏体相变双井势与 Young 测度层状微结构]\label{ex:ch5-eg3}
-  设两马氏体变体 $U_1, U_2 \in \Sym^+(3)$，客观双井势能 $W \ge 0$ 满足 $W(F) = 0 \iff F \in K \coloneqq \SO(3) U_1 \cup \SO(3) U_2$。
+  设两马氏体变体 $U_1, U_2 \in \Sym^+(3)$，设 $f_0=0$，客观双井势能 $W \ge 0$ 在 $\GL^+(3)$ 上连续且满足 $W(F) = 0 \iff F \in K \coloneqq \SO(3) U_1 \cup \SO(3) U_2$。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
     \item \textbf{Hadamard 秩一相容条件}：两块常梯度 $A \in \SO(3) U_1$ 与 $B \in \SO(3) U_2$ 的晶体沿法向 $n \in \mathbb{S}^2$ 的平坦孪晶面连续拼接，当且仅当存在 $a \in \R^3\setminus\{0\}$ 使 $B - A = a \otimes n$（即 $Q U_2 - U_1 = a \otimes n$，$Q \in \SO(3)$）。
-    \item \textbf{层片微结构与 Young 测度}：取宏观仿射边界 $F_\theta \coloneqq \theta A + (1-\theta) B \notin K$（$\theta \in (0, 1)$）。任意容许的 $C^1$ 形变皆有 $I(\varphi) > 0$，但锯齿层片序列 $\varphi_k(X) = F_\theta X + \frac{1}{k} s(k X\cdot n) a$（经边界截断）满足 $\varphi_k \rightharpoonup F_\theta X$ 且 $I(\varphi_k) \to 0$，故下确界 $0$ 在 $C^1$ 形变中不可达。振荡梯度分布由参数化概率测度——\term{Young 测度}（Young measure）$\nu_X = \theta\delta_A + (1-\theta)\delta_B$ 刻画：对一切连续函数 $\Psi$ 有 $\Psi(\nabla\varphi_k) \stackrel{*}{\rightharpoonup} \theta\Psi(A) + (1-\theta)\Psi(B)$，而宏观梯度正是其重心 $\bar{\nu}_X = F_\theta$。
+    \item \textbf{层片微结构与 Young 测度}：取宏观仿射边界 $F_\theta \coloneqq \theta A + (1-\theta) B \notin K$（$\theta \in (0, 1)$）。若 $C^1$ 形变能量为零，则连续梯度只能落在一个势井，由几何刚性（对参考坐标作线性变换后用定理~\ref{thm:ch5-fjm-gamma}）必为常矩阵，与边界条件矛盾。另一方面，取周期为 $1$ 的锯齿函数 $s$，其导数以比例 $\theta,1-\theta$ 分别取 $\theta-1,\theta$。层片序列 $\varphi_k(X) = F_\theta X + \frac{1}{k} s(k X\cdot n) a$（在厚 $k^{-1/2}$ 的边界层截断振荡项，另将折角在每周期内占比趋零的区间上磨光）满足 $\varphi_k \rightharpoonup F_\theta X$ 且 $I(\varphi_k) \to 0$，故下确界 $0$ 在 $C^1$ 形变中不可达。振荡梯度分布由参数化概率测度——\term{Young 测度}（Young measure）$\nu_X = \theta\delta_A + (1-\theta)\delta_B$ 刻画：对一切连续函数 $\Psi$ 有 $\Psi(\nabla\varphi_k) \stackrel{*}{\rightharpoonup} \theta\Psi(A) + (1-\theta)\Psi(B)$，而宏观梯度正是其重心 $\bar{\nu}_X = F_\theta$。
   \end{enumerate}
 \end{example}
 
@@ -372,9 +372,9 @@
     \begin{equation}\label{eq:ch5-fjm}
       \|\nabla\varphi - R\|_{L^2(\Omega)} \le C(\Omega)\,\bigl\|\dist\bigl(\nabla\varphi,\, \SO(n)\bigr)\bigr\|_{L^2(\Omega)}.
     \end{equation}
-    \item \textbf{薄板弹性标度层级}：设 $W \in C^2$ 客观且在 $\SO(3)$ 附近满足 $W(R) = 0$、$W(F) \ge c\,\dist^2(F, \SO(3))$，令 $Q_3(G) \coloneqq D^2 W(I)[G, G]$，并沿厚度放松法向应力定义二维约化二次型 $Q_2(G') \coloneqq \min_{a \in \R^3} Q_3(G' + a \otimes e_3 + e_3 \otimes a)$（将 $G' \in \Sym(2)$ 嵌入 $\R^{3\times 3}$ 左上角）。考察单位面积势能 $E^h(\varphi) \coloneqq \frac{1}{h}\int_{\Omega_h} W(\nabla\varphi)\,\dd X \sim h^\beta$（$h \to 0^+$）：
+    \item \textbf{薄板弹性标度层级}：设 $W$ 客观，在 $\SO(3)$ 的邻域内为 $C^2$，在 $\SO(3)$ 上为零，且对所有 $F$ 满足 $W(F) \ge c\,\dist^2(F, \SO(3))$（$c>0$），令 $Q_3(G) \coloneqq D^2 W(I)[G, G]$，并沿厚度放松法向应力定义二维约化二次型 $Q_2(G') \coloneqq \min_{a \in \R^3} Q_3(G' + a \otimes e_3 + e_3 \otimes a)$（将 $G' \in \Sym(2)$ 嵌入 $\R^{3\times 3}$ 左上角）。考察单位面积势能 $E^h(\varphi) \coloneqq \frac{1}{h}\int_{\Omega_h} W(\nabla\varphi)\,\dd X \sim h^\beta$（$h \to 0^+$）：
     \begin{itemize}[leftmargin=1.4em]
-      \item \textbf{膜理论（$\beta = 0$）}：$E^h$ $\Gamma$-收敛至 $\int_S Q_{\mathrm{qc}} W_0(\nabla' y)\,\dd x'$，其中 $W_0(F') \coloneqq \min_{b\in\R^3} W(F' \mid b)$，$Q_{\mathrm{qc}}$ 为拟凸包（反映薄膜受压起皱）。
+      \item \textbf{膜理论（$\beta = 0$）}：此处采用无行列式禁则的情形，假设 $W$ 在全空间连续且 $W(F)\le C(1+|F|^2)$。则 $E^h$ $\Gamma$-收敛至 $\int_S Q_{\mathrm{qc}} W_0(\nabla' y)\,\dd x'$，其中 $W_0(F') \coloneqq \min_{b\in\R^3} W(F' \mid b)$，$Q_{\mathrm{qc}}$ 为拟凸包（反映薄膜受压起皱）。
       \item \textbf{Kirchhoff 弯曲板（$\beta = 2$）}：$h^{-2} E^h$ $\Gamma$-收敛至 $W^{2,2}$ 等距浸入（$(\nabla' y)^\top \nabla' y = I_2$）上的纯弯曲能量 $\frac{1}{24}\int_S Q_2(\mathrm{II}_y)\,\dd x'$（$\mathrm{II}_y$ 为第二基本形式）。
       \item \textbf{F\"oppl--von K\'arm\'an 板（$\beta = 4$）}：记面内位移 $u^h \sim h^2$、横向挠度 $v^h \sim h$，则 $h^{-4} E^h$ $\Gamma$-收敛至 \term{F\"oppl--von K\'arm\'an 泛函}：
       \[
@@ -386,7 +386,7 @@
 \end{theorem}
 
 \begin{remark}[几何刚性与 Korn 不等式及降维机制的对应]\label{rem:ch5-fjm-korn}
-  在 \eqref{eq:ch5-fjm} 中取 $\varphi_\varepsilon(X) = X + \varepsilon u(X)$ 并令 $\varepsilon \to 0^+$，由 $\dist(I + \varepsilon\nabla u, \SO(n)) = \varepsilon |e(u)| + O(\varepsilon^2)$ 与 $R_\varepsilon = \exp(\varepsilon A) = I + \varepsilon A + O(\varepsilon^2)$（$A \in \fso(n)$），\eqref{eq:ch5-fjm} 恰好线性化为 Korn 不等式 $\inf_{A \in \fso(n)} \|\nabla u - A\|_{L^2} \le C(\Omega)\|e(u)\|_{L^2}$。在薄板 $\Omega_h$ 降维中，于边长 $h$ 的局部分块上施用与尺度无关的刚性估计 \eqref{eq:ch5-fjm}，可将 $\nabla\varphi^h$ 逼近为光滑旋转场 $R^h(x') \in \SO(3)$ 且满足 $\|\nabla' R^h\|_{L^2(S)} \le C h^{-1} (E^h)^{1/2}$：$\beta = 2$ 时 $R^h$ 有界于 $H^1(S)$ 导出非线性弯曲理论；$\beta = 4$ 时 $R^h$ 距常旋转偏差为 $O(h)$，其一阶反对称部对应 $\nabla' v$，二阶对称项 $-\frac{1}{2}\nabla' v\otimes\nabla' v$ 精确生成 F\"oppl--von K\'arm\'an 耦合膜应变。
+  在 \eqref{eq:ch5-fjm} 中取 $\varphi_\varepsilon(X) = X + \varepsilon u(X)$ 并令 $\varepsilon \to 0^+$，由 $\dist(I + \varepsilon\nabla u, \SO(n)) = \varepsilon |e(u)| + O(\varepsilon^2)$ （先取光滑 $u$）与 $\|R_\varepsilon-I\|=O(\varepsilon)$（故沿子列 $(R_\varepsilon-I)/\varepsilon\to A\in\fso(n)$），\eqref{eq:ch5-fjm} 恰好线性化为 Korn 不等式 $\inf_{A \in \fso(n)} \|\nabla u - A\|_{L^2} \le C(\Omega)\|e(u)\|_{L^2}$。在薄板 $\Omega_h$ 降维中，于边长 $h$ 的局部分块上施用与尺度无关的刚性估计 \eqref{eq:ch5-fjm}，可将 $\nabla\varphi^h$ 逼近为光滑旋转场 $R^h(x') \in \SO(3)$ 且满足 $\|\nabla' R^h\|_{L^2(S)} \le C h^{-1} (E^h)^{1/2}$：$\beta = 2$ 时 $R^h$ 有界于 $H^1(S)$ 导出非线性弯曲理论；$\beta = 4$ 时 $R^h$ 距常旋转偏差为 $O(h)$，其一阶反对称部对应 $\nabla' v$，二阶对称项 $-\frac{1}{2}\nabla' v\otimes\nabla' v$ 精确生成 F\"oppl--von K\'arm\'an 耦合膜应变。
 \end{remark}
 
 \section{数值实验与计算弹性力学}\label{sec:ch5-numerics}

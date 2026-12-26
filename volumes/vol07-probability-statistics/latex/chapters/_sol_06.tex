@@ -64,9 +64,9 @@
 \[
   p_e \ge 1 - \frac{\frac{1}{4}\log d + \frac{1}{2}\log d}{\log d} = \frac{1}{4},
   \qquad
-  \mathfrak{M}_n(\Theta_1,\|\cdot\|_2^2) \ge a^2 p_e = \frac{r^2}{2}\cdot\frac{1}{4} = \frac{\sigma^2\log d}{16 n}.
+  \mathfrak{M}_n(\Theta_1,\|\cdot\|_2^2) \ge a^2\inf_\Psi p_e(\Psi)\ge \frac{r^2}{2}\cdot\frac{1}{4} = \frac{\sigma^2\log d}{16 n}.
 \]
-将此结果与第~5 章定理~\ref{thm:ch18-lasso-bound} 在 $s=1$ 时给出的 Lasso 上界 $O\bigl(\frac{\sigma^2\log(2d/\delta)}{n}\bigr)$ 对比时，需注意两处技术衔接：首先，本例 $n$ 重复的 $d$ 维高斯均值模型经充分统计量 $\bar{X}_n\sim\mathcal{N}(\theta,\frac{\sigma^2}{n}I_d)$ 对应正交设计 $\frac{1}{n_{\mathrm{reg}}}X^T X = I_d$ 下的高斯序列模型，即 $n_{\mathrm{reg}}=d$ 且有效噪声方差为 $\sigma^2/n$，而非直接对应 $d\gg n_{\mathrm{reg}}$ 的欠定回归，不过上述 Fano 构造经列归一化设计阵同样可扩展至欠定情形；其次，定理~\ref{thm:ch18-lasso-bound} 给出的是正则系数 $\lambda$ 显式依赖 $\delta$ 的固定置信度高概率上界，并未直接控制小概率失败事件对期望风险的贡献，因此不能径直与期望平方风险下界配对。严格配对有两条标准途径：一是直接由上述 Fano 推导中的 $a^2 = \frac{\sigma^2\log d}{4n}$ 与 $p_e \ge \frac{1}{4}$ 得到依概率极小极大下界 $\inf_{\widehat\theta}\sup_{\theta\in\Theta_1} P_\theta\bigl(\|\widehat\theta-\theta\|_2^2 \ge \frac{\sigma^2\log d}{4n}\bigr) \ge \frac{1}{4}$，从而与定理~\ref{thm:ch18-lasso-bound} 在常数置信度下严格匹配；二是在正交高斯序列模型中取与 $\delta$ 无关的固定软阈值 $\lambda = 2\sigma\sqrt{\frac{2\log d}{n}}$，对 $d-1$ 个零坐标上的高斯尾误差逐项积分即得正交 Lasso 的期望平方风险上界 $\E\|\widehat\theta_{\mathrm{Lasso}}-\theta\|_2^2 = O\bigl(\frac{\sigma^2\log d}{n}\bigr)$。两条途径共同确证了 Lasso 在 $1$-稀疏估计中达到极小极大最优速率 $\Theta\bigl(\frac{\sigma^2\log d}{n}\bigr)$，显著优于稠密全坐标估计的 $\Theta(\sigma^2 d/n)$。
+将此结果与第~5 章定理~\ref{thm:ch18-lasso-bound} 在 $s=1$ 时给出的 Lasso 上界 $O\bigl(\frac{\sigma^2\log(2d/\delta)}{n}\bigr)$ 对比时，需注意两处技术衔接：首先，本例 $n$ 重复的 $d$ 维高斯均值模型经充分统计量 $\bar{X}_n\sim\mathcal{N}(\theta,\frac{\sigma^2}{n}I_d)$ 对应正交设计 $\frac{1}{n_{\mathrm{reg}}}X^T X = I_d$ 下的高斯序列模型，例如取 $n_{\mathrm{reg}}=d$、$X=\sqrt d\,I_d$，回归噪声方差取 $d\sigma^2/n$，则充分统计量 $X^Ty/d$ 的噪声方差为 $\sigma^2/n$，而非直接对应 $d\gg n_{\mathrm{reg}}$ 的欠定回归，不过上述 Fano 构造经列归一化设计阵同样可扩展至欠定情形；其次，定理~\ref{thm:ch18-lasso-bound} 给出的是正则系数 $\lambda$ 显式依赖 $\delta$ 的固定置信度高概率上界，并未直接控制小概率失败事件对期望风险的贡献，因此不能径直与期望平方风险下界配对。严格配对有两条标准途径：一是直接由上述 Fano 推导中的 $a^2 = \frac{\sigma^2\log d}{4n}$ 与 $p_e \ge \frac{1}{4}$ 得到依概率极小极大下界 $\inf_{\widehat\theta}\sup_{\theta\in\Theta_1} P_\theta\bigl(\|\widehat\theta-\theta\|_2^2 \ge \frac{\sigma^2\log d}{4n}\bigr) \ge \frac{1}{4}$，从而与定理~\ref{thm:ch18-lasso-bound} 在常数置信度下严格匹配；二是在正交高斯序列模型中取与 $\delta$ 无关的固定软阈值 $\lambda = 2\sigma\sqrt{\frac{2\log d}{n}}$，对 $d-1$ 个零坐标上的高斯尾误差逐项积分即得正交 Lasso 的期望平方风险上界 $\E\|\widehat\theta_{\mathrm{Lasso}}-\theta\|_2^2 = O\bigl(\frac{\sigma^2\log d}{n}\bigr)$。两条途径共同确证了 Lasso 在 $1$-稀疏估计中达到极小极大最优速率 $\Theta\bigl(\frac{\sigma^2\log d}{n}\bigr)$，显著优于稠密全坐标估计的 $\Theta(\sigma^2 d/n)$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-5}]
@@ -84,7 +84,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-6}]
-结合精确二项枚举、$12$ 点 Gauss--Legendre 数值求积（对最高 $23$ 次多项式精确，故对 $n=16$ 二项平方风险乘二次先验所得至多 $19$ 次多项式精确无误）以及题~\ref{ex:ch6-5} 的精细 Fano 方程二分反演，编写自包含验证程序如下：
+结合精确二项枚举、$12$ 点 Gauss--Legendre 数值求积（对最高 $23$ 次多项式精确，故对 $n=16$ 二项平方风险乘二次先验所得至多 $20$ 次多项式精确无误）以及题~\ref{ex:ch6-5} 的精细 Fano 方程二分反演，编写自包含验证程序如下：
 
 \begin{pythoncode}
 import numpy as np
@@ -152,5 +152,5 @@ M= 2 I=0.2logM: exact=0.2430 coarse=0.0000
 M= 8 I=0.2logM: exact=0.4987 coarse=0.4667
 M=32 I=0.2logM: exact=0.6131 coarse=0.6000
 \end{verbatim}
-实验结果精确验证了两个理论结论：(1) 在 $16$ 次抛币问题中，平滑估计 $(S+2)/20$ 在整个区间 $[0,1]$ 上保持恒定风险 $0.010000$（比样本比例的最大风险 $1/64=0.015625$ 降低 $36\%$），且在 $\mathrm{Beta}(2,2)$ 先验下通过 $12$ 点 Gauss--Legendre 积分验证其精确 Bayes 平均风险恰为 $0.010000$，施加 $0.03$ 恒定偏移即令平均风险精确增加 $0.03^2=0.0009$ 至 $0.010900$；(2) 在固定相对互信息 $I=0.2\log M$ 下，对 $M=2,8,32$，精细二分反演给出的错误率下界（$0.2430,\,0.4987,\,0.6131$）始终严格紧于粗放 Fano 下界（$0.0000,\,0.4667,\,0.6000$），尤其在 $M=2$ 时粗界退化为 $0$，而精细反演成功恢复实质性的非零下界 $0.2430$。
+实验结果精确验证了两个理论结论：(1) 在 $16$ 次抛币问题中，平滑估计 $(S+2)/20$ 在整个区间 $[0,1]$ 上保持恒定风险 $0.010000$（比样本比例的最大风险 $1/64=0.015625$ 降低 $36\%$），且在 $\mathrm{Beta}(2,2)$ 先验下通过 $12$ 点 Gauss--Legendre 积分验证其精确 Bayes 平均风险恰为 $0.010000$，因后验均值误差与任意关于 $S$ 的偏移 $b(S)$ 正交，偏移后平均风险增加 $\E[b(S)^2]$，只要有一处偏移非零，该增量便严格为正。施加 $0.03$ 恒定偏移即令平均风险精确增加 $0.03^2=0.0009$ 至 $0.010900$；(2) 在固定相对互信息 $I=0.2\log M$ 下，对 $M=2,8,32$，精细二分反演给出的错误率下界（$0.2430,\,0.4987,\,0.6131$）始终严格紧于粗放 Fano 下界（$0.0000,\,0.4667,\,0.6000$），尤其在 $M=2$ 时粗界退化为 $0$，而精细反演成功恢复实质性的非零下界 $0.2430$。
 \end{solution}

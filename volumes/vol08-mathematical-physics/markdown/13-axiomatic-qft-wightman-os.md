@@ -16,7 +16,7 @@ $$
 的强连续真正酉表示，其中覆盖同态 $\Lambda : \mathrm{SL}(2,{\mathbb{C}})\to L_+^\uparrow$ 由 $\mathrm{SL}(2,{\mathbb{C}})$ 在 $2\times 2$ Hermite 矩阵 $X = x^0\sigma^0 + \sum_{j=1}^3 x^j\sigma^j$ 上的共轭作用 $X \mapsto A X A^\dagger$ 诱导（$\sigma^0 = I_2$，$\sigma^{1,2,3}$ 为 Pauli 矩阵）。记开前光锥与闭前光锥分别为 $V_+ \coloneqq \{p\in{\mathbb{R}}^{1,3} : p^2 > 0,\ p^0 > 0\}$、$\overline{V}_+ \coloneqq \{p\in{\mathbb{R}}^{1,3} : p^2 \ge 0,\ p^0 \ge 0\}$。
 
 > [!IMPORTANT] 定理 13.1（Wigner 不可约酉表示分类）
-> 设 $U : \widetilde{\mathcal{P}}_+^\uparrow \to \mathcal{U}({\mathcal{H}})$ 为不可约强连续酉表示，其时空平移子群生成元四动量 $P^\mu$（$U(a, I) = e^{i P\cdot a}$）满足正能条件 $\operatorname{Spec}(P) \subset \overline{V}_+$。按 $P^\mu$ 联合谱测度支集所在的 $\mathrm{SL}(2,{\mathbb{C}})$ 轨道 $\mathcal{O}$，全部物理不可约酉表示由 Mackey 诱导表示唯一分类如下：
+> 设 $U : \widetilde{\mathcal{P}}_+^\uparrow \to \mathcal{U}({\mathcal{H}})$ 为不可约强连续酉表示，其时空平移子群生成元四动量 $P^\mu$（$U(a, I) = e^{i P\cdot a}$）满足正能条件 $\operatorname{Spec}(P) \subset \overline{V}_+$。按 $P^\mu$ 联合谱测度所集中的 $\mathrm{SL}(2,{\mathbb{C}})$ 轨道 $\mathcal{O}$，全部物理不可约酉表示由 Mackey 诱导表示唯一分类如下：
 >
 > 1. **有质量粒子（$m > 0$）**：轨道为上质量双曲面 $H_m^+ \coloneqq \{p\in{\mathbb{R}}^{1,3} : p^2 = m^2,\ p^0 > 0\}$，取参考动量 $p_* = (m,0,0,0)$，其**小群**（little group）为 $\mathrm{SU}(2)$（$\mathrm{SO}(3)$ 的二重覆盖）。不可约表示由质量 $m > 0$ 与**自旋**（spin）$s \in \frac{1}{2}{\mathbb{Z}}_{\ge 0}$ 标记，实现在 ${\mathcal{H}}_{m,s} \coloneqq L^2(H_m^+, \mathrm{d}\mu_m; {\mathbb{C}}^{2s+1})$ 上，其中 Lorentz 不变测度与壳上能量为
 >
@@ -32,17 +32,17 @@ $$
 >
 >   其中**Wigner 旋转**为 $W(A,p) \coloneqq L_p^{-1} A L_{\Lambda(A)^{-1}p} \in \mathrm{SU}(2)$，$D^{(s)}$ 为 $\mathrm{SU}(2)$ 的 $(2s+1)$ 维不可约表示。
 > 2. **无质量粒子（$m = 0,\ p \neq 0$）**：轨道为前光锥面 $\partial V_+\setminus\{0\}$，取 $p_* = (\kappa,0,0,\kappa)$（$\kappa > 0$），其小群同构于二维欧氏群的二重覆盖 $\widetilde{\mathrm{ISO}}(2) \cong {\mathbb{R}}^2 \rtimes \mathrm{U}(1)$。平移子群 ${\mathbb{R}}^2$ 作用平凡的有限分量不可约表示由 $\mathrm{U}(1)$ 特征标 $e^{ih\theta}$ 分类，由离散**螺旋度**（helicity）$h \in \frac{1}{2}{\mathbb{Z}}$ 标记；平移子群作用非平凡时则产生无穷分量连续自旋表示。
-> 3. **真空表示（$p = 0$）**：轨道为单点 $\{0\}$，限制到 $\mathrm{SL}(2,{\mathbb{C}})$ 的平凡一维表示给出唯一的 Poincaré 不变真空态。
+> 3. **零动量表示（$p=0$）**：轨道为单点 $\{0\}$，小群为整个 $\mathrm{SL}(2,{\mathbb{C}})$。其不可约酉表示均可取，其中平凡一维表示给出 Poincaré 不变真空。
 
 **证明.** 由 Stone–Naimark–Ambrose–Godement（SNAG）定理，交换群 ${\mathbb{R}}^{1,3}$ 的强连续酉表示 $a \mapsto U(a, I)$ 对应动量空间 ${\mathbb{R}}^{1,3}$ 上唯一的正交投影值谱测度 $E(\mathrm{d} p)$，使 $U(a, I) = \int_{{\mathbb{R}}^{1,3}} e^{i p\cdot a}\,E(\mathrm{d} p)$。由半直积关系 $(0, A)(a, I)(0, A)^{-1} = (\Lambda(A)a, I)$ 得协变印记关系 $U(0,A)\,E(\Delta)\,U(0,A)^{-1} = E(\Lambda(A)\Delta)$（$\Delta\subset{\mathbb{R}}^{1,3}$ 为 Borel 集）。
-因 $U$ 不可约，任何 $\mathrm{SL}(2,{\mathbb{C}})$ 不变 Borel 集的谱投影必为 $0$ 或 $I$。$\mathrm{SL}(2,{\mathbb{C}})$ 在 $\overline{V}_+$ 上的轨道空间是正则可分的，故 $E$ 必严格支集于单一轨道 $\mathcal{O} = \{H_m^+,\ \partial V_+\setminus\{0\},\ \{0\}\}$ 上，且其测度类等价于该轨道上唯一的 $\mathrm{SL}(2,{\mathbb{C}})$ 拟不变测度（对 $H_m^+$ 即式 (13.1)）。由 Mackey 印记定理，任何满足该协变关系的不可约酉表示均酉等价于从轨道代表点 $p_*$ 稳定子（小群）$G_{p_*} \coloneqq \{B\in\mathrm{SL}(2,{\mathbb{C}}) : \Lambda(B)p_* = p_*\}$ 的不可约酉表示诱导而来的表示 (13.2)。
+因 $U$ 不可约，任何 $\mathrm{SL}(2,{\mathbb{C}})$ 不变 Borel 集的谱投影必为 $0$ 或 $I$。$\mathrm{SL}(2,{\mathbb{C}})$ 在 $\overline{V}_+$ 上的轨道空间是正则可分的，故 $E$ 必集中于单一轨道 $\mathcal{O} \in \{H_m^+,\ \partial V_+\setminus\{0\},\ \{0\}\}$ 上，且其测度类等价于该轨道上唯一一类 $\mathrm{SL}(2,{\mathbb{C}})$ 拟不变测度（对 $H_m^+$ 即式 (13.1)）。由 Mackey 印记定理，任何满足该协变关系的不可约酉表示均酉等价于从轨道代表点 $p_*$ 稳定子（小群）$G_{p_*} \coloneqq \{B\in\mathrm{SL}(2,{\mathbb{C}}) : \Lambda(B)p_* = p_*\}$ 的不可约酉表示诱导而来的表示 (13.2)。
 对 $p_* = (m,0,0,0)$，保 $p_*$ 不变的 $A\in\mathrm{SL}(2,{\mathbb{C}})$ 满足 $A I_2 A^\dagger = I_2$，故 $G_{p_*} = \mathrm{SU}(2)$，其不可约酉表示全体由 $s\in\frac{1}{2}{\mathbb{Z}}_{\ge 0}$ 穷尽。对 $p_* = (\kappa,0,0,\kappa)$，对应矩阵 $X_* = \kappa(\sigma^0 + \sigma^3) = \operatorname{diag}(2\kappa, 0)$，条件 $A X_* A^\dagger = X_*$ 迫使 $A$ 具上三角形式
 
 $$
 A = \begin{pmatrix} e^{i\theta/2} & z\,e^{-i\theta/2} \\ 0 & e^{-i\theta/2} \end{pmatrix}, \qquad \theta\in[0,4\pi),\ z\in{\mathbb{C}},
 $$
 
-这正是 $\widetilde{\mathrm{ISO}}(2) = {\mathbb{R}}^2\rtimes\mathrm{U}(1)$。当 ${\mathbb{R}}^2$ 子群作用平凡时，商群 $\mathrm{U}(1)$ 的不可约酉表示为一维特征标 $e^{i h\theta}$，由 $\theta\mapsto\theta+4\pi$ 单值性得 $2h\in{\mathbb{Z}}$，即 $h\in\frac{1}{2}{\mathbb{Z}}$。对 $\mathcal{O}=\{0\}$，唯一有限维酉表示为平凡表示。 $\blacksquare$
+这正是 $\widetilde{\mathrm{ISO}}(2) = {\mathbb{R}}^2\rtimes\mathrm{U}(1)$。当 ${\mathbb{R}}^2$ 子群作用平凡时，商群 $\mathrm{U}(1)$ 的不可约酉表示为一维特征标 $e^{i h\theta}$，由 $\theta\mapsto\theta+4\pi$ 单值性得 $2h\in{\mathbb{Z}}$，即 $h\in\frac{1}{2}{\mathbb{Z}}$。对 $\mathcal{O}=\{0\}$，唯一有限维不可约酉表示为平凡表示。 $\blacksquare$
 
 Wigner 分类描述单粒子自由态；为刻画粒子产生湮灭与局域相互作用，须在 Fock 空间上构造满足微因果性的相对论量子场。
 
@@ -60,7 +60,7 @@ $$
 [\phi(x), \phi(y)] = \bigl(W_2(x-y) - W_2(y-x)\bigr) I \eqqcolon \frac{1}{i}\Delta_m(x-y)\,I, \tag{13.4}
 $$
 
-其中两点分布 $W_2(z) \coloneqq \langle \Omega, \phi(z)\phi(0)\Omega\rangle = \int_{H_m^+} e^{-ip\cdot z}\,\mathrm{d}\mu_m(p)$，Pauli–Jordan 分布 $\Delta_m(z) = i\int_{H_m^+}(e^{-ip\cdot z} - e^{ip\cdot z})\,\mathrm{d}\mu_m(p)$。当 $z = x - y$ 为类空分离（$z^2 < 0$）时，存在 $\Lambda\in L_+^\uparrow$ 将 $z$ 映为等时向量 $(0, \mathbf{z}')$；由 $\mathrm{d}\mu_m$ 的 Lorentz 不变性，换元 $\mathbf{p}\mapsto -\mathbf{p}$ 即得 $W_2(0,\mathbf{z}') = W_2(0,-\mathbf{z}')$，从而 $\Delta_m(z) = 0$，即类空**微因果性**（microcausality）严格成立。然而 $W_2(0,\mathbf{z}') = \frac{m}{4\pi^2|\mathbf{z}'|}K_1(m|\mathbf{z}'|) \sim e^{-m|\mathbf{z}'|}$ 在光锥外非零但呈指数衰减：单点粒子传播幅泄漏出光锥，而类空对易子因正反路径相消精确为零。
+其中两点分布 $W_2(z) \coloneqq \langle \Omega, \phi(z)\phi(0)\Omega\rangle = \int_{H_m^+} e^{-ip\cdot z}\,\mathrm{d}\mu_m(p)$，Pauli–Jordan 分布 $\Delta_m(z) = i\int_{H_m^+}(e^{-ip\cdot z} - e^{ip\cdot z})\,\mathrm{d}\mu_m(p)$。当 $z = x - y$ 为类空分离（$z^2 < 0$）时，存在 $\Lambda\in L_+^\uparrow$ 将 $z$ 映为等时向量 $(0, \mathbf{z}')$；由 $\mathrm{d}\mu_m$ 的 Lorentz 不变性，换元 $\mathbf{p}\mapsto -\mathbf{p}$ 即得 $W_2(0,\mathbf{z}') = W_2(0,-\mathbf{z}')$，从而 $\Delta_m(z) = 0$，即类空**微因果性**（microcausality）严格成立。然而 $W_2(0,\mathbf{z}') = \frac{m}{4\pi^2|\mathbf{z}'|}K_1(m|\mathbf{z}'|) \asymp |\mathbf{z}'|^{-3/2}e^{-m|\mathbf{z}'|}$ 在光锥外非零但呈指数衰减：单点粒子传播幅泄漏出光锥，而类空对易子因正反路径相消精确为零。
 
 (2) **自由 Dirac 场与反对易必然性**：对自旋 $1/2$ 自由 Dirac 场 $\psi(x)$，其满足 $(i\gamma^\mu\partial_\mu - m)\psi = 0$，共轭动量为 $\pi = i\psi^\dagger$。若强行施加玻色正则对易关系 $[\psi_\alpha(0,\mathbf{x}), \psi_\beta^\dagger(0,\mathbf{y})] = \delta_{\alpha\beta}\delta^{(3)}(\mathbf{x}-\mathbf{y})$，展开为正负频模态 $\psi(x) = \sum_{s=1,2}\int_{H_m^+}\bigl(b_s(\mathbf{p})u_s(\mathbf{p})e^{-ip\cdot x} + c_s^\dagger(\mathbf{p})v_s(\mathbf{p})e^{ip\cdot x}\bigr)\mathrm{d}\mu_m(p)$ 并利用旋量完备性 $\sum_s u_s\bar{u}_s = \gamma^\mu p_\mu + m$、$\sum_s v_s\bar{v}_s = \gamma^\mu p_\mu - m$，则反粒子模态被迫满足反号对易子 $[c_r(\mathbf{p}), c_s^\dagger(\mathbf{q})] = -(2\pi)^3 2\omega_{\mathbf{p}}\delta_{rs}\delta^{(3)}(\mathbf{p}-\mathbf{q})$：若令 $c_s(\mathbf{p})\Omega = 0$ 会导致负范数态，若反转产生湮灭角色令 $c_s^\dagger(\mathbf{p})\Omega = 0$ 又导致哈密顿量无下界。改在反对称 Fock 空间 ${\mathcal{F}}_-({\mathcal{H}}_1^{\mathrm{D}})$ 上采用正则反对易关系（CAR）$\{b_r(\mathbf{p}), b_s^\dagger(\mathbf{q})\} = \{c_r(\mathbf{p}), c_s^\dagger(\mathbf{q})\} = (2\pi)^3 2\omega_{\mathbf{p}}\delta_{rs}\delta^{(3)}(\mathbf{p}-\mathbf{q})$，则能量严格正定 $H = \sum_s \int \omega_{\mathbf{p}}(b_s^\dagger b_s + c_s^\dagger c_s)\,\mathrm{d}\mu_m(p) \ge 0$，且类空微因果性化为反对易子消失：
 
@@ -73,7 +73,7 @@ $$
 > [!NOTE] 定义 13.3（Wightman 公理体系）
 > 一个有限分量**Wightman 量子场论**（Wightman QFT）由数据 $({\mathcal{H}}, U, \Omega, \mathcal{D}, \{\Phi_\alpha\}_{\alpha=1}^r)$ 组成，其中 $\{\Phi_\alpha\}$ 按 $\mathrm{SL}(2,{\mathbb{C}})$ 的有限维矩阵表示 $S : \mathrm{SL}(2,{\mathbb{C}})\to\mathrm{GL}(r,{\mathbb{C}})$ 变换（下文在无需区分指标时以实标量场 $\phi$ 为主记号），并满足以下五条公理：
 >
-> 1. **(W0) 相对论态空间与谱条件**：${\mathcal{H}}$ 为可分复 Hilbert 空间，$U : \widetilde{\mathcal{P}}_+^\uparrow \to \mathcal{U}({\mathcal{H}})$ 为强连续酉表示，平移生成元 $P^\mu$ 满足**谱条件**（spectrum condition）$\operatorname{Spec}(P) \subset \overline{V}_+$；存在在相差一个相位意义下唯一的单位向量 $\Omega\in{\mathcal{H}}$（**真空态**，vacuum state）满足 $U(a,A)\Omega = \Omega$。
+> 1. **(W0) 相对论态空间与谱条件**：${\mathcal{H}}$ 为可分复 Hilbert 空间，$U : \widetilde{\mathcal{P}}_+^\uparrow \to \mathcal{U}({\mathcal{H}})$ 为强连续酉表示，平移生成元 $P^\mu$ 满足**谱条件**（spectrum condition）$\operatorname{Spec}(P) \subset \overline{V}_+$；存在在相差一个相位意义下唯一的平移不变单位向量 $\Omega\in{\mathcal{H}}$（**真空态**，vacuum state）满足 $U(a,A)\Omega = \Omega$。
 > 2. **(W1) 公共不变域与缓增分布性**：存在包含 $\Omega$ 的稠密线性子空间 $\mathcal{D}\subset{\mathcal{H}}$（如 $U$ 的 Gå rding 域或场多项式域），满足 $U(a,A)\mathcal{D}\subset\mathcal{D}$；对每个 $f\in{\mathcal{S}}({\mathbb{R}}^4)$，$\Phi_\alpha(f)$ 为定义在 $\mathcal{D}$ 上且满足 $\Phi_\alpha(f)\mathcal{D}\subset\mathcal{D}$ 的线性算子，其伴随 $\Phi_\alpha(f)^*$ 的定义域包含 $\mathcal{D}$ 且在 $\mathcal{D}$ 上与 $\Phi_\alpha^\dagger(\bar{f})$ 一致；对任意 $\Psi_1,\Psi_2\in\mathcal{D}$，映射 $f \mapsto \langle \Psi_1, \Phi_\alpha(f)\Psi_2\rangle$ 属于缓增分布空间 ${\mathcal{S}}'({\mathbb{R}}^4)$。
 > 3. **(W2) Poincaré 协变性**：对一切 $(a,A)\in\widetilde{\mathcal{P}}_+^\uparrow$ 与 $f\in{\mathcal{S}}({\mathbb{R}}^4)$，在 $\mathcal{D}$ 上成立
 >
@@ -82,7 +82,7 @@ $$
 > $$
 >
 >   其中 $(\{a,\Lambda\}f)(x) \coloneqq f(\Lambda^{-1}(x-a))$。
-> 4. **(W3) 局域性（微因果性）**：若 $f,g\in{\mathcal{S}}({\mathbb{R}}^4)$ 的支集类空分离（即对一切 $x\in\operatorname{supp} f$、$y\in\operatorname{supp} g$ 有 $(x-y)^2 < 0$），则在 $\mathcal{D}$ 上成立 $[\Phi_\alpha(f), \Phi_\beta(g)]_\pm = 0$（整数自旋取对易子“$-$”，半整数自旋取反对易子“$+$”）。
+> 4. **(W3) 局域性（微因果性）**：若 $f,g\in{\mathcal{S}}({\mathbb{R}}^4)$ 的支集类空分离（即对一切 $x\in\operatorname{supp} f$、$y\in\operatorname{supp} g$ 有 $(x-y)^2 < 0$），则在 $\mathcal{D}$ 上成立 $[\Phi_\alpha(f), \Phi_\beta(g)]_\pm = 0$（两场均为半奇整数自旋时取反对易子“$+$”，其余情形取对易子“$-$”）。
 > 5. **(W4) 真空循环性**：场多项式作用于真空生成的子空间 $\mathcal{D}_0 \coloneqq \operatorname{span}\{\Omega,\, \Phi_{\alpha_1}(f_1)\cdots\Phi_{\alpha_n}(f_n)\Omega\}$ 在 ${\mathcal{H}}$ 中稠密。
 
 为避免域的繁琐，以单分量实标量场 $\phi$ 为例，由 Schwartz 核定理（卷三第 9 章），多重线性泛函 $(f_1,\dots,f_n)\mapsto \langle\Omega, \phi(f_1)\cdots\phi(f_n)\Omega\rangle$ 唯一延拓为**$n$-点 Wightman 分布**（$n$-point Wightman distribution）$\mathcal{W}_n \in {\mathcal{S}}'({\mathbb{R}}^{4n})$（约定 $\mathcal{W}_0 = 1$）。由平移不变性，存在差分变量 $\xi_k \coloneqq x_k - x_{k+1}$（$k=1,\dots,n-1$）上的分布 $W_n \in {\mathcal{S}}'({\mathbb{R}}^{4(n-1)})$ 使 $\mathcal{W}_n(x_1,\dots,x_n) = W_n(\xi_1,\dots,\xi_{n-1})$。这列纯 $c$-数分布完整编码了整个量子场论。
@@ -133,12 +133,14 @@ $$
 
 **证明概要.** 对 $\zeta_k = \xi_k - i\eta_k$（$\eta_k\in V_+$），因 $q_k\in\overline{V}_+$，由逆 Cauchy–Schwarz 不等式有 $q_k\cdot\eta_k \ge c(\eta_k)|q_k|$（$c(\eta_k)>0$），指数因子 $e^{-q_k\cdot\eta_k}$ 压制缓增分布 $\widehat{W}_n$ 的多项式增长，故式 (13.6) 在 $\mathcal{T}_{n-1}$ 上全纯且边值收敛于原分布。
 
-对扩充管域单值性（Bargmann–Hall–Wightman 引理）：若 $\zeta\in\mathcal{T}_{n-1}$ 与 $\Lambda\zeta\in\mathcal{T}_{n-1}$ 同属前管域，可由 $L_+({\mathbb{C}})$ 的极分解证明存在连通开邻域将 $\Lambda$ 沿保 $\mathcal{T}_{n-1}$ 的曲线连续变回 $I$（本质归结为 $\Lambda\in L_+({\mathbb{C}})$ 仅在实群 $L_+^\uparrow$ 附近由实不变性与全纯恒等定理强制 $W_n(\Lambda\zeta) = S(\Lambda)W_n(\zeta)$，进而沿连通路径保持单值性）。对 Jost 点判准：若 $\xi = \Lambda(\xi' - i\eta')$ 为实点且 $\eta'_k\in V_+$，令 $\Lambda = \Lambda_R \Lambda_B$，因实向量无法在非零正凸组合下变为类时或类光（$\eta' = \sum\lambda_k\eta'_k\in V_+$ 会使 $\Lambda(\xi'-i\eta')$ 具非零虚部或类时实部），可证充要条件恰为式 (13.7)。特别地，全体实 Jost 点构成 ${\mathbb{R}}^{4(n-1)}$ 中的非空开集：式 (13.7) 对 $\xi$ 是开条件，而当各 $\xi_k$ 均满足 $\xi_k^0 = 0$、$\xi_k^1 > 0$ 时，一切非平凡凸组合都是非零的纯空间向量。 $\blacksquare$
+由 Bargmann–Hall–Wightman 引理，对固定 $\zeta\in\mathcal{T}_{n-1}$，使 $\Lambda\zeta\in\mathcal{T}_{n-1}$ 的复 Lorentz 变换构成连通集。实群协变性先由全纯唯一性推广到单位元附近，再延至此集合，从而在扩充管域上得到单值延拓。
+
+若 $\xi=\Lambda(\xi'-i\eta')$ 为实点，把任一非平凡非负线性组合写成 $\Lambda(a-ib)$，其中 $b\in V_+$。因 $(a-ib)^2$ 为实数，$a\cdot b=0$，故 $a^2-b^2<0$。反之，若式 (13.7) 成立，$\{\xi_k\}$ 的紧凸包分别与闭未来锥、闭过去锥严格分离。分离法向量可取为两个未来类时向量（光锥自对偶，且可稍向内部扰动），使它们与每个 $\xi_k$ 的内积一正一负。取这两个向量张成的平面为 $0$–$1$ 平面，适当选定轴向就有 $\xi_k^1>|\xi_k^0|$。沿第一轴作快度 $-i\pi/2$ 的复助推即进入前管域。由紧性，该条件定义实开集，取各 $\xi_k^0=0,\ \xi_k^1>0$ 可见它非空。 $\blacksquare$
 
 复连通 Lorentz 群 $L_+({\mathbb{C}})$ 与实群 $L_+^\uparrow$ 的本质拓扑差异在于：全时空反演 $-I$ 不在实群 $L_+^\uparrow$ 中，却落在复群 $L_+({\mathbb{C}})$ 的连通分支内（在覆盖群 $\mathrm{SL}(2,{\mathbb{C}})\times\mathrm{SL}(2,{\mathbb{C}})$ 的作用 $X\mapsto A X B^T$ 中，$(A,B)=(-I_2, I_2)$ 给出 $X\mapsto -X$，而 $\mathrm{SL}(2,{\mathbb{C}})$ 道路连通）。这一几何事实直接支配了以下两大基本定理。
 
 > [!IMPORTANT] 定理 13.6（CPT 定理与自旋–统计定理）
-> 设 $({\mathcal{H}}, U, \Omega, \mathcal{D}, \{\Phi_\alpha\})$ 为有限分量 Wightman 量子场论，其中不可约场 $\Phi$ 按 $\mathrm{SL}(2,{\mathbb{C}})$ 的不可约表示 $D^{(j_1,j_2)}$ 变换（总自旋 $s = j_1 + j_2$，费米子数 $F \coloneqq 2(j_1+j_2)\bmod 2 \in \{0,1\}$）。
+> 设 $({\mathcal{H}}, U, \Omega, \mathcal{D}, \{\Phi_\alpha\})$ 为有限分量 Wightman 量子场论，其中不可约场 $\Phi$ 按 $\mathrm{SL}(2,{\mathbb{C}})$ 的不可约表示 $D^{(j_1,j_2)}$ 变换（最大旋转自旋 $s = j_1 + j_2$，费米子数 $F \coloneqq 2(j_1+j_2)\bmod 2 \in \{0,1\}$）。
 >
 > 1. **CPT 定理**：存在唯一反酉算子 $\Theta : {\mathcal{H}}\to{\mathcal{H}}$（保持 $\Omega$ 不变），对每一不可约场分量成立
 >
@@ -149,7 +151,7 @@ $$
 >   （对实标量场简化为 $\Theta\phi(x)\Theta^{-1} = \phi(-x)$），且 $\Theta U(a,A)\Theta^{-1} = U(-a, A)$。
 > 2. **自旋–统计定理**：若非零场 $\Phi$ 按错误统计满足类空局域性——即整数自旋 $j_1+j_2\in{\mathbb{Z}}$ 满足类空反对易 $\{\Phi_\alpha(x),\Phi_\beta^\dagger(y)\} = 0$，或半整数自旋 $j_1+j_2\in{\mathbb{Z}}+\frac{1}{2}$ 满足类空对易 $[\Phi_\alpha(x),\Phi_\beta^\dagger(y)] = 0$（$(x-y)^2 < 0$）——则必有 $\Phi(f)\Omega = 0$，从而 $\Phi \equiv 0$。
 
-**证明.** (1) 以实标量场 $\phi$ 呈现完整证明主干（一般自旋仅在 $D^{(j_1,j_2)}(-I_2,I_2) = (-1)^{2j_1}I$ 与反演排序上多出相位 $(-1)^{2j_1}i^F$）。在实 Jost 点的开集上，由式 (13.7)，一切坐标差 $x_j - x_k$（$j\neq k$）均严格类空。由局域性 (W3) 反复对换相邻场算子，得**弱局域对易性**（weak local commutativity）：$\mathcal{W}_n(x_1,\dots,x_n) = \mathcal{W}_n(x_n,\dots,x_1)$，即 $W_n(\xi_1,\dots,\xi_{n-1}) = W_n(-\xi_{n-1},\dots,-\xi_1)$。另一方面，$-I\in L_+({\mathbb{C}})$ 与恒等元道路连通，由定理 13.5 的 $L_+({\mathbb{C}})$ 不变性，在扩充管域 $\mathcal{T}_{n-1}'$（特别在实 Jost 点集）上成立 $W_n(-\xi_1,\dots,-\xi_{n-1}) = W_n(\xi_1,\dots,\xi_{n-1})$。联立两式并利用 Hermite 性 $\overline{W_n(\xi_1,\dots,\xi_{n-1})} = W_n(-\xi_{n-1},\dots,-\xi_1)$，在实 Jost 点开集上得 $\mathcal{W}_n(-x_1,\dots,-x_n) = \overline{\mathcal{W}_n(x_1,\dots,x_n)}$。实 Jost 点集为 $\mathcal{T}_{n-1}'$ 中的实全维开子集，由全纯函数唯一性定理，两全纯函数在 $\mathcal{T}_{n-1}'$ 上恒等，取前管域边界值即在全 ${\mathcal{S}}'({\mathbb{R}}^{4n})$ 上成立 $\mathcal{W}_n(-x_1,\dots,-x_n) = \overline{\mathcal{W}_n(x_1,\dots,x_n)}$。于是 $\Theta(\phi(f_1)\cdots\phi(f_n)\Omega) \coloneqq \phi(\widetilde{f}_1)\cdots\phi(\widetilde{f}_n)\Omega$（其中 $\widetilde{f}(x)\coloneqq \overline{f(-x)}$）满足 $\langle \Theta\Psi_1, \Theta\Psi_2\rangle = \overline{\langle\Psi_1,\Psi_2\rangle}$，唯一延拓为 ${\mathcal{H}}$ 上的反酉算子 $\Theta$ 并满足式 (13.8)。
+**证明.** (1) 以实标量场 $\phi$ 呈现完整证明主干（一般自旋仅在 $D^{(j_1,j_2)}(-I_2,I_2) = (-1)^{2j_1}I$ 与反演排序上多出相位 $(-1)^{2j_1}i^F$）。在实 Jost 点的开集上，由式 (13.7)，一切坐标差 $x_j - x_k$（$j\neq k$）均严格类空。由局域性 (W3) 反复对换相邻场算子，得**弱局域对易性**（weak local commutativity）：$\mathcal{W}_n(x_1,\dots,x_n) = \mathcal{W}_n(x_n,\dots,x_1)$，即 $W_n(\xi_1,\dots,\xi_{n-1}) = W_n(-\xi_{n-1},\dots,-\xi_1)$。另一方面，$-I\in L_+({\mathbb{C}})$ 与恒等元道路连通，由定理 13.5 的 $L_+({\mathbb{C}})$ 不变性，在扩充管域 $\mathcal{T}_{n-1}'$（特别在实 Jost 点集）上成立 $W_n(-\xi_1,\dots,-\xi_{n-1}) = W_n(\xi_1,\dots,\xi_{n-1})$。联立两式得 $W_n(\xi_1,\dots,\xi_{n-1})=W_n(\xi_{n-1},\dots,\xi_1)$。逆序保持扩充管域，故全纯唯一性将此等式由实 Jost 点开集推广到整个扩充管域。取前管域边界值并用 Hermite 性，即在 ${\mathcal{S}}'({\mathbb{R}}^{4n})$ 上得到 $\mathcal{W}_n(-x_1,\dots,-x_n) = \overline{\mathcal{W}_n(x_1,\dots,x_n)}$。于是 $\Theta(\phi(f_1)\cdots\phi(f_n)\Omega) \coloneqq \phi(\widetilde{f}_1)\cdots\phi(\widetilde{f}_n)\Omega$（其中 $\widetilde{f}(x)\coloneqq \overline{f(-x)}$）满足 $\langle \Theta\Psi_1, \Theta\Psi_2\rangle = \overline{\langle\Psi_1,\Psi_2\rangle}$，唯一延拓为 ${\mathcal{H}}$ 上的反酉算子 $\Theta$ 并满足式 (13.8)。
 
 (2) 记两点分布 $F_{1,\alpha\dot{\beta}}(x-y)\coloneqq\langle\Omega,\Phi_\alpha(x)\Phi_\beta^\dagger(y)\Omega\rangle$ 与 $F_{2,\dot{\beta}\alpha}(y-x)\coloneqq\langle\Omega,\Phi_\beta^\dagger(y)\Phi_\alpha(x)\Omega\rangle$。由 $\Phi\in D^{(j_1,j_2)}$、$\Phi^\dagger\in D^{(j_2,j_1)}$，二阶张量 $F_2(\zeta)$ 在覆叠群元 $(A,B) = (-I_2, I_2)$（对应时空反演 $\zeta\mapsto -\zeta$）下的变换因子为 $(-1)^{2j_2}\cdot(-1)^{2j_1} = (-1)^{2(j_1+j_2)}$，故由定理 13.5 在 $\mathcal{T}_1'$ 上恒有 $F_{2,\dot{\beta}\alpha}(-\zeta) = (-1)^{2(j_1+j_2)} F_{2,\dot{\beta}\alpha}(\zeta)$。若场满足错误统计，则在所有实类空 Jost 点 $\xi = x-y$（$\xi^2 < 0$）上成立 $F_{1,\alpha\dot{\beta}}(\xi) = -(-1)^{2(j_1+j_2)} F_{2,\dot{\beta}\alpha}(-\xi)$。代入上式立即消去符号因子，得 $F_{1,\alpha\dot{\beta}}(\xi) + F_{2,\dot{\beta}\alpha}(\xi) = 0$。因类空点构成 $\mathcal{T}_1'$ 中的实开集，由解析延拓唯一性，在边界分布意义下处处有 $F_{1,\alpha\dot{\beta}}(x-y) + F_{2,\dot{\beta}\alpha}(x-y) = 0$。取 $\beta = \alpha$ 并以 $\bar{f}(x)f(y)$（$f\in{\mathcal{S}}({\mathbb{R}}^4)$）积分涂抹：
 
@@ -157,7 +159,7 @@ $$
 0 = \iint \bar{f}(x)f(y)\bigl(F_{1,\alpha\dot{\alpha}}(x-y) + F_{2,\dot{\alpha}\alpha}(x-y)\bigr)\,\mathrm{d}^4 x\,\mathrm{d}^4 y = \norm{\Phi_\alpha^\dagger(f)\Omega}^2 + \norm{\Phi_\alpha(f)\Omega}^2.
 $$
 
-由此 $\Phi_\alpha(f)\Omega = 0$ 对一切 $f\in{\mathcal{S}}({\mathbb{R}}^4)$ 成立。再结合后文定理 13.14（真空的局域分离性，仅依赖谱条件与局域性），立即推出 $\Phi_\alpha(f) \equiv 0$。 $\blacksquare$
+由此 $\Phi_\alpha(f)\Omega = 0$ 对一切 $f\in{\mathcal{S}}({\mathbb{R}}^4)$ 成立。先取紧支集的 $f$，由相对局域性，$\Phi_\alpha(f)$ 也消去支集与之类空分离的场多项式作用于真空所得的向量。这些向量由 Reeh–Schlieder 定理的场版本张成稠密集（见后文定理 13.14 的解析论证）。因 $\Phi_\alpha(f)$ 有稠定伴随而可闭，必为零。再由分布连续性推广至一般 $f$。 $\blacksquare$
 
 ## 13.2 Osterwalder–Schrader（OS）欧氏公理与 Wick 旋转
 
@@ -193,7 +195,7 @@ $$
 > 4. **(OS3) 全对称性**：对一切置换 $\pi\in S_n$，$S_n(x_{\pi(1)},\dots,x_{\pi(n)}) = S_n(x_1,\dots,x_n)$（费米场附 $\operatorname{sgn}(\pi)$）。
 > 5. **(OS4) 簇性**：对任意空间平移 $a = (0,\mathbf{a})$（$\mathbf{a}\neq 0$）及 $f\in{\mathcal{S}}_+({\mathbb{R}}^{dm}),\,g\in{\mathcal{S}}_+({\mathbb{R}}^{dn})$，成立 $\lim_{\lambda\to\infty} S_{m+n}((\Theta f)\otimes T_{\lambda a} g) = S_m(\Theta f)\,S_n(g)$，其中 $(T_v g)(x_1,\dots,x_n) \coloneqq g(x_1-v,\dots,x_n-v)$。
 
-反射正性 (13.10) 是欧氏统计场论通向相对论量子力学的核心枢纽：它既保证了重构出的内积空间无负范数态，又迫使欧氏时间平移成为严格收缩半群，从而自动产出正定自伴哈密顿量 $H \ge 0$。
+反射正性 (13.10) 是欧氏统计场论通向相对论量子力学的核心枢纽：它既保证了重构出的内积空间无负范数态，又与平移不变性、缓增性一起使欧氏时间平移成为收缩半群，从而自动产出非负自伴哈密顿量 $H \ge 0$。
 
 > [!IMPORTANT] 定理 13.8（Osterwalder–Schrader 重构定理）
 > 设 $\{S_n\}_{n=0}^\infty$ 满足定义 13.7 中的全部公理 (OS0)–(OS4)。则存在唯一的（在酉等价意义下）实标量 Wightman 量子场论 $({\mathcal{H}}, U, \Omega, \mathcal{D}, \phi)$，使得该理论的 $n$-点 Wightman 分布沿前管域 $\mathcal{T}_{n-1}$ 解析延拓至欧氏非重合点后的限制恰好等于 $S_n$。
@@ -214,14 +216,14 @@ $$
 
 由 (OS0) 缓增性，$\norm{T_s\underline{f}}_{\mathrm{OS}}^2$ 随 $s\to+\infty$ 至多呈多项式增长 $C(1+s)^M$，故令 $m\to\infty$ 得 $\limsup_{m\to\infty}\norm{T_{2^m t}\underline{f}}_{\mathrm{OS}}^{2^{-m}} \le 1$，遂有 $\norm{T_t\underline{f}}_{\mathrm{OS}} \le \norm{\underline{f}}_{\mathrm{OS}}$。由此 $T_t(\mathcal{N}_+)\subset\mathcal{N}_+$，并唯一诱导出 ${\mathcal{H}}$ 上的强连续自伴收缩半群 $P(t)$（$t\ge 0$），且满足 $P(t) = P(t/2)^2 \ge 0$。由自伴半群谱定理，存在唯一正自伴算子 $H \ge 0$ 使得 $P(t) = e^{-t H}$，且 $H\Omega = 0$。
 
-(3) **空间平移、Lorentz 助推与谱条件**：空间平移 $T_{(0,\mathbf{a})}$ 与时间反射 $\theta$ 对易，故保 $\langle\cdot,\cdot\rangle_{\mathrm{OS}}$ 并诱导出强连续酉群 $e^{-i\mathbf{P}\cdot\mathbf{a}}$，与 $P(t)$ 对易，从而产生四动量算子 $P^\mu = (H, \mathbf{P})$。空间旋转 $\mathrm{SO}(d-1)$ 同理诱导酉表示。对欧氏 $(\tau, x^1)$ 平面内的小角度旋转 $R_1(\alpha)$，其将支集在锐锥体 $\{\tau > c|x^1|\}\subset{\mathbb{R}}^d_+$ 内的检验函数映回 ${\mathbb{R}}^d_+$，并在反射正性内积下满足局部对称关系 $\langle R_1(\alpha)\underline{f}, \underline{g}\rangle_{\mathrm{OS}} = \langle \underline{f}, R_1(\alpha)\underline{g}\rangle_{\mathrm{OS}}$（因为 $\theta R_1(\alpha)\theta = R_1(-\alpha)$）。由 Fröhlich–Klein–Landau 虚表示定理，该局域对称半群的生成元 $K_1$ 为自伴算子，经解析延拓 $\alpha\mapsto i\chi$ 即产生酉 Lorentz 助推 $e^{i\chi K_1}$。助推生成元与 $(H, \mathbf{P})$ 满足 Poincaré 李代数关系 $[i K_1, H] = -P^1$、$[i K_1, P^1] = -H$；因 $H \ge 0$ 在一切 Lorentz 助推下保持非负，联合谱 $\operatorname{Spec}(P)$ 必落于 $\overline{V}_+$ 内。
+(3) **空间平移、Lorentz 助推与谱条件**：空间平移 $T_{(0,\mathbf{a})}$ 与时间反射 $\theta$ 对易，故保 $\langle\cdot,\cdot\rangle_{\mathrm{OS}}$ 并诱导出强连续酉群 $e^{-i\mathbf{P}\cdot\mathbf{a}}$，与 $P(t)$ 对易，从而产生四动量算子 $P^\mu = (H, \mathbf{P})$。空间旋转 $\mathrm{SO}(d-1)$ 同理诱导酉表示。对欧氏 $(\tau, x^1)$ 平面内的小角度旋转 $R_1(\alpha)$，若在检验函数支集上 $x_1$ 和各 $x_{k+1}-x_k$ 均位于锐锥 $\{\tau > c|x^1|\}$（$c>0$），则充分小的旋转保持时间正且严格有序，并在反射正性内积下满足局部对称关系 $\langle R_1(\alpha)\underline{f}, \underline{g}\rangle_{\mathrm{OS}} = \langle \underline{f}, R_1(\alpha)\underline{g}\rangle_{\mathrm{OS}}$（因为 $\theta R_1(\alpha)\theta = R_1(-\alpha)$）。由 Fröhlich–Klein–Landau 虚表示定理，该局域对称半群的生成元 $K_1$ 为自伴算子，经解析延拓 $\alpha\mapsto i\chi$ 即产生酉 Lorentz 助推 $e^{i\chi K_1}$。助推生成元与 $(H, \mathbf{P})$ 满足 Poincaré 李代数关系 $[i K_1, H] = -P^1$、$[i K_1, P^1] = -H$；因 $H \ge 0$ 在一切 Lorentz 助推下保持非负，联合谱 $\operatorname{Spec}(P)$ 必落于 $\overline{V}_+$ 内。
 
 (4) **Laplace 逆变换与 Wightman 分布重构**：对 $0 < \tau_1 < \cdots < \tau_n$，引入差值时间 $s_1 = \tau_1$、$s_k = \tau_k - \tau_{k-1} > 0$。由欧氏分布对 $s_k$ 的矩阵元表示（以 $e^{-s_k H}$ 耦合），并利用线增长条件 (13.9) 通过单复变 Laplace 变换的 Paley–Wiener 估计（结合 Cauchy 积分控制向实轴边界延拓时的多项式增长阶，使阶数不随 $n$ 发散），可将 $S_n$ 解析延拓至前管域 $\mathcal{T}_{n-1}$ 并取边值得到满足定理 13.4 全部性质的 Wightman 分布 $\mathcal{W}_n$；(OS3) 全对称性经扩充管域延拓恰好转化为类空微因果性 (W3)，(OS4) 转化为真空唯一性，最后由定理 13.4 得唯一 Wightman 理论。 $\blacksquare$
 
 欧氏场论的另一条重要路径是将欧氏关联函数视为 ${\mathcal{S}}'({\mathbb{R}}^d)$ 上概率测度 $\mu$ 的矩，即**欧氏随机场**（Euclidean random field）。此时需厘清 OS 反射正性与概率论中 Nelson Markov 性的精确关系。
 
 > [!IMPORTANT] 命题 13.9（Nelson 欧氏 Markov 场与 OS 反射正性的包含与差异）
-> 设 $\mu$ 为 ${\mathcal{S}}'({\mathbb{R}}^d)$ 上时间反射不变的概率测度（$\theta_*\mu = \mu$），记 $\Sigma_+,\,\Sigma_-,\,\Sigma_0$ 分别为由支集落于闭半空间 $\{\tau \ge 0\}$、$\{\tau \le 0\}$ 与锐时间超平面 $\{\tau = 0\}$ 的线性泛函生成的 $\sigma$-代数，记 $E_+,\,E_-,\,E_0$ 为 $L^2({\mathcal{S}}'({\mathbb{R}}^d),\mu)$ 上对应的条件期望正交投影。称 $\mu$ 满足**Nelson Markov 性**（Nelson Markov property），若 $E_+ E_- = E_+ E_0 E_-$（等价于对一切 $F\in L^2(\Sigma_+,\mu)$ 有 $E_- F = E_0 F$）。则：
+> 设 $\mu$ 为 ${\mathcal{S}}'({\mathbb{R}}^d)$ 上时间反射不变的概率测度（$\theta_*\mu = \mu$），令 $\sigma$-代数 $\Sigma_\pm$ 由支集落于 $\{\pm\tau>0\}$ 的检验函数所涂抹的场生成。假定从时间两侧以互为反射的光滑近似单位逼近 $\delta_0(\tau)$，对每个空间检验函数所得场均有同一 $L^2(\mu)$ 极限，称为锐时间场。令 $\Sigma_0$ 由这些极限生成，则 $\Sigma_0\subset\Sigma_+\cap\Sigma_-$（按 $\mu$ 完备化）。记 $E_+,\,E_-,\,E_0$ 为 $L^2({\mathcal{S}}'({\mathbb{R}}^d),\mu)$ 上对应的条件期望正交投影。称 $\mu$ 满足**Nelson Markov 性**（Nelson Markov property），若 $E_+ E_- = E_+ E_0 E_-$（等价于对一切 $F\in L^2(\Sigma_+,\mu)$ 有 $E_- F = E_0 F$）。则：
 >
 > 1. **充分性**：若 $\mu$ 时间反射不变且满足 Nelson Markov 性，则 $\mu$ 自动满足 OS 反射正性，且物理 Hilbert 空间自然酉同构于锐时间空间 ${\mathcal{H}}_{\mathrm{OS}} \cong L^2(\Sigma_0, \mu)$，具体地对任意 $F\in L^2(\Sigma_+,\mu)$ 有
 >
@@ -296,7 +298,7 @@ $$
 Haag 定理表明，相互作用场论的散射理论不能建立在等时相互作用表象之上，而必须在渐近时间极限 $t\to\pm\infty$ 下，用局域场与单粒子质量壳的耦合严格构造渐近 Fock 态——这正是 Haag–Ruelle 散射理论的出发点。
 
 > [!IMPORTANT] 定理 13.12（Haag–Ruelle 散射理论与 LSZ 约化公式）
-> 设实标量 Wightman 场论 $({\mathcal{H}}, U, \Omega, \mathcal{D}, \phi)$ 具有**孤立单粒子质量壳**（isolated mass shell）：能量–动量谱分解为 $\operatorname{Spec}(P) = \{0\} \cup H_m^+ \cup \Sigma_{\mathrm{cont}}$，其中 $m > 0$，$H_m^+ = \{p^2 = m^2, p^0 > 0\}$ 为对应单粒子子空间 ${\mathcal{H}}_1$ 的孤立双曲面，连续谱 $\Sigma_{\mathrm{cont}} \subset \{p^2 \ge M^2, p^0 > 0\}$（$M > m$），且场对单粒子态 $\psi\in{\mathcal{H}}_1$ 具非零跃迁振幅 $\langle\Omega, \phi(0)\psi\rangle = \sqrt{Z}\int_{H_m^+}\psi\,\mathrm{d}\mu_m$（重整化常数 $Z > 0$）。任取动量紧支光滑函数 $\tilde{f}_j\in C_c^\infty({\mathbb{R}}^3)$（$j=1,\dots,n$），选取光滑截断 $\chi\in C_c^\infty({\mathbb{R}}^4)$，使 $\chi\equiv 1$ 于紧集 $\{p\in H_m^+ : \mathbf{p}\in\bigcup_j\operatorname{supp}\tilde{f}_j\}$ 的某邻域且 $\operatorname{supp}\chi\cap(\{0\}\cup\Sigma_{\mathrm{cont}}) = \emptyset$，定义**准局域单粒子创生场** $B(x) \coloneqq Z^{-1/2}(\check{\chi} * \phi)(x)$。令正频 Klein–Gordon 解 $f_j(t,\mathbf{x}) \coloneqq \int_{H_m^+} \tilde{f}_j(\mathbf{p}) e^{-ip\cdot x}\,\mathrm{d}\mu_m(p)$ 并构造含时创生算子
+> 设实标量 Wightman 场论 $({\mathcal{H}}, U, \Omega, \mathcal{D}, \phi)$ 具有**孤立单粒子质量壳**（isolated mass shell）：能量–动量谱分解为 $\operatorname{Spec}(P) = \{0\} \cup H_m^+ \cup \Sigma_{\mathrm{cont}}$，其中 $m > 0$，$H_m^+ = \{p^2 = m^2, p^0 > 0\}$ 为对应单粒子子空间 ${\mathcal{H}}_1$ 的孤立双曲面，连续谱 $\Sigma_{\mathrm{cont}} \subset \{p^2 \ge M^2, p^0 > 0\}$（$M > m$），且场对光滑紧支单粒子波包 $\psi\in{\mathcal{H}}_1$ 具非零跃迁振幅 $\langle\Omega, \phi(0)\psi\rangle = \sqrt{Z}\int_{H_m^+}\psi\,\mathrm{d}\mu_m$（重整化常数 $Z > 0$）。任取动量紧支光滑函数 $\tilde{f}_j\in C_c^\infty({\mathbb{R}}^3)$（$j=1,\dots,n$），选取光滑截断 $\chi\in C_c^\infty({\mathbb{R}}^4)$，使 $\chi\equiv 1$ 于紧集 $\{p\in H_m^+ : \mathbf{p}\in\bigcup_j\operatorname{supp}\tilde{f}_j\}$ 的某邻域且 $\operatorname{supp}\chi\subset V_+,\ \operatorname{supp}\chi\cap(\{0\}\cup\Sigma_{\mathrm{cont}}) = \emptyset$，定义**准局域单粒子创生场** $B(x) \coloneqq Z^{-1/2}\int \check{\chi}(y)\phi(x+y)\,\mathrm{d}^4y$。令正频 Klein–Gordon 解 $f_j(t,\mathbf{x}) \coloneqq \int_{H_m^+} \tilde{f}_j(\mathbf{p}) e^{-ip\cdot x}\,\mathrm{d}\mu_m(p)$ 并构造含时创生算子
 >
 > $$
 > B(f_j, t)
@@ -307,7 +309,7 @@ Haag 定理表明，相互作用场论的散射理论不能建立在等时相互
 > 则：
 >
 > 1. **强渐近极限与 Fock 结构**：当 $t\to\pm\infty$ 时，向量 $\Psi_n(t) \coloneqq B(f_1,t)\cdots B(f_n,t)\Omega$ 在 ${\mathcal{H}}$ 中**强收敛**至渐近散射态 $\Psi_n^{\mathrm{out}/\mathrm{in}}(f_1,\dots,f_n)$，且其内积严格服从对称 Fock 空间 ${\mathcal{F}}_+({\mathcal{H}}_1)$ 的自由多粒子内积，定义等距波算子 $\Omega_{\pm} : {\mathcal{F}}_+({\mathcal{H}}_1) \to {\mathcal{H}}^{\mathrm{out}/\mathrm{in}} \subset {\mathcal{H}}$ 及散射算子 $S \coloneqq \Omega_+^* \Omega_-$。
-> 2. **LSZ 约化公式**：设动量 $p_1',\dots,p_m'$ 与 $p_1,\dots,p_n$ 互不重合，记编时格林函数的 Fourier 变换为 $\widetilde{G}_N^{(T)}(k_1,\dots,k_N) \coloneqq \int_{{\mathbb{R}}^{4N}} e^{i\sum_r k_r\cdot x_r}\langle\Omega, T\phi(x_1)\cdots\phi(x_N)\Omega\rangle\,\mathrm{d}^{4N}x$，则连通 $S$-矩阵元由截肢外腿极点留数给出：
+> 2. **LSZ 约化公式**：设动量 $p_1',\dots,p_m'$ 与 $p_1,\dots,p_n$ 互不重合，设编时积有缓增分布延拓且外腿单粒子极点留数存在。记连通编时格林函数的 Fourier 变换为 $\widetilde{G}_N^{(T)}(k_1,\dots,k_N) \coloneqq \int_{{\mathbb{R}}^{4N}} e^{i\sum_r k_r\cdot x_r}\langle\Omega, T\phi(x_1)\cdots\phi(x_N)\Omega\rangle_{\mathrm{conn}}\,\mathrm{d}^{4N}x$，则连通 $S$-矩阵元由截肢外腿极点留数给出：
 >
 > $$
 > \begin{aligned}
@@ -317,7 +319,7 @@ Haag 定理表明，相互作用场论的散射理论不能建立在等时相互
 >   \end{aligned} \tag{13.16}
 > $$
 
-**证明概要.** (1) 因 $\operatorname{supp}\chi$ 仅截获单粒子壳 $H_m^+$，对单粒子情形 $B(f, t)\Omega = B(f, 0)\Omega \in {\mathcal{H}}_1$ 与时间 $t$ 无关（因 $B(x)\Omega$ 精确满足 Klein–Gordon 方程，式 (13.15) 的 Wronskian 守恒）。对 $n\ge 2$，先设波包速度支集 $V_j \coloneqq \{\mathbf{p}/\omega_{\mathbf{p}} : \mathbf{p}\in\operatorname{supp}\tilde{f}_j\}$ 两两不交。由稳相法，波包 $f_j(t,\mathbf{x})$ 集中在空间球体 $t V_j$ 内，而在 $t V_j$ 外部对任意 $N$ 以 $O(|t|^{-N})$ 快速衰减；同时由于有质量隙 $m > 0$，截断（连通）Wightman 函数 $W_k^T$ 在类空分离距离 $R$ 上以 $O(R^{-N})$（实际为指数级 $e^{-mR}$）衰减（Araki–Hepp–Ruelle 强簇定理）。展开 $\norm{\frac{\mathrm{d}}{\mathrm{d} t}\Psi_n(t)}^2$ 为截断分布之和：因 $\frac{\mathrm{d}}{\mathrm{d} t}B(f_j, t)\Omega = 0$，所有仅含单粒子两点的非连通项自动消去，剩余含至少一个 $k\ge 3$ 连通簇或交叉对易项的贡献在两两相距 $c|t|$ 的球体间受强簇衰减压制为 $O(|t|^{-N})$（对速度支集重叠的一般情形，利用色散衰减 $\|f_j(t,\cdot)\|_{L^\infty} \lesssim (1+|t|)^{-3/2}$ 亦可由 Cook 方法证得 $\norm{\frac{\mathrm{d}}{\mathrm{d} t}\Psi_n(t)} = O(|t|^{-3/2}) \in L^1([1,\infty))$）。由 Cauchy 准则，强极限 $\lim_{t\to\pm\infty}\Psi_n(t)$ 存在，且在极限下所有 $k\ge 3$ 连通项消去，内积仅剩两点函数乘积之和，恰为自由 Fock 空间内积。
+**证明概要.** (1) 因 $\operatorname{supp}\chi$ 仅截获单粒子壳 $H_m^+$，对单粒子情形 $B(f, t)\Omega = B(f, 0)\Omega \in {\mathcal{H}}_1$ 与时间 $t$ 无关（因 $B(x)\Omega$ 精确满足 Klein–Gordon 方程，式 (13.15) 的 Wronskian 守恒）。对 $n\ge 2$，先设波包速度支集 $V_j \coloneqq \{\mathbf{p}/\omega_{\mathbf{p}} : \mathbf{p}\in\operatorname{supp}\tilde{f}_j\}$ 两两不交。由稳相法，波包 $f_j(t,\mathbf{x})$ 集中在$t V_j$ 附近，在 $\mathbf{x}/t$ 与 $V_j$ 保持固定正距离时对任意 $N$ 以 $O(|t|^{-N})$ 快速衰减；同时由于有质量隙 $m > 0$，截断（连通）Wightman 函数 $W_k^T$ 在类空分离距离 $R$ 上以 $O(R^{-N})$（实际为指数级 $e^{-mR}$）衰减（Araki–Hepp–Ruelle 强簇定理）。展开 $\norm{\frac{\mathrm{d}}{\mathrm{d} t}\Psi_n(t)}^2$ 为截断分布之和：因 $\frac{\mathrm{d}}{\mathrm{d} t}B(f_j, t)\Omega = 0$，所有仅含单粒子两点的非连通项自动消去，剩余含至少一个 $k\ge 3$ 连通簇或交叉对易项的贡献在两两相距 $c|t|$ 的球体间受强簇衰减压制为 $O(|t|^{-N})$（对速度支集重叠的一般情形，利用色散衰减 $\|f_j(t,\cdot)\|_{L^\infty} \lesssim (1+|t|)^{-3/2}$ 亦可由 Cook 方法证得 $\norm{\frac{\mathrm{d}}{\mathrm{d} t}\Psi_n(t)} = O(|t|^{-3/2}) \in L^1([1,\infty))$）。由 Cauchy 准则，强极限 $\lim_{t\to\pm\infty}\Psi_n(t)$ 存在，且在极限下所有 $k\ge 3$ 连通项消去，内积仅剩两点函数乘积之和，恰为自由 Fock 空间内积。
 
 (2) 对每个波包，利用 $(\Box_x + m^2)f_j = 0$ 与分部积分可得恒等式
 
@@ -326,7 +328,7 @@ B(f_j, t_2) - B(f_j, t_1)
   = -i\int_{t_1}^{t_2}\!\!\int_{{\mathbb{R}}^3} f_j(x)\,(\Box_x + m^2)B(x)\,\mathrm{d}^4 x.
 $$
 
-在编时积 $T\bigl[B(x_1)\cdots B(x_{m+n})\bigr]$ 中逐一对各出射波包 $\bar{f}_j'$ 与入射波包 $f_k$ 将时间积分从 $-\infty$ 延至 $+\infty$，在无重合动量时非连通项不贡献，边界项 $t\to\pm\infty$ 按强收敛恰好拉出 $\mathrm{out}/\mathrm{in}$ 态，而内部算子 $i(\Box_x + m^2)$ 在 Fourier 空间化为 $-i(p^2 - m^2)$。由于 $\chi$ 在所涉动量附近恒为 $1$，在壳极限 $p^2 \to m^2$ 下 $B$ 与 $Z^{-1/2}\phi$ 的极点留数完全一致，即得 LSZ 约化公式 (13.16)。 $\blacksquare$
+在连通编时函数中（出射腿用 $B^\dagger$，入射腿用 $B$）逐一对各出射波包 $\bar{f}_j'$ 与入射波包 $f_k$ 将时间积分从 $-\infty$ 延至 $+\infty$，取连通部分排除了分解成多组独立散射的项，边界项 $t\to\pm\infty$ 按强收敛恰好拉出 $\mathrm{out}/\mathrm{in}$ 态，而内部算子 $i(\Box_x + m^2)$ 在 Fourier 空间化为 $-i(p^2 - m^2)$。由于 $\chi$ 在所涉动量附近恒为 $1$，在壳极限 $p^2 \to m^2$ 下 $B$ 与 $Z^{-1/2}\phi$ 的极点留数完全一致，即得 LSZ 约化公式 (13.16)。 $\blacksquare$
 
 Wightman 场虽直接联系粒子物理，但无界算子域处理繁琐，且同一物理理论可由不同局域多项式场生成（Borchers 等价类）。将焦点从点状场转向每个有界时空区域上的**有界可观测量代数**，即得**代数量子场论**（Algebraic QFT，AQFT）的 Haag–Kastler 公理。
 
@@ -341,7 +343,7 @@ Wightman 场虽直接联系粒子物理，但无界算子域处理繁琐，且�
 >
 > 对一般开区域 $W\subset{\mathbb{R}}^{1,3}$（如无界楔区），定义 $\mathcal{A}(W) \coloneqq \bigvee_{\mathcal{O}\in\mathcal{K},\,\mathcal{O}\subset W}\mathcal{A}(\mathcal{O})$。
 
-仅由谱条件、平移协变性与局域性，便可导出相对论量子真空极具反直觉色彩的长程纠缠结构。
+仅由谱条件、平移协变性、弱可加性与局域性，便可导出相对论量子真空极具反直觉色彩的长程纠缠结构。
 
 > [!IMPORTANT] 定理 13.14（Reeh–Schlieder 真空循环分离定理）
 > 在满足定义 13.13 的 Haag–Kastler 代数网中，对**任意**非空开区域 $\mathcal{O}\subset{\mathbb{R}}^{1,3}$（无论其时空尺度多么微小）：
@@ -355,7 +357,7 @@ $$
 \widetilde{F}(\xi_1,\dots,\xi_n) \coloneqq \langle\Psi,\, e^{iP\cdot\xi_1} A_1 e^{iP\cdot\xi_2} A_2\cdots e^{iP\cdot\xi_n} A_n\Omega\rangle.
 $$
 
-由谱条件 $\operatorname{Spec}(P)\subset\overline{V}_+$，对每个 $z_k = \xi_k + i\eta_k$（$\eta_k\in\overline{V}_+$），算子 $e^{iP\cdot z_k} = e^{iP\cdot\xi_k} e^{-P\cdot\eta_k}$ 范数一致不超过 $1$，且在开上管域 ${\mathbb{R}}^4 + i V_+$ 上强全纯、在闭管域 ${\mathbb{R}}^4 + i\overline{V}_+$ 上强连续。故 $\widetilde{F}$ 延拓为 $({\mathbb{R}}^4 + i\overline{V}_+)^n$ 上有界连续、在 $({\mathbb{R}}^4 + i V_+)^n$ 上全纯的函数。当 $x_1,\dots,x_n\in B_\delta(0)$ 时，各 $A_k(x_k)\in\mathcal{A}(\mathcal{O}_0 + x_k)\subset\mathcal{A}(\mathcal{O})$，故 $A_1(x_1)\cdots A_n(x_n)\in\mathcal{A}(\mathcal{O})$，由正交假设 $\widetilde{F}$ 在 $0\in{\mathbb{R}}^{4n}$ 的实开邻域上恒为零。逐变元应用边界唯一性（完整证明见习题 13.4）：固定 $v\in V_+$ 与实点 $u_k$，单复变函数 $g(\lambda) \coloneqq \widetilde{F}(\dots, u_k + \lambda v, \dots)$（$\operatorname{Im}\lambda \ge 0$）在开上半平面 $\mathbb{H}_+$ 有界全纯、连续至实轴且在实开区间 $(-\varepsilon,\varepsilon)$ 上为零。由 Schwarz 反射原理，$g$ 跨过 $(-\varepsilon,\varepsilon)$ 全纯延拓至下半平面，从而恒为零。对 $k = n, n-1,\dots,1$ 依次归纳，证得 $F(x_1,\dots,x_n) \equiv 0$ 对一切 $x_1,\dots,x_n\in{\mathbb{R}}^4$ 成立。即 $\Psi$ 正交于 $\bigl(\bigvee_{x\in{\mathbb{R}}^4}\mathcal{A}(\mathcal{O}_0+x)\bigr)\Omega$；由弱可加性 (HK5)，该代数等于 $\mathcal{B}({\mathcal{H}})$，故 $\Psi = 0$，证毕循环性。
+由谱条件 $\operatorname{Spec}(P)\subset\overline{V}_+$，对每个 $z_k = \xi_k + i\eta_k$（$\eta_k\in\overline{V}_+$），算子 $e^{iP\cdot z_k} = e^{iP\cdot\xi_k} e^{-P\cdot\eta_k}$ 范数一致不超过 $1$，且在开上管域 ${\mathbb{R}}^4 + i V_+$ 上强全纯、在闭管域 ${\mathbb{R}}^4 + i\overline{V}_+$ 上强连续。故 $\widetilde{F}$ 延拓为 $({\mathbb{R}}^4 + i\overline{V}_+)^n$ 上有界连续、在 $({\mathbb{R}}^4 + i V_+)^n$ 上全纯的函数。当 $x_1,\dots,x_n\in B_\delta(0)$ 时，各 $A_k(x_k)\in\mathcal{A}(\mathcal{O}_0 + x_k)\subset\mathcal{A}(\mathcal{O})$，故 $A_1(x_1)\cdots A_n(x_n)\in\mathcal{A}(\mathcal{O})$，由正交假设 $\widetilde{F}$ 在 $0\in{\mathbb{R}}^{4n}$ 的实开邻域上恒为零。逐变元应用边界唯一性（完整证明见习题 13.4）：固定 $v\in V_+$ 与已知零点开集中的基点（第 $k$ 个分量记为 $u_k$），单复变函数 $g(\lambda) \coloneqq \widetilde{F}(\dots, u_k + \lambda v, \dots)$（$\operatorname{Im}\lambda \ge 0$）在开上半平面 $\mathbb{H}_+$ 有界全纯、连续至实轴且在实开区间 $(-\varepsilon,\varepsilon)$ 上为零。由 Schwarz 反射原理，$g$ 跨过 $(-\varepsilon,\varepsilon)$ 全纯延拓至下半平面，从而恒为零。如此可将零点开集沿整个 ${\mathbb{R}} v$ 平移，依次取四个线性无关的 $v\in V_+$ 即覆盖第 $k$ 个变元的全部实空间。对 $k = n, n-1,\dots,1$ 依次归纳，证得 $F(x_1,\dots,x_n) \equiv 0$ 对一切 $x_1,\dots,x_n\in{\mathbb{R}}^4$ 成立。即 $\Psi$ 正交于 $\bigl(\bigvee_{x\in{\mathbb{R}}^4}\mathcal{A}(\mathcal{O}_0+x)\bigr)\Omega$；由弱可加性 (HK5)，该代数等于 $\mathcal{B}({\mathcal{H}})$，故 $\Psi = 0$，证毕循环性。
 
 (2) 若 $\mathcal{O}'$ 含非空开集 $\mathcal{O}_1$，则由 (1) 知 $\overline{\mathcal{A}(\mathcal{O}_1)\Omega} = {\mathcal{H}}$。若 $A\in\mathcal{A}(\mathcal{O})$ 满足 $A\Omega = 0$，对一切 $B\in\mathcal{A}(\mathcal{O}_1)\subset\mathcal{A}(\mathcal{O})'$ 有 $AB\Omega = BA\Omega = 0$。因 $A$ 有界且 $\mathcal{A}(\mathcal{O}_1)\Omega$ 稠密，必有 $A = 0$。 $\blacksquare$
 
@@ -409,7 +411,7 @@ $$
   = \bigl(x^0\cos\theta + i x^1\sin\theta,\; i x^0\sin\theta + x^1\cos\theta,\; x^2,\; x^3\bigr),
 $$
 
-其虚部为 $(x^1\sin\theta, x^0\sin\theta, 0, 0)$，满足 $(x^1)^2\sin^2\theta - (x^0)^2\sin^2\theta > 0$ 且第零分量 $x^1\sin\theta > 0$，因而严格落入前光锥 $+V_+$。同理对 $j_1 x \in W_L$，复变换 $\Lambda_1(-i\theta)(j_1 x)$ 在 $0 < \theta < \pi$ 时的虚部恰为 $(x^1\sin\theta, x^0\sin\theta, 0, 0) \in +V_+$，且当 $\theta\uparrow\pi$ 时趋于 $\Lambda_1(-i\pi)j_1 x = x$。考察内积
+其虚部为 $(x^1\sin\theta, x^0\sin\theta, 0, 0)$，满足 $(x^1)^2\sin^2\theta - (x^0)^2\sin^2\theta > 0$ 且第零分量 $x^1\sin\theta > 0$，因而严格落入前光锥 $+V_+$。同理对 $j_1 x \in W_L$，复变换 $\Lambda_1(-i\theta)(j_1 x)$ 在 $0 < \theta < \pi$ 时的虚部恰为 $(x^1\sin\theta, x^0\sin\theta, 0, 0) \in +V_+$，且当 $\theta\uparrow\pi$ 时趋于 $\Lambda_1(-i\pi)j_1 x = x$。先取 $x_1,\ x_2-x_1,\dots,x_n-x_{n-1}\in W_R$ 的有序支集，这样相邻差也满足上述虚部条件，各点两两类空分离。对实 $s$ 考察内积
 
 $$
 h(s) \coloneqq \langle \Psi,\, e^{-isK_1} J \Phi\rangle
@@ -417,7 +419,7 @@ h(s) \coloneqq \langle \Psi,\, e^{-isK_1} J \Phi\rangle
     \phi\bigl(\Lambda_1(-s)j_1 \bar{f}_1\bigr)\cdots\phi\bigl(\Lambda_1(-s)j_1 \bar{f}_n\bigr)\Omega\bigr\rangle.
 $$
 
-由定理 13.5，当 $s$ 沿虚轴从 $0$ 增至 $i\pi$ 时，复 Lorentz 变换 $\Lambda_1(-i\theta) \in L_+({\mathbb{C}})$ 将 $W_L$ 上诸点连续解析延拓至 $W_R$，同时将诸 $x$ 点间的前管域虚部方向 $-V_+$ 旋转 $\pi$ 变为相反边值 $+V_+$，恰好对应场算子逆序排列的 Wightman 分布 $\mathcal{W}_{m+n}(y_m,\dots,y_1, x_n,\dots,x_1)$。因在 $s = i\pi$ 处 $e^{-i(i\pi)K_1} J = e^{\pi K_1} J = J e^{-\pi K_1}$，立得
+对这些支集，场乘积作用于真空的管域解析性使右边延拓至 $0<\operatorname{Im}s<\pi$。在 $s=i\pi$ 的边界，$j_1$ 被复助推抵消，由局域性可把两两类空的场逆序排列。一般支集的推广及算子定义域的控制需用 Bisognano–Wichmann 的解析延拓与共同核心论证。因在 $s = i\pi$ 处 $e^{-i(i\pi)K_1} J = e^{\pi K_1} J = J e^{-\pi K_1}$，立得
 
 $$
 \langle \Psi,\, J e^{-\pi K_1}\Phi\rangle
@@ -425,13 +427,13 @@ $$
   = \langle \Psi,\, S_{W_R}\Phi\rangle.
 $$
 
-结合 $e^{-\pi K_1}$ 在该稠密域上的本质自伴性及极分解唯一性，即证 $\Delta_{W_R}^{1/2} = e^{-\pi K_1}$ 与 $J_{W_R} = J$，得式 (13.17)–(13.18)。
+在上述共同核心上取闭包，再用极分解唯一性，即证 $\Delta_{W_R}^{1/2} = e^{-\pi K_1}$ 与 $J_{W_R} = J$，得式 (13.17)–(13.18)。
 
 对 Unruh 效应，比较模自同构 $\sigma_t^\Omega(A) = U(0,\Lambda_1(-2\pi t)) A U(0,\Lambda_1(2\pi t))$ 与固有时演化 $\alpha_{\tau_p}(A) = U(0,\Lambda_1(a\tau_p)) A U(0,\Lambda_1(-a\tau_p))$，立刻读出 $\sigma_t^\Omega = \alpha_{-(2\pi/a)t}$。回扣第 10 章 Tomita–Takesaki 模流与 KMS 态的精准对应 $\sigma_t^\omega = \alpha_{-\beta t}$，即知 $\omega|_{\mathcal{A}(W_R)}$ 为关于 $\alpha_{\tau_p}$ 的 $\beta = 2\pi/a$ KMS 热平衡态，对应温度 $T_{\mathrm{Unruh}} = 1/\beta = a/(2\pi)$。 $\blacksquare$
 
 #### 例 13.16（$1+1$ 维有质量 Klein–Gordon 场的类空指数尾与 Rindler 模哈密顿量）
 
-在 $1+1$ 维闵可夫斯基时空 ${\mathbb{R}}^{1,1}$ 中，质量 $m > 0$ 自由实标量场的两点 Wightman 分布为 $W_2(t,x) = \int_{\mathbb{R}} \frac{\mathrm{d} p}{4\pi\omega_p} e^{-i\omega_p t + ipx}$（$\omega_p = \sqrt{p^2+m^2}$）。在类空区域 $|x| > |t|$，作 Lorentz 助推至等时面并令 $r \coloneqq \sqrt{x^2-t^2} > 0$、$p = m\sinh u$，精确化为修正 Bessel 函数
+在 $1+1$ 维闵可夫斯基时空 ${\mathbb{R}}^{1,1}$ 中，质量 $m > 0$ 自由实标量场的两点 Wightman 分布为 $W_2(t,x) = \int_{\mathbb{R}} \frac{\mathrm{d} p}{4\pi\omega_p} e^{-i\omega_p t + ipx}$（$\omega_p = \sqrt{p^2+m^2}$）。在类空区域 $|x| > |t|$，作 Lorentz 助推至等时面并令 $r \coloneqq \sqrt{x^2-t^2} > 0$、$p = m\sinh u$，取空间正向沿分离向量，将全实轴的指数积分路径平移 $i\pi/2$，精确化为修正 Bessel 函数
 
 $$
 W_2(t, x) = \frac{1}{2\pi}\int_0^\infty e^{-m r\cosh u}\,\mathrm{d} u
@@ -448,11 +450,11 @@ $$
   = \pi \int_0^\infty x\Bigl(\pi(x)^2 + \bigl(\partial_x\phi(x)\bigr)^2 + m^2\phi(x)^2\Bigr)\mathrm{d} x. \tag{13.21}
 $$
 
-离散化为有限自由度一维格点链后（见习题 13.6），$\mathcal{K}_A$ 成为正定二次型，其单粒子纠缠谱与实空间耦合权重均直接显现 Bisognano–Wichmann 线性斜坡律。
+离散化为有限自由度一维格点链后（见习题 13.6），$\mathcal{K}_A$ 成为正定二次型，可用其低能谱和关联矩阵检验线性权重近似的精度。
 
 ## 13.4 数值实验：欧氏反射正性、类空指数尾与跨卷贯通
 
-下面以两组紧凑可复现的数值实验验证本章的核心公理结构：(a) 在二维周期环面 ${\mathbb{Z}}_L\times{\mathbb{Z}}_L$（$L = 2M$ 为偶数）上用二维 FFT 精确构造离散自由欧氏标量场协方差矩阵 $C = (-\Delta_{\mathrm{lat}} + m^2)^{-1}$，跨反射超平面（键反射 $\theta(\tau,x) = (L-1-\tau, x)$，半空间 $\tau\in\{0,\dots,M-1\}$）组装完整 OS 反射正性 Gram 矩阵 $M_{(\tau,x),(\tau',x')} \coloneqq C((\tau+\tau'+1)\bmod L, (x-x')\bmod L)$，检验其全体特征值非负，并由零空间动量切片验证有效质量精确收敛至格点色散质量 $m_{\mathrm{lat}} = 2\operatorname{arcsinh}(m/2)$ 的指数簇性衰减；(b) 对 $1+1$ 维有质量 Klein–Gordon 场作紫外高斯涂抹（$\sigma = 0.04$），直接数值积分验证类空区对易子精确为零而两点函数吻合例 13.16 的指数尾 $\frac{1}{2\pi}K_0(m\sqrt{x^2-t^2})$，同时类时区对易子吻合 $-\frac{i}{2}\operatorname{sgn}(t)J_0(m\sqrt{t^2-x^2})$。
+下面以两组紧凑可复现的数值实验验证本章的核心公理结构：(a) 在二维周期环面 ${\mathbb{Z}}_L\times{\mathbb{Z}}_L$（$L = 2M$ 为偶数）上用二维 FFT 精确构造离散自由欧氏标量场协方差矩阵 $C = (-\Delta_{\mathrm{lat}} + m^2)^{-1}$，跨反射超平面（键反射 $\theta(\tau,x) = (L-1-\tau, x)$，半空间 $\tau\in\{0,\dots,M-1\}$）组装完整 OS 反射正性 Gram 矩阵 $M_{(\tau,x),(\tau',x')} \coloneqq C((\tau+\tau'+1)\bmod L, (x-x')\bmod L)$，检验其全体特征值非负，并由零空间动量切片验证有效质量精确收敛至格点色散质量 $m_{\mathrm{lat}} = 2\operatorname{arcsinh}(m/2)$ 的指数簇性衰减；(b) 对 $1+1$ 维有质量 Klein–Gordon 场作紫外高斯涂抹（$\sigma = 0.04$），直接数值积分检验远离光锥的类空采样点上对易子在数值精度内为零而两点函数吻合例 13.16 的指数尾 $\frac{1}{2\pi}K_0(m\sqrt{x^2-t^2})$，同时类时区对易子吻合 $-\frac{i}{2}\operatorname{sgn}(t)J_0(m\sqrt{t^2-x^2})$。
 
 ### 二维环面 OS 反射正性检验与 $1+1$ 维 Klein–Gordon 类空指数尾
 
@@ -537,5 +539,5 @@ $$
   (1) 写出联系两套产生湮灭算子的 Bogoliubov 变换 $a_2(\mathbf{p}) = \alpha(\mathbf{p})a_1(\mathbf{p}) + \beta(\mathbf{p})a_1^\dagger(-\mathbf{p})$，显式求出 $\alpha(\mathbf{p}),\,\beta(\mathbf{p})$ 并讨论其在有限体积箱 $[0,L]^3$ 与无限体积 ${\mathbb{R}}^3$ 下的 Hilbert–Schmidt 范数与真空重叠行为；
   (2) 不借助一般 Shale–Stinespring 定理，直接利用 Weyl 算子 $W_j(f) = e^{i\phi_j(f)}$ 的空间平移弱极限，严格证明在无限体积 ${\mathbb{R}}^3$ 中不存在任何酉算子 $V : {\mathcal{H}}_1\to{\mathcal{H}}_2$ 同时满足 $V\phi_1(f)V^{-1} = \phi_2(f)$ 与 $V\pi_1(f)V^{-1} = \pi_2(f)$（Haag 定理雏形）。
 6. **13.6** **[编程]**  编写自包含 Python（NumPy/SciPy）程序，研究长度为 $N = 2L$（取 $L = 60,\ m = 0.15$）的 Dirichlet 边界（$\phi_0 = \phi_{N+1} = 0$）一维有质量自由 Klein–Gordon 格点链 $H = \frac{1}{2}\sum_{j=1}^N \pi_j^2 + \frac{1}{2}\sum_{j=0}^N(\phi_{j+1}-\phi_j)^2 + \frac{1}{2}m^2\sum_{j=1}^N \phi_j^2$ 的基态半链约化态（子系统 $A = \{L+1,\dots,2L\}$）。
-  (1) 利用纯态分块恒等式 $X_{AA}P_{AA} - \frac{1}{4}I_A = -X_{AB}P_{BA}$ 规避浮点相消误差，精确计算半链约化高斯态的前 $5$ 个单粒子纠缠能级 $\epsilon_1 < \cdots < \epsilon_5$，验证其满足严格奇数倍等差线性谱 $\epsilon_n = (2n-1)\varepsilon_0$ 并与解析椭圆积分值 $\varepsilon_0 = \pi K(1-k^2)/K(k^2)$（$k = 2/(2+m^2+m\sqrt{4+m^2})$）在 $10^{-5}$ 相对误差内吻合；
+  (1) 利用纯态分块恒等式 $X_{AA}P_{AA} - \frac{1}{4}I_A = -X_{AB}P_{BA}$ 规避浮点相消误差，精确计算半链约化高斯态的前 $5$ 个单粒子纠缠能级 $\epsilon_1 < \cdots < \epsilon_5$，验证其与无限链半空间的奇数倍谱 $\epsilon_n^{(\infty)} = (2n-1)\varepsilon_0$（解析椭圆积分给出 $\varepsilon_0 = \pi K(1-k^2)/K(k^2)$，$k = 2/(2+m^2+m\sqrt{4+m^2})$）在 $10^{-5}$ 相对误差内吻合；
   (2) 直接构造距离切口呈线性斜坡的格点 Bisognano–Wichmann 模哈密顿量 $\mathcal{K}_{\mathrm{BW}} = 2\pi\sum_{j=1}^L\bigl[(j-\frac{1}{2})\frac{1}{2}(\pi_j^2+m^2\phi_j^2) + j\frac{1}{2}(\phi_{j+1}-\phi_j)^2\bigr]$（右端 $\phi_{L+1}=0$），求解其简正模频率 $\epsilon_n^{\mathrm{BW}}$ 与 $\beta=1$ 热协方差 $(X_{\mathrm{BW}}, P_{\mathrm{BW}})$，以断言验证前 $5$ 阶纠缠谱相对误差小于 $0.3\%$ 且约化关联矩阵全矩阵相对误差小于 $0.3\%$。

@@ -13,16 +13,16 @@
 随机数值线性代数的第一块基石是降维保距映射：将高维子空间压缩至低维空间，同时以高概率几乎保持其中一切向量的欧氏长度。
 
 > [!NOTE] 定义 4.1（随机草图、遗忘子空间嵌入与随机化 SVD）
-> 1. **遗忘子空间嵌入**（OSE）：设 $\varepsilon\in(0,1)$。随机矩阵 $S\in{\mathbb{R}}^{s\times m}$（$s\ll m$）称为对 $d$ 维子空间 $\mathcal{V}\subseteq{\mathbb{R}}^m$ 的 **$\varepsilon$-子空间嵌入**，若高概率同时对所有 $v\in\mathcal{V}$ 成立
+> 1. **遗忘子空间嵌入**（OSE）：设 $\varepsilon\in(0,1)$。对独立于子空间选取的随机矩阵 $S\in{\mathbb{R}}^{s\times m}$（$s\ll m$），称其为对 $d$ 维子空间 $\mathcal{V}\subseteq{\mathbb{R}}^m$ 的 **$\varepsilon$-子空间嵌入**，若高概率同时对所有 $v\in\mathcal{V}$ 成立
 >
 > $$
 > (1 - \varepsilon)\|v\|_2^2 \le \|S v\|_2^2 \le (1 + \varepsilon)\|v\|_2^2. \tag{4.1}
 > $$
 >
->   常见构造包括：(a) 独立高斯阵 $S_{ij}\sim\mathcal{N}(0, 1/s)$（$s = O(d/\varepsilon^2)$，乘法代价 $O(mnd)$）；(b) **子采样随机 Hadamard/Fourier 变换（SRHT）** $S = \sqrt{\frac{m}{s}} R H D$（$D$ 为随机 $\pm 1$ 对角阵，$H$ 为正交快速变换，$R$ 为均匀行采样，代价 $O(mn\log s)$）；(c) 稀疏 CountSketch（每列仅 $1$ 个随机 $\pm 1$ 非零元，代价 $O(\operatorname{nnz}(A))$）。
+>   常见构造包括：(a) 独立高斯阵 $S_{ij}\sim\mathcal{N}(0, 1/s)$（$s = O(d/\varepsilon^2)$，乘法代价 $O(mns)=O(mnd/\varepsilon^2)$）；(b) **子采样随机 Hadamard/Fourier 变换（SRHT）** $S = \sqrt{\frac{m}{s}} R H D$（$D$ 为随机 $\pm 1$ 对角阵，$H$ 为正交快速变换，$R$ 为均匀行采样，代价 $O(mn\log s)$）；(c) 稀疏 CountSketch（每列仅 $1$ 个随机 $\pm 1$ 非零元，代价 $O(\operatorname{nnz}(A))$）。
 > 2. **两阶段随机化 SVD**：给定 $A\in{\mathbb{R}}^{m\times n}$、目标秩 $k$ 与**过采样参数** $p\ge 2$（令 $\ell \coloneqq k+p \le \min(m,n)$）：
 >
-> - **阶段 A（随机值域探测）**：抽取测试阵 $\Omega\in{\mathbb{R}}^{n\times\ell}$，计算样本阵 $Y = A\Omega$（或带 $q$ 步**幂迭代**的 $(AA^T)^q A\Omega$），用 QR 求 $Y$ 的**列空间**标准正交基 $Q\in{\mathbb{R}}^{m\times\ell}$；
+> - **阶段 A（随机值域探测）**：抽取测试阵 $\Omega\in{\mathbb{R}}^{n\times\ell}$，计算样本阵 $Y = A\Omega$（或带 $q$ 步**幂迭代**的 $(AA^T)^q A\Omega$），用 QR 求列正交阵 $Q\in{\mathbb{R}}^{m\times\ell}$，使 $\operatorname{range}(Y)\subseteq\operatorname{range}(Q)$（秩不足时补齐正交列）；
 > - **阶段 B（小矩阵确定性分解）**：再扫描一遍形成小矩阵 $B \coloneqq Q^T A \in {\mathbb{R}}^{\ell\times n}$，计算 $B$ 的精确精简 SVD $B = \widetilde{U}\Sigma V^T$ 并**截断**至前 $k$ 项 $B_k$，输出秩 $k$ 近似 $\widehat{A}_k \coloneqq (Q\widetilde{U}_k)\Sigma_k V_k^T$。
 
 在超定最小二乘 $\min_{x\in{\mathbb{R}}^n}\|Ax-b\|_2$（$m\gg n$）中，子空间嵌入衍生出两种截然不同的范式：直接求解草图问题（快速低精度）与用草图构造预条件子（机器精度）。
@@ -41,7 +41,7 @@
 > \kappa_2(A R_s^{-1}) \le \sqrt{\frac{1 + \varepsilon}{1 - \varepsilon}}. \tag{4.2}
 > $$
 >
->   因此对 $\min_y \|A R_s^{-1} y - b\|_2$ 运行第 3 章的 LSQR/PCG 仅需 $O(\log(1/u))$ 步即可达到双精度机器准确度，摆脱了 $O(1/\varepsilon^2)$ 的采样规模限制。
+>   因此固定 $\varepsilon$ 后，在精确算术下对 $\min_y \|A R_s^{-1} y - b\|_2$ 运行第 3 章的 LSQR 或对相应正规方程运行 CG 仅需 $O(\log(1/u))$ 步即可将预条件问题的相对能量误差降至 $u$ 量级；实际精度还取决于舍入误差和回代的条件数。
 
 **证明.** (1) 因 $A\widehat{x}-b$ 与 $Ax^*-b$ 均属于 $\mathcal{W}$，依次使用嵌入下界、$\widehat{x}$ 的草图最优性与嵌入上界：
 
@@ -68,12 +68,12 @@ $$
   \le \frac{1}{1-\varepsilon}\|y\|_2^2.
 $$
 
-于是 $\sigma_{\max}(A R_s^{-1})\le (1-\varepsilon)^{-1/2}$ 且 $\sigma_{\min}(A R_s^{-1})\ge (1+\varepsilon)^{-1/2}$，相除即证 (4.2)。当 $\varepsilon = \frac{1}{2}$ 时 $\kappa_2(A R_s^{-1})\le \sqrt{3}$，CG 每步收缩因子小于 $\frac{\sqrt{3}-1}{\sqrt{3}+1}\approx 0.27$，不到 $30$ 步即达 $10^{-16}$ 精度。 $\blacksquare$
+于是 $\sigma_{\max}(A R_s^{-1})\le (1-\varepsilon)^{-1/2}$ 且 $\sigma_{\min}(A R_s^{-1})\ge (1+\varepsilon)^{-1/2}$，相除即证 (4.2)。当 $\varepsilon = \frac{1}{2}$ 时 $\kappa_2(A R_s^{-1})\le \sqrt{3}$，正规方程 CG 的切比雪夫界中几何因子不超过 $\frac{\sqrt{3}-1}{\sqrt{3}+1}\approx 0.27$，故 $29$ 步后相对初始能量误差至多 $2(0.27)^{29}<10^{-16}$。 $\blacksquare$
 
 现在我们给出随机化 SVD 理论中最核心的定量定理——高斯草图值域逼近的期望 Frobenius 误差界，并完整补全其从正交投影到卡方逆矩的每一步证明。
 
 > [!IMPORTANT] 定理 4.3（随机化 SVD 的期望 Frobenius 误差界）
-> 设 $A\in{\mathbb{R}}^{m\times n}$ 的奇异值为 $\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_{\min(m,n)}$，目标秩 $k\ge 1$，过采样数 $p\ge 2$，且 $\ell \coloneqq k+p \le \min(m,n)$。设测试矩阵 $\Omega\in{\mathbb{R}}^{n\times\ell}$ 的元素独立同分布于标准正态分布 $\mathcal{N}(0,1)$，$Q\in{\mathbb{R}}^{m\times\ell}$ 为 $Y = A\Omega$ 列空间的标准正交基，$P_Q \coloneqq Q Q^T$ 为对应的**正交投影**。则：
+> 设 $A\in{\mathbb{R}}^{m\times n}$ 的奇异值为 $\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_{\min(m,n)}$，目标秩 $k\ge 1$，过采样数 $p\ge 2$，且 $\ell \coloneqq k+p \le \min(m,n)$。设测试矩阵 $\Omega\in{\mathbb{R}}^{n\times\ell}$ 的元素独立同分布于标准正态分布 $\mathcal{N}(0,1)$，$Q\in{\mathbb{R}}^{m\times\ell}$ 为列正交阵，满足 $\operatorname{range}(Y)\subseteq\operatorname{range}(Q)$，其中 $Y=A\Omega$，$P_Q \coloneqq Q Q^T$ 为对应的**正交投影**。则：
 >
 > 1. 值域逼近误差满足精确期望界
 >
@@ -91,7 +91,7 @@ $$
 
 **证明.** (1) 设 $A = U\Sigma V^T$ 为完全 SVD，将奇异值与奇异向量按前 $k$ 项与后 $n-k$ 项分块：$U = [U_1, U_2]$、$V = [V_1, V_2]$、$\Sigma = \operatorname{diag}(\Sigma_1, \Sigma_2)$。记 $\Omega_1 \coloneqq V_1^T \Omega \in {\mathbb{R}}^{k\times\ell}$ 与 $\Omega_2 \coloneqq V_2^T \Omega \in {\mathbb{R}}^{(n-k)\times\ell}$。由标准高斯分布的正交旋转不变性，$\Omega_1$ 与 $\Omega_2$ 相互独立，且所有元素独立服从 $\mathcal{N}(0,1)$；又因 $k < \ell$，$\Omega_1$ 几乎必然行满秩，从而右伪逆 $\Omega_1^+ = \Omega_1^T(\Omega_1\Omega_1^T)^{-1}$ 满足 $\Omega_1\Omega_1^+ = I_k$。
 
-构造落于 $\operatorname{range}(Y) = \operatorname{range}(Q)$ 内的候选逼近矩阵 $W \coloneqq Y \Omega_1^+ V_1^T = A\Omega\Omega_1^+ V_1^T$。因 $(I - P_Q)W = 0$，且正交投影 $I-P_Q$ 不增大任意矩阵的 Frobenius 范数，有
+构造落于 $\operatorname{range}(Y) \subseteq \operatorname{range}(Q)$ 内的候选逼近矩阵 $W \coloneqq Y \Omega_1^+ V_1^T = A\Omega\Omega_1^+ V_1^T$。因 $(I - P_Q)W = 0$，且正交投影 $I-P_Q$ 不增大任意矩阵的 Frobenius 范数，有
 
 $$
 \|(I - P_Q)A\|_F^2 = \|(I - P_Q)(A - W)\|_F^2 \le \|A - W\|_F^2.
@@ -133,9 +133,9 @@ $$
 
 (2) 拆写 $A - Q B_k = (I - QQ^T)A + Q(B - B_k)$。因第一项每列与 $\operatorname{range}(Q)$ 正交、第二项每列落于 $\operatorname{range}(Q)$ 内，Frobenius 勾股定理与 $Q$ 列正交性立得 $\|A - Q B_k\|_F^2 = \|(I-QQ^T)A\|_F^2 + \|B - B_k\|_F^2$。再由 $B = Q^T A$ 满足 $\sigma_j(B)\le \sigma_j(A)$（因 $\|Q^T\|_2=1$），故 $\|B-B_k\|_F^2 = \sum_{j>k}\sigma_j(B)^2 \le \sum_{j>k}\sigma_j(A)^2$，取期望即毕。 $\blacksquare$
 
-当矩阵奇异值衰减非常缓慢（例如尾部 $\sum_{j>k}\sigma_j^2 \gg \sigma_{k+1}^2$）时，单步草图 $Y=A\Omega$ 的谱范数误差会受庞大尾能量污染。下面证明：仅需 $q=1\sim 2$ 步随机化子空间幂迭代，即可按指数速率压制缓慢衰减谱。
+当矩阵奇异值衰减非常缓慢（例如尾部 $\sum_{j>k}\sigma_j^2 \gg \sigma_{k+1}^2$）时，单步草图 $Y=A\Omega$ 的谱范数误差会受庞大尾能量污染。下面证明：$q$ 步子空间幂迭代可将值域逼近的误差放大因子上界降至原来的 $2q+1$ 次方根。
 
-> [!IMPORTANT] 命题 4.4（随机化子空间幂迭代对缓慢衰减谱的指数压制）
+> [!IMPORTANT] 命题 4.4（随机化子空间幂迭代的谱范数误差界）
 > 对非负整数 $q\ge 0$，令 $M \coloneqq (A A^T)^q A$，取 $Q$ 为 $Y = M\Omega$ 列空间的标准正交基（数值实现中每次乘 $A$ 或 $A^T$ 后即作 QR 重正交化，以防小奇异值在幂次中下溢于机器精度）。若 $\Omega_1 = V_1^T\Omega$ 行满秩，则
 >
 > $$
@@ -166,7 +166,7 @@ $$
   \le \sigma_{k+1}^{2(2q+1)}\bigl(1 + \|\Omega_2\Omega_1^+\|_2^2\bigr).
 $$
 
-联立两式并取 $\frac{1}{2(2q+1)}$ 次幂，即证式 (4.5)。即使原始草图失真因子 $(1+\|\Omega_2\Omega_1^+\|_2^2)^{1/2} = O(\sqrt{n/p})$ 高达 $100$，仅需 $q=2$（$2q+1=5$）即可将其压降至 $100^{1/5}\approx 2.5$。 $\blacksquare$
+联立两式并取 $\frac{1}{2(2q+1)}$ 次幂，即证式 (4.5)。即使原始草图失真因子 $(1+\|\Omega_2\Omega_1^+\|_2^2)^{1/2}$ 高达 $100$，仅需 $q=2$（$2q+1=5$）即可将其压降至 $100^{1/5}\approx 2.5$。 $\blacksquare$
 
 两阶段随机化 SVD 的数据流与维数压缩过程可概括为如下近似分解图（左-底-右路径复合给出 $\widehat{A}_k = Q(\widetilde{U}_k\widetilde{U}_k^T)B = Q\widetilde{U}_k\Sigma_k V_k^T \approx A$）：
 
@@ -181,7 +181,7 @@ $$
 在例 4.5 的经典 Hutchinson 迹估计中，中心极限定理决定了要将相对误差降至 $\varepsilon$ 需要 $O(1/\varepsilon^2)$ 次矩阵-向量乘探针。若矩阵具有哪怕温和衰减的谱，将随机化低秩缩减（定理 4.3）与剩余空间上的 Hutchinson 估计结合，即可把查询复杂度由 $O(1/\varepsilon^2)$ 显著降为 $O(1/\varepsilon)$。
 
 > [!IMPORTANT] 定理 4.6（Hutch++ 随机迹估计与 $O(1/\varepsilon)$ 矩阵-向量乘复杂度）
-> 设 $A\in{\mathbb{R}}^{n\times n}$ 对称半正定（$A\succeq 0$），总矩阵-向量乘预算为 $m = 3s$（$s\ge 4$）。**Hutch++ 算法**（Hutch++ stochastic trace estimator）独立抽取两个标准高斯（或 Rademacher）随机测试阵 $S, G \in {\mathbb{R}}^{n\times s}$：先对 $Y = A S$ 作精简 QR 得到标准正交基 $Q\in{\mathbb{R}}^{n\times s}$（$P_Q \coloneqq Q Q^T$），精确计算低秩投影迹 $\operatorname{Tr}(Q^T A Q)$，再在正交补上对余项 $R \coloneqq (I - P_Q) A (I - P_Q)$ 用 $G = [g_1,\dots,g_s]$ 执行 Hutchinson 估计：
+> 设 $A\in{\mathbb{R}}^{n\times n}$ 对称半正定（$A\succeq 0$），总矩阵-向量乘预算为 $m = 3s$（$4\le s\le n$）。**Hutch++ 算法**（Hutch++ stochastic trace estimator）独立抽取两个测试阵 $S,G\in{\mathbb{R}}^{n\times s}$，其中 $S$ 为标准高斯阵，$G$ 为标准高斯阵或 Rademacher 阵：先对 $Y = A S$ 作精简 QR 得到标准正交基 $Q\in{\mathbb{R}}^{n\times s}$（秩不足时补齐正交列，$P_Q \coloneqq Q Q^T$），精确计算低秩投影迹 $\operatorname{Tr}(Q^T A Q)$，再在正交补上对余项 $R \coloneqq (I - P_Q) A (I - P_Q)$ 用 $G = [g_1,\dots,g_s]$ 执行 Hutchinson 估计：
 >
 > $$
 > \widehat{T}_{\mathrm{Hutch++}}(A)
@@ -294,7 +294,7 @@ $$
 > \widehat{K}_{\mathrm{Nys}} \coloneqq C\, W^+\, C^T = (K\Omega)(\Omega^T K\Omega)^+(K\Omega)^T. \tag{4.9}
 > $$
 >
-> 在数值实现中，当 $W$ 接近奇异时须对 $W$ 做特征值截断或施加微小正则移位 $W_\nu = W + \nu I_\ell$（如 $\nu = u\|C\|_2$），先对 $W_\nu = L L^T$ 做 Cholesky 分解再对 $C L^{-T}$ 求 SVD，即可保证全程对称半正定且条件数不平方。
+> 在数值实现中，当 $W$ 接近奇异时须对 $W$ 做特征值截断或施加微小正则移位 $W_\nu = W + \nu I_\ell$。采用移位时，选取足以保证数值正定的 $\nu>0$，先对 $W_\nu = L L^T$ 做 Cholesky 分解再对 $C L^{-T}$ 求 SVD，可保持逼近半正定并避免显式求逆；移位一般会改变逼近结果。
 
 > [!IMPORTANT] 命题 4.10（Nyström 逼近的几何投影刻画与半正定单调性）
 > 设 $K = X X^T \succeq 0$（例如取平方根 $X = K^{1/2}$），$\Omega\in{\mathbb{R}}^{n\times\ell}$。记 $\Pi$ 为到 $\operatorname{range}(X^T\Omega)$ 的正交投影算子。则：
@@ -373,7 +373,7 @@ $$
   = \left(1 - \frac{1}{\kappa_F(A)^2}\right)\|e_k\|_2^2.
 $$
 
-两边取全期望并对 $k$ 递推即证式 (4.11)。与循环遍历行的确定性 Kaczmarz 算法可能因相邻行高度共线而严重停滞不同，随机 Kaczmarz 的收敛率与行排列顺序无关、对行缩放完全不变，且单步仅需 $O(\operatorname{nnz}(a_{i_k}))$ 运算，无需扫描整个矩阵；若系统带噪声不相容（$b = Ax_* + r$），同样分析表明均方误差指数收敛至 $\frac{\|r\|_2^2}{\sigma_{\min}(A)^2}$ 邻域（对应欧氏半径 $\frac{\|r\|_2}{\sigma_{\min}(A)}$）。 $\blacksquare$
+两边取全期望并对 $k$ 递推即证式 (4.11)。与循环遍历行的确定性 Kaczmarz 算法可能因相邻行高度共线而严重停滞不同，随机 Kaczmarz 的收敛率与行排列顺序无关；成比例地缩放单条方程不改变该行的投影，但会改变抽样概率和收敛界。预先建立采样表后，单步仅需 $O(\operatorname{nnz}(a_{i_k}))$ 运算，无需扫描整个矩阵；若系统带噪声不相容（$b = Ax_* + r$），同样分析表明均方误差指数收敛至 $\frac{\|r\|_2^2}{\sigma_{\min}(A)^2}$ 邻域（对应欧氏半径 $\frac{\|r\|_2}{\sigma_{\min}(A)}$）。 $\blacksquare$
 
 > [!WARNING] 后验误差诊断陷阱：切忌复用训练草图
 > 定理 4.3 给出的是期望误差界，单次随机运行仍需轻量级的**后验误差验证**。令残差 $E \coloneqq A - Q Q^T A$，抽取少量与 $\Omega$ *独立*的标准高斯测试向量 $g_1,\dots,g_r\sim\mathcal{N}(0, I_n)$，则 $\frac{1}{r}\sum_{j=1}^r \|E g_j\|_2^2$ 是 $\|E\|_F^2$ 的无偏估计（详见习题 4.5），且 $\max_j \|E g_j\|_2$ 可高概率圈定 $\|E\|_2$。不可把原训练草图 $\Omega$ 的列当作误差检验向量——因为按定义 $(I - Q Q^T)A\Omega \equiv 0$，复用训练草图会恒给出“零误差”的误导结果。
@@ -418,7 +418,7 @@ $$
 > $$
 > \|\mathcal{X} - \widehat{\mathcal{X}}_{\mathrm{HO}}\|_F^2
 >   \le \sum_{k=1}^{d} \sum_{j > r_k} \sigma_j(X_{(k)})^2
->   \le d\,\min_{\operatorname{rank}(B_{(k)})\le r_k}\,\|\mathcal{X} - \mathcal{B}\|_F^2. \tag{4.13}
+>   \le d\,\min_{\operatorname{rank}(B_{(k)})\le r_k,\ \forall k}\,\|\mathcal{X} - \mathcal{B}\|_F^2. \tag{4.13}
 > $$
 
 **证明.** 将残差按模态逐个展开为伸缩和：
@@ -480,7 +480,7 @@ $$
 
 对 $(d-1)$ 阶张量 $C_2$ 应用归纳假设得 $\|C_2 - \widehat{C}_2\|_F^2 = \sum_{k=2}^{d-1} \|E_k\|_F^2$，代入上式即证得精确误差恒等式 (4.14)。
 
-最后证明准最优界。注意到 $M_k$ 由 $X^{\langle k\rangle}$ 左乘若干行标准正交矩阵（形如 $(I_{n_k}\otimes U_{k-1}^T)\cdots$，谱范数均为 $1$）得到，而左乘谱范数不超过 $1$ 的矩阵永不增大任意奇异值：$\sigma_j(M_k)\le \sigma_j(X^{\langle k\rangle})$。因此第 $k$ 步保留秩 $r_k$ 的截断尾能量满足
+最后证明准最优界。注意到 $M_k$ 由 $X^{\langle k\rangle}$ 左乘若干行标准正交矩阵（形如 $(U_{k-1}^T\otimes I_{n_k})\cdots$，谱范数均为 $1$）得到，而左乘谱范数不超过 $1$ 的矩阵永不增大任意奇异值：$\sigma_j(M_k)\le \sigma_j(X^{\langle k\rangle})$。因此第 $k$ 步保留秩 $r_k$ 的截断尾能量满足
 
 $$
 \|E_k\|_F^2 = \sum_{j > r_k} \sigma_j(M_k)^2
@@ -521,8 +521,8 @@ $$
 
 本节用纯 Python（NumPy / SciPy，固定随机种子 `default_rng(42)`）实现三合一高维计算实验：
 
-1. 手写带 QR 重正交化的随机化 SVD（幂次 $q=0,1,2$），在 $300\times 200$ 缓慢衰减谱矩阵（$\sigma_j = j^{-0.7},\ j=1,\dots,200$）上对比相对谱范数与 Frobenius 范数误差与精确 Eckart–Young 最优值；
-2. 在高相干 $200\times 200$ 半正定核矩阵（含少数极高杠杆尖峰行）上比较均匀采样与杠杆分数采样 Nyström 逼近的相对 Frobenius 误差，直观印证命题 4.8 与例 4.11；
+1. 手写带 QR 重正交化的随机化 SVD（幂次 $q=0,1,2$），在 $300\times 200$ 缓慢衰减谱矩阵（$\sigma_j = j^{-0.7},\ j=1,\dots,200$）上将谱范数和 Frobenius 范数误差与对应的 Eckart–Young 最优值比较；
+2. 在$200\times 200$ 半正定核矩阵（前五维主子空间具有高相干度）上比较均匀采样与按该子空间杠杆分数加权的不放回采样所得 Nyström 逼近的相对 Frobenius 误差，对照例 4.11；
 3. 从零实现 TT-SVD 算法，将 $5$ 维函数张量 $f(x_1,\dots,x_5) = \frac{1}{1 + x_1 + \cdots + x_5}$（$6^5 = 7776$ 个条目）在相对误差预算 $\delta = 10^{-6}$ 下自动压缩并验证重构精度与压缩率。
 
 ### 手写随机化 SVD 幂迭代、杠杆分数 Nyström 与 TT-SVD 压缩验证
@@ -648,7 +648,7 @@ TT-SVD 5D (6^5=7776): ranks=[5, 5, 5, 5]
   params=510 (15.2x) rel_err=2.34e-07
 ```
 
-实验结果从三个维度印证了本章的核心定理：(1) 在奇异值按 $j^{-0.7}$ 缓慢衰减的矩阵上，无幂迭代（$q=0$）的随机化 SVD 谱范数误差为 $0.3378$，达到 Eckart–Young 最优值 $\sigma_{13}=0.1661$ 的 $2.03$ 倍；加入 $q=1$ 步幂迭代即压至 $1.05$ 倍（$0.1736$），$q=2$ 步时谱误差与 Frobenius 误差双双逼近 $1.00$ 倍理论最优值（$0.1661$ 与 $0.7817$），验证了命题 4.4 的指数压制律；(2) 在高相干核矩阵上，均匀抽取 $15$ 列的中位相对 Frobenius 误差高达 $9.981\times 10^{-1}$（近乎完全失效），而杠杆分数采样降至 $1.555\times 10^{-4}$（精度提升逾 $6400$ 倍）；(3) 手写 TT-SVD 对 $5$ 维倒数和函数张量（$7776$ 个条目）自动检出内部秩 $[5,5,5,5]$，仅用 $510$ 个参数实现 $15.2$ 倍压缩，重构相对误差 $2.34\times 10^{-7}$ 严格落在定理 4.15 的 $10^{-6}$ 预算内。
+实验结果从三个维度印证了本章的核心定理：(1) 在奇异值按 $j^{-0.7}$ 缓慢衰减的矩阵上，无幂迭代（$q=0$）的随机化 SVD 谱范数误差为 $0.3378$，达到 Eckart–Young 最优值 $\sigma_{13}=0.1661$ 的 $2.03$ 倍；加入 $q=1$ 步幂迭代即压至 $1.05$ 倍（$0.1736$），$q=2$ 步时谱误差与 Frobenius 误差双双逼近 $1.00$ 倍理论最优值（$0.1661$ 与 $0.7817$），展示了幂迭代改善本例低秩逼近的效果；(2) 在主子空间高度相干的核矩阵上，均匀抽取 $15$ 列的中位相对 Frobenius 误差高达 $9.981\times 10^{-1}$（近乎完全失效），而杠杆分数采样降至 $1.555\times 10^{-4}$（精度提升逾 $6400$ 倍）；(3) 手写 TT-SVD 对 $5$ 维倒数和函数张量（$7776$ 个条目）自动检出内部秩 $[5,5,5,5]$，仅用 $510$ 个参数实现 $15.2$ 倍压缩，重构相对误差 $2.34\times 10^{-7}$ 严格落在定理 4.15 的 $10^{-6}$ 预算内。
 
 > [!NOTE] 多维视角与跨卷贯通：随机投影、多重线性代数与高维计算
 > 随机数值线性代数与张量网络将传统确定性分解推广至大规模数据与高维物理计算，与全书前后紧密衔接：

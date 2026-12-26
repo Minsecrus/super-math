@@ -521,7 +521,9 @@ for (let d0 = 0; d0 < 4; d0++) {
     }
   }
 }
-// [d.fn(0), d.fn(1), d.fn(2)] === [2, 0, 3], liftCount === 1
+if ([0, 1, 2].map(d.fn).join(",") !== "2,0,3" || liftCount !== 1) {
+  throw new Error("Lift failed");
+}
 
 // 2. 链 Xn = 0..n 模去 x 与 x+2 尾映射的过滤余极限 (N = 4)
 const N = 4;
@@ -1146,7 +1148,7 @@ const alarm: Moore<number, number, string> = {
 };
 const pipe3 = seriesMoore(seriesMoore(clamp, accum), alarm);
 const out = runMoore(pipe3, [[0, 0], 0], [4, 15, 3, 2, 1]);
-// out === ["OK", "OK", "OK", "OK", "HIGH"] (精确 3 拍 Moore 延迟)
+if (out.join(",") !== "OK,OK,OK,OK,HIGH") throw new Error("Delay");
 
 // 2. 验证 composeDepLens 满足严格结合律与左右单位律
 const f: DepLens<number, number, string, number> = {
@@ -1183,5 +1185,5 @@ for (let i = 0; i < 10; i++) {
   }
 }
 \end{tscode}
-\textbf{运行结果分析}：输入 \texttt{[4, 15, 3, 2, 1]} 经 \texttt{clamp} 限幅为 $4, 10, \dots$，第 2 拍末累加器达 $14 \ge 10$，经 3 级 Moore 寄存器在第 4 拍输出 \texttt{"HIGH"}，全序列为 \texttt{["OK", "OK", "OK", "OK", "HIGH"]}；全部 $10 \times 10 = 100$ 组 $(i, d)$ 测试均无异常通过，验证了 $\Poly$ 中依值透镜复合的严格结合律与左右单位律。
+\textbf{运行结果分析}：输入 \texttt{[4, 15, 3, 2, 1]} 经 \texttt{clamp} 限幅为 $4, 10, \dots$，第 3 拍末累加器达 $14 \ge 10$，第 4 拍末报警器读入该值，第 5 拍输出 \texttt{"HIGH"}，全序列为 \texttt{["OK", "OK", "OK", "OK", "HIGH"]}；全部 $10 \times 10 = 100$ 组 $(i, d)$ 测试均无异常通过，与习题 15.5 所证透镜复合的结合律与左右单位律一致。
 \end{solution}

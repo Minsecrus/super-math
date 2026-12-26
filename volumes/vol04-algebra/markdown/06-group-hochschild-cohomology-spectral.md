@@ -256,7 +256,17 @@ $$
 >   （有限群上并可一致延拓至全部整数次的 Tate 上同调）。
 >   (2) 杯积满足结合律、以 $1 \in H^0(G, {\mathbb{Z}})$ 为单位元，且在交换因子 $M \otimes N \xrightarrow{\sim} N \otimes M$ 下**分次交换**：$a \smile b = (-1)^{pq} b \smile a$（$a \in H^p, b \in H^q$）。特别地，当 $R$ 为平凡 $G$-作用的交换环时，与乘法 $R \otimes_{\mathbb{Z}} R \to R$ 复合使 $H^\bullet(G, R) = \bigoplus_{n \ge 0} H^n(G, R)$ 成为分次交换 $R$-代数。
 
-**证明要点.** (1) 由 (6.1) 展开 $(df) \smile h + (-1)^p f \smile (dh)$ 在 $(g_1, \dots, g_{p+q+1})$ 处的值：前一项的末项 $(-1)^{p+1} f(g_1, \dots, g_p) \otimes (g_1\cdots g_{p+1})h(g_{p+2}, \dots, g_{p+q+1})$ 与后一项的首项 $(-1)^p f(g_1, \dots, g_p) \otimes (g_1\cdots g_p)\bigl(g_{p+1}h(g_{p+2}, \dots, g_{p+q+1})\bigr)$ 恰好抵消，其余各项逐一拼成 $d(f \smile h)$。(2) 结合律直接由定义验证；分次交换性来自标准分解上对角逼近 $\Delta \colon P_\bullet \to P_\bullet \otimes_{\mathbb{Z}} P_\bullet$ 与其交换版本链同伦（比较定理，第 5.3 节引理 5.28）。 $\blacksquare$
+**证明要点.** (1) 由 (6.1) 展开 $(df) \smile h + (-1)^p f \smile (dh)$ 在 $(g_1, \dots, g_{p+q+1})$ 处的值。两部分的交界项分别为
+
+$$
+\begin{aligned}
+      &(-1)^{p+1} f(g_1,\dots,g_p)\otimes(g_1\cdots g_{p+1})v,\\
+      &(-1)^p f(g_1,\dots,g_p)\otimes(g_1\cdots g_p)(g_{p+1}v),
+    \end{aligned}
+    \quad v=h(g_{p+2},\dots,g_{p+q+1}).
+$$
+
+  二者恰好抵消，其余各项逐一拼成 $d(f \smile h)$。(2) 结合律直接由定义验证；分次交换性来自标准分解上对角逼近 $\Delta \colon P_\bullet \to P_\bullet \otimes_{\mathbb{Z}} P_\bullet$ 与其交换版本链同伦（比较定理，第 5.3 节引理 5.28）。 $\blacksquare$
 
 例如：$H^\bullet({\mathbb{Z}}/n, {\mathbb{Z}}) \cong {\mathbb{Z}}[u]/(nu)$（$\deg u = 2$），与生成元 $u$ 作杯积恰给出有限循环群 Tate 上同调的 $2$-周期同构 $\widehat{H}^k \xrightarrow{\sim} \widehat{H}^{k+2}$；$H^\bullet({\mathbb{Z}}/2, {\mathbb{F}}_2) \cong {\mathbb{F}}_2[x]$（$\deg x = 1$）；而对奇素数 $p$，分次交换性迫使一次元平方为零，故 $H^\bullet({\mathbb{Z}}/p, {\mathbb{F}}_p) \cong \bigwedge_{{\mathbb{F}}_p}(y) \otimes_{{\mathbb{F}}_p} {\mathbb{F}}_p[x]$（$\deg y = 1, \deg x = 2$）。
 
@@ -338,7 +348,7 @@ $$
 
   二者相等当且仅当 $\mu_1' - \mu_1 = a\phi_1(b) - \phi_1(ab) + \phi_1(a)b = \delta\phi_1$。 $\blacksquare$
 
-与定理 6.7 平行，$\mathit{HH}^2(A, M)$ 还分类 $A$ 被双模 $M$ 的 **Hochschild 扩张**：$k$-代数满同态 $E \to A$，其核 $I$ 满足 $I^2 = 0$ 并作为 $A$-双模同构于 $M$；取 $k$-线性截面，乘法的偏差给出 2-上循环，证明与群的情形逐字平行，从略。
+与定理 6.7 平行，$\mathit{HH}^2(A, M)$ 还分类 $A$ 被双模 $M$ 的 **Hochschild 扩张**：$k$-代数满同态 $E \to A$，其核 $I$ 满足 $I^2 = 0$，并给定 $A$-双模同构 $M \cong I$，扩张等价须保持该同构；取 $k$-线性截面，乘法的偏差给出 2-上循环，证明与群的情形逐字平行，从略。
 
 形变可以继续推进。**形式形变**（formal deformation）是 $A[[t]]$ 上的 $k[[t]]$-双线性结合乘法 $\mu_t = \mu + \sum_{i \ge 1} t^i\mu_i$（$\mu_i \in C^2(A, A)$）；两个形式形变的等价按定义 6.23 的方式定义，只是 $\phi = \mathrm{id} + \sum_{i \ge 1} t^i\phi_i$ 为 $k[[t]]$-线性映射（它自动可逆）。对 $f, g \in C^2(A, A)$ 令 $(f \circ g)(a, b, c) = f(g(a, b), c) - f(a, g(b, c))$。比较 $(a \ast b) \ast c - a \ast (b \ast c)$ 的 $t^n$ 系数，并把 $i = 0$ 或 $j = 0$ 的项归并为 $-\delta\mu_n$，得结合性等价于
 
@@ -349,7 +359,7 @@ $$
 > [!IMPORTANT] 定理 6.25（Gerstenhaber 障碍理论）
 > 设 $\mu_1, \dots, \mu_{n-1}$ 使 (6.4) 对 $1, \dots, n - 1$ 成立（即 $\mu + \sum_{i<n} t^i\mu_i$ 模 $t^n$ 结合）。则 $\mathrm{Ob}_n = \sum_{i+j=n,\, i,j\ge1} \mu_i \circ \mu_j$ 是 Hochschild 3-上循环，且存在 $\mu_n$ 使乘法模 $t^{n+1}$ 结合当且仅当 $[\mathrm{Ob}_n] = 0 \in \mathit{HH}^3(A)$。特别地：若 $\mathit{HH}^3(A) = 0$，每个 2-上循环 $\mu_1$ 都可延拓为形式形变；若 $\mathit{HH}^2(A) = 0$，每个形式形变都等价于平凡形变（称 $A$ **刚性**，rigid）。
 
-**证明要点.** “当且仅当”直接来自 (6.4)。关键是 $\delta\mathrm{Ob}_n = 0$。Gerstenhaber 在 $C^\bullet(A, A)$ 上引入预李积 $f \circ g = \sum_i \pm f(\dots, g(\dots), \dots)$ 与括号 $[f, g] = f \circ g - (-1)^{(p-1)(q-1)}g \circ f$（$f \in C^p$，$g \in C^q$），它使 $C^{\bullet+1}(A, A)$ 成为分次李代数，且 $\delta f = (-1)^{p-1}[\mu, f]$；结合性等价于 $\mu_t \circ \mu_t = 0$（$\operatorname{char} k \ne 2$ 时即 $[\mu_t, \mu_t] = 0$）。于是 $\mathrm{Ob}_n$ 是各 $\mu_i \circ \mu_j$ 之和。Gerstenhaber 给出了用 $f \circ \delta g$、$\delta f \circ g$ 与杯积表示 $\delta(f \circ g)$ 的公式；对 $\mathrm{Ob}_n$ 求和时杯积项成对抵消，再代入低阶方程 $\delta\mu_j = \sum \mu_a \circ \mu_b$，$\delta\mathrm{Ob}_n$ 化为形如 $(\mu_a \circ \mu_b) \circ \mu_c - \mu_a \circ (\mu_b \circ \mu_c)$（$a + b + c = n$）的结合子之和，由分次预李恒等式（结合子关于后两个变元分次对称，对 2-上链即反对称）而相消。刚性的证明是对 $n$ 归纳：若形变的最低非零项为 $\mu_n$，则由 (6.4)，$\mu_n$ 是 2-上循环，$\mathit{HH}^2(A) = 0$ 给出 $\mu_n = \delta\psi$。重复定理 6.24 的计算可知，以 $\phi = \mathrm{id} - t^n\psi$ 作等价所得的形变 $\mu_t'$（即 $\phi(\mu_t'(a, b)) = \mu_t(\phi(a), \phi(b))$）的 $t^n$ 项为 $\mu_n - \delta\psi = 0$，最低非零项的次数升高；这些等价的无穷复合在 $t$-进拓扑下收敛，给出到平凡形变的等价。 $\blacksquare$
+**证明要点.** “当且仅当”直接来自 (6.4)。关键是 $\delta\mathrm{Ob}_n = 0$。Gerstenhaber 在 $C^\bullet(A, A)$ 上引入预李积 $f \circ g = \sum_i \pm f(\dots, g(\dots), \dots)$ 与括号 $[f, g] = f \circ g - (-1)^{(p-1)(q-1)}g \circ f$（$f \in C^p$，$g \in C^q$），它使 $C^{\bullet+1}(A, A)$ 成为分次李代数，且 $\delta f = (-1)^{p-1}[\mu, f]$；结合性等价于 $\mu_t \circ \mu_t = 0$（$\operatorname{char} k \ne 2$ 时即 $[\mu_t, \mu_t] = 0$）。于是 $\mathrm{Ob}_n$ 是各 $\mu_i \circ \mu_j$ 之和。Gerstenhaber 给出了用 $f \circ \delta g$、$\delta f \circ g$ 与杯积表示 $\delta(f \circ g)$ 的公式；对 $\mathrm{Ob}_n$ 求和时杯积项成对抵消，再代入低阶方程 $\delta\mu_j = \sum \mu_a \circ \mu_b$，$\delta\mathrm{Ob}_n$ 化为形如 $(\mu_a \circ \mu_b) \circ \mu_c - \mu_a \circ (\mu_b \circ \mu_c)$（$a + b + c = n$）的结合子之和，其中每个结合子在 $(x,y,z,w)$ 上的值为 $\mu_a(\mu_b(x,y),\mu_c(z,w))-\mu_a(\mu_c(x,y),\mu_b(z,w))$。交换 $b,c$ 即见总和为零，这也适用于特征 $2$。刚性的证明是对 $n$ 归纳：若形变的最低非零项为 $\mu_n$，则由 (6.4)，$\mu_n$ 是 2-上循环，$\mathit{HH}^2(A) = 0$ 给出 $\mu_n = \delta\psi$。重复定理 6.24 的计算可知，以 $\phi = \mathrm{id} - t^n\psi$ 作等价所得的形变 $\mu_t'$（即 $\phi(\mu_t'(a, b)) = \mu_t(\phi(a), \phi(b))$）的 $t^n$ 项为 $\mu_n - \delta\psi = 0$，最低非零项的次数升高；这些等价的无穷复合在 $t$-进拓扑下收敛，给出到平凡形变的等价。 $\blacksquare$
 
 ### 6.2.3 例子：多项式代数、可分代数与 HKR 定理
 
@@ -679,8 +689,8 @@ theorem section_hom_iff (f : G -> M) :
 
 > [!NOTE] 分类不变量账本与跨章贯通
 > - **群（上）同调、Tate 上同调与杯积**：交换核、作用给定的群扩张由 $H^2(G, M)$ 分类，补群共轭类由 $H^1(G, M)$ 分类；对偶的群同调满足 $H_1(G, {\mathbb{Z}}) \cong G^{\mathrm{ab}}$ 与 Hopf 公式 $H_2(G, {\mathbb{Z}}) \cong (R \cap [F, F])/[F, R]$（有限群时对应 Schur 乘子，第 3.2 节）。对有限群，Tate 上同调 $\widehat{H}^n(G, M)$ 沿范数映射统一正负次数；杯积赋予 $H^\bullet(G, R)$ 分次交换代数结构，并在局部类域论中借基本类诱导 Tate 同构与局部 Artin 互反律（卷六第 1.3 节）。
-> - **代数形变与循环同调**：无穷小形变由 $\mathit{HH}^2(A)$ 分类，障碍在 $\mathit{HH}^3(A)$，$\mathit{HH}^1$ 是外导子，$\mathit{HH}^0$ 是中心；可分代数满足 $\mathit{HH}^{\ge 1} = 0$；光滑交换代数的 $\mathit{HH}_\bullet$ 与 $\mathit{HH}^\bullet$ 由 HKR 定理给出为微分形式与多向量场。结合 Connes $B$-算子构造的循环同调 $HC_n(A)$ 经 SBI 长正合列与 $\mathit{HH}_n(A)$ 相连，在光滑交换情形复原 de Rham 上同调。交换代数的形变与余切复形见第 16 章。
-> - **计算工具**：$H^n = \operatorname{Ext}^n$、$H_n = \operatorname{Tor}_n$（第 5.3 节）可由标准分解、周期分解或 Koszul 分解计算；循环群 Tate 上同调在全部整数次上 $2$-周期；有限群上同调被 $|G|$ 零化；LHS 谱序列与五项正合列把 $G$ 的上同调拆成 $N$ 与 $G/N$ 的上同调，但 $E_\infty$ 只确定分次对象。
+> - **代数形变与循环同调**：无穷小形变由 $\mathit{HH}^2(A)$ 分类，障碍在 $\mathit{HH}^3(A)$，$\mathit{HH}^1$ 是外导子，$\mathit{HH}^0$ 是中心；可分代数满足 $\mathit{HH}^{\ge 1} = 0$；光滑交换代数的 $\mathit{HH}_\bullet$ 与 $\mathit{HH}^\bullet$ 由 HKR 定理给出为微分形式与多向量场。结合 Connes $B$-算子构造的循环同调 $HC_n(A)$ 经 SBI 长正合列与 $\mathit{HH}_n(A)$ 相连。对特征零域上的光滑交换代数，周期循环同调按奇偶次复原 de Rham 上同调。交换代数的形变与余切复形见第 16 章。
+> - **计算工具**：$H^n = \operatorname{Ext}^n$、$H_n = \operatorname{Tor}_n$（第 5.3 节）可由标准分解、周期分解或 Koszul 分解计算；循环群 Tate 上同调在全部整数次上 $2$-周期；有限群的正次数上同调被 $|G|$ 零化；LHS 谱序列与五项正合列把 $G$ 的上同调拆成 $N$ 与 $G/N$ 的上同调，但 $E_\infty$ 只确定分次对象。
 > - **跨章接口**：$H^1(\operatorname{Gal}(L/K), L^\times) = 0$ 即 Hilbert 定理 90（第 8.2 节）；$H^2(\operatorname{Gal}(L/K), L^\times)$ 是相对 Brauer 群，循环情形化为范数商；导出函子与导出范畴分别见卷一第 10、17 章；Serre 谱序列与分类空间 $BG$ 分别见卷五第 11、14 章。
 
 ## 本章习题

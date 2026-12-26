@@ -67,7 +67,7 @@ ${\mathbb{P}}^2$ 中的直线与 $E$ 恰交于三个点（计重数）：对直�
 > [!IMPORTANT] 定理 3.5（群律）
 > 映射 $\kappa\colon E(k) \to \operatorname{Pic}^0(E)$，$P \mapsto [P - O]$ 满足 $\kappa(P \oplus Q) = \kappa(P) + \kappa(Q)$。因此 $(E(k), \oplus)$ 是以 $O$ 为零元的阿贝尔群，$\kappa$ 是群同构，$P = (x, y)$ 的逆元为 $(x, -y - a_1x - a_3)$。
 
-**证明.** 设 $\ell = 0$ 是直线 $PQ$ 的线性型，$\ell' = 0$ 是直线 $RO$ 的线性型。有理函数 $\ell/Z$ 在 $E$ 上的零点是直线与 $E$ 的三个交点（零点阶等于相交重数），极点只在 $O$ 处且为三阶，故 $\operatorname{div}(\ell/Z) = P + Q + R - 3O$。同理 $\operatorname{div}(\ell'/Z) = R + (P \oplus Q) + O - 3O$。相减得
+**证明.** 设 $\ell = 0$ 是直线 $PQ$ 的线性型，$\ell' = 0$ 是直线 $RO$ 的线性型。有理函数 $\ell/Z$ 的除子是直线 $\ell=0$ 与 $Z=0$ 在 $E$ 上截出的交除子之差（公共点按重数相消），故 $\operatorname{div}(\ell/Z) = P + Q + R - 3O$。同理 $\operatorname{div}(\ell'/Z) = R + (P \oplus Q) + O - 3O$。相减得
 
 $$
 \operatorname{div}(\ell/\ell') = (P - O) + (Q - O) - \bigl((P \oplus Q) - O\bigr),
@@ -152,7 +152,7 @@ $$
 > [!IMPORTANT] 命题 3.14（朴素高度）
 > 设 $E\colon y^2 = x^3 + ax + b$，$a, b \in {\mathbb{Z}}$。对 $P \in E({\mathbb{Q}}) \setminus \{O\}$，写 $x(P) = u/w$（既约，$w > 0$），令 $H(P) = \max(|u|, w)$，$h(P) = \log H(P)$，$h(O) = 0$。则 $h$ 在 $A = E({\mathbb{Q}})$、$m = 2$ 时满足引理 3.13 的 (i)(ii)(iii)。极限 $\hat h(P) = \lim_{n \to \infty} 4^{-n}h(2^nP)$ 存在，与 $h$ 相差有界量，且是 $E({\mathbb{Q}})$ 上的二次型，称为**典范高度**（canonical height）。
 
-**证明要点.** (i) 高度不超过 $B$ 的有理数 $x$ 只有有限个，每个 $x$ 至多对应两个点。(iii) 由 (3.2)，$x(2P) = F(x)/G(x)$，$F = x^4 - 2ax^2 - 8bx + a^2$，$G = 4(x^3 + ax + b)$。$F$ 与 $G$ 的齐次化无公共根，其结式 $R \ne 0$ 可写成 $UF + VG$ 的形式，从而 $F(u, w)$ 与 $G(u, w)$ 的最大公因子整除 $R$，得 $|h(2P) - 4h(P)| \le c$。(ii) 由加法公式，$x(P + Q)$ 是 $x(P)$、$y(P)$ 的分式，利用 $y^2 = x^3 + ax + b$ 给出的 $|y| \ll H(P)^{3/2}$ 估计分子分母。最后，$|h(2P) - 4h(P)| \le c$ 使 $4^{-n}h(2^nP)$ 为 Cauchy 列。 $\blacksquare$
+**证明要点.** (i) 高度不超过 $B$ 的有理数 $x$ 只有有限个，每个 $x$ 至多对应两个点。(iii) 由 (3.2)，$x(2P) = F(x)/G(x)$，$F = x^4 - 2ax^2 - 8bx + a^2$，$G = 4(x^3 + ax + b)$。$F$ 与 $G$ 的齐次化无公共根，由结式恒等式，$R u^7$、$R w^7$ 都属于 $(F(u,w),G(u,w))$，其中 $R\ne0$ 为齐次结式。因 $\gcd(u,w)=1$，两值的最大公因子整除 $R$。再由紧集 $\max(|u|,|w|)=1$ 上 $\max(|F|,|G|)$ 有正下界及有限上界，得 $|h(2P) - 4h(P)| \le c$。(ii) 由加法公式，$x(P + Q)$ 是 $x(P)$、$y(P)$ 的分式，利用 $y^2 = x^3 + ax + b$ 给出的 $|y| \ll H(P)^{3/2}$ 估计分子分母。最后，$|h(2P) - 4h(P)| \le c$ 使 $4^{-n}h(2^nP)$ 为 Cauchy 列。 $\blacksquare$
 
 > [!IMPORTANT] 命题 3.15（弱 Mordell–Weil 定理）
 > 对数域 $K$ 上的 $E$ 与 $m \ge 2$，$E(K)/mE(K)$ 有限。
@@ -276,7 +276,7 @@ $$
 
 ### 3.2.3 价公式与维数公式
 
-对非零亚纯函数 $f$ 与 $p \in \mathfrak{H}$，$v_p(f)$ 为其在 $p$ 处的阶；$v_\infty(f)$ 为 $q$-展开中第一个非零项的次数。$v_p(f)$ 只依赖于 $p$ 的 $\mathrm{SL}_2({\mathbb{Z}})$-轨道。
+对 $\mathrm{SL}_2({\mathbb{Z}})$ 的非零亚纯模形式 $f$ 与 $p \in \mathfrak{H}$，$v_p(f)$ 为其在 $p$ 处的阶；$v_\infty(f)$ 为 $q$-展开中第一个非零项的次数。$v_p(f)$ 只依赖于 $p$ 的 $\mathrm{SL}_2({\mathbb{Z}})$-轨道。
 
 > [!IMPORTANT] 定理 3.25（价公式）
 > 设 $f$ 为权 $k$ 的非零模形式（对 $\mathrm{SL}_2({\mathbb{Z}})$）。则
@@ -287,7 +287,7 @@ $$
 >
 >   其中 $\sum^*$ 取遍 $\mathrm{SL}_2({\mathbb{Z}})\backslash\mathfrak{H}$ 中 $i$ 与 $\rho$ 以外的轨道。
 
-**证明要点.** 沿截断的基本区域 $\mathcal{D}$ 的边界（顶边取 $\operatorname{Im} z = Y$，并在 $i$、$\rho$、$-\bar\rho$ 处挖去小圆弧）对 $\frac{1}{2\pi i}\frac{f'}{f}dz$ 积分，内部零点之和即左边的 $\sum^*$ 部分。两条竖直边由 $T$ 配对，积分相消；顶边在变量 $q$ 下是绕 $0$ 的小圆周，贡献 $-v_\infty(f)$；在 $i$ 与 $\rho$、$-\bar\rho$ 处的小圆弧分别是整圆的 $\frac12$ 与 $\frac16$、$\frac16$，贡献 $-\frac12v_i(f)$ 与 $-\frac13v_\rho(f)$。单位圆上的两段弧由 $S$ 配对，由 $f(Sz) = z^kf(z)$ 有 $\frac{f'}{f}(Sz)\,d(Sz) = k\frac{dz}{z} + \frac{f'}{f}(z)\,dz$，两段积分之和化为 $k\frac{dz}{z}$ 沿单位圆上从 $\rho$ 到 $i$ 的一段（圆心角 $\pi/6$）的积分，按边界定向贡献 $\frac{k}{12}$。整理即得。 $\blacksquare$
+**证明要点.** 沿截断的基本区域 $\mathcal{D}$ 的边界（顶边取 $\operatorname{Im} z = Y$，并在 $i$、$\rho$、$-\bar\rho$ 和其余边界零点处挖去小圆弧）对 $\frac{1}{2\pi i}\frac{f'}{f}dz$ 积分，普通边界零点成对出现，两个半圆各按半重数计，合起来与内部零点一同给出 $\sum^*$。两条竖直边由 $T$ 配对，积分相消；顶边在变量 $q$ 下是绕 $0$ 的小圆周，贡献 $-v_\infty(f)$；在 $i$ 与 $\rho$、$-\bar\rho$ 处的小圆弧分别是整圆的 $\frac12$ 与 $\frac16$、$\frac16$，贡献 $-\frac12v_i(f)$ 与 $-\frac13v_\rho(f)$。单位圆上的两段弧由 $S$ 配对，由 $f(Sz) = z^kf(z)$ 有 $\frac{f'}{f}(Sz)\,d(Sz) = k\frac{dz}{z} + \frac{f'}{f}(z)\,dz$，两段积分之和化为 $-k\frac{dz}{z}$ 沿单位圆上从 $\rho$ 到 $i$ 的一段（圆心角 $\pi/6$）的积分，按边界定向贡献 $\frac{k}{12}$。整理即得。 $\blacksquare$
 
 > [!IMPORTANT] 推论 3.26（$M_k(\mathrm{SL}_2({\mathbb{Z}}))$ 的结构）
 > 1. $k < 0$、$k$ 为奇数或 $k = 2$ 时 $M_k = 0$；$M_0 = {\mathbb{C}}$。
@@ -459,7 +459,7 @@ $$
 \lim_{s \to 1}\frac{L(E, s)}{(s - 1)^r} = \frac{\Omega_E\cdot\mathrm{Reg}(E)\cdot\#\text{Ш}(E/{\mathbb{Q}})\cdot\prod_p c_p}{(\#E({\mathbb{Q}})_{\mathrm{tors}})^2},
 $$
 
-  其中 $\Omega_E = \int_{E({\mathbb{R}})}|\omega|$ 为极小模型不变微分的实周期，$\mathrm{Reg}(E)$ 是 $E({\mathbb{Q}})/E({\mathbb{Q}})_{\mathrm{tors}}$ 的一组基关于典范高度配对 $\langle P, Q\rangle = \frac12\bigl(\hat h(P + Q) - \hat h(P) - \hat h(Q)\bigr)$ 的 Gram 行列式（$\hat h$ 按命题 3.14 由 $x$-坐标的高度定义，于是 $\langle P, P\rangle = \hat h(P)$；另一种常见规范化把 $\hat h$ 取为它的一半，此时配对不带因子 $\frac12$），$c_p = [E({\mathbb{Q}}_p) : E_0({\mathbb{Q}}_p)]$ 为 Tamagawa 数（$E_0$ 为约化为光滑点的子群）。已知结果：若解析秩 $\operatorname{ord}_{s=1}L(E, s) \le 1$，则 (1) 成立且 $\text{Ш}$ 有限（Gross–Zagier 与 Kolyvagin）。启发来自 Euler 积在 $s = 1$ 处的形式值 $\prod_p(1 - a_pp^{-1} + p^{-1})^{-1} = \prod_p p/\#\tilde E({\mathbb{F}}_p)$：有理点多，约化后的点也多，乘积趋于零。
+  其中 $\Omega_E = \int_{E({\mathbb{R}})}|\omega|$ 为极小模型不变微分的实周期，$\mathrm{Reg}(E)$ 是 $E({\mathbb{Q}})/E({\mathbb{Q}})_{\mathrm{tors}}$ 的一组基关于典范高度配对 $\langle P, Q\rangle = \frac12\bigl(\hat h(P + Q) - \hat h(P) - \hat h(Q)\bigr)$ 的 Gram 行列式（$\hat h$ 按命题 3.14 由 $x$-坐标的高度定义，于是 $\langle P, P\rangle = \hat h(P)$；另一种常见规范化把 $\hat h$ 取为它的一半，此时配对不带因子 $\frac12$），$c_p = [E({\mathbb{Q}}_p) : E_0({\mathbb{Q}}_p)]$ 为 Tamagawa 数（$E_0$ 为约化为光滑点的子群）。已知结果：若解析秩 $\operatorname{ord}_{s=1}L(E, s) \le 1$，则 (1) 成立且 $\text{Ш}$ 有限（Gross–Zagier 与 Kolyvagin）。启发来自好素数处的形式乘积 $\prod_{p\nmid N}(1 - a_pp^{-1} + p^{-1})^{-1} = \prod_{p\nmid N} p/\#\tilde E({\mathbb{F}}_p)$。它在 $s=1$ 处并不绝对收敛，不能直接代替解析延拓后的函数值。
 
 > [!WARNING] 局部处处有解不保证整体有点；Selmer 群只给上界
 > 对亏格 $0$ 曲线 Hasse 原理成立（第 1.3 节），对亏格 $1$ 则不然：$3x^3 + 4y^3 + 5z^3 = 0$ 在 ${\mathbb{R}}$ 与每个 ${\mathbb{Q}}_p$ 中有非零解，在 ${\mathbb{Q}}$ 中却没有。它是椭圆曲线 $x^3 + y^3 + 60z^3 = 0$ 的挠子，其类是 $\text{Ш}$ 的非零元；度量 Hasse 原理失效的正是 $\text{Ш}$。同一现象使得 $m$-下降只能算出 $\mathrm{Sel}^{(m)}$，它与 $E({\mathbb{Q}})/mE({\mathbb{Q}})$ 相差 $\text{Ш}[m]$；目前没有已证明总能终止的算法判断一个 Selmer 元来自有理点还是来自 $\text{Ш}$（若 $\text{Ш}$ 有限，搜索有理点与更高次下降交替进行终将给出答案）。另一个误区是认为 $E({\mathbb{Q}})/mE({\mathbb{Q}})$ 有限就足以推出 $E({\mathbb{Q}})$ 有限生成：${\mathbb{Q}}$ 满足 ${\mathbb{Q}} = m{\mathbb{Q}}$，但不是有限生成的。下降引理 3.13 中高度的二次增长 (iii) 是不可缺少的。
@@ -475,7 +475,7 @@ $$
 > **注 3.41（互反猜想）**：
   Langlands 互反猜想断言：在 ${\overline{\mathbb{Q}}}_\ell$ 上几乎处处非分歧、在 $\ell$ 处满足 de Rham 条件的不可约 $n$ 维 Galois 表示 $\rho\colon G_{\mathbb{Q}} \to \mathrm{GL}_n({\overline{\mathbb{Q}}}_\ell)$，与 $\mathrm{GL}_n({\mathbb{A}}_{\mathbb{Q}})$ 的代数尖自守表示 $\pi$ 一一对应。在算术归一化的 Galois 侧与酉归一化的自守侧之间相差权平移 $p^{w/2}$：对几乎所有 $p$，$\rho(\operatorname{Frob}_p)$ 与 $p^{w/2}A_p(\pi)$ 具有相同的特征多项式，从而 $L(s, \rho) = L\bigl(s - \tfrac{w}{2}, \pi\bigr)$；若改用代数归一化将 $p^{w/2}$ 吸收进 $\pi$，则直接写作 $L(s, \rho) = L(s, \pi)$。例如在 $n = 2$ 情形，权 $k \ge 2$ 的新形式 $f$ 经 Eichler–Shimura 与 Deligne 构造出 Galois 表示 $\rho_f$，对应 $w = k - 1$，满足 $L(s, \rho_f) = L(f, s) = L\bigl(s - \tfrac{k-1}{2}, \pi_f\bigr)$；模性定理恰为 $k = 2$、$\rho = V_\ell(E)$ 的情形，此时 $L(E, s) = L\bigl(s - \tfrac12, \pi_{f_E}\bigr)$。
 
-**$\mathrm{GL}_1$ 情形即类域论。**$\mathrm{GL}_1({\mathbb{A}}_{\mathbb{Q}})$ 的自守表示是 Hecke 特征标 $\chi\colon {\mathbb{Q}}^\times\backslash{\mathbb{A}}_{\mathbb{Q}}^\times \to {\mathbb{C}}^\times$。有限阶 Hecke 特征标对应于 Dirichlet 特征标，而 ${\mathbb{Q}}^\times\backslash{\mathbb{A}}_{\mathbb{Q}}^\times/{\mathbb{R}}_{>0} \cong \widehat{\mathbb{Z}}^\times \cong \operatorname{Gal}({\mathbb{Q}}^{\mathrm{ab}}/{\mathbb{Q}})$（Kronecker–Weber 定理），在适当的规范化下，$p$ 分量为 $p$、其余分量为 $1$ 的 idèle 对应于 $\operatorname{Frob}_p$。于是一维 Galois 表示与 $\mathrm{GL}_1$ 的自守表示之间的对应，就是 Artin 互反律（第 1.3 节）：$\chi(p) = \chi(\operatorname{Frob}_p)$。对一般数域 $K$，整体类域论给出 $\operatorname{Gal}(K^{\mathrm{ab}}/K) \cong \pi_0(K^\times\backslash{\mathbb{A}}_K^\times)$。互反猜想把这个 Abel 理论推广到非 Abel 的 $G_{\mathbb{Q}}$。
+**$\mathrm{GL}_1$ 情形即类域论。**$\mathrm{GL}_1({\mathbb{A}}_{\mathbb{Q}})$ 的自守表示是 Hecke 特征标 $\chi\colon {\mathbb{Q}}^\times\backslash{\mathbb{A}}_{\mathbb{Q}}^\times \to {\mathbb{C}}^\times$。有限阶 Hecke 特征标对应于 Dirichlet 特征标，而 ${\mathbb{Q}}^\times\backslash{\mathbb{A}}_{\mathbb{Q}}^\times/{\mathbb{R}}_{>0} \cong \widehat{\mathbb{Z}}^\times \cong \operatorname{Gal}({\mathbb{Q}}^{\mathrm{ab}}/{\mathbb{Q}})$（Kronecker–Weber 定理），在算术规范化下，$p$ 分量为 $p$、其余分量为 $1$ 的 idèle 在每个于 $p$ 不分歧的有限 Abel 商中对应于 $\operatorname{Frob}_p$。于是一维 Galois 表示与 $\mathrm{GL}_1$ 的自守表示之间的对应，就是 Artin 互反律（第 1.3 节）：在不分歧处有 $\chi(p) = \chi(\operatorname{Frob}_p)$。对一般数域 $K$，整体类域论给出 $\operatorname{Gal}(K^{\mathrm{ab}}/K) \cong \pi_0(K^\times\backslash{\mathbb{A}}_K^\times)$。互反猜想把这个 Abel 理论推广到非 Abel 的 $G_{\mathbb{Q}}$。
 
 **函子性。**对一般约化群 $G$，Langlands 对偶群 ${}^LG$ 的连通部分由交换 $G$ 的根数据中的特征标与余特征标、根与余根得到（根与余根见卷四第 13.3 节）：例如 $\mathrm{GL}_n$ 的对偶群为 $\mathrm{GL}_n({\mathbb{C}})$，$\mathrm{SL}_n$ 的为 $\mathrm{PGL}_n({\mathbb{C}})$，$\mathrm{SO}_{2n+1}$ 的为 $\mathrm{Sp}_{2n}({\mathbb{C}})$。**函子性原理**（functoriality）断言：每个 L-同态 ${}^LH \to {}^LG$ 应诱导从 $H$ 的自守表示到 $G$ 的自守表示的转移，且在几乎所有 $p$ 处 Satake 参数沿该同态对应。典型例子是对称幂 $\operatorname{Sym}^m\colon \mathrm{GL}_2({\mathbb{C}}) \to \mathrm{GL}_{m+1}({\mathbb{C}})$：$m = 2, 3, 4$ 的转移较早建立，一切 $m$ 的潜在自守性导出了 Sato–Tate 定理，近年对全纯新形式又证明了一切 $m$ 的转移。基变换、自守诱导与 Jacquet–Langlands 对应也是函子性的实例。
 
@@ -495,7 +495,7 @@ $$
 
 **Iwasawa 主猜想**（对 ${\mathbb{Q}}$ 由 Mazur–Wiles 证明，对全实域由 Wiles 证明，椭圆曲线情形由 Skinner–Urban 取得突破）断言：算术侧模块 $X_\infty$（或其椭圆曲线对应物：Selmer 群的 Pontryagin 对偶）的特征理想，恰由解析侧的 **$p$-进 $L$-函数**（插值复 $L$-函数在负整数或中心点处的特殊值，如 Kubota–Leopoldt $p$-进 $L$-函数）作为 $\Lambda$ 中主理想生成。这可视为解析类数公式与 BSD 猜想在 $p$-进无限塔中的代数等价物。
 
-**$p$-进 Hodge 理论与类完美空间。**对局部域 $K/{\mathbb{Q}}_p$ 上的光滑射影簇 $X$，其 $p$-进平展上同调 $H^i_{\text{ét}}(X_{\bar K}, {\mathbb{Q}}_p)$ 承载 $G_K = \operatorname{Gal}(\bar K/K)$ 的连续作用，与代数 de Rham 上同调 $H^i_{\mathrm{dR}}(X/K)$ 的比较构成复 Hodge 理论（卷五第 18 章）的 $p$-进类比。Fontaine 构造了一列带有额外结构（滤过、Frobenius 与单值化算子）的**周期环**（period rings）$B_{\mathrm{cris}} \subset B_{\mathrm{st}} \subset B_{\mathrm{dR}}$，对 $G_K$ 的 $p$-进表示划出层级：晶体（对应好约化）$\subset$ 半稳定 $\subset$ de Rham（这正是注 3.41 中几何 Galois 表示在 $p$ 处应满足的条件），并由比较同构 $H^i_{\text{ét}}(X_{\bar K}, {\mathbb{Q}}_p) \otimes_{{\mathbb{Q}}_p} B_{\mathrm{dR}} \cong H^i_{\mathrm{dR}}(X/K) \otimes_K B_{\mathrm{dR}}$ 联系两套上同调。进一步，Scholze 引入的**类完美空间**（perfectoid space）在诸如 ${\mathbb{C}}_p$ 的混合特征完备非阿基米德域 $K$ 与等特征 $p$ 完备域 $K^\flat$ 之间建立了保持平展景等价 $X_{\text{ét}} \simeq X^\flat_{\text{ét}}$ 的**倾斜等价**（tilting equivalence）：其倾斜先由整数环经逆极限 ${\mathcal{O}}_K^\flat = \varprojlim_{x \mapsto x^p} {\mathcal{O}}_K/p{\mathcal{O}}_K$ 构造，再倒置伪一致化子 $\varpi^\flat \in {\mathcal{O}}_K^\flat$ 得到 $K^\flat = {\mathcal{O}}_K^\flat[1/\varpi^\flat]$；对一般类完美 $K$-代数 $A$ 则先对其幂有界子环 $A^\circ$ 取 $A^{\circ\flat} = \varprojlim_{x \mapsto x^p} A^\circ/pA^\circ$，再局部化得 $A^\flat = A^{\circ\flat}[1/\varpi^\flat]$。这一工具统一了 $p$-进局部 Langlands、高维权重–单值化问题与棱柱上同调的现代研究。
+**$p$-进 Hodge 理论与类完美空间。**对局部域 $K/{\mathbb{Q}}_p$ 上的光滑射影簇 $X$，其 $p$-进平展上同调 $H^i_{\text{ét}}(X_{\bar K}, {\mathbb{Q}}_p)$ 承载 $G_K = \operatorname{Gal}(\bar K/K)$ 的连续作用，与代数 de Rham 上同调 $H^i_{\mathrm{dR}}(X/K)$ 的比较构成复 Hodge 理论（卷五第 18 章）的 $p$-进类比。Fontaine 构造了一列带有额外结构（滤过、Frobenius 与单值化算子）的**周期环**（period rings）$B_{\mathrm{cris}} \subset B_{\mathrm{st}} \subset B_{\mathrm{dR}}$，对 $G_K$ 的 $p$-进表示划出层级：晶体（好约化时成立）$\subset$ 半稳定 $\subset$ de Rham（这正是注 3.41 中几何 Galois 表示在 $p$ 处应满足的条件），并由比较同构 $H^i_{\text{ét}}(X_{\bar K}, {\mathbb{Q}}_p) \otimes_{{\mathbb{Q}}_p} B_{\mathrm{dR}} \cong H^i_{\mathrm{dR}}(X/K) \otimes_K B_{\mathrm{dR}}$ 联系两套上同调。进一步，Scholze 引入的**类完美空间**（perfectoid space）在诸如 ${\mathbb{C}}_p$ 的混合特征类完美域 $K$ 与等特征 $p$ 完备域 $K^\flat$ 之间建立了保持平展景等价 $X_{\text{ét}} \simeq X^\flat_{\text{ét}}$ 的**倾斜等价**（tilting equivalence）：其倾斜先由整数环经逆极限 ${\mathcal{O}}_K^\flat = \varprojlim_{x \mapsto x^p} {\mathcal{O}}_K/p{\mathcal{O}}_K$ 构造，再倒置伪一致化子 $\varpi^\flat \in {\mathcal{O}}_K^\flat$ 得到 $K^\flat = {\mathcal{O}}_K^\flat[1/\varpi^\flat]$；对一般类完美 $K$-代数 $A$ 则先对其幂有界子环 $A^\circ$ 取 $A^{\circ\flat} = \varprojlim_{x \mapsto x^p} A^\circ/pA^\circ$，再局部化得 $A^\flat = A^{\circ\flat}[1/\varpi^\flat]$。这一工具统一了 $p$-进局部 Langlands、高维权重–单值化问题与棱柱上同调的现代研究。
 
 **Shimura 簇。**上半平面商 $Y_0(N) = \Gamma_0(N)\backslash\mathfrak{H}$ 是 $\mathrm{GL}_2$ 对应的最低维特例。对 ${\mathbb{Q}}$ 上连通约化群 $G$ 与 Hermitian 对称空间 $X$ 组成的 **Shimura 数据** $(G, X)$（满足 Deligne 公理），以及开紧子群 $K \subset G({\mathbb{A}}_{{\mathbb{Q}}, f})$（${\mathbb{A}}_{{\mathbb{Q}}, f} = \prod'_p {\mathbb{Q}}_p$ 为有限 Adèle 环），复流形双陪集空间
 

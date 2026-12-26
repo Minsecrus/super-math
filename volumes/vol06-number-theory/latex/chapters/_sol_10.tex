@@ -128,11 +128,11 @@
     \item $p$ 为奇素数：若 $2 \nmid \alpha$，取非平方单位 $v$ 令 $b = v$，得 $(a, v)_p = (\frac{v}{p})^\alpha = -1$；若 $2 \mid \alpha$，由 $a \notin (\Q_p^\times)^2$ 必有 $(\frac{u}{p}) = -1$，取 $b = p$ 得 $(a, p)_p = (\frac{u}{p}) = -1$。
     \item $p = 2$：若 $2 \nmid \alpha$，取 $b = 5$（$\frac{5-1}{2}$ 偶而 $\frac{5^2-1}{8} = 3$ 奇），得 $(a, 5)_2 = (-1)^{3\alpha} = -1$；若 $2 \mid \alpha$，由 $a \notin (\Q_2^\times)^2$ 知 $u \not\equiv 1 \pmod 8$：当 $u \equiv 5 \pmod 8$ 时取 $b = 2$ 得 $(a, 2)_2 = (-1)^{\frac{u^2-1}{8}} = -1$；当 $u \equiv 3, 7 \pmod 8$ 时取 $b = -1$ 得 $(a, -1)_2 = (-1)^{\frac{u-1}{2}} = -1$。
   \end{itemize}
-  因此对每个 $a \notin (\Q_p^\times)^2$，$b \mapsto (a, b)_p$ 皆为满同态，其核 $\Nm_{L/\Q_p}(L^\times)$ 在 $\Q_p^\times$ 中的指数严格等于 $2 = [L : \Q_p]$。又由局部互反律，二次特征 $\chi_a(b) \coloneqq \operatorname{rec}_{\Q_p}(b)(\sqrt{a})/\sqrt{a} \in \{\pm 1\}$ 恰以 $\Nm_{L/\Q_p}(L^\times)$ 为核，而指数 $2$ 子群仅有唯一非平凡二次特征，故 $\chi_a(b) = (a, b)_p$，显式核验了局部类域论的二次情形。
+  因此对每个 $a \notin (\Q_p^\times)^2$，$b \mapsto (a, b)_p$ 皆为满同态，其核 $\Nm_{L/\Q_p}(L^\times)$ 在 $\Q_p^\times$ 中的指数严格等于 $2 = [L : \Q_p]$。又由局部互反律，二次特征 $\chi_a(b) \coloneqq \operatorname{rec}_{\Q_p}(b)(\sqrt{a})/\sqrt{a} \in \{\pm 1\}$ 恰以 $\Nm_{L/\Q_p}(L^\times)$ 为核，而以给定指数 $2$ 子群为核的二次特征唯一，故 $\chi_a(b) = (a, b)_p$，显式核验了局部类域论的二次情形。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-6}]
-  \textbf{由 Tate 积分拆分推导 $L(1, \chi_D)$ 的超指数收敛级数。}对基本判别式 $D$ 对应的本原二次特征 $\chi_D(\cdot) = \bigl(\frac{D}{\cdot}\bigr)$，按定理~\ref{thm:ch10-global-tate}（式~\eqref{eq:ch10-tate-split}）取标准高斯测试函数（偶特征取 $e^{-\pi x^2}$，奇特征取 $x e^{-\pi x^2}$），完备 $L$-函数满足 $\Lambda(s, \chi_D) = \Lambda(1-s, \chi_D)$（因二次特征的局部根数乘积恒为 $+1$）。在 $|x|_{\A_\Q} = 1$（对应经典 $\theta$-函数积分的 $t = 1$）处拆分并代入 $s = 1$：
+  \textbf{由 Tate 积分拆分推导 $L(1, \chi_D)$ 的超指数收敛级数。}对基本判别式 $D$ 对应的本原二次特征 $\chi_D(\cdot) = \bigl(\frac{D}{\cdot}\bigr)$，按定理~\ref{thm:ch10-global-tate}（式~\eqref{eq:ch10-tate-split}）取标准高斯测试函数（偶特征取 $e^{-\pi x^2}$，奇特征取 $x e^{-\pi x^2}$），将导子幂 $|D|^{(s+\delta)/2}$（$\delta$ 为奇偶指标）并入本题的完备 $L$-函数后，因本原二次特征的根数为 $+1$，有 $\Lambda(s, \chi_D) = \Lambda(1-s, \chi_D)$。在 $|x|_{\A_\Q} = 1$（对应经典 $\theta$-函数积分的 $t = 1$）处拆分并代入 $s = 1$：
   \begin{itemize}[leftmargin=1.6em]
     \item 当 $D < 0$（$\chi_D(-1) = -1$）时，$\Lambda(s, \chi_D) = (|D|/\pi)^{(s+1)/2}\Gamma(\frac{s+1}{2})L(s, \chi_D)$，对应 $\theta$-级数 $\theta_\chi(t) = \sum_{n=1}^\infty \chi_D(n) n e^{-\pi n^2 t/|D|}$ 满足 $\theta_\chi(1/t) = t^{3/2}\theta_\chi(t)$。在 $s = 1$ 处逐项积分 $\frac{|D|}{\pi}L(1, \chi_D) = \int_1^\infty \theta_\chi(t)(1 + t^{-1/2})\,\dd t$，得
     \[

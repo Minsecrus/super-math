@@ -33,7 +33,7 @@
 当系数矩阵对称正定（SPD）时，不仅无需选主元，还可将存储与计算量同时减半。
 
 \begin{theorem}[Cholesky 分解的存在唯一性与稳定性]\label{thm:ch2-cholesky}\idxtarget{idx:ch2-cholesky-factorization}
-设 $A\in\R^{n\times n}$ 对称正定（即 $A^T=A$ 且对所有非零 $x\in\R^n$ 有 $x^T A x > 0$）。则存在\emph{唯一}的对角元严格为正的下三角矩阵 $L\in\R^{n\times n}$，使得 $A = L L^T$。该分解的算术代价约为 $\frac{1}{3}n^3$ 次浮点运算；此外，因对角元满足 $\sum_{j=1}^i L_{ij}^2 = A_{ii}$，元素自动受控（$\|L\|_F^2 = \Tr(A)$），无须任何主元交换即无条件后向稳定，增长因子恒为 $1$。
+设 $A\in\R^{n\times n}$ 对称正定（即 $A^T=A$ 且对所有非零 $x\in\R^n$ 有 $x^T A x > 0$）。则存在\emph{唯一}的对角元严格为正的下三角矩阵 $L\in\R^{n\times n}$，使得 $A = L L^T$。该分解的算术代价约为 $\frac{1}{3}n^3$ 次浮点运算；此外，因对角元满足 $\sum_{j=1}^i L_{ij}^2 = A_{ii}$，元素自动受控（$\|L\|_F^2 = \Tr(A)$），精确消元的增长因子为 $1$。浮点分解只要顺利完成就具有后向稳定性，但接近奇异的正定矩阵也可能因舍入产生非正主元。
 \end{theorem}
 
 \begin{proof}
@@ -80,7 +80,7 @@
 设 $v\neq 0$ 为式 \eqref{eq:ch2-householder-v} 定义的 Householder 向量。则：
 \begin{enumerate}
   \item $H(v)$ 对称、正交且对合（$H^T = H,\ H^2 = I_m$），行列式 $\det H(v) = -1$，且精确满足 $H(v)x = -\operatorname{sign}(x_1)\|x\|_2 e_1$。
-  \item 对任意 $A\in\R^{m\times n}$（$m\ge n$），依次左乘 $n$ 个作用在递增尾子空间上的 Householder 反射 $H_n\cdots H_1$，可在 $2mn^2 - \frac{2}{3}n^3$ 次浮点运算内得到\term{完全 QR 分解} $A = QR$ 与\term{精简 QR 分解} $A = Q_1 R_1$，其中 $Q = H_1\cdots H_n\in\R^{m\times m}$ 正交，$Q_1\in\R^{m\times n}$ 满足 $Q_1^T Q_1 = I_n$，$R_1\in\R^{n\times n}$ 上三角。
+  \item 对任意 $A\in\R^{m\times n}$（$m\ge n$），依次左乘至多 $n$ 个作用在递减尾子空间上的 Householder 反射 $H_n\cdots H_1$，可在 $2mn^2 - \frac{2}{3}n^3$ 次浮点运算（主项）内以反射向量隐式存储 $Q$，得到\term{完全 QR 分解} $A = QR$ 与\term{精简 QR 分解} $A = Q_1 R_1$，其中 $Q = H_1\cdots H_n\in\R^{m\times m}$ 正交，$Q_1\in\R^{m\times n}$ 满足 $Q_1^T Q_1 = I_n$，$R_1\in\R^{n\times n}$ 上三角。
   \item 与第~1 章陷阱中的 Gram--Schmidt 不同，Householder QR 在浮点下无条件保持机器精度正交性 $\|\widehat{Q}^T\widehat{Q}-I\|_2 = O(mn u)$，且严格后向稳定。
 \end{enumerate}
 \end{proposition}
@@ -92,7 +92,7 @@
 \]
 注意由 $\alpha$ 的符号选取必有 $-\alpha x_1 = |x_1|\|x\|_2 \ge 0$，绝无相消。代入反射公式立得 $H(v)x = x - \frac{2v^T x}{v^T v}v = x - v = \alpha e_1 = -\operatorname{sign}(x_1)\|x\|_2 e_1$。
 
-(2) 对 $k=1,\dots,n$ 归纳：第 $k$ 步对当前矩阵第 $k$ 列的尾部子向量 $x^{(k)} = A^{(k-1)}_{k:m,k}\in\R^{m-k+1}$ 构造 $m-k+1$ 阶 Householder 反射 $\widetilde{H}_k$ 将其第 $2$ 至末分量全部清零，嵌入为分块对角正交阵 $H_k = \diag(I_{k-1}, \widetilde{H}_k)$。左乘 $H_k$ 不破坏前 $k-1$ 列已形成的上三角结构（因前 $k-1$ 列在第 $k:m$ 行全为零）。执行 $n$ 步后 $R = H_n\cdots H_1 A$ 上三角，记 $Q = H_1\cdots H_n$，因各 $H_k$ 对称正交故 $Q$ 正交且 $A = QR$。左乘 $H_k$ 对剩余 $n-k+1$ 列仅用两次矩阵-向量运算 $w = v^T B$ 与 $B \leftarrow B - \frac{2}{v^T v}v w$，每步耗 $4(m-k)(n-k)$ 次运算，求和 $\sum_{k=1}^n 4(m-k)(n-k) \approx 2mn^2 - \frac{2}{3}n^3$。
+(2) 对 $k=1,\dots,n$ 归纳：第 $k$ 步对当前矩阵第 $k$ 列的尾部子向量 $x^{(k)} = A^{(k-1)}_{k:m,k}\in\R^{m-k+1}$ 构造 $m-k+1$ 阶 Householder 反射 $\widetilde{H}_k$ 将其第 $2$ 至末分量全部清零，若尾向量已为零则取恒等变换。将所得变换嵌入为分块对角正交阵 $H_k = \diag(I_{k-1}, \widetilde{H}_k)$。左乘 $H_k$ 不破坏前 $k-1$ 列已形成的上三角结构（因前 $k-1$ 列在第 $k:m$ 行全为零）。执行 $n$ 步后 $R = H_n\cdots H_1 A$ 上三角，记 $Q = H_1\cdots H_n$，因各 $H_k$ 对称正交故 $Q$ 正交且 $A = QR$。左乘 $H_k$ 对剩余 $n-k+1$ 列仅用两次矩阵-向量运算 $w = v^T B$ 与 $B \leftarrow B - \frac{2}{v^T v}v w$，每步耗 $4(m-k)(n-k)$ 次运算，求和 $\sum_{k=1}^n 4(m-k)(n-k) \approx 2mn^2 - \frac{2}{3}n^3$。
 
 (3) 单步反射 $\fl(H_k B)$ 的正交性仅取决于局部向量归一化与一次秩一更新，与矩阵整体条件数 $\cond_2(A)$ 无关；多个近似正交矩阵乘积的误差线性累加为 $O(mn u)$，不发生 Gram--Schmidt 的失正交放大。
 \end{proof}
@@ -160,7 +160,7 @@
     分解类型 & 典型代价 & 稳定性特征 & 主要适用场景 \\
     \midrule
     部分选主元 LU & $\frac{2}{3}n^3$ & 依赖增长因子 $\rho_n$，实用稳定 & 一般非奇异方阵 $Ax=b$ \\
-    Cholesky & $\frac{1}{3}n^3$ & 无条件后向稳定（$\rho_n=1$） & 对称正定方程与 Hessian 求解 \\
+    Cholesky & $\frac{1}{3}n^3$ & 分解成功时后向稳定（$\rho_n=1$） & 对称正定方程与 Hessian 求解 \\
     Householder QR & $2mn^2-\frac{2}{3}n^3$ & 无条件后向稳定，正交误差 $O(u)$ & 稠密最小二乘、基正交化 \\
     Givens QR & $3mn^2-n^3$ & 无条件后向稳定 & 稀疏/Hessenberg 局部消零、流式更新 \\
     SVD & $O(mn^2)$ & 无条件后向稳定，精度最高 & 秩亏最小二乘、最佳低秩逼近、伪逆 \\
@@ -237,7 +237,7 @@
   \[
     H_k - \mu_k I = Q_k R_k, \qquad H_{k+1} = R_k Q_k + \mu_k I = Q_k^T H_k Q_k.
   \]
-  其中每步仅需 $O(n^2)$ 次运算（用 $n-1$ 个 Givens 旋转即可完成 Hessenberg 的 QR 分解并保持 Hessenberg 结构）。位移 $\mu_k$ 常取右下角 Rayleigh 位移 $(H_k)_{nn}$ 或右下 $2\times 2$ 块的靠近 $(H_k)_{nn}$ 的特征值（\term{Wilkinson 位移}），对实对称三对角阵可保证全局收敛且局部三次收敛；对非对称实矩阵则用 Francis 隐式双位移“追赶凸起”（bulge chasing）避免复数算术。当某副对角元 $|h_{j,j-1}|\le u(|h_{j-1,j-1}|+|h_{jj}|)$ 时将其置零并分裂（deflation）降阶。
+  其中每步仅需 $O(n^2)$ 次运算（用 $n-1$ 个 Givens 旋转即可完成 Hessenberg 的 QR 分解并保持 Hessenberg 结构）。位移 $\mu_k$ 常取右下角 Rayleigh 位移 $(H_k)_{nn}$ 或右下 $2\times 2$ 块的靠近 $(H_k)_{nn}$ 的特征值（\term{Wilkinson 位移}），其中 Wilkinson 位移对实对称三对角阵保证全局收敛，通常具有局部三次收敛速度；对非对称实矩阵则用 Francis 隐式双位移“追赶凸起”（bulge chasing）避免复数算术。当某副对角元 $|h_{j,j-1}|\le u(|h_{j-1,j-1}|+|h_{jj}|)$ 时将其置零并分裂（deflation）降阶。
 \end{enumerate}
 \end{definition}
 
@@ -287,7 +287,13 @@ $(\subseteq)$ 设 $\|(zI-A)^{-1}\|_2 \ge \varepsilon^{-1}$，等价于最小奇�
     \Delta r_j \approx -\frac{j^{19}\,\delta a_{19}}{w'(j)} = -\frac{j^{19}\,\delta a_{19}}{(j-1)!\,(20-j)!\,(-1)^{20-j}}.
   \]
   对 $j=15$，灵敏度因子 $\frac{15^{19}}{14!\,5!}\approx 2.1\times 10^9$。结果不仅 $r_{15}$ 发生显著漂移，高阶非线性效应还使 $r_{10},\dots,r_{19}$ 分裂为五对复共轭根（虚部达 $\pm 2.8\mathrm{i}$）。这表明在数值计算中应避免“先求特征多项式再求根”的途径。
-  \item \textbf{非正规 Jordan 块的伪谱敏感性}：考虑 $n\times n$ 幂零上移 Jordan 块 $J_n$（第一超对角线全为 $1$，其余全为 $0$），其唯一特征值为 $\lambda=0$（重数 $n$）。在左下角 $(n,1)$ 处加入微小扰动 $\varepsilon > 0$（矩阵 $E = \varepsilon e_n e_1^T,\ \|E\|_2 = \varepsilon$），特征多项式变为 $\det(zI - (J_n+E)) = z^n - \varepsilon = 0$，全部特征值均移至半径为 $\varepsilon^{1/n}$ 的圆周上。取 $n=16,\ \varepsilon = 10^{-16}$（双精度机器舍入级别），特征值误差达 $(10^{-16})^{1/16} = \mathbf{0.1}$，舍入误差被放大了 $15$ 个数量级。其伪谱 $\Lambda_\varepsilon(J_n)$ 包含几乎整个单位圆盘。
+  \item \textbf{非正规 Jordan 块的伪谱敏感性}：设 $J_n$ 为第一超对角线全为 $1$ 的幂零 Jordan 块。其特征值全为零，而在左下角加入扰动 $E=\delta e_n e_1^T$ 后，特征多项式变为 $z^n-\delta$。当 $\delta$ 遍历 $|\delta|\le\varepsilon$ 时，扰动后的特征值恰好扫过半径为 $\varepsilon^{1/n}$ 的闭圆盘，故该圆盘包含在 $\Lambda_\varepsilon(J_n)$ 中。取 $n=16$、$\varepsilon=10^{-16}$，圆盘半径为 $0.1$，扰动被放大了 $15$ 个数量级。另一方面，由 $J_{16}^{16}=0$，当 $|z|\ge 0.11$ 时有
+  \[
+    \|(zI-J_{16})^{-1}\|_2
+    \le \sum_{k=1}^{16}|z|^{-k}
+    \le \frac{0.11^{-16}}{1-0.11}<10^{16}.
+  \]
+  因此整个伪谱都落在半径为 $0.11$ 的圆盘内。
 \end{enumerate}
 \end{example}
 
@@ -354,7 +360,7 @@ $(\subseteq)$ 设 $\|(zI-A)^{-1}\|_2 \ge \varepsilon^{-1}$，等价于最小奇�
     = \widetilde{c}_j - \sum_{k=1}^{j-1} (T_B)_{kj}\,\widetilde{x}_k,
   \end{equation}
   最终还原 $X = U \widetilde{X} V^*$（实矩阵采用实 Schur 形式，对 $2\times 2$ 对角块解 $2m\times 2m$ 耦合上三角系统），总算术代价为 $O(m^3 + n^3)$。特别地，对 Lyapunov 方程 \eqref{eq:ch2-lyapunov}，若 $A$ 为 Hurwitz 稳定阵（所有特征值满足 $\operatorname{Re}\lambda < 0$），则唯一解可显式表为 $P = \int_0^\infty e^{A^T t} Q e^{A t}\,\dd t$，且 $Q\succ 0$ 蕴含 $P\succ 0$。
-  \item \textbf{Schur--Parlett 分块递推}：计算一般解析矩阵函数 $f(A)$ 时，先求\textbf{重排分块 Schur 分解} $A = Q T Q^*$，使聚集于阈值 $\delta$ 内的相近特征值归入同一对角块 $T_{ii}$ 而不同块间谱严格分离（$\Lambda(T_{ii})\cap\Lambda(T_{jj})=\emptyset,\ i\neq j$）。令 $F \coloneqq f(T)$（同样为分块上三角阵）。对角块 $F_{ii} = f(T_{ii})$ 因谱紧密聚集于均值 $\sigma_i = \frac{1}{n_i}\Tr(T_{ii})$，可直接用围绕 $\sigma_i$ 的高阶 Taylor 级数稳定求值；各超对角块 $F_{ij}$（$i<j$）按超对角线层 $j-i = 1,2,\dots$ 依次解良态 Sylvester 方程
+  \item \textbf{Schur--Parlett 分块递推}：计算一般解析矩阵函数 $f(A)$ 时，先求\textbf{重排分块 Schur 分解} $A = Q T Q^*$，使聚集于阈值 $\delta$ 内的相近特征值归入同一对角块 $T_{ii}$ 而不同块间谱严格分离（$\Lambda(T_{ii})\cap\Lambda(T_{jj})=\emptyset,\ i\neq j$）。令 $F \coloneqq f(T)$（同样为分块上三角阵）。对角块 $F_{ii} = f(T_{ii})$ 可在谱均值 $\sigma_i = \frac{1}{n_i}\Tr(T_{ii})$处展开 Taylor 级数求值，分块时须使收敛圆覆盖块内全部特征值；各超对角块 $F_{ij}$（$i<j$）按超对角线层 $j-i = 1,2,\dots$ 依次解 Sylvester 方程
   \begin{equation}\label{eq:ch2-schur-parlett}
     T_{ii} F_{ij} - F_{ij} T_{jj}
     = F_{ii} T_{ij} - T_{ij} F_{jj}
@@ -376,7 +382,7 @@ $(\subseteq)$ 设 $\|(zI-A)^{-1}\|_2 \ge \varepsilon^{-1}$，等价于最小奇�
 \[
   \sum_{k=i}^{j} T_{ik} F_{kj} = \sum_{k=i}^{j} F_{ik} T_{kj}.
 \]
-将 $k=i$ 与 $k=j$ 两项移至左端与右端整理，即得 Sylvester 方程 \eqref{eq:ch2-schur-parlett}。由于分块重排保证了 $\Lambda(T_{ii})\cap\Lambda(T_{jj})=\emptyset$ 且谱距大于 $\delta$，由 (1) 知每个方程均唯一可解且条件数受 $\delta^{-1}$ 良好控制。
+将 $k=i$ 与 $k=j$ 两项移至左端与右端整理，即得 Sylvester 方程 \eqref{eq:ch2-schur-parlett}。由 (1)，块间谱不相交保证各方程唯一可解。对于非正规块，灵敏度取决于映射 $Y\mapsto T_{ii}Y-YT_{jj}$ 的最小奇异值，仅凭特征值间距无法控制逆算子范数。
 \end{proof}
 
 \subsection{广义特征值问题与 QZ 算法}\label{subsec:ch2-gevp-qz}
@@ -394,7 +400,7 @@ $(\subseteq)$ 设 $\|(zI-A)^{-1}\|_2 \ge \varepsilon^{-1}$，等价于最小奇�
     \widetilde{A} y = \lambda y, \qquad \widetilde{A} \coloneqq L^{-1} A L^{-T}.
   \]
   由此立知全部广义特征值皆为实数，且存在完备的 $B$-正交特征向量基满足 $x_i^T B x_j = \delta_{ij}$ 与 $x_i^T A x_j = \lambda_i \delta_{ij}$。但当 $\cond_2(B)\gg 1$ 时，$\widetilde{A}$ 构造步骤误差按 $\cond_2(B) u$ 放大，须谨慎监测。
-  \item \textbf{广义 Schur 分解与 QZ 算法}：对任意一般矩阵束 $(A,B)\in\C^{n\times n}\times\C^{n\times n}$，存在酉矩阵 $Q, Z\in\C^{n\times n}$ 使得 $S \coloneqq Q^* A Z$ 与 $T \coloneqq Q^* B Z$ 同时为上三角矩阵（称为\textbf{广义 Schur 分解}，generalized Schur decomposition；实矩阵束则有实正交阵 $Q,Z$ 使 $S$ 为拟上三角、$T$ 为上三角）。矩阵束的广义特征值由对角元比值给出：$\lambda_i = S_{ii}/T_{ii}$（若 $T_{ii}=0$ 且 $S_{ii}\neq 0$ 则为 $\lambda_i=\infty$；若 $S_{ii}=T_{ii}=0$ 则束为奇异束）。\textbf{QZ 算法}（QZ algorithm）分两阶段正交实现：(a) 先用正交等价变换将 $B$ 化为上三角，再交替以左侧 Givens 旋转消去 $A$ 下三角元素并以右侧 Givens 旋转恢复 $B$ 的上三角性，有限步将 $(A,B)$ 约化为\textbf{Hessenberg--三角形式}（$H$ 上 Hessenberg、$T$ 上三角）；(b) 对 $(H,T)$ 执行隐式双位移 QZ 追赶凸起迭代，在完全不求 $T^{-1}$ 的前提下等价复现对 $H T^{-1}$ 的隐式 QR 迭代，总代价 $O(n^3)$ 且无条件后向稳定，计算结果满足 $Q^*(A+\Delta A)Z = \widehat{S},\ Q^*(B+\Delta B)Z = \widehat{T}$ 且 $\|\Delta A\|_F = O(u\|A\|_F),\ \|\Delta B\|_F = O(u\|B\|_F)$。
+  \item \textbf{广义 Schur 分解与 QZ 算法}：对任意一般矩阵束 $(A,B)\in\C^{n\times n}\times\C^{n\times n}$，存在酉矩阵 $Q, Z\in\C^{n\times n}$ 使得 $S \coloneqq Q^* A Z$ 与 $T \coloneqq Q^* B Z$ 同时为上三角矩阵（称为\textbf{广义 Schur 分解}，generalized Schur decomposition；实矩阵束则有实正交阵 $Q,Z$ 使 $S$ 为拟上三角、$T$ 为上三角）。在复上三角形式下，正则矩阵束的广义特征值由对角元比值给出：$\lambda_i = S_{ii}/T_{ii}$（若 $T_{ii}=0$ 且 $S_{ii}\neq 0$ 则为 $\lambda_i=\infty$；若 $S_{ii}=T_{ii}=0$ 则束为奇异束）。\textbf{QZ 算法}（QZ algorithm）分两阶段正交实现：(a) 先用正交等价变换将 $B$ 化为上三角，再交替以左侧 Givens 旋转消去 $A$ 下三角元素并以右侧 Givens 旋转恢复 $B$ 的上三角性，有限步将 $(A,B)$ 约化为\textbf{Hessenberg--三角形式}（$H$ 上 Hessenberg、$T$ 上三角）；(b) 对 $(H,T)$ 执行隐式双位移 QZ 追赶凸起迭代，当 $T$ 可逆时等价于对 $H T^{-1}$ 作隐式 QR 迭代，若 $T$ 有零对角元则先分离无穷特征值，总代价 $O(n^3)$ 且无条件后向稳定，计算结果满足 $Q^*(A+\Delta A)Z = \widehat{S},\ Q^*(B+\Delta B)Z = \widehat{T}$ 且 $\|\Delta A\|_F = O(u\|A\|_F),\ \|\Delta B\|_F = O(u\|B\|_F)$。
 \end{enumerate}
 \end{proposition}
 
@@ -405,7 +411,7 @@ $(\subseteq)$ 设 $\|(zI-A)^{-1}\|_2 \ge \varepsilon^{-1}$，等价于最小奇�
 \end{proof}
 
 \begin{remark}[实用 SVD 计算：Golub--Kahan 双对角化与隐式零位移 QR]\label{rem:ch2-gk-bidiag-svd}
-尽管 SVD 在理论上与 $A^T A$ 的特征值分解等价，但由定理~\ref{thm:ch2-ls-cond} 可知显式构造 $A^T A$ 会使小奇异值 $\sigma_i < \sqrt{u}\sigma_1$ 彻底淹没于舍入误差。工业标准 \textbf{Golub--Kahan--Reinsch SVD 算法}完全避开 $A^T A$，分两阶段执行：(1) \textbf{双对角化约化}：对 $A\in\R^{m\times n}$（$m\ge n$）交替施以左侧与右侧 Householder 反射，在 $4mn^2 - \frac{4}{3}n^3$ 次运算内将 $A$ 正交化归为上双对角矩阵 $B = U_0^T A V_0$（仅主对角与第一超对角非零）；(2) \textbf{隐式双对角 QR 迭代}：通过 Givens 旋转在双对角阵 $B$ 上直接追赶凸起，隐式实现对称三对角阵 $B^T B$ 的 Wilkinson 位移 QR（在接近零奇异值时采用 Demmel--Kahan 隐式零位移步骤），不仅对所有奇异值无条件后向稳定，甚至能将极小奇异值算至高\emph{相对}精度。第~3 章的稀疏最小二乘算法 LSQR 正是该双对角化过程在大型稀疏矩阵上的 Krylov 化版本。
+尽管 SVD 在理论上与 $A^T A$ 的特征值分解等价，但由定理~\ref{thm:ch2-ls-cond} 可知显式构造 $A^T A$ 可能使小奇异值 $\sigma_i < \sqrt{u}\sigma_1$ 彻底淹没于舍入误差。工业标准 \textbf{Golub--Kahan--Reinsch SVD 算法}完全避开 $A^T A$，分两阶段执行：(1) \textbf{双对角化约化}：对 $A\in\R^{m\times n}$（$m\ge n$）交替施以左侧与右侧 Householder 反射，在 $4mn^2 - \frac{4}{3}n^3$ 次运算内将 $A$ 正交化归为上双对角矩阵 $B = U_0^T A V_0$（仅主对角与第一超对角非零）；(2) \textbf{隐式双对角 QR 迭代}：通过 Givens 旋转在双对角阵 $B$ 上直接追赶凸起，隐式实现对称三对角阵 $B^T B$ 的 Wilkinson 位移 QR（在接近零奇异值时采用 Demmel--Kahan 隐式零位移步骤），可高相对精度地计算双对角阵的极小奇异值。原矩阵的奇异值精度还受到第一阶段约化误差的限制。第~3 章的稀疏最小二乘算法 LSQR 正是该双对角化过程在大型稀疏矩阵上的 Krylov 化版本。
 \end{remark}
 
 % ----------------------------------------------------------------------------
@@ -528,7 +534,7 @@ $(\subseteq)$ 设 $\|(zI-A)^{-1}\|_2 \ge \varepsilon^{-1}$，等价于最小奇�
 \end{example}
 
 \begin{pitfall}[重根退化与大残差线性化陷阱]
-定理~\ref{thm:ch2-newton-quad} 的二次收敛高度依赖 $J_F(x^*)$ 非奇异。若方程存在重根（如 $f(x)=(x-1)^2=0$），Newton 迭代化为 $x_{k+1}-1 = \frac{1}{2}(x_k-1)$，退化为因子 $1/2$ 的线性收敛，且在浮点下因根附近函数值平坦，精度极限从 $O(u)$ 恶化至 $O(\sqrt{u})\approx 10^{-8}$。同理，在非线性最小二乘中，仅当残差很小（模型与数据高度吻合）时 Gauss--Newton / LM 才呈现超线性收敛；若观测噪声导致大残差，忽略 $\sum_i r_i \Hess r_i$ 会使收敛退化为线性，此时应改用拟 Newton 法（第~12 章）或精确二阶 Hessian 方法。
+定理~\ref{thm:ch2-newton-quad} 的局部二次收敛依赖 $J_F(x^*)$ 非奇异。对重根方程 $f(x)=(x-1)^2=0$，Newton 迭代满足 $x_{k+1}-1=\frac12(x_k-1)$，仅有线性收敛。若用展开式 $x^2-2x+1$ 求值，$O(u)$ 的绝对舍入误差就可能掩盖距根 $O(\sqrt{u})$ 处的函数值。在非线性最小二乘中，Gauss--Newton 法忽略了 $\sum_i r_i\Hess r_i$，这项曲率在极小点处若不可忽略，迭代可能只线性收敛，甚至失去局部稳定性。
 \end{pitfall}
 
 % ----------------------------------------------------------------------------
@@ -537,7 +543,7 @@ $(\subseteq)$ 设 $\|(zI-A)^{-1}\|_2 \ge \varepsilon^{-1}$，等价于最小奇�
 
 本节用纯 Python（NumPy / SciPy）构建三合一数值实验，逐项验证本章的核心分解与算法机制（工业生产中稠密分解由 \texttt{LAPACK} 分块 BLAS-3 内核执行，非线性最小二乘由 \texttt{scipy.optimize.least\_squares} 封装）：
 \begin{enumerate}
-  \item 从零实现 Householder QR 求解器，在 $\varepsilon=10^{-7}, 10^{-8}, 10^{-10}$ 的 L\"auchli 病态矩阵上对比正规方程与 Householder QR 的相对解误差及正交性 $\|Q^TQ-I\|_\infty$；
+  \item 从零实现 Householder QR 求解器，在 $\varepsilon=10^{-7}, 10^{-8}, 10^{-10}$ 的 L\"auchli 病态矩阵上对比正规方程与 Householder QR 的相对解误差及正交性 $\max_{i,j}|(Q^TQ-I)_{ij}|$；
   \item 从零实现上 Hessenberg 正交约化与 Wilkinson 位移 QR 特征值迭代，验证对 $6\times 6$ 实对称阵的精确特征值恢复，并量化 $12\times 12$ 非正规 Jordan 块在 $10^{-12}$ 扰动下的伪谱敏感性；
   \item 从零实现基于增广 QR 的 Levenberg--Marquardt 求解器，拟合含噪阻尼余弦模型 $\theta_0 e^{-\theta_1 t}\cos(\theta_2 t+\theta_3)$，核验一阶最优性 $\|J^Tr\|_\infty$ 并与 SciPy 结果交叉校验。
 \end{enumerate}
@@ -557,6 +563,8 @@ def householder_qr(A):
         s = 1.0 if x[0] >= 0.0 else -1.0
         v = x.copy()
         v[0] += s * np.linalg.norm(x)
+        if not np.any(v):
+            continue
         beta = 2.0 / np.dot(v, v)
         R[k:, k:] -= beta * np.outer(v, v @ R[k:, k:])
         Q[:, k:] -= beta * np.outer(Q[:, k:] @ v, v)
@@ -632,7 +640,7 @@ def shifted_qr_eigs(A, max_iter=200):
 
 rng = np.random.default_rng(7)
 B = rng.normal(size=(6, 6))
-S = B + B.T  # 实对称测试阵验证全局三次收敛
+S = B + B.T  # 实对称测试阵检验特征值精度
 my_ev = shifted_qr_eigs(S)
 ref_ev = np.sort(np.linalg.eigvalsh(S))
 ev_err = np.max(np.abs(my_ev - ref_ev))

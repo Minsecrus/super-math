@@ -3,7 +3,7 @@
 > [!TIP] 从粘合障碍到有限域上的点数
 > 第 11 章把交换环几何化为概形，并在其上定义了准凝聚层、除子与 Picard 群。本章处理两个相互关联的问题。其一，局部有解的问题何时有整体解：整体截面函子 $\Gamma(X,-)$ 只是左正合的，它的右导出函子 $H^i(X,-)$ 度量局部截面粘合为整体截面的障碍。其二，定义在有限域上的几何对象有多少个有理点：Weil 猜想断言 $\#X({\mathbb{F}}_{q^m})$ 由某种上同调上 Frobenius 作用的特征值控制。Zariski 拓扑过于粗糙，给不出这样的上同调，因此需要 Grothendieck 的平展拓扑。
 >
->   三大试水宇宙中的对照如下。几何一侧：在 ${\mathbb{A}}^n_k = \operatorname{Spec} k[x_1, \dots, x_n]$ 上，准凝聚层的高阶上同调全部为零，局部截面总能粘合；而在 ${\mathbb{P}}^1_k$ 上 $H^1({\mathbb{P}}^1, {\mathcal{O}}(-2)) \cong k$ 非零，这个一维空间正是 Serre 对偶与曲线亏格的起点。算术一侧：对二次域 $K = {\mathbb{Q}}(\sqrt d)$，$\operatorname{Spec} {\mathcal{O}}_K$ 上可逆层的同构类群 $\operatorname{Pic}(\operatorname{Spec} {\mathcal{O}}_K) = H^1(\operatorname{Spec}{\mathcal{O}}_K, {\mathcal{O}}^\times)$ 就是理想类群 $\operatorname{Cl}(K)$；而 $\operatorname{Spec}{\mathbb{Q}}$ 的平展上同调就是 Galois 上同调，二次域 ${\mathbb{Q}}(\sqrt d)$ 恰好对应 $H^1({\mathbb{Q}}, {\mathbb{Z}}/2) \cong {\mathbb{Q}}^\times/{\mathbb{Q}}^{\times 2}$ 的非零元。非交换线性一侧：$H^1(k, \mathrm{GL}_n) = 1$ 说明 $k^n$ 没有非平凡的 Galois 扭形，而 $H^1(k, \mathrm{PGL}_n)$ 分类 $n^2$ 维中心单代数，即 $M_n(k)$ 的扭形（第 4.2 节 Brauer 群）。
+>   三大试水宇宙中的对照如下。几何一侧：在 ${\mathbb{A}}^n_k = \operatorname{Spec} k[x_1, \dots, x_n]$ 上，准凝聚层的高阶上同调全部为零，准凝聚层的满射在取整体截面后仍满；而在 ${\mathbb{P}}^1_k$ 上 $H^1({\mathbb{P}}^1, {\mathcal{O}}(-2)) \cong k$ 非零，这个一维空间正是 Serre 对偶与曲线亏格的起点。算术一侧：对二次域 $K = {\mathbb{Q}}(\sqrt d)$，$\operatorname{Spec} {\mathcal{O}}_K$ 上可逆层的同构类群 $\operatorname{Pic}(\operatorname{Spec} {\mathcal{O}}_K) = H^1(\operatorname{Spec}{\mathcal{O}}_K, {\mathcal{O}}^\times)$ 就是理想类群 $\operatorname{Cl}(K)$；而 $\operatorname{Spec}{\mathbb{Q}}$ 的平展上同调就是 Galois 上同调，二次域 ${\mathbb{Q}}(\sqrt d)$ 恰好对应 $H^1({\mathbb{Q}}, {\mathbb{Z}}/2) \cong {\mathbb{Q}}^\times/{\mathbb{Q}}^{\times 2}$ 的非零元。非交换线性一侧：$H^1(k, \mathrm{GL}_n) = 1$ 说明 $k^n$ 没有非平凡的 Galois 扭形，而 $H^1(k, \mathrm{PGL}_n)$ 分类 $n^2$ 维中心单代数，即 $M_n(k)$ 的扭形（第 4.2 节 Brauer 群）。
 >
 >   本章路线：第 12.1 节建立凝聚层上同调、${\mathbb{P}}^n$ 上的完整计算与 Serre 对偶；第 12.2 节引入 Kähler 微分、光滑与平展态射，并对代数曲线证明 Riemann–Roch 定理与 Riemann–Hurwitz 公式；第 12.3 节定义平展景与 $\ell$-进上同调，陈述 Weil 猜想并对曲线证明 zeta 函数的有理性；第 12.4 节用 SymPy 在有限域上数点，由前几个点数确定 $P(T)$ 并预测其余点数。
 
@@ -91,8 +91,8 @@ $$
 
 右边在 $d \ge 0$ 时为 $h^0 = \binom{n+d}{n}$，在 $-n \le d \le -1$ 时为零，在 $d \le -n-1$ 时为 $(-1)^n \binom{-d-1}{n} = (-1)^n h^n$。一般地，$m \mapsto \chi(X, F(m))$ 是 $m$ 的多项式（证明要点：必要时扩张基域使 $k$ 无限，取不含 $F$ 的相伴点的超平面 $H$，由正合列 $0 \to F(m-1) \to F(m) \to F|_H(m) \to 0$ 与可加性对 $\dim \operatorname{Supp} F$ 归纳）；由定理 12.7(2)，$m \gg 0$ 时它等于 $h^0(X, F(m))$，即第 11.2 节的 Hilbert 多项式。因此 Hilbert 多项式在一切 $m \in {\mathbb{Z}}$ 处的值都有上同调解释。
 
-> [!WARNING] 整体截面不右正合，Čech 覆盖须取仿射
-> 在 ${\mathbb{P}}^1_k$ 上，$P = (1:0)$、$Q = (0:1)$，乘以 $x_0x_1$ 给出正合列 $0 \to {\mathcal{O}}(-2) \to {\mathcal{O}} \to \kappa(P) \oplus \kappa(Q) \to 0$，但整体截面 $k \to k^2$ 不满。缺口恰由 $H^1({\mathbb{P}}^1, {\mathcal{O}}(-2)) \cong k$ 度量，连接同态由 Čech 计算显式给出（习题 12.1）。另一方面，Čech 上同调只有在覆盖足够细时才等于层上同调：若用只含 ${\mathbb{P}}^1$ 自身的平凡覆盖，得到 $\check H^1 = 0$，与 $H^1({\mathbb{P}}^1, {\mathcal{O}}(-2)) = k$ 不符。定理 12.4 的两个假设缺一不可：开集须仿射，概形须分离（否则两个仿射开集之交可以不是仿射的）。例如把两个 ${\mathbb{A}}^2_k$ 沿 ${\mathbb{A}}^2 \setminus \{0\}$ 粘合得到原点加倍的平面 $X$，两片之交是例 12.5 中的 ${\mathbb{A}}^2 \setminus \{0\}$。两片覆盖的 Čech 复形只有两项，故 $\check H^2 = 0$；而 Mayer–Vietoris 长正合列给出 $H^2(X, {\mathcal{O}}_X) \cong H^1({\mathbb{A}}^2 \setminus \{0\}, {\mathcal{O}}) \ne 0$。
+> [!WARNING] 整体截面不右正合，Čech 覆盖的选择
+> 在 ${\mathbb{P}}^1_k$ 上，$P = (1:0)$、$Q = (0:1)$，乘以 $x_0x_1$ 给出正合列 $0 \to {\mathcal{O}}(-2) \to {\mathcal{O}} \to \kappa(P) \oplus \kappa(Q) \to 0$，但整体截面 $k \to k^2$ 不满。缺口恰由 $H^1({\mathbb{P}}^1, {\mathcal{O}}(-2)) \cong k$ 度量，连接同态由 Čech 计算显式给出（习题 12.1）。另一方面，Čech 上同调只有在覆盖足够细时才等于层上同调：若用只含 ${\mathbb{P}}^1$ 自身的平凡覆盖，得到 $\check H^1 = 0$，与 $H^1({\mathbb{P}}^1, {\mathcal{O}}(-2)) = k$ 不符。只要各非空有限交对所取的层都没有高阶上同调，Leray 比较定理就适用。分离概形的仿射开覆盖对准凝聚层满足这一条件，而在非分离概形上，两个仿射开集之交可能不再仿射。例如把两个 ${\mathbb{A}}^2_k$ 沿 ${\mathbb{A}}^2 \setminus \{0\}$ 粘合得到原点加倍的平面 $X$，两片之交是例 12.5 中的 ${\mathbb{A}}^2 \setminus \{0\}$。两片覆盖的 Čech 复形只有两项，故 $\check H^2 = 0$；而 Mayer–Vietoris 长正合列给出 $H^2(X, {\mathcal{O}}_X) \cong H^1({\mathbb{A}}^2 \setminus \{0\}, {\mathcal{O}}) \ne 0$。
 
 ### 12.1.4 Serre 对偶
 
@@ -117,7 +117,13 @@ $$
 > 3. 若 $X$ 在 $k$ 上光滑，则 $\omega_X \cong \bigwedge^n \Omega_{X/k}$（$\Omega_{X/k}$ 见第 12.2 节）。
 > 4. 若 $X$ 是 Cohen–Macaulay 的，则 $\omega_X$ 可逆当且仅当 $X$ 的一切局部环是 Gorenstein 环。
 
-**证明要点.** 对 $X = {\mathbb{P}}^N$，命题 12.8 与 $\operatorname{Hom}({\mathcal{O}}(m), \omega) = H^0(\omega(-m))$ 给出 ${\mathcal{O}}(-N-1)$ 的对偶性，再用 $\bigoplus {\mathcal{O}}(m_j) \twoheadrightarrow F$ 的表现与 $\operatorname{Hom}$、$H^N$ 的正合性推到一切凝聚层。对闭子概形 $X \subseteq {\mathbb{P}}^N$，$\operatorname{Hom}_X(F, \mathcal{E}\!\mathit{xt}^{N-n}({\mathcal{O}}_X, \omega_{{\mathbb{P}}^N})) \cong \operatorname{Ext}^{N-n}_{{\mathbb{P}}^N}(F, \omega_{{\mathbb{P}}^N})$，后者由 ${\mathbb{P}}^N$ 上的对偶与 Serre 消失化为 $H^n(X, F)^\vee$。(2) 的关键是：$i < N - n$ 时 $\mathcal{E}\!\mathit{xt}^i({\mathcal{O}}_X, \omega_{{\mathbb{P}}^N}) = 0$ 总成立，而 $i > N - n$ 时的消失由 Auslander–Buchsbaum 公式等价于各局部环深度等于维数，即 Cohen–Macaulay 条件（第 10.3 节），从而高阶 $\operatorname{Ext}$ 不产生额外项。(3) 需比较 $\mathcal{E}\!\mathit{xt}$ 与 $\det\Omega$，用 Koszul 复形计算正则嵌入的 $\mathcal{E}\!\mathit{xt}$。(4) 是第 10.3 节局部判据（对偶化模与环同构当且仅当环为 Gorenstein）的整体化。 $\blacksquare$
+**证明要点.** 对 $X = {\mathbb{P}}^N$，命题 12.8 与 $\operatorname{Hom}({\mathcal{O}}(m), \omega) = H^0(\omega(-m))$ 给出 ${\mathcal{O}}(-N-1)$ 的对偶性，再用 $\bigoplus {\mathcal{O}}(m_j) \twoheadrightarrow F$ 的表现与 $\operatorname{Hom}$、$H^N$ 的正合性推到一切凝聚层。对闭子概形 $X \subseteq {\mathbb{P}}^N$，有
+
+$$
+\operatorname{Hom}_X(F, \mathcal{E}\!\mathit{xt}^{N-n}({\mathcal{O}}_X, \omega_{{\mathbb{P}}^N})) \cong \operatorname{Ext}^{N-n}_{{\mathbb{P}}^N}(F, \omega_{{\mathbb{P}}^N}),
+$$
+
+  后者由 ${\mathbb{P}}^N$ 上的对偶与 Serre 消失化为 $H^n(X, F)^\vee$。(2) 的关键是：$i < N - n$ 时 $\mathcal{E}\!\mathit{xt}^i({\mathcal{O}}_X, \omega_{{\mathbb{P}}^N}) = 0$ 总成立，而 $i > N - n$ 时的消失由 Auslander–Buchsbaum 公式等价于各局部环深度等于维数，即 Cohen–Macaulay 条件（第 10.3 节），从而高阶 $\operatorname{Ext}$ 不产生额外项。(3) 需比较 $\mathcal{E}\!\mathit{xt}$ 与 $\det\Omega$，用 Koszul 复形计算正则嵌入的 $\mathcal{E}\!\mathit{xt}$。(4) 是第 10.3 节局部判据（对偶化模与环同构当且仅当环为 Gorenstein）的整体化。 $\blacksquare$
 
 对 ${\mathbb{P}}^N$ 中次数为 $d_1, \dots, d_c$ 的完全交 $X$，伴随公式给出 $\omega_X \cong {\mathcal{O}}_X(d_1 + \cdots + d_c - N - 1)$；完全交是 Gorenstein 的，与 (4) 相符。对光滑射影几何整曲线 $C$ 与可逆层 $L$，定理 12.9 化为
 
@@ -141,7 +147,7 @@ $$
 
 **证明要点.** (1) 由真态射的凝聚有限性，$f_*{\mathcal{O}}_X$ 凝聚，故 $g$ 为有限态射；因 $f$ 经 $g$ 分解，由 $f_*{\mathcal{O}}_X = g_*f'_*{\mathcal{O}}_X$ 与相对仿射性得 $f'_*{\mathcal{O}}_X = {\mathcal{O}}_{Y'}$。$f'$ 的纤维连通性来自形式函数定理 $\widehat{(f'_*{\mathcal{O}}_X)}_{y'} \cong \varprojlim_n H^0(X_n, {\mathcal{O}}_{X_n})$：若纤维不连通则存在非平凡幂等元，它提升为局部环 $\widehat{{\mathcal{O}}}_{Y',y'}$ 中的非平凡幂等元，与局部环无非平凡幂等元矛盾。(2a) 对 Stein 分解中的有限双有理态射 $g \colon Y' \to Y$，在仿射开集上 $B$ 是正规整环 $A$ 的有限扩张且 $\operatorname{Frac} B = \operatorname{Frac} A$，由正规性 $B = A$，故 $g$ 是同构，(2a) 即从 (1) 得出。(2b) 证明从略（构造 ${\mathcal{O}}_Y$ 在 $f_*{\mathcal{O}}_X$ 中的整闭包并验证拟有限点处的开性）。 $\blacksquare$
 
-当基域为 ${\mathbb{C}}$ 时，射影代数几何的凝聚层上同调与复解析几何（卷五第 18 章）之间存在严格等价。对 ${\mathbb{C}}$ 上有限型概形 $X$，赋予其复点集 $X({\mathbb{C}})$ 以经典解析拓扑与全纯函数层 ${\mathcal{O}}_{X^{\mathrm{an}}}$，得到复解析空间 $X^{\mathrm{an}}$，并有态射 $\iota \colon X^{\mathrm{an}} \to X$ 与解析化函子 $\mathcal{F} \mapsto \mathcal{F}^{\mathrm{an}} \coloneqq \iota^*\mathcal{F} = \mathcal{F} \otimes_{{\mathcal{O}}_X} {\mathcal{O}}_{X^{\mathrm{an}}}$。
+当基域为 ${\mathbb{C}}$ 时，射影代数几何的凝聚层上同调与复解析几何（卷五第 18 章）之间存在严格等价。对 ${\mathbb{C}}$ 上有限型概形 $X$，在复点集 $X({\mathbb{C}})$ 上取经典拓扑，局部用环境空间的全纯函数层模去定义 $X$ 的方程生成的理想层，得到复解析空间 $X^{\mathrm{an}}$，并有态射 $\iota \colon X^{\mathrm{an}} \to X$ 与解析化函子 $\mathcal{F} \mapsto \mathcal{F}^{\mathrm{an}} \coloneqq \iota^*\mathcal{F} = \iota^{-1}\mathcal{F} \otimes_{\iota^{-1}{\mathcal{O}}_X} {\mathcal{O}}_{X^{\mathrm{an}}}$。
 
 > [!IMPORTANT] 定理 12.11（Serre GAGA 原理）
 > 设 $X$ 为 ${\mathbb{C}}$ 上射影（更一般地，真）概形。则解析化函子 $\mathcal{F} \mapsto \mathcal{F}^{\mathrm{an}}$ 满足：
@@ -149,7 +155,7 @@ $$
 > 1. 对任意凝聚代数层 $\mathcal{F}$ 与 $i \ge 0$，典范映射 $H^i(X, \mathcal{F}) \xrightarrow{\sim} H^i(X^{\mathrm{an}}, \mathcal{F}^{\mathrm{an}})$ 为同构；
 > 2. $\mathcal{F} \mapsto \mathcal{F}^{\mathrm{an}}$ 是 $X$ 上凝聚代数层范畴到 $X^{\mathrm{an}}$ 上凝聚解析层范畴的等价。
 
-证明从略（核心是对 ${\mathbb{P}}^n_{\mathbb{C}}$ 比较 ${\mathcal{O}}(d)$ 的代数与解析上同调并结合 Cartan–Serre 解析有限性定理对维数归纳）。直接推论之一是 **Chow 定理**：${\mathbb{C}}{\mathbb{P}}^n$ 的任意闭复解析子空间（对应凝聚解析理想层）必为射影代数子簇；且复射影簇之间的全纯映射皆为代数态射（由其图在 $X \times Y$ 中的代数性得出）。
+证明从略（核心是对 ${\mathbb{P}}^n_{\mathbb{C}}$ 比较 ${\mathcal{O}}(d)$ 的代数与解析上同调并结合 Cartan–Serre 解析有限性定理对维数归纳）。直接推论之一是 **Chow 定理**：${\mathbb{C}}{\mathbb{P}}^n$ 的任意闭复解析子空间（对应凝聚解析理想层）必为射影闭子概形的解析化；且复射影簇之间的全纯映射皆为代数态射（由其图在 $X \times Y$ 中的代数性得出）。
 
 ## 12.2 光滑、平展与代数曲线
 
@@ -226,7 +232,7 @@ $$
 
 **证明.** (1) 取 $D = 0$ 得 $1 - \ell(K) = 1 - g$；取 $D = K$ 得 $g - 1 = \deg K + 1 - g$。(2) $\deg(K - D) < 0$，故 $\ell(K - D) = 0$。(3) 取 $P \in C(k)$，由 (2) $\ell(P) = 2$，存在非常值 $f \in L(P)$，其极点除子恰为 $P$，故 $f\colon C \to {\mathbb{P}}^1$ 的次数为 $1$，$k(C) = k(f)$，从而 $C \cong {\mathbb{P}}^1_k$（光滑射影曲线由函数域决定）。(4) 由 (2)，$n \ge 1$ 时 $\ell(nO) = n$。$\ell(2O) > \ell(O) = 1$ 给出在 $O$ 处恰有二阶极点的 $x$，同理有恰为三阶极点的 $y$。$L(6O)$ 是 $6$ 维的，含 $1, x, y, x^2, xy, x^3, y^2$ 七个函数，极点阶为 $0, 2, 3, 4, 5, 6, 6$，故有非平凡线性关系；阶数互异的函数不能相消，所以 $y^2$ 与 $x^3$ 的系数均非零。把关系写成 $Ay^2 + \cdots = Bx^3 + \cdots$（$AB \ne 0$），将 $x, y$ 分别换成 $ABx$、$AB^2y$ 并除以 $A^3B^4$，得 Weierstrass 方程。双射：若 $P \ne Q$ 而 $P - O \sim Q - O$，则存在 $f$ 使 $\operatorname{div}(f) = P - Q$，$f$ 是次数 $1$ 的映射，迫使 $C \cong {\mathbb{P}}^1$，与 $g = 1$ 矛盾，故单射；对 $D \in \operatorname{Div}^0$，$\ell(D + O) = 1$，非零 $f \in L(D + O)$ 给出一次有效除子 $\operatorname{div}(f) + D + O = P$，$P$ 是有理点且 $[P - O] = [D]$，故满射。 $\blacksquare$
 
-(4) 中 $(x : y : 1)$ 把 $C$ 映到 Weierstrass 三次曲线 $W \subseteq {\mathbb{P}}^2$；由 $[k(C):k(x)] = 2$、$[k(C):k(y)] = 3$ 知 $k(C) = k(x, y)$，映射是双有理的，再由 $\deg 3O = 3 \ge 2g + 1$ 时 $L(3O)$ 给出闭嵌入（证明要点：$\ell(3O - P - Q) = \ell(3O) - 2$ 对一切 $P, Q$ 成立，于是线性系分离点与切向量）得 $C \cong W$。经由 $C(k) \cong \operatorname{Pic}^0(C)$ 搬运过来的群结构就是卷六第 3 章的弦切法群律，其结合律由此自动成立。
+(4) 中 $(x : y : 1)$ 把 $C$ 映到 Weierstrass 三次曲线 $W \subseteq {\mathbb{P}}^2$；由 $[k(C):k(x)] = 2$、$[k(C):k(y)] = 3$ 知 $k(C) = k(x, y)$，映射是双有理的，再由 $\deg 3O = 3 \ge 2g + 1$ 时 $L(3O)$ 给出闭嵌入（证明要点：$\ell(3O - P - Q) = \ell(3O) - 2$ 在基变换到代数闭包后对任意两个几何点 $P,Q$（允许重合）成立，于是线性系分离点与切向量）得 $C \cong W$。经由 $C(k) \cong \operatorname{Pic}^0(C)$ 搬运过来的群结构就是卷六第 3 章的弦切法群律，其结合律由此自动成立。
 
 #### 例 12.20（代数几何码）
 
@@ -468,7 +474,7 @@ Poincaré 对偶、真基变换与 Lefschetz 迹公式的统一范畴框架是 *
 根治之道是保留自同构信息：把集合值函子升级为群胚值伪函子，即卷一第 16 章在纤维范畴与 Grothendieck 下降框架下定义的**叠**（stack，要求对象与同构态射在平展或 fppf 拓扑下皆满足有效下降）。
 
 > [!NOTE] 定义 12.41（Deligne–Mumford 叠与 Artin 叠）
-> 设 $\mathcal{X}$ 为 fppf 景上的叠，且对角态射 $\Delta \colon \mathcal{X} \to \mathcal{X} \times \mathcal{X}$ 可表（从而任意 $S$-点 $x, y$ 的同构函子 $\underline{\operatorname{Isom}}_S(x, y)$ 由概形表示）。
+> 设 $\mathcal{X}$ 为 fppf 景上的叠，且对角态射 $\Delta \colon \mathcal{X} \to \mathcal{X} \times \mathcal{X}$ 可由代数空间表示（从而任意 $S$-点 $x, y$ 的同构函子 $\underline{\operatorname{Isom}}_S(x, y)$ 由代数空间表示）。
 >
 > 1. 若存在概形 $U$ 及满射**平展**态射 $U \to \mathcal{X}$（平展图册），称 $\mathcal{X}$ 为 **Deligne–Mumford 叠**（Deligne–Mumford stack，简称 DM 叠）。
 > 2. 若存在概形 $U$ 及满射**光滑**态射 $U \to \mathcal{X}$（光滑图册），称 $\mathcal{X}$ 为 **Artin 叠**（Artin stack，或代数叠）。
@@ -552,7 +558,7 @@ C : y^2 = x^5 + x^3 + x + 1 over F5, genus 2  P(T) = 25*T**4 + 5*T**3 + 4*T**2 +
 
 > [!NOTE] 分类不变量账本与跨章贯通：上同调、亏格与 Frobenius 特征值
 > - **完全不变量**：代数闭域上，亏格 $0$ 的曲线只有 ${\mathbb{P}}^1$；带有理点的亏格 $1$ 曲线由 Weierstrass 方程给出，同构类由 $j$-不变量分类（卷六第 3 章）；亏格 $g \ge 2$ 的曲线构成 $3g - 3$ 维模空间。曲线上的可逆层（取定一个闭点后）由次数与 $\operatorname{Pic}^0$（$g$ 维 Jacobi 簇）中的点完全分类。${\mathbb{F}}_q$ 上的曲线 $C$，其全部点数 $\{N_m\}$ 等价于 $P(T)$，而 $P(T)$ 由 $N_1, \dots, N_g$ 决定，且 $P(1) = \#\operatorname{Pic}^0(C)$。
-> - **上同调作为障碍**：$H^1$ 度量粘合障碍（$H^1({\mathbb{P}}^1, {\mathcal{O}}(-2))$、${\mathbb{A}}^2 \setminus 0$ 的非仿射性）；平展 $H^1$ 分类扭形与挠子（$k^\times/k^{\times n}$ 分类 Kummer 扩张，$H^1(k, \mathrm{PGL}_n)$ 分类中心单代数）；$H^2(k, {\mathbb{G}_m}) = \operatorname{Br}(k)$ 接续第 4.2 节。
+> - **上同调作为障碍**：$H^1$ 度量粘合障碍（$H^1({\mathbb{P}}^1, {\mathcal{O}}(-2))$、${\mathbb{A}}^2 \setminus 0$ 的非仿射性）；平展 $H^1$ 分类扭形与挠子（$k^\times/k^{\times n}$ 分类 $\mu_n$-挠子（$n$ 在 $k$ 中可逆），$H^1(k, \mathrm{PGL}_n)$ 分类 $n^2$ 维中心单代数）；$H^2(k, {\mathbb{G}_m}) = \operatorname{Br}(k)$ 接续第 4.2 节。
 > - **跨章接口**：Serre 对偶与第 10.3 节 Gorenstein 环（$\omega$ 可逆），光滑态射的平坦性依赖第 10.2 节平坦性的局部判据；Riemann–Hurwitz 的基本等式即卷六第 1.2 节 $\sum e_if_i = n$，$\Omega_{{\mathcal{O}}_L/{\mathcal{O}}_K}$ 的支集即分歧素理想，$\operatorname{Pic}(\operatorname{Spec}{\mathcal{O}}_K) = \operatorname{Cl}(K)$；除子、真态射与 Hilbert 多项式来自第 11 章，Grothendieck–Riemann–Roch 与 Chow 环统一了 Bézout 定理与曲线 Riemann–Roch；商叠 $[X/G]$ 与第 15.1 节 GIT 商互为对照，Verdier 对偶与反常层经第 15.3 节连接 $D$-模；Hasse 界、$\mathcal{M}_{1,1}$ 与 $\ell$-进 Galois 表示见卷六第 3 章；Topos 与叠分别见卷一第 11、16 章；GAGA、Hodge 分解与 Atiyah–Singer 指标定理见卷五第 16–18 章；Riemann–Roch 给出卷九第 17 章代数几何码的参数界 $\dim + d \ge n + 1 - g$。
 
 ## 本章习题

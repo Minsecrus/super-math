@@ -91,7 +91,7 @@
   L'(E, 1) = 2\sum_{n=1}^\infty \frac{a_n}{n}\, E_1\!\left(\frac{2\pi n}{\sqrt{37}}\right).
 \]
 
-\textbf{数值核验要点}：在 $37\mathrm{a}1$ 上易检 $\#\widetilde{E}(\F_2) = 5,\ \#\widetilde{E}(\F_3) = 7$，故 $|E(\Q)_{\mathrm{tors}}| \mid \gcd(5, 7) = 1$（挠群平凡）。因 $\Delta = 37 > 0$，$4x^3 - 4x + 1 = 0$ 有三个实根，$E(\R)$ 有两个连通分支，AGM 计算实周期给出 $\Omega_E = 2\omega_+ \approx 5.98691729$；截取前 $400$ 项级数算得 $L'(E, 1) \approx 0.30599977$，比值 $L'(E, 1)/\Omega_E \approx 0.05111141$；由点 $P = (0, 0)$（其 $2P = (1, 0),\ 3P = (-1, -1)$ 无限阶）通过射影加倍序列算得 $\widehat{h}(P) \approx 0.05111141$（见第~\ref{sec:ch15-iwasawa} 节代码输出），与 $L'(E, 1)/\Omega_E$ 吻合至小数点后 $8$ 位以上，确认 $|\mathrm{III}(E/\Q)| = 1$。
+\textbf{数值核验要点}：在 $37\mathrm{a}1$ 上易检 $\#\widetilde{E}(\F_2) = 5,\ \#\widetilde{E}(\F_3) = 7$，故 $|E(\Q)_{\mathrm{tors}}| \mid \gcd(5, 7) = 1$（挠群平凡）。因 $\Delta = 37 > 0$，$4x^3 - 4x + 1 = 0$ 有三个实根，$E(\R)$ 有两个连通分支，AGM 计算实周期给出 $\Omega_E = 2\omega_+ \approx 5.98691729$；截取前 $400$ 项级数算得 $L'(E, 1) \approx 0.30599977$，比值 $L'(E, 1)/\Omega_E \approx 0.05111141$；由点 $P = (0, 0)$（其 $2P = (1, 0),\ 3P = (-1, -1)$ 无限阶）通过射影加倍序列算得 $\widehat{h}(P) \approx 0.05111141$（见第~\ref{sec:ch15-iwasawa} 节代码输出），与 $L'(E, 1)/\Omega_E$ 吻合至小数点后 $8$ 位以上，因而 BSD 公式给出的数值预测为 $|\mathrm{III}(E/\Q)| = 1$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch15-4}]
@@ -195,7 +195,10 @@ B = bernoulli_exact(98)
 # Verify B(32) numerator divisibility by 37
 assert B[32] == Fraction(-7709321041217, 510)
 assert B[32].numerator % 37 == 0
-
+# Extra interpolation values for the fifth power of omega at p=37.
+for k, expected in [(32, 1332), (68, 555)]:
+    x = -B[k] / k
+    assert x.numerator * pow(x.denominator, -1, 37**2) % (37**2) == expected
 irregular = []
 regular = []
 for p in range(3, 101, 2):

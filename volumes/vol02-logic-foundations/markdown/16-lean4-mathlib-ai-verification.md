@@ -13,13 +13,13 @@ Lean 4 的逻辑内核实现了一个带宇宙多态、非直谓命题宇宙 `Pr
 2. **`Quot.sound`**（商类型健全性）：若 $r(a,b)$ 成立，则商映射下 $\mathrm{Quot.mk}\,r\,a = \mathrm{Quot.mk}\,r\,b$（仅由该公理即可直接导出函数外延性 `funext`，见习题 16.2）；
 3. **`Classical.choice`**（非构造选择）：$\mathrm{Nonempty}\,\alpha \to \alpha$（结合前两条，经 Diaconescu 定理推出经典排中律 `Classical.em`）。
 
-在集合论语义（Carneiro 对 Lean 类型论的模型分析）中，将 `Prop` 解释为二元集合 $\{\emptyset, \{\emptyset\}\}$、将第 $u$ 层宇宙解释为强不可达基数对应的 Grothendieck 宇宙 $V_{\kappa_u}$（回调第 10 章）；每个具体证明只用到有限多个宇宙，由此即可严格确立 Lean 4 内核相对于 $\mathrm{ZFC}+\{\text{每个有限层均存在强不可达基数}\}$ 的等相容性。
+在集合论语义（Carneiro 对 Lean 类型论的模型分析）中，将 `Prop` 解释为二元集合 $\{\emptyset, \{\emptyset\}\}$、将第 $u$ 层宇宙解释为强不可达基数对应的 Grothendieck 宇宙 $V_{\kappa_u}$（回调第 10 章）；对固定的有限宇宙层级，若验证了各条形成、消去和计算规则的健全性，便得到相对于含足够多个强不可达基数的 ZFC 的相容性上界。仅从这种模型构造不能推出反向的相容性蕴涵。
 
 ### 16.1.2 独立检查器、展开透明度与类型类综合
 
 遵循第 14 章 TCB 极小化原则，Lean 4 的导出格式（`lean4export`）可将经策略 elaborator 生成的完整底层证明项交由完全独立实现的外部检查器重验，例如用 Rust 编写的 `nanoda`。另有工具 `lean4checker`：它把编译产物中的声明交回 Lean 自带内核重放，可查出绕过内核写入环境的声明，但并非独立实现。这排除了策略代码、C++ 运行时优化或交互前端错误污染证明可靠性的风险。
 
-工程性能上，内核与 elaborator 在判断相等检测中维护三级展开透明度（transparency）：`reducible`（常用于类型类实例与记号缩写）、`semireducible`（默认普通定义）与 `irreducible`（屏蔽内部结构以防止指数级归约爆炸）。在 Mathlib 数千层代数结构继承中（卷四第 18 章），**菱形问题**（例如 `CommRing` 经 `Ring` 与 `CommSemiring` 两条路径继承 `AddCommMonoid`）要求采用 `extends` 展开与参数合成（forgetful inheritance）配合判别树索引，确保不同路径综合出的实例严格判断相等（避免出现两个不等价的加法群实例）。
+工程性能上，elaborator 在判断相等时利用展开透明度控制搜索，例如优先展开 `reducible` 缩写、按需展开普通定义、尽量避免展开 `irreducible` 定义。这些标记不改变内核的判断相等关系。在 Mathlib 数千层代数结构继承中（卷四第 18 章），**菱形问题**（例如 `CommRing` 经 `Ring` 与 `CommSemiring` 两条路径继承 `AddCommMonoid`）要求采用 `extends` 展开与参数合成（forgetful inheritance）配合判别树索引，确保不同路径综合出的实例严格判断相等（避免出现两个不等价的加法群实例）。
 
 ## 16.2 `MetaM` 元编程与核心自动化策略
 
@@ -37,7 +37,7 @@ Lean 4 的证明自动化运行在 `MetaM` 单子中，完全在内核之外构�
 
 1. **`simp`**：维护标有 `@[simp]` 的定向等式/等价重写库，使用判别树（discrimination tree）在亚线性时间内检索匹配规则，以合流性为目标执行最内层重写并记录每步 `congrArg`/`Eq.trans` 证明；
 2. **`omega`**：针对自然数/整数线性算术（无量词 Presburger 片段）的 Omega 测试之简化实现，略去了部分整数情形分析，因而可靠而不完备；它通过 Fourier–Motzkin 消元与模除数检验生成内核可直接重放的线性矛盾证物；
-3. **`linarith`**：针对有序环/域上的线性不等式组 $\sum_j a_{ij} x_j \le b_i$，调用外部线性规划或单步消元寻找非负有理系数 $y_i\ge 0$（**Farkas 证书**，详见习题 16.5），随后仅在内核内计算一次带权线性组合推出 $0 < 0$；
+3. **`linarith`**：针对有序环/域上的线性不等式组 $\sum_j a_{ij} x_j \le b_i$，默认用单纯形法寻找非负乘子（**Farkas 证书**，详见习题 16.5），再用加权求和与环正规化构造可由内核检查的矛盾证明；
 4. **`ring` 与 `aesop`**：前者将交换半环/环表达式正规化为 Horner 稀疏多项式范式；后者执行带优先权重与安全规则区分的树搜索（类似一阶表解/Tableau）；
 5. **`lean-smt`**：调用外部 SMT 求解器 cvc5（回调第 1 章 DPLL(T) 与等词闭包），再把求解器输出的细粒度证明步骤逐条翻译回 Lean 4 证明项，确保零 TCB 扩张。
 
@@ -50,7 +50,7 @@ Lean 4 的证明自动化运行在 `MetaM` 单子中，完全在内核之外构�
 - `sorryAx`：遗留占位符 `sorry`，直接让证明依赖假公理；
 - **自定义 `axiom`**：私自声明未获证明的命题或与库冲突的公理；
 - **`native_decide`**：利用编译后的原生机器码运行判定函数，再为每次调用生成一条名含 `_native.native_decide` 的专用公理以注入其结果，整个 C/LLVM 编译器与运行时由此全部进入 TCB（见习题 16.1）；
-- **`partial` / `unsafe` / `implemented_by`**：绕过终止性检查（仅能作运行时编程使用，不得进入逻辑证明链）。
+- **`partial` / `unsafe` / `implemented_by`**：`unsafe` 实现不能直接用于安全证明；`partial` 定义在逻辑中视为不透明常量，`implemented_by` 可让运行时实现与逻辑定义不同，使用原生判定时须核查这种替换。
 2. **规范漂移（Spec Drift）审计**：即使公理列表完全干净，AI 自动翻译的定理陈述本身仍可能被篡改或退化为平凡真命题——例如：(i) 把全称量化限定在空类型或空集合上；(ii) 错漏非零/互素/正定等前提使类型类默认为退化实例（如在零环 $0=1$ 上证环论等式）；(iii) 自行重写定义时漏掉核心约束（如把“无限多个素数”误写为“存在一个素数”）或引入循环假设（见习题 16.4）。
 
 标准审计管线是：先由 `lean4export` 导出目标定理的完整闭包依赖图，再由独立检查器（如 `nanoda`）验证，并用 `lean4checker` 重放环境，最后运行自动化公理白名单校验脚本（确保仅含 {`propext`, `Quot.sound`, `Classical.choice`}）并由人工/语义对比核对定理陈述签名。

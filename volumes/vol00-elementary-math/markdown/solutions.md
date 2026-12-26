@@ -332,9 +332,7 @@ $$
 
   因此都不能整除的整数个数为 $1000 - 734 = 266$。
 
-  **(b) 鸽巢原理证明等和子集**。设选出的 $10$ 个互不相同的数为 $S \subseteq \{1, \dots, 100\}$。考察 $S$ 的所有非空子集：一共有 $2^{10} - 1 = 1023$ 个（去掉空集；甚至去掉 $S$ 本身也还剩 $1022$ 个非空真子集）。
-
-  看它们的元素之和（作为“鸽笼”）：任意一个非空子集的和至少是 $1$，最大不会超过最大的 $9$ 个数之和 $92 + 93 + \cdots + 100 = 864$（如果算上 $S$ 自身最大也不过 $91 + \cdots + 100 = 955$）。因此可能的和值总数至多只有 $955$ 种（如果只取真子集更是只有 $864$ 种），严格小于非空子集个数 $1023$。
+  **(b) 鸽巢原理证明等和子集**。设选出的 $10$ 个互不相同的数为 $S \subseteq \{1, \dots, 100\}$。$S$ 有 $2^{10}-2=1022$ 个非空真子集，每个至多含 $9$ 个数，元素之和只能取 $1$ 到 $900$ 之间的整数。
 
   由鸽巢原理，必存在两个不同的非空子集 $A \neq B$ 满足 $\sum_{a\in A} a = \sum_{b\in B} b$。把它们的公共部分 $A \cap B$ 同时从两边剔除，得到 $A' = A \setminus B$ 和 $B' = B \setminus A$：它们显然互不相交，和值依然相等，并且不可能其中一个是空集（因为元素全为正数，若 $A' = \emptyset$ 则 $B'$ 之和也为 $0$，迫使 $B' = \emptyset$，从而 $A = B$ 矛盾）。
 
@@ -644,13 +642,13 @@ $$
 z^n - 1 = (z - 1)\prod_{k=1}^{n-1}(z - \omega^k).
 $$
 
-  另一方面，等比求和公式给出 $z^n - 1 = (z - 1)(1 + z + z^2 + \cdots + z^{n-1})$。两边在 $z \neq 1$ 时约去 $(z - 1)$，得到多项式恒等式
+  另一方面，等比求和公式给出 $z^n - 1 = (z - 1)(1 + z + z^2 + \cdots + z^{n-1})$。在多项式环 ${\mathbb{C}}[z]$ 中约去公因式 $z - 1$，得到多项式恒等式
 
 $$
 \prod_{k=1}^{n-1}(z - \omega^k) = 1 + z + z^2 + \cdots + z^{n-1}.
 $$
 
-  由于多项式在 ${\mathbb{C}}$ 上处处连续（此处无需极限，直接在多项式环中代入），令 $z = 1$ 立得
+  令 $z = 1$ 立得
 
 $$
 \prod_{k=1}^{n-1}(1 - \omega^k) = \underbrace{1 + 1 + \cdots + 1}_{n\text{ 个}} = n.
@@ -897,7 +895,7 @@ $$
 
   **(2) $\implies$ (1)**：由上述同一配方，因 $a > 0$ 且 $\frac{ac - b^2}{a} > 0$，两平方项之和非负；且仅当 $y = 0$ 与 $x + \frac{b}{a}y = 0$ 同时成立（即 $(x, y) = (0, 0)$）时才为 $0$。
 
-  **(1) $\iff$ (3)**：由实对称矩阵谱定理，存在正交阵 $Q$ 使 $A = Q\operatorname{diag}(\lambda_1, \lambda_2) Q^\top$。令 $(u, v)^\top = Q^\top (x, y)^\top$（正交变换保持非零性），则 $x^\top A x = \lambda_1 u^2 + \lambda_2 v^2$。该和在 $(u, v) \neq (0, 0)$ 上恒正，显然当且仅当 $\lambda_1 > 0$ 且 $\lambda_2 > 0$。
+  **(1) $\iff$ (3)**：由实对称矩阵谱定理，存在正交阵 $Q$ 使 $A = Q\operatorname{diag}(\lambda_1, \lambda_2) Q^\top$。令 $(u, v)^\top = Q^\top (x, y)^\top$（正交变换保持非零性），则 $ax^2+2bxy+cy^2 = \lambda_1 u^2 + \lambda_2 v^2$。该和在 $(u, v) \neq (0, 0)$ 上恒正，显然当且仅当 $\lambda_1 > 0$ 且 $\lambda_2 > 0$。
 
   **Rayleigh 商界**：对一般 $n$ 阶实对称阵 $A = Q\Lambda Q^\top$（特征值按 $\lambda_{\min} = \lambda_1 \le \cdots \le \lambda_n = \lambda_{\max}$ 排序），任取 $x \neq 0$ 并令 $y = Q^\top x$。因为正交阵保长度，有 $y^\top y = x^\top Q Q^\top x = x^\top x > 0$，从而
 
@@ -1031,6 +1029,8 @@ $$
 \cos\alpha\sin\beta + \sin\alpha\cos\beta = 1 \cdot \sin(\alpha + \beta).
 $$
 
+  若把 $B,D$ 放在直径同侧，取 $\alpha>\beta$，则四点依次为 $A,B,D,C$。此时 $BC\cdot AD=AB\cdot CD+BD\cdot AC$，得到 $\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta$。由奇偶性和连续性，两式涵盖两角都在 $[-\pi/2,\pi/2]$ 的情形。任一角加上 $\pi$ 时等式两边同时变号，故公式对任意实数角成立。
+
 ### 7.5
 
 **(1) 凸球面 $n$-边形面积**：在凸球面 $n$-边形内部任取一点 $P$，用大圆弧将 $P$ 与全部 $n$ 个顶点相连，将多边形剖分为 $n$ 个球面三角形。这 $n$ 个三角形的所有内角总和，等于原 $n$-边形的内角之和 $\sum_{i=1}^n \alpha_i$ 加上顶点 $P$ 处围满一圈的周角 $2\pi$。对每个三角形应用 Girard 定理并求和：
@@ -1075,7 +1075,8 @@ for _ in range(10):
     M = np.vstack([2 * (B - A), 2 * (C - A)])
     rhs = np.array([np.dot(B, B) - np.dot(A, A), np.dot(C, C) - np.dot(A, A)])
     O = np.linalg.solve(M, rhs)
-    H = A + B + C - 2 * O
+    H = np.linalg.solve(np.vstack([C - B, C - A]),
+                        [(C - B) @ A, (C - A) @ B])
     max_euler_err = max(max_euler_err, float(np.linalg.norm((H - O) - 3 * (G - O))))
 print("max ||OH - 3*OG|| over 10 triangles:", f"{max_euler_err:.2e}")
 
@@ -1097,10 +1098,12 @@ def sph_angle(u, v, w):
     return math.acos(float(np.clip(np.dot(n1, n2), -1.0, 1.0)))
 
 for k in range(5):
-    u, v, w = rng.normal(size=(3, 3))
-    u /= np.linalg.norm(u); v /= np.linalg.norm(v); w /= np.linalg.norm(w)
-    if abs(np.linalg.det(np.vstack([u, v, w]))) < 0.1:
-        continue
+    while True:
+        pts3 = rng.normal(size=(3, 3))
+        pts3 /= np.linalg.norm(pts3, axis=1, keepdims=True)
+        if abs(np.linalg.det(pts3)) >= 0.1:
+            break
+    u, v, w = pts3
     ex = sph_angle(u, v, w) + sph_angle(v, w, u) + sph_angle(w, u, v) - math.pi
     print(f"sph tri {k+1}: excess = {ex:.6f} > 0 ({ex > 0})")
 ```
@@ -1251,16 +1254,22 @@ $$
 import numpy as np
 from scipy.optimize import minimize
 
-def classify_conic(name, A, B, C):
+def classify_conic(name, A, B, C, D, E, F):
     disc = B * B - 4 * A * C
     M = np.array([[A, B / 2], [B / 2, C]], dtype=float)
-    vals, _ = np.linalg.eigh(M)
+    vals, Q = np.linalg.eigh(M)
+    if Q[0, 0] < 0:
+        Q[:, 0] *= -1
+    Q[:, 1] *= np.sign(np.linalg.det(Q))
+    lin = Q.T @ [D, E]  # (x,y) = Q @ (u,v)
     kind = "ellipse" if disc < -1e-12 else ("parabola" if abs(disc) <= 1e-12 else "hyperbola")
     print(f"{name}: disc={disc:g}, kind={kind}, eigs={np.round(vals, 4)}")
 
-classify_conic("xy=1", 0, 1, 0)
-classify_conic("3x^2+2xy+3y^2=8", 3, 2, 3)
-classify_conic("x^2-2xy+y^2-4x=0", 1, -2, 1)
+    print("  u^2, v^2, u, v, 1:", np.round(np.r_[vals, lin, F], 5))
+
+classify_conic("xy=1", 0, 1, 0, 0, 0, -1)
+classify_conic("3x^2+2xy+3y^2=8", 3, 2, 3, 0, 0, -8)
+classify_conic("x^2-2xy+y^2-4x=0", 1, -2, 1, -4, 0, 0)
 
 rng = np.random.default_rng(7)
 max_jac = 0.0
@@ -1281,7 +1290,7 @@ d_num = float(np.sqrt(res.fun))
 print(f"skew dist exact={d_exact:.6f}, numeric={d_num:.6f}, 1/sqrt(2)={1/np.sqrt(2):.6f}")
 ```
 
-  运行结果显示：三条曲线分别被识别为双曲型（特征值 $-0.5, 0.5$）、椭圆型（特征值 $2, 4$，半轴 $2$ 与 $\sqrt{2}$）与抛物型（特征值 $0, 2$）；全部 $20$ 组 Jacobi 恒等式误差为 $10^{-15}$ 量级；两条异面直线的解析距离与数值最小化结果均等于 $1/\sqrt{2} \approx 0.707107$（于 $t = 1, s = -1.5$ 处达到最近点 $(1, 0, 0)$ 与 $(1, -0.5, 0.5)$）。
+  运行结果显示：转到各自的主轴坐标后，前两条曲线为双曲线 $v^2-u^2=2$ 和椭圆 $u^2+2v^2=4$。第三条化为 $2v^2-2\sqrt{2}\,u+2\sqrt{2}\,v=0$，配方得抛物线 $(v+1/\sqrt{2})^2=\sqrt{2}\,u+1/2$。全部 $20$ 组 Jacobi 恒等式误差为 $10^{-15}$ 量级；两条异面直线的解析距离与数值最小化结果均等于 $1/\sqrt{2} \approx 0.707107$（于 $t = 1, s = -1.5$ 处达到最近点 $(1, 0, 0)$ 与 $(1, -0.5, 0.5)$）。
 
 ## 第 9 章
 
@@ -1559,7 +1568,7 @@ $$
 \int_1^R \frac{\ln x}{x^2}\,\mathrm{d} x = \left[-\frac{\ln x}{x}\right]_1^R + \int_1^R \frac{\mathrm{d} x}{x^2} = -\frac{\ln R}{R} + \left(1 - \frac{1}{R}\right).
 $$
 
-  当 $R \to \infty$ 时，由 L'Hôpital 法则 $\lim_{R\to\infty}\frac{\ln R}{R} = \lim_{R\to\infty}\frac{1/R}{1} = 0$，且 $1/R \to 0$。故该反常积分收敛，精确值为 $1$。
+  由习题 10.3(b)，$0\le \ln R=2\ln\sqrt R\le 2(\sqrt R-1)$，故 $\ln R/R\to 0$。故该反常积分收敛，精确值为 $1$。
 
 ### 10.5
 
@@ -1677,7 +1686,7 @@ $$
 \left|e - \sum_{k=0}^n \frac{1}{k!}\right| = \frac{e^\xi}{(n + 1)!} < \frac{e^1}{(n + 1)!} < \frac{3}{(n + 1)!}.
 $$
 
-  查阶乘：$9! = 362880$，故 $\frac{3}{9!} \approx 8.27\times 10^{-6} > 10^{-6}$；$10! = 3628800$，故 $\frac{3}{10!} \approx 8.27\times 10^{-7} < 10^{-6}$。因此取 $n + 1 = 10$，即最小 $n = 9$。
+  由 $1<e^\xi<3$，八次及以下的误差都大于 $1/9!>10^{-6}$，九次的误差则小于 $3/10!<10^{-6}$。故最小的 $n$ 为 $9$。
 
   **(b) 重排交错调和级数**：将第 $k$ 组括号（$k = 1, 2, \dots$）内的前两项先合并：
 
@@ -1766,7 +1775,7 @@ def arctan_series(x, terms):
 for m in (10, 1000):
     pi_gl = 4.0 * arctan_series(1.0, m)
     print(f"GL ({m:4d} terms): err={abs(pi_gl - math.pi):.2e}")
-for m in (3, 10):
+for m in (10, 1000):
     pi_ma = 4.0 * (4.0 * arctan_series(1.0 / 5.0, m) - arctan_series(1.0 / 239.0, m))
     print(f"Machin ({m:2d} terms): err={abs(pi_ma - math.pi):.2e}")
 
@@ -2006,7 +2015,7 @@ $$
 y(t) = \frac{K y_0 e^{rt}}{K - y_0 + y_0 e^{rt}} = \frac{K}{1 + \left(\frac{K}{y_0} - 1\right)e^{-rt}}.
 $$
 
-  （$y_0 > K$ 时绝对值 $|\frac{y}{K-y}|$ 去掉后得完全相同的公式，因 $\frac{K}{y_0} - 1 < 0$；$y_0 = K$ 为常值解。）
+  令 $t_*=\frac1r\ln(K/y_0-1)$，上式便是 $y(t)=K/(1+e^{-r(t-t_*)})$，在 $t=t_*$ 时恰好达到半饱和。
 
   对 $y' = ry(1 - y/K)$ 关于 $t$ 再求导得
 
@@ -2014,7 +2023,7 @@ $$
 y'' = r\!\left(1 - \frac{2y}{K}\right) y'.
 $$
 
-  当 $y > 0$ 且 $y \neq K$ 时 $y' \neq 0$，故 $y'' = 0 \iff 1 - \frac{2y}{K} = 0 \iff y = \frac{K}{2}$；且 $y < K/2$ 时 $y'' > 0$（加速上升），$K/2 < y < K$ 时 $y'' < 0$（减速逼近 $K$），确为拐点。
+  沿这条增长曲线始终有 $y'>0$，故 $y'' = 0 \iff 1 - \frac{2y}{K} = 0 \iff y = \frac{K}{2}$；且 $y < K/2$ 时 $y'' > 0$（加速上升），$K/2 < y < K$ 时 $y'' < 0$（减速逼近 $K$），确为拐点。
 
   **(b) 平衡解稳定性**：记 $f(y) = y(1 - y)(y - 2) = -y^3 + 3y^2 - 2y$，求导得 $f'(y) = -3y^2 + 6y - 2$。逐点检查符号：
 
@@ -2078,7 +2087,7 @@ $$
 H_{xx} = \frac{\gamma}{x^2} > 0, \qquad H_{yy} = \frac{\alpha}{y^2} > 0, \qquad H_{xy} = 0.
 $$
 
-  因 Hessian 矩阵处处对角且对角元全正（$D = H_{xx} H_{yy} > 0$ 且 $H_{xx} > 0$），$(x^*, y^*)$ 是 $H$ 的严格局部（且因 $H$ 严格凸，为全局）极小点；又因 $(x, y)$ 趋于坐标轴或无穷远时 $H \to +\infty$，故 $H$ 的等高线簇全部围绕平衡点形成闭曲线。
+  因 Hessian 矩阵处处对角且对角元全正（$D = H_{xx} H_{yy} > 0$ 且 $H_{xx} > 0$），$(x^*, y^*)$ 是 $H$ 的严格局部（且因 $H$ 严格凸，为全局）极小点；又因 $(x, y)$ 趋于坐标轴或无穷远时 $H \to +\infty$，故高于最小值的等高线都围绕平衡点形成闭曲线。
 
 ### 13.6
 
@@ -2133,13 +2142,13 @@ for _ in range(int(30.0 / 0.02)):
 print(f"LV t=30 RK4: H0={H0:.6f}, max |H-H0|={max_dH:.3e}")
 ```
 
-  运行结果显示：到 $t = 50$ 时，前向 Euler 的最大能量偏差增长至 $5.572$（原能量仅 $0.5$），辛 Euler 仅在 $0.01282$ 左右有界微幅振荡不发散，而 RK4 最大偏差仅为 $1.085\times 10^{-7}$；Lotka–Volterra 系统经 RK4 积分至 $t = 30$ 后，守恒量 $H(x, y)$ 最大漂移量仅为 $1.472\times 10^{-9}$，印证了闭合周期轨的存在。
+  运行结果显示：到 $t = 50$ 时，前向 Euler 的最大能量偏差增长至 $5.572$（原能量仅 $0.5$），辛 Euler 仅在 $0.01282$ 左右有界微幅振荡不发散，而 RK4 最大偏差仅为 $1.085\times 10^{-7}$；Lotka–Volterra 系统经 RK4 积分至 $t = 30$ 后，守恒量 $H(x, y)$ 最大漂移量仅为 $1.472\times 10^{-9}$，与解析推导的守恒性相符。
 
 ## 第 14 章
 
 ### 14.1
 
-记两次独立阳性结果为 $+_1, +_2$。将第一次检测后的后验概率作为第二次的新先验：$\mathbb{P}(D \mid +_1) = \frac{1}{6}$，$\mathbb{P}(D^c \mid +_1) = \frac{5}{6}$。再次套用 Bayes 定理：
+记两次阳性事件为 $+_1,+_2$。给定患病状态后，两次检测相互独立。将第一次检测后的后验概率作为第二次的新先验：$\mathbb{P}(D \mid +_1) = \frac{1}{6}$，$\mathbb{P}(D^c \mid +_1) = \frac{5}{6}$。再次套用 Bayes 定理：
 
 $$
 \mathbb{P}(D \mid +_1, +_2)
@@ -2148,7 +2157,7 @@ $$
     = \frac{99}{124} \approx 79.84\%.
 $$
 
-  （也可一次联合代入：$\frac{0.99^2 \times 0.01}{0.99^2 \times 0.01 + 0.05^2 \times 0.99} = \frac{0.99}{0.99 + 0.25} = \frac{99}{124}$。一次阳性尚不足 $17\%$，连续两次独立阳性才跃升至约 $80\%$。）
+  （也可一次联合代入：$\frac{0.99^2 \times 0.01}{0.99^2 \times 0.01 + 0.05^2 \times 0.99} = \frac{0.99}{0.99 + 0.25} = \frac{99}{124}$。一次阳性尚不足 $17\%$，连续两次阳性才跃升至约 $80\%$。）
 
 ### 14.2
 

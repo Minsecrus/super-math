@@ -75,9 +75,9 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch5-6}]
-  下面纯标准库 Python 脚本验证 Paley 图 $P_p$（$p\equiv 1\pmod{4}$ 素数）的 $k$-扩张公理最高阶数，并在 $\F_2^4$ 预几何中随机生成多个极大 $\mathrm{acl}$-独立基验证基数恒等于 $4$。
+  下面纯标准库 Python 脚本验证 Paley 图 $P_p$（$p\equiv 1\pmod{4}$ 素数）的 $k$-扩张公理最高阶数，并在 $\F_2^4$ 预几何中枚举所有极大 $\mathrm{acl}$-独立基验证基数恒等于 $4$。
 \begin{pythoncode}
-import itertools, random
+import itertools
 
 def is_qr(x, p):
     x %= p
@@ -109,19 +109,12 @@ def acl_f2(gens):
         span |= {x ^ g for x in span}
     return span
 
-rng = random.Random(2026)
-sizes = []
-all_vecs = list(range(1, 16))
-for _ in range(20):
-    order = all_vecs[:]
-    rng.shuffle(order)
-    basis, closed = [], {0}
-    for v in order:
-        if v not in closed:
-            basis.append(v)
-            closed = acl_f2(basis)
-    sizes.append(len(basis))
-print("F_2^4 maximal acl-independent basis sizes (20 trials):", set(sizes))
+bases = []
+for k in range(5):
+    for B in itertools.combinations(range(1, 16), k):
+        if len(acl_f2(B)) == (1 << k) == 16:
+            bases.append(B)
+print("Number of bases:", len(bases), "sizes:", {len(B) for B in bases})
 \end{pythoncode}
-  运行结果显示：$20$ 次随机顺序贪心构造出的 $\F_2^4$ 极大 $\mathrm{acl}$-独立集大小恒为 $\{4\}$，验证了预几何维数的良定义性；同时 Paley 图随素数增大逐步满足更高阶的 Rado 扩张公理：$p=5$ 时最高阶数为 $1$，$p=13,17$ 时为 $2$，$p=29,37,41$ 时达到测试上限 $3$。
+  运行结果显示：独立的 $k$ 元组张成 $2^k$ 个向量，因此 $k\le 4$，且极大独立当且仅当它还张成整个空间。枚举所得 $840$ 个无序基的大小均为 $4$；同时 Paley 图随素数增大逐步满足更高阶的 Rado 扩张公理：$p=5$ 时最高阶数为 $1$，$p=13,17$ 时为 $2$，$p=29,37,41$ 时达到测试上限 $3$。
 \end{solution}

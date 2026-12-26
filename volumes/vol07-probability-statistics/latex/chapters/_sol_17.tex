@@ -181,9 +181,9 @@ $\mathrm{MA}(1)$ 过程 $X_t=Z_t+\theta Z_{t-1}$ 的谱密度为 $f(\omega)=\fra
      - \left(\int_0^1 B_n(u)\,\dd u\right) B_n(1) \\
   &\xrightarrow{\;d\;} \int_0^1 B(s)\,\dd B(s)
      - \left(\int_0^1 B(u)\,\dd u\right) B(1)
-   = \int_0^1 B_\mu(s)\,\dd B(s),
+   = \tfrac12\bigl(B_\mu(1)^2-B_\mu(0)^2-1\bigr),
 \end{align*}
-同理 $\widehat{\sigma}_n^2\xrightarrow{\Prob}\sigma^2$，故积分形式极限中的被积函数 $B(s)$ 替换为 $B_\mu(s)$（且分子可等价化为 $\frac{1}{2}\bigl(B_\mu(1)^2 - B_\mu(0)^2 - 1\bigr)$）。
+同理 $\widehat{\sigma}_n^2\xrightarrow{\Prob}\sigma^2$，故积分形式极限中的被积函数 $B(s)$ 替换为 $B_\mu(s)$。由于 $B_\mu(s)$ 含有整条路径的平均值，分子按上述左端点和的极限理解，不能直接套用要求被积过程适应的 It\^o 积分定义。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch17-6}]

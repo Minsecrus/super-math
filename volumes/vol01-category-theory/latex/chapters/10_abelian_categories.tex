@@ -153,8 +153,8 @@
   \begin{enumerate}[leftmargin=2em]
     \item \idxtarget{idx:kernel}$f$ 的\textbf{核}（kernel）是一个态射 $i : \Ker(f) \to x$，满足 $f \circ i = 0$，且对任意满足 $f \circ i' = 0$ 的态射 $i' : z \to x$，存在唯一态射 $g : z \to \Ker(f)$ 使得 $i' = i \circ g$。等价地，$\Ker(f)$ 就是平行对 $(f, 0)$ 的等化子（equalizer）。
     \item \idxtarget{idx:cokernel}$f$ 的\textbf{余核}（cokernel）是一个态射 $p : y \to \Coker(f)$，满足 $p \circ f = 0$，且对任意满足 $p' \circ f = 0$ 的态射 $p' : y \to w$，存在唯一态射 $g : \Coker(f) \to w$ 使得 $p' = g \circ p$。等价地，$\Coker(f)$ 是 $(f, 0)$ 的余等化子。
-    \item \idxtarget{idx:coimage}若核存在，定义 $f$ 的\textbf{余像}（coimage）为核态射的余核：$\Coim(f) = \Coker(\Ker(f) \to x)$。
-    \item \idxtarget{idx:image}若余核存在，定义 $f$ 的\textbf{像}（image）为余核态射的核：$\Img(f) = \Ker(y \to \Coker(f))$。
+    \item \idxtarget{idx:coimage}若核及该核态射的余核存在，定义 $f$ 的\textbf{余像}（coimage）为核态射的余核：$\Coim(f) = \Coker(\Ker(f) \to x)$。
+    \item \idxtarget{idx:image}若余核及该余核态射的核存在，定义 $f$ 的\textbf{像}（image）为余核态射的核：$\Img(f) = \Ker(y \to \Coker(f))$。
   \end{enumerate}
 \end{definition}
 
@@ -528,7 +528,7 @@
   \end{itemize}
 \end{definition}
 
-在 $\Mod_R$ 中，所有自由模都是投射模，而一般投射模恰好是自由模的直和项，例如 $\Z/3\Z$ 是非自由的投射 $\Z/6\Z$-模；而 $\Z/2\Z$ 作为 $\Z$-模拥有有限投射分解 $0 \to \Z \xrightarrow{\cdot 2} \Z \to \Z/2\Z \to 0$，作为 $\Z/4\Z$-模则只有无穷周期投射分解 $\cdots \xrightarrow{\cdot 2} \Z/4\Z \xrightarrow{\cdot 2} \Z/4\Z \to \Z/2\Z \to 0$。
+在 $\Mod_R$ 中，所有自由模都是投射模，而一般投射模恰好是自由模的直和项，例如 $\Z/3\Z$ 是非自由的投射 $\Z/6\Z$-模；而 $\Z/2\Z$ 作为 $\Z$-模拥有有限投射分解 $0 \to \Z \xrightarrow{\cdot 2} \Z \to \Z/2\Z \to 0$，作为 $\Z/4\Z$-模则可取如下无穷周期投射分解 $\cdots \xrightarrow{\cdot 2} \Z/4\Z \xrightarrow{\cdot 2} \Z/4\Z \to \Z/2\Z \to 0$。
 
 为保证借助分解定义的导出函子不依赖于分解的选取，并且能够从短正合列系统导出长正合列，我们需要同调代数的两条基本技术引理：
 
@@ -555,7 +555,7 @@
   \label{def:ch10-derived-functors}
   \begin{enumerate}[leftmargin=2em]
     \item \idxtarget{idx:derived_functor}设 $F : \cat{A} \to \cat{B}$ 是右正合加性函子，且 $\cat{A}$ 有足够多投射对象。任取 $M$ 的投射分解 $P_\bullet \to M \to 0$，去掉 $M$ 后作用 $F$ 得链复形 $F(P_\bullet)$，定义 $F$ 的第 $i$ \textbf{左导出函子}为 $L_i F(M) = H_i(F(P_\bullet))$（由引理~\ref{lem:ch10-comparison-horseshoe}(1) 的比较引理，它在链同伦意义下唯一，不依赖 $P_\bullet$ 的选取；且 $L_0 F \iso F$）。取 $F = M \otimes_R -$，即得\textbf{挠积函子} $\operatorname{Tor}_i^R(M, N) = L_i(M \otimes_R -)(N)$。
-    \item 对偶地，对左正合函子 $G : \cat{A} \to \cat{B}$，取内射分解 $0 \to N \to I^\bullet$，定义第 $i$ \textbf{右导出函子} $R^i G(N) = H^i(G(I^\bullet))$。取 $G = \Hom_R(M, -)$（或对第一变元取投射分解后作用 $\Hom_R(-, N)$），即得\textbf{扩张函子} $\operatorname{Ext}_R^i(M, N)$。
+    \item 对偶地，若 $\cat{A}$ 有足够多内射对象，对左正合函子 $G : \cat{A} \to \cat{B}$，取内射分解 $0 \to N \to I^\bullet$，定义第 $i$ \textbf{右导出函子} $R^i G(N) = H^i(G(I^\bullet))$。取 $G = \Hom_R(M, -)$（或对第一变元取投射分解后作用 $\Hom_R(-, N)$），即得\textbf{扩张函子} $\operatorname{Ext}_R^i(M, N)$。
   \end{enumerate}
 \end{definition}
 
@@ -590,7 +590,7 @@
 \end{proposition}
 
 \begin{proof}[证明要点]
-  因拉回保持满态射、推出保持单态射，故 $f^*\xi$ 与 $g_*\xi$ 皆仍为短正合列且满足双函子律 $(g_*\xi)$ 与 $(f^*\xi)$ 可交换。直接核验对角与余对角满足结合律、交换律及零元吸收律（例如 $(\nabla_A)_*\Delta_C^*(\xi \oplus 0_{\mathrm{split}}) \sim \xi$），且对 $\xi \oplus \xi$ 沿 $\Delta_C$ 拉回再经 $(\id_A, -\id_A)$ 推出后对角图像构成截面，使 $\xi +_{\mathrm{Baer}} (-\id_A)_*\xi$ 分裂。当 $C$ 存在投射覆盖 $0 \to K \to P \to C \to 0$ 时，由 $\Hom_{\cat{A}}(-, A)$ 诱导的正合列 $\Hom_{\cat{A}}(P, A) \to \Hom_{\cat{A}}(K, A) \twoheadrightarrow \operatorname{Ext}^1_{\cat{A}}(C, A) \to 0$，将 $g \in \Hom_{\cat{A}}(K, A)$ 映为推出扩张 $g_*(0 \to K \to P \to C \to 0)$（其逆映射将扩张 $\xi$ 沿 $P \to C$ 提升至 $P \to E$ 后限制为 $K \to A$，在 $\operatorname{Ext}^1_{\cat{A}}(C, A)$ 中恰为 $\Hom_{\cat{A}}(C, -)$ 作用于 $\xi$ 的连接态射像 $\delta_\xi(\id_C)$），即给出自然群同构。
+  因拉回保持满态射、推出保持单态射，故 $f^*\xi$ 与 $g_*\xi$ 皆仍为短正合列且满足双函子律 $(g_*\xi)$ 与 $(f^*\xi)$ 可交换。由对角与余对角的性质可验证 Baer 和满足结合律、交换律，且分裂扩张是加法单位元（例如 $(\nabla_A)_*\Delta_C^*(\xi \oplus 0_{\mathrm{split}}) \sim \xi$），且对 $\xi \oplus \xi$ 沿 $\Delta_C$ 拉回再经 $(\id_A, -\id_A)$ 推出后对角图像构成截面，使 $\xi +_{\mathrm{Baer}} (-\id_A)_*\xi$ 分裂。当有足够多投射对象时，取短正合列 $0 \to K \to P \to C \to 0$，其中 $P$ 投射，由 $\Hom_{\cat{A}}(-, A)$ 诱导的正合列 $\Hom_{\cat{A}}(P, A) \to \Hom_{\cat{A}}(K, A) \twoheadrightarrow \operatorname{Ext}^1_{\cat{A}}(C, A) \to 0$，可用 $g \in \Hom_{\cat{A}}(K, A)$ 模去可延拓至 $P$ 的态射来表示扩张类。将 $[g]$ 映为推出扩张 $g_*(0 \to K \to P \to C \to 0)$（其逆映射将扩张 $\xi$ 沿 $P \to C$ 提升至 $P \to E$ 后限制为 $K \to A$ 再取商类，不同提升之差可延拓至 $P$。此商类在 $\operatorname{Ext}^1_{\cat{A}}(C, A)$ 中恰为 $\Hom_{\cat{A}}(C, -)$ 作用于 $\xi$ 的连接态射像 $\delta_\xi(\id_C)$），即给出自然群同构。有足够多内射对象时作对偶构造即可。
 \end{proof}
 
 \begin{example}[为什么 $\operatorname{Tor}$ 叫“挠（Torsion）”？]
@@ -607,7 +607,7 @@
 
 \begin{remark}[导出范畴 $D(\cat{A})$ 与 Kan 扩张]
   \label{rem:ch10-derived-cat}
-  从同伦与局部化视角看，既然投射或内射分解本质上是将对象 $M$ 替换为与之\textbf{拟同构}的复形，可以直接在 $\Ch(\cat{A})$ 中对所有拟同构作范畴局部化（形式求逆）。由此得到的\textbf{导出范畴}（derived category） $D(\cat{A})$ 不再是阿贝尔范畴，而是一个\textbf{三角范畴}（triangulated category），其基本结构是平移函子 $[1]$ 与特异三角形 $A \to B \to C \to A[1]$，用以统一编码短正合列与连接态射。如第 8 章所述，全左导出函子 $\mathbb{L}F : D(\cat{A}) \to D(\cat{B})$ 本质上是沿着局部化函子的\textbf{右 Kan 扩张}，全右导出函子 $\mathbb{R}G$ 则是\textbf{左 Kan 扩张}，从而将导出函子理论直接纳入了一般范畴论框架。
+  从同伦与局部化视角看，既然投射或内射分解本质上是将对象 $M$ 替换为与之\textbf{拟同构}的复形，可以直接在 $\Ch(\cat{A})$ 中对所有拟同构作范畴局部化（形式求逆）。由此得到的\textbf{导出范畴}（derived category） $D(\cat{A})$ 一般不是阿贝尔范畴，它是一个\textbf{三角范畴}（triangulated category），其基本结构是平移函子 $[1]$ 与特异三角形 $A \to B \to C \to A[1]$，用以统一编码短正合列与连接态射。如第 8 章所述，在相应导出函子存在时，全左导出函子 $\mathbb{L}F : D(\cat{A}) \to D(\cat{B})$ 本质上是沿着局部化函子的\textbf{右 Kan 扩张}，全右导出函子 $\mathbb{R}G$ 则是\textbf{左 Kan 扩张}，从而将导出函子理论直接纳入了一般范畴论框架。
 \end{remark}
 
 \begin{codemirror}[加性结构、线性映射与有限链复形同调的计算实现]
@@ -657,7 +657,7 @@ function matMul(A: number[][], B: number[][]): number[][] {
   );
 }
 
-// 高斯消元求矩阵秩 (精确适用于小整数/有理矩阵)
+// 浮点消元估计矩阵秩，例中的主元均为 ±1
 function matrixRank(M: number[][]): number {
   const A = M.map(r => r.slice());
   const rows = A.length, cols = rows ? A[0].length : 0;

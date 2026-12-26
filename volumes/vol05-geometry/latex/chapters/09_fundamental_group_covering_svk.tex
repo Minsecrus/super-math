@@ -1,7 +1,7 @@
 \chapter{基本群、覆叠空间与 Seifert--van Kampen 定理}\label{ch:9}
 
 \begin{intuition}[用回路的代数不可化约性探测拓扑空洞]
-微分几何用曲率张量刻画局部弯曲，却难以直接判别两个空间是否同胚或同伦等价：将环面 $T^2$ 连续压扁或拉伸，局部曲率剧变，但其一维“贯穿孔洞”的个数保持不变。基本群的构想是以基点 $x_0$ 为起止点发射闭合回路，按定端点连续形变（同伦）分类，再以回路首尾拼接赋予乘法结构。在四类核心标本上，这一代数量立即展现出清晰分层：球面 $S^2$ 上任何回路均可缩成一点，基本群平凡；圆周 $S^1$ 上回路的净缠绕圈数给出 $\pi_1(S^1)\iso\Z$；环面 $T^2=S^1\times S^1$ 的经纬回路相互可交换，给出 $\Z\oplus\Z$；而高维实射影空间 $\RP^n$（$n\ge 2$）虽然局部与 $S^n$ 同胚，却因对径粘合存在一条绕两圈方可缩的 $2$-挠回路，$\pi_1(\RP^n)\iso\Z/2$。更深一层，空间的所有连通覆叠空间与其基本群的子群之间存在一一反序对应，使几何展开化为纯粹的群论结构。
+微分几何用曲率张量刻画局部弯曲，却难以直接判别两个空间是否同胚或同伦等价：将环面 $T^2$ 连续压扁或拉伸，局部曲率剧变，但其一维“贯穿孔洞”的个数保持不变。基本群的构想是以基点 $x_0$ 为起止点发射闭合回路，按定端点连续形变（同伦）分类，再以回路首尾拼接赋予乘法结构。在四类核心标本上，这一代数量立即展现出清晰分层：球面 $S^2$ 上任何回路均可缩成一点，基本群平凡；圆周 $S^1$ 上回路的净缠绕圈数给出 $\pi_1(S^1)\iso\Z$；环面 $T^2=S^1\times S^1$ 的经纬回路相互可交换，给出 $\Z\oplus\Z$；而高维实射影空间 $\RP^n$（$n\ge 2$）虽然局部与 $S^n$ 同胚，却因对径粘合存在一条绕两圈方可缩的 $2$-挠回路，$\pi_1(\RP^n)\iso\Z/2$。更深一层，这些空间的带基点连通覆叠同构类与其基本群的子群之间存在一一反序对应，使几何展开化为纯粹的群论结构。
 \end{intuition}
 
 % ============================================================================
@@ -96,7 +96,7 @@
 
 \begin{lemma}[同伦提升性质]\label{lem:ch9-hlp}
 \idxtarget{idx:ch9-homotopy-lifting}%
-设 $p:\tilde X\to X$ 是覆叠映射，$F:Y\times I\to X$ 是连续映射，$\tilde F_0:Y\times\{0\}\to \tilde X$ 满足 $p\circ\tilde F_0=F|_{Y\times\{0\}}$。则存在唯一的连续映射 $\tilde F:Y\times I\to\tilde X$ 使得 $p\circ\tilde F=F$ 且 $\tilde F|_{Y\times\{0\}}=\tilde F_0$。
+设 $p:\tilde X\to X$ 是覆叠映射，$F:Y\times I\to X$ 是连续映射，连续映射 $\tilde F_0:Y\times\{0\}\to \tilde X$ 满足 $p\circ\tilde F_0=F|_{Y\times\{0\}}$。则存在唯一的连续映射 $\tilde F:Y\times I\to\tilde X$ 使得 $p\circ\tilde F=F$ 且 $\tilde F|_{Y\times\{0\}}=\tilde F_0$。
 \end{lemma}
 
 \begin{proof}
@@ -114,7 +114,7 @@
 \end{theorem}
 
 \begin{proof}
-考虑指数映射 $p:\R\to S^1$，$p(s)=e^{2\pi i s}$。对 $S^1$ 上任意真开弧 $U$，$p^{-1}(U)$ 为一族长度为 $\Len(U)/(2\pi)<1$ 的不交开区间之并，每段被 $p$ 同胚映至 $U$，故 $p$ 是覆叠映射，且 $p^{-1}(1)=\Z$。
+考虑指数映射 $p:\R\to S^1$，$p(s)=e^{2\pi i s}$。对 $S^1$ 上任意长度小于 $2\pi$ 的开弧 $U$，$p^{-1}(U)$ 为一族长度为 $\Len(U)/(2\pi)<1$ 的不交开区间之并，每段被 $p$ 同胚映至 $U$，故 $p$ 是覆叠映射，且 $p^{-1}(1)=\Z$。
 
 显然 $\Phi$ 为同态：$\tilde\omega_n(s)=ns$ 是 $\omega_n$ 从 $0$ 出发的提升，且 $\omega_m\cdot\omega_n$ 从 $0$ 出发的提升终点为 $m+n$。对任意回路 $f:I\to S^1$（$f(0)=f(1)=1$），由引理~\ref{lem:ch9-hlp} 存在唯一提升 $\tilde f:I\to\R$ 满足 $\tilde f(0)=0$。因 $p(\tilde f(1))=f(1)=1$，存在整数 $n=\tilde f(1)\in\Z$。在凸空间 $\R$ 中，$\tilde f$ 与 $\tilde\omega_n$ 经线性同伦 $(1-t)\tilde f(s)+t\tilde\omega_n(s)$ 定端点同伦；与 $p$ 复合得 $f\eqv\omega_n$，故 $\Phi$ 满射。
 
@@ -138,7 +138,7 @@
 \]
 随 $r$ 连续变化，$f_r$ 与常回路 $f_0\equiv 1$ 同伦，故 $[f_r]=0\in\pi_1(S^1,1)$。取充分大的 $r>\max(1,|a_1|+\cdots+|a_n|)$，则 $|z|=r$ 上有 $|z^n|>|a_1 z^{n-1}+\cdots+a_n|$，故 $P_t(z)=z^n+t(a_1 z^{n-1}+\cdots+a_n)$（$t\in I$）在圆周 $|z|=r$ 上无零点。以 $P_t$ 替换 $P$ 给出 $f_r$ 到 $\omega_n(s)=e^{2\pi i n s}$ 的同伦。由定理~\ref{thm:ch9-pi1-s1}，$n[\omega_1]=[\omega_n]=[f_r]=0$，迫使 $n=0$，矛盾。
 
-(2) 反设对一切 $x\in D^2$ 均有 $h(x)\ne x$。作从 $h(x)$ 出发过 $x$ 的射线，记其与 $\partial D^2=S^1$ 的唯一交点为 $r(x)$。则 $r:D^2\to S^1$ 连续且满足 $r\circ i=\id_{S^1}$（$i:S^1\into D^2$ 为包含），即 $r$ 为收缩映射。取基本群函子得 $r_*\circ i_*=\id_{\pi_1(S^1)}$；然 $D^2$ 凸故 $\pi_1(D^2)=0$，导出 $\id_\Z$ 分解通过零群，矛盾。
+(2) 反设对一切 $x\in D^2$ 均有 $h(x)\ne x$。从 $x$ 沿 $x-h(x)$ 方向作射线，记其与 $\partial D^2=S^1$ 的唯一交点为 $r(x)$。则 $r:D^2\to S^1$ 连续且满足 $r\circ i=\id_{S^1}$（$i:S^1\into D^2$ 为包含），即 $r$ 为收缩映射。取基本群函子得 $r_*\circ i_*=\id_{\pi_1(S^1)}$；然 $D^2$ 凸故 $\pi_1(D^2)=0$，导出 $\id_\Z$ 分解通过零群，矛盾。
 
 (3) 反设对一切 $x\in S^2$ 有 $f(x)\ne f(-x)$，定义奇映射 $g:S^2\to S^1$ 为 $g(x)=\frac{f(x)-f(-x)}{|f(x)-f(-x)|}$，满足 $g(-x)=-g(x)$。取赤道回路 $\eta(s)=(\cos 2\pi s,\sin 2\pi s,0)$，令 $h=g\circ\eta:I\to S^1$，则对 $s\in[0,1/2]$ 有 $h(s+1/2)=-h(s)$。取 $h$ 到 $\R$ 的连续提升 $\tilde h$，于是 $\tilde h(s+1/2)-\tilde h(s)=q(s)/2$，其中 $q(s)$ 取奇整数值且关于 $s\in[0,1/2]$ 连续，故 $q(s)\equiv q$ 为常奇数。于是 $\tilde h(1)-\tilde h(0)=(\tilde h(1)-\tilde h(1/2))+(\tilde h(1/2)-\tilde h(0))=q\ne 0$，表明 $[h]\ne 0\in\pi_1(S^1)$。但赤道 $\eta$ 在 $S^2$ 内经北半球显式收缩至北极点（例如 $H(s,t)=(\cos\tfrac{\pi t}{2}\cos 2\pi s,\cos\tfrac{\pi t}{2}\sin 2\pi s,\sin\tfrac{\pi t}{2})$），故 $h=g\circ\eta$ 在 $S^1$ 中零伦，矛盾。
 \end{proof}
@@ -184,7 +184,7 @@
 (2) 令 $A=\{y\in Y:\tilde f_1(y)=\tilde f_2(y)\}$。对任意 $y\in Y$，取 $f(y)$ 的均匀覆叠开邻域 $U$ 及分别含 $\tilde f_1(y),\tilde f_2(y)$ 的叶 $\tilde U_1,\tilde U_2$，再取邻域 $N\ni y$ 使 $\tilde f_i(N)\subseteq\tilde U_i$。若 $y\in A$，则 $\tilde U_1=\tilde U_2$，由 $p|_{\tilde U_1}$ 单射得 $N\subseteq A$；若 $y\notin A$，则 $\tilde U_1\cap\tilde U_2=\emptyset$，故 $N\cap A=\emptyset$。于是 $A$ 在连通空间 $Y$ 中既开又闭且非空，必有 $A=Y$。
 \end{proof}
 
-若覆叠空间 $\tilde X$ 单连通，则由定理~\ref{thm:ch9-lifting-criterion} 它能覆叠 $X$ 的任意其他连通覆叠空间，故称其为 $X$ 的\term{万有覆叠空间}\idxtarget{idx:ch9-universal-cover}。万有覆叠的存在需要一项精确的局部拓扑条件：称 $X$ \term{半局部单连通}\idxtarget{idx:ch9-semilocally-simply-connected}，若每一点 $x\in X$ 均有邻域 $U$ 使包含诱导同态 $\pi_1(U,x)\to\pi_1(X,x)$ 为零同态（注意不要求 $U$ 自身单连通，只要求 $U$ 中回路能在整个 $X$ 中缩为一点）。
+当 $X$ 局部道路连通时，若覆叠空间 $\tilde X$ 单连通，则由定理~\ref{thm:ch9-lifting-criterion} 它能覆叠 $X$ 的任意其他连通覆叠空间，故称其为 $X$ 的\term{万有覆叠空间}\idxtarget{idx:ch9-universal-cover}。万有覆叠的存在需要一项精确的局部拓扑条件：称 $X$ \term{半局部单连通}\idxtarget{idx:ch9-semilocally-simply-connected}，若每一点 $x\in X$ 均有邻域 $U$ 使包含诱导同态 $\pi_1(U,x)\to\pi_1(X,x)$ 为零同态（注意不要求 $U$ 自身单连通，只要求 $U$ 中回路能在整个 $X$ 中缩为一点）。
 
 \begin{theorem}[万有覆叠与子群覆叠的存在性]\label{thm:ch9-univ-exist}
 设 $X$ 道路连通、局部道路连通且半局部单连通。则对基点 $x_0\in X$ 与任意子群 $H\le \pi_1(X,x_0)$，存在道路连通覆叠空间 $p_H:(X_H,\tilde x_0)\to(X,x_0)$ 满足 $(p_H)_*\pi_1(X_H,\tilde x_0)=H$。特别地，取 $H=\{1\}$ 给出万有覆叠空间 $p:\tilde X\to X$。
@@ -251,15 +251,15 @@
 \end{itemize}
 \end{example}
 
-\begin{masterbox}[拓扑 Galois 对应与域扩张、余单子的跨卷统一]
-定理~\ref{thm:ch9-classification} 并非偶然借用“Galois”之名。对比卷四第~7 章的域扩张 Galois 理论：对有限 Galois 扩张 $L/K$，中间域 $K\subseteq E\subseteq L$ 与 $\mathrm{Gal}(L/K)$ 的子群一一反序对应，正规子群对应正规子扩张；在拓扑端，对半局部单连通空间 $X$，万有覆叠 $\tilde X\to X$ 扮演代数闭包/分裂域角色，中间连通覆叠 $\tilde X\to X_H\to X$ 与 $\pi_1(X,x_0)$ 的子群反序对应，正规子群对应覆叠变换群传递的正规覆叠。
+\begin{masterbox}[拓扑 Galois 对应与域扩张、单子]
+定理~\ref{thm:ch9-classification} 与卷四第~7 章的域扩张 Galois 理论互相呼应。对有限 Galois 扩张 $L/K$，中间域 $K\subseteq E\subseteq L$ 与 $\mathrm{Gal}(L/K)$ 的子群反序对应，正规子群对应正规子扩张。在上述定理的条件下，固定万有覆叠 $\tilde X\to X$ 及基点，子群 $H\le G=\pi_1(X,x_0)$ 给出中间覆叠 $\tilde X\to X_H\to X$。若 $H\le H'$，则 $X_H$ 覆叠 $X_{H'}$，正规子群对应正规覆叠。
 
-从范畴论视角（卷一第~7 章单子与余单子理论）看，记 $G=\pi_1(X,x_0)$，纤维函子
+从范畴论视角看（卷一第~7 章），把空覆叠也计入 $\mathbf{Cov}(X)$，道路提升给出右作用 $\tilde x\cdot[g]=\tilde g(1)$，从而有范畴等价
 \[
-  \operatorname{Fib}_{x_0}:\mathbf{Cov}(X)\xrightarrow{\;\sim\;}G\text{-}\Set,
-  \qquad (p:\tilde X\to X)\longmapsto p^{-1}(x_0)
+  \mathbf{Cov}(X)\xrightarrow{\;\sim\;}\Set\text{-}G,
+  \qquad (p:\tilde X\to X)\longmapsto p^{-1}(x_0).
 \]
-将（含不连通的）覆叠空间范畴等价地映为 $G$ 的右作用集合范畴（路径提升赋予单值化作用 $\tilde x\cdot[g]=\tilde g(1)$），后者与 $\Set$ 上单子 $G\times(-)$ 的 Eilenberg--Moore 代数范畴等价（纤维函子 $\operatorname{Fib}_{x_0}$ 由此具有单子性）：连通覆叠对应传递 $G$-集，基点选定给出稳定子群 $H$，商映射 $\tilde X\to \tilde X/H$ 对应轨空间分解。Grothendieck 正是将纤维函子的自同构群抽象为平展基本群，统一了代数数论与代数拓扑。
+连通覆叠对应传递右 $G$-集，选定基点后其纤维可写为 $H\backslash G$。右 $G$-集正是 $\Set$ 上单子 $(-)\times G$ 的 Eilenberg--Moore 代数，故忘掉作用后的集合值纤维函子具有单子性。Grothendieck 通过有限平展覆叠的纤维函子自同构群定义平展基本群，将这一思路引入代数几何。
 \end{masterbox}
 
 % ============================================================================
@@ -328,11 +328,9 @@
 \end{proposition}
 
 \begin{proof}
-为使开集含同一基点，先把 $Y$ 扩大为与之同伦等价的空间 $Z$：对每个 $\alpha$ 取矩形带 $S_\alpha=I\times I$，将下边 $I\times\{0\}$ 沿 $\gamma_\alpha$ 粘到 $X$，将右边 $\{1\}\times I$ 粘到 $D^2_\alpha$ 中从边界点 $1$ 出发的一段径向弧上，并将全部左边 $\{0\}\times I$ 粘成同一线段 $L$（其下端为 $x_0$）。各带的上边不粘任何东西，故 $Z$ 形变收缩回 $Y$。取 $L$ 内一点 $z_0$ 为基点（沿 $L$ 与 $x_0$ 相连），在每个开胞腔 $\operatorname{int}(D^2_\alpha)$ 中取不在 $S_\alpha$ 上的点 $y_\alpha$，令
-\[
-  A=Z\setminus\textstyle\bigcup_\alpha\{y_\alpha\},\qquad B=Z\setminus X.
-\]
-二者都是含 $z_0$ 的道路连通开集：$A$ 形变收缩到 $X$（先把各 $D^2_\alpha\setminus\{y_\alpha\}$ 自 $y_\alpha$ 径向推到边界，再把各带连同 $L$ 压向其下边与右边）；$B$ 由各开胞腔与去掉下边的带组成，可缩。$A\cap B$ 被开集 $A_\alpha=(A\cap B)\setminus\bigcup_{\beta\ne\alpha}\operatorname{int}(D^2_\beta)$ 覆盖：每个 $A_\alpha$ 形变收缩到 $\operatorname{int}(D^2_\alpha)$ 中绕 $y_\alpha$ 的一个小圆周经 $S_\alpha$ 与 $L$ 相连之并，而任意多个 $A_\alpha$ 之交形变收缩到各带之并（可缩）。由定理~\ref{thm:ch9-svk}，$\pi_1(A\cap B,z_0)$ 由这些绕 $y_\alpha$ 的回路生成；把小圆周在 $D^2_\alpha\setminus\{y_\alpha\}$ 中径向推到边界、把带上的道路推到 $L\cup\gamma_\alpha$ 上，可见该回路在 $A$ 中同伦于 $r_\alpha$（经 $L$ 平移基点）。再对 $Z=A\cup B$ 应用定理~\ref{thm:ch9-svk}：因 $\pi_1(B)=0$，$\pi_1(Z)$ 是 $\pi_1(A)\iso\pi_1(X,x_0)$ 模去 $\pi_1(A\cap B)$ 之像所生成的正规子群，即 $\pi_1(Y,x_0)\iso\pi_1(Z)\iso\pi_1(X,x_0)/\langle\!\langle [r_\alpha]\rangle\!\rangle$，且此同构由包含 $X\into Y$ 诱导。
+先附着一个胞腔 $D^2_\alpha$，取开覆盖 $A=Y\setminus\{0_\alpha\}$、$B=\operatorname{int}(D^2_\alpha)$。其中 $A$ 沿半径形变收缩到 $X$，$B$ 可缩，$A\cap B$ 是穿孔开圆盘。以正实半径上的一点为基点，交集的基本群由绕圆心一周的回路生成。经径向收缩并沿 $\gamma_\alpha$ 变换基点，该生成元在 $\pi_1(X,x_0)$ 中的像正是 $[r_\alpha]$。由定理~\ref{thm:ch9-svk}，包含诱导的同态满射，其核为 $[r_\alpha]$ 的正规闭包。逐个附着即得有限族的结论。
+
+一般情形下，$Y$ 的任一紧子集只能遇到有限多个开胞腔。否则从它遇到的每个开胞腔中各选一点，所得无限点集及其任意子集在 $X\sqcup\bigsqcup_\alpha D^2_\alpha$ 中的原像都是闭集，因而在 $Y$ 中构成闭离散子空间，与紧性矛盾。于是每条回路及每个回路同伦都落在 $X$ 附着有限个胞腔所得的子空间内，结论随即由有限情形推出。
 \end{proof}
 
 \begin{example}[闭曲面与环面纽结补空间的基本群]\label{ex:ch9-surfaces-knots}
@@ -347,7 +345,7 @@
     \pi_1(N_k)\iso\bigl\langle c_1,\dots,c_k\;\big|\;c_1^2c_2^2\cdots c_k^2=1\bigr\rangle.
   \]
   取 $k=1$ 给出 $\pi_1(\RP^2)\iso\langle c_1\mid c_1^2=1\rangle\iso\Z/2$；取 $k=2$ 给出 Klein 瓶 $K=N_2$，其标准矩形粘合字 $aba^{-1}b=1$ 经变量代换 $c_1=a, c_2=a^{-1}b$ 与 $c_1^2c_2^2=1$ 同构。$N_k$ 的阿贝尔化为 $\Z^{k-1}\oplus\Z/2$，含 $2$-挠，故与所有 $\Sigma_g$ 均不同伦等价。
-  \item \textbf{$(p,q)$-环面纽结补空间}：设正整数 $p,q$ 互素，环面纽结 $K_{p,q}\subset T^2\subset\R^3\subset S^3$ 为嵌入 $z\mapsto(z^p,z^q)$ 的像。在 $S^3=\R^3\cup\{\infty\}$ 中添加无穷远点开球 $B$（$B\cap(\R^3\setminus K_{p,q})\cong S^2\times\R$ 单连通），故 $\pi_1(\R^3\setminus K_{p,q})\iso\pi_1(S^3\setminus K_{p,q})$。将 $S^3=\partial(D^2\times D^2)=(S^1\times D^2)\cup(D^2\times S^1)$ 拆为两个实心环面，纽结 $K_{p,q}$ 在两者交界环面 $T^2$ 上沿经纬分别绕 $p,q$ 圈。在第一实心环面中沿每个子午盘径向推离 $K_{p,q}$ 的 $p$ 个交点，使 $(S^1\times D^2)\setminus K_{p,q}$ 形变收缩到映射柱 $X_p$（由 $S^1\times[0,1/2]$ 沿 $(z,0)\sim(e^{2\pi i/p}z,0)$ 商得，形变收缩至中心圆周 $S^1$）；同理第二实心环面补集形变收缩至映射柱 $X_q$，二者交集 $X_p\cap X_q=S^1\times\{1/2\}$ 的生成元分别映至 $\pi_1(X_p)\iso\Z$ 的 $p$ 倍与 $\pi_1(X_q)\iso\Z$ 的 $q$ 倍。由定理~\ref{thm:ch9-svk} 得
+  \item \textbf{$(p,q)$-环面纽结补空间}：设正整数 $p,q$ 互素，环面纽结 $K_{p,q}\subset T^2\subset\R^3\subset S^3$ 为嵌入 $z\mapsto(z^p,z^q)$ 的像。在 $S^3=\R^3\cup\{\infty\}$ 中添加无穷远点开球 $B$（$B\cap(\R^3\setminus K_{p,q})\cong S^2\times\R$ 单连通），故 $\pi_1(\R^3\setminus K_{p,q})\iso\pi_1(S^3\setminus K_{p,q})$。将 $S^3=\partial(D^2\times D^2)=(S^1\times D^2)\cup(D^2\times S^1)$ 拆为两个实心环面，纽结 $K_{p,q}$ 在两者交界环面 $T^2$ 上沿经纬分别绕 $p,q$ 圈。在补空间内，沿公共边界 $T^2\setminus K_{p,q}$ 的双侧领邻域把两侧略微加厚，得到开覆盖 $U,V$。两侧各自沿子午盘半径形变收缩到核心圆周，而 $U\cap V$ 形变收缩到开环带 $T^2\setminus K_{p,q}$。环带的核心曲线平行于纽结，在两侧核心圆周上的投影次数分别为 $p,q$，故其基本群生成元分别映为 $a^p$ 与 $b^q$。由定理~\ref{thm:ch9-svk} 得
   \begin{equation}\label{eq:ch9-torus-knot}
     \pi_1(\R^3\setminus K_{p,q})\iso\langle a,b\mid a^p=b^q\rangle.
   \end{equation}

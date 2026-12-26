@@ -96,8 +96,15 @@ Hoeffding 指数速率 $0.1250$ 严格弱于精确 Sanov 速率 $0.1308$：将 $
     = \inf_{u \in \R} \frac{1}{2}\bigl(s + u^2 - 1 - \ln s\bigr)
     = \frac{1}{2}(s - 1 - \ln s),
   \]
-  同样在 $u = 0$ 处取最小，与 $\chi_n^2/n$ 具有完全相同的速率函数（源于 $n\widehat{\sigma}_n^2 \sim \chi_{n-1}^2$ 仅损失一个自由度，在速度 $n$ 下指数等价）。
+  同样在 $u = 0$ 处取最小。
 \end{enumerate}
+两个统计量的速率函数相同，但它们在同一样本上的差为 $\bar X_n^2$。由 $\sqrt n\,\bar X_n\sim\mathcal N(0,1)$ 及高斯尾渐近，对任意 $\delta>0$ 有
+\[
+  \lim_{n\to\infty}\frac{1}{n}\ln\Prob\!\left(\frac{\chi_n^2}{n}-\widehat{\sigma}_n^2>\delta\right)
+  =\lim_{n\to\infty}\frac{1}{n}\ln\bigl(2\Phi(-\sqrt{n\delta})\bigr)
+  =-\frac{\delta}{2}.
+\]
+因此它们在速度 $n$ 下不满足 \eqref{eq:ch7-exp-equiv} 的指数等价条件。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch7-4}]
@@ -114,7 +121,7 @@ Hoeffding 指数速率 $0.1250$ 严格弱于精确 Sanov 速率 $0.1308$：将 $
   = \theta^* a - \Lambda(\theta^*)
   = \Lambda^*(a)
 \]
-（因 $\Lambda$ 凸且 $\Lambda'(\theta^*) = a$）。现任取 $\nu \in \Gamma_a$ 使 $D_{\KL}(\nu \,\|\, \mu) < \infty$。因为 $\Lambda(\pm\eta) < \infty$（某 $\eta > 0$），由变分公式 \eqref{eq:ch7-dv-kl} 施于 $\pm\eta x$ 的截断极限可知 $\int |x|\,\dd\nu < \infty$。又因 $\nu \ll \mu$ 且密度 $e^{\theta^* x - \Lambda(\theta^*)} > 0$ 处处严格为正，有 $\nu \ll \nu^*$ 及链式法则 $\frac{\dd\nu}{\dd\mu}(x) = \frac{\dd\nu}{\dd\nu^*}(x)\,e^{\theta^* x - \Lambda(\theta^*)}$。代入相对熵定义并利用 $\theta^* > 0$ 与 $\int x\,\dd\nu \ge a$：
+（因 $\Lambda$ 凸且 $\Lambda'(\theta^*) = a$）。任取 $\nu \in \Gamma_a$ 使 $D_{\KL}(\nu \,\|\, \mu) < \infty$。因 $\nu \ll \mu$ 且倾斜密度处处为正，有 $\nu \ll \nu^*$ 及链式法则 $\frac{\dd\nu}{\dd\mu}(x) = \frac{\dd\nu}{\dd\nu^*}(x)\,e^{\theta^* x - \Lambda(\theta^*)}$。代入相对熵定义并利用 $\theta^* > 0$ 与 $\int x\,\dd\nu \ge a$：
 \begin{align*}
   D_{\KL}(\nu \,\|\, \mu)
   &= \int_\R \ln\!\left(\frac{\dd\nu}{\dd\nu^*}\right)\dd\nu + \theta^*\int_\R x\,\dd\nu - \Lambda(\theta^*) \\
@@ -126,7 +133,18 @@ Hoeffding 指数速率 $0.1250$ 严格弱于精确 Sanov 速率 $0.1308$：将 $
 
 (b) 先设 $\mu$ 具有紧支集 $[-M, M]$。此时坐标函数 $x \mapsto x$ 属于 $C_b([-M, M])$，故 $\Gamma_a$ 在 $\mathcal{P}([-M, M])$ 弱拓扑下为闭凸集。由于 $\theta^* \in \mathcal{D}_\Lambda^\circ$ 且 $\Lambda'(\theta^*) = a > \mu_0$，存在比 $\theta^*$ 略大的 $\theta_k \downarrow \theta^*$ 使 $\nu_{\theta_k} \in \Gamma_a^\circ$ 且 $D_{\KL}(\nu_{\theta_k}\,\|\,\mu) = \Lambda^*(\Lambda'(\theta_k)) \to \Lambda^*(a)$，满足正则条件 $\inf_{\Gamma_a^\circ} D_{\KL} = \inf_{\Gamma_a} D_{\KL}$。由命题~\ref{prop:ch7-gibbs-conditioning}(2)（取 $k = 1$）立即得在条件 $\{\bar{X}_n \ge a\}$ 下，$X_1$ 的条件分布弱收敛至唯一 $I$-投影 $\nu^*$。
 
-对满足指数矩条件的一般无界分布 $\mu$，因 $x \mapsto x$ 无界而不具弱连续性，可将 $\mathcal{P}(\R)$ 赋予同时使 $C_b(\R)$ 与线性函数 $x \mapsto x$ 连续的加权弱拓扑（或利用截断变量 $X_i^{(M)} \coloneqq X_i \mathbf{1}_{\{|X_i| \le M\}}$ 结合指数紧性证其满足带线性泛函连续性的 Sanov 原理，再套用与上述完全相同的条件 LDP 与可交换性论证），同样得出 $\Law(X_1 \mid \bar{X}_n \ge a) \Rightarrow \nu^*$。
+一般情形下，记 $P_n\coloneqq\mu^{\otimes n}$、$Q_n\coloneqq(\nu^*)^{\otimes n}$、$A_n\coloneqq\{\bar X_n\ge a\}$。由 Cram\'er 定理~\ref{thm:ch19-cramer-ldp}，$P_n(A_n)=e^{-n\Lambda^*(a)+o(n)}$。在 $A_n$ 上，换回原测度的密度满足
+\[
+  \frac{\dd P_n}{\dd Q_n}
+  =\exp\!\bigl(-n\theta^*\bar X_n+n\Lambda(\theta^*)\bigr)
+  \le e^{-n\Lambda^*(a)}.
+\]
+因此对任意事件 $B$，有 $P_n(B\mid A_n)\le e^{o(n)}Q_n(B)$。任取实值 $f\in C_b(\R)$，记 $L_n(f)\coloneqq n^{-1}\sum_{i=1}^n f(X_i)$。在 $Q_n$ 下应用 Hoeffding 不等式 \eqref{eq:ch15-hoeffding}，对任意 $\delta>0$ 存在 $c>0$ 使
+\[
+  P_n\!\left(\left|L_n(f)-\int f\,\dd\nu^*\right|>\delta\,\middle|\,A_n\right)
+  \le 2e^{-cn+o(n)}\longrightarrow 0.
+\]
+由于 $f$ 有界，条件期望也收敛。再由 $A_n$ 在样本置换下不变，$\E_{P_n}[f(X_1)\mid A_n]=\E_{P_n}[L_n(f)\mid A_n]\to\int f\,\dd\nu^*$，即 $\Law(X_1\mid A_n)\Rightarrow\nu^*$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch7-5}]
@@ -227,9 +245,9 @@ for eps in eps_list:
 
 # 检验最小噪声下的指数分布直方图误差与 Kramers 对数斜率
 z = last_tau / np.mean(last_tau)
-cnt, ed = np.histogram(z, bins=16, range=(0.0, 4.0), density=True)
-xc = 0.5 * (ed[:-1] + ed[1:])
-l1_exp = float(np.sum(np.abs(cnt - np.exp(-xc)) * np.diff(ed)))
+ed = np.r_[np.linspace(0.0, 4.0, 17), np.inf]
+cnt, _ = np.histogram(z, bins=ed)
+l1_exp = float(np.sum(np.abs(cnt / len(z) + np.diff(np.exp(-ed)))))
 slope, _ = np.polyfit(1.0 / np.array(eps_list), np.log(means), 1)
 assert abs(slope - 0.25) < 0.025 and l1_exp < 0.15
 print(f"slope={slope:.4f} (dV=0.2500) Exp(1) L1={l1_exp:.3f}")
@@ -241,7 +259,7 @@ e=0.100: E= 71.0 ODE= 66.3 Kr= 54.1 CV=0.93 KS=0.04
 e=0.080: E=121.9 ODE=120.0 Kr=101.1 CV=0.95 KS=0.04
 e=0.065: E=241.9 ODE=239.0 Kr=208.0 CV=0.96 KS=0.04
 e=0.055: E=487.3 ODE=469.1 Kr=418.5 CV=0.94 KS=0.03
-slope=0.2359 (dV=0.2500) Exp(1) L1=0.090
+slope=0.2359 (dV=0.2500) Exp(1) L1=0.098
 \end{verbatim}
-定量结果从三个层面印证了定理~\ref{thm:ch7-quasipotential-kramers}(3)：(1) 各噪声水平下的模拟平均逃逸时间与精确一维后向 ODE 数值解高度吻合（相对误差仅 $1\%$--$7\%$，在 $500$ 条样本的标准误以内），且随 $\varepsilon$ 减小逐步向一阶 Kramers 渐近公式收敛（二者之差源于 Laplace 展开的 $O(\varepsilon)$ 次阶修正）；(2) 在 $\varepsilon = 0.055$ 下，归一化逃逸时间 $\tau^\varepsilon / \widehat{\E}[\tau^\varepsilon]$ 的变异系数为 $0.94$（理论值 $1$）、KS 统计量仅 $0.03$、直方图与 $e^{-z}$ 密度的 $L^1$ 误差为 $0.090$，验证了亚稳态逃逸时间的渐近无记忆指数分布律；(3) 对 $\ln\widehat{\E}[\tau^\varepsilon]$ 关于 $1/\varepsilon$ 的线性回归斜率为 $0.2359$，逼近渐近理论势垒 $\Delta V = 0.2500$（略低约 $5.6\%$ 同样对应有限 $\varepsilon$ 处的次阶修正效应）。
+定量结果从三个层面印证了定理~\ref{thm:ch7-quasipotential-kramers}(3)：(1) 各噪声水平下的模拟平均逃逸时间与精确一维后向 ODE 数值解高度吻合（相对误差仅 $1\%$--$7\%$，均在约两个标准误以内），且随 $\varepsilon$ 减小逐步向一阶 Kramers 渐近公式收敛（二者之差源于 Laplace 展开的 $O(\varepsilon)$ 次阶修正）；(2) 在 $\varepsilon = 0.055$ 下，归一化逃逸时间 $\tau^\varepsilon / \widehat{\E}[\tau^\varepsilon]$ 的变异系数为 $0.94$（理论值 $1$）、KS 统计量仅 $0.03$、包含尾箱在内的经验分箱频率与指数分布各箱概率之 $\ell^1$ 距离为 $0.098$，验证了亚稳态逃逸时间的渐近无记忆指数分布律；(3) 对 $\ln\widehat{\E}[\tau^\varepsilon]$ 关于 $1/\varepsilon$ 的线性回归斜率为 $0.2359$，逼近渐近理论势垒 $\Delta V = 0.2500$（略低约 $5.6\%$ 同样对应有限 $\varepsilon$ 处的次阶修正效应）。
 \end{solution}

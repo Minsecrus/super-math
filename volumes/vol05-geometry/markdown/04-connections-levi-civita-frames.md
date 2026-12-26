@@ -261,7 +261,7 @@ $$
 >   T_E F \coloneqq (\nabla^M_{E^v} F^v)^h + (\nabla^M_{E^v} F^h)^v.
 > $$
 
-注意 $T \equiv 0$ 等价于每根纤维均为全测地子流形，而 $A \equiv 0$ 等价于水平分布 $\mathcal{H}$ 对合；当且仅当 $A \equiv 0$ 且 $T \equiv 0$ 同时成立时，$(M, g_M)$ 局部等距于黎曼乘积。
+注意 $T \equiv 0$ 等价于每根纤维均为全测地子流形，而 $A \equiv 0$ 等价于水平分布 $\mathcal{H}$ 对合；$A \equiv T \equiv 0$ 当且仅当 $\pi$ 局部为黎曼乘积到第一因子的投影。
 
 > [!IMPORTANT] 定理 4.11（O'Neill 黎曼淹没曲率公式）
 > 设 $\pi : (M, g_M) \to (B, g_B)$ 为黎曼淹没，$X, Y \in {\mathfrak{X}}(B)$ 为局部标准正交向量场，$\tilde X, \tilde Y$ 为其基本水平提升。则：
@@ -412,7 +412,7 @@ $$
 > 3. 沿用第 9 章基本群的道路拼接约定（$[\gamma_1][\gamma_2] = [\gamma_1 \cdot \gamma_2]$ 表示先沿 $\gamma_1$ 再沿 $\gamma_2$），将闭环同伦类 $[\gamma] \in \pi_1(M, p)$ 映到陪集 $P_\gamma^{-1} \operatorname{Hol}^0_p(M, g)$，诱导出满群同态 $\pi_1(M, p) \twoheadrightarrow \operatorname{Hol}_p(M, g) / \operatorname{Hol}^0_p(M, g)$；
 > 4. （完整原理）$M$ 上整体平行的张量场（$\nabla S = 0$）与 $T_p M$ 上在 $\operatorname{Hol}_p(M, g)$ 作用下不变的代数张量一一对应。
 
-**证明.** (1) 按道路拼接约定（$\gamma_1 \cdot \gamma_2$ 先沿 $\gamma_1$ 再沿 $\gamma_2$），平行移动满足 $P_{\gamma_1 \cdot \gamma_2} = P_{\gamma_2} \circ P_{\gamma_1}$，逆行闭环 $\gamma^{-1}(t) = \gamma(1-t)$ 对应 $P_\gamma^{-1}$，故 $\operatorname{Hol}_p$ 成群；对零伦闭环 $\gamma$，沿同伦缩点族 $\gamma_s$ 的平行移动 $P_{\gamma_s} \in \mathrm{O}(T_p M)$ 连续连接 $P_\gamma$ 与 $\mathrm{id}$，故 $\det P_\gamma = +1$ 且 $\operatorname{Hol}^0_p \subset \mathrm{SO}(T_p M)$；又对任意闭环 $\beta$ 与零伦闭环 $\gamma$，共轭闭环 $\beta^{-1} \cdot \gamma \cdot \beta$ 仍零伦且对应 $P_\beta \circ P_\gamma \circ P_\beta^{-1} \in \operatorname{Hol}^0_p$，故 $\operatorname{Hol}^0_p \trianglelefteq \operatorname{Hol}_p$。
+**证明.** (1) 按道路拼接约定（$\gamma_1 \cdot \gamma_2$ 先沿 $\gamma_1$ 再沿 $\gamma_2$），平行移动满足 $P_{\gamma_1 \cdot \gamma_2} = P_{\gamma_2} \circ P_{\gamma_1}$，逆行闭环 $\gamma^{-1}(t) = \gamma(1-t)$ 对应 $P_\gamma^{-1}$，故 $\operatorname{Hol}_p$ 成群；对零伦闭环 $\gamma$，沿填充 $\gamma$ 的圆盘拉回切丛，所得丛在圆盘上平凡，故平行标架沿边界连续移动一周后定向不变，因此 $\det P_\gamma = +1$ 且 $\operatorname{Hol}^0_p \subset \mathrm{SO}(T_p M)$；又对任意闭环 $\beta$ 与零伦闭环 $\gamma$，共轭闭环 $\beta^{-1} \cdot \gamma \cdot \beta$ 仍零伦且对应 $P_\beta \circ P_\gamma \circ P_\beta^{-1} \in \operatorname{Hol}^0_p$，故 $\operatorname{Hol}^0_p \trianglelefteq \operatorname{Hol}_p$。
 (2) 若 $\gamma'$ 为 $q$ 处闭环，则 $\delta \cdot \gamma' \cdot \delta^{-1}$ 为 $p$ 处闭环，且 $P_{\delta \cdot \gamma' \cdot \delta^{-1}} = P_\delta^{-1} \circ P_{\gamma'} \circ P_\delta$（反之对 $p$ 处闭环 $\gamma$ 取 $\delta^{-1} \cdot \gamma \cdot \delta$ 即得双向包含）。
 (3) 若 $\gamma_1 \simeq \gamma_2$（保基点同伦），则 $\gamma_1^{-1} \cdot \gamma_2$ 零伦，故 $P_{\gamma_2} P_{\gamma_1}^{-1} = P_{\gamma_1^{-1} \cdot \gamma_2} \in \operatorname{Hol}^0_p$，从而 $P_{\gamma_1}^{-1} \operatorname{Hol}^0_p = P_{\gamma_2}^{-1} \operatorname{Hol}^0_p$；又由 $P_{\gamma_1 \cdot \gamma_2}^{-1} = (P_{\gamma_2} \circ P_{\gamma_1})^{-1} = P_{\gamma_1}^{-1} \circ P_{\gamma_2}^{-1}$ 及 $\operatorname{Hol}^0_p \trianglelefteq \operatorname{Hol}_p$ 知该映射为满群同态。
 (4) 若 $\nabla S = 0$，则 $S$ 沿一切曲线平行，从而 $S_p$ 为 $\operatorname{Hol}_p$-不变；反之给定 $\operatorname{Hol}_p$-不变张量 $S_p$，对任一点 $q$ 沿路径 $\delta$ 定义 $S_q \coloneqq P_\delta(S_p)$，由不变性它与路径选取无关且满足 $\nabla S = 0$。 $\blacksquare$
@@ -504,8 +504,8 @@ $$
 
 本节用纯 `numpy`/`scipy`（`solve_ivp`）完成三项黎曼几何核心数值验证（在开源几何计算生态中，诸如 `Geomstats` 等库亦提供了同款指数映射与平行移动接口，这里从第一性原理直接数值积分测地与平行移动 ODE）：
 
-1. **球面 $S^2$ 测地线**：由 $g = \mathrm{d}\varphi^2 + \sin^2\varphi\,\mathrm{d}\psi^2$ 与式 (4.5) 算得仅有两个非零 Christoffel 符号 $\Gamma^\varphi_{\psi\psi} = -\sin\varphi\cos\varphi$ 与 $\Gamma^\psi_{\varphi\psi} = \cot\varphi$。以单位初速积分 $t \in [0, 2\pi]$，检验大圆在 $t = 2\pi$ 闭合及速率守恒 $|\dot\gamma|_g \equiv 1$；
-2. **嵌入环面 $T^2 \subset {\mathbb{R}}^3$ 测地线**：参数 $(u,v)$（大半径 $R=2$、小半径 $r=1$）的诱导度规为 $g = (R+r\cos v)^2\mathrm{d} u^2 + r^2\mathrm{d} v^2$，非零 Christoffel 符号为 $\Gamma^u_{uv} = -\frac{r\sin v}{R+r\cos v}$ 与 $\Gamma^v_{uu} = \frac{(R+r\cos v)\sin v}{r}$。积分测地线并检验速率守恒与 Clairaut 守恒量 $(R+r\cos v)^2\dot u$；
+1. **球面 $S^2$ 测地线**：由 $g = \mathrm{d}\varphi^2 + \sin^2\varphi\,\mathrm{d}\psi^2$ 与式 (4.5) 算得仅有两类非零 Christoffel 符号 $\Gamma^\varphi_{\psi\psi} = -\sin\varphi\cos\varphi$ 与 $\Gamma^\psi_{\varphi\psi} = \Gamma^\psi_{\psi\varphi} = \cot\varphi$。以单位初速积分 $t \in [0, 2\pi]$，检验大圆在 $t = 2\pi$ 闭合及速率守恒 $|\dot\gamma|_g \equiv 1$；
+2. **嵌入环面 $T^2 \subset {\mathbb{R}}^3$ 测地线**：参数 $(u,v)$（大半径 $R=2$、小半径 $r=1$）的诱导度规为 $g = (R+r\cos v)^2\mathrm{d} u^2 + r^2\mathrm{d} v^2$，非零 Christoffel 符号为 $\Gamma^u_{uv} = \Gamma^u_{vu} = -\frac{r\sin v}{R+r\cos v}$ 与 $\Gamma^v_{uu} = \frac{(R+r\cos v)\sin v}{r}$。积分测地线并检验速率守恒与 Clairaut 守恒量 $(R+r\cos v)^2\dot u$；
 3. **球面八分体三角形完整角亏**：选取完全避开球坐标极点奇异性的正交八分体顶点 $P_1 = (\frac{1}{\sqrt{2}}, 0, \frac{1}{\sqrt{2}})$、$P_2 = (\frac{1}{\sqrt{2}}, 0, -\frac{1}{\sqrt{2}})$、$P_3 = (0, 1, 0)$（三边均为长 $\frac{\pi}{2}$ 的大圆弧，三个内角皆为 $\frac{\pi}{2}$，精确面积 $\operatorname{Area}(\triangle) = \frac{\pi}{2}$）。沿三条测地边联立求解测地 ODE 与平行移动方程 $\dot v^k + \Gamma^k_{ij}\dot\gamma^i v^j = 0$，检验回到 $P_1$ 后向量范数保持为 $1$ 且旋转角亏精确等于 $\frac{\pi}{2}$。
 
 ```python
@@ -607,7 +607,7 @@ print(f'Holonomy: norm={np.hypot(c1,c2):.12f}, '
 (b) 证明所有经线（$u = u_0$）以及外赤道（$v = 0$）、内赤道（$v = \pi$）均为测地线，而其余纬圈 $v = v_0 \notin \{0, \pi\}$ 都不是测地线；
 (c) 证明任意测地线均满足 Clairaut 第一积分 $(R + r\cos v)^2 \dot u = \text{const}$。
 3. **4.3** **[进阶]**  对二维旋转面或扭曲乘积度规 $g = \mathrm{d} r^2 + f(r)^2\mathrm{d}\theta^2$（$f(r) > 0$ 光滑），取标准正交余标架 $\theta^1 = \mathrm{d} r$、$\theta^2 = f(r)\mathrm{d}\theta$，用 Cartan 活动标架结构方程（定理 4.8）完整计算联络 $1$-形式 $\omega^1{}_2$、曲率 $2$-形式 $\Omega^1{}_2$ 及 Gauss 曲率公式 $K = -f''(r)/f(r)$，并分别代入 $f(r) = r, \sin r, \sinh r$ 回收 ${\mathbb{R}}^2, S^2, {\mathbb{H}}^2$ 的常曲率值。
-4. **4.4** **[进阶]**  设连通李群 $G$ 配备双不变黎曼度规 $g$（即左、右平移均为等距；对连通 $G$ 这等价于对任意左不变向量场 $X, Y, Z \in {\mathfrak{g}}$ 有反对称性 $g([X, Y], Z) + g(Y, [X, Z]) = 0$）。利用 Koszul 公式 (4.4) 证明：
+4. **4.4** **[进阶]**  设连通李群 $G$ 配备双不变黎曼度规 $g$（即左、右平移均为等距；在连通李群上，左不变度规同时右不变当且仅当对任意左不变向量场 $X, Y, Z \in {\mathfrak{g}}$ 有反对称性 $g([X, Y], Z) + g(Y, [X, Z]) = 0$）。利用 Koszul 公式 (4.4) 证明：
 (a) 对一切 $X, Y \in {\mathfrak{g}}$，Levi-Civita 联络满足 $\nabla_X Y = \frac{1}{2}[X, Y]$；
 (b) 过单位元 $e \in G$ 的测地线恰好是单参数子群 $\gamma(t) = \exp(tX)$；
 (c) 曲率算子满足 $R(X, Y)Z = -\frac{1}{4}[[X, Y], Z]$，对任意 $X, Y \in {\mathfrak{g}}$ 成立 $g(R(X, Y)Y, X) = \frac{1}{4}|[X, Y]|_g^2 \ge 0$；特别对标准正交向量对 $(X, Y)$，所张二维切平面的截面曲率为 $K(X, Y) = \frac{1}{4}|[X, Y]|_g^2 \ge 0$。

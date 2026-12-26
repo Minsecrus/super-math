@@ -243,7 +243,7 @@ H \coloneqq \tr_g \II = \sum_{i=1}^m \II(e_i, e_i) \in \Gamma(NM).
 \]
 因 $V$ 紧支于 $K$ 内部，由散度定理得 $\int_K \divv_M(V^\top)\,\dd V_g = 0$，且被积函数 $\langle V, H\rangle$ 在 $M\setminus K$ 上恒为零，积分区域可直接写作 $M$，即证~\eqref{eq:ch5-area-first}。
 
-(2) 对法向测地变分 $F_s(x) = \exp^{\bar M}_{F(x)}(s\phi(x)\nu(x))$，满足 $\bar\nabla_V V = 0$。记 $g_s$ 的平均曲率标量 $h(s) = \langle H_s, \nu_s \rangle$，由 (1) 知 $\frac{\dd}{\dd s}\Area_K(F_s) = -\int_K \langle \partial_s F_s, H_s \rangle\,\dd V_{g_s}$，再求导并在 $s=0$ 处利用 $H_0 = 0$ 与 $\supp\phi \subset K$ 得
+(2) 设变分的初速度为 $V=\phi\nu$。记 $F_s$ 的平均曲率标量 $h(s) = \langle H_s, \nu_s \rangle$，由 (1) 知 $\frac{\dd}{\dd s}\Area_K(F_s) = -\int_K \langle \partial_s F_s, H_s \rangle\,\dd V_{g_s}$，再求导并在 $s=0$ 处利用 $H_0 = 0$ 与 $\supp\phi \subset K$ 得
 \[
 \left.\frac{\dd^2}{\dd s^2}\right|_{s=0} \Area_K(F_s) = -\int_M \phi\, (\partial_s h|_0)\,\dd V_g.
 \]
@@ -455,7 +455,7 @@ D_{s_1} D_t \partial_t\alpha = D_t D_{s_1}\partial_t\alpha + R(\partial_{s_1}\al
 (2) 反设 $n$ 为奇数而 $M$ 不可定向。在所有反转定向的闭环中取极小化弧长的单位速闭测地线 $\gamma$。此时 $P_\gamma|_W \in \Orth(n-1)\setminus\SO(n-1)$ 的行列式为 $-1$；因 $n-1$ 为偶数且非实特征值成共轭对（乘积为正），实特征值 $\pm 1$ 之积必为 $-1$，故 $+1$ 必为特征值。同样取对应单位特征向量 $v_0$ 作平行变分，由上述计算立得矛盾。
 \end{proof}
 
-由 Synge 定理立即可见：偶维可定向非单连通流形（如 $T^2$、$S^1 \times S^3$）与奇维不可定向流形（如 $\RP^2 \times S^1$）均不可能承载任何处处 $K > 0$ 的 Riemann 度规。
+由 Synge 定理立即可见：偶维可定向非单连通闭流形（如 $T^2$、$S^1 \times S^3$）与奇维不可定向闭流形（如 $\RP^2 \times S^1$）均不可能承载任何处处 $K > 0$ 的 Riemann 度规。
 
 \subsection{Jacobi 场、共轭点与局部极小性的丧失}\label{subsec:ch5-jacobi}
 
@@ -467,7 +467,7 @@ D_t^2 J + R(J, \dot\gamma)\dot\gamma = 0.
 若存在非零 Jacobi 场 $J$ 沿 $\gamma$ 满足 $J(0) = 0$ 且 $J(t_1) = 0$（$t_1 \in (0, \ell]$），称 $q_1 = \gamma(t_1)$ 是 $p = \gamma(0)$ 沿 $\gamma$ 的\term{共轭点}（conjugate point）。
 \end{definition}
 
-在沿 $\gamma$ 的平行标准正交标架 $\{E_1, \dots, E_n\}$（$E_n = \dot\gamma$）下，写 $J(t) = \sum_{i=1}^n j_i(t) E_i(t)$，则~\eqref{eq:ch5-jacobi-eq} 化为 $n$ 维二阶线性 ODE 组，故 Jacobi 场空间维数为 $2n$，且由初值 $(J(0), D_t J(0))$ 唯一决定。特别地，切向分量 $j_n(t)$ 满足 $j_n'' = 0$，产生两个平凡解 $\dot\gamma$ 与 $t\dot\gamma$。若 $\alpha_s(t)$ 是测地线变分（每条 $\alpha_s$ 皆为测地线），则对 $D_t\partial_t\alpha \equiv 0$ 求 $D_s$ 导数即知 $J = \partial_s\alpha|_0$ 必满足 Jacobi 方程；反之，任一沿 $\gamma$ 的 Jacobi 场都是某个测地线变分的变分场。进一步，对于径向变分 $\alpha_s(t) = \exp_p(t(v + s w))$，对应的 Jacobi 场 $J(t) = (\dd\exp_p)_{tv}(tw)$ 满足 $J(0) = 0$ 与 $D_t J(0) = w$，故得核心判据：$\gamma(t_1) = \exp_p(t_1 v)$ 为 $p$ 沿 $\gamma$ 的共轭点，当且仅当 $t_1 v$ 是 $\exp_p$ 的临界点（即 $(\dd\exp_p)_{t_1 v}$ 退化）。
+沿单位速测地线 $\gamma$ 取平行标准正交标架 $\{E_1, \dots, E_n\}$（$E_n = \dot\gamma$），写 $J(t) = \sum_{i=1}^n j_i(t) E_i(t)$，则~\eqref{eq:ch5-jacobi-eq} 化为 $n$ 维二阶线性 ODE 组，故 Jacobi 场空间维数为 $2n$，且由初值 $(J(0), D_t J(0))$ 唯一决定。特别地，切向分量 $j_n(t)$ 满足 $j_n'' = 0$，产生两个平凡解 $\dot\gamma$ 与 $t\dot\gamma$。若 $\alpha_s(t)$ 是测地线变分（每条 $\alpha_s$ 皆为测地线），则对 $D_t\partial_t\alpha \equiv 0$ 求 $D_s$ 导数即知 $J = \partial_s\alpha|_0$ 必满足 Jacobi 方程；反之，任一沿 $\gamma$ 的 Jacobi 场都是某个测地线变分的变分场。进一步，对于径向变分 $\alpha_s(t) = \exp_p(t(v + s w))$，对应的 Jacobi 场 $J(t) = (\dd\exp_p)_{tv}(tw)$ 满足 $J(0) = 0$ 与 $D_t J(0) = w$，故得核心判据：$\gamma(t_1) = \exp_p(t_1 v)$ 为 $p$ 沿 $\gamma$ 的共轭点，当且仅当 $t_1 v$ 是 $\exp_p$ 的临界点（即 $(\dd\exp_p)_{t_1 v}$ 退化）。
 
 \begin{theorem}[测地线越过首个共轭点即丧失局部极小性]\label{thm:ch5-conj-not-min}
 设 $\gamma : [0, \ell] \to M$ 是连接 $p = \gamma(0)$ 与 $q = \gamma(\ell)$ 的测地线。若存在 $t_1 \in (0, \ell)$ 使 $\gamma(t_1)$ 与 $p$ 沿 $\gamma$ 共轭，则存在真变分场 $U$ 使 $I(U, U) < 0$；特别地，$\gamma$ 在 $\Omega_{p,q}$ 中不再是局部极小测地线。
@@ -496,7 +496,7 @@ I(U_\varepsilon, U_\varepsilon) = I(V, V) + 2\varepsilon I(V, W) + \varepsilon^2
 在单位球面 $S^2$ 上，从北极出发沿大圆经线，正交 Jacobi 方程化为 $j''(t) + j(t) = 0$，解为 $j(t) = \sin t$，首个正零点为 $t_1 = \pi$（南极）。越过南极的大圆弧长度大于 $\pi$，正如定理~\ref{thm:ch5-conj-not-min} 所断言，可在侧向扰动变短。
 
 \begin{pitfall}[易错警示：割点与共轭点并不等同]
-测地线停止极小化的时刻称为\term{割点}（cut point），其距离常严格小于首个共轭点距离。最简反例是圆周 $S^1$ 或平坦环面 $T^2$（$K \equiv 0$）：它们处处没有共轭点（$j(t) = t$ 无正零点），但由紧致性每条测地线都在有限时刻遇到割点：圆周 $S^1$ 上行进半周即与反向测地线相遇；平坦环面 $[0,1]^2/\Z^2$ 上沿水平方向行进 $t = 1/2$ 后即遇到另一条等长最短测地线，从而不再极小。另一典范例是维数 $n \ge 2$ 的实射影空间 $\RP^n = S^n/\{\pm 1\}$：每条测地线的共轭点距离为 $\pi$，而割点距离仅为 $\pi/2$；相比之下，一维情形 $\RP^1 \cong S^1$ 是周长为 $\pi$ 的平坦圆周，处处无共轭点，割点距离同样为 $\pi/2$。一般地，在完备 Riemann 流形上，设单位速测地线 $\gamma$ 在 $[0, t_0]$ 上保持极小并实现距离 $d_g(\gamma(0), \gamma(t_0)) = t_0$，则点 $\gamma(t_0)$ 为割点当且仅当以下两者至少其一发生：(1) $\gamma(t_0)$ 是 $\gamma(0)$ 沿 $\gamma$ 的首个共轭点；或 (2) 存在另一条不同的极小测地线连接 $\gamma(0)$ 与 $\gamma(t_0)$。缺少“$\gamma|_{[0, t_0]}$ 为极小测地线”的前提时，上述充分性并不成立——正如在 $n \ge 2$ 的 $\RP^n$ 中，$\gamma(\pi)$ 虽为首个共轭点，但测地线早在 $t = \pi/2$ 处已失去极小性，故 $\gamma(\pi)$ 并非割点。
+单位速测地线从起点出发保持极小的最长时间称为\term{割时}，有限割时对应的终点称为\term{割点}（cut point）。割时可严格早于首个共轭时刻。最简反例是圆周 $S^1$ 或平坦环面 $T^2$（$K \equiv 0$）：它们处处没有共轭点（$j(t) = t$ 无正零点），但由紧致性每条测地线都在有限时刻遇到割点：圆周 $S^1$ 上行进半周即与反向测地线相遇；平坦环面 $[0,1]^2/\Z^2$ 上沿水平方向行进至 $t = 1/2$ 时与另一条等长最短测地线相遇，再延长即不再极小。另一典范例是维数 $n \ge 2$ 的实射影空间 $\RP^n = S^n/\{\pm 1\}$：每条单位速测地线的首个共轭时刻为 $\pi$，此时已回到起点，而割时仅为 $\pi/2$；相比之下，一维情形 $\RP^1 \cong S^1$ 是周长为 $\pi$ 的平坦圆周，处处无共轭点，割点距离同样为 $\pi/2$。一般地，在完备 Riemann 流形上，设单位速测地线 $\gamma$ 在 $[0, t_0]$ 上保持极小并实现距离 $d_g(\gamma(0), \gamma(t_0)) = t_0$，则点 $\gamma(t_0)$ 为割点当且仅当以下两者至少其一发生：(1) $\gamma(t_0)$ 是 $\gamma(0)$ 沿 $\gamma$ 的首个共轭点；或 (2) 存在另一条不同的极小测地线连接 $\gamma(0)$ 与 $\gamma(t_0)$。缺少“$\gamma|_{[0, t_0]}$ 为极小测地线”的前提时，上述充分性并不成立——正如在 $n \ge 2$ 的 $\RP^n$ 中，$\gamma(\pi)$ 虽为首个共轭点，但测地线越过 $t = \pi/2$ 即失去极小性，故 $\gamma(\pi)$ 并非割点。
 \end{pitfall}
 
 % ============================================================================
@@ -616,7 +616,7 @@ r \longmapsto \frac{\Vol(B_p(r))}{\Vol(B_k(r))}
 \end{theorem}
 
 \begin{proof}[证明骨架（基于矩阵 Riccati 方程与极坐标积分）]
-在 $T_p M$ 中取单位球面 $S^{n-1} \subset T_p M$。对每个方向 $\theta \in S^{n-1}$，记 $c(\theta) \in (0, \infty]$ 为射线 $\gamma_\theta(r) = \exp_p(r\theta)$ 到达割点的时间。星形开集 $\mathcal{D}_p = \{r\theta : 0 < r < c(\theta)\}$ 通过 $\exp_p$ 微分同胚于 $M \setminus (\{p\} \cup \mathrm{Cut}(p))$，且割迹 $\mathrm{Cut}(p)$ 测度为零。在极坐标 $(r, \theta)$ 下，由 Gauss 引理度规裂解为 $g = \dd r^2 + g_r$，体积元记作 $\dd V_g = \mathcal{A}(r, \theta)\,\dd r\,\dd\theta$（若 $r \ge c(\theta)$ 则约定 $\mathcal{A}(r, \theta) \coloneqq 0$）。
+在 $T_p M$ 中取单位球面 $S^{n-1} \subset T_p M$。对每个方向 $\theta \in S^{n-1}$，记 $c(\theta) \in (0, \infty]$ 为射线 $\gamma_\theta(r) = \exp_p(r\theta)$ 到达割点的时间。去掉原点的星形域 $\mathcal{D}_p = \{r\theta : 0 < r < c(\theta)\}$ 通过 $\exp_p$ 微分同胚于 $M \setminus (\{p\} \cup \mathrm{Cut}(p))$，且割迹 $\mathrm{Cut}(p)$ 测度为零。在极坐标 $(r, \theta)$ 下，由 Gauss 引理度规裂解为 $g = \dd r^2 + g_r$，体积元记作 $\dd V_g = \mathcal{A}(r, \theta)\,\dd r\,\dd\theta$（若 $r \ge c(\theta)$ 则约定 $\mathcal{A}(r, \theta) \coloneqq 0$）。
 
 \textbf{第一步：矩阵 Jacobi 方程与 Riccati 不等式。}固定 $\theta \in S^{n-1}$，沿 $\gamma_\theta$ 取平行标准正交标架 $\{E_1, \dots, E_{n-1}, \dot\gamma_\theta\}$。令 $J_i(r) = (\dd\exp_p)_{r\theta}(r E_i)$（$i = 1, \dots, n-1$），它们是满足 $J_i(0) = 0$，$D_r J_i(0) = E_i$ 的正交 Jacobi 场。定义 $(n-1) \times (n-1)$ 矩阵 $A(r)$ 使 $J_j(r) = \sum_{i} A_{ij}(r) E_i(r)$，则 $\mathcal{A}(r, \theta) = \det A(r) > 0$（对 $r \in (0, c(\theta))$），且 $A(r)$ 满足矩阵 Jacobi 方程
 \[
@@ -624,7 +624,7 @@ A''(r) + \mathcal{R}(r) A(r) = 0, \qquad A(0) = 0,\quad A'(0) = I,
 \]
 其中 $\mathcal{R}_{ij}(r) = \langle R(E_j, \dot\gamma_\theta)\dot\gamma_\theta, E_i \rangle$ 为对称矩阵，其迹 $\tr \mathcal{R}(r) = \Ric(\dot\gamma_\theta, \dot\gamma_\theta)$。
 
-引入测地球面的形状算子 $U(r) \coloneqq A'(r) A(r)^{-1}$。因为 $(A^\top A' - (A')^\top A)' = A^\top A'' - (A'')^\top A = -A^\top \mathcal{R} A + A^\top \mathcal{R}^\top A = 0$ 且初值为零，故 $U(r)$ 为对称矩阵。对 $U$ 求导得\term{矩阵 Riccati 方程}：
+取指向球心的单位法向，测地球面的形状算子为 $U(r) \coloneqq A'(r) A(r)^{-1}$。因为 $(A^\top A' - (A')^\top A)' = A^\top A'' - (A'')^\top A = -A^\top \mathcal{R} A + A^\top \mathcal{R}^\top A = 0$ 且初值为零，故 $U(r)$ 为对称矩阵。对 $U$ 求导得\term{矩阵 Riccati 方程}：
 \[
 U'(r) + U(r)^2 + \mathcal{R}(r) = 0.
 \]
@@ -677,26 +677,26 @@ f''(r) + k f(r) \le 0, \qquad f(0) = 0,\quad f'(0) = 1.
 \begin{proof}[Rauch 比较定理的证明]
 先回忆\term{指标引理}：若测地线段 $\tilde\gamma|_{[0, t_0]}$ 无共轭点，则对任意与 Jacobi 场 $\tilde V$ 具有相同端值（$\bar V(0) = \tilde V(0) = 0$、$\bar V(t_0) = \tilde V(t_0)$）的分段光滑正交向量场 $\bar V$，由无共轭点推知指标形式在零端点真变分场 $W = \bar V - \tilde V$ 上半正定，故 $I_{\tilde\gamma}(\bar V, \bar V) = I_{\tilde\gamma}(\tilde V, \tilde V) + I_{\tilde\gamma}(W, W) \ge I_{\tilde\gamma}(\tilde V, \tilde V)$（交叉项 $I_{\tilde\gamma}(\tilde V, W) = 0$ 因 $\tilde V$ 满足 Jacobi 方程）。
 
-若 $D_t J(0) = 0$ 则 $J \equiv 0, \tilde J \equiv 0$ 结论平凡，下设 $|D_t J(0)| > 0$。因 $K_M \le K_{\tilde M}$ 且 $\tilde\gamma$ 在 $(0, \ell)$ 无共轭点，同理可证 $\gamma$ 在 $(0, \ell)$ 亦无共轭点，故 $J, \tilde J$ 在 $(0, \ell)$ 处处非零。固定 $t_0 \in (0, \ell)$，令单位化场 $V(t) \coloneqq J(t)/|J(t_0)|$ 与 $\tilde V(t) \coloneqq \tilde J(t)/|\tilde J(t_0)|$。沿 $\gamma$ 与 $\tilde\gamma$ 选取平行正交标架 $\{E_i\}$ 与 $\{\tilde E_i\}$，使在 $t_0$ 处 $E_1(t_0) = V(t_0)$ 且 $\tilde E_1(t_0) = \tilde V(t_0)$。将 $V(t) = \sum f_i(t) E_i(t)$ 等距移植为沿 $\tilde\gamma$ 的场 $\bar V(t) \coloneqq \sum f_i(t)\tilde E_i(t)$，则 $\bar V(0) = 0$ 且 $\bar V(t_0) = \tilde V(t_0)$。结合曲率比较与指标引理：
+若 $D_t J(0) = 0$ 则 $J \equiv 0, \tilde J \equiv 0$ 结论平凡，下设 $|D_t J(0)| > 0$。因 $\tilde\gamma$ 在 $(0, \ell)$ 无共轭点，$\tilde J$ 在此区间处处非零。记 $\tau$ 为 $J$ 在 $(0,\ell)$ 内的首个零点，若无零点则置 $\tau=\ell$。固定 $t_0 \in (0, \tau)$，令单位化场 $V(t) \coloneqq J(t)/|J(t_0)|$ 与 $\tilde V(t) \coloneqq \tilde J(t)/|\tilde J(t_0)|$。沿 $\gamma$ 与 $\tilde\gamma$ 选取法丛的平行标准正交标架 $\{E_i\}$ 与 $\{\tilde E_i\}$，使在 $t_0$ 处 $E_1(t_0) = V(t_0)$ 且 $\tilde E_1(t_0) = \tilde V(t_0)$。将 $V(t) = \sum f_i(t) E_i(t)$ 等距移植为沿 $\tilde\gamma$ 的场 $\bar V(t) \coloneqq \sum f_i(t)\tilde E_i(t)$，则 $\bar V(0) = 0$ 且 $\bar V(t_0) = \tilde V(t_0)$。结合曲率比较与指标引理：
 \begin{align*}
   \frac{\langle D_t J(t_0), J(t_0) \rangle}{|J(t_0)|^2}
   &= I_\gamma(V, V) \ge I_{\tilde\gamma}(\bar V, \bar V) \\
   &\ge I_{\tilde\gamma}(\tilde V, \tilde V)
    = \frac{\langle D_t \tilde J(t_0), \tilde J(t_0) \rangle}{|\tilde J(t_0)|^2}.
 \end{align*}
-因此 $\frac{\dd}{\dd t}\ln\frac{|J(t)|}{|\tilde J(t)|} \ge 0$ 对一切 $t \in (0, \ell)$ 成立。又由 $\lim_{t\to 0^+} \frac{|J(t)|}{|\tilde J(t)|} = \frac{|D_t J(0)|}{|D_t\tilde J(0)|} = 1$，积分即得 $|J(t)| \ge |\tilde J(t)|$。
+因此 $\frac{\dd}{\dd t}\ln\frac{|J(t)|}{|\tilde J(t)|} \ge 0$ 对一切 $t \in (0, \tau)$ 成立。又由 $\lim_{t\to 0^+} \frac{|J(t)|}{|\tilde J(t)|} = \frac{|D_t J(0)|}{|D_t\tilde J(0)|} = 1$，积分并由连续性得 $|J(t)| \ge |\tilde J(t)|$ 在 $[0,\tau]$ 上成立。若 $\tau<\ell$，则 $0=|J(\tau)|\ge|\tilde J(\tau)|>0$，矛盾。故 $\tau=\ell$。
 \end{proof}
 
 Toponogov 定理将局部截面曲率下界 $K \ge k$ 提升为整体“胖三角形”几何（成为第~7 章 Alexandrov 空间 $\mathrm{CBB}(k)$ 的光滑基石）。在非负曲率情形下，这一比较理论进一步衍生出两座刻画非紧完备流形整体结构的核心定理。
 
 \begin{theorem}[Cheeger--Gromoll 分裂定理与灵魂定理]\label{thm:ch5-cheeger-gromoll}\idxtarget{idx:ch5-cheeger-gromoll}
 \begin{enumerate}[label=(\arabic*), leftmargin=2em]
-  \item \textbf{Cheeger--Gromoll 分裂定理}：设 $(M^n, g)$ 为完备 Riemann 流形，满足 $\Ric \ge 0$，且包含一条\term{测地直线}（geodesic line，即对一切 $s, t \in \R$ 均满足 $d_g(\gamma(s), \gamma(t)) = |s - t|$ 的单位速测地线 $\gamma : \R \to M$）。则 $(M, g)$ 整体等距于黎曼乘积
+  \item \textbf{Cheeger--Gromoll 分裂定理}：设 $(M^n, g)$ 为完备连通 Riemann 流形，满足 $\Ric \ge 0$，且包含一条\term{测地直线}（geodesic line，即对一切 $s, t \in \R$ 均满足 $d_g(\gamma(s), \gamma(t)) = |s - t|$ 的单位速测地线 $\gamma : \R \to M$）。则 $(M, g)$ 整体等距于黎曼乘积
   \[
     (M, g) \cong (N^{n-1} \times \R,\, g_N \oplus \dd t^2),
   \]
   其中 $(N^{n-1}, g_N)$ 为完备且 $\Ric_N \ge 0$ 的 Riemann 流形。
-  \item \textbf{Cheeger--Gromoll 灵魂定理}：设 $(M^n, g)$ 为完备非紧 Riemann 流形，且截面曲率处处非负（$K \ge 0$）。则存在紧致、全测地且全凸的子流形 $S \subset M$（称为 $M$ 的\term{灵魂}，soul），使得 $M$ 整体微分同胚于 $S$ 的法丛 $NS$。特别地，若处处满足 $K > 0$（Gromoll--Meyer 定理；或更弱地仅要求存在某点所有截面曲率严格正，Perelman 灵魂定理），则 $S$ 退化为单点，从而 $M \cong \R^n$。
+  \item \textbf{Cheeger--Gromoll 灵魂定理}：设 $(M^n, g)$ 为完备连通非紧 Riemann 流形，且截面曲率处处非负（$K \ge 0$）。则存在紧致、全测地且全凸的子流形 $S \subset M$（称为 $M$ 的\term{灵魂}，soul），使得 $M$ 整体微分同胚于 $S$ 的法丛 $NS$。特别地，若处处满足 $K > 0$（Gromoll--Meyer 定理；或更弱地仅要求存在某点所有截面曲率严格正，Perelman 灵魂定理），则 $S$ 退化为单点，从而 $M \cong \R^n$。
 \end{enumerate}
 \end{theorem}
 
@@ -783,7 +783,7 @@ Toponogov 定理将局部截面曲率下界 $K \ge k$ 提升为整体“胖三�
 \[
   \Hess f = \frac{\Delta f}{n}\,g = -k f\, g.
 \]
-取 $f$ 的最大值点 $p \in M$ 并线性归一使 $f(p) = 1$（且 $\nabla f(p) = 0$）。沿任意从 $p$ 出发的单位速测地线 $\gamma(t) = \exp_p(tv)$，函数 $h(t) \coloneqq f(\gamma(t))$ 满足二阶 ODE $h''(t) = \Hess f(\dot\gamma, \dot\gamma) = -k h(t)$，初值 $h(0) = 1, h'(0) = 0$，唯一解出 $f(\exp_p(tv)) = \cos(\sqrt{k}\,t)$。于是 $f$ 仅依赖到 $p$ 的径向距离并在 $t = \pi/\sqrt{k}$ 处达到唯一最小值点 $q$，结合沿正交方向 $\LieL_{\nabla f} g = 2\Hess f = -2k f g$ 可解出极坐标度规恰为 $\dd t^2 + \frac{\sin^2(\sqrt{k}\,t)}{k} g_{S^{n-1}}$，即 $(M^n, g)$ 整体等距于 $S^n(1/\sqrt{k})$。
+取 $f$ 的最大值点 $p \in M$ 并线性归一使 $f(p) = 1$（且 $\nabla f(p) = 0$）。沿任意从 $p$ 出发的单位速测地线 $\gamma(t) = \exp_p(tv)$，函数 $h(t) \coloneqq f(\gamma(t))$ 满足二阶 ODE $h''(t) = \Hess f(\dot\gamma, \dot\gamma) = -k h(t)$，初值 $h(0) = 1, h'(0) = 0$，唯一解出 $f(\exp_p(tv)) = \cos(\sqrt{k}\,t)$。令 $q=\gamma(\pi/\sqrt{k})$，则 $f(q)=-1$。沿从 $p$ 到 $q$ 的极小测地线应用同一公式得 $\cos(\sqrt{k}\,d_g(p,q))=-1$，故 $d_g(p,q)\ge\pi/\sqrt{k}$。由 Bonnet--Myers 定理的直径界及 Cheng 最大直径定理，$(M,g)$ 等距于 $S^n(1/\sqrt{k})$。反之，该球面上的坐标函数满足 $-\Delta f=nkf$，结合上述下界即得等号。
 \end{proof}
 
 \begin{masterbox}[贯通视角：曲率比较如何为非光滑几何铺路]
@@ -900,7 +900,7 @@ R(X, Y)Z = k\big(\langle Y, Z \rangle X - \langle X, Z \rangle Y\big),
 
 \item \easy \textbf{螺旋面与悬链面的局部等距与极小性。}
 考虑 $\R^3$ 中螺旋面 $Y(u, v) = (\sinh u\cos v, \sinh u\sin v, v)$ 与悬链面 $X(u, v) = (\cosh u\cos v, \cosh u\sin v, u)$。
-(a) 计算两者的第一基本形式，证明映射 $X(u, v) \mapsto Y(u, v)$ 是局部等距；
+(a) 计算两者的第一基本形式，证明映射 $Y(u, v) \mapsto X(u, v)$ 是局部等距；
 (b) 计算两者的第二基本形式、平均曲率 $H_{\mathrm{sc}}$ 与 Gauss 曲率 $K$，验证二者均为极小曲面且共享相同的 Gauss 曲率 $K = -\operatorname{sech}^4 u$。
 
 \item \med \textbf{双不变度规 Lie 群的曲率与拓扑。}

@@ -190,7 +190,7 @@ $$
 
   右单位律由互换律推出，结合六边形由复合律反复展开即得。 $\blacksquare$
 
-这一等价揭示了 `Applicative` 的本质：相比允许动态依赖前一步结果的 `Monad`，`Applicative` 刻画的是**静态可并行的效应张量汇总**（$\mathrm{mult} : FA \times FB \to F(A \times B)$）。
+这一等价揭示了 `Applicative` 的本质：相比允许动态依赖前一步结果的 `Monad`，`Applicative` 允许预先确定要组合的各项效应（$\mathrm{mult} : FA \times FB \to F(A \times B)$）。这些效应能否并行执行还取决于具体实例。
 
 ## 12.3 闭幺半范畴、线性逻辑与资源敏感类型
 
@@ -213,7 +213,7 @@ $$
 3. **链复形范畴 $(\mathbf{Ch}_R, \otimes_R, R, \underline{\operatorname{Hom}}_R)$（对交换环 $R$）**：第 10 章同调代数与导出函子 $\otimes^{\mathbb{L}}, \mathbb{R}\operatorname{Hom}$ 的舞台。
 4. **笛卡尔闭范畴**：$\otimes = \times$ 且 $I = 1$ 时的特例（第 9 章）。
 
-  注意 $(\mathbf{Vect}_k, \otimes_k, k)$ 与 CCC 的本质区别：在 $\mathbf{Vect}_k$ 中**不存在**满足余单位律的自然对角复制 $\Delta_V : V \to V \otimes_k V$（因 $v \mapsto v \otimes v$ 是**二次映射而非线性映射**：$(\lambda v) \otimes (\lambda v) = \lambda^2(v \otimes v) \neq \lambda(v \otimes v)$），也**不存在**满足 $!_k = \mathrm{id}_k$ 的自然丢弃 $!_V : V \to k$。
+  注意 $(\mathbf{Vect}_k, \otimes_k, k)$ 与 CCC 的本质区别：在 $\mathbf{Vect}_k$ 中**不存在**满足余单位律的自然对角复制 $\Delta_V : V \to V \otimes_k V$。事实上，写 $\Delta_k(1)=c(1\otimes1)$，对 $k\to V,\ 1\mapsto v$ 用自然性便得 $\Delta_V(v)=c(v\otimes v)$。取 $V=k^2$，由 $\Delta_V(e_1+e_2)$ 的交叉项可知线性性迫使 $c=0$，与余单位律矛盾。在 $\mathbf{Vect}_k$ 中，也**不存在**满足 $!_k = \mathrm{id}_k$ 的自然丢弃 $!_V : V \to k$。
 
 Fox 定理表明，一旦要求所有对象配备自然的复制与丢弃结构，张量积必然退化为笛卡尔积。
 
@@ -292,7 +292,7 @@ Fox 定理直接关联逻辑与类型系统的结构规则：在直觉主义逻�
 >
 >   以及对偶六边形公理 $\alpha^{-1}_{C,A,B} \circ \sigma_{A \otimes B, C} \circ \alpha^{-1}_{A,B,C} = (\sigma_{A,C} \otimes \mathrm{id}_B) \circ \alpha^{-1}_{A,C,B} \circ (\mathrm{id}_A \otimes \sigma_{B,C})$。
 
-一般地 $\sigma_{B,A} \circ \sigma_{A,B} \neq \mathrm{id}_{A \otimes B}$，$n$ 股导线的编织生成满足 Yang–Baxter 方程（习题 12.4）的 Artin **辫群 $B_n$**，是纽结不变量、量子群表示与拓扑任意子（anyons）的代数骨架。仅当 $\sigma_{B,A} \circ \sigma_{A,B} = \mathrm{id}$ 时两条六边形重合，退化为**对称幺半范畴**（对称群 $S_n$）。
+一般地 $\sigma_{B,A} \circ \sigma_{A,B} \neq \mathrm{id}_{A \otimes B}$，由 Yang–Baxter 方程（习题 12.4），相邻导线的编织给出 Artin **辫群 $B_n$** 在 $A^{\otimes n}$ 上的作用，是纽结不变量、量子群表示与拓扑任意子（anyons）的代数骨架。仅当 $\sigma_{B,A} \circ \sigma_{A,B} = \mathrm{id}$ 时两条六边形重合，退化为**对称幺半范畴**（对称群 $S_n$）。
 
 > [!NOTE] 定义 12.14（对偶对象、刚性范畴与紧闭范畴）
 > 在对称幺半范畴 $(\mathcal{C}, \otimes, I, \gamma)$ 中，对象 $A$ 的**对偶对象**是三元组 $(A^*, \eta_A, \varepsilon_A)$，包含**杯**（cup） $\eta_A : I \to A \otimes A^*$ 与**帽**（cap） $\varepsilon_A : A^* \otimes A \to I$，满足两条**蛇形等式**（snake / yanking equations）：
@@ -342,7 +342,7 @@ $$
 
   在 $\mathbf{FHilb}$ 中，对单量子比特 $H = \mathbb{C}^2$ 取计算基 $\{|0\rangle, |1\rangle\}$ 并认同 $H^* \cong H$。杯 $\eta = |00\rangle + |11\rangle : \mathbb{C} \to H \otimes H$ 是未归一化的最大纠缠 Bell 态 $\sqrt{2}\,|\Phi^+\rangle$，其归一化形式为 $|\Phi^+\rangle = \frac{1}{\sqrt{2}}\eta$；对偶的帽 $\varepsilon = \eta^\dagger = \langle 00| + \langle 11| : H \otimes H \to \mathbb{C}$ 则是未归一化的 Bell 态**效应**（即线性泛函 $\sqrt{2}\,\langle\Phi^+|$），经归一化后对应在 Bell 基中测得 $|\Phi^+\rangle$ 分支的后选择效应，而相应的正交投影算子为 $|\Phi^+\rangle\langle\Phi^+| = \frac{1}{2}\eta \circ \varepsilon$。
 
-  在**量子隐形传态**中，Alice 手持未知态 $|\psi\rangle : \mathbb{C} \to H$ 并与 Bob 共享归一化 Bell 态 $|\Phi^+\rangle = \frac{1}{\sqrt{2}}\eta$。Alice 实施 4 组 Bell 基联合投影测量，四个测量分支对应的归一化帽效应分别为 $\frac{1}{\sqrt{2}}\varepsilon \circ (U_k \otimes \mathrm{id}_H)$，其中 $U_k \in \{I, X, Z, XZ\}$ 为 Pauli 幺正门。一旦测得结果 $k$，由蛇形等式，Bob 端得到的未归一化分支态为：
+  在**量子隐形传态**中，Alice 手持未知态 $|\psi\rangle : \mathbb{C} \to H$ 并与 Bob 共享归一化 Bell 态 $|\Phi^+\rangle = \frac{1}{\sqrt{2}}\eta$。Alice 实施一次有四种结果的 Bell 基联合投影测量，四个测量分支对应的归一化帽效应分别为 $\frac{1}{\sqrt{2}}\varepsilon \circ (U_k \otimes \mathrm{id}_H)$，其中 $U_k \in \{I, X, Z, XZ\}$ 为 Pauli 幺正门。一旦测得结果 $k$，由蛇形等式，Bob 端得到的未归一化分支态为：
   
 $$
 \begin{aligned}
@@ -355,7 +355,7 @@ $$
 
   
   
-**表 12.1：ZX-演算核心图形重写规则速查（绿 $Z(\alpha)$ 与红 $X(\beta)$ 蜘蛛）**
+**表 12.1：ZX-演算核心图形重写规则速查（绿 $Z(\alpha)$ 与红 $X(\beta)$ 蜘蛛，忽略非零整体标量）**
 
   
   
@@ -381,7 +381,7 @@ $$
 >       \theta_{X^*} = (\theta_X)^*.
 > $$
 >
->     几何上，$\theta_X$ 将三维空间中的缎带沿轴自转 $2\pi$，而 $\sigma_{Y,X} \circ \sigma_{X,Y}$ 刻画双股缠绕（等价于带有相容枢轴结构的刚性辫范畴），直接生成 Reshetikhin–Turaev 纽结与三维流形不变量（参见卷五第 13 章）。
+>     几何上，$\theta_X$ 将三维空间中的缎带沿轴自转 $2\pi$，而 $\sigma_{Y,X} \circ \sigma_{X,Y}$ 刻画双股缠绕（等价于带有相容枢轴结构的刚性辫范畴），可用于构造带框纽结不变量。在下述模张量范畴中，还可经手术构造 Reshetikhin–Turaev 三维流形不变量（参见卷五第 13 章）。
 > 3. **Drinfeld 中心**（Drinfeld center）：对任意幺半范畴 $\mathcal{C}$，其 Drinfeld 中心 $\mathcal{Z}(\mathcal{C})$ 以对偶 $(X, \gamma_{X, -})$ 为对象，其中**半编织**（half-braiding）$\gamma_{X, Y} : X \otimes Y \xrightarrow{\cong} Y \otimes X$ 为关于 $Y$ 的自然同构且满足六边形相干律 $\gamma_{X, Y \otimes Z} = (\mathrm{id}_Y \otimes \gamma_{X, Z}) \circ (\gamma_{X, Y} \otimes \mathrm{id}_Z)$。无论 $\mathcal{C}$ 本身是否带编织，$\mathcal{Z}(\mathcal{C})$ 恒构成**辫幺半范畴**（编织为 $\sigma_{(X,\gamma_X),(Y,\gamma_Y)} \coloneqq \gamma_{X, Y}$）；当 $\mathcal{C} = \mathbf{Mod}_H$（有限维 Hopf 代数 $H$ 的模范畴）时，$\mathcal{Z}(\mathbf{Mod}_H)$ 恰等价于 Drinfeld 量子双 $D(H)$ 的模范畴。
 
 在代数闭域 $k$（典型如 $k = \mathbb{C}$）上，称有限半单刚性 $k$-线性幺半范畴 $\mathcal{C}$（满足 $\operatorname{End}_{\mathcal{C}}(I) \cong k$ 且仅有有限个单对象同构类 $\{V_i\}_{i \in \mathcal{I}}$）为**融合范畴**（fusion category）；若 $\mathcal{C}$ 为带状融合范畴，定义其**$S$-矩阵**为 Hopf 链环的范畴迹
@@ -415,7 +415,7 @@ $$
 > \mu \circ (S \otimes \mathrm{id}_H) \circ \Delta \;=\; \eta \circ \varepsilon \;=\; \mu \circ (\mathrm{id}_H \otimes S) \circ \Delta.
 > $$
 
-在 $(\mathbf{Vect}_k, \otimes_k, k)$ 中，典型 Hopf 代数包括：群代数 $k[G]$（$\Delta(g) = g \otimes g,\; \varepsilon(g) = 1,\; S(g) = g^{-1}$）、仿射代数群的坐标环 $\mathcal{O}(G)$、李代数的泛包络代数 $U(\mathfrak{g})$（$\Delta(x) = x \otimes 1 + 1 \otimes x,\; S(x) = -x$）以及量子群 $U_q(\mathfrak{g})$（详见卷四第 15 章）。从幺半范畴视角看，双代数结构使 $H$-模（或 $H$-余模）范畴拥有张量积（由 $\Delta$ 定义对角作用，由 $\varepsilon$ 定义平凡模 $k$），而对极映射 $S$ 正是赋予有限维表示以对偶对象（刚性）的精确结构。
+在 $(\mathbf{Vect}_k, \otimes_k, k)$ 中，典型 Hopf 代数包括：群代数 $k[G]$（$\Delta(g) = g \otimes g,\; \varepsilon(g) = 1,\; S(g) = g^{-1}$）、仿射代数群的坐标环 $\mathcal{O}(G)$、李代数的泛包络代数 $U(\mathfrak{g})$（$\Delta(x) = x \otimes 1 + 1 \otimes x,\; S(x) = -x$）以及量子群 $U_q(\mathfrak{g})$（详见卷四第 15 章）。从幺半范畴视角看，双代数结构使 $H$-模（或 $H$-余模）范畴拥有张量积（由 $\Delta$ 定义对角作用，由 $\varepsilon$ 定义平凡模 $k$），对极映射 $S$ 给出有限维左模的左对偶。当 $S$ 可逆时，$S^{-1}$ 还给出右对偶，有限维表示范畴因而是刚性的。
 
 反过来，给定一个带纤维函子的范畴，能否完全重构出背后的余代数或 Hopf 代数？答案由以下余端重构定理给出。
 
@@ -442,7 +442,15 @@ $$
 \end{aligned}
 $$
 
-  令 $C \coloneqq \operatorname{End}^\vee(\omega)$，取 $V = C$ 时 $\mathrm{id}_C$ 对应泛余作用 $\rho_X : \omega(X) \to \omega(X) \otimes_k C$（亦即把 $\omega(X)$ 变为右 $C$-余模）。余乘法 $\Delta : C \to C \otimes_k C$ 与余单位 $\varepsilon : C \to k$ 分别对应自然变换 $(\rho \otimes \mathrm{id}_C) \circ \rho : \omega \Rightarrow \omega \otimes_k C \otimes_k C$ 与 $\mathrm{id}_\omega : \omega \Rightarrow \omega \otimes_k k$（等价地，在余端分量上由杯 $\eta_{\omega(X)}$ 插入与帽 $\varepsilon_{\omega(X)}$ 缩并诱导）。若 $\mathcal{C}$ 与 $\omega$ 为强幺半的，则由双余端公式 $\operatorname{End}^\vee(\omega \otimes \omega) \cong C \otimes_k C$ 及 $\omega(X \otimes Y) \cong \omega(X) \otimes_k \omega(Y)$ 唯一诱导出与 $\Delta, \varepsilon$ 相容的乘法 $\mu : C \otimes_k C \to C$ 与单位 $\eta : k \to C$；当 $\mathcal{C}$ 刚性时，利用 $\omega(X^*) \cong \omega(X)^\vee$ 与对偶态射转置诱导对极 $S : C \to C$。最后在 $k$-线性正合忠实阿贝尔情形，按 Barr–Beck 余单子性定理检验 $\tilde{\omega}$ 既全忠实又本质满，即得重构等价。 $\blacksquare$
+  令 $C \coloneqq \operatorname{End}^\vee(\omega)$，取 $V = C$ 时 $\mathrm{id}_C$ 对应泛余作用 $\rho_X : \omega(X) \to \omega(X) \otimes_k C$（亦即把 $\omega(X)$ 变为右 $C$-余模）。余乘法 $\Delta : C \to C \otimes_k C$ 与余单位 $\varepsilon : C \to k$ 分别对应自然变换 $(\rho \otimes \mathrm{id}_C) \circ \rho : \omega \Rightarrow \omega \otimes_k C \otimes_k C$ 与 $\mathrm{id}_\omega : \omega \Rightarrow \omega \otimes_k k$（等价地，在余端分量上由杯 $\eta_{\omega(X)}$ 插入与帽 $\varepsilon_{\omega(X)}$ 缩并诱导）。若 $\omega$ 为强幺半函子，记 $\omega\boxtimes\omega$ 为 $(X,Y)\mapsto\omega(X)\otimes_k\omega(Y)$。由双余端公式 $\operatorname{End}^\vee(\omega \boxtimes \omega) \cong C \otimes_k C$ 及 $\omega(X \otimes Y) \cong \omega(X) \otimes_k \omega(Y)$ 唯一诱导出与 $\Delta, \varepsilon$ 相容的乘法 $\mu : C \otimes_k C \to C$ 与单位 $\eta : k \to C$；当 $\mathcal{C}$ 刚性时，利用 $\omega(X^*) \cong \omega(X)^\vee$ 与对偶态射转置诱导对极 $S : C \to C$。
+
+  最后，在 (2) 的条件下，先把 $\omega$ 延拓为保持过滤余极限的 $\bar\omega:\operatorname{Ind}(\mathcal{C})\to\mathbf{Vect}_k$。这里 $\operatorname{Ind}(\mathcal{C})$ 是由可表函子的过滤余极限组成的范畴，亦可看作 $\mathcal{C}$ 上的逆变左正合 $k$-线性函子范畴。延拓仍正合忠实，且有右伴随 $R(V)(X)=\operatorname{Hom}_k(\omega(X),V)$。由米田展开，
+
+$$
+\bar\omega R(V)\cong\int^X\operatorname{Hom}_k(\omega(X),V)\otimes_k\omega(X)\cong V\otimes_k C .
+$$
+
+  这个余单子的结构正由上述 $\Delta,\varepsilon$ 给出。因 $\bar\omega$ 保守并保持等化子，Barr–Beck 余单子性定理给出 $\operatorname{Ind}(\mathcal{C})\simeq\operatorname{Comod}(C)$。若某对象的像有限维，则其过滤表示中某一项已满射到它，核也同样由原范畴中某一项满射覆盖。取这两项之间态射的余核即回到 $\mathcal{C}$，故此等价限制在有限维余模上恰给出 (2)。 $\blacksquare$
 
 ## 12.6 Markov 范畴与范畴概率论
 
@@ -464,7 +472,7 @@ $$
 
 Markov 范畴的三类核心模型横跨离散概率、测度概率与计算统计：
 
-- **$\mathbf{FinStoch}$**：有限集合与随机转移矩阵（即第 7 章有限分布单子 $\mathcal{D}$ 的 Kleisli 范畴）；态射确定性当且仅当矩阵每列为 $0$-$1$ 指示向量。
+- **$\mathbf{FinStoch}$**：有限集合与随机转移矩阵（即第 7 章有限分布单子 $\mathcal{D}$ 的 Kleisli 范畴中由有限集构成的满子范畴）；态射确定性当且仅当矩阵每列为 $0$-$1$ 指示向量。
 - **$\mathbf{Stoch}$**：可测空间与 Markov 核（Giry 单子的 Kleisli 范畴，衔接卷七第 1–2 章）；状态 $p : I \to X$ 即 $X$ 上的概率测度。
 - **$\mathbf{Gauss}$**：欧氏空间 $\mathbb{R}^n$ 与仿射高斯信道 $x \mapsto Ax + b + \mathcal{N}(0, \Sigma)$（协方差矩阵 $\Sigma \succeq 0$），确定性态射恰为 $\Sigma = 0$ 的仿射映射（直接衔接卷十第 15 章与卷七第 5 章中的高斯滤波与贝叶斯推断）。
 
@@ -496,7 +504,7 @@ Markov 范畴的三类核心模型横跨离散概率、测度概率与计算统�
 > 2. **混淆 `Applicative` 与 `Monad`**：任意 `Monad` 皆导出 `Applicative`，但反之不然。典型反例是按位配对的 `ZipList`（无法配备与其 `Applicative` 相容的 `Monad` 实例）以及当 $|W| \ge 2$ 时累积幺半群日志的 `Const w`（根本不存在任何满足单子定律的 `join`）：它们都是合法的 Lax 幺半函子，却不可提升为相容的单子。
 
 > [!NOTE] 幺半结构的层次与跨领域联系
-> **幺半范畴**（弦图、内部幺半群、单子与 `Applicative`）$\longrightarrow$ **辫 / 对称幺半范畴**（辫群 $B_n$、Yang–Baxter 方程、双代数、Hopf 代数与 Tannaka–Krein 余端重构）$\longrightarrow$ **对称闭 / $*$-自治与带迹范畴**（$A \mathrel{-\mkern-4.5mu\circ} B$、线性逻辑、Chu 构造、$\mathrm{Int}$-反馈与 Rust 所有权）$\longrightarrow$ **刚性、枢轴/带状、Drinfeld 中心、MTC 与 $\dagger$-紧闭范畴**（范畴迹、TQFT、量子隐形传态与 ZX-演算）；若反向加入自然丢弃而放宽复制，则进入**Markov 范畴与范畴概率论**；若复制与丢弃皆自然，则由 Fox 定理回到**笛卡尔闭范畴**与无约束 $\lambda$ 演算。
+> **幺半范畴**（弦图、内部幺半群、单子与 `Applicative`）$\longrightarrow$ **辫 / 对称幺半范畴**（辫群 $B_n$、Yang–Baxter 方程、双代数、Hopf 代数与 Tannaka–Krein 余端重构）$\longrightarrow$ **对称闭 / $*$-自治与带迹范畴**（$A \mathrel{-\mkern-4.5mu\circ} B$、线性逻辑、Chu 构造、$\mathrm{Int}$-反馈与 Rust 所有权）$\longrightarrow$ **刚性、枢轴/带状、Drinfeld 中心、MTC 与 $\dagger$-紧闭范畴**（范畴迹、TQFT、量子隐形传态与 ZX-演算）；若反向加入自然丢弃而放宽复制，则进入**Markov 范畴与范畴概率论**；若复制与丢弃皆自然且与张量相容，则由 Fox 定理得到**笛卡尔幺半范畴**。若还具有内部 Hom，就回到笛卡尔闭范畴与简单类型 $\lambda$ 演算。
 
 ——
 

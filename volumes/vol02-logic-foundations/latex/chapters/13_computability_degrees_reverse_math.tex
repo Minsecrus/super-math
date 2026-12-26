@@ -44,7 +44,7 @@ Post（1944）提问：是否存在非可计算且严格低于停机问题的 c.
   \emph{有限伤害引理}（详见习题~13.4）：$R_k$ 至多被伤害 $2^k-1$ 次，从而存在阶段 $s_k$ 使此后不再受伤害，见证元稳定为 $x_k$；此时若 $\Phi_e^B(x_k)\downarrow = 0$ 则必在某阶段将 $x_k$ 放入 $A$ 且受约束保护不再被低优先级修改，故 $A(x_k)=1\neq 0=\Phi_e^B(x_k)$；若 $\Phi_e^B(x_k)$ 不停机或输出非 $0$，则 $x_k$ 永不入 $A$，故 $A(x_k)=0\neq\Phi_e^B(x_k)$。因此全部需求均获满足，且 $A,B$ 显然是 c.e. 集。
 \end{proof}
 
-此后 \textbf{Sacks 密度定理}证明 c.e. 图灵度构成稠密偏序。另一项支撑逆向数学的递归论基石是 \textbf{Jockusch--Soare 低基定理}：称集合 $P$ 为\term{低的}（low），若 $P'\le_T\emptyset'$。低基定理断言：\emph{每一棵无限可计算二元树 $T\subseteq 2^{<\omega}$ 均存在一条低无限路径 $P\in[T]$}（证明按 $e=0,1,\dots$ 递减子树 $T_0\supseteq T_1\supseteq\cdots$：询问 $\Pi^0_1$ 语句“子树 $\{s\in T_e : \Phi_e^s(e)\uparrow\}$ 是否仍无限”，借助 $\emptyset'$ 可判定答案，若无限则收缩到此子树迫使 $\Phi_e^P(e)\uparrow$，否则每个路径均停机故直接决定 $\Phi_e^P(e)\downarrow$）。
+此后 \textbf{Sacks 密度定理}证明 c.e. 图灵度构成稠密偏序。另一项支撑逆向数学的递归论基石是 \textbf{Jockusch--Soare 低基定理}：称集合 $P$ 为\term{低的}（low），若 $P'\le_T\emptyset'$。低基定理断言：\emph{每一棵无限可计算二元树 $T\subseteq 2^{<\omega}$ 均存在一条低无限路径 $P\in[T]$}（证明按 $e=0,1,\dots$ 递减子树 $T_0\supseteq T_1\supseteq\cdots$：询问 $\Pi^0_1$ 语句“子树 $\{s\in T_e : \Phi_{e,|s|}^s(e)\text{ 未在串长和时间限制内停机}\}$ 是否仍无限”，借助 $\emptyset'$ 可判定答案，若无限则收缩到此子树迫使 $\Phi_e^P(e)\uparrow$，否则每个路径均停机故直接决定 $\Phi_e^P(e)\downarrow$）。
 
 % ----------------------------------------------------------------------------
 \section{二阶算术编码与前两大系统（\texorpdfstring{$\mathrm{RCA}_0, \mathrm{WKL}_0$}{RCA0, WKL0}）}\label{sec:ch13-rm1}
@@ -164,9 +164,9 @@ for q in ("", "E", "A", "EA", "AE", "EAE", "AEEAA"):
 
 \begin{exercises}
   \item \easy\label{ex:ch13-1} 构造一棵具体的无限可计算二元树 $T\subseteq 2^{<\omega}$（即著名的 Kleene 树，依托一对递归不可分离的 c.e. 集），证明 $T$ 无任何可计算无限路径（从而 $\mathrm{WKL}_0$ 严格强于 $\mathrm{RCA}_0$）。
-  \item \easy\label{ex:ch13-2} 证明：在 $\mathrm{RCA}_0$ 之上，单调有界实数列收敛定理蕴含 $\mathrm{ACA}_0$（提示：对任意单射 $f:\N\to\N$，构造递增有界级数 $a_n = \sum_{k=0}^n 2^{-f(k)}$，证明其极限之二进制展开可计算地判定 $\operatorname{ran}(f)$）。
+  \item \easy\label{ex:ch13-2} 证明：在 $\mathrm{RCA}_0$ 之上，单调有界实数列收敛定理蕴含 $\mathrm{ACA}_0$（提示：对任意单射 $f:\N\to\N$，构造递增有界级数 $a_n = \sum_{k=0}^n 2^{-f(k)}$，给定极限 $a$，对每个 $m$ 搜索满足 $a-a_N<2^{-m}$ 的 $N$，再判断 $m$ 是否已出现）。
   \item \med\label{ex:ch13-3} 完整证明（定理~\ref{thm:ch13-wkl}(2)）：在 $\mathrm{RCA}_0$ 之上，$\mathrm{WKL}_0$ 等价于“$[0,1]$ 上每个连续实函数均达到最大值”（给出两方向严格归约）。
   \item \med\label{ex:ch13-4} 在 Friedberg--Muchnik 有限伤害优先构造（定理~\ref{thm:ch13-fm}）中，用数学归纳法严格核验：需求 $R_k$ 至多行动 $2^k$ 次，至多被高优先级需求伤害 $2^k - 1$ 次（进而全部需求均会最终稳定并获满足）。
-  \item \hard\label{ex:ch13-5} 完整证明（定理~\ref{thm:ch13-wkl}(6)）：在 $\mathrm{RCA}_0$ 之上，“每个可数非平凡交换环（含 $1\neq 0$）存在素理想”等价于 $\mathrm{WKL}_0$（提示：反向把“$\sigma$ 的哪一侧子树先枯竭”编码为可数环中的幂零关系，再由素理想读出树路径；正向将素理想条件编码为命题理论，验证有限子集满足性并调用 $\mathrm{WKL}_0$ 的紧致性）。
-  \item \codeex\label{ex:ch13-6} 编写 Python 脚本模拟带有有限阶段“计算停机检验”的 Kleene 树构造（使用通用模拟的停机对立集 $A_0, A_1$ 剪枝），在有限深度 $d=8$ 内输出存活节点数，并演示 Jockusch--Soare 低基定理的“左/右子树无限性启发式分支选择”。
+  \item \hard\label{ex:ch13-5} 完整证明（定理~\ref{thm:ch13-wkl}(6)）：在 $\mathrm{RCA}_0$ 之上，“每个可数非平凡交换环（含 $1\neq 0$）存在素理想”等价于 $\mathrm{WKL}_0$（提示：反向把“$\sigma$ 的哪一侧子树先枯竭”编码为可数环中的幂零关系，再由素理想读出树路径；正向用有限赋值记录哪些环元属于理想，将有限个不属于理想的元之积落入已选元生成的理想视作矛盾）。
+  \item \codeex\label{ex:ch13-6} 编写 Python 脚本模拟带有有限阶段“计算停机检验”的 Kleene 树构造（使用两类停机输出 $A_0,A_1$ 剪枝），在有限深度 $d=8$ 内输出存活节点数，并比较选取最左可达分枝与低基定理中逐项决定跳跃的区别。
 \end{exercises}

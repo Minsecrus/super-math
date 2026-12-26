@@ -7,8 +7,8 @@
 时间演化的数值离散绝非单纯追逐局部 Taylor 截断阶数，而是必须尊重微分方程的内在几何与概率结构。三类物理与统计动力学提出了截然不同的数值保真诉求：
 \begin{enumerate}
   \item \textbf{刚性多尺度与代数约束}：化学反应动力学与热扩散半离散常微分方程同时包含毫秒级衰减的快瞬态与小时级演化的慢流形。即便快瞬态早已肉眼不可见，显式 Runge--Kutta 法仍被迫采用极小步长，否则舍入误差会迅速放大至溢出；而在带有代数守恒约束的微分代数方程（DAE）中，不满足相容初值或指标过高的格式更会产生显著数值漂移。
-  \item \textbf{哈密顿系统长期保真}：天体力学与分子动力学须模拟成千上万个周期。经典四阶 Runge--Kutta（RK4）虽单步极准，却因微弱人工耗散导致能量与角动量随时间单调漂移；而二阶辛 St\"ormer--Verlet 格式每步仅算一次力场，却能严格保持一个邻近的修正哈密顿量，在极长时间积分中保持能量无单调漂移。
-  \item \textbf{随机微积分与布朗路径}：在 It\^o 随机微分方程中，布朗增量满足二次变差 $(\dd W_t)^2=\dd t$，改变了 Taylor 展开的阶数计数。最直观的 Euler--Maruyama 格式在逐路径强收敛意义下仅有 $1/2$ 阶，在分布期望弱收敛意义下达 $1$ 阶；唯有补上 Iterated It\^o 积分修正（Milstein 格式），方能将强收敛提至 $1$ 阶。
+  \item \textbf{哈密顿系统长期保真}：天体力学与分子动力学须模拟成千上万个周期。经典四阶 Runge--Kutta（RK4）虽单步极准，却可能因人工耗散而出现能量与角动量漂移；而二阶辛 St\"ormer--Verlet 格式每步仅算一次力场，在适当的固定步长和解析性条件下，能在很长时间内近似保持修正哈密顿量。
+  \item \textbf{随机微积分与布朗路径}：在 It\^o 随机微分方程中，布朗增量满足二次变差 $(\dd W_t)^2=\dd t$，改变了 Taylor 展开的阶数计数。最直观的 Euler--Maruyama 格式在同路径均方根误差意义下一般为 $1/2$ 阶，在分布期望弱收敛意义下达 $1$ 阶；对光滑的标量单噪声方程，补上二重 It\^o 积分修正（Milstein 格式）可将强收敛提至 $1$ 阶。
 \end{enumerate}
 本章系统建立刚性 A/L-稳定性与 DAE 指标、保辛几何积分与后向修正能量，以及数值 SDE 的强/弱收敛与均方稳定理论。
 \end{intuition}
@@ -89,14 +89,14 @@
 对 $k$ 步线性多步法：
 \begin{enumerate}
   \item \textbf{第一障碍}：零稳定的 $k$ 步 LMM 的相容阶 $p$ 满足 $p\le k+2$（$k$ 为偶数）、$p\le k+1$（$k$ 为奇数）；若为显式（$\beta_k=0$）则必有 $p\le k$。
-  \item \textbf{第二障碍}：任意 A-稳定的线性多步法必为隐式且其阶数不超过 $2$（$p\le 2$）；在所有二阶 A-稳定 LMM 中，梯形法具有最小的误差常数 $C_3=-\frac{1}{12}$。
+  \item \textbf{第二障碍}：任意 A-稳定的线性多步法必为隐式且其阶数不超过 $2$（$p\le 2$）；在所有二阶 A-稳定 LMM 中，梯形法具有绝对值最小的归一化误差常数 $C_3=-\frac{1}{12}$。
 \end{enumerate}
 \end{theorem}
 
-Dahlquist 第二障碍解释了数值计算中的两项关键设计选择：其一，向后差分公式（BDF）在 $k\le 2$ 时 A-稳定，而高阶 BDF3--BDF6 只能退而求其次追求包含负实轴楔形区域的 $A(\alpha)$-稳定性（且 BDF7 起丧失零稳定性）；其二，隐式 Runge--Kutta 家族（如 Radau IIA 与 Gauss--Legendre）不受第二障碍约束，可以构造出任意高阶的 A/L-稳定方法。下面的命题展示达到第二障碍阶数上界的二阶向后差分法 BDF2。
+Dahlquist 第二障碍解释了数值计算中的两项关键设计选择：其一，向后差分公式（BDF）在 $k\le 2$ 时 A-稳定，而高阶 BDF3--BDF6 只能退而求其次追求包含负实轴楔形区域的 $A(\alpha)$-稳定性（且 BDF7 起丧失零稳定性）；其二，隐式 Runge--Kutta 家族（如 Radau IIA 与 Gauss--Legendre）不受第二障碍约束，可以构造出任意高阶的 A-稳定方法，其中 Radau IIA 还具有 L-稳定性。下面的命题展示达到第二障碍阶数上界的二阶向后差分法 BDF2。
 
 \begin{proposition}[BDF2 的零稳定性与 A/L-稳定性]\label{prop:ch7-bdf2}
-二步向后差分公式（BDF2）$\frac{3}{2}y_{n+2}-2y_{n+1}+\frac{1}{2}y_n = h f(t_{n+2}, y_{n+2})$ 是二阶、零稳定且同时满足 A-稳定与 L-稳定的线性多步法。
+二步向后差分公式（BDF2）$\frac{3}{2}y_{n+2}-2y_{n+1}+\frac{1}{2}y_n = h f(t_{n+2}, y_{n+2})$ 是二阶、零稳定且同时满足 A-稳定与 L-稳定的线性多步法（这里对多步法用全部特征根的最大模代替单步稳定函数的模来定义 L-稳定性）。
 \end{proposition}
 
 \begin{proof}
@@ -183,7 +183,7 @@ Dahlquist 第二障碍解释了数值计算中的两项关键设计选择：其�
     = \exp\!\left(h(A+B) + \frac{h^2}{2}[B,A] + O(h^3)\right),
   \]
   局部误差为 $O(h^2)$、全局精度为 $1$ 阶（当且仅当 $[A,B]=0$ 时分裂精确无误差）。
-  \item \textbf{Strang 对称分裂（$2$ 阶）}：对称复合精确消去全部偶数次 $h$ 误差项，满足
+  \item \textbf{Strang 对称分裂（$2$ 阶）}：对称复合的对数中全部偶数次幂项消失，满足
   \begin{equation}\label{eq:ch7-strang-bch}
   \begin{aligned}
     e^{\frac{h}{2}A} e^{hB} e^{\frac{h}{2}A}
@@ -191,7 +191,7 @@ Dahlquist 第二障碍解释了数值计算中的两项关键设计选择：其�
       & + h^3\Bigl(\frac{1}{12}[B,[B,A]] - \frac{1}{24}[A,[A,B]]\Bigr)\Bigr),
   \end{aligned}
   \end{equation}
-  因而局部截断误差为 $O(h^3)$、全局收敛阶至少为 $2$ 阶：当三阶主导误差对易子 $\frac{1}{12}[B,[B,A]] - \frac{1}{24}[A,[A,B]]$ 非零时，全局收敛阶恰为 $2$ 阶；若该三阶项抵消，由于偶次幂误差恒为零，全局收敛阶自动提升至至少 $4$ 阶；特别地，当 $[A,B]=0$ 或二步幂零条件 $[A,[A,B]]=[B,[B,A]]=0$ 成立时，该对称分裂精确无误差。
+  因而局部截断误差为 $O(h^3)$、全局收敛阶至少为 $2$ 阶：当三阶主导误差对易子 $\frac{1}{12}[B,[B,A]] - \frac{1}{24}[A,[A,B]]$ 非零时，全局收敛阶恰为 $2$ 阶；若该三阶项抵消，由于对数展开中偶次幂系数恒为零，全局收敛阶自动提升至至少 $4$ 阶；特别地，当 $[A,B]=0$ 或二步幂零条件 $[A,[A,B]]=[B,[B,A]]=0$ 成立时，该对称分裂精确无误差。
 \end{enumerate}
 \end{proposition}
 
@@ -242,7 +242,7 @@ Dahlquist 第二障碍解释了数值计算中的两项关键设计选择：其�
 
 \begin{theorem}[St\"ormer--Verlet 与隐式中点法的保辛性]\label{thm:ch7-verlet-symplectic}
 \begin{enumerate}
-  \item 对可分离哈密顿量 $H(q,p)=T(p)+V(q)$（$T,V\in C^2$），\term{速度 St\"ormer--Verlet 格式}（蛙跳法）
+  \item 对可分离哈密顿量 $H(q,p)=T(p)+V(q)$（$T,V\in C^3$），\term{速度 St\"ormer--Verlet 格式}（蛙跳法）
   \begin{equation}\label{eq:ch7-verlet}
     \begin{aligned}
       p_{n+1/2} &= p_n - \tfrac{h}{2}\grad V(q_n), \\
@@ -274,7 +274,7 @@ Dahlquist 第二障碍解释了数值计算中的两项关键设计选择：其�
     \begin{pmatrix} I & 0 \\ -\tau S_V & I \end{pmatrix}
   = \begin{pmatrix} \tau(S_V-S_V^T) & I \\ -I & 0 \end{pmatrix} = J.
 \]
-同理 $(D\Phi_\tau^T)^T J\, D\Phi_\tau^T = J$。因为满足 \eqref{eq:ch7-symplectic-cond} 的映射在复合下构成群（链式法则 $(AB)^T J (AB) = B^T(A^T J A)B = J$），故 $\Phi_h^{\mathrm{SV}}$ 严格保辛。时间对称性由 $(\Phi_{h/2}^V)^{-1}=\Phi_{-h/2}^V$ 与 $(\Phi_h^T)^{-1}=\Phi_{-h}^T$ 直接推出；由 $\Phi_{-h}\circ\Phi_h=\id$，任何相容时间对称单步法的单步局部误差首项 $\Phi_h(z)-\varphi_h(z)=C(z)h^{p+1}+O(h^{p+2})$ 必满足 $\bigl(1+(-1)^{p+1}\bigr)C(z)=0$（等价地，修正方程有效生成元仅含奇数次 $h$），故精度阶 $p$ 必为偶数（此处为二阶）。
+同理 $(D\Phi_\tau^T)^T J\, D\Phi_\tau^T = J$。因为满足 \eqref{eq:ch7-symplectic-cond} 的映射的复合仍满足该式（链式法则 $(AB)^T J (AB) = B^T(A^T J A)B = J$），故 $\Phi_h^{\mathrm{SV}}$ 严格保辛。时间对称性由 $(\Phi_{h/2}^V)^{-1}=\Phi_{-h/2}^V$ 与 $(\Phi_h^T)^{-1}=\Phi_{-h}^T$ 直接推出；由 $\Phi_{-h}\circ\Phi_h=\id$，任何相容时间对称单步法的单步局部误差首项 $\Phi_h(z)-\varphi_h(z)=C(z)h^{p+1}+O(h^{p+2})$ 必满足 $\bigl(1+(-1)^{p+1}\bigr)C(z)=0$（等价地，单步映射的形式对数仅含奇数次 $h$），故精度阶 $p$ 必为偶数（此处为二阶）。
 
 (2) 记 $\bar{z}\coloneqq\frac{z_n+z_{n+1}}{2}$ 与对称 Hessian 矩阵 $S\coloneqq\Hess H(\bar{z})=S^T$。对隐式中点方程两端关于 $z_n$ 求全微分得
 \[
@@ -328,12 +328,12 @@ Dahlquist 第二障碍解释了数值计算中的两项关键设计选择：其�
 (2) 对中心力势 $V(q)=U(\|q\|_2)$，梯度 $\grad V(q) = \frac{U'(\|q\|_2)}{\|q\|_2} q$ 严格沿径向平行于 $q$。在 \eqref{eq:ch7-verlet} 的三个子步中：势能踢步 $p\mapsto p + c\,q$ 对 $q\times p = q_1 p_2 - q_2 p_1$ 的增量为 $c\,(q\times q)=0$；动能漂移 $q\mapsto q + h p$ 的增量为 $h\,(p\times p)=0$。故每步严格保持 $L(q_{n+1},p_{n+1})=L(q_n,p_n)$。
 \end{proof}
 
-对于一般解析非线性哈密顿系统，后向误差分析证明：保辛积分器 $\Phi_h$ 等价于某个渐近展开\term{修正哈密顿量} $\widetilde{H}_h = H + h^p H_{p+1} + h^{p+1}H_{p+2} + \cdots$ 的精确哈密顿流（截断余项仅指数级微小 $O(e^{-c/h})$），这从理论上解释了辛积分器在指数长时间 $T\sim O(e^{c/h})$ 内能量仅有界振荡而不发生单调漂移的原因。
+对于解析哈密顿系统，若固定步长 $h$ 足够小，数值轨道留在解析域的紧子集中，则解析的 $p$ 阶辛积分器通常可作后向误差分析。形式修正哈密顿量 $\widetilde{H}_h = H + h^p H_{p+1} + h^{p+1}H_{p+2} + \cdots$ 未必收敛。适当截断后，其时间 $h$ 流与数值单步映射的差可达 $O(e^{-c/h})$，故在 $T\le e^{c'/h}$（$0<c'<c$）内，真实能量误差仍为 $O(h^p)$。
 
 \begin{example}[反例：RK4 在开普勒轨道上的长期能量与角动量漂移]\label{ex:ch7-rk4-drift}
 考察单位引力参数开普勒二体问题 $q'=p,\ p'=-q/\|q\|_2^3$，初值 $q_0=(1,0)^T,\ p_0=(0,1)^T$（精确解为单位圆轨道，周期 $2\pi$，能量 $E=-\frac{1}{2}$，角动量 $L=1$）。取每周期 $64$ 步模拟 $1000$ 圈（共 $64000$ 步）：
 \begin{itemize}
-  \item \textbf{经典四阶 RK4}：其稳定函数在虚轴上的模长为 $|R_{\mathrm{RK4}}(iy)| = \sqrt{1 - y^6/72 + y^8/576} < 1$（小 $y$），每步都引入微小的人工数值耗散。千圈之后，尽管单圈误差极小，累积能量漂移仍线性攀升至 $8.04\times 10^{-4}$，角动量亦同步漂移 $8.0\times 10^{-4}$，轨道不可逆地向中心螺旋收缩；
+  \item \textbf{经典四阶 RK4}：其稳定函数在虚轴上的模长为 $|R_{\mathrm{RK4}}(iy)| = \sqrt{1 - y^6/72 + y^8/576} < 1$（小 $y$），说明在线性振子上存在微小耗散。对非线性开普勒问题直接数值积分千圈之后，尽管单圈误差极小，累积能量漂移仍线性攀升至 $8.04\times 10^{-4}$，角动量亦同步漂移 $8.0\times 10^{-4}$，轨道不可逆地向中心螺旋收缩；
   \item \textbf{二阶速度 Verlet}：复用上一步末端加速度后每步仅需 $1$ 次引力求值（RK4 需 $4$ 次），千圈全程最大能量偏差始终保持在 $1.14\times 10^{-5}$ 以内（末端为 $3.56\times 10^{-6}$），角动量守恒误差达到机器精度 $1.8\times 10^{-15}$。
 \end{itemize}
 \end{example}
@@ -407,7 +407,7 @@ Milstein 修正项中的系数 $\frac{1}{2}((\Delta W_n)^2-h)$ 来源于 It\^o �
     + \frac{1}{2}b(X_t)b'(X_t)\bigl((\Delta W)^2 - h\bigr) + R_{\mathrm{loc}},
   \end{equation}
   其中余项满足 $|\E[R_{\mathrm{loc}}\mid\cat{F}_t]|=O(h^2)$ 且 $\E[R_{\mathrm{loc}}^2\mid\cat{F}_t]=O(h^3)$。
-  \item \textbf{Euler--Maruyama} 丢弃了条件均值为零、在非加性噪声 $bb'\not\equiv 0$ 下条件方差与无条件方差均为 $\Theta(h^2)$ 的修正项 $\frac{1}{2}bb'((\Delta W)^2-h)$，故一般仅具全局\term{强收敛阶 $1/2$}（$O(h^{1/2})$），而全局\term{弱收敛阶为 $1$}（$O(h)$）。
+  \item \textbf{Euler--Maruyama} 丢弃了条件均值为零、条件方差为 $\tfrac12[b(X_t)b'(X_t)]^2h^2$ 的修正项 $\frac{1}{2}bb'((\Delta W)^2-h)$，故一般仅具全局\term{强收敛阶 $1/2$}（$O(h^{1/2})$），而全局\term{弱收敛阶为 $1$}（$O(h)$）。
   \item \textbf{Milstein 格式}保留了该修正项，将局部均方误差压至 $O(h^3)$，从而将全局\term{强收敛阶提升至 $1$}（$O(h)$）；特别地，当扩散系数为加性常数（$b'(x)\equiv 0$）时，EM 与 Milstein 重合且自动达到强 $1$ 阶。
 \end{enumerate}
 \end{theorem}
@@ -425,7 +425,7 @@ Milstein 修正项中的系数 $\frac{1}{2}((\Delta W_n)^2-h)$ 来源于 It\^o �
 \end{align*}
 利用 It\^o 等距性，逐项核对 $R_{\mathrm{loc}}$ 中全部剩余多重积分（含 $\int\int\dd s\,\dd s$、$\int\int\dd s\,\dd W_s$、$\int\int\dd W_s\,\dd s$ 与三重 $\int\int\int\dd W\dd W\dd W$）：带纯 $\dd s$ 的二重积分为 $O(h^2)$，混合与三重 It\^o 积分期望均为零且二阶矩为 $O(h^3)$，由此证得 \eqref{eq:ch7-ito-taylor}。
 
-(2)--(3) 记单步局部截断误差为 $\xi_n$。由离散 Gronwall 不等式（结合全局 Lipschitz 条件）：若局部均值误差 $|\E[\xi_n\mid\cat{F}_{t_n}]|=O(h^{p_1})$ 且局部均方误差 $\E[\xi_n^2\mid\cat{F}_{t_n}]=O(h^{2p_2})$，则 $N=T/h$ 步鞅项按平方和累加贡献 $N\cdot O(h^{2p_2}) = O(h^{2p_2-1})$，漂移偏差按线性累加贡献 $(N\cdot O(h^{p_1}))^2 = O(h^{2p_1-2})$，从而全局均方根强误差为 $O(h^{\min(p_1-1,\, p_2-1/2)})$。对 EM，丢弃的 Milstein 项满足 $\E[(\Delta W)^2-h]=0$ 与 $\E[((\Delta W)^2-h)^2]=3h^2-2h^2+h^2=2h^2$，故 $p_1=2,\ p_2=1$，强阶为 $\min(1,\frac{1}{2})=\frac{1}{2}$；而在弱误差（Kolmogorov 后向 PDE 展开）中，所有局部条件一阶矩误差为 $O(h^2)$，叠加 $N=T/h$ 步即得弱 $1$ 阶 $O(h)$。对 Milstein，保留二重积分后 $p_1=2,\ p_2=\frac{3}{2}$，故强阶跃升至 $\min(1,1)=1$。
+(2)--(3) 记单步局部截断误差为 $\xi_n$。由离散 Gronwall 不等式（结合全局 Lipschitz 条件）：若局部均值误差 $|\E[\xi_n\mid\cat{F}_{t_n}]|=O(h^{p_1})$ 且局部均方误差 $\E[\xi_n^2\mid\cat{F}_{t_n}]=O(h^{2p_2})$，则 $N=T/h$ 步鞅项按平方和累加贡献 $N\cdot O(h^{2p_2}) = O(h^{2p_2-1})$，漂移偏差按线性累加贡献 $(N\cdot O(h^{p_1}))^2 = O(h^{2p_1-2})$，从而全局均方根强误差为 $O(h^{\min(p_1-1,\, p_2-1/2)})$。对 EM，丢弃的 Milstein 项满足 $\E[(\Delta W)^2-h]=0$ 与 $\E[((\Delta W)^2-h)^2]=3h^2-2h^2+h^2=2h^2$，故 $p_1=2,\ p_2=1$，强阶为 $\min(1,\frac{1}{2})=\frac{1}{2}$；对弱误差，令 $u(t,x)=\E[\varphi(X_T^{t,x})]$ 为从 $(t,x)$ 出发的终值期望。将 $u(t+h,x+a(x)h+b(x)\Delta W)$ 作 Taylor 展开并取期望，利用高斯奇数阶矩为零、四阶矩为 $3h^2$，得到 $u(t,x)+h(\partial_t u+\cat{L}_0u)(t,x)+O(h^2)$。由 Kolmogorov 后向方程，一阶项为零。余项常数至多随 $x$ 多项式增长，由 EM 的有界矩估计和逐步望远镜求和得全局弱误差 $O(h)$。对 Milstein，保留二重积分后 $p_1=2,\ p_2=\frac{3}{2}$，故强阶跃升至 $\min(1,1)=1$。
 
 为给出不依赖渐近常数的精确印证，考察纯乘性几何布朗运动 $\dd X_t = X_t\,\dd W_t$（$X_0=1, T=1, h=1/N$），其精确解为 $X_1 = \exp(W_1 - \frac{1}{2})$，精确二阶矩 $\E[X_1^2]=e$。记单步增量 $Z=\Delta W\sim\mathcal{N}(0,h)$、精确乘子 $D=e^{Z-h/2}$、EM 乘子 $E=1+Z$。直接计算得 $\E[E^2]=1+h$，且由高斯测度平移（$\E[g(Z)e^{Z-h/2}]=\E[g(Z+h)]$）得 $\E[DE] = \E[1+Z+h] = 1+h$。利用各步独立性立得精确闭式误差：
 \[
@@ -433,7 +433,7 @@ Milstein 修正项中的系数 $\frac{1}{2}((\Delta W_n)^2-h)$ 来源于 It\^o �
   = \E[D^2]^N - 2\E[DE]^N + \E[E^2]^N
   = e - (1+h)^N.
 \]
-展开 $(1+h)^{1/h} = e(1-\frac{h}{2}+O(h^2))$ 即见：EM 的精确强误差首项为 $\sqrt{\frac{eh}{2}} = \Theta(h^{1/2})$，而针对 $\varphi(x)=x^2$ 的精确弱误差恰为 $e-(1+h)^N = \frac{eh}{2}+O(h^2) = \Theta(h)$。（Milstein 的精确闭式强误差 $\sqrt{e/6}\,h$ 见习题~\ref{ex:ch7-5}。）
+展开 $(1+h)^{1/h} = e(1-\frac{h}{2}+O(h^2))$ 即见：EM 的精确强误差首项为 $\sqrt{\frac{eh}{2}} = \Theta(h^{1/2})$，而针对 $\varphi(x)=x^2$ 的精确弱误差恰为 $e-(1+h)^N = \frac{eh}{2}+O(h^2) = \Theta(h)$。（Milstein 的强误差渐近首项 $\sqrt{e/6}\,h$ 见习题~\ref{ex:ch7-5}。）
 \end{proof}
 
 正如刚性 ODE 需考察绝对稳定域，含乘性噪声的 SDE 必须考察离散二阶矩是否保持衰减。
@@ -639,7 +639,7 @@ Slopes: EMs=0.50 Mils=0.99 EMw=0.92
 \begin{enumerate}
   \item \textbf{微分几何与随机分析接口}：保辛条件 \eqref{eq:ch7-symplectic-cond} 正是卷五第~8 章辛流形上拉回保 $2$-形式 $\Phi_h^*\omega = \omega$ 的坐标表达；而引理~\ref{lem:ch7-ito-double} 的 It\^o 二重积分直接脱胎于卷七第~3 章布朗运动二次变差理论。
   \item \textbf{与偏微分方程接口}：第~8 章在将抛物型热扩散或对流扩散 PDE 半离散为高维刚性常微分方程组（线方法）时，A/L-稳定性直接决定隐式时间推进（如 Crank--Nicolson vs BDF/Radau）是否抑制高频空间振荡。
-  \item \textbf{与 MCMC 采样及扩散生成模型接口}：第~15 章的哈密顿蒙特卡洛（HMC）核心推进步骤正是定理~\ref{thm:ch7-verlet-symplectic} 的蛙跳 Verlet 辛积分器（利用保体积与时间可逆性保证 Metropolis 接受率无 Jacobian 畸变且长期高接受率）；而无调整 Langevin 采样（LMC）与第~16 章得分扩散生成模型，本质上就是对 Langevin/逆时 SDE 执行 Euler--Maruyama 及其高阶指数/预测-校正离散。
+  \item \textbf{与 MCMC 采样及扩散生成模型接口}：第~15 章的哈密顿蒙特卡洛（HMC）核心推进步骤正是定理~\ref{thm:ch7-verlet-symplectic} 的蛙跳 Verlet 辛积分器（利用保体积与时间可逆性使 Metropolis 接受公式无需额外 Jacobian 因子，接受率仍取决于能量误差）；而无调整 Langevin 采样（LMC）与第~16 章得分扩散生成模型，本质上就是对 Langevin/逆时 SDE 执行 Euler--Maruyama 及其高阶指数/预测-校正离散。
 \end{enumerate}
 \end{masterbox}
 

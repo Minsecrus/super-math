@@ -61,7 +61,7 @@
   Z_0(t) = e^{2t}\int_{-\infty}^{+\infty} e^{-t u^2}\,\dd u\cdot\bigl(1 + O(t^{-1})\bigr)
          = \sqrt{\frac{\pi}{t}}\,e^{2t}\bigl(1 + O(t^{-1})\bigr),
 \]
-同理 $Z_1(t) = \sqrt{\frac{\pi}{t}}\,e^{2t}(1 + O(t^{-1}))$（极大值在 $\theta = 0$，且 $2\cos\theta = 2 - \theta^2 + O(\theta^4)$）。代回归一化基底，在临界点附近呈现精确的高斯局域化主项：
+同理 $Z_1(t) = \sqrt{\frac{\pi}{t}}\,e^{2t}(1 + O(t^{-1}))$（极大值在 $\theta = 0$，且 $2\cos\theta = 2 - \theta^2 + O(\theta^4)$）。代回归一化基底，在距临界点 $O(t^{-1/2})$ 范围内呈现精确的高斯局域化主项：
 \begin{align*}
   \omega_{t,0}(\theta) &\sim \left(\frac{t}{\pi}\right)^{1/4} e^{-t(\theta - \pi)^2/2} \quad (\theta \approx \pi), \\
   \omega_{t,1}(\theta) &\sim \left(\frac{t}{\pi}\right)^{1/4} e^{-t\theta^2/2}\,\dd\theta \quad (\theta \approx 0),
@@ -76,7 +76,7 @@
 \]
 即 $T_t \circ \dd = \dd_t \circ T_t$。由于 $f \in C^\infty(M, \R)$，$T_{-t}(\eta) = e^{tf}\eta$ 是 $T_t$ 的双边逆映射且同样光滑，故 $T_t$ 是上链复形同构 $(\Omega^\bullet(M), \dd) \xrightarrow{\sim} (\Omega^\bullet(M), \dd_t)$。它在每阶诱导线性同构 $H_{\mathrm{dR}}^k(M; \R) \xrightarrow{\sim} H^k(\Omega^\bullet(M), \dd_t)$。
 
-\textbf{(2) Witten--Hodge 分解与 $\dim\ker\Delta_t^{(k)}$ 的 $t$-无关性。}由命题~\ref{prop:ch17-bochner}(2)，$\Delta_t^{(k)} = \Delta^{(k)} + t^2\abs{\dd f}_g^2 + t L_f$ 与 Hodge 拉普拉斯算子 $\Delta^{(k)}$ 仅相差零阶光滑对称丛自同态，因而具有相同的二阶主象征 $\sigma_2(\Delta_t^{(k)})(x, \xi) = \abs{\xi}_g^2\,\id$。作为闭黎曼流形上的对称二阶椭圆微分算子，$\Delta_t^{(k)}$ 在 $L^2\Omega^k(M)$ 上本质自伴，具有紧预解式、有限维光滑核 $\ker\Delta_t^{(k)} \subset \Omega^k(M)$，且谱为离散无界正序列 $0 \le \lambda_0 \le \lambda_1 \le \cdots \to +\infty$（椭圆正则性与 Fredholm 择一性见卷五第~19 章）。特别地，$0$ 为 $\Spec(\Delta_t^{(k)})$ 中的孤立点，存在有界 Green 算子 $G_t^{(k)} : (\ker\Delta_t^{(k)})^\perp \to (\ker\Delta_t^{(k)})^\perp$（并将光滑形式映为光滑形式）满足 $\Delta_t^{(k)} G_t^{(k)} = \id - \Pi_0$。对任意 $\omega \in \Omega^k(M)$，记 $\omega_0 \coloneqq \Pi_0\omega \in \ker\Delta_t^{(k)}$，则
+\textbf{(2) Witten--Hodge 分解与 $\dim\ker\Delta_t^{(k)}$ 的 $t$-无关性。}由命题~\ref{prop:ch17-bochner}(2)，$\Delta_t^{(k)} = \Delta^{(k)} + t^2\abs{\dd f}_g^2 + t L_f$ 与 Hodge 拉普拉斯算子 $\Delta^{(k)}$ 仅相差零阶光滑对称丛自同态，因而具有相同的二阶主象征 $\sigma_2(\Delta_t^{(k)})(x, \xi) = \abs{\xi}_g^2\,\id$。作为闭黎曼流形上的对称二阶椭圆微分算子，$\Delta_t^{(k)}$ 在 $L^2\Omega^k(M)$ 上本质自伴，具有紧预解式、有限维光滑核 $\ker\Delta_t^{(k)} \subset \Omega^k(M)$，且谱为离散无界正序列 $0 \le \lambda_0 \le \lambda_1 \le \cdots \to +\infty$（椭圆正则性与 Fredholm 择一性见卷五第~19 章）。特别地，正谱与 $0$ 有正距离，存在有界 Green 算子 $G_t^{(k)} : (\ker\Delta_t^{(k)})^\perp \to (\ker\Delta_t^{(k)})^\perp$（并将光滑形式映为光滑形式）满足 $\Delta_t^{(k)} G_t^{(k)} = \id - \Pi_0$。对任意 $\omega \in \Omega^k(M)$，记 $\omega_0 \coloneqq \Pi_0\omega \in \ker\Delta_t^{(k)}$，则
 \[
   \omega = \omega_0 + \dd_t\bigl(\dd_t^* G_t^{(k)}(\omega - \omega_0)\bigr)
          + \dd_t^*\bigl(\dd_t G_t^{(k)}(\omega - \omega_0)\bigr).
@@ -112,7 +112,7 @@
 \textbf{(2) 南北极正定向旋转权。}球面 $S^2$ 的标准定向由面积形式 $\omega = \sin\theta\,\dd\theta\wedge\dd\varphi$ 确定。
 \begin{itemize}[leftmargin=1.8em]
   \item 在北极 $N$（$\theta = 0$）附近取测地法坐标 $x = \theta\cos\varphi, y = \theta\sin\varphi$，算得 $\dd x\wedge\dd y = \theta\,\dd\theta\wedge\dd\varphi$，与 $\omega$ 同定向；此时 $X = \partial_\varphi = -y\partial_x + x\partial_y$，故 $L_N(\partial_x) = [X, \partial_x]|_N = -\partial_y$、$L_N(\partial_y) = +\partial_x$，在正定向基 $(\partial_x, \partial_y)$ 下矩阵为 $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$，旋转权 $w(N) = +1$。
-  \item 在南极 $S$（$\theta = \pi$）附近置 $\rho \coloneqq \pi - \theta > 0$，为保持与 $\sin\theta\,\dd\theta\wedge\dd\varphi = -\rho\,\dd\rho\wedge\dd\varphi$ 同定向，取正定向坐标 $\tilde{x} = \rho\cos\varphi, \tilde{y} = -\rho\sin\varphi$（核验 $\dd\tilde{x}\wedge\dd\tilde{y} = -\rho\,\dd\rho\wedge\dd\varphi = +\rho\,\dd\theta\wedge\dd\varphi$）。在此坐标中 $X = \partial_\varphi = -\rho\sin\varphi\,\partial_{\tilde{x}} - \rho\cos\varphi\,\partial_{\tilde{y}} = \tilde{y}\partial_{\tilde{x}} - \tilde{x}\partial_{\tilde{y}} = -(-\tilde{y}\partial_{\tilde{x}} + \tilde{x}\partial_{\tilde{y}})$，矩阵为 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$，旋转权 $w(S) = -1$。
+  \item 在南极 $S$（$\theta = \pi$）附近置 $\rho \coloneqq \pi - \theta > 0$，为保持与 $\sin\theta\,\dd\theta\wedge\dd\varphi = -\sin\rho\,\dd\rho\wedge\dd\varphi$ 同定向，取正定向坐标 $\tilde{x} = \rho\cos\varphi, \tilde{y} = -\rho\sin\varphi$（核验 $\dd\tilde{x}\wedge\dd\tilde{y} = -\rho\,\dd\rho\wedge\dd\varphi = +\rho\,\dd\theta\wedge\dd\varphi$）。在此坐标中 $X = \partial_\varphi = -\rho\sin\varphi\,\partial_{\tilde{x}} - \rho\cos\varphi\,\partial_{\tilde{y}} = \tilde{y}\partial_{\tilde{x}} - \tilde{x}\partial_{\tilde{y}} = -(-\tilde{y}\partial_{\tilde{x}} + \tilde{x}\partial_{\tilde{y}})$，矩阵为 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$，旋转权 $w(S) = -1$。
 \end{itemize}
 
 \textbf{(3) ABBV 面积计算与 Duistermaat--Heckman 验证。}对 $\alpha = \omega + H$（最高次分量为 $\omega$，$0$-形式分量为 $H$，$m = 1$）应用定理~\ref{thm:ch17-abbv}：
@@ -154,19 +154,21 @@
 \[
   S_E[\gamma_\pm] = t\bigl(f(q) - f(p_\pm)\bigr) = \frac{t}{4}.
 \]
-记 $f_1(x) \coloneqq \frac{1}{4}(x^2 - 1)^2$，因 $f(x, y) = f_1(x) + \frac{1}{2}y^2$ 分离变量，$y$ 方向在唯一归一化零模 $\psi_{0,y}(y) = (t/\pi)^{1/4} e^{-ty^2/2}$ 上解耦。在 $x$ 方向，由 $f_1''(\pm 1) = 2$、$f_1''(0) = -1$ 及引理~\ref{lem:ch17-oscillator}，在临界点附近的归一化 WKB 试探态为
+记 $f_1(x) \coloneqq \frac{1}{4}(x^2 - 1)^2$，因 $f(x, y) = f_1(x) + \frac{1}{2}y^2$ 分离变量，$y$ 方向在唯一归一化零模 $\psi_{0,y}(y) = (t/\pi)^{1/4} e^{-ty^2/2}$ 上解耦。在 $x$ 方向，由 $f_1''(\pm 1) = 2$、$f_1''(0) = -1$ 及引理~\ref{lem:ch17-oscillator}，在临界点附近的已按主项归一化的 WKB 试探态为
 \[
   \phi_{t,p_\pm}(x, y) = \chi_\pm(x)\left(\frac{2t}{\pi}\right)^{1/4} e^{-t f_1(x)}\psi_{0,y}(y),
   \quad
   \phi_{t,q}(x, y) = \chi_q(x)\left(\frac{t}{\pi}\right)^{1/4} e^{t(f_1(x) - 1/4)}\psi_{0,y}(y)\,\dd x,
 \]
-其中光滑截断 $\chi_+(x)$ 在 $x > \delta$ 恒为 $1$、在 $x < -\delta$ 恒为 $0$，$\chi_-(x) \coloneqq 1 - \chi_+(x)$，而 $\chi_q$ 支于 $(-1, 1)$ 且在 $[-\delta, \delta]$ 上恒为 $1$（$0 < \delta < 1$）。利用 $\dd_t(e^{-tf_1}\psi_{0,y}) = 0$，得 $\dd_t\phi_{t,p_\pm} = \chi_\pm'(x)(2t/\pi)^{1/4}e^{-tf_1}\psi_{0,y}\,\dd x$。与 $\phi_{t,q}$ 作内积（$y$ 积分归一化为 $1$，且 $\int_{-\delta}^\delta \chi_\pm'(x)\,\dd x = \pm 1$），得到 WKB 隧穿矩阵元：
+其中光滑截断 $\chi_+(x)$ 在 $x > \delta$ 恒为 $1$、在 $x < -\delta$ 恒为 $0$，$\chi_-(x) \coloneqq 1 - \chi_+(x)$，而 $\chi_q$ 支于 $(-1, 1)$ 且在 $[-b,b]$ 上恒为 $1$（$0<\delta<b<1$），取 $\chi_+(-x)=\chi_-(x)$。利用 $\dd_t(e^{-tf_1}\psi_{0,y}) = 0$，得 $\dd_t\phi_{t,p_\pm} = \chi_\pm'(x)(2t/\pi)^{1/4}e^{-tf_1}\psi_{0,y}\,\dd x$。与 $\phi_{t,q}$ 作内积（$y$ 积分归一化为 $1$，且 $\int_{-\delta}^\delta \chi_\pm'(x)\,\dd x = \pm 1$），得到 WKB 隧穿矩阵元：
 \[
   \langle \dd_t\phi_{t,p_\pm}, \phi_{t,q}\rangle
   = \pm \left(\frac{2t^2}{\pi^2}\right)^{1/4} e^{-t/4}\bigl(1 + O(t^{-1})\bigr)
   = \pm \frac{2^{1/4}\sqrt{t}}{\sqrt{\pi}}\,e^{-t/4}\bigl(1 + O(t^{-1})\bigr).
 \]
-转到对称与反对称正交基 $\phi_{\mathrm{sym}} \coloneqq \frac{1}{\sqrt{2}}(\phi_{t,p_+} + \phi_{t,p_-})$、$\phi_{\mathrm{anti}} \coloneqq \frac{1}{\sqrt{2}}(\phi_{t,p_+} - \phi_{t,p_-})$：前者对应精确零模 $e^{-tf}$（矩阵元严格抵消为零），后者满足 $\langle \dd_t\phi_{\mathrm{anti}}, \phi_{t,q}\rangle = \frac{2^{3/4}\sqrt{t}}{\sqrt{\pi}}e^{-t/4}(1 + O(t^{-1}))$。取模平方即得 $\Delta_t^{(0)}$ 第一正特征值（亦为 $\Delta_t^{(1)}$ 最低特征值）的精确渐近劈裂阶：
+两井试探态由反射对称性有相同范数 $1+O(t^{-1})$，内积指数小。其和正比于精确零模 $e^{-tf}$，而归一化的差与鞍点试探态的微分矩阵元为 $\frac{2^{3/4}\sqrt{t}}{\sqrt{\pi}}e^{-t/4}(1 + O(t^{-1}))$。
+
+  为将矩阵元用于真实特征值，须投影到低能空间。分离变量后只需考虑 $x$ 方向。由 IMS 局域化和谐振子比较，低能 $0$-形式、$1$-形式空间分别为二维、一维，其余谱至少为 $ct$（在半径 $t^{-2/5}$ 的临界点邻域内，势能 Taylor 误差及截断误差均为 $o(t)$，外部势能至少为常数乘 $t^{6/5}$）。由截断导数的支集，$\|\dd_t\phi_{t,p_\pm}\|$ 和 $\|\dd_t^*\phi_{t,q}\|$ 分别至多为 $e^{-tf_1(\delta)}$ 和 $e^{-t(1/4-f_1(b))}$ 乘以 $t$ 的多项式。谱投影与微分交换，故矩阵元舍去的高能部分至多为这两个界之积除以 $\sqrt{ct}$。因 $f_1(\delta)>f_1(b)$，该误差相对主项指数小。投影归一化后取非零奇异值的平方，得到 $\Delta_t^{(0)}$ 第一正特征值（亦为 $\Delta_t^{(1)}$ 最低特征值）的渐近式：
 \[
   \lambda_1(t) = \frac{2\sqrt{2}\,t}{\pi}\,e^{-t/2}\bigl(1 + O(t^{-1})\bigr) \qquad (t \to +\infty).
 \]
@@ -197,8 +199,12 @@ def verify_circle(name, fp, fpp):
         H1 = -D2 + np.diag((t * fp) ** 2 + t * fpp)
         e0_b, e1_b = eigvalsh(H0), eigvalsh(H1)
         assert abs(e0_b[0]) < 1e-10 and abs(e1_b[0]) < 1e-10
-        max_pair = max(max_pair, float(np.max(np.abs(e0_b[:20] - e1_b[:20]))))
-        lam1_hist.append(float(e0_b[1]))
+        for a, b in ((e0_b, e1_b), (e0_f, e1_f)):
+            max_pair = max(max_pair, float(np.max(np.abs(a[:20] - b[:20]))))
+        # Resolve a tiny gap before squaring the singular values.
+        sv = np.linalg.svd(Dt, compute_uv=False)
+        assert np.count_nonzero(sv < 1e-10) == 1
+        lam1_hist.append(float(sv[-2] ** 2))
         for beta in (0.05, 0.2, 1.0, 5.0):
             wi_f = abs(float(np.sum(np.exp(-beta * e0_f) - np.exp(-beta * e1_f))))
             wi_b = abs(float(np.sum(np.exp(-beta * e0_b) - np.exp(-beta * e1_b))))
@@ -216,6 +222,8 @@ h2 = verify_circle(
 )
 # Perfect Morse function gap grows linearly; double-well lam1 decays exponentially
 assert h1[-1] > 19.0 and h2[2] < 1e-3 and h2[3] < 1e-7
+assert 1e-14 < h2[-1] < 1e-12
+print("double-well gaps:", [f"{v:.4e}" for v in h2])
 \end{pythoncode}
-\textbf{数值结论}：在全部 $(t, \beta)$ 组合与两种离散化下，圆周 $S^1$ 的 Witten 指标最大绝对偏差均不超过 $2\times 10^{-11}$，且直接 Bochner 离散化前 $20$ 个特征值的玻色--费米配对误差低于 $2\times 10^{-12}$，精确印证 $\Ind_W(\Delta_t) = \chi(S^1) = 0$。对完备函数 $f_1(\theta) = \cos\theta$，第一激发能级从 $1.00$ 单调增长至 $t = 10$ 处的 $19.48$；对非对称双井函数 $f_2(\theta) = \cos(2\theta) + 0.4\sin\theta$，次低能级在 $t = 3, 6$ 分别指数衰减至 $10^{-4}$ 与 $10^{-8}$ 以下，但在玻色与费米扇区严格等值并相互抵消，不改变零指标。
+\textbf{数值结论}：在全部 $(t, \beta)$ 组合与两种离散化下，圆周 $S^1$ 的 Witten 指标最大绝对偏差均不超过 $10^{-10}$，且两种离散化前 $20$ 个特征值的玻色--费米配对误差低于 $10^{-10}$，精确印证 $\Ind_W(\Delta_t) = \chi(S^1) = 0$。对完备函数 $f_1(\theta) = \cos\theta$，第一激发能级从 $1.00$ 单调增长至 $t = 10$ 处的 $19.48$；对非对称双井函数 $f_2(\theta) = \cos(2\theta) + 0.4\sin\theta$，次低能级在 $t = 3, 6$ 分别指数衰减至 约 $4.15\times10^{-4}$ 与 $5.08\times10^{-8}$。当 $t=10$ 时，次低能级约为 $2.01\times10^{-13}$，直接用 $10^{-10}$ 作特征值阈值会把它误判为零模。对 $D_t$ 先求奇异值，两个最小奇异值中只有一个低于 $10^{-10}$。
 \end{solution}

@@ -7,7 +7,7 @@
 假设甲可胜任任务 $A,B$，乙只能胜任任务 $A$。若贪心先把任务 $A$ 分给甲，乙便无事可做；必须允许沿反向边“撤销”甲的旧指派、改派至任务 $B$，才能把任务 $A$ 腾给乙并将总匹配数从 $1$ 增至 $2$。这一简单现象折射出本章全部核心算法的共同骨架：
 \begin{enumerate}
   \item \textbf{势能与三角不等式}：面对含负权边的有向图，引入顶点势函数 $h:V\to\R$ 将边权平移为非负重权 $w(u,v)+h(u)-h(v)\ge 0$，既不改变任何同起终点路径的相对优劣，又把负环存在性化为差分约束系统的不可行性（Johnson 重权与 Bellman--Ford 判别）。
-  \item \textbf{剩余网络与强对偶}：网络流通过剩余反向弧精确编码“可撤销的流量”；当且仅当剩余图中再无源汇增广路时，源可达集给出容量恰等于当前流值的最小割，从而用组合构造同时证明了线性规划强对偶与整数最优解的存在性；分层阻塞流更把最坏复杂度压至强多项式 $O(V^2 E)$ 与单位容量 $O(E\sqrt{V})$。
+  \item \textbf{剩余网络与强对偶}：网络流通过剩余反向弧精确编码“可撤销的流量”；当且仅当剩余图中再无源汇增广路时，源可达集给出容量恰等于当前流值的最小割，从而用组合构造同时证明了流与割的强对偶性及整数容量下整数最优解的存在性；分层阻塞流更把最坏复杂度压至强多项式 $O(V^2 E)$ 与单位网络上的 $O(E\sqrt{V})$。
   \item \textbf{奇环障碍与带花树收缩}：二分图的匹配对偶（Hall/K\"onig）可直接归约为单位容量网络流；但一般图中的奇圈破坏了单调二部性，唯有通过 Tutte--Berge 奇分量亏缺公式与 Edmonds 带花树收缩，方能把奇圈折叠为单一超顶点并在多项式时间内求解最大匹配。
 \end{enumerate}
 \end{intuition}
@@ -16,7 +16,7 @@
 \section{最短路、Johnson 势能重权与负环判别}\label{sec:ch7-shortest-path}
 % ----------------------------------------------------------------------------
 
-设 $G=(V,E,w)$ 为带实边权 $w:E\to\R$ 的有限有向图（$|V|=n, |E|=m$）。顶点对 $(u,v)$ 的最短路距离 $\dist_w(u,v)$ 定义为从 $u$ 到 $v$ 的全部有向步行权值之和的下确界；若存在可达的负权有向环，则下确界为 $-\infty$。
+设 $G=(V,E,w)$ 为带实边权 $w:E\to\R$ 的有限有向图（$|V|=n, |E|=m$）。顶点对 $(u,v)$ 的最短路距离 $\dist_w(u,v)$ 定义为从 $u$ 到 $v$ 的全部有向步行权值之和的下确界；若从 $u$ 可达某负权有向环且由该环可达 $v$，则下确界为 $-\infty$，若从 $u$ 不可达 $v$，则记为 $+\infty$。
 
 \begin{definition}[可行顶点势与 Johnson 边权平移]\label{def:ch7-potential}\idxtarget{idx:ch7-johnson-reweighting}\idxtarget{idx:ch7-negative-cycle}
 称函数 $h:V\to\R$ 为 $G=(V,E,w)$ 的\term{可行势函数}（feasible potential），若对每条有向弧 $(u,v)\in E$ 均满足差分约束
@@ -49,7 +49,7 @@
   \item 存在可行势函数 $h:V\to\R$ 使重权 $\widetilde{w}\ge 0$ 处处非负；
   \item 第 $n+1$ 轮松弛不再严格降低任何顶点的 $d$-值（即 $d_{n+1}=d_n$，记 $h(v)\coloneqq d_n(v)$ 即为可行势）。
 \end{enumerate}
-当无负权环时，先以 $O(VE)$ 运行一次 Bellman--Ford 求得势能 $h$，再用非负权 $\widetilde{w}$ 对每个源点各跑一次二叉堆 Dijkstra 算法，即在 $O\bigl(V(E+V\log V)\bigr)$ 时间内求得全部顶点对最短路（稀疏图下远优于 Floyd--Warshall 的 $O(V^3)$）。
+当无负权环时，先将各点距离初始化为零，以 $O(V+VE)$ 运行一次 Bellman--Ford 求得势能 $h$，再用非负权 $\widetilde{w}$ 对每个源点各跑一次二叉堆 Dijkstra 算法，即在 $O\bigl(V(E+V)\log V\bigr)$ 时间内求得全部顶点对最短路（稀疏图下远优于 Floyd--Warshall 的 $O(V^3)$）。
 \end{theorem}
 
 \begin{proof}
@@ -61,14 +61,14 @@
 \end{proof}
 
 \begin{example}[Johnson 势能重权与负环判别手算算例]\label{ex:ch7-johnson-worked}
-在顶点集 $\{0,1,2,3\}$ 上取有向弧 $(0,1):2$、$(1,2):-3$、$(0,2):1$、$(2,3):2$、$(3,0):1$。图含负权边 $(1,2)$，但唯一有向圈 $0\to 1\to 2\to 3\to 0$ 权和为 $2-3+2+1=2>0$，另圈 $0\to 2\to 3\to 0$ 权和为 $4>0$，故无负环。以超级源 $s_0$ 作零初值松弛：$h(0)=0, h(1)=0, h(2)=-3, h(3)=-1$（第 $4$ 轮无变化）。代入 \eqref{eq:ch7-reweight} 得全非负重权：
+在顶点集 $\{0,1,2,3\}$ 上取有向弧 $(0,1):2$、$(1,2):-3$、$(0,2):1$、$(2,3):2$、$(3,0):1$。图含负权边 $(1,2)$，但有向圈 $0\to 1\to 2\to 3\to 0$ 权和为 $2-3+2+1=2>0$，另圈 $0\to 2\to 3\to 0$ 权和为 $4>0$，故无负环。以超级源 $s_0$ 作零初值松弛：$h(0)=0, h(1)=0, h(2)=-3, h(3)=-1$（第 $4$ 轮无变化）。代入 \eqref{eq:ch7-reweight} 得全非负重权：
 \[
   \widetilde{w}(0,1)=2,\quad \widetilde{w}(1,2)=0,\quad \widetilde{w}(0,2)=4,\quad \widetilde{w}(2,3)=0,\quad \widetilde{w}(3,0)=0.
 \]
 从 $0$ 跑 Dijkstra 立得 $\dist_{\widetilde{w}}(0,3)=2$，还原原距 $\dist_w(0,3)=2-h(0)+h(3)=1$（对应最短路 $0\to 1\to 2\to 3$，原权 $2-3+2=1$）。若把弧 $(3,0)$ 权值由 $1$ 改为 $-2$，则圈 $0\to 1\to 2\to 3\to 0$ 权和变为 $-1<0$，第 $5$ 轮松弛将严格更新顶点势从而立即检出负环。
 \end{example}
 
-定理~\ref{thm:ch7-johnson} 的 $O\bigl(V(E+V\log V)\bigr)$ 界基于普通二叉堆；若改用支持摊还 $O(1)$ 降键操作的 Fibonacci 堆，Dijkstra 复杂度可进一步降至 $O(E+V\log V)$，Johnson 全源最短路则降至 $O(VE+V^2\log V)$。支撑这类高效动态结构的核心分析框架是\term{摊还分析}（amortized analysis）。
+定理~\ref{thm:ch7-johnson} 的 $O\bigl(V(E+V)\log V\bigr)$ 界基于普通二叉堆；若改用支持摊还 $O(1)$ 降键操作的 Fibonacci 堆，Dijkstra 复杂度可进一步降至 $O(E+V\log V)$，Johnson 全源最短路则降至 $O(VE+V^2\log V)$。支撑这类高效动态结构的核心分析框架是\term{摊还分析}（amortized analysis）。
 
 \begin{definition}[摊还分析的势能法]\label{def:ch7-amortized-potential}\idxtarget{idx:ch7-amortized-analysis}
 对经历操作序列 $\mathrm{op}_1,\dots,\mathrm{op}_T$ 的数据结构，记初始状态为 $D_0$、第 $i$ 步操作后的状态为 $D_i$，实际耗时为 $c_i$。引入非负\term{势能函数}（potential function）$\Phi:\mathcal{D}\to\R_{\ge 0}$ 并令 $\Phi(D_0)=0$，定义第 $i$ 步的\term{摊还代价}为
@@ -80,7 +80,7 @@
 
 \begin{proposition}[三类核心动态数据结构：Fibonacci 堆、伸展树与动态树]\label{prop:ch7-dynamic-ds}
 \begin{enumerate}
-  \item \textbf{Fibonacci 堆}：由一组满足堆序的树构成，维护树根数 $t(H)$ 与已失去过一个子节点的\term{标记节点}数 $m(H)$，取势能 $\Phi(H)\coloneqq t(H)+2m(H)$。通过惰性合并与\term{级联剪枝}（cascading cut）：当某节点降键违背堆序时将其切出为新根，若其父节点未被标记则置标，若已标记则继续切出父节点并取消标记，沿祖先链递归。设单次降键触发 $k\ge 0$ 次级联剪枝，则实际代价为 $O(k+1)$、新增 $k+1$ 棵树、净减少至少 $k-1$ 个标记节点（被剪出的 $k$ 个祖先均取消标记，仅最终父节点可能新增 $1$ 个标记），故势能变化 $\Delta\Phi\le (k+1)-2(k-1)=3-k$，摊还代价仅为 $O(1)$；而 \texttt{extract-min} 通过同度树合并保证最大度数 $D(n)=O(\log n)$，摊还代价 $O(\log n)$。由此 Dijkstra 最短路达到最优比较模型界 $O(E+V\log V)$。
+  \item \textbf{Fibonacci 堆}：由一组满足堆序的树构成，维护树根数 $t(H)$ 与已失去过一个子节点的\term{标记节点}数 $m(H)$，取势能 $\Phi(H)\coloneqq t(H)+2m(H)$。通过惰性合并与\term{级联剪枝}（cascading cut）：当某节点降键违背堆序时将其切出为新根，若其父节点为根则停止，若为未标记的非根节点则置标，若已标记则继续切出父节点并取消标记，沿祖先链递归。设单次降键触发 $k\ge 0$ 次级联剪枝，则实际代价为 $O(k+1)$、新增 $k+1$ 棵树、净减少至少 $k-1$ 个标记节点（被剪出的 $k$ 个祖先均取消标记，仅最终父节点可能新增 $1$ 个标记），故势能变化 $\Delta\Phi\le (k+1)-2(k-1)=3-k$，摊还代价仅为 $O(1)$；而 \texttt{extract-min} 通过同度树合并保证最大度数 $D(n)=O(\log n)$，摊还代价 $O(\log n)$。由此 Dijkstra 最短路达到时间界 $O(E+V\log V)$。
   \item \textbf{伸展树（Splay Tree）}：自调整二叉搜索树，每次访问节点 $x$ 后通过 \texttt{Zig}、\texttt{Zig-Zig} 与 \texttt{Zig-Zag} 旋转将 $x$ 提升至树根。记节点 $v$ 的子树大小为 $s(v)$、秩为 $r(v)\coloneqq\log_2 s(v)$，取势能 $\Phi(T)\coloneqq\sum_{v\in T} r(v)$。由访问引理，单次伸展操作 $\mathrm{splay}(x)$ 的摊还旋转次数不超过 $3\bigl(r(\mathrm{root})-r(x)\bigr)+1=O(\log n)$，且自动具备静态最优性与工作集局部性。
   \item \textbf{Link--Cut 动态树}：通过重轻偏爱路径剖分将动态森林拆为若干不相交路径，每条路径用按深度为键的辅助伸展树维护。核心操作 \texttt{access}$(v)$ 沿实虚边切换将根到 $v$ 的路径整体暴露为一棵辅助伸展树，借助势能分析摊还耗时仅 $O(\log n)$，从而在 $O(\log n)$ 摊还时间内支持加边 \texttt{link}、断边 \texttt{cut} 与根到点路径最小容量查询/整路减流。将其嵌入第~7.2 节的 Dinic 算法，单轮阻塞流由 $O(VE)$ 加速至 $O(E\log V)$，使一般网络最大流总时间降至 $O(VE\log V)$。
 \end{enumerate}
@@ -144,7 +144,7 @@
 \end{corollary}
 
 \begin{proof}
-对 (1)，赋每条弧单位容量 $c(e)=1$：由定理~\ref{thm:ch7-mfmc} 的整性定理，最大整数流分解为边不相交 $s$-$t$ 路径，其最大条数等于最小 $s$-$t$ 割的出弧数。对 (2)，将每个中间顶点 $v\in V\setminus\{s,t\}$ 拆分为入点 $v^-$ 与出点 $v^+$ 并连单位容量弧 $(v^-,v^+)$，原弧 $(u,v)$ 改为 $(u^+,v^-)$ 赋容量 $+\infty$；有限容量最小割仅能切在内部顶点弧 $(v^-,v^+)$ 上，从而精确对应最小 $s$-$t$ 点割集。
+对 (1)，赋每条弧单位容量 $c(e)=1$：由定理~\ref{thm:ch7-mfmc} 的整性定理，最大整数流去除环流后分解为边不相交 $s$-$t$ 路径，其最大条数等于最小 $s$-$t$ 割的出弧数。对 (2)，将每个中间顶点 $v\in V\setminus\{s,t\}$ 拆分为入点 $v^-$ 与出点 $v^+$ 并连单位容量弧 $(v^-,v^+)$，原弧 $(u,v)$ 改为 $(u^+,v^-)$ 赋容量 $+\infty$；有限容量最小割仅能切在内部顶点弧 $(v^-,v^+)$ 上，从而精确对应最小 $s$-$t$ 点割集。
 \end{proof}
 
 \begin{proposition}[最大流--最小割的线性规划强对偶与互补松弛]\label{prop:ch7-flow-lp-dual}
@@ -208,7 +208,7 @@
 消除上述病理只需规范增广路的长度选择：每次只沿最短剩余路增广（Edmonds--Karp），或在整张最短路分层网络中一次性推满阻塞流（Dinic）。
 
 \begin{lemma}[最短路分层距离单调性]\label{lem:ch7-level-mono}\idxtarget{idx:ch7-breadth-first-search}
-记 $\ell_f(v)\coloneqq\dist_{G_f}(s,v)$ 为从 $s$ 沿剩余网络 $G_f$ 执行\term{广度优先搜索}（BFS）所得的最短弧数距离。定义\term{分层网络} $L_f\coloneqq(V, E_L)$，其中 $E_L\coloneqq\{(u,v)\in E_f : \ell_f(v)=\ell_f(u)+1\}$。若 $g$ 是 $L_f$ 中的任意可行流（即仅沿 $E_L$ 增广，记更新后流为 $f'=f+g$），则：
+记 $\ell_f(v)\coloneqq\dist_{G_f}(s,v)$ 为从 $s$ 沿剩余网络 $G_f$ 执行\term{广度优先搜索}（BFS）所得的最短弧数距离。定义\term{分层网络} $L_f\coloneqq(V, E_L)$，其中 $E_L\coloneqq\{(u,v)\in E_f : \ell_f(u)<\infty,\ \ell_f(v)=\ell_f(u)+1\}$。若 $g$ 是 $L_f$ 中的任意可行流（即仅沿 $E_L$ 增广，记更新后流为 $f'=f+g$），则：
 \begin{enumerate}
   \item 对一切 $v\in V$ 均有 $\ell_{f'}(v)\ge \ell_f(v)$；
   \item 若 $g$ 是 $L_f$ 的\term{阻塞流}\idxtarget{idx:ch7-blocking-flow}（blocking flow，即 $L_f$ 中删去被 $g$ 饱和的弧后不存在 $s$-$t$ 路径），则严格增层 $\ell_{f'}(t)\ge \ell_f(t)+1$。
@@ -227,7 +227,7 @@
 在每轮执行 BFS 构建分层网络 $L_f$，再以带\term{当前弧指针}的深度优先搜索求阻塞流（当某条出弧已饱和或其终点无法到达 $t$ 时永久推进该顶点指针），记 $V=|V|, E=|E|$（无孤立点）。则 Dinic 算法求得最大流的时间复杂度为：
 \begin{enumerate}
   \item \textbf{一般实容量网络}：至多 $V-1$ 轮，每轮 $O(VE)$，总时间 $O(V^2 E)$；
-  \item \textbf{单位顶点容量网络（含二分图匹配）}：总时间 $O(E\sqrt{V})$；
+  \item \textbf{单位网络（各弧容量均为 $1$，每个中间点的入度或出度为 $1$，如二分图匹配的单位容量构造）}：总时间 $O(E\sqrt{V})$；
   \item \textbf{单位边容量简单有向图}：总时间 $O\bigl(E\cdot\min(V^{2/3}, E^{1/2})\bigr)$。
 \end{enumerate}
 \end{theorem}
@@ -235,7 +235,7 @@
 \begin{proof}
 (1) 由引理~\ref{lem:ch7-level-mono}(2)，每轮阻塞流使 $\ell_f(t)$ 至少加 $1$；因简单路至多含 $V-1$ 条弧，算法至多执行 $V-1$ 轮。在单轮分层图 $L_f$ 中，弧只删不增，故无法抵达 $t$ 的死胡同分支永无须回溯重探；所有推进当前弧指针的失败尝试合计 $O(E)$；而每次成功沿一条长至多 $V-1$ 的路推送流量时至少饱和 $1$ 条分层弧（最多发生 $E$ 次），总耗时 $O(VE)$。乘以 $V-1$ 轮即得 $O(V^2 E)$。
 
-(2) 当所有边容量均为 $1$ 时，单轮阻塞流中每条经过的弧一旦推流即立即饱和并被永久越过，故单轮 BFS+DFS 耗时仅为 $O(E)$。设 $k\coloneqq\lceil\sqrt{V}\rceil$，前 $k$ 轮总耗时 $O(kE)=O(E\sqrt{V})$。若第 $k$ 轮后尚未终止，则 $\ell_f(t)\ge k+1$。令 $f^*$ 为最大流，差流 $h\coloneqq f^*-f$ 满足 $|h|=|f^*|-|f|\eqqcolon r$ 且在 $G_f$ 中仍是单位顶点容量可行流（因每个中间顶点入度或出度为 $1$），可分解为 $r$ 条内部顶点两两不相交的 $s$-$t$ 路径。每条路径长至少 $\ell_f(t)\ge k+1$，故至少占 $k$ 个内部顶点，于是 $rk\le V-2\implies r\le \sqrt{V}$。此后每轮至少使流值加 $1$，故剩余轮数至多 $\sqrt{V}$，总轮数不超过 $2\sqrt{V}$，总时间 $O(E\sqrt{V})$。
+(2) 当所有边容量均为 $1$ 时，单轮阻塞流中每条经过的弧一旦推流即立即饱和并被永久越过，故单轮 BFS+DFS 耗时仅为 $O(E)$。设 $k\coloneqq\lceil\sqrt{V}\rceil$，前 $k$ 轮总耗时 $O(kE)=O(E\sqrt{V})$。若第 $k$ 轮后尚未终止，则 $\ell_f(t)\ge k+1$。令 $f^*$ 为整数最大流。每个中间点若已有流通过，恰有一条入弧和一条出弧反向，故在剩余图中入度或出度仍为 $1$。差流 $h\coloneqq f^*-f$ 满足 $|h|=|f^*|-|f|\eqqcolon r$ ，在 $G_f$ 中按正负分别取正向或反向弧，去掉环流后可分解为 $r$ 条内部顶点两两不相交的 $s$-$t$ 路径。每条路径长至少 $\ell_f(t)\ge k+1$，故至少占 $k$ 个内部顶点，于是 $rk\le V-2\implies r\le \sqrt{V}$。此后每轮至少使流值加 $1$，故剩余轮数至多 $\sqrt{V}$，总轮数为 $O(\sqrt{V})$，总时间 $O(E\sqrt{V})$。
 
 (3) 对一般单位边容量简单图（允许任意顶点度），单轮仍为 $O(E)$。一方面，取 $k_1\coloneqq\lceil\sqrt{E}\rceil$，经过 $k_1$ 轮后 $r$ 条边不相交 $s$-$t$ 路径总弧数满足 $r(k_1+1)\le E\implies r<\sqrt{E}$，总轮数 $O(\sqrt{E})$，耗时 $O(E^{3/2})$。另一方面，取 $k_2\coloneqq\lceil V^{2/3}\rceil$：经过 $k_2$ 轮后 $L\coloneqq\ell_f(t)\ge k_2+1$，将顶点按层分为 $V_j\coloneqq\{v : \ell_f(v)=j\}$（$0\le j\le L$）。因 $\sum_{j=0}^{L-1}(|V_j|+|V_{j+1}|)\le 2V$，由鸽笼原理必存在某层 $j$ 使 $|V_j|+|V_{j+1}|\le 2V/L$；由算术-几何平均不等式，跨层割 $(V_{\le j}, V_{>j})$ 在简单图中的剩余弧数至多为
 \[
@@ -266,7 +266,7 @@
 \textbf{(2)$\Rightarrow$(1)}：任取流值同为 $F$ 的可行流 $f^*$，考察差流 $g\coloneqq f^*-f$。由 $f^*$ 与 $f$ 同值且在 $V\setminus\{s,t\}$ 处均流守恒，$g$ 在全部顶点（含 $s,t$）处净流量皆为零，是一条存在于 $G_f$ 内的循环流（正向对应 $f^*>f$，反向对应 $f^*<f$）。反复在 $g$ 的支撑弧中抽取有向环并剥离其瓶颈流，可将 $g$ 分解为有限条 $G_f$ 中的有向环 $C_1,\dots,C_k$ 及正环流 $\delta_1,\dots,\delta_k>0$，满足 $a(f^*)-a(f)=\sum_{j=1}^k \delta_j a(C_j)$。因 $G_f$ 无负费用环，每项 $a(C_j)\ge 0$，故 $a(f^*)\ge a(f)$。
 \end{proof}
 
-依据定理~\ref{thm:ch7-min-cost-flow}，最小费用流有两类基本算法：(i) \term{连续最短路法}（SSP）：维持 $G_f$ 无负环不变式，每步用当前势能 $\pi$ 给出非负约化费用 $a_\pi\ge 0$，运行一次 Dijkstra 求从 $s$ 到 $t$ 的最短路距离 $d$，更新势能 $\pi\leftarrow\pi+d$（保持约化费用非负且最短路上约化费用为零）并沿该路增广，特别适用于例~\ref{ex:ch7-assignment-sensitivity} 的最小权二分图匹配；(ii) \term{最小平均费消圈法}：反复沿平均费用最小的负环消圈，可在强多项式时间内收敛。
+依据定理~\ref{thm:ch7-min-cost-flow}，最小费用流有两类基本算法：(i) \term{连续最短路法}（SSP）：维持 $G_f$ 无负环不变式，每步用当前势能 $\pi$ 给出非负约化费用 $a_\pi\ge 0$，运行一次 Dijkstra 求从 $s$ 出发的距离 $d$。若 $t$ 不可达则停止，否则更新势能 $\pi(v)\leftarrow\pi(v)+\min\{d(v),d(t)\}$（保持约化费用非负且最短路上约化费用为零）并沿该路增广，特别适用于例~\ref{ex:ch7-assignment-sensitivity} 的最小权二分图匹配；(ii) \term{最小平均费消圈法}：反复沿平均费用最小的负环消圈，可在强多项式时间内收敛。
 
 \begin{proposition}[推进--重贴标签（Push--Relabel）预流算法]\label{prop:ch7-push-relabel}\idxtarget{idx:ch7-push-relabel}
 将流守恒松弛为非负\term{超额流}（excess）：称满足容量限制且对一切 $v\in V\setminus\{s\}$ 均有 $e_f(v)\coloneqq\sum_{\delta^-(v)}f-\sum_{\delta^+(v)}f\ge 0$ 的函数 $f$ 为\term{预流}（preflow），$e_f(v)>0$ 且 $v\neq s,t$ 的顶点称为\term{活跃顶点}。称整数标号 $h:V\to\Z_{\ge 0}$ 为\term{合法高度函数}，若 $h(s)=n, h(t)=0$，且对一切剩余弧 $(u,v)\in E_f$ 均有 $h(u)\le h(v)+1$。初始化将 $s$ 的所有出弧推满并置 $h(s)=n$、其余 $h(v)=0$，循环执行两类局部操作直至无活跃顶点：
@@ -300,7 +300,7 @@
 \end{theorem}
 
 \begin{proof}
-(1) 构造单位容量流网络：添源 $s$、汇 $t$，连弧 $(s,u)$（$u\in L$）与 $(v,t)$（$v\in R$）容量均为 $1$，将每条原边 $uv\in E$ 定向为 $(u,v)$ 并赋容量 $+\infty$（取 $|L|+1$ 即可）。整数可行流与 $G$ 的匹配一一对应，由定理~\ref{thm:ch7-mfmc}，最大流值等于 $\nu(G)$ 且等于最小 $s$-$t$ 割 $(S,T)$ 的容量 $c(S,T)$。因 $c(S,T)\le |L|<\infty$，必不存在任何原弧从 $S\cap L$ 指向 $T\cap R$，故每条边 $uv\in E$ 要么 $u\in T\cap L$、要么 $v\in S\cap R$。于是集合 $C\coloneqq(T\cap L)\cup(S\cap R)$ 是点覆盖，且其大小为
+(1) 构造流网络：添源 $s$、汇 $t$，连弧 $(s,u)$（$u\in L$）与 $(v,t)$（$v\in R$）容量均为 $1$，将每条原边 $uv\in E$ 定向为 $(u,v)$ 并赋容量 $+\infty$（取 $|L|+1$ 即可）。整数可行流与 $G$ 的匹配一一对应，由定理~\ref{thm:ch7-mfmc}，最大流值等于 $\nu(G)$ 且等于最小 $s$-$t$ 割 $(S,T)$ 的容量 $c(S,T)$。因 $c(S,T)\le |L|<\infty$，必不存在任何原弧从 $S\cap L$ 指向 $T\cap R$，故每条边 $uv\in E$ 要么 $u\in T\cap L$、要么 $v\in S\cap R$。于是集合 $C\coloneqq(T\cap L)\cup(S\cap R)$ 是点覆盖，且其大小为
 \[
   |C| = |T\cap L| + |S\cap R| = c(S,T) = \nu(G).
 \]
@@ -334,7 +334,7 @@ Hall 婚配定理的一个经典凸几何推论，是将二分图完美匹配直
 仍是非负矩阵，每行每列之和均为 $\frac{1-\alpha}{1-\alpha}=1$（即 $X'\in\mathcal{B}_n$），且至少在取得最小值 $\alpha$ 的位置 $(i^*,\pi(i^*))$ 处变为零，故 $\mathrm{nnz}(X')\le\mathrm{nnz}(X)-1$。由归纳假设，$X'$ 是置换矩阵的凸组合，从而 $X=\alpha P_\pi+(1-\alpha)X'$ 亦是置换矩阵的凸组合（且因 $\mathcal{B}_n$ 仿射维数为 $(n-1)^2$，由 Carath\'eodory 定理至多需要 $n^2-2n+2$ 个置换矩阵）。最后，任意置换矩阵仅取 $0,1$ 端点，不能写成其余双随机矩阵的非平凡凸组合，故全部极点恰为 $n!$ 个置换矩阵。
 \end{proof}
 
-一旦离开二分图，K\"onig 定理立即失效：三角形 $K_3$ 仅有 $\nu(K_3)=1$，却需要 $\tau(K_3)=2$ 个顶点才能覆盖全部边（分数匹配松弛在每条边取 $1/2$ 给出假上界 $3/2$）。一般图最大匹配的精确极小极大对偶，由奇数阶连通分量的奇偶障碍刻画。
+一旦离开二分图，K\"onig 定理立即失效：三角形 $K_3$ 仅有 $\nu(K_3)=1$，却需要 $\tau(K_3)=2$ 个顶点才能覆盖全部边（分数匹配松弛在每条边取 $1/2$ 给出不紧的上界 $3/2$）。一般图最大匹配的精确极小极大对偶，由奇数阶连通分量的奇偶障碍刻画。
 
 \begin{theorem}[Tutte--Berge 匹配对偶公式]\label{thm:ch7-tutte-berge}\idxtarget{idx:ch7-tutte-berge-formula}
 对任意无向简单图 $G=(V,E)$，记 $o(H)$ 为图 $H$ 中含奇数个顶点的连通分量个数。则
@@ -368,7 +368,7 @@ Hall 婚配定理的一个经典凸几何推论，是将二分图完美匹配直
 由引理~\ref{lem:ch7-berge}，寻找最大匹配归结为从漏点集 $W$ 生长\term{$M$-交替森林}\idxtarget{idx:ch7-alternating-forest}（偶层点沿未匹配边探出、奇层点沿匹配边推进）。但在一般图中，若同一棵交替树的两个偶层点间出现未匹配边，便闭合为一个奇圈——直接标为“已访问”会漏掉反向穿圈的增广路。Edmonds 的洞见是将其收缩为单个超顶点。
 
 \begin{theorem}[Edmonds 带花树收缩定理]\label{thm:ch7-blossom}\idxtarget{idx:ch7-blossom-contraction}
-设 $M$ 为图 $G$ 的匹配，奇圈 $C=(v_0,v_1,\dots,v_{2k},v_{2k+1}=v_0)$ 称为\term{$M$-花朵}（blossom），若 $v_0$ 未被 $M$ 覆盖（或由一条偶长 $M$-交替花茎连至某漏点；沿花茎翻转 $M$ 不改 $|M|$ 故可归约至 $v_0$ 为漏点），且 $C$ 恰含 $k$ 条匹配边 $v_1v_2,v_3v_4,\dots,v_{2k-1}v_{2k}$。将 $C$ 收缩为单个顶点 $c$ 得商图 $G/C$ 与匹配 $M/C\coloneqq M\setminus E(C)$。则 $M$ 在 $G$ 中最大当且仅当 $M/C$ 在 $G/C$ 中最大（等价地，$G$ 存在 $M$-增广路当且仅当 $G/C$ 存在 $(M/C)$-增广路）。
+设 $M$ 为图 $G$ 的匹配，奇圈 $C=(v_0,v_1,\dots,v_{2k},v_{2k+1}=v_0)$ 称为\term{$M$-花朵}（blossom），若 $v_0$ 未被 $M$ 覆盖（或由一条仅在 $v_0$ 与 $C$ 相交的偶长 $M$-交替花茎连至某漏点；沿花茎翻转在原图和收缩图中均不改变匹配大小 故可归约至 $v_0$ 为漏点），且 $C$ 恰含 $k$ 条匹配边 $v_1v_2,v_3v_4,\dots,v_{2k-1}v_{2k}$。将 $C$ 收缩为单个顶点 $c$ 得商图 $G/C$ 与匹配 $M/C\coloneqq M\setminus E(C)$。则 $M$ 在 $G$ 中最大当且仅当 $M/C$ 在 $G/C$ 中最大（等价地，$G$ 存在 $M$-增广路当且仅当 $G/C$ 存在 $(M/C)$-增广路）。
 \end{theorem}
 
 \begin{proof}
@@ -388,7 +388,7 @@ Hall 婚配定理的一个经典凸几何推论，是将二分图完美匹配直
 \begin{example}[三叶星 Tutte--Berge 亏缺与五元花朵收缩实例]\label{ex:ch7-blossom-odd-cycle}
 \begin{enumerate}
   \item \textbf{三叶星 $K_{1,3}$ 的 Tutte--Berge 对偶}：记中心顶点为 $u_0$，三片叶为 $v_1,v_2,v_3$。取 $U=\{u_0\}$，删去 $U$ 后余下 $3$ 个孤立奇分量，故 $o(G-U)=3$，定理~\ref{thm:ch7-tutte-berge} 给出上界 $\frac{4+1-3}{2}=1$，与任意单边匹配 $\nu(K_{1,3})=1$ 吻合；而孤立奇圈 $C_5$ 须取 $U=\emptyset$，得 $o(C_5)=1$ 与 $\nu(C_5)=\frac{5+0-1}{2}=2$。
-  \item \textbf{五元奇圈花朵与交替提升}：考虑 $6$ 顶点图 $G$：五圈 $C=(v_0,v_1,v_2,v_3,v_4,v_0)$ 并在 $v_2$ 外挂一条边 $v_2 w$。设当前匹配为 $M=\{v_1v_2, v_3v_4\}$，漏点为 $v_0, w$。若从 $v_0$ 做朴素 BFS 交替标记：$v_0$ 标偶，$v_1,v_4$ 标奇，再沿匹配边标 $v_2,v_3$ 为偶；若误将从 $v_4$ 到达的 $v_3$ 锁死，可能错过增广路。按定理~\ref{thm:ch7-blossom}，当发现偶点 $v_2,v_3$ 由未匹配边相连时，将花朵 $C$ 缩为漏点 $c$，商图 $G/C$ 中单边 $cw$ 即是 $(M/C)$-增广路；还原进圈点 $v_2$（下标 $i=2$ 为偶数），按逆向弧 $v_2\to v_1\to v_0$ 展开，立得完整 $M$-增广路 $w-v_2-v_1-v_0$（翻转后得完美匹配 $\{wv_2, v_1v_0, v_3v_4\}$）。
+  \item \textbf{五元奇圈花朵与交替提升}：考虑 $6$ 顶点图 $G$：五圈 $C=(v_0,v_1,v_2,v_3,v_4,v_0)$ 并在 $v_1$ 外挂一条边 $v_1 w$。设当前匹配为 $M=\{v_1v_2, v_3v_4\}$，漏点为 $v_0, w$。若从 $v_0$ 做朴素 BFS 交替标记：$v_0$ 标偶，$v_1,v_4$ 标奇，再沿匹配边标 $v_2,v_3$ 为偶；若将 $v_1$ 锁定为奇点，便不会从它沿未匹配边探到 $w$。按定理~\ref{thm:ch7-blossom}，当发现偶点 $v_2,v_3$ 由未匹配边相连时，将花朵 $C$ 缩为漏点 $c$，商图 $G/C$ 中单边 $cw$ 即是 $(M/C)$-增广路；还原进圈点 $v_1$（下标 $i=1$ 为奇数），沿顺向弧展开，立得完整 $M$-增广路 $w-v_1-v_2-v_3-v_4-v_0$（翻转后得完美匹配 $\{wv_1,v_2v_3,v_4v_0\}$）。
 \end{enumerate}
 \end{example}
 

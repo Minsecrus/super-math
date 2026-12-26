@@ -28,13 +28,13 @@
 \end{enumerate}
 \end{definition}
 
-常数阈值 $\tfrac23$ 与 $\tfrac13$ 在 $\cBPP$ 定义中并无特殊性：只要是例与否例的接受概率存在多项式倒数级间隙，独立重复取多数即可将误判率指数压缩。
+常数阈值 $\tfrac23$ 与 $\tfrac13$ 在 $\cBPP$ 定义中并无特殊性：只要是例接受概率下界与否例接受概率上界均可有效计算且相差至少多项式倒数，独立重复并将接受频率与两界中点比较即可将误判率指数压缩。
 
 \begin{proposition}[Chernoff 多数决放大与扩图游走省币放大]\label{prop:ch15-amp}
 设语言 $L$ 由多项式时间随机算法 $M$ 以双侧错误率至多 $\tfrac13$（或一般地 $\tfrac12-\delta$，$\delta=1/\poly(n)$）判定，单次耗费 $r$ 个随机比特。
 \begin{enumerate}
   \item \textbf{独立多数决}：独立运行 $M$ 共 $k$ 次（消耗 $kr$ 个随机比特）并输出多数结果，则误判概率不超过 $e^{-2k\delta^2}$（当 $\delta=\tfrac16$ 时至多 $e^{-k/18}$）。
-  \item \textbf{扩图随机游走省币放大}：对常数错误率情形，先经 $O(1)$ 次独立重复将单次坏集密度压至 $\mu\le\tfrac{1}{100}$（单次耗费 $r'=O(r)$ 比特），再取 $\{0,1\}^{r'}$ 上可显式构造的常数度 $d$-正则谱扩图 $G$（归一化第二特征值 $\lambda\le\tfrac{1}{10}$，见第~6 章）。均匀选起点 $v_1\in\{0,1\}^{r'}$ 后在 $G$ 上走 $k-1$ 步随机游走得 $v_1,\dots,v_k$ 并取多数决，则总消耗仅 $r'+(k-1)\log_2 d = O(r+k)$ 个随机比特，而误判率仍指数衰减为 $2^{-\Omega(k)}$（具体至多 $(4/5)^{k/2}$；注：若改用扩图 Chernoff 界，甚至无需预放大即可直接以 $r+(k-1)\log_2 d$ 比特达成 $e^{-\Omega((1-\lambda)\delta^2 k)}$）。
+  \item \textbf{扩图随机游走省币放大}：对常数错误率情形，先经 $O(1)$ 次独立重复将单次坏集密度压至 $\mu\le\tfrac{1}{100}$（单次耗费 $r'=O(r)$ 比特），再取 $\{0,1\}^{r'}$ 上可在多项式时间内计算邻点的常数度 $d$-正则谱扩图 $G$（取 $d$ 为 $2$ 的幂，归一化非平凡特征值绝对值上界 $\lambda\le\tfrac{1}{10}$，见第~6 章）。均匀选起点 $v_1\in\{0,1\}^{r'}$ 后在 $G$ 上走 $k-1$ 步随机游走得 $v_1,\dots,v_k$ 并取多数决，则总消耗仅 $r'+(k-1)\log_2 d = O(r+k)$ 个随机比特，而误判率仍指数衰减为 $2^{-\Omega(k)}$（具体至多 $(4/5)^{k/2}$；注：若改用扩图 Chernoff 界，甚至无需预放大即可直接以 $r+(k-1)\log_2 d$ 比特达成 $e^{-\Omega((1-\lambda)\delta^2 k)}$）。
 \end{enumerate}
 \end{proposition}
 
@@ -131,10 +131,10 @@
 \end{enumerate}
 \end{definition}
 
-一旦存在种子长度 $\ell=O(\log m)$、可在 $2^{O(\ell)}=\poly(m)$ 时间内求值的 $\tfrac16$-PRG 欺骗多项式规模电路，枚举全部 $2^\ell=\poly(n)$ 个种子并对 $M(x,G(z))$ 取多数决即直接推出 $\cBPP=\cP$。Nisan--Wigderson 定理展示了如何利用\textbf{混合论证}将低重叠组合设计与困难函数耦合起来。
+对 $M$ 先将错误率降至 $1/4$ 以下。一旦存在种子长度 $\ell=O(\log m)$、可在 $2^{O(\ell)}=\poly(m)$ 时间内求值的 $\tfrac16$-PRG 欺骗模拟 $M$ 所需规模的电路，枚举全部 $2^\ell=\poly(n)$ 个种子并对 $M(x,G(z))$ 取多数决即直接推出 $\cBPP=\cP$。Nisan--Wigderson 定理展示了如何利用\textbf{混合论证}将低重叠组合设计与困难函数耦合起来。
 
 \begin{theorem}[Nisan--Wigderson 困难性到随机性定理]\label{thm:ch15-nw}\idxtarget{idx:ch15-hybrid-argument}
-设 $\mathcal{I}=\{I_1,\dots,I_m\}$ 为 $(\ell,n,d)$-组合设计，布尔函数 $f:\{0,1\}^n\to\{0,1\}$ 满足：对任何规模不超过 $S + m\cdot (d+1)2^d$ 的电路 $B$，均有 $\Prob_{u\sim U_n}[B(u)=f(u)] < \tfrac12 + \frac{\varepsilon}{m}$。则 $\mathrm{NW}^f_{\mathcal{I}}$ 是对规模 $S$ 电路的 $\varepsilon$-伪随机生成器。
+约定输出取反不另计门数。设 $\mathcal{I}=\{I_1,\dots,I_m\}$ 为 $(\ell,n,d)$-组合设计，布尔函数 $f:\{0,1\}^n\to\{0,1\}$ 满足：对任何规模不超过 $S + m\cdot (d+1)2^d$ 的电路 $B$，均有 $\Prob_{u\sim U_n}[B(u)=f(u)] < \tfrac12 + \frac{\varepsilon}{m}$。则 $\mathrm{NW}^f_{\mathcal{I}}$ 是对规模 $S$ 电路的 $\varepsilon$-伪随机生成器。
 
 特别地，若存在函数族 $f\in\mathsf{E}\coloneqq\mathsf{DTIME}(2^{O(n)})$ 具有指数平均电路下界 $2^{\Omega(n)}$（结合 Impagliazzo--Wigderson 最坏到平均情形放大，仅需最坏电路下界 $2^{\Omega(n)}$），取 $n=\Theta(\log m)$、$d=\Theta(\log m)$、$\ell=O(n^2/d)=O(\log m)$，便得 $\cBPP=\cP$。
 \end{theorem}
@@ -151,7 +151,11 @@
 \]
 由于 $H_0=W$ 且 $H_m=R$，伸缩求和给出 $\sum_{i=1}^m\bigl(\Prob[D(H_i)=1]-\Prob[D(H_{i-1})=1]\bigr) > \varepsilon$，故必存在某个下标 $i\in[m]$ 使 $\Prob[D(H_i)=1]-\Prob[D(H_{i-1})=1] > \varepsilon/m$。
 
-按 Yao 预测引理构造预测器：给定前缀 $(R_1,\dots,R_{i-1})$，随机抽取后缀 $(W_i,\dots,W_m)$，若 $D(R_1,\dots,R_{i-1},W_i,\dots,W_m)=1$ 则输出 $W_i$，否则输出 $1\oplus W_i$。直接条件计算可知该预测器命中 $R_i$ 的概率恰好等于 $\tfrac12 + \bigl(\Prob[D(H_i)=1]-\Prob[D(H_{i-1})=1]\bigr) > \tfrac12 + \frac{\varepsilon}{m}$。由平均论证，可固定后缀比特 $w_i,\dots,w_m$ 以及种子在 $I_i$ 之外的全部坐标 $z_2 \coloneqq z|_{[\ell]\setminus I_i}$，得到仅以 $z_1\coloneqq z|_{I_i}\sim U_n$ 为输入的规模 $\le S$ 预测电路 $C$，满足
+按 Yao 预测引理，给定前缀 $(R_1,\dots,R_{i-1})$，随机抽取后缀 $(W_i,\dots,W_m)$。将二者拼接后交给 $D$。若 $D(R_1,\dots,R_{i-1},W_i,\dots,W_m)=1$ 则输出 $W_i$，否则输出 $1\oplus W_i$。按条件概率计算，该预测器命中 $R_i$ 的概率为
+\[
+  \tfrac12 + \bigl(\Prob[D(H_i)=1]-\Prob[D(H_{i-1})=1]\bigr) > \tfrac12 + \frac{\varepsilon}{m}.
+\]
+由平均论证，可固定后缀比特 $w_i,\dots,w_m$ 以及种子在 $I_i$ 之外的全部坐标 $z_2 \coloneqq z|_{[\ell]\setminus I_i}$，得到仅以 $z_1\coloneqq z|_{I_i}\sim U_n$ 为输入的规模 $\le S$ 预测电路 $C$，满足
 \[
   \Prob_{z_1\sim U_n}\Bigl[C\bigl(f_1(z_1),\dots,f_{i-1}(z_1)\bigr) = f(z_1)\Bigr]
   > \frac{1}{2} + \frac{\varepsilon}{m},
@@ -162,7 +166,7 @@
 类似思想也可推广至对数空间类 $\cRL$：由于 $\cRL$ 的随机带单向只读一次，Nisan 伪随机生成器利用两两独立哈希递归构造出种子长度 $O(\log^2 n)$ 的对数空间 PRG，无条件推出 $\cRL\subseteq\mathsf{DSPACE}(\log^2 n)$。
 
 \begin{example}[多项式求值构造 $(\ell,n,d)$-组合设计]\label{ex:ch15-nw-design}
-如何显式构造定理~\ref{thm:ch15-nw} 所需的低重叠设计？取素数 $q\ge n$，令全集为二维格点 $[\ell]\cong \F_q\times\F_q$（即 $\ell=q^2$）。对每个次数不超过 $d$ 的一元多项式 $p\in\F_q[t]$（共有 $q^{d+1}$ 个），定义其图像子集 $I_p \coloneqq \{(a, p(a)) : a\in\F_q\}$（截取前 $n$ 列即得大小 $n$ 的子集）。因为任意两个不同次数 $\le d$ 的多项式至多在 $d$ 个点处相交，必有 $|I_p\cap I_{p'}|\le d$。例如取 $q=7, n=7, d=2$，仅用 $\ell=49$ 位种子便可生出 $m=7^3=343$ 个两两重叠至多 $2$ 位的子集，将种子长度从 $343$ 压缩至 $49$，直观体现了有限域代数如何驱动组合设计与去随机化。
+如何显式构造定理~\ref{thm:ch15-nw} 所需的低重叠设计？取素数 $q\ge n$ 并设 $0\le d<n$，令全集为二维格点 $[\ell]\cong \F_q\times\F_q$（即 $\ell=q^2$）。对每个次数不超过 $d$ 的一元多项式 $p\in\F_q[t]$（共有 $q^{d+1}$ 个），定义其图像子集 $I_p \coloneqq \{(a, p(a)) : a\in\F_q\}$（截取前 $n$ 列即得大小 $n$ 的子集）。因为任意两个不同次数 $\le d$ 的多项式至多在 $d$ 个点处相交，必有 $|I_p\cap I_{p'}|\le d$。例如取 $q=7, n=7, d=2$，仅用 $\ell=49$ 位种子便可生出 $m=7^3=343$ 个两两重叠至多 $2$ 位的子集，将种子长度从 $343$ 压缩至 $49$，直观体现了有限域代数如何驱动组合设计与去随机化。
 \end{example}
 
 % ----------------------------------------------------------------------------
@@ -177,7 +181,7 @@
   \item \textbf{完备性}（completeness）：若 $x\in L$，存在（计算能力无界的）诚实证明者 $P$ 使 $\Prob[\langle P,V\rangle(x)=1]\ge \tfrac23$；
   \item \textbf{可靠性}（soundness）：若 $x\notin L$，对\emph{任意}作弊策略 $P^*$ 均有 $\Prob[\langle P^*,V\rangle(x)=1]\le \tfrac13$（称此上界为\term{可靠性误差}）。
 \end{enumerate}
-若验证者每轮发送的消息均是其刚掷出的公开随机串（无隐藏私钥），相应类记作\term{公共硬币协议类 $\cAM$}（恒定轮次时特指 $\cAM[2]$）。
+若验证者每轮只发送刚掷出的公开随机串，则称为公共硬币协议。以 $k$ 条消息为限的相应类记作 $\cAM[k]$，通常 $\cAM$ 指验证者先发随机串、证明者再作答的 $\cAM[2]$。
 \end{definition}
 
 在证明 $\cIP$ 的表达能力之前，先看一个尚不知是否属于 $\cNP$、但具有简洁两轮交互证明的经典例子。
@@ -204,7 +208,7 @@
 \end{equation}
 \end{definition}
 
-唯一性可由第~13 章习题~\ref{ex:ch14-5}（或直接对 $m$ 归纳）立得：若两多线性式在 $\{0,1\}^m$ 上一致，其差的多线性式按 $x_m$ 展开为 $A+Bx_m$，在 $x_m=0,1$ 处皆零迫使 $A\equiv B\equiv 0$。以多线性扩张或低次多元多项式为载体，\textbf{和校验协议}将指数项求和的核验压缩至线性轮次。
+唯一性可仿照第~13 章习题~\ref{ex:ch13-5} 对 $m$ 归纳证明：若两多线性式在 $\{0,1\}^m$ 上一致，其差的多线性式按 $x_m$ 展开为 $A+Bx_m$，在 $x_m=0,1$ 处皆零迫使 $A\equiv B\equiv 0$。以多线性扩张或低次多元多项式为载体，\textbf{和校验协议}将指数项求和的核验压缩至线性轮次。
 
 \begin{theorem}[和校验（Sum-Check）协议]\label{thm:ch15-sumcheck}\idxtarget{idx:ch15-sum-check}\idxtarget{idx:ch15-proofs}
 设 $\F$ 为有限域，$g\in\F[x_1,\dots,x_m]$ 为每个变元单独次数至多 $d$ 的多项式，验证者具备在任意单点 $r\in\F^m$ 求值 $g(r)$ 的能力。欲核查声称的布尔超立方体总和
@@ -242,10 +246,10 @@
 \]
 \end{proof}
 
-由定理~\ref{thm:ch15-sumcheck} 立即可将 $\mathsf{\#SAT}$ 放入 $\cIP$（算术化 3CNF 公式 $\varphi$ 为 $3m$-次多项式并在大素域 $\F_p$ 上跑和校验，说明 $\cP^{\sharpP}\subseteq\cIP$，从而由第~13 章 Toda 定理已涵盖整个 $\cPH$）。先用一个小算例说明和校验的逐轮过程。
+对 $\mathsf{\#SAT}$ 的一次查询，可先保数归约至有 $n$ 个变量、$m$ 个子句的 3CNF，将合取、析取和否定算术化为总次数至多 $3m$ 的多项式。请证明者给出 $[0,2^n]$ 内的整数答案和一个位长为 $O(n+\log(m+2))$、大于 $\max(2^n,9mn)$ 的素数 $p$。验证者检查范围与素性，再在 $\F_p$ 上运行和校验。不同计数在此域内互异，错误答案通过的概率小于 $1/3$。对自适应查询逐一核验，首个错误答案必须通过当轮核查才可能导致错误接受，故 $\cP^{\sharpP}\subseteq\cIP$。由第~13 章 Toda 定理，这已涵盖整个 $\cPH$。
 
 \begin{example}[素域 $\F_{17}$ 上的两轮和校验与多线性扩张]\label{ex:ch15-sumcheck-trace}
-在 $\F_{17}$ 上考察 $g(x,y)=xy+x+2y$（单变量次数 $d=1$）。其在布尔超立方体 $\{0,1\}^2$ 上的四个取值为 $g(0,0)=0, g(0,1)=2, g(1,0)=1, g(1,1)=4$，真和 $H=0+2+1+4=7$。第一轮诚实证明者发送 $g_1(x)=g(x,0)+g(x,1)=x+(3x+2)=3x+2$；验证者核对 $g_1(0)+g_1(1)=2+5=7=H$ 后，抽中随机挑战 $r_1=5$，将声明更新为 $c_1=g_1(5)=17\equiv 0\pmod{17}$。第二轮证明者发送 $g_2(y)=g(5,y)=7y+5$，验证者核对 $g_2(0)+g_2(1)=5+12=17\equiv 0=c_1$，再抽中 $r_2=3$，最后直接核验 $g(5,3)=15+5+6=26\equiv 9=g_2(3)\pmod{17}$。整个过程验证者无需遍历超立方体，仅在单个随机点 $(5,3)$ 求值一次。
+在 $\F_{17}$ 上考察 $g(x,y)=xy+x+2y$（单变量次数 $d=1$）。其在布尔超立方体 $\{0,1\}^2$ 上的四个取值为 $g(0,0)=0, g(0,1)=2, g(1,0)=1, g(1,1)=4$，真和 $H=0+2+1+4=7$。第一轮诚实证明者发送 $g_1(x)=g(x,0)+g(x,1)=x+(2x+2)=3x+2$；验证者核对 $g_1(0)+g_1(1)=2+5=7=H$ 后，抽中随机挑战 $r_1=5$，将声明更新为 $c_1=g_1(5)=17\equiv 0\pmod{17}$。第二轮证明者发送 $g_2(y)=g(5,y)=7y+5$，验证者核对 $g_2(0)+g_2(1)=5+12=17\equiv 0=c_1$，再抽中 $r_2=3$，最后直接核验 $g(5,3)=15+5+6=26\equiv 9=g_2(3)\pmod{17}$。整个过程验证者无需遍历超立方体，仅在单个随机点 $(5,3)$ 求值一次。
 \end{example}
 
 更进一步，加上针对全称/存在交替量词的\textbf{线性化降次技巧}，便可把交互证明的版图一直推至多项式空间类。
@@ -258,7 +262,7 @@
 \end{theorem}
 
 \begin{proof}
-\emph{包含关系 $\cIP\subseteq\cPSPACE$}：对任意固定语言 $L\in\cIP$ 与输入 $x$，给定验证者 $V$ 的交互历史 $\tau$，最优证明者从状态 $\tau$ 出发能达到的最大接受概率满足动态规划递推：轮到证明者发消息时取所有多项式长度消息 $m_j$ 上的 $\max$；轮到验证者掷硬币时取所有多项式长度随机串 $r_j$ 上的算术平均 $\E_{r_j}$；到达终叶时直接运行 $V$ 输出 $0$ 或 $1$。因为总交互轮数为 $\poly(|x|)$，深度优先递归求值此博弈树只需在调用栈上保存当前路径与局部累加器，总工作空间为 $\poly(|x|)$，故判定最大接受概率是否 $\ge\tfrac23$ 属于 $\cPSPACE$。
+\emph{包含关系 $\cIP\subseteq\cPSPACE$}：对任意固定语言 $L\in\cIP$ 与输入 $x$，先由 Goldwasser--Sipser 定理将协议化为公共硬币协议，此时证明者能看到验证者已用的全部随机位。给定验证者 $V$ 的交互历史 $\tau$，最优证明者从状态 $\tau$ 出发能达到的最大接受概率满足动态规划递推：轮到证明者发消息时取所有多项式长度消息 $m_j$ 上的 $\max$；轮到验证者掷硬币时取所有多项式长度随机串 $r_j$ 上的算术平均 $\E_{r_j}$；到达终叶时直接运行 $V$ 输出 $0$ 或 $1$。因为总交互轮数为 $\poly(|x|)$，深度优先递归求值此博弈树只需在调用栈上保存当前路径与局部累加器，总工作空间为 $\poly(|x|)$，故判定最大接受概率是否 $\ge\tfrac23$ 属于 $\cPSPACE$。
 
 \emph{包含关系 $\cPSPACE\subseteq\cIP$}：由第~11 章，真量化布尔公式问题 $\mathsf{TQBF}$ 是 $\cPSPACE$-完全的。给定含 $m$ 个变量、矩阵 $\varphi(x_1,\dots,x_m)$ 为长 $L$ 无量词布尔公式的前束量化公式
 \[
@@ -312,12 +316,12 @@
 \end{theorem}
 
 \begin{proof}
-（结构与核心论证要点）(1) 隔离双证明者使验证者可扮演“分头审讯官”：若仅有一名证明者，其可根据问题自适应编造前后一致的局部回复；引入第二名隔离证明者后，验证者随机抽取一条有限域仿射直线 $\ell$ 令 $P_1$ 返回整条线上的低次多项式限制，同时随机抽取该线上一点 $u\in\ell$ 令 $P_2$ 返回单点值并比对一致性。这一\textbf{点--线交叉检验}迫使作弊者必须等价于一张事先写死的指数长度多线性函数表（即多证明者等价于向指数长静态预言机查询）。借此，验证者将任意 $\mathsf{NEXP}$ 语言的 $2^{\poly(n)}$ 规模 Cook--Levin 格局表编码为有限域低次多线性扩张，先用点--线低次测试锁定全局低次多项式，再运行定理~\ref{thm:ch15-sumcheck} 的和校验协议核验全部指数级局部转移约束，即可在多项式时间内验证 $\mathsf{NEXP}$；反向 $\mathsf{MIP}\subseteq\mathsf{NEXP}$ 只需非确定猜测所有隔离证明者在全部指数条可能历史上的确定性应答策略表，并验证接受概率 $\ge\tfrac23$。
+这里说明两条定理的思路，引用其低次测试和压缩结果。(1) 在隔离双证明者模型中，验证者可以向一人询问随机直线上的低次限制，向另一人只询问线上一点的值。高通过率配合低次测试定理给出与某个低次多项式的近似一致性。Babai--Fortnow--Lund 定理的关键是将多线性检验与和校验结合，用这种一致性核验 $\mathsf{NEXP}$ 计算的指数规模格局表。反向 $\mathsf{MIP}\subseteq\mathsf{NEXP}$ 只需非确定猜测各证明者在各自所有可能历史上的确定性应答策略表，枚举验证者的随机串并检查接受概率是否至少为 $\tfrac23$。
 
-(2) 在共享纠缠模型中，一方面作弊者可利用非局域关联打破经典策略约束，另一方面验证者亦可利用\textbf{量子自检验}（self-testing）——从第~15 章定理~\ref{thm:ch16-tsirelson} 的 CHSH 博弈刚性出发，凡几乎达到 Tsirelson 界 $2\sqrt{2}$ 的量子策略在局域等距意义下必然共享最大纠缠 Bell 态并使用反交换 Pauli 测量——把大规模 Pauli 编织测试与低次测试耦合，迫使证明者制备并操作指数规模 EPR 对。在此基础上建立\textbf{交互式压缩定理}：任何规模 $N$、时间 $T$ 的非局域博弈均可在多项式时间内压缩为规模 $\polylog(N)$ 而保持完备性与纠缠值间隙的更小博弈。对递归构造的停机问题验证器反复施加不动点压缩（呼应第~10 章停机不可判定性），即可将任意递归可枚举语言（含停机问题 $\mathrm{HALT}$）归约为常数间隙两证明者非局域博弈的纠缠值判定（同时反过来由近似枚举有限维纠缠策略知 $\mathsf{MIP}^*\subseteq\mathsf{RE}$）。该定理在算子代数中亦直接给出了 Connes 嵌入问题的否定解。
+(2) 在共享纠缠模型中，量子自检验能从近最优的非局域博弈表现推断态与测量的近似结构。例如 CHSH 刚性定理表明，在局域等距变换下，接近 Tsirelson 界的策略可近似提取一个最大纠缠对及相应测量。Ji 等人将量子检验、低次测试与适用于递归验证器的压缩定理结合，证明了 $\mathsf{RE}\subseteq\mathsf{MIP}^*$。反过来，按精度和维数枚举有限维纠缠策略的近似，若接受概率经认证超过 $1/2$ 则停机接受。由完备性与可靠性间隙得 $\mathsf{MIP}^*\subseteq\mathsf{RE}$。该定理还给出了 Connes 嵌入问题的否定解。
 \end{proof}
 
-当定义~\ref{def:ch15-mip-iop}(2) 中的每轮预言机消息限定为有限域上低次多项式的求值表时，便得到\term{多项式 $\mathsf{IOP}$}（Polynomial IOP）：它把和校验协议的交互压缩力与局部抽查的极低验证代价融为一体，经由 Merkle 树哈希承诺与 Fiat--Shamir 变换编译后，即直接产生第~18 章的 FRI-STARK 透明简洁证明系统。
+当定义~\ref{def:ch15-mip-iop}(2) 中的每轮预言机消息限定为有限域上低次多项式的求值表时，便得到\term{多项式 $\mathsf{IOP}$}（Polynomial IOP）：它把和校验协议的交互压缩力与局部抽查的极低验证代价融为一体，配合 FRI 低次邻近性检验、Merkle 树承诺与 Fiat--Shamir 变换，可用于构造第~18 章的 FRI-STARK 透明简洁证明系统。
 
 \begin{pitfall}[无线性化导致的次数指数增长与抽样次序陷阱]
 \begin{enumerate}
@@ -355,12 +359,12 @@
 \end{theorem}
 
 \begin{proof}
-(1) $\Rightarrow$(2)：设 $\mathsf{3SAT}$ 拥有使用 $r(n)=c_0\log_2 n$ 个随机比特、查询 $q$ 个证明位的 $\mathsf{PCP}_{1,s}$ 验证者 $V$。给定输入 $\varphi$，因 $M\coloneqq2^{r(n)}=n^{c_0}=\poly(n)$，归约算法可在多项式时间内遍历全部 $M$ 条随机串 $\omega\in\{0,1\}^{r(n)}$。固定某条 $\omega$ 时，$V(\varphi;\omega)$ 读取的 $q$ 个证明下标 $i_1(\omega),\dots,i_q(\omega)$ 随之唯一确定；对这 $q$ 个位置的全部 $2^q$ 种布尔赋值逐一模拟 $V$（因 $q$ 为常数，耗时 $2^q\cdot\poly(n)=\poly(n)$），即可写出显式局部约束 $\Psi_\omega(\pi_{i_1(\omega)},\dots,\pi_{i_q(\omega)})$。将证明串 $\pi$ 中实际被查询到的位置（总数至多 $qM=\poly(n)$）视作布尔变量，汇总全部 $M$ 条局部约束（保留重复出现次数）构成 $q$-CSP 实例 $\Psi$。则对任意赋值 $\pi$，满足约束的比例精确等于 $\Prob_\omega[V^\pi(\varphi;\omega)=1]$，从而 $\varphi\in\mathsf{3SAT}\Rightarrow \mathrm{val}(\Psi)=1$，而 $\varphi\notin\mathsf{3SAT}\Rightarrow \mathrm{val}(\Psi)\le s$。
+(1) $\Rightarrow$(2)：设 $\mathsf{3SAT}$ 拥有使用 $r(n)=\lceil c_0\log_2 n\rceil$ 个随机比特、查询 $q$ 个证明位的 $\mathsf{PCP}_{1,s}$ 验证者 $V$。给定输入 $\varphi$，因 $M\coloneqq2^{r(n)}=O(n^{c_0})=\poly(n)$，归约算法可在多项式时间内遍历全部 $M$ 条随机串 $\omega\in\{0,1\}^{r(n)}$。固定某条 $\omega$ 时，$V(\varphi;\omega)$ 读取的 $q$ 个证明下标 $i_1(\omega),\dots,i_q(\omega)$ 随之唯一确定；对这 $q$ 个位置的全部 $2^q$ 种布尔赋值逐一模拟 $V$（因 $q$ 为常数，耗时 $2^q\cdot\poly(n)=\poly(n)$），即可写出显式局部约束 $\Psi_\omega(\pi_{i_1(\omega)},\dots,\pi_{i_q(\omega)})$。将证明串 $\pi$ 中实际被查询到的位置（总数至多 $qM=\poly(n)$）视作布尔变量，汇总全部 $M$ 条局部约束（保留重复出现次数）构成 $q$-CSP 实例 $\Psi$。则对任意赋值 $\pi$，满足约束的比例精确等于 $\Prob_\omega[V^\pi(\varphi;\omega)=1]$，从而 $\varphi\in\mathsf{3SAT}\Rightarrow \mathrm{val}(\Psi)=1$，而 $\varphi\notin\mathsf{3SAT}\Rightarrow \mathrm{val}(\Psi)\le s$。
 
-(2) $\Rightarrow$(1)：给定任意 $L\in\cNP$，先经 Cook--Levin 归约至 $\mathsf{3SAT}$，再施加 (2) 中的间隙归约得到含 $M=\poly(n)$ 条约束的 $q$-CSP 实例 $\Psi$。验证者 $V$ 将证明串 $\pi$ 解读为 $\Psi$ 的变量赋值，因 $M$ 为 $2$ 的幂，耗费 $\log_2 M=O(\log n)$ 个均匀随机比特恰可精确均匀抽取一条约束 $\Psi_j$，读取其涉及的 $q$ 个比特并当且仅当 $\Psi_j(\pi)=1$ 时接受。若 $x\in L$，取最优赋值作证明即以概率 $1$ 接受；若 $x\notin L$，任何证明通过概率皆 $\le \mathrm{val}(\Psi)\le s$。
+(2) $\Rightarrow$(1)：给定任意 $L\in\cNP$，先经 Cook--Levin 归约至 $\mathsf{3SAT}$，再施加 (2) 中的间隙归约得到含 $M=\poly(n)$ 条约束的 $q$-CSP 实例 $\Psi$。验证者 $V$ 将证明串 $\pi$ 解读为 $\Psi$ 的变量赋值，因 $M$ 为 $2$ 的幂，耗费 $\log_2 M=O(\log n)$ 个均匀随机比特恰可精确均匀抽取一条约束 $\Psi_j$，读取其涉及的 $q$ 个比特并当且仅当 $\Psi_j(\pi)=1$ 时接受。若 $x\in L$，取最优赋值作证明即以概率 $1$ 接受；若 $x\notin L$，任何证明通过概率皆 $\le \mathrm{val}(\Psi)\le s$。反向包含亦成立，因为猜出全部被查位置的取值后，只需枚举多项式条随机串即可检验接受率是否为 $1$。
 \end{proof}
 
-由定理~\ref{thm:ch15-pcp-gapcsp}，证明 PCP 定理完全等价于在多项式时间内把 $\mathsf{3SAT}$ 初始极微小的 $1/m$ 不可满足间隙“放大”为绝对常数间隙 $\alpha_0>0$。下面给出 Dinur 的\term{组合间隙放大}（Combinatorial Gap Amplification）自包含证明骨架：它绕开了早期冗长的低次代数曲面测试，仅凭第~6 章的扩图随机游走与常数规模局部复合便在 $O(\log n)$ 轮内完成间隙放大。
+由定理~\ref{thm:ch15-pcp-gapcsp}，证明 PCP 定理完全等价于在多项式时间内把 $\mathsf{3SAT}$ 初始极微小的 $1/m$ 不可满足间隙“放大”为绝对常数间隙 $\alpha_0>0$。下面给出 Dinur 的\term{组合间隙放大}（Combinatorial Gap Amplification）证明思路：它绕开了早期冗长的低次代数曲面测试，借助第~6 章的扩图随机游走与赋值测试器定理便在 $O(\log n)$ 轮内完成间隙放大。
 
 \begin{theorem}[PCP 定理的 Dinur 组合间隙放大证明]\label{thm:ch15-dinur-pcp}\idxtarget{idx:ch15-dinur-pcp}
 存在绝对常数 $W_0\in\N_+$、$\alpha_0\in(0,1)$ 与多项式时间确定性归约，将任意 $\mathsf{3SAT}$ 实例 $\varphi$ 映射为字母表大小 $|\Sigma|=W_0$ 的二元约束满足图 $G=(V,E,\Sigma,\{c_e\}_{e\in E})$（每条边 $e=(u,v)$ 配有约束谓词 $c_e:\Sigma\times\Sigma\to\{0,1\}$），记赋值 $\sigma:V\to\Sigma$ 的\term{不满足比例}为
@@ -387,21 +391,24 @@
 \end{equation}
 单轮变换 $\mathcal{T}$ 由以下三步串联而成（固定待定大常数步长 $t\in\N_+$）：
 
-\textbf{第一步：降度与扩图预处理（$G\mapsto G_{\mathrm{prep}}$）}。对 $G$ 中每个度为 $\deg(v)$ 的顶点 $v$，将其分裂为 $\deg(v)$ 个副本构成\term{顶点云} $C_v$，云内连上显式常度 $d_0$-正则扩图并赋相等约束（$x_a=x_b$），把原图关联边一对一分散到云内各点，使全图变为常度正则；再在全体顶点上叠加一层显式 $d_1$-正则谱扩图 $H$（配恒真平凡约束，见第~6 章）并在每点添加 $D/2$ 条恒真自环（惰性化）。所得图 $G_{\mathrm{prep}}$ 具有统一常数度 $D$、规模线性 $|E_{\mathrm{prep}}|=O(|E|)$ 且归一化第二特征值 $\lambda(G_{\mathrm{prep}})\le\lambda_0<1$。对任一赋值 $\tau$，给原顶点 $v$ 取云 $C_v$ 上的多数值 $\sigma(v)$：若云内多数与少数各占非零份额，由云内扩图的边扩张性，云内违背相等约束的边数至少线性正比于少数集大小；从而必存在与 $t$ 无关的常数 $c_1>0$ 满足 $\operatorname{unsat}(G_{\mathrm{prep}})\ge c_1\operatorname{unsat}(G)$（且零不满足性不变）。
+\textbf{第一步：降度与扩图预处理（$G\mapsto G_{\mathrm{prep}}$）}。对 $G$ 中每个度为 $\deg(v)$ 的顶点 $v$，将其分裂为 $\deg(v)$ 个副本构成\term{顶点云} $C_v$，云内连上显式常度 $d_0$-正则扩图并赋相等约束（$x_a=x_b$），把原图关联边一对一分散到云内各点，使全图变为常度正则；再在全体顶点上叠加一层显式 $d_1$-正则谱扩图 $H$（配恒真平凡约束，见第~6 章）并以 $1/2$ 概率原地停留（复制邻接表并将新增的一半位置填为恒真自环）。所得图 $G_{\mathrm{prep}}$ 具有统一常数度 $D$、规模线性 $|E_{\mathrm{prep}}|=O(|E|)$ 且归一化第二特征值 $\lambda(G_{\mathrm{prep}})\le\lambda_0<1$。对任一赋值 $\tau$，给原顶点 $v$ 取云 $C_v$ 上的多数值 $\sigma(v)$：若云内多数与少数各占非零份额，由云内扩图的边扩张性，云内违背相等约束的边数至少线性正比于少数集大小；从而必存在与 $t$ 无关的常数 $c_1>0$ 满足 $\operatorname{unsat}(G_{\mathrm{prep}})\ge c_1\operatorname{unsat}(G)$（且零不满足性不变）。
 
 \textbf{第二步：$t$-步随机游走幂图（间隙放大 $G_{\mathrm{prep}}\mapsto G^t$）}。令球半径 $r\coloneqq t$，保持顶点集不变，将 $G_{\mathrm{prep}}$ 上全部长度为 $t$ 的随机游走路径 $w=(v_0,v_1,\dots,v_t)$（含自环步）作为幂图 $G^t$ 的多重边（总边数 $|E(G^t)|=|V|D^t=D^{O(t)}|E|$，对固定常数 $t$ 仍为线性增长）。由于 $D$-正则图半径 $t$ 球邻域 $B(u,t)$ 顶点数不超过 $D^{t+1}$，新字母表取 $\Sigma'\coloneqq \Sigma^{D^{t+1}}$（即每个顶点 $u$ 的新标签 $\tau(u)$ 宣布其半径 $t$ 球邻域 $B(u,t)$ 内全部顶点的局部赋值意见）。因为整条 $t$-步游走路径 $w$ 必然完全落入 $B(v_0,t)\cap B(v_t,t)$，定义约束 $c_w(\tau(v_0),\tau(v_t))=1$ 当且仅当两终点 $v_0, v_t$ 的意见在路径全部内部边 $e'=(v_j,v_{j+1})$ 上均满足原约束 $c_{e'}\bigl(\tau(v_0)_{v_j},\tau(v_t)_{v_{j+1}}\bigr)=1$。
 
-\emph{放大分析（多数决译码）}：显然若 $G_{\mathrm{prep}}$ 有满足赋值 $\sigma$，令每个点宣布 $\sigma$ 在其半径 $t$ 球上的真实限制即得 $\operatorname{unsat}(G^t)=0$。反之，任取 $G^t$ 的赋值 $\tau$，令 $r_0\coloneqq\lfloor t/2\rfloor$ 并按\term{随机游走多数决}导出原图赋值 $\sigma(x)\coloneqq\arg\max_{a\in\Sigma}\Prob_{y\sim W_{r_0}(x)}[\tau(y)_x = a]$（从 $x$ 走 $r_0$ 步惰性随机游走到达 $y\in B(x,r_0)\subseteq B(x,t)$，读取 $y$ 对 $x$ 的意见取众数）。记 $F\subseteq E(G_{\mathrm{prep}})$ 为被 $\sigma$ 违背的边集，密度 $\mu\coloneqq |F|/|E_{\mathrm{prep}}|\ge\operatorname{unsat}(G_{\mathrm{prep}})$，并取子集 $F'\subseteq F$ 使其密度 $\mu'\coloneqq\min(\mu, 1/t)$。随机抽一条 $t$ 步游走 $w=(v_0,\dots,v_t)$，考察中段步索引 $j\in[t/4, 3t/4]$ 中被 $w$ 踩中的 $F'$ 边数 $X$：
-\begin{itemize}
-  \item 由平稳性与对称性，$\E[X]=\frac{t}{2}\mu'$；由扩图谱隙 $\lambda_0<1$ 控制的随机游走二阶矩界，有 $\E[X^2]\le \E[X] + O(t^2(\mu')^2) = O(t\mu')$（因 $t\mu'\le 1$），结合 Paley--Zygmund 不等式立得 $\Prob[X\ge 1]\ge (\E[X])^2/\E[X^2] = \Omega(t\mu')$。
-  \item 进一步，在踩中坏边 $e^*=(v_j,v_{j+1})\in F'$ 的条件下，$j$ 落入中心窗口 $|j-t/2|\le \sqrt{t}$ 的概率为 $\Omega(1/\sqrt{t})$；此时惰性游走步数分布 $W_j(v_j)$、$W_{t-1-j}(v_{j+1})$ 与 $r_0$-步多数决分布 $W_{r_0}$ 具有常数级总变差重叠，故以 $\Omega(1/\sqrt{t})$ 概率同时出现 $\tau(v_0)_{v_j}=\sigma(v_j)$ 与 $\tau(v_t)_{v_{j+1}}=\sigma(v_{j+1})$——从而 $c_{e^*}(\sigma(v_j),\sigma(v_{j+1}))=0$ 立即触发约束 $c_w$ 违背。
-\end{itemize}
-更精细的势能耦合分析（将每个违背归咎于端点偏离多数决或命中 $F'$）给出绝对常数 $c_2>0$，使得
+\emph{放大分析（多数决译码）}。若 $G_{\mathrm{prep}}$ 有满足赋值 $\sigma$，让每个点宣布 $\sigma$ 在其半径 $t$ 球上的限制即可。反之，任取 $G^t$ 的赋值 $\tau$，令 $r_0=\lfloor t/2\rfloor$，记 $W_j(x)$ 为自 $x$ 出发走 $j$ 步的终点分布。对每个 $x$，取 $\sigma(x)$ 为 $y\sim W_{r_0}(x)$ 时 $\tau(y)_x$ 的众数，其概率至少为 $1/W_0$。记被 $\sigma$ 违背的边集为 $F$，密度为 $\mu\ge\operatorname{unsat}(G_{\mathrm{prep}})$。若 $\mu=0$ 则下界显然。否则令 $\mu'=\min(\mu,1/t)$，给每条坏边权重 $\mu'/\mu$，其余边权重为零，记权重函数为 $h$。
+
+令 $J=\{j:|j-r_0|\le a\sqrt t\}$，其中 $a>0$ 为充分小的常数，$t$ 充分大。对平稳游走定义 $X=\sum_{j\in J} h(v_j,v_{j+1})$。惰性游走的有效步数服从 $\mathrm{Bin}(j,1/2)$。步数从 $j$ 增至 $j+1$ 时，二项分布与其平移一位的分布各占一半，故变化的全变差为原分布最大点质量的一半，即 $O(j^{-1/2})$。累加可知，对于 $j\in J$，从同一点出发的 $j$ 步和 $t-1-j$ 步分布与 $r_0$ 步分布的全变差均小于 $1/(2W_0)$。
+
+给定第 $j$ 步的有向边，前后两段由可逆性分别是从两端出发的独立游走。因此，两个端点的意见同时等于相应众数的概率至少为 $1/(4W_0^2)$。令 $Y$ 仅累加 $X$ 中满足这一条件的项，则 $\E Y\ge |J|\mu'/(4W_0^2)$，且 $Y>0$ 时幂图约束必被违背。
+
+为估计二阶矩，令 $f(x)$ 为从 $x$ 走一步的平均边权，$P$ 为转移矩阵，内积取均匀测度。因权重对称，相距 $k\ge 1$ 步的两项乘积的期望为 $\langle f,P^{k-1}f\rangle\le(\mu')^2+\lambda_0^{k-1}\mu'$，这里用到 $0\le f\le1$ 及 $\E f=\mu'$。从而 $\E Y^2\le\E X^2=O(|J|\mu'+|J|^2(\mu')^2)=O(|J|\mu')$。于是 $\Prob[Y>0]\ge(\E Y)^2/\E Y^2=\Omega(\sqrt{t}\,\mu')$。这给出与 $t$ 无关的常数 $c_2>0$，使得
 \[
   \operatorname{unsat}(G^t) \ge c_2\sqrt{t}\cdot\min\!\bigl(\operatorname{unsat}(G_{\mathrm{prep}}),\ 1/t\bigr).
 \]
 
-\textbf{第三步：字母表归约（赋值测试器复合 $G^t\mapsto G'$）}。第二步将字母表膨胀至 $|\Sigma'|=W_0^{D^{t+1}}$；若直接重复 $O(\log n)$ 轮，字母表将呈双指数爆炸。为此，把 $G^t$ 的每条边约束 $c_w:\Sigma'\times\Sigma'\to\{0,1\}$ 视为输入长度仅 $2b\coloneqq 2\lceil\log_2|\Sigma'|\rceil=O(1)$ 的布尔电路，接入一个\term{常数规模赋值测试器}（Assignment Tester / PCPP）：将每个端点的 $b$ 比特标签编码为长度 $2^b$ 的 Hadamard 码字（第~17 章），并为每条边 $w$ 增设常数个辅助变量节点存储该电路约束的指数长 Hadamard/长码局部证明（利用第~5 章 BLR 线性测试与二次乘法校验 $a\otimes a$，每次检验仅查常数个二元位；由于 $b$ 仅依赖常数 $t$ 而与 $n$ 无关，该指数长局部证明的绝对大小 $2^{O(b^2)}$ 仍是常数）。将所有局部 $3$-查询约束再转为常数规模二元约束，所得新图 $G'$ 回到原始字母表大小 $W_0$，边数满足 $|E(G')|\le C(t)\,|E(G)|$，完备性严格保持，且由于 Hadamard 局部测试的可靠性常数 $c_3>0$ \emph{独立于电路规模与步长 $t$}，恒有
+\textbf{第三步：字母表归约（赋值测试器复合 $G^t\mapsto G'$）}。将每个顶点的标签编码为同长度的二元 Hadamard 码字，相对距离为 $1/2$，同一顶点在各边共用一个码字块。对每条边，谓词要求两块恰为合法码字且译出的标签满足 $c_w$。这里引用 Dinur 证明所用的赋值测试器定理。它为该谓词引入边私有的辅助变量，并产生固定常数字母表上的二元约束。合法输入可扩展为满足赋值，任意输入下违约比例至少为其到合法输入集的相对距离乘以一个统一正常数，无合法输入时直接用恒假约束。由于 $t$ 固定，所有局部测试器均为常数规模，可重复约束使每条边对应同样多的约束。
+
+把每个顶点的块译为最近合法码字。若一条边在译出后不满足，则任一合法输入对至少有一块的码字与译出值不同。由三角不等式，实际块到那个码字的相对距离至少为 $1/4$，两块合计至少为 $1/8$。因此，取 $W_0$ 足以容纳测试器字母表，所得 $G'$ 的边数至多为 $C(t)|E(G)|$，完备性保持，且存在与 $t$ 无关的 $c_3>0$ 使得
 \[
   \operatorname{unsat}(G') \ge c_3\,\operatorname{unsat}(G^t).
 \]
@@ -431,11 +438,11 @@ Dinur 单轮迭代的核心闭环可浓缩为如下流程图（重复 $O(\log n)
 \end{enumerate}
 \end{definition}
 
-在长码中，独裁函数恰是 Hamming 权重为 $1$ 的特殊线性特征。为了在仅作 $3$ 次查询的前提下排除高权重（$|S|\ge 2$）线性特征，H\aa{}stad 在乘积查询中注入微小独立翻转噪声 $\eta\sim\mathrm{Ber}(\varepsilon)$（检验 $g(x)g(y)g(x\circ y\circ\eta)=1$），其接受概率的 Fourier 表达式变为
+在长码中，独裁函数恰是 Hamming 权重为 $1$ 的特殊线性特征。为了在仅作 $3$ 次查询的前提下排除高权重（$|S|\ge 2$）线性特征，H\aa{}stad 在乘积查询中注入独立符号噪声 $\eta$（各坐标以概率 $\varepsilon$ 取 $-1$，否则取 $+1$）（检验 $g(x)g(y)g(x\circ y\circ\eta)=1$），其接受概率的 Fourier 表达式变为
 \[
   \frac{1}{2} + \frac{1}{2}\sum_{S} (1-2\varepsilon)^{|S|} \widehat{g}(S)^3,
 \]
-因子 $(1-2\varepsilon)^{|S|}$ 对高次 Fourier 谱施加指数阻尼，迫使任何显著优于随机猜测 $\tfrac12$ 的作弊表都必须把谱质量集中在极少数低阶坐标上；与并行重复定理（Raz 定理）拼装后，便产生最优的 3-比特线性 PCP。
+因子 $(1-2\varepsilon)^{|S|}$ 对高次 Fourier 谱施加指数阻尼。若接受率超过 $\tfrac12+\delta$，由 Parseval 恒等式可知存在 $S$ 使 $(1-2\varepsilon)^{|S|}\widehat g(S)>2\delta$，从而 $|S|$ 受仅依赖 $\varepsilon,\delta$ 的常数所界。此测试单独使用仍会接受常数函数 $1$。H\aa{}stad 的证明还需长码折叠、不同表之间的一致性检验以及并行重复定理。
 
 \begin{theorem}[H\aa{}stad 3-比特线性 PCP 与 $\mathsf{Max\text{-}3SAT}$ 紧不可近似性]\label{thm:ch15-hastad}
 以下紧不可近似阈值成立：
@@ -446,7 +453,7 @@ Dinur 单轮迭代的核心闭环可浓缩为如下流程图（重复 $O(\log n)
 \end{theorem}
 
 \begin{proof}
-承接 (1) 证明(2)。任取常数 $\varepsilon\in(0, 1/8)$，由 (1) 与定理~\ref{thm:ch15-pcp-gapcsp} 的相同归约框架，对任意 $\delta\in(0, 1/4)$，区分一个每方程含 $3$ 个互异变量的 $\F_2$ 线性方程组系统 $\mathcal{L}=\{e_1,\dots,e_M\}$ 究竟满足“至少 $(1-\delta)M$ 个方程同时可满足”还是“至多 $(\tfrac12+\delta)M$ 个方程同时可满足”是 $\cNP$-困难的。
+引用 H\aa{}stad 的三查询线性 PCP 定理。对任意目标近似比 $\tfrac12+\varepsilon$，选充分小的 $\delta>0$ 使 $(\tfrac12+\delta)/(1-\delta)<\tfrac12+\varepsilon$，就得到 (1) 的不可近似性。下面由 (1) 证明 (2)。任取常数 $\varepsilon\in(0, 1/8)$，由 (1) 与定理~\ref{thm:ch15-pcp-gapcsp} 的相同归约框架，对任意 $\delta\in(0, 1/4)$，区分一个每方程含 $3$ 个互异变量的 $\F_2$ 线性方程组系统 $\mathcal{L}=\{e_1,\dots,e_M\}$ 究竟满足“至少 $(1-\delta)M$ 个方程同时可满足”还是“至多 $(\tfrac12+\delta)M$ 个方程同时可满足”是 $\cNP$-困难的。
 
 将每个方程 $e_j$ 等价改写为 $4$ 条恰好含 $3$ 个互异变量的 3CNF 子句。具体而言，对偶校验方程 $x\oplus y\oplus z=0$，其全部 $4$ 个不满足赋值为 $(1,0,0),(0,1,0),(0,0,1),(1,1,1)$，对应 $4$ 条子句
 \[
@@ -487,7 +494,7 @@ Dinur 单轮迭代的核心闭环可浓缩为如下流程图（重复 $O(\log n)
 \begin{enumerate}
   \item 在素域 $\F_{1009}$ 上实现 $m=4$ 变量的多线性扩张求值（式 \eqref{eq:ch15-mle}），逐点验证 $\widetilde{f}(b)=f(b)$ 在全部 $16$ 个布尔点上严格一致；
   \item 对 $m=4$ 变量、单变量次数 $d=2$ 的多项式 $g(x)=\widetilde{f}(x)\cdot(x_1+2x_2+3x_3+4x_4+1)$ 完整跑通交互式和校验协议，对比诚实证明者（$100\%$ 通过）与声称假和 $H+1$ 的恶意证明者（在 $2000$ 次随机挑战中检验其作弊逃脱率是否严守定理~\ref{thm:ch15-sumcheck} 的理论界 $md/p=8/1009\approx 0.00793$）；
-  \item 在 $64$ 顶点的 $8$-正则显式 Margulis--Gabber--Galil 扩图（$\Z_8\times\Z_8$ 上带扭转仿射平移）上，对比独立重复（每次耗 $6$ 比特）与扩图游走放大（首步 $6$ 比特、后续每步仅 $3$ 比特）在坏集密度 $21/64\approx 0.328$ 下的经验误判率与随机比特开销。
+  \item 在 $64$ 顶点的 $8$-正则显式仿射多重图（$\Z_8\times\Z_8$ 上带扭转仿射平移）上，对比独立重复（每次耗 $6$ 比特）与扩图游走放大（首步 $6$ 比特、后续每步仅 $3$ 比特）在坏集密度 $21/64\approx 0.328$ 下的经验误判率与随机比特开销。
 \end{enumerate}
 
 \begin{codemirror}[Python 有限域 MLE、交互式和校验与扩图游走误差放大]
@@ -633,7 +640,7 @@ k= 5: iid=0.1875( 30b) walk=0.2855(18b)
 k=11: iid=0.1168( 66b) walk=0.2377(36b)
 k=21: iid=0.0500(126b) walk=0.1795(66b)
 \end{verbatim}
-实验结果清晰印证了本章三条理论规律：(1) 多线性扩张在全部 $16$ 个布尔点上无误差还原函数表，真实总和为 $558$，且 $200$ 轮诚实和校验以 $100\%$ 完备性通过；(2) 恶意证明者篡改首轮一次项伪造假和时，在 $2000$ 次试验中仅逃脱 $6$ 次（经验概率 $0.0030$），严格低于定理~\ref{thm:ch15-sumcheck} 的理论可靠性上界 $md/p = 8/1009 \approx 0.0079$；(3) 对于 $64$ 顶点的 $8$-正则 Margulis--Gabber--Galil 扩图，实测归一化第二特征值 $|\lambda_2|=0.8336 < \frac{5\sqrt{2}}{8}\approx 0.8839$；在坏集密度 $21/64\approx 0.328$ 下，当重复次数增至 $k=21$ 时，扩图游走将随机比特消耗从 $126$ 比特压缩至 $66$ 比特（节省近半），同时误判率从 $0.2855$ 单调下降至 $0.2377$ 与 $0.1795$，直观展现了谱隙 $|\lambda_2|$ 对随机比特与衰减速率之间折中的定量支配。
+实验结果清晰印证了本章三条理论规律：(1) 多线性扩张在全部 $16$ 个布尔点上无误差还原函数表，真实总和为 $558$，且 $200$ 轮诚实和校验以 $100\%$ 完备性通过；(2) 证明者从首轮开始在声明不符时修改一次项，在 $2000$ 次试验中仅逃脱 $6$ 次（经验概率 $0.0030$），严格低于定理~\ref{thm:ch15-sumcheck} 的理论可靠性上界 $md/p = 8/1009 \approx 0.0079$；(3) 对于 $64$ 顶点的 $8$-正则仿射多重图，实测归一化第二特征值 $|\lambda_2|=0.8336 < \frac{5\sqrt{2}}{8}\approx 0.8839$；在坏集密度 $21/64\approx 0.328$ 下，当重复次数增至 $k=21$ 时，扩图游走将随机比特消耗从 $126$ 比特压缩至 $66$ 比特（节省近半），同时误判率从 $0.2855$ 单调下降至 $0.2377$ 与 $0.1795$，直观展现了谱隙 $1-|\lambda_2|$ 对随机比特与衰减速率之间折中的定量支配。
 
 \begin{masterbox}[多维视角与跨卷贯通：从 Fourier 谱到现代零知识证明]
 \begin{enumerate}
@@ -645,8 +652,8 @@ k=21: iid=0.0500(126b) walk=0.1795(66b)
 \begin{exercises}
   \item \label{ex:ch14-1}\easy (a) 在一个 $m=10$ 变量、每变量次数 $d=2$、有限域大小 $|\F|=1009$ 的和校验协议中，给出可靠性误差上界；(b) 若一个 $\cRP$ 算法被独立运行 $k=5$ 次且只要有一次接受就输出接受，给出两侧误判率上界。
   \item \label{ex:ch14-2}\easy 严格证明 $\cZPP = \cRP \cap \mathsf{coRP}$（包括由期望多项式时间零误差算法构造 $\cRP/\mathsf{coRP}$ 算法的 Markov 截断，以及反向交替运行的期望步数界）。
-  \item \label{ex:ch14-3}\med 说明在和校验协议每轮中验证者为何\emph{必须}检验 $\deg(s_j)\le d$：设有限域 $|\F|=p>2$，真实和为 $H$，作弊者宣称假和 $H'\neq H$。利用 Lagrange 插值显式构造一个次数至多 $p-1$ 的单变量多项式 $s_1\in\F_p[X]$，使其满足 $s_1(0)+s_1(1)=H'$，同时在全部 $p-2$ 个非布尔点 $r\in\F_p\setminus\{0,1\}$ 处严格满足 $s_1(r)=g_1(r)$，从而使验证者接受假和的概率高达 $1-\tfrac{2}{p}$。
+  \item \label{ex:ch14-3}\med 说明在和校验协议每轮中验证者为何\emph{必须}检验 $\deg(s_j)\le d$：设素域 $\F_p$ 满足 $p>2$ 且 $d<p-1$，真实和为 $H$，作弊者宣称假和 $H'\neq H$。利用 Lagrange 插值显式构造一个次数至多 $p-1$ 的单变量多项式 $s_1\in\F_p[X]$，使其满足 $s_1(0)+s_1(1)=H'$，同时在全部 $p-2$ 个非布尔点 $r\in\F_p\setminus\{0,1\}$ 处严格满足 $s_1(r)=g_1(r)$，从而使验证者接受假和的概率高达 $1-\tfrac{2}{p}$。
   \item \label{ex:ch14-4}\med 验证定理~\ref{thm:ch15-hastad} 中奇校验方程 $x\oplus y\oplus z=1$ 所对应的 $4$ 条 3CNF 子句在满足方程时全真、违背方程时恰有 $3$ 条为真；并解释为何若存在\emph{完美完备性}的 $3$-比特线性 PCP（即 $\cNP=\mathsf{PCP}_{1,1/2+\varepsilon}[O(\log n),3]$ 且所有检查均为 $\F_2$ 线性方程），将直接导致 $\cP=\cNP$。
-  \item \label{ex:ch14-5}\hard 设验证者使用 $r=c\log_2 n$ 个随机比特并对证明作至多 $q$ 次\emph{自适应}二元查询（后一次查询位置可依赖先前读取的比特值）。(a) 说明为何仍可在多项式时间内归约为 $\mathsf{Gap}\text{-}q'\mathsf{CSP}$（其中 $q'\le 2^q-1$），并解释为何保留约束重数不可或缺；(b) 给出 FGLSS 冲突图构造，证明常数间隙 PCP 蕴含最大独立集问题的常数因子不可近似性。
+  \item \label{ex:ch14-5}\hard 设常数 $q$ 给定，验证者使用 $r=\lceil c\log_2 n\rceil$ 个随机比特并对证明作至多 $q$ 次\emph{自适应}二元查询（后一次查询位置可依赖先前读取的比特值）。(a) 说明为何仍可在多项式时间内归约为 $\mathsf{Gap}\text{-}q'\mathsf{CSP}$（其中 $q'\le 2^q-1$），并解释为何保留约束重数不可或缺；(b) 给出 FGLSS 冲突图构造，证明常数间隙 PCP 蕴含最大独立集问题的常数因子不可近似性。
   \item \label{ex:ch14-6}\codeex 编写自包含 Python 程序在素域 $\F_{17}$ 上完成两项实验：(a) 对二元多项式 $g(x,y)=xy+x+2y$，验证诚实和校验转录（$H=7, g_1(x)=3x+2$），再对假声明 $H'=8$ 构造一次伪造多项式 $\tilde{s}_1(x)=g_1(x)+x$，穷举全部 $r\in\F_{17}$ 验证其恰仅在 $r=0$ 逃脱（概率 $1/17$）；(b) 对 $k$ 层嵌套全称量词作用下的 $z$-一次式，分别计算不加降次算子 $R_z$ 与施加 $R_z$ 后的多项式次数（$k=1,\dots,5$），并在 $\F_{17}$ 上数值核验 $R_z(z^2)=z$ 与 $z^2$ 在 $\{0,1\}$ 上一致但在非布尔点上相异。
 \end{exercises}

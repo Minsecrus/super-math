@@ -1,9 +1,9 @@
 # 第 16 章 示性类、Spin 旋量丛与 Dirac 算子
 
 > [!TIP] 从曲面 Gauss–Bonnet 到旋量几何：曲率积分的拓扑刚性
-> 在二维定向闭曲面 $S^2$ 与 $T^2$ 上，不论如何连续形变黎曼度量，Gauss 曲率密度 $\frac{K}{2\pi}\mathrm{d} A$ 的积分恒锁定于 Euler 示性数 $2$ 与 $0$；而在实射影空间 ${\mathbb{RP}}^n$ 上，单纯看实值曲率甚至无法察觉 $n$ 为偶数时的不可定向障碍（需靠 ${\mathbb{Z}}/2$-系数的第一 Stiefel–Whitney 类 $w_1(T{\mathbb{RP}}^n)=(n+1)\alpha$ 识别），而在圆周 $S^1$ 与高维可定向流形上，将 $\mathrm{SO}(n)$ 标架丛进一步提升至二重覆叠群 $\mathrm{Spin}(n)$ 还面临二阶拓扑障碍 $w_2(TM)=0$。
+> 在二维定向闭曲面 $S^2$ 与 $T^2$ 上，不论如何连续形变黎曼度量，Gauss 曲率密度 $\frac{K}{2\pi}\mathrm{d} A$ 的积分恒锁定于 Euler 示性数 $2$ 与 $0$；而在实射影空间 ${\mathbb{RP}}^n$ 上，单纯看实值曲率甚至无法察觉 $n$ 为偶数时的不可定向障碍（需靠 ${\mathbb{Z}}/2$-系数的第一 Stiefel–Whitney 类 $w_1(T{\mathbb{RP}}^n)=(n+1)\alpha$ 识别）。在可定向流形上，将 $\mathrm{SO}(n)$ 标架丛提升至二重覆叠群 $\mathrm{Spin}(n)$ 的障碍是 $w_2(TM)$。圆周 $S^1$ 上这一障碍自动消失，却仍有两种不同的提升。
 >
-> 本章沿着两条相互交织的主线推进：前半部分借助 *Chern–Weil 同态*把主丛曲率代入 $\operatorname{Ad}$-不变多项式，系统建立 Chern、Pontryagin、Euler 与 Stiefel–Whitney 四大示性类及分裂原理，证明它们完全不依赖联络选择；后半部分从 Clifford 代数出发构造 $\mathrm{Spin}(n)$ 双覆叠、旋量丛与 *Atiyah–Singer Dirac 算子* $D$，严格证明核心的 *Lichnerowicz–Weitzenböck 公式* $D^2 = (\nabla^{\mathbb{S}})^*\nabla^{\mathbb{S}} + \frac{1}{4}\operatorname{Scal}$，从而把纯微分几何的正标量曲率条件直接转化为拓扑示性数 $\widehat{A}(M)=0$ 的消失障碍。
+> 本章沿着两条相互交织的主线推进：前半部分借助 *Chern–Weil 同态*把主丛曲率代入 $\operatorname{Ad}$-不变多项式，给出 Chern、Pontryagin 与 Euler 类的实系数表示，再从拓扑方面引入 Stiefel–Whitney 类与分裂原理，证明它们完全不依赖联络选择；后半部分从 Clifford 代数出发构造 $\mathrm{Spin}(n)$ 双覆叠、旋量丛与 *Atiyah–Singer Dirac 算子* $D$，严格证明核心的 *Lichnerowicz–Weitzenböck 公式* $D^2 = (\nabla^{\mathbb{S}})^*\nabla^{\mathbb{S}} + \frac{1}{4}\operatorname{Scal}$，从而把纯微分几何的正标量曲率条件直接转化为拓扑示性数 $\widehat{A}(M)=0$ 的消失障碍。
 
 ## 16.1 Chern–Weil 同态：从曲率不变多项式导出示性类
 
@@ -122,11 +122,11 @@ $$
 > \mathrm{CW}_P\colon I^\bullet({\mathfrak{g}})\longrightarrow H^{2\bullet}_{\mathrm{dR}}(M),\qquad P\longmapsto [P(F_A)].
 > $$
 >
-> 它满足自然性：对任意光滑映射 $f\colon N\to M$ 有 $\mathrm{CW}_{f^*P} = f^*\circ\mathrm{CW}_P$；特别地，若 $P$ 平凡或允许平坦联络，则一切正次数示性类在 $H^{>0}_{\mathrm{dR}}(M)$ 中为零。
+> 它满足自然性：对任意光滑映射 $f\colon N\to M$ 有 $\mathrm{CW}_{f^*P} = f^*\circ\mathrm{CW}_P$；特别地，若 $P$ 平凡或允许平坦联络，则由 $G$ 的不变多项式给出的一切正次数示性类在 $H^{>0}_{\mathrm{dR}}(M)$ 中为零。
 
 ## 16.2 四大示性类谱系与分裂原理
 
-对复或实向量丛，选取 Hermite 或欧氏度量即将其结构群约化为紧李群 $\mathrm{U}(r),\mathrm{O}(r),\mathrm{SO}(r)$；不变多项式环 $I^\bullet({\mathfrak{g}})$ 由极大环面与 Weyl 群不变量完全刻画。下表总览现代几何的四大示性类谱系：
+对复或实向量丛，选取 Hermite 或欧氏度量即将其结构群约化为紧李群 $\mathrm{U}(r)$ 或 $\mathrm{O}(r)$，定向实丛还可进一步约化至 $\mathrm{SO}(r)$；不变多项式环 $I^\bullet({\mathfrak{g}})$ 由极大环面与 Weyl 群不变量完全刻画。下表总览现代几何的四大示性类谱系：
 
 | 示性类 | 丛类型 | 系数环 | 次数 | Chern–Weil 公式与稳定性 |
 | --- | --- | --- | --- | --- |
@@ -193,7 +193,7 @@ $$
 e(TM) = \operatorname{Pf}\left(\frac{1}{2\pi}F\right) = \frac{K}{2\pi}\,\mathrm{d} A,
 $$
 
-积分即还原经典的 Gauss–Bonnet 定理 $\int_M \frac{K}{2\pi}\mathrm{d} A = \chi(M)$。
+当 $M$ 为闭曲面时，积分即还原经典的 Gauss–Bonnet 定理 $\int_M \frac{K}{2\pi}\mathrm{d} A = \chi(M)$。
 
 > [!NOTE] 定义 16.8（Stiefel–Whitney 类）
 > 对任意实向量丛 $E\to M$，其**全 Stiefel–Whitney 类** $w(E) = 1 + w_1(E) + \cdots + w_r(E)\in H^\bullet(M;{\mathbb{Z}}/2)$ 由与定义 16.5 平行的四条公理（系数改为 ${\mathbb{Z}}/2$，次数为 $k$，归一化为 ${\mathbb{RP}}^n$ 上重言实线丛满足 $w_1(\gamma^1) = \alpha\in H^1({\mathbb{RP}}^n;{\mathbb{Z}}/2)$）唯一确定。
@@ -224,7 +224,7 @@ $$
 
 （因 $\alpha^5=0$ 且 $(1+\alpha)^4 = 1+\alpha^4$）。因 $w_3(\nu) = \alpha^3 \neq 0$，必有 $\operatorname{rank}\nu \ge 3$，故 ${\mathbb{RP}}^4$ *不可能浸入* ${\mathbb{R}}^6$。
 
-> [!WARNING] Chern–Weil 理论看不见挠类、${\mathbb{Z}}/2$ 类与稳定平凡丛
+> [!WARNING] Chern–Weil 理论看不见挠类与 ${\mathbb{Z}}/2$ 类
 > Chern–Weil 同态落于实系数的 de Rham 上同调 $H^{2\bullet}_{\mathrm{dR}}(M)\cong H^{2\bullet}(M;{\mathbb{R}})$，因此一切挠元皆在映射 $H^\bullet(M;{\mathbb{Z}})\to H^\bullet(M;{\mathbb{R}})$ 中被抹去：
 >
 > - Stiefel–Whitney 类取值于 ${\mathbb{Z}}/2$，完全没有曲率微分形式表示；
@@ -275,7 +275,7 @@ $$
 > H^*_G(X; R) \coloneqq H^*\bigl(EG\times_G X;\, R\bigr). \tag{16.9}
 > $$
 
-自然投影 $X_G\to BG$ 使 $H^*_G(X;R)$ 成为 $H^*_G(\mathrm{pt};R) = H^*(BG;R)$ 上的分次代数（对环面 $T=(S^1)^r$，有 $H^*_T(\mathrm{pt};{\mathbb{R}})\cong{\mathbb{R}}[u_1,\dots,u_r]$，$|u_j|=2$）；当 $G$ 自由作用于 $X$ 时，$X_G\to X/G$ 的纤维 $EG$ 可缩，故退化为普通商上同调 $H^*_G(X;R)\cong H^*(X/G;R)$。对紧李群 $G$ 光滑作用于流形 $M$ 的情形，**Cartan 模型**用微分形式显式实现实等变上同调 $H^*_G(M;{\mathbb{R}})$：取 $G$-不变多项式值形式 $\Omega^\bullet_G(M)\coloneqq(\Omega^\bullet(M)\otimes\operatorname{Sym}({\mathfrak{g}}^*))^G$，配等变外微分 $(\mathrm{d}_G\alpha)(X)\coloneqq \mathrm{d}(\alpha(X)) - \iota_{X^\#}(\alpha(X))$（$X\in{\mathfrak{g}}$，满足 $\mathrm{d}_G^2 = -\mathcal{L}_{X^\#}=0$ 于不变形式上）。在此框架下，环面作用上的整体积分可完全局域化到不动点集：
+自然投影 $X_G\to BG$ 使 $H^*_G(X;R)$ 成为 $H^*_G(\mathrm{pt};R) = H^*(BG;R)$ 上的分次代数（对环面 $T=(S^1)^r$，有 $H^*_T(\mathrm{pt};{\mathbb{R}})\cong{\mathbb{R}}[u_1,\dots,u_r]$，$|u_j|=2$）；当 $X\to X/G$ 为主 $G$-丛时（例如紧李群在流形上的自由光滑作用），$X_G\to X/G$ 的纤维 $EG$ 可缩，故退化为普通商上同调 $H^*_G(X;R)\cong H^*(X/G;R)$。对紧李群 $G$ 光滑作用于流形 $M$ 的情形，**Cartan 模型**用微分形式显式实现实等变上同调 $H^*_G(M;{\mathbb{R}})$：取 $G$-不变多项式值形式 $\Omega^\bullet_G(M)\coloneqq(\Omega^\bullet(M)\otimes\operatorname{Sym}({\mathfrak{g}}^*))^G$，配等变外微分 $(\mathrm{d}_G\alpha)(X)\coloneqq \mathrm{d}(\alpha(X)) - \iota_{X^\#}(\alpha(X))$（$X\in{\mathfrak{g}}$，满足 $\mathrm{d}_G^2 = -\mathcal{L}_{X^\#}=0$ 于不变形式上）。在此框架下，环面作用上的整体积分可完全局域化到不动点集：
 
 > [!IMPORTANT] 定理 16.12（Atiyah–Bott–Berline–Vergne 局部化定理）
 > 设环面 $T=(S^1)^r$ 光滑作用于闭定向流形 $M$，其不动点集分解为连通闭定向子流形之无交并 $M^T = \bigsqcup_F F$（每个分支 $F$ 具有偶数余维及等变法丛 $\nu_F$）。则：
@@ -289,7 +289,7 @@ $$
 >
 >   其中 $e_T(\nu_F)\in H^{\operatorname{codim} F}_T(F;{\mathbb{R}})$ 为法丛 $\nu_F$ 的等变 Euler 类。
 
-例如，考虑 $S^1={\mathbb{R}}/{\mathbb{Z}}$ 绕 $z$-轴以角速度 $2\pi$ 旋转单位球面 $S^2$（不动点为南北两极 $N,S$，切空间权分别为 $+u,-u$）。记正规化面积形式 $\tilde\omega = \frac{1}{2\pi}\mathrm{d}\theta\wedge\mathrm{d} z$，则 $\mathrm{d}_{S^1}(\tilde\omega + u z) = 0$（此处 $\mathrm{d}_{S^1}=\mathrm{d}-u\,\iota_{2\pi\partial_\theta}$），故等变闭形式 $\alpha = e^{\tilde\omega + uz}$ 在式 (16.10) 中直接给出经典的 Duistermaat–Heckman 精确积分公式：
+例如，考虑 $S^1={\mathbb{R}}/{\mathbb{Z}}$ 绕 $z$-轴以角速度 $2\pi$ 旋转单位球面 $S^2$（不动点为南北两极 $N,S$，切空间权分别为 $+u,-u$）。记正规化面积形式 $\tilde\omega = \frac{1}{2\pi}\mathrm{d}\theta\wedge\mathrm{d} z$，则 $\mathrm{d}_{S^1}(\tilde\omega + u z) = 0$（此处 $\mathrm{d}_{S^1}=\mathrm{d}-u\,\iota_{2\pi\partial_\theta}$），故对形式级数 $\alpha = e^{\tilde\omega + uz}$ 逐次应用式 (16.10)，得到经典的 Duistermaat–Heckman 精确积分公式：
 
 $$
 \int_{S^2} e^{\tilde\omega + uz}
@@ -361,7 +361,7 @@ $$
 > 1. $M$ 上的一个**$\mathrm{Spin}$ 结构**是一个主 $\mathrm{Spin}(n)$-丛 $P_{\mathrm{Spin}}\to M$ 连同覆盖 $\mathrm{id}_M$ 的二重覆叠映射 $\Lambda\colon P_{\mathrm{Spin}}\to F_{\mathrm{SO}}(M)$，使其与群同态 $\lambda\colon\mathrm{Spin}(n)\to\mathrm{SO}(n)$ 等变：$\Lambda(p\cdot a) = \Lambda(p)\cdot\lambda(a)$。
 > 2. 定义复旋量群 $\mathrm{Spin}^c(n) \coloneqq (\mathrm{Spin}(n)\times\mathrm{U}(1))/\{\pm(1,1)\}$，其自然同态 $\lambda^c\colon\mathrm{Spin}^c(n)\to\mathrm{SO}(n)\times\mathrm{U}(1)$ 由 $[a,z]\mapsto(\lambda(a), z^2)$ 给出。$M$ 上的一个**$\mathrm{Spin}^c$ 结构**是 $F_{\mathrm{SO}}(M)$ 向 $\mathrm{Spin}^c(n)$ 的结构群提升 $P_{\mathrm{Spin}^c}\to F_{\mathrm{SO}}(M)$。
 
-从短正合列 $1\to{\mathbb{Z}}/2\to\mathrm{Spin}(n)\to\mathrm{SO}(n)\to 1$ 诱导的 Čech 上同调长正合列可知：定向流形 $M$ 存在 $\mathrm{Spin}$ 结构当且仅当 $w_2(TM) = 0 \in H^2(M;{\mathbb{Z}}/2)$；一旦存在，全体不同构的 $\mathrm{Spin}$ 结构构成 $H^1(M;{\mathbb{Z}}/2)$-主齐性空间（torsor）。例如：$S^1$ 有 $|H^1(S^1;{\mathbb{Z}}/2)|=2$ 种 $\mathrm{Spin}$ 结构，$T^2$ 有 $4$ 种，$S^n$（$n\ge 2$）有唯一一种，而 ${\mathbb{CP}}^2$ 因 $w_2(T{\mathbb{CP}}^2)\equiv c_1(T{\mathbb{CP}}^2)=3h\not\equiv 0\pmod 2$ 不存在 $\mathrm{Spin}$ 结构。相比之下，$\mathrm{Spin}^c$ 结构的存在条件放宽为“$w_2(TM)$ 是某个整上同调类 $c\in H^2(M;{\mathbb{Z}})$ 的模 2 约化”——特别地，一切殆复流形（取 $c=c_1(TM)$）以及一切定向四维流形皆拥有 $\mathrm{Spin}^c$ 结构，这正是第 13.3 节 Seiberg–Witten 规范理论普适于全体四维流形的拓扑基础。
+从短正合列 $1\to{\mathbb{Z}}/2\to\mathrm{Spin}(n)\to\mathrm{SO}(n)\to 1$ 诱导的 Čech 上同调长正合列可知：定向流形 $M$ 存在 $\mathrm{Spin}$ 结构当且仅当 $w_2(TM) = 0 \in H^2(M;{\mathbb{Z}}/2)$；一旦存在，全体不同构的 $\mathrm{Spin}$ 结构构成 $H^1(M;{\mathbb{Z}}/2)$-主齐性空间（torsor）。例如：$S^1$ 有 $|H^1(S^1;{\mathbb{Z}}/2)|=2$ 种 $\mathrm{Spin}$ 结构，$T^2$ 有 $4$ 种，$S^n$（$n\ge 2$）有唯一一种，而 ${\mathbb{CP}}^2$ 因 $w_2(T{\mathbb{CP}}^2)\equiv c_1(T{\mathbb{CP}}^2)=3h\not\equiv 0\pmod 2$ 不存在 $\mathrm{Spin}$ 结构。相比之下，$\mathrm{Spin}^c$ 结构的存在条件放宽为“$w_2(TM)$ 是某个整上同调类 $c\in H^2(M;{\mathbb{Z}})$ 的模 2 约化”——特别地，一切殆复流形（取 $c=c_1(TM)$）以及一切定向四维流形皆拥有 $\mathrm{Spin}^c$ 结构，这正是第 13.3 节 Seiberg–Witten 规范理论适用于定向四维流形的拓扑基础。
 
 下设 $(M,g)$ 具有给定的 $\mathrm{Spin}$ 结构 $P_{\mathrm{Spin}}\to M$。复化 Clifford 代数满足 $\operatorname{C\ell}_{2m}\otimes{\mathbb{C}} \cong \operatorname{End}_{{\mathbb{C}}}(\Delta_{2m})$（$\dim_{{\mathbb{C}}}\Delta_{2m} = 2^m$）及 $\operatorname{C\ell}_{2m+1}\otimes{\mathbb{C}} \cong \operatorname{End}_{{\mathbb{C}}}(\Delta_{2m+1})\oplus\operatorname{End}_{{\mathbb{C}}}(\Delta_{2m+1})$（$\dim_{{\mathbb{C}}}\Delta_{2m+1} = 2^m$）。限制到 $\mathrm{Spin}(n)$ 即得复**旋量表示** $\Delta_n$（带 $\mathrm{Spin}(n)$-不变 Hermite 内积使 Clifford 乘法反自伴：$\langle v\cdot\psi,\phi\rangle = -\langle\psi,v\cdot\phi\rangle$）。当 $n=2m$ 为偶数时，复手征算子 $\Gamma \coloneqq i^m e_1\cdots e_{2m}$ 满足 $\Gamma^2 = 1$、与 $\mathrm{Spin}(2m)$ 交换且与任意向量 $v\in{\mathbb{R}}^{2m}$ 反交换，由此将 $\Delta_{2m}$ 分解为正负手征旋量 $\Delta_{2m} = \Delta_{2m}^+ \oplus \Delta_{2m}^-$。
 
@@ -462,7 +462,7 @@ $$
 >
 > 进一步，等号 $m_{\mathrm{ADM}}(M, g) = 0$ 成立当且仅当 $(M, g)$ 全局等距于平坦欧氏空间 $({\mathbb{R}}^n, \delta)$。
 
-**Witten 旋量证明骨架.** 在渐近欧氏端上任选一个模长为 $1$ 的常值旋量 $\psi_0$，并用截断函数将其光滑延拓为 $M$ 上的全局旋量 $\tilde\psi_0$。由渐近平坦衰减条件 $\partial g_{ij} = O(r^{-\tau-1})$ 与 $\tau > \frac{n-2}{2}$ 可知 $D\tilde\psi_0 \in L^2(\mathbb{S})$；令紧支光滑旋量在 Dirichlet 范数 $\|\phi\|_{\mathcal{H}} \coloneqq \|\nabla^{\mathbb{S}}\phi\|_{L^2}$ 下完备化为 Hilbert 空间 $\mathcal{H}$。因 $\operatorname{Scal}_g \ge 0$ 且 $\operatorname{Scal}_g = O(r^{-\tau-2})$，结合定理 16.18 的 Lichnerowicz 恒等式与渐近平坦端上的 Hardy 不等式，可得强制下界 $\|D\phi\|_{L^2}^2 \ge \|\nabla^{\mathbb{S}}\phi\|_{L^2}^2$ 及连续上界，从而双线性型 $B(\phi,\eta) \coloneqq \langle D\phi, D\eta\rangle_{L^2}$ 在 $\mathcal{H}$ 上既连续又强制。由 Lax–Milgram 定理，存在唯一 $\phi \in \mathcal{H}$ 使 $\langle D\phi + D\tilde\psi_0, D\eta\rangle_{L^2} = 0$ 对一切 $\eta \in \mathcal{H}$ 成立。记 $u \coloneqq D(\tilde\psi_0 + \phi) \in L^2(\mathbb{S})$，则 $u$ 弱满足 $Du = 0$，经椭圆正则性光滑并由 Lichnerowicz 恒等式得 $\nabla^{\mathbb{S}}u \equiv 0$，结合流形无限体积与 $u \in L^2$ 迫使 $u \equiv 0$；从加权 Sobolev 空间视角看，这同时确立了 Fredholm 算子 $D$ 的单射性 $\ker D = 0$ 与满射性 $\operatorname{coker} D = 0$。由此得到唯一调和旋量 $\psi \coloneqq \tilde\psi_0 + \phi \in \Gamma(\mathbb{S})$ 满足 $D\psi = 0$，且在不妨取 $\frac{n-2}{2} < \tau < n-1$ 时于无穷远处满足 $\psi - \psi_0 = O(r^{-\tau})$。
+**Witten 旋量证明骨架.** 在渐近欧氏端上任选一个模长为 $1$ 的常值旋量 $\psi_0$，并用截断函数将其光滑延拓为 $M$ 上的全局旋量 $\tilde\psi_0$。由渐近平坦衰减条件 $\partial g_{ij} = O(r^{-\tau-1})$ 与 $\tau > \frac{n-2}{2}$ 可知 $D\tilde\psi_0 \in L^2(\mathbb{S})$；令紧支光滑旋量在 Dirichlet 范数 $\|\phi\|_{\mathcal{H}} \coloneqq \|\nabla^{\mathbb{S}}\phi\|_{L^2}$ 下完备化为 Hilbert 空间 $\mathcal{H}$。因 $\operatorname{Scal}_g \ge 0$ 且 $\operatorname{Scal}_g = O(r^{-\tau-2})$，结合定理 16.18 的 Lichnerowicz 恒等式与渐近平坦端上的 Hardy 不等式，可得强制下界 $\|D\phi\|_{L^2}^2 \ge \|\nabla^{\mathbb{S}}\phi\|_{L^2}^2$ 及连续上界，从而双线性型 $B(\phi,\eta) \coloneqq \langle D\phi, D\eta\rangle_{L^2}$ 在 $\mathcal{H}$ 上既连续又强制。由 Lax–Milgram 定理，存在唯一 $\phi \in \mathcal{H}$ 使 $\langle D\phi + D\tilde\psi_0, D\eta\rangle_{L^2} = 0$ 对一切 $\eta \in \mathcal{H}$ 成立。记 $u \coloneqq D(\tilde\psi_0 + \phi) \in L^2(\mathbb{S})$，则 $u$ 弱满足 $Du = 0$，由椭圆正则性知 $u$ 光滑。取在 $B_R$ 上恒为 $1$、在 $B_{2R}$ 外为零且 $|\mathrm{d}\chi_R|\le C/R$ 的截断函数。对 $\chi_Ru$ 应用 Lichnerowicz 恒等式，有 $\|\nabla^{\mathbb{S}}(\chi_Ru)\|_{L^2}\le\|D(\chi_Ru)\|_{L^2}\le C\|u\|_{L^2}/R$。令 $R\to\infty$ 得 $\nabla^{\mathbb{S}}u \equiv 0$，结合流形无限体积与 $u \in L^2$ 迫使 $u \equiv 0$；同样的论证表明 $D\colon\mathcal H\to L^2$ 的闭像具有零正交补，故 $D$ 为同构。由此得到唯一调和旋量 $\psi \coloneqq \tilde\psi_0 + \phi \in \Gamma(\mathbb{S})$ 满足 $D\psi = 0$。必要时降低衰减阶使 $\frac{n-2}{2}<\tau<n-1$，由渐近端上的加权椭圆估计可得 $\phi=O(r^{-\tau})$、$\partial\phi=O(r^{-\tau-1})$。
 
 定义实向量场 $W\in{\mathfrak{X}}(M)$ 使对任意切向量 $X$ 有 $\langle W, X\rangle \coloneqq \operatorname{Re}\langle \nabla^{\mathbb{S}}_X \psi + X\cdot D\psi,\,\psi\rangle$。在每点取同步标准正交标架 $\{e_i\}$，利用 Clifford 乘法的反自伴性直接求散度：
 
@@ -478,7 +478,18 @@ $$
   = \int_{B_R} \left(|\nabla^{\mathbb{S}}\psi|^2 + \frac{1}{4}\operatorname{Scal}\,|\psi|^2\right)\mathrm{d}\operatorname{Vol}_g.
 $$
 
-利用 $\psi = \psi_0 + O(r^{-\tau})$、$\tau > \frac{n-2}{2}$ 与 Spin 联络公式 (16.12) 展开大球面 $S_R$ 上的边界通量（其中切向边界 Dirac 算子在闭球面 $S_R$ 上积分为零，仅留存度规一阶导数的径向主项），令 $R\to\infty$ 即得精确的 **Witten 质量恒等式**：
+在渐近端记 $h_{ij}=g_{ij}-\delta_{ij}$，取由 $g^{-1/2}$ 给出的标准正交标架。在相应的旋量平凡化下，以 $c_i$ 表示第 $i$ 个标架向量的 Clifford 乘法。将式 (16.12) 展开至一阶，得
+
+$$
+\begin{aligned}
+W_i&=\frac{|\psi_0|^2}{4}\sum_j(\partial_j h_{ij}-\partial_i h_{jj})
+       +\sum_j\partial_j B_{ij}+O(r^{-2\tau-1}),
+  \\
+  B_{ij}&=\Re\langle(\delta_{ij}+c_ic_j)\phi,\psi_0\rangle .
+\end{aligned}
+$$
+
+由 Clifford 关系 $B_{ij}=-B_{ji}$，将 $B$ 截断延拓至欧氏球内，即知第二项穿过球面的欧氏通量为零。把度规法向与面积元换为欧氏量引入的误差连同余项均为 $O(R^{n-2-2\tau})$，趋于零。故令 $R\to\infty$ 即得 **Witten 质量恒等式**：
 
 $$
 \frac{n-1}{2}\omega_{n-1}\,m_{\mathrm{ADM}}\,|\psi_0|^2
@@ -507,7 +518,7 @@ $$
 H(\mathbf{k}) = d_1(\mathbf{k})\sigma_1 + d_2(\mathbf{k})\sigma_2 + d_3(\mathbf{k})\sigma_3,
 $$
 
-其中 $\mathbf{d}(k_x,k_y) = (\sin k_x,\, \sin k_y,\, \cos k_x + \cos k_y - m)$（$m\in{\mathbb{R}}$ 为质量参数）。只要 $m\notin\{0,\pm 2\}$，能隙 $2|\mathbf{d}(\mathbf{k})|>0$ 处处打开，占据带（低能级 $E_- = -|\mathbf{d}|$）本征态 $|u_-(\mathbf{k})\rangle$ 构成复线丛 $L_-\to T^2$，赋予 Berry 联络 $A = \langle u_-|\mathrm{d} u_-\rangle \in i\Omega^1(T^2;{\mathbb{R}})$ 与曲率 $F = \mathrm{d} A$。由 Chern–Weil 公式 (16.5)，第一 Chern 数为
+其中 $\mathbf{d}(k_x,k_y) = (\sin k_x,\, \sin k_y,\, \cos k_x + \cos k_y - m)$（$m\in{\mathbb{R}}$ 为质量参数）。只要 $m\notin\{0,\pm 2\}$，能隙 $2|\mathbf{d}(\mathbf{k})|>0$ 处处打开，占据带（低能级 $E_- = -|\mathbf{d}|$）本征态 $|u_-(\mathbf{k})\rangle$ 构成复线丛 $L_-\to T^2$，在局部选取单位本征态，得到 Berry 联络的局部势 $A = \langle u_-|\mathrm{d} u_-\rangle$ 与整体曲率 $F = \mathrm{d} A$。由 Chern–Weil 公式 (16.5)，第一 Chern 数为
 
 $$
 C_1 = \frac{i}{2\pi}\int_{T^2} F = \frac{1}{4\pi}\int_{T^2} \hat{\mathbf{d}}\cdot(\partial_{k_x}\hat{\mathbf{d}}\times\partial_{k_y}\hat{\mathbf{d}})\,\mathrm{d} k_x\,\mathrm{d} k_y = \deg(\hat{\mathbf{d}}),
@@ -521,7 +532,7 @@ $$
 \tilde F_{i,j} \coloneqq \arg\bigl(U_x(i,j) U_y(i+1,j) U_x(i,j+1)^* U_y(i,j)^*\bigr)\in(-\pi,\pi],
 $$
 
-令 $C_1^{\mathrm{FHS}} \coloneqq -\frac{1}{2\pi}\sum_{i,j}\tilde F_{i,j}$。它不仅在任意逐点随机相位变换下严格规范不变，且因环面上总缠绕数严格受拓扑锁定，只要单格通量不越过 $\pm\pi$ 分支割线，即使在 $12\times 12$ 粗网格上也达到*机器精度精确整数化*。
+令 $C_1^{\mathrm{FHS}} \coloneqq -\frac{1}{2\pi}\sum_{i,j}\tilde F_{i,j}$。只要相邻本征态的内积非零，各链变量便有定义，回路乘积在逐点相位变换下保持不变。把环面上所有小方格的回路乘积相乘，每条边的贡献与反向边相消，故总通量为 $2\pi$ 的整数倍。这个整数在不跨越辐角分支割线的连续形变下不变；要使离散结果与连续 Chern 数相符，网格还需足够细。
 
 ——
 
@@ -597,7 +608,7 @@ for N in [12, 24, 48, 96]:
 | $48$ | $0.00\times 10^{0}$ | $0.992467$ | $7.533\times 10^{-3}$ | $3.95$ |
 | $96$ | $0.00\times 10^{0}$ | $0.998110$ | $1.890\times 10^{-3}$ | $3.99$ |
 
-连续中心差分法虽按预期的二阶 $O(h^2)$（网格加倍误差缩减至约 $1/4$）渐近逼近整数 $1$，在 $N=12$ 时仍有高达 $11.25\%$ 的截断误差；而保持离散规范不变性与局部积分精确性的 FHS 方法，在 $N=12$ 即直接锁定拓扑不变量至机器精度。
+连续中心差分法虽按预期的二阶 $O(h^2)$（网格加倍误差缩减至约 $1/4$）渐近逼近整数 $1$，在 $N=12$ 时仍有高达 $11.25\%$ 的截断误差；而保持离散规范不变性与总通量整数化的 FHS 方法，在 $N=12$ 即直接锁定拓扑不变量至机器精度。
 
 ## 本章习题
 

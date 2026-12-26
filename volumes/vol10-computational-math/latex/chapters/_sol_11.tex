@@ -48,7 +48,7 @@
     \lambda\operatorname{sign}(x), & |x|>\tau\lambda,
   \end{cases}
 \]
-在接点 $|x|=\tau\lambda$ 处左右导数同为 $\pm\lambda$，故 $e_\tau f\in C^1(\R)$ 且处处等于 $\frac{1}{\tau}(x-\prox_{\tau f}(x))$，导数的 Lipschitz 常数恰为 $1/\tau$。这直观展示了 Moreau 包络如何用曲率 $1/\tau$ 的抛物线平滑替换原点处的尖点，同时保留原函数在远离原点处的线性增长与唯一全局极小点 $x=0$。
+在接点 $|x|=\tau\lambda$ 处左右导数同为 $\pm\lambda$，故 $e_\tau f\in C^1(\R)$ 且导数处处等于 $\frac{1}{\tau}(x-\prox_{\tau f}(x))$，导数的 Lipschitz 常数恰为 $1/\tau$。这直观展示了 Moreau 包络如何用曲率 $1/\tau$ 的抛物线平滑替换原点处的尖点，同时保留原函数在远离原点处的线性增长与唯一全局极小点 $x=0$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch11-3}]
@@ -158,8 +158,20 @@ for k in range(1, 201):
         P2 = (0.5 * float(r2 @ r2)
               + lam2 * float(np.sum(np.abs(x2))))
         D2 = -0.5 * float(y2 @ y2) - float(b2 @ y2)
-        assert P2 >= D2 - 1e-12
+        # 暂存各步区间，最后用活跃集上的 KKT 方程核对
+        if k == 10:
+            bounds = []
+        bounds.append((D2, P2))
         print(f"Lasso k={k:3d}: P={P2:.5f} gap={P2-D2:.2e}")
+active = np.abs(x2) > 1e-8
+J = A2[:, active]
+sg = np.sign(x2[active])
+xa = np.linalg.solve(J.T @ J, J.T @ b2 - lam2 * sg)
+r_opt = J @ xa - b2
+assert np.all(xa * sg > 0)
+assert np.max(np.abs(A2[:, ~active].T @ r_opt)) <= lam2
+opt2 = 0.5 * (r_opt @ r_opt) + lam2 * np.sum(np.abs(xa))
+assert all(lo - 1e-12 <= opt2 <= hi + 1e-12 for lo, hi in bounds)
 \end{pythoncode}
 
 \textbf{实际运行输出与解读}：
@@ -171,5 +183,5 @@ Lasso k= 10: P=0.50439 gap=3.64e-02
 Lasso k= 50: P=0.49296 gap=4.61e-06
 Lasso k=200: P=0.49296 gap=2.22e-16
 \end{verbatim}
-输出精确印证了本章的离散与连续对偶结论：(a) 奇环 $C_5$ 的覆盖矩阵满足 $|\det A_5|=2$（违反全幺模性），LP 松弛值为 $2.50$ 而穷举精确整数最优值为 $3$，存在 $0.50$ 的严格整性间隙；加入 Chv\'atal--Gomory 割 $\sum_{i=0}^4 x_i\ge 3$ 后，新松弛下界精确升至 $3.00$，完全闭合间隙。偶环 $C_6$ 为二分图且关联矩阵全幺模（$|\det A_6|=0$），其 LP 松弛值直接等于整数最优值 $3.00$。(b) 一维 Lasso 在试探点 $x=1$ 处原始值为 $1.5000$，缩放残差所得对偶下界 $D=1.3750$ 恰等于解析最优值 $11/8=1.3750$，证明当前子最优性严格不超过 $0.125$；在 $5\times 8$ 随机 Lasso 问题上，随着软阈值近端梯度迭代推进，由残差实时构造的对偶间隙从 $k=10$ 时的 $3.64\times 10^{-2}$、$k=50$ 时的 $4.61\times 10^{-6}$ 单调压至 $k=200$ 时的双精度极限 $2.22\times 10^{-16}$，提供了无需预知真值的严格停机证书。
+输出精确印证了本章的离散与连续对偶结论：(a) 奇环 $C_5$ 的覆盖矩阵满足 $|\det A_5|=2$（违反全幺模性），LP 松弛值为 $2.50$ 而穷举精确整数最优值为 $3$，存在 $0.50$ 的严格整性间隙；加入 Chv\'atal--Gomory 割 $\sum_{i=0}^4 x_i\ge 3$ 后，新松弛下界精确升至 $3.00$，完全闭合间隙。偶环 $C_6$ 为二分图且关联矩阵全幺模（$|\det A_6|=0$），其 LP 松弛值直接等于整数最优值 $3.00$。(b) 一维 Lasso 在试探点 $x=1$ 处原始值为 $1.5000$，缩放残差所得对偶下界 $D=1.3750$ 恰等于解析最优值 $11/8=1.3750$，证明当前子最优性严格不超过 $0.125$；在 $5\times 8$ 随机 Lasso 问题上，随着软阈值近端梯度迭代推进，由残差实时构造的对偶间隙从 $k=10$ 时的 $3.64\times 10^{-2}$、$k=50$ 时的 $4.61\times 10^{-6}$ 降至 $k=200$ 时的双精度极限 $2.22\times 10^{-16}$。另解活跃坐标上的平稳性方程并核对其余坐标的次梯度条件，得到最优目标值约为 $0.4929641581$，在舍入误差内落入三次计算的对偶、原始值区间。
 \end{solution}

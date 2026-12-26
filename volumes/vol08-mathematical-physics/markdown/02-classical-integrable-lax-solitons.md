@@ -125,7 +125,7 @@ KdV 与散焦 mKdV 之间由**Miura 变换**（Miura transformation）$u = v^2 +
 >
 >
 > 1. **保解性**：若 $\varphi_0$ 满足 $\varphi_{\xi\eta} = \sin\varphi$，则 (2.5) 的任意解 $\varphi_1$ 亦满足该方程。
-> 2. **Bianchi 可置换定理**：设 $\varphi_1 = B_{b_1}(\varphi_0)$、$\varphi_2 = B_{b_2}(\varphi_0)$（$b_1 \neq b_2$），则存在唯一新解 $\varphi_3 = B_{b_2}(\varphi_1) = B_{b_1}(\varphi_2)$，满足纯代数非线性叠加公式
+> 2. **Bianchi 可置换定理**：设 $\varphi_1 = B_{b_1}(\varphi_0)$、$\varphi_2 = B_{b_2}(\varphi_0)$（$b_1^2 \neq b_2^2$）。在下式正切及其局部反函数有定义处，固定反正切分支后，由下式构造新解 $\varphi_3 = B_{b_2}(\varphi_1) = B_{b_1}(\varphi_2)$，满足纯代数非线性叠加公式
 >
 > $$
 > \tan\!\frac{\varphi_3 - \varphi_0}{4} = \frac{b_1 + b_2}{b_1 - b_2}\,\tan\!\frac{\varphi_1 - \varphi_2}{4}. \tag{2.6}
@@ -140,7 +140,7 @@ KdV 与散焦 mKdV 之间由**Miura 变换**（Miura transformation）$u = v^2 +
 
 **证明.** (1) 对 (2.5) 第一式求 $\partial_\eta$ 并代入第二式得 $\partial_\eta\partial_\xi(\varphi_1 - \varphi_0) = 2\cos\frac{\varphi_1+\varphi_0}{2}\sin\frac{\varphi_1-\varphi_0}{2} = \sin\varphi_1 - \sin\varphi_0$，证毕。
 
-  (2) 将四条 $\partial_\xi$ 方程按 $(\varphi_1 - \varphi_0) + (\varphi_3 - \varphi_1) = (\varphi_2 - \varphi_0) + (\varphi_3 - \varphi_2)$ 消去导数，得 $b_1\bigl(\sin\frac{\varphi_1+\varphi_0}{2} - \sin\frac{\varphi_3+\varphi_2}{2}\bigr) = b_2\bigl(\sin\frac{\varphi_2+\varphi_0}{2} - \sin\frac{\varphi_3+\varphi_1}{2}\bigr)$。和差化积并约去公因子 $\cos\frac{\varphi_0+\varphi_1+\varphi_2+\varphi_3}{4}$，令 $\alpha = \frac{\varphi_3-\varphi_0}{4}$、$\beta = \frac{\varphi_1-\varphi_2}{4}$ 得 $b_1\sin(\beta - \alpha) = b_2\sin(-\beta - \alpha)$，展开同除 $\cos\alpha\cos\beta$ 即得 (2.6)（$\partial_\eta$ 方程导出同一关系）。
+  (2) 将四条 $\partial_\xi$ 方程按 $(\varphi_1 - \varphi_0) + (\varphi_3 - \varphi_1) = (\varphi_2 - \varphi_0) + (\varphi_3 - \varphi_2)$ 消去导数，得 $b_1\bigl(\sin\frac{\varphi_1+\varphi_0}{2} - \sin\frac{\varphi_3+\varphi_2}{2}\bigr) = b_2\bigl(\sin\frac{\varphi_2+\varphi_0}{2} - \sin\frac{\varphi_3+\varphi_1}{2}\bigr)$。和差化积并约去公因子 $\cos\frac{\varphi_0+\varphi_1+\varphi_2+\varphi_3}{4}$，令 $\alpha = \frac{\varphi_3-\varphi_0}{4}$、$\beta = \frac{\varphi_1-\varphi_2}{4}$ 得 $b_1\sin(\beta - \alpha) = b_2\sin(-\beta - \alpha)$，展开同除 $\cos\alpha\cos\beta$ 即得 (2.6)（$\partial_\eta$ 方程导出同一关系）。反过来，由 (2.6) 得 $\partial_s\alpha=\frac{b_1+b_2}{b_1-b_2}\frac{\cos^2\alpha}{\cos^2\beta}\partial_s\beta$（$s=\xi,\eta$），代入 $\varphi_1,\varphi_2$ 所满足的两组 (2.5)，即验证 $\varphi_3=\varphi_0+4\alpha$ 同时满足另两组变换。
 
   (3) 由 $1 - \cos\varphi = 2\sin^2(\varphi/2)$ 配方得 $E[\varphi] = \int_{\mathbb{R}}\bigl[\frac{1}{2}\varphi_t^2 + \frac{1}{2}(\varphi_x \mp 2\sin\frac{\varphi}{2})^2 \pm 2\varphi_x\sin\frac{\varphi}{2}\bigr]\mathrm{d} x$；对每个 $2\pi$ 真空过渡区间积分边界项 $\mp 4\cos(\varphi/2)$ 贡献 $8$，故 $E[\varphi] \ge 8|Q|$，等号条件分离变量即得静态扭结解。 $\blacksquare$
 
@@ -169,7 +169,7 @@ Bianchi 可置换定理表现为如下交换方图，无需再次求解微分方
 >     称 $\mathcal{D} \coloneqq \bigl\{r(k)\;(k\in{\mathbb{R}});\; \{\kappa_j, c_j\}_{j=1}^N\bigr\}$ 为 $u$ 的**散射数据**（scattering data）。
 
 > [!IMPORTANT] 定理 2.7（KdV 流下散射数据的线性演化与 Riccati 守恒律）
-> 若 $u(x,t)$ 为 KdV 方程 (2.1) 满足 Faddeev 条件的光滑解，则散射数据按显式线性方程演化：
+> 若 $u(x,t)$ 为 KdV 方程 (2.1) 的光滑速降解，则散射数据按显式线性方程演化：
 >
 > $$
 > \begin{aligned}
@@ -178,7 +178,7 @@ Bianchi 可置换定理表现为如下交换方图，无需再次求解微分方
 >   \end{aligned} \tag{2.7}
 > $$
 >
->   同时 $\ln a(k) = \sum_{n=1}^\infty (2\mathrm{i}k)^{-n}\int_{\mathbb{R}} S_n(x,t)\,\mathrm{d} x$ 为无穷多项局部守恒律的生成函数，其中 $S_1 = -u$、$S_{n+1} = \partial_x S_n + \sum_{m=1}^{n-1} S_m S_{n-m}$，偶项 $S_{2m}$ 为全导数，奇项 $\int_{\mathbb{R}} S_{2m+1}\,\mathrm{d} x$ 给出非平凡守恒量。
+>   同时大 $|k|$ 渐近展开 $\ln a(k) \sim \sum_{n=1}^\infty (2\mathrm{i}k)^{-n}\int_{\mathbb{R}} S_n(x,t)\,\mathrm{d} x$ 为无穷多项局部守恒律的生成函数，其中 $S_1 = -u$、$S_{n+1} = \partial_x S_n + \sum_{m=1}^{n-1} S_m S_{n-m}$，偶项 $S_{2m}$ 为全导数，奇项 $\int_{\mathbb{R}} S_{2m+1}\,\mathrm{d} x$ 给出非平凡守恒量。
 
 **证明.** 由定理 2.1(1)，当 $L\varphi = k^2\varphi$ 且 $\dot{k} = 0$ 时，$(\partial_t - M)\varphi$ 仍满足 $(L - k^2)(\partial_t - M)\varphi = 0$。令 $x\to -\infty$，由 $u, u_x \to 0$ 得 $M \sim -4\partial_x^3$ 及 $(\partial_t - M)\varphi \sim 4\partial_x^3(e^{-\mathrm{i}kx}) = 4\mathrm{i}k^3 e^{-\mathrm{i}kx} \sim 4\mathrm{i}k^3\varphi$。两解在 $-\infty$ 渐近相同，故处处满足 $\varphi_t - M\varphi = 4\mathrm{i}k^3\varphi$。将此式推至 $x\to +\infty$ 并代入 $\varphi \sim a e^{-\mathrm{i}kx} + b e^{\mathrm{i}kx}$，得
 
@@ -188,7 +188,7 @@ $$
 
   比较系数立得 $\dot{a} = 0$、$\dot{b} = 8\mathrm{i}k^3 b$，从而 $r(k,t) = r(k,0) e^{8\mathrm{i}k^3 t}$。对离散谱 $k = \mathrm{i}\kappa_j$，由 $a(\mathrm{i}\kappa_j,t)\equiv 0$ 得 $\dot{\kappa}_j = 0$ 且 $a'(\mathrm{i}\kappa_j)$ 守恒；在 $x\to +\infty$ 处将 $\varphi \sim b_j(t) e^{-\kappa_j x}$ 代入 $\varphi_t - M\varphi = 4\kappa_j^3\varphi$（注意 $-M e^{-\kappa_j x} \sim -4\kappa_j^3 e^{-\kappa_j x}$）得 $\dot{b}_j = 8\kappa_j^3 b_j$，故 $c_j(t) = c_j(0) e^{8\kappa_j^3 t}$。
 
-  令 $\varphi(x,k) = \exp\bigl(-\mathrm{i}kx + \int_{-\infty}^x S(y,k)\,\mathrm{d} y\bigr)$（$\operatorname{Im}k > 0$），在 $x\to +\infty$ 得 $\ln a(k) = \int_{\mathbb{R}} S(x,k)\,\mathrm{d} x$。代入 Schrödinger 方程得 Riccati 方程 $S_x - 2\mathrm{i}k S + S^2 = u$，作大 $|k|$ 展开 $S = \sum_{n\ge 1} S_n(2\mathrm{i}k)^{-n}$ 即证递推；将 $S = S_R + \mathrm{i}S_I$ 分离虚部得 $S_R = -\frac{1}{2}\partial_x\ln|S_I - k|$，证得偶项 $S_{2m}$ 恒为全导数。 $\blacksquare$
+  令 $\varphi(x,k) = \exp\bigl(-\mathrm{i}kx + \int_{-\infty}^x S(y,k)\,\mathrm{d} y\bigr)$（$\operatorname{Im}k > 0$），在 $x\to +\infty$ 得 $\ln a(k) = \int_{\mathbb{R}} S(x,k)\,\mathrm{d} x$。代入 Schrödinger 方程得 Riccati 方程 $S_x - 2\mathrm{i}k S + S^2 = u$，作大 $|k|$ 展开 $S = \sum_{n\ge 1} S_n(2\mathrm{i}k)^{-n}$ 即证递推；在形式级数中令 $P_\pm=S(x,\pm k)\mp\mathrm{i}k$，则 $\partial_xP_\pm+P_\pm^2=u-k^2$。两式相减得 $S(x,k)+S(x,-k)=-\partial_x\ln\bigl((P_+-P_-)/(-2\mathrm{i}k)\bigr)$，左边只保留偶次幂，故各 $S_{2m}$ 均为全导数。 $\blacksquare$
 
 反散射变换由此将非线性 KdV 演化嵌入交换图：
 
@@ -383,7 +383,7 @@ $$
 在形式伪微分算子环中取一阶首一算子 $\mathcal{L} \coloneqq \partial + \sum_{k\ge 1} u_{k+1}(\mathbf{t})\partial^{-k}$（$\partial = \partial_{t_1}$，$\mathbf{t} = (t_1, t_2, \dots)$），记 $B_n \coloneqq (\mathcal{L}^n)_+$，无穷组交换流 $\partial_{t_n}\mathcal{L} = [B_n, \mathcal{L}]$（$n\ge 1$）构成 **KP 层级**（KP hierarchy）。其中 $(m, n) = (2, 3)$ 的零曲率条件 $\partial_{t_2} B_3 - \partial_{t_3} B_2 = [B_2, B_3]$ 在 $u_2 = -\frac{1}{2} u$ 下导出 (2.22)；施加 $2$-约化 $(\mathcal{L}^2)_- = 0$（即 $\mathcal{L}^2 = \partial^2 - u = -L$）后，一切偶数时间导数 $\partial_{t_{2k}}\mathcal{L} = 0$，KP 层级精确塌缩为整个 KdV 层级。
 
 > [!IMPORTANT] 定理 2.15（Sato 定理：KP 层级作为 Sato Grassmannian 交换流与 Plücker 关系）
-> 设装扮算子 $W = 1 + \sum_{k\ge 1} w_k(\mathbf{t})\partial^{-k}$ 满足 $\mathcal{L} = W\partial W^{-1}$，记 $\xi(\mathbf{t}, z) \coloneqq \sum_{n\ge 1} t_n z^n$，基本 Schur 多项式由 $e^{\xi(\mathbf{t}, z)} = \sum_{k\ge 0} p_k(\mathbf{t}) z^k$ 定义，一般 Schur 多项式由 Jacobi–Trudi 行列式 $s_\lambda(\mathbf{t}) \coloneqq \det(p_{\lambda_i - i + j}(\mathbf{t}))$ 给出。
+> 选取满足 Sato 演化方程 $\partial_{t_n}W=-(\mathcal{L}^n)_-W$ 的装扮算子 $W = 1 + \sum_{k\ge 1} w_k(\mathbf{t})\partial^{-k}$，使 $\mathcal{L} = W\partial W^{-1}$，记 $\xi(\mathbf{t}, z) \coloneqq \sum_{n\ge 1} t_n z^n$，基本 Schur 多项式由 $e^{\xi(\mathbf{t}, z)} = \sum_{k\ge 0} p_k(\mathbf{t}) z^k$ 定义，一般 Schur 多项式由 Jacobi–Trudi 行列式 $s_\lambda(\mathbf{t}) \coloneqq \det(p_{\lambda_i - i + j}(\mathbf{t}))$ 给出。
 >
 > 1. **Sato 对应**：KP 层级的演化等价于无穷维 **Sato Grassmannian** $\mathrm{Gr}$ 上的交换线性流 $W_{\mathbf{t}} = \exp\bigl(\sum_{n\ge 1} t_n z^n\bigr) W_0$，其 Baker–Akhiezer 波函数 $\psi(\mathbf{t}; z) = W e^{\xi(\mathbf{t}, z)} = \frac{\tau(\mathbf{t} - [z^{-1}])}{\tau(\mathbf{t})} e^{\xi(\mathbf{t}, z)}$（$[z^{-1}] \coloneqq (z^{-1}, \frac{1}{2}z^{-2}, \dots)$）满足母恒等式 $\operatorname{Res}_{z=\infty}(\psi(\mathbf{t};z)\psi^*(\mathbf{t}';z)) = 0$。展开 $\tau(\mathbf{t}) = \sum_\lambda \xi_\lambda s_\lambda(\mathbf{t})$ 为 KP $\tau$-函数，当且仅当系数 $\{\xi_\lambda\}$ 满足 Plücker 嵌入 $\mathrm{Gr} \hookrightarrow {\mathbb{P}}(\mathcal{F})$ 的全部二次 Plücker 关系。
 > 2. **有限维原型 $\mathrm{Gr}(2,4)$**：对 $2\times 2$ 方格内的六个 Young 图展开 $\tau(\mathbf{t}) = c_\emptyset + c_{(1)} s_{(1)} + c_{(2)} s_{(2)} + c_{(1,1)} s_{(1,1)} + c_{(2,1)} s_{(2,1)} + c_{(2,2)} s_{(2,2)}$，Hirota 双线性 KP 算子在全体 $(t_1, t_2, t_3)$ 上恒等满足
@@ -412,7 +412,7 @@ $$
 KdV 的有限隙周期与准周期解由高阶 KdV 流的定态组合 $\sum_{k=0}^g c_k \partial_{t_k} u = 0$（Novikov 方程）刻画，它等价于二阶 Schrödinger 算子 $L = -\partial_x^2 + u$ 与某 $(2g+1)$ 阶算子 $P = \sum_{k=0}^g c_k M_k$ 满足交换关系 $[P, L] = 0$。
 
 > [!IMPORTANT] 定理 2.16（Burchnall–Chaundy 谱曲线与 Its–Matveev 有限隙公式）
-> 1. **Burchnall–Chaundy 谱曲线**：若两阶数互素的标量微分算子满足 $[P, L] = 0$，则必存在非零常系数多项式 $F$ 使 $F(L, P) = 0$。对实周期光滑势 $L = -\partial_x^2 + u$，取与 $L$ 交换的最低奇数阶算子 $P$，其阶记为 $2g + 1$，则谱曲线 $\Gamma$ 为亏格 $g$ 的实超椭圆曲线
+> 1. **Burchnall–Chaundy 谱曲线**：若两阶数互素的标量微分算子满足 $[P, L] = 0$，则必存在非零常系数多项式 $F$ 使 $F(L, P) = 0$。对实周期光滑势，若 $L = -\partial_x^2 + u$ 存在奇数阶的交换算子，则选取其中阶数最低的 $P$，记其阶为 $2g+1$。将 $P$ 减去 $L$ 的适当多项式并作常数倍归一化后，谱曲线 $\Gamma$ 为亏格 $g$ 的实超椭圆曲线
 >
 > $$
 > \Gamma:\quad \mu^2 = R_{2g+1}(\lambda) \coloneqq \prod_{j=0}^{2g}(\lambda - E_j), \qquad E_0 < E_1 < \dots < E_{2g}, \tag{2.25}
@@ -427,7 +427,7 @@ KdV 的有限隙周期与准周期解由高阶 KdV 流的定态组合 $\sum_{k=0
 >
 >     其中 $\mathbf{U}, \mathbf{V}, c_0$ 仅由 $\Gamma$ 决定，$\mathbf{z}_0$ 由 $D$ 的 Abel 映射决定，从而非线性 KdV 流在实 Jacobi 环面 $\operatorname{Jac}_{\mathbb{R}}(\Gamma) \cong {\mathbb{T}}^g$ 上完全线性化。
 
-**证明.** (1) 因 $[P, L] = 0$，$P$ 保持二维空间 $V_\lambda \coloneqq \ker(L - \lambda)$ 不变；在基点 $x_0$ 的标准基下 $P|_{V_\lambda}$ 表为无迹矩阵多项式 $\Lambda(x_0; \lambda)$，满足定态 Lax 方程 $\partial_{x_0}\Lambda = [U_L, \Lambda]$（$U_L = \begin{pmatrix} 0 & 1 \\ u - \lambda & 0 \end{pmatrix}$），故 $\det(\mu I_2 - \Lambda(x_0;\lambda))$ 与 $x_0$ 无关。由 $P$ 主部 $(-4)^g\partial_x^{2g+1}$ 得 $\det\Lambda(\lambda)$ 为 $\lambda$ 的 $(2g+1)$ 次多项式，重标度 $\mu$ 即得 (2.25)；对实周期势由 Sturm–Liouville 理论知根全实且为 Bloch 谱带端点。(2) 由 Riemann–Roch 定理保证 $\psi$ 唯一存在；考察 $(-\partial_x^2 + u - \lambda)\psi$ 与 $(\partial_t - M)\psi$，它们在 $\infty$ 处抵消主部且极点不超 $D$，由唯一性恒为零，故 $u = 2\mathrm{i}\partial_x\zeta_1$ 满足 KdV；再以 $\Theta$-函数比值表示 $\psi$ 并展开 $k^{-1}$ 项即证 (2.26)。 $\blacksquare$
+**证明.** (1) 因 $[P, L] = 0$，$P$ 保持二维空间 $V_\lambda \coloneqq \ker(L - \lambda)$ 不变；在基点 $x_0$ 的标准基下 $P|_{V_\lambda}$ 表为矩阵多项式 $\Lambda(x_0; \lambda)$，满足定态 Lax 方程 $\partial_{x_0}\Lambda = [U_L, \Lambda]$（$U_L = \begin{pmatrix} 0 & 1 \\ u - \lambda & 0 \end{pmatrix}$），故 $\det(\mu I_2 - \Lambda(x_0;\lambda))$ 与 $x_0$ 无关。特别地 $p(\lambda)=\frac12\operatorname{Tr}\Lambda(x_0;\lambda)$ 与基点无关，故以 $P-p(L)$ 代替 $P$ 即可令 $\Lambda$ 无迹。将 $P$ 主部归一为 $(-4)^g\partial_x^{2g+1}$ 得 $\det\Lambda(\lambda)$ 为 $\lambda$ 的 $(2g+1)$ 次多项式，重标度 $\mu$ 即得 (2.25)；对实周期势由 Sturm–Liouville 理论知根全实且为 Bloch 谱带端点。(2) 由 Riemann–Roch 定理保证 $\psi$ 唯一存在；考察 $(-\partial_x^2 + u - \lambda)\psi$ 与 $(\partial_t - M)\psi$，它们在 $\infty$ 处抵消主部且极点不超 $D$，由唯一性恒为零，故 $u = 2\mathrm{i}\partial_x\zeta_1$ 满足 KdV；再以 $\Theta$-函数比值表示 $\psi$ 并展开 $k^{-1}$ 项即证 (2.26)。 $\blacksquare$
 
 #### 例 2.17（亏格 $g=1$ 椭圆曲线与 cnoidal 椭圆余弦波）
 
@@ -557,5 +557,5 @@ print(f"Toda QR_err={np.linalg.norm(L_ode - L_qr):.2e}")
 2. **2.2** **[基础]**  由光锥坐标 $\xi = \frac{x+t}{2}$、$\eta = \frac{x-t}{2}$ 下 sine-Gordon 方程 $\varphi_{\xi\eta} = \sin\varphi$ 的 Bäcklund 变换 (2.5) 出发，取真空解 $\varphi_0 \equiv 0$ 导出单扭结解 $\varphi_1(x,t) = 4\arctan\exp\bigl(\pm\frac{x - v t - x_0}{\sqrt{1 - v^2}}\bigr)$ 并计算其拓扑荷；再利用 Bianchi 可置换公式 (2.6) 取复共轭参数 $b_1 = e^{\mathrm{i}\beta}$、$b_2 = e^{-\mathrm{i}\beta}$（$0 < \beta < \frac{\pi}{2}$），导出静止呼吸子解 $\varphi_{\mathrm{br}}(x,t) = 4\arctan\!\bigl(\frac{\sqrt{1-\omega^2}}{\omega}\frac{\sin(\omega t)}{\cosh(\sqrt{1-\omega^2}\,x)}\bigr)$（$\omega = \sin\beta$）。
 3. **2.3** **[进阶]**  考虑无反射（$r(k)\equiv 0$）且含两束缚态 $\kappa_1 > \kappa_2 > 0$ 的 GLM 方程 (2.9)，其中 $F(x,t) = \sum_{j=1}^2 c_j(t) e^{-\kappa_j x}$、$c_j(t) = c_j(0) e^{8\kappa_j^3 t} > 0$。显式求解 $2\times 2$ 退化核线性方程组，写出双孤子解 $u(x,t) = -2\partial_x^2\ln\det A(x,t)$；对 $t\to\pm\infty$ 作严格渐近分析，证明碰撞后两孤子振幅与波速不变且位置相移为 $\Delta x_1 = \frac{1}{\kappa_1}\ln\frac{\kappa_1+\kappa_2}{\kappa_1-\kappa_2}$、$\Delta x_2 = -\frac{1}{\kappa_2}\ln\frac{\kappa_1+\kappa_2}{\kappa_1-\kappa_2}$。
 4. **2.4** **[进阶]**  对 $n$ 粒子有限非周期 Toda 格 (2.15)，验证 Flaschka 变换 (2.16) 将正则方程化为 $\dot{L} = [B, L]$。证明不可约 Jacobi 矩阵 $L(t)$（$a_k > 0$）的 $n$ 个特征值 $\lambda_1 > \dots > \lambda_n$ 互异且守恒；再借部分和 $S_m(t) \coloneqq \sum_{k=1}^m b_k(t)$ 的单调有界性证明 $\lim_{t\to\pm\infty} a_k(t) = 0$，并求得散射粒子渐近速度 $p_k(\pm\infty)$。
-5. **2.5** **[挑战]**  对 KdV 方程 $u_t - 6 u u_x + u_{xxx} = 0$ 施行标度不变相似约化 $u(x,t) = (3t)^{-2/3} U(z)$（$z = x/(3t)^{1/3}$），导出三阶常微分方程 $U''' - 6 U U' - z U' - 2 U = 0$。证明其具有精确首次积分 $(2U + z) U'' - (U')^2 - U' - U(2U + z)^2 = -\alpha(\alpha + 1)$，并通过 Miura–Painlevé 双有理变换 $U = V^2 + V'$ 与 $V = \frac{U' - \alpha}{2U + z}$ 证明该方程与含参数 $\alpha$ 的第二 Painlevé 方程 $\mathrm{P_{II}}$：$V'' = z V + 2 V^3 + \alpha$ 精确等价。
+5. **2.5** **[挑战]**  对 KdV 方程 $u_t - 6 u u_x + u_{xxx} = 0$ 施行标度不变相似约化 $u(x,t) = (3t)^{-2/3} U(z)$（$z = x/(3t)^{1/3}$），导出三阶常微分方程 $U''' - 6 U U' - z U' - 2 U = 0$。证明其具有精确首次积分 $(2U + z) U'' - (U')^2 - U' - U(2U + z)^2 = -\alpha(\alpha + 1)$，并在 $2U+z\ne 0$ 的区间上通过 Miura–Painlevé 双有理变换 $U = V^2 + V'$ 与 $V = \frac{U' - \alpha}{2U + z}$ 证明该方程与含参数 $\alpha$ 的第二 Painlevé 方程 $\mathrm{P_{II}}$：$V'' = z V + 2 V^3 + \alpha$ 精确等价。
 6. **2.6** **[编程]**  编写 Python（NumPy）程序，用对称二阶 Strang 分裂步长 Fourier 伪谱法仿真一维聚焦 NLS 方程 $\mathrm{i}\psi_t + \psi_{xx} + 2|\psi|^2\psi = 0$ 中两枚不同振幅与速度的亮孤子（如 $(\eta_1, v_1) = (1.2, 2.0)$ 与 $(\eta_2, v_2) = (0.8, -1.5)$）的弹性对撞；追踪并断言前三项守恒量——粒子数 $I_1 = \int |\psi|^2\,\mathrm{d} x$、动量 $I_2 = \operatorname{Im}\int \bar{\psi}\psi_x\,\mathrm{d} x$ 与能量 $I_3 = \int(|\psi_x|^2 - |\psi|^4)\,\mathrm{d} x$——的相对漂移，同时核对峰值振幅保持与理论相移公式。

@@ -90,7 +90,7 @@ D_A(\theta',\theta)
 \end{aligned}
 $$ $\blacksquare$
 
-依据定理 5.2，独立同分布样本上的负平均对数似然 $-\frac{1}{n}\sum_{i=1}^n\log p_\theta(X_i) = A(\theta) - \langle\theta,\bar{T}_n\rangle + \text{const}$ 恒为凸函数。当 $\bar{T}_n\in\mathcal{M}^\circ$ 时，内点**极大似然解** $\widehat\theta_n$ 唯一存在，且满足**矩匹配方程** $\nabla A(\widehat\theta_n) = \bar{T}_n$（即令模型均值坐标精确等于样本充分统计量均值）。将极大似然推广至任意光滑经验风险极小化，便得到 M-估计理论。
+依据定理 5.2，独立同分布样本上的负平均对数似然 $-\frac{1}{n}\sum_{i=1}^n\log p_\theta(X_i) = A(\theta) - \langle\theta,\bar{T}_n\rangle + \text{const}$ 恒为凸函数。在最小正则表示下，当 $\bar{T}_n\in\mathcal{M}^\circ$ 时，内点**极大似然解** $\widehat\theta_n$ 唯一存在，且满足**矩匹配方程** $\nabla A(\widehat\theta_n) = \bar{T}_n$（即令模型均值坐标精确等于样本充分统计量均值）。将极大似然推广至任意光滑经验风险极小化，便得到 M-估计理论。
 
 > [!IMPORTANT] 命题 5.3（M-估计的渐近正态性与三明治协方差）
 > 设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} P$，损失函数 $\ell(\theta;x)$ 关于 $\theta\in\Theta\subseteq{\mathbb{R}}^d$ 二阶连续可微，总体真值 $\theta_0 \coloneqq \operatorname*{arg\,min}_\theta \mathbb{E}[\ell(\theta;X)]$ 为 $\Theta$ 的内点，满足一阶条件 $\mathbb{E}[\nabla\ell(\theta_0;X)]=0$。定义 M-估计量 $\widehat\theta_n \coloneqq \operatorname*{arg\,min}_\theta \frac{1}{n}\sum_{i=1}^n \ell(\theta;X_i)$。假设 $\widehat\theta_n\xrightarrow{{\mathbb{P}}}\theta_0$，总体 Hessian $H(\theta) \coloneqq \mathbb{E}[\nabla^2\ell(\theta;X)]$ 在 $\theta_0$ 处连续且 $H \coloneqq H(\theta_0)$ 正定，得分协方差 $V \coloneqq \operatorname{Cov}(\nabla\ell(\theta_0;X))$ 有限，且局部经验 Hessian $H_n(\theta)$ 在 $\theta_0$ 的邻域内依概率一致收敛至 $H(\theta)$。则
@@ -298,7 +298,7 @@ $$
 
 ### 5.2.1 Fisher 信息、Cramér–Rao 下界与信息几何
 
-渐近协方差 $I(\theta_0)^{-1}$ 并非偶然出现的极限，而是所有正则无偏估计量在有限样本下都无法逾越的精度下界，同时它赋予参数空间以自然的黎曼度规。
+在正则条件下，$n$ 个独立同分布样本对参数 $\theta$ 的无偏估计具有协方差下界 $I(\theta)^{-1}/n$，而单样本 Fisher 信息阵 $I(\theta)$ 正定时赋予参数空间自然的黎曼度规。
 
 > [!NOTE] 定义 5.12（得分函数与 Fisher 信息矩阵）
 > 设正则参数密度族 $\{p_\theta\}_{\theta\in\Theta}$（$\Theta\subseteq{\mathbb{R}}^d$ 开集）具有与 $\theta$ 无关的公共支集，且对每个 $x$，$\theta\mapsto p_\theta(x)$ 二阶可微并允许对参数求导与关于 $x$ 积分交换。定义**得分函数**（score function）与**Fisher 信息矩阵**为
@@ -374,11 +374,11 @@ $$
 > $$
 
 > [!IMPORTANT] 命题 5.15（自然梯度的 KL 信赖域刻画、协变性与镜像等价）
-> 1. **最速下降刻画**：对任意半径 $\delta>0$，二次 KL 约束问题 $\min_{\frac{1}{2}v^T I(\theta) v \le \delta^2}\langle\nabla L(\theta), v\rangle$ 的唯一解沿负自然梯度方向：$v^* \propto -I(\theta)^{-1}\nabla L(\theta)$。
+> 1. **最速下降刻画**：若 $\nabla L(\theta)\ne0$，则对任意半径 $\delta>0$，二次 KL 约束问题 $\min_{\frac{1}{2}v^T I(\theta) v \le \delta^2}\langle\nabla L(\theta), v\rangle$ 的唯一解沿负自然梯度方向：$v^* \propto -I(\theta)^{-1}\nabla L(\theta)$。
 > 2. **重参数化协变性**：设 $\theta=\phi(\xi)$ 为光滑微分同胚，Jacobian 矩阵 $J=\partial_\xi\phi(\xi)$ 可逆。则在新坐标 $\xi$ 下的 Fisher 信息阵为 $\widetilde{I}(\xi) = J^T I(\theta) J$，且自然梯度流 $\dot\xi = -\widetilde{I}(\xi)^{-1}\nabla_\xi \widetilde{L}(\xi)$ 推前至原坐标后与 $\dot\theta = -I(\theta)^{-1}\nabla_\theta L(\theta)$ 精确重合。
 > 3. **指数族镜像等价**：在最小指数族自然坐标 $\theta$ 中，以 $A$ 作势函数的自然梯度一步更新 $\theta_{k+1} = \theta_k - \tau I(\theta_k)^{-1}\nabla_\theta L(\theta_k)$ 与在均值坐标下对偶镜像下降 $\eta_{k+1} = \eta_k - \tau \nabla_\theta L(\theta_k)$ 在一阶（$O(\tau^2)$ 误差内）完全等价；同时指数族的自然坐标 $\theta$ 使 $e$-联络系数 $\Gamma_{ij,k}^{(+1)}\equiv 0$（$e$-平坦），均值坐标 $\eta$ 使 $m$-联络系数 $\Gamma_{ij,k}^{(-1)}\equiv 0$（$m$-平坦）。
 
-**证明.** (1) 引入 Lagrange 乘子 $\lambda>0$，一阶条件 $\nabla L(\theta) + \lambda I(\theta) v = 0$ 直接给出 $v^* = -\lambda^{-1} I(\theta)^{-1}\nabla L(\theta)$（由 $I(\theta)\succ 0$ 唯一）。
+**证明.** (1) 引入 Lagrange 乘子 $\lambda>0$，一阶条件 $\nabla L(\theta) + \lambda I(\theta) v = 0$ 直接给出 $v^* = -\lambda^{-1} I(\theta)^{-1}\nabla L(\theta)$，由约束取等确定唯一的 $\lambda$。若梯度为零，则任意可行向量均为最优解。
 (2) 由链式法则，$\nabla_\xi\log p_{\phi(\xi)} = J^T\nabla_\theta\log p_\theta$ 与 $\nabla_\xi\widetilde{L}(\xi) = J^T\nabla_\theta L(\theta)$，故 $\widetilde{I}(\xi) = J^T I(\theta) J$。推前切向量：
 
 $$
@@ -416,7 +416,7 @@ $$ $\blacksquare$
 在有限离散样本空间上的概率单纯形中，若经验分布 $\widehat{P}_n$ 落于单纯形内部，则它与任意严格正的离散指数族子流形同处于该单纯形大环境指数族内，由推论 5.16 立即可见，最大似然矩匹配正是把 $\widehat{P}_n$ 沿 $m$-测地线向该 $e$-平坦子流形作正交 KL 信息投影。对于一般连续型最小正则指数族，离散经验测度 $\widehat{P}_n=\frac{1}{n}\sum_{i=1}^n\delta_{X_i}$ 关于连续模型密度并不绝对连续，因而 $\mathrm{KL}(\widehat{P}_n\|p_\theta)\equiv+\infty$；此时应在均值坐标下借由式 (5.3) 改以 Bregman 散度陈述：只要样本充分统计量均值 $\bar{T}_n$ 落入 $\mathcal{M}^\circ$，对任意 $e$-平坦指数子族的约束极大似然拟合严格等价于最小化 $D_{A^*}(\bar{T}_n,\eta)$，即把均值坐标 $\bar{T}_n$ 沿 $m$-测地线向该子流形作正交信息投影。
 
 > [!WARNING] 奇异统计模型与可变支集的 Fisher 信息失效反例
-> 定理 5.13 与命题 5.3 依赖公共支集与 $I(\theta)\succ 0$ 两项前提，一旦失效便出现截然不同的统计速率：
+> 定理 5.13 与命题 5.3 中逆 Fisher 信息形式的极大似然渐近结论依赖公共支集与 $I(\theta)\succ 0$ 两项前提，一旦失效便出现截然不同的统计速率：
 >
 > - **可变支集打破 $O(n^{-1})$ 界**：设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Unif}[0,\theta]$（$\theta>0$）。密度 $p_\theta(x)=\theta^{-1}\mathbf{1}_{[0,\theta]}(x)$ 的支集随 $\theta$ 移动，对积分 $\int_0^\theta p_\theta(x)\,\mathrm{d} x=1$ 求导必须计入上限边界项，盲目忽略边界得 $\partial_\theta\log p_\theta = -1/\theta$（期望非零）。事实上，修正极大似然估计 $\widehat\theta_n = \frac{n+1}{n}\max_i X_i$ 严格无偏，而其方差为 $\frac{\theta^2}{n(n+2)} = O(n^{-2})$，快于经典正则模型的 $O(n^{-1})$。
 > - **奇异模型 Fisher 退化**：考察对称双高斯混合 $p_\mu(x) = \frac{1}{2}\phi(x) + \frac{1}{2}\phi(x-\mu)$（$\phi$ 为标准正态密度）。在 $\mu=0$ 处，$\partial_\mu p_\mu(x)|_{\mu=0} = \frac{1}{2}x\phi(x)$；若再加权重参数 $(w,\mu)$，当 $w=0$ 时 $\mu$ 完全不可辨识，信息矩阵在边界退化奇异（$\det I = 0$）；甚至在对称混合 $\frac{1}{2}\phi(x-\mu)+\frac{1}{2}\phi(x+\mu)$ 中，$\partial_\mu p_\mu(x)|_{\mu=0}\equiv 0$，导致 $I(0)=0$，极大似然估计的收敛速率从 $n^{-1/2}$ 退化为 $n^{-1/4}$。
@@ -428,7 +428,7 @@ $$ $\blacksquare$
 > [!IMPORTANT] 命题 5.17（Efron 自助法（Bootstrap）与刀切法（Jackknife））
 > 设 $X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim} F$，经验分布 $\widehat{F}_n \coloneqq \frac{1}{n}\sum_{i=1}^n \delta_{X_i}$，目标统计泛函为 $\theta = T(F)$，代入估计为 $\widehat\theta = T(\widehat{F}_n)$。
 >
-> 1. **非参数自助法**（Efron bootstrap）：以经验分布 $\widehat{F}_n$ 替代未知总体 $F$，有放回抽取自助样本 $X_1^*,\dots,X_n^*\stackrel{\mathrm{i.i.d.}}{\sim}\widehat{F}_n$（经验分布 $\widehat{F}_n^*$），用条件分布 $\operatorname{Law}\bigl(\sqrt{n}(T(\widehat{F}_n^*)-T(\widehat{F}_n))\mid X_{1:n}\bigr)$ 逼近真实抽样分布 $\operatorname{Law}\bigl(\sqrt{n}(T(\widehat{F}_n)-T(F))\bigr)$。若泛函 $T$ 在 $F$ 处沿经验过程方向满足 Hadamard 可微，例如光滑均值函数、连续分布下的分位数与正则 M-估计，则自助分布依概率弱收敛至与原抽样分布相同的极限高斯分布，从而直接保证百分位与基本自助置信区间的一阶渐近覆盖一致性。要进一步确保自助方差估计相合，还须补充平方一致可积性等矩控制条件；若要使学生化自助在覆盖误差上达到二阶精度的 $O(n^{-1})$ 改进，则依赖 Edgeworth 展开，须要求统计量为均值类光滑函数并满足高阶矩与 Cramér 非格点条件。相反，在边界奇异统计量如 $\mathrm{Unif}[0,\theta]$ 的样本最大值 $\max_i X_i$ 上，自助样本以概率 $1-(1-1/n)^n\to 1-e^{-1}$ 重复命中原最大值，自助法随之失效。
+> 1. **非参数自助法**（Efron bootstrap）：以经验分布 $\widehat{F}_n$ 替代未知总体 $F$，有放回抽取自助样本 $X_1^*,\dots,X_n^*\stackrel{\mathrm{i.i.d.}}{\sim}\widehat{F}_n$（经验分布 $\widehat{F}_n^*$），用条件分布 $\operatorname{Law}\bigl(\sqrt{n}(T(\widehat{F}_n^*)-T(\widehat{F}_n))\mid X_{1:n}\bigr)$ 逼近真实抽样分布 $\operatorname{Law}\bigl(\sqrt{n}(T(\widehat{F}_n)-T(F))\bigr)$。若经验过程及其自助版本具有相同的高斯弱极限（后者为依概率的条件弱收敛），且 $T$ 在 $F$ 处沿相应切空间 Hadamard 可微，则由泛函 Delta 方法，自助分布与原抽样分布具有相同的高斯极限。例子包括有限方差下的光滑均值函数以及目标分位点附近密度连续且严格为正的分位数。对非退化的一维正态极限，百分位与基本自助置信区间均有一阶渐近覆盖保证。要进一步确保自助方差估计相合，还须补充平方一致可积性等矩控制条件；若要使学生化自助在覆盖误差上达到二阶精度的 $O(n^{-1})$ 改进，则依赖 Edgeworth 展开，须要求统计量为均值类光滑函数并满足高阶矩与 Cramér 非格点条件。相反，在边界奇异统计量如 $\mathrm{Unif}[0,\theta]$ 的样本最大值 $\max_i X_i$ 上，自助样本以概率 $1-(1-1/n)^n\to 1-e^{-1}$ 重复命中原最大值，自助法随之失效。
 > 2. **刀切法**（Jackknife）：记删去第 $i$ 个样本后的留一估计为 $\widehat\theta_{(-i)}$，均值 $\bar\theta_{(\cdot)} \coloneqq \frac{1}{n}\sum_{i=1}^n \widehat\theta_{(-i)}$。定义刀切偏差校正与方差估计：
 >
 > $$
@@ -454,7 +454,7 @@ $$ $\blacksquare$
 > {\mathbb{P}}\bigl(Y_{n+1} \in \widehat{C}(X_{n+1})\bigr) \ge 1 - \alpha. \tag{5.16}
 > $$
 >
-> 进一步，若得分 $(S_1,\dots,S_{n+1})$ 几乎必然两两互异（连续分布），则同时成立紧上界：
+> 进一步，若得分 $(S_1,\dots,S_{n+1})$ 几乎必然两两互异（例如联合分布具有密度），则同时成立紧上界：
 >
 > $$
 > 1 - \alpha \le {\mathbb{P}}\bigl(Y_{n+1} \in \widehat{C}(X_{n+1})\bigr) < 1 - \alpha + \frac{1}{n+1}.
@@ -606,7 +606,7 @@ $$
 
 消去 $\|\Delta\|_2$ 立得 $\|\Delta\|_2 \le \frac{3\sqrt{s}\lambda}{\kappa^2}$；再代回 $\frac{1}{n}\|X\Delta\|_2^2 \le 3\sqrt{s}\lambda\|\Delta\|_2$ 即得预测误差界 $\frac{9s\lambda^2}{\kappa^2}$（并且顺带给出 $\|\Delta\|_1 \le 4\|\Delta_S\|_1 \le \frac{12 s\lambda}{\kappa^2}$）。 $\blacksquare$
 
-定理 5.21 的关键性质在于维数 $d$ 仅以*对数* $\log d$ 进入误差界。只要样本量满足 $n \gg s\log d$，即比值 $\frac{s\log d}{n}\to 0$，即便处于高维区 $d \gg n$，在固定噪声水平下仍可依概率一致恢复稀疏信号；而在临界门槛 $n \asymp s\log d$ 处，估计误差则仅受控于常数阶 $O(\sigma)$。将向量稀疏性自然推广到矩阵空间，便得到低秩矩阵补全的凸松弛理论。
+定理 5.21 的关键性质在于维数 $d$ 仅以*对数* $\log d$ 进入误差界。若 $M$ 一致有界且 $\kappa$ 一致远离零，只要样本量满足 $n \gg s\log d$，即比值 $\frac{s\log d}{n}\to 0$，即便处于高维区 $d \gg n$，在固定噪声水平下仍可依概率一致恢复稀疏信号；而在临界门槛 $n \asymp s\log d$ 处，估计误差则仅受控于常数阶 $O(\sigma)$。将向量稀疏性自然推广到矩阵空间，便得到低秩矩阵补全的凸松弛理论。
 
 > [!IMPORTANT] 命题 5.22（低秩矩阵补全的核范数松弛与非相干性）
 > 设未知矩阵 $M^*\in{\mathbb{R}}^{n_1\times n_2}$ 具有低秩 $r\ll \min(n_1,n_2)$，仅观测到其随机索引子集 $\Omega$ 上的元素 $P_\Omega(M^*)$。矩阵的**核范数**（迹范数）定义为奇异值之和 $\|M\|_* \coloneqq \sum_{i=1}^{\min(n_1,n_2)}\sigma_i(M)$，它是谱范数单位球上秩函数的紧凸包络。相应的凸松弛程序为
@@ -705,7 +705,7 @@ $$
 
 > [!NOTE] 定义 5.25（Pearl 结构因果模型、干预与 $d$-分离）
 > 1. **结构因果模型**（Structural Causal Model, SCM）：四元组 $\mathcal{M} = (U, V, F, P(U))$，其中 $U$ 为外生隐变量，内生变量 $V = (V_1,\dots,V_m)$ 按有向无环图（因果 DAG）$G=(V,E)$ 的拓扑序由确定性结构方程生成：$V_i = f_i(\mathrm{pa}_i, U_i)$。当外生噪声 $U_i$ 相互独立（Markovian 模型）时，联合分布分解为 $p(v) = \prod_{i=1}^m p(v_i\mid \mathrm{pa}_i)$。
-> 2. **$do$-干预与截断因子分解**：施加干预 $\mathrm{do}(X=x)$（$X\subseteq V$）对应将 $X$ 的结构方程替换为常数 $X \coloneqq x$、删去 $G$ 中所有指向 $X$ 的入边得到截断图 $G_{\overline{X}}$，从而诱导干预分布
+> 2. **$do$-干预与截断因子分解**：在上述 Markovian 模型中，施加干预 $\mathrm{do}(X=x)$（$X\subseteq V$）对应将 $X$ 的结构方程替换为常数 $X \coloneqq x$、删去 $G$ 中所有指向 $X$ 的入边得到截断图 $G_{\overline{X}}$。在离散情形下，干预分布为
 >
 > $$
 > p\bigl(v \mid \mathrm{do}(X=x)\bigr)
@@ -714,12 +714,12 @@ $$
 >       0, & v_X \neq x.
 >     \end{cases} \tag{5.27}
 > $$
-> 3. **$d$-分离**（$d$-separation）：设 $\pi$ 是 $G$ 中连接节点 $a,b$ 的一条无向路径，$Z\subseteq V\setminus\{a,b\}$。称路径 $\pi$ 被 $Z$ **阻断**（blocked），若 $\pi$ 上存在节点 $w$ 满足以下两者之一：(a) $w$ 为非对撞点（链 $u\to w\to v$ 或分叉 $u\leftarrow w\to v$）且 $w\in Z$；(b) $w$ 为**对撞点**（collider，$u\to w\leftarrow v$），且 $w$ 本身及其全部后代节点均不属于 $Z$。若 $A,B$ 间所有路径均被 $Z$ 阻断，称 $Z$ 在 $G$ 中 $d$-分离 $A$ 与 $B$，记作 $(A\perp B\mid Z)_G$；它蕴含条件独立性 $A\perp B\mid Z$。
+> 3. **$d$-分离**（$d$-separation）：设 $\pi$ 是 $G$ 中连接节点 $a,b$ 的一条无向路径，$Z\subseteq V\setminus\{a,b\}$。称路径 $\pi$ 被 $Z$ **阻断**（blocked），若 $\pi$ 上存在节点 $w$ 满足以下两者之一：(a) $w$ 为非对撞点（链 $u\to w\to v$ 或分叉 $u\leftarrow w\to v$）且 $w\in Z$；(b) $w$ 为**对撞点**（collider，$u\to w\leftarrow v$），且 $w$ 本身及其全部后代节点均不属于 $Z$。若 $A,B$ 间所有路径均被 $Z$ 阻断，称 $Z$ 在 $G$ 中 $d$-分离 $A$ 与 $B$，记作 $(A\perp B\mid Z)_G$；当联合分布按图 $G$ 分解时，它蕴含条件独立性 $A\perp B\mid Z$。
 
 借助 $d$-分离与图截断操作（记 $G_{\overline{X}}$ 为删去指向 $X$ 的所有入边之图，$G_{\underline{X}}$ 为删去自 $X$ 出发的所有出边之图），Pearl 建立了从纯观测数据识别干预分布的完备公理体系。
 
 > [!IMPORTANT] 定理 5.26（后门准则、前门准则与 $do$-演算三条规则）
-> 设因果图 $G$ 与观测分布相容，记 $Z(W)$ 为 $Z$ 中在 $G_{\overline{X}}$ 里不是 $W$ 任意节点祖先的子集。
+> 设因果图 $G$ 包含相关潜在共同原因，分布按该图分解，且下列调整公式涉及的条件概率在所需取值上均满足正性要求。记 $Z(W)$ 为 $Z$ 中在 $G_{\overline{X}}$ 里不是 $W$ 任意节点祖先的子集。
 >
 > 1. **$do$-演算三条规则**（对任意互不相交子集 $X,Y,Z,W\subseteq V$）：
 >
@@ -781,7 +781,7 @@ $$
 >   \end{aligned} \tag{5.31}
 > $$
 >
->   因此，对固定或由独立辅助样本拟合的干扰函数，只要 $\widetilde\mu = \mu$ 或 $\widetilde e = e$ 二者之一精确成立，式 (5.31) 右端的期望偏差即严格为零。实际推断中若直接在同一份样本上同时拟合与评估 $(\widehat\mu,\widehat e)$，干扰估计与样本 $(A_i,Y_i)$ 的相关性一般会破坏有限样本严格无偏性，高度过拟合甚至插值的 $\widehat\mu$ 还会令残差修正项退化为零而破坏一致性；采用样本分裂或命题 5.29(2) 中的 $K$-折交叉拟合，以第 $k$ 折外训练的干扰估计 $(\widehat\mu^{(-k)},\widehat e^{(-k)})$ 构造 $\widehat\tau_{\mathrm{AIPW}} \coloneqq \frac{1}{n}\sum_{k=1}^K \sum_{i\in I_k} \psi_{\mathrm{AIPW}}(W_i;\widehat\mu^{(-k)},\widehat e^{(-k)})$，则只要两干扰估计均收敛至满足重叠性的极限函数且至少其一在 $L^2$ 意义下一致于真值，$\widehat\tau_{\mathrm{AIPW}}$ 即保持一致性，这称为**双重稳健性**（double robustness）；当两者均一致且误差乘积满足 $\|\widehat\mu-\mu\|_{L^2}\|\widehat e-e\|_{L^2}=o_{{\mathbb{P}}}(n^{-1/2})$ 时，它进一步达到半参数有效方差下界。
+>   因此，对固定或由独立辅助样本拟合的干扰函数，只要 $\widetilde\mu = \mu$ 或 $\widetilde e = e$ 二者之一精确成立，式 (5.31) 右端的期望偏差即严格为零。实际推断中若直接在同一份样本上同时拟合与评估 $(\widehat\mu,\widehat e)$，干扰估计与样本 $(A_i,Y_i)$ 的相关性一般会破坏有限样本严格无偏性，高度过拟合甚至插值的 $\widehat\mu$ 还会令残差修正项退化为零而破坏一致性；采用样本分裂或命题 5.29(2) 中的 $K$-折交叉拟合，以第 $k$ 折外训练的干扰估计 $(\widehat\mu^{(-k)},\widehat e^{(-k)})$ 构造 $\widehat\tau_{\mathrm{AIPW}} \coloneqq \frac{1}{n}\sum_{k=1}^K \sum_{i\in I_k} \psi_{\mathrm{AIPW}}(W_i;\widehat\mu^{(-k)},\widehat e^{(-k)})$，在 $K$ 固定、各折大小同阶、$\mathbb{E}[Y^2]<\infty$ 且拟合倾向得分一致远离 $0,1$ 时，只要两干扰估计均在 $L^2$ 中依概率收敛且至少其一的极限为真值，$\widehat\tau_{\mathrm{AIPW}}$ 即保持一致性，这称为**双重稳健性**（double robustness）；当两者均一致且误差乘积满足 $\|\widehat\mu-\mu\|_{L^2}\|\widehat e-e\|_{L^2}=o_{{\mathbb{P}}}(n^{-1/2})$ 时，它进一步达到半参数有效方差下界。
 
 **证明.** (1) 利用塔性质与可忽略性直接计算条件处理概率：
 
@@ -817,23 +817,23 @@ $$
 
 合并两项即证乘积恒等式 (5.31)。 $\blacksquare$
 
-当存在未观测混杂（可忽略性失效）时，需借助**工具变量**（IV）；而当混杂协变量高维非线性、必须用机器学习拟合 $(\widehat\mu,\widehat e)$ 时，如何消除正则化偏差并恢复经典 $\sqrt{n}$-渐近正态推断？答案正是基于 Neyman 正交性的**双重/去偏机器学习**（DML）。
+当存在未观测混杂（可忽略性失效）时，可考虑借助**工具变量**（IV）；而当混杂协变量高维非线性、必须用机器学习拟合 $(\widehat\mu,\widehat e)$ 时，如何消除正则化偏差并恢复经典 $\sqrt{n}$-渐近正态推断？答案正是基于 Neyman 正交性的**双重/去偏机器学习**（DML）。
 
 > [!IMPORTANT] 命题 5.29（工具变量（IV）与去偏机器学习（DML））
-> 1. **工具变量识别**（Instrumental Variables, IV）：设存在未观测混杂 $\varepsilon$ 使线性结构方程 $Y = \tau A + \varepsilon$ 满足 $\operatorname{Cov}(A,\varepsilon)\neq 0$（OLS 有偏）。若随机变量 $Z$ 满足**相关性**（$\operatorname{Cov}(Z,A)\neq 0$）与**外生性/排他限制**（$\operatorname{Cov}(Z,\varepsilon)=0$，即 $Z$ 仅通过 $A$ 影响 $Y$），则因果效应可由 Wald / IV 比值精确识别：
+> 1. **工具变量识别**（Instrumental Variables, IV）：设存在未观测混杂 $\varepsilon$ 使线性结构方程 $Y = \tau A + \varepsilon$ 满足 $\operatorname{Cov}(A,\varepsilon)\neq 0$（OLS 有偏）。若随机变量 $Z$ 满足**相关性**（$\operatorname{Cov}(Z,A)\neq 0$）与**正交条件**（$\operatorname{Cov}(Z,\varepsilon)=0$），则因果效应可由 Wald / IV 比值精确识别：
 >
 > $$
 > \tau = \frac{\operatorname{Cov}(Z, Y)}{\operatorname{Cov}(Z, A)}.
 > $$
 >
->   在非参数二元工具变量模型中，若进一步满足单调性（无违逆者 $A(1)\ge A(0)$），Wald 比值 $\frac{\mathbb{E}[Y\mid Z=1]-\mathbb{E}[Y\mid Z=0]}{\mathbb{E}[A\mid Z=1]-\mathbb{E}[A\mid Z=0]}$ 精确识别依从者的**局部平均处理效应**（LATE）；在多元线性情形中，用第一阶段投影 $\widehat A = P_Z A$ 替换 $A$ 即得**两阶段最小二乘**（2SLS）估计 $\widehat\tau_{\mathrm{2SLS}} = (A^T P_Z A)^{-1} A^T P_Z Y$。
+>   在二元工具变量与二元处理的非参数模型中，设 $0<{\mathbb{P}}(Z=1)<1$，$Z$ 独立于全部潜在处理和结果，满足排他限制与一致性 $A=A(Z),\, Y=Y(A)$，且 $A(1)\ge A(0)$、${\mathbb{P}}(A(1)>A(0))>0$。此时Wald 比值 $\frac{\mathbb{E}[Y\mid Z=1]-\mathbb{E}[Y\mid Z=0]}{\mathbb{E}[A\mid Z=1]-\mathbb{E}[A\mid Z=0]}$ 精确识别依从者的**局部平均处理效应**（LATE）；在多元线性情形中，用第一阶段投影 $\widehat A = P_Z A$ 替换 $A$ 即得**两阶段最小二乘**（2SLS）估计 $\widehat\tau_{\mathrm{2SLS}} = (A^T P_Z A)^{-1} A^T P_Z Y$。
 > 2. **去偏机器学习**（Double/Debiased Machine Learning, DML）：设目标参数 $\tau_0$ 由零均值矩方程 $\mathbb{E}[\psi(W;\tau_0,\eta_0)] = 0$ 确定，其中 $\eta_0$ 为高维或非参数干扰函数。典型例子包括两类：一是在满足 $\mathbb{E}[\varepsilon\mid X,A]=0$ 的部分线性模型 $Y = \tau_0 A + g_0(X) + \varepsilon$ 中，取 $\ell_0(x)=\mathbb{E}[Y\mid X=x]$ 与 $m_0(x)=\mathbb{E}[A\mid X=x]$ 构成 Robinson 消去得分 $\psi(W;\tau,(\ell,m)) \coloneqq \bigl(Y - \ell(X) - \tau(A - m(X))\bigr)(A - m(X))$；二是将式 (5.30) 中心化得到的零均值 AIPW 得分 $\psi(W;\tau,(\mu,e)) \coloneqq \psi_{\mathrm{AIPW}}(W;\mu,e) - \tau$。若得分满足 **Neyman 正交性**，即一阶 Gateaux 导数为零：
 >
 > $$
 > \left.\partial_r \mathbb{E}\bigl[\psi\bigl(W;\,\tau_0,\, \eta_0 + r(\eta - \eta_0)\bigr)\bigr]\right|_{r=0} = 0, \tag{5.32}
 > $$
 >
->   并采用 $K$-折**交叉拟合**（cross-fitting），在第 $k$ 折外训练机器学习干扰估计 $\widehat\eta^{(-k)}$ 并在第 $k$ 折上评估得分以消除过拟合相关性，则由 (5.32)，干扰估计误差的一阶项精确消去，仅余关于干扰误差的*二阶*余项：具体而言，中心化 AIPW 得分的期望余项为式 (5.31) 给出的交叉乘积 $O\bigl(\|\widehat\mu-\mu\|_{L^2}\|\widehat e-e\|_{L^2}\bigr)$，而 Robinson 得分直接展开得 $\mathbb{E}[\psi(W;\tau_0,(\ell,m))] = \mathbb{E}[(\ell-\ell_0)(m-m_0)] - \tau_0\mathbb{E}[(m-m_0)^2]$，除交叉乘积项外还包含处理回归误差的平方项 $-\tau_0\|m-m_0\|_{L^2}^2$。只要两个机器学习干扰估计量的 $L^2$ 收敛速率均达到较慢的 $o_{{\mathbb{P}}}(n^{-1/4})$，上述全部二阶余项均为 $o_{{\mathbb{P}}}(n^{-1/2})$，从而 DML 估计量 $\widehat\tau_{\mathrm{DML}}$ 仍保持经典 $\sqrt{n}$-一致与渐近正态性。
+>   并采用 $K$-折**交叉拟合**（cross-fitting），在第 $k$ 折外训练机器学习干扰估计 $\widehat\eta^{(-k)}$ 并在第 $k$ 折上评估得分以消除过拟合相关性，则由 (5.32)，干扰估计误差的一阶项精确消去，仅余关于干扰误差的*二阶*余项：具体而言，中心化 AIPW 得分的期望余项为式 (5.31) 给出的交叉乘积 $O\bigl(\|\widehat\mu-\mu\|_{L^2}\|\widehat e-e\|_{L^2}\bigr)$，而 Robinson 得分直接展开得 $\mathbb{E}[\psi(W;\tau_0,(\ell,m))] = \mathbb{E}[(\ell-\ell_0)(m-m_0)] - \tau_0\mathbb{E}[(m-m_0)^2]$，除交叉乘积项外还包含处理回归误差的平方项 $-\tau_0\|m-m_0\|_{L^2}^2$。只要两个机器学习干扰估计量的 $L^2$ 收敛速率均达到较慢的 $o_{{\mathbb{P}}}(n^{-1/4})$，上述全部二阶余项均为 $o_{{\mathbb{P}}}(n^{-1/2})$，这控制了偏差。若样本独立同分布、折数固定且各折大小同阶，真得分方差有限，拟合得分在 $\tau_0$ 处依概率 $L^2$ 收敛至真得分，且样本矩对 $\tau$ 的导数依概率收敛至非零常数，则交叉拟合使中心化的得分误差均值也为 $o_{{\mathbb{P}}}(n^{-1/2})$。对上述两种线性矩方程，由中心极限定理即得 DML 估计量的 $\sqrt n$-一致性与渐近正态性。
 
 ### 5.3.3 应用统计建模桥梁：时间序列、生存分析、贝叶斯渐近、稳健统计与极值理论
 
@@ -841,7 +841,7 @@ $$
 
 > [!IMPORTANT] 命题 5.30（时间序列谱分析与空间统计 Kriging）
 > 1. **弱平稳 ARMA、Yule–Walker 方程与 Whittle 谱似然**：实时间序列 $\{X_t\}_{t\in{\mathbb{Z}}}$ 称为**弱平稳**（weakly stationary）的，若 $\mathbb{E}[X_t]\equiv\mu$ 且自协方差 $\gamma(h)\coloneqq\operatorname{Cov}(X_{t+h},X_t)$ 仅依赖滞后 $h$。自回归滑动平均过程 $\mathrm{ARMA}(p,q)$ 定义为 $\phi(B)X_t = \theta(B)\varepsilon_t$（$B X_t \coloneqq X_{t-1}$ 为滞后算子，$\varepsilon_t\sim\mathrm{WN}(0,\sigma^2)$）；当特征多项式 $\phi(z)=1-\sum_{j=1}^p\phi_j z^j$ 的根全在复单位圆外时，过程存在因果平稳解。对纯 $\mathrm{AR}(p)$ 过程，两端乘 $X_{t-k}$（$k=1,\dots,p$）取期望立得 Toeplitz 线性系统——**Yule–Walker 方程** $\Gamma_p \phi = \gamma_p$（$(\Gamma_p)_{jk} = \gamma(j-k)$，$(\gamma_p)_k = \gamma(k)$）。由 Herglotz 定理，若 $\sum_h|\gamma(h)|<\infty$，过程具非负**谱密度** $f(\omega) \coloneqq \frac{1}{2\pi}\sum_{h\in{\mathbb{Z}}}\gamma(h)e^{-\mathrm{i}h\omega}$（$\omega\in[-\pi,\pi]$）；借助周期图 $I_n(\omega_j) \coloneqq \frac{1}{2\pi n}\bigl|\sum_{t=1}^n X_t e^{-\mathrm{i}t\omega_j}\bigr|^2$（Fourier 频率 $\omega_j = 2\pi j/n$），高斯对数似然在频域渐近对角化为 **Whittle 近似对数似然** $-\frac{1}{2}\sum_j \bigl[\log f_\theta(\omega_j) + \frac{I_n(\omega_j)}{f_\theta(\omega_j)}\bigr]$，将 $O(n^3)$ 协方差求逆降为 $O(n\log n)$ FFT 复杂度。
-> 2. **空间统计与 Kriging 最优线性无偏预测**：设空间随机场 $\{Z(s) : s\in D\subseteq{\mathbb{R}}^d\}$ 具有常均值 $\mu$ 与半变异函数 $\gamma_Z(h) \coloneqq \frac{1}{2}\mathbb{E}[(Z(s+h)-Z(s))^2]$（平稳时满足 $\gamma_Z(h)=k(0)-k(h)$，$k$ 为正定协方差核）。给定观测 $Z = (Z(s_1),\dots,Z(s_n))^T$ 与协方差阵 $K_{ij}=k(s_i,s_j)$、向量 $k_0 = (k(s_0,s_1),\dots,k(s_0,s_n))^T$，在新位置 $s_0$ 处最小化均方预测误差的**简单 Kriging 预测器**（已知 $\mu$）为 $\widehat{Z}_{\mathrm{SK}}(s_0) = \mu + k_0^T K^{-1}(Z - \mu\mathbf{1})$；当 $\mu$ 未知而施加无偏约束 $\sum_i w_i = 1$ 时即得**普通 Kriging**（BLUP），其在数学上与卷十第 10 章高斯过程回归的后验均值精确等价。
+> 2. **空间统计与 Kriging 最优线性无偏预测**：设空间随机场 $\{Z(s) : s\in D\subseteq{\mathbb{R}}^d\}$ 具有常均值 $\mu$ 与半变异函数 $\gamma_Z(h) \coloneqq \frac{1}{2}\mathbb{E}[(Z(s+h)-Z(s))^2]$（平稳时满足 $\gamma_Z(h)=k(0)-k(h)$，$k$ 为正定协方差核）。给定观测 $Z = (Z(s_1),\dots,Z(s_n))^T$ 与协方差阵 $K_{ij}=k(s_i,s_j)$、向量 $k_0 = (k(s_0,s_1),\dots,k(s_0,s_n))^T$，在新位置 $s_0$ 处使均方预测误差最小的仿射预测器，即**简单 Kriging 预测器**（已知 $\mu$）为 $\widehat{Z}_{\mathrm{SK}}(s_0) = \mu + k_0^T K^{-1}(Z - \mu\mathbf{1})$；当 $\mu$ 未知而施加无偏约束 $\sum_i w_i = 1$ 时即得**普通 Kriging**（BLUP）。在相同协方差核的高斯模型中，已知均值时后验预测均值为简单 Kriging，对未知常均值取平坦先验时对应普通 Kriging。
 
 > [!IMPORTANT] 命题 5.31（生存分析：Kaplan–Meier 估计与 Cox 比例风险部分似然）
 > 设真实事件时间 $T_i^* > 0$（生存函数 $S(t)\coloneqq{\mathbb{P}}(T^* > t)$，风险函数 $\lambda(t)\coloneqq -\frac{\mathrm{d}}{\mathrm{d} t}\log S(t)$）受独立右删失时间 $C_i$ 截断，仅观测到 $(T_i, \Delta_i)$，其中 $T_i \coloneqq \min(T_i^*, C_i)$、指示变量 $\Delta_i \coloneqq \mathbf{1}\{T_i^* \le C_i\}$。记风险集 $\mathcal{R}(t) \coloneqq \{i : T_i \ge t\}$。
@@ -853,23 +853,23 @@ $$
 > $$
 >
 >   其渐近方差由 Greenwood 公式 $\widehat{\operatorname{Var}}(\widehat{S}_{\mathrm{KM}}(t)) = \widehat{S}_{\mathrm{KM}}(t)^2 \sum_{t_j\le t}\frac{d_j}{n_j(n_j-d_j)}$ 估计。
-> 2. **Cox 比例风险模型与部分似然**：给定协变量 $x_i\in{\mathbb{R}}^p$，假设条件风险函数按乘积分解为 $\lambda(t\mid x_i) = \lambda_0(t)\exp(\beta^T x_i)$，其中非参数基准风险 $\lambda_0(t) > 0$ 完全未知。在事件发生时刻 $T_i$（$\Delta_i=1$），风险集 $\mathcal{R}(T_i)$ 中恰由个体 $i$ 发生事件的条件概率精确消去无限维干扰函数 $\lambda_0(T_i)$，连乘即得 **Cox 部分似然**：
+> 2. **Cox 比例风险模型与部分似然**：给定协变量 $x_i\in{\mathbb{R}}^p$，假设条件风险函数按乘积分解为 $\lambda(t\mid x_i) = \lambda_0(t)\exp(\beta^T x_i)$，其中非参数基准风险 $\lambda_0(t) > 0$ 完全未知。若个体独立、给定协变量后删失独立且无并列事件时刻，则在 $T_i$（$\Delta_i=1$），风险集 $\mathcal{R}(T_i)$ 中恰由个体 $i$ 发生事件的条件概率精确消去无限维干扰函数 $\lambda_0(T_i)$，连乘即得 **Cox 部分似然**：
 >
 > $$
 > L_{\mathrm{part}}(\beta)
 >     \coloneqq \prod_{i : \Delta_i = 1} \frac{\exp(\beta^T x_i)}{\sum_{j\in\mathcal{R}(T_i)} \exp(\beta^T x_j)}.
 > $$
 >
->   极大化 $\log L_{\mathrm{part}}(\beta)$ 所得估计 $\widehat\beta$ 仍满足半参数 $\sqrt{n}$-渐近正态性与有效性。
+>   在有效信息非奇异等正则条件下，极大化 $\log L_{\mathrm{part}}(\beta)$ 所得估计 $\widehat\beta$ 仍满足半参数 $\sqrt{n}$-渐近正态性与有效性。
 
 > [!IMPORTANT] 定理 5.32（贝叶斯渐近（Bernstein–von Mises）与 Dirichlet 过程非参数先验）
-> 1. **Bernstein–von Mises 定理**：在满足正则局部渐近正态（LAN）条件与一致检验存在性的参数模型 $\{P_\theta : \theta\in\Theta\subseteq{\mathbb{R}}^d\}$ 中，设先验密度 $\pi(\theta)$ 在真值 $\theta_0$ 的邻域内连续且严格正（$\pi(\theta_0) > 0$），记后验分布为 $\Pi_n(\cdot\mid X_{1:n})$，极大似然估计为 $\widehat\theta_n$。则当 $n\to\infty$ 时，后验分布与以 $\widehat\theta_n$ 为中心、$(n I(\theta_0))^{-1}$ 为协方差的高斯分布在总变差距离下依概率趋零：
+> 1. **Bernstein–von Mises 定理**：在满足正则局部渐近正态（LAN）条件与一致检验存在性的参数模型 $\{P_\theta : \theta\in\Theta\subseteq{\mathbb{R}}^d\}$ 中，设先验密度 $\pi(\theta)$ 在真值 $\theta_0$ 的邻域内连续且严格正（$\pi(\theta_0) > 0$），记后验分布为 $\Pi_n(\cdot\mid X_{1:n})$，并设极大似然估计 $\widehat\theta_n$ 渐近有效。则当 $n\to\infty$ 时，后验分布与以 $\widehat\theta_n$ 为中心、$(n I(\theta_0))^{-1}$ 为协方差的高斯分布在总变差距离下依概率趋零：
 >
 > $$
 > \Bigl\|\Pi_n(\cdot \mid X_{1:n}) - \mathcal{N}\bigl(\widehat\theta_n,\, (n I(\theta_0))^{-1}\bigr)\Bigr\|_{\mathrm{TV}} \xrightarrow{{\mathbb{P}}_{\theta_0}} 0. \tag{5.33}
 > $$
 >
->   该定理揭示了频率派与贝叶斯派在大样本正则模型下的渐近融合：随着样本量增大，先验影响被数据淹没，诸如最高后验密度（HPD）椭球与一维等尾分位数区间等规范的平移等变 $1-\alpha$ 贝叶斯可信集渐近具有精确的 $1-\alpha$ 频率覆盖率。
+>   该定理揭示了频率派与贝叶斯派在大样本正则模型下的渐近融合：随着样本量增大，先验影响被数据淹没，按极限正态分布构造的椭球与一维等尾分位数区间等 $1-\alpha$ 贝叶斯可信集渐近具有精确的 $1-\alpha$ 频率覆盖率。
 > 2. **Dirichlet 过程（DP）及其折棍构造**：给定集中度参数 $\alpha > 0$ 与基概率测度 $G_0$，称随机概率测度 $G\sim\mathrm{DP}(\alpha, G_0)$ 为 **Dirichlet 过程**，若对样本空间的任意有限可测划分 $(A_1,\dots,A_k)$ 均有 $(G(A_1),\dots,G(A_k))\sim\mathrm{Dir}(\alpha G_0(A_1),\dots,\alpha G_0(A_k))$。由 Sethuraman **折棍表示**（stick-breaking representation），$G$ 几乎必然是离散随机测度：
 >
 > $$
@@ -930,7 +930,7 @@ $$
 | 指数族 / GLM | $\nabla A(\widehat\theta)=\bar{T}_n$、UMVUE、IRLS | $\sqrt{n}$-渐近正态，$I(\theta_0)^{-1}$ | 边界无内点解；$d\gg n$ 秩亏失效 |
 | 检验与置信集 | NP 引理、LRT/Wald/Score | UMP 最优；$\chi_r^2$ 渐近等价 | 依赖模型正则性与正确设定 |
 | 保形与 BH | 可交换性、排序 $p$-值 | 有限样本 $1-\alpha$ 覆盖与 $\mathrm{FDR}\le q$ | 分布偏移破坏可交换性 |
-| 自然梯度 | $I(\theta)^{-1}\nabla L$、$\pm 1$ 联络 | 重参数化协变；条件数无关 | 高维 $I(\theta)$ 求逆代价高 |
+| 自然梯度 | $I(\theta)^{-1}\nabla L$、$\pm 1$ 联络 | 连续梯度流重参数化协变 | 高维 $I(\theta)$ 求逆代价高 |
 | Lasso / JS | $\mathrm{RE}(S,3)$、正部收缩 | $O(\sigma\sqrt{s\log d/n})$；$d\ge 3$ 占优 | 共线违背 RE；JS 依赖总风险 |
 | 因果与 DML | $do$-演算、AIPW、Neyman 正交 | 双重稳健；$o(n^{-1/4})$ 干扰下 $\sqrt{n}$ | 未观测混杂需前门或有效 IV |
 
@@ -938,7 +938,7 @@ $$
 
 本节用纯 Python（NumPy 与 SciPy，固定随机种子）设计三组数值实验：
 
-1. **高斯族自然梯度 vs 欧氏梯度**：在条件数 $\kappa=100$ 的非对角二维高斯均值族上最小化 $\mathrm{KL}(\mathcal{N}(\mu,\Sigma)\|\mathcal{N}(\mu^*,\Sigma))$，对比欧氏梯度下降与 Fisher–Rao 自然梯度的收敛步数并验证后者在单步 $\tau=1$ 下直接抵达精确解；
+1. **高斯族的两种梯度**：取非对角协方差矩阵 $\Sigma$，条件数为 $100$。在二维高斯均值族上最小化 $\mathrm{KL}(\mathcal{N}(\mu,\Sigma)\|\mathcal{N}(\mu^*,\Sigma))$，对比欧氏梯度下降与 Fisher–Rao 自然梯度的收敛步数并验证后者在单步 $\tau=1$ 下直接抵达精确解；
 2. **高维 Lasso 误差标度律与锥条件验证**：用自包含坐标下降法求解 $s=5$ 稀疏高维回归（扫描 $(n,d)$ 从 $(120,200)$ 到 $(480,800)$），验证 $\ell_2$ 误差与 $\sigma\sqrt{\frac{s\log d}{n}}$ 成稳定线性标度且误差严格落入锥 $\|\Delta_{S^c}\|_1 \le 3\|\Delta_S\|_1$；
 3. **$d=10$ James–Stein vs MLE 风险占优**：在 $d=10,\,\sigma=1$ 下对不同信号强度 $\|\theta\|_2\in\{0,2,5,10\}$ 各模拟 $8000$ 次，对比 MLE、James–Stein 与正部 James–Stein 的均方风险并核对式 (5.26) 的理论 Stein 风险恒等式。
 
@@ -1010,7 +1010,7 @@ for n, d in ((120, 200), (240, 400), (480, 800)):
     me, mc = float(np.mean(errs)), float(np.mean(cones))
     print(f"n={n:3d} d={d:3d} err={me:.4f} "
           f"err/sc={me/scale:.2f} cone={mc:.2f}")
-    assert mc < 3.0 and 1.0 < me / scale < 4.5
+    assert max(cones) < 3.0 and 1.0 < me / scale < 4.5
 
 # 3. d=10 高斯均值估计: MLE vs James-Stein vs 正部 JS
 d_js, M = 10, 8000
@@ -1047,14 +1047,14 @@ n=480 d=800 err=0.1054 err/sc=1.60 cone=0.00
 |th|=10.0 MLE= 9.94 JS= 9.34 JS+= 9.34 th= 9.40
 ```
 
-实验结果从三方面定量印证了本章理论：(1) 在条件数为 $100$ 的非对角高斯族上，欧氏梯度经 $30$ 步后误差仍高达 $2.812$，而自然梯度经 $30$ 步已降至 $3.358\times 10^{-9}$，步长 $\tau=1$ 更在单步内以 $5.77\times 10^{-15}$ 机器精度收敛至真值；(2) 高维 Lasso 在 $(n,d)=(120,200),(240,400),(480,800)$ 三档尺度下，归一化误差比 $\|\widehat\beta-\beta^*\|_2 / (\sigma\sqrt{s\log d/n})$ 稳定保持在 $1.60\text{--}1.82$ 之间，平均锥比 $\|\Delta_{S^c}\|_1/\|\Delta_S\|_1\le 0.01\ll 3$；(3) 在 $d=10$ 高斯均值估计中，无论 $\|\theta\|_2$ 为 $0,2,5$ 还是 $10$，James–Stein（风险 $2.02,4.37,7.93,9.34$）与正部收缩估计（$1.26,3.95,7.93,9.34$）均严格占优 MLE（约 $10.0$），且与定理 5.23 的 Stein 理论风险（$1.99,4.34,7.96,9.40$）精确吻合。
+实验结果从三方面定量印证了本章理论：(1) 在条件数为 $100$ 的非对角高斯族上，欧氏梯度经 $30$ 步后误差仍高达 $2.812$，而自然梯度经 $30$ 步已降至 $3.358\times 10^{-9}$，步长 $\tau=1$ 更在单步内以 $5.77\times 10^{-15}$ 机器精度收敛至真值；(2) 高维 Lasso 在 $(n,d)=(120,200),(240,400),(480,800)$ 三档尺度下，归一化误差比 $\|\widehat\beta-\beta^*\|_2 / (\sigma\sqrt{s\log d/n})$ 稳定保持在 $1.60\text{--}1.82$ 之间，平均锥比 $\|\Delta_{S^c}\|_1/\|\Delta_S\|_1\le 0.01\ll 3$；(3) 在 $d=10$ 高斯均值估计中，无论 $\|\theta\|_2$ 为 $0,2,5$ 还是 $10$，James–Stein（风险 $2.02,4.37,7.93,9.34$）与正部收缩估计（$1.26,3.95,7.93,9.34$）均严格占优 MLE（约 $10.0$），其中未截断的 James–Stein 风险与按式 (5.26) 估算的数值（$1.99,4.34,7.96,9.40$）吻合。
 
 > [!NOTE] 多维视角与跨卷贯通：参数几何、分布无关保证与因果推断的汇流
 > 本章构建了贯穿经典与当代数理统计的统一理论框架，与前后各卷紧密衔接：
 >
 > 1. **凸分析与优化接口**：定理 5.2 的对数配分函数与负熵互为卷十第 11 章意义下的 Legendre 凸共轭，GLM 偏差恰为 Bregman 散度和；命题 5.15 则表明，指数族上的自然梯度本质上是卷十第 12 章镜像下降在信息流形上的黎曼对应。
-> 2. **微分几何与图模型接口**：Fisher–Rao 度规与 Amari–Chentsov $\alpha$-联络直接接入卷五第 4 章的黎曼联络理论；Pearl 结构因果模型的 DAG 与 $d$-分离承接卷十第 15 章的贝叶斯网络分解，而空间 Kriging 与卷十第 10 章高斯过程回归精确重合。
-> 3. **高维概率与信息极限接口**：定理 5.21 的高斯最大值界与定理 5.33 的均值中位数重尾界均直接调用第 4 章集中不等式；而如何证明 $O(\sigma\sqrt{s\log d/n})$、$d\sigma^2/n$ 以及非参数光滑函数类速率是*任何*算法都无法突破的极限，正是下一章（第 6 章）信息论极小极大下界与经验过程理论的主题。
+> 2. **微分几何与图模型接口**：Fisher–Rao 度规与 Amari–Chentsov $\alpha$-联络直接接入卷五第 4 章的黎曼联络理论；Pearl 结构因果模型的 DAG 与 $d$-分离承接卷十第 15 章的贝叶斯网络分解，而相同均值假设和协方差核下的 Kriging 与卷十第 10 章高斯过程回归的预测均值相符。
+> 3. **高维概率与信息极限接口**：定理 5.21 的高斯最大值界与定理 5.33 的均值中位数重尾界均直接调用第 4 章集中不等式；而如何刻画稀疏回归、高斯均值估计和非参数光滑函数估计的最优速率，正是下一章（第 6 章）信息论极小极大下界与经验过程理论的主题。
 
 ## 本章习题
 
@@ -1063,4 +1063,4 @@ n=480 d=800 err=0.1054 err/sc=1.60 cone=0.00
 3. **5.3** **[进阶]**  考察单样本位置-尺度一元高斯族 $\mathcal{N}(\mu,\sigma^2)$（参数 $\theta=(\mu,\sigma)\in{\mathbb{R}}\times{\mathbb{R}}_{>0}$）。显式计算 $2\times 2$ Fisher 信息矩阵 $I(\mu,\sigma)$，说明其诱导的 Fisher–Rao 度规与常负曲率双曲上半平面（Poincaré 度规）相差仅常数尺度，并求出三阶张量 $T_{ijk}$ 的非零分量。
 4. **5.4** **[进阶]**  推广定理 5.21 的锥条件：若将正则参数放松为仅满足 $\|\frac{1}{n}X^T\xi\|_\infty \le c\lambda$（常数 $0\le c < 1$），推导修正后的基本不等式与误差锥系数 $\gamma(c)=\frac{1+c}{1-c}$；分析当无噪声（$c=0$）、真参数 $\beta^*=0$ 以及临界点 $c\uparrow 1$ 时的几何退化含义。
 5. **5.5** **[挑战]**  对单样本非退化多元高斯均值估计 $X\sim\mathcal{N}(\theta,\sigma^2 I_d)$（$d\ge 3$），证明：\ (i) 对任意已知目标中心 $m\in{\mathbb{R}}^d$，中心化收缩估计 $\widehat\theta_m(X) \coloneqq m + (1 - \frac{(d-2)\sigma^2}{\|X-m\|_2^2})(X-m)$ 亦处处严格占优 $X$；(ii) 利用 $\mathbb{E}[\chi_d^{-2}]=\frac{1}{d-2}$ 计算 $\widehat\theta_{\mathrm{JS}}$ 在 $\theta=0$ 处的精确风险，并给出在一般 $\theta$ 处满足风险显式上界 $\mathbb{E}_\theta\|\widehat\theta_{\mathrm{JS}}-\theta\|_2^2 \le d\sigma^2 - \frac{(d-2)^2\sigma^4}{d\sigma^2 + \|\theta\|_2^2}$ 的 Jensen 不等式证明。
-6. **5.6** **[编程]**  编写自包含 Python 程序，利用奇异值软阈值（SVT）与交替方向乘子法（ADMM）求解核范数低秩补全程序 $\min_M \|M\|_*$ s.t. $P_\Omega(M)=P_\Omega(M^*)$：构造 $40\times 40$ 秩 $r=2$ 的低相干低秩矩阵与单元素尖峰矩阵 $e_1 e_1^T$，在 $45\%$ 独立随机观测率下重复抽取多组随机掩码并运行求解器，统计两者的恢复成功率、相对误差与有效秩，对比 $e_1 e_1^T$ 在条目 $(0,0)$ 命中与漏观两种情形下的截然不同表现，从而印证命题 5.22 中非相干条件是随机欠采样下高概率恢复的必要前提。
+6. **5.6** **[编程]**  编写自包含 Python 程序，利用奇异值软阈值（SVT）与交替方向乘子法（ADMM）求解核范数低秩补全程序 $\min_M \|M\|_*$ s.t. $P_\Omega(M)=P_\Omega(M^*)$：构造 $40\times 40$ 秩 $r=2$ 的低相干低秩矩阵与单元素尖峰矩阵 $e_1 e_1^T$，在 $45\%$ 独立随机观测率下重复抽取多组随机掩码并运行求解器，统计两者的恢复成功率、相对误差与有效秩，对比 $e_1 e_1^T$ 在条目 $(0,0)$ 命中与漏观两种情形下的截然不同表现，从而说明均匀随机欠采样下单靠低秩假设无法保证高概率恢复。

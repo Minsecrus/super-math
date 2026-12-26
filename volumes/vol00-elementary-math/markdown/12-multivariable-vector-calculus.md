@@ -30,7 +30,7 @@ $$
 D_{\mathbf{u}} f(\mathbf{x}) = \nabla f(\mathbf{x}) \cdot \mathbf{u} = \|\nabla f(\mathbf{x})\|\cos\theta.
 $$
 
-由 $|\cos\theta| \le 1$ 立得两个核心几何事实：(1) **梯度指向函数上升最快的方向**，最大上升率即 $\|\nabla f\|$；(2) **梯度垂直于等值面（等高线）**（因沿等值面移动方向导数为 $0$）。
+在梯度非零处，由 $|\cos\theta| \le 1$ 立得两个核心几何事实：(1) **梯度指向函数上升最快的方向**，最大上升率即 $\|\nabla f\|$；(2) **梯度垂直于等值面（等高线）**（因沿等值面移动方向导数为 $0$）。
 
 对于复合映射 $\mathbf{x} \xmapsto{f} \mathbf{y} \xmapsto{g} \mathbf{z}$，**多元链式法则**在矩阵视角下十分简洁：Jacobian 矩阵直接相乘 $D(g \circ f)(\mathbf{x}) = Dg(f(\mathbf{x}))\,Df(\mathbf{x})$。
 
@@ -50,7 +50,7 @@ $$
 - $D < 0$（特征值一正一负）：**鞍点**（一方向上翘、另一方向下弯）；
 - $D = 0$：二阶信息不足，须看更高阶项。
 
-若带有等式约束 $g(\mathbf{x}) = c$（$\nabla g \neq \mathbf{0}$），极值点 $\mathbf{x}^*$ 沿约束曲面任意切向的方向导数都必须为 $0$，即 $\nabla f(\mathbf{x}^*)$ 垂直于约束切空间。但法向量 $\nabla g(\mathbf{x}^*)$ 同样垂直于该切空间，于是两梯度必然平行（几何上即 $f$ 的等值面与约束曲面在 $\mathbf{x}^*$ 处**相切**）。这就是 **Lagrange 乘子法**：
+若带有等式约束 $g(\mathbf{x}) = c$（$\nabla g \neq \mathbf{0}$），极值点 $\mathbf{x}^*$ 沿约束曲面任意切向的方向导数都必须为 $0$，即 $\nabla f(\mathbf{x}^*)$ 垂直于约束切空间。而这条法线由 $\nabla g(\mathbf{x}^*)$ 张成，所以 $\nabla f(\mathbf{x}^*)$ 必是它的一个倍数。这就是 **Lagrange 乘子法**：
 
 $$
 \nabla f(\mathbf{x}^*) = \lambda\,\nabla g(\mathbf{x}^*), \qquad g(\mathbf{x}^*) = c.
@@ -62,9 +62,9 @@ $$
 
 ### 12.2.1 Fubini 迭代积分与 Jacobian 换元公式
 
-在连续函数（或绝对可积函数）假设下，重积分可以拆成逐个变量的**迭代积分**，且积分次序可以交换（**Fubini 定理**，严格测度版本见卷三第 4 章）。例如 $\int_0^1 \int_x^1 e^{y^2}\,\mathrm{d} y\,\mathrm{d} x$ 内层无初等原函数，但画出三角形区域 $0 \le x \le y \le 1$ 并交换次序为 $\int_0^1 \int_0^y e^{y^2}\,\mathrm{d} x\,\mathrm{d} y = \int_0^1 y e^{y^2}\,\mathrm{d} y = \frac{e - 1}{2}$ 便一行算出。
+对闭矩形上的连续函数，或更一般地，对绝对可积函数，重积分可以拆成逐个变量的**迭代积分**，且积分次序可以交换（**Fubini 定理**，严格测度版本见卷三第 4 章）。例如 $\int_0^1 \int_x^1 e^{y^2}\,\mathrm{d} y\,\mathrm{d} x$ 内层无初等原函数，但画出三角形区域 $0 \le x \le y \le 1$ 并交换次序为 $\int_0^1 \int_0^y e^{y^2}\,\mathrm{d} x\,\mathrm{d} y = \int_0^1 y e^{y^2}\,\mathrm{d} y = \frac{e - 1}{2}$ 便一行算出。
 
-做坐标变换 $(u, v) \mapsto (x(u, v), y(u, v))$ 时，参数空间里一个微小矩形 $\mathrm{d} u \times \mathrm{d} v$ 经局部线性映射（Jacobian 矩阵 $J = \frac{\partial(x, y)}{\partial(u, v)}$）变成一个微平行四边形，由第 6 章行列式的几何意义，其面积恰好被乘以缩放因子 $|\det J|$。故**重积分换元公式**为：
+用光滑坐标变换 $(u,v)\mapsto(x(u,v),y(u,v))$ 将 $U$ 一一映到 $D$ 上时，参数空间里一个微小矩形 $\mathrm{d} u \times \mathrm{d} v$ 经局部线性映射（Jacobian 矩阵 $J = \frac{\partial(x, y)}{\partial(u, v)}$）变成一个微平行四边形，由第 6 章行列式的几何意义，其面积恰好被乘以缩放因子 $|\det J|$。故**重积分换元公式**为：
 
 $$
 \iint_D f(x, y)\,\mathrm{d} x\,\mathrm{d} y = \iint_U f\bigl(x(u, v), y(u, v)\bigr)\left|\det\frac{\partial(x, y)}{\partial(u, v)}\right|\mathrm{d} u\,\mathrm{d} v
@@ -104,7 +104,7 @@ $$
 \operatorname{curl}(\nabla f) = \mathbf{0}, \qquad \operatorname{div}(\operatorname{curl}\mathbf{F}) = 0.
 $$
 
-若向量场满足 $\mathbf{F} = \nabla f$（$f$ 称为**势函数**），则沿任意从 $A$ 到 $B$ 的分段光滑曲线 $C$，曲线积分满足**路径无关**：$\int_C \mathbf{F}\cdot\mathrm{d}\mathbf{r} = f(B) - f(A)$（特别地任何闭路环量为 $0$），称 $\mathbf{F}$ 为**保守场**。注意逆命题需要区域的拓扑条件——**单连通（没有洞）**：在穿孔平面 ${\mathbb{R}}^2 \setminus \{(0, 0)\}$ 上，漩涡场 $\mathbf{F}(x, y) = \bigl(\frac{-y}{x^2+y^2}, \frac{x}{x^2+y^2}\bigr)$ 处处满足 $Q_x - P_y = 0$，但绕原点单位圆逆时针一周积分等于 $2\pi \neq 0$（它是卷五第 3 章 de Rham 上同调 $H^1({\mathbb{R}}^2 \setminus \{0\}) \cong {\mathbb{R}}$ 的标志性例子）。
+若向量场满足 $\mathbf{F} = \nabla f$（$f$ 称为**势函数**），则沿任意从 $A$ 到 $B$ 的分段光滑曲线 $C$，曲线积分满足**路径无关**：$\int_C \mathbf{F}\cdot\mathrm{d}\mathbf{r} = f(B) - f(A)$（特别地任何闭路环量为 $0$），称 $\mathbf{F}$ 为**保守场**。反过来，若积分与路径无关，固定起点、把终点当作变量，所得积分就是势函数。若只知道旋度为零，区域的形状就很要紧了。在**单连通**区域上，无旋场必为保守场。在穿孔平面 ${\mathbb{R}}^2 \setminus \{(0, 0)\}$ 上，漩涡场 $\mathbf{F}(x, y) = \bigl(\frac{-y}{x^2+y^2}, \frac{x}{x^2+y^2}\bigr)$ 处处满足 $Q_x - P_y = 0$，但绕原点单位圆逆时针一周积分等于 $2\pi \neq 0$（它是卷五第 3 章 de Rham 上同调 $H^1({\mathbb{R}}^2 \setminus \{0\}) \cong {\mathbb{R}}$ 的标志性例子）。
 
 ### 12.3.2 Green、Stokes 与 Gauss 定理的统一图景
 
@@ -119,7 +119,7 @@ $$
 | 定理名称 | 维度与几何对象 | 核心恒等式 |
 | --- | --- | --- |
 | Newton–Leibniz | 1D 区间 $[a, b]$ | $\int_a^b f'(x)\,\mathrm{d} x = f(b) - f(a)$ |
-| Green 定理 | 2D 平面区域 $D$，逆时针边界 $\partial D$ | $\oint_{\partial D} (P\,\mathrm{d} x + Q\,\mathrm{d} y) = \iint_D (Q_x - P_y)\,\mathrm{d} A$ |
+| Green 定理 | 2D 平面区域 $D$，沿 $\partial D$ 走时区域在左 | $\oint_{\partial D} (P\,\mathrm{d} x + Q\,\mathrm{d} y) = \iint_D (Q_x - P_y)\,\mathrm{d} A$ |
 | Stokes 定理 | 3D 曲面 $S$，右手定则边界 $\partial S$ | $\oint_{\partial S} \mathbf{F}\cdot\mathrm{d}\mathbf{r} = \iint_S (\operatorname{curl}\mathbf{F})\cdot\mathrm{d}\mathbf{S}$ |
 | Gauss 散度定理 | 3D 实体 $\Omega$，外法向边界 $\partial\Omega$ | $\oiint_{\partial\Omega} \mathbf{F}\cdot\mathrm{d}\mathbf{S} = \iiint_\Omega (\operatorname{div}\mathbf{F})\,\mathrm{d} V$ |
 
@@ -134,7 +134,7 @@ $$
 \end{aligned}
 $$
 
-  两式相加正好拼出沿矩形逆时针一周的 $\oint_{\partial R}(P\,\mathrm{d} x + Q\,\mathrm{d} y)$。一般区域切分成许多细小网格后，相邻小块的公共内边方向相反、积分悉数抵消，仅留下最外圈边界。 $\blacksquare$
+  两式相加正好拼出沿矩形逆时针一周的 $\oint_{\partial R}(P\,\mathrm{d} x + Q\,\mathrm{d} y)$。一般区域切分成许多细小网格后，相邻小块的公共内边方向相反、积分悉数抵消，仅留下区域的边界，外圈逆时针、内圈顺时针。 $\blacksquare$
 
 （这四条公式在卷五第 3 章使用微分形式统一压缩为一行：$\int_{\partial M}\omega = \int_M \mathrm{d}\omega$。）
 

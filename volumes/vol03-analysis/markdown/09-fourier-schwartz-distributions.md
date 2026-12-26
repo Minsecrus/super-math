@@ -276,7 +276,7 @@ $$
 
   注意到 $(\mathcal{F}^\vee g)(x) = \widehat{g}(-x)$，故 $\mathcal{F}^\vee : \mathcal{S}(\mathbb{R}^n) \to \mathcal{S}(\mathbb{R}^n)$ 亦连续；同理 $\mathcal{F}\mathcal{F}^\vee = \mathrm{id}$，因此 $\mathcal{F}$ 为同构且 $(\mathcal{F}^2 f)(x) = f(-x)$，从而 $\mathcal{F}^4 = \mathrm{id}$。 $\blacksquare$
 
- （上述证明实际上对任何满足 $f \in L^1(\mathbb{R}^n)$ 且 $\widehat{f} \in L^1(\mathbb{R}^n)$ 的函数均有效，在 $f$ 的一切连续点处给出精确逆转。）
+ 若 $f,\widehat f\in L^1(\mathbb{R}^n)$，上述逆转公式在 $f$ 的每个连续点 $x$ 仍成立。事实上，高斯平均在 $|y-x|<\delta$ 上的误差由连续性控制，远处的积分至多为 $\varepsilon^{-n}e^{-\pi\delta^2/\varepsilon^2}\|f\|_1\to0$。
 
 > [!IMPORTANT] 定理 9.11（Plancherel 酉等距定理）
 > 对任意 $f, g \in \mathcal{S}(\mathbb{R}^n)$，有
@@ -344,7 +344,7 @@ $$
 回顾前两节的环面 Fourier 级数（$\mathbb{T}^n \leftrightarrow \mathbb{Z}^n$）、欧氏 Fourier 变换（$\mathbb{R}^n \leftrightarrow \mathbb{R}^n$）以及数值计算中的离散 Fourier 变换（$\mathbb{Z}/N\mathbb{Z} \leftrightarrow \mathbb{Z}/N\mathbb{Z}$），它们实为同一套结构定理——**局部紧阿贝尔群**（LCA 群）上的抽象调和分析——在不同群上的具体实例化。
 
 > [!IMPORTANT] 定理 9.14（Haar 测度的存在唯一性）
-> 设 $G$ 为局部紧 Hausdorff 拓扑群（群乘法与求逆均连续）。则 $G$ 上存在非零左平移不变的正则正 Borel 测度 $\mu_G$（称为**左 Haar 测度**，满足 $\mu_G(g E) = \mu_G(E)$ 对一切 $g \in G$ 与 Borel 集 $E$ 成立），且在相差正常数倍的意义下**唯一**。记右平移诱导的模函数 $\Delta_G : G \to (\mathbb{R}_{>0}, \times)$（$\mu_G(E g) = \Delta_G(g)\mu_G(E)$）；当 $\Delta_G \equiv 1$ 时称 $G$ 为**幺模群**（特别地，一切紧群、离散群与阿贝尔群均幺模；若 $G$ 紧则常归一化为 $\mu_G(G) = 1$）。
+> 设 $G$ 为局部紧 Hausdorff 拓扑群（群乘法与求逆均连续）。则 $G$ 上存在非零左平移不变的局部有限正则正 Borel 测度 $\mu_G$（称为**左 Haar 测度**，满足 $\mu_G(g E) = \mu_G(E)$ 对一切 $g \in G$ 与 Borel 集 $E$ 成立），且在相差正常数倍的意义下**唯一**。记右平移诱导的模函数 $\Delta_G : G \to (\mathbb{R}_{>0}, \times)$（$\mu_G(E g) = \Delta_G(g)\mu_G(E)$）；当 $\Delta_G \equiv 1$ 时称 $G$ 为**幺模群**（特别地，一切紧群、离散群与阿贝尔群均幺模；若 $G$ 紧则常归一化为 $\mu_G(G) = 1$）。
 
 当 $G$ 为局部紧 Hausdorff 阿贝尔群（记作 LCA 群，乘法常写作加法）时，其**Pontryagin 对偶群**（Pontryagin dual）定义为全部连续群特征标（到单位圆周群 $S^1 = \{z \in \mathbb{C} \mid |z| = 1\}$ 的连续同态）构成之阿贝尔群
 
@@ -398,7 +398,7 @@ $$
 >
 >   （特别地，$\mu(\widehat{G}) = f(0)$，当 $f(0) = 1$ 时 $\mu$ 为概率测度；在 $G = \mathbb{R}^n$ 上即 $f(x) = \int_{\mathbb{R}^n} e^{2\pi i x\cdot\xi}\,\mathrm{d}\mu(\xi)$）。
 
-**证明核心路径.** **充分性**直接检验：$\sum_{j,k} c_j \bar{c}_k f(x_j - x_k) = \int_{\widehat{G}} \bigl|\sum_j c_j \chi(x_j)\bigr|^2\,\mathrm{d}\mu(\chi) \ge 0$，且由控制收敛知 $f$ 连续。
+**证明核心路径.** **充分性**直接检验：$\sum_{j,k} c_j \bar{c}_k f(x_j - x_k) = \int_{\widehat{G}} \bigl|\sum_j c_j \chi(x_j)\bigr|^2\,\mathrm{d}\mu(\chi) \ge 0$，且由 $\mu$ 的紧集内正则性及特征标在对偶群的紧集上随 $x$ 一致变化，知 $f$ 连续。
   **必要性**将群卷积代数接入第 13 章交换 Banach 代数与 GNS 框架：定义 $\Lambda_f(\varphi) \coloneqq \int_G f(x)\varphi(-x)\,\mathrm{d} x$ 与对合 $\varphi^*(x) \coloneqq \overline{\varphi(-x)}$；对任意 $\varphi \in L^1(G)$，作变量替换并由正定性（用 Riemann 和逼近）得 $\Lambda_f(\varphi^* * \varphi) = \iint_{G \times G} f(x - y)\overline{\varphi(x)}\varphi(y)\,\mathrm{d} x\,\mathrm{d} y \ge 0$。因此 $\Lambda_f$ 定义了交换 Banach $*$-代数 $L^1(G)$（其极大理想空间恰为 $\widehat{G}$）上的连续正线性泛函，满足 $|\Lambda_f(\varphi)| \le f(0)\|\widehat{\varphi}\|_\infty$（借 $C^*(G) \cong C_0(\widehat{G})$ 的 Gelfand 表示或 Krein–Milman 极点分解）。由第 5 章 Riesz–Markov–Kakutani 表示定理 5.18，存在唯一有限正 Borel 测度 $\mu$ 于 $\widehat{G}$ 上使 $\int_G f(x)\varphi(-x)\,\mathrm{d} x = \int_{\widehat{G}} \widehat{\varphi}(\chi)\,\mathrm{d}\mu(\chi)$；利用 Fubini 换序与 $f$ 的连续性即证 $f(x) = \int_{\widehat{G}} \chi(x)\,\mathrm{d}\mu(\chi)$。 $\blacksquare$
 
 > **注 9.17（Laplace/Mellin 变换与径向 Fourier 变换下的 Bessel 函数与球谐函数）**：
@@ -410,7 +410,7 @@ $$
 \widehat{f}(\xi) = 2\pi\,|\xi|^{1 - \frac{n}{2}} \int_{0}^{\infty} f_0(r)\,J_{\frac{n}{2} - 1}\bigl(2\pi r|\xi|\bigr)\,r^{\frac{n}{2}}\,\mathrm{d} r,
 $$
 
-    其中 $J_\nu(z) = \sum_{m=0}^\infty \frac{(-1)^m}{m!\,\Gamma(m+\nu+1)}(z/2)^{2m+\nu}$ 为 $\nu$ 阶第一类 Bessel 函数（$n = 2$ 时为 $J_0$，$n = 3$ 时退化为初等函数 $J_{1/2}(z) = \sqrt{\frac{2}{\pi z}}\sin z$）。更一般地，将 $L^2(S^{n-1})$ 按球面 Laplace–Beltrami 算子 $-\Delta_{S^{n-1}}$ 的特征子空间正交分解为各次**球谐函数**（$k$ 次齐次调和多项式 $P_k(x)$ 在 $S^{n-1}$ 上的限制，特征值 $k(k+n-2)$），则有 **Bochner–Hecke 恒等式**：$\mathcal{F}\bigl(P_k(x) e^{-\pi|x|^2}\bigr)(\xi) = (-i)^k P_k(\xi) e^{-\pi|\xi|^2}$，且 $f_0(|x|)P_k(x)$ 的变换只需将上述 Hankel 阶数移位为 $\frac{n}{2} + k - 1$。这一径向–球谐分解是求解高维波动、热与 Schrödinger 方程显式核及原子角动量谱的核心工具。
+    其中 $J_\nu(z) = \sum_{m=0}^\infty \frac{(-1)^m}{m!\,\Gamma(m+\nu+1)}(z/2)^{2m+\nu}$ 为 $\nu$ 阶第一类 Bessel 函数（$n = 2$ 时为 $J_0$，$n = 3$ 时退化为初等函数 $J_{1/2}(z) = \sqrt{\frac{2}{\pi z}}\sin z$）。更一般地，将 $L^2(S^{n-1})$ 按球面 Laplace–Beltrami 算子 $-\Delta_{S^{n-1}}$ 的特征子空间正交分解为各次**球谐函数**（$k$ 次齐次调和多项式 $P_k(x)$ 在 $S^{n-1}$ 上的限制，特征值 $k(k+n-2)$），则有 **Bochner–Hecke 恒等式**：$\mathcal{F}\bigl(P_k(x) e^{-\pi|x|^2}\bigr)(\xi) = (-i)^k P_k(\xi) e^{-\pi|\xi|^2}$，且 $f_0(|x|)P_k(x)$ 的变换等于 $(-i)^k P_k(\xi)$ 乘以上述径向变换公式中将维数 $n$ 换为 $n+2k$ 所得的值。这一径向–球谐分解是求解高维波动、热与 Schrödinger 方程显式核及原子角动量谱的核心工具。
 
 ## 9.3 缓增分布、基本解、Paley–Wiener 与不确定性原理
 
@@ -434,7 +434,7 @@ $$
 > \end{aligned}
 > $$
 
-由于 $\mathcal{F}$ 与 $\partial^\alpha$ 均为 $\mathcal{S}(\mathbb{R}^n)$ 上的连续线性算子，上述对偶运算良定义，且 $\mathcal{F} : \mathcal{S}'(\mathbb{R}^n) \xrightarrow{\sim} \mathcal{S}'(\mathbb{R}^n)$ 仍是同构，满足 $\widehat{\partial^\alpha u} = (2\pi i \xi)^\alpha \widehat{u}$ 与 $\mathcal{F}^{-1}\mathcal{F} u = u$。每一局部可积的多项式增长函数 $f$（含一切 $L^p(\mathbb{R}^n)$，$1\le p\le\infty$）均典范嵌入为正则分布 $\langle u_f, \varphi\rangle = \int_{\mathbb{R}^n} f\varphi\,\mathrm{d} x$；更一般地，任何缓增 Radon 测度 $\mu$ 也定义 $\langle u_\mu, \varphi\rangle = \int \varphi\,\mathrm{d}\mu$（正则当且仅当 $\mu \ll \mathrm{d} x$，见第 5 章 Radon–Nikodym 定理）。
+由于 $\mathcal{F}$ 与 $\partial^\alpha$ 均为 $\mathcal{S}(\mathbb{R}^n)$ 上的连续线性算子，上述对偶运算良定义，且 $\mathcal{F} : \mathcal{S}'(\mathbb{R}^n) \xrightarrow{\sim} \mathcal{S}'(\mathbb{R}^n)$ 仍是同构，满足 $\widehat{\partial^\alpha u} = (2\pi i \xi)^\alpha \widehat{u}$ 与 $\mathcal{F}^{-1}\mathcal{F} u = u$。每一局部可积且在无穷远处至多多项式增长的函数 $f$，以及每个 $f\in L^p(\mathbb{R}^n)$（$1\le p\le\infty$）均典范嵌入为正则分布 $\langle u_f, \varphi\rangle = \int_{\mathbb{R}^n} f\varphi\,\mathrm{d} x$；更一般地，任何缓增 Radon 测度 $\mu$ 也定义 $\langle u_\mu, \varphi\rangle = \int \varphi\,\mathrm{d}\mu$（正则当且仅当 $\mu \ll \mathrm{d} x$，见第 5 章 Radon–Nikodym 定理）。
 
 #### 例 9.19（三类典型缓增分布）
 
@@ -480,7 +480,7 @@ $$
 P(\partial) G = \delta,
 $$
 
-称 $G$ 为 $P(\partial)$ 的**基本解**（fundamental solution / 自由空间 Green 函数）。于是对任意紧支源项 $f \in C_c^\infty(\mathbb{R}^n)$，卷积 $u \coloneqq G * f$ 满足 $P(\partial) u = (P(\partial)G) * f = \delta * f = f$。Fourier 变换将方程化为代数方程 $P(2\pi i \xi)\widehat{G}(\xi) = 1$；对椭圆算子 $-\Delta$，特征多项式 $4\pi^2|\xi|^2$ 仅在原点为零，我们用 Green 恒等式直接严格导出全维数 Newton 位势与对数位势：
+称 $G$ 为 $P(\partial)$ 的**基本解**（fundamental solution / 自由空间 Green 函数）。于是对任意紧支源项 $f \in C_c^\infty(\mathbb{R}^n)$，卷积 $u \coloneqq G * f$ 满足 $P(\partial) u = (P(\partial)G) * f = \delta * f = f$。若 $G\in\mathcal{S}'(\mathbb{R}^n)$，Fourier 变换将方程化为代数方程 $P(2\pi i \xi)\widehat{G}(\xi) = 1$；对椭圆算子 $-\Delta$，特征多项式 $4\pi^2|\xi|^2$ 仅在原点为零，我们用 Green 恒等式直接严格导出全维数 Newton 位势与对数位势：
 
 > [!IMPORTANT] 定理 9.20（Laplace 算子 $-\Delta$ 在 $\mathbb{R}^n$ 中的基本解）
 > 记单位球面 $S^{n-1} \subset \mathbb{R}^n$ 的表面积为 $|S^{n-1}| = n\omega_n = \frac{2\pi^{n/2}}{\Gamma(n/2)}$，其中 $\omega_n = \frac{\pi^{n/2}}{\Gamma(n/2+1)}$ 为第 5 章定义的单位 $n$ 维欧氏球体积。定义局部可积缓增分布 $G \in L^1_{\mathrm{loc}}(\mathbb{R}^n) \cap \mathcal{S}'(\mathbb{R}^n)$ 为
@@ -564,7 +564,7 @@ $$
 
 **证明.** **必要性**：设 $f \in C_c^\infty(\overline{B}_R(0))$。由紧区间积分号下求复导，知 $F$ 为 $\mathbb{C}^n$ 上整函数。对任意多重指标 $\alpha$，分部积分给出 $(2\pi i \zeta)^\alpha F(\zeta) = \int_{\overline{B}_R(0)} (\partial^\alpha f)(x) e^{-2\pi i x\cdot\zeta}\,\mathrm{d} x$。由于 $|x| \le R$ 时 $|e^{-2\pi i x\cdot\zeta}| = e^{2\pi x\cdot\operatorname{Im}\zeta} \le e^{2\pi R|\operatorname{Im}\zeta|}$，取模即得所需速降指数界。
 
-  **充分性**：在实子空间 $\mathbb{R}^n$ 上 $|F(\xi)| \le C_N(1+|\xi|)^{-N}$ 表明 $F|_{\mathbb{R}^n}$ 及其一切阶乘积皆可积，定义 $f(x) \coloneqq \int_{\mathbb{R}^n} F(\xi) e^{2\pi i x\cdot\xi}\,\mathrm{d}\xi \in C^\infty(\mathbb{R}^n)$，由逆转定理知 $\widehat{f} = F|_{\mathbb{R}^n}$。任取 $|x| > R$ 与任意参数 $t > 0$，令方向向量 $\eta = t \frac{x}{|x|} \in \mathbb{R}^n$。因 $F$ 整且沿水平实方向超多项式衰减，调用第 7 章 Cauchy 围道平移定理将积分路径从 $\mathbb{R}^n$ 平移至 $\mathbb{R}^n + i\eta$：
+  **充分性**：在以 $\xi\in\mathbb{R}^n$ 为心、各半径均为 $1$ 的多圆盘上，题设给出 $|F|\le C_N'(1+|\xi|)^{-N}$。由 Cauchy 估计，各阶导数亦速降，故 $F|_{\mathbb{R}^n}\in\mathcal{S}(\mathbb{R}^n)$。定义 $f(x) \coloneqq \int_{\mathbb{R}^n} F(\xi) e^{2\pi i x\cdot\xi}\,\mathrm{d}\xi \in C^\infty(\mathbb{R}^n)$，由逆转定理知 $\widehat{f} = F|_{\mathbb{R}^n}$。任取 $|x| > R$ 与任意参数 $t > 0$，令方向向量 $\eta = t \frac{x}{|x|} \in \mathbb{R}^n$。因 $F$ 整且沿水平实方向超多项式衰减，调用第 7 章 Cauchy 围道平移定理将积分路径从 $\mathbb{R}^n$ 平移至 $\mathbb{R}^n + i\eta$：
   
 $$
 \begin{aligned}
@@ -592,7 +592,7 @@ $$
 >
 >   对非零函数，等号成立当且仅当 $f$ 为调制平移高斯波包 $f(x) = c\,e^{2\pi i \xi_0 x} e^{-\alpha(x-x_0)^2}$（$\alpha > 0,\, c \in \mathbb{C}\setminus\{0\}$）。在高维 $\mathbb{R}^n$ 中，相应下界为 $\||x - x_0| f\|_{L^2}\||\xi - \xi_0|\widehat{f}\|_{L^2} \ge \frac{n}{4\pi}\|f\|_{L^2}^2$。
 
-**证明.** 借平移 $x \mapsto x - x_0$ 与调制 $e^{-2\pi i \xi_0 x}$（两者均不改变 $L^2$ 范数），不妨设 $x_0 = \xi_0 = 0$。对 $f \in \mathcal{S}(\mathbb{R})$ 分部积分（无穷远边界项为零）：
+**证明.** 以 $e^{-2\pi i \xi_0 x}f(x+x_0)$ 代替 $f$（不改变 $L^2$ 范数），不妨设 $x_0 = \xi_0 = 0$。对 $f \in \mathcal{S}(\mathbb{R})$ 分部积分（无穷远边界项为零）：
   
 $$
 \begin{aligned}
@@ -653,7 +653,7 @@ def demo_gibbs_vs_fejer() -> None:
         ks = np.arange(1, N + 1, 2)
         sines = np.sin(2.0 * np.pi * np.outer(ks, x))
         S_N = (4.0 / np.pi) * np.sum(sines / ks[:, None], axis=0)
-        w = 1.0 - ks / (N + 1.0)
+        w = 1.0 - ks / N
         sig_N = (4.0 / np.pi) * np.sum((w / ks)[:, None] * sines, axis=0)
         ov_dir = (np.max(S_N) - 1.0) / 2.0
         fmax = np.max(sig_N)
@@ -686,13 +686,13 @@ if __name__ == "__main__":
     demo_heisenberg()
 ```
 
-  **现象解读**：离散 Parseval 误差为 $1.11 \times 10^{-16}$（接近双精度浮点精度）；非整周期采样下矩形窗远端旁瓣为 $-25.7\,\mathrm{dB}$，施加 Hann 窗后降至 $-68.4\,\mathrm{dB}$（光滑度提高 2 阶换取高频 $O(|\xi|^{-3})$ 衰减）。方波在 $N=20, 80, 320$ 阶的 Dirichlet 相对过冲分别为 $0.089907,\, 0.089516,\, 0.089491$，趋近理论极限 $0.089490$（占总跃变高度 $2$ 的 $8.95\%$）；而 Fejér 平均最大值依次为 $0.9708,\, 0.9922,\, 0.9980$，无过冲现象。在时频不确定性实验中，高斯波包取到下界 $0.079577$（比值 $1.0000$），尖顶的 Laplace 波包增至 $1.4182$ 倍，陡边平滑矩形波包为 $2.0740$ 倍。
+  **现象解读**：离散 Parseval 误差为 $1.11 \times 10^{-16}$（接近双精度浮点精度）；非整周期采样下矩形窗远端旁瓣为 $-25.7\,\mathrm{dB}$，施加 Hann 窗后降至 $-68.4\,\mathrm{dB}$（光滑度提高 2 阶换取高频 $O(|\xi|^{-3})$ 衰减）。方波在 $N=20, 80, 320$ 阶的 Dirichlet 相对过冲分别为 $0.089907,\, 0.089516,\, 0.089491$，趋近理论极限 $0.089490$（占总跃变高度 $2$ 的 $8.95\%$）；而 Fejér 平均最大值依次为 $0.9682,\, 0.9920,\, 0.9980$，无过冲现象。在时频不确定性实验中，高斯波包取到下界 $0.079577$（比值 $1.0000$），尖顶的 Laplace 波包增至 $1.4182$ 倍，陡边平滑矩形波包为 $2.0740$ 倍。
 
 ——
 
 > [!NOTE] 多维视角：Fourier 分析的对偶结构与跨章联系
 > - **群对偶视角（直连卷一与第 13 章）**：环面 $\mathbb{T}^n$ 与整格 $\mathbb{Z}^n$、欧氏空间 $\mathbb{R}^n$ 与自身均为局部紧阿贝尔群的 Pontryagin 对偶；Parseval 与 Plancherel 定理分别是紧群与非紧群上的酉特征标展开。
-> - **PDE 与微局部接口（直供第 15–18 章）**：Schwartz 空间与缓增分布把微分算子化为符号乘法；$-\Delta G = \delta$ 的基本解是椭圆正则性与 Green 表示公式的原型，而 Paley–Wiener 指数衰减与不确定性原理正是第 18 章波前集和相空间微局部化的前奏。
+> - **PDE 与微局部接口（直供第 15–18 章）**：Schwartz 空间与缓增分布把微分算子化为符号乘法；$-\Delta G = \delta$ 的基本解是椭圆正则性与 Green 表示公式的原型，而 Paley–Wiener 指数型增长界与不确定性原理正是第 18 章波前集和相空间微局部化的前奏。
 > - **复分析与数论桥梁（衔接第 7–8 章）**：Paley–Wiener 充分性借助复平面围道平移，Poisson 求和导出 Jacobi $\theta$ 函数模变换与 $\zeta(s)$ 对称方程，主值分布的变换则直接导向第 10 章的 Hilbert 变换。
 
 ## 本章习题

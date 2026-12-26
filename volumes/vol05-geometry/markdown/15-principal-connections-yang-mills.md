@@ -50,7 +50,7 @@ $$
 
 其中最后一步用到 $\sigma_p\colon {\mathfrak{g}}\to V_p P$ 为线性映射。 $\blacksquare$
 
-由 $\pi\circ R_g = \pi$ 知 $(R_g)_* V_p P = V_{p\cdot g}P$，故 $VP$ 是 $G$-不变的可积分布，其积分叶正是各条纤维。联络的核心任务是为 $VP$ 选取一个 $G$-不变的光滑补子丛。
+由 $\pi\circ R_g = \pi$ 知 $(R_g)_* V_p P = V_{p\cdot g}P$，故 $VP$ 是 $G$-不变的可积分布，其极大连通积分叶正是各条纤维的连通分支。联络的核心任务是为 $VP$ 选取一个 $G$-不变的光滑补子丛。
 
 > [!NOTE] 定义 15.3（Ehresmann 联络与联络 1-形式）
 > 主 $G$-丛 $\pi\colon P\to M$ 上的一个**Ehresmann 联络**是 $TP$ 的一个光滑子丛（分布）$HP\subset TP$，满足：
@@ -369,7 +369,7 @@ $$
 > \mathrm{d}_A *F_A = 0 \qquad (\text{等价地 } \mathrm{d}_A^* F_A = 0). \tag{15.16}
 > $$
 
-**证明.** 由推论 15.6，$\mathcal{A}(P)$ 上过 $A$ 的任意光滑变分可写为 $A_t = A + t a$，其中 $a\in\Omega^1(M;\operatorname{Ad} P)$。局部展开曲率得
+**证明.** 由推论 15.6，$\mathcal{A}(P)$ 是仿射空间，求一阶变分只需考察直线 $A_t = A + t a$，其中 $a\in\Omega^1(M;\operatorname{Ad} P)$。局部展开曲率得
 
 $$
 F_{A+ta} = \mathrm{d}(A+ta) + \frac{1}{2}[A+ta\wedge A+ta]
@@ -482,7 +482,7 @@ $$
   \mu(E) \coloneqq \frac{\deg_\omega(E)}{\operatorname{rank} E}.
 $$
 
-称 $E$ 为**$\omega$-斜率稳定**（slope-stable），若对 $E$ 的任意非零真凝聚子层 $\mathcal{F}\subset E$（$0<\operatorname{rank}\mathcal{F}<\operatorname{rank} E$）皆满足 $\mu(\mathcal{F}) < \mu(E)$；称 $E$ 为**多稳定**（polystable），若它是若干具有相同斜率的稳定全纯向量丛之直和。另一方面，对 $E$ 上任意 Hermite 纤维度规 $h$，存在唯一与全纯结构（$\mathrm{d}_A^{0,1}=\bar{\partial}_E$）及度规 $h$ 同时相容的 **Chern 联络** $A_h$，其曲率 $F_{A_h}\in\Omega^{1,1}(M;\operatorname{End} E)$。若 $h$ 满足一阶非线性椭圆方程（**Hermite–Einstein** 或 **Hermite Yang–Mills 方程**）
+称 $E$ 为**$\omega$-斜率稳定**（slope-stable），若对 $E$ 的任意非零真凝聚子层 $\mathcal{F}\subset E$（$0<\operatorname{rank}\mathcal{F}<\operatorname{rank} E$）皆满足 $\mu(\mathcal{F}) < \mu(E)$；称 $E$ 为**多稳定**（polystable），若它是若干具有相同斜率的稳定全纯向量丛之直和。另一方面，对 $E$ 上任意 Hermite 纤维度规 $h$，存在唯一与全纯结构（$\mathrm{d}_A^{0,1}=\bar{\partial}_E$）及度规 $h$ 同时相容的 **Chern 联络** $A_h$，其曲率 $F_{A_h}\in\Omega^{1,1}(M;\operatorname{End} E)$。若 $h$ 满足下列关于度规的二阶非线性椭圆方程（**Hermite–Einstein** 或 **Hermite Yang–Mills 方程**）
 
 $$
 i\Lambda_\omega F_{A_h} = \lambda\,\mathrm{id}_E,
@@ -494,7 +494,7 @@ $$
 > [!IMPORTANT] 定理 15.20（Donaldson–Uhlenbeck–Yau（Hitchin–Kobayashi）对应）
 > 设 $(M^{2m},\omega)$ 为紧致 Kähler 流形，$E\to M$ 为全纯向量丛。则 $E$ 容许 Hermite–Einstein 度规，当且仅当 $E$ 是 $\omega$-斜率多稳定的；进一步，当 $E$ 稳定时该度规在正实常数倍意义下唯一。
 
-当 $m=1$（紧 Riemann 曲面 $\Sigma_g$）且 $\deg(E)=0$ 时，$\lambda=0$ 迫使 $F_{A_h}=0$，定理 15.20 退化为经典的**Narasimhan–Seshadri 定理**：零度稳定全纯向量丛与基本群不可约酉表示 $\pi_1(\Sigma_g)\to\mathrm{U}(r)$（平坦酉联络）一一对应。若把四维反自对偶方程沿两个平移不变方向作维数约化至二维 Riemann 曲面 $\Sigma_g$（$g\ge 2$），余下两个规范势分量合并为全纯辅助场，便得 Hitchin 的自对偶方程与 Higgs 丛理论：
+当 $m=1$（紧 Riemann 曲面 $\Sigma_g$）且 $\deg(E)=0$ 时，$\lambda=0$ 迫使 $F_{A_h}=0$，定理 15.20 退化为经典的**Narasimhan–Seshadri 定理**：秩 $r$ 的零度稳定全纯向量丛的同构类与基本群不可约酉表示 $\pi_1(\Sigma_g)\to\mathrm{U}(r)$ 的共轭类一一对应。若把四维反自对偶方程沿两个平移不变方向作维数约化至二维 Riemann 曲面 $\Sigma_g$（$g\ge 2$），余下两个规范势分量合并为全纯辅助场，便得 Hitchin 的自对偶方程与 Higgs 丛理论：
 
 > [!NOTE] 定义 15.21（Higgs 丛与 Hitchin 自对偶方程）
 > 设 $\Sigma_g$ 为亏格 $g\ge 2$ 的紧 Riemann 曲面，$K_{\Sigma_g} = \Lambda^{1,0}T^*\Sigma_g$ 为其典范全纯线丛。
@@ -529,7 +529,7 @@ $$
 
 #### 格点链变量、Wilson 圈不变性与非阿贝尔曲率极限
 
-在间距为 $a = 2\pi/N$ 的二维周期正方格点 $({\mathbb{Z}}/N{\mathbb{Z}})^2$ 上，每条有向边 $(x, x+\hat\mu)$（$\mu\in\{1,2\}$）承载一个群元 $U_\mu(x)\in\mathrm{SU}(2)$。沿单位小方格（plaquette）逆时针绕行一周的离散完整群元为
+在间距为 $a = 2\pi/N$ 的二维周期正方格点 $({\mathbb{Z}}/N{\mathbb{Z}})^2$ 上，每条有向边 $(x, x+\hat\mu)$（$\mu\in\{1,2\}$）承载一个群元 $U_\mu(x)\in\mathrm{SU}(2)$。依照上文水平提升方程，取 $U_\mu(x)$ 表示从 $x+\hat\mu$ 回到 $x$ 的平行移动。按逆时针次序列出单位小方格（plaquette）的四条边，得到相应完整群元的逆
 
 $$
 W_\square(x) \coloneqq U_1(x)\, U_2(x+\hat 1)\, U_1(x+\hat 2)^\dagger\, U_2(x)^\dagger \in \mathrm{SU}(2),
@@ -544,7 +544,7 @@ W_\square(x) = \exp\bigl(a^2 F_{12}(x_c) + O(a^3)\bigr), \quad
   F_{12} = \partial_1 A_2 - \partial_2 A_1 + [A_1, A_2],
 $$
 
-于是 $\frac{1}{a^2}\log W_\square(x)$ 以 $O(a)$ 阶逼近完整非阿贝尔曲率 $F_{12}(x_c)$（若漏掉交换子 $[A_1,A_2]$ 则产生 $O(1)$ 恒定误差）；而取迹消去基点平移的 $O(a^3)$ 换位项后，规范不变密度 $\frac{1}{a^4}(1 - \frac{1}{2}\Re\operatorname{tr} W_\square)$ 与重标作用量 $\frac{1}{a^2}S_W$ 以精确二阶 $O(a^2)$ 收敛至 $-\frac{1}{4}\int_{T^2}\operatorname{tr}(F_{12}^2)\,\mathrm{d} x\,\mathrm{d} y = \frac{1}{2}\mathcal{YM}(A)$（二维时 $|F_A|^2 = -\operatorname{tr}(F_{12}^2)$，故按定义式 (15.15) 有 $\mathcal{YM}(A) = -\frac{1}{2}\int_{T^2}\operatorname{tr}(F_{12}^2)\,\mathrm{d} x\,\mathrm{d} y$；Wilson 作用量的标准归一化恰差因子 $\frac{1}{2}$）。
+于是 $\frac{1}{a^2}\log W_\square(x)$ 以 $O(a)$ 阶逼近完整非阿贝尔曲率 $F_{12}(x_c)$（若漏掉交换子 $[A_1,A_2]$ 则产生 $O(1)$ 恒定误差）；而取迹消去基点平移的 $O(a^3)$ 换位项后，规范不变密度 $\frac{1}{a^4}(1 - \frac{1}{2}\Re\operatorname{tr} W_\square)$ 与重标作用量 $\frac{1}{a^2}S_W$ 分别以 $O(a^2)$ 阶收敛至 $-\frac{1}{4}\operatorname{tr}(F_{12}(x_c)^2)$ 与 $-\frac{1}{4}\int_{T^2}\operatorname{tr}(F_{12}^2)\,\mathrm{d} x\,\mathrm{d} y = \frac{1}{2}\mathcal{YM}(A)$（二维时 $|F_A|^2 = -\operatorname{tr}(F_{12}^2)$，故按定义式 (15.15) 有 $\mathcal{YM}(A) = -\frac{1}{2}\int_{T^2}\operatorname{tr}(F_{12}^2)\,\mathrm{d} x\,\mathrm{d} y$；Wilson 作用量的标准归一化恰差因子 $\frac{1}{2}$）。
 
 ——
 
@@ -646,7 +646,7 @@ for N in [8, 16, 32, 64]:
 2. **15.2** **[基础]**  考察 Hopf 纤维化 $\pi\colon S^3\to {\mathbb{CP}}^1 = S^2$（$S^3 = \{(z_1,z_2)\in{\mathbb{C}}^2 \mid |z_1|^2+|z_2|^2=1\}$，$\mathrm{U}(1)$ 经右乘 $(z_1,z_2)\cdot e^{i\theta} = (z_1e^{i\theta}, z_2e^{i\theta})$ 作用）。验证 $\omega \coloneqq \bar z_1\mathrm{d} z_1 + \bar z_2\mathrm{d} z_2$ 是 $S^3$ 上的 ${\mathfrak{u}}(1)$-值（纯虚）联络 1-形式；在两个标准仿射开集 $U_0=\{z_1\neq 0\}$ 与 $U_1=\{z_2\neq 0\}$ 上用归一化截面求局部规范势 $A_0, A_1$，验证变换律，并计算曲率 $F$ 及通量积分 $\frac{i}{2\pi}\int_{S^2} F$。
 3. **15.3** **[进阶]**  设 $\omega$ 是主 $G$-丛 $P\to M$ 上的联络，$\mathrm{d}_A\colon \Omega^k(M;\operatorname{Ad} P)\to \Omega^{k+1}(M;\operatorname{Ad} P)$ 为伴随丛上的外协变微分。证明对任意 $\eta\in\Omega^k(M;\operatorname{Ad} P)$ 成立 Ricci 型恒等式 $\mathrm{d}_A^2\eta = [F_A\wedge \eta]$；由此说明当联络平坦（$F_A=0$）时 $(\Omega^\bullet(M;\operatorname{Ad} P), \mathrm{d}_A)$ 构成上链复形，且当 ${\mathfrak{g}}$ 的中心平凡（如半单李群）时该条件亦必要。
 4. **15.4** **[进阶]**  证明在定向四维黎曼流形 $(M^4, g)$ 上，对任意正光滑函数 $e^{2f}$，共形度量 $\tilde g = e^{2f}g$ 诱导的 Hodge 星算子在 2-形式上满足 $\tilde * = *$；由此推出 Yang–Mills 泛函 $\mathcal{YM}(A)$ 及瞬子方程 $F_A = \pm *F_A$ 在四维共形变换下严格不变，并利用球极投影说明例 15.19 中的 BPST 1-瞬子在标准圆球面 $S^4$ 上亦为光滑自对偶瞬子。
-5. **15.5** **[挑战]**  设 $(M^4, g)$ 为闭定向四维黎曼流形，$A\in\mathcal{A}(P)$ 为反自对偶瞬子（$F_A^+ = 0$）。定义线性化算子 $\mathrm{d}_A^+\colon \Omega^1(M;\operatorname{Ad} P)\to \Omega^2_+(M;\operatorname{Ad} P)$ 为 $\mathrm{d}_A^+ a \coloneqq (\mathrm{d}_A a)^+ = \frac{1}{2}(1+*)\mathrm{d}_A a$。证明：
+5. **15.5** **[挑战]**  设 $(M^4, g)$ 为闭定向四维黎曼流形，$P\to M$ 为主 $\mathrm{SU}(n)$-丛，$A\in\mathcal{A}(P)$ 为反自对偶瞬子（$F_A^+ = 0$）。定义线性化算子 $\mathrm{d}_A^+\colon \Omega^1(M;\operatorname{Ad} P)\to \Omega^2_+(M;\operatorname{Ad} P)$ 为 $\mathrm{d}_A^+ a \coloneqq (\mathrm{d}_A a)^+ = \frac{1}{2}(1+*)\mathrm{d}_A a$。证明：
   (a) $\mathrm{d}_A^+ a = 0$ 恰是 $F_{A+ta}^+ = 0$ 在 $t=0$ 处的一阶线性化方程；
-  (b) $\Omega^0(M;\operatorname{Ad} P) \xrightarrow{\mathrm{d}_A} \Omega^1(M;\operatorname{Ad} P) \xrightarrow{\mathrm{d}_A^+} \Omega^2_+(M;\operatorname{Ad} P)$ 构成椭圆上链复形，即 $\mathrm{d}_A^+\circ \mathrm{d}_A = 0$；并说明当 $A$ 不可约且无障碍——即 $H^0_A \coloneqq \ker\mathrm{d}_A = 0$ 且 $H^2_A \coloneqq \operatorname{coker}\mathrm{d}_A^+ = 0$——时，商空间 $H^1_A \coloneqq \ker\mathrm{d}_A^+ / \operatorname{im}\mathrm{d}_A$ 恰为瞬子模空间 $\mathcal{M}_{\mathrm{ASD}}$ 在光滑正则点 $[A]$ 处的切空间。
+  (b) $\Omega^0(M;\operatorname{Ad} P) \xrightarrow{\mathrm{d}_A} \Omega^1(M;\operatorname{Ad} P) \xrightarrow{\mathrm{d}_A^+} \Omega^2_+(M;\operatorname{Ad} P)$ 构成椭圆上链复形，即 $\mathrm{d}_A^+\circ \mathrm{d}_A = 0$ 且对每个非零余切向量，主符号序列正合；并说明当 $A$ 不可约且无障碍——即 $H^0_A \coloneqq \ker\mathrm{d}_A = 0$ 且 $H^2_A \coloneqq \operatorname{coker}\mathrm{d}_A^+ = 0$——时，商空间 $H^1_A \coloneqq \ker\mathrm{d}_A^+ / \operatorname{im}\mathrm{d}_A$ 恰为瞬子模空间 $\mathcal{M}_{\mathrm{ASD}}$ 在光滑正则点 $[A]$ 处的切空间。
 6. **15.6** **[编程]**  编写纯 `numpy`/`scipy` 程序数值验证例 15.19 中 ${\mathbb{R}}^4$ 上 BPST 1-瞬子（$\lambda = 1$）的性质：(a) 用中心有限差分计算非阿贝尔曲率 $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$，在采样点验证自对偶误差 $\|F - *F\|_\infty < 10^{-8}$ 及与解析模方 $48/(r^2+1)^4$ 的吻合度，同时对比删去 $[A_\mu, A_\nu]$ 后自对偶性的破坏；(b) 利用 $\mathrm{SO}(4)$ 径向对称性与 `scipy.integrate.quad` 数值积分计算 $\mathcal{YM}(A)$ 与拓扑荷 $k = -\frac{1}{8\pi^2}\int_{{\mathbb{R}}^4}\operatorname{tr}(F\wedge F)$，验证 $\mathcal{YM}(A) = 4\pi^2$ 与 $k = 1$（误差 $< 10^{-8}$）。

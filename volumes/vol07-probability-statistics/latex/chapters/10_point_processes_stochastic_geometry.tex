@@ -4,7 +4,7 @@
 \chapter{点过程、行列式点过程（DPP）与随机几何}\label{ch:10}
 
 \begin{intuition}[空间随机构型：从无记忆散点到排斥超均匀与几何覆盖相变]
-在二维平面半径为 $R$ 的圆盘 $B_R$ 内随机撒布单位面积密度为 $1/\pi$ 的散点（期望点数均为 $R^2$），不同交互机制会导致截然不同的宏观涨落与空间结构。若采用完全无记忆的齐次 Poisson 点过程，各不相交区域点数相互独立，圆盘内点数方差严格等于均值 $\Var(N(B_R)) = R^2 \propto \operatorname{Area}(B_R)$，微观上随机出现明显的团簇与空洞；若改取复 Ginibre 随机矩阵特征值或投影行列式点过程（DPP），粒子间呈费米子式短程排斥（对相关函数 $g(r) = 1 - e^{-r^2} \to 0$），内部涨落几乎完全抵消，唯有半径 $O(1)$ 的圆周边界薄层贡献随机性，使点数方差骤降至边界周长阶 $\Var(N(B_R)) \sim R/\sqrt{\pi} \propto |\partial B_R|$，呈现显著的超均匀性；相反，若采用积和式点过程（PPP），粒子呈玻色子式正相关聚束（$g(0)=2$），方差反而高于同强度 Poisson 过程。
+在二维平面半径为 $R$ 的圆盘 $B_R$ 内随机撒布单位面积密度为 $1/\pi$ 的散点（期望点数均为 $R^2$），不同交互机制会导致截然不同的宏观涨落与空间结构。若采用完全无记忆的齐次 Poisson 点过程，各不相交区域点数相互独立，圆盘内点数方差严格等于均值 $\Var(N(B_R)) = R^2 \propto \operatorname{Area}(B_R)$，微观上随机出现明显的团簇与空洞；若改取无限复 Ginibre 行列式点过程（DPP），粒子间呈费米子式短程排斥（对相关函数 $g(r) = 1 - e^{-r^2} \to 0$），内部涨落几乎完全抵消，唯有半径 $O(1)$ 的圆周边界薄层贡献随机性，使点数方差骤降至边界周长阶 $\Var(N(B_R)) \sim R/\sqrt{\pi} \propto |\partial B_R|$，呈现显著的超均匀性；相反，若采用积和式点过程（PPP），粒子呈玻色子式正相关聚束（$g(0)=2$），方差反而高于同强度 Poisson 过程。
 
 本章将随机变量推广至随机计数测度与空间随机几何对象，沿三条主线展开：
 \begin{enumerate}
@@ -52,7 +52,7 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
     = \exp\!\left(-\int_E \bigl(1 - e^{-f(x)}\bigr)\,\Lambda(\dd x)\right).
   \end{equation}
   特别地，$\mathrm{PPP}(\Lambda)$ 的 $k$-阶阶乘矩测度恰为乘积测度 $\alpha^{(k)} = \Lambda^{\otimes k}$。
-  \item \textbf{R\'enyi 唯一性与刻画定理}：设 $\mathcal{U}$ 为由 $E$ 的一个可数相对紧开基（如 $\R^d$ 上的有理二进开立方体）经有限并生成的集族。若 $\Phi_1,\Phi_2$ 均为简单点过程，且对一切 $U\in\mathcal{U}$ 有 $\Prob(\Phi_1(U)=0)=\Prob(\Phi_2(U)=0)$，则 $\Phi_1\stackrel{d}{=}\Phi_2$。由此，若简单点过程 $\Phi$ 对一切 $U\in\mathcal{U}$ 满足 $\Prob(\Phi(U)=0)=e^{-\Lambda(U)}$（$\Lambda$ 无原子局部有限），则必有 $\Phi\sim\mathrm{PPP}(\Lambda)$。
+  \item \textbf{R\'enyi 唯一性与刻画定理}：设 $\mathcal{U}$ 为由 $E$ 的一个可数相对紧开基（如 $\R^d$ 上的中心坐标与边长均为有理数的开立方体）经有限并生成的集族。若 $\Phi_1,\Phi_2$ 均为简单点过程，且对一切 $U\in\mathcal{U}$ 有 $\Prob(\Phi_1(U)=0)=\Prob(\Phi_2(U)=0)$，则 $\Phi_1\stackrel{d}{=}\Phi_2$。由此，若简单点过程 $\Phi$ 对一切 $U\in\mathcal{U}$ 满足 $\Prob(\Phi(U)=0)=e^{-\Lambda(U)}$（$\Lambda$ 无原子局部有限），则必有 $\Phi\sim\mathrm{PPP}(\Lambda)$。
 \end{enumerate}
 \end{theorem}
 
@@ -154,7 +154,7 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
   \qquad D_{x,y}^2 F \coloneqq D_x(D_y F).
 \]
 \begin{enumerate}
-  \item \textbf{混沌分解与 Poincar\'e 不等式}：任意 $F\in L^2(\Prob)$ 具有正交 Wiener--It\^o 混沌展开 $F = \E[F] + \sum_{n=1}^\infty I_n(f_n)$，其中 $I_n$ 为关于 $\widehat{\Phi}^{\otimes n}$ 的 $n$ 重随机积分，对称核由 Stroock 公式 $f_n(x_1,\dots,x_n) = \frac{1}{n!}\E[D^n_{x_1,\dots,x_n} F]$ 唯一确定。若 $F\in\dom(D)$（即 $\E[\int_E (D_x F)^2\,\Lambda(\dd x)]<\infty$），则成立 \textbf{Poisson Poincar\'e 不等式}：
+  \item \textbf{混沌分解与 Poincar\'e 不等式}：任意 $F\in L^2(\Prob)$ 具有正交 Wiener--It\^o 混沌展开 $F = \E[F] + \sum_{n=1}^\infty I_n(f_n)$，其中 $I_n$ 为关于 $\widehat{\Phi}$ 的 $n$ 重随机积分（先在去除重合坐标的简单核上定义，再依均方延拓），对称核由 Stroock 公式 $f_n(x_1,\dots,x_n) = \frac{1}{n!}\E[D^n_{x_1,\dots,x_n} F]$ 唯一确定。若 $F\in\dom(D)$（即 $\E[\int_E (D_x F)^2\,\Lambda(\dd x)]<\infty$），则成立 \textbf{Poisson Poincar\'e 不等式}：
   \[
     \Var(F)
     = \sum_{n=1}^\infty n!\,\|f_n\|_{L^2(\Lambda^{\otimes n})}^2
@@ -171,7 +171,7 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
 \end{proposition}
 
 \begin{proof}[证明要点]
-对 $1$-Lipschitz 测试函数 $h:\R\to\R$，解 Stein 微分方程 $g'(w) - w g(w) = h(w) - \E[h(Z)]$，其唯一有界解满足 $\|g'\|_\infty\le 1$ 与 $\|g''\|_\infty\le 2$。由 Mecke 公式与 Wiener--It\^o 混沌正交性可建立分部积分恒等式 $\E[Fg(F)] = \E[\langle D g(F), -DL^{-1}F\rangle_{L^2(\Lambda)}]$。将差分 $D_x g(F) = g(F+D_x F) - g(F)$ 作二阶 Taylor 展开 $g'(F)D_x F + R_x$（余项满足 $|R_x|\le \frac{1}{2}\|g''\|_\infty (D_x F)^2 \le (D_x F)^2$），代入 $\E[h(F)-h(Z)] = \E[g'(F) - Fg(F)]$ 并对一切 $1$-Lipschitz 函数取上确界即得 \eqref{eq:ch10-ms-bound}。当 $F$ 仅依赖局域点相互作用（即二阶差分 $D_{x,y}^2 F$ 仅在 $x,y$ 邻近时非零）时，借助 Mehler 表示将 \eqref{eq:ch10-ms-bound} 进一步化为 $D_x F$ 与 $D_{x,y}^2 F$ 的纯四阶矩积，可一步导出随机几何统计量的 $O(|W|^{-1/2})$ 定量中心极限定理。
+对 $1$-Lipschitz 测试函数 $h:\R\to\R$，解 Stein 微分方程 $g'(w) - w g(w) = h(w) - \E[h(Z)]$，其唯一有界解满足 $\|g'\|_\infty\le 1$ 与 $\|g''\|_\infty\le 2$。由 Mecke 公式与 Wiener--It\^o 混沌正交性可建立分部积分恒等式 $\E[Fg(F)] = \E[\langle D g(F), -DL^{-1}F\rangle_{L^2(\Lambda)}]$。将差分 $D_x g(F) = g(F+D_x F) - g(F)$ 作二阶 Taylor 展开 $g'(F)D_x F + R_x$（余项满足 $|R_x|\le \frac{1}{2}\|g''\|_\infty (D_x F)^2 \le (D_x F)^2$），代入 $\E[h(F)-h(Z)] = \E[g'(F) - Fg(F)]$ 并对一切 $1$-Lipschitz 函数取上确界即得 \eqref{eq:ch10-ms-bound}。对齐次 Poisson 过程，若窗口 $W$ 内未标准化的统计量只依赖固定半径内的点，一、二阶差分的四阶矩一致有界且方差与 $|W|$ 同阶，则可结合 Mehler 表示得到 $O(|W|^{-1/2})$ 的正态逼近界。
 \end{proof}
 
 % ----------------------------------------------------------------------------
@@ -197,7 +197,7 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
 式 \eqref{eq:ch10-pair-corr} 直观揭示了排斥性：只要 $K$ 连续且 $K(x,x)>0$，就有 $g(x,x)=0$，说明两点在极近距离共现的概率远低于同强度 Poisson 过程（后者恒有 $g\equiv 1$）。并非任意核都能诱导合法点过程；下面的基础定理给出自伴核存在 DPP 的完整谱判据。
 
 \begin{theorem}[Macchi--Soshnikov 存在唯一性定理与投影混合分解]\label{thm:ch10-macchi-soshnikov}\idxtarget{idx:ch10-macchi-soshnikov}
-设 $\mathcal{K}$ 为 $L^2(E,\mu)$ 上的局部迹类自伴积分算子，具核函数 $K(x,y)$（即对任意有界 Borel 集 $B\in\mathcal{B}_b(E)$，截断算子 $\mathcal{K}_B \coloneqq \mathbf{1}_B\mathcal{K}\mathbf{1}_B$ 为迹类）。
+设 $\mathcal{K}$ 为 $L^2(E,\mu)$ 上的局部迹类自伴积分算子，具核函数 $K(x,y)$（即对任意有界 Borel 集 $B\in\mathcal{B}_b(E)$，截断算子 $\mathcal{K}_B \coloneqq \mathbf{1}_B\mathcal{K}\mathbf{1}_B$ 为迹类）。取与局部谱展开相容的核版本，使 $\int_B K(x,x)\,\mu(\dd x)=\Tr(\mathcal{K}_B)$ 对每个这样的 $B$ 成立。
 \begin{enumerate}
   \item \textbf{充要存在性与唯一性}：存在以 $K$ 为核的 DPP $\Phi$ 当且仅当算子谱完全落于 $[0,1]$，即 $0 \preceq \mathcal{K} \preceq I$；且分布由 $K$ 唯一确定。
   \item \textbf{点数分布与投影混合}：对任意有界集 $B\in\mathcal{B}_b(E)$，设 $\mathcal{K}_B$ 的非零特征值为 $\{\lambda_j\}_{j\ge 1}\subseteq (0,1]$，则计点数 $\Phi(B)$ 与独立 Bernoulli 随机变量之和同分布：
@@ -246,10 +246,10 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
 \end{equation}
 比较 $\prod_{i\in A}(z_i-1)$ 系数即证 $\Prob(A\subseteq\Phi)=\det(K_A)$，且同时直接读出 $|\Phi| = \rank(P_\xi) = \sum_{j=1}^N \xi_j$。
 
-对一般局部紧空间 $(E,\mu)$，当 $\mathcal{K}_B$ 为迹类时其空隙概率与 Laplace 泛函由 Fredholm 行列式 $\mathcal{L}_\Phi(f) = \det\bigl(I - \sqrt{1-e^{-f}}\,\mathcal{K}\sqrt{1-e^{-f}}\bigr)$ 唯一决定，沿递增紧集序列 $B_m\uparrow E$ 利用 Kolmogorov 扩张定理即可由有限秩投影混合构造全局分布。(3) 中协方差公式直接由 $\E[\Phi(A)\Phi(B)] = \int_A\int_B \rho_2(x,y)\,\mu(\dd x)\,\mu(\dd y)$ 减去 $\E[\Phi(A)]\E[\Phi(B)]$ 得出。
+对一般局部紧空间 $(E,\mu)$，当 $\mathcal{K}_B$ 为迹类且 $f$ 支撑于 $B$ 时，局部过程的 Laplace 泛函由 Fredholm 行列式 $\mathcal{L}_\Phi(f) = \det\bigl(I - \sqrt{1-e^{-f}}\,\mathcal{K}\sqrt{1-e^{-f}}\bigr)$ 唯一决定，沿递增紧集序列 $B_m\uparrow E$ 利用 Kolmogorov 扩张定理即可由有限秩投影混合构造全局分布。(3) 中协方差公式直接由 $\E[\Phi(A)\Phi(B)] = \int_A\int_B \rho_2(x,y)\,\mu(\dd x)\,\mu(\dd y)$ 减去 $\E[\Phi(A)]\E[\Phi(B)]$ 得出。
 \end{proof}
 
-当核 $\mathcal{K}$ 为正交投影算子时，DPP 的粒子排斥导致大尺度计数涨落从“体积律”坍缩至“边界律”，这正是统计物理与随机几何中的超均匀性现象。
+对投影 DPP，区域内部的方差项恰好抵消。剩余涨落由区域内外的关联决定，因而依赖核的空间衰减速度。
 
 \begin{proposition}[投影 DPP 边界方差公式与超均匀性]\label{prop:ch10-hyperuniformity}\idxtarget{idx:ch10-hyperuniformity}
 设 $\Phi$ 为自伴 DPP，核为 $K$。对任意 $A\in\mathcal{B}_b(E)$，成立方差恒等式
@@ -263,7 +263,7 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
   \Var\bigl(\Phi(A)\bigr)
   = \int_A \int_{A^c} |K(x,y)|^2\,\mu(\dd x)\,\mu(\dd y).
 \]
-在 $\R^d$ 上，若平稳点过程满足 $\Var(\Phi(B_R)) / \mathrm{Vol}_d(B_R) \to 0$（$R\to\infty$，等价于静态结构因子 $S(k)\to 0$ 当 $k\to 0$），称其具\term{超均匀性}（hyperuniformity）。对无限二维复 Ginibre 过程（核 $K_\infty(z,w)=\frac{1}{\pi}e^{-(|z|^2+|w|^2)/2 + z\bar{w}}$），圆盘 $B_R=\{|z|\le R\}$ 内点数满足 $\E[\Phi(B_R)]=R^2$ 且
+在 $\R^d$ 上，若平稳点过程满足 $\Var(\Phi(B_R)) / \mathrm{Vol}_d(B_R) \to 0$（$R\to\infty$，若有可积的截断对相关函数，则等价于静态结构因子 $S(k)\to 0$ 当 $k\to 0$），称其具\term{超均匀性}（hyperuniformity）。对无限二维复 Ginibre 过程（核 $K_\infty(z,w)=\frac{1}{\pi}e^{-(|z|^2+|w|^2)/2 + z\bar{w}}$），圆盘 $B_R=\{|z|\le R\}$ 内点数满足 $\E[\Phi(B_R)]=R^2$ 且
 \begin{equation}\label{eq:ch10-ginibre-var}
   \Var\bigl(\Phi(B_R)\bigr)
   \sim \frac{R}{\sqrt{\pi}}
@@ -317,7 +317,7 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
     = \frac{e^{i(n-1)(\theta-\phi)/2}}{2\pi}\cdot
       \frac{\sin\bigl(n(\theta-\phi)/2\bigr)}{\sin\bigl((\theta-\phi)/2\bigr)}
   \end{equation}
-  为核的 DPP。经微观缩放 $\theta_j = 2\pi x_j/n$ 后，重标度核与正弦核 $K_{\sin}(x,y)=\frac{\sin(\pi(x-y))}{\pi(x-y)}$ 仅差不改变行列式的规范相位因子 $e^{i\pi(x-y)}$，从而点过程收敛至 $K_{\sin}$ 对应的 DPP；更一般地，形如 $p_n(x)\propto \prod_{j<k}(x_j-x_k)^2\prod_j w(x_j)$ 的 $\beta=2$ 随机矩阵（如 GUE）均是以正交多项式 Christoffel--Darboux 核为核的投影 DPP（直连第~11 章）。
+  为核的 DPP。经微观缩放 $\theta_j = 2\pi x_j/n$ 后，重标度核的极限与正弦核 $K_{\sin}(x,y)=\frac{\sin(\pi(x-y))}{\pi(x-y)}$ 仅差不改变行列式的规范相位因子 $e^{i\pi(x-y)}$，从而点过程收敛至 $K_{\sin}$ 对应的 DPP；更一般地，形如 $p_n(x)\propto \prod_{j<k}(x_j-x_k)^2\prod_j w(x_j)$ 的 $\beta=2$ 随机矩阵（如 GUE）均是以正交多项式 Christoffel--Darboux 核为核的投影 DPP（直连第~11 章）。
 \end{enumerate}
 \end{theorem}
 
@@ -333,11 +333,11 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
 
 (2) 经复 Schur 分解 $G=U(\diag(z)+T)U^*$ 并积分出严格上三角矩阵 $T$ 后，特征值联合密度为 $p_n(z)\propto \prod_{j<k}|z_j-z_k|^2\prod_{j=1}^n e^{-|z_j|^2}$。取 $L^2(\C,\dd^2 z)$ 标准正交系 $\psi_j(z) = \frac{z^j}{\sqrt{\pi j!}}e^{-|z|^2/2}$（$j=0,\dots,n-1$），利用 Vandermonde 行列式可得 $p_n(z) = \frac{1}{n!}\det(K_n^{\mathrm{Gin}}(z_j,z_k))_{j,k=1}^n$（详见习题~\ref{ex:ch10-3}），再由引理~\ref{lem:ch10-gaudin} 即得 DPP 结构。边缘剖面直接由 $\frac{1}{n}\cdot n K_n^{\mathrm{Gin}}(\sqrt{n}w,\sqrt{n}w) = \frac{1}{\pi}\Prob(\mathrm{Poisson}(n|w|^2)<n)$ 结合中心极限定理在 $|w|=1+t/\sqrt{n}$ 处化为 $\frac{1}{\pi}\Phi(-2t) = \frac{1}{2\pi}\operatorname{erfc}(\sqrt{2}\,t)$。
 
-(3) 由 Weyl 积分公式，$U(n)$ 特征角联合密度为 $p_n(\theta) = \frac{1}{(2\pi)^n n!}\prod_{j<k}|e^{i\theta_j}-e^{i\theta_k}|^2$。取 $[0,2\pi)$ 上标准正交 Fourier 基 $\psi_j(\theta) = \frac{1}{\sqrt{2\pi}}e^{ij\theta}$（$0\le j\le n-1$），同样由 Vandermonde 恒等式与引理~\ref{lem:ch10-gaudin} 即得核 \eqref{eq:ch10-cue-kernel}。对一般权函数 $w(x)$ 上的正交多项式 $\{p_j\}_{j=0}^{n-1}$，因 $\det(x_k^{j-1})$ 与 $\det(p_{j-1}(x_k))$ 仅差常数倍，同样推出 $K_n(x,y) = \sqrt{w(x)w(y)}\sum_{j=0}^{n-1} p_j(x)p_j(y)$。
+(3) 由 Weyl 积分公式，$U(n)$ 特征角联合密度为 $p_n(\theta) = \frac{1}{(2\pi)^n n!}\prod_{j<k}|e^{i\theta_j}-e^{i\theta_k}|^2$。取 $[0,2\pi)$ 上标准正交 Fourier 基 $\psi_j(\theta) = \frac{1}{\sqrt{2\pi}}e^{ij\theta}$（$0\le j\le n-1$），同样由 Vandermonde 恒等式与引理~\ref{lem:ch10-gaudin} 即得核 \eqref{eq:ch10-cue-kernel}。令 $u=x-y$，重标度核为 $e^{i\pi(1-1/n)u}\sin(\pi u)/(n\sin(\pi u/n))$，在紧集上一致收敛至 $e^{i\pi u}K_{\sin}(x,y)$。对一般权函数 $w(x)$ 上的正交多项式 $\{p_j\}_{j=0}^{n-1}$，因 $\det(x_k^{j-1})$ 与 $\det(p_{j-1}(x_k))$ 仅差常数倍，同样推出 $K_n(x,y) = \sqrt{w(x)w(y)}\sum_{j=0}^{n-1} p_j(x)p_j(y)$。
 \end{proof}
 
 \begin{example}[积和式点过程（PPP）与玻色聚束正相关]\label{ex:ch10-permanental}
-将行列式 $\det(A) = \sum_{\sigma}\operatorname{sgn}(\sigma)\prod_i A_{i,\sigma(i)}$ 改为去符号的\term{积和式}（permanent）$\operatorname{per}(A)\coloneqq \sum_{\sigma\in S_k}\prod_{i=1}^k A_{i,\sigma(i)}$，可得与 DPP 完全对偶的\term{积和式点过程}（permanental point process）：其 $k$-阶相关函数为 $\rho_k(x_1,\dots,x_k) = \operatorname{per}(K(x_i,x_j))_{i,j=1}^k$。与 Macchi--Soshnikov 定理形成鲜明对比，积和式点过程只需核满足半正定 $K\succeq 0$（无需 $K\preceq I$）即可存在：取协方差为 $\E[Z(x)\overline{Z(y)}]=K(x,y)$ 的中心复高斯随机场 $Z(x)$，以随机强度 $|Z(x)|^2\mu(\dd x)$ 构造 Cox 过程 $\Phi$，由复高斯 Wick 定理立得
+将行列式 $\det(A) = \sum_{\sigma}\operatorname{sgn}(\sigma)\prod_i A_{i,\sigma(i)}$ 改为去符号的\term{积和式}（permanent）$\operatorname{per}(A)\coloneqq \sum_{\sigma\in S_k}\prod_{i=1}^k A_{i,\sigma(i)}$，可得与 DPP 完全对偶的\term{积和式点过程}（permanental point process）：其 $k$-阶相关函数为 $\rho_k(x_1,\dots,x_k) = \operatorname{per}(K(x_i,x_j))_{i,j=1}^k$。与 Macchi--Soshnikov 定理形成鲜明对比，积和式点过程可由局部迹类正半定核 $K$ 构造，无需上界 $K\preceq I$：取协方差为 $\E[Z(x)\overline{Z(y)}]=K(x,y)$ 的圆对称中心复高斯随机场 $Z(x)$，以随机强度 $|Z(x)|^2\mu(\dd x)$ 构造 Cox 过程 $\Phi$，由复高斯 Wick 定理立得
 \[
   \rho_k(x_1,\dots,x_k)
   = \E\!\left[\prod_{i=1}^k |Z(x_i)|^2\right]
@@ -348,7 +348,7 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
 \end{example}
 
 \begin{pitfall}[DPP 核谱界误区与超均匀性在独立稀疏化下的脆弱性]
-在构造与应用 DPP 时须谨防两类典型错误：(1) \textbf{遗漏上界条件 $K\preceq I$}：任意半正定核 $K\succeq 0$ 可定义积和式点过程或高斯过程协方差，却未必定义合法 DPP——一旦 $K$ 存在特征值 $\lambda>1$，则补过程核 $I-K$ 失去半正定性，无法避免负概率，唯有先通过 $K=L(I+L)^{-1}$ 变换（$L$-系综）才能将任意 $L\succeq 0$ 映射至 $[0,1]$ 谱区间；(2) \textbf{误以为超均匀性对随机丢失鲁棒}：若对二维超均匀 Ginibre 过程 $\Phi$ 的每个点独立以概率 $p\in(0,1)$ 保留（独立 $p$-稀疏化 $\Phi_p$），由全方差公式立得
+在构造与应用 DPP 时须谨防两类典型错误：(1) \textbf{遗漏上界条件 $K\preceq I$}：有限集上任意半正定核 $K\succeq 0$ 可定义积和式点过程或高斯过程协方差，却未必定义合法 DPP——一旦 $K$ 存在特征值 $\lambda>1$，则补过程核 $I-K$ 失去半正定性，无法避免负概率，例如通过 $K=L(I+L)^{-1}$ 变换（$L$-系综）可将任意 $L\succeq 0$ 映射至 $[0,1]$ 谱区间；(2) \textbf{误以为超均匀性对随机丢失鲁棒}：若对二维超均匀 Ginibre 过程 $\Phi$ 的每个点独立以概率 $p\in(0,1)$ 保留（独立 $p$-稀疏化 $\Phi_p$），由全方差公式立得
 \[
   \Var\bigl(\Phi_p(B_R)\bigr)
   = p^2\Var\bigl(\Phi(B_R)\bigr) + p(1-p)\E\bigl[\Phi(B_R)\bigr]
@@ -413,7 +413,7 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
 每条边被两胞腔共享，故典型胞腔平均周长为 $\E[\operatorname{Per}(C_0)] = 2L_A/\lambda = 4/\sqrt{\lambda}$。
 \end{proof}
 
-若将点过程移至超平面参数空间，便得到与经典积分几何直接对接的 Poisson 超平面过程。在 $\R^d$ 中，几乎每个超平面（除与 $e_d$ 平行者外）可由法向 $u\in S_+^{d-1}$（开上半单位球面 $\{u\in S^{d-1}:u_d>0\}$，赋归一化均匀概率测度 $\widetilde{\sigma}_{d-1}$）与有向距离 $p\in\R$ 唯一表示为 $H(p,u)\coloneqq \{x\in\R^d : \langle x,u\rangle = p\}$。称 $\R\times S_+^{d-1}$ 上强度测度为 $\Lambda(\dd p\,\dd u) = \gamma\,\dd p\,\widetilde{\sigma}_{d-1}(\dd u)$（$\gamma>0$）的 Poisson 点过程 $\mathcal{H}$ 为平稳各向同性\term{Poisson 超平面过程}（Poisson hyperplane process），其单位体积内超平面总 $(d-1)$-维面积恰为 $\gamma$。
+若将点过程移至超平面参数空间，便得到与经典积分几何直接对接的 Poisson 超平面过程。在 $\R^d$ 中，几乎每个超平面（除与 $e_d$ 平行者外）可由法向 $u\in S_+^{d-1}$（开上半单位球面 $\{u\in S^{d-1}:u_d>0\}$，赋归一化均匀概率测度 $\widetilde{\sigma}_{d-1}$）与有向距离 $p\in\R$ 唯一表示为 $H(p,u)\coloneqq \{x\in\R^d : \langle x,u\rangle = p\}$。称 $\R\times S_+^{d-1}$ 上强度测度为 $\Lambda(\dd p\,\dd u) = \gamma\,\dd p\,\widetilde{\sigma}_{d-1}(\dd u)$（$\gamma>0$）的 Poisson 点过程 $\mathcal{H}$ 为平稳各向同性\term{Poisson 超平面过程}（Poisson hyperplane process），其单位体积内超平面总 $(d-1)$-维面积的期望为 $\gamma$。
 
 \begin{proposition}[Poisson 超平面相交公式、Cauchy--Crofton 公式与 Buffon 投针]\label{prop:ch10-crofton}\idxtarget{idx:ch10-crofton}
 设 $\mathcal{H}$ 为 $\R^d$ 上强度 $\gamma>0$ 的平稳各向同性 Poisson 超平面过程，$\kappa_m \coloneqq \pi^{m/2}/\Gamma(m/2+1)$ 为 $m$ 维单位球体积。
@@ -434,7 +434,7 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
 (2) 先对长度 $L$ 的线段 $S=[0, Le_1]$ 计算：其宽度 $b(S,u)=L|u_1|$。由于单位球面 $S^{d-1}$ 面积为 $d\kappa_d$，而上半球面在超平面 $u_1=0$ 上投影的面积元缩放因子恰为 $u_1$、投影区域为单位 $(d-1)$-维球 $B_1^{d-1}$（体积 $\kappa_{d-1}$），故 $\int_{S^{d-1}}|u_1|\,\sigma_{d-1}(\dd u) = \frac{2\kappa_{d-1}}{d\kappa_d}$，代入 (1) 即证线段情形的 \eqref{eq:ch10-crofton}。由期望线性性，\eqref{eq:ch10-crofton} 对任意折线成立；再对一般可求长曲线以内接折线逼近并应用单调收敛定理（几乎所有超平面仅横截有限次相交）即得一般公式。Buffon 情形中因 $\ell\le D$ 细针至多与一条平行线相交，交点数为 $\{0,1\}$ 指示变量，其概率恰等于期望交点数 $\frac{2\ell}{\pi D}$。
 \end{proof}
 
-另一大类基本随机几何对象是将独立随机颗粒附着在 Poisson 核点上形成的并集覆盖模型。设 $\Phi=\sum_i\delta_{x_i}\sim\mathrm{PPP}(\lambda\,\dd x)$ 为 $\R^d$ 上齐次 Poisson 点过程，$\{K_i\}$ 为独立于 $\Phi$ 且同分布于典型紧凸随机集 $K_0$（具旋转不变分布）的随机颗粒，则随机闭集
+另一大类基本随机几何对象是将独立随机颗粒附着在 Poisson 核点上形成的并集覆盖模型。设 $\Phi=\sum_i\delta_{x_i}\sim\mathrm{PPP}(\lambda\,\dd x)$ 为 $\R^d$ 上齐次 Poisson 点过程，随机颗粒 $K_i$ 独立同分布且独立于 $\Phi$。设典型颗粒 $K_0$ 为分布旋转不变的紧凸体，满足 $\E[\mathrm{Vol}_d(K_0\oplus B_1^d)]<\infty$，使有界窗口几乎必然只与有限个颗粒相交。所得随机闭集
 \[
   Z \coloneqq \bigcup_{x_i\in\Phi} (x_i + K_i)
 \]
@@ -483,11 +483,11 @@ Laplace 泛函完全决定一般点过程的分布：取简单函数 $f=\sum_{j=
 \end{theorem}
 
 \begin{proof}[证明要点]
-完整证明见习题~\ref{ex:ch10-5}，其逻辑由三大步骤构成：(1) \textbf{孤立点 Poisson 极限}：计算 $I_n$ 的 $k$-阶阶乘矩 $\E[(I_n)_k]$，两两间距 $>2r_n$ 的分离 $k$-元组贡献 $e^{-kc}$，而凡含间距 $\in(r_n,2r_n]$ 点对的团簇，因双圆盘并集面积至少为 $(1+\delta)\pi r_n^2$（$\delta = \frac{1}{3}+\frac{\sqrt{3}}{2\pi}>0.608$），在空洞概率与近邻体积双重压缩下以 $O(n^{-\delta}(\ln n)^k)\to 0$ 消失；(2) \textbf{排除小直径非孤立分量}（$|C|\ge 2$ 且 $\diam(C)\le 20r_n$）：取达成直径的两端点 $x_a,x_b$ 与极值顶点，当 $d\le r_n/2$ 时由双圆盘外缘带给 $O(1/\ln n)$ 界，当 $d\in(r_n/2,20r_n]$ 时利用左右半圆与极值顶点的额外空缺面积 $(1+\eta)\pi r_n^2$ 得 $O(n^{-\eta}(\ln n)^2)\to 0$；(3) \textbf{排除大直径分离分量}：以边长 $a_n\le r_n/7$ 的网格剖分 $\T^2$，任意两个直径 $>20r_n$ 的分离分量间必存在长度 $L\ge 190$ 的 $8$-连通空格围道，Peierls 计数和给出 $O(n^{1-190/(49\pi)})\to 0$。
+完整证明见习题~\ref{ex:ch10-5}，其逻辑由三大步骤构成：(1) \textbf{孤立点 Poisson 极限}：计算 $I_n$ 的 $k$-阶阶乘矩 $\E[(I_n)_k]$，两两间距 $>2r_n$ 的分离 $k$-元组贡献 $e^{-kc}$，而凡含间距 $\in(r_n,2r_n]$ 点对的团簇，因双圆盘并集面积至少为 $(1+\delta)\pi r_n^2$（$\delta = \frac{1}{3}+\frac{\sqrt{3}}{2\pi}>0.608$），在空洞概率与近邻体积双重压缩下以 $O(n^{-\delta}(\ln n)^k)\to 0$ 消失；(2) \textbf{排除小直径非孤立分量}（$|C|\ge 2$ 且 $\diam(C)\le 40r_n$）：取达成直径的两端点 $x_a,x_b$ 与极值顶点，当 $d\le r_n/2$ 时由双圆盘外缘带给 $O(1/\ln n)$ 界，当 $d\in(r_n/2,40r_n]$ 时利用左右半圆与极值顶点的额外空缺面积 $(1+\eta)\pi r_n^2$ 得 $O(n^{-\eta}(\ln n)^2)\to 0$；(3) \textbf{排除大直径分离分量}：以边长 $a_n\le r_n/7$ 的网格剖分 $\T^2$，任意两个直径 $>40r_n$ 的分离分量间必存在至少含 $190$ 格的 $8$-连通空格围道，Peierls 计数和给出 $O(n^{1-190/(49\pi)})\to 0$。
 \end{proof}
 
 \begin{example}[无线传感器网络的渗流半径与全图连通半径对比]\label{ex:ch10-rgg-scale}
-考虑在单位面积区域 $\T^2$ 内随机部署 $n=10^4$ 个通信半径相同的无线传感器。若仅要求大部分节点互联（连续渗流巨分量出现），由二维单位圆盘布尔模型临界约化面积密度 $\pi\lambda_c(2)\approx 1.128$（即 $\lambda_c(2)\approx 0.359$；覆盖圆盘半径取 $r/2$ 时，对应连边度数阈值 $\pi r^2 n = 4\pi\lambda_c(2)\approx 4.512$），只需 $r_{\mathrm{perc}}\approx \sqrt{4.512/(\pi\cdot 10^4)}\approx 0.0120$，平均度数约 $4.51$。然而若要求\emph{全网连通无孤立节点}（成功率 $95\%$，对应 $\exp(-e^{-c})=0.95\implies c\approx 2.97$），定理~\ref{thm:ch10-rgg} 给出 $\pi r_{\mathrm{conn}}^2 n = \ln(10^4) + 2.97 \approx 12.18$，需 $r_{\mathrm{conn}}\approx 0.0197$——发射覆盖面积须扩大至渗流阈值的 $2.7$ 倍，且该倍率随 $n$ 按 $\Theta(\ln n)$ 持续增长。
+考虑在单位面积区域 $\T^2$ 内随机部署 $n=10^4$ 个通信半径相同的无线传感器。估计巨分量开始出现的尺度时，由二维单位圆盘布尔模型临界约化面积密度 $\pi\lambda_c(2)\approx 1.128$（即 $\lambda_c(2)\approx 0.359$；覆盖圆盘半径取 $r/2$ 时，对应连边度数阈值 $\pi r^2 n = 4\pi\lambda_c(2)\approx 4.512$），得到 $r_{\mathrm{perc}}\approx \sqrt{4.512/(\pi\cdot 10^4)}\approx 0.0120$，平均度数约 $4.51$。然而若要求\emph{全网连通无孤立节点}（成功率 $95\%$，对应 $\exp(-e^{-c})=0.95\implies c\approx 2.97$），定理~\ref{thm:ch10-rgg} 给出 $\pi r_{\mathrm{conn}}^2 n = \ln(10^4) + 2.97 \approx 12.18$，需 $r_{\mathrm{conn}}\approx 0.0197$——发射覆盖面积须扩大至渗流阈值的 $2.7$ 倍，且该倍率随 $n$ 按 $\Theta(\ln n)$ 持续增长。
 \end{example}
 
 % ----------------------------------------------------------------------------
@@ -679,6 +679,6 @@ Voronoi n=379: edges=6.0000 perim=0.2071 (th=0.2055)
   \item \label{ex:ch10-2}\easy 设 $\Phi$ 为有限集 $E=\{1,\dots,N\}$ 上以 Hermitian 矩阵 $K$（$0\preceq K\preceq I$）为核的行列式点过程。(a) 直接由一阶、二阶相关函数（或生成函数 \eqref{eq:ch10-dpp-pgf}）推导总点数 $|\Phi|$ 的精确期望 $\E[|\Phi|]=\Tr(K)$ 与方差 $\Var(|\Phi|)=\Tr(K(I-K))$；(b) 由此严格证明：若 $K$ 为正交投影矩阵（特征值全为 $0$ 或 $1$），则 $|\Phi|=\rank(K)$ 几乎必然恒成立。
   \item \label{ex:ch10-3}\med 已知 $n$-维复 Ginibre 矩阵（元素独立同分布于 $\mathcal{N}_\C(0,1)$）的特征值对称联合概率密度为 $p_n(z_1,\dots,z_n) = \frac{1}{Z_n}\prod_{1\le j<k\le n}|z_j-z_k|^2\prod_{j=1}^n e^{-|z_j|^2}$。利用标准正交函数系 $\psi_j(z)=\frac{z^j}{\sqrt{\pi j!}}e^{-|z|^2/2}$（$j=0,\dots,n-1$）、Vandermonde 行列式以及引理~\ref{lem:ch10-gaudin}，求归一化常数 $Z_n$ 并严格证明该特征值点过程恰是以 Bargmann--Fock 核 \eqref{eq:ch10-ginibre-kernel} 为核的 DPP。
   \item \label{ex:ch10-4}\med 结合平面图 Euler 公式（$V-E+F=2$）与 Mecke 双重计数，补全定理~\ref{thm:ch10-voronoi} 中二维齐次 Poisson--Voronoi 典型胞腔平均边数 $\E[N_0]=6$ 的严格证明，具体包括：(a) 给出窗口 $W_L=[-L,L]^2$ 上相交边界 $\partial W_L$ 的胞腔数期望为 $O(L)$ 的控制界；(b) 由此严格推出 $\lambda_V-\lambda_E+\lambda=0$、$\lambda_V=2\lambda$、$\lambda_E=3\lambda$ 及 $\E[N_0]=6$。
-  \item \label{ex:ch10-5}\hard 完整证明定理~\ref{thm:ch10-rgg}：设 $\mathcal{X}_n$ 为二维单位环面 $\T^2$ 上 $n$ 个独立均匀点，$\pi r_n^2 = (\ln n + c)/n$（$c\in\R$ 固定）。(a) 用阶乘矩法证明孤立点数 $I_n\xrightarrow{d}\mathrm{Poisson}(e^{-c})$；(b) 分别排除直径 $\le 20r_n$ 与直径 $>20r_n$ 的非孤立真连通分量，证明 $\Prob(G(\mathcal{X}_n,r_n)\text{ 连通}) \to \exp(-e^{-c})$。
+  \item \label{ex:ch10-5}\hard 完整证明定理~\ref{thm:ch10-rgg}：设 $\mathcal{X}_n$ 为二维单位环面 $\T^2$ 上 $n$ 个独立均匀点，$\pi r_n^2 = (\ln n + c)/n$（$c\in\R$ 固定）。(a) 用阶乘矩法证明孤立点数 $I_n\xrightarrow{d}\mathrm{Poisson}(e^{-c})$；(b) 证明以趋于 $1$ 的概率，不存在直径 $\le 40r_n$ 的非孤立分量，且直径 $>40r_n$ 的分量至多一个，证明 $\Prob(G(\mathcal{X}_n,r_n)\text{ 连通}) \to \exp(-e^{-c})$。
   \item \label{ex:ch10-6}\codeex 编写自包含 Python 程序，对 $n=100$ 的复 Ginibre 矩阵（按 $1/\sqrt{n}$ 缩放至单位圆盘）作蒙特卡洛抽样，并在 $[-1.25,1.25]^2$ 的 $100\times 100$ 网格上计算截断 Bargmann--Fock 核的一点归一化密度 $\frac{1}{n}\widetilde{\rho}_n(w)$：验证 (a) 内部圆盘定律均匀密度 $1/\pi$ 与网格总质量归一化；(b) 圆盘边缘 $|w|\approx 1$ 处经验径向密度与互补误差函数剖面 $\frac{1}{2\pi}\operatorname{erfc}(\sqrt{2n}(r-1))$ 的吻合度并输出字符密度剖面图；(c) 微观标度下对相关函数 $g(s)$ 与 $1-e^{-s^2}$ 的近零排斥特征。
 \end{exercises}

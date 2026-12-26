@@ -4,7 +4,7 @@
 \section*{第~8 章\texorpdfstring{\quad}{ }量子散射理论：波算子、S-矩阵与半经典渐近}
 
 \begin{solution}[\ref{ex:ch8-1}]
-记阱内波数 $q \coloneqq \sqrt{k^2 + V_0}$（在 $\C_+$ 内取满足 $q(0) = \sqrt{V_0} > 0$ 的主支；对最终 $f_0(k)$ 而言仅依赖 $q^2$，故在全复平面解析）。在 $[0,a]$ 上，满足 $\varphi_0(k,0)=0,\,\varphi_0'(k,0)=1$ 的正则解为 $\varphi_0(k,r) = \frac{\sin(qr)}{q}$；在 $[a,\infty)$ 上，外行 Jost 解为 $f_0(k,r) = e^{ikr}$。由于 Wronskian 与 $r$ 无关且解在 $r=a$ 处 $C^1$ 连续，直接在 $r=a$ 处计算式~\eqref{eq:ch8-jost-fn} 即得精确 Jost 函数：
+记阱内波数 $q \coloneqq \sqrt{k^2 + V_0}$（在 $k=0$ 附近取 $q(0) = \sqrt{V_0} > 0$ 的分支；对最终 $f_0(k)$ 而言仅依赖 $q^2$，故在全复平面解析）。在 $[0,a]$ 上，满足 $\varphi_0(k,0)=0,\,\varphi_0'(k,0)=1$ 的正则解为 $\varphi_0(k,r) = \frac{\sin(qr)}{q}$；在 $[a,\infty)$ 上，外行 Jost 解为 $f_0(k,r) = e^{ikr}$。由于 Wronskian 与 $r$ 无关且解在 $r=a$ 处 $C^1$ 连续，直接在 $r=a$ 处计算式~\eqref{eq:ch8-jost-fn} 即得精确 Jost 函数：
 \[
   f_0(k)
   = W\bigl(f_0(k,\cdot), \varphi_0(k,\cdot)\bigr)\big|_{r=a}
@@ -24,7 +24,7 @@
 \]
 其中 $\delta_0(k)$ 取从 $\lim_{k\to\infty}\delta_0(k) = 0$ 出发的连续支。
 
-在物理上半平面 $\operatorname{Im} k > 0$ 中，$S_0(k)$ 的极点即 $f_0(k) = 0$ 的零点。因自伴算子束缚态能量 $E = k^2 < 0$，设 $k = i\kappa$（$\kappa > 0$），则 $q = \sqrt{V_0 - \kappa^2}$ 须为正实数（若 $\kappa \ge \sqrt{V_0}$ 则 $q = i\beta$ 使 $\cosh(\beta a) + \frac{\kappa}{\beta}\sinh(\beta a) > 0$ 无解）。代入 $f_0(i\kappa)=0$ 得束缚态超越方程：
+在物理上半平面 $\operatorname{Im} k > 0$ 中，$S_0(k)$ 的极点即 $f_0(k) = 0$ 的零点。因自伴算子束缚态能量 $E = k^2 < 0$，设 $k = i\kappa$（$\kappa > 0$），则 $q = \sqrt{V_0 - \kappa^2}$ 须为正实数（若 $\kappa=\sqrt{V_0}$，则括号内为 $1+\kappa a>0$；若 $\kappa > \sqrt{V_0}$ 则 $q = i\beta$ 使 $\cosh(\beta a) + \frac{\kappa}{\beta}\sinh(\beta a) > 0$ 无解）。代入 $f_0(i\kappa)=0$ 得束缚态超越方程：
 \[
   q\cot(qa) = -\kappa = -\sqrt{V_0 - q^2},
   \qquad 0 < qa < \sqrt{V_0}\,a.
@@ -64,7 +64,7 @@
   = \frac{4\pi\gamma^2}{1 + 4t^2}\int_{r_0(t)}^\infty e^{-r^2}\,\dd r
   \sim \frac{2\pi^{3/2}\gamma^2}{4t^2}.
 \]
-于是 $\|V e^{-itH_0}\phi\|_{L^2(\R^3)} \ge \|V\mathbf{1}_{|x|\ge R_0}\psi(\cdot,t)\|_{L^2} \sim \frac{|\gamma|\,(2\pi^{3/2})^{1/2}}{2|t|}$。因 $\int_1^T t^{-1}\,\dd t = \ln T \to +\infty$，Cook 积分 $\int_1^\infty \|V e^{-itH_0}\phi\|_{L^2}\,\dd t$ 呈对数发散。
+于是 $\|V e^{-itH_0}\phi\|_{L^2(\R^3)} \ge \|V\mathbf{1}_{|x|\ge R_0}\psi(\cdot,t)\|_{L^2} \sim \frac{|\gamma|\,(2\pi^{3/2})^{1/2}}{2|t|}$。内区则因 $V$ 局部平方可积，范数为 $O(|t|^{-3/2})$。因 $\int_1^T t^{-1}\,\dd t = \ln T \to +\infty$，Cook 积分 $\int_1^\infty \|V e^{-itH_0}\phi\|_{L^2}\,\dd t$ 呈对数发散。
 
 更一般地，对任意满足 $0\notin\supp\widehat{\phi}$ 的非零 $\phi\in\Sch(\R^3)$ 与幂律衰减尾 $V(x) \sim \gamma |x|^{-\alpha}$（$\alpha > 0$），自由波包满足大时间渐近表示 $\psi(x,t) \sim (2it)^{-3/2}\widehat{\phi}(x/(2t)) e^{i|x|^2/(4t)}$（群速度分布 $x\approx 2\xi t$），作变量代换 $\xi = x/(2t)$ 得
 \[
@@ -72,7 +72,7 @@
   \sim \frac{1}{(2|t|)^\alpha}\left(\int_{\R^3}\frac{|\widehat{\phi}(\xi)|^2}{|\xi|^{2\alpha}}\,\dd^3\xi\right)^{1/2}
   = C_{\phi,\alpha}\,|t|^{-\alpha}.
 \]
-函数 $|t|^{-\alpha}$ 在 $[1,\infty)$ 上 Lebesgue 可积当且仅当 $\alpha > 1$。这正是短程势（$\alpha > 1$）与临界库仑长程势（$\alpha = 1$）的分水岭：在 $\alpha \le 1$ 时沿经典自由逃逸轨线积累的势能相位 $\int^t V(2|\xi|s)\,\dd s$ 发散，普通波算子不复存在，必须引入 Dollard 修正相位（定理~\ref{thm:ch8-cook-dollard}）。
+函数 $|t|^{-\alpha}$ 在 $[1,\infty)$ 上 Lebesgue 可积当且仅当 $\alpha > 1$。这正是短程势（$\alpha > 1$）与临界库仑长程势（$\alpha = 1$）的分水岭：在 $\alpha \le 1$ 时沿经典自由逃逸轨线积累的势能相位 $\int^t V(2|\xi|s)\,\dd s$ 发散，上述 Cook 积分判据失效。普通波算子不存在还需另证；库仑情形可用定理~\ref{thm:ch8-cook-dollard} 中的 Dollard 修正。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-3}]
@@ -86,28 +86,33 @@
   \frac{f(k\omega', k\omega) - \overline{f(k\omega, k\omega')}}{2i}
   = \frac{k}{4\pi}\int_{\mathbb{S}^2}\overline{f(k\theta, k\omega')}\,f(k\theta, k\omega)\,\dd\theta.
 \]
-令 $\omega' = \omega = \hat{k}$（前向散射），左端化为 $\operatorname{Im} f(k, k)$，右端为 $\frac{k}{4\pi}\sigma_{\mathrm{tot}}(k)$，由此证得标准光学定理 $\sigma_{\mathrm{tot}}(k) = \frac{4\pi}{k}\operatorname{Im} f(k, k)$。
+令 $\omega' = \omega = p/k$（前向散射），左端化为 $\operatorname{Im} f(p, p)$，右端为 $\frac{k}{4\pi}\sigma_{\mathrm{tot}}(p)$，由此证得标准光学定理 $\sigma_{\mathrm{tot}}(p) = \frac{4\pi}{k}\operatorname{Im} f(p, p)$。
 
-现将势替换作 $g V$（$g\in\R$），对 Lippmann--Schwinger 方程 $\psi_k^+ = \phi_k - g G_0^+(k) V \psi_k^+$（其中 $\phi_k(x) = e^{ik\cdot x}$，$G_0^+(k) = (-\Delta - k^2 - i0)^{-1}$）作 Neumann 展开 $\psi_k^+ = \phi_k - g G_0^+(k) V \phi_k + O(g^2)$，代入式~\eqref{eq:ch8-amp} 得散射振幅幂级数 $f(k',k) = g f^{(1)}(k',k) + g^2 f^{(2)}(k',k) + O(g^3)$：
+现将势替换作 $g V$（$g\in\R$），对 Lippmann--Schwinger 方程 $\psi_p^+ = \phi_p - g G_0^+(k) V \psi_p^+$（其中 $\phi_p(x) = e^{ip\cdot x}$，$G_0^+(k) = (-\Delta - k^2 - i0)^{-1}$）作 Neumann 展开 $\psi_p^+ = \phi_p - g G_0^+(k) V \phi_p + O(g^2)$，代入式~\eqref{eq:ch8-amp} 得散射振幅幂级数 $f(p',p) = g f^{(1)}(p',p) + g^2 f^{(2)}(p',p) + O(g^3)$：
 \begin{align*}
-  f^{(1)}(k', k) &= -\frac{1}{4\pi}\int_{\R^3} e^{-i(k'-k)\cdot y} V(y)\,\dd y = -\frac{1}{4\pi}\widehat{V}(k' - k), \\
-  f^{(2)}(k', k) &= \frac{1}{4\pi}\int_{\R^3} e^{-ik'\cdot x} V(x) \bigl(G_0^+(k) V\phi_k\bigr)(x)\,\dd x.
+  f^{(1)}(p', p) &= -\frac{1}{4\pi}\int_{\R^3} e^{-i(p'-p)\cdot y} V(y)\,\dd y = -\frac{1}{4\pi}\widehat{V}(p' - p), \\
+  f^{(2)}(p', p) &= \frac{1}{4\pi}\int_{\R^3} e^{-ip'\cdot x} V(x) \bigl(G_0^+(k) V\phi_p\bigr)(x)\,\dd x.
 \end{align*}
-因 $V$ 为实值函数，前向一阶振幅 $f^{(1)}(k, k) = -\frac{1}{4\pi}\int_{\R^3} V(y)\,\dd y \in \R$ 恒为实数，故 $\operatorname{Im} f^{(1)}(k, k) = 0$。若仅保留一阶 Born 近似，光学定理左端 $\sigma_{\mathrm{tot}}^{\mathrm{Born}} = g^2\int_{\mathbb{S}^2}|f^{(1)}|^2\,\dd\omega > 0$（对 $V\not\equiv 0$）而右端为零，故一阶近似单独违背精确幺正性。
-
-按耦合常数 $g$ 展开光学定理至 $O(g^2)$ 阶，微扰幺正性要求 $\operatorname{Im} f^{(2)}(k, k) = \frac{k}{4\pi}\int_{\mathbb{S}^2}|f^{(1)}(k\omega, k)|^2\,\dd\omega$。直接借 Parseval 等式在动量空间计算 $f^{(2)}(k, k)$：记 $\eta(y) \coloneqq V(y)e^{ik\cdot y}$，其 Fourier 变换为 $\widehat{\eta}(q) = \widehat{V}(q - k)$，且 $\widehat{G_0^+(k)\eta}(q) = \frac{\widehat{V}(q-k)}{q^2 - k^2 - i0}$。从而
+因 $V$ 实值，$f^{(1)}(p,p)=-\widehat V(0)/(4\pi)\in\R$。将 $g f^{(1)}$ 代入光学定理，右端为零，左端为
 \[
-  f^{(2)}(k, k)
-  = \frac{1}{4\pi}\int_{\R^3} \frac{\overline{\widehat{V}(q-k)}\,\widehat{V}(q-k)}{q^2 - k^2 - i0}\,\frac{\dd^3 q}{(2\pi)^3}
-  = \frac{1}{32\pi^4}\int_{\R^3} \frac{|\widehat{V}(q-k)|^2}{q^2 - k^2 - i0}\,\dd^3 q.
+  \sigma_{\mathrm{tot}}^{\mathrm{Born}}(p)
+  =\frac{g^2}{16\pi^2}\int_{\mathbb S^2}|\widehat V(k\omega-p)|^2\,\dd\omega.
+\]
+由 $V\in L^1$ 知 $\widehat V$ 连续，故当 $g\ne 0$ 时，只要有一个方向满足 $\widehat V(k\omega-p)\ne 0$，该积分就严格为正。若 $\widehat V$ 在所有允许的动量转移处都为零，则两端同为零。
+
+按耦合常数 $g$ 展开光学定理至 $O(g^2)$ 阶，微扰幺正性要求 $\operatorname{Im} f^{(2)}(p, p) = \frac{k}{4\pi}\int_{\mathbb{S}^2}|f^{(1)}(k\omega, p)|^2\,\dd\omega$。直接借 Parseval 等式在动量空间计算 $f^{(2)}(p, p)$：记 $\eta(y) \coloneqq V(y)e^{ip\cdot y}$，其 Fourier 变换为 $\widehat{\eta}(q) = \widehat{V}(q - p)$，且 $\widehat{G_0^+(k)\eta}(q) = \frac{\widehat{V}(q-p)}{q^2 - k^2 - i0}$。从而
+\[
+  f^{(2)}(p, p)
+  = \frac{1}{4\pi}\int_{\R^3} \frac{\overline{\widehat{V}(q-p)}\,\widehat{V}(q-p)}{q^2 - k^2 - i0}\,\frac{\dd^3 q}{(2\pi)^3}
+  = \frac{1}{32\pi^4}\int_{\R^3} \frac{|\widehat{V}(q-p)|^2}{q^2 - k^2 - i0}\,\dd^3 q.
 \]
 应用 Sokhotski--Plemelj 公式 $\operatorname{Im}\frac{1}{q^2 - k^2 - i0} = \pi\delta(q^2 - k^2) = \frac{\pi}{2k}\delta(|q| - k)$，并在球坐标 $q = r\omega$ 中完成径向积分：
 \begin{align*}
-  \operatorname{Im} f^{(2)}(k, k)
-  &= \frac{1}{32\pi^4}\int_0^\infty r^2\,\dd r \int_{\mathbb{S}^2}\dd\omega\,|\widehat{V}(r\omega - k)|^2\,\frac{\pi}{2k}\delta(r - k) \\
-  &= \frac{k}{64\pi^3}\int_{\mathbb{S}^2} |\widehat{V}(k\omega - k)|^2\,\dd\omega
-   = \frac{k}{4\pi}\int_{\mathbb{S}^2} \left|-\frac{\widehat{V}(k\omega - k)}{4\pi}\right|^2 \dd\omega \\
-  &= \frac{k}{4\pi}\int_{\mathbb{S}^2} |f^{(1)}(k\omega, k)|^2\,\dd\omega.
+  \operatorname{Im} f^{(2)}(p, p)
+  &= \frac{1}{32\pi^4}\int_0^\infty r^2\,\dd r \int_{\mathbb{S}^2}\dd\omega\,|\widehat{V}(r\omega - p)|^2\,\frac{\pi}{2k}\delta(r - k) \\
+  &= \frac{k}{64\pi^3}\int_{\mathbb{S}^2} |\widehat{V}(k\omega - p)|^2\,\dd\omega
+   = \frac{k}{4\pi}\int_{\mathbb{S}^2} \left|-\frac{\widehat{V}(k\omega - p)}{4\pi}\right|^2 \dd\omega \\
+  &= \frac{k}{4\pi}\int_{\mathbb{S}^2} |f^{(1)}(k\omega, p)|^2\,\dd\omega.
 \end{align*}
 微扰幺正性在 $O(g^2)$ 阶精确成立。
 \end{solution}
@@ -148,11 +153,11 @@
 设振幅 $A(k) \ge 0$ 尖锐集中在 $k_0 > 0$（能量 $E_0 = \frac{\hbar^2 k_0^2}{2m}$，经典群速度 $v \coloneqq \frac{1}{\hbar}\frac{\dd E}{\dd k}\big|_{k_0} = \frac{\hbar k_0}{m} > 0$）。波包峰值沿驻相条件 $\frac{\partial\Phi}{\partial k}\big|_{k_0} = 0$ 传播：
 \begin{align*}
   \frac{\partial\Phi_{\mathrm{in}}}{\partial k}\Big|_{k_0} = 0
-  &\implies r_{\mathrm{in}}(t) = -v t \quad (t < 0 \text{ 入射，于 } t_{\mathrm{in}}=0 \text{ 达原点}), \\
+  &\implies r_{\mathrm{in}}(t) = -v t \quad (t < 0 \text{ 入射，于 } t_{\mathrm{in}}=0 \text{ 按外区轨迹外推至原点}), \\
   \frac{\partial\Phi_{\mathrm{out}}}{\partial k}\Big|_{k_0} = 0
   &\implies r_{\mathrm{out}}(t) = v\bigl(t - 2\hbar\delta'(E_0)\bigr).
 \end{align*}
-因此出射波包峰值离开原点的时刻比自由反射波包（$\delta\equiv 0$ 时在 $t=0$ 离开）推迟了
+因此出射波包峰值外推至原点的时刻比自由反射波包（$\delta\equiv 0$ 时在 $t=0$ 离开）推迟了
 \[
   \tau(E_0) = 2\hbar\frac{\dd\delta}{\dd E}(E_0)
   = -i\hbar\,e^{-2i\delta(E_0)}\frac{\dd}{\dd E}\bigl(e^{2i\delta(E_0)}\bigr)
@@ -186,12 +191,12 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch8-6}]
-对径向 $s$-波方程 $-u'' + V(r)u = k^2 u$（$u(0)=0$），作参数变易 $u(r) = A(r)\sin(kr + \delta(r))$、$u'(r) = k A(r)\cos(kr + \delta(r))$，消去 $A'(r)$ 立得一阶非奇异 Calogero 变相方程：
+对径向 $s$-波方程 $-u'' + V(r)u = k^2 u$（$u(0)=0$），作参数变易 $u(r) = A(r)\sin(kr + \delta(r))$、$u'(r) = k A(r)\cos(kr + \delta(r))$，消去 $A'(r)$ 立得一阶 Calogero 变相方程：
 \[
   \delta'(r) = -\frac{V(r)}{k}\sin^2\bigl(kr + \delta(r)\bigr),
   \qquad \delta(0) = 0.
 \]
-尽管 Yukawa 势 $V(r) = g e^{-\mu r}/r$ 在原点具 $r^{-1}$ 奇性，但因 $\sin^2(kr+\delta(r)) = O(r^2)$，右端在 $r\to 0^+$ 为 $O(r)$ 光滑有界，且当 $r\to\infty$ 时 $\delta(r)$ 指数收敛至连续精确相移 $\delta_0(k)$。同时通过 $r_0 = 10^{-6}$ 处的 Frobenius 级数 $u(r) = r + \frac{g}{2}r^2 + O(r^3)$ 直接积分二阶 Schr\"odinger 方程作独立交叉检验，完整程序如下：
+尽管 Yukawa 势 $V(r) = g e^{-\mu r}/r$ 在原点具 $r^{-1}$ 奇性，但对由原点正则解导出的相位，$\delta(r)=O(r^2)$，故 $\sin^2(kr+\delta(r)) = O(r^2)$，右端在 $r\to 0^+$ 为 $O(r)$ 光滑有界，且当 $r\to\infty$ 时 $\delta(r)$ 指数收敛至连续精确相移 $\delta_0(k)$。同时通过 $r_0 = 10^{-6}$ 处的 Frobenius 级数 $u(r) = r + \frac{g}{2}r^2 + O(r^3)$ 直接积分二阶 Schr\"odinger 方程作独立交叉检验，完整程序如下：
 
 \begin{pythoncode}
 import numpy as np

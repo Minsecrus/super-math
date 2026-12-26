@@ -207,13 +207,11 @@ M=9: SAT starts=[0, 2, 5, 7] (lemmas=6)
 
 ### 2.2
 
-**(1) Cut 模拟 `MP`**：设已有推导 $\Rightarrow A$ 与 $\Rightarrow A\to B$。首先从公理 $A\Rightarrow A$ 与 $B\Rightarrow B$ 应用 $(\to\mathrm{L})$ 推出 $A\to B, A\Rightarrow B$；再依次对 $A\to B$ 与 $A$ 施以 Cut：
+**(1) Cut 模拟 `MP`**。以 $A$ 为切公式即得
 
 $$
-\frac{\Rightarrow A\to B \qquad \dfrac{\Rightarrow A \qquad \dfrac{A\Rightarrow A \quad B\Rightarrow B}{A\to B, A\Rightarrow B}\;(\to\mathrm{L})}{A\to B\Rightarrow B}\;(\mathrm{Cut})}{\Rightarrow B}\;(\mathrm{Cut}).
+\frac{\Rightarrow A \qquad A\Rightarrow B}{\Rightarrow B}\;(\mathrm{Cut}).
 $$
-
-  （也可直接利用前提 $A\Rightarrow B$ 与 $\Rightarrow A$ 一步 Cut 得 $\Rightarrow B$。）
 
   **(2) Peirce 定律的无切 $\mathbf{LK}$ 推导**：注意在以下推导中，关键一步是对右端重复出现的 $P$ 施以**右收缩规则** $(\mathrm{CR})$（这也解释了为何 Peirce 定律在无右收缩/单结论的直觉主义 **LJ** 中不可导）：
 
@@ -242,7 +240,7 @@ $$
 - $\varnothing;A \Rightarrow \varnothing;A$：取 $I = \top$（$\Rightarrow\top$ 与 $\top,A\Rightarrow A$ 皆可导）；
 - $A;\varnothing \Rightarrow \varnothing;A$：取 $I = A$（$A\in V_1\cap V_2$；$A\Rightarrow A$ 与 $A\Rightarrow A$）；
 - $\varnothing;A \Rightarrow A;\varnothing$：取 $I = \neg A$（$A\in V_1\cap V_2$；$\Rightarrow A,\neg A$ 与 $\neg A,A\Rightarrow$）。
-- **结构规则**：弱化、交换与收缩均不新增变元，直接沿用子推导的插值公式 $I$ 并施以相应结构规则即可。
+- **结构规则**：交换与收缩保持变元集，对收缩的两个副本取相同分区。弱化可引入新变元，但原有的公共变元仍然公共，故三者均可沿用插值公式并重施相应结构规则。
 - **单前提规则**（如 $(\neg\mathrm{L}),(\to\mathrm{R}),(\land\mathrm{L}_i),(\lor\mathrm{R}_i)$）：沿主公式所在分区边原样继承子推导分区，所得插值公式 $I$ 不变且变元集合不扩大；对原规则另一侧重施同一规则即得所需两推导。
 - **双前提规则**（以 $(\land\mathrm{R})$ 为例，两前提为 $\Gamma\Rightarrow\Delta',A$ 与 $\Gamma\Rightarrow\Delta',B$）：
 
@@ -255,20 +253,27 @@ $$
 
 ### 2.4
 
-假设两前提推导皆无 Mix，且 $A$ 在两侧末步均为主公式，目标结论为 $\Gamma,\Pi_A\Rightarrow\Delta_A,\Lambda$。当 $r=2$ 时，两侧前提中不再含 $A$，下文“若 $A$ 仍出现”的降秩预处理可以跳过，只剩降度的 Mix；一并写出预处理，是为了同时覆盖 $A$ 另有副出现的高秩情形。
+总秩 $r=2$ 时，左右前提中被消去的 $A$ 都只出现于指定一侧的主公式位置。以下省略交换步骤。每次对真子公式作 Mix 后，若同一公式在上下文中的副本也被删去，用弱化补回。
 
-  **(1) 蕴含 $A = B\to C$**：左前提由 $(\to\mathrm{R})$ 从 $\pi_0 : B,\Gamma\Rightarrow\Delta',C$ 推出 $\Gamma\Rightarrow\Delta',A$（记 $\Delta'=\Delta_A$；若 $A$ 在 $\Delta'$ 中仍出现，则先对 $\pi_0$ 与原右前提按 $A$ 作一次**降秩** Mix，得 $B,\Gamma,\Pi_A\Rightarrow\Delta_A,C,\Lambda$，下记此情形为 $\tilde{\pi}_0$）。右前提由 $(\to\mathrm{L})$ 从 $\sigma_1 : \Pi_1\Rightarrow\Lambda_1,B$ 与 $\sigma_2 : C,\Pi_2\Rightarrow\Lambda_2$ 推出 $A,\Pi_1,\Pi_2\Rightarrow\Lambda_1,\Lambda_2$（若 $A$ 也在 $\Pi_1$ 或 $\Pi_2$ 中出现，先将左前提与 $\sigma_1,\sigma_2$ 各自按 $A$ 作**降秩** Mix，使残余 $A$ 悉数清除，得 $\tilde{\sigma}_1 : \Gamma,(\Pi_1)_A\Rightarrow\Delta_A,\Lambda_1,B$ 与 $\tilde{\sigma}_2 : C,\Gamma,(\Pi_2)_A\Rightarrow\Delta_A,\Lambda_2$）。
+  **(1) 蕴含 $A=B\to C$**。$(\to\mathrm{R})$ 的前提是 $B,\Gamma\Rightarrow\Delta',C$，$(\to\mathrm{L})$ 的两个前提是 $\Pi_1\Rightarrow\Lambda_1,B$ 和 $C,\Pi_2\Rightarrow\Lambda_2$。先把 $\Pi_1\Rightarrow\Lambda_1,B$ 与 $B,\Gamma\Rightarrow\Delta',C$ 按 $B$ 混合，得
 
-  随后执行两次度数严格下降的 Mix（因为 $d(B) < d(B\to C)$ 且 $d(C) < d(B\to C)$）：
+$$
+\Gamma,\Pi_1\Rightarrow\Delta',\Lambda_1,C.
+$$
 
-1. 对 $\tilde{\sigma}_1$（后件含 $B$）与 $\tilde{\pi}_0$（前件含 $B$）应用 **度为 $d(B)$ 的 Mix**，导出 $\Gamma,(\Pi_1)_A,\Gamma,\Pi_A\Rightarrow\Delta_A,\Lambda_1,\Delta_A,C,\Lambda$；
-2. 将上式（后件含 $C$）与 $\tilde{\sigma}_2$（前件含 $C$）应用 **度为 $d(C)$ 的 Mix**，再经交换与收缩消除重复的 $\Gamma,\Pi_A,\Delta_A,\Lambda$ 项，即得无 Mix 推导 $\Gamma,\Pi_A\Rightarrow\Delta_A,\Lambda$。
+  再与 $C,\Pi_2\Rightarrow\Lambda_2$ 按 $C$ 混合，得 $\Gamma,\Pi_1,\Pi_2\Rightarrow\Delta',\Lambda_1,\Lambda_2$。因 $d(B),d(C)<d(A)$，两次都可用降度归纳假设消去 Mix。
 
-  **(2) 否定 $A = \neg B$**：左前提由 $(\neg\mathrm{R})$ 从 $\pi_0 : B,\Gamma\Rightarrow\Delta'$ 推出；右前提由 $(\neg\mathrm{L})$ 从 $\sigma_0 : \Pi'\Rightarrow\Lambda,B$ 推出。若 $\Delta'$ 或 $\Pi'$ 仍含 $A$，先分别对 $\pi_0$ 与原右前提、原左前提与 $\sigma_0$ 各执行一次**降秩** Mix（因左/右子推导高度严格减少 $1$），得出 $\tilde{\pi}_0 : B,\Gamma,\Pi_A\Rightarrow\Delta_A,\Lambda$ 与 $\tilde{\sigma}_0 : \Gamma,\Pi_A\Rightarrow\Delta_A,\Lambda,B$。最后将 $\tilde{\sigma}_0$（作左前提，后件含 $B$）与 $\tilde{\pi}_0$（作右前提，前件含 $B$）执行一次**降度** Mix（$d(B) = d(\neg B) - 1 < d(A)$），经收缩与交换即得 $\Gamma,\Pi_A\Rightarrow\Delta_A,\Lambda$。
+  **(2) 否定 $A=\neg B$**。$(\neg\mathrm{R})$ 与 $(\neg\mathrm{L})$ 的前提分别为 $B,\Gamma\Rightarrow\Delta'$ 和 $\Pi'\Rightarrow\Lambda,B$。将后者与前者按 $B$ 混合，得 $\Gamma,\Pi'\Rightarrow\Delta',\Lambda$。因 $d(B)=d(A)-1$，仍用降度归纳假设。两个分支都无需降秩。
 
 ### 2.5
 
-**(1) 鸽巢原理 $\mathrm{PHP}_n^{n+1}$ 的证明长度反差**：引入扩展变量（相当于允许在证明中使用定义引理 / Cut）时，可逐层构造“把 $n+1$ 只鸽子归约到 $n$ 只鸽子”的归纳映射：若鸽 $n+1$ 未占洞 $n$，则在前 $n$ 鸽中找占据洞 $n$ 的那只 $i$ 并把它改换至鸽 $n+1$ 所占之洞 $j$，从而将 $n+1\to n$ 的单射压为 $n\to (n-1)$ 的单射。如此仅需 $O(n)$ 轮嵌套引用，每轮为 $O(n^3)$ 条单射子句各推常数步，即可得规模 $O(n^4)$（多项式）的扩展归结 / 带切证明。相反，若禁用辅助定义并限制为树形无切 $\mathbf{LK}$ 或命题归结，由于每次分支仅能固定单个变量 $p_{i,j}$ 而无法复用“子规模鸽巢矛盾”这一归纳谓词，根据 Haken（1985）定理，任何命题归结反驳的长度至少为 $c^n$，其中 $c>1$ 为常数；树形无切推导的长度更达 $2^{\Omega(n\log n)}$。
+**(1) 鸽巢原理 $\mathrm{PHP}_n^{n+1}$ 的证明长度反差**。令 $p_{ij}$ 表示鸽 $i$ 占洞 $j$。对 $i\le n$ 和 $j<n$ 引入扩展变量
+
+$$
+q_{ij}\leftrightarrow p_{ij}\lor(p_{in}\land p_{n+1,j}).
+$$
+
+  若鸽 $i$ 未占前 $n-1$ 个洞，它必占洞 $n$，故鸽 $n+1$ 只能占前 $n-1$ 个洞中的某一个，改让鸽 $i$ 占该洞即可。两只鸽不能同时改换洞，改换后的洞也不能已被另一只保留的鸽占据。这就从原子句推出了关于 $q$ 的 $\mathrm{PHP}_{n-1}^{n}$ 子句。每轮处理多项式个子句，每个子句只需按洞号作至多多项式次归结，逐轮降至两鸽一洞即得多项式规模的扩展归结反驳。允许一般切公式时也可用计数引理给出多项式证明。原变量上的归结反驳则受 Haken 指数下界约束。直观地，树形无切证明沿各分支追踪部分分配，许多仅相差鸽号或洞号的子问题需要反复展开。
 
   **(2) 指数塔压缩机制**：先验证 $A_{k+1}$ 继承两条性质。$A_{k+1}(0)$ 即 $\forall y\,(A_k(y)\to A_k(y+1))$，正是 $A_k$ 的第二条；若 $A_{k+1}(x)$ 成立，则由 $y+2^{x+1}=(y+2^x)+2^x$，连用两次 $A_{k+1}(x)$ 便得 $A_{k+1}(x+1)$。把 $A_k$ 的两条性质作为引理经 Cut 引用，每层只需常数步，故 $O(n)$ 步即得 $A_n(0)$。再逐层取 $y=0$ 下降：$A_{k+1}(t)$ 给出 $A_k(2^t)$，从 $A_n(0)$ 出发 $n$ 步便到达 $A_0(2_n(0))$。
 
@@ -276,7 +281,7 @@ $$
 
 ### 2.6
 
-下面纯标准库 Python 脚本实现带重言子句过滤、子句去重与单位传播优先策略的命题归结反驳器，并在 $n=10$ 个变元、三种子句密度 $m/n \in \{2.0, 4.3, 6.0\}$ 的随机 3-SAT 实例上运行统计（每档固定随机种子测试 $5$ 个实例，输出饱和/导出空子句的平均子句数）。
+按定理 2.3 的归纳步骤消元。每轮保留不含所选变元的子句，并加入消去该变元所得的全部非重言归结式。优先选择单位子句中的变元，此时同号子句已由单位子句蕴含，可以先删去。每轮至少消去一个变元，导出空子句判为不可满足，子句集变空判为可满足。累计数包括去重后的初始子句和各轮新增子句。
 
 ```python
 import random
@@ -284,42 +289,29 @@ import random
 def is_taut(cl):
     return any(-l in cl for l in cl)
 
-def resolution_search(clauses, max_clauses=1500):
-    known = set()
-    for c in clauses:
-        fc = frozenset(c)
-        if not fc:
-            return "UNSAT", 1, 0
-        if not is_taut(fc):
-            known.add(fc)
-    steps = 0
-    while len(known) < max_clauses:
-        # 优先选取含单位子句参与归结，否则按长度排序
-        lst = sorted(known, key=len)
-        new = set()
-        found_empty = False
-        for i in range(len(lst)):
-            c1 = lst[i]
-            if len(c1) > 3 and i > 40:
-                continue
-            for j in range(i + 1, len(lst)):
-                c2 = lst[j]
-                if len(c1) + len(c2) > 6 and len(c1) > 1:
-                    continue
-                for lit in c1:
-                    if -lit in c2:
-                        res = (c1 - {lit}) | (c2 - {-lit})
-                        steps += 1
-                        if not res:
-                            return "UNSAT", len(known) + len(new) + 1, steps
-                        if not is_taut(res) and res not in known and len(res) <= 4:
-                            new.add(res)
-                            if len(known) + len(new) >= max_clauses:
-                                return "LIMIT", len(known) + len(new), steps
-        if not new:
-            return "SAT_OR_BOUNDED", len(known), steps
-        known |= new
-    return "LIMIT", len(known), steps
+def resolution_search(clauses):
+    active = {frozenset(c) for c in clauses}
+    active = {c for c in active if not is_taut(c)}
+    count = len(active)
+    while active:
+        if frozenset() in active:
+            return "UNSAT", count
+        units = [abs(next(iter(c))) for c in active if len(c) == 1]
+        v = min(units) if units else min(abs(t) for c in active for t in c)
+        pos = [c - {v} for c in active if v in c]
+        neg = [c - {-v} for c in active if -v in c]
+        rest = {c for c in active if v not in c and -v not in c}
+        if units:
+            # 单位子句已蕴含同号子句，保留其空余部即可
+            if frozenset() in pos:
+                pos = [frozenset()]
+            if frozenset() in neg:
+                neg = [frozenset()]
+        new = {a | b for a in pos for b in neg}
+        new = {c for c in new if not is_taut(c)}
+        count += len(new - rest)
+        active = rest | new
+    return "SAT", count
 
 def rand_3sat(n, m, rng):
     cls = []
@@ -332,12 +324,12 @@ rng = random.Random(2026)
 for ratio in (2.0, 4.3, 6.0):
     m = int(round(10 * ratio))
     stats = [resolution_search(rand_3sat(10, m, rng)) for _ in range(5)]
-    unsat_cnt = sum(1 for st, _, _ in stats if st == "UNSAT")
-    avg_cls = sum(c for _, c, _ in stats) / len(stats)
+    unsat_cnt = sum(1 for st, _ in stats if st == "UNSAT")
+    avg_cls = sum(c for _, c in stats) / len(stats)
     print(f"ratio={ratio:.1f} (m={m:2d}): UNSAT={unsat_cnt}/5, avg_clauses={avg_cls:.1f}")
 ```
 
-  运行结果（$n=10$、宽度上界 $4$、子句上限 $1500$、每档 $5$ 个随机种子）显示：在低密度 $m/n=2.0$ 处平均产生 $835.4$ 条子句（均未在预算内推出空子句），而在临界密度 $m/n=4.3$ 与高密度 $m/n=6.0$ 处子句池迅速触及上限 $1500.0$——这正直观暴露了无启发式纯广度饱和归结面对 3-SAT 子句爆炸时的算力瓶颈（对比第 1 章带冲突驱动学习的 CDCL 引擎）。
+  固定随机种子 $2026$，每档生成 $5$ 个实例。按密度 $2.0,4.3,6.0$ 排列，不可满足的实例数依次为 $0,1,4$，平均累计子句数分别为 $51.4,401.2,829.6$。这组小样本中，随密度增加，消元产生的中间子句显著增多。
 
 ## 第 3 章\quad模态、直觉主义与亚结构逻辑
 
@@ -481,7 +473,7 @@ $$
 
 **(1) $\mathrm{Th}({\mathbb{Z}},<)$ 无 QE**：考察含两自由变元的公式 $\varphi(x,y)\coloneqq \exists z\,(x < z \land z < y)$（即“$x,y$ 之间存在元素”）。在 ${\mathbb{Z}}$ 中取两对元素 $(0,1)$ 与 $(0,2)$：它们均满足 $x < y$ 且 $x\neq y$，故在语言 $\{<\}$ 中满足完全相同的无量词公式。然而 ${\mathbb{Z}}\not\models\varphi(0,1)$ 而 ${\mathbb{Z}}\models\varphi(0,2)$。因此 $\varphi(x,y)$ 不等价于任何无量词公式。
 
-  **(2) $\mathrm{Th}({\mathbb{Z}},<,S,P,0)$ 有 QE**：任意闭项/多项式型项均化归为 $S^k(x)$ 或 $S^k(0)$（$k\in{\mathbb{Z}}$，负幂代表 $P^{|k|}$）。单个存在公式 $\exists x\,\psi(x,\vec{y})$ 化为有限合取：含 $x$ 的原子（或其否定）全部可化简为
+  **(2) $\mathrm{Th}({\mathbb{Z}},<,S,P,0)$ 有 QE**：任意闭项/多项式型项均化归为 $S^k(x)$ 或 $S^k(0)$（$k\in{\mathbb{Z}}$，负幂代表 $P^{|k|}$）。对 $\exists x\,\psi(x,\vec{y})$ 先将无量词部分写成析取范式，逐个处理合取分支。保留不含 $x$ 的条件，按偏移量直接判定两端都含 $x$ 的比较，其他含 $x$ 的原子（或其否定）全部可化简为
 
 $$
 x = t_i,\qquad S^k(x) < t_j,\qquad t_\ell < S^k(x)
@@ -491,8 +483,6 @@ $$
 
 - 若存在等式 $x = t_i$，直接将全部 $x$ 替换为 $t_i$，量词瞬间消除；
 - 否则仅含有限组严格下界 $L_a < x$（$a\in I$）与有限组严格上界 $x < U_b$（$b\in J$）。在离散无端点线性序 $({\mathbb{Z}},<,S,P,0)$ 中：若 $I$ 或 $J$ 为空则存在性恒真（$\top$）；若均非空，存在整数 $x$ 严格夹在所有 $L_a$ 与 $U_b$ 之间，当且仅当每个下界到每个上界至少相距 $2$，即无量词公式 $\bigwedge_{a\in I}\bigwedge_{b\in J} S(L_a) < U_b$。
-
-  （注：亦可用引理 4.3 检验公共子结构延拓：子结构对 $S,P$ 封闭故含整个 ${\mathbb{Z}}$-拷贝，任意新 ${\mathbb{Z}}$-拷贝均可无冲突插入。）
 
 ### 4.4
 
@@ -537,7 +527,7 @@ def fm_eliminate(ineqs, var_idx):
     for r in out:
         if all(v == 0 for v in r[:-1]):
             if r[-1] < 0:
-                return [(Fraction(0), Fraction(-1))]
+                return [(Fraction(0),) * (len(r)-1) + (Fraction(-1),)]
             continue
         cleaned.append(r)
     return list(set(cleaned))
@@ -703,10 +693,10 @@ $$
 
 ### 5.6
 
-下面纯标准库 Python 脚本验证 Paley 图 $P_p$（$p\equiv 1\pmod{4}$ 素数）的 $k$-扩张公理最高阶数，并在 ${\mathbb{F}}_2^4$ 预几何中随机生成多个极大 $\mathrm{acl}$-独立基验证基数恒等于 $4$。
+下面纯标准库 Python 脚本验证 Paley 图 $P_p$（$p\equiv 1\pmod{4}$ 素数）的 $k$-扩张公理最高阶数，并在 ${\mathbb{F}}_2^4$ 预几何中枚举所有极大 $\mathrm{acl}$-独立基验证基数恒等于 $4$。
 
 ```python
-import itertools, random
+import itertools
 
 def is_qr(x, p):
     x %= p
@@ -738,22 +728,15 @@ def acl_f2(gens):
         span |= {x ^ g for x in span}
     return span
 
-rng = random.Random(2026)
-sizes = []
-all_vecs = list(range(1, 16))
-for _ in range(20):
-    order = all_vecs[:]
-    rng.shuffle(order)
-    basis, closed = [], {0}
-    for v in order:
-        if v not in closed:
-            basis.append(v)
-            closed = acl_f2(basis)
-    sizes.append(len(basis))
-print("F_2^4 maximal acl-independent basis sizes (20 trials):", set(sizes))
+bases = []
+for k in range(5):
+    for B in itertools.combinations(range(1, 16), k):
+        if len(acl_f2(B)) == (1 << k) == 16:
+            bases.append(B)
+print("Number of bases:", len(bases), "sizes:", {len(B) for B in bases})
 ```
 
-  运行结果显示：$20$ 次随机顺序贪心构造出的 ${\mathbb{F}}_2^4$ 极大 $\mathrm{acl}$-独立集大小恒为 $\{4\}$，验证了预几何维数的良定义性；同时 Paley 图随素数增大逐步满足更高阶的 Rado 扩张公理：$p=5$ 时最高阶数为 $1$，$p=13,17$ 时为 $2$，$p=29,37,41$ 时达到测试上限 $3$。
+  运行结果显示：独立的 $k$ 元组张成 $2^k$ 个向量，因此 $k\le 4$，且极大独立当且仅当它还张成整个空间。枚举所得 $840$ 个无序基的大小均为 $4$；同时 Paley 图随素数增大逐步满足更高阶的 Rado 扩张公理：$p=5$ 时最高阶数为 $1$，$p=13,17$ 时为 $2$，$p=29,37,41$ 时达到测试上限 $3$。
 
 ## 第 6 章\quado-极小性、NIP 理论与模型论群
 
@@ -783,7 +766,7 @@ $$
 
 ### 6.4
 
-记 $\mathrm{fr}(X)\coloneqq\overline{X}\setminus X$（拓扑闭包减去自身）。首先用 $n=1$ 完整验证：在 $o$-极小结构中，非空 $X\subseteq M$ 写为有限个点 $\{p_1,\dots,p_r\}$ 与开区间 $(a_1,b_1),\dots,(a_s,b_s)$ 之并。若 $s=0$（$\dim X=0$），$X$ 为有限集，在 Hausdorff 序拓扑下已闭，故 $\overline{X}\setminus X=\emptyset$，维数为 $-1 < 0$。若 $s\ge 1$（$\dim X=1$），闭区间端点的并集含于有限集合 $\{a_j, b_j\}_{j=1}^s$ 内，故 $\overline{X}\setminus X$ 为有限集，维数为 $0 < 1$。
+记 $\mathrm{fr}(X)\coloneqq\overline{X}\setminus X$（拓扑闭包减去自身）。首先用 $n=1$ 完整验证：在 $o$-极小结构中，非空 $X\subseteq M$ 写为有限个点 $\{p_1,\dots,p_r\}$ 与开区间 $(a_1,b_1),\dots,(a_s,b_s)$ 之并。若 $s=0$（$\dim X=0$），$X$ 为有限集，在 Hausdorff 序拓扑下已闭，故 $\overline{X}\setminus X=\emptyset$，维数为 $-1 < 0$。若 $s\ge 1$（$\dim X=1$），闭区间端点的并集含于有限集合 $\{a_j, b_j\}_{j=1}^s$ 内，故 $\overline{X}\setminus X$ 为有限集，维数至多为 $0 < 1$。
 
   设 $n\ge 2$ 且结论对 $n-1$ 成立。对 $Y\subseteq M^n$ 与 $t\in M$，记 $Y$ 中第 $i$ 坐标等于 $t$ 的纤维为 $Y_t\subseteq M^{n-1}$。
 
@@ -811,55 +794,28 @@ $$
 \mathbb{M}\models \varphi(g_S, \vec{b}_i) \iff i\notin S \qquad (\forall S\subseteq\{1,\dots,n\},\;\forall i\in\{1,\dots,n\}).
 $$
 
-  这意味着固定公式 $\psi(\vec{y}, x) \coloneqq \neg\varphi(x, \vec{y})$ 能够在任意大尺寸 $n$ 上打碎 $\{\vec{b}_1,\dots,\vec{b}_n\}$，即具有独立性质 IP；取前缀集 $S_k=\{1,\dots,k\}$ 得 $\varphi(g_{S_k}, \vec{b}_i) \iff k < i$，再由紧致性即得序性质 OP。这与背景理论 $T$ 的稳定性直接矛盾。故必存在统一上界 $n$，且 $n$ 不超过 $\psi$ 的 VC 维；这一论证只用到 $T$ 具有 NIP。
+  这意味着固定公式 $\psi(\vec{y}, x) \coloneqq \neg\varphi(x, \vec{y})$ 能够在任意大尺寸 $n$ 上打碎 $\{\vec{b}_1,\dots,\vec{b}_n\}$，即具有独立性质 IP；取前缀集 $S_k=\{1,\dots,k\}$ 得 $\varphi(g_{S_k}, \vec{b}_i) \iff k < i$，再由紧致性即得序性质 OP。这与背景理论 $T$ 的稳定性直接矛盾。故必存在统一上界 $n$，可取 $n=\max\{1,\mathrm{VC}(\psi)\}$；这一论证只用到 $T$ 具有 NIP。
 
 ### 6.6
 
-下面纯标准库 Python 脚本在高度界 $H\in\{10, 50, 200\}$ 下精确枚举既约有理数 $x=p/q$（$0\le p\le H,\; 1\le q\le H$），统计超越指数曲线 $y=e^x$ 与代数抛物线 $y=x^2$ 上同样满足有理高度 $\le H$ 的有理点个数。
+设 $x=p/q$ 为既约分数，$q>0$。因 $p^2$ 与 $q^2$ 互素，抛物线上点 $(x,x^2)$ 的高度为 $\max(|p|,q)^2$。令 $B\coloneqq\lfloor\sqrt H\rfloor$，只需枚举 $-B\le p\le B$、$1\le q\le B$ 的互素对。对指数曲线，由 Lindemann–Weierstrass 定理，非零有理数 $x$ 的指数 $e^x$ 是超越数，故唯一有理点为 $(0,1)$，高度为 $1$。
 
 ```python
-import math
-
-def reduced_rationals_pos(H):
-    rats = [(0, 1)]
-    for q in range(1, H + 1):
-        for p in range(1, H + 1):
-            if math.gcd(p, q) == 1:
-                rats.append((p, q))
-    return rats
+from math import gcd, isqrt
 
 def count_points(H):
-    import bisect
-    rats = reduced_rationals_pos(H)
-    # 精确检验 y = x squared (约分后分子分母 <= H)
-    alg_cnt = 1  # (0, 0)
-    for p, q in rats:
-        if p == 0: continue
-        if p * p <= H and q * q <= H:
-            alg_cnt += 1
-    # 排序有理值并以二分查找检验 y = exp(x) 是否接近高度 <= H 有理点
-    rat_vals = sorted((r / s, r, s) for r, s in rats)
-    keys = [t[0] for t in rat_vals]
-    exp_pts = []
-    for p, q in rats:
-        val = math.exp(p / q)
-        if val > H + 1e-9:
-            continue
-        if p == 0:
-            exp_pts.append((0, 1, 1, 1))
-        else:
-            idx = bisect.bisect_left(keys, val)
-            for j in (idx - 1, idx):
-                if 0 <= j < len(rat_vals) and abs(val - rat_vals[j][0]) < 1e-12:
-                    exp_pts.append((p, q, rat_vals[j][1], rat_vals[j][2]))
-    return alg_cnt, len(exp_pts), exp_pts
+    B = isqrt(H)
+    parabola = sum(gcd(p, q) == 1
+                   for q in range(1, B + 1)
+                   for p in range(-B, B + 1))
+    exponential = int(H >= 1)
+    return parabola, exponential
 
 for H in (10, 50, 200):
-    alg_c, exp_c, pts = count_points(H)
-    print(f"H={H:3d}: parabola y=x^2 pts={alg_c:4d}, exp curve y=e^x pts={exp_c} {pts}")
+    print(H, *count_points(H))
 ```
 
-  运行结果显示：抛物线 $y=x^2$ 在 $H=10, 50, 200$ 上的有理点数从数个迅速增至百余个（按 $\Theta(H)$ 多项式增长），而超越曲线 $y=e^x$ 在全部测试高度下仅命中唯一平凡有理点 $(0, 1)$（事实上由 Lindemann–Weierstrass 定理，对一切非零有理数 $x$，$e^x$ 皆为超越数），鲜明印证了 Pila–Wilkie 定理对超越部分有理点稀疏性的刻画。
+  当 $H=10,50,200$ 时，抛物线上的有理点数依次为 $15,71,255$，指数曲线上均为 $1$。由互素整数对的渐近密度 $6/\pi^2$，抛物线上的点数渐近于 $12H/\pi^2$。整条抛物线都属于代数部分，因而这种线性增长与 Pila–Wilkie 定理相容。
 
 ## 第 7 章\quad超积、Ł oś 定理与非标准分析
 
@@ -952,11 +908,13 @@ import math, numpy as np
 
 rng = np.random.default_rng(7)
 N, M = 10000, 5000
-steps = rng.choice([-1.0, 1.0], size=(M, N)) / math.sqrt(N)
-W = np.cumsum(steps, axis=1)
-max_W = np.maximum(0.0, np.max(W, axis=1))
+max_steps = np.zeros(M, dtype=int)
+for i in range(0, M, 100):
+    batch = max_steps[i:i+100]
+    steps = rng.choice([-1, 1], size=(len(batch), N))
+    batch[:] = np.maximum(0, np.cumsum(steps, axis=1).max(axis=1))
 for a in (0.5, 1.0, 1.5, 2.0):
-    emp = float(np.mean(max_W >= a))
+    emp = float(np.mean(max_steps >= a * math.sqrt(N)))
     theo = math.erfc(a / math.sqrt(2.0))
     print(f"a={a:.1f}: emp P(M_1>=a)={emp:.4f}, theory erfc(a/sqrt2)={theo:.4f}, err={abs(emp-theo):.4f}")
 ```
@@ -1013,10 +971,10 @@ $$
 
 ### 8.4
 
-假设某无限基数 $\mu$ 满足 $\operatorname{cf}(\mu)=\omega$，即存在严格递增共尾序列 $\mu_0<\mu_1<\cdots<\mu$ 使得 $\mu=\sup_{n<\omega}\mu_n$。令 $\kappa_n\coloneqq\mu_n$ 与 $\lambda_n\coloneqq\mu$（$\forall n<\omega$），则 $\kappa_n<\lambda_n$。由 König 不等式（定理 8.5），
+假设某无限基数 $\mu$ 满足 $\operatorname{cf}(\mu)=\omega$，即存在严格递增共尾序列 $\mu_0<\mu_1<\cdots<\mu$ 使得 $\mu=\sup_{n<\omega}\mu_n$。令 $\kappa_n\coloneqq|\mu_n|$ 与 $\lambda_n\coloneqq\mu$（$\forall n<\omega$），则 $\kappa_n<\lambda_n$。由 König 不等式（定理 8.5），
 
 $$
-\mu \;=\; \sup_{n<\omega}\mu_n \;\le\; \sum_{n<\omega}\mu_n \;<\; \prod_{n<\omega}\mu \;=\; \mu^{\aleph_0}.
+\mu \;=\; \sup_{n<\omega}\mu_n \;\le\; \sum_{n<\omega}|\mu_n| \;<\; \prod_{n<\omega}\mu \;=\; \mu^{\aleph_0}.
 $$
 
   若假设 $2^{\aleph_0}=\mu$，则代入上式得
@@ -1132,7 +1090,7 @@ except ValueError as e:
 
 ### 9.3
 
-**(1) 不添新 $<\kappa$-序列**：设 $\gamma<\kappa$、$A\in M$、$f\in M[G]$ 满足 $f:\gamma\to A$。取名字 $\dot{f}\in M^{\mathbb{P}}$ 与条件 $p\in G$ 使 $p\Vdash^*\text{“}\dot{f}:\check{\gamma}\to\check{A}\text{”}$。以下证明集合
+**(1) 不添新 $<\kappa$-序列**：设 $\gamma<\kappa$ 且 $f:\gamma\to M$ 属于 $M[G]$。取序数 $\eta$ 严格大于值域中各元素的秩。因扩张不添序数，有 $\eta\in M$，故 $f:\gamma\to A$，其中 $A=V_\eta^M\in M$。取名字 $\dot{f}\in M^{\mathbb{P}}$ 与条件 $p\in G$ 使 $p\Vdash^*\text{“}\dot{f}:\check{\gamma}\to\check{A}\text{”}$。以下证明集合
 
 $$
 D \;\coloneqq\; \{q\le p : \exists g\in M\,(g:\gamma\to A \land q\Vdash^*\dot{f}=\check{g})\}
@@ -1170,7 +1128,7 @@ $$
 |\mathcal{N}|^M \;\le\; \bigl(|\mathbb{P}|^{\aleph_0}\bigr)^{\aleph_0} \;=\; |\mathbb{P}|^{\aleph_0}.
 $$
 
-  在 $M\models\mathrm{GCH}$ 下，一方面 $|\mathbb{P}|^M = |\omega_2\times\omega|^M = \aleph_2^M$；另一方面，因 $\operatorname{cf}(\aleph_2)=\aleph_2>\aleph_0$，每个 $\omega$-序列在 $\omega_2$ 中均有界（$\omega_2^{\aleph_0} = \sup_{\alpha<\omega_2}|\alpha|^{\aleph_0} \le \aleph_2\cdot 2^{\aleph_1} = \aleph_2\cdot\aleph_2 = \aleph_2$）。从而 $|\mathcal{N}|^M\le\aleph_2^M$。在 $M[G]$ 中，映射 $\sigma\mapsto\sigma_G$ 将 $\mathcal{N}$ 满射到 $\mathcal{P}^{M[G]}(\omega)$，故 $M[G]\models 2^{\aleph_0}\le|\mathcal{N}|=\aleph_2$（因 c.c.c. 保持 $\aleph_2$）。结合下界得 $M[G]\models 2^{\aleph_0}=\aleph_2$。
+  在 $M\models\mathrm{GCH}$ 下，一方面 $|\mathbb{P}|^M = |\omega_2\times\omega|^M = \aleph_2^M$；另一方面，由 GCH，$\aleph_2^{\aleph_0}=(2^{\aleph_1})^{\aleph_0}=2^{\aleph_1\cdot\aleph_0}=\aleph_2$。从而 $|\mathcal{N}|^M\le\aleph_2^M$。在 $M[G]$ 中，映射 $\sigma\mapsto\sigma_G$ 将 $\mathcal{N}$ 满射到 $\mathcal{P}^{M[G]}(\omega)$，故 $M[G]\models 2^{\aleph_0}\le|\mathcal{N}|=\aleph_2$（因 c.c.c. 保持 $\aleph_2$）。结合下界得 $M[G]\models 2^{\aleph_0}=\aleph_2$。
 
 ### 9.5
 
@@ -1408,20 +1366,15 @@ tree = build_finite_binary_tree(5, alive)
 branch = trace_branch(tree, 5)
 print("Tree size:", len(tree), "| Traced height-5 branch:", branch)
 
-# Verify an Aronszajn-like finite truncation: every node has height-h extension,
-# yet all nodes are pairwise almost-equal (illustrating coherent sequences over Q)
-def aronszajn_finite_level(n):
-    # Increasing rational sequences of length n in [0, 1)
-    # In true omega-1-Aronszajn construction, levels are indexed by countable ordinals
-    # and sequences are strictly increasing bounded sequences of rationals;
-    # at limit ordinals one preserves a tail-equivalence class so no cofinal branch exists.
-    return [(k / (n + 2)) for k in range(1, n + 1)]
-
-print("Sample coherent bounded Q-sequence at level 5:", aronszajn_finite_level(5))
-print("Why Konig fails at omega_1: levels are countable, not finite, so pigeonhole breaks at limits.")
+# Finite truncations of a tree with main branch 000... and short side branches
+for h in (3, 5, 8):
+    nodes = build_finite_binary_tree(h, {"0" * h} | {"0" * k + "1" for k in range(h)})
+    path = trace_branch(nodes, h)
+    assert len(path) == h + 1 and all(t in nodes for t in path)
+    print("Depth:", h, "branch:", path)
 ```
 
-  该演示说明：在有限高度乃至 $\omega$-高度的有限分支树中，每个节点的后代集按有限个子节点划分，鸽巢原理保证必有至少一个子节点通达无限深处，从而递推得到一条无限分枝；而在 $\omega_1$-Aronszajn 树中，每层虽至多可数，但在可数极限层处需要从无穷多条路径中仅挑选可数个节点延拓，从而可通过“几乎一致的有理数递增序列”避免产生任何长度为 $\omega_1$ 的共尾分枝。
+  在有限截断中，每次选择仍有后代达到目标深度的孩子。对于高度为 $\omega$ 的有限分支树，若当前节点的后代可达任意有限深度，则至少有一个孩子也有这一性质，否则有限多个深度上界的最大值就给出了整棵子树的上界。从根开始递推，即得无限分枝。对于 $\omega_1$-树，即使能选出一条长为 $\omega$ 的链，也不能保证在第 $\omega$ 层有节点延伸这条链。例如在以严格递增有理数序列为节点的 Aronszajn 树构造中，各层只保留可数多个序列，而共尾分枝将给出从 $\omega_1$ 到 ${\mathbb{Q}}$ 的单射，这是不可能的。
 
 ## 第 11 章\quad描述集合论：Borel/射影层级与决定性公理
 
@@ -1435,7 +1388,7 @@ $$
 T \;\coloneqq\; \{x\upharpoonright n : x\in F,\; n<\omega\} \;\subseteq\; \omega^{<\omega}.
 $$
 
-  显见 $T$ 对前缀封闭（是树）且被修剪（每个 $s=x\upharpoonright n\in T$ 均具有延伸 $x\upharpoonright(n+1)\in T$）。验证 $F=[T]$：显然 $F\subseteq[T]$；反之，若 $y\in[T]$，则对每个 $n<\omega$ 均有 $y\upharpoonright n\in T$，按定义存在 $x_n\in F$ 满足 $x_n\upharpoonright n = y\upharpoonright n$。这说明序列 $x_n$ 的每个基本开邻域最终覆盖 $y$，即 $x_n\to y$。因 $F$ 闭，得 $y\in F$。
+  显见 $T$ 对前缀封闭（是树）且被修剪（每个 $s=x\upharpoonright n\in T$ 均具有延伸 $x\upharpoonright(n+1)\in T$）。验证 $F=[T]$：显然 $F\subseteq[T]$；反之，若 $y\in[T]$，则对每个 $n<\omega$ 均有 $y\upharpoonright n\in T$，按定义存在 $x_n\in F$ 满足 $x_n\upharpoonright n = y\upharpoonright n$。于是 $y$ 的每个基本开邻域最终都包含 $x_n$，即 $x_n\to y$。因 $F$ 闭，得 $y\in F$。
 
 ### 11.2
 
@@ -1481,7 +1434,7 @@ $$
 
 **($\Leftarrow$) $A$ 为来集 $\implies$ II 有必胜策略**：设 $A\supseteq\bigcap_{n<\omega} U_n$，其中每个 $U_n\subseteq\omega^\omega$ 为稠密开集。第 $n$ 轮轮到 II 行棋时，若玩家 I 已给出 $s_{2n}\in\omega^{<\omega}$，因 $U_n$ 稠密，开集 $N_{s_{2n}}\cap U_n$ 非空；再因 $U_n$ 开，存在基本开集 $N_{s_{2n+1}}\subseteq N_{s_{2n}}\cap U_n$（且可取严格延伸 $s_{2n+1}\supsetneq s_{2n}$）。II 按此策略行棋，最终产生的序列 $x=\bigcup_k s_k$ 满足对一切 $n<\omega$ 均有 $x\in N_{s_{2n+1}}\subseteq U_n$，故 $x\in\bigcap_n U_n\subseteq A$，II 必胜。
 
-  **($\Rightarrow$) II 有必胜策略 $\sigma$ $\implies$ $A$ 为来集**：设 $\sigma$ 为 II 的必胜策略（对 I 任意严格延伸位置 $s$，输出严格延伸 $\sigma(s)\supsetneq s$）。递归构造一列有限序列族 $\{P_n\}_{n<\omega}\subseteq\omega^{<\omega}$ 满足：(i) 每个 $P_n$ 内成员两两不可比较（即对应基本开集两两不交）；(ii) 每个 $t\in P_n$ 均为依据 $\sigma$ 走完 II 的一步后的合法历史；(iii) 开集 $U_n\coloneqq\bigcup_{t\in P_n} N_t$ 在 $\omega^\omega$ 中**稠密**；(iv) 每个 $t\in P_{n+1}$ 均严格延伸某个 $t'\in P_n$ 且由 I 一步及 II 按 $\sigma$ 回应得到。
+  **($\Rightarrow$) II 有必胜策略 $\sigma$ $\implies$ $A$ 为来集**：设 $\sigma$ 为 II 的必胜策略。策略可依赖完整历史，下文给每个入选的末位置保存产生它的对局历史，$\sigma(s)$ 表示沿此历史在 I 走出 $s$ 后的回应。递归构造 $P_n\subseteq\omega^{<\omega}$（$n<\omega$） 满足：(i) 每个 $P_n$ 内成员两两不可比较（即对应基本开集两两不交）；(ii) 每个 $t\in P_n$ 均为某段合法历史中 II 按 $\sigma$ 回应后的末位置；(iii) 开集 $U_n\coloneqq\bigcup_{t\in P_n} N_t$ 在 $\omega^\omega$ 中**稠密**；(iv) 每个 $t\in P_{n+1}$ 均严格延伸某个 $t'\in P_n$ 且由 I 一步及 II 按 $\sigma$ 回应得到。
 
 - $n=0$：将 $\omega^{<\omega}$ 中所有非空序列枚举为 $\{r_k\}_{k<\omega}$。按贪心法遍历 $k$：若 $N_{r_k}$ 与已纳入 $P_0$ 的全部 $N_u$ 均不相交，则将 $\sigma(r_k)$ 纳入 $P_0$。验证 $U_0$ 稠密：任取基本开集 $N_w=N_{r_k}$；若未被跳过则 $N_{\sigma(r_k)}\subseteq N_w\cap U_0$，若被跳过则 $N_w$ 必与此前已入 $P_0$ 的某 $N_u$ 相交。显然 $P_0$ 中成员两两不交。
 - $n\to n+1$：对每个 $t\in P_n$，将严格延伸 $t$ 的全部有限序列枚举为 $\{r_k^{(t)}\}_{k<\omega}$，重复上述贪心法在 $N_t$ 内部构造两两不交的 $\{\sigma(r_k^{(t)})\}$ 并汇总为 $P_{n+1}$。同理可证 $U_{n+1}$ 在每个 $N_t$ 中稠密，再因 $U_n$ 稠密得 $U_{n+1}$ 在 $\omega^\omega$ 中稠密。
@@ -1490,7 +1443,7 @@ $$
 
 ### 11.5
 
-**(a) $\omega$ 与 ${\mathbb{R}}$ 上无自由超滤子**：先用 AD 证明每个子集 $A\subseteq 2^\omega$ 具有 Baire 性质。把习题 11.4 的 Banach–Mazur 博弈限制在基本开集 $N_s$ 内：若 II 有必胜策略，则 $A$ 在 $N_s$ 中为来集；若 I 有必胜策略且首招为 $t\supseteq s$，则 $A$ 在 $N_t$ 中为贫集。令 $U$ 为所有使 $A$ 在其中为来集的 $N_s$ 之并，便知 $A\triangle U$ 为贫集。
+**(a) $\omega$ 与 ${\mathbb{R}}$ 上无自由超滤子**：先注意 AD 推出实数集族的可数选择：对一列非空实数集，让 I 首先报下标，以后各步不计，II 逐位给出该集合中实数的编码即胜。I 无必胜策略，故 II 的必胜策略给出选择函数。以下可据此对可数多个贫集选取其疏集覆盖的编码。再用 AD 证明每个子集 $A\subseteq 2^\omega$ 具有 Baire 性质。把习题 11.4 的 Banach–Mazur 博弈限制在基本开集 $N_s$ 内：若 II 有必胜策略，则 $A$ 在 $N_s$ 中为来集；若 I 有必胜策略且首招为 $t\supseteq s$，则 $A$ 在 $N_t$ 中为贫集。令 $U,W$ 分别为使 $A$ 在其中为来集、贫集的所有基本开集之并。上述博弈说明 $U\cup W$ 稠密，而 $U\setminus A$ 和 $W\cap A$ 都是贫集，故 $A\triangle U$ 是贫集。
 
   反设 $\mathcal{U}$ 是 $\omega$ 上的自由（非主）超滤子。经特征函数双射 $\mathcal{P}(\omega)\cong 2^\omega$ 将 $\mathcal{U}$ 视为 $2^\omega$ 的子集。
 
@@ -1504,7 +1457,10 @@ $$
 - 若不存在 $n\in\omega$ 使 $[-n,n]\in\mathcal{V}$，令 $g:{\mathbb{R}}\to\omega$ 为 $g(x)=\lfloor|x|\rfloor$，则前推超滤子 $g_*\mathcal{V}=\{S\subseteq\omega : g^{-1}(S)\in\mathcal{V}\}$ 在 $\omega$ 上非主（否则某 $g^{-1}(\{n\})\subseteq[-n-1,n+1]\in\mathcal{V}$），矛盾。
 - 若存在 $[-n_0,n_0]\in\mathcal{V}$，反复二分区间（利用 $\mathcal{V}$ 有限可加）得到一列长度趋于 $0$ 且皆在 $\mathcal{V}$ 中的闭区间 $I_0\supseteq I_1\supseteq\cdots$，交于唯一实数 $r\in{\mathbb{R}}$。因 $\mathcal{V}$ 非主，有 ${\mathbb{R}}\setminus\{r\}\in\mathcal{V}$。令 $h:{\mathbb{R}}\setminus\{r\}\to\omega$ 为 $h(x)=\max(0,\lfloor-\log_2|x-r|\rfloor)$，则 $h_*\mathcal{V}$ 为 $\omega$ 上超滤子且非主（对任意 $m\in\omega$，选取足够小的 $I_k\in\mathcal{V}$ 使直径 $<2^{-(m+1)}$，则 $I_k\cap h^{-1}(\{m\})=\emptyset$），矛盾。
 
-  **(b) 无 Vitali 不可测集与全实数集可测性**：同 (a)，由 Banach–Mazur 博弈的决定性，任意 $A\subseteq{\mathbb{R}}$ 在 $\mathrm{ZF}+\mathrm{AD}$ 下均具有 Baire 性质，据此直接排除 Vitali 集：若 $V\subseteq{\mathbb{R}}$ 为 ${\mathbb{Q}}$-陪集代表元集且具 Baire 性质，则 ${\mathbb{R}}=\bigcup_{q\in{\mathbb{Q}}}(V+q)$ 使 $V$ 不能贫集，故在某开区间 $I$ 上来集；取足够小非零有理数 $q\neq 0$ 使 $(I\cap(I+q))\neq\emptyset$，则 $V$ 与 $V+q$ 在该开区间内交集来集故非空，与两两不交矛盾。更进一步，考虑 Mycielski–Świerczkowski 覆盖博弈：I 逐位给出一点 $x$，II 在第 $n$ 步给出测度至多 $\varepsilon/4^{n+1}$ 的有限区间并 $G_n$，I 胜当且仅当 $x\in A\setminus\bigcup_n G_n$。II 有必胜策略则 $A$ 的外测度至多为 $\varepsilon$，I 有必胜策略则 $A$ 含正测度的可测子集；于是在 AD 下任意 $A\subseteq{\mathbb{R}}$ 的内外 Lebesgue 测度相等，即全部实数子集皆 Lebesgue 可测。
+  **(b) 无 Vitali 不可测集与全实数集可测性**：(a) 的博弈论证同样适用于 $\omega^\omega$。由无理数空间与 $\omega^\omega$ 同胚且 ${\mathbb{Q}}$ 为贫集，任意 $A\subseteq{\mathbb{R}}$ 均具有 Baire 性质。据此直接排除 Vitali 集：若 $V\subseteq{\mathbb{R}}$ 为 ${\mathbb{Q}}$-陪集代表元集且具 Baire 性质，则 ${\mathbb{R}}=\bigcup_{q\in{\mathbb{Q}}}(V+q)$ 使 $V$ 不能贫集，故在某开区间 $I$ 上来集；取足够小非零有理数 $q\neq 0$ 使 $(I\cap(I+q))\neq\emptyset$，则 $V$ 与 $V+q$ 在该开区间内交集来集故非空，与两两不交矛盾。
+  进一步，在 $[0,1]$ 内取 $A$ 的 Borel 子集 $B$ 使其测度达到内测度（取逼近上确界的可数并）。固定 $\varepsilon>0$，令 I 逐位给出 $x$ 的二进制展开，II 在第 $n$ 位后给出测度小于 $\varepsilon/4^{n+1}$ 的有限个有理开区间之并 $G_n$（$n$ 从 $0$ 起）。I 胜当且仅当 $x\in (A\setminus B)\setminus\bigcup_nG_n$。双方每步都只有可数种选择。
+
+  若 I 有必胜策略，所有可能输出构成 $\omega^\omega$ 的连续像，故是 $A\setminus B$ 中的解析集。它必为零测集，否则其正测度 Borel 子集可并入 $B$。但零测集可由总长度小于 $\varepsilon/4$ 的可数列有理开区间覆盖，依次取有限段使第 $n$ 段后剩余总长度小于 $\varepsilon/4^{n+2}$，II 按段出招即可获胜，矛盾。故 II 有必胜策略。第 $n$ 步至多有 $2^{n+1}$ 种回应，全体回应覆盖 $A\setminus B$ 且总测度至多 $\sum_{n\ge0}2^{n+1}\varepsilon/4^{n+1}=\varepsilon$。由 $\varepsilon$ 任意得 $A\setminus B$ 零测。逐个平移单位区间即得一般结论。
 
 ### 11.6
 
@@ -1660,7 +1616,7 @@ $$
 
 ### 12.6
 
-下面 Python 脚本定义含序数高度（使用 CNF 三元组编码）的微型 $\omega$-证明树节点，检查 $\mathrm{TI}(\omega^2)$ 阶梯割节点经过降秩归约与单步切消后的高度上界 $\omega^{\alpha_0}\#\omega^{\alpha_1} < \omega^\alpha$，并验证全部高度不等式。
+以下用布尔值表示真、假文字，量词限于变元不自由出现的情形，故 $\omega$-规则的相同前提可共用一个节点。检查每步推理与高度标号，再按单步切消证明递推变换后的高度上界。
 
 ```python
 # Minimal ordinal-labeled omega-proof cut-elimination height verifier
@@ -1717,10 +1673,20 @@ class ProofNode:
 
 def elim_height(node, target_rank):
     # Check proof tree invariant and compute post-elimination height <= omega to height
-    if node.rule == "axiom":
-        h = cnf_omega_pow(())  # 1
-        assert cnf_cmp(h, cnf_omega_pow(node.height)) <= 0
-        return h
+    rule, seq, kids = node.rule, node.concl, node.children
+    assert all(cnf_cmp(c.height, node.height) < 0 for c in kids)
+    if rule == "axiom":
+        assert not kids and True in seq
+        return cnf_omega_pow(())
+    if rule == "cut":
+        assert len(kids) == 2
+        left, right = (c.concl - seq for c in kids)
+        assert len(left) == len(right) == 1
+        formula = next(iter(left))
+        assert right == {dual(formula)} and all(seq <= c.concl for c in kids)
+        assert rank(formula) == node.cut_rank <= target_rank
+    else:
+        assert any(valid_intro(rule, seq, p, kids) for p in seq if isinstance(p, tuple))
     ch = [elim_height(c, target_rank) for c in node.children]
     if node.rule == "cut" and node.cut_rank == target_rank:
         h = cnf_nsum(ch[0], ch[1])
@@ -1740,20 +1706,42 @@ W2 = ((cnf_add(ONE, ONE), 1),) # omega to 2
 W2_PLUS_1 = cnf_succ(W2)
 W2_PLUS_2 = cnf_succ(W2_PLUS_1)
 
-# Build a miniature TI(omega to 2) ladder with a rank-1 cut
-ax1 = ProofNode("axiom", "true", ZERO)
-step1 = ProofNode("omega", "forall x P(x)", W2, children=(ax1,))
-step2 = ProofNode("exists", "exists x ~P(x)", W2_PLUS_1, children=(ax1,))
-root = ProofNode("cut", "empty", W2_PLUS_2, cut_rank=1, children=(step1, step2))
+def rank(p):
+    return 0 if isinstance(p, bool) else 1 + max(rank(t) for t in p[1:])
+
+def dual(p):
+    if isinstance(p, bool): return not p
+    duals = {"and":"or", "or":"and", "omega":"exists", "exists":"omega"}
+    return (duals[p[0]], *(dual(t) for t in p[1:]))
+
+def valid_intro(rule, seq, formula, kids):
+    if rule != formula[0]: return False
+    ctx = seq - {formula}
+    args = formula[1:]
+    if rule == "or":
+        return len(kids) == 1 and any(kids[0].concl == ctx | {t} for t in args)
+    if rule not in ("and", "omega", "exists"): return False
+    return [c.concl for c in kids] == [ctx | {t} for t in args]
+
+# Common context: true or false. Both premises keep this context.
+D = ("or", True, False)
+A = ("omega", True)
+B = dual(A)
+ax1 = ProofNode("axiom", {D, True}, ZERO)
+ax2 = ProofNode("axiom", {True, False}, ZERO)
+disj = ProofNode("or", {D, False}, ONE, children=(ax2,))
+step1 = ProofNode("omega", {D, A}, W2, children=(ax1,))
+step2 = ProofNode("exists", {D, B}, W2_PLUS_1, children=(disj,))
+root = ProofNode("cut", {D}, W2_PLUS_2, cut_rank=1, children=(step1, step2))
 
 res_h = elim_height(root, 1)
 print("Original height:", cnf_str(root.height))
-print("Post-elim height:", cnf_str(res_h))
+print("Computed height bound:", cnf_str(res_h))
 print("Upper bound w^alpha:", cnf_str(cnf_omega_pow(root.height)))
 print("Strictly <= w^alpha?", cnf_cmp(res_h, cnf_omega_pow(root.height)) <= 0)
 ```
 
-  输出确认：原始高度标号为 $\omega^2+2$ 的割节点在消去割秩 $1$ 后，有限截断树实际计算高度为 $4$（对应的理论最坏高度上界为 $\omega^{\omega^2+2}$），严格满足 $\alpha'\le\omega^\alpha$ 不等式。
+  割公式为 $\forall x\,\top$，两侧保留公共上下文 $\{\top\lor\bot\}$。根的原始标号为 $\omega^2+2$。程序在两侧分别算出高度上界 $2,3$，自然和为 $5<\omega^{\omega^2+2}$。此数只是上界，事实上由公理 $\{\top\}$ 一步引入析取就得到无割证明。
 
 ## 第 13 章\quad图灵度、算术/解析层级与逆向数学五大系统
 
@@ -1782,7 +1770,7 @@ $$
 
 ### 13.2
 
-在 $\mathrm{RCA}_0$ 上，已知任意算术概括均等价于“对每个集合 $X$，任意单射 $f:{\mathbb{N}}\to{\mathbb{N}}$（可相对化于 $X$）的值域 $\operatorname{ran}(f)=\{m : \exists k\,(f(k)=m)\}$ 存在”。（原因：将任意 $\Sigma^0_1$ 集 $\{\exists k\,\theta(m,k)\}$ 枚举为单射之值域即可得到图灵跳跃 $X'$，进而迭代获得全部算术集合。）
+在 $\mathrm{RCA}_0$ 上，已知任意算术概括均等价于“对每个集合 $X$，任意单射 $f:{\mathbb{N}}\to{\mathbb{N}}$（可相对化于 $X$）的值域 $\operatorname{ran}(f)=\{m : \exists k\,(f(k)=m)\}$ 存在”。（原因：对任意 $\Sigma^0_1(X)$ 谓词 $S(m)$，可将 $\{2m:S(m)\}\cup\{2m+1:m\in{\mathbb{N}}\}$ 无重复地枚举为单射的值域。由值域的偶数部分即可复原满足 $S$ 的数所成的集合。特别地，取 $S(m)$ 为“$\Phi_m^X(m)$ 停机”，便得到图灵跳跃 $X'$，进而迭代获得全部算术集合。）
 
   给定任意单射 $f:{\mathbb{N}}\to{\mathbb{N}}$，在 $\mathrm{RCA}_0$ 中定义递增有界实数序列：
 
@@ -1850,7 +1838,7 @@ $$
 
     进而 $I_k \le J_k + 1 \le (2^k - 1) + 1 = 2^k$。
 
-  由于每个 $J_k$ 有限，存在最后一次伤害阶段 $s_k$；自 $s_k$ 以后 $R_k$ 的见证元 $x_k$（在尚未存在时选取一次即永久固定）和约束 $r_k$ 再也不被更改。故 $R_k$ 最终稳定并获满足：若 $\Phi_e^B(x_k)\downarrow=0$（对 $k=2e$），必在某个阶段 $t>s_k$ 被枚举入 $A$ 并冻结 $B$ 在其查询段（确保最终 $B$ 与 $B_t$ 在查询段一致），故 $\Phi_e^B(x_k)=0\neq 1=A(x_k)$；否则 $x_k\notin A$，故 $A(x_k)=0\neq\Phi_e^B(x_k)$。
+  由于更高优先级的需求只行动有限多次，可取阶段 $s_k$ 使此后 $R_k$ 不再受伤害。其见证元一经选取便固定，约束还可能因自身行动而更新一次。故 $R_k$ 最终稳定并获满足：若 $\Phi_e^B(x_k)\downarrow=0$（对 $k=2e$），必在某个阶段 $t>s_k$ 被枚举入 $A$ 并冻结 $B$ 在其查询段（确保最终 $B$ 与 $B_t$ 在查询段一致），故 $\Phi_e^B(x_k)=0\neq 1=A(x_k)$；否则 $x_k\notin A$，故 $A(x_k)=0\neq\Phi_e^B(x_k)$。
 
 ### 13.5
 
@@ -1866,24 +1854,27 @@ $$
 
   由假设取 $R_T$ 的素理想 $P$。若 $\sigma$ 已决且 $i_\sigma=1$，则 $x_\sigma^{n_\sigma}=0\in P$，故 $x_\sigma\in P$；若 $i_\sigma=0$，则 $x_\sigma-1\in P$，故 $x_\sigma\notin P$。递归定义 $f$：记 $\sigma=f\upharpoonright k$，令 $f(k)=0$ 当且仅当 $x_\sigma\in P$。于是 $\sigma$ 已决时 $f(k)=1-i_\sigma$，总是走向未枯竭的一侧。用 $\mathrm{RCA}_0$ 中的 $\Pi^0_1$ 归纳对 $k$ 证明：$f\upharpoonright k$ 对一切 $n\ge k$ 在 $T$ 中都有长为 $n$ 的延伸。$k=0$ 时由 $T$ 无限得出。设对 $\sigma=f\upharpoonright k$ 成立，若 $\sigma^\frown f(k)$ 没有某个长度 $n$ 的延伸，则另一侧必有，从而 $\sigma$ 已决且 $i_\sigma=f(k)$，矛盾。特别地，每个 $f\upharpoonright k\in T$，即 $f\in[T]$。
 
-  **($\Rightarrow$) $\mathrm{WKL}_0\implies$ 素理想存在**：设 $R=\{r_0, r_1, \dots\}$ 为可数交换环且 $1\neq 0$。在 $\mathrm{RCA}_0$ 中引入命题变元 $p_r$（意指 $r\in P$）与公理集 $\Gamma$：
+  **($\Rightarrow$) $\mathrm{WKL}_0\implies$ 素理想存在**：设 $R=\{r_0, r_1, \dots\}$ 为可数交换环且 $1\neq 0$。对前 $n$ 个环元用一个二元串给出归属判断，记拟放入理想的为 $P$，拟排除的为 $S$。称下式的有限数据为一个矛盾见证：
 
 $$
-p_0,\quad \neg p_1,\quad p_a\land p_b\to p_{a+b},\quad p_a\to p_{ra},\quad p_{ab}\to p_a\lor p_b \qquad (\forall r,a,b\in R).
+\prod_{s\in S}s^{e_s}=\sum_{p\in P}a_p p,\qquad e_s\in{\mathbb{N}},\quad a_p\in R
 $$
 
-  在 $\mathrm{RCA}_0$ 中，命题逻辑紧致性定理等价于 $\mathrm{WKL}_0$：若 $\Gamma$ 的每个有限子集 $\Gamma_0$ 皆可满足，则将所有满足 $\Gamma_0$（限制于前 $n$ 变元）的真值赋值构成一棵无限可计算二元树，由 $\mathrm{WKL}_0$ 抽取的无限路径即给出 $\Gamma$ 的全局真值赋值 $v$，进而 $P\coloneqq\{r\in R : v(p_r)=\top\}$ 即为 $R$ 的真素理想。
+  （空积为 $1$，空和为 $0$）。令 $T$ 由所有长度为 $n$、其每个前缀（包括全串）均无编码小于 $n$ 的矛盾见证的串组成。此为有界检验，给出 $\mathrm{RCA}_0$ 中的一棵二元树。
 
-  余下验证 $\Gamma$ 的任意有限子集 $\Gamma_0$ 可满足：记 $\Gamma_0$ 提及的有限环元集为 $S=\{s_1,\dots,s_m\}\subseteq R$，并设它们满足的有限条加乘关系对应多项式 $f_1,\dots,f_k\in{\mathbb{Z}}[x_1,\dots,x_m]$（将 $s_i$ 映射至 $x_i$ 后在 $R$ 内归零），置理想 $J\coloneqq(f_1,\dots,f_k)\subseteq{\mathbb{Z}}[x_1,\dots,x_m]$。由于存在环同态 ${\mathbb{Z}}[\vec x]/J \to R$，若 $1\in J$ 则必有 $1=0$ 在 $R$ 中成立，矛盾；故 $1\notin J$。
+  若某层为空，则该层每个赋值都有见证（前缀的见证可用零系数和零指数延伸）。相邻两子节点的见证可以合并。写 $x$ 为待决定的下一个元，$I$ 表示由此前 $P$ 生成的有限线性组合，两个见证给出
 
-- 若 $J\cap{\mathbb{Z}} = \{0\}$（即 $1\notin J{\mathbb{Q}}[\vec x]$），由 ${\mathbb{Q}}$ 上有效 Hilbert 零点定理，存在有限代数扩域 $K/{\mathbb{Q}}$ 及环同态 $\psi:{\mathbb{Z}}[\vec x]/J\to K$；
-- 若存在正整数 $N\in J\cap{\mathbb{Z}}$（$N\ge 2$），分解 $N=\prod_i p_i^{e_i}$；必存在某素因子 $p\mid N$ 使 $1\notin J{\mathbb{F}}_p[\vec x]$（否则对每 $i$ 写 $1-p_i^{e_i}h_i\in J$，乘积得 $N\prod h_i\equiv 1\pmod J$，与 $N\in J$ 矛盾），由 ${\mathbb{F}}_p$ 上有效零点定理得有限扩域 $K={\mathbb{F}}_{p^d}$ 及同态 $\psi:{\mathbb{Z}}[\vec x]/J\to K$。
+$$
+u=a+bx,\qquad vx^m\in I,\qquad a\in I,
+$$
 
-  在两情形下，$K$ 皆为域（无零因子），故令 $v(p_{s_i})=\top \iff \psi(x_i)=0$（若 $s_i=0$ 强制置 $\top$，$s_i=1$ 强制置 $\bot$）即满足 $\Gamma_0$ 中全部加、乘与素性公式（因 $\ker(\psi)$ 为素理想）。由此 $\Gamma$ 有限可满足，由 $\mathrm{WKL}_0$ 得 $R$ 的素理想。
+  其中 $u,v$ 是此前 $S$ 中元素的乘积。由二项式展开得 $vu^m\in I$，这就是父节点的见证。这里的理想成员关系只用显式线性组合表示，无须先构造理想集合。逐层向上合并有限个见证，至根得到 $1=0$，矛盾。故 $T$ 无限。
+
+  由 $\mathrm{WKL}_0$ 取路径。路径所选集合不可能有任何矛盾见证，因为足够长的前缀必会检出它。故它含 $0$ 而不含 $1$，对加法和任意环元的乘法封闭（否则被排除的和或倍数就是见证），且两个被排除元素的乘积也必被排除。因此它是素理想。
 
 ### 13.6
 
-下面 Python 脚本构造深度 $d=8$ 的有限 Kleene 树截断（依托合成的有限停机步骤模拟不交 c.e. 集 $A_0, A_1$），统计各层节点数，并演示 Jockusch–Soare 低基定理的“始终进入更大/未枯竭子树”分支选择启发式。
+下面 Python 脚本构造深度 $d=8$ 的有限 Kleene 树截断（依托合成的有限停机步骤模拟不交 c.e. 集 $A_0, A_1$），统计各层节点数，并在可到达第 $8$ 层的分枝中选最左的一条。
 
 ```python
 # Finite truncation of Kleene tree and Low Basis branching heuristic
@@ -1919,7 +1910,7 @@ for d in range(1, depth + 1):
 for d in range(depth + 1):
     print(f"Level {d}: {len(layers[d]):3d} surviving nodes")
 
-# Low-basis style greedy choice: pick bit that preserves reachability to max depth
+# Greedy choice: pick bit that preserves reachability to max depth
 cur = ""
 for d in range(depth):
     left_ok = any(s.startswith(cur + "0") for s in layers[depth])
@@ -1927,10 +1918,10 @@ for d in range(depth):
     # Always prefer 0 (leftmost infinite branch) if reachable, else 1
     cur += "0" if left_ok else "1"
     assert left_ok or right_ok
-print("Selected low-basis style path to depth 8:", cur)
+print("Selected leftmost path to depth 8:", cur)
 ```
 
-  输出显示受停机条件剪枝后，第 $8$ 层仍保留 $16$ 个存活节点，且“优先左支保持达底”策略成功选出满足全部有界停机分离条件的路径（注：在实际 $\omega$-树中，每步调用 $\emptyset'$ 判定左/右子树是否无限可严格将路径的跳跃压低在 $\emptyset'$ 内）。
+  输出显示受停机条件剪枝后，第 $8$ 层仍保留 $16$ 个存活节点，且“优先左支保持达底”策略成功选出满足全部有界停机分离条件的路径。在无限可计算二元树中，用 $\emptyset'$ 判断左右子树是否无限再选最左路径，只能直接保证 $P\le_T\emptyset'$。例如要求长为 $n$ 的串在所有 $e<n$ 且 $\Phi_{e,n}(e)$ 已停机的位置取 $1$，这棵可计算树的最左路径正是 $\emptyset'$，并不低。低基定理还要逐项判断能否保留使 $\Phi_e^P(e)$ 不停机的无限子树，才能保证 $P'\le_T\emptyset'$。
 
 ## 第 14 章\quad依值类型论、构造演算与 Curry–Howard–Lambek 对应
 
@@ -2035,7 +2026,7 @@ $$
 - *$J$-消去子*：给定动机函子 $C$（作用在 $\Gamma.A.A.\mathrm{Id}_A$ 上）与基例 $d(\gamma, x)\in C(\gamma, x, x, \mathrm{id}_x)$，对任意 $p:x\to y$（在 $A(\gamma)$ 中），注意 $(\mathrm{id}_\gamma, \mathrm{id}_x, p)$ 是从 $(\gamma, x, x, \mathrm{id}_x)$ 到 $(\gamma, x, y, p)$ 的合法态射（因为 $p\circ \mathrm{id}_x = p = p\circ\mathrm{id}_x$）。定义 $J(C,d,\gamma,x,y,p) \coloneqq C(\mathrm{id}_\gamma, \mathrm{id}_x, p)(d(\gamma,x))$。当 $p=\mathrm{id}_x$ 时，该态射恰为恒等态射，由函子保恒等立得 $J(C,d,\gamma,x,x,\mathrm{id}_x) = d(\gamma,x)$，精确满足 $\beta$-计算规则。
 
   **(2) UIP 与 K-公理的反例**：取封闭类型 $G\coloneqq B({\mathbb{Z}}/2{\mathbb{Z}})$——它是一个仅含单个对象 $\star$、态射群为 $\operatorname{Hom}_G(\star,\star) = \{\mathrm{id}_\star, \tau\}$（满足 $\tau\circ\tau = \mathrm{id}_\star$, $\tau\neq\mathrm{id}_\star$）的小群胚。考察类型 $\mathrm{Id}_G(\star,\star)$ 的解释，它是集合 $\{\mathrm{id}_\star, \tau\}$ 上的离散群胚；进而二次恒等类型 $\mathrm{Id}_{\mathrm{Id}_G(\star,\star)}(\tau, \mathrm{id}_\star)$ 的解释是离散群胚中的态射集 $\operatorname{Hom}_{\mathrm{disc}}(\tau, \mathrm{id}_\star) = \emptyset$（因为 $\tau\neq\mathrm{id}_\star$）。
-  若 K-公理（或 UIP）在 MLTT 中可证，则群胚模型必验证 $\forall p:\mathrm{Id}_G(\star,\star),\,\mathrm{Id}(p,\mathrm{refl}_\star)$ 非空，于是代入 $p=\tau$ 得出 $\emptyset$ 中有元素，矛盾。故 K-公理与 UIP 均独立于内涵 MLTT。
+  若 K-公理（或 UIP）在 MLTT 中可证，则群胚模型必验证 $\forall p:\mathrm{Id}_G(\star,\star),\,\mathrm{Id}(p,\mathrm{refl}_\star)$ 非空，于是代入 $p=\tau$ 得出 $\emptyset$ 中有元素，矛盾。故 K-公理和 UIP 均不可由内涵 MLTT 推出。另一方面，取离散群胚构成的集合模型时，任意两个对象间至多有一个态射，K-公理与 UIP 都成立，故二者独立于内涵 MLTT。
 
 ### 14.6
 
@@ -2352,7 +2343,7 @@ $$
 - $n=k+1$（$k\ge 0$）：$\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^k\cdot\mathrm{loop}, 0) = \mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}, \mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^k, 0)) = \mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}, k) = k+1$；
 - $n=-(k+1)$（$k\ge 0$）：同理利用 $\mathrm{transport}^{\mathrm{Code}}(\mathrm{loop}^{-1}, m)=m-1$ 归纳得 $-k-1$。
 
-  综上 $(\mathrm{base}=_{S^1}\mathrm{base}) \simeq {\mathbb{Z}}$，因 ${\mathbb{Z}}$ 是 $0$-集合，故 $\pi_1(S^1,\mathrm{base})\simeq{\mathbb{Z}}$。
+  综上 $(\mathrm{base}=_{S^1}\mathrm{base}) \simeq {\mathbb{Z}}$。固定 $m$，对 $n$ 作正负归纳，由结合律及逆元律得 $\mathrm{loop}^{m+n}=\mathrm{loop}^m\cdot\mathrm{loop}^n$，故解码将整数加法送到环路拼接。因 ${\mathbb{Z}}$ 是 $0$-集合，故 $\pi_1(S^1,\mathrm{base})\simeq{\mathbb{Z}}$。
 
 ### 15.5
 
@@ -2479,7 +2470,12 @@ end HoTTProofs
 -- helix base = Int
 -- helix (loop i) = ua sucEquiv i
 -- encode (x : S1) (p : base == x) = transp (fun i => helix (p i)) i0 (pos 0)
--- Under Cubical TT, encode base (loop . loop . loop) reduces strictly to (pos 3)
+-- step n : transport (ua sucEquiv) n == n + 1
+-- step n = ua-beta sucEquiv n
+-- decode : (x : S1) -> helix x -> base == x
+-- decode base n = loopPower n
+-- decode (loop i) = decodePath i
+-- decodePath uses funExt and loopPower (n - 1) . loop == loopPower n
 ```
 
   说明：在 Lean 4 中显式定义 `Type u` 值的归纳路径类型 `Path` 后，`cases` 直接对端点与路径作归纳即可给出无 UIP、零公理的 Eckmann–Hilton 与 $\mathrm{isProp}\Rightarrow\mathrm{isSet}$ 证明；而在 Cubical 类型论中，区间变元 `i : I` 使 `transp` 沿 `ua` 直接完成计算归约，恢复了闭自然数项的规范性。
@@ -2537,12 +2533,12 @@ $$
 
 - 错误版 1：`theorem inf_primes : forall n : Nat, exists p, p > n -> Nat.Prime p`（把合取 $\land$ 误写成蕴涵 $\to$。只需取 $p=0$，对所有 $n$ 均有 $0>n$ 为假，蕴涵空真，用 `omega` 即可直接导出假定理）。
 - 错误版 2：`theorem foo (p : Nat) (h : p < 0) : ...`（前提自相矛盾，空真通过）。
-- **修正版**：`theorem inf_primes : forall n : Nat, exists p, p > n /\ Nat.Prime p`（或用 Mathlib 集合无限性 `Set.Infinite {p : Nat | Nat.Prime p}`）。
+- **修正版**：`theorem inf_primes : forall n : Nat, exists p, p > n $\land$ Nat.Prime p`（或用 Mathlib 集合无限性 `Set.Infinite {p : Nat | Nat.Prime p}`）。
 
   **案例 (b)：退化代数实例与类型类失配**。AI 自动形式化“每个有限整环均为域”或“非平凡环中 $1\neq 0$”时，常见错误声明：
 
-- 错误版：`theorem unit_ne_zero (R : Type) [CommRing R] : (1 : R) != 0`——漏掉了 `[Nontrivial R]`（零环中 $1=0$，要么不可证，要么 AI 在误加 `h : (1 : R) != 0` 后写成同义反复）；另一类错误是在证明目标前私自构造一个单元素群 `Unit` 的具体实例充当“任意有限群”。
-- **修正版**：显式约束非平凡性与类型类变量绑定：`theorem finite_domain_is_field (R : Type u) [CommRing R] [IsDomain R] [Finite R] : IsField R`。`Field R` 是数据，不能作 `theorem` 的结论，故结论取命题 `IsField R`；`R` 是全称泛化参数，实例 `[IsDomain R]` 内置 `exists_pair_ne`，即 $0\neq 1$。审计时还须人工核验全部隐式参数未被局部实例覆盖。
+- 错误版：`theorem unit_ne_zero (R : Type) [CommRing R] : Ne (1 : R) 0`——漏掉了 `[Nontrivial R]`（零环中 $1=0$，若直接添加 `h : Ne (1 : R) 0` 则成了同义反复）；另一类错误是在证明目标前私自构造一个单元素群 `Unit` 的具体实例充当“任意有限群”。
+- **修正版**：对单位元命题补入非平凡性，写成 `theorem unit_ne_zero (R : Type) [CommRing R] [Nontrivial R] : Ne (1 : R) 0`。有限整环命题则写成 `theorem finite_domain_is_field (R : Type u) [CommRing R] [IsDomain R] [Finite R] : IsField R`。`Field R` 是数据，不能作 `theorem` 的结论，故结论取命题 `IsField R`；`R` 是全称泛化参数，实例 `[IsDomain R]` 内置 `exists_pair_ne`，即 $0\neq 1$。审计时还须人工核验全部隐式参数未被局部实例覆盖。
 
 ### 16.5
 
@@ -2561,20 +2557,20 @@ $$
 \widetilde{\ell}_{i,j}(\vec x') \;\coloneqq\; \frac{1}{a_{in}}\ell_i(\vec x) + \frac{1}{-a_{jn}}\ell_j(\vec x) \;\le\; 0
 $$
 
-    （其 $x_n$ 系数恰消去为 $0$）。显然新系统在 ${\mathbb{Q}}^{n-1}$ 上必然无解（否则任一解 $\vec x'$ 满足 $\max_{j\in N} l_j(\vec x') \le \min_{i\in P} u_i(\vec x')$，因 ${\mathbb{Q}}$ 稠密/有序必可选取 $x_n\in{\mathbb{Q}}$ 构成原系统之解，矛盾）。
+    （其 $x_n$ 系数恰消去为 $0$）。显然新系统在 ${\mathbb{Q}}^{n-1}$ 上必然无解（否则任一解 $\vec x'$ 在 $P,N$ 均非空时满足 $\max_{j\in N} l_j(\vec x') \le \min_{i\in P} u_i(\vec x')$，可令 $x_n$ 等于最大下界；只有一侧时取该侧任一最紧的界，均无界时任取 $x_n\in{\mathbb{Q}}$ 构成原系统之解，矛盾）。
     应用归纳假设于新系统，得非负有理乘子 $w_k\ge 0$（$k\in Z$）与 $w_{i,j}\ge 0$（$(i,j)\in P\times N$）使 $\sum_{k\in Z} w_k\ell_k + \sum_{i,j} w_{i,j}\widetilde{\ell}_{i,j} \equiv c > 0$。展开 $\widetilde{\ell}_{i,j}$ 即得原不等式的非负有理组合系数 $y_k=w_k,\; y_i=\sum_{j\in N} w_{i,j}/a_{in},\; y_j=\sum_{i\in P} w_{i,j}/(-a_{jn})\ge 0$，满足 $\sum_{i=1}^m y_i\ell_i(\vec x)\equiv c>0$。
 
-  **(2) `linarith` 内核证明项重构**：当目标为反证一组假设 $h_1:\ell_1(\vec x)\le 0,\dots,h_m:\ell_m(\vec x)\le 0$（严格不等式 $<$ 同理）时，外部过程算出证书 $y_1,\dots,y_m\in{\mathbb{Q}}_{\ge 0}$（常通分转为正整数 $c_i\in{\mathbb{N}}_{>0}$），然后向 Lean 4 内核仅提交一段极短证明项：
+  **(2) `linarith` 内核证明项重构**。对假设 $\ell_i(\vec x)\le 0$，外部过程找到上述证书后，通分得到非负整数乘子 $c_i$。省去零乘子对应的项，余下的证明可由 Lean 4 内核逐步检验。
 
-1. 对每个 $c_i > 0$，由单调性引理证得 $c_i\cdot\ell_i(\vec x)\le 0$，累加得 $h_{\mathrm{sum}} : \sum_{i=1}^m c_i\ell_i(\vec x) \le 0$；
-2. 由环正规化策略（`ring`-式等式证明）证得 $h_{\mathrm{id}} : \sum_{i=1}^m c_i\ell_i(\vec x) = C$（其中 $C>0$ 为具体有理常数）；
-3. 改写得 $C \le 0$，最后由具体常数判定 `norm_num` 导出 `False`。
+1. 由乘法单调性将各不等式乘以相应的 $c_i$，相加得 $\sum_i c_i\ell_i(\vec x)\le 0$。
+2. 用环正规化（`ring`）证明恒等式 $\sum_i c_i\ell_i(\vec x)=C$，其中 $C$ 为具体的正有理数。
+3. 代入得到 $C\le 0$，由 `norm_num` 验证矛盾。
 
-  可见寻找 $\vec y$ 的复杂运算完全被排除在 TCB 之外，内核只检验线性恒等式与正数非负性。
+  若假设还含严格不等式，且其中至少一条的乘子为正，则求和得到严格不等式，故 $C=0$ 也足以导出矛盾。例如 $x<0$ 与 $-x<0$ 相加即得 $0<0$。整个过程中，内核只需检查给定证书所导出的证明项，证书的搜索算法无需纳入可信计算基。
 
 ### 16.6
 
-下面 Python 脚本实现多文件静态源码扫描与定理依赖有向图传递公理闭包审计器 `audit_lean_project`，精确定位间接引入 `sorryAx`、自定义 `axiom` 与 `native_decide` 的调用链。
+下列 Python 函数 `audit_lean_project` 扫描各源文件，沿定理依赖图追溯间接引入 `sorryAx`、自定义 `axiom` 与 `native_decide` 的调用链。
 
 ```python
 import re
@@ -2603,7 +2599,10 @@ def find_chain(graph, start, targets):
                 q.append((nxt, path + [nxt]))
     return None
 
-def audit_lean_project(files_dict, dep_graph, declared_axioms, targets):
+def audit_lean_project(files_dict, export_graph):
+    dep_graph = export_graph["deps"]
+    declared_axioms = export_graph["axioms"]
+    targets = export_graph["targets"]
     reports = []
     # 1. Static source scan
     for fname, src in files_dict.items():
@@ -2636,21 +2635,25 @@ def audit_lean_project(files_dict, dep_graph, declared_axioms, targets):
     return reports
 
 files = {
-    "Core.lean": "theorem lem_a : True := by trivial\n",
+    "Core.lean": "theorem lem_a : True := by trivial\naxiom extra : False\n",
     "Helper.lean": "theorem lem_b : 1 + 1 = 2 := by sorry\n",
-    "Main.lean": "theorem target_clean : True := lem_a\ntheorem target_dirty : 1 + 1 = 2 := lem_b\ntheorem target_nd : (3==3)=true := by native_decide\n",
+    "Main.lean": "theorem target_clean : True := lem_a\ntheorem target_dirty : 1 + 1 = 2 := lem_b\ntheorem target_nd : (3==3)=true := by native_decide\ntheorem target_ax : False := extra\n",
 }
 dep_graph = {
     "target_clean": ["lem_a"],
     "lem_a": ["propext"],
     "target_dirty": ["lem_b"],
     "lem_b": ["sorryAx"],
-    "target_nd": ["Lean.ofReduceBool"],
+    "target_nd": ["target_nd._native.native_decide.ax_1_1"],
+    "target_ax": ["extra"],
 }
-all_axioms = {"propext", "Quot.sound", "Classical.choice", "sorryAx", "Lean.ofReduceBool"}
-
-for line in audit_lean_project(files, dep_graph, all_axioms, ["target_clean", "target_dirty", "target_nd"]):
+export_graph = {
+    "deps": dep_graph,
+    "axioms": ALLOWED | {"sorryAx", "extra", "target_nd._native.native_decide.ax_1_1"},
+    "targets": ["target_clean", "target_dirty", "target_nd", "target_ax"],
+}
+for line in audit_lean_project(files, export_graph):
     print(line)
 ```
 
-  运行结果显示，脚本准确放行 `target_clean`，并对 `target_dirty` 输出 `target_dirty -> lem_b -> sorryAx` 完整违规调用链，对 `target_nd` 输出 `target_nd -> Lean.ofReduceBool` 报警。
+  运行结果显示，脚本准确放行 `target_clean`，并对 `target_dirty` 输出 `target_dirty -> lem_b -> sorryAx` 完整违规调用链，并报告 `target_nd` 的原生判定公理与 `target_ax -> extra`。这里假设输入已完整列出依赖及公理节点，源码正则匹配仅用于提示。

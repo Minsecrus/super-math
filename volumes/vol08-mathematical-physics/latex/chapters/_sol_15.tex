@@ -1,7 +1,7 @@
 \section*{第~15 章\texorpdfstring{\quad}{ }二维共形场论（CFT）、Virasoro 表示与顶点算子代数（VOA）}
 
 \begin{solution}[\ref{ex:ch15-1}]
-对全纯准主场 $\phi_i(z_i)$（权 $h_i$），全局 M\"obius 生成元 $L_{-1}, L_0, L_1$ 对应的无穷小变换为 $\varepsilon(z) = 1, z, z^2$，由式~\eqref{eq:ch15-ward}（要求 $T(z) = O(z^{-4})$ 在 $z \to \infty$ 处正则，故无围道边界项）给出三条线性偏微分方程：
+对全纯准主场 $\phi_i(z_i)$（权 $h_i$），全局 M\"obius 生成元 $L_{-1}, L_0, L_1$ 对应的无穷小变换为 $\varepsilon(z) = 1, z, z^2$，由准主场的全局变换律~\eqref{eq:ch15-primary-law} 线性化给出三条线性偏微分方程：
 \begin{align*}
   \sum_{i=1}^n \partial_{z_i} G_n &= 0, \qquad
   \sum_{i=1}^n \bigl(z_i \partial_{z_i} + h_i\bigr) G_n = 0, \\
@@ -21,7 +21,7 @@
 \]
 由于 $z_1, z_2, z_3$ 独立，三个系数全为零，唯一解出 $\alpha = h_1 + h_2 - h_3$、$\beta = h_2 + h_3 - h_1$、$\gamma = h_1 + h_3 - h_2$。又因 M\"obius 群 $\mathrm{PSL}_2(\C)$ 在 $\widehat{\C}$ 的有序三元组上严可迁，任意解与该幂次因子的比值必为常数 $C_{123}$。
 
-\textbf{三、四点函数（$n = 4$）。}由于 $\dim_\C \mathrm{PSL}_2(\C) = 3$，任意四个互异点总能由唯一 M\"obius 变换映至 $(\eta, 0, \infty, 1)$，其中交比 $\eta \coloneqq \frac{z_{12}z_{34}}{z_{13}z_{24}}$ 是唯一的独立 M\"obius 不变量。选取任意满足 $\sum_{j \neq i} \mu_{ij} = 2h_i$（$\mu_{ij} = \mu_{ji}$）的幂次组合（例如 $\mu_{ij} = \frac{1}{3}\sum_k h_k - h_i - h_j$ 的负值，或全同权时的 $(z_{13}z_{24})^{-2h}$），其与任意仅依赖 $\eta$ 的函数 $g(\eta)$ 的乘积皆满足全部三条全局 Ward 方程，故全球共形对称性仅能把四点函数锁定至待定单变量函数 $g(\eta)$。
+\textbf{三、四点函数（$n = 4$）。}由于 $\dim_\C \mathrm{PSL}_2(\C) = 3$，任意四个互异点总能由唯一 M\"obius 变换映至 $(\eta, 0, \infty, 1)$，其中交比 $\eta \coloneqq \frac{z_{12}z_{34}}{z_{13}z_{24}}$ 是唯一的独立 M\"obius 不变量。选取任意满足 $\sum_{j \neq i} \mu_{ij} = 2h_i$（$\mu_{ij} = \mu_{ji}$）的幂次组合 $\prod_{i<j}z_{ij}^{-\mu_{ij}}$（例如 $\mu_{ij}=h_i+h_j-\frac13\sum_k h_k$，或全同权时的 $(z_{13}z_{24})^{-2h}$），其与任意仅依赖 $\eta$ 的函数 $g(\eta)$ 的乘积皆满足全部三条全局 Ward 方程，故全球共形对称性仅能把四点函数锁定至待定单变量函数 $g(\eta)$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch15-2}]
@@ -69,7 +69,7 @@
   \det G^{(2)}\Bigl(\frac{1}{2}, h\Bigr) = 2h\Bigl(16h^2 - 9h + \frac{1}{2}\Bigr)
   = 32h\Bigl(h - \frac{1}{2}\Bigr)\Bigl(h - \frac{1}{16}\Bigr) = 0,
 \]
-解得 $h \in \{0, \frac{1}{2}, \frac{1}{16}\}$。对非零根，求解 $G^{(2)}\binom{1}{\alpha} = 0$ 得 $\alpha = -\frac{3}{2(2h+1)}$：
+解得 $h \in \{0, \frac{1}{2}, \frac{1}{16}\}$。其中 $h=0$ 的二级零向量 $L_{-1}^2\ket{0}$ 是一级奇异向量的后代，本身未被 $L_1$ 湮灭。对非零根，求解 $G^{(2)}\binom{1}{\alpha} = 0$ 得 $\alpha = -\frac{3}{2(2h+1)}$：
 \begin{itemize}[leftmargin=1.6em]
   \item $h = \frac{1}{2}$：$\alpha = -\frac{3}{4}$，奇异向量 $\ket{\chi_2^{(\varepsilon)}} = \bigl(L_{-2} - \frac{3}{4}L_{-1}^2\bigr)\ket{\frac{1}{2}}$。验算：
   $L_1\ket{\chi_2^{(\varepsilon)}} = \bigl(3 - \frac{3}{4}\cdot 4\bigr)L_{-1}\ket{\frac{1}{2}} = 0$，
@@ -108,13 +108,11 @@
 \[
   :a(z_2)b(z_2): = \frac{1}{N!}\,\partial_{z_1}^N\bigl((z_1 - z_2)^N a(z_1)b(z_2)\bigr)\big|_{z_1 = z_2}.
 \]
-对 $(z_2 - z_3)^{3N} :a(z_2)b(z_2): c(z_3)$ 应用 Leibniz 展开并将 $(z_2 - z_3)^{3N}$ 拆为 $(z_2 - z_3)^N (z_1 - z_3)^{2N}\big|_{z_1 = z_2}$：
-\begin{align*}
-  &(z_2 - z_3)^{3N} :a(z_2)b(z_2): c(z_3) \\
-  &\quad= \sum_{i=0}^N \binom{N}{i} \left.(z_2 - z_3)^N (z_1 - z_3)^{2N} (z_1 - z_2)^{N-i}
-    \frac{\partial_{z_1}^{N-i} a(z_1)}{(N-i)!}\,b(z_2)c(z_3)\right|_{z_1 = z_2}.
-\end{align*}
-首先利用 $(z_2 - z_3)^N b(z_2)c(z_3) = (z_2 - z_3)^N c(z_3)b(z_2)$ 将 $c(z_3)$ 越过 $b(z_2)$；其次对 $(z_1 - z_3)^N[a(z_1), c(z_3)] = 0$ 关于 $z_1$ 连续求导 $r \coloneqq N - i \le N$ 次并乘以 $(z_1 - z_3)^r$，经归纳立知 $(z_1 - z_3)^{N+r}[\partial_{z_1}^r a(z_1), c(z_3)] = 0$。由于 $N + r \le 2N$，因子 $(z_1 - z_3)^{2N}$ 保证可将 $c(z_3)$ 继续越过 $\partial_{z_1}^{N-i}a(z_1)$ 移至最左端。最后令 $z_1 = z_2$ 合并，即得
+由 $c$ 与 $a,b$ 的局域性有 $(z_1-z_3)^N(z_2-z_3)^N[F,c(z_3)]=0$。逐次对 $z_1$ 求导，每次再乘以 $(z_1-z_3)$ 消去低阶导数项。如此 $N$ 次后得
+\[
+  (z_1-z_3)^{2N}(z_2-z_3)^N[\partial_{z_1}^N F,c(z_3)]=0.
+\]
+对整体导数令 $z_1=z_2$ 并除以 $N!$，即得
 \[
   (z_2 - z_3)^{3N}\bigl[:a(z_2)b(z_2):,\, c(z_3)\bigr] = 0.
 \]

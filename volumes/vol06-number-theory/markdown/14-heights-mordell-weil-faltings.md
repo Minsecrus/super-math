@@ -5,7 +5,7 @@
 >
 > 1. 由数域绝对值的乘积公式建立射影空间上的对数 **Weil 高度**，借助 **Northcott 有限性定理**与 **Weil 高度机器**将代数几何中的线丛拉回转化为算术高度函数；再通过 Tate 望远镜极限消去 $O(1)$ 误差，在 Abel 簇上构造正定二次型 **Néron–Tate 典范高度**，精确刻画挠点与秩，并串联 Nagell–Lutz、Mazur 与 Merel 的挠群有界层级；
 > 2. 通过 Galois 上同调与 Kummer 局部–整体正合列引入可计算的 **$m$-Selmer 群**与度量局部–整体障碍的 **Tate–Shafarevich 群 $\mathrm{III}(E/K)$**，借助非分歧 Kummer 扩张与 Hermite–Minkowski 定理完整证明弱 Mordell–Weil 定理与 Mordell–Weil 定理，阐述 Cassels–Tate 交错配对，并执行完全 $2$-下降法与 Selmer 三次曲线反例分析；
-> 3. 剖析 **Faltings 定理（Mordell 猜想）**的两条核心证明主干：Parshin 构造与 Faltings 的 Arakelov 模高度/同源高度比较/Tate 同态猜想路线，以及将 Roth 丢番图逼近思想几何化到 $C \times C$ 上的 Mumford 间隙原理与 Vojta 不等式路线；最后给出当 $\operatorname{rank} J({\mathbb{Q}}) < g$ 时有效求出 $C({\mathbb{Q}})$ 的 **Chabauty–Coleman $p$-进积分方法**。
+> 3. 剖析 **Faltings 定理（Mordell 猜想）**的两条核心证明主干：Parshin 构造与 Faltings 的 Arakelov 模高度/同源高度比较/Tate 同态猜想路线，以及将 Roth 丢番图逼近思想几何化到 $C \times C$ 上的 Mumford 间隙原理与 Vojta 不等式路线；最后给出当 $\operatorname{rank} J({\mathbb{Q}}) < g$ 时用于确定 $C({\mathbb{Q}})$ 的 **Chabauty–Coleman $p$-进积分方法**。
 
 ## 14.1 Weil 高度机器与 Néron–Tate 典范高度
 
@@ -91,7 +91,7 @@ $$
 
 **证明要点.** 若 $L$ 极丰富，选取由完整线性系诱导的闭嵌入 $\iota : X \hookrightarrow {\mathbb{P}}^n$ 使 $L \cong \iota^* {\mathcal{O}}_{{\mathbb{P}}^n}(1)$，置 $h_L(P) \coloneqq h(\iota(P))$。两个不同极丰富嵌入 $\iota_1, \iota_2$ 给出 $h(\iota_1(P)) = h(\iota_2(P)) + O(1)$（详证见习题 14.5），且由 Segre 嵌入 ${\mathbb{P}}^m \times {\mathbb{P}}^n \hookrightarrow {\mathbb{P}}^{mn+m+n}$ 上恒等式 $h(s(P, Q)) = h(P) + h(Q)$ 立得极丰富线丛的可加性。对一般 $L \in \operatorname{Pic}(X)$，取充分丰富的线丛 $M$ 使 $L_1 \coloneqq L \otimes M$ 与 $L_2 \coloneqq M$ 均极丰富，则 $L \cong L_1 \otimes L_2^{-1}$，定义 $h_L \coloneqq h_{L_1} - h_{L_2} \bmod O(1)$。可加性保证该定义与分解选取无关，从而给出良定义的群同态 $\operatorname{Pic}(X) \to \mathrm{Map}(X({\overline{\mathbb{Q}}}),{\mathbb{R}})/O(1)$。性质 (4) 将 $D$ 的截面写成极丰富线丛之比后由坐标最大值比较得出；性质 (5) 由 $L^{\otimes k}$ 极丰富与定理 14.2 直接推出。 $\blacksquare$
 
-> **注 14.5（Arakelov 几何中的无误差代表元）**：Weil 高度机器在模去有界函数 $O(1)$ 的意义下唯一。若选取 $X$ 在 ${\mathbb{Z}}$ 上的固有平坦整模型 $\mathcal{X}$ 并在延拓线丛 $\mathcal{L}$ 的复纤维上赋予 Hermite 度量（构成 Hermite 线丛 $\overline{\mathcal{L}}$），则 Arakelov 算术相交数（详见第 15 与第 19 章）为任意 $d$ 维闭整子簇 $Z \subset X$（整闭包 $\mathcal{Z} \subset \mathcal{X}$）给出**不含 $O(1)$ 歧义**的规范高度：
+> **注 14.5（Arakelov 几何中的无误差代表元）**：Weil 高度机器在模去有界函数 $O(1)$ 的意义下唯一。设 $X$ 与丰富线丛 $L$ 均定义在 ${\mathbb{Q}}$ 上。若选取 $X$ 在 ${\mathbb{Z}}$ 上的固有平坦整模型 $\mathcal{X}$ 并在延拓线丛 $\mathcal{L}$ 的复纤维上赋予 Hermite 度量（构成 Hermite 线丛 $\overline{\mathcal{L}}$），则 Arakelov 算术相交数（详见第 15 与第 19 章）为任意 $d$ 维闭整子簇 $Z \subset X$（整闭包 $\mathcal{Z} \subset \mathcal{X}$）给出**不含 $O(1)$ 歧义**的规范高度：
 
 $$
 h_{\overline{\mathcal{L}}}(Z) \coloneqq \frac{\widehat{\deg}\bigl(\widehat{c}_1(\overline{\mathcal{L}})^{d+1} \mid \mathcal{Z}\bigr)}{(d+1)\deg_L(Z)},
@@ -113,7 +113,7 @@ $$
 > $$
 >
 >   故 $\langle P, Q \rangle_D \coloneqq \frac{1}{2}\bigl(\widehat{h}_D(P + Q) - \widehat{h}_D(P) - \widehat{h}_D(Q)\bigr)$ 为对称双线性型；
-> 4. **（正定性与挠点刻画）** 若 $D$ 为对称丰富除子，则 $\widehat{h}_D(P) \ge 0$，且 $\widehat{h}_D(P) = 0$ 当且仅当 $P \in A({\overline{\mathbb{Q}}})_{\mathrm{tors}}$；对任意数域 $K$，$\widehat{h}_D$ 诱导出有限维实向量空间 $A(K) \otimes_{\mathbb{Z}} {\mathbb{R}}$ 上的**正定二次型**。
+> 4. **（正定性与挠点刻画）** 若 $D$ 为对称丰富除子，则 $\widehat{h}_D(P) \ge 0$，且 $\widehat{h}_D(P) = 0$ 当且仅当 $P \in A({\overline{\mathbb{Q}}})_{\mathrm{tors}}$；对 $A$ 的任意定义数域 $K$，$\widehat{h}_D$ 诱导出有限维实向量空间 $A(K) \otimes_{\mathbb{Z}} {\mathbb{R}}$ 上的**正定二次型**。
 
 **证明.** *存在性与唯一性（Tate 望远镜极限）*。因 $D$ 对称，由 Abel 簇上的立方定理（椭圆曲线情形见下文显式倍乘公式）有 $[2]^* D \sim 4D$。结合定理 14.4(2)–(3)，存在常数 $C \ge 0$ 使对一切 $P \in A({\overline{\mathbb{Q}}})$ 均有 $|h_D(2P) - 4h_D(P)| \le C$。考察序列 $a_n(P) \coloneqq 4^{-n} h_D(2^n P)$：对任意 $N > M \ge 0$，
 
@@ -125,7 +125,7 @@ $$
 
 *平行四边形恒等式与双线性性*。在 $A \times A$ 上记加法态射 $\sigma(P,Q) = P+Q$、减法态射 $\delta(P,Q) = P-Q$ 及两投影 $p_1, p_2$。立方定理给出线丛同构 $\sigma^* D + \delta^* D \sim 2 p_1^* D + 2 p_2^* D$（对短型椭圆曲线 $E: y^2 = x^3 + ax + b$ 与 $D = 2(O)$，这直接对应恒等式 $h_x(P+Q) + h_x(P-Q) = 2h_x(P) + 2h_x(Q) + O(1)$，源自三元二次映射 $(x_3 x_4 : x_3 z_4 + x_4 z_3 : z_3 z_4) = (W_0 : W_1 : W_2)$ 与 Veronese 估计 $H(ac:ad+bc:bd) \asymp H(a:b)H(c:d)$）。由此存在常数 $B$ 使 $|h_D(P+Q) + h_D(P-Q) - 2h_D(P) - 2h_D(Q)| \le B$。将 $(P, Q)$ 替换为 $(2^n P, 2^n Q)$，同除以 $4^n$ 并令 $n \to \infty$，立即得 (14.3)。由纯代数恒等式（对三变量反复应用 (14.3)），满足平行四边形恒等式的函数自动诱导对称双线性型 $\langle \cdot, \cdot \rangle_D$。
 
-*正定性与挠点刻画*。设 $D$ 丰富，则 $h_D(P) \ge -C_0$，故 $\widehat{h}_D(P) = \lim_{n\to\infty} 4^{-n} h_D(2^n P) \ge 0$。若 $mP = O$（$m \ge 1$），则 $m^2 \widehat{h}_D(P) = \widehat{h}_D(O) = 0$，故 $\widehat{h}_D(P) = 0$。反之，若 $\widehat{h}_D(P) = 0$，取数域 $K$ 使 $P \in A(K)$，则对一切 $k \in {\mathbb{Z}}$ 均有 $\widehat{h}_D(kP) = k^2 \widehat{h}_D(P) = 0$，于是 $h_D(kP) \le C/3$ 对所有 $k \in {\mathbb{Z}}$ 一致有界。由定理 14.4(5)（Northcott 性质），集合 $\{kP : k \in {\mathbb{Z}}\} \subseteq A(K)$ 必有限，即存在 $k_1 \neq k_2$ 使 $(k_1 - k_2)P = O$，故 $P \in A({\overline{\mathbb{Q}}})_{\mathrm{tors}}$。最后，若 $v = \sum c_i P_i \in A(K) \otimes_{\mathbb{Z}} {\mathbb{R}}$ 使 $\widehat{h}_D(v) = 0$，因 $A(K)/A(K)_{\mathrm{tors}} \cong {\mathbb{Z}}^r$ 在 ${\mathbb{R}}^r$ 中形成离散格（由 Northcott 性质，任意球 $\{\widehat{h}_D \le B\}$ 内仅含有限个格点），故 $\widehat{h}_D$ 在 ${\mathbb{R}}^r$ 上必正定。 $\blacksquare$
+*正定性与挠点刻画*。设 $D$ 丰富，则 $h_D(P) \ge -C_0$，故 $\widehat{h}_D(P) = \lim_{n\to\infty} 4^{-n} h_D(2^n P) \ge 0$。若 $mP = O$（$m \ge 1$），则 $m^2 \widehat{h}_D(P) = \widehat{h}_D(O) = 0$，故 $\widehat{h}_D(P) = 0$。反之，若 $\widehat{h}_D(P) = 0$，取数域 $K$ 使 $P \in A(K)$，则对一切 $k \in {\mathbb{Z}}$ 均有 $\widehat{h}_D(kP) = k^2 \widehat{h}_D(P) = 0$，于是 $h_D(kP) \le C/3$ 对所有 $k \in {\mathbb{Z}}$ 一致有界。由定理 14.4(5)（Northcott 性质），集合 $\{kP : k \in {\mathbb{Z}}\} \subseteq A(K)$ 必有限，即存在 $k_1 \neq k_2$ 使 $(k_1 - k_2)P = O$，故 $P \in A({\overline{\mathbb{Q}}})_{\mathrm{tors}}$。最后，由下文 Mordell–Weil 定理有 $A(K)/A(K)_{\mathrm{tors}}\cong{\mathbb{Z}}^r$；其证明只用到上述非负性及 Northcott 性质。二次型由连续性在 ${\mathbb{R}}^r$ 上半正定。若有非零核向量 $v$，把 $nv$ 的各坐标四舍五入得到的格点与 $nv$ 距离一致有界，故二次型值一致有界，而这些格点组成无穷集，与 Northcott 性质矛盾。 $\blacksquare$
 
 **椭圆曲线上的标准规范化与调节子。**对数域 $K$ 上的短 Weierstrass 椭圆曲线 $E: y^2 = x^3 + ax + b$，度数为 $2$ 的坐标态射 $x : E \to {\mathbb{P}}^1$ 对应对称丰富除子 $2(O)$，其朴素高度为 $h_x(P) \coloneqq h([x(P):1])$（并约定 $h_x(O) = 0$）。为与除子 $(O)$ 对齐，本章与习题全解统一采用标准规范化
 
@@ -143,7 +143,7 @@ $$
 
 #### 例 14.7（Tate 局部级数加速计算典范高度）
 
-直接按 (14.4) 在 ${\mathbb{Q}}$ 上精确计算 $2^n P$ 时，坐标比特长度按 $4^n$ 指数爆炸（$n = 8$ 即达数万位）。利用齐次倍乘映射 $x(2P) = \Phi(X, Z)/\Psi(X, Z)$，其中
+直接按 (14.4) 在 ${\mathbb{Q}}$ 上对整系数短型曲线的非挠点精确计算 $2^n P$ 时，坐标比特长度按 $4^n$ 指数爆炸（$n = 8$ 即达数万位）。利用齐次倍乘映射 $x(2P) = \Phi(X, Z)/\Psi(X, Z)$，其中
 
 $$
 \begin{aligned}
@@ -158,7 +158,7 @@ $$
 \widehat{h}(P) = \frac{1}{2} h_x(P) + \frac{1}{2} \sum_{v \in S} \sum_{n=0}^{\infty} \frac{\ln R_v(2^n P)}{4^{n+1}}. \tag{14.5}
 $$
 
-每步只需在 ${\mathbb{R}}$ 中做归一化浮点（高精度小数）迭代以及在 ${\mathbb{Z}}/p^K{\mathbb{Z}}$ 中做模幂整数迭代，仅 $n = 26$ 步即可达到 $4^{-26} < 10^{-15}$ 精度。例如在 $E: y^2 = x^3 - 2$ 上取 $P = (3, 5)$，算得 $\widehat{h}(P) \approx 0.674788417840$，且 $\widehat{h}(5P) = 25\widehat{h}(P) \approx 16.869710446001$（误差 $< 10^{-15}$）；而在 $E_5: y^2 = x^3 - 25x$ 上取 $P = (-4, 6)$，算得 $\widehat{h}(P) \approx 0.949741086266$。
+每步只需在 ${\mathbb{R}}$ 中做归一化浮点（高精度小数）迭代以及在 ${\mathbb{Z}}/p^K{\mathbb{Z}}$ 中做模幂整数迭代，截断到 $26$ 项时尾项为 $O_E(4^{-26})$。例如在 $E: y^2 = x^3 - 2$ 上取 $P = (3, 5)$，算得 $\widehat{h}(P) \approx 0.674788417840$，且 $\widehat{h}(5P) = 25\widehat{h}(P) \approx 16.869710446001$；而在 $E_5: y^2 = x^3 - 25x$ 上取 $P = (-4, 6)$，算得 $\widehat{h}(P) \approx 0.949741086266$。
 
 ## 14.2 Galois 上同调、Selmer 群、$\mathrm{III}$ 与下降法
 
@@ -188,7 +188,7 @@ $$
 > 0 \longrightarrow E(K)/mE(K) \xrightarrow{\;\delta\;} \mathrm{Sel}^{(m)}(E/K) \longrightarrow \mathrm{III}(E/K)[m] \longrightarrow 0. \tag{14.6}
 > $$
 
-从几何视角看，$H^1(K, E)$ 典范同构于 $E$ 的主齐性空间（即带 $E$-单传递作用的亏格 $1$ 光滑射影曲线 $C/K$，亦称 $E$-扭子）同构类构成的 **Weil–Châtelet 群** $\mathrm{WC}(E/K)$，其中零元对应拥有 $K$-有理点的平凡扭子。因此，$\mathrm{III}(E/K)$ 精确参数化了所有**在每个完备化 $K_v$ 上都有有理点，但在整体数域 $K$ 上无有理点**的主齐性空间同构类——它正是亏格 $1$ 曲线偏离 Hasse 局部–整体原理的精确障碍群。
+从几何视角看，$H^1(K, E)$ 典范同构于 $E$ 的主齐性空间（即带 $E$-单传递作用的亏格 $1$ 光滑射影曲线 $C/K$，亦称 $E$-扭子）同构类构成的 **Weil–Châtelet 群** $\mathrm{WC}(E/K)$，其中零元对应拥有 $K$-有理点的平凡扭子。因此，$\mathrm{III}(E/K)$ 的非零元素精确参数化了所有**在每个完备化 $K_v$ 上都有有理点，但在整体数域 $K$ 上无有理点**的主齐性空间同构类——它正是亏格 $1$ 曲线偏离 Hasse 局部–整体原理的精确障碍群。
 
 > [!IMPORTANT] 定理 14.9（Selmer 群有限性与 Mordell–Weil 定理）
 > 设 $E$ 为数域 $K$ 上的椭圆曲线，$m \ge 2$ 为整数。则：
@@ -211,9 +211,9 @@ $$
 在正合列 (14.6) 中，$\mathrm{Sel}^{(m)}(E/K)$ 可由有限局部检验算出，而真正阻碍直接读出秩 $r$ 的未知量是 $\mathrm{III}(E/K)[m]$。尽管 $\mathrm{III}(E/K)$ 的一般有限性仍是核心公开猜想，它却携带极强的内在反对称结构。
 
 > [!IMPORTANT] 定理 14.10（Cassels–Tate 交错配对）
-> 存在典范的双线性配对 $\langle \cdot, \cdot \rangle_{\mathrm{CT}} : \mathrm{III}(E/K) \times \mathrm{III}(E/K) \to {\mathbb{Q}}/{\mathbb{Z}}$，它是**交错的**（即 $\langle a, a \rangle_{\mathrm{CT}} = 0$ 对一切 $a \in \mathrm{III}(E/K)$），且其左、右核恰好等于最大可除子群 $\mathrm{III}(E/K)_{\mathrm{div}}$。因此，若 $\mathrm{III}(E/K)$ 为有限群（或对其任意有限 $p$-准素商），其阶 $\#\mathrm{III}(E/K)$ 必为一个**完全平方数**。
+> 存在典范的双线性配对 $\langle \cdot, \cdot \rangle_{\mathrm{CT}} : \mathrm{III}(E/K) \times \mathrm{III}(E/K) \to {\mathbb{Q}}/{\mathbb{Z}}$，它是**交错的**（即 $\langle a, a \rangle_{\mathrm{CT}} = 0$ 对一切 $a \in \mathrm{III}(E/K)$），且其左、右核恰好等于最大可除子群 $\mathrm{III}(E/K)_{\mathrm{div}}$。因此，若 $\mathrm{III}(E/K)$ 有限，其阶必为**完全平方数**。同一结论也适用于模去最大可除子群后所得群的每个有限 $p$-准素分量。
 
-**证明要点.** 对 $a, b \in \mathrm{III}(E/K)$（设 $m a = 0$），在 $H^1(K, E[m])$ 中取 $a$ 的提升 $a_1$，并在每一完备化 $K_v$ 上利用 $a_v = 0$ 选取局部提升与 $b_v$ 的局部 Tate 局部杯积配对（借由 Weil 配对 $E[m] \times E[m] \to \mu_m$ 映入 $H^2(K_v, \mu_m) \cong \operatorname{Br}(K_v)[m] \hookrightarrow {\mathbb{Q}}/{\mathbb{Z}}$），将全部局部分量相加即得 $\langle a, b \rangle_{\mathrm{CT}} \in {\mathbb{Q}}/{\mathbb{Z}}$（由类域论 Brauer 群互反律，总和与全局提升选取无关，详见第 10 章）。交错性来自 Weil 配对的反对称性与局部相交对称；非退化性由 Poitou–Tate 全局对偶正合列导出。最后，任何有限阿贝尔群 $A$ 若携带非退化交错配对 $A \times A \to {\mathbb{Q}}/{\mathbb{Z}}$，必可分解为 $B \oplus B$ 型直和（按最高阶元素 $x$ 取其对偶配对元素 $y$ 生成双曲平面 $\langle x, y \rangle$ 并取正交补归纳），故 $\#A = (\#B)^2$ 必为平方数。 $\blacksquare$
+**证明要点.** 用第 1 章的 Brauer–Manin 配对描述这一构造。设 $C$ 是 $a$ 对应的扭子。由 $\operatorname{Pic}^0(\overline C)\cong E({\overline{\mathbb{Q}}})$，将 $b$ 映至 $H^1(K,\operatorname{Pic}(\overline C))$，再通过 Hochschild–Serre 正合列取相应的 $\mathcal B\in\operatorname{Br}(C)$，它模常数类唯一。对各位选 $P_v\in C(K_v)$，配对（取一种符号约定）为 $\sum_v\operatorname{inv}_v\mathcal B(P_v)$。因为 $b_v=0$，局部限制是常数类，故取值与 $P_v$ 无关；更换全局代表元也由互反律不改变总和。对 $b=a$，该类在 $H^1(K,\operatorname{Pic}(\overline C))$ 中为零，因为 $a$ 是次数正合列中 $1\in{\mathbb{Z}}$ 的连接像（至多差符号）。这给出交错性，核的刻画则用 Poitou–Tate 全局对偶。最后，任何有限阿贝尔群 $A$ 若携带非退化交错配对 $A \times A \to {\mathbb{Q}}/{\mathbb{Z}}$，必可分解为 $B \oplus B$ 型直和（按最高阶元素 $x$ 取其对偶配对元素 $y$ 生成双曲平面 $\langle x, y \rangle$ 并取正交补归纳），故 $\#A = (\#B)^2$ 必为平方数。 $\blacksquare$
 
 当椭圆曲线 $E/{\mathbb{Q}}$ 具有全部三个有理 $2$-挠点时，上述上同调下降化为完全显式的初等方程检验。
 
@@ -258,13 +258,13 @@ $$
 - 在 ${\mathbb{Q}}_2$ 上，$(1, 0, 1)$ 满足 $3 + 5 = 8 \equiv 0 \pmod 8$ 且 $\partial_x F(1,0,1) = 9 \not\equiv 0 \pmod 2$，由 Hensel 引理提升至 $C({\mathbb{Q}}_2)$；
 - 在 ${\mathbb{Q}}_3$ 上，$(0, 1, 4)$ 满足 $4 + 5\cdot 64 = 324 = 4\cdot 3^4$ 且 $v_3(\partial_y F(0,1,4)) = v_3(12) = 1$，因 $v_3(F) = 4 > 2\cdot 1$，由广义 Hensel 引理提升至 $C({\mathbb{Q}}_3)$；
 - 在 ${\mathbb{Q}}_5$ 上，$(1, 2, 0)$ 满足 $3 + 32 = 35 \equiv 0 \pmod 5$ 且 $\partial_x F(1,2,0) = 9 \not\equiv 0 \pmod 5$，提升至 $C({\mathbb{Q}}_5)$；
-- 对一切 $p \ge 7$，$C$ 模 $p$ 光滑，由 Hasse–Weil 界 $\#C({\mathbb{F}}_p) \ge p + 1 - 2\sqrt{p} \ge 3$，均经 Hensel 引理提升至 $C({\mathbb{Q}}_p)$。
+- 对一切 $p \ge 7$，$C$ 模 $p$ 光滑，由 Hasse–Weil 界 $\#C({\mathbb{F}}_p) \ge p + 1 - 2\sqrt{p} > 2$，均经 Hensel 引理提升至 $C({\mathbb{Q}}_p)$。
 
-故 $C$ 在 ${\mathbb{Q}}$ 的全部位上均有局部有理点，从而 $[C] \in \mathrm{III}(E/{\mathbb{Q}})[3]$。但通过三次域 ${\mathbb{Q}}(\sqrt[3]{6})$ 中的理想分解与 $3$-下降可证 $C({\mathbb{Q}}) = \emptyset$，因而 $[C]$ 确为 $\mathrm{III}(E/{\mathbb{Q}})[3]$ 中的非零元素（配合定理 14.10，这立刻迫使 $\#\mathrm{III}(E/{\mathbb{Q}})[3] \ge 3^2 = 9$）。
+故 $C$ 在 ${\mathbb{Q}}$ 的全部位上均有局部有理点，从而 $[C] \in \mathrm{III}(E/{\mathbb{Q}})[3]$。但通过三次域 ${\mathbb{Q}}(\sqrt[3]{6})$ 中的理想分解与 $3$-下降可证 $C({\mathbb{Q}}) = \emptyset$，因而 $[C]$ 确为 $\mathrm{III}(E/{\mathbb{Q}})[3]$ 中的非零元素。若再知其 $3$-准素部分有限，由定理 14.10 的双曲平面分解可得 $\#\mathrm{III}(E/{\mathbb{Q}})[3]\ge 9$。
 
 ## 14.3 Faltings 定理（Mordell 猜想）两条证明主干
 
-当光滑射影曲线 $C/K$ 的亏格从 $g = 1$ 跃升至 $g \ge 2$ 时，其有理点集不再呈现无穷生成的群结构，反而必然坍缩为有限集。
+当光滑射影曲线 $C/K$ 的亏格从 $g = 1$ 跃升至 $g \ge 2$ 时，其有理点集不再具有亏格 $1$ 时选定基点后的自然群结构，反而必然坍缩为有限集。
 
 > [!IMPORTANT] 定理 14.14（Faltings 定理 / Mordell 猜想）
 > 设 $C$ 为数域 $K$ 上亏格 $g \ge 2$ 的光滑射影几何不可约曲线，则有理点集 $C(K)$ 必为**有限集**。
@@ -273,14 +273,14 @@ $$
 
 ### 14.3.1 路线一：Parshin 构造、Faltings 模高度与 Tate 同态猜想
 
-**Parshin 覆叠构造与向 Shafarevich 猜想的化归。**对 $C/K$（$g \ge 2$），**Parshin 构造**将每个有理点 $P \in C(K)$ 映至一个仅在 $P$ 上方分歧的有限覆叠 $\pi_P : C_P \to C_L$，使全部 $C_P$ 定义在同一个有限扩张 $L/K$ 上、具一致有界的亏格 $g' \ge 2$，且在统一有限位集 $S' \subset M_L$ 外处处好约化（实现方式是将 $C \hookrightarrow J(C)$ 拉回乘 $2$ 覆叠后再作仅在 $P$ 处单分歧的二次覆叠，并用 Chevalley–Weil 与 Hermite–Minkowski 定理锁死公共域 $L$ 与坏位集 $S'$）。由 de Franchis 有限性定理，同一同构类 $[C_P]$ 至多来自有限个点 $P \in C(K)$。于是 Mordell 猜想化归为 **Shafarevich 猜想**（给定 $L, S', g' \ge 2$，在 $S'$ 外好约化的亏格 $g'$ 曲线仅有限个同构类），再由 Torelli 定理化归为主极化 Abel 簇同构类的有限性：
+**Parshin 覆叠构造与向 Shafarevich 猜想的化归。**对 $C/K$（$g \ge 2$），**Parshin 构造**将每个有理点 $P \in C(K)$ 映至一个仅在 $P$ 上方分歧的有限覆叠 $\pi_P : C_P \to C_L$，使全部 $C_P$ 定义在同一个有限扩张 $L/K$ 上、具一致有界的亏格 $g' \ge 2$，且在统一有限位集 $S' \subset M_L$ 外处处好约化（实现方式是将 $C \hookrightarrow J(C)$ 拉回乘 $2$ 覆叠后再作在 $P$ 的两个不同原像处分歧的二次覆叠，并用 Chevalley–Weil 与 Hermite–Minkowski 定理锁死公共域 $L$ 与坏位集 $S'$）。由 de Franchis 有限性定理，同一同构类 $[C_P]$ 至多来自有限个点 $P \in C(K)$。于是 Mordell 猜想化归为 **Shafarevich 猜想**（给定 $L, S', g' \ge 2$，在 $S'$ 外好约化的亏格 $g'$ 曲线仅有限个同构类），再由 Torelli 定理化归为主极化 Abel 簇同构类的有限性：
 
-![矢量示意图](./figures/tikz-3797eb2bad.svg)
+![矢量示意图](./figures/tikz-d082b033ec.svg)
 
 > [!IMPORTANT] 定理 14.15（Faltings 同源高度比较与 Tate 同态定理）
 > 设 $A, B$ 为数域 $K$ 上的 $g$ 维 Abel 簇，取使 $A_L$ 具半稳定 Néron 模型 $\mathcal{A}/{\mathcal{O}}_L$ 的有限扩张 $L/K$，定义 **Faltings 模高度** $h_F(A) \coloneqq \frac{1}{[L:{\mathbb{Q}}]}\widehat{\deg}(\omega_{\mathcal{A}/{\mathcal{O}}_L})$（其中 $\omega_{\mathcal{A}/{\mathcal{O}}_L} = e^* \Omega^g_{\mathcal{A}/{\mathcal{O}}_L}$ 配以自然 $L^2$ Hermite 度量）。则：
 >
-> 1. **（高度有限性）** 对任意 $B_0 > 0$，满足 $h_F(A) \le B_0$ 的 $g$ 维主极化 Abel 簇 $A/K$ 的同构类仅有限个；
+> 1. **（高度有限性）** 对任意 $B_0 > 0$，满足 $h_F(A) \le B_0$ 的 $g$ 维主极化 Abel 簇 $A/K$ 的 ${\overline{\mathbb{Q}}}$-同构类仅有限个。限制为在 $K$ 上半稳定的簇时，$K$-同构类亦仅有限个；
 > 2. **（同源高度比较）** 对任意同源 $\phi : A \to A'$，存在显式 Arakelov 比较公式
 >
 > $$
@@ -291,7 +291,19 @@ $$
 > 3. **（半单性与 Tate 同态定理）** 对任意素数 $\ell$，有理 $\ell$-进 Tate 模 $V_\ell(A) \coloneqq T_\ell(A) \otimes_{{\mathbb{Z}}_\ell} {\mathbb{Q}}_\ell$ 作为 $G_K$-表示半单，且自然映射 $\operatorname{Hom}_K(A, B) \otimes_{\mathbb{Z}} {\mathbb{Z}}_\ell \xrightarrow{\sim} \operatorname{Hom}_{G_K}(T_\ell(A), T_\ell(B))$ 为同构；特别地，$A$ 与 $B$ 在 $K$ 上同源当且仅当 $V_\ell(A) \cong V_\ell(B)$；
 > 4. **（同源类有限性）** 给定 $K, S, g$，在 $S$ 外好约化的 $g$ 维 Abel 簇的 $K$-同源类仅有限个。
 
-**证明要点.** (1) 将 Hodge 线丛 $\omega$ 延拓至主极化模空间 $\mathcal{A}_g$ 的环面紧化后比较 $h_F$ 与 Satake 紧化上的射影 Weil 高度，调用定理 14.2 即得。(2) 中同源 $\phi$ 诱导 $H^0(A', \Omega^g)$ 上的拉回，比较复周期体积与整模型微分上核即出精确差值；若 $\phi$ 为 $\ell$-幂同源，则对足够大的 $\ell$ 幂链结合 $\ell$-可除群的 Tate 模极化与 Raynaud 界证明 $h_F(A')$ 在固定同源类内一致有界，配合 (1) 得出每个同源类内仅有限个同构类。(3) 反证：对任意 $G_K$-不变迷向子空间 $W \subset V_\ell(A)$，由商群序列 $A_n = A / (W \cap T_\ell(A) \bmod \ell^n)$ 产生同一同源类中无穷多个 Abel 簇；由 (2) 必出现两个同构的 $A_m \cong A_n$，所诱发的非平凡自同态恰好给出指向 $W$ 的投影算子，从而同时确立 $V_\ell(A)$ 半单性与 Tate 同态定理。(4) 由 (3)，同源类完全由特征多项式 $P_v(T) = \det(1 - T\operatorname{Frob}_v \mid V_\ell(A))$ 决定；由 Weil 猜想（$|\alpha| = q_v^{1/2}$），对每个 $v \notin S$ 仅有有限种可能多项式；再由 Hermite–Minkowski 与 Chebotarev 密度定理，存在仅依赖 $(K, S, g, \ell)$ 的有限素位集 $T$ 使得 $\operatorname{Frob}_v$（$v \in T$）的特征多项式唯一决定所有 $S$-外非分歧半单 $\ell$-进表示的同构类（Faltings 有限素位集引理），由此锁死同源类总数有限，进而完成 Shafarevich 猜想与定理 14.14 的证明。 $\blacksquare$
+**证明要点.** (1) 将 Hodge 线丛延拓到模空间的紧化，比较稳定 Faltings 高度与模点的射影高度，再用 Northcott 定理。这里先得到几何同构类有限性；同一几何类的扭曲具有相同的稳定高度。若在 $K$ 上半稳定，则在几何上具有潜在好约化的位必有好约化。于是坏位落在固定有限集内，再由极化自同构群有限和 Hermite–Minkowski 定理控制扭曲。
+
+(2) 比较复周期体积与整数微分格的指数得到同源高度差公式。统一控制同源类内的高度是 Faltings 证明中的深层步骤。可先作固定有限扩张使全类半稳定，再利用高度有限性（一般情形借助 Zarhin 技巧给 $(A\times A^\vee)^4$ 配主极化）、固定 Abel 簇的直因子有限性和下降，得到 $K$-同构类有限性。
+
+(3) 给定 $G_K$-稳定子空间 $W\subset V_\ell(A)$，置 $T=T_\ell(A)$、$U=W\cap T$，取 $A_n=A/(U\bmod\ell^n T)$，其中 $T/\ell^n T=A[\ell^n]$。由 (2) 可让无穷多个 $A_n$ 同构于同一个 $B$。商同源 $f_n:A\to A_n$ 的反向同源 $\ell^n f_n^{-1}$ 把 $T_\ell(A_n)$ 映到 $U+\ell^n T$。与固定同源 $A\to B$ 复合，就得到自同态 $u_n$，对某个固定 $c$ 满足
+
+$$
+\ell^c U\subseteq u_n T\subseteq U+\ell^nT.
+$$
+
+在紧集 $\operatorname{End}_K(A)\otimes{\mathbb{Z}}_\ell$ 中取收敛子列，极限的有理像恰为 $W$。由 Poincaré 完全可约性，$\operatorname{End}_K(A)\otimes{\mathbb{Q}}_\ell$ 为半单代数，故存在同像的幂等元，给出 $G_K$-稳定补空间。对 $A\times B$ 上任意 $G_K$-同态的图像作同一构造，并将到图像的投影与第一坐标投影比较，即得有理 Tate 同态定理。整系数形式由饱和性得到：若一个同态在 $A[\ell]$ 上为零，它即经 $[\ell]$ 分解。
+
+(4) 将 $\ell$ 上方的素位加入 $S$。由 (3)，同源类由好位特征多项式 $P_v(T)=\det(1-T\operatorname{Frob}_v\mid V_\ell(A))$ 决定。Faltings 有限素位集引理（基于 Hermite–Minkowski 与 Chebotarev 定理）表明，对固定维数 $2g$、在 $S$ 外非分歧的半单 ${\mathbb{Q}}_\ell$-表示只需比较有限多个 $v\notin S$。每个 $P_v$ 的系数为整数，根的倒数绝对值为 $q_v^{1/2}$，故可能性有限。结合 (2) 以及固定 Abel 簇上主极化在自同构下的有限性，即得 Shafarevich 猜想。 $\blacksquare$
 
 ### 14.3.2 路线二：Mumford 间隙原理与 Vojta 丢番图逼近路线
 
@@ -304,7 +316,7 @@ $$
 > \langle P, Q \rangle_\Theta \;\le\; \frac{1}{2g}\bigl(\|P\|^2 + \|Q\|^2\bigr) + O\bigl(\|P\| + \|Q\| + 1\bigr). \tag{14.8}
 > $$
 >
-> 特别地，当 $g \ge 2$ 时，在 $J(K) \otimes_{\mathbb{Z}} {\mathbb{R}}$ 中夹角充分小（$\cos\theta > \frac{1}{g} + \delta$）的锥内，高度充分大的有理点序列 $P_1, P_2, \dots \in C(K)$ 满足几何增长间隙：$\|P_{k+1}\| \ge (2g\cos\theta - 1 - \varepsilon)\|P_k\|$（例如当 $\cos\theta \approx 1$ 时 $\|P_{k+1}\| \gtrsim (2g-1)\|P_k\| \ge 3\|P_k\|$），即点高度呈指数递增。
+> 特别地，当 $g \ge 2$ 时，在 $J(K) \otimes_{\mathbb{Z}} {\mathbb{R}}$ 中夹角充分小（$\cos\theta > \frac{1}{g} + \delta$）的锥内，高度充分大的按范数递增排列的相异有理点序列 $P_1, P_2, \dots \in C(K)$ 满足几何增长间隙：$\|P_{k+1}\| \ge (2g\cos\theta - 1 - \varepsilon)\|P_k\|$（例如当 $\cos\theta \approx 1$ 时 $\|P_{k+1}\| \gtrsim (2g-1)\|P_k\| \ge 3\|P_k\|$），即点高度呈指数递增。
 
 **证明.** 在 $C \times C$ 上记纤维 $F_1 \coloneqq \{P_0\} \times C$、$F_2 \coloneqq C \times \{P_0\}$ 及对角线 $\Delta \subset C \times C$。由 Poincaré 线丛 $\mathcal{P} = \sigma^*\Theta - p_1^*\Theta - p_2^*\Theta$ 的几何拉回公式（核验其与对角线交数：因 $(\Delta \cdot \Delta) = 2 - 2g$，有 $((F_1 + F_2 - \Delta) \cdot \Delta) = 2g = \deg(j^*(2\Theta))$），$(j \times j)^* \mathcal{P}$ 与 $F_1 + F_2 - \Delta$ 仅差由 $C$ 上零度除子拉回的项，从而由定理 14.4 有 $2\langle P, Q \rangle_\Theta = h_{F_1 + F_2 - \Delta}(P, Q) + O(\|P\| + \|Q\| + 1)$。当 $P \neq Q$ 时 $(P, Q) \notin \Delta$，而 $\Delta$ 为有效除子，由基点外正性（定理 14.4(4)）有 $h_\Delta(P, Q) \ge -O(1)$。另一方面，$j^*\Theta - g(P_0)$ 在 $C$ 上度数为 $0$，故 $h_{P_0}(P) = \frac{1}{g}\|P\|^2 + O(\|P\| + 1)$。合并得
 
@@ -312,7 +324,7 @@ $$
 2\langle P, Q \rangle_\Theta \le h_{P_0}(P) + h_{P_0}(Q) + O(\|P\| + \|Q\| + 1) = \frac{1}{g}\bigl(\|P\|^2 + \|Q\|^2\bigr) + O(\|P\| + \|Q\| + 1),
 $$
 
-同除以 $2$ 即证 (14.8)。设 $\|Q\| = \lambda \|P\|$（$\lambda \ge 1$）且 $\langle P, Q \rangle_\Theta = \|P\|\|Q\|\cos\theta$，则 (14.8) 化为 $\lambda^2 - (2g\cos\theta)\lambda + 1 \ge -o(1)$；由于 $\lambda \ge 1$ 且 $g \ge 2$，当 $\cos\theta > 1/g + \delta$ 时该二次不等式的大根严格大于 $1$，迫使 $\lambda \ge 2g\cos\theta - 1 - \varepsilon > 1$。 $\blacksquare$
+同除以 $2$ 即证 (14.8)。设 $\|Q\| = \lambda \|P\|$（$\lambda \ge 1$）且 $\langle P, Q \rangle_\Theta = \|P\|\|Q\|\cos\theta$，则 (14.8) 化为 $2g\cos\theta\le \lambda+\lambda^{-1}+O(1/\|P\|)$。因 $\lambda^{-1}\le1$，若 $\cos\theta>1/g+\delta$，则对充分大的 $\|P\|$ 和充分小的 $\varepsilon>0$ 有 $\lambda\ge2g\cos\theta-1-\varepsilon>1$。 $\blacksquare$
 
 Mumford 间隙原理仅给出下界间隙（高度至少指数增长，尚不能直接排除无穷多点）。要锁死有限性，必须引入与间隙方向相反的夹角上界——这正是 **Vojta 不等式**。
 
@@ -325,28 +337,28 @@ Mumford 间隙原理仅给出下界间隙（高度至少指数增长，尚不能
 
 **由 Vojta 不等式与 Mumford 间隙原理推出 Faltings 定理.** 固定 $\varepsilon = \frac{1}{16}$ 使 (14.9) 右侧系数为 $\frac{13}{16} < 1$。在有限维欧氏空间 $J(K) \otimes_{\mathbb{Z}} {\mathbb{R}}$（定理 14.9(2)）中，单位球面紧致，故可用有限个小张角锥覆盖，使得同一锥内任意两点夹角均满足 $\cos\theta > \frac{7}{8} > \max(\frac{1}{g}, \frac{13}{16})$。若 $C(K)$ 无限，由鸽巢原理至少有一个锥含无穷多点；由 Northcott 定理（定理 14.2），这些点的范数必无界，故可按递增顺序排列为 $P_1, P_2, \dots$ 使 $\|P_1\| \ge c_1$。反复调用引理 14.16，点列范数以不低于固定公比 $\rho > 1$ 几何递增，故存在下标 $m$ 使 $\|P_m\| / \|P_1\| \ge c_2$。此时对 $(P_1, P_m)$ 应用 (14.9) 得 $\langle P_1, P_m \rangle_\Theta \le \frac{13}{16}\|P_1\|\|P_m\|$，与同锥夹角条件 $\langle P_1, P_m \rangle_\Theta > \frac{7}{8}\|P_1\|\|P_m\|$ 矛盾。故 $C(K)$ 必有限。 $\blacksquare$
 
-> **注 14.18（Vojta 不等式的三步机制与前沿联系）**：(14.9) 的证明与第 9 章 Roth 定理高度平行：在 $C \times C$ 上选取权比 $d_1 / d_2 \approx \|Q\|^2 / \|P\|^2$ 及除子 $L = d_1 F_1 + d_2 F_2 + d\Delta$（取适当负的 $d$ 或调整斜率使算术 Euler 特征仍为正），依次完成：(1) 用算术 Riemann–Roch 与 Siegel 引理（第 7 章）构造小高度非零整体截面 $s \in H^0(C \times C, L)$；(2) 用 Roth–Dyson 指标引理在 $(P, Q)$ 处给出截面加权消失阶的上界；(3) 在 Arakelov 度量下比较 $s(P, Q)$ 的乘积公式下界与 $p$-进/阿基米德局部衰减上界，当 $\langle P, Q \rangle_\Theta > (\frac{3}{4}+\varepsilon)\|P\|\|Q\|$ 时导出指数冲突。该框架在高维簇上推广为 Vojta 猜想与 Bombieri–Lang 猜想，详见第 19–20 章。
+> **注 14.18（Vojta 不等式的三步机制与前沿联系）**：(14.9) 的证明与第 9 章 Roth 定理高度平行：在 $C \times C$ 上选取权比 $d_1 / d_2 \approx \|Q\|^2 / \|P\|^2$ 及除子 $L = d_1 F_1+d_2 F_2+d(\Delta-F_1-F_2)$（取 $d>0$ 略小于 $\sqrt{d_1d_2/g}$，使 $L^2=2d_1d_2-2gd^2>0$），依次完成：(1) 用算术 Riemann–Roch 与 Siegel 引理（第 7 章）构造小高度非零整体截面 $s \in H^0(C \times C, L)$；(2) 用 Roth–Dyson 指标引理在 $(P, Q)$ 处给出截面加权消失阶的上界；(3) 在 Arakelov 度量下比较 $s$ 在 $(P,Q)$ 的首个非零局部展开系数的乘积公式下界与 $p$-进/阿基米德局部衰减上界，当 $\langle P, Q \rangle_\Theta > (\frac{3}{4}+\varepsilon)\|P\|\|Q\|$ 时导出指数冲突。该框架在高维簇上推广为 Vojta 猜想与 Bombieri–Lang 猜想，详见第 19–20 章。
 
 ### 14.3.3 有效求点：Chabauty–Coleman $p$-进积分方法
 
-Faltings 路线与 Vojta 路线皆具**无效性**（与第 9 章 Roth 定理同理：Vojta 证法对“首个异常大点 $P_1$”的高度不给出显式上界）。当 Jacobian 秩严格小于曲线亏格时，可改用 $p$-进解析几何实现**完全有效**的有理点求解。
+Faltings 路线与 Vojta 路线皆具**无效性**（与第 9 章 Roth 定理同理：Vojta 证法对“首个异常大点 $P_1$”的高度不给出显式上界）。当 Jacobian 秩严格小于曲线亏格时，可改用 $p$-进解析几何给出有理点数的显式上界，并在许多实例中确定全部有理点。
 
 > [!IMPORTANT] 定理 14.19（Chabauty–Coleman 有效界）
-> 设 $C/{\mathbb{Q}}$ 为亏格 $g \ge 2$ 的光滑射影曲线，其 Jacobian $J = J(C)$ 满足 $\operatorname{rank} J({\mathbb{Q}}) < g$。设素数 $p > 2g$ 为 $C$ 的好约化素数（记模 $p$ 约化曲线为 $\widetilde{C}/{\mathbb{F}}_p$）。则存在非零正则微分形式 $\omega \in H^0(C_{{\mathbb{Q}}_p}, \Omega^1)$ 使 Coleman $p$-进积分 $P \mapsto \int_{P_0}^P \omega$ 在所有 $P \in C({\mathbb{Q}})$ 处恒为零，且由此导出显式上界：
+> 设 $C/{\mathbb{Q}}$ 为亏格 $g \ge 2$ 的光滑射影曲线，其 Jacobian $J = J(C)$ 满足 $\operatorname{rank} J({\mathbb{Q}}) < g$。设素数 $p > 2g$ 为 $C$ 的好约化素数（记模 $p$ 约化曲线为 $\widetilde{C}/{\mathbb{F}}_p$）。若 $C({\mathbb{Q}})\ne\emptyset$，固定 $P_0\in C({\mathbb{Q}})$，则存在非零正则微分形式 $\omega \in H^0(C_{{\mathbb{Q}}_p}, \Omega^1)$ 使 Coleman $p$-进积分 $P \mapsto \int_{P_0}^P \omega$ 在所有 $P \in C({\mathbb{Q}})$ 处恒为零，且由此导出显式上界：
 >
 > $$
 > \#C({\mathbb{Q}}) \;\le\; \#\widetilde{C}({\mathbb{F}}_p) + 2g - 2. \tag{14.10}
 > $$
 
-**证明要点.** 考虑 $p$-进 Lie 群 $J({\mathbb{Q}}_p)$（$p$-进维数为 $g$）及其闭子群 $\overline{J({\mathbb{Q}})}$。因 $\operatorname{rank} J({\mathbb{Q}}) = r < g$，$\overline{J({\mathbb{Q}})}$ 的 $p$-进 Lie 维数至多为 $r \le g - 1$。通过 $p$-进对数映射 $\log : J({\mathbb{Q}}_p) \to \mathrm{Lie}(J_{{\mathbb{Q}}_p}) \cong H^0(C_{{\mathbb{Q}}_p}, \Omega^1)^\vee$，必存在非零正则 $1$-形式 $\omega \in H^0(C_{{\mathbb{Q}}_p}, \Omega^1)$（可规范化使其约化 $\widetilde{\omega} \in H^0(\widetilde{C}, \Omega^1)$ 非零）在 $\log(\overline{J({\mathbb{Q}})})$ 上恒为零。于是对一切 $P \in C({\mathbb{Q}}) \subseteq C({\mathbb{Q}}_p) \cap \overline{J({\mathbb{Q}})}$，其 $p$-进 Abel 积分 $\int_{P_0}^P \omega = 0$。在每个剩留圆盘 $U_{\widetilde{Q}} = \{P \in C({\mathbb{Q}}_p) : \widetilde{P} = \widetilde{Q}\}$ 内，取局部参数 $t \in p{\mathbb{Z}}_p$，将 $\omega = f(t)\,\mathrm{d} t$ 逐项积分得幂级数 $F(t) = \int_0^t f(u)\,\mathrm{d} u$。设 $\widetilde{\omega}$ 在 $\widetilde{Q}$ 处的零点阶为 $m_{\widetilde{Q}}$；因 $p > 2g \ge m_{\widetilde{Q}} + 2$，由 Strassmann 零点定理（卷六第 1 章非阿基米德分析）知 $F(t)$ 在 $p{\mathbb{Z}}_p$ 中至多有 $1 + m_{\widetilde{Q}}$ 个零点。对全部 $\widetilde{Q} \in \widetilde{C}({\mathbb{F}}_p)$ 求和，结合典范除子度数 $\sum_{\widetilde{Q}} m_{\widetilde{Q}} \le \deg(\operatorname{div}(\widetilde{\omega})) = 2g - 2$，立得 (14.10)。 $\blacksquare$
+**证明要点.** 考虑 $p$-进 Lie 群 $J({\mathbb{Q}}_p)$（$p$-进维数为 $g$）及其闭子群 $\overline{J({\mathbb{Q}})}$。因 $\operatorname{rank} J({\mathbb{Q}}) = r < g$，$\overline{J({\mathbb{Q}})}$ 的 $p$-进 Lie 维数至多为 $r \le g - 1$。通过 $p$-进对数映射 $\log : J({\mathbb{Q}}_p) \to \mathrm{Lie}(J_{{\mathbb{Q}}_p}) \cong H^0(C_{{\mathbb{Q}}_p}, \Omega^1)^\vee$，必存在非零正则 $1$-形式 $\omega \in H^0(C_{{\mathbb{Q}}_p}, \Omega^1)$（可规范化使其约化 $\widetilde{\omega} \in H^0(\widetilde{C}, \Omega^1)$ 非零）在 $\log(\overline{J({\mathbb{Q}})})$ 上恒为零。于是对一切 $P \in C({\mathbb{Q}}) \subseteq C({\mathbb{Q}}_p) \cap \overline{J({\mathbb{Q}})}$，其 $p$-进 Abel 积分 $\int_{P_0}^P \omega = 0$。在每个剩留圆盘 $U_{\widetilde{Q}} = \{P \in C({\mathbb{Q}}_p) : \widetilde{P} = \widetilde{Q}\}$ 内，取局部参数 $t \in p{\mathbb{Z}}_p$，将 $\omega = f(t)\,\mathrm{d} t$ 逐项积分得幂级数 $F(t) = F(0)+\int_0^t f(u)\,\mathrm{d} u$。设 $\widetilde{\omega}$ 在 $\widetilde{Q}$ 处的零点阶为 $m_{\widetilde{Q}}$；因 $p > 2g \ge m_{\widetilde{Q}} + 2$，由 Strassmann 零点定理（卷六第 1 章非阿基米德分析）知 $F(t)$ 在 $p{\mathbb{Z}}_p$ 中至多有 $1 + m_{\widetilde{Q}}$ 个零点。对全部 $\widetilde{Q} \in \widetilde{C}({\mathbb{F}}_p)$ 求和，结合典范除子度数 $\sum_{\widetilde{Q}} m_{\widetilde{Q}} \le \deg(\operatorname{div}(\widetilde{\omega})) = 2g - 2$，立得 (14.10)。 $\blacksquare$
 
 #### 例 14.20（亏格 $2$ 曲线上的 Chabauty–Coleman 界）
 
-考虑亏格 $g = 2$ 的超椭圆曲线 $C : y^2 = x^6 + 1$。两个度数为 $2$ 的态射 $(x, y) \mapsto (x^2, y)$ 与 $(x, y) \mapsto (x^{-2}, y x^{-3})$ 将 $C$ 映至椭圆曲线 $E : v^2 = u^3 + 1$，诱导出 ${\mathbb{Q}}$-同源 $J(C) \sim E \times E$。由 $2$-下降知 $\operatorname{rank} E({\mathbb{Q}}) = 0$（第 3 章已算出 $\#E({\mathbb{Q}})_{\mathrm{tors}} = 6$），故 $\operatorname{rank} J(C)({\mathbb{Q}}) = 0 < g = 2$。取好约化素数 $p = 5 > 2g = 4$，统计 $\widetilde{C}({\mathbb{F}}_5)$：当 $x = 0$ 时 $y = \pm 1$（$2$ 点）；$x = \pm 1$ 时 $x^6+1 = 2$ 非平方（$0$ 点）；$x = \pm 2$ 时 $x^6 + 1 \equiv 5 \equiv 0$（$2$ 点）；加无穷远两点 $\infty^\pm$，共 $\#\widetilde{C}({\mathbb{F}}_5) = 6$。由 (14.10) 立得 $\#C({\mathbb{Q}}) \le 6 + 2 = 8$（进一步由 $E({\mathbb{Q}})$ 的 $u \in \{-1, 0, 2\}$ 仅 $u = 0$ 为有理平方，直接确定 $C({\mathbb{Q}}) = \{\infty^+, \infty^-, (0, 1), (0, -1)\}$）。当 $\operatorname{rank} J({\mathbb{Q}}) = 1 < g = 2$ 时，唯一（差常数倍）零化微分 $\omega = (c_0 + c_1 x)\,\mathrm{d} x/y$ 的 $p$-进积分同样能用 (14.10) 有效截断全部有理点。
+考虑亏格 $g = 2$ 的超椭圆曲线 $C : y^2 = x^6 + 1$。两个度数为 $2$ 的态射 $(x, y) \mapsto (x^2, y)$ 与 $(x, y) \mapsto (x^{-2}, y x^{-3})$ 将 $C$ 映至椭圆曲线 $E : v^2 = u^3 + 1$，诱导出 ${\mathbb{Q}}$-同源 $J(C) \sim E \times E$。由 $2$-下降知 $\operatorname{rank} E({\mathbb{Q}}) = 0$（第 3 章已算出 $\#E({\mathbb{Q}})_{\mathrm{tors}} = 6$），故 $\operatorname{rank} J(C)({\mathbb{Q}}) = 0 < g = 2$。取好约化素数 $p = 5 > 2g = 4$，统计 $\widetilde{C}({\mathbb{F}}_5)$：当 $x = 0$ 时 $y = \pm 1$（$2$ 点）；$x = \pm 1$ 时 $x^6+1 = 2$ 非平方（$0$ 点）；$x = \pm 2$ 时 $x^6 + 1 \equiv 5 \equiv 0$（$2$ 点）；加无穷远两点 $\infty^\pm$，共 $\#\widetilde{C}({\mathbb{F}}_5) = 6$。由 (14.10) 立得 $\#C({\mathbb{Q}}) \le 6 + 2 = 8$（进一步由 $E({\mathbb{Q}})$ 的 $u \in \{-1, 0, 2\}$ 仅 $u = 0$ 为有理平方，直接确定 $C({\mathbb{Q}}) = \{\infty^+, \infty^-, (0, 1), (0, -1)\}$）。当 $\operatorname{rank} J({\mathbb{Q}}) = 1 < g = 2$ 时，唯一（差常数倍）零化微分 $\omega = (c_0 + c_1 x)\,\mathrm{d} x/y$ 的 $p$-进积分同样能用 (14.10) 给出有理点数的上界。
 
 > [!WARNING] 高度机器、下降法与 Faltings 证明中的四类常见误区
 > 1. **混淆典范高度的 $(O)$ 与 $2(O)$ 两种规范化**：本章取 $\widehat{h}(P) = \widehat{h}_{(O)}(P) = \frac{1}{2}\lim_{n\to\infty} 4^{-n} h_x(2^n P)$，其对应的 BSD 高度配对不带因子 $\frac{1}{2}$，即 $\langle P, Q \rangle = \widehat{h}(P+Q) - \widehat{h}(P) - \widehat{h}(Q)$；而第 3、15 章及部分文献直接取二倍规范化 $\widehat{h}_{2(O)}(P) = \lim_{n\to\infty} 4^{-n} h_x(2^n P)$ 并配以 $\frac{1}{2}\bigl(\widehat{h}_{2(O)}(P+Q)-\widehat{h}_{2(O)}(P)-\widehat{h}_{2(O)}(Q)\bigr)$，两者给出完全相同的高度配对与椭圆调节子 $R(E/{\mathbb{Q}})$，切忌同时乘以两个 $\frac{1}{2}$ 导致调节子偏差 $2^r$ 倍。
-> 2. **误以为 $\#\mathrm{Sel}^{(2)}(E/{\mathbb{Q}})$ 直接给出精确秩**：$\#\mathrm{Sel}^{(2)}(E/{\mathbb{Q}}) = 2^{r + \dim_{{\mathbb{F}}_2} E({\mathbb{Q}})[2] + \dim_{{\mathbb{F}}_2}\mathrm{III}(E/{\mathbb{Q}})[2]}$ 仅给出秩的**上界**；只有当构造出足够多线性无关有理点填满商群、或排除非平凡 $\mathrm{III}[2]$（如借助 $4$-下降或 Cassels–Tate 偶数维约束）后，才能锁定精确秩。
+> 2. **误以为 $\#\mathrm{Sel}^{(2)}(E/{\mathbb{Q}})$ 直接给出精确秩**：$\#\mathrm{Sel}^{(2)}(E/{\mathbb{Q}}) = 2^{r + \dim_{{\mathbb{F}}_2} E({\mathbb{Q}})[2] + \dim_{{\mathbb{F}}_2}\mathrm{III}(E/{\mathbb{Q}})[2]}$ 仅给出秩的**上界**；只有当构造出足够多线性无关有理点填满商群、或排除非平凡 $\mathrm{III}[2]$（如借助 $4$-下降或 有限性假设下的 Cassels–Tate 偶数维约束）后，才能锁定精确秩。
 > 3. **将 Faltings/Vojta 定理当作可计算高度上界**：与第 9 章 Roth 定理一样，Mordell 猜想的两条经典证明均无法输出 $h(P) \le C_{\mathrm{eff}}(C)$ 的显式高度界；实际穷举认证高亏格曲线全部有理点须求助于 Chabauty–Coleman（$\operatorname{rank} < g$）或二次 Chabauty 等有效 $p$-进方法。
 > 4. **在 Nagell–Lutz 判别式中漏检整点是否为无限阶**：$x, y \in {\mathbb{Z}}$ 且 $y^2 \mid D$ 仅为挠点的**必要条件**，例如 $y^2 = x^3 - 2$ 上的 $(3, 5)$ 满足 $5^2 \nmid 108$ 虽被排除，但 $y^2 = x^3 + 17$ 上整点 $(-2, 3)$ 满足 $3^2 \mid 27\cdot 17^2$ 却是无限阶点（须验算至 $12$ 倍点或计算 $\widehat{h}(P) > 0$）。
 
@@ -408,7 +420,7 @@ def lutz_nagell(a, b):
                     Q = ec_add(Q, P, a, b)
     return tors
 
-# (3) Tate-Silverman local series for canonical height (accuracy < 1e-12)
+# (3) Truncated Tate-Silverman local series for canonical height
 def canon_height(P, a, b, steps=26):
     Q = P
     for _ in range(5):
@@ -452,7 +464,7 @@ def sqfree(v):
     return sgn * res * v
 
 def pval(a, p):
-    if a == 0: return 999
+    if a == 0: return math.inf
     v = 0
     while a % p == 0: a, v = a // p, v + 1
     return v
@@ -466,7 +478,7 @@ def solvable_Qp(b1, b2, b3, n, p):
     stack = [(1, ld, z) for ld in range(4) for z in product(*([[0] if i < ld else ([1] if i == ld else range(p)) for i in range(4)])) if eq(z, p)]
     while stack:
         k, ld, z = stack.pop()
-        if k > 2 * jmin(z) or k >= 8: return True
+        if k > 2 * jmin(z): return True
         pk, pk1, free = p ** k, p ** (k + 1), [i for i in range(4) if i != ld]
         for ds in product(range(p), repeat=3):
             zn = list(z)
@@ -505,6 +517,6 @@ $$
 $$
 
   并由此给出 $\bigl|\widehat{h}(P) - \frac{1}{2} h_x(P)\bigr|$ 的显式一致上界。
-4. **14.4** **[进阶]**  结合命题 14.11 的完全 $2$-下降法与 Nagell–Lutz 定理，完整证明 $E_1 : y^2 = x^3 - x$ 满足 $E_1({\mathbb{Q}}) = \{O, (0, 0), (1, 0), (-1, 0)\}$；进而构造双有理对应，证明 Fermat 方程 $x^4 - y^4 = z^2$ 没有满足 $xyz \neq 0$ 的整数解（从而特别推出 $x^4 + y^4 = z^4$ 无非平凡整数解）。
+4. **14.4** **[进阶]**  结合命题 14.11 的完全 $2$-下降法与 Nagell–Lutz 定理，完整证明 $E_1 : y^2 = x^3 - x$ 满足 $E_1({\mathbb{Q}}) = \{O, (0, 0), (1, 0), (-1, 0)\}$；进而构造到 $E_1$ 的非常值有理映射，证明 Fermat 方程 $x^4 - y^4 = z^2$ 没有满足 $xyz \neq 0$ 的整数解（从而特别推出 $x^4 + y^4 = z^4$ 无非平凡整数解）。
 5. **14.5** **[挑战]**  证明 Weil 高度机器（定理 14.4）的函子性：设 $f : X \to Y$ 为 ${\overline{\mathbb{Q}}}$ 上光滑射影簇之间的态射，$L \in \operatorname{Pic}(Y)$ 且 $M \cong f^* L$，证明在 $X({\overline{\mathbb{Q}}})$ 上成立 $h_L(f(P)) = h_M(P) + O(1)$。（提示：先对极丰富线丛处理，利用基点自由截面张成射影态射与命题 14.3，证明两个给出同构线丛的嵌入高度差有界，再推广至任意线丛分解 $L \cong L_1 \otimes L_2^{-1}$。）
-6. **14.6** **[编程]**  编写自包含 Python（`fractions`/`decimal`/`numpy`）程序，对 Mordell 曲线族 $E_k : y^2 = x^3 + k$（$|k| \le 20,\ k \neq 0$）搜索小高度有理点并剔除挠点，调用 Tate–Silverman 局部级数计算 Néron–Tate 高度配对矩阵（Gram 矩阵与调节子 $\det(\langle P_i, P_j \rangle)$），自动判定候选点组的线性无关性并输出秩下界与调节子（特别核验 $k = -11, 15, 17$ 的秩 $\ge 2$ 与正调节子，以及 $k = 17$ 上三点 $(-2,3), (-1,4), (2,5)$ 的线性相关性）。
+6. **14.6** **[编程]**  编写自包含 Python（`fractions`/`decimal`/`numpy`）程序，对 Mordell 曲线族 $E_k : y^2 = x^3 + k$（$|k| \le 20,\ k \neq 0$）搜索小高度有理点并剔除挠点，调用 Tate–Silverman 局部级数计算 Néron–Tate 高度配对矩阵（Gram 矩阵），自动判定候选点组的线性无关性并输出秩下界与候选点组的 Gram 行列式（特别核验 $k = -11, 15, 17$ 的秩 $\ge 2$ 与正的 Gram 行列式，以及 $k = 17$ 上三点 $(-2,3), (-1,4), (2,5)$ 的线性相关性）。

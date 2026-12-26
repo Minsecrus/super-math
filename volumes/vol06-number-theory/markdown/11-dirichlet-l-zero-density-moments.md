@@ -116,13 +116,13 @@ $$
   + \varepsilon(\chi)\int_1^\infty \theta(t, \bar\chi)\,t^{\frac{1-s+\mathfrak{a}}{2}}\,\frac{\mathrm{d} t}{t}. \tag{11.8}
 $$
 
-因 $t \ge 1$ 时 $|\theta(t,\chi)| \ll_q e^{-\pi t/q}$ 呈指数衰减，右端两个积分在 ${\mathbb{C}}$ 的任意紧子集上一致绝对收敛，故 $\Lambda(s,\chi)$ 延拓为整函数。由 (11.2) 有 $|\varepsilon(\chi)| = 1$ 与 $\varepsilon(\chi)\varepsilon(\bar\chi) = \frac{\chi(-1)|\tau(\chi)|^2}{(-1)^{\mathfrak{a}}q} = 1$；在 (11.8) 中以 $(1-s, \bar\chi)$ 替换 $(s, \chi)$ 并乘以 $\varepsilon(\chi)$，两项恰好互换，即得函数方程 (11.5)。最后由 Stirling 估计与 (11.8) 知 $|\Lambda(s,\chi)| \le \exp(C|s|\ln(|s|+2))$，从而 $\Lambda(s,\chi)$ 为 $1$ 阶整函数。 $\blacksquare$
+因 $t \ge 1$ 时 $|\theta(t,\chi)| \ll_q e^{-\pi t/q}$ 呈指数衰减，右端两个积分在 ${\mathbb{C}}$ 的任意紧子集上一致绝对收敛，故 $\Lambda(s,\chi)$ 延拓为整函数。由 (11.2) 有 $|\varepsilon(\chi)| = 1$ 与 $\varepsilon(\chi)\varepsilon(\bar\chi) = \frac{\chi(-1)|\tau(\chi)|^2}{(-1)^{\mathfrak{a}}q} = 1$；在 (11.8) 中以 $(1-s, \bar\chi)$ 替换 $(s, \chi)$ 并乘以 $\varepsilon(\chi)$，两项恰好互换，即得函数方程 (11.5)。最后由 Stirling 估计与 (11.8) 知 当 $|s|$ 充分大时 $|\Lambda(s,\chi)| \le \exp(C_q|s|\ln(|s|+2))$，而实轴上 $L(\sigma,\chi)\to1$，故 $\ln|\Lambda(\sigma,\chi)|\sim\frac12\sigma\ln\sigma$，从而 $\Lambda(s,\chi)$ 为 $1$ 阶整函数。 $\blacksquare$
 
 上述 Poisson 求和与 Mellin 变换之间的对偶结构可凝练为如下交换图（记 $\mathcal{M}$ 为 Mellin 变换 $g \mapsto \int_0^\infty g(t)t^{(s+\mathfrak{a})/2}\frac{\mathrm{d} t}{t}$）：
 
 ![矢量示意图](./figures/tikz-a938f1937a.svg)
 
-在第 10 章的 Adèle 框架下，这一对称性正是 ${\mathbb{A}}_{\mathbb{Q}}$ 上整体 Poisson 求和与局部根数乘积 $\varepsilon(\chi) = \prod_v \varepsilon_v(\chi_v)$ 的经典投影。
+在第 10 章的 Adèle 框架下，这一对称性正是 ${\mathbb{A}}_{\mathbb{Q}}$ 上整体 Poisson 求和与局部根数乘积 $\varepsilon(\chi) = \prod_v \varepsilon_v(1/2,\chi_v,\psi_v)$ 的经典投影。
 
 #### 例 11.4（实原特征的 Gauss 和、根数与虚二次域类数公式）
 
@@ -224,7 +224,7 @@ $$
 \frac{4}{\sigma - \beta} \le \frac{7/2}{\sigma - 1} + C_1 \mathcal{L}.
 $$
 
-取 $\sigma = 1 + \frac{1}{4C_1\mathcal{L}}$，整理得 $\frac{4}{\sigma - \beta} \le 15 C_1\mathcal{L}$，即 $\sigma - \beta \ge \frac{4}{15 C_1\mathcal{L}}$，从而 $1 - \beta \ge (\frac{4}{15} - \frac{1}{4})\frac{1}{C_1\mathcal{L}} = \frac{1}{60 C_1\mathcal{L}}$。
+增大 $C_1$ 使其不小于下文的 $C_2$，取 $\sigma = 1 + \frac{1}{4C_1\mathcal{L}}$，整理得 $\frac{4}{\sigma - \beta} \le 15 C_1\mathcal{L}$，即 $\sigma - \beta \ge \frac{4}{15 C_1\mathcal{L}}$，从而 $1 - \beta \ge (\frac{4}{15} - \frac{1}{4})\frac{1}{C_1\mathcal{L}} = \frac{1}{60 C_1\mathcal{L}}$。
 
 *情形 B：$\chi$ 为实特征且 $|\gamma| < \frac{1}{2}(\sigma - 1)$。* 考察辅助乘积 $G(s) \coloneqq \zeta(s)L(s,\chi)$，其对数导数 $-\frac{G'(\sigma)}{G(\sigma)} = \sum_{n=1}^\infty \Lambda(n)(1+\chi(n))n^{-\sigma} \ge 0$ 对一切 $\sigma > 1$ 非负。代入 (11.14) 得
 
@@ -234,7 +234,13 @@ $$
 
 若 $L(s,\chi)$ 存在非实共轭零点对 $\beta \pm i\gamma$（$0 < |\gamma| < \frac{1}{2}(\sigma - 1)$），则二者共同贡献 $\frac{2(\sigma-\beta)}{(\sigma-\beta)^2 + \gamma^2} \ge \frac{2(\sigma-\beta)}{(\sigma-\beta)^2 + \frac{1}{4}(\sigma-\beta)^2} = \frac{8}{5(\sigma-\beta)}$；因 $\frac{8}{5} > 1$，取 $\sigma = 1 + \frac{1}{4C_2\ln q}$ 同样导出 $1 - \beta \ge \frac{c_1}{\ln q}$。同理，若存在两个实零点 $\beta_1 \ge \beta_2$（计重数），则 $\frac{2}{\sigma - \beta_2} \le \frac{1}{\sigma-\beta_1} + \frac{1}{\sigma-\beta_2} \le \frac{1}{\sigma-1} + C_2\ln q$，仍导出 $1 - \beta_2 \ge \frac{c_1}{\ln q}$。故在 (11.13) 内至多容许一个实单零点 $\beta_1$。
 
-(2) 对两个互异实原特征 $\chi_1 \pmod{q_1}$ 与 $\chi_2 \pmod{q_2}$（$q_1, q_2 \le Q$），考察非负系数乘积 $\zeta(s)L(s,\chi_1)L(s,\chi_2)L(s,\chi_1\chi_2)$ 并将 $\chi_1\chi_2$ 归约为其原特征，即可证明二者不能同时拥有大于 $1 - c_2/\ln Q$ 的实零点（完整定量证明留作习题 11.5）。 $\blacksquare$
+(2) 对两个互异实原特征 $\chi_1 \pmod{q_1}$ 与 $\chi_2 \pmod{q_2}$（$q_1, q_2 \le Q$），考察系数非负的乘积
+
+$$
+\zeta(s)L(s,\chi_1)L(s,\chi_2)L(s,\chi_1\chi_2),
+$$
+
+并将 $\chi_1\chi_2$ 归约为其原特征，即可证明二者不能同时拥有大于 $1 - c_2/\ln Q$ 的实零点（完整定量证明留作习题 11.5）。 $\blacksquare$
 
 Page 定理的常数 $c_2$ 完全有效，但它只能说明例外实零点“至多一个”，无法排除那唯一可能存在的 $\beta_1$ 极度逼近 $1$。若想将 $1 - \beta_1$ 从平庸的 $q^{-1/2}$ 推进至任意小负幂 $q^{-\varepsilon}$，则必须动用著名的 Siegel 定理。
 
@@ -342,7 +348,7 @@ $$
 >
 > 且由分部求和相应成立 $\pi(x; q, a) = \frac{\operatorname{Li}(x)}{\varphi(q)} + O_A\!\bigl(x\exp(-c_A\sqrt{\ln x})\bigr)$。
 
-**证明.** 对 (11.12) 中每个非主特征 $\chi \pmod q$，过渡至其原特征 $\chi^* \pmod{q^*}$（$q^* \le q \le (\ln x)^A$，误差 $O(\ln q\ln x)$），并应用截断显式公式 (11.11)，取 $T \coloneqq \exp(\eta\sqrt{\ln x})$（$\eta > 0$ 适当小）。对所有非异常零点 $\rho = \beta + i\gamma$（$|\gamma| \le T$），由定理 11.6(1) 有 $\beta \le 1 - \frac{c_1}{\ln(qT)} \le 1 - \frac{c_1'}{\sqrt{\ln x}}$，再结合 $N(T,\chi^*) \ll T\ln(qT)$ 与 $\sum_{|\gamma|\le T} |\rho|^{-1} \ll \ln^2(qT)$ 得总和 $\ll x\exp(-c'\sqrt{\ln x})$。若存在异常实零点 $\beta_1$，则在定理 11.7 中取 $\varepsilon \coloneqq \frac{1}{2A}$，得
+**证明.** 对 (11.12) 中每个非主特征 $\chi \pmod q$，过渡至其原特征 $\chi^* \pmod{q^*}$（$q^* \le q \le (\ln x)^A$，误差 $O(\ln q\ln x)$），并应用截断显式公式 (11.11)，取 $T \coloneqq \exp(\eta\sqrt{\ln x})$（$\eta > 0$ 适当小）。对所有非异常零点 $\rho = \beta + i\gamma$（$|\gamma| \le T$），由定理 11.6(1) 有 $\beta \le 1 - \frac{c_1}{\ln(qT)} \le 1 - \frac{c_1'}{\sqrt{\ln x}}$，再结合 $N(T,\chi^*) \ll T\ln(qT)$ 与 $\sum_{|\gamma|\le T,\,\beta\ge1/4} |\rho|^{-1} \ll \ln^2(qT)$ 得总和 $\ll x\exp(-c'\sqrt{\ln x})$。若存在异常实零点 $\beta_1$，则在定理 11.7 中取 $\varepsilon \coloneqq \frac{1}{2A}$，得
 
 $$
 1 - \beta_1 \ge C'\!\left(\frac{1}{2A}\right) q^{-1/(2A)} \ge C'\!\left(\frac{1}{2A}\right) (\ln x)^{-1/2},
@@ -358,11 +364,11 @@ $$
 > $$
 > 1 - \beta \ge \frac{c_3}{\ln\bigl(q q_1(|\gamma|+2)\bigr)}\,\ln\!\left(\frac{c_4}{\Delta}\right). \tag{11.18}
 > $$
-> 2. **（Linnik 定理）** 存在绝对有效常数 $L > 0$，使得对一切 $q \ge 2$ 与 $\gcd(a, q) = 1$，算术级数 $\{qk + a : k \ge 0\}$ 中的最小素数满足 $p(q, a) \ll q^L$（目前无条件最优有效指数为 $L = 5$）。
+> 2. **（Linnik 定理）** 存在绝对有效常数 $L > 0$，使得对一切 $q \ge 2$ 与 $1\le a<q$、$\gcd(a, q) = 1$，算术级数 $\{qk + a : k \ge 0\}$ 中的最小素数满足 $p(q, a) \ll q^L$（可取 $L = 5$）。
 
-**证明要点.** (1) 构造非负系数 Dirichlet 级数 $F(s) = \zeta(s)L(s,\chi_1)L(s,\chi)L(s,\chi\chi_1)$（或其高阶导数与权核之组合），在点 $s = \sigma_0 + i\gamma$（$\sigma_0 > 1$）与 $s = \beta_1$ 之间利用 Turán 幂和法（或正核卷积）建立联系：因 $L(\beta_1,\chi_1) = 0$，极点 $s = 1$ 的贡献被 $(1-\beta_1)$ 因子大幅抑制，迫使任意其他零点 $\rho = \beta + i\gamma$ 必须远离 $\sigma = 1$，从而将标准无零点宽度放大 $\ln(c_4/\Delta)$ 倍。
+**证明要点.** (1) 将 $\zeta(s)$、$L(s,\chi_1)$ 的负对数导数与 $L(s+i\gamma,\chi)$、$L(s+i\gamma,\chi\chi_1)$ 的负对数导数的实部相加。对实数 $s>1$，所得级数的系数 $\Lambda(n)(1+\chi_1(n))(1+\operatorname{Re}(\chi(n)n^{-i\gamma}))$ 非负。对这一组合及其高阶导数，在点 $s = \sigma_0 + i\gamma$（$\sigma_0 > 1$）与 $s = \beta_1$ 之间利用 Turán 幂和法（或正核卷积）建立联系：因 $L(\beta_1,\chi_1) = 0$，极点 $s = 1$ 的贡献被 $(1-\beta_1)$ 因子大幅抑制，迫使任意其他零点 $\rho = \beta + i\gamma$ 必须远离 $\sigma = 1$，从而将标准无零点宽度放大 $\ln(c_4/\Delta)$ 倍。
 
-(2) Linnik 定理综合三大有效支柱，在尺度 $x = q^L$ 上对光滑加权素数和 $\sum_{n\equiv a\pmod q}\Lambda(n) w(n/x)$ 应用显式公式：(i) *无对数零点密度界* $N(\sigma, T; q) \coloneqq \sum_{\chi\bmod q} N(\sigma, T, \chi) \ll (qT)^{C(1-\sigma)}$（$T \ge 1$，不含 $\ln(qT)$ 因子）；(ii) Page 无零点区域；(iii) Deuring–Heilbronn 排斥 (11.18)。若不存在异常零点 $\beta_1 > 1 - \eta/\ln q$，则由 (i) 与 (ii) 对 $L$ 充分大时全部非平凡零点之和严格小于主项 $x/\varphi(q)$ 的一半；若存在异常零点 $\beta_1$，主项与异常项合并为 $\frac{x}{\varphi(q)}\bigl(1 - \chi_1(a)\frac{x^{\beta_1-1}}{\beta_1}\bigr)$，其下界至少量级 $\min\bigl(1,\, (1-\beta_1)\ln x\bigr)\frac{x}{\varphi(q)}$，而 (iii) 将其余全部零点左推 $\ln\frac{1}{(1-\beta_1)\ln q}$ 倍，使之仍严格小于缩减后的主项。全程无需 Siegel 定理，故指数 $L$ 完全有效。 $\blacksquare$
+(2) Linnik 定理综合三大有效支柱，在尺度 $x = q^L$ 上对光滑加权素数和 $\sum_{n\equiv a\pmod q}\Lambda(n) w(n/x)$ 应用显式公式：(i) *无对数零点密度界* $N(\sigma, T; q) \coloneqq \sum_{\chi\bmod q} N(\sigma, T, \chi) \ll (qT)^{C(1-\sigma)}$（$T \ge 1$，不含 $\ln(qT)$ 因子）；(ii) Page 无零点区域；(iii) Deuring–Heilbronn 排斥 (11.18)。若不存在异常零点 $\beta_1 > 1 - \eta/\ln q$，则由 (i) 与 (ii) 对 $L$ 充分大时全部非平凡零点之和严格小于主项 $x/\varphi(q)$ 的一半；若存在异常零点 $\beta_1$，取支于 $(1,2)$ 的非负光滑权 $w$，其 Mellin 变换满足 $W(1)=1$，则主项与异常项合并为 $\frac{x}{\varphi(q)}\bigl(1 - \chi_1(a)W(\beta_1)x^{\beta_1-1}\bigr)$，其下界至少量级 $\min\bigl(1,\, (1-\beta_1)\ln x\bigr)\frac{x}{\varphi(q)}$，而 (iii) 将其余全部零点左推 $\ln\frac{1}{(1-\beta_1)\ln q}$ 倍，使之仍严格小于缩减后的主项。全程无需 Siegel 定理，故指数 $L$ 完全有效。 $\blacksquare$
 
 ## 11.3 零点密度、Vaughan 恒等式与 Bombieri–Vinogradov 定理
 
@@ -395,7 +401,7 @@ $$
 >     \qquad
 >     N(\sigma, T) \ll T^{\frac{12}{5}(1-\sigma)}(\ln T)^C \quad (\text{Huxley}). \tag{11.20}
 > $$
-> 3. **（短区间素数定理）** 若 $N(\sigma, T) \ll T^{A(1-\sigma)}(\ln T)^C$（$A \ge 2$），则对一切满足 $\theta > 1 - 1/A$ 的常数 $\theta$，短区间 $[x, x + x^\theta]$ 内均成立渐近式 $\psi(x + x^\theta) - \psi(x) \sim x^\theta$。特别地，Huxley 界 $A = 12/5$ 无条件导出对任意 $\theta > 7/12$ 成立短区间素数定理（密度假设 $A = 2$ 则对应 $\theta > 1/2$）。
+> 3. **（短区间素数定理）** 若 $N(\sigma, T) \ll T^{A(1-\sigma)}(\ln T)^C$（$A \ge 2$），则对一切满足 $\theta > 1 - 1/A$ 的常数 $\theta$，短区间 $[x, x + x^\theta]$ 内均成立渐近式 $\psi(x + x^\theta) - \psi(x) \sim x^\theta$。特别地，Huxley 界 $A = 12/5$ 无条件导出对任意 $\theta > 7/12$ 成立短区间素数定理（若上式能取 $A=2$，仅损失对数幂，则对应 $\theta>1/2$）。
 
 **证明要点.** (1) 构造对偶算子并结合 Halász 引理与 $|\zeta(it)| \ll (|t|+1)^{1/2}\ln(|t|+2)$，在长为 $T_0$ 的子段上得 Halász–Montgomery 界 $R_0 \ll G N V^{-2}\ln(2N) + R_0 G T_0^{1/2} V^{-2}\ln(2T_0)$。Huxley 将 $[-T, T]$ 细分为长度 $T_0 \asymp V^4/\bigl(G^2\ln^2(2NT)\bigr)$ 的子段，使右端第二项被左端 $R_0$ 吸收而每段满足 $R_0 \ll G N V^{-2}\ln(2N)$，对 $T/T_0 + 1$ 个子段求和立得 (11.19)。
 
@@ -406,16 +412,16 @@ e^{-1/Y} + \sum_{n > X} c_n n^{-\rho} e^{-n/Y}
   = \frac{1}{2\pi i}\int_{\operatorname{Re} w = 1/2-\beta} \zeta(\rho+w)M_X(\rho+w)\Gamma(w)Y^w\,\mathrm{d} w + O(Y^{1-\beta}e^{-c|\gamma|}).
 $$
 
-由此每个零点必落入两类之一：I 类零点使某个二进长多项式 $\sum_{N<n\le 2N} c_n n^{-\rho}e^{-n/Y}$（$X < N \le Y\ln^2 T$）取值 $\gg (\ln T)^{-1}$，用 (11.19) 计数（对其高次幂取恰当长度以平衡 $N$ 与 $Y$）；II 类零点使右侧临界线积分 $\gg 1$，结合 $\zeta(\frac{1}{2}+it)$ 的四次矩（定理 11.17）与 Hölder 不等式计数。选取最优参数 $X, Y$ 后，当 $\sigma \ge 3/4$ 时大值界主导，当 $\sigma \le 3/4$ 时 Ingham 的 $\frac{3(1-\sigma)}{2-\sigma} \le \frac{12}{5}(1-\sigma)$ 主导，合并即得全局指数 $12/5$（该指数已由最新大值 Dirichlet 多项式进展进一步压至 $30/13$，对应 $\theta > 17/30$）。
+由此每个零点必落入两类之一：I 类零点使某个二进长多项式 $\sum_{N<n\le 2N} c_n n^{-\rho}e^{-n/Y}$（$X < N \le Y\ln^2 T$）取值 $\gg (\ln T)^{-1}$，用 (11.19) 计数（对其高次幂取恰当长度以平衡 $N$ 与 $Y$）；II 类零点使右侧临界线积分 $\gg 1$，结合 $\zeta(\frac{1}{2}+it)$ 的四次矩（定理 11.17）与 Hölder 不等式计数。选取最优参数 $X, Y$ 后，当 $\sigma \ge 3/4$ 时大值界主导，当 $\sigma \le 3/4$ 时 Ingham 的 $\frac{3(1-\sigma)}{2-\sigma} \le \frac{12}{5}(1-\sigma)$ 主导，合并即得全局指数 $12/5$（Guth 与 Maynard 的大值估计给出 $N(\sigma,T)\le T^{30(1-\sigma)/13+o(1)}$，并导出 $\theta > 17/30$ 的结果）。
 
-(3) 在第 2 章显式公式中作差并取 $h = x^\theta$、$T = x^{1-\theta}\ln^3 x$：
+(3) $\theta\ge1$ 时由素数定理即得。设 $\theta<1$，在第 2 章显式公式中作差并取 $h = x^\theta$、$T = x^{1-\theta}\ln^3 x$：
 
 $$
 \frac{\psi(x+h) - \psi(x) - h}{h}
   = -\frac{1}{h}\sum_{|\gamma|\le T}\frac{(x+h)^\rho - x^\rho}{\rho} + O\!\left(\frac{1}{\ln x}\right).
 $$
 
-因 $\left|\frac{(x+h)^\rho - x^\rho}{\rho}\right| = \left|\int_x^{x+h} u^{\rho-1}\,\mathrm{d} u\right| \le h x^{\beta - 1}$，分部积分将和式转化为 $\int_{1/2}^{1-\eta(T)} x^{\sigma-1} N(\sigma, T)\,\ln x\,\mathrm{d}\sigma$。代入 $N(\sigma, T) \ll T^{A(1-\sigma)}(\ln T)^C$，被积函数主导项为 $(T^A / x)^{1-\sigma}$；只要 $A(1-\theta) < 1$（即 $\theta > 1 - 1/A$）并配合 Vinogradov–Korobov 无零点区域 $\eta(T) \gg (\ln T)^{-2/3}(\ln\ln T)^{-1/3}$，积分随 $x\to\infty$ 趋于 $0$。 $\blacksquare$
+因 $\left|\frac{(x+h)^\rho - x^\rho}{\rho}\right| = \left|\int_x^{x+h} u^{\rho-1}\,\mathrm{d} u\right| \le h x^{\beta - 1}$，由零点对称性及分部积分，归一化和式的绝对值至多为 $O(x^{-1/2}T\ln T)+2\int_{1/2}^{1-\eta(T)} x^{\sigma-1} N(\sigma, T)\,\ln x\,\mathrm{d}\sigma$。代入 $N(\sigma, T) \ll T^{A(1-\sigma)}(\ln T)^C$，被积函数主导项为 $(T^A / x)^{1-\sigma}$；只要 $A(1-\theta) < 1$（即 $\theta > 1 - 1/A$）并配合 Vinogradov–Korobov 无零点区域 $\eta(T) \gg (\ln T)^{-2/3}(\ln\ln T)^{-1/3}$，积分随 $x\to\infty$ 趋于 $0$。 $\blacksquare$
 
 类似地，若将零点密度方法应用到整族 $L(s,\chi)$（$q \le Q$），或更直接地跳过零点而采用双线性分解，便可得到算术级数素数分布的核心定理——Bombieri–Vinogradov 定理。其代数发动机是把难以直接求和的 $\Lambda(n)$ 拆分为 I 型（单变元光滑和）与 II 型（双变元双线性乘积和）的 Vaughan 恒等式。
 
@@ -477,14 +483,23 @@ $$
 其中 $S_j(y,\chi) \coloneqq \sum_{U < n \le y} a_j(n)\chi(n)$（$j=1,2,3$）。先处理头部与两个 I 型和：
 
 - *头部*：$|\sum_{n\le \min(y,U)}\Lambda(n)\chi(n)| \le \psi(U) \ll U$，对 $R < q \le 2R$ 按权 $\frac{1}{\varphi(q)}$ 求和（总权 $\sum_{R<q\le 2R} \frac{\varphi^*(q)}{\varphi(q)} \ll R$）仅贡献 $\ll R U \le Q U \ll x^{1/2}(\ln x)^{2A+14}$。
-- *I 型和 $S_1, S_2$*：写成 $S_1(y,\chi) = \sum_{d\le V}\mu(d)\chi(d)\sum_{U/d < \ell \le y/d}(\ln\ell)\chi(\ell)$ 以及 $S_2(y,\chi) = -\sum_{t\le UV} c_t \chi(t)\sum_{U/t < k \le y/t}\chi(k)$，其中 $|c_t| \le \sum_{m\mid t}\Lambda(m) = \ln t \le \ln x$。对内层和逐个应用分部求和与 Pólya–Vinogradov 界 (11.3)（$\ll R^{1/2}\ln x$），得一致界 $|S_1(y,\chi)| + |S_2(y,\chi)| \ll UV R^{1/2}(\ln x)^2$。按权 $\frac{1}{\varphi(q)}$ 在 $R < q \le 2R$ 上求和，贡献至多
+- *I 型和 $S_1, S_2$*：写成
+
+$$
+\begin{aligned}
+      S_1(y,\chi)&=\sum_{d\le V}\mu(d)\chi(d)\sum_{U/d < \ell \le y/d}(\ln\ell)\chi(\ell),\\
+      S_2(y,\chi)&=-\sum_{t\le UV} c_t \chi(t)\sum_{U/t < k \le y/t}\chi(k),
+    \end{aligned}
+$$
+
+  其中 $|c_t| \le \sum_{m\mid t}\Lambda(m) = \ln t \le \ln x$。对内层和逐个应用分部求和与 Pólya–Vinogradov 界 (11.3)（$\ll R^{1/2}\ln x$），得一致界 $|S_1(y,\chi)| + |S_2(y,\chi)| \ll UV R^{1/2}(\ln x)^2$。按权 $\frac{1}{\varphi(q)}$ 在 $R < q \le 2R$ 上求和，贡献至多
 
 $$
 \ll R \cdot UV R^{1/2}(\ln x)^2 \le Q^{3/2} UV(\ln x)^2
     \ll x^{3/4}(\ln x)^{4A+30} \ll_A \frac{x}{(\ln x)^{A+2}}.
 $$
 
-**第四步（II 型双线性奇异和 $S_3$：Perron 解耦与算术大筛法）**。记 $b_k \coloneqq \sum_{d\mid k,\, d\le V}\mu(d)$（故 $|b_k| \le \tau(k)$），将 $S_3(y,\chi) = -\sum_{mk\le y,\, m>U,\, k>V}\Lambda(m)b_k\chi(mk)$ 按 $m \in (M, 2M]$ 作 $O(\ln x)$ 段二进切分（$U \le M \le x/V$，对应 $K \coloneqq x/M \ge V$）。因 $\psi(y,\chi)$ 仅在整数点跳跃，可令 $y \in [2, x]\cap({\mathbb{Z}} + \frac{1}{2})$。置 $\sigma_0 \coloneqq (\ln x)^{-1}$ 与 $T \coloneqq x^3$，应用截断 Perron 恒等式
+**第四步（II 型双线性奇异和 $S_3$：Perron 解耦与算术大筛法）**。记 $b_k \coloneqq \sum_{d\mid k,\, d\le V}\mu(d)$（故 $|b_k| \le \tau(k)$），将 $S_3(y,\chi) = -\sum_{mk\le y,\, m>U,\, k>V}\Lambda(m)b_k\chi(mk)$ 按 $m \in (M, 2M]$ 作 $O(\ln x)$ 段二进切分（$U \le M \le x/V$，对应 $K \coloneqq x/M \ge V$）。将 $x$ 向上取整到下一个半整数，不影响量级。因 $\psi(y,\chi)$ 仅在整数点跳跃，可令 $y\in[0,x]\cap({\mathbb{Z}}+\tfrac12)$。置 $\sigma_0 \coloneqq (\ln x)^{-1}$ 与 $T \coloneqq x^3$，应用截断 Perron 恒等式
 
 $$
 \mathbf{1}_{mk < y} = \frac{1}{2\pi i}\int_{\sigma_0 - iT}^{\sigma_0 + iT} \left(\frac{y}{mk}\right)^s \frac{\mathrm{d} s}{s}
@@ -527,7 +542,7 @@ $$
 若假定 GRH，则对每个单独的模 $q \le x$ 均成立 $\max_{(a,q)=1}|\psi(x; q, a) - x/\varphi(q)| \ll \sqrt{x}\ln^2 x$；将该界对 $q \le Q$ 累加得误差总和 $\ll Q\sqrt{x}\ln^2 x$，这恰好要求 $Q \le x^{1/2}(\ln x)^{-A-2}$ 才能压至 $O(x(\ln x)^{-A})$。因此，Bombieri–Vinogradov 定理虽无法排除某个别大模 $q$ 出现异常偏离，却无条件达到了与 GRH 完全相同的**平均分布水平** $\theta = 1/2$，这正是它被称为“平均意义下的 GRH”的精确含义。
 
 > **注 11.16（Elliott–Halberstam 猜想与算术分布极限）**：
-定理 11.14 的指数 $Q = x^{1/2 - o(1)}$ 直接源于算术大筛法 (11.23) 中的平方项 $N + Q^2$。**Elliott–Halberstam 猜想**断言分布水平可推进至任意 $\theta < 1$，即对任意 $\varepsilon > 0$ 与 $A > 0$，(11.24) 对 $Q = x^{1-\varepsilon}$ 成立。正如第 12 章将展示的那样，仅凭无条件的 Bombieri–Vinogradov 水平 $\theta = 1/2$ 配合多维筛权重便已足以证明素数有界间隔（$\liminf (p_{n+1} - p_n) \le 246$），而假定 Elliott–Halberstam 猜想则可进一步将该界压缩至 $6$。
+定理 11.14 的指数 $Q = x^{1/2 - o(1)}$ 直接源于算术大筛法 (11.23) 中的平方项 $N + Q^2$。**Elliott–Halberstam 猜想**断言分布水平可推进至任意 $\theta < 1$，即对任意 $\varepsilon > 0$ 与 $A > 0$，(11.24) 对 $Q = x^{1-\varepsilon}$ 成立。正如第 12 章将展示的那样，仅凭无条件的 Bombieri–Vinogradov 水平 $\theta = 1/2$ 配合多维筛权重便已足以证明素数有界间隔（$\liminf (p_{n+1} - p_n) \le 246$），在 Elliott–Halberstam 猜想下 Maynard 得到上界 $12$，Polymath 在广义 Elliott–Halberstam 猜想下进一步得到 $6$。
 
 ## 11.4 临界线矩、随机矩阵类比、次凸性界与数值实验
 
@@ -569,14 +584,14 @@ $$
 >     \sum_{0 < \gamma, \gamma' \le T} T^{i\alpha(\gamma - \gamma')}\,\frac{4}{4 + (\gamma - \gamma')^2}.
 > $$
 >
->   则对 $|\alpha| < 1$ 一致成立 $F(\alpha, T) = (1 + o(1))T^{-2|\alpha|}\ln T + |\alpha| + o(1)$。**Montgomery 对偶关联猜想**进一步断言对一切 $|\alpha| \ge 1$ 皆有 $F(\alpha, T) = 1 + o(1)$，经 Fourier 反演等价于规范化零点高度 $\tilde\gamma_n \coloneqq \frac{\gamma_n}{2\pi}\ln\frac{\gamma_n}{2\pi e}$ 的对偶关联密度趋向于**高斯酉系综（GUE）**体谱核：
+>   则对 $|\alpha| < 1$ 一致成立 $F(\alpha, T) = (1 + o(1))T^{-2|\alpha|}\ln T + |\alpha| + o(1)$。**Montgomery 对偶关联猜想**进一步断言对一切 $|\alpha| \ge 1$ 皆有 $F(\alpha, T) = 1 + o(1)$，相应地，对规范化零点高度 $\tilde\gamma_n \coloneqq \frac{\gamma_n}{2\pi}\ln\frac{\gamma_n}{2\pi e}$ 的对偶关联密度，猜想其趋向于**高斯酉系综（GUE）**体谱核：
 >
 > $$
 > \lim_{T\to\infty}\frac{1}{N(T)}\#\Bigl\{0 < \gamma \neq \gamma' \le T : \alpha \le \frac{\ln T}{2\pi}(\gamma - \gamma') \le \beta\Bigr\}
 >     = \int_\alpha^\beta \left(1 - \left(\frac{\sin(\pi u)}{\pi u}\right)^2\right)\mathrm{d} u. \tag{11.28}
 > $$
 
-**证明要点.** (1) 利用近似函数方程将 $\zeta(\frac{1}{2}+it)$ 近似表为长度 $N \asymp \sqrt{T/(2\pi)}$ 的 Dirichlet 多项式 $\sum_{n\le N} n^{-1/2-it} + \chi(\frac{1}{2}+it)\sum_{n\le N} n^{-1/2+it}$。展开平方并积分，对角项给出 $\sum_{n\le N} n^{-1} \sim \frac{1}{2}\ln T$（两项相加得 $\ln T$），非对角振荡项受 Hilbert 型不等式压低至 $O(T)$。四次矩则对 $\zeta^2(\frac{1}{2}+it) = \sum \tau(n)n^{-1/2-it}$ 应用长度 $N \asymp T/(2\pi)$ 的近似函数方程，对角项 $\sum_{n\le N}\tau(n)^2 n^{-1} \sim \frac{1}{4\pi^2}(\ln N)^4$ 配合双项系数产生 $\frac{1}{2\pi^2}(\ln T)^4$。
+**证明要点.** (1) 利用近似函数方程将 $\zeta(\frac{1}{2}+it)$ 近似表为长度 $N \asymp \sqrt{T/(2\pi)}$ 的 Dirichlet 多项式 $\sum_{n\le N} n^{-1/2-it} + \chi(\frac{1}{2}+it)\sum_{n\le N} n^{-1/2+it}$。展开平方并积分，对角项给出 $\sum_{n\le N} n^{-1} \sim \frac{1}{2}\ln T$（两项相加得 $\ln T$），非对角振荡项受 Hilbert 型不等式压低至 $O(T)$。四次矩则从 $\zeta(s)^2=\sum_{n\ge1}\tau(n)n^{-s}$（$\operatorname{Re}s>1$）出发，在临界线上应用长度 $N \asymp T/(2\pi)$ 的近似函数方程，对角项 $\sum_{n\le N}\tau(n)^2 n^{-1} \sim \frac{1}{4\pi^2}(\ln N)^4$ 配合双项系数产生 $\frac{1}{2\pi^2}(\ln T)^4$。
 
 (2) 算术因子 $a_k$ 捕捉素数之间的局域乘法相关性（由 $\zeta(s)^k = \sum \tau_k(n)n^{-s}$ 对角均值导出），而 $g_k$ 由 Selberg 积分计算 $\mathbb{E}_{U\in U(N)}[|Z_U(\theta)|^{2k}] \sim \frac{G(k+1)^2}{G(2k+1)} N^{k^2}$ 得出；$k \ge 3$ 的无条件渐近式至今仍是公开难题。
 
@@ -599,13 +614,13 @@ $$
 > $$
 > \left|\zeta\!\left(\frac{1}{2} + it\right)\right| \ll_\varepsilon (|t| + 3)^{\frac{1}{6} + \varepsilon}.
 > $$
-> 3. **（Burgess 特征和界与 $q$-方面次凸性）** 对任意原特征 $\chi \pmod q$（$q$ 无立方因子，或 $r \le 3$ 对任意 $q$）及正整数 $r \ge 1$，**Burgess 不等式**断言
+> 3. **（Burgess 特征和界与 $q$-方面次凸性）** 对任意非主原特征 $\chi \pmod q$（$q$ 无立方因子，或 $r \le 3$ 对任意 $q$）及正整数 $r \ge 1$，**Burgess 不等式**断言
 >
 > $$
 > \left|\sum_{n=M+1}^{M+N} \chi(n)\right| \ll_{r,\varepsilon} N^{1 - \frac{1}{r}}\, q^{\frac{r+1}{4r^2} + \varepsilon}, \tag{11.30}
 > $$
 >
->   在 $N > q^{1/4+\delta}$ 时即给出非平凡抵消（突破 Pólya–Vinogradov 的 $q^{1/2}$ 阈值）。取 $r = 2$ 代入近似函数方程立即导出 $q$-方面的 **Burgess 次凸性界**：
+>   当 $q$ 无立方因子时，取充分大的 $r$ 与充分小的 $\varepsilon$，在 $N > q^{1/4+\delta}$ 时即给出非平凡抵消（突破 Pólya–Vinogradov 的 $q^{1/2}$ 阈值）。取 $r = 2$ 代入近似函数方程立即导出 $q$-方面的 **Burgess 次凸性界**：
 >
 > $$
 > \left|L\!\left(\frac{1}{2} + it, \chi\right)\right| \ll_{\varepsilon, t} q^{\frac{3}{16} + \varepsilon}
@@ -626,11 +641,11 @@ $$
 |L(-\varepsilon + it, \chi)| \ll_\varepsilon q^{\frac{1}{2}+\varepsilon}(|t|+3)^{\frac{1}{2}+\varepsilon} = C(s,\chi)^{\frac{1}{2}+\varepsilon}.
 $$
 
-因 $L(s,\chi)$ 在带域内呈有限阶增长，应用复分析中的 Phragmén–Lindelöf 凸性原理在 $\sigma = -\varepsilon$ 与 $\sigma = 1+\varepsilon$ 之间作对数线性插值，立得 $|L(\sigma+it,\chi)| \ll_\varepsilon C(s,\chi)^{\frac{1-\sigma+\varepsilon}{2}}$；取 $\sigma = \frac{1}{2}$ 即证 (11.29)。
+对 $\zeta(s)$ 先乘 $(s-1)/(s+1)$ 消去极点。因所得函数在带域内呈有限阶增长，应用复分析中的 Phragmén–Lindelöf 凸性原理在 $\sigma = -\varepsilon$ 与 $\sigma = 1+\varepsilon$ 之间作对数线性插值，立得 $|L(\sigma+it,\chi)| \ll_\varepsilon C(s,\chi)^{\frac{1-\sigma+\varepsilon}{2}}$；取 $\sigma = \frac{1}{2}$ 即证 (11.29)。
 
-(2) 欲突破 $1/4$，须在近似函数方程 $\sum_{n\le \sqrt{t}} n^{-1/2-it}$ 中对长约 $N \asymp t^{1/2}$ 的和 $\sum_{n\sim N} e(-\frac{t}{2\pi}\ln n)$ 获得优于平方根抵消的节省。Weyl 差方法反复施加 Cauchy–Schwarz 不等式（$A$-过程）：$\bigl|\sum_{n\sim N} e(f(n))\bigr|^2 \le \frac{N+H}{H}\sum_{|h|<H}\bigl|\sum_n e(f(n+h)-f(n))\bigr|$，每次差分使相位函数的导数阶下降 $1$；经两次差分配合三次导数估计即得 $\zeta(\frac{1}{2}+it) \ll_\varepsilon t^{1/6+\varepsilon}$。
+(2) 欲突破 $1/4$，须在近似函数方程 $\sum_{n\le \sqrt{t}} n^{-1/2-it}$ 中对长约 $N \asymp t^{1/2}$ 的和 $\sum_{n\sim N} e(-\frac{t}{2\pi}\ln n)$ 获得优于平凡界 $N$ 的节省。Weyl 差方法反复施加 Cauchy–Schwarz 不等式（$A$-过程）：$\bigl|\sum_{n\sim N} e(f(n))\bigr|^2 \le \frac{N+H}{H}\sum_{|h|<H}\bigl|\sum_n e(f(n+h)-f(n))\bigr|$，对 $f(u)=-t\ln u/(2\pi)$，差分的二阶导数大小约为 $t|h|/N^3$。用 van der Corput 三阶导数估计得和式 $\ll N(t/N^3)^{1/6}+N^{1/2}(t/N^3)^{-1/6}$，分部求和并合并 $N\ll\sqrt t$ 的二进段即得 $\zeta(\frac{1}{2}+it) \ll_\varepsilon t^{1/6+\varepsilon}$。
 
-(3) Burgess 方法对特征和 $\sum_{n\in I}\chi(n)$ 引入平移放大 $\sum_{a\le A}\sum_{b\le B}\chi(n + ab)$，应用 Hölder 不等式把 $2r$ 次均值化为模 $q$ 完备特征和 $\sum_{x\bmod q}\prod_{j=1}^r \chi(x+a_j)\overline{\chi(x+b_j)}$。当 $q=p$ 为素数且重数非偶时，调用代数几何中 **Weil 关于有限域曲线的 Riemann 猜想**：$\left|\sum_{x\bmod p}\chi(g(x))\right| \le (\deg g - 1)\sqrt{p}$，从而导出 (11.30)。将 $r=2$ 的界 $N^{1/2} q^{3/16+\varepsilon}$ 代入长度 $N \le q^{1/2+\varepsilon}$ 的近似函数方程，按分部求和得 $N^{-1/2}\cdot N^{1/2}q^{3/16+\varepsilon} = q^{3/16+\varepsilon}$。 $\blacksquare$
+(3) Burgess 方法对特征和 $\sum_{n\in I}\chi(n)$ 引入平移放大 $\sum_{a\le A}\sum_{b\le B}\chi(n + ab)$，应用 Hölder 不等式把 $2r$ 次均值化为模 $q$ 完备特征和 $\sum_{x\bmod q}\prod_{j=1}^r \chi(x+a_j)\overline{\chi(x+b_j)}$。当 $q=p$ 为素数时，令 $g(X)=\prod_j(X+a_j)/\prod_j(X+b_j)$。若某个零极点的重数不是 $\chi$ 的阶的倍数，则 Weil 特征和界给出 $O_r(\sqrt p)$。其余情形每个平移量至少出现两次，按重合模式计数并用平凡界处理，从而导出 (11.30)。将 $r=2$ 的界 $N^{1/2} q^{3/16+\varepsilon}$ 代入长度 $N \le q^{1/2+\varepsilon}$ 的近似函数方程，按分部求和得 $N^{-1/2}\cdot N^{1/2}q^{3/16+\varepsilon} = q^{3/16+\varepsilon}$。 $\blacksquare$
 
 #### 例 11.19（低阶矩常数 $(a_k, g_k)$ 核验与 Burgess 阈值）
 
@@ -643,25 +658,25 @@ $$
 而在 Burgess 界 (11.30) 中，令右端小于平凡界 $N$ 即得非平凡阈值 $N > q^{\frac{r+1}{4r}}$：$r = 1$ 退回 $q^{1/2}$，$r = 2$ 降至 $q^{3/8}$，$r = 3$ 降至 $q^{1/3}$，当 $r\to\infty$ 时逼近 $q^{1/4+\delta}$；结合 Vinogradov 筛技巧可推出模素数 $p$ 的最小二次非剩余满足 $n_p \ll_\varepsilon p^{\frac{1}{4\sqrt{e}}+\varepsilon}$。
 
 > **注 11.20（次凸性与算术量子唯一遍历性（QUE））**：
-次凸性界并非孤立的复分析技巧，它与**卷八第 8 章**的半经典谱渐近深度交汇。在模曲面 $\mathrm{SL}_2({\mathbb{Z}})\backslash\mathbb{H}$ 上，设 $\{\phi_j\}$ 为一列特征值 $\lambda_j \to \infty$ 的 $L^2$-归一化 Hecke–Maa\ss{} 本征尖点形式。对任意固定尖点形式 $\psi$，**Watson–Ichino 三重积公式**将量子概率测度 $|\phi_j(z)|^2\mathrm{d}\mu(z)$ 与 $\psi$ 的内积平方精确表示为完备中央 $L$-值之比：
+次凸性界并非孤立的复分析技巧，它与**卷八第 8 章**的半经典谱渐近深度交汇。在模曲面 $\mathrm{SL}_2({\mathbb{Z}})\backslash\mathbb{H}$ 上，设 $\{\phi_j\}$ 为一列特征值 $\lambda_j \to \infty$ 的 $L^2$-归一化 Hecke–Maa\ss{} 本征尖点形式。对固定的 $L^2$ 归一化 Hecke–Maa\ss{} 尖点形式 $\psi$，**Watson–Ichino 三重积公式**将量子概率测度 $|\phi_j(z)|^2\mathrm{d}\mu(z)$ 与 $\psi$ 的内积平方精确表示为完备中央 $L$-值之比：
 
 $$
 \begin{aligned}
 \bigl|\langle |\phi_j|^2,\, \psi \rangle\bigr|^2
-  &\propto_\psi \frac{\Lambda\!\left(\frac{1}{2},\, \operatorname{Sym}^2\phi_j \times \psi\right)}{\Lambda(1, \operatorname{Sym}^2\phi_j)^2} \\
-  &\asymp_\psi \frac{1}{\sqrt{\lambda_j}}\frac{L\!\left(\frac{1}{2},\, \operatorname{Sym}^2\phi_j \times \psi\right)}{L(1, \operatorname{Sym}^2\phi_j)^2}.
+  &\propto_\psi \frac{\Lambda(\tfrac12,\psi)\,\Lambda\!\left(\frac{1}{2},\, \operatorname{Sym}^2\phi_j \times \psi\right)}{\Lambda(1, \operatorname{Sym}^2\phi_j)^2} \\
+  &\ll_\psi \frac{1}{\sqrt{\lambda_j}}\frac{\left|L\!\left(\frac{1}{2},\, \operatorname{Sym}^2\phi_j \times \psi\right)\right|}{L(1, \operatorname{Sym}^2\phi_j)^2}.
 \end{aligned}
 $$
 
-由对称平方 $L$-函数的解析导子标度可知：凸性界恰好只给出 $O(1)$ 的平凡界，而**任意一点次凸性节省** $\delta > 0$（以及对 Eisenstein 级数测试函数对应的 $L(\frac{1}{2}+it, \operatorname{Sym}^2\phi_j)$ 次凸性）都会迫使 $\langle |\phi_j|^2, \psi \rangle \to 0$，即确立**算术量子唯一遍历性（Arithmetic QUE）**——高能本征态的概率密度唯一弱收敛于双曲均匀面积测度（Lindenstrauss 与 Soundararajan 分别从遍历论与弱次凸性途径完成了无条件证明）。
+由对称平方 $L$-函数的解析导子标度可知：凸性界只给出 $O_\varepsilon(\lambda_j^\varepsilon)$，没有幂次衰减，而**任意一点次凸性节省** $\delta > 0$（以及对 Eisenstein 级数测试函数对应的 $L(\frac{1}{2}+it, \operatorname{Sym}^2\phi_j)$ 次凸性）都会迫使 $\langle |\phi_j|^2, \psi \rangle \to 0$，即确立**算术量子唯一遍历性（Arithmetic QUE）**——高能本征态的概率密度唯一弱收敛于双曲均匀面积测度（Lindenstrauss 与 Soundararajan 分别从遍历论与弱次凸性途径完成了无条件证明）。
 
 > [!WARNING] $L$-函数零点、Siegel 无效性与分布水平中的四类常见误区
-> 1. **对非原特征直接套用 $|\tau(\chi)| = \sqrt{q}$ 或函数方程 (11.5)**：若 $\chi \pmod q$ 非本原（例如模 $4$ 主特征满足 $\tau(\chi_0) = 0$，或由 $\chi_{-4}$ 诱导出的模 $8$ 特征亦有 $\tau(\chi) = 0$），Gauss 和不再满足 $|\tau(\chi)| = \sqrt{q}$，且附加 Euler 因子 $(1-\chi^*(p)p^{-s})$ 会在虚轴 $\operatorname{Re} s = 0$ 上引入周期零点，破坏 $\Lambda(s,\chi) = \varepsilon(\chi)\Lambda(1-s,\bar\chi)$ 的干净对称。
+> 1. **对非原特征直接套用 $|\tau(\chi)| = \sqrt{q}$ 或函数方程 (11.5)**：若 $\chi \pmod q$ 非本原（例如模 $4$ 主特征满足 $\tau(\chi_0) = 0$，或由 $\chi_{-4}$ 诱导出的模 $8$ 特征亦有 $\tau(\chi) = 0$），Gauss 和不再满足 $|\tau(\chi)| = \sqrt{q}$，若存在 $p\mid q$ 且 $p\nmid q^*$，则附加 Euler 因子 $(1-\chi^*(p)p^{-s})$ 会在虚轴 $\operatorname{Re} s = 0$ 上引入周期零点，破坏 $\Lambda(s,\chi) = \varepsilon(\chi)\Lambda(1-s,\bar\chi)$ 的干净对称。
 > 2. **误将 Siegel–Walfisz 或 Bombieri–Vinogradov 当作有效界**：因两者证明均依赖 Siegel 定理（情形 1/2 不可判定），隐含常数均**无效**；若工程或算法需要完全可计算的显式上界，应改用有效的 Page 定理、Tatuzawa 单例外下界或有效的 Linnik 最小素数界。
 > 3. **混淆 Bombieri–Vinogradov 平均分布与逐模 GRH**：定理 11.14 仅控制 $q \le x^{1/2}(\ln x)^{-B}$ 上的绝对误差*总和*，并不排除单一模 $q$ 偏离 $\sqrt{x}\ln^2 x$；同样不可指望仅靠微调大筛法突破 $\theta = 1/2$，因为 (11.23) 的 $N + Q^2$ 项天生锁死了 $Q \le x^{1/2}$ 屏障。
-> 4. **混淆 Wigner 猜想近似曲线与精确 GUE 间隔分布**：曲线 $p_{\mathrm{GUE}}(s) = \frac{32}{\pi^2}s^2 e^{-4s^2/\pi}$ 是 $2\times 2$ GUE 的精确近邻间隔分布，对大维体谱 GUE 的 Fredholm 行列式精确分布仅是极高精度近似（最大偏差约 $10^{-3}$）；同时 Montgomery 定理目前无条件（在 RH 下）仅对检验函数 Fourier 支集落于 $(-1, 1)$ 成立。
+> 4. **混淆 Wigner 猜想近似曲线与精确 GUE 间隔分布**：曲线 $p_{\mathrm{GUE}}(s) = \frac{32}{\pi^2}s^2 e^{-4s^2/\pi}$ 是 $2\times 2$ GUE 的精确近邻间隔分布，对大维体谱 GUE 的 Fredholm 行列式精确分布仅是极高精度近似；同时 Montgomery 的经典结论假设 RH，适用于 Fourier 变换支集落于 $(-1,1)$ 的检验函数。
 
-下面通过一段自包含 Python 数值实验统一验证本章三项核心计算现象：(a) 经 Hurwitz $\zeta$-函数 Euler–Maclaurin 加速计算实原特征 $q = 5, 8, 12$ 的 Hardy $Z$-函数，检验虚部趋零（函数方程数值自洽）并精确提取临界线低位零点；(b) 定位前 $100$ 个 $\zeta(\frac{1}{2}+it)$ 非平凡零点，统计规范化近邻间隔直方图并与 GUE Wigner 猜想曲线比对；(c) 在 $x = 10^6,\ Q = 200$ 处累计最大误差 $\max_{(a,q)=1}|\psi(x;q,a) - x/\varphi(q)|$，核验 Bombieri–Vinogradov 的 $\sqrt{x}$ 标度。
+下面通过一段自包含 Python 数值实验统一验证本章三项核心计算现象：(a) 经 Hurwitz $\zeta$-函数 Euler–Maclaurin 加速计算实原特征 $q = 5, 8, 12$ 的 Hardy $Z$-函数，检验虚部趋零（函数方程数值自洽）并精确提取临界线低位零点；(b) 定位前 $100$ 个 $\zeta(\frac{1}{2}+it)$ 非平凡零点，统计规范化近邻间隔直方图并与 GUE Wigner 猜想曲线比对；(c) 在 $x = 10^6,\ Q = 200$ 处累计最大误差 $\max_{(a,q)=1}|\psi(x;q,a) - x/\varphi(q)|$，观察固定 $Q$ 下误差相对于 $\sqrt{x}$ 的大小。
 
 ### Python（NumPy / SciPy）：$L(\frac{1}{2}+it,\chi)$ 低零点、GUE 零点间隔与 Bombieri–Vinogradov 验证
 
@@ -808,4 +823,4 @@ print(f"BV x=10^6, Q=200: sum_err={tot_err:.1f}, "
 3. **11.3** **[进阶]**  对虚二次域基本判别式 $D < 0$ 对应的奇实原特征 $\chi_D(n) = \left(\frac{D}{n}\right)$，结合 $\sum_{n=1}^\infty \frac{e(nx)}{n} = -\ln(2\sin(\pi x)) + i\pi(\frac{1}{2} - x)$（$0 < x < 1$）与 $\tau(\chi_D) = i\sqrt{|D|}$，推导有限和公式 $L(1,\chi_D) = -\frac{\pi}{|D|^{3/2}}\sum_{a=1}^{|D|-1} a\,\chi_D(a)$；进而对 $D \in \{-3, -4, -7, -8, -11, -23\}$ 逐一显式计算 $L(1, \chi_D)$，并与 Dirichlet 类数公式 $\frac{2\pi h(D)}{w(D)\sqrt{|D|}}$（特别对 $D < -4$ 即 $\frac{\pi h(D)}{\sqrt{|D|}}$）逐项核验。
 4. **11.4** **[进阶]**  完成 Vaughan 恒等式（引理 11.13）的完整代数推导：逐项核验 (11.21) 两端 $n^{-s}$ 系数，证明对一切 $n > U$ 成立 $\Lambda(n) = a_1(n) + a_2(n) + a_3(n)$；进而将特征和 $\sum_{n\le x}\Lambda(n)\chi(n)$ 显式改写为 I 型和与二进 II 型双线性指数和，并证明系数界 $|c_t| \le \ln t$ 与 $|b_k| \le \tau(k)$。
 5. **11.5** **[挑战]**  完整证明 Page 定理（定理 11.6(2)）：证明存在绝对有效常数 $c_2 > 0$，使得对任意 $Q \ge 2$，导子不超过 $Q$ 的全部原特征之 $L$-函数在区域 $\sigma \ge 1 - c_2/\ln(Q(|t|+2))$ 内至多有一个零点（必为实单零点）。提示：对两个互异实原特征 $\chi_1 \pmod{q_1}$、$\chi_2 \pmod{q_2}$ 考察 $F(s) = \zeta(s)L(s,\chi_1)L(s,\chi_2)L(s,\chi_1\chi_2)$，仔细处理 $\chi_1\chi_2$ 诱导自导子 $q_3 \mid q_1 q_2$ 时的有限 Euler 因子贡献，并在 $\sigma = 1 + \delta/\ln Q$ 处优化 $\delta > 0$。
-6. **11.6** **[编程]**  编写自包含 Python（NumPy）程序，对 $x \in \{10^4,\, 5\times 10^4,\, 10^5\}$ 与 $Q = 100$ 精确计算算术级数最大误差之和 $E(x, Q) \coloneqq \sum_{q\le Q}\max_{(a,q)=1}|\psi(x; q, a) - x/\varphi(q)|$，输出比率 $E(x, Q)/\sqrt{x}$、$E(x, Q)/(\sqrt{x}\ln x)$ 及与平方根启发和 $\sum_{q\le Q}\sqrt{x/\varphi(q)}$ 的比值，并定位取得单模最大偏离的 $(q, a)$ 组合，验证 Bombieri–Vinogradov 的 $\sqrt{x}$ 标度律。
+6. **11.6** **[编程]**  编写自包含 Python（NumPy）程序，对 $x \in \{10^4,\, 5\times 10^4,\, 10^5\}$ 与 $Q = 100$ 精确计算算术级数最大误差之和 $E(x, Q) \coloneqq \sum_{q\le Q}\max_{(a,q)=1}|\psi(x; q, a) - x/\varphi(q)|$，输出比率 $E(x, Q)/\sqrt{x}$、$E(x, Q)/(\sqrt{x}\ln x)$ 及与平方根启发和 $\sum_{q\le Q}\sqrt{x/\varphi(q)}$ 的比值，并定位取得单模最大偏离的 $(q, a)$ 组合，考察固定 $Q$ 时的平方根抵消启发。

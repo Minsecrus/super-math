@@ -112,15 +112,15 @@
 \begin{proof}
   分三步完成。
 
-  \emph{第一步（子丛度数有上界与最大斜率可达）}：对给定秩 $1 \le k \le r$，任意秩 $k$ 饱和子丛 $\mathcal{F} \subseteq \mathcal{E}$ 对应外幂格 $\bigwedge^k\mathcal{E}$ 中的非零整线 $\det\mathcal{F} \subseteq \bigwedge^k\mathcal{E}$。因 $\bigwedge^k\mathcal{E}$ 经 Minkowski 嵌入成为 $\R^{[K:\Q]\binom{r}{k}}$ 中的离散格，其非零元素之无穷位范数乘积存在严格正下界（且 $\OO_K$ 类群有限），故集合 $\{\widehat{\deg}(\overline{\mathcal{F}}) : \rank\mathcal{F} = k\}$ 在 $\R$ 中离散且上有界。于是 $\widehat{\mu}_{\max}(\overline{\mathcal{E}}) < \infty$ 必被某个非零饱和子丛达到。
+  \emph{第一步（子丛度数有上界与最大斜率可达）}：对给定秩 $1\le k\le r$，秩 $k$ 饱和子丛 $\mathcal F$ 由其 Pl\"ucker 点 $[\det\mathcal F_K]\in\mathbb P(\bigwedge^k\mathcal E_K)$ 唯一确定。该点关于外幂度量的对数高度为 $-\widehat{\deg}_n(\overline{\mathcal F})$，与标准高度相差有界。由 Northcott 有限性，度数不低于任一给定常数的这类子丛只有有限个。遍历有限个秩，即知最大斜率有限且可达。
 
-  \emph{第二步（唯一最大去稳定子丛）}：在达到 $\widehat{\mu}(\overline{\mathcal{F}}) = \widehat{\mu}_{\max}(\overline{\mathcal{E}})$ 的全体饱和子丛中，取秩最大者记为 $\mathcal{E}_1$。下证其唯一性：若另有饱和子丛 $\mathcal{F}$ 使 $\widehat{\mu}(\overline{\mathcal{F}}) = \widehat{\mu}_{\max}(\overline{\mathcal{E}})$，考察由自然映射 $\mathcal{E}_1 \oplus \mathcal{F} \to \mathcal{E}_1 + \mathcal{F} \subseteq (\mathcal{E}_1 + \mathcal{F})^{\mathrm{sat}}$ 诱导的格比较。在每个无穷位，由平行四边形/外积投影易证对交与和饱和化成立\textbf{度数次模性}：
+  \emph{第二步（唯一最大去稳定子丛）}：在达到 $\widehat{\mu}(\overline{\mathcal{F}}) = \widehat{\mu}_{\max}(\overline{\mathcal{E}})$ 的全体饱和子丛中，取秩最大者记为 $\mathcal{E}_1$。下证其唯一性：若另有饱和子丛 $\mathcal{F}$ 使 $\widehat{\mu}(\overline{\mathcal{F}}) = \widehat{\mu}_{\max}(\overline{\mathcal{E}})$，考察由自然映射 $\mathcal{E}_1 \oplus \mathcal{F} \to \mathcal{E}_1 + \mathcal{F} \subseteq (\mathcal{E}_1 + \mathcal{F})^{\mathrm{sat}}$ 诱导的格比较。在每个无穷位，由平行四边形/外积投影易证对交与和饱和化成立\textbf{度数超模性}：
   \begin{equation}\label{eq:ch19-atg-submod}
     \widehat{\deg}(\overline{\mathcal{E}}_1) + \widehat{\deg}(\overline{\mathcal{F}})
     \le \widehat{\deg}(\overline{\mathcal{E}_1 \cap \mathcal{F}})
       + \widehat{\deg}\bigl(\overline{(\mathcal{E}_1 + \mathcal{F})^{\mathrm{sat}}}\bigr).
   \end{equation}
-  （事实上，由正合列 $0 \to \mathcal{E}_1 \cap \mathcal{F} \to \mathcal{E}_1 \to \mathcal{E}_1/(\mathcal{E}_1\cap\mathcal{F}) \to 0$ 与 $0 \to \mathcal{F} \to (\mathcal{E}_1+\mathcal{F})^{\mathrm{sat}} \to (\mathcal{E}_1+\mathcal{F})^{\mathrm{sat}}/\mathcal{F} \to 0$，诱导的有限核单射 $\mathcal{E}_1/(\mathcal{E}_1\cap\mathcal{F}) \into (\mathcal{E}_1+\mathcal{F})^{\mathrm{sat}}/\mathcal{F}$ 在有限位非负、无穷位为算子范数 $\le 1$ 的正交投影，故后者算术度数不小于前者，结合命题~\ref{prop:ch19-atg-deg-props}(2) 即得~\eqref{eq:ch19-atg-submod}。）将 $\widehat{\deg}(\overline{\mathcal{E}_1\cap\mathcal{F}}) \le \rank(\mathcal{E}_1\cap\mathcal{F})\widehat{\mu}_{\max}$ 与 $\widehat{\deg}(\overline{(\mathcal{E}_1+\mathcal{F})^{\mathrm{sat}}}) \le \rank(\mathcal{E}_1+\mathcal{F})\widehat{\mu}_{\max}$ 代入~\eqref{eq:ch19-atg-submod}，迫使等号全成立，于是 $(\mathcal{E}_1+\mathcal{F})^{\mathrm{sat}}$ 亦达最大斜率；由 $\mathcal{E}_1$ 秩最大知 $\mathcal{F} \subseteq \mathcal{E}_1$，故 $\mathcal{E}_1$ 唯一且显然半稳定。
+  （事实上，由正合列 $0 \to \mathcal{E}_1 \cap \mathcal{F} \to \mathcal{E}_1 \to \mathcal{E}_1/(\mathcal{E}_1\cap\mathcal{F}) \to 0$ 与 $0 \to \mathcal{F} \to (\mathcal{E}_1+\mathcal{F})^{\mathrm{sat}} \to (\mathcal{E}_1+\mathcal{F})^{\mathrm{sat}}/\mathcal{F} \to 0$，诱导的余核有限的单射 $\mathcal{E}_1/(\mathcal{E}_1\cap\mathcal{F}) \into (\mathcal{E}_1+\mathcal{F})^{\mathrm{sat}}/\mathcal{F}$ 在有限位非负、无穷位为算子范数 $\le 1$ 的正交投影，故后者算术度数不小于前者，结合命题~\ref{prop:ch19-atg-deg-props}(2) 即得~\eqref{eq:ch19-atg-submod}。）将 $\widehat{\deg}(\overline{\mathcal{E}_1\cap\mathcal{F}}) \le \rank(\mathcal{E}_1\cap\mathcal{F})\widehat{\mu}_{\max}$ 与 $\widehat{\deg}(\overline{(\mathcal{E}_1+\mathcal{F})^{\mathrm{sat}}}) \le \rank(\mathcal{E}_1+\mathcal{F})\widehat{\mu}_{\max}$ 代入~\eqref{eq:ch19-atg-submod}，迫使等号全成立，于是 $(\mathcal{E}_1+\mathcal{F})^{\mathrm{sat}}$ 亦达最大斜率；由 $\mathcal{E}_1$ 秩最大知 $\mathcal{F} \subseteq \mathcal{E}_1$，故 $\mathcal{E}_1$ 唯一且显然半稳定。
 
   \emph{第三步（对秩归纳与斜率严格递减）}：若 $\mathcal{E}_1 = \mathcal{E}$ 则已半稳定，定理成立。否则对商丛 $\overline{\mathcal{E}}/\overline{\mathcal{E}}_1$ 归纳得 HN 滤过，拉回即得 $\mathcal{E}$ 的旗 $0 = \mathcal{E}_0 \subsetneq \mathcal{E}_1 \subsetneq \cdots \subsetneq \mathcal{E}_m = \mathcal{E}$。由命题~\ref{prop:ch19-atg-deg-props}(2)，$\widehat{\deg}(\overline{\mathcal{E}}_2) = \widehat{\deg}(\overline{\mathcal{E}}_1) + \widehat{\deg}(\overline{\mathcal{E}}_2/\overline{\mathcal{E}}_1)$。因 $\mathcal{E}_2 \supsetneq \mathcal{E}_1$ 且 $\mathcal{E}_1$ 为秩最大的最大斜率子丛，必有 $\widehat{\mu}(\overline{\mathcal{E}}_2) < \widehat{\mu}(\overline{\mathcal{E}}_1)$，从而 $\widehat{\mu}(\overline{\mathcal{E}}_2/\overline{\mathcal{E}}_1) < \widehat{\mu}(\overline{\mathcal{E}}_1)$。其余相邻斜率由归纳假设严格递减；对任意子丛 $\mathcal{F} \subseteq \mathcal{E}$，利用 $\mathcal{F}$ 在 HN 旗上的截断滤过与正合可加性即证 $(\rank\mathcal{F}, \widehat{\deg}\overline{\mathcal{F}})$ 恒位于该上凸折线之下，最后由极小斜率与最大商对偶知末段斜率恰为 $\widehat{\mu}_{\min}(\overline{\mathcal{E}})$。
 \end{proof}
@@ -142,7 +142,7 @@
 \end{proof}
 
 \begin{example}[二维非标准 Hermite 格的 HN 多边形]\label{ex:ch19-atg-eg1}
-  在 $\Q$ 上取 $\mathcal{E} = \Z^2$，赋予对称正定 Gram 矩阵 $G = \operatorname{diag}(e^{-2a}, e^{2a})$（$a > 0$）。此时 $\det G = 1$，故 $\widehat{\deg}(\overline{\mathcal{E}}) = 0$。标准基向量 $e_1$ 的范数为 $e^{-a}$，生成饱和子丛 $\overline{\Z e_1}$ 满足 $\widehat{\deg}(\overline{\Z e_1}) = -\ln(e^{-a}) = a > 0$；对任意 $b \ne 0$，向量 $(m, b)$ 范数至少为 $e^a > e^{-a}$。因此 $\overline{\mathcal{E}}$ 不半稳定，其唯一 HN 滤过为 $0 \subsetneq \Z e_1 \subsetneq \Z^2$，HN 多边形顶点为 $(0, 0),\ (1, a),\ (2, 0)$，两段斜率为 $\widehat{\mu}_1 = a > \widehat{\mu}_2 = -a$。若再令 $G$ 在 $p$-进位对应子格 $\Z \oplus p\Z$（等价于在 $p$ 处缩紧第二坐标），有限商指标 $\ln p$ 与无穷位度数合并，即显露阿基米德与 $p$-进失衡的统一记账方式。
+  在 $\Q$ 上取 $\mathcal{E} = \Z^2$，赋予对称正定 Gram 矩阵 $G = \operatorname{diag}(e^{-2a}, e^{2a})$（$a > 0$）。此时 $\det G = 1$，故 $\widehat{\deg}(\overline{\mathcal{E}}) = 0$。标准基向量 $e_1$ 的范数为 $e^{-a}$，生成饱和子丛 $\overline{\Z e_1}$ 满足 $\widehat{\deg}(\overline{\Z e_1}) = -\ln(e^{-a}) = a > 0$；对任意 $b \ne 0$，向量 $(m, b)$ 范数至少为 $e^a > e^{-a}$。因此 $\overline{\mathcal{E}}$ 不半稳定，其唯一 HN 滤过为 $0 \subsetneq \Z e_1 \subsetneq \Z^2$，HN 多边形顶点为 $(0, 0),\ (1, a),\ (2, 0)$，两段斜率为 $\widehat{\mu}_1 = a > \widehat{\mu}_2 = -a$。若保持无穷位度量不变而将整格缩为 $\Z\oplus p\Z$，则总度数减少 $\ln p$，即显露阿基米德与 $p$-进失衡的统一记账方式。
 \end{example}
 
 \subsection{平面置位张量、平均宽度与张量泛函}
@@ -186,7 +186,7 @@
 \section{Ad\`ele 比较定理、Hodge 滤过与同时比较框架}\label{sec:ch19-atg-comp}
 % ============================================================================
 
-经典乘积公式仅约束标量（$0$ 阶张量）；对一般矩阵（$2$ 阶张量），行列式虽可接入乘积公式，但矩形矩阵与高阶张量不再存在全局行列式或 Smith 标准型。本节展示算术张量几何如何借助置位张量泛函，将乘积公式系统推广为高阶张量的 Ad\`ele 比较、Hodge 滤过算术传输与同时全尺度比较。
+经典乘积公式仅约束标量（$0$ 阶张量）；对一般矩阵（$2$ 阶张量），行列式虽可接入乘积公式，矩形整矩阵仍有 Smith 标准型，一般高阶张量则缺少这类分解。本节展示算术张量几何如何借助置位张量泛函，将乘积公式系统推广为高阶张量的 Ad\`ele 比较、Hodge 滤过算术传输与同时全尺度比较。
 
 \subsection{矩阵基准、双误差线容量界与张量 Ad\`ele 比较定理}
 
@@ -209,7 +209,7 @@
 对于三阶及更高阶张量，不再有单点分解的 Smith 标准型，但“同时容忍欧氏小误差与 $2^q$-进同余误差”的线容量稳定下界提供了跨越阿基米德位与有限位的第一座桥梁。
 
 \begin{theorem}[平面谱泛函与双误差线容量下界]\label{thm:ch19-atg-two-error}\idxtarget{idx:ch19-atg-two-error}
-  在欧氏平面 $\R^2$ 上存在与直和、张量积、限制及增添平凡腿均相容的复谱泛函族 $H$，对任意有限非空点集 $I \subseteq S$ 满足 $H(D_I(d)) = \Delta(I)\log_2 d$（其中 $\Delta(I) \coloneqq W(I)$ 为 $\operatorname{conv}(I)$ 半周长）。记 $P(T)$ 为全体此类全平面相容复谱泛函在 $T$ 处的逐点上确界。设 $Y = \bigotimes_\nu D_{I_\nu}(d_\nu)$ 为共享指标张量积（总加权成本 $w(Y) \coloneqq \sum_\nu \Delta(I_\nu)\log_2 d_\nu$，元素总数记为 $D_Y$）。若对整数 $b \ge 0,\ q \ge 1$ 存在分解 $Y = Z + G + L$，使 $Z$ 逐项落入二进有理格 $2^{-b}\Z$ 且 $G$ 逐项被 $2^q$ 整除，记 $\alpha \coloneqq \log_2(1 + 3\|L\|_F / \|Y\|_F)$ 与 $\beta \coloneqq b/(b+q)$，则当 $\alpha + \beta < 1$ 时成立
+  本定理及后文涉及 $P$ 的线容量界均以 $2$ 为对数底。在欧氏平面 $\R^2$ 上存在与直和、张量积、限制及增添平凡腿均相容的复谱泛函族 $H$，对任意有限非空点集 $I \subseteq S$ 满足 $H(D_I(d)) = \Delta(I)\log_2 d$（其中 $\Delta(I) \coloneqq W(I)$ 为 $\operatorname{conv}(I)$ 半周长）。记 $P(T)$ 为全体此类全平面相容复谱泛函在 $T$ 处的逐点上确界。设 $Y = \bigotimes_\nu D_{I_\nu}(d_\nu)$ 为共享指标张量积（总加权成本 $w(Y) \coloneqq \sum_\nu \Delta(I_\nu)\log_2 d_\nu$，元素总数记为 $D_Y$）。若对整数 $b \ge 0,\ q \ge 1$ 存在分解 $Y = Z + G + L$，使 $Z$ 逐项落入二进有理格 $2^{-b}\Z$ 且 $G$ 逐项被 $2^q$ 整除，记 $\alpha \coloneqq \log_2(1 + 3\|L\|_F / \|Y\|_F)$ 与 $\beta \coloneqq b/(b+q)$，则当 $\alpha + \beta < 1$ 时成立
   \begin{equation}\label{eq:ch19-atg-two-error}
     (1 - \alpha - \beta)\bigl(P(Y) - P(Z)\bigr)
     \le (\alpha + \beta)\operatorname{diam}(S)\log_2 D_Y + \Delta(S)\log_2 3.
@@ -263,35 +263,35 @@
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
     \item \textbf{（张量表示与归一化对数体积）} 固定正整数 $B$ 与无穷位尺度 $\lambda = B^{-1/2}$。一个\term{生成张量}（generator）$T$ 将行指标腿（称\term{寄存器} $V$，$d = \dim V$，要求行线性无关）置于远端枢轴 $(h, 0)$，其余\term{云端腿}置于纵轴温度坐标 $(0, t/\sqrt{B})$。定义该张量表示的\term{归一化对数体积}（normalized log volume）为
     \[
-      v(T) \coloneqq \lim_{h \to +\infty} \frac{P(T) - (h + \lambda/2)\ln d}{d}.
+      v(T) \coloneqq \lim_{h \to +\infty} \bigl(P(T) - (h + \lambda/2)\ln d\bigr).
     \]
-    记由线性张量表示诱导的格族上两表示 $L_1, L_2$ 的相对缩放并体积增量为 $v(L_1 \vee e^s L_2) - v(L_2)$；对缩放参数 $s$ 积分其二阶矩构造距离 $d(L_1, L_2)$，构成一个\term{非正曲率}（$\mathrm{CAT}(0)$）度量空间。对单个降滤过 $F^\bullet V$，若基变换 $e \mapsto e + f$ 将第 $p$ 层基元混合第 $q$ 层基元，当 $q \ge p$ 时滤过不动（位移为 $0$），当 $q < p$ 时在标准归一化下位移平方严格记录跨层步数 $2(p - q)$。
-    \item \textbf{（双边 Hodge 滤过与张量相容结构）} 在复嵌入处，偏振整系数零权 Hodge 变分 $(V_\Z, F^\bullet V_\C, Q)$ 随基点变化形成水平周期映射。在非阿基米德位 $v \mid p$ 处，回调第~16 章 Fontaine 周期环 $\mathbf{B}_{\mathrm{dR}}$ 与 $\mathbf{B}_{\mathrm{cris}}$：对 $p$-进 de Rham 表示 $V$，其滤波模 $D_{\mathrm{dR}}(V) \coloneqq (V \otimes_{\Q_p} \mathbf{B}_{\mathrm{dR}})^{G_{K_v}}$ 携带由 $\mathrm{Fil}^i \mathbf{B}_{\mathrm{dR}} = t^i \mathbf{B}_{\mathrm{dR}}^+$ 诱导的 $p$-进 Hodge 滤过 $\mathrm{Fil}^i D_{\mathrm{dR}}(V)$；对晶态表示，$D_{\mathrm{cris}}(V) = (V \otimes_{\Q_p}\mathbf{B}_{\mathrm{cris}})^{G_{K_v}}$ 同时装备 Frobenius 作用 $\varphi$（决定 Newton 多边形）与扩展至 $K_v$ 后的 Hodge 滤过（决定 Hodge 多边形），其弱可容许条件精确要求 Newton 多边形恒居 Hodge 多边形之上且终点重合。
+    例如将其余腿都置于原点时，由奇异值分解得 $v(T)=(\lambda/d)\sum_i\ln\sigma_i(T)$。在原文规定的有界尺度极限中，对同一寄存器的两表示 $A,C$，记 $C[-s]$ 为对数体积平移 $-s$ 的表示，置 $F_{AC}(s)=v(A\vee C[-s])-v(A)$。相对位移分布 $X_{AC}$ 由 $\E(X_{AC}-s)_+=F_{AC}(s)$ 确定，取 $d(A,C)=\|X_{AC}\|_2$，在零距离取商与完备化后得到 $\mathrm{CAT}(0)$ 空间。对降滤过 $F^\bullet V$，若基变换 $e\mapsto e+f$ 将第 $p$ 层基元混合第 $q$ 层基元，当 $q\ge p$ 时滤过不动，当 $q<p$ 时在原文的信号单位下位移平方为 $2(p-q)$。
+    \item \textbf{（双边 Hodge 滤过与张量相容结构）} 在复嵌入处，偏振整系数零权 Hodge 变分 $(V_\Z, F^\bullet V_\C, Q)$ 随基点变化形成水平周期映射。在非阿基米德位 $v \mid p$ 处，回调第~16 章 Fontaine 周期环 $\mathbf{B}_{\mathrm{dR}}$ 与 $\mathbf{B}_{\mathrm{cris}}$：对 $p$-进 de Rham 表示 $V$，其滤波模 $D_{\mathrm{dR}}(V) \coloneqq (V \otimes_{\Q_p} \mathbf{B}_{\mathrm{dR}})^{G_{K_v}}$ 携带由 $\mathrm{Fil}^i \mathbf{B}_{\mathrm{dR}} = t^i \mathbf{B}_{\mathrm{dR}}^+$ 诱导的 $p$-进 Hodge 滤过 $\mathrm{Fil}^i D_{\mathrm{dR}}(V)$；对晶态表示，$D_{\mathrm{cris}}(V) = (V \otimes_{\Q_p}\mathbf{B}_{\mathrm{cris}})^{G_{K_v}}$ 同时装备 Frobenius 作用 $\varphi$（决定 Newton 多边形）与扩展至 $K_v$ 后的 Hodge 滤过（决定 Hodge 多边形），弱可容许性要求 $t_H(D)=t_N(D)$ 且对每个 $\varphi$-稳定子空间 $D'$ 都有 $t_H(D')\le t_N(D')$。由此 Newton 多边形位于 Hodge 多边形之上且终点重合；仅比较整个空间的两条多边形并不足够。
   \end{enumerate}
 \end{definition}
 
 \begin{theorem}[Hodge 滤过的算术传输比较与 \texorpdfstring{$p$}{p}-进滤过张量相容性]\label{thm:ch19-atg-hodge-comp}
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{（偏振 Hodge 变分的跨嵌入算术传输）} 设在数域基上穿孔曲线族给定偏振整系数零权 Hodge 变分，并配以兼容复 Betti 比较的算术 $\Z_2$ 局部系。固定两组复嵌入包与有界列可容许检验操作 $\{g\}$。在相应基点高度与传输能量界下，可在每个尺度同时从两侧各选定一个嵌入、热数据与网格，使所有检验 $g$ 沿固定非主超滤子同时满足：
+    \item \textbf{（偏振 Hodge 变分的跨嵌入算术传输）} 按《Adelic Comparison for Tensors and Hodge Filtrations》第 H1a--H1c 节及式 (H1) 的假设，在数域上的穿孔直线族给定偏振整系数零权 Hodge 变分，并配以兼容复 Betti 比较的算术 $\Z_2$ 局部系。固定两组复嵌入包与有界个可容许检验 $g$（与惯性作用交换且随嵌入一同传输的有限二进模自同构）。在相应基点高度与传输能量界下，可在每个尺度同时从两侧各选定一个嵌入、热数据与网格，使所有检验 $g$ 沿固定非主超滤子同时满足：
     \begin{itemize}[leftmargin=1.6em]
       \item 编码滤过 $y$ 的归一化位移平方 $d(y, gy)^2$ 在两侧具有\textbf{完全相同的极限}；
-      \item 若在参考侧对全部连线赋予联合均匀标签并令 $E$ 读取非负位数字，则该共同极限位移平方满足 Shannon 条件熵下界：
+      \item 若在参考侧对全部连线赋予联合均匀标签并令 $E$ 仅读取块连线的非负位数字，以 $r$ 表示原文第 G10 节的信号归一化尺度，熵取自然对数，则该共同极限位移平方满足 Shannon 条件熵下界：
       \begin{equation}\label{eq:ch19-atg-hodge-entropy}
         \lim d(y, gy)^2 \;\ge\; 2\lim \frac{H(gE \mid E)}{r}.
       \end{equation}
     \end{itemize}
-    \item \textbf{（张量积与限制下的双边滤过相容性）} 在复 Hodge 滤过、$p$-进 de Rham/晶态滤过与张量表示度量三侧，张量积均保持滤过诱导公式 $\mathrm{Fil}^m(V \otimes W) = \sum_{a+b=m} \mathrm{Fil}^a V \otimes \mathrm{Fil}^b W$：特别地，对 $p$-进 de Rham 表示 $V_1, V_2$ 成立典范滤波同构 $D_{\mathrm{dR}}(V_1 \otimes V_2) \iso D_{\mathrm{dR}}(V_1) \otimes_{K_v} D_{\mathrm{dR}}(V_2)$，对晶态表示（弱可容许滤波 $\varphi$-模）其张量积仍弱可容许，且在局部整限制态射下滤过度数与传输能量均单调不增。
+    \item \textbf{（张量积与限制下的双边滤过相容性）} 在复 Hodge 滤过与 $p$-进 de Rham/晶态滤过中，张量积均保持滤过诱导公式 $\mathrm{Fil}^m(V \otimes W) = \sum_{a+b=m} \mathrm{Fil}^a V \otimes \mathrm{Fil}^b W$：特别地，对 $p$-进 de Rham 表示 $V_1, V_2$ 成立典范滤波同构 $D_{\mathrm{dR}}(V_1 \otimes V_2) \iso D_{\mathrm{dR}}(V_1) \otimes_{K_v} D_{\mathrm{dR}}(V_2)$，对晶态表示（弱可容许滤波 $\varphi$-模）其张量积仍弱可容许。
   \end{enumerate}
 \end{theorem}
 
 \begin{proof}[证明要点]
   (1) 先在同一寄存器上编码两个滤过（利用实基变换到有限格商的逐级逼近与低能量椭圆曲线 theta 函数场构造），使滤过在穿孔曲面上具小\textbf{传输能量}（transport energy）；再借复曲面上的亚纯截面插值定理，以每叶传输能量控制接收圆盘处的归一化对数体积增量。最后对两组嵌入包保留正比例子集并随机抽样嵌入与局部泛函：由定理~\ref{thm:ch19-atg-adelic-comp} 的高度界，单个测量偏离公共值的坏样本比例任意小，对有限列检验取并界即保证存在同一对嵌入与热数据同时满足全部检验的极限位移等式；条件熵下界~\eqref{eq:ch19-atg-hodge-entropy} 则由热力学锚点间距与有限比特读数比较导出。
 
-  (2) 复情形的张量滤过相容为线性代数直接验证；$p$-进 de Rham 情形由 Fontaine 周期环 $\mathbf{B}_{\mathrm{dR}}$ 为域及自然单射 $D_{\mathrm{dR}}(V_1)\otimes_{K_v} D_{\mathrm{dR}}(V_2) \into D_{\mathrm{dR}}(V_1\otimes V_2)$ 的维数相等推得同构，且 $\mathrm{Fil}^a \mathbf{B}_{\mathrm{dR}}\cdot\mathrm{Fil}^b \mathbf{B}_{\mathrm{dR}} = \mathrm{Fil}^{a+b}\mathbf{B}_{\mathrm{dR}}$ 保证滤过严格相容；晶态表示张量积的弱可容许性则归结为双滤过（Hodge 滤过与 Frobenius 斜率滤过）空间张量积的半稳定性（其有限维线性代数核心即习题~\ref{ex:ch19-5} 的 Faltings--Bost 引理）。
+  (2) 复情形由滤过的适配基直接验证。对 de Rham 表示，将两组 $\mathbf B_{\mathrm{dR}}$ 比较同构作张量积，再取 Galois 不变量，得到所述同构；由滤过比较同构及 $\mathrm{Fil}^a\mathbf B_{\mathrm{dR}}\cdot\mathrm{Fil}^b\mathbf B_{\mathrm{dR}}=\mathrm{Fil}^{a+b}\mathbf B_{\mathrm{dR}}$ 得滤过相容性。对晶态表示同样将 $\mathbf B_{\mathrm{cris}}$ 比较同构作张量积，故所得表示仍晶态，其滤波 $\varphi$-模弱可容许。习题~\ref{ex:ch19-5} 仅处理两条普通滤过，不能替代对 $\varphi$-稳定子对象的检验。
 \end{proof}
 
 \begin{remark}[三类斜率与多边形结构的几何统一]\label{rem:ch19-atg-polygons}
-  纵观前两节，算术张量几何中反复出现三类凸包/折线不变量：(1) Arakelov Hermite 丛的 Harder--Narasimhan 上凸多边形（由全体饱和子丛的 $(\rank, \widehat{\deg})$ 取上凸包而成）；(2) $p$-进 Hodge 理论中滤波 $\varphi$-模的 Newton 多边形与 Hodge 多边形（弱可容许条件表现为两折线间的序关系）；(3) 平面置位张量的支集凸包 $\operatorname{conv}(S)$ 及其平均宽度 $W(S)$（控制直和合成律 $\operatorname{soft}_{W(S)}$ 与共享标签的渐近容量）。三者在张量积下均遵循斜率可加性，在局部限制或子商映射下均遵循单调性，从而为定理~\ref{thm:ch19-atg-simul-comp} 与~\ref{thm:ch19-atg-slope-ineq} 提供了统一的几何底座。
+  纵观前两节，算术张量几何中反复出现三类凸包/折线不变量：(1) Arakelov Hermite 丛的 Harder--Narasimhan 上凸多边形（由全体饱和子丛的 $(\rank, \widehat{\deg})$ 取上凸包而成）；(2) $p$-进 Hodge 理论中滤波 $\varphi$-模的 Newton 多边形与 Hodge 多边形（弱可容许条件表现为两折线间的序关系）；(3) 平面置位张量的支集凸包 $\operatorname{conv}(S)$ 及其平均宽度 $W(S)$（控制直和合成律 $\operatorname{soft}_{W(S)}$ 与共享标签的渐近容量）。这里张量积下可加的是 Hermite 丛的平均斜率、滤波模的平均权及置位张量的价格，从而为定理~\ref{thm:ch19-atg-simul-comp} 与~\ref{thm:ch19-atg-slope-ineq} 提供了统一的几何底座。
 \end{remark}
 
 \subsection{同时 Ad\`ele 比较与 Newton 截断高度不等式}
@@ -313,7 +313,7 @@
       P_\lambda(T) \le H(T), \qquad
       \sum_p \E_{\lambda, p}\bigl[H(T) - P_\lambda(T)\bigr] \le \lambda\, h_\infty(T).
     \end{equation}
-    \item \textbf{（多项式 Gauss 扩张与 Newton 截断高度不等式）} 设 $\Pi$ 为 $H$ 或有限位局部张量泛函，$t \in \R^d$ 为变量权向量。对 $d$ 元、总次数 $\le D$ 的非零多项式张量 $T(U) \in \OO_K[U_1, \dots, U_d]$（位于点集 $S$），置 $f_n(\Pi, t; T) \coloneqq \frac{1}{n}\max_e\bigl(\Pi([U^e] T^{\otimes n}) - t\cdot e\bigr)$，则其\term{Gauss 扩张} $\Pi_t(T) \coloneqq \lim_{n \to \infty} f_n(\Pi, t; T)$ 存在、关于位置与权联合凸，且满足收敛速度 $| \Pi_t(T) - f_n(\Pi, t; T) | \le \frac{W(S)}{n}\ln\binom{nD+d}{d}$。对任意有限位集合 $B \supseteq M_K^\infty$ 上给定的 Newton 截断形变数据（在各位独立剔除低几何值项，以 $G_v$ 界定 $B$ 内局部对数上界），成立
+    \item \textbf{（多项式 Gauss 扩张与 Newton 截断高度不等式）} 设 $\Pi$ 为 $H$ 或有限位局部张量泛函，$t \in \R^d$ 为变量权向量。对 $d$ 元、总次数 $\le D$ 的非零多项式张量 $T(U) \in \OO_K[U_1, \dots, U_d]$（位于点集 $S$），置 $f_n(\Pi, t; T) \coloneqq \frac{1}{n}\max_e\bigl(\Pi([U^e] T^{\otimes n}) - t\cdot e\bigr)$，则其\term{Gauss 扩张} $\Pi_t(T) \coloneqq \lim_{n \to \infty} f_n(\Pi, t; T)$ 存在、关于位置与权联合凸，且满足收敛速度 $| \Pi_t(T) - f_n(\Pi, t; T) | \le \frac{W(S)}{n}\ln\binom{nD+d}{d}$。令 $C=H_t(T)$，取包含全部无穷位的有限集 $B$。在每个 $v\in B$ 处独立写 $T(U)=S_v(U,a)$，其中 $S_v(U,Z)$ 为多项式张量。状态 $i$ 保留 $Z$ 的一个前缀，将余下坐标代入 $a$ 得 $S_i$，取质量 $m_i\ge0$、在已代入坐标上为零的附加权 $w_i$，置 $C_i=H_{t+w_i}(S_i)$（$t$ 在新变量上补零）。取 $\rho\ge (0,\ln|a|_v)+\lambda^{-1}\sum_i m_i w_i$（逐坐标），在无穷位要求半径 $e^\rho$ 的多圆周上 $\|S_v\|_F\le e^M$，有限位要求每项系数范数至多为 $e^{M-\rho\cdot e}$（$e$ 为该项指数向量）。置 $G_v=\lambda M+\sum_i m_i(C_i-C)$，则在给定尺度 $\lambda>0$ 下，记 $P_t$ 为 $P_\lambda$ 的 Gauss 扩张，$\E_v$ 为条件于位 $v$ 的期望，有
     \begin{equation}\label{eq:ch19-atg-newton-cut}
       \sum_{v \notin B} n_v\,\E_v\bigl[H_t(T) - P_t(T)\bigr]
       \le \sum_{v \in B} n_v G_v.
@@ -325,7 +325,7 @@
 \begin{proof}[证明要点]
   (1) 选取递增全虚数域塔 $K_1 \subset K_2 \subset \cdots \uparrow \Qbar$，在每一层固定尺度 $\lambda = 1$ 调用定理~\ref{thm:ch19-atg-adelic-comp} 并在紧逐点收敛空间中取极限分布，得到 $\Qbar$ 上与 $K$ 无关的 $H$ 及每素数 $p$ 处 $(v, P_1)$ 的概率测度。验证~\eqref{eq:ch19-atg-scale-law}：因 $W(S/\lambda) = W(S)/\lambda$，位置缩 $\lambda^{-1}$ 倍再乘 $\lambda$ 恰好把赋值尺度由 $1$ 变为 $\lambda$ 并保持直和规则 $\operatorname{soft}_{W(S)}$ 与几何泛函的齐次性 $\lambda H(T; x/\lambda) = H(T; x)$，从而自动把 $\lambda = 1$ 的不等式推至全体 $\lambda > 0$。因 $T$ 代数整，有限位均有 $F_v(T) \le 1$，故局部不等式化为 $P_\lambda(T) \le H(T)$，全局期望和右侧收缩为 $\lambda h_\infty(T)$。
 
-  (2) Gauss 扩张收敛由多项式系数的 $\binom{nD+d}{d}$ 项直和分解与 $\operatorname{soft}_{W(S)}$ 误差界导出。为证明~\eqref{eq:ch19-atg-newton-cut}，由于不同有限位允许各自截断不同低次项，利用同时强逼近引理（在避开目标有限位集合的辅助素数上引入受控分母）构造单一数域乘子，将各位被剔除的低几何值项乘以“在自身位接近 $1$、在其余考察位接近 $0$”的全局标量，合成单一整张量后直接套用~\eqref{eq:ch19-atg-simul-ineq}，避免逐项叠加放大常数。
+  (2) Gauss 扩张收敛由多项式系数的 $\binom{nD+d}{d}$ 项直和分解与 $\operatorname{soft}_{W(S)}$ 误差界导出。为证明~\eqref{eq:ch19-atg-newton-cut}，由于不同有限位允许各自截断不同低次项，利用同时强逼近引理（在避开目标有限位集合的辅助素数上引入受控分母）构造单一数域乘子，将各位被由 $C_i+w_i\cdot(e/n)\le C-\delta$（$\delta>0$）筛出的低几何值项乘以“在自身位接近 $1$、在其余考察位接近 $0$”的全局标量，合成单一整张量后直接套用~\eqref{eq:ch19-atg-simul-ineq}，避免逐项叠加放大常数。
 \end{proof}
 
 % ============================================================================
@@ -339,8 +339,8 @@
 \begin{definition}[算术张量秩与对数高度定价泛函]\label{def:ch19-atg-arith-rank}
   设 $\overline{\mathcal{E}}_1, \dots, \overline{\mathcal{E}}_k$ 为数域 $K$ 上 Hermite 向量丛，$T \in \mathcal{E}_1 \otimes_{\OO_K} \cdots \otimes_{\OO_K} \mathcal{E}_k$ 为非零整张量。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \term{高度受限算术张量秩}（height-bounded arithmetic tensor rank）$R_{\le B}(T)$ 定义为将 $T$ 写作纯张量分解 $T = \sum_{i=1}^r v_{i,1}\otimes\cdots\otimes v_{i,k}$（$v_{i,j} \in \mathcal{E}_{j,K}$）且每个纯张量满足对数高度 $\frac{1}{[K:\Q]}\sum_{v\in M_K}\sum_{j=1}^k \ln\|v_{i,j}\|_v \le B$ 所需的最小项数 $r$（若不存在则置 $+\infty$）。
-    \item 给定平面置位 $x$ 与尺度 $\lambda > 0$，由定理~\ref{thm:ch19-atg-simul-comp} 定义\term{算术对数高度定价泛函}（arithmetic log-height pricing functional）：
+    \item \term{高度受限算术张量秩}（height-bounded arithmetic tensor rank）$R_{\le B}(T)$ 定义为将 $T$ 写作纯张量分解 $T = \sum_{i=1}^r v_{i,1}\otimes\cdots\otimes v_{i,k}$（$v_{i,j} \in \mathcal{E}_{j,K}$）且每个纯张量满足对数高度 $\frac{1}{[K:\Q]}\bigl(\sum_\fp\sum_{j=1}^k\ln\|v_{i,j}\|_\fp+\sum_\sigma\sum_{j=1}^k\ln\|v_{i,j}\|_\sigma\bigr) \le B$ 所需的最小项数 $r$（若不存在则置 $+\infty$）。
+    \item 以下固定使 $T$ 的坐标均为代数整数的 $K$-基。给定平面置位 $x$ 与尺度 $\lambda > 0$，由定理~\ref{thm:ch19-atg-simul-comp} 定义\term{算术对数高度定价泛函}（arithmetic log-height pricing functional）：
     \[
       \Phi_\lambda(T;\, x)
       \coloneqq H(T;\, x) - \frac{1}{\lambda}\sum_p \E_{\lambda, p}\bigl[H(T;\, x) - P_\lambda(T;\, x)\bigr]
@@ -372,10 +372,10 @@
         + \widehat{\mu}_{\max,n}(\overline{\mathcal{F}})
         - \frac{1}{2}\ln q.
     \end{equation}
-    \item \textbf{（张量积最大斜率恒等式）} 在正交张量积度量下，两个半稳定 Hermite 向量丛的张量积仍半稳定，一般地成立精确等式
+    \item \textbf{（张量积最大斜率下界）} 一般有
     \[
       \widehat{\mu}_{\max,n}(\overline{\mathcal{E}} \otimes \overline{\mathcal{F}})
-      = \widehat{\mu}_{\max,n}(\overline{\mathcal{E}}) + \widehat{\mu}_{\max,n}(\overline{\mathcal{F}}).
+      \ge \widehat{\mu}_{\max,n}(\overline{\mathcal{E}}) + \widehat{\mu}_{\max,n}(\overline{\mathcal{F}}).
     \]
   \end{enumerate}
 \end{theorem}
@@ -399,7 +399,7 @@
   \]
   故 $\widehat{\deg}_n(\overline{\mathcal{I}}) - \widehat{\deg}_n(\overline{\mathcal{L}}_T \otimes \overline{\mathcal{Q}}) \ge -\frac{1}{[K:\Q]}\sum_\sigma \ln(q^{-q/2}) = \frac{q}{2}\ln q$。结合命题~\ref{prop:ch19-atg-deg-props}(3) 知 $\widehat{\deg}_n(\overline{\mathcal{L}}_T\otimes\overline{\mathcal{Q}}) = q\widehat{\deg}_n(\overline{\mathcal{L}}_T) + \widehat{\deg}_n(\overline{\mathcal{Q}})$，同除以 $q$ 并由引理~\ref{lem:ch19-atg-duality} 之对偶等式 $-\widehat{\mu}_n(\overline{\mathcal{Q}}) = \widehat{\mu}_n(\overline{\mathcal{Q}^\vee}) \le \widehat{\mu}_{\max,n}(\overline{\mathcal{E}})$（因 $\mathcal{Q}^\vee \subseteq \mathcal{E}$ 为饱和子丛）与 $\widehat{\mu}_n(\overline{\mathcal{I}}) \le \widehat{\mu}_{\max,n}(\overline{\mathcal{F}})$，立得~\eqref{eq:ch19-atg-bost-chen}。
 
-  (3) 下界 $\ge$ 取 $\overline{\mathcal{E}}$ 与 $\overline{\mathcal{F}}$ 的最大去稳定子丛之张量积立得；上界 $\le$ 先将 $\overline{\mathcal{E}}, \overline{\mathcal{F}}$ 沿各自 HN 滤过分解（结合第~18 章 Kempf--Ness 极小范数与多滤过半稳定原理，见习题~\ref{ex:ch19-5}），并利用对称幂与高阶外幂上的等距嵌入消去次要常数项即证。
+  (3) 取 $\overline{\mathcal{E}}$ 与 $\overline{\mathcal{F}}$ 的最大斜率子丛作张量积，即由式~\eqref{eq:ch19-atg-tensor-deg} 得下界。若两丛的每对 HN 相继商的张量积都半稳定，则等号成立。事实上，两旗诱导的张量积滤过可逐项细化，使每个商为一对相继商的张量积，度量由各位适配正交基验证。任意子丛与此旗相交，其各相继商向对应商的映射为整单射且在无穷位不增范数，故斜率至多为两最大斜率之和，按秩加权求和即得。特别地，任一丛的 HN 相继商全为线丛时，张量积只将另一侧各子丛斜率平移，故满足该条件。
 \end{proof}
 
 借助第~7 章 Minkowski 第二定理，Arakelov 算术度数可立即转化为小整张量截面的存在性保证，构成高维张量 Siegel 引理。
@@ -412,7 +412,7 @@
       \frac{1}{d_K}\sum_{\sigma\colon K\into\C} \ln\|s\|_\sigma
       \le -\widehat{\mu}_n(\overline{\mathcal{E}}) + \frac{1}{2}\ln\bigl(r\, |\Delta_K|^{1/d_K}\bigr).
     \end{equation}
-    \item \textbf{（高维张量 Siegel 引理）} 设 $\overline{\mathcal{T}} \coloneqq \overline{\mathcal{E}}_1\otimes\cdots\otimes\overline{\mathcal{E}}_k$ 为 $k$ 个 Hermite 向量丛的张量积（总秩 $R = \prod_{j=1}^k r_j$），$\phi\colon \mathcal{T} \to \mathcal{W}$ 为到 Hermite 向量丛 $\overline{\mathcal{W}}$ 的 $\OO_K$-线性约束映射且像秩 $m \coloneqq \rank\phi(\mathcal{T}) < R$。则存在非零整张量解 $T \in \ker(\phi)\setminus\{0\}$，满足
+    \item \textbf{（高维张量 Siegel 引理）} 设 $\overline{\mathcal{T}} \coloneqq \overline{\mathcal{E}}_1\otimes\cdots\otimes\overline{\mathcal{E}}_k$ 为 $k$ 个 Hermite 向量丛的张量积（总秩 $R = \prod_{j=1}^k r_j$），$\phi\colon \mathcal{T} \to \mathcal{W}$ 为到 Hermite 向量丛 $\overline{\mathcal{W}}$ 的 $\OO_K$-线性约束映射且像秩 $0<m \coloneqq \rank\phi(\mathcal{T}) < R$。则存在非零整张量解 $T \in \ker(\phi)\setminus\{0\}$，满足
     \begin{align*}
       h_\infty(T)
       &\le \frac{m}{R - m}\Bigl(\widehat{\mu}_{\max,n}(\overline{\mathcal{W}}) + h_{\mathrm{op}}(\phi)\Bigr)
@@ -423,7 +423,7 @@
 \end{theorem}
 
 \begin{proof}
-  (1) 将 $\mathcal{E}$ 经 Minkowski 嵌入置入 $N = r d_K$ 维实欧氏空间 $\mathcal{E}_\R \coloneqq \mathcal{E}\otimes_\Z\R$，赋予全体复嵌入求和内积 $\langle s, t\rangle_{\mathrm{Mink}} \coloneqq \sum_{\sigma\colon K\into\C}\langle s, t\rangle_\sigma$（复对坐标自动带 $\sqrt{2}$ 缩放因子），则其基本域余体积恰为 $\operatorname{covol}(\mathcal{E}) = |\Delta_K|^{r/2} e^{-\widehat{\deg}(\overline{\mathcal{E}})}$。在 $N$ 维欧氏球 $B_2^N(\rho)$（体积 $\omega_N\rho^N$）上应用第~7 章 Minkowski 凸体定理，结合初等界 $2\omega_N^{-1/N} \le \sqrt{N}$（对 $N=1,2,3$ 直接验证，大 $N$ 由 Stirling 公式 $2\omega_N^{-1/N} \sim \sqrt{2/(\pi e)}\sqrt{N}$ 保证），得非零 $s \in \mathcal{E}$ 使
+  (1) 将 $\mathcal{E}$ 经 Minkowski 嵌入置入 $N = r d_K$ 维实欧氏空间 $\mathcal{E}_\R \coloneqq \mathcal{E}\otimes_\Z\R$，赋予全体复嵌入求和内积 $\langle s, t\rangle_{\mathrm{Mink}} \coloneqq \sum_{\sigma\colon K\into\C}\langle s, t\rangle_\sigma$（复对坐标自动带 $\sqrt{2}$ 缩放因子），则其基本域余体积恰为 $\operatorname{covol}(\mathcal{E}) = |\Delta_K|^{r/2} e^{-\widehat{\deg}(\overline{\mathcal{E}})}$。在 $N$ 维欧氏球 $B_2^N(\rho)$（体积 $\omega_N\rho^N$）上应用第~7 章 Minkowski 凸体定理，结合初等界 $2\omega_N^{-1/N} \le \sqrt{N}$（因单位球包含立方体 $[-1/\sqrt N,1/\sqrt N]^N$），得非零 $s \in \mathcal{E}$ 使
   \[
     \sum_{\sigma\colon K\into\C} \|s\|_\sigma^2
     = \|s\|_{\mathrm{Mink}}^2
@@ -441,13 +441,13 @@
 
 \begin{proposition}[算术张量几何的双轨终端传递接口]\label{prop:ch19-atg-transfer}
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{（丢番图高度与超越性接口 $\to$ 第~20 章）} 设数域 $K$ 上非零代数张量 $T$ 的对数高度（含分母）不超过 $H$，在选定嵌入 $\iota\colon K \into \C$ 处高度逼近高成本共享指标张量 $Y$（成本 $w(Y)$），而在局部次数和占比为 $\rho = \sum_{v \in \Sigma} n_v$ 的一组选中位 $\Sigma$ 上，$T$ 均落入误差 $2^{-Q}$ 内且参数化多项式族谱上界一致不超过 $w(Y) - g$（$g > 0$，其余全部共轭容许谱界 $w(Y) + 1$）。选取适当乘子 $\xi \in K$ 对张量幂 $T^{\otimes n}$ 逐项取域迹 $G \coloneqq \Tr_{K/\Q}(\xi T^{\otimes n})$，使 $G \in 2^q\Z$ 整除、保留 $\iota$ 位贡献并压低非选中位误差；将分解 $Y^{\otimes n} = Z_n + G - R_n$ 代入定理~\ref{thm:ch19-atg-two-error}，在增长与精度条件下排除满足 $\rho Q \ge H / g^4$ 的无限逼近序列。与定理~\ref{thm:ch19-atg-hodge-comp} 及定理~\ref{thm:ch19-atg-simul-comp} 联立，即为第~20 章复与 $p$-进 Schanuel 猜想、有效截断 Vojta 高度不等式及 $abc$ 路线的核心冲突引擎。
-    \item \textbf{（代数电路与算术复杂度下界接口 $\leftrightarrow$ 卷九第~20 章）} 固定竖直方向 $e$ 与开半圆内闭扇区 $I \subset \{n \in S^1 : n\cdot e > 0\}$，定义角度测度 $\dd\omega(n) \coloneqq \frac{1}{2}(n\cdot e)\dd\theta$。在有限环序列极限上，对高度窗函数 $F(n, r) \ge 0$ 与多项式 $Q(X) = \sum_\nu c_\nu X^\nu$（记非常数项最小重标定赋值为 $\beta \coloneqq \min_{\nu \ne 0}\lim_b b\operatorname{val}(c_{\nu, b})$），定理~\ref{thm:ch19-atg-simul-comp} 在扇区细分上的读数容量可加性导出：当独立自由输入仅记录于高度零处时，窗 $F$ 测量 $Q$ 的信息增量精确等于
+    \item \textbf{（丢番图高度与超越性接口 $\to$ 第~20 章）} 若通过域迹构造得到 $Y^{\otimes n}=Z_n+G_n+L_n$，且 $Z_n$ 逐项在 $2^{-b_n}\Z$ 中，$G_n$ 逐项在 $2^{q_n}\Z$ 中，$b_n/q_n\to0$、$\|L_n\|_F/\|Y\|_F^n\to0$，则 $Z_n$ 不能同时满足 $P(Z_n)\le n(w(Y)-g)$（固定 $g>0$）。这直接由式~\eqref{eq:ch19-atg-two-error} 除以 $n$ 取极限得到。对有限位多项式逼近，域迹须先减去由系数提升得到的校正项才有指定整除性。原文《Arithmetic Tensor Geometry》定理~16.7 另有参数增长、位权重及各复嵌入下多项式特化的逼近条件。
+    \item \textbf{（代数电路与算术复杂度下界接口 $\leftrightarrow$ 卷九第~20 章）} 固定竖直方向 $e$ 与开半圆内闭扇区 $I \subset \{n \in S^1 : n\cdot e > 0\}$，定义角度测度 $\dd\omega(n) \coloneqq \frac{1}{2}(n\cdot e)\dd\theta$。在重标定的极限系统中，对同一扇区内底部为零的可容许窗口 $F(n,r)$ 与多项式 $Q(X) = \sum_\nu c_\nu X^\nu$（记非常数项最小重标定赋值为 $\beta \coloneqq \min_{\nu \ne 0}\lim_b b\operatorname{val}(c_{\nu, b})$），当独立自由输入仅记录于高度零处时，窗 $F$ 测量 $Q$ 的信息增量精确等于
     \begin{equation}\label{eq:ch19-atg-window-cap}
       \operatorname{Inc}_I(F;\, Q)
       = \int_I \int_0^\infty \bigl(F(n, r) - \beta / r\bigr)_+\,\frac{\dd r}{r}\,\dd\omega(n).
     \end{equation}
-    对有限秩自由 $\Z$-代数上的整系数代数电路，通过将乘法门沿扇区细分追踪读数增量并用熵界控制残余进位（carry）成本，即可从输出张量的几何容量缺口反推出电路乘法复杂度与矩阵乘法指数 $\omega$ 的算术障碍。
+    此为《Simultaneous Adelic Comparison and Arithmetic Tensor Geometry》定理~13.7 的窗口公式。要用于电路下界，还须控制具体模型中各门的读数和进位代价。
   \end{enumerate}
 \end{proposition}
 
@@ -493,7 +493,7 @@ def arakelov_deg_from_gram(G):
     return -0.5 * math.log(det_val)
 
 def gauss_reduce_2d(G):
-    # Exact Gauss reduction on Gram matrix to find shortest nonzero lattice vector
+    # Gauss reduction on Gram matrix to find shortest nonzero lattice vector
     B = np.eye(2, dtype=int)
     G_cur = G.astype(float).copy()
     while True:
@@ -511,7 +511,7 @@ def gauss_reduce_2d(G):
 G_ex = np.array([[0.25, 0.25], [0.25, 4.25]], dtype=float)
 deg_E = arakelov_deg_from_gram(G_ex)
 B_red, G_red = gauss_reduce_2d(G_ex)
-mu_max_E = -0.5 * math.log(G_red[0, 0])
+mu_max_E = max(deg_E / 2, -0.5 * math.log(G_red[0, 0]))
 hn_poly = [(0, 0.0), (1, mu_max_E), (2, deg_E)]
 assert abs(deg_E) < 1e-12
 assert abs(mu_max_E - math.log(2.0)) < 1e-12
@@ -524,7 +524,7 @@ print(f"2D HN polygon vertices: {[(r, round(d, 5)) for r, d in hn_poly]}")
 G_F = np.array([[2.0, 0.5], [0.5, 1.25]], dtype=float)
 deg_F = arakelov_deg_from_gram(G_F)
 _, G_F_red = gauss_reduce_2d(G_F)
-mu_max_F = -0.5 * math.log(G_F_red[0, 0])
+mu_max_F = max(deg_F / 2, -0.5 * math.log(G_F_red[0, 0]))
 G_EF = np.kron(G_ex, G_F)
 deg_EF = arakelov_deg_from_gram(G_EF)
 assert abs(deg_EF - (2 * deg_E + 2 * deg_F)) < 1e-11
@@ -613,11 +613,11 @@ print(f"Product formula balance for 18/35: {pf_sum:.2e}")
   \]
   给出（$\|x\|^2 = x^\top G x$）。手算 $\widehat{\deg}(\overline{\mathcal{E}})$、最短非零格向量与最大斜率 $\widehat{\mu}_{\max}(\overline{\mathcal{E}})$，判定 $\overline{\mathcal{E}}$ 是否半稳定，并写出其 Harder--Narasimhan 滤过与 HN 多边形的全部顶点坐标。
   \item \label{ex:ch19-3}\med 设 $\overline{\mathcal{E}}, \overline{\mathcal{F}}$ 为数域 $K$ 上秩分别为 $r, s$ 的 Ad\`ele Hermite 向量丛（有限位取 $\OO_{K_\fp}$-格张量积，无穷位取正交张量积范数）。逐位验证行列式映射 $\det(\mathcal{E}\otimes\mathcal{F}) \iso (\det\mathcal{E})^{\otimes s}\otimes(\det\mathcal{F})^{\otimes r}$ 为全位等距同构，由此完整证明张量积算术度数公式 $\widehat{\deg}(\overline{\mathcal{E}}\otimes\overline{\mathcal{F}}) = s\,\widehat{\deg}(\overline{\mathcal{E}}) + r\,\widehat{\deg}(\overline{\mathcal{F}})$。
-  \item \label{ex:ch19-4}\med 设 $\overline{\mathcal{E}} = (\Z^2, \|\cdot\|)$ 为 $\Q$ 上二维 Hermite 向量丛，其关于单位圆盘 $B = \{x \in \R^2 : \|x\| \le 1\}$ 的逐次极小为 $0 < \lambda_1 \le \lambda_2$。定义小向量对数计数 $h^0(\overline{\mathcal{E}}) \coloneqq \ln\#\{v \in \Z^2 : \|v\| \le 1\}$。利用第~7 章 Minkowski 第二定理证明下界
+  \item \label{ex:ch19-4}\med 设 $\overline{\mathcal{E}} = (\Z^2, \|\cdot\|)$ 为 $\Q$ 上二维 Hermite 向量丛，其关于单位圆盘 $B = \{x \in \R^2 : \|x\| \le 1\}$ 的逐次极小为 $0 < \lambda_1 \le \lambda_2$。定义小向量对数计数 $h^0(\overline{\mathcal{E}}) \coloneqq \ln\#\{v \in \Z^2 : \|v\| \le 1\}$。记最大线子丛斜率为 $\widehat\mu_{\mathrm{line}}$。利用第~7 章 Minkowski 第二定理证明下界
   \[
-    h^0(\overline{\mathcal{E}}) \ge \max\Bigl(0,\; \widehat{\mu}_{\max}(\overline{\mathcal{E}}),\; \widehat{\deg}(\overline{\mathcal{E}}) + \ln\frac{\pi}{16}\Bigr),
+    h^0(\overline{\mathcal{E}}) \ge \max\Bigl(0,\; \widehat{\mu}_{\mathrm{line}}(\overline{\mathcal{E}}),\; \widehat{\deg}(\overline{\mathcal{E}}) + \ln\frac{\pi}{16}\Bigr),
   \]
-  并借助 Blichfeldt 体积原理将末项常数进一步收紧为 $\widehat{\deg}(\overline{\mathcal{E}}) + \ln\frac{\pi}{4}$。
+  并借助 Blichfeldt 体积原理将末项常数进一步收紧为 $\widehat{\deg}(\overline{\mathcal{E}}) + \ln\frac{\pi}{4}$。举例说明最大线子丛斜率不能直接换成 $\widehat{\mu}_{\max}$。
   \item \label{ex:ch19-5}\hard 证明双滤过有限维向量空间张量积的 Harder--Narasimhan 斜率比较引理（Faltings--Bost 经典步）：设域 $k$ 上有限维向量空间 $V, W$ 分别装备一对有限降 $\R$-滤过 $(\mathcal{F}_1^\bullet, \mathcal{F}_2^\bullet)$ 与 $(\mathcal{G}_1^\bullet, \mathcal{G}_2^\bullet)$，对任意非零子空间 $U \subseteq V$ 定义度数 $\deg(U) \coloneqq \sum_{\alpha=1}^2 \sum_{t\in\R} t\dim\operatorname{gr}^t_{\mathcal{F}_\alpha|_U} U$ 与斜率 $\mu(U) \coloneqq \deg(U)/\dim U$。证明：(1) $V$ 存在同时适配于 $\mathcal{F}_1^\bullet$ 与 $\mathcal{F}_2^\bullet$ 的基；(2) $V \otimes_k W$ 在诱导张量积双滤过下的最大、最小斜率严格满足 $\mu_{\max}(V\otimes_k W) = \mu_{\max}(V) + \mu_{\max}(W)$ 与 $\mu_{\min}(V\otimes_k W) = \mu_{\min}(V) + \mu_{\min}(W)$，从而两个半稳定双滤过空间的张量积仍半稳定。
-  \item \label{ex:ch19-6}\codeex 编写自包含 Python（\texttt{numpy}/\texttt{sympy}）脚本：随机生成若干低秩（$q = 2$）与满秩的 $4\times 4$ 整数矩阵及 $2\times 2\times 2$ 低秩整数张量，在 $p \in \{2, 3, 5, 7\}$ 与无穷位上计算：(1) Smith 不变因子诱导的 Ad\`ele 总局部损耗与阿基米德 Frobenius 高度界 $\lambda\ln\|T\|_F$ 的紧度差；(2) 将矩阵/张量展平视为标准 Hermite 丛 $\overline{\mathcal{E}}\otimes\overline{\mathcal{F}}$ 中秩 $q$ 截面，比较其 Arakelov 度数 $\widehat{\deg}(\overline{\Z T})$ 相对于朴素斜率上界与 Bost--Chen 秩加强斜率界 $-\frac{1}{2}\ln q$ 的紧度差，并给出统计输出与断言校验。
+  \item \label{ex:ch19-6}\codeex 编写自包含 Python（\texttt{numpy}/\texttt{sympy}）脚本：随机生成若干低秩（$q = 2$）与满秩的 $4\times 4$ 整数矩阵及 $2\times 2\times 2$ 低秩整数张量，在 $p \in \{2, 3, 5, 7\}$ 与无穷位上计算：(1) Smith 不变因子诱导的 Ad\`ele 总局部损耗与阿基米德 Frobenius 高度界 $\lambda\ln\|T\|_F$ 的紧度差；(2) 将矩阵/张量展平视为标准 Hermite 丛 $\overline{\mathcal{E}}\otimes\overline{\mathcal{F}}$ 中秩 $q$ 截面，比较其 Arakelov 度数 $\widehat{\deg}(\overline{\mathcal L}_T)$ 相对于朴素斜率上界与 Bost--Chen 秩加强斜率界 $-\frac{1}{2}\ln q$ 的紧度差，并给出统计输出与断言校验。
 \end{exercises}

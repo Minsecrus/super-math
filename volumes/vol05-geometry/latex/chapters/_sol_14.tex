@@ -132,7 +132,9 @@ V_pad = np.vstack([V0, np.zeros((6, 2))])
 V_ev = np.zeros((12, 2)); V_ev[1::2, :] = V0
 E_od = np.zeros((12, 2)); E_od[0, 0] = 1.0; E_od[2, 1] = 1.0
 sv = lambda M: np.linalg.svd(M, compute_uv=False)[-1]
-gs = lambda M: np.linalg.qr(M)[0]
+def gs(M):
+    Q, R = np.linalg.qr(M)
+    return Q * np.sign(np.diag(R))
 ts = np.linspace(0, 1, 101)
 s1 = min(sv((1 - t) * V_pad + t * V_ev) for t in ts)
 s2 = min(sv((1 - t) * V_ev + t * E_od) for t in ts)
@@ -149,5 +151,5 @@ Gr2(R4) idem=3.87e-16, sym=0.00e+00, tr=2.000000
 pre-GS min sv: L=0.589135, U=0.707107
 post-GS min sv: H1=1.000000, H2=1.000000
 \end{verbatim}
-解读：在 $41 \times 96$ 网格上，$|\det H(t,\theta)|$ 严格锁定在 $1.000000$，两端误差不超 $1.73\times 10^{-16}$，精确实现题~14.5(b) 的贴合同伦。对 $\Gr_2(\R^4)$ 中随机 2 维子空间，正交投影 $P = QQ^\top$ 在 $10^{-16}$ 精度内满足幂等性、对称性与 $\tr P = 2$（这正是 $\Gr_k(\R^N)$ 嵌入对称矩阵空间作为万有分类空间的显式矩阵模型）。在截断空间 $\R^{12}$ 中，Gram--Schmidt 正交化之前的两段线性插值标架 $L_t(V_0) = (1-t)V_{\mathrm{pad}} + tV_{\mathrm{ev}}$ 与 $U_t(V_0) = (1-t)V_{\mathrm{ev}} + tE_{\mathrm{od}}$ 的最小奇异值全程分别为 $0.589135 > 0$ 与 $0.707107 > 0$，保证插值标架永不降秩，从而 Gram--Schmidt 正交化算子 $\mathrm{GS}$ 在整个同伦区间上良定义且连续；特别地，因 $V_{\mathrm{ev}}$ 与 $E_{\mathrm{od}}$ 的列空间分居偶、奇坐标而严格正交，对任意单位向量 $u \in \R^2$ 有 $\|U_t(V_0)u\| = \sqrt{(1-t)^2 + t^2}$，在 $t = \frac{1}{2}$ 处取精确极小值 $1/\sqrt{2} \approx 0.707107$，与数值结果完全吻合。施加正交化之后，所得标准正交标架 $H_1 = \mathrm{GS}(L_t(V_0))$ 与 $H_2 = \mathrm{GS}(U_t(V_0)) \in V_2(\R^{12})$ 满足 $Q^\top Q = I_2$，其全部奇异值自然恒等于 $1.000000$。
+解读：在 $41 \times 96$ 网格上，$|\det H(t,\theta)|$ 严格锁定在 $1.000000$，两端误差不超 $1.73\times 10^{-16}$，精确实现题~14.5(b) 的贴合同伦。对 $\Gr_2(\R^4)$ 中随机 2 维子空间，正交投影 $P = QQ^\top$ 在 $10^{-16}$ 精度内满足幂等性、对称性与 $\tr P = 2$（这正是 $\Gr_k(\R^N)$ 嵌入对称矩阵空间的显式矩阵模型）。在截断空间 $\R^{12}$ 中，Gram--Schmidt 正交化之前的两段线性插值标架 $L_t(V_0) = (1-t)V_{\mathrm{pad}} + tV_{\mathrm{ev}}$ 与 $U_t(V_0) = (1-t)V_{\mathrm{ev}} + tE_{\mathrm{od}}$ 的最小奇异值在网格上的最小值分别为 $0.589135 > 0$ 与 $0.707107 > 0$，而定理~\ref{thm:ch14-stiefel-contractible} 中的单射性与正交性保证两段插值在整个区间内永不降秩，从而 Gram--Schmidt 正交化算子 $\mathrm{GS}$ 在整个同伦区间上良定义且连续；特别地，因 $V_{\mathrm{ev}}$ 与 $E_{\mathrm{od}}$ 的列空间分居偶、奇坐标而严格正交，对任意单位向量 $u \in \R^2$ 有 $\|U_t(V_0)u\| = \sqrt{(1-t)^2 + t^2}$，在 $t = \frac{1}{2}$ 处取精确极小值 $1/\sqrt{2} \approx 0.707107$，与数值结果完全吻合。施加正交化之后，所得标准正交标架 $H_1 = \mathrm{GS}(L_t(V_0))$ 与 $H_2 = \mathrm{GS}(U_t(V_0)) \in V_2(\R^{12})$ 满足 $Q^\top Q = I_2$，其全部奇异值自然恒等于 $1.000000$。
 \end{solution}

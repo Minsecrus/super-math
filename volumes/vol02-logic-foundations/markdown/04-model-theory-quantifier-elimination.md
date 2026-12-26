@@ -47,7 +47,7 @@
 
 > [!IMPORTANT] 定理 4.4（四大经典理论的量词消去）
 > 1. **无端点稠密线性序 $\mathrm{DLO}$**（语言 $\{<\}$）：任意有限子结构 $\mathcal{A}$ 的一个新见证元 $b\in\mathcal{M}$ 要么落在最大元右侧、最小元左侧，要么落在某对相邻元 $(a_i,a_{i+1})$ 之间。因 $\mathcal{N}$ 同样稠密无端点，必可找到同样位置的 $b'\in\mathcal{N}$。由引理 4.3，$\mathrm{DLO}$ 具有有效 QE 且完备（Cantor 往返证唯一可数模型 $({\mathbb{Q}},<)$）。
-> 2. **代数闭域 $\mathrm{ACF}_p$**（特征 $0$ 或素数 $p$，语言 $\{0,1,+,-,\cdot\}$）：给定子环（整环）$\mathcal{A}\subseteq\mathcal{M},\mathcal{N}$，$\exists x\,\psi(x,\vec{a})$ 化为有限个一元多项式等式与不等式的合取：$\bigwedge_i f_i(x)=0 \land \bigwedge_j g_j(x)\neq 0$。若存在等式非零，记其最大公因式 $d(x)\in\operatorname{Frac}(\mathcal{A})[x]$，条件等价于存在 $x$ 使 $d(x)=0$ 且 $\prod g_j(x)\neq 0$；因 $\mathcal{M},\mathcal{N}$ 均为代数闭域，$d$ 的根全是 $\prod g_j$ 的根当且仅当 $d\mid(\prod g_j)^{\deg d}$，故该条件等价于 $d\nmid (\prod g_j)^{\deg d}$，这纯属系数判定，与所在母域无关。若所有 $f_i\equiv 0$，因代数闭域无限，只要每个 $g_j$ 非零多项式，就总能避开有限个根找到 $x\in\mathcal{N}$。由引理 4.3，$\mathrm{ACF}_p$ 具有有效 QE 且完备。
+> 2. **代数闭域 $\mathrm{ACF}_p$**（特征 $0$ 或素数 $p$，语言 $\{0,1,+,-,\cdot\}$）：给定子环（整环）$\mathcal{A}\subseteq\mathcal{M},\mathcal{N}$，把无量词部分写成析取范式后，只需逐支检验有限个一元多项式等式与不等式的合取是否有解：$\bigwedge_i f_i(x)=0 \land \bigwedge_j g_j(x)\neq 0$。若存在等式非零，记其最大公因式 $d(x)\in\operatorname{Frac}(\mathcal{A})[x]$，条件等价于存在 $x$ 使 $d(x)=0$ 且 $\prod g_j(x)\neq 0$；因 $\mathcal{M},\mathcal{N}$ 均为代数闭域，$d$ 的根全是 $\prod g_j$ 的根当且仅当 $d\mid(\prod g_j)^{\deg d}$，故该条件等价于 $d\nmid (\prod g_j)^{\deg d}$，这纯属系数判定，与所在母域无关。若所有 $f_i\equiv 0$，因代数闭域无限，只要每个 $g_j$ 非零多项式，就总能避开有限个根找到 $x\in\mathcal{N}$。由引理 4.3，$\mathrm{ACF}_p$ 具有有效 QE 且完备。
 > 3. **实闭域 $\mathrm{RCF}$**（语言 $\{0,1,+,-,\cdot,<\}$，**Tarski–Seidenberg 定理**）：将多项式符号约束（$=0, >0$）按一元多项式实根排序与 Sturm 序列（或代数闭包上根的局部符号判定）消去单个 $\exists x$，得出 $\mathrm{RCF}$ 具有有效 QE 且完备（衔接卷四第 8 章）。几何推论：半代数集在多项式映射下的像仍为半代数集。
 > 4. **Presburger 算术** $\mathrm{Th}({\mathbb{Z}},0,1,+,<,\{m\mid\cdot\}_{m\ge 2})$：在 Cooper 算法中，将目标存在量词 $\exists x$ 中各处 $x$ 的系数缩放至最小公倍数 $L$ 后换元为 $x'$（并附加条件 $L\mid x'$），再把公式化为下界 $a_i < x'$、上界 $x' < b_j$ 与余数条件 $m_k \mid (x' + c_k)$ 的布尔组合；利用所有余数周期 $M=\operatorname{lcm}(m_k)$，存在性等价于检验有限组“极大下界偏移 $a_i + t$”（$1\le t\le M$）及 $-\infty$ 分支极限 $t\in\{1,\dots,M\}$，完全消去量词。
 
@@ -60,7 +60,7 @@ $\mathrm{ACF}_p$ 的量词消去立即催生代数几何中三大著名推论：
 > [!IMPORTANT] 定理 4.5（省略类型定理与素模型）
 > 设 $\mathcal{L}$ 可数，$T$ 完备且一致。若 $\{p_k(\vec{x}_k)\}_{k<\omega}$ 为可数族非主部分型，则存在 $T$ 的可数模型 $\mathcal{M}\models T$ 同时**省略**全部 $p_k$（即每个 $p_k$ 均无元组实现）。
 
-**Henkin 强制构造.** 向 $\mathcal{L}$ 添加可数新常元 $C=\{c_0,c_1,\dots\}$，逐步构作有限一致句子集链 $T = \Gamma_0 \subseteq \Gamma_1 \subseteq \cdots$（每步仅添加*单个*有限句子以保持可交互性），同时穿插三类任务：(1) 决定每句 $\psi_m$ 或 $\neg\psi_m$；(2) 为每个存在句添见证元 $\exists x\,\alpha(x)\to\alpha(c)$；(3) 对每个非主型 $p_k(\vec{x})$ 与每个长度匹配的常元元组 $\vec{c}\in C^{n_k}$，确保最终省略。设当前已构造有限句合取 $\gamma(\vec{c},\vec{d})$（$\vec{d}$ 为其余新常元），将其余新常元存在量化得 $\theta(\vec{x})\coloneqq\exists\vec{y}\,\gamma(\vec{x},\vec{y})$。因 $\Gamma_s$ 与 $T$ 一致，故 $\theta(\vec{x})$ 与 $T$ 一致；又因 $p_k$ 为非主型，$\theta$ 不能隔离 $p_k$，故必存在某个 $\varphi\in p_k$ 使 $T\not\vdash\theta(\vec{x})\to\varphi(\vec{x})$，即 $\Gamma_s\cup\{\neg\varphi(\vec{c})\}$ 仍一致。将该单句 $\neg\varphi(\vec{c})$ 添入 $\Gamma_{s+1}$ 即阻止 $\vec{c}$ 实现 $p_k$。取并集构成的 Henkin 项模型恰好满足 $T$ 且省略全部 $p_k$。（拓扑上这正是 Stone 空间 $S_n(T)$ 上 Baire 纲定理的语法镜像：非主型对应无内点闭集。） $\blacksquare$
+**Henkin 强制构造.** 向 $\mathcal{L}$ 添加可数新常元 $C=\{c_0,c_1,\dots\}$，从 $\Gamma_0=T$ 出发，逐步构造一致扩张 $\Gamma_s=T\cup\Delta_s$，其中 $\Delta_s$ 有限且递增，同时穿插三类任务：(1) 决定每句 $\psi_m$ 或 $\neg\psi_m$；(2) 为每个存在句添见证元 $\exists x\,\alpha(x)\to\alpha(c)$；(3) 对每个非主型 $p_k(\vec{x})$ 与每个长度匹配的常元元组 $\vec{c}\in C^{n_k}$，确保最终省略。令 $\gamma(\vec{c},\vec{d})$ 为 $\Delta_s$ 的合取，$\vec{d}$ 为其余新常元。将 $\vec{d}$ 存在量化得 $\theta(\vec{x})\coloneqq\exists\vec{y}\,\gamma(\vec{x},\vec{y})$，其中 $\vec{c}$ 若有重复常元，另合取相应的坐标等式。因 $\Gamma_s$ 与 $T$ 一致，故 $\theta(\vec{x})$ 与 $T$ 一致；又因 $p_k$ 为非主型，$\theta$ 不能隔离 $p_k$，故必存在某个 $\varphi\in p_k$ 使 $T\not\vdash\theta(\vec{x})\to\varphi(\vec{x})$，即 $\Gamma_s\cup\{\neg\varphi(\vec{c})\}$ 仍一致。将该单句 $\neg\varphi(\vec{c})$ 添入 $\Gamma_{s+1}$ 即阻止 $\vec{c}$ 实现 $p_k$。取并集构成的 Henkin 项模型恰好满足 $T$ 且省略全部 $p_k$。（拓扑上这正是 Stone 空间 $S_n(T)$ 上 Baire 纲定理的语法镜像：非主型对应无内点闭集。） $\blacksquare$
 
 若可数模型 $\mathcal{M}$ 中每个有限元组均实现主型，称 $\mathcal{M}$ 为**原子模型**（atomic model）；可证可数原子模型恰好是**素模型**（可初等嵌入 $T$ 的一切模型），且在同构意义下唯一。另一端则是尽可能丰富的**$\kappa$-饱和模型**：对任意基数 $<\kappa$ 的参数集 $A\subseteq M$，每个 $p\in S_1(A)$ 均在 $M$ 中实现。
 
@@ -71,7 +71,7 @@ $\mathrm{ACF}_p$ 的量词消去立即催生代数几何中三大著名推论：
 > 2. 对每个 $n\ge 1$，完备 $n$-型空间 $S_n(T)$ 是**有限**的；
 > 3. 对每个 $n\ge 1$，在 $T$-等价意义下仅存在**有限多个**自由变元含于 $\{x_1,\dots,x_n\}$ 的公式。
 
-**证明.** $(2)\iff(3)$：以原子闭开集为基的紧致 Hausdorff 空间 $S_n(T)$ 有限，当且仅当每个单点都是孤立点（等价于其紧覆盖仅含有限闭开集）；每个公式对应一闭开集，两公式在 $T$ 下等价当且仅当定义同一闭开集，故 $|S_n(T)|<\infty$ 恰对应不等价公式个数为 $2^{|S_n(T)|}$ 的幂次关系（有限）。
+**证明.** $(2)\iff(3)$：每个公式定义 $S_n(T)$ 的一个闭开集，两公式在 $T$ 下等价当且仅当它们定义同一集合。若 $S_n(T)$ 有限，至多有 $2^{|S_n(T)|}$ 个这样的集合。反之，若只有 $m$ 个不等价公式，则一个完备型由这 $m$ 个公式的真值决定，故至多有 $2^m$ 个完备型。
 
   $(2)\implies(1)$：每个有限拓扑 Hausdorff 空间均为离散空间，故每个 $p\in S_n(T)$ 皆为主型。从而 $T$ 的*每一个*可数模型都是原子模型。由可数原子模型的唯一性（标准往返构造：每次扩充一元组，新元与当前元组的主型在另一模型中必有实现），所有可数模型两两同构。
 
@@ -115,7 +115,7 @@ def fm_eliminate(ineqs, var_idx):
     for r in out:
         if all(v == 0 for v in r[:-1]):
             if r[-1] < 0:
-                return [(Fraction(0), Fraction(-1))]  # UNSAT
+                return [(Fraction(0),) * (len(r)-1) + (Fraction(-1),)]
             continue
         cleaned.append(r)
     return list(set(cleaned))
@@ -198,7 +198,7 @@ print("EF_3(L_7, L_8):", ef_dup_wins(7, 8, 3))
 
 1. **4.1** **[基础]**  利用紧致性定理证明：(1) 算术理论 $\mathrm{Th}({\mathbb{N}},+,\cdot,0,1,<)$ 存在含无穷大元素的非标准模型；(2) 图论中不存在有限公理集（甚至不存在任何一阶句集）使全部模型恰好为所有有限或无限连通图。
 2. **4.2** **[基础]**  （**从 $\mathrm{ACF}_0$ 量词消去推导弱 Hilbert 零点定理**）设 $f_1,\dots,f_m\in{\mathbb{C}}[x_1,\dots,x_n]$ 在 ${\mathbb{C}}^n$ 上无共同零点。说明为何 $1\in (f_1,\dots,f_m)$（提示：若 $1\notin I$，取极大理想 $\mathfrak{m}\supseteq I$ 并取域扩张 ${\mathbb{C}}[x]/\mathfrak{m}$ 的代数闭包 $K\models\mathrm{ACF}_0$，再用 $\mathrm{ACF}_0$ 的模型完备性将有解句子拉回 ${\mathbb{C}}$）。
-3. **4.3** **[进阶]**  证明整数序理论 $\mathrm{Th}({\mathbb{Z}},<)$ 不具备量词消去（构造两元素满足同一无量词公式却不同满足存在公式），并验证在添加后继函数 $S(x)=x+1$ 与前驱函数 $P(x)=x-1$ 后，理论 $\mathrm{Th}({\mathbb{Z}},<,S,P,0)$ 具备量词消去。
+3. **4.3** **[进阶]**  证明整数序理论 $\mathrm{Th}({\mathbb{Z}},<)$ 不具备量词消去（构造两对元素，满足完全相同的无量词公式，却可由某个存在公式区分），并验证在添加后继函数 $S(x)=x+1$ 与前驱函数 $P(x)=x-1$ 后，理论 $\mathrm{Th}({\mathbb{Z}},<,S,P,0)$ 具备量词消去。
 4. **4.4** **[进阶]**  证明任意实闭域 $(R,0,1,+,-,\cdot,<)$ 的一阶带参数可定义一元子集 $D\subseteq R$ 必为有限个点与开区间之并（$o$-极小性）：利用定理 4.4(3) 的量词消去将定义公式化为有限个一元多项式符号条件的布尔组合，再由多项式有限根性质分析区间符号。
 5. **4.5** **[挑战]**  （**Ax–Grothendieck 定理完整证明**）证明：任意单射多项式映射 $F:{\mathbb{C}}^n\to{\mathbb{C}}^n$ 必为满射。思路提示：(1) 先证明该定理在每个有限域代数闭包 $\overline{{\mathbb{F}}_p}$ 上显然成立（因多项式系仅涉及有限个系数，落在某有限域 ${\mathbb{F}}_q$ 中，映射限制在有限集合 ${\mathbb{F}}_q^n$ 上单射必满射）；(2) 对每个固定次数 $d$ 与维数 $n$，将“每个次数 $\le d$ 的单射多项式映射必满射”写成一个单一一阶句子 $\Phi_{n,d}$；(3) 由 $\mathrm{ACF}_p$ 完备性及 $\mathrm{ACF}_0$ 紧致性/转移原理将 $\Phi_{n,d}$ 传递至 ${\mathbb{C}}$。
 6. **4.6** **[编程]**  扩充本节 Fourier–Motzkin 脚本，检验一个含 $4$ 变量 $(x_1,x_2,x_3,x_4)$ 的线性不等式系统并逐层打印每次消元后的不等式数（观察潜在二次膨胀 $O(m^2)$）；同时运行有限线性序 EF 博弈判定器核验 $r=2$ 时 $L_3\equiv_2 L_4$ 与 $r=3$ 时 $L_6\not\equiv_3 L_7$（$L_7$ 为临界阈值）。

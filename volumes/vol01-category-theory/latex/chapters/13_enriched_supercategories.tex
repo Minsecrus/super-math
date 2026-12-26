@@ -149,7 +149,7 @@
   \]
 \end{example}
 
-分析学中的 \textbf{Cauchy 完备性}同样可由丰富范畴论刻画。对 $\cat{V}$-范畴 $\cat{C}, \cat{D}$，一个\textbf{$\cat{V}$-副函子}（distributor） $\Phi : \cat{C} \nrightarrow \cat{D}$ 是 $\cat{V}$-函子 $\Phi : \cat{D}\op \otimes \cat{C} \to \cat{V}$。在 $\mathbf{Cost}$ 上，$\Phi : X \nrightarrow Y$ 满足 $d_Y(y', y) + \Phi(y, x) + d_X(x, x') \ge \Phi(y', x')$，副函子复合恰为热带乘法 $(\Psi \odot \Phi)(z, x) = \inf_y (\Psi(z, y) + \Phi(y, x))$。每个点 $x \in X$（视为 $x : \mathbf{1} \to X$）诱导一对伴随副函子 $x_* = d(-, x) : \mathbf{1} \nrightarrow X$ 与 $x^* = d(x, -) : X \nrightarrow \mathbf{1}$。
+分析学中的 \textbf{Cauchy 完备性}同样可由丰富范畴论刻画。设丰富基 $\cat{V}$ 为对称闭幺半范畴。对 $\cat{V}$-范畴 $\cat{C}, \cat{D}$，一个\textbf{$\cat{V}$-副函子}（distributor） $\Phi : \cat{C} \nrightarrow \cat{D}$ 是 $\cat{V}$-函子 $\Phi : \cat{D}\op \otimes \cat{C} \to \cat{V}$。在 $\mathbf{Cost}$ 上，$\Phi : X \nrightarrow Y$ 满足 $d_Y(y', y) + \Phi(y, x) + d_X(x, x') \ge \Phi(y', x')$，副函子复合恰为热带乘法 $(\Psi \odot \Phi)(z, x) = \inf_y (\Psi(z, y) + \Phi(y, x))$。每个点 $x \in X$（视为 $x : \mathbf{1} \to X$）诱导一对伴随副函子 $x_* = d(-, x) : \mathbf{1} \nrightarrow X$ 与 $x^* = d(x, -) : X \nrightarrow \mathbf{1}$。
 
 \begin{theorem}[Lawvere Cauchy 完备性定理]\label{thm:ch13-cauchy-complete}
   对称经典度量空间 $(X, d)$ \textbf{Cauchy 完备}，当且仅当每一对伴随 $\mathbf{Cost}$-副函子 $\Phi : \mathbf{1} \nrightarrow X$ 与 $\Psi : X \nrightarrow \mathbf{1}$（满足单位 $0 \ge \inf_y (\Psi(y) + \Phi(y))$ 与余单位 $\Phi(y) + \Psi(z) \ge d(y, z)$）都由某个点 $x \in X$ 表出（$\Phi = x_*,\; \Psi = x^*$）。
@@ -280,7 +280,7 @@
   由 $F_{a,a} \circ j_a = j_{F(a)}$ 立得 $\Psi(\Phi(v)) = v$；反之对楔 $\theta$ 沿复合 $m_{a,a,c}$ 与单位 $j_a$ 使用外自然性立得 $\Phi(\Psi(\theta))_c = \theta_c$。由普通米田引理，两端在 $\cat{V}$ 中自然同构。
 \end{proof}
 
-在一般 $\cat{V}$-范畴中，仅靠常值权 $I$ 定义的\textbf{普通锥形极限不再够用}。例如，即使指标 $\cat{J} = \mathbf{I}$ 只有单对象，我们仍需要用任意 $V \in \cat{V}$ 缩放对象 $X \in \cat{C}$——即\textbf{余张量 / 幂}（cotensor / power） $X^V$（文献中亦常记作 $\{V, X\}$）与\textbf{张量 / 余幂}（tensor / copower） $V \odot X$：
+在一般 $\cat{V}$-范畴中，仅靠普通指标范畴上的\textbf{锥形极限不再够用}。例如，即使指标 $\cat{J} = \mathbf{I}$ 只有单对象，我们仍需要用任意 $V \in \cat{V}$ 缩放对象 $X \in \cat{C}$——即\textbf{余张量 / 幂}（cotensor / power） $X^V$（文献中亦常记作 $\{V, X\}$）与\textbf{张量 / 余幂}（tensor / copower） $V \odot X$：
 \[
   \cat{C}(A, X^V) \iso [V, \cat{C}(A, X)], \qquad
   \cat{C}(V \odot X, A) \iso [V, \cat{C}(X, A)].
@@ -293,7 +293,7 @@
     \cat{C}(X, \lim\nolimits^W D) &\;\iso\; [\cat{J}, \cat{V}]\big(W,\; \cat{C}(X, D(-))\big), \\
     \cat{C}(\Colim^W D, X) &\;\iso\; [\cat{J}\op, \cat{V}]\big(W,\; \cat{C}(D(-), X)\big).
   \end{align*}
-  若 $\cat{C}$ 具幂/余幂与 $\cat{V}$-丰富端/余端（例如同时具全部小锥形极限/余极限），则有如下丰富端公式：
+  若 $\cat{C}$ 具有所需的幂与丰富端（对偶地，余幂与丰富余端），则有如下丰富端公式：
   \[
     \lim\nolimits^W D \;\iso\; \int_{j \in \cat{J}} D(j)^{W(j)}, \qquad
     \Colim^W D \;\iso\; \int^{j \in \cat{J}} W(j) \odot D(j)

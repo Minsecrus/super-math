@@ -54,24 +54,24 @@ Garner 公式验证：设 $u = r_1 + p_1 k$，其中 $k \coloneqq (r_2 - r_1)p_1
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-5}]
-因 $A(0) = 1$，记 $H(X) \coloneqq A(X) - 1$（$H(0) = 0$）。在形式幂级数环 $\F[[X]]$（$\mathrm{char}(\F) = 0$ 或 $> n$ 使 $1, 2, \dots, n-1$ 均可逆）上，对常数项为 $1$ 的幂级数 $G$ 可在 $O(M(m))$ 时间内计算截断对数 $\log G \bmod X^m \coloneqq \int_0^X \bigl(G'(t)\cdot G(t)^{-1}\bmod t^{m-1}\bigr)\,\dd t$（调用定理~\ref{thm:ch16-newton-div}(1) 求 $G^{-1}$）。
+因 $A(0) = 1$，记 $H(X) \coloneqq A(X) - 1$（$H(0) = 0$）。在截断环 $\F[X]/(X^n)$（$\mathrm{char}(\F) = 0$ 或 $> n$ 使 $1, 2, \dots, n-1$ 均可逆）上，对常数项为 $1$ 的幂级数 $G$ 可在 $O(M(m))$ 时间内计算截断对数 $\log G \bmod X^m \coloneqq \int_0^X \bigl(G'(t)\cdot G(t)^{-1}\bmod t^{m-1}\bigr)\,\dd t$（调用定理~\ref{thm:ch16-newton-div}(1) 求 $G^{-1}$）。
 
-置 $G_0(X) \coloneqq 1$，考虑 Newton 迭代：
+置 $G_0(X) \coloneqq 1$。以下所有精度均以 $n$ 为上限，记 $m_k=\min(2^k,n)$，考虑 Newton 迭代：
 \[
-  G_{k+1}(X) \coloneqq G_k(X)\bigl(1 + H(X) - \log G_k(X)\bigr) \bmod X^{2^{k+1}}
+  G_{k+1}(X) \coloneqq G_k(X)\bigl(1 + H(X) - \log G_k(X)\bigr) \bmod X^{m_{k+1}}
   \qquad (k = 0, 1, \dots).
 \]
-用归纳法证明 $G_k(X) \equiv \exp(H(X))\pmod{X^{2^k}}$：基础步 $k = 0$ 时 $G_0(0) = 1 = \exp(H)(0)$。归纳步设 $G_k = \exp(H) + X^{2^k} E$，即 $G_k \cdot \exp(-H) = 1 + X^{2^k} \tilde E$。两边取形式对数（注意 $\log(1 + u) = u - \frac{u^2}{2} + \cdots$）：
+用归纳法证明 $G_k(X) \equiv \exp(H(X))\pmod{X^{m_k}}$：基础步 $k = 0$ 时 $G_0(0) = 1 = \exp(H)(0)$。归纳步设 $G_k = \exp(H) + X^{m_k} E$，即 $G_k \cdot \exp(-H) = 1 + X^{m_k} \tilde E$。两边取形式对数（注意 $\log(1 + u) = u - \frac{u^2}{2} + \cdots$）：
 \[
-  \log G_k - H = \log(1 + X^{2^k}\tilde E) \equiv X^{2^k}\tilde E \pmod{X^{2^{k+1}}}.
+  \log G_k - H = \log(1 + X^{m_k}\tilde E) \equiv X^{m_k}\tilde E \pmod{X^{m_{k+1}}}.
 \]
-因此 $1 + H - \log G_k \equiv 1 - X^{2^k}\tilde E \pmod{X^{2^{k+1}}}$，代入迭代式得
+因此 $1 + H - \log G_k \equiv 1 - X^{m_k}\tilde E \pmod{X^{m_{k+1}}}$，代入迭代式得
 \[
-  G_{k+1} \equiv \exp(H)\,(1 + X^{2^k}\tilde E)(1 - X^{2^k}\tilde E)
-  = \exp(H)\,(1 - X^{2^{k+1}}\tilde E^2)
-  \equiv \exp(H) \pmod{X^{2^{k+1}}}.
+  G_{k+1} \equiv \exp(H)\,(1 + X^{m_k}\tilde E)(1 - X^{m_k}\tilde E)
+  = \exp(H)\,(1 - X^{2m_k}\tilde E^2)
+  \equiv \exp(H) \pmod{X^{m_{k+1}}}.
 \]
-第 $k$ 步在模 $X^{2^{k+1}}$ 下执行一次 $\log G_k$（耗费一次求逆与一次乘法）和一次乘法，开销 $O(M(2^{k+1}))$。对 $k = 0,\dots,\lceil\log_2 n\rceil - 1$ 求和，因 $M(n)$ 几何增长，总时间复杂度为 $O(M(n)) = O(n\log n)$。
+第 $k$ 步在模 $X^{m_{k+1}}$ 下执行一次 $\log G_k$（耗费一次求逆与一次乘法）和一次乘法，开销 $O(M(m_{k+1}))$。对 $k = 0,\dots,\lceil\log_2 n\rceil - 1$ 求和，因 $M(n)$ 几何增长，总时间复杂度为 $O(M(n))$，若支持相应长度的 NTT 则为 $O(n\log n)$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-6}]
@@ -89,6 +89,8 @@ fn pow_mod(mut a: u64, mut e: u64) -> u64 {
 }
 fn ntt(a: &mut [u64], inv: bool) {
     let n = a.len();
+    assert!(n.is_power_of_two() && n <= (1 << 23));
+    for x in a.iter_mut() { *x %= MOD; }
     let mut j = 0usize;
     for i in 1..n {
         let mut bit = n >> 1;
@@ -117,6 +119,7 @@ fn ntt(a: &mut [u64], inv: bool) {
     }
 }
 fn poly_mul(a: &[u64], b: &[u64]) -> Vec<u64> {
+    if a.is_empty() || b.is_empty() { return vec![]; }
     let sz = (a.len() + b.len() - 1).next_power_of_two();
     let (mut fa, mut fb) = (vec![0u64; sz], vec![0u64; sz]);
     fa[..a.len()].copy_from_slice(a);
@@ -128,6 +131,8 @@ fn poly_mul(a: &[u64], b: &[u64]) -> Vec<u64> {
     fa
 }
 fn poly_inv(a: &[u64], n: usize) -> Vec<u64> {
+    if n == 0 { return vec![]; }
+    assert!(!a.is_empty() && a[0] % MOD != 0);
     let mut b = vec![pow_mod(a[0], MOD - 2)];
     let mut m = 1usize;
     while m < n {
@@ -138,7 +143,7 @@ fn poly_inv(a: &[u64], n: usize) -> Vec<u64> {
         for x in t.iter_mut() { *x = if *x == 0 { 0 } else { MOD - *x }; }
         t[0] = (t[0] + 2) % MOD;
         b = poly_mul(&b, &t);
-        b.truncate(m2);
+        b.resize(m2, 0);
         m = m2;
     }
     b.truncate(n);
@@ -146,6 +151,7 @@ fn poly_inv(a: &[u64], n: usize) -> Vec<u64> {
 }
 fn negacyclic_mul(a: &[u64], b: &[u64]) -> Vec<u64> {
     let n = a.len();
+    assert!(n == b.len() && n.is_power_of_two() && n <= (1 << 22));
     let psi = pow_mod(PRIMITIVE_ROOT, (MOD - 1) / (2 * n as u64));
     let inv_psi = pow_mod(psi, MOD - 2);
     let (mut fa, mut fb, mut p) = (vec![0u64; n], vec![0u64; n], 1u64);
@@ -161,10 +167,16 @@ fn main() {
     // (a) Fibonacci via 1 / (1 - x - x*x) mod deg 16
     let fib_src = [1u64, MOD - 1, MOD - 1];
     let fib = poly_inv(&fib_src, 16);
-    assert_eq!(&fib[..8], &[1, 1, 2, 3, 5, 8, 13, 21]);
-    assert_eq!(fib[15], 987);
+    assert_eq!(&fib[..], &[1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987]);
+    assert_eq!(poly_inv(&[1], 4), vec![1, 0, 0, 0]);
     // (b) Random polynomial inverse check mod deg 16
-    let r: Vec<u64> = (0..16).map(|i| if i == 0 { 1 } else { (i * 1234567 + 89) % MOD }).collect();
+    let mut seed = 2026u64;
+    let mut r = vec![1u64; 17];
+    for x in &mut r[1..] {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
+        *x = (seed >> 16) % MOD;
+    }
+    if r[16] == 0 { r[16] = 1; }
     let rinv = poly_inv(&r, 16);
     let mut prod = poly_mul(&r, &rinv);
     prod.truncate(16);

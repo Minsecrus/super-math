@@ -97,7 +97,7 @@ $$
 W(\omega, t) \;\coloneqq\; \frac{1}{\sqrt{H}}\sum_{k=1}^{\lfloor Ht \rfloor} \omega_k + \text{线性插值}.
 $$
 
-注意每一步的增量平方恰好确定地等于 $\bigl(\frac{\pm 1}{\sqrt{H}}\bigr)^2 = \frac{1}{H}$，累加至 $t$ 恰得二次变差 $[W]_t = t$。**Anderson 定理**证明：对 $\mu_L$-几乎所有样本路径 $\omega\in\Omega$，内部路径 $W(\omega,\cdot)$ 皆在 $[0,1]$ 上 $S$-连续（即 $s\approx t\implies W(\omega,s)\approx W(\omega,t)$），且其标准部分 $B(\omega, t)\coloneqq\operatorname{st}(W(\omega, t))$ 恰好构成一个**标准布朗运动**（回调卷七第 3 章），甚至能将 Itô 随机积分 $\int H\,\mathrm{d} B$ 还原为普通超有限黎曼–Stieltjes 和的标准部分。
+注意每一步的增量平方恰好确定地等于 $\bigl(\frac{\pm 1}{\sqrt{H}}\bigr)^2 = \frac{1}{H}$，沿该超有限网格累加至网格点 $t$，离散二次变差恰为 $[W]_t=t$。**Anderson 定理**证明：对 $\mu_L$-几乎所有样本路径 $\omega\in\Omega$，内部路径 $W(\omega,\cdot)$ 皆在 $[0,1]$ 上 $S$-连续（即 $s\approx t\implies W(\omega,s)\approx W(\omega,t)$），且其标准部分 $B(\omega, t)\coloneqq\operatorname{st}(W(\omega, t))$ 恰好构成一个**标准布朗运动**（回调卷七第 3 章），甚至能将 Itô 随机积分 $\int H\,\mathrm{d} B$ 表示为适当内部被积过程沿网格的左端点和的标准部分。
 
 同一超积范式也在组合与代数中催生了**伪有限群**与**超有限图极限**（如 Tao 利用超积把有限算术组合的 Balog–Szemerédi–Gowers 与正则性引理转化为 Loeb 测度空间上的遍历结构定理）。
 
@@ -143,7 +143,7 @@ for p in (3, 5, 7, 11, 13):
     print(f"x^2+y^2+z^2=0 mod {p:2d}: nontrivial zero={ok} (sample x,y={wit})")
 ```
 
-  **运行结果与观察**：随机游走在每条路径上的二次变差精确恒等于 $t$（$t=1$ 时最小最大均精确为 $1.000000$，$t=0.5$ 时为 $0.500000$），末值均值接近 $0$、方差接近 $1$；全部测试素数上 $x^2+y^2+z^2\equiv 0\pmod{p}$ 均存在非平凡零点（这正是由 Chevalley–Warning 与 Hensel 引理支撑的 Ax–Kochen 局部零点原型）。
+  **运行结果与观察**：每条路径沿原始网格的离散二次变差在网格点 $t$ 恰等于 $t$（$t=1$ 时最小最大均精确为 $1.000000$，$t=0.5$ 时为 $0.500000$），末值均值接近 $0$、方差接近 $1$；全部测试素数上 $x^2+y^2+z^2\equiv 0\pmod{p}$ 均存在非平凡零点（这正是由 Chevalley–Warning 与 Hensel 引理支撑的 Ax–Kochen 局部零点原型）。
 
 > [!NOTE] 从超积模型论走向公理集合论与力迫宇宙
 > 至此第二编“模型论与非标准分析”收束。构造非主超滤子与证明 Keisler–Shelah、Loeb 测度过程中，我们反复借用了选择公理（Zorn 引理）与无限基数算术。第三编（第 8–11 章）将把聚光灯转向数学宇宙自身的地基：从 ZFC 公理系统、序数与基数算术出发，建构 Gödel 可构造宇宙 $L$、Cohen 力迫扩张 $M[G]$、大基数层级与描述集合论。

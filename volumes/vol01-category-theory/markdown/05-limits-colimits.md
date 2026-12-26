@@ -47,7 +47,7 @@
 > $$
 > 3. 若 $\mathcal{C}$ 中任意形状为小范畴 $\mathcal{J}$ 的图都有极限（余极限），称 $\mathcal{C}$ **完备**（complete）（**余完备**（cocomplete））；若对一切有限范畴 $\mathcal{J}$（仅有有限多态射）均存在，称 $\mathcal{C}$ 具有**有限极限（有限余极限）**。
 
-由推论 4.9（或终/始对象唯一性），极限与余极限若存在则在**与锥腿相容的唯一同构**意义下唯一。此外还有一个日常证明中高频使用的消去法则：映入极限的两条平行态射 $h, h' : X \rightrightarrows \lim D$ 相等，当且仅当它们与所有极限投影的复合均相等（$p_j \circ h = p_j \circ h',\; \forall j \in \mathcal{J}$）。更进一步，当 $\mathcal{C}$ 拥有全部 $\mathcal{J}$-形极限时，为每个图选取一个极限锥便能诱导出一个**极限函子** $\lim_{\mathcal{J}} : [\mathcal{J}, \mathcal{C}] \to \mathcal{C}$（将图的自然变换 $\alpha : D \Rightarrow D'$ 映至由锥 $\alpha \circ p : \Delta(\lim D) \Rightarrow D'$ 唯一诱导的态射 $\lim \alpha : \lim D \to \lim D'$），并且有伴随关系 $\operatorname{colim}_{\mathcal{J}} \dashv \Delta \dashv \lim_{\mathcal{J}}$——我们将在第 6 章从伴随理论的高度再次审视这一伴随结构。
+由推论 4.9（或终/始对象唯一性），极限与余极限若存在则在**与锥腿相容的唯一同构**意义下唯一。此外还有一个日常证明中高频使用的消去法则：映入极限的两条平行态射 $h, h' : X \rightrightarrows \lim D$ 相等，当且仅当它们与所有极限投影的复合均相等（$p_j \circ h = p_j \circ h',\; \forall j \in \mathcal{J}$）。更进一步，当 $\mathcal{C}$ 拥有全部 $\mathcal{J}$-形极限时，为每个图选取一个极限锥便能诱导出一个**极限函子** $\lim_{\mathcal{J}} : [\mathcal{J}, \mathcal{C}] \to \mathcal{C}$（将图的自然变换 $\alpha : D \Rightarrow D'$ 映至由锥 $\alpha \circ p : \Delta(\lim D) \Rightarrow D'$ 唯一诱导的态射 $\lim \alpha : \lim D \to \lim D'$）。极限函子是对角函子的右伴随；若还具有全部 $\mathcal{J}$-形余极限，就得到第 6 章的伴随链 $\operatorname{colim}_{\mathcal{J}} \dashv \Delta \dashv \lim_{\mathcal{J}}$。
 
 ## 5.2 常见索引形状：积、等化子、拉回及其对偶
 
@@ -175,7 +175,7 @@ $$
 
 #### 例 5.8（利用定理 5.7 一步证明紧 Hausdorff 空间范畴完备）
 
-考虑紧 Hausdorff 空间范畴 $\mathbf{CptHff}$。一方面，点集拓扑中著名的 Tychonoff 定理保证紧空间的任意积仍是紧的，且 Hausdorff 空间的积仍是 Hausdorff 的，故 $\mathbf{CptHff}$ 具有全部小积；另一方面，映入 Hausdorff 空间的连续映射 $s, t : X \rightrightarrows Y$ 的等化子 $\{x \in X \mid s(x) = t(x)\}$ 是 $X$ 中的闭子集，而紧空间的闭子集必紧且 Hausdorff，故 $\mathbf{CptHff}$ 具有等化子。依据定理 5.7，立得 $\mathbf{CptHff}$ 是完备范畴。
+考虑紧 Hausdorff 空间范畴 $\mathbf{CptHff}$。一方面，点集拓扑中著名的 Tychonoff 定理保证紧空间的任意积仍是紧的，且 Hausdorff 空间的积仍是 Hausdorff 的，故 $\mathbf{CptHff}$ 具有全部小积；另一方面，映入 Hausdorff 空间的连续映射 $s, t : X \rightrightarrows Y$ 的等化子 $\{x \in X \mid s(x) = t(x)\}$ 是 $X$ 中的闭子集，而紧 Hausdorff 空间的闭子集仍是紧 Hausdorff 空间，故 $\mathbf{CptHff}$ 具有等化子。依据定理 5.7，立得 $\mathbf{CptHff}$ 是完备范畴。
 
 ## 5.4 函子与极限的交互：保持、反映、创造与可表连续性
 
@@ -199,7 +199,7 @@ $$
 #### 例 5.10（保持、反映、创造与“复杂性函子”的正反实例）
 
 - **代数遗忘函子创造极限，不保余极限**：遗忘函子 $U : \mathbf{Grp} \to \mathbf{Set}$ 严格创造全部小极限（给定两群 $G_1, G_2$，在笛卡尔积 $U(G_1)\times U(G_2)$ 上存在*唯一*群结构使两投影成为群同态，即分量乘法）。同理 $\mathbf{Ab}, \mathbf{Ring}, \mathbf{Vect}_k \to \mathbf{Set}$ 均创造极限，从而这些代数范畴全部完备。但它们不保持余极限（例如 $U(\{e\}) = 1 \neq \emptyset$，$U(V\oplus W) \neq U(V)\sqcup U(W)$）。
-- **拓扑遗忘函子保一切极限与余极限，却不反映极限**：$U : \mathbf{Top} \to \mathbf{Set}$ 既连续又余连续（第 6 章将看到因为它同时有左、右伴随），但它不反映二元积：在底层积集 $U(X)\times U(Y)$ 上赋予离散拓扑，虽然映到 $\mathbf{Set}$ 中是积锥，在 $\mathbf{Top}$ 中却不是积拓扑。
+- **拓扑遗忘函子保一切极限与余极限，却不反映极限**：$U : \mathbf{Top} \to \mathbf{Set}$ 既连续又余连续（第 6 章将看到因为它同时有左、右伴随），但它不反映二元积：取 $X=Y=\mathbb{R}$（通常拓扑），在底层积集 $\mathbb{R}^2$ 上赋予离散拓扑，虽然映到 $\mathbf{Set}$ 中是积锥，在 $\mathbf{Top}$ 中却不是积拓扑。
 - **幂集与概率分布函子——探测系统复杂性的反例**：协变幂集函子 $\mathcal{P} : \mathbf{Set} \to \mathbf{Set}$ 既不保余积也不保积：典范映射 $\mathcal{P}(X)\sqcup \mathcal{P}(Y) \to \mathcal{P}(X\sqcup Y)$ 既不单射（左右两支的空集 $\emptyset$ 均映至同一个 $\emptyset$），在 $X, Y$ 非空时也不满射（漏掉了跨越 $X$ 与 $Y$ 的“混合子集”）；典范映射 $\mathcal{P}(X\times Y) \to \mathcal{P}(X)\times \mathcal{P}(Y)$ 一般亦既不满射（$Y \neq \emptyset$ 时 $(\emptyset, Y)$ 无原像）也不单射（当 $|X|, |Y| \ge 2$ 时，不同二维子集可有完全相同的坐标轴投影）。另一个重要例子是概率分布函子 $\mathcal{D} : \mathbf{Set} \to \mathbf{Set}$：$\mathcal{D}(X\times Y)$ 是联合分布集，$\mathcal{D}(X)\times \mathcal{D}(Y)$ 是边缘分布对集，典范映射 $\mathcal{D}(X\times Y) \to \mathcal{D}(X)\times \mathcal{D}(Y)$ 把联合分布映成边缘分布，**遗忘了统计相关性（耦合）**。例如同一对边缘分布 $(p, p)$ 既可来自独立乘积分布 $p\otimes p$，也可来自对角线完全相关分布。从系统科学的角度看，不保持积或余积的函子，恰恰捕捉了“整体大于部分之和”的涌现复杂性。
 
 > [!IMPORTANT] 定理 5.11（可表函子保持极限，米田嵌入保且反映极限）
@@ -325,7 +325,7 @@ function pullbackJoin<X, Y, Z>(
 ——
 
 > [!WARNING] 学习极限与余极限的三大易错点
-> 1. **图的逐点同构推不出极限同构，必须自然同构**：考虑群 $\mathbb{Z}/2$ 作用在二元集上的两个图 $2, 2' : B(\mathbb{Z}/2) \to \mathbf{Set}$：$2$ 赋予平凡作用，$2'$ 让生成元交换两元素。它们逐点同构（底层集合皆含 2 元），但不是自然同构（无等变双射）。结果 $\lim 2 = 2$ 而 $\lim 2' = \emptyset$；$\operatorname{colim} 2 = 2$ 而 $\operatorname{colim} 2' = 1$。组合种类（species）$\operatorname{Sym}$ 与 $\operatorname{Ord}$ 亦然。这也从反面说明了自然性条件的必要性。
+> 1. **图的逐点同构推不出极限同构**：考虑群 $\mathbb{Z}/2$ 作用在二元集上的两个图 $2, 2' : B(\mathbb{Z}/2) \to \mathbf{Set}$：$2$ 赋予平凡作用，$2'$ 让生成元交换两元素。它们逐点同构（底层集合皆含 2 元），但不是自然同构（无等变双射）。结果 $\lim 2 = 2$ 而 $\lim 2' = \emptyset$；$\operatorname{colim} 2 = 2$ 而 $\operatorname{colim} 2' = 1$。若两图自然同构，则极限函子将该同构送到极限之间的同构。
 > 2. **仅仅有同构 $F(\lim D) \cong \lim(FD)$ 不等于保持极限**：保持极限要求由极限锥像诱导的**典范比较态射** $\kappa : F(\lim D) \to \lim(FD)$ 本身就是同构，而不是碰巧存在某个无关同构。
 > 3. **单且满 $\neq$ 同构；范畴论推出 $\neq$ 微分几何前推**：在 $\mathbf{Ring}$ 中，整数环嵌入有理数域 $\mathbb{Z} \hookrightarrow \mathbb{Q}$ 既是单态射又是满态射（因为任何环同态在 $\mathbb{Z}$ 上相等则对分母逆元也必相等），却显然不是环同构。此外须特别留意术语辨析：范畴论的“拉回（pullback）”在纤维丛里虽与几何拉回一致，但其对偶“推出（pushout）”与几何里的“前推（pushforward）”是完全不同的概念。
 

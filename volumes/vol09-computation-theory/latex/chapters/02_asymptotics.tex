@@ -6,9 +6,9 @@
 \begin{intuition}[从形式符号到复平面奇点：奇点如何决定系数增长]
 第~1 章把组合对象装入形式幂级数 $A(z)=\sum_{n\ge 0} a_n z^n$，在不问收敛性的前提下推导精确恒等式与递推。然而在算法分析与大规模组合计数中，人们更关心规模 $n\to\infty$ 时 $a_n$ 的主导增长阶与次阶修正：例如含 $n$ 个内节点的二叉树总数 $C_n$ 随 $n$ 呈怎样的指数与多项式标度？将整数 $n$ 拆分为正整数之和的分拆数 $p(n)$ 为何既非多项式也非纯指数，而是亚指数 $\exp(\Theta(\sqrt{n}))$？
 
-将形式变元 $z$ 视为复变量 $z\in\C$ 后，生成函数 $A(z)$ 成为复平面上的解析函数，其解析结构直接决定了系数序列 $a_n$ 的渐近规律：
+若收敛半径为正，生成函数 $A(z)$ 就在收敛圆盘内定义了解析函数，其解析结构直接决定了系数序列 $a_n$ 的渐近规律：
 \begin{enumerate}
-  \item \textbf{奇点位置决定指数底数}：若 $A(z)$ 的收敛半径为 $\rho\in(0,\infty)$，则系数必然满足指数标度 $a_n = \rho^{-n}\cdot\theta(n)$，其中 $\theta(n)$ 为亚指数因子。对于非负实系数级数，Pringsheim 定理保证了正实轴上的点 $z=\rho$ 必为奇点，使主奇点定位化归为一维实轴扫描。
+  \item \textbf{奇点位置决定指数底数}：若 $A(z)$ 的收敛半径为 $\rho\in(0,\infty)$，则 $\limsup_{n\to\infty}|a_n|^{1/n}=\rho^{-1}$。若有多个主奇点，不同子序列的增长率可能不同。对于非负实系数级数，Pringsheim 定理保证了正实轴上的点 $z=\rho$ 必为奇点，使主奇点定位化归为一维实轴扫描。
   \item \textbf{奇点形态决定多项式因子}：在收敛圆上的主奇点附近，$A(z)$ 的局部奇异展开（极点、代数分支点或对数奇点）可以通过 Hankel 围道变形“逐项迁移”为 $a_n$ 的渐近展开，例如平方根分支 $(1-z/\rho)^{1/2}$ 必然对应 $n^{-3/2}$ 标度。
   \item \textbf{整函数与强奇点的鞍点估计}：当 $A(z)$ 为整函数（$\rho=\infty$，如 $e^z$ 或对合置换 EGF）或在主奇点呈指数级增长（如整数分拆 $P(z)$）时，Cauchy 围道无法贴近奇点；此时沿正实轴选取使 $|A(r)r^{-n}|$ 取极小的鞍点圆周 $|z|=r_n$，积分高度集中于实轴附近窄弧内，化为一维高斯积分。
 \end{enumerate}
@@ -34,7 +34,7 @@
 \end{itemize}
 \end{definition}
 
-在无标号情形中，构件可能彼此同构，因此多重集与循环必须借助 P\'olya 轮换结构处理重复对称性；在带标号情形中，各非空构件占据两两不相交的标号子集，彼此永不同构，从而消重因子退化为简单的 $1/k!$ 或 $1/k$。
+在无标号情形中，构件可能彼此同构，因此多重集与循环必须借助 P\'olya 轮换结构处理重复对称性；在带标号情形中，各非空构件占据两两不相交的标号子集，作为带标号对象彼此相异，从而消重因子退化为简单的 $1/k!$ 或 $1/k$。
 
 \begin{theorem}[符号转译定理]\label{thm:ch2-symbolic-translation}
 设无标号组合类 $\mathcal{A},\mathcal{B}$ 的 OGF 为 $A(z), B(z)$，带标号组合类 $\mathcal{A},\mathcal{B}$ 的 EGF 为 $\widehat{A}(z), \widehat{B}(z)$，且作复合构造时均满足 $a_0=0$。则在形式幂级数环 $\Q[[z]]$ 中成立如下转译字典：
@@ -236,7 +236,7 @@
   \item \textbf{小 $o$ 迁移}：若在 $\Delta(\phi, R)$ 中当 $z\to 1$ 时满足 $f(z) = o\bigl((1-z)^{-\alpha}\bigr)$，则 $[z^n]f(z) = o(n^{\alpha-1})$。
   \item \textbf{综合迁移律}：若 $f(z)$ 在缩放 $\Delta$-域 $\rho\cdot\Delta(\phi,R)$ 内解析，且当 $z\to\rho$ 时具有局部奇异展开 $f(z) = c_0 + c_1(1-z/\rho)^{-\alpha} + o\bigl((1-z/\rho)^{-\alpha}\bigr)$（其中 $\alpha\notin\{0,-1,-2,\dots\}$），则
   \[
-    [z^n]f(z) = c_1\,\rho^{-n}\frac{n^{\alpha-1}}{\Gamma(\alpha)}\bigl(1 + o(1)\bigr).
+    [z^n]f(z) = \rho^{-n}n^{\alpha-1}\left(\frac{c_1}{\Gamma(\alpha)}+o(1)\right).
   \]
 \end{enumerate}
 \end{theorem}
@@ -244,7 +244,7 @@
 \begin{proof}
 仅证 (1)（(2) 通过在 $|z-1|\le\delta$ 上令常数 $K_\delta\to 0$ 同样即得；(3) 将 $f(\rho u) - c_0 - c_1(1-u)^{-\alpha}$ 代入 (2) 并结合定理~\ref{thm:ch2-standard-scale} 立即推出）。
 
-因 $f$ 在 $\Delta(\phi,R)$ 解析且当 $z\to 1$ 时 $|f(z)|\le K|1-z|^{-\alpha}$，选定 $R'\in(1,R)$ 与 $\phi'\in(\phi,\pi/2)$，使该估计在闭子域 $\overline{\Delta}(\phi', R')\setminus\{1\}$ 上对某常数 $K>0$ 一致成立。对充分大的 $n$，将 Cauchy 系数积分 \eqref{eq:ch2-cauchy-coeff} 的围道取为四段拼接的正向闭路径 $\gamma = \gamma_1\cup\gamma_2\cup\gamma_3\cup\gamma_4 \subset \Delta(\phi',R')$：
+因 $f$ 在 $\Delta(\phi,R)$ 解析且当 $z\to 1$ 时 $|f(z)|\le K|1-z|^{-\alpha}$，选定 $R'\in(1,R)$ 与 $\phi'\in(\phi,\pi/2)$，使该估计在闭子域 $\overline{\Delta}(\phi', R')\setminus\{1\}$ 上对某常数 $K>0$ 一致成立。对充分大的 $n$，将 Cauchy 系数积分 \eqref{eq:ch2-cauchy-coeff} 的围道取为四段拼接的正向闭路径 $\gamma = \gamma_1\cup\gamma_2\cup\gamma_3\cup\gamma_4 \subset \Delta(\phi,R)$：
 \begin{itemize}
   \item $\gamma_1 = \{1 + \frac{1}{n}e^{i\theta} : \theta\in[\phi', 2\pi-\phi']\}$（绕 $1$ 的半径 $1/n$ 内圆弧）；
   \item $\gamma_2, \gamma_4$ 为沿射线 $\arg(z-1)=\pm\phi'$ 从半径 $1/n$ 伸展至外圆 $|z|=R'$ 的两条直线段；
@@ -295,7 +295,7 @@
 \begin{pitfall}[反例：多主奇点周期振荡导致单主奇点公式失效]
 Pringsheim 定理只保证 $z=R$ 是主奇点，绝不保证它是收敛圆上\emph{唯一}的同阶主奇点。考虑具有周期支集的组合生成函数 $F(z)=(1-z^2)^{-1}$ 与 $H(z)=(1-z^3)^{-1}$：
 \begin{enumerate}
-  \item $F(z)=(1-z^2)^{-1}$ 在单位圆上有两个同为一阶极点的主奇点 $z=\pm 1$，主部分别为 $\frac{1/2}{1-z}$ 与 $\frac{1/2}{1+z}$。若错误地只保留正实轴主奇点 $z=1$，单点迁移会给出 $[z^n]F(z) \stackrel{?}{\sim} \frac{1}{2}$；然而真实系数为 $[z^n]F(z) = \frac{1+(-1)^n}{2}$，在 $1$ 与 $0$ 之间交替振荡，对一切奇数 $n$ 相对误差均为无穷大。
+  \item $F(z)=(1-z^2)^{-1}$ 在单位圆上有两个同为一阶极点的主奇点 $z=\pm 1$，主部分别为 $\frac{1/2}{1-z}$ 与 $\frac{1/2}{1+z}$。若错误地只保留正实轴主奇点 $z=1$，单点迁移会给出 $[z^n]F(z) \stackrel{?}{\sim} \frac{1}{2}$；然而真实系数为 $[z^n]F(z) = \frac{1+(-1)^n}{2}$，在 $1$ 与 $0$ 之间交替振荡，对奇数 $n$ 的绝对误差恒为 $1/2$。
   \item 同理，$H(z)=(1-z^3)^{-1}$ 在三次单位根 $1, \omega, \omega^2$（$\omega=e^{2\pi i/3}$）处有三个同阶主奇点，各点贡献相加才给出 $[z^n]H(z)=\frac{1+\omega^{-n}+\omega^{-2n}}{3}=\mathbf{1}_{3\mid n}$。
 \end{enumerate}
 一般地，当收敛圆上存在多个同阶主奇点 $\zeta_1,\dots,\zeta_d$ 时，必须在多缺口域 $\bigcap_{j=1}^d \zeta_j\Delta(\phi,R)$ 内对每个主奇点分别迁移并\emph{线性叠加}，缺一不可。
@@ -322,7 +322,7 @@ Pringsheim 定理只保证 $z=R$ 是主奇点，绝不保证它是收敛圆上\e
   \qquad
   b(r) \coloneqq r a'(r) = r^2 h''(r) + r h'(r).
 \end{equation}
-当 $g_n\ge 0$ 且不全集中在单次幂上时，随机变量 $X_r$（取 $k$ 的概率为 $g_k r^k / G(r)$）的均值与方差恰为 $\E[X_r]=a(r)$ 与 $\Var(X_r)=b(r)>0$。因此 $a(r)$ 在 $(0,R)$ 上严格递增，选取满足\term{鞍点方程} $a(r_n)=n$ 的唯一正根 $r_n$，正好同时消去相位中的线性振荡项 $i(a(r)-n)\theta$ 并使上界 $\frac{G(r)}{r^n}$ 达到极小。
+当 $g_n\ge 0$ 且不全集中在单次幂上时，随机变量 $X_r$（取 $k$ 的概率为 $g_k r^k / G(r)$）的均值与方差恰为 $\E[X_r]=a(r)$ 与 $\Var(X_r)=b(r)>0$。因此 $a(r)$ 在 $(0,R)$ 上严格递增，当 $n$ 落在 $a$ 的值域中时，选取\term{鞍点方程} $a(r_n)=n$ 的唯一正根 $r_n$，正好同时消去相位中的线性振荡项 $i(a(r)-n)\theta$ 并使上界 $\frac{G(r)}{r^n}$ 达到极小。
 
 \begin{definition}[Hayman 可容许函数]\label{def:ch2-hayman}\idxtarget{idx:ch2-hayman-admissibility}
 设 $G(z)$ 在 $|z|<R$（$0<R\le\infty$）内解析且对某 $R_0\in[0,R)$ 在 $(R_0,R)$ 上恒正。称 $G$ 为\term{Hayman 可容许}（H-admissible）函数，若 $a(r), b(r)$ 如 \eqref{eq:ch2-hayman-ab} 定义，且存在定义在 $(R_0,R)$ 上的函数 $\theta_0(r)\in(0,\pi)$ 满足以下三条公理：
@@ -371,7 +371,7 @@ Pringsheim 定理只保证 $z=R$ 是主奇点，绝不保证它是收敛圆上\e
 作为鞍点法与 Hayman 判据的典范检验，我们直接由 $G(z)=e^z$ 导出 Stirling 阶乘公式，全程无需 Wallis 乘积或 Euler--Maclaurin 求和（与卷三第~8 章定理~8.9 的实轴 Laplace 积分证法互为对照）。
 
 \begin{proposition}[鞍点法推导 Stirling 阶乘渐近]\label{prop:ch2-stirling-saddle}
-函数 $G(z)=e^z$ 为 Hayman 可容许函数，从而 $[z^n]e^z = \frac{1}{n!} \sim \frac{e^n}{n^n\sqrt{2\pi n}}$，等价于 \term{Stirling 公式}
+函数 $G(z)=e^z$ 为 Hayman 可容许函数，由此可得 $[z^n]e^z = \frac{1}{n!} \sim \frac{e^n}{n^n\sqrt{2\pi n}}$。进一步估计余项可得 \term{Stirling 公式}
 \[
   n! = \sqrt{2\pi n}\left(\frac{n}{e}\right)^n\bigl(1 + O(n^{-1})\bigr).
 \]
@@ -390,7 +390,13 @@ Pringsheim 定理只保证 $z=R$ 是主奇点，绝不保证它是收敛圆上\e
   \]
   从而 (H3) 一致成立。
 \end{itemize}
-代入定理~\ref{thm:ch2-hayman-saddle}（$r_n=n, G(n)=e^n, b(n)=n$）立得 $\frac{1}{n!} \sim \frac{e^n}{n^n\sqrt{2\pi n}}$。进一步将中心弧 Taylor 展开保留至 $\theta^4$ 项（奇次项 $\theta^3$ 因对称性积分为零，$\theta^4$ 项积分提供 $O(n^{-1})$ 修正）即可确定余项为 $O(n^{-1})$。
+代入定理~\ref{thm:ch2-hayman-saddle}（$r_n=n, G(n)=e^n, b(n)=n$）立得 $\frac{1}{n!} \sim \frac{e^n}{n^n\sqrt{2\pi n}}$。在中心弧上令 $u=\sqrt n\,\theta$，则 $|u|\le n^{1/10}$，且一致有
+\[
+  e^{n(e^{i\theta}-1-i\theta)}
+  =e^{-u^2/2}\left(1-\frac{iu^3}{6\sqrt n}
+    +O\!\left(\frac{u^4+u^6}{n}\right)\right).
+\]
+三次项在对称区间上积分为零。余项由高斯分布的四阶、六阶矩控制，故相对误差为 $O(n^{-1})$。
 \end{proof}
 
 现在转向组合数论中最深刻的鞍点对象——\term{整数分拆}\idxtarget{idx:ch2-integer-partition}（integer partition）。记 $p(n)$ 为将正整数 $n$ 写为无序正整数之和的方案数（约定 $p(0)=1$）。每个分拆恰是正整数原子类 $\mathcal{I}=\{1,2,3,\dots\}$（其 OGF 为 $I(z)=\sum_{j\ge 1} z^j$）上的无标号多重集 $\mathcal{P}=\mathrm{MSET}(\mathcal{I})$，故由定理~\ref{thm:ch2-symbolic-translation}(1) 得 Euler 乘积生成函数
@@ -462,7 +468,7 @@ Pringsheim 定理只保证 $z=R$ 是主奇点，绝不保证它是收敛圆上\e
 即证 \eqref{eq:ch2-hr-asymp}。
 \end{proof}
 
-\begin{example}[三类组合标度率的完整对照：代数分支、简单极点与本质奇点]\label{ex:ch2-three-scales}
+\begin{example}[三类组合标度率的完整对照：代数分支、简单极点与自然边界]\label{ex:ch2-three-scales}
 把本章三种机制并置，可清晰看见复平面奇性如何精准分层：
 \begin{enumerate}
   \item \textbf{Catalan 数（平方根分支点 $\rho=1/4$）}：记 $u\coloneqq 1-4z$，有 $C(z)=\frac{2(1-u^{1/2})}{1-u} = 2 - 2u^{1/2} + 2u - 2u^{3/2} + 2u^2 + O(u^{5/2})$。对 $n\ge 3$，多项式项 $2+2u+2u^2$ 贡献为零；由定理~\ref{thm:ch2-standard-scale} 与 \ref{thm:ch2-transfer}，$-2u^{1/2}$ 贡献 $\frac{4^n}{\sqrt{\pi}\,n^{3/2}}(1+\frac{3}{8n}+O(n^{-2}))$，$-2u^{3/2}$ 贡献 $-\frac{3}{2n}\cdot\frac{4^n}{\sqrt{\pi}\,n^{3/2}}(1+O(n^{-1}))$，余项 $O(u^{5/2})$ 迁移为 $O(4^n n^{-7/2})$，合并即得二阶展开
@@ -470,7 +476,7 @@ Pringsheim 定理只保证 $z=R$ 是主奇点，绝不保证它是收敛圆上\e
     C_n = \frac{4^n}{\sqrt{\pi}\,n^{3/2}}\!\left(1 - \frac{9}{8n} + O(n^{-2})\right).
   \]
   \item \textbf{错排数（简单极点 $\rho=1$）}：$\widehat{D}_{\mathrm{der}}(z)=\frac{e^{-z}}{1-z}$ 在全平面仅在 $z=1$ 有留数为 $-e^{-1}$ 的一阶极点，由推论~\ref{cor:ch2-meromorphic} 得 $[z^n]\widehat{D}_{\mathrm{der}}(z) = e^{-1} + O(R_1^{-n})$ 对任意大 $R_1$ 成立（实际上 $[z^n]\widehat{D}_{\mathrm{der}}(z) - e^{-1} = \frac{(-1)^{n}}{(n+1)!}(1+o(1))$），故对一切 $n\ge 1$ 成立 $D_n = \mathrm{round}(n!/e)$。
-  \item \textbf{整数分拆（自然边界本质奇点 $\rho=1$）}：由 \eqref{eq:ch2-partition-rec} 逐项算得 $p(1)=1, p(2)=2, p(3)=3, p(4)=5, p(5)=7, p(10)=42, p(50)=204\,226$；由于 $p(n)$ 的次阶修正源于主弧前因子中的 $e^{-t_n/24}$ 与二阶项，Hardy--Ramanujan 主项 \eqref{eq:ch2-hr-asymp} 的相对误差以 $O(n^{-1/2})$ 的缓慢速率收敛（在 $n=50$ 处约 $6.5\%$，到 $n=100$ 处降至约 $4.5\%$）。
+  \item \textbf{整数分拆（自然边界上的主奇点 $\rho=1$）}：由 \eqref{eq:ch2-partition-rec} 逐项算得 $p(1)=1, p(2)=2, p(3)=3, p(4)=5, p(5)=7, p(10)=42, p(50)=204\,226$；由于 $p(n)$ 的次阶修正源于主弧前因子中的 $e^{-t_n/24}$ 与二阶项，Hardy--Ramanujan 主项 \eqref{eq:ch2-hr-asymp} 的相对误差以 $O(n^{-1/2})$ 的缓慢速率收敛（在 $n=50$ 处约 $6.5\%$，到 $n=100$ 处降至约 $4.5\%$）。
 \end{enumerate}
 \end{example}
 

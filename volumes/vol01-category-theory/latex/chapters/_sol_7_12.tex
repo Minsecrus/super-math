@@ -376,18 +376,18 @@ ana :: Functor f => (a -> f a) -> a -> Fix f
 ana coalg = Fix . fmap (ana coalg) . coalg
 
 -- 1. 自然数平方无限流: 种子 n 产出 n*n, 下一状态为 n+1
-squaresCoalg :: Int -> StreamF Int Int
+squaresCoalg :: Integer -> StreamF Integer Integer
 squaresCoalg n = StreamF (n * n) (n + 1)
 
-squaresStream :: Fix (StreamF Int)
+squaresStream :: Fix (StreamF Integer)
 squaresStream = ana squaresCoalg 0
 
 -- 2. 埃拉托色尼筛法素数无限流: 种子 (p:ns) 产出素数 p, 筛去 p 的倍数
-sieveCoalg :: [Int] -> StreamF Int [Int]
+sieveCoalg :: [Integer] -> StreamF Integer [Integer]
 sieveCoalg (p : ns) = StreamF p [ n | n <- ns, n `mod` p /= 0 ]
 sieveCoalg []       = error "infinite candidate stream required"
 
-primesStream :: Fix (StreamF Int)
+primesStream :: Fix (StreamF Integer)
 primesStream = ana sieveCoalg [2..]
 
 -- 提取前 k 项以便检验
@@ -834,6 +834,15 @@ const emitCF = (x: number): CodFree<null> => (k) => ({
 const lowerCF = <A>(m: CodFree<A>): Free<A> =>
   m((a) => ({ tag: "Pure", val: a }));
 
+function sameProgram(a: Free<null>, b: Free<null>): boolean {
+  while (a.tag === "Emit" && b.tag === "Emit") {
+    if (a.item !== b.item) return false;
+    a = a.next;
+    b = b.next;
+  }
+  return a.tag === b.tag;
+}
+
 function runCodensityBench(n = 2000): void {
   const t0 = performance.now();
   let direct: Free<null> = { tag: "Pure", val: null };
@@ -853,7 +862,7 @@ function runCodensityBench(n = 2000): void {
     "Codensity (n=" + n + "): direct=" +
     (t1 - t0).toFixed(2) + "ms, cod=" +
     (t2 - t1).toFixed(2) + "ms, match=" +
-    (direct.tag === fast.tag)
+    sameProgram(direct, fast)
   );
 }
 
@@ -865,12 +874,12 @@ runCodensityBench(2000);
 \begin{verbatim}
 Coyoneda: mapsAlloc=0, lowerAlloc=5, right=100003
 DeepTree: depth=30000, leftLeaf=100
-Codensity (n=2000): direct=15.76ms, cod=1.51ms, match=true
+Codensity (n=2000): direct=18.58ms, cod=1.85ms, match=true
 \end{verbatim}
 
 \textbf{加速背后的范畴原理解释（基于定义~\ref{def:ch8-codensity}）}：
 \begin{itemize}[leftmargin=1.8em]
-  \item 在自由单子 \texttt{Free}（以及列表单子）的递归结构中，每次执行 \texttt{bindFree(m, f)} 都必须从头遍历 \texttt{m} 的所有外层构造子直到叶子 \texttt{Pure}。当程序按左结合方式做 $n$ 次嵌套绑定 $(\cdots((m_1 \gg\!= f_1) \gg\!= f_2) \cdots) \gg\!= f_n$ 时，第 $i$ 步会重新遍历前面已构造的长度为 $i-1$ 的链，总代价为 $\sum_{i=1}^n (i-1) = \Theta(n^2)$（在 $n = 2000$ 时，直接左嵌套约需数毫秒至数十毫秒，而 \texttt{Codensity} 版本通常不足 $1\,\text{ms}$，差距可达数十倍以上）。
+  \item 在自由单子 \texttt{Free}（以及列表单子）的递归结构中，每次执行 \texttt{bindFree(m, f)} 都必须从头遍历 \texttt{m} 的所有外层构造子直到叶子 \texttt{Pure}。当程序按左结合方式做 $n$ 次嵌套绑定 $(\cdots((m_1 \gg\!= f_1) \gg\!= f_2) \cdots) \gg\!= f_n$ 时，第 $i$ 步会重新遍历前面已构造的长度为 $i-1$ 的链，总代价为 $\sum_{i=1}^n (i-1) = \Theta(n^2)$。
   \item 按定义~\ref{def:ch8-codensity}，余稠密单子 $\mathrm{Codensity}\,M = \Ran_M M$ 由端公式表示为
   \[
   (\Ran_M M)(A) \iso \int_{R} \bigl[\cat{C}(A, MR),\, MR\bigr] \;\longleftrightarrow\; \forall r.\; (a \to m\,r) \to m\,r.
@@ -965,7 +974,7 @@ Codensity (n=2000): direct=15.76ms, cod=1.51ms, match=true
 
 取变量 $u \colon [A \to B] \times A$。依据定义~\ref{def:ch9-stlc}(2) 的项形成规则：由投影规则得 $\pi_1 u \colon [A \to B]$ 与 $\pi_2 u \colon A$；再由函数应用规则得项 $(\pi_1 u)\,(\pi_2 u) \colon B$，且其自由变量集仅为 $\{u\}$。故等价类 $\ev_{A,B} \coloneqq [(\pi_1 u)\,(\pi_2 u)]$ 是语法范畴 $\cat{C}(\mathcal{L})$ 中从 $[A \to B] \times A$ 到 $B$ 的合法态射。
 
-下面验证其与反柯里化映射 $\Gamma$ 一致：在 $\cat{C}(\mathcal{L})$ 中，对任意态射 $[\psi(z)] \colon C \to [A \to B]$（变量 $z \colon C$）与 $\id_A = [x]$（变量 $x \colon A$），它们的积态射 $[\psi(z)] \times \id_A \colon C \times A \to [A \to B] \times A$（以 $u \colon C \times A$ 为自由变量）由项 $[(\psi(\pi_1 u), \pi_2 u)]$ 表示——事实上由 $(\times\text{-}\beta)$ 易验 $[\pi_1(\psi(\pi_1 u), \pi_2 u)] = [\psi(\pi_1 u)] = [\psi(z)] \circ [\pi_1 u]$ 且 $[\pi_2(\psi(\pi_1 u), \pi_2 u)] = [\pi_2 u] = \id_A \circ [\pi_2 u]$。将其与 $\ev_{A,B} = [(\pi_1 w)\,(\pi_2 w)]$（借 $(\alpha)$-重命名将自由变量写作 $w \colon [A \to B] \times A$）复合，即作替换 $w \mapsto (\psi(\pi_1 u), \pi_2 u)$：
+下面验证其与反柯里化映射 $\Gamma$ 一致：在 $\cat{C}(\mathcal{L})$ 中，对任意态射 $[\psi(z)] \colon C \to [A \to B]$（变量 $z \colon C$）与 $\id_A = [x]$（变量 $x \colon A$），它们的积态射 $[\psi(z)] \times \id_A \colon C \times A \to [A \to B] \times A$（以 $u \colon C \times A$ 为自由变量）由项 $[(\psi(\pi_1 u), \pi_2 u)]$ 表示——事实上由 $(\times\text{-}\beta)$ 易验 $[\pi_1(\psi(\pi_1 u), \pi_2 u)] = [\psi(\pi_1 u)] = [\psi(z)] \circ [\pi_1 u]$ 且 $[\pi_2(\psi(\pi_1 u), \pi_2 u)] = [\pi_2 u] = \id_A \circ [\pi_2 u]$。将其与 $\ev_{A,B} = [(\pi_1 w)\,(\pi_2 w)]$（将上下文中的变量统一记为 $w \colon [A \to B] \times A$）复合，即作替换 $w \mapsto (\psi(\pi_1 u), \pi_2 u)$：
 \begin{align*}
 \ev_{A,B} \circ \bigl([\psi(z)] \times \id_A\bigr)
 &= \bigl[\bigl(\pi_1(\psi(\pi_1 u), \pi_2 u)\bigr)\,\bigl(\pi_2(\psi(\pi_1 u), \pi_2 u)\bigr)\bigr] \\
@@ -1172,8 +1181,7 @@ deMorganProd (Right notB) (_, b) = notB b
 -- 3. $\neg\neg(A \vee \neg A)$: 双重否定下的排中律!
 doubleNegLEM :: Not (Not (Either a (Not a)))
 doubleNegLEM refuteLEM =
-  let notA :: Not a
-      notA a = refuteLEM (Left a)
+  let notA a = refuteLEM (Left a)
   in refuteLEM (Right notA)
 \end{haskellcode}
 
@@ -1794,7 +1802,7 @@ Indiscrete (35pts): adj=true, tNeg=true, bool=true
 Sierpinski (35pts): adj=true, tNeg=true, bool=false
 \end{verbatim}
 
-\textbf{运行结果分析}：全部七组测试的伴随律与三重否定恒等式均返回 \texttt{true}。其中\textbf{离散拓扑}与\textbf{平庸拓扑}（包括 32 点与 35 点平庸拓扑）均返回 \texttt{bool=true}，因为每个开集同时也是闭集；而 \textbf{Sierpiński 拓扑}、\textbf{三开集链}与 35 点非布尔拓扑均返回 \texttt{bool=false}，因为存在非闭开集使排中律与双重否定消去律同时失效。借助 \texttt{bigint} 位掩码，程序对任意大小的有限集合均不会遭遇有符号 32 位截断错误。一般地，有限拓扑 $\mathrm{Open}(X)$ 为布尔代数当且仅当其中所有开集皆为闭开集，即底层空间是若干平庸连通分支的不交并。
+\textbf{运行结果分析}：全部七组测试的伴随律与三重否定恒等式均返回 \texttt{true}。其中\textbf{离散拓扑}与\textbf{平庸拓扑}（包括 32 点与 35 点平庸拓扑）均返回 \texttt{bool=true}，因为每个开集同时也是闭集；而 \textbf{Sierpiński 拓扑}、\textbf{四开集链}与 35 点非布尔拓扑均返回 \texttt{bool=false}，因为存在非闭开集使排中律与双重否定消去律同时失效。借助 \texttt{bigint} 位掩码，程序对任意大小的有限集合均不会遭遇有符号 32 位截断错误。一般地，有限拓扑 $\mathrm{Open}(X)$ 为布尔代数当且仅当其中所有开集皆为闭开集，即底层空间是若干平庸连通分支的不交并。
 \end{solution}
 
 % ============================================================================

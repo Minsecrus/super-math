@@ -50,7 +50,7 @@
 在严格集合论基础中，通常借助真类（proper classes）或 Grothendieck 宇宙来严谨化“小”与“大”。本书中遇到的大多数常见范畴（如 $\mathbf{Set}, \mathbf{Grp}, \mathbf{Top}$）都不是小范畴，但均为局部小范畴。
 
 > [!NOTE] 大小问题与 Grothendieck 宇宙防线
-> 若允许构造“所有范畴之范畴”并对其自身取函子范畴 $[\mathcal{C}^{\mathrm{op}},\mathbf{Set}]$，将触发 Russell 悖论；同时米田引理以及极限的可表函子刻画都要求态射汇集 $\mathcal{C}(A,B)$ 构成真正的集合，而小极限与预层范畴也必须明确限定索引范畴为小范畴。标准防线是 **Grothendieck 宇宙公理**：每个集合皆属于某个传递且对配对、幂集及 $\mathcal{U}$-索引并（对任意 $I\in\mathcal{U}$ 与 $\{x_i\}_{i\in I}\subseteq\mathcal{U}$ 有 $\bigcup_{i\in I}x_i\in\mathcal{U}$）封闭的集合 $\mathcal{U}$（在 ZFC 中等价于存在任意大的强不可达基数 $\kappa$，使不可数宇宙具层级形态 $\mathcal{U}=V_\kappa$）。称 $\mathcal{U}$ 的元素为 $\mathcal{U}$-小集合，则 $\mathbf{Set}_{\mathcal{U}},\mathbf{Cat}_{\mathcal{U}}$ 只是更高层宇宙 $\mathcal{U}'\ni\mathcal{U}$ 中的小范畴，借层级塔 $\mathcal{U}_0\in\mathcal{U}_1\in\cdots$ 即可安全处理大构造。
+> 若允许构造“所有范畴之范畴”并对其自身取函子范畴 $[\mathcal{C}^{\mathrm{op}},\mathbf{Set}]$，将触发 Russell 悖论；同时米田引理以及极限的可表函子刻画都要求态射汇集 $\mathcal{C}(A,B)$ 构成真正的集合，而对大范畴取预层时，自然变换的汇集还可能超出原有的集合层级。标准防线是 **Grothendieck 宇宙公理**：每个集合皆属于某个传递且对配对、幂集及 $\mathcal{U}$-索引并（对任意 $I\in\mathcal{U}$ 与 $\{x_i\}_{i\in I}\subseteq\mathcal{U}$ 有 $\bigcup_{i\in I}x_i\in\mathcal{U}$）封闭的集合 $\mathcal{U}$（在 ZFC 中等价于存在任意大的强不可达基数 $\kappa$，使不可数宇宙具层级形态 $\mathcal{U}=V_\kappa$）。称 $\mathcal{U}$ 的元素为 $\mathcal{U}$-小集合，则 $\mathbf{Set}_{\mathcal{U}},\mathbf{Cat}_{\mathcal{U}}$ 只是更高层宇宙 $\mathcal{U}'\ni\mathcal{U}$ 中的小范畴，借层级塔 $\mathcal{U}_0\in\mathcal{U}_1\in\cdots$ 即可安全处理大构造。
 
 范畴论最强大的推演工具是**交换图**（commutative diagrams）。非正式地说，范畴 $\mathcal{C}$ 中的一个**图**（diagram）是由 $\mathcal{C}$ 的若干对象（作顶点）与态射（作有向边）组成的有向多重图（同一对象或态射可多次出现，且每个顶点的恒等态射及沿路径的复合隐式存在）。
 
@@ -400,8 +400,8 @@ export interface Monoid<M> {
   readonly empty: M;
   readonly append: (x: M, y: M) => M;
 }
-export const sumMonoid: Monoid<number> = {
-  empty: 0,
+export const sumMonoid: Monoid<bigint> = {
+  empty: 0n,
   append: (x, y) => x + y,
 };
 // 将幺半群元素 m 映射为自态射 (y => append(m, y))，即 BM 中的箭头

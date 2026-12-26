@@ -28,7 +28,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-3}]
-（$\Rightarrow$）若 $L$ 可判定，设 $D$ 为 $L$ 的判定器。构造规范枚举器 $E$：按长度-字典序依次生成全部串 $w_1,w_2,\dots\in\Sigma^*$，对每个 $w_i$ 调用判定器 $D(w_i)$，若接受则打印 $w_i$，否则跳过。无论 $L$ 有限还是无限，$E$ 均按严格递增规范序输出 $L$ 的全部元素（若 $L$ 有限且已知全部元素，也可直接硬编码打印后停机）。
+（$\Rightarrow$）若 $L$ 有限，则把全部元素按规范序写入程序，依次打印后立即停机，空语言直接停机。若 $L$ 无限且可判定，设 $D$ 为 $L$ 的判定器。构造规范枚举器 $E$：按长度-字典序依次生成全部串 $w_1,w_2,\dots\in\Sigma^*$，对每个 $w_i$ 调用判定器 $D(w_i)$，若接受则打印 $w_i$，否则跳过。由于 $D$ 每次都停机，$E$ 按严格递增规范序输出 $L$ 的全部元素。
 
 （$\Leftarrow$）设 $E$ 为 $L$ 的规范枚举器，分两种情形构造 $L$ 的判定器 $D$：
 \begin{itemize}
@@ -170,7 +170,17 @@ fn main() {
     let (k5, _) = moore_minimize(&t5, &a5);
     let (k10, cls10) = moore_minimize(&t10, &a10);
     assert_eq!((k5, k10), (5, 5));
-    for r in 0..5 { assert_eq!(cls10[r], cls10[r + 5]); }
+    for r in 0..5 {
+        assert_eq!(cls10[r], cls10[r + 5]);
+        let suffix = (5 - (8 * r) % 5) % 5;
+        for start in 0..10 {
+            let mut state = start;
+            for bit in (0..3).rev() {
+                state = t10[state][(suffix >> bit) & 1];
+            }
+            assert_eq!(a10[state], start % 5 == r);
+        }
+    }
     println!("Moore min DFA: mod5={}, mod10->{}", k5, k10);
 
     // 打印任务模型: 0=Wait(start), 1=Proc, 2=Jam, 3=Done

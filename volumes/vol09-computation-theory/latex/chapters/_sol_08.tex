@@ -59,7 +59,7 @@
   \text{(P)}\quad &\min \sum_{j=1}^m w_j x_j \quad\text{s.t.}\quad \sum_{j:\,e\in S_j} x_j \ge 1\ (\forall e\in U),\ x_j\ge 0; \\
   \text{(D)}\quad &\max \sum_{e\in U} y_e \quad\text{s.t.}\quad \sum_{e\in S_j} y_e \le w_j\ (\forall j\in [m]),\ y_e\ge 0.
 \end{align*}
-\textbf{原始-对偶算法}：初始置 $y\equiv 0$、覆盖指标集 $I\leftarrow\emptyset$。只要存在尚未被 $\bigcup_{j\in I} S_j$ 覆盖的元素 $e\in U$，便同步提高其对偶变量 $y_e$，直至至少一个包含 $e$ 的子集 $S_\ell$ 的对偶约束取紧（$\sum_{e'\in S_\ell} y_{e'}=w_\ell$），将所有新取紧的集合指标加入 $I$。
+\textbf{原始-对偶算法}：初始置 $y\equiv 0$、覆盖指标集 $I\leftarrow\{j:w_j=0\}$。只要存在尚未被 $\bigcup_{j\in I} S_j$ 覆盖的元素 $e\in U$，便同步提高其对偶变量 $y_e$，直至至少一个包含 $e$ 的子集 $S_\ell$ 的对偶约束取紧（$\sum_{e'\in S_\ell} y_{e'}=w_\ell$），将所有新取紧的集合指标加入 $I$。
 
 每步至少覆盖一个新元素且 $y$ 始终对偶可行，故至多 $|U|$ 步终止，输出可行覆盖 $I$。由于每个 $j\in I$ 均满足紧对偶等式 $w_j = \sum_{e\in S_j} y_e$，且每个元素 $e\in U$ 至多属于 $f$ 个子集 $S_j$，交换求和次序并应用 LP 弱对偶得
 \[

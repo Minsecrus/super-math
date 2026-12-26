@@ -38,7 +38,7 @@ $$
 
 给定正整数 $m$ 与基底 $b\ge 2$，将 $m$ 写成 $b$-进制，再将指数以及指数的指数递归写成 $b$-进制，称为 $m$ 的**遗传 $b$-进制表示**。定义 **Goodstein 序列** $G(m)$：$a_0=m$；若 $a_k>0$，把 $a_k$ 的遗传 $(k+2)$-进制表示中所有出现的底数 $k+2$ 替换为 $k+3$（得到基底提升数 $B_{k+2\to k+3}(a_k)$），再减 $1$ 得 $a_{k+1}$；到达 $0$ 则终止。
 
-尽管 $G(m)$ 在初期增长相当迅猛（例如 $G(4)$ 的峰值为天文数字），但**Goodstein 定理**断言：对每个 $m\in{\mathbb{N}}$，序列 $G(m)$ 必在有限步后归零。证明相当简明（习题 12.1）：将遗传 $(k+2)$-进制中的 $k+2$ 替换为序数 $\omega$ 得到序数 $\sigma_k(a_k)<\varepsilon_0$；提升基底不改变该序数，而减 $1$ 严格降低序数，由 $\varepsilon_0$ 良序性必在有限步抵达 $0$。
+尽管 $G(m)$ 在初期增长相当迅猛（例如 $G(4)$ 的峰值为天文数字），但**Goodstein 定理**断言：对每个 $m\in{\mathbb{N}}$，序列 $G(m)$ 必在有限步后归零。证明相当简明（习题 12.1）：将遗传 $(k+2)$-进制中的 $k+2$ 替换为序数 $\omega$ 得到序数 $\sigma_{k+2}(a_k)<\varepsilon_0$；提升基底不改变该序数，而减 $1$ 严格降低序数，由 $\varepsilon_0$ 良序性必在有限步抵达 $0$。
 
 然而 **Kirby–Paris 定理**（1982）证明：Goodstein 定理在 PA 中不可证（因它恰好等价于断言某个类似 $h_{\varepsilon_0}$ 的函数全定义，超出 PA 的可证全递归函数上界 $<f_{\varepsilon_0}$）。同理，**Paris–Harrington 定理**（1977）对有限 Ramsey 定理仅加一项“同色子集 $H$ 是*相对大的*（$|H|\ge\min H$）”条件，所得真算术句子 $\mathrm{PH}$ 仍可在 ZFC 中（由无限 Ramsey 定理与紧致性）轻松证出，却在 PA 中不可证——因为其 Skolem 见证函数增长率恰达 $f_{\varepsilon_0}$ 量级，甚至在 PA 上等价于 PA 的 $1$-相容性（$\Sigma^0_1$-可靠性）。
 
@@ -63,7 +63,7 @@ $$
 **证明.** 参见习题 12.5 的完整分情形归纳证明（分别处理 $\rho=0$ 真假原子消去、$\land/\lor$ 逆引理与 $\forall/\exists$ 逆引理）。 $\blacksquare$
 
 > [!IMPORTANT] 定理 12.2（Schütte $\omega$-切消与 Gentzen 定理）
-> 1. **单步切消**：若 $\vdash^\alpha_{\rho+1}\Gamma$，则 $\vdash^{\omega^\alpha}_\rho\Gamma$。从而迭代 $\rho$ 次得 $\vdash^{\omega_\rho(\alpha)}_0\Gamma$（其中 $\omega_0(\alpha)=\alpha,\,\omega_{k+1}(\alpha)=\omega^{\omega_k(\alpha)}$）。
+> 1. **单步切消**：若 $\vdash^\alpha_{\rho+1}\Gamma$，则 $\vdash^{\omega^\alpha}_\rho\Gamma$。从 $\vdash^\alpha_\rho\Gamma$ 出发，迭代 $\rho$ 次得 $\vdash^{\omega_\rho(\alpha)}_0\Gamma$（其中 $\omega_0(\alpha)=\alpha,\,\omega_{k+1}(\alpha)=\omega^{\omega_k(\alpha)}$）。
 > 2. **PA 嵌入**：若 $\mathrm{PA}\vdash\Gamma$，则存在有限自然数 $k, m<\omega$ 使 $\vdash^{\omega+k}_m\Gamma$（关键：任意数学归纳实例 $\varphi(0)\land\forall x\,(\varphi(x)\to\varphi(x+1))\to\forall x\,\varphi(x)$ 先按自然数 $n$ 用 $n$ 次割导出 $\varphi(\bar n)$，高度 $O(n)$，再用一次 $\omega$-规则汇合为高度 $\omega+O(1)$）。
 > 3. **Gentzen 相容性定理**：在 $\mathrm{PRA}+\mathrm{TI}(\varepsilon_0)$（至 $\varepsilon_0$ 的无量词超限归纳）中可证明 $\mathrm{Con}(\mathrm{PA})$。
 
@@ -95,7 +95,7 @@ $$
 
 ### 12.3.2 Kohlenbach 证明挖掘与亚稳态界
 
-**证明挖掘**（proof mining）将 Dialectica 解释推广至含抽象度量空间、Hilbert 空间与 Banach 空间的数学理论，核心在于提取**亚稳态**（metastability）的定量一致界。考虑 Hilbert 空间 $H$ 上压缩算子 $T$ 的平均遍历平均值 $A_N f \coloneqq \frac{1}{N}\sum_{n=0}^{N-1} T^n f$（回调卷三第 19 章）。von Neumann 平均遍历定理断言 $\{A_N f\}$ 是 Cauchy 列：
+**证明挖掘**（proof mining）将 Dialectica 解释推广至含抽象度量空间、Hilbert 空间与 Banach 空间的数学理论，核心在于提取**亚稳态**（metastability）的定量一致界。考虑 Hilbert 空间 $H$ 上线性压缩算子 $T$（$\|T\|\le1$） 的平均遍历平均值 $A_N f \coloneqq \frac{1}{N}\sum_{n=0}^{N-1} T^n f$（回调卷三第 19 章）。von Neumann 平均遍历定理断言 $\{A_N f\}$ 是 Cauchy 列：
 
 $$
 \forall\varepsilon>0\;\exists N\;\forall i,j\ge N,\quad \|A_i f - A_j f\| \le \varepsilon.
@@ -107,7 +107,14 @@ $$
 \forall\varepsilon>0\;\forall F:{\mathbb{N}}\to{\mathbb{N}}\;\exists N\le\Phi(\varepsilon, F, \|f\|)\;\forall i,j\in[N, F(N)],\quad \|A_i f - A_j f\| \le \varepsilon.
 $$
 
-Avigad–Gerhardy–Towsner（2010）利用证明挖掘证明了该界 $\Phi$ 完全*不依赖*空间维数与算子 $T$（仅取决于 $\|f\|/\varepsilon$ 与窗函数 $F$），其本质来源于：在 $L^2$ 空间中，平均算子投影范数的能量单调下降次数受 $O((\|f\|/\varepsilon)^2)$ 控制，因此在沿 $F$ 迭代足够多步（约 $O((\|f\|/\varepsilon)^2)$ 轮）后必至少落入一个稳定窗 $[N, F(N)]$。
+Avigad–Gerhardy–Towsner（2010）利用证明挖掘证明了该界 $\Phi$ 完全*不依赖*空间维数与算子 $T$（仅取决于 $\|f\|/\varepsilon$ 与窗函数 $F$），一个直接的能量估计如下。令 $B=\|f\|$，不妨令 $F(n)\ge n$。从 $x=f$、$d=0$ 开始，使 $x$ 始终为 $f,Tf,\dots,T^d f$ 的凸组合。取 $N=\max(1,\lceil 8dB/\varepsilon\rceil)$。因移位 $k$ 只改变平均和两端至多 $2k$ 项，$i\ge N$ 时有 $\|A_i x-A_i f\|\le 2dB/i\le\varepsilon/4$。若窗内有 $i,j$ 使 $\|A_i f-A_j f\|>\varepsilon$，则 $\|A_i x-A_j x\|>\varepsilon/2$。置 $x'=(A_i x+A_j x)/2$，由平行四边形恒等式得
+
+$$
+\|x'\|^2=\tfrac12(\|A_i x\|^2+\|A_j x\|^2)-\tfrac14\|A_i x-A_j x\|^2
+  <\|x\|^2-\varepsilon^2/16.
+$$
+
+以 $x'$ 代替 $x$，把 $d$ 更新为 $d+F(N)$。能量非负，故至多 $\lfloor16B^2/\varepsilon^2\rfloor$ 次更新后必有稳定窗，按上述递推取所有候选 $N$ 的最大值即可作为 $\Phi$。
 
 ## 12.4 代码：Goodstein 轨迹、快增长与亚稳态验证
 
@@ -171,11 +178,11 @@ v = np.array([0.6, 0.4, 0.5, 0.47])
 v /= np.linalg.norm(v)
 eps = 0.15
 max_N = 120
-avgs = [v.copy()]
+avgs = [None, v.copy()]  # avgs[n] is the mean of the first n iterates, starting at v
 s = v.copy()
-for n in range(1, 2 * max_N + 1):
+for n in range(2, 2 * max_N + 1):
     s = T @ s
-    avgs.append((avgs[-1] * n + s) / (n + 1))
+    avgs.append((avgs[-1] * (n - 1) + s) / n)
 
 found_N = None
 for N in range(1, max_N + 1):
@@ -200,4 +207,4 @@ $$
 
   （$A,B$ 无量词）的 Dialectica 范式，并说明每个见证泛函的依赖变量及类型签名。
 5. **12.5** **[挑战]**  完整证明降秩归约引理（引理 12.1）：设 $\mathrm{rk}(\varphi)=\rho$，若 $\vdash^\alpha_\rho\Gamma,\varphi$ 且 $\vdash^\beta_\rho\Delta,\neg\varphi$，则 $\vdash^{\alpha\#\beta}_\rho\Gamma,\Delta$（须严密处理 $\rho=0$ 原子文字、$\land/\lor$ 逆引理以及 $\forall/\exists$ 逆引理全部情形）。
-6. **12.6** **[编程]**  编写 Python 程序实现一个微型无量词/全称 $\omega$-证明树 AST（含真假文字、$\land,\lor,\omega,\exists$ 与 Cut 节点及序数高度标号，序数用 CNF 表示），实现单步降秩检查与高度变换 $\alpha\mapsto\omega^\alpha$ 验证器，并在一个含 $\mathrm{TI}(\omega^2)$ 阶梯割节点的示例树上校验切消后高度严格不超过 $\omega^\alpha$。
+6. **12.6** **[编程]**  编写 Python 程序实现一个微型无量词/全称 $\omega$-证明树 AST（含真假文字、$\land,\lor,\omega,\exists$ 与 Cut 节点及序数高度标号，序数用 CNF 表示），实现单步降秩检查与高度变换 $\alpha\mapsto\omega^\alpha$ 验证器，并在一个含 $\omega^2$ 阶梯高度标号与秩 $1$ 割节点的示例树上校验切消后高度严格不超过 $\omega^\alpha$。

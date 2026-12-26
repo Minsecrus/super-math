@@ -56,7 +56,7 @@ $$
 
 **证明.** (1) $p$ 的逆映射为 $q(y) = \bigl(\frac{2y}{1-\|y\|^2}, \frac{1+\|y\|^2}{1-\|y\|^2}\bigr)$。绕 $x_{n+1}$ 轴的 $\mathrm{O}(n)$ 旋转同时为 $\mathcal{I}^n$ 与 $\mathbb{D}^n$ 的等距并与 $p$ 交换，故只需在 $y = (r,0,\dots,0)$ 处验算 $\mathrm{d} q_y$：对 $r$ 求导得 $\partial_1 q = \frac{2}{(1-r^2)^2}(1+r^2,0,\dots,0,2r)$，其 Lorentz 范数平方为 $\frac{4}{(1-r^2)^4}((1+r^2)^2 - 4r^2) = \frac{4}{(1-r^2)^2}$；其余各列 $\partial_j q = \frac{2}{1-r^2}e_j$（$j=2,\dots,n$）互正交且范数平方均为 $\frac{4}{(1-r^2)^2}$，故 $q^*g_{\mathcal{I}} = g_{\mathbb{D}}$。对 $n=2$，令 $w = C(z) = i\frac{1+z}{1-z}$，有 $\operatorname{Im} w = \frac{1-|z|^2}{|1-z|^2}$ 且 $|\mathrm{d} w| = \frac{2|\mathrm{d} z|}{|1-z|^2}$，故 $\frac{|\mathrm{d} w|}{\operatorname{Im} w} = \frac{2|\mathrm{d} z|}{1-|z|^2}$，即 $C$ 为等距。
 
-(2) 设 $W = \operatorname{span}\{p,v\} \subset {\mathbb{R}}^{n+1}$。关于 $W$ 的 Lorentz 反射 $r_W$（在 $W$ 上为恒等，在 $W^\perp$ 上为 $-\mathrm{id}$）属于 $\mathrm{O}^+(n,1)$，固定 $p$ 与 $v$，因此固定测地线 $\gamma$，迫使 $\gamma$ 落在 $W \cap \mathcal{I}^n$ 中。直接验算 $\alpha(t) = \cosh(t)p + \sinh(t)v$ 满足 $\langle\alpha,\alpha\rangle_L = -\cosh^2 t + \sinh^2 t = -1$ 与 $\langle\alpha',\alpha'\rangle_L = -\sinh^2 t + \cosh^2 t = 1$，故 $\gamma = \alpha$。设 $\gamma(t)=q$（$t=d(p,q)$），与 $p$ 做 Lorentz 内积即得 $\langle p,q\rangle_L = -\cosh t$。在 $\mathbb{D}^2$ 中，将 $z_1$ 用保圆盘 Möbius 变换 $w(z) = \frac{z-z_1}{1-\bar z_1 z}$ 映至 $0$，则 $z_2$ 映至 $r = \left|\frac{z_1-z_2}{1-\bar z_1 z_2}\right|$，沿实轴积分 $\int_0^r \frac{2\,\mathrm{d} s}{1-s^2} = 2\operatorname{artanh} r$ 即得 (13.1)。
+(2) 设 $W = \operatorname{span}\{p,v\} \subset {\mathbb{R}}^{n+1}$。关于 $W$ 的 Lorentz 反射 $r_W$（在 $W$ 上为恒等，在 $W^\perp$ 上为 $-\mathrm{id}$）属于 $\mathrm{O}^+(n,1)$，固定 $p$ 与 $v$，因此固定测地线 $\gamma$，迫使 $\gamma$ 落在 $W \cap \mathcal{I}^n$ 中。直接验算 $\alpha(t) = \cosh(t)p + \sinh(t)v$ 满足 $\langle\alpha,\alpha\rangle_L = -\cosh^2 t + \sinh^2 t = -1$ 与 $\langle\alpha',\alpha'\rangle_L = -\sinh^2 t + \cosh^2 t = 1$，故 $\gamma = \alpha$。设 $\gamma(t)=q$（$t=d(p,q)$），与 $p$ 做 Lorentz 内积即得 $\langle p,q\rangle_L = -\cosh t$。在 $\mathbb{D}^2$ 中，将 $z_1$ 用保圆盘 Möbius 变换 $w(z) = \frac{z-z_1}{1-\bar z_1 z}$ 映至 $0$，再作绕原点的旋转，使 $z_2$ 映至 $r = \left|\frac{z_1-z_2}{1-\bar z_1 z_2}\right|$，沿实轴积分 $\int_0^r \frac{2\,\mathrm{d} s}{1-s^2} = 2\operatorname{artanh} r$ 即得 (13.1)。
 
 (3) 显然 $\mathrm{O}^+(n,1) \subseteq \operatorname{Isom}(\mathcal{I}^n)$。反之，任何等距由某点 $x$ 处的值及切空间线性等距唯一决定；由于 $\mathrm{O}^+(n,1)$ 传递作用于 $\mathcal{I}^n$（用双曲旋转将 $x$ 映至 $e_{n+1}$）且 $e_{n+1}$ 的稳定子恰为 $\mathrm{O}(n)\times\{1\}$，故 $\operatorname{Isom}(\mathcal{I}^n) = \mathrm{O}^+(n,1)$。在 $\mathcal{U}^2$ 上，任取 $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}_2({\mathbb{R}})$，分式线性变换 $w \mapsto \frac{aw+b}{cw+d}$ 满足 $\operatorname{Im}\bigl(\frac{aw+b}{cw+d}\bigr) = \frac{\operatorname{Im} w}{|cw+d|^2}$ 与 $|\mathrm{d}(\frac{aw+b}{cw+d})| = \frac{|\mathrm{d} w|}{|cw+d|^2}$，故保 $\frac{|\mathrm{d} w|}{\operatorname{Im} w}$ 与定向，核为 $\{\pm I\}$；由 $\mathrm{PSL}_2({\mathbb{R}})$ 在单位切丛 $T^1\mathcal{U}^2$ 上自由传递作用知其穷尽 $\operatorname{Isom}^+({\mathbb{H}}^2)$。对 ${\mathbb{H}}^3$，把 $\mathcal{U}^3$ 视作四元数子集 $\{z + t\mathbf{j} \mid z\in{\mathbb{C}},\; t>0\}$，$\mathrm{SL}_2({\mathbb{C}})$ 通过 $q \mapsto (aq+b)(cq+d)^{-1}$ 保定向等距作用（在无穷远球面 $\partial{\mathbb{H}}^3 = \widehat{{\mathbb{C}}}$ 上化为标准 Möbius 变换），核亦为 $\{\pm I\}$，从而 $\operatorname{Isom}^+({\mathbb{H}}^3) \cong \mathrm{PSL}_2({\mathbb{C}})$。 $\blacksquare$
 
@@ -84,7 +84,7 @@ $$
 \mathcal{T}(\Sigma_g) \xrightarrow{\;\sim\;} ({\mathbb{R}}_{>0})^{3g-3} \times {\mathbb{R}}^{3g-3} \cong {\mathbb{R}}^{6g-6}.
 $$
 
-沿一条本质简单闭曲线 $\alpha \subset \Sigma_g$ 取环形邻域 $A \cong S^1 \times [0,1]$，在 $A$ 上施作扭转 $(\theta, t) \mapsto (\theta + 2\pi t, t)$ 而在外部保持恒等，所得保定向微分同胚的同痕类称为沿 $\alpha$ 的 **Dehn 扭转**（Dehn twist），记作 $T_\alpha \in \mathrm{MCG}(\Sigma_g)$。若两条简单闭曲线的几何交数 $i(\alpha,\beta)=0$，则 $T_\alpha T_\beta = T_\beta T_\alpha$；若 $i(\alpha,\beta)=1$，则满足辫关系 $T_\alpha T_\beta T_\alpha = T_\beta T_\alpha T_\beta$。进一步，$\mathrm{MCG}(\Sigma_g)$ 在一维同调上保持代数交截辛形式，诱导满同态 $\Psi: \mathrm{MCG}(\Sigma_g) \twoheadrightarrow \mathrm{Sp}(2g,{\mathbb{Z}})$，其核称为 **Torelli 群**（Torelli group）。映射类群的代数生成结构与元素动力分类由以下两项基本定理刻画：
+沿一条本质简单闭曲线 $\alpha \subset \Sigma_g$ 取环形邻域 $A \cong S^1 \times [0,1]$，在 $A$ 上施作扭转 $(\theta, t) \mapsto (\theta + 2\pi\rho(t), t)$，其中 $\rho$ 为光滑递增过渡函数，在两端附近分别恒为 $0,1$，而在外部保持恒等，所得保定向微分同胚的同痕类称为沿 $\alpha$ 的 **Dehn 扭转**（Dehn twist），记作 $T_\alpha \in \mathrm{MCG}(\Sigma_g)$。若两条简单闭曲线的几何交数 $i(\alpha,\beta)=0$，则 $T_\alpha T_\beta = T_\beta T_\alpha$；若 $i(\alpha,\beta)=1$，则满足辫关系 $T_\alpha T_\beta T_\alpha = T_\beta T_\alpha T_\beta$。进一步，$\mathrm{MCG}(\Sigma_g)$ 在一维同调上保持代数交截辛形式，诱导满同态 $\Psi: \mathrm{MCG}(\Sigma_g) \twoheadrightarrow \mathrm{Sp}(2g,{\mathbb{Z}})$，其核称为 **Torelli 群**（Torelli group）。映射类群的代数生成结构与元素动力分类由以下两项基本定理刻画：
 
 > [!IMPORTANT] 定理 13.6（Dehn–Lickorish 有限生成与 Nielsen–Thurston 分类定理）
 > 设 $\Sigma_g$ 为亏格 $g \ge 2$ 的闭可定向曲面。
@@ -268,9 +268,9 @@ $$
 > 设 $K \subset S^3$ 为定向纽结。
 >
 > 1. $K$ 的一个 **Seifert 曲面**（Seifert surface）是嵌入在 $S^3$ 中的紧连通可定向曲面 $\Sigma$，其带诱导定向的边界恰为 $\partial \Sigma = K$。所有 Seifert 曲面的最小亏格称为 $K$ 的**纽结亏格**（knot genus）：$g(K) \coloneqq \min\{g(\Sigma)\}$（显然 $g(K)=0 \iff K$ 为平凡结）。
-> 2. 选取 $\Sigma$ 的双侧法向量场，将任意闭曲线 $y \subset \Sigma$ 沿正法方向微小推移至 $\Sigma$ 外得 $y^+$。定义 **Seifert 双线性型** $\theta: H_1(\Sigma;{\mathbb{Z}}) \times H_1(\Sigma;{\mathbb{Z}}) \to {\mathbb{Z}}$ 为环绕数 $\theta(x, y) \coloneqq \operatorname{lk}(x, y^+)$。对 $H_1(\Sigma;{\mathbb{Z}}) \cong {\mathbb{Z}}^{2g}$ 的一组基 $\{a_1,\dots,a_{2g}\}$，矩阵 $V_{ij} \coloneqq \theta(a_i, a_j)$ 称为 **Seifert 矩阵**（Seifert matrix）。
+> 2. 选取 $\Sigma$ 的双侧法向量场，将任意闭曲线 $x \subset \Sigma$ 沿正法方向微小推移至 $\Sigma$ 外得 $x^+$。定义 **Seifert 双线性型** $\theta: H_1(\Sigma;{\mathbb{Z}}) \times H_1(\Sigma;{\mathbb{Z}}) \to {\mathbb{Z}}$ 为环绕数 $\theta(x, y) \coloneqq \operatorname{lk}(x^+, y)$。对 $H_1(\Sigma;{\mathbb{Z}}) \cong {\mathbb{Z}}^{2g}$ 的一组基 $\{a_1,\dots,a_{2g}\}$，矩阵 $V_{ij} \coloneqq \theta(a_i, a_j)$ 称为 **Seifert 矩阵**（Seifert matrix）。
 
-任意定向纽结皆存在 Seifert 曲面（**Seifert 算法**：将定向投影图 $D$ 的全部交叉按定向平滑拆解为若干互不相交的 Seifert 圆周，为每个圆周张起互不相交的圆盘并按嵌套次序在高度上错开，再在原交叉处用半扭带连接相邻圆盘即得可定向曲面 $\Sigma$）。由于 $a_i$ 与 $a_j^+ - a_j^-$ 在 $S^3\setminus\Sigma$ 中恰围出沿 $\Sigma$ 穿过 $a_j$ 的薄带，故 $V_{ij} - V_{ji} = \operatorname{lk}(a_i, a_j^+) - \operatorname{lk}(a_i, a_j^-) = a_i \cdot_{\Sigma} a_j$ 恰为 $\Sigma$ 上的幺模辛交截矩阵（行列式为 $1$）。
+任意定向纽结皆存在 Seifert 曲面（**Seifert 算法**：将定向投影图 $D$ 的全部交叉按定向平滑拆解为若干互不相交的 Seifert 圆周，为每个圆周张起互不相交的圆盘并按嵌套次序在高度上错开，再在原交叉处用半扭带连接相邻圆盘即得可定向曲面 $\Sigma$）。从负侧的 $a_i^-$ 推至正侧的 $a_i^+$ 所扫过的有向薄带以 $a_i^+-a_i^-$ 为边界，它与 $a_j$ 的交数正是 $a_i\cdot_\Sigma a_j$。又 $\operatorname{lk}(a_j^+,a_i)=\operatorname{lk}(a_i^-,a_j)$，故 $V_{ij}-V_{ji}=\operatorname{lk}(a_i^+,a_j)-\operatorname{lk}(a_i^-,a_j)=a_i\cdot_\Sigma a_j$，即 $V-V^\top$ 恰为 $\Sigma$ 上的幺模辛交截矩阵（行列式为 $1$）。
 
 > [!IMPORTANT] 定理 13.13（Seifert 矩阵计算 Alexander 多项式与亏格下界）
 > 设 $V$ 为定向纽结 $K \subset S^3$ 对应亏格 $g$ 的 Seifert 曲面的 $2g\times 2g$ 阶 Seifert 矩阵。则 Conway 规范化的 Alexander 多项式满足
@@ -329,7 +329,7 @@ S_{\mathrm{CS}}(A) \coloneqq \frac{k}{4\pi}\int_Y \operatorname{tr}\!\left(A\wed
   \qquad k\in{\mathbb{Z}}. \tag{13.7}
 $$
 
-形式上，对带标架链环 $L\subset Y$ 插入 Wilson 圈观测量 $\operatorname{tr}_R\operatorname{P}\exp\oint_L A$ 的路径积分在单位根 $q = e^{2\pi i/(k+2)}$ 处精确重现着色 Jones 多项式；数学上，这一结构由利用量子群 $U_q({\mathfrak{sl}}_2)$（卷四第 15 章）模张量范畴与链环 Dehn 手术构造的 **Witten–Reshetikhin–Turaev（WRT）不变量** $\tau_r(Y)$ 严格实现，进而构成一套 $(2+1)$ 维 **拓扑量子场论**（TQFT）：按 Atiyah 公理，它为每个闭定向曲面 $\Sigma_g$ 指派有限维复 Hilbert 空间 $Z(\Sigma_g)$，为配边 $W:\Sigma_0\to\Sigma_1$ 指派线性算子 $Z(W):Z(\Sigma_0)\to Z(\Sigma_1)$，并将无交并映为张量积、将沿边界粘合映为算子复合。
+形式上，取 $k>0$，对 $S^3$ 中的带标架链环 $L=\bigsqcup_j K_j$，为各分支选取容许的表示 $R_j$，插入 Wilson 圈观测量 $\prod_j\operatorname{tr}_{R_j}\operatorname{P}\exp\oint_{K_j} A$。经相应的标架修正与规范化，路径积分在单位根 $q = e^{2\pi i/(k+2)}$ 处重现着色 Jones 多项式；数学上，这一结构由利用量子群 $U_q({\mathfrak{sl}}_2)$（卷四第 15 章）模张量范畴与链环 Dehn 手术构造的 **Witten–Reshetikhin–Turaev（WRT）不变量** $\tau_r(Y)$ 严格实现，进而构成一套 $(2+1)$ 维 **拓扑量子场论**（TQFT）：按 Atiyah 公理，它为每个闭定向曲面 $\Sigma_g$ 指派有限维复 Hilbert 空间 $Z(\Sigma_g)$，为配边 $W:\Sigma_0\to\Sigma_1$ 指派线性算子 $Z(W):Z(\Sigma_0)\to Z(\Sigma_1)$，并将无交并映为张量积、将沿边界粘合映为算子复合。
 
 ## 13.3 三维流形拓扑与四维流形光滑结构
 
@@ -363,7 +363,7 @@ $$
 | --- | --- | --- |
 | $S^3$ | 各向同性，$K=+1$ | $S^3, L(p,q), {\mathbb{RP}}^3$，Poincaré 同调球 |
 | ${\mathbb{R}}^3$ | 各向同性，$K=0$ | $T^3$ 及另外 $5$ 个闭平坦定向 $3$-流形 |
-| ${\mathbb{H}}^3$ | 各向同性，$K=-1$ | 绝大多数纽结补（如 $4_1$）的 Dehn 填充 |
+| ${\mathbb{H}}^3$ | 各向同性，$K=-1$ | 双曲纽结补（如 $4_1$）除有限个斜率外的 Dehn 填充 |
 | $S^2\times{\mathbb{R}}$ | Seifert（$\chi>0,e=0$） | $S^1\times S^2$，${\mathbb{RP}}^3\#{\mathbb{RP}}^3$ |
 | ${\mathbb{H}}^2\times{\mathbb{R}}$ | Seifert（$\chi<0,e=0$） | $\Sigma_g \times S^1$（$g\ge 2$） |
 | $\widetilde{\mathrm{SL}_2({\mathbb{R}})}$ | Seifert（$\chi<0,e\neq 0$） | 单位切丛 $T^1\Sigma_g$（$g\ge 2$） |
@@ -371,7 +371,7 @@ $$
 | $\mathrm{Sol}$ | 非 Seifert（Anosov 丛） | $\|\operatorname{tr} A\|>2$ 的 $T^2$ 映射环面 $M_A$ |
 
 > [!IMPORTANT] 定理 13.18（Thurston–Perelman 几何化定理）
-> 任意闭定向三维流形 $M$ 经 Kneser–Milnor 素分解为素直和项 $P_1 \# \dots \# P_m$ 后，每个非不可约素项 $S^1\times S^2$ 自带 $S^2\times{\mathbb{R}}$ 几何，而每个不可约素项 $P$ 均容许典范的**几何分解**：当 $P$ 为闭 $\mathrm{Sol}$ 流形——即 Anosov 环面丛或两份 Klein 瓶上可定向扭曲 $I$-丛沿边界环面经 Anosov 映射粘合而成的非 Seifert 流形——时，无需沿 JSJ 环面切开即整体容许闭 $\mathrm{Sol}$ 几何；对其余不可约素项，取其极小 JSJ 环面族，并将其中任何同胚于 Klein 瓶上可定向扭曲 $I$-丛之块的边界环面替换为其核心单侧 Klein 瓶，则沿该曲面族切开所得的每一内部块均容许有限体积的完备局部齐性度量，其模型恰为上述八大三维几何之一。特别地，若 $M$ 闭且单连通，则它不含不可压缩环面与单侧 Klein 瓶，也不容许基本群无限的几何模型，因而只能容许 $S^3$ 几何，从而 $M \cong S^3$，这便是 Poincaré 猜想。
+> 任意闭定向三维流形 $M$ 经 Kneser–Milnor 素分解为素直和项 $P_1 \# \dots \# P_m$ 后，每个非不可约素项 $S^1\times S^2$ 自带 $S^2\times{\mathbb{R}}$ 几何，而每个不可约素项 $P$ 均容许典范的**几何分解**：当 $P$ 为闭 $\mathrm{Sol}$ 流形——即 Anosov 环面丛或由两份 Klein 瓶上可定向扭曲 $I$-丛沿边界粘合、且相应二重覆叠为 Anosov 环面丛的流形——时，无需沿 JSJ 环面切开即整体容许闭 $\mathrm{Sol}$ 几何；对其余不可约素项，取其极小 JSJ 环面族，并将其中任何同胚于 Klein 瓶上可定向扭曲 $I$-丛之块的边界环面替换为其核心单侧 Klein 瓶，则沿该曲面族切开所得的每一内部块均容许有限体积的完备局部齐性度量，其模型恰为上述八大三维几何之一。特别地，若 $M$ 闭且单连通，则由基本群的自由积分解，各素项也都单连通，故不含不可压缩环面或单侧 Klein 瓶。八种模型中只有 $S^3$ 紧致，故每一素项均同胚于 $S^3$，从而 $M \cong S^3$，这便是 Poincaré 猜想。
 
 如第 6 章所述，几何化定理的完备证明由带手术的 Ricci 流 $\partial_t g = -2\operatorname{Ric}$ 与 Perelman 熵泛函实现。在八大几何中，双曲几何 ${\mathbb{H}}^3$ 占据主体地位，并呈现出二维所不具备的刚性：
 
@@ -386,7 +386,7 @@ $$
 x(\alpha) \coloneqq \min\bigl\{\chi_-(S) \mid S \subset Y\text{ 真嵌入可定向曲面},\; [S] = \alpha\bigr\}, \tag{13.8}
 $$
 
-按齐次性与连续性延拓至实向量空间 $H_2(Y,\partial Y;{\mathbb{R}})$，即得 **Thurston 范数**（Thurston norm，严格而言为半范数，在环面与球面类上取零）。对非平凡纽结补 $Y_K = S^3\setminus\operatorname{int}N(K)$，$H_2(Y_K,\partial Y_K;{\mathbb{Z}}) \cong {\mathbb{Z}}$ 由极小亏格 Seifert 曲面生成，此时 $x([\Sigma]) = 2g(K)-1$。Thurston 证明单位球 $B_x = \{\alpha \mid x(\alpha)\le 1\}$ 是具有有理顶点的有限凸多面体，且 $Y$ 在 $S^1$ 上的全部纤维化（其纤维 $F$ 定义类 $[F] \in H_2(Y,\partial Y;{\mathbb{Z}})$）恰好对应于 $\partial B_x$ 上某些顶维面（称为**纤维化面**）所张开的开锥中的全部本原整格点。
+按齐次性与连续性延拓至实向量空间 $H_2(Y,\partial Y;{\mathbb{R}})$，即得 **Thurston 范数**（Thurston norm，严格而言为半范数，在环面与球面类上取零）。对非平凡纽结补 $Y_K = S^3\setminus\operatorname{int}N(K)$，$H_2(Y_K,\partial Y_K;{\mathbb{Z}}) \cong {\mathbb{Z}}$ 由极小亏格 Seifert 曲面生成，此时 $x([\Sigma]) = 2g(K)-1$。Thurston 证明单位球 $B_x = \{\alpha \mid x(\alpha)\le 1\}$ 由有限个有理线性不等式给出；若半范数有非零核，单位球沿核方向无界。对紧连通定向不可约三维流形 $Y$（边界为空或由环面组成），当 $x$ 为范数时，$\partial B_x$ 上某些顶维面的相对内部张成的开锥称为**纤维化锥**。一个本原整格点是某个 $Y\to S^1$ 纤维化的连通纤维类，当且仅当它落在这些锥中。
 
 另一方面，对带环面尖点的有限体积双曲三维流形施作 Dehn 填充，几乎所有斜率都会产出新的闭双曲三维流形：
 
@@ -399,7 +399,7 @@ $$
 >
 > 且当 $\min_i(|p_i|+|q_i|) \to \infty$ 时 $\operatorname{Vol}\bigl(M(p_1/q_1,\dots,p_k/q_k)\bigr) \to \operatorname{Vol}(M)$。
 
-其证明核心是在复双曲结构形变空间（$\mathrm{PSL}_2({\mathbb{C}})$ 完整表示簇）上分析尖点完整元的对数参数，将复二维邻域内的 Dehn 填充完备化条件化归为复解析隐函数定理。例如，$8$ 字结补空间 $S^3\setminus 4_1$ 可由两个正理想双曲四面体粘合而成（$\operatorname{Vol}(S^3\setminus 4_1) = 6\Lambda(\pi/3) \approx 2.02988$），在全部无穷多个 Dehn 填充斜率中仅有 $10$ 个例外斜率非双曲，其余全部给出闭双曲三维流形。由此亦见三维双曲流形的体积谱在 ${\mathbb{R}}_{>0}$ 中构成良序集（序型为 $\omega^\omega$），每个尖点体积皆为下方闭流形体积的聚点。
+其证明核心是在完备双曲结构附近，以各尖点经、纬圈的完整变换的对数参数描述形变。每个尖点贡献一个独立复参数，联立各尖点的 Dehn 填充方程即可研究新度量的完备性。例如，$8$ 字结补空间 $S^3\setminus 4_1$ 可由两个正理想双曲四面体粘合而成（$\operatorname{Vol}(S^3\setminus 4_1) = 6\Lambda(\pi/3) \approx 2.02988$），在全部无穷多个 Dehn 填充斜率中仅有 $10$ 个例外斜率非双曲，其余全部给出闭双曲三维流形。填充定理说明每个尖点流形的体积都是闭流形体积从下方逼近的聚点。更深的 J{\o}rgensen–Thurston 定理表明，有限体积双曲三维流形的体积谱在 ${\mathbb{R}}_{>0}$ 中构成良序集，序型为 $\omega^\omega$。
 
 ### 13.3.3 Heegaard Floer 同调与纽结 Floer 同调
 
@@ -424,9 +424,9 @@ $$
 >     \#\widehat{\mathcal{M}}(\phi)\,\mathbf{y} \pmod 2, \tag{13.9}
 > $$
 >
->   其中 $\pi_2(\mathbf{x},\mathbf{y})$ 为以 $\mathbf{x},\mathbf{y}$ 为顶点、上下边界分落 ${\mathbb{T}}_\alpha,{\mathbb{T}}_\beta$ 的 Whitney 圆盘同伦类，$\mu(\phi)$ 为 Maslov 指标，$n_z(\phi) \coloneqq \phi \cdot V_z \ge 0$ 为与 $V_z$ 的代数交数，$\widehat{\mathcal{M}}(\phi) = \mathcal{M}(\phi)/{\mathbb{R}}$ 为伪全纯圆盘模空间商去自同构平移。
+>   其中 $\pi_2(\mathbf{x},\mathbf{y})$ 为以 $\mathbf{x},\mathbf{y}$ 为顶点、上下边界分落 ${\mathbb{T}}_\alpha,{\mathbb{T}}_\beta$ 的 Whitney 圆盘同伦类，$\mu(\phi)$ 为 Maslov 指标，$n_z(\phi) \coloneqq \phi \cdot V_z$ 为与 $V_z$ 的代数交数（若 $\phi$ 有伪全纯代表，则由交点正性知 $n_z(\phi)\ge 0$），$\widehat{\mathcal{M}}(\phi) = \mathcal{M}(\phi)/{\mathbb{R}}$ 为伪全纯圆盘模空间商去自同构平移。
 
-类似地，若不强加 $n_z(\phi)=0$ 而在 $\mathbb{F}_2[U]$-模（$\deg U = -2$）上以 $U^{n_z(\phi)}$ 加权计数，便得链复形 $CF^-$（及其局部化 $CF^\infty$ 与商复形 $CF^+$），它们经短正合列 $0\to CF^-\xrightarrow{\cdot U} CF^-\to\widehat{CF}\to 0$ 与 $\widehat{CF}$ 紧密耦合。每个交点 $\mathbf{x}\in{\mathbb{T}}_\alpha\cap{\mathbb{T}}_\beta$ 自然诱导出 $Y$ 上的一个 $\mathrm{Spin}^c$ 结构 $\mathfrak{s}_z(\mathbf{x})\in\mathrm{Spin}^c(Y)$（由关联的无零点向量场同伦类给出，参见第 16 章），且相连圆盘保持 $\mathrm{Spin}^c$ 结构不变，故链复形按 $\mathrm{Spin}^c(Y)$ 直和分解。
+类似地，若不强加 $n_z(\phi)=0$ 而在 $\mathbb{F}_2[U]$-模（$\deg U = -2$）上以 $U^{n_z(\phi)}$ 加权计数，便得链复形 $CF^-$（及其局部化 $CF^\infty$ 与商复形 $CF^+$），它们经短正合列 $0\to CF^-\xrightarrow{\cdot U} CF^-\to\widehat{CF}\to 0$ 与 $\widehat{CF}$ 紧密耦合。每个交点 $\mathbf{x}\in{\mathbb{T}}_\alpha\cap{\mathbb{T}}_\beta$ 自然诱导出 $Y$ 上的一个 $\mathrm{Spin}^c$ 结构 $\mathfrak{s}_z(\mathbf{x})\in\mathrm{Spin}^c(Y)$（由关联的无零点向量场在去掉一个小球后的同伦类给出，参见第 16 章），且相连圆盘保持 $\mathrm{Spin}^c$ 结构不变，故链复形按 $\mathrm{Spin}^c(Y)$ 直和分解。
 
 > [!IMPORTANT] 定理 13.22（Heegaard Floer 同调拓扑不变性（Ozsváth–Szabó））
 > 式 (13.9) 满足 $\partial^2 = 0$，其同调群
@@ -440,9 +440,9 @@ $$
 >
 > 1. 当 $Y$ 为有理同调球面（$b_1(Y)=0$）时，对每个 $\mathfrak{s}\in\mathrm{Spin}^c(Y)$ 有 $\chi(\widehat{HF}(Y,\mathfrak{s})) = \pm 1$，从而恒有维数下界 $\dim_{\mathbb{F}_2}\widehat{HF}(Y) \ge |H_1(Y;{\mathbb{Z}})|$。取等号的三维流形称为 **L-空间**（L-space），包括 $S^3$（$\widehat{HF}(S^3)\cong\mathbb{F}_2$）及全部透镜空间 $L(p,q)$（$\widehat{HF}(L(p,q))\cong\mathbb{F}_2^p$，由例 13.17 亏格 $1$ 图上 $\alpha\cap\beta$ 恰有 $p$ 个交点且无有效圆盘直接读出）；
 > 2. 对 $S^1\times S^2$，取亏格 $1$ 容许图（$\beta$ 经轻微哈密顿扰动与 $\alpha$ 交于两点，两道大圆盘模 $2$ 抵消）得 $\widehat{HF}(S^1\times S^2) \cong \mathbb{F}_2\oplus\mathbb{F}_2$；
-> 3. 四维光滑配边 $W:Y_0\to Y_1$ 诱导同调间的函子映射 $F_{W,\mathfrak{s}}: HF^\circ(Y_0,\mathfrak{s}|_{Y_0}) \to HF^\circ(Y_1,\mathfrak{s}|_{Y_1})$，进而产出与 Seiberg–Witten 不变量等价的闭四维流形混合不变量。
+> 3. 四维光滑配边 $W:Y_0\to Y_1$ 诱导同调间的函子映射 $F_{W,\mathfrak{s}}: HF^\circ(Y_0,\mathfrak{s}|_{Y_0}) \to HF^\circ(Y_1,\mathfrak{s}|_{Y_1})$，借此可对 $b_2^+(X)>1$ 的闭定向光滑四维流形 $X$ 构造与 Seiberg–Witten 不变量相对应的 Ozsváth–Szabó 混合不变量。
 
-在 Heegaard 图上再添入第二个基点 $w$，使 $\Sigma_g \setminus (\alpha\cup\beta)$ 中在 $H_1$ 内连接 $w$ 至 $z$、在 $H_2$ 内连接 $z$ 至 $w$ 的两条弧拼接成零同调纽结 $K \subset Y$，即得**双基点 Heegaard 图** $(\Sigma_g, \alpha, \beta, w, z)$。特别地对 $K\subset S^3$，在交点生成空间 $\widehat{CFK}(\Sigma_g,\alpha,\beta,w,z)$ 上保留同时避开两基点除子的圆盘（$n_w(\phi)=n_z(\phi)=0$）定义微分，并为每个交点赋予绝对**Maslov 分次**（同调分次）$m(\mathbf{x})\in{\mathbb{Z}}$ 与**Alexander 分次** $a(\mathbf{x})\in{\mathbb{Z}}$（相对差满足 $a(\mathbf{x})-a(\mathbf{y}) = n_z(\phi) - n_w(\phi)$，整体由对称性规范化），其同调记为双分次向量空间
+在 Heegaard 图上再添入第二个基点 $w$，在 $\Sigma_g\setminus\bigcup_i\alpha_i$ 中从 $w$ 向 $z$ 作弧，在 $\Sigma_g\setminus\bigcup_j\beta_j$ 中从 $z$ 向 $w$ 作弧。将两弧内部依次推入 $H_1,H_2$，使它们拼接成零同调纽结 $K \subset Y$，即得**双基点 Heegaard 图** $(\Sigma_g, \alpha, \beta, w, z)$。特别地对 $K\subset S^3$，在交点生成空间 $\widehat{CFK}(\Sigma_g,\alpha,\beta,w,z)$ 上保留同时避开两基点除子的圆盘（$n_w(\phi)=n_z(\phi)=0$）定义微分，并为每个交点赋予绝对**Maslov 分次**（同调分次）$m(\mathbf{x})\in{\mathbb{Z}}$ 与**Alexander 分次** $a(\mathbf{x})\in{\mathbb{Z}}$（相对差满足 $a(\mathbf{x})-a(\mathbf{y}) = n_z(\phi) - n_w(\phi)$，整体由对称性规范化），其同调记为双分次向量空间
 
 $$
 \widehat{HFK}(S^3, K) = \bigoplus_{m,a\in{\mathbb{Z}}} \widehat{HFK}_m(S^3, K, a),
@@ -498,7 +498,7 @@ $$
 > 1. **（Freedman）** 任意对称幺模双线性型 $Q$ 均可实现为某单连通闭拓扑 $4$-流形 $M$ 的交截形式；若 $Q$ 为偶型，则 $M$ 在同胚意义下唯一（若为奇型，至多有两种以 Kirby–Siebenmann 不变量区分的同胚类）。特别地，存在单连通闭拓扑 $4$-流形 $M_{E_8}$ 满足 $Q_{M_{E_8}} = E_8$；它不可光滑化（Rokhlin 定理：交截形式为偶型的光滑单连通闭 $4$-流形符号差被 $16$ 整除，而 $E_8$ 的符号差为 $8$）。
 > 2. **（Donaldson）** 若单连通闭**光滑** $4$-流形 $M$ 的交截形式 $Q_M$ 正定（或负定），则 $Q_M$ 在 ${\mathbb{Z}}$ 上必可对角化为 $+I$（或 $-I$）。
 
-Donaldson 的证明开创了规范场拓扑：不妨设 $Q_M$ 负定（正定情形反转定向即可），在 $M$ 上 $c_2 = 1$ 的主 $\mathrm{SU}(2)$-丛上考察反自对偶（ASD）Yang–Mills 方程 $F_A^+ = 0$（见第 15 章）的模空间 $\mathcal{M}_{\mathrm{ASD}}$。$b_2^+ = 0$ 保证除可约联络外模空间是光滑 $5$ 维流形，其一端为 $M$ 本身，可约联络（与满足 $e^2 = -1$ 的类对 $\pm e$ 一一对应）处的锥点截面为反定向的 $\overline{{\mathbb{CP}}^2}$；于是 $M$ 与若干 $\overline{{\mathbb{CP}}^2}$ 拷贝配边，比较符号差即知这样的类对恰有 $\operatorname{rank} Q_M$ 个，从而 $Q_M$ 必可对角化为 $-I$。由此立即得到两条重要推论：其一，Freedman 构造的 $E_8$ 拓扑 $4$-流形**不存在任何光滑结构**；其二，结合 $K3$ 曲面与 Freedman 的拓扑 $h$-配边定理，可构造出与标准 ${\mathbb{R}}^4$ 同胚但**互不微分同胚**的**怪异 ${\mathbb{R}}^4$**（且有不可数多个），而对所有 $n \neq 4$，${\mathbb{R}}^n$ 的光滑结构唯一。
+Donaldson 的证明开创了规范场拓扑：不妨设 $Q_M$ 负定（正定情形反转定向即可），在 $M$ 上 $c_2 = 1$ 的主 $\mathrm{SU}(2)$-丛上考察反自对偶（ASD）Yang–Mills 方程 $F_A^+ = 0$（见第 15 章）的模空间 $\mathcal{M}_{\mathrm{ASD}}$。由于 $b_2^+ = 0$，指标公式给出期望维数 $5$。选取一般位置的度规后，模空间的不可约部分是光滑 $5$ 维流形，其一端为 $M$ 本身，可约联络（与满足 $e^2 = -1$ 的类对 $\pm e$ 一一对应）处的锥点截面为反定向的 $\overline{{\mathbb{CP}}^2}$；于是 $M$ 与若干 $\overline{{\mathbb{CP}}^2}$ 拷贝配边，比较符号差即知这样的类对恰有 $\operatorname{rank} Q_M$ 个，从而 $Q_M$ 必可对角化为 $-I$。由此立即得到两条重要推论：其一，Freedman 构造的 $E_8$ 拓扑 $4$-流形**不存在任何光滑结构**；其二，结合 $K3$ 曲面与 Freedman 的拓扑 $h$-配边定理，可构造出与标准 ${\mathbb{R}}^4$ 同胚但**互不微分同胚**的**怪异 ${\mathbb{R}}^4$**（且有不可数多个），而对所有 $n \neq 4$，${\mathbb{R}}^n$ 的光滑结构唯一。
 
 20 世纪 90 年代，Seiberg–Witten 方程用阿贝尔 $\mathrm{U}(1)$ 规范场与 $\mathrm{Spin}^c$ 旋量场大幅简化了四维光滑不变量理论（旋量与 $\mathrm{Spin}^c$ 结构详述见第 16 章）。设 $(M,g)$ 为定向闭黎曼 $4$-流形，配备 $\mathrm{Spin}^c$ 结构 $\mathfrak{s}$，其行列式复线丛为 $L$、正手性旋量丛为 $W^+$。对 $L$ 上的 $\mathrm{U}(1)$-联络 $A$ 与正旋量截面 $\Phi \in \Gamma(W^+)$，引入实自对偶扰动 $2$-形式 $\eta \in \Omega^2_+(M;{\mathbb{R}})$，**扰动 Seiberg–Witten 方程**写为
 

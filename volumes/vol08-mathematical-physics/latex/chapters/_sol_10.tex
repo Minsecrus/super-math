@@ -30,7 +30,7 @@
 \[
   \omega_\beta(a_k^* a_k) = \frac{1}{e^{\beta(\varepsilon_k - \mu)} + 1}.
 \]
-当 $k\neq l$ 时（特别地 $\varepsilon_k\neq\varepsilon_l$），$\delta_{kl}=0$ 且 $1 + e^{-\beta(\varepsilon_k-\mu)} > 0$ 强制给出 $\omega_\beta(a_k^* a_l) = 0$（亦可直接由定态性 $e^{it(\varepsilon_k-\varepsilon_l)}\omega_\beta(a_k^* a_l)=\omega_\beta(a_k^* a_l)$ 导出）。
+当 $k\neq l$ 时（特别地 $\varepsilon_k\neq\varepsilon_l$），$\delta_{kl}=0$ 且 $1 + e^{-\beta(\varepsilon_k-\mu)} > 0$ 强制给出 $\omega_\beta(a_k^* a_l) = 0$（当 $\varepsilon_k\ne\varepsilon_l$ 时亦可直接由定态性 $e^{it(\varepsilon_k-\varepsilon_l)}\omega_\beta(a_k^* a_l)=\omega_\beta(a_k^* a_l)$ 导出）。
 
 若改用玻色正则对易关系 $b_l b_k^* = \delta_{kl} I + b_k^* b_l$，上述推导中的负号翻转为正号，得到
 \[
@@ -86,7 +86,7 @@
 \]
 Kraus 算子为 $K_0(t) = \sqrt{\frac{1+e^{-\gamma_\phi t}}{2}}\,I$ 与 $K_1(t) = \sqrt{\frac{1-e^{-\gamma_\phi t}}{2}}\,\sigma_z$（满足 $K_0^*K_0 + K_1^*K_1 = I$）。在基 $\{\ket{00},\ket{01},\ket{10},\ket{11}\}$ 下，Choi 矩阵的非零元素位于角部 $2\times 2$ 子块 $\frac{1}{2}\begin{pmatrix} 1 & e^{-\gamma_\phi t} \\ e^{-\gamma_\phi t} & 1\end{pmatrix}$，非零特征值为 $\frac{1\pm e^{-\gamma_\phi t}}{2} \ge 0$（$t\ge 0$）且 $\Tr_1(C_{\mathcal{E}_t^\phi}) = \frac{1}{2}I_2$，严格 CPTP。
 
-(2) \textbf{广义振幅阻尼信道}：记 $\Gamma \coloneqq \gamma_\downarrow + \gamma_\uparrow > 0$，$p \coloneqq \gamma_\uparrow/\Gamma$，$q \coloneqq 1-p = \gamma_\downarrow/\Gamma$，$\eta \coloneqq 1 - e^{-\Gamma t} \in [0,1)$。利用 $\sigma_-\rho\sigma_+ = \rho_{00}\ket{1}\bra{1}$、$\sigma_+\rho\sigma_- = \rho_{11}\ket{0}\bra{0}$ 与 $\sigma_+\sigma_- = \ket{0}\bra{0}$、$\sigma_-\sigma_+ = \ket{1}\bra{1}$，将主方程 $\dot{\rho} = \cL_{\mathrm{amp}}(\rho)$ 分量展开为
+(2) \textbf{广义振幅阻尼信道}：记 $\Gamma \coloneqq \gamma_\downarrow + \gamma_\uparrow$。若 $\Gamma=0$，信道为恒等映射，唯一需要的 Kraus 算子为 $I$，Choi 矩阵为 $\ket{\Omega_+}\bra{\Omega_+}$。此时任意态都不变，速率等式和细致平衡均成立。以下设 $\Gamma>0$，令 $p \coloneqq \gamma_\uparrow/\Gamma$，$q \coloneqq 1-p = \gamma_\downarrow/\Gamma$，$\eta \coloneqq 1 - e^{-\Gamma t} \in [0,1)$。利用 $\sigma_-\rho\sigma_+ = \rho_{00}\ket{1}\bra{1}$、$\sigma_+\rho\sigma_- = \rho_{11}\ket{0}\bra{0}$ 与 $\sigma_+\sigma_- = \ket{0}\bra{0}$、$\sigma_-\sigma_+ = \ket{1}\bra{1}$，将主方程 $\dot{\rho} = \cL_{\mathrm{amp}}(\rho)$ 分量展开为
 \[
   \dot{\rho}_{00} = -\gamma_\downarrow\rho_{00} + \gamma_\uparrow\rho_{11},
   \qquad
@@ -117,9 +117,9 @@ Kraus 算子为 $K_0(t) = \sqrt{\frac{1+e^{-\gamma_\phi t}}{2}}\,I$ 与 $K_1(t) 
     \sqrt{1-\eta} & 0 & 0 & 1 - p\eta
   \end{pmatrix},
 \]
-其中心对角元 $p\eta, q\eta \ge 0$，角部 $2\times 2$ 子块迹为 $2-\eta > 0$、行列式为 $(1-q\eta)(1-p\eta)-(1-\eta) = pq\eta^2 \ge 0$，故对一切 $t\ge 0$ 半正定且保迹（$\Tr_1(C_{\mathcal{E}_t^{\mathrm{amp}}}) = \frac{1}{2}I_2$）。
+暂略去公因子 $1/2$，其中心对角元 $p\eta, q\eta \ge 0$，角部 $2\times 2$ 子块迹为 $2-\eta > 0$、行列式为 $(1-q\eta)(1-p\eta)-(1-\eta) = pq\eta^2 \ge 0$，故对一切 $t\ge 0$ 半正定且保迹（$\Tr_1(C_{\mathcal{E}_t^{\mathrm{amp}}}) = \frac{1}{2}I_2$）。
 
-对 Gibbs 态 $\rho_\beta = \frac{1}{Z}\diag(e^{-\beta\omega_0/2}, e^{\beta\omega_0/2})$，稳态条件 $\cL_{\mathrm{amp}}(\rho_\beta)=0$ 化为 $\gamma_\downarrow e^{-\beta\omega_0/2} = \gamma_\uparrow e^{\beta\omega_0/2}$，当且仅当 $\gamma_\uparrow/\gamma_\downarrow = e^{-\beta\omega_0}$。此时 $\rho_\beta = \diag(p, q)$ 满足 $p\gamma_\downarrow = q\gamma_\uparrow$，对任意 $A, B\in M_2(\C)$ 直接计算 GNS 内积：
+对 Gibbs 态 $\rho_\beta = \frac{1}{Z}\diag(e^{-\beta\omega_0/2}, e^{\beta\omega_0/2})$，稳态条件 $\cL_{\mathrm{amp}}(\rho_\beta)=0$ 化为 $\gamma_\downarrow e^{-\beta\omega_0/2} = \gamma_\uparrow e^{\beta\omega_0/2}$，当且仅当 $\gamma_\uparrow = e^{-\beta\omega_0}\gamma_\downarrow$。此时 $\rho_\beta = \diag(p, q)$ 满足 $p\gamma_\downarrow = q\gamma_\uparrow$，对任意 $A, B\in M_2(\C)$ 直接计算 GNS 内积：
 \[
   \Tr\bigl(\rho_\beta A^*\cL_{\mathrm{amp}}^*(B)\bigr)
   = -p\gamma_\downarrow(\overline{A_{00}}-\overline{A_{11}})(B_{00}-B_{11})
@@ -144,7 +144,7 @@ Kraus 算子为 $K_0(t) = \sqrt{\frac{1+e^{-\gamma_\phi t}}{2}}\,I$ 与 $K_1(t) 
   \le 2\|A\|\,\|B\|\sum_{n=r}^{\infty}\frac{(6JT)^n}{n!}
   \le 2\|A\|\,\|B\|\,\frac{(6JT)^r}{r!}\,e^{6JT},
 \]
-其中第二步用了初等 Taylor 余项界 $\sum_{n=r}^\infty \frac{x^n}{n!} = \frac{x^r}{r!}\sum_{m=0}^\infty \frac{r! x^m}{(r+m)!} \le \frac{x^r}{r!} e^x$（$x\ge 0$）。结合 Stirling 下界 $r! \ge (r/e)^r$，当 $r > 6eJ|t|$ 时上界为 $2\|A\|\|B\|\exp(-r\ln\frac{r}{6eJ|t|} + 6J|t|)$，呈现按 $r\ln r$ 加速的阶乘超指数衰减，严格强于普通指数衰减且与单点场强无关。
+其中第二步用了初等 Taylor 余项界 $\sum_{n=r}^\infty \frac{x^n}{n!} = \frac{x^r}{r!}\sum_{m=0}^\infty \frac{r! x^m}{(r+m)!} \le \frac{x^r}{r!} e^x$（$x\ge 0$）。结合 Stirling 下界 $r! \ge (r/e)^r$，固定 $t$ 时上界为 $2\|A\|\|B\|\exp(-r\ln\frac{r}{6eJ|t|} + 6J|t|)$，呈现按 $r\ln r$ 加速的阶乘超指数衰减，严格强于普通指数衰减且与单点场强无关。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-6}]

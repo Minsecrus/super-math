@@ -78,7 +78,7 @@ $\OO_K$ 中作为 $\Z$-模秩为 $n$ 的子环称为\term{序}（order），例�
 在矩阵消元中，朴素的整行变换可能引起中间系数指数膨胀；当已知满足 $D\Z^n \subseteq L$ 的正整数 $D$（如满秩格指数的倍数，或数域序算法中的 $D = |\disc(f)|$）时，在模 $D$ 意义下执行消元（模行列式 HNF 算法），即可在关于 $m, n$ 与输入位长的多项式时间内算出 $H$，并给出三角整基 $\omega_i = (\sum_{j\le i} a_{ij}\alpha^{j-1})/N_i$。
 
 \begin{example}[Dedekind 的三次域]\label{ex:ch19-dedekind-cubic}
-  $f = x^3 + x^2 - 2x + 8$，$\disc(f) = -2012 = -2^2\cdot503$，只需检查 $p = 2$。$\bar f = x^2(x + 1)$，取 $g_1 = x$（$e_1 = 2$），$g_2 = x + 1$，$f - x^2(x + 1) = -2x + 8$，$F = -x + 4$，$\bar F = x$ 被 $\bar g_1$ 整除，故 $2 \mid [\OO_K : \Z[\alpha]]$。$\bar T = x$，$U = x^2 + x$，$\beta = (\alpha^2 + \alpha)/2 \in \OO_K$，其极小多项式为 $x^3 - 2x^2 + 3x - 10$。$\Z + \Z\alpha + \Z\beta$ 的判别式为 $-2012/4 = -503$，无平方因子，故它就是 $\OO_K$，$d_K = -503$。对二次域 $\Q(\sqrt d)$，同样的计算表明 $\Z[\sqrt d]$ 是 $2$-极大的当且仅当 $d \not\equiv 1 \pmod 4$，与第~1.1 节一致。
+  $f = x^3 + x^2 - 2x + 8$，$\disc(f) = -2012 = -2^2\cdot503$，只需检查 $p = 2$。$\bar f = x^2(x + 1)$，取 $g_1 = x$（$e_1 = 2$），$g_2 = x + 1$，$f - x^2(x + 1) = -2x + 8$，$F = -x + 4$，$\bar F = x$ 被 $\bar g_1$ 整除，故 $2 \mid [\OO_K : \Z[\alpha]]$。$\bar T = x$，$U = x^2 + x$，$\beta = (\alpha^2 + \alpha)/2 \in \OO_K$，其极小多项式为 $x^3 - 2x^2 + 3x - 10$。$\Z + \Z\alpha + \Z\beta$ 的判别式为 $-2012/4 = -503$，无平方因子，故它就是 $\OO_K$，$d_K = -503$。对二次域 $\Q(\sqrt d)$（$d$ 无平方因子），同样的计算表明 $\Z[\sqrt d]$ 是 $2$-极大的当且仅当 $d \not\equiv 1 \pmod 4$，与第~1.1 节一致。
 \end{example}
 
 % ----------------------------------------------------------------------------
@@ -123,7 +123,7 @@ $f = x^n + a_1x^{n-1} + \cdots + a_n$ 的\term{友矩阵}（companion matrix）$
 恰好同构于 $\F_p^g$（从而 $\dim_{\F_p}\mathcal{B} = g$ 给出 $p\OO_K$ 的互异素理想因子个数）。进一步，任取非平凡元 $h \in \mathcal{B} \setminus \F_p\cdot 1$，则存在至少两个 $c \in \F_p$ 使商分量 $\bar A / \bar A(h - c)$ 非零，从而中国剩余定理分解 $\bar A \cong \bigoplus_{c\in\F_p} \bar A / \bar A(h - c)$ 将 $\bar A$ 严格拆为更小的直积。
 \end{proposition}
 \begin{proof}
-在每个有限域因子 $K_i$ 中，方程 $x^p - x = 0$ 的解集恰为素域 $\F_p$。因 Frobenius 映射 $x\mapsto x^p$ 在直积上逐分量作用，故 $\mathcal{B} = \prod_{i=1}^g \F_p \cong \F_p^g$，维数恰好为 $g$。由于 $x\mapsto x^p - x$ 是 $\F_p$-线性映射，$\mathcal{B}$ 可经 $\F_p$ 上高斯消元在多项式时间内求出一组基。若 $g \ge 2$，任取 $h = (c_1,\dots,c_g)\in\mathcal{B}\setminus\F_p\cdot 1$，其各分量 $c_i \in \F_p$ 不全相等；于是由中国剩余定理，成对互素的幂等理想 $(h-c)$（对所有 $c\in\F_p$）诱导直积分解 $\bar A \cong \bigoplus_{c\in\F_p} \bar A/\bar A(h-c)$，且至少存在两个非零分量，严格降低了因子个数。递归拆分即得全部剩余域 $K_i = \OO_K/\fP_i$，再拉回原像即获素理想 $\fP_i$ 及分歧指数 $e_i$。
+在每个有限域因子 $K_i$ 中，方程 $x^p - x = 0$ 的解集恰为素域 $\F_p$。因 Frobenius 映射 $x\mapsto x^p$ 在直积上逐分量作用，故 $\mathcal{B} = \prod_{i=1}^g \F_p \cong \F_p^g$，维数恰好为 $g$。由于 $x\mapsto x^p - x$ 是 $\F_p$-线性映射，$\mathcal{B}$ 可经 $\F_p$ 上高斯消元在多项式时间内求出一组基。若 $g \ge 2$，任取 $h = (c_1,\dots,c_g)\in\mathcal{B}\setminus\F_p\cdot 1$，其各分量 $c_i \in \F_p$ 不全相等；于是由中国剩余定理，成对互素的幂等理想 $(h-c)$（对所有 $c\in\F_p$）诱导直积分解 $\bar A \cong \bigoplus_{c\in\F_p} \bar A/\bar A(h-c)$，且至少存在两个非零分量，严格降低了因子个数。递归拆分即得全部剩余域 $K_i = \OO_K/\fP_i$，再将各分量投影的核拉回 $\OO_K$ 即得素理想 $\fP_i$。分歧指数由原代数 $A$ 恢复：$A$ 在相应极大理想处的局部化同构于 $\OO_K/\fP_i^{e_i}$，其 $\F_p$-维数为 $e_i[K_i:\F_p]$。
 \end{proof}
 
 \begin{example}[判别式相同的两个三次域]\label{ex:ch19-4027}

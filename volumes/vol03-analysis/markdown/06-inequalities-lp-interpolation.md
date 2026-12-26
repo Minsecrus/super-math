@@ -74,7 +74,7 @@ $$
 
   乘回 $\|f\|_p \|g\|_q$ 即得。多因子版由对 $m$ 归纳立得（如 $m=3$ 先对 $f_1$ 与 $f_2 f_3$ 用共轭指数 $(p_1/r, s/r)$，其中 $1/s = 1/p_2 + 1/p_3$）。
 
-  (2) $p = 1, \infty$ 显然；对 $1 < p < \infty$，若 $\|f+g\|_p > 0$ 且有限，按 $|f+g|^p \le (|f|+|g|)|f+g|^{p-1}$ 对两项分别施以 Hölder 不等式（共轭指标 $p$ 与 $p'$，注意 $(p-1)p' = p$）：
+  (2) $p = 1, \infty$ 显然；对 $1 < p < \infty$，只需考虑 $f,g\in L^p$。由 $|f+g|^p\le 2^{p-1}(|f|^p+|g|^p)$ 知 $\|f+g\|_p$ 有限。若它非零，按 $|f+g|^p \le (|f|+|g|)|f+g|^{p-1}$ 对两项分别施以 Hölder 不等式（共轭指标 $p$ 与 $p'$，注意 $(p-1)p' = p$）：
   
 $$
 \|f+g\|_p^p \le \bigl(\|f\|_p + \|g\|_p\bigr)\,\|f+g\|_p^{p/p'},
@@ -240,7 +240,7 @@ $$
 
   *归纳步 $d - 1 \to d$*：将 $z \in \mathbb{R}^d$ 记为 $(z', z_d) \in \mathbb{R}^{d-1} \times \mathbb{R}$。由于 $\tilde{f}, \tilde{g}, \tilde{h}$ 在 $\mathbb{R}^{d-1} \times \mathbb{R}$ 上为 Borel 可测函数，对**每一个**固定的 $x_d, y_d, z_d \in \mathbb{R}$，截面函数 $\tilde{f}(\cdot, x_d), \tilde{g}(\cdot, y_d), \tilde{h}(\cdot, z_d)$ 均为 $\mathbb{R}^{d-1}$ 上的 Borel 可测函数；进而由 Tonelli 定理，边缘积分 $F(x_d) \coloneqq \int_{\mathbb{R}^{d-1}} \tilde{f}(x', x_d)\,\mathrm{d} x'$、$G(y_d) \coloneqq \int_{\mathbb{R}^{d-1}} \tilde{g}(y', y_d)\,\mathrm{d} y'$ 与 $H(z_d) \coloneqq \int_{\mathbb{R}^{d-1}} \tilde{h}(z', z_d)\,\mathrm{d} z'$ 皆为 $\mathbb{R}$ 上取值于 $[0, \infty]$ 的 Borel 可测函数，且 $\int_\mathbb{R} F = \int_\mathbb{R} G = 1$。因 Borel 集 $\{F = \infty\}$ 与 $\{G = \infty\}$ 均为一维零测集，令 $F_0 \coloneqq F\mathbf{1}_{\{F < \infty\}}$ 与 $G_0 \coloneqq G\mathbf{1}_{\{G < \infty\}}$。对任意 $x_d, y_d \in \mathbb{R}$ 及 $z_d = (1 - \theta)x_d + \theta y_d$，当 $F_0(x_d)$ 或 $G_0(y_d)$ 为零时 $H(z_d) \ge F_0(x_d)^{1-\theta} G_0(y_d)^\theta$ 平凡成立；其余情形下 $F(x_d), G(y_d) < \infty$，对 Borel 截面施用 $d-1$ 维归纳假设即得 $H(z_d) \ge F_0(x_d)^{1-\theta} G_0(y_d)^\theta$。最后对一维 Borel 函数 $F_0, G_0, H$ 施用 $d = 1$ 结论并结合 Tonelli 定理，即完成归纳。
 
-  **(2) 推演 Brunn–Minkowski 与欧氏等周不等式**。先在 (1) 中取 $f = \mathbf{1}_A,\, g = \mathbf{1}_B,\, h = \mathbf{1}_{(1-\theta)A + \theta B}$，立得乘性形式 $m^d((1-\theta)A + \theta B) \ge m^d(A)^{1-\theta} m^d(B)^\theta$。若 $m^d(A), m^d(B) > 0$，作单位体积缩放 $\widetilde{A} \coloneqq m^d(A)^{-1/d} A$、$\widetilde{B} \coloneqq m^d(B)^{-1/d} B$，并选取 $\theta \coloneqq \frac{m^d(B)^{1/d}}{m^d(A)^{1/d} + m^d(B)^{1/d}} \in (0, 1)$，则 $(1-\theta)\widetilde{A} + \theta\widetilde{B} = \frac{A + B}{m^d(A)^{1/d} + m^d(B)^{1/d}}$。代入乘性不等式得
+  **(2) 推演 Brunn–Minkowski 与欧氏等周不等式**。若两集合中有一个测度为零或无穷，由 $A+B$ 包含两者各自的平移即得结论。以下设二者测度均为正且有限。当 $(1-\theta)A+\theta B$ 可测时，在 (1) 中取 $f = \mathbf{1}_A,\, g = \mathbf{1}_B,\, h = \mathbf{1}_{(1-\theta)A + \theta B}$，立得乘性形式 $m^d((1-\theta)A + \theta B) \ge m^d(A)^{1-\theta} m^d(B)^\theta$。若 $m^d(A), m^d(B) > 0$，作单位体积缩放 $\widetilde{A} \coloneqq m^d(A)^{-1/d} A$、$\widetilde{B} \coloneqq m^d(B)^{-1/d} B$，并选取 $\theta \coloneqq \frac{m^d(B)^{1/d}}{m^d(A)^{1/d} + m^d(B)^{1/d}} \in (0, 1)$，则 $(1-\theta)\widetilde{A} + \theta\widetilde{B} = \frac{A + B}{m^d(A)^{1/d} + m^d(B)^{1/d}}$。代入乘性不等式得
   
 $$
 \frac{m^d(A + B)}{\bigl(m^d(A)^{1/d} + m^d(B)^{1/d}\bigr)^d} \ge 1^{1-\theta}\cdot 1^\theta = 1,
@@ -427,7 +427,7 @@ $$
 >       \end{cases}
 > $$
 >
->     由层蛋糕公式易验证 $L^{p, p} = L^p$（严格等距：$\|f\|_{L^{p,p}} = \|f^*\|_{L^p(0,\infty)} = \|f\|_{L^p}$），$L^{p, \infty}$ 即弱 $L^p$ 空间，且对次指标单调嵌入：$0 < q_1 < q_2 \le \infty \implies L^{p, q_1} \hookrightarrow L^{p, q_2}$（故 $L^{p, 1} \hookrightarrow L^p \hookrightarrow L^{p, \infty}$）。
+>     由层蛋糕公式易验证 $L^{p, p} = L^p$（严格等距：$\|f\|_{L^{p,p}} = \|f^*\|_{L^p(0,\infty)} = \|f\|_{L^p}$），$L^{p, \infty}$ 即弱 $L^p$ 空间，且对次指标单调嵌入：$0 < q_1 < q_2 \le \infty \implies L^{p, q_1} \hookrightarrow L^{p, q_2}$（故当 $p\ge 1$ 时 $L^{p, 1} \hookrightarrow L^p \hookrightarrow L^{p, \infty}$，当 $0<p<1$ 时则有 $L^p\hookrightarrow L^{p,1}\hookrightarrow L^{p,\infty}$）。
 > 2. **Orlicz 空间与 Luxemburg 范数**（Orlicz space）：设 $\Phi : [0, \infty) \to [0, \infty)$ 为递增凸函数，满足 $\Phi(0) = 0$ 与 $\lim_{t\to\infty}\Phi(t) = \infty$（称为 **Orlicz / Young 函数**）。定义 **Luxemburg 范数**
 >
 > $$
@@ -489,7 +489,7 @@ $$
 > \|Tf\|_{L^{q_\theta}(Y)} \le M_0^{1-\theta} M_1^\theta\,\|f\|_{L^{p_\theta}(X)}.
 > $$
 
-**证明.** 不妨设 $M_0, M_1 > 0$（否则 $T \equiv 0$ 显然）；若 $p_0 = p_1$ 且 $q_0 = q_1$ 亦显然。由对偶性（定理 6.9 及简单函数稠密性），只需对一切满足 $\|f\|_{p_\theta} = 1$ 与 $\|g\|_{q_\theta'} = 1$ 的非零简单函数
+**证明.** 不妨设 $M_0, M_1 > 0$（否则 $T \equiv 0$ 显然）；若 $p_0 = p_1$ 且 $q_0 = q_1$ 亦显然。由对偶性（定理 6.9 及简单函数稠密性，$q_\theta=1$ 时用有限测度集截断符号函数并作简单函数逼近），只需对一切满足 $\|f\|_{p_\theta} = 1$ 与 $\|g\|_{q_\theta'} = 1$ 的非零简单函数
   
 $$
 f = \sum_{j=1}^m a_j e^{i\alpha_j}\,\mathbf{1}_{A_j}, \qquad g = \sum_{k=1}^\ell b_k e^{i\beta_k}\,\mathbf{1}_{B_k}
@@ -556,7 +556,7 @@ Riesz–Thorin 定理的直观几何图像是**算子型图**（type diagram）�
 >
 >   其中显式常数在 $p_1 < \infty$ 时取 $C = 2\bigl(\frac{p}{p-p_0} + \frac{p}{p_1-p}\bigr)^{1/p}$，在 $p_1 = \infty$ 时取 $C = 2\bigl(\frac{p}{p-p_0}\bigr)^{1/p}$。
 
-**证明.** 不妨设 $A_0, A_1 > 0$（否则易见 $Tf = 0$ a.e.）。证明的核心思想是**随高度 $\alpha$ 动态调节的水平截断拆分**：固定待优化的标度常数 $\gamma > 0$，对每个阈值 $\alpha > 0$ 将 $f \in L^p(X)$ 拆为高部（放进 $L^{p_0}$）与低部（放进 $L^{p_1}$）：
+**证明.** 不妨设 $A_0, A_1 > 0$（若有常数为零，先用正数代替，最后令其趋于零）。证明的核心思想是**随高度 $\alpha$ 动态调节的水平截断拆分**：固定待优化的标度常数 $\gamma > 0$，对每个阈值 $\alpha > 0$ 将 $f \in L^p(X)$ 拆为高部（放进 $L^{p_0}$）与低部（放进 $L^{p_1}$）：
   
 $$
 \begin{gathered}
@@ -565,7 +565,7 @@ f = f_0^\alpha + f_1^\alpha, \\
 \end{gathered}
 $$
 
-  注意当 $|f| > \gamma\alpha$ 时 $|f|^{p_0} \le (\gamma\alpha)^{p_0 - p}|f|^p$，而 $|f| \le \gamma\alpha$ 时 $|f|^{p_1} \le (\gamma\alpha)^{p_1 - p}|f|^p$，故 $f_0^\alpha \in L^{p_0}(X)$ 且 $f_1^\alpha \in L^{p_1}(X)$。由次线性性 $|Tf| \le |T f_0^\alpha| + |T f_1^\alpha|$，立得分布函数拆分：
+  注意当 $|f| > \gamma\alpha$ 时 $|f|^{p_0} \le (\gamma\alpha)^{p_0 - p}|f|^p$，而 $p_1<\infty$ 且 $|f| \le \gamma\alpha$ 时 $|f|^{p_1} \le (\gamma\alpha)^{p_1 - p}|f|^p$，故 $f_0^\alpha \in L^{p_0}(X)$ 且 $f_1^\alpha \in L^{p_1}(X)$。由次线性性 $|Tf| \le |T f_0^\alpha| + |T f_1^\alpha|$，立得分布函数拆分：
   
 $$
 \lambda_{Tf}(\alpha) \le \lambda_{T f_0^\alpha}\Bigl(\frac{\alpha}{2}\Bigr) + \lambda_{T f_1^\alpha}\Bigl(\frac{\alpha}{2}\Bigr).
@@ -709,7 +709,7 @@ $$
   
 
 > [!WARNING] 插值定理的两大边界陷阱
-> 1. **Marcinkiewicz 常数在端点处的必然发散**：常数 $C(p, p_0, p_1) \sim (p - p_0)^{-1/p}$ 在 $p \to p_0^+$ 时发散至 $+\infty$——这并非证明技术粗糙，而是反映了算子在端点处的真实行为。例如第 10 章的 Hardy–Littlewood 极大算子满足弱 $(1,1)$ 与强 $(\infty, \infty)$，故对一切 $1 < p \le \infty$ 强有界，但其在 $p = 1$ 上根本不是强 $(1,1)$ 算子（任何非零 $f \in L^1(\mathbb{R}^d)$ 的极大函数衰减至多 $O(|x|^{-d}) \notin L^1$）。
+> 1. **Marcinkiewicz 常数在端点处的必然发散**：常数 $C(p, p_0, p_1) \asymp (p - p_0)^{-1/p}$ 在 $p \to p_0^+$ 时发散至 $+\infty$——一般不能仅据弱型端点估计消去这一发散。例如第 10 章的 Hardy–Littlewood 极大算子满足弱 $(1,1)$ 与强 $(\infty, \infty)$，故对一切 $1 < p \le \infty$ 强有界，但其在 $p = 1$ 上根本不是强 $(1,1)$ 算子（任何非零 $f \in L^1(\mathbb{R}^d)$ 的极大函数在充分大的 $|x|$ 处均有下界 $Mf(x)\ge c_f|x|^{-d}$，其中 $c_f>0$）。
 > 2. **Riesz–Thorin 实空间与复空间的细微差别**：对实线性算子，将其复线性化后常会引入 $\sqrt{2}$ 等实复常数；若涉及正算子（$f \ge 0 \Rightarrow Tf \ge 0$）或仅关心标度等价，复化后的常数仍完全可控，但在追求精确最佳常数（如 Babenko–Beckner 尖锐 Hausdorff–Young 常数）时需另行研究高斯极值函数。
 
 ## 6.4 数值实验：Young 临界指数扫描、$L^p$ 球几何与弱 $L^{1,\infty}$
@@ -772,7 +772,7 @@ if __name__ == "__main__":
 > [!NOTE] 多维视角贯通：不等式、几何与插值的下游枢纽
 > - **对称与硬分析视角**：量纲标度分析可在具体证明之前确定临界指数；Young 卷积与 Minkowski 积分不等式则是磨光子逼近与热核平滑估计（第 16 章）的核心工具。
 > - **泛函几何视角**：Riesz–Fischer 与 $(L^p)^* \cong L^{p'}$ 把函数积分转化为 Banach 空间对偶几何（直连第 11 章弱紧性与自反性）；$L^1$ 与 $L^\infty$ 端点处的非自反性等现象则推动了第 10 章 Hardy 空间 $H^1$ 与 $\mathrm{BMO}$ 替代对偶的发展。
-> - **调和分析与 PDE 应用**：Riesz–Thorin 复插值直接给出第 9 章 Hausdorff–Young 不等式与第 17 章色散 PDE 的 Strichartz 估计；Marcinkiewicz 实插值则是第 10 章 Calderón–Zygmund 奇异积分从弱 $(1,1)$ 提升至全 $L^p$ 有界性的核心工具。
+> - **调和分析与 PDE 应用**：Riesz–Thorin 复插值直接给出第 9 章 Hausdorff–Young 不等式，并为第 17 章色散 PDE 的 Strichartz 估计提供衰减界；Marcinkiewicz 实插值则是第 10 章 Calderón–Zygmund 奇异积分从弱 $(1,1)$ 提升至全 $L^p$ 有界性的核心工具。
 
 ## 本章习题
 

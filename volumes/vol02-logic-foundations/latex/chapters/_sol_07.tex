@@ -75,11 +75,13 @@ import math, numpy as np
 
 rng = np.random.default_rng(7)
 N, M = 10000, 5000
-steps = rng.choice([-1.0, 1.0], size=(M, N)) / math.sqrt(N)
-W = np.cumsum(steps, axis=1)
-max_W = np.maximum(0.0, np.max(W, axis=1))
+max_steps = np.zeros(M, dtype=int)
+for i in range(0, M, 100):
+    batch = max_steps[i:i+100]
+    steps = rng.choice([-1, 1], size=(len(batch), N))
+    batch[:] = np.maximum(0, np.cumsum(steps, axis=1).max(axis=1))
 for a in (0.5, 1.0, 1.5, 2.0):
-    emp = float(np.mean(max_W >= a))
+    emp = float(np.mean(max_steps >= a * math.sqrt(N)))
     theo = math.erfc(a / math.sqrt(2.0))
     print(f"a={a:.1f}: emp P(M_1>=a)={emp:.4f}, theory erfc(a/sqrt2)={theo:.4f}, err={abs(emp-theo):.4f}")
 \end{pythoncode}

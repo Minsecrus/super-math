@@ -67,7 +67,7 @@
   H_x(2P) \ge \frac{225}{2048} H_x(P)^4 \implies h_x(2P) - 4h_x(P) \ge -\ln\!\left(\frac{2048}{225}\right).
 \]
 
-\textbf{典范高度误差界。}记 $C \coloneqq \ln(2048/225) \approx 2.2085$（注意 $\ln 8 \approx 2.0794 < C$，且若 $2P = O$ 即 $P = (0, 0)$ 时亦有 $h_x(2P) = h_x(P) = 0$）。对任意 $P \in E(\Q)$，由定理~\ref{thm:ch14-neron-tate} 证明中的望远镜级数估计得 $|2\widehat{h}(P) - h_x(P)| \le \sum_{n=0}^\infty \frac{C}{4^{n+1}} = \frac{C}{3}$，即
+\textbf{典范高度误差界。}记 $C \coloneqq \ln(2048/225) \approx 2.2085$（注意 $\ln 8 \approx 2.0794 < C$，且若 $2P = O$ 即 $P\in\{O,(0,0)\}$ 时亦有 $h_x(2P) = h_x(P) = 0$）。对任意 $P \in E(\Q)$，由定理~\ref{thm:ch14-neron-tate} 证明中的望远镜级数估计得 $|2\widehat{h}(P) - h_x(P)| \le \sum_{n=0}^\infty \frac{C}{4^{n+1}} = \frac{C}{3}$，即
 \[
   \left|\widehat{h}(P) - \frac{1}{2} h_x(P)\right| \;\le\; \frac{1}{6}\ln\!\left(\frac{2048}{225}\right) \;<\; 0.3681.
 \]
@@ -106,7 +106,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch14-6}]
-自包含 Python 脚本如下：扫描 Mordell 曲线族 $E_k : y^2 = x^3 + k$（$|k| \le 20$）上的小高度有理点，用 Tate--Silverman 局部级数计算 N\'eron--Tate 配对矩阵与特征值（检测线性无关基与椭圆调节子 $R(E_k/\Q)$）：
+自包含 Python 脚本如下：扫描 Mordell 曲线族 $E_k : y^2 = x^3 + k$（$|k| \le 20$）上的小高度有理点，用 Tate--Silverman 局部级数计算 N\'eron--Tate 配对矩阵与特征值（筛选候选无关点组，再用有限域上的平方类验证选出的点对）：
 \begin{pythoncode}
 import math
 from decimal import Decimal, getcontext
@@ -219,14 +219,35 @@ def independent_basis(pts, k, tol=1e-6):
     G = np.array([[nt_pair(a, b, k) for b in basis] for a in basis])
     return basis, float(np.linalg.det(G))
 
+
+def certify_pair(P, Q, k):
+    # No rational point of order two. Two independent rows modulo 2 suffice.
+    assert all(t ** 3 + k for t in range(-abs(k), abs(k) + 1))
+    rows = set()
+    for p in (5, 11, 17, 23, 29, 41, 47, 53, 59, 71, 83, 89, 101, 107):
+        if k * P[0].denominator * Q[0].denominator % p == 0:
+            continue
+        e = pow(-k, pow(3, -1, p - 1), p)
+        def bit(T):
+            x = T[0]
+            u = (x.numerator * pow(x.denominator, -1, p) - e) % p
+            return int(pow(u or (3 * e * e), (p - 1) // 2, p) != 1)
+        row = (bit(P), bit(Q))
+        if row != (0, 0):
+            rows.add(row)
+        if len(rows) == 2:
+            return True
+    return False
+
 rank2_ks = []
 for k in range(-20, 21):
     if k == 0:
         continue
-    basis, reg = independent_basis(find_nontorsion(k)[:8], k)
+    basis, reg = independent_basis(find_nontorsion(k), k)
     if len(basis) >= 2:
+        assert len(basis) == 2 and certify_pair(*basis, k)
         rank2_ks.append(k)
-        print(f"k={k:3d}: rank>={len(basis)}, R={reg:.6f}, basis={[(str(P[0]), str(P[1])) for P in basis]}")
+        print(f"k={k:3d}: rank>={len(basis)}, det(G)={reg:.6f}, basis={[(str(P[0]), str(P[1])) for P in basis]}")
 
 assert {-11, 15, 17}.issubset(set(rank2_ks))
 
@@ -238,5 +259,7 @@ assert abs(det17) < 1e-10
 assert ec_add(ec_add(P1, P1, 17), P2, 17) == P3
 print(f"k=17 check: det(G3)={det17:.2e}, 2*(-2,3)+(-1,4)=(2,5)")
 \end{pythoncode}
-\textbf{说明}：程序对 $|k| \le 20$ 内搜索到的非挠有理点逐一装配 Gram 矩阵，按最小特征值正定判据提取线性无关基，确认 $k \in \{-11, 15, 17\}$ 均具有秩 $\ge 2$（其中最小高度基对应的椭圆调节子分别为 $R(E_{-11}/\Q) \approx 3.6372$、$R(E_{15}/\Q) \approx 3.7626$、$R(E_{17}/\Q) \approx 0.3506$），并对 $k = 17$ 上三点 $(-2,3), (-1,4), (2,5)$ 检测到 $3 \times 3$ Gram 行列式为零（精确对应群关系 $2(-2,3) + (-1,4) = (2,5)$）。
+\textbf{说明}：最小特征值的浮点判断用于筛选点组。最后的独立性检验利用 $p\equiv2\bmod3$ 时 $x^3+k$ 在 $\F_p$ 中有唯一根 $e$。由 $2$-下降，平方类 $x-e$ 给出到 $\F_2$ 的同态（在 $(e,0)$ 处取 $3e^2$，在原点取 $1$ 的平方类）。两个不同的非零行在 $\F_2^2$ 中线性无关，故任何整数关系的两个系数都为偶数。因曲线无有理 $2$-挠，关系可反复除以 $2$，所以只能是零关系。
+
+程序对 $k=-11,15,17$ 均验证了秩至少为 $2$，相应点对的 Gram 行列式约为 $3.6372,3.7626,0.3506$。只有验证所选点组构成整个自由部分的整基后，才能把该值称为曲线的调节子。对 $k=17$，三个给定点满足精确关系 $2(-2,3)+(-1,4)=(2,5)$，故三阶 Gram 行列式为零。
 \end{solution}

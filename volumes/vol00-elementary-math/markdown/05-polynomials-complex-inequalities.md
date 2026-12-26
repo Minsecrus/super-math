@@ -83,7 +83,7 @@ $$
 
 （模长积性可直接由 $|zw|^2 = zw\overline{zw} = (z\bar{z})(w\bar{w}) = |z|^2|w|^2$ 一行导出。）
 
-把 $(a, b)$ 改写为极坐标 $a = r\cos\theta,\; b = r\sin\theta$（$r = |z| \ge 0$，$\theta = \arg z$ 为**辐角**），得极坐标形式 $z = r(\cos\theta + i\sin\theta)$。若另有 $w = s(\cos\phi + i\sin\phi)$，用和角公式展开乘积：
+把非零复数 $z$ 写成极坐标 $a = r\cos\theta,\; b = r\sin\theta$（$r = |z| > 0$，$\theta = \arg z$ 为**辐角**），得极坐标形式 $z = r(\cos\theta + i\sin\theta)$。若另有 $w = s(\cos\phi + i\sin\phi)$，用和角公式展开乘积：
 
 $$
 \begin{aligned}
@@ -116,10 +116,10 @@ $$
 
 ### 5.2.3 复平面上的直线、圆与简单轨迹
 
-复数模长把许多平面几何轨迹写得十分紧凑：
+固定复平面上两个不同的点 $a,b$，用模长就能简洁地描述许多轨迹：
 
 - **圆**：$|z - z_0| = r$（$r > 0$）表示以 $z_0$ 为圆心、$r$ 为半径的圆；
-- **垂直平分线**：$|z - a| = |z - b|$（$a \neq b$）表示线段 $ab$ 的中垂线；一般直线均可写成 $\bar{c} z + c \bar{z} = d$（$c \neq 0, d \in {\mathbb{R}}$）；
+- **垂直平分线**：$|z - a| = |z - b|$ 表示线段 $ab$ 的中垂线；一般直线均可写成 $\bar{c} z + c \bar{z} = d$（$c \neq 0, d \in {\mathbb{R}}$）；
 - **Apollonius 圆**：当 $k > 0$ 且 $k \neq 1$ 时，轨迹 $|z - a| = k|z - b|$ 是一个圆（将两边平方展开 $|z|^2 - 2\operatorname{Re}(\bar{a}z) + |a|^2 = k^2(|z|^2 - 2\operatorname{Re}(\bar{b}z) + |b|^2)$，除以 $1 - k^2$ 后配方即可确认圆心与半径，见习题 5.4）。
 
 ## 5.3 经典初等不等式引擎
@@ -314,7 +314,7 @@ if __name__ == "__main__":
 4. **5.4** **[进阶]**
     确定复平面上满足 $|z - 1| = 2|z + 2|$ 的所有点 $z$ 构成的几何轨迹（写出标准圆方程，明确圆心与半径），并用复数共轭展开给出完整推导。
 5. **5.5** **[挑战]**
-    （**Nesbitt 不等式与三种证明视角**）对任意正实数 $a, b, c > 0$，证明
+    （**Nesbitt 不等式的两种证法**）对任意正实数 $a, b, c > 0$，证明
 
 $$
 \frac{a}{b + c} + \frac{b}{c + a} + \frac{c}{a + b} \ge \frac{3}{2},

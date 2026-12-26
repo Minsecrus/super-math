@@ -1,7 +1,7 @@
 # 第 5 章 模论与同调计算引擎
 
 > [!TIP] 从向量空间到模：分类问题与偏离自由的度量
-> 域上的有限生成模就是有限维向量空间：它由维数完全分类，每个子空间都有补空间，每个短正合列都分裂。换成一般的环，这三条都会失效：${\mathbb{Z}}/2$ 不是自由 ${\mathbb{Z}}$-模，$2{\mathbb{Z}} \subseteq {\mathbb{Z}}$ 没有补，$0 \to {\mathbb{Z}} \xrightarrow{2} {\mathbb{Z}} \to {\mathbb{Z}}/2 \to 0$ 不分裂。本章处理两个问题。第一，在主理想整环上把分类做完：有限生成模由秩与不变因子完全决定，而计算归结为矩阵的 Smith 标准型。第二，在一般环上，用投射、内射、平坦三类模刻画 $\operatorname{Hom}$ 与张量积何时保持正合，并用导出函子 $\operatorname{Tor}$ 与 $\operatorname{Ext}$ 度量正合性的失效：$\operatorname{Tor}_1$ 记录张量积丢失的单射性，$\operatorname{Ext}^1$ 分类不分裂的扩张。
+> 域上的有限生成模就是有限维向量空间：它由维数完全分类，每个子空间都有补空间，每个短正合列都分裂。换成一般的环，这三条都会失效：${\mathbb{Z}}/2$ 不是自由 ${\mathbb{Z}}$-模，$2{\mathbb{Z}} \subseteq {\mathbb{Z}}$ 没有补，$0 \to {\mathbb{Z}} \xrightarrow{2} {\mathbb{Z}} \to {\mathbb{Z}}/2 \to 0$ 不分裂。本章处理两个问题。第一，在主理想整环上把分类做完：有限生成模由秩与不变因子完全决定，而计算归结为矩阵的 Smith 标准型。第二，在一般环上，用投射、内射、平坦三类模刻画 $\operatorname{Hom}$ 与张量积何时保持正合，并用导出函子 $\operatorname{Tor}$ 与 $\operatorname{Ext}$ 度量正合性的失效：$\operatorname{Tor}_1$ 记录张量积丢失的单射性，$\operatorname{Ext}^1$ 分类扩张，零元对应分裂扩张。
 >
 >   三个试水模型分别给出典型现象。在算术的 ${\mathbb{Z}}$ 上，有限生成阿贝尔群同构于 ${\mathbb{Z}}^r \oplus {\mathbb{Z}}/d_1 \oplus \cdots \oplus {\mathbb{Z}}/d_t$（$d_1 \mid \cdots \mid d_t$），且 $\operatorname{Tor}_1^{\mathbb{Z}}({\mathbb{Z}}/m, {\mathbb{Z}}/n)$ 与 $\operatorname{Ext}^1_{\mathbb{Z}}({\mathbb{Z}}/m, {\mathbb{Z}}/n)$ 都同构于 ${\mathbb{Z}}/\gcd(m,n)$。在几何的 $k[x]$ 上，带一个线性算子 $A$ 的向量空间就是 $k[x]$-模，其不变因子由 $xI - A$ 的 Smith 标准型给出，由此得到有理标准型与 Jordan 标准型；而在 $k[x]/(x^2)$ 上，剩余域 $k$ 的投射分解无限延续。在非交换线性的 $M_n(k)$ 上，每个模都是列空间 $k^n$ 的直和，因而既投射又内射，一切高阶 $\operatorname{Ext}$ 消失；但当 $n \ge 2$ 时 $k^n$ 投射而不自由。
 
@@ -418,7 +418,7 @@ $$
 
   故 $[\mathrm{GL}(R), \mathrm{GL}(R)] \subseteq E(R)$。 $\blacksquare$
 
-> [!NOTE] 定义 5.38（Whitehead 群 $K_1(R)$、Steinberg 群与 Milnor $K_2(R)$）
+> [!NOTE] 定义 5.38（Whitehead 群 $K_1(R)$、Steinberg 群与 $K_2(R)$）
 > 1. 定义**一阶 $K$-群**（Whitehead 群）为 $K_1(R) \coloneqq \mathrm{GL}(R)/E(R) = \mathrm{GL}(R)^{\mathrm{ab}}$。当 $R$ 交换时，行列式给出可裂满射 $\det \colon K_1(R) \twoheadrightarrow R^\times$，于是 $K_1(R) \cong R^\times \oplus SK_1(R)$，其中 $SK_1(R) \coloneqq \mathrm{SL}(R)/E(R)$；对域与欧氏整环（如 ${\mathbb{Z}}, k[x]$）有 $SK_1(R) = 0$，故 $K_1(k) \cong k^\times$、$K_1({\mathbb{Z}}) \cong \{\pm 1\}$。对除环 $D$，$K_1(D) \cong D^\times/[D^\times, D^\times]$（Dieudonné 行列式）。
 > 2. 对 $n \ge 3$，定义 **Steinberg 群**（Steinberg group）$\mathrm{St}_n(R)$ 为由生成元 $x_{ij}(r)$（$1 \le i \ne j \le n$，$r \in R$）受以下初等关系生成的群：
 >
@@ -432,7 +432,7 @@ $$
 > \end{gathered}
 > $$
 >
->     令 $\mathrm{St}(R) \coloneqq \varinjlim \mathrm{St}_n(R)$，满同态 $\phi \colon \mathrm{St}(R) \twoheadrightarrow E(R)$（$x_{ij}(r) \mapsto e_{ij}(r)$）是完满群 $E(R)$ 的万有中心扩张。定义 **Milnor $K_2$-群**为
+>     令 $\mathrm{St}(R) \coloneqq \varinjlim \mathrm{St}_n(R)$，满同态 $\phi \colon \mathrm{St}(R) \twoheadrightarrow E(R)$（$x_{ij}(r) \mapsto e_{ij}(r)$）是完满群 $E(R)$ 的万有中心扩张。按 Milnor 的构造，定义环 $R$ 的**二阶 $K$-群**为
 >
 > $$
 > \begin{aligned}
@@ -555,7 +555,7 @@ for sizes in ([2, 2], [2, 1, 1]):
 > [!NOTE] 分类不变量账本与跨章联系
 > - **完全不变量**：PID 上有限生成模在同构下由（秩，不变因子 $a_1 \mid \cdots \mid a_t$）完全分类，等价地由（秩，初等因子的多重集）分类；PID 上矩阵在相抵下由 Smith 标准型分类，可由行列式因子 $\Delta_k$ 算出；$M_n(k)$ 中矩阵在相似下由 $xI - A$ 的不变因子分类（有理标准型），$\chi_A$ 分裂时由初等因子分类（Jordan 标准型，第 1.1 节）；有限阿贝尔群由每个素数 $p$ 上的一个整数分拆分类。
 > - **同调判据**：$P$ 投射 $\iff \operatorname{Ext}^1(P, -) = 0$；$I$ 内射 $\iff \operatorname{Ext}^1(R/{\mathfrak{a}}, I) = 0$（Baer）；$F$ 平坦 $\iff \operatorname{Tor}_1(R/{\mathfrak{a}}, F) = 0$（理想判据）；$\operatorname{pd} M \le n \iff \operatorname{Ext}^{n+1}(M, -) = 0$；$M$ 被 $N$ 的扩张由 $\operatorname{Ext}^1(M, N)$ 分类。
-> - **障碍的度量与代数 $K$-理论**：投射不自由由 Grothendieck 群 $K_0(R)$ 度量（Dedekind 整环上 $\widetilde{K}_0(R) \cong \operatorname{Pic}(R) \cong \operatorname{Cl}(R)$，第 11、12 章）；稳定线性群的交换化给出 $K_1(R) = \mathrm{GL}(R)/E(R)$；Steinberg 群的核给出 $K_2(R) = H_2(E(R), {\mathbb{Z}})$，经 Merkurjev–Suslin 定理连接 Brauer 群 $\operatorname{Br}_n(F)$（第 4.2 节）；高阶 $K_n(R)$ 由 Quillen $+$-构造与 $Q$-构造定义。无挠不平坦由 $\operatorname{Tor}_1$ 度量；整体维数在三个试水模型上分别为 $1$、$\infty$、$0$。
+> - **障碍的度量与代数 $K$-理论**：Grothendieck 群 $K_0(R)$ 记录有限生成投射模的稳定同构类（Dedekind 整环上 $\widetilde{K}_0(R) \cong \operatorname{Pic}(R) \cong \operatorname{Cl}(R)$，第 11、12 章）；稳定线性群的交换化给出 $K_1(R) = \mathrm{GL}(R)/E(R)$；Steinberg 群的核给出 $K_2(R) = H_2(E(R), {\mathbb{Z}})$，经 Merkurjev–Suslin 定理连接 Brauer 群 $\operatorname{Br}_n(F)$（第 4.2 节）；高阶 $K_n(R)$ 由 Quillen $+$-构造与 $Q$-构造定义。无挠不平坦由 $\operatorname{Tor}_1$ 度量；整体维数在三个试水模型上分别为 $1$、$\infty$、$0$。
 > - **跨章贯通**：导出函子的一般框架见卷一第 10 章，$\operatorname{Ext}^n = \operatorname{Hom}_{D(R)}(-, -[n])$ 见卷一第 17 章；第 6 章把群上同调与 Hochschild 上同调写成 $\operatorname{Ext}_{{\mathbb{Z}}[G]}$ 与 $\operatorname{Ext}_{A^e}$；第 10 章用 Koszul 复形与 $\operatorname{Ext}$ 定义深度，证明 $\operatorname{gl.dim} k[x_1, \dots, x_n] = n$；万有系数定理用于卷五第 10 章的同调计算。
 
 ## 本章习题

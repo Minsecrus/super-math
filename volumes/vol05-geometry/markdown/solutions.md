@@ -332,7 +332,7 @@ $$
 \det[X_1, X_2, B_1, B_2] = \sec^4\phi \ge 1 > 0.
 $$
 
-特别在原点 $q_0=(0,0,0,0)$ 处四向量依次为 $e_1,e_4,-e_3,e_2$，矩阵满秩为 $4$。由于 $\{X_1,X_2,B_1,B_2\}$ 在连通构型空间上处处满秩，控制分布处处满足 Hörmander 括号生成条件；由定理 2.17 知，前轮转向汽车仅靠前进与打方向盘即可在全局上到达任意目标姿态。
+特别在原点 $q_0=(0,0,0,0)$ 处四向量依次为 $e_1,e_4,-e_3,e_2$，矩阵满秩为 $4$。由于 $\{X_1,X_2,B_1,B_2\}$ 在连通构型空间上处处满秩，控制分布处处满足 Hörmander 括号生成条件；由定理 2.17 知，前轮转向汽车通过进退和转向即可到达任意目标姿态。
 
 由于侧移 $B_2=[X_1,[X_1,X_2]]$ 属二阶嵌套括号，令一阶交换子 $C(\varepsilon)=\Phi_{X_2}^{-\varepsilon}\Phi_{X_1}^{-\varepsilon}\Phi_{X_2}^{\varepsilon}\Phi_{X_1}^{\varepsilon}$（近似 $\Phi_{B_1}^{\varepsilon^2}$），再构造 10 段嵌套控制环路 $C^{-1}(\varepsilon)\circ\Phi_{X_1}^{-\varepsilon}\circ C(\varepsilon)\circ\Phi_{X_1}^{\varepsilon}(q_0)$。解析积分可知其精确终点满足 $\Delta x=\varepsilon\bigl(1-\cos(\varepsilon\tan\varepsilon)\bigr)=\tfrac{1}{2}\varepsilon^5+O(\varepsilon^7)$、$\Delta y=\varepsilon\sin(\varepsilon\tan\varepsilon)=\varepsilon^3+O(\varepsilon^5)$ 与 $\Delta\theta=\Delta\phi=0$，主导位移恰为 $+\varepsilon^3[X_1,B_1]_{q_0}=(0,+\varepsilon^3,0,0)$。自包含代码如下：
 
@@ -907,7 +907,7 @@ $$
 Y_u = (\cosh u\cos v, \cosh u\sin v, 0), \quad Y_v = (-\sinh u\sin v, \sinh u\cos v, 1),
 $$
 
-故 $E_Y = \cosh^2 u$，$F_Y = 0$，$G_Y = \sinh^2 u + 1 = \cosh^2 u$，诱导度规亦为 $\mathrm{d} s_Y^2 = \cosh^2 u(\mathrm{d} u^2 + \mathrm{d} v^2)$。因第一基本形式完全一致，映射 $X(u, v) \mapsto Y(u, v)$ 为局部等距。
+故 $E_Y = \cosh^2 u$，$F_Y = 0$，$G_Y = \sinh^2 u + 1 = \cosh^2 u$，诱导度规亦为 $\mathrm{d} s_Y^2 = \cosh^2 u(\mathrm{d} u^2 + \mathrm{d} v^2)$。螺旋面上第三坐标决定 $v$，进而前两坐标决定 $u$。因第一基本形式完全一致，映射 $Y(u, v) \mapsto X(u, v)$ 是局部等距。
 
 (b) 对悬链面，$X_u \times X_v = (-\cosh u\cos v, -\cosh u\sin v, \sinh u\cosh u)$，模长为 $\cosh^2 u$，单位法向 $\nu_X = (-\operatorname{sech} u\cos v, -\operatorname{sech} u\sin v, \tanh u)$。又
 
@@ -1016,7 +1016,7 @@ $$
 = t^2 - \frac{t^4}{3}\langle R(w, u)u, w \rangle + O(t^5).
 $$
 
-在法坐标 $(x^1, \dots, x^n)$ 下，因 $J(t) = (\mathrm{d}\exp_p)_{tu}(tw) = t w^k \partial_k|_{tu}$，将 $x = tu$ 极化即得 $g_{kl}(x) = \delta_{kl} - \frac{1}{3}R_{kilj}(0) x^i x^j + O(|x|^3)$。应用矩阵行列式展开 $\det(I + A) = 1 + \operatorname{tr} A + O(\|A\|^2)$，有
+在法坐标 $(x^1, \dots, x^n)$ 下，因 $J(t) = (\mathrm{d}\exp_p)_{tu}(tw) = t w^k \partial_k|_{tu}$，由 Gauss 引理补入径向分量，再对 $w$ 极化并记 $x = tu$，即得 $g_{kl}(x) = \delta_{kl} - \frac{1}{3}R_{kilj}(0) x^i x^j + O(|x|^3)$。应用矩阵行列式展开 $\det(I + A) = 1 + \operatorname{tr} A + O(\|A\|^2)$，有
 
 $$
 \det(g_{kl}(x)) = 1 - \frac{1}{3} \sum_{k=1}^n R_{kikj}(0) x^i x^j + O(|x|^3)
@@ -1215,7 +1215,7 @@ $$
 = \left(\frac{|x|^2}{4} - \frac{x \cdot \nabla f}{2} + \frac{|\nabla f|^2}{4}\right) u\,\mathrm{d} x.
 $$
 
-由 Cauchy–Schwarz 不等式有 $|x \cdot \nabla f|\,u \le \frac{1}{2}(|x|^2 + |\nabla f|^2)u \in L^1({\mathbb{R}}^n)$，故上式三项均绝对可积且 $|\nabla v| \in L^2({\mathbb{R}}^n, \mathrm{d}\mu)$。为严格处理交叉项的分部积分，任取径向光滑截断函数 $\chi \in C_c^\infty({\mathbb{R}}^n)$ 满足 $0 \le \chi \le 1$、在 $B_1(0)$ 上 $\chi \equiv 1$ 且支集含于 $B_2(0)$，置 $\chi_R(x) \coloneqq \chi(x/R)$。在紧支集上分部积分得
+由 Cauchy–Schwarz 不等式有 $|x \cdot \nabla f|\,u \le \frac{1}{2}(|x|^2 + |\nabla f|^2)u \in L^1({\mathbb{R}}^n)$，故上式三项均绝对可积且 $|\nabla v| \in L^2({\mathbb{R}}^n, \mathrm{d}\mu)$。为严格处理交叉项的分部积分，取沿径向单调不增的光滑截断函数 $\chi \in C_c^\infty({\mathbb{R}}^n)$ 满足 $0 \le \chi \le 1$、在 $B_1(0)$ 上 $\chi \equiv 1$ 且支集含于 $B_2(0)$，置 $\chi_R(x) \coloneqq \chi(x/R)$。在紧支集上分部积分得
 
 $$
 -\frac{1}{2}\int_{{\mathbb{R}}^n} \chi_R(x \cdot \nabla f) u\,\mathrm{d} x
@@ -1248,7 +1248,7 @@ $$
 最后去除有限二阶矩假定：对任意满足 $\int u\,\mathrm{d} x = 1$ 与 $\int |\nabla f|^2 u\,\mathrm{d} x < \infty$ 的光滑 $f$，记 $w \coloneqq \sqrt{u} \in H^1({\mathbb{R}}^n)$，用上述截断构造紧支归一化函数 $w_R \coloneqq c_R\chi_R w \in C_c^\infty({\mathbb{R}}^n)$，其中 $c_R = \bigl(\int \chi_R^2 u\,\mathrm{d} x\bigr)^{-1/2} \to 1^+$。对 $v_R \coloneqq (2\pi)^{n/4} e^{|x|^2/4} w_R \in C_c^\infty({\mathbb{R}}^n)$ 重复上述推导，紧支集保证二阶矩有限且边界项为零，从而得到
 
 $$
-\int_{{\mathbb{R}}^n} \Bigl(2|\nabla w_R|^2 - w_R^2\ln(w_R^2) - \frac{n}{2}\ln(2\pi) - n\Bigr)\,\mathrm{d} x \ge 0.
+\int_{{\mathbb{R}}^n} \Bigl(2|\nabla w_R|^2 - w_R^2\ln(w_R^2)\Bigr)\,\mathrm{d} x - \frac{n}{2}\ln(2\pi) - n \ge 0.
 $$
 
 当 $R \to \infty$ 时，由 $|\nabla\chi_R| \le C/R$ 得 $\int |\nabla w_R|^2\,\mathrm{d} x \to \int |\nabla w|^2\,\mathrm{d} x = \frac{1}{4}\int |\nabla f|^2 u\,\mathrm{d} x$；对熵项将 $u\ln u$ 拆为正负部，由 Sobolev 嵌入知 $u(\ln u)_+ \in L^1({\mathbb{R}}^n)$ 且 $\chi_R^2\ln(\chi_R^2) \in [-e^{-1}, 0]$ 逐点趋于 $0$，于是控制收敛与单调收敛定理共同给出 $\int w_R^2\ln(w_R^2)\,\mathrm{d} x \to \int u\ln u\,\mathrm{d} x \in [-\infty, +\infty)$，取极限即证 $\mathcal{W}(g_{\mathrm{Euc}}, f, 1/2) \ge 0$ 对无二阶矩限制的一般光滑 $f$ 依然成立，再由标度不变性推广至任意 $\tau > 0$。
@@ -1476,7 +1476,7 @@ $$
 \le 2\pi.
 $$
 
-注意紧群作用下的轨道空间 $L/G$ 仍是完备长度空间（商映射不增长度且 $d(p, x)$ 可由 $L$ 中近似最短曲线的投影逼近），由此证得 $k \le 0$ 时 $L/G$ 整体为 $\mathrm{CBB}(k)$，而 $k > 0$ 时任意半径 $< D_k/4$ 的开球为 $\mathrm{CBB}(k)$。取 $L = S^n$（满足 $\mathrm{CBB}(1)$，$D_1 = \pi$）与紧群 $G = \{\pm 1\}$，即知 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 局部为 $\mathrm{CBB}(1)$（实际上整体也是 $\mathrm{CBB}(1)$）。
+轨道空间也是完备长度空间。事实上，任一 Cauchy 列都有相邻点距离之和有限的子列，依次选择实现轨道距离的代表元，即得 $L$ 中的收敛列，投影回去便得原列的极限。投影实现轨道距离的代表元之间的近似最短曲线又给出长度性质，由此证得 $k \le 0$ 时 $L/G$ 整体为 $\mathrm{CBB}(k)$，而 $k > 0$ 时任意半径 $< D_k/4$ 的开球内成立 $\mathrm{CBB}(k)$ 四点比较。取 $L = S^n$（满足 $\mathrm{CBB}(1)$，$D_1 = \pi$）与紧群 $G = \{\pm 1\}$，即知 ${\mathbb{RP}}^n = S^n/\{\pm 1\}$ 局部为 $\mathrm{CBB}(1)$（实际上整体也是 $\mathrm{CBB}(1)$）。
 
 **7.5.** 沿 Brenier–McCann 映射 $F_t(x) = \exp_x(-t\nabla\varphi(x))$，变量替换 $\mu_t = (F_t)_*\mu_0$ 与 Monge–Ampère 关系 $\rho_t(F_t(x)) J_t(x) = \rho_0(x)$ 将 Boltzmann 熵化为对固定初始测度 $\mu_0$ 的积分：
 
@@ -1685,7 +1685,7 @@ $$
 
 再次，$\iota_R(\mathrm{d}\tilde\alpha) = \iota_R\omega_0 = -2\sum_{k=1}^{n+1}(x_k\mathrm{d} x_k + y_k\mathrm{d} y_k) = -\mathrm{d}(|z|^2)$，其限制到 $S^{2n+1}$（$|z|^2 \equiv 1$）恒为零，故 $\iota_R\mathrm{d}\alpha = 0$。由唯一性，$R$ 正是 $\alpha$ 的 Reeb 向量场。在复坐标 $z_k = x_k + iy_k$ 下，$R(z) = 2iz$，其流 $\phi_t(z) = e^{2it}z$ 的全体轨道都是周期为 $\pi$ 的 Hopf 大圆。
 
-**8.5.** 因为线性映射 $A \coloneqq PM\colon {\mathbb{R}}^{2n} \to {\mathbb{R}}^2$ 满射（$M$ 可逆且 $P$ 满射），单位球 $B^{2n}(r)$ 在 $A$ 下的像为
+**8.5.** 因为线性映射 $A \coloneqq PM\colon {\mathbb{R}}^{2n} \to {\mathbb{R}}^2$ 满射（$M$ 可逆且 $P$ 满射），半径为 $r$ 的球 $B^{2n}(r)$ 在 $A$ 下的像为
 
 $$
 A\bigl(B^{2n}(r)\bigr)
@@ -1811,7 +1811,7 @@ $$
 
 因 ${\mathbb{RP}}^2$ 道路连通且局部道路连通，由定理 9.9(1) 存在连续提升 $\tilde f:{\mathbb{RP}}^2\to{\mathbb{R}}$ 满足 $p\circ\tilde f=f$。在可缩空间 ${\mathbb{R}}$ 中，令 $\tilde H(x,t)=(1-t)\tilde f(x)$，则 $H=p\circ\tilde H:{\mathbb{RP}}^2\times I\to S^1$ 是从 $f$ 到常映射 $1$ 的连续同伦，故 $f$ 零伦。
 
-**9.3.** 记 $X=S^1\vee S^1$，由推论 9.14 知 $\pi_1(X,x_0)\cong F_2=\langle a,b\rangle$。由定理 9.11 与命题 9.8(2)，$X$ 的 $d$ 叶连通覆叠同构类与 $F_2$ 中指标为 $d$ 的子群共轭类一一对应。等价地，右作用 $H\backslash F_2$ 给出传递同态 $\rho:F_2\to S_d$（由 $(\sigma_a,\sigma_b)\in S_d^2$ 决定），子群共轭类对应传递置换对在 $S_d$ 同时共轭下的轨道。
+**9.3.** 记 $X=S^1\vee S^1$，由推论 9.14 知 $\pi_1(X,x_0)\cong F_2=\langle a,b\rangle$。由定理 9.11 与命题 9.8(2)，$X$ 的 $d$ 叶连通覆叠同构类与 $F_2$ 中指标为 $d$ 的子群共轭类一一对应。等价地，在 $H\backslash F_2$ 上令 $\rho(g)(Hx)=Hxg^{-1}$，得到传递同态 $\rho:F_2\to S_d$（由 $(\sigma_a,\sigma_b)\in S_d^2$ 决定），子群共轭类对应传递置换对在 $S_d$ 同时共轭下的轨道。
 
 **情形 $d=2$**：任意指标 $2$ 子群均正规，故 $H=\operatorname{ker}(\phi:F_2\twoheadrightarrow{\mathbb{Z}}/2)$。满同态 $\phi:F_2\to{\mathbb{Z}}/2$ 由非零对 $(\phi(a),\phi(b))\in({\mathbb{Z}}/2)^2\setminus\{(0,0)\}$ 唯一确定，共 $2^2-1=3$ 个，且 $\operatorname{Aut}({\mathbb{Z}}/2)=1$。因此 $S^1\vee S^1$ 恰有 $3$ 个 $2$ 叶连通覆叠（全部正规），覆叠变换群均为 ${\mathbb{Z}}/2$。
 
@@ -1872,22 +1872,23 @@ $$
 
 特别取 $n=2$：对任意 $m\ge 2$，取 $d=m-1$，则指标 $d$ 子群（如满同态 $F_2\twoheadrightarrow{\mathbb{Z}}/d$ 之核）满足 $\operatorname{rank}(H)=1+(m-1)(2-1)=m$，即 $H\cong F_m$。为得 $F_\infty$，取 $\tilde X$ 为沿水平直线 ${\mathbb{R}}$ 排列的整数顶点 $\{k\in{\mathbb{Z}}\}$，水平有向边 $k\to k+1$ 标记为 $a$，每个顶点 $k$ 处附着一条标记为 $b$ 的自环。显然每点恰有 $a,b$ 入出边各一，构成 $S^1\vee S^1$ 的无限叶连通覆叠；极大树 $T$ 为整条水平轴 ${\mathbb{R}}$，剩余非树边为可数无穷条 $b$-自环（对应基元 $\{a^k b a^{-k}:k\in{\mathbb{Z}}\}$），故 $p_*\pi_1(\tilde X)\cong F_\infty$。
 
-**9.6.** 利用 `itertools.permutations` 枚举 $S_d\times S_d$，筛出传递置换对 $(\sigma_a,\sigma_b)$；通过遍历 $g\in S_d$ 取字典序最小共轭对 $(g\sigma_a g^{-1},g\sigma_b g^{-1})$ 归并无基点同构类，并用唯一提升法统计覆叠变换群阶数。完整自包含 Python 代码如下：
+**9.6.** 利用 `itertools.permutations` 枚举 $S_d\times S_d$，从顶点 $0$ 沿正向边遍历（有限置换的逆是其正整数次幂），筛出传递置换对 $(\sigma_a,\sigma_b)$，同时数出非树边以验证秩公式；通过遍历 $g\in S_d$ 取字典序最小共轭对 $(g\sigma_a g^{-1},g\sigma_b g^{-1})$ 归并无基点同构类，并用唯一提升法统计覆叠变换群阶数。完整自包含 Python 代码如下：
 
 ```python
 from itertools import permutations
 from math import factorial
 
-def is_connected(sa, sb, d):
-    seen, stack = {0}, [0]
+def cover_rank(sa, sb, d):
+    seen, stack, rank = {0}, [0], 0
     while stack:
         u = stack.pop()
-        for p in (sa, sb):
-            for v in (p[u], p.index(u)):
-                if v not in seen:
-                    seen.add(v)
-                    stack.append(v)
-    return len(seen) == d
+        for v in (sa[u], sb[u]):
+            if v in seen:
+                rank += 1
+            else:
+                seen.add(v)
+                stack.append(v)
+    return rank if len(seen) == d else None
 
 def deck_order(sa, sb, d):
     cnt = 0
@@ -1926,8 +1927,10 @@ for d in (2, 3, 4):
     hom_cnt = 0
     for sa in perms:
         for sb in perms:
-            if not is_connected(sa, sb, d):
+            rank = cover_rank(sa, sb, d)
+            if rank is None:
                 continue
+            assert rank == 1 + d
             hom_cnt += 1
             rep = canon(sa, sb, d, perms)
             if rep not in classes:
@@ -2313,7 +2316,7 @@ $$
 $$
 
   因 $\varphi(a)^2,\varphi(a)\varphi(b),\varphi(b)^2$ 在 $A_{\mathrm{PL}}^4(X)$ 中皆为上边缘，可相应延拓 $\varphi$ 至 $V^3$。此时 $H^3=H^4=0$，且 $\mathrm{d} V^3\subseteq\Lambda^2 V$ 满足极小性，得 $\dim_{\mathbb{Q}} V^3=3$。
-3. **$4$ 次**：考察 $\Lambda(V^2\oplus V^3)$ 的 $5$ 次部分 $V^2\otimes V^3$（维数 $2\times 3=6$，基为 $ax,ay,az,bx,by,bz$），微分 $\mathrm{d}$ 将其映至 $6$ 次部分 $\operatorname{Sym}^3(V^2)=\langle a^3,a^2b,ab^2,b^3\rangle$（维数 $4$）：
+3. **$4$ 次**：考察 $\Lambda(V^2\oplus V^3)$ 的 $5$ 次部分 $V^2\otimes V^3$（维数 $2\times 3=6$，基为 $ax,ay,az,bx,by,bz$），微分 $\mathrm{d}$ 将其映至 $6$ 次空间中由 $a,b$ 生成的子空间 $\operatorname{Sym}^3(V^2)=\langle a^3,a^2b,ab^2,b^3\rangle$（维数 $4$）：
   
 $$
 \begin{aligned}
@@ -2455,7 +2458,7 @@ $$
 \widetilde{K}(S^2\vee S^4)\cong\widetilde{K}(S^2)\oplus\widetilde{K}(S^4)\cong{\mathbb{Z}}\cdot a_1\oplus{\mathbb{Z}}\cdot a_2,
 $$
 
-且其上乘法全为零（因任何两个元素的拉回分别在两个分量上限制为零，或直接因 $S^2\vee S^4=\Sigma(S^1\vee S^3)$ 是悬置空间，由两可缩锥覆盖给出所有正维乘积为零）。
+且其上乘法全为零（因乘积限制到每个球面都是两个约化类之积，故为零，或直接因 $S^2\vee S^4=\Sigma(S^1\vee S^3)$ 是悬置空间，由两可缩锥覆盖给出所有正维乘积为零）。
 
 (b) 反设 $S^{2k}$（$k\ge 1$）存在 $H$-空间乘法 $\mu:S^{2k}\times S^{2k}\to S^{2k}$，双侧单位元记作 $e\in S^{2k}$。令 $i_1(x)=(x,e)$ 与 $i_2(x)=(e,x)$ 为两个轴包含，则 $\mu\circ i_1=\mu\circ i_2=\mathrm{id}_{S^{2k}}$。如 (a) 所示，$K(S^{2k})\cong{\mathbb{Z}}[\gamma]/(\gamma^2)$ 且 $K(S^{2k}\times S^{2k})\cong{\mathbb{Z}}[\alpha,\beta]/(\alpha^2,\beta^2)$，其中 $i_1^*(\alpha)=\gamma,i_1^*(\beta)=0$，$i_2^*(\alpha)=0,i_2^*(\beta)=\gamma$。因 $\mu^*$ 保持增广理想 $\widetilde{K}$，可写
 
@@ -2652,7 +2655,7 @@ $$
 
 方程恰有两个相异实根（即 $\partial\mathcal{U}^2$ 上两个相异不动点）当且仅当 $\Delta > 0$，即 $|\operatorname{tr} g| = |a+d| > 2$。（当 $\Delta = 0$ 时恰有一个实不动点；当 $\Delta < 0$ 时有一对共轭复根，恰有一个落在 $\mathcal{U}^2$ 内部。）
 
-(b) 设 $|\operatorname{tr} A| > 2$，其两个相异实不动点为 $x_-, x_+ \in {\mathbb{R}}\cup\{\infty\}$。因 $\mathrm{PSL}_2({\mathbb{R}})$ 在 $\partial\mathcal{U}^2$ 的有序三元组上传递，可取 $h \in \mathrm{PSL}_2({\mathbb{R}})$ 将 $x_-, x_+$ 分别映至 $0, \infty$。共轭变换 $hgh^{-1}$ 保持共轭不变量 $|\operatorname{tr} g|$ 与平移长度 $\ell(g)$，且固定 $0$ 与 $\infty$，必形如伸缩变换 $w \mapsto \lambda^2 w$（$\lambda > 0, \lambda \neq 1$），对应矩阵
+(b) 设 $|\operatorname{tr} A| > 2$，其两个相异实不动点为 $x_-, x_+ \in {\mathbb{R}}\cup\{\infty\}$。因 $\mathrm{PSL}_2({\mathbb{R}})$ 在 $\partial\mathcal{U}^2$ 的相异两点组成的有序对上传递，可取 $h \in \mathrm{PSL}_2({\mathbb{R}})$ 将 $x_-, x_+$ 分别映至 $0, \infty$。共轭变换 $hgh^{-1}$ 保持共轭不变量 $|\operatorname{tr} g|$ 与平移长度 $\ell(g)$，且固定 $0$ 与 $\infty$，必形如伸缩变换 $w \mapsto \lambda^2 w$（$\lambda > 0, \lambda \neq 1$），对应矩阵
 
 $$
 h A h^{-1} = \pm \begin{pmatrix} \lambda & 0 \\ 0 & \lambda^{-1} \end{pmatrix}.
@@ -2689,7 +2692,7 @@ $$
 
 故映射 $x \mapsto b^{-1}a,\; y \mapsto a^{-1}b^2$ 与 $a \mapsto xyx,\; b \mapsto xy$ 互为群同态逆，证得 $G \cong \langle a, b \mid a^2 = b^3 \rangle$。
 
-中心元检验：令 $z = a^2 = b^3$，则 $z a = a^3 = a z$ 且 $z b = b^4 = b z$，故 $z \in Z(G)$。由自然满同态 $G \twoheadrightarrow \langle a,b \mid a^2 = b^3 = 1 \rangle \cong {\mathbb{Z}}/2 * {\mathbb{Z}}/3 \cong \mathrm{PSL}_2({\mathbb{Z}})$（其核恰由 $z$ 生成）或 $a \mapsto 3, b \mapsto 2$ 映到 ${\mathbb{Z}}$ 知 $z \mapsto 6 \neq 0$，故 $z \neq 1$，中心非平凡。
+中心元检验：令 $z = a^2 = b^3$，则 $z a = a^3 = a z$ 且 $z b = b^4 = b z$，故 $z \in Z(G)$。由 $a \mapsto 3, b \mapsto 2$ 定义的同态 $G\to{\mathbb{Z}}$ 可知 $z \mapsto 6 \neq 0$，故 $z \neq 1$，中心非平凡。
 
 交换化计算：在阿贝尔群中 $a^2 = b^3$ 记为 $2a = 3b$。引入新基 $u = a - b$、$v = 3b - 2a = 0$，反解 $a = 3u$、$b = 2u$，故 $G/[G,G] \cong \langle u \rangle \cong {\mathbb{Z}}$（等价地由 $xyx = yxy$ 交换化即得 $x = y$，同构于 ${\mathbb{Z}}$）。
 
@@ -2994,7 +2997,9 @@ V_pad = np.vstack([V0, np.zeros((6, 2))])
 V_ev = np.zeros((12, 2)); V_ev[1::2, :] = V0
 E_od = np.zeros((12, 2)); E_od[0, 0] = 1.0; E_od[2, 1] = 1.0
 sv = lambda M: np.linalg.svd(M, compute_uv=False)[-1]
-gs = lambda M: np.linalg.qr(M)[0]
+def gs(M):
+    Q, R = np.linalg.qr(M)
+    return Q * np.sign(np.diag(R))
 ts = np.linspace(0, 1, 101)
 s1 = min(sv((1 - t) * V_pad + t * V_ev) for t in ts)
 s2 = min(sv((1 - t) * V_ev + t * E_od) for t in ts)
@@ -3013,7 +3018,7 @@ pre-GS min sv: L=0.589135, U=0.707107
 post-GS min sv: H1=1.000000, H2=1.000000
 ```
 
-解读：在 $41 \times 96$ 网格上，$|\det H(t,\theta)|$ 严格锁定在 $1.000000$，两端误差不超 $1.73\times 10^{-16}$，精确实现题 14.5(b) 的贴合同伦。对 $\operatorname{Gr}_2({\mathbb{R}}^4)$ 中随机 2 维子空间，正交投影 $P = QQ^\top$ 在 $10^{-16}$ 精度内满足幂等性、对称性与 $\operatorname{tr} P = 2$（这正是 $\operatorname{Gr}_k({\mathbb{R}}^N)$ 嵌入对称矩阵空间作为万有分类空间的显式矩阵模型）。在截断空间 ${\mathbb{R}}^{12}$ 中，Gram–Schmidt 正交化之前的两段线性插值标架 $L_t(V_0) = (1-t)V_{\mathrm{pad}} + tV_{\mathrm{ev}}$ 与 $U_t(V_0) = (1-t)V_{\mathrm{ev}} + tE_{\mathrm{od}}$ 的最小奇异值全程分别为 $0.589135 > 0$ 与 $0.707107 > 0$，保证插值标架永不降秩，从而 Gram–Schmidt 正交化算子 $\mathrm{GS}$ 在整个同伦区间上良定义且连续；特别地，因 $V_{\mathrm{ev}}$ 与 $E_{\mathrm{od}}$ 的列空间分居偶、奇坐标而严格正交，对任意单位向量 $u \in {\mathbb{R}}^2$ 有 $\|U_t(V_0)u\| = \sqrt{(1-t)^2 + t^2}$，在 $t = \frac{1}{2}$ 处取精确极小值 $1/\sqrt{2} \approx 0.707107$，与数值结果完全吻合。施加正交化之后，所得标准正交标架 $H_1 = \mathrm{GS}(L_t(V_0))$ 与 $H_2 = \mathrm{GS}(U_t(V_0)) \in V_2({\mathbb{R}}^{12})$ 满足 $Q^\top Q = I_2$，其全部奇异值自然恒等于 $1.000000$。
+解读：在 $41 \times 96$ 网格上，$|\det H(t,\theta)|$ 严格锁定在 $1.000000$，两端误差不超 $1.73\times 10^{-16}$，精确实现题 14.5(b) 的贴合同伦。对 $\operatorname{Gr}_2({\mathbb{R}}^4)$ 中随机 2 维子空间，正交投影 $P = QQ^\top$ 在 $10^{-16}$ 精度内满足幂等性、对称性与 $\operatorname{tr} P = 2$（这正是 $\operatorname{Gr}_k({\mathbb{R}}^N)$ 嵌入对称矩阵空间的显式矩阵模型）。在截断空间 ${\mathbb{R}}^{12}$ 中，Gram–Schmidt 正交化之前的两段线性插值标架 $L_t(V_0) = (1-t)V_{\mathrm{pad}} + tV_{\mathrm{ev}}$ 与 $U_t(V_0) = (1-t)V_{\mathrm{ev}} + tE_{\mathrm{od}}$ 的最小奇异值在网格上的最小值分别为 $0.589135 > 0$ 与 $0.707107 > 0$，而定理 14.12 中的单射性与正交性保证两段插值在整个区间内永不降秩，从而 Gram–Schmidt 正交化算子 $\mathrm{GS}$ 在整个同伦区间上良定义且连续；特别地，因 $V_{\mathrm{ev}}$ 与 $E_{\mathrm{od}}$ 的列空间分居偶、奇坐标而严格正交，对任意单位向量 $u \in {\mathbb{R}}^2$ 有 $\|U_t(V_0)u\| = \sqrt{(1-t)^2 + t^2}$，在 $t = \frac{1}{2}$ 处取精确极小值 $1/\sqrt{2} \approx 0.707107$，与数值结果完全吻合。施加正交化之后，所得标准正交标架 $H_1 = \mathrm{GS}(L_t(V_0))$ 与 $H_2 = \mathrm{GS}(U_t(V_0)) \in V_2({\mathbb{R}}^{12})$ 满足 $Q^\top Q = I_2$，其全部奇异值自然恒等于 $1.000000$。
 
 ## 第 15 章\quad主丛联络、曲率与 Yang–Mills 规范理论
 
@@ -3180,7 +3185,16 @@ $$
 (\mathrm{d}_A^+\circ \mathrm{d}_A)\xi = P_+(\mathrm{d}_A^2\xi) = P_+([F_A, \xi]) = [P_+(F_A), \xi] = [F_A^+, \xi] = 0.
 $$
 
-故 $0\to\Omega^0(M;\operatorname{Ad} P)\xrightarrow{\mathrm{d}_A}\Omega^1(M;\operatorname{Ad} P)\xrightarrow{\mathrm{d}_A^+}\Omega^2_+(M;\operatorname{Ad} P)\to 0$ 构成三项椭圆上链复形，称为 ASD 瞬子变形复形。几何上，单参数规范变换 $u_t = \exp(t\xi)$ 在 $A$ 处诱导出切向量 $\left.\frac{\mathrm{d}}{\mathrm{d} t}\right|_{t=0}(u_t^*A) = \mathrm{d}\xi + [A,\xi] = \mathrm{d}_A\xi$，故 $\operatorname{im}\mathrm{d}_A$ 正是规范轨道 ${\mathcal{G}}(P)\cdot A$ 在 $A$ 处的切空间；而 $\ker\mathrm{d}_A^+$ 是所有保持一阶 ASD 条件的联络切向量。要使商空间 $H^1_A = \ker\mathrm{d}_A^+ / \operatorname{im}\mathrm{d}_A$ 精确成为瞬子模空间 $\mathcal{M}_{\mathrm{ASD}} = \{F_A^+=0\}/{\mathcal{G}}(P)$ 在 $[A]$ 处的切空间，须满足两项正则性条件：第一，$A$ 不可约，即 $H^0_A = \ker\mathrm{d}_A = 0$，保证规范群稳定子离散（在半单群如 $\mathrm{SU}(2)$ 下仅为群中心），从而规范商在 $[A]$ 附近不出现可约奇点；第二，$A$ 无障碍，即 $H^2_A = \operatorname{coker}\mathrm{d}_A^+ = 0$，保证线性化算子 $\mathrm{d}_A^+$ 满射而消去 Kuranishi 障碍，使 Banach 隐函数定理确保任意一阶 ASD 变形均可积分为真实 ASD 联络族。在这两项条件下，$\mathcal{M}_{\mathrm{ASD}}$ 在 $[A]$ 邻域内光滑且 $T_{[A]}\mathcal{M}_{\mathrm{ASD}} \cong H^1_A$。
+这就得到一个上链复形。为证椭圆性，固定 $0\neq\zeta\in T_x^*M$，略去公共的伴随丛因子和符号约定中的 $i$。主符号序列为
+
+$$
+0\to{\mathbb{R}}\xrightarrow{\;c\mapsto c\zeta\;} T_x^*M
+  \xrightarrow{\;a\mapsto P_+(\zeta\wedge a)\;} \Lambda^2_+T_x^*M\to 0.
+$$
+
+取定向标准正交余标架使 $\zeta=|\zeta|e^1$。第一箭头单射，第二箭头将 $e^1$ 映为零，将 $e^2,e^3,e^4$ 映为自对偶二形式空间的一组基。故符号序列正合，所得椭圆复形称为 ASD 瞬子变形复形。
+
+几何上，单参数规范变换 $u_t = \exp(t\xi)$ 在 $A$ 处诱导出切向量 $\left.\frac{\mathrm{d}}{\mathrm{d} t}\right|_{t=0}(u_t^*A) = \mathrm{d}\xi + [A,\xi] = \mathrm{d}_A\xi$，故 $\operatorname{im}\mathrm{d}_A$ 正是规范轨道 ${\mathcal{G}}(P)\cdot A$ 在 $A$ 处的切空间；而 $\ker\mathrm{d}_A^+$ 是所有保持一阶 ASD 条件的联络切向量。要使商空间 $H^1_A = \ker\mathrm{d}_A^+ / \operatorname{im}\mathrm{d}_A$ 精确成为瞬子模空间 $\mathcal{M}_{\mathrm{ASD}} = \{F_A^+=0\}/{\mathcal{G}}(P)$ 在 $[A]$ 处的切空间，须满足两项正则性条件：第一，$A$ 不可约，即 $H^0_A = \ker\mathrm{d}_A = 0$，保证规范群稳定子离散（在 $\mathrm{SU}(n)$ 情形，由不可约性及 Schur 引理知稳定子恰为群中心），从而规范商在 $[A]$ 附近不出现可约奇点；第二，$A$ 无障碍，即 $H^2_A = \operatorname{coker}\mathrm{d}_A^+ = 0$，保证线性化算子 $\mathrm{d}_A^+$ 满射而消去 Kuranishi 障碍，在 Coulomb 规范切片上应用 Banach 隐函数定理即知任意一阶 ASD 变形均可积分为真实 ASD 联络族。在这两项条件下，$\mathcal{M}_{\mathrm{ASD}}$ 在 $[A]$ 邻域内光滑且 $T_{[A]}\mathcal{M}_{\mathrm{ASD}} \cong H^1_A$。
 
 **15.6.** 取四元数基矩阵 $q_0 = I_2$，$q_k = -i\sigma_k$（$k=1,2,3$），按例 15.19 写出 $A_\mu(x) = \frac{1}{2}(M_\mu - M_\mu^\dagger)/(|x|^2+\lambda^2)$，其中 $M_\mu = x\cdot \partial_\mu\bar x$。因 $|F(x)|^2$ 与 $\operatorname{tr}(F\wedge F)$ 均关于 $\mathrm{SO}(4)$ 球对称，在四维球坐标下体积元为 $2\pi^2 r^3\,\mathrm{d} r$，沿径向 $(r,0,0,0)$ 积分即可高效计算总能量与拓扑荷。
 
@@ -3249,7 +3263,7 @@ print(f"k ={k:.10f} err={abs(k - 1.0):.3e}")
 
 **实测输出与解读**：
 
-- 在采样点 $(0.3,-0.5,0.7,0.2)$ 与 $(1.2,0.4,-0.8,0.9)$ 处，完整非阿贝尔曲率的自对偶残差分别为 $8.682\times 10^{-11}$ 与 $7.963\times 10^{-11}$，与解析模方 $48/(r^2+1)^4$ 的偏差为 $1.571\times 10^{-10}$ 与 $2.644\times 10^{-11}$（达到中心差分截断精度 $O(h^2)$）；若删去交换子 $[A_\mu, A_\nu]$，自对偶残差立刻增大至 $7.037\times 10^{-1}$ 与 $5.259\times 10^{-1}$，证实 BPST 瞬子是本质非阿贝尔解。
+- 在采样点 $(0.3,-0.5,0.7,0.2)$ 与 $(1.2,0.4,-0.8,0.9)$ 处，完整非阿贝尔曲率的自对偶残差分别为 $8.682\times 10^{-11}$ 与 $7.963\times 10^{-11}$，与解析模方 $48/(r^2+1)^4$ 的偏差为 $1.571\times 10^{-10}$ 与 $2.644\times 10^{-11}$（误差同时受中心差分截断与浮点舍入影响）；若删去交换子 $[A_\mu, A_\nu]$，自对偶残差立刻增大至 $7.037\times 10^{-1}$ 与 $5.259\times 10^{-1}$，证实 BPST 瞬子是本质非阿贝尔解。
 - 径向数值积分给出 $\mathcal{YM}(A) = 39.4784176033$（与 $4\pi^2 = 39.4784176044$ 偏差 $1.017\times 10^{-9}$），拓扑荷 $k = 1.0000000000$（与整数 $1$ 偏差 $2.575\times 10^{-11}$），精确饱和了 BPS 拓扑能量下界。
 
 ## 第 16 章\quad示性类、Spin 旋量丛与 Dirac 算子
@@ -3311,7 +3325,7 @@ $$
 \end{aligned}
 $$
 
-因 $\langle h^2, [{\mathbb{CP}}^2]\rangle = 1$，故 $\langle \mathrm{L}(T{\mathbb{CP}}^2), [{\mathbb{CP}}^2]\rangle = 1$（吻合 ${\mathbb{CP}}^2$ 的符号差 $\sigma({\mathbb{CP}}^2)=1$）且 $\langle \operatorname{td}(T{\mathbb{CP}}^2), [{\mathbb{CP}}^2]\rangle = 1$（吻合算术亏格 $\chi({\mathbb{CP}}^2,{\mathcal{O}})=1$）。
+因 $\langle h^2, [{\mathbb{CP}}^2]\rangle = 1$，故 $\langle \mathrm{L}(T{\mathbb{CP}}^2), [{\mathbb{CP}}^2]\rangle = 1$（吻合 ${\mathbb{CP}}^2$ 的符号差 $\sigma({\mathbb{CP}}^2)=1$）且 $\langle \operatorname{td}(T{\mathbb{CP}}^2), [{\mathbb{CP}}^2]\rangle = 1$（吻合全纯 Euler 示性数 $\chi({\mathbb{CP}}^2,{\mathcal{O}})=1$）。
 
 **16.3.** 令 $A_0 = 0$、$A_1 = A$，则 $C = A_1 - A_0 = A$，同伦联络为 $A_t = tA$，其曲率为
 
@@ -3691,7 +3705,7 @@ print(f'Pythagoras err={p_err:.2e}')
 
 实测运行输出：
 
-- 上链复形恒等式与 Betti 数：`||D1 D0|| = 0.0e+00`，`b1 = 2`（最小 $5$ 个特征值为 $0, 0, 0.267949, 0.267949, 0.267949$），与环面的连续调和 $1$-形式空间维数 $\dim\mathcal{H}^1(T^2)=2$ 严格吻合。
+- 计算得到 $\|D_1D_0\|=0$。最小的五个特征值中有两个为零，其余三个均约为 $0.267949$，故 $b_1=2$，与环面上调和 $1$-形式空间的维数一致。
 - 调和性与三项正交检验：`||L1 h|| = 2.37e-13`，三对内积分别为 $\langle h,\mathrm{d} f\rangle = 3.44\times 10^{-14}$、$\langle h,\mathrm{d}^*\beta\rangle = -3.28\times 10^{-15}$、$\langle\mathrm{d} f,\mathrm{d}^*\beta\rangle = 3.77\times 10^{-15}$，且勾股能量误差为 $9.95\times 10^{-14}$（三分量范数分别为 $\|h\|=0.6016$、$\|\mathrm{d} f\|=11.2786$、$\|\mathrm{d}^*\beta\|=10.9203$）。这在离散组合层面上完整实现了定理 17.6 的三项正交直和。
 
 ## 第 18 章\quad复流形、Kähler 几何与 Calabi–Yau 流形
@@ -3716,7 +3730,7 @@ $$
   = |\det(A+iB)|^2 > 0.
 $$
 
-对任意殆复流形 $(M^{2n},J)$，每点切空间均具复标架 $\{e_1,Je_1,\dots,e_n,Je_n\}$，任意两个此种标架间的实过渡矩阵必形如 $\begin{pmatrix}A&-B\\ B&A\end{pmatrix}$（因与 $J_0$ 交换），行列式恒正。由此在全流形上拼出一致定向，故殆复流形典范可定向。
+对任意殆复流形 $(M^{2n},J)$，局部可选取实标架 $\{e_1,Je_1,\dots,e_n,Je_n\}$。把两组标架都依次重排为先列 $e_j$、再列 $Je_j$，过渡矩阵的行列式不变，而矩阵必形如 $\begin{pmatrix}A&-B\\ B&A\end{pmatrix}$（因与 $J_0$ 交换），行列式恒正。由此在全流形上拼出一致定向，故殆复流形典范可定向。
 
 (2) 设 $\dim_{\mathbb{C}} M = 1$（实维数 $2$）。基本 $(1,1)$-形式 $\omega\in\Omega^2(M)$ 是一个实 $2$-形式，其外微分 $\mathrm{d}\omega\in\Omega^3(M)$。因 $\dim_{\mathbb{R}} M=2$，一切 $3$-形式恒为零（$\Omega^3(M)=0$），故 $\mathrm{d}\omega\equiv 0$ 自动成立，任意 Hermite 度规皆为 Kähler 度规。
 
@@ -3845,7 +3859,7 @@ $$
 \chi(X_5) = \int_{X_5} c_3(TX_5) = (-40) \times 5 = -200.
 $$
 
-(2) 设 $M$ 是复维数 $n\ge 3$ 的严格 Calabi–Yau 流形，赋予其唯一 Ricci 平坦 Kähler 度规（$\operatorname{Hol}(M)=\mathrm{SU}(n)$）。在 Ricci 平坦 Kähler 流形上，对任意全纯 $(p,0)$-形式 $\alpha\in\mathcal{H}^{p,0}_{\bar{\partial}}(M)$，由 Bochner 恒等式（因 $\operatorname{Ric}=0$）有 $\int_M |\nabla\alpha|^2\,\mathrm{d}\operatorname{Vol} = \int_M \langle\Delta_{\mathrm{d}}\alpha,\alpha\rangle\,\mathrm{d}\operatorname{Vol} = 0$，故每个全纯 $(2,0)$-形式必全局平行，从而其在基点的值在 $\operatorname{Hol}(M)=\mathrm{SU}(n)$ 作用下不变。
+(2) 设 $M$ 是复维数 $n\ge 3$ 的严格 Calabi–Yau 流形，固定一个 Kähler 类，赋予该类中唯一的 Ricci 平坦 Kähler 度规（$\operatorname{Hol}(M)=\mathrm{SU}(n)$）。在 Ricci 平坦 Kähler 流形上，对任意全纯 $(p,0)$-形式 $\alpha\in\mathcal{H}^{p,0}_{\bar{\partial}}(M)$，由 Bochner 恒等式（因 $\operatorname{Ric}=0$）有 $\int_M |\nabla\alpha|^2\,\mathrm{d}\operatorname{Vol} = \int_M \langle\Delta_{\mathrm{d}}\alpha,\alpha\rangle\,\mathrm{d}\operatorname{Vol} = 0$，故每个全纯 $(2,0)$-形式必全局平行，从而其在基点的值在 $\operatorname{Hol}(M)=\mathrm{SU}(n)$ 作用下不变。
 
 现检验 $\mathrm{SU}(n)$（$n\ge 3$）在 $\Lambda^{2,0}{\mathbb{C}}^n$ 上无非零不动点。考虑极大环面中的对角元 $D=\mathrm{diag}(e^{i\theta_1},\dots,e^{i\theta_n})$（$\sum_\ell\theta_\ell\in 2\pi{\mathbb{Z}}$），它在基元 $\mathrm{d} z^j\wedge\mathrm{d} z^k$（$j<k$）上作用为乘以 $e^{-i(\theta_j+\theta_k)}$，故这些基元是 $D$ 的公共特征向量，一个 $(2,0)$-余向量 $\sum_{j<k}a_{jk}\mathrm{d} z^j\wedge\mathrm{d} z^k$ 在全体 $D$ 下不变当且仅当对每个 $a_{jk}\neq 0$ 的指标对，$e^{-i(\theta_j+\theta_k)}=1$ 对全体 $D$ 成立。但对任意 $j<k$，因 $n\ge 3$ 可另取 $\ell\notin\{j,k\}$，令 $\theta_j=\theta_k=\pi/3$、$\theta_\ell=-2\pi/3$、其余为 $0$，则 $D\in\mathrm{SU}(n)$ 且 $e^{-i(\theta_j+\theta_k)}=e^{-2\pi i/3}\neq 1$。故所有 $a_{jk}=0$，不存在非零平行 $(2,0)$-形式，即 $h^{2,0}(M) = h^{0,2}(M) = 0$。（$n=2$ 时 $\theta_1+\theta_2\equiv 0$，$\mathrm{d} z^1\wedge\mathrm{d} z^2$ 不变，与 $K3$ 曲面 $h^{2,0}=1$ 相符。）
 
@@ -4429,11 +4443,11 @@ for lv in [2, 3, 4]:
 - `lv=3 |V|= 258 mean=0.04919 max=0.10432 south=3.03728`
 - `lv=4 |V|=1026 mean=0.02628 max=0.05595 south=3.08564`
 
-由于闭球面网格上的余切刚度矩阵 $L$ 仅半正定且满足 $L\mathbf{1}=0$，代码固定参考顶点 $0$ 并将求解限制在其余自由顶点上，使约化矩阵 `L[free][:, free]` 成为与源点无关的对称正定可逆矩阵，解出后再整体平移 `phi - phi[src]` 以满足 $\phi(p_0)=0$。随着球面网格每次细分边长 $h$ 减半，全网格平均测地距离误差与最大误差同步减半（稳定一阶线性收敛 $O(h)$），南极点测地距离由 $2.93903 \to 3.03728 \to 3.08564$ 稳步逼近精确大圆距离 $\pi \approx 3.14159$，表明仅需两次稀疏线性求解即可将热核短时渐近转化为实用的全局测地距离求解器。
+由于闭球面网格上的余切刚度矩阵 $L$ 仅半正定且满足 $L\mathbf{1}=0$，代码固定参考顶点 $0$ 并将求解限制在其余自由顶点上，使约化矩阵 `L[free][:, free]` 成为与源点无关的对称正定可逆矩阵，解出后再整体平移 `phi - phi[src]` 以满足 $\phi(p_0)=0$。球面网格每次细分后，平均边长 $h$ 约减半，全网格平均测地距离误差与最大误差也大致减半，在这三个层级上呈一阶收敛趋势，南极点测地距离由 $2.93903 \to 3.03728 \to 3.08564$ 稳步逼近精确大圆距离 $\pi \approx 3.14159$，表明仅需两次稀疏线性求解即可将热核短时渐近转化为实用的全局测地距离求解器。
 
 ## 第 21 章
 
-**21.1.** 记万有覆叠映射为 $\pi : {\mathbb{R}}^2 \to {\mathbb{T}}^2 = {\mathbb{R}}^2/{\mathbb{Z}}^2$。因 $J$ 是平移不变的标准复结构，$\pi$ 是局部全纯覆叠映射，从而任何以单连通曲面 $\Sigma$ 为定义域的 $J$-全纯曲线 $u : \Sigma \to {\mathbb{T}}^2$ 均唯一提升为通常全纯函数 $\tilde u : \Sigma \to {\mathbb{C}} \cong {\mathbb{R}}^2$，且每条闭直线 $L_j$ 在 ${\mathbb{R}}^2$ 中的原像是一族彼此平行的等距直线 $\mathcal{L}_j$。
+**21.1.** 记万有覆叠映射为 $\pi : {\mathbb{R}}^2 \to {\mathbb{T}}^2 = {\mathbb{R}}^2/{\mathbb{Z}}^2$。因 $J$ 是平移不变的标准复结构，$\pi$ 是局部全纯覆叠映射，从而任何以单连通曲面 $\Sigma$ 为定义域的 $J$-全纯曲线 $u : \Sigma \to {\mathbb{T}}^2$ 固定基点的提升后均唯一提升为通常全纯函数 $\tilde u : \Sigma \to {\mathbb{C}} \cong {\mathbb{R}}^2$，且每条闭直线 $L_j$ 在 ${\mathbb{R}}^2$ 中的原像是一族彼此平行的等距直线 $\mathcal{L}_j$。
 
   **(1) 无非常值全纯双角形**。设 $u : \mathbb{D} \to {\mathbb{T}}^2$ 是连接 $x, y \in L_0 \cap L_1$ 的 $J$-全纯双角形，两段边界弧 $\gamma_0, \gamma_1$ 分别映入 $L_0, L_1$。因 $\mathbb{D}$ 单连通，提升 $\tilde u : \mathbb{D} \to {\mathbb{C}}$ 全纯；由 $\gamma_0, \gamma_1$ 连通性，$\tilde u(\gamma_0)$ 必落在 $\mathcal{L}_0$ 中某一条直线 $\ell_0$ 上，而 $\tilde u(\gamma_1)$ 必落在 $\mathcal{L}_1$ 中某一条直线 $\ell_1$ 上。因 $L_0, L_1$ 不平行，欧氏平面中两不平行直线 $\ell_0, \ell_1$ 仅交于唯一一点 $p \in {\mathbb{R}}^2$，迫使两顶点均提升至 $p$（从而 $x = y$），且 $\tilde u(\partial\mathbb{D}) \subseteq \ell_0 \cup \ell_1$。由于 $\tilde\omega = \mathrm{d}(x\,\mathrm{d} y)$ 在 ${\mathbb{R}}^2$ 上恰当，且一维并集 $\ell_0 \cup \ell_1$ 可沿射线收缩至 $p$（从而任何闭 $1$-形式在 $\ell_0 \cup \ell_1$ 上恰当），Stokes 定理给出
   
@@ -4441,7 +4455,7 @@ $$
 \int_{\mathbb{D}} u^*\omega = \int_{\partial\mathbb{D}} \tilde u^*(x\,\mathrm{d} y) = 0.
 $$
 
-  由命题 21.2，$E(u) = 0$，即 $u$ 必为常值映射（亦可见 ${\mathbb{C}} \setminus (\ell_0 \cup \ell_1)$ 四个连通分支皆无界，由开映射定理紧致像集 $\tilde u(\mathbb{D})$ 不可能落入任何无界角域内部）。因此 $\mu^1 = 0$。
+  由命题 21.2，$E(u) = 0$，即 $u$ 必为常值映射。因此 $\mu^1 = 0$。
 
   **(2) 无非常值全纯圆盘**。若 $u : (\mathbb{D}, \partial\mathbb{D}) \to ({\mathbb{T}}^2, L_0)$ 为 $J$-全纯圆盘，则提升 $\tilde u(\partial\mathbb{D})$ 落入单条直线 $\ell_0 \subset {\mathbb{R}}^2$ 上。直线可缩且 $x\,\mathrm{d} y$ 沿 $\ell_0$ 恰当，同样由 $\int_{\mathbb{D}} u^*\omega = \int_{\partial\mathbb{D}} \tilde u^*(x\,\mathrm{d} y) = 0$ 与命题 21.2 立即推出 $u$ 常值，故 $\mathfrak{m}_0(L_0) = 0$。
 
@@ -4451,13 +4465,13 @@ $$
 A_+(\theta) = 2\pi(1 - \cos\theta), \qquad A_-(\theta) = 2\pi(1 + \cos\theta),
 $$
 
-  满足 $A_+ + A_- = 4\pi$。由 Riemann 映射定理，过 $L_\theta$ 上任一点恰有 $D_+$ 与 $D_-$ 两个 Maslov-$2$ 全纯圆盘，且二者诱导相反的边界定向 $+L_\theta$ 与 $-L_\theta$；在 $S^1$ 的标准 bounding Spin 结构下，两圆盘同号（各为 $+1$），赋予 holonomy 为 $\zeta \in \mathrm{U}(1)$ 的平坦线丛后给出 Landau–Ginzburg 超势
+  满足 $A_+ + A_- = 4\pi$。圆盘在两球帽内部的映射次数都非负，Maslov 指标为两次数之和的两倍（每个球帽的指标为 $2$），故指标 $2$ 时必恰好覆盖一个球帽一次。由 Riemann 映射定理，模去重参数化后，过 $L_\theta$ 上任一点恰有 $D_+$ 与 $D_-$ 两个 Maslov-$2$ 全纯圆盘，且二者诱导相反的边界定向 $+L_\theta$ 与 $-L_\theta$；依题设两圆盘同取 $+1$，赋予 holonomy 为 $\zeta \in \mathrm{U}(1)$ 的平坦线丛后给出 Landau–Ginzburg 超势
   
 $$
 W(\zeta) = \zeta T^{A_+(\theta)} + \zeta^{-1} T^{A_-(\theta)}, \qquad \mathfrak{m}_0(L_\theta, \zeta) = W(\zeta)\cdot \mathbf{1}_{L_\theta}.
 $$
 
-  因 $\mathfrak{m}_0$ 为单元的标量倍，自配对满足 $(\mu^1)^2 = (\mathfrak{m}_0 - \mathfrak{m}_0) = 0$。为计算 $HF^*((L_\theta, \zeta), (L_\theta, \zeta))$，在 $L_\theta$ 上取仅含一个极大值 $q$（对应单元 $\mathbf{1}_{L_\theta}$）与一个极小值 $p$（点类）的 $C^2$-小 Morse 函数进行 Hamiltonian 微扰，此时连接 $p$ 到 $q$ 的两条全纯条带分别扫过北、南两球帽（极限面积为 $A_+$ 与 $A_-$），且在面积趋零极限下须退化为 $S^1$ 的 Morse 微分 $\partial_{\mathrm{Morse}}(p) = q - q = 0$，故二者符号相反：
+  因 $\mathfrak{m}_0$ 为单元的标量倍，自配对满足 $(\mu^1)^2 = (\mathfrak{m}_0 - \mathfrak{m}_0) = 0$。为计算 $HF^*((L_\theta, \zeta), (L_\theta, \zeta))$，取以 $q=\mathbf{1}_{L_\theta}$ 和 $p\in H^1(L_\theta)$（$\int_{L_\theta}p=1$）为基的上同调模型。常值部分的微分为零。给圆盘边界增加一个输入标记并插入 $p$，沿边界积分得到 $\int_{\partial D_\pm}p=\pm1$，所以两项的符号相反，系数正是 $\zeta\,\partial W/\partial\zeta$：
   
 $$
 \mu^1(p) = \bigl(\zeta T^{A_+(\theta)} - \zeta^{-1} T^{A_-(\theta)}\bigr)\,q, \qquad \mu^1(q) = 0.
@@ -4485,7 +4499,7 @@ $$
 
   对任意 $\zeta \in \mathrm{U}(1)$，因 $T^{2\pi}$ 具有严格正估值 $2\pi > 0$，级数 $(1 - \zeta^{-2} T^{2\pi})^{-1} = \sum_{k=0}^\infty \zeta^{-2k} T^{2k\pi}$ 在 Novikov 域 $\Lambda_{\mathrm{Nov}}$ 内绝对收敛，故 $\zeta T^\pi - \zeta^{-1} T^{3\pi}$ 恒为可逆元。于是 $\mu^1 : \Lambda_{\mathrm{Nov}}\cdot p \to \Lambda_{\mathrm{Nov}}\cdot q$ 为同构，立得 $HF^*((L_{\pi/3}, \zeta), (L_{\pi/3}, \zeta)) = 0$。
 
-  几何上，绕 $x$-轴旋转 $\pi$ 弧度的 $\mathrm{SO}(3)$-等距 $R_x(\pi)$ 由光滑 Hamiltonian $H(x, y, z) = \pi x$ 的时间-$1$ 流生成（故属 $\operatorname{Ham}(S^2, \omega)$）；它把北纬圆 $L_{\pi/3} = \{z = \frac{1}{2}\}$ 映为南纬圆 $L_{2\pi/3} = \{z = -\frac{1}{2}\}$，两者完全不相交，直观印证了 $HF^*(L_{\pi/3}, L_{\pi/3}) = 0$。
+  几何上，绕 $x$-轴旋转 $\pi$ 弧度的 $\mathrm{SO}(3)$-等距 $R_x(\pi)$ 由光滑 Hamiltonian $H(x, y, z) = -\pi x$ 的时间-$1$ 流生成（故属 $\operatorname{Ham}(S^2, \omega)$）；它把北纬圆 $L_{\pi/3} = \{z = \frac{1}{2}\}$ 映为南纬圆 $L_{2\pi/3} = \{z = -\frac{1}{2}\}$，两者完全不相交，直观印证了 $HF^*(L_{\pi/3}, L_{\pi/3}) = 0$。
 
 **21.3.** 按定义 21.9，约定 $\mu^0 = 0$，约化度数 $\|a\| = |a| - 1$，并注意 $\deg(\mu^m) = 2 - m$（即 $|\mu^2(a_3, a_2)| = |a_3| + |a_2|$）。
 
@@ -4591,7 +4605,7 @@ $$
 \det\begin{pmatrix} c + n & b + k \\ 0 & b + k \end{pmatrix} = (b + k)(c + n).
 $$
 
-  为使四边形为保持逆时针边界顺序 $L_0, L_1, L_2, L_3$ 的正定向凸平行四边形（此时其共形交比唯一对应 $1$-维模空间 $\mathcal{M}_{0, 4} \cong (0, 1)$ 中的一点，从而 Fredholm 指标为 $0$ 且刚性唯一），必须且只需 $b + k$ 与 $c + n$ **同号**：
+  为使四边形为保持逆时针边界顺序 $L_0, L_1, L_2, L_3$ 的正定向凸平行四边形（此时其共形交比唯一对应 $1$-维模空间 $\mathcal{M}_{0, 4} \cong (0, 1)$ 中的一点，固定定义域的 Fredholm 指标为 $2-3=-1$，加上这一维共形参数后为 $0$，由 Riemann 映射定理知模去重参数化后刚性唯一），必须且只需 $b + k$ 与 $c + n$ **同号**：
   
 - *第一族（$b + k > 0$ 且 $c + n > 0$）*：因 $0 < b < c < \frac{1}{2}$，等价于 $k \ge 0$ 与 $n \ge 0$，面积为 $(b + k)(c + n)$（首项 $k = n = 0$ 为 $bc$）；
 - *第二族（$b + k < 0$ 且 $c + n < 0$）*：令 $k' = -k \ge 1,\ n' = -n \ge 1$，则 $k' - b > 0, n' - c > 0$，经中心反演后仍保持逆时针边序 $L_0, L_1, L_2, L_3$ 与正定向，面积为 $(k' - b)(n' - c)$（首项为 $(1-b)(1-c)$）。
@@ -4602,7 +4616,7 @@ $$
 \mu^3(p_{23}, p_{12}, p_{01}) = \Biggl(\sum_{k \ge 0,\, n \ge 0} \pm T^{(b+k)(c+n)} + \sum_{k' \ge 1,\, n' \ge 1} \pm T^{(k'-b)(n'-c)}\Biggr)\,p_{30}.
 $$
 
-  在 $H^*(\mathcal{F}uk({\mathbb{T}}^2))$ 中，因 $\mu^2(p_{12}, p_{01}) = 0$ 且 $\mu^2(p_{23}, p_{12}) = 0$，该非零 $\mu^3$ 在上同调层良定义且不依赖于代表元（见 $A_\infty$-关系 $k=3$）；经镜像等价，它精确对应椭圆曲线 $E_\tau$ 上两对 $0$-次与 $1$-次线丛 $\mathrm{Ext}^*$ 序列之间的三重 Massey 乘积。
+  在 $H^*(\mathcal{F}uk({\mathbb{T}}^2))$ 中，只有 $k=n=0$ 给出最小面积 $bc$，故首项无法相消。因两个中间态射空间 $CF^*(L_0,L_2)$ 与 $CF^*(L_1,L_3)$ 均为零，三重 Massey 乘积可定义且不定性为零，其值由该非零 $\mu^3$ 给出；经镜像等价，它精确对应椭圆曲线 $E_\tau$ 上两对 $0$-次与 $-1$-次线丛 $\mathrm{Ext}^*$ 序列之间的三重 Massey 乘积。
 
 **21.6.** 下方脚本扩展第 21.4 节的 `mu2_torus` 函数，完成：(a) 对四元组 $(0, 1, 2, 3)$ 在 $10$ 组随机截距下校验 $A_\infty$-结合性误差 $< 10^{-14}$，并在 $\alpha = 1$ 下核验主导最小面积项劈裂等式；(b) 构造 $(0, 2, 5)$ 的 $5 \times 2 \times 3$ 乘积张量并验证四元组 $(0, 1, 2, 5)$ 的结合恒等式。
 
@@ -4727,17 +4741,7 @@ $$
 - $n = 1$：$(b\varphi)(a_0, a_1, a_2) = \varphi(a_0 a_1, a_2) - \varphi(a_0, a_1 a_2) + \varphi(a_2 a_0, a_1)$，$(B\varphi)(a_0) = \varphi(1, a_0)$；
 - $n = 2$：$(b\varphi)(a_0, a_1, a_2, a_3) = \varphi(a_0 a_1, a_2, a_3) - \varphi(a_0, a_1 a_2, a_3) + \varphi(a_0, a_1, a_2 a_3) - \varphi(a_3 a_0, a_1, a_2)$，$(B\varphi)(a_0, a_1) = \varphi(1, a_0, a_1) - \varphi(1, a_1, a_0)$。
 
-  检验 $b^2 = 0$（以 $n = 0 \to 2$ 为例）：
-  
-$$
-\begin{aligned}
-      (b^2\varphi)(a_0, a_1, a_2)
-      &= (b\varphi)(a_0 a_1, a_2) - (b\varphi)(a_0, a_1 a_2) + (b\varphi)(a_2 a_0, a_1) \\
-      &= [\varphi(a_0a_1a_2) - \varphi(a_2a_0a_1)] - [\varphi(a_0a_1a_2) - \varphi(a_1a_2a_0)] + [\varphi(a_2a_0a_1) - \varphi(a_1a_2a_0)] = 0
-    \end{aligned}
-$$
-
-  （$n = 1 \to 3$ 展开共 $12$ 项，依乘法结合律两两反号相消）。
+  检验 $b^2=0$：记 $d_i$ 将 $(a_0,\dots,a_r)$ 中相邻的 $a_i,a_{i+1}$ 合为其乘积，末项 $d_r$ 则给出 $(a_ra_0,a_1,\dots,a_{r-1})$。当 $i<j$ 时，$d_i d_j=d_{j-1}d_i$，因为互不相交的两次乘法可交换顺序，相交时用结合律（包括首尾相乘的情形）。故 $b^2\varphi$ 中对应两项分别带符号 $(-1)^{i+j}$ 与 $(-1)^{i+j-1}$，恰好相消。对 $n=1,2$，分别是 $4\cdot3=12$ 项与 $5\cdot4=20$ 项全部配对。
 
   检验 $B^2 = 0$：对 $n = 2 \to 0$，由归一化条件得 $(B^2\varphi)(a_0) = (B\varphi)(1, a_0) = \varphi(1, 1, a_0) - \varphi(1, a_0, 1) = 0$。一般 $n \ge 2$ 时，$B\varphi$ 的每项在第 $0$ 槽均插入了 $1$，再施 $B$ 则该 $1$ 被移至第 $j \ge 1$ 槽而全归零，故 $B^2 = 0$。
 
@@ -4911,4 +4915,14 @@ for q in (3, 5, 7):
             harper_full(p, q, N=30)
 ```
 
-  **说明**：实测全部 $6$ 组磁通均满足全能带 Chern 整数之和为零、$|c_r| < q/2$ 且 $q d_r + p c_r = r$，全部能隙最小带隙宽度严格为正：例如 $1/3$ 的两能隙宽均为 $1.2679$；$1/5$ 为 $1.5537, 0.5201, 0.5201, 1.5537$；$2/5$ 为 $0.1572, 1.5391, 1.5391, 0.1572$；$1/7$ 为 $1.3774, 0.8822, 0.3015, 0.3015, 0.8822, 1.3774$；$2/7$ 为 $0.0203, 1.6490, 0.3941, 0.3941, 1.6490, 0.0203$；$3/7$ 为 $0.2856, 0.1409, 1.5337, 1.5337, 0.1409, 0.2856$（奇数 $q$ 避免 $q/2$ 处 Dirac 点闭合）。
+  在 $30\times30$ 网格上，六组磁通的能带 Chern 数之和均为零，每个能隙都满足 $q d_r+p c_r=r$ 与 $|c_r|<q/2$。第 $r$ 个能隙的宽度满足 $w_r=w_{q-r}>0$，下表列出 $r<q/2$ 的数值。
+
+
+| $p/q$ | $w_1$ | $w_2$ | $w_3$ |
+| --- | --- | --- | --- |
+| $1/3$ | 1.2679 | —— | —— |
+| $1/5$ | 1.5537 | 0.5201 | —— |
+| $2/5$ | 0.1572 | 1.5391 | —— |
+| $1/7$ | 1.3774 | 0.8822 | 0.3015 |
+| $2/7$ | 0.0203 | 1.6490 | 0.3941 |
+| $3/7$ | 0.2856 | 0.1409 | 1.5337 |

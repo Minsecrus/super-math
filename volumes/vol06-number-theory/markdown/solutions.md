@@ -211,7 +211,7 @@ $$
 
   $a_k$ 是 $3$ 进单位，$v_3(3a_kh^2) = 2v_k - 1 < 3(v_k - 1) = v_3(h^3)$（因 $v_k \geq 3$），故 $v_{k+1} = 2v_k - 1$。这比证明中的一般估计 $v_k \geq 2 + 2^{k-1}$（即 $3, 4, 6, 10, 18$）更好，原因是 $f$ 的二阶 Taylor 系数 $3a_k$ 被 $3$ 整除。由 $v_3(\alpha - a_5) = v_5 - 1 = 32 \geq 12$，$a_5$ 模 $3^{12}$ 的值就是 $\alpha \bmod 3^{12} = 371074$。
 
-  最后一行说明同余式 $x^3 \equiv 10 \pmod{3^{12}}$ 有三个解，$16780 = \alpha - 2\cdot 3^{11}$，$193927 = \alpha - 3^{11}$。这是因为 $v_3(\eta) \geq 11$ 时 $(\alpha + \eta)^3 - 10 = 3\alpha^2\eta + 3\alpha\eta^2 + \eta^3$ 被 $3^{12}$ 整除，而 $v_3(\eta) = 11$ 时它恰被 $3^{12}$ 整除，不被 $3^{13}$ 整除。所以另两个解只是模 $3^{12}$ 的近似根，不是任何 $3$ 进根的约化：$|f'(\alpha)|_3 = \frac13 < 1$，模 $p^n$ 的解数不能反映 $p$ 进根的个数。${\mathbb{Q}}_3$ 中 $10$ 的立方根只有 $\alpha$（例 1.49(2)），其模 $3^{12}$ 的约化是 $371074$。
+  最后一行说明同余式 $x^3 \equiv 10 \pmod{3^{12}}$ 有三个解，$16780 \equiv \alpha - 2\cdot 3^{11}$，$193927 \equiv \alpha - 3^{11}\pmod{3^{12}}$。这是因为 $v_3(\eta) \geq 11$ 时 $(\alpha + \eta)^3 - 10 = 3\alpha^2\eta + 3\alpha\eta^2 + \eta^3$ 被 $3^{12}$ 整除，而 $v_3(\eta) = 11$ 时它恰被 $3^{12}$ 整除，不被 $3^{13}$ 整除。所以另两个解只是模 $3^{12}$ 的近似根，不是任何 $3$ 进根的约化：$|f'(\alpha)|_3 = \frac13 < 1$，模 $p^n$ 的解数不能反映 $p$ 进根的个数。${\mathbb{Q}}_3$ 中 $10$ 的立方根只有 $\alpha$（例 1.49(2)），其模 $3^{12}$ 的约化是 $371074$。
 
 ## 第 2 章\quad素数定理、无零点区域与显式公式
 
@@ -323,7 +323,7 @@ $$
 \end{aligned}
 $$
 
-因 $|M(x) - \ln\ln x| = O(1)$，由 $(a+b)^2\le 2a^2+2b^2$ 得 $\frac{1}{x}\sum_{n\le x}(\omega(n) - \ln\ln x)^2 = O(\ln\ln x)$（更精细的展开显示精确主项恰为 $x\ln\ln x$，由此配合 Chebyshev 不等式立刻推出著名的 Hardy–Ramanujan 正常阶定理：几乎所有 $n$ 均有 $\omega(n) = (1+o(1))\ln\ln n$）。
+因 $|M(x) - \ln\ln x| = O(1)$，由 $(a+b)^2\le 2a^2+2b^2$ 得 $\frac{1}{x}\sum_{n\le x}(\omega(n) - \ln\ln x)^2 = O(\ln\ln x)$（更精细的展开显示这个平均值的主项为 $\ln\ln x$，由此配合 Chebyshev 不等式立刻推出著名的 Hardy–Ramanujan 正常阶定理：几乎所有 $n$ 均有 $\omega(n) = (1+o(1))\ln\ln n$）。
 
 ### 2.5
 
@@ -355,7 +355,7 @@ $$
 
 （其中积分与求和交换顺序因各项非负 $(t^{3k}-t^{3k+1})\ge 0$ 而受单调收敛定理严格保证。）
 
-**(2) 等差数列素数密度**：对 $q=4$，特征群仅有 $\chi_0, \chi_{-4}$ 两元素（$\varphi(4)=2$）。按定理 2.11(2)，因 $L(1+it, \chi_{-4}) \neq 0$（对 $t=0$ 更已直接算出 $\pi/4 > 0$），故
+**(2) 等差数列素数密度**：对 $q=4$，特征群仅有 $\chi_0, \chi_{-4}$ 两元素（$\varphi(4)=2$）。按定理 2.11(1)，有 $L(1+it, \chi_{-4}) \neq 0$（对 $t=0$ 更已直接算出 $\pi/4 > 0$）。由正交性得
 
 $$
 \vartheta(x; 4, 1) = \frac{\vartheta_{\chi_0}(x) + \vartheta_{\chi_{-4}}(x)}{2},
@@ -830,7 +830,16 @@ print(f"(a) disc(O_K)={disc_ok}, idempotents in O_K/2O_K = {idem_cnt}/8")
 def disc_companion(coeffs):
     f = sp.Poly(coeffs, x, domain=sp.ZZ)
     n = f.degree()
-    res = int(sp.resultant(f, f.diff(), x))
+    assert f.LC() == 1
+    C = sp.zeros(n)
+    for j in range(n - 1):
+        C[j + 1, j] = 1
+    C[:, n - 1] = -sp.Matrix(f.all_coeffs()[:0:-1])
+    D = sp.zeros(n)
+    for a in f.diff().all_coeffs():
+        D = D * C + a * sp.eye(n)
+    res = int(D.det())
+    assert res == sp.resultant(f, f.diff(), x)
     return ((-1) ** (n * (n - 1) // 2)) * res
 
 d1 = disc_companion([1, 0, 10, 1])
@@ -1262,7 +1271,7 @@ Babai recovery: raw=4/100, LLL=100/100
 1. $b_1=(17,12),\ b_2=(24,17)$：$\langle b_1, b_2\rangle = 17\cdot 24 + 12\cdot 17 = 612$，$\mu = \lfloor 612/433\rceil = 1$，更新 $b_2 \gets (7, 5)$（范数平方 $74$）。
 2. 交换得 $b_1=(7,5)$（$74$）、$b_2=(17,12)$（$433$）：$\langle b_1,b_2\rangle = 179$，$\mu = \lfloor 179/74\rceil = 2$，更新 $b_2 \gets (3, 2)$（范数平方 $13$）。
 3. 交换得 $b_1=(3,2)$（$13$）、$b_2=(7,5)$（$74$）：$\langle b_1,b_2\rangle = 31$，$\mu = \lfloor 31/13\rceil = 2$，更新 $b_2 \gets (1, 1)$（范数平方 $2$）。
-4. 交换得 $b_1=(1,1)$（$2$）、$b_2=(3,2)$（$13$）：$\langle b_1,b_2\rangle = 5$，$\mu = \lfloor 5/2\rceil = 2$（此处 $2.5$ 按最近偶整数或 $3$ 均可：若取 $2$ 得 $(1,0)$，若取 $3$ 得 $(0,-1)$，均一步直达正交基。），取 $\mu=2$ 更新 $b_2 \gets (1, 0)$（范数平方 $1$）。
+4. 交换得 $b_1=(1,1)$（$2$）、$b_2=(3,2)$（$13$）：$\langle b_1,b_2\rangle = 5$，$\mu = \lfloor 5/2\rceil = 2$（此处 $2.5$ 按最近偶整数或 $3$ 均可：若取 $2$ 得 $(1,0)$，若取 $3$ 得 $(0,-1)$，两种取法均得到一个单位向量，交换后再约简一次即可得到正交基），取 $\mu=2$ 更新 $b_2 \gets (1, 0)$（范数平方 $1$）。
 5. 交换得 $b_1=(1,0)$（$1$）、$b_2=(1,1)$（$2$）：$\langle b_1,b_2\rangle = 1$，$\mu = \lfloor 1/1\rceil = 1$，更新 $b_2 \gets (0, 1)$（范数平方 $1$）。
 6. 此时 $\|b_1\|_2 = \|b_2\|_2 = 1$ 且 $|\langle b_1, b_2\rangle| = 0 \le \frac{1}{2}\|b_1\|_2^2$，算法终止，输出标准正交基 $u = (1, 0)^\top,\ v = (0, 1)^\top$。
 
@@ -1510,7 +1519,7 @@ $$
 **(1) ${\mathbb{Q}}_2$ 局部可解性**：因方程 $x^2 + y^2 + z^2 - nt^2 = 0$ 为齐次的，缩放 $n$ 以平方因子 $4^a$ 不改变可解性，故设 $4 \nmid n$。
 
 - 若 $n \equiv 7 \pmod 8$：反设存在本原 $2$-进整解 $(x, y, z, t) \in {\mathbb{Z}}_2^4$（至少一坐标奇）。若 $t$ 奇，则 $nt^2 \equiv 7\pmod 8$，而三个平方之和模 $8$ 仅取 $\{0,1,2,3,4,5,6\}$（绝不取 $7$），矛盾；若 $t$ 偶，则 $nt^2 \equiv 0$ 或 $4\pmod 8$，而若 $x,y,z$ 中有奇数则三平方和模 $8$ 取 $1,2,3,5,6$（均非 $0,4$；若两奇一偶取 $2$ 或 $6$，一奇两偶取 $1$ 或 $5$，三奇取 $3$），故 $x,y,z$ 亦全偶，违背本原性。因此 $n \equiv 7\pmod 8$ 时在 ${\mathbb{Q}}_2$ 上无解。
-- 若 $4 \nmid n$ 且 $n \not\equiv 7\pmod 8$：则 $n \bmod 8 \in \{1, 2, 3, 5, 6\}$。按模 $8$ 分别取初值并令 $t = 1$：$n\equiv 1\Rightarrow (0,0,1)$；$n\equiv 2\Rightarrow (1,1,0)$；$n\equiv 3\Rightarrow (1,1,1)$；$n\equiv 5\Rightarrow (2,1,0)$；$n\equiv 6\Rightarrow (2,1,1)$。每一组均至少有一个奇坐标（如 $z_0 = 1$ 或 $x_0 = 1$），从而满足 $f(z) = z^2 - (nt^2 - x^2 - y^2) \equiv 0\pmod 8$ 且 $|f'(z_0)|_2 = |2z_0|_2 = 1/2$，$|f(z_0)|_2 \le 1/8 < 1/4 = |f'(z_0)|_2^2$。由 Hensel 引理（第 1 章）立即提升为 ${\mathbb{Z}}_2$ 中精确解。
+- 若 $n \equiv 1,2,3,5,6 \pmod 8$，则 $n-1$ 模 $8$ 分别为 $0,1,2,4,5$，都可写成两个平方之和 $x^2+y^2$。取 $t=1$，令 $f(z)\coloneqq z^2+x^2+y^2-n$。由 $f(1)\equiv 0\pmod 8$ 及 $f'(1)=2$，有 $|f(1)|_2\le 1/8<|f'(1)|_2^2$。Hensel 引理给出一个根 $z\in{\mathbb{Z}}_2$。
 
 故 $x^2+y^2+z^2-nt^2 = 0$ 在 ${\mathbb{Q}}_2$ 有非零解当且仅当 $n \neq 4^a(8b+7)$。
 
@@ -1827,7 +1836,7 @@ assert mu_pi > 3.1
 print(f"pi 355/113 check: err={float(err_pi):.3e}, mu_eff={mu_pi:.3f}")
 ```
 
-  **说明**：程序在 $q \le 10^5$ 内清晰再现了代数数与超越数的典型逼近差异：随分母 $q$ 增大，$\sqrt[3]{2}$ 的渐近分数品质迅速稳定在 Roth 极限 $2$ 附近（仅极小分母 $5/4$ 偏高）；而 $\pi$ 在较大分母处因出现罕见大偏商 $292$（紧跟 $355/113$ 之后），使 $355/113$ 的有效逼近品质仍跃升至约 $3.20$（误差仅 $2.67\times 10^{-7}$）。
+  **说明**：在 $1<q\le 10^5$ 内，$\sqrt[3]{2}$ 的渐近分数 $5/4$ 的品质约为 $3.33$，$63/50$ 约为 $2.42$。$\pi$ 的渐近分数 $355/113$ 后紧跟大偏商 $292$，其误差约为 $2.67\times 10^{-7}$，品质约为 $3.20$。有限次逼近的高品质不能用来区分代数数与超越数。
 
 ## 第 10 章\quad类域论证明主干、Adèle/Idèle 环与 Tate 学位论文
 
@@ -1981,11 +1990,11 @@ $$
 - $p$ 为奇素数：若 $2 \nmid \alpha$，取非平方单位 $v$ 令 $b = v$，得 $(a, v)_p = (\frac{v}{p})^\alpha = -1$；若 $2 \mid \alpha$，由 $a \notin ({\mathbb{Q}}_p^\times)^2$ 必有 $(\frac{u}{p}) = -1$，取 $b = p$ 得 $(a, p)_p = (\frac{u}{p}) = -1$。
 - $p = 2$：若 $2 \nmid \alpha$，取 $b = 5$（$\frac{5-1}{2}$ 偶而 $\frac{5^2-1}{8} = 3$ 奇），得 $(a, 5)_2 = (-1)^{3\alpha} = -1$；若 $2 \mid \alpha$，由 $a \notin ({\mathbb{Q}}_2^\times)^2$ 知 $u \not\equiv 1 \pmod 8$：当 $u \equiv 5 \pmod 8$ 时取 $b = 2$ 得 $(a, 2)_2 = (-1)^{\frac{u^2-1}{8}} = -1$；当 $u \equiv 3, 7 \pmod 8$ 时取 $b = -1$ 得 $(a, -1)_2 = (-1)^{\frac{u-1}{2}} = -1$。
 
-  因此对每个 $a \notin ({\mathbb{Q}}_p^\times)^2$，$b \mapsto (a, b)_p$ 皆为满同态，其核 $\operatorname{N}_{L/{\mathbb{Q}}_p}(L^\times)$ 在 ${\mathbb{Q}}_p^\times$ 中的指数严格等于 $2 = [L : {\mathbb{Q}}_p]$。又由局部互反律，二次特征 $\chi_a(b) \coloneqq \operatorname{rec}_{{\mathbb{Q}}_p}(b)(\sqrt{a})/\sqrt{a} \in \{\pm 1\}$ 恰以 $\operatorname{N}_{L/{\mathbb{Q}}_p}(L^\times)$ 为核，而指数 $2$ 子群仅有唯一非平凡二次特征，故 $\chi_a(b) = (a, b)_p$，显式核验了局部类域论的二次情形。
+  因此对每个 $a \notin ({\mathbb{Q}}_p^\times)^2$，$b \mapsto (a, b)_p$ 皆为满同态，其核 $\operatorname{N}_{L/{\mathbb{Q}}_p}(L^\times)$ 在 ${\mathbb{Q}}_p^\times$ 中的指数严格等于 $2 = [L : {\mathbb{Q}}_p]$。又由局部互反律，二次特征 $\chi_a(b) \coloneqq \operatorname{rec}_{{\mathbb{Q}}_p}(b)(\sqrt{a})/\sqrt{a} \in \{\pm 1\}$ 恰以 $\operatorname{N}_{L/{\mathbb{Q}}_p}(L^\times)$ 为核，而以给定指数 $2$ 子群为核的二次特征唯一，故 $\chi_a(b) = (a, b)_p$，显式核验了局部类域论的二次情形。
 
 ### 10.6
 
-**由 Tate 积分拆分推导 $L(1, \chi_D)$ 的超指数收敛级数。**对基本判别式 $D$ 对应的本原二次特征 $\chi_D(\cdot) = \bigl(\frac{D}{\cdot}\bigr)$，按定理 10.5（式 (10.4)）取标准高斯测试函数（偶特征取 $e^{-\pi x^2}$，奇特征取 $x e^{-\pi x^2}$），完备 $L$-函数满足 $\Lambda(s, \chi_D) = \Lambda(1-s, \chi_D)$（因二次特征的局部根数乘积恒为 $+1$）。在 $|x|_{{\mathbb{A}}_{\mathbb{Q}}} = 1$（对应经典 $\theta$-函数积分的 $t = 1$）处拆分并代入 $s = 1$：
+**由 Tate 积分拆分推导 $L(1, \chi_D)$ 的超指数收敛级数。**对基本判别式 $D$ 对应的本原二次特征 $\chi_D(\cdot) = \bigl(\frac{D}{\cdot}\bigr)$，按定理 10.5（式 (10.4)）取标准高斯测试函数（偶特征取 $e^{-\pi x^2}$，奇特征取 $x e^{-\pi x^2}$），将导子幂 $|D|^{(s+\delta)/2}$（$\delta$ 为奇偶指标）并入本题的完备 $L$-函数后，因本原二次特征的根数为 $+1$，有 $\Lambda(s, \chi_D) = \Lambda(1-s, \chi_D)$。在 $|x|_{{\mathbb{A}}_{\mathbb{Q}}} = 1$（对应经典 $\theta$-函数积分的 $t = 1$）处拆分并代入 $s = 1$：
 
 - 当 $D < 0$（$\chi_D(-1) = -1$）时，$\Lambda(s, \chi_D) = (|D|/\pi)^{(s+1)/2}\Gamma(\frac{s+1}{2})L(s, \chi_D)$，对应 $\theta$-级数 $\theta_\chi(t) = \sum_{n=1}^\infty \chi_D(n) n e^{-\pi n^2 t/|D|}$ 满足 $\theta_\chi(1/t) = t^{3/2}\theta_\chi(t)$。在 $s = 1$ 处逐项积分 $\frac{|D|}{\pi}L(1, \chi_D) = \int_1^\infty \theta_\chi(t)(1 + t^{-1/2})\,\mathrm{d} t$，得
 
@@ -2385,7 +2394,7 @@ assert all(35.0 < r < 45.0 for r in ratios)
 assert es / 100000 < 0.15
 ```
 
-**数值结果解读**：固定 $Q = 100$，当 $x$ 从 $10^4$ 增至 $5\times 10^4$ 与 $10^5$ 时，总误差分别为 $E \approx 4087.3,\ 9387.2,\ 12497.0$；相对主项比值 $E/x$ 从 $0.409$ 单调下降至 $0.125$，而规范化比值 $E(x, 100)/\sqrt{x}$ 始终稳定在 $39.5\text{--}42.0$ 区间，且与逐模平方根启发和 $\sum_{q\le 100}\sqrt{x/\varphi(q)}$ 的比值稳定于 $1.59\text{--}1.69$。这直观印证了在平均意义下各模误差遵循平方根抵消律（对应定理 11.14 的分布水平 $\theta = 1/2$）。
+**数值结果解读**：固定 $Q = 100$，当 $x$ 从 $10^4$ 增至 $5\times 10^4$ 与 $10^5$ 时，总误差分别为 $E \approx 4087.3,\ 9387.2,\ 12497.0$；相对主项比值 $E/x$ 从 $0.409$ 单调下降至 $0.125$，而规范化比值 $E(x, 100)/\sqrt{x}$ 始终稳定在 $39.5\text{--}42.0$ 区间，且与逐模平方根启发和 $\sum_{q\le 100}\sqrt{x/\varphi(q)}$ 的比值稳定于 $1.59\text{--}1.69$。这些有限样本与固定 $Q$ 下的平方根抵消启发相符。定理 11.14 的分布水平 $1/2$ 描述的是可求和的模数范围，不能据此推出固定 $Q$ 的误差为 $O_Q(\sqrt{x})$。
 
 ## 第 12 章\quad筛法理论：Brun 筛、Selberg 筛、大筛法与素数间隔
 
@@ -2414,13 +2423,13 @@ $$
 
 ### 12.2
 
-对充分大的 $x$，令 $\mathcal{A} \coloneqq \{n(n + 2) : x \le n \le 2x\}$（规模 $X = x + O(1)$），$\mathcal{P}$ 为全体素数，并取筛参数 $z = D \coloneqq x^{1/4}$。因对一切 $n \in [x, 2x]$ 均有 $n \ge x > D$，若 $n$ 与 $n + 2$ 同时为素数，必有 $\gcd(n(n + 2), P(D)) = 1$，从而
+对充分大的 $x$，令 $\mathcal{A} \coloneqq \{n(n + 2) : x \le n \le 2x\}$（规模 $X = x + O(1)$），$\mathcal{P}$ 为全体素数，并取筛参数 $D\coloneqq x^{1/4},\ z=\lfloor D\rfloor+1$。因对一切 $n \in [x, 2x]$ 均有 $n \ge x > D$，若 $n$ 与 $n + 2$ 同时为素数，必有 $\gcd(n(n + 2), P(z)) = 1$，从而
 
 $$
-\pi_2(2x) - \pi_2(x) \;\le\; S(\mathcal{A}, \mathcal{P}, D).
+\pi_2(2x) - \pi_2(x) \;\le\; S(\mathcal{A}, \mathcal{P}, z).
 $$
 
-对每个无平方因子正整数 $d \mid P(D)$，同余方程 $n(n + 2) \equiv 0 \pmod p$ 当 $p = 2$ 时恰有 $\omega(2) = 1$ 个解，当奇素数 $p \ge 3$ 时恰有 $\omega(p) = 2$ 个解（$n \equiv 0, -2 \pmod p$）。由中国剩余定理，置 $\omega(d) \coloneqq \prod_{p \mid d} \omega(p)$，则在长度约 $x$ 的区间上恰有
+对每个无平方因子正整数 $d \mid P(z)$，同余方程 $n(n + 2) \equiv 0 \pmod p$ 当 $p = 2$ 时恰有 $\omega(2) = 1$ 个解，当奇素数 $p \ge 3$ 时恰有 $\omega(p) = 2$ 个解（$n \equiv 0, -2 \pmod p$）。由中国剩余定理，置 $\omega(d) \coloneqq \prod_{p \mid d} \omega(p)$，则在长度约 $x$ 的区间上恰有
 
 $$
 |\mathcal{A}_d| = x\, g(d) + r_d, \qquad
@@ -2431,7 +2440,7 @@ $$
 调用 Selberg $\Lambda^2$-上界筛（定理 12.6），有
 
 $$
-S(\mathcal{A}, \mathcal{P}, D)
+S(\mathcal{A}, \mathcal{P}, z)
   \;\le\; \frac{x}{G(D)} + \sum_{d_1, d_2 \le D} |\lambda_{d_1}\lambda_{d_2}|\,|r_{[d_1, d_2]}|,
 $$
 
@@ -2478,7 +2487,7 @@ $$
 $$
 \sum_{d_1, d_2 \le D} |\lambda_{d_1}\lambda_{d_2}|\,|r_{[d_1, d_2]}|
   \le \Bigl(\sum_{d \le D} \tau(d)\Bigr)^2
-  \ll (D \ln D)^2 = x^{1/2}(\ln x)^2 = o\!\Bigl(\frac{x}{(\ln x)^2}\Bigr).
+  \ll (D \ln D)^2 \asymp x^{1/2}(\ln x)^2 = o\!\Bigl(\frac{x}{(\ln x)^2}\Bigr).
 $$
 
 合并主项与余项即证 $\pi_2(2x) - \pi_2(x) \ll \frac{x}{(\ln x)^2}$。
@@ -2631,7 +2640,7 @@ $$
 
 对于全体 Farey 分数 $a/q$（$1 \le q \le Q,\, 1 \le a \le q,\, \gcd(a, q) = 1$），任意两个相异既约分数满足 $|a/q - a'/q'| = \frac{|aq' - a'q|}{q q'} \ge \frac{1}{q q'} \ge Q^{-2}$（同样对模 $1$ 距离成立），故可取 $\delta = Q^{-2}$，立得 $\bigl(\pi(N - 1) + Q^2\bigr)\sum |a_n|^2 \le (\pi N + Q^2)\sum |a_n|^2$。
 
-**关于常数 $\pi$ 的优化**：Gallagher 证明逐点用绝对值放大了导数项 $2\pi(n - c)$ 且未利用全局频谱相位相消，故在 $N$ 项前引入因子 $\pi$；定理 12.10 通过对偶与 Beurling–Selberg 带限极值函数（在 $[-L, L]$ 外缓慢衰减但 Fourier 变换严格截断于 $[-\delta, \delta]$），避免了局部求导引入的因子 $\pi$，从而将上界常数精准改善至最优值 $N - 1 + Q^2$。
+**关于常数 $\pi$ 的优化**：Gallagher 证明逐点用绝对值放大了导数项 $2\pi(n - c)$ 且未利用全局频谱相位相消，故在 $N$ 项前引入因子 $\pi$；定理 12.10 通过对偶与 Beurling–Selberg 带限极值函数（在 $[-L, L]$ 外缓慢衰减但 Fourier 变换严格截断于 $[-\delta, \delta]$），避免了局部求导引入的因子 $\pi$，从而将上界常数改善至 $N - 1 + Q^2$。
 
 ### 12.5
 
@@ -2834,10 +2843,10 @@ for deg in (3, 4, 5):
     print(f"Full sym deg<={deg} ({nb:2d} basis): M5 >= {val:.6f}")
     assert val > prev
     prev = val
-assert M5_gpy < M5_bessel < 2.0 < prev and prev > 2.006
+assert abs(M5_gpy - M5_bessel) < 1e-8 and M5_bessel < 2.0 < prev and prev > 2.006
 ```
 
-**结果说明**：一维 GPY 基的极大权重比严格收敛于 Bessel 理论上限 $4\cdot 5\cdot 4 / j_{3, 1}^2 \approx 1.965290 < 2$，在 Elliott–Halberstam 猜想（$\theta = 1$）下依然无法以 $k = 5$ 证明有界间隔；改用多维对称单项式基后，仅取总次数 $\le 3$（$7$ 个基函数）即给出 $M_5 \ge 2.002887 > 2$，推进至总次数 $\le 5$（$19$ 个基函数）则达到 $M_5 \ge 2.006794 > 2$，直接推出条件有界间隔 $\liminf(p_{n+1} - p_n) \le H(5) = 12$。
+**结果说明**：一维 GPY 基的极大权重比严格收敛于 Bessel 理论上限 $4\cdot 5\cdot 4 / j_{3, 1}^2 \approx 1.965290 < 2$，在 Elliott–Halberstam 猜想（$\theta\to1^-$）下依然无法以 $k = 5$ 证明有界间隔；改用多维对称单项式基后，仅取总次数 $\le 3$（$7$ 个基函数）即给出 $M_5 \ge 2.002887 > 2$，推进至总次数 $\le 5$（$19$ 个基函数）则达到 $M_5 \ge 2.006794 > 2$，直接推出条件有界间隔 $\liminf(p_{n+1} - p_n) \le H(5) = 12$。
 
 ## 第 13 章\quadHardy–Littlewood 圆法、自守形式谱论与 Selberg/Arthur 迹公式入门
 
@@ -2941,7 +2950,7 @@ $$
 
 ### 13.3
 
-**(1) 互素换元恒等式**：当 $\gcd(m, c) = 1$ 时，存在模 $c$ 逆元 $\bar m$，且映射 $a \mapsto u \coloneqq ma \bmod c$ 是群 $({\mathbb{Z}}/c{\mathbb{Z}})^\times$ 的自同构。由于 $u\bar u \equiv 1 \pmod c$，有 $\bar a \equiv m \bar u \pmod c$，从而 $ma + n\bar a \equiv u + (mn)\bar u \pmod c$。于是
+**(1) 互素换元恒等式**：当 $\gcd(m, c) = 1$ 时，存在模 $c$ 逆元 $\bar m$，且映射 $a \mapsto u \coloneqq ma \bmod c$ 是 $({\mathbb{Z}}/c{\mathbb{Z}})^\times$ 上的置换。由于 $u\bar u \equiv 1 \pmod c$，有 $\bar a \equiv m \bar u \pmod c$，从而 $ma + n\bar a \equiv u + (mn)\bar u \pmod c$。于是
 
 $$
 S(m, n; c) = \sum_{u \in ({\mathbb{Z}}/c{\mathbb{Z}})^\times} e\!\left(\frac{u + mn\bar u}{c}\right) = S(1, mn; c).
@@ -3020,7 +3029,7 @@ $$
 | --- | --- | --- |
 | 谱参数与变换 | $\xi_n = 2\pi n$，$\hat g(\xi)$ | $r_j$（$\lambda_j = \frac{1}{4}+r_j^2$），Selberg 变换 $h(r)$ |
 | 单位类体积项 | $\frac{\operatorname{Vol}({\mathbb{Z}}\backslash{\mathbb{R}})}{2\pi}\int \hat g(\xi)\,\mathrm{d}\xi$ | $\frac{\operatorname{Vol}(\Gamma\backslash\mathbb{H})}{4\pi}\int r\tanh(\pi r) h(r)\,\mathrm{d} r$ |
-| 非平凡轨道项 | 闭测地线长 $\|m\|$（平直权重 $1$），$\sum_{m\neq 0} g(m)$ | 本原闭测地线 $m\ell(\gamma_0)$（双曲失稳权重 $\frac{\ell(\gamma_0)}{2\sinh(m\ell(\gamma_0)/2)}$） |
+| 非平凡轨道项 | 闭测地线长 $\|m\|$（平直权重 $1$），$\sum_{m\neq 0} g(m)$ | 本原闭测地线的 $m$ 次绕行，长度 $m\ell(\gamma_0)$（双曲失稳权重 $\frac{\ell(\gamma_0)}{2\sinh(m\ell(\gamma_0)/2)}$） |
 
   由此可见，Selberg 迹公式正是用非交换对称空间 $\mathrm{SL}_2({\mathbb{R}})/\mathrm{SO}(2)$ 上的球函数变换与双曲轨道积分替换了 ${\mathbb{R}}$ 上的欧氏 Fourier 变换。
 
@@ -3036,7 +3045,7 @@ $$
 将全部解按是否满足 $n_1 = n_3$ 分为两类：
 
 1. **对角解（$n_1 = n_3$）**：此时必有 $n_2 = n_4$，共有精确 $N^2$ 组解。
-2. **非对角解（$n_1 \neq n_3$）**：由对称性 $(n_1, n_3) \leftrightarrow (n_3, n_1)$，非对角解总数为满足 $n_1 > n_3$（从而 $n_4 > n_2$）的解数之两倍。将方程改写为因式分解形式
+2. **非对角解（$n_1 \neq n_3$）**：由对称性 $(n_1,n_2)\leftrightarrow(n_3,n_4)$，非对角解总数为满足 $n_1 > n_3$（从而 $n_4 > n_2$）的解数之两倍。将方程改写为因式分解形式
 
 $$
 (n_1 - n_3)(n_1 + n_3) = (n_4 - n_2)(n_4 + n_2) \eqqcolon m > 0.
@@ -3067,7 +3076,7 @@ $$
 F_{\mathrm{ST}}(\theta) = \int_0^\theta \frac{2}{\pi}\sin^2 t\,\mathrm{d} t = \frac{1}{\pi}\Bigl(\theta - \frac{1}{2}\sin(2\theta)\Bigr).
 $$
 
-下面给出自包含 Python（`NumPy`/`SciPy`）脚本，计算全部奇素数 $p \le 200$ 与 $p \le 500$ 的 Kloosterman 和 $S(1, 1; p)$，核验 Weil 界并完成 $6$ 格直方图与 Kolmogorov–Smirnov 统计检验：
+下面给出自包含 Python（`NumPy`/`SciPy`）脚本，计算全部素数 $p \le 200$ 与 $p \le 500$ 的 Kloosterman 和 $S(1, 1; p)$，核验 Weil 界并完成 $6$ 格直方图与 Kolmogorov–Smirnov 距离计算：
 
 ```python
 import math
@@ -3080,7 +3089,7 @@ def primes_up_to(limit):
     for p in range(2, math.isqrt(limit) + 1):
         if sieve[p]:
             sieve[p * p : limit + 1 : p] = False
-    return [int(p) for p in np.flatnonzero(sieve) if p >= 3]
+    return [int(p) for p in np.flatnonzero(sieve)]
 
 def kloosterman_11(p):
     a = np.arange(1, p, dtype=np.int64)
@@ -3109,16 +3118,15 @@ for limit in (200, 500):
     theo = np.diff(sato_tate_cdf(edges))
     ks_res = stats.kstest(th, sato_tate_cdf)
 
-    print(f"=== Kloosterman S(1,1;p) for 3 <= p <= {limit} (n={len(ps)}) ===")
+    print(f"=== Kloosterman S(1,1;p) for 2 <= p <= {limit} (n={len(ps)}) ===")
     print(f"  max |S|/(2sqrt(p)) = {max(ratios):.4f} <= 1.0")
     for k in range(6):
         print(f"  bin {k+1} [{edges[k]:.2f}, {edges[k+1]:.2f}]: "
               f"emp={emp[k]:.3f}, ST={theo[k]:.3f}, count={counts[k]}")
-    print(f"  KS stat = {ks_res.statistic:.4f}, p-value = {ks_res.pvalue:.4f}")
-    assert ks_res.pvalue > 0.05
+    print(f"  KS stat = {ks_res.statistic:.4f}")
 ```
 
-**结果说明**：全部奇素数均严格满足 Weil 界 $|S(1,1;p)| \le 2\sqrt{p}$；在 $p \le 200$（$45$ 个奇素数）与 $p \le 500$（$94$ 个奇素数）下，$\theta_p$ 的分箱频率已呈现中间高、两端低的半圆形特征，与 Sato–Tate 理论概率 $(0.029, 0.167, 0.304, 0.304, 0.167, 0.029)$ 高度一致，双侧 KS 检验无显著偏离。
+**结果说明**：样本中每个素数都满足 Weil 界。取 $p\le200$ 和 $p\le500$ 时分别得到 $46$ 个和 $95$ 个角度，六格计数为 $(3,5,14,13,9,2)$ 与 $(3,16,28,29,17,2)$，对应的双侧 KS 距离约为 $0.0987$ 与 $0.0420$。这些确定性数据未假设独立同分布，故仅比较经验分布与猜想分布的距离。
 
 ## 第 14 章\quad高度机器、Mordell–Weil 下降与 Faltings 定理路线
 
@@ -3204,7 +3212,7 @@ $$
 H_x(2P) \ge \frac{225}{2048} H_x(P)^4 \implies h_x(2P) - 4h_x(P) \ge -\ln\!\left(\frac{2048}{225}\right).
 $$
 
-**典范高度误差界。**记 $C \coloneqq \ln(2048/225) \approx 2.2085$（注意 $\ln 8 \approx 2.0794 < C$，且若 $2P = O$ 即 $P = (0, 0)$ 时亦有 $h_x(2P) = h_x(P) = 0$）。对任意 $P \in E({\mathbb{Q}})$，由定理 14.6 证明中的望远镜级数估计得 $|2\widehat{h}(P) - h_x(P)| \le \sum_{n=0}^\infty \frac{C}{4^{n+1}} = \frac{C}{3}$，即
+**典范高度误差界。**记 $C \coloneqq \ln(2048/225) \approx 2.2085$（注意 $\ln 8 \approx 2.0794 < C$，且若 $2P = O$ 即 $P\in\{O,(0,0)\}$ 时亦有 $h_x(2P) = h_x(P) = 0$）。对任意 $P \in E({\mathbb{Q}})$，由定理 14.6 证明中的望远镜级数估计得 $|2\widehat{h}(P) - h_x(P)| \le \sum_{n=0}^\infty \frac{C}{4^{n+1}} = \frac{C}{3}$，即
 
 $$
 \left|\widehat{h}(P) - \frac{1}{2} h_x(P)\right| \;\le\; \frac{1}{6}\ln\!\left(\frac{2048}{225}\right) \;<\; 0.3681.
@@ -3250,7 +3258,7 @@ $$
 
 ### 14.6
 
-自包含 Python 脚本如下：扫描 Mordell 曲线族 $E_k : y^2 = x^3 + k$（$|k| \le 20$）上的小高度有理点，用 Tate–Silverman 局部级数计算 Néron–Tate 配对矩阵与特征值（检测线性无关基与椭圆调节子 $R(E_k/{\mathbb{Q}})$）：
+自包含 Python 脚本如下：扫描 Mordell 曲线族 $E_k : y^2 = x^3 + k$（$|k| \le 20$）上的小高度有理点，用 Tate–Silverman 局部级数计算 Néron–Tate 配对矩阵与特征值（筛选候选无关点组，再用有限域上的平方类验证选出的点对）：
 
 ```python
 import math
@@ -3364,14 +3372,34 @@ def independent_basis(pts, k, tol=1e-6):
     G = np.array([[nt_pair(a, b, k) for b in basis] for a in basis])
     return basis, float(np.linalg.det(G))
 
+def certify_pair(P, Q, k):
+    # No rational point of order two. Two independent rows modulo 2 suffice.
+    assert all(t ** 3 + k for t in range(-abs(k), abs(k) + 1))
+    rows = set()
+    for p in (5, 11, 17, 23, 29, 41, 47, 53, 59, 71, 83, 89, 101, 107):
+        if k * P[0].denominator * Q[0].denominator % p == 0:
+            continue
+        e = pow(-k, pow(3, -1, p - 1), p)
+        def bit(T):
+            x = T[0]
+            u = (x.numerator * pow(x.denominator, -1, p) - e) % p
+            return int(pow(u or (3 * e * e), (p - 1) // 2, p) != 1)
+        row = (bit(P), bit(Q))
+        if row != (0, 0):
+            rows.add(row)
+        if len(rows) == 2:
+            return True
+    return False
+
 rank2_ks = []
 for k in range(-20, 21):
     if k == 0:
         continue
-    basis, reg = independent_basis(find_nontorsion(k)[:8], k)
+    basis, reg = independent_basis(find_nontorsion(k), k)
     if len(basis) >= 2:
+        assert len(basis) == 2 and certify_pair(*basis, k)
         rank2_ks.append(k)
-        print(f"k={k:3d}: rank>={len(basis)}, R={reg:.6f}, basis={[(str(P[0]), str(P[1])) for P in basis]}")
+        print(f"k={k:3d}: rank>={len(basis)}, det(G)={reg:.6f}, basis={[(str(P[0]), str(P[1])) for P in basis]}")
 
 assert {-11, 15, 17}.issubset(set(rank2_ks))
 
@@ -3384,7 +3412,9 @@ assert ec_add(ec_add(P1, P1, 17), P2, 17) == P3
 print(f"k=17 check: det(G3)={det17:.2e}, 2*(-2,3)+(-1,4)=(2,5)")
 ```
 
-**说明**：程序对 $|k| \le 20$ 内搜索到的非挠有理点逐一装配 Gram 矩阵，按最小特征值正定判据提取线性无关基，确认 $k \in \{-11, 15, 17\}$ 均具有秩 $\ge 2$（其中最小高度基对应的椭圆调节子分别为 $R(E_{-11}/{\mathbb{Q}}) \approx 3.6372$、$R(E_{15}/{\mathbb{Q}}) \approx 3.7626$、$R(E_{17}/{\mathbb{Q}}) \approx 0.3506$），并对 $k = 17$ 上三点 $(-2,3), (-1,4), (2,5)$ 检测到 $3 \times 3$ Gram 行列式为零（精确对应群关系 $2(-2,3) + (-1,4) = (2,5)$）。
+**说明**：最小特征值的浮点判断用于筛选点组。最后的独立性检验利用 $p\equiv2\bmod3$ 时 $x^3+k$ 在 ${\mathbb{F}}_p$ 中有唯一根 $e$。由 $2$-下降，平方类 $x-e$ 给出到 ${\mathbb{F}}_2$ 的同态（在 $(e,0)$ 处取 $3e^2$，在原点取 $1$ 的平方类）。两个不同的非零行在 ${\mathbb{F}}_2^2$ 中线性无关，故任何整数关系的两个系数都为偶数。因曲线无有理 $2$-挠，关系可反复除以 $2$，所以只能是零关系。
+
+程序对 $k=-11,15,17$ 均验证了秩至少为 $2$，相应点对的 Gram 行列式约为 $3.6372,3.7626,0.3506$。只有验证所选点组构成整个自由部分的整基后，才能把该值称为曲线的调节子。对 $k=17$，三个给定点满足精确关系 $2(-2,3)+(-1,4)=(2,5)$，故三阶 Gram 行列式为零。
 
 ## 第 15 章\quad模性定理、BSD 猜想、Arakelov 几何与 Iwasawa 理论
 
@@ -3508,7 +3538,7 @@ $$
 L'(E, 1) = 2\sum_{n=1}^\infty \frac{a_n}{n}\, E_1\!\left(\frac{2\pi n}{\sqrt{37}}\right).
 $$
 
-**数值核验要点**：在 $37\mathrm{a}1$ 上易检 $\#\widetilde{E}({\mathbb{F}}_2) = 5,\ \#\widetilde{E}({\mathbb{F}}_3) = 7$，故 $|E({\mathbb{Q}})_{\mathrm{tors}}| \mid \gcd(5, 7) = 1$（挠群平凡）。因 $\Delta = 37 > 0$，$4x^3 - 4x + 1 = 0$ 有三个实根，$E({\mathbb{R}})$ 有两个连通分支，AGM 计算实周期给出 $\Omega_E = 2\omega_+ \approx 5.98691729$；截取前 $400$ 项级数算得 $L'(E, 1) \approx 0.30599977$，比值 $L'(E, 1)/\Omega_E \approx 0.05111141$；由点 $P = (0, 0)$（其 $2P = (1, 0),\ 3P = (-1, -1)$ 无限阶）通过射影加倍序列算得 $\widehat{h}(P) \approx 0.05111141$（见第 15.4 节代码输出），与 $L'(E, 1)/\Omega_E$ 吻合至小数点后 $8$ 位以上，确认 $|\mathrm{III}(E/{\mathbb{Q}})| = 1$。
+**数值核验要点**：在 $37\mathrm{a}1$ 上易检 $\#\widetilde{E}({\mathbb{F}}_2) = 5,\ \#\widetilde{E}({\mathbb{F}}_3) = 7$，故 $|E({\mathbb{Q}})_{\mathrm{tors}}| \mid \gcd(5, 7) = 1$（挠群平凡）。因 $\Delta = 37 > 0$，$4x^3 - 4x + 1 = 0$ 有三个实根，$E({\mathbb{R}})$ 有两个连通分支，AGM 计算实周期给出 $\Omega_E = 2\omega_+ \approx 5.98691729$；截取前 $400$ 项级数算得 $L'(E, 1) \approx 0.30599977$，比值 $L'(E, 1)/\Omega_E \approx 0.05111141$；由点 $P = (0, 0)$（其 $2P = (1, 0),\ 3P = (-1, -1)$ 无限阶）通过射影加倍序列算得 $\widehat{h}(P) \approx 0.05111141$（见第 15.4 节代码输出），与 $L'(E, 1)/\Omega_E$ 吻合至小数点后 $8$ 位以上，因而 BSD 公式给出的数值预测为 $|\mathrm{III}(E/{\mathbb{Q}})| = 1$。
 
 ### 15.4
 
@@ -3633,7 +3663,10 @@ B = bernoulli_exact(98)
 # Verify B(32) numerator divisibility by 37
 assert B[32] == Fraction(-7709321041217, 510)
 assert B[32].numerator % 37 == 0
-
+# Extra interpolation values for the fifth power of omega at p=37.
+for k, expected in [(32, 1332), (68, 555)]:
+    x = -B[k] / k
+    assert x.numerator * pow(x.denominator, -1, 37**2) % (37**2) == expected
 irregular = []
 regular = []
 for p in range(3, 101, 2):
@@ -3742,7 +3775,7 @@ $$
 
 这是次数严格下降至 $k - 1$ 的多项式；常多项式经 $\Delta$ 作用后为零。由线性性并对次数 $d$ 作归纳，对任意 $f(x) = \sum_{j=0}^d c_j x^j \in L[x]$ 均有 $\deg(\Delta^n f) \le d - n$（$0 \le n \le d$），且对一切 $n > d$ 恒有 $\Delta^n f \equiv 0$，从而 $a_n(f) = (\Delta^n f)(0) = 0$（$n > d$）。又多项式 $f(x)$ 与 $\sum_{n=0}^d (\Delta^n f)(0)\binom{x}{n}$ 次数均不超过 $d$，且在 $d + 1$ 个互异整数点 $x = 0, 1, \dots, d$ 上取相同值（由 $E^k = (1+\Delta)^k$），故二者作为多项式在 $L[x]$ 中恒等。
 
-**一般连续函数的等距性**：设 $f \in C({\mathbb{Z}}_p, L)$，由定理 16.2(1) 有绝对一致收敛展开 $f(x) = \sum_{n=0}^\infty a_n(f)\binom{x}{n}$，其中 $a_n(f) = (\Delta^n f)(0) = \sum_{j=0}^n (-1)^{n-j}\binom{n}{j}f(j)$。分两向验证：
+**一般连续函数的等距性**：设 $f \in C({\mathbb{Z}}_p, L)$，由定理 16.2(1) 有一致收敛展开 $f(x) = \sum_{n=0}^\infty a_n(f)\binom{x}{n}$，其中 $a_n(f) = (\Delta^n f)(0) = \sum_{j=0}^n (-1)^{n-j}\binom{n}{j}f(j)$。分两向验证：
 
 1. *上界 $\|f\|_\infty \le \sup_{n \ge 0} |a_n(f)|_p$*：对任意 $x \in {\mathbb{Z}}_p$，因 $\binom{x}{n} \in {\mathbb{Z}}_p$ 有 $|\binom{x}{n}|_p \le 1$；由非阿基米德强三角不等式得
 
@@ -3897,7 +3930,7 @@ def L5_omega2_at_1_minus_k(k):
         Bk = sp.bernoulli(k)
         q = -(1 - sp.Rational(5 ** (k - 1))) * Bk / k
         return Fraction(int(q.p), int(q.q))
-    return Fraction(0)
+    raise ValueError("this table covers only even k")
 
 PREC = 7
 print("Interpolation table for L5(1 - k, omega2) (base-5 digits):")
@@ -3946,7 +3979,7 @@ print(f"Leopoldt L5(1, omega2) digits: {base5_digits(L1_leop, PREC)}")
 print(f"Mazur    L5(1, omega2) mod 5**5: {base5_digits(L1_mazur, n_lvl)} (exact match)")
 ```
 
-  **说明**：程序同时以三种独立路径算出 $L_5(1, \omega^2) = 2 + 1\cdot 5 + 2\cdot 5^2 + 4\cdot 5^3 + 1\cdot 5^4 + 2\cdot 5^5 + 1\cdot 5^6 + O(5^7)$：(1) Leopoldt $p$-进类数公式借 $-\varepsilon^{10} = 1 + 5\bigl(-\frac{25+11\sqrt{5}}{2}\bigr)$ 直接调用 $\log_5(1+5x)$；(2) 插值点 $k = 4, 20, 100$ 依次在模 $5, 5^2, 5^3$ 下精确逼近 $L_5(1, \omega^2)$；(3) Mazur 测度在第 $5$ 层分划上的 Riemann 和与 Leopoldt 值在模 $5^5$ 下逐位吻合。
+  **说明**：程序用 Leopoldt 公式算出 $L_5(1, \omega^2) = 2 + 1\cdot 5 + 2\cdot 5^2 + 4\cdot 5^3 + 1\cdot 5^4 + 2\cdot 5^5 + 1\cdot 5^6 + O(5^7)$，并以另外两种方法交叉核验。(1) Leopoldt $p$-进类数公式借 $-\varepsilon^{10} = 1 + 5\bigl(-\frac{25+11\sqrt{5}}{2}\bigr)$ 直接调用 $\log_5(1+5x)$；(2) 插值点 $k = 4, 20, 100$ 依次在模 $5, 5^2, 5^3$ 下精确逼近 $L_5(1, \omega^2)$；(3) Mazur 测度在第 $5$ 层分划上的 Riemann 和与 Leopoldt 值在模 $5^5$ 下逐位吻合。
 
 ## 第 17 章\quadStrassen 张量渐近谱、通用点与连通性理论
 
@@ -4092,7 +4125,7 @@ $$
 
 **(1) $E$ 的紧 Hausdorff 凸性。**对任意 $x \in A$，由阿基米德性存在 $n_x \in {\mathbb{N}}$ 使 $n_x - x \in T$ 且 $n_x + x \in T$。对任意 $L \in E$，由 $L(T) \ge 0$ 与 $L(1) = 1$ 得 $|L(x)| \le n_x$。故 $E \subseteq \prod_{x\in A}[-n_x, n_x]$。由 Tychonoff 定理，后者在乘积拓扑（即弱$^*$拓扑）下为紧 Hausdorff 空间。又因 $E$ 由线性性 $L(x+y)-L(x)-L(y)=0$、${\mathbb{Q}}$-齐次性 $L(qx)-qL(x)=0$、正性 $L(t) \ge 0$（$t\in T$）与 $L(1)=1$ 这些闭条件之交定义，故 $E$ 为紧 Hausdorff 凸子集。
 
-**(2) Hahn–Banach 分离与 Krein–Milman 极点。**先将 $A$ 扩标量为实向量空间 $V \coloneqq A \otimes_{\mathbb{Q}} {\mathbb{R}}$，令 $K \coloneqq \operatorname{cone}_{\mathbb{R}}(T) \subseteq V$ 为 $T$ 生成的实凸锥。阿基米德条件表明单位元 $1$ 是 $K$ 的代数内点（序单位）：对任意 $v \in V$ 存在 $M > 0$ 使 $M \cdot 1 \pm v \in K$。在局部凸拓扑（最细局部凸拓扑）下，$K$ 具有非空内部 $\operatorname{int}(K) \ni 1$。设 $f + \varepsilon \notin T$（$\varepsilon \in {\mathbb{Q}}_{>0}$），则 $f + \frac{\varepsilon}{2} \notin \operatorname{int}(K)$（否则存在 $\delta > 0$ 使 $f + \frac{\varepsilon}{2} - \delta \in K$，进而 $f + \varepsilon \in T$，矛盾）。由 Hahn–Banach 几何分离定理（Eidelheit 定理），存在非零实线性泛函 $\tilde{L} : V \to {\mathbb{R}}$ 使 $\tilde{L}(K) \ge 0$ 且 $\tilde{L}(f + \frac{\varepsilon}{2}) \le 0$。因 $1 \in \operatorname{int}(K)$ 且 $\tilde{L} \neq 0$，必有 $\tilde{L}(1) > 0$（若 $\tilde{L}(1)=0$ 则由 $M\cdot 1 \pm v \in K$ 推得 $\tilde{L} \equiv 0$）。归一化 $L \coloneqq \tilde{L}/\tilde{L}(1)|_A \in E$，即得 $L(f) \le -\frac{\varepsilon}{2} < 0$（特别地 $E$ 非空）。
+**(2) Hahn–Banach 分离与 Krein–Milman 极点。**先将 $A$ 扩标量为实向量空间 $V \coloneqq A \otimes_{\mathbb{Q}} {\mathbb{R}}$，令 $K \coloneqq \operatorname{cone}_{\mathbb{R}}(T) \subseteq V$ 为 $T$ 生成的实凸锥。注意 $K\cap A=T$：若 $x\in A$ 为有限个 $T$ 中元素的非负实线性组合，去掉零系数后，系数满足有限个有理线性方程且严格为正。由高斯消元，有理解在实解空间中稠密，故可取正有理解。阿基米德条件表明单位元 $1$ 是 $K$ 的代数内点（序单位）：对任意 $v \in V$ 存在 $M > 0$ 使 $M \cdot 1 \pm v \in K$。在局部凸拓扑（最细局部凸拓扑）下，$K$ 具有非空内部 $\operatorname{int}(K) \ni 1$。设 $f + \varepsilon \notin T$（$\varepsilon \in {\mathbb{Q}}_{>0}$），则 $f + \frac{\varepsilon}{2} \notin \operatorname{int}(K)$（否则存在 $\delta > 0$ 使 $f + \frac{\varepsilon}{2} - \delta \in K$，进而 $f + \varepsilon \in T$，矛盾）。由 Hahn–Banach 几何分离定理（Eidelheit 定理），存在非零实线性泛函 $\tilde{L} : V \to {\mathbb{R}}$ 使 $\tilde{L}(K) \ge 0$ 且 $\tilde{L}(f + \frac{\varepsilon}{2}) \le 0$。因 $1 \in \operatorname{int}(K)$ 且 $\tilde{L} \neq 0$，必有 $\tilde{L}(1) > 0$（若 $\tilde{L}(1)=0$ 则由 $M\cdot 1 \pm v \in K$ 推得 $\tilde{L} \equiv 0$）。归一化 $L \coloneqq \tilde{L}/\tilde{L}(1)|_A \in E$，即得 $L(f) \le -\frac{\varepsilon}{2} < 0$（特别地 $E$ 非空）。
 因 $L \mapsto L(f)$ 是紧凸集 $E$ 上的连续仿射泛函，其在 $E$ 上的最小值 $m \coloneqq \min_{L\in E} L(f) < 0$ 所对应的面 $F \coloneqq \{L \in E : L(f) = m\}$ 为非空闭极面。由 Krein–Milman 定理，$F$ 至少含有一个极点 $L_0$；极面的极点亦是 $E$ 的极点，故 $L_0 \in \operatorname{ext}(E)$ 且 $L_0(f) = m < 0$。
 
 **(3) 极点必为代数同态。**任取 $L_0 \in \operatorname{ext}(E)$ 与 $x \in A$。由阿基米德性取 $M \in {\mathbb{N}}_{\ge 1}$ 使 $M \pm x \in T$，令 $u \coloneqq \frac{x + M}{2M} \in T$，则 $1 - u = \frac{M - x}{2M} \in T$。在 $A$ 上定义两个 ${\mathbb{Q}}$-线性泛函：
@@ -4184,7 +4217,7 @@ assert abs(lovasz_theta_sdp(5, [(i, (i + 1) % 5) for i in range(5)])[0] - theta_
 print("Verified: Theta(C5) = Lovasz theta(C5) = sqrt(5).")
 ```
 
-**说明**：对于五元环 $C_5$，下界构造 $\alpha(C_5^{\boxtimes 2}) \ge 5$ 与谱点上界 $\vartheta(C_5) = \sqrt{5}$ 严密夹逼，完整确立 $\Theta(C_5) = \sqrt{5} \approx 2.236068$；而对七元环 $C_7$，对偶特征值极小化精准复现 $\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667$（但 $\Theta(C_7)$ 至今仍为未解难题）。
+**说明**：对于五元环 $C_5$，伞状表示中非邻点内积为 $1/\sqrt5+(1-1/\sqrt5)\cos(4\pi/5)=0$，故 $\vartheta(C_5)\le\sqrt5$。下界构造 $\alpha(C_5^{\boxtimes 2}) \ge 5$ 与谱点上界 $\vartheta(C_5) = \sqrt{5}$ 严密夹逼，完整确立 $\Theta(C_5) = \sqrt{5} \approx 2.236068$；而对七元环 $C_7$，对偶特征值极小化精准复现 $\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667$，这只给出 $\Theta(C_7)$ 的上界。
 
 ## 第 18 章\quad欧氏张量几何：凸包平均宽度定价与张量界估计
 
@@ -4233,7 +4266,7 @@ $$
 
 开方即得 $\|g\cdot W\|_F / \prod_{j=1}^3 |a_j|^{2/3}|d_j|^{1/3} \ge \sqrt{3} = \|W\|_F$（在 $g = I$ 处取等），证明 $W$ 在偏移目标谱 $\lambda^*=(2/3, 1/3)$ 下半稳定。
 
-最后考察 $T_{\mathrm{ss}} \in ({\mathbb{C}}^3)^{\otimes 3}$：取 $h(t) = \operatorname{diag}(t, t^{-1}, 1)\otimes\operatorname{diag}(1, t, t^{-1})\otimes\operatorname{diag}(t^{-1}, 1, t) \in \mathrm{SL}_3({\mathbb{C}})^{\times 3}$，则 $|000\rangle, |111\rangle, |222\rangle$ 均保持不变，而 $h(t)|012\rangle = t^3|012\rangle$，故 $h(t)\cdot T_{\mathrm{ss}} = \Delta_3 + t^3|012\rangle \to \Delta_3$（$t\to 0$）。因 $\Delta_3$ 满足 $\rho_j(\Delta_3) = I_3/3$ 而极稳定，故闭轨道 $\mathrm{SL}_3({\mathbb{C}})^{\times 3}\cdot\Delta_3$ 含于 $\overline{\mathrm{SL}_3({\mathbb{C}})^{\times 3}\cdot T_{\mathrm{ss}}}$ 且不含零点，从而 $\operatorname{cap}(T_{\mathrm{ss}}) = \operatorname{cap}(\Delta_3) = \sqrt{3} > 0$（半稳定）。然而沿第三指标切片，线性组合 $M(\lambda) = \lambda_0 e_{00} + \lambda_1 e_{11} + \lambda_2(e_{22} + e_{01})$ 当 $\lambda_2\neq 0$ 时秩恒 $\ge 2$，故切片张成空间中仅有两枚线性无关的秩一矩阵（$e_{00}$ 与 $e_{11}$），由此 $\operatorname{rank}(T_{\mathrm{ss}}) = 4 > 3 = \operatorname{rank}(\Delta_3)$。因 $\mathrm{SL}_3({\mathbb{C}})^{\times 3}$ 保持张量秩，故 $\Delta_3 \notin \mathrm{SL}_3({\mathbb{C}})^{\times 3}\cdot T_{\mathrm{ss}}$，轨道不闭，$T_{\mathrm{ss}}$ 严格半稳定而非极稳定。
+最后考察 $T_{\mathrm{ss}} \in ({\mathbb{C}}^3)^{\otimes 3}$：取 $h(t) = \operatorname{diag}(t, t^{-1}, 1)\otimes\operatorname{diag}(1, t, t^{-1})\otimes\operatorname{diag}(t^{-1}, 1, t) \in \mathrm{SL}_3({\mathbb{C}})^{\times 3}$，则 $|000\rangle, |111\rangle, |222\rangle$ 均保持不变，而 $h(t)|012\rangle = t^3|012\rangle$，故 $h(t)\cdot T_{\mathrm{ss}} = \Delta_3 + t^3|012\rangle \to \Delta_3$（$t\to 0$）。因 $\Delta_3$ 满足 $\rho_j(\Delta_3) = I_3/3$ 而极稳定，故闭轨道 $\mathrm{SL}_3({\mathbb{C}})^{\times 3}\cdot\Delta_3$ 含于 $\overline{\mathrm{SL}_3({\mathbb{C}})^{\times 3}\cdot T_{\mathrm{ss}}}$ 且不含零点。由约化群轨道闭包中闭轨道的唯一性，极小范数点必在这个闭轨道上，从而 $\operatorname{cap}(T_{\mathrm{ss}}) = \operatorname{cap}(\Delta_3) = \sqrt{3} > 0$（半稳定）。然而沿第三指标切片，线性组合 $M(\lambda) = \lambda_0 e_{00} + \lambda_1 e_{11} + \lambda_2(e_{22} + e_{01})$ 当 $\lambda_2\neq 0$ 时秩恒 $\ge 2$，故切片张成空间中仅有两枚线性无关的秩一矩阵（$e_{00}$ 与 $e_{11}$），由此 $\operatorname{rank}(T_{\mathrm{ss}}) = 4 > 3 = \operatorname{rank}(\Delta_3)$。因 $\mathrm{SL}_3({\mathbb{C}})^{\times 3}$ 保持张量秩，故 $\Delta_3 \notin \mathrm{SL}_3({\mathbb{C}})^{\times 3}\cdot T_{\mathrm{ss}}$，轨道不闭，$T_{\mathrm{ss}}$ 严格半稳定而非极稳定。
 
 ### 18.2
 
@@ -4405,7 +4438,7 @@ $$
 
 移项即得熵不等式 $h(X) \le \sum_{j=1}^m c_j h(B_j X) + \ln C$。
 
-**（熵形式 $\implies$ 泛函形式）** 任取非负可积函数 $f_j \in L^1({\mathbb{R}}^{n_j})$。由齐次性可设 $\|f_j\|_{L^1} = 1$，经光滑截断与单调收敛只需对光滑正且快速衰减的密度 $f_j$ 证明 $Z \coloneqq \int_{{\mathbb{R}}^n}\prod_{j=1}^m f_j(B_j x)^{c_j}\,\mathrm{d} x \le C$。构造 ${\mathbb{R}}^n$ 上的概率密度 $p(x) \coloneqq Z^{-1}\prod_{j=1}^m f_j(B_j x)^{c_j}$，记 $X\sim p$，其边缘 $B_j X$ 的密度为 $p_j$。直接计算 $X$ 的微分熵：
+**（熵形式 $\implies$ 泛函形式）** 任取非负可积函数 $f_j \in L^1({\mathbb{R}}^{n_j})$。由齐次性可设 $\|f_j\|_{L^1} = 1$，熵假设迫使 $\bigcap_j\ker B_j=0$，否则让高斯向量在公共核方向上的方差趋于无穷，左端熵无界而右端不变。用光滑紧支密度混合少量标准高斯密度作 $L^1$ 逼近，取几乎处处收敛的子列。因 $B_j$ 满射，拉回后仍几乎处处收敛，由 Fatou 引理只需对这类逼近密度 $f_j$ 证明 $Z \coloneqq \int_{{\mathbb{R}}^n}\prod_{j=1}^m f_j(B_j x)^{c_j}\,\mathrm{d} x \le C$。联合映射 $(B_j)_j$ 单射，故乘积上下均有正高斯型界，$0<Z<\infty$ 且以下各熵有限。构造 ${\mathbb{R}}^n$ 上的概率密度 $p(x) \coloneqq Z^{-1}\prod_{j=1}^m f_j(B_j x)^{c_j}$，记 $X\sim p$，其边缘 $B_j X$ 的密度为 $p_j$。直接计算 $X$ 的微分熵：
 
 $$
 h(X) = -\int_{{\mathbb{R}}^n} p(x)\ln p(x)\,\mathrm{d} x
@@ -4422,7 +4455,7 @@ $$
 
 从而 $Z \le C$，双向等价得证。
 
-**凸体投影–体积界与 Kempf–Ness 容量**：对紧致凸体 $K\subset{\mathbb{R}}^n$（$\operatorname{Vol}_n(K)>0$），取 $X$ 为 $K$ 上的均匀分布（由光滑逼近涵盖），则 $h(X) = \ln\operatorname{Vol}_n(K)$；而 $B_j X$ 的支集含于 $B_j K$，由均匀分布在固定支集上极大化微分熵得 $h(B_j X) \le \ln\operatorname{Vol}_{n_j}(B_j K)$。代入熵不等式并取指数立即给出广义 Loomis–Whitney 投影–体积界：
+**凸体投影–体积界与 Kempf–Ness 容量**：对紧致凸体 $K\subset{\mathbb{R}}^n$（$\operatorname{Vol}_n(K)>0$），取 $X$ 为 $K$ 上的均匀分布（上面的泛函形式推出熵形式的论证同样适用），则 $h(X) = \ln\operatorname{Vol}_n(K)$；而 $B_j X$ 的支集含于 $B_j K$，由均匀分布在固定支集上极大化微分熵得 $h(B_j X) \le \ln\operatorname{Vol}_{n_j}(B_j K)$。代入熵不等式并取指数立即给出广义 Loomis–Whitney 投影–体积界：
 
 $$
 \operatorname{Vol}_n(K) \le C \prod_{j=1}^m \operatorname{Vol}_{n_j}(B_j K)^{c_j}.
@@ -4521,11 +4554,11 @@ T_ss[0, 0, 0] = T_ss[1, 1, 1] = T_ss[2, 2, 2] = T_ss[0, 1, 2] = 1.0
 cap_50, err_50 = sinkhorn_capacity(T_ss, steps=50)
 cap_400, err_400 = sinkhorn_capacity(T_ss, steps=400)
 assert cap_400 < cap_50 and abs(cap_400 - math.sqrt(3.0)) < 5e-4
-assert err_400 > 1e-4  # non-closed orbit stays bounded away from 0 at finite steps
+assert err_400 > 1e-4  # residual after 400 iterations for this example
 print(f"T_ss (3x3x3): ||T||=2.0 -> step50={cap_50:.5f}, step400={cap_400:.5f} (target sqrt3={math.sqrt(3.0):.5f})")
 ```
 
-**结果分析**：全部随机实/复 $2\times 2\times 2$ 张量（无论 $\operatorname{Det}(T) > 0$ 或 $\operatorname{Det}(T) < 0$）均在百步内以指数速率收敛至边缘误差 $< 10^{-10}$，容量精确吻合 $\sqrt{2}\,|\operatorname{Det}(T)|^{1/4}$；$W$ 态范数迅速衰减至零；而严格半稳定非极稳定张量 $T_{\mathrm{ss}}$ 的范数虽单调逼近理论容量 $\sqrt{3}$，却因轨道不闭而仅呈代数慢收敛，直觉地映照出 Kempf–Ness 几何中极稳定与严格半稳定的本质分野。
+**结果分析**：全部随机实/复 $2\times 2\times 2$ 张量（无论 $\operatorname{Det}(T) > 0$ 或 $\operatorname{Det}(T) < 0$）在本例的 300 步后均达到边缘误差 $< 10^{-10}$，容量精确吻合 $\sqrt{2}\,|\operatorname{Det}(T)|^{1/4}$；$W$ 态范数迅速衰减至零；而严格半稳定非极稳定张量 $T_{\mathrm{ss}}$ 的范数虽单调逼近理论容量 $\sqrt{3}$，但第 50 步和第 400 步的边缘误差分别约 $0.00312$、$0.000393$，下降较慢，直觉地映照出 Kempf–Ness 几何中极稳定与严格半稳定的本质分野。
 
 ## 第 19 章\quad算术张量几何（ATG）：Adèle 比较与 Hodge 滤过
 
@@ -4652,11 +4685,11 @@ $$
 
 将 $\overline{\mathcal{E}} = ({\mathbb{Z}}^2, \|\cdot\|)$ 等距嵌入标准欧氏平面 $({\mathbb{R}}^2, \|\cdot\|_2)$ 为二维格 $L$，其基本域余体积满足 $\operatorname{covol}(L) = e^{-\widehat{\deg}(\overline{\mathcal{E}})}$，单位圆盘 $B = \{x \in {\mathbb{R}}^2 : \|x\|_2 \le 1\}$ 的面积为 $\operatorname{Vol}(B) = \pi$。记 $N \coloneqq \#(L \cap B)$，则 $h^0(\overline{\mathcal{E}}) = \ln N$。
 
-  **第一步（利用 Minkowski 第二定理证第一个下界）**：因 $0 \in L \cap B$，平凡有 $N \ge 1$，故 $h^0(\overline{\mathcal{E}}) \ge 0$。取实现逐次极小 $\lambda_1 \le \lambda_2$ 的两个线性无关格向量 $v_1, v_2 \in L$（满足 $\|v_1\| = \lambda_1,\ \|v_2\| = \lambda_2$）。注意对任意非零整向量 $v \in L$ 均有 $\|v\| \ge \lambda_1$，故任意秩 $1$ 饱和子丛 ${\mathbb{Z}} v$ 的斜率为 $-\ln\|v\| \le -\ln\lambda_1$，从而 $\widehat{\mu}_{\max}(\overline{\mathcal{E}}) = -\ln\lambda_1$（即 $1/\lambda_1 = e^{\widehat{\mu}_{\max}(\overline{\mathcal{E}})}$）。
+  **第一步（利用 Minkowski 第二定理证第一个下界）**：因 $0 \in L \cap B$，平凡有 $N \ge 1$，故 $h^0(\overline{\mathcal{E}}) \ge 0$。取实现逐次极小 $\lambda_1 \le \lambda_2$ 的两个线性无关格向量 $v_1, v_2 \in L$（满足 $\|v_1\| = \lambda_1,\ \|v_2\| = \lambda_2$）。注意对任意非零整向量 $v \in L$ 均有 $\|v\| \ge \lambda_1$，故任意秩 $1$ 饱和子丛 ${\mathbb{Z}} v$ 的斜率为 $-\ln\|v\| \le -\ln\lambda_1$，从而 $\widehat{\mu}_{\mathrm{line}}(\overline{\mathcal{E}}) = -\ln\lambda_1$（即 $1/\lambda_1 = e^{\widehat{\mu}_{\mathrm{line}}(\overline{\mathcal{E}})}$）。
 
   先验证初等不等式：对一切非负实数 $x \ge 0$，置 $m = \lfloor x \rfloor \in {\mathbb{Z}}_{\ge 0}$，必有 $2\lfloor x \rfloor + 1 = 2m + 1 \ge m + 1 > x$。
 
-- 考察一维链 $\{k v_1 : k \in {\mathbb{Z}},\ |k| \le \lfloor 1/\lambda_1\rfloor\} \subseteq L \cap B$，点数为 $2\lfloor 1/\lambda_1\rfloor + 1 > 1/\lambda_1 = e^{\widehat{\mu}_{\max}(\overline{\mathcal{E}})}$，取对数即得 $h^0(\overline{\mathcal{E}}) \ge \widehat{\mu}_{\max}(\overline{\mathcal{E}})$。
+- 考察一维链 $\{k v_1 : k \in {\mathbb{Z}},\ |k| \le \lfloor 1/\lambda_1\rfloor\} \subseteq L \cap B$，点数为 $2\lfloor 1/\lambda_1\rfloor + 1 > 1/\lambda_1 = e^{\widehat{\mu}_{\mathrm{line}}(\overline{\mathcal{E}})}$，取对数即得 $h^0(\overline{\mathcal{E}}) \ge \widehat{\mu}_{\mathrm{line}}(\overline{\mathcal{E}})$。
 - 考察二维格盒 $\{k_1 v_1 + k_2 v_2 : |k_i| \le \lfloor \frac{1}{2\lambda_i}\rfloor\}$：由三角不等式，其中每个向量满足 $\|k_1 v_1 + k_2 v_2\| \le |k_1|\lambda_1 + |k_2|\lambda_2 \le \frac{1}{2} + \frac{1}{2} = 1$，故全部落入 $L \cap B$；由 $v_1, v_2$ 线性无关，这些格点互异。利用上述初等不等式并代入第 7 章二维 Minkowski 第二定理 $\lambda_1\lambda_2 \le 2^2\frac{\operatorname{covol}(L)}{\operatorname{Vol}(B)} = \frac{4}{\pi}e^{-\widehat{\deg}(\overline{\mathcal{E}})}$, 得到
 
 $$
@@ -4676,13 +4709,15 @@ $$
     = \frac{\pi}{4}.
 $$
 
-  由积分中值原理，必存在平移点 $x_0 \in D$ 使有限集 $S \coloneqq (x_0 + L) \cap \frac{1}{2}B$ 的基数满足
+  因此存在 $x_0 \in D$ 使有限集 $S \coloneqq (x_0 + L) \cap \frac{1}{2}B$ 的基数满足
 
 $$
 \# S \ge \frac{\pi/4}{\operatorname{Vol}(D)} = \frac{\pi}{4}\, e^{\widehat{\deg}(\overline{\mathcal{E}})}.
 $$
 
-  固定一点 $u_0 \in S$（若 $\# S = 0$ 则下界为负平凡成立，事实上 $\frac{\pi}{4}e^{\widehat{\deg}} > 0$ 迫使 $\# S \ge 1$）。对一切 $u \in S$，显然 $u - u_0 \in L$ 且由三角不等式有 $\|u - u_0\| \le \|u\| + \|u_0\| \le \frac{1}{2} + \frac{1}{2} = 1$，故 $u - u_0 \in L \cap B$。因映射 $u \mapsto u - u_0$ 单射，立得 $N \ge \# S \ge \frac{\pi}{4} e^{\widehat{\deg}(\overline{\mathcal{E}})}$，取对数即证 $h^0(\overline{\mathcal{E}}) \ge \widehat{\deg}(\overline{\mathcal{E}}) + \ln\frac{\pi}{4}$。
+  取 $u_0\in S$。同一格陪集内的两点之差属于 $L$，而 $\tfrac12 B$ 的直径为 $1$，故 $S-u_0\subseteq L\cap B$。于是 $N\ge\#S$，取对数即得 $h^0(\overline{\mathcal{E}})\ge\widehat{\deg}(\overline{\mathcal{E}})+\ln\frac{\pi}{4}$。
+
+  最后取两基向量等长 $a=21/20$、夹角 $\pi/3$ 的三角格。最短非零向量长度为 $a>1$，故 $h^0=0$；而余体积 $a^2\sqrt3/2<1$，所以 $\widehat\mu_{\max}\ge\widehat\mu=-\frac12\ln(a^2\sqrt3/2)>0$。
 
 ### 19.5
 
@@ -4810,7 +4845,7 @@ def sample_family(kind, trials=12):
             if np.linalg.matrix_rank(M) != 4:
                 continue
         else:
-            # Low-rank (CP rank 2) 2x2x2 integer tensor flattened to 2x4
+            # Low-rank (CP rank at most 2) 2x2x2 integer tensor flattened to 2x4
             T = np.zeros((2, 2, 2), dtype=int)
             for scale in (1, 10):
                 a = rng.integers(-2, 3, size=2)
@@ -4845,13 +4880,13 @@ assert q_id == 4 and abs(bg_id) < 1e-12
 print(f"Identity I_4 sharpness: deg={deg_id:.5f}, naive gap={ng_id:.5f}, BC gap={bg_id:.2e}")
 ```
 
-  **说明**：三类样本全部严格满足 Adèle 比较不等式 (19.7) 与 Bost–Chen 秩加强斜率界 (19.15)；引入 $-\frac{1}{2}\ln q$ 修正后，满秩 $4\times 4$ 矩阵的平均斜率界松弛量相比朴素高度界严格收缩 $\frac{1}{2}\ln 4 = \ln 2 \approx 0.6931$，且单位阵 $I_4$ 处 Bost–Chen 紧度差精确归零。
+  **说明**：三类样本在所选的四个素数上均满足 Adèle 比较不等式 (19.7) 与 Bost–Chen 秩加强斜率界 (19.15)；引入 $-\frac{1}{2}\ln q$ 修正后，满秩 $4\times 4$ 矩阵的平均斜率界松弛量相比朴素高度界严格收缩 $\frac{1}{2}\ln 4 = \ln 2 \approx 0.6931$，且单位阵 $I_4$ 处 Bost–Chen 紧度差精确归零。
 
 ## 第 20 章\quad算术张量几何应用：Schanuel、Vojta、abc/弱 BSD 路线与 Lean 4 核验
 
 ### 20.1
 
-在定理 20.1 中取 $m = 2$ 及复数元组 $(z_1, z_2) \coloneqq (1, i\pi)$。先验证有理线性无关性：设 $q_1 \cdot 1 + q_2(i\pi) = 0$（$q_1, q_2 \in {\mathbb{Q}}$），比较实部与虚部立刻得 $q_1 = 0$ 且 $q_2 \pi = 0$，因 $\pi \neq 0$ 故 $q_2 = 0$。于是 $\mathrm{rk}_{\mathbb{Q}}(1, i\pi) = 2$。
+在题设的复 Schanuel 猜想中取 $m = 2$ 及复数元组 $(z_1, z_2) \coloneqq (1, i\pi)$。先验证有理线性无关性：设 $q_1 \cdot 1 + q_2(i\pi) = 0$（$q_1, q_2 \in {\mathbb{Q}}$），比较实部与虚部立刻得 $q_1 = 0$ 且 $q_2 \pi = 0$，因 $\pi \neq 0$ 故 $q_2 = 0$。于是 $\mathrm{rk}_{\mathbb{Q}}(1, i\pi) = 2$。
 
   计算对应指数值：$e^{z_1} = e$，$e^{z_2} = e^{i\pi} = -1$。代入复 Schanuel 不等式 (20.3) 得
 
@@ -4907,7 +4942,7 @@ $$
 N_\varnothing^{(1)}(D, x) = \sum_{p \mid abc} \ln p = \ln\operatorname{rad}(abc).
 $$
 
-  **第三步（套用截断 Vojta 并吸收例外集）**：给定任意 $\varepsilon > 0$，置 $\delta \coloneqq \frac{\varepsilon}{1 + \varepsilon} \in (0, 1)$，对 $r = 1$ 与容差 $\delta$ 调用定理 20.9。得到真闭 ${\mathbb{Q}}$-子集 $Z \subsetneq {\mathbb{P}}^1$（有限点集）与常数 $C_1 > 0$，使对一切 $x \in ({\mathbb{P}}^1 \setminus Z)({\mathbb{Q}})$ 均有
+  **第三步（套用截断 Vojta 并吸收例外集）**：只需考虑有理数 $\varepsilon > 0$（实容差可改用更小的正有理数），置 $\delta \coloneqq \frac{\varepsilon}{1 + \varepsilon} \in (0, 1)$，对 $r = 1$ 与容差 $\delta$ 应用假设 (20.8)。得到真闭 ${\mathbb{Q}}$-子集 $Z \subsetneq {\mathbb{P}}^1$（有限点集）与常数 $C_1 > 0$，使对一切 $x \in ({\mathbb{P}}^1 \setminus Z)({\mathbb{Q}})$ 均有
 
 $$
 h(x) \le 0 + N_\varnothing^{(1)}(D, x) + \delta h(x) + C_1.
@@ -5028,7 +5063,7 @@ $$
 
   乘以公分母 $D \in {\mathbb{Z}}_{>0}$ 化为整数关系 $m_1 \ln 2 + m_2 \ln 3 + m_3 \ln 5 = 0$（$m_j = D q_j \in {\mathbb{Z}}$）。两端取指数得 $2^{m_1} 3^{m_2} 5^{m_3} = 1$。将负指数项移至等号右端，由整数唯一素因子分解（算术基本定理）立刻得出 $m_1 = m_2 = m_3 = 0$，从而 $q_1 = q_2 = q_3 = 0$。故 $\ln 2, \ln 3, \ln 5$ 在 ${\mathbb{Q}}$ 上线性无关。
 
-  **第二步（套用复 Schanuel 猜想）**：在定理 20.1 中取 $m = 3$ 与 $(z_1, z_2, z_3) \coloneqq (\ln 2, \ln 3, \ln 5)$。由第一步有 $\mathrm{rk}_{\mathbb{Q}}(z) = 3$，而对应指数元组为 $(e^{z_1}, e^{z_2}, e^{z_3}) = (2, 3, 5) \in {\mathbb{Q}}^3$。代入 (20.3) 得
+  **第二步（套用复 Schanuel 猜想）**：在题设的复 Schanuel 猜想中取 $m = 3$ 与 $(z_1, z_2, z_3) \coloneqq (\ln 2, \ln 3, \ln 5)$。由第一步有 $\mathrm{rk}_{\mathbb{Q}}(z) = 3$，而对应指数元组为 $(e^{z_1}, e^{z_2}, e^{z_3}) = (2, 3, 5) \in {\mathbb{Q}}^3$。代入 (20.3) 得
 
 $$
 \mathrm{tr.deg}_{\mathbb{Q}} {\mathbb{Q}}(\ln 2, \ln 3, \ln 5)
@@ -5037,10 +5072,10 @@ $$
 
   由于生成元仅有 $3$ 个，故 $\mathrm{tr.deg}_{\mathbb{Q}} {\mathbb{Q}}(\ln 2, \ln 3, \ln 5) = 3$，即 $\ln 2, \ln 3, \ln 5$ 在 ${\mathbb{Q}}$ 上代数无关。
 
-  **第三步（与第 9 章 Baker 对数线性型定理的对比）**：第 9 章的 Baker 定理在**无条件**情形下证明：若 $\ln\alpha_1, \dots, \ln\alpha_n$（$\alpha_j \in {\overline{\mathbb{Q}}}^\times$）在 ${\mathbb{Q}}$ 上线性无关，则它们连同 $1$ 在 ${\overline{\mathbb{Q}}}$ 上**线性无关**，并且任意非零线性型 $\Lambda = \beta_0 + \beta_1\ln 2 + \beta_2\ln 3 + \beta_3\ln 5$（$\beta_j \in {\overline{\mathbb{Q}}}$）满足显式有效下界 $|\Lambda| > B^{-C}$。但 Baker 定理仍存在以下局限：
+  **第三步（与第 9 章 Baker 对数线性型定理的对比）**：Baker 定理的定性形式在**无条件**情形下证明：若 $\ln\alpha_1, \dots, \ln\alpha_n$（$\alpha_j \in {\overline{\mathbb{Q}}}^\times$）在 ${\mathbb{Q}}$ 上线性无关，则它们连同 $1$ 在 ${\overline{\mathbb{Q}}}$ 上**线性无关**。第 9 章所用的定量形式对非零整系数线性型 $\Lambda = b_1\ln 2 + b_2\ln 3 + b_3\ln 5$ 给出有效下界 $|\Lambda| > B^{-C}$，其中 $B=\max(2,|b_1|,|b_2|,|b_3|)$，$C$ 由三个固定对数确定。但 Baker 定理仍存在以下局限：
 
-1. Baker 方法构造的辅助函数只针对一次线性型 $\sum \beta_j \ln\alpha_j$（对应的单项式为 $\alpha_1^{z_1}\cdots\alpha_n^{z_n}$），不能处理对数乘积（如二次关系 $(\ln 2)(\ln 3) - (\ln 5)^2 = 0$，其本质是判定三个一次型构成的 $2 \times 2$ 行列式或高次对称式是否为零）；
-2. 对于两个数 $\ln 2, \ln 3$，Baker 定理（或更早的 Gelfond–Schneider 定理）已能推出 $\ln 2 / \ln 3$ 为超越数（因若 $\ln 2 / \ln 3 = \beta \in {\overline{\mathbb{Q}}}$ 则 $\ln 2 - \beta\ln 3 = 0$ 违背 ${\overline{\mathbb{Q}}}$-线性无关）；但对三个数 $\ln 2, \ln 3, \ln 5$，Baker 定理只能排除形如 $\beta_1 \ln 2 + \beta_2 \ln 3 + \beta_3 \ln 5 = \beta_0$（$\beta_j \in {\overline{\mathbb{Q}}}$）的线性关系，完全无法排除二次关系 $(\ln 2)(\ln 3) = (\ln 5)^2$ 或一般高次多项式关系 $P(\ln 2, \ln 3, \ln 5) = 0$（$\deg P \ge 2$）；
+1. 线性无关与二次关系可以共存。例如取超越数 $t$，则 $1,t,t^2,t^3$ 在 ${\overline{\mathbb{Q}}}$ 上线性无关，但 $t\cdot t^3=(t^2)^2$。因此单凭线性无关不能排除形如 $XZ-Y^2=0$ 的关系。
+2. 对于两个数 $\ln 2, \ln 3$，Baker 定理（或更早的 Gelfond–Schneider 定理）已能推出 $\ln 2 / \ln 3$ 为超越数（因若 $\ln 2 / \ln 3 = \beta \in {\overline{\mathbb{Q}}}$ 则 $\ln 2 - \beta\ln 3 = 0$ 违背 ${\overline{\mathbb{Q}}}$-线性无关）；这也排除了这两个对数之间的非零齐次多项式关系，但不足以推出一般的代数无关性。具体的等式往往另有简单判据，如由 $0<\ln 2<\ln 3<\ln 5$ 直接得到 $(\ln 2)(\ln 3)<(\ln 5)^2$。
 3. Schanuel 猜想通过将所有 $2n$ 个量置于统一超越次数下界中，因 $e^{z_j} = \alpha_j \in {\overline{\mathbb{Q}}}$ 贡献 $0$ 超越次数，一次性将全部 $n$ 维超越自由度压到对数坐标 $(\ln\alpha_1, \dots, \ln\alpha_n)$ 上，从而同时排除**一切任意次数**的非零多项式关系。
 
 ### 20.6

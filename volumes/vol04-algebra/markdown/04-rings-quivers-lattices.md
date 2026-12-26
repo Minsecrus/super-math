@@ -368,7 +368,7 @@ $$
 > [!IMPORTANT] 定理 4.44（Dynkin 图的分类）
 > 连通 Dynkin 图恰为 $A_n$（$n \ge 1$）、$D_n$（$n \ge 4$）、$E_6$、$E_7$、$E_8$，即根系理论中单边（simply laced）的 Dynkin 图（见第 13.3 节）。
 
-**证明要点.** 对 $A_n, D_n, E_6, E_7, E_8$ 用顺序主子式（Sylvester 判据）验证正定，例如 $\det(2I - R_{A_n}) = n + 1$。反之，对带二重边的图、圈 $\tilde A_n$ 以及扩展图 $\tilde D_n, \tilde E_6, \tilde E_7, \tilde E_8$，可写出正整数向量 $\delta$ 使 $q(\delta) = 0$（如对圈取 $\delta = (1, \dots, 1)$）；把 $\delta$ 用零延拓可知含它们为子图的图都不是 Dynkin 图，而不含这些子图的连通图恰为 ADE 型。 $\blacksquare$
+**证明要点.** 对 $A_n, D_n, E_6, E_7, E_8$ 用顺序主子式（Sylvester 判据）验证正定，例如 $\det(2I - R_{A_n}) = n + 1$。反之，对两个顶点间恰有两条边的图、圈 $\tilde A_n$ 以及扩展图 $\tilde D_n, \tilde E_6, \tilde E_7, \tilde E_8$，可写出正整数向量 $\delta$ 使 $q(\delta) = 0$（如对圈取 $\delta = (1, \dots, 1)$）；把 $\delta$ 用零延拓可知含它们为子图的图都不是 Dynkin 图，而不含这些子图的连通图恰为 ADE 型。 $\blacksquare$
 
 > [!IMPORTANT] 引理 4.45（Dynkin 图的根）
 > 设 $\Gamma$ 为 Dynkin 图。
@@ -437,7 +437,7 @@ $$
   对箭头全部指向中心顶点 $4$ 的 $D_4$ 箭图，若三个映射 $V_i \to V_4$ 都是单射，表示就是 $V_4$ 中的三个子空间。$D_4$ 有 $12$ 个正根，最高根 $(1,1,1,2)$ 对应 $k^2$ 中三条两两不同的直线；由于 $\mathrm{PGL}_2(k)$ 在 ${\mathbb{P}}^1(k)$ 上三点传递，这样的直线组在同构意义下唯一，与 Gabriel 定理的唯一性一致。四条直线则有交比这一连续参数，它对应扩展图 $\tilde D_4$ 的向量 $\delta = (1,1,1,1,2)$，$q(\delta) = 0$。
 
 > [!WARNING] 不可分解不等于单；有限型的失效由 Tits 型度量
-> (1) 表示 $k \xrightarrow{1} k$ 不可分解，却不是单的：它含子表示 $S(2)$，商为 $S(1)$，而这一扩张不可裂。障碍由 $\operatorname{Ext}^1(S(1), S(2))$ 度量，由命题 4.41 其维数为 $-\langle e_1, e_2 \rangle = 1$。 (2) 一个顶点一个环的箭图的表示就是一个线性算子，不可分解表示是 Jordan 块 $J_m(\lambda)$，有无穷多个，此时 $q(x) = x^2 - x^2 = 0$。Kronecker 箭图（两个箭头 $1 \rightrightarrows 2$）的 Tits 型为 $(x_1 - x_2)^2$，$\delta = (1, 1)$ 满足 $q(\delta) = 0$；两映射为 $\lambda, \mu$ 的表示 $k \rightrightarrows k$ 按 $[\lambda : \mu] \in {\mathbb{P}}^1(k)$ 给出一族两两不同构的不可分解表示（习题 4.4）。在这种 $q = 0$ 的方向上 $\dim \operatorname{Ext}^1(V, V) = \dim \operatorname{End}(V) - q(\underline{\dim}\, V) \ge 1$，表示可以连续形变。 (3) Krull–Schmidt 定理依赖于有限长度（自同态环为局部环）。在 Dedekind 整环 $R = {\mathbb{Z}}[\sqrt{-5}]$ 上取非主理想 ${\mathfrak{p}} = (2, 1 + \sqrt{-5})$，由 Steinitz 同构 ${\mathfrak{p}} \oplus {\mathfrak{p}} \cong R \oplus {\mathfrak{p}}^2$ 与 ${\mathfrak{p}}^2 = (2) \cong R$ 得 ${\mathfrak{p}} \oplus {\mathfrak{p}} \cong R \oplus R$，而 ${\mathfrak{p}} \not\cong R$，且整环的非零理想作为模不可分解（两个非零理想 $I, J$ 满足 $IJ \subseteq I \cap J \ne 0$）。失效由类群 $\operatorname{Cl}(R) \cong {\mathbb{Z}}/2$ 度量（卷六第 1 章）。
+> (1) 表示 $k \xrightarrow{1} k$ 不可分解，却不是单的：它含子表示 $S(2)$，商为 $S(1)$，而这一扩张不可裂。障碍由 $\operatorname{Ext}^1(S(1), S(2))$ 度量，由命题 4.41 其维数为 $-\langle e_1, e_2 \rangle = 1$。 (2) 一个顶点一个环的箭图的表示就是一个线性算子，在代数闭域上不可分解表示是 Jordan 块 $J_m(\lambda)$，有无穷多个，此时 $q(x) = x^2 - x^2 = 0$。Kronecker 箭图（两个箭头 $1 \rightrightarrows 2$）的 Tits 型为 $(x_1 - x_2)^2$，$\delta = (1, 1)$ 满足 $q(\delta) = 0$；两映射为 $\lambda, \mu$ 的表示 $k \rightrightarrows k$ 按 $[\lambda : \mu] \in {\mathbb{P}}^1(k)$ 给出一族两两不同构的不可分解表示（习题 4.4）。在这种 $q = 0$ 的方向上 $\dim \operatorname{Ext}^1(V, V) = \dim \operatorname{End}(V) - q(\underline{\dim}\, V) \ge 1$，表示可以连续形变。 (3) Krull–Schmidt 定理依赖于有限长度（自同态环为局部环）。在 Dedekind 整环 $R = {\mathbb{Z}}[\sqrt{-5}]$ 上取非主理想 ${\mathfrak{p}} = (2, 1 + \sqrt{-5})$，由 Steinitz 同构 ${\mathfrak{p}} \oplus {\mathfrak{p}} \cong R \oplus {\mathfrak{p}}^2$ 与 ${\mathfrak{p}}^2 = (2) \cong R$ 得 ${\mathfrak{p}} \oplus {\mathfrak{p}} \cong R \oplus R$，而 ${\mathfrak{p}} \not\cong R$，且整环的非零理想作为模不可分解（两个非零理想 $I, J$ 满足 $IJ \subseteq I \cap J \ne 0$）。失效由类群 $\operatorname{Cl}(R) \cong {\mathbb{Z}}/2$ 度量（卷六第 1 章）。
 
 ### 4.2.5 丛代数、箭图突变与 Laurent 现象
 
@@ -528,7 +528,7 @@ $$
 > [!NOTE] 定义 4.62（布尔代数与布尔环）
 > 有界分配格 $B$ 称为**布尔代数**（Boolean algebra），若每个 $a \in B$ 有补元 $\neg a$：$a \wedge \neg a = 0$、$a \vee \neg a = 1$。布尔代数同态是保持 $\vee, \wedge, 0, 1$ 的映射（从而保持补元）。环 $R$ 称为**布尔环**（Boolean ring），若对一切 $x \in R$ 有 $x^2 = x$。
 
-分配格中补元唯一：若 $b, b'$ 都是 $a$ 的补元，则 $b = b \wedge (a \vee b') = (b \wedge a) \vee (b \wedge b') = b \wedge b'$，对称地 $b' = b \wedge b'$。布尔环必交换且特征为 $2$：由 $x + x = (x + x)^2 = 4x$ 得 $2x = 0$；由 $(x + y)^2 = x + y$ 得 $xy + yx = 0$，即 $xy = -yx = yx$。
+分配格中补元唯一：若 $b, b'$ 都是 $a$ 的补元，则 $b = b \wedge (a \vee b') = (b \wedge a) \vee (b \wedge b') = b \wedge b'$，对称地 $b' = b \wedge b'$。布尔环必交换，非零时特征为 $2$：由 $x + x = (x + x)^2 = 4x$ 得 $2x = 0$；由 $(x + y)^2 = x + y$ 得 $xy + yx = 0$，即 $xy = -yx = yx$。
 
 > [!IMPORTANT] 定理 4.63（布尔代数与布尔环的等价）
 > 在布尔代数 $B$ 上令

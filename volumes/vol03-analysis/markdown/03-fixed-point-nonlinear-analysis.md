@@ -299,13 +299,20 @@ $$
 
 ## 3.4 数值实验：不动点收缩率与 Newton–Kantorovich 收敛域
 
-反函数定理证明中所用的固定斜率迭代 $G_y(x) = x + [DF(x_0)]^{-1}(y - F(x))$（简化 Newton 法）呈现**线性收敛**；若在每一步动态更新导数逆 $[DF(x_k)]^{-1}$，便得到 **Newton–Kantorovich 迭代** $x_{k+1} = x_k - [DF(x_k)]^{-1} F(x_k)$，在满秩解附近具有**局部二次收敛**（每步有效数字大致翻倍）。
+反函数定理中的迭代固定使用 $DF(x_0)$，误差有几何级数上界。**Newton–Kantorovich 迭代**则在每一步解线性方程 $DF(x_k)(x_{k+1}-x_k)=-F(x_k)$。若 $F(x^*)=0$，$DF(x^*)$ 可逆，且 $DF$ 在 $x^*$ 的某邻域内具有 Lipschitz 常数 $L$，则由积分余项得
+
+$$
+\|x_{k+1}-x^*\|
+  \le \tfrac{L}{2}\,\|DF(x_k)^{-1}\|\,\|x_k-x^*\|^2.
+$$
+
+由引理 3.10，逆算子的范数在充分小的邻域内有统一上界。因此初值充分接近 $x^*$ 时，迭代局部二次收敛。
 
 ——
 
 #### Python / NumPy：线性压缩迭代 vs Newton–Kantorovich 二次收敛与 ODE 爆破
 
-下方脚本在二维非线性方程组 $F(x, y) = (x^2 + y^2 - 1,\; y - e^x + 1) = 0$ 上对比固定 Jacobian 压缩映射（反函数定理构造）与完整 Newton–Kantorovich 迭代的收敛速度，并检查 Kantorovich 充分收敛判据 $h_0 = \|[DF(x_0)]^{-1}\|\,\|x_1 - x_0\|\,L \le 1/2$；随后演示初值问题 $u' = u^2,\, u(0) = 1$ 的 Picard 迭代在 $[0, 0.4]$ 上快速收敛，但在接近有限时间爆破点 $T = 1$（如 $[0, 0.85]$）时收敛显著变慢。
+下方脚本在二维非线性方程组 $F(x, y) = (x^2 + y^2 - 1,\; y - e^x + 1) = 0$ 上对比固定 Jacobian 压缩映射（反函数定理构造）与完整 Newton–Kantorovich 迭代的收敛速度，并检验 Kantorovich 判据。记 $\eta=\|x_1-x_0\|$，若 $DF$ 在闭球 $\overline B_{2\eta}(x_0)$ 上具有 Lipschitz 常数 $L$ 且 $h_0=\|DF(x_0)^{-1}\|\,\eta L\le 1/2$，则 Newton 迭代收敛；随后演示初值问题 $u' = u^2,\, u(0) = 1$ 的 Picard 迭代在 $[0, 0.4]$ 上快速收敛，但在接近有限时间爆破点 $T = 1$（如 $[0, 0.85]$）时收敛显著变慢。
 
 ```python
 import numpy as np
@@ -347,7 +354,8 @@ def demo_fixed_point_vs_newton() -> None:
     beta = np.linalg.norm(J0_inv, ord=2)
     eta = np.linalg.norm(J0_inv @ F(z0), ord=2)
     L_est = np.sqrt(4.0 + np.exp(0.8) ** 2)  # ||D^2 F|| 局部上界
-    print(f"Kantorovich h0 = beta * eta * L = {beta * eta * L_est:.4f} (<= 0.5 certifies conv)")
+    assert 2 * eta <= 0.2  # 所需闭球包含在估计 L 的球内
+    print(f"Kantorovich h0 = beta * eta * L = {beta * eta * L_est:.4f}")
 
 def demo_picard_ode() -> None:
     # u' = u^2, u(0) = 1 => 精确解 u(t) = 1 / (1 - t), 在 t = 1 有限时间爆破

@@ -1,7 +1,7 @@
 # 第 12 章 广义上同调、Steenrod 运算、$K$-理论与配边理论
 
 > [!TIP] 超越杯积与维数公理：稳定不变量、丛的周期律与流形配边
-> 第 10–11 章建立的奇异上同调与杯积在一般空间上功能完备，但在悬置操作下会退化——任何悬置空间 $\Sigma X$ 上正维杯积恒为零。以实射影空间 ${\mathbb{RP}}^n$ 为例，虽然其上同调环 $H^*({\mathbb{RP}}^n;{\mathbb{Z}}/2)\cong\mathbb{F}_2[\alpha]/(\alpha^{n+1})$ 具有非平凡乘法，悬置后杯积全部消失，但一族与悬置交换的**Steenrod 平方** $\operatorname{Sq}^i$ 仍保持各次幂 $\alpha^m$ 之间的联系。更进一步，放弃 Eilenberg–Steenrod 维数公理后，便得到两类几何背景丰富的**广义上同调与同调理论**：在球面 $S^2\cong{\mathbb{CP}}^1$ 上，重言复线丛 $H$ 在复向量丛 Grothendieck 群 $K(S^2)$ 中满足 $(H-1)^2=0$，由此导出复 $K$-理论的 $2$-周期性（Bott 周期性），并由此完整证明实除法代数仅存在 ${\mathbb{R}},{\mathbb{C}},{\mathbb{H}},\mathbb{O}$；而在流形几何侧，以闭流形为闭链、以带边流形为边缘关系的配边理论中，$S^n=\partial D^{n+1}$ 与 $T^2=\partial(D^2\times S^1)$ 皆为零配边，唯有 ${\mathbb{RP}}^2$ 因奇数 Euler 示性数无法成为任何紧 $3$-流形边界而生成 $\Omega_2^{\mathrm{O}}\cong{\mathbb{Z}}/2$。本章系统贯通 Steenrod 运算、稳定同伦与谱、拓扑 $K$-理论及 Thom 配边与高维手术理论。
+> 第 10–11 章建立的奇异上同调与杯积在一般空间上功能完备，但在悬置操作下会退化——任何悬置空间 $\Sigma X$ 上正维杯积恒为零。以实射影空间 ${\mathbb{RP}}^n$ 为例，虽然其上同调环 $H^*({\mathbb{RP}}^n;{\mathbb{Z}}/2)\cong\mathbb{F}_2[\alpha]/(\alpha^{n+1})$ 具有非平凡乘法，悬置后杯积全部消失，但一族与悬置交换的**Steenrod 平方** $\operatorname{Sq}^i$ 仍保持各次幂 $\alpha^m$ 之间的联系。更进一步，放弃 Eilenberg–Steenrod 维数公理后，便得到两类几何背景丰富的**广义上同调与同调理论**：在球面 $S^2\cong{\mathbb{CP}}^1$ 上，重言复线丛 $H$ 在复向量丛 Grothendieck 群 $K(S^2)$ 中满足 $(H-1)^2=0$，它的约化类 $H-1$ 给出 Bott 周期同构。借助这一同构和 Adams 运算，可证明有限维实除法代数的维数只能是 $1,2,4,8$；而在流形几何侧，以闭流形为闭链、以带边流形为边缘关系的配边理论中，$S^n=\partial D^{n+1}$ 与 $T^2=\partial(D^2\times S^1)$ 皆为零配边，唯有 ${\mathbb{RP}}^2$ 因奇数 Euler 示性数无法成为任何紧 $3$-流形边界而生成 $\Omega_2^{\mathrm{O}}\cong{\mathbb{Z}}/2$。本章系统贯通 Steenrod 运算、稳定同伦与谱、拓扑 $K$-理论及 Thom 配边与高维手术理论。
 
 ## 12.1 上同调运算：Steenrod 平方、Steenrod 代数与 Adams 谱序列掠影
 
@@ -28,7 +28,7 @@
 > 2. **单位与 Bockstein 律**：$\operatorname{Sq}^0=\mathrm{id}$；$\operatorname{Sq}^1$ 恰为短正合系数列 $0\to{\mathbb{Z}}/2\to{\mathbb{Z}}/4\to{\mathbb{Z}}/2\to 0$ 诱导的 Bockstein 同态 $\beta$。
 > 3. **平方与维数律**：$\operatorname{Sq}^n(x)=x^2$（若 $|x|=n$），且当 $i>n$ 时 $\operatorname{Sq}^i(x)=0$。
 > 4. **稳定悬置交换性**：$\operatorname{Sq}^i(\sigma x)=\sigma(\operatorname{Sq}^i x)$。
-> 5. **Cartan 公式**：$\operatorname{Sq}^k(x\smile y)=\sum_{i+j=k}\operatorname{Sq}^i(x)\smile\operatorname{Sq}^j(y)$。由此**总 Steenrod 平方** $\operatorname{Sq}=\sum_{i\ge 0}\operatorname{Sq}^i$ 是分次环自同态：$\operatorname{Sq}(x\smile y)=\operatorname{Sq}(x)\smile\operatorname{Sq}(y)$。
+> 5. **Cartan 公式**：$\operatorname{Sq}^k(x\smile y)=\sum_{i+j=k}\operatorname{Sq}^i(x)\smile\operatorname{Sq}^j(y)$。由此**总 Steenrod 平方** $\operatorname{Sq}=\sum_{i\ge 0}\operatorname{Sq}^i$ 是环自同态：$\operatorname{Sq}(x\smile y)=\operatorname{Sq}(x)\smile\operatorname{Sq}(y)$。
 > 6. **Adem 关系**：对一切整数 $0<a<2b$，有
 >
 > $$
@@ -85,7 +85,7 @@ $$
 \operatorname{Sq}^n=\operatorname{Sq}^a\operatorname{Sq}^{2^r}+\sum_{j=1}^{\lfloor a/2\rfloor}\binom{2^r-j-1}{a-2j}_{\!2}\operatorname{Sq}^{n-j}\operatorname{Sq}^j. \tag{12.3}
 $$
 
-右端每一项都是形如 $\operatorname{Sq}^p\operatorname{Sq}^q$ 的复合且满足 $0<q<n$。将式 (12.3) 作用在 $x\in H^n(C_f;{\mathbb{Z}}/2)$ 上：由于 $C_f$ 的约化上同调仅在 $n$ 与 $2n$ 维非零，每个中间类 $\operatorname{Sq}^q(x)\in H^{n+q}(C_f;{\mathbb{Z}}/2)$ 因 $n<n+q<2n$ 必为零。从而 $\operatorname{Sq}^n(x)=0$，与 $H_2(f)=1$ 矛盾。特别地，尽管 $\operatorname{Sq}^2\operatorname{Sq}^2=\operatorname{Sq}^3\operatorname{Sq}^1$ 不能把 $\operatorname{Sq}^4$ 分解（因 $\binom{1}{2}_2=0$），但 $n=3,5,6,\dots$ 全部被 Adem 关系直接排除。 $\blacksquare$
+右端每一项都是形如 $\operatorname{Sq}^p\operatorname{Sq}^q$ 的复合且满足 $0<q<n$。将式 (12.3) 作用在 $x\in H^n(C_f;{\mathbb{Z}}/2)$ 上：由于 $C_f$ 的约化上同调仅在 $n$ 与 $2n$ 维非零，每个中间类 $\operatorname{Sq}^q(x)\in H^{n+q}(C_f;{\mathbb{Z}}/2)$ 因 $n<n+q<2n$ 必为零。从而 $\operatorname{Sq}^n(x)=0$，与 $H_2(f)=1$ 矛盾。特别地，尽管 $\operatorname{Sq}^2\operatorname{Sq}^2=\operatorname{Sq}^3\operatorname{Sq}^1$ 不能把 $\operatorname{Sq}^4$ 分解（因 $\binom{1}{2}_2=0$），但所有非 $2$ 幂的 $n$ 都被 Adem 关系直接排除。 $\blacksquare$
 
 全体稳定模 $2$ 上同调运算在复合下构成的非交换分次结合 $\mathbb{F}_2$-代数称为**模 $2$ Steenrod 代数** $\mathcal{A}_2$。式 (12.3) 表明 $\mathcal{A}_2$ 由 $\{\operatorname{Sq}^{2^r}\}_{r\ge 0}$ 生成，且所有允许单项式 $\operatorname{Sq}^I=\operatorname{Sq}^{i_1}\cdots\operatorname{Sq}^{i_k}$（满足 $i_m\ge 2i_{m+1}$ 且 $i_k\ge 1$，空序列对应 $\operatorname{Sq}^0=1$）构成 $\mathcal{A}_2$ 的线性基。对任意空间 $X$，$H^*(X;{\mathbb{Z}}/2)$ 是 $\mathcal{A}_2$-模。利用 $\mathcal{A}_2$ 上的自由分解可构造**Adams 谱序列**：
 
@@ -186,16 +186,16 @@ $$
 
 对 (2)，由空间对 $(X\times S^2,X\vee S^2)$ 的长正合列分裂 $\widetilde{K}(X\times S^2)\cong\widetilde{K}(X\wedge S^2)\oplus\widetilde{K}(X)\oplus\widetilde{K}(S^2)$，立即从式 (12.4) 读出 $\beta:\widetilde{K}(X)\xrightarrow{\sim}\widetilde{K}(X\wedge S^2)=\widetilde{K}(\Sigma^2 X)$ 为同构。 $\blacksquare$
 
-为完整解决 Hopf 不变量 $1$ 问题与实除法代数分类，需要复 $K$-理论上的环自同态——Adams 运算。
+为完整解决 Hopf 不变量 $1$ 问题与实除法代数的维数问题，需要复 $K$-理论上的环自同态——Adams 运算。
 
 > [!IMPORTANT] 定理 12.10（Adams 运算与 Hopf 不变量 $1$ 定理）
-> 1. 对每个整数 $k\ge 0$，存在自然环同态 $\psi^k:K(X)\to K(X)$（对向量丛 $E$ 定义为外幂的 Newton 多项式 $\psi^k(E)=s_k(\lambda^1 E,\dots,\lambda^k E)$），满足：
+> 1. 对每个整数 $k\ge 0$，存在自然环同态 $\psi^k:K(X)\to K(X)$（$\psi^0$ 取逐点秩，$k\ge1$ 时对向量丛 $E$ 定义为外幂的 Newton 多项式 $\psi^k(E)=s_k(\lambda^1 E,\dots,\lambda^k E)$），满足：
 >   (i) 若 $L$ 为复线丛则 $\psi^k(L)=L^k$；
 >   (ii) $\psi^k\circ\psi^\ell=\psi^{k\ell}$；
 >   (iii) 对任意素数 $p$ 与 $\alpha\in K(X)$，有 $\psi^p(\alpha)\equiv\alpha^p\pmod p$；
 >   (iv) 在 $\widetilde{K}(S^{2n})\cong{\mathbb{Z}}$ 上，$\psi^k$ 恰为乘以 $k^n$。
 > 2. **Adams 定理**：存在 Hopf 不变量为奇数（特别地 $\pm 1$）的映射 $f:S^{4n-1}\to S^{2n}$ 当且仅当 $n\in\{1,2,4\}$。
-> 3. **推论（实除法代数与可平行化球面分类）**：${\mathbb{R}}^m$ 存在双线性无零因子乘法（实除法代数），以及球面 $S^{m-1}$ 可平行化（$TS^{m-1}$ 平凡）或为 $H$-空间，均*仅在* $m\in\{1,2,4,8\}$ 时成立（对应 ${\mathbb{R}},{\mathbb{C}},{\mathbb{H}},\mathbb{O}$）。
+> 3. **推论（实除法代数的维数与可平行化球面）**：${\mathbb{R}}^m$ 存在双线性无零因子乘法（实除法代数），以及球面 $S^{m-1}$ 可平行化（$TS^{m-1}$ 平凡）或为 $H$-空间，均*仅在* $m\in\{1,2,4,8\}$ 时成立（对应 ${\mathbb{R}},{\mathbb{C}},{\mathbb{H}},\mathbb{O}$）。
 
 **证明.** (1) 由**分裂原理**（拉回至旗丛 $p:F(E)\to X$ 使 $p^*:K(X)\hookrightarrow K(F(E))$ 单射且 $p^*E\cong L_1\oplus\cdots\oplus L_r$），Newton 多项式恒等式直接给出 $\psi^k(L_1+\cdots+L_r)=L_1^k+\cdots+L_r^k$，由此环同态性、(i)、(ii) 与 (iii)（二项式展开中 $p$ 整除所有交叉项）立得。对 (iv)，当 $n=1$ 时，因 $(H-1)^2=0$，有
 
@@ -211,7 +211,7 @@ $$
 0\to\widetilde{K}(S^{4n})\longrightarrow\widetilde{K}(C_f)\longrightarrow\widetilde{K}(S^{2n})\to 0.
 $$
 
-取 $\alpha\in\widetilde{K}(C_f)$ 为 $\widetilde{K}(S^{4n})\cong{\mathbb{Z}}$ 生成元之像，$\beta\in\widetilde{K}(C_f)$ 映至 $\widetilde{K}(S^{2n})\cong{\mathbb{Z}}$ 生成元。因 $\widetilde{K}(S^{2n})$ 乘法为零，$\beta^2$ 必落入 $\operatorname{im}\widetilde{K}(S^{4n})$，故 $\beta^2=h\alpha$，整数 $h$ 即 $K$-理论 Hopf 不变量（模 $2$ 与上同调 Hopf 不变量一致）。由 (1)(iv) 与自然性，$\psi^k(\alpha)=k^{2n}\alpha$ 且 $\psi^k(\beta)=k^n\beta+\mu_k\alpha$（$\mu_k\in{\mathbb{Z}}$）。计算复合：
+取 $\alpha\in\widetilde{K}(C_f)$ 为 $\widetilde{K}(S^{4n})\cong{\mathbb{Z}}$ 生成元之像，$\beta\in\widetilde{K}(C_f)$ 映至 $\widetilde{K}(S^{2n})\cong{\mathbb{Z}}$ 生成元。因 $\widetilde{K}(S^{2n})$ 乘法为零，$\beta^2$ 必落入 $\operatorname{im}\widetilde{K}(S^{4n})$，故 $\beta^2=h\alpha$，整数 $h$ 即 $K$-理论 Hopf 不变量。由 Bott 生成元的外积构造，其 Chern 特征是球面顶维整上同调的生成元。选定相容的生成元后，$\operatorname{ch}(\beta)=x+cy$、$\operatorname{ch}(\alpha)=y$，其中 $x,y$ 分别是 $2n,4n$ 维整上同调生成元，$c\in{\mathbb{Q}}$。故 $x^2=\operatorname{ch}(\beta^2)=hy$，即 $h$ 也是通常的 Hopf 不变量。由 (1)(iv) 与自然性，$\psi^k(\alpha)=k^{2n}\alpha$ 且 $\psi^k(\beta)=k^n\beta+\mu_k\alpha$（$\mu_k\in{\mathbb{Z}}$）。计算复合：
 
 $$
 \psi^k\psi^\ell(\beta)=\psi^k(\ell^n\beta+\mu_\ell\alpha)=k^n\ell^n\beta+(k^{2n}\mu_\ell+\ell^n\mu_k)\alpha.
@@ -347,7 +347,7 @@ Quillen 定理将稳定同伦论直接映射到一维形式群的模叠（moduli
 
 Smale 定理的证明以 Morse 理论（第 17 章）将 $W$ 分解为柄体，再利用代数组合把冗余的低维柄挪至中维后成对消去；关键几何步是在 $(\dim W-1)$ 维水平面中沿嵌入 $2$-圆盘用**Whitney 技巧**消去附着球面与带球面之间多余的符号相反交点，这恰需 $\dim W\ge 6$：水平面维数 $\ge 5$ 时，$2$-圆盘在一般位置下是嵌入（$2+2<5$），且其内部可避开两球面。
 
-为了将 $h$-配边定理推广为任意给定同伦型上高维光滑流形的系统分类工具，Browder、Novikov、Sullivan 与 Wall 建立了现代**高维手术理论**（high-dimensional surgery theory）。给定闭连通定向 $n$ 维 Poincaré 复形 $X$（$n\ge 5$，基本群 $\pi\coloneqq\pi_1(X)$），定义其光滑**结构集**（structure set）$\mathcal{S}(X)$ 为全体从闭光滑 $n$-流形出发的简单同伦等价 $f\colon M^n\to X$ 模去 $s$-配边（或定向微分同胚）的等价类集合。第一步将流形构造问题化为同伦论（**法不变量**，由空间 $[X, G/\mathrm{O}]$ 分类，其中 $G/\mathrm{O}$ 为球面纤维化与稳定实向量丛分类空间的同伦纤维，对应 $1$ 度法映射 $f\colon M^n\to X$）；第二步则逐维施行手术消去 $f$ 在中维以下的一切同伦核，最终遇到的唯一中维障碍落入仅依赖群环 ${\mathbb{Z}}[\pi]$ 的 $4$-周期二次代数 $K$-群——**Wall 手术障碍群**（Wall $L$-groups）$L_n({\mathbb{Z}}[\pi])$：
+为了将 $h$-配边定理推广为任意给定同伦型上高维光滑流形的系统分类工具，Browder、Novikov、Sullivan 与 Wall 建立了现代**高维手术理论**（high-dimensional surgery theory）。给定闭连通定向 $n$ 维光滑流形 $X$（$n\ge 5$，基本群 $\pi\coloneqq\pi_1(X)$），定义其光滑**结构集**（structure set）$\mathcal{S}(X)$ 为全体从闭光滑 $n$-流形出发的简单同伦等价 $f\colon M^n\to X$ 模去 $s$-配边（或定向微分同胚）的等价类集合。第一步将流形构造问题化为同伦论（**法不变量**，由空间 $[X, G/\mathrm{O}]$ 分类，其中 $G/\mathrm{O}$ 为球面纤维化与稳定实向量丛分类空间的同伦纤维，对应 $1$ 度法映射 $f\colon M^n\to X$）；第二步则逐维施行手术消去 $f$ 在中维以下的一切同伦核，最终遇到的唯一中维障碍落入仅依赖群环 ${\mathbb{Z}}[\pi]$ 的 $4$-周期二次代数 $K$-群——**Wall 手术障碍群**（Wall $L$-groups）$L_n({\mathbb{Z}}[\pi])$：
 
 > [!IMPORTANT] 定理 12.18（Browder–Novikov–Sullivan–Wall 手术正合列）
 > 设 $X$ 为闭连通定向 $n$ 维光滑流形（$n\ge 5$），记 $\pi=\pi_1(X)$。则存在自然正合列（**手术正合列**）
@@ -385,7 +385,7 @@ Smale 定理的证明以 Morse 理论（第 17 章）将 $W$ 分解为柄体，�
 作为直接推论，考察二维球面在三维空间中的浸入 $\mathrm{Imm}(S^2,{\mathbb{R}}^3)$：由于 $T{\mathbb{R}}^3$ 平凡且 $TS^2\oplus\underline{{\mathbb{R}}}\cong\underline{{\mathbb{R}}}^3$，每个单射丛映射 $F\colon TS^2\to S^2\times{\mathbb{R}}^3$ 通过取两正交切像的叉积作为法方向唯一扩充为保定向丛同构 $\underline{{\mathbb{R}}}^3\to\underline{{\mathbb{R}}}^3$，故 $\mathrm{Mono}(TS^2,T{\mathbb{R}}^3)\simeq\operatorname{Map}(S^2,\mathrm{SO}(3))$。因 $\pi_2(\mathrm{SO}(3)) = \pi_2(S^3) = 0$，映射空间 $\operatorname{Map}(S^2,\mathrm{SO}(3))$ 道路连通，从而 $\pi_0(\mathrm{Imm}(S^2,{\mathbb{R}}^3)) = 0$——这立即证明了著名的**Smale 球面外翻定理**：标准嵌入 $S^2\hookrightarrow{\mathbb{R}}^3$ 与其反转内外侧的对径嵌入之间存在光滑正则同伦（允许自相交但全程无折痕或尖点）。更一般地，Gromov 将上述“形式解空间与真正（完整）解空间弱同伦等价”的现象提炼为**$h$-原理**：对射流空间 $J^r(M,N)$ 中的一大类开微分关系或凸包覆盖关系（借助**凸积分**等构造），微分方程的解空间完全由其底层拓扑障碍决定（典型例子还包括 Nash–Kuiper $C^1$ 等距嵌入定理与开流形上的辛/接触结构存在性）。
 
 > [!WARNING] 配边、怪球与低维障碍的三重边界
-> 1. **有理定向配边不捕获 $2$-挠**：虽 $\Omega_*^{\mathrm{SO}}\otimes{\mathbb{Q}}$ 为 ${\mathbb{CP}}^{2k}$ 生成的多项式环，但整环 $\Omega_*^{\mathrm{SO}}$ 含大量 $2$-挠，例如 $\Omega_5^{\mathrm{SO}}\cong{\mathbb{Z}}/2$（由 Wu 流形 $\mathrm{SU}(3)/\mathrm{SO}(3)$ 生成），其所有 Pontryagin 数皆为零却不构成任何定向 $6$-流形的边界。
+> 1. **有理定向配边不捕获 $2$-挠**：虽 $\Omega_*^{\mathrm{SO}}\otimes{\mathbb{Q}}$ 为 ${\mathbb{CP}}^{2k}$ 生成的多项式环，但整系数配边环 $\Omega_*^{\mathrm{SO}}$ 含大量 $2$-挠，例如 $\Omega_5^{\mathrm{SO}}\cong{\mathbb{Z}}/2$（由 Wu 流形 $\mathrm{SU}(3)/\mathrm{SO}(3)$ 生成），其所有 Pontryagin 数皆为零却不构成任何定向 $6$-流形的边界。
 > 2. **同胚球面未必微分同胚**：高维 Poincaré 猜想在光滑范畴中并不成立（$n=7$ 有 $28$ 种、$n=11$ 有 $992$ 种定向光滑结构）；只有引入 PL 或拓扑范畴时，扭曲球面 $D^n\cup_\varphi D^n$ 才由 Alexander 技巧退化为标准球面。
 > 3. **$4$-流形中 Whitney 技巧失效**：当 $\dim W=5$（检测 $4$-流形的 $h$-配边）时，中维柄在 $4$-维水平面上相交，Whitney 圆盘在 $4$-流形中自交无法用一般位置移开——光滑 $h$-配边定理在 $5$ 维确实失效（详见第 13.3 节 Donaldson 理论与 Freedman 拓扑 $4$-流形分类的深刻裂痕）。
 

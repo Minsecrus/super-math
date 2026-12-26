@@ -17,30 +17,22 @@
 \section{算术电路深度约化、梯度定理与偏导下界}\label{sec:ch20ac-acirc}
 % ============================================================================
 
-设 $\F$ 为任意域。一个（无除法）\term{算术电路} $\Phi$ 是有限有向无环图：入度为 $0$ 的叶节点标以变元 $x_1,\dots,x_n$ 或域常数 $c\in\F$，其余内部门为扇入 $2$ 的加法门 $+$ 或乘法门 $\times$，唯一指定输出门计算的正式多项式记为 $f\in\F[x_1,\dots,x_n]$。电路的\term{规模} $s(\Phi)$ 为门与边的总数（或门数），\term{深度} $d(\Phi)$ 为最长有向路径长度。若所有门计算的多项式均为齐次多项式，称为\term{齐次算术电路}；通过为每个门复制次数 $0,1,\dots,r$ 的齐次分量副本，任何计算次数 $r$ 多项式、规模 $s$ 的电路可齐次化为规模 $O(r^2 s)$ 的齐次电路（不增加乘法深度）。
+设 $\F$ 为任意域。一个（无除法）\term{算术电路} $\Phi$ 是有限有向无环图：入度为 $0$ 的叶节点标以变元 $x_1,\dots,x_n$ 或域常数 $c\in\F$，其余内部门为扇入 $2$ 的加法门 $+$ 或乘法门 $\times$，唯一指定输出门计算的正式多项式记为 $f\in\F[x_1,\dots,x_n]$。电路的\term{规模} $s(\Phi)$ 为门与边的总数（或门数），\term{深度} $d(\Phi)$ 为最长有向路径长度。若所有门计算的多项式均为齐次多项式，称为\term{齐次算术电路}；通过为每个门复制次数 $0,1,\dots,r$ 的齐次分量副本，任何计算次数 $r\ge1$ 多项式、规模 $s$ 的电路可用规模 $O(r^2s)$ 的齐次电路分别输出各齐次分量（不增加乘法深度），最后相加即得原多项式。下文在这样的齐次电路中按分量标注次数，零多项式也保留所在分量的次数。
 
-对任意两个门 $v, w$（$f_v, f_w$ 为其输出多项式），记 $\Phi_{w=y}$ 为删去进入 $w$ 的两条入边并将 $w$ 改标为新变元 $y$ 后得到的电路，其节点 $v$ 计算 $f_{v,w}(x, y)$。定义门 $v$ 对门 $w$ 的\term{形式偏导}为 $\partial_w f_v \coloneqq (\partial_y f_{v,w})|_{y=f_w}$。直接按拓扑结构验证即得两条基本规则：
+对任意两个门 $v, w$（$f_v, f_w$ 为其输出多项式），记 $\Phi_{w=y}$ 为删去进入 $w$ 的两条入边并将 $w$ 改标为新变元 $y$ 后得到的电路，其节点 $v$ 计算 $f_{v,w}(x, y)$。定义门 $v$ 对门 $w$ 的\term{形式偏导}为 $\partial_w f_v \coloneqq (\partial_y f_{v,w})|_{y=f_w}$。有 $\partial_w f_w=1$。对 $v\ne w$，直接按拓扑结构验证即得两条基本规则：
 \begin{enumerate}
   \item \textbf{链式与和积律}：若 $v$ 为加法门（子门 $v_1, v_2$），则 $\partial_w f_v = \partial_w f_{v_1} + \partial_w f_{v_2}$；若 $v$ 为乘法门，则 $\partial_w f_v = f_{v_2}\partial_w f_{v_1} + f_{v_1}\partial_w f_{v_2}$。
-  \item \textbf{齐次线性性}：在齐次电路中，若 $m < \deg(v) \le 2m$ 且 $w$ 为乘法门满足 $\deg(w) > m$，则 $\deg(v) < 2\deg(w)$，从而任何从 $w$ 到达 $v$ 的路径上都不可能同时出现两个来自 $w$ 的分支；因此 $f_{v,w}(x, y)$ 关于 $y$ 至多一次，$\partial_w f_v$ 在 $v$ 关于子门展开时满足 $\partial_w f_v = \partial_w f_{v_1} + \partial_w f_{v_2}$（加门）或 $f_{v_2}\partial_w f_{v_1}$（乘门，当 $\deg(v_1) \ge \deg(w)$ 时）。
+  \item \textbf{齐次线性性}：在齐次电路中，若 $m < \deg(v) \le 2m$ 且 $w$ 为乘法门满足 $\deg(w) > m$，则 $\deg(v) < 2\deg(w)$，从而在 $v$ 的子电路内，任何乘法门的两条输入支路都不可能同时包含 $w$；因此 $f_{v,w}(x, y)$ 关于 $y$ 至多一次，$\partial_w f_v$ 在 $v$ 关于子门展开时满足 $\partial_w f_v = \partial_w f_{v_1} + \partial_w f_{v_2}$（加门）或 $f_{v_2}\partial_w f_{v_1}$（乘门，当 $\deg(v_1) \ge \deg(w)$ 时）。
 \end{enumerate}
 
 \begin{theorem}[Baur--Strassen 廉价梯度定理]\label{thm:ch20ac-baur-strassen}\idxtarget{idx:ch20ac-baur-strassen}
-设多项式 $f(x_1,\dots,x_n)\in\F[x_1,\dots,x_n]$ 可由规模为 $s$、深度为 $d$ 的算术电路 $\Phi$ 计算。则存在规模 $O(s)$（具体至多 $5s$ 个门）、深度 $O(d)$ 的算术电路 $\Psi$，同时计算 $f$ 与全部一阶偏导 $\partial_{x_1} f,\dots,\partial_{x_n} f$。
+设多项式 $f(x_1,\dots,x_n)\in\F[x_1,\dots,x_n]$ 可由规模为 $s$、深度为 $d$ 的算术电路 $\Phi$ 计算。则存在规模 $O(s)$（按内部运算门计至多 $5s$ 个）、深度 $O(d)$ 的算术电路 $\Psi$，同时计算 $f$ 与全部一阶偏导 $\partial_{x_1} f,\dots,\partial_{x_n} f$。
 \end{theorem}
 
 \begin{proof}
-对电路内部门数 $s$ 作归纳（实质即反向模式自动微分，回调卷十第~1 章）。当 $s=0$（$\Phi$ 仅含输入叶节点）时，各偏导为 $0$ 或 $1$，结论平凡。
+将相同变元的输入叶合并，删去不通向输出的门，先用原来的 $s$ 个运算门计算各 $f_v$。记 $a_v=\partial_v f$，输出门的伴随量为 $1$。逆拓扑序处理每条边 $u\to v$。若 $v$ 为加法门，沿此边传回 $a_v$。若 $v$ 为乘法门，另一输入为 $w$，则传回 $a_v f_w$。由链式法则，$u$ 收到的各项之和恰为 $a_u$。两条输入边即使来自同一门也分别计入。到达输入叶时便得到全部一阶偏导，未出现的变元偏导为零。共有 $2s$ 条输入边，附加的乘法门与加法门各至多 $2s$ 个。
 
-设 $s \ge 1$，取电路中最深（距输出最远）的内部门 $v$，其两个子门 $u, w$ 必均为叶节点（变元或域常数）。删去进入 $v$ 的两条边并将 $v$ 改标为新变元 $y$，得到仅含 $s-1$ 个内部门的电路 $\Phi_{v=y}$，其输出记为 $f_{v=y}(x_1,\dots,x_n, y)$。由归纳假设，存在规模至多 $5(s-1)$ 的电路 $\Psi'$，同时计算
-\[
-  f_{v=y},\quad \partial_{x_1} f_{v=y},\;\dots,\;\partial_{x_n} f_{v=y},\quad \partial_y f_{v=y}.
-\]
-将节点 $y$ 接回原门 $v$ 的输出 $f_v$（耗费 $1$ 个内部门），令 $X' \subseteq \{x_1,\dots,x_n\}$ 为出现在 $u$ 或 $w$ 上的变元集合（$|X'| \le 2$）。由 $f = f_{v=y}|_{y=f_v}$ 及多元链式法则，对每个 $i\in[n]$ 成立
-\[
-  \partial_{x_i} f = (\partial_{x_i} f_{v=y})\big|_{y=f_v} + (\partial_y f_{v=y})\big|_{y=f_v}\cdot \partial_{x_i} f_v.
-\]
-当 $x_i \notin X'$ 时 $\partial_{x_i} f_v = 0$，直接复用 $\Psi'$ 的输出；当 $x_i \in X'$（至多两个变元）时，因 $u, w$ 为叶节点，$\partial_{x_i} f_v$ 必为域常数或单个变元，故每个 $x_i\in X'$ 至多追加 $2$ 个门（一次乘、一次加）即可完成修正。总新增门数至多 $1 + 2\cdot 2 = 5$，故 $s(\Psi) \le 5s$。同理，按逆拓扑序逐层同步传递伴随量 $\partial_g f$ 仅令深度增加常数倍。
+为控制大扇出带来的求和深度，令 $P_u$ 为从 $u$ 到输出的路径数，输出门取 $1$，则 $P_u=\sum_{u\to v}P_v\le2^d$。把求和组织成二叉树，使来自 $v$ 的项的叶深至多 $\lceil\log_2(P_u/P_v)\rceil$。这样的树由 Kraft 不等式得到，因为这些深度对应的二进制码字权重之和至多 $\sum_{u\to v}P_v/P_u=1$。沿任一反向路径，对数项相加至多 $d$，取整和乘法每步至多另加两层，故总深度仍为 $O(d)$。
 \end{proof}
 
 \begin{corollary}[幂和多项式 $\Omega(n\log d)$ 下界]\label{cor:ch20ac-power-sum}
@@ -48,34 +40,34 @@
 \end{corollary}
 
 \begin{proof}
-由定理~\ref{thm:ch20ac-baur-strassen}，若 $f$ 有规模 $s$ 的电路，则存在规模 $O(s)$ 的电路同时计算全部 $\partial_{x_i} f = d x_i^{d-1}$（$i=1,\dots,n$）。因 $d\neq 0\in\F$，除常数因子后相当于同步计算 $n$ 个单变元幂次 $x_1^{d-1},\dots,x_n^{d-1}$。在代数几何次数界（B\'ezout 定理）下，任意由规模 $S$、仅含 $M$ 个乘法门的算术电路计算的向量映射 $g:\F^n\to\F^n$，其像集闭包的次数至多 $2^M$；将此界应用于 $n$ 维对角曲线 $\{(t_1^{d-1},\dots,t_n^{d-1})\}$（在 $\overline{\F}^n$ 中其与泛型超平面 $\sum c_i y_i = 1$ 的交点个数至少 $(d-1)^n$，或直接对输入做线性代入后计度数界），得 $2^M \ge (d-1)^n$，取对数立得 $s = \Omega(M) = \Omega(n\log d)$。（严格细节见习题~\ref{ex:ch20-4}。）
+由定理~\ref{thm:ch20ac-baur-strassen}，规模为 $s$ 的电路给出至多 $5s$ 个运算门，同时计算 $\partial_{x_i} f=d x_i^{d-1}$。在代数闭包上，指定这 $n$ 个输出分别等于非零常数，便有 $(d-1)^n$ 个不同的输入解。每个解唯一确定各中间门的值。每个加法门引入一次方程，每个乘法门引入二次方程，由 B\'ezout 定理，若乘法门有 $M$ 个，则 $(d-1)^n\le2^M\le2^{5s}$。当 $d\ge3$ 时取对数即得结论。当 $d=2$ 时，输出依赖全部 $n$ 个输入，扇入为 $2$ 至少需要 $n-1$ 个运算门，且平方至少需要一次乘法，故仍有 $s=\Omega(n)$。详见习题~\ref{ex:ch20-4}。
 \end{proof}
 
 \begin{theorem}[VSBR 深度约化定理]\label{thm:ch20ac-vsbr}\idxtarget{idx:ch20ac-vsbr}
-设齐次次数 $r\ge 1$ 的多项式 $f\in\F[x_1,\dots,x_n]$ 可由规模为 $s$ 的算术电路 $\Phi$ 计算。则存在规模为 $\poly(r, s)$ 的齐次算术电路 $\Psi$ 计算 $f$，满足：
+设齐次次数 $r\ge 2$ 的多项式 $f\in\F[x_1,\dots,x_n]$ 可由规模为 $s$ 的算术电路 $\Phi$ 计算。则存在规模为 $\poly(r, s)$ 的齐次算术电路 $\Psi$ 计算 $f$，满足：
 \begin{enumerate}
-  \item $\Psi$ 的层在加法门与乘法门之间严格交替，加法门允许无界扇入；
+  \item $\Psi$ 的层在加法门与乘法门之间严格交替，加法门允许无界扇入及带标量权的输入；
   \item 每个乘法门计算至多 $5$ 个子多项式之积，且每个子门的次数至多为该乘法门次数的 $2/3$。
 \end{enumerate}
-特别地，$\Psi$ 的深度为 $O(\log r)$；若改为标准扇入 $2$ 电路，则存在规模 $\poly(r, s)$、深度 $O(\log r(\log r + \log s))$ 的等价电路。
+特别地，$\Psi$ 的深度为 $O(\log r)$；一次齐次多项式只需一层带权加法。对 $r\ge2$，若改为标准扇入 $2$ 电路，则存在规模 $\poly(r, s)$、深度 $O(\log r(\log r + \log s))$ 的等价电路。
 \end{theorem}
 
 \begin{proof}
 先将 $\Phi$ 齐次化为规模 $s' = O(r^2 s)$ 的齐次电路（仍记为 $\Phi$）。对任意整数 $m \ge 1$，定义\term{前线门集合} $G_m$ 为所有满足 $\deg(t) > m$ 且其两子门 $t_1, t_2$ 均满足 $\deg(t_1), \deg(t_2) \le m$ 的乘法门 $t$。
 
-\textbf{核心恒等式（前线分解）}：设 $m \ge 1$，且门 $v, w$ 满足 $\deg(w) \le m < \deg(v) \le 2m$（同时对第二式要求 $\deg(v) < 2\deg(w)$，或改对 $w\in G_k$ 满足 $\deg(v) < 2m$）。则恒有
+\textbf{核心恒等式（前线分解）}：设 $m\ge1$ 且 $m<\deg(v)\le2m+1$。第二式另要求 $\deg(w)\le m$ 和 $\deg(v)<2\deg(w)$。则有
 \begin{equation}\label{eq:ch20ac-frontier}
   f_v = \sum_{t\in G_m} f_t\cdot \partial_t f_v, \qquad
   \partial_w f_v = \sum_{t\in G_m} \partial_w f_t\cdot \partial_t f_v.
 \end{equation}
-对第一式按从 $G_m$ 到 $v$ 的最长有向路径长度归纳：若 $v\in G_m$，则除 $t=v$（$\partial_v f_v = 1$）外其余 $t\in G_m$ 均不在 $v$ 的子电路内（$\partial_t f_v = 0$），等式化为 $f_v = f_v\cdot 1$。若 $v$ 为加法门（子门 $v_1, v_2$ 同次），直接对两子门应用归纳假设并由 $\partial_t f_v = \partial_t f_{v_1} + \partial_t f_{v_2}$ 相加即可。若 $v$ 为乘法门（子门 $v_1, v_2$ 满足 $\deg(v_1)\ge \deg(v_2)$），因 $v\notin G_m$ 必有 $m < \deg(v_1) \le 2m$；对 $v_1$ 应用归纳假设得 $f_{v_1} = \sum_{t\in G_m} f_t\partial_t f_{v_1}$，两端乘以 $f_{v_2}$ 并注意对每个 $t\in G_m$ 有 $\deg(v) \le 2m < 2\deg(t)$（故 $t$ 不能同时出现在 $v_1$ 与 $v_2$ 的展开支路中，即 $\partial_t f_{v_2}=0$ 且 $\partial_t f_v = f_{v_2}\partial_t f_{v_1}$），立得第一式。
+对第一式按从 $G_m$ 到 $v$ 的最长有向路径长度归纳：若 $v\in G_m$，则除 $t=v$（$\partial_v f_v = 1$）外其余 $t\in G_m$ 均不在 $v$ 的子电路内（$\partial_t f_v = 0$），等式化为 $f_v = f_v\cdot 1$。若 $v$ 为加法门（子门 $v_1, v_2$ 同次），直接对两子门应用归纳假设并由 $\partial_t f_v = \partial_t f_{v_1} + \partial_t f_{v_2}$ 相加即可。若 $v$ 为乘法门（子门 $v_1, v_2$ 满足 $\deg(v_1)\ge \deg(v_2)$），因 $v\notin G_m$ 必有 $m < \deg(v_1) \le 2m+1$；对 $v_1$ 应用归纳假设得 $f_{v_1} = \sum_{t\in G_m} f_t\partial_t f_{v_1}$，两端乘以 $f_{v_2}$ 并注意对每个 $t\in G_m$ 有 $\deg(v) \le 2m+1 < 2\deg(t)$（故 $t$ 不能同时出现在 $v_1$ 与 $v_2$ 的展开支路中，即 $\partial_t f_{v_2}=0$ 且 $\partial_t f_v = f_{v_2}\partial_t f_{v_1}$），立得第一式。
 
 第二式完全类似（若 $\deg(w)\le m$ 且 $\deg(v) < 2\deg(w)$，则 $w$ 在从 $v$ 向下的任何计算路径中至多出现于一个分支；在基础情形 $v\in G_m$ 中唯有 $t=v$ 贡献 $\partial_w f_v\cdot 1$，加门情形线性相加，乘门情形 $\deg(v_1)\ge \deg(v)/2$ 时若 $v_1$ 含 $w$ 则因 $\deg(v_2)\le \deg(v)/2 < \deg(w)$ 故 $v_2$ 不含 $w$，从而 $\partial_w f_v = f_{v_2}\partial_w f_{v_1} = \sum_{t\in G_m} \partial_w f_t\cdot (f_{v_2}\partial_t f_{v_1}) = \sum_{t\in G_m} \partial_w f_t\cdot \partial_t f_v$）。
 
-\textbf{递归构造 $\Psi$}：将在 $\Psi$ 中需要计算的节点分成两类——单门多项式 $f_v$（记为节点 $[v]$）与形式偏导 $\partial_w f_v$（记为节点 $[v, w]$，满足 $\deg(v) > \deg(w)$ 且 $\deg(v) < 2\deg(w)$），目标分别为把每个节点的次数压降至 $2/3$ 以下：
+\textbf{递归构造 $\Psi$}：将在 $\Psi$ 中需要计算的节点分成两类——单门多项式 $f_v$（记为节点 $[v]$）与形式偏导 $\partial_w f_v$（记为节点 $[v, w]$，满足 $\deg(v) > \deg(w)$ 且 $\deg(v) < 2\deg(w)$）。次数为 $0$ 的因子吸收到加法门的系数中，次数为 $1$ 的节点直接写成线性形式。对于更高次的节点，只保留非零项，目标是使每个因子的次数至多为原次数的 $2/3$：
 \begin{itemize}
   \item \emph{分解 $[v]$（记 $d = \deg(v) > 1$）}：取 $m = \lfloor d/2\rfloor$，由 \eqref{eq:ch20ac-frontier} 得 $f_v = \sum_{t\in G_m} f_{t_1}\cdot f_{t_2}\cdot \partial_t f_v$。检查三个因子次数：因 $t\in G_m$，$\deg(t_1), \deg(t_2) \le m \le d/2 < 2d/3$；又 $\deg(t) > m = \lfloor d/2\rfloor$，故 $\deg(t) \ge (d+1)/2$，从而 $\deg(\partial_t f_v) = d - \deg(t) \le d/2 < 2d/3$。仅用 $3$ 个子门乘积。
-  \item \emph{分解 $[v, w]$（记 $d = \deg(v) - \deg(w) > 1$）}：取 $m = \lfloor (\deg(v) + \deg(w))/2\rfloor$。注意 $\deg(w) \le m < \deg(v) < 2\deg(w)$ 且 $m - \deg(w) \le d/2$，应用第二式 \eqref{eq:ch20ac-frontier} 得 $\partial_w f_v = \sum_{t\in G_m} \partial_w f_t\cdot \partial_t f_v$。再将每个 $t\in G_m$ 展开为子门 $t_1, t_2$（不妨设 $\deg(t_1)\ge \deg(t_2)$，因 $\deg(t) \le \deg(v) < 2\deg(w)$ 故 $t_2$ 不可能含 $w$），得 $\partial_w f_t = f_{t_2}\cdot \partial_w f_{t_1}$；若 $\deg(t_1) > m'$（或直接选 $t\in G_m$ 仅在 $t_1$ 次于 $w$ 时保留），三个因子 $f_{t_2}, \partial_w f_{t_1}, \partial_t f_v$ 中，$\deg(\partial_t f_v) = \deg(v)-\deg(t) \le \deg(v)-m-1 \le d/2$，而 $\deg(\partial_w f_t) = \deg(t)-\deg(w)$ 若大于 $d/2$ 则以 $\deg(t_1), \deg(t_2) \le m$ 展开（每项次数皆 $\le \frac{2}{3} d$，需再把 $\partial_w f_t$ 的较大因子拆分一次时至多产出 $5$ 个因子；验证边界：$m=\deg(w)+\lfloor d/2\rfloor$ 下 $\deg(t_1) \le m$，若 $\deg(t_1)\ge \deg(w)$ 则 $\deg(\partial_w f_{t_1})\le \lfloor d/2\rfloor$，而 $\deg(t_2) = \deg(t)-\deg(t_1) \le \deg(v)-\deg(w) = d$，仅当 $\deg(t_2) > 2d/3$ 时才再把 $t_2$ 按 $m_2 = \lfloor \deg(t_2)/2\rfloor$ 拆为 $3$ 个次数 $\le 2d/3$ 的因子，于是乘积总因子数至多 $1 + 1 + 3 = 5$）。
+  \item \emph{分解 $[v, w]$（记 $d = \deg(v) - \deg(w) > 1$）}：取 $m = \lfloor (\deg(v) + \deg(w))/2\rfloor$。注意 $\deg(w) \le m < \deg(v) < 2\deg(w)$ 且 $m - \deg(w) \le d/2$，应用第二式 \eqref{eq:ch20ac-frontier} 得 $\partial_w f_v = \sum_{t\in G_m} \partial_w f_t\cdot \partial_t f_v$。对有贡献的 $t$，将子门按次数降序记为 $t_1,t_2$。因 $\deg(t)\le\deg(v)<2\deg(w)$，只有 $t_1$ 可能含 $w$，故 $\partial_w f_t=f_{t_2}\partial_w f_{t_1}$。两个偏导因子的次数分别满足 $\deg(t_1)-\deg(w)\le m-\deg(w)\le d/2$ 与 $\deg(v)-\deg(t)\le\deg(v)-m-1\le d/2$。剩下的 $f_{t_2}$ 次数至多为 $d$，若超过 $2d/3$，就用单门分解再把它写成三个因子的乘积之和，展开后每项至多含五个因子。
 \end{itemize}
 （检查总次数上界：在 $t_2$ 再次拆分的情形，$\deg(t_1) \le \deg(v) - \deg(t_2)$ 必满足 $\deg(t_1) - \deg(w) \le d/3 < 2d/3$，而拆分 $t_2$ 的三因子各不超过 $\deg(t_2)/2 \le d/2 < 2d/3$，且 $\deg(\partial_t f_v) \le d/2 < 2d/3$。）所有节点名 $[v]$ 与 $[v, w]$ 总数至多 $s' + (s')^2 = \poly(r, s)$，且每层次数严格乘以 $\le 2/3$，故交替层数为 $O(\log r)$。最后将每个扇入至多 $(s')^2$ 的加法门展开为深度 $O(\log s')$ 的二叉树，并将 $5$ 扇入乘法门展开为深度 $3$ 的二叉树，即得深度 $O(\log r(\log r + \log s))$ 的扇入 $2$ 电路。
 \end{proof}
@@ -90,12 +82,12 @@
 （当 $f$ 齐次且仅取恰为 $\ell$ 次单项式乘子时记为 $\langle \partial^{=k} f\rangle_{=\ell}$），其维数记为 $\mathrm{SPD}_{k, \ell}(f) \coloneqq \dim_{\F}\langle \partial^{=k} f\rangle_{\le \ell}$。特取 $\ell = 0$ 即退化为普通\term{偏导维数} $\mathrm{PD}_k(f) = \dim_{\F}\operatorname{span}(\partial^{=k} f)$。
 \end{definition}
 
-移位偏导之所以远强于普通偏导，源于它在齐次深度 $4$（$\Sigma\Pi\Sigma\Pi$，底层乘法门次数至多 $t$）电路上展现的次可加压制力：对单个项 $T = \prod_{j=1}^m Q_j$（其中 $\deg(Q_j) \le t$），按 Leibniz 律求 $k$ 阶偏导后再乘以 $\ell$ 次单项式，所得多项式必落入由至多 $\binom{m}{k}$ 组 $(m-k)$-项乘积再乘以次数至多 $\ell + k(t-1)$ 的任意单项式张成的空间内，从而给出
+移位偏导之所以远强于普通偏导，源于它在齐次深度 $4$（$\Sigma\Pi\Sigma\Pi$，底层乘法门次数至多 $t$）电路上展现的次可加压制力：对单个项 $T = \prod_{j=1}^m Q_j$（其中 $\deg(Q_j) \le t$，$0\le k\le m$），按 Leibniz 律求 $k$ 阶偏导后再乘以 $\ell$ 次单项式，所得多项式必落入由至多 $\binom{m}{k}$ 组 $(m-k)$-项乘积再乘以次数至多 $\ell + k(t-1)$ 的任意单项式张成的空间内，从而给出
 \[
   \mathrm{SPD}_{k, \ell}\Bigl(\sum_{a=1}^s \prod_{j=1}^m Q_{a, j}\Bigr)
   \le s\cdot \binom{m}{k}\cdot \binom{n + \ell + k(t-1)}{\ell + k(t-1)}.
 \]
-反观目标多项式（例如迭代矩阵乘法 $\mathrm{IMM}_{n, d}$ 或 Nisan--Wigderson 设计族 $\mathrm{NW}_{n, d, r}$），合理平衡 $k$ 与 $\ell$ 后其 $\mathrm{SPD}_{k, \ell}$ 下界远高于单项式的上界，由此确立了齐次深度 $4$ 电路的 $n^{\Omega(\sqrt{d})}$ 指数下界；结合深度约化（将一般电路压缩至底部次数 $t\approx \sqrt{d}$ 的深度 $4$ 电路，规模增至 $s^{O(\sqrt{d})}$），上述下界距打破一般 $\cVP$ vs $\cVNP$ 障碍仅差常数倍指数。在任意常数深度 $d$ 下，利用超越移位偏导的限制与复合度规亦已建立超多项式电路下界 $n^{\Omega(d^{-\text{const}})}$（不过常数随 $d$ 迅速衰减）。
+反观目标多项式（例如迭代矩阵乘法 $\mathrm{IMM}_{n, d}$ 或 Nisan--Wigderson 设计族 $\mathrm{NW}_{n, d, r}$），合理平衡 $k$ 与 $\ell$ 后其 $\mathrm{SPD}_{k, \ell}$ 下界远高于单项式的上界，由此确立了齐次深度 $4$ 电路的 $n^{\Omega(\sqrt{d})}$ 指数下界；结合深度约化（将一般电路压缩至底部次数 $t\approx \sqrt{d}$ 的深度 $4$ 电路，规模增至 $s^{O(\sqrt{d})}$），即便是多项式规模的一般电路，约化后也可能给出 $n^{O(\sqrt d)}$ 的上界。要沿此路线证明一般电路的超多项式下界，仍须突破指数中常数因子的限制。另一方面，利用限制与更精细的复杂度度量，已能对任意固定常数深度的算术电路证明某些显式多项式的超多项式下界。
 
 % ============================================================================
 \section{张量秩、边界秩与矩阵乘法指数 \texorpdfstring{$\omega$}{omega}}\label{sec:ch20ac-matmul}
@@ -115,7 +107,7 @@
   \omega \coloneqq \inf\bigl\{\,\tau\in\R \;\big|\; R(\langle n, n, n\rangle) = O(n^\tau)\,\bigr\}
   = \lim_{n\to\infty} \log_n R(\langle n, n, n\rangle) \in [2, 3].
 \]
-（显然 $\omega \ge 2$，因输入输出共含 $\Theta(n^2)$ 个独立分量。）
+这里用到了补零带来的单调性。固定 $b\ge2$，把 $n$ 补至 $b^{\lceil\log_b n\rceil}$，可知上极限至多为 $\log_b R(\langle b,b,b\rangle)$，再对 $b$ 取下确界即得极限。下界 $\omega\ge2$ 来自 $n^2$ 个输出双线性形式的线性无关性。
 
 \begin{example}[Strassen $2\times 2$ 秩 $7$ 分解与 Laderman $3\times 3$ 秩 $23$ 分解]\label{ex:ch20ac-strassen}
 将 $2\times 2$ 矩阵 $A=(a_{ij}), B=(b_{ij})$ 作如下 $7$ 次标量双线性乘法：
@@ -131,11 +123,11 @@
 \[
   C = \begin{pmatrix} M_1 + M_4 - M_5 + M_7 & M_3 + M_5 \\ M_2 + M_4 & M_1 - M_2 + M_3 + M_6 \end{pmatrix}.
 \]
-因此 $R(\langle 2,2,2\rangle) \le 7$（事实上恰等于 $7$），递归分块立得 $\omega \le \log_2 7 \approx 2.8074$。对于 $3\times 3$ 矩阵，Laderman 构造给出 $R(\langle 3,3,3\rangle) \le 23$（第~\ref{sec:ch20ac-code} 节精确验证），虽 $\log_3 23 \approx 2.854 > \log_2 7$，但若能改进至 $\le 21$ 则将直接超越 Strassen 指数。
+因此 $R(\langle 2,2,2\rangle) \le 7$（事实上恰等于 $7$），递归分块立得 $\omega \le \log_2 7 \approx 2.8074$。对于 $3\times 3$ 矩阵，Laderman 构造给出 $R(\langle 3,3,3\rangle) \le 23$（第~\ref{sec:ch20ac-code} 节验证），虽 $\log_3 23 \approx 2.854 > \log_2 7$，但若能改进至 $\le 21$ 则将直接超越 Strassen 指数。
 \end{example}
 
 \begin{definition}[Bini 边界秩与平展秩]\label{def:ch20ac-border-rank}\idxtarget{idx:ch20ac-border-rank}
-设 $T\in U\otimes V\otimes W$（$\F$ 为域）。称 $T$ 的\term{边界秩}（border rank）$\underline{R}(T) \le r$，若在带形式参数 $\varepsilon$ 的多项式空间（或 $\overline{\F}$ 的 Zariski 闭包意义下）存在非负整数 $h$ 及一族秩至多 $r$ 的张量 $T(\varepsilon) = \sum_{\alpha=1}^r u_\alpha(\varepsilon)\otimes v_\alpha(\varepsilon)\otimes w_\alpha(\varepsilon) \in \F[\varepsilon]\otimes U\otimes V\otimes W$，使得
+设 $T\in U\otimes V\otimes W$（$\F$ 为域）。称 $T$ 的\term{边界秩}（border rank）$\underline{R}(T) \le r$，若在带形式参数 $\varepsilon$ 的多项式空间（当 $\F$ 代数闭时也可用 Zariski 闭包表述）存在非负整数 $h$ 及一族秩至多 $r$ 的张量 $T(\varepsilon) = \sum_{\alpha=1}^r u_\alpha(\varepsilon)\otimes v_\alpha(\varepsilon)\otimes w_\alpha(\varepsilon) \in \F[\varepsilon]\otimes U\otimes V\otimes W$，使得
 \[
   T(\varepsilon) = \varepsilon^h T + O(\varepsilon^{h+1}).
 \]
@@ -169,15 +161,15 @@
 \begin{equation}\label{eq:ch20ac-tau}
   \sum_{i=1}^s (l_i m_i n_i)^{\omega/3} \;\le\; r.
 \end{equation}
-特别地，单个长方形乘法的边界秩 $\underline{R}(\langle l, m, n\rangle)\le r$ 直接推出 $\omega \le 3\log_{lmn} r$。
+特别地，当 $lmn>1$ 时，单个长方形乘法的边界秩 $\underline{R}(\langle l, m, n\rangle)\le r$ 直接推出 $\omega \le 3\log_{lmn} r$。
 \end{theorem}
 
 \begin{proof}
-\textbf{第一步（等尺寸情形）}：先证若 $\underline{R}(q \odot \langle P, P, P\rangle) \le R_0$（$q, P \ge 1$），则 $q P^\omega \le R_0$。记该边界秩逼近误差阶至多 $h$。对任意正整数 $N$，取 $N$ 次 Kronecker 张量幂得 $\underline{R}(q^N \odot \langle P^N, P^N, P^N\rangle) \le R_0^N$，误差阶至多 $hN$。在至少含 $3hN+1$ 个点的域（域小时作 $O(\log N)$ 次扩域，仅增 $\poly(N)$ 开销）上作 Lagrange 插值提取 $\varepsilon^{hN}$ 系数，转为普通张量秩上界
+\textbf{第一步（等尺寸情形）}：先证若 $\underline{R}(q \odot \langle P, P, P\rangle) \le R_0$（$q, P \ge 1$），则 $q P^\omega \le R_0$。设其退化表示在 $\varepsilon^h$ 阶给出目标张量。取 $N$ 次 Kronecker 幂后，$\varepsilon^{hN}$ 的系数就是所求的 $q^N$ 份直和。对展开后的每个纯张量多项式，分别取三个因子的 $i,j,k$ 次系数再作张量积，只需对 $i+j+k=hN$ 的非负整数三元组求和。于是任意域上都有普通秩上界
 \[
-  R\bigl(q^N \odot \langle P^N, P^N, P^N\rangle\bigr) \le C_0 N \cdot R_0^N.
+  R\bigl(q^N \odot \langle P^N, P^N, P^N\rangle\bigr) \le \binom{hN+2}{2} R_0^N.
 \]
-任取 $\varepsilon > 0$，由 $\omega$ 定义存在常数 $C_\varepsilon$ 使 $R(\langle K, K, K\rangle) \le C_\varepsilon K^{\omega+\varepsilon}$（$\forall K\ge 1$）。取 $K \coloneqq \lceil (q^N/C_\varepsilon)^{1/(\omega+\varepsilon)}\rceil$（$N$ 充分大时 $K\ge 1$），对矩阵乘法 $\langle KP^N, KP^N, KP^N\rangle$ 外层按 $K\times K$ 分块并套用 $C_\varepsilon K^{\omega+\varepsilon}$ 分解，产生至多 $C_\varepsilon K^{\omega+\varepsilon}$ 个互相独立的 $\langle P^N, P^N, P^N\rangle$ 子乘法。每 $q^N$ 个打包为一批执行，批数不超过 $B \coloneqq \lceil 2^{\omega+\varepsilon}\rceil$（独立于 $N$），故总普通秩不超过 $B C_0 N R_0^N$。结合下界 $R(\langle M, M, M\rangle) \ge c_\varepsilon M^{\omega-\varepsilon}$（$M = KP^N$），两端开 $N$ 次方令 $N\to\infty$ 得 $q^{(\omega-\varepsilon)/(\omega+\varepsilon)} P^{\omega-\varepsilon} \le R_0$；再令 $\varepsilon \to 0^+$ 即得 $q P^\omega \le R_0$。
+任取 $0<\varepsilon<1$，由 $\omega$ 定义存在常数 $C_\varepsilon$ 使 $R(\langle K, K, K\rangle) \le C_\varepsilon K^{\omega+\varepsilon}$（$\forall K\ge 1$）。取 $K \coloneqq \lceil (q^N/C_\varepsilon)^{1/(\omega+\varepsilon)}\rceil$，当 $q=1$ 时直接取 $K=1$，对矩阵乘法 $\langle KP^N, KP^N, KP^N\rangle$ 外层按 $K\times K$ 分块并套用 $C_\varepsilon K^{\omega+\varepsilon}$ 分解，产生至多 $C_\varepsilon K^{\omega+\varepsilon}$ 个互相独立的 $\langle P^N, P^N, P^N\rangle$ 子乘法。每 $q^N$ 个打包为一批执行，批数不超过 $B \coloneqq \lceil 2^{\omega+\varepsilon}\rceil$（独立于 $N$），故总普通秩不超过 $B\binom{hN+2}{2}R_0^N$。结合下界 $R(\langle M, M, M\rangle) \ge c_\varepsilon M^{\omega-\varepsilon}$（$M = KP^N$），两端开 $N$ 次方令 $N\to\infty$ 得 $q^{(\omega-\varepsilon)/(\omega+\varepsilon)} P^{\omega-\varepsilon} \le R_0$；再令 $\varepsilon \to 0^+$ 即得 $q P^\omega \le R_0$。
 
 \textbf{第二步（一般直和情形）}：记 $T \coloneqq \bigoplus_{i=1}^s \langle l_i, m_i, n_i\rangle$，假定 $\underline{R}(T) \le r$。对任意正整数 $D$ 与任意非负整数分拆 $a = (a_1,\dots,a_s)$（$\sum_{i=1}^s a_i = D$），多项式展开 $T^{\boxtimes D}$ 包含直和项
 \[
@@ -200,7 +192,7 @@
 \[
   \mathrm{CW}_q \coloneqq \sum_{i=1}^q \bigl(e_0\otimes e_i\otimes e_i + e_i\otimes e_0\otimes e_i + e_i\otimes e_i\otimes e_0\bigr) + e_0\otimes e_0\otimes e_{q+1} + e_0\otimes e_{q+1}\otimes e_0 + e_{q+1}\otimes e_0\otimes e_0.
 \]
-其边界秩满足极紧的界 $\underline{R}(\mathrm{CW}_q) \le q + 2$（利用 $\varepsilon$-退化在单次展开中同时产生前 $3q$ 项与后 $3$ 项）。\term{激光法}（Laser Method）对高阶幂 $\mathrm{CW}_q^{\boxtimes N}$ 按指标组划分块，再用零化（zeroing out）将无冲突的块保留为大直和 $\bigoplus \langle l_i, m_i, n_i\rangle$，最后输入定理~\ref{thm:ch20ac-schonhage} 导出 $\omega$ 上界（由此依次得到 $\omega < 2.376$、$\omega < 2.373$ 与近年通过非对称激光优化逼近的 $\omega < 2.3716$）。从更抽象的视角，Strassen 渐近谱（详见卷六第~17--18 章）将寻找 $\omega$ 转化为在保持直和、直积、退化序与规范化的谱泛函空间上极小化 $\langle 2,2,2\rangle$ 的值（结合量子泛函与欧氏凸包平均宽度定价）；而对于单纯沿用 $\mathrm{CW}_q$ 及其幂次激光法的路线，已证明存在内在\textbf{激光法障碍}——在现有对称/非对称分析框架内无论如何提升幂次 $N$，均无法将 $\omega$ 压至 $2$（例如 $q=5$ 情形下该障碍下界严格高于 $2.30$），因此逼近 $\omega = 2$ 必须引入新的基础张量族或更强组合结构。
+其边界秩满足极紧的界 $\underline{R}(\mathrm{CW}_q) \le q + 2$（利用 $\varepsilon$-退化在单次展开中同时产生前 $3q$ 项与后 $3$ 项）。\term{激光法}（Laser Method）对高阶幂 $\mathrm{CW}_q^{\boxtimes N}$ 按指标组划分块，再用零化（zeroing out）将无冲突的块保留为大直和 $\bigoplus \langle l_i, m_i, n_i\rangle$，最后输入定理~\ref{thm:ch20ac-schonhage} 导出 $\omega$ 上界（由此依次得到 $\omega < 2.376$、$\omega < 2.373$ 与近年通过非对称激光优化逼近的 $\omega < 2.3716$）。从更抽象的视角，Strassen 渐近谱（详见卷六第~17--18 章）将寻找 $\omega$ 转化为在保持直和、直积、退化序与规范化的谱泛函空间上极大化 $\langle 2,2,2\rangle$ 的值，最大值为 $2^\omega$；而对于单纯沿用 $\mathrm{CW}_q$ 及其幂次激光法的路线，已证明存在内在\textbf{激光法障碍}——在现有对称/非对称分析框架内无论如何提升幂次 $N$，均无法将 $\omega$ 压至 $2$，因此逼近 $\omega = 2$ 必须引入新的基础张量族或更强组合结构。
 
 % ============================================================================
 \section{\texorpdfstring{$\cVP$}{VP} 与 \texorpdfstring{$\cVNP$}{VNP} 分离：经典障碍与欧氏张量网络二分论证}\label{sec:ch20ac-vpvnp}
@@ -208,7 +200,7 @@
 
 \subsection{行列式复杂度下界、自然证明与 GCT 障碍}
 
-记多元多项式 $f$ 的\term{行列式复杂度} $\mathrm{dc}(f)$ 为最小正整数 $m$，使得存在仿射线性映射 $L:\F^n\to M_m(\F)$ 满足 $f(x) = \det_m(L(x))$；由第~13 章，若 $\mathrm{char}(\F)\neq 2$，则 $\cVP \neq \cVNP$ 等价于 $\mathrm{dc}(\perm_n)$ 超多项式增长（准多项式意义下）。
+记多元多项式 $f$ 的\term{行列式复杂度} $\mathrm{dc}(f)$ 为最小正整数 $m$，使得存在仿射线性映射 $L:\F^n\to M_m(\F)$ 满足 $f(x) = \det_m(L(x))$。当 $\mathrm{char}(\F)\ne2$ 时，若 $\mathrm{dc}(\perm_n)$ 有多项式上界，则由积和式的完备性及行列式的多项式规模电路可知 $\cVP=\cVNP$。反过来，一般多项式规模、低次的算术电路经深度约化再展开为公式，只能由此推出行列式复杂度的准多项式上界。
 
 \begin{theorem}[Mignon--Ressayre 二次下界]\label{thm:ch20ac-mr}\idxtarget{idx:ch20ac-mignon-ressayre}
 在特征 $0$ 域 $\F$（例如 $\C$）上，对一切整数 $n \ge 2$，积和式的行列式复杂度满足
@@ -239,17 +231,19 @@
 
 超越二次下界面临两类著名的\textbf{分离障碍}：
 \begin{enumerate}
-  \item \textbf{代数自然证明障碍}（Algebraic Natural Proofs）：若某个低次、可高效求值的多元方程（如基于偏导/移位偏导矩阵子式的秩测试）能杀死全部规模 $\poly(n)$ 的算术电路输出向量却对目标多项式非零，则该方程本身即构成针对系数向量的简洁电路，这与存在高效代数伪随机函数生成元相冲突。
-  \item \textbf{几何复杂度理论（GCT）与发生障碍否证}：GCT 将“$\perm_n$ 是否为 $\det_m$ 的边界投影”转化为 $\GL_{m^2}$-轨道闭包包含问题 $\overline{\GL_{m^2}\cdot (\ell^{m-n}\perm_n)} \stackrel{?}{\subseteq} \overline{\GL_{m^2}\cdot \det_m}$（回调卷四第~3、15 章表示论）。原先寄望寻找仅在积和式坐标环出现而在行列式轨道闭包坐标环重数为 $0$ 的不可约表示——所谓单纯\term{发生障碍}（occurrence obstructions）——已被证明在一般 $m$ 下并不存在，故须转向重数差比较或非单纯轨道障碍方法。
+  \item \textbf{代数自然证明障碍}（Algebraic Natural Proofs）：设某个低次、可高效求值的方程在小电路计算的多项式的系数向量上恒为零，却在目标多项式处非零。若这些系数向量对相应规模和次数的方程构成击中集，任何非零方程就必在其中某处非零，两者矛盾。此处的障碍以这种击中集假设为前提。
+  \item \textbf{几何复杂度理论（GCT）与发生障碍否证}：GCT 将“$\perm_n$ 是否为 $\det_m$ 的边界投影”转化为 $\GL_{m^2}$-轨道闭包包含问题 $\overline{\GL_{m^2}\cdot (\ell^{m-n}\perm_n)} \stackrel{?}{\subseteq} \overline{\GL_{m^2}\cdot \det_m}$（回调卷四第~3、15 章表示论）。原先寄望寻找仅在积和式坐标环出现而在行列式轨道闭包坐标环重数为 $0$ 的不可约表示——所谓单纯\term{发生障碍}（occurrence obstructions）——已被证明在复数域上、$m$ 相对于 $n$ 足够大时无法给出所需分离，故须转向重数差比较或非单纯轨道障碍方法。
 \end{enumerate}
 
 \subsection{欧氏严格缩短二分架构与边界 \texorpdfstring{$\cVP \neq \cVNP$}{VP != VNP} 分离}
+
+本节介绍 OpenAI 预印本 \emph{VP and VNP Are Different} 的分离论证（见附录~B）。下文给出无严格缩短分支的证明，并引用原文引理~3.2 和~3.3，说明另一分支如何由重放与边界求值推出。
 
 为绕开单一秩泛函对低次方程的依赖，可以引入将\textbf{欧氏张量网络刚性}与\textbf{非一致边界电路对角化重放}彼此博弈的二分论证。在任意域 $\F$ 上定义通用计数生成多项式（属于 $\cVNP_{\F}$）
 \[
   f_n(Z) \coloneqq \sum_{x\in\{0,1\}^n} c_x\, Z_{1, x_1}\cdots Z_{n, x_n},
 \]
-其中 $c_x$ 计数通用图灵机在以 $x$ 的自定界前缀为程序、以 $x$ 为输入、在多项式时钟（如 $n^{1000}$ 步）内的接受计算路径数（由 Cook--Levin 验证表乘以 $\prod_{i=1}^n ((1-x_i)Z_{i,0} + x_i Z_{i,1})$ 立知 $f_n\in\cVNP_{\F}$）。称 $f_n$ 在\term{边界电路}（border circuit）意义下具规模 $s$，若其系数向量落在规模 $s$ 电路输出系数像集的 Zariski 闭包内。
+其中 $c_x$ 计数通用图灵机在以 $x$ 的自定界前缀为程序、以 $x$ 为输入、在多项式时钟（如 $n^{1000}$ 步）内的接受计算路径数（由 Cook--Levin 验证表乘以 $\prod_{i=1}^n ((1-x_i)Z_{i,0} + x_i Z_{i,1})$ 立知 $f_n\in\cVNP_{\F}$）。称 $f_n$ 在\term{边界电路}（border circuit）意义下具规模 $s$，若其系数向量落在代数闭包上规模 $s$ 电路输出系数像集的 Zariski 闭包内。
 
 \begin{definition}[欧氏直径束张量与严格缩短]\label{def:ch20ac-shortening}\idxtarget{idx:ch20ac-strict-shortening}
 在比特张量网络中，节点置于欧氏度量空间内，每条连接两端点的宽度-$b$ 线缆计费为 $b \times (\text{欧氏距离})$。对维数 $D \ge 2$ 与线宽 $m \ge 1$，记 $C_{D, m}$ 为置于 $D$ 维单位球面 $2D$ 个坐标极点处的相等检测张量（即沿 $D$ 条正交单位直径分别铺设宽度-$m$ 的线缆，总字面费用为 $2Dm$）。称域 $\F$ 上存在\term{严格缩短}（strict shortening），若存在 $D \ge 2, m \ge 1$ 及有限个网络和恒等式将 $C_{D, m}$ 表示为 $A$ 个置于单位球内网络之代数和，其中每个网络总费用不超过 $w$，且满足严格不等式
@@ -264,11 +258,11 @@
 \end{theorem}
 
 \begin{proof}[完整证明（扩图平衡割与枢纽偏移）]
-选取常度扩图 $G=(V, E)$，顶点数 $d \asymp a\sqrt{\log n}$（$a>0$ 为待定小常数），使得每个平衡割 $(S, V\setminus S)$（两侧均含至少 $d/3$ 个顶点）至少跨越 $\gamma d$ 条边（$\gamma > 0$ 为绝对常数，参见第~6 章）。在每条边上布置宽度为 $m = \lfloor c\log n\rfloor$ 的比特束（$c>0$ 充分小），并为每个顶点 $v$ 及邻接边比特配置设立独立变元，定义配分多项式 $g$ 为各顶点变量之积对全体一致比特赋值的求和。因变元数不超过 $n^{1/2}$，$g$ 是 $f_n$ 的普通投影。若 $f_n$ 有边界电路规模 $s$，则齐次化后 $g$ 具有规模 $\poly(n + s)$ 的边界电路。
+选取常度扩图 $G=(V, E)$，顶点数 $d \asymp a\sqrt{\log n}$（$a>0$ 为待定小常数），使得每个平衡割 $(S, V\setminus S)$（两侧均含至少 $d/3$ 个顶点）至少跨越 $\gamma d$ 条边（$\gamma > 0$ 为绝对常数，参见第~6 章）。在每条边上布置宽度为 $m = \lfloor c\log n\rfloor$ 的比特束（$c>0$ 充分小），并为每个顶点 $v$ 及邻接边比特配置设立独立变元，定义配分多项式 $g$ 为各顶点变量之积对全体一致比特赋值的求和。设这些变量按顶点分组编号，变量总数不超过 $n^{1/2}$。在 $x$ 中为每个变量留一位，固定程序前缀、图的编码及其余填充位。令程序检查每组是否恰选一个变量，并检验相邻顶点选出的边比特是否一致，合法时恰有一条接受路径。把各选择位的 $Z_{i,0}$ 置为 $1$、$Z_{i,1}$ 置为相应变量，固定位只保留指定值的因子并令其为 $1$，即得 $g$ 是 $f_n$ 的投影。若 $f_n$ 有边界电路规模 $s$，则齐次化后 $g$ 具有规模 $\poly(n + s)$ 的边界电路。
 
-对电路输出的多重线性分量执行标准平衡乘积分解（沿解析树从输出向较大子门下降至首个涵盖 $[d/3, 2d/3]$ 个顶点组的门），每一项都在某个平衡割两侧分解为两多项式之积，从而 $g$ 的系数张量落在“按平衡割求和，且跨割秩至多 $2^{O(d)}\poly(n+s)$”的张量族闭包中。将 $G$ 视作置于 $D = O(d)$ 维欧氏单位球中的直径张量 $C_{D, m}$；对单一平衡割项，在左右两侧分别设立中心枢纽，将各顶点比特汇流至对应枢纽并在两枢纽之间架设宽度为 $h = C(d + \log(n+s))$ 的桥线。
+对电路输出的多重线性分量执行标准平衡乘积分解（先按顶点组的子集标记每门的多重次数分量，乘法只合并不交子集，再沿解析树从输出向较大子门下降至首个涵盖 $[d/3, 2d/3]$ 个顶点组的门，同一门的所有项合并），每一项都在某个平衡割两侧分解为两多项式之积，从而 $g$ 的系数张量落在“按平衡割求和，且跨割秩至多 $2^{O(d)}\poly(n+s)$”的张量族闭包中。把每个顶点的指标拆成各条邻边的比特束，便得到每条边两端分别作相等检测的张量。以每条边对应一对相反的坐标极点，这恰是 $D=|E|=O(d)$ 维的直径张量 $C_{D,m}$；对单一平衡割项，在左右两侧分别设立中心枢纽，将各顶点比特汇流至对应枢纽并在两枢纽之间架设宽度为 $h = C(d + \log(n+s))$ 的桥线。
 
-若两枢纽均置于原点，总费用恰好等于字面值 $2Dm$。现观察至少一侧所服务终端的单位位置向量之和范数不低于 $\sqrt{\gamma d}$；将该枢纽沿该合力方向平移距离 $u = b/\sqrt{d}$。利用 $\sqrt{1 + x} \le 1 + x/2$，每条受牵连线缆长度变化至多 $-m u\sqrt{\gamma d} + D m u^2$，新桥耗费至多 $h u$。当 $b>0$ 充分小且 $h \le \frac{1}{2}m\sqrt{\gamma d}$ 时，总费用变化至多 $-\Omega(b m)$；扣除选择器广播费用 $2Dd$ 后（取常数 $a$ 足够小），即得到一个严格缩短，与假设矛盾。因此必有 $h = C(d + \log(n+s)) > \frac{1}{2}m\sqrt{\gamma d}$，即 $\log(n+s) = \Omega(m\sqrt{d}) = \Omega((\log n)^{5/4})$，故 $s = \exp(\Omega((\log n)^{5/4}))$。
+若两枢纽均置于原点，总费用恰好等于字面值 $2Dm$。现观察至少一侧所服务终端的单位位置向量之和范数不低于 $\sqrt{\gamma d}$；将该枢纽沿该合力方向平移距离 $u = b/\sqrt{d}$。利用 $\sqrt{1 + x} \le 1 + x/2$，该侧所有线缆的总费用变化至多 $-m u\sqrt{\gamma d} + D m u^2$，新桥耗费至多 $h u$。当 $b>0$ 充分小且 $h \le \frac{1}{2}m\sqrt{\gamma d}$ 时，总费用变化至多 $-\Omega(b m)$；扣除选择器广播费用 $2Dd$ 后（取常数 $a$ 足够小），即得到一个严格缩短，与假设矛盾。因此必有 $h = C(d + \log(n+s)) > \frac{1}{2}m\sqrt{\gamma d}$，即 $\log(n+s) = \Omega(m\sqrt{d}) = \Omega((\log n)^{5/4})$，故 $s = \exp(\Omega((\log n)^{5/4}))$。
 \end{proof}
 
 反之，一旦某个域上\textbf{确实存在}严格缩短，几何失败反而转化为可反复迭代的“省线工具”，支撑针对边界电路的对角化拉伸定理：
@@ -287,7 +281,7 @@
   \[
     \Bigl(\sum_\mu [X^\mu]\,G(Y(X))\,W_\mu\Bigr)\Omega = G(c)\,\Omega.
   \]
-  \item \emph{重放引理}：在具备精确严格缩短与上述模 $p$ 计数预言机的条件下，固定任一满足 $\Omega_* \neq 0$ 的插脚位置 $*$，存在次数 $\le L/(2n)$ 的多项式行向量 $F$，使得
+  \item \emph{重放引理}：在具有精确严格缩短的有限扩域上，若有上述模 $p$ 计数预言机，固定任一满足 $\Omega_* \neq 0$ 的插脚位置 $*$，存在次数 $\le L/(2n)$ 的素域多项式行向量 $F$，使得
   \[
     F(c) = e_* + \sum_\mu [X^\mu]\,F(Y(X))\,W_\mu,
   \]
@@ -295,12 +289,12 @@
 \end{itemize}
 反设存在规模 $M$ 的边界电路沿着无穷序列逼近 $c$。依次调用两条引理，在重放等式右侧乘以 $\Omega$，并用边界求值等式对每个分量消去求和项，立得 $0 = e_*\Omega = \Omega_* \neq 0$，矛盾。
 \end{proof}
-（说明：上述两条引理的完整底层构建需综合以下机制——(a) 边界求值借助特征 $p$ 上的 Cartier 算子与剩余插脚（residue pins），将 Zariski 闭包极限沿代数曲线切片转化为局部算子特征向量方程；(b) 重放引理利用严格缩短构造带状交换宿主网络，并通过“按组批处理计次 + RAM 执行轨迹排序验证 + 外链颜色权重清零”将整个 $W_\mu$ 矩阵乘法收缩重放入预算线宽内。在低次推广上，取顶点数 $N$、团规模 $\lceil\log^A N\rceil$ 的团多项式亦在 $\cVNP$ 中具备 $\exp(\Omega((\log N)^{5/4}))$ 边界下界。）
+（说明：上述两条引理的完整底层构建需综合以下机制——(a) 边界求值借助特征 $p$ 上的 Cartier 算子与剩余插脚（residue pins），将 Zariski 闭包极限沿代数曲线切片转化为局部算子特征向量方程；(b) 重放引理利用严格缩短构造带状交换宿主网络，并通过“按组批处理计次 + RAM 执行轨迹排序验证 + 外链颜色权重清零”将整个 $W_\mu$ 矩阵乘法收缩重放入预算线宽内。在低次推广上，对每个固定特征取充分大的常数 $A$，则顶点数 $N$、团规模 $\lceil\log^A N\rceil$ 的团多项式亦在 $\cVNP$ 中具备 $\exp(\Omega((\log N)^{5/4}))$ 边界下界。）
 
 \begin{pitfall}[算术电路与张量复杂性中的四类常见陷阱]
   \begin{enumerate}
     \item \textbf{混淆普通秩与边界秩}：例~\ref{ex:ch20ac-w-tensor} 的 $W$-张量表明 $\underline{R}(T) < R(T)$ 严格可能；边界电路闭包（$\overline{\cVP}$）甚至可能在 Zariski 极限下包含普通电路规模更大的多项式，因此所有下界论证必须区分普通电路与边界电路。
-    \item \textbf{忽视域特征 $2$ 的退化}：在特征 $2$ 域上 $-1 = 1$，导致 $\perm_n = \det_n \in \cVP_{\F_2}$，Mignon--Ressayre 证明中除以 $2$ 与 $(n-2)!$ 亦均失效；但通用计数多项式 $f_n$ 在任意特征（含特征 $2$）下仍属于 $\cVNP$ 并保持分离。
+    \item \textbf{忽视域特征 $2$ 的退化}：在特征 $2$ 域上 $-1 = 1$，导致 $\perm_n = \det_n \in \cVP_{\F_2}$，Mignon--Ressayre 证明中除以 $2$ 的步骤也失效；但通用计数多项式 $f_n$ 在任意特征（含特征 $2$）下仍属于 $\cVNP$ 并保持分离。
     \item \textbf{误将 CW 激光法视作通往 $\omega = 2$ 的坦途}：现有激光法分析框架对任意有限幂次 $N$ 下的 $\mathrm{CW}_q$ 张量均已被证明存在大于 $2$ 的障碍下界，继续精细化调参只能带来小数点后若干位改进。
     \item \textbf{将“存在发生障碍”误作 GCT 必成之路}：单纯依靠坐标环表示重数“目标非零、轨道闭包为零”的判据已被否证；现代结构性分离必须依赖非零重数差或跨越单一低次方程的组合--几何耦合方法。
   \end{enumerate}
@@ -311,7 +305,7 @@
 % ============================================================================
 
 \begin{codemirror}[Python / NumPy：矩阵乘法分解、边界秩与 $\det_3$ vs $\perm_3$ 移位偏导]
-  下方自包含脚本验证本章三项核心计算：(1) Strassen $2\times 2$ 秩 $7$ 与 Laderman $3\times 3$ 秩 $23$ 精确矩阵乘法分解；(2) $W$-张量边界秩 $2$ 的 $\varepsilon$-退化误差收敛与平展秩 $2$；(3) $\det_3$ 与 $\perm_3$ 在一阶普通偏导（均秩 $9$）vs 一阶移位偏导（$\det_3$ 秩 $65$ vs $\perm_3$ 秩 $77$）下的维数分离，以及 Mignon--Ressayre 矩阵 $A = J_n - n E_{nn}$ 在 $n=3,4$ 处的满秩 Hessian 检验。
+  下方自包含脚本验证本章四项核心计算：(1) Strassen $2\times 2$ 秩 $7$ 与 Laderman $3\times 3$ 秩 $23$ 精确矩阵乘法分解；(2) $W$-张量边界秩 $2$ 的 $\varepsilon$-退化误差收敛与平展秩 $2$；(3) $\det_3$ 与 $\perm_3$ 在一阶普通偏导（均秩 $9$）vs 一阶移位偏导（$\det_3$ 秩 $74$ vs $\perm_3$ 秩 $86$）下的维数分离，以及 Mignon--Ressayre 矩阵 $A = J_n - n E_{nn}$ 在 $n=3,4$ 处的满秩 Hessian 检验。
 
 \begin{pythoncode}
 import itertools
@@ -366,9 +360,10 @@ def laderman(A, B):
         [m[6]+m[7]+m[8]+m[11]+m[12]+m[13]+m[14], m[12]+m[13]+m[14]+m[15]+m[22], m[6]+m[7]+m[8]+m[9]+m[23]],
     ])
 
-A3 = rng.integers(-5, 6, size=(3, 3))
-B3 = rng.integers(-5, 6, size=(3, 3))
-assert np.array_equal(laderman(A3, B3), A3 @ B3)
+basis = np.eye(9, dtype=np.int64).reshape(9, 3, 3)
+for A3 in basis:
+    for B3 in basis:
+        assert np.array_equal(laderman(A3, B3), A3 @ B3)
 print("Strassen 2x2 and Laderman 3x3: EXACT")
 
 # (2) W-tensor border rank 2 approximation and flattening rank
@@ -405,7 +400,9 @@ def deriv(poly, var_idx):
     return out
 
 def spd_rank(polys, ell, nvars):
-    shifts = [tuple(int(j == i) for j in range(nvars)) for i in range(nvars)] if ell == 1 else [(0,)*nvars]
+    shifts = [(0,) * nvars]
+    if ell == 1:
+        shifts.extend(tuple(int(j == i) for j in range(nvars)) for i in range(nvars))
     cols, rows = {}, []
     for p in polys:
         for sh in shifts:
@@ -440,7 +437,7 @@ for n in (3, 4):
     print(f"MR n={n}: rank(Hess perm_n(A))={int(np.linalg.matrix_rank(H))} == n^2={n*n}")
 \end{pythoncode}
 
-  \textbf{运行结果与解读}：(1) Strassen $2\times 2$ 与 Laderman $3\times 3$ 均以精确整值通过；(2) $W$-张量第一平展秩为 $2$，退化逼近误差随 $\varepsilon = 10^{-1}, 10^{-2}, 10^{-3}, 10^{-4}$ 线性衰减为 $0.1, 0.01, 0.001, 0.0001$；(3) $\det_3$ 与 $\perm_3$ 的一阶普通偏导维数均为 $9$（无法区分），而一阶移位偏导维数则拉开至 $\mathrm{SPD}_{1,1}(\det_3) = 65$ vs $\mathrm{SPD}_{1,1}(\perm_3) = 77$；(4) Mignon--Ressayre 测试点处 $\Hess\perm_n(A)$ 确达满秩 $9$（$n=3$）与 $16$（$n=4$）。
+  \textbf{运行结果与解读}：(1) Strassen $2\times 2$ 与 Laderman $3\times 3$ 均以精确整值通过；(2) $W$-张量第一平展秩为 $2$，退化逼近误差随 $\varepsilon = 10^{-1}, 10^{-2}, 10^{-3}, 10^{-4}$ 线性衰减为 $0.1, 0.01, 0.001, 0.0001$；(3) $\det_3$ 与 $\perm_3$ 的一阶普通偏导维数均为 $9$（无法区分），而一阶移位偏导维数则拉开至 $\mathrm{SPD}_{1,1}(\det_3) = 74$ 与 $\mathrm{SPD}_{1,1}(\perm_3) = 86$。其中恰为一次的移位贡献 $65$ 与 $77$ 维，未移位的二次齐次分量再各贡献 $9$ 维；(4) Mignon--Ressayre 测试点处 $\Hess\perm_n(A)$ 确达满秩 $9$（$n=3$）与 $16$（$n=4$）。
 \end{codemirror}
 
 \begin{masterbox}[多维视角与跨卷贯通：算术电路、张量几何与分离路线]
@@ -455,8 +452,8 @@ for n in (3, 4):
 \begin{exercises}
   \item \label{ex:ch20-1}\easy 逐项展开验证例~\ref{ex:ch20ac-strassen} 的 Strassen $2\times 2$ 矩阵乘法恒等式（全部 $4$ 个输出分量及 $18$ 次加减计数），并求解递归式 $T(n) = 7T(n/2) + c n^2$ 证明其时间复杂度为 $\Theta(n^{\log_2 7})$。
   \item \label{ex:ch20-2}\easy 仿照例~\ref{ex:ch20ac-w-tensor} 的方法，证明三阶张量 $T = e_0\otimes e_0\otimes e_1 + e_0\otimes e_1\otimes e_0 + e_1\otimes e_0\otimes e_0 \in \F^2\otimes\F^2\otimes\F^2$ 在任意域 $\F$ 上都满足 $\underline{R}(T) = 2$ 且 $R(T) = 3$；说明为何当 $\mathrm{char}(\F) = 2$ 时构造的 $(e_0+\varepsilon e_1)^{\otimes 3} - e_0^{\otimes 3}$ 仍然有效。
-  \item \label{ex:ch20-3}\med 构造显式仿射投影证明 $\perm_2(x_{00},x_{01},x_{10},x_{11}) = \det_2(x_{00},-x_{01},x_{10},x_{11})$；进而用定理~\ref{thm:ch20ac-mr} 的 Hessian 秩论证（无需借助一般 $n$ 公式，直接在 $n=3$ 处验算 $A = J_3 - 3E_{33}$）证明在特征 $0$ 域上不存在任何 $3\times 3$ 仿射矩阵 $L(X)$ 使 $\perm_3(X) = \det_3(L(X))$（即 $\mathrm{dc}(\perm_3) \ge 5$）。
-  \item \label{ex:ch20-4}\med 结合定理~\ref{thm:ch20ac-baur-strassen}（Baur--Strassen）与如下代数次数界——若算术电路含 $M$ 个乘法门且同时计算 $f_1,\dots,f_n\in\F[x_1,\dots,x_n]$，则映射 $x\mapsto (f_1(x),\dots,f_n(x))$ 的像集闭包次数至多 $2^M$（B\'ezout 上界）——完整证明在特征 $0$ 域上计算 $\sum_{i=1}^n x_i^d$（$d\ge 2$）至少需要 $\Omega(n\log d)$ 个门。
-  \item \label{ex:ch20-5}\hard 证明 Sch\"onhage 渐近和定理~\ref{thm:ch20ac-schonhage} 的等尺寸特例：若存在 $s\ge 1, p\ge 1$ 使 $\underline{R}(s\odot\langle p, p, p\rangle) \le r$（即 $s$ 份独立 $p\times p$ 矩阵乘法张量之直和的边界秩至多 $r$），则 $s\cdot p^\omega \le r$，等价地 $\omega \le \log_p(r/s)$。须明确写出从边界秩提取多项式普通秩的 $\poly(N)$ 开销及令 $N\to\infty$ 的取极限步骤。
+  \item \label{ex:ch20-3}\med 构造显式仿射投影证明 $\perm_2(x_{00},x_{01},x_{10},x_{11}) = \det_2(x_{00},-x_{01},x_{10},x_{11})$；进而用定理~\ref{thm:ch20ac-mr} 的 Hessian 秩论证（无需借助一般 $n$ 公式，直接在 $n=3$ 处验算 $A = J_3 - 3E_{33}$）证明在特征 $0$ 域上当 $m\le4$ 时不存在 $m\times m$ 仿射矩阵 $L(X)$ 使 $\perm_3(X) = \det_m(L(X))$（即 $\mathrm{dc}(\perm_3) \ge 5$）。
+  \item \label{ex:ch20-4}\med 结合定理~\ref{thm:ch20ac-baur-strassen}（Baur--Strassen）与如下代数次数界——若算术电路含 $M$ 个乘法门且同时计算 $f_1,\dots,f_n\in\F[x_1,\dots,x_n]$，则映射 $x\mapsto (f_1(x),\dots,f_n(x))$ 在代数闭包上的图簇次数至多 $2^M$（B\'ezout 上界）——完整证明在特征 $0$ 域上计算 $\sum_{i=1}^n x_i^d$（$d\ge 2$）至少需要 $\Omega(n\log d)$ 个门。
+  \item \label{ex:ch20-5}\hard 证明 Sch\"onhage 渐近和定理~\ref{thm:ch20ac-schonhage} 的等尺寸特例：若存在 $s\ge 1, p\ge 1$ 使 $\underline{R}(s\odot\langle p, p, p\rangle) \le r$（即 $s$ 份独立 $p\times p$ 矩阵乘法张量之直和的边界秩至多 $r$），则 $s\cdot p^\omega \le r$，当 $p>1$ 时等价于 $\omega \le \log_p(r/s)$。须明确写出从边界秩提取多项式普通秩的 $\poly(N)$ 开销及令 $N\to\infty$ 的取极限步骤。
   \item \label{ex:ch20-6}\codeex 扩展第~\ref{sec:ch20ac-code} 节 Python 脚本，在 $\det_3$ 与 $\perm_3$ 上计算：(a) 全部二阶移位偏导 $\mathrm{SPD}_{2, 0}$ 与 $\mathrm{SPD}_{2, 1}$ 的矩阵秩并与一阶 $\mathrm{SPD}_{1, 1}$ 对照；(b) 在 $\det_2$ 与 $\perm_2$ 上验证 $\mathrm{SPD}_{k, \ell}(\det_2) = \mathrm{SPD}_{k, \ell}(\perm_2)$（对 $k\in\{1,2\}, \ell\in\{0,1\}$ 均相等，印证 $\perm_2$ 是 $\det_2$ 的仿射投影）；(c) 用数值采样校验定理~\ref{thm:ch20ac-mr} 的 Hessian 矩阵元在 $n=3, 4$ 处与中心有限差分结果一致。
 \end{exercises}

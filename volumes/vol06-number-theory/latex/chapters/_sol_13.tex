@@ -76,7 +76,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch13-3}]
-\textbf{(1) 互素换元恒等式}：当 $\gcd(m, c) = 1$ 时，存在模 $c$ 逆元 $\bar m$，且映射 $a \mapsto u \coloneqq ma \bmod c$ 是群 $(\Z/c\Z)^\times$ 的自同构。由于 $u\bar u \equiv 1 \pmod c$，有 $\bar a \equiv m \bar u \pmod c$，从而 $ma + n\bar a \equiv u + (mn)\bar u \pmod c$。于是
+\textbf{(1) 互素换元恒等式}：当 $\gcd(m, c) = 1$ 时，存在模 $c$ 逆元 $\bar m$，且映射 $a \mapsto u \coloneqq ma \bmod c$ 是 $(\Z/c\Z)^\times$ 上的置换。由于 $u\bar u \equiv 1 \pmod c$，有 $\bar a \equiv m \bar u \pmod c$，从而 $ma + n\bar a \equiv u + (mn)\bar u \pmod c$。于是
 \[
   S(m, n; c) = \sum_{u \in (\Z/c\Z)^\times} e\!\left(\frac{u + mn\bar u}{c}\right) = S(1, mn; c).
 \]
@@ -138,7 +138,7 @@
     \midrule
     谱参数与变换 & $\xi_n = 2\pi n$，$\hat g(\xi)$ & $r_j$（$\lambda_j = \frac{1}{4}+r_j^2$），Selberg 变换 $h(r)$ \\
     单位类体积项 & $\frac{\Vol(\Z\backslash\R)}{2\pi}\int \hat g(\xi)\,\dd\xi$ & $\frac{\Vol(\Gamma\backslash\mathbb{H})}{4\pi}\int r\tanh(\pi r) h(r)\,\dd r$ \\
-    非平凡轨道项 & 闭测地线长 $|m|$（平直权重 $1$），$\sum_{m\neq 0} g(m)$ & 本原闭测地线 $m\ell(\gamma_0)$（双曲失稳权重 $\frac{\ell(\gamma_0)}{2\sinh(m\ell(\gamma_0)/2)}$） \\
+    非平凡轨道项 & 闭测地线长 $|m|$（平直权重 $1$），$\sum_{m\neq 0} g(m)$ & 本原闭测地线的 $m$ 次绕行，长度 $m\ell(\gamma_0)$（双曲失稳权重 $\frac{\ell(\gamma_0)}{2\sinh(m\ell(\gamma_0)/2)}$） \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -154,7 +154,7 @@
 将全部解按是否满足 $n_1 = n_3$ 分为两类：
 \begin{enumerate}[leftmargin=1.8em]
   \item \textbf{对角解（$n_1 = n_3$）}：此时必有 $n_2 = n_4$，共有精确 $N^2$ 组解。
-  \item \textbf{非对角解（$n_1 \neq n_3$）}：由对称性 $(n_1, n_3) \leftrightarrow (n_3, n_1)$，非对角解总数为满足 $n_1 > n_3$（从而 $n_4 > n_2$）的解数之两倍。将方程改写为因式分解形式
+  \item \textbf{非对角解（$n_1 \neq n_3$）}：由对称性 $(n_1,n_2)\leftrightarrow(n_3,n_4)$，非对角解总数为满足 $n_1 > n_3$（从而 $n_4 > n_2$）的解数之两倍。将方程改写为因式分解形式
   \[
     (n_1 - n_3)(n_1 + n_3) = (n_4 - n_2)(n_4 + n_2) \eqqcolon m > 0.
   \]
@@ -177,7 +177,7 @@ Sato--Tate 半圆密度 $f_{\mathrm{ST}}(\theta) = \frac{2}{\pi}\sin^2\theta$（
 \[
   F_{\mathrm{ST}}(\theta) = \int_0^\theta \frac{2}{\pi}\sin^2 t\,\dd t = \frac{1}{\pi}\Bigl(\theta - \frac{1}{2}\sin(2\theta)\Bigr).
 \]
-下面给出自包含 Python（\texttt{NumPy}/\texttt{SciPy}）脚本，计算全部奇素数 $p \le 200$ 与 $p \le 500$ 的 Kloosterman 和 $S(1, 1; p)$，核验 Weil 界并完成 $6$ 格直方图与 Kolmogorov--Smirnov 统计检验：
+下面给出自包含 Python（\texttt{NumPy}/\texttt{SciPy}）脚本，计算全部素数 $p \le 200$ 与 $p \le 500$ 的 Kloosterman 和 $S(1, 1; p)$，核验 Weil 界并完成 $6$ 格直方图与 Kolmogorov--Smirnov 距离计算：
 \begin{pythoncode}
 import math
 import numpy as np
@@ -189,7 +189,7 @@ def primes_up_to(limit):
     for p in range(2, math.isqrt(limit) + 1):
         if sieve[p]:
             sieve[p * p : limit + 1 : p] = False
-    return [int(p) for p in np.flatnonzero(sieve) if p >= 3]
+    return [int(p) for p in np.flatnonzero(sieve)]
 
 def kloosterman_11(p):
     a = np.arange(1, p, dtype=np.int64)
@@ -218,13 +218,12 @@ for limit in (200, 500):
     theo = np.diff(sato_tate_cdf(edges))
     ks_res = stats.kstest(th, sato_tate_cdf)
 
-    print(f"=== Kloosterman S(1,1;p) for 3 <= p <= {limit} (n={len(ps)}) ===")
+    print(f"=== Kloosterman S(1,1;p) for 2 <= p <= {limit} (n={len(ps)}) ===")
     print(f"  max |S|/(2sqrt(p)) = {max(ratios):.4f} <= 1.0")
     for k in range(6):
         print(f"  bin {k+1} [{edges[k]:.2f}, {edges[k+1]:.2f}]: "
               f"emp={emp[k]:.3f}, ST={theo[k]:.3f}, count={counts[k]}")
-    print(f"  KS stat = {ks_res.statistic:.4f}, p-value = {ks_res.pvalue:.4f}")
-    assert ks_res.pvalue > 0.05
+    print(f"  KS stat = {ks_res.statistic:.4f}")
 \end{pythoncode}
-\textbf{结果说明}：全部奇素数均严格满足 Weil 界 $|S(1,1;p)| \le 2\sqrt{p}$；在 $p \le 200$（$45$ 个奇素数）与 $p \le 500$（$94$ 个奇素数）下，$\theta_p$ 的分箱频率已呈现中间高、两端低的半圆形特征，与 Sato--Tate 理论概率 $(0.029, 0.167, 0.304, 0.304, 0.167, 0.029)$ 高度一致，双侧 KS 检验无显著偏离。
+\textbf{结果说明}：样本中每个素数都满足 Weil 界。取 $p\le200$ 和 $p\le500$ 时分别得到 $46$ 个和 $95$ 个角度，六格计数为 $(3,5,14,13,9,2)$ 与 $(3,16,28,29,17,2)$，对应的双侧 KS 距离约为 $0.0987$ 与 $0.0420$。这些确定性数据未假设独立同分布，故仅比较经验分布与猜想分布的距离。
 \end{solution}

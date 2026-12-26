@@ -102,7 +102,9 @@ $$
 | $\cos x$ | $\sum_{n=0}^\infty \frac{(-1)^n x^{2n}}{(2n)!} = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots$ | $(-\infty, +\infty)$ |
 | $\ln(1+x)$ | $\sum_{n=1}^\infty \frac{(-1)^{n-1} x^n}{n} = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots$ | $(-1, 1]$ |
 | $\arctan x$ | $\sum_{n=0}^\infty \frac{(-1)^n x^{2n+1}}{2n+1} = x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots$ | $[-1, 1]$ |
-| $(1+x)^\alpha$ | $\sum_{n=0}^\infty \binom{\alpha}{n} x^n = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^2 + \cdots$ | $(-1, 1)$（端点视 $\alpha$） |
+| $(1+x)^\alpha$ | $\sum_{n=0}^\infty \binom{\alpha}{n} x^n = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^2 + \cdots$ | 随 $\alpha$ 而定 |
+
+最后一行若 $\alpha$ 是非负整数，级数就是二项式定理中的有限和，对所有实数 $x$ 成立。其余实数 $\alpha$ 对应的收敛半径为 $1$，在 $x=1$ 处当且仅当 $\alpha>-1$ 收敛，在 $x=-1$ 处当且仅当 $\alpha>0$ 收敛。
 
 **渐近记号**（$x \to x_0$ 时）：$f = o(g)$ 表示 $\lim \frac{f(x)}{g(x)} = 0$（高阶无穷小）；$f = O(g)$ 表示局部 $|f(x)| \le C|g(x)|$（同阶或更高阶）。例如利用 $\sin x = x - \frac{x^3}{6} + \frac{x^5}{120} + o(x^5)$，立刻算出
 

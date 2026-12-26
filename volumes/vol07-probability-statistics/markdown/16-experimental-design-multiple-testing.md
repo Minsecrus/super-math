@@ -34,7 +34,7 @@ s_1^2 \coloneqq \frac{1}{N_1-1}\sum_{W_i=1}(Y_i-\widehat{Y}_1)^2,
   s_0^2 \coloneqq \frac{1}{N_0-1}\sum_{W_i=0}(Y_i-\widehat{Y}_0)^2
 $$
 
-的随机性完全来自处理分配 $W$。下面的 Neyman 定理给出有限总体精确方差及其最优保守估计，并精确量化分层区组带来的方差缩减。
+的随机性完全来自处理分配 $W$。下面的 Neyman 定理给出有限总体精确方差及其保守估计，并精确量化分层区组带来的方差缩减。
 
 > [!IMPORTANT] 定理 16.2（Neyman 有限总体方差公式、保守估计与分层降方差）
 > 1. **CRE 无偏性与精确方差**：在完全随机化设计下，$\mathbb{E}[\widehat{\tau}] = \tau$，且
@@ -52,7 +52,7 @@ $$
 >     \ge \operatorname{Var}_{\mathrm{CRE}}(\widehat{\tau}),
 > $$
 >
->   等号成立当且仅当个体处理效应为常数（$\tau_1 = \cdots = \tau_N = \tau$）。因同一体无法同时观测 $Y_i(1)$ 与 $Y_i(0)$，$S_\tau^2$ 在设计层面不可识别，故 $\widehat{V}_{\mathrm{N}}$ 是无模型假设下的最紧保守方差估计。
+>   等号成立当且仅当个体处理效应为常数（$\tau_1 = \cdots = \tau_N = \tau$）。由于同一个体的 $Y_i(1)$ 与 $Y_i(0)$ 无法同时观测，通常不能从观测数据中直接求得 $S_\tau^2$。Neyman 估计相当于在方差公式中用下界 $0$ 代替 $S_\tau^2$。
 > 3. **等比例分层随机化的精确方差分解**：设各层采用相同处理比例 $p \coloneqq N_{h,1}/N_h \in (0,1)$（故 $N_1 = pN$，$N_0 = (1-p)N$），定义标准化分层估计量 $\widehat{\tau}_{\mathrm{strat}} \coloneqq \sum_{h=1}^H \frac{N_h}{N}\widehat{\tau}_h$ 与复合潜在结果 $u_i \coloneqq \frac{Y_i(1)}{p} + \frac{Y_i(0)}{1-p}$。记全局均值 $\bar{u}$、层均值 $\bar{u}_h$ 与层内方差 $S_{u,h}^2 \coloneqq \frac{1}{N_h-1}\sum_{i\in\mathcal{S}_h}(u_i-\bar{u}_h)^2$，则 $\mathbb{E}[\widehat{\tau}_{\mathrm{strat}}] = \tau$，且
 >
 > $$
@@ -135,7 +135,7 @@ $$
 > 1. **D-最优**：极小化 $\Phi_D(\xi) \coloneqq -\ln\det M(\xi)$（等价于极大化 $\det M(\xi)$，极小化 $\theta$ 置信椭球的广义方差体积）；
 > 2. **G-最优**：极小化全局最坏预测方差 $\sup_{x\in\mathcal{X}} d(x, \xi)$；
 > 3. **A-最优**：极小化平均参数方差 $\operatorname{Tr}\bigl(M(\xi)^{-1}\bigr)$；
-> 4. **E-最优**：极大化最小特征值 $\lambda_{\min}(M(\xi))$（等价于极小化置信椭球最长主轴长度 $\|M(\xi)^{-1}\|_{\mathrm{op}}$）。
+> 4. **E-最优**：极大化最小特征值 $\lambda_{\min}(M(\xi))$（等价于极小化置信椭球最长主轴长度的平方，其与  $\|M(\xi)^{-1}\|_{\mathrm{op}}$ 成正比）。
 
 由于对称阵空间 $\mathbb{S}^p$ 维数为 $p(p+1)/2$，由 Carathéodory 定理可知，任意信息阵 $M(\xi)$ 都可由支撑点不超过 $p(p+1)/2 + 1$ 个的离散设计实现。更重要的是，看似目标迥异的参数体积准则（D-最优）与全局预测极小极大准则（G-最优）在凸对偶下完全等价。
 
@@ -251,6 +251,16 @@ $$
 
 对 $r = 0,1,\dots,m-1$ 令倒向滤子 $\widetilde{\mathcal{F}}_r \coloneqq \sigma\bigl(V(t_m),\dots,V(t_{m-r}), \{p_j : j\notin\mathcal{H}_0\}\bigr)$（并令 $\widetilde{\mathcal{F}}_m$ 为全代数）。因为事件 $\{k^* = m-r\} = \{R(t_{m-r})\ge m-r\}\cap\bigcap_{j=m-r+1}^m \{R(t_j)<j\}\in\widetilde{\mathcal{F}}_r$，故 $\tau \coloneqq m - k^* \in \{0,\dots,m\}$ 是有界停时。在真零 $p_i\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Unif}[0,1]$ 情形下，给定 $\widetilde{\mathcal{F}}_r$ 时落入 $[0, t_{m-r}]$ 的 $V(t_{m-r})$ 个真零 $p$-值在该区间上独立均匀分布，故 $V(t_{m-r-1})\mid\widetilde{\mathcal{F}}_r \sim \mathrm{Binomial}\bigl(V(t_{m-r}),\, t_{m-r-1}/t_{m-r}\bigr)$，从而 $M_r \coloneqq V(t_{m-r})/t_{m-r}$（$r\le m-1$）与 $M_m \coloneqq 0$ 构成非负上鞅（且因 $k^*=0$ 必有 $V(t_1)=0$，停止过程 $M_{r\wedge\tau}$ 为精确鞅）。在全样本空间上成立 $\mathrm{FDP} = \frac{q}{m} M_\tau$，调用第 2 章 Doob 可选停时定理立得 $\mathrm{FDR} = \frac{q}{m}\mathbb{E}[M_\tau] = \frac{q}{m}\mathbb{E}[M_0] = \frac{m_0}{m} q$。
 
+对 PRDS 情形，记 $R=k^*$。对真零指标 $i$，事件 $\{R\le j\}$ 关于各 $p$-值单调递增，故由 PRDS，$G_j(t)={\mathbb{P}}(R\le j\mid p_i\le t)$ 在条件概率有定义时随 $t$ 不减。设 $a$ 是使 ${\mathbb{P}}(p_i\le t_a)>0$ 的最小正网格指标，若不存在则该项贡献为零。由超均匀性，
+
+$$
+\sum_{k=a}^m\frac{{\mathbb{P}}(p_i\le t_k,R=k)}{k}
+  \le \frac qm\sum_{k=a}^m\bigl[G_k(t_k)-G_{k-1}(t_k)\bigr]
+  \le \frac qm G_m(t_m)=\frac qm,
+$$
+
+其中末步用了 $G_{k-1}(t_k)\ge G_{k-1}(t_{k-1})$（$k>a$）。对真零指标求和即得所需界。
+
 (2) 令 $c_j \coloneqq j q'/m$（$j=0,1,\dots,m$），对每个真零 $i\in\mathcal{H}_0$ 记分布函数 $F_i(t) \coloneqq {\mathbb{P}}(p_i\le t) \le t$（$F_i(0^-) \coloneqq 0$）。按总拒绝数 $R=k$ 及区间片 $p_i\in(c_{j-1}, c_j]$（$j=1$ 时含端点 $0$）分解：
 
 $$
@@ -297,7 +307,7 @@ $$
 在高维回归变量选择中，特征之间往往存在复杂相关性，此时经典 $p$-值难以计算（$p > n$ 时最小二乘不可逆），而 BY 修正的 $\ln m$ 惩罚又会大幅损毁功效。Barber–Candès 提出的 **Knockoff 滤波器**绕开了 $p$-值构造，通过人工合成“镜像假特征”与反对称统计量，在任意协变量相关性下实现精确有限样本 FDR 控制。
 
 > [!NOTE] 定义 16.9（Fixed-X 与 Model-X Knockoff 构造及反对称统计量）
-> 设响应向量 $Y\in{\mathbb{R}}^n$，特征矩阵 $X=(X_1,\dots,X_p)\in{\mathbb{R}}^{n\times p}$，待检零假设为条件独立性 $H_{0,j} : Y \perp X_j \mid X_{-j}$（线性模型中对应 $\beta_j = 0$）。
+> 设响应向量 $Y\in{\mathbb{R}}^n$，特征矩阵 $X=(X_1,\dots,X_p)\in{\mathbb{R}}^{n\times p}$，随机设计的零假设为条件独立性 $H_{0,j} : Y \perp X_j \mid X_{-j}$。固定设计下考虑 $Y=X\beta+\varepsilon$，$\varepsilon\sim\mathcal N(0,\sigma^2 I_n)$，检验 $H_{0,j}:\beta_j=0$。
 >
 > 1. **Fixed-X Knockoff**（固定设计，需 $n\ge 2p$）：设归一化 Gram 阵 $\Sigma \coloneqq X^T X$，独立于噪声构造合成矩阵 $\widetilde{X}\in{\mathbb{R}}^{n\times p}$，满足
 >
@@ -315,7 +325,7 @@ $$
 > $$
 >
 >   其中 $\mathrm{swap}(S)$ 将所有 $j\in S$ 对应的坐标 $X_j$ 与 $\widetilde{X}_j$ 互换。
-> 3. **反对称特征统计量**（flip-sign property）：基于增广矩阵 $[X, \widetilde{X}]$ 与 $Y$ 计算统计量 $W = (W_1,\dots,W_p) = w([X,\widetilde{X}], Y)$，要求互换列 $X_j$ 与 $\widetilde{X}_j$ 仅使 $W_j$ 变号（$W_j \mapsto -W_j$）而其余分量 $W_k$（$k\neq j$）保持不变。典型构造为在增广矩阵上拟合 Lasso 或岭回归系数 $(\widehat{\theta}, \widehat{\widetilde{\theta}})$ 后取差值 $W_j \coloneqq |\widehat{\theta}_j| - |\widehat{\widetilde{\theta}}_j|$。
+> 3. **反对称特征统计量**（flip-sign property）：基于增广矩阵 $[X, \widetilde{X}]$ 与 $Y$ 计算统计量 $W = (W_1,\dots,W_p) = w([X,\widetilde{X}], Y)$，要求互换列 $X_j$ 与 $\widetilde{X}_j$ 仅使 $W_j$ 变号（$W_j \mapsto -W_j$）而其余分量 $W_k$（$k\neq j$）保持不变。对 Fixed-X 还要求充分性，即令 $A=[X,\widetilde X]$，统计量仅通过 $A^TA$ 与 $A^TY$ 依赖数据。典型构造为在增广矩阵上拟合 具有唯一解的 Lasso 或岭回归系数 $(\widehat{\theta}, \widehat{\widetilde{\theta}})$ 后取差值 $W_j \coloneqq |\widehat{\theta}_j| - |\widehat{\widetilde{\theta}}_j|$。
 
 Knockoff 滤波器将高维变量选择的 FDR 控制归结为两个透明模块：零特征统计量的独立抛硬币对称性，以及排序后错误比例的倒向超鞅性质。
 
@@ -343,7 +353,9 @@ $$
 P\bigl(Y\mid X,\widetilde{X}\bigr) = P(Y\mid X) = P(Y\mid X_{-j}),
 $$
 
-它既不依赖 $X_j$ 也不依赖 $\widetilde{X}_j$，故互换 $X_j$ 与 $\widetilde{X}_j$ 不改变 $Y\mid(X,\widetilde{X})$ 的条件分布；结合边缘成对可交换性 $(X,\widetilde{X})_{\mathrm{swap}(\{j\})}\stackrel{d}{=}(X,\widetilde{X})$，联合分布保持不变。逐个对 $j\in S$ 复合即得对任意 $S\subseteq\mathcal{H}_0$ 成立联合分布不变性。再应用反对称性 $w([X,\widetilde{X}]_{\mathrm{swap}(S)}, Y) = (\varepsilon_1 W_1,\dots,\varepsilon_p W_p)$（其中 $j\in S$ 时 $\varepsilon_j = -1$，否则 $\varepsilon_j = +1$），可知对任意确定性符号翻转 $S\subseteq\mathcal{H}_0$，向量 $W$ 的联合分布完全不变，这就等价于真零特征符号在给定 $|W|$ 及非零符号条件下相互独立且等概率取 $\pm 1$。 $\blacksquare$
+它既不依赖 $X_j$ 也不依赖 $\widetilde{X}_j$，故互换 $X_j$ 与 $\widetilde{X}_j$ 不改变 $Y\mid(X,\widetilde{X})$ 的条件分布；结合边缘成对可交换性 $(X,\widetilde{X})_{\mathrm{swap}(\{j\})}\stackrel{d}{=}(X,\widetilde{X})$，联合分布保持不变。逐个对 $j\in S$ 复合即得对任意 $S\subseteq\mathcal{H}_0$ 成立联合分布不变性。再应用反对称性 $w([X,\widetilde{X}]_{\mathrm{swap}(S)}, Y) = (\varepsilon_1 W_1,\dots,\varepsilon_p W_p)$（其中 $j\in S$ 时 $\varepsilon_j = -1$，否则 $\varepsilon_j = +1$），可知对任意确定性符号翻转 $S\subseteq\mathcal{H}_0$，向量 $W$ 的联合分布完全不变，这就等价于真零特征符号在给定 $|W|$ 及非零符号条件下相互独立且等概率取 $\pm 1$。
+
+对 Fixed-X，给定增广设计 $A$ 后，$A^TY$ 服从均值为 $A^TA(\beta^T,0^T)^T$、协方差为 $\sigma^2 A^TA$ 的高斯分布。交换任意真零特征与其镜像时，Gram 阵在相应的行列同时置换下不变，向量 $(\beta^T,0^T)^T$ 也不变。因此 $(A^TA,A^TY)$ 的联合分布不变，结合充分性与反对称性即得相同的符号结论。 $\blacksquare$
 
 > [!IMPORTANT] 定理 16.11（Barber–Candès Knockoff+ 滤波器有限样本精确 FDR 控制）
 > 在引理 16.10 的条件下，给定目标水平 $q\in(0,1)$，定义 **Knockoff+ 阈值**
@@ -361,7 +373,7 @@ $$
 >   \le q.
 > $$
 
-**证明.** 按引理 16.10(2) 将非零统计量降序排列（若 $|W_j|$ 存在平局，可在真零内部独立随机打破平局，不改变超鞅结论）。因 $|W_{(k)}|$ 随 $k$ 递减，(16.6) 中最小阈值 $T_+$ 恰对应从 $k=m$ 向 $1$ 倒向扫描时首次满足条件的极大位次 $k_+$（若集合为空则 $k_+=0$）。记前 $k$ 项中总正、负统计量个数为 $R^+(k) \coloneqq \#\{r\le k : W_{(r)} > 0\}$ 与 $R^-(k) \coloneqq \#\{r\le k : W_{(r)} < 0\}$。在滤子 $\mathcal{F}_k$ 中已知 $V^\pm(k)$ 及全部非零符号，故 $R^\pm(r)$ 对一切 $r\ge k$ 均 $\mathcal{F}_k$-可测，从而 $\tau \coloneqq m - k_+ \in \{0,\dots,m\}$ 是倒向滤子 $(\mathcal{F}_k)$ 的有界停时。
+**证明.** 按引理 16.10(2) 将非零统计量降序排列（幅值相同者按原指标排序，超鞅论证仍成立，扫描时只在每组相同幅值的末位检验阈值条件）。因 $|W_{(k)}|$ 随 $k$ 递减，(16.6) 中最小阈值 $T_+$ 恰对应从 $k=m$ 向 $1$ 倒向扫描时首次满足条件的极大位次 $k_+$（若集合为空则 $k_+=0$）。记前 $k$ 项中总正、负统计量个数为 $R^+(k) \coloneqq \#\{r\le k : W_{(r)} > 0\}$ 与 $R^-(k) \coloneqq \#\{r\le k : W_{(r)} < 0\}$。在滤子 $\mathcal{F}_k$ 中已知 $V^\pm(k)$ 及全部非零符号，故 $R^\pm(r)$ 对一切 $r\ge k$ 均 $\mathcal{F}_k$-可测，从而 $\tau \coloneqq m - k_+ \in \{0,\dots,m\}$ 是倒向滤子 $(\mathcal{F}_k)$ 的有界停时。
 
 在 $\{k_+ \ge 1\}$ 上，利用 $V^-(k_+) \le R^-(k_+)$ 与阈值定义 (16.6)：
 
@@ -423,7 +435,7 @@ $$
 > $$
 >
 >   由此 $p_t^{\mathrm{av}} \coloneqq \inf_{1\le s\le t} M_s^{-1} \wedge 1$ 构成**随时有效 $p$-值**（anytime-valid $p$-value），对一切任意停时 $\tau$ 均满足 ${\mathbb{P}}(p_\tau^{\mathrm{av}}\le \alpha)\le \alpha$。
-> 2. **Wald 序贯概率比检验（SPRT）**：对简单假设 $H_0: P = P_0$ vs $H_1: P = P_1$ 与独立同分布样本流 $X_1, X_2, \dots$，似然比过程 $L_t \coloneqq \prod_{i=1}^t \frac{\mathrm{d} P_1}{\mathrm{d} P_0}(X_i)$ 在 $H_0$ 下为非负鞅（$L_0 = 1$）。取阈值 $0 < B < 1 < A$，停时 $\tau \coloneqq \inf\{t\ge 1 : L_t \notin (B, A)\}$ 几乎必然有限（当 $P_0\neq P_1$），当 $L_\tau \ge A$ 时拒绝 $H_0$、当 $L_\tau \le B$ 时接受 $H_0$，则第一、二类错误率满足
+> 2. **Wald 序贯概率比检验（SPRT）**：对简单假设 $H_0: P = P_0$ vs $H_1: P = P_1$（$P_1\ll P_0$） 与独立同分布样本流 $X_1, X_2, \dots$，似然比过程 $L_t \coloneqq \prod_{i=1}^t \frac{\mathrm{d} P_1}{\mathrm{d} P_0}(X_i)$ 在 $H_0$ 下为非负鞅（$L_0 = 1$）。取阈值 $0 < B < 1 < A$，停时 $\tau \coloneqq \inf\{t\ge 1 : L_t \notin (B, A)\}$ 几乎必然有限（当 $P_0\neq P_1$），当 $L_\tau \ge A$ 时拒绝 $H_0$、当 $L_\tau \le B$ 时接受 $H_0$，则第一、二类错误率满足
 >
 > $$
 > \alpha_{\mathrm{I}} \coloneqq {\mathbb{P}}_0(L_\tau \ge A) \le \frac{1 - \beta_{\mathrm{II}}}{A} \le \frac{1}{A},
@@ -560,13 +572,13 @@ $$
 
 #### 例 16.17（异方差重尾回归中的标准与局部加权保形预测）
 
-考虑异方差回归 $Y = \mu(X) + \sigma(X)\varepsilon$（误差 $\varepsilon$ 可重尾如 $t_4$ 分布）。若选用绝对残差得分 $s_1(x,y) = |y - \widehat{\mu}(x)|$，则 $C_1(x) = [\widehat{\mu}(x)-\widehat{q}_{1-\alpha},\, \widehat{\mu}(x)+\widehat{q}_{1-\alpha}]$ 虽严格保证边缘覆盖率 $\ge 1-\alpha$，却具有恒定半宽：在噪声小的区域过度保守，而在高噪声尾部严重欠覆盖。若在训练集上同时拟合残差尺度估计 $\widehat{\sigma}(x) > 0$ 并改用**局部加权得分** $s_2(x,y) = |y - \widehat{\mu}(x)| / \widehat{\sigma}(x)$，所得区间 $C_2(x) = [\widehat{\mu}(x)-\widehat{q}_{1-\alpha}\widehat{\sigma}(x),\, \widehat{\mu}(x)+\widehat{q}_{1-\alpha}\widehat{\sigma}(x)]$ 不仅保持定理 16.16 的精确有限样本边缘覆盖，而且宽度随局部噪声自适应伸缩，显著修复条件覆盖并缩短平均区间长度。
+考虑异方差回归 $Y = \mu(X) + \sigma(X)\varepsilon$（误差 $\varepsilon$ 可重尾如 $t_4$ 分布）。若选用绝对残差得分 $s_1(x,y) = |y - \widehat{\mu}(x)|$，则 $C_1(x) = [\widehat{\mu}(x)-\widehat{q}_{1-\alpha},\, \widehat{\mu}(x)+\widehat{q}_{1-\alpha}]$ 虽严格保证边缘覆盖率 $\ge 1-\alpha$，却具有恒定半宽：在噪声小的区域过度保守，而在高噪声尾部严重欠覆盖。若在训练集上同时拟合残差尺度估计 $\widehat{\sigma}(x) > 0$ 并改用**局部加权得分** $s_2(x,y) = |y - \widehat{\mu}(x)| / \widehat{\sigma}(x)$，所得区间 $C_2(x) = [\widehat{\mu}(x)-\widehat{q}_{1-\alpha}\widehat{\sigma}(x),\, \widehat{\mu}(x)+\widehat{q}_{1-\alpha}\widehat{\sigma}(x)]$ 不仅保持定理 16.16 的精确有限样本边缘覆盖，而且宽度随局部噪声自适应伸缩，在尺度估计准确时有望改善局部覆盖，但不保证条件覆盖或平均区间长度一定改善。
 
 > [!WARNING] 可选窥探的假阳性陷阱与保形预测的边缘/条件覆盖之辨
 > 在实验推断与不确定性量化实践中有两类高频概念误区：
 >
-> 1. **固定水平 $p$-值严禁数据驱动早停**：只要实验者以“$p_t \le 0.05$ 即停止实验并报告显著”的规则持续窥探，即便真实效应为零，有限步内假阳性率也会迅速攀升至 $25\%\text{--}50\%$ 以上，极限下必达 $100\%$。唯有使用定理 16.14 的 e-过程或随时有效置信序列，才能在任意停时下保持第一类错误率受控。
-> 2. **边缘覆盖不等价于逐点条件覆盖**：定理 16.16 保证的是对测试点 $(X_{n+1}, Y_{n+1})$ 联合分布平均的*边缘覆盖* ${\mathbb{P}}(Y_{n+1}\in C(X_{n+1}))\ge 1-\alpha$，而非对每个 $x$ 成立的*条件覆盖* ${\mathbb{P}}(Y_{n+1}\in C(x)\mid X_{n+1}=x)\ge 1-\alpha$（对连续特征无分布假设下非平凡有限宽条件覆盖已被证明不可实现）。此外，若测试分布偏离校准分布（协变量或概念漂移），可交换性破坏将直接导致覆盖率崩塌，需借助似然比加权保形或在线保形校准加以修正。
+> 1. **反复使用固定样本量的检验**：以本节正态均值检验为例，若在首次出现 $p_t\le 0.05$ 时停止并报告显著，则即使零假设为真，随监测时长趋于无穷，假阳性率也会趋于 $100\%$。有限次监测的错误率取决于检验及监测方案。可用 e-过程或随时有效置信序列控制任意停时下的第一类错误率。
+> 2. **边缘覆盖不等价于逐点条件覆盖**：定理 16.16 保证的是对测试点 $(X_{n+1}, Y_{n+1})$ 联合分布平均的*边缘覆盖* ${\mathbb{P}}(Y_{n+1}\in C(X_{n+1}))\ge 1-\alpha$，而非对每个 $x$ 成立的*条件覆盖* ${\mathbb{P}}(Y_{n+1}\in C(x)\mid X_{n+1}=x)\ge 1-\alpha$（对连续特征无分布假设下非平凡有限宽条件覆盖已被证明不可实现）。此外，若测试分布偏离校准分布（协变量或概念漂移），可交换性破坏可能使覆盖保证失效，需借助似然比加权保形或在线保形校准加以修正。
 
 ## 16.4 数值实验：可选窥探、Knockoff 筛选与保形回归
 
@@ -749,7 +761,7 @@ print(f"    LocCP: cov={np.mean(c_l):.3f} "
     LocCP: cov=0.900 tail=0.899 len=2.82
 ```
 
-三组实验定量印证了本章理论：(a) 在 $500$ 步可选窥探下，传统 $5\%$ 水平 $t$-检验的假阳性率膨胀至 $41.6\%$，而 Ville 高斯混合鞅 e-过程严守 $1.8\% \le 5\%$；(b) 在 AR(1) 相关特征下，BY 受调和惩罚 $H_{60}\approx 4.68$ 拖累，功效降至 $0.683$，而 Model-X Knockoff+ 在精确控住 $\mathrm{FDR}=0.153 \le 0.20$ 的同时达到 $0.993$ 的最高功效；(c) 异方差重尾回归上，两种保形预测的边缘覆盖率（$0.902$ 与 $0.900$）均精确落于理论区间 $[0.900,\, 0.9033)$ 内，而局部加权得分将高噪尾部 $|X|>1.3$ 的覆盖率由 $0.806$ 修复至 $0.899$，同时还将平均区间宽度由 $3.01$ 缩减至 $2.82$。
+三组实验定量印证了本章理论：(a) 在 $500$ 步可选窥探下，传统 $5\%$ 水平 $t$-检验的假阳性率膨胀至 $41.6\%$，而 Ville 高斯混合鞅 e-过程严守 $1.8\% \le 5\%$；(b) 在 AR(1) 相关特征下，BY 受调和惩罚 $H_{60}\approx 4.68$ 拖累，功效降至 $0.683$，而 Model-X Knockoff+ 的经验 FDR 为 $0.153$，并达到 $0.993$ 的最高功效；(c) 异方差重尾回归上，两种保形预测的经验覆盖率（$0.902$ 与 $0.900$）均接近无平局时的理论边缘覆盖率 $271/301$，而局部加权得分将高噪尾部 $|X|>1.3$ 的覆盖率由 $0.806$ 修复至 $0.899$，同时还将平均区间宽度由 $3.01$ 缩减至 $2.82$。
 
 > [!NOTE] 多维视角与跨卷贯通：凸对偶、鞅论停时与统计学习接口
 > 本章表面横跨古典实验设计、高维多重检验与现代序贯/保形推断，实则由三条深层数学主线贯穿：
@@ -765,4 +777,4 @@ print(f"    LocCP: cov={np.mean(c_l):.3f} "
 3. **16.3** **[进阶]**  设 $p_1,\dots,p_m$ 中真零 $p$-值 $\{p_i : i\in\mathcal{H}_0\}$ 相互独立、独立于 $\{p_j : j\notin\mathcal{H}_0\}$ 且满足超均匀性 $F_i(t)\coloneqq{\mathbb{P}}(p_i\le t)\le t$。在离散网格 $t_k = kq/m$（$k=1,\dots,m$）上构造完整倒向滤子 $\mathcal{H}_k \coloneqq \sigma(\{\mathbf{1}_{\{p_i\le t_j\}} : j\ge k,\, 1\le i\le m\})$ 与归一化过程 $\widetilde{M}_r \coloneqq \sum_{i\in\mathcal{H}_0} \mathbf{1}_{\{p_i\le t_{m-r}\}}/F_i(t_{m-r})$（规定 $F_i(t_{m-r})=0$ 时该项为 $0$，且 $\widetilde{M}_m \coloneqq 0$），完整证明：$\tau = m - k^*$ 为有界停时、$(\widetilde{M}_r)_{r=0}^m$ 为非负超鞅、BH 过程控制 $\mathrm{FDR}\le \frac{m_0}{m} q$，且当全部真零 $p_i\sim\mathrm{Unif}[0,1]$ 时等号精确成立。
 4. **16.4** **[进阶]**  完整证明定理 16.16：设校准得分 $S_1,\dots,S_n$ 与测试得分 $S_{n+1}$ 可交换，$k = \lceil (n+1)(1-\alpha)\rceil \in \{1,\dots,n\}$，记校准集顺序统计量为 $u_1\le\cdots\le u_n$，全集 $\{S_1,\dots,S_{n+1}\}$ 顺序统计量为 $v_1\le\cdots\le v_{n+1}$。(a) 证明即使存在任意平局，等价关系 $S_{n+1}\le u_k \iff S_{n+1}\le v_k$ 恒成立，并由此导出有限样本下界 ${\mathbb{P}}(S_{n+1}\le u_k)\ge 1-\alpha$；(b) 证明当 $S_1,\dots,S_{n+1}$ 几乎必然两两互异时，覆盖概率精确等于 $\frac{k}{n+1}$，从而严格满足上界 ${\mathbb{P}}(S_{n+1}\le u_k) < 1-\alpha + \frac{1}{n+1}$。
 5. **16.5** **[挑战]**  完整证明引理 16.10(2)（Barber–Candès Knockoff 超鞅引理）：在真零符号给定 $|W|$ 及非零符号后独立服从 $\mathrm{Unif}\{-1,+1\}$ 且 $|W_j|$ 无平局的假设下，分 $(k)\notin\mathcal{H}_0$、$(k)\in\mathcal{H}_0$ 且 $V^-(k)=0$、$(k)\in\mathcal{H}_0$ 且 $V^-(k)\ge 1$ 三种情形严格验证 $\mathbb{E}[M_{k-1}\mid\mathcal{F}_k] \le M_k$，并利用二项逆矩恒等式证明 $\mathbb{E}[M_m] = 1 - \mathbb{E}[2^{-N_0}] \le 1$（其中 $N_0 \coloneqq V^+(m) + V^-(m)$）。
-6. **16.6** **[编程]**  编写自包含 Python 程序（仅用 NumPy），对多项式回归 $f(x)=(1, x, \dots, x^{p-1})^T$ 在离散网格 $[-1,1]$ 上（$p=3, 4, 5$）实现顶点交换结合乘性权迭代算法求解 D-最优设计 $\xi^*$，验证 Kiefer–Wolfowitz 定理的数值精度：最大标准化预测方差 $\max_{x\in[-1,1]} d(x,\xi^*)$ 与每个正权重支撑点处预测方差均收敛至参数维数 $p$（误差 $< 10^{-5}$），且在 $p=3$ 时精确重现习题 16.1 的支撑 $\{-1,0,1\}$ 与等权 $(1/3,1/3,1/3)$。
+6. **16.6** **[编程]**  编写自包含 Python 程序（仅用 NumPy），对多项式回归 $f(x)=(1, x, \dots, x^{p-1})^T$ 在 $[-1,1]$ 的离散网格 $\mathcal X$ 上（$p=3, 4, 5$）实现顶点交换结合乘性权迭代算法求解 D-最优设计 $\xi^*$，验证 Kiefer–Wolfowitz 定理的数值精度：最大标准化预测方差 $\max_{x\in\mathcal X} d(x,\xi^*)$ 与每个正权重支撑点处预测方差均收敛至参数维数 $p$（误差 $< 10^{-5}$），且在 $p=3$ 时精确重现习题 16.1 的支撑 $\{-1,0,1\}$ 与等权 $(1/3,1/3,1/3)$。

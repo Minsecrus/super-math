@@ -105,7 +105,7 @@ $$
 V_a^b(F) \coloneqq \sup \sum_{j=1}^m |F(t_j) - F(t_{j-1})|.
 $$
 
-若 $V_a^b(F) < \infty$，称 $F \in \mathrm{BV}([a, b])$。Jordan 分解的经典函数版本指出：$F \in \mathrm{BV}([a, b])$ 当且仅当 $F$ 可表为两个单调不减函数之差 $F = F_1 - F_2$（如取 $F_1(x) = V_a^x(F)$）。每个右连续单调不减函数 $F$ 借助预测度 $\mu_F((s, t]) = F(t) - F(s)$ 经 Hahn–Kolmogorov 扩张诱导唯一的 **Lebesgue–Stieltjes 正测度** $\mu_F$，进而每个右连续 $\mathrm{BV}$ 函数对应唯一有限符号测度 $\mathrm{d} F$。
+若 $V_a^b(F) < \infty$，称 $F \in \mathrm{BV}([a, b])$。Jordan 分解的经典函数版本指出：$F \in \mathrm{BV}([a, b])$ 当且仅当 $F$ 可表为两个单调不减函数之差 $F = F_1 - F_2$（如取 $F_1(x) = V_a^x(F)$）。每个右连续单调不减函数 $F$ 借助预测度 $\mu_F((s, t]) = F(t) - F(s)$（约定 $\mu_F(\{a\})=0$） 经 Hahn–Kolmogorov 扩张诱导唯一的 **Lebesgue–Stieltjes 正测度** $\mu_F$，进而每个右连续 $\mathrm{BV}$ 函数对应唯一有限符号测度 $\mathrm{d} F$。
 
 实分析中的微积分基本定理可归结为如下结果（高维证明依赖 Vitali 覆盖与 Hardy–Littlewood 极大函数弱 $(1,1)$ 估计，将于第 10 章完整展开）：
 
@@ -163,10 +163,10 @@ $$
   
 $$
 t\,\mu(A) \le \sum_{i=1}^{N(n)} \sum_{B \in \mathcal{F}_i} t\,\mu(B)
-    < \sum_{i=1}^{N(n)} \sum_{B \in \mathcal{F}_i} \nu(B) \le N(n)\,\nu(U).
+    \le \sum_{i=1}^{N(n)} \sum_{B \in \mathcal{F}_i} \nu(B) \le N(n)\,\nu(U).
 $$
 
-  对外开集 $U \supseteq A$ 取下确界得核心弱型不等式 $t\,\mu(A) \le N(n)\,\nu(A)$。由 $\nu_s \perp \mu$，存在 Borel 集 $B \subseteq \mathbb{R}^n$ 使 $\mu(B) = 0$ 且 $\nu_s(\mathbb{R}^n \setminus B) = 0$；取 $A \coloneqq \{x \in \mathbb{R}^n \setminus B \mid \overline{D}_\mu \nu_s(x) > t\}$，因 $\nu_s(A) = 0$ 立得 $\mu(A) = 0$，结合 $\mu(B) = 0$ 即证 $D_\mu \nu_s = 0$ $\mu$-a.e.；进而记 $f \coloneqq \frac{\mathrm{d}\nu_a}{\mathrm{d}\mu} \in L^1_{\mathrm{loc}}(\mu)$，在任意有界球上用 $C_c(\mathbb{R}^n)$ 函数 $g$ 在 $L^1(\mu)$ 中逼近 $f$（连续函数显然满足 $D_\mu(g\mu) = g$），对误差测度 $|f - g|\mu$ 施用上述弱型估计 $\mu\bigl(\{\overline{D}_\mu(|f - g|\mu) > t\}\bigr) \le \frac{N(n)}{t}\int |f - g|\,\mathrm{d}\mu \to 0$，即证 $\overline{D}_\mu \nu = \underline{D}_\mu \nu = f = \frac{\mathrm{d}\nu_a}{\mathrm{d}\mu}$ $\mu$-a.e.。 $\blacksquare$
+  对外开集 $U \supseteq A$ 取下确界得核心弱型不等式 $t\,\mu(A) \le N(n)\,\nu(A)$。由 $\nu_s \perp \mu$，存在 Borel 集 $B \subseteq \mathbb{R}^n$ 使 $\mu(B) = 0$ 且 $\nu_s(\mathbb{R}^n \setminus B) = 0$；取 $A \coloneqq \{x \in \mathbb{R}^n \setminus B \mid \overline{D}_\mu \nu_s(x) > t\}$，因 $\nu_s(A) = 0$ 立得 $\mu(A) = 0$，结合 $\mu(B) = 0$ 即证 $D_\mu \nu_s = 0$ $\mu$-a.e.；进而记 $f \coloneqq \frac{\mathrm{d}\nu_a}{\mathrm{d}\mu} \in L^1_{\mathrm{loc}}(\mu)$，在任意有界开球内可将 $f$ 在球外置零，再取 $g\in C_c(\mathbb{R}^n)$ 作 $L^1(\mu)$ 逼近。由 $g$ 连续，$|f(y)-f(x)|$ 的球平均上极限不超过 $\overline D_\mu(|f-g|\mu)(x)+|f(x)-g(x)|$。由上述估计与 Markov 不等式，此和超过 $2t$ 的集合的测度至多为 $(N(n)+1)\|f-g\|_1/t$，可任意小。故球平均几乎处处趋于零，从而 $D_\mu \nu = f$ $\mu$-a.e.。 $\blacksquare$
 
 #### 例 5.9（奇异连续测度的典型范例：Cantor 魔鬼测度 $\mu_\varphi$）
 
@@ -184,7 +184,7 @@ $$
 
 ## 5.2 几何测度论核心：Hausdorff 测度、面积/余面积与有限周长集
 
-在 $\mathbb{R}^n$ 中，一条光滑曲线、一张二维曲面或一个分形尘埃的 $n$ 维 Lebesgue 测度全都是 $0$。几何测度论（GMT）用**连续参数 $s \ge 0$ 维的 Hausdorff 测度**在不同维数上刻画其几何测度。
+在 $\mathbb{R}^n$ 中，低于环境维数的光滑曲线、曲面或 Hausdorff 维数小于 $n$ 的分形集的 $n$ 维 Lebesgue 测度全都是 $0$。几何测度论（GMT）用**连续参数 $s \ge 0$ 维的 Hausdorff 测度**在不同维数上刻画其几何测度。
 
 ### 5.2.1 度量外测度、Hausdorff 测度与分形维数
 
@@ -207,7 +207,7 @@ $$
 > \mathcal{H}^s(E) \coloneqq \lim_{\delta \to 0^+} \mathcal{H}^s_\delta(E) = \sup_{\delta > 0} \mathcal{H}^s_\delta(E) \in [0, \infty].
 > $$
 >
->   因为当 $\delta < \operatorname{dist}(A, B)$ 时没有任何直径 $\le \delta$ 的集合能同时触碰 $A$ 与 $B$，$\mathcal{H}^s$ 必为度量外测度，因而在 $\mathcal{B}(X)$ 上为正则 Borel 测度。此外，若 $\mathcal{H}^s(E) < \infty$ 则对一切 $t > s$ 均有 $\mathcal{H}^t(E) = 0$。由此存在唯一临界跃变点，称为 $E$ 的 **Hausdorff 维数**：
+>   因为当 $\delta < \operatorname{dist}(A, B)$ 时没有任何直径 $\le \delta$ 的集合能同时触碰 $A$ 与 $B$，$\mathcal{H}^s$ 必为度量外测度，因而在 $\mathcal{B}(X)$ 上为测度。此外，若 $\mathcal{H}^s(E) < \infty$ 则对一切 $t > s$ 均有 $\mathcal{H}^t(E) = 0$。由此存在唯一临界跃变点，称为 $E$ 的 **Hausdorff 维数**：
 >
 > $$
 > \dim_{\mathcal{H}}(E) \coloneqq \inf\{s \ge 0 \mid \mathcal{H}^s(E) = 0\} = \sup\{s \ge 0 \mid \mathcal{H}^s(E) = \infty\}.
@@ -226,7 +226,7 @@ $$
 $$
 
     令 $k \to \infty$ 得 $\mathcal{H}^s(\mathcal{C}) \le \omega_s 2^{-s} < \infty$，故 $\dim_{\mathcal{H}}(\mathcal{C}) \le s$。
-- **下界估计（质量分布原理）**：借例 5.9 中的 Cantor 概率测度 $\mu_\varphi$。任取直径 $0 < \operatorname{diam} U < 1$ 的覆盖集 $U$，选唯一整数 $k \ge 0$ 使 $3^{-(k+1)} < \operatorname{diam} U \le 3^{-k}$。因 $C_k$ 中相邻闭区间间隔至少为 $3^{-k}$，$U$ 至多与 $C_k$ 中的两个闭区间相交，而每段上的 $\mu_\varphi$-质量恰为 $2^{-k}$，故
+- **下界估计（质量分布原理）**：借例 5.9 中的 Cantor 概率测度 $\mu_\varphi$。覆盖集可先取闭包而不改变直径。任取直径 $0 < \operatorname{diam} U < 1$ 的覆盖集 $U$，选唯一整数 $k \ge 0$ 使 $3^{-(k+1)} < \operatorname{diam} U \le 3^{-k}$。因 $C_k$ 中相邻闭区间间隔至少为 $3^{-k}$，$U$ 至多与 $C_k$ 中的两个闭区间相交，而每段上的 $\mu_\varphi$-质量恰为 $2^{-k}$，故
     
 $$
 \mu_\varphi(U) \le 2 \cdot 2^{-k} = 4 \cdot 2^{-(k+1)} = 4\,\bigl(3^{-(k+1)}\bigr)^s \le 4\,(\operatorname{diam} U)^s.
@@ -247,7 +247,7 @@ $$
 > [!IMPORTANT] 定理 5.12（Rademacher 几乎处处可微定理）
 > 若 $f : \mathbb{R}^n \to \mathbb{R}^m$ 局部 Lipschitz 连续，则 $f$ 在 $m^n$-几乎处处意义下 Fréchet 可微。
 
-**证明核心路径.** 逐分量归结为 $m = 1$。(1) 固定单位方向 $v \in S^{n-1}$。沿每条平行直线 $t \mapsto f(x + tv)$ 均为一维 Lipschitz（从而绝对连续）函数，由定理 5.5(2) 几乎处处可微；再由 Fubini 定理，方向导数 $D_v f(x)$ 在 $\mathbb{R}^n$ 上 $m^n$-a.e. 存在。(2) 任取检验函数 $\psi \in C_c^\infty(\mathbb{R}^n)$，利用差商界 $|f(x+hv)-f(x)|/|h| \le L$、DCT 及分部积分，得
+**证明核心路径.** 局部限制在有界球内并逐分量归结为 $m = 1$。(1) 固定单位方向 $v \in S^{n-1}$。沿每条平行直线 $t \mapsto f(x + tv)$ 均为一维 Lipschitz（从而绝对连续）函数，由定理 5.5(2) 几乎处处可微；再由 Fubini 定理，方向导数 $D_v f(x)$ 在 $\mathbb{R}^n$ 上 $m^n$-a.e. 存在。(2) 任取检验函数 $\psi \in C_c^\infty(\mathbb{R}^n)$，利用差商界 $|f(x+hv)-f(x)|/|h| \le L$、DCT 及分部积分，得
   
 $$
 \int_{\mathbb{R}^n} (D_v f)\,\psi\,\mathrm{d} x = -\int_{\mathbb{R}^n} f\,(D_v \psi)\,\mathrm{d} x = \int_{\mathbb{R}^n} (\nabla f \cdot v)\,\psi\,\mathrm{d} x,
@@ -289,7 +289,7 @@ m^n(A) = m^n(q(A))
 \end{aligned}
 $$
 
-  作换元 $z = \tau y$（$\mathrm{d} z = |\det \tau|\,\mathrm{d} y$），并观察 $\Lambda \Lambda^\top = \tau (p q q^\top p^\top) \tau^\top = \tau \tau^\top$，故 $|\det \tau| = \sqrt{\det(\Lambda\Lambda^\top)} = J^*\Lambda$，即得线性余面积公式 $J^*\Lambda\,m^n(A) = \int_{\mathbb{R}^m} \mathcal{H}^k(A \cap \Lambda^{-1}(z))\,\mathrm{d} z$。面积公式的线性版本则通过极分解 $\Lambda = Q \circ S$（$S = \sqrt{\Lambda^\top\Lambda}$ 对称正定，$Q$ 等距嵌入 $\mathbb{R}^n \hookrightarrow \mathbb{R}^m$）以完全对称的方式得出。 $\blacksquare$
+  作换元 $z = \tau y$（$\mathrm{d} z = |\det \tau|\,\mathrm{d} y$），并观察 $\Lambda \Lambda^\top = \tau (p q q^\top p^\top) \tau^\top = \tau \tau^\top$，故 $|\det \tau| = \sqrt{\det(\Lambda\Lambda^\top)} = J^*\Lambda$，即得线性余面积公式 $J^*\Lambda\,m^n(A) = \int_{\mathbb{R}^m} \mathcal{H}^k(A \cap \Lambda^{-1}(z))\,\mathrm{d} z$。当 $\operatorname{rank}\Lambda=n$ 时，线性面积公式可通过极分解 $\Lambda = Q \circ S$（$S = \sqrt{\Lambda^\top\Lambda}$ 对称正定，$Q$ 等距嵌入 $\mathbb{R}^n \hookrightarrow \mathbb{R}^m$）以完全对称的方式得出。若秩不足，两公式中相应的 Jacobian 为零，像集的相应维数测度也为零。 $\blacksquare$
 
 在余面积公式中取 $f(x) = |x|$（$|\nabla f| = 1$），即可得到 $\mathbb{R}^n$ 的**极坐标积分公式** $\int_{\mathbb{R}^n} g\,\mathrm{d} x = \int_0^\infty (\int_{\partial B_r(0)} g\,\mathrm{d}\mathcal{H}^{n-1})\,\mathrm{d} r$。
 
@@ -325,7 +325,7 @@ $$
 > m^n(E)^{\frac{n-1}{n}} \le \frac{1}{n\,\omega_n^{1/n}}\, P(E; \mathbb{R}^n),
 > $$
 >
->     等号成立当且仅当 $E$ 在零测集意义下为一个欧氏球。
+>     当 $m^n(E)>0$ 时，等号成立当且仅当 $E$ 在零测集意义下为一个欧氏球。
 > 2. **（球内相对等周不等式）** 存在仅依赖维数 $n$ 的常数 $C_n > 0$，使对任意开球 $B_r(x)$ 与任意有限周长集 $E$ 均有
 >
 > $$
@@ -457,7 +457,7 @@ $$
 > [!WARNING] 测度弱收敛的三个常见误区
 > 1. **质量逃向无穷**：在 $\mathbb{R}$ 上取点质量列 $\mu_n = \delta_n$。对任意 $f \in C_0(\mathbb{R})$ 有 $\int f\,\mathrm{d}\delta_n = f(n) \to 0$，故在 $C_0(\mathbb{R})^*$ 中弱$^*$ 收敛于零测度 $0$；但对常数函数 $1 \in C_b(\mathbb{R})$ 有 $\int 1\,\mathrm{d}\delta_n = 1 \not\to 0$，故 $\{\delta_n\}$ **不胎紧**且无弱收敛子列。
 > 2. **非连续集上的骤跳失效**：令 $\mu_n = \delta_{1/n} \Rightarrow \delta_0$。考察半开区间 $A = (0, 1]$，有 $\mu_n(A) = 1 \not\to 0 = \delta_0(A)$——原因正是 $0 \in \partial A$ 带有原子质量 $\delta_0(\partial A) = 1 > 0$，不满足 Portmanteau 定理 5.20(v)。
-> 3. **弱收敛 $\nRightarrow$ 全变差收敛**：离散均匀经验测度 $\mu_N = \frac{1}{N}\sum_{k=1}^N \delta_{k/N}$ 弱收敛于 $[0,1]$ 上的 Lebesgue 测度 $m$；然而 $\mu_N$ 支集在有限集上故 $\mu_N \perp m$，全变差距离恒为 $\|\mu_N - m\|_{\mathrm{TV}} = 2$，并不趋于 $0$。衡量弱收敛的定量距离应取 **Wasserstein-1 距离** $W_1(\mu, \nu) = \sup_{\|f\|_{\operatorname{Lip}}\le 1} |\int f\,\mathrm{d}(\mu-\nu)|$（一维情形恰等于分布函数 $L^1$ 距离 $\int_\mathbb{R} |F_\mu(x) - F_\nu(x)|\,\mathrm{d} x$）。
+> 3. **弱收敛 $\nRightarrow$ 全变差收敛**：离散均匀经验测度 $\mu_N = \frac{1}{N}\sum_{k=1}^N \delta_{k/N}$ 弱收敛于 $[0,1]$ 上的 Lebesgue 测度 $m$；然而 $\mu_N$ 支集在有限集上故 $\mu_N \perp m$，全变差距离恒为 $\|\mu_N - m\|_{\mathrm{TV}} = 2$，并不趋于 $0$。在 $[0,1]$ 上，可用以下距离刻画弱收敛，即 **Wasserstein-1 距离** $W_1(\mu, \nu) = \sup_{\|f\|_{\operatorname{Lip}}\le 1} |\int f\,\mathrm{d}(\mu-\nu)|$（一维情形恰等于分布函数 $L^1$ 距离 $\int_\mathbb{R} |F_\mu(x) - F_\nu(x)|\,\mathrm{d} x$）。 在 $\mathbb{R}$ 上，$W_1$ 收敛还要求一阶绝对矩收敛。
 
 ## 5.4 数值实验：Cantor 维数估计、奇异测度与经验分布弱收敛
 
@@ -527,7 +527,7 @@ if __name__ == "__main__":
     demo_empirical_weak_convergence()
 ```
 
-  **现象解读**：在三进尺度下盒维数精确等于 $\ln 2 / \ln 3 \approx 0.630930$，在非对齐的二进尺度下回归斜率为 $0.617822$（微弱偏差源自二进网格切分三进间隙的周期振荡，即所谓“Minkowski 可测性”振荡现象）；$12$ 阶对称中点原子测度给出的 Cantor 一阶矩与二阶矩均吻合理论值 $0.5$ 与 $0.375$ 至 $10^{-12}$ 量级。最后，虽然经验测度 $\hat{\mu}_N$ 与正态测度的全变差距离永远停留在 $2.0$，其 $W_1$ 距离却按 $O(N^{-1/2})$ 速率从 $0.09840$ 降至 $0.01587$，直观反映了弱收敛与 Wasserstein 几何的契合。
+  **现象解读**：在三进尺度下盒维数精确等于 $\ln 2 / \ln 3 \approx 0.630930$，在非对齐的二进尺度下回归斜率为 $0.617822$（微弱偏差源自二进网格切分三进间隙的周期振荡，即所谓“Minkowski 可测性”振荡现象）；$12$ 阶对称中点原子测度给出的 Cantor 一阶矩与二阶矩均吻合理论值 $0.5$ 与 $0.375$ 至 $10^{-12}$ 量级。最后，虽然经验测度 $\hat{\mu}_N$ 与正态测度的全变差距离永远停留在 $2.0$，本次实验中 $W_1$ 距离从 $0.09840$ 降至 $0.01587$，与期望的 $O(N^{-1/2})$ 衰减率相符，直观反映了弱收敛与 Wasserstein 几何的契合。
 
 ——
 

@@ -155,11 +155,12 @@ def h_err(v):
 a_seq, r_seq = h_err(sum_seq(harm))
 a_pw,  r_pw  = h_err(sum_pairwise(harm))
 a_kah, r_kah = h_err(sum_kahan(harm))
+a_srt, r_srt = h_err(sum_seq(sorted(harm, key=abs)))
 print(f"Alternating harmonic (N={N}):")
 print(f"  abs: seq={a_seq:.3e} "
-      f"pair={a_pw:.3e} kahan={a_kah:.3e}")
+      f"pair={a_pw:.3e} kahan={a_kah:.3e} sort={a_srt:.3e}")
 print(f"  rel: seq={r_seq:.3e} "
-      f"pair={r_pw:.3e} kahan={r_kah:.3e}")
+      f"pair={r_pw:.3e} kahan={r_kah:.3e} sort={r_srt:.3e}")
 
 # 实验 2: 病态相消序列 [1e16, 1, ..., 1, -1e16]
 bad = np.empty(N + 2, dtype=np.float64)
@@ -170,6 +171,8 @@ b_pw  = abs(sum_pairwise(bad) - exact_b) / exact_b
 b_kah = abs(sum_kahan(bad) - exact_b) / exact_b
 b_srt = abs(sum_seq(sorted(bad, key=abs)) - exact_b) / exact_b
 print(f"Ill-conditioned cancellation (exact={exact_b:.0f}):")
+print(f"  abs: seq={b_seq*N:.3e} pair={b_pw*N:.3e} "
+      f"kahan={b_kah*N:.3e} sort={b_srt*N:.3e}")
 print(f"  rel: seq={b_seq:.3e} pair={b_pw:.3e}")
 print(f"       kahan={b_kah:.3e} sort={b_srt:.3e}")
 assert a_kah < a_seq and a_kah < 1e-16
@@ -179,9 +182,10 @@ assert b_kah < 1e-12 and b_srt == 0.0
 \textbf{实际运行输出与解读}：
 \begin{verbatim}
 Alternating harmonic (N=100000):
-  abs: seq=3.625e-14 pair=5.388e-17 kahan=5.388e-17
-  rel: seq=5.230e-14 pair=7.773e-17 kahan=7.773e-17
+  abs: seq=3.625e-14 pair=5.388e-17 kahan=5.388e-17 sort=5.715e-17
+  rel: seq=5.230e-14 pair=7.773e-17 kahan=7.773e-17 sort=8.244e-17
 Ill-conditioned cancellation (exact=100000):
+  abs: seq=1.000e+05 pair=2.000e+00 kahan=0.000e+00 sort=0.000e+00
   rel: seq=1.000e+00 pair=2.000e-05
        kahan=0.000e+00 sort=0.000e+00
 \end{verbatim}

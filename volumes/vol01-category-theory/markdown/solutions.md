@@ -570,7 +570,7 @@ m'(k) = \begin{cases}
       \end{cases}
 $$
 
-    它与 $m$ 严格互逆。因此 $(\mathbb{Z}, i', j)$ 成为真正的余积（即著名的“Hilbert 旅馆”双射）。
+    它与新注入诱导的映射 $[i',j]$ 互逆。因此 $(\mathbb{Z}, i', j)$ 成为真正的余积（即著名的“Hilbert 旅馆”双射）。
 - 在有限字长的定长有符号整数 `Int` 上，$|\texttt{Int}|$ 是有限数，由鸽巢原理 $|\texttt{Int}| < |\texttt{Int}| + 2$，不可能与 `Either Int Bool` 双射；具体表现为对最大的两个正整数 `maxBound` 与 `maxBound - 1`，计算 $n + 2$ 会发生算术溢出并回绕至负数区，再次与 $n < 0$ 的像碰撞，故反向分解仍不存在。
 
 ## 第 3 章
@@ -851,7 +851,7 @@ const mapMaybe = <A, B>(f: (a: A) => B) => (m: Maybe<A>): Maybe<B> =>
 const safeHead = <A>(xs: readonly A[]): Maybe<A> =>
   xs.length === 0 ? { tag: "nothing" } : { tag: "just", value: xs[0] };
 
-// 检验自然性方程: mapMaybe(f)(safeHead(xs)) === safeHead(xs.map(f))
+// 检验自然性方程: mapMaybe(f)(safeHead(xs)) 与 safeHead(xs.map(f)) 按值相等
 function assertNaturality<A, B>(xs: readonly A[], f: (a: A) => B): void {
   const lhs = mapMaybe(f)(safeHead(xs));
   const rhs = safeHead(xs.map(f));
@@ -1192,7 +1192,7 @@ const fused = lowerCoyonedaArray(
 | **对比维度** | **`YonedaArray<A>`**（右 Kan 视角） | **`CoyonedaArray<A>`**（左 Kan / 自由函子） |
 | --- | --- | --- |
 | 底层类型签名 | $\forall B.\; (A \to B) \to B[\,]$（全称量化） | $\exists B.\; (B \to A) \times B[\,]$（存在量化） |
-| `Functor` 依赖 | `lift` 时即调 `xs.map`，`lower` 传 `id` | `lift` 零依赖，仅 `lower` 时调 `.map` |
+| `Functor` 依赖 | `lift` 封装 `xs.map`，`lower` 传入 `id` 才执行 | `lift` 零依赖，仅 `lower` 时调 `.map` |
 | `map` 融合成本 | $O(1)$ 函数复合，$k$ 次遍历压为 $1$ 次 | $O(1)$ 函数复合，$k$ 次遍历压为 $1$ 次 |
 | 适用场景 | 已知底容器是 `Functor`，流式融合 | 底类型无 `Functor` 亦可免费获赠实例 |
 }
@@ -2233,18 +2233,18 @@ ana :: Functor f => (a -> f a) -> a -> Fix f
 ana coalg = Fix . fmap (ana coalg) . coalg
 
 -- 1. 自然数平方无限流: 种子 n 产出 n*n, 下一状态为 n+1
-squaresCoalg :: Int -> StreamF Int Int
+squaresCoalg :: Integer -> StreamF Integer Integer
 squaresCoalg n = StreamF (n * n) (n + 1)
 
-squaresStream :: Fix (StreamF Int)
+squaresStream :: Fix (StreamF Integer)
 squaresStream = ana squaresCoalg 0
 
 -- 2. 埃拉托色尼筛法素数无限流: 种子 (p:ns) 产出素数 p, 筛去 p 的倍数
-sieveCoalg :: [Int] -> StreamF Int [Int]
+sieveCoalg :: [Integer] -> StreamF Integer [Integer]
 sieveCoalg (p : ns) = StreamF p [ n | n <- ns, n `mod` p /= 0 ]
 sieveCoalg []       = error "infinite candidate stream required"
 
-primesStream :: Fix (StreamF Int)
+primesStream :: Fix (StreamF Integer)
 primesStream = ana sieveCoalg [2..]
 
 -- 提取前 k 项以便检验
@@ -2731,6 +2731,15 @@ const emitCF = (x: number): CodFree<null> => (k) => ({
 const lowerCF = <A>(m: CodFree<A>): Free<A> =>
   m((a) => ({ tag: "Pure", val: a }));
 
+function sameProgram(a: Free<null>, b: Free<null>): boolean {
+  while (a.tag === "Emit" && b.tag === "Emit") {
+    if (a.item !== b.item) return false;
+    a = a.next;
+    b = b.next;
+  }
+  return a.tag === b.tag;
+}
+
 function runCodensityBench(n = 2000): void {
   const t0 = performance.now();
   let direct: Free<null> = { tag: "Pure", val: null };
@@ -2750,7 +2759,7 @@ function runCodensityBench(n = 2000): void {
     "Codensity (n=" + n + "): direct=" +
     (t1 - t0).toFixed(2) + "ms, cod=" +
     (t2 - t1).toFixed(2) + "ms, match=" +
-    (direct.tag === fast.tag)
+    sameProgram(direct, fast)
   );
 }
 
@@ -2763,12 +2772,12 @@ runCodensityBench(2000);
 ```text
 Coyoneda: mapsAlloc=0, lowerAlloc=5, right=100003
 DeepTree: depth=30000, leftLeaf=100
-Codensity (n=2000): direct=15.76ms, cod=1.51ms, match=true
+Codensity (n=2000): direct=18.58ms, cod=1.85ms, match=true
 ```
 
 **加速背后的范畴原理解释（基于定义 8.13）**：
 
-- 在自由单子 `Free`（以及列表单子）的递归结构中，每次执行 `bindFree(m, f)` 都必须从头遍历 `m` 的所有外层构造子直到叶子 `Pure`。当程序按左结合方式做 $n$ 次嵌套绑定 $(\cdots((m_1 \gg\!= f_1) \gg\!= f_2) \cdots) \gg\!= f_n$ 时，第 $i$ 步会重新遍历前面已构造的长度为 $i-1$ 的链，总代价为 $\sum_{i=1}^n (i-1) = \Theta(n^2)$（在 $n = 2000$ 时，直接左嵌套约需数毫秒至数十毫秒，而 `Codensity` 版本通常不足 $1\,\text{ms}$，差距可达数十倍以上）。
+- 在自由单子 `Free`（以及列表单子）的递归结构中，每次执行 `bindFree(m, f)` 都必须从头遍历 `m` 的所有外层构造子直到叶子 `Pure`。当程序按左结合方式做 $n$ 次嵌套绑定 $(\cdots((m_1 \gg\!= f_1) \gg\!= f_2) \cdots) \gg\!= f_n$ 时，第 $i$ 步会重新遍历前面已构造的长度为 $i-1$ 的链，总代价为 $\sum_{i=1}^n (i-1) = \Theta(n^2)$。
 - 按定义 8.13，余稠密单子 $\mathrm{Codensity}\,M = \operatorname{Ran}_M M$ 由端公式表示为
   
 $$
@@ -2876,7 +2885,7 @@ $$
 
 取变量 $u \colon [A \to B] \times A$。依据定义 9.5(2) 的项形成规则：由投影规则得 $\pi_1 u \colon [A \to B]$ 与 $\pi_2 u \colon A$；再由函数应用规则得项 $(\pi_1 u)\,(\pi_2 u) \colon B$，且其自由变量集仅为 $\{u\}$。故等价类 $\operatorname{ev}_{A,B} \coloneqq [(\pi_1 u)\,(\pi_2 u)]$ 是语法范畴 $\mathcal{C}(\mathcal{L})$ 中从 $[A \to B] \times A$ 到 $B$ 的合法态射。
 
-下面验证其与反柯里化映射 $\Gamma$ 一致：在 $\mathcal{C}(\mathcal{L})$ 中，对任意态射 $[\psi(z)] \colon C \to [A \to B]$（变量 $z \colon C$）与 $\mathrm{id}_A = [x]$（变量 $x \colon A$），它们的积态射 $[\psi(z)] \times \mathrm{id}_A \colon C \times A \to [A \to B] \times A$（以 $u \colon C \times A$ 为自由变量）由项 $[(\psi(\pi_1 u), \pi_2 u)]$ 表示——事实上由 $(\times\text{-}\beta)$ 易验 $[\pi_1(\psi(\pi_1 u), \pi_2 u)] = [\psi(\pi_1 u)] = [\psi(z)] \circ [\pi_1 u]$ 且 $[\pi_2(\psi(\pi_1 u), \pi_2 u)] = [\pi_2 u] = \mathrm{id}_A \circ [\pi_2 u]$。将其与 $\operatorname{ev}_{A,B} = [(\pi_1 w)\,(\pi_2 w)]$（借 $(\alpha)$-重命名将自由变量写作 $w \colon [A \to B] \times A$）复合，即作替换 $w \mapsto (\psi(\pi_1 u), \pi_2 u)$：
+下面验证其与反柯里化映射 $\Gamma$ 一致：在 $\mathcal{C}(\mathcal{L})$ 中，对任意态射 $[\psi(z)] \colon C \to [A \to B]$（变量 $z \colon C$）与 $\mathrm{id}_A = [x]$（变量 $x \colon A$），它们的积态射 $[\psi(z)] \times \mathrm{id}_A \colon C \times A \to [A \to B] \times A$（以 $u \colon C \times A$ 为自由变量）由项 $[(\psi(\pi_1 u), \pi_2 u)]$ 表示——事实上由 $(\times\text{-}\beta)$ 易验 $[\pi_1(\psi(\pi_1 u), \pi_2 u)] = [\psi(\pi_1 u)] = [\psi(z)] \circ [\pi_1 u]$ 且 $[\pi_2(\psi(\pi_1 u), \pi_2 u)] = [\pi_2 u] = \mathrm{id}_A \circ [\pi_2 u]$。将其与 $\operatorname{ev}_{A,B} = [(\pi_1 w)\,(\pi_2 w)]$（将上下文中的变量统一记为 $w \colon [A \to B] \times A$）复合，即作替换 $w \mapsto (\psi(\pi_1 u), \pi_2 u)$：
 
 $$
 \begin{aligned}
@@ -3108,8 +3117,7 @@ deMorganProd (Right notB) (_, b) = notB b
 -- 3. $\neg\neg(A \vee \neg A)$: 双重否定下的排中律!
 doubleNegLEM :: Not (Not (Either a (Not a)))
 doubleNegLEM refuteLEM =
-  let notA :: Not a
-      notA a = refuteLEM (Left a)
+  let notA a = refuteLEM (Left a)
   in refuteLEM (Right notA)
 ```
 
@@ -3726,7 +3734,7 @@ Indiscrete (35pts): adj=true, tNeg=true, bool=true
 Sierpinski (35pts): adj=true, tNeg=true, bool=false
 ```
 
-**运行结果分析**：全部七组测试的伴随律与三重否定恒等式均返回 `true`。其中**离散拓扑**与**平庸拓扑**（包括 32 点与 35 点平庸拓扑）均返回 `bool=true`，因为每个开集同时也是闭集；而 **Sierpiński 拓扑**、**三开集链**与 35 点非布尔拓扑均返回 `bool=false`，因为存在非闭开集使排中律与双重否定消去律同时失效。借助 `bigint` 位掩码，程序对任意大小的有限集合均不会遭遇有符号 32 位截断错误。一般地，有限拓扑 $\mathrm{Open}(X)$ 为布尔代数当且仅当其中所有开集皆为闭开集，即底层空间是若干平庸连通分支的不交并。
+**运行结果分析**：全部七组测试的伴随律与三重否定恒等式均返回 `true`。其中**离散拓扑**与**平庸拓扑**（包括 32 点与 35 点平庸拓扑）均返回 `bool=true`，因为每个开集同时也是闭集；而 **Sierpiński 拓扑**、**四开集链**与 35 点非布尔拓扑均返回 `bool=false`，因为存在非闭开集使排中律与双重否定消去律同时失效。借助 `bigint` 位掩码，程序对任意大小的有限集合均不会遭遇有符号 32 位截断错误。一般地，有限拓扑 $\mathrm{Open}(X)$ 为布尔代数当且仅当其中所有开集皆为闭开集，即底层空间是若干平庸连通分支的不交并。
 
 ## 第 12 章
 
@@ -5063,7 +5071,7 @@ e_1 = \begin{pmatrix} 0 & I_2 \\ -I_2 & 0 \end{pmatrix}, \qquad
   e_2 = \begin{pmatrix} 0 & J \\ J & 0 \end{pmatrix}.
 $$
 
-易见 $e_1^2 = e_2^2 = -I_4$，且 $e_1 e_2 = \operatorname{diag}(J, -J) = -e_2 e_1$（另外，在实域 $\mathbb{R}$ 上 $(e_1 e_2)^2 = -I_4$ 的特征值必成共轭对 $\pm i$，故其偶、奇两块的普通迹均为 $0$，从而 $\operatorname{str}(e_1 e_2) = 0$）。在 `SuperMap` 引擎中编程验证全部关系及定理 13.11 的超互换律：
+易见 $e_1^2 = e_2^2 = -I_4$，且 $e_1 e_2 = \operatorname{diag}(J, -J) = -e_2 e_1$（偶、奇两块 $J$ 与 $-J$ 的对角元全为 $0$，从而 $\operatorname{str}(e_1 e_2) = 0$）。在 `SuperMap` 引擎中编程验证全部关系及定理 13.11 的超互换律：
 
 ```typescript
 interface SuperMap {
@@ -5218,7 +5226,7 @@ introLeft :: f a -> Day Identity f a
 introLeft fa = Day (Identity ()) fa (\_ a -> a)
 
 -- 验证结果:
--- pureFromDay a == ZipList (repeat a)
+-- take 3 (getZip (pureFromDay 7)) == [7, 7, 7]
 -- apFromDay (ZipList fs) (ZipList xs) == ZipList (zipWith id fs xs)
 -- apFromDay (ZipList [(+1), (*10), (+100)]) (ZipList [2, 3, 4])
 --   == ZipList [3, 30, 104]
@@ -5788,7 +5796,9 @@ for (let d0 = 0; d0 < 4; d0++) {
     }
   }
 }
-// [d.fn(0), d.fn(1), d.fn(2)] === [2, 0, 3], liftCount === 1
+if ([0, 1, 2].map(d.fn).join(",") !== "2,0,3" || liftCount !== 1) {
+  throw new Error("Lift failed");
+}
 
 // 2. 链 Xn = 0..n 模去 x 与 x+2 尾映射的过滤余极限 (N = 4)
 const N = 4;
@@ -6531,7 +6541,7 @@ const alarm: Moore<number, number, string> = {
 };
 const pipe3 = seriesMoore(seriesMoore(clamp, accum), alarm);
 const out = runMoore(pipe3, [[0, 0], 0], [4, 15, 3, 2, 1]);
-// out === ["OK", "OK", "OK", "OK", "HIGH"] (精确 3 拍 Moore 延迟)
+if (out.join(",") !== "OK,OK,OK,OK,HIGH") throw new Error("Delay");
 
 // 2. 验证 composeDepLens 满足严格结合律与左右单位律
 const f: DepLens<number, number, string, number> = {
@@ -6569,7 +6579,7 @@ for (let i = 0; i < 10; i++) {
 }
 ```
 
-**运行结果分析**：输入 `[4, 15, 3, 2, 1]` 经 `clamp` 限幅为 $4, 10, \dots$，第 2 拍末累加器达 $14 \ge 10$，经 3 级 Moore 寄存器在第 4 拍输出 `"HIGH"`，全序列为 `["OK", "OK", "OK", "OK", "HIGH"]`；全部 $10 \times 10 = 100$ 组 $(i, d)$ 测试均无异常通过，验证了 $\mathbf{Poly}$ 中依值透镜复合的严格结合律与左右单位律。
+**运行结果分析**：输入 `[4, 15, 3, 2, 1]` 经 `clamp` 限幅为 $4, 10, \dots$，第 3 拍末累加器达 $14 \ge 10$，第 4 拍末报警器读入该值，第 5 拍输出 `"HIGH"`，全序列为 `["OK", "OK", "OK", "OK", "HIGH"]`；全部 $10 \times 10 = 100$ 组 $(i, d)$ 测试均无异常通过，与习题 15.5 所证透镜复合的结合律与左右单位律一致。
 
 ## 第 16 章
 
@@ -8472,7 +8482,7 @@ for (const [name, C] of [
 **(2)Haskell 中仅用 `elimJ` 实现 `cong` 及函子性／输运复合律断言：**
 
 ```haskell
-{-# LANGUAGE GADTs, RankNTypes #-}
+{-# LANGUAGE GADTs, RankNTypes, KindSignatures, FlexibleContexts #-}
 import Data.Proxy (Proxy(..))
 
 -- 等式类型、路径归纳、输运与路径串联 (续本章定义)
@@ -8500,10 +8510,10 @@ congAs :: Proxy f -> Id a b -> Id (f a) (f b)
 congAs _ = cong
 
 -- 函子性断言: 保恒等路径与保串联
-lawCongId :: Proxy f -> Id a a -> Bool
+lawCongId :: Proxy (f :: * -> *) -> Id a a -> Bool
 lawCongId pf p = congAs pf (asTypeOf Refl p) == Refl
 
-lawCongComp :: Proxy f -> Id a b -> Id b c -> Bool
+lawCongComp :: Proxy (f :: * -> *) -> Id a b -> Id b c -> Bool
 lawCongComp pf p q =
   congAs pf (concatP p q)
     == concatP (congAs pf p) (congAs pf q)

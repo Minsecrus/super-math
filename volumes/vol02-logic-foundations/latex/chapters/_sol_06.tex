@@ -25,7 +25,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-4}]
-  记 $\mathrm{fr}(X)\coloneqq\overline{X}\setminus X$（拓扑闭包减去自身）。首先用 $n=1$ 完整验证：在 $o$-极小结构中，非空 $X\subseteq M$ 写为有限个点 $\{p_1,\dots,p_r\}$ 与开区间 $(a_1,b_1),\dots,(a_s,b_s)$ 之并。若 $s=0$（$\dim X=0$），$X$ 为有限集，在 Hausdorff 序拓扑下已闭，故 $\overline{X}\setminus X=\emptyset$，维数为 $-1 < 0$。若 $s\ge 1$（$\dim X=1$），闭区间端点的并集含于有限集合 $\{a_j, b_j\}_{j=1}^s$ 内，故 $\overline{X}\setminus X$ 为有限集，维数为 $0 < 1$。
+  记 $\mathrm{fr}(X)\coloneqq\overline{X}\setminus X$（拓扑闭包减去自身）。首先用 $n=1$ 完整验证：在 $o$-极小结构中，非空 $X\subseteq M$ 写为有限个点 $\{p_1,\dots,p_r\}$ 与开区间 $(a_1,b_1),\dots,(a_s,b_s)$ 之并。若 $s=0$（$\dim X=0$），$X$ 为有限集，在 Hausdorff 序拓扑下已闭，故 $\overline{X}\setminus X=\emptyset$，维数为 $-1 < 0$。若 $s\ge 1$（$\dim X=1$），闭区间端点的并集含于有限集合 $\{a_j, b_j\}_{j=1}^s$ 内，故 $\overline{X}\setminus X$ 为有限集，维数至多为 $0 < 1$。
 
   设 $n\ge 2$ 且结论对 $n-1$ 成立。对 $Y\subseteq M^n$ 与 $t\in M$，记 $Y$ 中第 $i$ 坐标等于 $t$ 的纤维为 $Y_t\subseteq M^{n-1}$。
 
@@ -47,51 +47,24 @@
   \[
     \mathbb{M}\models \varphi(g_S, \vec{b}_i) \iff i\notin S \qquad (\forall S\subseteq\{1,\dots,n\},\;\forall i\in\{1,\dots,n\}).
   \]
-  这意味着固定公式 $\psi(\vec{y}, x) \coloneqq \neg\varphi(x, \vec{y})$ 能够在任意大尺寸 $n$ 上打碎 $\{\vec{b}_1,\dots,\vec{b}_n\}$，即具有独立性质 IP；取前缀集 $S_k=\{1,\dots,k\}$ 得 $\varphi(g_{S_k}, \vec{b}_i) \iff k < i$，再由紧致性即得序性质 OP。这与背景理论 $T$ 的稳定性直接矛盾。故必存在统一上界 $n$，且 $n$ 不超过 $\psi$ 的 VC 维；这一论证只用到 $T$ 具有 NIP。
+  这意味着固定公式 $\psi(\vec{y}, x) \coloneqq \neg\varphi(x, \vec{y})$ 能够在任意大尺寸 $n$ 上打碎 $\{\vec{b}_1,\dots,\vec{b}_n\}$，即具有独立性质 IP；取前缀集 $S_k=\{1,\dots,k\}$ 得 $\varphi(g_{S_k}, \vec{b}_i) \iff k < i$，再由紧致性即得序性质 OP。这与背景理论 $T$ 的稳定性直接矛盾。故必存在统一上界 $n$，可取 $n=\max\{1,\mathrm{VC}(\psi)\}$；这一论证只用到 $T$ 具有 NIP。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch6-6}]
-  下面纯标准库 Python 脚本在高度界 $H\in\{10, 50, 200\}$ 下精确枚举既约有理数 $x=p/q$（$0\le p\le H,\; 1\le q\le H$），统计超越指数曲线 $y=e^x$ 与代数抛物线 $y=x^2$ 上同样满足有理高度 $\le H$ 的有理点个数。
+  设 $x=p/q$ 为既约分数，$q>0$。因 $p^2$ 与 $q^2$ 互素，抛物线上点 $(x,x^2)$ 的高度为 $\max(|p|,q)^2$。令 $B\coloneqq\lfloor\sqrt H\rfloor$，只需枚举 $-B\le p\le B$、$1\le q\le B$ 的互素对。对指数曲线，由 Lindemann--Weierstrass 定理，非零有理数 $x$ 的指数 $e^x$ 是超越数，故唯一有理点为 $(0,1)$，高度为 $1$。
 \begin{pythoncode}
-import math
-
-def reduced_rationals_pos(H):
-    rats = [(0, 1)]
-    for q in range(1, H + 1):
-        for p in range(1, H + 1):
-            if math.gcd(p, q) == 1:
-                rats.append((p, q))
-    return rats
+from math import gcd, isqrt
 
 def count_points(H):
-    import bisect
-    rats = reduced_rationals_pos(H)
-    # 精确检验 y = x squared (约分后分子分母 <= H)
-    alg_cnt = 1  # (0, 0)
-    for p, q in rats:
-        if p == 0: continue
-        if p * p <= H and q * q <= H:
-            alg_cnt += 1
-    # 排序有理值并以二分查找检验 y = exp(x) 是否接近高度 <= H 有理点
-    rat_vals = sorted((r / s, r, s) for r, s in rats)
-    keys = [t[0] for t in rat_vals]
-    exp_pts = []
-    for p, q in rats:
-        val = math.exp(p / q)
-        if val > H + 1e-9:
-            continue
-        if p == 0:
-            exp_pts.append((0, 1, 1, 1))
-        else:
-            idx = bisect.bisect_left(keys, val)
-            for j in (idx - 1, idx):
-                if 0 <= j < len(rat_vals) and abs(val - rat_vals[j][0]) < 1e-12:
-                    exp_pts.append((p, q, rat_vals[j][1], rat_vals[j][2]))
-    return alg_cnt, len(exp_pts), exp_pts
+    B = isqrt(H)
+    parabola = sum(gcd(p, q) == 1
+                   for q in range(1, B + 1)
+                   for p in range(-B, B + 1))
+    exponential = int(H >= 1)
+    return parabola, exponential
 
 for H in (10, 50, 200):
-    alg_c, exp_c, pts = count_points(H)
-    print(f"H={H:3d}: parabola y=x^2 pts={alg_c:4d}, exp curve y=e^x pts={exp_c} {pts}")
+    print(H, *count_points(H))
 \end{pythoncode}
-  运行结果显示：抛物线 $y=x^2$ 在 $H=10, 50, 200$ 上的有理点数从数个迅速增至百余个（按 $\Theta(H)$ 多项式增长），而超越曲线 $y=e^x$ 在全部测试高度下仅命中唯一平凡有理点 $(0, 1)$（事实上由 Lindemann--Weierstrass 定理，对一切非零有理数 $x$，$e^x$ 皆为超越数），鲜明印证了 Pila--Wilkie 定理对超越部分有理点稀疏性的刻画。
+  当 $H=10,50,200$ 时，抛物线上的有理点数依次为 $15,71,255$，指数曲线上均为 $1$。由互素整数对的渐近密度 $6/\pi^2$，抛物线上的点数渐近于 $12H/\pi^2$。整条抛物线都属于代数部分，因而这种线性增长与 Pila--Wilkie 定理相容。
 \end{solution}

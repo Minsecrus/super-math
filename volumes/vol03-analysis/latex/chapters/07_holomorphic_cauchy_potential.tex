@@ -4,7 +4,7 @@
 \chapter{全纯刚性、Cauchy 积分、留数与调和位势}\label{ch:7}
 
 \begin{intuition}[一维复可微为何蕴含解析刚性？]
-  在实分析中，正则性是逐级递进的：存在处处 $C^1$ 却处处不 $C^2$ 的函数，也存在紧支光滑函数 $C_c^\infty(\R)$，这意味着实光滑函数在局部区间上的取值对外部几乎没有约束。然而在复平面 $\C$ 上，情形截然不同：只要一个函数在开集上\textbf{一次复可微}，它便自动无穷次可微、在任意内圆盘上展为收敛幂级数，且由任意带聚点的子集唯一决定全局。
+  在实分析中，正则性是逐级递进的：存在处处 $C^1$ 却处处不 $C^2$ 的函数，也存在紧支光滑函数 $C_c^\infty(\R)$，这意味着实光滑函数在局部区间上的取值对外部几乎没有约束。然而在复平面 $\C$ 上，情形截然不同：只要一个函数在开集上\textbf{一次复可微}，它便自动无穷次可微、在任意内圆盘上展为收敛幂级数，在每个连通分支上，只要给出它在分支内有聚点的子集上的值，就唯一确定它在该分支上的值。
 
   这种\textbf{全纯刚性}（holomorphic rigidity）源自复数乘法的几何约束：作为 $\R^2 \to \R^2$ 的映射，复可微迫使其 $2\times 2$ 实 Jacobian 矩阵落入“伸缩复合旋转”的二维共形子空间（Cauchy--Riemann 方程），使 $\partial_{\bar{z}} f = 0$ 成为一阶椭圆偏微分方程组，实部与虚部均满足 Laplace 方程 $\Delta u = \Delta v = 0$。本章从 Wirtinger 算子与 Goursat 引理出发，建立 Cauchy 积分理论、留数与 Rouch\'e 零点计数理论，并贯通 Riemann 共形映射定理与调和位势论。
 \end{intuition}
@@ -136,7 +136,7 @@
     &= \left|\frac{1}{h}\int_{[z,z+h]} [f(\zeta)-f(z)]\,\dd\zeta\right| \\
     &\le \sup_{\zeta\in[z,z+h]} |f(\zeta) - f(z)| \xrightarrow{h\to 0} 0.
   \end{align*}
-  故 $F' = f$，由微积分基本定理沿任意闭路积分 $\oint_\gamma f\,\dd z = 0$。对于一般区域的同伦 $H : [0,1]^2 \to \Omega$，由紧致性存在 Lebesgue 数 $\delta > 0$ 将 $[0,1]^2$ 剖分为网格小矩形，使每个小矩形之像落入 $\Omega$ 内某个圆盘（星形域），相邻小矩形公共边积分抵消即得 $\oint_{\gamma_0} f\,\dd z = \oint_{\gamma_1} f\,\dd z$。
+  故 $F' = f$，由微积分基本定理沿任意闭路积分 $\oint_\gamma f\,\dd z = 0$。对于一般区域的同伦 $H : [0,1]^2 \to \Omega$，由紧致性存在 Lebesgue 数 $\delta > 0$ 将 $[0,1]^2$ 剖分为网格小矩形，使每个小矩形之像落入 $\Omega$ 内某个圆盘（星形域）。用各盘内原函数的端点差给网格边赋值，两盘相交时原函数在交集上只差常数，故公共边的贡献抵消。边界上的分段光滑路径按原函数计算，即得 $\oint_{\gamma_0} f\,\dd z = \oint_{\gamma_1} f\,\dd z$。
 
   (2) 固定 $z \in D_R(z_0)$，令 $g(\zeta) = \frac{f(\zeta) - f(z)}{\zeta - z}$（$\zeta \neq z$）并补定义 $g(z) = f'(z)$。$g$ 在 $\Omega$ 上连续且在去心区域 $\Omega \setminus \{z\}$ 上全纯。任取 $\varepsilon > 0$ 使 $\overline{D_\varepsilon(z)} \subset D_R(z_0)$，沿从 $z$ 出发的射线在 $\Omega \setminus \{z\}$ 中将边界圆 $|\zeta - z_0| = R$ 同伦变形至小圆 $|\zeta - z| = \varepsilon$，再由 $g$ 有界知
   \begin{align*}
@@ -333,7 +333,7 @@
 \begin{proof}
   (1) 任取 $z_0 \in \Omega$，记 $w_0 = f(z_0)$。因 $f$ 非常数，由唯一性定理存在闭盘 $\overline{D_r(z_0)} \subset \Omega$ 使 $f(z) - w_0$ 在圆周 $C = \partial D_r(z_0)$ 上处处非零，设 $\delta = \min_{z\in C} |f(z) - w_0| > 0$。对任意 $w \in D_\delta(w_0)$，在 $C$ 上有 $|w_0 - w| < \delta \le |f(z) - w_0|$。由 Rouch\'e 定理，$f(z) - w = [f(z) - w_0] + (w_0 - w)$ 在 $D_r(z_0)$ 内的零点个数等于 $Z(f - w_0, C) \ge 1$，故 $w \in f(D_r(z_0)) \subseteq f(\Omega)$，即 $D_\delta(w_0) \subseteq f(\Omega)$。
 
-  (2) 若 $|f|$ 在某内点 $z_0$ 达到局部极大值，则 $f(z_0)$ 不可能拥有全落入 $f(\Omega)$ 的开圆盘邻域（否则沿径向外移模长严格增大），与 (1) 矛盾。有界闭集上最大值必在边界取到随之立得。
+  (2) 若 $|f|$ 在 $z_0$ 达到局部极大值，取小圆盘 $D$ 使 $|f(z)|\le |f(z_0)|$ 于 $D$ 上成立。由唯一性定理，$f$ 在 $D$ 上非常数。由 (1)，$f(D)$ 含 $f(z_0)$ 的开邻域，因而含模更大的点，矛盾。有界情形的边界结论随即成立。
 \end{proof}
 
 单位圆盘 $\mathbb{D} \coloneqq \{z \in \C \mid |z| < 1\}$ 上的有界全纯自映射具有显著的度量刚性。
@@ -434,12 +434,12 @@
     \item \textbf{归一化}：由级数展开逐项积分得 $\frac{1}{2\pi}\int_{-\pi}^\pi P_r(\theta)\,\dd\theta = 1$；
     \item \textbf{质量集中}：对任意固定 $\delta \in (0, \pi)$，当 $\delta \le |\theta| \le \pi$ 时 $1 - 2r\cos\theta + r^2 \ge 1 - 2r\cos\delta + r^2 \ge 4r\sin^2(\delta/2)$，故 $\sup_{\delta \le |\theta| \le \pi} P_r(\theta) \le \frac{1-r^2}{4r\sin^2(\delta/2)} \xrightarrow{r \to 1^-} 0$。
   \end{itemize}
-  现固定边界点 $e^{i\theta_0}$ 与 $\varepsilon > 0$。由 $h$ 连续取 $\delta > 0$ 使 $|\varphi - \theta_0| < 2\delta \Rightarrow |h(\varphi) - h(\theta_0)| < \varepsilon/2$。当 $|\theta - \theta_0| < \delta$ 时，将误差拆为 $|\varphi - \theta| < \delta$ 与 $|\varphi - \theta| \ge \delta$ 两段：
+  以下角度差均按模 $2\pi$ 取绝对值最小的代表。固定边界点 $e^{i\theta_0}$ 与 $\varepsilon > 0$。由 $h$ 连续取 $\delta > 0$ 使 $|\varphi - \theta_0| < 2\delta \Rightarrow |h(\varphi) - h(\theta_0)| < \varepsilon/2$。当 $|\theta - \theta_0| < \delta$ 时，将误差拆为 $|\varphi - \theta| < \delta$ 与 $|\varphi - \theta| \ge \delta$ 两段：
   \begin{align*}
     |u(r e^{i\theta}) - h(\theta_0)|
     &\le \frac{1}{2\pi}\int_{|\varphi-\theta|<\delta} P_r(\theta-\varphi)|h(\varphi)-h(\theta_0)|\,\dd\varphi \\
     &\quad + \frac{1}{2\pi}\int_{|\varphi-\theta|\ge\delta} P_r(\theta-\varphi)\cdot 2\|h\|_\infty\,\dd\varphi \\
-    &\le \frac{\varepsilon}{2} + 2\|h\|_\infty \sup_{|\psi|\ge\delta} P_r(\psi) < \varepsilon
+    &\le \frac{\varepsilon}{2} + 2\|h\|_\infty \sup_{\delta\le |\psi|\le\pi} P_r(\psi) < \varepsilon
   \end{align*}
   （只要 $r$ 足够接近 $1$）。故 $u(r e^{i\theta}) \to h(\theta_0)$，边界连续性证毕。
 
@@ -454,7 +454,7 @@ Harnack 不等式有直接而深刻的应用：若 $u \ge 0$ 在全平面 $\C$ �
   \mathcal{P}_h \coloneqq \Bigl\{v \text{ 次调和于 } \Omega \;\Big|\; \\
   \limsup_{z \to \zeta} v(z) \le h(\zeta),\; \forall \zeta \in \partial\Omega\Bigr\},
 \end{multline*}
-并取逐点上包络 $u(z) \coloneqq \sup_{v \in \mathcal{P}_h} v(z)$。由于两个次调和函数取逐点极大 $\max(v_1, v_2)$ 仍次调和，且在任意内圆盘 $D$ 内用 Poisson 核将 $v$ 替换为边界值相同的调和函数（\textbf{Poisson 修正}）只增不减并留在 $\mathcal{P}_h$ 内，结合 Harnack 原理可严格证明\textbf{上包络 $u$ 必在 $\Omega$ 内部调和}。而 $u$ 在边界点 $\zeta_0 \in \partial\Omega$ 能否连续取到 $h(\zeta_0)$，精确取决于 $\zeta_0$ 处是否存在局部\textbf{障碍函数}（barrier）（局部正调和函数且在 $\zeta_0$ 趋于 $0$；例如任意满足外锥条件的光滑或分片光滑边界点皆存在障碍函数）。
+并取逐点上包络 $u(z) \coloneqq \sup_{v \in \mathcal{P}_h} v(z)$。由于两个次调和函数取逐点极大 $\max(v_1, v_2)$ 仍次调和，且在任意内圆盘 $D$ 内用 Poisson 核将 $v$ 替换为边界值相同的调和函数（\textbf{Poisson 修正}）只增不减并留在 $\mathcal{P}_h$ 内，结合 Harnack 原理可严格证明\textbf{上包络 $u$ 必在 $\Omega$ 内部调和}。而边界点 $\zeta_0 \in \partial\Omega$ 是否对所有连续边值 $h$ 都有 $\lim_{z\to\zeta_0}u(z)=h(\zeta_0)$，精确取决于 $\zeta_0$ 处是否存在局部\textbf{障碍函数}（barrier）（局部正调和函数且在 $\zeta_0$ 趋于 $0$；例如任意满足外锥条件的光滑或分片光滑边界点皆存在障碍函数）。
 
 \begin{pitfall}[去心圆盘的 Dirichlet 不可解反例：孤立边界点无障碍函数]
   考察去心单位圆盘 $\Omega = \mathbb{D} \setminus \{0\}$，其拓扑边界为 $\partial\Omega = \partial\mathbb{D} \cup \{0\}$。指定连续边界数据 $h(e^{i\theta}) \equiv 0$ 与 $h(0) = 1$。尽管 $\Omega$ 有界且 $h$ 在 $\partial\Omega$ 连续，该 Dirichlet 问题却\textbf{不存在经典解}。原因在于：对任意 $\varepsilon > 0$，函数 $w_\varepsilon(z) = -\varepsilon\ln|z|$ 在 $\Omega$ 内调和，在 $|z|=1$ 为 $0$ 而在 $z\to 0$ 趋于 $+\infty$。若存在有界调和解 $u$ 满足 $u|_{\partial\mathbb{D}} = 0$，极值原理给出 $|u(z)| \le -\varepsilon\ln|z|$；令 $\varepsilon \to 0^+$ 迫使 $u \equiv 0$，故无法在原点连续取到 $1$（孤立边界点对数容量为零，无法构造障碍函数）。
@@ -567,5 +567,5 @@ if __name__ == "__main__":
     （提示：先对有理数 $p/q \in \Q$ 考察辅助全纯函数 $z^p f(z)^q$ 并应用圆环最大模原理，再由有理数稠密性过渡到实数指数；可比较第~6 章 Riesz--Thorin 插值中的 Hadamard 三线引理）。
 
   \item \codeex
-    编写 Python 脚本完成两项复分析数值实验：(a) 针对方程 $f(z) = e^z - 3z^2 = 0$，先用 Rouch\'e 定理说明其在 $|z| < 1$ 内恰有 $2$ 个零点，再沿 $|z|=1$ 用梯形公式计算零点数 $N$ 与零点幂和 $S_k = \frac{1}{2\pi i}\oint_{|z|=1} z^k \frac{f'(z)}{f(z)}\,\dd z$（$k=1,2$），由 Newton 恒等式直接还原二次方程并求出两个精确零点，检验残差 $|f(z_j)|$（Delves--Lyness 围道求根法）；(b) 对不连续阶跃边值 $h(\varphi) = \mathbf{1}_{(0,\pi)}(\varphi)$，用 $M=512$ 节点 Poisson 核计算 $r = 0.5, 0.9, 0.99$ 处的调和延拓，与精确解析解 $u(re^{i\theta}) = \frac{1}{2} + \frac{1}{\pi}\arctan\bigl(\frac{2r\sin\theta}{1-r^2}\bigr)$ 比对并观察近边界层误差增长。
+    编写 Python 脚本完成两项复分析数值实验：(a) 针对方程 $f(z) = e^z - 3z^2 = 0$，先用 Rouch\'e 定理说明其在 $|z| < 1$ 内恰有 $2$ 个零点，再沿 $|z|=1$ 用梯形公式计算零点数 $N$ 与零点幂和 $S_k = \frac{1}{2\pi i}\oint_{|z|=1} z^k \frac{f'(z)}{f(z)}\,\dd z$（$k=1,2$），由 Newton 恒等式直接还原二次方程并求出两个零点的数值近似，检验残差 $|f(z_j)|$（Delves--Lyness 围道求根法）；(b) 对不连续阶跃边值 $h(\varphi) = \mathbf{1}_{(0,\pi)}(\varphi)$，用 $M=512$ 节点 Poisson 核计算 $r = 0.5, 0.9, 0.99$ 处的调和延拓，与精确解析解 $u(re^{i\theta}) = \frac{1}{2} + \frac{1}{\pi}\arctan\bigl(\frac{2r\sin\theta}{1-r^2}\bigr)$ 比对并观察近边界层误差增长。
 \end{exercises}

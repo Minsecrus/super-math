@@ -5,7 +5,7 @@
 >
 > 由此自然引出两类贯通现代几何与控制论的核心问题：第一，两股流 $\Phi_t^X$ 与 $\Phi_s^Y$ 何时可交换？答案精确落于 Lie 括号 $[X,Y]$ 是否为零。第二，若每点仅允许沿切空间的 $k$ 维子空间 $\mathcal{D}_p\subset T_pM$ 移动（例如无滑移滚动的独轮车或平行泊车），质点的全部可达位置是被锁死在某个 $k$ 维子流形上，还是能借助不同方向的来回切换“扭出”缺失维度从而抵达整个空间？*Frobenius 可积性定理*以对合条件 $[\Gamma(\mathcal{D}),\Gamma(\mathcal{D})]\subseteq\Gamma(\mathcal{D})$ 划定了可积与非完整运动的精确分界线。
 >
-> 在四大试水标本上，这一分化一目了然：$S^1$ 与 $T^2$ 拥有处处线性无关且两两对易的全局坐标向量场 $\partial_\theta,\partial_\phi$，其流生成完整的环面平移群；而 $S^2$ 上绕三根坐标轴旋转的向量场满足非交换的 ${\mathfrak{so}}(3)$ 对易关系，彼此无法同时拉直为坐标网；在 ${\mathbb{R}}^3$ 中，处处光滑的接触平面场 $\ker(\mathrm{d} z - x\,\mathrm{d} y)$ 更是不存在任何二维积分子流形。
+> 在四大试水标本上，这一分化一目了然：$S^1$ 上的 $\partial_\theta$ 生成圆周旋转，$T^2$ 上的 $\partial_\theta,\partial_\phi$ 处处线性无关且彼此对易，其流生成环面平移群；而 $S^2$ 上绕三根坐标轴旋转的向量场满足非交换的 ${\mathfrak{so}}(3)$ 对易关系，彼此无法同时拉直为坐标网；在 ${\mathbb{R}}^3$ 中，处处光滑的接触平面场 $\ker(\mathrm{d} z - x\,\mathrm{d} y)$ 更是不存在任何二维积分子流形。
 
 ## 2.1 单参数微分同胚流、Lie 括号与李代数结构
 
@@ -37,7 +37,7 @@
 
 为验证 $\mathcal{D}$ 开且 $\Phi$ 光滑，对 $(t_0,p_0)\in\mathcal{D}$（不妨设 $t_0>0$），紧弧段 $\gamma_{p_0}([0,t_0])$ 可被有限个具有局部流的开集 $V_1,\dots,V_m$ 覆盖。选取分割 $0=s_0<s_1<\cdots<s_m=t_0$ 使 $\gamma_{p_0}([s_{k-1},s_k])\subseteq V_k$ 且 $s_k-s_{k-1}<\varepsilon_k$。将有限个光滑局部流 $\Phi_{s_k-s_{k-1}}^{(k)}$ 依次复合即知 $\Phi$ 在 $(t_0,p_0)$ 的某乘积邻域上定义良好且光滑。对于群律，固定 $s$，曲线 $t\mapsto\Phi_t(\Phi_s(p))$ 与 $t\mapsto\Phi_{t+s}(p)$ 皆为 $X$ 过点 $\Phi_s(p)$ 的积分曲线，由唯一性即相等；特别地 $\Phi_{-t}\circ\Phi_t=\mathrm{id}$ 给出局部微分同胚性。
 
-(2) 设 $\operatorname{supp} X = K$ 紧致（当 $M$ 紧时 $K=M$）。在 $M\setminus K$ 上 $X\equiv 0$，积分曲线恒定，全局存在。对每点 $p\in K$，存在开邻域 $U_p$ 与 $\varepsilon_p>0$ 使 $(-\varepsilon_p,\varepsilon_p)\times U_p\subseteq\mathcal{D}$。由 $K$ 的紧致性取有限子覆盖 $U_{p_1},\dots,U_{p_r}$，令 $\varepsilon=\min(\varepsilon_{p_1},\dots,\varepsilon_{p_r})>0$。于是 $(-\varepsilon,\varepsilon)\times M\subseteq\mathcal{D}$。
+(2) 取紧集 $K$ 包含 $\operatorname{supp} X$（当 $M$ 紧时可取 $K=M$）。在 $M\setminus K$ 上 $X\equiv 0$，积分曲线恒定，全局存在。对每点 $p\in K$，存在开邻域 $U_p$ 与 $\varepsilon_p>0$ 使 $(-\varepsilon_p,\varepsilon_p)\times U_p\subseteq\mathcal{D}$。由 $K$ 的紧致性取有限子覆盖 $U_{p_1},\dots,U_{p_r}$，令 $\varepsilon=\min(\varepsilon_{p_1},\dots,\varepsilon_{p_r})>0$。于是 $(-\varepsilon,\varepsilon)\times M\subseteq\mathcal{D}$。
 
 对任意 $t\in{\mathbb{R}}$，取正整数 $N$ 使 $|t|/N<\varepsilon$，定义 $\widetilde{\Phi}_t \coloneqq (\Phi_{t/N})^N : M\to M$。容易验证当 $|s|/N, |t|/N, |s+t|/N<\varepsilon$ 时，由局部群律 $\Phi_{t/N}\circ\Phi_{s/N}=\Phi_{(t+s)/N}=\Phi_{s/N}\circ\Phi_{t/N}$，两映射可交换，故
 
@@ -489,7 +489,7 @@ $$
 
 (2) 任意将 $g_{\mathcal{D}}$ 延拓为 $M$ 上的整体黎曼度量 $g$（第 4.1 节），则对每条水平曲线有 $|\dot\gamma|_{g_{\mathcal{D}}}=|\dot\gamma|_g$，故 $d_g\le d_{\mathrm{CC}}$，从而流形开集必为 $d_{\mathrm{CC}}$-开集。反之，在上述归纳构造的每一步中，反证论证适用于 $N_d$ 上围绕当前基准点的任意小开邻域，故总可选取任意小的步长参数 $|t_j|,|s_j|$，使 $F(N_n)$ 中每点均可由总长度 $<\varepsilon$ 的水平折线与 $p$ 相连，即 $F(N_n)\subseteq B_{\mathrm{CC}}(p,\varepsilon)$。因此每个 $d_{\mathrm{CC}}$-开球包含 $p$ 的流形开邻域，两种拓扑一致。 $\blacksquare$
 
-需要指出的是，尽管 $d_{\mathrm{CC}}$ 与流形拓扑等价，其度量几何却呈现显著的**各向异性标度**：在海森堡群（$2$ 阶分布，例 2.15）中，沿允许方向移动 $\varepsilon$ 级水平弧长在 $z$ 轴产生 $\varepsilon^2$ 级净位移，故 $d_{\mathrm{CC}}((0,0,0),(0,0,z))\asymp |z|^{1/2}$，导致次黎曼球的体积按 $r^4$ 缩放、Hausdorff 维数为 $4$（严格大于拓扑维数 $3$）。同样地，第 2.4 节的独轮车模型（$2$ 阶括号生成）与习题 2.6 的四维前轮转向汽车（$3$ 阶括号生成 $\{X_1,X_2,[X_1,X_2],[X_1,[X_1,X_2]]\}$ 满秩）均满足 Chow–Rashevskii 条件，这正是任意狭小空间内完成平行泊车的严格存在性保障。
+需要指出的是，尽管 $d_{\mathrm{CC}}$ 与流形拓扑等价，其度量几何却呈现显著的**各向异性标度**：在海森堡群（$2$ 阶分布，例 2.15）中，沿允许方向移动 $\varepsilon$ 级水平弧长在 $z$ 轴产生 $\varepsilon^2$ 级净位移，故 $d_{\mathrm{CC}}((0,0,0),(0,0,z))\asymp |z|^{1/2}$，导致次黎曼球的体积按 $r^4$ 缩放、Hausdorff 维数为 $4$（严格大于拓扑维数 $3$）。同样地，第 2.4 节的独轮车模型（$2$ 阶括号生成）与习题 2.6 的四维前轮转向汽车（$3$ 阶括号生成 $\{X_1,X_2,[X_1,X_2],[X_1,[X_1,X_2]]\}$ 满秩）均满足 Chow–Rashevskii 条件，因而只要起终姿态位于自由构型空间的同一连通开区域，就可在该区域内通过进退和转向完成泊车。
 
 > [!NOTE] 微分几何中的可积性门槛：对合、曲率与规范场
 > Frobenius 定理是微分几何中遇到的第一个“局部可积性障碍”定理，它揭示了一条贯穿全卷的深层主线：

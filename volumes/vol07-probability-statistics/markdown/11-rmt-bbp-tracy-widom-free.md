@@ -33,13 +33,13 @@ p_{n,\beta}(\lambda) = \frac{1}{Z_{n,\beta}}\exp\!\bigl(-\beta\,\mathcal{H}_n(\l
   \mathcal{H}_n(\lambda) \coloneqq \frac{1}{4}\sum_{i=1}^n \lambda_i^2 - \sum_{1\le i < j \le n}\ln|\lambda_j - \lambda_i|.
 $$
 
-这里 $n$ 个特征值如同受限于一维实轴、在二次外势 $\frac{1}{4}x^2$ 中受二维对数库仑排斥力 $-\ln|\lambda_j - \lambda_i|$ 相互作用的带电粒子，而 $\beta$ 扮演逆温度角色。当两特征值靠近（$|\lambda_j - \lambda_i|\to 0$）时，因子 $|\lambda_j - \lambda_i|^\beta$ 强迫密度按 $\beta$ 次幂趋于零，这就是**能级排斥**（level repulsion）。对归一化矩阵 $H_n \coloneqq M_n/\sqrt{n}$，令 $x_i = \lambda_i/\sqrt{n}$，能量按 $O(n^2)$ 标度为 $\beta n^2 \mathcal{E}[\mu_n]$，其中连续位势泛函
+这里 $n$ 个特征值如同受限于一维实轴、在二次外势 $\frac{1}{4}x^2$ 中受二维对数库仑排斥力 $-\ln|\lambda_j - \lambda_i|$ 相互作用的带电粒子，而 $\beta$ 扮演逆温度角色。当两特征值靠近（$|\lambda_j - \lambda_i|\to 0$）时，因子 $|\lambda_j - \lambda_i|^\beta$ 强迫密度按 $\beta$ 次幂趋于零，这就是**能级排斥**（level repulsion）。对归一化矩阵 $H_n \coloneqq M_n/\sqrt{n}$，令 $x_i = \lambda_i/\sqrt{n}$。去掉与构型无关的常数后，$\mathcal H_n/n^2$ 等于在下式中取经验测度 $\mu_n$ 并略去双重积分对角项所得的离散能量。连续极限对应的位势泛函为
 
 $$
 \mathcal{E}[\mu] \coloneqq \frac{1}{4}\int_{\mathbb{R}} x^2\,\mathrm{d}\mu(x) - \frac{1}{2}\iint_{{\mathbb{R}}^2}\ln|x - y|\,\mathrm{d}\mu(x)\,\mathrm{d}\mu(y)
 $$
 
-的唯一极小值点满足 Euler–Lagrange 平衡条件 $\operatorname{p.v.}\int_{\mathbb{R}} \frac{\mathrm{d}\mu(y)}{x-y} = \frac{x}{2}$（$x\in\operatorname{supp}\mu$），恰好唯一确定支集为 $[-2, 2]$ 的 Wigner 半圆律 $\rho_{\mathrm{sc}}(x) = \frac{1}{2\pi}\sqrt{4-x^2}\,\mathbf{1}_{[-2,2]}(x)$（与 $\beta > 0$ 无关）。
+其平衡条件是 $\frac14 x^2-\int\ln|x-y|\,\mathrm{d}\mu(y)$ 在支集上为常数，在支集外不低于此常数。支集内部求导得 $\operatorname{p.v.}\int_{\mathbb{R}} \frac{\mathrm{d}\mu(y)}{x-y} = \frac{x}{2}$。满足上述平衡条件的唯一极小值点是 Wigner 半圆律 $\rho_{\mathrm{sc}}(x) = \frac{1}{2\pi}\sqrt{4-x^2}\,\mathbf{1}_{[-2,2]}(x)$（与 $\beta > 0$ 无关）。
 
 ### 11.1.2 Gaudin–Mehta 方法、Christoffel–Darboux 核与 Fredholm 行列式
 
@@ -81,7 +81,7 @@ $$
 > {\mathbb{P}}\bigl(\lambda_{\max}(M_n) \le t\bigr) = \det\bigl(I - K_n\big|_{[t,\infty)}\bigr), \tag{11.5}
 > $$
 >
->   其中区间 $I\subseteq{\mathbb{R}}$ 上迹类积分算子 $K$ 的 **Fredholm 行列式**（Fredholm determinant）定义为级数展开
+>   其中区间 $I\subseteq{\mathbb{R}}$ 上具有连续核的迹类积分算子 $K$ 的 **Fredholm 行列式**（Fredholm determinant）定义为级数展开
 >
 > $$
 > \det(I - K) \coloneqq 1 + \sum_{m=1}^\infty \frac{(-1)^m}{m!}\int_{I^m}\det\bigl(K(x_i, x_j)\bigr)_{i,j=1}^m\,\mathrm{d} x_1\cdots\mathrm{d} x_m. \tag{11.6}
@@ -216,17 +216,17 @@ $$
 
 ### 11.2.1 尖峰 Wigner 与尖峰 Wishart 模型的三态涨落相变
 
-考虑两类标准有限秩尖峰模型（$r\ge 1$ 固定）：
+考虑两类高斯尖峰模型。固定秩 $r\ge 1$，取 $\theta_1 > \cdots > \theta_r > 0$，各模型中的尖峰方向均为确定性标准正交向量。
 
-1. **尖峰 Wigner 模型**：$M_n \coloneqq H_n + \sum_{i=1}^r \theta_i u_i u_i^*$，其中 $H_n$ 为归一化 $\mathrm{GOE}_n$（$\beta=1$）或 $\mathrm{GUE}_n$（$\beta=2$）（更一般地，方差 $1/n$ 的 Wigner 阵），$u_1,\dots,u_r$ 为标准正交单位向量，$\theta_1 > \cdots > \theta_r > 0$。
-2. **尖峰 Wishart 模型**：$S_n \coloneqq \frac{1}{n}\Sigma^{1/2} Z Z^* \Sigma^{1/2}$，其中 $Z\in{\mathbb{K}}^{p\times n}$（${\mathbb{K}} = {\mathbb{R}}$ 对应 $\beta=1$，${\mathbb{K}} = {\mathbb{C}}$ 对应 $\beta=2$）元素独立同分布、均值 $0$、方差 $1$，总体协方差 $\Sigma = I_p + \sum_{i=1}^r \theta_i v_i v_i^*$（$v_i$ 标准正交，$\theta_1 > \cdots > \theta_r > 0$），且纵横比 $p/n \to \gamma \in (0, \infty)$。
+1. **尖峰 Wigner 模型**中，$M_n \coloneqq H_n + \sum_{i=1}^r \theta_i u_i u_i^*$，其中 $H_n$ 为归一化 $\mathrm{GOE}_n$（$\beta=1$）或 $\mathrm{GUE}_n$（$\beta=2$）。
+2. **尖峰 Wishart 模型**中，$S_n \coloneqq \frac{1}{n}\Sigma^{1/2} Z Z^* \Sigma^{1/2}$，其中 $\Sigma \coloneqq I_p + \sum_{i=1}^r \theta_i v_i v_i^*$，$p=\lfloor\gamma n\rfloor$，$\gamma\in(0,\infty)$ 固定。矩阵 $Z\in{\mathbb{K}}^{p\times n}$ 的元素相互独立。实情形（$\beta=1$）下各元素服从 $\mathcal{N}(0,1)$，复情形（$\beta=2$）下各元素的实部与虚部独立且均服从 $\mathcal{N}(0,1/2)$。
 
 > [!IMPORTANT] 定理 11.6（Baik–Ben Arous–Péché（BBP）相变与三态涨落定律）
-> 在前述有限秩尖峰模型中，尖峰 Wigner 的临界阈值为 $\theta_c \coloneqq 1$（谱边缘 $\lambda_+ = 2$），尖峰 Wishart 的临界阈值为 $\theta_c \coloneqq \sqrt{\gamma}$（MP 谱边缘 $\lambda_+ = (1+\sqrt{\gamma})^2$）。记第 $i$ 大经验特征值与单位特征向量为 $(\lambda_i, \hat{w}_i)$，则对每个固定尖峰强度 $\theta_i$：
+> 在前述有限秩尖峰模型中，尖峰 Wigner 的临界阈值为 $\theta_c \coloneqq 1$（谱边缘 $\lambda_+ = 2$），尖峰 Wishart 的临界阈值为 $\theta_c \coloneqq \sqrt{\gamma}$（MP 谱边缘 $\lambda_+ = (1+\sqrt{\gamma})^2$）。记第 $i$ 大经验特征值与单位特征向量为 $(\lambda_i, \hat{w}_i)$，对应的尖峰方向为 $w_i$。除临界窗口内的 $\theta_1$ 外，各尖峰强度均固定。
 >
-> 1. **亚临界相（$\theta_i < \theta_c$）**：$\lambda_i \xrightarrow{\text{a.s.}} \lambda_+$，特征向量与真信号渐近正交 $|\langle \hat{w}_i, w_i\rangle|^2 \xrightarrow{\text{a.s.}} 0$；当所有尖峰均亚临界时，最大特征值维持 $n^{-2/3}$ 尺度的 Tracy–Widom $\mathrm{TW}_\beta$ 涨落。
-> 2. **临界相（$\theta_1 = \theta_c + w\,n^{-1/3}$，$w\in{\mathbb{R}}$）**：在宽为 $O(n^{-1/3})$ 的临界窗口内，最大特征值仍以 $n^{-2/3}$ 尺度涨落，极限分布为由 $w$ 参数化的变形 Airy 核 Fredholm 行列式 $F_{\beta, w}$（当 $w\to -\infty$ 退化为 $F_\beta$，当 $w\to+\infty$ 连续过渡至高斯分布）。
-> 3. **超临界相（$\theta_i > \theta_c$）**：$\lambda_i$ 脱离连续体谱并跃迁至离群极限，主成分保持正对齐度，且在高斯系综（$\beta\in\{1,2\}$）下涨落尺度由 $n^{-2/3}$ 跃变为经典 $n^{-1/2}$ 高斯涨落：
+> 1. 在**亚临界相**（$\theta_i<\theta_c$），$\lambda_i \xrightarrow{\text{a.s.}} \lambda_+$，特征向量与真信号渐近正交，即 $|\langle \hat{w}_i,w_i\rangle|^2 \xrightarrow{\text{a.s.}} 0$。当所有尖峰均亚临界时，最大特征值呈 $n^{-2/3}$ 尺度的 Tracy–Widom $\mathrm{TW}_\beta$ 涨落。
+> 2. 在**临界窗口**内，取 $\theta_1=\theta_c+w\,n^{-1/3}$（$w\in{\mathbb{R}}$ 固定），其余尖峰均亚临界。最大特征值仍在 $\lambda_+$ 附近以 $n^{-2/3}$ 尺度涨落，按相应模型的谱边缘尺度归一化后，极限为依赖于 $w$ 的变形 Tracy–Widom 分布。
+> 3. 在**超临界相**（$\theta_i>\theta_c$），$\lambda_i$ 脱离连续谱，主成分保持正对齐度，特征值呈 $n^{-1/2}$ 尺度的高斯涨落。
 >
 > - **尖峰 Wigner（$\theta_i > 1$）**：$\lambda_i \xrightarrow{\text{a.s.}} \lambda_{\mathrm{W}}(\theta_i) \coloneqq \theta_i + \theta_i^{-1}$，$|\langle \hat{u}_i, u_i\rangle|^2 \xrightarrow{\text{a.s.}} 1 - \theta_i^{-2}$，且
 >
@@ -245,7 +245,7 @@ $$
 \det(M_n - z I_n) = \det(H_n - z I_n)\,\det\!\bigl(I_r + \Theta\, U^* G_0(z) U\bigr).
 $$
 
-由下文定理 11.9 的各向同性局部半圆律，对任意远离 $[-2, 2]$ 的实数 $z$ 成立 $U^* G_0(z) U = m_{\mathrm{sc}}(z) I_r + O_{{\mathbb{P}}}(n^{-1/2})$，其中 $m_{\mathrm{sc}}(z) = \frac{-z + \sqrt{z^2-4}}{2}$。于是 $r$ 个尖峰在一阶极限下彼此解耦，离群特征值精确对应 $1 + \theta_i m_{\mathrm{sc}}(z) = 0$ 的解 $\lambda_0 = \theta_i + \theta_i^{-1}$（存在当且仅当 $\theta_i > 1$，此时 $m_{\mathrm{sc}}(\lambda_0) = -\theta_i^{-1}$ 且由 $m_{\mathrm{sc}}^2 + z m_{\mathrm{sc}} + 1 = 0$ 求导得 $m_{\mathrm{sc}}'(\lambda_0) = (\theta_i^2 - 1)^{-1}$）。
+由谱外的各向同性半圆律，对任意固定 $z>2$ 成立 $U^* G_0(z) U = m_{\mathrm{sc}}(z) I_r + O_{{\mathbb{P}}}(n^{-1/2})$，其中 $m_{\mathrm{sc}}(z) = \frac{-z + \sqrt{z^2-4}}{2}$。于是 $r$ 个尖峰在一阶极限下彼此解耦，离群特征值精确对应 $1 + \theta_i m_{\mathrm{sc}}(z) = 0$ 的解 $\lambda_0 = \theta_i + \theta_i^{-1}$（存在当且仅当 $\theta_i > 1$，此时 $m_{\mathrm{sc}}(\lambda_0) = -\theta_i^{-1}$ 且由 $m_{\mathrm{sc}}^2 + z m_{\mathrm{sc}} + 1 = 0$ 求导得 $m_{\mathrm{sc}}'(\lambda_0) = (\theta_i^2 - 1)^{-1}$）。
 
 为推导超临界高斯涨落 (11.14)，先取 $r=1$ 且 $\theta > 1$。由 $\mathrm{GOE}/\mathrm{GUE}$ 的正交/酉不变性，不妨设 $u = e_1$，主方程为 $1 + \theta\,G_{0,11}(\lambda_1) = 0$。在 $\lambda_0 = \theta + \theta^{-1}$ 处对 $G_{0,11}(\lambda_1)$ 一阶 Taylor 展开，利用 $\frac{\mathrm{d}}{\mathrm{d} z} G_0(z) = G_0(z)^2$ 且 $(G_0(\lambda_0)^2)_{11}\xrightarrow{{\mathbb{P}}} m_{\mathrm{sc}}'(\lambda_0)$，得 $\lambda_1 - \lambda_0 = -\frac{G_{0,11}(\lambda_0) - m_{\mathrm{sc}}(\lambda_0)}{m_{\mathrm{sc}}'(\lambda_0)} + o_{{\mathbb{P}}}(n^{-1/2})$。由 Schur 补公式，$G_{0,11}(z) = \bigl(H_{11} - z - h^* G^{(1)}(z) h\bigr)^{-1}$，其中 $h\in{\mathbb{K}}^{n-1}$ 为 $H_n$ 第一列除去对角元后的向量，$G^{(1)}(z)$ 为删去第一行第一列子阵的预解阵且独立于 $(H_{11}, h)$。利用恒等式 $m_{\mathrm{sc}}(z) = (-z - m_{\mathrm{sc}}(z))^{-1}$ 线性化得
 
@@ -253,7 +253,7 @@ $$
 G_{0,11}(\lambda_0) - m_{\mathrm{sc}}(\lambda_0) = -m_{\mathrm{sc}}(\lambda_0)^2\,\bigl(H_{11} - \Delta_n\bigr) + o_{{\mathbb{P}}}(n^{-1/2}),
 $$
 
-其中 $\Delta_n \coloneqq h^* G^{(1)}(\lambda_0) h - m_{\mathrm{sc}}(\lambda_0)$。在高斯系综下，$H_{11}$ 与 $h$ 独立，$\operatorname{Var}(H_{11}) = \frac{2}{\beta n}$，而二次型 $h^* G^{(1)}(\lambda_0) h$ 在给定 $G^{(1)}(\lambda_0)$ 下的条件方差为 $\frac{2}{\beta n^2}\operatorname{Tr}\bigl(G^{(1)}(\lambda_0)^2\bigr) \to \frac{2}{\beta n} m_{\mathrm{sc}}'(\lambda_0)$（由谱分布弱收敛，且 $\frac{1}{n}\operatorname{Tr} G^{(1)} - m_{\mathrm{sc}} = O(n^{-1})$ 的均值偏差为高阶小量）。因此 $\sqrt{n}(H_{11} - \Delta_n)$ 依中心极限定理趋于零均值高斯分布，方差为 $\frac{2}{\beta}(1 + m_{\mathrm{sc}}'(\lambda_0)) = \frac{2}{\beta}\frac{\theta^2}{\theta^2 - 1}$。乘以系数 $m_{\mathrm{sc}}(\lambda_0)^4 / m_{\mathrm{sc}}'(\lambda_0)^2 = \theta^{-4}(\theta^2 - 1)^2$，立刻算出
+其中 $\Delta_n \coloneqq h^* G^{(1)}(\lambda_0) h - m_{\mathrm{sc}}(\lambda_0)$。在高斯系综下，$H_{11}$ 与 $h$ 独立，$\operatorname{Var}(H_{11}) = \frac{2}{\beta n}$，而二次型 $h^* G^{(1)}(\lambda_0) h$ 在给定 $G^{(1)}(\lambda_0)$ 下的条件方差为 $\frac{2}{\beta n^2}\operatorname{Tr}\bigl(G^{(1)}(\lambda_0)^2\bigr) = \frac{2}{\beta n} m_{\mathrm{sc}}'(\lambda_0)+o_{{\mathbb{P}}}(n^{-1})$（由谱边缘收敛及谱分布弱收敛，且谱外局部律给出 $\frac{1}{n}\operatorname{Tr} G^{(1)} - m_{\mathrm{sc}} = o_{{\mathbb{P}}}(n^{-1/2})$）。因此 $\sqrt{n}(H_{11} - \Delta_n)$ 依中心极限定理趋于零均值高斯分布，方差为 $\frac{2}{\beta}(1 + m_{\mathrm{sc}}'(\lambda_0)) = \frac{2}{\beta}\frac{\theta^2}{\theta^2 - 1}$。乘以系数 $m_{\mathrm{sc}}(\lambda_0)^4 / m_{\mathrm{sc}}'(\lambda_0)^2 = \theta^{-4}(\theta^2 - 1)^2$，立刻算出
 
 $$
 \operatorname{Var}\bigl(\sqrt{n}(\lambda_1 - \lambda_0)\bigr) \longrightarrow \frac{2}{\beta}\frac{\theta^2 - 1}{\theta^2} = \frac{2}{\beta}\left(1 - \frac{1}{\theta^2}\right),
@@ -266,7 +266,7 @@ $$
 在实际矩阵去噪、信号处理与低秩逼近（参见卷十第 2 章 SVD 逼近与卷十第 4 章随机化 SVD）中，观测对象常为矩形信号加噪声矩阵。BBP 机制表明：不仅弱信号会被噪声淹没，即便超临界信号，其样本奇异值也会系统性偏大，且样本左右奇异向量相对真实方向存在不可逆转角。因此最优去噪绝非简单截断或保留原奇异值，而必须施以精确收缩。
 
 > [!IMPORTANT] 命题 11.7（矩形 BBP 相变与 Gavish–Donoho 最优奇异值收缩）
-> 设观测矩阵 $Y = X + n^{-1/2} Z \in {\mathbb{R}}^{m\times n}$（$m \le n$，纵横比 $m/n \to \gamma \in (0, 1]$），其中未知低秩信号 $X = \sum_{i=1}^r \sigma_i u_i v_i^T$（$\sigma_1 > \cdots > \sigma_r > 0$，$u_i\in{\mathbb{R}}^m$ 与 $v_i\in{\mathbb{R}}^n$ 各自标准正交），噪声阵 $Z$ 的元素独立同分布、均值 $0$、方差 $1$ 且四阶矩有限。记 $Y$ 的经验奇异值分解为 $Y = \sum_{k=1}^m y_k \hat{u}_k \hat{v}_k^T$（噪声主体奇异值右端点为 $y_+ \coloneqq 1 + \sqrt{\gamma}$）。则：
+> 设观测矩阵 $Y = X + n^{-1/2} Z \in {\mathbb{R}}^{m\times n}$（$m \le n$，纵横比 $m/n \to \gamma \in (0, 1]$），其中未知的确定性固定秩信号 $X = \sum_{i=1}^r \sigma_i u_i v_i^T$（$\sigma_1 > \cdots > \sigma_r > 0$，$u_i\in{\mathbb{R}}^m$ 与 $v_i\in{\mathbb{R}}^n$ 各自标准正交），噪声阵 $Z$ 的元素独立同分布、均值 $0$、方差 $1$ 且四阶矩有限。记 $Y$ 的经验奇异值分解为 $Y = \sum_{k=1}^m y_k \hat{u}_k \hat{v}_k^T$（噪声主体奇异值右端点为 $y_+ \coloneqq 1 + \sqrt{\gamma}$）。则：
 >
 > 1. **矩形奇异值 BBP 相变**：当且仅当 $\sigma_i > \gamma^{1/4}$ 时，第 $i$ 经验奇异值脱离体谱，且几乎必然满足
 >
@@ -278,15 +278,18 @@ $$
 >     \langle \hat{v}_i, v_i\rangle^2 \xrightarrow{\text{a.s.}} \frac{\sigma_i^4 - \gamma}{\sigma_i^2(\sigma_i^2 + 1)}. \tag{11.17}
 > \end{align*}
 > $$
-> 2. **Gavish–Donoho 最优 Frobenius 收缩器**：在全部正交等变奇异值收缩估计 $\widehat{X}_\eta = \sum_{k=1}^m \eta(y_k)\hat{u}_k\hat{v}_k^T$ 中，渐近最小化均方 Frobenius 误差 $\|\widehat{X}_\eta - X\|_F^2$ 的唯一最优标量收缩函数为
+> 2. **Gavish–Donoho 最优 Frobenius 收缩器**：考虑基于前 $r$ 个经验奇异向量对的估计 $\widehat{X}_\eta = \sum_{k=1}^r \eta(y_k)\hat{u}_k\hat{v}_k^T$。在连续收缩函数中，下式对任意给定的信号强度都能使平方 Frobenius 误差 $\|\widehat{X}_\eta-X\|_F^2$ 的极限达到最小：
 >
 > $$
-> \eta_{\mathrm{GD}}^*(y) = \frac{1}{y}\sqrt{\bigl(y^2 - 1 - \gamma\bigr)^2 - 4\gamma}\cdot \mathbf{1}_{\{y > 1 + \sqrt{\gamma}\}}. \tag{11.18}
+> \eta_{\mathrm{GD}}^*(y) = \begin{cases}
+>       y^{-1}\sqrt{(y^2-1-\gamma)^2-4\gamma}, & y>1+\sqrt\gamma,\\
+>       0,& 0\le y\le 1+\sqrt\gamma .
+>     \end{cases} \tag{11.18}
 > $$
 
 **证明.** (1) 将矩形阵 $Y$ 嵌入 $(m+n)\times(m+n)$ 对称分块阵 $\widetilde{Y} = \begin{pmatrix} 0 & Y \\ Y^T & 0 \end{pmatrix}$，其正特征值恰为 $Y$ 的奇异值；利用与定理 11.6 同构的行列式主方程 $\sigma^2 y^2 m_1(y^2) m_2(y^2) = 1$（其中 $m_1, m_2$ 分别为 $\frac{1}{n}ZZ^T$ 与 $\frac{1}{n}Z^T Z$ 的 MP 极限 Stieltjes 变换）及预解留数即导出 (11.16)–(11.17)。
 
-(2) 由于不同离群信号对在极限下几乎必然正交，且对任何亚临界噪声奇异值（$y_k \le y_+$）$\langle\hat{u}_k, u_i\rangle \to 0$，故最小化 Frobenius 误差要求将 $y_k \le 1+\sqrt{\gamma}$ 全部置零，而对每个超临界项 $\sigma_i > \gamma^{1/4}$（记其左右余弦极限为 $c_u, c_v \ge 0$）独立优化二次函数 $\|\eta\,\hat{u}_i\hat{v}_i^T - \sigma_i u_i v_i^T\|_F^2 \xrightarrow{\text{a.s.}} \eta^2 + \sigma_i^2 - 2\eta\sigma_i c_u c_v$。关于 $\eta$ 求极小即得唯一最优点 $\eta^* = \sigma_i c_u c_v$。代入 (11.17) 与 (11.16) 中的 $\sqrt{(\sigma_i^2+1)(\sigma_i^2+\gamma)} = \sigma_i y_i$：
+(2) 对于固定的 $k\le r$，若 $\sigma_k\le\gamma^{1/4}$，则 $y_k\to y_+$ 且样本奇异向量与信号方向的重叠趋于零，相应的最优极限系数为零。不同离群信号对之间的交叉重叠也趋于零，故可对每个超临界项 $\sigma_i > \gamma^{1/4}$（记其左右余弦极限为 $c_u, c_v \ge 0$）独立优化二次函数 $\|\eta\,\hat{u}_i\hat{v}_i^T - \sigma_i u_i v_i^T\|_F^2 \xrightarrow{\text{a.s.}} \eta^2 + \sigma_i^2 - 2\eta\sigma_i c_u c_v$。关于 $\eta$ 求极小即得唯一最优点 $\eta^* = \sigma_i c_u c_v$。代入 (11.17) 与 (11.16) ，以下简记 $y_i=y(\sigma_i)$：
 
 $$
 \eta^* = \sigma_i\cdot\frac{\sigma_i^4 - \gamma}{\sigma_i^2\sqrt{(\sigma_i^2 + 1)(\sigma_i^2 + \gamma)}} = \frac{\sigma_i^4 - \gamma}{\sigma_i^2\, y_i} = \frac{\sigma_i^2 - \gamma/\sigma_i^2}{y_i}.
@@ -300,14 +303,14 @@ $$
 
 ## 11.3 普适性三步策略与自由概率接口
 
-第 11.1 节的精确正交多项式方法高度依赖高斯系综的联合密度公式 (11.1)。然而数值与物理现象表明：只要独立矩阵元具零均值、同方差与适当尾部控制，无论矩阵元服从 Rademacher $\pm 1$、均匀分布还是连续非高斯律，体部正弦核与边缘 Tracy–Widom 律都完全相同。这种微观统计与矩阵元分布细节无关的现象称为**局部谱普适性**（local spectral universality）。
+第 11.1 节的精确正交多项式方法高度依赖高斯系综的联合密度公式 (11.1)。然而数值与物理现象表明：在同一对称类内，只要独立矩阵元具零均值、同方差与适当尾部控制，无论矩阵元服从 Rademacher $\pm 1$、均匀分布还是连续非高斯律，体部正弦核与边缘 Tracy–Widom 律都完全相同。这种微观统计与矩阵元分布细节无关的现象称为**局部谱普适性**（local spectral universality）。
 
 ### 11.3.1 Erdős–Yau–Schlein 三步策略与 Tao–Vu 四矩定理
 
 现代随机矩阵普适性的完整证明由三步协同闭环构成：先在最优微观尺度上建立确定性局部半圆律，再用 Dyson 布朗运动在极短时间内完成高斯局部弛豫，最后通过微扰比较消除短时高斯平滑。
 
 > [!IMPORTANT] 定理 11.9（局部半圆律、特征值刚性与 Dyson 布朗运动）
-> 设 $H_n$ 为归一化实对称（$\beta=1$）或复 Hermitian（$\beta=2$）Wigner 矩阵（独立上三角元零均值、非对角方差 $1/n$、对角方差 $O(1/n)$ 且满足亚指数尾），记预解阵 $G(z) \coloneqq (H_n - z I_n)^{-1}$ 与经验 Stieltjes 变换 $m_n(z) \coloneqq \frac{1}{n}\operatorname{Tr} G(z)$。使用随机控制记号 $X_n \prec Y_n$ 表示对任意 $\varepsilon, D > 0$，存在 $n_0$ 使 $n\ge n_0$ 时 ${\mathbb{P}}(|X_n| > n^\varepsilon Y_n) \le n^{-D}$。
+> 设 $H_n$ 为归一化实对称（$\beta=1$）或复 Hermitian（$\beta=2$）Wigner 矩阵（独立上三角元零均值、非对角方差 $1/n$、对角方差 $2/(\beta n)$，$\sqrt n H_{ij}$ 满足一致亚指数尾界，复情形的非对角元实、虚部独立且方差各为 $1/(2n)$），记预解阵 $G(z) \coloneqq (H_n - z I_n)^{-1}$ 与经验 Stieltjes 变换 $m_n(z) \coloneqq \frac{1}{n}\operatorname{Tr} G(z)$。使用随机控制记号 $X_n \prec Y_n$ 表示对任意 $\varepsilon, D > 0$，存在 $n_0$ 使 $n\ge n_0$ 时 ${\mathbb{P}}(|X_n| > n^\varepsilon Y_n) \le n^{-D}$。
 >
 > 1. **局部半圆律**：对任意固定 $\varepsilon_0 > 0$，在谱域 $\{z = E + \mathrm{i}\eta : |E|\le 10,\; n^{-1+\varepsilon_0} \le \eta \le 10\}$ 上一致成立
 >
@@ -317,13 +320,20 @@ $$
 > $$
 >
 >   由此立得**特征值刚性**（eigenvalue rigidity）$|\lambda_k - \gamma_k| \prec n^{-2/3}\min(k, n+1-k)^{-1/3}$（其中 $\gamma_k$ 为半圆律分位数 $\int_{-\infty}^{\gamma_k}\rho_{\mathrm{sc}}(x)\,\mathrm{d} x = \frac{k}{n}$）以及**特征向量完全离域化**（eigenvector delocalization）$\max_{1\le k\le n}\|u_k\|_\infty \prec n^{-1/2}$。
-> 2. **Dyson 布朗运动与短时局部弛豫**：考虑保持二阶矩的矩阵 Ornstein–Uhlenbeck 流 $H_t \coloneqq e^{-t/2} H_0 + \sqrt{1 - e^{-t}}\, H_{\mathrm{G}}$（$H_{\mathrm{G}}$ 为独立 $\mathrm{GOE}_n/\mathrm{GUE}_n$）。则 $H_t$ 的特征值 $\lambda_1(t) < \cdots < \lambda_n(t)$ 几乎必然永不碰撞，并满足 **Dyson 布朗运动**（Dyson Brownian motion，DBM）随机微分方程：
+> 2. 为研究**Dyson 布朗运动与短时局部弛豫**，以给定的 Wigner 矩阵 $H_0$ 为初值，考虑矩阵 Ornstein–Uhlenbeck 流
+>
+> $$
+> \mathrm{d} H_t = -\tfrac12 H_t\,\mathrm{d} t + \mathrm{d} W_t,
+>     \qquad H_t = e^{-t/2}H_0 + \int_0^t e^{-(t-s)/2}\,\mathrm{d} W_s,
+> $$
+>
+>   其中 $W_t$ 为独立于 $H_0$ 的矩阵布朗运动，$H_{\mathrm{G}}\coloneqq W_1$ 服从相应的归一化 $\mathrm{GOE}_n$ 或 $\mathrm{GUE}_n$。对每个固定的 $t$，有 $H_t\stackrel{d}{=}e^{-t/2}H_0+\sqrt{1-e^{-t}}\,H_{\mathrm{G}}$。几乎必然地，特征值在 $t>0$ 时互不碰撞，按 $\lambda_1(t)<\cdots<\lambda_n(t)$ 排序后满足 **Dyson 布朗运动**（Dyson Brownian motion，DBM）方程
 >
 > $$
 > \mathrm{d}\lambda_i(t) = \sqrt{\frac{2}{\beta n}}\,\mathrm{d} B_i(t) + \left(-\frac{1}{2}\lambda_i(t) + \frac{1}{n}\sum_{j\neq i}\frac{1}{\lambda_i(t) - \lambda_j(t)}\right)\mathrm{d} t, \tag{11.20}
 > $$
 >
->   其中 $B_1,\dots,B_n$ 为独立标准布朗运动，其唯一不变测度恰为 $\mathrm{GOE}_n/\mathrm{GUE}_n$ 的特征值 Gibbs 密度。在局部半圆律与刚性条件下，体部微观关联在短时间 $t \gg n^{-1}$ 内弛豫至正弦核平衡，而软边缘极值在 $t \gg n^{-1/3}$ 内弛豫至 Tracy–Widom $\mathrm{TW}_\beta$ 平衡。
+>   其中 $B_1,\dots,B_n$ 为独立标准布朗运动，其唯一不变测度恰为 $\mathrm{GOE}_n/\mathrm{GUE}_n$ 的特征值 Gibbs 密度。在局部半圆律与刚性条件下，体部微观关联在短时间 $t \gg n^{-1}$ 内弛豫至相应的正弦核统计（实情形为 Pfaffian 型，复情形为行列式型），而软边缘极值在 $t \gg n^{-1/3}$ 内弛豫至 Tracy–Widom $\mathrm{TW}_\beta$ 平衡。
 
 **证明要点.** (1) 由 Schur 补公式，每个对角预解元满足
 
@@ -332,7 +342,7 @@ G_{ii}(z) = \frac{1}{H_{ii} - z - \sum_{k,l\neq i} H_{ik} G^{(i)}_{kl}(z) H_{li}
   = \frac{1}{-z - m_n(z) + \Upsilon_i(z)},
 $$
 
-其中涨落项 $\Upsilon_i(z)$ 吸收对角元 $H_{ii}$、留一迹差 $\frac{1}{n}(\operatorname{Tr} G - \operatorname{Tr} G^{(i)})$ 与独立二次型集中误差 $\sum_{k,l\neq i} H_{ik} G^{(i)}_{kl} H_{li} - \frac{1}{n}\operatorname{Tr} G^{(i)}$。借大偏差不等式控制 $\Upsilon_i$，并在 $\eta$ 上从宏观尺度 $\eta = O(1)$ 沿离散网格向下连续自举（continuity bootstrap）至最优尺度 $\eta = n^{-1+\varepsilon_0}$，解稳定的二次自洽方程 $m_n + (z + m_n)^{-1} = O((n\eta)^{-1})$ 即获 (11.19)。
+其中涨落项 $\Upsilon_i(z)$ 吸收对角元 $H_{ii}$、留一迹差 $\frac{1}{n}(\operatorname{Tr} G - \operatorname{Tr} G^{(i)})$ 与独立二次型集中误差 $\sum_{k,l\neq i} H_{ik} G^{(i)}_{kl} H_{li} - \frac{1}{n}\operatorname{Tr} G^{(i)}$。借大偏差不等式控制 $\Upsilon_i$，并在 $\eta$ 上从宏观尺度 $\eta = O(1)$ 沿离散网格向下连续自举（continuity bootstrap）至最优尺度 $\eta = n^{-1+\varepsilon_0}$。再用涨落平均估计控制自洽方程的误差，结合二次方程在体部及边缘的不同稳定性界，即获 (11.19)。
 
 特征向量完全离域化可从 (11.19) 在两行内导出：固定特征值 $\lambda_k$ 及 $\eta = n^{-1+\varepsilon}$，由谱分解
 
@@ -342,11 +352,11 @@ $$
 
 立得 $|u_{k,i}|^2 \prec \eta = n^{-1+\varepsilon}$，因 $\varepsilon > 0$ 任意，即 $\|u_k\|_\infty \prec n^{-1/2}$。
 
-(2) 对简单谱矩阵流 $\mathrm{d} H_t = -\frac{1}{2} H_t\,\mathrm{d} t + \mathrm{d} W_t$（$\mathrm{d} W_t$ 为独立高斯增量，非对角二次变差 $\frac{1}{n}\mathrm{d} t$、对角 $\frac{2}{\beta n}\mathrm{d} t$），应用特征值二阶微扰展开与第 3 章 Itô 公式：$\mathrm{d}\lambda_i = u_i^*(\mathrm{d} H_t) u_i + \sum_{j\neq i}\frac{|u_i^*(\mathrm{d} W_t) u_j|^2}{\lambda_i - \lambda_j}$。
-由高斯系综旋转不变性，一阶鞅项 $u_i^*(\mathrm{d} W_t) u_i$ 的二次变差为 $\frac{2}{\beta n}\mathrm{d} t$，而二阶 Itô 修正项的期望漂移为 $\frac{1}{n}\sum_{j\neq i}(\lambda_i - \lambda_j)^{-1}\mathrm{d} t$，合即 (11.20)。注意到势能 $V(\lambda) = \frac{1}{4}\sum_i\lambda_i^2 - \frac{1}{n}\sum_{i<j}\ln|\lambda_j-\lambda_i|$ 的负梯度恰为 (11.20) 的漂移项，由 Fokker–Planck 方程立知不变密度正比于 $\exp(-\beta n V(\lambda))$。在局部特征值间距 $\Delta$ 上对数排斥 Hessian 的谱隙量级为 $(n\Delta^2)^{-1}$，故体部（$\Delta \asymp n^{-1}$）的局部弛豫时间仅需 $t \gg n^{-1}$，而边缘（$\Delta \asymp n^{-2/3}$）仅需 $t \gg n^{-1/3}$。 $\blacksquare$
+(2) 随机积分项是中心高斯矩阵。由 Itô 等距，其协方差为 $W_1$ 的协方差乘以 $\int_0^t e^{-(t-s)}\,\mathrm{d} s=1-e^{-t}$，即得固定时刻的分布。在谱简单时，对特征值应用二阶微扰展开与第 3 章 Itô 公式得 $\mathrm{d}\lambda_i = u_i^*(\mathrm{d} H_t) u_i + \sum_{j\neq i}\frac{|u_i^*(\mathrm{d} W_t) u_j|^2}{\lambda_i - \lambda_j}$。
+由高斯系综旋转不变性，一阶鞅项 $u_i^*(\mathrm{d} W_t) u_i$ 的二次变差为 $\frac{2}{\beta n}\mathrm{d} t$，而二阶 Itô 修正项的期望漂移为 $\frac{1}{n}\sum_{j\neq i}(\lambda_i - \lambda_j)^{-1}\mathrm{d} t$，合即 (11.20)。注意到势能 $V(\lambda) = \frac{1}{4}\sum_i\lambda_i^2 - \frac{1}{n}\sum_{i<j}\ln|\lambda_j-\lambda_i|$ 的负梯度恰为 (11.20) 的漂移项，由 Fokker–Planck 方程立知不变密度正比于 $\exp(-\beta n V(\lambda))$。局部弛豫的时间尺度可从相邻粒子的相互作用看出：典型间距 $\Delta$ 对应的排斥势曲率量级为 $(n\Delta^2)^{-1}$，故体部（$\Delta \asymp n^{-1}$）与边缘（$\Delta \asymp n^{-2/3}$）分别给出 $n^{-1}$ 和 $n^{-1/3}$ 的时间尺度。 $\blacksquare$
 
 > [!IMPORTANT] 定理 11.10（Green 函数比较定理、Tao–Vu 四矩定理与完全普适性）
-> 1. **Green 函数比较与 Tao–Vu 四矩定理**：设 $H_n, \widetilde{H}_n$ 为两个满足定理 11.9 条件的 Wigner 矩阵。若对所有 $(i, j)$ 及 $1\le k \le 4$ 均成立四阶矩匹配 $\mathbb{E}[H_{ij}^k] = \mathbb{E}[\widetilde{H}_{ij}^k]$（复情形含所有联合实虚部矩），则两者的体部 $k$-点关联函数与边缘最大特征值分布具有完全相同的 $n\to\infty$ 极限。更一般地，若仅匹配前 $3$ 阶矩且四阶矩偏差满足 $\bigl|\mathbb{E}[H_{ij}^4] - \mathbb{E}[\widetilde{H}_{ij}^4]\bigr| \le C n^{-2} t$（$t \ll 1$），则比较误差受 $O(t)$ 控制。
+> 1. **Green 函数比较与 Tao–Vu 四矩定理**：设 $H_n, \widetilde{H}_n$ 为两个满足定理 11.9 条件的 Wigner 矩阵。若对所有 $(i, j)$ 及 $1\le k \le 4$ 均成立四阶矩匹配 $\mathbb{E}[H_{ij}^k] = \mathbb{E}[\widetilde{H}_{ij}^k]$（复情形含所有联合实虚部矩），则两者的体部重标度的固定阶关联测度（依光滑紧支测试函数）与重标度最大特征值分布具有完全相同的 $n\to\infty$ 极限。更一般地，若仅匹配前 $3$ 阶矩且四阶矩偏差满足 $\bigl|\mathbb{E}[H_{ij}^4] - \mathbb{E}[\widetilde{H}_{ij}^4]\bigr| \le C n^{-2} t$（$t \le n^{-c}$，$c>0$ 固定），则下述光滑预解阵统计的比较误差仍趋于零。
 > 2. **完全体与边缘普适性（三步闭环）**：对任意满足定理 11.9 条件的 Wigner 矩阵 $H_n$（无须与高斯分布匹配三、四阶矩），其体部微观关联收敛至 $\mathrm{GOE}/\mathrm{GUE}$ 正弦核统计，且边缘最大特征值满足 $n^{2/3}\bigl(\lambda_{\max}(H_n) - 2\bigr) \xrightarrow{d} \mathrm{TW}_\beta$。
 
 **证明要点.** (1) 将矩阵元位置按任意顺序排列为 $e_1,\dots,e_N$（$N = \frac{n(n+1)}{2}$），构造逐元替换的 Lindeberg 矩阵链 $H^{(0)} = H_n, H^{(1)}, \dots, H^{(N)} = \widetilde{H}_n$，相邻两阵仅在单个对称位置 $(a,b)$ 不同：记将该对称位置清零后的公共矩阵为 $Q$、基准预解 $G_0 \coloneqq (Q - zI)^{-1}$，则 $H^{(m-1)} = Q + \Delta_1$ 与 $H^{(m)} = Q + \Delta_2$ 均相差秩至多 $2$ 的微扰 $\Delta_j$（元量级 $O(n^{-1/2})$）。对预解 $G_j \coloneqq (Q + \Delta_j - zI)^{-1}$（$j=1,2$）分别作预解展开
@@ -355,9 +365,9 @@ $$
 G_j - G_0 = \sum_{p=1}^{4} (-1)^p (G_0 \Delta_j)^p G_0 - (G_0 \Delta_j)^5 G_j,
 $$
 
-将目标光滑测试泛函 $F\bigl(\operatorname{Im} m_n(E + \mathrm{i}\eta)\bigr)$（其中 $\eta = n^{-1-\delta}$ 探查体部微观结构，或 $\eta = n^{-2/3-\delta}$ 探查软边缘）作至多 $4$ 阶 Taylor 展开。因为基准预解 $G_0$ 与 $(a,b)$ 位置元完全独立，且前 $4$ 阶矩匹配使 $G_1$ 与 $G_2$ 展开式中 $p=1,2,3,4$ 阶期望精确抵消；在局部半圆律 (11.19) 对预解阵元的先验控制下，每步 $5$ 阶余项至多为 $O(n^{-5/2 + O(\delta)})$，对 $O(n^2)$ 个位置求和得总比较误差 $O(n^{-1/2 + O(\delta)}) \to 0$。
+将目标光滑测试泛函 $F\bigl(\operatorname{Im} m_n(E + \mathrm{i}\eta)\bigr)$（其中 $\eta = n^{-1-\delta}$ 探查体部微观结构，或 $\eta = n^{-2/3-\delta}$ 探查软边缘）作至多 $4$ 阶 Taylor 展开。因为基准预解 $G_0$ 与 $(a,b)$ 位置元完全独立，且前 $4$ 阶矩匹配使 $G_1$ 与 $G_2$ 展开式中 $p=1,2,3,4$ 阶期望精确抵消；对体部略小于平均间距的 $\eta$，用刚性和离域化在谱分解中按离 $E$ 的距离分层求和，得 $\max_{ij}|G_{ij}|\prec n^{O(\delta)}$，清零一项后由预解恒等式仍有同样的界。取 $F$ 的前五阶导数有界，则，每步 $5$ 阶余项至多为 $O(n^{-5/2 + O(\delta)})$，对 $O(n^2)$ 个位置求和得总比较误差 $O(n^{-1/2 + O(\delta)}) \to 0$。若四阶矩只近似匹配，还需加上 $O(t n^{O(\delta)})$，取 $\delta$ 充分小即可。
 
-(2) 给定任意一般 Wigner 阵 $H_n$，任取短时 $t = n^{-1+\varepsilon}$（体部）或 $t = n^{-1/3+\varepsilon}$（边缘）。容易构造初值 Wigner 阵 $H_0$，使经时间 $t$ 的 Ornstein–Uhlenbeck 高斯流 $H_t = e^{-t/2} H_0 + \sqrt{1-e^{-t}}H_{\mathrm{G}}$ 与目标阵 $H_n$ 的前 $3$ 阶矩完全一致、第 $4$ 阶矩仅差 $O(t\,n^{-2})$。由步骤 1 与步骤 2，$H_t$ 已弛豫至 $\mathrm{GOE}/\mathrm{GUE}$ 局部平衡；再由步骤 3（Green 函数比较），$H_n$ 与 $H_t$ 的微观统计渐近不可区分，从而彻底摆脱四阶矩匹配限制。 $\blacksquare$
+(2) 给定任意一般 Wigner 阵 $H_n$，任取短时 $t = n^{-1+\varepsilon}$（体部）或 $t = n^{-1/3+\varepsilon}$（边缘）。容易构造初值 Wigner 阵 $H_0$，使经时间 $t$ 的 Ornstein–Uhlenbeck 高斯流 $H_t\stackrel{d}{=} e^{-t/2} H_0 + \sqrt{1-e^{-t}}H_{\mathrm{G}}$ 与目标阵 $H_n$ 的前 $3$ 阶矩完全一致、第 $4$ 阶矩仅差 $O(t\,n^{-2})$。具体地，对每个标准化实分量，若其三阶矩为 $a$，可将原分布以概率 $e^{3t/2}-1$ 替换为均值零、方差一、三阶矩 $2a$ 的两点分布（标准化 Bernoulli 分布的偏度可取任意实数）。这样初值三阶矩为 $e^{3t/2}a$，四阶矩只变动 $O(t)$。由步骤 1 与步骤 2，$H_t$ 已弛豫至 $\mathrm{GOE}/\mathrm{GUE}$ 局部平衡；再由步骤 3（Green 函数比较），$H_n$ 与 $H_t$ 的微观统计渐近不可区分，从而彻底摆脱四阶矩匹配限制。 $\blacksquare$
 
 ### 11.3.2 渐近自由性、$R/S$-变换、自由压缩与重尾矩阵概览
 
@@ -367,19 +377,19 @@ $$
 > 在随机矩阵非交换概率空间 $\bigl(M_n(L^{\infty-}),\, \varphi_n \coloneqq \frac{1}{n}\mathbb{E}\operatorname{Tr}\bigr)$ 中：
 >
 > 1. **独立 GUE 与确定性阵的渐近自由性**：设 $A_n^{(1)},\dots,A_n^{(t)}$ 为相互独立的归一化 $\mathrm{GUE}_n$ 阵，$D_n$ 为确定性 Hermitian 阵序列且经验谱矩收敛至某变量 $d$ 的矩。则当 $n\to\infty$ 时，$\bigl(A_n^{(1)},\dots,A_n^{(t)}, D_n\bigr)$ 依联合矩收敛至自由独立族 $(s_1,\dots,s_t, d)$，其中 $s_1,\dots,s_t$ 为自由标准半圆元。
-> 2. **Haar 酉共轭渐近自由性**：设 $A_n, B_n$ 为确定性 Hermitian 阵序列，经验谱分别弱收敛至紧支测度 $\mu_a, \mu_b$，且 $U_n$ 为酉群 $U(n)$ 上的 Haar 均匀随机酉阵。则 $U_n A_n U_n^*$ 与 $B_n$ 渐近自由，从而 $U_n A_n U_n^* + B_n$ 的经验谱分布几乎必然弱收敛至自由加性卷积 $\mu_a \boxplus \mu_b$。
+> 2. **Haar 酉共轭渐近自由性**：设 $A_n, B_n$ 为确定性 Hermitian 阵序列，算子范数一致有界，经验谱分别弱收敛至紧支测度 $\mu_a, \mu_b$，且 $U_n$ 为酉群 $U(n)$ 上的 Haar 均匀随机酉阵。则 $U_n A_n U_n^*$ 与 $B_n$ 渐近自由，从而 $U_n A_n U_n^* + B_n$ 的经验谱分布几乎必然弱收敛至自由加性卷积 $\mu_a \boxplus \mu_b$。
 > 3. **Belinschi–Bercovici 从属不动点方程**：对 ${\mathbb{R}}$ 上任意（不必紧支的）概率测度 $\mu, \nu$，定义 $F_\mu(z) \coloneqq 1/G_\mu(z)$ 与 $H_\mu(z) \coloneqq F_\mu(z) - z$（$z\in{\mathbb{C}}^+$，满足 $\operatorname{Im} H_\mu(z) \ge 0$）。则对每个 $z\in{\mathbb{C}}^+$，映射 $w \mapsto g_z(w) \coloneqq z + H_\nu\bigl(z + H_\mu(w)\bigr)$ 在 ${\mathbb{C}}^+$ 内存在唯一不动点 $\omega_1(z) = \lim_{k\to\infty} g_z^{\circ k}(w_0)$，且自由加性卷积的 Cauchy 变换满足从属关系 $G_{\mu\boxplus\nu}(z) = G_\mu\bigl(\omega_1(z)\bigr)$。
 
 **证明要点.** (1) 记循环置换 $\gamma \coloneqq (1\;2\;\cdots\;m)\in S_m$。对混合矩 $\varphi_n\bigl(A_n^{(p(1))} D_n^{q(1)}\cdots A_n^{(p(m))} D_n^{q(m)}\bigr)$ 按高斯 Wick 配对公式展开，每个配对 $\pi\in\mathcal{P}_2(m)$（兼容颜色 $\pi\le\ker p$）贡献因子 $n^{\#(\gamma\pi) - 1 - m/2}\operatorname{tr}_{\pi\gamma}(D_n^{q(1)},\dots,D_n^{q(m)})$，其中 $\#\sigma$ 表置换 $\sigma$ 的轮换个数。由拓扑亏格不等式，$\#(\gamma\pi) \le 1 + m/2$，等号成立当且仅当 $\pi\in\mathrm{NC}_2(m)$ 为非交叉配对，此时 $\pi\gamma$ 恰对应 $\pi$ 的 Kreweras 补 $K(\pi)$，极限和与自由独立矩-累积量展开精确重合。
 
-(2) 对 Haar 酉阵混合矩 $\varphi_n\bigl(\prod_{k=1}^m U_n A_n^{q(k)} U_n^* B_n^{p(k)}\bigr)$ 应用 **Weingarten 积分公式**，各项标度为 $n^{m - 1 - |\alpha^{-1}\beta| - |\alpha| - |\beta^{-1}\gamma|}$，其中 $|\sigma| \coloneqq m - \#\sigma$ 为置换 $\sigma$ 写成对换乘积的最短长度。由凯莱距离三角不等式，$|\alpha^{-1}\beta| + |\alpha| + |\beta^{-1}\gamma| \ge |\gamma| = m - 1$，唯有落在恒等元到 $\gamma$ 测地线上的非交叉置换对在 $n\to\infty$ 时存活；对零均值多项式 $f_k(a), g_k(b)$，测地线条件迫使 $\alpha$ 或 $\beta^{-1}\gamma$ 至少含一个不动点，从而交替零均值乘积期望归零，证得渐近自由性。
+(2) 对 Haar 酉阵混合矩 $\varphi_n\bigl(\prod_{k=1}^m U_n A_n^{q(k)} U_n^* B_n^{p(k)}\bigr)$ 应用 **Weingarten 积分公式**，各项标度为 $n^{m - 1 - |\alpha^{-1}\beta| - |\alpha| - |\beta^{-1}\gamma|}$，其中 $|\sigma| \coloneqq m - \#\sigma$ 为置换 $\sigma$ 写成对换乘积的最短长度。由凯莱距离三角不等式，$|\alpha^{-1}\beta| + |\alpha| + |\beta^{-1}\gamma| \ge |\gamma| = m - 1$，唯有落在恒等元到 $\gamma$ 测地线上的非交叉置换对在 $n\to\infty$ 时存活；对零均值多项式 $f_k(a), g_k(b)$，测地线条件迫使 $\alpha$ 或 $\beta^{-1}\gamma$ 至少含一个不动点，从而交替零均值乘积期望归零，证得渐近自由性。对归一化迹用 Haar 测度的集中性（固定次数多项式的迹方差为 $O(n^{-2})$），即得几乎必然收敛。
 
-(3) 由形式级数关系 $\omega_1(z) \coloneqq z - R_\nu(G_{\mu\boxplus\nu}(z))$ 与 $\omega_2(z) \coloneqq z - R_\mu(G_{\mu\boxplus\nu}(z))$ 消去 $R$-变换即得 $g_z(\omega_1(z)) = \omega_1(z)$；利用 Cauchy–Schwarz 不等式证得 $\operatorname{Im} H_\mu(z) > 0$（对非 Dirac 测度），从而 $g_z$ 为 ${\mathbb{C}}^+$ 到自身的非自同构全纯映射，由 Schwarz 引理与 Vitali 收敛定理即证迭代全局收敛至唯一不动点。 $\blacksquare$
+(3) 由自由加性卷积的解析从属定理，存在 $\omega_1,\omega_2:{\mathbb{C}}^+\to{\mathbb{C}}^+$，满足 $F_{\mu\boxplus\nu}(z)=F_\mu(\omega_1(z))=F_\nu(\omega_2(z))=\omega_1(z)+\omega_2(z)-z$。于是 $\omega_2=z+H_\mu(\omega_1)$，$\omega_1=z+H_\nu(\omega_2)$，合成即得不动点方程。由 Cauchy–Schwarz 不等式，$\operatorname{Im}H_\nu\ge0$，所以 $g_z$ 的像落在 $\operatorname{Im}w\ge\operatorname{Im}z$ 内。将已知不动点变换到单位圆盘中心，Schwarz 引理给出每个以原点为心的紧子圆盘上径向的严格一致收缩，故不动点唯一且迭代全局收敛。 $\blacksquare$
 
 当考察独立随机正定矩阵的乘积 $A_n^{1/2} U_n B_n U_n^* A_n^{1/2}$ 或随机子矩阵投影压缩 $P_n X_n P_n$ 时，加性 $R$-变换被乘性 $S$-变换取代。
 
 > [!IMPORTANT] 命题 11.12（Voiculescu $S$-变换、自由乘性卷积与自由压缩）
-> 设 $\mu$ 为支集含于 $[0, \infty)$ 且满足 $\mu(\{0\}) < 1$（从而一阶矩 $m_1(\mu) > 0$）的概率测度。定义矩生成函数 $\psi_\mu(z) \coloneqq \int_0^\infty \frac{z x}{1 - z x}\,\mathrm{d}\mu(x) = \sum_{n=1}^\infty m_n(\mu) z^n = \frac{1}{z} G_\mu(1/z) - 1$，记其在 $w=0$ 附近的复合逆为 $\chi_\mu(w) \coloneqq \psi_\mu^{\langle -1\rangle}(w)$，定义 **$S$-变换**（$S$-transform）为
+> 设 $\mu$ 为支集含于 $[0, \infty)$ 且满足 $\mu(\{0\}) < 1$（从而一阶矩 $m_1(\mu) > 0$）的紧支概率测度，对 $\nu$ 也作相同假设。定义矩生成函数 $\psi_\mu(z) \coloneqq \int_0^\infty \frac{z x}{1 - z x}\,\mathrm{d}\mu(x) = \sum_{n=1}^\infty m_n(\mu) z^n = \frac{1}{z} G_\mu(1/z) - 1$，记其在 $w=0$ 附近的复合逆为 $\chi_\mu(w) \coloneqq \psi_\mu^{\langle -1\rangle}(w)$，定义 **$S$-变换**（$S$-transform）为
 >
 > $$
 > S_\mu(w) \coloneqq \frac{1 + w}{w}\,\chi_\mu(w). \tag{11.21}
@@ -401,7 +411,7 @@ $$
 
 **证明.** (1) 设 $w = \psi_\mu(z)$，则 $z = \chi_\mu(w) = \frac{w}{1+w}S_\mu(w)$，且 $G_\mu(1/z) = z(1 + w) = w S_\mu(w)$。对 $u \coloneqq w S_\mu(w)$ 应用 $R$-变换定义 $G_\mu^{\langle -1\rangle}(u) = R_\mu(u) + \frac{1}{u}$，立得 $\frac{1 + w}{w S_\mu(w)} = \frac{1}{z} = R_\mu(w S_\mu(w)) + \frac{1}{w S_\mu(w)}$，移项消去 $\frac{1}{w S_\mu(w)}$ 即证 $S_\mu(w) = 1/R_\mu(w S_\mu(w))$。乘性线性化 (11.22) 可由非交叉划分格上的 Kreweras 补卷积恒等式 $\kappa_n(ab,\dots,ab) = \sum_{\pi\in\mathrm{NC}(n)}\kappa_\pi(a)\kappa_{K(\pi)}(b)$ 导出（对应生成函数复合乘积）。
 
-(2) 利用迹性与 $p^2 = p$，计算 $x_t$ 在 $(p\mathcal{A}p, \tau_p)$ 中的 $n$ 阶矩：$\tau_p(x_t^n) = t\,\tau((t p x p)^n) = t^{n+1}\tau(x p x p \cdots x p)$。由 $x$ 与 $p$ 自由独立，混合自由累积量全为零，故非交叉矩-累积量公式只保留将奇数位（$x$）与偶数位（$p$）分开的无交叉配对 $\pi \cup \sigma \in \mathrm{NC}(2n)$，即等价于 $\sigma \le K(\pi)$（$K(\pi)$ 为 $\pi\in\mathrm{NC}(n)$ 的 Kreweras 补，满足组合恒等式 $\#\pi + \#K(\pi) = n + 1$）。于是
+(2) 利用迹性与 $p^2 = p$，计算 $x_t$ 在 $(p\mathcal{A}p, \tau_p)$ 中的 $n$ 阶矩：$\tau_p(x_t^n) = t\,\tau((t p x p)^n) = t^{n+1}\tau(x p x p \cdots x p)$。由 $x$ 与 $p$ 自由独立，混合自由累积量全为零，故非交叉矩-累积量公式只保留将奇数位（$x$）与偶数位（$p$）分开的非交叉划分 $\pi \cup \sigma \in \mathrm{NC}(2n)$，即等价于 $\sigma \le K(\pi)$（$K(\pi)$ 为 $\pi\in\mathrm{NC}(n)$ 的 Kreweras 补，满足组合恒等式 $\#\pi + \#K(\pi) = n + 1$）。于是
 
 $$
 \begin{aligned}
@@ -435,9 +445,9 @@ $$
 > [!WARNING] 有限样本四阶累积量偏移、超临界非普适性与重尾失效
 > 在将本章渐近定理用于有限维数值分析或统计检验时，须谨防三类隐蔽陷阱：
 >
-> 1. **边缘普适性的缓慢 $O(n^{-1/3})$ 有限样本偏移**：尽管非高斯 Wigner 阵（如 Rademacher $\pm 1$ 阵，四阶累积量 $\kappa_4 = -2$）渐近收敛至 $\mathrm{TW}_1$，但非零 $\kappa_4$ 会在谱边缘引入确定性的 $O(n^{-1})$ 偏移；乘以边缘放大因子 $n^{2/3}$ 后，该偏差在 Tracy–Widom 坐标系下表现为缓慢衰减的 $O(n^{-1/3})$ 负偏移（$n=350$ 时仍约 $-0.3$），直接拿中等规模数据与未修正 $F_1$ 分位数对照易致显著性水平失准。
-> 2. **超临界 BBP 涨落对局域尖峰不具普适性**：定理 11.6 中的高斯方差 (11.14) 依赖高斯系综旋转不变性；对非高斯 Wigner 阵配稀疏尖峰（如 $u = e_1$），$\sqrt{n}(\lambda_1 - \lambda_0)$ 的渐近方差包含与 $\kappa_4 \|u\|_4^4$ 成正比的附加项，仅当尖峰向量离域（$\|u\|_\infty \to 0$）时方恢复高斯普适方差。
-> 3. **重尾矩阵元破坏半圆律与软边缘标度**：一旦矩阵元四阶矩发散，最大特征值即可能脱离 $2 + O(n^{-2/3})$；若方差发散（$\alpha < 2$），则半圆律与自由加性卷积框架整体失效，须改用重尾 Lévy 谱理论。
+> 1. **边缘普适性的缓慢 $O(n^{-1/3})$ 有限样本偏移**：尽管非高斯 Wigner 阵（如 Rademacher $\pm 1$ 阵，四阶累积量 $\kappa_4 = -2$）渐近收敛至 $\mathrm{TW}_1$，但这里的负 $\kappa_4$ 会在谱边缘引入确定性的 $O(n^{-1})$ 偏移；乘以边缘放大因子 $n^{2/3}$ 后，该偏差在 Tracy–Widom 坐标系下表现为缓慢衰减的 $O(n^{-1/3})$ 负偏移（$n=350$ 时仍约 $-0.3$），直接拿中等规模数据与未修正 $F_1$ 分位数对照易致显著性水平失准。
+> 2. **超临界 BBP 涨落对局域尖峰不具普适性**：定理 11.6 中的高斯方差 (11.14) 依赖高斯系综旋转不变性；对非高斯 Wigner 阵配稀疏尖峰（如 $u = e_1$），$\sqrt{n}(\lambda_1 - \lambda_0)$ 的渐近方差包含与 $\kappa_4 \|u\|_4^4$ 成正比的附加项，当尖峰向量离域（$\|u\|_\infty \to 0$）时该附加项消失。
+> 3. **重尾矩阵元破坏半圆律与软边缘标度**：一旦矩阵元四阶矩发散，最大特征值即可能脱离 $2 + O(n^{-2/3})$；若方差发散（$\alpha < 2$），则通常的半圆律及基于矩的推导失效，谱极限须用重尾 Lévy 谱理论。
 
 ## 11.4 数值实验：Fredholm 行列式求积与 BBP 相变扫描
 
@@ -474,7 +484,7 @@ def tw2_cdf(s, m=48, upper=14.0):
 
 # 校验求积所得 TW2 均值与标准差
 sg = np.linspace(-9.0, 5.0, 281)
-fg = np.array([tw2_cdf(v, m=44) for v in sg])
+fg = np.array([tw2_cdf(v) for v in sg])
 pdf = np.gradient(fg, sg[1] - sg[0])
 mu2 = float(np.trapezoid(sg * pdf, sg))
 sd2 = float(np.sqrt(np.trapezoid((sg - mu2) ** 2 * pdf, sg)))
@@ -574,7 +584,7 @@ $$
 
   并验证两者均满足 $\int_0^\infty p_\beta(s)\,\mathrm{d} s = 1$ 与 $\int_0^\infty s\,p_\beta(s)\,\mathrm{d} s = 1$。
 2. **11.2** **[基础]**  设 $\mathrm{He}_k(x) = (-1)^k e^{x^2/2}\frac{\mathrm{d}^k}{\mathrm{d} x^k} e^{-x^2/2}$ 为概率论首一 Hermite 多项式，$\psi_k(x) = (2\pi)^{-1/4}(k!)^{-1/2}\mathrm{He}_k(x)e^{-x^2/4}$ 为标准正交 Hermite 函数。(1) 证明导数关系 $\mathrm{He}_k'(x) = k\,\mathrm{He}_{k-1}(x)$ 与三项递推关系 $x\mathrm{He}_k(x) = \mathrm{He}_{k+1}(x) + k\,\mathrm{He}_{k-1}(x)$（$k\ge 1$）；(2) 由此推出 $x\psi_k(x) = \sqrt{k+1}\,\psi_{k+1}(x) + \sqrt{k}\,\psi_{k-1}(x)$，并通过伸缩求和完整证明 Christoffel–Darboux 公式 (11.4) 及其对角极限。
-3. **11.3** **[进阶]**  考虑秩一尖峰实对称 Wigner 矩阵 $M_n = W_n/\sqrt{n} + \theta v v^T$（$\|v\|_2 = 1$，$\theta > 0$，$W_n/\sqrt{n}$ 的经验谱弱收敛至半圆律，预解阵满足各向同性局部律 $v^T (W_n/\sqrt{n} - z I_n)^{-1} v \xrightarrow{\text{a.s.}} m_{\mathrm{sc}}(z)$）。(1) 利用矩阵行列式引理写出离群特征值主方程 $1 + \theta m_{\mathrm{sc}}(\lambda) = 0$，证明其在 $(2, \infty)$ 上有实解当且仅当 $\theta > 1$，并导出极限位置 $\lambda_1 \to \theta + 1/\theta$；(2) 用 Sherman–Morrison 公式计算 $v^T(M_n - z I_n)^{-1} v$ 在极点 $z = \lambda_1$ 处的留数，严格证明主特征向量重叠满足 $\langle \hat{v}_1, v\rangle^2 \xrightarrow{\text{a.s.}} 1 - 1/\theta^2$（$\theta > 1$）。
+3. **11.3** **[进阶]**  考虑秩一尖峰实对称 Wigner 矩阵 $M_n = W_n/\sqrt{n} + \theta v v^T$（$\|v\|_2 = 1$，$\theta > 0$，$W_n/\sqrt{n}$ 的最大特征值几乎必然趋于 $2$，对确定性单位向量 $v$ 在 $\operatorname{Re}z>2$ 的每个紧集上一致满足 $v^T (W_n/\sqrt{n} - z I_n)^{-1} v \xrightarrow{\text{a.s.}} m_{\mathrm{sc}}(z)$）。(1) 利用矩阵行列式引理写出离群特征值主方程 $1 + \theta m_{\mathrm{sc}}(\lambda) = 0$，证明其在 $(2, \infty)$ 上有实解当且仅当 $\theta > 1$，并导出极限位置 $\lambda_1 \to \theta + 1/\theta$；(2) 用 Sherman–Morrison 公式计算 $v^T(M_n - z I_n)^{-1} v$ 在极点 $z = \lambda_1$ 处的留数，严格证明主特征向量重叠满足 $\langle \hat{v}_1, v\rangle^2 \xrightarrow{\text{a.s.}} 1 - 1/\theta^2$（$\theta > 1$）。
 4. **11.4** **[进阶]**  设 $P_n, Q_n$ 为两个秩恰为 $n/2$（$n$ 为偶数）的 $n\times n$ 正交投影矩阵，经独立 Haar 随机酉阵旋转后渐近自由，各自极限谱分布均为 $\mu_{1/2} = \frac{1}{2}(\delta_0 + \delta_1)$。(1) 计算 Cauchy 变换 $G_{\mu_{1/2}}(z)$ 并反解求出其自由 $R$-变换 $R_{\mu_{1/2}}(w) = \frac{w - 1 + \sqrt{1+w^2}}{2w}$；(2) 利用自由加性卷积 $R_{\mu_{1/2}\boxplus\mu_{1/2}} = 2 R_{\mu_{1/2}}$ 反解出 $G_{\mu_{1/2}\boxplus\mu_{1/2}}(z) = \frac{1}{\sqrt{z(z-2)}}$，并由 Stieltjes 反演公式证明 $P_n + U_n Q_n U_n^*$ 的极限谱分布为 $(0, 2)$ 上的自由反正弦律 $\frac{1}{\pi\sqrt{x(2-x)}}\,\mathbf{1}_{(0,2)}(x)\,\mathrm{d} x$。
 5. **11.5** **[挑战]**  证明 Airy 核限制算子 $K_s \coloneqq K_{\mathrm{Airy}}|_{[s,\infty)}$ 在 $L^2([s,\infty))$ 上为严格压缩的正自伴迹类算子（$0 \le K_s < I$，$\|K_s\|_1 < \infty$），这是 Fredholm 行列式 $F_2(s) = \det(I - K_s)$ 良定义与 Bornemann 求积收敛的理论基础：(1) 利用积分表示 (11.8) 写出分解 $K_s = A_s^* A_s$，证明 $\|K_s\|_1 = \operatorname{Tr}(K_s) = \|A_s\|_{\mathrm{HS}}^2 = \int_s^\infty (u - s)\mathrm{Ai}(u)^2\,\mathrm{d} u$；(2) 结合 Airy 函数正实轴衰减界 $|\mathrm{Ai}(u)| \le C(1+u_+)^{-1/4}\exp(-\frac{2}{3}u_+^{3/2})$ 证明 $\operatorname{Tr}(K_s) < \infty$，并进一步验证精确闭式公式
 
@@ -583,4 +593,4 @@ $$
 $$
 
   (3) 借 Airy 变换在 $L^2({\mathbb{R}})$ 上的酉性说明 $0 \le K_s \le I$，并用解析延拓说明 $1$ 不是 $K_s$ 的特征值，从而 $F_2(s) > 0$ 对一切 $s\in{\mathbb{R}}$ 成立。
-6. **11.6** **[编程]**  编写自包含 Python（NumPy / SciPy）程序验证 Wigner 矩阵边缘普适性：(1) 利用定理 11.4 的算子恒等式 $F_1(s) = \det(I - T_s)$（核 $T_s(u,v) = \mathrm{Ai}(u+v+s)$ 在 $L^2([0,\infty))$ 上）编写 Bornemann Nyström 求积函数计算高精度 $\mathrm{TW}_1$ 分布函数 $F_1(s)$；(2) 对 $n=350$ 的实对称非高斯 Rademacher $\pm 1$ Wigner 阵（上三角独立取 $\pm 1$，对角取 $\pm\sqrt{2}$ 以匹配二阶矩）与同尺寸 $\mathrm{GOE}_n$ 各抽样 $400$ 次，计算重标度最大特征值 $\xi = n^{2/3}(\lambda_{\max} - 2)$ 的均值、标准差与分位点经验分布，对比两者与理论 $F_1(s)$ 的吻合度，并定量检出 Rademacher 阵在有限维下的 $O(n^{-1/3})$ 四阶累积量偏移。
+6. **11.6** **[编程]**  编写自包含 Python（NumPy / SciPy）程序验证 Wigner 矩阵边缘普适性：(1) 利用定理 11.4 的算子恒等式 $F_1(s) = \det(I - T_s)$（核 $T_s(u,v) = \mathrm{Ai}(u+v+s)$ 在 $L^2([0,\infty))$ 上）编写 Bornemann Nyström 求积函数计算高精度 $\mathrm{TW}_1$ 分布函数 $F_1(s)$；(2) 对 $n=350$ 的实对称非高斯 Rademacher $\pm 1$ Wigner 阵（上三角独立取 $\pm 1$，对角取 $\pm\sqrt{2}$ 以匹配二阶矩）与同尺寸 $\mathrm{GOE}_n$ 各抽样 $400$ 次，计算重标度最大特征值 $\xi = n^{2/3}(\lambda_{\max} - 2)$ 的均值、标准差与分位点经验分布，对比两者与理论 $F_1(s)$ 的吻合度，并估计 Rademacher 阵相对理论极限的有限样本均值偏移，与 $-2n^{-1/3}$ 比较。

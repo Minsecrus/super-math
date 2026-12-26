@@ -14,7 +14,7 @@
 所有信息论下界的共同逻辑在于：任何基于观测数据的统计推断本质上都是一次数据压缩或信道处理；若两个候选模型诱导的数据分布过于接近，便没有任何估计器能够稳定区分它们。下文统一采用自然对数 $\log$（单位为奈特 $\mathrm{nat}$，区别于卷九第 17 章以 $\log_2$ 为底的比特 $\mathrm{bit}$ 约定）。
 
 > [!NOTE] 定义 6.1（Shannon 熵、互信息与 $f$-散度）
-> 1. 对离散随机变量 $X\sim P$，其**Shannon 熵**为 $H(X) \coloneqq -\sum_x P(x)\log P(x)$；给定另一离散变量 $Y$，条件熵为 $H(X\mid Y) \coloneqq \mathbb{E}_Y[H(X\mid Y=y)]$，**互信息**定义为 $I(X;Y) \coloneqq H(X) - H(X\mid Y) = \mathrm{KL}(P_{X,Y}\|P_X\otimes P_Y)$（连续或一般测度下以后者为定义）。
+> 1. 对离散随机变量 $X\sim P$，其**Shannon 熵**为 $H(X) \coloneqq -\sum_x P(x)\log P(x)$；给定另一离散变量 $Y$，条件熵为 $H(X\mid Y) \coloneqq \mathbb{E}_Y[H(X\mid Y=y)]$。若 $H(X)<\infty$，**互信息**可写为 $I(X;Y) \coloneqq H(X) - H(X\mid Y) = \mathrm{KL}(P_{X,Y}\|P_X\otimes P_Y)$（一般情形取相对熵为定义）。
 > 2. 设 $f:(0,\infty)\to{\mathbb{R}}$ 为凸函数且 $f(1)=0$（约定 $f(0)\coloneqq\lim_{t\downarrow 0}f(t)$ 与 $0\cdot f(0/0)\coloneqq0$）。对概率测度 $P\ll Q$，记**似然比** $L \coloneqq \frac{\mathrm{d} P}{\mathrm{d} Q}$，定义 **$f$-散度**为
 >
 > $$
@@ -100,7 +100,7 @@ $$
   = \frac{n\|\mu_1 - \mu_2\|_2^2}{2\sigma^2}.
 $$
 
-当 $\mathrm{KL}(P\|Q)$ 较大（如超过 $2$）时，Pinsker 界 $\sqrt{\mathrm{KL}/2}$ 超过 $1$ 而失去意义；此时借助 Hellinger 亲和度与 Bretagnolle–Huber 不等式可获得始终严格小于 $1$ 的总变差控制。
+当 $\mathrm{KL}(P\|Q)$ 较大（如超过 $2$）时，Pinsker 界 $\sqrt{\mathrm{KL}/2}$ 超过 $1$ 而失去意义；此时借助 Hellinger 亲和度与 Bretagnolle–Huber 不等式在 KL 散度有限时可获得严格小于 $1$ 的总变差控制。
 
 > [!IMPORTANT] 命题 6.4（Hellinger 张量化与 Bretagnolle–Huber 不等式）
 > 对任意具有公共支配测度 $\mu$（密度 $p,q$）的概率测度 $P,Q$，记 Hellinger 亲和度 $A(P,Q)\coloneqq\int\sqrt{p q}\,\mathrm{d}\mu = 1 - H^2(P,Q)$。则：
@@ -108,7 +108,7 @@ $$
 > 1. $A(P^{\otimes n}, Q^{\otimes n}) = A(P,Q)^n$，且 $H^2(P,Q) \le \mathrm{TV}(P,Q) \le \sqrt{1 - A(P,Q)^2}$；
 > 2. **Bretagnolle–Huber 不等式**：$1 - \mathrm{TV}(P,Q) \ge \frac{1}{2}\exp\bigl(-\mathrm{KL}(P\|Q)\bigr)$。
 
-**证明.** (1) 亲和度在乘积空间上按 Fubini 定理拆分为 $n$ 重一维积分之积即得 $A(P^{\otimes n}, Q^{\otimes n}) = A(P,Q)^n$。而由 Cauchy–Schwarz 不等式，
+**证明.** (1) 亲和度在乘积空间上按 Fubini 定理拆分为 $n$ 重一维积分之积即得 $A(P^{\otimes n}, Q^{\otimes n}) = A(P,Q)^n$。由 $(\sqrt p-\sqrt q)^2\le|p-q|$ 积分得 $H^2(P,Q)\le\mathrm{TV}(P,Q)$。再由 Cauchy–Schwarz 不等式，
 
 $$
 \begin{aligned}
@@ -277,7 +277,7 @@ $$
 > \widehat{f}_h(x) \coloneqq \frac{1}{n h^d}\sum_{i=1}^n K\!\left(\frac{x - X_i}{h}\right).
 > $$
 >
->   对偏差作 $\beta$ 阶 Taylor 展开得 $\bigl|\mathbb{E}[\widehat{f}_h(x)] - f(x)\bigr| = O(L h^\beta)$，独立同分布方差满足 $\operatorname{Var}(\widehat{f}_h(x)) = O\bigl((n h^d)^{-1}\bigr)$。平衡平方偏差与方差 $h^{2\beta} \asymp (n h^d)^{-1}$ 得最优带宽 $h^* \asymp n^{-1/(2\beta+d)}$，从而逐点均方误差达到
+>   作 $s$ 阶 Taylor 展开并用 Hölder 条件控制余项得 $\bigl|\mathbb{E}[\widehat{f}_h(x)] - f(x)\bigr| = O(L h^\beta)$，独立同分布方差满足 $\operatorname{Var}(\widehat{f}_h(x)) = O\bigl((n h^d)^{-1}\bigr)$。平衡平方偏差与方差 $h^{2\beta} \asymp (n h^d)^{-1}$ 得最优带宽 $h^* \asymp n^{-1/(2\beta+d)}$，从而逐点均方误差达到
 >
 > $$
 > \mathbb{E}\bigl[(\widehat{f}_{h^*}(x) - f(x))^2\bigr] = O\!\left(n^{-\frac{2\beta}{2\beta + d}}\right)
@@ -294,7 +294,7 @@ $$
 > \end{aligned}
 > $$
 >
->   当局部加权设计矩阵奇异或最小特征值低于预设正阈值时，将估计值截断至 $[-L,L]$ 或置零以规避极小概率事件下的数值发散。当 $s=0$ 时退化为 **Nadaraya–Watson 核回归**，但在区域边界处会产生 $O(h)$ 额外边界偏差；当 $s\ge 1$ 时局部多项式自动消除边界偏差，取最优带宽 $h^* \asymp n^{-1/(2\beta+d)}$ 同样达到 $O\bigl(n^{-2\beta/(2\beta+d)}\bigr)$ 的 $L^2([0,1]^d)$ 均方误差。
+>   为使各阶尺度可比，以 $u_i=(X_i-x)/h$ 的单项式向量 $b(u_i)=(u_i^\alpha)_{|\alpha|\le s}$ 作基，常数项不变。若归一化设计阵 $n^{-1}\sum_i K_h(X_i-x)b(u_i)b(u_i)^T$ 的最小特征值低于一个充分小的固定正阈值，便令估计值为零。当 $s=0$ 时得到带此保护的 **Nadaraya–Watson 核回归**，其在边界处对 $\beta\le1$ 的函数仍有 $O(h^\beta)$ 偏差。对更光滑的函数，局部常数拟合在边界处通常有一阶偏差；采用相应的 $s\ge1$ 阶多项式可消去至 $s$ 阶的 Taylor 项，使偏差保持为 $O(h^\beta)$。取 $h^*\asymp n^{-1/(2\beta+d)}$，积分均方误差为 $O(n^{-2\beta/(2\beta+d)})$。
 
 运用本节已证的 Assouad 超立方体引理（定理 6.7），即可证明 $n^{-2\beta/(2\beta+d)}$ 在极小极大意义下不可逾越。
 
@@ -307,9 +307,9 @@ $$
 >   \le c_2\, n^{-\frac{2\beta}{2\beta + d}}. \tag{6.11}
 > $$
 >
-> （对 $L^2$-Sobolev 椭球 $W^{\beta,2}(L)$ 以及支集于 $[0,1]^d$ 上的非参数密度估计，同样成立精确极小极大率 $\Theta\bigl(n^{-2\beta/(2\beta+d)}\bigr)$。）
+> （对 $L^2$-Sobolev 椭球 $W^{\beta,2}(L)$ 以及 $[0,1]^d$ 上相应光滑类中的密度估计（密度类取 $L>1$，使其包含均匀密度的非平凡扰动），同样成立精确极小极大率 $\Theta\bigl(n^{-2\beta/(2\beta+d)}\bigr)$。）
 
-**利用 Assouad 引理的完整下界证明.** 上界由命题 6.10(2) 的截断局部多项式回归给出：均匀设计满足 $p_X\equiv 1$，在大样本下局部加权设计阵以 $1 - O(e^{-c n h^d})$ 的概率一致良态，极小概率病态事件上借助 $\Sigma(\beta,L)$ 的一致界 $\|f\|_\infty\le L$ 仅贡献 $O(L^2 e^{-c n h^d}) = o(n^{-2\beta/(2\beta+d)})$；而对有界小样本量，零估计量 $\widehat{f}\equiv 0$ 亦直接具有有限风险上界 $L^2$。下证匹配下界。固定光滑紧支隆起函数 $\phi\in C_c^\infty\bigl((-\frac{1}{2},\frac{1}{2})^d\bigr)$（非恒为零），并令分辨率整数 $m\ge 1$ 待定。将单位超立方体 $[0,1]^d$ 均匀划分为 $M \coloneqq m^d$ 个边长为 $1/m$ 的互不相交小立方体，记其中心为 $x_1,\dots,x_M$。在每个小块上构造缩放置位隆起函数
+**利用 Assouad 引理的完整下界证明.** 上界由命题 6.10(2) 的截断局部多项式回归给出：均匀设计满足 $p_X\equiv 1$，对每个固定查询点，归一化的局部加权设计阵以 $1 - O(e^{-c n h^d})$ 的概率一致良态，极小概率病态事件上借助 $\Sigma(\beta,L)$ 的一致界 $\|f\|_\infty\le L$ 仅贡献 $O(L^2 e^{-c n h^d}) = o(n^{-2\beta/(2\beta+d)})$；而对有界小样本量，零估计量 $\widehat{f}\equiv 0$ 亦直接具有有限风险上界 $L^2$。下证匹配下界。固定光滑紧支隆起函数 $\phi\in C_c^\infty\bigl((-\frac{1}{2},\frac{1}{2})^d\bigr)$（非恒为零），并令分辨率整数 $m\ge 1$ 待定。将单位超立方体 $[0,1]^d$ 均匀划分为 $M \coloneqq m^d$ 个边长为 $1/m$ 的互不相交小立方体，记其中心为 $x_1,\dots,x_M$。在每个小块上构造缩放置位隆起函数
 
 $$
 \psi_j(x) \coloneqq c_0\, m^{-\beta}\, \phi\bigl(m(x - x_j)\bigr), \qquad j = 1,\dots,M.
@@ -356,22 +356,29 @@ $$
 极小极大风险 (6.4) 的外层下确界遍历*所有*可测估计量，而不限制其计算时间。然而在高维结构化推断中，常存在一个介于“信息论可解”与“多项式时间算法可解”之间的显著鸿沟——**计算–统计间隙**（computational–statistical gap）。
 
 > [!IMPORTANT] 命题 6.12（植入团、稀疏 PCA 间隙与低次多项式硬度判据）
-> 1. **植入团（Planted Clique）与稀疏 PCA 间隙**：在随机图零假设 $\mathbb{Q} = G(N, 1/2)$（$N$ 顶点每条边独立以 $1/2$ 出现）中随机植入一个大小为 $k$ 的完全子图（团），记分布为 $\mathbb{P}$。信息论极限下，因 $G(N,1/2)$ 最大团阶为 $2\log_2 N$，只要 $k > 2\log_2 N$ 即可用暴力枚举识别植入团；但已知所有多项式时间算法（如度计数、谱方法与半定规划松弛）均要求 $k = \Omega(\sqrt{N})$，区间 $2\log_2 N \ll k \ll \sqrt{N}$ 构成著名的平均情况硬度猜想区。借助归约可证明：在 $s$-稀疏尖峰协方差模型 $\Sigma = I_d + \theta v v^T$（$\|v\|_0 \le s$）的**稀疏主成分分析（Sparse PCA）**中，信息论极小极大样本复杂度为 $n \gtrsim \frac{s\log d}{\theta^2}$，但若植入团猜想成立，则任何多项式时间算法均需 $n \gtrsim \frac{s^2}{\theta^2}$ 的样本量。
+> 1. **植入团（Planted Clique）与稀疏 PCA 间隙**：在随机图 $\mathbb{Q}=G(N,1/2)$ 中均匀抽取 $k$ 个顶点并补齐其间所有边，记所得分布为 $\mathbb{P}$。当 $k>2\log_2 N$ 时，零假设下 $k$ 阶团的期望数 $\binom Nk 2^{-\binom k2}$ 趋于零，故枚举即可高概率区分两种分布。谱方法在 $k$ 达到充分大常数倍的 $\sqrt N$ 时可行，而对 $k=N^{1/2-\epsilon}$（固定 $0<\epsilon<1/2$），不存在能强区分两者的多项式时间算法仍是猜想。类似的计算与统计差距也见于**稀疏主成分分析**：在高斯尖峰模型 $\Sigma=I_d+\theta vv^T$（$\|v\|_2=1,\ \|v\|_0\le s$）中，穷举支集可以利用稀疏结构；基于植入团的条件性计算下界则依赖具体的维数、稀疏度和信号强度范围。
 > 2. **低次多项式似然比方法**（Low-Degree Polynomial Method）：对高维假设检验 $H_0:\mathbb{Q}$ 对 $H_1:\mathbb{P}$，记似然比 $L \coloneqq \frac{\mathrm{d}\mathbb{P}}{\mathrm{d}\mathbb{Q}}\in L^2(\mathbb{Q})$，并将 $L$ 正交投影至次数不超过 $D$ 的多元多项式子空间得到 $L^{\le D} \coloneqq \operatorname{Proj}_{\le D}(L)$。由 Hilbert 空间对偶，其去中心化范数精确刻画全部 $D$ 次以下多项式检验统计量的最优信噪比：
 >
 > $$
 > \bigl\|L^{\le D} - 1\bigr\|_{L^2(\mathbb{Q})}
->     = \sup_{\substack{\deg(f)\le D \\ \mathbb{E}_{\mathbb{Q}}[f]=0}}
+>     = \sup_{\substack{\deg(f)\le D \\ \mathbb{E}_{\mathbb{Q}}[f]=0 \\ 0<\mathbb{E}_{\mathbb{Q}}[f^2]<\infty}}
 >       \frac{\mathbb{E}_{\mathbb{P}}[f]}{\sqrt{\mathbb{E}_{\mathbb{Q}}[f^2]}}. \tag{6.12}
 > $$
 >
->   低次硬度框架断言：若对 $D = \Omega(\log N)$ 始终有 $\|L^{\le D}-1\|_{L^2(\mathbb{Q})} = O(1)$，则无多项式时间算法能强区分 $\mathbb{P}$ 与 $\mathbb{Q}$。以植入团为例，将邻接矩阵编码为 $A_{ij}\in\{\pm 1\}$，在正交 Fourier 基 $\chi_H(A)=\prod_{e\in E(H)}A_e$ 下 $\mathbb{E}_{\mathbb{P}}[\chi_H(A)] \approx (k/N)^{|V(H)|}$，于是按顶点数 $v=|V(H)|$ 累加平方投影给出 $\sim \sum_{v} N^v (k/N)^{2v} = \sum_v (k^2/N)^v$：当 $k \ll \sqrt{N}$ 时在 $D=O(\log N)$ 阶内保持 $O(1)$，精确预测出 $k = \Theta(\sqrt{N})$ 的计算相变阈值。
+>   这个恒等式只对多项式统计量的均值差作出断言，由此推测一般算法的计算难度还需额外假设。以植入团为例，将边编码为 $A_e\in\{\pm1\}$，存在的边取 $+1$。对非空边集 $H$，令 $v$ 为其端点总数，则正交 Fourier 基函数 $\chi_H=\prod_{e\in H}A_e$ 的期望恰为所有端点同时被选入团的概率 $\binom{k}{v}/\binom{N}{v}$。设 $a_{v,D}$ 为 $v$ 个标号顶点上无孤立点且边数至多 $D$ 的简单图数，于是
+>
+> $$
+> \|L^{\le D}-1\|_{L^2(\mathbb Q)}^2
+>     =\sum_{v=2}^{\min(2D,N)}a_{v,D}\,\frac{\binom{k}{v}^2}{\binom{N}{v}}.
+> $$
+>
+>   对固定 $D$，当 $k=o(\sqrt N)$ 时各项均趋零。若 $D=O(\log N)$，则由 $a_{v,D}\le\min(2^{v^2/2},(1+v^2)^D)$ 得 $\log a_{v,D}=O(v\sqrt D\log(2D))$（按 $v\le\sqrt D$ 与否分开估计）。故在 $k\le N^{1/2-\epsilon}$ 时，总和由公比为 $N^{-2\epsilon+o(1)}$ 的几何级数控制，仍趋于零。
 
 ## 6.3 经验过程、复杂度链化、PAC–Bayes 与算法稳定性
 
 ### 6.3.1 Rademacher 复杂度、VC 维与经验过程核心
 
-转向统计学习理论：给定独立同分布样本 $S=(Z_1,\dots,Z_n)\sim P^{\otimes n}$ 与有界损失函数类 $\mathcal{F} \subseteq [0,1]^{\mathcal{Z}}$，记总体风险 $P f \coloneqq \mathbb{E}[f(Z)]$，**经验风险** $P_n f \coloneqq \frac{1}{n}\sum_{i=1}^n f(Z_i)$。经验风险极小化（ERM）算法 $\widehat{f}\in\operatorname*{arg\,min}_{f\in\mathcal{F}} P_n f$ 的超额风险受**一致偏差** $\sup_{f\in\mathcal{F}}(P f - P_n f)$ 直接控制。
+转向统计学习理论：给定独立同分布样本 $S=(Z_1,\dots,Z_n)\sim P^{\otimes n}$ 与有界损失函数类 $\mathcal{F} \subseteq [0,1]^{\mathcal{Z}}$，记总体风险 $P f \coloneqq \mathbb{E}[f(Z)]$，**经验风险** $P_n f \coloneqq \frac{1}{n}\sum_{i=1}^n f(Z_i)$。经验风险极小化（ERM）算法 $\widehat{f}\in\operatorname*{arg\,min}_{f\in\mathcal{F}} P_n f$ 的超额风险受**一致偏差** 的两倍 $2\sup_{f\in\mathcal{F}}|P f - P_n f|$ 控制。
 
 > [!NOTE] 定义 6.13（Rademacher 复杂度、增长函数与 VC 维）
 > 1. 设 $\sigma_1,\dots,\sigma_n$ 为独立均匀取自 $\{-1,+1\}$ 的 Rademacher 随机符号。函数类 $\mathcal{F}$ 在样本 $S=(z_1,\dots,z_n)$ 上的**经验 Rademacher 复杂度**定义为
@@ -563,16 +570,16 @@ $$
 
 Dudley 熵积分立即带来两项推论：(1) 结合 Haussler 覆盖数界 $\log N(\varepsilon, \mathcal{H}, d_n) = O(V\log(1/\varepsilon))$（对 $\operatorname{VC}(\mathcal{H})=V$），取 $\alpha=0$ 积分收敛得 $\mathfrak{R}_n(\mathcal{H}) = O(\sqrt{V/n})$，成功消除了定理 6.16 中的多余因子 $\sqrt{\log n}$；(2) 若函数类 $\mathcal{F}$（具平方可积包络 $F$）满足**一致熵积分条件** $\int_0^\infty \sup_Q \sqrt{\log N(\varepsilon\|F\|_{L^2(Q)}, \mathcal{F}, L^2(Q))}\,\mathrm{d}\varepsilon < \infty$，则 $\mathcal{F}$ 必为 $P$-Donsker 类。
 
-另一方面，全局 Rademacher 泛化界 (6.14) 只能给出 $O(n^{-1/2})$ 慢速率；当损失函数满足方差受期望控制的几何曲率时，只需在最优假设附近的小邻域内评估复杂度，即可获得 $O(1/n)$ 或至多相差对数因子的快收敛率。
+另一方面，全局 Rademacher 泛化界 (6.14) 只能给出 $O(n^{-1/2})$ 慢速率；当损失函数满足方差受期望控制的几何曲率时，只需在最优假设附近的小邻域内评估复杂度，在局部复杂度增长足够慢时可获得接近 $O(1/n)$ 的快收敛率。
 
 > [!IMPORTANT] 命题 6.20（局部 Rademacher 复杂度与快收敛率）
-> 设损失函数类 $\mathcal{L} \subseteq [0,1]^{\mathcal{Z}}$ 具有最优解 $f^*\in\operatorname*{arg\,min}_{f\in\mathcal{L}} Pf$，记超额损失类 $\mathcal{G} \coloneqq \{g_f = f - f^* : f\in\mathcal{L}\}$。假设满足 **Bernstein 方差–期望条件**：存在常数 $B > 0$ 使对一切 $f\in\mathcal{L}$ 均有 $P(f - f^*)^2 \le B\, P(f - f^*)$（例如有界凸类上的平方损失、强凸损失或满足 Massart 间隔条件的分类问题）。定义方差截断局部类 $\mathcal{G}_r \coloneqq \{g\in\mathcal{G} : P g^2 \le r\}$，设非恒为零的非负次根（sub-root）函数 $\psi(r)$（单调非减且 $\psi(r)/\sqrt{r}$ 单调非增）控制局部复杂度：$\psi(r) \ge B\,\mathfrak{R}_n(\mathcal{G}_r)$，记其唯一正不动点为 $r^*$（$\psi(r^*) = r^*$）。则以至少 $1-\delta$ 的概率，经验风险极小化器 $\widehat{f}_n$ 满足快收敛超额风险界：
+> 设损失函数类 $\mathcal{L} \subseteq [0,1]^{\mathcal{Z}}$ 具有最优解 $f^*\in\operatorname*{arg\,min}_{f\in\mathcal{L}} Pf$，记超额损失类 $\mathcal{G} \coloneqq \{g_f = f - f^* : f\in\mathcal{L}\}$。假设满足 **Bernstein 方差–期望条件**：存在常数 $B > 0$ 使对一切 $f\in\mathcal{L}$ 均有 $P(f - f^*)^2 \le B\, P(f - f^*)$（例如有界回归中凸预测类上的平方损失，或假设类包含 Bayes 分类器且满足 Massart 间隔条件的分类问题）。定义方差截断局部类 $\mathcal{G}_r \coloneqq \{g\in\mathcal{G} : P g^2 \le r\}$，设非恒为零的非负次根（sub-root）函数 $\psi(r)$（单调非减且 $\psi(r)/\sqrt{r}$ 单调非增）控制局部复杂度：$\psi(r) \ge B\,\mathfrak{R}_n(\mathcal{G}_r)$，记其唯一正不动点为 $r^*$（$\psi(r^*) = r^*$）。则以至少 $1-\delta$ 的概率，经验风险极小化器 $\widehat{f}_n$ 满足快收敛超额风险界：
 >
 > $$
 > P(\widehat{f}_n - f^*) \le C_1\, r^* + C_2\,\frac{\log(1/\delta)}{n}, \tag{6.18}
 > $$
 >
-> 其中 $C_1, C_2$ 为仅依赖 $B$ 的绝对常数。特别地，对于 $V$ 维线性函数类，半径 $\sqrt{r}$ 的 $L^2$ 球覆盖数满足齐次缩放 $\log N(\varepsilon,\mathcal{G}_r,L^2)\lesssim V\log(2\sqrt{r}/\varepsilon)$，经 Dudley 熵积分立得 $\mathfrak{R}_n(\mathcal{G}_r)\lesssim\sqrt{\frac{Vr}{n}}$，解不动点方程 $B\sqrt{\frac{Vr^*}{n}}=r^*$ 得 $r^*\asymp\frac{B^2 V}{n}$，从而将泛化速率提升至 $O(V/n)$。而对于一般的 VC 维为 $V$ 的函数类，Haussler 覆盖数界 $\log N(\varepsilon,\mathcal{G}_r,L^2)\lesssim V\log(2/\varepsilon)$ 在 $[0,\sqrt{r}]$ 上积分保留了对数因子，经局部化链化得到 $\mathfrak{R}_n(\mathcal{G}_r)\lesssim\sqrt{\frac{Vr\log(2/r)}{n}} + \frac{V\log(2/r)}{n}$；当 $n\ge 2V$ 时对应不动点为 $r^*\asymp\frac{B^2 V\log(n/V)}{n}$，使 ERM 超额风险达到带对数因子的快收敛率 $O\bigl(\frac{V\log(n/V)}{n}\bigr)$，且该对数因子对一般 VC 类不可消除。
+> 其中 $C_1, C_2$ 为仅依赖 $B$ 的绝对常数。特别地，对于 $V$ 维线性函数类，半径 $\sqrt{r}$ 的 $L^2$ 球覆盖数满足齐次缩放 $\log N(\varepsilon,\mathcal{G}_r,L^2)\lesssim V\log(2\sqrt{r}/\varepsilon)$。取该线性空间的 $L^2(P)$ 正交归一基 $(e_j)_{j=1}^V$，由 Cauchy–Schwarz 不等式得 $\mathfrak{R}_n(\mathcal{G}_r)\le\sqrt{r\sum_j\mathbb{E}[(n^{-1}\sum_i\sigma_i e_j(Z_i))^2]}=\sqrt{Vr/n}$，解不动点方程 $B\sqrt{\frac{Vr^*}{n}}=r^*$ 得 $r^*\asymp\frac{B^2 V}{n}$，从而将泛化速率提升至 $O(V/n)$。而对于一般的 VC 维为 $V$ 的函数类，Haussler 覆盖数界 $\log N(\varepsilon,\mathcal{G}_r,L^2)\lesssim V\log(2/\varepsilon)$ 在 $[0,\sqrt{r}]$ 上积分保留了对数因子，经局部化链化得到 $\mathfrak{R}_n(\mathcal{G}_r)\lesssim\sqrt{\frac{Vr\log(2/r)}{n}} + \frac{V\log(2/r)}{n}$；当 $n\ge 2V$ 时对应不动点为 $r^*\asymp\frac{B^2 V\log(n/V)}{n}$，使 ERM 超额风险达到带对数因子的快收敛率 $O\bigl(\frac{V\log(n/V)}{n}\bigr)$，且该对数因子对一般 VC 类不可消除。
 
 ### 6.3.2 PAC–Bayes 泛化界与算法稳定性
 
@@ -697,13 +704,13 @@ $$
 
 1. **高维均值风险 vs Assouad / Fano 下界对数斜率**：在 $d=16,\sigma=1$ 下扫描 $n\in\{20,40,80,160,320\}$，实测样本均值平方风险并与 Assouad 理论下界（$\frac{\sigma^2 d}{16n}$）及 Fano 正交稀疏包装下界同台比较，最小二乘拟合双对数斜率以验证 $-1.00$ 的极小极大缩放律；
 2. **Rademacher 复杂度上界与插值区失效演示**：对 $\ell_2$ 单位球线性族对比经验 Rademacher 复杂度 $\widehat{\mathfrak{R}}_n$ 与 Frobenius 理论界 $\|X\|_F/n$，并对比欠参数（$d=10\ll n=100$）与过参数化（$d=400\gg n=100$）二分类线性插值器的符号拟合能力；
-3. **PAC–Bayes 泛化界实测**：在合成四维线性可分带噪二分类任务上，取标准高斯先验 $\pi=\mathcal{N}(0,I_d)$ 与数据训练后验 $Q=\mathcal{N}(\widehat w, \tau^2 I_d)$，解析计算 $\mathrm{KL}(Q\|\pi)$ 与式 (6.20) 在样本无关预设参数 $\lambda=5\sqrt{n}$ 下的泛化界，对比经验风险、真实测试风险与 Rademacher 界。
+3. **PAC–Bayes 泛化界实测**：在合成四维逻辑回归二分类任务上，取标准高斯先验 $\pi=\mathcal{N}(0,I_d)$ 与数据训练后验 $Q=\mathcal{N}(\widehat w, \tau^2 I_d)$，解析计算 $\mathrm{KL}(Q\|\pi)$ 与式 (6.20) 在样本无关预设参数 $\lambda=5\sqrt{n}$ 下的泛化界，对比经验风险、测试误差与 Rademacher 界。对 $x\ne0$、$y\in\{0,1\}$，后验平均错误率为 $\Phi(-(2y-1)\langle\widehat w,x\rangle/(\tau\|x\|_2))$。将带符号的特征归一化，并预先取 $\|\widehat w\|_2\le2$，便可对同一损失用 Lipschitz 常数 $1/(\tau\sqrt{2\pi})$ 应用收缩引理。
 
 ### 高维均值极小极大斜率、Rademacher 复杂度与 PAC–Bayes 泛化界
 
 ```python
 import numpy as np
-from scipy.special import expit
+from scipy.special import expit, ndtr
 
 rng = np.random.default_rng(19)
 
@@ -716,7 +723,8 @@ for n in ns:
     emp_r.append(float(np.mean(np.sum(err * err, axis=1))))
 emp_r = np.array(emp_r)
 assouad_lb = d / (16.0 * ns)
-# 局部 Fano (16 维正交稀疏信号包装 M=16)
+# 沿 16 个坐标轴各取一个长度为 sqrt(2 log(2) / n) 的候选，参考分布取零均值
+# 此时 a*a = log(2)/n，互信息至多 log(2)，故错误率至少 1/2
 fano_lb = np.log(2.0) / (2.0 * ns)
 slope_e = float(np.polyfit(np.log(ns), np.log(emp_r), 1)[0])
 slope_a = float(
@@ -750,6 +758,7 @@ assert fit_rand > 0.999
 
 # 3. 高斯先验/后验 PAC-Bayes 泛化界实测 (合成二分类, 0-1 损失)
 n_pb, d_pb, delta = 400, 4, 0.05
+B_pb, tau = 2.0, 0.25  # 预先固定后验均值的范数上界和标准差
 w_true = np.array([1.8, -1.2, 0.8, -0.5])
 X_tr = rng.normal(size=(n_pb, d_pb))
 y_tr = (rng.random(n_pb) < expit(X_tr @ w_true)).astype(float)
@@ -763,22 +772,25 @@ for _ in range(120):
     g = (X_tr.T @ (p - y_tr)) / n_pb + 0.05 * w
     w -= 0.8 * g
 
-tau = 0.25
+assert np.linalg.norm(w) <= B_pb
 # 高斯后验对标准高斯先验的精确 KL 散度
 kl_qp = 0.5 * (float(w @ w) + d_pb * (tau ** 2 - 1.0
                - np.log(tau ** 2)))
-W_q = w + tau * rng.normal(size=(400, d_pb))
-emp_q = float(np.mean((X_tr @ W_q.T > 0.0) != y_tr[:, None]))
-test_q = float(np.mean((X_te @ W_q.T > 0.0) != y_te[:, None]))
+# 对后验解析积分，计算随机分类器在每个数据集上的平均错误率
+def gibbs_err(X, y):
+    margin = (2.0 * y - 1.0) * (X @ w)
+    return float(np.mean(ndtr(-margin / (tau * np.linalg.norm(X, axis=1)))))
+emp_q = gibbs_err(X_tr, y_tr)
+test_q = gibbs_err(X_te, y_te)
 # 按 PAC-Bayes 定理须在观测样本前固定 lambda (此处预设 5*sqrt(n))
 lam_pb = 5.0 * np.sqrt(n_pb)
 pb_gap = float(
     (kl_qp + np.log(1.0 / delta)) / lam_pb
     + lam_pb / (8.0 * n_pb))
 pb_bnd = emp_q + pb_gap
-# 对比有界线性族 Rademacher 界 (范数 B=||w||, 1-Lipschitz 代理)
-rad_lin = float(
-    np.linalg.norm(w) * np.linalg.norm(X_tr, "fro") / n_pb)
+# 同一后验平均损失作用于归一化带符号特征 y*x/||x||
+lip_pb = 1.0 / (tau * np.sqrt(2.0 * np.pi))
+rad_lin = lip_pb * B_pb / np.sqrt(n_pb)
 rad_gap = (2.0 * rad_lin
            + 3.0 * np.sqrt(np.log(2.0 / delta) / (2 * n_pb)))
 print(f"PAC-Bayes: emp={emp_q:.3f} test={test_q:.3f} "
@@ -800,22 +812,22 @@ n=320 emp=0.0494 Assouad=0.0031 ratio=15.82
 Log-log slope: emp=-1.002 Assouad=-1.000
 d= 10 Rad=0.0967 bnd=0.0995 rand_acc=0.627
 d=400 Rad=0.0995 bnd=0.0996 rand_acc=1.000
-PAC-Bayes: emp=0.204 test=0.217 KL=4.69
-Bounds   : PB=0.312 (gap=0.108) Rad_gap=0.486
+PAC-Bayes: emp=0.204 test=0.216 KL=4.69
+Bounds   : PB=0.312 (gap=0.108) Rad_gap=0.523
 ```
 
-实验结果从三个维度精确印证了本章理论：(1) 在 $d=16$ 高维高斯均值估计中，样本均值风险与 Assouad 理论下界 $\frac{d}{16n}$ 之比稳定保持在 $15.82\text{--}16.02$（精确理论比值 $16$），两者双对数斜率分别为 $-1.002$ 与 $-1.000$，印证了 $\Theta(\sigma^2 d/n)$ 极小极大最优率；(2) 在单位球线性族中，经验 Rademacher 复杂度（$0.0967,\,0.0995$）紧贴 Frobenius 理论界（$0.0995,\,0.0996$），但当维数增至过参数化区 $d=400>n=100$ 时，无约束线性模型拟合纯随机符号的准确率跃升至 $1.000$，直观呈现了一致收敛界在插值区的失效；(3) 在合成二分类任务中，高斯后验（$\mathrm{KL}=4.69$）在预设 $\lambda=5\sqrt{n}$ 下的 PAC–Bayes 上界 $0.312$（泛化间隙 $0.108$）严格且紧凑地包住真实测试风险 $0.217$，显著优于全局 Rademacher 间隙 $0.486$。
+实验结果从三个维度精确印证了本章理论：(1) 在 $d=16$ 高维高斯均值估计中，样本均值风险与 Assouad 理论下界 $\frac{d}{16n}$ 之比稳定保持在 $15.82\text{--}16.02$（精确理论比值 $16$），两者双对数斜率分别为 $-1.002$ 与 $-1.000$，印证了 $\Theta(\sigma^2 d/n)$ 极小极大最优率；(2) 在单位球线性族中，经验 Rademacher 复杂度（$0.0967,\,0.0995$）紧贴 Frobenius 理论界（$0.0995,\,0.0996$），但当维数增至过参数化区 $d=400>n=100$ 时，无约束线性模型拟合纯随机符号的准确率跃升至 $1.000$，直观呈现了一致收敛界在插值区的失效；(3) 在合成二分类任务中，高斯后验（$\mathrm{KL}=4.69$）在预设 $\lambda=5\sqrt{n}$ 下的 PAC–Bayes 上界 $0.312$（泛化间隙 $0.108$）高于独立测试集上的误差 $0.216$，其间隙项小于同一损失的全局 Rademacher 间隙 $0.523$。
 
 > [!NOTE] 多维视角与跨卷贯通：信息不可逆性、统计极限与泛化理论的桥梁
 > 本章构成了计算数学中“信息—统计—学习”三角的理论中枢：
 >
 > 1. **信息论与概率接口**：数据处理不等式与 Pinsker 不等式根植于卷七第 2 章的条件期望与卷九第 17 章的 Shannon 信息论（本卷采用自然对数奈特制，故 Pinsker 常数为 $\frac{1}{2}$，对应卷九比特制下的 $\frac{\ln 2}{2}$）；第 4 章的 Hoeffding 引理与 McDiarmid 有界差分不等式则是 Rademacher 与 PAC–Bayes 有限样本高概率界的直接基石。
-> 2. **统计推断接口**：第 5 章给出的样本均值 $O(\sigma^2 d/n)$ 与高维 Lasso $O(\sigma^2 s\log d/n)$ 上界，以及 Hölder/Sobolev 类上的非参数核估计 $O(n^{-2\beta/(2\beta+d)})$，在本章经由 Assouad 与 Fano 方法被证明在极小极大意义下阶数不可改进；而低次多项式硬度则进一步标定了多项式时间算法的计算边界。
+> 2. **统计推断接口**：本章用 Assouad 方法证明高斯均值估计和 Hölder 回归的极小极大平方风险分别为 $\Theta(\sigma^2d/n)$ 和 $\Theta(n^{-2\beta/(2\beta+d)})$。习题 6.4 再用 Fano 方法分析一稀疏高斯均值模型。
 > 3. **深度学习接口**：本章警示盒指出的一致收敛在过参数化插值区的失效，以及算法稳定性揭示的 SGD 优化路径依赖性与非参数谱速率，正是下一章（卷十第 17 章）转向神经切线核（NTK）、隐式偏置、双下降、稳定性边缘与神经标度律分析的直接动因。
 
 ## 本章习题
 
-1. **6.1** **[基础]**  验证若两个不同参数 $\theta_0\neq\theta_1$ 对应完全相同的观测分布（$P_{\theta_0}=P_{\theta_1}$，即模型不可辨识），Le Cam 两点法 (6.6) 给出何种极小极大下界？再利用 Le Cam 两点法与 Pinsker 不等式，证明估算一元 Bernoulli 均值 $p\in[0,1]$ 在平方损失下的极小极大下界为 $\Omega(1/n)$。
+1. **6.1** **[基础]**  验证若两个距离为正的不同参数 $\theta_0\neq\theta_1$ 对应完全相同的观测分布（$P_{\theta_0}=P_{\theta_1}$，即模型不可辨识），Le Cam 两点法 (6.6) 给出何种极小极大下界？再利用 Le Cam 两点法与 Pinsker 不等式，证明估算一元 Bernoulli 均值 $p\in[0,1]$ 在平方损失下的极小极大下界为 $\Omega(1/n)$。
 2. **6.2** **[基础]**  证明 $\ell_2$ 范数有界线性函数族 $\mathcal{F}_B \coloneqq \{x\mapsto \langle w, x\rangle : \|w\|_2\le B\}$ 在样本 $X=[x_1,\dots,x_n]^T\in{\mathbb{R}}^{n\times d}$ 上的经验 Rademacher 复杂度满足紧界 $\widehat{\mathfrak{R}}_n(\mathcal{F}_B; X) \le \frac{B\|X\|_F}{n}$；当所有样本满足 $\|x_i\|_2\le R$ 时，指出其对维数 $d$ 的独立性。
 3. **6.3** **[进阶]**  证明：(i) 一维实轴上的单边阈值分类器族 $\mathcal{H}_{\mathrm{thr}} \coloneqq \{x\mapsto \mathbf{1}\{x\ge t\} : t\in{\mathbb{R}}\}$ 的 VC 维恰为 $1$；(ii) ${\mathbb{R}}^d$ 中的仿射半空间分类器族 $\mathcal{H}_{\mathrm{lin}} \coloneqq \{x\mapsto \mathbf{1}\{\langle w,x\rangle + b\ge 0\}\}$ 的 VC 维恰为 $d+1$（利用 Radon 定理证明任何 $d+2$ 个点均无法被打散）。
 4. **6.4** **[进阶]**  结合 Fano 不等式 (6.7) 与参考分布互信息上界 (6.8)，考察 $d$ 维 $1$-稀疏高斯均值估计问题 $\Theta_1 \coloneqq \{\theta\in{\mathbb{R}}^d : \|\theta\|_0\le 1\}$（$X_1,\dots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}\mathcal{N}(\theta,\sigma^2 I_d)$，$d\ge 4$）。取候选集 $\theta_j = r e_j$（$j=1,\dots,d$）与参考分布 $Q=\mathcal{N}(0,\sigma^2 I_d)^{\otimes n}$，选取合适的半径 $r$ 证明极小极大下界 $\mathfrak{M}_n(\Theta_1,\|\cdot\|_2^2) = \Omega\bigl(\frac{\sigma^2 \log d}{n}\bigr)$，并与第 5 章 $s=1$ 时的 Lasso 上界作速率对比，阐明该高斯序列模型与稀疏回归以及期望下界与高概率上界之间的衔接关系。

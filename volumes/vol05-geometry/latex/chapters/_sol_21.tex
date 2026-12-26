@@ -1,13 +1,13 @@
 \section*{第~21 章}
 
 \begin{solution}[21.1]
-  记万有覆叠映射为 $\pi : \R^2 \to \T^2 = \R^2/\Z^2$。因 $J$ 是平移不变的标准复结构，$\pi$ 是局部全纯覆叠映射，从而任何以单连通曲面 $\Sigma$ 为定义域的 $J$-全纯曲线 $u : \Sigma \to \T^2$ 均唯一提升为通常全纯函数 $\tilde u : \Sigma \to \C \cong \R^2$，且每条闭直线 $L_j$ 在 $\R^2$ 中的原像是一族彼此平行的等距直线 $\mathcal{L}_j$。
+  记万有覆叠映射为 $\pi : \R^2 \to \T^2 = \R^2/\Z^2$。因 $J$ 是平移不变的标准复结构，$\pi$ 是局部全纯覆叠映射，从而任何以单连通曲面 $\Sigma$ 为定义域的 $J$-全纯曲线 $u : \Sigma \to \T^2$ 固定基点的提升后均唯一提升为通常全纯函数 $\tilde u : \Sigma \to \C \cong \R^2$，且每条闭直线 $L_j$ 在 $\R^2$ 中的原像是一族彼此平行的等距直线 $\mathcal{L}_j$。
 
   \textbf{(1) 无非常值全纯双角形}。设 $u : \mathbb{D} \to \T^2$ 是连接 $x, y \in L_0 \cap L_1$ 的 $J$-全纯双角形，两段边界弧 $\gamma_0, \gamma_1$ 分别映入 $L_0, L_1$。因 $\mathbb{D}$ 单连通，提升 $\tilde u : \mathbb{D} \to \C$ 全纯；由 $\gamma_0, \gamma_1$ 连通性，$\tilde u(\gamma_0)$ 必落在 $\mathcal{L}_0$ 中某一条直线 $\ell_0$ 上，而 $\tilde u(\gamma_1)$ 必落在 $\mathcal{L}_1$ 中某一条直线 $\ell_1$ 上。因 $L_0, L_1$ 不平行，欧氏平面中两不平行直线 $\ell_0, \ell_1$ 仅交于唯一一点 $p \in \R^2$，迫使两顶点均提升至 $p$（从而 $x = y$），且 $\tilde u(\partial\mathbb{D}) \subseteq \ell_0 \cup \ell_1$。由于 $\tilde\omega = \dd(x\,\dd y)$ 在 $\R^2$ 上恰当，且一维并集 $\ell_0 \cup \ell_1$ 可沿射线收缩至 $p$（从而任何闭 $1$-形式在 $\ell_0 \cup \ell_1$ 上恰当），Stokes 定理给出
   \[
     \int_{\mathbb{D}} u^*\omega = \int_{\partial\mathbb{D}} \tilde u^*(x\,\dd y) = 0.
   \]
-  由命题~\ref{prop:ch21-energy}，$E(u) = 0$，即 $u$ 必为常值映射（亦可见 $\C \setminus (\ell_0 \cup \ell_1)$ 四个连通分支皆无界，由开映射定理紧致像集 $\tilde u(\mathbb{D})$ 不可能落入任何无界角域内部）。因此 $\mu^1 = 0$。
+  由命题~\ref{prop:ch21-energy}，$E(u) = 0$，即 $u$ 必为常值映射。因此 $\mu^1 = 0$。
 
   \textbf{(2) 无非常值全纯圆盘}。若 $u : (\mathbb{D}, \partial\mathbb{D}) \to (\T^2, L_0)$ 为 $J$-全纯圆盘，则提升 $\tilde u(\partial\mathbb{D})$ 落入单条直线 $\ell_0 \subset \R^2$ 上。直线可缩且 $x\,\dd y$ 沿 $\ell_0$ 恰当，同样由 $\int_{\mathbb{D}} u^*\omega = \int_{\partial\mathbb{D}} \tilde u^*(x\,\dd y) = 0$ 与命题~\ref{prop:ch21-energy} 立即推出 $u$ 常值，故 $\mathfrak{m}_0(L_0) = 0$。
 \end{solution}
@@ -17,11 +17,11 @@
   \[
     A_+(\theta) = 2\pi(1 - \cos\theta), \qquad A_-(\theta) = 2\pi(1 + \cos\theta),
   \]
-  满足 $A_+ + A_- = 4\pi$。由 Riemann 映射定理，过 $L_\theta$ 上任一点恰有 $D_+$ 与 $D_-$ 两个 Maslov-$2$ 全纯圆盘，且二者诱导相反的边界定向 $+L_\theta$ 与 $-L_\theta$；在 $S^1$ 的标准 bounding Spin 结构下，两圆盘同号（各为 $+1$），赋予 holonomy 为 $\zeta \in \U(1)$ 的平坦线丛后给出 Landau--Ginzburg 超势
+  满足 $A_+ + A_- = 4\pi$。圆盘在两球帽内部的映射次数都非负，Maslov 指标为两次数之和的两倍（每个球帽的指标为 $2$），故指标 $2$ 时必恰好覆盖一个球帽一次。由 Riemann 映射定理，模去重参数化后，过 $L_\theta$ 上任一点恰有 $D_+$ 与 $D_-$ 两个 Maslov-$2$ 全纯圆盘，且二者诱导相反的边界定向 $+L_\theta$ 与 $-L_\theta$；依题设两圆盘同取 $+1$，赋予 holonomy 为 $\zeta \in \U(1)$ 的平坦线丛后给出 Landau--Ginzburg 超势
   \[
     W(\zeta) = \zeta T^{A_+(\theta)} + \zeta^{-1} T^{A_-(\theta)}, \qquad \mathfrak{m}_0(L_\theta, \zeta) = W(\zeta)\cdot \mathbf{1}_{L_\theta}.
   \]
-  因 $\mathfrak{m}_0$ 为单元的标量倍，自配对满足 $(\mu^1)^2 = (\mathfrak{m}_0 - \mathfrak{m}_0) = 0$。为计算 $HF^*((L_\theta, \zeta), (L_\theta, \zeta))$，在 $L_\theta$ 上取仅含一个极大值 $q$（对应单元 $\mathbf{1}_{L_\theta}$）与一个极小值 $p$（点类）的 $C^2$-小 Morse 函数进行 Hamiltonian 微扰，此时连接 $p$ 到 $q$ 的两条全纯条带分别扫过北、南两球帽（极限面积为 $A_+$ 与 $A_-$），且在面积趋零极限下须退化为 $S^1$ 的 Morse 微分 $\partial_{\mathrm{Morse}}(p) = q - q = 0$，故二者符号相反：
+  因 $\mathfrak{m}_0$ 为单元的标量倍，自配对满足 $(\mu^1)^2 = (\mathfrak{m}_0 - \mathfrak{m}_0) = 0$。为计算 $HF^*((L_\theta, \zeta), (L_\theta, \zeta))$，取以 $q=\mathbf{1}_{L_\theta}$ 和 $p\in H^1(L_\theta)$（$\int_{L_\theta}p=1$）为基的上同调模型。常值部分的微分为零。给圆盘边界增加一个输入标记并插入 $p$，沿边界积分得到 $\int_{\partial D_\pm}p=\pm1$，所以两项的符号相反，系数正是 $\zeta\,\partial W/\partial\zeta$：
   \[
     \mu^1(p) = \bigl(\zeta T^{A_+(\theta)} - \zeta^{-1} T^{A_-(\theta)}\bigr)\,q, \qquad \mu^1(q) = 0.
   \]
@@ -42,7 +42,7 @@
   \]
   对任意 $\zeta \in \U(1)$，因 $T^{2\pi}$ 具有严格正估值 $2\pi > 0$，级数 $(1 - \zeta^{-2} T^{2\pi})^{-1} = \sum_{k=0}^\infty \zeta^{-2k} T^{2k\pi}$ 在 Novikov 域 $\Lambda_{\mathrm{Nov}}$ 内绝对收敛，故 $\zeta T^\pi - \zeta^{-1} T^{3\pi}$ 恒为可逆元。于是 $\mu^1 : \Lambda_{\mathrm{Nov}}\cdot p \to \Lambda_{\mathrm{Nov}}\cdot q$ 为同构，立得 $HF^*((L_{\pi/3}, \zeta), (L_{\pi/3}, \zeta)) = 0$。
 
-  几何上，绕 $x$-轴旋转 $\pi$ 弧度的 $\SO(3)$-等距 $R_x(\pi)$ 由光滑 Hamiltonian $H(x, y, z) = \pi x$ 的时间-$1$ 流生成（故属 $\Ham(S^2, \omega)$）；它把北纬圆 $L_{\pi/3} = \{z = \frac{1}{2}\}$ 映为南纬圆 $L_{2\pi/3} = \{z = -\frac{1}{2}\}$，两者完全不相交，直观印证了 $HF^*(L_{\pi/3}, L_{\pi/3}) = 0$。
+  几何上，绕 $x$-轴旋转 $\pi$ 弧度的 $\SO(3)$-等距 $R_x(\pi)$ 由光滑 Hamiltonian $H(x, y, z) = -\pi x$ 的时间-$1$ 流生成（故属 $\Ham(S^2, \omega)$）；它把北纬圆 $L_{\pi/3} = \{z = \frac{1}{2}\}$ 映为南纬圆 $L_{2\pi/3} = \{z = -\frac{1}{2}\}$，两者完全不相交，直观印证了 $HF^*(L_{\pi/3}, L_{\pi/3}) = 0$。
 \end{solution}
 
 \begin{solution}[21.3]
@@ -134,7 +134,7 @@
   \[
     \det\begin{pmatrix} c + n & b + k \\ 0 & b + k \end{pmatrix} = (b + k)(c + n).
   \]
-  为使四边形为保持逆时针边界顺序 $L_0, L_1, L_2, L_3$ 的正定向凸平行四边形（此时其共形交比唯一对应 $1$-维模空间 $\mathcal{M}_{0, 4} \cong (0, 1)$ 中的一点，从而 Fredholm 指标为 $0$ 且刚性唯一），必须且只需 $b + k$ 与 $c + n$ \textbf{同号}：
+  为使四边形为保持逆时针边界顺序 $L_0, L_1, L_2, L_3$ 的正定向凸平行四边形（此时其共形交比唯一对应 $1$-维模空间 $\mathcal{M}_{0, 4} \cong (0, 1)$ 中的一点，固定定义域的 Fredholm 指标为 $2-3=-1$，加上这一维共形参数后为 $0$，由 Riemann 映射定理知模去重参数化后刚性唯一），必须且只需 $b + k$ 与 $c + n$ \textbf{同号}：
   \begin{itemize}[leftmargin=1.6em]
     \item \emph{第一族（$b + k > 0$ 且 $c + n > 0$）}：因 $0 < b < c < \frac{1}{2}$，等价于 $k \ge 0$ 与 $n \ge 0$，面积为 $(b + k)(c + n)$（首项 $k = n = 0$ 为 $bc$）；
     \item \emph{第二族（$b + k < 0$ 且 $c + n < 0$）}：令 $k' = -k \ge 1,\ n' = -n \ge 1$，则 $k' - b > 0, n' - c > 0$，经中心反演后仍保持逆时针边序 $L_0, L_1, L_2, L_3$ 与正定向，面积为 $(k' - b)(n' - c)$（首项为 $(1-b)(1-c)$）。
@@ -143,7 +143,7 @@
   \[
     \mu^3(p_{23}, p_{12}, p_{01}) = \Biggl(\sum_{k \ge 0,\, n \ge 0} \pm T^{(b+k)(c+n)} + \sum_{k' \ge 1,\, n' \ge 1} \pm T^{(k'-b)(n'-c)}\Biggr)\,p_{30}.
   \]
-  在 $H^*(\mathcal{F}uk(\T^2))$ 中，因 $\mu^2(p_{12}, p_{01}) = 0$ 且 $\mu^2(p_{23}, p_{12}) = 0$，该非零 $\mu^3$ 在上同调层良定义且不依赖于代表元（见 $A_\infty$-关系 $k=3$）；经镜像等价，它精确对应椭圆曲线 $E_\tau$ 上两对 $0$-次与 $1$-次线丛 $\mathrm{Ext}^*$ 序列之间的三重 Massey 乘积。
+  在 $H^*(\mathcal{F}uk(\T^2))$ 中，只有 $k=n=0$ 给出最小面积 $bc$，故首项无法相消。因两个中间态射空间 $CF^*(L_0,L_2)$ 与 $CF^*(L_1,L_3)$ 均为零，三重 Massey 乘积可定义且不定性为零，其值由该非零 $\mu^3$ 给出；经镜像等价，它精确对应椭圆曲线 $E_\tau$ 上两对 $0$-次与 $-1$-次线丛 $\mathrm{Ext}^*$ 序列之间的三重 Massey 乘积。
 \end{solution}
 
 \begin{solution}[21.6]

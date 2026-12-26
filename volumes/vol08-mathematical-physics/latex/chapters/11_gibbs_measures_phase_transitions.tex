@@ -6,7 +6,7 @@
 \begin{intuition}[在无限格点配置空间上通过条件分布相容性刻画宏观相变]
 对任意有限格点区域 $\Lambda \subset_{\mathrm{fin}} \Z^d$，经典统计力学的有限体配分函数 $Z_\Lambda(\beta, h) = \sum_{\sigma_\Lambda} e^{-\beta H_\Lambda(\sigma_\Lambda)}$ 是有限个正解析函数之和，因此有限体自由能密度 $|\Lambda|^{-1}\ln Z_\Lambda(\beta, h)$ 在参数空间处处实解析，绝不会出现导数奇异或热力学相变。真正的宏观相变只在热力学极限 $\Lambda \uparrow \Z^d$ 中涌现：随着体积趋于无穷，系统边界对内部的远距影响可能不再消失，使得同一个微观相互作用势在无限配置空间 $\Omega = E^{\Z^d}$ 上支撑多个不同的平衡态概率测度。
 
-为避免对整个无限体积直接定义发散的 Hamilton 量，本章以局部条件概率的相容性取代全局 Boltzmann 权重：用\term{Dobrushin--Lanford--Ruelle（DLR）方程}定义无限体 Gibbs 测度集 $\mathcal{G}(\gamma)$，将宏观纯相严格等同于该 Choquet 单纯形的极端点，将一级相变与相共存等同于 $|\mathcal{G}(\gamma)| > 1$。围绕“相变何时不存在、何时必然发生、连续对称性又施加何种维数约束”三条主线，本章依次建立 Lanford--Ruelle 变分原理、Dobrushin 高温唯一性与 Koteck\'y--Preiss 团簇展开解析性、二维 Ising 模型的 Peierls 低温相变证明（及 Pirogov--Sinai 非对称多基态框架）、二维连续对称性不可破缺的 Mermin--Wagner--Hohenberg 定理（与 BKT 涡旋准长程序），以及锁定铁磁 Ising 相变位置的 Lee--Yang 圆定理；最后通过 Swendsen--Wang 团簇蒙特卡洛与 $4\times 4$ 精确复零点开展数值实验。
+为避免对整个无限体积直接定义发散的 Hamilton 量，本章以局部条件概率的相容性取代全局 Boltzmann 权重：用\term{Dobrushin--Lanford--Ruelle（DLR）方程}定义无限体 Gibbs 测度集 $\mathcal{G}(\gamma)$，将宏观纯相严格等同于该 Choquet 单纯形的极端点，以 $|\mathcal{G}(\gamma)| > 1$ 刻画相共存。若共存的平移不变态对外场的共轭量有不同的均值，气压的相应一阶导数便发生跳跃。围绕“相变何时不存在、何时必然发生、连续对称性又施加何种维数约束”三条主线，本章依次建立 Lanford--Ruelle 变分原理、Dobrushin 高温唯一性与 Koteck\'y--Preiss 团簇展开解析性、二维 Ising 模型的 Peierls 低温相变证明（及 Pirogov--Sinai 非对称多基态框架）、二维连续对称性不可破缺的 Mermin--Wagner--Hohenberg 定理（与 BKT 涡旋准长程序），以及锁定铁磁 Ising 相变位置的 Lee--Yang 圆定理；最后通过 Swendsen--Wang 团簇蒙特卡洛与 $4\times 4$ 精确复零点开展数值实验。
 \end{intuition}
 
 % ----------------------------------------------------------------------------
@@ -69,7 +69,7 @@
   = \int (\gamma_\Lambda f)\,\E_\mu[g\mid\mathcal{F}_{\Lambda^c}]\,\dd\mu
   = \int f\,\E_\mu[g\mid\mathcal{F}_{\Lambda^c}]\,\dd\mu.
 \]
-故 $g = \E_\mu[g\mid\mathcal{F}_{\Lambda^c}]$（$\mu$-a.s.）对一切 $\Lambda\subset_{\mathrm{fin}}\Z^d$ 成立，即 $g$ 关于 $\mathcal{T}$ 可测（差一零测集）。由尾平凡性知 $g$ 几乎处处为常数，结合 $\int g\,\dd\mu = 1$ 得 $g\equiv 1$，即 $\nu_1=\mu$。上述论证同时表明：任意两相异极端 Gibbs 测度在 $\mathcal{T}$ 上相互奇异，配合可度量紧凸集上的 Choquet 表示定理（且每个 $\mu\in\mathcal{G}(\gamma)$ 由其在 $\mathcal{T}$ 上的限制经 $\mu = \int\mu(\cdot\mid\mathcal{T})\,\dd\mu$ 唯一确定），即得重心分解唯一性。
+故 $g = \E_\mu[g\mid\mathcal{F}_{\Lambda^c}]$（$\mu$-a.s.）对一切 $\Lambda\subset_{\mathrm{fin}}\Z^d$ 成立，即 $g$ 关于 $\mathcal{T}$ 可测（差一零测集）。由尾平凡性知 $g$ 几乎处处为常数，结合 $\int g\,\dd\mu = 1$ 得 $g\equiv 1$，即 $\nu_1=\mu$。为说明重心分解的唯一性，在 $C(\Omega)$ 中取可数稠密族 $\{f_j\}$。由逆向鞅收敛定理，对每个极端态 $\rho$，在 $\rho$ 几乎处处有 $\lim_n\gamma_{\Lambda_n}(f_j\mid\eta)=\rho(f_j)$ 同时对所有 $j$ 成立。因此由 Choquet 定理得到的任一极端态分解 $w_\mu$，经单射 $\rho\mapsto(\rho(f_j))_j$ 的像均为上述极限序列在 $\mu$ 下的分布。该映射在紧集 $\mathcal G(\gamma)$ 上连续，故 $w_\mu$ 唯一。
 
 再证 (b) $\Leftrightarrow$ (c)。记 $X_\Lambda \coloneqq \E_\mu[f\mid\mathcal{F}_{\Lambda^c}] - \mu(f)$。因 $\int X_\Lambda\,\dd\mu=0$，取 $B = \{X_\Lambda\ge 0\}\in\mathcal{F}_{\Lambda^c}$ 给出精确等式 $\sup_{B\in\mathcal{F}_{\Lambda^c}} |\mu(f\mathbf{1}_B) - \mu(f)\mu(B)| = \sup_{B\in\mathcal{F}_{\Lambda^c}}|\int_B X_\Lambda\,\dd\mu| = \frac{1}{2}\|X_\Lambda\|_{L^1(\mu)}$。沿 $\Lambda_n\uparrow\Z^d$，由逆向鞅收敛定理知 $\E_\mu[f\mid\mathcal{F}_{\Lambda_n^c}] \to \E_\mu[f\mid\mathcal{T}]$ 于 $L^1(\mu)$，故式~\eqref{eq:ch11-mixing} 成立当且仅当对一切有界可测 $f$ 皆有 $\E_\mu[f\mid\mathcal{T}] = \mu(f)$（$\mu$-a.s.），等价于 $\mathcal{T}$ 在 $\mu$ 下平凡。
 \end{proof}
@@ -108,7 +108,7 @@
 \]
 令 $N\to\infty$ 得上下极限之差不超过 $2\beta r(B_L)/L^d$，再令 $L\to\infty$ 证得收敛；对一般 van Hove 序列以 $B_L$ 网格铺砌内部并估计余边即得同一极限。
 
-(2) 对不相交 $\Lambda_1,\Lambda_2\subset_{\mathrm{fin}}\Z^d$，由 $\nu_{\Lambda_1\cup\Lambda_2} = \nu_{\Lambda_1}\otimes\nu_{\Lambda_2}$ 直接展开对数密度比得 $H_{\Lambda_1\cup\Lambda_2}(\mu\mid\nu) - H_{\Lambda_1}(\mu\mid\nu) - H_{\Lambda_2}(\mu\mid\nu) = H(\mu_{\Lambda_1\cup\Lambda_2}\mid\mu_{\Lambda_1}\otimes\mu_{\Lambda_2}) \ge 0$。将 $B_N$ 拆为 $q^d$ 个 $B_L$ 平移及余集，利用非负性与平移不变性得 $H_{B_N}(\mu\mid\nu) \ge q^d H_{B_L}(\mu\mid\nu)$，除以 $N^d$ 令 $N\to\infty$ 并对 $L$ 取上确界即证 \eqref{eq:ch11-spec-ent}。由对偶变分式 $H_\Lambda(\mu\mid\nu) = \sup_{g\in C(E^\Lambda)}\{\int g\,\dd\mu_\Lambda - \ln\int e^g\,\dd\nu_\Lambda\}$ 知 $H_{B_L}(\cdot\mid\nu)$ 弱-$*$ 下半连续，其上确界 $h(\cdot\mid\nu)$ 亦然；仿射性由凸性与 $H_\Lambda(t\mu_1+(1-t)\mu_2\mid\nu) \ge tH_\Lambda(\mu_1\mid\nu)+(1-t)H_\Lambda(\mu_2\mid\nu) - \ln 2$ 除以 $|\Lambda|\to\infty$ 立得。
+(2) 对不相交 $\Lambda_1,\Lambda_2\subset_{\mathrm{fin}}\Z^d$，由 $\nu_{\Lambda_1\cup\Lambda_2} = \nu_{\Lambda_1}\otimes\nu_{\Lambda_2}$ 直接展开对数密度比得 $H_{\Lambda_1\cup\Lambda_2}(\mu\mid\nu) = H_{\Lambda_1}(\mu\mid\nu) + H_{\Lambda_2}(\mu\mid\nu) + H(\mu_{\Lambda_1\cup\Lambda_2}\mid\mu_{\Lambda_1}\otimes\mu_{\Lambda_2})$。将 $B_N$ 拆为 $q^d$ 个 $B_L$ 平移及余集，利用非负性与平移不变性得 $H_{B_N}(\mu\mid\nu) \ge q^d H_{B_L}(\mu\mid\nu)$，除以 $N^d$ 令 $N\to\infty$ 并对 $L$ 取上确界即证 \eqref{eq:ch11-spec-ent}。由对偶变分式 $H_\Lambda(\mu\mid\nu) = \sup_{g\in C(E^\Lambda)}\{\int g\,\dd\mu_\Lambda - \ln\int e^g\,\dd\nu_\Lambda\}$ 知 $H_{B_L}(\cdot\mid\nu)$ 弱-$*$ 下半连续，其上确界 $h(\cdot\mid\nu)$ 亦然；仿射性由凸性与 $H_\Lambda(t\mu_1+(1-t)\mu_2\mid\nu) \ge tH_\Lambda(\mu_1\mid\nu)+(1-t)H_\Lambda(\mu_2\mid\nu) - \ln 2$ 除以 $|\Lambda|\to\infty$ 立得。
 \end{proof}
 
 \begin{theorem}[Lanford--Ruelle 变分原理]\label{thm:ch11-variational}\idxtarget{idx:ch11-variational-principle}
@@ -132,16 +132,21 @@
 
 反之，若 $\mu\in\mathcal{G}_\theta(\gamma)$，由 DLR 方程 $\mu_{B_L}(\cdot) = \int \gamma_{B_L}(\cdot\mid\eta)\,\mu(\dd\eta)$ 与密度比界 $\dd\gamma_{B_L}(\cdot\mid\eta)/\dd\gamma_{B_L}^{\mathrm{free}} \le e^{2\beta r(B_L)}$，由凸性得 $H_{B_L}(\mu_{B_L}\mid\gamma_{B_L}^{\mathrm{free}}) \le 2\beta r(B_L)$；除以 $L^d$ 令 $L\to\infty$ 得等号。对任意 $\rho\in\mathcal{G}(\gamma)$ 取平移平均 $L^{-d}\sum_{x\in B_L}\theta_x^*\rho$ 的弱-$*$ 聚点知 $\mathcal{G}_\theta(\gamma)\neq\emptyset$，故式~\eqref{eq:ch11-var} 成立。
 
-现证逆命题：设 $\mu\in\mathcal{M}_{1,\theta}(\Omega)$ 满足 $h(\mu\mid\nu) + \beta u_\Phi(\mu) + \psi(\beta,\Phi) = 0$。固定块 $\Delta = B_k$ 与截断半径 $r\ge 1$，记 $\Phi^{(r)}$ 为仅保留 $\mathrm{diam}(A)\le r$ 项的截断势，残余界 $\varepsilon_r \coloneqq \sum_{A\ni 0,\,\mathrm{diam}(A)>r}\|\Phi_A\|_\infty\to 0$，记 $\Sigma_r \coloneqq \{x\in\Z^d:\dist_\infty(x,\Delta)\le r\}$。取 $L > k + 2r$，令 $W \coloneqq \bigcup_{z\in L\Z^d}(\Delta+z)$。构造 $L\Z^d$-不变测度 $\tilde\mu$：保持 $\tilde\mu|_{W^c}=\mu|_{W^c}$，给定 $\sigma_{W^c}$ 时各块 $\Delta+z$ 独立依有限程核 $\gamma_{\Delta+z}^{(r)}(\cdot\mid\sigma_{W^c})$ 抽样（因块间距 $> 2r$，各块在 $\Phi^{(r)}$ 下互不耦合）。令 $\bar\mu \coloneqq L^{-d}\sum_{x\in B_L}\theta_x^*\tilde\mu \in \mathcal{M}_{1,\theta}(\Omega)$，由仿射性与边界可忽略性有 $h(\bar\mu\mid\nu)+\beta u_\Phi(\bar\mu) = h(\tilde\mu\mid\nu)+\beta u_\Phi(\tilde\mu)$。
+现证逆命题：设 $\mu\in\mathcal{M}_{1,\theta}(\Omega)$ 满足 $h(\mu\mid\nu) + \beta u_\Phi(\mu) + \psi(\beta,\Phi) = 0$。固定块 $\Delta = B_k$ 与截断半径 $r\ge 1$，记 $\Phi^{(r)}$ 为仅保留 $\mathrm{diam}(A)\le r$ 项的截断势，残余界 $\varepsilon_r \coloneqq \sum_{A\ni 0,\,\mathrm{diam}(A)>r}\|\Phi_A\|_\infty\to 0$，记 $\Sigma_r \coloneqq \{x\in\Z^d:\dist_\infty(x,\Delta)\le r\}$。取整数 $r$ 及 $L > k + 2r$，令 $W \coloneqq \bigcup_{z\in L\Z^d}(\Delta+z)$。构造 $L\Z^d$-不变测度 $\tilde\mu$：保持 $\tilde\mu|_{W^c}=\mu|_{W^c}$，给定 $\sigma_{W^c}$ 时各块 $\Delta+z$ 独立依有限程核 $\gamma_{\Delta+z}^{(r)}(\cdot\mid\sigma_{W^c})$ 抽样（因块间距 $> 2r$，各块在 $\Phi^{(r)}$ 下互不耦合）。令 $\bar\mu \coloneqq L^{-d}\sum_{x\in B_L}\theta_x^*\tilde\mu \in \mathcal{M}_{1,\theta}(\Omega)$，按边长 $L$ 的格胞分块，对 $\tilde\mu$ 应用命题~\ref{prop:ch11-pressure}(2)。各平移的单位格点比熵相同（将平移后的大盒夹在边长相差 $2L$ 的整格胞盒之间），有限混合对总熵的修正至多为 $\ln L^d$。因此 $h(\bar\mu\mid\nu)$ 等于 $\tilde\mu$ 的单位格点比熵，而 $u_\Phi(\bar\mu)$ 等于 $\tilde\mu$ 在一个格胞内的平均能量密度。
 
-在大盒 $B_{mL} = U_m \cup \bigcup_{j=1}^{m^d}\Delta_j$（$U_m \coloneqq B_{mL}\setminus W$）上，$\Phi^{(r)}$ 对内部块精确分解为 $H_{B_{mL}}^{\Phi^{(r)}}(\sigma) = H_{U_m}^{\Phi^{(r)}}(\sigma_{U_m}) + \sum_{j=1}^{m^d} H_{\Delta_j}^{\Phi^{(r)}}(\sigma_{\Delta_j}\mid\sigma_{U_m}) + O(m^{d-1}L^{d-1})$。由相对熵链式法则，因 $\mu,\tilde\mu$ 在 $U_m$ 上边缘相同，所有 $U_m$ 项及 $\int\ln Z_{\Delta_j}^{(r)}(\sigma_{U_m})$ 悉数抵消，而 $\tilde\mu$ 在给定 $\sigma_{U_m}$ 后于 $W\cap B_{mL}$ 上恰为乘积核 $\bigotimes_j\gamma_{\Delta_j}^{(r)}(\cdot\mid\sigma_{U_m})$，故
+取大盒 $D_m=\{-r,\ldots,mL-r-1\}^d$，使 $W\cap D_m$ 中的 $m^d$ 个块 $\Delta_j$ 连同各自的 $r$-邻域均落在盒内。令 $U_m=D_m\setminus W$，以下大盒和 $U_m$ 上的能量均取自由边界。于是
+\[
+ H_{D_m}^{\Phi^{(r)}}(\sigma)=H_{U_m}^{\Phi^{(r)}}(\sigma_{U_m})+
+ \sum_{j=1}^{m^d} H_{\Delta_j}^{\Phi^{(r)}}(\sigma_{\Delta_j}\mid\sigma_{U_m}).
+\]
+由相对熵链式法则，因 $\mu,\tilde\mu$ 在 $U_m$ 上边缘相同，所有 $U_m$ 项及 $\int\ln Z_{\Delta_j}^{(r)}(\sigma_{U_m})$ 悉数抵消，而 $\tilde\mu$ 在给定 $\sigma_{U_m}$ 后于 $W\cap D_m$ 上恰为乘积核 $\bigotimes_j\gamma_{\Delta_j}^{(r)}(\cdot\mid\sigma_{U_m})$，故
 \begin{align*}
-  &\bigl[H_{B_{mL}}(\mu\mid\nu) + \beta\textstyle\int H_{B_{mL}}^\Phi\,\dd\mu\bigr]
-   - \bigl[H_{B_{mL}}(\tilde\mu\mid\nu) + \beta\textstyle\int H_{B_{mL}}^\Phi\,\dd\tilde\mu\bigr] \\
-  &\quad = \int H\Bigl(\mu_{W\cap B_{mL}}(\cdot\mid\sigma_{U_m}) \,\Big|\, \bigotimes_{j=1}^{m^d}\gamma_{\Delta_j}^{(r)}(\cdot\mid\sigma_{U_m})\Bigr)\dd\mu \\
-  &\qquad + \beta\int\bigl(H_{B_{mL}}^\Phi - H_{B_{mL}}^{\Phi^{(r)}}\bigr)\,\dd(\mu-\tilde\mu) + O(m^{d-1}L^{d-1}).
+  &\bigl[H_{D_m}(\mu\mid\nu) + \beta\textstyle\int H_{D_m}^\Phi\,\dd\mu\bigr]
+   - \bigl[H_{D_m}(\tilde\mu\mid\nu) + \beta\textstyle\int H_{D_m}^\Phi\,\dd\tilde\mu\bigr] \\
+  &\quad = \int H\Bigl(\mu_{W\cap D_m}(\cdot\mid\sigma_{U_m}) \,\Big|\, \bigotimes_{j=1}^{m^d}\gamma_{\Delta_j}^{(r)}(\cdot\mid\sigma_{U_m})\Bigr)\dd\mu \\
+  &\qquad + \beta\int\bigl(H_{D_m}^\Phi - H_{D_m}^{\Phi^{(r)}}\bigr)\,\dd(\mu-\tilde\mu).
 \end{align*}
-第一项由相对熵对乘积测度的超可加性不小于 $\sum_{j=1}^{m^d}\int H(\mu_{\Delta_j}(\cdot\mid\mathcal{F}_{U_m})\mid\gamma_{\Delta_j}^{(r)})\,\dd\mu$；对每个内部块（共 $(m-2)^d$ 个），因 $\Sigma_r+z_j\setminus\Delta_j\subset U_m$ 且 $\gamma_{\Delta_j}^{(r)}$ 仅依赖 $\Sigma_r+z_j\setminus\Delta_j$，由条件相对熵在粗化 $\sigma$-代数下的单调下降性与平移不变性，每块均不小于 $\int H(\mu_\Delta(\cdot\mid\mathcal{F}_{\Sigma_r\setminus\Delta})\mid\gamma_\Delta^{(r)})\,\dd\mu$。第二项中凡 $A\subset U_m$ 精确抵消，仅剩与 $W$ 相交且 $\mathrm{diam}(A)>r$ 诸项，绝对值至多 $2\beta m^d |\Delta|\varepsilon_r$。全式除以 $(mL)^d$ 令 $m\to\infty$，由 $\mu$ 的极小性（左端极限 $\le 0$）并同乘 $L^d$，得
+第一项由相对熵对乘积测度的超可加性不小于 $\sum_{j=1}^{m^d}\int H(\mu_{\Delta_j}(\cdot\mid\mathcal{F}_{U_m})\mid\gamma_{\Delta_j}^{(r)})\,\dd\mu$；对每个块，因 $\Sigma_r+z_j\setminus\Delta_j\subset U_m$ 且 $\gamma_{\Delta_j}^{(r)}$ 仅依赖 $\Sigma_r+z_j\setminus\Delta_j$，由条件相对熵在粗化 $\sigma$-代数下的单调下降性与平移不变性，每块均不小于 $\int H(\mu_\Delta(\cdot\mid\mathcal{F}_{\Sigma_r\setminus\Delta})\mid\gamma_\Delta^{(r)})\,\dd\mu$。第二项中凡 $A\subset U_m$ 精确抵消，仅剩与 $W$ 相交且 $\mathrm{diam}(A)>r$ 诸项，绝对值至多 $2\beta m^d |\Delta|\varepsilon_r$。全式除以 $(mL)^d$ 令 $m\to\infty$，由 $\mu$ 的极小性（左端极限 $\le 0$）并同乘 $L^d$，得
 \[
   \int H\bigl(\mu_\Delta(\cdot\mid\mathcal{F}_{\Sigma_r\setminus\Delta}) \,\big|\, \gamma_\Delta^{(r)}(\cdot\mid\cdot)\bigr)\,\dd\mu
   \le 2\beta|\Delta|\,\varepsilon_r.
@@ -160,11 +165,11 @@
 \begin{theorem}[Dobrushin 相互影响矩阵、高温唯一性与关联指数衰减]\label{thm:ch11-dobrushin}\idxtarget{idx:ch11-dobrushin-uniqueness}
 对准局域 Gibbs 规格 $\gamma$，定义\term{Dobrushin 相互影响矩阵}（Dobrushin interdependence matrix）$C = (C_{ij})_{i,j\in\Z^d}$ 及其收缩系数 $\alpha$ 为
 \begin{equation}\label{eq:ch11-dobrushin-mat}
-  C_{ij} \coloneqq \sup_{\eta\equiv\zeta\text{ 于 }\{j\}^c} d_{\mathrm{TV}}\bigl(\gamma_{\{i\}}(\cdot\mid\eta),\,\gamma_{\{i\}}(\cdot\mid\zeta)\bigr),
+  C_{ij} \coloneqq \sup_{\eta\equiv\zeta\text{ 于 }\{j\}^c} d_{\mathrm{TV}}\bigl(\gamma_{\{i\}}(\sigma_i\in\cdot\mid\eta),\,\gamma_{\{i\}}(\sigma_i\in\cdot\mid\zeta)\bigr),
   \qquad
   \alpha \coloneqq \sup_{i\in\Z^d}\sum_{j\in\Z^d} C_{ij},
 \end{equation}
-其中 $d_{\mathrm{TV}}(p,q) \coloneqq \sup_{A}|p(A)-q(A)|$，显然 $C_{ii}=0$。若满足\term{Dobrushin 唯一性条件} $\alpha < 1$，记 $D \coloneqq \sum_{n=0}^\infty C^n = (I - C)^{-1}$，则：
+以下单点核的全变差均只比较被更新的自旋 $\sigma_i$ 的分布。记 $d_{\mathrm{TV}}(p,q) \coloneqq \sup_{A}|p(A)-q(A)|$，显然 $C_{ii}=0$。若满足\term{Dobrushin 唯一性条件} $\alpha < 1$，记 $D \coloneqq \sum_{n=0}^\infty C^n = (I - C)^{-1}$，则：
 \begin{enumerate}
   \item \textbf{唯一性}：$|\mathcal{G}(\gamma)| = 1$。
   \item \textbf{规格比较界}：设 $\mu\in\mathcal{G}(\gamma)$、$\tilde\mu\in\mathcal{G}(\tilde\gamma)$，记 $b_j \coloneqq \sup_\eta d_{\mathrm{TV}}(\gamma_{\{j\}}(\cdot\mid\eta),\tilde\gamma_{\{j\}}(\cdot\mid\eta))$；对任意局域函数 $f$，令单点振幅 $\delta_i(f) \coloneqq \sup_{\sigma\equiv\tau\text{ 于 }\{i\}^c}|f(\sigma)-f(\tau)|$，则
@@ -200,7 +205,7 @@
 
 \begin{example}[一维 Ising 转移矩阵与二维 Ising 的 Dobrushin 高温阈值]\label{ex:ch11-eg1}
 考虑最近邻铁磁 Ising 模型 $H_\Lambda = -J\sum_{\langle x,y\rangle}\sigma_x\sigma_y - h\sum_x\sigma_x$（$J>0$，$\sigma_x\in\{-1,+1\}$）。
-(1) 在 $d=1$ 周期链 $\Z/N\Z$ 上，零场配分函数可用 $2\times 2$ 严格正转移矩阵 $T = \begin{psmallmatrix}e^{\beta J}&e^{-\beta J}\\e^{-\beta J}&e^{\beta J}\end{psmallmatrix}$ 写成 $Z_N = \Tr(T^N) = \lambda_+^N + \lambda_-^N$，其中 $\lambda_+ = 2\cosh(\beta J) > \lambda_- = 2\sinh(\beta J) > 0$。故热力学气压 $\psi(\beta,0) = \ln(\cosh\beta J)$（相对均匀测度 $\lambda_0$）对一切 $\beta\in(0,\infty)$ 实解析，且两点关联 $\langle\sigma_0\sigma_r\rangle = (\tanh\beta J)^r = e^{-r/\xi(\beta)}$ 具非零有限关联长度 $\xi(\beta) = -1/\ln\tanh(\beta J)$，一维短程 Ising 模型在任意正温度下无相变（含外场解见习题~\ref{ex:ch11-1}）。
+(1) 在 $d=1$ 周期链 $\Z/N\Z$ 上，零场配分函数可用 $2\times 2$ 严格正转移矩阵 $T = \begin{psmallmatrix}e^{\beta J}&e^{-\beta J}\\e^{-\beta J}&e^{\beta J}\end{psmallmatrix}$ 写成 $Z_N = \Tr(T^N) = \lambda_+^N + \lambda_-^N$，其中 $\lambda_+ = 2\cosh(\beta J) > \lambda_- = 2\sinh(\beta J) > 0$。故热力学气压 $\psi(\beta,0) = \ln(\cosh\beta J)$（相对均匀测度 $\lambda_0$）对一切 $\beta\in(0,\infty)$ 实解析，且热力学极限中的两点关联 $\langle\sigma_0\sigma_r\rangle = (\tanh\beta J)^r = e^{-r/\xi(\beta)}$ 具非零有限关联长度 $\xi(\beta) = -1/\ln\tanh(\beta J)$，一维短程 Ising 模型在任意正温度下无相变（含外场解见习题~\ref{ex:ch11-1}）。
 
 (2) 在 $\Z^2$ 上，单点条件分布为 $\gamma_{\{i\}}(\sigma_i=+1\mid\eta) = \frac{1}{2}\bigl[1 + \tanh\bigl(\beta J S_i(\eta) + \beta h\bigr)\bigr]$（$S_i(\eta) = \sum_{k\sim i}\eta_k$）。翻转单个邻点 $\eta_j$ 使 $S_i$ 改变 $2$，由 $\tanh'(t) = \operatorname{sech}^2(t)$ 的偶对称单调性，对一切 $h\in\R$ 均有 $C_{ij}\le\tanh(\beta J)$（$i\sim j$），从而 $4\tanh(\beta J)<1 \iff \beta J < \operatorname{artanh}(1/4)\approx 0.2554$ 保证全外场唯一性；当 $h=0$ 时，其余三个邻点之和为奇数，极大值在 $|s|=1$ 处取到，得精确值 $C_{ij}|_{h=0} = \frac{1}{2}\tanh(2\beta J)$，对应锐化阈值 $\beta J < \frac{1}{4}\ln 3 \approx 0.2747$（见习题~\ref{ex:ch11-2}）。
 \end{example}
@@ -241,7 +246,7 @@ Dobrushin 判准仅给出唯一性与关联指数衰减，尚不能直接证明�
   \bigl|\phi^T(\gamma_0,\gamma_1,\dots,\gamma_n)\bigr|\prod_{i=1}^n |w(\gamma_i)|
   \le e^{a(\gamma_0)}.
 \end{equation}
-特别地，若平移不变格点模型的聚合物权 $w_\beta(\gamma)$ 在复参数 $\beta$ 的某开邻域内全纯且一致满足 \eqref{eq:ch11-kp}，则该模型的无限体自由能密度在该邻域内解析（高温自由能实解析性）。
+特别地，若平移不变格点模型的聚合物权 $w_\beta(\gamma)$ 在复参数 $\beta$ 的某开邻域内全纯，聚合物有有限支集且按支集相交判为不相容，并在每个紧子集上用 $|w_\beta|$ 的上确界一致满足 \eqref{eq:ch11-kp}，则该模型的无限体自由能密度在该邻域内解析（高温自由能实解析性）。
 \end{theorem}
 
 \begin{proof}
@@ -251,7 +256,7 @@ Dobrushin 判准仅给出唯一性与关联指数衰减，尚不能直接证明�
   \sum_{(\gamma_1,\dots,\gamma_n)\in\Lambda^n}
   \#\mathcal{T}_{\le N}\bigl(H(\gamma_0,\gamma_1,\dots,\gamma_n)\bigr) \prod_{i=1}^n |w(\gamma_i)|.
 \]
-按根 $0$ 的子节点数 $k\ge 0$ 分类：将 $\{1,\dots,n\}$ 划为 $k$ 个无序非空块（大小 $n_1,\dots,n_k$）有 $\frac{1}{k!}\frac{n!}{n_1!\cdots n_k!}$ 种划法；每块选 $1$ 个顶点作根的子节点（$n_r$ 种选法），其余 $n_r-1$ 个顶点构成高度 $\le N-1$ 的子树。因子 $\frac{1}{n!}\cdot\frac{n!}{k! n_1!\cdots n_k!}\prod_{r=1}^k n_r = \frac{1}{k!}\prod_{r=1}^k\frac{1}{(n_r-1)!}$ 精确约简，给出树递归恒等式：
+按根 $0$ 的子节点数 $k\ge 0$ 分类：先对有序非空块大小 $n_1+\cdots+n_k=n$ 求和，每组有 $\frac{n!}{n_1!\cdots n_k!}$ 种标号分配，最后除以子树排序数 $k!$；每块选 $1$ 个顶点作根的子节点（$n_r$ 种选法），其余 $n_r-1$ 个顶点构成高度 $\le N-1$ 的子树。因子 $\frac{1}{n!}\cdot\frac{n!}{k! n_1!\cdots n_k!}\prod_{r=1}^k n_r = \frac{1}{k!}\prod_{r=1}^k\frac{1}{(n_r-1)!}$ 精确约简，给出树递归恒等式：
 \[
   T_0(\gamma_0) = 1,
   \qquad
@@ -259,7 +264,7 @@ Dobrushin 判准仅给出唯一性与关联指数衰减，尚不能直接证明�
 \]
 对 $N$ 归纳：$T_0(\gamma)=1\le e^{a(\gamma)}$；若 $T_{N-1}\le e^a$，由条件 \eqref{eq:ch11-kp} 立得 $T_N(\gamma_0) \le \exp\bigl(\sum_{\gamma'\not\perp\gamma_0}|w(\gamma')|e^{a(\gamma')}\bigr) \le e^{a(\gamma_0)}$。令 $N\to\infty$ 并结合引理~\ref{lem:ch11-penrose} 即证式~\eqref{eq:ch11-kp-bound}。
 
-将 $w(\gamma)$ 换为 $tw(\gamma)$（$|t|\le 1$）。由 $\frac{1}{(n+1)!}\le\frac{1}{n!}$ 与 \eqref{eq:ch11-kp-bound} 知级数 $F(t)$ 在闭盘 $|t|\le 1$ 上绝对一致收敛，且 $|F(t)| \le \sum_{\gamma_0\in\Lambda}|w(\gamma_0)|e^{a(\gamma_0)}$。在 $|t|$ 充分小时由组合指数公式有 $\exp(F(t)) = \Xi_\Lambda(t)$，由解析延拓与闭盘连续性在 $t=1$ 处得 $\Xi(\Lambda) = e^{F(1)}\neq 0$ 与 $\ln\Xi(\Lambda)=F(1)$。若 $w_\beta(\gamma)$ 在复邻域 $U$ 内全纯且一致满足 \eqref{eq:ch11-kp}，则对平移不变格点聚合物模型（如高温 Ising 展开中取偶度连通边子图为聚合物、权 $w(\gamma)=(\tanh\beta J)^{|\gamma|}$、顶点集相交为不相容），$|\Lambda|^{-1}\ln\Xi(\Lambda)$ 在 $U$ 上一致收敛至全纯极限，从而证得高温自由能的实解析性。
+将 $w(\gamma)$ 换为 $tw(\gamma)$（$|t|\le 1$）。由 $\frac{1}{(n+1)!}\le\frac{1}{n!}$ 与 \eqref{eq:ch11-kp-bound} 知级数 $F(t)$ 在闭盘 $|t|\le 1$ 上绝对一致收敛，且 $|F(t)| \le \sum_{\gamma_0\in\Lambda}|w(\gamma_0)|e^{a(\gamma_0)}$。在 $|t|$ 充分小时由组合指数公式有 $\exp(F(t)) = \Xi_\Lambda(t)$，由解析延拓与闭盘连续性在 $t=1$ 处得 $\Xi(\Lambda) = e^{F(1)}\neq 0$ 与 $\ln\Xi(\Lambda)=F(1)$。若 $w_\beta(\gamma)$ 在复邻域 $U$ 内全纯且一致满足 \eqref{eq:ch11-kp}，则对平移不变格点聚合物模型（如高温 Ising 展开中取偶度连通边子图为聚合物、权 $w(\gamma)=(\tanh\beta J)^{|\gamma|}$、顶点集相交为不相容），将每个团簇的贡献在其支集上均分。由 \eqref{eq:ch11-kp-bound}，每格点的绝对和不超过 $\sum_{\gamma\ni0}|w_\beta(\gamma)|e^{a(\gamma)}$，此和由任一含原点聚合物的 \eqref{eq:ch11-kp} 控制。每个固定团簇在盒内的平移数与盒体积之比趋于 $1$，故以格点体积归一化的对数配分函数在 $U$ 上局部一致收敛至全纯极限，从而证得高温自由能的实解析性。
 \end{proof}
 
 与高温唯一性相对，低温下短程相互作用的能量壁垒足以压制无序熵涨落，从而产生自发对称破缺。以二维零场铁磁 Ising 模型为例，给出 Peierls 等高线存在性证明。
@@ -294,13 +299,13 @@ Dobrushin 判准仅给出唯一性与关联指数衰减，尚不能直接证明�
   \le \frac{1}{9}\sum_{k=2}^\infty k\,q^k
   = \frac{2q^2 - q^3}{9(1-q)^2}.
 \]
-当 $q \le \frac{3}{5}$（即 $\beta J \ge \frac{1}{4}\ln 15 \approx 0.6770$）时，右端不超过 $\frac{7}{20} < \frac{1}{2}$（精确求解 $< \frac{1}{2}$ 得 $q < 0.6462$，$\beta J > 0.6586$）。于是对一切 $\Lambda_n\ni 0$ 一致有 $\mu_{\Lambda_n}^+(\sigma_0) = 1 - 2\mu_{\Lambda_n}^+(\sigma_0=-1) \ge \frac{3}{10} > 0$。沿弱-$*$ 聚点取极限即得 $\mu^+(\sigma_0) > 0$；由 $\Z_2$ 自旋翻转对称性得 $\mu^-(\sigma_0) = -\mu^+(\sigma_0) < 0$，证毕式~\eqref{eq:ch11-peierls}。
+当 $q \le \frac{3}{5}$（即 $\beta J \ge \frac{1}{4}\ln 15 \approx 0.6770$）时，右端不超过 $\frac{7}{20} < \frac{1}{2}$（精确求解 $< \frac{1}{2}$ 得 $q<\sqrt{7}-2$，即 $\beta J>\tfrac14\ln\frac{9}{\sqrt{7}-2}$）。在 $q\le 3/5$ 时，对一切 $\Lambda_n\ni 0$ 一致有 $\mu_{\Lambda_n}^+(\sigma_0) = 1 - 2\mu_{\Lambda_n}^+(\sigma_0=-1) \ge \frac{3}{10} > 0$。一般地，对每个固定的 $q<\sqrt{7}-2$，上式给出与体积无关的严格正下界。沿弱-$*$ 聚点取极限即得 $\mu^+(\sigma_0) > 0$；由 $\Z_2$ 自旋翻转对称性得 $\mu^-(\sigma_0) = -\mu^+(\sigma_0) < 0$，证毕式~\eqref{eq:ch11-peierls}。
 
 最后，由定理~\ref{thm:ch11-variational}，对任意 $h\in\R$ 与 $\mu\in\mathcal{G}_\theta(\gamma|_{\beta,0})$ 有 $\psi(\beta, h) \ge \psi(\beta,0) + \beta h\,\mu(\sigma_0)$，故 $\beta\mu(\sigma_0)$ 属于凸函数 $h\mapsto\psi(\beta,h)$ 在 $h=0$ 处的次微分 $[\partial_h^-\psi(\beta,0), \partial_h^+\psi(\beta,0)]$。取平移平均后的 $\bar\mu^\pm\in\mathcal{G}_\theta(\gamma|_{\beta,0})$（由 FKG 单调性实际上 $\mu^\pm$ 本身即平移不变极端态），立得 $\partial_h^+\psi(\beta,0) > \partial_h^-\psi(\beta,0)$，外场导数在 $h=0$ 处发生跳跃。
 \end{proof}
 
 \begin{remark}[Pirogov--Sinai 低温理论与非对称多基态]\label{rem:ch11-ps}
-Peierls 证明的关键依赖 $\Z_2$ 翻转对称性：$\tau_\gamma$ 在消除等高线时不改变内外体相的自由能密度。对缺乏内禀对称性的多基态模型（如带晶体场的三态 Blume--Capel 模型 $E=\{-1,0,+1\}$，或高温无序相与低温有序相共存的 $q$-态 Potts 模型），不同基态在有限温度下的微扰涨落给出互异的自由能修正，单纯翻转映射不再成立。\term{Pirogov--Sinai 理论}（Pirogov--Sinai theory）系统解决了这一问题：设有限程格点模型具有有限个周期基态 $g_1,\dots,g_r$，且分隔不同基态的等高线满足 Peierls 能量下界 $E(\gamma)\ge\tau|\gamma|$（$\tau>0$）。对每个基态 $q$ 引入截断等高线聚合物模型，利用 Koteck\'y--Preiss 团簇展开（定理~\ref{thm:ch11-kp}）构造解析的\term{亚稳自由能密度}（metastable free energy）$f_q(\beta,\lambda)$；仅当 $f_q = \min_{1\le p\le r} f_p$ 时基态 $q$ 对应的低温纯相稳定存在。当 $\beta\gg 1$ 时，在 $(r-1)$ 维微扰耦合空间 $\lambda$ 中，低温相图是 $T=0$ 基态相图的光滑形变，恰好在 $m$ 个亚稳自由能相等的余维 $(m-1)$ 流形上发生 $m$ 相共存。
+Peierls 证明的关键依赖 $\Z_2$ 翻转对称性：$\tau_\gamma$ 在消除等高线时不改变内外体相的自由能密度。对缺乏内禀对称性的多基态模型（如带晶体场的三态 Blume--Capel 模型 $E=\{-1,0,+1\}$，或高温无序相与低温有序相共存的 $q$-态 Potts 模型），不同基态在有限温度下的微扰涨落给出互异的自由能修正，单纯翻转映射不再成立。\term{Pirogov--Sinai 理论}（Pirogov--Sinai theory）系统解决了这一问题：设有限程格点模型具有有限个周期基态 $g_1,\dots,g_r$，且分隔不同基态的等高线满足 Peierls 能量下界 $E(\gamma)\ge\tau|\gamma|$（$\tau>0$）。对每个基态 $q$ 引入截断等高线聚合物模型，利用 Koteck\'y--Preiss 团簇展开（定理~\ref{thm:ch11-kp}）构造\term{亚稳自由能密度}（metastable free energy）$f_q(\beta,\lambda)$；仅当 $f_q = \min_{1\le p\le r} f_p$ 时基态 $q$ 对应的低温纯相稳定存在。若参数能独立调节 $r-1$ 个基态能量差且 $\beta\gg 1$，在 $(r-1)$ 维微扰耦合空间 $\lambda$ 中，低温相图是 $T=0$ 基态相图的光滑形变，恰好在 $m$ 个亚稳自由能共同取最小值的余维 $(m-1)$ 流形上发生 $m$ 相共存。
 \end{remark}
 
 % ----------------------------------------------------------------------------
@@ -354,7 +359,7 @@ Peierls 证明的关键依赖 $\Z_2$ 翻转对称性：$\tau_\gamma$ 在消除�
 \end{proof}
 
 \begin{remark}[二维 XY 模型的 BKT 拓扑相变与准长程序]\label{rem:ch11-bkt}\idxtarget{idx:ch11-bkt-transition}
-定理~\ref{thm:ch11-mw} 禁止了二维 XY 模型（$N=2$）在任意 $T>0$ 出现非零自发磁化（真长程序），但不意味着系统无相变。高温区（$\beta\ll 1$）由 Dobrushin 判准知两点关联指数衰减 $\langle S_0\cdot S_x\rangle \le Ce^{-|x|/\xi(\beta)}$；而在低温区（$\beta\gg 1$），系统发生\term{Berezinskii--Kosterlitz--Thouless（BKT）拓扑相变}，关联转为代数幂律衰减（\term{准长程序}（quasi-long-range order））：高斯自旋波近似 $\beta H \approx \frac{\beta J}{2}\sum|\nabla\theta|^2$ 预言 $\langle\cos(\theta_0-\theta_x)\rangle \sim |x|^{-1/(2\pi\beta J)}$，Fr\"ohlich--Spencer 严格证明了低温下确实存在下界 $\langle S_0\cdot S_x\rangle \ge c|x|^{-\eta(\beta)}$。其物理机制为拓扑涡旋的熵--能量竞争：卷绕数 $n=\pm 1$ 的孤立涡旋具角梯度 $|\nabla\theta|\sim r^{-1}$，在尺寸 $L$、格距 $a$ 的盒子中能量为 $E_{\mathrm{vortex}}\approx\pi J\ln(L/a)$，而涡旋核心可置于 $(L/a)^2$ 个对偶方格，熵为 $S_{\mathrm{vortex}}\approx 2\ln(L/a)$，故孤立涡旋自由能 $F_{\mathrm{vortex}} = (\pi J - 2T)\ln(L/a)$ 在 $T_{\mathrm{BKT}}\approx \frac{\pi J}{2}$ 处变号——低于 $T_{\mathrm{BKT}}$ 时正反涡旋束缚成中性偶极对，高于 $T_{\mathrm{BKT}}$ 时涡旋解离为二维库仑等离子体，将幂律关联屏蔽为指数衰减。相比之下，三维及以上（$d\ge 3$）中球体电容为正，慢转自旋波梯度能量在 $L\to\infty$ 下保持严格正下界，连续对称性可在低温自发破缺（见第~12 章反射正性与红外界）。
+定理~\ref{thm:ch11-mw} 禁止了二维最近邻铁磁 XY 模型（$N=2$，$J>0$）在任意 $T>0$ 出现非零自发磁化（真长程序），但不意味着系统无相变。高温区（$\beta\ll 1$）由 Dobrushin 判准知两点关联指数衰减 $\langle S_0\cdot S_x\rangle \le Ce^{-|x|/\xi(\beta)}$；而在低温区（$\beta\gg 1$），系统发生\term{Berezinskii--Kosterlitz--Thouless（BKT）拓扑相变}，关联转为代数幂律衰减（\term{准长程序}（quasi-long-range order））：高斯自旋波近似 $\beta H \approx \frac{\beta J}{2}\sum|\nabla\theta|^2$ 预言 $\langle\cos(\theta_0-\theta_x)\rangle \sim |x|^{-1/(2\pi\beta J)}$，Fr\"ohlich--Spencer 严格证明了低温下确实存在下界 $\langle S_0\cdot S_x\rangle \ge c|x|^{-\eta(\beta)}$。其物理机制为拓扑涡旋的熵--能量竞争：卷绕数 $n=\pm 1$ 的孤立涡旋具角梯度 $|\nabla\theta|\sim r^{-1}$，在尺寸 $L$、格距 $a$ 的盒子中能量为 $E_{\mathrm{vortex}}\approx\pi J\ln(L/a)$，而涡旋核心可置于 $(L/a)^2$ 个对偶方格，熵为 $S_{\mathrm{vortex}}\approx 2\ln(L/a)$，故孤立涡旋自由能 $F_{\mathrm{vortex}} = (\pi J - 2T)\ln(L/a)$ 在 $T_{\mathrm{BKT}}\approx \frac{\pi J}{2}$ 处变号——低于 $T_{\mathrm{BKT}}$ 时正反涡旋束缚成中性偶极对，高于 $T_{\mathrm{BKT}}$ 时涡旋解离为二维库仑等离子体，将幂律关联屏蔽为指数衰减。相比之下，三维及以上（$d\ge 3$）中球体电容为正，慢转自旋波梯度能量在 $L\to\infty$ 下保持严格正下界，连续对称性可在低温自发破缺（见第~12 章反射正性与红外界）。
 \end{remark}
 
 转向复分析视角：尽管有限体配分函数在实参数轴永不为零，它在复外场平面上拥有丰富的复零点；当热力学极限 $\Lambda\uparrow\Z^d$ 令复零点夹逼实轴时，自由能失去解析性而发生相变。设有限图 $G=(V,E)$（$V=\{1,\dots,n\}$）赋予铁磁耦合 $J_{ij}=J_{ji}\ge 0$ 及复外场 $h_i\in\C$，Hamilton 量为 $H_V(\sigma) = -\sum_{\{i,j\}\in E}J_{ij}\sigma_i\sigma_j - \sum_{i\in V}h_i\sigma_i$。令复逸度 $z_i \coloneqq e^{-2\beta h_i}\in\C$、边权 $a_{ij} \coloneqq e^{-2\beta J_{ij}}\in(0,1]$，以 $S \coloneqq \{i\in V:\sigma_i=-1\}$ 标记配置并抽离非零因子 $\exp(\beta\sum_{e\in E}J_e + \beta\sum_{i\in V}h_i)$，配分函数化为多线性多项式：
@@ -393,7 +398,7 @@ Peierls 证明的关键依赖 $\Z_2$ 翻转对称性：$\tau_\gamma$ 在消除�
   \frac{1}{|\Lambda_n|}\bigl|\ln P_{\Lambda_n}(z)\bigr|
   \le \max\bigl(|\ln(1-r_K)|,\,\ln(1+r_K)\bigr) + \frac{\pi}{2}.
 \]
-于是 $\{f_n\}$ 在 $D_+$ 上构成局部一致有界的正规族。由命题~\ref{prop:ch11-pressure} 知 $f_n$ 在 $\R_+\subset D_+$ 上逐点收敛至 $\psi(\beta,h)$；依 Montel--Vitali 定理，$f_n$ 在 $D_+$ 上局部一致收敛于全纯极限，其在 $\R_+$ 上限制恰为 $\psi(\beta,h)$。结合偶对称性 $\psi(\beta,-h)=\psi(\beta,h)$ 即证 $\R\setminus\{0\}$ 上的实解析性。
+于是 $\{f_n\}$ 在 $D_+$ 上构成局部一致有界的正规族。由命题~\ref{prop:ch11-pressure} 知 $f_n$ 在 $\R_+\subset D_+$ 上逐点收敛至 $\psi(\beta,h)$；依 Montel--Vitali 定理，$f_n$ 在 $D_+$ 上局部一致收敛于全纯极限，其在 $\R_+$ 上限制恰为 $\psi(\beta,h)$。结合偶对称性 $\psi(\beta,-h)=\psi(\beta,h)$ 即证 $\R\setminus\{0\}$ 上的实解析性。由 FKG 单调性，全 $+$ 与全 $-$ 边界的极限态平移不变，且在随机序下夹住一切 Gibbs 态。气压可微时，两极限态由变分原理在每一点有相同的磁化。取有序耦合，则两自旋之差非负且期望为零，故逐点几乎处处相等，唯一性得证。
 \end{proof}
 
 \begin{example}[$2\times 2$ 铁磁 Ising 方格配分函数的精确 Lee--Yang 零点]\label{ex:ch11-eg2}
@@ -562,7 +567,7 @@ assert np.min(np.abs(np.angle(r_lo))) < np.min(np.abs(np.angle(r_hi)))
 
   \item \label{ex:ch11-4}\med 设 $\Z^d$ 上平移不变可和势 $H_\Lambda = H_\Lambda^0 - h\sum_{x\in\Lambda}\sigma_x$（$|\sigma_x|\le 1$），记热力学气压为 $\psi(\beta, h)$。利用 H\"older 不等式证明：$\psi(\beta, h)$ 关于逆温度 $\beta$ 与外场 $h$ 分别凸，且关于正则共轭变量对 $(\beta, \tilde h)\coloneqq(\beta,\beta h)$ 联合凸；由此推出对固定 $\beta > 0$（或固定 $h\in\R$），一元函数 $h\mapsto\psi(\beta, h)$（及 $\beta\mapsto\psi(\beta, h)$）的不可微点集至多可数。进一步结合 Lanford--Ruelle 变分原理证明：对任意 $h_0\in\R$，左右导数满足 $\partial_h^+\psi(\beta, h_0) = \beta\sup_{\mu\in\mathcal{G}_\theta(\gamma_{h_0})}\mu(\sigma_0)$ 与 $\partial_h^-\psi(\beta, h_0) = \beta\inf_{\mu\in\mathcal{G}_\theta(\gamma_{h_0})}\mu(\sigma_0)$，故 $\psi(\beta,\cdot)$ 在 $h_0$ 可微当且仅当所有平移不变 Gibbs 测度具有相同的平均磁化强度。
 
-  \item \label{ex:ch11-5}\hard 考虑 $\Z^2$ 上最近邻经典 XY 模型，自旋 $S_x = (\cos\theta_x,\sin\theta_x)\in\mathbb{S}^1$，相互作用 $H_\Lambda^\eta(\theta) = -J\sum_{\{x,y\}\cap\Lambda\neq\emptyset,\,x\sim y}\cos(\theta_x-\theta_y)$（$J>0$）。对任意有限域 $\Delta\subset B_{r_0}$、任意旋转角 $\alpha\in\R$ 与大半径 $L > r_0$，使用对数慢转自旋波角函数 $\varphi_L(x) = \alpha\bigl(1 - \frac{\ln(\|x\|_2\vee r_0) - \ln r_0}{\ln(L/r_0)}\bigr)_+$ 构造扭转变换 $(T_{\pm\varphi_L}\theta)_x \coloneqq \theta_x \pm \varphi_L(x)$，直接利用相对熵的对称化估计与余弦和差化积恒等式，严格证明熵--能量竞争不等式
+  \item \label{ex:ch11-5}\hard 考虑 $\Z^2$ 上最近邻经典 XY 模型，自旋 $S_x = (\cos\theta_x,\sin\theta_x)\in\mathbb{S}^1$，相互作用 $H_\Lambda^\eta(\theta) = -J\sum_{\{x,y\}\cap\Lambda\neq\emptyset,\,x\sim y}\cos(\theta_x-\theta_y)$（$J>0$）。对任意有限域 $\Delta\subset\{x:\|x\|_2\le r_0\}$、任意旋转角 $\alpha\in\R$ 与大半径 $L > r_0$，使用对数慢转自旋波角函数 $\varphi_L(x) = \alpha\bigl(1 - \frac{\ln(\|x\|_2\vee r_0) - \ln r_0}{\ln(L/r_0)}\bigr)_+$ 构造扭转变换 $(T_{\pm\varphi_L}\theta)_x \coloneqq \theta_x \pm \varphi_L(x)$，直接利用相对熵的对称化估计与余弦和差化积恒等式，严格证明熵--能量竞争不等式
   \[
     H\bigl(\mu|_{\mathcal{F}_\Delta} \mid (\mu\circ\mathcal{R}_\alpha^{-1})|_{\mathcal{F}_\Delta}\bigr)
     \le \frac{C\beta J\alpha^2}{\ln(L/r_0)},

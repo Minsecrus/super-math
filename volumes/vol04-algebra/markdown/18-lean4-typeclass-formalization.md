@@ -9,7 +9,7 @@
 
 ### 18.1.1 依赖类型、命题即类型与依赖记录
 
-Lean 4 的逻辑基础是带宇宙层级的依赖类型论。基本判断是 $\Gamma \vdash t : A$：在语境 $\Gamma$ 中项 $t$ 具有类型 $A$。类型本身也是项，属于宇宙 $\mathrm{Sort}\,u$；$\mathrm{Prop} = \mathrm{Sort}\,0$ 是命题的宇宙，$\mathrm{Type}\,u = \mathrm{Sort}\,(u+1)$ 是数据的宇宙。核心构造是**依赖函数类型**（dependent function type）$(x : A) \to B(x)$，其元素把每个 $a : A$ 送到 $B(a)$ 的元素；$B$ 不依赖 $x$ 时就是函数类型 $A \to B$。其余类型由归纳定义给出，如自然数、列表与等式类型 $\mathrm{Eq}\,a\,b$（唯一构造子为 $\mathrm{Eq.refl}\,a : \mathrm{Eq}\,a\,a$，其项常记作 $\mathrm{rfl}$）。按 Curry–Howard 对应（卷一第 9 章），命题是 $\mathrm{Prop}$ 中的类型，证明是该类型的项：蕴含是函数类型，全称量词是依赖函数类型，合取是积，存在量词是取值于 $\mathrm{Prop}$ 的依赖和；依赖类型的范畴语义见卷一第 16 章。
+Lean 4 的逻辑基础是带宇宙层级的依赖类型论。基本判断是 $\Gamma \vdash t : A$：在语境 $\Gamma$ 中项 $t$ 具有类型 $A$。类型本身也是项，属于宇宙 $\mathrm{Sort}\,u$；$\mathrm{Prop} = \mathrm{Sort}\,0$ 是命题的宇宙，$\mathrm{Type}\,u = \mathrm{Sort}\,(u+1)$ 是数据的宇宙。核心构造是**依赖函数类型**（dependent function type）$(x : A) \to B(x)$，其元素把每个 $a : A$ 送到 $B(a)$ 的元素；$B$ 不依赖 $x$ 时就是函数类型 $A \to B$。其余类型由归纳定义给出，如自然数、列表与等式类型 $\mathrm{Eq}\,a\,b$（唯一构造子为 $\mathrm{Eq.refl}\,a : \mathrm{Eq}\,a\,a$，其项常记作 $\mathrm{rfl}$）。按 Curry–Howard 对应（卷一第 9 章），命题是 $\mathrm{Prop}$ 中的类型，证明是该类型的项：蕴含是函数类型，全称量词是依赖函数类型，合取与存在量词分别是命题层面的积与依赖和，存在性证明一般不能直接消去到数据类型中；依赖类型的范畴语义见卷一第 16 章。
 
 形式化中必须区分两种相等。**定义相等**（definitional equality）$t \equiv u$ 是由内核判定的判断，由 $\beta$-归约、定义展开、递归子的计算规则以及函数与结构的 $\eta$ 规则生成；此外 Lean 的 $\mathrm{Prop}$ 满足**定义的证明无关性**（definitional proof irrelevance）：同一命题的任意两个证明定义相等。**命题相等**（propositional equality）$t = u$ 是一个类型，需要给出证明。二者的联系是：$\mathrm{rfl} : t = u$ 通过类型检查当且仅当 $t \equiv u$；若 $h : P(t)$ 且 $t \equiv u$，则 $h$ 也是 $P(u)$ 的项（转换规则），但若只知道 $t = u$，就必须显式改写或传送。后文反复用到这一差别。
 
@@ -39,19 +39,19 @@ Lean 4 的逻辑基础是带宇宙层级的依赖类型论。基本判断是 $\G
 
   (1) 对 $a, b : {\mathbb{Z}}$，`a * b` 产生目标 `HMul` ${\mathbb{Z}}\ {\mathbb{Z}}\ ?\gamma$，经 `instHMul` 化为 `Mul` ${\mathbb{Z}}$ 并由整数乘法的实例解决；交换律 `mul_comm` 所需的交换性实例经交换环实例的父类投影得到。(2) `Polynomial K` 在 `[Field K]` 下有交换环实例、`K`-代数实例与整环实例，并经欧氏整环实例得到主理想环实例，这些都由搜索自动给出（第 18.4 节）。(3) 方阵类型 `Matrix (Fin n) (Fin n) K` 的环实例要求下标类型有限且等号可判定；对一般的 $n$，对它搜索交换环实例会失败，所以依赖交换性的定理与策略不适用。可逆矩阵群定义为该幺半群的单位群，其群实例来自“幺半群的单位构成群”这一个一般实例，无需为矩阵单独证明。
 
-设计层级时还有一条由搜索机制导出的约束：`extends` 中出现的每个父类都必须提及类的全部参数。以模为例，若 `Module R M` 把 `AddCommGroup M` 作为父类，就会生成实例 `[Module R M] -> AddCommGroup M`；此后每次搜索 `AddCommGroup M`，系统都要先为未知的环 $?R$ 求解 `Module ?R M`，等于枚举实例库中所有的环。Lean 4 在声明这样的父类实例时就会报错，指出无法确定前提的合成顺序。因此模写作 `[Ring R] [AddCommGroup M] [Module R M]`，加法群结构是参数而不是父类。
+设计层级时还要考虑实例搜索能否推断父类实例所需的参数。以模为例，若 `Module R M` 把 `AddCommGroup M` 作为父类，就会生成实例 `[Module R M] -> AddCommGroup M`。搜索 `AddCommGroup M` 时，目标中没有环 $R$ 的信息，系统可能需要尝试多个标量环，甚至因参数未定而停滞。因此模写作 `[Ring R] [AddCommGroup M] [Module R M]`，把加法群结构作为参数。
 
 ### 18.1.3 代数层级的设计：从半群到代数
 
-Mathlib 的代数层级是一张有向无圈图。下表列出主干，并作了简化（略去 `MulOneClass`、`NonUnitalSemiring` 等中间层与若干冗余字段）；第三列只列本层新增的字段，经父类得到的字段写在括号中。加法版本（`AddMonoid`、`AddGroup`、`AddCommGroup` 等）与乘法版本由属性 `to_additive` 对应起来：多数加法类由它从乘法类机械生成，乘法写法下证明的定理也由它自动翻译为加法版本，所以定理只需证明一次。
+Mathlib 的代数层级构成有向无圈图。下表只列主干，略去若干中间层和冗余字段。第三列列出本层新增的字段，并用括号标明继承的字段。加法版本（`AddMonoid`、`AddGroup`、`AddCommGroup` 等）与乘法版本由属性 `to_additive` 对应起来：多数加法类由它从乘法类机械生成，乘法写法下证明的定理也由它自动翻译为加法版本，所以定理只需证明一次。
 
-| 类 | 直接父类 | 本层新增字段（数据；命题） |
+| 类 | 主要父类 | 本层新增字段（数据；命题） |
 | --- | --- | --- |
 | `Semigroup` | `Mul` | ；结合律 |
-| `Monoid` | `Semigroup`, `MulOneClass` | `npow`；`npow_zero`, `npow_succ` |
+| `Monoid` | `One`, `Mul`, `Semigroup`, `MulOneClass`, `NPow` | （`npow`）；`npow_zero`, `npow_succ` |
 | `Group` | `DivInvMonoid`（含 `inv`, `div`, `zpow`） | ；`inv_mul_cancel` |
 | `CommGroup` | `Group`, `CommMonoid` | 无 |
-| `Semiring` | `NonUnitalSemiring`, `NonAssocSemiring`, `MonoidWithZero` | 无（`natCast`、分配律等来自父类） |
+| `Semiring` | `AddCommMonoid`, `MonoidWithZero`, `NonUnitalSemiring`, `NonAssocSemiring` | 无（`natCast`、分配律等来自父类） |
 | `Ring` | `Semiring`, `AddCommGroup`, `AddGroupWithOne` | 无（`sub`, `zsmul`, `intCast` 来自父类） |
 | `CommRing` | `Ring`, `CommMonoid` | 无 |
 | `Field` | `CommRing`, `DivisionRing` | 无（`inv`, `div`, `qsmul`；`mul_inv_cancel`（需 $a \ne 0$）, `inv_zero` 与非平凡性来自 `DivisionRing`） |
@@ -102,7 +102,7 @@ $$
 
 把“载体与结构”放进类型论有三种做法。**非打包**（unbundled）：运算作为独立参数，性质是谓词，如“$(\mathrm{mul}, \mathrm{one}, \mathrm{inv})$ 满足群公理”；参数繁多，记号无法自动分派。**部分打包**（partially bundled）：载体作为参数，其余打包成一个类，如 `Group G`；这是 Mathlib 中代数类的做法，同一载体可以经不同的类同时携带多种结构，实例搜索以载体为索引。**完全打包**（fully bundled）：载体与结构一起构成依赖对 $\Sigma_{G : \mathrm{Type}}\,\mathrm{Group}(G)$，范畴论部分需要把群当作对象时采用这种形式。态射则一律打包：幺半群同态的类型是由函数、保幺元、保乘法三个字段组成的结构。若把“是同态”写成函数上的类，实例搜索就须在表达式中辨认 $g \circ f$ 之类的复合函数，这是高阶合一问题，一般不可解；连续性之类“函数恰好具有的性质”则作为谓词使用。
 
-`extends` 的语义如下。在 `class Monoid M extends Semigroup M, MulOneClass M` 中两个父类都含乘法字段；Lean 不存储两份乘法，而是把第一个父类作为子对象字段 `toSemigroup`，把第二个父类中不重叠的字段平铺进来，并生成函数 `Monoid.toMulOneClass`，用已有字段重新组装 `MulOneClass` 结构。于是从 `Monoid M` 到 `Mul M` 的两条路径归约到同一个字段，定义相等。若改为手写两个字段 `toSemigroup` 与 `toMulOneClass`，就得到两个毫无关系的乘法。
+`extends` 的语义如下。以简化声明 `class Monoid' (M : Type) extends Semigroup M, MulOneClass M` 为例，两个父类都含乘法字段；Lean 不存储两份乘法，而是把第一个父类作为子对象字段 `toSemigroup`，把第二个父类中不重叠的字段平铺进来，并生成函数 `Monoid'.toMulOneClass`，用已有字段重新组装 `MulOneClass` 结构。于是从 `Monoid' M` 到 `Mul M` 的两条路径归约到同一个字段，定义相等。若改为手写两个字段 `toSemigroup` 与 `toMulOneClass`，就得到两个毫无关系的乘法。
 
 > [!NOTE] 定义 18.10（Lawvere 代数理论与模型）
 > **Lawvere 代数理论**（Lawvere theory）是一个范畴 $\mathbb{T}$，其对象为自然数 $0, 1, 2, \dots$，且对象 $n$ 是 $1$ 的 $n$ 重积（配有选定的投影）。$\mathbb{T}$ 在 ${\mathbf{Set}}$ 中的**模型**是保持有限积的函子 $A : \mathbb{T} \to {\mathbf{Set}}$，它（在自然同构意义下）由载体 $A(1)$ 与每个态射 $n \to 1$ 的解释 $A(1)^n \to A(1)$ 决定；模型间的态射是自然变换。给定运算符号集 $\Sigma$ 与等式集 $E$，理论 $\mathbb{T}_{\Sigma, E}$ 中的 $\operatorname{Hom}(n, 1)$ 是 $n$ 个变量的 $\Sigma$-项在 $E$ 可证相等下的等价类；其模型范畴等价于满足 $E$ 的 $\Sigma$-代数的范畴，后者称为**簇**（variety）。
@@ -128,7 +128,7 @@ $$
 > [!NOTE] 定义 18.13（实例菱形）
 > 若目标 $C(\tau)$ 可沿两条不同的实例路径求解，得到项 $i_1, i_2 : C(\tau)$，则称出现**实例菱形**（instance diamond）。若 $i_1 \equiv i_2$（在允许展开实例的透明度下定义相等），称菱形**可交换**；否则称为**坏菱形**（bad diamond）。
 
-由命题 18.2，终点为命题型类的菱形总是可交换的，问题只出在数据上。命题相等不足以修复坏菱形：若定理 $\forall a\,b,\ a \bullet b = a * b$ 是对实例 $i_1$ 陈述的，而目标中的 $\bullet$ 来自 $i_2$，改写在匹配时就会失败；更根本地，项 $h : P(i_1)$ 只有在 $i_1 \equiv i_2$ 时才能直接用作 $P(i_2)$ 的项，否则每次都要沿等式 $i_1 = i_2$ 传送。下图是 ${\mathbb{Z}}$ 上的典型菱形，两条路径分别以 $\mathrm{zsmul}$ 与乘法作为标量乘法。
+由命题 18.2，终点为命题型类的菱形总是可交换的，问题只出在数据上。命题相等不足以修复坏菱形：若定理 $\forall a\,b,\ a \bullet b = a * b$ 是对实例 $i_1$ 陈述的，而目标中的 $\bullet$ 来自 $i_2$，改写在匹配时就会失败；更根本地，项 $h : P(i_1)$ 可直接用作 $P(i_2)$ 的项，要求 $P(i_1)\equiv P(i_2)$，否则需要沿等式 $i_1 = i_2$ 传送。下图是 ${\mathbb{Z}}$ 上的典型菱形，两条路径分别以 $\mathrm{zsmul}$ 与乘法作为标量乘法。
 
 ![矢量示意图](./figures/tikz-58a51c65fc.svg)
 
@@ -138,7 +138,7 @@ $$
 
 #### 例 18.15（${\mathbb{Z}}$ 作为 ${\mathbb{Z}}$-模的两种方式）
 
-  环 $R$ 是自身上的模，标量乘法即乘法；阿贝尔群 $A$ 是 ${\mathbb{Z}}$-模，标量乘法 $\mathrm{zsmul}$ 按整数的构造子定义：$n \bullet a = \mathrm{nsmul}\,n\,a$，$(-(n+1)) \bullet a = -\bigl((n+1)\bullet a\bigr)$。取 $R = A = {\mathbb{Z}}$，上图两条路径给出 `Module` ${\mathbb{Z}}\ {\mathbb{Z}}$ 的两个实例，对变量它们不定义相等。
+  环 $R$ 是自身上的模，标量乘法即乘法；阿贝尔群 $A$ 是 ${\mathbb{Z}}$-模，标量乘法 $\mathrm{zsmul}$ 按整数的构造子定义：$n \bullet a = \mathrm{nsmul}\,n\,a$，$(-(n+1)) \bullet a = -\bigl((n+1)\bullet a\bigr)$。取 $R = A = {\mathbb{Z}}$，上图两条路径给出 `Module` ${\mathbb{Z}}\ {\mathbb{Z}}$ 的两个实例，若沿用上述递归定义，则对变量它们不定义相等。
 
 > [!IMPORTANT] 命题 18.16（${\mathbb{Z}}$-模结构的唯一性）
 > 阿贝尔群 $A$ 上恰有一个 ${\mathbb{Z}}$-模结构，即 $n \bullet a$ 为 $a$ 的 $n$ 倍。同样，交换幺半群上恰有一个 ${\mathbb{N}}$-半模结构。
@@ -152,7 +152,7 @@ $$
 > [!NOTE] 定义 18.17（遗忘继承）
 > **遗忘继承**（forgetful inheritance）是如下设计原则：从较丰富的结构得到较贫乏的结构时只允许遗忘（取字段的投影），不允许构造新的数据。若较贫乏结构中的某项数据可以由其余数据规范地构造（如由加法得到 $\mathrm{nsmul}$），就把它作为该结构的字段，以规范构造为默认值，并用命题字段刻画它；具体实例可以用定义上更合适的项覆盖默认值，同时证明这些命题字段。
 
-Mathlib 按此原则作为字段存储的导出数据包括：幺半群的幂 `npow`，加法幺半群的倍数 `nsmul`，加法群的减法与 `zsmul`，群的除法与 `zpow`，带幺元的加法幺半群中的自然数嵌入 `natCast`，环的整数嵌入 `intCast`，除环的有理数作用 `qsmul`，以及代数中的标量乘法。分析中的经典例子是度量空间：它把一致结构与拓扑作为字段存储，因而两个度量空间之积上，积度量诱导的拓扑可以被安排为与积拓扑定义相等。对上面两个模菱形，修复办法是：${\mathbb{N}}$ 的加法幺半群实例取 $\mathrm{nsmul} \coloneqq (n, m) \mapsto n * m$，${\mathbb{Z}}$ 的加法群实例取 $\mathrm{zsmul} \coloneqq (n, m) \mapsto n * m$，再证明 $\mathrm{nsmul}$ 的递推式等命题字段。此后两条路径的标量乘法都展开为乘法本身，菱形可交换。第 18.4 节的代码给出这一模式的最小版本。
+Mathlib 按此原则作为字段存储的导出数据包括：幺半群的幂 `npow`，加法幺半群的倍数 `nsmul`，加法群的减法与 `zsmul`，群的除法与 `zpow`，带幺元的加法幺半群中的自然数转换 `natCast`，环的整数转换 `intCast`，除环的有理数作用 `qsmul`，以及代数中的标量乘法。分析中的经典例子是度量空间：它把一致结构与拓扑作为字段存储，因而两个度量空间之积上，积度量诱导的拓扑可以被安排为与积拓扑定义相等。对上面两个模菱形，修复办法是：${\mathbb{N}}$ 的加法幺半群实例取 $\mathrm{nsmul} \coloneqq (n, m) \mapsto n * m$，${\mathbb{Z}}$ 的加法群实例取 $\mathrm{zsmul} \coloneqq (n, m) \mapsto n * m$，再证明 $\mathrm{nsmul}$ 的递推式等命题字段。此后两条路径的标量乘法都展开为乘法本身，菱形可交换。第 18.4 节的代码给出这一模式的最小版本。
 
 > [!IMPORTANT] 命题 18.18（增加导出运算不改变模型范畴）
 > 设 $\mathbb{T}$ 为加法写法的幺半群理论，$\mathbb{T}'$ 由 $\mathbb{T}$ 添加一元运算 $\nu_n$（$n \in {\mathbb{N}}$）与等式 $\nu_0(x) = 0$、$\nu_{n+1}(x) = \nu_n(x) + x$ 得到。则遗忘函子 $U : \mathrm{Mod}(\mathbb{T}') \to \mathrm{Mod}(\mathbb{T})$ 是范畴同构。
@@ -166,7 +166,7 @@ Mathlib 按此原则作为字段存储的导出数据包括：幺半群的幂 `n
 > [!NOTE] 定义 18.19（输出参数）
 > 类的参数若标记为 `outParam`，称为**输出参数**（output parameter）：实例搜索开始前该位置被替换为新的元变量，由找到的实例确定其值。未标记的参数是搜索的输入，参与实例的匹配；若其中含有尚未确定的元变量，搜索一般被推迟，最终可能失败。
 
-异构乘法类 `HMul` $\alpha\ \beta\ \gamma$ 中 $\gamma$ 是输出参数：已知两个因子的类型，结果类型由实例决定。乘方 `x \^{} n` 经 `HPow` 分派：指数为自然数时用幺半群的 `npow`，为整数时用群的 `zpow`，底数与指数都是实数时用实幂函数。态射类 `MonoidHomClass F M N` 中 $M, N$ 是输出参数：给定 $f : F$，先由 $F$ 求得 $M, N$，再寻找其上的幺半群实例；若不作标记，向函数的强制转换就要在 $M, N$ 未知时搜索幺半群实例，即枚举实例库中的全部幺半群。
+异构乘法类 `HMul` $\alpha\ \beta\ \gamma$ 中 $\gamma$ 是输出参数：已知两个因子的类型，结果类型由实例决定。乘方 `x \^{} n` 经 `HPow` 分派：指数为自然数时用幺半群的 `npow`，为整数时用群的 `zpow`，底数与指数都是实数时用实幂函数。态射类 `MonoidHomClass F M N` 中 $M, N$ 是输出参数：给定 $f : F$，先由 $F$ 求得 $M, N$，再寻找其上的幺半群实例；若不作标记，$M, N$ 未知时实例搜索就可能因输入未定而停滞。
 
 > [!NOTE] 定义 18.20（标量作用类）
 > `SMul` $M\ \alpha$ 的数据是作用 $M \to \alpha \to \alpha$，记作 $m \bullet a$（即 `HSMul.hSMul m a`）。设 $M$ 作用于 $N$ 与 $\alpha$，$N$ 作用于 $\alpha$。**标量塔**（scalar tower）条件 `IsScalarTower` $M\ N\ \alpha$ 是 $(m \bullet n) \bullet a = m \bullet (n \bullet a)$；**作用交换**（commuting actions）条件 `SMulCommClass` $M\ N\ \alpha$ 是 $m \bullet (n \bullet a) = n \bullet (m \bullet a)$。二者都是命题型混入类。
@@ -189,7 +189,7 @@ $$
 
 ### 18.2.4 强制转换、`FunLike` 与 `SetLike`
 
-当期望类型与实际类型不符时，繁饰器尝试插入强制转换 $\uparrow$，所用的类有 `Coe`（一般转换）、`CoeFun`（转换为函数）与 `CoeSort`（转换为类型）。数的转换最为常见：${\mathbb{N}} \to R$ 的 `Nat.cast` 对任何带 `NatCast` 实例的 $R$ 有定义，在半环中它是半环同态，故 $\uparrow(m + n) = \uparrow m + \uparrow n$、$\uparrow(mn) = \uparrow m\,\uparrow n$；但自然数减法是截断的，$\uparrow(m - n) = \uparrow m - \uparrow n$ 只在 $n \le m$ 时成立。策略 `push_cast` 与 `norm_cast` 用这类引理把转换推向叶子或消去。
+当期望类型与实际类型不符时，繁饰器尝试插入强制转换 $\uparrow$，所用的类有 `Coe`（一般转换）、`CoeFun`（转换为函数）与 `CoeSort`（转换为类型）。数的转换最为常见：${\mathbb{N}} \to R$ 的 `Nat.cast` 对任何带 `NatCast` 实例的 $R$ 有定义，在半环中它是半环同态，故 $\uparrow(m + n) = \uparrow m + \uparrow n$、$\uparrow(mn) = \uparrow m\,\uparrow n$；但自然数减法是截断的，向环中转换时，$n \le m$ 才能一般地保证 $\uparrow(m - n) = \uparrow m - \uparrow n$。策略 `push_cast` 与 `norm_cast` 用这类引理把转换推向叶子或消去。
 
 > [!NOTE] 定义 18.22（函数型与集合型的打包对象）
 > 类 `FunLike` $F\ \alpha\ \beta$ 断言类型 $F$ 的元素带有到函数类型 $\alpha \to \beta$ 的单射强制转换（$\alpha, \beta$ 为输出参数），用于同态、线性映射、代数同态等打包态射；类 `SetLike` $A\ B$ 断言 $A$ 的元素带有到 $\mathrm{Set}\,B$ 的单射强制转换（$B$ 为输出参数），用于子群、子模、理想、子代数、中间域等子对象，并由此定义成员关系 $x \in H$。
@@ -198,10 +198,10 @@ $$
 
 #### 例 18.23（理想格与子对象记号）
 
-  在 ${\mathbb{Z}}$ 中，$(4) \sqcap (6) = (12)$，$(4) \sqcup (6) = (4) + (6) = (2) $，$(4)(6) = (24)$；并集 $4{\mathbb{Z}} \cup 6{\mathbb{Z}}$ 不是理想，因为 $4 + 6 = 10$ 不在其中。在 $k[x]$ 中，$(x) \sqcup (x - 1) = (1) $，两个理想互素，$(x) \sqcap (x-1) = (x^2 - x)$，中国剩余定理给出 $k[x]/(x^2 - x) \cong k \times k$。在 $M_n(k)$ 中，类型 `Ideal R` 定义为 `Submodule R R`，即左理想：当 $n \ge 2$ 时，第一列为零的矩阵构成一个非零的真左理想，而 $M_n(k)$ 没有非平凡的双边理想，双边理想需要另外的类型。
+  在 ${\mathbb{Z}}$ 中，$(4) \sqcap (6) = (12)$，$(4) \sqcup (6) = (4) + (6) = (2) $，$(4)(6) = (24)$；并集 $4{\mathbb{Z}} \cup 6{\mathbb{Z}}$ 不是理想，因为 $4 + 6 = 10$ 不在其中。在 $k[x]$ 中，$(x) \sqcup (x - 1) = (1) $，两个理想互素，$(x) \sqcap (x-1) = (x^2 - x)$，中国剩余定理给出 $k[x]/(x^2 - x) \cong k \times k$。在 $M_n(k)$ 中，类型 `Ideal R` 定义为 `Submodule R R`，即左理想：当 $n \ge 2$ 时，第一列为零的矩阵构成一个非零的真左理想，而 $M_n(k)$ 没有非平凡的双边理想，可用性质 `Ideal.IsTwoSided` 表示左理想也是双边理想。
 
 > [!WARNING] 命题相等不等于可替换；截断运算与默认类型
-> (1) 两个结构可证相等，并不意味着可以互换使用。若引理对实例 $i_1$ 陈述而目标含 $i_2$，且 $i_1 \not\equiv i_2$，改写失败的报告往往只是“找不到模式”。诊断用的不变量是定义相等而不是命题相等，修复在库的设计层面（遗忘继承），而不在单个证明中。(2) 自然数减法与除法是截断的：$2 - 3 = 0$，$7 / 2 = 3$，$n / 0 = 0$。因此在 ${\mathbb{Z}}$ 中 $\uparrow(2 - 3) = 0$ 而 $\uparrow 2 - \uparrow 3 = -1$，转换引理 `Nat.cast_sub` 必须带假设 $n \le m$。(3) 域上约定 $0^{-1} = 0$，于是 $x / 0 = 0$；$(a/b)\,b = a$ 只在 $b \ne 0$ 时成立，`field_simp` 需要分母非零的假设。这一约定使求逆成为全函数，但域仍不是簇（推论 18.12）。(4) 数字字面量的类型默认为 ${\mathbb{N}}$：写 `(2 : Real) \^{} (1 / 2)` 时，指数被繁饰为自然数 $1 / 2 = 0$，结果是 $1$ 而不是 $\sqrt 2$。
+> (1) 两个结构可证相等，并不意味着可以互换使用。若引理对实例 $i_1$ 陈述而目标含 $i_2$，且 $i_1 \not\equiv i_2$，改写失败的报告往往只是“找不到模式”。诊断用的不变量是定义相等而不是命题相等，修复在库的设计层面（遗忘继承），而不在单个证明中。(2) 自然数减法与除法是截断的：$2 - 3 = 0$，$7 / 2 = 3$，$n / 0 = 0$。因此在 ${\mathbb{Z}}$ 中 $\uparrow(2 - 3) = 0$ 而 $\uparrow 2 - \uparrow 3 = -1$，转换引理 `Nat.cast_sub` 必须带假设 $n \le m$。(3) 域上约定 $0^{-1} = 0$，于是 $x / 0 = 0$；$b \ne 0$ 时才对所有 $a$ 有 $(a/b)\,b = a$，`field_simp` 需要分母非零的假设。这一约定使求逆成为全函数，但域仍不是簇（推论 18.12）。(4) 数字字面量的类型默认为 ${\mathbb{N}}$：写 `(2 : Real) \^{} (1 / 2)` 时，指数被繁饰为自然数 $1 / 2 = 0$，结果是 $1$ 而不是 $\sqrt 2$。
 
 ## 18.3 自动化代数策略的原理
 
@@ -212,7 +212,7 @@ $$
 > [!IMPORTANT] 定理 18.24（恒等式等价于自由代数中的等式）
 > 对 $\mathcal{V}$ 的语言中的项 $s, t$，以下条件等价：(1) 对一切 $A \in \mathcal{V}$ 与一切 $\rho : X \to A$，$\mathrm{ev}_\rho(s) = \mathrm{ev}_\rho(t)$；(2) $s$ 与 $t$ 在 $F_{\mathcal{V}}(X)$ 中的像相等。特别地，交换环的恒等式即 ${\mathbb{Z}}[x_1, \dots, x_n]$ 中的等式，交换半环的恒等式即 ${\mathbb{N}}[x_1, \dots, x_n]$ 中的等式，阿贝尔群的恒等式即 ${\mathbb{Z}}^{(X)}$ 中的等式，环的恒等式即非交换多项式环 ${\mathbb{Z}}\langle x_1, \dots, x_n\rangle$ 中的等式，群的恒等式即自由群 $F(X)$ 中的等式。
 
-**证明.** (1) $\Rightarrow$(2)：取 $A = F_{\mathcal{V}}(X)$，$\rho$ 为生成元的嵌入，此时 $\mathrm{ev}_\rho(t)$ 就是 $t$ 的像。(2) $\Rightarrow$(1)：由自由代数的泛性质，任给 $\rho : X \to A$，存在唯一同态 $\bar\rho : F_{\mathcal{V}}(X) \to A$ 延拓 $\rho$；对项的结构归纳得 $\mathrm{ev}_\rho(t) = \bar\rho(\bar t)$，其中 $\bar t$ 为 $t$ 的像，所以像相等蕴含取值相等。各特例只需指出相应的自由对象，例如多项式环的泛性质 $\operatorname{Hom}_{{\mathbf{CRing}}}({\mathbb{Z}}[x_1, \dots, x_n], A) \cong A^n$ 说明 ${\mathbb{Z}}[x_1, \dots, x_n]$ 是交换环中的自由对象，其余同理。 $\blacksquare$
+**证明.** (1) $\Rightarrow$(2)：取 $A = F_{\mathcal{V}}(X)$，$\rho$ 为典范映射 $X\to F_{\mathcal V}(X)$，此时 $\mathrm{ev}_\rho(t)$ 就是 $t$ 的像。(2) $\Rightarrow$(1)：由自由代数的泛性质，任给 $\rho : X \to A$，存在唯一同态 $\bar\rho : F_{\mathcal{V}}(X) \to A$ 延拓 $\rho$；对项的结构归纳得 $\mathrm{ev}_\rho(t) = \bar\rho(\bar t)$，其中 $\bar t$ 为 $t$ 的像，所以像相等蕴含取值相等。各特例只需指出相应的自由对象，例如多项式环的泛性质 $\operatorname{Hom}_{{\mathbf{CRing}}}({\mathbb{Z}}[x_1, \dots, x_n], A) \cong A^n$ 说明 ${\mathbb{Z}}[x_1, \dots, x_n]$ 是交换环中的自由对象，其余同理。 $\blacksquare$
 
 于是判定恒等式归结为在自由代数中计算**范式**（normal form）：给自由代数的每个元素选定唯一的语法表示，并给出把项化为该表示的算法。多项式的范式是按单项式序排列、合并同类项后的系数表；自由群中是既约字（第 2 章）；${\mathbb{Z}}^{(X)}$ 中是按原子排序的整系数线性组合。
 
@@ -250,7 +250,7 @@ $$
 
 **证明.** (1) 对取值 $\rho$ 作用求值同态 $\bar\rho$：$\bar\rho(g) = \sum_i \bar\rho(c_i)\bar\rho(f_i) = 0$。(2) 取 $R = {\mathbb{Z}}[x_1, \dots, x_n]/I$，$\rho(x_j) = x_j + I$。全部假设在此成立，因为 $\bar\rho(f_i) = f_i + I = 0$；于是目标成立，即 $g + I = 0$，$g \in I$。${\mathbb{Q}}$ 的情形相同。 $\blacksquare$
 
-`linear_combination e` 是 (1) 的直接实现：`e` 是由假设构成的组合，如 `(x + y + 2) * h1 - 2 * h2`；策略据此得到等式 $\sum c_i a_i = \sum c_i b_i$，把目标化为 $a - b - (\sum c_i a_i - \sum c_i b_i) = 0$，再交给 `ring1` 判定。由 (2)，凡在一切交换环中有效的这类推理都有证书，困难只在于找出系数 $c_i$。这是理想成员问题：计算 $I$ 的 Gröbner 基并记录余因子，$g$ 的约化余式为零当且仅当 $g \in I$，此时余因子给出 $c_i$（第 17 章）。Gröbner 基通常在 ${\mathbb{Q}}[x_1, \dots, x_n]$ 上计算，所得余因子可能含分母；这样的证书适用于交换 ${\mathbb{Q}}$-代数（例如特征 $0$ 的域），在一般交换环中则需要整系数的证书。`polyrith` 把这一计算交给外部计算机代数系统，返回一行 `linear_combination` 调用，再由内核检查，外部系统不需要被信任。若余式非零，则不存在证书，而由 (2) 的 ${\mathbb{Q}}$ 版本，该推理在某个交换 ${\mathbb{Q}}$-代数中失效。
+`linear_combination e` 是 (1) 的直接实现：`e` 是由假设构成的组合，如 `(x + y + 2) * h1 - 2 * h2`；策略据此得到等式 $\sum c_i a_i = \sum c_i b_i$，把目标化为 $a - b - (\sum c_i a_i - \sum c_i b_i) = 0$，再交给 `ring1` 判定。由 (2)，凡在一切交换环中有效的这类推理都有证书，困难只在于找出系数 $c_i$。这是理想成员问题：计算 $I$ 的 Gröbner 基并记录余因子，$g$ 的约化余式为零当且仅当 $g \in I$，此时余因子给出 $c_i$（第 17 章）。Gröbner 基通常在 ${\mathbb{Q}}[x_1, \dots, x_n]$ 上计算，所得余因子可能含分母；这样的证书适用于交换 ${\mathbb{Q}}$-代数（例如特征 $0$ 的域），在一般交换环中则需要整系数的证书。Mathlib 早期的 `polyrith` 曾把这一计算交给外部计算机代数系统，返回一行 `linear_combination` 调用。这一策略现已停用，也可如习题 18.6 那样离线求出余因子，再由 Lean 检查证书，外部系统不需要被信任。若余式非零，则不存在证书，而由 (2) 的 ${\mathbb{Q}}$ 版本，该推理在某个交换 ${\mathbb{Q}}$-代数中失效。
 
 #### 例 18.28（直接除法不足以判定成员）
 
@@ -280,7 +280,7 @@ $$
 
   由终止性每个元素至少有一个范式；若 $t$ 有两个范式，由合流性它们可汇合，而范式不能再重写，故二者相同。若 $t$ 与 $u$ 由一串正向或反向的一步重写相连，对链长归纳并用合流性，可得 $t$ 与 $u$ 可汇合，从而范式相同；反之显然。 $\blacksquare$
 
-对项重写系统，局部合流可以有限地检查：只需考察两条规则左侧在非变量位置重叠时产生的**临界对**（critical pair），全部临界对可汇合即局部合流（临界对引理）。若某个临界对不可汇合，可先把它的两侧化为范式，再按选定的项序把它定向为新规则加入系统，重复这一过程直到全部临界对可汇合；这称为 Knuth–Bendix 完备化。
+对有限且终止的一阶项重写系统，局部合流可以有限地检查。只需考察两条规则左侧在非变量位置重叠时产生的**临界对**（critical pair），全部临界对可汇合即局部合流（临界对引理）。临界对只有有限多个，且每一侧的归约树有限，可逐一检查有无共同后继。若某个临界对不可汇合，可先把它的两侧化为范式，再尝试按选定的归约序把它定向为新规则加入系统。这称为 Knuth–Bendix 完备化，可能因无法定向而失败，也可能永不停止。
 
 #### 例 18.32（群公理的完备化）
 
@@ -573,7 +573,7 @@ example : (3 : ZMod 7) * 5 = 1 := by decide
 
 #### Python / SymPy：范式判定、Gröbner 约化与有限结构穷举
 
-脚本做四件事。(1) 把多项式展开为“指数元组 $\mapsto$ 系数”的字典，以此为范式判定恒等式，并给出 Horner 形式；同时检查 $(a + b)^2 - a^2 - b^2$ 的范式，以及它在系数模 $2$ 时为零。(2) 检查例 18.28 的证书，对比用原生成元直接除法与用 Gröbner 基约化的余式。(3) 比较理想成员与根式成员：$x$ 与 $x^2$ 对 $(x^2)$ 的余式，${\mathbb{Z}}/4$ 中的幂零元，以及 $x$、$x^2$ 对 $(x^2 + y^2)$ 的余式。(4) 穷举验证二元域的公理与 Frobenius 恒等式，对应 Lean 中 `cases` 与 `decide` 的作用。
+脚本做四件事。(1) 把多项式展开为“指数元组 $\mapsto$ 系数”的字典，以此为范式判定恒等式，并给出 Horner 形式；同时检查 $(a + b)^2 - a^2 - b^2$ 的范式，以及它在系数模 $2$ 时为零。(2) 检查例 18.28 的证书，对比用原生成元直接除法与用 Gröbner 基约化的余式。(3) 比较理想成员与根式成员：$x$ 与 $x^2$ 对 $(x^2)$ 的余式，${\mathbb{Z}}/4$ 中的幂零元，以及 $x$、$x^2$ 对 $(x^2 + y^2)$ 的余式。(4) 穷举验证二元域的部分运算律与 Frobenius 恒等式，对应 Lean 中 `cases` 与 `decide` 的作用。
 
 ```python
 from itertools import product
@@ -613,7 +613,7 @@ Gs = groebner([x**2 + y**2], x, y, order="lex")
 print("x mod (x^2+y^2):", Gs.reduce(x)[1],
       "| x^2 mod (x^2+y^2):", Gs.reduce(x**2)[1])
 
-# 4. 二元域公理的穷举检查，对应 Lean 中的 decide
+# 4. 二元域部分运算律的穷举检查，对应 Lean 中的 decide
 B = [False, True]
 add = lambda p, s: p != s
 mul = lambda p, s: p and s
@@ -633,7 +633,7 @@ print("F2: assoc", assoc, "| p+p=0", inv, "| distrib", dist,
 ——
 
 > [!NOTE] 分类不变量账本与跨章贯通
-> - **完全不变量**：簇的语言中的项，在“于全体模型中恒等”这一等价关系下由其在自由代数中的像完全分类（定理 18.24）：交换环看 ${\mathbb{Z}}[x_1, \dots, x_n]$ 中的范式，阿贝尔群看 ${\mathbb{Z}}^{(X)}$ 中的系数向量，环看 ${\mathbb{Z}}\langle X\rangle$ 中的字展开，群看自由群中的既约字。交换环中“有限个等式假设蕴含等式结论”在一切交换环中有效，当且仅当相应的理想成员关系 $g \in (f_1, \dots, f_m)$ 成立（命题 18.27），判据是 Gröbner 基约化余式为零。终止且局部合流的重写系统中，等价类由范式分类（Newman 引理）。
+> - **完全不变量**：簇的语言中的项，在“于全体模型中恒等”这一等价关系下由其在自由代数中的像完全分类（定理 18.24）：交换环看 ${\mathbb{Z}}[x_1, \dots, x_n]$ 中的范式，阿贝尔群看 ${\mathbb{Z}}^{(X)}$ 中的系数向量，环看 ${\mathbb{Z}}\langle X\rangle$ 中的字展开，群看自由群中的既约字。交换环中“有限个等式假设蕴含等式结论”在一切交换环中有效，当且仅当相应的理想成员关系 $g \in (f_1, \dots, f_m)$ 成立（命题 18.27），判据是在整系数多项式环中用强 Gröbner 基约化余式为零。终止且局部合流的重写系统中，等价类由范式分类（Newman 引理）。
 > - **形式化层面的不变量**：实例菱形是否无害由定义相等而非命题相等判定。命题型类的实例唯一（命题 18.2），${\mathbb{Z}}$-模与 ${\mathbb{N}}$-半模结构唯一（命题 18.16），${\mathbb{Q}}$-代数结构至多一个（习题 18.3）；这些唯一性保证遗忘继承修复后的菱形在数学上没有歧义。
 > - **障碍的度量**：不属于理想的推理，其失效由幂零元（根式成员）或实数的序（平方和证书，第 8 章）度量；不能用等式公理化的类（域、整环）由 Birkhoff HSP 定理识别，体现为积上没有相应实例。
 > - **跨章与跨卷**：Curry–Howard 对应与依赖类型的语义见卷一第 9、16 章；Lawvere 理论、算畴与簇见卷一第 14 章；Lean 的等式证明唯一性与同伦类型论中路径的对照见卷一第 18 章；Gröbner 基与多元除法见第 17 章；实闭域判定见本卷第 17.2 节，SMT 求解见卷二第 1 章。本卷前面各章中导入 Mathlib 的 Lean 代码都使用本章描述的类层级，例如线性映射与张量积（第 1 章）、Sylow 定理（第 2 章）、投射模（第 5 章）、中间域格（第 7 章）与局部化（第 9 章）；另一些章（如第 13 章的 ${\mathfrak{sl}}_2$ 结构常数）在核心语言中自建最小结构，做法与第 18.4 节相同。

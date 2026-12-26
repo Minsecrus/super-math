@@ -8,8 +8,8 @@
   第~3 章建立了对称群 $S_n$ 的 Specht 模、钩长公式与 Schur--Weyl 对偶，第~11 章引入了 Grassmannian $\Gr(k, n)$ 的 Pl\"ucker 嵌入。本章将这两条线索汇合为现代代数组合的三大支柱：
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{对称函数 Hopf 代数与 Schur 基}：将所有 $n \ge 0$ 的对称群表示特征标环 $\bigoplus_{n \ge 0} R(S_n)$ 通过 Frobenius 特征映射等距同构到无限变元对称函数环 $\Lambda$；$e_\lambda, h_\lambda, p_\lambda, m_\lambda, s_\lambda$ 五组基之间的转移矩阵、Hall 内积与 Cauchy 恒等式构成组合表示论的计算中枢，其自对偶 Hopf 代数结构回调第~15 章。
-    \item \textbf{RSK 对应与 Schubert 演算}：Schensted 行插入将整数矩阵双射到半标准 Young 表偶，直接证明 Cauchy 恒等式、Erd\H{o}s--Szekeres 定理与最长递增子序列刻画；Schur 函数同时实现 $\Gr(k, n)$ 上同调环的 Schubert 胞腔基，而一般旗流形上的 Lascoux--Sch\"utzenberger 分差算子给出 Schubert 多项式。
-    \item \textbf{组合 Hodge 理论}：即使一个无环拟阵根本不能在任何域上实现为向量组（故不存在对应的经典复射影簇），仍可对它的 Bergman 扇构造形式化的 Chow 环 $A^*(M)$，并证明 K\"ahler 包装三定律（Poincar\'e 对偶、Hard Lefschetz 与 Hodge--Riemann 双线性关系），从而一举解决半个世纪悬而未决的 Heron--Rota--Welsh 对数凹性猜想与 Mason 猜想。
+    \item \textbf{RSK 对应与 Schubert 演算}：Schensted 行插入将有限支撑非负整数矩阵双射到同形半标准 Young 表偶，直接证明 Cauchy 恒等式、Erd\H{o}s--Szekeres 定理与最长递增子序列刻画；Schur 函数同时实现 $\Gr(k, n)$ 上同调环的 Schubert 胞腔基，而一般旗流形上的 Lascoux--Sch\"utzenberger 分差算子给出 Schubert 多项式。
+    \item \textbf{组合 Hodge 理论}：即使一个无环拟阵根本不能在任何域上实现为向量组，仍可对它的 Bergman 扇构造形式化的 Chow 环 $A^*(M)$，并证明 K\"ahler 包装三定律（Poincar\'e 对偶、Hard Lefschetz 与 Hodge--Riemann 双线性关系），从而一举解决半个世纪悬而未决的 Heron--Rota--Welsh 对数凹性猜想。
   \end{itemize}
 \end{intuition}
 
@@ -86,22 +86,22 @@
   \]
   取指数即得 $\prod_{k \ge 1} \sum_{m_k \ge 0} \frac{(p_k(x) p_k(y))^{m_k}}{k^{m_k} m_k!} = \sum_\lambda z_\lambda^{-1} p_\lambda(x) p_\lambda(y)$。对任意两套齐次基 $\{u_\lambda\}, \{v_\lambda\}$，令 $u_\lambda = \sum_\alpha a_{\lambda\alpha} h_\alpha$、$v_\mu = \sum_\beta b_{\mu\beta} m_\beta$，则 $\langle u_\lambda, v_\mu \rangle = (A B^\top)_{\lambda\mu}$，而 $\sum_\lambda u_\lambda(x) v_\lambda(y) = \sum_{\alpha,\beta} (A^\top B)_{\alpha\beta} h_\alpha(x) m_\beta(y)$；因方阵 $A B^\top = I \iff A^\top B = I$，便得对偶基等价于展开式等于 $\Omega(x, y)$。由此立即读出 $\langle p_\lambda, p_\mu \rangle = z_\lambda \delta_{\lambda\mu}$，且 $\omega$ 保持 $\{p_\lambda\}$ 的内积故为等距。至于 $\sum_\lambda s_\lambda(x) s_\lambda(y) = \Omega(x, y)$，它正是下一节 RSK 双射（定理~\ref{thm:ch19-rsk}）的直接推论。一旦获此等式，即刻推出 $\langle s_\lambda, s_\mu \rangle = \delta_{\lambda\mu}$。
 
-  (2) 先看 $\lambda$ 在有限变元 $x_1, \dots, x_m$（$m \ge r$）下情形。由第~\ref{sec:ch19-rsk} 节独立或由 Bender--Knuth/Lindstr\"om--Gessel--Viennot 不相交格路径引理即可直接证明：在 $\Z_{\ge 0}^2$ 网格中，将起点 $A_i = (1, r + 1 - i)$ 经向右（每步位于高度 $c$ 权重 $x_c$）与向上（权重 $1$）路径连至终点 $B_j = (\text{col}, \dots)$——具体取起点 $A_i = (1 - i, 1)$ 与终点 $B_j = (\lambda_j - j + 1, m)$，从 $A_i$ 到 $B_j$ 的一切单调格路径权重之和恰为 $h_{\lambda_j - j + i}(x_1, \dots, x_m)$。由 Lindstr\"om--Gessel--Viennot（LGV）引理，行列式 $\det(h_{\lambda_j - j + i})$ 等于全体起点到终点（按任意置换 $\sigma \in S_r$）两两不相交路径族的带符号权重和。由于该平面有向无环图满足交叉必然发生于非恒等置换 $\sigma \ne \id$，只剩 $\sigma = \id$ 项存活；而每族不相交路径的第 $j$ 条水平步高度序列严格对应于 SSYT 第 $j$ 行填数（不相交性精确等价于列严格增），故行列式恰等于 $\sum_{T \in \operatorname{SSYT}_m(\lambda)} x^T = s_\lambda(x_1, \dots, x_m)$。令 $m \to \infty$ 得第一式；再施加对合 $\omega$ 并利用 $\omega(s_\lambda) = s_{\lambda'}$（通过将 $\Omega(x, y)$ 换成对偶 Cauchy 核 $\prod_{i, j}(1 + x_i y_j) = \sum_\lambda e_\lambda(x) m_\lambda(y) = \sum_\lambda s_\lambda(x) s_{\lambda'}(y)$ 证得）即得第二式。
+  (2) 先取有限变元 $x_1,\dots,x_m$（$m\ge r$）。在 $\Z\times\{1,\ldots,m\}$ 中取起点 $A_i=(1-i,1)$ 与终点 $B_j=(\lambda_j-j+1,m)$。向右走一步赋权 $x_c$（$c$ 为高度），向上走一步赋权 $1$。从 $A_i$ 到 $B_j$ 恰需 $\lambda_j-j+i$ 个水平步，其高度弱增，故所有路径的权重之和为 $h_{\lambda_j-j+i}(x_1,\dots,x_m)$（步数为负时无路径）。由 Lindstr\"om--Gessel--Viennot 引理，行列式 $\det(h_{\lambda_j-j+i})$ 是各组互不相交路径的带符号权重和。起点和终点的左右次序相同，非恒等配对必相交，故只需将 $A_i$ 连到 $B_i$。把第 $i$ 条路径的水平步高度依次填入第 $i$ 行，则相邻路径不相交恰对应列严格增，得到所需的 SSYT 计数。令 $m\to\infty$ 即得第一式。再对形状 $\lambda'$ 做同样的计数，把水平步改成从高度 $c$ 走到 $c+1$ 的右上斜步（权 $x_c$），终点高度改为 $m+1$。斜步起始高度严格递增，路径和变为 $e_{\lambda'_j-j+i}$，不相交对应列弱增；所得表转置后正是形状 $\lambda$ 的 SSYT。这便给出第二式，两式相互比较还得到 $\omega(s_\lambda)=s_{\lambda'}$。
 \end{proof}
 
-\textbf{自对偶 Hopf 代数与 Frobenius 特征映射}。回调第~15.2 节的 Hopf 代数公理：$\Lambda$ 不仅是一个交换分次代数，而且通过\textbf{变元分裂}（plethystic splitting）赋予余乘法 $\Delta : \Lambda \to \Lambda \widehat{\otimes} \Lambda$（在分次下恰落入 $\Lambda \otimes \Lambda$）：对 $f \in \Lambda$，令 $\Delta(f)(x, y) \coloneqq f(x, y)$（把两组变元合并为一套可数变元），余单位 $\varepsilon(f) \coloneqq f(0)$ 为常数项。直接计算得
+\textbf{自对偶 Hopf 代数与 Frobenius 特征映射}。回调第~15.2 节的 Hopf 代数公理：$\Lambda$ 不仅是一个交换分次代数，而且通过\textbf{变元分裂}（plethystic splitting）赋予余乘法 $\Delta : \Lambda \to \Lambda \widehat{\otimes} \Lambda$（在分次下恰落入 $\Lambda \otimes \Lambda$）：对 $f \in \Lambda$，令 $\Delta(f)(x, y) \coloneqq f(x, y)$（把两组变元合并为一套可数变元），余单位 $\varepsilon(f) \coloneqq f(0)$ 为常数项。对 $n\ge 1$ 直接计算得
 \[
   \Delta(e_n) = \sum_{i+j=n} e_i \otimes e_j, \qquad
   \Delta(h_n) = \sum_{i+j=n} h_i \otimes h_j, \qquad
   \Delta(p_n) = p_n \otimes 1 + 1 \otimes p_n,
 \]
-即幂和 $p_n$ 全是本原元（primitive elements）。对极 $S : \Lambda \to \Lambda$ 由 $S(p_n) = -p_n$ 唯一确定，并满足 $S(e_n) = (-1)^n h_n = (-1)^n \omega(e_n)$ 与 $S(s_\lambda) = (-1)^{|\lambda|} s_{\lambda'}$。尤为关键的是，Hall 内积使乘法与余乘法互为伴随：
+即正次幂和 $p_n$ 全是本原元（primitive elements）。对极 $S : \Lambda \to \Lambda$ 由 $S(p_n) = -p_n$ 唯一确定，并满足 $S(e_n) = (-1)^n h_n = (-1)^n \omega(e_n)$ 与 $S(s_\lambda) = (-1)^{|\lambda|} s_{\lambda'}$。尤为关键的是，Hall 内积使乘法与余乘法互为伴随：
 \[
   \langle f g, h \rangle = \langle f \otimes g, \Delta(h) \rangle, \qquad \forall f, g, h \in \Lambda,
 \]
 只需在 $p_\lambda$ 基上校验即可（$\Delta(p_n) = p_n \otimes 1 + 1 \otimes p_n$ 与 $\langle p_\lambda, p_\mu \rangle = z_\lambda \delta_{\lambda\mu}$ 给出精确因子匹配）。因此 $\Lambda$ 是分次\textbf{自对偶交换且余交换 Hopf 代数}。
 
-在表示论一侧，记 $R \coloneqq \bigoplus_{n \ge 0} R(S_n)$ 为对称群类函数（虚特征标）分次环，配备归纳乘法 $\chi \cdot \psi \coloneqq \Ind_{S_m \times S_n}^{S_{m+n}}(\chi \boxtimes \psi)$、限制余乘法 $\Delta(\chi) \coloneqq \sum_{i+j=n} \Res_{S_i \times S_j}^{S_n}(\chi)$ 及通常特征标内积（第~3.1--3.2 节）。Frobenius 互反律正是 $\langle \chi \cdot \psi, \eta \rangle = \langle \chi \otimes \psi, \Delta(\eta) \rangle$。定义\textbf{Frobenius 特征映射}（Frobenius characteristic map）$\operatorname{ch} : R \to \Lambda$ 为
+在表示论一侧，记 $R \coloneqq \bigoplus_{n \ge 0} R(S_n)$ 为对称群虚特征标的分次环，配备归纳乘法 $\chi \cdot \psi \coloneqq \Ind_{S_m \times S_n}^{S_{m+n}}(\chi \boxtimes \psi)$、限制余乘法 $\Delta(\chi) \coloneqq \sum_{i+j=n} \Res_{S_i \times S_j}^{S_n}(\chi)$ 及通常特征标内积（第~3.1--3.2 节）。Frobenius 互反律正是 $\langle \chi \cdot \psi, \eta \rangle = \langle \chi \otimes \psi, \Delta(\eta) \rangle$。定义\textbf{Frobenius 特征映射}（Frobenius characteristic map）$\operatorname{ch} : R \to \Lambda$ 为
 \[
   \operatorname{ch}(\chi) \coloneqq \frac{1}{n!} \sum_{w \in S_n} \chi(w)\,p_{\operatorname{ct}(w)} = \sum_{\lambda \vdash n} z_\lambda^{-1} \chi(\lambda)\,p_\lambda \qquad (\chi \in R(S_n)),
 \]
@@ -136,7 +136,9 @@
   \[
     \begin{pmatrix} i_1 & i_2 & \cdots & i_N \\ j_1 & j_2 & \cdots & j_N \end{pmatrix},
   \]
-  其中每个数对 $(i, j)$ 恰重复 $a_{ij}$ 次，且要求 $i_1 \le i_2 \le \cdots \le i_N$，而当 $i_t = i_{t+1}$ 时 $j_t \le j_{t+1}$。从空表 $(P_0, Q_0) = (\emptyset, \emptyset)$ 出发，依次令 $P_t \coloneqq P_{t-1} \leftarrow j_t$，并在 $P_t \setminus P_{t-1}$ 的新增角格内填入 $i_t$ 得到 $Q_t$，最后置 $(P, Q) \coloneqq (P_N, Q_N)$。\textbf{半标准性验证}：同一次扫描中若 $i_t = i_{t+1}$，则 $j_t \le j_{t+1}$；由\textbf{行插入引理}，若 $x \le x'$，则依次插入 $x$ 再插入 $x'$ 时，后一条挤出路径严格位于前一条右侧，从而新增角格列指标 $c' > c$、行指标 $r' \le r$。因此同一批 $i$ 填入 $Q$ 的格子不可能在同一列出现，必构成水平带（horizontal strip），即 $Q$ 行弱增且列严格增。\textbf{可逆性}：取 $Q$ 中最大数 $i_{\max}$ 中最右侧的角格 $(r, c)$，从 $P$ 中取出该格元素并逐行向上作逆挤出（在上一行取最右侧 $\le$ 当前元素的格子替换之），重复至表空即可唯一复原全部 $(i_t, j_t)$，从而唯一复原 $A$。
+  其中每个数对 $(i, j)$ 恰重复 $a_{ij}$ 次，且要求 $i_1 \le i_2 \le \cdots \le i_N$，而当 $i_t = i_{t+1}$ 时 $j_t \le j_{t+1}$。从空表 $(P_0, Q_0) = (\emptyset, \emptyset)$ 出发，依次令 $P_t \coloneqq P_{t-1} \leftarrow j_t$，并在 $P_t \setminus P_{t-1}$ 的新增角格内填入 $i_t$ 得到 $Q_t$，最后置 $(P, Q) \coloneqq (P_N, Q_N)$。\textbf{半标准性验证}：同一次扫描中若 $i_t = i_{t+1}$，则 $j_t \le j_{t+1}$；由\textbf{行插入引理}，若 $x \le x'$，则依次插入 $x$ 再插入 $x'$ 时，后一条挤出路径严格位于前一条右侧，从而新增角格列指标 $c' > c$、行指标 $r' \le r$。因此同一批 $i$ 填入 $Q$ 的格子不可能在同一列出现，必构成水平带（horizontal strip），即 $Q$ 行弱增且列严格增。
+
+  \textbf{可逆性}：在 $Q$ 中取最大数 $i$ 所在的最右一格，同时删去两表的这一角格。设从 $P$ 中取出的数为 $x$。逐行向上，每到一行，就从右向左找出第一个严格小于 $x$ 的数，与 $x$ 交换。越过首行时，$x$ 便是与 $i$ 配对的 $j$。如此反复即可按逆序读出全部数对，复原 $A$。
 
   (1) 与 (2) 中的权重守恒是显然的；转置对称性可通过 Viennot 几何影线构造（在网格中以 $(i, j)$ 处放 $a_{ij}$ 颗点并逐层提取东北边界阶梯线）直接看出该构造关于对角线 $i = j$ 完全对称，故交换行列恰交换 $(P, Q)$。(3) 对 $w = w_1\cdots w_n$，由归纳法断言：每一步插入 $w_t$ 后，$P_t$ 第 $1$ 行第 $c$ 个元素恰是 $w_1\cdots w_t$ 中所有长度为 $c$ 的递增子序列末项的最小值。确实，插入 $w_t$ 时若替换第 $1$ 行最左大于 $w_t$ 的位置 $c$，则以 $w_t$ 结尾且长 $c$ 的递增子序列存在（可接在前一位置元素 $< w_t$ 之后）且末项更小；若附于末尾 $c = \lambda_1 + 1$，则最长递增子序列长度恰好加 $1$。因此 $\lambda_1 = \operatorname{LIS}(w)$；将 $w$ 逆序（等价于对 $P$ 取转置，参见 jeu de taquin 对偶）即得 $\lambda'_1 = \operatorname{LDS}(w)$。若 $\lambda_1 \le r$ 且 $\lambda'_1 \le s$，则 $\lambda$ 含于 $r \times s$ 矩形内，故 $n = |\lambda| \le rs$，反证 Erd\H{o}s--Szekeres 定理。
 \end{proof}
@@ -151,7 +153,7 @@
 
 \begin{theorem}[Littlewood--Richardson 规则与饱和性定理]\label{thm:ch19-lr-sat}
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{LR 规则}：对任意分拆 $\mu, \nu, \lambda$（满足 $|\lambda| = |\mu| + |\nu|$ 且 $\mu \subseteq \lambda$），系数 $c^\lambda_{\mu\nu}$ 等于形状为 $\lambda/\mu$、权重等于 $\nu$ 的 Littlewood--Richardson 表的个数（特别地，$c^\lambda_{\mu\nu} \in \Z_{\ge 0}$）。其等价表述基于 Sch\"utzenberger 的 \textbf{jeu de taquin 滑动}（反复将内角空格与其右、下两邻居中较小者交换直至滑出外角，从而把偏斜表整流为唯一标准形状 SSYT）：$c^\lambda_{\mu\nu}$ 等于整流为固定 SSYT $U_\nu$ 的形状 $\lambda/\mu$ 的 SSYT 个数。
+    \item \textbf{LR 规则}：对任意分拆 $\mu, \nu, \lambda$（满足 $|\lambda| = |\mu| + |\nu|$ 且 $\mu \subseteq \lambda$），系数 $c^\lambda_{\mu\nu}$ 等于形状为 $\lambda/\mu$、权重等于 $\nu$ 的 Littlewood--Richardson 表的个数（特别地，$c^\lambda_{\mu\nu} \in \Z_{\ge 0}$）。其等价表述基于 Sch\"utzenberger 的 \textbf{jeu de taquin 滑动}（反复将内角空格与其右、下两邻居中较小者交换，相等时取下方，直至滑出外角，从而把偏斜表整流为唯一标准形状 SSYT）：$c^\lambda_{\mu\nu}$ 等于整流为固定 SSYT $U_\nu$ 的形状 $\lambda/\mu$ 的 SSYT 个数。
     \item \textbf{Knutson--Tao 饱和性定理}（1999，陈述）：对任意分拆 $\mu, \nu, \lambda$ 与任意正整数 $N \ge 1$，
     \[
       c^{N\lambda}_{N\mu,\, N\nu} > 0 \;\Longleftrightarrow\; c^\lambda_{\mu\nu} > 0.
@@ -184,7 +186,7 @@
 \[
   \Omega_\lambda(V_\bullet) \coloneqq \bigl\{W \in \Gr(k, n) \;\big|\; \dim(W \cap V_{n - k + i - \lambda_i}) \ge i,\ 1 \le i \le k\bigr\}.
 \]
-其在 $\Gr(k, n)$ 中的复余维数为 $|\lambda|$；对应的开胞腔 $\Omega_\lambda^\circ$（满足精确跃迁维数）同胚于 $\C^{k(n-k) - |\lambda|}$。因全部胞腔均为偶数实维，胞腔边缘映射恒为零，故 Schubert 类 $\sigma_\lambda \coloneqq [\Omega_\lambda] \in H^{2|\lambda|}(\Gr(k, n), \Z)$ 构成 $H^*(\Gr(k, n), \Z)$ 的自由 $\Z$-基（Poincar\'e 对偶下 $\sigma_\lambda \cdot \sigma_{\mu} = \delta_{\mu, \lambda^\vee} [\mathrm{pt}]$，其中 $\lambda^\vee = (n - k - \lambda_k, \dots, n - k - \lambda_1)$ 为矩形补形旋转 $180^\circ$）。
+其在 $\Gr(k, n)$ 中的复余维数为 $|\lambda|$；对应的开胞腔 $\Omega_\lambda^\circ$（满足精确跃迁维数）同胚于 $\C^{k(n-k) - |\lambda|}$。因全部胞腔均为偶数实维，胞腔边缘映射恒为零，故 Schubert 类 $\sigma_\lambda \coloneqq [\Omega_\lambda] \in H^{2|\lambda|}(\Gr(k, n), \Z)$ 构成 $H^*(\Gr(k, n), \Z)$ 的自由 $\Z$-基（Poincar\'e 对偶下，当 $|\lambda|+|\mu|=k(n-k)$ 时，$\sigma_\lambda \cdot \sigma_{\mu} = \delta_{\mu, \lambda^\vee} [\mathrm{pt}]$，其中 $\lambda^\vee = (n - k - \lambda_k, \dots, n - k - \lambda_1)$ 为矩形补形旋转 $180^\circ$）。
 
 \begin{theorem}[Grassmannian 上同调环的 Schur 呈示]\label{thm:ch19-grass-cohom}
   \idxtarget{idx:ch19-schubert-calculus}存在自然的环同构
@@ -215,13 +217,18 @@
 
 \subsection{完全旗流形、分差算子与 Schubert 多项式}
 
-对于完全旗流形 $\mathrm{Fl}(n) = \GL_n(\C)/B$（第~11、15 章），Borel 呈示给出上同调环同构 $H^*(\mathrm{Fl}(n), \Z) \cong \Z[x_1, \dots, x_n] / (e_1, \dots, e_n)$，其中 $x_i = -c_1(\mathcal{S}_i/\mathcal{S}_{i-1})$ 为第 $i$ 个商线丛的反第一 Chern 类（而对称多项式全为零）。其 Schubert 胞腔由对称群 $S_n$ 索引（Bruhat 分解 $\bigsqcup_{w \in S_n} BwB/B$），余维数等于逆序数 $\ell(w)$。
+设 $B$ 与 $B^-$ 分别为 $\GL_n(\C)$ 的上、下三角子群。完全旗流形 $\mathrm{Fl}(n) = \GL_n(\C)/B$ 的 Borel 呈示为
+\[
+  H^*(\mathrm{Fl}(n), \Z) \cong \Z[x_1, \dots, x_n] / (e_1, \dots, e_n),
+  \qquad x_i = -c_1(\mathcal{S}_i/\mathcal{S}_{i-1}).
+\]
+在 Bruhat 分解中，胞腔 $BwB/B$ 的复维数等于逆序数 $\ell(w)$。相反胞腔 $B^-wB/B$ 的复余维数为 $\ell(w)$，其闭包定义次数为 $2\ell(w)$ 的 Schubert 类 $\sigma_w$。
 
 为选取 $H^*(\mathrm{Fl}(n), \Z)$ 的 Schubert 类在多项式环 $\Z[x_1, \dots, x_n]$ 中的典范代表元，Lascoux 与 Sch\"utzenberger 引入了作用于 $\Z[x_1, \dots, x_n]$ 的\textbf{分差算子}（divided difference / Demazure operator）：
 \[
   \partial_i(f) \coloneqq \frac{f - s_i(f)}{x_i - x_{i+1}} \qquad (1 \le i \le n - 1),
 \]
-其中 $s_i$ 交换 $x_i$ 与 $x_{i+1}$。因 $f - s_i(f)$ 在 $x_i = x_{i+1}$ 处取零，商必落在 $\Z[x_1, \dots, x_n]$ 内。可直接验算 $\partial_i$ 满足\textbf{幂零关系与辫关系}（即构成\textbf{零 Hecke 代数} NilHecke algebra 的表示）：
+其中 $s_i$ 交换 $x_i$ 与 $x_{i+1}$。因 $f - s_i(f)$ 在 $x_i = x_{i+1}$ 处取零，商必落在 $\Z[x_1, \dots, x_n]$ 内。可直接验算 $\partial_i$ 满足\textbf{幂零关系与辫关系}（即构成\textbf{幂零 Coxeter 代数}（nilCoxeter algebra） 的表示）：
 \[
   \partial_i^2 = 0, \qquad
   \partial_i \partial_j = \partial_j \partial_i \;(|i - j| \ge 2), \qquad
@@ -234,10 +241,10 @@
   \[
     \mathfrak{S}_{ws_i} \coloneqq \partial_i(\mathfrak{S}_w).
   \]
-  因 $\partial_i$ 满足辫关系，由 Matsumoto 约化字定理知 $\mathfrak{S}_w$ 不依赖所取约化分解，且为次数等于 $\ell(w)$ 的非负整系数齐次多项式；在自然嵌入 $S_n \hookrightarrow S_{n+1}$ 下稳定（故同时为全体 $S_\infty$ 定义），当 $w$ 为唯一向右下降在位置 $k$ 的 Grassmannian 置换时，$\mathfrak{S}_w$ 恰退化为 Schur 多项式 $s_{\lambda(w)}(x_1, \dots, x_k)$。
+  因 $\partial_i$ 满足辫关系，由 Matsumoto 约化字定理知 $\mathfrak{S}_w$ 不依赖所取约化分解。由管道梦（pipe dream）公式还可知，它是次数等于 $\ell(w)$ 的非负整系数齐次多项式；在自然嵌入 $S_n \hookrightarrow S_{n+1}$ 下稳定（故同时为全体 $S_\infty$ 定义），当 $w$ 为唯一向右下降在位置 $k$ 的 Grassmannian 置换时，$\mathfrak{S}_w$ 恰退化为 Schur 多项式 $s_{\lambda(w)}(x_1, \dots, x_k)$。
 \end{definition}
 
-在 $\Z[x_1, \dots, x_n]$ 中 $\{\mathfrak{S}_w\}_{w \in S_n}$ 的像精准等于 $\mathrm{Fl}(n)$ 的 Schubert 上同调类（它们也是与旗流形等变上同调兼容的唯一代表元），其乘法结构常数 $\mathfrak{S}_u \mathfrak{S}_v = \sum_w c^w_{uv}\,\mathfrak{S}_w$ 必为非负整数（由 Kleiman 横截性定理，几何上计数三个平移旗 Schubert 簇的交点数）。然而与 Grassmannian 上成熟的 Littlewood--Richardson 规则不同，\textbf{寻找一般旗流形 Schubert 结构常数 $c^w_{uv}$ 的正向组合计数规则（不含正负抵消），至今仍是代数组合学最核心的开放问题之一}。
+在 Borel 呈示中，$\mathfrak{S}_w$ 代表 $\sigma_w$。设 $\sigma_w^\vee$ 为与 $\sigma_w$ 对偶的 Schubert 基元。由 Kleiman 横截性定理，乘积 $\sigma_u\sigma_v=\sum_w c^w_{uv}\,\sigma_w$ 中，当 $\ell(w)=\ell(u)+\ell(v)$ 时，系数 $c^w_{uv}$ 等于一般位置上代表 $\sigma_u,\sigma_v,\sigma_w^\vee$ 的三个 Schubert 簇的交点数，因而是非负整数。一般旗流形上的 Littlewood--Richardson 问题，就是用排列 $u,v,w$ 的组合数据来计数这些交点。
 
 % ============================================================================
 \section{组合 Hodge 理论与拟阵对数凹性}\label{sec:ch19-hodge}
@@ -260,14 +267,14 @@
     \item \textbf{Stanley--Reisner 不可比关系} $I_M \coloneqq \bigl\langle x_F x_G \;\big|\; F, G \in \mathcal{P}(M) \text{ 互不包含}\bigr\rangle$；
     \item \textbf{线性等价关系} $J_M \coloneqq \bigl\langle \sum_{F \ni i} x_F - \sum_{G \ni j} x_G \;\big|\; i, j \in E\bigr\rangle$（等价地，对任意 $i \ne j$ 有 $\sum_{i \in F \not\ni j} x_F = \sum_{j \in G \not\ni i} x_G$）。
   \end{enumerate}
-  几何上，当 $M$ 可在 $\C$ 上实现为超平面排列的补集 $U \subset \PP^d$ 时，$A^*(M)$ 恰为将所有非空真平坦所对应子空间依维数递增依次吹胀（De Concini--Procesi 极佳紧化）所得光滑射影簇 $X_M$（其环面扇支撑即 $M$ 的 Bergman 扇）的实系数 Chow / 上同调环 $H^{2*}(X_M, \R)$。
+  几何上，当 $M$ 可在 $\C$ 上实现为超平面排列的补集 $U \subset \PP^d$ 时，$A^*(M)$ 恰为将所有非空真平坦所对应子空间依维数递增依次吹胀（De Concini--Procesi 极佳紧化）所得光滑射影簇 $X_M$的实系数 Chow / 上同调环 $H^{2*}(X_M, \R)$。
 \end{definition}
 
 $A^*(M)$ 是集中在度数 $0 \le k \le d$ 的 Artin Gorenstein 分次代数：存在唯一的线性\textbf{度映射} $\deg : A^d(M) \xrightarrow{\sim} \R$，满足对任意长度 $d$ 的真平坦极大链 $F_1 \subsetneq F_2 \subsetneq \cdots \subsetneq F_d$ 都有 $\deg(x_{F_1} x_{F_2} \cdots x_{F_d}) = 1$。特别地，定义两个典范类 $\alpha, \beta \in A^1(M)$：取任意基元 $i \in E$，令
 \[
   \alpha \coloneqq \sum_{F \ni i} x_F, \qquad \beta \coloneqq \sum_{G \not\ni i} x_G
 \]
-（由线性关系 $J_M$ 知 $\alpha$ 与 $\beta$ 均不依赖 $i$ 的选取，且恰等于射影空间 $\PP^d$ 上超平面拉回类与其对偶星形拉回类）。计算表明，约化特征多项式的系数恰由 $\alpha, \beta$ 的混合交数给出：
+（由线性关系 $J_M$ 知 $\alpha$ 与 $\beta$ 均不依赖 $i$ 的选取，在可实现情形，它们分别来自原射影嵌入和坐标取倒数后的超平面类）。计算表明，约化特征多项式的系数恰由 $\alpha, \beta$ 的混合交数给出：
 \[
   \mu^k = \deg\bigl(\alpha^{d-k} \beta^k\bigr) \qquad (0 \le k \le d).
 \]
@@ -298,7 +305,7 @@ $A^*(M)$ 是集中在度数 $0 \le k \le d$ 的 Artin Gorenstein 分次代数：
   特别地，任何有限图的色多项式系数绝对值序列均单峰且对数凹。
 \end{corollary}
 \begin{proof}
-  固定 $1 \le k \le d - 1$，取丰沛类序列 $\ell_\varepsilon \in \mathcal{K}(M)$ 逼近 $\overline{\mathcal{K}(M)}$ 中的类 $\alpha$ 或 $\beta$。对任意 $\ell_1, \ell_2 \in \mathcal{K}(M)$，考虑 $2$ 维对称配对矩阵（先将 $\alpha^{d-k-1}\beta^{k-1}$ 作类推归约至 $k=1$ 情形，严格化即使用混合 Hodge--Riemann 关系：HR$_1$ 对任意丰沛类 $\ell_1, \ell_2, \dots, \ell_{d-2}$ 与 $u, v \in A^1(M)$ 给出双线性型 $(u, v) \mapsto \deg(uv\,\ell_1\cdots\ell_{d-2})$ 的指标恰好为 $(1, \dim A^1 - 1)$）。对 $u = \ell_{d-1}, v = \ell_d \in \mathcal{K}(M)$，由于 $u, v$ 在 $\overline{\mathcal{K}(M)}$ 上使 $Q(u, u) > 0$，由 Sylvester 惯性定理知 $\operatorname{span}(u, v)$ 上 $2 \times 2$ Gram 矩阵
+  固定 $1\le k\le d-1$。这里用到上述定理的一次混合形式：对丰沛类 $\ell_1,\dots,\ell_{d-2}$，配对 $Q(a,b)=\deg(ab\,\ell_1\cdots\ell_{d-2})$ 在 $A^1(M)$ 上的惯性指数为 $(1,\dim A^1-1)$，且丰沛类的混合顶交数为正。取 $u,v\in\mathcal K(M)$，则 $Q(u,u)>0$。由 Sylvester 惯性定理，$u,v$ 的 Gram 矩阵
   \[
     \begin{pmatrix} \deg(u^2 \ell_1\cdots\ell_{d-2}) & \deg(uv\,\ell_1\cdots\ell_{d-2}) \\ \deg(uv\,\ell_1\cdots\ell_{d-2}) & \deg(v^2 \ell_1\cdots\ell_{d-2}) \end{pmatrix}
   \]
@@ -309,10 +316,10 @@ $A^*(M)$ 是集中在度数 $0 \le k \le d$ 的 Artin Gorenstein 分次代数：
   取 $\ell_1 = \cdots = \ell_{d-k-1} \to \alpha$、$\ell_{d-k} = \cdots = \ell_{d-2} \to \beta$ 及 $u \to \alpha, v \to \beta$，由连续性立即得到 $(\mu^k)^2 \ge \mu^{k-1}\mu^{k+1}$。最后因 $\chi_M(t) = (t - 1)\overline{\chi}_M(t)$ 给出 $w_k = \mu^k + \mu^{k-1}$，两个非负对数凹序列与二项卷积（或直接展开 $(a+b)^2 - (c+a)(b+d) \ge 0$ 由 $\mu^k/\mu^{k-1}$ 递减）立得 $w_k^2 \ge w_{k-1} w_{k+1}$。
 \end{proof}
 
-这一证明的突破在于对拟阵删除与收缩（利用“半小映射”翻转构造）沿拟阵秩 $d$ 作双重归纳，完全摆脱了代数几何实现性假设。同一技术随后还证明了 \textbf{Mason 猜想}：拟阵独立集个数序列 $I_k$ 满足超对数凹性 $I_k^2 \ge \frac{k+1}{k} \cdot \frac{n-k+1}{n-k}\,I_{k-1} I_{k+1}$（由 Lorentz 多项式理论进一步简化与统一）。
+组合 Hodge 理论的关键在于无需假设拟阵可实现。对于独立集计数，更强的 \textbf{Mason 猜想} 可由 Lorentz 多项式理论证明：设 $n=|E|$，$I_k$ 为大小为 $k$ 的独立集数，则 $I_k^2 \ge \frac{k+1}{k}\cdot\frac{n-k+1}{n-k}\,I_{k-1}I_{k+1}$（$1\le k<n$）。
 
 \begin{pitfall}[对数凹性与强对数凹性的区分，以及不可实现拟阵]
-  并非所有组合单峰序列都来自射影簇上同调。例如 \textbf{V\'amos 拟阵}（$8$ 元秩 $4$ 拟阵）在任何域上都不可线性实现，因而不存在对应的射影簇与传统 K\"ahler 度规；但定理~\ref{thm:ch19-ahk} 对它依然成立。另一方面，单纯从 $w_k$ 对数凹（$w_k^2 \ge w_{k-1}w_{k+1}$）\emph{并不能}推出其生成多项式全为实根（例如某些图形拟阵色多项式有复根），反之实根性经 Newton 不等式必蕴含超对数凹性。
+  并非所有组合单峰序列都来自射影簇上同调。例如 \textbf{V\'amos 拟阵}（$8$ 元秩 $4$ 拟阵）在任何域上都不可线性实现，因而不能用上述复超平面排列的紧化构造；但定理~\ref{thm:ch19-ahk} 对它依然成立。另一方面，单纯从 $w_k$ 对数凹（$w_k^2 \ge w_{k-1}w_{k+1}$）\emph{并不能}推出其生成多项式全为实根（例如某些图形拟阵色多项式有复根），反之实根性经 Newton 不等式必蕴含超对数凹性。
 \end{pitfall}
 
 % ============================================================================
@@ -320,7 +327,7 @@ $A^*(M)$ 是集中在度数 $0 \le k \le d$ 的 Artin Gorenstein 分次代数：
 % ============================================================================
 
 \begin{codemirror}[Python / SymPy / NumPy：RSK 验证、Schubert 多项式与拟阵 Hodge--Riemann 关系]
-  下方脚本完成三组精确核验：(A) 实现 Schensted 行插入与逆 RSK 映射，遍历全部 $n \le 6$ 的 $873$ 个排列验证双射性与最长递增子序列定理 $\lambda_1 = \operatorname{LIS}(w)$，并用钩--内容公式验证 $m = 3, d \le 5$ 时 Cauchy 恒等式维度计数 $\sum_{\lambda \vdash d, \ell \le m} s_\lambda(1^m)^2 = \binom{m^2+d-1}{d}$；(B) 用分差算子 $\partial_i$ 递归生成 $S_3$ 全部 $6$ 个 Schubert 多项式；(C) 显式构造完全图 $K_4$ 图形拟阵（$13$ 个非空真平坦、秩 $3$）的 Chow 环 $A^*(M(K_4))$，解出精确度矩阵 $\deg(x_F x_G)$ 并检验 $A^1$ 上双线性型 $Q$ 的特征值符号（恰为 $1$ 正 $7$ 负）及色多项式对数凹性。
+  下方脚本完成三组核验：(A) 实现 Schensted 行插入与逆 RSK 映射，遍历全部 $n \le 6$ 的 $873$ 个排列验证双射性与最长递增子序列定理 $\lambda_1 = \operatorname{LIS}(w)$，并用钩--内容公式验证 $m = 3, d \le 5$ 时 Cauchy 恒等式维度计数 $\sum_{\lambda \vdash d, \ell \le m} s_\lambda(1^m)^2 = \binom{m^2+d-1}{d}$；(B) 用分差算子 $\partial_i$ 递归生成 $S_3$ 全部 $6$ 个 Schubert 多项式；(C) 显式构造完全图 $K_4$ 图形拟阵（$13$ 个非空真平坦、秩 $3$）的 Chow 环 $A^*(M(K_4))$，解出精确度矩阵 $\deg(x_F x_G)$ 并检验 $A^1$ 上双线性型 $Q$ 的特征值符号（恰为 $1$ 正 $7$ 负）及色多项式对数凹性。
 
 \begin{pythoncode}
 import bisect, itertools, math
@@ -350,16 +357,16 @@ def rsk_pairs(pairs):
 def rsk_inv(P, Q):
     P, Q, out = [list(r) for r in P], [list(r) for r in Q], []
     while any(Q):
-        mq, mr, mc = max((v, r, c) for r, row in enumerate(Q) for c, v in enumerate(row))
+        mq, mc, mr = max((v, c, r) for r, row in enumerate(Q) for c, v in enumerate(row))
         Q[mr].pop(mc)
         cur = P[mr].pop(mc)
         if not Q[mr]:
             Q.pop(mr); P.pop(mr)
         for r in range(mr - 1, -1, -1):
-            idx = max(j for j, v in enumerate(P[r]) if v <= cur)
+            idx = max(j for j, v in enumerate(P[r]) if v < cur)
             cur, P[r][idx] = P[r][idx], cur
         out.append((mq, cur))
-    return sorted(out)
+    return out[::-1]
 
 def lis_len(seq):
     tails = []
@@ -378,6 +385,24 @@ for n in range(1, 7):
         assert rsk_inv(P, Q) == pairs and len(P[0]) == lis_len(p)
         cnt += 1
 print(f"RSK verified for {cnt} permutations (n<=6).")
+for pairs in [[(1,2), (1,2), (2,1)], [(1,2), (2,1), (2,2)]]:
+    assert rsk_inv(*rsk_pairs(pairs)) == pairs
+
+# Hook-content formula for partitions with at most three rows
+def dim3(lam):
+    ans = Fraction(1)
+    for i, size in enumerate(lam):
+        for j in range(size):
+            hook = size - j + sum(k > j for k in lam[i+1:])
+            ans *= Fraction(3 + j - i, hook)
+    return ans
+
+for d in range(1, 6):
+    total = sum(dim3((a,b,c))**2
+                for a,b,c in itertools.product(range(d+1), repeat=3)
+                if a >= b >= c and a+b+c == d)
+    assert total == math.comb(8+d, d)
+    print("Cauchy:", d, total)
 
 # (B) S-3 Schubert polynomials via divided differences
 x1, x2, x3 = sp.symbols("x1 x2 x3")
@@ -425,7 +450,9 @@ for i in range(6):
             for k, val in c.items():
                 if val: r[vidx[key(k, h)]] += val
             rows.append(r); rhs.append(0.0)
-sol, *_ = np.linalg.lstsq(np.array(rows), np.array(rhs), rcond=None)
+system = sp.Matrix(np.array(rows, dtype=int).tolist())
+sol, = sp.linsolve((system, sp.Matrix([int(b) for b in rhs])))
+assert all(v.is_Integer for v in sol)
 D = np.zeros((nf, nf))
 for (a, b), idx in vidx.items(): D[a, b] = D[b, a] = sol[idx]
 _, _, Vt = np.linalg.svd(A_lin)
@@ -434,14 +461,18 @@ eigs = np.sort(np.linalg.eigvalsh(N.T @ D @ N))
 print("K_4 self-intersections:", Fraction(D[0,0]).limit_denominator(5),
       Fraction(D[6,6]).limit_denominator(5), Fraction(D[10,10]).limit_denominator(5))
 print("K_4 HR eigenvalues (A^1):", np.round(eigs, 4))
+t = sp.Symbol("t")
+poly = sp.Poly(t*(t-1)*(t-2)*(t-3), t)
+w = [abs(a) for a in poly.all_coeffs()]
+assert all(b*b >= a*c for a,b,c in zip(w, w[1:], w[2:]))
 \end{pythoncode}
 
-  \textbf{运行结果与解读}：(A) 全部 $873$ 个排列（$1!+2!+3!+4!+5!+6! = 873$）均满足逆 RSK 精确还原与 $\lambda_1 = \operatorname{LIS}(w)$；对 $m = 3$，$d = 1,\dots,5$ 的 $\sum_{\lambda \vdash d, \ell \le 3} s_\lambda(1,1,1)^2$ 依次为 $9, 45, 165, 495, 1287$，精确等于 $\binom{8+d}{d}$。(B) 所得 $S_3$ 的 $6$ 个 Schubert 多项式依次为 $1, x_1+x_2, x_1, x_1x_2, x_1^2, x_1^2x_2$，全为非负整系数。(C) $K_4$ 图形拟阵有 $6$ 条边（秩 $1$ 平坦）、$4$ 个三角形与 $3$ 个对边匹配（秩 $2$ 平坦），共 $13$ 个非空真平坦；$5$ 个独立线性关系给出 $\dim A^1 = 8$。精确解出 $\deg(x_e^2) = -2$、$\deg(x_T^2) = -1$、$\deg(x_M^2) = -1$，且 $A^1$ 上配对矩阵 $Q$ 的 $8$ 个特征值为 $-4.3723, -3, -3, -3, -3, -3, -1, +1.3723$，恰好 $1$ 个正特征值与 $7$ 个负特征值（且对全一向量 $\ell = \sum x_F$ 有 $\deg(\ell^2) = 17 > 0$），完整验证了定理~\ref{thm:ch19-ahk} 中 $d = 2, k = 1$ 情形的 Hodge--Riemann 双线性关系。而 $K_4$ 特征多项式 $\chi_{K_4}(t) = t^3 - 6t^2 + 11t - 6$（约化 $\overline{\chi}_{K_4}(t) = t^2 - 5t + 6$）系数显然满足 $5^2 = 25 \ge 6$ 与 $6^2 = 36 \ge 11, 11^2 = 121 \ge 36$。
+  \textbf{运行结果与解读}：(A) 全部 $873$ 个排列（$1!+2!+3!+4!+5!+6! = 873$）均满足逆 RSK 精确还原与 $\lambda_1 = \operatorname{LIS}(w)$；对 $m = 3$，$d = 1,\dots,5$ 的 $\sum_{\lambda \vdash d, \ell \le 3} s_\lambda(1,1,1)^2$ 依次为 $9, 45, 165, 495, 1287$，精确等于 $\binom{8+d}{d}$。(B) 所得 $S_3$ 的 $6$ 个 Schubert 多项式依次为 $1, x_1+x_2, x_1, x_1x_2, x_1^2, x_1^2x_2$，全为非负整系数。(C) $K_4$ 图形拟阵有 $6$ 条边（秩 $1$ 平坦）、$4$ 个三角形与 $3$ 个对边匹配（秩 $2$ 平坦），共 $13$ 个非空真平坦；$5$ 个独立线性关系给出 $\dim A^1 = 8$。精确解出 $\deg(x_e^2) = -2$、$\deg(x_T^2) = -1$、$\deg(x_M^2) = -1$，且 $A^1$ 上配对矩阵 $Q$ 的 $8$ 个特征值为 $-4.3723, -3, -3, -3, -3, -3, -1, +1.3723$，恰好 $1$ 个正特征值与 $7$ 个负特征值（且对全一向量 $\ell = \sum x_F$ 有 $\deg(\ell^2) = 17 > 0$），数值检验了定理~\ref{thm:ch19-ahk} 中 $d = 2, k = 1$ 情形的 Hodge--Riemann 双线性关系。而 $K_4$ 图形拟阵的特征多项式 $\chi_{K_4}(t) = t^3 - 6t^2 + 11t - 6$（约化 $\overline{\chi}_{K_4}(t) = t^2 - 5t + 6$）系数显然满足 $5^2 = 25 \ge 6$ 与 $6^2 = 36 \ge 11, 11^2 = 121 \ge 36$。
 \end{codemirror}
 
 \begin{masterbox}[不变量账本与跨章联系：代数组合]
   \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{表示论与 Hopf 对偶}。Frobenius 特征映射把对称群特征标环与对称函数环 $\Lambda$ 等距同构（第~3、15 章），把 $\Ind$/$\Res$ 化为乘法/余乘法，把不可约表示张量积化为 Schur 函数乘积。
+    \item \textbf{表示论与 Hopf 对偶}。Frobenius 特征映射把对称群特征标环与对称函数环 $\Lambda$ 等距同构（第~3、15 章），把 $\Ind$/$\Res$ 化为乘法/余乘法，把不同阶对称群表示的外张量积经归纳后化为 Schur 函数乘积。同阶表示的内张量积则对应 Kronecker 积。
     \item \textbf{几何实现}。$H^*(\Gr(k,n), \Z) \cong \Lambda/I_{k,n}$ 将组合 LR 系数化为 Schubert 簇的交数（第~11 章）；旗流形 $\mathrm{Fl}(n)$ 上的分差算子直接接续第~15 章 Weyl 群与第~20 章 Hecke 代数及 Soergel 双模。
     \item \textbf{非几何 K\"ahler 包装}。拟阵 Chow 环的 Hodge--Riemann 关系（定理~\ref{thm:ch19-ahk}）在无任何光滑复流形承载的条件下，复制了卷五第~18 章的紧 K\"ahler 流形 Hodge 指标定理，并与第~20 章 Soergel 双模 Hodge 理论共同构成“组合 Hodge 理论”双壁。
   \end{itemize}
@@ -450,7 +481,7 @@ print("K_4 HR eigenvalues (A^1):", np.round(eigs, 4))
 % ============================================================================
 \begin{exercises}
   \item \easy
-    利用对称函数恒等式 $e_2 = s_{(1,1)}$ 与 Pieri/LR 规则计算 $e_2^2$ 的 Schur 基展开（并直接展开单项式验证系数）；同时在 $H^*(\Gr(2, 4), \Z)$ 中用 Pieri 公式计算 $\sigma_1^4$ 与 $\sigma_{(2)}^2$，解释二者的几何含义（$\PP^3$ 中与四条一般直线相交的直线数，以及同时落在两个一般平面上的直线数）。
+    利用对称函数恒等式 $e_2 = s_{(1,1)}$ 与 Pieri/LR 规则计算 $e_2^2$ 的 Schur 基展开（并直接展开单项式验证系数）；同时在 $H^*(\Gr(2, 4), \Z)$ 中用 Pieri 公式计算 $\sigma_1^4$ 与 $\sigma_{(2)}^2$，解释二者的几何含义（$\PP^3$ 中与四条一般直线相交的直线数，以及经过两个给定异点的直线数）。
 
   \item \easy
     对分拆 $\lambda = (2, 1)$，显式写出 Jacobi--Trudi 行列式 $\det(h_{\lambda_i - i + j})_{1 \le i, j \le 2}$ 与对偶行列式 $\det(e_{\lambda'_i - i + j})_{1 \le i, j \le 2}$，将它们化为单项对称函数 $m_{(2,1)}, m_{(1,1,1)}$ 的线性组合，并与直接枚举 $\operatorname{SSYT}(2, 1)$ 所得结果及 Kostka 数 $K_{(2,1),\mu}$ 核对。

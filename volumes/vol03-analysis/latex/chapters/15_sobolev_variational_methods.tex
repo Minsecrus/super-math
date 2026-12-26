@@ -74,9 +74,9 @@
 \[
   W_0^{k,p}(\Omega) \coloneqq \overline{C_c^\infty(\Omega)}^{\|\cdot\|_{W^{k,p}}}, \qquad H_0^k(\Omega) \coloneqq W_0^{k,2}(\Omega).
 \]
-（注意：$u \in W_0^{2,p}(\Omega)$ 意味着 $u$ 与 $\nabla u$ 在边界上\emph{同时}为零；仅要求 Dirichlet 零边值 $u|_{\partial\Omega} = 0$ 的二阶光滑解应取 $W^{2,p}(\Omega) \cap W_0^{1,p}(\Omega)$。）
+（对有界 Lipschitz 域和 $1\le p<\infty$，$u \in W_0^{2,p}(\Omega)$ 意味着 $u$ 与 $\nabla u$ 在边界上\emph{同时}为零；仅要求 Dirichlet 零边值 $u|_{\partial\Omega} = 0$ 的二阶光滑解应取 $W^{2,p}(\Omega) \cap W_0^{1,p}(\Omega)$。）
 
-因为边界 $\partial\Omega$ 的 $n$ 维 Lebesgue 测度为零，普通 $L^p(\Omega)$ 函数根本无法谈论边界值——例如在 $(0, 1)$ 上 $\varphi_\varepsilon(x) = e^{-x^2/\varepsilon}$ 满足 $\|\varphi_\varepsilon\|_{L^1} \to 0$，却恒有 $\varphi_\varepsilon(0) = 1$，故逐点限制算子在 $L^1$ 中无界。然而一阶弱导数的存在赋予了 Sobolev 函数清晰的边界意义：
+单凭 $L^p(\Omega)$ 范数无法控制函数在边界上的取值——例如在 $(0, 1)$ 上 $\varphi_\varepsilon(x) = e^{-x^2/\varepsilon}$ 满足 $\|\varphi_\varepsilon\|_{L^1} \to 0$，却恒有 $\varphi_\varepsilon(0) = 1$，故逐点限制算子在 $L^1$ 中无界。然而一阶弱导数的存在赋予了 Sobolev 函数清晰的边界意义：
 
 \begin{theorem}[Sobolev 迹定理]\label{thm:ch15-trace}
   \idxtarget{idx:sobolev_trace}设 $\Omega \subset \R^n$ 为边界 $\partial\Omega$ 属 $C^1$（或 Lipschitz）类的有界开域（或半空间 $\R^n_+$），$1 \le p < \infty$。则存在唯一的有界线性\textbf{迹算子}（trace operator）
@@ -98,7 +98,14 @@
     &\le p \left(\int_{\R^n_+} |u|^p\,\dd x\right)^{1 - 1/p} \left(\int_{\R^n_+} |\partial_n u|^p\,\dd x\right)^{1/p} \\
     &\le p\,\|u\|_{W^{1,p}(\R^n_+)}^p.
   \end{align*}
-  故 $u \mapsto u(\cdot, 0)$ 在稠密子空间上有界，唯一连续延拓至 $T : W^{1,p}(\R^n_+) \to L^p(\R^{n-1})$。显然 $W_0^{1,p} \subseteq \ker T$；反之若 $Tu = 0$，将 $u$ 在下半空间零延拓后截断、沿 $+e_n$ 微小平移再磨光，即得 $C_c^\infty(\R^n_+)$ 逼近列，故 $\ker T = W_0^{1,p}$。
+  故 $u \mapsto u(\cdot, 0)$ 在稠密子空间上有界，唯一连续延拓至 $T : W^{1,p}(\R^n_+) \to L^p(\R^{n-1})$。显然 $W_0^{1,p} \subseteq \ker T$；反之若 $Tu = 0$，则分部积分中的边界项消失，$u$ 的零延拓仍属 $W^{1,p}(\R^n)$。将它截断、沿 $+e_n$ 微小平移再磨光，即得 $C_c^\infty(\R^n_+)$ 逼近列，故 $\ker T = W_0^{1,p}$。
+
+  当 $p=2$ 时，记 $U(\xi,t)$ 为 $u(x',t)$ 关于 $x'$ 的 Fourier 变换。对 $|U|^2$ 沿 $t$ 积分得
+  \[
+    \langle\xi\rangle |U(\xi,0)|^2
+    \le \int_0^\infty \bigl(\langle\xi\rangle^2 |U|^2+|\partial_tU|^2\bigr)\,\dd t.
+  \]
+  再对 $\xi$ 积分即得 $H^{1/2}$ 迹估计。反之，对任意 $g\in H^{1/2}(\R^{n-1})$，取 $U(\xi,t)=e^{-t\langle\xi\rangle}\widehat g(\xi)$，上式取等号。由 Plancherel 定理，逆变换所得 $u$ 属于 $H^1$ 且 $Tu=g$。
 \end{proof}
 
 \subsection{标度分析与临界指数}
@@ -111,7 +118,7 @@
 若不等式对一切 $\lambda > 0$ 一致成立，两端的 $\lambda$-幂次必须严格相等，否则令 $\lambda \to 0^+$ 或 $\lambda \to +\infty$ 将与常数 $C$ 的存在性矛盾。于是立得
 \begin{equation}\label{eq:ch15-scaling}
   -\frac{n}{q} = 1 - \frac{n}{p} \iff \frac{1}{q} = \frac{1}{p} - \frac{1}{n}
-  \iff q = p^* \coloneqq \frac{np}{n - p}.
+  \quad\Longrightarrow\quad q = p^* \coloneqq \frac{np}{n - p}\quad (p<n).
 \end{equation}
 称 $p^*$ 为 $p$ 的 \textbf{Sobolev 共轭临界指数}\idxtarget{idx:sobolev_conjugate}。标度幂次 $1 - \frac{n}{p}$ 的符号将 Sobolev 嵌入划分为三种情形：
 \begin{itemize}[leftmargin=1.6em]
@@ -160,7 +167,7 @@
     \|u\|_{L^{\frac{n}{n-1}}(\R^n)} \le \prod_{i=1}^{n} \|\partial_i u\|_{L^1(\R^n)}^{1/n} \le \|\nabla u\|_{L^1(\R^n)}.
   \]
 
-  \textbf{第二步：提升至一般 $1 < p < n$。} 置 $\gamma \coloneqq \frac{p(n-1)}{n-p} > 1$，将第一步结论应用于 $v \coloneqq |u|^\gamma$（严格做法是对 $v_\delta = (|u|^2+\delta^2)^{\gamma/2} - \delta^\gamma$ 应用第一步结论后再令 $\delta \to 0^+$）。注意到 $\gamma \frac{n}{n-1} = \frac{np}{n-p} = p^*$ 且 $(\gamma - 1)p' = \frac{n(p-1)}{n-p}\cdot\frac{p}{p-1} = p^*$。由链式法则 $|\nabla(|u|^\gamma)| = \gamma |u|^{\gamma-1}|\nabla u|$ 与 H\"older 不等式：
+  \textbf{第二步：提升至一般 $1 < p < n$。} 置 $\gamma \coloneqq \frac{p(n-1)}{n-p} > 1$，将第一步结论应用于 $v \coloneqq |u|^\gamma$（严格做法是对 $v_\delta = (|u|^2+\delta^2)^{\gamma/2} - \delta^\gamma$ 应用第一步结论后再令 $\delta \to 0^+$）。注意到 $\gamma \frac{n}{n-1} = \frac{np}{n-p} = p^*$ 且 $(\gamma - 1)p' = \frac{n(p-1)}{n-p}\cdot\frac{p}{p-1} = p^*$。由链式法则 $|\nabla(|u|^\gamma)| \le \gamma |u|^{\gamma-1}|\nabla u|$ 与 H\"older 不等式：
   \begin{align*}
     \left(\int_{\R^n} |u|^{p^*}\,\dd x\right)^{\frac{n-1}{n}}
     &\le \gamma \int_{\R^n} |u|^{\gamma - 1} |\nabla u|\,\dd x \\
@@ -319,7 +326,7 @@
   从而 $m > -\infty$ 且 $J(u^*) = m$，极小元存在。
 \end{proof}
 
-如何检验泛函 $J$ 弱序列下半连续？最根本的判准是\textbf{凸性}：若 $J : X \to \R$ 凸且强下半连续（特别地连续），则其任意下水平集 $\{J \le c\}$ 均闭凸，由 Mazur 引理必弱闭，从而 $J$ 自动弱序列下半连续。对积分泛函 $J(u) = \int_\Omega L(x, u, \nabla u)\,\dd x$，Tonelli 定理表明只需 Lagrange 量关于梯度变量 $p \mapsto L(x, z, p)$ \textbf{凸}（配合适当下界）即可确保弱下半连续；若对 $p$ 非凸，则可能因高频锯齿震荡导致极小元不存在。
+如何检验泛函 $J$ 弱序列下半连续？最根本的判准是\textbf{凸性}：若 $J : X \to \R$ 凸且强下半连续（特别地连续），则其任意下水平集 $\{J \le c\}$ 均闭凸，由 Mazur 引理必弱闭，从而 $J$ 自动弱序列下半连续。对积分泛函 $J(u) = \int_\Omega L(x, u, \nabla u)\,\dd x$，若 $L$ 可测、关于 $(z,p)$ 连续且有可积下界，则由 Tonelli 定理，关于梯度变量 $p$ 的\textbf{凸性}即可保证弱序列下半连续；若对 $p$ 非凸，则可能因高频锯齿震荡导致极小元不存在。
 
 \begin{pitfall}[非凸梯度的 Bolza 锯齿反例：下确界不可达]
   考察 $W_0^{1,4}(0, 1)$ 上的双井梯度泛函
@@ -365,7 +372,7 @@
   若 $J$ 满足 $(\mathrm{PS})_c$ 条件，则 $c \ge \alpha > 0$ 必为 $J$ 的\textbf{临界值}，即存在非零临界点 $u^* \in X$ 满足 $J(u^*) = c$ 与 $J'(u^*) = 0$。
 \end{theorem}
 
-\noindent\textbf{形变引理证明机理}：因每条路径 $\gamma \in \Gamma$ 必穿越球面 $\{\|u\| = r\}$，显然 $c \ge \alpha > 0$。反证假设 $c$ 不是临界值。由 $(\mathrm{PS})_c$ 紧性立知存在 $\varepsilon \in (0, c/4)$ 与 $\delta > 0$，使得在水平带 $\{u \mid |J(u) - c| \le 2\varepsilon\}$ 上一致有 $\|J'(u)\|_{X^*} \ge \delta$（否则可抽出 $(\mathrm{PS})_c$ 序列收敛于高度 $c$ 的临界点）。借助截断后的负伪梯度向量场（在 Hilbert 空间中即 $-\nabla J(u)$），构造满足 $\eta_0 = \id$ 的单参数同胚\textbf{下降形变流} $\eta_s : X \to X$（$s \in [0, 1]$），具有两条关键性质：(i) 在 $\{J \le c - 2\varepsilon\}$（特别包含端点 $0$ 与 $e$）上 $\eta_s$ 保持不动；(ii) 将全部处于 $\{J \le c + \varepsilon\}$ 的点沿下坡推入 $\{J \le c - \varepsilon\}$。于是按 $c$ 的下确界定义任取近最优路径 $\gamma \in \Gamma$ 使 $\max_{t\in[0,1]} J(\gamma(t)) \le c + \varepsilon$，令新路径 $\widetilde{\gamma}(t) \coloneqq \eta_1(\gamma(t))$。因端点不动，仍有 $\widetilde{\gamma} \in \Gamma$，却出现
+\noindent\textbf{形变引理证明机理}：因每条路径 $\gamma \in \Gamma$ 必穿越球面 $\{\|u\| = r\}$，显然 $c \ge \alpha > 0$。反证假设 $c$ 不是临界值。由 $(\mathrm{PS})_c$ 紧性立知存在 $\varepsilon \in (0, c/4)$ 与 $\delta > 0$，使得在水平带 $\{u \mid |J(u) - c| \le 2\varepsilon\}$ 上一致有 $\|J'(u)\|_{X^*} \ge \delta$（否则可抽出 $(\mathrm{PS})_c$ 序列收敛于高度 $c$ 的临界点）。在带内各点附近选取单位方向 $v$ 使 $J'(u)[v]<-\delta/2$，用局部 Lipschitz 单位分解拼合，再以能量截断函数使向量场在 $|J-c|\le\varepsilon$ 时保持不变、在 $|J-c|\ge 2\varepsilon$ 时为零。将流动时间 $4\varepsilon/\delta$ 重标为 $1$，即得满足 $\eta_0 = \id$ 的单参数同胚\textbf{下降形变流} $\eta_s : X \to X$（$s \in [0, 1]$），具有两条关键性质：(i) 在 $\{J \le c - 2\varepsilon\}$（特别包含端点 $0$ 与 $e$）上 $\eta_s$ 保持不动；(ii) 将全部处于 $\{J \le c + \varepsilon\}$ 的点沿下坡推入 $\{J \le c - \varepsilon\}$。于是按 $c$ 的下确界定义任取近最优路径 $\gamma \in \Gamma$ 使 $\max_{t\in[0,1]} J(\gamma(t)) \le c + \varepsilon$，令新路径 $\widetilde{\gamma}(t) \coloneqq \eta_1(\gamma(t))$。因端点不动，仍有 $\widetilde{\gamma} \in \Gamma$，却出现
 \[
   \max_{t \in [0, 1]} J\bigl(\widetilde{\gamma}(t)\bigr) \le c - \varepsilon < c,
 \]
@@ -443,7 +450,7 @@
   其中表面张力常数 $c_W \coloneqq \Phi(1) - \Phi(-1) = 2\int_{-1}^{1} \sqrt{W(s)}\,\dd s = \frac{8}{3}$。从而体积约束下的相变极小元在极限下自动演化为等周极小曲面。
 \end{example}
 
-\idxtarget{idx:periodic_homogenization}\textbf{周期均匀化与有效张量}（Periodic Homogenization）。考察含微观周期振荡系数的能量泛函 $F_\varepsilon(u) \coloneqq \int_\Omega A(x/\varepsilon)\nabla u \cdot \nabla u\,\dd x$（$u \in H_0^1(\Omega)$）及对应散度型方程 $-\nabla\cdot(A(x/\varepsilon)\nabla u_\varepsilon) = f$，其中 $A \in L^\infty(\R^n; M_n^{\mathrm{sym}})$ 关于单位晶胞 $Y = [0, 1)^n$ 周期且一致椭圆（$\theta I \preceq A(y) \preceq \Lambda I$）。因 $A(x/\varepsilon)$ 仅弱$^*$ 收敛于均值 $\fint_Y A(y)\,\dd y$，乘积 $A(x/\varepsilon)\nabla u_\varepsilon$ 的极限\emph{并不}等于均值乘以 $\nabla u_0$。正确极限由如下\textbf{单胞问题}（cell problem）决定：对每个宏观梯度 $\xi \in \R^n$，在周期 Sobolev 空间 $H^1_{\mathrm{per}}(Y)$ 中存在唯一零均值校正函数 $w_\xi$ 求解
+\idxtarget{idx:periodic_homogenization}\textbf{周期均匀化与有效张量}（Periodic Homogenization）。考察含微观周期振荡系数的能量泛函 $F_\varepsilon(u) \coloneqq \int_\Omega A(x/\varepsilon)\nabla u \cdot \nabla u\,\dd x$（$u \in H_0^1(\Omega)$）及对应散度型方程 $-\nabla\cdot(A(x/\varepsilon)\nabla u_\varepsilon) = f$，其中 $A \in L^\infty(\R^n; M_n^{\mathrm{sym}})$ 关于单位晶胞 $Y = [0, 1)^n$ 周期且一致椭圆（$\theta I \preceq A(y) \preceq \Lambda I$）。因 $A(x/\varepsilon)$ 仅弱$^*$ 收敛于均值 $\fint_Y A(y)\,\dd y$，乘积 $A(x/\varepsilon)\nabla u_\varepsilon$ 的极限一般不等于均值乘以 $\nabla u_0$。正确极限由如下\textbf{单胞问题}（cell problem）决定：对每个宏观梯度 $\xi \in \R^n$，在周期 Sobolev 空间 $H^1_{\mathrm{per}}(Y)$ 中存在唯一零均值校正函数 $w_\xi$ 求解
 \[
   -\nabla_y \cdot \Bigl(A(y)\bigl(\xi + \nabla_y w_\xi(y)\bigr)\Bigr) = 0 \qquad \text{于 } Y.
 \]
@@ -479,7 +486,7 @@
   在高频区 $|\xi| \ge 1$ 上，纵波分量 $|\widehat{\tilde{u}}_k\cdot\omega| = (2\pi|\xi|)^{-1}|\widehat{\operatorname{div}\tilde{u}}_k(\xi)| \lesssim \langle\xi\rangle^{-1}|\widehat{\operatorname{div}\tilde{u}}_k(\xi)|$ 受 $H^{-1}$ 强收敛控制；而横波内积利用恒等式 $\sum_j (\delta_{ij} - \omega_i\omega_j)\widehat{\tilde{v}}_k^j = \sum_j \omega_j(\omega_j \widehat{\tilde{v}}_k^i - \omega_i \widehat{\tilde{v}}_k^j) = (2\pi i|\xi|)^{-1}\sum_j \omega_j (\widehat{\operatorname{curl}\tilde{v}}_k)_{ji}$ 受 $\operatorname{curl}\tilde{v}_k \to 0$ 于 $H^{-1}$ 控制；低频球 $|\xi| \le 1$ 上因 $\tilde{u}_k, \tilde{v}_k$ 紧支且弱收敛于 $0$，其 Fourier 变换逐点趋零且一致有界，由控制收敛定理积分趋于 $0$。综合高、低频即证 $\int_\Omega (u_k \cdot v_k)\varphi\,\dd x \to 0$。
 \end{proof}
 
-在向量值变分问题 $J(u) = \int_\Omega L(\nabla u)\,\dd x$（$u : \Omega \subset \R^n \to \R^m$，如非线性超弹性力学）中，对梯度矩阵 $A \in M_{m \times n}(\R)$ 要求普通凸性过于严苛（甚至与刚体旋转不变性冲突）。\textbf{Morrey 拟凸性}（quasiconvexity）给出了 $W^{1,p}$ 弱序列下半连续性的精确充要条件：对任意矩阵 $A \in M_{m \times n}$ 与任意 $\varphi \in C_c^\infty(Q; \R^m)$（$Q = (0, 1)^n$），均满足 $\int_Q L(A + \nabla\varphi(x))\,\dd x \ge L(A)$。实操中更有力的充分条件是 Ball 提出的\textbf{多凸性}（polyconvexity），即 $L(A)$ 可表为 $A$ 的全部各阶子式（特别包含行列式 $\det A$）的凸函数——各阶 Jacobian 子式之所以在弱收敛下保持连续（零拉格朗日量），其分析根源恰在于 $\operatorname{div}$--$\operatorname{curl}$ 补偿紧性结构（定理~\ref{thm:ch15-div-curl}）。
+在向量值变分问题 $J(u) = \int_\Omega L(\nabla u)\,\dd x$（$u : \Omega \subset \R^n \to \R^m$，如非线性超弹性力学）中，对梯度矩阵 $A \in M_{m \times n}(\R)$ 要求普通凸性过于严苛。设 $\Omega$ 有界，$1<p<\infty$ 且 $L$ 连续并满足 $0\le L(A)\le C(1+|A|^p)$。此时\textbf{Morrey 拟凸性}（quasiconvexity）给出了 $W^{1,p}$ 弱序列下半连续性的精确充要条件：对任意矩阵 $A \in M_{m \times n}$ 与任意 $\varphi \in C_c^\infty(Q; \R^m)$（$Q = (0, 1)^n$），均满足 $\int_Q L(A + \nabla\varphi(x))\,\dd x \ge L(A)$。实操中更有力的充分条件是 Ball 提出的\textbf{多凸性}（polyconvexity），即 $L(A)$ 可表为 $A$ 的全部各阶子式（方阵时包括 $\det A$）的凸函数。对 $k\le p$，$k$ 阶 Jacobian 子式在 $W^{1,p}$ 弱收敛下依分布收敛，这体现了 $\operatorname{div}$--$\operatorname{curl}$ 补偿紧性结构（定理~\ref{thm:ch15-div-curl}）。
 
 % ============================================================================
 \section{数值实验：变分极小元与双井势山路鞍点搜索}\label{sec:ch15-code}
@@ -553,7 +560,7 @@ if __name__ == "__main__":
 \end{pythoncode}
 
   \textbf{现象解读}：
-  (1) 在二维 Dirichlet 能量极小化中，网格加密一倍（$N = 16 \to 32 \to 64$），极小元最大误差精确按 $4$ 倍下降（$3.22\times 10^{-3} \to 8.04\times 10^{-4} \to 2.01\times 10^{-4}$），离散极小能量以同样 $O(h^2)$ 速率收敛至精确下确界 $-\pi^2/4 \approx -2.467401$。
+  (1) 在二维 Dirichlet 能量极小化中，网格加密一倍（$N = 16 \to 32 \to 64$），极小元最大误差约降至原来的 $1/4$（$3.22\times 10^{-3} \to 8.04\times 10^{-4} \to 2.01\times 10^{-4}$），离散极小能量以同样 $O(h^2)$ 速率收敛至精确下确界 $-\pi^2/4 \approx -2.467401$。
   (2) 在双井势 $V(x,y) = (x^2-1)^2 + y^2$ 上，虽然初始路径弯向 $y = 1.5$ 的高处，但在 NEB 极小极大形变松弛 400 步后，路径收敛至山路鞍点 $(0.00000, +0.00001)$，鞍高 $V = 1.000000$、梯度残差 $1.53 \times 10^{-5}$（Hessian 特征值为 $(-4, +2)$，Morse 指标恰为 $1$），直观再现了山路引理的形变几何。
 \end{codemirror}
 

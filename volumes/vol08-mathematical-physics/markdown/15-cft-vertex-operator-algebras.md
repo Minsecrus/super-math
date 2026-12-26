@@ -1,13 +1,13 @@
 # 第 15 章 二维共形场论（CFT）、Virasoro 表示与顶点算子代数（VOA）
 
 > [!TIP] 无限维局部共形对称性与顶点算子代数
-> 在空间维数 $d \ge 3$ 中，欧氏空间 ${\mathbb{R}}^d$ 的共形群是有限维李群 $\mathrm{SO}^+(d+1, 1)$；但在二维平面上，保角变换等价于全纯与反全纯映射，其局部无穷小生成元构成无限维 Witt 代数。量子化后，能动量张量的短距奇性迫使 Witt 代数产生唯一的非平凡中心扩张——Virasoro 代数，中心荷 $c$ 通过 Schwarzian 导数反常直接编码体系的自由度与有限尺度 Casimir 能量。
+> 在空间维数 $d \ge 3$ 中，欧氏空间 ${\mathbb{R}}^d$ 的共形紧化的保向共形群是有限维李群 $\mathrm{SO}^+(d+1, 1)$；但在二维平面上，保角变换等价于全纯与反全纯映射，其局部无穷小生成元构成无限维 Witt 代数。量子化后，能动量张量的短距奇性迫使 Witt 代数产生唯一的非平凡中心扩张——Virasoro 代数，中心荷 $c$ 通过 Schwarzian 导数反常直接编码体系的自由度与有限尺度 Casimir 能量。
 >
 >   围绕这一核心机制，本章建立五条贯通线索：(1) 从二维局部共形几何、算符乘积展开（OPE）与 Ward 恒等式严格推导 Virasoro 代数与中心扩张唯一性；(2) 通过 Verma 模、Kac 行列式与奇异向量导出 Friedan–Qiu–Shenker 幺正最小模型分类及 Belavin–Polyakov–Zamolodchikov（BPZ）微分方程，解析求解二维临界 Ising 四点函数；(3) 借助环面配分函数的 $\mathrm{SL}_2({\mathbb{Z}})$ 模不变性阐明 Verlinde 融合公式、ADE 分类与边界 Cardy 条件；(4) 通过仿射 Kac–Moody 代数与 Sugawara 构造引入 Wess–Zumino–Witten（WZW）模型及平坦 Knizhnik–Zamolodchikov（KZ）联络；(5) 以形式分布微积分、Dong 引理、Borcherds 恒等式与 Zhu 代数严格公理化顶点算子代数（VOA），经模张量范畴衔卷一第 12 章与卷四第 14–15 章。
 
 ## 15.1 共形群、能动量张量与 Virasoro 代数
 
-在二维欧氏平面 ${\mathbb{R}}^2$ 上引入复坐标 $z \coloneqq x^1 + i x^2$、$\bar z \coloneqq x^1 - i x^2$ 及导数 $\partial \coloneqq \frac{1}{2}(\partial_1 - i\partial_2)$、$\bar\partial \coloneqq \frac{1}{2}(\partial_1 + i\partial_2)$，度规化为 $\mathrm{d} s^2 = \mathrm{d} z\,\mathrm{d}\bar z$。光滑变换 $(z, \bar z) \mapsto (w(z, \bar z), \bar w(z, \bar z))$ 保角当且仅当拉回度规正比于 $\mathrm{d} z\,\mathrm{d}\bar z$，即满足 Cauchy–Riemann 条件 $\bar\partial w = 0$（全纯）或 $\partial w = 0$（反全纯）。因此局部无穷小共形变换 $z \mapsto z + \varepsilon(z)$、$\bar z \mapsto \bar z + \bar\varepsilon(\bar z)$ 分裂为相互独立的全纯（手征）与反全纯（反手征）两支。
+在二维欧氏平面 ${\mathbb{R}}^2$ 上引入复坐标 $z \coloneqq x^1 + i x^2$、$\bar z \coloneqq x^1 - i x^2$ 及导数 $\partial \coloneqq \frac{1}{2}(\partial_1 - i\partial_2)$、$\bar\partial \coloneqq \frac{1}{2}(\partial_1 + i\partial_2)$，度规化为 $\mathrm{d} s^2 = \mathrm{d} z\,\mathrm{d}\bar z$。局部微分同胚 $(z, \bar z) \mapsto (w(z, \bar z), \bar w(z, \bar z))$ 保角当且仅当拉回度规正比于 $\mathrm{d} z\,\mathrm{d}\bar z$，即满足 Cauchy–Riemann 条件 $\bar\partial w = 0$（全纯）或 $\partial w = 0$（反全纯）。因此局部无穷小共形变换 $z \mapsto z + \varepsilon(z)$、$\bar z \mapsto \bar z + \bar\varepsilon(\bar z)$ 在复化后分裂为相互独立的全纯（手征）与反全纯（反手征）两支。
 
 将复平面紧化为 Riemann 球面 $\widehat{{\mathbb{C}}} = {\mathbb{C}} \cup \{\infty\}$。要求全纯映射 $w(z)$ 在 $\widehat{{\mathbb{C}}}$ 上全局双射，只能取分式线性变换
 
@@ -66,7 +66,7 @@ $$
 (m - 1)\,a(m + 1) = (m + 2)\,a(m).
 $$
 
-  对 $m \ge 2$ 归纳即得 $a(m) = \frac{(m+1)m(m-1)}{6}\,a(2) = \frac{m^3 - m}{6}\,a(2)$；由奇性与 $a(0) = a(\pm 1) = 0$，该式对一切 $m \in {\mathbb{Z}}$ 成立，故 $\omega = 2a(2)\,\omega_0$。最后检验 $\omega_0$ 非上边缘：若存在 $g \in \mathrm{Witt}^*$ 使 $\omega_0(x, y) = g([x, y])$，则 $0 = \omega_0(\ell_0, \ell_n) = -n g(\ell_n)$ 迫使 $g(\ell_n) = 0$（$n \neq 0$），再由 $0 = \omega_0(\ell_1, \ell_{-1}) = 2g(\ell_0)$ 得 $g \equiv 0$，与 $\omega_0(\ell_2, \ell_{-2}) = \frac{1}{2} \neq 0$ 矛盾。因此 $H^2(\mathrm{Witt}, {\mathbb{C}}) = {\mathbb{C}}[\omega_0] \cong {\mathbb{C}}$。 $\blacksquare$
+  对 $m \ge 2$ 归纳即得 $a(m) = \frac{(m+1)m(m-1)}{6}\,a(2) = \frac{m^3 - m}{6}\,a(2)$；由奇性与 $a(0) = a(\pm 1) = 0$，该式对一切 $m \in {\mathbb{Z}}$ 成立，故 $\omega = 2a(2)\,\omega_0$。反之，当 $m+n+k=0$ 时，把 $a(m)=m^3-m$ 代入 $(n-k)a(m)+(k-m)a(n)+(m-n)a(k)$ 得零，其余情形各项都为零，故 $\omega_0$ 确为上循环。最后检验 $\omega_0$ 非上边缘：若存在 $g \in \mathrm{Witt}^*$ 使 $\omega_0(x, y) = g([x, y])$，则 $0 = \omega_0(\ell_0, \ell_n) = -n g(\ell_n)$ 迫使 $g(\ell_n) = 0$（$n \neq 0$），再由 $0 = \omega_0(\ell_1, \ell_{-1}) = 2g(\ell_0)$ 得 $g \equiv 0$，与 $\omega_0(\ell_2, \ell_{-2}) = \frac{1}{2} \neq 0$ 矛盾。因此 $H^2(\mathrm{Witt}, {\mathbb{C}}) = {\mathbb{C}}[\omega_0] \cong {\mathbb{C}}$。 $\blacksquare$
 
 ### 15.1.2 径向量子化、算符乘积展开与 Schwarzian 反常
 
@@ -167,7 +167,7 @@ $$
 
 > [!WARNING] 常见误区：主场与准主场、局部与全局共形对称性
 > (1) 能动量张量 $T(z)$ 自身具有共形权 $(2, 0)$，由于 $\{z, w\} = 0$ 在 $\mathrm{PSL}_2({\mathbb{C}})$ 上成立，它是**准主场**；但当 $c \neq 0$ 时，式 (15.6) 的四阶极点表明 $L_2\ket{T} = \frac{c}{2}\ket{0} \neq 0$，故 $T(z)$ **不是**主场。仅凭全局 Möbius 变换无法探测中心荷 $c$。
->   (2) 全局 $\mathrm{PSL}_2({\mathbb{C}})$ 不变性唯一锁定准主场的二点与三点函数形式（见习题 15.1），却无法决定四点函数对 Möbius 交比 $\eta = \frac{z_{12}z_{34}}{z_{13}z_{24}}$ 的依赖；真正锁死四点函数的是下文无限维 Virasoro 奇异向量退耦方程。
+>   (2) 全局 $\mathrm{PSL}_2({\mathbb{C}})$ 不变性唯一锁定准主场的二点与三点函数形式（见习题 15.1），却无法决定四点函数对 Möbius 交比 $\eta = \frac{z_{12}z_{34}}{z_{13}z_{24}}$ 的依赖；若有退化场，可再用奇异向量退耦方程限制共形块，块的组合系数还须由单值性、OPE 等确定。
 >   (3) 算符乘积展开 $A(z)B(w)$ 隐含径向序 $|z| > |w|$；在对易子计算中交换 $A(z)$ 与 $B(w)$ 必须伴随围道方向翻转（即形式分布中的 $i_{z,w}$ 与 $i_{w,z}$ 区分），切忌把单域 Laurent 展开直接相减。
 
 ## 15.2 Verma 模、Kac 行列式与最小模型分类
@@ -205,7 +205,7 @@ $$
 > $$
 >
 >     其中常数 $K_N = \prod_{rs \le N}\bigl((2r)^s s!\bigr)^{p(N-rs) - p(N-r(s+1))} > 0$ 仅依赖于 $N$。
-> 2. **Friedan–Qiu–Shenker 幺正性定理**：不可约表示 $L(c, h)$ 是幺正的（Shapovalov 型在 $L(c, h)$ 上正定），仅当 $c \ge 1, h \ge 0$，或者 $c$ 属于离散**幺正最小模型系列**（unitary minimal series）
+> 2. **Friedan–Qiu–Shenker 幺正性定理**：不可约表示 $L(c, h)$ 是幺正的（对实参数，Shapovalov 矩阵所定义的厄米型在 $L(c, h)$ 上正定），仅当 $c \ge 1, h \ge 0$，或者 $c$ 属于离散**幺正最小模型系列**（unitary minimal series）
 >
 > $$
 > c_m = 1 - \frac{6}{m(m + 1)}, \qquad m = 2, 3, 4, \dots, \tag{15.13}
@@ -237,9 +237,9 @@ $$
 
   其中 $h_{1,2}(t) + h_{2,1}(t) = \frac{5 - c}{8}$、$h_{1,2}(t)h_{2,1}(t) = \frac{c}{16}$，精确验证 $K_2 = 32$ 与式 (15.12)。
 
-  一般地，考察 $\det G^{(N)}(c, h)$ 作为 $h$ 的多项式。每对角元 $\bra{h}L_{n_k}\cdots L_{n_1}L_{-n_1}\cdots L_{-n_k}\ket{h}$ 的最高次项来自逐对缩并 $L_{n_j} L_{-n_j} \mapsto 2n_j h$（含同指标重数阶乘），故 $\deg_h \det G^{(N)} = \sum_{rs \le N} p(N - rs)$ 且首项系数恰为 $K_N > 0$。另一方面，当 $h = h_{r,s}(t)$ 时，利用自由玻色 Fock 空间上的 Feigin–Fuchs 屏蔽算符可构造出位于第 $rs$ 级的非零奇异向量 $\ket{\chi_{r,s}}$；其后代在 $M(c, h)_N$ 中张成维数为 $p(N - rs)$ 的零空间，从而对一般 $t$ 迫使 $(h - h_{r,s}(t))^{p(N - rs)}$ 整除 $\det G^{(N)}(c, h)$（一阶退化由 $\partial_h G^{(N)}$ 在该零空间上的非退化性保证）。对比两端的次数与首项系数即得恒等式 (15.12)。
+  一般地，考察 $\det G^{(N)}(c, h)$ 作为 $h$ 的多项式。每对角元 $\bra{h}L_{n_k}\cdots L_{n_1}L_{-n_1}\cdots L_{-n_k}\ket{h}$ 的最高次项来自逐对缩并 $L_{n_j} L_{-n_j} \mapsto 2n_j h$（含同指标重数阶乘），故 $\deg_h \det G^{(N)} = \sum_{rs \le N} p(N - rs)$ 且首项系数恰为 $K_N > 0$。另一方面，当 $h = h_{r,s}(t)$ 时，利用自由玻色 Fock 空间上的 Feigin–Fuchs 屏蔽算符可构造出位于第 $rs$ 级的非零奇异向量 $\ket{\chi_{r,s}}$；其后代在 $M(c, h)_N$ 中张成维数为 $p(N - rs)$ 的零空间，从而对一般 $t$ 迫使 $(h - h_{r,s}(t))^{p(N - rs)}$ 整除 $\det G^{(N)}(c, h)$（将这些零向量扩充为基，则对应各列至少消去一次）。对比两端的次数与首项系数即得恒等式 (15.12)。
 
-  对于幺正性 (2)，$c < 0$ 时 $\bra{h}L_n L_{-n}\ket{h} = 2nh + \frac{c}{12}(n^3 - n)$ 对充分大 $n$ 为负，必非幺正；$c = 0$ 且 $h > 0$ 时，$L_{-2n}\ket{h}$ 与 $L_{-n}^2\ket{h}$ 的 Gram 行列式 $4n^3h^2(8h - 5n)$ 对充分大 $n$ 为负，亦非幺正；$0 < c < 1$ 时令 $t \in (1, \frac{3}{2})$ 连续变化，考察曲线族 $h = h_{r,s}(t)$ 在 $(c, h)$ 半平面中的相交格局：凡不落在离散交点 (15.13)–(15.14) 上的点，均存在某一层 $N$ 使 $\det G^{(N)}$ 改变符号而出现负范数态。反之，离散系列 (15.13) 的幺正性可由 Goddard–Kent–Olive（GKO）陪集构造（见习题 15.2）从仿射 $\widehat{{\mathfrak{su}}}(2)$ 幺正表示中直接实现。 $\blacksquare$
+  对于幺正性 (2)，$c < 0$ 时 $\bra{h}L_n L_{-n}\ket{h} = 2nh + \frac{c}{12}(n^3 - n)$ 对充分大 $n$ 为负，必非幺正；$c = 0$ 且 $h > 0$ 时，$L_{-2n}\ket{h}$ 与 $L_{-n}^2\ket{h}$ 的 Gram 行列式 $4n^3h^2(8h - 5n)$ 对充分大 $n$ 为负，亦非幺正；$0 < c < 1$ 时令 $t \in (1, \frac{3}{2})$ 连续变化，考察曲线族 $h = h_{r,s}(t)$ 在 $(c, h)$ 半平面中的相交格局：凡不落在离散交点 (15.13)–(15.14) 上的点，由 FQS 的符号分析可知某一层出现负范数态。落在退化曲线上的点还须去掉已知的零子模考察剩余型，例如 $h=0$ 时各正层的原行列式恒为零。反之，离散系列 (15.13) 的幺正性可由 Goddard–Kent–Olive（GKO）陪集构造（见习题 15.2）从仿射 $\widehat{{\mathfrak{su}}}(2)$ 幺正表示中直接实现。 $\blacksquare$
 
 更一般地，对任意互素整数 $p > p' \ge 2$，令 $t = p/p'$ 得中心荷 $c(p, p') = 1 - \frac{6(p - p')^2}{p p'}$，其对应的 Kac 权 $h_{r,s} = \frac{(p r - p' s)^2 - (p - p')^2}{4 p p'}$（$1 \le r \le p' - 1,\; 1 \le s \le p - 1$，且满足反射对称 $h_{r,s} = h_{p'-r, p-s}$）在 OPE 下封闭，构成有限个主场的**最小模型**（minimal model）$\mathcal{M}(p, p')$（共 $\frac{(p-1)(p'-1)}{2}$ 个独立主场）。幺正情形即 $p = m + 1, p' = m$；非幺正经典例子如描述 Yang–Lee 边缘奇性的 $\mathcal{M}(5, 2)$（$c = -\frac{22}{5}$，$h \in \{0, -\frac{1}{5}\}$）。
 
@@ -254,14 +254,14 @@ $$
 > \left[\frac{3}{2(2h + 1)}\,\partial_\eta^2 + \left(\frac{1}{\eta} + \frac{1}{\eta - 1}\right)\partial_\eta - \frac{h}{\eta^2(\eta - 1)^2}\right] g(\eta) = 0. \tag{15.15}
 > $$
 
-**证明.** 直接检验 $L_1\ket{\chi_2} = \bigl(3 - \frac{3}{2(2h+1)}\cdot 2(2h+1)\bigr)L_{-1}\ket{\phi} = 0$，且 $L_2\ket{\chi_2} = \bigl(4h + \frac{c}{2} - \frac{9h}{2h+1}\bigr)\ket{\phi} = 0$（恰对应 $\det G^{(2)} = 0$ 的非零根条件）。因此 $\ket{\chi_2}$ 为奇异向量，在不可约理论中有 $\langle (\mathcal{L}_{-2} - \frac{3}{2(2h+1)}\partial_{z_1}^2)\phi(z_1)\phi(z_2)\phi(z_3)\phi(z_4)\rangle = 0$。由式 (15.7) 对围道 $\oint_{z_1}\frac{\mathrm{d} z}{2\pi i}(z - z_1)^{-1}T(z)$ 变形包围 $z_2, z_3, z_4$，算得
+**证明.** 直接检验 $L_1\ket{\chi_2} = \bigl(3 - \frac{3}{2(2h+1)}\cdot 2(2h+1)\bigr)L_{-1}\ket{\phi} = 0$，且 $L_2\ket{\chi_2} = \bigl(4h + \frac{c}{2} - \frac{9h}{2h+1}\bigr)\ket{\phi} = 0$（恰对应 $16h^2+2(c-5)h+c=0$）。因此 $\ket{\chi_2}$ 为奇异向量，在不可约理论中有 $\langle (\mathcal{L}_{-2} - \frac{3}{2(2h+1)}\partial_{z_1}^2)\phi(z_1)\phi(z_2)\phi(z_3)\phi(z_4)\rangle = 0$。由式 (15.7) 对围道 $\oint_{z_1}\frac{\mathrm{d} z}{2\pi i}(z - z_1)^{-1}T(z)$ 变形包围 $z_2, z_3, z_4$，算得
 
 $$
 \bigl\langle (L_{-2}\phi)(z_1)\phi(z_2)\phi(z_3)\phi(z_4)\bigr\rangle
     = \sum_{j=2}^4 \left(\frac{h}{(z_j - z_1)^2} - \frac{\partial_{z_j}}{z_j - z_1}\right) G.
 $$
 
-  利用全局 Möbius Ward 恒等式 $\sum_{j=1}^4 z_j^k \partial_{z_j} G + h\sum_{j=1}^4 k z_j^{k-1} G = 0$（$k = 0, 1, 2$）消去 $\partial_{z_2}, \partial_{z_3}, \partial_{z_4}$，并由对称性取 $(z_1, z_2, z_3, z_4) = (\eta, 0, \infty, 1)$（此时 $\eta$ 即交比，且因四个场全同，互换 $z_3 \leftrightarrow z_4$ 不改变方程），取极限即化为式 (15.15)。 $\blacksquare$
+  利用全局 Möbius Ward 恒等式 $\sum_{j=1}^4 z_j^k \partial_{z_j} G + h\sum_{j=1}^4 k z_j^{k-1} G = 0$（$k = 0, 1, 2$）消去 $\partial_{z_2}, \partial_{z_3}, \partial_{z_4}$，并由全局共形协变性取 $(z_1, z_2, z_3, z_4) = (\eta, 0, \infty, 1)$（此时 $\eta$ 即交比），取极限即化为式 (15.15)。 $\blacksquare$
 
 #### 例 15.8（二维临界 Ising、三临界 Ising 与三态 Potts 模型）
 
@@ -311,7 +311,7 @@ $$
 
 其中 $\eta(\tau) \coloneqq q^{1/24}\prod_{n=1}^\infty (1 - q^n)$ 为 Dedekind $\eta$-函数。
 
-同一复环面 ${\mathbb{T}}^2_\tau$ 在不同格点基选择下等价于模群 $\mathrm{PSL}_2({\mathbb{Z}}) = \langle S, T \mid S^2 = (ST)^3 = 1\rangle$ 的作用，其中 $T : \tau \mapsto \tau + 1$、$S : \tau \mapsto -1/\tau$。有理共形场论（RCFT，指手征代数仅具备有限个不可约表示 $i \in \mathcal{I}$）的特征标向量在 $\mathrm{SL}_2({\mathbb{Z}})$ 下闭合变换：
+同一复环面 ${\mathbb{T}}^2_\tau$ 在不同格点基选择下等价于模群 $\mathrm{PSL}_2({\mathbb{Z}}) = \langle S, T \mid S^2 = (ST)^3 = 1\rangle$ 的作用，其中 $T : \tau \mapsto \tau + 1$、$S : \tau \mapsto -1/\tau$。有理共形场论（RCFT，此处取半单情形，手征代数只有有限个不可约表示 $i \in \mathcal{I}$）的特征标向量在 $\mathrm{SL}_2({\mathbb{Z}})$ 下闭合变换：
 
 $$
 \chi_i(\tau + 1) = \sum_{j \in \mathcal{I}} T_{ij}\,\chi_j(\tau), \qquad
@@ -325,13 +325,13 @@ S_{(r,s),(r',s')} = 2\sqrt{\frac{2}{p p'}}\,(-1)^{1 + rs' + r's}
   \sin\!\left(\frac{\pi p r r'}{p'}\right)\sin\!\left(\frac{\pi p' s s'}{p}\right). \tag{15.19}
 $$
 
-将手征与反手征部分拼合为环面配分函数 $Z(\tau, \bar\tau) = \sum_{i, j \in \mathcal{I}} M_{ij}\,\chi_i(\tau)\overline{\chi_j(\tau)}$（$M_{ij} \in {\mathbb{Z}}_{\ge 0}$，真空唯一性要求 $M_{00} = 1$）。物理上的模不变性 $Z(\tau+1, \bar\tau+1) = Z(-1/\tau, -1/\bar\tau) = Z(\tau, \bar\tau)$ 等价于矩阵对易条件
+将手征与反手征部分拼合为环面配分函数 $Z(\tau, \bar\tau) = \sum_{i, j \in \mathcal{I}} M_{ij}\,\chi_i(\tau)\overline{\chi_j(\tau)}$（$M_{ij} \in {\mathbb{Z}}_{\ge 0}$，真空唯一性要求 $M_{00} = 1$）。当各特征标线性无关时，配分函数的模不变性 $Z(\tau+1, \bar\tau+1) = Z(-1/\tau, -1/\bar\tau) = Z(\tau, \bar\tau)$ 等价于矩阵对易条件
 
 $$
 [M, T] = 0, \qquad [M, S] = 0. \tag{15.20}
 $$
 
-显然 $M = I$（对角不变量）与 $M = C$（电荷共轭不变量）恒满足式 (15.20)。对仿射 $\widehat{{\mathfrak{su}}}(2)_k$（Coxeter 数 $h^\vee_{\mathrm{ADE}} = k + 2$），**Cappelli–Itzykson–Zuber（CIZ）定理**给出了全部非负整数模不变量的完备 **ADE 分类**（呼应卷四第 4、13 章单链 Dynkin 图）：对角型 $A_{k+1}$（任意 $k \ge 1$）、轨形型 $D_{\frac{k}{2}+2}$（偶数 $k \ge 4$）以及三个例外不变量 $E_6$（$k = 10$）、$E_7$（$k = 16$）、$E_8$（$k = 28$）；最小模型 $\mathcal{M}(p, p')$ 的模不变量则由一对 ADE 图 $(G_{p'}, G_p)$ 分类，例如例 15.8 中的三态 Potts 模型（$p = 6, p' = 5$）对应非对角对 $(A_4, D_4)$。
+若特征标有线性关系，式 (15.20) 仍是充分条件，反向推导需保留扇区标记。显然 $M = I$（对角不变量）与 $M = C$（电荷共轭不变量）恒满足式 (15.20)。对仿射 $\widehat{{\mathfrak{su}}}(2)_k$（Coxeter 数 $h^\vee_{\mathrm{ADE}} = k + 2$），**Cappelli–Itzykson–Zuber（CIZ）定理**给出了全部非负整数模不变量的完备 **ADE 分类**（呼应卷四第 4、13 章单链 Dynkin 图）：对角型 $A_{k+1}$（任意 $k \ge 1$）、轨形型 $D_{\frac{k}{2}+2}$（偶数 $k \ge 4$）以及三个例外不变量 $E_6$（$k = 10$）、$E_7$（$k = 16$）、$E_8$（$k = 28$）；最小模型 $\mathcal{M}(p, p')$ 的模不变量则由一对 ADE 图 $(G_{p'}, G_p)$ 分类，例如例 15.8 中的三态 Potts 模型（$p = 6, p' = 5$）对应非对角对 $(A_4, D_4)$。
 
 ### 15.3.1 融合环、Verlinde 公式与边界 Cardy 条件
 
@@ -345,7 +345,7 @@ $$
 > $$
 > N_{ij}^k = \sum_{\ell \in \mathcal{I}} \frac{S_{i\ell}\,S_{j\ell}\,S_{k\ell}^*}{S_{0\ell}} \in {\mathbb{Z}}_{\ge 0}. \tag{15.21}
 > $$
-> 2. **边界 Cardy 条件**：在周长 $L$、长度 $\beta$ 的有限柱面上施加共形边界条件 $\alpha, \beta$，开弦通道配分函数 $Z_{\alpha\beta}(q) = \sum_{i \in \mathcal{I}} n_{\alpha\beta}^i \chi_i(q)$（$n_{\alpha\beta}^i \in {\mathbb{Z}}_{\ge 0}$）与闭弦通道 $\tilde Z_{\alpha\beta}(\tilde q) = \bra{\alpha}\tilde q^{L_0 - c/24}\ket{\beta}$ 通过 $S$ 变换联系。将边界态按 Ishibashi 态 $\ket{j}\!\rangle$ 展开为 $\ket{\alpha} = \sum_j \psi_{\alpha j}\ket{j}\!\rangle$，则必满足 **Cardy 条件**
+> 2. **边界 Cardy 条件**：在对角理论的有限柱面上施加保持手征代数的共形边界条件 $\alpha, \beta$，开弦通道配分函数 $Z_{\alpha\beta}(q) = \sum_{i \in \mathcal{I}} n_{\alpha\beta}^i \chi_i(q)$（$n_{\alpha\beta}^i \in {\mathbb{Z}}_{\ge 0}$）与闭弦通道 $\tilde Z_{\alpha\beta}(\tilde q) = \bra{\alpha}\tilde q^{L_0 - c/24}\ket{\beta}$ 通过 $S$ 变换联系。将边界态按 Ishibashi 态 $\ket{j}\!\rangle$ 展开为 $\ket{\alpha} = \sum_j \psi_{\alpha j}\ket{j}\!\rangle$，则必满足 **Cardy 条件**
 >
 > $$
 > n_{\alpha\beta}^i = \sum_{j \in \mathcal{I}} S_{ij}\,\psi_{\alpha j}^*\,\psi_{\beta j} \in {\mathbb{Z}}_{\ge 0}. \tag{15.22}
@@ -353,9 +353,9 @@ $$
 >
 >     对对角 RCFT（$M = I$），取 $\psi_{\tilde a, j} \coloneqq S_{aj}/\sqrt{S_{0j}}$ 定义 **Cardy 边界态** $\ket{\tilde a} \coloneqq \sum_j \frac{S_{aj}}{\sqrt{S_{0j}}}\ket{j}\!\rangle$，即满足 $n_{\tilde a \tilde b}^i = N_{a \bar b}^i$（实 $S$ 时为 $N_{ab}^i$）。
 
-**证明.** (1) 由于 $N_i$ 为两两对易的正规矩阵（$N_i^\dagger = N_{\bar i}$），存在共同幺正矩阵 $U$ 将所有 $N_i$ 对角化：$(U^\dagger N_i U)_{\ell m} = \lambda_i^{(\ell)}\delta_{\ell m}$。在环面共形块空间上，绕 $A$-周期与 $B$-周期插入 Wilson 圈算符（单值操作）$\Phi_i^{(A)}, \Phi_i^{(B)}$ 分别由特征标融合与模 $S$-共轭联系：$\Phi_i^{(A)} = S\,\Phi_i^{(B)} S^{-1}$。已知 $\Phi_i^{(A)}$ 在特征标基 $\{\chi_\ell\}$ 上为对角矩阵，而 $\Phi_i^{(B)}$ 即融合矩阵 $N_i$（因 $B$-周期插入对应环面单点块的融合），故 $U = S$ 同时对角化一切 $N_i$，即 $\sum_k N_{ij}^k S_{k\ell} = \lambda_i^{(\ell)} S_{j\ell}$。取 $j = 0$，由 $N_{i0}^k = \delta_i^k$ 得 $S_{i\ell} = \lambda_i^{(\ell)} S_{0\ell}$，即 $\lambda_i^{(\ell)} = S_{i\ell}/S_{0\ell}$。右乘 $S^\dagger$（利用 $\sum_\ell S_{k\ell} S_{m\ell}^* = \delta_{km}$）即得式 (15.21)。
+**证明.** (1) 由于 $N_i$ 为两两对易的正规矩阵（$N_i^\dagger = N_{\bar i}$），存在共同幺正矩阵 $U$ 将所有 $N_i$ 对角化：$(U^\dagger N_i U)_{\ell m} = \lambda_i^{(\ell)}\delta_{\ell m}$。在环面共形块空间上，绕 $A$-周期与 $B$-周期插入 Wilson 圈算符（单值操作）$\Phi_i^{(A)}, \Phi_i^{(B)}$ 分别由特征标融合与模 $S$-共轭联系：$\Phi_i^{(B)} = S\,\Phi_i^{(A)} S^{-1}$。已知 $\Phi_i^{(A)}$ 在扇区基 $\{\chi_\ell\}$ 上为对角矩阵，而 $\Phi_i^{(B)}$ 即融合矩阵 $N_i$（因 $B$-周期插入对应环面单点块的融合），故 $U = S$ 同时对角化一切 $N_i$，即 $\sum_k N_{ij}^k S_{k\ell} = \lambda_i^{(\ell)} S_{j\ell}$。取 $j = 0$，由 $N_{i0}^k = \delta_i^k$ 得 $S_{i\ell} = \lambda_i^{(\ell)} S_{0\ell}$，即 $\lambda_i^{(\ell)} = S_{i\ell}/S_{0\ell}$。右乘 $S^\dagger$（利用 $\sum_\ell S_{k\ell} S_{m\ell}^* = \delta_{km}$）即得式 (15.21)。
 
-  (2) 共形边界条件要求边界上 $T = \bar T$，在闭弦通道化为黏合条件 $(L_n - \bar L_{-n})\ket{\alpha} = 0$（$\forall n \in {\mathbb{Z}}$）。每个对角扇区 $L(c, h_j) \otimes \overline{L(c, h_j)}$ 内存在唯一的规范正交解——**Ishibashi 态** $\ket{j}\!\rangle \coloneqq \sum_m \ket{j; m}\otimes \overline{\ket{j; m}}$，满足 $\langle\!\bra{j}\tilde q^{L_0 - c/24}\ket{k}\!\rangle = \delta_{jk}\,\chi_j(\tilde q)$（其中 $\tilde q = e^{-2\pi i/\tau}$）。将 $\ket{\alpha} = \sum_j \psi_{\alpha j}\ket{j}\!\rangle$ 代入闭弦振幅得 $\tilde Z_{\alpha\beta}(\tilde q) = \sum_j \psi_{\alpha j}^*\psi_{\beta j}\,\chi_j(\tilde q)$。施以模 $S$ 变换 $\chi_j(\tilde q) = \sum_i S_{ji}\chi_i(q)$（$S^T = S$）并与开弦谱 $Z_{\alpha\beta}(q) = \sum_i n_{\alpha\beta}^i \chi_i(q)$ 逐项比较线性无关特征标系数，即得 Cardy 条件 (15.22)。将 Cardy 态系数 $\psi_{\tilde a, j} = S_{aj}/\sqrt{S_{0j}}$ 代入式 (15.22)，借助 $S_{aj}^* = S_{\bar a j}$ 及式 (15.21) 立即验证
+  (2) 共形边界条件要求边界上 $T = \bar T$，在闭弦通道化为黏合条件 $(L_n - \bar L_{-n})\ket{\alpha} = 0$（$\forall n \in {\mathbb{Z}}$）。在每个不可约对角扇区的分次完备化中，全手征代数的黏合条件有唯一到常数倍的形式解——**Ishibashi 态** $\ket{j}\!\rangle \coloneqq \sum_m \ket{j; m}\otimes \overline{\ket{j; m}}$，满足 $\langle\!\bra{j}\tilde q^{L_0 - c/24}\ket{k}\!\rangle = \delta_{jk}\,\chi_j(\tilde q)$（其中 $\tilde q = e^{-2\pi i/\tau}$）。将 $\ket{\alpha} = \sum_j \psi_{\alpha j}\ket{j}\!\rangle$ 代入闭弦振幅得 $\tilde Z_{\alpha\beta}(\tilde q) = \sum_j \psi_{\alpha j}^*\psi_{\beta j}\,\chi_j(\tilde q)$。施以模 $S$ 变换 $\chi_j(\tilde q) = \sum_i S_{ji}\chi_i(q)$（$S^T = S$）并与开弦谱 $Z_{\alpha\beta}(q) = \sum_i n_{\alpha\beta}^i \chi_i(q)$ 按扇区比较系数，即得 Cardy 条件 (15.22)。将 Cardy 态系数 $\psi_{\tilde a, j} = S_{aj}/\sqrt{S_{0j}}$ 代入式 (15.22)，借助 $S_{aj}^* = S_{\bar a j}$ 及式 (15.21) 立即验证
 
 $$
 n_{\tilde a \tilde b}^i = \sum_j \frac{S_{ij} S_{aj}^* S_{bj}}{S_{0j}} = N_{i b}^a = N_{\bar a b}^{\bar i} = N_{a \bar b}^i \in {\mathbb{Z}}_{\ge 0}.
@@ -375,7 +375,7 @@ $$
 
 ## 15.4 仿射 Kac–Moody 代数与 WZW 模型
 
-若二维共形场论在 Virasoro 对称性之外还享有紧李群 $G$ 的局部手征规范流对称性，便得到**Wess–Zumino–Witten（WZW）模型**。其对称代数是有限维单李代数 ${\mathfrak{g}} = \operatorname{Lie}(G)_{\mathbb{C}}$ 的仿射中心扩张（衔卷四第 14 章）。
+具有紧单李群 $G$ 的手征流对称性的一个典型例子是**Wess–Zumino–Witten（WZW）模型**。其对称代数是有限维单李代数 ${\mathfrak{g}} = \operatorname{Lie}(G)_{\mathbb{C}}$ 的仿射中心扩张（衔卷四第 14 章）。
 
 > [!NOTE] 定义 15.10（仿射 Kac–Moody 代数与手征流 OPE）
 > 设 ${\mathfrak{g}}$ 为有限维复单李代数，配归一化不变对称双线性型 $(\cdot \mid \cdot)$（长根满足 $(\theta\mid\theta) = 2$），记对偶 Coxeter 数为 $h^\vee$。选定基 $\{t^a\}$ 与对偶基 $\{t_a\}$（满足 $(t^a\mid t_b) = \delta^a_b$，度规 $\kappa^{ab} \coloneqq (t^a\mid t^b)$，结构常数 $[t^a, t^b] = f^{ab}{}_c t^c$），使伴随 Casimir 算子满足 $\sum_a \operatorname{ad}(t^a)\operatorname{ad}(t_a) = 2h^\vee\,\mathrm{id}_{\mathfrak{g}}$。非扭**仿射 Kac–Moody 代数**（affine Kac–Moody algebra）$\widehat{{\mathfrak{g}}} \coloneqq {\mathfrak{g}} \otimes {\mathbb{C}}[t, t^{-1}] \oplus {\mathbb{C}} K$（记 $J_m^a \coloneqq t^a \otimes t^m$）由以下对易关系定义：
@@ -444,7 +444,7 @@ $$
 
   在括号内，中心项因子 $\sum_a ([t_a, t^b]\mid t^a) = -\operatorname{Tr}(\operatorname{ad} t^b) = 0$（${\mathfrak{g}}$ 单）；李括号项恰为 $\sum_a [[t_a, t^b], t^a]_{m+r} = -\sum_a \operatorname{ad}(t^a)\operatorname{ad}(t_a)(t^b)_{m+r} = -2h^\vee J_{m+r}^b$。共 $r$ 项相加得 $-2h^\vee r J_{m+r}^b$。合并中心项即得 $[S_m, J_r^b] = -2(k+h^\vee)r J_{m+r}^b$。当 $r \le 0$ 时同理伸缩（求和区间改为 $r \le n \le -1$）得同一公式，除以 $2(k+h^\vee)$ 即证 $[L_m^{\mathrm{Sug}}, J_r^b] = -r J_{m+r}^b$。
 
-  (2) 重复利用 (1) 计算 $[L_m^{\mathrm{Sug}}, S_n]$，通过与上面相同的有限区间重排立得 $[L_m^{\mathrm{Sug}}, L_n^{\mathrm{Sug}}] = (m - n)L_{m+n}^{\mathrm{Sug}} + \alpha(m)\delta_{m+n,0}$；由定理 15.1，$\alpha(m)$ 是 $m^3 - m$ 与 $m$ 的线性组合。取真空态 $\ket{0}$（$J_r^a\ket{0} = 0,\; r \ge 0$），则 $L_m^{\mathrm{Sug}}\ket{0} = 0$（$m \ge -1$），故 $\alpha(1) = 0$，即 $\alpha(m) = \frac{c}{12}(m^3 - m)$；又 $L_{-2}^{\mathrm{Sug}}\ket{0} = \frac{1}{2(k+h^\vee)}\sum_a J_{-1}^a J_{a,-1}\ket{0}$。因而
+  (2) 重复利用 (1) 计算 $[L_m^{\mathrm{Sug}}, S_n]$，通过与上面相同的有限区间重排立得 $[L_m^{\mathrm{Sug}}, L_n^{\mathrm{Sug}}] = (m - n)L_{m+n}^{\mathrm{Sug}} + \alpha(m)\delta_{m+n,0}$；由定理 15.1，$\alpha(m)$ 是 $m^3 - m$ 与 $m$ 的线性组合。此处重排产生的常数只来自流的中心项，与具体模无关，故可在真空模上计算。取真空态 $\ket{0}$（$J_r^a\ket{0} = 0,\; r \ge 0$），则 $L_m^{\mathrm{Sug}}\ket{0} = 0$（$m \ge -1$），故 $\alpha(1) = 0$，即 $\alpha(m) = \frac{c}{12}(m^3 - m)$；又 $L_{-2}^{\mathrm{Sug}}\ket{0} = \frac{1}{2(k+h^\vee)}\sum_a J_{-1}^a J_{a,-1}\ket{0}$。因而
 
 $$
 \begin{aligned}
@@ -474,7 +474,7 @@ $$
 >
 >   在构型空间 $\operatorname{Conf}_n({\mathbb{C}}) \coloneqq \{(z_1, \dots, z_n) \in {\mathbb{C}}^n : z_i \neq z_j\}$ 上，KZ 联络 $1$-形式 $\mathcal{A} \coloneqq \kappa^{-1}\sum_{1 \le i < j \le n} \Omega_{ij}\,\mathrm{d}\ln(z_i - z_j)$（$\kappa \coloneqq k + h^\vee$）严格平坦：$\mathrm{d}\mathcal{A} - \mathcal{A}\wedge\mathcal{A} = 0$。
 
-**证明.** 由一级退耦条件与流 Ward 恒等式 $\langle J^a(z)\Phi_1(z_1)\cdots \Phi_n(z_n)\rangle = \sum_{j=1}^n \frac{t^{a,(j)}}{z - z_j}\Psi$，对 $z$ 绕 $z_i$ 提取 $(z - z_i)^{-1}$ 留数即得 $J_{-1}^{a,(i)}\Psi = -\sum_{j \neq i}\frac{t^{a,(j)}}{z_j - z_i}\Psi = \sum_{j \neq i}\frac{t^{a,(j)}}{z_i - z_j}\Psi$，结合 $L_{-1}\Phi_i = \partial_{z_i}\Phi_i$ 即得式 (15.27)。
+**证明.** 由一级退耦条件与流 Ward 恒等式 $\langle J^a(z)\Phi_1(z_1)\cdots \Phi_n(z_n)\rangle = \sum_{j=1}^n \frac{t^{a,(j)}}{z - z_j}\Psi$，两边乘以 $(z-z_i)^{-1}$ 再对 $z$ 绕 $z_i$ 取留数即得 $J_{-1}^{a,(i)}\Psi = -\sum_{j \neq i}\frac{t^{a,(j)}}{z_j - z_i}\Psi = \sum_{j \neq i}\frac{t^{a,(j)}}{z_i - z_j}\Psi$，结合 $L_{-1}\Phi_i = \partial_{z_i}\Phi_i$ 即得式 (15.27)。
 
   检验联络平坦性：显然 $\mathrm{d}\mathcal{A} = 0$。记 $\omega_{ij} \coloneqq \mathrm{d}\ln(z_i - z_j)$，展开
 
@@ -491,7 +491,7 @@ $$
 
   其中圆括号恒为零来自 Arnold 恒等式 $\frac{1}{z_{ij}z_{jk}} + \frac{1}{z_{jk}z_{ki}} + \frac{1}{z_{ki}z_{ij}} = 0$。故 $\mathcal{A}\wedge\mathcal{A} = 0$，KZ 联络严格平坦。 $\blacksquare$
 
-由于平坦联络的平行移动仅依赖路径同伦类，KZ 方程的解空间天然承载基本群 $\pi_1(\operatorname{Conf}_n({\mathbb{C}}) / S_n) = B_n$（Artin 辫群）的**单值表示**（monodromy representation）。**Drinfeld–Kohno 定理**断言：该单值表示等价于卷四第 15 章量子群 $U_q({\mathfrak{g}})$ 在参数 $q = \exp\!\bigl(\frac{i\pi}{k + h^\vee}\bigr)$ 处的普适 $R$-矩阵辫表示；当 $k \in {\mathbb{Z}}_{\ge 0}$ 为正整数水平时，它进一步与第 18 章三维 Chern–Simons 拓扑场论在带孔曲面上的共形块丛严格吻合（并退化为第 3 章 Gaudin 可积模型）。
+平坦联络的平行移动仅依赖路径同伦类。故有序构型空间上的 KZ 方程给出纯辫群 $\pi_1(\operatorname{Conf}_n({\mathbb{C}}))$ 的**单值表示**（monodromy representation）。当各 $R_i$ 相同，借助置换张量因子可降到无序构型空间，得到 Artin 辫群 $\pi_1(\operatorname{Conf}_n({\mathbb{C}})/S_n)=B_n$ 的表示。**Drinfeld–Kohno 定理**在形式参数下将其与量子群的 $R$-矩阵辫表示联系起来（单链型常取 $q=\exp(i\pi/(k+h^\vee))$）。正整数水平的 WZW 共形块对应第 18 章的 Chern–Simons 理论，此时量子群一侧须作单位根处的相应截断。KZ 方程右侧的 $\sum_{j\ne i}\Omega_{ij}/(z_i-z_j)$ 本身就是 Gaudin 哈密顿量。
 
 ## 15.5 顶点算子代数（VOA）公理化与模张量范畴
 
@@ -558,23 +558,23 @@ $$
 
   （因 $F(z, w)v \in V[[z, w]][z^{-1}, w^{-1}]$，在 $z = w$ 处求导赋值合法）。
 
-  (2) 取足够大的正整数 $N$ 使三对场 $(a, b), (a, c), (b, c)$ 均以指数 $N$ 满足局域性，且 $k \coloneqq N - 1 - n \ge 0$。令 $M \coloneqq 2N + k$。由式 (15.31) 与 Leibniz 律展开：
+  (2) 取正整数 $N$ 使三对场均以指数 $N$ 满足局域性，且 $k=N-1-n\ge0$。令 $F=(z_1-z_2)^N a(z_1)b(z_2)$，由 $c$ 分别与 $a,b$ 的局域性，
 
 $$
-\begin{aligned}
-&(z_2 - z_3)^{2N+k}\bigl(a(z_2)_{(N-k-1)}b(z_2)\bigr)c(z_3) \\
-    &\quad= (z_2 - z_3)^{2N+k} \sum_{i=0}^k \binom{N}{i}
-      \left.(z_1 - z_2)^{N-i}\frac{\partial_{z_1}^{k-i}a(z_1)}{(k-i)!}\,b(z_2)c(z_3)\right|_{z_1 = z_2} \\
-    &\quad= \sum_{i=0}^k \binom{N}{i}
-      \left.(z_2 - z_3)^N (z_1 - z_3)^{N+k}(z_1 - z_2)^{N-i}\frac{\partial_{z_1}^{k-i}a(z_1)}{(k-i)!}\,b(z_2)c(z_3)\right|_{z_1 = z_2}.
-\end{aligned}
+(z_1-z_3)^N(z_2-z_3)^N [F,c(z_3)]=0.
 $$
 
-  在最后一行中，$(z_2 - z_3)^N$ 允许先将 $c(z_3)$ 越过 $b(z_2)$ 移至其左侧；再对 $(z_1 - z_3)^N a(z_1)c(z_3) = (z_1 - z_3)^N c(z_3)a(z_1)$ 求导 $(k-i)$ 次并乘以 $(z_1 - z_3)^{k-i}$ 易知 $\partial_{z_1}^{k-i}a(z_1)$ 与 $c(z_3)$ 以指数 $N + k - i \le N + k$ 局域，故 $(z_1 - z_3)^{N+k}$ 允许继续把 $c(z_3)$ 越过 $\partial_{z_1}^{k-i}a(z_1)$ 移至最左侧。回代 $z_1 = z_2$ 即得 $(z_2 - z_3)^{2N+k} c(z_3)\bigl(a(z_2)_{(N-k-1)}b(z_2)\bigr)$，证毕。 $\blacksquare$
+  对 $z_1$ 求导并用归纳法即得
+
+$$
+(z_1-z_3)^{N+k}(z_2-z_3)^N [\partial_{z_1}^k F,c(z_3)]=0.
+$$
+
+  事实上每多求一次导数，再乘一个 $z_1-z_3$，落在多项式因子上的导数项就由上一步消去。现在整体令 $z_1=z_2$ 并除以 $k!$，由式 (15.31) 即得局域性指数上界 $2N+k$。 $\blacksquare$
 
 ### 15.5.2 Borcherds 恒等式、典型 VOA 与模张量范畴
 
-由 Dong 引理与态–场对应唯一性可证**$n$ 次乘积恒等式** $Y(a_{(n)}b, w) = Y(a, w)_{(n)}Y(b, w)$，由此立即导出 Borcherds（又称 Jacobi）主恒等式，它与真空公理合起来等价于顶点代数的全部公理。
+由 Dong 引理与态–场对应唯一性可证**$n$ 次乘积恒等式** $Y(a_{(n)}b, w) = Y(a, w)_{(n)}Y(b, w)$，由此立即导出 Borcherds（又称 Jacobi）主恒等式，它与真空公理合起来（取 $Ta=a_{(-2)}\ket{0}$）等价于顶点代数的全部公理。
 
 > [!IMPORTANT] 定理 15.15（Borcherds / Jacobi 恒等式）
 > 在任意顶点代数 $V$ 中，对所有 $a, b \in V$ 与 $n \in {\mathbb{Z}}$，成立形式分布型 **Borcherds 恒等式**：
@@ -625,11 +625,11 @@ $$
 >
 >
 > 1. **Zhu 定理**：$J(V)$ 是 $(V, *)$ 的双边理想，商空间 $A(V) \coloneqq V / J(V)$ 构成以 $[\ket{0}]$ 为单位元的结合代数，称为 **Zhu 代数**（Zhu algebra）；对应 $M \mapsto M_{\mathrm{top}}$ 诱导不可约正能 $V$-模等价类与不可约 $A(V)$-模等价类之间的双射。
-> 2. **模张量范畴定理（Huang–Lepowsky–Zhang / Huang）**：若单 VOA $V$ 是有理的（所有可容许模完全可约）、$C_2$-余有限的（$\dim V / \operatorname{span}\{a_{(-2)}b\} < \infty$）且自反步（$V \cong V'$），则 $V$-模范畴 $\operatorname{Rep}(V)$ 构成一个**模张量范畴**（modular tensor category，简称 MTC）：张量积由交织算符定义，辫同构来自关联函数沿 $\operatorname{Conf}_2({\mathbb{C}})$ 的解析延拓单值，扭转自同构为 $\theta_M = e^{2\pi i L_0}$，且范畴 $S$-矩阵与字符模 $S$-矩阵严格一致。
+> 2. **模张量范畴定理（Huang–Lepowsky–Zhang / Huang）**：若单 VOA $V$ 是有理的（所有可容许模完全可约）、$C_2$-余有限的（$\dim V / \operatorname{span}\{a_{(-2)}b\} < \infty$）且与其反变对偶模同构（$V \cong V'$），则 $V$-模范畴 $\operatorname{Rep}(V)$ 构成一个**模张量范畴**（modular tensor category，简称 MTC）：张量积由交织算符定义，辫同构来自关联函数沿 $\operatorname{Conf}_2({\mathbb{C}})$ 的解析延拓单值，扭转自同构为 $\theta_M = e^{2\pi i L_0}$，且适当归一化的范畴 $S$-矩阵与字符模 $S$-矩阵严格一致。
 
-上述二维共形场论、VOA 表示论、量子群与三维拓扑场论之间的结构映射可汇总为如下交换图示：
+上述二维共形场论、VOA 表示论、量子群与三维拓扑场论之间的结构映射可汇总为如下关系图：
 
-![矢量示意图](./figures/tikz-c235ab9af2.svg)
+![矢量示意图](./figures/tikz-76c3e3f84d.svg)
 
 ### Virasoro Kac 行列式、奇异向量与 Ising 融合规则符号核验
 
@@ -734,10 +734,10 @@ print("Ising S^2=I, (ST)^3=I and Verlinde fusion ring verified")
 
 > [!NOTE] 多维视角贯通：临界现象、量子可积性、辫范畴与拓扑场论
 > 将二维 CFT 与 VOA 置于数学物理全图谱中，可见四重深层交汇：
->   (1) **统计力学重整化群固定点**（衔接第 12 章与第 3 章）：二维临界格点模型（Ising、Potts、六顶点与 Heisenberg 自旋链）在连续极限下流向共形固定点，其普适临界指数与有限尺度 Casimir 振幅 $-\frac{\pi c}{6L}$ 分别锁定于 Kac 表权值与 Virasoro 中心荷；
+>   (1) **统计力学重整化群固定点**（衔接第 12 章与第 3 章）：二维临界格点模型（Ising、Potts、六顶点与 Heisenberg 自旋链）在连续极限下流向共形固定点，其普适临界指数与有限尺度 Casimir 振幅 $-\frac{\pi c}{6L}$ 分别由共形权（最小模型中取自 Kac 表）与 Virasoro 中心荷控制；
 >   (2) **无限维李代数与量子群**（衔接卷四第 14–15 章）：仿射 Kac–Moody 代数经 Sugawara 嵌入与 GKO 陪集构造给出幺正最小模型与 WZW 理论，而 KZ 平坦联络的单值表示经 Drinfeld–Kohno 定理严格等价于量子群 $U_q({\mathfrak{g}})$ 的 $R$-矩阵表示；
 >   (3) **模张量范畴与三维拓扑场论**（衔接卷一第 12 章与第 18 章）：有理 $C_2$-余有限 VOA 的模范畴构成模张量范畴，使得二维手征 WZW 共形块与三维 Chern–Simons 规范理论的体–边对应成为同一 MTC 数据的两个投影；
->   (4) **数论与模形式**（衔接卷六）：环面特征标的 $\mathrm{SL}_2({\mathbb{Z}})$ 模不变性、偶幺模格 VOA 与魔群 Moonshine 模 $V^\natural$ 将有限单群、模函数 $j(\tau)$ 与量子场论配分函数编织在同一代数结构之中。
+>   (4) **数论与模形式**（衔接卷六）：环面特征标的 $\mathrm{SL}_2({\mathbb{Z}})$ 模变换律、偶幺模格 VOA 与魔群 Moonshine 模 $V^\natural$ 将有限单群、模函数 $j(\tau)$ 与量子场论配分函数编织在同一代数结构之中。
 
 ## 本章习题
 
@@ -751,6 +751,6 @@ $$
   其中 $z_{ij} \coloneqq z_i - z_j$，并说明四点函数为何仅能约化为 Möbius 不变量交比 $\eta = \frac{z_{12}z_{34}}{z_{13}z_{24}}$ 的待定函数。
 2. **15.2** **[基础]**  对仿射代数 $\widehat{{\mathfrak{su}}}(2)_k$（$\dim{\mathfrak{su}}(2) = 3$，$h^\vee = 2$，自旋 $j \in \{0, \frac{1}{2}, \dots, \frac{k}{2}\}$ 表示的归一化 Casimir 特征值 $C_2(j) = 2j(j+1)$），显式核验 Sugawara 中心荷 $c(k) = \frac{3k}{k+2}$ 与主场共形权 $h_j = \frac{j(j+1)}{k+2}$；验证 $k = 1$ 时 $c = 1$、$h_{1/2} = \frac{1}{4}$；进一步计算 GKO 对角陪集 $\widehat{{\mathfrak{su}}}(2)_k \oplus \widehat{{\mathfrak{su}}}(2)_1 / \widehat{{\mathfrak{su}}}(2)_{k+1}$ 的中心荷 $c_{\mathrm{coset}}(k) \coloneqq c(k) + c(1) - c(k+1)$，证明它恰给出幺正最小模型中心荷 $c_m = 1 - \frac{6}{m(m+1)}$（$m = k + 2$）。
 3. **15.3** **[进阶]**  对任意 $(c, h)$，完整计算 $2$ 级 Virasoro Gram 矩阵 $G^{(2)}(c, h)$ 与行列式 $\det G^{(2)}(c, h)$；取 $c = \frac{1}{2}$，求出存在 $1$ 级或 $2$ 级奇异向量的全部 $h$ 值 $h \in \{0, \frac{1}{2}, \frac{1}{16}\}$，显式写出 $h = \frac{1}{2}$ 与 $h = \frac{1}{16}$ 的 $2$ 级奇异向量并逐一核验其被 $L_1, L_2$ 湮灭；再由命题 15.7 验证 $f_\pm(\eta) = \sqrt{1 \pm \sqrt{1 - \eta}}$ 精确满足临界 Ising 四点超几何方程。
-4. **15.4** **[进阶]**  设量子场 $a(z), b(z), c(z)$ 两两满足同阶局域性 $(z - w)^N[u(z), v(w)] = 0$（$N \in {\mathbb{Z}}_{\ge 1}$）。运用形式分布的正则序乘积公式 (15.29)（$n = -1$）、Bakalov 公式与 Dong 引理证明：正规序乘积 $:a(z)b(z):$ 与 $c(z)$ 亦满足局域性，且显式导出一般情形的指数上界 $M = 3N$；进一步证明，若 $[a(z), b(w)]$ 为标量中心分布（例如自由玻色或自由费米子流），该局域指数上界可严格压缩至 $M = 2N$。
+4. **15.4** **[进阶]**  设量子场 $a(z), b(z), c(z)$ 两两满足同阶局域性 $(z - w)^N[u(z), v(w)] = 0$（$N \in {\mathbb{Z}}_{\ge 1}$）。运用形式分布的正则序乘积公式 (15.29)（$n = -1$）、Bakalov 公式与 Dong 引理证明：正规序乘积 $:a(z)b(z):$ 与 $c(z)$ 亦满足局域性，且显式导出一般情形的指数上界 $M = 3N$；进一步证明，若 $[a(z), b(w)]$ 为标量中心分布（例如自由玻色流），该局域指数上界可严格压缩至 $M = 2N$。
 5. **15.5** **[挑战]**  对二维临界 Ising 模型（$c = \frac{1}{2}$），利用 Dedekind $\eta$-函数与 Jacobi $\theta$-函数 $\theta_2(\tau) = \sum_{n \in {\mathbb{Z}}} e^{i\pi\tau(n+1/2)^2}$、$\theta_3(\tau) = \sum_{n \in {\mathbb{Z}}} e^{i\pi\tau n^2}$、$\theta_4(\tau) = \sum_{n \in {\mathbb{Z}}} (-1)^n e^{i\pi\tau n^2}$，结合无穷乘积恒等式写出三个特征标 $\chi_0(\tau) = \frac{1}{2}\bigl(\sqrt{\theta_3/\eta} + \sqrt{\theta_4/\eta}\bigr)$、$\chi_{1/2}(\tau) = \frac{1}{2}\bigl(\sqrt{\theta_3/\eta} - \sqrt{\theta_4/\eta}\bigr)$、$\chi_{1/16}(\tau) = \sqrt{\theta_2/(2\eta)}$；显式推导三者在 $T : \tau \mapsto \tau + 1$ 与 $S : \tau \mapsto -1/\tau$ 下的线性变换矩阵 $T_{\mathrm{Ising}}, S_{\mathrm{Ising}}$，进而严格证明对角环面配分函数 $Z_{\mathrm{Ising}}(\tau, \bar\tau) = |\chi_0|^2 + |\chi_{1/2}|^2 + |\chi_{1/16}|^2$ 严格 $\mathrm{SL}_2({\mathbb{Z}})$-不变。
 6. **15.6** **[编程]**  编写自包含 Python（NumPy）程序，对任意整数 $m \ge 3$ 的幺正最小模型 $\mathcal{M}(m+1, m)$ 自动生成去重 Kac 表主场的共形权 $h_{r,s}^{(m)}$、精确模 $S$-矩阵（式 (15.19)）与对角 $T$-矩阵；对 $m = 3, 4, 5, 6$ 全面检验 $S = S^T$、$S^2 = I$、$(ST)^3 = I$，验证通过 Verlinde 公式 (15.21) 生成的全部融合系数 $N_{ij}^k$ 皆为非负整数且满足结合律 $N_i N_j = \sum_k N_{ij}^k N_k$，并输出三临界 Ising（$m = 4$）与 $m = 5$ 最小模型的关键融合规则。

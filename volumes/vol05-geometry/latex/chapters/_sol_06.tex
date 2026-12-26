@@ -100,7 +100,7 @@ R_{\mu\nu} = 8\pi G T_{\mu\nu} + \frac{1}{2}(4\Lambda - 8\pi G T) g_{\mu\nu} - \
 \nabla v = \frac{1}{2}(x - \nabla f) v \implies |\nabla v|^2\,\dd\mu
 = \left(\frac{|x|^2}{4} - \frac{x \cdot \nabla f}{2} + \frac{|\nabla f|^2}{4}\right) u\,\dd x.
 \]
-由 Cauchy--Schwarz 不等式有 $|x \cdot \nabla f|\,u \le \frac{1}{2}(|x|^2 + |\nabla f|^2)u \in L^1(\R^n)$，故上式三项均绝对可积且 $|\nabla v| \in L^2(\R^n, \dd\mu)$。为严格处理交叉项的分部积分，任取径向光滑截断函数 $\chi \in C_c^\infty(\R^n)$ 满足 $0 \le \chi \le 1$、在 $B_1(0)$ 上 $\chi \equiv 1$ 且支集含于 $B_2(0)$，置 $\chi_R(x) \coloneqq \chi(x/R)$。在紧支集上分部积分得
+由 Cauchy--Schwarz 不等式有 $|x \cdot \nabla f|\,u \le \frac{1}{2}(|x|^2 + |\nabla f|^2)u \in L^1(\R^n)$，故上式三项均绝对可积且 $|\nabla v| \in L^2(\R^n, \dd\mu)$。为严格处理交叉项的分部积分，取沿径向单调不增的光滑截断函数 $\chi \in C_c^\infty(\R^n)$ 满足 $0 \le \chi \le 1$、在 $B_1(0)$ 上 $\chi \equiv 1$ 且支集含于 $B_2(0)$，置 $\chi_R(x) \coloneqq \chi(x/R)$。在紧支集上分部积分得
 \[
 -\frac{1}{2}\int_{\R^n} \chi_R(x \cdot \nabla f) u\,\dd x
 = \frac{1}{2}\int_{\R^n} \chi_R (x \cdot \nabla u)\,\dd x
@@ -124,7 +124,7 @@ R_{\mu\nu} = 8\pi G T_{\mu\nu} + \frac{1}{2}(4\Lambda - 8\pi G T) g_{\mu\nu} - \
 
 最后去除有限二阶矩假定：对任意满足 $\int u\,\dd x = 1$ 与 $\int |\nabla f|^2 u\,\dd x < \infty$ 的光滑 $f$，记 $w \coloneqq \sqrt{u} \in H^1(\R^n)$，用上述截断构造紧支归一化函数 $w_R \coloneqq c_R\chi_R w \in C_c^\infty(\R^n)$，其中 $c_R = \bigl(\int \chi_R^2 u\,\dd x\bigr)^{-1/2} \to 1^+$。对 $v_R \coloneqq (2\pi)^{n/4} e^{|x|^2/4} w_R \in C_c^\infty(\R^n)$ 重复上述推导，紧支集保证二阶矩有限且边界项为零，从而得到
 \[
-\int_{\R^n} \Bigl(2|\nabla w_R|^2 - w_R^2\ln(w_R^2) - \frac{n}{2}\ln(2\pi) - n\Bigr)\,\dd x \ge 0.
+\int_{\R^n} \Bigl(2|\nabla w_R|^2 - w_R^2\ln(w_R^2)\Bigr)\,\dd x - \frac{n}{2}\ln(2\pi) - n \ge 0.
 \]
 当 $R \to \infty$ 时，由 $|\nabla\chi_R| \le C/R$ 得 $\int |\nabla w_R|^2\,\dd x \to \int |\nabla w|^2\,\dd x = \frac{1}{4}\int |\nabla f|^2 u\,\dd x$；对熵项将 $u\ln u$ 拆为正负部，由 Sobolev 嵌入知 $u(\ln u)_+ \in L^1(\R^n)$ 且 $\chi_R^2\ln(\chi_R^2) \in [-e^{-1}, 0]$ 逐点趋于 $0$，于是控制收敛与单调收敛定理共同给出 $\int w_R^2\ln(w_R^2)\,\dd x \to \int u\ln u\,\dd x \in [-\infty, +\infty)$，取极限即证 $\mathcal{W}(g_{\mathrm{Euc}}, f, 1/2) \ge 0$ 对无二阶矩限制的一般光滑 $f$ 依然成立，再由标度不变性推广至任意 $\tau > 0$。
 

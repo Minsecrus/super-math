@@ -5,7 +5,7 @@
 >
 > 1. **判定易而计数难**：判断二分图是否存在完美匹配属于 $\mathsf{P}$（第 7 章的增广路算法即可在多项式时间解决），但计算其完美匹配总数——即零一矩阵的积和式——是 $\sharpP$-完全的。进一步地，Toda 定理表明单次计数预言机查询即足以判定整个多项式层级 $\mathsf{PH}$ 中的任意语言。
 > 2. **精确困难与近似可解**：精确计数虽与 $\mathsf{PH}$ 匹敌，许多组合计数问题却允许完全多项式时间随机近似方案（FPRAS）。通过自归约树上的伸缩乘积，近似计数与几乎均匀采样在多项式时间内彼此等价；对析取范式（DNF）计数，巧妙的并集覆盖采样可直接突破指数级稀疏障碍。
-> 3. **行列式与积和式的代数分野**：将组合计数的布尔量词替换为域上的形式加法与乘法，便进入算术电路世界。行列式 $\det$ 属于多项式规模代数类 $\mathsf{VP}$，而积和式 $\operatorname{perm}$ 是 $\mathsf{VNP}$-完全的；二者的唯一形式差别仅在于符号因子 $\mathrm{sgn}(\pi)$。借助 Schwartz–Zippel 引理与 Tutte 矩阵，随机多项式恒等检验反过来为一般图完美匹配提供了简洁的随机与并行算法。
+> 3. **行列式与积和式的代数分野**：将组合计数的布尔量词替换为域上的形式加法与乘法，便进入算术电路世界。行列式 $\det$ 属于多项式规模代数类 $\mathsf{VP}$，而在特征不为 $2$ 的域上，积和式 $\operatorname{perm}$ 是 $\mathsf{VNP}$-完全的；二者的唯一形式差别仅在于符号因子 $\mathrm{sgn}(\pi)$。借助 Schwartz–Zippel 引理与 Tutte 矩阵，随机多项式恒等检验反过来为一般图完美匹配提供了简洁的随机与并行算法。
 
 ## 13.1 $\sharpP$、Valiant 积和式完全性与 Toda 定理
 
@@ -23,7 +23,7 @@
 > 1. 称函数 $f$ **保数归约**（parsimonious reduction）至 $g$，若存在多项式时间可计算函数 $h$ 使 $f(x)=g(h(x))$。
 > 2. 记 $\mathsf{P}^{\sharpP}$ 为配备**计数预言机**（每步可向某个 $\sharpP$ 函数提问并读取精确整数值）的多项式时间确定性判定类；类似地，记 $\mathsf{FP}^{\sharpP}$ 为对应的函数类。称 $g\in\sharpP$ 为**$\sharpP$-完全**的，若对一切 $f\in\sharpP$ 均有 $f\in\mathsf{FP}^{g}$（即多项式时间图灵归约）。
 
-由于第 11 章中 Cook–Levin 定理将非确定性图灵机的每条接受计算历史（对确定验证器即每个合法见证）一对一地编码为布尔公式的满足赋值（化为 3CNF 时须改用双向等价 Tseitin 约束 $y\leftrightarrow(\ell_1\lor\ell_2)$ 替代第 11 章的单向拆分以保证辅助变元取值唯一），因此计算布尔公式满足赋值个数的问题 $\mathsf{\#SAT}$ 乃至 $\mathsf{\#3SAT}$ 在保数归约下均是 $\sharpP$-完全的。然而 $\sharpP$-完全性并不要求对应的判定问题本身困难；矩阵的积和式便是最著名的例证。
+将确定性验证器在固定输入 $x$ 上的计算展开为电路，保留完整见证串 $y$ 作为输入变量。对每个门施加双向等价的 Tseitin 约束，并强制输出为真。这样，每个合法见证恰有一种辅助变量赋值，无效见证则没有。取扇入至多为 $2$ 的与、或、非门，所得子句宽度至多为 $3$，短子句可重复文字补齐。因此计算布尔公式满足赋值个数的问题 $\mathsf{\#SAT}$ 乃至 $\mathsf{\#3SAT}$ 在保数归约下均是 $\sharpP$-完全的。然而 $\sharpP$-完全性并不要求对应的判定问题本身困难，矩阵的积和式便是最著名的例证。
 
 > [!NOTE] 定义 13.2（积和式、有向圈覆盖与完美匹配）
 > 设 $R$ 为含幺交换环，$A=(a_{ij})_{1\le i,j\le n}\in R^{n\times n}$。定义 $A$ 的**积和式**（permanent）为
@@ -75,7 +75,7 @@ $$
 
 *第一阶段：归约至小整数权有向图圈覆盖*。给定含 $n$ 个变量与 $m$ 个子句的 3CNF 公式 $\varphi$（不失一般性设每子句恰含 $3$ 个文字），构造带权有向图 $G'$（边权取自 $\{-1,0,1,2,3\}$），使 $\operatorname{perm}(G') = 4^{3m}\cdot\#\varphi$。该图由三类部件拼装：
 
-- **变量部件**：每个变量 $x_i$ 对应一条由“真轨道”和“假轨道”并联而成的环，轨道上各带若干条外边，分别对应该变量的正文字与负文字在子句中的每次出现；轨道中每个内部顶点附带权 $1$ 自环。该部件仅有两类圈覆盖：选择真轨道外边（对应 $x_i=1$）或选择假轨道外边（对应 $x_i=0$），其余未选轨道顶点皆走自环，权均为 $+1$。
+- **变量部件**由两个有向圈组成，它们只共享一个无自环的基点。真圈与假圈各有至少一个专属顶点，每个专属顶点都带自环，所有弧权均为 $1$。将变量 $x_i$ 的正文字各次出现分别标在真圈的不同圈弧上，负文字各次出现同理标在假圈上，这些标记弧称为外边。覆盖基点必须选定一个完整的圈，另一圈的专属顶点只能走自环。因此两种圈覆盖分别表示 $x_i=1$ 和 $x_i=0$，各有权 $+1$。
 - **子句部件**：每个 3-文字子句对应一个由 $4$ 个顶点 $\{v_1,v_2,v_3,v_4\}$ 构成的权 $+1$ 有向小图：三个顶点 $v_1,v_2,v_3$ 各带一条*外边*自环 $e_j=(v_j,v_j)$（逐一对应子句的 $3$ 个文字），枢纽点 $v_4$ 不带自环；内部有向弧由双向星边 $(v_4,v_j),(v_j,v_4)$（$j\in\{1,2,3\}$）以及严格递增弧 $(v_1,v_2),(v_1,v_3),(v_2,v_3)$ 组成。下面逐一核验外边选中子集 $S\subseteq\{e_1,e_2,e_3\}$ 的全部 $2^3=8$ 种情形：记未被外边覆盖的顶点集为 $T\coloneqq\{v_j : e_j\notin S\}$。若 $S=\{e_1,e_2,e_3\}$，则 $T=\emptyset$，余下孤立点 $v_4$ 无自环，不存在任何圈覆盖；若 $S$ 为任意真子集，则 $T=\{v_{i_1},\dots,v_{i_k}\}$（$i_1<\cdots<i_k,\ 1\le k\le 3$）非空。因 $T$ 内部仅有下标严格递增的弧而无环，任何覆盖 $T\cup\{v_4\}$ 的有向圈必经 $v_4$，而 $v_4$ 出入度均为 $1$，故只存在唯一一个沿递增序穿过 $T$ 的单圈 $v_4\to v_{i_1}\to\cdots\to v_{i_k}\to v_4$，其权精确为 $+1$。
 - **异或（XOR）耦合部件**：对子句中每个文字出现，用异或部件将对应变量轨道的外边 $(u,u')$ 与子句部件的外边 $(v,v')$ 耦合；对上述子句自环外边 $e_j=(v_j,v_j)$ 即取 $v=v'=v_j$，将原自环替换为入弧 $v_j\to 4$ 与出弧 $1\to v_j$。该部件由 $4$ 个内部顶点构成，加权邻接矩阵为
 
@@ -103,7 +103,7 @@ $$
 
   这意味着：跨接伪路径以及两条边全选或全不选的圈覆盖总权皆精确抵消为 $0$；仅当两条耦合边中*恰有一条*被选用时，对总圈覆盖权贡献因子 $4$。
 
-由此，凡未被抵消的圈覆盖必在每个文字耦合处满足“子句外边未选 $\iff$ 变量对应文字取真”。结合子句部件必须至少漏掉一条外边的性质，有效圈覆盖与 $\varphi$ 的满足赋值一一对应，且因共有 $3m$ 个异或耦合部件，每个满足赋值恰好贡献 $4^{3m}$，故 $\operatorname{perm}(G')=4^{3m}\cdot\#\varphi$。
+由此，按异或部件的外部接法汇总后，总权非零的接法必在每个文字耦合处满足“子句外边未选 $\iff$ 变量对应文字取真”。结合子句部件必须至少漏掉一条外边的性质，这些接法连同变量圈的选择与 $\varphi$ 的满足赋值一一对应，且因共有 $3m$ 个异或耦合部件，每个满足赋值恰好贡献 $4^{3m}$，故 $\operatorname{perm}(G')=4^{3m}\cdot\#\varphi$。
 
 *第二阶段：化为非负零一矩阵*。设 $G'$ 有 $N$ 个顶点（$N=\operatorname{poly}(n,m)$）。先将权为 $2,3$ 的正边替换为对应条数的平行边；对每条平行边插入一个带权 $1$ 自环的细分顶点即可消除重边而不改变圈覆盖总权。为消去权 $-1$，注意 $G'$ 边权绝对值至多为 $3$，故 $|\operatorname{perm}(G')|\le 3^N N! < 2^{L-1}$（取 $L\coloneqq N^2+2$ 即可对所有 $N\ge 2$ 成立）。将图中每条权 $-1$ 的边替换为权 $2^L$ 的边，再把每条权 $2^L$ 的边拆成 $L$ 条串联的权 $2$ 边（每个中间串联顶点附权 $1$ 自环），并将每条权 $2$ 边化为两条细分平行边，便在多项式规模内得到无权简单有向图（即零一矩阵）$A$。因为 $2^L\equiv -1\pmod{2^L+1}$，有
 
@@ -118,7 +118,7 @@ $$
 1. **二分图完美匹配**：判定是否存在完美匹配可在 $O(|E|\sqrt{|V|})$ 时间内解决（$\in\mathsf{P}$），但由定理 13.4，计算一般二分图的完美匹配数 $\operatorname{perm}(A)$ 是 $\sharpP$-完全的，而计算行列式 $\det(A)$ 仅需多项式时间。以去对角全一阵 $A=J_n-I_n$ 为例，尽管该特例的积和式对应错排数 $D_n=n!\sum_{k=0}^n(-1)^k/k!$ 且仍可借简短递推高效求出，但其阶乘级增长已与行列式 $\det(J_n-I_n)=(-1)^{n-1}(n-1)$ 的线性量级形成鲜明对照。
 2. **2-可满足性**：判定 2CNF 公式可满足性仅需在蕴涵图中求强连通分量（线性时间，$\in\mathsf{P}$）；但 $\mathsf{\#2SAT}$ 乃至单调 $\mathsf{\#2SAT}$（等价于计算一般无向图的独立集个数）均是 $\sharpP$-完全的。
 
-若仅知 $\sharpP$ 包含 $\mathsf{NP}$，仍不足以判断计数能力与多项式层级 $\mathsf{PH}=\bigcup_{c\ge 1}\Sigma_c^p$（见第 11 章）的强弱关系。Toda 定理表明，计数能力完整覆盖了任意常深度交替量词。证明的核心桥梁是奇偶计数类 $\oplus\mathsf{P}$ 与随机唯一化技术。
+对任意 $L\in\mathsf{NP}$，令 $f(x)$ 为其验证者在输入 $x$ 上接受的见证串数。则 $f\in\sharpP$，且 $x\in L$ 当且仅当 $f(x)>0$。因此一次计数查询就能判定 $L$，即 $\mathsf{NP}\subseteq\mathsf{P}^{\sharpP}$。Toda 定理将这一包含关系推广到整个多项式层级 $\mathsf{PH}=\bigcup_{c\ge 1}\Sigma_c^p$（见第 11 章）。证明的关键是奇偶计数类 $\oplus\mathsf{P}$ 与随机唯一化技术。
 
 > [!NOTE] 定义 13.6（奇偶类 $\oplus\mathsf{P}$ 与奇偶量词）
 > 语言 $L$ 属于**$\oplus\mathsf{P}$**（Parity-$\mathsf{P}$），若存在非确定性多项式时间图灵机 $M$，使 $x\in L$ 当且仅当 $M(x)$ 的接受路径数为奇数。对布尔公式 $\phi(x)$（$x\in\{0,1\}^n$），定义**奇偶量词** $\bigoplus_{x}\phi(x)$ 为真当且仅当 $\#\phi$ 为奇数；相应完全问题记为 $\oplus\mathsf{SAT}$。
@@ -189,13 +189,13 @@ $$
 
 **证明.** 任取 $L\in\Sigma_c^p\subseteq\mathsf{PH}$，其输入 $x$ 可多项式时间规约为带 $c$ 层交替量词的布尔公式 $\Psi$（设各层变量总长 $\le n$）。证明分两步完成。
 
-*第一步：随机归约 $\mathsf{PH}$ 至 $\oplus\mathsf{P}$（双侧有界误差归约）*。对任意存在量词子式 $\exists y\in\{0,1\}^\ell\,\phi(z,y)$，独立抽取 $t$ 组 $(k_j,h_j)$（每组均匀选 $k_j\in\{2,\dots,\ell+1\}$ 与 $h_j\sim\mathcal{H}_{\ell,k_j}$）。由引理 13.7，若固定 $z$ 使解集 $S_z\coloneqq\{y:\phi(z,y)=1\}$ 非空，则单次试验满足 $\bigoplus_y\bigl(\phi(z,y)\land(h_j(y)=0^{k_j})\bigr)$ 的概率 $\ge \frac{1}{8\ell}$；令
+*第一步：随机归约 $\mathsf{PH}$ 至 $\oplus\mathsf{P}$（双侧有界误差归约）*。对存在量词子式 $\exists y\in\{0,1\}^\ell\,\phi(z,y)$，每轮 $j$ 对所有 $k=2,\ldots,\ell+1$ 分别独立抽取 $h_{j,k}\sim\mathcal{H}_{\ell,k}$，只需固定长度的随机带。若 $S_z\coloneqq\{y:\phi(z,y)=1\}$ 非空，由引理 13.7 至少有一个 $k$ 以不低于 $3/16$ 的概率孤立一个解。独立重复 $t$ 轮，令
 
 $$
-\theta(z) \coloneqq \bigvee_{j=1}^{t}\bigoplus_{y}\bigl(\phi(z,y)\land (h_j(y)=0^{k_j})\bigr).
+\theta(z) \coloneqq \bigvee_{j=1}^{t}\bigvee_{k=2}^{\ell+1}\bigoplus_{y}\bigl(\phi(z,y)\land (h_{j,k}(y)=0^k)\bigr).
 $$
 
-当 $S_z=\emptyset$ 时 $\theta(z)$ 恒为假；当 $S_z\neq\emptyset$ 时，全部 $t$ 次试验皆失败的概率至多 $(1-\frac{1}{8\ell})^t \le e^{-t/(8\ell)}$。取 $t=\lceil 8\ell(n+\ln(10c))\rceil=\operatorname{poly}(n)$，按并集界可知以至少 $1-\frac{1}{10c}$ 的概率，对*所有* $z\in\{0,1\}^n$ 同时成立 $\theta(z)\equiv\exists y\,\phi(z,y)$。利用 $\oplus\mathsf{P}$ 对 $\neg,\land,\lor$ 的代数封闭性，可将 $t$ 路析取 $\theta(z)$ 改写为单个 $\oplus$ 量词，进而把内层 $\forall$（经由 $\forall=\neg\exists\neg$，注意取反使误差转为双侧）或 $\exists$ 逐层消去。对 $c$ 层交替量词归纳 $c$ 次后（$c$ 为常数，每次放大规模仅增多项式倍，总错误率至多 $c\cdot\frac{1}{10c}=\frac{1}{10}<\frac13$），得到多项式时间随机算法 $M(x,r)$（使用 $m=\operatorname{poly}(n)$ 个随机比特 $r\in\{0,1\}^m$）输出无量词公式 $\psi_{x,r}$，满足：
+当 $S_z=\emptyset$ 时 $\theta(z)$ 恒为假；当 $S_z\neq\emptyset$ 时，全部 $t$ 次试验皆失败的概率至多 $(1-\frac{3}{16})^t \le e^{-3t/16}$。取 $t=\lceil \frac{16}{3}(n+\ln(10c))\rceil=\operatorname{poly}(n)$，按并集界可知以至少 $1-\frac{1}{10c}$ 的概率，对*所有* $z\in\{0,1\}^n$ 同时成立 $\theta(z)\equiv\exists y\,\phi(z,y)$。利用 $\oplus\mathsf{P}$ 对 $\neg,\land,\lor$ 的代数封闭性，可将 $t\ell$ 路析取 $\theta(z)$ 改写为单个 $\oplus$ 量词，进而把内层 $\forall$（经由 $\forall=\neg\exists\neg$，取反使单侧误差的方向反转）或 $\exists$ 逐层消去。对 $c$ 层交替量词归纳 $c$ 次后（$c$ 为常数，每次放大规模仅增多项式倍，总错误率至多 $c\cdot\frac{1}{10c}=\frac{1}{10}<\frac13$），得到多项式时间随机算法 $M(x,r)$（使用 $m=\operatorname{poly}(n)$ 个随机比特 $r\in\{0,1\}^m$）输出无量词公式 $\psi_{x,r}$，满足：
 
 - 若 $x\in L$，则 $\mathbb{P}_r[\#\psi_{x,r}\equiv 1\pmod 2]\ge \tfrac23$；
 - 若 $x\notin L$，则 $\mathbb{P}_r[\#\psi_{x,r}\equiv 1\pmod 2]\le \tfrac13$。
@@ -231,7 +231,7 @@ $$
 \end{aligned}
 $$
 
-最后，将“输入 $(r,u)$ 并求值 $\psi^*_{x,r}(u)$”这一确定性多项式时间过程经保数 Cook–Levin 变换编码为单个公式 $\Theta_x(r,u,v)$（每个满足的 $(r,u)$ 对应唯一辅助串 $v$），使其总解数等于
+最后，把赋值串 $u$ 补齐到统一长度并检查所有补位为零，将“输入 $(r,u)$ 并求值 $\psi^*_{x,r}(u)$”这一确定性多项式时间过程经保数 Cook–Levin 变换编码为单个公式 $\Theta_x(r,u,v)$（每个满足的 $(r,u)$ 对应唯一辅助串 $v$），使其总解数等于
 
 $$
 \#\Theta_x = \sum_{r\in\{0,1\}^m} \#\psi^*_{x,r}.
@@ -258,11 +258,11 @@ $$
 > \mathbb{P}\Bigl[(1-\varepsilon)f(x) \le \widehat{Z} \le (1+\varepsilon)f(x)\Bigr] \ge \frac{3}{4}.
 > $$
 >
->   （注：若只需将失败率压至 $\delta$，独立运行 $O(\log(1/\delta))$ 次取中位数即可，参见第 14 章的 Chernoff 放大；当 $f(x)=0$ 时要求输出 $0$。）
-> 2. 称随机算法 $\mathcal{S}$ 为 $R$ 的**完全多项式时间几乎均匀采样器**（FPAUS），若对任意满足 $W(x)\neq\emptyset$ 的输入 $x$ 及 $\varepsilon>0$，$\mathcal{S}(x,\varepsilon)$ 在 $\operatorname{poly}(|x|, \log(1/\varepsilon))$ 时间内输出分布 $\mu$，其与 $W(x)$ 上均匀分布 $U_{W(x)}$ 的全变差距离满足
+>   （注：若只需将失败率压至 $\delta$，独立运行 $O(\log(1/\delta))$ 次取中位数即可，参见第 14 章的 Chernoff 放大；当 $f(x)=0$ 时成功意味着输出 $0$。）
+> 2. 称随机算法 $\mathcal{S}$ 为 $R$ 的**完全多项式时间几乎均匀采样器**（FPAUS），若对任意满足 $W(x)\neq\emptyset$ 的输入 $x$ 及 $\varepsilon>0$，$\mathcal{S}(x,\varepsilon)$ 在 $\operatorname{poly}(|x|, \log(1/\varepsilon))$ 时间内输出见证或失败符号 $\bot$，输出分布 $\mu$ 与 $W(x)$ 上均匀分布 $U_{W(x)}$ 的全变差距离满足
 >
 > $$
-> d_{\mathrm{TV}}(\mu, U_{W(x)}) \coloneqq \frac{1}{2}\sum_{y\in W(x)}\Bigl|\mu(y)-\frac{1}{|W(x)|}\Bigr| \le \varepsilon.
+> d_{\mathrm{TV}}(\mu, U_{W(x)}) \coloneqq \frac{1}{2}\Bigl(\mu(\bot)+\sum_{y\in W(x)}\Bigl|\mu(y)-\frac{1}{|W(x)|}\Bigr|\Bigr) \le \varepsilon.
 > $$
 
 在众多组合计数问题中（如 $\mathsf{\#SAT}$、图着色、二分图完美匹配、$\mathsf{\#DNF}$），解集结构天然具备按变量或边逐步展开的树状递归分解。
@@ -274,18 +274,18 @@ $$
 > W(x) \cong \bigsqcup_{b=1}^{k} W(x_b),
 > $$
 >
-> 其中子实例深度严格递减，且当深度为 $0$ 时 $|W(x)|\in\{0,1\}$ 可直接多项式时间判别。
+> 其中见证对应关系可双向多项式时间计算，子实例深度严格递减，树上各实例长度均受原输入长度的多项式所界。深度为 $0$ 时可在多项式时间内判空或给出唯一见证。
 
 对自归约问题，近似计数与几乎均匀采样本质上是同一枚硬币的两面。
 
 > [!IMPORTANT] 定理 13.11（Jerrum–Valiant–Vazirani（JVV）等价定理）
 > 设关系 $R$ 是自归约的（为简明计设二元分支 $k=2$，深度至多 $m=\operatorname{poly}(|x|)$）。则 $|W(x)|$ 存在 FPRAS 当且仅当 $R$ 存在 FPAUS。
 
-**证明.** *方向一：近似计数 $\implies$ 几乎均匀采样*。给定 FPRAS $\mathcal{A}$ 与目标偏差 $\varepsilon\in(0,1)$，设非空见证集 $W(x)$ 对应自归约树深度 $m\ge 1$（若 $m=0$ 则直接输出唯一见证）。关键在于仅向 $\mathcal{A}$ 请求与 $\varepsilon$ 无关的相对精度 $\eta\coloneqq\frac{1}{8m}$，而将 $\varepsilon$ 仅放入对数级的失败率与独立重复轮数中，配合叶端拒绝采样抵消路径权值偏差。
+**证明.** *方向一：近似计数 $\implies$ 几乎均匀采样*。给定 FPRAS $\mathcal{A}$ 与目标偏差 $\varepsilon\in(0,1)$，设非空见证集 $W(x)$ 对应自归约树深度 $m\ge 1$（若 $m=0$ 则直接输出唯一见证）。若提前到达叶，可把单支延长至第 $m$ 层。估计值统一截断到非负数。关键在于仅向 $\mathcal{A}$ 请求与 $\varepsilon$ 无关的相对精度 $\eta\coloneqq\frac{1}{8m}$，而将 $\varepsilon$ 仅放入对数级的失败率与独立重复轮数中，配合叶端拒绝采样抵消路径权值偏差。
 
-首先以相对精度 $\eta=\frac{1}{8m}$、失败率 $\delta_0\coloneqq\frac{\varepsilon}{4}$ 调用放大后的 $\mathcal{A}(x)$ 得根节点估计 $\widehat{Z}_{\mathrm{root}}$，并设定全局阈值 $M\coloneqq\frac{1}{2\widehat{Z}_{\mathrm{root}}}$（若 $\widehat{Z}_{\mathrm{root}}\le 0$ 则直接中止）。单次*路径—拒绝试验*按如下步骤执行：从根 $x^{(0)}=x$ 出发，维护路径分支概率累乘值 $P\leftarrow 1$；在第 $t$ 层面对子实例 $x^{(t)}_0, x^{(t)}_1$，以相对精度 $\eta=\frac{1}{8m}$、失败率 $\delta'\coloneqq\frac{\varepsilon}{8m}$ 调用放大后的 $\mathcal{A}$ 得估计值 $\widehat{Z}_0, \widehat{Z}_1$（若 $\widehat{Z}_0+\widehat{Z}_1=0$ 则本轮拒绝并返回 $\bot$），以概率 $\widehat{q}_b\coloneqq\widehat{Z}_b/(\widehat{Z}_0+\widehat{Z}_1)$ 选定分支 $b_t\in\{0,1\}$，更新 $x^{(t+1)}\coloneqq x^{(t)}_{b_t}$ 与 $P\leftarrow P\cdot\widehat{q}_{b_t}$。抵达深度 $0$ 的叶节点后，若其不含合法见证则返回 $\bot$；否则记该唯一见证为 $y\in W(x)$，若 $P\ge M$ 则以精确概率 $M/P\in(0,1]$ 接受并输出 $y$，若 $P<M$ 则拒绝并返回 $\bot$。
+首先以相对精度 $\eta=\frac{1}{8m}$、失败率 $\delta_0\coloneqq\frac{\varepsilon}{4}$ 调用放大后的 $\mathcal{A}(x)$ 得根节点估计 $\widehat{Z}_{\mathrm{root}}$，并设定全局阈值 $M\coloneqq\frac{1}{2\widehat{Z}_{\mathrm{root}}}$（若 $\widehat{Z}_{\mathrm{root}}\le 0$ 则输出 $\bot$）。单次*路径—拒绝试验*按如下步骤执行：从根 $x^{(0)}=x$ 出发，维护路径分支概率累乘值 $P\leftarrow 1$；在第 $t$ 层面对子实例 $x^{(t)}_0, x^{(t)}_1$，以相对精度 $\eta=\frac{1}{8m}$、失败率 $\delta'\coloneqq\frac{\varepsilon}{8m}$ 调用放大后的 $\mathcal{A}$ 得估计值 $\widehat{Z}_0, \widehat{Z}_1$（若 $\widehat{Z}_0+\widehat{Z}_1=0$ 则本轮拒绝并返回 $\bot$），以概率 $\widehat{q}_b\coloneqq\widehat{Z}_b/(\widehat{Z}_0+\widehat{Z}_1)$ 选定分支 $b_t\in\{0,1\}$，更新 $x^{(t+1)}\coloneqq x^{(t)}_{b_t}$ 与 $P\leftarrow P\cdot\widehat{q}_{b_t}$。抵达深度 $0$ 的叶节点后，若其不含合法见证则返回 $\bot$；否则记该唯一见证为 $y\in W(x)$，若 $P\ge M$ 则以精确概率 $M/P\in(0,1]$ 接受并输出 $y$，若 $P<M$ 则拒绝并返回 $\bot$。
 
-分析单次试验的输出分布：条件于根估计落入好事件 $E_{\mathrm{root}}\coloneqq\{\widehat{Z}_{\mathrm{root}}\in[(1-\eta)|W(x)|,(1+\eta)|W(x)|]\}$（其概率至少为 $1-\frac{\varepsilon}{4}$）。固定任意叶解 $y\in W(x)$，将沿通向 $y$ 的唯一路径上全部至多 $2m$ 次 $\mathcal{A}$ 调用的随机带记作 $\omega$，则条件于 $\omega$ 时该轮抵达 $y$ 的概率恰为路径累乘值 $P_\omega(y)$，经拒绝步骤后输出 $y$ 的条件概率为 $P_\omega(y)\cdot\frac{M}{P_\omega(y)}\mathbf{1}_{P_\omega(y)\ge M}=M\cdot\mathbf{1}_{P_\omega(y)\ge M}$。对 $\omega$ 取期望立得
+分析单次试验的输出分布：固定根估计在好事件内的任一取值，记该事件为 $E_{\mathrm{root}}\coloneqq\{\widehat{Z}_{\mathrm{root}}\in[(1-\eta)|W(x)|,(1+\eta)|W(x)|]\}$（其概率至少为 $1-\frac{\varepsilon}{4}$）。固定任意叶解 $y\in W(x)$，将沿通向 $y$ 的唯一路径上全部至多 $2m$ 次 $\mathcal{A}$ 调用的随机带记作 $\omega$，则条件于 $\omega$ 时该轮抵达 $y$ 的概率恰为路径累乘值 $P_\omega(y)$，经拒绝步骤后输出 $y$ 的条件概率为 $M\cdot\mathbf{1}_{P_\omega(y)\ge M}$。对 $\omega$ 取期望立得
 
 $$
 p_y \coloneqq \mathbb{P}\bigl[\text{单次试验输出 }y\bigr]
@@ -324,9 +324,9 @@ d_{\mathrm{TV}}(\tilde{\mu}, U_{W(x)})
 \end{aligned}
 $$
 
-最后独立重复上述试验至多 $K\coloneqq\lceil 3\ln(4/\varepsilon)\rceil$ 次并输出首次接受的见证（全部拒绝则输出 $\bot$）：在 $E_{\mathrm{root}}$ 下全部拒绝的概率至多 $(1-p_{\mathrm{acc}})^K\le e^{-K/3}\le\frac{\varepsilon}{4}$。累加根失败、全部拒绝与条件分布偏差三项贡献，总全变差距离至多 $\frac{\varepsilon}{4}+\frac{\varepsilon}{4}+\frac{\varepsilon}{4}=\frac{3}{4}\varepsilon<\varepsilon$。因所有 FPRAS 调用均取精度 $\eta=\frac{1}{8m}=\operatorname{poly}(|x|)^{-1}$ 与失败率 $\ge\frac{\varepsilon}{8m}$，单次调用耗时 $\operatorname{poly}(|x|,\log(1/\varepsilon))$，总轮数 $K=O(\log(1/\varepsilon))$，故全算法在 $\operatorname{poly}(|x|,\log(1/\varepsilon))$ 时间内运行，构成严格的 FPAUS。
+最后独立重复上述试验至多 $K\coloneqq\lceil 3\ln(4/\varepsilon)\rceil$ 次并输出首次接受的见证（全部拒绝则输出 $\bot$）：在 $E_{\mathrm{root}}$ 下全部拒绝的概率至多 $(1-p_{\mathrm{acc}})^K\le e^{-K/3}\le\frac{\varepsilon}{4}$。累加根失败、全部拒绝与条件分布偏差三项贡献，总全变差距离至多 $\frac{\varepsilon}{4}+\frac{\varepsilon}{4}+\frac{\varepsilon}{4}=\frac{3}{4}\varepsilon<\varepsilon$。要用有限随机位实现上述有理概率，可将每个二选一决策中第一项的概率向下截到小数点后 $\lceil\log_2(4K(m+1)/\varepsilon)\rceil$ 个二进制位，仍用原概率计算 $P$。至多 $K(m+1)$ 次决策与理想过程可共用随机数，发生分歧的概率至多 $\varepsilon/4$。因所有 FPRAS 调用均取精度 $\eta=\frac{1}{8m}=\operatorname{poly}(|x|)^{-1}$ ，指定的失败概率上界为 $\varepsilon/4$ 或 $\varepsilon/(8m)$，单次调用耗时 $\operatorname{poly}(|x|,\log(1/\varepsilon))$，总轮数 $K=O(\log(1/\varepsilon))$，故全算法在 $\operatorname{poly}(|x|,\log(1/\varepsilon))$ 时间内运行，构成严格的 FPAUS。
 
-*方向二：几乎均匀采样 $\implies$ 近似计数*。给定 FPAUS $\mathcal{S}$ 与目标相对误差 $\varepsilon\in(0,1)$。记定义 13.9(2) 对非空实例保证的多项式运行时间上界为 $T(|x|,\log(1/\eta))$。首先进行*判空检测*：独立运行 $3$ 次 $\mathcal{S}(x, 1/4)$，每次若超过时间界 $T(|x|,\log 4)$ 则强制截断中止，并用关系 $R$ 的多项式时间验证器检验输出 $y$ 是否满足 $(x,y)\in R$。若 $3$ 次均未获合法见证则直接返回 $0$。若 $W(x)=\emptyset$，任何输出皆无法通过验证，算法以概率 $1$ 返回精确值 $0$；若 $W(x)\neq\emptyset$，单次运行返回合法见证的概率至少 $1-1/4=3/4$，故误判为空的概率至多 $(1/4)^3=\frac{1}{64}$。
+*方向二：几乎均匀采样 $\implies$ 近似计数*。给定 FPAUS $\mathcal{S}$ 与目标相对误差 $\varepsilon\in(0,1)$。若 $m=0$，直接返回叶计数。记定义 13.9(2) 对非空实例保证的多项式运行时间上界为 $T(|x|,\log(1/\eta))$。首先进行*判空检测*：独立运行 $3$ 次 $\mathcal{S}(x, 1/4)$，每次若超过时间界 $T(|x|,\log 4)$ 则强制截断中止，并用关系 $R$ 的多项式时间验证器检验输出 $y$ 是否满足 $(x,y)\in R$。若 $3$ 次均未获合法见证则直接返回 $0$。若 $W(x)=\emptyset$，任何输出皆无法通过验证，算法以概率 $1$ 返回精确值 $0$；若 $W(x)\neq\emptyset$，单次运行返回合法见证的概率至少 $1-1/4=3/4$，故误判为空的概率至多 $(1/4)^3=\frac{1}{64}$。
 
 当判空检测找到合法见证（从而确知 $W(x)\neq\emptyset$）后，沿自归约树向下构造一条“重分支”链 $x=x^{(0)}, x^{(1)},\dots,x^{(m)}$，使终叶 $|W(x^{(m)})|=1$。记 $p_t \coloneqq |W(x^{(t+1)})|/|W(x^{(t)})|$，由望远镜恒等式立得
 
@@ -334,7 +334,7 @@ $$
 |W(x)| = \prod_{t=0}^{m-1} \frac{|W(x^{(t)})|}{|W(x^{(t+1)})|} = \prod_{t=0}^{m-1} p_t^{-1}. \tag{13.5}
 $$
 
-关键难点在于：若某步选入极小分支（$p_t\ll 1$），用随机采样估计 $p_t$ 的相对方差将显著增大。为此在每层 $t$ 以时间界 $T(|x^{(t)}|,\log(1/\eta))$ 截断调用精度 $\eta\coloneqq\frac{\varepsilon}{16m}$ 的 $\mathcal{S}(x^{(t)}, \eta)$ 独立抽取 $N\coloneqq\lceil 1200\,m^2\varepsilon^{-2}\ln(32m)\rceil=\operatorname{poly}(m,1/\varepsilon)$ 个样本，经自归约分解规则与验证器统计落入左支 $W(x^{(t)}_0)$ 与右支 $W(x^{(t)}_1)$ 的合法样本频率 $\widehat{p}_{t,0}, \widehat{p}_{t,1}$，并*主动选择频率较大者*作为下一节点 $x^{(t+1)}$（记 $\widehat{p}_t\coloneqq\max(\widehat{p}_{t,0},\widehat{p}_{t,1})$）。在条件 $W(x^{(t)})\neq\emptyset$ 下，采样分布落入两支的真实概率 $p'_{t,b}$ 满足 $|p'_{t,b}-p_{t,b}|\le\eta=\frac{\varepsilon}{16m}$；由 Hoeffding 不等式与并集界，以至少 $1-4\exp\!\bigl(-2N(\frac{\varepsilon}{48m})^2\bigr)\ge 1-\frac{1}{8m}$ 的概率，两支同时满足 $|\widehat{p}_{t,b}-p'_{t,b}|\le\frac{\varepsilon}{48m}$，从而 $|\widehat{p}_{t,b}-p_{t,b}|\le\frac{\varepsilon}{12m}$。由此较大经验分支的真实比例必满足 $p_t\ge\frac12-\frac{\varepsilon}{6m}\ge\frac13>0$（保证下一层 $W(x^{(t+1)})\neq\emptyset$ 归纳成立），且 $\frac{\varepsilon}{12m}\le\frac{\varepsilon}{4m}p_t$，即 $(1-\frac{\varepsilon}{4m})p_t\le\widehat{p}_t\le(1+\frac{\varepsilon}{4m})p_t$。对判空检测与全部 $m$ 层取并集界，全过程同时成功的概率至少为 $1-\frac{1}{64}-m\cdot\frac{1}{8m}=\frac{55}{64}>\frac34$，此时
+关键难点在于：若某步选入极小分支（$p_t\ll 1$），用随机采样估计 $p_t$ 的相对方差将显著增大。为此在每层 $t$ 以时间界 $T(|x^{(t)}|,\log(1/\eta))$ 截断调用精度 $\eta\coloneqq\frac{\varepsilon}{16m}$ 的 $\mathcal{S}(x^{(t)}, \eta)$ 独立抽取 $N\coloneqq\lceil 1200\,m^2\varepsilon^{-2}\ln(32m)\rceil=\operatorname{poly}(m,1/\varepsilon)$ 个样本，经自归约分解规则与验证器统计落入左支 $W(x^{(t)}_0)$ 与右支 $W(x^{(t)}_1)$ 的合法样本频率 $\widehat{p}_{t,0}, \widehat{p}_{t,1}$，分母均为 $N$。若本层没有合法样本则输出 $0$，否则*主动选择频率较大者*作为下一节点 $x^{(t+1)}$（记 $\widehat{p}_t\coloneqq\max(\widehat{p}_{t,0},\widehat{p}_{t,1})$）。在条件 $W(x^{(t)})\neq\emptyset$ 下，采样分布落入两支的真实概率 $p'_{t,b}$ 满足 $|p'_{t,b}-p_{t,b}|\le\eta=\frac{\varepsilon}{16m}$；由 Hoeffding 不等式与并集界，以至少 $1-4\exp\!\bigl(-2N(\frac{\varepsilon}{48m})^2\bigr)\ge 1-\frac{1}{8m}$ 的概率，两支同时满足 $|\widehat{p}_{t,b}-p'_{t,b}|\le\frac{\varepsilon}{48m}$，从而 $|\widehat{p}_{t,b}-p_{t,b}|\le\frac{\varepsilon}{12m}$。由此较大经验分支的真实比例必满足 $p_t\ge\frac12-\frac{\varepsilon}{6m}\ge\frac13>0$（保证下一层 $W(x^{(t+1)})\neq\emptyset$ 归纳成立），且 $\frac{\varepsilon}{12m}\le\frac{\varepsilon}{4m}p_t$，即 $(1-\frac{\varepsilon}{4m})p_t\le\widehat{p}_t\le(1+\frac{\varepsilon}{4m})p_t$。对判空检测与全部 $m$ 层取并集界，全过程同时成功的概率至少为 $1-\frac{1}{64}-m\cdot\frac{1}{8m}=\frac{55}{64}>\frac34$，此时
 
 $$
 \widehat{Z} \coloneqq \prod_{t=0}^{m-1} \widehat{p}_t^{-1}
@@ -343,10 +343,10 @@ $$
 
 利用 $(1\pm\frac{\varepsilon}{4m})^{-m}\in [1-\varepsilon, 1+\varepsilon]$ 即证 $\widehat{Z}$ 为 FPRAS。 $\blacksquare$
 
-尽管 $\mathsf{\#SAT}$ 连常数因子近似都是 $\mathsf{NP}$-困难的（若能将 $0$ 与 $\ge 1$ 区分开即解 $\mathsf{SAT}$），析取范式（DNF）的可满足性判定却平凡属于 $\mathsf{P}$，而其精确计数 $\mathsf{\#DNF}$ 仍是 $\sharpP$-完全的（因为 $\neg\text{DNF}=\text{CNF}$，故 $\#\text{DNF}(\Phi)=2^n-\#\text{CNF}(\neg\Phi)$）。针对 $\mathsf{\#DNF}$，Karp–Luby–Madras 算法巧妙绕过了直接均匀采样的稀疏陷阱。
+尽管 $\mathsf{\#SAT}$ 连常数因子近似都是 $\mathsf{NP}$-困难的（若能将 $0$ 与 $\ge 1$ 区分开即解 $\mathsf{SAT}$），析取范式（DNF）的可满足性判定却平凡属于 $\mathsf{P}$，而其精确计数 $\mathsf{\#DNF}$ 在多项式时间图灵归约下仍是 $\sharpP$-完全的（因为 $\neg\text{DNF}=\text{CNF}$，故 $\#\text{DNF}(\Phi)=2^n-\#\text{CNF}(\neg\Phi)$）。针对 $\mathsf{\#DNF}$，Karp–Luby–Madras 算法巧妙绕过了直接均匀采样的稀疏陷阱。
 
 > [!IMPORTANT] 定理 13.12（Karp–Luby–Madras DNF 计数 FPRAS）
-> 设 $\Phi = C_1\lor C_2\lor\cdots\lor C_m$ 是 $n$ 个布尔变量上的 DNF 公式，每个合取子句 $C_i$ 不含互补文字且恰含 $\ell_i$ 个互异文字。对任意 $\varepsilon\in(0,1)$ 与 $\delta\in(0,1)$，存在时间复杂度 $O\!\bigl(n m^2 \varepsilon^{-2}\log(1/\delta)\bigr)$（经覆盖步优化可降至 $O(n m\varepsilon^{-2}\log(1/\delta))$）的 FPRAS，以至少 $1-\delta$ 的概率输出 $|\mathrm{Sat}(\Phi)|$ 的 $(1\pm\varepsilon)$-近似值。
+> 设 $\Phi = C_1\lor C_2\lor\cdots\lor C_m$ 是 $n$ 个布尔变量上的 DNF 公式，每个合取子句 $C_i$ 不含互补文字且恰含 $\ell_i$ 个互异文字。对任意 $\varepsilon\in(0,1)$ 与 $\delta\in(0,1/2]$，存在时间复杂度 $O\!\bigl(n m^2 \varepsilon^{-2}\log(1/\delta)\bigr)$（以随机整数抽样和字运算计）的 FPRAS，以至少 $1-\delta$ 的概率输出 $|\mathrm{Sat}(\Phi)|$ 的 $(1\pm\varepsilon)$-近似值。
 
 **证明.** 记 $S_i\coloneqq\{a\in\{0,1\}^n : a\models C_i\}$，则 $|S_i|=2^{n-\ell_i}$ 可精确算出，而目标是估计并集大小 $|\mathrm{Sat}(\Phi)|=\bigl|\bigcup_{i=1}^m S_i\bigr|$。若直接在全空间 $\{0,1\}^n$ 均匀抽样，当 $|\mathrm{Sat}(\Phi)|/2^n = 2^{-\Omega(n)}$ 时，样本命中率为指数级小，无法多项式收敛。
 
@@ -382,12 +382,12 @@ $$
   \le \delta.
 $$
 
-单轮采样与检验代价为 $O(nm)$，总时间 $O(n m^2\varepsilon^{-2}\log(1/\delta))$。若改用几何覆盖步（每次均匀随机抽取新子句并计算首次命中步数期望），还可将每轮均摊检验成本进一步压至 $O(n)$。 $\blacksquare$
+单轮采样与检验代价为 $O(nm)$，总时间 $O(n m^2\varepsilon^{-2}\log(1/\delta))$。 $\blacksquare$
 
 #### 例 13.13（自归约树的加权与无权采样偏差及 DNF 并集增益）
 
 1. 考虑公式 $\psi(x,y,z)=(x\lor y)\land(\neg x\lor z)\land y$，它共有 $3$ 个满足赋值：$(0,1,0),(0,1,1)$（在 $x=0$ 支，计 $2$ 个）与 $(1,1,1)$（在 $x=1$ 支，计 $1$ 个）。按定理 13.11 的计数比例，第一步须以概率 $2/3$ 选 $x=0$（再等概率选 $z$）、以概率 $1/3$ 选 $x=1$（必选 $z=1$），三解概率均为 $1/3$。若误在两可满足分支间公平抛币，则 $(1,1,1)$ 的抽样概率升为 $1/2$，而另两解仅各占 $1/4$，产生无法通过加大样本量消除的系统偏差。
-2. 考虑 $n=50$ 变量的 DNF 公式，含 $m=10$ 个宽度为 $40$ 的子句。全空间命中率至多 $10\cdot 2^{-40}\approx 9.1\times 10^{-12}$，朴素蒙特卡洛采样完全失效；而 KLM 算法在并集空间 $U$ 上的命中率 $\rho\ge 1/10$，仅需 $N\approx 10^4$ 次采样即可达 $5\%$ 相对误差。
+2. 考虑 $n=50$ 变量的 DNF 公式，含 $m=10$ 个宽度为 $40$ 的子句。全空间命中率至多 $10\cdot 2^{-40}\approx 9.1\times 10^{-12}$，朴素蒙特卡洛采样完全失效；而 KLM 算法在并集空间 $U$ 上的命中率 $\rho\ge 1/10$，取 $\delta=0.05$，上述界给出 $N=\lceil12000\ln 40\rceil=44267$ 次采样便可保证以至少 $95\%$ 的概率达到 $5\%$ 相对误差。
 
 > [!WARNING] 保数归约失效与有限域形式零点混淆
 > 1. **保持可满足性的归约未必保持解数**：经典 $\mathsf{NP}$-完全性归约常引入自由辅助变量或冗余分支，这虽不改变“解数是否非零”，却会使解数成倍扭曲甚至非单调变化。同样，对 $\mathsf{\#SAT}$ 这类判定本身 $\mathsf{NP}$-完全的问题，任何乘性近似比（哪怕 $2^n$ 倍）仍须区分 $0$ 与 $\ge 1$，故其不存在 FPRAS（除非 $\mathsf{NP}=\mathsf{RP}$）。
@@ -402,7 +402,7 @@ $$
 >
 > **多项式恒等检验**（PIT）问题给定算术电路 $\Phi$，判定 $f_\Phi$ 是否为*形式零多项式*（即所有单项式系数皆为 $0$）。若算法仅能将 $\Phi$ 视作求值黑盒，称为黑盒 PIT；若可读取电路内部拓扑，称为白盒 PIT。
 
-由于深度 $d$ 的算术电路可由反复平方生成次数高达 $2^d$、项数双指数的多项式，直接展开系数完全不可行。然而只需在足够大的点集上作一次随机求值，即可高效判定多项式是否恒零。
+由于反复平方 $d$ 次就能得到次数高达 $2^d$ 的多项式，例如特征零域上的 $(1+x)^{2^d}$ 已有 $2^d+1$ 项，直接展开系数完全不可行。然而只需在足够大的点集上作一次随机求值，即可高效判定多项式是否恒零。
 
 > [!IMPORTANT] 引理 13.15（Schwartz–Zippel 引理）
 > 设 $\mathbb{F}$ 为域，$P\in\mathbb{F}[x_1,\dots,x_n]$ 为总次数至多 $d$ 的非零多项式，$S\subseteq\mathbb{F}$ 为任意有限子集。若 $r_1,\dots,r_n$ 独立均匀地取自 $S$，则
@@ -430,7 +430,7 @@ $$
 
 归纳完成。 $\blacksquare$
 
-若电路计算的多项式总次数 $\le d$，只需在大小 $|S|\ge 2d$ 的子集（或扩域）中随机抽点求值，便立得 PIT 的单侧误差 $\mathsf{coRP}$ 算法（恒零式必通过，非零式误判率 $\le 1/2$）。这一引理在图论中有重要应用：尽管将邻接矩阵的零一积和式直接换为行列式会因符号抵消漏掉匹配，但若为每条边赋予独立形式变元，符号抵消恰好只消去非匹配项。
+若电路计算的多项式总次数 $\le d$，且抽样和各步域运算均可在多项式时间内完成，只需在大小 $|S|\ge 2d$ 的子集（或扩域）中随机抽点求值，便立得 PIT 的单侧误差 $\mathsf{coRP}$ 算法（恒零式必通过，非零式误判率 $\le 1/2$）。这一引理在图论中有重要应用：尽管将邻接矩阵的零一积和式直接换为行列式会因符号抵消漏掉匹配，但若为每条边赋予独立形式变元，反对称结构则能消去含奇圈的项，留下的每个偶圈覆盖都给出一个完美匹配。
 
 > [!IMPORTANT] 定理 13.16（Tutte 矩阵刻画与随机完美匹配）
 > 设 $G=(V,E)$ 为 $n$ 顶点简单无向图（$V=[n]$）。对每条边 $e=\{i,j\}\in E$（$i<j$）引入独立形式变元 $x_{ij}$，定义反对称的**Tutte 矩阵** $T_G(x)=(t_{ij})_{n\times n}$：
@@ -457,7 +457,7 @@ $$
 
 由此，展开式中仅余下全部由偶圈构成的置换 $\pi$。若 $\det T_G(x)\not\equiv 0$，必存在至少一个非零偶圈覆盖 $\pi$。在每个偶圈中交替选取奇数位置边，即得 $G$ 的一个完美匹配。最后，因 $\det T_G(x)$ 的总次数至多 $n$，且在 $\mathrm{char}(\mathbb{F}_q)\neq 2$ 上取上述 $0/1$ 赋值仍得 $1\neq 0$，由引理 13.15 立知随机代入后误判为 $0$ 的概率至多 $n/q$。 $\blacksquare$
 
-若 $G=(L,R,E)$ 本身是二分图，更可直接用 $n\times n$ **Edmonds 矩阵** $A_G(x)$（$(i,j)\in E$ 处填独立变元 $x_{ij}$，无边处填 $0$）：不同置换对应互异单项式，故甚至在特征 $2$ 下亦恒有 $\det A_G(x)\not\equiv 0\iff G$ 存在完美匹配。
+若 $G=(L,R,E)$ 是 $|L|=|R|=n$ 的二分图，更可直接用 $n\times n$ **Edmonds 矩阵** $A_G(x)$（$(i,j)\in E$ 处填独立变元 $x_{ij}$，无边处填 $0$）：不同置换对应互异单项式，故甚至在特征 $2$ 下亦恒有 $\det A_G(x)\not\equiv 0\iff G$ 存在完美匹配。
 
 以算术电路规模与多项式次数作为资源标尺，Valiant 建立了与 $\mathsf{P}$ vs.\ $\mathsf{NP}$ 平行的代数复杂度框架。
 
@@ -471,16 +471,16 @@ $$
 > f_n(x_1,\dots,x_{v(n)})
 >     = \sum_{w\in\{0,1\}^{t(n)}} g_n(x_1,\dots,x_{v(n)}, w_1,\dots,w_{t(n)}).
 > $$
-> 3. 称多项式 $h$ 是 $f$ 的**投影**（projection），若 $h$ 可由 $f$ 将变元替换为域常数或 $h$ 的变元得到；若所需规模为 $n$ 的多项式界，称 $f$ 在**$p$-投影**下归约 $h$。
+> 3. 称多项式 $h$ 是 $f$ 的**投影**（projection），若 $h$ 可由 $f$ 将变元替换为域常数或 $h$ 的变元得到；若所需规模为 $n$ 的多项式界，称 $h$ 可通过**$p$-投影**归约到 $f$。
 
 > [!IMPORTANT] 命题 13.18（行列式与积和式的代数定位）
 > 固定域 $\mathbb{F}$，记 $\det_n(X)$ 与 $\operatorname{perm}_n(X)$ 分别为 $n\times n$ 形式变元矩阵的行列式与积和式族。则：
 >
 > 1. $\det\in\mathsf{VP}_{\mathbb{F}}$（无除法算术电路规模 $O(n^4)$），且 $\det$ 在拟多项式投影（规模 $n^{O(\log n)}$）下是 $\mathsf{VP}_{\mathbb{F}}$-难的；
 > 2. $\operatorname{perm}\in\mathsf{VNP}_{\mathbb{F}}$，且当 $\mathrm{char}(\mathbb{F})\neq 2$ 时，$\operatorname{perm}$ 在 $p$-投影下是 $\mathsf{VNP}_{\mathbb{F}}$-完全的；
-> 3. 当 $\mathrm{char}(\mathbb{F})=2$ 时，$-1=1$ 使符号因子消失，故 $\operatorname{perm}_n=\det_n\in\mathsf{VP}_{\mathbb{F}_2}$。
+> 3. 当 $\mathrm{char}(\mathbb{F})=2$ 时，$-1=1$ 使符号因子消失，故 $\operatorname{perm}_n=\det_n\in\mathsf{VP}_{\mathbb{F}}$。
 
-**证明.** (1) 对 $\det\in\mathsf{VP}_{\mathbb{F}}$，尽管经典高斯消元使用除法，但可利用闭步道（clow sequence）动态规划或 Samuelson–Berkowitz 特征多项式展开构造规模 $O(n^4)$ 的无除法算术电路（亦可由 Strassen 消除法定理：对任意总次数 $d$、规模 $s$ 的带除法电路，在非零常数点处作截断至 $d$ 次的 Newton 幂级数展开，可将所有除法消去，规模增至 $O(d^2 s)$）。
+**证明.** (1) 对 $\det\in\mathsf{VP}_{\mathbb{F}}$，尽管经典高斯消元使用除法，但可利用闭步道（clow sequence）动态规划或 Samuelson–Berkowitz 特征多项式展开构造规模 $O(n^4)$ 的无除法算术电路。至于拟多项式投影的结论，引用算术电路平衡化定理和算术公式到行列式的投影定理。多项式规模、多项式次数的电路平衡后可展开为拟多项式规模的公式，再投影到相应规模的行列式。
 (2) 为证 $\operatorname{perm}\in\mathsf{VNP}_{\mathbb{F}}$，可取 $t(n)=n$ 并借助 Ryser 公式 (13.1)，将列子集 $S$ 的示性向量记作 $w=(w_1,\dots,w_n)\in\{0,1\}^n$，写出
 
 $$
@@ -491,14 +491,14 @@ $$
 \end{aligned}
 $$
 
-当 $w_j=0$ 时 $2w_j-1=-1$，当 $w_j=1$ 时 $2w_j-1=1$，故 $\prod_{j=1}^n(2w_j-1)=(-1)^{n-|S|}$，上式逐项还原 Ryser 公式。关于全部变元 $(X,w)$，内部多项式 $g_n(X,w)$ 显然具 $O(n^2)$ 规模算术电路：当 $\mathrm{char}(\mathbb{F})\neq 2$ 时，前积关于 $w$ 次数为 $n$、后积关于 $X$ 与 $w$ 次数各为 $n$，故 $g_n$ 总次数为 $3n$；当 $\mathrm{char}(\mathbb{F})=2$ 时前积恒为 $1$，总次数降为 $2n$。两种情形下总次数均不超过 $3n$，从而 $\{g_n\}\in\mathsf{VP}_{\mathbb{F}}$ 且 $\operatorname{perm}\in\mathsf{VNP}_{\mathbb{F}}$。进一步，当 $\mathrm{char}(\mathbb{F})\neq 2$ 时，借助代数版 Valiant 部件将任意算术公式的门求值归约为有向图权和，即得 $\operatorname{perm}$ 的 $\mathsf{VNP}_{\mathbb{F}}$-完全性。
+当 $w_j=0$ 时 $2w_j-1=-1$，当 $w_j=1$ 时 $2w_j-1=1$，故 $\prod_{j=1}^n(2w_j-1)=(-1)^{n-|S|}$，上式逐项还原 Ryser 公式。关于全部变元 $(X,w)$，内部多项式 $g_n(X,w)$ 显然具 $O(n^2)$ 规模算术电路：当 $\mathrm{char}(\mathbb{F})\neq 2$ 时，前积关于 $w$ 次数为 $n$、后积关于 $X$ 与 $w$ 次数各为 $n$，故 $g_n$ 总次数为 $3n$；当 $\mathrm{char}(\mathbb{F})=2$ 时前积恒为 $1$，总次数降为 $2n$。两种情形下总次数均不超过 $3n$，从而 $\{g_n\}\in\mathsf{VP}_{\mathbb{F}}$ 且 $\operatorname{perm}\in\mathsf{VNP}_{\mathbb{F}}$。进一步，当 $\mathrm{char}(\mathbb{F})\neq 2$ 时，这里直接引用 Valiant 的积和式完全性定理，它保证任意 $\mathsf{VNP}_{\mathbb{F}}$ 族都可通过 $p$-投影归约到 $\operatorname{perm}$。
 (3) 在特征 $2$ 域上，$\mathrm{sgn}(\pi)\equiv 1$，故 $\operatorname{perm}_n$ 与 $\det_n$ 逐项相等。 $\blacksquare$
 
 布尔复杂度与代数复杂度之间的结构对偶可概括为如下对照图：
 
-![矢量示意图](./figures/tikz-aba5ac1f76.svg)
+![矢量示意图](./figures/tikz-1c17579b62.svg)
 
-值得注意的是，Kabanets–Impagliazzo 定理进一步揭示：若存在确定性多项式时间算法解决 PIT，则必能推导出电路下界（$\operatorname{perm}\notin\mathsf{VP}$ 或 $\mathsf{NEXP}\not\subseteq\mathsf{P}/\mathsf{poly}$），可见“去随机化 PIT”与“证明代数下界”在深层等价。
+Kabanets–Impagliazzo 定理把去随机化与电路下界联系起来。若整数算术电路的 PIT 可在确定性多项式时间内解决，则 $\mathsf{NEXP}\not\subseteq\mathsf{P}/\mathsf{poly}$，或积和式没有多项式规模的整数算术电路。
 
 #### 例 13.19（$K_{2,2}$ 随机行列式检验的精确漏检率）
 
@@ -508,7 +508,7 @@ $$
 
 本节以零外部依赖的 Rust 2021 实现定理 13.3 的 $O(n 2^n)$ Gray 码 Ryser 积和式算法，并在同一程序中完成三项交叉核验：
 
-1. 与 $O(n!)$ 全排列展开在 $n\le 7$ 的随机小矩阵上逐项比对，随后快速计算 $n=1,\dots,12$ 阶错排矩阵 $J_n-I_n$ 的积和式 $D_n$；
+1. 与 $O(n!)$ 全排列展开在 $n\le 7$ 的错排矩阵上逐项比对，随后快速计算 $n=1,\dots,12$ 阶错排矩阵 $J_n-I_n$ 的积和式 $D_n$；
 2. 精确检验定理 13.4 中 $4\times 4$ 异或部件矩阵 $W$（见 (13.2)）的全部 $6$ 个关键子式积和式，确认非合法配置精确抵消为 $0$ 而单边通过恰好贡献因子 $4$；
 3. 计算 $6\times 6$ 行权为 $3$ 的循环零一矩阵的积和式（$\operatorname{perm}=20$，而其行列式 $\det=0$），演示二者在零一矩阵上的本质分歧。
 
@@ -647,4 +647,4 @@ Gray 码更新使 $n=12$ 阶错排矩阵只需 $2^{12}-1=4095$ 步便精确算�
 3. **13.3** **[进阶]**  详细验证 Toda 多项式 $P(y)=3y^4+4y^3$ 满足模幂平方放大性质；进而构造一个*三次*整系数多项式 $Q(y)$ 使其同样满足 $y\equiv 0\pmod{2^k}\Rightarrow Q(y)\equiv 0\pmod{2^{2k}}$ 与 $y\equiv -1\pmod{2^k}\Rightarrow Q(y)\equiv -1\pmod{2^{2k}}$，并解释在定理 13.8 的布尔公式计数构造中为何选用四次式 $P(y)$ 而非三次式 $Q(y)$。
 4. **13.4** **[进阶]**  证明若自归约问题配备精确计数预言机，则可在期望多项式时间内实现*严格均匀*采样（需明确给出仅用均匀随机比特精确模拟任意有理概率 $a/b$ 的拒绝抽样方案及期望比特数）；结合例 13.13 检验公式 $(x\lor y)\land(\neg x\lor z)\land y$。
 5. **13.5** **[挑战]**  证明 Schwartz–Zippel 上界 (13.6) 是紧的（对任意 $d\le |S|$ 构造非零多项式使等号成立）；并证明若域 $\mathbb{F}_q$ 上多元多项式 $P\in\mathbb{F}_q[x_1,\dots,x_n]$ 在每个变元上的单独次数皆严格小于 $q$ 且在 $\mathbb{F}_q^n$ 上处处取值为 $0$，则 $P$ 必为形式零多项式。
-6. **13.6** **[编程]**  编写自包含 Python 程序，固定随机种子完成两项实验：(a) 在有限域 $\mathbb{F}_p$（$p=1009$）上构造一般无向图的 Tutte 矩阵并经模 $p$ 高斯消元判定完美匹配（验证 Petersen 图存在完美匹配、无完美匹配的星型/二部失衡图 $K_{2,4}$ 行列式恒零），同时在 $\mathbb{F}_5$ 上枚举验证 $K_{2,2}$ 的精确漏检率 $29/125$；(b) 实现定理 13.12 的 Karp–Luby–Madras DNF 近似计数算法，在一个 $12$ 变量、$8$ 子句的显式 DNF 公式上与暴力精确计数对比样本量 $N\in\{200,1000,5000\}$ 下的相对误差收敛性。
+6. **13.6** **[编程]**  编写自包含 Python 程序，固定随机种子完成两项实验：(a) 在有限域 $\mathbb{F}_p$（$p=1009$）上构造一般无向图的 Tutte 矩阵并经模 $p$ 高斯消元判定完美匹配（验证 Petersen 图存在完美匹配、无完美匹配的失衡二分图 $K_{2,4}$ 行列式恒零），同时在 $\mathbb{F}_5$ 上枚举验证 $K_{2,2}$ 的精确漏检率 $29/125$；(b) 实现定理 13.12 的 Karp–Luby–Madras DNF 近似计数算法，在一个 $12$ 变量、$8$ 子句的显式 DNF 公式上与暴力精确计数对比样本量 $N\in\{200,1000,5000\}$ 下的相对误差收敛性。

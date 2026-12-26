@@ -25,7 +25,7 @@
 
 \subsection{全概率公式与 Bayes 定理}
 
-设 $B_1, \dots, B_k$ 构成 $\Omega$ 的一个划分（两两互斥且并集为 $\Omega$，呼应第~1 章），且各 $\Prob(B_i) > 0$。则对任意事件 $A$ 有\textbf{全概率公式} $\Prob(A) = \sum_{j=1}^k \Prob(A \mid B_j)\Prob(B_j)$，反解条件概率即得 \textbf{Bayes 定理}：
+设 $B_1, \dots, B_k$ 构成 $\Omega$ 的一个划分（两两互斥且并集为 $\Omega$，呼应第~1 章），且各 $\Prob(B_i) > 0$。则对任意事件 $A$ 有\textbf{全概率公式} $\Prob(A) = \sum_{j=1}^k \Prob(A \mid B_j)\Prob(B_j)$。当 $\Prob(A)>0$ 时，代入条件概率的定义即得 \textbf{Bayes 定理}：
 \idxtarget{idx:v0_bayes}
 \[
   \Prob(B_i \mid A) = \frac{\Prob(A \mid B_i)\Prob(B_i)}{\sum_{j=1}^k \Prob(A \mid B_j)\Prob(B_j)}.
@@ -37,7 +37,7 @@
 \]
 因为健康人群基数是患病人群的 $99$ 倍，即便假阳性率仅 $5\%$，假阳性绝对人数仍高达真阳性人数的 $5$ 倍。
 
-\noindent\textbf{例 2（Monty Hall 三门问题）}：三扇门后一车两羊，你先选门 $1$；主持人知晓车的位置，从门 $2, 3$ 中打开一扇有羊的门（比如门 $3$），问是否应改选门 $2$？初始你选中车的概率是 $\frac{1}{3}$，车在门 $2, 3$ 之一的总概率是 $\frac{2}{3}$；主持人有意识地排除门 $3$ 并不改变“你一开始没选对”这一 $\frac{2}{3}$ 的概率，因此它全部集中到了门 $2$ 上——\textbf{换门胜率为 $\frac{2}{3}$，不换为 $\frac{1}{3}$}（用 Bayes 公式严格核对：设事件 $O_3$ 为主持人打开门 $3$，车在门 $1, 2, 3$ 时 $\Prob(O_3 \mid C_i)$ 分别为 $\frac{1}{2}, 1, 0$，故 $\Prob(C_2 \mid O_3) = \frac{1\cdot 1/3}{\frac{1}{2}\cdot\frac{1}{3} + 1\cdot\frac{1}{3} + 0} = \frac{2}{3}$）。
+\noindent\textbf{例 2（Monty Hall 三门问题）}：一车两羊随机藏在三扇门后，你先选门 $1$。主持人知道车在哪里，从另两扇门中打开一扇有羊的门，有两扇可开时掷一枚公平硬币决定。该不该换门？换门恰好在第一次选错时获胜，所以\textbf{换门胜率为 $\frac{2}{3}$，不换为 $\frac{1}{3}$}（用 Bayes 公式严格核对：设事件 $O_3$ 为主持人打开门 $3$，车在门 $1, 2, 3$ 时 $\Prob(O_3 \mid C_i)$ 分别为 $\frac{1}{2}, 1, 0$，故 $\Prob(C_2 \mid O_3) = \frac{1\cdot 1/3}{\frac{1}{2}\cdot\frac{1}{3} + 1\cdot\frac{1}{3} + 0} = \frac{2}{3}$）。
 
 % ============================================================================
 \section{随机变量、期望方差与常见分布}\label{sec:ch14-dist}
@@ -58,7 +58,7 @@
 \]
 （无论人数多少，平均总有 $1$ 人拿对自己的帽子。）
 
-\textbf{方差} $\Var(X) \coloneqq \E[(X - \E[X])^2] = \E[X^2] - (\E[X])^2$ 衡量离散程度，满足 $\Var(aX + b) = a^2 \Var(X)$；两变量独立（只需不相关）时有 $\Var(X + Y) = \Var(X) + \Var(Y)$。一般地，定义\textbf{协方差} $\Cov(X, Y) \coloneqq \E[(X - \mu_X)(Y - \mu_Y)] = \E[XY] - \mu_X \mu_Y$ 与\textbf{相关系数}
+\textbf{方差} $\Var(X) \coloneqq \E[(X - \E[X])^2] = \E[X^2] - (\E[X])^2$ 衡量离散程度，满足 $\Var(aX + b) = a^2 \Var(X)$；两变量独立（只需不相关）时有 $\Var(X + Y) = \Var(X) + \Var(Y)$。一般地，定义\textbf{协方差} $\Cov(X, Y) \coloneqq \E[(X - \mu_X)(Y - \mu_Y)] = \E[XY] - \mu_X \mu_Y$。把两个有正有限方差的变量标准化后，它们的协方差就是\textbf{相关系数}
 \[
   \rho_{XY} \coloneqq \frac{\Cov(X, Y)}{\sqrt{\Var(X)\Var(Y)}} \in [-1, 1].
 \]
@@ -151,10 +151,10 @@
 \subsection{点估计、置信区间、\texorpdfstring{$p$}{p} 值与一元线性回归}
 
 \begin{itemize}[leftmargin=1.6em]
-  \item \textbf{无偏估计与 Bessel 修正}：若 $\E[\hat{\theta}] = \theta$，称 $\hat{\theta}$ 为 $\theta$ 的\textbf{无偏估计}。样本均值 $\bar{X}$ 无偏估计 $\mu$；而样本方差需除以 $n - 1$（而非 $n$）：$S^2 \coloneqq \frac{1}{n - 1}\sum_{i=1}^n (X_i - \bar{X})^2$ 才满足 $\E[S^2] = \sigma^2$（因为围绕 $\bar{X}$ 的平方和比围绕真均值 $\mu$ 恰好系统性地小了 $\sigma^2$，见习题~14.4）。
-  \item \textbf{置信区间（CI）}：例如正态均值 $95\%$ 置信区间 $\bar{X} \pm 1.96\,\sigma/\sqrt{n}$。正确理解是\textbf{频率意义}：若重复独立抽样 $100$ 次并各构造一个区间，长期约有 $95$ 个区间盖住固定真值 $\mu$（而非“真值 $\mu$ 有 $95\%$ 概率落进本次算出的具体区间”）。
-  \item \textbf{$p$ 值}：在原假设 $H_0$ 成立前提下，观测到当前样本或更极端结果的概率。它\textbf{不是} $\Prob(H_0 \mid \text{数据})$，也不衡量效应量大小；结合 Bayes 假阳性率例子，样本量极小时仅凭 $p < 0.05$ 往往伴随较高的假发现风险。
-  \item \textbf{一元最小二乘线性回归}：给定散点 $(x_i, y_i)$，寻找直线 $\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$ 使残差平方和 $\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2$ 最小。这就是第~6 章正规方程 $M^\top M \hat{\beta} = M^\top y$ 的二维特例，解出：
+  \item \textbf{无偏估计与 Bessel 修正}：若 $\E[\hat{\theta}] = \theta$，称 $\hat{\theta}$ 为 $\theta$ 的\textbf{无偏估计}。样本均值 $\bar{X}$ 无偏估计 $\mu$；而样本方差需除以 $n - 1$（而非 $n$）：$S^2 \coloneqq \frac{1}{n - 1}\sum_{i=1}^n (X_i - \bar{X})^2$ 才满足 $\E[S^2] = \sigma^2$（用 $\bar X$ 代替 $\mu$ 后，离差平方和的期望恰好减少 $\sigma^2$，见习题~14.4）。
+  \item \textbf{置信区间（CI）}：例如已知标准差 $\sigma$ 时，正态总体均值的 $95\%$ 置信区间 $\bar{X} \pm 1.96\,\sigma/\sqrt{n}$。正确理解是\textbf{频率意义}：若重复独立抽样 $100$ 次并各构造一个区间，长期约有 $95$ 个区间盖住固定真值 $\mu$（而非“真值 $\mu$ 有 $95\%$ 概率落进本次算出的具体区间”）。
+  \item \textbf{$p$ 值}：在原假设 $H_0$ 下，检验统计量取到至少像观测值这样极端的结果的概率。“极端”的方向由检验事先规定。$p$ 值既不表示 $\Prob(H_0\mid\text{数据})$，也不衡量效应大小。
+  \item \textbf{一元最小二乘线性回归}：给定横坐标不全相同的散点 $(x_i, y_i)$，寻找直线 $\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$ 使残差平方和 $\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2$ 最小。这就是第~6 章正规方程 $M^\top M \hat{\beta} = M^\top y$ 的二维特例，解出：
   \idxtarget{idx:v0_ols_regression}
   \[
     \hat{\beta}_1 = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^n (x_i - \bar{x})^2} = \frac{s_{xy}}{s_x^2},
@@ -168,7 +168,7 @@
 % ============================================================================
 
 \begin{codemirror}[NumPy：假阳性 Bayes 模拟、Binomial--Poisson 收敛、CLT 与 OLS]
-  下方脚本依次验证：假阳性罕见病检测的模拟后验阳性率约 $1/6$；$\mathrm{Bin}(1000, 3/1000)$ 与 $\mathrm{Pois}(3)$ 分布吻合；均匀分布样本均值的标准化直方落入 $[-1.96, 1.96]$ 的比例接近 $95\%$；以及手写最小二乘公式与 \texttt{np.linalg.lstsq} 精确一致。
+  下方脚本依次验证：罕见病检测呈阳性的人中，模拟患病比例约 $1/6$；$\mathrm{Bin}(1000, 3/1000)$ 与 $\mathrm{Pois}(3)$ 分布吻合；均匀分布样本均值的标准化直方落入 $[-1.96, 1.96]$ 的比例接近 $95\%$；以及手写最小二乘公式与 \texttt{np.linalg.lstsq} 精确一致。
 
 \begin{pythoncode}
 import math, numpy as np
@@ -208,7 +208,7 @@ lst = np.linalg.lstsq(M, y, rcond=None)[0]
 print(f"OLS formula=({b0:.4f}, {b1:.4f}) vs lstsq=({lst[0]:.4f}, {lst[1]:.4f})")
 \end{pythoncode}
 
-  \textbf{运行结果与观察}：假阳性模拟后验概率精准落在 $1/6 \approx 0.1667$ 附近（本次采样为 $0.1684$）；$\mathrm{Bin}(1000, 0.003)$ 与 $\mathrm{Pois}(3)$ 在 $k = 0\ldots 11$ 的最大质量差值仅 $3.37\times 10^{-4}$；$30$ 个均匀变量的标准化均值呈现均值为 $+0.010$、标准差为 $1.001$ 且 $94.87\%$ 落于 $[-1.96, 1.96]$ 的正态形态；手写 OLS 公式与矩阵最小二乘解完全吻合（截距 $0.05$，斜率 $1.99$）。
+  \textbf{运行结果与观察}：模拟中阳性者的患病比例落在 $1/6 \approx 0.1667$ 附近（本次采样为 $0.1684$）；$\mathrm{Bin}(1000, 0.003)$ 与 $\mathrm{Pois}(3)$ 在 $k = 0\ldots 11$ 的最大质量差值仅 $3.37\times 10^{-4}$；$30$ 个均匀变量的标准化均值呈现均值为 $+0.010$、标准差为 $1.001$ 且 $94.87\%$ 落于 $[-1.96, 1.96]$ 的正态形态；手写 OLS 公式与矩阵最小二乘解完全吻合（截距 $0.05$，斜率 $1.99$）。
 \end{codemirror}
 
 \begin{pitfall}[三个最常见的统计与概率误读]
@@ -224,7 +224,7 @@ print(f"OLS formula=({b0:.4f}, {b1:.4f}) vs lstsq=({lst[0]:.4f}, {lst[1]:.4f})")
 % ============================================================================
 \begin{exercises}
   \item \easy
-    承接正文罕见病检验例题（患病率 $1\%$、灵敏度 $99\%$、假阳性率 $5\%$）：假设该患者在\textbf{条件独立}下进行了第二次同款检测，结果\textbf{再次呈阳性}。用 Bayes 更新计算此人真正患病的后验概率（提示：直接将第一次的后验 $1/6$ 当作第二次的新先验）。
+    承接正文罕见病检验例题（患病率 $1\%$、灵敏度 $99\%$、假阳性率 $5\%$）：此人用同款试剂复检，结果\textbf{再次呈阳性}。设给定患病与否后，两次检测结果相互独立。用 Bayes 更新计算此人真正患病的后验概率（提示：直接将第一次的后验 $1/6$ 当作第二次的新先验）。
 
   \item \easy
     (a) （\textbf{赠券收集问题}）麦片盒里随机藏有 $n$ 种等可能赠券之一，利用期望线性性证明：集齐全部 $n$ 种赠券所需的期望购买盒数恰好是 $n H_n = n\sum_{k=1}^n \frac{1}{k}$（提示：记 $T_k$ 为已有 $k - 1$ 种后抽到第 $k$ 种新赠券还需的盒数，服从几何分布）；
@@ -242,7 +242,7 @@ print(f"OLS formula=({b0:.4f}, {b1:.4f}) vs lstsq=({lst[0]:.4f}, {lst[1]:.4f})")
     (b) 已知某分布均值 $50$、标准差 $4$，用 Chebyshev 不等式给出样本值落在 $(40, 60)$ 内的概率下界。
 
   \item \hard
-    （\textbf{OLS 最小二乘推导与决定系数 $R^2 = \rho_{xy}^2$}）
+    （\textbf{OLS 最小二乘推导与决定系数 $R^2 = r_{xy}^2$}）设散点的横、纵坐标都有正的样本方差。
     (a) 通过对残差平方和 $L(\beta_0, \beta_1) = \sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2$ 求偏导并置零（以及核验与第~6 章正规方程一致），推导 $\hat{\beta}_1 = \frac{s_{xy}}{s_x^2}$ 与 $\hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x}$；
     (b) 定义拟合值 $\hat{y}_i = \hat{\beta}_0 + \hat{\beta}_1 x_i$、残差 $e_i = y_i - \hat{y}_i$。证明正交分解 $\sum (y_i - \bar{y})^2 = \sum (\hat{y}_i - \bar{y})^2 + \sum e_i^2$，并据此证明决定系数 $R^2 \coloneqq \frac{\mathrm{SSR}}{\mathrm{SST}}$ 恰好等于样本相关系数的平方 $r_{xy}^2$。
 

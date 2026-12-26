@@ -21,7 +21,7 @@ $H^*(\mathbb{CP}^n;\C) = \C[H]/(H^{n+1})$ 以 $T_a \coloneqq H^a$（$0\le a \le 
   \[
     H^{\star(n+1)} = H \star H^n = \langle H, H^n, H^n\rangle_{0,1}^{\mathbb{CP}^n}\, q \cdot 1.
   \]
-  应用除子公理（$\int_{[\text{line}]} H = 1$），得 $\langle H, [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n} = \langle [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n}$。因 $\mathbb{CP}^n$ 为凸簇（$H^1(\mathbb{CP}^1, u^*T\mathbb{CP}^n) = 0$），模空间光滑且经过两个互异点的射影直线唯一存在并横截相交，故 $\langle [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n} = 1$，于是 $H^{\star(n+1)} = q$。
+  应用除子公理（$\int_{[\text{line}]} H = 1$），得 $\langle H, [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n} = \langle [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n}$。因 $\mathbb{CP}^n$ 为凸簇（$H^1(\mathbb{CP}^1, u^*T\mathbb{CP}^n) = 0$），模空间光滑。双点评价映射在两点互异的开集上是同构，其逆给两点配上经过它们的唯一直线并作相应标记，故 $\langle [\mathrm{pt}], [\mathrm{pt}]\rangle_{0,1}^{\mathbb{CP}^n} = 1$，于是 $H^{\star(n+1)} = q$。
 \end{enumerate}
 由此自然同态 $\C[H, q]/(H^{n+1}-q) \to QH^*(\mathbb{CP}^n)$ 将 $H^k$ 映为基向量 $H^{\star k}$（$0\le k\le n$），必为 $\C[q]$-代数同构；顺便由结合律亦知，当 $a+b+c = 2n+1$ 时 $\langle H^a, H^b, H^c\rangle_{0,1}^{\mathbb{CP}^n} = 1$。
 \end{solution}
@@ -89,7 +89,7 @@ $H^*(\mathbb{CP}^n;\C) = \C[H]/(H^{n+1})$ 以 $T_a \coloneqq H^a$（$0\le a \le 
 \]
 与 $K_{ttt}(q) = 5 + \sum_{d\ge 1} d^3 N_{0,d} q^d$ 逐项比较，得 $N_{0,1} = 2875$ 及 $N_{0,2} = \frac{4876875}{2^3} = \frac{4874000 + 2875}{8} = 609250 + \frac{2875}{8}$。
 
-\textbf{多覆叠解释与 $d=3$ 关系}：一般五次超曲面上的 $n_1 = 2875$ 条孤立直线均以法丛 $\OO(-1)\oplus\OO(-1)$ 刚性嵌入。按 Aspinwall--Morrison 公式，每条直线上的 $2$ 次分支覆叠 $\mathbb{CP}^1 \to \mathbb{CP}^1$ 对 $N_{0,2}$ 贡献 $\frac{1}{2^3} = \frac{1}{8}$，总计贡献 $\frac{2875}{8}$；扣除后余下的 $n_2 = 609250$ 即为真正的不可约光滑圆锥曲线条数。类似地，因 $3$ 为素数，$d=3$ 阶多覆叠仅来自 $2875$ 条直线的 $3$ 重覆叠，故精确关系为 $N_{0,3} = n_3 + \frac{n_1}{3^3} = 317206375 + \frac{2875}{27}$。
+\textbf{多覆叠解释与 $d=3$ 关系}：一般五次超曲面上的 $n_1 = 2875$ 条孤立直线均以法丛 $\OO(-1)\oplus\OO(-1)$ 刚性嵌入。按 Aspinwall--Morrison 公式，每条直线上的全部 $2$ 次分支覆叠 $\mathbb{CP}^1 \to \mathbb{CP}^1$ 对 $N_{0,2}$ 合计贡献 $\frac{1}{2^3} = \frac{1}{8}$，总计贡献 $\frac{2875}{8}$；扣除后余下的 $n_2 = 609250$ 即为真正的不可约光滑圆锥曲线条数。类似地，因 $3$ 为素数，$d=3$ 阶多覆叠仅来自 $2875$ 条直线的 $3$ 重覆叠，故精确关系为 $N_{0,3} = n_3 + \frac{n_1}{3^3} = 317206375 + \frac{2875}{27}$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-4}]
@@ -149,7 +149,7 @@ $\mathbb{CP}^2$ 的扇射线 $v_1=(1,0),\, v_2=(0,1),\, v_3=(-1,-1)$ 满足线�
 \[
   \det(B_k - A,\; C_k - A) = \Bigl(k - \tfrac{m}{2}\Bigr)(2k - m) = 2\Bigl(k - \tfrac{m}{2}\Bigr)^2 \ge 0,
 \]
-每个 $k \in \Z$ 均给出唯一逆时针定向（$A\xrightarrow{L_0} B_k \xrightarrow{L_1} C_k \xrightarrow{L_2} A$）的全纯三角形 $\Delta_{k,m}$，面积为 $(k - \frac{m}{2})^2$（$k=m=0$ 退化为常三角形，面积为 $0$）。带入权重 $e^{2\pi i \rho \operatorname{Area}(\Delta_{k,m})}$ 求和得
+除 $k=m=0$ 外，每个 $k \in \Z$ 均给出唯一逆时针定向（$A\xrightarrow{L_0} B_k \xrightarrow{L_1} C_k \xrightarrow{L_2} A$）的全纯三角形 $\Delta_{k,m}$，面积为 $(k - \frac{m}{2})^2$（$k=m=0$ 退化为常三角形，面积为 $0$，在相同的定向约定下贡献 $1$）。带入权重 $e^{2\pi i \rho \operatorname{Area}(\Delta_{k,m})}$ 求和得
 \[
   m_2(q_0, p_0)
   = \left(\sum_{k\in\Z} e^{2\pi i \rho k^2}\right) r_0
@@ -168,7 +168,7 @@ $\mathbb{CP}^2$ 的扇射线 $v_1=(1,0),\, v_2=(0,1),\, v_3=(-1,-1)$ 满足线�
 \end{solution}
 
 \begin{solution}[\ref{ex:ch19-6}]
-对于四类光滑单参数加权射影 Calabi--Yau 三维超曲面 $X_d \subset \mathbb{WP}^4_{w_1,\dots,w_5}$（$d = \sum_{i=1}^5 w_i$），经典三次交数为 $\kappa = \frac{d}{\prod_{i=1}^5 w_i}$，基本周期系数 $a_n = \frac{(dn)!}{\prod_{i=1}^5 (w_i n)!}$ 满足递推比值 $\frac{a_{n+1}}{a_n} = c\frac{\prod_{j=1}^4(n+\alpha_j)}{(n+1)^4}$，其中判别常数 $c = \frac{d^d}{\prod_{i=1}^5 w_i^{w_i}}$ 且指标满足 $\sum_{j=1}^4 \alpha_j = 2$（四类情形的 $(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ 依次为 $(\frac{1}{5},\frac{2}{5},\frac{3}{5},\frac{4}{5})$、$(\frac{1}{6},\frac{1}{3},\frac{2}{3},\frac{5}{6})$、$(\frac{1}{8},\frac{3}{8},\frac{5}{8},\frac{7}{8})$、$(\frac{1}{10},\frac{3}{10},\frac{7}{10},\frac{9}{10})$）。由定理~\ref{thm:ch19-pf-yukawa} 同样的 Griffiths 横截性推导，未规范化 Yukawa 耦合统一为 $K_{zzz} = \frac{\kappa}{z^3(1 - cz)}$，对数周期部系数为 $b_n = a_n\bigl(d H_{dn} - \sum_{i=1}^5 w_i H_{w_i n}\bigr)$。以下自包含 Python 程序精确验证全部四类超曲面的 Picard--Fuchs 方程并提取前四阶整数瞬子数：
+对于四类光滑单参数加权射影 Calabi--Yau 三维超曲面 $X_d \subset \mathbb{WP}^4_{w_1,\dots,w_5}$（$d = \sum_{i=1}^5 w_i$），经典三次交数为 $\kappa = \frac{d}{\prod_{i=1}^5 w_i}$，基本周期系数 $a_n = \frac{(dn)!}{\prod_{i=1}^5 (w_i n)!}$ 满足递推比值 $\frac{a_{n+1}}{a_n} = c\frac{\prod_{j=1}^4(n+\alpha_j)}{(n+1)^4}$，其中判别常数 $c = \frac{d^d}{\prod_{i=1}^5 w_i^{w_i}}$ 且指标满足 $\sum_{j=1}^4 \alpha_j = 2$（四类情形的 $(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ 依次为 $(\frac{1}{5},\frac{2}{5},\frac{3}{5},\frac{4}{5})$、$(\frac{1}{6},\frac{1}{3},\frac{2}{3},\frac{5}{6})$、$(\frac{1}{8},\frac{3}{8},\frac{5}{8},\frac{7}{8})$、$(\frac{1}{10},\frac{3}{10},\frac{7}{10},\frac{9}{10})$）。由定理~\ref{thm:ch19-pf-yukawa} 同样的 Griffiths 横截性推导，未规范化 Yukawa 耦合统一为 $K_{zzz} = \frac{\kappa}{z^3(1 - cz)}$，对数周期部系数为 $b_n = a_n\bigl(d H_{dn} - \sum_{i=1}^5 w_i H_{w_i n}\bigr)$。以下自包含 Python 程序逐项核验四类超曲面的 Picard--Fuchs 方程至截断阶并提取前四阶整数瞬子数：
 
 \begin{pythoncode}
 from fractions import Fraction

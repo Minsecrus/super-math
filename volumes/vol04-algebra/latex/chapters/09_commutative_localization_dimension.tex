@@ -3,7 +3,7 @@
 % ============================================================================
 \chapter{交换代数核心：局部化、准素分解与维数理论}\label{ch:9}
 \begin{intuition}[从素因子分解到簇的维数]
-  整数的算术依赖三件事：可以只看一个素数 $p$（把与 $p$ 互素的整数都视为可逆）；每个整数唯一地分解为素数幂之积；素理想链至多只有 $0 \subsetneq (p)$ 一层，即 $\Z$ 是一维的。本章把这三件事推广到一般交换环。\textbf{局部化}把“只看一个素理想附近”变成环的构造；\textbf{准素分解}把素因子分解推广为理想的有限交分解，并确定其中与分解方式无关的部分；\textbf{Krull 维数}以素理想链的长度度量环的大小，它在域上有限生成的整环上等于分式域的超越次数，在 Noether 局部环上等于 Hilbert--Samuel 多项式的次数。贯穿三部分的工具是 Nakayama 引理、Noether 条件与整扩张。
+  整数的算术依赖三件事：可以只看一个素数 $p$（把与 $p$ 互素的整数都视为可逆）；每个大于 $1$ 的整数唯一地分解为不同素数的幂之积；素理想链至多只有 $0 \subsetneq (p)$ 一层，即 $\Z$ 是一维的。本章把这三件事推广到一般交换环。\textbf{局部化}把“只看一个素理想附近”变成环的构造；\textbf{准素分解}把素因子分解推广为理想的有限交分解，并确定其中与分解方式无关的部分；\textbf{Krull 维数}以素理想链的长度度量环的大小，它在域上有限生成的整环上等于分式域的超越次数，在 Noether 局部环上等于 Hilbert--Samuel 多项式的次数。贯穿三部分的工具是 Nakayama 引理、Noether 条件与整扩张。
 
   三大试水宇宙中，同一组概念的形态如下。
   \begin{itemize}[leftmargin=1.4em]
@@ -172,7 +172,7 @@
 \begin{example}[嵌入分支]\label{ex:ch9-embedded}
   在 $A = k[x,y]$ 中令 $I = (x^2, xy)$，$\fm = (x, y)$。对 $f \in A$，$xf \in (x^2, y)$ 当且仅当 $f(x, 0) \in (x)$，即 $f \in \fm$；同理 $xf \in \fm^2$ 当且仅当 $f \in \fm$。于是
   \[ I = x\fm = (x) \cap (x^2, y) = (x) \cap \fm^2, \]
-  两者都是极小准素分解（$(x^2, y)$ 与 $\fm^2$ 的根为极大理想 $\fm$，由引理~\ref{lem:ch9-primary-facts}(1) 是准素的）。$\Ass(A/I) = \{(x), \fm\}$ 分别由 $(I : y) = (x)$ 与 $(I : x) = \fm$ 实现。$V(I)$ 只是直线 $x = 0$，嵌入素理想 $\fm$ 对应原点处的“嵌入点”：$\bar x \neq 0$ 于 $A/I$，但它被 $\fm$ 零化。孤立分支 $(x)$ 是唯一的；嵌入分支不唯一：对每个 $c \in k$，同样的论证给出 $I = (x) \cap (x^2, y + cx)$。
+  两者都是极小准素分解（$(x^2, y)$ 与 $\fm^2$ 的根为极大理想 $\fm$，由引理~\ref{lem:ch9-primary-facts}(1) 是准素的）。$\Ass(A/I) = \{(x), \fm\}$ 分别由 $(I : y) = (x)$ 与 $(I : x) = \fm$ 实现。$V(I)$ 只是直线 $x = 0$，嵌入素理想 $\fm$ 对应原点处的“嵌入点”：$\bar x \neq 0$ 于 $A/I$，但它被 $\fm$ 零化。孤立分支 $(x)$ 是唯一的；嵌入分支却有无穷多个。事实上，对每个 $n \ge 1$，$\fq_n = (x^2, xy, y^n)$ 的根都是 $\fm$，而 $(x) \cap \fq_n = I$。
 
   在其余两个宇宙中：$\Z$ 中 $(n) = \bigcap_i (p_i^{e_i})$ 没有嵌入素理想。对 $T \in M_n(k)$，若 $m_T = \prod_i (t - \lambda_i)^{e_i}$（$\lambda_i$ 互异），则 $(m_T) = \bigcap_i ((t - \lambda_i)^{e_i})$，中国剩余定理给出
   \[ k[T] \cong \prod\nolimits_i k[t]/\bigl((t - \lambda_i)^{e_i}\bigr), \]
@@ -183,7 +183,7 @@
 
   (2) \emph{准素理想不必是素理想的幂。}$(x^2, y) \subseteq k[x,y]$ 是 $\fm$-准素的，但 $\fm^2 \subsetneq (x^2, y) \subsetneq \fm$。
 
-  (3) \emph{嵌入分支不唯一。}例~\ref{ex:ch9-embedded} 中有无穷多个不同的嵌入分支 $(x^2, y + cx)$。
+  (3) \emph{嵌入分支不唯一。}例~\ref{ex:ch9-embedded} 中，嵌入分支 $\fq_n$ 模去 $(x)$ 后依次为 $(y^n)$，因而两两不同。
 
   度量这些现象的不变量是 $\Ass(A/I)$ 与 $I$ 的极小素理想集之差：差集非空时，$I$ 带有 $V(I)$ 看不见的嵌入信息，只有根集与孤立分支由 $I$ 唯一确定。
 \end{pitfall}
@@ -372,7 +372,7 @@
   \idxtarget{idx:ch9-krull-intersection}设 $A$ 为 Noether 环，$I$ 为理想，$M$ 为有限生成 $A$-模，$N = \bigcap_n I^nM$。则存在 $a \in I$ 使 $(1 + a)N = 0$。因此：若 $I \subseteq \operatorname{Jac}(A)$，则 $N = 0$，特别地 Noether 局部环满足 $\bigcap_n \fm^n = 0$，$A \to \widehat A$ 是单射；若 $A$ 是整环且 $I \neq A$，则 $\bigcap_n I^n = 0$。
 \end{theorem}
 \begin{proof}
-  对一切 $n$ 有 $N = I^nM \cap N$。取 Artin--Rees 引理中的 $c$，则 $N = I^{c+1}M \cap N = I(I^cM \cap N) \subseteq IN \subseteq N$，故 $N = IN$。$N$ 有限生成，由定理~\ref{thm:ch9-nakayama}(1) 得结论。整环情形：$1 + a \neq 0$（因 $I \neq A$），由 $(1 + a)N = 0$ 得 $N = 0$。
+  对一切 $n$ 有 $N = I^nM \cap N$。取 Artin--Rees 引理中的 $c$，则 $N = I^{c+1}M \cap N = I(I^cM \cap N) \subseteq IN \subseteq N$，故 $N = IN$。$N$ 有限生成，由定理~\ref{thm:ch9-nakayama}(1) 得结论。当 $A$ 是整环、$I$ 是真理想时，取 $M=A$。此时 $1+a\ne 0$，故 $N=0$。
 \end{proof}
 Noether 条件不可省：在原点处光滑函数芽构成的局部环中，$f(x) = e^{-1/x^2}$（$f(0) = 0$）的各阶导数在 $0$ 处为零，于是对每个 $n$，$f = x^n \cdot (f/x^n)$ 且 $f/x^n$ 是光滑芽，$f \in \bigcap_n \fm^n$ 但 $f \neq 0$。
 \begin{proposition}[完备化的正合性与平坦性]\label{prop:ch9-completion-flat}
@@ -421,9 +421,9 @@ $A/\fq$ 是 Artin 环，$\gr_\fq(A) = \bigoplus_n \fq^n/\fq^{n+1}$ 由 $\fq$ 的
 \begin{proof}[证明要点]
   证明循环不等式 $\delta(A) \ge d(A) \ge \dim A \ge \delta(A)$。(i) 若 $\fq$ 由 $\delta$ 个元素生成，上面已说明 $\deg \chi_\fq \le \delta$。(ii) 对 $d(A)$ 归纳证明 $\dim A \le d(A)$。$d(A) = 0$ 时对大的 $n$ 有 $\fm^n = \fm^{n+1}$，由 Nakayama 引理 $\fm^n = 0$，每个素理想都含 $\fm$，$\dim A = 0$。一般地，给定链 $\fp_0 \subsetneq \fp_1 \subsetneq \cdots \subsetneq \fp_e = \fm$，取 $x \in \fp_1 \setminus \fp_0$，则 $x$ 在 $M = A/\fp_0$ 上不是零因子。由满射 $A \to M$ 得 $d(M) \le d(A)$，其中 $d(M) = \deg \chi^M_\fm$。由 Artin--Rees 引理，存在 $c$ 使 $xM \cap \fm^nM \subseteq x\fm^{n-c}M$，而 $xM \cong M$，故
   \[ \ell(M/(xM + \fm^nM)) \le \chi^M_\fm(n) - \chi^M_\fm(n - c), \]
-  右端对大的 $n$ 是次数 $d(M) - 1$ 的多项式，从而 $d(A/(\fp_0 + xA)) \le d(A) - 1$。链 $\fp_1 \subsetneq \cdots \subsetneq \fp_e$ 在 $A/(\fp_0 + xA)$ 中给出长为 $e - 1$ 的链，由归纳假设 $e - 1 \le d(A) - 1$。(iii) 由素理想回避逐个选取 $x_1, \dots, x_{\dim A} \in \fm$，使每一步避开所有使维数达到最大的极小素理想，从而 $\dim A/(x_1, \dots, x_i) = \dim A - i$，最后得到由 $\dim A$ 个元素生成的 $\fm$-准素理想。
+  右端对大的 $n$ 是次数 $d(M) - 1$ 的多项式，从而 $d(A/(\fp_0 + xA)) \le d(A) - 1$。链 $\fp_1 \subsetneq \cdots \subsetneq \fp_e$ 在 $A/(\fp_0 + xA)$ 中给出长为 $e - 1$ 的链，由归纳假设 $e - 1 \le d(A) - 1$。(iii) 由高度定理~\ref{thm:ch9-pit}(3)，$\fm$ 是某个由 $\dim A$ 个元素生成的理想的极小素理想。因 $A$ 是局部环，该理想的根就是 $\fm$，故它是 $\fm$-准素的。
 \end{proof}
-由此重新得到 $\dim A < \infty$、$\dim A \le \dim_\kappa \fm/\fm^2$ 与高度定理。又因 $A/\fm^n \cong \widehat A/\widehat\fm^n$，$A$ 与其 $\fm$-进完备化有相同的 Hilbert--Samuel 函数，故 $\dim \widehat A = \dim A$。对 $S_0 = k$ 且由有限个 $1$ 次元素生成的分次 $k$-代数 $S$，把定理用于 $S$ 在 $S_+$ 处的局部化可以证明：$\dim S = \deg P_S + 1$，且 $P_S$ 的首项系数乘以 $(\deg P_S)!$ 是 $\Proj S$ 的次数（证明从略）。
+由此也可看出 $\dim A \le \dim_\kappa \fm/\fm^2 < \infty$。又因 $A/\fm^n \cong \widehat A/\widehat\fm^n$，$A$ 与其 $\fm$-进完备化有相同的 Hilbert--Samuel 函数，故 $\dim \widehat A = \dim A$。设 $S$ 为标准分次 $k$-代数，即 $S_0=k$ 且 $S$ 由有限个一次元生成。$S_{S_+}$ 的 Hilbert--Samuel 函数为 $\sum_{t=0}^{n-1}H_S(t)$。当 $\Proj S$ 非空时，由此得 $\dim S=\deg P_S+1$，且 $P_S$ 的首项系数乘以 $(\deg P_S)!$ 就是 $\Proj S$ 的次数。
 \begin{example}[光滑点、结点与尖点]\label{ex:ch9-multiplicity}
   (1) $A = k[x_1, \dots, x_n]_{(x)}$：$\ell(A/\fm^s)$ 等于次数小于 $s$ 的单项式个数 $\binom{s+n-1}{n}$，故 $d = n$、$e = 1$，$A$ 是正则局部环。(2) 对 $R = k[x,y]_{(x,y)}$ 与 $0 \neq f \in (x,y)$，设 $f$ 的最低次齐次部分 $f_*$ 的次数为 $e$。$\gr_\fm(R) = k[x,y]$ 是整环，故 $(f)$ 的首项理想由 $f_*$ 生成，$\gr_\fm(R/(f)) \cong k[x,y]/(f_*)$。对结点 $f = y^2 - x^2 - x^3$，$f_* = y^2 - x^2$，故 $B = R/(f)$ 满足 $\dim_k \fm^t B/\fm^{t+1}B = 2$（$t \ge 1$），$\ell(B/\fm^sB) = 2s - 1$，$d = 1$、$e(B) = 2$，而 $\dim_k \fm B/\fm^2B = 2 > 1$：原点是奇点。$\Char k \neq 2$ 时 $f_* = (y - x)(y + x)$，重数 $2$ 对应过原点的两个分支。尖点的情形见习题~9.4。
 \end{example}

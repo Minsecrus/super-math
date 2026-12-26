@@ -106,7 +106,7 @@ $$
 - **Lévy 坍缩** $\mathrm{Col}(\omega, <\kappa)$（把某大基数 $\kappa$ 以下的基数坍缩为可数，使 $\kappa$ 成为 $\omega_1$）与 **Easton 定理**（利用乘积力迫证明：除 König 定理与单调性约束外，正则基数上的连续统函数 $\kappa\mapsto 2^\kappa$ 几乎可任意指定）；
 - **随机实数（Random forcing）**：正 Lebesgue 测度 Borel 集按几乎处处包含排序，满足 c.c.c. 但不增加无界实数；
 - **Sacks 力迫**：Cantor 空间上的完美树按包含排序，不坍缩 $\omega_1$ 且添加极小可构造度实数；
-- **Prikry 力迫**：对可测基数 $\kappa$（第 10 章）配以 $\kappa$-完备超滤子，保持全部基数却将 $\kappa$ 的共尾性从 $\kappa$ 改为 $\omega$。
+- **Prikry 力迫**：对可测基数 $\kappa$（第 10 章）配以非主、正规且 $\kappa$-完备的超滤子，保持全部基数却将 $\kappa$ 的共尾性从 $\kappa$ 改为 $\omega$。
 
 ## 9.3 迭代力迫、Martin 公理与力迫模态逻辑
 
@@ -129,9 +129,11 @@ $$
 
 ### 9.3.2 布尔值模型与力迫模态逻辑
 
-每个偏序集 $\mathbb{P}$ 均存在唯一的完备布尔代数完备化 $\mathbb{B}=\mathrm{RO}(\mathbb{P})$（取 $\mathbb{P}$ 序拓扑下的全部**正则开集**，即满足 $\operatorname{int}(\overline{U})=U$ 的开集），其中 $p\mapsto\operatorname{int}(\overline{p\downarrow})$ 为稠密同态，当 $\mathbb{P}$ 可分离时为嵌入。据此也可绕开 CTM，直接在任意布尔完备代数 $\mathbb{B}$ 上构造布尔值模型 $V^{\mathbb{B}}$，将每条句子赋予真值 $[\![\varphi]\!]_{\mathbb{B}}\in\mathbb{B}$。
+每个偏序集 $\mathbb{P}$ 均存在唯一的完备布尔代数完备化 $\mathbb{B}=\mathrm{RO}(\mathbb{P})$（取 $\mathbb{P}$ 上以向下闭集为开集的拓扑的全部**正则开集**，即满足 $\operatorname{int}(\overline{U})=U$ 的开集），其中 $p\mapsto\operatorname{int}(\overline{p\downarrow})$ 为稠密同态，当 $\mathbb{P}$ 可分离时为嵌入。据此也可绕开 CTM，直接在任意布尔完备代数 $\mathbb{B}$ 上构造布尔值模型 $V^{\mathbb{B}}$，将每条句子赋予真值 $[\![\varphi]\!]_{\mathbb{B}}\in\mathbb{B}$。
 
-最后，回到第 3 章的模态逻辑视角：**力迫模态逻辑**将全部（集合论的）力迫扩张视作 Kripke 框架，把 $\Box\varphi$ 解释为“在一切力迫扩张中 $\varphi$ 都成立”（可力迫必然），把 $\Diamond\varphi$ 解释为“存在某个力迫扩张使 $\varphi$ 成立”（可力迫可能）。**Hamkins–Löwe 定理**证明：在 ZFC 之上，一切力迫普遍有效的模态原则恰好等于系统 $\mathbf{S4.2}$（即 K、T、4 加上合流公理 $.2:\Diamond\Box p\to\Box\Diamond p$）：自反性对应平凡力迫 $\{1\}$，传递性对应两步迭代 $\mathbb{P}*\dot{\mathbb{Q}}$，合流性则来自积力迫：任意两个扩张都可经 $\mathbb{P}\times\mathbb{Q}$ 汇合。反过来，要证明没有更多有效原则，用的是一族彼此独立的“按钮”与“开关”：按钮一经力迫便永真，例如“$\omega_n^L$ 被坍缩”；开关可反复改变，例如 $\mathrm{CH}$。
+回到第 3 章的模态逻辑，**力迫模态逻辑**把 $\Box\varphi$ 解释为“在一切集合力迫扩张中 $\varphi$ 都成立”，把 $\Diamond\varphi$ 解释为“在某个集合力迫扩张中 $\varphi$ 成立”。**Hamkins–Löwe 定理**断言，ZFC 可证的普遍有效力迫模态原则恰好组成系统 $\mathbf{S4.2}$，即在 $\mathbf{K}$ 上加入 $\mathbf{T}$、$\mathbf{4}$ 与合流公理 $.2:\Diamond\Box\varphi\to\Box\Diamond\varphi$。
+
+自反性来自平凡力迫，传递性来自两步迭代。为验证 $.2$，设 $M\models\Diamond\Box\varphi$，取 $\mathbb{P}\in M$ 与条件 $p\in\mathbb{P}$ 使 $p\Vdash\Box\varphi$。给定任意 $\mathbb{Q}$-泛型扩张 $M[H]$，再取含 $p$ 的 $M[H]$-泛型滤子 $G\subseteq\mathbb{P}$。由积力迫，$G\times H$ 对 $M$ 泛型，故 $M[H][G]=M[G][H]$。因 $M[G]\models\Box\varphi$，该共同扩张满足 $\varphi$，从而 $M[H]\models\Diamond\varphi$。反向证明利用彼此独立的“按钮”与“开关”。按钮一经力迫便永真，例如“$\omega_n^L$ 被坍缩”。开关可反复改变，例如 $\mathrm{CH}$。
 
 ## 9.4 代码：有限偏序正则开集与 $\Delta$-系统
 
@@ -140,7 +142,7 @@ $$
 ```python
 # Finite poset regular open algebra RO(P) and finite Delta-system finder
 def downset(poset_le, S):
-    return frozenset(q for q in poset_le if any((q, p) in poset_le for p in S))
+    return frozenset(q for q, p in poset_le if p in S)
 
 def interior(nodes, poset_le, S):
     # q in int(S) iff every r <= q belongs to S
@@ -205,4 +207,4 @@ print("Delta-system (k=3):", find_delta_system(fam, 3))
 3. **9.3** **[进阶]**  设 $\kappa$ 为 $M$ 中的无限正则基数，$\mathbb{P}\in M$ 在 $M$ 内是 $\kappa$-闭偏序集。证明：若 $G$ 为 $M$-泛型滤子，则 $M[G]$ 不包含任何新的从序数 $\gamma<\kappa$ 到 $M$ 的函数，进而 $\mathbb{P}$ 保持一切 $\le\kappa$ 的基数与共尾性（并举反例说明 $\kappa^+$ 未必保持）。
 4. **9.4** **[进阶]**  延续定理 9.5：设 $M\models\mathrm{ZFC}+\mathrm{GCH}$，$\mathbb{P}=\mathrm{Fn}(\omega_2\times\omega, 2)$。利用 **Nice Names** 定义与 c.c.c.，严格证明 $M[G]\models 2^{\aleph_0} = \aleph_2$。
 5. **9.5** **[挑战]**  证明 $\mathrm{ZFC}+\mathrm{MA}(\aleph_1)$ 蕴含：(a) 不存在 Suslin 树（提示：将树裁剪为每个节点均有任意高后继的子树后反向力迫）；(b) ${\mathbb{R}}$ 中任意 $\aleph_1$ 个 Lebesgue 零测集之并仍为 Lebesgue 零测集（提示：对每个 $\varepsilon>0$ 取测度 $<\varepsilon$ 的开集按逆包含力迫，用有限有理区间逼近证 c.c.c.）。
-6. **9.6** **[编程]**  编写 Python 脚本对 3-元分叉树偏序（顶 $1$，左支 $a, a_0, a_1$，右支 $b$，按向下为强）构建其正则开集代数 $\mathrm{RO}(\mathbb{P})$：逐一验证每个元素均满足双重伪补等式 $U^{\perp\perp} = \operatorname{int}(\overline{U}) = U$，确认 $|\mathrm{RO}(\mathbb{P})|$ 为 $2$ 的幂（有限完备布尔代数），并枚举所有极大反链。
+6. **9.6** **[编程]**  编写 Python 脚本对有三个叶节点的五元树偏序（顶 $1$，左支 $a, a_0, a_1$，右支 $b$，按向下为强）构建其正则开集代数 $\mathrm{RO}(\mathbb{P})$：逐一验证每个元素均满足双重伪补等式 $U^{\perp\perp} = \operatorname{int}(\overline{U}) = U$，确认 $|\mathrm{RO}(\mathbb{P})|$ 为 $2$ 的幂（有限完备布尔代数），并枚举所有极大反链。

@@ -46,7 +46,13 @@
     &= e^{2\mu a}\int_{-\infty}^{a} \frac{1}{\sqrt{2\pi T}}\exp\!\left(-\frac{(x - 2a - \mu T)^2}{2T}\right)\dd x \\
     &= e^{2\mu a}\,\Phi\!\left(\frac{a - (2a + \mu T)}{\sqrt{T}}\right) = e^{2\mu a}\,\Phi\!\left(\frac{-a - \mu T}{\sqrt{T}}\right).
   \end{align*}
-  两式相加即证所求公式。进一步地，利用 $\{M_T \ge a\} = \{\tau_a \le T\}$ 对 $T > 0$ 求导，可得首次击中 $a > 0$ 时刻 $\tau_a$ 的分布密度 $f_{\tau_a}(T) = \frac{a}{\sqrt{2\pi T^3}}\exp\!\bigl(-\frac{(a - \mu T)^2}{2T}\bigr)$：当 $\mu > 0$ 时 $\Prob(\tau_a < \infty) = 1$，此即标准的逆高斯概率密度；当 $\mu = 0$ 时亦满足 $\Prob(\tau_a < \infty) = 1$，退化为 L\'evy 首达时间密度；而当 $\mu < 0$ 时 $\Prob(\tau_a < \infty) = e^{2\mu a} < 1$，轨道以正概率 $1 - e^{2\mu a}$ 永不击中 $a$，此时 $f_{\tau_a}$ 仅为总质量等于 $e^{2\mu a}$ 的次概率密度。
+  两式相加即证所求公式。对 $a>\max(0,x)$，将第二块积分中的密度对 $a$ 取负导数，即得 $(M_T,X_T)$ 的联合密度
+  \[
+    f_{M_T,X_T}(a,x)=\frac{2(2a-x)}{T\sqrt{2\pi T}}
+      \exp\!\left(\mu x-\frac{\mu^2T}{2}-\frac{(2a-x)^2}{2T}\right)
+      \mathbf{1}_{\{a>\max(0,x)\}}.
+  \]
+  进一步地，利用 $\{M_T \ge a\} = \{\tau_a \le T\}$ 对 $T > 0$ 求导，可得首次击中 $a > 0$ 时刻 $\tau_a$ 的分布密度 $f_{\tau_a}(T) = \frac{a}{\sqrt{2\pi T^3}}\exp\!\bigl(-\frac{(a - \mu T)^2}{2T}\bigr)$：当 $\mu > 0$ 时 $\Prob(\tau_a < \infty) = 1$，此即标准的逆高斯概率密度；当 $\mu = 0$ 时亦满足 $\Prob(\tau_a < \infty) = 1$，退化为 L\'evy 首达时间密度；而当 $\mu < 0$ 时 $\Prob(\tau_a < \infty) = e^{2\mu a} < 1$，轨道以正概率 $1 - e^{2\mu a}$ 永不击中 $a$，此时 $f_{\tau_a}$ 仅为总质量等于 $e^{2\mu a}$ 的次概率密度。
 \end{solution}
 
 \begin{solution}[3.4]
@@ -63,7 +69,7 @@
     \dot{\alpha}(t) = \frac{\alpha(t)^2}{r} - q \quad (\alpha(T) = c), \qquad
     \beta(t) = \sigma^2 \int_t^T \alpha(s)\,\dd s.
   \]
-  容易验证 $\alpha(t) \ge 0$ 在 $[0, T]$ 上光滑有界（在 $[0, T)$ 上严格为正，因 $q > 0, c \ge 0$ 阻止有限时间爆破）。最优反馈策略为线性反馈 $u^*(t, x) = -\frac{\alpha(t)}{r} x$；闭环系统 $\dd X_s^* = -\frac{\alpha(s)}{r} X_s^*\,\dd s + \sigma\,\dd B_s$ 是线性高斯 SDE，满足 $\E[\int_0^T |X_s^*|^2\,\dd s] < \infty$，故 $\int_t^\cdot 2\alpha(s) X_s^* \sigma\,\dd B_s$ 为真鞅（$u^* \in \mathcal{K}$）。由验证定理~\ref{thm:ch21-hjb-verification}，$W(t, x) = \alpha(t)x^2 + \beta(t)$ 恰为值函数且 $u^*$ 全局最优。
+  容易验证 $\alpha(t) \ge 0$ 在 $[0, T]$ 上光滑有界（在 $[0, T)$ 上严格为正，因 $q > 0, c \ge 0$ 阻止有限时间爆破）。最优反馈策略为线性反馈 $u^*(t, x) = -\frac{\alpha(t)}{r} x$；闭环系统 $\dd X_s^* = -\frac{\alpha(s)}{r} X_s^*\,\dd s + \sigma\,\dd B_s$ 是线性高斯 SDE，满足 $\E[\int_0^T |X_s^*|^2\,\dd s] < \infty$，故 $\int_t^\cdot 2\alpha(s) X_s^* \sigma\,\dd B_s$ 为真鞅（$u^* \in \mathcal{K}$）。对任一有限成本控制，因 $q>0$ 也有 $\E\int_t^T |X_s^u|^2\,\dd s<\infty$，故同样属于 $\mathcal K$。由验证定理~\ref{thm:ch21-hjb-verification}，$W(t, x) = \alpha(t)x^2 + \beta(t)$ 恰为值函数且 $u^*$ 全局最优。
 \end{solution}
 
 \begin{solution}[3.5]

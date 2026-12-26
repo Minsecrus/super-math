@@ -97,13 +97,13 @@
   
 | 本卷章节 | 主要数学原著定位 | 代码与反例要点 | 跨卷接口（向上调用 / 向下输出） |
 | --- | --- | --- | --- |
-| 第 14 章 向量丛、主 $G$-丛与分类空间 | Hatcher VBKT §1.1–1.2；May Concise Ch. 23；Freed Bordism Lect. 6；Nicolaescu GM Ch. 2 | Python：过渡函数、截面零点扫描、${\mathbb{RP}}^2$ 三重交叠上循环；Möbius 丛与稳定平凡化 | 调用卷一第 16 章 Grothendieck 纤维化 |
+| 第 14 章 向量丛、主 $G$-丛与分类空间 | Hatcher VBKT §1.1–1.2；May Concise Ch. 23；Freed Bordism Lect. 6；Nicolaescu GM Ch. 2 | Python：过渡函数、截面零点扫描、${\mathbb{RP}}^2$ 三重交叠上循环；Möbius 丛与自身的直和平凡化 | 调用卷一第 16 章 Grothendieck 纤维化 |
 | 第 15 章 主丛联络、曲率与 Yang–Mills 规范理论 | Figueroa Spin（主丛联络、完整群）；Nicolaescu GM §3.3；Carroll GR Ch. 3（纤维丛与规范变换）；Cannas LSG Ch. 25 | Python：$\mathrm{SU}(2)$ 格点链变量、Wilson 圈规范不变性与连续曲率极限；平坦不等于平凡 | 输出至本卷第 16 章 Chern–Weil 理论与第 13 章四维流形不变量 |
 | 第 16 章 示性类、Spin 旋量丛与 Dirac 算子 | Nicolaescu GM Ch. 8、12；Hatcher VBKT Ch. 3；Freed Bordism Lect. 7–8；Figueroa Spin（Clifford 代数、Pin 与 Spin、Spin 流形） | Python：两带格点模型的 Fukui–Hatsugai–Suzuki 离散 Chern 数；Chern–Weil 看不见挠类与 ${\mathbb{Z}}/2$ 类 | 调用卷四第 1 章 Clifford 代数；输出至本卷第 19 章 |
-| 第 17 章 Hodge 理论与 Morse 理论 | Nicolaescu Morse Ch. 1–2、4；Nicolaescu GM Ch. 10；Demailly CADG Ch. VI；Moroianu KG Part 3；Crane DDG Ch. 8 | Python：Morse 临界点搜寻、子水平集拓扑变迁、$S^1$ 离散 Hodge 分解；非紧与不可定向时 Hodge 理论失效 | 调用卷三第 16 章椭圆正则性；输出至本卷第 19–20 章 |
+| 第 17 章 Hodge 理论与 Morse 理论 | Nicolaescu Morse Ch. 1–2、4；Nicolaescu GM Ch. 10；Demailly CADG Ch. VI；Moroianu KG Part 3；Crane DDG Ch. 8 | Python：Morse 临界点搜寻、子水平集拓扑变迁、$S^1$ 离散 Hodge 分解；非紧情形的反例与不可定向情形的 Hodge 星 | 调用卷三第 16 章椭圆正则性；输出至本卷第 19–20 章 |
 | 第 18 章 复流形、Kähler 几何与 Calabi–Yau 流形 | Moroianu KG Part 1–6；Demailly CADG Ch. I、V–VII；Cannas LSG Ch. 12–15；Figueroa Spin（平行旋量） | Python：Fubini–Study 势、Kähler 闭性、Ricci 常数与第一 Chern 类数值验证；Hopf 曲面非 Kähler | 调用卷三第 8 章多复变与卷四第 13 章 ${\mathfrak{sl}}_2$ 表示 |
-| 第 19 章 Atiyah–Singer 指标定理 | Nicolaescu GM Ch. 9–12；Freed Bordism Lect. 11–12；Moroianu KG Part 5 | Python：连续与离散 Gauss–Bonnet、圆周分次热核超迹；自伴与奇数维情形的零指标 | 调用卷三第 12 章 Fredholm 理论与卷三第 16 章热核、卷一第 13 章超范畴、卷四第 12 章层上同调 |
-| 第 20 章 离散微分几何、计算几何与拓扑数据分析 | Crane DDG Ch. 2、4–6；Dey–Wang CTDA Ch. 1–4 | Python：Delaunay 余切谱与 Bessel 零点对比、自包含 $\mathbb{F}_2$ 持续同调与瓶颈距离；钝角网格的负余切权 | 调用卷四第 4 章箭图表示（持续模的条形码分解） |
+| 第 19 章 Atiyah–Singer 指标定理 | Nicolaescu GM Ch. 9–12；Freed Bordism Lect. 11–12；Moroianu KG Part 5 | Python：连续与离散 Gauss–Bonnet、圆周分次热核超迹；自伴算子与奇数维闭流形上椭圆微分算子的零指标 | 调用卷三第 12 章 Fredholm 理论与卷三第 16 章热核、卷一第 13 章超范畴、卷四第 12 章层上同调 |
+| 第 20 章 离散微分几何、计算几何与拓扑数据分析 | Crane DDG Ch. 2、4–6；Dey–Wang CTDA Ch. 1–4 | Python：Delaunay 余切谱与 Bessel 零点对比、自包含 $\mathbb{F}_2$ 持续同调与瓶颈距离；非 Delaunay 内边的负余切权 | 调用卷四第 4 章箭图表示（持续模的条形码分解） |
 
   
   

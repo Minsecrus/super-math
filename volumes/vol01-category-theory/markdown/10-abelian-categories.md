@@ -131,8 +131,8 @@ $$
 >
 > 1. $f$ 的**核**（kernel）是一个态射 $i : \operatorname{ker}(f) \to x$，满足 $f \circ i = 0$，且对任意满足 $f \circ i' = 0$ 的态射 $i' : z \to x$，存在唯一态射 $g : z \to \operatorname{ker}(f)$ 使得 $i' = i \circ g$。等价地，$\operatorname{ker}(f)$ 就是平行对 $(f, 0)$ 的等化子（equalizer）。
 > 2. $f$ 的**余核**（cokernel）是一个态射 $p : y \to \operatorname{coker}(f)$，满足 $p \circ f = 0$，且对任意满足 $p' \circ f = 0$ 的态射 $p' : y \to w$，存在唯一态射 $g : \operatorname{coker}(f) \to w$ 使得 $p' = g \circ p$。等价地，$\operatorname{coker}(f)$ 是 $(f, 0)$ 的余等化子。
-> 3. 若核存在，定义 $f$ 的**余像**（coimage）为核态射的余核：$\operatorname{coim}(f) = \operatorname{coker}(\operatorname{ker}(f) \to x)$。
-> 4. 若余核存在，定义 $f$ 的**像**（image）为余核态射的核：$\operatorname{im}(f) = \operatorname{ker}(y \to \operatorname{coker}(f))$。
+> 3. 若核及该核态射的余核存在，定义 $f$ 的**余像**（coimage）为核态射的余核：$\operatorname{coim}(f) = \operatorname{coker}(\operatorname{ker}(f) \to x)$。
+> 4. 若余核及该余核态射的核存在，定义 $f$ 的**像**（image）为余核态射的核：$\operatorname{im}(f) = \operatorname{ker}(y \to \operatorname{coker}(f))$。
 
 注意上述定义在 $\mathbf{Mod}_R$ 中与经典代数完全一致：余核是自然投射 $\gamma : y \to y/f(x)$，而 $\gamma$ 的核恰好是子模嵌入 $f(x) \hookrightarrow y$；同时 $\operatorname{coim}(f) = x/\operatorname{ker}(f)$。在任何具备核、余核、像与余像的预加性范畴中，核必为单态射，余核必为满态射，而且由于复合 $\operatorname{ker}(f) \to x \xrightarrow{f} y$ 为零，泛性质诱导出唯一态射 $\operatorname{coim}(f) \to y$；又因 $\operatorname{coim}(f) \to y \to \operatorname{coker}(f)$ 在满态射 $x \to \operatorname{coim}(f)$ 后复合为零，故该态射本身为零，从而唯一分解通过 $\operatorname{im}(f) \to y$。于是我们得到如下**典范分解**：
 
@@ -403,7 +403,7 @@ $$
 > - 对偶地，称 $I \in \operatorname{Ob}(\mathcal{A})$ 为**内射对象**（injective object），如果 $\operatorname{Hom}_{\mathcal{A}}(-, I)$ 正合（对任意单态射 $A \hookrightarrow B$，态射 $A \to I$ 总可延拓至 $B \to I$）。
 > - 若对每个对象 $M$ 都存在满态射 $P \twoheadrightarrow M$（其中 $P$ 投射），称 $\mathcal{A}$ **有足够多投射对象**。反复取核并覆盖，便得到 $M$ 的**投射分解**（projective resolution）——正合列 $\cdots \to P_2 \to P_1 \to P_0 \to M \to 0$（对偶地，由足够多内射对象可构造**内射分解** $0 \to M \to I^0 \to I^1 \to \cdots$）。
 
-在 $\mathbf{Mod}_R$ 中，所有自由模都是投射模，而一般投射模恰好是自由模的直和项，例如 $\mathbb{Z}/3\mathbb{Z}$ 是非自由的投射 $\mathbb{Z}/6\mathbb{Z}$-模；而 $\mathbb{Z}/2\mathbb{Z}$ 作为 $\mathbb{Z}$-模拥有有限投射分解 $0 \to \mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$，作为 $\mathbb{Z}/4\mathbb{Z}$-模则只有无穷周期投射分解 $\cdots \xrightarrow{\cdot 2} \mathbb{Z}/4\mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z}/4\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$。
+在 $\mathbf{Mod}_R$ 中，所有自由模都是投射模，而一般投射模恰好是自由模的直和项，例如 $\mathbb{Z}/3\mathbb{Z}$ 是非自由的投射 $\mathbb{Z}/6\mathbb{Z}$-模；而 $\mathbb{Z}/2\mathbb{Z}$ 作为 $\mathbb{Z}$-模拥有有限投射分解 $0 \to \mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$，作为 $\mathbb{Z}/4\mathbb{Z}$-模则可取如下无穷周期投射分解 $\cdots \xrightarrow{\cdot 2} \mathbb{Z}/4\mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z}/4\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$。
 
 为保证借助分解定义的导出函子不依赖于分解的选取，并且能够从短正合列系统导出长正合列，我们需要同调代数的两条基本技术引理：
 
@@ -425,7 +425,7 @@ $$
 
 > [!NOTE] 定义 10.27（左导出函子 $\operatorname{Tor}$ 与右导出函子 $\operatorname{Ext}$）
 > 1. 设 $F : \mathcal{A} \to \mathcal{B}$ 是右正合加性函子，且 $\mathcal{A}$ 有足够多投射对象。任取 $M$ 的投射分解 $P_\bullet \to M \to 0$，去掉 $M$ 后作用 $F$ 得链复形 $F(P_\bullet)$，定义 $F$ 的第 $i$ **左导出函子**为 $L_i F(M) = H_i(F(P_\bullet))$（由引理 10.26(1) 的比较引理，它在链同伦意义下唯一，不依赖 $P_\bullet$ 的选取；且 $L_0 F \cong F$）。取 $F = M \otimes_R -$，即得**挠积函子** $\operatorname{Tor}_i^R(M, N) = L_i(M \otimes_R -)(N)$。
-> 2. 对偶地，对左正合函子 $G : \mathcal{A} \to \mathcal{B}$，取内射分解 $0 \to N \to I^\bullet$，定义第 $i$ **右导出函子** $R^i G(N) = H^i(G(I^\bullet))$。取 $G = \operatorname{Hom}_R(M, -)$（或对第一变元取投射分解后作用 $\operatorname{Hom}_R(-, N)$），即得**扩张函子** $\operatorname{Ext}_R^i(M, N)$。
+> 2. 对偶地，若 $\mathcal{A}$ 有足够多内射对象，对左正合函子 $G : \mathcal{A} \to \mathcal{B}$，取内射分解 $0 \to N \to I^\bullet$，定义第 $i$ **右导出函子** $R^i G(N) = H^i(G(I^\bullet))$。取 $G = \operatorname{Hom}_R(M, -)$（或对第一变元取投射分解后作用 $\operatorname{Hom}_R(-, N)$），即得**扩张函子** $\operatorname{Ext}_R^i(M, N)$。
 
 由马蹄引理（引理 10.26(2)）与同调长正合列（定理 10.24），任意短正合列 $0 \to A \to B \to C \to 0$ 都会通过右导出函子诱导出经典长正合列
 
@@ -453,7 +453,7 @@ $$
 > 1. $\bigl(\operatorname{Ext}^1_{\mathrm{Yon}}(C, A),\, +_{\mathrm{Baer}}\bigr)$ 构成阿贝尔群，零元为分裂扩张 $0 \to A \to A \oplus C \to C \to 0$，逆元为 $(-\mathrm{id}_A)_*\xi$；
 > 2. 当 $\mathcal{A}$ 有足够多投射或内射对象时，存在自然阿贝尔群同构 $\operatorname{Ext}^1_{\mathrm{Yon}}(C, A) \cong \operatorname{Ext}^1_{\mathcal{A}}(C, A)$（类似地，$n$-步正合列模生成等价给出高阶 Yoneda 群 $\operatorname{Ext}^n_{\mathrm{Yon}}(C, A)$）。
 
-**证明要点.** 因拉回保持满态射、推出保持单态射，故 $f^*\xi$ 与 $g_*\xi$ 皆仍为短正合列且满足双函子律 $(g_*\xi)$ 与 $(f^*\xi)$ 可交换。直接核验对角与余对角满足结合律、交换律及零元吸收律（例如 $(\nabla_A)_*\Delta_C^*(\xi \oplus 0_{\mathrm{split}}) \sim \xi$），且对 $\xi \oplus \xi$ 沿 $\Delta_C$ 拉回再经 $(\mathrm{id}_A, -\mathrm{id}_A)$ 推出后对角图像构成截面，使 $\xi +_{\mathrm{Baer}} (-\mathrm{id}_A)_*\xi$ 分裂。当 $C$ 存在投射覆盖 $0 \to K \to P \to C \to 0$ 时，由 $\operatorname{Hom}_{\mathcal{A}}(-, A)$ 诱导的正合列 $\operatorname{Hom}_{\mathcal{A}}(P, A) \to \operatorname{Hom}_{\mathcal{A}}(K, A) \twoheadrightarrow \operatorname{Ext}^1_{\mathcal{A}}(C, A) \to 0$，将 $g \in \operatorname{Hom}_{\mathcal{A}}(K, A)$ 映为推出扩张 $g_*(0 \to K \to P \to C \to 0)$（其逆映射将扩张 $\xi$ 沿 $P \to C$ 提升至 $P \to E$ 后限制为 $K \to A$，在 $\operatorname{Ext}^1_{\mathcal{A}}(C, A)$ 中恰为 $\operatorname{Hom}_{\mathcal{A}}(C, -)$ 作用于 $\xi$ 的连接态射像 $\delta_\xi(\mathrm{id}_C)$），即给出自然群同构。 $\blacksquare$
+**证明要点.** 因拉回保持满态射、推出保持单态射，故 $f^*\xi$ 与 $g_*\xi$ 皆仍为短正合列且满足双函子律 $(g_*\xi)$ 与 $(f^*\xi)$ 可交换。由对角与余对角的性质可验证 Baer 和满足结合律、交换律，且分裂扩张是加法单位元（例如 $(\nabla_A)_*\Delta_C^*(\xi \oplus 0_{\mathrm{split}}) \sim \xi$），且对 $\xi \oplus \xi$ 沿 $\Delta_C$ 拉回再经 $(\mathrm{id}_A, -\mathrm{id}_A)$ 推出后对角图像构成截面，使 $\xi +_{\mathrm{Baer}} (-\mathrm{id}_A)_*\xi$ 分裂。当有足够多投射对象时，取短正合列 $0 \to K \to P \to C \to 0$，其中 $P$ 投射，由 $\operatorname{Hom}_{\mathcal{A}}(-, A)$ 诱导的正合列 $\operatorname{Hom}_{\mathcal{A}}(P, A) \to \operatorname{Hom}_{\mathcal{A}}(K, A) \twoheadrightarrow \operatorname{Ext}^1_{\mathcal{A}}(C, A) \to 0$，可用 $g \in \operatorname{Hom}_{\mathcal{A}}(K, A)$ 模去可延拓至 $P$ 的态射来表示扩张类。将 $[g]$ 映为推出扩张 $g_*(0 \to K \to P \to C \to 0)$（其逆映射将扩张 $\xi$ 沿 $P \to C$ 提升至 $P \to E$ 后限制为 $K \to A$ 再取商类，不同提升之差可延拓至 $P$。此商类在 $\operatorname{Ext}^1_{\mathcal{A}}(C, A)$ 中恰为 $\operatorname{Hom}_{\mathcal{A}}(C, -)$ 作用于 $\xi$ 的连接态射像 $\delta_\xi(\mathrm{id}_C)$），即给出自然群同构。有足够多内射对象时作对偶构造即可。 $\blacksquare$
 
 #### 例 10.29（为什么 $\operatorname{Tor}$ 叫“挠（Torsion）”？）
 
@@ -470,7 +470,7 @@ $$
 $$
 
 > **注 10.30（导出范畴 $D(\mathcal{A})$ 与 Kan 扩张）**：
-  从同伦与局部化视角看，既然投射或内射分解本质上是将对象 $M$ 替换为与之**拟同构**的复形，可以直接在 $\mathbf{Ch}(\mathcal{A})$ 中对所有拟同构作范畴局部化（形式求逆）。由此得到的**导出范畴**（derived category） $D(\mathcal{A})$ 不再是阿贝尔范畴，而是一个**三角范畴**（triangulated category），其基本结构是平移函子 $[1]$ 与特异三角形 $A \to B \to C \to A[1]$，用以统一编码短正合列与连接态射。如第 8 章所述，全左导出函子 $\mathbb{L}F : D(\mathcal{A}) \to D(\mathcal{B})$ 本质上是沿着局部化函子的**右 Kan 扩张**，全右导出函子 $\mathbb{R}G$ 则是**左 Kan 扩张**，从而将导出函子理论直接纳入了一般范畴论框架。
+  从同伦与局部化视角看，既然投射或内射分解本质上是将对象 $M$ 替换为与之**拟同构**的复形，可以直接在 $\mathbf{Ch}(\mathcal{A})$ 中对所有拟同构作范畴局部化（形式求逆）。由此得到的**导出范畴**（derived category） $D(\mathcal{A})$ 一般不是阿贝尔范畴，它是一个**三角范畴**（triangulated category），其基本结构是平移函子 $[1]$ 与特异三角形 $A \to B \to C \to A[1]$，用以统一编码短正合列与连接态射。如第 8 章所述，在相应导出函子存在时，全左导出函子 $\mathbb{L}F : D(\mathcal{A}) \to D(\mathcal{B})$ 本质上是沿着局部化函子的**右 Kan 扩张**，全右导出函子 $\mathbb{R}G$ 则是**左 Kan 扩张**，从而将导出函子理论直接纳入了一般范畴论框架。
 
 ——
 
@@ -524,7 +524,7 @@ function matMul(A: number[][], B: number[][]): number[][] {
   );
 }
 
-// 高斯消元求矩阵秩 (精确适用于小整数/有理矩阵)
+// 浮点消元估计矩阵秩，例中的主元均为 ±1
 function matrixRank(M: number[][]): number {
   const A = M.map(r => r.slice());
   const rows = A.length, cols = rows ? A[0].length : 0;

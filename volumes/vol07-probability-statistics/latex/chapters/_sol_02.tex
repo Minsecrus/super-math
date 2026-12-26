@@ -66,7 +66,7 @@
   \[
     \Prob(M_n - M_0 \ge t) \le e^{-\lambda t} \E\bigl[e^{\lambda(M_n - M_0)}\bigr] \le \exp\!\left(-\lambda t + \frac{\lambda^2}{2} V\right).
   \]
-  选取最优点 $\lambda = t / V > 0$ 得 $\Prob(M_n - M_0 \ge t) \le \exp(-t^2 / (2V))$。对对称鞅 $-M_n$ 重复即得下尾界，两式相加证毕。
+  选取最优点 $\lambda = t / V > 0$ 得 $\Prob(M_n - M_0 \ge t) \le \exp(-t^2 / (2V))$。对鞅 $-M_n$ 重复即得下尾界，两式相加证毕。
 \end{solution}
 
 \begin{solution}[2.6]
@@ -103,5 +103,5 @@ def demo_azuma_and_unbounded_stop() -> None:
 if __name__ == "__main__":
     demo_azuma_and_unbounded_stop()
 \end{pythoncode}
-  实验结果清晰印证：(a) 在 $t = 10, 20, 30$ 处，实证尾概率 $0.161,\, 0.0200,\, 1.26 \times 10^{-3}$ 严格落于 Azuma--Hoeffding 理论界 $1.21,\, 0.271,\, 2.22 \times 10^{-2}$ 之内；(b) 随着截断上限 $T_{\max}$ 按 $10$ 倍扩增（$10^2 \to 10^3 \to 10^4$），命中 $+1$ 比例趋近 $1$（$0.9194 \to 0.9764 \to 0.9927$），截断平均停时按 $\sqrt{10} \approx 3.16$ 倍发散（$15.25 \to 47.67 \to 148.87$），而极少数未命中轨道的深幅回撤精确抵消了 $+1$ 盈利，使 $\E[S_{\tau \wedge T_{\max}}] \approx 0$ 始终守恒。
+  实验结果清晰印证：(a) 在 $t = 10, 20, 30$ 处，实证尾概率 $0.161,\, 0.0200,\, 1.26 \times 10^{-3}$ 严格落于 Azuma--Hoeffding 理论界 $1.21,\, 0.271,\, 2.22 \times 10^{-2}$ 之内；(b) 随着截断上限 $T_{\max}$ 按 $10$ 倍扩增（$10^2 \to 10^3 \to 10^4$），命中 $+1$ 比例趋近 $1$（$0.9194 \to 0.9764 \to 0.9927$），截断平均停时按 $\sqrt{10} \approx 3.16$ 倍发散（$15.25 \to 47.67 \to 148.87$），极少数未命中轨道的损失在期望上恰好抵消了 $+1$ 盈利，即 $\E[S_{\tau \wedge T_{\max}}]=0$。三组样本均值分别为 $0.0048,\,0.1426,\,0.0039$。
 \end{solution}

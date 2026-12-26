@@ -60,7 +60,7 @@ $$
 > $$
 >
 >   为酉同构，其逆为 $\lambda^{-1/2} Q_1^-|_{{\mathcal{H}}_-(\lambda)}$。从而 $H_+$ 与 $H_-$ 的一切正特征值完全重合且重数相等：$\dim {\mathcal{H}}_+(\lambda) = \dim {\mathcal{H}}_-(\lambda)$。
-> 3. **（抽象 Hodge 分解与 $Q$-上同调）** 若 $0$ 为 $\operatorname{Spec}(H)$ 中的孤立点（特别地，当 $H$ 具有紧预解式时），则 $\operatorname{im} Q$ 与 $\operatorname{im} Q^*$ 均为闭子空间，且存在正交直和分解
+> 3. **（抽象 Hodge 分解与 $Q$-上同调）** 若 存在 $c>0$ 使 $\operatorname{Spec}(H)\cap(0,c)=\varnothing$（特别地，当 $H$ 具有紧预解式时），则 $\operatorname{im} Q$ 与 $\operatorname{im} Q^*$ 均为闭子空间，且存在正交直和分解
 >
 > $$
 > {\mathcal{H}} = \ker H \oplus \operatorname{im} Q \oplus \operatorname{im} Q^*, \tag{17.5}
@@ -267,7 +267,7 @@ $$
 
 ## 17.3 量子隧穿瞬子与 Morse–Smale–Witten 复形
 
-定理 17.9 的半经典分析表明，在任意有限阶 $1/t$ 微扰展开下全部 $m_k$ 个局域谐振子基态能量恒为零；真正抬升多余的 $m_k - b_k$ 对态并决定 $\mathrm{d}_t|_{F_t}$ 矩阵元的机制，是临界点之间的**非微扰量子隧穿瞬子**（non-perturbative instanton tunneling）。
+定理 17.9 的半经典分析表明，在任意有限阶 $1/t$ 微扰展开下全部 $m_k$ 个局域谐振子基态能量恒为零；真正抬升多余的 $m_k - b_k$ 个态并决定 $\mathrm{d}_t|_{F_t}$ 矩阵元的机制，是临界点之间的**非微扰量子隧穿瞬子**（non-perturbative instanton tunneling）。
 
 > [!IMPORTANT] 命题 17.11（欧氏作用量的 Bogomol'nyi 下界与梯度流瞬子）
 > 考虑与 Witten 哈密顿量 $H_{\mathrm{phys}} = \frac{1}{2}\Delta_t$ 对应的欧氏玻色子作用量
@@ -294,13 +294,13 @@ $$
 
 当且仅当平方项恒为零即 (17.17) 成立时取等号。 $\blacksquare$
 
-在半经典路径积分下，负梯度流瞬子 $\gamma$ 的 WKB 权重由 $e^{-S_E[\gamma]} = e^{-t(f(q)-f(p))}$ 控制；同时瞬子背景破缺一半超对称，沿切向 $\dot{\gamma}$ 产生单一费米子零模（Goldstino 模），在 Berezin 积分中恰好吸收外微分算符 $\mathrm{d}_t$ 的一个费米子产生算子，强制要求指标差 $\mu(q) - \mu(p) = 1$。
+在半经典路径积分下，负梯度流瞬子 $\gamma$ 的 WKB 权重由 $e^{-S_E[\gamma]} = e^{-t(f(q)-f(p))}$ 控制；同时瞬子背景破缺一半超对称，对模去时间平移后孤立的横截瞬子，沿切向 $\dot{\gamma}$ 产生单一费米子零模（Goldstino 模），在 Berezin 积分中恰好吸收外微分算符 $\mathrm{d}_t$ 的一个费米子产生算子，故对此外微分矩阵元有贡献的轨线须满足指标差 $\mu(q) - \mu(p) = 1$。
 
 > [!NOTE] 定义 17.12（Morse–Smale–Witten 复形与瞬子定向符号）
 > 设 $\varphi_u$ 为 $-\nabla f$ 生成的流。对每个 $p \in \operatorname{Crit}(f)$，定义其**稳定流形**（stable manifold）$W^s(p) \coloneqq \{x : \lim_{u\to+\infty}\varphi_u(x) = p\}$（维数 $n - \mu(p)$）与**不稳定流形**（unstable manifold）$W^u(p) \coloneqq \{x : \lim_{u\to-\infty}\varphi_u(x) = p\}$（维数 $\mu(p)$）。称 $(f, g)$ 满足 **Morse–Smale 横截条件**（Morse–Smale transversality），若对一切 $p, q \in \operatorname{Crit}(f)$ 均有 $W^u(q) \pitchfork W^s(p)$。此时：
 >
 > 1. 当 $q \neq p$ 时，商去时间平移 ${\mathbb{R}}$-作用后的**无参数化瞬子模空间** $\widehat{{\mathcal{M}}}(q, p) \coloneqq (W^u(q) \cap W^s(p))/{\mathbb{R}}$ 维数为 $\mu(q) - \mu(p) - 1$；当 $\mu(q) = \mu(p) + 1$ 时，$\widehat{{\mathcal{M}}}(q, p)$ 为有限点集。
-> 2. 为每个 $p$ 预选 $T_p W^u(p)$ 的定向 $\mathfrak{o}_p$。当 $\mu(q) = \mu(p) + 1$ 时，沿轨线 $\gamma \in \widehat{{\mathcal{M}}}(q, p)$，横截分裂给出典范同构 ${\mathbb{R}}\cdot(-\nabla f(\gamma)) \oplus T_p W^u(p) \cong T_q W^u(q)$（分析上等价于线性化费米子算子 $D_\gamma = \nabla_u + \nabla^2 f(\gamma(u))$ 的定向行列式符号）；该同构保定向时置**瞬子符号** $\varepsilon(\gamma) \coloneqq +1$，反之置 $\varepsilon(\gamma) \coloneqq -1$。
+> 2. 为每个 $p$ 预选 $T_p W^u(p)$ 的定向 $\mathfrak{o}_p$。当 $\mu(q) = \mu(p) + 1$ 时，沿轨线 $\gamma \in \widehat{{\mathcal{M}}}(q, p)$，横截性给出定向线的自然识别 ${\mathbb{R}}\cdot(-\nabla f(\gamma))\otimes\det T_p W^u(p)\cong\det T_q W^u(q)$（分析上等价于线性化费米子算子 $D_\gamma = \nabla_u + \nabla^2 f(\gamma(u))$ 的定向行列式符号）；该同构保定向时置**瞬子符号** $\varepsilon(\gamma) \coloneqq +1$，反之置 $\varepsilon(\gamma) \coloneqq -1$。
 > 3. 定义**Morse–Smale–Witten 上链复形**（Morse–Smale–Witten cochain complex）$\bigl(C^\bullet_{\mathrm{Morse}}(M, f), \delta_{\mathrm{M}}\bigr)$，其中 $C^k_{\mathrm{Morse}}(M, f) \coloneqq \bigoplus_{p\in\operatorname{Crit}_k(f)}{\mathbb{R}}\ket{p}$，上边缘算子为
 >
 > $$
@@ -322,7 +322,7 @@ $$
 >
 > 1. **（精确上链映射）** 对一切 $t \ge t_0$ 成立 $\mathcal{P}_t \circ \mathrm{d}_t = \delta_{\mathrm{M}} \circ \mathcal{P}_t$，下述复形图严格交换：
 >
-> ![矢量示意图](./figures/tikz-e4f9661038.svg)
+> ![矢量示意图](./figures/tikz-3f3778759a.svg)
 > 2. **（大 $t$ 复形同构）** 当 $t$ 充分大时，$\mathcal{P}_t$ 为线性同构，从而 $\delta_{\mathrm{M}}^2 = 0$ 且 $H^k(C^\bullet_{\mathrm{Morse}}(M, f), \delta_{\mathrm{M}}) \cong H^k(F_t^\bullet, \mathrm{d}_t) \cong H_{\mathrm{dR}}^k(M; {\mathbb{R}})$。
 > 3. **（WKB 隧穿矩阵元渐近公式）** 记 $e_{t,p} \in F_t^k$ 为由投影态 $\Pi_{F_t}\phi_{t,p}$ 经 Löwdin 正交化得到的规范正交基。对任意 $p \in \operatorname{Crit}_k(f)$ 与 $q \in \operatorname{Crit}_{k+1}(f)$，当 $t \to +\infty$ 时有
 >
@@ -349,7 +349,7 @@ $$
   = e^{tf(p)}\left(\frac{\pi}{t}\right)^{(2k-n)/4}\bigl(1 + O(e^{-ct})\bigr).
 $$
 
-在 $B_\varepsilon(p)$ 外部，按 Helffer–Sjöstrand 的 Agmon 距离估计（退化度规 $\mathrm{d} s_{\mathrm{Ag}}^2 = \abs{\mathrm{d} f}_g^2 g$ 下 $\abs{e_{t,p}(x)} \le C_\eta e^{-t(\mathrm{d}_{\mathrm{Ag}}(x,p)-\eta)}$，且 $\mathrm{d}_{\mathrm{Ag}}(x,p) \ge \abs{f(x) - f(p)}$），有 $\norm{e_{t,p} - \phi_{t,p}} = O(e^{-ct})$；对异点 $p' \neq p$（$\mu(p') = \mu(p) = k$），在紧集 $\overline{W^u(p')}$ 上考察函数 $f(x) - \mathrm{d}_{\mathrm{Ag}}(x, p)$。由于 $f \le f(p')$ 仅在 $x = p'$ 取等，而 $\mathrm{d}_{\mathrm{Ag}}(p', p) > 0$，它处处小于 $f(p')$；又 $f(x) - \mathrm{d}_{\mathrm{Ag}}(x, p) = f(p)$ 意味着 $x$ 沿负梯度流到达 $p$，而 Morse–Smale 条件排除了 $\overline{W^u(p')}$ 中的点到达同指标临界点 $p$，故它也处处小于 $f(p)$。由紧性，存在 $c' > 0$ 使其不超过 $\min\{f(p), f(p')\} - c'$。于是
+对角元中将 $e_{t,p}$ 换成 $\phi_{t,p}$ 的误差在归一化后指数小。事实上，由截断导数的支集，$\Delta_t^j\phi_{t,p}$ 对每个固定 $j\ge1$ 的 $L^2$ 范数均指数小，故由谱隙、椭圆估计和 Sobolev 嵌入，投影及正交化误差在 $C^0$ 中亦指数小（估计常数至多损失 $t$ 的多项式因子）。对异点项，按 Helffer–Sjöstrand 的 Agmon 距离估计（退化度规 $\mathrm{d} s_{\mathrm{Ag}}^2 = \abs{\mathrm{d} f}_g^2 g$ 下 $\abs{e_{t,p}(x)} \le C_\eta e^{-t(\mathrm{d}_{\mathrm{Ag}}(x,p)-\eta)}$，且 $\mathrm{d}_{\mathrm{Ag}}(x,p) \ge \abs{f(x) - f(p)}$），对异点 $p' \neq p$（$\mu(p') = \mu(p) = k$），在紧集 $\overline{W^u(p')}$ 上考察函数 $f(x) - \mathrm{d}_{\mathrm{Ag}}(x, p)$。由于 $f \le f(p')$ 仅在 $x = p'$ 取等，而 $\mathrm{d}_{\mathrm{Ag}}(p', p) > 0$，它处处小于 $f(p')$；又 $f(x) - \mathrm{d}_{\mathrm{Ag}}(x, p) = f(p)$ 意味着从 $x$ 有一条可能分段的负梯度轨线通向 $p$，而 Morse–Smale 条件排除了 $\overline{W^u(p')}$ 中的点到达同指标临界点 $p$，故它也处处小于 $f(p)$。由紧性，存在 $c' > 0$ 使其不超过 $\min\{f(p), f(p')\} - c'$。于是
 
 $$
 \bigl(M_t^{(k)}\bigr)_{p'p} = \delta_{p'p} + O\bigl(e^{-c't - t(f(p') - f(p))_+}\bigr), \qquad a_+ \coloneqq \max\{a, 0\},
@@ -525,8 +525,8 @@ print("T2 gaps:", [round(v, 4) for v in gaps_t2], "ratio@t=6:", round(ratios[-1]
 
 > [!WARNING] 超对称量子力学与局域化分析中的四类典型误区
 > 1. **误将 $\operatorname{Ind}_W(H) = 0$ 等同于超对称自发破缺**：定理 17.3(3) 仅保证 $\operatorname{Ind}_W(H) \neq 0 \implies \ker H \neq \{0\}$，逆命题不成立。例如 $S^1$ 与 ${\mathbb{T}}^2$ 上 $\operatorname{Ind}_W(\Delta_t) = \chi = 0$，但玻色与费米零模成对存在（$b_0 = 1 > 0$），超对称并未破缺。
-> 2. **将任意阶微扰零模混同为真实调和形式**：对非完备 Morse 函数，全部 $m_k$ 个局部谐振子基态在 $1/t$ 微扰论的每一阶均保持零能量；唯有计入非微扰瞬子隧穿 $O(t e^{-2t\Delta f})$，多余的 $m_k - b_k$ 对态才被抬升。
-> 3. **在含连续谱的开放系统上盲用 $\beta$-无关性**：若一维超势 $W(x)$ 在无穷远趋于有限非零常数（如孤子扭结背景），$H_\pm$ 出现连续谱阈，玻色与费米散射相移之差使 $\operatorname{Tr}((-1)^F e^{-\beta H})$ 随 $\beta$ 变化并可取分数。
+> 2. **将任意阶微扰零模混同为真实调和形式**：对非完备 Morse 函数，全部 $m_k$ 个局部谐振子基态在 $1/t$ 微扰论的每一阶均保持零能量；唯有计入非微扰瞬子隧穿 $O(t e^{-2t\Delta f})$，多余的 $m_k - b_k$ 个态才被抬升。
+> 3. **在含连续谱的开放系统上盲用 $\beta$-无关性**：例如超势 $W(x)=\tanh x$ 的伴算子有连续谱，两热算子均非迹类，故普通热超迹没有定义。若改取热算子之差的相对迹，散射态也会贡献，该正则化指标可以依赖 $\beta$ 并取非整数值。
 > 4. **等变局域化中忽略局部定向或高维不动点**：(17.23) 中的权乘积 $\prod_j w_j(p)$ 严格依赖正定向标架（如 $S^2$ 南北极权异号为 $\pm 1$，漏记负号会把面积算成 $0$）；若不动点含正维子流形，须改用等变 Euler 类 $e_{S^1}(\nu_{F_i})$ 并在不动点子流形上积分。
 
 > [!NOTE] 多维视角与跨卷贯通：超对称、Morse 理论与等变局域化的统一架构
@@ -555,5 +555,5 @@ print("T2 gaps:", [round(v, 4) for v in gaps_t2], "ratio@t=6:", round(ratios[-1]
 5. **17.5** **[挑战]**  考虑 ${\mathbb{R}}^2$（配标准欧氏度量）上的二维对称双井 Morse 函数 $f(x, y) \coloneqq \frac{1}{4}(x^2 - 1)^2 + \frac{1}{2}y^2$。
   (1) 求出 $f$ 的全部临界点、Hessian 矩阵与 Morse 指标，并显式解出沿负梯度流 $\frac{\mathrm{d}\gamma}{\mathrm{d} u} = -\nabla f(\gamma)$ 从鞍点 $q = (0, 0)$ 连向两极小值 $p_\pm = (\pm 1, 0)$ 的两条瞬子轨线 $\gamma_\pm(u)$；
   (2) 验证 Morse–Smale 横截性，选定各不稳定流形定向并计算瞬子符号 $\varepsilon(\gamma_\pm)$ 与 Morse 上边缘算子 $\delta_{\mathrm{M}}$，进而确定 Morse 上同调；
-  (3) 计算单瞬子欧氏作用量 $S_E[\gamma_\pm]$，推导出矩阵元 $\langle \mathrm{d}_t\phi_{t,p_\pm}, \phi_{t,q}\rangle$ 的 WKB 阶与精确前置因子，并给出 $\Delta_t^{(0)}$ 第一激发特征值 $\lambda_1(t)$ 随 $t \to +\infty$ 的指数劈裂渐近式。
-6. **17.6** **[编程]**  编写自包含 Python（NumPy/SciPy）程序，在奇数网格（如 $N = 95$）上分别采用 (a) 因子化超对称离散化（$\Delta_t^{(0)} = D_t^\top D_t$、$\Delta_t^{(1)} = D_t D_t^\top$）与 (b) 直接 Witten–Bochner 谱离散化（$H_\pm = -D_2 + t^2(f')^2 \mp t f''$）离散 $S^1$ 上的 Witten 拉普拉斯算子。针对 $f_1(\theta) = \cos\theta$ 与非对称双井函数 $f_2(\theta) = \cos(2\theta) + 0.4\sin\theta$，遍历 $t \in \{0, 1, 3, 6, 10\}$ 与 $\beta \in \{0.05, 0.2, 1.0, 5.0\}$，以断言数值验证：(1) 两种离散化下正特征值均满足玻色–费米严格配对（前 $20$ 个特征值偏差 $< 10^{-10}$）；(2) Witten 指标 $\operatorname{Tr}(e^{-\beta\Delta_t^{(0)}}) - \operatorname{Tr}(e^{-\beta\Delta_t^{(1)}})$ 对所有 $(t, \beta)$ 均恒等于 $0$（绝对误差 $< 10^{-10}$）；(3) 零模维数满足 $b_0 = b_1 = 1$ 且 $f_2$ 的次低能态展现隧穿指数衰减。
+  (3) 计算单瞬子欧氏作用量 $S_E[\gamma_\pm]$，用沿井间通道重叠的截断 WKB 试探态 $\phi$ 推导出矩阵元 $\langle \mathrm{d}_t\phi_{t,p_\pm}, \phi_{t,q}\rangle$ 的 WKB 阶与精确前置因子，并给出 $\Delta_t^{(0)}$ 第一激发特征值 $\lambda_1(t)$ 随 $t \to +\infty$ 的指数劈裂渐近式。
+6. **17.6** **[编程]**  编写自包含 Python（NumPy/SciPy）程序，在奇数网格（如 $N = 95$）上分别采用 (a) 因子化超对称离散化（$\Delta_t^{(0)} = D_t^\top D_t$、$\Delta_t^{(1)} = D_t D_t^\top$）与 (b) 直接 Witten–Bochner 谱离散化（$H_\pm = -D_2 + t^2(f')^2 \mp t f''$）离散 $S^1$ 上的 Witten 拉普拉斯算子。针对 $f_1(\theta) = \cos\theta$ 与非对称双井函数 $f_2(\theta) = \cos(2\theta) + 0.4\sin\theta$，遍历 $t \in \{0, 1, 3, 6, 10\}$ 与 $\beta \in \{0.05, 0.2, 1.0, 5.0\}$，以断言数值验证：(1) 两种离散化下前 $20$ 个特征值均满足数值上的玻色–费米配对（偏差 $< 10^{-10}$）；(2) Witten 指标 $\operatorname{Tr}(e^{-\beta\Delta_t^{(0)}}) - \operatorname{Tr}(e^{-\beta\Delta_t^{(1)}})$ 对所有 $(t, \beta)$ 均恒等于 $0$（绝对误差 $< 10^{-10}$）；(3) 用 $D_t$ 的奇异值分辨极小的正能级和零模，验证零模维数满足 $b_0 = b_1 = 1$ 且 $f_2$ 的次低能态展现隧穿指数衰减。

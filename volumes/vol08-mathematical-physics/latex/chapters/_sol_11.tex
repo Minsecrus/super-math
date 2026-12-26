@@ -64,7 +64,7 @@
   \le \sum_{k=2}^\infty (2k)\cdot 3^{2k-1}\,e^{-4\beta J k}
   = \frac{2(2q^2 - q^3)}{3(1-q)^2}.
 \]
-取闭式充分条件 $q\le\frac{1}{3}$，即 $\beta J \ge \frac{1}{4}\ln 27 = \frac{3}{4}\ln 3 \approx 0.82396$，右端不超过 $\frac{5}{18} < \frac{1}{2}$，立得 $\mu^+(\sigma_0) \ge \frac{4}{9} > 0$（精确求解右端 $<\frac{1}{2}$ 得 $q<0.40715$，即 $\beta J > 0.77408$）。
+取闭式充分条件 $q\le\frac{1}{3}$，即 $\beta J \ge \frac{1}{4}\ln 27 = \frac{3}{4}\ln 3 \approx 0.82396$，右端不超过 $\frac{5}{18} < \frac{1}{2}$，立得 $\mu^+(\sigma_0) \ge \frac{4}{9} > 0$（精确求解右端 $<\frac{1}{2}$ 得 $q<q_*$，其中 $q_*\approx0.406930$ 为相应等号在 $(0,1)$ 内的唯一根，即 $\beta J > \frac14\ln(9/q_*)$）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch11-4}]
@@ -90,7 +90,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch11-5}]
-不妨设 $r_0 \ge 2$ 且 $L \ge 2r_0$，记 $\Lambda_L \coloneqq \{x\in\Z^2:\|x\|_2\le L\}$。扭转变换 $(T_{\pm\varphi_L}\theta)_x = \theta_x\pm\varphi_L(x)\pmod{2\pi}$ 固定 $\Lambda_L^c$、在 $\Delta\subset B_{r_0}$ 上与 $\mathcal{R}_{\pm\alpha}$ 重合，且保持单格点归一化 Lebesgue 测度 $\lambda_0^{\otimes\Lambda_L}$ 不变。由 DLR 方程 $\mu=\mu\gamma_{\Lambda_L}$ 与相对熵联合凸性，将 $\pm\varphi_L$ 两式相加并利用 $H(\mu\mid\mu\circ T_{-\varphi_L}^{-1})\ge 0$ 得
+不妨设 $r_0 \ge 2$ 且 $L \ge 2r_0$，记 $\Lambda_L \coloneqq \{x\in\Z^2:\|x\|_2\le L\}$。扭转变换 $(T_{\pm\varphi_L}\theta)_x = \theta_x\pm\varphi_L(x)\pmod{2\pi}$ 固定 $\Lambda_L^c$、在 $\Delta\subset\{x:\|x\|_2\le r_0\}$ 上与 $\mathcal{R}_{\pm\alpha}$ 重合，且保持单格点归一化 Lebesgue 测度 $\lambda_0^{\otimes\Lambda_L}$ 不变。由 DLR 方程 $\mu=\mu\gamma_{\Lambda_L}$ 与相对熵联合凸性，将 $\pm\varphi_L$ 两式相加并利用 $H(\mu\mid\mu\circ T_{-\varphi_L}^{-1})\ge 0$ 得
 \[
   H\bigl(\mu \mid \mu\circ T_{\varphi_L}^{-1}\bigr)
   \le \beta\int\bigl[H_{\Lambda_L}(T_{\varphi_L}\theta) + H_{\Lambda_L}(T_{-\varphi_L}\theta) - 2H_{\Lambda_L}(\theta)\bigr]\,\mu(\dd\theta).

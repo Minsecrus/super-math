@@ -126,13 +126,13 @@ $$
 > $$
 >
 >   （离散滤波器须满足双正交必要条件 $\sum_k h_k \widetilde{h}_{k-2m}=\delta_{0m}$，并常取典范高通配对 $g_k = (-1)^k\widetilde{h}_{1-k},\ \widetilde{g}_k=(-1)^k h_{1-k}$，可差偶数平移或互逆缩放；由滤波器反推 $L^2$ 双正交还需满足 Cohen 谱条件）。双正交性允许分析与合成小波独立分配消失矩与光滑度，并同时实现紧支性与精确对称（如双正交 CDF 5/3 与 9/7 样条小波）。
-> 2. **提升格式**（lifting scheme）：直接于时域/空间域分三步原地构造任意有限长双正交小波分解：
+> 2. **提升格式**（lifting scheme）：在时域或空间域将信号分裂，交替执行若干次预测和更新，必要时再作缩放。下面给出一轮提升：
 >
 > - **分裂**（Split）：将信号按偶奇下标拆分为 $s_k^{(0)} = x_{2k}$ 与 $d_k^{(0)} = x_{2k+1}$；
 > - **预测**（Predict，对偶提升）：用偶分量局部多项式预测奇分量并记录残差 $d_k \leftarrow d_k^{(0)} - P(s^{(0)})_k$，直接注入所需阶数的消失矩（例如线性预测 $d_k = x_{2k+1} - \frac{1}{2}(x_{2k}+x_{2k+2})$ 使任意线性斜坡细节归零）；
 > - **更新**（Update，原始提升）：用细节修正偶分量 $s_k \leftarrow s_k^{(0)} + U(d)_k$ 以保持粗尺度均值等低阶矩（例如 $s_k = x_{2k} + \frac{1}{4}(d_{k-1}+d_k)$ 与上述预测组合恰为 CDF 5/3 双正交小波）。
 >
->   精确逆变换只需按相反顺序反转加减号：$s^{(0)} \leftarrow s - U(d)$、$d^{(0)} \leftarrow d + P(s^{(0)})$ 再交错合并。提升格式不仅实现零额外内存原地计算与整数到整数的无损可逆变换，而且不依赖 Fourier 变换，可直接推广至有界区间、曲网格与图信号。
+>   精确逆变换只需按相反顺序反转加减号：$s^{(0)} \leftarrow s - U(d)$、$d^{(0)} \leftarrow d + P(s^{(0)})$ 再交错合并。若正反变换对预测值与更新值采用相同的整数舍入规则，就可实现整数到整数的无损可逆变换。提升格式不依赖 Fourier 变换，可直接推广至有界区间、曲网格与图信号。
 
 另一条放松正交基约束的途径是允许表示原子集具有**冗余性**（overcompleteness）：放弃线性无关而保持能量等价，由此诞生 Hilbert 空间中的**框架理论**（frame theory），它统一了短时 Fourier 变换（Gabor 框架）、连续小波离散化与冗余字典抗噪重构。
 
@@ -267,13 +267,13 @@ $$
 在固定核 RKHS 中，若目标函数光滑度不随维度 $d$ 增长，经典 Sobolev 逼近仍会遭遇 $O(m^{-s/d})$ 的维数灾难。若允许从连续参数族 $\Theta$ 中自适应挑选特征原子（对应两层无限宽神经网络的积分极限），就进入了 **Barron 空间**。
 
 > [!NOTE] 定义 6.12（Barron 空间与变分范数）
-> 设 $\mathcal{X}\subset{\mathbb{R}}^d$ 为输入域，$\mu$ 为 $\mathcal{X}$ 上的概率测度，$\{\phi_\theta:\mathcal{X}\to{\mathbb{R}}\}_{\theta\in\Theta}$ 为满足一致二阶矩界 $R \coloneqq \sup_{\theta\in\Theta}\|\phi_\theta\|_{L^2(\mu)} < \infty$ 的有界特征原子族（例如单隐层神经单元 $\sigma(w^T x+b)$ 或归一化 Fourier 原子 $\cos(\omega^T x + \varphi)$）。定义 **Barron 空间** $\mathcal{B}$ 为一切可表为有限全变差符号测度积分
+> 设 $\mathcal{X}\subset{\mathbb{R}}^d$ 为输入域，$\mu$ 为 $\mathcal{X}$ 上的概率测度，$\{\phi_\theta:\mathcal{X}\to{\mathbb{R}}\}_{\theta\in\Theta}$ 为关于参数和输入联合可测且满足一致二阶矩界 $R \coloneqq \sup_{\theta\in\Theta}\|\phi_\theta\|_{L^2(\mu)} < \infty$ 的有界特征原子族（例如单隐层神经单元 $\sigma(w^T x+b)$ 或归一化 Fourier 原子 $\cos(\omega^T x + \varphi)$）。定义 **Barron 空间** $\mathcal{B}$ 为一切可表为有限全变差符号测度积分
 >
 > $$
 > f(x) = \int_\Theta \phi_\theta(x)\,\mathrm{d}\nu(\theta)
 > $$
 >
-> 的函数全体，并赋予**变分范数**（Barron 范数）
+> 的 $L^2(\mu)$ 函数全体（按几乎处处相等识别），并赋予**变分范数**（Barron 范数）
 >
 > $$
 > \|f\|_{\mathcal{B}} \coloneqq \inf\left\{ \int_\Theta |\mathrm{d}\nu(\theta)| : f(x)=\int_\Theta \phi_\theta(x)\,\mathrm{d}\nu(\theta)\right\}.
@@ -303,7 +303,7 @@ $$
 
 既然非负随机量 $\|\widetilde{F}_m-f\|_{L^2(\mu)}^2$ 的期望不超过 $\frac{R^2\|f\|_{\mathcal{B}}^2}{m}$，必存在确定性样本实现 $(\theta_1,\dots,\theta_m)\in\Theta^m$ 使 $f_m$ 同时满足 $\sum_{j=1}^m |c_j| = \|f\|_{\mathcal{B}}$ 与 (6.9)。 $\blacksquare$
 
-定理 6.13 清晰地解释了自适应特征选取的优势：速率 $O(m^{-1/2})$ 的指数完全独立于维数 $d$；维数复杂性并未凭空消失，而是被严格封装在常数 $\|f\|_{\mathcal{B}}$ 之中（例如对 Fourier 空间函数，只要一阶频谱矩 $\int_{{\mathbb{R}}^d}\|\omega\|_2|\widehat{f}(\omega)|\,\mathrm{d}\omega < \infty$，Barron 范数即有界）。
+定理 6.13 清晰地解释了自适应特征选取的优势：速率 $O(m^{-1/2})$ 的指数完全独立于维数 $d$；维数复杂性并未凭空消失，而是被严格封装在常数 $R$ 与 $\|f\|_{\mathcal{B}}$ 之中。例如取带相位的余弦原子时，对具有可积 Fourier 变换的实函数，Fourier 反演直接给出有限全变差的表示。
 
 ## 6.3 FFT、NUFFT 与压缩感知的精确恢复理论
 
@@ -336,12 +336,12 @@ $$
 \end{aligned}
 $$
 
-对 $N=2^J$ 将递推 $T(N)=2T(N/2)+cN$ 展开 $J=\log_2 N$ 层递归树，每层 $2^r$ 个规模为 $N/2^r$ 的子问题合计耗费 $cN$ 次运算，故总代价 $T(N)=N T(1)+cN\log_2 N = O(N\log N)$。上述奇偶分治蝶形结构与卷九第 16 章有限域上的 Cooley–Tukey 数论变换（NTT）完全同构，仅须留意本节复数 DFT 按分析惯例取负指数 $\omega_N^{-kn}$，与卷九多项式求值 NTT 所取正指数 $\omega^{+jk}$ 互为共轭。 $\blacksquare$
+对 $N=2^J$ 将递推 $T(N)=2T(N/2)+cN$ 展开 $J=\log_2 N$ 层递归树，每层 $2^r$ 个规模为 $N/2^r$ 的子问题合计耗费 $cN$ 次运算，故总代价 $T(N)=N T(1)+cN\log_2 N = O(N\log N)$。上述奇偶分治蝶形结构与卷九第 16 章有限域上的 Cooley–Tukey 数论变换（NTT）完全同构，仅须留意本节复数 DFT 按分析惯例取负指数 $\omega_N^{-kn}$，与卷九多项式求值 NTT 所取正指数 $\omega^{+jk}$ 符号相反。 $\blacksquare$
 
-当采样点 $t_j\in[0,1)$ 非均匀分布时，直接计算非均匀 DFT 仍需 $O(NM)$；**非均匀快速 Fourier 变换（NUFFT）**通过三步将其降回 $O(N\log N + M)$：(i) 选取在时频域同时指数衰减的局部核窗 $\psi$（如截断高斯窗或 Kaiser–Bessel 窗），将每个非均匀样本卷积涂抹（spreading）至过采样率为 $\sigma\approx 2$ 的均匀密网格的近邻点上；(ii) 在该过采样均匀网格上执行标准 FFT；(iii) 在频域逐点除以窗函数的精确 Fourier 变换 $\widehat{\psi}_k$（去窗校正）。
+当采样点 $t_j\in[0,1)$ 非均匀分布时，直接计算非均匀 DFT 仍需 $O(NM)$；**非均匀快速 Fourier 变换（NUFFT）**通过三步将其降回 $O(N\log N + M)$：(i) 选取频谱在混叠频带内足够小的局部核窗 $\psi$（如截断高斯窗或 Kaiser–Bessel 窗），将每个非均匀样本卷积涂抹（spreading）至过采样率为 $\sigma\approx 2$ 的均匀密网格的近邻点上；(ii) 在该过采样均匀网格上执行标准 FFT；(iii) 在频域逐点除以窗函数的精确 Fourier 变换 $\widehat{\psi}_k$（去窗校正）。
 
 > **注 6.15（NUFFT 的 Kaiser–Bessel 窗与定量涂抹误差界）**：
-在 NUFFT 工程实现中，**Kaiser–Bessel 窗函数**因逼近时频能量最集中的扁长椭球波函数而成为精度最高的标准窗。在尺寸为 $M_{\mathrm{os}} = \sigma N$（过采样率 $\sigma > 1$，常取 $\sigma=2$）的过采样均匀网格上，取跨度为 $W$ 个网格点（物理半宽 $a = \frac{W}{2\sigma N}$）的 Kaiser–Bessel 窗及其解析 Fourier 变换：
+在 NUFFT 工程实现中，**Kaiser–Bessel 窗函数**因逼近时频能量最集中的扁长椭球波函数而成为常用的高精度窗。在尺寸为 $M_{\mathrm{os}} = \sigma N$（过采样率 $\sigma > 1$，常取 $\sigma=2$）的过采样均匀网格上，取跨度为 $W$ 个网格点（物理半宽 $a = \frac{W}{2\sigma N}$）的 Kaiser–Bessel 窗及其解析 Fourier 变换：
 
 $$
 \psi_{\mathrm{KB}}(x)
@@ -351,19 +351,19 @@ $$
   = \frac{2a\,\sinh\sqrt{\beta^2 - (a\omega)^2}}{I_0(\beta)\sqrt{\beta^2 - (a\omega)^2}},
 $$
 
-其中 $I_0$ 为零阶修正第一类 Bessel 函数。令形状参数匹配最近混叠频带边缘 $\beta \coloneqq \pi W\bigl(1 - \frac{1}{2\sigma}\bigr)$，则通带最高角频率 $|\omega|\le \pi N$ 处的混叠相对误差呈指数衰减：
+其中 $I_0$ 为零阶修正第一类 Bessel 函数。令形状参数匹配最近混叠频带边缘 $\beta \coloneqq \pi W\bigl(1 - \frac{1}{2\sigma}\bigr)$，并记 $t=\pi W\sqrt{1-1/\sigma}$。在通带边缘 $\omega=\pi N$，最近混叠频率的绝对值为 $(2\sigma-1)\pi N$，此处 $|a\omega_{\mathrm{alias}}|=\beta$。由上式取极限可得这一项与主项的幅值比：
 
 $$
-\varepsilon_{\mathrm{KB}}
-  = O\!\left(\exp\!\left(-\pi W\sqrt{1 - \frac{1}{\sigma}}\right)\right).
+\frac{|\widehat{\psi}_{\mathrm{KB}}((2\sigma-1)\pi N)|}{|\widehat{\psi}_{\mathrm{KB}}(\pi N)|}
+  = \frac{t}{\sinh t}\sim 2t e^{-t}\qquad (W\to\infty).
 $$
 
-因此欲达到相对容差 $\varepsilon$，每个非均匀点只需涂抹 $W = O\bigl(\log(1/\varepsilon)\bigr)$ 个邻点（当 $\sigma=2$ 时指数率约 $e^{-2.22 W}$，取 $W=16$ 即可稳定达到双精度 $10^{-15}$），整趟 NUFFT 总算术代价严格为 $O\bigl(\sigma N\log(\sigma N) + M\log(1/\varepsilon)\bigr)$。
+因此在固定过采样率下，将这一项压至 $\varepsilon$ 只需 $W=O(\log(1/\varepsilon))$。以 $\sigma=2$、$W=16$ 为例，上式约为 $2.60\times10^{-14}$。估计全部混叠误差还要考虑其余频带。给定窗宽时总算术代价为 $O(\sigma N\log(\sigma N)+MW)$。
 
 接下来进入欠定线性测量问题：若目标信号本身或其正交基变换系数是稀疏的，如何从远少于维数 $n$ 的 $m$ 次线性测量中实现精确重构？
 
 > [!NOTE] 定义 6.16（稀疏恢复、基追踪、NSP 与 RIP）
-> 设欠定**测量算子** $A\in{\mathbb{R}}^{m\times n}$（$m<n$；若物理信号 $u=\Psi x$ 在正交基 $\Psi$ 下稀疏且物理观测为 $y=Mu$，则有效测量算子为 $A=M\Psi$）。记向量 $x\in{\mathbb{R}}^n$ 的**支集** $\operatorname{supp}(x)\coloneqq\{i: x_i\neq 0\}$，非零元个数 $\|x\|_0 \coloneqq |\operatorname{supp}(x)|$；若 $\|x\|_0 \le s$，称 $x$ 为 **$s$-稀疏向量**，记其集合为 $\Sigma_s$。对任意指标集 $S\subseteq\{1,\dots,n\}$，记 $h_S\in{\mathbb{R}}^n$ 为仅保留 $S$ 上分量、其余置零的截断向量。
+> 设欠定**测量算子** $A\in{\mathbb{R}}^{m\times n}$（$m<n$；若物理信号 $u=\Psi x$ 在正交基 $\Psi$ 下稀疏且物理观测为 $y=Mu$，则有效测量算子为 $A=M\Psi$）。记向量 $x\in{\mathbb{R}}^n$ 的**支集** $\operatorname{supp}(x)\coloneqq\{i: x_i\neq 0\}$，非零元个数 $\|x\|_0 \coloneqq |\operatorname{supp}(x)|$；若 $\|x\|_0 \le s$，称 $x$ 为 **$s$-稀疏向量**，记其集合为 $\Sigma_s$。对任意指标集 $S\subseteq\{1,\dots,n\}$，记 $h_S\in{\mathbb{R}}^n$ 为仅保留 $S$ 上分量、其余置零的截断向量。与列子矩阵 $A_S$ 配合使用时，$x_S$ 表示只列出 $S$ 中坐标的短向量。
 >
 > 1. **基追踪**（Basis Pursuit）：用 $\ell_1$ 范数替代非凸 NP-难的 $\ell_0$ 计数，由测量 $y=Ax$ 求解凸优化问题
 >
@@ -375,7 +375,7 @@ $$
 > $$
 > \|h_S\|_1 < \|h_{S^c}\|_1. \tag{6.11}
 > $$
-> 3. **限制等距性质**（RIP）：称 $A$ 满足 $k$ 阶**限制等距性质**且常数为 $\delta_k\in(0,1)$，若对一切 $v\in\Sigma_k$ 均成立
+> 3. **限制等距性质**（RIP）：记 $\delta_k$ 为使下式对一切 $v\in\Sigma_k$ 成立的最小非负常数。若 $\delta_k<1$，称 $A$ 满足 $k$ 阶**限制等距性质**。
 >
 > $$
 > (1-\delta_k)\|v\|_2^2 \le \|Av\|_2^2 \le (1+\delta_k)\|v\|_2^2. \tag{6.12}
@@ -472,7 +472,7 @@ $$
 
 当 $\delta_{2s} < \sqrt{2}-1$ 时，严格有 $\frac{\sqrt{2}\,\delta_{2s}}{1-\delta_{2s}} < 1$，故 $\|h_S\|_1 < \|h_{S^c}\|_1$。由定理 6.17，基追踪唯一精确恢复所有 $s$-稀疏向量。 $\blacksquare$
 
-由高维概率集中不等式（详见卷七第 4 章），独立同分布亚高斯随机矩阵 $A\in{\mathbb{R}}^{m\times n}$（元素方差 $1/m$）只要测量数满足 $m \ge C\,s\log(en/s)$，即以高概率满足 $\delta_{2s}<\sqrt{2}-1$；而且在 $(m/n,\, s/m)$ 平面上，基追踪成功概率随维数增大呈现出从 $1$ 陡降至 $0$ 的锐利 **Donoho–Tanner 相变**曲线。相反，一旦字典列之间高度相干，RIP 失效且 $\ell_1$ 恢复随之失败。
+由高维概率集中不等式（详见卷七第 4 章），元素独立同分布的亚高斯随机矩阵 $A\in{\mathbb{R}}^{m\times n}$（元素均值为零、方差为 $1/m$，标准化后的亚高斯范数一致有界）只要测量数满足 $m \ge C\,s\log(en/s)$，即以高概率满足 $\delta_{2s}<\sqrt{2}-1$；对高斯测量，在 $(m/n,\, s/m)$ 平面上，基追踪成功概率随维数增大呈现出从 $1$ 陡降至 $0$ 的锐利 **Donoho–Tanner 相变**曲线。相反，字典列之间高度相干时，RIP 充分条件可能失效，某些信号的 $\ell_1$ 恢复也可能失败。
 
 #### 例 6.20（反例：相干字典上的 $\ell_1$ 基追踪失效）
 
@@ -657,14 +657,14 @@ ADMM BP phase transition (n=64, 15 trials):
   44:  1.00  1.00  1.00  1.00  0.93
 ```
 
-三项实验结果定量验证了上述理论：(1) 手写 $4$ 层 Daubechies-4 小波变换的重构误差仅为 $3.33\times 10^{-15}$，能量守恒偏差为 $3.98\times 10^{-13}$；仅凭软阈值截断，含噪分段跳变信号的均方根误差即从 $0.194$ 压低近半至 $0.098$；(2) 三次多项式核的原始特征解与对偶 Gram 矩阵解在测试点上的最大偏差为 $5.77\times 10^{-14}$，在双精度下精确验证定理 6.10；(3) ADMM 基追踪扫描出清晰的对角相变边界——例如当测量数仅占维数一半（$m=32, n=64$）时，稀疏度 $s\le 6$ 全部 $100\%$ 精确恢复，$s=10$ 成功率达 $93\%$，而越过 $s=14$ 后降至 $40\%$ 并于 $s=18$ 归零，清晰再现了 Donoho–Tanner 相变。
+三项实验结果定量验证了上述理论：(1) 手写 $4$ 层 Daubechies-4 小波变换的重构误差仅为 $3.33\times 10^{-15}$，能量守恒偏差为 $3.98\times 10^{-13}$；仅凭软阈值截断，含噪分段跳变信号的均方根误差即从 $0.194$ 压低近半至 $0.098$；(2) 三次多项式核的原始特征解与对偶 Gram 矩阵解在测试点上的最大偏差为 $5.77\times 10^{-14}$，在双精度下精确验证定理 6.10；(3) ADMM 基追踪扫描出清晰的对角相变边界——例如当测量数仅占维数一半（$m=32, n=64$）时，以相对误差小于 $10^{-3}$ 为成功标准，$s=2,6$ 的各 $15$ 次试验均成功，$s=10$ 成功率达 $93\%$，而在 $s=14$ 时降至 $40\%$ 并于 $s=18$ 归零，清晰再现了 Donoho–Tanner 相变。
 
 > [!NOTE] 多维视角与跨卷贯通：正交分解、Riesz 再生与高维随机几何
 > 本章将谐波分析、泛函学习与稀疏几何统一于现代数据表示框架之中：
 >
 > 1. **分析与代数接口**：多分辨分析是卷三第 12 章 Hilbert 空间正交直和分解在二进伸缩群作用下的实现；而 Cooley–Tukey FFT 则与卷九第 16 章有限域上的数论变换（NTT）共享完全相同的奇偶分治蝶形结构。
-> 2. **与第 5 章及第 12 章接口**：第 5 章的自然三次样条本质上是 Sobolev 空间 $H^2$ 这一特定 RKHS 上的最小范数插值；而本节手写的 ADMM 投影-软阈值分裂算法将在第 11–12 章升格为一般非光滑复合凸优化与近端算子理论。
-> 3. **高维概率与深度学习接口**：卷七第 4 章将证明亚高斯随机矩阵以高概率满足定理 6.19 的 RIP 条件；而定理 6.13 的 Barron 空间与核方法将在第 19–20 章分别演化为统计学习泛化界与神经网络懒惰核区（NTK）对特征学习区的分水岭。
+> 2. **与第 5 章及第 12 章接口**：第 5 章的自然三次样条本质上是 极小化 $H^2$ 半范数 $\|f''\|_{L^2}$ 的插值。把端点值平方和加到该半范数平方上，就得到等价 Hilbert 范数的平方，且不改变插值问题的最优解；而本节手写的 ADMM 投影-软阈值分裂算法将在第 11–12 章升格为一般非光滑复合凸优化与近端算子理论。
+> 3. **高维概率与深度学习接口**：卷七第 4 章将证明亚高斯随机矩阵以高概率满足定理 6.19 的 RIP 条件；而定理 6.13 的 Barron 空间与核方法则有助于理解第 17 章的神经网络特征学习与神经切线核（NTK）。
 
 ## 本章习题
 

@@ -35,13 +35,13 @@ $$
 > $$
 >
 >   并记总体计数与风险集规模为 $N(t)\coloneqq \sum_{i=1}^n N_i(t)$、$Y(t)\coloneqq \sum_{i=1}^n Y_i(t)$。令自然滤子 $\mathcal{F}_t \coloneqq \sigma\{N_i(s),\, \mathbf{1}_{\{\widetilde{T}_i \le s,\,\Delta_i=0\}} : 0\le s\le t,\, 1\le i\le n\}$ 完备化并右连续化。
-> 3. 若 $(T_i, C_i)$ 满足**独立右删失**（independent right censoring），即对一切 $t\ge 0$ 与 $i$ 均有
+> 3. 本节以 $T_i\perp C_i$ 为**独立右删失**（independent right censoring）的基本情形。若 $T_i$ 有连续风险率 $h$，则在满足 ${\mathbb{P}}(\widetilde T_i\ge t)>0$ 的时刻有
 >
 > $$
 > \lim_{\delta\downarrow 0}\frac{1}{\delta}{\mathbb{P}}\bigl(t\le T_i < t+\delta \mid \widetilde{T}_i \ge t,\,\mathcal{F}_{t-}\bigr) = h(t)
 > $$
 >
->   （特别地，当 $T_i$ 与 $C_i$ 相互独立，或仅依赖 $\mathcal{F}_{t-}$ 可测历史信息的随机删失均满足此条件），称删失机制为**非信息性**的。
+>   更一般地，若给定可观测历史后，在险者的失效风险仍等于模型所指定的条件风险，则称删失机制为**非信息性**的。
 
 注意 $Y_i(t) = \mathbf{1}_{\{\widetilde{T}_i \ge t\}}$ 路径左连续且 $(\mathcal{F}_t)$-适应，因而为**可预测过程**（predictable process）：在时刻 $t$ 的瞬时风险仅依赖 $t-$ 之前仍在随访中的个体。下面的定理将计数过程的鞅残差结构严格化。
 
@@ -138,27 +138,29 @@ $$
 \end{aligned}
 $$
 
-即证 (18.5)。被积函数左连续适应且在 $[0,\tau]$ 上被 $1/S(\tau)$ 一致有界，故积分必为零均值平方可积鞅。 $\blacksquare$
+即证 (18.5)。被积函数是左连续适应过程与确定性 Borel 函数 $1/S(s)$ 的乘积，因而可预测，且在 $[0,\tau]$ 上被 $1/S(\tau)$ 一致有界，故积分必为零均值平方可积鞅。 $\blacksquare$
 
 由 (18.5) 可直接获得 KM 估计的大样本分布：其关键引擎是针对连续时间局部平方可积鞅的泛函中心极限定理。
 
 > [!IMPORTANT] 定理 18.4（Rebolledo 鞅 CLT、Greenwood 方差与 Log-rank 检验）
-> 设时间截断 $\tau > 0$ 满足风险集在尾端非退化：$\pi(s)\coloneqq {\mathbb{P}}(\widetilde{T}_1 \ge s) > 0$（$\forall s\in[0,\tau]$），且公共累加风险 $H$ 连续。
+> 设样本独立同分布（两样本情形在各组内分别假设），时间截断 $\tau > 0$ 满足风险集在尾端非退化：$\pi(s)\coloneqq {\mathbb{P}}(\widetilde{T}_1 \ge s) > 0$（$\forall s\in[0,\tau]$），且公共累加风险 $H$ 连续。
 >
-> 1. **Rebolledo 鞅中心极限定理**：设 $M^{(n)} = (M^{(n)}_1,\dots,M^{(n)}_p)^T$ 为 $[0,\tau]$ 上零均值局部平方可积鞅列，令 $M^{(n)}_\varepsilon$ 表示由振幅 $|\Delta M^{(n)}| > \varepsilon$ 的跳跃构造的截断鞅部分。若存在确定性连续对称半正定矩阵值函数 $\Sigma(t)$（$\Sigma(0)=0$，增量半正定）使对一切 $t\in[0,\tau]$ 与 $\varepsilon > 0$ 均有
+> 1. **Rebolledo 鞅中心极限定理**：设 $M^{(n)} = (M^{(n)}_1,\dots,M^{(n)}_p)^T$ 为 $[0,\tau]$ 上从零出发的局部平方可积鞅列，令 $L^{(n)}_\varepsilon(t)$ 为大跳平方和 $\sum_{s\le t}|\Delta M^{(n)}(s)|^2\mathbf 1_{\{|\Delta M^{(n)}(s)|>\varepsilon\}}$ 的可预测补偿子。若存在确定性连续对称半正定矩阵值函数 $\Sigma(t)$（$\Sigma(0)=0$，增量半正定）使对一切 $t\in[0,\tau]$ 与 $\varepsilon > 0$ 均有
 >
 > $$
 > \langle M^{(n)}\rangle(t) \xrightarrow{\;{\mathbb{P}}\;} \Sigma(t), \qquad
->     \langle M^{(n)}_\varepsilon\rangle(t) \xrightarrow{\;{\mathbb{P}}\;} 0,
+>     L^{(n)}_\varepsilon(t) \xrightarrow{\;{\mathbb{P}}\;} 0,
 > $$
 >
 >   则在 Skorokhod 空间 $D([0,\tau];{\mathbb{R}}^p)$ 中 $M^{(n)} \xrightarrow{d} G$，其中 $G$ 为独立增量零均值连续高斯鞅，协方差函数为 $\operatorname{Cov}(G(s), G(t)) = \Sigma(s\wedge t)$。
-> 2. **KM 过程弱收敛与 Greenwood 方差**：$\sqrt{n}\bigl(\widehat{S}_{\mathrm{KM}}(\cdot) - S(\cdot)\bigr)$ 在 $D[0,\tau]$ 上弱收敛至零均值高斯过程 $-S(\cdot) W\bigl(\sigma^2(\cdot)\bigr)$，其中 $W$ 为标准布朗运动，$\sigma^2(t) \coloneqq \int_0^t \frac{\mathrm{d} H(s)}{\pi(s)}$。相应的有限样本**Greenwood 方差估计**（Greenwood variance estimator）为
+> 2. **KM 过程弱收敛与 Greenwood 方差**：$\sqrt{n}\bigl(\widehat{S}_{\mathrm{KM}}(\cdot) - S(\cdot)\bigr)$ 在 $D[0,\tau]$ 上弱收敛至零均值高斯过程 $-S(\cdot) W\bigl(\sigma^2(\cdot)\bigr)$，其中 $W$ 为标准布朗运动，$\sigma^2(t) \coloneqq \int_0^t \frac{\mathrm{d} H(s)}{\pi(s)}$。相应的有限样本**Greenwood 方差估计**（Greenwood variance estimator）在 $n_j>d_j$ 时为
 >
 > $$
 > \widehat{\operatorname{Var}}\bigl(\widehat{S}_{\mathrm{KM}}(t)\bigr)
 >     = \widehat{S}_{\mathrm{KM}}(t)^2 \sum_{t_j \le t} \frac{d_j}{n_j(n_j - d_j)}. \tag{18.6}
 > $$
+>
+>   若末次失效恰好耗尽风险集，则约定自该时刻起将方差估计按连续延拓取为 $0$。
 > 3. **两样本 Log-rank 检验**：设两组样本 $g\in\{0,1\}$ 独立，风险集与计数过程分别为 $(Y_g, N_g)$，记总风险集 $Y = Y_0 + Y_1$、总计数 $N = N_0 + N_1$。定义加权鞅统计量
 >
 > $$
@@ -166,7 +168,7 @@ $$
 >     = \int_{(0,\tau]} \left(\mathrm{d} N_1(s) - \frac{Y_1(s)}{Y(s)}\,\mathrm{d} N(s)\right), \tag{18.7}
 > $$
 >
->   及其条件超几何方差估计 $V(\tau) \coloneqq \int_{(0,\tau]} \mathbf{1}_{\{Y(s)>1\}}\frac{Y_0(s)Y_1(s)}{Y(s)^2}\bigl(1 - \frac{\Delta N(s)-1}{Y(s)-1}\bigr)\mathrm{d} N(s)$。在零假设 $H_0: H_1(t) = H_0(t)$（$\forall t\in[0,\tau]$）下，当两组比例 $n_g/n \to \rho_g\in(0,1)$ 时，
+>   及其条件超几何方差估计 $V(\tau) \coloneqq \int_{(0,\tau]} \mathbf{1}_{\{Y(s)>1\}}\frac{Y_0(s)Y_1(s)}{Y(s)^2}\bigl(1 - \frac{\Delta N(s)-1}{Y(s)-1}\bigr)\mathrm{d} N(s)$。在零假设 $H_0: H_1(t) = H_0(t)$（$\forall t\in[0,\tau]$）下，若两组在 $\tau$ 时仍有正的在险概率且 $H_0(\tau)>0$，则当两组比例 $n_g/n \to \rho_g\in(0,1)$ 时，
 >
 > $$
 > \frac{U(\tau)^2}{V(\tau)} \xrightarrow{\;d\;} \chi_1^2.
@@ -174,7 +176,7 @@ $$
 
 **证明要点.** (1) 为 Rebolledo 对连续时间局部鞅建立的泛函极限定理：可预测二次变差收敛至连续函数 $\Sigma(t)$ 与 Lindeberg 跳跃消失条件保证极限过程连续且二次变差恰为 $\Sigma(t)$，再由第 2 章 Lévy 鞅特征定理（的向量高斯鞅推广）唯一锁定其分布为高斯鞅 $G$。
 
-(2) 考察归一化鞅 $Z_n(t) \coloneqq \sqrt{n}\bigl(\frac{\widehat{S}_{\mathrm{KM}}(t\wedge\tau_n)}{S(t\wedge\tau_n)} - 1\bigr)$。由 Glivenko–Cantelli 定理，$\sup_{s\in[0,\tau]}|n^{-1}Y(s) - \pi(s)| \to 0$ a.s.，从而 ${\mathbb{P}}(\tau_n < \tau) \to 0$ 且 $\widehat{S}_{\mathrm{KM}}(s-) \to S(s)$ 一致依概率成立。由 (18.5)，
+(2) 考察归一化鞅 $Z_n(t) \coloneqq \sqrt{n}\bigl(\frac{\widehat{S}_{\mathrm{KM}}(t\wedge\tau_n)}{S(t\wedge\tau_n)} - 1\bigr)$。由 Glivenko–Cantelli 定理，$\sup_{s\in[0,\tau]}|n^{-1}Y(s) - \pi(s)| \to 0$ a.s.，从而 ${\mathbb{P}}(\tau_n < \tau) \to 0$ 。在 $Y(s)<n\pi(\tau)/2$ 时停止 Duhamel 积分，该停止前右端鞅的可预测二次变差为 $O(1/n)$（此处指未乘 $\sqrt n$ 的积分）。由 Doob 极大不等式与提前停止概率趋零，得 $\widehat{S}_{\mathrm{KM}}(s-) \to S(s)$ 一致依概率成立。由 (18.5)，
 
 $$
 \langle Z_n\rangle(t)
@@ -182,7 +184,7 @@ $$
   \xrightarrow{\;{\mathbb{P}}\;} \int_0^t \frac{\mathrm{d} H(s)}{\pi(s)} = \sigma^2(t).
 $$
 
-又每次跳跃幅值满足 $|\Delta Z_n(s)| \le \frac{\sqrt{n}}{S(\tau) Y(s)} \le \frac{2}{S(\tau)\pi(\tau)\sqrt{n}} \to 0$（高概率一致成立），故对任意 $\varepsilon > 0$ 当 $n$ 充分大时 $Z_{n,\varepsilon} \equiv 0$。由 Rebolledo 定理，$Z_n \xrightarrow{d} -W(\sigma^2(\cdot))$；两端同乘确定性连续函数 $S(t)$ 即得 KM 过程的弱收敛。将 $\sigma^2(t)$ 的增量 $\mathrm{d} H(s)/Y(s)$ 以离散二项方差修正式 $\frac{d_j}{n_j(n_j-d_j)}$（与 $\frac{d_j}{n_j^2}$ 一阶等价且精确兼容无删失二项方差，见习题 18.1）代换，即得 Greenwood 公式 (18.6)。
+又每次跳跃幅值满足 $|\Delta Z_n(s)| \le \frac{\sqrt{n}}{S(\tau) Y(s)} \le \frac{2}{S(\tau)\pi(\tau)\sqrt{n}} \to 0$（高概率一致成立），故对任意 $\varepsilon > 0$ 可在上述停止前排除大跳，因而满足跳跃条件。由 Rebolledo 定理，$Z_n \xrightarrow{d} -W(\sigma^2(\cdot))$；两端同乘确定性连续函数 $S(t)$ 即得 KM 过程的弱收敛。将 $\sigma^2(t)/n$ 的增量 $\mathrm{d} H(s)/(n\pi(s))$ 先近似为 $\mathrm{d} H(s)/Y(s)$，再 以离散二项方差修正式 $\frac{d_j}{n_j(n_j-d_j)}$（与 $\frac{d_j}{n_j^2}$ 一阶等价且精确兼容无删失二项方差，见习题 18.1）代换，即得 Greenwood 公式 (18.6)。
 
 (3) 在 $H_0: H_1 = H_0 \eqqcolon H$ 下，将 $\mathrm{d} N_g = Y_g\,\mathrm{d} H + \mathrm{d} M_g$ 代入 (18.7)，漂移项 $\frac{Y_0 Y_1}{Y}(\mathrm{d} H - \mathrm{d} H)$ 精确抵消，化为
 
@@ -202,16 +204,16 @@ $$
 
 实际构造生存率逐点置信区间时，直接取 $\widehat{S}_{\mathrm{KM}}(t) \pm z_{1-\alpha/2}\widehat{\mathrm{SE}}$ 可能越出 $[0,1]$；利用 Delta 方法对互补对数-对数变换 $g(s) = \ln(-\ln s)$ 构造区间并反变换回 $[0,1]$，可同时保证区间严格落在 $(0,1)$ 内且小样本覆盖更优。
 
-当个体携带多维可预测协变量 $X_i(t)\in{\mathbb{R}}^p$ 时，半参数 **Cox 比例风险模型**（proportional hazards model）假设条件风险率按乘积分离：
+当个体携带一致有界的多维可预测协变量 $X_i(t)\in{\mathbb{R}}^p$ 时，半参数 **Cox 比例风险模型**（proportional hazards model）假设条件风险率按乘积分离：
 
 $$
 h_i(t \mid X_i) = h_0(t)\exp\!\bigl(\beta^T X_i(t)\bigr), \tag{18.8}
 $$
 
-其中非参数基准风险 $h_0(t)\ge 0$ 完全未知，有限维回归系数 $\beta\in{\mathbb{R}}^p$ 刻画对数风险比。为消去无限维干扰函数 $h_0(t)$，在每次失效时刻计算当前风险集中恰由该个体失效的条件概率并连乘，即得 **Cox 偏似然**（partial likelihood）：
+其中非参数基准风险 $h_0(t)\ge 0$ 完全未知，有限维回归系数 $\beta\in{\mathbb{R}}^p$ 刻画对数风险比。以下假设给定协变量历史后删失非信息性，随访截至 $\tau$，仅使用该时刻及以前的事件。为消去无限维干扰函数 $h_0(t)$，在每次失效时刻计算当前风险集中恰由该个体失效的条件概率并连乘，即得 **Cox 偏似然**（partial likelihood）：
 
 $$
-L_p(\beta) \coloneqq \prod_{i=1}^n \left(\frac{\exp(\beta^T X_i(\widetilde{T}_i))}{\sum_{j=1}^n Y_j(\widetilde{T}_i)\exp(\beta^T X_j(\widetilde{T}_i))}\right)^{\Delta_i}.
+L_p(\beta) \coloneqq \prod_{i=1}^n \left(\frac{\exp(\beta^T X_i(\widetilde{T}_i))}{\sum_{j=1}^n Y_j(\widetilde{T}_i)\exp(\beta^T X_j(\widetilde{T}_i))}\right)^{\Delta_i\mathbf{1}_{\{\widetilde T_i\le \tau\}}}.
 $$
 
 虽然 $L_p(\beta)$ 并非严格意义上的全似然，计数过程鞅论揭示了其得分函数在真值 $\beta_0$ 处依然保持精确鞅性，从而直接导出一致性与渐近正态性。
@@ -261,7 +263,7 @@ $$
 \end{aligned}
 $$
 
-因此 $U(\beta_0, t) = \sum_{i=1}^n \int_0^t (X_i(s) - \bar{X}(\beta_0, s))\,\mathrm{d} M_i(s)$。因被积函数左连续适应，$U(\beta_0, t)$ 为零均值鞅。利用 $M_i$ 两两正交（$\langle M_i, M_j\rangle = \delta_{ij} A_i$），其可预测二次协变差为
+因此 $U(\beta_0, t) = \sum_{i=1}^n \int_0^t (X_i(s) - \bar{X}(\beta_0, s))\,\mathrm{d} M_i(s)$。因被积函数有界可预测，$U(\beta_0, t)$ 为零均值鞅。利用 $M_i$ 两两正交（$\langle M_i, M_j\rangle = \delta_{ij} A_i$），其可预测二次协变差为
 
 $$
 \begin{aligned}
@@ -287,7 +289,7 @@ $$
 \frac{1}{\sqrt{n}} U(\beta_0, \tau) = \left(\frac{1}{n}\widetilde{\mathcal{I}}_n(\tau)\right) \sqrt{n}(\widehat\beta_n - \beta_0).
 $$
 
-由 (18.9) 知 $\langle n^{-1/2} U(\beta_0)\rangle(\tau) \xrightarrow{{\mathbb{P}}} \Sigma(\beta_0)$，且一致收敛条件蕴含跳跃 Lindeberg 条件成立；由 Rebolledo 定理得 $n^{-1/2} U(\beta_0, \tau) \xrightarrow{d} \mathcal{N}(0, \Sigma(\beta_0))$。另一方面，由 $\widehat\beta_n \xrightarrow{{\mathbb{P}}} \beta_0$、一致收敛性与 $\frac{1}{n}\mathrm{d} N(s)$ 的补偿子极限 $s^{(0)}(\beta_0, s)h_0(s)\,\mathrm{d} s$，得 $\frac{1}{n}\widetilde{\mathcal{I}}_n(\tau) \xrightarrow{{\mathbb{P}}} \Sigma(\beta_0)$，取逆应用 Slutsky 定理即证 (18.10)。基准累加风险随之可由 **Breslow 估计** $\widehat{H}_0(t) \coloneqq \int_0^t \frac{\mathrm{d} N(s)}{n S^{(0)}(\widehat\beta_n, s)}$ 一致估计。 $\blacksquare$
+由 (18.9) 知 $\langle n^{-1/2} U(\beta_0)\rangle(\tau) \xrightarrow{{\mathbb{P}}} \Sigma(\beta_0)$，且由协变量一致有界知归一化得分的跳幅为 $O(n^{-1/2})$，满足跳跃 Lindeberg 条件；由 Rebolledo 定理得 $n^{-1/2} U(\beta_0, \tau) \xrightarrow{d} \mathcal{N}(0, \Sigma(\beta_0))$。另一方面，由 $\widehat\beta_n \xrightarrow{{\mathbb{P}}} \beta_0$、一致收敛性与 $\frac{1}{n}\mathrm{d} N(s)$ 的补偿子极限 $s^{(0)}(\beta_0, s)h_0(s)\,\mathrm{d} s$，得 $\frac{1}{n}\widetilde{\mathcal{I}}_n(\tau) \xrightarrow{{\mathbb{P}}} \Sigma(\beta_0)$，取逆应用 Slutsky 定理即证 (18.10)。基准累加风险随之可由 **Breslow 估计** $\widehat{H}_0(t) \coloneqq \int_0^t \frac{\mathrm{d} N(s)}{n S^{(0)}(\widehat\beta_n, s)}$ 一致估计。 $\blacksquare$
 
 #### 例 18.6（删失误删偏倚与未观测脆弱性诱导的风险比交叉）
 
@@ -296,7 +298,7 @@ $$
 (2) **风险比的内生选择偏倚与不可塌缩性**：设两臂随机化试验（治疗 $A\in\{0,1\}$ 与未观测**脆弱性** $U\in\{0,1\}$ 独立，${\mathbb{P}}(U=1)=\frac{1}{2}$）在离散时刻 $t=1,2$ 满足：低风险亚群 $U=1$ 无论是否治疗在 $t=1$ 的死亡风险均为 $0.2$、$t=2$ 为 $0.2$；而对高脆弱性亚群 $U=0$，治疗仅降低 $t=1$ 风险（${\mathbb{P}}(T=1\mid A=1,U=0)=0.1$，对照组为 $0.5$），但对 $t=2$ 无任何直接效应（${\mathbb{P}}(T=2\mid T>1, A, U=0)=0.6$）。此时 $t=1$ 的边际风险比小于 $1$，但在 $t=1$ 的存活者中，治疗组保留了更高比例的高脆弱性 $U=0$ 亚群（比例由 $0.5$ 升至 $\frac{0.9}{0.9+0.8}=\frac{9}{17}$，对照组仅 $\frac{0.5}{0.5+0.8}=\frac{5}{13}$），导致 $t=2$ 的边际风险率在治疗组为 $\frac{9}{17}\cdot 0.6 + \frac{8}{17}\cdot 0.2 \approx 0.412$，高于对照组的 $\frac{5}{13}\cdot 0.6 + \frac{8}{13}\cdot 0.2 \approx 0.354$，边际风险比反转为 $1.16 > 1$。尽管两亚群内条件风险比在 $t=2$ 均恒等于 $1$，但对存活事件 $\{T>1\}$（$A$ 与 $U$ 的共同后果，即第 15 章的碰撞节点）取条件打开了伪关联路径，造成边际风险交叉。
 
 > [!WARNING] 生存分析中的三类核心误区：删失机制、风险比解释与违背比例风险
-> 1. **直接剔除删失样本或忽略信息性删失**：删失个体已贡献“至少存活至 $C_i$”的信息，直接剔除会系统性低估生存曲线；而若失访概率依赖未观测病情恶化（$T_i \not\perp C_i$），则补偿子不再等于 $Y_i h\,\mathrm{d} s$，KM 与 Cox 均失去一致性，此时须结合第 15 章逆概率删失加权（IPCW）调整。
+> 1. **直接剔除删失样本或忽略信息性删失**：删失个体已贡献“至少存活至 $C_i$”的信息，直接剔除会系统性低估生存曲线；而若失访概率依赖未观测病情恶化（$T_i \not\perp C_i$），则补偿子可能偏离模型假设，KM 与 Cox 估计可能不一致。若给定可观测历史后删失非信息性且满足正性条件，可采用逆概率删失加权（IPCW）。若删失仍依赖未观测因素，仅凭观测历史加权通常无法消除偏倚。
 > 2. **将边际风险比误解为直接因果效应**：如例 18.6(2) 所示，风险函数以“活过此前时刻”为条件，在存在未观测异质性时具内生选择偏倚与不可塌缩性；因果对比应优先报告边际生存曲线差 $S_1(t)-S_0(t)$ 或限制平均生存时间（RMST）$\int_0^\tau S(t)\,\mathrm{d} t$。
 > 3. **风险交叉时盲用 Cox 与 Log-rank**：当两组风险比随时间跨过 $1$ 时，常系数 Cox 估计出的 $\widehat\beta$ 仅反映随访期内的加权平均效应，预测生存曲线在交叉前后会出现显著方向相反的偏倚，且单权 Log-rank 检验中早晚期正负残差相互抵消，功效大幅丧失（见习题 18.6）。
 
@@ -419,7 +421,7 @@ $$
 >   其中 $p_0(y_i) = \int k(y_i\mid\theta)\,\mathrm{d} G_0(\theta)$ 为先验预测密度，$p(y_i\mid y_{-i,c}) = \int k(y_i\mid\theta)\,\mathrm{d}\Pi(\theta\mid y_{-i,c})$ 为簇内后验预测密度。
 > 3. **Pitman–Yor 过程 $\mathrm{PY}(d, \alpha, G_0)$**：取折扣参数 $d\in[0,1)$ 与 $\alpha > -d$，将断棍变量推广为独立 $V_k \sim \mathrm{Beta}(1-d,\, \alpha + k d)$，相应 CRP 转移律为并入已有簇概率 $\frac{n_c - d}{\alpha + n}$、开启新簇概率 $\frac{\alpha + K d}{\alpha + n}$。当 $d=0$ 时退化为 $\mathrm{DP}(\alpha, G_0)$；当 $d\in(0,1)$ 时，簇数按幂律增长 $K_n / n^d \to S_{d,\alpha} > 0$ a.s.（$S_{d,\alpha}$ 服从广义 Mittag–Leffler 分布），可刻画自然语言与网络度分布中的重尾幂律聚簇。
 
-**要点验证.** 由定理 18.8 与 (18.12)，${\mathbb{P}}(X_{n+1}\in A\mid X_{1:n}) = \mathbb{E}[P(A)\mid X_{1:n}] = \frac{\alpha}{\alpha+n}G_0(A) + \frac{1}{\alpha+n}\sum_{i=1}^n \delta_{X_i}(A)$，即证 (18.15)。对 DPMM，由 $X_1,\dots,X_n$ 的可交换性，可将待更新个体 $i$ 视为最后入座的顾客：其先验入座概率由 CRP 给出（正比于 $n_{-i,c}$ 或 $\alpha$），再乘以在给定其余观测 $y_{-i,c}$ 下该簇（或新簇）对 $y_i$ 的边际似然，即得 (18.16)。对 Pitman–Yor 过程，剩余棍长均值因子满足 $\mathbb{E}[1-V_k] = 1 - \frac{1-d}{\alpha+1+(k-1)d}$，由级数 $\sum_{k=1}^\infty \frac{1-d}{\alpha+1+(k-1)d}=\infty$（$0\le d<1$）知 $\prod_{k=1}^m \mathbb{E}[1-V_k]\to 0$，故总权重仍几乎必然求和为 $1$，且 $\mathbb{E}[K_n] \asymp n^d$ 反映折扣 $d$ 使大簇的边际吸引力递减、为新簇留出持续的幂律概率质量。 $\blacksquare$
+**要点验证.** 由定理 18.8 与 (18.12)，${\mathbb{P}}(X_{n+1}\in A\mid X_{1:n}) = \mathbb{E}[P(A)\mid X_{1:n}] = \frac{\alpha}{\alpha+n}G_0(A) + \frac{1}{\alpha+n}\sum_{i=1}^n \delta_{X_i}(A)$，即证 (18.15)。对 DPMM，由 $X_1,\dots,X_n$ 的可交换性，可将待更新个体 $i$ 视为最后入座的顾客：其先验入座概率由 CRP 给出（正比于 $n_{-i,c}$ 或 $\alpha$），再乘以在给定其余观测 $y_{-i,c}$ 下该簇（或新簇）对 $y_i$ 的边际似然，即得 (18.16)。对 Pitman–Yor 过程，剩余棍长均值因子满足 $\mathbb{E}[1-V_k] = 1 - \frac{1-d}{\alpha+1+(k-1)d}$，由级数 $\sum_{k=1}^\infty \frac{1-d}{\alpha+1+(k-1)d}=\infty$（$0\le d<1$）知 $\prod_{k=1}^m \mathbb{E}[1-V_k]\to 0$，故总权重仍几乎必然求和为 $1$，且在 $0<d<1$ 时，$\mathbb{E}[K_n] \asymp n^d$ 反映折扣 $d$ 使大簇的边际吸引力递减、为新簇留出持续的幂律概率质量。 $\blacksquare$
 
 #### 例 18.11（共轭正态–正态 DPMM 预测密度与 DP/PY 聚簇标度对比）
 
@@ -430,7 +432,7 @@ v_{\mathrm{post}} = \left(\frac{1}{\tau_0^2} + \frac{m}{\sigma^2}\right)^{-1}, \
   m_{\mathrm{post}} = v_{\mathrm{post}}\left(\frac{\mu_0}{\tau_0^2} + \frac{S}{\sigma^2}\right).
 $$
 
-由此后验预测密度精确闭式化为 $p(y_i\mid y_{-i,c}) = \mathcal{N}\bigl(y_i \mid m_{\mathrm{post}},\, v_{\mathrm{post}} + \sigma^2\bigr)$，而新簇预测密度对应 $m=0$，即 $\mathcal{N}(\mu_0, \tau_0^2 + \sigma^2)$，使 (18.16) 的单步更新仅需 $O(1)$ 算术运算。对比先验聚簇规模：当样本量 $n=10^4$、$\alpha=2$ 时，DP（$d=0$）的期望簇数仅为 $2\ln(10^4)\approx 18.4$；而 Pitman–Yor（$d=0.5$）的期望簇数跃升至 $\Theta(\sqrt{n})\sim 10^2$ 量级，展现对数增长与幂律增长的本质差异。
+由此后验预测密度精确闭式化为 $p(y_i\mid y_{-i,c}) = \mathcal{N}\bigl(y_i \mid m_{\mathrm{post}},\, v_{\mathrm{post}} + \sigma^2\bigr)$，而新簇预测密度对应 $m=0$，即 $\mathcal{N}(\mu_0, \tau_0^2 + \sigma^2)$，使 (18.16) 中每个候选簇的权重计算仅需 $O(1)$ 次算术运算，遍历 $K$ 个现有簇则需 $O(K)$ 次。记 $m_n=\mathbb{E}[K_n]$，由开新簇的概率可知 $m_1=1$，$m_{n+1}=m_n+(\alpha+d m_n)/(\alpha+n)$。取 $n=10^4$、$\alpha=2$，递推得到 DP（$d=0$）的期望簇数约为 $17.58$，而 Pitman–Yor 过程（$d=0.5$）约为 $296.93$，体现了对数增长与幂律增长的差别。
 
 ## 18.3 非参数贝叶斯后验一致性与收缩率理论
 
@@ -467,7 +469,7 @@ $$
 定理 18.12 的核心局限在于“$\Pi$-零测集”在无限维空间中可以拓扑稠密甚至占据全部合理真分布：
 
 1. **Dirichlet 过程的强拓扑不一致**：设真分布 $P_0 = \mathrm{Unif}[0,1]$ 为连续分布，取先验 $\Pi = \mathrm{DP}(\alpha, \mathrm{Unif}[0,1])$。由定理 18.8 与大数律，后验在弱拓扑下一致（见习题 18.3）；但由定理 18.9，先验与任意有限样本后验均以概率 $1$ 赋予纯离散测度，而任意离散测度 $P$ 与连续 $P_0$ 均相互奇异，故 $\mathrm{TV}(P, P_0) = 1$ 且 $d_H(P, P_0) = 1$。于是 $\Pi_n(\{P : \mathrm{TV}(P, P_0) = 1\}\mid X_{1:n}) \equiv 1$，强一致性彻底失效——全部连续分布集合恰好落入 $\mathrm{DP}$ 的先验零测集之中。
-2. **Freedman 弱不一致与对称位置混合反例**：在离散空间 ${\mathbb{N}}$ 的概率测度空间 $\mathcal{P}({\mathbb{N}})$（赋以弱/$\ell^1$ 拓扑）上，即使先验 $\Pi$ 具有**全拓扑支集**（对每个非空开集均赋正概率），仍可构造在几何分布 $p_0(k)=2^{-k}$ 处后验不收敛且在多个分布邻域间无限震荡的先验；从 Baire 纲视角看，对典型（残集意义下）的先验，后验一致的真分布集合仅为第一纲贫集。同样，在半参数对称位置模型 $X_i = \theta + \varepsilon_i$（$\varepsilon_i\sim F$ 关于 $0$ 对称）中，若对 $F$ 赋予基测度为标准 Cauchy 分布的对称化 Dirichlet 过程先验，而真实噪声为紧集聚于 $\pm\sqrt{2}$ 附近的对称连续分布（如小方差双峰混合 $\frac{1}{2}\mathcal{N}(-\sqrt{2},\sigma^2)+\frac{1}{2}\mathcal{N}(\sqrt{2},\sigma^2)$）、真位置 $\theta_0 = 0$，则位置参数的边际后验非但未收敛于 $0$，反而集中于错误点 $\pm 1$ 附近。
+2. **Freedman 弱不一致与对称位置混合反例**：在离散空间 ${\mathbb{N}}$ 的概率测度空间 $\mathcal{P}({\mathbb{N}})$（赋以弱/$\ell^1$ 拓扑）上，Freedman 构造了如下反例。真分布为参数 $1/4$ 的几何分布，先验对其每个开邻域都赋予正概率，但后验几乎必然收敛到集中在参数 $3/4$ 的几何分布上的点质量。在真分布与先验组成的乘积空间中，后验一致的配对集合甚至是第一纲集。另一个例子来自 Diaconis 与 Freedman 的对称位置模型 $X_i=\theta+\varepsilon_i$，其中噪声分布 $F$ 关于 $0$ 对称。给 $\theta$ 取独立的标准正态先验，给 $F$ 取以标准 Cauchy 分布为基测度的对称化 Dirichlet 过程先验。即使真位置为 $0$，仍有光滑、对称且具有紧支集的三峰噪声密度使位置的后验均值以各约一半的概率接近两个非零值 $\pm\gamma$，其中 $\gamma$ 由真实密度决定。
 
 要对*预先指定的固定真密度* $p_0$ 确立严格一致性，不能仅依赖拓扑支集，而必须借助 Kullback–Leibler（KL）邻域的正先验质量控制 Bayes 分母下界，并辅以一致指数检验压制备择集上的分子。
 
@@ -511,11 +513,11 @@ $$
 \Pi_n(U^c \mid X_{1:n}) \le \phi_n + \frac{(1 - \phi_n) N_n}{D_n}.
 $$
 
-对分子项取 $P_0^n$-期望并由 Tonelli/Fubini 定理交换积分次序（注意 $\prod_{i=1}^n\frac{p(X_i)}{p_0(X_i)}\,\mathrm{d} P_0^n = \mathrm{d} P^n$）：
+对分子项取 $P_0^n$-期望并由 Tonelli/Fubini 定理交换积分次序。若 $p_0$ 在部分区域为零，换测度后只在 $\{p_0>0\}^n$ 上积分，故有
 
 $$
 \mathbb{E}_{P_0^n}\bigl[(1-\phi_n) N_n\bigr]
-  = \int_{U^c} \mathbb{E}_{P^n}[1 - \phi_n]\,\mathrm{d}\Pi(p)
+  \le \int_{U^c} \mathbb{E}_{P^n}[1 - \phi_n]\,\mathrm{d}\Pi(p)
   \le \sup_{p\in U^c} \mathbb{E}_{P^n}[1-\phi_n] \le C e^{-c n}.
 $$
 
@@ -544,17 +546,25 @@ $$
 >   \sup_{q \in \mathcal{Q}} \mathbb{E}_{Q^n}[1 - \phi_n] \le e^{-n\varepsilon^2 / 4}. \tag{18.18}
 > $$
 
-**证明.** 首先验证 $\mathcal{Q}$ 是密度凸集：对任意 $q_1, q_2 \in \mathcal{Q}$ 与 $\lambda\in[0,1]$，由凹函数 $\sqrt{\cdot}$ 的 Jensen 不等式有 $\sqrt{(\lambda q_1 + (1-\lambda)q_2)p_1} \ge \lambda\sqrt{q_1 p_1} + (1-\lambda)\sqrt{q_2 p_1}$，积分即得 $d_H^2(\lambda q_1 + (1-\lambda)q_2, p_1) \le \lambda d_H^2(q_1, p_1) + (1-\lambda)d_H^2(q_2, p_1) \le (\varepsilon/2)^2$。再由三角不等式，对一切 $q\in\mathcal{Q}$ 有 $d_H(p_0, q) \ge d_H(p_0, p_1) - d_H(q, p_1) > \varepsilon/2$，故最大亲和度满足
+**证明.** 将 $\mathcal{Q}$ 扩大为全体密度中同心同半径的球，仍记为 $\mathcal{Q}$。它是凸集：对任意 $q_1, q_2 \in \mathcal{Q}$ 与 $\lambda\in[0,1]$，由凹函数 $\sqrt{\cdot}$ 的 Jensen 不等式有 $\sqrt{(\lambda q_1 + (1-\lambda)q_2)p_1} \ge \lambda\sqrt{q_1 p_1} + (1-\lambda)\sqrt{q_2 p_1}$，积分即得 $d_H^2(\lambda q_1 + (1-\lambda)q_2, p_1) \le \lambda d_H^2(q_1, p_1) + (1-\lambda)d_H^2(q_2, p_1) \le (\varepsilon/2)^2$。再由三角不等式，对一切 $q\in\mathcal{Q}$ 有 $d_H(p_0, q) \ge d_H(p_0, p_1) - d_H(q, p_1) > \varepsilon/2$，故最大亲和度满足
 
 $$
 \rho^* \coloneqq \sup_{q\in\mathcal{Q}} \rho(p_0, q) = 1 - \inf_{q\in\mathcal{Q}} d_H^2(p_0, q) \le 1 - \frac{\varepsilon^2}{4} < e^{-\varepsilon^2 / 4}.
 $$
 
-对单样本凸对偶泛函 $F(f, q) \coloneqq \int f\,\mathrm{d} P_0 + \int f^{-1}\,\mathrm{d} q$（其中 $f > 0$ 可测），$F(\cdot, q)$ 凸而 $F(f, \cdot)$ 线性，且对固定 $q$ 在 $f = \sqrt{q/p_0}$ 处取得下确界 $2\rho(p_0, q)$。由极大极小定理，对任意小的 $\eta > 0$（使 $\rho^* + \eta/2 \le e^{-\varepsilon^2/4}$），存在正可测函数 $f$ 使 $a \coloneqq \int f\,\mathrm{d} P_0$ 与 $b \coloneqq \sup_{q\in\mathcal{Q}}\int f^{-1}\,\mathrm{d} q$ 满足 $a + b \le 2\rho^* + \eta$。作尺度重标 $\tilde{f} \coloneqq \sqrt{b/a}\, f$，则 $\int \tilde{f}\,\mathrm{d} P_0 = \sup_{q\in\mathcal{Q}}\int \tilde{f}^{-1}\,\mathrm{d} q = \sqrt{ab} \le \frac{a+b}{2} \le e^{-\varepsilon^2/4}$。定义 $n$-样本似然比型检验 $\phi_n \coloneqq \mathbf{1}\bigl\{\prod_{i=1}^n \tilde{f}(X_i) \ge 1\bigr\}$，由 Markov 不等式与独立乘积分解：
+可在平方根密度的单位球面上直接构造检验。令 $u=\sqrt{p_0}$，$v=\sqrt{p_1}$。在从 $v$ 到 $u$ 的短圆弧上取单位向量 $w=a v+b u$（$a,b>0$），使 $\langle w,v\rangle=1-\varepsilon^2/4$。这样的点存在，因为 $\langle u,v\rangle<1-\varepsilon^2$。于是 $w^2\in\mathcal Q$，$\langle u,w\rangle\le\rho^*$。令 $\tilde f=w/u$（在 $u=0$ 处取 $+\infty$），并约定 $w=0$ 时 $v/w=0$。对 $q\in\mathcal Q$，由 Cauchy–Schwarz 不等式，
+
+$$
+\int q\,\frac{v}{w}\,\mathrm{d}\mu
+ \ge \frac{\langle \sqrt q,v\rangle^2}{\langle w,v\rangle}
+ \ge \langle w,v\rangle.
+$$
+
+故 $\int \tilde f^{-1}\,\mathrm{d} Q\le (1-a\langle w,v\rangle)/b=\langle w,u\rangle=\int\tilde f\,\mathrm{d} P_0$。取检验 $\phi_n=\mathbf 1\{\prod_{i=1}^n\tilde f(X_i)\ge 1\}$，由 Markov 不等式和独立性得
 
 $$
 \mathbb{E}_{P_0^n}[\phi_n] \le \left(\int \tilde{f}\,\mathrm{d} P_0\right)^n \le e^{-n\varepsilon^2 / 4}, \quad
-  \mathbb{E}_{Q^n}[1-\phi_n] \le \left(\int \tilde{f}^{-1}\,\mathrm{d} q\right)^n \le e^{-n\varepsilon^2 / 4},
+  \mathbb{E}_{Q^n}[1-\phi_n] \le \left(\int \tilde{f}^{-1}\,\mathrm{d} Q\right)^n \le e^{-n\varepsilon^2 / 4},
 $$
 
 对一切 $q\in\mathcal{Q}$ 一致成立，证毕。 $\blacksquare$
@@ -606,7 +616,7 @@ $$
 > $$
 > \exp\bigl(-\varphi_{w_0}(\varepsilon / 2)\bigr) \le {\mathbb{P}}\bigl(\|W - w_0\| < \varepsilon\bigr) \le \exp\bigl(-\varphi_{w_0}(\varepsilon)\bigr).
 > $$
-> 2. **收缩率判据**：在指数族密度模型 $p_w(x) \propto e^{w(x)}$ 或固定设计高斯白噪声回归中，若 $\varepsilon_n \to 0$ 满足 $\varphi_{w_0}(\varepsilon_n) \le n\varepsilon_n^2$，则由 Borell 高斯等周不等式（第 4 章的无穷维推广）可构造筛集 $B_n = M_n \mathbb{H}_1 + \varepsilon_n \mathbb{B}_1$ 同时满足 GGV 定理全部三条件，从而后验以速率 $\varepsilon_n$ 收缩。特别地，对 $[0,1]^d$ 上的 Matérn-$\alpha$ 高斯过程先验与 $w_0\in C^\beta([0,1]^d)$，集中函数导出的收缩率为
+> 2. **收缩率判据**：在紧域上取上确界范数。对指数族密度模型 $p_w(x) \propto e^{w(x)}$ 或固定设计、独立同方差高斯噪声回归中，若 $\varepsilon_n \to 0$ 满足 $n\varepsilon_n^2\to\infty$ 且 $\varphi_{w_0}(\varepsilon_n) \le n\varepsilon_n^2$，则由 Borell 高斯等周不等式（第 4 章的无穷维推广）可构造筛集 $B_n = M_n \mathbb{H}_1 + \varepsilon_n \mathbb{B}_1$ 在常数倍尺度下满足 GGV 定理或其独立非同分布推广的三项条件，从而后验分别在 Hellinger 距离或设计点的经验均方根距离下以速率 $\varepsilon_n$ 收缩。特别地，对 $[0,1]^d$ 上的 Matérn-$\alpha$ 高斯过程先验与 $w_0\in C^\beta([0,1]^d)$，集中函数导出的收缩率为
 >
 > $$
 > \varepsilon_n \asymp n^{-\min(\alpha,\beta) / (2\alpha + d)},
@@ -614,7 +624,7 @@ $$
 >
 >   当且仅当先验光滑度与真函数匹配（$\alpha = \beta$）时达到第 6 章的非参数极小极大最优速率 $n^{-\beta/(2\beta+d)}$。
 
-**(1) 的完整证明与 (2) 的筛集构造要点.** 先证下界：任取 $h\in\mathbb{H}$ 满足 $\|h - w_0\| < \varepsilon/2$。由三角不等式，$\{\|W - h\| < \varepsilon/2\} \subseteq \{\|W - w_0\| < \varepsilon\}$。由 Cameron–Martin 测度平移定理（第 3 章 Girsanov 定理的高斯过程形式），$W + h$ 关于 $W$ 绝对连续，Radon–Nikodym 导数为 $\exp(\langle h, W\rangle_{\mathbb{H}} - \frac{1}{2}\|h\|_{\mathbb{H}}^2)$，利用 $W \stackrel{d}{=} -W$ 的对称性与 $\cosh u \ge 1$ 得
+**(1) 的完整证明与 (2) 的筛集构造要点.** 先证下界：任取 $h\in\mathbb{H}$ 满足 $\|h - w_0\| < \varepsilon/2$。由三角不等式，$\{\|W - h\| < \varepsilon/2\} \subseteq \{\|W - w_0\| < \varepsilon\}$。由 Cameron–Martin 测度平移定理（第 3 章 Girsanov 定理的高斯过程形式），$W + h$ 关于 $W$ 绝对连续，Radon–Nikodym 导数为 $\exp(\langle h, W\rangle_{\mathbb{H}} - \frac{1}{2}\|h\|_{\mathbb{H}}^2)$，这里 $\langle h,W\rangle_{\mathbb H}$ 表示 Cameron–Martin 公式中的高斯线性泛函，并不要求 $W\in\mathbb H$。利用 $W \stackrel{d}{=} -W$ 的对称性与 $\cosh u \ge 1$ 得
 
 $$
 \begin{aligned}
@@ -625,13 +635,15 @@ $$
 \end{aligned}
 $$
 
-对所有 $\|h - w_0\| < \varepsilon/2$ 取上确界即得下界 $\exp(-\varphi_{w_0}(\varepsilon/2))$；上界由 Anderson 对称单峰不等式与 Cameron–Martin 移位同样导出。对 (2)，Borell 不等式给出 ${\mathbb{P}}(W\notin M_n\mathbb{H}_1 + \varepsilon_n\mathbb{B}_1) \le 1 - \Phi(\alpha_n + M_n)$（其中 $\Phi(\alpha_n)={\mathbb{P}}(\|W\|<\varepsilon_n)$），取 $M_n \asymp \sqrt{n}\varepsilon_n$ 即可同时将筛集补集概率压至 $e^{-C'n\varepsilon_n^2}$ 以下并使 $M_n\mathbb{H}_1$ 的 $\varepsilon_n$-覆盖熵受控于 $\varphi_0(\varepsilon_n) \le \varphi_{w_0}(\varepsilon_n) \le n\varepsilon_n^2$。 $\blacksquare$
+对所有 $\|h - w_0\| < \varepsilon/2$ 取上确界即得下界 $\exp(-\varphi_{w_0}(\varepsilon/2))$；对上界，设 $r$ 为 $\|h-w_0\|<\varepsilon$ 的 $h\in\mathbb H$ 的 Hilbert 范数下确界。对 $0<s<r$，分离 $s\mathbb H_1$ 与开球 $D=\{w:\|w-w_0\|<\varepsilon\}$，可取连续线性泛函 $L$ 使 $\operatorname{Var} L(W)=1$ 且 $\inf_D L\ge s$。对高斯律以 $e^{s L(W)-s^2/2}$ 作指数倾斜，所得为均值平移的高斯律。由 Anderson 不等式，${\mathbb{P}}(W\in D)\le e^{-s^2/2}{\mathbb{P}}(\|W\|<\varepsilon)$，令 $s\uparrow r$ 即得上界（$r=0$ 时直接用 Anderson 不等式）。
+
+对 (2)，Borell 不等式给出 ${\mathbb{P}}(W\notin B_n) \le 1 - \Phi(\alpha_n + M_n)$，其中 $\Phi(\alpha_n)={\mathbb{P}}(\|W\|<\varepsilon_n)$。取 $M_n$ 为 $\sqrt n\varepsilon_n$ 的充分大常数倍即可压低筛集外的先验质量。在 $M_n\mathbb H_1$ 中取间距大于 $2\varepsilon_n$ 的极大点集，各中心的 $\varepsilon_n$ 球互不相交，且由移位下界每个球的概率至少为 $\exp(-M_n^2/2-\varphi_0(\varepsilon_n))$。因此点数的对数为 $O(n\varepsilon_n^2)$，相应的 $3\varepsilon_n$ 球覆盖 $B_n$。 $\blacksquare$
 
 > [!WARNING] 无限维 Bernstein–von Mises（BvM）定理失效与可信球覆盖崩塌
 > 第 5 章指出，在有限维正则模型中后验以总变差距离逼近以 MLE 为中心的高斯分布，贝叶斯可信集同时构成渐近有效频率置信集。然而在无限维 Hilbert 空间（如高斯序列模型 $Y_k = \theta_k + n^{-1/2}Z_k,\, k\ge 1$）中，这一渐近等价性会根本失效：
 >
 > 1. **无紧极限障碍**：标准高斯白噪声 $(Z_k)_{k\ge 1}$ 几乎必然不落入 $\ell^2$，故在 $L^2$ 范数下既无紧的 MLE 极限分布，也不存在强 $L^2$-BvM 定理。
-> 2. **可信集频率覆盖率归零**：设独立高斯先验 $\theta_k \sim \mathcal{N}(0, \tau_k^2)$（$\tau_k = k^{-1/2-\alpha}$），真值 $\theta_0$ 属于 Sobolev 椭球 $\sum_k k^{2\beta}\theta_{0,k}^2 \le R^2$。后验均值为压缩估计 $\widehat\theta_k = \frac{n\tau_k^2}{1+n\tau_k^2}Y_k$，产生高频收缩偏倚 $b_k = -\frac{\theta_{0,k}}{1+n\tau_k^2}$。平方偏倚阶为 $O(n^{-2\min(\beta,\,2\alpha+1)/(2\alpha+1)})$，而后验半径平方阶为 $\sum_k \frac{\tau_k^2}{1+n\tau_k^2} \asymp n^{-2\alpha/(2\alpha+1)}$。一旦先验过光滑（$\alpha > \beta$），收缩偏倚严格主导后验扩散，名义 $95\%$ 贝叶斯 $L^2$-可信球的真实频率覆盖概率趋于 $0$；即便在匹配情形 $\alpha = \beta$，若真值处于边界正则性，偏倚与后验标准差同阶，仍可导致严重欠覆盖。仅当转向弱范数（如负指数 Besov 对偶空间）或光滑线性泛函 $\langle\psi,\theta\rangle$ 的半参数推断，或采用轻微欠光滑（$\alpha < \beta$）与经验贝叶斯通胀半径时，方能恢复频率派覆盖保证。
+> 2. **可信集频率覆盖率归零**：设独立高斯先验 $\theta_k \sim \mathcal{N}(0, \tau_k^2)$（$\tau_k = k^{-1/2-\alpha}$），真值 $\theta_0$ 属于 Sobolev 椭球 $\sum_k k^{2\beta}\theta_{0,k}^2 \le R^2$。后验均值为压缩估计 $\widehat\theta_k = \frac{n\tau_k^2}{1+n\tau_k^2}Y_k$，产生高频收缩偏倚 $b_k = -\frac{\theta_{0,k}}{1+n\tau_k^2}$。平方偏倚阶为 $O(n^{-2\min(\beta,\,2\alpha+1)/(2\alpha+1)})$，而后验半径平方阶为 $\sum_k \frac{\tau_k^2}{1+n\tau_k^2} \asymp n^{-2\alpha/(2\alpha+1)}$。该偏倚上界本身不能推出欠覆盖。例如当 $\theta_0=0$ 时偏倚为零。若 $\alpha>\beta>0$，取 $\theta_{0,k}=c\,k^{-1/2-\beta}/\ln(k+1)$，令 $c>0$ 充分小即可满足椭球约束。对 $k\ge m=\lceil n^{1/(2\alpha+1)}\rceil$ 有 $|b_k|\ge |\theta_{0,k}|/2$，故平方偏倚至少为常数倍的 $m^{-2\beta}/\ln^2 m$，严格主导后验半径平方。后验均值的抽样方差之和不超过后验方差之和，因此这个例子中名义 $95\%$ 的 $L^2$-可信球的频率覆盖概率趋于 $0$。
 
 ## 18.4 数值实验：右删失生存推断与 DPMM 塌缩 Gibbs 采样
 
@@ -844,4 +856,4 @@ $$
 $$
 
   (2) 进一步设筛集 $\mathcal{P}_n$ 满足 $\ln N(\varepsilon_n/2, \mathcal{P}_n, d_H) \le C_1 n\varepsilon_n^2$ 与 $\Pi(\mathcal{P}_n^c) \le e^{-(C+3)n\varepsilon_n^2}$，取 $K=1$ 并结合引理 18.15 构造覆盖检验 $\phi_n$，给出显式常数 $M(C, C_1)$ 并导出 $\mathbb{E}_{P_0^n}\bigl[\Pi_n(d_H(p,p_0) > M\varepsilon_n \mid X_{1:n})\bigr]$ 的非渐近上界（证其趋于 $0$）。
-6. **18.6** **[编程]**  编写自包含 Python 程序，在违背比例风险假设的右删失数据上定量实测 KM 曲线与 Cox 模型的偏差以及 Log-rank 检验的功效损失：设对照组（$X=0$，$n_0=800$）失效时间服从指数分布 $\mathrm{Exp}(1)$（$h_0(t)\equiv 1$），处理组（$X=1$，$n_1=800$）服从 Weibull 分布（形状 $k=2.5$、尺度 $\lambda=1.2$，风险 $h_1(t)=(k/\lambda)(t/\lambda)^{k-1}$ 与 $h_0(t)$ 在 $t^* = \lambda(\lambda/k)^{1/(k-1)}$ 处交叉），独立右删失 $C\sim\mathrm{Exp}(0.3)$。分别计算两组 KM 曲线、Cox 偏似然系数 $\widehat\beta$ 与 Breslow 基准累加风险给出的生存预测 $\widehat{S}_{\mathrm{Cox}}(t\mid X=1) = \exp(-\widehat{H}_0(t) e^{\widehat\beta})$，在交叉前后时刻 $t=0.4$ 与 $t=1.6$ 对比 KM 与 Cox 预测相对真值 $S_1(t)=\exp(-(t/\lambda)^k)$ 的误差，并对比全程 Log-rank 检验与截断至 $t\le t^*$ 早期 Log-rank 检验的统计量与 $p$-值。
+6. **18.6** **[编程]**  编写自包含 Python 程序，在违背比例风险假设的右删失数据上比较 KM 曲线与 Cox 模型的预测误差，考察早晚期效应抵消对 Log-rank 统计量的影响：设对照组（$X=0$，$n_0=800$）失效时间服从指数分布 $\mathrm{Exp}(1)$（$h_0(t)\equiv 1$），处理组（$X=1$，$n_1=800$）服从 Weibull 分布（形状 $k=2.5$、尺度 $\lambda=1.2$，风险 $h_1(t)=(k/\lambda)(t/\lambda)^{k-1}$ 与 $h_0(t)$ 在 $t^* = \lambda(\lambda/k)^{1/(k-1)}$ 处交叉），独立右删失 $C\sim\mathrm{Exp}(0.3)$。分别计算两组 KM 曲线、Cox 偏似然系数 $\widehat\beta$ 与 Breslow 基准累加风险给出的生存预测 $\widehat{S}_{\mathrm{Cox}}(t\mid X=1) = \exp(-\widehat{H}_0(t) e^{\widehat\beta})$，在交叉前后时刻 $t=0.4$ 与 $t=1.6$ 对比 KM 与 Cox 预测相对真值 $S_1(t)=\exp(-(t/\lambda)^k)$ 的误差，并对比全程 Log-rank 检验与截断至 $t\le t^*$ 早期 Log-rank 检验的统计量与 $p$-值。

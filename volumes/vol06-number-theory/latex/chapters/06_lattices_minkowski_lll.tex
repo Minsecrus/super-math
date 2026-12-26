@@ -111,7 +111,11 @@
 \[
   \|v'\|_2^2 - \|b_2\|_2^2 = \bigl((\mu - t)^2 - t^2\bigr)\|b_1\|_2^2 < 0,
 \]
-故每轮更新均使 $\|b_1\|_2^2 + \|b_2\|_2^2$ 严格下降，而两基向量始终留在有限格点集 $\Lambda \cap \overline{B}_2\bigl(0, \max(\|b_1\|_2, \|b_2\|_2)\bigr)$ 内，因此必在有限步内终止（实则每两轮严格缩短范数至少折半，对整基消耗 $O(\log\max(\|b_1\|_2, \|b_2\|_2))$ 步）。
+故每轮更新均使 $\|b_1\|_2^2 + \|b_2\|_2^2$ 严格下降，而两基向量始终留在有限格点集 $\Lambda \cap \overline{B}_2\bigl(0, \max(\|b_1\|_2, \|b_2\|_2)\bigr)$ 内，因此必在有限步内终止。为估计步数，记 $u=b_1$，$w=v'$。若还需更新，则必先交换，且 $|\langle u,w\rangle|\le\|u\|_2^2/2$。若下一轮的舍入系数为 $\pm1$，则
+\[
+  \|u\mp w\|_2^2=\|u\|_2^2+\|w\|_2^2-2|\langle u,w\rangle|\ge\|w\|_2^2,
+\]
+此次更新后即已约简。否则舍入系数绝对值至少为 $2$，故 $3\|w\|_2^2/2\le|\langle u,w\rangle|\le\|u\|_2\|w\|_2$。可见除最后两次更新外，短基向量的范数每次缩至至多原来的 $2/3$。对整基，非零向量长度至少为 $1$，故步数为 $O(1+\log\max(\|b_1\|_2,\|b_2\|_2))$。
 
 \textbf{最优性}：停止时满足 $\|u\|_2 \le \|v\|_2$ 与 $|\langle u, v\rangle| \le \frac{1}{2}\|u\|_2^2$，故夹角余弦 $|\cos\theta| = \frac{|\langle u,v\rangle|}{\|u\|_2\|v\|_2} \le \frac{\|u\|_2}{2\|v\|_2} \le \frac{1}{2}$，即 $\theta \in [\pi/3, 2\pi/3]$。对任意非零格向量 $w = x u + y v$（$(x,y)\in\Z^2\setminus\{(0,0)\}$）：
 \[
@@ -194,7 +198,7 @@
 \textbf{LLL 算法流程}：输入整基 $B=[b_1,\dots,b_n]\in\Z^{n\times n}$，反复执行两步直至停止：(a) \textbf{尺寸约简步}：对 $i=2,\dots,n$ 及逆序 $j=i-1,\dots,1$，令 $b_i \gets b_i - \lfloor\mu_{i,j}\rceil b_j$（强制所有 $|\mu_{i,j}|\le 1/2$）；(b) \textbf{Lov\'asz 交换步}：若存在下标 $i\in\{2,\dots,n\}$ 违背 \eqref{eq:ch20-lovasz}，即 $\|b_i^* + \mu_{i,i-1} b_{i-1}^*\|_2^2 < \delta\|b_{i-1}^*\|_2^2$，则交换 $b_{i-1}\leftrightarrow b_i$ 并重新更新 Gram--Schmidt 正交化，重复 (a)；否则输出当前基。
 
 \begin{theorem}[LLL 算法的正确性与势能几何衰减多项式终止性]\label{thm:ch20-lll-poly}
-设输入为满秩整基 $B^{(0)}=[b_1^{(0)},\dots,b_n^{(0)}]\in\Z^{n\times n}$，记 $M \coloneqq \max_{1\le i\le n}\|b_i^{(0)}\|_2$，固定 $\delta\in(1/4, 1)$。则 LLL 算法必在至多
+设输入为满秩整基 $B^{(0)}=[b_1^{(0)},\dots,b_n^{(0)}]\in\Z^{n\times n}$，记 $M \coloneqq \max_{1\le i\le n}\|b_i^{(0)}\|_2$，固定有理参数 $\delta\in(1/4, 1)$。则 LLL 算法必在至多
 \begin{equation}\label{eq:ch20-lll-swaps}
   S \le \frac{n(n+1)}{\log_2(1/\delta)}\log_2 M = O(n^2 \log M)
 \end{equation}

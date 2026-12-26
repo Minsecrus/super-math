@@ -46,7 +46,7 @@ $$
 
 计算 $\partial P(\sigma)+P\partial(\sigma)$：所有内部斜交面 $[v_0,\dots,v_{i-1},w_i,\dots,w_n]$ 与 $[v_0,\dots,v_i,w_{i+1},\dots,w_n]$ 成对相消，仅余顶面 $w_0\cdots w_n$（即 $g_\#\sigma$）与底面 $-v_0\cdots v_n$（即 $-f_\#\sigma$），故 $\partial P+P\partial=g_\#-f_\#$。由此 $f_\#,g_\#$ 链同伦，诱导相同的同调同态。
 
-(2) 记开覆盖 $\mathcal{U}=\{\operatorname{int}(A),\operatorname{int}(B)\}$（其中 $B=X\setminus Z$，故 $X=\operatorname{int}(A)\cup\operatorname{int}(B)$）。令 $C_n^{\mathcal{U}}(X)=C_n(A)+C_n(B)\subseteq C_n(X)$ 为由各自像落在 $A$ 或 $B$ 中的奇异单纯形张成的子复形。通过重心重分算子 $S:C_n(X)\to C_n(X)$ 及链同伦 $T:C_n(X)\to C_{n+1}(X)$（满足 $\partial T+T\partial=\mathrm{id}-S$，由非循环模型或标准单纯形锥算子逐维构造），对每个奇异单纯形 $\sigma$ 由 Lebesgue 数引理存在最小迭代次数 $m(\sigma)$ 使 $S^{m(\sigma)}\sigma\in C_n^{\mathcal{U}}(X)$。定义链同伦 $D(\sigma)=\sum_{k=0}^{m(\sigma)-1}T S^k(\sigma)$ 与链映射 $\rho=\mathrm{id}-\partial D-D\partial$；展开得 $\rho(\sigma)=S^{m(\sigma)}\sigma+\sum_{k=0}^{m(\sigma)-1}TS^k(\partial\sigma)-D(\partial\sigma)$，其中后两项之差为 $\sum_j\pm\sum_{m(\sigma_j)\le k<m(\sigma)}TS^k\sigma_j$（$\sigma_j$ 为 $\sigma$ 的各面，$S^k\sigma_j\in C_*^{\mathcal{U}}(X)$ 且 $T$ 保持 $C_*^{\mathcal{U}}(X)$），故 $\rho$ 将 $C_*(X)$ 映入 $C_*^{\mathcal{U}}(X)$，且满足 $\iota\circ\rho\simeq\mathrm{id}$ 与 $\rho\circ\iota=\mathrm{id}$。故包含 $\iota:C_*(A)+C_*(B)\hookrightarrow C_*(X)$ 为链同伦等价。于是商复形同构
+(2) 记开覆盖 $\mathcal{U}=\{\operatorname{int}(A),\operatorname{int}(B)\}$（其中 $B=X\setminus Z$，故 $X=\operatorname{int}(A)\cup\operatorname{int}(B)$）。令 $C_n^{\mathcal{U}}(X)=C_n(A)+C_n(B)\subseteq C_n(X)$ 为由各自像落在 $A$ 或 $B$ 中的奇异单纯形张成的子复形。通过重心重分算子 $S:C_n(X)\to C_n(X)$ 及链同伦 $T:C_n(X)\to C_{n+1}(X)$（满足 $\partial T+T\partial=\mathrm{id}-S$，由非循环模型或标准单纯形锥算子逐维构造），对每个奇异单纯形 $\sigma$ 由 Lebesgue 数引理存在最小迭代次数 $m(\sigma)$ 使第 $m(\sigma)$ 次重分所得每个子单纯形的像都落在 $A$ 或 $B$ 中。重分与取面相容，故每个面 $\sigma_j$ 均满足 $m(\sigma_j)\le m(\sigma)$。定义链同伦 $D(\sigma)=\sum_{k=0}^{m(\sigma)-1}T S^k(\sigma)$ 与链映射 $\rho=\mathrm{id}-\partial D-D\partial$；展开得 $\rho(\sigma)=S^{m(\sigma)}\sigma+\sum_{k=0}^{m(\sigma)-1}TS^k(\partial\sigma)-D(\partial\sigma)$，其中后两项之差为 $\sum_j\pm\sum_{m(\sigma_j)\le k<m(\sigma)}TS^k\sigma_j$（$\sigma_j$ 为 $\sigma$ 的各面，$S^k\sigma_j\in C_*^{\mathcal{U}}(X)$ 且 $T$ 保持 $C_*^{\mathcal{U}}(X)$），故 $\rho$ 将 $C_*(X)$ 映入 $C_*^{\mathcal{U}}(X)$，且满足 $\iota\circ\rho\simeq\mathrm{id}$ 与 $\rho\circ\iota=\mathrm{id}$。故包含 $\iota:C_*(A)+C_*(B)\hookrightarrow C_*(X)$ 为链同伦等价。于是商复形同构
 
 $$
 C_*(B)/C_*(A\cap B)\xrightarrow{\;\sim\;}\bigl(C_*(A)+C_*(B)\bigr)/C_*(A)\hookrightarrow C_*(X)/C_*(A)
@@ -71,11 +71,11 @@ $$
 > 4. **可加性公理**：对任意不交并 $X = \bigsqcup_\alpha X_\alpha$，包含诱导同构 $\bigoplus_\alpha h_n(X_\alpha)\xrightarrow{\sim} h_n(X)$；
 > 5. **维数公理**：对单点空间 $\{\mathrm{pt}\}$，当 $n \neq 0$ 时 $h_n(\mathrm{pt}) = 0$（而 $G \coloneqq h_0(\mathrm{pt})$ 称为该理论的系数群）。
 >
-> 对偶地，将函子改为逆变 $h^n\colon ({\mathbf{Top}}^{(2)})^{\mathrm{op}}\to{\mathbf{Ab}}$、边缘改为上边缘 $\delta^n\colon h^n(A)\to h^{n+1}(X,A)$、可加性改为直积同构 $h^n(\bigsqcup_\alpha X_\alpha)\xrightarrow{\sim}\prod_\alpha h^n(X_\alpha)$（约化形式即为楔和公理 $\tilde h^n(\bigvee_\alpha X_\alpha)\xrightarrow{\sim}\prod_\alpha\tilde h^n(X_\alpha)$），即得**普通上同调理论**的公理体系。
+> 对偶地，将函子改为逆变 $h^n\colon ({\mathbf{Top}}^{(2)})^{\mathrm{op}}\to{\mathbf{Ab}}$、边缘改为上边缘 $\delta^n\colon h^n(A)\to h^{n+1}(X,A)$、可加性改为直积同构 $h^n(\bigsqcup_\alpha X_\alpha)\xrightarrow{\sim}\prod_\alpha h^n(X_\alpha)$（对良好基点空间，约化形式为楔和公理 $\tilde h^n(\bigvee_\alpha X_\alpha)\xrightarrow{\sim}\prod_\alpha\tilde h^n(X_\alpha)$），即得**普通上同调理论**的公理体系。
 
 定理 10.2 与奇异链复形的构造表明，奇异同调 $H_*(-;G)$ 与奇异上同调 $H^*(-;G)$ 满足全部五条公理。反之，**Eilenberg–Steenrod 唯一性定理**断言：在 CW 复形范畴上，任意满足上述五条公理且系数群为 $G$ 的同调/上同调理论都自然同构于 $H_*(-;G)$ / $H^*(-;G)$（证明思想正是下文定理 10.4 的胞腔归纳）。第 11 章将借此公理体系证明 Eilenberg–MacLane 空间对上同调的可表性 $H^n(X;G)\cong[X, K(G,n)]$，而第 12 章放弃第 (5) 条维数公理后，便开启了 $K$-理论与配边等广义上同调理论。
 
-由定理 10.2，对 $S^n$（$n\ge 1$）覆盖以南北两个开半球（交集同伦于 $S^{n-1}$），归纳立得 $\tilde H_k(S^n)\cong{\mathbb{Z}}$（$k=n$）且其余维数为 $0$。对映射 $f:S^n\to S^n$，诱导同态 $f_*:\tilde H_n(S^n)\to\tilde H_n(S^n)$ 为乘以整数 $\deg(f)$，称为**映射度**（degree）；它满足同伦不变性、$\deg(f\circ g)=\deg(f)\deg(g)$、反射度为 $-1$、对径映射度为 $(-1)^{n+1}$ 以及局部度求和公式 $\deg(f)=\sum_{x\in f^{-1}(y)}\deg(f|_x)$。
+由定理 10.2，对 $S^n$（$n\ge 1$）用分别去掉南、北极的两个开集覆盖（均可缩，交集同伦于 $S^{n-1}$），归纳立得 $\tilde H_k(S^n)\cong{\mathbb{Z}}$（$k=n$）且其余维数为 $0$。对映射 $f:S^n\to S^n$，诱导同态 $f_*:\tilde H_n(S^n)\to\tilde H_n(S^n)$ 为乘以整数 $\deg(f)$，称为**映射度**（degree）；它满足同伦不变性、$\deg(f\circ g)=\deg(f)\deg(g)$、反射度为 $-1$、对径映射度为 $(-1)^{n+1}$ 以及当 $f^{-1}(y)$ 有限时的局部度求和公式 $\deg(f)=\sum_{x\in f^{-1}(y)}\deg(f|_x)$。
 
 为高效计算任意 CW 复形的同调，需要胞腔链复形。
 
@@ -101,7 +101,7 @@ $$
 >
 > 其中 $q_\beta$ 将 $X^{n-1}\setminus e^{n-1}_\beta$ 压成一点并将 $\overline{e^{n-1}_\beta}/\partial e^{n-1}_\beta$ 视为 $S^{n-1}_\beta$。
 
-**证明.** 第一步：检验三个基本性质：(a) 对好偶 $(X^n,X^{n-1})$，由切除定理 $H_k(X^n,X^{n-1})\cong\tilde H_k(X^n/X^{n-1})\cong\tilde H_k(\bigvee_\alpha S^n_\alpha)$，故 $k\ne n$ 时为零，$k=n$ 时为以 $n$-胞腔为基的自由阿贝尔群。(b) 由对 $(X^n,X^{n-1})$ 的长正合列，对 $k>n$ 有 $H_k(X^n)\cong H_k(X^{n-1})\cong\cdots\cong H_k(X^0)=0$。(c) 同理，对 $k<n$ 有 $H_k(X^{n-1})\xrightarrow{\sim} H_k(X^n)$，$k=n$ 时 $H_n(X^n)\twoheadrightarrow H_n(X^{n+1})$ 满射；结合奇异链像紧致故落入有限骨架的事实，得出 $H_k(X^n)\to H_k(X)$ 在 $k<n$ 时为同构、$k=n$ 时为满射。
+**证明.** 第一步：检验三个基本性质：(a) $H_0(X^0)$ 以各顶点为基。对 $n\ge 1$ 的好偶 $(X^n,X^{n-1})$，由切除定理 $H_k(X^n,X^{n-1})\cong\tilde H_k(X^n/X^{n-1})\cong\tilde H_k(\bigvee_\alpha S^n_\alpha)$，故 $k\ne n$ 时为零，$k=n$ 时为以 $n$-胞腔为基的自由阿贝尔群。(b) 由对 $(X^n,X^{n-1})$ 的长正合列，对 $k>n$ 有 $H_k(X^n)\cong H_k(X^{n-1})\cong\cdots\cong H_k(X^0)=0$。(c) 同理，包含 $X^n\hookrightarrow X^{n+1}$ 在 $k<n$ 时诱导同构 $H_k(X^n)\xrightarrow{\sim} H_k(X^{n+1})$，在 $k=n$ 时诱导满射；结合奇异链像紧致故落入有限骨架的事实，得出 $H_k(X^n)\to H_k(X)$ 在 $k<n$ 时为同构、$k=n$ 时为满射。
 
 第二步：由 $d_{n-1}\circ d_n=j_{n-2}\circ(\partial_{n-1}\circ j_{n-1})\circ\partial_n=0$ 知 $(C_*^{\mathrm{CW}}(X),d)$ 是链复形。检视长正合列片段：
 
@@ -123,7 +123,7 @@ H_k({\mathbb{CP}}^n;{\mathbb{Z}})\cong
     \end{cases}
 $$
 2. **环面 $T^2$（及一般闭可定向曲面 $\Sigma_g$）**：$\Sigma_g$ 有 $1$ 个 $0$-胞腔、$2g$ 个 $1$-胞腔、$1$ 个 $2$-胞腔（贴附字 $\prod_{i=1}^g[a_i,b_i]$）。仅有一个 $0$-胞腔故 $d_1=0$；每个 $1$-胞腔在交换子乘积中正反各出现一次，故 $d_2=0$。于是 $H_0\cong H_2\cong{\mathbb{Z}}$，$H_1(\Sigma_g;{\mathbb{Z}})\cong{\mathbb{Z}}^{2g}$（对 $T^2$ 为 ${\mathbb{Z}}^2$）。
-3. **实射影空间 ${\mathbb{RP}}^n$**：每维 $0\le k\le n$ 恰有一个胞腔 $e^k$，且 $k$-胞腔贴附映射 $\varphi_k:S^{k-1}\to{\mathbb{RP}}^{k-1}$ 为 $2$ 叶对径覆叠。将 ${\mathbb{RP}}^{k-2}$ 压成一点后，$q\circ\varphi_k:S^{k-1}\to S^{k-1}$ 将南北两开半球分别同胚映至目标球面，两半球由对径映射（度 $(-1)^k$）相联系，故由局部度求和得 $d_k(e^k)=\bigl(1+(-1)^k\bigr)e^{k-1}$，即 $k$ 偶（$>0$）时为乘以 $2$，$k$ 奇时为零。胞腔链复形为
+3. **实射影空间 ${\mathbb{RP}}^n$**：每维 $0\le k\le n$ 恰有一个胞腔 $e^k$，且 $k$-胞腔贴附映射 $\varphi_k:S^{k-1}\to{\mathbb{RP}}^{k-1}$ 为 $2$ 叶对径覆叠。$d_1=0$，而对 $k\ge 2$，将 ${\mathbb{RP}}^{k-2}$ 压成一点后，$q\circ\varphi_k:S^{k-1}\to S^{k-1}$ 将南北两开半球分别同胚映至去掉该点的目标球面，两半球由对径映射（度 $(-1)^k$）相联系，故由局部度求和得 $d_k(e^k)=\bigl(1+(-1)^k\bigr)e^{k-1}$，即 $k$ 偶（$>0$）时为乘以 $2$，$k$ 奇时为零。胞腔链复形为
   
 $$
 0\to {\mathbb{Z}} \xrightarrow{d_n} \cdots \xrightarrow{\;0\;} {\mathbb{Z}} \xrightarrow{\;2\;} {\mathbb{Z}} \xrightarrow{\;0\;} {\mathbb{Z}} \to 0.
@@ -211,7 +211,7 @@ $$
 
 **证明.** 仅证上同调版本 (10.3)（同调版本将 $\operatorname{Hom}_{\mathbb{Z}}(-,G)$ 换为 $-\otimes_{\mathbb{Z}} G$ 即可完全平行证出）。记 $Z_n=\operatorname{ker}\partial_n, B_n=\operatorname{im}\partial_{n+1}\subseteq C_n(X)$。因为 $C_n(X)$ 自由阿贝尔且 ${\mathbb{Z}}$ 为主理想整环，子群 $Z_n$ 与 $B_{n-1}$ 均自由阿贝尔。故短正合列 $0\to Z_n\xrightarrow{i_n} C_n\xrightarrow{\partial_n} B_{n-1}\to 0$ 存在分裂映射 $p_n:C_n\to Z_n$（$p_n\circ i_n=\mathrm{id}_{Z_n}$）。
 
-施加 $\operatorname{Hom}_{\mathbb{Z}}(-,G)$ 得分裂短正合链复形列（视 $Z_*,B_{*-1}$ 为零微分的链复形）
+施加 $\operatorname{Hom}_{\mathbb{Z}}(-,G)$ 得逐次分裂的上链复形短正合列（视 $Z_*,B_{*-1}$ 为零微分的链复形）
 
 $$
 0\to \operatorname{Hom}(B_{*-1},G)\xrightarrow{\partial^*} \operatorname{Hom}(C_*,G)\xrightarrow{i^*} \operatorname{Hom}(Z_*,G)\to 0.
@@ -251,7 +251,7 @@ $$
 > \delta(\varphi\smile\psi)=(\delta\varphi)\smile\psi+(-1)^p\,\varphi\smile(\delta\psi).
 > $$
 >
->   从而杯积诱导双线性乘法 $\smile:H^p(X;R)\times H^q(X;R)\to H^{p+q}(X;R)$，使直和 $H^*(X;R)=\bigoplus_{k\ge 0} H^k(X;R)$ 成为带单位元 $1\in H^0(X;R)$ 的结合分次 $R$-代数，且任意连续映射 $f:X\to Y$ 诱导分次环同态 $f^*:H^*(Y;R)\to H^*(X;R)$。相对杯积 $H^p(X,A;R)\times H^q(X,B;R)\to H^{p+q}(X,A\cup B;R)$（$A,B$ 开或子复形）亦同理良定义。
+>   从而杯积诱导双线性乘法 $\smile:H^p(X;R)\times H^q(X;R)\to H^{p+q}(X;R)$，使直和 $H^*(X;R)=\bigoplus_{k\ge 0} H^k(X;R)$ 成为带单位元 $1\in H^0(X;R)$ 的结合分次 $R$-代数，且任意连续映射 $f:X\to Y$ 诱导分次环同态 $f^*:H^*(Y;R)\to H^*(X;R)$。相对杯积 $H^p(X,A;R)\times H^q(X,B;R)\to H^{p+q}(X,A\cup B;R)$（$A,B$ 开或为子复形）由商复形 $C_*(X)/(C_*(A)+C_*(B))$ 上的同一公式给出，再用切除将所得上同调与 $H^*(X,A\cup B;R)$ 等同。
 > 2. **分级交换性**：对任意 $\alpha\in H^p(X,A;R)$ 与 $\beta\in H^q(X,A;R)$，有
 >
 > $$
@@ -301,7 +301,13 @@ $$
 >
 > 其中张量积代数乘法为 $(a\otimes b)\cdot(c\otimes d)=(-1)^{|b||c|}(a\smile c)\otimes(b\smile d)$。一般地，对主理想整环 $R$ 与有限型空间，存在含 $\bigoplus_{p+q=n+1}\operatorname{Tor}_1^R(H^p(X;R),H^q(Y;R))$ 为商项的 $H^n(X\times Y;R)$ 分裂短正合列。
 
-**证明要点.** 当 $X,Y$ 为 CW 复形时，对 $X$ 的骨架维数归纳：对 $0$-骨架（点之不交并），两端均为直积显然同构；由五引理，若对 $X^{n-1}$ 成立，则将 $(X^n,X^{n-1})\times Y$ 归结到 $(D^n,\partial D^n)\times Y$ 的相对叉积同构（对 $n$ 归纳并由 Mayer–Vietoris 序列验证，$H^k(Y;R)$ 自由保证了 $-\otimes_R H^*(Y;R)$ 保正合性）。对有限维复形即证毕；一般情形通过投影极限与自由性完成。乘法相容性直接由分级交换性验得：
+**证明要点.** 由 Eilenberg–Zilber 定理，Alexander–Whitney 映射将乘积空间的奇异链复形与 $C_*(X)\otimes C_*(Y)$ 链同伦等同，故 $X\times Y$ 的上同调可用第一象限双复形 $\operatorname{Hom}_{\mathbb{Z}}(C_p(X),C^q(Y;R))$ 的全复形计算。因 $H^q(Y;R)$ 自由，可线性选取上循环代表，得到从零微分复形 $H^*(Y;R)$ 到 $C^*(Y;R)$ 的拟同构。$C_p(X)$ 自由，故代入后逐列仍为拟同构，全复形的上同调也不变。再由 $H^q(Y;R)$ 有限生成自由，
+
+$$
+\operatorname{Hom}_{\mathbb{Z}}(C_p(X),H^q(Y;R))\cong C^p(X;R)\otimes_R H^q(Y;R).
+$$
+
+取上同调即得 (10.6)，经 Alexander–Whitney 映射拉回正是所述叉积。对主理想整环上的有限型 CW 复形，取逐维有限自由的胞腔链复形，直接对其对偶应用代数 Künneth 公式便得含 $\operatorname{Tor}$ 的短正合列。乘法相容性由分级交换性验得：
 
 $$
 \begin{aligned}
@@ -349,7 +355,7 @@ $$
 
 故 $\mathcal{I}$ 为自然上链映射，在一切开子集 $U\subseteq M$ 上诱导自然同态 $\mathcal{I}^*_U\colon H^k_{\mathrm{dR}}(U)\to H^k(U;{\mathbb{R}})$。下面分四步由局部拼合证明 $\mathcal{I}^*_M$ 为同构。
 
-**第 1 步（好覆盖与凸开集基例）**：赋予 $M$ 任意黎曼度规（第 4.1 节）。由 Whitehead 测地凸邻域定理，每点存在任意小的测地凸开邻域，且有限个测地凸球的非空交仍测地凸（从而微分同胚于 ${\mathbb{R}}^n$ 且可缩）。由第二可数性，$M$ 存在可数**好覆盖**（good cover）$\mathcal{U}=\{U_\alpha\}$，其每个非空有限交均微分同胚于 ${\mathbb{R}}^n$。对任意凸开集 $U\cong{\mathbb{R}}^n$，当 $k>0$ 时由 Poincaré 引理（第 3.3 节）与同伦不变性有 $H^k_{\mathrm{dR}}(U)=0=H^k(U;{\mathbb{R}})$；当 $k=0$ 时二者均为常函数空间 ${\mathbb{R}}$，且 $\mathcal{I}^0_U(1)(\sigma_0)=1$，故 $\mathcal{I}^*_U$ 是同构。
+**第 1 步（好覆盖与凸开集基例）**：赋予 $M$ 任意黎曼度规（第 4.1 节）。由 Whitehead 测地凸邻域定理，每点存在任意小的测地凸开邻域，且有限个测地凸球的非空交仍测地凸（从而微分同胚于 ${\mathbb{R}}^n$ 且可缩）。由第二可数性，$M$ 有一族强测地凸球构成可数拓扑基，因而得到一组**好覆盖**（good cover）$\mathcal{U}=\{U_\alpha\}$，其每个非空有限交均微分同胚于 ${\mathbb{R}}^n$。对任意凸开集 $U\cong{\mathbb{R}}^n$，当 $k>0$ 时由 Poincaré 引理（第 3.3 节）与同伦不变性有 $H^k_{\mathrm{dR}}(U)=0=H^k(U;{\mathbb{R}})$；当 $k=0$ 时二者均为常函数空间 ${\mathbb{R}}$，且 $\mathcal{I}^0_U(1)(\sigma_0)=1$，故 $\mathcal{I}^*_U$ 是同构。
 
 **第 2 步（Mayer–Vietoris 粘合步）**：若开集 $U=V\cup W$ 满足 $\mathcal{I}^*_V,\mathcal{I}^*_W,\mathcal{I}^*_{V\cap W}$ 均为同构。de Rham 上同调（借光滑单位分解，第 3.3 节）与光滑奇异上同调（借小链等价 $C_*^{\mathrm{sm}}(V)+C_*^{\mathrm{sm}}(W)\simeq C_*^{\mathrm{sm}}(U)$）均满足 Mayer–Vietoris 长正合列，且积分映射 $\mathcal{I}$ 在两序列间诱导出（至多差符号的）交换梯图（对连接同态 $\delta$，将 $V\cap W$ 上闭形式 $\eta$ 借从属于 $\{V,W\}$ 的光滑单位分解 $\{\rho_V,\rho_W\}$ 写为 $\eta = (\rho_W\eta) - (-\rho_V\eta)$，与上链层拆分严格匹配）。应用五引理立知 $\mathcal{I}^*_U$ 是同构。
 
@@ -370,7 +376,16 @@ V_{\mathrm{even}} \cap V_{\mathrm{odd}}
   = \bigsqcup_{m=0}^\infty (W_m \cap W_{m+1})
 $$
 
-亦为两两不交并（因 $W_m\cap W_{m+1}\subseteq f^{-1}(m+\frac{2}{3}, m+\frac{4}{3})$ 两两不交），且每块 $W_m\cap W_{m+1}$ 是有限个好覆盖交集之并，故由第 3 步知 $\mathcal{I}^*_{V_{\mathrm{even}}\cap V_{\mathrm{odd}}}$ 亦为同构。最后因 $M = V_{\mathrm{even}}\cup V_{\mathrm{odd}}$，再施一次第 2 步五引理即证 $\mathcal{I}^*_M$ 是同构。 $\blacksquare$
+亦为两两不交并（$W_m\cap W_{m+1}$ 落在 $m+\frac{2}{3}<f<m+\frac{4}{3}$ 内），且每块是有限个好覆盖交集之并。由第 3 步知 $\mathcal{I}^*_{V_{\mathrm{even}}\cap V_{\mathrm{odd}}}$ 亦为同构，故对 $M=V_{\mathrm{even}}\cup V_{\mathrm{odd}}$ 再用第 2 步即得 $\mathcal{I}^*_M$ 同构。
+
+最后验证乘法。对闭形式 $\omega,\eta$，在光滑闭链的叉积 $a\times b$ 上积分，由乘积单纯形的剖分与 Fubini 定理，
+
+$$
+\int_{a\times b}p_1^*\omega\wedge p_2^*\eta
+  =\int_a\omega\int_b\eta
+$$
+
+（次数与相应链维数不合时，两端均为零）。右端正是 $\mathcal I^*[\omega]\times\mathcal I^*[\eta]$ 在 $a\times b$ 上的取值。由域系数同调 Künneth 公式，此类叉积张成 $M\times M$ 的实同调，故两上同调类相等。沿对角映射拉回即得楔积与杯积相容。 $\blacksquare$
 
 ## 10.3 定向流形基本类、Poincaré 对偶与向量丛 Thom 同构
 
@@ -397,7 +412,7 @@ $$
 > 1. 对任意紧子集 $A\subseteq M$，有 $H_i(M\mid A;R)=0$（$i>n$）；且若 $M$ 已给 $R$-定向 $\{x\mapsto\mu_x\}$，则存在唯一类 $\mu_A\in H_n(M\mid A;R)$ 在一切 $x\in A$ 处映为 $\mu_x$。
 > 2. 若 $M$ 为闭连通 $n$-流形，则 $H_i(M;R)=0$（$i>n$）；当 $M$ 为 $R$-可定向时，$H_n(M;R)\xrightarrow{\sim} H_n(M\mid x;R)\cong R$ 为同构，故存在与定向相容的唯一基本类 $[M]\in H_n(M;R)$；当 $M$ 非 ${\mathbb{Z}}$-可定向时，$H_n(M;{\mathbb{Z}})=0$ 而 $H_n(M;{\mathbb{Z}}/2)\cong{\mathbb{Z}}/2$。
 
-**证明.** (2) 只需对 (1) 取 $A=M$（若 $M$ 不可定向，连通定向覆叠强制任意截面的值在 $R$ 中满足 $2r=0$）。证 (1) 只需沿紧子集结构分四步归纳：
+**证明.** 我们同时证明，对任意紧集 $A$，一个 $n$ 维相对同调类由它在各点的像唯一决定。取 $A=M$ 即得 (2)：这些像组成定向局部系的截面，在连通可定向流形上必为给定定向的常数倍；若有反转定向的闭路，则沿它绕行一周得到 $r=-r$，在 ${\mathbb{Z}}$ 中只能有 $r=0$。以下分四步归纳：
 
 - **拼合步**：若结论对紧集 $A,B$ 及 $A\cap B$ 成立，由相对 Mayer–Vietoris 序列
   
@@ -408,7 +423,7 @@ $$
   （左端零项来自 $H_{n+1}(M\mid A\cap B)=0$），且高维 $i>n$ 项夹在零群间故消失；对局部相容截面，$\mu_A$ 与 $\mu_B$ 在 $A\cap B$ 处必均映为唯一的 $\mu_{A\cap B}$，故 $(\mu_A,-\mu_B)\in\operatorname{ker}\Psi=\operatorname{im}\Phi$，存在唯一 $\mu_{A\cup B}$ 映至二者。
 - **有限图卡覆盖归约**：紧集 $A$ 可表为有限个各自落入欧氏图卡 ${\mathbb{R}}^n\subseteq M$ 内的紧集之并 $A_1\cup\cdots\cup A_m$，对 $m$ 归纳结合拼合步即归结到 $A\subseteq{\mathbb{R}}^n\subseteq M$。
 - **有限凸集并**：若 $A\subseteq{\mathbb{R}}^n$ 紧凸，切除得 $H_i(M\mid A)\cong H_i({\mathbb{R}}^n\mid A)\xrightarrow{\sim} H_i({\mathbb{R}}^n\mid x)$（因 ${\mathbb{R}}^n\setminus A$ 与 ${\mathbb{R}}^n\setminus\{x\}$ 均形变收缩至大球面），结论平凡；对有限凸紧集并再由拼合步归纳成立。
-- **任意紧集 $A\subseteq{\mathbb{R}}^n$**：任取相对闭链 $z\in C_i({\mathbb{R}}^n,{\mathbb{R}}^n\setminus A)$，$\partial z$ 的紧支集距 $A$ 有正距离 $\delta>0$；用有限个半径小于 $\delta$ 的闭球覆盖 $A$ 并记其为 $K$，则 $z$ 决定 $\alpha_K\in H_i(M\mid K)$ 映至 $[z]$。当 $i>n$ 时由上步 $\alpha_K=0$ 故 $[z]=0$；当 $i=n$ 时若 $[z]_x=0$（$\forall x\in A$），则每个球上 $\alpha_K$ 均映为零，故 $\alpha_K=0$ 证得唯一性，而存在性直接由包含 $A$ 的单个大球 $B$ 的 $\mu_B$ 限制给出。  $\blacksquare$
+- **任意紧集 $A\subseteq{\mathbb{R}}^n$**：任取相对闭链 $z\in C_i({\mathbb{R}}^n,{\mathbb{R}}^n\setminus A)$，$\partial z$ 的紧支集距 $A$ 有正距离 $\delta>0$；用有限个以 $A$ 中的点为中心、半径小于 $\delta$ 的闭球覆盖 $A$，记其并为 $K$，则 $z$ 决定 $\alpha_K\in H_i(M\mid K)$ 映至 $[z]$。当 $i>n$ 时由上步 $\alpha_K=0$ 故 $[z]=0$；当 $i=n$ 时若 $[z]_x=0$（$\forall x\in A$），则每个球上 $\alpha_K$ 均映为零，故 $\alpha_K=0$ 证得唯一性，而存在性直接由包含 $A$ 的单个大球 $B$ 的 $\mu_B$ 限制给出。  $\blacksquare$
 
 为表述 Poincaré 对偶，引入联系上同调与同调的**帽积**（cap product）：对 $\varphi\in C^k(X;R)$ 与奇异 $n$-单纯形 $\sigma:\Delta^n\to X$（$k\le n$），定义 $\varphi\frown\sigma\in C_{n-k}(X;R)$ 为
 
@@ -463,7 +478,7 @@ $$
 
 ![矢量示意图](./figures/tikz-7b7719450d.svg)
 
-由前两个方格来自帽积投影公式（精确交换）及末格由上链层 $\partial(\varphi\frown\sigma)$ 验证（交换至多差符号 $(-1)^k$），应用五引理（卷一第 10 章）即得 $D_U$ 为同构。
+由前两个方格来自帽积投影公式（精确交换）及末格由上链层 $\partial(\varphi\frown\sigma)$ 验证（交换至多差一个符号），应用五引理（卷一第 10 章）即得 $D_U$ 为同构。
 
 **第 3 步（${\mathbb{R}}^n$ 中任意开集）**：若 $U$ 为有限个凸开集 $V_1,\dots,V_m\subseteq{\mathbb{R}}^n$ 之并，因凸集之交仍凸（同胚于 ${\mathbb{R}}^n$），对 $m$ 归纳结合第 1、2 步知 $D_U$ 同构。对一般开集 $U\subseteq{\mathbb{R}}^n$，将 $U$ 写为可数个开球 $B_1,B_2,\dots$ 之并，令 $U_m=B_1\cup\cdots\cup B_m$，则 $U_1\subseteq U_2\subseteq\cdots$ 递增并覆盖 $U$。因任意紧子集与奇异链均落入某 $U_m$，有 $H^k_c(U)\cong\varinjlim H^k_c(U_m)$ 与 $H_{n-k}(U)\cong\varinjlim H_{n-k}(U_m)$，故 $D_U=\varinjlim D_{U_m}$ 为同构。
 
@@ -571,7 +586,7 @@ $$
 
 同样由 Alexander 对偶立即可得：任意闭不可定向 $(n-1)$-流形（如 ${\mathbb{RP}}^2$ 或 Klein 瓶之于 ${\mathbb{R}}^3$）均不能拓扑嵌入 ${\mathbb{R}}^n$（否则其 $H^{n-1}(K;{\mathbb{Z}})$ 含 $2$-挠，迫使 $\tilde H_0(S^n\setminus K;{\mathbb{Z}})$ 含挠，与约化 $0$-维同调必为自由阿贝尔群矛盾）。
 
-作为 Poincaré 对偶向纤维丛的自然推广，考察流形（或仿紧空间）$M$ 上的实秩 $r$ 向量丛 $\pi:E\to M$，记零截面 $s_0:M\hookrightarrow E$，去零空间 $E_0=E\setminus s_0(M)$，纤维 $E_x=\pi^{-1}(x)\cong{\mathbb{R}}^r$。称 $E$ 为**$R$-定向向量丛**，若对每点 $x\in M$ 选取纤维相对上同调 $H^r(E_x,E_x\setminus\{0\};R)\cong R$ 的生成元 $u_x$，使得在任意局部平凡化 $\pi^{-1}(U)\cong U\times{\mathbb{R}}^r$ 下 $u_x$ 来自常数生成元 $1\times u_0\in H^r(U\times({\mathbb{R}}^r,{\mathbb{R}}^r\setminus\{0\});R)$（等价于转移函数落入 $\mathrm{GL}^+_r({\mathbb{R}})$ 当 $R={\mathbb{Z}}$；而对 $R={\mathbb{Z}}/2$ 任何向量丛皆可定向）。
+作为 Poincaré 对偶向纤维丛的自然推广，考察流形（或仿紧空间）$M$ 上的实秩 $r$ 向量丛 $\pi:E\to M$，记零截面 $s_0:M\hookrightarrow E$，去零空间 $E_0=E\setminus s_0(M)$，纤维 $E_x=\pi^{-1}(x)\cong{\mathbb{R}}^r$。称 $E$ 为**$R$-定向向量丛**，若对每点 $x\in M$ 选取纤维相对上同调 $H^r(E_x,E_x\setminus\{0\};R)\cong R$ 的生成元 $u_x$，使得在任意局部平凡化 $\pi^{-1}(U)\cong U\times{\mathbb{R}}^r$ 下，$u_x$ 在 $H^r({\mathbb{R}}^r,{\mathbb{R}}^r\setminus\{0\};R)$ 中的取值局部常值（当 $R={\mathbb{Z}}$ 时，可定向等价于能选取转移函数均落入 $\mathrm{GL}^+_r({\mathbb{R}})$ 的平凡化；而对 $R={\mathbb{Z}}/2$ 任何向量丛皆可定向）。
 
 > [!IMPORTANT] 定理 10.19（Thom 同构定理与 Euler 类）
 > 设 $\pi:E\to M$ 为实秩 $r$ 的 $R$-定向向量丛（$M$ 具有限平凡化开覆盖，如紧流形）。
@@ -592,7 +607,7 @@ $$
 >
 >   若 $E$ 存在处处非零的连续截面 $s:M\to E_0$，则 $e(E)=0$。
 
-**证明.** (1)–(2) 当 $E=U\times{\mathbb{R}}^r$ 为平凡丛时，相对 Künneth 公式（因 $H^*({\mathbb{R}}^r,{\mathbb{R}}^r\setminus\{0\};R)$ 仅在 $r$ 维为自由模 $R\cdot u_0$）直接给出同构 $H^k(U;R)\xrightarrow{\sim} H^{k+r}(U\times{\mathbb{R}}^r,U\times({\mathbb{R}}^r\setminus\{0\});R)$，$\alpha\mapsto\alpha\times u_0=\pi^*(\alpha)\smile p_2^*(u_0)$；故 $u_E=p_2^*(u_0)$ 存在唯一且 $H^k(E,E_0;R)=0$（$k<r$）。
+**证明.** (1)–(2) 当 $E=U\times{\mathbb{R}}^r$ 为平凡丛时，相对 Künneth 公式（因 $H^*({\mathbb{R}}^r,{\mathbb{R}}^r\setminus\{0\};R)$ 仅在 $r$ 维为自由模 $R\cdot u_0$）直接给出同构 $H^k(U;R)\xrightarrow{\sim} H^{k+r}(U\times{\mathbb{R}}^r,U\times({\mathbb{R}}^r\setminus\{0\});R)$，$\alpha\mapsto\alpha\times u_0=\pi^*(\alpha)\smile p_2^*(u_0)$；若给定的定向在此平凡化下为 $a(x)u_0$，其中 $a:U\to R^\times$ 局部常值，则 $u_E=\pi^*a\smile p_2^*(u_0)$，乘以 $a$ 为同构。故 $u_E$ 存在唯一且 $H^k(E,E_0;R)=0$（$k<r$）。
 
 一般地，设 $E|_U$ 与 $E|_V$ 以及 $E|_{U\cap V}$ 均已满足 (1)–(2)，其中 $E_U=\pi^{-1}(U), E_{U,0}=E_U\cap E_0$。考察相对上同调 Mayer–Vietoris 序列在 $r$ 维处的片段：
 
@@ -615,7 +630,7 @@ Euler 类 $e(E)$ 是阻碍向量丛存在无零点截面的第一拓扑不变量
 > 在光滑定向 $n$-流形 $M$ 上，第 3 章建立的 de Rham 上同调与本章奇异上同调满足 de Rham 同构 $H^k_\mathrm{dR}(M)\cong H^k(M;{\mathbb{R}})$（定理 10.11）。在此桥梁下，本章两大对偶定理展现出清晰的分析镜像：
 >
 > - **Poincaré 对偶**：拓扑端由帽积 $D_M(\alpha)=\alpha\frown[M]$ 给出 $H^k_c(M;{\mathbb{R}})\xrightarrow{\sim} H_{n-k}(M;{\mathbb{R}})$；分析端在紧支微分形式 $\Omega^{\bullet}_c(M)$ 上定义 Kronecker 积分配对 $\langle\omega,\eta\rangle_\kappa=\int_M\omega\wedge\eta$，经 Stokes 公式降为非退化配对 $H^k_\mathrm{dR}(M)\times H^{n-k}_{\mathrm{dR},c}(M)\to{\mathbb{R}}$，给出同构 $H^k_\mathrm{dR}(M)\xrightarrow{\sim}\bigl(H^{n-k}_{\mathrm{dR},c}(M)\bigr)^*$。
-> - **Thom 同构**：对光滑定向秩 $r$ 向量丛 $\pi:E\to M$，紧支 de Rham 形式的沿纤维积分 $\pi_*:\Omega^{\bullet}_{cv}(E)\to\Omega^{\bullet-r}(M)$ 恰为 Thom 同构 $\Phi(\omega)=\pi^*\omega\wedge u_E$ 的逆映射（其中 $u_E$ 由每根纤维上积分为 $1$ 的闭形式代表）；当 $M$ 为闭流形且 $E=TM$ 时，$\int_M e(TM)=\chi(M)$ 预告了流形曲率积分的拓扑刚性。
+> - **Thom 同构**：对光滑定向秩 $r$ 向量丛 $\pi:E\to M$，对支集在 $\pi$ 下真映到基底的 de Rham 形式，沿纤维积分 $\pi_*:\Omega^{\bullet}_{cv}(E)\to\Omega^{\bullet-r}(M)$ 在上同调上诱导的映射恰为 Thom 同构 $\Phi(\omega)=\pi^*\omega\wedge u_E$ 的逆映射（其中 $u_E$ 由具有上述支集条件且在每根纤维上积分为 $1$ 的闭形式代表）；当 $M$ 为闭流形且 $E=TM$ 时，$\int_M e(TM)=\chi(M)$ 预告了流形曲率积分的拓扑刚性。
 
 ## 10.4 数值实验：单纯同调、模 2 挠与杯积计算
 

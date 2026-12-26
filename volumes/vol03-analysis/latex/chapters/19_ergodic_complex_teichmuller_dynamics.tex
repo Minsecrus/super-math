@@ -8,7 +8,7 @@
   第~14 章围绕单个微分方程的平衡点、极限环、双曲不变流形与 Smale 马蹄展开；本章转向\textbf{全局统计行为、复解析迭代与模空间重整化}三条现代主线：
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{遍历论与熵同构}：放弃逐点预测混沌轨道，转而研究保测变换 $T : (X, \mathcal{B}, \mu) \to (X, \mathcal{B}, \mu)$ 的时间平均与空间平均一致性（Birkhoff 定理）、混合谱、Kolmogorov--Sinai 熵、Ornstein 同构定理以及 Furstenberg 多重遍历在加性组合中的桥接。
-    \item \textbf{热力学形式与复动力}：在符号移位与双曲扩张映射上，引入统计物理的拓扑压 $P(\phi)$、平衡态与 Ruelle--Perron--Frobenius 转移算子，将 Gibbs 测度刻画为转移算子的主特征测度；在 Riemann 球面 $\widehat{\C}$ 上，Montel 正规族定理将有理函数动力切分为稳定 Fatou 集与混沌 Julia 集，并由 Mandelbrot 集统一参数空间分岔。
+    \item \textbf{热力学形式与复动力}：在符号移位与双曲扩张映射上，引入统计物理的拓扑压 $P(\phi)$、平衡态与 Ruelle--Perron--Frobenius 转移算子，用主特征函数与对偶特征测度构造 Gibbs 测度；在 Riemann 球面 $\widehat{\C}$ 上，Montel 正规族定理将有理函数动力切分为稳定 Fatou 集与混沌 Julia 集，并由 Mandelbrot 集统一参数空间分岔。
     \item \textbf{齐性空间与 Teichm\"uller 动力}：通过阿贝尔微分的平坦度量将高亏格曲面上的测地流转化为 $\mathrm{SL}(2, \R)$ 在模空间层（stratum）上的重整化流，并经由区间交换变换（IET）与 Rauzy--Veech 诱导连接 Lyapunov 指数谱与 Masur--Veech 唯一遍历性。
   \end{itemize}
 \end{intuition}
@@ -28,7 +28,7 @@
   \end{enumerate}
 \end{definition}
 
-在 Koopman 算子视角下（衔接第~12 章 Hilbert 空间谱论），$T$ 遍历等价于 $1$ 是 $U_T$ 在 $L^2(\mu)$ 上的单重特征值（不动子空间仅含常值函数）；弱混合等价于 $U_T$ 在正交补 $L^2_0(\mu) = \{f \in L^2(\mu) \mid \int f\,\dd\mu = 0\}$ 上无特征值（连续谱）。
+在 Koopman 算子视角下（衔接第~12 章 Hilbert 空间谱论），$T$ 遍历等价于 $1$ 是 $U_T$ 在 $L^2(\mu)$ 上的单重特征值（不动子空间仅含常值函数）；弱混合等价于 $U_T$ 在正交补 $L^2_0(\mu) = \{f \in L^2(\mu) \mid \int f\,\dd\mu = 0\}$ 上无特征值（可逆时即纯连续谱）。
 
 \begin{theorem}[von Neumann 平均与 Birkhoff 逐点遍历定理]\label{thm:ch19-birkhoff}
   \idxtarget{idx:birkhoff_ergodic}设 $(X, \mathcal{B}, \mu, T)$ 为保测系统。
@@ -68,7 +68,11 @@
 \begin{theorem}[Ornstein 同构定理与 Furstenberg 多重遍历定理（核心陈述）]\label{thm:ch19-ornstein-furstenberg}
   \idxtarget{idx:ornstein_isomorphism}\idxtarget{idx:furstenberg_recurrence}
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{Ornstein 同构定理}：两个双边 Bernoulli 移位（有限或可数熵，$0 < h \le \infty$）在保测同构意义下等价，\emph{当且仅当}它们的 Kolmogorov--Sinai 熵相等（例如 $B(\frac{1}{2}, \frac{1}{2}) \cong B(\frac{1}{4}, \frac{1}{4}, \frac{1}{4}, \frac{1}{4}) \cong \cdots$；且 $B(\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$ 与任何二状态 Bernoulli 移位同构当且仅当熵匹配）。
+    \item \textbf{Ornstein 同构定理}断言，有限或可数字母表上的两个双边 Bernoulli 移位保测同构，当且仅当它们的 Kolmogorov--Sinai 熵相等。例如，由 $\frac{1}{2}\log 2+\frac{1}{2}\log 8=\log 4$ 可知
+    \[
+      B\Bigl(\frac{1}{2},\frac{1}{8},\frac{1}{8},\frac{1}{8},\frac{1}{8}\Bigr)
+      \cong B\Bigl(\frac{1}{4},\frac{1}{4},\frac{1}{4},\frac{1}{4}\Bigr).
+    \]
     \item \textbf{Furstenberg 多重复现定理}：设 $(X, \mathcal{B}, \mu, T)$ 为保测系统，$A \in \mathcal{B}$ 满足 $\mu(A) > 0$。则对任意整数 $k \ge 1$，存在正整数 $n \ge 1$ 使
     \[
       \mu\bigl(A \cap T^{-n}A \cap T^{-2n}A \cap \cdots \cap T^{-(k-1)n}A\bigr) > 0.
@@ -78,7 +82,7 @@
 \end{theorem}
 
 \begin{remark}[结构--随机性二分与证明纲要]
-  Furstenberg 证明多重复现的核心方法是将 $L^2(\mu)$ 分解为\textbf{紧（几乎周期）因子}与\textbf{相对弱混合扩张}的逐层塔（Furstenberg 结构定理）：在弱混合层上，多重遍历平均收敛于乘积期望 $\mu(A)^k > 0$；在紧因子层上，轨道呈近似周期返回；通过超限归纳沿塔提升正下界。这一“结构 vs 伪随机”范式后来也成为 Green--Tao 素数等差数列定理与卷九第~5 章加性组合的核心思想。
+  Furstenberg 证明多重复现的核心方法是将 $L^2(\mu)$ 分解为\textbf{紧（几乎周期）因子}与\textbf{相对弱混合扩张}的逐层塔（Furstenberg 结构定理）：在相对弱混合扩张中，多重平均可归约为基因子上相应条件期望的平均；在紧因子层上，轨道呈近似周期返回；通过超限归纳沿塔提升正下界。这一“结构 vs 伪随机”范式后来也成为 Green--Tao 素数等差数列定理与卷九第~5 章加性组合的核心思想。
 \end{remark}
 
 % ============================================================================
@@ -100,7 +104,7 @@
     \[
       P(T, \phi) = \sup_{\mu \in \mathcal{M}(X, T)} \left\{h_\mu(T) + \int_X \phi\,\dd\mu\right\}.
     \]
-    \item \textbf{Ruelle--Perron--Frobenius（RPF）转移算子定理}：设 $(\Sigma_A^+, \sigma)$ 为有限字母表 $\{1,\dots,d\}$ 上的拓扑混合单边子移位，$\phi : \Sigma_A^+ \to \R$ 为 H\"older 连续势函数（即对某 $\theta \in (0,1)$ 有 $\operatorname{var}_n(\phi) \le C\theta^n$）。定义 Banach 空间 $C^\theta(\Sigma_A^+)$ 上的有界线性\textbf{转移算子}
+    \item \textbf{Ruelle--Perron--Frobenius（RPF）转移算子定理}：设 $(\Sigma_A^+, \sigma)$ 为有限字母表 $\{1,\dots,d\}$ 上的拓扑混合单边有限型子移位，$\phi : \Sigma_A^+ \to \R$ 为 H\"older 连续势函数（即对某 $\theta \in (0,1)$ 有 $\operatorname{var}_n(\phi) \le C\theta^n$）。定义 Banach 空间 $C^\theta(\Sigma_A^+)$ 上的有界线性\textbf{转移算子}
     \[
       (\mathcal{L}_\phi f)(x) \coloneqq \sum_{\sigma(y) = x} e^{\phi(y)} f(y).
     \]
@@ -112,7 +116,7 @@
 \end{theorem}
 
 \begin{proof}[局域依赖势（Markov 情形）的完整推导与 H\"older 推广思路]
-  对仅依赖前两个坐标 $\phi(x) = \phi(x_0, x_1)$ 的局部势（拓扑混合即转移矩阵 $T_{ab} = A_{ab} e^{\phi(a,b)}$ 为素阵，存在 $m$ 使 $T^m > 0$），$\mathcal{L}_\phi$ 约化为有限维非负矩阵 $T$。由 Perron--Frobenius 定理，谱半径 $\lambda = \rho(T) > 0$ 为单重特征值，存在严格正左、右特征向量 $\ell, r > 0$（归一化 $\ell^\top r = 1$）满足 $Tr = \lambda r$ 与 $\ell^\top T = \lambda \ell^\top$。构造随机矩阵 $P_{ab} \coloneqq \frac{T_{ab} r_b}{\lambda r_a}$ 与平稳分布 $\pi_a \coloneqq \ell_a r_a$，立得 $\sum_b P_{ab} = 1$、$\pi^\top P = \pi^\top$。
+  对仅依赖前两个坐标 $\phi(x) = \phi(x_0, x_1)$ 的局部势（拓扑混合即转移矩阵 $T_{ab} = A_{ab} e^{\phi(a,b)}$ 为素阵，存在 $m$ 使 $T^m > 0$），$\mathcal{L}_\phi$ 在仅依赖首坐标的函数空间上由矩阵 $T^\top$ 表示。由 Perron--Frobenius 定理，谱半径 $\lambda = \rho(T) > 0$ 为单重特征值，存在严格正左、右特征向量 $\ell, r > 0$（归一化 $\ell^\top r = 1$）满足 $Tr = \lambda r$ 与 $\ell^\top T = \lambda \ell^\top$。构造随机矩阵 $P_{ab} \coloneqq \frac{T_{ab} r_b}{\lambda r_a}$ 与平稳分布 $\pi_a \coloneqq \ell_a r_a$，立得 $\sum_b P_{ab} = 1$、$\pi^\top P = \pi^\top$。
 
   此 Markov 测度 $\mu$ 的柱测度精确等于
   \[
@@ -123,7 +127,7 @@
     h_\eta(\sigma) + \int \phi\,\dd\eta - \log\lambda
     = \lim_{n\to\infty}\frac{1}{n}\sum_{|w|=n} \eta([w])\log\frac{\mu([w])}{\eta([w])} \le 0,
   \]
-  且等号成立当且仅当 $\eta = \mu$！对于一般 H\"older 势，由第~2 章 Schauder--Tychonoff 不动点定理作用在映射 $\nu \mapsto \mathcal{L}_\phi^*\nu / (\mathcal{L}_\phi^*\nu)(1)$ 上先得特征测度 $\nu$；再由有界畸变 $\bigl|S_n\phi(y) - S_n\phi(y')\bigr| \le \sum_{k=1}^n C\theta^k \le \frac{C\theta}{1-\theta}$ 在 $C^\theta$ 上对 $\lambda^{-n}\mathcal{L}_\phi^n 1$ 应用 Arzel\`a--Ascoli 抽出正特征函数 $h$，并通过 Lasota--Yorke 拟紧性不等式 $\|\mathcal{L}_{\tilde\phi}^n f\|_\theta \le C_1\theta^n \|f\|_\theta + C_2\|f\|_\infty$ 导出谱隙与指数相关性衰减。
+  为判定等号，记 $p_a$ 为 $\eta$ 下给定首符号 $a$ 时下一符号的条件分布。熵率不超过一步条件熵，故上式左端至多为 $-\sum_a\eta([a])D(p_a\|P_{a\cdot})$，其中 $D$ 为相对熵。等号为零要求过程为一阶 Markov 链且转移矩阵几乎处处为 $P$，由平稳分布的唯一性知 $\eta=\mu$。对于一般 H\"older 势，由第~2 章 Schauder--Tychonoff 不动点定理作用在映射 $\nu \mapsto \mathcal{L}_\phi^*\nu / (\mathcal{L}_\phi^*\nu)(1)$ 上先得特征测度 $\nu$；再由同一 $n$ 阶柱上的有界畸变  $\bigl|S_n\phi(y) - S_n\phi(y')\bigr| \le \sum_{k=1}^n C\theta^k \le \frac{C\theta}{1-\theta}$ 及拓扑混合性，归一化迭代 $\lambda^{-n}\mathcal{L}_\phi^n 1$ 一致正且有界，并有共同的 H\"older 界。对其 Ces\`aro 平均应用 Arzel\`a--Ascoli 定理即可抽得一致收敛子列，由伸缩求和知极限 $h$ 是正特征函数，并通过 Lasota--Yorke 拟紧性不等式 $\|\mathcal{L}_{\tilde\phi}^n f\|_\theta \le C_1\theta^n \|f\|_\theta + C_2\|f\|_\infty$ 导出谱隙与指数相关性衰减。
 \end{proof}
 
 % ============================================================================
@@ -155,7 +159,7 @@
 
   (2) 若 $U \subset F(f)$，在 $f(U)$ 与 $f^{-1}(U)$ 上由复合连续性与球面度量一致连续性即知 $\{f^n\}$ 正规，故 $F(f)$ 与 $J(f)$ 完全不变。若 $J(f) = \emptyset$，则 $\{f^n\}$ 在紧致 $\widehat{\C}$ 上有局部一致收敛子列 $f^{n_k} \to g$（全纯映射）；由辐角原理（定理~\ref{thm:ch7-arg-rouche}）拓扑度稳定，$\deg(g) = \lim \deg(f^{n_k}) = \lim d^{n_k} = \infty$，矛盾！
 
-  (3) 若 $U$ 满足 $z_0 \in U \cap J(f)$ 且 $\bigcup_{n\ge 0} f^n(U)$ 避开三点，则由 Montel 定理 $\{f^n|_U\}$ 正规，与 $z_0 \in J(f)$ 矛盾！而例外集 $E(f) = \widehat{\C} \setminus \bigcup_n f^n(U)$ 必完全逆不变（$f^{-1}(E) \subseteq E$）且 $|E| \le 2$：若 $|E| = 1$ 可共轭置 $\infty$ 使 $f$ 为多项式；若 $|E| = 2$ 可共轭置 $\{0, \infty\}$ 使 $f(z) = c z^{\pm d}$。
+  (3) 若 $U$ 满足 $z_0 \in U \cap J(f)$ 且 $\bigcup_{n\ge 0} f^n(U)$ 避开三点，则由 Montel 定理 $\{f^n|_U\}$ 正规，与 $z_0 \in J(f)$ 矛盾！令 $E=\widehat{\C}\setminus\bigcup_n f^n(U)$，则 $|E|\le2$ 且 $f^{-1}(E)\subseteq E$。由满射性知 $f^{-1}(E)=E$，故 $E$ 包含于由逆轨道有限的点组成的例外集 $E(f)$：若 $|E| = 1$ 可共轭置 $\infty$ 使 $f$ 为多项式；若 $|E| = 2$ 可共轭置 $\{0, \infty\}$ 使 $f(z) = c z^{\pm d}$。
 
   此外，结合 Fatou 域分类定理（吸引域、抛物花瓣域、Siegel 盘、Herman 环）与 \textbf{Sullivan 非游荡域定理}（利用拟共形映射形变空间的有限维性证明任意 Fatou 连通分量 $U$ 终将周期化：存在 $m > n \ge 0$ 使 $f^m(U) = f^n(U)$），彻底完成有理函数 Fatou 集动力学分类。
 \end{proof}
@@ -164,7 +168,7 @@
 \[
   \mathcal{M} \coloneqq \bigl\{c \in \C \;\big|\; P_c^n(0) \not\to \infty\bigr\} = \bigl\{c \in \C \;\big|\; J(P_c) \text{ 连通}\bigr\},
 \]
-其紧致性与连通性（Douady--Hubbard 定理）经由 B\"ottcher 坐标将 $\C \setminus \mathcal{M}$ 共形映到 $\C \setminus \overline{\mathbb{D}}$。主心形内部对应拥有唯一吸引不动点的参数（边界为 $\lambda = e^{2\pi i\theta}$，在 $c = \frac{1}{4}$ 出现尖点，在 $c = -\frac{3}{4}$ 发生倍周期分岔通向半径 $\frac{1}{4}$ 的周期-2 圆盘 $c \in (-5/4, -3/4)$）。
+其紧致性与连通性（Douady--Hubbard 定理）经由 B\"ottcher 坐标将 $\C \setminus \mathcal{M}$ 共形映到 $\C \setminus \overline{\mathbb{D}}$。主心形内部对应拥有唯一吸引不动点的参数（边界为 $\lambda = e^{2\pi i\theta}$，在 $c = \frac{1}{4}$ 出现尖点，在 $c = -\frac{3}{4}$ 发生倍周期分岔通向半径 $\frac{1}{4}$ 的周期-2 圆盘 $|c+1|<1/4$）。
 
 % ============================================================================
 \section{齐性空间与 Teichm\"uller 动力系统：平坦曲面与 IET}\label{sec:ch19-teichmuller}
@@ -173,24 +177,24 @@
 齐性空间动力研究 Lie 群 $G$ 在商空间 $G/\Gamma$（如 $\mathrm{SL}(2, \R)/\mathrm{SL}(2, \Z)$）上的左乘流（测地流、极限圆流），其刚性巅峰是 Ratner 幂单流测度分类定理；而将这一观点推广至亏格 $g \ge 2$ 曲面的阿贝尔微分模空间，便进入 \textbf{Teichm\"uller 动力系统}。
 
 \begin{definition}[平坦曲面（平移曲面）、层 $\mathcal{H}(\alpha)$ 与 $\mathrm{SL}(2,\R)$ 作用]\label{def:ch19-flat-surface}
-  \idxtarget{idx:flat_surface}\idxtarget{idx:interval_exchange}设 $X$ 为亏格 $g \ge 1$ 的紧 Riemann 面，$\omega$ 为非零全纯 $1$-形式（Abelian 微分）。在 $\omega$ 的零点集 $\Sigma$ 之外，局部积分 $z(p) = \int_{p_0}^p \omega$ 给出图卡，其转移映射全为纯平移 $z \mapsto z + c$，因而赋予 $X$ 一个带锥奇点的\textbf{平坦度量（平移曲面）}；若 $\omega$ 的零点重数为 $\alpha = (k_1, \dots, k_n)$，则满足 Gauss--Bonnet 约束 $\sum_{i=1}^n k_i = 2g - 2$，相应锥角为 $2\pi(k_i + 1)$。
+  \idxtarget{idx:flat_surface}\idxtarget{idx:interval_exchange}设 $X$ 为亏格 $g \ge 1$ 的紧 Riemann 面，$\omega$ 为非零全纯 $1$-形式（Abelian 微分）。在 $\omega$ 的零点集 $\Sigma$ 之外，局部积分 $z(p) = \int_{p_0}^p \omega$ 给出图卡，其转移映射全为纯平移 $z \mapsto z + c$，因而赋予 $X$ 一个带锥奇点的\textbf{平坦度量（平移曲面）}；若 $\omega$ 的零点重数为 $\alpha = (k_1, \dots, k_n)$，则满足 Gauss--Bonnet 约束 $\sum_{i=1}^n k_i = 2g - 2$，相应锥角为 $2\pi(k_i + 1)$。亏格 $1$ 时约定标记一个正则点，取 $\alpha=(0)$。
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
     \item 所有同型平移曲面的模空间构成复维数为 $2g + n - 1$ 的\textbf{层（stratum）} $\mathcal{H}(\alpha)$，由相对周期坐标 $\Phi : (X, \omega) \mapsto \bigl(\int_{\gamma_1}\omega, \dots, \int_{\gamma_{2g+n-1}}\omega\bigr) \in H^1(X, \Sigma; \C)$ 赋予仿射结构与自然 \textbf{Masur--Veech 体积测度} $\mu_{\mathrm{MV}}$。
     \item 群 $\mathrm{GL}^+(2, \R)$ 通过把图卡坐标 $\R^2 \cong \C$ 作线性变换 $A \cdot (X, \omega)$ 自然作用在 $\mathcal{H}(\alpha)$ 上；其中对角子群 $g_t = \operatorname{diag}(e^t, e^{-t})$ 称为 \textbf{Teichm\"uller 测地流}，上三角幂单子群 $h_s = \begin{psmallmatrix}1 & s \\ 0 & 1\end{psmallmatrix}$ 为\textbf{极限圆流}。
   \end{enumerate}
 \end{definition}
 
-沿平坦曲面 $(X, \omega)$ 的竖直方向流（线性台球流展开）取一横向水平线段 $I = [0, 1)$，第一返回映射恰为一个\textbf{区间交换变换（Interval Exchange Transformation, IET）}：把 $[0, 1)$ 划为 $d$ 个左闭右开子区间 $I_1, \dots, I_d$（长度 $\lambda = (\lambda_1, \dots, \lambda_d) \in \Delta_{d-1}$），按不可约置换 $\pi \in S_d$ 刚性平移重排至新位置（显然严格保持一维 Lebesgue 测度）。
+沿平坦曲面 $(X, \omega)$ 的竖直方向流（线性台球流展开）取一横向水平线段 $I = [0, 1)$，第一返回映射恰为一个\textbf{区间交换变换（Interval Exchange Transformation, IET）}：把 $[0, 1)$ 划为 $d$ 个左闭右开子区间 $I_1, \dots, I_d$（长度 $\lambda = (\lambda_1, \dots, \lambda_d) \in \Delta_{d-1}$），按置换 $\pi \in S_d$ 刚性平移重排至新位置（显然严格保持一维 Lebesgue 测度）。
 
 \begin{theorem}[Masur--Veech 唯一遍历性与 Kontsevich--Zorich 指数谱]\label{thm:ch19-mv-kz}
   \idxtarget{idx:masur_veech}\idxtarget{idx:rauzy_veech}
   \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-    \item \textbf{Masur--Veech 定理}：在单位面积层 $\mathcal{H}_1(\alpha)$ 的每个连通分量上，Teichm\"uller 测地流 $g_t$ 保持有限测度 $\mu_{\mathrm{MV}}$ 且遍历；对任意不可约置换 $\pi$ 与几乎所有长度向量 $\lambda \in \Delta_{d-1}$，对应的 IET $T_{\lambda, \pi}$ 是\textbf{唯一遍历的}（唯一不变概率测度为 Lebesgue 测度，从而每条非奇异轨道的 Birkhoff 平均一致收敛于空间平均）。
-    \item \textbf{Rauzy--Veech 诱导与 Kontsevich--Zorich（KZ）上循环}：重复截取较短末端区间诱导更小横截区间，即得 IET 的重整化映射 $\mathcal{R}(\lambda, \pi)$（其连续悬浮即 $g_t$）。该重整化驱动实辛空间 $H^1(X; \R) \cong \R^{2g}$ 上的保辛上循环 $G_t^{\mathrm{KZ}}$（Hodge 丛上的平行移动）。由 Oseledets 乘性遍历定理，其 Lyapunov 指数关于 $0$ 辛对称：
+    \item \textbf{Masur--Veech 定理}：在单位面积层 $\mathcal{H}_1(\alpha)$ 的每个连通分量上，Teichm\"uller 测地流 $g_t$ 保持有限测度 $\mu_{\mathrm{MV}}$ 且遍历；对任意不可约置换 $\pi$ 与几乎所有长度向量 $\lambda \in \Delta_{d-1}$，对应的 IET $T_{\lambda, \pi}$ 是\textbf{唯一遍历的}（唯一不变概率测度为 Lebesgue 测度，连续观测量沿非奇异轨道的 Birkhoff 平均一致收敛于空间平均）。
+    \item \textbf{Rauzy--Veech 诱导与 Kontsevich--Zorich（KZ）上循环}：重复截取较短末端区间诱导更小横截区间，即得 IET 的重整化映射 $\mathcal{R}(\lambda, \pi)$（加入悬挂数据后，可用其自然扩张的悬流描述 $g_t$）。该重整化驱动实辛空间 $H^1(X; \R) \cong \R^{2g}$ 上的保辛上循环 $G_t^{\mathrm{KZ}}$（Hodge 丛上的平行移动）。由 Oseledets 乘性遍历定理，其 Lyapunov 指数关于 $0$ 辛对称：
     \[
       1 = \lambda_1 > \lambda_2 \ge \cdots \ge \lambda_g \ge 0 \ge -\lambda_g \ge \cdots \ge -\lambda_2 > -\lambda_1 = -1,
     \]
-    且典型 IET 的 Birkhoff 和 $\sum_{k=0}^{N-1} f(T^k x)$ 呈现反常幂律偏差 $O(N^{\lambda_2 + \varepsilon})$（严格高于周期旋转而异于 i.i.d. 的 $N^{1/2}$）；更由 Avila--Viana 定理，整个 KZ 谱是\textbf{简单}的（所有指数两两相异，且 $\lambda_g > 0$ 由 Forni 证明）。
+    对亏格 $g\ge2$ 的典型 IET，若 $f$ 在各交换子区间上为常数且均值为零，则对任意 $\varepsilon>0$ 有 $\sum_{k=0}^{N-1} f(T^k x)=O(N^{\lambda_2+\varepsilon})$。更由 Avila--Viana 定理，整个 KZ 谱是\textbf{简单}的（所有指数两两相异，且 $\lambda_g > 0$ 由 Forni 证明）。
   \end{enumerate}
 \end{theorem}
 
@@ -203,7 +207,7 @@
 % ============================================================================
 
 \begin{codemirror}[Python / NumPy：热力学变分原理、3-IET 遍历性与二次 Julia 集面积]
-  下方脚本验证本章三大机制：(A) 双符号全移位上局部 H\"older 势 $\phi(a, b) = -\beta a - 0.3\beta ab$（$\beta = 1.2$）的 RPF 转移矩阵主特征值 $\lambda = e^{P(\phi)}$ 与平衡态 Gibbs 测度满足精确变分等式 $h(\mu) + \int\phi\,\dd\mu = P(\phi)$；(B) 置换为 $(3, 2, 1)$ 的无理长度 $3$-IET 在 $N = 2 \times 10^5$ 步迭代下的 Birkhoff 占有率收敛至 Lebesgue 测度 $0.3$；(C) 二次族 $P_c(z) = z^2 + c$ 在逃逸半径 $|z| \le 2$ 网格下的填充 Julia 集 $K_c$ 面积比例对比（主心形内、抛物尖点 $c = 0.25$、周期-2 中心 $c = -1$ 与逃逸参数 $c = 0.35$）。
+  下方脚本验证本章三大机制：(A) 双符号全移位上局部 H\"older 势 $\phi(a, b) = -\beta a - 0.3\beta ab$（$\beta = 1.2$）的 RPF 转移矩阵主特征值 $\lambda = e^{P(\phi)}$ 与平衡态 Gibbs 测度满足精确变分等式 $h(\mu) + \int\phi\,\dd\mu = P(\phi)$；(B) 置换为 $(3, 2, 1)$ 的无理长度 $3$-IET 在 $N = 2 \times 10^5$ 步迭代下的 Birkhoff 占有率收敛至 Lebesgue 测度 $0.3$；(C) 二次族 $P_c(z) = z^2 + c$ 在逃逸半径 $|z| \le 2$ 网格下的填充 Julia 集 $K_c$ 面积比例对比（倍周期分岔点 $c=-0.75$、抛物尖点 $c = 0.25$、周期-2 中心 $c = -1$ 与逃逸参数 $c = 0.35$）。
 
 \begin{pythoncode}
 import numpy as np
@@ -265,7 +269,7 @@ if __name__ == "__main__":
         print(f"c={c_val:+.2f}: filled Julia frac = {julia_area(c_val):.4f}")
 \end{pythoncode}
 
-  \textbf{现象解读}：在实验 (A) 中，RPF 转移算子主特征值 $\lambda = 1.28120816$，对应拓扑压 $P(\phi) = 0.24780351$，平稳分布 $\pi = (0.792049, 0.207951)$，变分等式误差仅为 $2.78 \times 10^{-17}$（机器精度）；在实验 (B) 中，长度 $(0.353553, 0.268328, 0.378118)$ 的 $3$-IET 在 $N = 10^4, 2\times 10^5$ 步下区间 $[0, 0.3)$ 的访问频率稳定收敛于 $0.300000$（$N = 5\times 10^4$ 处微幅振荡为 $0.300080$），印证其唯一遍历性与快速低偏差；在实验 (C) 中，参数位于主心形与周期-2 边界时 $K_c$ 呈现正比例区域（$c = -0.75 \to 0.2034$，$c = 0.25 \to 0.2832$，$c = -1.00 \to 0.1366$），而越过尖点进入 $\C \setminus \mathcal{M}$ 后（$c = 0.35$）填充 Julia 集完全崩解为无面积的 Cantor 尘埃（比例 $0.0000$）。
+  \textbf{现象解读}：在实验 (A) 中，RPF 转移算子主特征值 $\lambda = 1.28120816$，对应拓扑压 $P(\phi) = 0.24780351$，平稳分布 $\pi = (0.792049, 0.207951)$，变分等式误差仅为 $2.78 \times 10^{-17}$（机器精度）；在实验 (B) 中，长度 $(0.353553, 0.268328, 0.378118)$ 的 $3$-IET 在 $N = 10^4, 2\times 10^5$ 步下区间 $[0, 0.3)$ 的访问频率稳定收敛于 $0.300000$（$N = 5\times 10^4$ 处微幅振荡为 $0.300080$），印证其唯一遍历性与快速低偏差；在实验 (C) 中，两个抛物参数和周期-2 中心的网格未逃逸比例均为正（$c = -0.75 \to 0.2034$，$c = 0.25 \to 0.2832$，$c = -1.00 \to 0.1366$），而越过尖点进入 $\C \setminus \mathcal{M}$ 后（$c = 0.35$）填充 Julia 集完全崩解为无面积的 Cantor 尘埃（比例 $0.0000$）。
 \end{codemirror}
 
 % ============================================================================
@@ -289,7 +293,7 @@ if __name__ == "__main__":
     (b) 说明当 $\lambda_1 + \lambda_2 > \lambda_2 + \lambda_3$ 时，做一次 Rauzy--Veech 顶/底诱导后得到的新长度向量 $\lambda'$ 与置换 $\pi'$。
 
   \item \hard
-    （\textbf{Ruelle 压的凸性与平衡态导数}）设 $T : X \to X$ 为紧度量空间上的连续映射，并假定测度熵映射 $\mu \mapsto h_\mu(T)$ 上半连续。利用变分原理（定理~\ref{thm:ch19-rpf}(1)）证明：
+    （\textbf{Ruelle 压的凸性与平衡态导数}）设 $T : X \to X$ 为紧度量空间上的连续映射，设其拓扑熵有限，且测度熵映射 $\mu \mapsto h_\mu(T)$ 上半连续。利用变分原理（定理~\ref{thm:ch19-rpf}(1)）证明：
     (a) 拓扑压泛函 $\phi \mapsto P(T, \phi)$ 是 $C(X, \R)$ 上的凸函数且 $1$-Lipschitz 连续（$|P(T,\phi) - P(T,\psi)| \le \|\phi - \psi\|_\infty$）；
     (b) 若 $\phi, \psi \in C(X, \R)$ 使得 $\phi$ 具有唯一平衡态 $\mu_\phi$，证明凸函数 $t \mapsto P(T, \phi + t\psi)$ 在 $t = 0$ 处可微，且精确满足线性响应（导数）公式
     \[
@@ -297,5 +301,5 @@ if __name__ == "__main__":
     \]
 
   \item \codeex
-    编写自包含 Python 脚本完成：(a) 对黄金分割猫映射（Arnold Cat Map）$T(x, y) = (2x + y, x + y) \bmod 1$ 在 $200\times 200$ 网格上验证单步面积保持性，并计算指示函数 $f = \mathbf{1}_{[0,0.5)^2}$ 的自相关函数 $C(n) = \langle f, f\circ T^n\rangle - (\int f)^2$（用 Fourier 模态 $k \mapsto (A^\top)^{-n} k$ 精确计算），检验强混合指数衰减；(b) 绘制二次族参数平面 $\operatorname{Re} c \in [-2, 0.7],\;\operatorname{Im} c \in [-1.2, 1.2]$ 的 Mandelbrot 集逃逸时间矩阵，验证 $c = 0, -0.5, -1, -1.75$（周期-3 窗附近）属 $\mathcal{M}$ 而 $c = 0.26, -2.02$ 逃逸。
+    编写自包含 Python 脚本完成：(a) 对黄金分割猫映射（Arnold Cat Map）$T(x, y) = (2x + y, x + y) \bmod 1$ 在 $200\times 200$ 网格上验证单步面积保持性，并计算指示函数 $f = \mathbf{1}_{[0,0.5)^2}$ 的自相关函数 $C(n) = \langle f, f\circ T^n\rangle - (\int f)^2$（用 Fourier 模态 $k \mapsto (A^\top)^n k$ 精确求和），检验强混合指数衰减；(b) 绘制二次族参数平面 $\operatorname{Re} c \in [-2, 0.7],\;\operatorname{Im} c \in [-1.2, 1.2]$ 的 Mandelbrot 集逃逸时间矩阵，验证 $c = 0, -0.5, -1, -1.75$（周期-3 窗附近）属 $\mathcal{M}$ 而 $c = 0.26, -2.02$ 逃逸。
 \end{exercises}

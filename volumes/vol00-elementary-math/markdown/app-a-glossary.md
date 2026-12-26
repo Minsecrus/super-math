@@ -13,11 +13,11 @@
 | 逆否 / 反证 / 空真 | Contrapositive / Contradiction / Vacuous | $\neg(P\Rightarrow Q) \equiv P\land\neg Q$；$\neg\forall \equiv \exists\neg$（卷二） |  |
 | 数学归纳与良序 | Induction \ | Well-Ordering | WOP $\iff$ 第一归纳 $\iff$ 强归纳（卷二/三） |
 | 容斥与鸽巢原理 | Inclusion–Exclusion / Pigeonhole | 错排数 $D_n\sim n!/e$；非构造存在性证明（卷九） |  |
-| 握手引理与 Euler 公式 | Handshaking / Euler's Formula | $\sum\deg=2E$；平面图 $V-E+F=2$ 排除 $K_5,K_{3,3}$（卷五/九） |  |
+| 握手引理与 Euler 公式 | Handshaking / Euler's Formula | $\sum\deg=2E$；连通平面图 $V-E+F=2$ 排除 $K_5,K_{3,3}$（卷五/九） |  |
 | Bézout 恒等式与欧氏算法 | Bézout's Identity / Euclidean Alg. | $ax+by=\gcd(a,b)$；逆元充要条件 $\gcd(a,m)=1$（卷四/六） |  |
 | 算术基本定理 | Fundamental Theorem of Arithmetic | 大于 $1$ 的整数唯一分解为素数幂乘积（卷四/六） |  |
 | 中国剩余定理 | Chinese Remainder Theorem (CRT) | 两两互素模数下 ${\mathbb{Z}}/M{\mathbb{Z}} \cong \prod {\mathbb{Z}}/m_i{\mathbb{Z}}$；导出 $\varphi$ 积性（卷四/六） |  |
-| Fermat / Euler / Wilson | Fermat / Euler / Wilson Theorems | $a^{\varphi(m)}\equiv 1\pmod m$；$(p-1)!\equiv -1\pmod p$（卷六/九） |  |
+| Fermat / Euler / Wilson | Fermat / Euler / Wilson Theorems | 单位 $a$ 满足 $a^{\varphi(m)}\equiv 1\pmod m$；$(p-1)!\equiv -1\pmod p$（卷六/九） |  |
 | Legendre 符号与互反律 | Legendre Symbol / Quad. Reciprocity | $a^{(p-1)/2}\equiv\left(\frac{a}{p}\right)$；仅 $p\equiv q\equiv 3\pmod 4$ 反号（卷六） |  |
 | Vieta 公式与对称多项式 | Vieta's Formulas | 根的初等对称和等于 $(-1)^k a_{n-k}/a_n$（卷四） |  |
 | $n$ 次单位根与 de Moivre | Roots of Unity / de Moivre's Thm. | 单位圆正 $n$-边形；复数乘即旋转并缩放（卷三/四） |  |
@@ -28,7 +28,7 @@
 | Gram–Schmidt 与最小二乘 | Gram–Schmidt / Least Squares | 逐项去投影正交化；正规方程 $A^\top A\hat x = A^\top b$（卷十） |  |
 | 实对称阵谱定理与二次型 | Spectral Theorem / Quadratic Form | $A=Q\Lambda Q^\top$；正定 $\iff$ 顺序主子式全正（卷四/十） |  |
 | Euler 线与圆幂 / 根轴 | Euler Line / Power of a Point | $\overrightarrow{OH}=3\,\overrightarrow{OG}$；$\overline{PA}\cdot\overline{PB}=PO^2-R^2$（卷五） |  |
-| Ceva / Menelaus / Ptolemy | Ceva / Menelaus / Ptolemy Thms. | 共点比为 $1$、共线比为 $-1$；共圆 $AB\cdot CD+BC\cdot DA=AC\cdot BD$ |  |
+| Ceva / Menelaus / Ptolemy | Ceva / Menelaus / Ptolemy Thms. | 共点比为 $1$、共线比为 $-1$；圆周上依次有 $A,B,C,D$ 时 $AB\cdot CD+BC\cdot DA=AC\cdot BD$ |  |
 | Cavalieri 原理与 Girard | Cavalieri / Girard's Theorem | 等高同截面同体积；球面三角形面积 $R^2(\alpha+\beta+\gamma-\pi)$（卷五） |  |
 
 
@@ -56,4 +56,4 @@
 | Bayes 定理与期望线性性 | Bayes' Theorem / Linearity of $\mathbb{E}$ | 基率假阳性陷阱；$\mathbb{E}[X+Y]=\mathbb{E}[X]+\mathbb{E}[Y]$ 不要求独立（卷七/九） |
 | 常见分布与无记忆性 | Poisson / Exponential / Normal | $\mathrm{Bin}(n,\lambda/n)\to\mathrm{Pois}(\lambda)$；$\mathrm{Exp}$ 无记忆（卷七） |
 | Chebyshev / 大数律 / CLT | Chebyshev / WLLN / CLT | 标准化均值依分布收敛于 $\mathcal{N}(0,1)$（卷七） |
-| Bessel 修正与 OLS 回归 | Bessel Correction / OLS Regression | 样本方差分母 $n-1$；$R^2=r_{xy}^2$（卷七/十） |
+| Bessel 修正与 OLS 回归 | Bessel Correction / OLS Regression | 样本方差分母 $n-1$；含截距的一元回归中 $R^2=r_{xy}^2$（卷七/十） |

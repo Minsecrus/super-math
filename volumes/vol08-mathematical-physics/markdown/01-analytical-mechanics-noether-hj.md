@@ -81,7 +81,7 @@ $$
 > \mathcal{E}_i(L) = -\dot{\mu}^\alpha a_{\alpha i} + \mu^\alpha\left(\frac{\partial a_{\alpha j}}{\partial q^i} - \frac{\partial a_{\alpha i}}{\partial q^j}\right)\dot{q}^j. \tag{1.5}
 > $$
 >
->   右端第二项即外微分曲率 $-\mu^\alpha(\iota_{\dot{q}}\mathrm{d}\omega_\alpha)_i$。当且仅当 $\mathcal{D}$ 不可积（$\mathrm{d}\omega_\alpha|_{\mathcal{D}} \neq 0$）时，(1.4) 与 (1.5) 给出截然不同的动力学轨线；刚体无滑动滚动等物理力学系统遵从 (1.4)，而非 (1.5)。
+>   右端第二项即外微分曲率 $-\mu^\alpha(\iota_{\dot{q}}\mathrm{d}\omega_\alpha)_i$。当 $\mathcal{D}$ 不可积时，该项可能对允许虚位移做非零虚功，故 (1.4) 与 (1.5) 一般给出不同的动力学轨线；刚体无滑动滚动等物理力学系统遵从 (1.4)，而非 (1.5)。
 
 **证明.** (1) 利用子流形适配坐标，令前 $n-m$ 个坐标 $u^1, \dots, u^{n-m}$ 参数化 $S_t$，后 $m$ 个坐标取为 $v^\alpha = f_\alpha(q, t)$。由定理 1.2(2) 的协变性，在 $(u, v)$ 坐标下 $L' = L(u, v, \dot{u}, \dot{v}, t) + \lambda^\alpha v^\alpha$。对 $u^r$ 的方程为 $\mathcal{E}_r(L) = 0$，将 $v^\alpha \equiv 0, \dot{v}^\alpha \equiv 0$ 代入即得约束拉回拉格朗日量 $L|_{TS_t}$ 的无约束方程；对 $v^\alpha$ 的方程 $\mathcal{E}_\alpha(L) = \lambda^\alpha$ 仅用于反解约束反力乘子 $\lambda^\alpha$。
 
@@ -93,7 +93,7 @@ $$
 \frac{\mathrm{d}}{\mathrm{d} t}\!\left(\frac{\partial L}{\partial \dot{q}^i} + \mu^\alpha a_{\alpha i}\right) - \frac{\partial L}{\partial q^i} - \mu^\alpha\frac{\partial a_{\alpha j}}{\partial q^i}\dot{q}^j = 0.
 $$
 
-展开 $\frac{\mathrm{d}}{\mathrm{d} t}(\mu^\alpha a_{\alpha i}) = \dot{\mu}^\alpha a_{\alpha i} + \mu^\alpha \frac{\partial a_{\alpha i}}{\partial q^j}\dot{q}^j$ 并移项即得 (1.5)。若约束完整，可将其写成等价形式 $\omega_\alpha = \mathrm{d} f_\alpha$，此时交叉导数项 $\frac{\partial a_{\alpha j}}{\partial q^i} - \frac{\partial a_{\alpha i}}{\partial q^j} \equiv 0$，令 $\lambda^\alpha \coloneqq -\dot{\mu}^\alpha$ 即重合；非完整情形下 $\mathrm{d}\omega_\alpha|_{\mathcal{D}} \neq 0$，从而两方程族不等价（具体斜坡滚动圆盘检验见习题 1.1）。 $\blacksquare$
+展开 $\frac{\mathrm{d}}{\mathrm{d} t}(\mu^\alpha a_{\alpha i}) = \dot{\mu}^\alpha a_{\alpha i} + \mu^\alpha \frac{\partial a_{\alpha i}}{\partial q^j}\dot{q}^j$ 并移项即得 (1.5)。若约束完整，可将其写成等价形式 $\omega_\alpha = \mathrm{d} f_\alpha$，此时交叉导数项 $\frac{\partial a_{\alpha j}}{\partial q^i} - \frac{\partial a_{\alpha i}}{\partial q^j} \equiv 0$，令 $\lambda^\alpha \coloneqq -\dot{\mu}^\alpha$ 即重合；非完整情形下至少一个 $\mathrm{d}\omega_\alpha|_{\mathcal{D}}$ 不恒为零，上述化简一般不成立（具体斜坡滚动圆盘检验见习题 1.1）。 $\blacksquare$
 
 分析力学的核心结构之一，是将作用量的连续对称群与运动守恒律建立严格对应。
 
@@ -272,7 +272,7 @@ $$
 
 故 $\frac{\mathrm{d}}{\mathrm{d} t}(\Phi_t^*\omega) = \Phi_t^*(\mathcal{L}_{X_H}\omega) = 0$，即 $\Phi_t^*\omega = \omega$。由于 $\Omega_L$ 是 $\omega$ 的 $n$ 次外积常数倍，拉回保持外积故 $\Phi_t^*\Omega_L = \Omega_L$（在局部坐标下等价于相流散度 $\operatorname{div}(X_H) = \sum_i (\frac{\partial^2 H}{\partial q^i\partial p_i} - \frac{\partial^2 H}{\partial p_i\partial q^i}) = 0$）。 $\blacksquare$
 
-由 Liouville 定理立刻导出一个经典拓扑推论：若 Hamilton 流的某个不变区域 $\mathcal{U}$ 具有有限相体积，则由**Poincaré 回归定理**（Poincaré recurrence theorem），$\mathcal{U}$ 中几乎所有点都将无穷次返回其任意小邻域。
+由 Liouville 定理立刻导出一个经典拓扑推论：若自治 Hamilton 流的某个不变区域 $\mathcal{U}$ 具有有限相体积，则由**Poincaré 回归定理**（Poincaré recurrence theorem），$\mathcal{U}$ 中几乎所有点都将无穷次返回其任意小邻域。
 
 在相空间上，比位形坐标变换更广的对称变换是保持辛形式（进而保持 Hamilton 方程结构）的正则变换。
 
@@ -334,7 +334,7 @@ $$
 > \dot{\mu} = \operatorname{ad}^*_{\mathrm{d} H(\mu)}\mu, \tag{1.17}
 > $$
 >
->   其辛叶恰为余伴随轨道 $\mathcal{O}_\mu \coloneqq \{\operatorname{Ad}^*_g\mu : g \in G\} \subset {\mathfrak{g}}^*$。
+>   其辛叶恰为余伴随轨道 $\mathcal{O}_\mu \coloneqq \{\operatorname{Ad}^*_g\mu : g \in G\} \subset {\mathfrak{g}}^*$ 的连通分支。
 > 2. **（刚体 Euler–Poinsot 方程）** 专化至自由刚体构型群 $G = \mathrm{SO}(3)$，利用帽同构 $({\mathfrak{so}}(3), [\cdot,\cdot]) \cong ({\mathbb{R}}^3, \times)$ 将体坐标系角动量 $\Pi = (\Pi_1, \Pi_2, \Pi_3) \in {\mathbb{R}}^3$ 与角速度 $\Omega = \mathbb{I}^{-1}\Pi$ 认同（主转动惯量 $0 < I_1 \le I_2 \le I_3$）。则左不变李–Poisson 括号与哈密顿量为
 >
 > $$
@@ -395,7 +395,7 @@ $$
     \iff \Pi_1 = \pm\sqrt{\frac{I_1(I_3 - I_2)}{I_3(I_2 - I_1)}}\,\Pi_3.
 $$
 
-  这在球面 $S^2_\ell$ 上切出两个大圆，形成连接 $(0, +\ell, 0)$ 与对跖点 $(0, -\ell, 0)$ 的四条**异宿分界线**（heteroclinic separatrices）。故绕中间轴的定轴旋转是**双曲不稳定**的（严格非线性证明见习题 1.5）；现实中任何微小横向扰动都会迫使刚体沿贴近分界线的闭轨在有限时间内完成近 $180^\circ$ 的周期性倒转（即失重环境下直观可见的 **Dzhanibekov 翻转**或网球拍效应）。
+  这在球面 $S^2_\ell$ 上切出两个大圆，形成连接 $(0, +\ell, 0)$ 与对跖点 $(0, -\ell, 0)$ 的四条**异宿分界线**（heteroclinic separatrices）。故绕中间轴的定轴旋转是**双曲不稳定**的（严格非线性证明见习题 1.5）；落在分界线外的微小横向扰动会使刚体沿贴近分界线的闭轨在有限时间内完成近 $180^\circ$ 的周期性倒转（即失重环境下直观可见的 **Dzhanibekov 翻转**或网球拍效应）。
 
 ## 1.3 Hamilton–Jacobi 方程与作用量–角变量
 
@@ -455,7 +455,7 @@ $$
 I \coloneqq \frac{1}{2\pi}\oint p\,\mathrm{d} q = \frac{E}{\omega} \implies H(I) = \omega I.
 $$
 
-**(2) 平面 Kepler 问题与轨道闭合机制。**在极坐标 $(r, \varphi)$ 下，$H = \frac{1}{2m}\bigl(p_r^2 + \frac{p_\varphi^2}{r^2}\bigr) - \frac{k}{r}$（约束能量 $E < 0$）。因 $\varphi$ 为循环坐标，作可分离拟设 $W(r, \varphi; E, L) = L\varphi + W_r(r)$，代入定态方程得
+**(2) 平面 Kepler 问题与轨道闭合机制。**在极坐标 $(r, \varphi)$ 下，$H = \frac{1}{2m}\bigl(p_r^2 + \frac{p_\varphi^2}{r^2}\bigr) - \frac{k}{r}$（取非圆椭圆轨道，$E < 0$，选定极角正向使 $L=p_\varphi>0$）。因 $\varphi$ 为循环坐标，作可分离拟设 $W(r, \varphi; E, L) = L\varphi + W_r(r)$，代入定态方程得
 
 $$
 p_r = W_r'(r) = \pm\sqrt{2m\Bigl(E + \frac{k}{r}\Bigr) - \frac{L^2}{r^2}}.
@@ -485,7 +485,7 @@ $$
 > [!IMPORTANT] 定理 1.14（Liouville–Arnold 可积性定理与作用量–角变量）
 > 设 $(M^{2n}, \omega)$ 为 $2n$ 维辛流形，存在 $n$ 个光滑函数 $F_1 = H, F_2, \dots, F_n \in C^\infty(M)$ 满足：
 > (1) **两两对合**（in involution）：$\{F_i, F_j\} = 0$ 对所有 $1 \le i, j \le n$；
-> (2) **独立性**：在公共水平集 $M_f \coloneqq \{x \in M : F_i(x) = f_i\}$ 的某紧致连通分支上，微分 $\mathrm{d} F_1, \dots, \mathrm{d} F_n$ 处处线性无关。
+> (2) **独立性**：在公共水平集 $\{x \in M : F_i(x) = f_i\}$ 的某个紧致连通分支 $M_f$ 上，微分 $\mathrm{d} F_1, \dots, \mathrm{d} F_n$ 处处线性无关。
 > 则：
 >
 > 1. $M_f$ 是紧致拉格朗日子流形（$\omega|_{M_f} = 0$），且微分同胚于 $n$ 维环面 ${\mathbb{T}}^n \coloneqq ({\mathbb{R}}/2\pi{\mathbb{Z}})^n$；
@@ -556,7 +556,7 @@ $$
 > \omega(I')\cdot \frac{\partial S_1}{\partial \theta}(I', \theta) + H_1(I', \theta) = K_1(I'). \tag{1.24}
 > $$
 >
-> 展开 Fourier 级数 $H_1(I', \theta) = \sum_{k \in {\mathbb{Z}}^n} h_k(I') e^{i k\cdot \theta}$，取平均项 $K_1(I') = h_0(I')$，得形式解
+> 展开 Fourier 级数 $H_1(I', \theta) = \sum_{k \in {\mathbb{Z}}^n} h_k(I') e^{i k\cdot \theta}$，取平均项 $K_1(I') = h_0(I')$，在非共振频率处得形式解
 >
 > $$
 > S_1(I', \theta) = \sum_{k \in {\mathbb{Z}}^n \setminus \{0\}} \frac{i\,h_k(I')}{k \cdot \omega(I')}\,e^{i k\cdot \theta}. \tag{1.25}
@@ -569,19 +569,19 @@ H_0(I') + \varepsilon\Bigl(\nabla H_0(I')\cdot\frac{\partial S_1}{\partial \thet
   = H_0(I') + \varepsilon K_1(I') + O(\varepsilon^2).
 $$
 
-比较 $O(\varepsilon)$ 系数即得 (1.24)。代入 $S_1(I', \theta) = \sum_k s_k(I') e^{i k\cdot \theta}$ 得 $i(k\cdot\omega(I'))s_k(I') + h_k(I') = K_1(I')\delta_{k,0}$，令 $k = 0$ 定出 $K_1 = h_0$，对 $k \neq 0$ 除以 $i(k\cdot\omega(I'))$ 即给出 (1.25)。 $\blacksquare$
+比较 $O(\varepsilon)$ 系数即得 (1.24)。代入 $S_1(I', \theta) = \sum_k s_k(I') e^{i k\cdot \theta}$ 得 $i(k\cdot\omega(I'))s_k(I') + h_k(I') = K_1(I')\delta_{k,0}$，令 $k = 0$ 定出 $K_1 = h_0$，当 $k\cdot\omega(I')\ne 0$ 时相除即给出 (1.25) 中的相应系数。若 $k\ne 0$ 而 $k\cdot\omega(I')=0$，则必须有 $h_k(I')=0$ 才能消去这一模。 $\blacksquare$
 
-当系统满足 Kolmogorov 非退化条件 $\det(\frac{\partial^2 H_0}{\partial I^2}) \neq 0$ 时，满足**共振条件** $k\cdot\omega(I') = 0$（$k \in {\mathbb{Z}}^n\setminus\{0\}$）的共振面在作用量域 $U$ 中处处稠密；即使避开精确共振面，由 Dirichlet 逼近定理，任一非共振频率 $\omega(I')$（$n \ge 2$）的分母 $|k\cdot\omega(I')|$ 仍会沿某列 $|k|\to\infty$ 任意趋近于零，这就是**小分母障碍**（small divisors problem）。经典幂级数展开因此无法在开集上一致收敛。克服该障碍必须施加 Diophantine 非共振条件 $|k\cdot\omega| \ge \gamma |k|^{-\tau}$（衔接卷六第 9 章丢番图逼近）并采用超线性收敛的 Newton 型迭代，最终导出保证绝大多数非共振不变环面得以幸存的 **KAM 定理**（详见卷三第 14、19 章）。
+当系统满足 Kolmogorov 非退化条件 $\det(\frac{\partial^2 H_0}{\partial I^2}) \neq 0$ 时，满足**共振条件** $k\cdot\omega(I') = 0$（$k \in {\mathbb{Z}}^n\setminus\{0\}$）的共振面在作用量域 $U$ 中处处稠密；即使避开精确共振面，由 Dirichlet 逼近定理，任一非共振频率 $\omega(I')$（$n \ge 2$）的分母 $|k\cdot\omega(I')|$ 仍会沿某列 $|k|\to\infty$ 任意趋近于零，这就是**小分母障碍**（small divisors problem）。因此一般不能保证经典幂级数在开集上一致收敛。经典 KAM 方法施加 Diophantine 非共振条件 $|k\cdot\omega| \ge \gamma |k|^{-\tau}$（衔接卷六第 9 章丢番图逼近）并采用超线性收敛的 Newton 型迭代，最终导出保证绝大多数非共振不变环面得以幸存的 **KAM 定理**（详见卷三第 14、19 章）。
 
 > [!WARNING] 分析力学与辛结构中的四类常见误区
 > 1. **混淆非完整约束的 d'Alembert 方程与 vakonomic 变分方程**：当速度约束分布 $\mathcal{D}$ 不可积时，绝不可先将约束以乘子项 $\mu^\alpha a_{\alpha i}\dot{q}^i$ 并入拉格朗日量再自由变分，亦不可将非完整约束直接代入拉格朗日量消去速度变量；必须先写出无约束变分，再对虚位移施加 $a_{\alpha i}\delta q^i = 0$。
 > 2. **将广义能量 $h \coloneqq p_i\dot{q}^i - L$ 恒等同于机械能 $T + V$**：以恒定角速度绕竖直轴旋转的光滑圆环上的珠子，其位形约束显含时间而拉格朗日量不显含时间，故 $h$ 严格守恒；但动能 $T = T_2 + T_0$ 除速度二次项 $T_2$ 外还有与速度无关的离心项 $T_0$，于是 $h = T_2 - T_0 + V \neq T + V$，机械能本身并不守恒。
-> 3. **误解辛积分器的能量保持机制**：辛积分（如 Störmer–Verlet）并不精确守恒原哈密顿量 $H$，而是在长达 $e^{c/h}$ 量级的时间内以指数小误差保持**影子哈密顿量** $\tilde{H} = H + h^2 H_2 + O(h^4)$；由此原能量误差在同样长的时间内表现为有界振荡而无线性漂移，这一点恰与非辛方法（如 RK4）的长期耗散形成鲜明对比。
+> 3. **误解辛积分器的能量保持机制**：对解析哈密顿量与留在紧集内的数值轨道，二阶对称辛积分（如 Störmer–Verlet）通常不精确守恒原哈密顿量 $H$，但当步长充分小时，可在长达 $e^{c/h}$ 量级的时间内以指数小误差保持**影子哈密顿量** $\tilde{H} = H + h^2 H_2 + O(h^4)$；由此原能量误差在同样长的时间内表现为有界振荡而无线性漂移，这一点恰与非辛方法（如 RK4）的长期耗散形成鲜明对比。
 > 4. **误将 $n$ 个守恒量等同于 Liouville 可积性**：定理 1.14 严格要求 $n$ 个首次积分**两两对合**（$\{F_i, F_j\} = 0$）且微分独立。例如三维中心力场中角动量三分量 $(L_1, L_2, L_3)$ 均守恒，但 $\{L_1, L_2\} = L_3 \neq 0$，只有 $\{H, \norm{\mathbf{L}}^2, L_3\}$ 才构成 $3$ 个对合首次积分。
 
 ## 1.4 数值实验：辛积分、混沌截面与刚体进动
 
-以下自包含 Python 脚本结合 NumPy 与 SciPy 同步验证本章三个核心动力学现象：(1) 在相同力函数求值代价下，对比 Störmer–Verlet 辛积分与经典 RK4 对偏心率 $e = 0.6$ Kepler 轨道的能量、角动量与 Laplace–Runge–Lenz 向量长期漂移；(2) 计算平面双摆在 $\theta_1 = 0, \dot{\theta}_1 > 0$ 上的 Poincaré 截面交点与邻近轨线分离，呈现低能 KAM 规则区与高能混沌区的本质分野；(3) 采用精确保 Casimir 球面的刚体旋转分裂积分器，复现非对称自由刚体绕最小/最大主轴的稳定进动与绕中间主轴的 Dzhanibekov 周期翻转。
+以下自包含 Python 脚本结合 NumPy 与 SciPy 同步验证本章三个核心动力学现象：(1) 在近似相同的力函数求值代价下（Verlet 复用上一步末端力），对比 Störmer–Verlet 辛积分与经典 RK4 对偏心率 $e = 0.6$ Kepler 轨道的能量、角动量与 Laplace–Runge–Lenz 向量模长的长期漂移；(2) 计算平面双摆在 $\theta_1 = 0, \dot{\theta}_1 > 0$ 上的 Poincaré 截面交点与邻近轨线分离，呈现低能 KAM 规则区与高能混沌区的本质分野；(3) 采用精确保 Casimir 球面的刚体旋转分裂积分器，复现非对称自由刚体绕最小/最大主轴的稳定进动与绕中间主轴的 Dzhanibekov 周期翻转。
 
 ### Python（NumPy / SciPy）：Kepler 辛积分、双摆截面与刚体翻转
 
@@ -610,11 +610,14 @@ def run_kepler(method, h, steps):
     q, p = q0.copy(), p0.copy()
     E0, L0, A0 = kepler_inv(q, p)
     mE = mL = mA = 0.0
+    if method == "verlet":
+        force = -q / ((q[0] ** 2 + q[1] ** 2) ** 1.5)
     for _ in range(steps):
         if method == "verlet":
-            p = p - 0.5 * h * q / ((q[0] ** 2 + q[1] ** 2) ** 1.5)
-            q = q + h * p
-            p = p - 0.5 * h * q / ((q[0] ** 2 + q[1] ** 2) ** 1.5)
+            p += 0.5 * h * force
+            q += h * p
+            force = -q / ((q[0] ** 2 + q[1] ** 2) ** 1.5)
+            p += 0.5 * h * force
         else:
             z = np.concatenate([q, p])
             k1 = kepler_rhs(z)
@@ -694,7 +697,7 @@ assert h1[:, 0].min() > 0.99 and h3[:, 2].min() > 0.99 and h2[:, 1].min() < -0.9
 
 ## 本章习题
 
-1. **1.1** **[基础]**  考虑质量为 $m$、半径为 $R$、绕对称轴与竖直直径的转动惯量分别为 $I_1, I_2$ 的均质圆盘，始终垂直于倾角为 $\alpha \in (0, \pi/2)$ 的斜面作无滑动滚动。沿最大坡度向下取 $x$ 轴（记 $g_\alpha \coloneqq g\sin\alpha > 0$），设位形坐标为 $(x, y, \varphi, \psi)$（$\varphi$ 为滚动自转角，$\psi$ 为盘面与 $x$ 轴的航向夹角），拉格朗日量 $L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) + \frac{1}{2}I_1\dot{\varphi}^2 + \frac{1}{2}I_2\dot{\psi}^2 + mg_\alpha x$，无滑动约束为 $\dot{x} - R\cos\psi\,\dot{\varphi} = 0$、$\dot{y} - R\sin\psi\,\dot{\varphi} = 0$。验证该分布的 Frobenius 不可积性，写出 d'Alembert–Lagrange 方程与 vakonomic 变分方程，并证明圆盘沿斜向角 $\psi(t) \equiv \psi_0$（$\sin\psi_0 \neq 0$）无滑滚下的 d'Alembert 解不满足 vakonomic 方程。
+1. **1.1** **[基础]**  考虑质量为 $m$、半径为 $R$、绕对称轴与竖直直径的转动惯量分别为 $I_1, I_2$ 的均质圆盘，始终垂直于倾角为 $\alpha \in (0, \pi/2)$ 的斜面作无滑动滚动。沿最大坡度向下取 $x$ 轴（记 $g_\alpha \coloneqq g\sin\alpha > 0$），设位形坐标为 $(x, y, \varphi, \psi)$（$\varphi$ 为滚动自转角，$\psi$ 为盘面与 $x$ 轴的航向夹角），拉格朗日量 $L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) + \frac{1}{2}I_1\dot{\varphi}^2 + \frac{1}{2}I_2\dot{\psi}^2 + mg_\alpha x$，无滑动约束为 $\dot{x} - R\cos\psi\,\dot{\varphi} = 0$、$\dot{y} - R\sin\psi\,\dot{\varphi} = 0$。验证该分布的 Frobenius 不可积性，写出 d'Alembert–Lagrange 方程与 vakonomic 变分方程，并证明圆盘沿斜向角 $\psi(t) \equiv \psi_0$（$\sin\psi_0 \neq 0$，$\dot\varphi\not\equiv0$）无滑滚动的 d'Alembert 解不满足 vakonomic 方程。
 2. **1.2** **[基础]**  考虑 $N$ 个质点通过仅依赖相对距离的中心势 $V(\{\norm{\mathbf{r}_a - \mathbf{r}_b}\})$ 相互作用的封闭孤立系统，拉格朗日量为 $L = \sum_{a=1}^N \frac{1}{2}m_a\dot{\mathbf{r}}_a^2 - V$。严格应用定理 1.4，分别从 (1) 空间旋转对称群 $\mathrm{SO}(3)$、(2) 时间平移对称群 ${\mathbb{R}}$ 与 (3) Galilei 助推准对称 $\mathbf{r}_a \mapsto \mathbf{r}_a + \varepsilon\mathbf{v}t$ 导出总角动量 $\mathbf{L}$、总能量 $E$ 与质心守恒向量 $\mathbf{G} = \mathbf{P}t - M\mathbf{R}$ 的守恒律。
 3. **1.3** **[进阶]**  对三维 Kepler 哈密顿量 $H = \frac{\norm{\mathbf{p}}^2}{2m} - \frac{k}{r}$（$r = \norm{\mathbf{r}}$），设角动量 $\mathbf{L} = \mathbf{r}\times\mathbf{p}$ 与 Laplace–Runge–Lenz 向量 $\mathbf{A} = \mathbf{p}\times\mathbf{L} - mk\frac{\mathbf{r}}{r}$。由典范 Poisson 括号严格计算并验证：
 
@@ -707,4 +710,4 @@ $$
   以及 $\{A_i, H\} = 0$ 与代数恒等式 $\norm{\mathbf{A}}^2 = 2mH\norm{\mathbf{L}}^2 + m^2k^2$。进而说明在固定负能量面 $H = E < 0$ 上，重标向量 $\mathbf{D} \coloneqq (-2mE)^{-1/2}\mathbf{A}$ 与 $\mathbf{L}$ 构成李代数 ${\mathfrak{so}}(4) \cong {\mathfrak{so}}(3)\oplus{\mathfrak{so}}(3)$。
 4. **1.4** **[进阶]**  用定态 Hamilton–Jacobi 方程与分离变量法求解二维各向异性谐振子 $H = \frac{p_1^2 + p_2^2}{2m} + \frac{1}{2}m(\omega_1^2 q_1^2 + \omega_2^2 q_2^2)$（$\omega_1, \omega_2 > 0$）：求出特征函数 $W(q_1, q_2; E_1, E_2)$、作用量–角变量 $(I_1, I_2; \theta^1, \theta^2)$ 及作用量表示 $H(I_1, I_2)$；进一步判别轨道在位形平面内闭合（周期轨道）与稠密填充矩形区域（拟周期轨道）的充要条件。
 5. **1.5** **[挑战]**  考虑主转动惯量满足 $0 < I_1 < I_2 < I_3$ 的自由非对称刚体 Euler 方程 (1.18)。证明绕中间主轴的定轴旋转平衡点 $\Pi_* = (0, \ell, 0)$（$\ell > 0$）在非线性意义下是**Lyapunov 不稳定**的：在球面 $\norm{\Pi}^2 = \ell^2$ 与能量面 $2E = \ell^2/I_2$ 的交线上显式构造满足 (1.18) 的解析异宿轨线，证明对任意 $\delta > 0$ 均存在初值满足 $\norm{\Pi(0) - \Pi_*} < \delta$ 且在有限时刻 $t_0 > 0$ 达到 $\norm{\Pi(t_0) - \Pi_*} = \sqrt{2}\,\ell$（并给出翻转特征时间标度）。
-6. **1.6** **[编程]**  编写自包含 Python（NumPy）程序，研究含慢变频率 $\omega(t) = 1 + 0.5\sin(\varepsilon t)$ 的一维谐振子 $H(q, p, t) = \frac{1}{2}p^2 + \frac{1}{2}\omega(t)^2 q^2$。在相等力求值代价下（Störmer–Verlet 取 $h = 0.05$，RK4 取 $h = 0.20$），于多个慢调制尺度 $\varepsilon \in \{0.02, 0.01, 0.005\}$ 上积分长达两个完整慢周期 $T = 4\pi/\varepsilon$，数值比较两种格式对绝热不变量 $I(t) = E(t)/\omega(t)$ 的最大偏差与终端偏差，验证辛格式严格展现命题 1.15 预言的 $O(\varepsilon)$ 标度而 RK4 因数值耗散产生随 $T \propto \varepsilon^{-1}$ 增长的长期漂移。
+6. **1.6** **[编程]**  编写自包含 Python（NumPy）程序，研究含慢变频率 $\omega(t) = 1 + 0.5\sin(\varepsilon t)$ 的一维谐振子 $H(q, p, t) = \frac{1}{2}p^2 + \frac{1}{2}\omega(t)^2 q^2$。在近似相等的力求值代价下（复用 Verlet 末端力）（Störmer–Verlet 取 $h = 0.05$，RK4 取 $h = 0.20$），于多个慢调制尺度 $\varepsilon \in \{0.02, 0.01, 0.005\}$ 上积分长达两个完整慢周期 $T = 4\pi/\varepsilon$，数值比较两种格式对绝热不变量 $I(t) = E(t)/\omega(t)$ 的最大偏差与终端偏差，观察在此参数范围内辛格式的最大偏差是否近似符合命题 1.15 预言的 $O(\varepsilon)$ 标度，并考察 RK4 因数值耗散产生的随 $T \propto \varepsilon^{-1}$ 增长的长期漂移。

@@ -45,7 +45,7 @@
 
 ### 4.1.1 Carathéodory 外测度扩张定理
 
-直接在一整个 $\sigma$-代数上验证可数可加性较为困难；Carathéodory 的构造策略分为两步：先在全体幂集 $\mathcal{P}(X)$ 上定义只要求次可加的**外测度**，再用一条代数切分准则筛出使之严格可加的极大 $\sigma$-代数。
+直接在一整个 $\sigma$-代数上验证可数可加性较为困难；Carathéodory 的构造策略分为两步：先在全体幂集 $\mathcal{P}(X)$ 上定义只要求次可加的**外测度**，再用一条代数切分准则筛出使之严格可加的 $\sigma$-代数。
 
 > [!NOTE] 定义 4.3（外测度与 Carathéodory 可测性）
 > 称映射 $\mu^* : \mathcal{P}(X) \to [0, \infty]$ 为 $X$ 上的**外测度**（outer measure），若满足：
@@ -193,7 +193,7 @@ $$
 
 ### 4.2.1 可测函数与简单函数逼近
 
-设 $(X, \mathcal{F})$ 为可测空间。函数 $f : X \to [-\infty, \infty]$ 称为**$\mathcal{F}$-可测函数**，若对一切 $a \in \mathbb{R}$ 均有 $\{x \in X \mid f(x) > a\} \in \mathcal{F}$（等价地，对实值函数，任意 Borel 集原像皆属 $\mathcal{F}$）。可测函数类对逐点上下确界与上下极限封闭，实值可测函数还对四则运算（分母非零）及与 Borel 函数复合封闭——这也是它优于 Riemann 可积函数类的重要原因。
+设 $(X, \mathcal{F})$ 为可测空间。函数 $f : X \to [-\infty, \infty]$ 称为**$\mathcal{F}$-可测函数**，若对一切 $a \in \mathbb{R}$ 均有 $\{x \in X \mid f(x) > a\} \in \mathcal{F}$（等价地，对实值函数，任意 Borel 集原像皆属 $\mathcal{F}$）。可测函数列的逐点上、下确界与上、下极限仍可测，实值可测函数还对四则运算（分母非零）及与 Borel 函数复合封闭——这也是它优于 Riemann 可积函数类的重要原因。
 
 若可测函数仅取有限个非负实值，即 $\varphi = \sum_{k=1}^m c_k \mathbf{1}_{E_k}$（$c_k \ge 0,\; E_k \in \mathcal{F}$ 两两不交），称为**非负简单函数**。下面的二进水平集截断把任意非负可测函数纳入简单函数的单调阶梯之中。
 
@@ -330,7 +330,7 @@ $$
 
 ### 4.2.3 Littlewood 三原则：Egorov 与 Lusin 定理
 
-Littlewood 曾精辟总结测度论的几何直觉：在有限测度空间上，*几乎每个可测集近乎有限个区间之并，几乎每个可测函数近乎连续函数，几乎每个逐点收敛序列近乎一致收敛*。后两条分别对应下面的 Egorov 定理与 Lusin 定理。
+Littlewood 曾精辟总结测度论的几何直觉：对有限区间上的 Lebesgue 测度而言，*几乎每个可测集近乎有限个区间之并，几乎每个可测函数近乎连续函数，几乎每个逐点收敛序列近乎一致收敛*。后两条分别对应下面的 Lusin 定理与 Egorov 定理。
 
 > [!IMPORTANT] 定理 4.15（Egorov 定理）
 > 设 $(X, \mathcal{F}, \mu)$ 为**有限测度空间**（$\mu(X) < \infty$），实/复值可测函数列 $f_n \to f$ $\mu$-a.e.。则对任意 $\varepsilon > 0$，存在可测集 $E \in \mathcal{F}$ 满足 $\mu(X \setminus E) < \varepsilon$，使得 $f_n \to f$ 在 $E$ 上**一致收敛**。
@@ -487,7 +487,7 @@ Kolmogorov 扩张定理以 Polish 空间的拓扑完备性为支撑，奠定了�
 
 #### Python / NumPy / SciPy：胖 Cantor 集采样对照与 Fubini 奇异核
 
-下方代码执行两项实验：(1) 构造 $10$ 阶胖 Cantor 集，并列对比其上/下 Darboux 积分界与随机均匀采样的 Lebesgue 积分估计；(2) 用 `scipy.integrate.quad` 沿截断域 $[\varepsilon, 1] \times [0, 1]$ 数值验证 $f(x,y)=(x^2-y^2)/(x^2+y^2)^2$ 的两次累次积分如何分别逼近 $+\pi/4$ 与 $-\pi/4$，同时追踪绝对积分 $\iint_{[\varepsilon,1]^2} |f|$ 的对数发散。
+下方代码执行两项实验：(1) 构造胖 Cantor 集的第 $10$ 阶外逼近，比较其总长度与随机均匀采样的估计值；(2) 用 `scipy.integrate.quad` 分别在 $[\varepsilon, 1] \times [0, 1]$ 与 $[0,1]\times [\varepsilon, 1]$ 上截断外层积分， 数值验证 $f(x,y)=(x^2-y^2)/(x^2+y^2)^2$ 的两次累次积分如何分别逼近 $+\pi/4$ 与 $-\pi/4$，同时追踪绝对积分 $\iint_{[\varepsilon,1]^2} |f|$ 的对数发散。
 
 ```python
 import numpy as np
@@ -504,8 +504,7 @@ def demo_fat_cantor(steps: int = 10, n_samples: int = 200000) -> None:
             nxt.append((a, mid - 0.5 * cut))
             nxt.append((mid + 0.5 * cut, b))
         intervals = nxt
-    upper_sum = sum(b - a for a, b in intervals)
-    # 胖 Cantor 集内点为空, 故任意分划的下 Darboux 和恒为 0
+    stage_length = sum(b - a for a, b in intervals)
     rng = np.random.default_rng(42)
     xs = rng.random(n_samples)
     starts = np.array([a for a, _ in intervals])
@@ -513,10 +512,7 @@ def demo_fat_cantor(steps: int = 10, n_samples: int = 200000) -> None:
     idx = np.searchsorted(starts, xs, side="right") - 1
     inside = (idx >= 0) & (xs <= ends[np.clip(idx, 0, len(ends) - 1)])
     mc_est = float(np.mean(inside))
-    print(
-        f"Stage {steps}: upper={upper_sum:.6f}, "
-        f"lower=0.000000, MC={mc_est:.6f}"
-    )
+    print(f"Stage {steps}: length={stage_length:.6f}, MC={mc_est:.6f}")
 
 def demo_fubini_counterexample() -> None:
     def ker(x: float, y: float) -> float:
@@ -539,8 +535,8 @@ def demo_fubini_counterexample() -> None:
         )[0]
         i_abs, _ = integrate.quad(fabs_y, eps, 1.0, limit=100)
         print(
-            f"eps={eps:.0e}: dxdy={i_xy:+.6f}, "
-            f"dydx={i_yx:+.6f}, L1={i_abs:.4f}"
+            f"eps={eps:.0e}: y first={i_xy:+.6f}, "
+            f"x first={i_yx:+.6f}, L1={i_abs:.4f}"
         )
 
 if __name__ == "__main__":
@@ -548,7 +544,7 @@ if __name__ == "__main__":
     demo_fubini_counterexample()
 ```
 
-  **现象解读**：在 $10$ 阶胖 Cantor 集上，覆盖给出的上 Darboux 积分界为 $0.500488$、下 Darboux 和恒为 $0$（Riemann 积分上下界之差达 $1/2$），而 $2 \times 10^5$ 次独立均匀采样给出的 Lebesgue 积分估计为 $0.500715$，接近理论测度值 $1/2$。在 Fubini 反例中，随截断 $\varepsilon = 10^{-1}, 10^{-2}, 10^{-3}$ 递降，两次累次积分分别单调逼近 $+\pi/4 \approx 0.785398$（$\varepsilon = 10^{-3}$ 时为 $+0.784398$）与 $-\pi/4$（$-0.784398$），而绝对积分 $\iint_{[\varepsilon,1]^2} |f|$ 则按对数律 $0.9311 \to 3.0544 \to 5.3390$ 发散（每缩小 $10$ 倍增幅约 $\ln 10 \approx 2.30$），直观反映了 Tonelli 可积条件不成立的原因。
+  **现象解读**：第 $10$ 阶外逼近是有限个闭区间之并，其示性函数的 Riemann 积分为 $1/2+2^{-11}\approx 0.500488$，用 $2\times10^5$ 个均匀样本估计得 $0.500715$。随阶数趋于无穷，总长度降至 $1/2$，而极限集已无内点，故其示性函数的下 Darboux 和恒为 $0$。在 Fubini 反例中，随截断 $\varepsilon = 10^{-1}, 10^{-2}, 10^{-3}$ 递降，两次累次积分分别单调逼近 $+\pi/4 \approx 0.785398$（$\varepsilon = 10^{-3}$ 时为 $+0.784398$）与 $-\pi/4$（$-0.784398$），而绝对积分 $\iint_{[\varepsilon,1]^2} |f|$ 则按对数律 $0.9311 \to 3.0544 \to 5.3390$ 发散（每缩小 $10$ 倍增幅约 $\ln 10 \approx 2.30$），直观反映了 Fubini 的绝对可积条件不成立的原因。
 
 ——
 

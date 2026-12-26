@@ -30,7 +30,7 @@
   \[
     \left|e - \sum_{k=0}^n \frac{1}{k!}\right| = \frac{e^\xi}{(n + 1)!} < \frac{e^1}{(n + 1)!} < \frac{3}{(n + 1)!}.
   \]
-  查阶乘：$9! = 362880$，故 $\frac{3}{9!} \approx 8.27\times 10^{-6} > 10^{-6}$；$10! = 3628800$，故 $\frac{3}{10!} \approx 8.27\times 10^{-7} < 10^{-6}$。因此取 $n + 1 = 10$，即最小 $n = 9$。
+  由 $1<e^\xi<3$，八次及以下的误差都大于 $1/9!>10^{-6}$，九次的误差则小于 $3/10!<10^{-6}$。故最小的 $n$ 为 $9$。
 
   \textbf{(b) 重排交错调和级数}：将第 $k$ 组括号（$k = 1, 2, \dots$）内的前两项先合并：
   \[
@@ -104,7 +104,7 @@ def arctan_series(x, terms):
 for m in (10, 1000):
     pi_gl = 4.0 * arctan_series(1.0, m)
     print(f"GL ({m:4d} terms): err={abs(pi_gl - math.pi):.2e}")
-for m in (3, 10):
+for m in (10, 1000):
     pi_ma = 4.0 * (4.0 * arctan_series(1.0 / 5.0, m) - arctan_series(1.0 / 239.0, m))
     print(f"Machin ({m:2d} terms): err={abs(pi_ma - math.pi):.2e}")
 

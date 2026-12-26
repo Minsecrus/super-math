@@ -33,7 +33,7 @@
 >     预层（逆变集合值函子）$X : \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ 称为**可表的**，若存在对象 $A \in \mathcal{C}$ 及自然同构 $\alpha : H_A \cong X$。
 > 3. 两者可统一为**双变态射函子** $\operatorname{Hom}_{\mathcal{C}} : \mathcal{C}^{\mathrm{op}} \times \mathcal{C} \to \mathbf{Set}$，将 $(A, B)$ 映至 $\mathcal{C}(A, B)$，将态射对 $(f : A' \to A,\, g : B \to B')$ 映至前复合兼后复合映射 $p \mapsto g \circ p \circ f$。
 
-只有取值于 $\mathbf{Set}$ 的函子才能谈论“可表性”。直观上，协变可表函子刻画的是对象 $A$ 的**“映出（mapping out）”泛性质**（$A$ 如何看世界，常对应“自由构造”），而逆变可表函子刻画的是对象 $A$ 的**“映入（mapping in）”泛性质**（世界如何看 $A$，常对应“余自由”或“分类”构造）。
+本章讨论集合值函子的可表性。直观上，协变可表函子刻画的是对象 $A$ 的**“映出（mapping out）”泛性质**（$A$ 如何看世界，常对应“自由构造”），而逆变可表函子刻画的是对象 $A$ 的**“映入（mapping in）”泛性质**（世界如何看 $A$，常对应“余自由”或“分类”构造）。
 
 为了进一步把“没有元素的一般范畴”翻译成几何与代数直觉，我们采用**广义元素**视角：
 
@@ -57,7 +57,7 @@
 | $U_p : \mathbf{Grp} \to \mathbf{Set}$ | 协 | $\mathbb{Z}/p\mathbb{Z}$ | 群同态 $\mathbb{Z}/p\mathbb{Z} \to G$ 对应满足 $g^p = e$ 的元素 |
 | $U : \mathbf{CRing} \to \mathbf{Set}$ | 协 | $\mathbb{Z}[x]$ | 环同态 $\mathbb{Z}[x] \to R$ 由不定元 $x$ 的像决定 |
 | $(-)^\times : \mathbf{Ring} \to \mathbf{Set}$ | 协 | $\mathbb{Z}[x, x^{-1}]$ | 环同态将 $x$ 映到可逆元 $R^\times$ |
-| $\{(a,b)\in R^2 \mid a^2+b^2=1\}$ | 协 | $\mathbb{Z}[x,y]/(x^2+y^2-1)$ | 交换环 $R$ 中方程解即该商环的广义元素$^*$ |
+| $\{(a,b)\in R^2 \mid a^2+b^2=1\}$ | 协 | $\mathbb{Z}[x,y]/(x^2+y^2-1)$ | 方程的解对应从该商环到 $R$ 的环同态$^*$ |
 | $\operatorname{Ob}, \operatorname{Mor}, \operatorname{Iso} : \mathbf{Cat} \to \mathbf{Set}$ | 协 | $\mathbf{1}, \mathbf{2}, \mathbf{I}$ | 自由对象、行走箭头 $\mathbf{2}$、行走同构 $\mathbf{I}$ |
 | $\operatorname{Vert}, \operatorname{Edge} : \mathbf{Grph} \to \mathbf{Set}$ | 协 | $G_0, G_1$ | 用单点/单边图探测有向多重图顶点与边 |
 | $\operatorname{Bilin}(V, W; -)$ | 协 | $V \otimes_k W$ | 双线性映射 $V\times W \to U$ 即 $V\otimes_k W \to U$ |
@@ -227,7 +227,7 @@ $$
 
 可见映射 $f \mapsto H_f$ 正是双射 $\Phi$ 的逆映射 $\Psi$，故必为双射。 $\blacksquare$
 
-这一推论意味着：任何局部小范畴 $\mathcal{C}$ 都可以毫无信息损失地嵌入其预层范畴 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$，等价于由可表预层张成的满子范畴。这一性质在理论构造中意义重大——即使 $\mathcal{C}$ 本身缺乏极限、余极限或指数对象，预层范畴 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 却拥有完备、余完备乃至 Topos 的良好性质（第 5、11 章）。
+由米田嵌入，任意局部小范畴 $\mathcal{C}$ 都等价于预层范畴 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 中由可表预层组成的满子范畴。预层范畴中的小极限与小余极限均可逐点计算（第 5 章）。若 $\mathcal{C}$ 是小范畴，其预层范畴还是一个 Topos（第 11 章）。
 
 先回顾一个简短的通用引理：若 $J : \mathcal{A} \to \mathcal{B}$ 是全忠实函子，则 $f : A \to A'$ 是 $\mathcal{A}$ 中的同构当且仅当 $J(f)$ 是 $\mathcal{B}$ 中的同构，且 $J$ 诱导同构集之间的双射 $\operatorname{Iso}_{\mathcal{A}}(A, A') \cong \operatorname{Iso}_{\mathcal{B}}(J(A), J(A'))$（满性提供候选逆 $h : A' \to A$ 满足 $J(h) = J(f)^{-1}$，忠实性由 $J(h \circ f) = \mathrm{id}_{J(A)} = J(\mathrm{id}_A)$ 推出 $h \circ f = \mathrm{id}_A$，同理 $f \circ h = \mathrm{id}_{A'}$）。由此立即获得著名的**米田视角**（Yoneda perspective）：
 
@@ -242,7 +242,7 @@ $$
 
 **证明.** 前一半直接由推论 4.8 与全忠实函子反映同构的性质给出（亦可直接用 $\alpha_A(\mathrm{id}_A) : A \to A'$ 与 $\alpha^{-1}_{A'}(\mathrm{id}_{A'}) : A' \to A$ 显式验证互逆）。对于后一半，自然同构 $\beta^{-1} \circ \alpha : H_A \cong H_{A'}$ 通过全忠实的 $\mathbf{y}$ 唯一对应于同构 $f : A \cong A'$ 使 $H_f = \beta^{-1} \circ \alpha$，即 $\beta \circ H_f = \alpha$。 $\blacksquare$
 
-在哲学中，“不可分辨者同一律（identity of indiscernibles）”是一条公设；而在范畴论中，它是一条被严格证明的**定理**——一个对象在同构意义下完全由它与范畴中一切对象的交互网络所决定。由此也更能看清集合范畴的特殊性：在一般范畴里你必须收集*所有形状*的广义元素才能认出对象（例如在 $\mathbf{Grp}$ 中，知道 $H_A(1)$ 毫无用处，知道 $H_A(\mathbb{Z})$ 只知群的阶，知道 $H_A(\mathbb{Z}/p\mathbb{Z})$ 只知素数阶元个数）；唯独在 $\mathbf{Set}$ 中，单凭形状 $1$ 的广义元素 $H_A(1) \cong A$ 就足以唯一确定对象，这正是集合论“集合只由其元素决定”的范畴化身。
+在哲学中，“不可分辨者同一律（identity of indiscernibles）”是一条公设；而在范畴论中，它是一条被严格证明的**定理**——一个对象在同构意义下完全由它与范畴中一切对象的交互网络所决定。只看一种形状的广义元素，能认出对象吗？在 $\mathbf{Set}$ 中，$H_A(1) \cong A$，单点集就足够了。在 $\mathbf{Grp}$ 中，$H_A(1)$ 总是单点集，$H_A(\mathbb{Z})$ 虽能恢复底层集合，却看不出群乘法。米田引理的关键在于同时记录各种形状的广义元素及其在前复合下的变化。
 
 #### 例 4.10（张量积交换律的纯米田证明）
 

@@ -56,9 +56,9 @@
 \]
 故 $\mathrm{dc}(\perm_2) = 2$。
 
-对 $n = 3$，反设存在仿射映射 $L:\F^9\to M_3(\F)$ 满足 $\perm_3(X) = \det_3(L(X))$。取 $A = \begin{psmallmatrix}1&1&1\\1&1&1\\1&1&-2\end{psmallmatrix}$：直接展开得 $\perm_3(A) = 1\cdot 2 + 1\cdot 2 + (-2)\cdot 2 = 0$，且 $\frac{\partial\perm_3}{\partial x_{33}}(A) = \perm_2(J_2) = 2 \neq 0$（特征 $0$）。按定理~\ref{thm:ch20ac-mr} 的上界论证，因 $\det_3(L(A))=0$ 且 $\nabla\det_3(L(A))\neq 0$，必有 $\rank(L(A)) = 2$，故
+对 $n = 3$，反设存在仿射映射 $L:\F^9\to M_m(\F)$ 满足 $\perm_3(X) = \det_m(L(X))$。取 $A = \begin{psmallmatrix}1&1&1\\1&1&1\\1&1&-2\end{psmallmatrix}$：直接展开得 $\perm_3(A) = 1\cdot 2 + 1\cdot 2 + (-2)\cdot 2 = 0$，且 $\frac{\partial\perm_3}{\partial x_{33}}(A) = \perm_2(J_2) = 2 \neq 0$（特征 $0$）。按定理~\ref{thm:ch20ac-mr} 的上界论证，因 $\det_m(L(A))=0$ 且 $\nabla\det_m(L(A))\neq 0$，必有 $\rank(L(A)) = m-1$，故
 \[
-  \rank\bigl(\Hess\perm_3(A)\bigr) = \rank\bigl(\Hess\det_3(L(A))\bigr) \le 2\cdot 3 = 6.
+  \rank\bigl(\Hess\perm_3(A)\bigr) \le \rank\bigl(\Hess\det_m(L(A))\bigr) \le 2m.
 \]
 另一方面，计算 $9\times 9$ 矩阵 $H = \Hess\perm_3(A)$（按行主序索引 $(a,b)\in\{1,2,3\}^2$）：当 $a=c$ 或 $b=d$ 时为 $0$；当 $a,c,b,d\le 2$（$a\neq c, b\neq d$）时余下 $1\times 1$ 子阵即 $A_{33}=-2$；其余情形余下 $1\times 1$ 子阵为 $1$。设 $Hv = 0$，直接按定理~\ref{thm:ch20ac-mr} 证明核验：
 \begin{itemize}
@@ -67,51 +67,51 @@
   \item 对称地由 $(3,1), (3,2)$ 行得 $v_{13}+v_{23}=0$ 且 $v_{11}+v_{21}=v_{12}+v_{22}=0$；
   \item 对 $(a,b)\in\{1,2\}^2$，方程为 $-2v_{ab} + v_{33} - v_{a3} - v_{3b} = 0$。对 $b=1,2$ 求和得 $2(v_{33}-v_{a3}) = 0 \implies v_{13}=v_{23}=v_{33}$；结合 $v_{13}+v_{23}=0$ 得 $v_{33}=v_{13}=v_{23}=0$，对称地 $v_{31}=v_{32}=0$，代回即得 $v_{11}=v_{12}=v_{21}=v_{22}=0$。
 \end{itemize}
-故 $\rank(H) = 9 > 6$，矛盾。因此 $\mathrm{dc}(\perm_3) \ge \lceil 9/2\rceil = 5$，特别地不存在任何 $3\times 3$ 仿射投影。
+故 $\rank(H)=9\le 2m$，从而 $\mathrm{dc}(\perm_3)\ge\lceil 9/2\rceil=5$，特别地不存在 $3\times3$ 或 $4\times4$ 的仿射表示。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-4}]
-设算术电路 $\Phi$ 以规模 $s$ 计算 $f(x_1,\dots,x_n) = \sum_{i=1}^n x_i^d$（$\mathrm{char}(\F) = 0,\ d \ge 2$）。调用定理~\ref{thm:ch20ac-baur-strassen}，构造规模至多 $5s$ 的电路 $\Psi$ 同时计算全部一阶偏导 $\partial_{x_i} f = d x_i^{d-1}$（$i=1,\dots,n$）。因 $d\neq 0$，乘以常数 $d^{-1}$ 即同时输出 $g_i(x) \coloneqq x_i^{d-1}$（$i=1,\dots,n$），且乘法门总数 $M \le 5s$。
+设算术电路 $\Phi$ 以规模 $s$ 计算 $f(x_1,\dots,x_n) = \sum_{i=1}^n x_i^d$（$\mathrm{char}(\F) = 0,\ d \ge 2$）。调用定理~\ref{thm:ch20ac-baur-strassen}，构造规模至多 $5s$ 的电路 $\Psi$ 同时计算全部一阶偏导 $\partial_{x_i} f = d x_i^{d-1}$（$i=1,\dots,n$）。记 $g_i(x)=d x_i^{d-1}$，所得电路的乘法门总数 $M\le5s$。
 
-在代数闭包 $\overline{\F}^n$ 上考虑由 $g(x) = (x_1^{d-1},\dots,x_n^{d-1})$ 定义的参数化映射（或取图簇 $V \coloneqq \{(x_1,\dots,x_n, y_1,\dots,y_n) \mid y_i = g_i(x)\}$）。对于电路的每个乘法门 $u_j = v_j \cdot w_j$（$j=1,\dots,M$），引入辅助变元 $z_j$ 并施加二次多项式方程 $z_j - v_j w_j = 0$（而加法门只是线性替换，不提升代数次数）。因此映射 $g$ 的图像在消去 $z_j$ 后被界定为 $M$ 个二次超曲面的交集之线性投影，由 B\'ezout 定理知其像集（或图簇 $V$）的次数至多 $2^M$。
+在代数闭包 $\overline{\F}^n$ 上考虑图簇 $V\coloneqq\{(x,y)\mid y_i=g_i(x),\ 1\le i\le n\}$。对于电路的每个乘法门 $u_j = v_j \cdot w_j$（$j=1,\dots,M$），引入辅助变元 $z_j$ 并施加二次多项式方程 $z_j - v_j w_j = 0$（而加法门只是线性替换，不提升代数次数）。因此映射 $g$ 的图像在消去 $z_j$ 后被界定为 $M$ 个二次超曲面的交集之线性投影，由 B\'ezout 定理知图簇 $V$ 的次数至多 $2^M$。
 
-另一方面，直接计算映射 $g$ 的纤维/交点次数：在 $y$-空间取一条满足 $c_i \in \overline{\F}^\times$ 的泛型仿射直线 $y_i = t$ 或取 $n$ 个超平面交点——更直接地，将原电路输出 $y_i = x_i^{d-1}$ 与单条泛型线性约束 $\sum_{i=1}^n c_i y_i = 1$（再附加 $n-1$ 条泛型线性方程 $\sum_{i=1}^n a_{k,i} y_i = b_k$）或直接对图簇 $V$ 与 $n$ 个一般超平面 $y_i = \alpha_i$（$\alpha_i \in \overline{\F}^\times$）求交：方程组 $x_i^{d-1} = \alpha_i$（$i=1,\dots,n$）在特征 $0$ 的代数闭域 $\overline{\F}$ 中恰有 $(d-1)^n$ 个互异孤立解。因此图簇 $V$ 的次数 $\deg(V) \ge (d-1)^n$。联立上下界得
+另一方面，在输出坐标上施加 $n$ 条线性约束 $y_i=d\alpha_i$，其中 $\alpha_i\in\overline{\F}^\times$。每个方程 $x_i^{d-1}=\alpha_i$ 在特征 $0$ 下有 $d-1$ 个不同的根，故这个线性截面恰有 $(d-1)^n$ 个孤立点。于是
 \[
   (d - 1)^n \le \deg(V) \le 2^M \le 2^{5s}.
 \]
-两端取以 $2$ 为底的对数立得 $s \ge \frac{n}{5}\log_2(d - 1) = \Omega(n\log d)$。
+当 $d\ge3$ 时，取对数得 $s\ge\frac n5\log_2(d-1)=\Omega(n\log d)$。当 $d=2$ 时，输出依赖所有输入。删去无用门后电路连通，$2s$ 条边至少要连接 $n+s$ 个顶点，故 $s\ge n-1$。另因结果为二次，还需至少一个乘法门，故 $s=\Omega(n)$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-5}]
-设 $\underline{R}(s\odot\langle p, p, p\rangle) \le r$，即存在次数至多 $h$ 的形式退化逼近证明该直和张量可由 $r$ 个纯张量之和在 $\varepsilon^h$ 阶提取得到。对任意正整数 $N$，取 $N$ 次 Kronecker 张量幂，由直积分配律与 $\langle p, p, p\rangle^{\boxtimes N} \cong \langle p^N, p^N, p^N\rangle$ 得
+设 $\underline{R}(s\odot\langle p, p, p\rangle) \le r$，即存在形式退化逼近证明该直和张量可由 $r$ 个纯张量之和在 $\varepsilon^h$ 阶提取得到。对任意正整数 $N$，取 $N$ 次 Kronecker 张量幂，由直积分配律与 $\langle p, p, p\rangle^{\boxtimes N} \cong \langle p^N, p^N, p^N\rangle$ 得
 \[
   \underline{R}\bigl(s^N \odot \langle p^N, p^N, p^N\rangle\bigr) \le r^N,
 \]
-且其逼近误差阶不超过 $hN$。记 $T_N(\varepsilon) = \sum_{\alpha=1}^{r^N} u_\alpha(\varepsilon)\otimes v_\alpha(\varepsilon)\otimes w_\alpha(\varepsilon) = \varepsilon^{hN} S_N + O(\varepsilon^{hN+1})$（这里 $S_N = s^N \odot \langle p^N, p^N, p^N\rangle$）。把 $T_N(\varepsilon)$ 视作关于 $\varepsilon$ 的次数至多 $hN$（截断高次项或改用 $\deg\le D_N$ 插值；注意每个纯张量因子次数可经标准化限制为 $hN$，故整体次数至多 $3hN$）的多项式。在任意包含至少 $3hN+1$ 个互异点的域（若底域太小则作次数 $O(\log N)$ 的有限扩域，引入 $\poly(N)$ 倍标量乘法开销）上作 Lagrange 插值，将 $\varepsilon^{hN}$ 的系数表为至多 $3hN + 1$ 个具体赋值 $T_N(\varepsilon_t)$ 的线性组合，于是得到\textbf{普通张量秩}上界
+设相应的张量幂为 $T_N(\varepsilon)=\varepsilon^{hN}S_N+O(\varepsilon^{hN+1})$，其中 $S_N=s^N\odot\langle p^N,p^N,p^N\rangle$。展开得 $r^N$ 项，每项如 $u(\varepsilon)\otimes v(\varepsilon)\otimes w(\varepsilon)$。其 $\varepsilon^{hN}$ 次系数为 $\sum_{i+j+k=hN}u_i\otimes v_j\otimes w_k$，其中下标表示相应次数的系数。非负整数三元组共有 $P_N=\binom{hN+2}{2}$ 个，故普通秩满足
 \[
-  R\bigl(s^N \odot \langle p^N, p^N, p^N\rangle\bigr) \le C_0 N \cdot r^N
+  R\bigl(s^N \odot \langle p^N, p^N, p^N\rangle\bigr) \le P_N r^N.
 \]
-（其中 $C_0$ 仅依赖 $h$ 与底域扩张因子，与 $N$ 无关）。
+这里 $P_N=O(N^2)$，在有限域上也适用。
 
-现任取 $\varepsilon > 0$，由 $\omega$ 定义存在常数 $C_\varepsilon$ 使对一切正整数 $K$ 有 $R(\langle K, K, K\rangle) \le C_\varepsilon K^{\omega + \varepsilon}$。固定 $N$ 并取整数 $K \coloneqq \bigl\lceil (s^N / C_\varepsilon)^{1/(\omega+\varepsilon)}\bigr\rceil$（当 $N$ 足够大时 $K \ge 1$）。对大矩阵乘积 $\langle K p^N, K p^N, K p^N\rangle$ 按 $K\times K$ 个 $p^N\times p^N$ 子块分解：外层采用 $R(\langle K, K, K\rangle) \le C_\varepsilon K^{\omega+\varepsilon}$ 的分解算法，产生至多 $C_\varepsilon K^{\omega+\varepsilon}$ 个互相独立的 $\langle p^N, p^N, p^N\rangle$ 矩阵乘法子任务。将这些独立子任务每 $s^N$ 个打成一批，共需
+现任取 $0<\varepsilon<1$，由 $\omega$ 定义存在常数 $C_\varepsilon$ 使对一切正整数 $K$ 有 $R(\langle K, K, K\rangle) \le C_\varepsilon K^{\omega + \varepsilon}$。若 $s=1$，直接用 $p^{N\omega}\le R(S_N)\le P_N r^N$，开 $N$ 次方取极限即得结论。以下设 $s>1$，取整数 $K \coloneqq \bigl\lceil (s^N / C_\varepsilon)^{1/(\omega+\varepsilon)}\bigr\rceil$（当 $N$ 足够大时 $s^N\ge C_\varepsilon$）。对大矩阵乘积 $\langle K p^N, K p^N, K p^N\rangle$ 按 $K\times K$ 个 $p^N\times p^N$ 子块分解：外层采用 $R(\langle K, K, K\rangle) \le C_\varepsilon K^{\omega+\varepsilon}$ 的分解算法，产生至多 $C_\varepsilon K^{\omega+\varepsilon}$ 个互相独立的 $\langle p^N, p^N, p^N\rangle$ 矩阵乘法子任务。将这些独立子任务每 $s^N$ 个打成一批，共需
 \[
   B_N \coloneqq \left\lceil \frac{C_\varepsilon K^{\omega + \varepsilon}}{s^N} \right\rceil
   \le \left\lceil \frac{C_\varepsilon (2 (s^N/C_\varepsilon)^{1/(\omega+\varepsilon)})^{\omega+\varepsilon}}{s^N} \right\rceil
   \le 2^{\omega + \varepsilon} + 1
 \]
-批（注意到这是与 $N$ 无关的常数 $B \coloneqq 2^{\omega+\varepsilon}+1$）。每批消耗至多 $C_0 N r^N$ 次非交换乘法，故总普通秩满足
+批（注意到这是与 $N$ 无关的常数 $B \coloneqq 2^{\omega+\varepsilon}+1$）。每批消耗至多 $P_N r^N$ 次非交换乘法，故总普通秩满足
 \[
-  R\bigl(\langle K p^N, K p^N, K p^N\rangle\bigr) \le B C_0 N \cdot r^N.
+  R\bigl(\langle K p^N, K p^N, K p^N\rangle\bigr) \le B P_N \cdot r^N.
 \]
 另一方面，按定义 $R(\langle M, M, M\rangle) \ge \Omega(M^{\omega - \varepsilon})$ 对一切 $M$ 成立，取 $M = K p^N \ge C_\varepsilon^{-1/(\omega+\varepsilon)} s^{N/(\omega+\varepsilon)} p^N$，存在常数 $c_\varepsilon > 0$ 使
 \[
-  c_\varepsilon \bigl(s^{N/(\omega+\varepsilon)} p^N\bigr)^{\omega - \varepsilon} \le B C_0 N \cdot r^N.
+  c_\varepsilon \bigl(s^{N/(\omega+\varepsilon)} p^N\bigr)^{\omega - \varepsilon} \le B P_N \cdot r^N.
 \]
-两端开 $N$ 次方并令 $N \to \infty$（因 $(B C_0 N / c_\varepsilon)^{1/N} \to 1$），得
+两端开 $N$ 次方并令 $N \to \infty$（因 $(B P_N / c_\varepsilon)^{1/N} \to 1$），得
 \[
   s^{\frac{\omega - \varepsilon}{\omega + \varepsilon}} p^{\omega - \varepsilon} \le r.
 \]
-最后令 $\varepsilon \to 0^+$，即证 $s\cdot p^\omega \le r$，取对数等价于 $\omega \le \log_p(r/s)$。
+最后令 $\varepsilon \to 0^+$，即证 $s\cdot p^\omega \le r$。当 $p>1$ 时，取对数即得 $\omega \le \log_p(r/s)$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch20-6}]
@@ -142,7 +142,9 @@ def deriv(poly, var_idx):
     return out
 
 def spd_rank(polys, ell, nvars):
-    shifts = [tuple(int(j == i) for j in range(nvars)) for i in range(nvars)] if ell == 1 else [(0,)*nvars]
+    shifts = [(0,) * nvars]
+    if ell == 1:
+        shifts.extend(tuple(int(j == i) for j in range(nvars)) for i in range(nvars))
     cols, rows = {}, []
     for p in polys:
         for sh in shifts:
@@ -193,5 +195,5 @@ for n in (3, 4):
                     H_ex[a*n+b, c*n+d] = -2.0*math.factorial(n-3) if (a<n-1 and c<n-1 and b<n-1 and d<n-1) else float(math.factorial(n-2))
     print(f"(c) n={n}: max |H_fd - H_ex| = {np.max(np.abs(H_fd - H_ex)):.2e}, rank={np.linalg.matrix_rank(H_ex)}")
 \end{pythoncode}
-  \textbf{说明}：对于 $n=2$，$\det_2$ 与 $\perm_2$ 的全部 $(k,\ell)\in\{1,2\}\times\{0,1\}$ 移位偏导秩逐项相同（均为 $4, 10, 1, 4$，因二者仅差单列变号）；对于 $n=3$，二阶偏导空间维度均饱和为 $9$（所有线性元）与 $45$（所有二次单项式），区分力集中在 $(k,\ell)=(1,1)$（$65$ vs $77$）；第 (c) 问中心差分 Hessian 与解析公式在 $n=3, 4$ 处均高度吻合且精确满秩（$9$ 与 $16$）。
+  对于 $n=2$，$\det_2$ 与 $\perm_2$ 只差一个变元的符号，四个移位偏导秩同为 $4,14,1,5$。对于 $n=3$，两者的二阶偏导都张成全部 $9$ 维线性形式，再乘一次单项式得到全部 $45$ 维二次齐次多项式，故 $\mathrm{SPD}_{2,1}=9+45=54$。一阶偏导在允许至多一次移位时则分别得到 $74$ 与 $86$ 维。第 (c) 问的中心差分与解析 Hessian 一致到约 $10^{-7}$，解析矩阵的秩分别为 $9$ 与 $16$。
 \end{solution}

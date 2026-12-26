@@ -318,7 +318,7 @@ $$
   任给 $\varepsilon > 0$。先固定 $x \in K$：对每个 $y \in K$，开集 $U_y = \{t \in K \mid h_{x,y}(t) < f(t) + \varepsilon\}$ 包含 $y$。由 $K$ 紧致，取有限子覆盖 $U_{y_1}, \dots, U_{y_m}$，令 $u_x \coloneqq \min(h_{x,y_1}, \dots, h_{x,y_m}) \in \mathcal{B}$。则 $u_x(x) = f(x)$ 且全局满足 $u_x(t) < f(t) + \varepsilon$。现在令 $x$ 变动：开集 $V_x = \{t \in K \mid u_x(t) > f(t) - \varepsilon\}$ 包含 $x$。再由 $K$ 紧致，取有限子覆盖 $V_{x_1}, \dots, V_{x_r}$，令 $v \coloneqq \max(u_{x_1}, \dots, u_{x_r}) \in \mathcal{B}$。于是对一切 $t \in K$ 均有 $f(t) - \varepsilon < v(t) < f(t) + \varepsilon$，即 $\|v - f\|_\infty < \varepsilon$。因 $\mathcal{B}$ 闭，立得 $f \in \mathcal{B}$。 $\blacksquare$
 
 > [!WARNING] 复数版 Stone–Weierstrass 定理的自共轭条件与圆盘代数反例
-> 若将标量域换为 $\mathbb{C}$，仅要求 $\mathcal{A} \subseteq C(K, \mathbb{C})$ 含常函数且分离点**不足以**保证稠密，必须额外要求 $\mathcal{A}$ 对复共轭封闭（$f \in \mathcal{A} \Rightarrow \overline{f} \in \mathcal{A}$，此时拆分为实部与虚部即化归为实版定理）。
+> 若将标量域换为 $\mathbb{C}$，仅要求 $\mathcal{A} \subseteq C(K, \mathbb{C})$ 含常函数且分离点**不足以**保证稠密，若再假定 $\mathcal{A}$ 对复共轭封闭（$f \in \mathcal{A} \Rightarrow \overline{f} \in \mathcal{A}$），则将函数拆分为实部与虚部即可应用实版定理，得到稠密性。
 >
 >   **经典反例**：取 $K = \overline{\mathbb{D}} = \{z \in \mathbb{C} \mid |z| \le 1\}$，$\mathcal{A}$ 为所有复多项式 $p(z) = \sum_{k=0}^n c_k z^k$ 构成的代数。它显然含常函数且 $z$ 分离点，但连续函数 $f(z) = \bar{z}$ **无法被复多项式在 $\overline{\mathbb{D}}$ 上一致逼近**。事实上，对任意复多项式 $p(z)$，沿单位圆周的积分满足 $\oint_{|z|=1} p(z)\,\mathrm{d} z = 0$，然而 $\oint_{|z|=1} \bar{z}\,\mathrm{d} z = \int_0^{2\pi} e^{-i\theta} i e^{i\theta}\,\mathrm{d}\theta = 2\pi i$，故必然有 $\|p - \bar{z}\|_\infty \ge 1$（这一现象也是第 7 章全纯刚性与第 13 章 $C^*$-代数对合公理的起点）。
 
@@ -337,7 +337,7 @@ from math import comb
 def demo_equicontinuity_failure() -> None:
     x = np.linspace(0.0, 1.0, 4001)
     # 有界但非等度连续族: f_n(x) = sin(2^n * pi * x)
-    # 对任意 m < n, 选点使 2^m*x 为整数而 2^n*x 为半整数附近, 距离不趋于 0
+    # 对 m < n，取 x = 2**(-m-1)，第 m 项为 1，第 n 项为 0。
     funcs = [np.sin((2 ** n) * np.pi * x) for n in range(1, 8)]
     min_pair_dist = min(
         np.max(np.abs(funcs[i] - funcs[j]))
@@ -345,10 +345,10 @@ def demo_equicontinuity_failure() -> None:
         for j in range(i + 1, len(funcs))
     )
     print(f"Min pairwise sup-dist among sin(2^n pi x): {min_pair_dist:.4f}")
-    # 监测固定步长 delta=0.01 下的最大振幅 osc(f_n, delta)
+    # 在网格上遍历所有不超过 delta=0.01 的正步长。
     step = 40  # 对应 delta = 40 / 4000 = 0.01
     for n, f in enumerate(funcs, start=1):
-        mod_cont = np.max(np.abs(f[step:] - f[:-step]))
+        mod_cont = max(np.max(np.abs(f[j:] - f[:-j])) for j in range(1, step + 1))
         print(f"  n={n} (freq=2^{n}): modulus(delta=0.01) = {mod_cont:.4f}")
 
 def bernstein_approx(f, n: int, xs: np.ndarray) -> np.ndarray:
@@ -401,7 +401,7 @@ if __name__ == "__main__":
 > [!NOTE] 多维视角贯通：紧致性与完备性
 > - **范畴与代数视角（卷一第 6–8 章）**：Stone–Čech 紧化 $\beta \dashv U$ 是左伴随反射子，而 $\mathbf{cHaus} \simeq \mathbf{Set}^\beta$ 揭示了紧 Hausdorff 空间正是“为每个超滤子赋予唯一极限”的无穷元代数，Tychonoff 定理实质上就是代数范畴中遗忘函子创造乘积（RAPL）的直接体现。
 > - **拓扑与反例视角**：非可数乘积 $\{0,1\}^{[0,1]}$ 迫使我们从序列推广至网与滤子；复多项式无法逼近 $\bar{z}$ 准确指明了自共轭闭性在复分析与 $C^*$-代数中的核心地位。
-> - **分析工具视角**：Baire 纲定理把“稠密”强化为“残差集”，Arzelà–Ascoli 给出函数空间紧性的可检验判准（直接通向第 3 章 Schauder 不动点与第 15 章 Rellich–Kondrachov 紧嵌入），Stone–Weierstrass 则提供了从简单代数生成全连续函数空间的一般性稠密逼近工具。
+> - **分析工具视角**：Baire 纲定理保证完备度量空间中的残差集稠密，Arzelà–Ascoli 给出函数空间紧性的可检验判准（直接通向第 3 章 Schauder 不动点与第 15 章 Rellich–Kondrachov 紧嵌入），Stone–Weierstrass 则提供了从简单代数生成全连续函数空间的一般性稠密逼近工具。
 
 ## 本章习题
 

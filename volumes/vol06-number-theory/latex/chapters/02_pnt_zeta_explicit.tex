@@ -140,7 +140,7 @@
     -\frac{\zeta'(s)}{\zeta(s)} = \sum_{p} \frac{\ln p}{p^s - 1}
     = \Phi(s) + \sum_{p} \frac{\ln p}{p^s(p^s - 1)}.
   \]
-  右末项在 $\operatorname{Re} s > \frac{1}{2}$ 绝对一致收敛从而全纯；由卷三第~8.2 节 $\zeta(s)$ 解析延拓公式与定理~\ref{thm:ch8-zeta-nonvanishing}，$-\frac{\zeta'(s)}{\zeta(s)} - \frac{1}{s-1}$ 在 $\operatorname{Re} s \ge 1$ 上无极点，故 $\Phi(s) - \frac{1}{s-1}$ 解析延拓至包含 $\operatorname{Re} s \ge 1$ 的开邻域。另一方面，分部求和与换元 $x = e^t$ 给出 $\frac{\Phi(s)}{s} = \int_0^\infty \vartheta(e^t)e^{-st}\,\dd t$（$\operatorname{Re} s > 1$）。
+  右末项在每个闭半平面 $\operatorname{Re} s \ge \frac{1}{2}+\varepsilon$（$\varepsilon>0$）绝对一致收敛从而全纯；由卷三第~8.2 节 $\zeta(s)$ 解析延拓公式与定理~\ref{thm:ch8-zeta-nonvanishing}，$-\frac{\zeta'(s)}{\zeta(s)} - \frac{1}{s-1}$ 在 $\operatorname{Re} s \ge 1$ 上无极点，故 $\Phi(s) - \frac{1}{s-1}$ 解析延拓至包含 $\operatorname{Re} s \ge 1$ 的开邻域。另一方面，分部求和与换元 $x = e^t$ 给出 $\frac{\Phi(s)}{s} = \int_0^\infty \vartheta(e^t)e^{-st}\,\dd t$（$\operatorname{Re} s > 1$）。
 
   令 $f(t) \coloneqq \vartheta(e^t)e^{-t} - 1$。由例~\ref{ex:ch2-chebyshev-bounds} 知 $|f(t)| \le 4$ 有界，其 Laplace 变换 $g(z) = \frac{\Phi(z+1)}{z+1} - \frac{1}{z}$ 解析延拓至 $\operatorname{Re} z \ge 0$ 的开邻域。调用 (1) 立得 $\int_0^\infty (\vartheta(e^t)e^{-t}-1)\,\dd t = \int_1^\infty \frac{\vartheta(x) - x}{x^2}\,\dd x$ 收敛。反证 $\vartheta(x)\sim x$：若存在 $\alpha > 1$ 与任意大的 $x$ 使 $\vartheta(x) > \alpha x$，由 $\vartheta$ 单调递增知
   \[
@@ -227,7 +227,7 @@
     \ll x^{1 - c/\ln(T+2)}\sum_{|\operatorname{Im}\rho|\le T}\frac{1}{|\rho|}
     \ll x\exp\!\left(-\frac{c\ln x}{\ln(T+2)}\right)\ln^2 T.
   \]
-  平衡两误差项 $\frac{\ln x}{\ln T} = \ln T$，取 $\ln T = \sqrt{c\ln x}$ 即得 $\psi(x) = x + O(x e^{-c'\sqrt{\ln x}})$（再经命题~\ref{prop:ch2-equiv} 与分部求和转至 $\pi(x) - \operatorname{Li}(x)$）。另一方面，固定 $x > 1$ 令 $T \to \infty$ 并把围道向左推至 $\operatorname{Re} s \to -\infty$，留数定理依次拾取 $s=1$（留数 $x$）、全体非平凡零点 $\rho$（$-x^\rho/\rho$）、$s=0$（$-\zeta'(0)/\zeta(0) = -\ln(2\pi)$）以及负偶数平凡零点 $s=-2m$（$x^{-2m}/(2m)$），精确得出 von Mangoldt 显式公式。
+  平衡两误差项的指数 $\frac{c\ln x}{\ln T} \approx \ln T$，取 $\ln T = \sqrt{c\ln x}+o(1)$ 即得 $\psi(x) = x + O(x e^{-c'\sqrt{\ln x}})$（再经命题~\ref{prop:ch2-equiv} 与分部求和转至 $\pi(x) - \operatorname{Li}(x)$）。另一方面，固定 $x > 1$ 令 $T \to \infty$ 并把围道向左推至 $\operatorname{Re} s \to -\infty$，留数定理依次拾取 $s=1$（留数 $x$）、全体非平凡零点 $\rho$（$-x^\rho/\rho$）、$s=0$（$-\zeta'(0)/\zeta(0) = -\ln(2\pi)$）以及负偶数平凡零点 $s=-2m$（$x^{-2m}/(2m)$），精确得出 von Mangoldt 显式公式。
 \end{proof}
 
 \begin{proposition}[Mertens 第一、第二定理]\label{prop:ch2-mertens}
@@ -338,7 +338,7 @@
 
 \begin{pitfall}[素数分布与陶伯定理中的三类常见误区]
 \begin{enumerate}
-  \item \textbf{误以为 $\pi(x) < \operatorname{Li}(x)$ 永远成立}：虽在 $x \le 10^{19}$ 范围内数值计算几乎处处显示 $\pi(x) < \operatorname{Li}(x)$，但 Littlewood 定理证明差值 $\pi(x) - \operatorname{Li}(x)$ 会无穷多次变号，且每次振荡幅度达 $\Omega_\pm\bigl(\sqrt{x}\ln\ln\ln x / \ln x\bigr)$；首次反转发生于远超日常尺度的 Skewes 数之前。
+  \item \textbf{误以为 $\pi(x) < \operatorname{Li}(x)$ 永远成立}：本章采用从 $2$ 起积分的定义，已有 $\pi(2)=1>\operatorname{Li}(2)=0$。更重要的是，Littlewood 定理给出 $\pi(x) - \operatorname{Li}(x)=\Omega_\pm\bigl(\sqrt{x}\ln\ln\ln x / \ln x\bigr)$，即在两列趋于无穷的点上分别有正、负两种达到该量级的偏差，因而差值会无穷多次变号。
   \item \textbf{忽视 Perron 截断与实特征障碍}：在引理~\ref{lem:ch2-mellin-perron} 中，若直接取 $x\in\Z$ 处未平均的 $\psi(x)$ 会与左端 $\psi_0(x)$ 相差 $\frac{1}{2}\Lambda(x)$；在证明 $L(1,\chi)\neq 0$ 时，不能直接套用 $3+4\cos\theta+\cos 2\theta$（因实特征 $\chi^2=\chi_0$ 使 $L(s,\chi^2)$ 在 $s=1$ 也产生极点，极点总阶变为 $3+1=4$ 恰与零点抵消），必须另行使用 Landau 论证或类数公式。
   \item \textbf{误将 $\vartheta(x) \sim x$ 仅靠 $\int_1^\infty \frac{\vartheta(x)-x}{x^2}\,\dd x$ 收敛推出}：Newman 定理的尾部转化中“$\vartheta(x)$ 单调非降”不可或缺；若替换为一般振荡有界函数，反常积分收敛并不推出逐点趋零（如 $\sin(e^t)$）。
 \end{enumerate}

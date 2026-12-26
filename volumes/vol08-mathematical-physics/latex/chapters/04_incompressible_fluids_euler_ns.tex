@@ -40,7 +40,7 @@
     \end{equation}
     从而对任意使积分收敛的 Borel 函数 $\Phi$，\term{Casimir 不变量}（Casimir invariant）$\int_\Omega \Phi(\omega)\,\dd x$ 守恒；特别地，一切 $\|\omega(t)\|_{L^p}$（$1 \le p \le \infty$）与 \term{拟能}（enstrophy）$Z(t) \coloneqq \frac{1}{2}\int_\Omega |\omega(x, t)|^2\,\dd x$ 均守恒。
     \item \textbf{Kelvin 环量定理}：对任意光滑闭合曲线 $C_0 \subset \Omega$ 及其随流物质回路 $C(t) \coloneqq X_t(C_0)$，环量 $\Gamma(t) \coloneqq \oint_{C(t)} u(\cdot, t) \cdot \dd x$ 满足 $\frac{\dd}{\dd t}\Gamma(t) = 0$。
-    \item \textbf{Biot--Savart 卷积恢复}：设 $\Omega = \R^d$ 且 $\omega$ 适当衰减，记 $x^\perp \coloneqq (-x_2, x_1)$ 与 $\nabla^\perp \coloneqq (\partial_2, -\partial_1)$，则 $u = K_d * \omega$（带边界时相差调和势流 $\nabla\phi$）：
+    \item \textbf{Biot--Savart 卷积恢复}：设 $\Omega = \R^d$ 且 $u$ 在无穷远趋于零、$\omega$ 适当衰减，记 $x^\perp \coloneqq (-x_2, x_1)$ 与 $\nabla^\perp \coloneqq (\partial_2, -\partial_1)$，则 $u = K_d * \omega$（带边界时还须考虑无散无旋的修正场）：
     \begin{align}
       u(x, t) &= \frac{1}{4\pi}\int_{\R^3} \frac{\omega(y, t) \times (x - y)}{|x - y|^3}\,\dd y && (d = 3), \label{eq:ch4-bs-3d} \\
       u(x, t) &= \frac{1}{2\pi}\int_{\R^2} \frac{(x - y)^\perp}{|x - y|^2}\,\omega(y, t)\,\dd y = \nabla^\perp \psi && (d = 2), \label{eq:ch4-bs-2d}
@@ -187,7 +187,7 @@
 \end{proposition}
 
 \begin{example}[平板 Blasius 解、Falkner--Skan 族与边界层分离奇性]\label{ex:ch4-eg3}
-  考察定常外流 $U(x) = U_0 (x / L)^m$ 掠过半无限平板 $\{x > 0, y = 0\}$，取 $\delta(x) = \sqrt{\nu x / U(x)}$、$\eta = y / \delta(x)$ 与流函数 $\psi(x, y) = U(x)\delta(x) f(\eta)$。将 $u^{\mathrm{P}} = U f'$ 与 $v^{\mathrm{P}} = -\partial_x\psi$ 代入定常 Prandtl 方程，含 $\partial_x\eta$ 的项相消，化为 \term{Falkner--Skan 方程}（Falkner--Skan equation）：
+  考察定常外流 $U(x) = U_0 (x / L)^m$ 掠过半无限平板 $\{x > 0, y = 0\}$，取 $\delta(x) = \sqrt{\nu x / U(x)}$、$\eta = y / \delta(x)$ 与流函数 $\psi(x, y) = U(x)\delta(x) f(\eta)$。将 $u^{\mathrm{P}} = U f'$ 与 $\sqrt{\nu}\,v^{\mathrm{P}} = -\partial_x\psi$ 代入定常 Prandtl 方程，含 $\partial_x\eta$ 的项相消，化为 \term{Falkner--Skan 方程}（Falkner--Skan equation）：
   \[
     f''' + \frac{m + 1}{2} f f'' + m\bigl(1 - (f')^2\bigr) = 0, \qquad f(0) = f'(0) = 0, \quad f'(\infty) = 1.
   \]
@@ -253,7 +253,7 @@
   代入 $A_1, A_2$ 消去 $\eta_0$ 得 $\rho_1(\omega - k U_1)^2 + \rho_2(\omega - k U_2)^2 = k g(\rho_2 - \rho_1) + \sigma k^3$，求根即得~\eqref{eq:ch4-kh-disp}。当 $\rho_1 = \rho_2, g = \sigma = 0$ 且 $U_1 \neq U_2$ 时，振幅 $e^{-k^{1/2}}$ 的 $H^s$ 级微扰在任意短时间 $t > 0$ 内被因子 $e^{\frac{1}{2}|U_1 - U_2|kt}$ 放大至无穷大，证毕。
 \end{proof}
 
-表面张力 $\sigma > 0$（对 $k > k_c$）与粘性 $\nu > 0$（对 $k \gtrsim |U_1 - U_2| / \nu$）均提供紫外截断；而在纯无粘零表面张力极限下，即使实解析涡片也在有限时间内产生 Moore 曲率奇性并卷起。
+表面张力 $\sigma > 0$（对 $k > k_c$）与粘性 $\nu > 0$（对 $k \gtrsim |U_1 - U_2| / \nu$）均提供紫外截断；而在纯无粘零表面张力极限下，即使实解析涡片也可能在有限时间内产生 Moore 曲率奇性并卷起。
 
 % ============================================================================
 \section{湍流标度律与 Onsager 猜想凸积分}\label{sec:ch4-onsager}
@@ -262,11 +262,11 @@
 在极高雷诺数的三维充分发展湍流中，实验与数值共同揭示了 \term{异常耗散}（anomalous dissipation）：平均能量耗散率 $\varepsilon \coloneqq \nu \langle |\nabla u|^2 \rangle$ 在 $\nu \to 0^+$ 时趋于严格正的有限常数，能量由宏观注入尺度 $L$ 经非线性交互级串至 \term{Kolmogorov 耗散尺度}（Kolmogorov dissipation scale）$\eta \coloneqq (\nu^3 / \varepsilon)^{1/4}$ 后被粘性耗散。
 
 \begin{definition}[Kolmogorov K41 标度律与二维双级串]\label{def:ch4-k41}
-  在三维均匀各向同性湍流的 \term{惯性区}（inertial range）$\eta \ll r \ll L$ 内，K41 理论假设纵向速度增量 $\delta_r u_\parallel(x) \coloneqq \bigl(u(x + r) - u(x)\bigr) \cdot \hat{r}$（$\hat{r} \coloneqq r / |r|$）的统计仅由 $r$ 与 $\varepsilon$ 决定。量纲分析预言 $S_p(r) \coloneqq \langle (\delta_r u_\parallel)^p \rangle \sim (\varepsilon r)^{p/3}$；二阶结构函数 $S_{LL}(r) \sim (\varepsilon r)^{2/3}$ 经 Fourier 变换给出 \term{Kolmogorov $k^{-5/3}$ 能谱}：
+  在三维均匀各向同性湍流的 \term{惯性区}（inertial range）$\eta \ll r \ll L$ 内，K41 理论假设纵向速度增量 $\delta_r u_\parallel(x) \coloneqq \bigl(u(x + r) - u(x)\bigr) \cdot \hat{r}$（$\hat{r} \coloneqq r / |r|$）的统计仅由 $r$ 与 $\varepsilon$ 决定。量纲分析预言 $S_p(r) \coloneqq \langle |\delta_r u_\parallel|^p \rangle \sim (\varepsilon r)^{p/3}$；二阶结构函数 $S_{LL}(r) \sim (\varepsilon r)^{2/3}$ 经 Fourier 变换给出 \term{Kolmogorov $k^{-5/3}$ 能谱}：
   \begin{equation}\label{eq:ch4-k41-spectrum}
     E(k) = C_K \varepsilon^{2/3} k^{-5/3}, \qquad L^{-1} \ll k \ll \eta^{-1}.
   \end{equation}
-  在二维湍流中，因无粘流同时守恒 $E = \int_0^\infty E(k)\,\dd k$ 与 $Z = \int_0^\infty k^2 E(k)\,\dd k$，Fj\o rtoft 波数约束迫使系统出现 Kraichnan--Batchelor \term{双级串}（dual cascade）：在注入波数 $k_f$ 以下发生 \term{能量逆级串}（$E(k) \sim \varepsilon^{2/3} k^{-5/3}$），在 $k_f$ 以上发生由拟能耗散率 $\chi \coloneqq \nu\langle |\nabla\omega|^2 \rangle$ 主导的 \term{拟能正级串}（$E(k) \sim \chi^{2/3} k^{-3}$）。
+  在二维湍流中，因无粘流同时守恒 $E = \int_0^\infty E(k)\,\dd k$ 与 $Z = \int_0^\infty k^2 E(k)\,\dd k$，Fj\o rtoft 波数约束与尺度局部性等假设引出 Kraichnan--Batchelor \term{双级串}（dual cascade）：在注入波数 $k_f$ 以下发生 \term{能量逆级串}（$E(k) \sim \varepsilon^{2/3} k^{-5/3}$），在 $k_f$ 以上发生由拟能耗散率 $\chi \coloneqq \nu\langle |\nabla\omega|^2 \rangle$ 主导的 \term{拟能正级串}（$E(k) \sim \chi^{2/3} k^{-3}$）。
 \end{definition}
 
 虽然 K41 对高阶结构函数的预言存在间歇性偏离，但三阶纵向结构函数可由三维 Navier--Stokes 方程不借助任何封闭假设严格导出。
@@ -280,11 +280,11 @@
       \partial_t S_{LL} = \frac{4}{3}\partial_t E - 2\varepsilon_{LL}(r) + \frac{2\nu}{r^4}\partial_r\!\left(r^4 \partial_r S_{LL}\right) - \frac{1}{3 r^4}\partial_r\!\left(r^4 S_{LLL}\right),
     \end{equation}
     其中 $\varepsilon_{LL}(r) \coloneqq \hat{r}_i \hat{r}_j \varepsilon_{ij}(r) \to \frac{2}{3}\varepsilon$（$r \ll L$）。
-    \item \textbf{Kolmogorov $4/5$ 律}：统计定常状态下，对 $r \ll L$ 精确有
+    \item \textbf{Kolmogorov $4/5$ 律}：统计定常状态下精确有
     \begin{equation}\label{eq:ch4-k45}
-      S_{LLL}(r) = -\frac{4}{5}\varepsilon r + 6\nu \partial_r S_{LL}(r),
+      S_{LLL}(r) = -\frac{6}{r^4}\int_0^r s^4\varepsilon_{LL}(s)\,\dd s + 6\nu \partial_r S_{LL}(r),
     \end{equation}
-    因而在惯性区 $\eta \ll r \ll L$（先 $\nu \to 0^+$ 再 $r \to 0^+$）严格成立 $S_{LLL}(r) = -\frac{4}{5}\varepsilon r$。
+    因而在惯性区极限 $r/L\to0$、$\eta/r\to0$ 下，若 $\varepsilon_{LL}(s) = \frac23\varepsilon+o(\varepsilon)$ 在 $0\le s\le r$ 上一致成立且 $\nu\partial_r S_{LL}=o(\varepsilon r)$，则 $S_{LLL}(r) \sim -\frac{4}{5}\varepsilon r$。
   \end{enumerate}
 \end{theorem}
 
@@ -295,7 +295,7 @@
     C_{ij,k}(r) = A\delta_{ij}\hat{r}_k - \frac{r A' + 2A}{2}(\delta_{ik}\hat{r}_j + \delta_{jk}\hat{r}_i) + (r A' - A)\hat{r}_i\hat{r}_j\hat{r}_k.
   \]
   直接缩并得 $C_{ij,k}\hat{r}_i\hat{r}_j\hat{r}_k = -2A$、$S_{LLL} = 6 C_{ij,k}\hat{r}_i\hat{r}_j\hat{r}_k = -12 A$，并算得 $\hat{r}_i\hat{r}_j\partial_{r_k} C_{ik,j} = -\frac{1}{r^4}\partial_r(r^4 A)$ 与 $\hat{r}_i\hat{r}_j\Delta_r C_{ij} = \frac{1}{r^4}\partial_r(r^4\partial_r C_{LL})$。与 $\hat{r}_i\hat{r}_j$ 缩并得 $\partial_t C_{LL} = \frac{1}{6 r^4}\partial_r(r^4 S_{LLL}) + \frac{2\nu}{r^4}\partial_r(r^4\partial_r C_{LL}) + \varepsilon_{LL}$，代入 $C_{LL} = \frac{2}{3} E - \frac{1}{2} S_{LL}$ 即得~\eqref{eq:ch4-kh-eq}。
-  (3) 定常且 $r \ll L$ 时 $\varepsilon_{LL} \approx \frac{2}{3}\varepsilon$，~\eqref{eq:ch4-kh-eq} 化为 $\partial_r\bigl[r^4(2\nu\partial_r S_{LL} - \frac{1}{3} S_{LLL})\bigr] = \frac{4}{3}\varepsilon r^4$。由 $S_{LL}(0) = S_{LLL}(0) = 0$ 积分一次整理即得~\eqref{eq:ch4-k45}。在 $r \ll \eta$ 处由 Taylor 恒等式 $\varepsilon = 15\nu\langle(\partial_1 u_1)^2\rangle$ 得 $S_{LL} \approx \frac{\varepsilon}{15\nu} r^2$，使 $6\nu\partial_r S_{LL} \approx \frac{4}{5}\varepsilon r$ 精确抵消主项；在惯性区 $\eta \ll r \ll L$ 内粘性项 $\sim (\eta/r)^{4/3}\varepsilon r \to 0$，留下 $S_{LLL}(r) = -\frac{4}{5}\varepsilon r$。
+  (3) 定常时，~\eqref{eq:ch4-kh-eq} 化为 $\partial_r\bigl[r^4(2\nu\partial_r S_{LL} - \frac{1}{3} S_{LLL})\bigr] = 2\varepsilon_{LL}(r) r^4$。由 $S_{LL}(0) = S_{LLL}(0) = 0$ 积分一次整理即得~\eqref{eq:ch4-k45}。当 $r\ll L$ 时，积分项的主部为 $-\frac45\varepsilon r$。在 $r \ll \eta$ 处由 Taylor 恒等式 $\varepsilon = 15\nu\langle(\partial_1 u_1)^2\rangle$ 得 $S_{LL} \approx \frac{\varepsilon}{15\nu} r^2$，使 $6\nu\partial_r S_{LL} \approx \frac{4}{5}\varepsilon r$ 精确抵消主项；在惯性区 $\eta \ll r \ll L$ 内，按 K41 标度估计粘性项的量级为 $(\eta/r)^{4/3}\varepsilon r$，故可忽略。
 \end{proof}
 
 由 $4/5$ 律中 $|\delta_r u_\parallel| \sim (\varepsilon r)^{1/3}$ 的标度洞察，Onsager（1949）提出核心猜想：零粘性异常耗散可完全由低正则三维 Euler 弱解承载，能量守恒与否的精确 H\"older 阈值是 $\alpha = 1/3$。
@@ -313,7 +313,7 @@
   \begin{equation}\label{eq:ch4-cet-id}
     r_\ell(u, u)(x) = \int_{\R^3} \rho_\ell(y)\,\delta_y u(x) \otimes \delta_y u(x)\,\dd y - \bigl(u(x) - u_\ell(x)\bigr) \otimes \bigl(u(x) - u_\ell(x)\bigr).
   \end{equation}
-  由 $\|\delta_y u\|_{L^3} \le |y|^\alpha\|u\|_{B^\alpha_{3,\infty}}$ 与 Minkowski 不等式得 $\|u - u_\ell\|_{L^3} \le C \ell^\alpha\|u\|_{B^\alpha_{3,\infty}}$，进而 $\|r_\ell(u, u)\|_{L^{3/2}} \le C \ell^{2\alpha}\|u\|_{B^\alpha_{3,\infty}}^2$；又因 $\int \nabla\rho_\ell = 0$，有 $\nabla u_\ell(x) = \int \nabla\rho_\ell(y)\,\delta_y u(x)\,\dd y$，故 $\|\nabla u_\ell\|_{L^3} \le C \ell^{\alpha - 1}\|u\|_{B^\alpha_{3,\infty}}$。将两界经 H\"older 不等式（$\frac{2}{3} + \frac{1}{3} = 1$）代入~\eqref{eq:ch4-moll-energy}：
+  必要时先由嵌入降低指数，使 $1/3<\alpha<1$。由 $\|\delta_y u\|_{L^3} \le C|y|^\alpha\|u\|_{B^\alpha_{3,\infty}}$ 与 Minkowski 不等式得 $\|u - u_\ell\|_{L^3} \le C \ell^\alpha\|u\|_{B^\alpha_{3,\infty}}$，进而 $\|r_\ell(u, u)\|_{L^{3/2}} \le C \ell^{2\alpha}\|u\|_{B^\alpha_{3,\infty}}^2$；又因 $\int \nabla\rho_\ell = 0$，有 $\nabla u_\ell(x) = \int \nabla\rho_\ell(y)\,\delta_y u(x)\,\dd y$，故 $\|\nabla u_\ell\|_{L^3} \le C \ell^{\alpha - 1}\|u\|_{B^\alpha_{3,\infty}}$。将两界经 H\"older 不等式（$\frac{2}{3} + \frac{1}{3} = 1$）代入~\eqref{eq:ch4-moll-energy}：
   \[
     \left|\int_{t_1}^{t_2}\int_{\T^3} r_\ell(u, u) : \nabla u_\ell\,\dd x\,\dd t\right| \le C \ell^{3\alpha - 1}\int_{t_1}^{t_2}\|u(t)\|_{B^\alpha_{3,\infty}}^3\,\dd t.
   \]
@@ -334,7 +334,7 @@
 \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
   \item \textbf{高频基本构建块与几何相消}：采用频率 $\sim \lambda_{q+1}$、支集两两不相交的圆柱管状 \term{Mikado 流}（Mikado flows）$W_k(\lambda_{q+1}\Phi_q(x))$（早期方案使用 Beltrami 旋度特征波，$\Phi_q$ 为粗尺度逆流映射），避免多方向波包交叉残差；借几何引理将 $\mathrm{Id} - \delta_{q+1}^{-1}\mathring{R}_q$ 分解为秩一张量正和 $\sum_k a_k^2(\mathring{R}_q)\,k \otimes k$，使主振荡自交互低频平均抵消旧应力：$\PP_{\le \lambda_q}(w_{q+1} \otimes w_{q+1}) + \mathring{R}_q = c(x, t)\mathrm{Id}$。
   \item \textbf{逆散度增益与输运误差瓶颈}：新应力 $\mathring{R}_{q+1} = \mathcal{R}\bigl((\partial_t + u_q\cdot\nabla)w_{q+1} + (w_{q+1}\cdot\nabla)u_q + \text{高频残差}\bigr)$ 经逆散度算子 $\mathcal{R}$ 获得 $\lambda_{q+1}^{-1}$ 收益，但同时受粗尺度梯度 $\|\nabla u_q\|_{C^0} \lesssim \lambda_q \delta_q^{1/2}$ 带来的输运导数制约。
-  \item \textbf{粘合（gluing）步与 $1/3$ 阈值闭合}：在长度 $\tau_q \sim (\lambda_q \delta_q^{1/2})^{-1}$ 的互不相交短时间区间上用局部光滑 Euler 精确解粘合，将 $\mathring{R}_q$ 支集局部化于互不重叠的时间带，防止 Mikado 管道在剪切对流中碰撞。新误差满足 $\|\mathring{R}_{q+1}\|_{C^0} \lesssim \lambda_{q+1}^{-1}\lambda_q \delta_q^{1/2}\delta_{q+1}^{1/2} \ll \delta_{q+2}$，代入 $\delta_q = \lambda_q^{-2\beta}$ 与 $\lambda_{q+1} = \lambda_q^b$ 得 $\beta < \frac{1}{1 + 2b}$；令 $b \to 1^+$ 覆盖全部 $\beta < 1/3$。由此 $\sum_q \|w_{q+1}\|_{C^\gamma} \lesssim \sum_q \lambda_{q+1}^{\gamma - \beta} < \infty$（$\forall \gamma < \beta$），极限 $u \in C^\beta$ 满足 $\mathring{R}_q \to 0$，给出违反能量守恒的真弱解。
+  \item \textbf{粘合（gluing）步与 $1/3$ 阈值闭合}：在长度 $\tau_q \sim (\lambda_q \delta_q^{1/2})^{-1}$ 的互不相交短时间区间上用局部光滑 Euler 精确解粘合，将 $\mathring{R}_q$ 支集局部化于互不重叠的时间带，防止 Mikado 管道在剪切对流中碰撞。新误差满足 $\|\mathring{R}_{q+1}\|_{C^0} \lesssim \lambda_{q+1}^{-1}\lambda_q \delta_q^{1/2}\delta_{q+1}^{1/2} \ll \delta_{q+2}$，代入 $\delta_q = \lambda_q^{-2\beta}$ 与 $\lambda_{q+1} = \lambda_q^b$ 得 $\beta < \frac{1}{1 + 2b}$；令 $b \to 1^+$ 覆盖全部 $\beta < 1/3$。由此 $\sum_q \|w_{q+1}\|_{C^\gamma} \lesssim \sum_q \lambda_{q+1}^{\gamma - \beta} < \infty$（$\forall \gamma < \beta$），故迭代时取略高于目标指数的 $\beta<1/3$，即得所需正则性。由 $\mathring{R}_q\to 0$ 得到 Euler 弱解，选取递减能量轮廓即违反能量守恒。
 \end{enumerate}
 
 \begin{pitfall}[常见误区：维数混淆、奇异无粘极限与湍流标度的边界]
@@ -476,10 +476,10 @@ if __name__ == "__main__":
     （\textbf{Kelvin 环量定理、微分形式拉回与螺旋度守恒}）设 $(u, p)$ 为三维理想正压流体（$\frac{1}{\rho}\nabla p = \nabla h(\rho)$）的光滑解，流映射为 $X_t$。(1) 引入速度 $1$-形式 $\alpha_t \coloneqq \sum_{i=1}^3 u_i\,\dd x_i$，证明 Euler 方程等价于 $\partial_t \alpha_t + \mathcal{L}_u \alpha_t = \dd\!\left(\frac{1}{2}|u|^2 - h(\rho)\right)$，由此利用拉回公式 $\frac{\dd}{\dd t}(X_t^*\alpha_t) = X_t^*(\partial_t\alpha_t + \mathcal{L}_u\alpha_t)$ 证明 Kelvin 环量定理与 $2$-形式涡通量 $\beta_t \coloneqq \dd\alpha_t$ 的拉回不变性 $X_t^*\beta_t = \beta_0$；(2) 在不可压情形（$h = p$）下，若 $\omega$ 紧支于 $\R^3$，证明三维 \term{螺旋度}（helicity）$\mathcal{H}(t) \coloneqq \int_{\R^3} u \cdot \omega\,\dd x = \int_{\R^3}\alpha_t \wedge \dd\alpha_t$ 严格守恒。
 
   \item \label{ex:ch4-3}\med
-    （\textbf{二维环面 $\T^2$ 上 Arnold 截面曲率的显式推导}）在配归一化测度 $\dd\mu = (4\pi^2)^{-1}\dd x$ 的 $\T^2$ 上，沿用定理~\ref{thm:ch4-arnold} 的复化基 $e_k(x) = i\frac{k^\perp}{|k|}e^{i k \cdot x}$（$k \in \Z^2 \setminus \{0\}$）及实双线性配对 $(e_k, e_m) = \delta_{k+m, 0}$。(1) 显式计算 $[e_k, e_l]$、$B(e_k, e_l)$ 与联络 $\nabla_{e_k} e_l$；(2) 对单模正交对 $\xi_k = \frac{1}{\sqrt{2}}(e_k + e_{-k})$ 与 $\xi_l = \frac{1}{\sqrt{2}}(e_l + e_{-l})$（$k \neq \pm l$），逐项代入~\eqref{eq:ch4-arnold-curv} 证明式~\eqref{eq:ch4-t2-curv} 并确定 $K(\xi_k, \xi_l) = 0$ 的充要几何条件；(3) 推广至任意与 $\xi_k$ 正交的实无散场 $v = \sum_{m \neq \pm k} c_m e_m$（$c_{-m} = \overline{c_m}$），证明 $K(\xi_k, v) \le 0$ 恒成立。
+    （\textbf{二维环面 $\T^2$ 上 Arnold 截面曲率的显式推导}）在配归一化测度 $\dd\mu = (4\pi^2)^{-1}\dd x$ 的 $\T^2$ 上，沿用定理~\ref{thm:ch4-arnold} 的复化基 $e_k(x) = i\frac{k^\perp}{|k|}e^{i k \cdot x}$（$k \in \Z^2 \setminus \{0\}$）及实双线性配对 $(e_k, e_m) = \delta_{k+m, 0}$。(1) 显式计算 $[e_k, e_l]$、$B(e_k, e_l)$ 与联络 $\nabla_{e_k} e_l$；(2) 对单模正交对 $\xi_k = \frac{1}{\sqrt{2}}(e_k + e_{-k})$ 与 $\xi_l = \frac{1}{\sqrt{2}}(e_l + e_{-l})$（$k \neq \pm l$），逐项代入~\eqref{eq:ch4-arnold-curv} 证明式~\eqref{eq:ch4-t2-curv} 并确定 $K(\xi_k, \xi_l) = 0$ 的充要几何条件；(3) 推广至任意与 $\xi_k$ 正交的零均值实无散单位向量场 $v = \sum_{m \neq 0} c_m e_m$（$c_{-m} = \overline{c_m}$），证明 $K(\xi_k, v) \le 0$ 恒成立。
 
   \item \label{ex:ch4-4}\med
-    （\textbf{Constantin--E--Titi 交换子估计与临界指数 $\alpha = 1/3$ 能流分析}）设 $u$ 为 $\T^3$ 上不可压 Euler 方程弱解，$\rho_\ell(x) = \ell^{-3}\rho(x/\ell)$ 为标准光滑磨光核。(1) 验证交换子恒等式~\eqref{eq:ch4-cet-id}；(2) 当 $u \in L^3(0, T; C^\alpha(\T^3))$ 且 $\alpha > 1/3$ 时，显式写出 $\|r_\ell(u, u)\|_{L^{3/2}}$ 与 $\|\nabla u_\ell\|_{L^3}$ 的常数与指数界，证明对任意 $\phi \in C_c^\infty(0, T)$ 有 $\int_0^T \phi'(t)\|u(t)\|_{L^2}^2\,\dd t = 0$；(3) 对临界情形 $\alpha = 1/3$，证明在一致小振荡条件 $\lim_{|y|\to 0}|y|^{-1}\int_0^T \|u(\cdot - y, t) - u(\cdot, t)\|_{L^3}^3\,\dd t = 0$（如 $L^3(0, T; B^{1/3}_{3, c_0}(\T^3))$）下能量依然守恒，并阐明局部能流 $\Pi_\ell \coloneqq -\int_{\T^3} r_\ell(u, u) : \nabla u_\ell\,\dd x$ 与异常耗散率 $\varepsilon$ 的联系。
+    （\textbf{Constantin--E--Titi 交换子估计与临界指数 $\alpha = 1/3$ 能流分析}）设 $u$ 为 $\T^3$ 上不可压 Euler 方程弱解，$\rho_\ell(x) = \ell^{-3}\rho(x/\ell)$ 为标准光滑磨光核。(1) 验证交换子恒等式~\eqref{eq:ch4-cet-id}；(2) 当 $u \in L^3(0, T; C^\alpha(\T^3))$ 且 $\alpha > 1/3$ 时，显式写出 $\|r_\ell(u, u)\|_{L^{3/2}}$ 与 $\|\nabla u_\ell\|_{L^3}$ 的常数与指数界，证明对任意 $\phi \in C_c^\infty(0, T)$ 有 $\int_0^T \phi'(t)\|u(t)\|_{L^2}^2\,\dd t = 0$；(3) 对临界情形 $\alpha = 1/3$，证明在一致小振荡条件 $\lim_{|y|\to 0}|y|^{-1}\int_0^T \|u(\cdot - y, t) - u(\cdot, t)\|_{L^3}^3\,\dd t = 0$（如 $L^3(0, T; B^{1/3}_{3, c_0}(\T^3))$）下能量依然守恒，并阐明总能流 $\Pi_\ell \coloneqq -\int_{\T^3} r_\ell(u, u) : \nabla u_\ell\,\dd x$ 与异常耗散率 $\varepsilon$ 的联系。
 
   \item \label{ex:ch4-5}\hard
     （\textbf{上半平面 $\R^2_+$ 上 Kato 无粘极限边界层校正子与完整证明}）在 $\R^2_+ = \{(x_1, x_2) : x_2 > 0\}$ 上，设光滑衰减 Euler 解 $u^0 = \nabla^\perp\psi^0$ 满足 $\psi^0|_{x_2=0} = 0$，$u^\nu$ 为带无滑移条件的 Navier--Stokes 强解且 $\|u^\nu_0 - u^0_0\|_{L^2} \to 0$。取截断 $\varphi \in C_c^\infty([0, 1))$ 满足 $\varphi(0) = 1$、$\varphi'(0) = 0$，在 $\Gamma_\delta \coloneqq \{0 < x_2 < \delta\}$（$\delta \coloneqq c\nu$）上定义 $v^\nu \coloneqq \nabla^\perp\bigl(\varphi(x_2/\delta)\psi^0\bigr)$。(1) 验证 $\divv v^\nu = 0$、$\supp(v^\nu) \subset \overline{\Gamma_\delta}$ 与 $v^\nu|_{x_2=0} = u^0|_{x_2=0}$；(2) 推导 $v^\nu, \partial_t v^\nu, \nabla v^\nu$ 在 $L^2(\Gamma_\delta)$ 与 $L^\infty(\Gamma_\delta)$（含权 $x_2$）下关于 $\nu$ 的精确标度上界；(3) 结合一维 Hardy 不等式 $\int_0^\delta |f(x_2)/x_2|^2\,\dd x_2 \le 4\int_0^\delta |f'(x_2)|^2\,\dd x_2$（$f(0) = 0$）逐项估计测试场 $u^0 - v^\nu$ 产生的全部余项，完成定理~\ref{thm:ch4-kato} 充分性的完整证明。

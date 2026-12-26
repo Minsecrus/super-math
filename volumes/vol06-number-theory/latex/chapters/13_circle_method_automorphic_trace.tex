@@ -102,7 +102,7 @@
 \[
   \Delta_{h_j}\cdots\Delta_{h_1}(n^k) = x_1^k + \cdots + x_{2^{j-1}}^k - y_1^k - \cdots - y_{2^{j-1}}^k
 \]
-的解数计数。因左侧必含因子 $h_1\cdots h_j$ 且非零时右侧可由 $x_i, y_i$ 唯一确定，除数界 $\tau(m) \ll_\varepsilon m^\varepsilon$ 表明每组非零右侧值仅对应 $O_\varepsilon(P^\varepsilon)$ 组 $(h_1,\dots,h_j, n)$（给定 $h_1,\dots,h_j$ 时 $n$ 作为 $k-j$ 次多项式根至多有 $k$ 个），从而次项贡献为 $O(P^{2^j-j-1}\cdot P^{2^j + \varepsilon}) = O(P^{2^{j+1}-(j+1)+\varepsilon})$。归纳完成（$k=2$ 的初等直接证明见习题~\ref{ex:ch13-5}）。
+的解数计数。因左侧必含因子 $h_1\cdots h_j$ 且在 $I(\mathbf h)$ 上非零（所有步长非零，差分各顶点为正，而 $x^k$ 的 $j$ 阶导数在正轴上严格为正）。右侧由 $x_i, y_i$ 唯一确定，除数界 $\tau(m) \ll_\varepsilon m^\varepsilon$ 表明每组非零右侧值仅对应 $O_\varepsilon(P^\varepsilon)$ 组 $(h_1,\dots,h_j, n)$（给定 $h_1,\dots,h_j$ 时 $n$ 作为 $k-j$ 次多项式根至多有 $k$ 个），从而次项贡献为 $O(P^{2^j-j-1}\cdot P^{2^j + \varepsilon}) = O(P^{2^{j+1}-(j+1)+\varepsilon})$。归纳完成（$k=2$ 的初等直接证明见习题~\ref{ex:ch13-5}）。
 \end{proof}
 
 主弧上的核心机制是将完整指数和分离出局部算术因子（Gauss/Ramanujan 和）与连续振荡积分（奇异积分），从而显现解析数论版本的“局部--整体原理”。
@@ -176,7 +176,7 @@
 \end{align*}
 只要取 $\varepsilon$ 充分小即可保证 $\delta_1 > 0$，即次弧贡献为 $O(N^{s/k - 1 - \delta_1/k})$。
 
-\emph{步骤 2（主弧渐近）}：设 $\alpha = a/q + \beta \in \mathfrak{M}(q, a)$（$q \le P^\nu$, $|\beta| \le P^{\nu - k}$）。将 $n = mq + r$ 按模 $q$ 剩余类分组并作 Abel 分部求和，将离散求和替换为连续振荡积分 $v(\beta) \coloneqq \int_0^P e(\beta x^k)\,\dd x$：
+\emph{步骤 2（主弧渐近）}：设 $\alpha = a/q + \beta \in \mathfrak{M}(q, a)$（$q \le P^\nu$, $|\beta| \le P^{\nu - k}$）。将 $n = mq + r$ 按模 $q$ 剩余类分组并作 Abel 分部求和，将离散求和替换为连续振荡积分 $v(\beta) \coloneqq \int_0^{N^{1/k}} e(\beta x^k)\,\dd x$（用 $N^{1/k}$ 替换 $P$ 所增误差不超过 $1$）：
 \[
   S_k\!\left(\frac{a}{q} + \beta\right)
   = \frac{S(q,a)}{q} v(\beta) + O\bigl(q(1 + P^k|\beta|)\bigr)
@@ -184,7 +184,11 @@
 \]
 由于主弧总测度 $\operatorname{meas}(\mathfrak{M}) \ll Q^2 \Delta_Q = P^{3\nu - k}$，在 $\mathfrak{M}(q, a)$ 上将 $S_k(\alpha)^s$ 替换为 $(q^{-1}S(q,a)v(\beta))^s$ 引入的总误差不超过 $O(P^{s-1+2\nu} \cdot P^{3\nu-k}) = O(P^{s-k-(1-5\nu)})$，因 $\nu < 1/5$ 严格低于主项。
 
-\emph{步骤 3（尾项补全）}：在剩余主项中对 $\beta$ 做换元 $\gamma = N\beta$，注意到 $|v(\beta)| \ll \min(P, |\beta|^{-1/k})$，将有限积分 $|\beta| \le P^{\nu-k}$ 延拓至 $(-\infty, \infty)$ 的截断误差为 $O(P^{s-k-\nu(s/k-1)})$，而延拓后的积分恰等于 $N^{s/k - 1}\mathfrak{I}_{s,k}$；再将 $q \le P^\nu$ 延拓至全体 $q \ge 1$，结合命题~\ref{prop:ch13-singular-series} 中 $A_{s,k}(q; N)$ 的幂次衰减，截断误差同为 $O(P^{s-k-\delta_2})$。最后，因 $s \ge 2^k + 1$ 足以保证对每个素数 $p$ 存在模 $p^\ell$ 的非奇异解（利用 Cauchy--Davenport 与 Hensel 提升，见第~1 章），故 $\chi_p(N) > 0$ 且乘积尾项收敛，从而 $\mathfrak{S}_{s,k}(N) \ge c_{s,k} > 0$。合并即证 \eqref{eq:ch13-waring}。
+\emph{步骤 3（尾项补全）}：在剩余主项中对 $\beta$ 做换元 $\gamma = N\beta$，注意到 $|v(\beta)| \ll \min(P, |\beta|^{-1/k})$，将有限积分 $|\beta| \le P^{\nu-k}$ 延拓至 $(-\infty, \infty)$ 的截断误差为 $O(P^{s-k-\nu(s/k-1)})$，而延拓后的积分恰等于 $N^{s/k - 1}\mathfrak{I}_{s,k}$；再将 $q \le P^\nu$ 延拓至全体 $q \ge 1$，结合命题~\ref{prop:ch13-singular-series} 中 $A_{s,k}(q; N)$ 的幂次衰减，截断误差同为 $O(P^{s-k-\delta_2})$。合并即证 \eqref{eq:ch13-waring}。
+
+\emph{步骤 4（局部密度的一致下界）}：设 $a=v_p(k)$。若 $a=0$，先指定一个坐标为 $1$，其余坐标模 $p$ 的 $k$ 次幂可取 $1+(p-1)/\gcd(k,p-1)$ 个值。由 Cauchy--Davenport 定理，其和遍历 $\F_p$，再由 Hensel 引理提升指定坐标。若 $a>0$，取 $b=a+1$（$p$ 奇）或 $b=a+2$（$p=2$）。由主单位群结构，$1+p^b\Z_p$ 中每个数都是单位的 $k$ 次幂。奇素数时 $p^b\le k^2\le2^k+1$，$p=2$ 且 $k\ge4$ 时 $2^b\le4k\le 2^k+1$。于是模 $p^b$ 可用 $1$ 至 $p^b$ 个 $1$ 加若干 $0$ 表出 $N$；例外的 $(p,k)=(2,2)$ 也可用一至四个 $1$ 和至多一个 $2^2$ 表出模 $8$ 的任意剩余类。
+
+取 $a=0$ 时 $b=1$。在以上各情形中，保留一个取值为 $1$ 的坐标待定，其余 $s-1$ 个坐标可在各自模 $p^b$ 的剩余类内自由提升，最后总能解出待定坐标。因此 $\chi_p(N)\ge p^{-b(s-1)}$。由命题~\ref{prop:ch13-singular-series} 的一致绝对收敛估计，大素数对应的乘积尾项一致趋于 $1$。结合有限个小素数的下界，即得 $\mathfrak S_{s,k}(N)\ge c_{s,k}>0$。
 \end{proof}
 
 当权重从多项式序列换成素数序列 $\Lambda(n)$ 时，Weyl 微分不再直接适用，但 Vaughan 组合恒等式（与第~12 章筛法中的 I 型与 II 型双线性指数和框架一脉相承）为素数指数和提供了次弧上的对数幂次节余。
@@ -227,7 +231,7 @@
 取截断参数 $U = V \coloneqq N^{2/5}$ 并应用 \term{Vaughan 恒等式}：将 $-\frac{\zeta'}{\zeta}(s) = F(s) - \zeta(s)F(s)G(s) - \zeta'(s)G(s) + (1-\zeta(s)G(s))(-\frac{\zeta'}{\zeta}(s) - F(s))$（其中 $F(s) = \sum_{n\le U}\Lambda(n)n^{-s}$，$G(s)=\sum_{n\le V}\mu(n)n^{-s}$）逐项比对 Dirichlet 系数，将 $\sum_{n\le N}\Lambda(n)e(\alpha n)$ 拆为三部分：
 \begin{itemize}[leftmargin=1.6em]
   \item 截断余项 $O(U\ln N)$；
-  \item \textbf{I 型和}：形如 $\sum_{d \le UV} a_d \sum_{m \le N/d} (\ln m)^j e(\alpha dm)$（$j\in\{0,1\}$，利用 $\sum_{b\mid d}\Lambda(b) = \ln d$ 得 $|a_d| \le \ln d$）。内层几何级数由 $\min(N/d, (2\|\alpha d\|)^{-1})$ 控制，按每段长 $q$ 分块求和得 $O\bigl((N q^{-1} + UV + q)(\ln N)^3\bigr)$；
+  \item \textbf{I 型和}：形如 $\sum_{d \le UV} a_d \sum_{m \le N/d} (\ln m)^j e(\alpha dm)$（$j\in\{0,1\}$，$j=0$ 时由 $\sum_{b\mid d}\Lambda(b)=\ln d$ 得 $|a_d|\le\ln d$，$j=1$ 时 $|a_d|\le1$）。内层和经分部求和由 $O((\ln N)^j\min(N/d,(2\|\alpha d\|)^{-1}))$ 控制，按每段长 $q$ 分块求和得 $O\bigl((N q^{-1} + UV + q)(\ln N)^3\bigr)$；
   \item \textbf{II 型双线性指数和}：形如 $\sum_{U < m \le N/V} \sum_{V < n \le N/m} b_m c_n e(\alpha mn)$（$|b_m| \le \ln m$，$|c_n| \le \tau(n)$）。将 $m$ 按二进区间 $M < m \le 2M$ 剖分并应用 Cauchy--Schwarz 消去 $b_m$：
   \[
     \Bigl|\sum_{M<m\le 2M} b_m \sum_{n} c_n e(\alpha mn)\Bigr|^2
@@ -242,7 +246,7 @@
 
 \begin{remark}[完全三素数定理、$\delta$-方法与高维代数簇有理点]\label{rem:ch13-delta-birch}
 (1) \textbf{完全三素数定理}：定理~\ref{thm:ch13-vinogradov} 因依赖非有效的 Siegel 零点界而仅对充分大奇数有效；通过显式验证 Dirichlet $L$-函数在有限高度内的广义 Riemann 猜想、优化平滑核函数与大筛法次弧界，Helfgott（2013）将有效下界压至 $N \ge 10^{27}$，配合 $8.875\times 10^{30}$ 以内的有限计算核验，彻底确立了一切奇数 $N \ge 7$ 皆为三素数之和。
-(2) \textbf{$\delta$-方法与 Birch 定理}：经典圆法在变量数 $s$ 偏小时（如三元、四元二次型）主次弧硬截断会损失 Kloosterman 和之间的相消；Duke--Friedlander--Iwaniec 与 Heath-Brown 的 \term{$\delta$-方法} 用光滑截断与 Ramanujan/Kloosterman 调和展开替代圆周积分 \eqref{eq:ch13-ortho}，将二次型计数自然接入第~\ref{sec:ch13-trace} 节的自守谱论。另一方向上，\textbf{Birch 定理}将高维圆法推广至 $\Q$ 上 $r$ 个 $d$ 次齐次多项式定义的完全交簇 $V \subset \PP^{n-1}$：只要奇异轨迹余维数满足 $(n - 1) - \dim V_{\mathrm{sing}} > r(r+1)(d-1)2^{d-1}$，有理点计数同样满足局部--整体渐近公式 $\mathfrak{I}_V \prod_p \sigma_p(V)\cdot B^{n - rd}$。
+(2) \textbf{$\delta$-方法与 Birch 定理}：经典圆法在变量数 $s$ 偏小时（如三元、四元二次型）主次弧硬截断会损失 Kloosterman 和之间的相消；Duke--Friedlander--Iwaniec 与 Heath-Brown 的 \term{$\delta$-方法} 用光滑截断与 Ramanujan/Kloosterman 调和展开替代圆周积分 \eqref{eq:ch13-ortho}，将二次型计数自然接入第~\ref{sec:ch13-trace} 节的自守谱论。另一方向上，\textbf{Birch 定理}将高维圆法推广至 $\Q$ 上 $r$ 个 $d$ 次齐次多项式定义的完全交簇 $V \subset \PP^{n-1}$：令 $V^*$ 为仿射空间 $\mathbb A^n$ 中 Jacobian 矩阵秩小于 $r$ 的点集（无需满足原方程）。当 $n-\dim V^*>r(r+1)(d-1)2^{d-1}$ 时，固定盒子放大 $B$ 倍后的整数解计数为 $\mathfrak I_V\prod_p\sigma_p(V)\cdot B^{n-rd}+o(B^{n-rd})$。
 \end{remark}
 
 % ----------------------------------------------------------------------------
@@ -266,7 +270,7 @@
 \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
   \item \textbf{自守不变性}：对一切 $\gamma \in \Gamma$ 与 $z \in \mathbb{H}$ 有 $f(\gamma z) = f(z)$；
   \item \textbf{特征函数方程}：存在 $\lambda \in \C$ 使 $\Delta f = \lambda f$；
-  \item \textbf{尖点温和增长}：对 $\Gamma$ 的每个尖点 $\fa$（取缩放矩阵 $\sigma_{\fa} \in \SL_2(\R)$ 使 $\sigma_{\fa}\infty = \fa$），存在 $C > 0$ 使 $f(\sigma_{\fa} z) = O(y^C)$（$y \to \infty$）。
+  \item \textbf{尖点温和增长}：对 $\Gamma$ 的每个尖点 $\fa$（取缩放矩阵 $\sigma_{\fa} \in \SL_2(\R)$ 使 $\sigma_{\fa}\infty = \fa$ 且共轭后的尖点稳定子以 $z\mapsto z+1$ 为平移生成元），存在 $C > 0$ 使 $f(\sigma_{\fa} z) = O(y^C)$（$y \to \infty$）。
 \end{enumerate}
 若进一步在每个尖点处零次 Fourier 系数恒为零，即 $\int_0^1 f(\sigma_{\fa}(x+iy))\,\dd x = 0$（$\forall y > 0$），则称 $f$ 为 \term{Maass 尖点波}（Maass cusp form）。
 \end{definition}
@@ -274,7 +278,7 @@
 \begin{proposition}[Whittaker--Fourier 展开与 Hecke 特征值]\label{prop:ch13-whittaker-hecke}
 设 $f$ 为 $\SL_2(\Z)$ 上的非零 Maass 尖点波，特征值 $\lambda = \frac{1}{4} + r^2$。则：
 \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-  \item $f$ 具有绝对一致收敛的 \term{Whittaker--Fourier 展开}
+  \item $f$ 具有在每个区域 $y\ge y_0>0$ 上绝对一致收敛的 \term{Whittaker--Fourier 展开}
   \begin{equation}\label{eq:ch13-maass-fourier}
     f(x + iy) = \sum_{n \neq 0} \rho(n)\,\sqrt{y}\, K_{ir}(2\pi |n| y)\, e(nx),
   \end{equation}
@@ -297,7 +301,7 @@
 \]
 令 $a_n(y) = \sqrt{y}\, w(2\pi |n| y)$（置 $t = 2\pi|n|y$），化为标准修正 Bessel 方程 $t^2 w'' + t w' - (t^2 + (ir)^2)w = 0$。其二维解空间由指数增长解 $I_{ir}(t) \sim \frac{e^t}{\sqrt{2\pi t}}$ 与指数衰减解 $K_{ir}(t) \sim \sqrt{\frac{\pi}{2t}}e^{-t}$ 张成；由温和增长条件 $f(z) = O(y^C)$ 唯一排除 $I_{ir}(t)$，故 $a_n(y) = \rho(n)\sqrt{y}\,K_{ir}(2\pi|n|y)$。
 
-(2) $T_n$ 与 $\Delta$ 可交换因每个 $\begin{pmatrix}a & b\\0 & d\end{pmatrix} \in \GL_2^+(\R)$ 均保持 $\Delta$ 不变；利用双陪集分解 $\SL_2(\Z)\begin{pmatrix}n & 0\\ 0 & 1\end{pmatrix}\SL_2(\Z)$ 的标准组合计算（同第~3 章全纯 Hecke 算子）即得 $T_m T_n = \sum_{d\mid(m,n)} T_{mn/d^2}$ 与自伴性。将 $T_n$ 作用于 \eqref{eq:ch13-maass-fourier} 并利用内层和 $\sum_{b=0}^{d-1} e(kb/d) = d\cdot \mathbf{1}_{d\mid k}$ 比较 $e(mx)$ 系数，立即给出 $\lambda_f(n)\rho(m) = \sum_{d\mid(m,n)} \rho(mn/d^2)$；取 $m=1$ 得 $\rho(n) = \rho(1)\lambda_f(n)$（且若 $\rho(1)=0$ 则全部 $\rho(n)=0$，与非零矛盾）。
+(2) $T_n$ 与 $\Delta$ 可交换因每个 $\begin{pmatrix}a & b\\0 & d\end{pmatrix} \in \GL_2^+(\R)$ 均保持 $\Delta$ 不变；利用行列式为 $n$ 的全体整数矩阵按 $\SL_2(\Z)$ 左作用的轨道分解作标准组合计算（同第~3 章全纯 Hecke 算子）即得 $T_m T_n = \sum_{d\mid(m,n)} T_{mn/d^2}$ 与自伴性。将 $T_n$ 作用于 \eqref{eq:ch13-maass-fourier} 并利用内层和 $\sum_{b=0}^{d-1} e(kb/d) = d\cdot \mathbf{1}_{d\mid k}$ 比较 $e(mx)$ 系数，立即给出 $\lambda_f(n)\rho(m) = \sum_{d\mid(m,n)} \rho(mn/d^2)$；取 $m=1$ 得 $\rho(n) = \rho(1)\lambda_f(n)$（且若 $\rho(1)=0$ 则全部 $\rho(n)=0$，与非零矛盾）。
 \end{proof}
 
 除离散尖点波外，非紧商 $\SL_2(\Z)\backslash\mathbb{H}$ 的尖点方向还孕育了由非全纯 Eisenstein 级数生成的连续谱。
@@ -349,7 +353,7 @@
   L^2(\SL_2(\Z)\backslash\mathbb{H})
   = \C\cdot 1 \;\oplus\; L^2_{\mathrm{cusp}}(\SL_2(\Z)\backslash\mathbb{H}) \;\oplus\; L^2_{\mathrm{cont}}(\SL_2(\Z)\backslash\mathbb{H}),
 \end{equation}
-其中常数空间对应特征值 $\lambda_0 = 0$，尖点空间 $L^2_{\mathrm{cusp}}$ 拥有可数规范正交基 $\{u_j\}_{j\ge 1}$（可选为联合 Hecke--Maass 尖点波，$\Delta u_j = \lambda_j u_j$ 且 $\lambda_j \to \infty$），连续谱空间 $L^2_{\mathrm{cont}}$ 由不完全 Eisenstein 级数闭包张成。对任意 $f \in L^2(\SL_2(\Z)\backslash\mathbb{H})$，在 $L^2$ 意义下成立谱展开与 Parseval 恒等式：
+其中常数空间对应特征值 $\lambda_0 = 0$，尖点空间 $L^2_{\mathrm{cusp}}$ 拥有可数规范正交基 $\{u_j\}_{j\ge 1}$（可选为联合 Hecke--Maass 尖点波，$\Delta u_j = \lambda_j u_j$ 且 $\lambda_j \to \infty$），连续谱空间 $L^2_{\mathrm{cont}}$ 由不完全 Eisenstein 级数减去其常数投影后取闭线性包得到。对任意 $f \in L^2(\SL_2(\Z)\backslash\mathbb{H})$，在 $L^2$ 意义下成立谱展开与 Parseval 恒等式：
 \begin{align}
   f(z) &= \frac{3}{\pi}\langle f, 1\rangle + \sum_{j=1}^\infty \langle f, u_j\rangle u_j(z)
           + \frac{1}{4\pi}\int_{-\infty}^\infty \langle f, E(\cdot, \tfrac{1}{2}+it)\rangle E(z, \tfrac{1}{2}+it)\,\dd t, \label{eq:ch13-rs-exp} \\
@@ -359,7 +363,7 @@
 \end{theorem}
 
 \begin{proof}[证明要点]
-首先将 $L^2(\SL_2(\Z)\backslash\mathbb{H})$ 拆为不完全 Eisenstein 级数 $\theta_\psi(z) \coloneqq \sum_{\gamma\in\Gamma_\infty\backslash\SL_2(\Z)}\psi(\operatorname{Im}\gamma z)$（$\psi\in C_c^\infty(0,\infty)$）张成的闭包 $\mathcal{E}$ 与其正交补；由展开定义直接检验 $\langle f, \theta_\psi\rangle = \int_0^\infty (\int_0^1 f(x+iy)\,\dd x)\overline{\psi(y)}\,y^{-2}\,\dd y$，故 $\mathcal{E}^\perp$ 恰等于尖点空间 $L^2_{\mathrm{cusp}}$。在 $L^2_{\mathrm{cusp}}$ 上，由 Whittaker 展开的指数衰减可证任意有界特征值子集在尖点附近一致紧，从而预解式 $(\Delta + 1)^{-1}|_{L^2_{\mathrm{cusp}}}$ 为紧自伴算子，由 Hilbert--Schmidt 谱定理（卷三第~12 章）给出离散规范正交基 $\{u_j\}$ 且 $\lambda_j \to \infty$。在 $\mathcal{E}$ 上，利用 Mellin 反演将 $\theta_\psi(z) = \frac{1}{2\pi i}\int_{(\sigma)} \widetilde\psi(s) E(z, s)\,\dd s$（$\sigma > 1$）的积分线左移至 $\operatorname{Re}(s) = \frac{1}{2}$，跨过 $s=1$ 的极点析出常数留数项 $\frac{3}{\pi}\langle \theta_\psi, 1\rangle$，再配合截断 Eisenstein 级数的 \textbf{Maass--Selberg 内积关系}即证得 $E(z, \frac{1}{2}+it)$ 的连续 Plancherel 测度恰为 $\frac{\dd t}{4\pi}$。
+首先将 $L^2(\SL_2(\Z)\backslash\mathbb{H})$ 拆为不完全 Eisenstein 级数 $\theta_\psi(z) \coloneqq \sum_{\gamma\in\Gamma_\infty\backslash\SL_2(\Z)}\psi(\operatorname{Im}\gamma z)$（$\psi\in C_c^\infty(0,\infty)$）张成的闭包 $\mathcal{E}$ 与其正交补；由展开定义直接检验 $\langle f, \theta_\psi\rangle = \int_0^\infty (\int_0^1 f(x+iy)\,\dd x)\overline{\psi(y)}\,y^{-2}\,\dd y$，故 $\mathcal{E}^\perp$ 恰等于尖点空间 $L^2_{\mathrm{cusp}}$。在 $L^2_{\mathrm{cusp}}$ 上，由零次 Fourier 项消失和 Wirtinger 不等式，尖点区 $y>Y\ge1$ 上的 $L^2$ 范数平方至多为 Dirichlet 能量的 $(2\pi Y)^{-2}$ 倍。结合紧部的 Rellich 紧嵌入，得到能量有界的 $L^2$ 单位球子集相对紧，从而预解式 $(\Delta + 1)^{-1}|_{L^2_{\mathrm{cusp}}}$ 为紧自伴算子，由 Hilbert--Schmidt 谱定理（卷三第~12 章）给出离散规范正交基 $\{u_j\}$ 且 $\lambda_j \to \infty$。在 $\mathcal{E}$ 上，利用 Mellin 反演将 $\theta_\psi(z) = \frac{1}{2\pi i}\int_{(\sigma)} \widetilde\psi(s) E(z, s)\,\dd s$（$\sigma > 1$）的积分线左移至 $\operatorname{Re}(s) = \frac{1}{2}$，跨过 $s=1$ 的极点析出常数留数项 $\frac{3}{\pi}\langle \theta_\psi, 1\rangle$，再配合截断 Eisenstein 级数的 \textbf{Maass--Selberg 内积关系}即证得 $E(z, \frac{1}{2}+it)$ 的连续 Plancherel 测度恰为 $\frac{\dd t}{4\pi}$。
 \end{proof}
 
 自守谱理论的核心猜想关注离散谱下界（无穷远素位温和性）与有限素位 Hecke 特征值上界之间的统一性。
@@ -394,7 +398,7 @@
 \end{proof}
 
 \begin{example}[全模群首个 Maass 尖点波与散射共振极点]\label{ex:ch13-maass-first-eigenvalue}
-与全纯模形式不同，Maass 尖点波无法用简单的初等级数显式写出；数值计算表明 $\SL_2(\Z)$ 的最小非零特征值对应一个奇 Maass 尖点波，其谱参数为 $r_1 \approx 9.533695$（$\lambda_1 = \frac{1}{4}+r_1^2 \approx 91.1413$），首个偶 Maass 尖点波则出现在 $r_2 \approx 13.77975$（$\lambda_2 \approx 190.13$）。另一方面，散射函数 $\varphi(s) = \frac{\xi(2s-1)}{\xi(2s)}$ 的极点恰好位于 $s = \rho/2$（其中 $\rho$ 遍历 $\zeta(w)$ 的全部非平凡零点）；由此 Riemann 猜想（第~2 章）等价于 $\SL_2(\Z)\backslash\mathbb{H}$ 的全部双曲散射共振极点（卷三第~21 章）严格排列在直线 $\operatorname{Re}(s) = \frac{1}{4}$ 之上。
+与全纯模形式不同，Maass 尖点波无法用简单的初等级数显式写出；数值计算表明 $\SL_2(\Z)$ 的最小非零特征值对应一个奇 Maass 尖点波，其谱参数为 $r_1 \approx 9.533695$（$\lambda_1 = \frac{1}{4}+r_1^2 \approx 91.1413$），接着是另一个奇尖点波 $r_2\approx12.17301$，首个偶 Maass 尖点波则出现在 $r_3 \approx 13.77975$（$\lambda_3 \approx 190.13$）。另一方面，散射函数 $\varphi(s) = \frac{\xi(2s-1)}{\xi(2s)}$ 除 $s=1$ 外的极点恰好位于 $s = \rho/2$（其中 $\rho$ 遍历 $\zeta(w)$ 的全部非平凡零点）；由此 Riemann 猜想（第~2 章）等价于 $\SL_2(\Z)\backslash\mathbb{H}$ 的左半平面 $\operatorname{Re}s<1/2$ 中的全部双曲散射共振极点（卷三第~21 章）严格排列在直线 $\operatorname{Re}(s) = \frac{1}{4}$ 之上。
 \end{example}
 
 % ----------------------------------------------------------------------------
@@ -415,7 +419,7 @@
 \begin{equation}\label{eq:ch13-weil-bound}
   |S(m, n; c)| \le \tau(c)\,\gcd(m, n, c)^{1/2}\, c^{1/2}.
 \end{equation}
-特别地，对素数 $p \nmid mn$ 有 $|S(m,n;p)| \le 2\sqrt{p}$，故可定义归一化 \term{Kloosterman 角度} $\theta_p \coloneqq \arccos\!\bigl(S(1,1;p)/(2\sqrt{p})\bigr) \in [0,\pi]$；当素数 $p$ 变化时，其分布趋近于 $\mathrm{SU}(2)$ Haar 测度的 \term{Sato--Tate 半圆密度} $\frac{2}{\pi}\sin^2\theta\,\dd\theta$（对应秩 $2$ 辛单值群 $\Sp_2$ 的等分布定理）。
+特别地，对素数 $p \nmid mn$ 有 $|S(m,n;p)| \le 2\sqrt{p}$，故可定义归一化 \term{Kloosterman 角度} $\theta_p \coloneqq \arccos\!\bigl(S(1,1;p)/(2\sqrt{p})\bigr) \in [0,\pi]$；固定参数 $(1,1)$ 让素数 $p$ 变化，\emph{水平 Sato--Tate 猜想}预言角度分布趋于 $\frac{2}{\pi}\sin^2\theta\,\dd\theta$。Katz 的垂直等分布定理研究另一种取样：对每个 $p$ 让 $a$ 遍历 $\F_p^\times$，考察 $S(1,a;p)$ 对应角度的分布，再令 $p\to\infty$。
 
 然而在许多数论问题中，单点 Weil 界 \eqref{eq:ch13-weil-bound} 仍不够强，需要利用不同模 $c$ 之间 Kloosterman 和的二次相消（Linnik--Selberg 猜想）。Petersson 与 Kuznetsov 迹公式正是把关于 $c$ 加权的 Kloosterman 和转化为自守形式 Fourier 系数的谱均值。
 
@@ -445,7 +449,7 @@
 
 \begin{proof}[证明要点]
 两式均源于在幂零群 $N(\Z)\backslash N(\R)$（即水平极限圆 $x \in [0,1]$）上计算两类 Poincar\'e 级数的 Petersson 内积 $\langle P_m, P_n\rangle$，从群表示论视角即是关于 $(N, \psi_m) \times (N, \psi_n)$ 的\textbf{相对迹公式}。
-在 (1) 中，全纯 Poincar\'e 级数 $P_m(z,k) \coloneqq \sum_{\gamma\in\Gamma_\infty\backslash\SL_2(\Z)} (cz+d)^{-k} e(m\gamma z)$ 满足再生性质 $\langle f, P_m\rangle = \frac{\Gamma(k-1)}{(4\pi m)^{k-1}} a_f(m)$，一方面按正交基展开 $\langle P_n, P_m\rangle$ 得到左侧谱和，另一方面用 Bruhat 分解 $\SL_2(\Z) = \Gamma_\infty \sqcup \bigsqcup_{c\ge 1} \Gamma_\infty \begin{pmatrix}a & *\\ c & d\end{pmatrix}\Gamma_\infty$ 直接展开 $P_n$ 的第 $m$ 个 Fourier 系数，其中每个双陪集自然产生 Kloosterman 和 $S(m,n;c)$ 与 $J_{k-1}$-Bessel 积分，即得 \eqref{eq:ch13-petersson}。
+在 (1) 中，全纯 Poincar\'e 级数 $P_m(z,k) \coloneqq \sum_{\gamma\in\Gamma_\infty\backslash\SL_2(\Z)} (cz+d)^{-k} e(m\gamma z)$ 满足再生性质 $\langle f, P_m\rangle = \frac{\Gamma(k-1)}{(4\pi m)^{k-1}} a_f(m)$，一方面按正交基展开 $\langle P_m, P_n\rangle$ 得到左侧谱和，另一方面用 Bruhat 分解 $\SL_2(\Z) = \Gamma_\infty \sqcup \bigsqcup_{c\ge 1}\bigsqcup_{d\in(\Z/c\Z)^\times} \Gamma_\infty \begin{pmatrix}a & *\\ c & d\end{pmatrix}\Gamma_\infty$ 直接展开 $P_m$ 的第 $n$ 个 Fourier 系数，其中固定 $c$ 后对 $d$ 求和自然产生 Kloosterman 和 $S(m,n;c)$ 与 $J_{k-1}$-Bessel 积分，即得 \eqref{eq:ch13-petersson}。
 在 (2) 中，以非全纯 Poincar\'e 级数 $U_m(z, s) \coloneqq \sum_{\gamma\in\Gamma_\infty\backslash\SL_2(\Z)} (\operatorname{Im}\gamma z)^s e(m\gamma z)$ 替代，通过定理~\ref{thm:ch13-roelcke-selberg} 的 Roelcke--Selberg 谱展开计算内积 $\langle U_m(\cdot, s_1), U_n(\cdot, \bar s_2)\rangle$（给出 Maass 尖点波与 Eisenstein 连续谱两项），并与 Bruhat 展开产生的 Kloosterman--Bessel 级数逐项对比，再经 Mellin/Kontorovich--Lebedev 反演延拓至一般测试函数 $h(r)$ 即得 \eqref{eq:ch13-kuznetsov}。
 \end{proof}
 
@@ -475,7 +479,7 @@
       &\qquad + \frac{1}{2}h(0) - g(0)\ln 2 - \frac{1}{2\pi}\int_{-\infty}^\infty h(r)\,\frac{\Gamma'}{\Gamma}(1+ir)\,\dd r,
     \end{aligned}
   \end{equation}
-  其中椭圆类旋转角 $\theta_\gamma \in (0, \pi)$、稳定子阶 $m_\gamma \in \{2, 3\}$，常项 $\frac{1}{2}h(0) = \frac{1}{4}\bigl(1 - \varphi(\frac{1}{2})\bigr)h(0)$ 来自抛物项与连续谱项的合并（用到 $\varphi(\frac{1}{2}) = -1$）。
+  其中椭圆类旋转角的一半 $\theta_\gamma \in (0, \pi)$、稳定子阶 $m_\gamma \in \{2, 3\}$，常项 $\frac{1}{2}h(0) = \frac{1}{4}\bigl(1 - \varphi(\frac{1}{2})\bigr)h(0)$ 来自抛物项与连续谱项的合并（用到 $\varphi(\frac{1}{2}) = -1$）。
 \end{enumerate}
 \end{theorem}
 
@@ -487,7 +491,7 @@
   K(z, w) \coloneqq \sum_{\gamma \in \Gamma} k\bigl(u(z, \gamma w)\bigr), \qquad
   (L_k f)(z) \coloneqq \int_{\Gamma\backslash\mathbb{H}} K(z, w) f(w)\,\dd\mu(w).
 \]
-先证 $\Delta$ 的任意特征函数 $f$（$\Delta f = (\frac{1}{4}+r^2)f$）皆为 $L_k$ 的特征函数，且特征值 $h(r)$ 仅依赖 $k$ 与 $r$：因 $u$ 是 $\SL_2(\R)$-不变的且 $\SO(2)$ 在 $z$ 处传递作用于切方向，平均化后 $L_k$ 与 $\Delta$ 可交换且标量特征值可直接在特殊特征函数 $f_s(z) = y^s$（$s = \frac{1}{2}+ir$）于点 $z = i$ 处求得：
+先证 $\Delta$ 的任意特征函数 $f$（$\Delta f = (\frac{1}{4}+r^2)f$）皆为 $L_k$ 的特征函数，且特征值 $h(r)$ 仅依赖 $k$ 与 $r$：将积分展开到 $\mathbb H$ 后，先在以 $z$ 为中心、半径为 $t$ 的双曲圆上取平均。圆均值 $A(t)$ 满足 $A''+\coth(t)A'+(\tfrac14+r^2)A=0$，初值为 $A(0)=f(z)$、$A'(0)=0$，故由正则解的唯一性，它是 $f(z)$ 乘以只依赖 $t,r$ 的函数。于是可用特殊特征函数 $f_s(z)=y^s$（$s=\tfrac12+ir$）在点 $z=i$ 处求出乘子：
 \[
   h(r) = \int_0^\infty \int_{-\infty}^\infty k\!\left(\frac{x^2 + (y-1)^2}{4y}\right) y^{s-2}\,\dd x\,\dd y.
 \]
@@ -498,7 +502,7 @@
 \]
 因此置 $g(u) \coloneqq 2q(\sinh^2(u/2))$，即得 $h(r) = \int_{-\infty}^\infty g(u) e^{iru}\,\dd u$；反之由 Abel 积分方程反演可得 $k(u) = -\frac{1}{\pi}\int_u^\infty \frac{q'(v)}{\sqrt{v-u}}\,\dd v$。
 
-\emph{步骤 2（谱侧与几何侧展开）}：因 $\Gamma\backslash\mathbb{H}$ 紧致，$L_k$ 为迹类算子，由 Mercer 定理（卷三第~12 章）有 $\sum_{j=0}^\infty h(r_j) = \Tr(L_k) = \int_{\Gamma\backslash\mathbb{H}} K(z, z)\,\dd\mu(z)$。将求和按 $\Gamma$-共轭类 $\{\gamma\}$ 分组，记 $\gamma$ 在 $\Gamma$ 中的中心化子为 $\Gamma_\gamma$，通过标准展开（unfolding）将每个共轭类合并为轨道积分：
+\emph{步骤 2（谱侧与几何侧展开）}：因 $\Gamma\backslash\mathbb{H}$ 紧致且核光滑，$L_k$ 为迹类算子，由光滑核的迹公式有 $\sum_{j=0}^\infty h(r_j) = \Tr(L_k) = \int_{\Gamma\backslash\mathbb{H}} K(z, z)\,\dd\mu(z)$。将求和按 $\Gamma$-共轭类 $\{\gamma\}$ 分组，记 $\gamma$ 在 $\Gamma$ 中的中心化子为 $\Gamma_\gamma$，通过标准展开（unfolding）将每个共轭类合并为轨道积分：
 \[
   \int_{\Gamma\backslash\mathbb{H}} \sum_{\gamma \in \Gamma} k\bigl(u(z,\gamma z)\bigr)\,\dd\mu(z)
   = \sum_{\{\gamma\}} \int_{\Gamma_\gamma \backslash \mathbb{H}} k\bigl(u(z, \gamma z)\bigr)\,\dd\mu(z).
@@ -547,7 +551,7 @@ Selberg 迹公式立即导出谱计数与闭测地线计数的两项基本定理
   \[
     Z_\Gamma(s) \coloneqq \prod_{\{\gamma_0\}_{\mathrm{prim}}} \prod_{k=0}^\infty \bigl(1 - N(\gamma_0)^{-(s+k)}\bigr) \qquad (\operatorname{Re}(s) > 1).
   \]
-  将测试函数 $h(r) = \frac{1}{r^2 + (s-1/2)^2} - \frac{1}{r^2 + (a-1/2)^2}$ 代入 \eqref{eq:ch13-selberg-compact} 可证 $Z_\Gamma(s)$ 延拓为整函数，其非平凡零点恰为 $s = \frac{1}{2} \pm ir_j$（当 $\lambda_1 \ge \frac{1}{4}$ 时全部落在临界线 $\operatorname{Re}(s) = \frac{1}{2}$ 上）。记本原闭测地线计数函数 $\pi_\Gamma(X) \coloneqq \#\{\{\gamma_0\}_{\mathrm{prim}} : N(\gamma_0) \le X\}$，则成立 \term{素测地线定理}（Prime Geodesic Theorem）：
+  对余紧无挠群，固定 $a>1$，先取 $\operatorname{Re}s>1$。将测试函数 $h(r) = \frac{1}{r^2 + (s-1/2)^2} - \frac{1}{r^2 + (a-1/2)^2}$ 代入 \eqref{eq:ch13-selberg-compact} 可证 $Z_\Gamma(s)$ 延拓为整函数，常数特征函数给出 $s=1$ 的单零点，此外的非平凡谱零点为 $s = \frac{1}{2} \pm ir_j$（$j\ge1$；当 $\lambda_1 \ge \frac{1}{4}$ 时全部落在临界线 $\operatorname{Re}(s) = \frac{1}{2}$ 上）。记本原闭测地线计数函数 $\pi_\Gamma(X) \coloneqq \#\{\{\gamma_0\}_{\mathrm{prim}} : N(\gamma_0) \le X\}$，则成立 \term{素测地线定理}（Prime Geodesic Theorem）：
   \begin{equation}\label{eq:ch13-pgt}
     \pi_\Gamma(X) = \operatorname{Li}(X) + \sum_{\frac{1}{2} < s_j < 1} \operatorname{Li}(X^{s_j}) + O_\Gamma\!\left(\frac{X^{3/4}}{\ln X}\right),
   \end{equation}
@@ -556,9 +560,9 @@ Selberg 迹公式立即导出谱计数与闭测地线计数的两项基本定理
 \end{corollary}
 
 \begin{proof}[证明要点]
-(1) 在 \eqref{eq:ch13-selberg-compact} 中取热核测试函数 $h_t(r) = e^{-t(1/4 + r^2)}$（$t \to 0^+$），则 $g_t(u) = \frac{e^{-t/4}}{\sqrt{4\pi t}} e^{-u^2/(4t)}$；因最短闭测地线长 $\ell_{\min} > 0$，双曲项呈 $O(e^{-\ell_{\min}^2/(4t)})$ 指数小，单位项渐近为 $\frac{\Vol(\Gamma\backslash\mathbb{H})}{4\pi t}$，经 Karamata Tauber 定理（或取平滑指示函数 $h(r)$ 截断）即得 Weyl 律主项。对 $\PSL_2(\Z)$，由 Stirling 公式得 $\frac{\varphi'}{\varphi}(\frac{1}{2}+ir) = -2\ln|r| + O(\ln|r|/\ln\ln|r|)$ 与 $\frac{\Gamma'}{\Gamma}(1+ir) = \ln|r| + O(1)$，在 \eqref{eq:ch13-selberg-sl2z} 中分别贡献 $+\frac{1}{\pi}R\ln R$（左侧）与 $-\frac{1}{\pi}R\ln R$（右侧），移项即得 $-\frac{2}{\pi}R\ln R$ 修正项与 $\frac{1}{12}R^2$ 主项。
+(1) 在 \eqref{eq:ch13-selberg-compact} 中取热核测试函数 $h_t(r) = e^{-t(1/4 + r^2)}$（$t \to 0^+$），则 $g_t(u) = \frac{e^{-t/4}}{\sqrt{4\pi t}} e^{-u^2/(4t)}$；因最短闭测地线长 $\ell_{\min} > 0$，双曲项呈 $O(t^{-1/2}e^{-\ell_{\min}^2/(4t)})$ 指数小，单位项渐近为 $\frac{\Vol(\Gamma\backslash\mathbb{H})}{4\pi t}$，经 Karamata Tauber 定理（或取平滑指示函数 $h(r)$ 截断）即得 Weyl 律主项。对 $\PSL_2(\Z)$，由 $\varphi(\tfrac12+ir)=\overline{\xi(1+2ir)}/\xi(1+2ir)$，散射项可通过 $\xi(1+2ir)$ 的辐角变化计算。结合 Stirling 公式与 $\arg\zeta(1+2iR)=O(\ln R)$ 得 $M(R)=\frac{1}{\pi}R\ln R+O(R)$。再用 $\frac{\Gamma'}{\Gamma}(1+ir) = \ln|r| + O(1)$，在 \eqref{eq:ch13-selberg-sl2z} 中分别贡献 $+\frac{1}{\pi}R\ln R$（左侧）与 $-\frac{1}{\pi}R\ln R$（右侧），移项即得 $-\frac{2}{\pi}R\ln R$ 修正项与 $\frac{1}{12}R^2$ 主项。
 
-(2) 对数求导得 $\frac{Z'_\Gamma(s)}{Z_\Gamma(s)} = \sum_{\{\gamma_0\}}\sum_{m\ge 1} \frac{\ell(\gamma_0)}{1 - N(\gamma_0)^{-m}} N(\gamma_0)^{-ms} = \sum_{\{\gamma_0\}}\sum_{m\ge 1} \frac{\ell(\gamma_0)}{2\sinh(m\ell(\gamma_0)/2)} e^{-(s-1/2)m\ell(\gamma_0)}$，恰与 $g(u) = \frac{e^{-(s-1/2)|u|}}{2s-1}$ 对应的双曲项吻合，故 $Z_\Gamma(s)$ 的零点精确由谱特征值 $s = \frac{1}{2}\pm ir_j$ 控制，且 $s=1$ 处因 $\lambda_0 = 0$（$r_0 = i/2$）有唯一一阶零点，贡献主项 $\operatorname{Li}(X)$；借 Perron 公式或平滑核截断并利用 Weyl 律控制非平凡零点密度，即导出 \eqref{eq:ch13-pgt}（与第~2 章由 $\zeta(s)$ 显式公式导出 $\pi(x) \sim \operatorname{Li}(x)$ 完全对应）。
+(2) 对数求导得 $\frac{Z'_\Gamma(s)}{Z_\Gamma(s)} = \sum_{\{\gamma_0\}}\sum_{m\ge 1} \frac{\ell(\gamma_0)}{1 - N(\gamma_0)^{-m}} N(\gamma_0)^{-ms} = \sum_{\{\gamma_0\}}\sum_{m\ge 1} \frac{\ell(\gamma_0)}{2\sinh(m\ell(\gamma_0)/2)} e^{-(s-1/2)m\ell(\gamma_0)}$，将此式除以 $2s-1$，再减去 $s=a$ 时的相应表达式，恰与 $g(u) = \frac{e^{-(s-1/2)|u|}}{2s-1}-\frac{e^{-(a-1/2)|u|}}{2a-1}$ 对应的双曲项吻合，故 $Z_\Gamma(s)$ 的谱零点精确由谱特征值 $s = \frac{1}{2}\pm ir_j$ 控制，且 $s=1$ 处因 $\lambda_0 = 0$（$r_0 = i/2$）有唯一一阶零点，贡献主项 $\operatorname{Li}(X)$；借 Perron 公式或平滑核截断并利用 Weyl 律控制非平凡零点密度，即导出 \eqref{eq:ch13-pgt}（与第~2 章由 $\zeta(s)$ 显式公式导出 $\pi(x) \sim \operatorname{Li}(x)$ 完全对应）。
 \end{proof}
 
 \begin{example}[小素数 Kloosterman 和与 $\PSL_2(\Z)$ 最短双曲闭测地线]\label{ex:ch13-kloosterman-small}
@@ -574,7 +578,7 @@ Selberg 迹公式立即导出谱计数与闭测地线计数的两项基本定理
 \end{equation}
 其中左侧遍历不可约自守表示 $\pi$（重数 $m_\pi$），右侧为全体有理共轭类的整体 \term{轨道积分}（orbital integral）$O_\gamma(f) \coloneqq \int_{G_\gamma(\A_F)\backslash G(\A_F)} f(g^{-1}\gamma g)\,\dd g$。在非紧情形下，Arthur 通过尖点截断核 $K_f^T(x,x)$ 引入加权轨道积分与交织算子项，建立了对任意约化群成立的不变迹公式。
 
-迹公式驱动 \textbf{Langlands 函子性猜想}（第~3 章）的核心机制如下图所示：给定 $L$-群同态 ${}^L H \to {}^L G$，若能构造局部测试函数转移 $f_v \mapsto f_v^H$ 使得全部局域素位上的轨道积分（及其内窥稳定化版本，核心障碍即 Ng\^o 证明的基本引理）满足 $O_\gamma(f_v) \leftrightarrow O_{\gamma_H}(f_v^H)$，则 \eqref{eq:ch13-arthur-trace} 的几何侧匹配立即强制谱侧匹配，从而证明自守表示的函子转移 $\pi_H \mapsto \pi_G$（经典范例包括四元数体 $D^\times$ 与 $\GL_2$ 间的 Jacquet--Langlands 对应、循环基变换以及 Arthur 对经典群自守谱的分类）。
+迹公式驱动 \textbf{Langlands 函子性猜想}（第~3 章）的核心机制如下图所示：给定 $L$-群同态 ${}^L H \to {}^L G$，若能构造局部测试函数转移 $f_v \mapsto f_v^H$ 使得全部局域素位上的轨道积分（及其内窥稳定化版本，核心障碍即 Ng\^o 证明的基本引理）满足 $O_\gamma(f_v) \leftrightarrow O_{\gamma_H}(f_v^H)$，则 \eqref{eq:ch13-arthur-trace} 的几何侧匹配给出谱侧分布之间的恒等式。在能进一步分离所需谱项并控制重数的情形，可由此证明自守表示的函子转移 $\pi_H \mapsto \pi_G$（经典范例包括四元数体 $D^\times$ 与 $\GL_2$ 间的 Jacquet--Langlands 对应、循环基变换以及 Arthur 对经典群自守谱的分类）。
 \end{remark}
 
 \[
@@ -590,7 +594,7 @@ Selberg 迹公式立即导出谱计数与闭测地线计数的两项基本定理
 \begin{enumerate}
   \item \textbf{误以为圆法可直接解决二素数 Goldbach 猜想}：对 $s=2$，次弧积分满足 $\int_{\mathfrak{m}}|S(\alpha)|^2\,\dd\alpha \le \int_0^1|S(\alpha)|^2\,\dd\alpha \asymp N\ln N$，已高于主弧量级 $N$；缺少第三个因子 $S(\alpha)$ 来借 $\sup_{\mathfrak{m}}|S(\alpha)|$ 抽取节余，这一解析障碍与第~12 章筛法的奇偶问题本质同源。
   \item \textbf{忽略奇异级数的局部阻塞}：主弧形式积分得到正的奇异积分 $\mathfrak{I} > 0$ 并不保证方程有解，必须检验每个素数 $p$ 处的局部密度 $\chi_p(N) > 0$（如偶数时 $\mathfrak{S}_3(N)=0$，或 $N\equiv 7\pmod 8$ 对三平方和无解）。
-  \item \textbf{误将 Eisenstein 级数 $E(z, \frac{1}{2}+it)$ 当作 $L^2(\SL_2(\Z)\backslash\mathbb{H})$ 中的元素}：由 \eqref{eq:ch13-eis-fourier} 知其在尖点处零次项为 $y^{1/2+it} + \varphi(\frac{1}{2}+it)y^{1/2-it}$，关于测度 $y^{-2}\,\dd y$ 不可平方可积，仅作为连续谱广义特征函数以波包积分形式参与谱展开。
+  \item \textbf{误将 Eisenstein 级数 $E(z, \frac{1}{2}+it)$ 当作 $L^2(\SL_2(\Z)\backslash\mathbb{H})$ 中的元素}：由 \eqref{eq:ch13-eis-fourier} 知其在尖点处零次项为 $y^{1/2+it} + \varphi(\frac{1}{2}+it)y^{1/2-it}$，关于测度 $y^{-2}\,\dd y$ 在 $t\ne0$ 时不可平方可积，仅作为连续谱广义特征函数以波包积分形式参与谱展开。例外的 $t=0$ 由函数方程知 $E(z,1/2)=0$。
   \item \textbf{对非紧模曲面直接套用紧曲面 Selberg 迹公式}：若忽略 $\PSL_2(\Z)\backslash\mathbb{H}$ 的尖点散射项 $-\frac{1}{4\pi}\int h\frac{\varphi'}{\varphi}$ 与抛物修正项，将丢失 Weyl 律中的 $-\frac{2}{\pi}R\ln R$ 次主项并错失 $\zeta(s)$ 零点与散射共振的内在联系。
 \end{enumerate}
 \end{pitfall}
@@ -599,7 +603,7 @@ Selberg 迹公式立即导出谱计数与闭测地线计数的两项基本定理
 \section{数值实验：圆法尖峰、奇异级数与 Kloosterman 统计}\label{sec:ch13-code}
 % ----------------------------------------------------------------------------
 
-本节以自包含 Python 数值实验直观测验本章三条主线：(1) 三素数指数和 $|S(\alpha)|^3$ 在主弧有理点 $0, 1/2, 1/3, 2/3$ 处的尖峰高度与次弧压制比；(2) 用快速 Fourier 卷积精确计算三素数与 Goldbach 表示数，验证其与奇异级数主项之比趋近于 $1$；(3) 计算全部素数 $p \le 500$ 的 Kloosterman 和 $S(1,1;p)$，检验 Weil 界与 Sato--Tate 半圆矩（$\E[x_p^2]\to 1,\ \E[x_p^4]\to 2$）。
+本节以自包含 Python 数值实验直观测验本章三条主线：(1) 三素数指数和 $|S(\alpha)|^3$ 在主弧有理点 $0, 1/2, 1/3, 2/3$ 处的尖峰高度与次弧压制比；(2) 用快速 Fourier 卷积数值计算三项与两项的 von Mangoldt 加权表示数，将样本值与三素数定理的主项、Goldbach 猜想的预测主项比较；(3) 计算全部素数 $p \le 500$ 的 Kloosterman 和 $S(1,1;p)$，检验 Weil 界，对照水平 Sato--Tate 猜想预测的半圆矩（$\E[x_p^2]\to 1,\ \E[x_p^4]\to 2$）。
 
 \begin{codemirror}[Python (\texttt{NumPy})：圆法主弧尖峰、奇异级数收敛与 Kloosterman 分布]
 \begin{pythoncode}
@@ -705,7 +709,7 @@ for N in (1000, 2000, 3000, 3990):
     print(f"  N={N:4d}: r2={r2_exact[N]:8.1f}, main={asymp:8.1f}, ratio={ratio:.4f}")
 
 # (4) Kloosterman sums S(1, 1; p) for primes p <= 500: Weil bound and Sato-Tate moments
-p_kloo = [int(p) for p in primes if 3 <= p <= 500]
+p_kloo = [int(p) for p in primes if 2 <= p <= 500]
 x_vals = []
 for p in p_kloo:
     a = np.arange(1, p, dtype=np.int64)
@@ -737,5 +741,5 @@ print(f"Kloosterman p<=500 ({len(p_kloo)} primes): max|S|/(2sqrt(p))="
   \item \label{ex:ch13-3}\med 证明 Kloosterman 和 $S(m,n;c)$ 的两项代数恒等式：(1) 若 $\gcd(m,c)=1$，则 $S(m,n;c) = S(mn,1;c) = S(1,mn;c)$；(2) 若 $c = c_1 c_2$ 且 $\gcd(c_1, c_2) = 1$，证明扭曲乘法性 $S(m, n; c_1 c_2) = S(m\bar c_2, n\bar c_2; c_1)\, S(m\bar c_1, n\bar c_1; c_2)$（其中 $c_2\bar c_2 \equiv 1\pmod{c_1}$，$c_1\bar c_1 \equiv 1\pmod{c_2}$），并据此将合数模的 Weil 界 \eqref{eq:ch13-weil-bound} 归约到素数幂模情形。
   \item \label{ex:ch13-4}\med 以紧商环面 $\Z\backslash\R$ 上的经典 Poisson 求和公式 $\sum_{n\in\Z} \hat g(2\pi n) = \sum_{m\in\Z} g(m)$ 为参照，将卷积核 $K(x,y) = \sum_{m\in\Z} g(x-y-m)$ 视作平移不变 Laplacian $-\frac{\dd^2}{\dd x^2}$ 的谱算子核，逐项对照论证定理~\ref{thm:ch13-selberg-trace} 的 Selberg 迹公式恰是非交换群 $\SL_2(\R)$ 上的非交换 Poisson 求和公式（明确谱特征值、Plancherel 单位项与闭测地线轨道项的一一对应）。
   \item \label{ex:ch13-5}\hard 给出 Hua 引理 \eqref{eq:ch13-hua} 在二次情形 $k = 2$ 的完整自包含证明：设 $S_2(\alpha) = \sum_{n=1}^N e(\alpha n^2)$，利用 Parseval 恒等式将 $\int_0^1 |S_2(\alpha)|^4\,\dd\alpha$ 化为丢番图方程 $n_1^2 + n_2^2 = n_3^2 + n_4^2$（$1\le n_i\le N$）的解数，结合因式分解 $(n_1-n_3)(n_1+n_3) = (n_4-n_2)(n_4+n_2)$、次乘性 $\tau(uv)\le\tau(u)\tau(v)$ 与除数均值估计 $\sum_{m\le M}\tau(m) \ll M\ln M$，证得 $\int_0^1 |S_2(\alpha)|^4\,\dd\alpha \ll N^2 (\ln N)^2 \ll_\varepsilon N^{2+\varepsilon}$。
-  \item \label{ex:ch13-6}\codeex 编写自包含 Python（\texttt{NumPy}/\texttt{SciPy}）程序：精确计算全部素数 $p \le 200$（并扩展至 $p \le 500$）的 Kloosterman 和 $S(1,1;p)$，检验 Weil 界 $|S(1,1;p)| \le 2\sqrt{p}$，计算归一化角度 $\theta_p \coloneqq \arccos\!\bigl(S(1,1;p)/(2\sqrt{p})\bigr) \in [0, \pi]$，将其在 $[0,\pi]$ 上等分 $6$ 格的分箱频率与 Sato--Tate 密度 $f_{\mathrm{ST}}(\theta) = \frac{2}{\pi}\sin^2\theta$ 的精确区间积分概率及双侧 Kolmogorov--Smirnov 统计量进行定量比对。
+  \item \label{ex:ch13-6}\codeex 编写自包含 Python（\texttt{NumPy}/\texttt{SciPy}）程序：数值计算全部素数 $p \le 200$（并扩展至 $p \le 500$）的 Kloosterman 和 $S(1,1;p)$，检验 Weil 界 $|S(1,1;p)| \le 2\sqrt{p}$，计算归一化角度 $\theta_p \coloneqq \arccos\!\bigl(S(1,1;p)/(2\sqrt{p})\bigr) \in [0, \pi]$，将其在 $[0,\pi]$ 上等分 $6$ 格的分箱频率与 Sato--Tate 密度 $f_{\mathrm{ST}}(\theta) = \frac{2}{\pi}\sin^2\theta$ 的精确区间积分概率及双侧 Kolmogorov--Smirnov 统计量进行定量比对。
 \end{exercises}

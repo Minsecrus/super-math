@@ -32,7 +32,7 @@ Poisson 分布的概率质量函数为 $p_\lambda(x) = \frac{\lambda^x e^{-\lamb
   A^*(\eta) = \sup_{\theta\in\R} \{\theta\eta - e^\theta\}
   = \eta\log\eta - \eta
 \]
-（最大值在 $e^\theta=\eta$ 即 $\theta=\log\eta$ 处取得）。计算对应的 Bregman 散度（注意 $(A^*)'(\eta) = \log\eta$）：
+（最大值在 $e^\theta=\eta$ 即 $\theta=\log\eta$ 处取得）。此外 $A^*(0)=0$，$\eta<0$ 时 $A^*(\eta)=+\infty$。计算对应的 Bregman 散度（注意 $(A^*)'(\eta) = \log\eta$）：
 \begin{align*}
   D_{A^*}(\lambda_1, \lambda_2)
   &= (\lambda_1\log\lambda_1 - \lambda_1) - (\lambda_2\log\lambda_2 - \lambda_2) - (\log\lambda_2)(\lambda_1 - \lambda_2) \\
@@ -90,7 +90,7 @@ Poisson 分布的概率质量函数为 $p_\lambda(x) = \frac{\lambda^x e^{-\lamb
 \]
 特殊情形分析如下：
 \begin{itemize}
-  \item \textbf{无噪声极限（$c=0$）}：$\gamma(0)=1$，误差落入最小基追踪锥 $\|\Delta_{S^c}\|_1\le \|\Delta_S\|_1$（零空间性质 NSP 正是精确稀疏恢复的充要条件）；取 $c=1/2$ 即还原正文 $\gamma(1/2)=3$。
+  \item \textbf{无噪声极限（$c=0$）}：$\gamma(0)=1$，误差落入最小基追踪锥 $\|\Delta_{S^c}\|_1\le \|\Delta_S\|_1$。零空间性质 NSP 刻画的是带等式约束的基追踪能否一致精确恢复稀疏向量；这里 $\lambda>0$ 的 Lasso 仍可有收缩偏差；取 $c=1/2$ 即还原正文 $\gamma(1/2)=3$。
   \item \textbf{零真信号（$\beta^*=0,\,S=\emptyset$）}：右端 $\|\Delta_S\|_1=0$，而左端两项均非负且 $1-c>0$，故迫使 $\|\Delta_{S^c}\|_1=0$，即精确输出 $\widehat\beta=0$（不产生任何假阳性变量）。
   \item \textbf{临界点（$c\uparrow 1$）}：系数 $1-c\to 0$ 使 $\gamma(c)\to +\infty$，支集外 $\ell_1$ 惩罚失去对 $\Delta_{S^c}$ 的约束，误差锥扩张为全空间 $\R^d$；在高维 $d>n$ 下 $\ker(X)\neq\{0\}$，限制特征值条件随之失效。
 \end{itemize}
@@ -192,5 +192,5 @@ Incoh r=2 : succ=20/20 max_err=1.06e-15 rk=2
 Spiky hit : n= 9/20 max_err=0.00e+00 rk=1
 Spiky miss: n=11/20 min_err=1.00e+00 rk=0
 \end{verbatim}
-实验结果精确阐明了命题~\ref{prop:ch18-matrix-comp} 中非相干条件的真正角色：对于行归一化后能量均匀分散的 $40\times 40$ 低相干秩-$2$ 矩阵，在全部 $20$ 组独立 $45\%$ 随机掩码下，核范数 ADMM--SVT 求解器均以不超过 $1.06\times 10^{-15}$ 的相对误差精确恢复出原矩阵及准确秩 $2$。相反，对极端相干的尖峰矩阵 $e_1 e_1^T$，可恢复性完全取决于唯一非零条目 $(0,0)$ 是否落入随机掩码 $\Omega$：当 $(0,0)\in\Omega$ 时（$20$ 次中出现 $9$ 次，接近理论概率 $p_{\mathrm{obs}}=0.45$），任意满足 $M_{00}=1$ 的矩阵皆有 $\|M\|_*\ge\sigma_1(M)\ge |M_{00}|=1=\|e_1 e_1^T\|_*$ 且仅在 $M=e_1 e_1^T$ 处取等，故核范数极小化以严格零误差与准确秩 $1$ 唯一恢复原矩阵；而当 $(0,0)\notin\Omega$ 时（$20$ 次中出现 $11$ 次，理论失败概率为 $1-p_{\mathrm{obs}}=0.55$），所有观测条目全为零，最小核范数解只能输出零矩阵（误差 $100\%$、秩 $0$）。可见单一掩码下的低秩恢复并不逐例排除相干矩阵，但一旦采样率 $p_{\mathrm{obs}}=m/n^2\ll 1$，相干矩阵 $e_1 e_1^T$ 的失败概率 $1-m/n^2\to 1$，因此非相干条件是均匀随机欠采样下保证\emph{高概率}精确补全的必要前提。
+实验结果精确阐明了命题~\ref{prop:ch18-matrix-comp} 中非相干条件的真正角色：对于行归一化后能量均匀分散的 $40\times 40$ 低相干秩-$2$ 矩阵，在全部 $20$ 组独立 $45\%$ 随机掩码下，核范数 ADMM--SVT 求解器均以 $10^{-15}$ 量级的相对误差精确恢复出原矩阵及准确秩 $2$。相反，对极端相干的尖峰矩阵 $e_1 e_1^T$，可恢复性完全取决于唯一非零条目 $(0,0)$ 是否落入随机掩码 $\Omega$：当 $(0,0)\in\Omega$ 时（$20$ 次中出现 $9$ 次，接近理论概率 $p_{\mathrm{obs}}=0.45$），任意满足 $M_{00}=1$ 的矩阵皆有 $\|M\|_*\ge\|M\|_F\ge |M_{00}|=1=\|e_1 e_1^T\|_*$ 且仅在 $M=e_1 e_1^T$ 处取等，故核范数极小化以严格零误差与准确秩 $1$ 唯一恢复原矩阵；而当 $(0,0)\notin\Omega$ 时（$20$ 次中出现 $11$ 次，理论失败概率为 $1-p_{\mathrm{obs}}=0.55$），所有观测条目全为零，最小核范数解只能输出零矩阵（误差 $100\%$、秩 $0$）。可见单一掩码下的低秩恢复并不逐例排除相干矩阵，但一旦采样率 $p_{\mathrm{obs}}=m/n^2\ll 1$，相干矩阵 $e_1 e_1^T$ 的失败概率 $1-m/n^2\to 1$，因此单靠低秩无法保证均匀随机欠采样下的高概率精确补全。命题~\ref{prop:ch18-matrix-comp} 的非相干条件排除了这类尖峰。
 \end{solution}

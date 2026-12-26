@@ -173,7 +173,7 @@ print(f'Pythagoras err={p_err:.2e}')
 
 实测运行输出：
 \begin{itemize}[leftmargin=1.5em]
-  \item 上链复形恒等式与 Betti 数：\texttt{||D1 D0|| = 0.0e+00}，\texttt{b1 = 2}（最小 $5$ 个特征值为 $0, 0, 0.267949, 0.267949, 0.267949$），与环面的连续调和 $1$-形式空间维数 $\dim\mathcal{H}^1(T^2)=2$ 严格吻合。
+  \item 计算得到 $\|D_1D_0\|=0$。最小的五个特征值中有两个为零，其余三个均约为 $0.267949$，故 $b_1=2$，与环面上调和 $1$-形式空间的维数一致。
   \item 调和性与三项正交检验：\texttt{||L1 h|| = 2.37e-13}，三对内积分别为 $\langle h,\dd f\rangle = 3.44\times 10^{-14}$、$\langle h,\dd^*\beta\rangle = -3.28\times 10^{-15}$、$\langle\dd f,\dd^*\beta\rangle = 3.77\times 10^{-15}$，且勾股能量误差为 $9.95\times 10^{-14}$（三分量范数分别为 $\|h\|=0.6016$、$\|\dd f\|=11.2786$、$\|\dd^*\beta\|=10.9203$）。这在离散组合层面上完整实现了定理~\ref{thm:ch17-hodge-decomp} 的三项正交直和。
 \end{itemize}
 \end{solution}

@@ -146,7 +146,7 @@
 （因 $NH \ge 1$）。故 $|Q| = (B+1)^N > |A(Q)|$。由鸽巢原理，必存在两个互异点 $x^{(1)}, x^{(2)} \in Q$ 使 $Ax^{(1)} = Ax^{(2)}$。令 $x \coloneqq x^{(1)} - x^{(2)} \in \Z^N \setminus \{0\}$，则 $Ax = 0$ 且因 $x_j^{(1)}, x_j^{(2)} \in [0, B]$，有 $\|x\|_\infty \le B$。
 \end{proof}
 
-（注意若 $A$ 无零行，将每行紧界 $L_i \coloneqq \sum_{j=1}^N |a_{ij}| \ge 1$ 保留而不粗放为 $NH$，上式可收紧为 $\|x\|_\infty \le \bigl(\prod_{i=1}^M L_i\bigr)^{1/(N-M)}$；而进一步用几何数论替代鸽巢原理，可把 $\prod_{i=1}^M L_i$ 替换为 $\det(AA^\top)^{1/2}$。）
+（注意若 $A$ 无零行，将每行紧界 $L_i \coloneqq \sum_{j=1}^N |a_{ij}| \ge 1$ 保留而不粗放为 $NH$，上式可收紧为 $\|x\|_\infty \le \bigl(\prod_{i=1}^M L_i\bigr)^{1/(N-M)}$；若 $A$ 满行秩，进一步用几何数论替代鸽巢原理，可把 $\prod_{i=1}^M L_i$ 替换为 $\det(AA^\top)^{1/2}$。）
 
 \begin{theorem}[Bombieri--Vaaler 几何强化版 Siegel 引理]\label{thm:ch7-bombieri-vaaler}
 设 $A \in \Z^{M \times N}$ 满行秩（$1 \le M < N$），记 $D(A)$ 为 $A$ 的全部 $M\times M$ 子式最大公因数。则在解格 $\Lambda \coloneqq \{x \in \Z^N : Ax = 0\}$（秩为 $d \coloneqq N - M$）中，存在 $d$ 个线性无关整解 $x^{(1)}, \dots, x^{(d)} \in \Lambda$ 满足
@@ -229,16 +229,16 @@
 \end{itemize}
 \end{example}
 
-\textbf{$8$ 维与 $24$ 维“魔法函数”的模形式机制（证明要点）。}对于 $E_8$（$r = \sqrt{2}$）和 $\Lambda_{24}$（$r = 2$），定理~\ref{thm:ch7-cohn-elkies} 中的紧条件要求径向 Schwartz 函数 $f$ 与 $\widehat{f}$ 均在非零格点范数处出现\textbf{二重零点}（以便 $f$ 在超过 $r$ 后保持 $\le 0$、$\widehat{f}$ 处处保持 $\ge 0$；唯一例外是 $f$ 在首零点 $r$ 处为单重零点并由正转负）。在 $8$ 维中，利用径向 Fourier 变换在特征值 $+1$ 与 $-1$ 子空间上的分解 $f = \frac{1}{2}(a + b)$（$\widehat{a} = a, \widehat{b} = -b$），借助权 $2$ 拟模形式 $E_2$ 与权 $4$ 模形式 $E_4$ 以及 $\Gamma(2)$ 模形式 $h_2, h_3, h_4$ 的 Laplace 积分变换
+\textbf{$8$ 维与 $24$ 维“魔法函数”的模形式机制（证明要点）。}对于 $E_8$（$r = \sqrt{2}$）和 $\Lambda_{24}$（$r = 2$），定理~\ref{thm:ch7-cohn-elkies} 中的紧条件要求径向 Schwartz 函数 $f$ 与 $\widehat{f}$ 在非零格点范数处均取零，除下述例外，径向导数也必须为零（以便 $f$ 在超过 $r$ 后保持 $\le 0$、$\widehat{f}$ 处处保持 $\ge 0$；唯一例外是 $f$ 在首零点 $r$ 处为单重零点并由正转负）。在 $8$ 维中，利用径向 Fourier 变换在特征值 $+1$ 与 $-1$ 子空间上的分解 $f = \frac{1}{2}(a + b)$（$\widehat{a} = a, \widehat{b} = -b$），借助权 $2$ 拟模形式 $E_2$ 与权 $4$ 模形式 $E_4$ 以及 $\Gamma(2)$ 模形式 $h_2, h_3, h_4$ 的 Laplace 积分变换
 \[
   a(x) = -4i\sin^2\!\Bigl(\frac{\pi\|x\|_2^2}{2}\Bigr) \int_0^{i\infty} z^2\phi_0\!\Bigl(-\frac{1}{z}\Bigr) e^{i\pi\|x\|_2^2 z}\,\dd z,
 \]
-对 $\|x\|_2 > \sqrt{2}$ 收敛并解析延拓至 $\R^8$，其中 $\phi_0(z) = \frac{(E_2 E_4 - E_6)^2}{\Delta(z)}$（由 $\phi_0(w) = O(e^{2\pi i w})$ 知被积核在 $z\to 0$ 超指数衰减、在 $z\to i\infty$ 呈 $O(e^{-2\pi i z})$ 增长，并由 $S$-变换验证 $\widehat{a} = a$）；结合 $\Gamma(2)$ 分量给出的特征 $-1$ 函数 $b(x)$，精确实现了 $f(\sqrt{2k}) = \widehat{f}(\sqrt{2k}) = 0$（所有 $k \ge 1$，其中 $f$ 仅在 $k = 1$ 为单重零点，其余与 $\widehat{f}$ 的全部零点皆为二重零点）、$f(x) \le 0$（$\|x\|_2 \ge \sqrt{2}$）以及 $\widehat{f}(\xi) \ge 0$，从而无条件证明 $\Delta_8 = \pi^4/384$。相同架构推广到 $24$ 维（以 $\Delta(z)^2$ 为分母奇点）证明 $\Delta_{24} = \pi^{12}/12!$，甚至进一步导出 $E_8$ 与 $\Lambda_{24}$ 对一切完全单调势能 $p(\|x\|_2^2)$ 均极小化能量的\textbf{泛最优性}（Universal Optimality）。
+对 $\|x\|_2 > \sqrt{2}$ 收敛并解析延拓至 $\R^8$，其中 $\phi_0(z) = \frac{(E_2 E_4 - E_6)^2}{\Delta(z)}$（由 $\phi_0(w) = O(e^{2\pi i w})$ 知被积核在 $z\to 0$ 超指数衰减、在 $z\to i\infty$ 呈 $O(e^{-2\pi i z})$ 增长，并由 $S$-变换验证 $\widehat{a} = a$）；结合 $\Gamma(2)$ 分量给出的特征 $-1$ 函数 $b(x)$，精确实现了 $f(\sqrt{2k}) = \widehat{f}(\sqrt{2k}) = 0$（所有 $k \ge 1$，其中 $f$ 仅在 $k = 1$ 为单重零点，其余与 $\widehat{f}$ 的全部零点皆为二重零点）、$f(x) \le 0$（$\|x\|_2 \ge \sqrt{2}$）以及 $\widehat{f}(\xi) \ge 0$，从而无条件证明 $\Delta_8 = \pi^4/384$。相同架构推广到 $24$ 维（以 $\Delta(z)^2$ 为分母奇点）证明 $\Delta_{24} = \pi^{12}/12!$，甚至进一步导出 $E_8$ 与 $\Lambda_{24}$ 对一切完全单调势能 $p(\|x\|_2^2)$ 在固定点密度下均极小化能量的\textbf{泛最优性}（Universal Optimality）。
 
 \begin{pitfall}[逐次极小、Siegel 界与 Fourier 规划中的三类陷阱]
 \begin{enumerate}
   \item \textbf{误以为达到 $\lambda_1, \dots, \lambda_n$ 的向量组必为格基}：例~\ref{ex:ch7-5d-index2} 表明从 $n = 5$ 起甚至可能不存在由逐次极小向量构成的格基（而在 $n = 4$ 的 $D_4^*$ 中已有达到逐次极小的四元组生成指数为 $2$ 的子格）；一般地，该子格指数可随 $n$ 超指数增长，但受 Minkowski 第二定理制约恒不超过 $2^n/\Vol(B_n)$。
-  \item \textbf{混淆 Cohn--Elkies 中的 $f$ 符号与归一化}：若将 $f(x) \le 0$ 错放在 $\|x\|_2 \ge r/2$ 或忽视 $\widehat{f}(\xi) \ge 0$ 在大 $|\xi|$ 处的尾号，Poisson 求和立即失去单向不等号；此外在数值线性规划中，有限采样点上满足 $\widehat{f}(\xi) \ge 0$ 并不自动证明全域非负，严谨证明须用 Sturm 序列或正交多项式平方和证书验证全轴非负性。
+  \item \textbf{混淆 Cohn--Elkies 中的 $f$ 符号与归一化}：若仅在 $\|x\|_2 \ge 2r$ 时要求 $f(x) \le 0$，则无法控制距离介于 $r$ 与 $2r$ 之间的球心对。忽视 $\widehat{f}(\xi) \ge 0$ 在大 $|\xi|$ 处的符号也会破坏 Poisson 求和中的不等式；此外在数值线性规划中，有限采样点上满足 $\widehat{f}(\xi) \ge 0$ 并不自动证明全域非负，严谨证明须用 Sturm 序列或正交多项式平方和证书验证全轴非负性。
   \item \textbf{误以为 Siegel 引理中的 $NH$ 可忽略常数因子}：当矩阵行稀疏或含极大公因数时，经典鸽巢界非常松弛；而真正驱动 Roth/Baker 的是“指数比 $\frac{M}{N-M}$ 可靠选取 $N \gg M$ 压至任意小 $\varepsilon > 0$”。
 \end{enumerate}
 \end{pitfall}
@@ -308,7 +308,7 @@ def solve_ce_lp(n, deg_max, r_cut, grid_max=3.8, n_grid=200):
 # Sweep cutoff radius for n=8 (exact E8 center density is 1/16 = 0.0625)
 cands = [solve_ce_lp(8, 13, r) for r in np.linspace(1.415, 1.55, 14)]
 best8 = min(v for v in cands if v is not None)
-print(f"E8 exact center density = {1/16:.6f}, LP(deg=13) bound <= {best8:.6f}")
+print(f"E8 exact center density = {1/16:.6f}, sampled LP(deg=13) estimate = {best8:.6f}")
 assert 1/16 - 1e-4 <= best8 < 0.065
 \end{pythoncode}
 \end{codemirror}

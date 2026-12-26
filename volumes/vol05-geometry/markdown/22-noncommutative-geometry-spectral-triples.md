@@ -32,11 +32,11 @@ $$
 > 2. 泛函 $\tau\bigl(\sum_{m, n} a_{m, n} U^m V^n\bigr) \coloneqq a_{0, 0}$ 是 $A_\theta$ 上唯一的忠实规范化迹态（当 $\theta \notin {\mathbb{Q}}$ 时）；
 > 3. 由 $\delta_1(U) = 2\pi i U, \delta_1(V) = 0$ 与 $\delta_2(U) = 0, \delta_2(V) = 2\pi i V$ 延拓出的两个线性映射是 $A_\theta^\infty$ 上互相交换的实 $*$-导子（即 $\delta_j(a^*) = \delta_j(a)^*$ 且 $\delta_1\delta_2 = \delta_2\delta_1$），并且均满足不变性 $\tau(\delta_j(a)) = 0$。
 
-**证明.** 由 $VU = e^{2\pi i\theta} UV$ 归纳得 $V^n U^m = e^{2\pi i mn\theta} U^m V^n$ 与 $(U^m V^n)^* = V^{-n} U^{-m} = e^{-2\pi i mn\theta} U^{-m} V^{-n}$。
+**证明.** 由 $VU=e^{2\pi i\theta}UV$，对任意 $m,n\in{\mathbb{Z}}$ 有 $V^nU^m=e^{2\pi i mn\theta}U^mV^n$。将 $(m,n)$ 换成 $(-m,-n)$，得到 $(U^mV^n)^*=V^{-n}U^{-m}=e^{2\pi i mn\theta}U^{-m}V^{-n}$。
 
-  **(1)** 快速衰减空间在离散卷积（带相位因子 $e^{2\pi i n_1 m_2 \theta}$，模长为 $1$）及对合运算下闭合；取 $a_{m,n}$ 为有限和即可见其在 $A_\theta$ 中稠密。在 $\ell^2({\mathbb{Z}}^2)$ 上取表示 $(U\xi)_{p,q} = e^{2\pi i q\theta}\xi_{p-1,q}$、$(V\xi)_{p,q} = \xi_{p,q-1}$，即证 $\{U^m V^n\}$ 在 $A_\theta$ 中线性无关且 $\tau(a) = \langle \delta_{0,0}, a\delta_{0,0}\rangle$ 为态。
+  **(1)** 快速衰减空间在离散卷积（带相位因子 $e^{2\pi i n_1 m_2 \theta}$，模长为 $1$）及对合运算下闭合；取 $a_{m,n}$ 为有限和即可见其在 $A_\theta$ 中稠密。在 $\ell^2({\mathbb{Z}}^2)$ 上取表示 $(U\xi)_{p,q} = e^{-2\pi i q\theta}\xi_{p-1,q}$、$(V\xi)_{p,q} = \xi_{p,q-1}$，则 $U^m V^n\delta_{0,0}=e^{-2\pi i mn\theta}\delta_{m,n}$，故 $\{U^m V^n\}$ 在 $A_\theta$ 中线性无关且 $\tau(a) = \langle \delta_{0,0}, a\delta_{0,0}\rangle$ 为态。对环面作用 $(U,V)\mapsto(zU,wV)$，Fourier 系数分部积分与逐项求导表明，光滑元恰为 $A_\theta^\infty$。求逆在可逆元集上光滑，故由预解式的围道积分，光滑元对全纯泛函演算闭合。
 
-  **(2)** 直接计算单一项乘积常数项：$(U^{m_1} V^{n_1})(U^{m_2} V^{n_2}) = e^{2\pi i n_1 m_2\theta} U^{m_1+m_2} V^{n_1+n_2}$，仅当 $m_2 = -m_1,\ n_2 = -n_1$ 时出现 $U^0 V^0$，此时相位因子为 $e^{-2\pi i n_1 m_1 \theta}$，与反序乘积 $(U^{-m_1} V^{-n_1})(U^{m_1} V^{n_1})$ 的相位因子 $e^{2\pi i (-n_1) m_1 \theta} = e^{-2\pi i n_1 m_1 \theta}$ 精确相等，故 $\tau(ab) = \tau(ba)$。此外 $\tau(a^*a) = \sum_{m,n} |a_{m,n}|^2 \ge 0$。当 $\theta \notin {\mathbb{Q}}$ 时，任意迹 $\sigma$ 对 $(m, n) \ne (0, 0)$ 满足 $\sigma(U^m V^n) = \sigma(V U^m V^{n-1}) = e^{2\pi i m\theta}\sigma(U^m V^n)$（若 $m \ne 0$ 则 $e^{2\pi i m\theta} \ne 1$ 迫使 $\sigma(U^m V^n) = 0$；若 $m = 0, n \ne 0$ 则用 $U$ 换位同样得 $0$），故 $\tau$ 唯一。
+  **(2)** 直接计算单一项乘积常数项：$(U^{m_1} V^{n_1})(U^{m_2} V^{n_2}) = e^{2\pi i n_1 m_2\theta} U^{m_1+m_2} V^{n_1+n_2}$，仅当 $m_2 = -m_1,\ n_2 = -n_1$ 时出现 $U^0 V^0$，此时相位因子为 $e^{-2\pi i n_1 m_1 \theta}$，与反序乘积 $(U^{-m_1} V^{-n_1})(U^{m_1} V^{n_1})$ 的相位因子 $e^{2\pi i (-n_1) m_1 \theta} = e^{-2\pi i n_1 m_1 \theta}$ 精确相等，故 $\tau(ab) = \tau(ba)$。此外 $\tau(a^*a) = \sum_{m,n} |a_{m,n}|^2 \ge 0$。在整个 $A_\theta$ 上对环面作用取平均即得 $\tau(a)1$。若正元的平均为零，逐态作用后由非负性和连续性知各点取值均为零，故该正元为零，$\tau$ 忠实。当 $\theta \notin {\mathbb{Q}}$ 时，任意迹 $\sigma$ 对 $(m, n) \ne (0, 0)$ 满足 $\sigma(U^m V^n) = \sigma(V U^m V^{n-1}) = e^{2\pi i m\theta}\sigma(U^m V^n)$（若 $m \ne 0$ 则 $e^{2\pi i m\theta} \ne 1$ 迫使 $\sigma(U^m V^n) = 0$；若 $m = 0, n \ne 0$ 则用 $U$ 换位同样得 $0$），故 $\tau$ 唯一。
 
   **(3)** 显式作用为 $\delta_1\bigl(\sum a_{m,n} U^m V^n\bigr) = \sum 2\pi i m a_{m,n} U^m V^n$ 与 $\delta_2\bigl(\sum a_{m,n} U^m V^n\bigr) = \sum 2\pi i n a_{m,n} U^m V^n$（对偶于规范环面作用 $\alpha_{t_1, t_2}(U) = e^{2\pi i t_1} U, \alpha_{t_1, t_2}(V) = e^{2\pi i t_2} V$ 的无穷小生成元，故必为互相交换的 $*$-导子）。常数项 $m = n = 0$ 处系数被乘以 $0$，立得 $\tau(\delta_j(a)) = 0$。 $\blacksquare$
 
@@ -48,7 +48,7 @@ $$
 > 一个**谱三元组**（spectral triple）$(\mathcal{A}, \mathcal{H}, D)$ 由以下三件数据组成：
 >
 > 1. 一个复含幺 $*$-代数 $\mathcal{A}$，经忠实 $*$-表示映入复 Hilbert 空间 $\mathcal{H}$ 上的有界算子代数 $\mathcal{B}(\mathcal{H})$；
-> 2. $\mathcal{H}$ 上一个自伴（通常无界）算子 $D$，具有**紧预解式**（$(1 + D^2)^{-1/2}$ 为紧算子，即 $D$ 的谱由有限重离散实特征值组成且趋于 $\pm\infty$）；
+> 2. $\mathcal{H}$ 上一个自伴（通常无界）算子 $D$，具有**紧预解式**（$(1 + D^2)^{-1/2}$ 为紧算子，即 $D$ 的谱由有限重离散实特征值组成，每个有界区间内只有有限个）；
 > 3. **有界换位子条件**：对每个 $a \in \mathcal{A}$，$a$ 保持 $\mathrm{Dom}(D)$ 且换位子 $[D, a] \coloneqq Da - aD$ 延拓为 $\mathcal{H}$ 上的有界算子。
 >
 >   若 $\mathcal{H}$ 配备自伴分次算子 $\gamma$（$\gamma^2 = 1$）满足 $\gamma a = a\gamma$（$\forall a \in \mathcal{A}$）且 $\gamma D = -D\gamma$，则称**偶谱三元组**（否则称**奇谱三元组**）；若还存在反酉实结构 $J : \mathcal{H} \to \mathcal{H}$（满足 $J^2 = \varepsilon,\ JD = \varepsilon' DJ,\ J\gamma = \varepsilon'' \gamma J$，符号 $(\varepsilon, \varepsilon', \varepsilon'') \in \{\pm 1\}^3$ 由模 $8$ KO-维数决定）且满足**零阶条件** $[a, Jb^*J^{-1}] = 0$ 与**一阶条件** $[[D, a], Jb^*J^{-1}] = 0$，则称**实谱三元组**。
@@ -85,7 +85,7 @@ $$
 > $$
 >
 >     在闭连通 $\mathrm{Spin}^c$ Riemann 流形的典范谱三元组上，对任意两点 $x, y \in M$ 的赋值纯态 $\operatorname{ev}_x, \operatorname{ev}_y$，恒有 $d_D(\operatorname{ev}_x, \operatorname{ev}_y) = d_g(x, y)$（精确复原 Riemann 测地距离）。
-> 2. **Connes 重构定理**（精确陈述）：若交换实偶/奇谱三元组 $(\mathcal{A}, \mathcal{H}, D)$（$\mathcal{A}$ 为 Fréchet 预 $C^*$-代数）满足维数谱离散且有限、正则性（$a, [D, a] \in \bigcap_{k \ge 0}\mathrm{Dom}(\delta^k)$，其中 $\delta(T) = [|D|, T]$）、有限性（光滑向量空间 $\mathcal{H}_\infty = \bigcap_k \mathrm{Dom}(D^k)$ 为有限生成投射 $\mathcal{A}$-模）、一阶条件、定向性（存在代表体积形式的 Hochschild 循环）及 $K$-理论 Poincaré 对偶等公理，则必存在唯一的紧光滑定向 Riemann $\mathrm{Spin}^c$ 流形 $(M, g)$ 使 $\mathcal{A} \cong C^\infty(M)$ 且 $D$ 为某 $\mathrm{Spin}^c$ 旋量丛上的 Dirac 型算子。
+> 2. **Connes 重构定理**（要点）：交换谱三元组 $(\mathcal{A},\mathcal{H},D)$ 满足 Connes 的维数 $p$、一阶条件 $[[D,a],b]=0$、强正则性、定向性（反对称 Hochschild 循环）、有限性与绝对连续性公理时，可重构紧光滑定向流形 $M$，使 $\mathcal{A}\cong C^\infty(M)$。在偶数维，若 $\mathcal{A}''$ 在 $\mathcal{H}$ 上的表示重数为 $2^{p/2}$，则进一步得到 Riemann $\mathrm{Spin}^c$ 结构，$D$ 为旋量丛上的 Dirac 型算子。
 
 **(1) 的完整证明.** 先证 $d_D(\operatorname{ev}_x, \operatorname{ev}_y) \le d_g(x, y)$。取任意 $f \in C^\infty(M, {\mathbb{C}})$ 满足 $\|[D, f]\|_{\mathrm{op}} \le 1$。选相位 $e^{i\theta}$ 使 $|f(x) - f(y)| = e^{-i\theta}(f(x) - f(y))$，并置实值函数 $h \coloneqq \operatorname{Re}(e^{-i\theta} f) = \frac{1}{2}(e^{-i\theta} f + e^{i\theta}\bar f) \in C^\infty(M, {\mathbb{R}})$。因 $D$ 自伴，有 $[D, \bar f] = -[D, f]^*$，从而 $\|[D, h]\|_{\mathrm{op}} \le \frac{1}{2}(\|[D, f]\|_{\mathrm{op}} + \|[D, \bar f]\|_{\mathrm{op}}) = \|[D, f]\|_{\mathrm{op}} \le 1$。由引理 22.3 得 $\|\mathrm{d} h\|_\infty \le 1$，故对任意连接 $x, y$ 的分段光滑曲线 $\gamma : [0, 1] \to M$ 有
   
@@ -115,7 +115,7 @@ $$
     \end{aligned}
 $$
 
-  故两纯态 $\varphi_1(a) = a_1, \varphi_2(a) = a_2$ 的 Connes 距离恰好为 $d_D(\varphi_1, \varphi_2) = \frac{1}{|m|}$（由 $a = \operatorname{diag}(0, 1/|m|)$ 达到）。这表明非零距离无需路径连通性；在粒子物理标准模型的积几何 $M \times F$ 中，有限空间 $F$ 上 $D_F$ 的非对角元正对应 Yukawa 耦合 / Higgs 场，其倒数决定电弱规范玻色子质量标度。
+  故两纯态 $\varphi_1(a) = a_1, \varphi_2(a) = a_2$ 的 Connes 距离恰好为 $d_D(\varphi_1, \varphi_2) = \frac{1}{|m|}$（由 $a = \operatorname{diag}(0, 1/|m|)$ 达到）。这表明非零距离无需路径连通性。
 
 #### 例 22.6（圆周 $S^1$ 上的典范奇谱三元组）
 
@@ -145,9 +145,9 @@ $$
 > 1. **线性与酉/算子迹性**：$\operatorname{Tr}_\omega(ST) = \operatorname{Tr}_\omega(TS)$（对一切 $S \in \mathcal{B}(\mathcal{H}),\ T \in \mathcal{L}^{1,\infty}(\mathcal{H})$）；
 > 2. **杀死迹类算子**：对一切迹类算子 $T \in \mathcal{L}^1(\mathcal{H})$，均有 $\operatorname{Tr}_\omega(T) = 0$。
 
-**证明.** 令 $\sigma_N(T) \coloneqq \sum_{k=0}^{N-1} \mu_k(T)$ 为 Ky Fan 范数。对任意正算子 $T_1, T_2 \in \mathcal{L}^{1,\infty}_+$，由 Ky Fan 极大不等式得 $\sigma_N(T_1 + T_2) \le \sigma_N(T_1) + \sigma_N(T_2)$ 且 $\sigma_N(T_1) + \sigma_N(T_2) \le \sigma_{2N}(T_1 + T_2)$。两边除以 $\log N$，因 $\frac{\log(2N)}{\log N} \to 1$ 且 $\omega$ 满足伸缩不变性 $\omega(\sigma_{2N}/\log N) = \omega(\sigma_N/\log N)$，夹逼立得 $\operatorname{Tr}_\omega(T_1 + T_2) = \operatorname{Tr}_\omega(T_1) + \operatorname{Tr}_\omega(T_2)$。因 $\mathcal{L}^{1,\infty}$ 由其正锥张成且每个有界算子 $S$ 为四个酉算子的线性组合，对酉算子 $U$ 有 $\mu_k(UTU^*) = \mu_k(T)$，故 $\operatorname{Tr}_\omega(UT) = \operatorname{Tr}_\omega(TU)$，即证 (1)。对于 (2)，若 $T \in \mathcal{L}^1$ 则 $\sigma_N(|T|) \le \sum_{k=0}^\infty \mu_k(T) = \|T\|_1 < \infty$，从而 $0 \le \frac{\sigma_N(|T|)}{\log N} \le \frac{\|T\|_1}{\log N} \to 0$，故 $\operatorname{Tr}_\omega(T) = 0$。 $\blacksquare$
+**证明.** 令 $\sigma_N(T) \coloneqq \sum_{k=0}^{N-1} \mu_k(T)$ 为 Ky Fan 范数。对任意正算子 $T_1, T_2 \in \mathcal{L}^{1,\infty}_+$，由 Ky Fan 极大不等式得 $\sigma_N(T_1 + T_2) \le \sigma_N(T_1) + \sigma_N(T_2)$ 且 $\sigma_N(T_1) + \sigma_N(T_2) \le \sigma_{2N}(T_1 + T_2)$。两边除以 $\log N$，因 $\frac{\log(2N)}{\log N} \to 1$ ，而 $x_N=\sigma_N/\log N$ 满足 $x_{N+1}-x_N\to0$，将 $(x_{2N})$ 每项重复两次所得序列与 $(x_N)$ 之差趋于零。故由伸缩不变性得  $\omega(\sigma_{2N}/\log N) = \omega(\sigma_N/\log N)$，夹逼立得 $\operatorname{Tr}_\omega(T_1 + T_2) = \operatorname{Tr}_\omega(T_1) + \operatorname{Tr}_\omega(T_2)$。因 $\mathcal{L}^{1,\infty}$ 由其正锥张成且每个有界算子 $S$ 为四个酉算子的线性组合，对酉算子 $U$ 有 $\mu_k(UTU^*) = \mu_k(T)$，故 $\operatorname{Tr}_\omega(UT) = \operatorname{Tr}_\omega(TU)$，即证 (1)。对于 (2)，若 $T \in \mathcal{L}^1$ 则 $\sigma_N(|T|) \le \sum_{k=0}^\infty \mu_k(T) = \|T\|_1 < \infty$，从而 $0 \le \frac{\sigma_N(|T|)}{\log N} \le \frac{\|T\|_1}{\log N} \to 0$，故 $\operatorname{Tr}_\omega(T) = 0$。 $\blacksquare$
 
-若谱三元组 $(\mathcal{A}, \mathcal{H}, D)$ 是 **$d$-可和的**（即 $(1 + D^2)^{-d/2} \in \mathcal{L}^{1,\infty}(\mathcal{H})$），定义非交换积分 $-\!\!\!\int a\,|D|^{-d} \coloneqq \operatorname{Tr}_\omega(a\,|D|^{-d})$（此处 $|D|^{-d}$ 约定在 $\ker D$ 上置零）。在闭 $d$ 维 $\mathrm{Spin}^c$ 流形 $(M, g)$ 上，由 Weyl 特征值渐近律（第 17 章）与 Connes 迹定理，该值不依赖于 $\omega$（称为可测算子），精准匹配 Wodzicki 非交换残数并复原 Riemann 体积积分：
+若谱三元组 $(\mathcal{A}, \mathcal{H}, D)$ 是 **$d$-可和的**（即 $(1 + D^2)^{-d/2} \in \mathcal{L}^{1,\infty}(\mathcal{H})$），定义非交换积分 $-\!\!\!\int a\,|D|^{-d} \coloneqq \operatorname{Tr}_\omega(a\,|D|^{-d})$（此处 $|D|^{-d}$ 约定在 $\ker D$ 上置零）。在闭 $d$ 维 $\mathrm{Spin}^c$ 流形 $(M, g)$ 上，由 Weyl 特征值渐近律（第 17 章）与 Connes 迹定理，该值不依赖于 $\omega$（称为可测算子），等于 Wodzicki 非交换残数的 $1/d$并复原 Riemann 体积积分：
 
 $$
 -\!\!\!\int a\,|D|^{-d} = \operatorname{Tr}_\omega\bigl(a\,|D|^{-d}\bigr) = \frac{\operatorname{rank}(\mathcal{S})\,\Omega_{d-1}}{d(2\pi)^d} \int_M a\,\mathrm{d}\operatorname{Vol}_g \qquad (\forall a \in C^\infty(M)),
@@ -157,7 +157,7 @@ $$
 
 ### 22.2.2 $(b, B)$-双复形、周期循环上同调与 Chern–Connes 配对
 
-回调卷四第 6.2 节的 Hochschild 上同调与循环同调。设 $\mathcal{A}$ 为含幺 ${\mathbb{C}}$-代数，记 $n$-上链空间 $C^n(\mathcal{A}) \coloneqq \operatorname{Hom}_{\mathbb{C}}(\mathcal{A}^{\otimes(n+1)}, {\mathbb{C}})$（视作 $(n+1)$-多重线性泛函）。在 $C^*(\mathcal{A})$ 上引入如下基本算子：
+回调卷四第 6.2 节的 Hochschild 上同调与循环同调。设 $\mathcal{A}$ 为含幺 ${\mathbb{C}}$-代数，记 $n$-上链空间 $C^n(\mathcal{A}) \coloneqq \operatorname{Hom}_{\mathbb{C}}(\mathcal{A}^{\otimes(n+1)}, {\mathbb{C}})$（视作 $(n+1)$-多重线性泛函）。相应的 Hochschild 上同调记为 $HH^n(\mathcal A)=HH^n(\mathcal A,\mathcal A^*)$，系数为对偶双模。在 $C^*(\mathcal{A})$ 上引入如下基本算子：
 
 - **Hochschild 上边界** $b : C^n \to C^{n+1}$ 与无回绕部分 $b' : C^n \to C^{n+1}$：
   
@@ -204,24 +204,24 @@ $$
 B^2 = N s (1 - \lambda) N s (1 - \lambda) = 0.
 $$
 
-  最后验证三条标准恒等式：(i) $b's + sb' = \mathrm{id}$（展开 $(sb'\varphi)(a_0, \dots, a_n) = \varphi(1\cdot a_0, a_1, \dots, a_n) + \sum_{j=1}^n (-1)^j\varphi(1, a_0, \dots, a_{j-1}a_j, \dots, a_n) = \varphi(a_0, \dots, a_n) - (b's\varphi)(a_0, \dots, a_n)$）；(ii) $bN = Nb'$ 与 $(1 - \lambda)b = b'(1 - \lambda)$（循环重排 $b$ 中的首尾结合项）。合并即得
+  展开 $sb'\varphi$，首项为 $\varphi$，其余各项之和为 $-b's\varphi$，故 $b's+sb'=\mathrm{id}$。将首尾相乘项作循环重排，又得 $bN=Nb'$ 与 $(1-\lambda)b=b'(1-\lambda)$。合并即得
   
 $$
 bB + Bb = b N s (1 - \lambda) + N s (1 - \lambda) b = N(b's + sb')(1 - \lambda) = N(1 - \lambda) = 0.
 $$
 
-  将双复形 $B^{\bullet, \bullet}$ 沿第一列 $p = 0$（即 Hochschild 复形 $(C^\bullet, b)$）作截断，余下部分移位 $(1, 1)$ 后恰同构于 $B^{\bullet, \bullet}$ 本身，故得短正合列 $0 \to (C^\bullet, b) \to \mathrm{Tot}(B^{\bullet, \bullet}) \xrightarrow{S} \mathrm{Tot}(B^{\bullet, \bullet})[2] \to 0$，其长正合列正是 SBI 序列。 $\blacksquare$
+  记 $T^\bullet=\mathrm{Tot}(B^{\bullet,\bullet})$。向右上平移 $(1,1)$ 将 $T^{\bullet-2}$ 同构地映到 $p\ge 1$ 的子复形，商复形恰为第一列 $(C^\bullet,b)$。短正合列 $0\to T^{\bullet-2}\xrightarrow{S}T^\bullet\xrightarrow{I}(C^\bullet,b)\to 0$ 的连接同态由横向微分 $B$ 诱导，所得长正合列即 SBI 序列。 $\blacksquare$
 
-（当 $\mathcal{A} = C^\infty(M)$ 为紧光滑流形函数代数时，Connes–HKR 定理给出 $HP^{\mathrm{ev}}(C^\infty(M)) \cong \bigoplus_k H^{2k}_{\mathrm{dR}}(M; {\mathbb{C}})$ 与 $HP^{\mathrm{odd}}(C^\infty(M)) \cong \bigoplus_k H^{2k+1}_{\mathrm{dR}}(M; {\mathbb{C}})$，精确复原全部 de Rham 上同调。）
+（对紧光滑流形 $M$，取连续多重线性泛函作上链，Connes 定理给出 $HP^i(C^\infty(M))\cong\bigoplus_{k\equiv i\bmod 2}H_k^{\mathrm{dR}}(M;{\mathbb{C}})$。右边是流的 de Rham 同调，即相应 de Rham 上同调的对偶。）
 
 > [!IMPORTANT] 定理 22.9（Chern–Connes 配对与 Powers–Rieffel 投射）
-> 1. **Chern–Connes 配对的同伦不变性**：设 $\tau \in ZC^{2m}(\mathcal{A})$ 为偶循环上闭链（满足 $b\tau = 0$ 且 $\lambda\tau = \tau$，其在 $2m+1$ 个变量下循环不变）。对任意投射矩阵 $e \in M_N(\mathcal{A})$（$e^2 = e = e^*$），定义
+> 1. **Chern–Connes 配对的同伦不变性**。设 $\tau$ 是含幺 Fréchet $*$-代数 $\mathcal{A}$ 上的连续循环 $2m$-上闭链，即 $b\tau=0$ 且 $\lambda\tau=\tau$。对投射矩阵 $e\in M_N(\mathcal{A})$（$e^2=e=e^*$），定义
 >
 > $$
 > \langle [e],\, [\tau] \rangle \coloneqq \frac{1}{m!}\,(\tau \# \operatorname{tr})(e, e, \dots, e) \qquad (\text{共 } 2m + 1 \text{ 个 } e),
 > $$
 >
->     其中 $(\tau \# \operatorname{tr})(a_0 \otimes M_0, \dots, a_{2m} \otimes M_{2m}) \coloneqq \tau(a_0, \dots, a_{2m})\operatorname{tr}(M_0 \cdots M_{2m})$。该数沿任意光滑投射路径 $e_t$ 保持常数，从而仅依赖 $[e] \in K_0(\mathcal{A})$ 与 $[\tau] \in HP^{\mathrm{ev}}(\mathcal{A})$。
+>     其中 $(\tau \# \operatorname{tr})(a_0 \otimes M_0, \dots, a_{2m} \otimes M_{2m}) \coloneqq \tau(a_0, \dots, a_{2m})\operatorname{tr}(M_0 \cdots M_{2m})$。该数沿光滑投射路径保持不变，对分块直和可加，因而给出 $K_0(\mathcal{A})$ 与 $HC^{2m}(\mathcal{A})$ 的配对。这里 $K_0$ 取投射的稳定光滑同伦模型，$HC$ 取连续上链。
 > 2. **非交换环面 $A_\theta$ 上的偶 $2$-循环上闭链与 Powers–Rieffel 投射**：由命题 22.1 的迹态 $\tau$ 与导子 $(\delta_1, \delta_2)$ 构造
 >
 > $$
@@ -246,7 +246,23 @@ $$
 \frac{\mathrm{d}}{\mathrm{d} t}\tau(e, \dots, e) = (2m + 1)\,\tau(\dot e, e, \dots, e) = (2m + 1)\bigl(\tau(Xe, e, \dots, e) - \tau(eX, e, \dots, e)\bigr).
 $$
 
-  在 $b\tau(X, e, e, \dots, e) = 0$（共 $2m + 2$ 项）中，中间 $2m$ 项因 $e^2 = e$ 而交替相消（$\sum_{j=1}^{2m}(-1)^j = 0$），仅余 $\tau(Xe, e, \dots, e) - \tau(eX, e, \dots, e) = 0$，故 $\frac{\mathrm{d}}{\mathrm{d} t}\tau(e_t, \dots, e_t) = 0$。
+  在 $b\tau(X, e, e, \dots, e) = 0$（共 $2m + 2$ 项）中，中间 $2m$ 项因 $e^2 = e$ 而交替相消（$\sum_{j=1}^{2m}(-1)^j = 0$），仅余 $\tau(Xe, e, \dots, e) - \tau(eX, e, \dots, e) = 0$，故 $\frac{\mathrm{d}}{\mathrm{d} t}\tau(e_t, \dots, e_t) = 0$。分块直和的可加性由矩阵迹的可加性得到。若 $\tau=b\psi$ 是循环上边缘，则由 $e^2=e$ 与 $\psi$ 的奇次循环反对称性，
+
+$$
+(b\psi)(e,\ldots,e)=\psi(e,\ldots,e)=-\psi(e,\ldots,e)=0.
+$$
+
+  因此配对只依赖于固定次数的循环上同调类。
+
+  为与周期算子 $S$ 相容，在 $M_N(\mathcal{A})$ 的归一化链复形中取投射的 Chern 特征
+
+$$
+c_0=e,\qquad
+    c_{2k}=(-1)^k\frac{(2k)!}{k!}
+    \left(e-\frac12 I_N\right)\otimes e^{\otimes 2k}\quad(k\ge1).
+$$
+
+  由 $e^2=e$ 直接算得 $b c_{2k}=-B c_{2k-2}$，故用各分量与总上闭链逐项配对再求和，与周期平移 $S$ 相容。对归一化循环 $2m$-上闭链 $\tau$，取唯一非零分量为 $(-1)^m(\tau\#\operatorname{tr})/(2m)!$ 的总上闭链，即得 (1) 的公式。
 
   **(2) $\tau_2$ 为循环 $2$-上闭链**。利用 $\tau\circ\delta_j = 0$ 与 $\delta_1\delta_2 = \delta_2\delta_1$：
   
@@ -264,15 +280,15 @@ $$
 
 ### 22.3.1 Connes–Moscovici 局部指标公式
 
-给定正则谱三元组 $(\mathcal{A}, \mathcal{H}, D)$（即 $a, [D, a] \in \bigcap_{k \ge 0}\mathrm{Dom}(\delta^k)$，$\delta(T) = [|D|, T]$），记由全部 $\delta^k(a), \delta^k([D, a])$ 生成的算子代数为 $\mathcal{B}$。定义其**维数谱**（dimension spectrum）$\Sigma \subset {\mathbb{C}}$ 为所有谱 zeta 函数 $\zeta_b(z) \coloneqq \operatorname{Tr}(b\,|D|^{-z})$（$\operatorname{Re} z > p, b \in \mathcal{B}$）的亚纯延拓极点集合（经典 $d$ 维流形的维数谱为 $\{0, 1, \dots, d\}$ 且全为单极点；Cantor 分形则会出现非实复极点）。
+给定正则谱三元组 $(\mathcal{A}, \mathcal{H}, D)$（即 $a, [D, a] \in \bigcap_{k \ge 0}\mathrm{Dom}(\delta^k)$，$\delta(T) = [|D|, T]$），记由全部 $\delta^k(a), \delta^k([D, a])$ 生成的算子代数为 $\mathcal{B}$。设三元组为 $p$-可和，以下 zeta 函数均可亚纯延拓。定义其**维数谱**（dimension spectrum）$\Sigma \subset {\mathbb{C}}$ 为所有谱 zeta 函数 $\zeta_b(z) \coloneqq \operatorname{Tr}(b\,|D|^{-z})$（$\operatorname{Re} z > p, b \in \mathcal{B}$）的亚纯延拓极点集合（经典 $d$ 维流形的Dirac 三元组的极点至多为单极点，包含于 $\{d-j:j\in{\mathbb{Z}}_{\ge0}\}$；某些分形三元组还会出现非实极点）。
 
 > [!IMPORTANT] 定理 22.10（Connes–Moscovici 局部指标定理（陈述））
-> 设 $(\mathcal{A}, \mathcal{H}, D)$ 为满足正则性与离散单极点维数谱 $\Sigma$ 的谱三元组。置 $T^{(j)} \coloneqq \nabla^j(T)$，其中 $\nabla(T) \coloneqq D^2 T - T D^2$，并记非交换留数迹为 $-\!\!\!\int P \coloneqq \operatorname{Res}_{z=0}\operatorname{Tr}(P\,|D|^{-2z})$。则：
+> 设 $(\mathcal{A}, \mathcal{H}, D)$ 为有限可和且满足正则性与离散单极点维数谱 $\Sigma$ 的谱三元组。置 $T^{(j)} \coloneqq \nabla^j(T)$，其中 $\nabla(T) \coloneqq D^2 T - T D^2$，并记非交换留数迹为 $\mathcal{R}(P) \coloneqq \operatorname{Res}_{z=0}\operatorname{Tr}(P\,|D|^{-z})$。则：
 >
-> 1. **奇情形**（与 $K_1(\mathcal{A})$ 配对）：以下仅含有限个非零项的分量 $(\varphi_n)_{n=1,3,\dots}$ 构成 $(b, B)$-双复形中的奇上闭链，其与 $K_1(\mathcal{A})$ 的配对等于扭转 Dirac 算子的 Fredholm 指标：
+> 1. **奇情形**（与 $K_1(\mathcal{A})$ 配对）：以下仅含有限个非零项的分量 $(\varphi_n)_{n=1,3,\dots}$ 构成 $(b, B)$-双复形中的奇上闭链，其与 $K_1(\mathcal{A})$ 的配对等于压缩算子 $PuP:P\mathcal H^N\to P\mathcal H^N$ 的 Fredholm 指标，其中 $u\in M_N(\mathcal A)$ 为酉元，$P=\mathbf1_{[0,\infty)}(D)\otimes I_N$：
 >
 > $$
-> \varphi_n(a_0, \dots, a_n) = \sum_{k} c_{n, k} -\!\!\!\int a_0 [D, a_1]^{(k_1)} \cdots [D, a_n]^{(k_n)} |D|^{-n - 2|k|},
+> \varphi_n(a_0, \dots, a_n) = \sum_{k} c_{n, k}\,\mathcal{R}\bigl(a_0 [D, a_1]^{(k_1)} \cdots [D, a_n]^{(k_n)} |D|^{-n - 2|k|}\bigr),
 > $$
 >
 >     其中多重指标 $k = (k_1, \dots, k_n) \in {\mathbb{Z}}_{\ge 0}^n$，$|k| = \sum k_j$，显式常数为
@@ -288,7 +304,7 @@ $$
 
 为把协变的 $K$-理论与逆变的 $K$-同调（由谱三元组实现）纳入同一双变元范畴，Kasparov 对可分 $C^*$-代数 $A, B$ 定义双变元阿贝尔群 $KK_*(A, B)$：其循环为 $(A, B)$-双模（右 Hilbert $B$-模配 $A$ 的左 $*$-表示与广义自伴 Fredholm 算子 $F$），并具满足结合律的双线性 **Kasparov 交积** $KK_i(A, B) \otimes KK_j(B, C) \to KK_{i+j}(A, C)$。特例 $KK_*({\mathbb{C}}, B) \cong K_*(B)$ 与 $KK_*(A, {\mathbb{C}}) \cong K^*(A)$ 使 $KK$ 成为以可分 $C^*$-代数为对象的稳定三角化范畴。
 
-对任意可数离散群 $\Gamma$，记 $C^*_r(\Gamma)$ 为其**约化群 $C^*$-代数**（由 $\ell^2(\Gamma)$ 上左正则表示生成），$\underline{E}\Gamma$ 为**真 $\Gamma$-作用泛空间**（允许有限稳定子；当 $\Gamma$ 无挠时即为通常分类空间 $B\Gamma$，衔接第 14.3 节）。定义等变拓扑 $K$-同调 $K_*^{\mathrm{top}}(\underline{E}\Gamma) \coloneqq \varinjlim_{X \subset \underline{E}\Gamma} KK_*^\Gamma(C_0(X), {\mathbb{C}})$（遍历 $\Gamma$-紧不变子空间 $X$）。
+对任意可数离散群 $\Gamma$，记 $C^*_r(\Gamma)$ 为其**约化群 $C^*$-代数**（由 $\ell^2(\Gamma)$ 上左正则表示生成），$\underline{E}\Gamma$ 为**真 $\Gamma$-作用泛空间**（允许有限稳定子；当 $\Gamma$ 无挠时可取自由可缩空间 $E\Gamma$，其商 $E\Gamma/\Gamma$ 才是分类空间 $B\Gamma$，衔接第 14.3 节）。定义等变拓扑 $K$-同调 $K_*^{\mathrm{top}}(\underline{E}\Gamma) \coloneqq \varinjlim_{X \subset \underline{E}\Gamma} KK_*^\Gamma(C_0(X), {\mathbb{C}})$（遍历 $\Gamma$-紧不变子空间 $X$）。
 
 > [!NOTE] 定义 22.11（Baum–Connes 装配映射与猜想）
 > 通过把 $\Gamma$-等变椭圆算子的高阶指数映入约化群 $C^*$-代数的 $K$-理论，得到自然群同态——**Baum–Connes 装配映射**（assembly map）：
@@ -305,14 +321,14 @@ $$
 > 1. 若 $\mu_\Gamma$ 单射（当 $\Gamma$ 无挠时），则 $\Gamma$ 满足 **Novikov 高阶符号差猜想**（闭定向流形带基本群 $\Gamma$ 的高阶符号差为定向同伦不变量，深化第 19.2 节 Hirzebruch 符号差定理）；
 > 2. 若 $\Gamma$ 无挠且 $\mu_\Gamma : K_0(B\Gamma) \to K_0(C^*_r(\Gamma))$ 满射，则 $\Gamma$ 满足 **Kadison–Kaplansky 幂等元猜想**：$C^*_r(\Gamma)$ 不含任何除 $0, 1$ 外的非平凡投射（$e^2 = e = e^*$）。
 
-**(2) 的完整证明.** 在 $C^*_r(\Gamma)$ 上定义忠实规范化典范迹 $\tau(x) \coloneqq \langle \delta_1, x\delta_1 \rangle_{\ell^2(\Gamma)}$（对群代数元素即取单位元系数），它诱导群同态 $\tau_* : K_0(C^*_r(\Gamma)) \to {\mathbb{R}}$。因 $\Gamma$ 无挠，$\underline{E}\Gamma = B\Gamma$，故每个类 $x \in K_0(B\Gamma)$ 可由某闭流形上的 $\Gamma$-覆叠椭圆算子代表；由 Atiyah $L^2$-指标定理，$\tau_*(\mu_\Gamma(x))$ 等于该椭圆算子在底紧流形上的通常 Fredholm 指标，恒为整数，即 $\tau_*(\operatorname{im} \mu_\Gamma) \subseteq {\mathbb{Z}}$。由满射性得 $\tau_*(K_0(C^*_r(\Gamma))) \subseteq {\mathbb{Z}}$。现设 $e \in C^*_r(\Gamma)$ 为任一投射，因 $0 \le e \le 1$ 且 $\tau$ 忠实正定，有 $0 \le \tau(e) \le \tau(1) = 1$；又 $\tau(e) = \tau_*([e]) \in {\mathbb{Z}}$，故必有 $\tau(e) = 0$（忠实性迫使 $e = 0$）或 $\tau(1 - e) = 0$（忠实性迫使 $e = 1$）。 $\blacksquare$
+**(2) 的完整证明.** 在 $C^*_r(\Gamma)$ 上定义忠实规范化典范迹 $\tau(x) \coloneqq \langle \delta_1, x\delta_1 \rangle_{\ell^2(\Gamma)}$（对群代数元素即取单位元系数），它诱导群同态 $\tau_* : K_0(C^*_r(\Gamma)) \to {\mathbb{R}}$。因 $\Gamma$ 无挠，$\underline{E}\Gamma=E\Gamma$，自由作用下 $K_0^{\mathrm{top}}(E\Gamma)\cong K_0(B\Gamma)$，故每个类 $x \in K_0(B\Gamma)$ 可由某闭流形上的 $\Gamma$-覆叠椭圆算子代表；由 Atiyah $L^2$-指标定理，$\tau_*(\mu_\Gamma(x))$ 等于该椭圆算子在底紧流形上的通常 Fredholm 指标，恒为整数，即 $\tau_*(\operatorname{im} \mu_\Gamma) \subseteq {\mathbb{Z}}$。由满射性得 $\tau_*(K_0(C^*_r(\Gamma))) \subseteq {\mathbb{Z}}$。现设 $e \in C^*_r(\Gamma)$ 为任一投射，因 $0 \le e \le 1$ 且 $\tau$ 忠实正定，有 $0 \le \tau(e) \le \tau(1) = 1$；又 $\tau(e) = \tau_*([e]) \in {\mathbb{Z}}$，故必有 $\tau(e) = 0$（忠实性迫使 $e = 0$）或 $\tau(1 - e) = 0$（忠实性迫使 $e = 1$）。 $\blacksquare$
 
-（该猜想已在所有顺从群、双曲群、满足 Haagerup 性质的群以及实/$p$-进半单李群的格群上确立。）
+（例如，对具有 Haagerup 性质的群及双曲群，Baum–Connes 装配映射是同构。）
 
 > [!WARNING] 非交换几何中的四类典型陷阱
 > 1. **商拓扑坍缩**：无理旋转商空间 $S^1/\langle R_\theta \rangle$ 拓扑平庸，仅靠 $C(S^1/\langle R_\theta\rangle) = {\mathbb{C}}$ 无法区分不同无理数 $\theta$；必须转向交叉积代数 $A_\theta$，其 Morita 等价类恰由 $\mathrm{GL}_2({\mathbb{Z}})$ 分式线性轨道划分。
 > 2. **零次指标的非局部性**：定理 22.10 中 $\varphi_0$ 不能写成无因子留数 $\operatorname{Res}_{z=0}\operatorname{Tr}(\gamma a_0 |D|^{-2z})$；例如有限维 Hilbert 空间上的偶谱三元组中 $\operatorname{Tr}(\gamma a_0 |D|^{-2z})$ 处处全纯，其通常留数为零，却完全可以有 $\operatorname{ind}(D^+) = \operatorname{str}(1) \ne 0$。
-> 3. **带系数 Baum–Connes 的反例**：虽然无系数版本对大量群类成立，但引入一般系数 $C^*$-代数 $A$ 后的强版本（乃至局部紧群胚版本）存在 Gromov 怪物群反例（因函子 $G \mapsto K_0(C^*_r(G))$ 不满足半正合性）。
+> 3. **带系数 Baum–Connes 的反例**：固定群 $\Gamma$，若带任意系数的装配映射都为同构，函子 $A\mapsto K_*(A\rtimes_r\Gamma)$ 必须半正合。Higson、Lafforgue 与 Skandalis 利用含扩张图的群构造了违反这一条件的例子。
 > 4. **有理截断的正则性代价**：数值构造 Powers–Rieffel 投射时若用分段 $C^1$ 的 $\sin^2/\cos^2$ 过渡函数（第 22.4 节），则 $g'$ 在端点 $0, \varepsilon$ 存在跳跃，离散 Chern 数按较低阶收敛（$q=89$ 时达 $0.998754$）；改用 $C^\infty$ 鼓包过渡可显著加速收敛至整数 $1$。
 
 ### 22.3.3 物理接口：整数量子霍尔效应与谱作用量
@@ -329,18 +345,18 @@ $$
 \sigma_H = \frac{e^2}{h}\cdot \frac{1}{2\pi i}\,\tau\bigl(P_F[\delta_1 P_F, \delta_2 P_F]\bigr) \in \frac{e^2}{h}\,{\mathbb{Z}}.
 $$
 
-  配合积分态密度（能隙内 $\tau(P_F) \in \tau_*(K_0(A_\theta)) = {\mathbb{Z}} + \theta{\mathbb{Z}}$ 的能隙标号定理），在有理磁通 $\phi = p/q$ 下第 $r$ 个能隙满足 $\frac{r}{q} = d_r + c_r \frac{p}{q}$，即著名 **TKNN Diophantine 方程**：
+  回到周期 Harper 模型，配合积分态密度（能隙内 $\tau(P_F) \in \tau_*(K_0(A_\theta)) = {\mathbb{Z}} + \theta{\mathbb{Z}}$ 的能隙标号定理），在有理磁通 $\phi = p/q$ 下第 $r$ 个能隙满足 $\frac{r}{q} = d_r + c_r \frac{p}{q}$，即著名 **TKNN Diophantine 方程**：
   
 $$
 q d_r + p c_r = r \qquad \bigl(d_r \in {\mathbb{Z}},\ |c_r| < \tfrac{q}{2}\bigr).
 $$
-2. **Chamseddine–Connes 谱作用量原理**：对于描述四维引力与粒子物理标准模型的积实谱三元组 $M \times F$（$M$ 为 $4$ 维闭 $\mathrm{Spin}$ 流形，$F$ 为代数 $\mathcal{A}_F = {\mathbb{C}} \oplus \mathbb{H} \oplus M_3({\mathbb{C}})$ 上的有限谱三元组），内部涨落 $D \mapsto D + A + JAJ^{-1}$ 统一给出全部规范玻色子与 Higgs 场。取正偶截断函数 $f \in C_c^\infty({\mathbb{R}}_+)$ 与能标 $\Lambda > 0$，纯谱不变量**谱作用量**按偶阶热核系数 $a_{2j}(D^2)$（衔接第 19.3 节 McKean–Singer 公式）作大 $\Lambda$ 渐近展开：
+2. **Chamseddine–Connes 谱作用量原理**：对于描述四维引力与粒子物理标准模型的积实谱三元组 $M \times F$（$M$ 为 $4$ 维闭 $\mathrm{Spin}$ 流形，$F$ 为代数 $\mathcal{A}_F = {\mathbb{C}} \oplus \mathbb{H} \oplus M_3({\mathbb{C}})$ 上的有限谱三元组），内部涨落 $D \mapsto D + A + JAJ^{-1}$ 统一给出全部规范玻色子与 Higgs 场。取非负偶截断函数 $f \in C_c^\infty({\mathbb{R}})$ 与能标 $\Lambda > 0$，纯谱不变量**谱作用量**按偶阶热核系数 $a_{2j}(D^2)$（衔接第 19.3 节 McKean–Singer 公式）作大 $\Lambda$ 渐近展开：
   
 $$
 S_b(D) \coloneqq \operatorname{Tr}\bigl(f(D/\Lambda)\bigr) \sim f_4 \Lambda^4 a_0(D^2) + f_2 \Lambda^2 a_2(D^2) + f_0 a_4(D^2) + O(\Lambda^{-2}),
 $$
 
-  其中矩系数 $f_4 = \int_0^\infty f(u)u^3\,\mathrm{d} u,\ f_2 = \int_0^\infty f(u)u\,\mathrm{d} u,\ f_0 = f(0)$，前三项依次自然重构宇宙学常数项、Einstein–Hilbert 引力作用量（$\int \operatorname{Scal}_g\,\mathrm{d}\operatorname{Vol}_g$）以及 Yang–Mills 规范场作用量配 Higgs 四次势与最小耦合项。
+  按 $\operatorname{Tr}(e^{-tD^2})\sim\sum_j t^{j-2}a_{2j}(D^2)$ 的约定，矩系数为 $f_4 = 2\int_0^\infty f(u)u^3\,\mathrm{d} u,\ f_2 = 2\int_0^\infty f(u)u\,\mathrm{d} u,\ f_0 = f(0)$，前三项依次自然重构宇宙学常数项、Einstein–Hilbert 引力作用量（$\int \operatorname{Scal}_g\,\mathrm{d}\operatorname{Vol}_g$）以及 Yang–Mills 规范场作用量配 Higgs 四次势与最小耦合项。
 
 ## 22.4 代码：两点距离、Powers–Rieffel 投射与 Harper 算子 TKNN 不变量
 
@@ -348,7 +364,7 @@ $$
 
 #### Python / NumPy：Connes 距离、Powers–Rieffel 投射与 Harper 能隙 Chern 数
 
-下方脚本验证本章三大核心定理：(1) 有限两点空间谱三元组（例 22.5）中 Connes 距离恰为 $1/|m|$；(2) 沿 Fibonacci 有理逼近序列 $p/q = 8/21, 21/55, 34/89 \to \frac{3-\sqrt{5}}{2}$ 构造有限矩阵旋转代数中的 Powers–Rieffel 投射 $e = f(U) + g(U)V + V^*g(U)$，校验 $\|e^2 - e\| \le 1.2 \times 10^{-14}$、$e^* = e$、$\tau(e) = p/q$ 及非交换第一 Chern 数收敛于整数 $1$；(3) 用第 16.4 节 Fukui–Hatsugai–Suzuki 离散 Berry 曲率算法计算 $p/q = 1/3, 2/5, 1/5$ 的 Harper 哈密顿量能带 Chern 数并检验全部能隙严格服从 TKNN 方程 $q d_r + p c_r = r$。
+下方脚本验证本章三大核心定理：(1) 有限两点空间谱三元组（例 22.5）中 Connes 距离恰为 $1/|m|$；(2) 沿 Fibonacci 有理逼近序列 $p/q = 8/21, 21/55, 34/89 \to \frac{3-\sqrt{5}}{2}$ 构造有限矩阵旋转代数中的 Powers–Rieffel 投射 $e = f(U) + g(U)V + V^*g(U)$，校验 $\|e^2 - e\| \le 1.2 \times 10^{-14}$、$e^* = e$、$\tau(e) = p/q$ 及非交换第一 Chern 数收敛于整数 $1$（先对旋转代数中的表达式求导，再在网格上取值，以矩阵归一化迹近似积分）；(3) 用第 16.4 节 Fukui–Hatsugai–Suzuki 离散 Berry 曲率算法计算 $p/q = 1/3, 2/5, 1/5$ 的 Harper 哈密顿量能带 Chern 数并检验全部能隙严格服从 TKNN 方程 $q d_r + p c_r = r$。
 
 ```python
 import numpy as np

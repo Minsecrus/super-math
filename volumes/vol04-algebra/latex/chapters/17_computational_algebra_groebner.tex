@@ -4,7 +4,7 @@
 \chapter{计算代数：Gröbner 基、实半代数与数域算法}\label{ch:17}
 
 \begin{intuition}[从存在性定理到有限步计算]
-  本卷前面的许多结论是存在性的：Hilbert 基定理说 $k[x_1, \dots, x_n]$ 的理想有限生成，零点定理说没有公共零点的多项式生成单位理想，数域 $K$ 的整数环 $\OO_K$ 是秩为 $[K:\Q]$ 的自由 $\Z$-模，有限域上的多项式唯一地分解为不可约因子之积。本章讨论如何从有限的输入（若干多项式，或一个首一整系数多项式）出发，在有限步内把这些对象实际算出来，并说明所需的代价。一元情形的工具是带余除法：$k[x]$ 中余式唯一，理想 $(f_1, \dots, f_s)$ 等于 $(\gcd(f_1, \dots, f_s))$，最大公因式由 Euclid 算法求出。多元情形的带余除法依赖除式的排列次序，余式不唯一；第~19.1--19.2 节引入单项式序与 Gröbner 基，恢复余式的唯一性，由此解决理想成员问题、消元与多项式方程组求解；实数上的不等式系统由柱形代数分解处理。第~17.3 节转向算术：整基与素理想分解归结为模 $p$ 的多项式分解，后者在有限域上有确定性算法（Berlekamp）与概率算法（Cantor--Zassenhaus），再经 Hensel 提升回到 $\Z[x]$。
+  本卷前面的许多结论是存在性的：Hilbert 基定理说 $k[x_1, \dots, x_n]$ 的理想有限生成，零点定理说没有公共零点的多项式生成单位理想，数域 $K$ 的整数环 $\OO_K$ 是秩为 $[K:\Q]$ 的自由 $\Z$-模，有限域上的多项式唯一地分解为不可约因子之积。本章讨论如何从有限的输入（若干多项式，或一个首一整系数多项式）出发，在有限步内把这些对象实际算出来，并说明所需的代价。一元情形的工具是带余除法：$k[x]$ 中余式唯一，理想 $(f_1, \dots, f_s)$ 等于 $(\gcd(f_1, \dots, f_s))$，最大公因式由 Euclid 算法求出。多元情形的带余除法依赖除式的排列次序，余式不唯一；第~17.1--17.2 节引入单项式序与 Gröbner 基，恢复余式的唯一性，由此解决理想成员问题、消元与多项式方程组求解；实数上的不等式系统由柱形代数分解处理。第~17.3 节转向算术：整基与素理想分解归结为模 $p$ 的多项式分解，后者在有限域上有确定性算法（Berlekamp）与概率算法（Cantor--Zassenhaus），再经 Hensel 提升回到 $\Z[x]$。
 
   三大试水宇宙中，“消去首项”这一操作有三种形式。\textbf{算术}：$\Z$ 的理想 $(a_1, \dots, a_s)$ 由 $\gcd$ 生成，成员判定就是整除判定；$\Z^m$ 中有限生成子群的成员判定用整数矩阵的 Hermite 标准形，即只用整行变换的消元。\textbf{几何}：在 $k[x_1, \dots, x_n]$ 中按单项式序约化首项，约化 Gröbner 基是理想的完全不变量（定理~\ref{thm:ch19-reduced}）；字典序 Gröbner 基把方程组化为三角形，对应于把代数集逐次投影到坐标子空间。\textbf{非交换线性}：一组线性型的约化 Gröbner 基就是系数矩阵的简化行阶梯形，Buchberger 算法在这里就是 Gauss 消元；零维理想 $I$ 的商 $k[x_1, \dots, x_n]/I$ 是有限维线性空间，乘以 $x_i$ 给出两两交换的矩阵，$k$ 代数闭时其特征值恰为解的第 $i$ 个坐标（命题~\ref{prop:ch19-eigen}）；有限域上的 Berlekamp 算法把多项式分解化为 Frobenius 矩阵 $Q - I$ 的零空间计算。
 \end{intuition}
@@ -30,7 +30,7 @@
   取定单项式序。对非零 $f = \sum_\alpha c_\alpha x^\alpha$，令 $\multideg(f) = \max\{\alpha : c_\alpha \ne 0\}$，首系数 $\LC(f) = c_{\multideg(f)}$，首单项式 $\LM(f) = x^{\multideg(f)}$，首项 $\LT(f) = \LC(f)\LM(f)$。由 (i) 得 $\multideg(fg) = \multideg(f) + \multideg(g)$；若 $f + g \ne 0$，则 $\multideg(f + g) \le \max\{\multideg(f), \multideg(g)\}$，且两者不等时取等号。
 \end{definition}
 \begin{example}[同一多项式在三个序下的首项]\label{ex:ch19-orders}
-  在 $k[x, y, z]$ 中取 $f = x^3 + 2xy^3 - 3x^2yz$。lex 下 $f = x^3 - 3x^2yz + 2xy^3$，$\LT(f) = x^3$；grlex 下两个四次单项式按 lex 比较，$f = -3x^2yz + 2xy^3 + x^3$，$\LT(f) = -3x^2yz$；grevlex 下 $(1,3,0) - (2,1,1) = (-1, 2, -1)$ 最右边的非零分量为负，故 $xy^3 > x^2yz$，$f = 2xy^3 - 3x^2yz + x^3$，$\LT(f) = 2xy^3$。
+  在 $\Q[x, y, z]$ 中取 $f = x^3 + 2xy^3 - 3x^2yz$。lex 下 $f = x^3 - 3x^2yz + 2xy^3$，$\LT(f) = x^3$；grlex 下两个四次单项式按 lex 比较，$f = -3x^2yz + 2xy^3 + x^3$，$\LT(f) = -3x^2yz$；grevlex 下 $(1,3,0) - (2,1,1) = (-1, 2, -1)$ 最右边的非零分量为负，故 $xy^3 > x^2yz$，$f = 2xy^3 - 3x^2yz + x^3$，$\LT(f) = 2xy^3$。
 \end{example}
 \subsection{多元带余除法}
 \begin{theorem}[多元带余除法]\label{thm:ch19-division}
@@ -96,7 +96,7 @@
   \idxtarget{idx:ch19-groebner-basis}取定单项式序。理想 $I \ne 0$ 的有限子集 $G = \{g_1, \dots, g_t\}$ 称为 $I$ 的 \textbf{Gröbner 基}（Gröbner basis），若 $(\LT(g_1), \dots, \LT(g_t)) = (\LT(I))$，即 $I$ 中每个非零元素的首项都被某个 $\LT(g_i)$ 整除。
 \end{definition}
 
-由定理~\ref{thm:ch19-hilbert}，每个非零理想都有 Gröbner 基，且 Gröbner 基生成该理想。
+由定理~\ref{thm:ch19-hilbert}，每个非零理想都有 Gröbner 基，且 Gröbner 基生成该理想。约定零理想的约化 Gröbner 基为空集。
 \begin{proposition}[正规形]\label{prop:ch19-normal-form}
   设 $G$ 是 $I$ 的 Gröbner 基，$f \in S$。则存在唯一的 $r \in S$，使 $r$ 的单项式都不被任何 $\LT(g_i)$ 整除且 $f - r \in I$。因此 $\overline{f}^G$ 与 $G$ 中元素的排列次序无关，且 $f \in I$ 当且仅当 $\overline{f}^G = 0$。
 \end{proposition}
@@ -153,7 +153,7 @@
   加入的 $r$ 都属于 $I$，故 $G$ 始终生成 $I$；终止时由 Buchberger 判据 (2) 知 $G$ 是 Gröbner 基。若 $r \ne 0$ 被加入，则 $\LT(r)$ 不被原 $G$ 中任何首项整除，故 $(\LT(G))$ 严格增大。单项式理想的严格升链不可能无限：其并仍是单项式理想，由 Dickson 引理由有限个单项式生成，这些单项式落在链中某一项里，此后链不再增大。故只能加入有限个元素，之后的一轮不再有非零余式，算法终止。
 \end{proof}
 
-实际实现中只需处理新产生的对，并跳过首单项式互素的对：这时 $S$-多项式自动有标准表示（乘积判据，习题~17.5），由判据 (3)，跳过它们不影响结论。在两个极端情形中，Buchberger 算法化为熟知的算法。$n = 1$ 时，对 $\deg f \ge \deg g$ 有 $S(f, g) = f/\LC(f) - x^{\deg f - \deg g}g/\LC(g)$，约化过程就是 Euclid 算法，约化 Gröbner 基是 $\{\gcd(f_1, \dots, f_s)\}$。若各 $f_i$ 都是一次多项式，则首项是第一个系数非零的变元，首项变元相同的两个 $f_i$ 的 S-多项式就是一次消去该变元的行变换，首项变元不同的对其首单项式互素；最后的约化 Gröbner 基就是系数矩阵（含常数列）的简化行阶梯形的非零行，Buchberger 算法化为 Gauss--Jordan 消元。
+实际实现中只需处理新产生的对，并跳过首单项式互素的对：这时 $S$-多项式自动有标准表示（乘积判据，习题~17.4），由判据 (3)，跳过它们不影响结论。在两个极端情形中，Buchberger 算法化为熟知的算法。$n = 1$ 时，对 $\deg f \ge \deg g$ 有 $S(f, g) = f/\LC(f) - x^{\deg f - \deg g}g/\LC(g)$，约化过程就是 Euclid 算法，约化 Gröbner 基是 $\{\gcd(f_1, \dots, f_s)\}$。若各 $f_i$ 都是一次多项式，则首项是第一个系数非零的变元，首项变元相同的两个 $f_i$ 的 S-多项式就是一次消去该变元的行变换，首项变元不同的对其首单项式互素；若线性方程组相容，约化 Gröbner 基就是增广矩阵的简化行阶梯形的非零行，若不相容，则消元得到非零常数，约化 Gröbner 基为 $\{1\}$。
 \begin{definition}[极小与约化 Gröbner 基]\label{def:ch19-reduced}
   $I$ 的 Gröbner 基 $G$ 称为\textbf{极小的}（minimal），若对每个 $g \in G$ 有 $\LC(g) = 1$ 且 $\LT(g) \notin (\LT(G \setminus \{g\}))$；称为\textbf{约化的}（reduced），若对每个 $g \in G$ 有 $\LC(g) = 1$ 且 $g$ 的每个单项式都不属于 $(\LT(G \setminus \{g\}))$。
 \end{definition}
@@ -211,7 +211,7 @@
 
 例如 $x = uv$，$y = v$，$z = u^2$ 消去 $u, v$ 得 $J_2 = (x^2 - y^2z)$（Whitney 伞面）。在 $\C$ 上参数化是满的；在 $\R$ 上，$V(J_2)$ 中的半直线 $\{(0, 0, z) : z < 0\}$ 不在像中，它属于像的 Zariski 闭包。
 
-\textbf{应用二：解方程组。}lex Gröbner 基把方程组化为三角形，最后一个元素只含最后一个变元。
+\textbf{应用二：解方程组。}当 $S/I$ 有限维且非零时，末变元的幂在商中线性相关，故 lex Gröbner 基含有只涉及末变元的一元多项式，可从它开始逐步求解。
 \begin{example}[一个三元方程组]\label{ex:ch19-system}
   方程组 $x^2 + y^2 + z^2 = 4$，$x^2 + 2y^2 = 5$，$xz = 1$ 生成的理想关于 lex（$x > y > z$）的约化 Gröbner 基为
   \[ x + 2z^3 - 3z,\quad y^2 - z^2 - 1,\quad z^4 - \tfrac32z^2 + \tfrac12 \]
@@ -257,7 +257,7 @@ Buchberger 算法总会终止，但代价可能很高。Mayr 与 Meyer 构造了
   对每个有限集 $\mathcal F \subseteq \Q[x_1, \dots, x_n]$，存在适配于 $\mathcal F$ 的柱形代数分解，且可以能行地算出各胞腔的样本点与定义条件；若 $\mathcal F$ 含 $s \ge 1$ 个次数不超过 $d \ge 1$ 的多项式，则胞腔个数不超过 $(2sd)^{2^{O(n)}}$。
 \end{theorem}
 \begin{proof}[证明要点]
-  \emph{投影阶段}：令 $\operatorname{Proj}(\mathcal F) \subseteq \R[x_1, \dots, x_{n-1}]$ 由各 $f \in \mathcal F$ 关于 $x_n$ 的系数、判别式 $\operatorname{Res}_{x_n}(f, \partial f/\partial x_n)$、两两结式 $\operatorname{Res}_{x_n}(f, g)$ 以及相应的子结式系数组成。关键引理是：在 $\R^{n-1}$ 的连通半代数集 $C$ 上，若 $\operatorname{Proj}(\mathcal F)$ 中各多项式符号不变，则各 $f(c, x_n)$ 的实根个数不变，并由互不相交的连续函数给出（可描绘性）。递归地对 $\operatorname{Proj}(\mathcal F)$ 构造 $\R^{n-1}$ 的分解。\emph{提升阶段}：在每个底胞腔的样本点 $c$ 处，用 Sturm 序列隔离 $\prod_ff(c, x_n)$ 的实根，得到其上方的胞腔。每次投影使多项式的个数与次数大致平方，$n$ 次递归给出双指数界。
+  \emph{投影阶段}：令 $\operatorname{Proj}(\mathcal F) \subseteq \R[x_1, \dots, x_{n-1}]$ 由各 $f \in \mathcal F$ 关于 $x_n$ 的系数、与导数的结式 $\operatorname{Res}_{x_n}(f, \partial f/\partial x_n)$、两两结式 $\operatorname{Res}_{x_n}(f, g)$ 以及相应的子结式系数组成（为处理次数下降，也对各阶非零截断取相应投影多项式）。关键引理是：在 $\R^{n-1}$ 的连通半代数集 $C$ 上，若 $\operatorname{Proj}(\mathcal F)$ 中各多项式符号不变，则各 $f(c,x_n)$ 或在整个 $C$ 上恒为零多项式，或次数固定、互异实根个数不变，各非零多项式的根函数两两重合或处处不交（可描绘性）。递归地对 $\operatorname{Proj}(\mathcal F)$ 构造 $\R^{n-1}$ 的分解。\emph{提升阶段}：在每个底胞腔的样本点 $c$ 处，去掉恒为零的多项式，用 Sturm 序列隔离其余多项式之积的互异实根，得到其上方的胞腔。每次投影使多项式的个数与次数大致平方，$n$ 次递归给出双指数界。
 \end{proof}
 \begin{theorem}[Sturm]\label{thm:ch19-sturm}
   设 $R$ 为实闭域，$f \in R[x]$ 非常数。令 $f_0 = f$，$f_1 = f'$，$f_{i+1} = -\operatorname{rem}(f_{i-1}, f_i)$，直到 $f_{m+1} = 0$。对 $c \in R$ 记 $w(c)$ 为 $f_0(c), \dots, f_m(c)$ 去掉零之后的变号次数。若 $a < b$ 都不是 $f$ 的根，则 $f$ 在 $(a, b)$ 中互异根的个数等于 $w(a) - w(b)$。
@@ -265,7 +265,7 @@ Buchberger 算法总会终止，但代价可能很高。Mayr 与 Meyer 构造了
 
 证明从略，其要点是 $w(c)$ 只在 $f$ 的根处改变，且经过每个根时恰好减少 $1$。例如 $f = x^3 - 3x + 1$ 的 Sturm 序列为 $f$、$3x^2 - 3$、$2x - 1$、$\frac94$，在 $-\infty, 0, +\infty$ 处的变号次数为 $3, 2, 0$，故 $f$ 有一个负根与两个正根。
 \begin{example}[圆的柱形代数分解与量词消去]\label{ex:ch19-cad-circle}
-  取 $\mathcal F = \{x^2 + y^2 - 1\}$。投影：关于 $y$ 的首项系数为 $1$，判别式 $\operatorname{Res}_y(f, 2y) = 4(x^2 - 1)$ 在 $x = \pm1$ 处为零，$\R$ 被分为 $(-\infty, -1)$、$\{-1\}$、$(-1, 1)$、$\{1\}$、$(1, \infty)$。提升：在样本点 $x = -2, -1, 0, 1, 2$ 处 $f(x, y)$ 的实根个数为 $0, 1, 2, 1, 0$，其上方分别有 $1, 3, 5, 3, 1$ 个胞腔，共 $13$ 个。由此读出 $\exists y\,(x^2 + y^2 - 1 = 0) \iff -1 \le x \le 1$：右边是上方有使 $f = 0$ 的胞腔的那些底胞腔之并。同样可得 $\exists x\,(ax^2 + bx + c = 0)$ 的无量词形式
+  取 $\mathcal F = \{x^2 + y^2 - 1\}$。投影：关于 $y$ 的首项系数为 $1$，结式 $\operatorname{Res}_y(f, 2y) = 4(x^2 - 1)$ 在 $x = \pm1$ 处为零，$\R$ 被分为 $(-\infty, -1)$、$\{-1\}$、$(-1, 1)$、$\{1\}$、$(1, \infty)$。提升：在样本点 $x = -2, -1, 0, 1, 2$ 处 $f(x, y)$ 的实根个数为 $0, 1, 2, 1, 0$，其上方分别有 $1, 3, 5, 3, 1$ 个胞腔，共 $13$ 个。由此读出 $\exists y\,(x^2 + y^2 - 1 = 0) \iff -1 \le x \le 1$：右边是上方有使 $f = 0$ 的胞腔的那些底胞腔之并。同样可得 $\exists x\,(ax^2 + bx + c = 0)$ 的无量词形式
   \[ \begin{aligned} &(a \ne 0 \wedge b^2 - 4ac \ge 0) \\ \vee\ &(a = 0 \wedge b \ne 0) \vee (a = b = c = 0). \end{aligned} \]
 \end{example}
 
@@ -309,7 +309,7 @@ Buchberger 算法总会终止，但代价可能很高。Mayr 与 Meyer 构造了
   $f = x^4 + 1$，$q = 3$：$x^0 = 1$，$x^3$，$x^6 \equiv -x^2$，$x^9 \equiv x$，故 $Q$ 的四行为 $(1,0,0,0)$、$(0,0,0,1)$、$(0,0,2,0)$、$(0,1,0,0)$。$vQ = v$ 化为 $v_2 = 0$，$v_1 = v_3$，故 $r = 2$，$B$ 由 $1$ 与 $h = x^3 + x$ 张成。在 $\F_3[x]/(x^2 + x + 2)$ 中 $h \equiv 2$，在 $\F_3[x]/(x^2 + 2x + 2)$ 中 $h \equiv 1$，于是 $\gcd(f, h - 1) = x^2 + 2x + 2$，$\gcd(f, h - 2) = x^2 + x + 2$，$\gcd(f, h) = 1$。
 \end{example}
 
-计算 $Q$（先用反复平方以 $O(\log q)$ 次模乘求出 $x^q \bmod f$，再逐次乘以它）与其零空间共需 $O(n^2\log q + n^3)$ 次域运算，但 (2) 要对 $q$ 个常数取 $\gcd$，运算量关于 $q$（而非 $\log q$）是多项式的。$q$ 很大时改用随机化：对随机的 $h \in B$ 计算 $\gcd(f, h^{(q-1)/2} - 1)$，原理与下面的定理相同。
+计算 $Q$（先用反复平方以 $O(\log q)$ 次模乘求出 $x^q \bmod f$，再逐次乘以它）与其零空间共需 $O(n^2\log q + n^3)$ 次域运算，但 (2) 要对 $q$ 个常数取 $\gcd$，运算量关于 $q$（而非 $\log q$）是多项式的。$q$ 为大奇数时可改用随机化：对随机的 $h \in B$ 计算 $\gcd(f, h^{(q-1)/2} - 1)$，原理与下面的定理相同。
 \subsection{\texorpdfstring{Cantor--Zassenhaus 与 $\Z[x]$ 上的 Hensel 提升}{Cantor--Zassenhaus 与 Z[x] 上的 Hensel 提升}}
 
 不同次分解之后，只需分解不可约因子次数都等于 $d$ 的无平方多项式。
@@ -332,12 +332,12 @@ Buchberger 算法总会终止，但代价可能很高。Mayr 与 Meyer 构造了
   且 $g_{k+1}$ 首一、次数为 $m$。\textbf{唯一}：设 $(g', h')$ 也满足条件，且已知 $g' \equiv g_k$，$h' \equiv h_k \pmod{p^j}$，$1 \le j < k$。写 $g' = g_k + p^ju$，$h' = h_k + p^jv$，$\deg u < m$。由 $g'h' - g_kh_k = p^j(uh_k + vg_k) + p^{2j}uv \equiv 0 \pmod{p^k}$ 得 $\bar u\bar h + \bar v\bar g = 0$，于是 $\bar g \mid \bar u$，由次数 $\bar u = 0$，进而 $\bar v = 0$，即同余对 $p^{j+1}$ 成立。归纳到 $j = k$。
 \end{proof}
 
-\textbf{Zassenhaus 方法}。设 $f \in \Z[x]$ 首一且无平方因子（先在 $\Q[x]$ 中做无平方分解；首项系数为 $c$ 的 $n$ 次本原多项式 $f$ 经 $c^{n-1}f(x/c)$ 化为首一情形，再把所得因子 $g_j$ 换成 $g_j(cx)$ 的本原部分）。(i) 取素数 $p \nmid \disc(f)$，于是 $\bar f$ 无平方因子；(ii) 在 $\F_p[x]$ 中分解 $\bar f = \bar g_1\cdots\bar g_r$；(iii) 反复应用定理~\ref{thm:ch19-hensel} 得 $f \equiv g_1\cdots g_r \pmod{p^k}$，其中 $p^k > 2C$，$C$ 是 $f$ 的首一因子的系数绝对值的上界；(iv) 对 $\{1, \dots, r\}$ 的子集 $S$ 按大小递增，取 $\prod_{i \in S}g_i \bmod p^k$ 的系数落在 $(-p^k/2, p^k/2]$ 中的代表 $G_S$，在 $\Z[x]$ 中试除 $f$，成功则记录因子 $G_S$，以 $f/G_S$ 代替 $f$，并从指标集中去掉 $S$。正确性：若 $f = GH$，$G$ 首一，则 $\bar G = \prod_{i \in S}\bar g_i$ 对某个 $S$ 成立，由提升的唯一性 $G \equiv \prod_{i \in S}g_i \pmod{p^k}$，而 $G$ 的系数绝对值不超过 $C < p^k/2$，故 $G = G_S$。系数界可取如下：若 $f = x^n + a_1x^{n-1} + \cdots + a_n$，$B = \max_i|a_i|$，则 $f$ 的复根 $z$ 满足 $|z| < 1 + B$（否则 $|a_1z^{n-1} + \cdots + a_n| \le B\frac{|z|^n - 1}{|z| - 1} < |z|^n$），故 $m$ 次首一因子的 $x^{m-j}$ 项系数不超过 $\binom mj(1 + B)^j$。
+\textbf{Zassenhaus 方法}。设 $f \in \Z[x]$ 首一且无平方因子（先在 $\Q[x]$ 中做无平方分解；首项系数为 $c$ 的 $n$ 次本原多项式 $f$ 经 $c^{n-1}f(x/c)$ 化为首一情形，再把所得因子 $g_j$ 换成 $g_j(cx)$ 的本原部分）。(i) 取素数 $p \nmid \disc(f)$，于是 $\bar f$ 无平方因子；(ii) 在 $\F_p[x]$ 中分解 $\bar f = \bar g_1\cdots\bar g_r$；(iii) 反复应用定理~\ref{thm:ch19-hensel} 得 $f \equiv g_1\cdots g_r \pmod{p^k}$，其中 $p^k > 2C$，$C$ 是 $f$ 的首一因子的系数绝对值的上界；(iv) 对 $\{1, \dots, r\}$ 的非空子集 $S$ 按大小递增，取 $\prod_{i \in S}g_i \bmod p^k$ 的系数落在 $(-p^k/2, p^k/2]$ 中的代表 $G_S$，在 $\Z[x]$ 中试除 $f$，成功则记录因子 $G_S$，以 $f/G_S$ 代替 $f$，并从指标集中去掉 $S$。真因子与其余因子对应互补子集，只需对每对互补子集试一个较小者（等大时任选）；若无真因子则记录剩余多项式，结束重组。正确性：若 $f = GH$，$G$ 首一，则 $\bar G = \prod_{i \in S}\bar g_i$ 对某个 $S$ 成立，由提升的唯一性 $G \equiv \prod_{i \in S}g_i \pmod{p^k}$，而 $G$ 的系数绝对值不超过 $C < p^k/2$，故 $G = G_S$。系数界可取如下：若 $f = x^n + a_1x^{n-1} + \cdots + a_n$，$B = \max_i|a_i|$，则 $f$ 的复根 $z$ 满足 $|z| < 1 + B$（否则 $|a_1z^{n-1} + \cdots + a_n| \le B\frac{|z|^n - 1}{|z| - 1} < |z|^n$），故 $m$ 次首一因子的 $x^{m-j}$ 项系数不超过 $\binom mj(1 + B)^j$。
 \begin{example}[$x^4 + 1$ 与 $x^4 + 4$]\label{ex:ch19-zassenhaus}
   取 $p = 3$（两者判别式为 $2^8$ 与 $2^{14}$）。模 $3$ 两者相同：$x^4 + 1 \equiv x^4 + 4 \equiv (x^2 + x + 2)(x^2 + 2x + 2)$，$r = 2$，可能的首一因子是二次的。对 $x^4 + 1$，$B = 1$，二次首一因子的系数不超过 $\binom2j2^j \le 4$，取 $p^k = 9 > 8$；对 $x^4 + 4$，试除成功本身就给出分解，不需要系数界。提升到模 $9$：$x^4 + 1 \equiv (x^2 + 4x - 1)(x^2 - 4x - 1)$，而 $(x^2 + 4x - 1)(x^2 - 4x - 1) = x^4 - 18x^2 + 1 \ne x^4 + 1$，试除失败，故 $x^4 + 1$ 在 $\Z[x]$ 中不可约；$x^4 + 4 \equiv (x^2 - 2x + 2)(x^2 + 2x + 2)$，试除成功，这就是 $x^4 + 4$ 在 $\Z[x]$ 中的分解。
 \end{example}
 
-步骤 (iv) 在最坏情形下要检查 $2^{r-1}$ 个子集。$x^4 - 10x^2 + 1$（$\sqrt2 + \sqrt3$ 的极小多项式）在 $\Q$ 上不可约，但其 Galois 群 $(\Z/2)^2$ 不含 $4$-轮换，故模每个不整除判别式 $2^{14}\cdot3^2$ 的素数都至少有两个不可约因子（模 $2$、$3$ 时它分别是 $(x + 1)^4$ 与 $(x^2 + 1)^2$）；对 $m$ 个互异素数的平方根之和的极小多项式（次数 $2^m$，Galois 群 $(\Z/2)^m$），模每个不整除判别式的素数 $p$ 都至少有 $2^{m-1}$ 个因子，重组的代价关于次数是指数的。
+步骤 (iv) 在最坏情形下要检查 $2^{r-1}-1$ 个非空真子集。$x^4 - 10x^2 + 1$（$\sqrt2 + \sqrt3$ 的极小多项式）在 $\Q$ 上不可约，但其 Galois 群 $(\Z/2)^2$ 不含 $4$-轮换，故模每个不整除判别式 $2^{14}\cdot3^2$ 的素数都至少有两个不可约因子（模 $2$、$3$ 时它分别是 $(x + 1)^4$ 与 $(x^2 + 1)^2$）；对 $m$ 个互异素数的平方根之和的极小多项式（次数 $2^m$，Galois 群 $(\Z/2)^m$），模每个不整除判别式的素数 $p$ 都至少有 $2^{m-1}$ 个因子，重组的代价关于次数是指数的。
 
 （为消除上述指数级重组瓶颈，LLL 多项式时间分解算法见卷六第~4 章。）
 
@@ -511,7 +511,7 @@ print(f"r=2, q^d=25: failure rate {fails / N:.4f}, exact {1 / 25**2 + (24 / 25)*
 \end{codemirror}
 \begin{masterbox}[分类账本与跨章联系：计算代数]
   \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{理想的完全不变量}。取定单项式序，理想 $I \subseteq k[x_1, \dots, x_n]$ 由其约化 Gröbner 基完全确定（定理~\ref{thm:ch19-reduced}）；$I = J$、$I \subseteq J$、$f \in I$ 都化为正规形计算。标准单项式给出 $S/I$ 的基与 Hilbert 函数，从而给出维数与次数（第~9.3 节）；零维时，交换矩阵族 $(m_{x_1}, \dots, m_{x_n})$ 的联合特征值就是 $V(I)$ 的点（命题~\ref{prop:ch19-eigen}）。$n = 1$ 时不变量是首一的 $\gcd$，线性情形是简化行阶梯形。
+    \item \textbf{理想的完全不变量}。取定单项式序，理想 $I \subseteq k[x_1, \dots, x_n]$ 由其约化 Gröbner 基完全确定（定理~\ref{thm:ch19-reduced}）；$I = J$、$I \subseteq J$、$f \in I$ 都化为正规形计算。标准单项式给出 $S/I$ 的基，在齐次情形或使用分次序时也给出 Hilbert 函数，从而给出维数与次数（第~9.3 节）；零维时，交换矩阵族 $(m_{x_1}, \dots, m_{x_n})$ 的联合特征值就是 $V(I)$ 的点（命题~\ref{prop:ch19-eigen}）。$n = 1$ 时不变量是首一的 $\gcd$，线性情形是简化行阶梯形。
     \item \textbf{实半代数集}。适配于 $\mathcal F$ 的柱形代数分解把 $\R^n$ 按 $\mathcal F$ 的符号条件分类；Tarski--Seidenberg 定理即量词消去，它支撑第~8.3 节的转移原理与 Hilbert 第 17 问题，二次方程的消去实例见卷二第~1 章，平方和证书的半定规划方法见卷十第~11 章。
     \item \textbf{数域与整数格}。次数与判别式不是数域的完全不变量（见卷六第~4 章）。素数 $p$ 的分解型由 $\F_p$-代数 $\OO_K/p\OO_K$ 决定；$p \nmid [\OO_K : \Z[\alpha]]$ 时由 $f \bmod p$ 读出（卷六第~1.2 节），否则由 Dedekind 判据、Round 2 与行 Hermite 标准形（卷六第~4 章）求 $p$-极大序与规范整基。
     \item \textbf{多项式分解与符号积分}。有限域上无平方多项式的不可约因子个数等于 Berlekamp 子代数的维数 $n - \rank(Q - I)$，不同次分解对应 Frobenius 轮换型（第~7.3、8.1 节）；经 Hensel 提升后，LLL 格基约化将 $\Z[x]$ 上的因子重组化为多项式时间算法（卷六第~4 章）。微分域上，Liouville 定理与 Risch 算法（定理~\ref{thm:ch19-liouville}）延续第~8.1 节的 Picard--Vessiot 框架，将初等函数的不定积分归结为有理函数约化、结式与 Risch 微分方程。

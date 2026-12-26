@@ -80,7 +80,7 @@
 | 第 9 章 有限元、自适应网格、谱方法与伴随优化 | Süli FEM Ch. 1–4；FEniCS Book Ch. 1–2；LL FEniCS Ch. 2；Blondel–Roulet DP Ch. 10 | Python：2D P1 三角有限元（验证 $H^1/L^2$ 阶）+ 1D 热方程初值反演离散伴随与 Tikhonov；热逆时炸裂 | 调用卷三第 15–16 章 Sobolev 空间与椭圆弱解及卷五第 20 章离散外微积分；衔接第 17 章 PINN/FNO |
 | 第 10 章 高维数值积分、方差缩减、QMC 与 UQ | Owen MC Ch. 2、8–10；Owen QMC Ch. 15–16；Giles MLMC §1–3；SS Filtering Ch. 10–11；RW GPML Ch. 2 | Python：MC vs 控制变量 vs Sobol QMC vs MLMC 收敛阶 + Lorenz-63 EnKF 与粒子滤波同化；高维 IS ESS 塌缩 | 调用卷七第 1–3 章随机过程与滤波；输出至第 15 章 MCMC 与第 13 章贝叶斯优化 |
 | 第 11 章 凸分析、Fenchel 对偶、单纯形与锥/整数规划 | BV CVX Ch. 2–5、11；Bubeck Opt Ch. 1、5；Duchi InfoStat App. B–C | Python：原始-对偶路径跟踪 LP 内点法 + Max-Cut SDP 与 Goemans–Williamson 舍入；Slater 失效间隙 | 调用卷九第 7–8 章网络流与近似舍入；奠基第 12–13 章优化与第 16 章 OT 对偶 |
-| 第 12 章 现代一阶、二阶、分裂与在线优化引擎 | Bubeck Opt Ch. 3–4；Hazan OCO Ch. 2–3、5；Boyd ADMM §2–3；GG SGD §2、9 | Python：病态 Lasso 上 ISTA/FISTA/L-BFGS/ADMM 对比 + 单纯形镜像下降 vs OGD 遗憾；步长超 $2/L$ 发散 | 呼应卷九第 9 章无悔学习至 CCE；输出至第 13 章非凸与卷七第 5 章高维估计算法 |
+| 第 12 章 现代一阶、二阶、分裂与在线优化引擎 | Bubeck Opt Ch. 3–4；Hazan OCO Ch. 2–3、5；Boyd ADMM §2–3；GG SGD §2、9 | Python：病态 Lasso 上 ISTA/FISTA/平滑后 L-BFGS-B/ADMM 对比 + 单纯形镜像下降 vs OGD 遗憾；步长超 $2/L$ 可发散 | 呼应卷九第 9 章无悔学习至 CCE；输出至第 13 章非凸与卷七第 5 章高维估计算法 |
 | 第 13 章 非凸优化、鞍点博弈、黎曼流形与零阶优化 | GG SGD §2–5；Boumal Manifolds Ch. 3–4、7；Bubeck Opt §4.5、§6.3 | Python：双线性博弈同时 GD vs 外梯度法 + Stiefel 流形黎曼梯度 PCA + 扰动 GD 逃鞍；同时 GD 螺线发散 | 调用卷五第 4 章 Riemann 几何与测地线；输出至卷七第 5 章信息几何与第 17 章深度学习训练 |
 | 第 14 章 最优控制、多臂老虎机与强化学习数学 | LS Bandits Ch. 7、11、15、36–38；SB RL Ch. 3–4、13；Hazan OCO Ch. 6 | Python：倒立摆 LQR Riccati 闭环 + UCB1/Thompson/EXP3 遗憾 + MDP 与 Baird 死三角发散复现 | 调用卷三第 3 章压缩映射与本卷第 12 章在线遗憾；贯通控制、博弈与决策 |
 

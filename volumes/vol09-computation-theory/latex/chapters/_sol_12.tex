@@ -4,13 +4,13 @@
 \section*{第~12 章\texorpdfstring{\quad}{ }电路、通信、证明复杂度与细粒度/参数化硬度}
 
 \begin{solution}[\ref{ex:ch12-1}]
-利用第~10 章的不可判定停机语言 $\mathrm{HALT}_{\mathrm{TM}}$，将全体图灵机-输入对 $\langle M,w\rangle$ 按标准二进制无前导零解释与正整数 $n\in\N_+$ 一一对应，定义一元语言
+利用第~10 章的不可判定停机语言 $\mathrm{HALT}_{\mathrm{TM}}$，在二进制编码 $\langle M,w\rangle$ 前加一位 $1$，将所得串解释为正整数 $n$ 的标准二进制表示，定义一元语言
 \[
   U_{\mathrm{HALT}} \coloneqq \bigl\{1^n : n\text{ 对应的 }\langle M,w\rangle\in\mathrm{HALT}_{\mathrm{TM}}\bigr\}.
 \]
 因为映射 $\langle M,w\rangle\mapsto 1^n$ 可计算（反之亦然），若 $U_{\mathrm{HALT}}$ 可判定则 $\mathrm{HALT}_{\mathrm{TM}}$ 可判定，故 $U_{\mathrm{HALT}}\notin\mathsf{R}$。
 
-然而 $U_{\mathrm{HALT}}\in\cPpoly$。事实上\emph{任何}一元语言 $U\subseteq\{1\}^*$ 都属于 $\cPpoly$：对每个输入长度 $n\ge 1$，若 $1^n\in U$，则令电路 $C_n$ 为常值逻辑与门 $x_1\land x_2\land\cdots\land x_n$（仅在全 $1$ 串上输出 $1$，规模 $n-1$）；若 $1^n\notin U$，则令 $C_n$ 为恒输出 $0$ 的单门电路（规模 $1$）。因为非一致电路定义只要求每个长度 $n$ \emph{存在}小电路 $C_n$，不要求存在统一算法由 $n$ 生成 $C_n$，于是电路族本身充当了无穷多不可计算建议位。反之，为证存在属于 $\mathsf{R}\setminus\cPpoly$ 的语言，仅凭一致时间层级定理无法直接导出非一致电路下界，但可借助定理~\ref{thm:ch13-shannon} 的 Shannon 计数下界构造显式可判定语言 $L_{\mathrm{hard}}$：对每个长度 $n<9$ 规定拒绝一切输入；对每个 $n\ge 9$，按字典序遍历全部 $2^{2^n}$ 张 $n$ 元布尔函数真值表，并逐一枚举规模不超过 $\lfloor 2^n/(4n)\rfloor$ 的全部二元扇入布尔电路以检验该真值表是否可被计算。由定理~\ref{thm:ch13-shannon} 必存在无法被上述小电路计算的函数，取字典序首个此类函数记作 $f_n^*$，并规定 $x\in L_{\mathrm{hard}}\iff f_{|x|}^*(x)=1$。该穷举过程对任意输入 $x$ 均在有限步内停机且仅耗 $O(2^{|x|})$ 工作空间，故 $L_{\mathrm{hard}}\in\mathsf{EXPSPACE}\subseteq\mathsf{R}$；另一方面，$L_{\mathrm{hard}}$ 在一切长度 $n\ge 9$ 上均需规模严格大于 $2^n/(4n)$ 的电路，从而 $L_{\mathrm{hard}}\notin\cPpoly$。由此 $\mathsf{R}$ 与 $\cPpoly$ 互不包含。
+然而 $U_{\mathrm{HALT}}\in\cPpoly$。事实上\emph{任何}一元语言 $U\subseteq\{1\}^*$ 都属于 $\cPpoly$：对每个输入长度 $n\ge 1$，若 $1^n\in U$，则令电路 $C_n$ 为二元与门组成的电路 $x_1\land x_2\land\cdots\land x_n$（仅在全 $1$ 串上输出 $1$，规模 $n-1$）；若 $1^n\notin U$，则令 $C_n$ 为恒输出 $0$ 的单门电路（规模 $1$）。因为非一致电路定义只要求每个长度 $n$ \emph{存在}小电路 $C_n$，不要求存在统一算法由 $n$ 生成 $C_n$，于是电路族本身充当了无穷多不可计算建议位。反之，为证存在属于 $\mathsf{R}\setminus\cPpoly$ 的语言，仅凭一致时间层级定理无法直接导出非一致电路下界，但可借助定理~\ref{thm:ch13-shannon} 的 Shannon 计数下界构造显式可判定语言 $L_{\mathrm{hard}}$：对每个长度 $n<9$ 规定拒绝一切输入；对每个 $n\ge 9$，按字典序遍历全部 $2^{2^n}$ 张 $n$ 元布尔函数真值表，并逐一枚举规模不超过 $\lfloor 2^n/(4n)\rfloor$ 的全部二元扇入布尔电路以检验该真值表是否可被计算。由定理~\ref{thm:ch13-shannon} 必存在无法被上述小电路计算的函数，取字典序首个此类函数记作 $f_n^*$，并规定 $x\in L_{\mathrm{hard}}\iff f_{|x|}^*(x)=1$。该穷举过程对任意输入 $x$ 均在有限步内停机且仅耗 $O(2^{|x|})$ 工作空间，故 $L_{\mathrm{hard}}\in\mathsf{EXPSPACE}\subseteq\mathsf{R}$；另一方面，$L_{\mathrm{hard}}$ 在一切长度 $n\ge 9$ 上均需规模严格大于 $2^n/(4n)$ 的电路，从而 $L_{\mathrm{hard}}\notin\cPpoly$。由此 $\mathsf{R}$ 与 $\cPpoly$ 互不包含。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-2}]
@@ -30,13 +30,13 @@
 \begin{solution}[\ref{ex:ch12-3}]
 考察对角集合 $D\coloneqq\{(x,x) : x\in\{0,1\}^n\}$（共 $2^n$ 对，均满足 $\mathrm{EQ}_n(x,x)=1$）。由引理~\ref{lem:ch13-rect}，最优协议的每片 $1$-叶子对应单色矩形 $A_\ell\times B_\ell$。若某片 $1$-叶子同时包含两条不同的对角输入 $(x,x)$ 与 $(x',x')$（$x\neq x'$），则矩形闭包性迫使 $(x,x')\in A_\ell\times B_\ell$，于是协议对 $(x,x')$ 也输出 $1$，与 $\mathrm{EQ}_n(x,x')=0$ 矛盾。因此每片 $1$-叶子至多覆盖 $D$ 中的 $1$ 个元素，协议至少有 $2^n$ 片 $1$-叶子。当 $n\ge 1$ 时存在不等输入对 $(0^n, 10^{n-1})$，故至少还须有 $1$ 片 $0$-叶子。总叶数 $L\ge 2^n+1$，于是树深 $D(\mathrm{EQ}_n)\ge\lceil\log_2(2^n+1)\rceil = n+1$。
 
-匹配上界的 $(n+1)$ 位协议：甲直接发送全部 $n$ 位输入 $x$，乙比较 $x=y$ 后回传 $1$ 位答案，双方共同获知输出。若放宽为仅需乙输出，乙收到 $x$ 后无需回传，总通信降至 $n$ 位；此时同一片叶子（对话历史 $x$）上乙可根据本地输入 $y$ 输出不同答案，不再要求叶子单色，故额外的 $0$-叶子计数不再适用。
+匹配上界的 $(n+1)$ 位协议：甲直接发送全部 $n$ 位输入 $x$，乙比较 $x=y$ 后回传 $1$ 位答案，双方共同获知输出。若放宽为仅需乙输出，乙收到 $x$ 后无需回传，总通信降至 $n$ 位；此时同一片叶子（对话历史 $x$）上乙可根据本地输入 $y$ 输出不同答案，不再要求叶子单色，故额外的 $0$-叶子计数不再适用。但不同的对角输入仍须到达不同叶子，否则 $(x,x)$ 与 $(x',x)$ 会在同一叶子给乙相同的输入，无法正确区分，故仍需至少 $n$ 位。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-4}]
-\textbf{Buss 核正确性与规模}：设 $S$ 为图 $G$ 大小不超过 $k$ 的任意顶点覆盖。若 $\deg(v)>k$ 且 $v\notin S$，则为覆盖与 $v$ 关联的全部 $\deg(v)$ 条边，$S$ 必须包含 $v$ 的全部邻居，推出 $|S|\ge\deg(v)\ge k+1$，矛盾。故 $v\in S$，删去 $v$ 及关联边并将预算减 $1$ 严格保持解存在性；孤立点不关联任何边，删去同样等价。每轮删点至少减 $1$ 顶点，总预处理时间 $O(n+m)$ 多项式。规约终止时若 $k\ge 0$ 且所有剩余点度 $\le k$，任意大小 $\le k$ 的覆盖至多覆盖 $k\cdot k=k^2$ 条边，故 $|E'|>k^2$ 必无解；若 $|E'|\le k^2$，由于无孤立点，每条边贡献至多 $2$ 个端点，必有 $|V'|\le 2|E'|\le 2k^2$，构成严格多项式核。
+\textbf{Buss 核正确性与规模}：设 $S$ 为图 $G$ 大小不超过 $k$ 的任意顶点覆盖。若 $\deg(v)>k$ 且 $v\notin S$，则为覆盖与 $v$ 关联的全部 $\deg(v)$ 条边，$S$ 必须包含 $v$ 的全部邻居，推出 $|S|\ge\deg(v)\ge k+1$，矛盾。故 $v\in S$，删去 $v$ 及关联边并将预算减 $1$ 严格保持解存在性；孤立点不关联任何边，删去同样等价。每轮至少删去一个顶点，即使逐轮扫描整图，总时间也只需 $O(n(n+m))$。规约终止时若 $k\ge 0$ 且所有剩余点度 $\le k$，任意大小 $\le k$ 的覆盖至多覆盖 $k\cdot k=k^2$ 条边，故 $|E'|>k^2$ 必无解；若 $|E'|\le k^2$，由于无孤立点，每条边贡献至多 $2$ 个端点，必有 $|V'|\le 2|E'|\le 2k^2$，构成严格多项式核。
 
-\textbf{补集归约破坏 $\FPT$}：在归约 $(G,k)\text{-IS}\mapsto (G,n-k)\text{-VC}$ 中，新参数 $k'\coloneqq n-k$ 随总顶点数 $n$ 线性增长。代入 $k'$-$\mathrm{VC}$ 的 $O(2^{k'}n)$ 算法得到的时间为 $O(2^{n-k}n)$，对固定 $k$ 仍是关于 $n$ 的指数时间，而非 $f(k)\cdot n^c$。参数化归约要求新参数满足 $k'\le g(k)$（仅依赖原参数 $k$ 而与 $n$ 无关）。
+\textbf{补集归约破坏 $\FPT$}：在归约 $(G,k)\text{-IS}\mapsto (G,n-k)\text{-VC}$ 中，新参数 $k'\coloneqq n-k$ 随总顶点数 $n$ 线性增长。代入 $k'$-$\mathrm{VC}$ 的 $O(2^{k'}(n+m))$ 算法得到的时间为 $O(2^{n-k}(n+m))$，对固定 $k$ 仍是关于 $n$ 的指数时间，而非 $f(k)\cdot n^c$。参数化归约要求新参数满足 $k'\le g(k)$（仅依赖原参数 $k$ 而与 $n$ 无关）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-5}]
@@ -116,7 +116,7 @@ def main():
     for u, v in edges:
         adj[u].add(v)
         adj[v].add(u)
-    opt_fpt = next(k for k in range(n + 1) if fpt_vc(adj, k))
+    opt_fpt = next(k for k in range(n + 1) if fpt_vc(adj, k) is not None)
     ker5 = buss_kernel(adj, 5)
     assert ker5 is not None
     opt_brute = n
@@ -151,8 +151,11 @@ def main():
     ov_pairs = int(np.sum((a_mat @ b_mat.T) == 0))
     sat_cnt = 0
     for mask in range(64):
-        if all(any(((mask >> v) & 1) == s for v, s in cl)
-               for cl in clauses):
+        sat = all(any(((mask >> v) & 1) == s for v, s in cl)
+                  for cl in clauses)
+        x, y = mask & 7, mask >> 3
+        assert sat == (a_mat[x] @ b_mat[y] == 0)
+        if sat:
             sat_cnt += 1
     assert ov_pairs == sat_cnt
     print(

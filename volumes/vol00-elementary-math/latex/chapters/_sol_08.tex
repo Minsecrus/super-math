@@ -110,16 +110,22 @@
 import numpy as np
 from scipy.optimize import minimize
 
-def classify_conic(name, A, B, C):
+def classify_conic(name, A, B, C, D, E, F):
     disc = B * B - 4 * A * C
     M = np.array([[A, B / 2], [B / 2, C]], dtype=float)
-    vals, _ = np.linalg.eigh(M)
+    vals, Q = np.linalg.eigh(M)
+    if Q[0, 0] < 0:
+        Q[:, 0] *= -1
+    Q[:, 1] *= np.sign(np.linalg.det(Q))
+    lin = Q.T @ [D, E]  # (x,y) = Q @ (u,v)
     kind = "ellipse" if disc < -1e-12 else ("parabola" if abs(disc) <= 1e-12 else "hyperbola")
     print(f"{name}: disc={disc:g}, kind={kind}, eigs={np.round(vals, 4)}")
 
-classify_conic("xy=1", 0, 1, 0)
-classify_conic("3x^2+2xy+3y^2=8", 3, 2, 3)
-classify_conic("x^2-2xy+y^2-4x=0", 1, -2, 1)
+    print("  u^2, v^2, u, v, 1:", np.round(np.r_[vals, lin, F], 5))
+
+classify_conic("xy=1", 0, 1, 0, 0, 0, -1)
+classify_conic("3x^2+2xy+3y^2=8", 3, 2, 3, 0, 0, -8)
+classify_conic("x^2-2xy+y^2-4x=0", 1, -2, 1, -4, 0, 0)
 
 rng = np.random.default_rng(7)
 max_jac = 0.0
@@ -139,5 +145,5 @@ res = minimize(lambda ts: np.linalg.norm((P1 + ts[0] * v1) - (P2 + ts[1] * v2))*
 d_num = float(np.sqrt(res.fun))
 print(f"skew dist exact={d_exact:.6f}, numeric={d_num:.6f}, 1/sqrt(2)={1/np.sqrt(2):.6f}")
 \end{pythoncode}
-  运行结果显示：三条曲线分别被识别为双曲型（特征值 $-0.5, 0.5$）、椭圆型（特征值 $2, 4$，半轴 $2$ 与 $\sqrt{2}$）与抛物型（特征值 $0, 2$）；全部 $20$ 组 Jacobi 恒等式误差为 $10^{-15}$ 量级；两条异面直线的解析距离与数值最小化结果均等于 $1/\sqrt{2} \approx 0.707107$（于 $t = 1, s = -1.5$ 处达到最近点 $(1, 0, 0)$ 与 $(1, -0.5, 0.5)$）。
+  运行结果显示：转到各自的主轴坐标后，前两条曲线为双曲线 $v^2-u^2=2$ 和椭圆 $u^2+2v^2=4$。第三条化为 $2v^2-2\sqrt{2}\,u+2\sqrt{2}\,v=0$，配方得抛物线 $(v+1/\sqrt{2})^2=\sqrt{2}\,u+1/2$。全部 $20$ 组 Jacobi 恒等式误差为 $10^{-15}$ 量级；两条异面直线的解析距离与数值最小化结果均等于 $1/\sqrt{2} \approx 0.707107$（于 $t = 1, s = -1.5$ 处达到最近点 $(1, 0, 0)$ 与 $(1, -0.5, 0.5)$）。
 \end{solution}

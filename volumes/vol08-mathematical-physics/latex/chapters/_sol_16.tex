@@ -41,7 +41,7 @@
   (Y_Q,\ Y_{u^c},\ Y_{d^c},\ Y_L,\ Y_{e^c})
   = \left(+\frac{1}{6},\ -\frac{2}{3},\ +\frac{1}{3},\ -\frac{1}{2},\ +1\right).
 \]
-（若 $Y_Q = 0$，则由 \eqref{eq:ch16-sol1-b}--\eqref{eq:ch16-sol1-c} 仅得轻子全中性、夸克纯矢量耦合的退化解 $Y_L = Y_{e^c} = 0$、$Y_{u^c} = -Y_{d^c}$。）
+（若 $Y_Q = 0$，则由 \eqref{eq:ch16-sol1-b}--\eqref{eq:ch16-sol1-c} 仅得轻子全中性、两个右手共轭夸克超荷相反的退化解 $Y_L = Y_{e^c} = 0$、$Y_{u^c} = -Y_{d^c}$。）
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-2}]
@@ -128,7 +128,7 @@
   = \left(-\frac{i}{2} f^{abc} + \frac{i}{2} f^{bca}\right) c^b c^c T^a\psi = 0.
 \end{align*}
 
-(5) \textbf{有效作用量不变性与 $Q_B^2 = 0$}：在 $(A_\mu,\psi)$ 上 $s$ 等价于以奇场 $c$ 为参数的无穷小规范变换，故经典规范不变部分满足 $s(S_{\mathrm{YM}} + S_{\mathrm{matter}}) = 0$；结合 $s^2 = 0$ 得 $s S_{\mathrm{eff}} = 0 + s^2\Psi = 0$。由 Noether 定理得守恒费米荷 $Q_B$ 满足 $[Q_B, \Phi]_\mp = -i s\Phi$。应用分次 Jacobi 恒等式对任意局域场算符 $\Phi$：
+(5) \textbf{有效作用量不变性与 $Q_B^2 = 0$}：在 $(A_\mu,\psi)$ 上 $s$ 等价于以奇场 $c$ 为参数的无穷小规范变换，故经典规范不变部分满足 $s(S_{\mathrm{YM}} + S_{\mathrm{matter}}) = 0$；结合 $s^2 = 0$ 得 $s S_{\mathrm{eff}} = 0 + s^2\Psi = 0$。在 BRST 对称性无量子反常且由守恒荷实现的假定下，费米荷 $Q_B$ 满足 $[Q_B, \Phi]_\mp = -i s\Phi$。应用分次 Jacobi 恒等式对任意局域场算符 $\Phi$：
 \[
   \bigl[Q_B^2, \Phi\bigr] = \bigl[\tfrac{1}{2}\{Q_B, Q_B\}, \Phi\bigr]
   = \bigl[Q_B, [Q_B, \Phi]_\mp\bigr]_\pm = -s^2\Phi = 0,
@@ -180,37 +180,26 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-5}]
-固定单格点 $x_0\in\Lambda$，记以 $x_0$ 为端点的 $2d$ 条连线集为 $E(x_0)$。对任意 $g\in G$，构造仅支于单格点 $x_0$ 的局域规范变换 $\tau_g$：
+固定单格点 $x_0\in\Lambda$。对任意 $g\in G$，构造仅支于单格点 $x_0$ 的局域规范变换 $\tau_g$：
 \[
   \phi_{x_0}\mapsto g\phi_{x_0},\qquad
   U_\mu(x_0)\mapsto g U_\mu(x_0),\qquad
   U_\mu(x_0 - a\hat\mu)\mapsto U_\mu(x_0 - a\hat\mu) g^{-1},
 \]
-其余所有格点变量 $\phi_x$（$x\neq x_0$）与连线变量 $U_\ell$（$\ell\notin E(x_0)$）保持不变。在此变换下，规范不变作用量 $S_0[U,\phi]$ 与乘积 Haar--球面测度 $\mathcal{D}U\,\mathcal{D}\phi$ 均严格不变；而外场项 $S_h = -h\sum_{x\in\Lambda}\operatorname{Re}(\mathbf{v}^\dagger\phi_x)$ 仅在 $x = x_0$ 处改变，记其改变量为 $\Delta_g \coloneqq h\operatorname{Re}\bigl(\mathbf{v}^\dagger(g\phi_{x_0} - \phi_{x_0})\bigr)$。因 $|\phi_{x_0}| = 1$ 且 $g$ 酉，成立与格点总体积 $|\Lambda|$ 无关的一致界：
-\[
-  |\Delta_g| \le \varepsilon \coloneqq 2|\mathbf{v}|\,|h|
-  \qquad (\forall g\in G,\ \forall\Lambda).
-\]
-（注意 $2d$ 条邻接连线的变化已被 $S_0$ 的规范不变性完全吸收；若外场同时作用在连线变量上，如 $h\sum_\ell\operatorname{Re}\tr U_\ell$，则 $\varepsilon$ 相应增加 $4d N|h|$ 项，仍完全独立于 $|\Lambda|$。）
+其余格点和连线变量保持不变。由规范不变性，$\tau_g$ 保持 $S_0$ 和乘积 Haar--球面测度，外场中也只有 $x_0$ 处的一项会改变。
 
-记归一概率测度 $\dd\nu \coloneqq Z_{\Lambda,h}^{-1}\mathcal{D}U\,\mathcal{D}\phi\, e^{-S_0 - S_h}$。在期望值定义中作换元 $(U,\phi)\mapsto\tau_g(U,\phi)$，得
-\[
-  \langle\phi_{x_0}\rangle_{\Lambda,h}
-  = \frac{\int (g\phi_{x_0})\, e^{\Delta_g}\,\dd\nu}{\int e^{\Delta_g}\,\dd\nu}.
-\]
-由 $e^{-\varepsilon} \le e^{\Delta_g} \le e^\varepsilon$ 与 $|e^{\Delta_g}-1| \le e^\varepsilon - 1$，结合 $|\phi_{x_0}| = 1$ 及 $|\langle\phi_{x_0}\rangle_{\Lambda,h}| \le 1$ 估计：
-\begin{align*}
-  \bigl|\langle\phi_{x_0}\rangle_{\Lambda,h} - g\langle\phi_{x_0}\rangle_{\Lambda,h}\bigr|
-  &= \frac{\bigl|\int g\bigl(\phi_{x_0} - \langle\phi_{x_0}\rangle_{\Lambda,h}\bigr)(e^{\Delta_g} - 1)\,\dd\nu\bigr|}{\int e^{\Delta_g}\,\dd\nu} \\
-  &\le \frac{2(e^\varepsilon - 1)}{e^{-\varepsilon}} = 2 e^\varepsilon(e^\varepsilon - 1).
-\end{align*}
-在小外场邻域 $|h| \le (2|\mathbf{v}|)^{-1}$（即 $\varepsilon \le 1$）内，由凸性 $e^\varepsilon - 1 \le e\varepsilon$ 得 $2 e^\varepsilon(e^\varepsilon - 1) \le 2 e^2\varepsilon = 4 e^2|\mathbf{v}|\,|h|$。对两端关于 $g\in G$ 施以归一 Haar 积分：因 $\phi_{x_0}$ 处于非平凡基本表示，由正交性 $\int_G g\,\dd\mu_H(g) = 0$，立得对一切有限体积 $\Lambda$ 一致成立的上界（取 $C = 4 e^2 |\mathbf{v}|$）：
-\[
-  \bigl|\langle\phi_{x_0}\rangle_{\Lambda,h}\bigr| \le 4 e^2 |\mathbf{v}|\,|h|.
-\]
-先令 $|\Lambda|\to\infty$，该上界不随体积增长；再令 $h\to 0$，严格证得 $\lim_{h\to 0}\lim_{|\Lambda|\to\infty}\langle\phi_{x_0}\rangle_{\Lambda,h} = 0$。
+固定其余格点的外场为 $h$，单独让 $x_0$ 处的场强从 $0$ 变到 $h$。记 $X=\operatorname{Re}(\mathbf v^\dagger\phi_{x_0})$，以 $\langle\cdot\rangle_t$ 表示作用量 $S_0+S_h+(h-t)X$ 下的期望，令 $m(t)=\langle\phi_{x_0}\rangle_t$。当 $t=0$ 时，换元 $\tau_g$ 得 $m(0)=g\,m(0)$ 对所有 $g\in G$ 成立。表示没有非零不变向量，故 $m(0)=0$。
 
-该论证对全局 $\Z_2$ 对称的自旋 Ising 模型失效：若仅翻转单格点自旋 $\sigma_{x_0}\mapsto -\sigma_{x_0}$，最近邻铁磁作用量 $-J\sum_{\langle x,y\rangle}\sigma_x\sigma_y$ 并不保持不变，产生 $O(J d)$ 的有限能障而不随 $h\to 0$ 消失；反之，若为保持 $S_0$ 不变而全局翻转全体自旋，则外场改变量 $\Delta S_h = O(h|\Lambda|)$ 正比于系统体积 $|\Lambda|$，先取热力学极限 $|\Lambda|\to\infty$ 时上界发散，因而全局对称性在低温下可自发破缺。
+对归一化期望求导，由 Cauchy--Schwarz 不等式及 $|\phi_{x_0}|=1$ 得
+\[
+  |m'(t)|
+  =\bigl|\langle\phi_{x_0}(X-\langle X\rangle_t)\rangle_t\bigr|
+  \le \bigl(\langle X^2\rangle_t-\langle X\rangle_t^2\bigr)^{1/2}
+  \le |\mathbf v|.
+\]
+从 $0$ 到 $h$ 积分即得 $|\langle\phi_{x_0}\rangle_{\Lambda,h}|=|m(h)|\le|\mathbf v|\,|h|$。于是 $\lim_{h\to0}\sup_\Lambda|\langle\phi_{x_0}\rangle_{\Lambda,h}|=0$，特别地，在热力学极限存在时 $\lim_{h\to 0}\lim_{|\Lambda|\to\infty}\langle\phi_{x_0}\rangle_{\Lambda,h}=0$。
+
+该论证对全局 $\Z_2$ 对称的自旋 Ising 模型失效：若仅翻转单格点自旋 $\sigma_{x_0}\mapsto -\sigma_{x_0}$，最近邻铁磁作用量 $-J\sum_{\langle x,y\rangle}\sigma_x\sigma_y$ 并不保持不变，产生 $O(J d)$ 的有限能障而不随 $h\to 0$ 消失；反之，若为保持 $S_0$ 不变而全局翻转全体自旋，则外场改变量 $\Delta S_h = O(h|\Lambda|)$ 正比于系统体积 $|\Lambda|$，先取热力学极限 $|\Lambda|\to\infty$ 时上界发散，故该证明不能排除整体对称性破缺（例如 $d\ge2$ 时的低温铁磁相）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch16-6}]
@@ -218,7 +207,7 @@
 \[
   Q \coloneqq \frac{1}{2\pi}\sum_P \bar\theta_P = -\sum_P n_P \in \Z
 \]
-对任意格点构型均严格取整数。由 Poisson 求和公式，在 $V\to\infty$ 极限下带 $\theta$-角的自由能密度为 $f(\theta_{\mathrm{top}}) = -\ln\int_{-\pi}^\pi\frac{\dd\varphi}{2\pi} e^{\beta\cos\varphi + i\frac{\theta_{\mathrm{top}}}{2\pi}\varphi}$，二次求导给出精确拓扑磁化率 $\chi_t^{\mathrm{ex}}(\beta) = \frac{1}{4\pi^2 I_0(\beta)}\int_{-\pi}^\pi\frac{\dd\varphi}{2\pi}\varphi^2 e^{\beta\cos\varphi}$；当 $\beta\gg 1$ 时 $e^{\beta\cos\varphi}\approx e^\beta e^{-\beta\varphi^2/2}$，给出高斯渐近值 $\frac{1}{4\pi^2\beta}$。完整验证程序如下：
+对任意格点构型均严格取整数。由 Poisson 求和公式，在 $V\to\infty$ 极限下，$\theta_{\mathrm{top}}=0$ 附近的主导 Fourier 模为零模，故带 $\theta$-角的自由能密度略去与角度无关的常数后为 $f(\theta_{\mathrm{top}}) = -\ln\int_{-\pi}^\pi\frac{\dd\varphi}{2\pi} e^{\beta\cos\varphi + i\frac{\theta_{\mathrm{top}}}{2\pi}\varphi}$，二次求导给出精确拓扑磁化率 $\chi_t^{\mathrm{ex}}(\beta) = \frac{1}{4\pi^2 I_0(\beta)}\int_{-\pi}^\pi\frac{\dd\varphi}{2\pi}\varphi^2 e^{\beta\cos\varphi}$；当 $\beta\gg 1$ 时 $e^{\beta\cos\varphi}\approx e^\beta e^{-\beta\varphi^2/2}$，给出高斯渐近值 $\frac{1}{4\pi^2\beta}$。完整验证程序如下：
 
 \begin{pythoncode}
 import numpy as np
@@ -258,7 +247,7 @@ for beta in (1.0, 2.0, 3.0):
     Qs = sample_bl_charge(L, beta, 300, 1000, 3)
     # 1. 核验全部构型拓扑荷严格取整数
     assert float(np.max(np.abs(Qs - np.round(Qs)))) < 1e-11
-    # 2. 核验拓扑荷分布关于零对称
+    # 2. 核验拓扑荷样本均值接近零
     assert abs(float(np.mean(Qs))) < 0.25
     # 3. 核验拓扑磁化率与解析公式及高斯渐近吻合度
     chi_num = float(np.mean(Qs ** 2) / (L * L))
@@ -268,10 +257,12 @@ for beta in (1.0, 2.0, 3.0):
     chi_g = 1.0 / (4.0 * np.pi ** 2 * beta)
     assert abs(chi_num - chi_ex) / chi_ex < 0.12
     ratios.append(chi_ex / chi_g)
+    print(f"beta={beta}, chi={chi_num:.6f}, exact={chi_ex:.6f}, "
+          f"integer error={np.max(np.abs(Qs-np.round(Qs))):.2e}")
 
 # 验证随耦合 beta 增大, 精确值与高斯渐近比值单调趋近 1
 assert ratios[0] > ratios[1] > ratios[2] > 1.0
 \end{pythoncode}
 
-采样结果显示全部构型的拓扑荷与整数偏差均小于 $3\times 10^{-14}$；在 $\beta = 1.0, 2.0, 3.0$ 下，数值拓扑磁化率依次为 $\chi_t \approx 0.0416, 0.0208, 0.0117$，与精确解析值 $0.0406, 0.0194, 0.0111$ 均在统计涨落范围内一致，且比值 $\chi_t^{\mathrm{ex}}(\beta)/(4\pi^2\beta)^{-1}$ 由 $1.60$ 单调降至 $1.53$ 与 $1.31$，稳步逼近弱耦合高斯极限 $1$。
+采样结果显示全部构型的拓扑荷与整数偏差均小于 $3\times 10^{-14}$；在 $\beta = 1.0, 2.0, 3.0$ 下，数值拓扑磁化率依次为 $\chi_t \approx 0.0413, 0.0194, 0.0108$，与精确解析值 $0.0406, 0.0194, 0.0111$ 的相对偏差均小于 $3\%$，且比值 $\chi_t^{\mathrm{ex}}(\beta)/(4\pi^2\beta)^{-1}$ 由 $1.60$ 单调降至 $1.53$ 与 $1.31$，稳步逼近弱耦合高斯极限 $1$。
 \end{solution}

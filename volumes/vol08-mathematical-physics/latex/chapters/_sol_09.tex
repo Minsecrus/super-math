@@ -37,7 +37,7 @@
 其中已验算系数 $q\frac{8\pi^3}{5}\bigl(\frac{3}{4\pi q}\bigr)^{5/3} = \frac{3}{10}(6\pi^2)^{2/3}q^{-2/3}$。记体积 $V = L^3$ 与数密度 $\rho = N/V$，因 $T_0 \propto V^{-2/3}$，零温费米简并压为
 \[
   P = -\frac{\partial T_0}{\partial V} = \frac{2}{3}\frac{T_0}{V}
-  = \frac{1}{5}(6\pi^2)^{2/3} q^{-2/3}\rho^{5/3} > 0.
+  \sim \frac{1}{5}(6\pi^2)^{2/3} q^{-2/3}\rho^{5/3} > 0.
 \]
 \textbf{与玻色子对照}：无相互作用玻色子可全部凝聚于最低单粒子态，周期边界条件下 $T_0^{\mathrm{bos}} = 0$（Dirichlet 边界条件下最低态 $\mathbf{n} = (1,1,1)$ 能量 $\frac{3\pi^2}{2L^2}$，故 $T_0^{\mathrm{bos}} = \frac{3\pi^2}{2}\frac{N}{L^2} \propto N L^{-2}$），远弱于费米子的 $N^{5/3}L^{-2}$。费米动量球半径 $k_F \propto \rho^{1/3}$ 导致单位体积动能正比于 $\rho^{5/3}$，这正是 Lieb--Thirring 不等式 \eqref{eq:ch9-lt-kinetic} 幂次的微观来源。
 \end{solution}
@@ -70,12 +70,12 @@
   \tilde{\omega}_{1,2} = \sqrt{\bar{\omega}^2 - g^2} \pm \delta,
   \qquad E_0 = \sqrt{\bar{\omega}^2 - g^2} - \bar{\omega}.
 \]
-两准粒子频率均严格为正当且仅当 $\sqrt{\bar{\omega}^2 - g^2} > \abs{\delta} \iff g^2 < \bar{\omega}^2 - \delta^2 = \omega_1\omega_2 \iff \abs{g} < \sqrt{\omega_1\omega_2}$。此时唯一离散基态 $\ket{\Omega_\theta}$（$b_1\ket{\Omega_\theta} = b_2\ket{\Omega_\theta} = 0$）具精确能量 $E_0 < 0$，且平均原始玻色子数为
+两准粒子频率均严格为正当且仅当 $\sqrt{\bar{\omega}^2 - g^2} > \abs{\delta} \iff g^2 < \bar{\omega}^2 - \delta^2 = \omega_1\omega_2 \iff \abs{g} < \sqrt{\omega_1\omega_2}$。此时唯一离散基态 $\ket{\Omega_\theta}$（$b_1\ket{\Omega_\theta} = b_2\ket{\Omega_\theta} = 0$）具精确能量 $E_0 \le 0$（仅当 $g=0$ 取等），且平均原始玻色子数为
 \[
   \langle \Omega_\theta \vert a_1^* a_1 + a_2^* a_2 \vert \Omega_\theta \rangle
   = 2v^2 = \cosh(2\theta) - 1 = \frac{\bar{\omega}}{\sqrt{\bar{\omega}^2 - g^2}} - 1.
 \]
-当 $\abs{g} = \sqrt{\omega_1\omega_2}$ 时，若 $\omega_1 \neq \omega_2$ 则 $\abs{g} < \bar{\omega}$，一模频率为零、另一模为 $2\abs{\delta} > 0$，故 $H \ge -\min(\omega_1,\omega_2)$ 下有界；若 $\omega_1 = \omega_2 = \omega$ 则 $H = \omega(a_1^* \pm a_2)(a_1 \pm a_2^*) - \omega \ge -\omega$ 亦下有界。反之，若 $\abs{g} > \sqrt{\omega_1\omega_2}$，在双模相干态 $\ket{\alpha_1,\alpha_2}$ 上期望为实二次型 $\omega_1\abs{\alpha_1}^2 + \omega_2\abs{\alpha_2}^2 + 2g\operatorname{Re}(\bar{\alpha}_1\bar{\alpha}_2)$，其行列式 $\omega_1\omega_2 - g^2 < 0$，沿负特征方向令振幅趋于无穷即证 $H$ 下无界。
+当 $\abs{g} = \sqrt{\omega_1\omega_2}$ 时，若 $\omega_1 \neq \omega_2$ 则 $\abs{g} < \bar{\omega}$，一模频率为零、另一模为 $2\abs{\delta} > 0$，故 $H \ge -\min(\omega_1,\omega_2)$ 下有界；若 $\omega_1 = \omega_2 = \omega$ 则 $H = \omega(a_1^* \pm a_2)(a_1 \pm a_2^*) - \omega \ge -\omega$ 亦下有界。此时令挤压参数沿 $g$ 的符号趋于无穷，挤压真空的能量趋于 $-\omega$，但零模条件 $(a_1\pm a_2^*)\Psi=0$ 没有非零可归一化解（在位置表象下要求波函数支承在 $x_1\pm x_2=0$ 上）。反之，若 $\abs{g} > \sqrt{\omega_1\omega_2}$，在双模相干态 $\ket{\alpha_1,\alpha_2}$ 上期望为实二次型 $\omega_1\abs{\alpha_1}^2 + \omega_2\abs{\alpha_2}^2 + 2g\operatorname{Re}(\bar{\alpha}_1\bar{\alpha}_2)$，限制到实振幅后，二次型矩阵的行列式 $\omega_1\omega_2 - g^2 < 0$，沿负特征方向令振幅趋于无穷即证 $H$ 下无界。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-5}]
@@ -99,6 +99,7 @@
 
 \begin{solution}[\ref{ex:ch9-6}]
 自包含 Python（NumPy / SciPy）程序如下：在 STO-3G 基组（$\zeta = 1.24$）下同步求解 $\mathrm{H}_2$ 的 RHF 与破缺对称 UHF，二分定位 Coulson--Fischer 分岔点，并量化大键长下的离解能量与自旋污染 $\langle \hat{S}^2 \rangle = 1 - \Tr(P^\alpha S P^\beta S)$。
+取对称、反对称归一化轨道 $g,u$，令两自旋轨道的空间部分为 $\sqrt{1-x}\,g\pm\sqrt{x}\,u$。由对称性，能量是 $x\in[0,1]$ 的二次式，其端点导数 $E'(0)=2[h_{uu}-h_{gg}+(gg|uu)-2(gu|gu)-(gg|gg)]$ 变号处即分岔点。这里 $(pq|rs)$ 表示两轨道乘积 $pq,rs$ 间的库仑积分。用该二次式的极小点初始化 UHF 迭代，以避免临界附近的慢收敛。
 \begin{pythoncode}
 import numpy as np
 from scipy.linalg import eigh
@@ -160,8 +161,19 @@ def solve_h2(R):
             E_rhf = E_n
             break
         E_rhf = E_n
-    # UHF with broken-symmetry initial guess
-    Pa, Pb, E_uhf = np.array([[1.0, 0.0], [0.0, 0.0]]), np.array([[0.0, 0.0], [0.0, 1.0]]), 0.0
+    # Symmetry-adapted UHF starting orbitals and bifurcation criterion
+    g = np.array([1.0, 1.0]) / np.sqrt(2 * (S[0, 0] + S[0, 1]))
+    u = np.array([1.0, -1.0]) / np.sqrt(2 * (S[0, 0] - S[0, 1]))
+    def coul(a, b, c, d):
+        return np.einsum("i,j,k,l,ijkl", a, b, c, d, ERI)
+    Jgg, Juu = coul(g, g, g, g), coul(u, u, u, u)
+    mix = coul(g, g, u, u) - 2 * coul(g, u, g, u)
+    slope = 2 * (u @ Hcore @ u - g @ Hcore @ g + mix - Jgg)
+    quad = Jgg + Juu - 2 * mix
+    assert quad > 0
+    x = np.clip(-slope / (2 * quad), 0.0, 1.0)
+    a, b = np.sqrt(1 - x) * g, np.sqrt(x) * u
+    Pa, Pb, E_uhf = np.outer(a+b, a+b), np.outer(a-b, a-b), 0.0
     for it in range(300):
         Pt = Pa + Pb
         J = np.einsum("ls,ijls->ij", Pt, ERI)
@@ -171,13 +183,20 @@ def solve_h2(R):
         _, Cb = eigh(Fb, S)
         Pa = 0.5 * Pa + 0.5 * np.outer(Ca[:, 0], Ca[:, 0])
         Pb = 0.5 * Pb + 0.5 * np.outer(Cb[:, 0], Cb[:, 0])
-        E_n = 0.5 * float(np.sum(Pt * Hcore) + np.sum(Pa * Fa) + np.sum(Pb * Fb)) + Enn
+        E_n = 0.5 * float(np.sum((Pa + Pb) * Hcore) + np.sum(Pa * Fa) + np.sum(Pb * Fb)) + Enn
         if it > 10 and abs(E_n - E_uhf) < 1e-12:
             E_uhf = E_n
             break
         E_uhf = E_n
+    Pt = Pa + Pb
+    J = np.einsum("ls,ijls->ij", Pt, ERI)
+    Fa = Hcore + J - np.einsum("ls,iljs->ij", Pa, ERI)
+    Fb = Hcore + J - np.einsum("ls,iljs->ij", Pb, ERI)
+    for P, F in ((Pa, Fa), (Pb, Fb)):
+        assert np.linalg.norm(F @ P @ S - S @ P @ F) < 1e-9
+    E_uhf = 0.5 * np.sum(Pa * (Hcore + Fa) + Pb * (Hcore + Fb)) + Enn
     s2 = 1.0 - float(np.trace(Pa @ S @ Pb @ S))
-    return E_rhf, E_uhf, s2
+    return E_rhf, E_uhf, s2, slope
 
 # Isolated H atom energy in STO-3G (zeta=1.24)
 a = A0 * (1.24 ** 2)
@@ -192,7 +211,7 @@ E_2H = 2.0 * (Th + Vh) / Sh
 
 res = {}
 for R in (1.0, 1.4, 2.0, 2.2, 2.4, 3.0, 5.0, 10.0):
-    er, eu, s2 = solve_h2(R)
+    er, eu, s2, _ = solve_h2(R)
     res[R] = (er, eu, s2)
     print(f"R={R:4.1f} | RHF={er:.6f} | UHF={eu:.6f} | <S2>={s2:.4f}")
 
@@ -200,7 +219,7 @@ for R in (1.0, 1.4, 2.0, 2.2, 2.4, 3.0, 5.0, 10.0):
 lo, hi = 2.0, 2.5
 for _ in range(25):
     mid = 0.5 * (lo + hi)
-    if solve_h2(mid)[2] > 1e-4:
+    if solve_h2(mid)[3] < 0:
         hi = mid
     else:
         lo = mid
@@ -211,5 +230,5 @@ assert abs(res[1.4][0] - res[1.4][1]) < 1e-10 and res[1.4][2] < 1e-8
 assert res[10.0][0] - E_2H > 0.33
 assert abs(res[10.0][1] - E_2H) < 1e-5 and res[10.0][2] > 0.999
 \end{pythoncode}
-\textbf{数值结论}：在平衡键长 $R = 1.4$ Bohr 处，RHF 与 UHF 严格重合（$E = -1.116714$ Hartree，$\langle \hat{S}^2 \rangle = 0$）；当键长越过 Coulson--Fischer 分岔点 $R_{\mathrm{CF}} \approx 2.13$ Bohr 后，UHF 通过自旋对称性破缺将 $\alpha, \beta$ 电子分别定域于左右两氢核，至 $R = 10.0$ Bohr 精确收敛至双孤立氢原子极限 $2E_{\mathrm{STO-3G}}(\mathrm{H}) = -0.933164$ Hartree（误差 $< 10^{-6}$ Hartree），而 RHF 滞留于 $-0.595971$ Hartree，高估逾 $0.337$ Hartree；代价是 UHF 波函数退化为单重态与三重态等权混合，自旋污染 $\langle \hat{S}^2 \rangle \to 1$。
+\textbf{数值结论}：在平衡键长 $R = 1.4$ Bohr 处，RHF 与 UHF 严格重合（$E = -1.116714$ Hartree，$\langle \hat{S}^2 \rangle = 0$）；当键长越过 Coulson--Fischer 分岔点 $R_{\mathrm{CF}} \approx 2.1797$ Bohr 后，UHF 通过自旋对称性破缺将 $\alpha, \beta$ 电子分别定域于左右两氢核，至 $R = 10.0$ Bohr 精确收敛至双孤立氢原子极限 $2E_{\mathrm{STO-3G}}(\mathrm{H}) = -0.933164$ Hartree（误差 $< 10^{-6}$ Hartree），而 RHF 滞留于 $-0.595971$ Hartree，高估逾 $0.337$ Hartree；代价是 UHF 波函数趋于单重态与三重态的等权叠加，自旋污染 $\langle \hat{S}^2 \rangle \to 1$。
 \end{solution}

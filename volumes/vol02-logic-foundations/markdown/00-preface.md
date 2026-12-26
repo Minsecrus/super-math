@@ -23,7 +23,7 @@
 ### 三、记号与约定
 
 - **定义与演绎**：定义等号写作 $\coloneqq$；语义蕴含写作 $\models$，语法可推写作 $\vdash$；公式的 Gödel 编码记为 $\ulcorner\varphi\urcorner$；经典与直觉主义矢列演算分别记为 $\mathbf{LK}, \mathbf{LJ}$。
-- **模型与集合**：结构 $\mathcal{M}$ 及其初等子结构记为 $\mathcal{M}\preceq\mathcal{N}$；代数闭包与可定义闭包记为 $\operatorname{acl}, \operatorname{dcl}$；超实数域记为 ${}^*{\mathbb{R}}$；**力迫偏序约定**：$q\le p$ 表示条件 $q$ **强于** $p$（携带更多信息），通用滤子记为 $G\subseteq\mathbb{P}$。
+- **模型与集合**：$\mathcal{M}\preceq\mathcal{N}$ 表示 $\mathcal{M}$ 是 $\mathcal{N}$ 的初等子结构；代数闭包与可定义闭包记为 $\operatorname{acl}, \operatorname{dcl}$；超实数域记为 ${}^*{\mathbb{R}}$；**力迫偏序约定**：$q\le p$ 表示条件 $q$ **强于** $p$（携带更多信息），通用滤子记为 $G\subseteq\mathbb{P}$。
 - **可计算与复杂度**：二元独立符号记为 $\mathrel{\mathop{\perp\!\!\!\perp}}$；复杂度类记为 $\mathsf{P}, \mathsf{NP}, \mathsf{PSPACE}, \operatorname{poly}$；概率、期望与方差沿用 $\mathbb{P}, \mathbb{E}, \operatorname{Var}$。
 - **类型与形式化**：依值积与依值合分别写作 $\Pi_{x:A} B(x)$ 与 $\Sigma_{x:A} B(x)$；恒等类型写作 $a =_A b$；Lean 4 示例均明确标注所依赖的内核公理。
 - **跨卷指引**：正文径记“卷一第 $X$ 章”等，具体接口对照见附录 B。
@@ -54,4 +54,4 @@
 | 集合论与证明论 | 第 1–2 章 $\to$ 第 8–13 章 | 可构造宇宙 $L$、Cohen 力迫与 Martin 公理、大基数与决定性、$\varepsilon_0$ 序数分析与逆向数学 |
 
 > [!NOTE] 研习逻辑与数学基础的三个核心追问
-> 面对任意一条形式定理、模型构造或证明脚本，建议先核查三件事：**(1) 层次区分**：结论处于对象语言内部（$\vdash$）还是元语言外部（$\models$），依赖哪一组公理（$\mathrm{ZFC}$、$\mathrm{RCA}_0$ 还是单值公理）？**(2) 边界与独立性**：撤去选择公理、紧致性、切消或大基数假设后，命题是退化为可构造情形还是冒出反例模型？**(3) 构造可检性**：能否把关键步骤写成简短的求解器、类型检查器或 Lean 4 片段亲手验证？
+> 面对任意一条形式定理、模型构造或证明脚本，建议先核查三件事：**(1) 层次区分**：所用关系是语法可推（$\vdash$）还是语义蕴含（$\models$），依赖哪一组公理（$\mathrm{ZFC}$、$\mathrm{RCA}_0$ 还是单值公理）？**(2) 边界与独立性**：撤去选择公理、紧致性、切消或大基数假设后，命题是退化为可构造情形还是冒出反例模型？**(3) 构造可检性**：能否把关键步骤写成简短的求解器、类型检查器或 Lean 4 片段亲手验证？

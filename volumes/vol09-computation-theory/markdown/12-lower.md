@@ -22,7 +22,7 @@
 > [!IMPORTANT] 定理 12.2（Shannon 电路计数下界）
 > 对一切 $n\ge 9$，在全部 $2^{2^n}$ 个 $n$ 元布尔函数 $f:\{0,1\}^n\to\{0,1\}$ 中，至少有 $1 - 2^{-2^n/2}$ 比例的函数需要规模严格大于 $\frac{2^n}{4n}$ 的二元扇入布尔电路。
 
-**证明.** 取阈值 $S_0 \coloneqq \lfloor 2^n / (4n) \rfloor$。当 $n\ge 9$ 时，$S_0\ge\lfloor 512/36\rfloor = 14\ge n+2$（对 $n\ge 9$ 归纳易见 $2^n/(4n)\ge n+2$）。设布尔函数 $f$ 的*最小*电路规模为 $S\in\{0,1,\dots,S_0\}$：当 $S=0$ 时 $f$ 必为 $n+2$ 个源点（输入变元 $x_1,\dots,x_n$ 与常数 $0,1$）之一，至多 $n+2$ 个函数。对 $1\le S\le S_0$，取计算 $f$ 的一个极小电路 $C$（末门标为输出门 $S$，其余内部门标为 $1,\dots,S-1$）：由极小性，任意两个不同内部门计算的布尔函数必互异（否则将拓扑序靠后者重定向至前者并删去，得更小电路），沿拓扑序归纳立知任意重排前 $S-1$ 个内部门编号所得的 $(S-1)!$ 个标号图两两互异。因总节点数 $n+2+S\le n+2+S_0\le 2S_0$，每个内部门有至多 $3$ 种类型（$\land,\lor,\neg$）及至多 $(2S_0)^2$ 种入边选法，即单个门至多 $12 S_0^2$ 种选择。结合 Stirling 下界 $S_0!\ge (S_0/e)^{S_0}$ 与数列 $\frac{(12 S_0^2)^S}{S!}$ 在 $1\le S\le S_0$ 上严格递增（相邻项比 $\frac{12 S_0^2}{S}\ge 12 S_0 > 1$），最小规模恰为 $S$ 的布尔函数个数满足
+**证明.** 取阈值 $S_0 \coloneqq \lfloor 2^n / (4n) \rfloor$。当 $n\ge 9$ 时，$S_0\ge\lfloor 512/36\rfloor = 14$，且 $S_0\ge n+2$（对 $n\ge9$ 归纳易见 $2^n/(4n)\ge n+2$）。设布尔函数 $f$ 的*最小*电路规模为 $S\in\{0,1,\dots,S_0\}$：当 $S=0$ 时 $f$ 必为 $n+2$ 个源点（输入变元 $x_1,\dots,x_n$ 与常数 $0,1$）之一，至多 $n+2$ 个函数。对 $1\le S\le S_0$，取计算 $f$ 的一个极小电路 $C$（末门标为输出门 $S$，其余内部门标为 $1,\dots,S-1$）：由极小性，任意两个不同内部门计算的布尔函数必互异（否则将拓扑序靠后者重定向至前者并删去，得更小电路），沿拓扑序归纳立知任意重排前 $S-1$ 个内部门编号所得的 $(S-1)!$ 个标号图两两互异。因总节点数 $n+2+S\le n+2+S_0\le 2S_0$，每个内部门有至多 $3$ 种类型（$\land,\lor,\neg$）及至多 $(2S_0)^2$ 种入边选法，即单个门至多 $12 S_0^2$ 种选择。结合 Stirling 下界 $S_0!\ge (S_0/e)^{S_0}$ 与数列 $\frac{(12 S_0^2)^S}{S!}$ 在 $1\le S\le S_0$ 上严格递增（相邻项比 $\frac{12 S_0^2}{S}\ge 12 S_0 > 1$），最小规模恰为 $S$ 的布尔函数个数满足
 
 $$
 \begin{aligned}
@@ -65,7 +65,7 @@ $$
 
 （其中 $\phi$ 为无量词布尔公式）纳入 $\Sigma_2^{\mathsf{P}}$。
 
-由假设 $\mathrm{SAT}\in\mathsf{P}/\mathsf{poly}$，存在多项式规模判定电路族 $\{C_m\}$ 判定 $\mathrm{SAT}$。利用 $\mathrm{SAT}$ 的**搜索-判定自归约**，可由 $\{C_m\}$ 构造规模仍为多项式 $q(m)$ 的**见证输出电路族** $\{C'_m\}$：在输入 $(\phi,u)$ 上，按 $j=1,\dots,n$ 依次调用 $C_m$ 询问将变元 $v_j$ 置 $1$（前 $j-1$ 位按已定值代入）后的剩余公式是否可满足；若是则定 $v_j=1$，否则定 $v_j=0$。只要存在满足 $\phi(u,v)=1$ 的 $v$，电路 $C'_m(\phi,u)$ 必输出一个合法满足解 $v$。
+由假设 $\mathrm{SAT}\in\mathsf{P}/\mathsf{poly}$，存在多项式规模判定电路族 $\{C_m\}$ 判定 $\mathrm{SAT}$。利用 $\mathrm{SAT}$ 的**搜索-判定自归约**，可由 $\{C_m\}$ 构造规模仍为多项式 $q(m)$ 的**见证输出电路族** $\{C'_m\}$：在输入 $(\phi,u)$ 上，按 $j=1,\dots,n$ 依次调用相应长度的判定电路（各次询问可用等价可满足的 CNF 并填充到统一的多项式长度），询问将变元 $v_j$ 置 $1$（前 $j-1$ 位按已定值代入）后的剩余公式是否可满足；若是则定 $v_j=1$，否则定 $v_j=0$。只要存在满足 $\phi(u,v)=1$ 的 $v$，电路 $C'_m(\phi,u)$ 必输出一个合法满足解 $v$。
 
 现用下述 $\Sigma_2^{\mathsf{P}}$ 谓词等价改写 $\Psi \coloneqq \forall u\,\exists v\,\phi(u,v)=1$：
 
@@ -90,14 +90,14 @@ $$
 
 **证明.** （引理 (1) 的 Razborov 编码核心思路：对任何使“规范决策树”深度 $\ge s$ 的坏限制 $\rho$，沿规范树走向首个深达 $s$ 的路径，按每条被触及子句中的相对文字索引（至多 $k$ 种）及取值构造几乎单射的压缩编码，将 $\rho$ 映射至仅比 $\rho$ 多固定 $s$ 个变量的更短限制并附带 $O(s\log k)$ 辅助比特，计数比值即得 $(5pk)^s$。）
 
-下由 (1) 严格推导 (2)。给定深度 $d\ge 2$、规模 $M$ 计算 $\mathrm{PARITY}_n$ 的电路。将所有 $\neg$ 门经 De Morgan 律推至输入文字层（总门数至多增至 $2M$），并令各层 $\lor$ 与 $\land$ 严格交替（跨层连线补以单扇入直通门，每层仍至多 $2M$ 个门）。不妨设第 $1$ 层为 $\lor$ 门——每个第 $1$ 层门视为宽度 $k_1=1$ 的 $1$-DNF。取切换深度参数 $s \coloneqq \lceil\log_2(8 M d)\rceil$，逐轮施加 $d-1$ 次独立随机限制 $\rho_1,\dots,\rho_{d-1}$：
+下由 (1) 严格推导 (2)。给定固定深度 $d\ge 2$、规模 $M_0$ 计算 $\mathrm{PARITY}_n$ 的电路。将它展开为公式树，用 De Morgan 律把 $\neg$ 推到文字层，展平同类相邻门，在较短分支上补单扇入门，使各层 $\lor$ 与 $\land$ 严格交替。所得公式仍至多 $d$ 层，补齐至 $d$ 层后的规模 $M\le(n+M_0+2)^{O(d)}$。不妨设第 $1$ 层为 $\lor$ 门——每个第 $1$ 层门视为宽度 $k_1=1$ 的 $1$-DNF。取切换深度参数 $s \coloneqq \lceil\log_2(8 M d)\rceil$，逐轮施加 $d-1$ 次独立随机限制 $\rho_1,\dots,\rho_{d-1}$：
 
 - **第 $1$ 轮（压低底层扇入）**：取 $p_1 \coloneqq \frac{1}{10}$。对每个第 $1$ 层门 $g$（$1$-DNF），由 (12.2) 有 $\mathbb{P}[\mathrm{DT}(g|_{\rho_1})\ge s]\le (5\cdot\tfrac{1}{10}\cdot 1)^s = 2^{-s} \le \frac{1}{8Md}$。因第 $1$ 层至多 $2M$ 个门，由并界以至少 $1-\frac{1}{4d}$ 的概率，全部第 $1$ 层门同时切换为 $s$-CNF，其顶层 $\land$ 与第 $2$ 层 $\land$ 门直接合并；此时电路深度仍为 $d$，但每个第 $2$ 层门变为宽度 $\le s$ 的 $s$-CNF。
-- **第 $i$ 轮（$2\le i\le d-1$，逐轮降深）**：当前底两层构成宽度 $\le s$ 的 $s$-CNF（或 $s$-DNF）门（每层总数至多 $2M$）。取 $p_i \coloneqq \frac{1}{10s}$，再由 (12.2)，每个此类门失败概率至多 $(5\cdot\frac{1}{10s}\cdot s)^s = 2^{-s}\le \frac{1}{8Md}$。由并界，以至少 $1-\frac{1}{4d}$ 的概率，它们集体切换为对偶的 $s$-DNF（或 $s$-CNF）并把顶层门并入上一层，电路深度严格减 $1$ 而新底层宽度仍受控于 $s$。
+- **第 $i$ 轮（$2\le i\le d-1$，逐轮降深）**：对当前次底层至多 $2M$ 个原逻辑门，其下两层构成宽度 $\le s$ 的 $s$-CNF（或 $s$-DNF）。取 $p_i \coloneqq \frac{1}{10s}$，再由 (12.2)，每个此类门失败概率至多 $(5\cdot\frac{1}{10s}\cdot s)^s = 2^{-s}\le \frac{1}{8Md}$。由并界，以至少 $1-\frac{1}{4d}$ 的概率，它们集体切换为对偶的 $s$-DNF（或 $s$-CNF）并把顶层门并入上一层，电路深度严格减 $1$ 而新底层宽度仍受控于 $s$。
 
 复合这 $d-1$ 轮限制得总限制 $\rho=\rho_1\circ\cdots\circ\rho_{d-1}$，等价于单次参数 $p_{\mathrm{tot}} \coloneqq p_1 p_2\cdots p_{d-1} = \frac{1}{10}(10s)^{-(d-2)}$ 的随机限制。经 $d-2$ 次降深后，由并界至少以概率 $1 - (d-1)\cdot\frac{1}{4d} > \frac{3}{4}$，限制后电路化为深度 $2$ 的 $s$-CNF 或 $s$-DNF（每条子句或合取项宽度均不超过 $s$）。
 
-另一方面，幸存自由变元数 $N_*$ 服从二项分布 $\mathrm{Bin}(n, p_{\mathrm{tot}})$，均值 $\mu = n p_{\mathrm{tot}}$。只要 $M \le 2^{\frac{1}{50} n^{1/(d-1)}}$（对充分大 $n$），就有 $s \le \frac{1}{45} n^{1/(d-1)}$，从而对一切 $d\ge 2$ 皆有 $\mu = \frac{n}{10(10s)^{d-2}} \ge \frac{1}{10}\bigl(\frac{9}{2}\bigr)^{d-2} n^{1/(d-1)} \ge \frac{1}{10} n^{1/(d-1)} > 4s$。由 Chebyshev 不等式，$\mathbb{P}[N_* \le s] \le \frac{\mu}{(\mu-s)^2} < \frac{16}{9\mu} < \frac{1}{4}$（对充分大 $n$）。故必存在具体限制 $\rho$ 同时满足：(a) 限制后电路为宽度 $\le s$ 的 $s$-DNF 或 $s$-CNF；(b) 幸存自由变元数 $N_* > s$。然而 $\mathrm{PARITY}_n|_\rho$ 是全部 $N_*$ 个幸存变元的异或（或其取反）：若电路为 $s$-DNF，任取一被满足的合取项（宽度 $\le s < N_*$），翻转其未包含的任一幸存变元仍使该项及整个 DNF 为 $1$，却反转了奇偶性，矛盾（$s$-CNF 情形对偶，取被证伪的子句翻转漏变元同理矛盾）。故必有 $M = 2^{\Omega(n^{1/(d-1)})}$。 $\blacksquare$
+另一方面，幸存自由变元数 $N_*$ 服从二项分布 $\mathrm{Bin}(n, p_{\mathrm{tot}})$，均值 $\mu = n p_{\mathrm{tot}}$。只要 $M \le 2^{\frac{1}{50} n^{1/(d-1)}}$（对充分大 $n$），就有 $s \le \frac{1}{45} n^{1/(d-1)}$，从而对一切 $d\ge 2$ 皆有 $\mu = \frac{n}{10(10s)^{d-2}} \ge \frac{1}{10}\bigl(\frac{9}{2}\bigr)^{d-2} n^{1/(d-1)} \ge \frac{1}{10} n^{1/(d-1)} > 4s$。由 Chebyshev 不等式，$\mathbb{P}[N_* \le s] \le \frac{\mu}{(\mu-s)^2} < \frac{16}{9\mu} < \frac{1}{4}$（对充分大 $n$）。故必存在具体限制 $\rho$ 同时满足：(a) 限制后电路为宽度 $\le s$ 的 $s$-DNF 或 $s$-CNF；(b) 幸存自由变元数 $N_* > s$。然而 $\mathrm{PARITY}_n|_\rho$ 是全部 $N_*$ 个幸存变元的异或（或其取反）：若电路为 $s$-DNF，任取一被满足的合取项（宽度 $\le s < N_*$），翻转其未包含的任一幸存变元仍使该项及整个 DNF 为 $1$，却反转了奇偶性，矛盾（$s$-CNF 情形对偶，取被证伪的子句翻转漏变元同理矛盾）。故必有 $M = 2^{\Omega(n^{1/(d-1)})}$，由 $d$ 固定，原规模 $M_0$ 也满足同阶指数下界。 $\blacksquare$
 
 在常深度无模门电路 $\mathsf{AC}^0$ 与一般多项式电路 $\mathsf{P}/\mathsf{poly}$ 之间，存在着一片结构丰富的电路复杂度“中间地带”：一方面放宽门基（引入模门 $\mathrm{MOD}_m$ 或取消非门得到单调电路）或改用有界宽分支程序，可借助多项式法、向日葵引理、非可解群对称性与算法到下界桥梁获得一系列标志性精确刻画与下界。
 
@@ -105,17 +105,17 @@ $$
 > 记 $\mathsf{AC}^0[m]$ 为在 $\mathsf{AC}^0$ 基础上增配无界扇入模 $m$ 门（当输入和不被 $m$ 整除时输出 $1$）的常深度多项式电路类，令 $\mathsf{ACC}^0 \coloneqq \bigcup_{m\ge 2}\mathsf{AC}^0[m]$。成立以下四项结果：
 >
 > 1. **Smolensky 多项式法（$\mathsf{AC}^0[p]$ 下界）**：对任意两个互异素数 $p\neq q$，有 $\mathrm{MOD}_q \notin \mathsf{AC}^0[p]$；具体地，任意计算 $\mathrm{MOD}_q$ 的深度-$d$ $\mathsf{AC}^0[p]$ 电路规模必为 $2^{\Omega(n^{1/(2d)})}$。
-> 2. **Razborov 单调电路下界**：仅含 $\{\land,\lor\}$（无 $\neg$ 门）的单调布尔电路判定 $n$ 顶点图是否含 $k$-团（取 $k=\lfloor n^{1/3}\rfloor$）至少需要规模 $2^{\Omega(n^{1/6})}$（经 Alon–Boppana 强化；由此单调 $\mathsf{NP}$ 与单调 $\mathsf{P}$ 严格分离）。
-> 3. **Barrington 定理（$\mathsf{NC}^1 = \mathrm{BWBP}$）**：任何语言 $L$ 属于 $\mathsf{NC}^1$，当且仅当它可由*固定宽度 $5$*、多项式长度的分层**分支程序**（bounded-width branching program, $\mathrm{BWBP}$）计算。
+> 2. **Razborov 单调电路下界**：仅含 $\{\land,\lor\}$（无 $\neg$ 门）的单调布尔电路判定 $n$ 顶点图是否含 $k$-团（取 $k=\lfloor n^{1/3}\rfloor$）至少需要规模 $2^{\Omega(n^{1/6})}$（经 Alon–Boppana 强化，这里限制的是单调电路）。
+> 3. **Barrington 定理（$\mathsf{NC}^1 = \mathrm{BWBP}$）**：在非一致约定下，语言 $L$ 属于 $\mathsf{NC}^1$，当且仅当它可由*固定宽度 $5$*、多项式长度的分层**分支程序**（bounded-width branching program, $\mathrm{BWBP}$）计算。
 > 4. **Williams 算法到下界定理（$\mathsf{NEXP}\not\subseteq\mathsf{ACC}^0$）**：存在属于 $\mathsf{NEXP}$ 的语言不能由任何非一致 $\mathsf{ACC}^0$ 电路族计算。
 
 **证明.** 下面逐项给出核心证明结构（重点展示多项式法与非可解群对易子构造的完整机制）：
 
-(1) **Smolensky 多项式法**：设深度为 $d$、规模为 $S$ 的 $\mathsf{AC}^0[p]$ 电路 $C$ 计算 $\mathrm{MOD}_q$。第一步（低次概率逼近）：在 $\mathbb{F}_p$ 上将每个 $\mathrm{MOD}_p$ 门精确写为 $(p-1)$ 次多项式 $(\sum y_i)^{p-1}$；对每个无界扇入 $\lor(y_1,\dots,y_m)$ 门，独立均匀抽取 $r$ 个子集 $I_1,\dots,I_r\subseteq[m]$，构造 $r(p-1)$ 次多项式 $1-\prod_{j=1}^r\bigl(1-(\sum_{i\in I_j} y_i)^{p-1}\bigr)$——若全零则恒出 $0$，若至少有一位为 $1$ 则每组随机模 $p$ 和非零概率至少 $1/2$，故单门失误率至多 $2^{-r}$。取 $r=\lceil\log_2(10 q S)\rceil$ 沿 $d$ 层复合，可对全部 $q$ 个添置常数 $1$ 位的平移电路 $C_a(x)\coloneqq 1-C(x, 1^a)$（$a=0,\dots,q-1$，分别指示 $\sum x_i\equiv -a\pmod q$）构造次数 $D\le (r(p-1))^d = O((\log S)^d)$ 的多项式 $P_a\in\mathbb{F}_p[x_1,\dots,x_n]$，使每个 $P_a$ 的误差率至多 $\frac{1}{10q}$。第二步（维数上界矛盾）：取含本原 $q$ 次单位根 $\omega$ 的扩域 $\mathbb{F}_{p^s}$（因 $p\neq q$ 必存在），作线性换元 $z_i\coloneqq 1+(\omega-1)x_i\in\{1,\omega\}$，于是单片乘积 $z_1\cdots z_n = \omega^{\sum x_i} = \sum_{a=0}^{q-1}\omega^{-a} C_a(x)$ 在至少 $\frac{9}{10}$ 比例的集合 $U\subseteq\{1,\omega\}^n$ 上与次数 $\le D$ 的线性组合多项式 $\widetilde{P}(z)\coloneqq\sum_{a=0}^{q-1}\omega^{-a} P_a(x(z))$ 一致。由于在 $\{1,\omega\}$ 上恒有仿射逆关系 $z_i^{-1}=1+\omega^{-1}-\omega^{-1}z_i$，在 $U$ 上任何次数 $>n/2$ 的多线性单项式 $z_S$ 均可写为 $\widetilde{P}(z)\prod_{i\notin S} z_i^{-1}$，把全部函数 $g:U\to\mathbb{F}_{p^s}$ 的次数压低至 $n/2+D$。故 $|U|$ 不超过次数 $\le n/2+D$ 的多线性单项式总数 $\sum_{j=0}^{\lfloor n/2+D\rfloor}\binom{n}{j}$；但 $|U|\ge \frac{9}{10}\cdot 2^n$ 结合中心二项分布尾部迫使 $D=\Omega(\sqrt{n})$，即 $(\log S)^d = \Omega(\sqrt{n}) \implies S=2^{\Omega(n^{1/(2d)})}$。
+(1) **Smolensky 多项式法**：设深度为 $d$、规模为 $S$ 的 $\mathsf{AC}^0[p]$ 电路 $C$ 计算 $\mathrm{MOD}_q$。第一步（低次概率逼近）：在 $\mathbb{F}_p$ 上将每个 $\mathrm{MOD}_p$ 门精确写为 $(p-1)$ 次多项式 $(\sum y_i)^{p-1}$；对每个无界扇入 $\lor(y_1,\dots,y_m)$ 门，独立均匀抽取 $r$ 个子集 $I_1,\dots,I_r\subseteq[m]$，构造 $r(p-1)$ 次多项式 $1-\prod_{j=1}^r\bigl(1-(\sum_{i\in I_j} y_i)^{p-1}\bigr)$——若全零则恒出 $0$，若至少有一位为 $1$ 则每组随机模 $p$ 和非零概率至少 $1/2$，故单门失误率至多 $2^{-r}$。取 $r=\lceil\log_2(10 q S)\rceil$ 沿 $d$ 层复合，令原电路的输入数为 $n+q-1$，保留 $n$ 个自由变元。可对全部 $q$ 个平移电路 $C_a(x)\coloneqq 1-C(x,1^a,0^{q-1-a})$（$a=0,\dots,q-1$，分别指示 $\sum x_i\equiv -a\pmod q$）构造次数 $D\le (r(p-1))^d = O((\log S)^d)$ 的多项式 $P_a\in\mathbb{F}_p[x_1,\dots,x_n]$，使每个 $P_a$ 的误差率至多 $\frac{1}{10q}$。第二步（维数上界矛盾）：取含本原 $q$ 次单位根 $\omega$ 的扩域 $\mathbb{F}_{p^s}$（因 $p\neq q$ 必存在），作线性换元 $z_i\coloneqq 1+(\omega-1)x_i\in\{1,\omega\}$，于是单片乘积 $z_1\cdots z_n = \omega^{\sum x_i} = \sum_{a=0}^{q-1}\omega^{-a} C_a(x)$ 在至少 $\frac{9}{10}$ 比例的集合 $U\subseteq\{1,\omega\}^n$ 上与次数 $\le D$ 的线性组合多项式 $\widetilde{P}(z)\coloneqq\sum_{a=0}^{q-1}\omega^{-a} P_a(x(z))$ 一致。由于在 $\{1,\omega\}$ 上恒有仿射逆关系 $z_i^{-1}=1+\omega^{-1}-\omega^{-1}z_i$，在 $U$ 上任何次数 $>n/2$ 的多线性单项式 $z_S$ 均可写为 $\widetilde{P}(z)\prod_{i\notin S} z_i^{-1}$，把全部函数 $g:U\to\mathbb{F}_{p^s}$ 的次数压低至 $n/2+D$。故 $|U|$ 不超过次数 $\le n/2+D$ 的多线性单项式总数 $\sum_{j=0}^{\lfloor n/2+D\rfloor}\binom{n}{j}$；但 $|U|\ge \frac{9}{10}\cdot 2^n$ 结合中心二项分布尾部迫使 $D=\Omega(\sqrt{n})$，即 $(\log S)^d = \Omega(\sqrt{n}) \implies S=2^{\Omega(n^{1/(2d)})}$。
 
-(2) **Razborov 近似法与向日葵引理**：对单调电路按拓扑序逐门用“小规模 $k$-顶点集族的并”近似每个门计算的单调函数。遇到 $\lor$ 或 $\land$ 合并导致族规模超限时，反复调用组合极值中的**Erdős–Rado 向日葵引理**（任意含超过 $\ell!(w-1)^\ell$ 个大小 $\le \ell$ 集合的族中必含 $w$ 个两两交集相同的“向日葵”），将 $w$ 片花瓣收缩为公共花心。每步在两类测试分布——随机 $k$-团（正例）与随机完全 $(k-1)$-部图（负例）——上引入的误差极小，而最终经收缩得到的近似器无法同时接受高比例 $k$-团并拒绝高比例完全 $(k-1)$-部图，迫使总门数至少 $2^{\Omega(n^{1/6})}$。
+(2) **Razborov 近似法与向日葵引理**：对单调电路按拓扑序逐门用“少量小顶点集对应的成团条件之析取”近似每个门计算的单调函数。遇到 $\lor$ 或 $\land$ 合并导致族规模超限时，反复调用组合极值中的**Erdős–Rado 向日葵引理**（任意含超过 $\ell!(w-1)^\ell$ 个大小 $\le \ell$ 集合的族中必含 $w$ 个两两交集相同的“向日葵”），将 $w$ 片花瓣收缩为公共花心。每步在两类测试分布——随机 $k$-团（正例）与随机完全 $(k-1)$-部图（负例）——上引入的误差极小，而最终经收缩得到的近似器无法同时接受高比例 $k$-团并拒绝高比例完全 $(k-1)$-部图，迫使总门数至少 $2^{\Omega(n^{1/6})}$。
 
-(3) **Barrington 定理**：反向 $\mathrm{BWBP}\subseteq\mathsf{NC}^1$ 只需将长度 $L=\operatorname{poly}(n)$ 的 $5\times 5$ 转移置换矩阵按二叉树作 $O(\log L)=O(\log n)$ 深度并行乘积即得。正向核心在于利用非可解群 $S_5$（其交错子群 $A_5$ 为最小非阿贝尔单群）中 $5$-轮换的对易子闭合性：取两个 $5$-轮换 $\sigma_1\coloneqq(1\,2\,3\,4\,5)$ 与 $\sigma_2\coloneqq(1\,3\,5\,4\,2)$，按分支程序自左向右复合直接计算其对易子得
+(3) **Barrington 定理**：反向 $\mathrm{BWBP}\subseteq\mathsf{NC}^1$ 只需将长度 $L=\operatorname{poly}(n)$ 的 $5\times 5$ 布尔转移矩阵按二叉树作 $O(\log L)=O(\log n)$ 深度并行乘积即得。正向核心在于利用非可解群 $S_5$（其交错子群 $A_5$ 为最小非阿贝尔单群）中 $5$-轮换的对易子闭合性：取两个 $5$-轮换 $\sigma_1\coloneqq(1\,2\,3\,4\,5)$ 与 $\sigma_2\coloneqq(1\,3\,5\,4\,2)$，按分支程序自左向右复合直接计算其对易子得
 
 $$
 [\sigma_1,\sigma_2] \coloneqq \sigma_1\sigma_2\sigma_1^{-1}\sigma_2^{-1} = (1\,3\,2\,5\,4),
@@ -127,7 +127,7 @@ $$
 - $\neg f$：将 $\tau^{-1}$-计算 $f$ 的程序末层置换全部右乘 $\tau$，即得 $\tau$-计算 $\neg f$（长度不变）。
 - $f_1\land f_2$：由共轭性可任取 $5$-轮换 $\alpha,\beta$ 使 $[\alpha,\beta]=\tau$。顺序拼接四段递归子程序 $P_1^{(\alpha)},\ P_2^{(\beta)},\ P_1^{(\alpha^{-1})},\ P_2^{(\beta^{-1})}$：若 $f_1(x)=f_2(x)=1$，总置换为 $\alpha\beta\alpha^{-1}\beta^{-1}=\tau$；若 $f_1(x)=0$，总置换为 $e\cdot\beta^{f_2}\cdot e\cdot\beta^{-f_2}=e$；若 $f_2(x)=0$，总置换为 $\alpha^{f_1}\cdot e\cdot\alpha^{-f_1}\cdot e=e$。深度增 $1$ 长度乘 $4$，故深度 $O(\log n)$ 对应多项式长度 $4^{O(\log n)}=\operatorname{poly}(n)$。
 
-(4) **Williams 算法到下界框架**：先建立普适元定理——若电路类 $\mathcal{C}$ 的电路可满足性问题存在 $O(2^n/n^{\omega(1)})$ 时间非平凡算法，则 $\mathsf{NEXP}\not\subseteq\mathcal{C}$（反设 $\mathsf{NEXP}\subseteq\mathcal{C}$，则简洁见证电路存在，结合 $\mathcal{C}\text{-}\mathrm{SAT}$ 提速可压垮非确定时间层级定理 $\mathsf{NTIME}(2^n)\subsetneq\mathsf{NTIME}(2^n\cdot n)$）。对 $\mathsf{ACC}^0$，利用 Beigel–Tarui 定理将其化为亚指数规模的 $\mathrm{SYM}\circ\mathrm{AND}$ 电路，再用快速偏序卷积/Walsh 变换批量求值给出 $2^n/2^{n^\delta}$ 时间的 $\mathsf{ACC}^0\text{-}\mathrm{SAT}$ 算法，从而无条件推出 $\mathsf{NEXP}\not\subseteq\mathsf{ACC}^0$。 $\blacksquare$
+(4) **Williams 算法到下界框架**：对 $\mathsf{ACC}^0$ 等满足所需封闭性的电路类 $\mathcal{C}$，若对每个固定的多项式规模界，其电路可满足性问题都存在 $O(2^n/n^{\omega(1)})$ 时间非平凡算法，则 $\mathsf{NEXP}\not\subseteq\mathcal{C}$（反设 $\mathsf{NEXP}\subseteq\mathcal{C}$，则简洁见证电路存在，结合 $\mathcal{C}\text{-}\mathrm{SAT}$ 提速可压垮非确定时间层级定理 $\mathsf{NTIME}(2^n)\subsetneq\mathsf{NTIME}(2^n\cdot n)$）。对 $\mathsf{ACC}^0$，利用 Beigel–Tarui 定理将其化为亚指数规模的 $\mathrm{SYM}\circ\mathrm{AND}$ 电路，再用快速偏序卷积/Walsh 变换批量求值给出 $2^n/2^{n^\delta}$ 时间的 $\mathsf{ACC}^0\text{-}\mathrm{SAT}$ 算法，从而无条件推出 $\mathsf{NEXP}\not\subseteq\mathsf{ACC}^0$。 $\blacksquare$
 
 与电路下界相对应，**证明复杂度**追问：在固定推理规则下，反驳一个不可满足命题公式（如 $\mathrm{PHP}_n^{n+1}$）的最短证明究竟有多长？由 Cook–Reckhow 框架，$\mathrm{UNSAT}$ 存在多项式规模命题证明系统当且仅当 $\mathsf{NP}=\mathsf{coNP}$。最基础且直接支配 CDCL SAT 求解器性能的系统是**归结证明**。
 
@@ -144,11 +144,21 @@ $$
 > [!IMPORTANT] 定理 12.7（Haken 鸽笼原理归结下界）
 > 对任意 $n\ge 1$，任何针对 $\mathrm{PHP}_n^{n+1}$ 的归结反驳，其规模至少为 $2^{\Omega(n)}$（具体地 $\Omega(2^{n/20})$）。
 
-**证明.** （Haken 瓶颈计数核心论证）称一个部分赋值为**临界赋值**，若它将恰好 $n$ 只鸽子双射放入 $n$ 个洞中，仅留一只无洞可入的孤鸽 $i^*$（共 $(n+1)!$ 个临界赋值）。临界赋值满足除 $P_{i^*}$ 之外的全部初始子句，且在归结反驳中每条推导都保持满足性，故沿反驳逆向从空子句 $\square$ 回溯必经过首条被该临界赋值*证伪*且“复杂度”跨过阈值 $t=\lfloor n/3\rfloor$ 的**瓶颈子句**（按子句所涉有效鸽子数度量：空子句涉及 $0$ 只，初始 $P_{i^*}$ 对应孤鸽覆盖，每次归结至多让有效度加倍，故必在 $[t, 2t]$ 区间存在首次跨越的瓶颈子句 $C_\alpha$）。
+**证明.** 先看 $m+1$ 只鸽子、$m$ 个洞的情形。用部分单射给全部变元赋值，恰在已配对的位置置 $1$，其余位置置 $0$。对任一子句 $C$，令 $\mu(C)$ 为使下述条件成立的鸽子集 $I$ 的最小大小：每个定义域包含 $I$ 的部分单射均满足 $C$。初始子句的 $\mu$ 至多为 $1$，空子句的 $\mu$ 为 $m+1$。归结式的 $\mu$ 不超过两前提的 $\mu$ 之和，因为可取两个见证集的并。把子句加上新文字的弱化操作也不会增加 $\mu$。故当 $m\ge4$ 时，任何反驳中第一条 $\mu\ge m/3$ 的子句都满足 $m/3\le \mu<2m/3$。
 
-核心组合界在于：任意单条有效度落在 $[t,2t]$ 的子句 $C$（在合理正单调化约后），它能证伪的临界赋值 $\alpha$ 占比至多为 $2^{-\Omega(n)}$（直观上，为同时证伪子句中涉及的 $t$ 只鸽子对应的所有正文字，这 $t$ 只鸽子在双射 $\alpha$ 中的配对被强制避开特定洞位，概率因子形如 $\prod_{r=0}^{t-1}(1-\frac{t-r}{n-r}) \le e^{-\Omega(n)}$）。既然全部 $(n+1)!$ 个临界赋值都必须被反驳中的某条瓶颈子句覆盖，反驳中至少须包含 $2^{\Omega(n)}$ 条互异的瓶颈子句。 $\blacksquare$
+称配对 $(i,j)$ 能满足 $C$，若把 $p_{i,j}$ 置 $1$、同行同列其余变元置 $0$ 后，$C$ 中已有真文字。取上述子句的最小见证集 $I$，记 $h=|I|$。对每个 $i\in I$，由极小性存在覆盖 $I\setminus\{i\}$ 且证伪 $C$ 的部分单射，它没有给 $i$ 配洞。任选一个未被 $I\setminus\{i\}$ 占用的洞 $j$，将 $i$ 放入其中，必要时先移走占用它的鸽子。新单射覆盖 $I$，必使 $C$ 为真。改变的变元均在第 $j$ 列，故配对 $(i,j)$ 本身就能满足 $C$。这样的配对至少有 $h(m-h+1)\ge 2m^2/9$ 个。
 
-这一指数下界直接解释了第 11 章 CDCL 求解器在 $\mathrm{PHP}_n^{n+1}$ 上冲突数呈指数增长的现象：CDCL 的每次 1-UIP 学习都是在生成归结子句。反之，若改用允许整数线性不等式加法的**割平面证明系统**（Cutting Planes），只需把每只鸽子的 $\sum_j p_{i,j}\ge 1$ 求和并与每洞的 $\sum_i p_{i,j}\le 1$ 相减，仅需 $O(n^3)$ 步即可推出 $n+1\le n$ 的矛盾。
+回到原反驳，依次从剩余鸽子与洞中均匀随机选取一对并如上固定其行列，共作 $r=\lfloor n/3\rfloor$ 次，令 $m=n-r$。删去已满足的子句和其余子句中的假文字，得到小鸽笼公式的反驳，允许弱化（若归结变元已固定，保留下来的结论由未满足的前提弱化得到）。因而必有某条原子句存活且仍有至少 $2m^2/9$ 个配对能使它满足。对每条固定的原子句，此类配对数随限制只减不增。只要仍达此门槛，下一步就至少以 $2m^2/(9n(n+1))$ 的概率令它满足并删去。因此若原反驳规模为 $L$，并界给出
+
+$$
+1\le L\left(1-\frac{2m^2}{9n(n+1)}\right)^r,
+  \qquad
+  \log_2 L\ge \frac n3\log_2\frac{81}{73}-O(1).
+$$
+
+由 $\frac13\log_2(81/73)>1/20$ 即得结论。 $\blacksquare$
+
+这一指数下界直接解释了第 11 章 CDCL 求解器在 $\mathrm{PHP}_n^{n+1}$ 上冲突数呈指数增长的现象：CDCL 的每次 1-UIP 学习都是在生成归结子句。反之，若改用允许整数线性不等式加法的**割平面证明系统**（Cutting Planes），可先推出每洞的 $\sum_i p_{i,j}\le 1$。固定一个洞，把前 $k$ 只的和至多为 $1$ 乘以 $k-1$，加上第 $k+1$ 只与前 $k$ 只的 $k$ 条两两互斥约束。除以 $k$ 并将右端 $2-1/k$ 向下取整，即得前 $k+1$ 只的和至多为 $1$。再将各洞的上界与每只鸽子的 $\sum_j p_{i,j}\ge 1$ 分别求和，仅需 $O(n^3)$ 步即可推出 $n+1\le n$ 的矛盾。
 
 为何 Hå{}stad 切换引理适用于 $\mathsf{AC}^0$，却难以推广到一般电路类 $\mathsf{P}/\mathsf{poly}$？Razborov 与 Rudich 给出了如下元障碍定理。
 
@@ -171,8 +181,8 @@ Hå{}stad 切换引理本质上属于自然证明（随机函数在随机限制�
 > 1. 第 14 章基于算术化的非相对化定理（如 $\mathsf{PSPACE}\subseteq\mathsf{IP}$，其带扩张神谕形式为 $\mathsf{PSPACE}^A\subseteq\mathsf{IP}^{\widetilde{A}}$）均属于代数化技术；
 > 2. 存在神谕 $A$ 与低次代数扩张 $\widetilde{A}$ 使 $\mathsf{NP}^{\widetilde{A}}\subseteq\mathsf{P}^A\subseteq\mathsf{P}/\mathsf{poly}^A$，亦存在神谕 $B$ 使其低次代数扩张 $\widetilde{B}$ 满足 $\mathsf{NP}^B\not\subseteq\mathsf{P}^{\widetilde{B}}$（乃至 $\mathsf{NP}^B\not\subseteq\mathsf{P}/\mathsf{poly}^{\widetilde{B}}$）。因此，任何能够代数化的证明技术（包括纯算术化与和校验方法）既无法证明分离 $\mathsf{P}\neq\mathsf{NP}$ 或 $\mathsf{NP}\not\subseteq\mathsf{P}/\mathsf{poly}$，也无法证明包含 $\mathsf{P}=\mathsf{NP}$ 或 $\mathsf{NP}\subseteq\mathsf{P}/\mathsf{poly}$。
 
-**证明.** （证明要点）(1) 在 Shamir 协议与 Toda 定理中，算术化仅要求将神谕 $A$ 替换为低次多线性扩张 $\widetilde{A}$，从而验证者可在 $\mathbb{F}_q^n$ 任意点查询 $\widetilde{A}$ 并沿用原有和校验证明，故其自然代数化。
-(2) 令神谕 $A$ 取为 $\mathsf{PSPACE}$-完全语言 $\mathrm{TQBF}$，并取其可在 $\mathsf{PSPACE}$ 内直接计算的多线性扩张 $\widetilde{A}$，立得 $\mathsf{NP}^{\widetilde{A}}\subseteq\mathsf{PSPACE}=\mathsf{P}^A\subseteq\mathsf{P}/\mathsf{poly}^A$，故任何代数化分离都无法证得 $\mathsf{P}\neq\mathsf{NP}$ 或 $\mathsf{NP}\not\subseteq\mathsf{P}/\mathsf{poly}$。反之，利用双人通信复杂度中的集合不相交问题 $\mathrm{DISJ}_{2^n}$ 构造神谕 $B$ 及其多线性扩张 $\widetilde{B}$：首先，对一致类 $\mathsf{P}^{\widetilde{B}}$，在每个长度 $n$ 上将一对布尔向量 $X_n, Y_n\in\{0,1\}^{2^n}$ 分别编码为 $B(1^n,y,0)=X_n(y)$ 与 $B(1^n,y,1)=Y_n(y)$，定义 $L_B\coloneqq\{1^n : \exists y\in\{0,1\}^n,\, B(1^n,y,0)=B(1^n,y,1)=1\}\in\mathsf{NP}^B$。因多线性扩张关于末位坐标呈线性组合，甲乙双方仅交换 $O(\log q)=\operatorname{poly}(n)$ 比特即可精确模拟对 $\widetilde{B}$ 在 $\mathbb{F}_q$ 上的一次查询，故任何 $\mathsf{P}^{\widetilde{B}}$ 算法均诱导 $\mathrm{DISJ}_{2^n}$ 的多项式比特确定性通信协议，与定理 12.13 的 $\Omega(2^n)$ 下界矛盾。其次，为将分离推进至非一致类 $\mathsf{P}/\mathsf{poly}^{\widetilde{B}}$，单个一元实例 $1^n$ 不再奏效——依赖神谕 $B$ 的建议串 $\alpha_n$ 仅需 $1$ 比特即可硬编码该实例答案。为此须在每个长度 $n$ 上对全部 $2^n$ 个输入 $x\in\{0,1\}^n$ 独立编码一份由 $\mathrm{DISJ}_{2^n}$ 困难分布抽得的稀疏随机实例 $(X_x,Y_x)$，定义 $L_B\coloneqq\{x\in\{0,1\}^n : \exists y\in\{0,1\}^n,\, B(x,y,0)=B(x,y,1)=1\}\in\mathsf{NP}^B$。对任意固定规模 $s=\operatorname{poly}(n)$ 的神谕电路 $C$，在全部 $2^n$ 个输入上模拟 $C^{\widetilde{B}}$ 仅耗总通信量 $O(2^n s^2)\ll 2^n\cdot 2^n$；由 $\mathrm{DISJ}_{2^n}$ 的直积通信下界，单个固定电路同时答对全部 $2^n$ 个实例的概率至多为 $2^{-\Omega(2^n)}$。对全部至多 $2^{O(s\log s)}=2^{\operatorname{poly}(n)}$ 个规模不超过 $s$ 的电路取并界，存在多项式电路计算 $L_B$ 的概率趋于零，由 Borel–Cantelli 引理立得满足 $\mathsf{NP}^B\not\subseteq\mathsf{P}/\mathsf{poly}^{\widetilde{B}}$ 的神谕 $B$，故任何代数化包含也无法证得 $\mathsf{P}=\mathsf{NP}$ 或 $\mathsf{NP}\subseteq\mathsf{P}/\mathsf{poly}$。定理 12.5(4) 的 Williams 证明之所以成功突破，正是因为其依赖了图灵机非确定时间层级与具体电路可满足性算法的非代数化组合。 $\blacksquare$
+**证明.** （证明要点）(1) 在 Shamir 协议的算术化中，将神谕 $A$ 的布尔查询用低次代数扩张 $\widetilde{A}$ 表示，并在需要时逐变量降次，从而验证者可在 $\mathbb{F}_q^n$ 任意点查询 $\widetilde{A}$ 并沿用原有和校验证明，故其自然代数化。
+(2) 令神谕 $A$ 取为 $\mathsf{PSPACE}$-完全语言 $\mathrm{TQBF}$，并取其可在 $\mathsf{PSPACE}$ 内直接计算的多线性扩张 $\widetilde{A}$，立得 $\mathsf{NP}^{\widetilde{A}}\subseteq\mathsf{PSPACE}=\mathsf{P}^A\subseteq\mathsf{P}/\mathsf{poly}^A$，故任何代数化分离都无法证得 $\mathsf{P}\neq\mathsf{NP}$ 或 $\mathsf{NP}\not\subseteq\mathsf{P}/\mathsf{poly}$。反之，利用双人通信复杂度中的集合不相交问题 $\mathrm{DISJ}_{2^n}$ 构造神谕 $B$ 及其多线性扩张 $\widetilde{B}$：首先，对一致类 $\mathsf{P}^{\widetilde{B}}$，在每个长度 $n$ 上将一对布尔向量 $X_n, Y_n\in\{0,1\}^{2^n}$ 分别编码为 $B(1^n,y,0)=X_n(y)$ 与 $B(1^n,y,1)=Y_n(y)$，定义 $L_B\coloneqq\{1^n : \exists y\in\{0,1\}^n,\, B(1^n,y,0)=B(1^n,y,1)=1\}\in\mathsf{NP}^B$。因多线性扩张关于末位坐标呈线性组合，甲乙双方仅交换 $O(\log q)=\operatorname{poly}(n)$ 比特即可精确模拟对 $\widetilde{B}$ 在 $\mathbb{F}_q$ 上的一次查询，故任何 $\mathsf{P}^{\widetilde{B}}$ 算法在其余长度的神谕回答固定时，均诱导一个多项式比特通信协议。由定理 12.13，它必在某对向量上出错。逐阶段对带多项式时钟的机器取足够大的新长度，选定这对向量并固定该机可能查询的所有长度，即可使每台机器至少出错一次。其次，为将分离推进至非一致类 $\mathsf{P}/\mathsf{poly}^{\widetilde{B}}$，单个一元实例 $1^n$ 不再奏效——依赖神谕 $B$ 的建议串 $\alpha_n$ 仅需 $1$ 比特即可硬编码该实例答案。为此须在每个长度 $n$ 上对全部 $2^n$ 个输入 $x\in\{0,1\}^n$ 独立编码一份由 $\mathrm{DISJ}_{2^n}$ 困难分布抽得的稀疏随机实例 $(X_x,Y_x)$，定义 $L_B\coloneqq\{x\in\{0,1\}^n : \exists y\in\{0,1\}^n,\, B(x,y,0)=B(x,y,1)=1\}\in\mathsf{NP}^B$。对任意固定规模 $s=\operatorname{poly}(n)$ 的神谕电路 $C$，在全部 $2^n$ 个输入上模拟 $C^{\widetilde{B}}$ 仅耗总通信量 $O(2^n s^2)\ll 2^n\cdot 2^n$；固定其余长度的神谕后，由 $\mathrm{DISJ}_{2^n}$ 的强直积通信下界，单个固定电路同时答对全部 $2^n$ 个实例的概率至多为 $2^{-\Omega(2^n)}$。对固定多项式规模界下的 $2^{\operatorname{poly}(n)}$ 个电路取并界，有电路全部答对的概率上界为 $2^{\operatorname{poly}(n)-\Omega(2^n)}$，对 $n$ 可求和。由 Borel–Cantelli 引理，对每个固定规模界，几乎必然仅有有限多个长度能全部答对。再对所有整数次幂规模界取可数交，即得满足 $\mathsf{NP}^B\not\subseteq\mathsf{P}/\mathsf{poly}^{\widetilde{B}}$ 的神谕 $B$，故任何代数化包含也无法证得 $\mathsf{P}=\mathsf{NP}$ 或 $\mathsf{NP}\subseteq\mathsf{P}/\mathsf{poly}$。定理 12.5(4) 的 Williams 证明之所以成功突破，正是因为其依赖了图灵机非确定时间层级与具体电路可满足性算法的非代数化组合。 $\blacksquare$
 
 > **注 12.10（元复杂度与最小电路规模问题（$\mathrm{MCSP}$））**：
 自然证明障碍（定理 12.8）促使理论界直接把“判定一个函数的电路复杂度”本身作为核心研究对象，形成**元复杂度**（meta-complexity）方向。定义**最小电路规模问题**（Minimum Circuit Size Problem, $\mathrm{MCSP}$）：输入为 $n$ 元布尔函数 $f:\{0,1\}^n\to\{0,1\}$ 的完整真值表（长度 $N=2^n$）与阈值 $s$（一元编码），判定 $f$ 是否可由规模不超过 $s$ 的布尔电路计算。显然 $\mathrm{MCSP}\in\mathsf{NP}$（以电路为证书并在全部 $N$ 个输入上核验），但其是否属于 $\mathsf{P}$ 或 $\mathsf{NP}$-完全至今仍是重大公开问题：一方面，若 $\mathrm{MCSP}\in\mathsf{P}$，则“电路规模 $>s$”本身即构成针对 $\mathsf{P}/\mathsf{poly}$ 的自然性质，从而直接攻破一切拟多项式安全伪随机函数；另一方面，近期关于 $\mathrm{MCSP}$ 及第 10 章时间有界 Kolmogorov 复杂度 $K^t$ 的平均情形困难性研究证明，密码学单向函数的存在性与 $K^t$ 的平均情形难解性严格等价（见第 18 章）。
@@ -189,7 +199,7 @@ Hå{}stad 切换引理本质上属于自然证明（随机函数在随机限制�
 > [!IMPORTANT] 引理 12.12（协议叶的单色矩形剖分引理）
 > 若协议树 $T$ 正确计算 $f$ 且含 $L$ 片叶子，则每片叶子 $\ell$ 对应的兼容输入集 $R_\ell\coloneqq\{(x,y) : (x,y)\text{ 沿 }T\text{ 抵达 }\ell\}$ 都是单色矩形，且 $\{R_\ell\}$ 构成 $\mathcal{X}\times\mathcal{Y}$ 的一个不交剖分。特别地，将 $M_f$ 剖分为单色矩形所需的最少矩形数 $\chi(f)$ 满足 $D(f)\ge \lceil\log_2 \chi(f)\rceil$。
 
-**证明.** 对节点深度作归纳证明任意节点 $v$ 的兼容输入集 $R_v$ 皆为矩形：根节点对应全集 $\mathcal{X}\times\mathcal{Y}$，显然为矩形。设内节点 $v$ 对应矩形 $A\times B$ 且由甲发言（发送函数 $a:A\to\{0,1\}$），则走左子分支 $0$ 的输入集为 $\{x\in A : a(x)=0\}\times B$，走右子分支 $1$ 的输入集为 $\{x\in A : a(x)=1\}\times B$，二者皆为矩形且互不相交；乙发言时对 $B$ 作对称划分。到达叶子 $\ell$ 时协议输出常数 $b_\ell\in\{0,1\}$，由协议正确性必有 $f(x,y)=b_\ell$ 对所有 $(x,y)\in R_\ell$ 成立，故 $R_\ell$ 为单色矩形。因树深 $d$ 至多有 $2^d$ 片叶子，故 $\chi(f)\le L\le 2^{D(f)}$。 $\blacksquare$
+**证明.** 对节点深度作归纳证明任意节点 $v$ 的兼容输入集 $R_v$ 皆为矩形：根节点对应全集 $\mathcal{X}\times\mathcal{Y}$，显然为矩形。设内节点 $v$ 对应矩形 $A\times B$ 且由甲发言（发送函数 $a:A\to\{0,1\}$），则走左子分支 $0$ 的输入集为 $\{x\in A : a(x)=0\}\times B$，走右子分支 $1$ 的输入集为 $\{x\in A : a(x)=1\}\times B$，二者皆为矩形且互不相交；乙发言时对 $B$ 作对称划分。到达叶子 $\ell$ 时协议输出常数 $b_\ell\in\{0,1\}$，由协议正确性必有 $f(x,y)=b_\ell$ 对所有 $(x,y)\in R_\ell$ 成立，故 $R_\ell$ 为单色矩形。因树深 $d$ 至多有 $2^d$ 片叶子，故 $\chi(f)\le L\le 2^d$，取最优协议便有 $d=D(f)$。 $\blacksquare$
 
 由矩形剖分可直接导出两种常用的下界方法：组合视角的**愚弄集**与线性代数视角的**矩阵秩**。
 
@@ -236,7 +246,7 @@ $$
 
 #### 例 12.16（单向查表的 Hamming 压缩与矩阵秩的数域敏感性）
 
-1. **单向 $7$ 位查表与容错压缩**：甲持 $x\in\{0,1\}^7$，乙持索引 $i\in[7]$ 欲获 $x_i$，仅允许甲发一条 $m$ 位消息。严格无错时不同输入须映射至不同消息，故 $m\ge 7$。若放宽为“每串至多允许错 $1$ 位”，乙恢复的每条码字可覆盖半径 $1$ 的 Hamming 球（含 $1+7=8$ 个串），故需 $8\cdot 2^m\ge 2^7=128\Rightarrow m\ge 4$。利用 $(7,4)$ Hamming 校验码（第 17 章），全空间恰被 $16$ 个互不相交的 $8$ 元球不重不漏地覆盖：甲计算 $3$ 位伴随式 $s=\bigoplus_{x_i=1} i$，翻转第 $s$ 位后发送对应 $4$ 位码字编号，恰达下界 $m=4$。
+1. **单向 $7$ 位查表与容错压缩**：甲持 $x\in\{0,1\}^7$，乙持索引 $i\in[7]$ 欲获 $x_i$，仅允许甲发一条 $m$ 位消息。严格无错时不同输入须映射至不同消息，故 $m\ge 7$。若放宽为“每串至多允许错 $1$ 位”，乙恢复的每条码字可覆盖半径 $1$ 的 Hamming 球（含 $1+7=8$ 个串），故需 $8\cdot 2^m\ge 2^7=128\Rightarrow m\ge 4$。利用 $(7,4)$ Hamming 校验码（第 17 章），全空间恰被 $16$ 个互不相交的 $8$ 元球不重不漏地覆盖：甲计算 $3$ 位伴随式 $s=\bigoplus_{x_i=1} i$，若 $s\ne0$ 则翻转第 $s$ 位，随后发送对应 $4$ 位码字编号，恰达下界 $m=4$。
 2. **数域敏感性**：设 $3\times 3$ 矩阵 $M=J_3-I_3$（对角为 $0$、非对角为 $1$），其行列式 $\det(M)=2$。在实数域 ${\mathbb{R}}$ 上 $\mathrm{rank}_{\mathbb{R}}(M)=3$（给出 $D\ge\lceil\log_2 3\rceil=2$），而在二元域 $\mathbb{F}_2$ 上 $2\equiv 0$ 且三行之和为零，降秩为 $\mathrm{rank}_{\mathbb{F}_2}(M)=2$。因此应用定理 12.14 时必须明确所选数域。
 
 ## 12.3 细粒度复杂度（$\mathsf{ETH}/\mathsf{SETH}/\mathrm{OMv}$）与参数化复杂度（$\mathsf{FPT}$、$\mathsf{W}$-层级与树宽 DP）
@@ -248,14 +258,14 @@ $$
 >
 > 1. **指数时间假设（$\mathsf{ETH}$）**断言 $s_3 > 0$（即 $\mathrm{3SAT}$ 不存在 $2^{o(n)}$ 时间算法）；**强指数时间假设（$\mathsf{SETH}$）**进一步断言 $\lim_{k\to\infty} s_k = 1$（即对任意 $\delta>0$，总存在充分大 $k$ 使 $k$-$\mathrm{SAT}$ 不能在 $O(2^{(1-\delta)n})$ 时间内求解）。
 > 2. **稀疏化引理**（Sparsification Lemma）：对任意 $k\ge 3$ 与任意 $\varepsilon > 0$，存在常数 $c(k,\varepsilon)$，使得任意 $n$ 变元 $k$-CNF $\varphi$ 均可在 $O(2^{\varepsilon n})$ 时间内等价分解为至多 $2^{\varepsilon n}$ 个 $k$-CNF $\varphi_1,\dots,\varphi_t$ 之析取，其中每个 $\varphi_r$ 至多含 $c(k,\varepsilon)\cdot n$ 条子句。
-> 3. **正交向量问题（$\mathrm{OV}$）**：给定两个各含 $N$ 个 $d$ 维布尔向量的集合 $A,B\subseteq\{0,1\}^d$，判定是否存在 $a\in A, b\in B$ 满足内积 $\sum_{j=1}^d a_j b_j = 0$。
+> 3. **正交向量问题（$\mathrm{OV}$）**：给定两个各含 $N$ 个 $d$ 维布尔向量的列表 $A,B$（向量可重复），判定是否存在 $a\in A, b\in B$ 满足内积 $\sum_{j=1}^d a_j b_j = 0$。
 
 朴素求解 $\mathrm{OV}$ 耗时 $O(N^2 d)$。下面用中间相遇（split-and-list）归约证明：只要能在真正亚二次时间内解决 $\mathrm{OV}$，强指数时间假设 $\mathsf{SETH}$ 即不成立。
 
 > [!IMPORTANT] 定理 12.18（$\mathsf{SETH} \implies \mathrm{OV}$ 二次时间下界）
 > 若存在常数 $\delta > 0$ 与算法，对维数 $d=\omega(\log N)$ 的 $\mathrm{OV}$ 实例在 $O(N^{2-\delta}\,\operatorname{poly}(d))$ 时间内求解，则 $\mathsf{SETH}$ 不成立。
 
-**证明.** 反设存在以 $O(N^{2-\delta} d^c)$ 时间求解 $\mathrm{OV}$ 的算法 $\mathcal{A}$。任取固定宽度 $k\ge 3$ 与任意 $n$ 变元 $k$-CNF $\varphi$。先令 $\varepsilon \coloneqq \delta/4$ 应用稀疏化引理，在 $O(2^{\varepsilon n})$ 时间内将 $\varphi$ 化为至多 $2^{\varepsilon n}$ 个 $k$-CNF $\varphi_r$，每个公式的子句数满足 $m\le C(k,\varepsilon) n$。
+**证明.** 不妨设 $0<\delta\le1$。假设存在以 $O(N^{2-\delta} d^c)$ 时间求解 $\mathrm{OV}$ 的算法 $\mathcal{A}$。任取固定宽度 $k\ge 3$ 与任意 $n$ 变元 $k$-CNF $\varphi$。先令 $\varepsilon \coloneqq \delta/4$ 应用稀疏化引理，在 $O(2^{\varepsilon n})$ 时间内将 $\varphi$ 化为至多 $2^{\varepsilon n}$ 个 $k$-CNF $\varphi_r$，每个公式的子句数满足 $m\le C(k,\varepsilon) n$。
 
 对单个稀疏公式 $\varphi_r$（子句为 $C_1,\dots,C_m$），将 $n$ 个变元平分为左右两半 $X_1$（$\lfloor n/2\rfloor$ 个）与 $X_2$（$\lceil n/2\rceil$ 个）。
 
@@ -311,7 +321,7 @@ $\mathsf{ETH}/\mathsf{SETH}$ 主要用于确立静态图论与字符串问题（
 给定无向图 $G=(V,E)$ 与预算 $k$，判定是否存在大小 $\le k$ 的顶点覆盖。
 
 1. **有界搜索树（$\mathsf{FPT}$）**：任取未覆盖边 $uv\in E$，任何合法顶点覆盖必包含 $u$ 或 $v$，分两支分别删去 $u$ 或 $v$ 并将预算 $k\leftarrow k-1$。递归树深度 $\le k$、叶数 $\le 2^k$，总时间 $O(2^k(n+m))$。
-2. **Buss 多项式核**：反复执行两条规约规则：(a) 若某顶点 $v$ 的度 $\deg(v) > k$，则不选 $v$ 就必须选入其全部超过 $k$ 个邻居，故 $v$ 必入选——删去 $v$ 并令 $k\leftarrow k-1$；(b) 删除全部孤立点。规约稳定后若 $k<0$ 直接否决；此时每个剩余顶点度至多为 $k$，故 $k$ 个顶点至多覆盖 $k^2$ 条边。若剩余边数 $|E'| > k^2$ 直接否决；否则所有非孤立点总数 $|V'|\le 2|E'|\le 2k^2$，立得 $O(k^2)$ 多项式核。
+2. **Buss 多项式核**：反复执行两条规约规则：(a) 若某顶点 $v$ 的度 $\deg(v) > k$，则不选 $v$ 就必须选入其全部超过 $k$ 个邻居，故 $v$ 必入选——删去 $v$ 并令 $k\leftarrow k-1$；(b) 删除全部孤立点。若 $k<0$ 立即否决。规约稳定后设 $k\ge0$；此时每个剩余顶点度至多为 $k$，故 $k$ 个顶点至多覆盖 $k^2$ 条边。若剩余边数 $|E'| > k^2$ 直接否决；否则所有非孤立点总数 $|V'|\le 2|E'|\le 2k^2$，立得 $O(k^2)$ 多项式核。
 
 与 $k$-顶点覆盖落入 $\mathsf{FPT}$ 形成鲜明对照，另一些经典参数化问题（如 $k$-团与 $k$-支配集）虽对每个固定 $k$ 均可暴力在 $O(n^k)$ 多项式时间内解决，却似乎无法将指数中的 $k$ 从底数 $n$ 上剥离。刻画这类参数化不可解性的标准框架是 Downey–Fellows 的**$\mathsf{W}$-层级**（$\mathsf{W}$-hierarchy）。
 
@@ -348,7 +358,9 @@ $$
 
 该电路含两层无界扇入门（$\bigwedge\circ\bigvee$），属 $\mathrm{WCS}[2,2]$；任意大小 $\le k$ 的支配集可任意增补顶点至大小恰为 $k$ 而不破坏支配性，故 $G$ 存在大小 $\le k$ 的支配集当且仅当 $C_{\mathrm{DS}}$ 存在重量恰为 $k$ 的满足赋值，因此 $k$-$\mathrm{DOMINATING\text{-}SET}\in\mathsf{W}[2]$。
 
-**困难性**：(1) **$k$-$\mathrm{CLIQUE}$ 的 $\mathsf{W}[1]$-困难性**：设待归约问题为任一常数深度 $d$ 的 $\mathrm{WCS}[1,d]$。首先经**规范化引理**将纬数 $1$ 电路化简：大门层上方仅有常数深度有界扇入门，按真值表展为常数规模析取分支；大门层下方每个子电路仅依赖至多 $2^d=O(1)$ 个输入变元，展为常数宽度子句。随后归约至**短非确定图灵机停机问题**（给定非确定图灵机 $M$ 与参数 $k$，判定其在空输入上是否存在至多 $k$ 步的接受计算）：机器非确定猜测 $k$ 个置 $1$ 坐标位置，并利用常数层小门结构逐项核查全部局部兼容性。最后通过**多色团**（Multicolored Clique）编码将该 $k$ 步接受计算归约至 $k'$-$\mathrm{CLIQUE}$：令 $k'=O(k)$，为计算过程中的每步转移（含当前状态、读写头位置、读写符号）与被触及带格的最终写入历史建立 $k'$ 个互不相交的候选顶点类 $V_1,\dots,V_{k'}$；在不同类顶点 $u\in V_a, v\in V_b$（$a\neq b$）间连边当且仅当二者对所有共享时刻与带格的描述完全兼容。于是新图存在 $k'$-团（因同类无边，必在每个 $V_a$ 中恰选一点）当且仅当存在一致的 $k$ 步接受计算，且新参数 $k'$ 仅依赖 $k$，确立 $k$-$\mathrm{CLIQUE}$ 与补图 $k$-$\mathrm{IS}$ 的 $\mathsf{W}[1]$-完全性。
+**困难性**：(1) 固定深度 $d$，令 $b=2^d$。对 $\mathrm{WCS}[1,d]$，从输出向下展开小门，至多遇到 $b$ 个大门或输入。枚举使输出为真的这些端点的取值。要求大合取门为真或大析取门为假时，逐个约束其输入，反向要求则枚举一个见证输入。由于大门下方只有小门，各项约束至多涉及 $b$ 个变元，按真值表可写成宽度至多 $b$ 的 CNF。由此得到多项式个分支，原问题等价于至少一个分支有重量 $k$ 的满足赋值。
+
+对每个分支，按递增顺序列出取真变元的编号 $1\le a_1<\dots<a_k\le n$，附加固定哨兵 $a_0=0,\ a_{k+1}=n+1$。对每个大小至多 $2b$ 的位置子集 $J\subseteq[k]$（含空集），建立一类顶点，枚举这些位置上的递增取值。若已知 $a_i=u$，就能认定 $x_u$ 为真，若已知相邻位置 $a_i<u<a_{i+1}$，就能认定 $x_u$ 为假。删去按此规则能证伪某个子句的顶点。不同类间恰在两份取值可合并成同一份递增的部分取值时连边。同一分支的各类各选一点成团，便由单位置类得到一致的完整序列，任何假子句都可用至多 $2b$ 个位置见证，与删点规则矛盾。反之，满足赋值在各类上的限制必组成团。将各分支的图作不交并，目标团大小为 $\sum_{j=0}^{\min(k,2b)}\binom{k}{j}$，仅依赖参数及固定的 $d$，每类至多 $n^{2b}$ 个顶点，故为 $\mathsf{FPT}$ 归约。取补图即得独立集的困难性。
 
 (2) **$k$-$\mathrm{DOMINATING\text{-}SET}$ 的 $\mathsf{W}[2]$-困难性**：经纬数 $2$ 规范化，$\mathrm{WCS}[2,d]$ 可 $\mathsf{FPT}$ 归约至**$k$-击中集问题**（$k$-$\mathrm{HITTING\text{-}SET}$：给定全集 $U$ 与集族 $\mathcal{F}=\{S_1,\dots,S_m\}\subseteq 2^U$，判定是否存在大小为 $k$ 的子集 $H\subseteq U$ 使 $\forall j\in[m],\ H\cap S_j\neq\emptyset$，即单调 CNF 的权-$k$ 满足性）。由 $(U,\mathcal{F},k)$ 构造无向图 $G$：
 
@@ -356,7 +368,7 @@ $$
 - 为每个集合 $S_j\in\mathcal{F}$ 建一个顶点 $s_j$，连边 $u s_j$ 当且仅当 $u\in S_j$（所有 $s_j$ 之间无边）；
 - 额外增设两个互不相邻的辅助顶点 $z_1, z_2$，并将 $z_1, z_2$ 各自与 $U$ 中全部顶点相连。
 
-检验等价性（参数保持 $k'=k\ge 1$）：若 $H\subseteq U$ 为大小 $k$ 的击中集，因 $H$ 非空且 $U$ 为团并连遍 $z_1,z_2$，$H$ 自动支配 $U\cup\{z_1,z_2\}$，又击中全部 $S_j$ 而支配全部 $s_j$，故 $H$ 是大小 $k$ 的支配集。反之，设 $D$ 是 $G$ 中大小至多 $k$ 的支配集。若 $D\cap U = \emptyset$，则为了支配无其他邻居的 $z_1,z_2$ 必有 $\{z_1,z_2\}\subseteq D$，此时将 $z_1,z_2$ 替换为 $U$ 中任意单个顶点 $u_0$，大小严格减小且仍支配 $U\cup\{z_1,z_2\}$；此后因已有 $D\cap U\neq\emptyset$，若 $D$ 中仍含 $z_1$ 或 $z_2$ 则直接删去，若仍含某集合顶点 $s_j$（不妨设 $S_j\neq\emptyset$，空集情形直接判否），将 $s_j$ 替换为任意 $u\in S_j\subseteq U$，因 $N[s_j]=\{s_j\}\cup S_j\subseteq N[u]$，支配范围不减。经有限步替换即得 $D'\subseteq U$（$|D'|\le k$）支配全部 $s_j$，即为合法击中集。归约耗时多项式且 $k'=k$，证毕。 $\blacksquare$
+检验等价性（空集合、$k=0$ 或 $k>|U|$ 的情形先直接判定，其余情形参数保持 $k'=k$）：若 $H\subseteq U$ 为大小 $k$ 的击中集，因 $H$ 非空且 $U$ 为团并连遍 $z_1,z_2$，$H$ 自动支配 $U\cup\{z_1,z_2\}$，又击中全部 $S_j$ 而支配全部 $s_j$，故 $H$ 是大小 $k$ 的支配集。反之，设 $D$ 是 $G$ 中大小至多 $k$ 的支配集。若 $D\cap U = \emptyset$，则为了支配无其他邻居的 $z_1,z_2$ 必有 $\{z_1,z_2\}\subseteq D$，此时将 $z_1,z_2$ 替换为 $U$ 中任意单个顶点 $u_0$，大小严格减小且仍支配 $U\cup\{z_1,z_2\}$；此后因已有 $D\cap U\neq\emptyset$，若 $D$ 中仍含 $z_1$ 或 $z_2$ 则直接删去，若仍含某集合顶点 $s_j$（不妨设 $S_j\neq\emptyset$，空集情形直接判否），将 $s_j$ 替换为任意 $u\in S_j\subseteq U$，因 $N[s_j]=\{s_j\}\cup S_j\subseteq N[u]$，支配范围不减。经有限步替换即得 $D'\subseteq U$（$|D'|\le k$）支配全部 $s_j$，再任意补足到 $k$ 个元素即为合法击中集。归约耗时多项式且 $k'=k$，证毕。 $\blacksquare$
 
 若 $\mathsf{FPT}=\mathsf{W}[1]$，则可推出指数时间假设 $\mathsf{ETH}$ 失败（事实上在 $\mathsf{ETH}$ 下，$k$-$\mathrm{CLIQUE}$ 与 $k$-$\mathrm{DOMINATING\text{-}SET}$ 均不存在 $f(k)\cdot n^{o(k)}$ 时间算法），因此证明一个参数化问题是 $\mathsf{W}[1]$-或 $\mathsf{W}[2]$-困难的，构成了排除其存在 $\mathsf{FPT}$ 算法的标准证据。
 
@@ -397,7 +409,7 @@ $$
 
 > [!WARNING] 参数化归约与下界模型的两类隐蔽误区
 > 1. **把经典 $\mathsf{NP}$-完全归约误用于参数化问题**：尽管图 $G$ 含大小 $k$ 的独立集当且仅当含大小 $n-k$ 的顶点覆盖，但该归约把参数 $k$ 变为 $n-k$（依赖总顶点数 $n$），因此不能由 $k$-$\mathrm{VC}\in\mathsf{FPT}$ 推出 $k$-$\mathrm{IS}\in\mathsf{FPT}$。事实上按目标大小参数化的 $k$-$\mathrm{IS}$ 与 $k$-$\mathrm{CLIQUE}$ 是 $\mathsf{W}[1]$-完全的（在 $\mathsf{ETH}$ 下不存在 $n^{o(k)}$ 算法）。
-> 2. **混淆通信输出约定与秩下界数域**：如定理 12.13 所示，若双方均需输出，则 $D(\mathrm{DISJ}_n)=n+1$；若仅要求乙输出，则甲发 $n$ 位即止（下界降为 $n$），此时叶子不必对甲输入保持单色。同样，应用对数秩下界前必须确认矩阵秩所在数域（例 12.16(2)）。
+> 2. **混淆通信输出约定与秩下界数域**：如定理 12.13 所示，若双方均需输出，则 $D(\mathrm{DISJ}_n)=n+1$；若仅要求乙输出，则甲发 $n$ 位即止（下界降为 $n$），此时同一叶子的输出可随乙的本地输入而变化。同样，应用对数秩下界前必须确认矩阵秩所在数域（例 12.16(2)）。
 
 ## 12.4 算法实现：Python 切换引理化简、通信矩阵秩与树宽 $\mathsf{FPT}$ 动态规划
 

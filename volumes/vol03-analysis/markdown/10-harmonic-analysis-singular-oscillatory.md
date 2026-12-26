@@ -34,7 +34,7 @@ $$
 
   即 $B_j \subseteq 3 B_{i_l}$。对并集取测度并利用 $|3B| = 3^n|B|$ 即得测度界。 $\blacksquare$
 
- （若面对无穷族有界半径球，因未必存在最大半径，可改取半径超过剩余上确界一半的球，此时放大因子由 $3$ 变为 $5$；而在测度内正则性配合下，上述有限 $3B$ 引理已足以建立极大函数估计。）
+ （若面对无穷族有界半径球，因未必存在最大半径，可将半径按二进尺度分层，由大到小逐层选取与已选球不交的极大不交子族，此时放大因子由 $3$ 变为 $5$；而在测度内正则性配合下，上述有限 $3B$ 引理已足以建立极大函数估计。）
 
 > [!NOTE] 定义 10.2（Hardy–Littlewood 极大函数）
 > 对局部可积函数 $f \in L^1_{\mathrm{loc}}(\mathbb{R}^n)$，定义其中心 **Hardy–Littlewood 极大函数**为
@@ -110,7 +110,7 @@ $$
 > 设 $f \in L^1(\mathbb{R}^n)$ 且高度阈值 $\alpha > 0$。则存在可数族两两不相交的半开二进立方体 $\{Q_j\}_{j \ge 1}$ 以及分解 $f = g + b = g + \sum_{j \ge 1} b_j$，满足：
 >
 > 1. **好部估计**：$|g(x)| \le 2^n \alpha$ a.e.，$\|g\|_{L^1} \le \|f\|_{L^1}$，从而 $\|g\|_{L^2}^2 \le 2^n \alpha \|f\|_{L^1}$；
-> 2. **坏部支集与大小**：$\operatorname{supp} b_j \subseteq Q_j$，总测度 $\sum_j |Q_j| \le \frac{1}{\alpha}\|f\|_{L^1}$，单块 $\|b_j\|_{L^1} \le 2^{n+1}\alpha |Q_j|$，且 $\sum_j \|b_j\|_{L^1} \le 2\|f\|_{L^1}$；
+> 2. **坏部支集与大小**：$b_j$ 在 $Q_j$ 外为零，总测度 $\sum_j |Q_j| \le \frac{1}{\alpha}\|f\|_{L^1}$，单块 $\|b_j\|_{L^1} \le 2^{n+1}\alpha |Q_j|$，且 $\sum_j \|b_j\|_{L^1} \le 2\|f\|_{L^1}$；
 > 3. **零均值抵消**：对每个 $j \ge 1$ 均有 $\displaystyle\int_{Q_j} b_j(x)\,\mathrm{d} x = 0$。
 
 **证明.** 将 $\mathbb{R}^n$ 剖分为边长 $L = 2^m$ 充分大的半开二进立方体网格，使 $L^{-n}\|f\|_{L^1} \le \alpha$，从而每个初始立方体均满足均值 $\frac{1}{|Q|}\int_Q |f| \le \alpha$。对所有未选中的立方体迭代执行**停时二等分算法**：将其各边二等分为 $2^n$ 个半边长子立方体 $Q'$；
@@ -124,7 +124,7 @@ $$
 \alpha < \frac{1}{|Q_j|}\int_{Q_j} |f| \le \frac{2^n}{|\widetilde{Q}_j|}\int_{\widetilde{Q}_j} |f| \le 2^n \alpha.
 $$
 
-  据此立刻有 $\sum_j |Q_j| < \frac{1}{\alpha}\sum_j \int_{Q_j} |f| \le \frac{1}{\alpha}\|f\|_{L^1}$。记 $\Omega \coloneqq \bigcup_j Q_j$ 及好区域 $F \coloneqq \mathbb{R}^n \setminus \Omega$。对任意 $x \in F$，存在一列收缩于 $x$ 的未选中立方体 $Q^{(k)} \ni x$ 满足均值 $\le \alpha$；由推论 10.4（立方体均值受控于同心外接球均值），得 $|f(x)| \le \alpha$ 对几乎所有 $x \in F$ 成立。
+  据此立刻有 $\sum_j |Q_j| < \frac{1}{\alpha}\sum_j \int_{Q_j} |f| \le \frac{1}{\alpha}\|f\|_{L^1}$。记 $\Omega \coloneqq \bigcup_j Q_j$ 及好区域 $F \coloneqq \mathbb{R}^n \setminus \Omega$。对任意 $x \in F$，存在一列收缩于 $x$ 的未选中立方体 $Q^{(k)} \ni x$ 满足均值 $\le \alpha$；由推论 10.4（将 $|f(y)-f(x)|$ 的立方体均值与以 $x$ 为心、半径为立方体直径的球均值比较），得 $|f(x)| \le \alpha$ 对几乎所有 $x \in F$ 成立。
 
   现在逐点构造好部与坏部：
   
@@ -160,7 +160,7 @@ $$
 >
 >   (b) 对每个 $1 < p < \infty$，$T$ 唯一延拓为 $L^p(\mathbb{R}^n)$ 上的有界线性算子：$\|Tf\|_{L^p} \le C_{n,p}(A + B)\|f\|_{L^p}$。
 
-**证明.** 不妨设 $A > 0$（否则 $T = 0$）。给定 $f \in L^1 \cap L^2$ 与 $\alpha > 0$，以标度高度 $\gamma \coloneqq \alpha / A$ 对 $f$ 施行 Calderón–Zygmund 分解（定理 10.5）：$f = g + b = g + \sum_j b_j$。注意到 $g \in L^1 \cap L^\infty \subseteq L^2$，从而 $b = f - g \in L^2$，且由于各 $b_j$ 支集两两不相交，部分和 $\sum_{j=1}^N b_j$ 在 $L^2(\mathbb{R}^n)$ 中强收敛于 $b$；由 $T$ 的 $L^2$ 有界性，$\sum_{j=1}^N Tb_j \to Tb$ 于 $L^2(\mathbb{R}^n)$，故几乎处处有 $|Tb(x)| \le \sum_j |Tb_j(x)|$。
+**证明.** 不妨设 $A > 0$（否则 $T = 0$）。给定 $f \in L^1 \cap L^2$ 与 $\alpha > 0$，以标度高度 $\gamma \coloneqq \alpha / A$ 对 $f$ 施行 Calderón–Zygmund 分解（定理 10.5）：$f = g + b = g + \sum_j b_j$。注意到 $g \in L^1 \cap L^\infty \subseteq L^2$，从而 $b = f - g \in L^2$，且由于各 $b_j$ 仅在两两不交的立方体内非零，部分和 $\sum_{j=1}^N b_j$ 在 $L^2(\mathbb{R}^n)$ 中强收敛于 $b$；由 $T$ 的 $L^2$ 有界性，$\sum_{j=1}^N Tb_j \to Tb$ 于 $L^2(\mathbb{R}^n)$，故几乎处处有 $|Tb(x)| \le \sum_j |Tb_j(x)|$。
 
   **第一步：好部 $Tg$ 的 $L^2$ 控制。**由 Chebyshev 不等式与 $\|g\|_{L^2}^2 \le 2^n\gamma\|f\|_{L^1}$：
   
@@ -224,7 +224,7 @@ $$
 
   因 $|-i\operatorname{sgn}(\xi)| = 1$ a.e.，由 Plancherel 定理立得**$L^2$ 等距性** $\|Hf\|_{L^2(\mathbb{R})} = \|f\|_{L^2(\mathbb{R})}$ 与反演关系 $H^2 = -I$。又核 $K(x) = \frac{1}{\pi x}$ 满足 $|K'(x)| = \frac{1}{\pi x^2}$，从而满足 Hörmander 条件，故定理 10.6 直接给出 **M. Riesz 定理**：$H$ 是弱 $(1,1)$ 型算子，且对一切 $1 < p < \infty$ 在 $L^p(\mathbb{R})$ 上有界。
 
-  这一有界性可直接用于环面 $\mathbb{T}$：注意到频率截断示性函数 $\mathbf{1}_{[-N, N]}(\xi) = \frac{1}{2}\bigl(\operatorname{sgn}(\xi + N) - \operatorname{sgn}(\xi - N)\bigr)$（在端点外）可由调制后的 Hilbert 变换线性组合表示，由此可导出环面 Fourier 部分和算子 $S_N$ 对一切 $1 < p < \infty$ 满足一致界 $\|S_N f\|_{L^p(\mathbb{T})} \le C_p \|f\|_{L^p(\mathbb{T})}$，继而由三角多项式稠密性证得**对一切 $1 < p < \infty$ 均有 $\|S_N f - f\|_{L^p(\mathbb{T})} \to 0$**（这与第 9 章 $p = 1$ 处的发散情形形成鲜明对比）。
+  为把实线上的估计转到环面 $\mathbb{T}$，令 $a=N+\tfrac12$。乘子 $\mathbf{1}_{[-a,a]}(\xi)=\tfrac12(\operatorname{sgn}(\xi+a)-\operatorname{sgn}(\xi-a))$（端点外）由调制后的 Hilbert 变换给出，故 $L^p(\mathbb{R})$ 算子范数与 $N$ 无关。取非零 $\eta\in\mathcal{S}(\mathbb{R})$ 使 $\operatorname{supp}\widehat\eta\subset[-1/4,1/4]$。对三角多项式 $f$ 和 $0<\varepsilon<1$，该乘子将 $\eta(\varepsilon x)f(x)$ 映为 $\eta(\varepsilon x)S_Nf(x)$。由周期性和 Riemann 和，$\varepsilon\|\eta(\varepsilon\cdot)f\|_{L^p(\mathbb{R})}^p\to\|\eta\|_{L^p(\mathbb{R})}^p\|f\|_{L^p(\mathbb{T})}^p$，对 $S_N f$ 亦然。于是环面 Fourier 部分和算子 $S_N$ 对一切 $1 < p < \infty$ 满足一致界 $\|S_N f\|_{L^p(\mathbb{T})} \le C_p \|f\|_{L^p(\mathbb{T})}$，继而由三角多项式稠密性证得**对一切 $1 < p < \infty$ 均有 $\|S_N f - f\|_{L^p(\mathbb{T})} \to 0$**（这与第 9 章 $p = 1$ 处的发散情形形成鲜明对比）。
 
 #### 例 10.8（高维 Riesz 变换与椭圆 PDE 的 Calderón–Zygmund 估计）
 
@@ -382,7 +382,7 @@ $$
 > \end{aligned}
 > $$
 >
->   则成立如下频率局域化与正则估计（设 $1 \le p, p_1, p_2, q, q_1, q_2 \le \infty$ 且 $\frac{1}{p} = \frac{1}{p_1} + \frac{1}{p_2},\; \frac{1}{q} = \frac{1}{q_1} + \frac{1}{q_2}$）：
+>   则成立如下频率局域化与正则估计（设 $1 \le p, p_1, p_2, q, q_1, q_2 \le \infty$ 且 $\frac{1}{p} = \frac{1}{p_1} + \frac{1}{p_2},\; \frac{1}{q} = \frac{1}{q_1} + \frac{1}{q_2}$，临界共振估计另列次指标条件）：
 >
 > 1. **仿积无条件良定义**：每项 $(S_{k-2} f)(\Delta_k g)$ 的频率支集仍严格落在二进圆环 $\{2^{k-2} \le |\zeta| \le \frac{9}{4} \cdot 2^k\}$ 内。对一切 $s \in \mathbb{R}$ 有 $\|T_f g\|_{B^s_{p,q}} \lesssim \|f\|_{L^\infty}\|g\|_{B^s_{p,q}}$；更一般地，当 $s_1 < 0$ 时有 $\|T_f g\|_{B^{s_1 + s_2}_{p, q}} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}} \|g\|_{B^{s_2}_{p_2, q_2}}$。
 > 2. **共振项需正正则度之和**：每项 $(\Delta_j f)(\Delta_k g)$（$|j-k| \le 2$）的频率支集落入包含原点的球 $\{|\zeta| \le 5 \cdot 2^{\min(j,k)+1}\}$——高频相互抵消可落回低频。只要**正则度之和严格为正** $s_1 + s_2 > 0$，共振级数便绝对收敛并满足
@@ -394,7 +394,7 @@ $$
 >     在临界情形 $s_1 + s_2 = 0$ 且 $\frac{1}{q_1} + \frac{1}{q_2} \ge 1$ 时，级数仍在 $L^p(\mathbb{R}^n)$ 中绝对收敛并映入 $B^0_{p, \infty}(\mathbb{R}^n)$；而当 $s_1 + s_2 < 0$ 时，对一般 $f \in B^{s_1}_{p_1, q_1}$ 与 $g \in B^{s_2}_{p_2, q_2}$，共振级数即使在分布意义下也未必收敛。
 
 **证明核心机制.** (1) 由卷积频率支集加法，$(S_{k-2} f)(\Delta_k g)$ 的 Fourier 支集位于 $\{|\xi| \le 2^{k-2}\} + \{2^{k-1} \le |\eta| \le 2^{k+1}\} \subseteq \{2^{k-2} \le |\zeta| \le \frac{9}{4}\cdot 2^k\}$，故对每个固定的 $\ell$，$\Delta_\ell(T_f g)$ 至多与有限个相邻指标 $|k - \ell| \le 3$ 相互作用。利用 Hölder 不等式与 $\|S_{k-2} f\|_{L^\infty} \lesssim \|f\|_{L^\infty}$（当 $s_1 < 0$ 时，由 $2^{k s_1}\|S_{k-2} f\|_{L^{p_1}} \le \sum_{j < k-2} 2^{(k-j)s_1}\bigl(2^{j s_1}\|\Delta_j f\|_{L^{p_1}}\bigr)$ 对 $k$ 施用离散 Young 卷积得 $\ell^{q_1}$ 界，再与 $\Delta_k g$ 的 $\ell^{q_2}$ 界作 Hölder 配对）即得仿积界。
-  (2) 对共振项，$\Delta_\ell(R(f, g))$ 仅接收满足 $2^{\min(j,k)} \gtrsim 2^\ell$ 的高频对贡献。于是 $2^{\ell(s_1+s_2)}\|\Delta_\ell R(f,g)\|_{L^p} \lesssim \sum_{k \ge \ell - 4} 2^{(\ell - k)(s_1 + s_2)} \bigl(2^{k s_1}\|\Delta_k f\|_{L^{p_1}}\bigr)\bigl(2^{k s_2}\|\widetilde{\Delta}_k g\|_{L^{p_2}}\bigr)$；当 $s_1 + s_2 > 0$ 时，离散卷积核 $2^{-m(s_1+s_2)}\mathbf{1}_{m \ge -4} \in \ell^1$，应用 Young 离散卷积不等式即证估计。当 $s_1 + s_2 = 0$ 且 $\frac{1}{q_1} + \frac{1}{q_2} \ge 1$ 时，由 Hölder 不等式与 $\ell^{q}$ 嵌套得 $\sum_{|j-k|\le 2} \|\Delta_j f\,\Delta_k g\|_{L^p} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}}\|g\|_{B^{s_2}_{p_2, q_2}}$，故级数在 $L^p \hookrightarrow B^0_{p, \infty}$ 中绝对收敛。反之，若 $s_1 + s_2 < 0$，取频域支集靠近原点的非零实函数 $\chi \in \mathcal{S}(\mathbb{R}^n)$，令 $f = \sum_{k\ge 4} 2^{-k s_1} k^{-2} e^{2\pi i 2^k e_1\cdot x}\chi(x)$ 与 $g = \sum_{k\ge 4} 2^{-k s_2} k^{-2} e^{-2\pi i 2^k e_1\cdot x}\chi(x)$，则 $f \in B^{s_1}_{p_1, q_1}$、$g \in B^{s_2}_{p_2, q_2}$，但对角共振和 $\sum_{k\ge 4} 2^{-k(s_1+s_2)} k^{-4}\chi(x)^2$ 在分布意义下发散至 $+\infty$，证实 $s_1 + s_2 > 0$ 为尖锐阈值。 $\blacksquare$
+  (2) 记 $\widetilde{\Delta}_k=\sum_{j\ge0,\,|j-k|\le2}\Delta_j$。对共振项，$\Delta_\ell(R(f, g))$ 仅接收满足 $2^{\min(j,k)} \gtrsim 2^\ell$ 的高频对贡献。于是 $2^{\ell(s_1+s_2)}\|\Delta_\ell R(f,g)\|_{L^p} \lesssim \sum_{k \ge \ell - 4} 2^{(\ell - k)(s_1 + s_2)} \bigl(2^{k s_1}\|\Delta_k f\|_{L^{p_1}}\bigr)\bigl(2^{k s_2}\|\widetilde{\Delta}_k g\|_{L^{p_2}}\bigr)$；当 $s_1 + s_2 > 0$ 时，离散卷积核 $2^{-m(s_1+s_2)}\mathbf{1}_{m \ge -4} \in \ell^1$，应用 Young 离散卷积不等式即证估计。当 $s_1 + s_2 = 0$ 且 $\frac{1}{q_1} + \frac{1}{q_2} \ge 1$ 时，由 Hölder 不等式与 $\ell^{q}$ 嵌套得 $\sum_{|j-k|\le 2} \|\Delta_j f\,\Delta_k g\|_{L^p} \lesssim \|f\|_{B^{s_1}_{p_1, q_1}}\|g\|_{B^{s_2}_{p_2, q_2}}$，故级数在 $L^p \hookrightarrow B^0_{p, \infty}$ 中绝对收敛。反之，若 $s_1 + s_2 < 0$，取频域支集靠近原点的非零实函数 $\chi \in \mathcal{S}(\mathbb{R}^n)$，令 $f = \sum_{k\ge 4} 2^{-k s_1} k^{-2} e^{2\pi i 2^k e_1\cdot x}\chi(x)$ 与 $g = \sum_{k\ge 4} 2^{-k s_2} k^{-2} e^{-2\pi i 2^k e_1\cdot x}\chi(x)$，则 $f \in B^{s_1}_{p_1, q_1}$、$g \in B^{s_2}_{p_2, q_2}$，但对角共振和 $\sum_{k\ge 4} 2^{-k(s_1+s_2)} k^{-4}\chi(x)^2$ 在分布意义下发散至 $+\infty$，证实 $s_1 + s_2 > 0$ 为尖锐阈值。 $\blacksquare$
 
 Bony 分解在现代非线性分析中具有两项标志性推论：(1) 对 $s > 0$，合并三项立得第 17 章非线性 PDE 常用的**温和乘积估计（Moser 估计）** $\|fg\|_{H^s} \lesssim \|f\|_{L^\infty}\|g\|_{H^s} + \|g\|_{L^\infty}\|f\|_{H^s}$（从而 $H^s(\mathbb{R}^n)$ 在 $s > n/2$ 时构成 Banach 代数）；(2) 当 $s_1 + s_2 \le 0$ 时，仿积 $T_f g$ 与 $T_g f$ 仍无障碍良定义，全部奇异性仅集中于共振项 $R(f, g)$——例如对正则度为 $\alpha$ 的随机路径与 $\alpha - 1$ 阶导数的乘积，条件 $s_1 + s_2 = 2\alpha - 1 > 0 \iff \alpha > \frac{1}{2}$ 正是卷七第 3 章 Young 积分与粗糙路径理论的精确临界阈值。
 
@@ -421,7 +421,7 @@ Bony 分解在现代非线性分析中具有两项标志性推论：(1) 对 $s >
 > [!IMPORTANT] 命题 10.15（Calderón–Zygmund 算子映 $L^\infty(\mathbb{R}^n)$ 入 $\mathrm{BMO}(\mathbb{R}^n)$）
 > 设 $T$ 为定理 10.6 中的奇异积分算子。若 $f \in L^\infty(\mathbb{R}^n)$，则（在模去常数意义下）$Tf \in \mathrm{BMO}(\mathbb{R}^n)$ 且 $\|Tf\|_{\mathrm{BMO}} \le C_n(A + B)\|f\|_{L^\infty}$。
 
-**证明.** 采用等价的球面 $\mathrm{BMO}$ 范数：任取球 $B_0 = B_r(x_0)$，只需寻找常数 $c_{B_0}$ 使 $\frac{1}{|B_0|}\int_{B_0} |Tf - c_{B_0}| \lesssim (A+B)\|f\|_\infty$（三角不等式随即给出 $\frac{1}{|B_0|}\int_{B_0} |Tf - (Tf)_{B_0}| \le \frac{2}{|B_0|}\int_{B_0} |Tf - c_{B_0}|$）。将 $f$ 拆为近部 $f_1 \coloneqq f\mathbf{1}_{2B_0}$ 与远部 $f_2 \coloneqq f\mathbf{1}_{\mathbb{R}^n\setminus 2B_0}$。对近部由 Cauchy–Schwarz 与 $L^2$ 有界性：
+**证明.** 采用等价的球平均 $\mathrm{BMO}$ 范数：先设 $f$ 紧支。任取球 $B_0 = B_r(x_0)$，只需寻找常数 $c_{B_0}$ 使 $\frac{1}{|B_0|}\int_{B_0} |Tf - c_{B_0}| \lesssim (A+B)\|f\|_\infty$（三角不等式随即给出 $\frac{1}{|B_0|}\int_{B_0} |Tf - (Tf)_{B_0}| \le \frac{2}{|B_0|}\int_{B_0} |Tf - c_{B_0}|$）。将 $f$ 拆为近部 $f_1 \coloneqq f\mathbf{1}_{2B_0}$ 与远部 $f_2 \coloneqq f\mathbf{1}_{\mathbb{R}^n\setminus 2B_0}$。对近部由 Cauchy–Schwarz 与 $L^2$ 有界性：
   
 $$
 \begin{aligned}
@@ -430,7 +430,7 @@ $$
 \end{aligned}
 $$
 
-  对远部，取 $c_{B_0} \coloneqq \int_{\mathbb{R}^n\setminus 2B_0} K(x_0 - y) f(y)\,\mathrm{d} y$（精确地以差值核定义 $Tf_2(x) - c_{B_0}$）。对一切 $x \in B_0$ 与 $y \notin 2B_0$ 恒有 $|x_0 - y| \ge 2|x - x_0|$，调用 Hörmander 条件即得逐点界：
+  对远部，取 $c_{B_0} \coloneqq \int_{\mathbb{R}^n\setminus 2B_0} K(x_0 - y) f(y)\,\mathrm{d} y$。对一切 $x \in B_0$ 与 $y \notin 2B_0$ 恒有 $|x_0 - y| \ge 2|x - x_0|$，调用 Hörmander 条件即得逐点界：
   
 $$
 \begin{aligned}
@@ -440,7 +440,7 @@ $$
 \end{aligned}
 $$
 
-  在 $B_0$ 上取平均并与近部相加，得球面平均振荡不超过 $2(2^{n/2}A + B)\|f\|_{L^\infty}$，从而 $\|Tf\|_{\mathrm{BMO}} \le C_n(A + B)\|f\|_{L^\infty}$。 $\blacksquare$
+  在 $B_0$ 上取平均并与近部相加，得球平均振荡不超过 $2(2^{n/2}A + B)\|f\|_{L^\infty}$，从而 $\|Tf\|_{\mathrm{BMO}} \le C_n(A + B)\|f\|_{L^\infty}$。 对一般 $f\in L^\infty$，先截断到递增大球。减去相应的 $c_{B_0}$ 后，近部最终不变，远部由上述可积差值核控制，在 $L^1(B_0)$ 中收敛。不同球上的局部极限在交叠处只差常数，沿同心球穷竭即可拼成模常数的 $Tf$，估计保持不变。 $\blacksquare$
 
 > [!IMPORTANT] 定理 10.16（John–Nirenberg 指数衰减与 Fefferman 对偶定理）
 > 1. **John–Nirenberg 不等式**：存在仅依赖维数的常数 $c_1, c_2 > 0$，使对一切 $f \in \mathrm{BMO}(\mathbb{R}^n)$、立方体 $Q \subset \mathbb{R}^n$ 及 $\lambda > 0$，
@@ -531,7 +531,7 @@ $$
 \end{aligned}
 $$
 
-  合并并选取最佳平衡尺度 $\delta = \lambda^{-1/2}$，立得 $\left|\int_a^b e^{i\lambda\phi}\,\mathrm{d} x\right| \le 2\delta + \frac{6}{\lambda\delta} = 8\lambda^{-1/2}$。
+  合并并选取平衡尺度 $\delta = \lambda^{-1/2}$，立得 $\left|\int_a^b e^{i\lambda\phi}\,\mathrm{d} x\right| \le 2\delta + \frac{6}{\lambda\delta} = 8\lambda^{-1/2}$。
 
   **含振幅 $\psi$ 的推广**：令 $F(x) \coloneqq \int_a^x e^{i\lambda\phi(t)}\,\mathrm{d} t$，则 $|F(x)| \le c_k \lambda^{-1/k}$ 且 $F(a) = 0$。分部积分 $\int_a^b F'\psi = F(b)\psi(b) - \int_a^b F\psi'$ 后取模即证。 $\blacksquare$
 
@@ -540,7 +540,7 @@ $$
 当高维相位 $\phi$ 的驻点为非退化临界点时，我们甚至可以写出精确主项与任意高阶渐近展开：
 
 > [!IMPORTANT] 定理 10.19（高维稳相渐近公式（Method of Stationary Phase））
-> 设 $\phi \in C^\infty(\mathbb{R}^n, \mathbb{R})$ 在 $a \in C_c^\infty(\mathbb{R}^n)$ 的支集内仅有唯一的**非退化驻点** $x_0$（即 $\nabla\phi(x_0) = 0$ 且 Hessian 矩阵 $H \coloneqq D^2\phi(x_0)$ 可逆），记 $H$ 的符号差为 $\sigma \coloneqq n_+ - n_-$（正、负特征值个数之差）。则当 $\lambda \to +\infty$ 时，
+> 设 $\phi \in C^\infty(\mathbb{R}^n, \mathbb{R})$ 在 $a \in C_c^\infty(\mathbb{R}^n)$ 的支集内只有一个驻点 $x_0$，且它是**非退化的**（即 $\nabla\phi(x_0) = 0$ 且 Hessian 矩阵 $H \coloneqq D^2\phi(x_0)$ 可逆），记 $H$ 的符号差为 $\sigma \coloneqq n_+ - n_-$（正、负特征值个数之差）。则当 $\lambda \to +\infty$ 时，
 >
 > $$
 > \begin{aligned}

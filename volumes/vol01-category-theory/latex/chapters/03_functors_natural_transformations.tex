@@ -3,7 +3,7 @@
 \begin{intuition}[从“映射的映射”到“高阶同伦”的三级跃迁]
   许多跨领域数学类比在形式化后都体现为范畴之间的保结构映射——\textbf{函子}（functor）。在范畴论中，范畴本身也是数学对象；函子犹如拓扑学中的连续映射，它可以把不同对象粘合到一起，却不破坏范畴中箭头复合的网络结构。
 
-  在此之上的第三层级是函子之间的映射，即\textbf{自然变换}（natural transformation）：从概念依赖上看，为了严格定义自然变换，须先定义函子；为了定义函子，须先定义范畴。在数学中，自然变换将“不依赖坐标或基选择的典范映射”（如 $V \xrightarrow{\sim} V^{**}$）转化为一条简洁的交换方块；在编程中，自然变换对应于“只重装容器、不触碰内容”的参数多态函数——结构变换与元素变换的先后顺序可以互换。而一旦拥有了自然同构，我们便能超越过于严格的“范畴同构”，定义范畴论中恰当的“相同”概念——\textbf{范畴的等价}（equivalence of categories）。
+  在此之上的第三层级是函子之间的映射，即\textbf{自然变换}（natural transformation）：从概念依赖上看，为了严格定义自然变换，须先定义函子；为了定义函子，须先定义范畴。在数学中，自然变换将“不依赖坐标或基选择的典范映射”（如有限维向量空间的 $V \xrightarrow{\sim} V^{**}$）转化为一条简洁的交换方块；在编程中，自然变换对应于“只重装容器、不触碰内容”的参数多态函数——结构变换与元素变换的先后顺序可以互换。而一旦拥有了自然同构，我们便能超越过于严格的“范畴同构”，定义范畴论中恰当的“相同”概念——\textbf{范畴的等价}（equivalence of categories）。
 \end{intuition}
 
 % ============================================================================
@@ -393,7 +393,7 @@ export const contramapOp = <R, A, B>(f: (b: B) => A) => (g: (a: A) => R) => (b: 
 export const dimapFn = <A, B, C, D>(ab: (a: A) => B, cd: (c: C) => D) =>
   (bc: (b: B) => C) => (a: A): D => cd(bc(ab(a)));
 
-// 自然变换 safeHead : Array ==> Maybe; 自然性: mapMaybe(f)(safeHead(xs)) === safeHead(mapArray(f)(xs))
+// 自然变换 safeHead : Array ==> Maybe; 自然性: mapMaybe(f)(safeHead(xs)) 与 safeHead(mapArray(f)(xs)) 按值相等
 export const safeHead = <A>(xs: readonly A[]): Maybe<A> =>
   xs.length === 0 ? nothing : just(xs[0]);
 \end{tscode}

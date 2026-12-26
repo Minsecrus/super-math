@@ -9,7 +9,7 @@
 
 ## 17.1 预序半环与 Strassen 渐近谱对偶定理
 
-为统一处理张量、图与连续函数等不同数学对象，我们首先抽离出只含加法、乘法、单位元与归约预序的代数框架。为记号简明，本节默认半环不含零元（若含零元 $0$ 并满足 $0 \le 1$，取非零元集合即可与下列公理等价转换）。
+为统一处理张量、图与连续函数等不同数学对象，我们首先抽离出只含加法、乘法、单位元与归约预序的代数框架。为记号简明，本节默认半环不含零元（若含零元 $0$ 且 $0\le a$ 对所有 $a$ 成立，以下公理施于非零元组成的子半环）。
 
 > [!NOTE] 定义 17.1（Strassen 预序半环与渐近秩/次秩）
 > 设 $(\mathcal{S}, +, \cdot, 1)$ 为含乘法单位元 $1$ 的交换半环（加法与乘法均结合、交换，乘法对加法分配；自然数集 ${\mathbb{N}}_{\ge 1}$ 通过 $n \mapsto 1 + \cdots + 1$ 映入 $\mathcal{S}$）。称 $\mathcal{S}$ 上的自反传递关系 $P = \{(a,b) \in \mathcal{S}^2 : a \le_P b\}$ 为 **Strassen 预序**（Strassen preorder），若对一切 $a,b,c,d \in \mathcal{S}$ 与 $m,n \in {\mathbb{N}}_{\ge 1}$ 满足：
@@ -94,7 +94,7 @@ $$
   \le_P (b+c)^n 2^{f(n)},
 $$
 
-故 $a+c \lesssim_P b+c$；其余半环公理直接验证即得。幂等性 $\widetilde{\widetilde{P}} = \widetilde{P}$ 由对角线选取次指数项与 Fekete 引理可得。进一步，任意闭 Strassen 预序 $Q$ 必满足以下三条关键律：
+故 $a+c \lesssim_P b+c$；其余半环公理直接验证即得。令 $c(n)$ 为使 $a^n\le_P b^n2^{c(n)}$ 的最小非负整数，则 $c$ 次可加。若 $a\lesssim_{\widetilde P} b$，即 $a^n\lesssim_P b^n2^{f(n)}$、$f(n)=o(n)$，则固定 $n$ 后 $c(nm)\le mf(n)+o(m)$。由 Fekete 引理，$\lim_j c(j)/j\le f(n)/n$，再令 $n\to\infty$ 得幂等性 $\widetilde{\widetilde P}=\widetilde P$。进一步，任意闭 Strassen 预序 $Q$ 必满足以下三条关键律：
 
 - **乘消去律**：若 $ac \le_Q bc$，取 $N \in {\mathbb{N}}_{\ge 1}$ 使 $1 \le_Q c \le_Q N$，对任意 $n$ 递推得 $a^n \le_Q a^n c \le_Q b^n c \le_Q b^n N$，由 $Q$ 闭性即得 $a \le_Q b$；
 - **加消去律**：若 $a+c \le_Q b+c$，先对 $k \in {\mathbb{N}}_{\ge 1}$ 归纳证得 $ka + c \le_Q kb + c$（由 $(k+1)a + c = a + (ka+c) \le_Q a + (kb+c) = kb + (a+c) \le_Q (k+1)b + c$）。再取 $m \in {\mathbb{N}}_{\ge 1}$ 使 $c \le_Q m \le_Q mb$，则对一切 $k \ge 1$ 有 $ka \le_Q ka + c \le_Q (k+m)b$。两边取 $n$ 次幂得
@@ -114,15 +114,15 @@ $$
 
 易验 $Q'$ 含 $Q$、包含 $(b,a)$（取 $s=1$），且为半环预序（如对传递性，若 $x+sa \le_Q y+sb$ 且 $y+ta \le_Q z+tb$，两式相加后由 $Q$ 的加消去律消去 $y$ 得 $x+(s+t)a \le_Q z+(s+t)b$）。验证自然数保序嵌入：若 $m, n \in {\mathbb{N}}_{\ge 1}$ 且 $(m, n) \in Q'$，若 $m > n$ 则必有 $s \in \mathcal{S}$ 使 $m + sa \le_Q n + sb$，加消去 $n$ 得 $(m-n) + sa \le_Q sb$，从而 $sa \le_Q sb$，再由 $Q$ 的乘消去律得 $a \le_Q b$，矛盾。故 $Q'$ 是扩展 $Q$ 且含 $(b,a)$ 的 Strassen 预序。
 
-现设 $(a, b) \notin \widetilde{P}$。由第一步间隔律，存在 $k \in {\mathbb{N}}_{\ge 1}$ 使 $(ka, kb+1) \notin \widetilde{P}$。对闭预序 $\widetilde{P}$ 与元对 $(ka, kb+1)$ 施用一步扩张引理，得到扩展 $\widetilde{P}$ 且包含 $(kb+1, ka)$ 的 Strassen 预序 $Q_0$。考察全体扩展 $Q_0$ 的 Strassen 预序族 $\mathcal{F}$（按包含关系偏序）：任意链之并显然仍满足定义 17.1 的四条公理，属于 $\mathcal{F}$。由 Zorn 引理，$\mathcal{F}$ 存在极大元 $Q$。因 $\widetilde{Q}$ 仍为扩展 $Q_0$ 的 Strassen 预序，极大性迫使 $Q = \widetilde{Q}$ 即 $Q$ 闭；同理若存在 $(u, v) \notin Q$ 且 $(v, u) \notin Q$，对闭预序 $Q$ 施用一步扩张将产生严格更大的 $Q' \in \mathcal{F}$，矛盾，故 $Q$ 必全序且满足 $kb+1 \le_Q ka$。
+现设 $(a, b) \notin \widetilde{P}$。由第一步间隔律，存在 $k \in {\mathbb{N}}_{\ge 1}$ 使 $(ka, kb+1) \notin \widetilde{P}$。对闭预序 $\widetilde{P}$ 与元对 $(ka, kb+1)$ 施用一步扩张引理，得到扩展 $\widetilde{P}$ 且包含 $(kb+1, ka)$ 的 Strassen 预序 $Q_0$。考察全体扩展 $Q_0$ 的 Strassen 预序族 $\mathcal{F}$（按包含关系偏序）：任意链之并显然仍满足定义 17.1 的四条公理，属于 $\mathcal{F}$。由 Zorn 引理，$\mathcal{F}$ 存在极大元 $Q$。因 $\widetilde{Q}$ 仍为扩展 $Q_0$ 的 Strassen 预序，极大性迫使 $Q = \widetilde{Q}$ 即 $Q$ 闭；同理若存在 $(u, v) \notin Q$ 且 $(v, u) \notin Q$，对闭预序 $Q$ 施用一步扩张将产生严格更大的 $Q' \in \mathcal{F}$，矛盾，故 $Q$ 必为全预序且满足 $kb+1 \le_Q ka$。
 
-*第三步：全闭 Strassen 预序对应谱点。*设 $Q$ 为极大（从而全序且闭的）Strassen 预序。对任意 $x \in \mathcal{S}$ 定义其分数秩
+*第三步：全闭 Strassen 预序对应谱点。*设 $Q$ 为极大（从而任意两元可比较且闭的）Strassen 预序。对任意 $x \in \mathcal{S}$ 定义其分数秩
 
 $$
 \rho_Q(x) \coloneqq \inf\left\{\frac{m}{n} : m, n \in {\mathbb{N}}_{\ge 1},\ n x \le_Q m\right\} \in [1, \mathrm{R}_P(x)].
 $$
 
-因 $Q$ 全序，对任意有理数 $m/n$，要么 $nx \le_Q m$ 要么 $m \le_Q nx$，故 $\rho_Q(x) = \sup\{m/n : m \le_Q nx\}$。由此立得：若 $x \le_Q y$ 则 $\rho_Q(x) \le \rho_Q(y)$；对任意 $\varepsilon > 0$，取有理数 $r_1, s_1, r_2, s_2$ 逼近 $\rho_Q(x), \rho_Q(y)$ 满足 $r_1 \le \rho_Q(x) \le s_1$（$s_1 - r_1 < \varepsilon$）与 $r_2 \le \rho_Q(y) \le s_2$（$s_2 - r_2 < \varepsilon$），由半环相容性立得 $r_1 + r_2 \le \rho_Q(x+y) \le s_1 + s_2$ 与 $r_1 r_2 \le \rho_Q(xy) \le s_1 s_2$。令 $\varepsilon \to 0$ 即证 $\rho_Q \in \Delta(\mathcal{S}, P)$。对第二步所得 $Q$，由 $kb+1 \le_Q ka$ 应用 $\rho_Q$ 得 $k\rho_Q(b) + 1 \le k\rho_Q(a)$，故 $\rho_Q(a) > \rho_Q(b)$。此即证成 (1) 以及 $\Delta(\mathcal{S}, P) \neq \emptyset$。
+因 $Q$ 为全预序，对任意有理数 $m/n$，要么 $nx \le_Q m$ 要么 $m \le_Q nx$，故 $\rho_Q(x) = \sup\{m/n : m \le_Q nx\}$。由此立得：若 $x \le_Q y$ 则 $\rho_Q(x) \le \rho_Q(y)$；对任意 $\varepsilon > 0$，取有理数 $r_1, s_1, r_2, s_2$ 逼近 $\rho_Q(x), \rho_Q(y)$ 满足 $r_1 \le \rho_Q(x) \le s_1$（$s_1 - r_1 < \varepsilon$）与 $r_2 \le \rho_Q(y) \le s_2$（$s_2 - r_2 < \varepsilon$），由半环相容性立得 $r_1 + r_2 \le \rho_Q(x+y) \le s_1 + s_2$ 与 $r_1 r_2 \le \rho_Q(xy) \le s_1 s_2$。令 $\varepsilon \to 0$ 即证 $\rho_Q \in \Delta(\mathcal{S}, P)$。对第二步所得 $Q$，由 $kb+1 \le_Q ka$ 应用 $\rho_Q$ 得 $k\rho_Q(b) + 1 \le k\rho_Q(a)$，故 $\rho_Q(a) > \rho_Q(b)$。此即证成 (1) 以及 $\Delta(\mathcal{S}, P) \neq \emptyset$。
 
 *第四步：渐近秩与渐近次秩公式。*对 (2)：对任意 $\phi \in \Delta$ 与 $n \ge 1$，由 $a^n \le_P \mathrm{R}_P(a^n)$ 得 $\phi(a) \le \mathrm{R}_P(a^n)^{1/n} \to \underset{\sim}{\mathrm{R}}_P(a)$，故 $M \coloneqq \max_{\phi \in \Delta}\phi(a) \le \underset{\sim}{\mathrm{R}}_P(a)$（最大值由引理 17.3 紧性取到）。反之，对任意正整数 $t \ge 1$，取 $s \coloneqq \lfloor M^t \rfloor + 1 > M^t$，则对一切 $\phi \in \Delta$ 有 $\phi(a^t) = \phi(a)^t \le M^t < s = \phi(s)$。由 (1) 知 $a^t \lesssim_P s$，即 $a^{tn} \le_P s^n 2^{o(n)}$，故 $\mathrm{R}_P(a^{tn}) \le s^n 2^{o(n)}$；取 $tn$ 次根令 $n \to \infty$ 得 $\underset{\sim}{\mathrm{R}}_P(a) \le s^{1/t}$，再令 $t \to \infty$ 得 $\underset{\sim}{\mathrm{R}}_P(a) \le M$，证得 (2)。
 
@@ -137,7 +137,7 @@ $$
 #### 例 17.5（三大典范半环的统一：张量、图强积与 Cap Set）
 
 1. **$k$ 阶张量半环与矩阵乘法**：固定域 ${\mathbb{F}}$ 与阶数 $k \ge 3$。考察有限维向量空间张量积中的非零 $k$ 阶张量 $T \in V_1 \otimes \cdots \otimes V_k$。若存在线性映射 $A_i : V_i \to W_i$ 使 $S = (A_1 \otimes \cdots \otimes A_k) T$，称 $S$ 是 $T$ 的 **限制**（restriction），记作 $S \le T$。非零 $k$ 阶张量的限制等价类在直和 $\oplus$ 与 Kronecker 积 $\otimes$ 下构成交换半环 $\mathcal{T}_k({\mathbb{F}})$，自然数 $r$ 对应 **单位张量**（unit tensor）$\langle r\rangle \coloneqq \sum_{j=1}^r e_j^{\otimes k}$。易验 $\le$ 为 Strassen 预序，其秩 $\mathrm{R}(T)$ 即张量秩、次秩 $\mathrm{Q}(T)$ 即能限制出的最大单位张量规模。
-  对任意 $T \in \mathcal{T}_k({\mathbb{F}})$ 与第 $i$ 条腿，记其第 $i$ 展平秩（$i$-flattening rank）为 $\mathrm{R}_i(T) \coloneqq \operatorname{rank}\bigl(T : V_i^* \to \bigotimes_{j\neq i} V_j\bigr)$。易验 $\mathrm{R}_i \in \Delta(\mathcal{T}_k({\mathbb{F}}))$。特别当 $k=3$ 时，任意 $T \in \mathcal{T}_3({\mathbb{F}})$ 均满足间隔条件：若某个 $\mathrm{R}_i(T) = 1$ 则取 $\phi = \mathrm{R}_i$ 有 $\phi(T) = 1$；若三个展平秩均 $\ge 2$，则存在切片泛函将 $T$ 限制到矩阵张量 $\langle 2,1,1\rangle$ 与 $\langle 1,2,1\rangle$（否则所有 $V_3^*$-切片秩 $\le 1$ 将迫使 $\mathrm{R}_1(T)=1$ 或 $\mathrm{R}_2(T)=1$），从而 $T^{\otimes 2} \ge \langle 2,1,1\rangle \otimes \langle 1,2,1\rangle = \langle 2,2,1\rangle \ge \langle 2\rangle$。对一般 $k \ge 3$，若存在非平凡二分割使展平秩 $\mathrm{R}_{I\mid I^c}(T) = 1$，则该谱点取值为 $1$；否则可限制出二元连线张量的指标对在 $[k]$ 上连通，沿生成树取积即得 $T^{\otimes (k-1)} \ge \langle 2\rangle$，故全体 $k$ 阶张量皆满足间隔条件。
+  对任意 $T \in \mathcal{T}_k({\mathbb{F}})$ 与第 $i$ 条腿，记其第 $i$ 展平秩（$i$-flattening rank）为 $\mathrm{R}_i(T) \coloneqq \operatorname{rank}\bigl(T : V_i^* \to \bigotimes_{j\neq i} V_j\bigr)$。易验 $\mathrm{R}_i \in \Delta(\mathcal{T}_k({\mathbb{F}}))$。特别当 $k=3$ 时，任意 $T \in \mathcal{T}_3({\mathbb{F}})$ 均满足间隔条件：若某个 $\mathrm{R}_i(T) = 1$ 则取 $\phi = \mathrm{R}_i$ 有 $\phi(T) = 1$；若三个展平秩均 $\ge 2$，则存在切片泛函将 $T$ 限制到矩阵张量 $\langle 2,1,1\rangle$ 与 $\langle 1,2,1\rangle$（否则所有 $V_3^*$-切片秩 $\le 1$ 将迫使 $\mathrm{R}_1(T)=1$ 或 $\mathrm{R}_2(T)=1$），从而 $T^{\otimes 2} \ge \langle 2,1,1\rangle \otimes \langle 1,2,1\rangle = \langle 2,2,1\rangle \ge \langle 2\rangle$。对一般 $k \ge 3$，若存在非平凡二分割使展平秩 $\mathrm{R}_{I\mid I^c}(T) = 1$，则该谱点取值为 $1$；否则，将 $T$ 写成各腿对偶坐标的多重线性多项式 $f$。多重齐次性使任一非平凡因式分解都按腿分组，故 $f$ 不可约。任取两腿上实际出现的变量 $x,y$，则 $f f_{xy}-f_x f_y\ne0$，否则 $f$ 整除两个非零低次导数之一。这个式子是收缩其余腿后某二阶子式的线性组合，故至少有一个子式不恒为零。各子式在其余每条腿上齐二次，由在基向量及两基向量之和处取值即可确定，故即使在有限域上也可取收缩使其非零。这给出任意两腿之间秩 $2$ 的连线张量，沿生成树取积并在每个顶点仅保留相邻边标号全相同的项，即得 $T^{\otimes (k-1)} \ge \langle 2\rangle$，故全体 $k$ 阶张量皆满足间隔条件。
   特别地，记 $n_1\times n_2$ 与 $n_2\times n_3$ 矩阵乘法张量为
 
 $$
@@ -146,7 +146,7 @@ $$
 
   回扣卷九第 20 章，矩阵乘法指数 $\omega \coloneqq \inf\{\tau : \mathrm{R}(\langle n,n,n\rangle) = O(n^\tau)\}$ 精确等于 $\omega = \log_2 \underset{\sim}{\mathrm{R}}(\langle 2,2,2\rangle) = \max_{\phi \in \Delta(\mathcal{T}_3({\mathbb{F}}))} \log_2 \phi(\langle 2,2,2\rangle)$。
 2. **图强积半环与 Shannon 容量**：取全体非空有限简单图（模同构）构成集合 $\mathcal{G}$，加法取不相交并 $G \sqcup H$，乘法取强积 $G \boxtimes H$（顶点集 $V(G)\times V(H)$，两异点 $(u_1,v_1),(u_2,v_2)$ 相邻当且仅当各坐标相等或相邻），自然数 $r$ 对应空图 $\overline{K}_r$。定义补图同态预序 $G \le H \iff \exists$ 图同态 $\overline{G} \to \overline{H}$。此时 $\mathrm{Q}(G) = \alpha(G)$（独立数），$\mathrm{R}(G) = \chi(\overline{G})$（团覆盖数），而渐近次秩恰为 Shannon 零误差容量 $\Theta(G) = \lim_{n\to\infty}\alpha(G^{\boxtimes n})^{1/n}$。对任一非空图 $G$，要么 $G$ 为团（此时分数团覆盖数 $\bar{\chi}_f(G) = 1$ 且 $\bar{\chi}_f \in \Delta(\mathcal{G})$），要么 $G$ 含两不相邻顶点（从而 $\overline{K}_2 \le G$），故 $\mathcal{G}$ 中全体元素满足间隔条件，于是 $\Theta(G) = \min_{\phi \in \Delta(\mathcal{G})} \phi(G)$。著名谱点包括 Lovász $\vartheta$ 函数（习题 17.2）与分数团覆盖数，而 $\Theta$ 本身并不属于 $\Delta(\mathcal{G})$（对某些图存在非加性或非乘性跳变）。
-3. **Cap Set 问题与多线性切片秩**：呼应卷九第 5 章，${\mathbb{F}}_3^n$ 中不含非平凡三项等差数列的子集称为 **Cap Set**。设 $T_{\mathrm{cap}} \coloneqq \sum_{a+b+c=0 \text{ in }{\mathbb{F}}_3} e_a \otimes e_b \otimes e_c \in ({\mathbb{F}}_3^3)^{\otimes 3}$。任意 Cap Set $A \subseteq {\mathbb{F}}_3^n$ 对应 $T_{\mathrm{cap}}^{\otimes n}$ 的一条大小为 $|A|$ 的主对角限制 $\langle |A| \rangle \le T_{\mathrm{cap}}^{\otimes n}$，故其渐近增长率受控于 $\underset{\sim}{\mathrm{Q}}(T_{\mathrm{cap}}) \le \min_{\phi \in \Delta(\mathcal{T}_3({\mathbb{F}}_3))} \phi(T_{\mathrm{cap}})$，并与 Tao 的 **切片秩**（slice rank）渐近重合。
+3. **Cap Set 问题与多线性切片秩**：呼应卷九第 5 章，${\mathbb{F}}_3^n$ 中不含非平凡三项等差数列的子集称为 **Cap Set**。设 $T_{\mathrm{cap}} \coloneqq \sum_{a+b+c=0 \text{ in }{\mathbb{F}}_3} e_a \otimes e_b \otimes e_c \in ({\mathbb{F}}_3^3)^{\otimes 3}$。任意 Cap Set $A \subseteq {\mathbb{F}}_3^n$ 对应 $T_{\mathrm{cap}}^{\otimes n}$ 的一条大小为 $|A|$ 的主对角限制 $\langle |A| \rangle \le T_{\mathrm{cap}}^{\otimes n}$，故其渐近增长率受控于 $\underset{\sim}{\mathrm{Q}}(T_{\mathrm{cap}}) \le \min_{\phi \in \Delta(\mathcal{T}_3({\mathbb{F}}_3))} \phi(T_{\mathrm{cap}})$。这个渐近次秩与该张量的渐近**切片秩**（slice rank）相等，二者都给出 Cap Set 增长率的上界。
 
 > **注 17.6（限制预序与退化预序的渐近等价性）**：
 对 ${\mathbb{C}}$（或任意代数闭域）上的 $k$ 阶张量，除线性限制 $S \le T$ 外，还可定义 **退化预序**（degeneration preorder）$S \trianglelefteq T$：存在多项式矩阵 $A_i(\varepsilon) \in \mathrm{Mat}({\mathbb{C}}[\varepsilon])$ 与 $e \in {\mathbb{N}}$ 使
@@ -155,7 +155,7 @@ $$
 \bigl(A_1(\varepsilon) \otimes \cdots \otimes A_k(\varepsilon)\bigr) T = \varepsilon^e S + O(\varepsilon^{e+1})
 $$
 
-（几何上等价于 $S$ 落在轨道 $\mathrm{End}(V_1)\times\cdots\times\mathrm{End}(V_k)\cdot T$ 的 Zariski 闭包或欧氏闭包中）。对应的最小 $r$ 使 $T \trianglelefteq \langle r\rangle$ 称为 **边界秩**（border rank）$\underline{\mathrm{R}}(T)$。利用多项式系数提取（将各 $A_i(\varepsilon)$ 截断至次数 $\le e$ 后按 $\varepsilon$ 插值），若 $S \trianglelefteq T$ 的逼近阶为 $e$，则 $S \le \bigl((k-1)e+1\bigr) T$；取 $n$ 次张量幂后因子 $\bigl((k-1)ne+1\bigr)$ 仅为次指数项 $2^{o(n)}$。因此，$\le$ 与 $\trianglelefteq$ 诱导出**完全相同的渐近闭包与渐近谱**，且任何渐近谱点 $\phi \in \Delta(\mathcal{T}_k({\mathbb{C}}))$ 自动关于退化预序 $\trianglelefteq$ 单调，满足 $\underset{\sim}{\mathrm{R}}(T) = \lim_{n\to\infty}\underline{\mathrm{R}}(T^{\otimes n})^{1/n}$。
+（几何上等价于 $S$ 落在轨道 $\mathrm{End}(V_1)\times\cdots\times\mathrm{End}(V_k)\cdot T$ 的 Zariski 闭包（在 ${\mathbb{C}}$ 上也即欧氏闭包）中）。对应的最小 $r$ 使 $T \trianglelefteq \langle r\rangle$ 称为 **边界秩**（border rank）$\underline{\mathrm{R}}(T)$。利用多项式系数提取（将各 $A_i(\varepsilon)$ 截断至次数 $\le e$ 后按 $\varepsilon$ 插值），若 $S \trianglelefteq T$ 的逼近阶为 $e$，则 $S \le \bigl((k-1)e+1\bigr) T$；取 $n$ 次张量幂后因子 $\bigl((k-1)ne+1\bigr)$ 仅为次指数项 $2^{o(n)}$。因此，$\le$ 与 $\trianglelefteq$ 诱导出**完全相同的渐近闭包与渐近谱**，且任何渐近谱点 $\phi \in \Delta(\mathcal{T}_k({\mathbb{C}}))$ 自动关于退化预序 $\trianglelefteq$ 单调，满足 $\underset{\sim}{\mathrm{R}}(T) = \lim_{n\to\infty}\underline{\mathrm{R}}(T^{\otimes n})^{1/n}$。
 
 ## 17.2 通用谱点：Strassen 支撑泛函与量子泛函
 
@@ -181,7 +181,7 @@ $$
 > 2. **紧张量**（tight tensor），若存在 $C \in \mathcal{C}(T)$ 与单射映射 $u_i : [d_i] \to {\mathbb{Z}}$（$i \in [k]$），使一切 $\alpha \in \operatorname{supp}_C T$ 均满足 $\sum_{i=1}^k u_i(\alpha_i) = 0$；
 > 3. **自由张量**（free tensor），若存在 $C \in \mathcal{C}(T)$ 使 $\operatorname{supp}_C T$ 中任意两个不同元组至少在两个坐标位置上不同。
 
-按包含关系，这三类张量形成严格链 $\{\text{紧张量}\} \subsetneq \{\text{斜交张量}\} \subsetneq \{\text{自由张量}\}$：若 $\Phi$ 紧致，按 $u_i$ 值重排各基即可使 $\alpha \le \beta$ 推出 $\sum u_i(\alpha_i) \le \sum u_i(\beta_i)$，等号迫使 $\alpha = \beta$，故 $\Phi$ 必为反链；而任意反链中两个不同元素不可能仅在单一坐标上不同，故必自由。三类张量在 $\oplus$ 与 $\otimes$ 下均封闭，构成 $\mathcal{T}_k({\mathbb{F}})$ 的子半环。
+按包含关系，这三类张量满足包含关系 $\{\text{紧张量}\} \subseteq \{\text{斜交张量}\} \subseteq \{\text{自由张量}\}$：若 $\Phi$ 紧致，按 $u_i$ 值重排各基即可使 $\alpha \le \beta$ 推出 $\sum u_i(\alpha_i) \le \sum u_i(\beta_i)$，等号迫使 $\alpha = \beta$，故 $\Phi$ 必为反链；而任意反链中两个不同元素不可能仅在单一坐标上不同，故必自由。三类张量在 $\oplus$ 与 $\otimes$ 下均封闭，构成 $\mathcal{T}_k({\mathbb{F}})$ 的子半环。
 
 > [!IMPORTANT] 定理 17.8（支撑泛函的性质与斜交谱点定理）
 > 设 $\theta \in \mathcal{P}([k])$，$S, T \in \mathcal{T}_k({\mathbb{F}})$。则：
@@ -196,11 +196,11 @@ $$
 > \underset{\sim}{\mathrm{Q}}(T) = \min_{\theta \in \mathcal{P}([3])} \zeta^\theta(T) = \max_{P \in \mathcal{P}(\operatorname{supp}_{C_T} T)} \min_{i \in \{1,2,3\}} 2^{H(P_i)}.
 > $$
 
-**证明要点.** (1) 对任意 $C, C' \in \mathcal{C}(T)$，过渡矩阵的 Bruhat/LU 分解产生置换 $\pi_1, \dots, \pi_k$ 使得极大元集经置换后包含于另一支集（过滤刻画：$\rho^\theta(T)$ 亦可表为全旗空间上的支集熵极小值，任一极大元在旗过滤下不可被严格更低阶项消去），由此推得 $H_\theta(\max\operatorname{supp}_{C'} T) \le H_\theta(\operatorname{supp}_C T)$，对 $C'$ 取极大、对 $C$ 取极小即得 $\zeta_\theta(T) \le \zeta^\theta(T)$。
+**证明要点.** (1) 将 $T$ 视为各 $V_i^*$ 上的多重线性型。对各腿递降全旗 $F$，记 $\Phi_F$ 为 $T$ 在相应子空间乘积上不恒为零的下标集，即适配基支集的向下闭包。用 Strassen 的全旗刻画 $\rho^\theta(T)=\min_F H_\theta(\Phi_F)$。这里从支集换成向下闭包不会改变极小值：先取支集上的最优分布，按其各边缘概率递减排序。对正权重腿，支集中出现的坐标边缘概率必为正，否则向该点混入少量质量可增加目标值。加权熵的偏导数随概率递减而增大，故向下闭包新增各点的方向导数也非正，原分布仍最优。任意两组全旗 $F,F'$ 可逐腿取共同适配基，仅需改变排列。于是 $\max\Phi_{F'}$ 经相应置换后包含于 $\Phi_F$，故 $H_\theta(\max\Phi_{F'})\le H_\theta(\Phi_F)$，即 $\zeta_\theta(T)\le\zeta^\theta(T)$。单位张量在适当排列下支集为反链，均匀分布使各边缘熵均为 $\log_2 r$，故上下泛函均为 $r$。
 
 (2) 对次乘性：取 $C_S, C_T$ 分别达到 $\rho^\theta(S), \rho^\theta(T)$，则乘积基 $C_S \otimes C_T$ 下 $\operatorname{supp}(S\otimes T) = \operatorname{supp}(S)\times\operatorname{supp}(T)$；对任意分布 $P \in \mathcal{P}(\Phi\times\Psi)$，由 Shannon 熵次可加性 $H(P_i) \le H(P_i^{(1)}) + H(P_i^{(2)})$ 立得 $H_\theta(\Phi\times\Psi) \le H_\theta(\Phi) + H_\theta(\Psi)$，即 $\zeta^\theta(S\otimes T) \le \zeta^\theta(S)\zeta^\theta(T)$。对直和可加性：在分块基下，$\Phi_S \sqcup \Phi_T$ 上的任意分布可写为 $\lambda P_S + (1-\lambda) P_T$（$\lambda \in [0,1]$），边缘熵分解为 $\lambda H(P_{S,i}) + (1-\lambda) H(P_{T,i}) + h(\lambda)$，对 $\lambda$ 极大化由初等恒等式 $\max_{\lambda\in[0,1]}(2^{\lambda a + (1-\lambda)b + h(\lambda)}) = 2^a + 2^b$（在 $\lambda^* = 2^a/(2^a+2^b)$ 处取等）导出 $\zeta^\theta(S\oplus T) \le \zeta^\theta(S) + \zeta^\theta(T)$；反向不等式通过过滤基投影验证。对限制与退化单调性：线性限制不扩大全旗支集，而全旗簇 $\mathrm{Fl}(V_1)\times\cdots\times\mathrm{Fl}(V_k)$ 紧致，故支集包含于给定闭集的条件在轨道闭包下保持，自动赋予 $\zeta^\theta$ 退化单调性。
 
-(3) 对 $\zeta_\theta$，直和与张量积的极大元集包含各自极大元集的并/笛卡尔积，取独立乘积分布与上述 $\lambda^*$ 凸组合即得超可加与超乘性。
+(3) 对 $\zeta_\theta$，直和时在第一腿与第二腿按相反次序排列两个块，使跨块元不可比，张量积时用字典序。这样所得极大元集包含各自极大元集的并/笛卡尔积，取独立乘积分布与上述 $\lambda^*$ 凸组合即得超可加与超乘性。作限制时可取各腿满射，先在像空间中取基，再把其对偶基拉回并置于原对偶基的末段。像张量支集的极大元仍为原支集的极大元，故下泛函单调。
 
 (4) 若 $T$ 斜交且 $C_T$ 为反链基，则 $\max\operatorname{supp}_{C_T} T = \operatorname{supp}_{C_T} T$，故 $2^{H_\theta(\operatorname{supp}_{C_T} T)} \le \zeta_\theta(T) \le \zeta^\theta(T) \le 2^{H_\theta(\operatorname{supp}_{C_T} T)}$，夹逼迫使处处取等。兼具次乘与超乘性即乘性，故 $\zeta^\theta \in \Delta(\mathcal{X})$。
 
@@ -215,7 +215,7 @@ $$
 $$
 
   其中 $h(p) \coloneqq -p\log_2 p - (1-p)\log_2(1-p)$ 为二元熵函数。
-2. **简约多项式乘法与 Cap Set 紧张量**：代数 ${\mathbb{F}}[x]/(x^n)$ 的乘法结构张量在重标号后具有紧支集 $\Phi_n \coloneqq \{(a,b,c) \in \{0,\dots,n-1\}^3 : a+b+c = n-1\}$。由 Lagrange 乘子法与最大熵指数族分布，其渐近次秩为
+2. **简约多项式乘法与 Cap Set 紧张量**：代数 ${\mathbb{F}}[x]/(x^n)$ 的乘法结构张量在重标号后具有紧支集 $\Phi_n \coloneqq \{(a,b,c) \in \{0,\dots,n-1\}^3 : a+b+c = n-1\}$。对称化后三个边缘相同，均值为 $(n-1)/3$。Lagrange 乘子法给出该均值下最大熵分布 $p_j\propto x^j$，还须用 Pebody 的边缘分布定理保证它确能由 $\Phi_n$ 上的联合分布实现。故其渐近次秩为
 
 $$
 z(n) \coloneqq \underset{\sim}{\mathrm{Q}}(\Phi_n) = \min_{x > 0} \frac{1 + x + \cdots + x^{n-1}}{x^{(n-1)/3}}.
@@ -234,15 +234,15 @@ $$
 \mathrm{cw}_q \coloneqq \sum_{i=1}^q \bigl(e_0\otimes e_i\otimes e_i + e_i\otimes e_0\otimes e_i + e_i\otimes e_i\otimes e_0\bigr) \in ({\mathbb{C}}^{q+1})^{\otimes 3}.
 $$
 
-  当 $q=1$ 时 $\mathrm{cw}_1 = W$；对 $q \ge 2$，$\mathrm{cw}_q$ 不再紧致但仍为自由张量。记 $s \coloneqq \sum_{i=1}^q e_i$，考察如下含 $q+2$ 个秩 $1$ 项的族：
+  各 $\mathrm{cw}_q$ 均为自由张量。三条腿同时互换 $e_0,e_1$ 即将 $\mathrm{cw}_1$ 化为 $W$。当 $q=2$ 时，以 $e_0,e_1+i e_2,e_1-i e_2$ 为基，支集为 $(0,1,2)$ 的所有排列，故 $\mathrm{cw}_2$ 也是紧张量。记 $s \coloneqq \sum_{i=1}^q e_i$，考察如下含 $q+2$ 个秩 $1$ 项的族：
 
 $$
 \mathrm{cw}_q(\varepsilon) \coloneqq \frac{1}{\varepsilon^4}\!\left[\sum_{i=1}^q (e_0+\varepsilon^2 e_i)^{\otimes 3} - \frac{1}{\varepsilon}(e_0+\varepsilon^3 s)^{\otimes 3} + \Bigl(\frac{1}{\varepsilon}-q\Bigr)e_0^{\otimes 3}\right],
 $$
 
-  展开立见 $\varepsilon^{-1},\varepsilon^0,\varepsilon^2$ 项精确抵消且 $\lim_{\varepsilon\to 0}\mathrm{cw}_q(\varepsilon) = \mathrm{cw}_q$，故边界秩 $\underline{\mathrm{R}}(\mathrm{cw}_q) \le q+2$。均匀分布给出 $\zeta^{(1/3,1/3,1/3)}(\mathrm{cw}_q) = 2^{\frac{2}{3}\log_2 q + h(1/3)} = 3(q/2)^{2/3}$（在 $q=2$ 处恰为 $3$，与展平秩 $q+1=3$ 重合）。将其外支集 $W$（渐近次秩 $2^{h(1/3)}$）与三个内块 $\langle 1,1,q\rangle,\langle q,1,1\rangle,\langle 1,q,1\rangle$ 经激光法耦合，得 $3\cdot 2^{-2/3} q^{\omega/3} \le \underline{\mathrm{R}}(\mathrm{cw}_q) \le q+2$；取 $q=8$ 立即给出经典上界 $\omega \le 3\log_8(10\cdot 2^{2/3}/3) \approx 2.4036$；且若 $\underset{\sim}{\mathrm{R}}(\mathrm{cw}_2) = 3$ 成立，则立得 $\omega = 2$。
+  展开立见 $\varepsilon^{-1},\varepsilon^0,\varepsilon^2$ 项精确抵消且 $\lim_{\varepsilon\to 0}\mathrm{cw}_q(\varepsilon) = \mathrm{cw}_q$，故边界秩 $\underline{\mathrm{R}}(\mathrm{cw}_q) \le q+2$。标准基下均匀分布的三条边缘都等于 $(1/3,2/(3q),\dots,2/(3q))$。对支集的对称群取平均可知其熵最优，而张量本身的约化密度矩阵也有这些谱值，故由下文的 $F^\theta\le\zeta^\theta$ 得 $\zeta^{(1/3,1/3,1/3)}(\mathrm{cw}_q) = 2^{\frac{2}{3}\log_2 q + h(1/3)} = 3(q/2)^{2/3}$（在 $q=2$ 处恰为 $3$，与展平秩 $q+1=3$ 重合）。将其外支集 $W$（渐近次秩 $2^{h(1/3)}$）与三个内块 $\langle 1,1,q\rangle,\langle q,1,1\rangle,\langle 1,q,1\rangle$ 经激光法耦合，得 $3\cdot 2^{-2/3} q^{\omega/3} \le \underline{\mathrm{R}}(\mathrm{cw}_q) \le q+2$；取 $q=8$ 立即给出经典上界 $\omega \le 3\log_8(10\cdot 2^{2/3}/3) \approx 2.4036$；且若 $\underset{\sim}{\mathrm{R}}(\mathrm{cw}_2) = 3$ 成立，则立得 $\omega = 2$。
 
-遗憾的是，Strassen 下支撑泛函在一般张量上丧失可加性，而上支撑泛函在一般非斜交张量上尚未证得严格乘性。为在**全体**复张量半环 $\mathcal{T}_k({\mathbb{C}})$ 上构造真正的通用谱点，必须用酉不变的量子信息量替代依赖基选择的经典 Shannon 熵。
+遗憾的是，Strassen 下支撑泛函在一般张量上丧失可加性，而上支撑泛函的次乘性也不能直接推出乘性。为在**全体**复张量半环 $\mathcal{T}_k({\mathbb{C}})$ 上构造真正的通用谱点，必须用酉不变的量子信息量替代依赖基选择的经典 Shannon 熵。
 
 > [!NOTE] 定义 17.10（复张量的上/下量子泛函）
 > 设 $T \in V_1 \otimes \cdots \otimes V_k$ 为非零复 $k$ 阶张量（$d_i \coloneqq \dim_{\mathbb{C}} V_i$），$\theta \in \mathcal{P}([k])$。
@@ -278,9 +278,9 @@ $$
 >
 >   其中 $\operatorname{sr}(T)$ 为 $T$ 的切片秩（可表示为最少个形如 $v\otimes w \in V_j \otimes V_{\bar{j}}$ 的切片张量之和）。
 
-**证明要点.** (1) 对 $F^\theta$：由投影算子 $P_\lambda^{V_i}$ 与 $(A_1\otimes\cdots\otimes A_k)^{\otimes n}$ 的等变交换性，若某同型分量在 $T^{\otimes n}$ 上消失，则在其整个线性像及其闭包上均消失；因而当 $S \trianglelefteq T$ 时，$S$ 的非零同型指标集含于 $T$ 的对应集合，故 $F^\theta(S) \le F^\theta(T)$。张量积次乘性归结为 Kronecker 系数非零条件 $g_{\lambda,\mu,\nu} > 0 \implies H(\lambda/n) \le H(\mu/n) + H(\nu/n)$（由对称群不可约表示维数的渐近阶 $\dim[\lambda] = 2^{n H(\lambda/n) - o(n)}$ 与 $[\lambda] \hookrightarrow [\mu]\otimes[\nu]$ 导出）；直和次可加性来自 Littlewood–Richardson 系数的熵凹性估计。对 $F_\theta$：直和上取正交子空间并以适当尺度因子 $c_1, c_2$ 放缩使 $\|\psi_1\|^2/\|\psi_2\|^2 = F_\theta(S)/F_\theta(T)$，由 von Neumann 熵的块直和公式 $H(\lambda\rho_1 \oplus (1-\lambda)\rho_2) = \lambda H(\rho_1)+(1-\lambda)H(\rho_2)+h(\lambda)$ 导出超可加性；乘积态的约化密度矩阵为张量积，熵严格可加，直接给出超乘性。
+**证明要点.** (1) 对 $F^\theta$：由投影算子 $P_\lambda^{V_i}$ 与 $(A_1\otimes\cdots\otimes A_k)^{\otimes n}$ 的等变交换性，若某同型分量在 $T^{\otimes n}$ 上消失，则在其整个线性像及其闭包上均消失；因而当 $S \trianglelefteq T$ 时，$S$ 的非零同型指标集含于 $T$ 的对应集合，故 $F^\theta(S) \le F^\theta(T)$。张量积次乘性归结为 Kronecker 系数非零条件 $g_{\lambda,\mu,\nu} > 0 \implies H(\lambda/n) \le H(\mu/n) + H(\nu/n)$（由对称群不可约表示维数的渐近阶 $\dim[\lambda] = 2^{n H(\lambda/n) - o(n)}$ 及 Kronecker 系数的半群性导出：对每个 $m$ 有 $[m\lambda]\hookrightarrow[m\mu]\otimes[m\nu]$，维数取对数后除以 $mn$ 再令 $m\to\infty$）；直和次可加性来自 Littlewood–Richardson 系数的熵凹性估计。对 $F_\theta$：直和上取正交子空间并以适当尺度因子 $c_1, c_2$ 放缩使 $\|\psi_1\|^2/\|\psi_2\|^2 = F_\theta(S)/F_\theta(T)$，由 von Neumann 熵的块直和公式 $H(\lambda\rho_1 \oplus (1-\lambda)\rho_2) = \lambda H(\rho_1)+(1-\lambda)H(\rho_2)+h(\lambda)$ 导出超可加性；乘积态的约化密度矩阵为张量积，熵严格可加，直接给出超乘性。
 
-(2) 证 $F_\theta(T) \le F^\theta(T)$：任取 $\varepsilon > 0$ 与轨道中单位向量 $\psi = (A_1\otimes\cdots\otimes A_k)T$ 使 $\sum_i \theta_i H(\rho_i(\psi)) \ge E_\theta(T) - \varepsilon$。由量子谱估计定理，对单个密度矩阵 $\rho$（维数 $d$）及 $\lambda \vdash n$，有大偏差界
+(2) 证 $F_\theta(T) \le F^\theta(T)$：任取充分小的 $\varepsilon > 0$ 与轨道中单位向量 $\psi = (A_1\otimes\cdots\otimes A_k)T$ 使 $\sum_i \theta_i H(\rho_i(\psi)) \ge E_\theta(T) - \varepsilon$。由量子谱估计定理，对单个密度矩阵 $\rho$（维数 $d$）及 $\lambda \vdash n$，有大偏差界
 
 $$
 \operatorname{Tr}\bigl(P_\lambda^V \rho^{\otimes n}\bigr) \le (n+1)^{d(d-1)/2} 2^{-n D(\lambda/n \,\|\, \operatorname{spec}(\rho))},
@@ -289,7 +289,7 @@ $$
 其中 $D(p\|q)$ 为 Kullback–Leibler 散度。故高熵投影 $X_i \coloneqq \sum_{\lambda\vdash n : H(\lambda/n) \ge H(\rho_i)-\varepsilon} P_\lambda^{V_i}$ 满足 $\lim_{n\to\infty}\operatorname{Tr}(X_i \rho_i^{\otimes n}) = 1$。因各 $X_i$ 作用于互不相交的腿上从而两两交换，由温测引理（Gentle Measurement Lemma），当 $n$ 充分大时 $\operatorname{Tr}\bigl((X_1\otimes\cdots\otimes X_k)|\psi\rangle\langle\psi|^{\otimes n}\bigr) \ge 1 - 2k\sqrt{\varepsilon} > 0$，故必存在 $(\lambda^{(1)},\dots,\lambda^{(k)})$ 同时使 $(\bigotimes_i P_{\lambda^{(i)}}^{V_i})\psi^{\otimes n} \neq 0$ 且 $\sum_i \theta_i H(\lambda^{(i)}/n) \ge E_\theta(T) - 2\varepsilon$，令 $\varepsilon \to 0$ 得 $E_\theta(T) \le E^\theta(T)$。
 反方向 $E^\theta(T) \le E_\theta(T)$ 由下述几何不变量理论的矩多面体定理保证：每个满足 $(\bigotimes_i P_{\lambda^{(i)}}^{V_i})T^{\otimes n} \neq 0$ 的归一化分拆元组 $(\lambda^{(1)}/n,\dots,\lambda^{(k)}/n)$ 均落在 $\overline{(\mathrm{GL}(V_1)\times\cdots\times\mathrm{GL}(V_k))\cdot [T]}$ 的边缘谱集合（即纠缠多面体）内，从而可由轨道中的量子态边缘谱逼近。上下重合后，$F^\theta = F_\theta$ 同时兼具次/超可加与次/超乘性，因而严格加性、乘性，属于 $\Delta(\mathcal{T}_k({\mathbb{C}}))$。
 
-(3) 固定达到 $\rho^\theta(T)$ 的基 $C$ 并分解 $T^{\otimes n} = \sum_Q t_Q v_Q$ 为型分量之和（$Q \in \mathcal{P}_n(\operatorname{supp}_C T)$）。向量 $v_Q$ 在第 $i$ 条腿的对角环面作用下权为 $n Q_i$，而 Schur 模 $\mathbb{S}_{\lambda^{(i)}}(V_i)$ 的最高权为 $\lambda^{(i)}$，故 $P_{\lambda^{(i)}}^{V_i} v_Q \neq 0$ 蕴含控制序（majorization）$Q_i \preceq \lambda^{(i)}/n$。由 Shannon 熵的 Schur 凹性得 $H(\lambda^{(i)}/n) \le H(Q_i)$，从而 $E^\theta(T) \le \rho^\theta(T)$，即 $F^\theta(T) \le \zeta^\theta(T)$。反之，在 Schur–Weyl 分解基下估计 $\operatorname{supp}(T^{\otimes n})$ 的型熵，可得 $\frac{1}{n}\rho^\theta(T^{\otimes n}) \le E^\theta(T) + O(\frac{\log n}{n})$，令 $n \to \infty$ 即得正则化极限 $F^\theta(T) = \lim_{n\to\infty}\zeta^\theta(T^{\otimes n})^{1/n}$。渐近切片秩公式亦由同型分量的维度上界与极小极大定理推出。 $\blacksquare$
+(3) 固定达到 $\rho^\theta(T)$ 的基 $C$ 并分解 $T^{\otimes n} = \sum_Q t_Q v_Q$ 为型分量之和（$Q \in \mathcal{P}_n(\operatorname{supp}_C T)$）。向量 $v_Q$ 在第 $i$ 条腿的对角环面作用下权为 $n Q_i$，而 Schur 模 $\mathbb{S}_{\lambda^{(i)}}(V_i)$ 的最高权为 $\lambda^{(i)}$，故 $P_{\lambda^{(i)}}^{V_i} v_Q \neq 0$ 蕴含控制序（majorization）$Q_i \preceq \lambda^{(i)}/n$。由 Shannon 熵的 Schur 凹性得 $H(\lambda^{(i)}/n) \le H(Q_i)$，从而 $E^\theta(T) \le \rho^\theta(T)$，即 $F^\theta(T) \le \zeta^\theta(T)$。反之，在 Schur–Weyl 分解基下估计 $\operatorname{supp}(T^{\otimes n})$ 的型熵，可得 $\frac{1}{n}\rho^\theta(T^{\otimes n}) \le E^\theta(T) + O(\frac{\log n}{n})$，令 $n \to \infty$ 即得正则化极限 $F^\theta(T) = \lim_{n\to\infty}\zeta^\theta(T^{\otimes n})^{1/n}$。再置 $h=\min_\theta E^\theta(T)$。每个非零同型分量至少有一腿满足 $H(\lambda^{(i)}/n)\le h$，该腿的同型空间维数至多为 $2^{nh}$ 乘以多项式，分量数也是多项式，得到切片秩上界。由矩多面体的凸性及极小极大定理，可在轨道中取单位向量使各腿边缘熵都大于 $h-\varepsilon$。对其 $n$ 次幂，各边缘典型子空间的质量趋于 $1$，其中单个特征值至多 $2^{-n(h-2\varepsilon)}$。若仅用 $2^{n(h-3\varepsilon)}$ 个切片即可表示，则各腿上投影到相应切片向量张成空间的正交补，损失的总质量趋于零，而这些投影的乘积却湮灭整个张量，矛盾。令 $\varepsilon\to0$ 即得下界。 $\blacksquare$
 
 > [!IMPORTANT] 命题 17.12（GIT 矩映射、Kempf–Ness 定理与量子边缘多面体）
 > 令紧群 $K \coloneqq \mathrm{U}(V_1)\times\cdots\times\mathrm{U}(V_k)$ 与复约化群 $G \coloneqq \mathrm{GL}(V_1)\times\cdots\times\mathrm{GL}(V_k)$ 作用在射影空间 ${\mathbb{P}}(V_1\otimes\cdots\otimes V_k)$ 上。该哈密顿作用的 **非阿贝尔矩映射**（moment map）恰由各腿约化密度矩阵给出：
@@ -314,7 +314,7 @@ $$
 > $$
 > 2. **Kempf–Ness 极小范数等价**：设 $G_0 \coloneqq \mathrm{SL}(V_1)\times\cdots\times\mathrm{SL}(V_k)$。向量 $T$ 是 $G_0$-半稳定的（即 $0 \notin \overline{G_0\cdot T}$），当且仅当极大混合态点 $(u_{d_1},\dots,u_{d_k}) \in \Delta_{\mathrm{mom}}(T)$（其中 $u_d \coloneqq (\frac{1}{d},\dots,\frac{1}{d})$），此时 $F^\theta(T) = \prod_{i=1}^k d_i^{\theta_i}$ 达到维数上界；且轨道闭包中极小 Frobenius 范数向量恰满足约化密度矩阵全均匀 $\rho_i(\psi) = I_{d_i}/d_i$。
 
-这一等价将纯代数的张量渐近谱问题直接翻译为两座经典桥梁：其一是量子多体物理中的 **量子边缘问题**（Quantum Marginal Problem，判定给定局部谱元组是否来自某个全局纯态）；其二是通过极小化 Kempf–Ness 对数范数泛函 $\ln\|(A_1\otimes\cdots\otimes A_k)T\|^2 - \sum_{i=1}^k \frac{1}{d_i}\ln\det(A_i^\dagger A_i)$ 即可用交替算子缩放（Quantum Sinkhorn）数值逼近通用谱点，并自然开启第 18 章欧氏张量几何中的测地凸流与平均宽度定价理论。
+这一等价将纯代数的张量渐近谱问题直接翻译为两座经典桥梁：其一是量子多体物理中的 **量子边缘问题**（Quantum Marginal Problem，判定给定局部谱元组是否来自某个全局纯态）；其二是通过极小化 Kempf–Ness 对数范数泛函 $\ln\|(A_1\otimes\cdots\otimes A_k)T\|^2 - \sum_{i=1}^k \frac{1}{d_i}\ln\det(A_i^\dagger A_i)$ 可在半稳定情形下用交替算子缩放（Quantum Sinkhorn）逼近均匀边缘。不稳定时，达到任一轨道点的加权熵只给出相应对数量子泛函的下界。此问题自然引出第 18 章欧氏张量几何中的测地凸流与平均宽度定价理论。
 
 ## 17.3 渐近谱几何、极值边界与连通性定理
 
@@ -364,7 +364,7 @@ $$
 F_w(s) \coloneqq \sup\bigl\{w(a)^{1/n} : n \ge 1,\ a \in A,\ a \le s^n\bigr\}
 $$
 
-  必属于 $\Delta(\mathcal{S})$，且是 $\Delta(\mathcal{S})$ 中在 $A$ 上与 $w$ 重合的**唯一**谱点（因对 $s^n$ 的次指数长 $A$-分解 $a_1,\dots,a_q$，有渐近夹逼 $\max_j w(a_j) \le F_w(s)^n \le \sum_{j=1}^q w(a_j) \le q \max_j w(a_j)$，而 $q^{1/n} \to 1$ 强迫上、下包络在 $n \to \infty$ 时合拢为严格加性、乘性的谱点）；
+  必属于 $\Delta(\mathcal{S})$，且是唯一延拓。确实，置 $F_w(0)=0$，由定义 $F_w$ 在 $A$ 上等于 $w$，并且单调、超乘。对任一 $s^n\le\sum_j a_j$，若 $b\in A$ 且 $b\le s^m$，则 $b^n\le(\sum_j a_j)^m$，故 $w(b)^n\le(\sum_j w(a_j))^m$，即 $F_w(s)^n\le\sum_j w(a_j)$。记 $U_n(s)$ 为最短 $A$-分解的权重和，则 $F_w(s)^n\le U_n(s)\le L_A(s^n)F_w(s)^n$，同一夹逼对任何谱点延拓成立，从而唯一。乘积的上界由相乘两组分解得到。对 $(s+t)^n$ 作二项展开并逐项使用分解，得 $F_w(s+t)^n\le\sum_j\binom nj U_j(s)U_{n-j}(t)$，约定 $U_0=1$。由于 $U_j(s)\le C_\varepsilon(F_w(s)+\varepsilon)^j$，开方取极限即得次可加性。反向由 $F_w(s+t)^n=F_w((s+t)^n)\ge\binom nj F_w(s)^jF_w(t)^{n-j}$ 取最大项得到，其中幂乘性已由乘积上下界证出；
 - **几何平均保 $A$-良性**：若 $(g_0, g_1)$ 具有 $A$-覆盖性，则对任意 $t \in [0, 1]$，几何平均 $w_t(a) \coloneqq g_0(a)^{1-t} g_1(a)^t$ 仍是 $A$-良函数（给定 $a \le \sum_{j=1}^q a_j$，展开 $a^n \le \sum_{J\in[q]^n} a_J$，按 $g_0(a_J)/g_0(a)^n$ 与 $g_1(a_J)/g_1(a)^n$ 孰小将诸项分为两组 $s_0 + s_1$，代入覆盖不等式并利用最小值不超过加权几何平均，即得 $\kappa_a(n)^{-1} \le \bigl(\sum_j w_t(a_j)/w_t(a)\bigr)^n$，取 $n$ 次方根令 $n\to\infty$ 即证）。
 
 > [!IMPORTANT] 定理 17.15（复张量渐近谱的道路连通性与可缩性定理）
@@ -376,7 +376,7 @@ $$
 
 **证明要点.** 不失一般性取 $i = 1$。称 $T \in \mathcal{T}_k({\mathbb{C}})\setminus\{0\}$ 为 **$1$-不可约张量**，若 $T$ 有一个紧凑（concise，即各腿维数等于展平秩）代表元 $a \in V_1\otimes\cdots\otimes V_k$，且存在有限群 $G$ 及其表示 $\rho_j : G \to \mathrm{GL}(V_j)$（$j \in [k]$）使 $\rho_1$ 不可约并且 $(\rho_1(g)\otimes\cdots\otimes\rho_k(g))a = a$（$\forall g\in G$）。记全体 $1$-不可约张量为 $A_1$，分三步检验定义 17.14 的条件：
 
-*第一步：$A_1$-可分解性。*首先，若 $a, b \in A_1$ 对应有限群 $G, H$，则 $a \otimes b$ 在 $G \times H$ 的外张量积不可约表示 $\rho_1 \boxtimes \sigma_1$ 下不变，故 $A_1$ 乘法封闭；对单位张量 $\langle m\rangle \in ({\mathbb{C}}^m)^{\otimes k}$，带单位根符号的单项置换群 $G_{m,k} \subset \mathrm{GL}({\mathbb{C}}^m)$（将 $e_x \mapsto \zeta_x e_{\pi(x)}$ 且 $\zeta_x^k = 1$）在 ${\mathbb{C}}^m$ 上不可约且对角作用固定 $\langle m\rangle$，故 ${\mathbb{N}}_{\ge 1} \subseteq A_1$。对任意紧凑张量 $T \in V_1\otimes\cdots\otimes V_k$，在 $T^{\otimes n}$ 上施用对称群 $S_n$ 与单项群的 Schur–Weyl / 不可约表示投影分解，因长度至多 $d_j$ 的 $n$-分拆总数仅为多项式阶 $(n+1)^{d_j} = 2^{o(n)}$，每个同型分量可进一步分解为受有限群不可约固定之张量之和，由此建立 $\underset{\sim}{L}_{A_1}(T) = 1$。
+*第一步：$A_1$-可分解性。*首先，若 $a, b \in A_1$ 对应有限群 $G, H$，则 $a \otimes b$ 在 $G \times H$ 的外张量积不可约表示 $\rho_1 \boxtimes \sigma_1$ 下不变，故 $A_1$ 乘法封闭；对单位张量 $\langle m\rangle \in ({\mathbb{C}}^m)^{\otimes k}$，带单位根符号的单项置换群 $G_{m,k} \subset \mathrm{GL}({\mathbb{C}}^m)$（将 $e_x \mapsto \zeta_x e_{\pi(x)}$ 且 $\zeta_x^k = 1$）在 ${\mathbb{C}}^m$ 上不可约且对角作用固定 $\langle m\rangle$，故 ${\mathbb{N}}_{\ge 1} \subseteq A_1$。对任意紧凑张量 $T \in V_1\otimes\cdots\otimes V_k$，将 $V_1^{\otimes n}$ 作为 $S_n$-表示分解为不可约直和。Schur–Weyl 对偶中分拆数及重数 $\dim\mathbb S_\lambda(V_1)$ 均为 $n$ 的多项式阶。将 $T^{\otimes n}$ 的第一腿投影到各个不可约直和项，所得非零张量仍在 $S_n$ 对角作用下不变，压缩到各腿支撑空间后属于 $A_1$。每项都是原张量的限制，其直和又能经各腿求和恢复原张量，由此建立 $\underset{\sim}{L}_{A_1}(T) = 1$。
 
 *第二步：逆单调引理与 $A_1$-覆盖性。*设 $a \in A_1$ 为紧凑张量，$d \coloneqq \mathrm{R}_1(a) = \dim V_1$，$G$ 为固定 $a$ 且在 $V_1$ 上不可约的有限群。若 $\pi : V_1 \to W$ 为秩 $r \ge 1$ 的线性映射，记 $b \coloneqq (\pi\otimes I\otimes\cdots\otimes I)a$。因 $\rho_1$ 不可约，对核空间 $K \coloneqq \ker\pi$（维数 $d-r$）在 $G$ 上均匀抽样平移并取交，迭代概率平均论证给出至多 $q \le \frac{d}{r}(1 + \ln d)$ 个群元 $g_1, \dots, g_q \in G$ 使 $\bigcap_{\ell=1}^q \rho_1(g_\ell)K = \{0\}$。由此映射 $v \mapsto (\pi\rho_1(g_1)^{-1}v, \dots, \pi\rho_1(g_q)^{-1}v)$ 单射，存在左逆 $L$ 推出 $a \le \bigoplus_{\ell=1}^q b_\ell$，而由 $G$-不变性每个 $b_\ell$ 均等价于 $b$。对任意 $\phi \in \Delta$ 有 $\phi(a) \le q\phi(b) \le \frac{d}{r}(1+\ln d)\phi(b)$。对 $a^{\otimes n} \in A_1$ 与 $\pi^{\otimes n}$ 施用同一估计后取 $n$ 次根令 $n\to\infty$，彻底消去对数因子，得到精确的 **逆单调不等式**：
 
@@ -435,7 +435,7 @@ $$
 
 ### Python (`numpy`/`scipy`)：支撑泛函、$W^{\otimes 2}$ 秩界与量子 Sinkhorn 缩放
 
-下面的自包含脚本完成三项核心验证：(1) 精确核验 $W^{\otimes 2}$ 的 $7$ 项显式秩分解；(2) 以凸优化计算 $W$、Cap Set 紧张量 $\Phi_3$、$\mathrm{cw}_2$ 与 $\langle 2,2,2\rangle$ 的均匀 Strassen 支撑泛函 $\zeta^{(1/3,1/3,1/3)}$ 及简化 CW 激光法 $\omega$ 上界；(3) 在 $2\times 2\times 2$ 复张量上实现同步量子算子缩放（Quantum Sinkhorn），求取通用量子泛函 $F^{(1/3,1/3,1/3)}$ 与渐近秩下界。
+下面的自包含脚本完成三项核心验证：(1) 精确核验 $W^{\otimes 2}$ 的 $7$ 项显式秩分解；(2) 以凸优化计算 $W$、Cap Set 紧张量 $\Phi_3$、$\mathrm{cw}_2$ 与 $\langle 2,2,2\rangle$ 的均匀 Strassen 支撑泛函 $\zeta^{(1/3,1/3,1/3)}$ 及简化 CW 激光法 $\omega$ 上界；(3) 在 $2\times 2\times 2$ 复张量上实现同步量子算子缩放（Quantum Sinkhorn），对给定样例估计通用量子泛函 $F^{(1/3,1/3,1/3)}$ 与渐近秩下界。
 
 ```python
 import math

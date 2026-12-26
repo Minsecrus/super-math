@@ -1,7 +1,7 @@
 # 第 4 章 集中不等式、高维几何与随机矩阵
 
 > [!TIP] 高维空间的反直觉几何：从单方向极限定理到非渐近一致控制
-> 从 $d=200$ 维标准正态总体 $\mathcal{N}(0,I_d)$ 中独立抽取 $n=800$ 个样本并构造样本协方差矩阵 $\widehat{\Sigma}_n = \frac{1}{n}\sum_{i=1}^n X_i X_i^T$。沿任意预先指定的固定单位方向 $u$，标量方差估计 $u^T\widehat{\Sigma}_n u$ 的标准差仅为 $\sqrt{2/n}=0.05$；然而若考察全部方向上的最坏偏差 $\|\widehat{\Sigma}_n - I_d\|_{\mathrm{op}}$，样本协方差的特征值并非聚集在 $1$ 附近，而是被拉宽至整段区间 $[0.25,\, 2.25]$，最大特征值系统性地偏离真值超过 $125\%$。
+> 从 $d=200$ 维标准正态总体 $\mathcal{N}(0,I_d)$ 中独立抽取 $n=800$ 个样本并构造样本协方差矩阵 $\widehat{\Sigma}_n = \frac{1}{n}\sum_{i=1}^n X_i X_i^T$。沿任意预先指定的固定单位方向 $u$，标量方差估计 $u^T\widehat{\Sigma}_n u$ 的标准差仅为 $\sqrt{2/n}=0.05$；然而若考察全部方向上的最坏偏差 $\|\widehat{\Sigma}_n - I_d\|_{\mathrm{op}}$，由纵横比 $d/n=1/4$ 预测的极限谱区间为 $[0.25,\, 2.25]$，其右端点比真值高 $125\%$。
 >
 > 经典中心极限定理只刻画固定维数 $d$ 下 $n\to\infty$ 的逐点渐近分布，而现代数据科学、随机数值线性代数与高维统计要求同时控制成千上万个随机量（乃至无穷多个方向）在有限样本下的联合涨落。本章循着“标量—矩阵—谱极限”三条递进轴线展开：
 >
@@ -18,12 +18,12 @@ $$
   \le \inf_{\lambda > 0} \exp\!\bigl(-\lambda t + \ln \mathbb{E}[e^{\lambda X}]\bigr).
 $$
 
-按对数矩母函数在原点附近的增长阶，可将轻尾随机变量清晰划分为亚高斯与次指数两类。
+对数矩母函数的二次上界若在全实轴成立，就得到亚高斯条件；若只要求在原点邻域成立，就得到更宽的次指数条件。
 
 > [!NOTE] 定义 4.1（亚高斯与次指数随机变量）
 > 设 $X$ 为零均值实随机变量（$\mathbb{E}[X]=0$）。
 >
-> 1. 若存在常数 $\sigma > 0$（称为**方差代理**，variance proxy），使对一切 $\lambda\in{\mathbb{R}}$ 均有
+> 1. 若存在常数 $\sigma > 0$（称 $\sigma^2$ 为**方差代理**，variance proxy），使对一切 $\lambda\in{\mathbb{R}}$ 均有
 >
 > $$
 > \mathbb{E}[e^{\lambda X}] \le \exp\!\left(\frac{\lambda^2 \sigma^2}{2}\right),
@@ -54,7 +54,7 @@ $$
 > {\mathbb{P}}(S_n \ge t) \le \exp\!\left(-\frac{t^2 / 2}{v + M t / 3}\right). \tag{4.2}
 > $$
 >
-> 两式对 $-S_n$ 同样成立，从而双侧偏差 ${\mathbb{P}}(|S_n|\ge t)$ 至多为右端两倍（其中有界独立和的 Hoeffding 集中界与卷七第 2 章卷十·习题 17.5 直接呼应）。
+> 两式对 $-S_n$ 同样成立，从而双侧偏差 ${\mathbb{P}}(|S_n|\ge t)$ 至多为右端两倍（其中有界独立和的 Hoeffding 集中界与习题 2.5 直接呼应）。
 
 **证明.** (1) 先证 **Hoeffding 引理**：设 $X\in[a,b]$ 且 $\mathbb{E}[X]=0$，定义累积量生成函数 $\psi(\lambda) \coloneqq \ln \mathbb{E}[e^{\lambda X}]$。显然 $\psi(0)=0$，$\psi'(0)=\mathbb{E}[X]=0$，二阶导数为
 
@@ -189,7 +189,7 @@ $$
 当随机加项从标量升维为互不对易的 $d\times d$ 随机对称矩阵时，核心障碍在于非对易性破坏了指数分解：$e^{A+B} \neq e^A e^B$，标量指数矩法的独立乘积步骤直接中断。突破口来自矩阵分析中的 Lieb 凹性定理。
 
 > [!IMPORTANT] 引理 4.7（Lieb 凹性定理与矩阵累积量次可加性）
-> 对任意固定 $d\times d$ 实对称矩阵 $H$，映射 $A \mapsto \operatorname{Tr}\exp(H + \ln A)$ 在对称正定矩阵锥 $\mathbb{S}_{++}^d$ 上是凹函数。由此，对任意有限个相互独立的 $d\times d$ 随机对称矩阵 $X_1,\dots,X_n$，成立矩阵累积量主界：
+> 对任意固定 $d\times d$ 实对称矩阵 $H$，映射 $A \mapsto \operatorname{Tr}\exp(H + \ln A)$ 在对称正定矩阵锥 $\mathbb{S}_{++}^d$ 上是凹函数。由此，对任意有限个相互独立且 $\mathbb{E}\operatorname{Tr} e^{X_k}<\infty$ 的 $d\times d$ 随机对称矩阵 $X_1,\dots,X_n$，成立矩阵累积量主界：
 >
 > $$
 > \mathbb{E}\operatorname{Tr}\exp\!\left(\sum_{k=1}^n X_k\right)
@@ -206,7 +206,7 @@ $$
 
 现令确定性矩阵 $C_n \coloneqq \ln\mathbb{E}[e^{X_n}]$，将 $H_{n-1}+C_n$ 拆为 $H_{n-2}+C_n + X_{n-1}$ 并对 $X_{n-1}$ 重复上述步骤；自 $k=n$ 逆向归纳至 $k=1$，即得 (4.3)。 $\blacksquare$
 
-有了主界 (4.3)，标量 Bernstein 的整套代数论证几乎可直接推广至矩阵算子范数空间（矩阵对数 $\ln$ 的算子单调性保证 $0\prec A\preceq B \implies \ln A\preceq \ln B$，进而 $\operatorname{Tr}\exp$ 保序）。
+有了主界 (4.3)，标量 Bernstein 的整套代数论证几乎可直接推广至矩阵算子范数空间（矩阵对数 $\ln$ 的算子单调性保证 $0\prec A\preceq B \implies \ln A\preceq \ln B$，而特征值的单调性保证 $\operatorname{Tr}\exp$ 保序）。
 
 > [!IMPORTANT] 定理 4.8（矩阵 Bernstein 不等式）
 > 设 $X_1,\dots,X_n\in{\mathbb{R}}^{d\times d}$ 为相互独立的零均值对称随机矩阵，满足一致**算子范数**界 $\|X_k\|_{\mathrm{op}}\le L$，定义矩阵方差统计量
@@ -240,7 +240,7 @@ $$
   \preceq \exp\!\left(\frac{\theta^2}{2(1 - \theta L/3)}\,\mathbb{E}[X_k^2]\right).
 $$
 
-利用矩阵对数与 $\operatorname{Tr}\exp$ 的算子单调性，得
+利用矩阵对数的算子单调性与 $\operatorname{Tr}\exp$ 的保序性，得
 
 $$
 \begin{aligned}
@@ -250,9 +250,9 @@ $$
 \end{aligned}
 $$
 
-选取最优参数 $\theta = \frac{t}{v + Lt/3} \in (0, 3/L)$ 即得 ${\mathbb{P}}(\lambda_{\max}(Z)\ge t) \le d\exp\!\bigl(-\frac{t^2/2}{v+Lt/3}\bigr)$。对 $-Z$ 重复同法并取并界即证 (4.4)。 $\blacksquare$
+取 $\theta = \frac{t}{v + Lt/3} \in (0, 3/L)$ 即得 ${\mathbb{P}}(\lambda_{\max}(Z)\ge t) \le d\exp\!\bigl(-\frac{t^2/2}{v+Lt/3}\bigr)$。对 $-Z$ 重复同法并取并界即证 (4.4)。 $\blacksquare$
 
-对比定理 4.2 与 (4.4) 可见，从标量到矩阵的全部代价仅浓缩为前置维数因子 $d$（等价于在有效偏差中多出一个 $\sqrt{\ln d}$ 因子）以及将标量方差换为矩阵平方和的算子范数 $v$。表 4.1 汇总了本章五类核心集中不等式的适用前提与衰减标度。
+对比定理 4.2 与 (4.4) 可见，从标量到矩阵的全部代价仅浓缩为前置维数因子 $d$（固定置信度下的偏差尺度为 $\sqrt{v\ln(2d)}+L\ln(2d)$）以及将标量方差换为矩阵平方和的算子范数 $v$。表 4.1 汇总了本章五类核心集中不等式的适用前提与衰减标度。
 
 
 
@@ -305,7 +305,7 @@ $$
 
 因 $\varepsilon\in(0,1)$，积分估计给出 $\varepsilon - \ln(1+\varepsilon) = \int_0^\varepsilon \frac{s}{1+s}\,\mathrm{d} s \ge \int_0^\varepsilon \frac{s}{2}\,\mathrm{d} s = \frac{\varepsilon^2}{4}$，故上尾至多为 $e^{-k\varepsilon^2/8}$。
 
-对下尾 ${\mathbb{P}}(Y \le (1-\varepsilon)k)$，对 $-Y$ 应用 Chernoff 界并取 $\lambda = -\frac{\varepsilon}{2(1-\varepsilon)} < 0$：
+对下尾 ${\mathbb{P}}(Y \le (1-\varepsilon)k)$，对 $Y$ 使用负参数 Chernoff 界，取 $\lambda = -\frac{\varepsilon}{2(1-\varepsilon)} < 0$：
 
 $$
 {\mathbb{P}}\bigl(Y \le (1-\varepsilon)k\bigr)
@@ -382,7 +382,7 @@ $$
 > \rho_{\mathrm{sc}}(x) = \frac{1}{2\pi}\sqrt{4 - x^2}\,\mathbf{1}_{[-2,2]}(x).
 > $$
 
-**证明.** 将归一化 $p$ 阶迹展开为完全图 $K_d$ 上全部长度为 $p$ 的有向闭路 $\mathbf{i}=(i_1,i_2,\dots,i_p,i_{p+1}=i_1)$ 的和：
+**证明.** 将归一化 $p$ 阶迹展开为允许自环的完全图上全部长度为 $p$ 的有向闭路 $\mathbf{i}=(i_1,i_2,\dots,i_p,i_{p+1}=i_1)$ 的和：
 
 $$
 \frac{1}{d}\mathbb{E}\operatorname{Tr}(H_d^p)
@@ -423,7 +423,7 @@ $$
 > \mu\bigl((a,b)\bigr) = \lim_{\eta\downarrow 0}\frac{1}{\pi}\int_a^b \operatorname{Im} m_\mu(x + \mathrm{i}\eta)\,\mathrm{d} x,
 > $$
 >
-> 特别地，若极限 $\rho(x) \coloneqq \frac{1}{\pi}\lim_{\eta\downarrow 0}\operatorname{Im} m_\mu(x+\mathrm{i}\eta)$ 存在且连续，则 $\rho$ 即为 $\mu$ 的概率密度；而 $m_\mu(z)$ 在实点 $x_0$ 处的简单极点留数 $-\lim_{\eta\downarrow 0}\mathrm{i}\eta\,m_\mu(x_0+\mathrm{i}\eta)$ 给出原子质量 $\mu(\{x_0\})$。
+> 特别地，若极限 $\rho(x) \coloneqq \frac{1}{\pi}\lim_{\eta\downarrow 0}\operatorname{Im} m_\mu(x+\mathrm{i}\eta)$ 存在且连续，则 $\rho$ 即为 $\mu$ 的概率密度；而原子质量 $\mu(\{x_0\})=-\lim_{\eta\downarrow 0}\mathrm{i}\eta\,m_\mu(x_0+\mathrm{i}\eta)$，若 $x_0$ 为孤立简单极点，该质量即留数的相反数。
 
 借助预解阵的留一法秩一更新与二次型集中，我们直接导出样本协方差矩阵的 Marchenko–Pastur 定律。
 
@@ -461,7 +461,9 @@ $$
   = \frac{1}{n}\operatorname{Tr} R^{(k)}(z) + o_{{\mathbb{P}}}(1).
 $$
 
-又由秩一微扰迹界 $\bigl|\operatorname{Tr} R(z) - \operatorname{Tr} R^{(k)}(z)\bigr| \le \frac{\pi}{\operatorname{Im} z}$（实部与虚部分别受 Cauchy 特征值交错控制），可知 $\frac{1}{n}\operatorname{Tr} R^{(k)}(z) = \frac{d}{n} m_n(z) + O(n^{-1}) \to c\, m(z)$。将其代入 (4.9)，利用求和共 $n$ 项且 $\frac{n}{d}\cdot c = 1$，取 $d,n\to\infty$ 即得极限 Stieltjes 变换 $m(z)$ 满足的自洽二次方程：
+记 $c_n=d/n$、$q_k=x_k^TR^{(k)}(z)x_k/n$。由秩一交错界 $|\operatorname{Tr} R(z)-\operatorname{Tr} R^{(k)}(z)|\le\pi/\operatorname{Im}z$ 和上述二次型的条件方差界 $O_z(1/n)$，得 $\mathbb{E}|q_k-c_n m_n(z)|=O_z(n^{-1/2})$，对 $k$ 一致。更换一列至多改变 $m_n(z)$ 达 $2\pi/(d\operatorname{Im}z)$，故对实虚部分别应用 McDiarmid 不等式与 Borel–Cantelli 引理，得 $m_n(z)-\mathbb{E} m_n(z)\to0$ 几乎必然且在 $L^1$ 中成立。
+
+先令 $z=\mathrm{i}y$，$y>0$，此时 $q_k$ 与 $m_n(z)$ 的实部均非负，映射 $q\mapsto q/(1+q)$ 在该半平面上为 $1$-Lipschitz。故对 (4.9) 取期望，可用 $c_n\mathbb{E} m_n(z)$ 替换各 $q_k$，总误差为 $o(1)$。期望谱测度的一阶矩为 $1$，因而紧。任取弱收敛子列，其极限的 Stieltjes 变换 $m(z)$ 满足下式，且由解析延拓对整个 ${\mathbb{C}}^+$ 成立：
 
 $$
 1 + z m(z) = \frac{m(z)}{1 + c\, m(z)}
@@ -476,14 +478,14 @@ m_{\mathrm{MP},c}(z)
   = \frac{1 - c - z + \sqrt{(z - \lambda_-)(z - \lambda_+)}}{2 c z}.
 $$
 
-当 $z = x + \mathrm{i}\eta$（$\eta\downarrow 0$）落于开区间 $(\lambda_-, \lambda_+)$ 内时，根号解析延拓为 $+\mathrm{i}\sqrt{(\lambda_+ - x)(x - \lambda_-)}$，由 Stieltjes 反演公式 $\frac{1}{\pi}\operatorname{Im} m_{\mathrm{MP},c}(x+\mathrm{i}0^+)$ 立刻得到 (4.8) 中的连续谱密度；而在原点 $z\to 0$ 处，当 $c>1$ 时分子趋于 $2(1-c)$ 产生极点 $-(1-1/c)/z$，对应零点原子质量 $1-1/c$，当 $c\le 1$ 时分子趋零无极点。对 (4.10) 按 $z^{-1}$ 展开 $m(z) = -z^{-1} - m_1 z^{-2} - m_2 z^{-3} - \cdots$ 即得 $m_1=1$ 与 $m_2=1+c$。 $\blacksquare$
+当 $z = x + \mathrm{i}\eta$（$\eta\downarrow 0$）落于开区间 $(\lambda_-, \lambda_+)$ 内时，根号解析延拓为 $+\mathrm{i}\sqrt{(\lambda_+ - x)(x - \lambda_-)}$，由 Stieltjes 反演公式 $\frac{1}{\pi}\operatorname{Im} m_{\mathrm{MP},c}(x+\mathrm{i}0^+)$ 立刻得到 (4.8) 中的连续谱密度；而在原点 $z\to 0$ 处，当 $c>1$ 时分子趋于 $2(1-c)$ 产生极点 $-(1-1/c)/z$，对应零点原子质量 $1-1/c$，当 $c\le 1$ 时分子趋零无极点。分支唯一性保证全部期望谱测度弱收敛。结合前述集中估计，在上半平面可数稠密集上同时取极限，由 Stieltjes 连续性定理得经验谱测度几乎必然弱收敛。对 (4.10) 按 $z^{-1}$ 展开 $m(z) = -z^{-1} - m_1 z^{-2} - m_2 z^{-3} - \cdots$ 即得 $m_1=1$ 与 $m_2=1+c$。 $\blacksquare$
 
 ### 4.3.2 尖峰协方差 BBP 相变与 Tracy–Widom 边缘普适性
 
 经验谱分布的弱收敛只刻画“主体特征值”的宏观分布。在实际高维主成分分析（PCA）中，真实协方差矩阵往往是各向同性噪声叠加低秩信号（称为**尖峰协方差模型**，spiked covariance model）。此时单个极大特征值与对应特征向量会在临界信噪比处发生尖锐相变。
 
 > [!IMPORTANT] 定理 4.16（Baik–Ben Arous–Péché（BBP）尖峰协方差相变）
-> 设 $X = \Sigma^{1/2} Z \in {\mathbb{R}}^{d\times n}$，其中 $Z$ 的元素独立同分布、均值 $0$、方差 $1$ 且四阶矩有限，真实协方差为带秩一尖峰的 $\Sigma = I_d + \theta v v^T$（$\|v\|_2 = 1$，$\theta > 0$，总体最大特征值为 $\ell_1 = 1 + \theta$）。记样本协方差 $S_n \coloneqq \frac{1}{n} X X^T$，其最大特征值与对应单位特征向量为 $(\lambda_1(S_n), \widehat{v}_1)$。当 $d,n\to\infty$ 且纵横比 $d/n \to c\in(0,\infty)$ 时，以临界值 $\theta_c \coloneqq \sqrt{c}$（等价于 $\ell_1 > 1 + \sqrt{c}$）为界，呈现如下二相结构：
+> 设 $X = \Sigma^{1/2} Z \in {\mathbb{R}}^{d\times n}$，其中 $Z$ 的元素独立同分布、均值 $0$、方差 $1$ 且四阶矩有限，真实协方差为带秩一尖峰的 $\Sigma = I_d + \theta v v^T$（$\|v\|_2 = 1$，$\theta > 0$，总体最大特征值为 $\ell_1 = 1 + \theta$）。记样本协方差 $S_n \coloneqq \frac{1}{n} X X^T$，其最大特征值与对应单位特征向量为 $(\lambda_1(S_n), \widehat{v}_1)$。当 $d,n\to\infty$ 且纵横比 $d/n \to c\in(0,\infty)$ 时，以临界值 $\theta_c \coloneqq \sqrt{c}$（对应 $\ell_1 = 1 + \sqrt{c}$）为界，呈现如下二相结构：
 >
 > 1. **亚临界相（$0 < \theta \le \sqrt{c}$）**：尖峰被高维噪声淹没，最大样本特征值紧贴 MP 谱右端，且样本主成分与真实信号渐近正交：
 >
@@ -513,7 +515,7 @@ $$
 \end{aligned}
 $$
 
-于是离群特征值 $\lambda > \lambda_+$ 精确满足主方程 $1 + \frac{\lambda\theta}{1+\theta}\,v^T R_0(\lambda) v = 0$。由各向同性局部律，$v^T R_0(z) v \to m_{\mathrm{MP},c}(z)$（对 $z\in{\mathbb{C}}\setminus[\lambda_-,\lambda_+]$ 几乎必然一致收敛）。因此极限离群值 $\lambda > \lambda_+$ 满足
+于是离群特征值 $\lambda > \lambda_+$ 精确满足主方程 $1 + \frac{\lambda\theta}{1+\theta}\,v^T R_0(\lambda) v = 0$。由各向同性局部律，$v^T R_0(z) v \to m_{\mathrm{MP},c}(z)$（在 ${\mathbb{C}}^+$ 的紧子集上几乎必然一致收敛；结合无尖峰最大特征值几乎必然趋于 $\lambda_+$，这一收敛也适用于 $(\lambda_+,\infty)$ 中的紧区间）。因此极限离群值 $\lambda > \lambda_+$ 满足
 
 $$
 \lambda\, m_{\mathrm{MP},c}(\lambda) = -\frac{1 + \theta}{\theta} = -\!\left(1 + \frac{1}{\theta}\right). \tag{4.12}
@@ -544,7 +546,7 @@ $$
   = \frac{1 - c/\theta^2}{1 + c/\theta},
 $$
 
-即证 (4.11)。当 $\theta \le \sqrt{c}$ 时，谱外无解，最大特征值受连续谱边缘约束趋于 $\lambda_+$，且主特征向量权重分散至整个噪声子空间，故对齐度趋于 $0$。 $\blacksquare$
+即证 (4.11)。当 $\theta \le \sqrt{c}$ 时，极限主方程在右端点以外无解。由 $\lambda_1(S_0)\le\lambda_1(S_n)\le(1+\theta)\lambda_1(S_0)$ 及上述紧区间收敛，得 $\lambda_1(S_n)\to\lambda_+$。沿 $v$ 的谱测度 $\sum_j|\langle\widehat v_j,v\rangle|^2\delta_{\lambda_j(S_n)}$ 的极限变换为 $m(z)/(1+\theta+z\theta m(z))$，在 $\lambda_+$ 处至多有平方根型奇性（临界时分母按平方根趋零），故该点无原子。令包含最大特征值的闭邻域收缩到 $\lambda_+$，可知对齐度趋于 $0$。 $\blacksquare$
 
 当没有超临界尖峰时，最大特征值虽收敛至确定性边缘（Wigner 阵为 $2$，样本协方差阵为 $\lambda_+$），其涨落尺度和极限分布却迥异于经典中心极限定理的 $d^{-1/2}$ 高斯涨落。
 
@@ -558,7 +560,7 @@ $$
 > $$
 >
 >
-> 1. **Wigner 矩阵边缘普适性**：设归一化 Wigner 阵 $H_d = W_d/\sqrt{d}$ 的独立矩阵元满足均值 $0$、非对角方差 $1$ 与亚指数尾条件（$\beta=1$ 为实对称阵，$\beta=2$ 为复 Hermitian 阵，其中非对角实虚部方差各为 $1/2$）。则最大特征值以异常标度 $d^{-2/3}$ 涨落并依分布收敛至 $\mathrm{TW}_\beta$：
+> 1. **Wigner 矩阵边缘普适性**：设归一化 Wigner 阵 $H_d = W_d/\sqrt{d}$ 的独立矩阵元满足均值 $0$、非对角方差 $1$ 与亚指数尾条件（$\beta=1$ 为实对称阵，$\beta=2$ 为复 Hermitian 阵，其中非对角实虚部不相关且方差各为 $1/2$）。则最大特征值以异常标度 $d^{-2/3}$ 涨落并依分布收敛至 $\mathrm{TW}_\beta$：
 >
 > $$
 > d^{2/3}\bigl(\lambda_{\max}(H_d) - 2\bigr) \xrightarrow{d} \mathrm{TW}_\beta. \tag{4.13}
@@ -788,7 +790,7 @@ MatBern t=0.65: emp=0.0000 bd=0.1663 max=0.471
 
 1. **4.1** **[基础]**  设 $X_1,\dots,X_{1000}$ 独立同分布于 $\mathrm{Bernoulli}(0.01)$，总次数 $S=\sum_{i=1}^{1000} X_i$ 的均值为 $10$、方差为 $9.9$。分别用 Hoeffding 不等式 (4.1) 与 Bernstein 不等式 (4.2) 计算单侧偏差概率 ${\mathbb{P}}(S - 10 \ge 15)$ 的上界，并定量解释小方差情形下 Bernstein 界为何比 Hoeffding 界锐利数个数量级。
 2. **4.2** **[基础]**  对 $d$ 维立方体 $Q_d=[-1,1]^d$ 与随机向量 $U\sim\mathrm{Unif}(Q_d)$：（a）利用精确体积公式与 Stirling 近似 $\Gamma(k+1)\sim\sqrt{2\pi k}(k/e)^k$ 验证当 $d=2m$ 为偶数时 $\mathrm{Vol}(B_2^d)/\mathrm{Vol}(Q_d) \sim (\pi d)^{-1/2}(\frac{\pi e}{2d})^{d/2}$；（b）证明对任意 $\varepsilon\in(0,1)$，${\mathbb{P}}\bigl(\bigl|\frac{1}{d}\|U\|_2^2 - \frac{1}{3}\bigr| \ge \varepsilon\bigr) \le 2 e^{-2 d\varepsilon^2}$ 且 ${\mathbb{P}}(\max_{1\le i\le d}|U_i| \le 1 - \frac{\ln d}{d}) \le d^{-1}$。
-3. **4.3** **[进阶]**  （a）解释为何任意降维线性映射 $G:{\mathbb{R}}^d\to{\mathbb{R}}^k$（$k<d$）都不可能同时保持 ${\mathbb{R}}^d$ 中*所有*向量的长度；（b）利用定理 4.21 的 $\varepsilon$-网结论与定理 4.9 的单向量保距界，证明对任意固定的 $r$ 维线性子空间 $V\subseteq{\mathbb{R}}^d$，只要高斯投影维数 $k = O\bigl(\varepsilon^{-2}(r + \ln(1/\delta))\bigr)$，便以至少 $1-\delta$ 的概率同时对*所有* $v\in V$ 成立 $(1-\varepsilon)\|v\|_2^2 \le \|Gv\|_2^2 \le (1+\varepsilon)\|v\|_2^2$（子空间嵌入）。
+3. **4.3** **[进阶]**  （a）解释为何任意降维线性映射 $G:{\mathbb{R}}^d\to{\mathbb{R}}^k$（$k<d$）都不可能同时保持 ${\mathbb{R}}^d$ 中*所有*向量的长度；（b）利用定理 4.21 的 $\varepsilon$-网结论与定理 4.9 的单向量保距界，证明对任意固定的 $r$ 维线性子空间 $V\subseteq{\mathbb{R}}^d$，只要高斯投影维数 $k \ge C\varepsilon^{-2}(r + \ln(1/\delta))$（$C$ 为充分大的绝对常数），便以至少 $1-\delta$ 的概率同时对*所有* $v\in V$ 成立 $(1-\varepsilon)\|v\|_2^2 \le \|Gv\|_2^2 \le (1+\varepsilon)\|v\|_2^2$（子空间嵌入）。
 4. **4.4** **[进阶]**  结合命题 4.10 的单桶 Count-Sketch 碰撞方差 $\operatorname{Var}(\widehat{x}_i)=R^2/b$，其中 $R^2 \coloneqq \sum_{j\neq i} x_j^2$：（a）对任意 $R\ge 0$，证明单张草图表满足 ${\mathbb{P}}(|\widehat{x}_i - x_i| > 2R/\sqrt{b}) \le \frac{1}{4}$，并说明当 $R>0$ 时由 Chebyshev 不等式同样成立非严格界 ${\mathbb{P}}(|\widehat{x}_i - x_i| \ge 2R/\sqrt{b}) \le \frac{1}{4}$；（b）独立构造 $m=5$ 张草图并取中位数 $\widetilde{x}_i = \mathrm{median}(\widehat{x}_i^{(1)},\dots,\widehat{x}_i^{(5)})$，严格证明事件包含关系并计算失败概率 ${\mathbb{P}}(|\widetilde{x}_i - x_i| > 2R/\sqrt{b})$ 的上界 $\frac{53}{512}$；（c）对一般正整数 $m$，用 Hoeffding 界证明取 $m = O(\ln(1/\delta))$ 即可将失败概率压至 $\delta$ 以下。
 5. **4.5** **[挑战]**  设 $X\in{\mathbb{R}}^{d\times n}$ 的元素独立同分布于 $\mathcal{N}(0,1)$，样本协方差矩阵为 $S = \frac{1}{n} X X^T$。直接展开迹 $\operatorname{Tr}(S^2)$ 并精确计算有限样本期望归一化二阶谱矩
 
@@ -797,4 +799,4 @@ $$
 $$
 
   指出其与定理 4.15 渐近极限 $1+c$（$c=d/n$）相差的精确 $O(1/n)$ 有限样本修正项。
-6. **4.6** **[编程]**  编写自包含 Python 程序复现尖峰协方差矩阵 $\Sigma = I_d + \theta e_1 e_1^T$ 上的 BBP 相变（取 $d=200, n=800$，故 $c=0.25$，临界阈值 $\theta_c = \sqrt{c} = 0.5$，MP 连续谱右端点 $\lambda_+ = 2.25$）：对亚临界 $\theta=0.2$ 与超临界 $\theta=2.0$ 分别抽样计算样本协方差特征值，输出最大特征值 $\lambda_1$ 与理论 BBP 极限 $(1+\theta)(1+c/\theta)$、前 $1$ 阶主成分与真尖峰方向 $e_1$ 的余弦平方 $|\langle \widehat{v}_1, e_1\rangle|^2$（理论值 $\frac{1-c/\theta^2}{1+c/\theta}$），并检验主体特征值（除去最大者）的直方图仍与 MP 密度吻合。
+6. **4.6** **[编程]**  编写自包含 Python 程序复现尖峰协方差矩阵 $\Sigma = I_d + \theta e_1 e_1^T$ 上的 BBP 相变（取 $d=200, n=800$，故 $c=0.25$，临界阈值 $\theta_c = \sqrt{c} = 0.5$，MP 连续谱右端点 $\lambda_+ = 2.25$）：对亚临界 $\theta=0.2$ 与超临界 $\theta=2.0$ 分别抽样计算样本协方差特征值，输出最大特征值 $\lambda_1$ 及第一主成分与真尖峰方向 $e_1$ 的余弦平方 $|\langle \widehat{v}_1, e_1\rangle|^2$，将二者与各自的理论极限比较（亚临界为 $\lambda_+$ 与 $0$，超临界见 (4.11)），并检验主体特征值（除去最大者）的直方图仍与 MP 密度吻合。

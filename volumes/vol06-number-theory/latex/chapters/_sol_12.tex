@@ -24,11 +24,11 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-2}]
-对充分大的 $x$，令 $\mathcal{A} \coloneqq \{n(n + 2) : x \le n \le 2x\}$（规模 $X = x + O(1)$），$\mathcal{P}$ 为全体素数，并取筛参数 $z = D \coloneqq x^{1/4}$。因对一切 $n \in [x, 2x]$ 均有 $n \ge x > D$，若 $n$ 与 $n + 2$ 同时为素数，必有 $\gcd(n(n + 2), P(D)) = 1$，从而
+对充分大的 $x$，令 $\mathcal{A} \coloneqq \{n(n + 2) : x \le n \le 2x\}$（规模 $X = x + O(1)$），$\mathcal{P}$ 为全体素数，并取筛参数 $D\coloneqq x^{1/4},\ z=\lfloor D\rfloor+1$。因对一切 $n \in [x, 2x]$ 均有 $n \ge x > D$，若 $n$ 与 $n + 2$ 同时为素数，必有 $\gcd(n(n + 2), P(z)) = 1$，从而
 \[
-  \pi_2(2x) - \pi_2(x) \;\le\; S(\mathcal{A}, \mathcal{P}, D).
+  \pi_2(2x) - \pi_2(x) \;\le\; S(\mathcal{A}, \mathcal{P}, z).
 \]
-对每个无平方因子正整数 $d \mid P(D)$，同余方程 $n(n + 2) \equiv 0 \pmod p$ 当 $p = 2$ 时恰有 $\omega(2) = 1$ 个解，当奇素数 $p \ge 3$ 时恰有 $\omega(p) = 2$ 个解（$n \equiv 0, -2 \pmod p$）。由中国剩余定理，置 $\omega(d) \coloneqq \prod_{p \mid d} \omega(p)$，则在长度约 $x$ 的区间上恰有
+对每个无平方因子正整数 $d \mid P(z)$，同余方程 $n(n + 2) \equiv 0 \pmod p$ 当 $p = 2$ 时恰有 $\omega(2) = 1$ 个解，当奇素数 $p \ge 3$ 时恰有 $\omega(p) = 2$ 个解（$n \equiv 0, -2 \pmod p$）。由中国剩余定理，置 $\omega(d) \coloneqq \prod_{p \mid d} \omega(p)$，则在长度约 $x$ 的区间上恰有
 \[
   |\mathcal{A}_d| = x\, g(d) + r_d, \qquad
   g(d) = \frac{\omega(d)}{d}, \qquad
@@ -36,7 +36,7 @@
 \]
 调用 Selberg $\Lambda^2$-上界筛（定理~\ref{thm:ch12-selberg}），有
 \[
-  S(\mathcal{A}, \mathcal{P}, D)
+  S(\mathcal{A}, \mathcal{P}, z)
   \;\le\; \frac{x}{G(D)} + \sum_{d_1, d_2 \le D} |\lambda_{d_1}\lambda_{d_2}|\,|r_{[d_1, d_2]}|,
 \]
 其中 $G(D) = \sum_{m \le D} \mu^2(m) h(m)$，而乘性函数 $h$ 在素数处取值为
@@ -73,7 +73,7 @@
 \[
   \sum_{d_1, d_2 \le D} |\lambda_{d_1}\lambda_{d_2}|\,|r_{[d_1, d_2]}|
   \le \Bigl(\sum_{d \le D} \tau(d)\Bigr)^2
-  \ll (D \ln D)^2 = x^{1/2}(\ln x)^2 = o\!\Bigl(\frac{x}{(\ln x)^2}\Bigr).
+  \ll (D \ln D)^2 \asymp x^{1/2}(\ln x)^2 = o\!\Bigl(\frac{x}{(\ln x)^2}\Bigr).
 \]
 合并主项与余项即证 $\pi_2(2x) - \pi_2(x) \ll \frac{x}{(\ln x)^2}$。
 \end{solution}
@@ -187,7 +187,7 @@
 \]
 对于全体 Farey 分数 $a/q$（$1 \le q \le Q,\, 1 \le a \le q,\, \gcd(a, q) = 1$），任意两个相异既约分数满足 $|a/q - a'/q'| = \frac{|aq' - a'q|}{q q'} \ge \frac{1}{q q'} \ge Q^{-2}$（同样对模 $1$ 距离成立），故可取 $\delta = Q^{-2}$，立得 $\bigl(\pi(N - 1) + Q^2\bigr)\sum |a_n|^2 \le (\pi N + Q^2)\sum |a_n|^2$。
 
-\textbf{关于常数 $\pi$ 的优化}：Gallagher 证明逐点用绝对值放大了导数项 $2\pi(n - c)$ 且未利用全局频谱相位相消，故在 $N$ 项前引入因子 $\pi$；定理~\ref{thm:ch12-analytic-large-sieve} 通过对偶与 Beurling--Selberg 带限极值函数（在 $[-L, L]$ 外缓慢衰减但 Fourier 变换严格截断于 $[-\delta, \delta]$），避免了局部求导引入的因子 $\pi$，从而将上界常数精准改善至最优值 $N - 1 + Q^2$。
+\textbf{关于常数 $\pi$ 的优化}：Gallagher 证明逐点用绝对值放大了导数项 $2\pi(n - c)$ 且未利用全局频谱相位相消，故在 $N$ 项前引入因子 $\pi$；定理~\ref{thm:ch12-analytic-large-sieve} 通过对偶与 Beurling--Selberg 带限极值函数（在 $[-L, L]$ 外缓慢衰减但 Fourier 变换严格截断于 $[-\delta, \delta]$），避免了局部求导引入的因子 $\pi$，从而将上界常数改善至 $N - 1 + Q^2$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-5}]
@@ -354,7 +354,7 @@ for deg in (3, 4, 5):
     print(f"Full sym deg<={deg} ({nb:2d} basis): M5 >= {val:.6f}")
     assert val > prev
     prev = val
-assert M5_gpy < M5_bessel < 2.0 < prev and prev > 2.006
+assert abs(M5_gpy - M5_bessel) < 1e-8 and M5_bessel < 2.0 < prev and prev > 2.006
 \end{pythoncode}
-\textbf{结果说明}：一维 GPY 基的极大权重比严格收敛于 Bessel 理论上限 $4\cdot 5\cdot 4 / j_{3, 1}^2 \approx 1.965290 < 2$，在 Elliott--Halberstam 猜想（$\theta = 1$）下依然无法以 $k = 5$ 证明有界间隔；改用多维对称单项式基后，仅取总次数 $\le 3$（$7$ 个基函数）即给出 $M_5 \ge 2.002887 > 2$，推进至总次数 $\le 5$（$19$ 个基函数）则达到 $M_5 \ge 2.006794 > 2$，直接推出条件有界间隔 $\liminf(p_{n+1} - p_n) \le H(5) = 12$。
+\textbf{结果说明}：一维 GPY 基的极大权重比严格收敛于 Bessel 理论上限 $4\cdot 5\cdot 4 / j_{3, 1}^2 \approx 1.965290 < 2$，在 Elliott--Halberstam 猜想（$\theta\to1^-$）下依然无法以 $k = 5$ 证明有界间隔；改用多维对称单项式基后，仅取总次数 $\le 3$（$7$ 个基函数）即给出 $M_5 \ge 2.002887 > 2$，推进至总次数 $\le 5$（$19$ 个基函数）则达到 $M_5 \ge 2.006794 > 2$，直接推出条件有界间隔 $\liminf(p_{n+1} - p_n) \le H(5) = 12$。
 \end{solution}

@@ -122,7 +122,7 @@
 \end{enumerate}
 从而对一切 $k\ge 1$ 有 $\E[(I_n)_k]\to e^{-kc}$，即 $\mathrm{Poisson}(e^{-c})$ 的全部阶乘矩，故 $I_n\xrightarrow{d}\mathrm{Poisson}(e^{-c})$。
 
-(b) \textbf{排除非孤立真连通分量}：令 $K_0\coloneqq 20$，分直径两区讨论。
+(b) \textbf{控制非孤立分量的个数}：令 $K_0\coloneqq 40$，分直径两区讨论。
 \begin{enumerate}
   \item \textbf{小直径分量}（$|C|\ge 2$ 且 $d\coloneqq\diam(C)\le K_0 r_n$）：取实现直径的两点 $x_a,x_b\in C$（$d(x_a,x_b)=d$），建立局域直角坐标使 $x_a=(0,0)$、$x_b=(d,0)$。所有 $x\in C$ 必满足 $x\in B(x_a,d)\cap B(x_b,d)\subset [0,d]\times\R$（否则距另一端点超 $d$），且所有 $x'\in\mathcal{X}_n\setminus C$ 落在 $B(x_a,r_n)\cup B(x_b,r_n)$ 之外。
   \begin{itemize}[leftmargin=1.4em]
@@ -138,7 +138,9 @@
       = O\bigl(n^{-\eta}(\ln n)^2\bigr) \to 0.
     \]
   \end{itemize}
-  \item \textbf{大直径分离分量}：若图不连通、无孤立点且无小直径分量，则存在两个分量 $C_1,C_2$ 满足 $\diam(C_1),\diam(C_2)>K_0 r_n$。将 $\T^2$ 剖分为 $M_n\times M_n$ 网格，边长 $a_n = 1/M_n \le r_n/7$（$M_n = \lceil 7/r_n\rceil$）。令 $U^*$ 为与连通开集 $D^\circ \coloneqq \bigcup_{x\in C_1} B^\circ(x,\frac{2}{3}r_n)$ 相交的网格集合，则 $U^*$ 是 $4$-连通网格集。对任意与 $U^*$ 四邻接的外边界网格 $q\in\partial_4 U^*$，其内任一点距某 $x\in C_1$ 的距离严格小于 $\frac{2}{3}r_n+\sqrt{5}a_n < 0.99 r_n < r_n$，故 $q$ 既不含 $C_2$（乃至 $\mathcal{X}_n\setminus C_1$）也不含 $C_1$——全部 $q\in\partial_4 U^*$ 皆为空格。取含 $C_2$ 所在连通补域的最小分离边界，其必含一个 $8$-连通空格集 $\Gamma_0\subseteq\partial_4 U^*$：若 $\Gamma_0$ 绕环面不可缩，则 $|\Gamma_0|\ge M_n$；若可缩，因内外两侧分量直径均超过 $20r_n$，其周长满足 $|\Gamma_0| \ge \frac{2\cdot 20 r_n}{\sqrt{2}\,a_n} \ge 190$。每个大小为 $L$ 的 $8$-连通网格集至多有 $M_n^2\cdot 64^L$ 种（由生成树深度优先遍历界定），且全空概率 $\le e^{-L n a_n^2}$（$n a_n^2\sim \frac{\ln n}{49\pi}$）。故出现大直径分离的概率至多为
+  \item \textbf{大直径分量的唯一性}。设 $C_1,C_2$ 是两个直径均超过 $40r_n$ 的不同分量。将环面等分为 $M_n\times M_n$ 个方格，$M_n=\lceil 7/r_n\rceil$，边长 $a_n=1/M_n$。取与 $\bigcup_{x\in C_1} B^\circ(x,3r_n/5)$ 相交的所有闭格之并 $U$。与 $U$ 共边的外格中每一点距 $C_1$ 不超过 $3r_n/5+\sqrt5 a_n<r_n$，故这些外格全空。用最短线段连接各分量的相邻顶点。$C_1$ 的折线图位于 $U$ 内部，而 $C_2$ 的每条边距 $C_1$ 至少 $\sqrt3 r_n/2$（边长至多 $r_n$，两端距 $C_1$ 均大于 $r_n$），故整条边都在 $U$ 外，因为 $3r_n/5+\sqrt2 a_n<\sqrt3 r_n/2$。
+
+  沿 $U$ 的边界追踪闭曲线，在格点处略作圆滑以分开相触的边界，保持两幅折线图分居内外。每条曲线沿途的外格构成 $8$-连通空格集。若有不可缩曲线，沿途至少经过 $M_n$ 个格。否则各曲线均围成圆盘，最外层圆盘之外连通，故至少一个圆盘包含一幅折线图。将此圆盘提升到平面，边界直径至少为所含折线图的直径，超过 $40r_n$。由于圆滑幅度可任意小，沿途外格数 $L$ 必满足 $\sqrt2 a_n L\ge 40r_n$（若格子在提升后重复投影，则已有 $L\ge M_n$）。两种情形在 $n$ 充分大时均有 $L\ge190$。由生成树深度优先遍历计数，大小为 $L$ 的 $8$-连通格集至多有 $M_n^2 64^L$ 个，每集全空的概率至多为 $e^{-Ln a_n^2}$，其中 $n a_n^2=(\ln n+c)/(49\pi)+o(1)$。故大直径分量不唯一的概率至多为
   \[
     \sum_{L\ge 190} M_n^2\bigl(64 e^{-n a_n^2}\bigr)^L
     = O\!\left(n^{1 - 190/(49\pi)}\right) \to 0
@@ -149,7 +151,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch10-6}]
-对按 $1/\sqrt{n}$ 缩放的 $n\times n$ 复 Ginibre 矩阵（$n=100$），截断 Bargmann--Fock 核给出归一化一点密度 $\frac{1}{n}\widetilde{\rho}_n(w) = \frac{1}{\pi}e^{-n|w|^2}\sum_{j=0}^{n-1}\frac{(n|w|^2)^j}{j!}$。内部 $|w|<1$ 趋于圆盘定律常数 $1/\pi\approx 0.3183$，边界 $|w|\approx 1$ 处按 $\frac{1}{2\pi}\operatorname{erfc}(\sqrt{2n}(r-1))$ 过渡，而微观间距 $s=\sqrt{n}|w_i-w_j|$ 的对相关函数满足 $g(s)=1-e^{-s^2}$。自包含验证程序如下：
+对按 $1/\sqrt{n}$ 缩放的 $n\times n$ 复 Ginibre 矩阵（$n=100$），截断 Bargmann--Fock 核给出归一化一点密度 $\frac{1}{n}\widetilde{\rho}_n(w) = \frac{1}{\pi}e^{-n|w|^2}\sum_{j=0}^{n-1}\frac{(n|w|^2)^j}{j!}$。内部 $|w|<1$ 趋于圆盘定律常数 $1/\pi\approx 0.3183$，边界 $|w|\approx 1$ 处按 $\frac{1}{2\pi}\operatorname{erfc}(\sqrt{2n}(r-1))$ 过渡，而微观间距 $s=\sqrt{n}|w_i-w_j|$ 在体域的极限对相关函数为 $g(s)=1-e^{-s^2}$。自包含验证程序如下：
 
 \begin{pythoncode}
 import numpy as np

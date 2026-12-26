@@ -51,7 +51,7 @@
   \]
   取迹得 $\Tr((g_0^{-1}\dd g_0)^3) = 12\,\mathrm{vol}_{S^3}$ 在整个 $S^3$ 上逐点成立（因 $\mathrm{vol}_{S^3}$ 与 $\Tr((g_0^{-1}\dd g_0)^3)$ 皆左不变）。而 $\Vol(S^3) = \int_0^\pi \sin^2\psi\,\dd\psi \int_0^\pi \sin\vartheta\,\dd\vartheta \int_0^{2\pi}\dd\varphi = \frac{\pi}{2}\cdot 2\cdot 2\pi = 2\pi^2$，从而
   \[ \int_{S^3} \Tr\!\left((g_0^{-1}\dd g_0)^3\right) = 12 \cdot 2\pi^2 = 24\pi^2. \]
-  对一般闭定向 $3$-流形 $M$ 与光滑映射 $g : M \to \SU(N)$，Stokes 定理消去边界全微分项，且 $\deg(g) = \frac{1}{24\pi^2}\int_M \Tr((g^{-1}\dd g)^3) \in \Z$（通过 $\pi_3(\SU(2)) \xrightarrow{\sim} \pi_3(\SU(N)) \cong \Z$ 取遍一切整数），故
+  对一般闭定向 $3$-流形 $M$ 与光滑映射 $g : M \to \SU(N)$，Stokes 定理消去边界全微分项，且 $\deg(g) = \frac{1}{24\pi^2}\int_M \Tr((g^{-1}\dd g)^3) \in \Z$。事实上，标准嵌入 $\SU(2)\hookrightarrow\SU(N)$ 在 $\pi_3$ 上诱导同构，两群又均为 $2$-连通，故由 Hurewicz 定理，上述归一化闭形式在 $H_3(\SU(N);\Z)$ 的生成元上积分为 $1$。将 $M$ 中一个闭球的边界及其外部压成一点，再复合 $S^3$ 上任意度的自映射和标准嵌入并作光滑逼近，即可取遍一切整数，故
   \[
     S_{\mathrm{CS}}(A^g) - S_{\mathrm{CS}}(A)
     = -\frac{k}{12\pi}\int_M \Tr\!\left((g^{-1}\dd g)^3\right) = -2\pi k \cdot \deg(g).
@@ -140,25 +140,25 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-5}]
-  \textbf{(1) 一维配边假说的严格证明}：在 $\mathbf{Bord}_1^{\mathrm{or}}$ 中，对象是带符号有限点集（由正点 $\mathrm{pt}_+$ 与负点 $\mathrm{pt}_-$ 经 $\sqcup$ 生成），态射是紧致定向带边 $1$-流形（定向区间与定向圆周的不相交并）的边界相对微分同胚类。所有连通 $1$-配边仅由恒等区间 $\id_{\mathrm{pt}_\pm}$、对称辫、弯曲区间 $\operatorname{coev} : \varnothing \to \mathrm{pt}_+ \sqcup \mathrm{pt}_-$ 与 $\ev : \mathrm{pt}_- \sqcup \mathrm{pt}_+ \to \varnothing$ 及闭圆周 $S^1 = \ev \circ \beta \circ \operatorname{coev}$ 生成，完备关系仅为两条蛇形三角恒等式。
+  \textbf{(1) 一维配边假说的严格证明}：在 $\mathbf{Bord}_1^{\mathrm{or}}$ 中，对象是带符号有限点集（由正点 $\mathrm{pt}_+$ 与负点 $\mathrm{pt}_-$ 经 $\sqcup$ 生成），态射是紧致定向带边 $1$-流形（定向区间与定向圆周的不相交并）的边界相对微分同胚类。所有连通 $1$-配边仅由恒等区间 $\id_{\mathrm{pt}_\pm}$、对称辫、弯曲区间 $\operatorname{coev} : \varnothing \to \mathrm{pt}_+ \sqcup \mathrm{pt}_-$ 与 $\ev : \mathrm{pt}_- \sqcup \mathrm{pt}_+ \to \varnothing$ 及闭圆周 $S^1 = \ev \circ \beta \circ \operatorname{coev}$ 生成，除对称幺半公理外只需两条蛇形三角恒等式。事实上，每个复合图均由若干路径和闭圈组成。沿每条路径用蛇形恒等式消去相邻的弯折，沿每个闭圈消至只剩一对弯折，再用对称性整理各分支次序。所得图仅由带号端点的配对和闭圈数决定，这正是定向一维配边的分类数据。
 
   设 $Z : \mathbf{Bord}_1^{\mathrm{or}} \to \Vect_k$ 为 1D TQFT，则由命题~\ref{prop:ch18-finiteness}(1) 与 (4)，$U \coloneqq Z(\mathrm{pt}_+)$ 为有限维向量空间，$Z(\mathrm{pt}_-) \cong U^*$，且任意对称幺半自然变换 $\Phi : Z \Rightarrow Z'$ 的分量 $\Phi_{\mathrm{pt}_+} : Z(\mathrm{pt}_+) \to Z'(\mathrm{pt}_+)$ 是线性同构，由此定义求值函子 $\mathrm{Ev}_+ : \Fun^{\otimes,\mathrm{sym}}(\mathbf{Bord}_1^{\mathrm{or}}, \Vect_k) \to (\FdVect_k)^\sim$。
   \begin{itemize}[leftmargin=1.6em]
     \item \textbf{本质满性}：任取有限维 $k$-向量空间 $U \in \FdVect_k$，规定 $Z_U(\mathrm{pt}_+) \coloneqq U$、$Z_U(\mathrm{pt}_-) \coloneqq U^*$，置 $Z_U(\ev)(f \otimes u) \coloneqq f(u)$ 与 $Z_U(\operatorname{coev})(1) \coloneqq \sum_{i=1}^d e_i \otimes e^i$（$\{e_i\}, \{e^i\}$ 为互对偶基，与基选择无关）。直接核验两条蛇形恒等式皆成立，从而由 $\mathbf{Bord}_1^{\mathrm{or}}$ 的生成元与关系泛性质唯一延拓为对称幺半函子 $Z_U$，满足 $\mathrm{Ev}_+(Z_U) = U$。
-    \item \textbf{全忠实性}：设 $\Phi, \Psi : Z \Rightarrow Z'$ 为对称幺半自然变换。因自然性要求 $\Phi_{\mathrm{pt}_-}$ 为对偶逆映射 $(\Phi_{\mathrm{pt}_+}^{-1})^*$（利用 $\Phi$ 保 $\ev$ 与 $\operatorname{coev}$），且幺半性决定 $\Phi$ 在一切对象 $\mathrm{pt}_+^{\sqcup p} \sqcup \mathrm{pt}_-^{\sqcup q}$ 上的值，故 $\Phi$ 由 $\Phi_{\mathrm{pt}_+}$ 唯一确定（忠实性）。反之，对任意线性同构 $\alpha : Z(\mathrm{pt}_+) \xrightarrow{\sim} Z'(\mathrm{pt}_+)$，置 $\Phi_{\mathrm{pt}_+} \coloneqq \alpha$、$\Phi_{\mathrm{pt}_-} \coloneqq (\alpha^{-1})^*$（在典范同构 $Z(\mathrm{pt}_-) \cong Z(\mathrm{pt}_+)^*$ 下）并按张量积延拓；因 $(\alpha^{-1})^* \otimes \alpha$ 保持典范配对 $\ev$ 与余配对 $\operatorname{coev}$，$\Phi$ 与 $\mathbf{Bord}_1^{\mathrm{or}}$ 的全部生成态射交换，故为合法对称幺半自然同构（满性）。
+    \item \textbf{全忠实性}：设 $\Phi, \Psi : Z \Rightarrow Z'$ 为对称幺半自然变换。因自然性要求 $\Phi_{\mathrm{pt}_-}$ 为对偶逆映射 $(\Phi_{\mathrm{pt}_+}^{-1})^*$（利用 $\Phi$ 保 $\ev$ 与 $\operatorname{coev}$），且幺半性决定 $\Phi$ 在一切对象 $\mathrm{pt}_+^{\sqcup p} \sqcup \mathrm{pt}_-^{\sqcup q}$ 上的值，故 $\Phi$ 由 $\Phi_{\mathrm{pt}_+}$ 唯一确定（忠实性）。反之，对任意线性同构 $\alpha : Z(\mathrm{pt}_+) \xrightarrow{\sim} Z'(\mathrm{pt}_+)$，置 $\Phi_{\mathrm{pt}_+} \coloneqq \alpha$、$\Phi_{\mathrm{pt}_-} \coloneqq (\alpha^{-1})^*$（在典范同构 $Z(\mathrm{pt}_-) \cong Z(\mathrm{pt}_+)^*$ 下）并按张量积延拓；因 $(\alpha^{-1})^* \otimes \alpha$ 保持配对 $\ev$，而 $\alpha\otimes(\alpha^{-1})^*$ 保持余配对 $\operatorname{coev}$，$\Phi$ 与 $\mathbf{Bord}_1^{\mathrm{or}}$ 的全部生成态射交换，故为合法对称幺半自然同构（满性）。
   \end{itemize}
   综上，$\mathrm{Ev}_+$ 构成群胚等价 $\Fun^{\otimes,\mathrm{sym}}(\mathbf{Bord}_1^{\mathrm{or}}, \Vect_k) \simeq (\FdVect_k)^\sim$。
 
   \textbf{(2) 2D 扩展 TQFT 与半单性约束}：在 Morita $2$-范畴 $\mathbf{Alg}_\C$ 中，每个结合代数 $B$ 的 $1$-对偶均为反代数 $B^{\mathrm{op}}$，其 $1$-态射 $\ev_B = {}_{B^{\mathrm{op}}\otimes B} B_\C$（将 $B$ 视为左 $B^e \coloneqq B \otimes_\C B^{\mathrm{op}}$-模）与 $\operatorname{coev}_B = {}_\C B_{B \otimes B^{\mathrm{op}}}$ 组成 $1$-对偶数据。依定义~\ref{def:ch18-fully-dualizable}，$B$ 为 $2$-全可对偶对象当且仅当 $\ev_B$ 与 $\operatorname{coev}_B$ 同时存在左、右伴随 $1$-态射。在双模范畴中：
   \begin{itemize}[leftmargin=1.6em]
     \item $\ev_B : B^e \to \C$ 有右伴随等价于 $B$ 作为右 $\C$-模（即复向量空间）有限维：$\dim_\C B < \infty$；
-    \item $\ev_B$ 有左伴随等价于 $B$ 作为左 $B^e$-模有限生成投射，这正是\term{可分代数}（separable algebra）的定义：存在可分幂等元 $e = \sum_i x_i \otimes y_i \in B \otimes_\C B^{\mathrm{op}}$ 满足 $\sum_i x_i y_i = 1_B$ 且对一切 $b \in B$ 有 $be = eb$（等价于乘法 $B \otimes_\C B \to B$ 在 $B^e$-模范畴中分裂）。
+    \item $\ev_B$ 有左伴随等价于 $B$ 作为左 $B^e$-模有限生成投射，这正是\term{可分代数}（separable algebra）的定义：存在可分幂等元 $e = \sum_i x_i \otimes y_i \in B \otimes_\C B^{\mathrm{op}}$ 满足 $\sum_i x_i y_i = 1_B$ 且对一切 $b \in B$ 有 $\sum_i bx_i\otimes y_i=\sum_i x_i\otimes y_i b$（等价于乘法 $B \otimes_\C B \to B$ 在 $B^e$-模范畴中分裂）。
   \end{itemize}
   在特征为零的代数闭域 $\C$ 上，Wedderburn--Malcev 与 Artin--Wedderburn 定理保证有限维代数可分当且仅当它\textbf{半单}，即 $B \cong \bigoplus_{\alpha=1}^r M_{n_\alpha}(\C)$。
 
-  由配边假说，完全扩展二维定向 TQFT $Z : \mathbf{Bord}_{2,1,0}^{\mathrm{or}} \to \mathbf{Alg}_\C$ 必将点映至这样的半单代数 $B$（并由 $\SO(2)$-同伦不动点数据赋予对称 Frobenius 迹）。将 $S^1$ 视作复合 $\ev_{\mathrm{pt}} \circ \operatorname{coev}_{\mathrm{pt}}$，得到 $Z$ 在圆周上的取值（对应零阶 Hochschild 同调）：
+  由配边假说，完全扩展二维定向 TQFT $Z : \mathbf{Bord}_{2,1,0}^{\mathrm{or}} \to \mathbf{Alg}_\C$ 必将点映至这样的半单代数 $B$（并由 $\SO(2)$-同伦不动点数据赋予对称 Frobenius 迹）。将 $S^1$ 视作复合 $\ev_{\mathrm{pt}} \circ \beta \circ \operatorname{coev}_{\mathrm{pt}}$，得到 $Z$ 在圆周上的取值（对应零阶 Hochschild 同调）：
   \[ Z(S^1) \cong B \otimes_{B^e} B \cong \mathrm{HH}_0(B) = B / [B, B] \cong Z(B) \cong \C^r, \]
-  必为\textbf{半单}交换 Frobenius 代数。反之，非半单交换 Frobenius 代数 $A = \C[x]/(x^2)$（具非零幂零根 $(x)$）虽按定理~\ref{thm:ch18-2d-classification} 唯一确定非扩展的闭 2D TQFT，却不可能同构于任何半单复代数的中心 $\C^r$，故无法作为完全扩展 2D TQFT 延拓至 $0$-维点。
+  这里最后的中心识别要计入裤管乘法。将 $B$ 按单块作 Morita 约化后，各块给出一维圆周空间，裤管在不同块间的乘积为零，每块按单位元归一化后即为 $\C$。故圆周值必为\textbf{半单}交换 Frobenius 代数。反之，非半单交换 Frobenius 代数 $A = \C[x]/(x^2)$（具非零幂零根 $(x)$）虽按定理~\ref{thm:ch18-2d-classification} 唯一确定非扩展的闭 2D TQFT，却不可能同构于任何半单复代数的中心 $\C^r$，故无法作为完全扩展 2D TQFT 延拓至 $0$-维点。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-6}]

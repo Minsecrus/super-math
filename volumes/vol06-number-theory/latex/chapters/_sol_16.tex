@@ -56,7 +56,7 @@
 \]
 这是次数严格下降至 $k - 1$ 的多项式；常多项式经 $\Delta$ 作用后为零。由线性性并对次数 $d$ 作归纳，对任意 $f(x) = \sum_{j=0}^d c_j x^j \in L[x]$ 均有 $\deg(\Delta^n f) \le d - n$（$0 \le n \le d$），且对一切 $n > d$ 恒有 $\Delta^n f \equiv 0$，从而 $a_n(f) = (\Delta^n f)(0) = 0$（$n > d$）。又多项式 $f(x)$ 与 $\sum_{n=0}^d (\Delta^n f)(0)\binom{x}{n}$ 次数均不超过 $d$，且在 $d + 1$ 个互异整数点 $x = 0, 1, \dots, d$ 上取相同值（由 $E^k = (1+\Delta)^k$），故二者作为多项式在 $L[x]$ 中恒等。
 
-\textbf{一般连续函数的等距性}：设 $f \in C(\Z_p, L)$，由定理~\ref{thm:ch16-mahler-amice}(1) 有绝对一致收敛展开 $f(x) = \sum_{n=0}^\infty a_n(f)\binom{x}{n}$，其中 $a_n(f) = (\Delta^n f)(0) = \sum_{j=0}^n (-1)^{n-j}\binom{n}{j}f(j)$。分两向验证：
+\textbf{一般连续函数的等距性}：设 $f \in C(\Z_p, L)$，由定理~\ref{thm:ch16-mahler-amice}(1) 有一致收敛展开 $f(x) = \sum_{n=0}^\infty a_n(f)\binom{x}{n}$，其中 $a_n(f) = (\Delta^n f)(0) = \sum_{j=0}^n (-1)^{n-j}\binom{n}{j}f(j)$。分两向验证：
 \begin{enumerate}[leftmargin=1.8em, label=(\arabic*)]
   \item \emph{上界 $\|f\|_\infty \le \sup_{n \ge 0} |a_n(f)|_p$}：对任意 $x \in \Z_p$，因 $\binom{x}{n} \in \Z_p$ 有 $|\binom{x}{n}|_p \le 1$；由非阿基米德强三角不等式得
   \[
@@ -195,7 +195,7 @@ def L5_omega2_at_1_minus_k(k):
         Bk = sp.bernoulli(k)
         q = -(1 - sp.Rational(5 ** (k - 1))) * Bk / k
         return Fraction(int(q.p), int(q.q))
-    return Fraction(0)
+    raise ValueError("this table covers only even k")
 
 PREC = 7
 print("Interpolation table for L5(1 - k, omega2) (base-5 digits):")
@@ -243,5 +243,5 @@ assert L1_mazur == L1_leop % mod5
 print(f"Leopoldt L5(1, omega2) digits: {base5_digits(L1_leop, PREC)}")
 print(f"Mazur    L5(1, omega2) mod 5**5: {base5_digits(L1_mazur, n_lvl)} (exact match)")
 \end{pythoncode}
-  \textbf{说明}：程序同时以三种独立路径算出 $L_5(1, \omega^2) = 2 + 1\cdot 5 + 2\cdot 5^2 + 4\cdot 5^3 + 1\cdot 5^4 + 2\cdot 5^5 + 1\cdot 5^6 + O(5^7)$：(1) Leopoldt $p$-进类数公式借 $-\varepsilon^{10} = 1 + 5\bigl(-\frac{25+11\sqrt{5}}{2}\bigr)$ 直接调用 $\log_5(1+5x)$；(2) 插值点 $k = 4, 20, 100$ 依次在模 $5, 5^2, 5^3$ 下精确逼近 $L_5(1, \omega^2)$；(3) Mazur 测度在第 $5$ 层分划上的 Riemann 和与 Leopoldt 值在模 $5^5$ 下逐位吻合。
+  \textbf{说明}：程序用 Leopoldt 公式算出 $L_5(1, \omega^2) = 2 + 1\cdot 5 + 2\cdot 5^2 + 4\cdot 5^3 + 1\cdot 5^4 + 2\cdot 5^5 + 1\cdot 5^6 + O(5^7)$，并以另外两种方法交叉核验。(1) Leopoldt $p$-进类数公式借 $-\varepsilon^{10} = 1 + 5\bigl(-\frac{25+11\sqrt{5}}{2}\bigr)$ 直接调用 $\log_5(1+5x)$；(2) 插值点 $k = 4, 20, 100$ 依次在模 $5, 5^2, 5^3$ 下精确逼近 $L_5(1, \omega^2)$；(3) Mazur 测度在第 $5$ 层分划上的 Riemann 和与 Leopoldt 值在模 $5^5$ 下逐位吻合。
 \end{solution}

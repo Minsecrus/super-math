@@ -189,7 +189,7 @@ if __name__ == "__main__":
 \end{solution}
 
 \begin{solution}[10.3]
-  \textbf{(a) 证明 $\ln|x| \in \BMO(\R^n)$。}采用等价的球面定义：只需证明存在常数 $C_n$ 使对任意球 $B = B_r(x_0)$ 均存在常数 $c_B$ 满足 $\frac{1}{|B|}\int_B |\ln|x| - c_B|\,\dd x \le C_n$（三角不等式随即保证均值偏离 $\le 2C_n$）。分两类讨论：
+  \textbf{(a) 证明 $\ln|x| \in \BMO(\R^n)$。}采用等价的球平均定义：只需证明存在常数 $C_n$ 使对任意球 $B = B_r(x_0)$ 均存在常数 $c_B$ 满足 $\frac{1}{|B|}\int_B |\ln|x| - c_B|\,\dd x \le C_n$（三角不等式随即保证均值偏离 $\le 2C_n$）。分两类讨论：
   \begin{enumerate}[leftmargin=2.0em, label=(\roman*)]
     \item \textbf{靠近原点（$|x_0| \le 2r$）}：此时 $B \subseteq B_{3r}(0)$。取 $c_B \coloneqq \ln(3r)$ 并作缩放换元 $x = 3r\,y$：
     \begin{align*}
@@ -199,7 +199,7 @@ if __name__ == "__main__":
     \end{align*}
     \item \textbf{远离原点（$|x_0| > 2r$）}：对一切 $x \in B_r(x_0)$，三角不等式保证 $\frac{1}{2}|x_0| \le |x| \le \frac{3}{2}|x_0|$。取 $c_B \coloneqq \ln|x_0|$，则逐点有 $|\ln|x| - \ln|x_0|| = \bigl|\ln\frac{|x|}{|x_0|}\bigr| \le \ln 2$，平均亦 $\le \ln 2$。
   \end{enumerate}
-  综合两类即知 $\ln|x|$ 的球面 $\BMO$ 范数不超过 $2\max(3^n/n, \ln 2) < \infty$，从而 $\ln|x| \in \BMO(\R^n)$。
+  综合两类即知 $\ln|x|$ 的球平均 $\BMO$ 范数不超过 $2\max(3^n/n, \ln 2) < \infty$，从而 $\ln|x| \in \BMO(\R^n)$。
 
   \textbf{(b) 证明 $g(x) = \operatorname{sgn}(x)\ln|x| \notin \BMO(\R)$。}考察对称区间 $I_\varepsilon \coloneqq [-\varepsilon, \varepsilon]$（$0 < \varepsilon < 1$）。由于 $g$ 是奇函数，其在 $I_\varepsilon$ 上的均值为 $g_{I_\varepsilon} = 0$。直接计算平均振荡：
   \[
@@ -301,5 +301,5 @@ if __name__ == "__main__":
     demo_riesz_2d()
     demo_airy_decay()
 \end{pythoncode}
-  运行结果验证：(a) 二维 Riesz 变换恒等式 $|\partial_x\partial_y u + R_1 R_2\Delta u|_\infty = 2.22 \times 10^{-16}$，且 Hessian $L^2$ 等距相对误差仅 $1.33 \times 10^{-16}$（均为 $13.35176878$），均达到双精度浮点精度；(b) 截断振荡积分在 $R = 4, 16, 25, 49$ 处均与 \texttt{scipy.special.airy} 吻合至小数点后 $6$ 位，绝对误差不超过 $4.0 \times 10^{-7}$、相对误差在 $6 \times 10^{-6}$ 以内，对应 $5$ 位有效数字精度；各区间 $[2,10], [10,25], [25,50], [50,100]$ 内的最大标度包络依次为 $0.56413,\, 0.56418,\, 0.56419,\, 0.56419$，逼近稳相理论极限 $\pi^{-1/2} \approx 0.56419$。
+  运行结果验证：(a) 二维 Riesz 变换恒等式 $|\partial_x\partial_y u + R_1 R_2\Delta u|_\infty = 2.22 \times 10^{-16}$，且 Hessian $L^2$ 等距相对误差仅 $1.33 \times 10^{-16}$（均为 $13.35176878$），均达到双精度浮点精度；(b) 截断振荡积分在 $R = 4, 16, 25, 49$ 处均与 \texttt{scipy.special.airy} 吻合至小数点后 $6$ 位，最大绝对误差约为 $4.0 \times 10^{-7}$、相对误差在 $6 \times 10^{-6}$ 以内，对应 $5$ 位有效数字精度；各区间 $[2,10], [10,25], [25,50], [50,100]$ 内的最大标度包络依次为 $0.56413,\, 0.56418,\, 0.56419,\, 0.56419$，逼近稳相理论极限 $\pi^{-1/2} \approx 0.56419$。
 \end{solution}

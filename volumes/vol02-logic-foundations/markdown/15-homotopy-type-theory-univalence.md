@@ -101,7 +101,7 @@ $$
 - **编码** $\mathrm{encode}(x:S^1)(p:\mathrm{base}=x) : \mathrm{Code}(x) \coloneqq \mathrm{transport}^{\mathrm{Code}}(p, 0)$；
 - **解码** $\mathrm{decode}(x:S^1) : \mathrm{Code}(x)\to(\mathrm{base}=x)$：由 $S^1$-归纳在基点处定义 $\mathrm{decode}(\mathrm{base}, n)\coloneqq \mathrm{loop}^n$（正负整数次拼接）；沿 $\mathrm{loop}$ 验证相干等式即需证对每个 $n\in{\mathbb{Z}}$ 均有 $\mathrm{loop}^{n-1}\cdot\mathrm{loop}=\mathrm{loop}^n$（由路径逆元与结合律立即成立）。
 
-  双向复合验证见习题 15.4（$\mathrm{decode}\circ\mathrm{encode}=\mathrm{id}$ 由路径归纳 $J$ 一行直接导出，$\mathrm{encode}\circ\mathrm{decode}=\mathrm{id}$ 由整数归纳直接算出）。最终由 $\mathrm{Code}(\mathrm{base})\equiv{\mathbb{Z}}$ 且 ${\mathbb{Z}}$ 已是 $0$-集合，立得 $\pi_1(S^1,\mathrm{base}) \coloneqq \|\Omega(S^1,\mathrm{base})\|_0 \simeq \|{\mathbb{Z}}\|_0 \simeq {\mathbb{Z}}$。 $\blacksquare$
+  双向复合验证见习题 15.4（$\mathrm{decode}\circ\mathrm{encode}=\mathrm{id}$ 由路径归纳 $J$ 一行直接导出，$\mathrm{encode}\circ\mathrm{decode}=\mathrm{id}$ 由整数归纳直接算出）。又因整数次幂满足 $\mathrm{loop}^{m+n}=\mathrm{loop}^m\cdot\mathrm{loop}^n$，解码保持群运算。由 $\mathrm{Code}(\mathrm{base})\equiv{\mathbb{Z}}$ 且 ${\mathbb{Z}}$ 已是 $0$-集合，立得 $\pi_1(S^1,\mathrm{base}) \coloneqq \|\Omega(S^1,\mathrm{base})\|_0 \simeq \|{\mathbb{Z}}\|_0 \simeq {\mathbb{Z}}$。 $\blacksquare$
 
 同一综合路线进一步以纯类型论方式重证了代数拓扑高阶核心定理：Blakers–Massey 连通性定理、**Freudenthal 悬垂定理**、**Hopf 纤维化** $S^1\hookrightarrow S^3\twoheadrightarrow S^2$，以及 Brunerie 构造的第四同伦群 $\pi_4(S^3)\simeq{\mathbb{Z}}/2{\mathbb{Z}}$。
 

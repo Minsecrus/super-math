@@ -18,7 +18,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-3}]
-  \textbf{(1) 不添新 $<\kappa$-序列}：设 $\gamma<\kappa$、$A\in M$、$f\in M[G]$ 满足 $f:\gamma\to A$。取名字 $\dot{f}\in M^{\mathbb{P}}$ 与条件 $p\in G$ 使 $p\Vdash^*\text{“}\dot{f}:\check{\gamma}\to\check{A}\text{”}$。以下证明集合
+  \textbf{(1) 不添新 $<\kappa$-序列}：设 $\gamma<\kappa$ 且 $f:\gamma\to M$ 属于 $M[G]$。取序数 $\eta$ 严格大于值域中各元素的秩。因扩张不添序数，有 $\eta\in M$，故 $f:\gamma\to A$，其中 $A=V_\eta^M\in M$。取名字 $\dot{f}\in M^{\mathbb{P}}$ 与条件 $p\in G$ 使 $p\Vdash^*\text{“}\dot{f}:\check{\gamma}\to\check{A}\text{”}$。以下证明集合
   \[
     D \;\coloneqq\; \{q\le p : \exists g\in M\,(g:\gamma\to A \land q\Vdash^*\dot{f}=\check{g})\}
   \]
@@ -50,7 +50,7 @@
   \[
     |\mathcal{N}|^M \;\le\; \bigl(|\mathbb{P}|^{\aleph_0}\bigr)^{\aleph_0} \;=\; |\mathbb{P}|^{\aleph_0}.
   \]
-  在 $M\models\mathrm{GCH}$ 下，一方面 $|\mathbb{P}|^M = |\omega_2\times\omega|^M = \aleph_2^M$；另一方面，因 $\operatorname{cf}(\aleph_2)=\aleph_2>\aleph_0$，每个 $\omega$-序列在 $\omega_2$ 中均有界（$\omega_2^{\aleph_0} = \sup_{\alpha<\omega_2}|\alpha|^{\aleph_0} \le \aleph_2\cdot 2^{\aleph_1} = \aleph_2\cdot\aleph_2 = \aleph_2$）。从而 $|\mathcal{N}|^M\le\aleph_2^M$。在 $M[G]$ 中，映射 $\sigma\mapsto\sigma_G$ 将 $\mathcal{N}$ 满射到 $\mathcal{P}^{M[G]}(\omega)$，故 $M[G]\models 2^{\aleph_0}\le|\mathcal{N}|=\aleph_2$（因 c.c.c. 保持 $\aleph_2$）。结合下界得 $M[G]\models 2^{\aleph_0}=\aleph_2$。
+  在 $M\models\mathrm{GCH}$ 下，一方面 $|\mathbb{P}|^M = |\omega_2\times\omega|^M = \aleph_2^M$；另一方面，由 GCH，$\aleph_2^{\aleph_0}=(2^{\aleph_1})^{\aleph_0}=2^{\aleph_1\cdot\aleph_0}=\aleph_2$。从而 $|\mathcal{N}|^M\le\aleph_2^M$。在 $M[G]$ 中，映射 $\sigma\mapsto\sigma_G$ 将 $\mathcal{N}$ 满射到 $\mathcal{P}^{M[G]}(\omega)$，故 $M[G]\models 2^{\aleph_0}\le|\mathcal{N}|=\aleph_2$（因 c.c.c. 保持 $\aleph_2$）。结合下界得 $M[G]\models 2^{\aleph_0}=\aleph_2$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch9-5}]

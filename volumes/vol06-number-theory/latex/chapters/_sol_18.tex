@@ -36,7 +36,7 @@
 \]
 开方即得 $\|g\cdot W\|_F / \prod_{j=1}^3 |a_j|^{2/3}|d_j|^{1/3} \ge \sqrt{3} = \|W\|_F$（在 $g = I$ 处取等），证明 $W$ 在偏移目标谱 $\lambda^*=(2/3, 1/3)$ 下半稳定。
 
-最后考察 $T_{\mathrm{ss}} \in (\C^3)^{\otimes 3}$：取 $h(t) = \operatorname{diag}(t, t^{-1}, 1)\otimes\operatorname{diag}(1, t, t^{-1})\otimes\operatorname{diag}(t^{-1}, 1, t) \in \SL_3(\C)^{\times 3}$，则 $|000\rangle, |111\rangle, |222\rangle$ 均保持不变，而 $h(t)|012\rangle = t^3|012\rangle$，故 $h(t)\cdot T_{\mathrm{ss}} = \Delta_3 + t^3|012\rangle \to \Delta_3$（$t\to 0$）。因 $\Delta_3$ 满足 $\rho_j(\Delta_3) = I_3/3$ 而极稳定，故闭轨道 $\SL_3(\C)^{\times 3}\cdot\Delta_3$ 含于 $\overline{\SL_3(\C)^{\times 3}\cdot T_{\mathrm{ss}}}$ 且不含零点，从而 $\operatorname{cap}(T_{\mathrm{ss}}) = \operatorname{cap}(\Delta_3) = \sqrt{3} > 0$（半稳定）。然而沿第三指标切片，线性组合 $M(\lambda) = \lambda_0 e_{00} + \lambda_1 e_{11} + \lambda_2(e_{22} + e_{01})$ 当 $\lambda_2\neq 0$ 时秩恒 $\ge 2$，故切片张成空间中仅有两枚线性无关的秩一矩阵（$e_{00}$ 与 $e_{11}$），由此 $\rank(T_{\mathrm{ss}}) = 4 > 3 = \rank(\Delta_3)$。因 $\SL_3(\C)^{\times 3}$ 保持张量秩，故 $\Delta_3 \notin \SL_3(\C)^{\times 3}\cdot T_{\mathrm{ss}}$，轨道不闭，$T_{\mathrm{ss}}$ 严格半稳定而非极稳定。
+最后考察 $T_{\mathrm{ss}} \in (\C^3)^{\otimes 3}$：取 $h(t) = \operatorname{diag}(t, t^{-1}, 1)\otimes\operatorname{diag}(1, t, t^{-1})\otimes\operatorname{diag}(t^{-1}, 1, t) \in \SL_3(\C)^{\times 3}$，则 $|000\rangle, |111\rangle, |222\rangle$ 均保持不变，而 $h(t)|012\rangle = t^3|012\rangle$，故 $h(t)\cdot T_{\mathrm{ss}} = \Delta_3 + t^3|012\rangle \to \Delta_3$（$t\to 0$）。因 $\Delta_3$ 满足 $\rho_j(\Delta_3) = I_3/3$ 而极稳定，故闭轨道 $\SL_3(\C)^{\times 3}\cdot\Delta_3$ 含于 $\overline{\SL_3(\C)^{\times 3}\cdot T_{\mathrm{ss}}}$ 且不含零点。由约化群轨道闭包中闭轨道的唯一性，极小范数点必在这个闭轨道上，从而 $\operatorname{cap}(T_{\mathrm{ss}}) = \operatorname{cap}(\Delta_3) = \sqrt{3} > 0$（半稳定）。然而沿第三指标切片，线性组合 $M(\lambda) = \lambda_0 e_{00} + \lambda_1 e_{11} + \lambda_2(e_{22} + e_{01})$ 当 $\lambda_2\neq 0$ 时秩恒 $\ge 2$，故切片张成空间中仅有两枚线性无关的秩一矩阵（$e_{00}$ 与 $e_{11}$），由此 $\rank(T_{\mathrm{ss}}) = 4 > 3 = \rank(\Delta_3)$。因 $\SL_3(\C)^{\times 3}$ 保持张量秩，故 $\Delta_3 \notin \SL_3(\C)^{\times 3}\cdot T_{\mathrm{ss}}$，轨道不闭，$T_{\mathrm{ss}}$ 严格半稳定而非极稳定。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-2}]
@@ -171,7 +171,7 @@
 \]
 移项即得熵不等式 $h(X) \le \sum_{j=1}^m c_j h(B_j X) + \ln C$。
 
-\textbf{（熵形式 $\implies$ 泛函形式）} 任取非负可积函数 $f_j \in L^1(\R^{n_j})$。由齐次性可设 $\|f_j\|_{L^1} = 1$，经光滑截断与单调收敛只需对光滑正且快速衰减的密度 $f_j$ 证明 $Z \coloneqq \int_{\R^n}\prod_{j=1}^m f_j(B_j x)^{c_j}\,\dd x \le C$。构造 $\R^n$ 上的概率密度 $p(x) \coloneqq Z^{-1}\prod_{j=1}^m f_j(B_j x)^{c_j}$，记 $X\sim p$，其边缘 $B_j X$ 的密度为 $p_j$。直接计算 $X$ 的微分熵：
+\textbf{（熵形式 $\implies$ 泛函形式）} 任取非负可积函数 $f_j \in L^1(\R^{n_j})$。由齐次性可设 $\|f_j\|_{L^1} = 1$，熵假设迫使 $\bigcap_j\ker B_j=0$，否则让高斯向量在公共核方向上的方差趋于无穷，左端熵无界而右端不变。用光滑紧支密度混合少量标准高斯密度作 $L^1$ 逼近，取几乎处处收敛的子列。因 $B_j$ 满射，拉回后仍几乎处处收敛，由 Fatou 引理只需对这类逼近密度 $f_j$ 证明 $Z \coloneqq \int_{\R^n}\prod_{j=1}^m f_j(B_j x)^{c_j}\,\dd x \le C$。联合映射 $(B_j)_j$ 单射，故乘积上下均有正高斯型界，$0<Z<\infty$ 且以下各熵有限。构造 $\R^n$ 上的概率密度 $p(x) \coloneqq Z^{-1}\prod_{j=1}^m f_j(B_j x)^{c_j}$，记 $X\sim p$，其边缘 $B_j X$ 的密度为 $p_j$。直接计算 $X$ 的微分熵：
 \[
   h(X) = -\int_{\R^n} p(x)\ln p(x)\,\dd x
   = \ln Z - \sum_{j=1}^m c_j \int_{\R^{n_j}} p_j(y)\ln f_j(y)\,\dd y.
@@ -184,7 +184,7 @@
 \]
 从而 $Z \le C$，双向等价得证。
 
-\textbf{凸体投影--体积界与 Kempf--Ness 容量}：对紧致凸体 $K\subset\R^n$（$\Vol_n(K)>0$），取 $X$ 为 $K$ 上的均匀分布（由光滑逼近涵盖），则 $h(X) = \ln\Vol_n(K)$；而 $B_j X$ 的支集含于 $B_j K$，由均匀分布在固定支集上极大化微分熵得 $h(B_j X) \le \ln\Vol_{n_j}(B_j K)$。代入熵不等式并取指数立即给出广义 Loomis--Whitney 投影--体积界：
+\textbf{凸体投影--体积界与 Kempf--Ness 容量}：对紧致凸体 $K\subset\R^n$（$\Vol_n(K)>0$），取 $X$ 为 $K$ 上的均匀分布（上面的泛函形式推出熵形式的论证同样适用），则 $h(X) = \ln\Vol_n(K)$；而 $B_j X$ 的支集含于 $B_j K$，由均匀分布在固定支集上极大化微分熵得 $h(B_j X) \le \ln\Vol_{n_j}(B_j K)$。代入熵不等式并取指数立即给出广义 Loomis--Whitney 投影--体积界：
 \[
   \Vol_n(K) \le C \prod_{j=1}^m \Vol_{n_j}(B_j K)^{c_j}.
 \]
@@ -278,8 +278,8 @@ T_ss[0, 0, 0] = T_ss[1, 1, 1] = T_ss[2, 2, 2] = T_ss[0, 1, 2] = 1.0
 cap_50, err_50 = sinkhorn_capacity(T_ss, steps=50)
 cap_400, err_400 = sinkhorn_capacity(T_ss, steps=400)
 assert cap_400 < cap_50 and abs(cap_400 - math.sqrt(3.0)) < 5e-4
-assert err_400 > 1e-4  # non-closed orbit stays bounded away from 0 at finite steps
+assert err_400 > 1e-4  # residual after 400 iterations for this example
 print(f"T_ss (3x3x3): ||T||=2.0 -> step50={cap_50:.5f}, step400={cap_400:.5f} (target sqrt3={math.sqrt(3.0):.5f})")
 \end{pythoncode}
-\textbf{结果分析}：全部随机实/复 $2\times 2\times 2$ 张量（无论 $\operatorname{Det}(T) > 0$ 或 $\operatorname{Det}(T) < 0$）均在百步内以指数速率收敛至边缘误差 $< 10^{-10}$，容量精确吻合 $\sqrt{2}\,|\operatorname{Det}(T)|^{1/4}$；$W$ 态范数迅速衰减至零；而严格半稳定非极稳定张量 $T_{\mathrm{ss}}$ 的范数虽单调逼近理论容量 $\sqrt{3}$，却因轨道不闭而仅呈代数慢收敛，直觉地映照出 Kempf--Ness 几何中极稳定与严格半稳定的本质分野。
+\textbf{结果分析}：全部随机实/复 $2\times 2\times 2$ 张量（无论 $\operatorname{Det}(T) > 0$ 或 $\operatorname{Det}(T) < 0$）在本例的 300 步后均达到边缘误差 $< 10^{-10}$，容量精确吻合 $\sqrt{2}\,|\operatorname{Det}(T)|^{1/4}$；$W$ 态范数迅速衰减至零；而严格半稳定非极稳定张量 $T_{\mathrm{ss}}$ 的范数虽单调逼近理论容量 $\sqrt{3}$，但第 50 步和第 400 步的边缘误差分别约 $0.00312$、$0.000393$，下降较慢，直觉地映照出 Kempf--Ness 几何中极稳定与严格半稳定的本质分野。
 \end{solution}

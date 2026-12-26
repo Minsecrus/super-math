@@ -9,7 +9,7 @@
   \[
     T \;\coloneqq\; \{x\upharpoonright n : x\in F,\; n<\omega\} \;\subseteq\; \omega^{<\omega}.
   \]
-  显见 $T$ 对前缀封闭（是树）且被修剪（每个 $s=x\upharpoonright n\in T$ 均具有延伸 $x\upharpoonright(n+1)\in T$）。验证 $F=[T]$：显然 $F\subseteq[T]$；反之，若 $y\in[T]$，则对每个 $n<\omega$ 均有 $y\upharpoonright n\in T$，按定义存在 $x_n\in F$ 满足 $x_n\upharpoonright n = y\upharpoonright n$。这说明序列 $x_n$ 的每个基本开邻域最终覆盖 $y$，即 $x_n\to y$。因 $F$ 闭，得 $y\in F$。
+  显见 $T$ 对前缀封闭（是树）且被修剪（每个 $s=x\upharpoonright n\in T$ 均具有延伸 $x\upharpoonright(n+1)\in T$）。验证 $F=[T]$：显然 $F\subseteq[T]$；反之，若 $y\in[T]$，则对每个 $n<\omega$ 均有 $y\upharpoonright n\in T$，按定义存在 $x_n\in F$ 满足 $x_n\upharpoonright n = y\upharpoonright n$。于是 $y$ 的每个基本开邻域最终都包含 $x_n$，即 $x_n\to y$。因 $F$ 闭，得 $y\in F$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch11-2}]
@@ -49,7 +49,7 @@
 \begin{solution}[\ref{ex:ch11-4}]
   \textbf{($\Leftarrow$) $A$ 为来集 $\implies$ II 有必胜策略}：设 $A\supseteq\bigcap_{n<\omega} U_n$，其中每个 $U_n\subseteq\omega^\omega$ 为稠密开集。第 $n$ 轮轮到 II 行棋时，若玩家 I 已给出 $s_{2n}\in\omega^{<\omega}$，因 $U_n$ 稠密，开集 $N_{s_{2n}}\cap U_n$ 非空；再因 $U_n$ 开，存在基本开集 $N_{s_{2n+1}}\subseteq N_{s_{2n}}\cap U_n$（且可取严格延伸 $s_{2n+1}\supsetneq s_{2n}$）。II 按此策略行棋，最终产生的序列 $x=\bigcup_k s_k$ 满足对一切 $n<\omega$ 均有 $x\in N_{s_{2n+1}}\subseteq U_n$，故 $x\in\bigcap_n U_n\subseteq A$，II 必胜。
 
-  \textbf{($\Rightarrow$) II 有必胜策略 $\sigma$ $\implies$ $A$ 为来集}：设 $\sigma$ 为 II 的必胜策略（对 I 任意严格延伸位置 $s$，输出严格延伸 $\sigma(s)\supsetneq s$）。递归构造一列有限序列族 $\{P_n\}_{n<\omega}\subseteq\omega^{<\omega}$ 满足：(i) 每个 $P_n$ 内成员两两不可比较（即对应基本开集两两不交）；(ii) 每个 $t\in P_n$ 均为依据 $\sigma$ 走完 II 的一步后的合法历史；(iii) 开集 $U_n\coloneqq\bigcup_{t\in P_n} N_t$ 在 $\omega^\omega$ 中\textbf{稠密}；(iv) 每个 $t\in P_{n+1}$ 均严格延伸某个 $t'\in P_n$ 且由 I 一步及 II 按 $\sigma$ 回应得到。
+  \textbf{($\Rightarrow$) II 有必胜策略 $\sigma$ $\implies$ $A$ 为来集}：设 $\sigma$ 为 II 的必胜策略。策略可依赖完整历史，下文给每个入选的末位置保存产生它的对局历史，$\sigma(s)$ 表示沿此历史在 I 走出 $s$ 后的回应。递归构造 $P_n\subseteq\omega^{<\omega}$（$n<\omega$） 满足：(i) 每个 $P_n$ 内成员两两不可比较（即对应基本开集两两不交）；(ii) 每个 $t\in P_n$ 均为某段合法历史中 II 按 $\sigma$ 回应后的末位置；(iii) 开集 $U_n\coloneqq\bigcup_{t\in P_n} N_t$ 在 $\omega^\omega$ 中\textbf{稠密}；(iv) 每个 $t\in P_{n+1}$ 均严格延伸某个 $t'\in P_n$ 且由 I 一步及 II 按 $\sigma$ 回应得到。
   \begin{itemize}[leftmargin=1.6em]
     \item $n=0$：将 $\omega^{<\omega}$ 中所有非空序列枚举为 $\{r_k\}_{k<\omega}$。按贪心法遍历 $k$：若 $N_{r_k}$ 与已纳入 $P_0$ 的全部 $N_u$ 均不相交，则将 $\sigma(r_k)$ 纳入 $P_0$。验证 $U_0$ 稠密：任取基本开集 $N_w=N_{r_k}$；若未被跳过则 $N_{\sigma(r_k)}\subseteq N_w\cap U_0$，若被跳过则 $N_w$ 必与此前已入 $P_0$ 的某 $N_u$ 相交。显然 $P_0$ 中成员两两不交。
     \item $n\to n+1$：对每个 $t\in P_n$，将严格延伸 $t$ 的全部有限序列枚举为 $\{r_k^{(t)}\}_{k<\omega}$，重复上述贪心法在 $N_t$ 内部构造两两不交的 $\{\sigma(r_k^{(t)})\}$ 并汇总为 $P_{n+1}$。同理可证 $U_{n+1}$ 在每个 $N_t$ 中稠密，再因 $U_n$ 稠密得 $U_{n+1}$ 在 $\omega^\omega$ 中稠密。
@@ -58,7 +58,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch11-5}]
-  \textbf{(a) $\omega$ 与 $\R$ 上无自由超滤子}：先用 AD 证明每个子集 $A\subseteq 2^\omega$ 具有 Baire 性质。把习题~11.4 的 Banach--Mazur 博弈限制在基本开集 $N_s$ 内：若 II 有必胜策略，则 $A$ 在 $N_s$ 中为来集；若 I 有必胜策略且首招为 $t\supseteq s$，则 $A$ 在 $N_t$ 中为贫集。令 $U$ 为所有使 $A$ 在其中为来集的 $N_s$ 之并，便知 $A\triangle U$ 为贫集。
+  \textbf{(a) $\omega$ 与 $\R$ 上无自由超滤子}：先注意 AD 推出实数集族的可数选择：对一列非空实数集，让 I 首先报下标，以后各步不计，II 逐位给出该集合中实数的编码即胜。I 无必胜策略，故 II 的必胜策略给出选择函数。以下可据此对可数多个贫集选取其疏集覆盖的编码。再用 AD 证明每个子集 $A\subseteq 2^\omega$ 具有 Baire 性质。把习题~11.4 的 Banach--Mazur 博弈限制在基本开集 $N_s$ 内：若 II 有必胜策略，则 $A$ 在 $N_s$ 中为来集；若 I 有必胜策略且首招为 $t\supseteq s$，则 $A$ 在 $N_t$ 中为贫集。令 $U,W$ 分别为使 $A$ 在其中为来集、贫集的所有基本开集之并。上述博弈说明 $U\cup W$ 稠密，而 $U\setminus A$ 和 $W\cap A$ 都是贫集，故 $A\triangle U$ 是贫集。
 
   反设 $\mathcal{U}$ 是 $\omega$ 上的自由（非主）超滤子。经特征函数双射 $\mathcal{P}(\omega)\cong 2^\omega$ 将 $\mathcal{U}$ 视为 $2^\omega$ 的子集。
   \begin{itemize}[leftmargin=1.6em]
@@ -73,7 +73,10 @@
     \item 若存在 $[-n_0,n_0]\in\mathcal{V}$，反复二分区间（利用 $\mathcal{V}$ 有限可加）得到一列长度趋于 $0$ 且皆在 $\mathcal{V}$ 中的闭区间 $I_0\supseteq I_1\supseteq\cdots$，交于唯一实数 $r\in\R$。因 $\mathcal{V}$ 非主，有 $\R\setminus\{r\}\in\mathcal{V}$。令 $h:\R\setminus\{r\}\to\omega$ 为 $h(x)=\max(0,\lfloor-\log_2|x-r|\rfloor)$，则 $h_*\mathcal{V}$ 为 $\omega$ 上超滤子且非主（对任意 $m\in\omega$，选取足够小的 $I_k\in\mathcal{V}$ 使直径 $<2^{-(m+1)}$，则 $I_k\cap h^{-1}(\{m\})=\emptyset$），矛盾。
   \end{itemize}
 
-  \textbf{(b) 无 Vitali 不可测集与全实数集可测性}：同 (a)，由 Banach--Mazur 博弈的决定性，任意 $A\subseteq\R$ 在 $\mathrm{ZF}+\mathrm{AD}$ 下均具有 Baire 性质，据此直接排除 Vitali 集：若 $V\subseteq\R$ 为 $\Q$-陪集代表元集且具 Baire 性质，则 $\R=\bigcup_{q\in\Q}(V+q)$ 使 $V$ 不能贫集，故在某开区间 $I$ 上来集；取足够小非零有理数 $q\neq 0$ 使 $(I\cap(I+q))\neq\emptyset$，则 $V$ 与 $V+q$ 在该开区间内交集来集故非空，与两两不交矛盾。更进一步，考虑 Mycielski--\'Swierczkowski 覆盖博弈：I 逐位给出一点 $x$，II 在第 $n$ 步给出测度至多 $\varepsilon/4^{n+1}$ 的有限区间并 $G_n$，I 胜当且仅当 $x\in A\setminus\bigcup_n G_n$。II 有必胜策略则 $A$ 的外测度至多为 $\varepsilon$，I 有必胜策略则 $A$ 含正测度的可测子集；于是在 AD 下任意 $A\subseteq\R$ 的内外 Lebesgue 测度相等，即全部实数子集皆 Lebesgue 可测。
+  \textbf{(b) 无 Vitali 不可测集与全实数集可测性}：(a) 的博弈论证同样适用于 $\omega^\omega$。由无理数空间与 $\omega^\omega$ 同胚且 $\Q$ 为贫集，任意 $A\subseteq\R$ 均具有 Baire 性质。据此直接排除 Vitali 集：若 $V\subseteq\R$ 为 $\Q$-陪集代表元集且具 Baire 性质，则 $\R=\bigcup_{q\in\Q}(V+q)$ 使 $V$ 不能贫集，故在某开区间 $I$ 上来集；取足够小非零有理数 $q\neq 0$ 使 $(I\cap(I+q))\neq\emptyset$，则 $V$ 与 $V+q$ 在该开区间内交集来集故非空，与两两不交矛盾。
+  进一步，在 $[0,1]$ 内取 $A$ 的 Borel 子集 $B$ 使其测度达到内测度（取逼近上确界的可数并）。固定 $\varepsilon>0$，令 I 逐位给出 $x$ 的二进制展开，II 在第 $n$ 位后给出测度小于 $\varepsilon/4^{n+1}$ 的有限个有理开区间之并 $G_n$（$n$ 从 $0$ 起）。I 胜当且仅当 $x\in (A\setminus B)\setminus\bigcup_nG_n$。双方每步都只有可数种选择。
+
+  若 I 有必胜策略，所有可能输出构成 $\omega^\omega$ 的连续像，故是 $A\setminus B$ 中的解析集。它必为零测集，否则其正测度 Borel 子集可并入 $B$。但零测集可由总长度小于 $\varepsilon/4$ 的可数列有理开区间覆盖，依次取有限段使第 $n$ 段后剩余总长度小于 $\varepsilon/4^{n+2}$，II 按段出招即可获胜，矛盾。故 II 有必胜策略。第 $n$ 步至多有 $2^{n+1}$ 种回应，全体回应覆盖 $A\setminus B$ 且总测度至多 $\sum_{n\ge0}2^{n+1}\varepsilon/4^{n+1}=\varepsilon$。由 $\varepsilon$ 任意得 $A\setminus B$ 零测。逐个平移单位区间即得一般结论。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch11-6}]

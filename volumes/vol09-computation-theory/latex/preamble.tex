@@ -5,6 +5,9 @@
 \input{../../../shared/latex/supermath-core.tex}
 \input{../../../shared/latex/macros-common.tex}
 
+% 跨栏代码框结束后恢复正文颜色。
+\AddToHook{env/codemirror/after}{\normalcolor}
+
 % --- 第九卷专用计算理论、复杂度类、量子信息与密码宏 ---
 \newcommand{\cP}{\mathsf{P}}
 \newcommand{\cNP}{\mathsf{NP}}

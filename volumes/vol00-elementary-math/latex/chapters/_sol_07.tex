@@ -64,6 +64,7 @@
   \[
     \cos\alpha\sin\beta + \sin\alpha\cos\beta = 1 \cdot \sin(\alpha + \beta).
   \]
+  若把 $B,D$ 放在直径同侧，取 $\alpha>\beta$，则四点依次为 $A,B,D,C$。此时 $BC\cdot AD=AB\cdot CD+BD\cdot AC$，得到 $\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta$。由奇偶性和连续性，两式涵盖两角都在 $[-\pi/2,\pi/2]$ 的情形。任一角加上 $\pi$ 时等式两边同时变号，故公式对任意实数角成立。
 \end{solution}
 
 \begin{solution}[7.5]
@@ -102,7 +103,8 @@ for _ in range(10):
     M = np.vstack([2 * (B - A), 2 * (C - A)])
     rhs = np.array([np.dot(B, B) - np.dot(A, A), np.dot(C, C) - np.dot(A, A)])
     O = np.linalg.solve(M, rhs)
-    H = A + B + C - 2 * O
+    H = np.linalg.solve(np.vstack([C - B, C - A]),
+                        [(C - B) @ A, (C - A) @ B])
     max_euler_err = max(max_euler_err, float(np.linalg.norm((H - O) - 3 * (G - O))))
 print("max ||OH - 3*OG|| over 10 triangles:", f"{max_euler_err:.2e}")
 
@@ -124,10 +126,12 @@ def sph_angle(u, v, w):
     return math.acos(float(np.clip(np.dot(n1, n2), -1.0, 1.0)))
 
 for k in range(5):
-    u, v, w = rng.normal(size=(3, 3))
-    u /= np.linalg.norm(u); v /= np.linalg.norm(v); w /= np.linalg.norm(w)
-    if abs(np.linalg.det(np.vstack([u, v, w]))) < 0.1:
-        continue
+    while True:
+        pts3 = rng.normal(size=(3, 3))
+        pts3 /= np.linalg.norm(pts3, axis=1, keepdims=True)
+        if abs(np.linalg.det(pts3)) >= 0.1:
+            break
+    u, v, w = pts3
     ex = sph_angle(u, v, w) + sph_angle(v, w, u) + sph_angle(w, u, v) - math.pi
     print(f"sph tri {k+1}: excess = {ex:.6f} > 0 ({ex > 0})")
 \end{pythoncode}

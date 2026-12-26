@@ -197,7 +197,7 @@ Varadhan 引理将经典 Laplace 渐近积分推广至无穷维概率空间，�
 \end{enumerate}
 \end{definition}
 
-由 H\"older 不等式，$\Lambda_n(\lambda) \coloneqq \ln\E[e^{a_n\langle\lambda, Z_n\rangle}]$ 为凸函数，故逐点极限 $\Lambda$ 必为凸函数；$\Lambda^*$ 作为仿射函数族的上确界恒为下半连续凸函数，且因 $\Lambda(0) = 0$ 而非负。
+由 H\"older 不等式，$\Lambda_n(\lambda) \coloneqq \ln\E[e^{a_n\langle\lambda, Z_n\rangle}]$ 为凸函数，在下述原点内点条件下，$a_n^{-1}\Lambda_n$ 的逐点极限 $\Lambda$ 不取 $-\infty$ 且为凸函数；$\Lambda^*$ 作为仿射函数族的上确界恒为下半连续凸函数，且因 $\Lambda(0) = 0$ 而非负。
 
 \begin{theorem}[G\"artner--Ellis 定理]\label{thm:ch7-gartner-ellis}\idxtarget{idx:ch7-gartner-ellis}
 设 $\{Z_n\}$ 的标度对数矩母函数 $\Lambda$ 由 \eqref{eq:ch7-scaled-cgf} 存在，且原点落入有效定义域内部：$0 \in \mathcal{D}_\Lambda^\circ$。则：
@@ -278,7 +278,7 @@ Varadhan 引理将经典 Laplace 渐近积分推广至无穷维概率空间，�
 \begin{pitfall}[大偏差分析中的三类常见陷阱]
 \begin{enumerate}[leftmargin=1.8em]
   \item \textbf{混淆弱 LDP 与全 LDP}：在非紧状态空间（如 $\R^d$ 或函数空间）上，仅由局部邻域估计只能得到紧集上界（弱 LDP）；如例~\ref{ex:ch7-weak-ldp-counterexample} 所示，若未验证指数紧性 \eqref{eq:ch7-exp-tight}，质量逃逸至无穷远会使闭集上界与 Varadhan 引理失效。
-  \item \textbf{忽视 $\Lambda(\lambda)$ 的本性光滑性}：G\"artner--Ellis 定理仅能通过 $\Lambda^*$ 恢复速率函数的凸包；一旦 $\Lambda$ 存在不可微点或边界不陡峭（如例~\ref{ex:ch7-nonconvex-phase}），非暴露点处上下界即发生分裂，此时应回到测度或路径空间更高层级的大偏差再用收缩原理投影。
+  \item \textbf{忽视 $\Lambda(\lambda)$ 的本性光滑性}：G\"artner--Ellis 定理仅能通过 $\Lambda^*$ 恢复速率函数的凸包；一旦 $\Lambda$ 存在不可微点或边界不陡峭（如例~\ref{ex:ch7-nonconvex-phase}），非暴露点处上下界可能发生分裂，此时应回到测度或路径空间更高层级的大偏差再用收缩原理投影。
   \item \textbf{在非梯度扩散中套用梯度上升路径}：对含非梯度循环漂移的 SDE，逆转漂移或沿势能梯度直接爬坡均非最小作用量路径（见例~\ref{ex:ch7-nongradient-spiral}），必须求解完整 Freidlin--Wentzell 几何最小作用量问题。
 \end{enumerate}
 \end{pitfall}
@@ -319,9 +319,20 @@ Varadhan 引理将经典 Laplace 渐近积分推广至无穷维概率空间，�
 \]
 取 $\limsup \frac{1}{n}\ln$ 即证上界。对任意开集 $G \subseteq \Delta_{m-1}$ 与 $\nu \in G$ 且 $D_{\KL}(\nu\,\|\,\mu) < \infty$，存在型列 $\nu^{(n)} \in G \cap \mathcal{T}_n$ 使 $\nu^{(n)} \to \nu$ 且 $\supp(\nu^{(n)}) \subseteq \supp(\nu) \subseteq \supp(\mu)$，故 $D_{\KL}(\nu^{(n)}\,\|\,\mu) \to D_{\KL}(\nu\,\|\,\mu)$。由 \eqref{eq:ch7-type-bound} 得 $\Prob(L_n\in G) \ge \Prob(L_n = \nu^{(n)}) \ge (n+1)^{-m} e^{-n D_{\KL}(\nu^{(n)}\|\mu)}$，取 $\liminf \frac{1}{n}\ln$ 即证下界。
 
-\textbf{情形 2（一般 Polish 空间升级与变分公式）}：先证 \eqref{eq:ch7-dv-kl}。对任意 $f \in C_b(\mathcal{X})$，定义倾斜概率测度 $\dd\mu_f \coloneqq e^f (\int e^f\,\dd\mu)^{-1}\dd\mu$，则当 $\nu\ll\mu$ 时有 $D_{\KL}(\nu\,\|\,\mu) - (\int f\,\dd\nu - \ln\int e^f\,\dd\mu) = D_{\KL}(\nu\,\|\,\mu_f) \ge 0$；反向对简单函数逼近 $\ln(\dd\nu/\dd\mu)$ 并用 Lusin 定理化为 $C_b(\mathcal{X})$ 即得等号，由此亦见 $D_{\KL}(\cdot\,\|\,\mu)$ 下半连续且凸。
+\textbf{情形 2（一般 Polish 空间升级与变分公式）}：先证 \eqref{eq:ch7-dv-kl}。对任意 $f \in C_b(\mathcal{X})$，定义倾斜概率测度 $\dd\mu_f \coloneqq e^f (\int e^f\,\dd\mu)^{-1}\dd\mu$，则当 $\nu\ll\mu$ 时有 $D_{\KL}(\nu\,\|\,\mu) - (\int f\,\dd\nu - \ln\int e^f\,\dd\mu) = D_{\KL}(\nu\,\|\,\mu_f) \ge 0$；反向对简单函数逼近 $\ln(\dd\nu/\dd\mu)$ 并用 Lusin 定理化为 $C_b(\mathcal{X})$ 即得等号。若 $\nu\not\ll\mu$，取 $\mu(A)=0$、$\nu(A)>0$ 的集合，对每个 $M>0$ 用有界连续函数在 $L^1(\mu+\nu)$ 中逼近 $M\mathbf 1_A$（保持值域在 $[0,M]$），则上确界至少为 $M\nu(A)$，故为无穷。由此亦见 $D_{\KL}(\cdot\,\|\,\mu)$ 下半连续且凸。
 
-对一般 Polish 空间 $\mathcal{X}$，将 $\mathcal{P}(\mathcal{X})$ 视为所有有限可测划分 $\mathcal{A} = \{A_1,\dots,A_m\}$ 诱导的有限字母表概率空间 $\Delta_{m-1}$ 的投射极限（更精确地，先在 $\mathcal{P}(\mathcal{X})$ 的较强 $\tau$-拓扑或紧化上应用定理~\ref{thm:ch7-contraction-dg}(3) 的 Dawson--G\"artner 投射极限与有限字母表 Sanov，速率函数为 $\sup_{\mathcal{A}} D_{\KL}(\nu|_{\mathcal{A}}\,\|\,\mu|_{\mathcal{A}}) = D_{\KL}(\nu\,\|\,\mu)$；再借 Polish 空间单测度 $\mu$ 的紧性构造紧集列 $K_r$ 使 $\mu(K_r^c)\le e^{-2r^2}$，从而验证 $\{L_n\}$ 在弱拓扑下指数紧，并由弱拓扑与投射拓扑的连续恒等映射收缩即得弱拓扑上的完整 Sanov 定理）。
+一般空间的下界可直接换测度。任取开集 $G$ 中满足 $D=D_{\KL}(\nu\|\mu)<\infty$ 的 $\nu$，令 $r=\dd\nu/\dd\mu$。在 $\nu^{\otimes n}$ 下，由大数律，$L_n\in G$ 且 $\sum_{i=1}^n\ln r(X_i)\le n(D+\delta)$ 的概率趋于 $1$。在此事件上换回 $\mu^{\otimes n}$，得 $\Prob(L_n\in G)\ge e^{-n(D+\delta)}(1-o(1))$。令 $\delta\downarrow0$ 并对 $\nu$ 优化即得下界。
+
+对紧集 $K$，取 $\alpha<\inf_K D_{\KL}(\cdot\|\mu)$。由变分公式，形如 $\{\nu:\int f\,\dd\nu-\ln\int e^f\,\dd\mu>\alpha\}$ 的开集可有限覆盖 $K$。每个开集的概率由指数 Markov 不等式至多为 $e^{-n\alpha}$，故得紧集上界。再由紧性选紧集 $K_r\subseteq\mathcal X$ 使 $\mu(K_r^c)\le e^{-2r^2}$。对整数 $R\ge1$，集合
+\[
+  \mathcal K_R=\{\nu:\nu(K_r^c)\le 1/r\text{ 对所有整数 }r\ge R\}
+\]
+闭且一致紧，由 Prokhorov 定理为紧集。二项展开给出
+\[
+ \Prob(L_n\notin\mathcal K_R)\le\sum_{r\ge R}2^n\mu(K_r^c)^{n/r}
+ \le 2^n\sum_{r\ge R}e^{-2nr}.
+\]
+因此经验测度列指数紧，由命题~\ref{prop:ch7-weak-to-full}(2) 即得全 LDP。
 \end{proof}
 
 Sanov 定理的直接推论为统计物理中微正则系综与正则系综等价性的数学基础——最大熵原理的严格概率论表述。
@@ -333,7 +344,7 @@ Sanov 定理的直接推论为统计物理中微正则系综与正则系综等�
   \[
     \limsup_{n\to\infty} \frac{1}{n}\ln \Prob\bigl(L_n \notin U \mid L_n \in \Gamma\bigr) \le -c_U < 0.
   \]
-  \item \textbf{有限维边缘收敛与混沌传播}：对任意固定整数 $k \ge 1$，在条件 $\{L_n \in \Gamma\}$ 下，前 $k$ 个样本 $(X_1,\dots,X_k)$ 的条件联合分布弱收敛至乘积测度 $(\nu^*)^{\otimes k}$。特别地，当 $\Gamma = \{\nu : \int \phi\,\dd\nu \in C\}$ 为光滑矩约束时，$\nu^*$ 为指数倾斜 Gibbs 态 $\frac{\dd\nu^*}{\dd\mu} \propto \exp(\langle\lambda^*, \phi\rangle)$（衔接卷八第~11 章的 Lanford--Ruelle 系综等价理论）。
+  \item \textbf{有限维边缘收敛与混沌传播}：对任意固定整数 $k \ge 1$，在条件 $\{L_n \in \Gamma\}$ 下，前 $k$ 个样本 $(X_1,\dots,X_k)$ 的条件联合分布弱收敛至乘积测度 $(\nu^*)^{\otimes k}$。特别地，当 $\Gamma = \{\nu : \int \phi\,\dd\nu \in C\}$ 为有界连续矩约束且相应的熵最小化问题存在有限的对偶最优乘子时，$\nu^*$ 为指数倾斜 Gibbs 态 $\frac{\dd\nu^*}{\dd\mu} \propto \exp(\langle\lambda^*, \phi\rangle)$（衔接卷八第~11 章的 Lanford--Ruelle 系综等价理论）。
 \end{enumerate}
 \end{proposition}
 
@@ -393,7 +404,7 @@ Sanov 定理的直接推论为统计物理中微正则系综与正则系综等�
 \]
 对闭（从而紧）集 $F \subseteq \mathcal{P}(\mathcal{X})$ 与任意 $\alpha < \inf_F I_{\mathrm{DV}}$，模仿定理~\ref{thm:ch7-gartner-ellis}(1) 为每点 $\nu \in F$ 选 $u_\nu > 0$ 使 $\langle \ln(u_\nu/Pu_\nu), \nu\rangle > \alpha$，由有限开覆盖并求和即得 $\limsup \frac{1}{n}\ln\Prob_{x_0}(L_n \in F) \le -\inf_F I_{\mathrm{DV}}$。
 
-\textbf{下界与熵表征等价（倾斜 Markov 链）}：任取 $\nu \in \mathcal{P}(\mathcal{X})$ 及转移核 $Q$ 满足 $\nu Q = \nu$、$Q \ll P$ 且 $Q$ 在 $\supp(\nu)$ 上不可约（一般情形可与原平稳测度凸组合逼近）。若 $\nu(x_0) > 0$（一般 $x_0$ 由 $P^r > 0$ 只需消耗有限步引入 $O(1)$ 因子），记 $\mathbb{Q}_{x_0}$ 为以 $Q$ 为转移核的链分布，则前 $n$ 步的 Radon--Nikodym 导数为
+\textbf{下界与熵表征等价（倾斜 Markov 链）}：任取满足 $\nu Q=\nu$ 且 $D_{\KL}(\nu\otimes Q\|\nu\otimes P)<\infty$ 的平稳流 $\nu\otimes Q$。设 $\pi$ 为 $P$ 的平稳分布，将此流与 $\pi\otimes P$ 按权重 $1-\delta,\delta$ 混合。由两边缘相同可得新的平稳流 $\nu_\delta\otimes Q_\delta$，其核与 $P$ 支集相同，故不可约。令 $\delta\downarrow0$，边缘收敛至 $\nu$，相对熵也收敛（写成有限和并约定 $0\ln 0=0$）。故只需证明 $Q$ 与 $P$ 支集相同时的下界。记 $\mathbb Q_{x_0}$ 为以 $Q$ 为转移核的链分布，则前 $n$ 步的 Radon--Nikodym 导数为
 \[
   \frac{\dd\Prob_{x_0}}{\dd\mathbb{Q}_{x_0}}(X_0,\dots,X_n)
   = \prod_{k=0}^{n-1} \frac{P(X_k, X_{k+1})}{Q(X_k, X_{k+1})}
@@ -408,7 +419,7 @@ Sanov 定理的直接推论为统计物理中微正则系综与正则系综等�
 \end{proof}
 
 \begin{remark}[第三层级过程大偏差与相对熵率]\label{rem:ch7-level3}
-若进一步考察全轨道经验过程 $R_n \coloneqq \frac{1}{n}\sum_{k=0}^{n-1}\delta_{(X_k, X_{k+1},\dots)} \in \mathcal{P}(\mathcal{X}^{\Z_{\ge 0}})$，只需先对任意有限块长 $\ell \ge 1$ 考察 $\ell$-步滑动窗口的经验测度 $R_n^{(\ell)}$（其本质为 $\mathcal{X}^\ell$ 上 Markov 链的第二层级占据测度），再应用定理~\ref{thm:ch7-contraction-dg}(3) 的 Dawson--G\"artner 投射极限，即可导出第三层级过程大偏差原理：其速率函数 $I^{(3)}(\mu) = \sup_{\ell\ge 1} I_\ell(\mu|_{\mathcal{X}^\ell})$ 为平移不变测度 $\mu$ 相对于原 Markov 过程律的\term{比相对熵}（specific relative entropy）；在非齐次或随机环境游走中，若底环境测度的绝对连续性条件破坏下半连续性，则最终速率函数由凸共轭双对偶 $H^{**} = H_{\mathrm{lsc}}$ 给出。
+若进一步考察全轨道经验过程 $R_n \coloneqq \frac{1}{n}\sum_{k=0}^{n-1}\delta_{(X_k, X_{k+1},\dots)} \in \mathcal{P}(\mathcal{X}^{\Z_{\ge 0}})$，只需先对任意有限块长 $\ell \ge 1$ 考察 $\ell$-步滑动窗口的经验测度 $R_n^{(\ell)}$（其本质为 $\mathcal{X}^\ell$ 上 Markov 链的第二层级占据测度），再应用定理~\ref{thm:ch7-contraction-dg}(3) 的 Dawson--G\"artner 投射极限，即可导出第三层级过程大偏差原理：其速率函数 $I^{(3)}(\mu) = \sup_{\ell\ge 1} I_\ell(\mu|_{\mathcal{X}^\ell})$ 为平移不变测度 $\mu$ 相对于具有同一转移核的平稳 Markov 过程律的\term{比相对熵}（specific relative entropy），对非平移不变测度则为 $+\infty$；在非齐次或随机环境游走中，若底环境测度的绝对连续性条件破坏下半连续性，对凸的熵泛函 $H$ 可用双共轭 $H^{**} = H_{\mathrm{lsc}}$ 作下半连续正则化。
 \end{remark}
 
 % ----------------------------------------------------------------------------
@@ -538,7 +549,7 @@ Freidlin--Wentzell 作用量不仅决定有限时间窗口内的罕见轨迹概�
     \qquad
     \frac{\tau^\varepsilon}{\E_{x_0}[\tau^\varepsilon]} \xrightarrow{d} \mathrm{Exp}(1).
   \]
-  进一步，对一维光滑双井梯度势 $b(x) = -V'(x)$（局部极小点 $x_0$、相邻非退化鞍点 $x_s$ 与右势阱极小点 $x_1$，势垒 $\Delta V \coloneqq V(x_s) - V(x_0)$），首达右阱 $x_1$ 的平均逃逸时间满足精确 Eyring--Kramers 渐近公式：
+  进一步，对在两端至少线性增长的一维光滑双井势 $b(x) = -V'(x)$（非退化局部极小点 $x_0$、相邻非退化鞍点 $x_s$ 与右势阱极小点 $x_1$，势垒 $\Delta V \coloneqq V(x_s) - V(x_0)$），首达右阱 $x_1$ 的平均逃逸时间满足精确 Eyring--Kramers 渐近公式：
   \begin{equation}\label{eq:ch7-kramers-1d}
     \E_{x_0}[\tau^\varepsilon_{x_1}]
     \sim \frac{2\pi}{\sqrt{V''(x_0)\,|V''(x_s)|}}\exp\!\left(\frac{2\Delta V}{\varepsilon}\right)
@@ -571,7 +582,7 @@ Freidlin--Wentzell 作用量不仅决定有限时间窗口内的罕见轨迹概�
 \]
 从而 $I_{[0,T]}(\varphi) \ge 2(V(y) - V(x_0))$，当且仅当 $\dot{\varphi} = \nabla V(\varphi) + \ell(\varphi)$ 时第一项为零并取等。
 
-\textbf{(3) 证明要点}：在 $x_0$ 周围取小闭球 $B_\rho(x_0) \subset D$，利用强 Markov 性将逃逸过程分解为重复尝试：每次从 $\partial B_\rho$ 出发，以压倒性概率在 $O(1)$ 时间内回落至 $B_\rho$，而单次尝试先触及 $\partial D$ 的概率由定理~\ref{thm:ch7-freidlin-wentzell} 的大偏差上下界夹逼为 $\exp(-(\bar{Q} \pm \eta)/\varepsilon)$。由此把 $\tau^\varepsilon$ 近似为几何次数的尝试和，同时导出 $\varepsilon\ln\E[\tau^\varepsilon]\to\bar{Q}$ 与无记忆指数分布极限 $\tau^\varepsilon/\E[\tau^\varepsilon]\xrightarrow{d}\mathrm{Exp}(1)$。对一维梯度系统，平均首达时间 $u(x) \coloneqq \E_x[\tau^\varepsilon_{x_1}]$ 满足 Kolmogorov 后向方程（第~3 章）$-V'(x) u'(x) + \frac{\varepsilon}{2}u''(x) = -1$，解得精确双积分
+\textbf{(3) 证明要点}：在 $x_0$ 周围取两个同心小球 $B_\rho(x_0)\subset B_{2\rho}(x_0) \subset D$，利用强 Markov 性将逃逸过程分解为重复尝试：每次从 $\partial B_{2\rho}$ 出发，以压倒性概率在 $O(1)$ 时间内回落至 $B_\rho$，而单次尝试先触及 $\partial D$ 的概率由定理~\ref{thm:ch7-freidlin-wentzell} 的大偏差上下界夹逼为 $\exp(-(\bar{Q} \pm \eta)/\varepsilon)$。由此把 $\tau^\varepsilon$ 近似为几何次数的尝试和，同时导出 $\varepsilon\ln\E[\tau^\varepsilon]\to\bar{Q}$ 与无记忆指数分布极限 $\tau^\varepsilon/\E[\tau^\varepsilon]\xrightarrow{d}\mathrm{Exp}(1)$。对一维梯度系统，平均首达时间 $u(x) \coloneqq \E_x[\tau^\varepsilon_{x_1}]$ 满足 Kolmogorov 后向方程（第~3 章）$-V'(x) u'(x) + \frac{\varepsilon}{2}u''(x) = -1$，解得精确双积分
 \[
   u(x_0) = \frac{2}{\varepsilon}\int_{x_0}^{x_1} e^{2V(y)/\varepsilon}\!\left(\int_{-\infty}^y e^{-2V(z)/\varepsilon}\,\dd z\right)\dd y,
 \]
@@ -584,7 +595,7 @@ Freidlin--Wentzell 作用量不仅决定有限时间窗口内的罕见轨迹概�
   b(x, y) \coloneqq -\nabla V(x, y) + \alpha J \nabla V(x, y),
   \qquad J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},
 \]
-其中 $\alpha > 0$ 为旋流强度。因 $\langle \nabla V, J\nabla V\rangle \equiv 0$，定理~\ref{thm:ch7-quasipotential-kramers}(2) 给出从 $(-1,0)$ 逃逸至鞍点 $(0,0)$ 的精确准势仍为 $Q(x_-, x_s) = 2\Delta V = 0.5000$，但最概然逃逸路径遵循 $\dot{\varphi} = \nabla V + \alpha J \nabla V$，沿横向 $y \neq 0$ 螺旋借力上爬。若直觉地取纯梯度上升直线路径 $\gamma_{\mathrm{grad}}(s) = (-1 + s, 0)$（$s \in [0,1]$），沿该路径有 $\nabla V(u, 0) = (u(u^2-1), 0)$ 且 $b(u, 0) = (-u(u^2-1), \alpha u(u^2-1))$，代入几何作用量 \eqref{eq:ch7-gmam-action} 得
+其中 $\alpha > 0$ 为旋流强度。反势流在鞍点处有两条稳定分支。沿其中向左的一支反向追踪，$V$ 以速率 $-|\nabla V|^2$ 下降，轨线被限制在 $V<1/4$ 的左侧有界分支内，故趋于该分支中唯一的临界点 $x_-$。这给出了所需异宿轨。因 $\langle \nabla V, J\nabla V\rangle \equiv 0$，定理~\ref{thm:ch7-quasipotential-kramers}(2) 给出从 $(-1,0)$ 逃逸至鞍点 $(0,0)$ 的精确准势仍为 $Q(x_-, x_s) = 2\Delta V = 0.5000$，但最概然逃逸路径遵循 $\dot{\varphi} = \nabla V + \alpha J \nabla V$，离开 $x$ 轴向上爬升。若直觉地取纯梯度上升直线路径 $\gamma_{\mathrm{grad}}(s) = (-1 + s, 0)$（$s \in [0,1]$），沿该路径有 $\nabla V(u, 0) = (u(u^2-1), 0)$ 且 $b(u, 0) = (-u(u^2-1), \alpha u(u^2-1))$，代入几何作用量 \eqref{eq:ch7-gmam-action} 得
 \[
   \widehat{S}(\gamma_{\mathrm{grad}})
   = \int_{-1}^0 \bigl(\sqrt{1 + \alpha^2} + 1\bigr) u(u^2 - 1)\,\dd u
@@ -728,7 +739,7 @@ gMAM opt-path:  S=0.5003 (2dV=0.5000) |y|=0.342
   \item \label{ex:ch7-1}\easy 独立抛掷 $n$ 次公平硬币（$X_i \stackrel{\text{i.i.d.}}{\sim} \mathrm{Bernoulli}(1/2)$）。利用定理~\ref{thm:ch7-sanov}（Sanov 定理）求正面比例不少于 $3/4$ 的事件 $\bigl\{\frac{1}{n}\sum_{i=1}^n X_i \ge \frac{3}{4}\bigr\}$ 的精确大偏差指数速率（以相对熵表示并化简为显式对数数值），并与第~4 章 Hoeffding 不等式给出的指数速率作定量比较。
   \item \label{ex:ch7-2}\easy 设 $\mathcal{X}, \mathcal{Y}$ 为 Hausdorff 空间，$f : \mathcal{X} \to \mathcal{Y}$ 为连续双射（不假定 $f^{-1}$ 连续）。若概率测度列 $\{\mu_n\}$ 在 $\mathcal{X}$ 上以良速率函数 $I$ 满足 LDP，证明由收缩原理直接可得推送列 $\{\mu_n \circ f^{-1}\}$ 满足 LDP，其速率函数恰为 $J(y) = I(f^{-1}(y))$ 且自动为良速率函数；并说明若反过来仅知 $\{\mu_n \circ f^{-1}\}$ 满足 LDP，为何在 $f^{-1}$ 不连续时不能直接推回 $\{\mu_n\}$ 的 LDP（需补充何种条件？）。
   \item \label{ex:ch7-3}\med 设 $X_1, \dots, X_n \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, 1)$，考察二维统计量 $Z_n \coloneqq \bigl(\frac{1}{n}\sum_{i=1}^n X_i,\; \frac{1}{n}\sum_{i=1}^n X_i^2\bigr) \in \R^2$。(a) 计算其标度对数矩母函数 $\Lambda(\lambda_1, \lambda_2)$ 与有效定义域 $\mathcal{D}_\Lambda$，严格验证 $\Lambda$ 满足定理~\ref{thm:ch7-gartner-ellis} 的本性光滑性（含边界陡峭性），并求出显式二维良速率函数 $\Lambda^*(u, v)$；(b) 分别对连续映射 $(u,v) \mapsto v$ 与 $(u,v) \mapsto v - u^2$ 应用收缩原理，推导归一化卡方统计量 $\chi_n^2 / n = \frac{1}{n}\sum_{i=1}^n X_i^2$ 与经验方差 $\widehat{\sigma}_n^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \bar{X}_n)^2$ 的精确速率函数。
-  \item \label{ex:ch7-4}\med 设 $X_1, \dots, X_n$ 独立同分布于概率测度 $\mu \in \mathcal{P}(\R)$，假设其对数矩母函数 $\Lambda(\theta) = \ln\int_\R e^{\theta x}\,\dd\mu(x)$ 在原点某邻域内有限，均值 $\mu_0 = \E[X_1]$，且存在 $\theta^* > 0$ 使 $\Lambda'(\theta^*) = a > \mu_0$。利用命题~\ref{prop:ch7-gibbs-conditioning}（Gibbs 条件极限定理）及相对熵变分不等式，证明：(a) 指数倾斜测度 $\dd\nu^*(x) \coloneqq e^{\theta^* x - \Lambda(\theta^*)}\,\dd\mu(x)$ 是约束集 $\Gamma_a \coloneqq \{\nu \in \mathcal{P}(\R) : \int x\,\dd\nu \ge a\}$ 上 $D_{\KL}(\cdot\,\|\,\mu)$ 的唯一极小点，且极小值恰为 $\Lambda^*(a)$；(b) 在条件 $\{\bar{X}_n \ge a\}$ 下，$X_1$ 的条件分布弱收敛至 $\nu^*$（对有界支集可直接使用弱闭性，并简要说明一般指数矩情形下截断逼近的思路）。
+  \item \label{ex:ch7-4}\med 设 $X_1, \dots, X_n$ 独立同分布于概率测度 $\mu \in \mathcal{P}(\R)$，假设其对数矩母函数 $\Lambda(\theta) = \ln\int_\R e^{\theta x}\,\dd\mu(x)$ 在原点某邻域内有限，均值 $\mu_0 = \E[X_1]$，且存在位于 $\Lambda$ 有效定义域内部的 $\theta^* > 0$ 使 $\Lambda'(\theta^*) = a > \mu_0$。证明 (a) 指数倾斜测度 $\dd\nu^*(x) \coloneqq e^{\theta^* x - \Lambda(\theta^*)}\,\dd\mu(x)$ 是约束集 $\Gamma_a \coloneqq \{\nu \in \mathcal{P}(\R) : \int |x|\,\dd\nu < \infty,\ \int x\,\dd\nu \ge a\}$ 上 $D_{\KL}(\cdot\,\|\,\mu)$ 的唯一极小点，且极小值恰为 $\Lambda^*(a)$；(b) 在条件 $\{\bar{X}_n \ge a\}$ 下，$X_1$ 的条件分布弱收敛至 $\nu^*$。有界支集情形可用命题~\ref{prop:ch7-gibbs-conditioning}，一般情形可在倾斜测度下考察有界连续函数的样本均值。
   \item \label{ex:ch7-5}\hard 考虑一维双井梯度小噪声扩散 $\dd X^\varepsilon_t = -V'(X^\varepsilon_t)\,\dd t + \sqrt{\varepsilon}\,\dd B_t$，其中 $V \in C^2(\R)$ 在 $x_0$ 处取严格局部极小、在相邻鞍点 $x_s > x_0$ 处取局部极大，且在开区间 $(x_0, x_s)$ 上严格满足 $V'(x) > 0$。严格证明：从 $x_0$ 到达 $x_s$ 的 Freidlin--Wentzell 准势函数精确等于 $Q(x_0, x_s) = 2\bigl(V(x_s) - V(x_0)\bigr)$（须同时给出下界证明与可达上界路径族构造），并指出最小作用量在有限时间 $T$ 内无法严格达到、只能由时间反转梯度上升异宿轨 $\dot{\varphi} = +V'(\varphi)$ 在 $T \to +\infty$ 时渐近实现。
-  \item \label{ex:ch7-6}\codeex 编写自包含 Python 程序模拟一维双井势 $V(x) = \frac{1}{4}(x^2 - 1)^2$（势垒 $\Delta V = V(0) - V(-1) = \frac{1}{4}$）上的小噪声 Langevin 扩散 $\dd X^\varepsilon_t = -V'(X^\varepsilon_t)\,\dd t + \sqrt{2\varepsilon}\,\dd B_t$（从左势阱 $x_0 = -1$ 出发，记录首达右势阱 $x_1 = +1$ 的逃逸时间 $\tau^\varepsilon$）。在 $\varepsilon \in \{0.10, 0.08, 0.065, 0.055\}$ 上各模拟 $500$ 条轨道：(a) 对最小 $\varepsilon$ 检验归一化逃逸时间 $\tau^\varepsilon / \widehat{\E}[\tau^\varepsilon]$ 与标准指数分布 $\mathrm{Exp}(1)$ 的直方图 $L^1$ 距离、变异系数及 Kolmogorov--Smirnov 统计量；(b) 将样本平均逃逸时间与精确一维后向 ODE 双积分及一阶 Kramers 公式比对，并对 $\ln\widehat{\E}[\tau^\varepsilon]$ 关于 $1/\varepsilon$ 作线性回归，验证 Kramers 对数斜率吻合理论值 $\Delta V = 0.25$。
+  \item \label{ex:ch7-6}\codeex 编写自包含 Python 程序模拟一维双井势 $V(x) = \frac{1}{4}(x^2 - 1)^2$（势垒 $\Delta V = V(0) - V(-1) = \frac{1}{4}$）上的小噪声 Langevin 扩散 $\dd X^\varepsilon_t = -V'(X^\varepsilon_t)\,\dd t + \sqrt{2\varepsilon}\,\dd B_t$（从左势阱 $x_0 = -1$ 出发，记录首达右势阱 $x_1 = +1$ 的逃逸时间 $\tau^\varepsilon$）。在 $\varepsilon \in \{0.10, 0.08, 0.065, 0.055\}$ 上各模拟 $500$ 条轨道：(a) 对最小 $\varepsilon$ 检验归一化逃逸时间 $\tau^\varepsilon / \widehat{\E}[\tau^\varepsilon]$ 与标准指数分布 $\mathrm{Exp}(1)$ 分箱概率的 $\ell^1$ 距离（包含尾箱）、变异系数及 Kolmogorov--Smirnov 统计量；(b) 将样本平均逃逸时间与精确一维后向 ODE 双积分及一阶 Kramers 公式比对，并对 $\ln\widehat{\E}[\tau^\varepsilon]$ 关于 $1/\varepsilon$ 作线性回归，验证 Kramers 对数斜率吻合理论值 $\Delta V = 0.25$。
 \end{exercises}

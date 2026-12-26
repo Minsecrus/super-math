@@ -43,7 +43,7 @@ $$
 Q_i(x, y) \coloneqq -\det(M_i x - N_i y) \qquad (i = 1, 2, 3).
 $$
 
-直接展开可见三者恒具有**同一判别式** $D$。群 $\mathrm{SL}_2({\mathbb{Z}})^3$ 沿三个方向自然作用保持判别式，规定凡由同一本原立方体产生的三个型在群中满足关系
+直接展开可见三者恒具有**同一判别式** $D$。群 $\mathrm{SL}_2({\mathbb{Z}})^3$ 沿三个方向自然作用保持判别式，规定若同一立方体产生的三个型均为本原正定型，则它们在群中满足关系
 
 $$
 [Q_1] \cdot [Q_2] \cdot [Q_3] = [Q_0],
@@ -79,7 +79,7 @@ $$
 > [!IMPORTANT] 定理 8.5（偶正定幺模格存在必满足 $8 \mid n$）
 > 若 ${\mathbb{R}}^n$ 中存在正定偶幺模格 $\Lambda$，则维数 $n$ 必为 $8$ 的倍数（$8 \mid n$）。
 
-**证明.** 考察 $\Lambda$ 的 Jacobi **$\theta$-级数**（在复上半平面 $\tau \in \mathbb{H}$ 上绝对一致收敛的全纯函数）：
+**证明.** 考察 $\Lambda$ 的 Jacobi **$\theta$-级数**（在复上半平面 $\tau \in \mathbb{H}$ 上绝对收敛且在每个紧子集上一致收敛的全纯函数）：
 
 $$
 \Theta_\Lambda(\tau) \coloneqq \sum_{x\in\Lambda} e^{\pi i \tau \|x\|_2^2}.
@@ -142,7 +142,7 @@ $$
 > [!IMPORTANT] 定理 8.8（Hasse–Minkowski 局部–整体定理）
 > 设 $Q(x_1, \dots, x_n) = \sum_{i=1}^n a_i x_i^2$（$a_i \in {\mathbb{Q}}^\times$）为 ${\mathbb{Q}}$ 上非退化对角二次型（任意非退化二次型均可经配方法对角化）。则 $Q$ 在 ${\mathbb{Q}}$ 上表示 $0$（即存在 $x \in {\mathbb{Q}}^n\setminus\{0\}$ 使 $Q(x) = 0$），当且仅当 $Q$ 在 ${\mathbb{R}}$ 上以及在一切 $p$-进域 ${\mathbb{Q}}_p$ 上均表示 $0$。
 
-**证明.** 必要性平凡（因 ${\mathbb{Q}} \hookrightarrow {\mathbb{Q}}_v$）。下证充分性，按变量个数 $n$ 逐级推进（将 $a_i$ 同乘公倍数平方可设 $a_i \in {\mathbb{Z}}\setminus\{0\}$ 且无平方因子）：
+**证明.** 必要性平凡（因 ${\mathbb{Q}} \hookrightarrow {\mathbb{Q}}_v$）。下证充分性，按变量个数 $n$ 逐级推进（对各变量分别作有理数倍伸缩可设 $a_i \in {\mathbb{Z}}\setminus\{0\}$ 且无平方因子）：
 
 1. **$n = 2$（$a_1 x^2 + a_2 y^2 = 0$）**：局部有解即 $-a_1/a_2 \in ({\mathbb{Q}}_v^\times)^2$ 对所有 $v$ 成立；特别地 $-a_1/a_2 > 0$ 且对每个素数 $p$ 其 $p$-进赋值 $v_p(-a_1/a_2)$ 为偶数，故 $-a_1/a_2 \in ({\mathbb{Q}}^\times)^2$，从而有整体非零解。
 2. **$n = 3$（Legendre 定理：$a x^2 + b y^2 + c z^2 = 0$）**：乘以 $-c$ 并重命名变量，等价于 $x^2 - a y^2 - b z^2 = 0$（$a, b$ 无平方因子整数）。对 $m \coloneqq |a| + |b| \ge 2$ 作强归纳（不失一般性 $|a| \le |b|$）。若 $|b| = 1$（即 $a, b \in \{\pm 1\}$），由 ${\mathbb{R}}$ 有解排除 $a=b=-1$，其余三情形 $(1,1), (1,-1), (-1,1)$ 均显含解 $(1,1,0)$ 或 $(1,0,1)$。现设 $|b| \ge 2$。因 $(a, b)_p = 1$ 对每个奇素数 $p \mid b$ 成立，由定义 8.6(2) 知当 $p\nmid a$ 时 $\left(\frac{a}{p}\right) = 1$（而 $p\mid a$ 时取 $t\equiv 0\pmod p$）；若 $2\mid b$，模 $2$ 同余 $t^2 \equiv a\pmod 2$ 对任意整数 $a$ 皆可解。由中国剩余定理，存在 $|t| \le |b|/2$ 使 $t^2 \equiv a \pmod{|b|}$，写 $t^2 - a = b b'$（$b' \in {\mathbb{Z}}$）。若 $b' = 0$ 则 $a = t^2$ 已得解 $(t, 1, 0)$；否则估算大小：
@@ -180,7 +180,7 @@ $$
 >   \;=\; \frac{|B_{n/2}|}{n}\prod_{j=1}^{n/2 - 1} \frac{|B_{2j}|}{4j}. \tag{8.2}
 > $$
 
-（注意该公式亦等价于 Tamagawa 数恒等式 $\tau(\mathrm{SO}(Q)) = 2$ 在 ${\mathbb{A}}_{\mathbb{Q}}$ 上的体积计算：将 $\mathrm{SO}(Q)({\mathbb{Q}})\backslash \mathrm{SO}(Q)({\mathbb{A}}_{\mathbb{Q}})$ 按开紧子群 $K_f = \prod_p \operatorname{Aut}(L\otimes{\mathbb{Z}}_p)$ 拆成双陪集，每一类 $[L]$ 恰好贡献体积 $1/|\operatorname{Aut}(L)|$，故全局体积 $2$ 被局部 $p$-进表示密度 $\alpha_p$ 与无穷位体积因子 $\alpha_\infty$ 之积归一化后恰导出 (8.2)；这正是 Siegel–Weil 公式与第 10 章 Adèle 测度理论的巅峰交汇。）
+（注意该公式亦等价于 Tamagawa 数恒等式 $\tau(\mathrm{SO}(Q)) = 2$ 在 ${\mathbb{A}}_{\mathbb{Q}}$ 上的体积计算：在有限位取开紧子群 $K_f^+=\prod_p \bigl(\operatorname{Aut}(L\otimes{\mathbb{Z}}_p)\cap\mathrm{SO}(Q)({\mathbb{Q}}_p)\bigr)$，按真等距类分解体积。若 $L$ 有行列式为 $-1$ 的自同构，则一个真等距类的权为 $1/|\operatorname{Aut}^+(L)|=2/|\operatorname{Aut}(L)|$，其中 $\operatorname{Aut}^+(L)$ 为行列式为 $1$ 的自同构群。否则同一等距类分成两个真等距类，合计权仍为 $2/|\operatorname{Aut}(L)|$。结合无穷位与各有限位的体积因子即可导出 (8.2)；这正是 Siegel–Weil 公式与第 10 章 Adèle 测度理论的巅峰交汇。）
 
 在低维上，质量公式展现惊人的精确验证力：
 

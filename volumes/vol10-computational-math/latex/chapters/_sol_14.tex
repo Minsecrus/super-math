@@ -70,7 +70,7 @@
   = \frac{\ell_{t,i}^2}{p_{t,i}} - \ell_{t,i}^2
   = \ell_{t,i}^2\,\frac{1 - p_{t,i}}{p_{t,i}}.
 \]
-当某条臂被长期压低至 $p_{t,i}\ll 1$ 时，一旦偶发抽中该臂，$\widehat{\ell}_{t,i}$ 会产生量级为 $O(p_{t,i}^{-1})$ 的剧烈脉冲，使高概率遗憾界难以控制。若改用混合探索分布 $p'_{t,i} = (1-\gamma)p_{t,i} + \gamma/K$（$\gamma\in(0,1)$），则所有臂满足 $p'_{t,i} \ge \gamma/K$，将估计幅值与方差一致截断在 $O(K/\gamma)$ 内；代价是每轮以概率 $\gamma$ 强制均匀随机选臂，对累积期望遗憾引入至多 $\gamma T$ 的额外探索偏差。
+当某条臂被长期压低至 $p_{t,i}\ll 1$ 时，一旦偶发抽中该臂，$\widehat{\ell}_{t,i}$ 会产生量级为 $O(p_{t,i}^{-1})$ 的剧烈脉冲，使高概率遗憾界难以控制。若改用混合探索分布 $p'_{t,i} = (1-\gamma)p_{t,i} + \gamma/K$（$\gamma\in(0,1)$），则所有臂满足 $p'_{t,i} \ge \gamma/K$，将估计幅值与方差一致截断在 $O(K/\gamma)$ 内。抽样概率与分母同时换成 $p'_{t,i}$ 后，损失估计仍无偏。对同一历史，实际单步期望损失的变化为 $\langle p'_t-p_t,\ell_t\rangle=\gamma\langle\mathbf{1}/K-p_t,\ell_t\rangle$，绝对值至多 $\gamma$。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch14-4}]
@@ -136,11 +136,11 @@
 \[
   \|\gamma P^\pi h\|_W = \sqrt{0.1\cdot 0.81^2 + 0.9\cdot 0.81^2} = 0.81 > \sqrt{0.1} = \|h\|_W.
 \]
-收缩常数被放大至 $0.81/\sqrt{0.1} \approx 2.56 > 1$。根源在于 (a) 中最后一步 $w^T P^\pi = d^{\pi T} \neq w^T$ 失效，无法闭环回原加权范数。
+这一方向的范数比为 $0.81/\sqrt{0.1} \approx 2.56 > 1$。由于 $w^T P^\pi = (d^\pi)^T \neq w^T$，(a) 中最后一步失效，无法闭环回原加权范数。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch14-6}]
-在连续倒立摆 LQR 中将 $R$ 改为 $4$，CARE \eqref{eq:ch14-care} 的 $(1,1)$ 分量方程化为 $2p_{12} - p_{12}^2/4 + 1 = 0$，即 $(p_{12}/4)^2 - 2(p_{12}/4) - \frac{1}{4} = 0$，正根给出角度增益 $K_1 = p_{12}/4 = 1 + \frac{\sqrt{5}}{2}$。在 Baird 反例中，半梯度更新忽略目标项 $\gamma P^\pi\Phi w$ 的参数梯度，而残差梯度法直接沿均方 Bellman 误差 $\frac{1}{2}\|(\Phi - \gamma P^\pi\Phi)w\|_{D_b}^2$ 的负梯度更新，其更新矩阵为对称半负定阵 $-(\Phi-\gamma P^\pi\Phi)^T D_b(\Phi-\gamma P^\pi\Phi)$，必保证稳定收敛。验证程序如下：
+在连续倒立摆 LQR 中将 $R$ 改为 $4$，CARE \eqref{eq:ch14-care} 的 $(1,1)$ 分量方程化为 $2p_{12} - p_{12}^2/4 + 1 = 0$，即 $(p_{12}/4)^2 - 2(p_{12}/4) - \frac{1}{4} = 0$，正根给出角度增益 $K_1 = p_{12}/4 = 1 + \frac{\sqrt{5}}{2}$。在 Baird 反例中，记 $C\coloneqq(I-\gamma P^\pi)\Phi$。半梯度 TD 将自举目标 $\gamma P^\pi\Phi w$ 视为常量，残差梯度法则对 $\frac{1}{2}\|Cw\|_{D_b}^2$ 求导，迭代为 $w_{k+1}=(I-\alpha C^T D_b C)w_k$。
 
 \begin{pythoncode}
 import numpy as np
@@ -178,11 +178,13 @@ w_sg, w_rg = w0.copy(), w0.copy()
 alpha = 0.05
 for k in range(401):
     if k in (0, 100, 400):
+        msbe_sg = np.linalg.norm(B_err @ Phi @ w_sg) / 7**0.5
         msbe_rg = np.linalg.norm(B_err @ Phi @ w_rg) / 7**0.5
         nsg = np.linalg.norm(w_sg)
         nrg = np.linalg.norm(w_rg)
         print(f"k={k:3d}: SG |w|={nsg:7.2f} "
-              f"RG |w|={nrg:5.2f} RG_err={msbe_rg:.3e}")
+              f"RG |w|={nrg:5.2f} SG_err={msbe_sg:.3e} "
+              f"RG_err={msbe_rg:.3e}")
     w_sg = w_sg + alpha * (M_sg @ w_sg)
     w_rg = w_rg + alpha * (M_rg @ w_rg)
 assert np.linalg.norm(w_sg) > 100.0 and msbe_rg < 0.05
@@ -192,9 +194,11 @@ assert np.linalg.norm(w_sg) > 100.0 and msbe_rg < 0.05
 \begin{verbatim}
 LQR R=4: res=4.29e-14 K1=2.118034 exact=2.118034
 LQR R=4: eigs=(-1.1180, -1.0000)
-k=  0: SG |w|=  10.34 RG |w|=10.34 RG_err=8.221e+00
-k=100: SG |w|= 100.38 RG |w|= 8.76 RG_err=7.378e-03
-k=400: SG |w|=5159.18 RG |w|= 8.76 RG_err=7.375e-03
+k=  0: SG |w|=  10.34 RG |w|=10.34 SG_err=8.221e+00 RG_err=8.221e+00
+k=100: SG |w|= 100.38 RG |w|= 8.76 SG_err=2.895e+01 RG_err=7.378e-03
+k=400: SG |w|=5159.18 RG |w|= 8.76 SG_err=1.060e+03 RG_err=7.375e-03
 \end{verbatim}
-输出精确证实：(1) 控制代价增至 $4$ 倍后，Riccati 残差为 $4.29\times 10^{-14}$，角度反馈增益为 $2.118034 = 1+\frac{\sqrt{5}}{2}$，两闭环极点为 $-1.1180$ 与 $-1.0000$，均严格稳定；(2) 在 Baird 反例中，从经典初值 $w_0=(1,1,1,1,1,1,10,1)^T$ 出发，半梯度 TD 因 $w_0$ 在正特征方向上有非零分量，权重范数在 $400$ 步内由 $10.34$ 增至 $5159.18$，而残差梯度法将权重范数平稳收敛于 $8.76$，$D_b$-加权 Bellman 误差范数由 $8.221$ 降至 $7.375\times 10^{-3}$。
+当 $R=4$ 时，角度反馈增益 $K_1=1+\frac{\sqrt{5}}{2}\approx 2.118034$，两闭环极点均为负实数。在 Baird 反例中，第 $400$ 步半梯度 TD 与残差梯度法的权重范数分别为 $5159.18$ 和 $8.76$，前者的加权 Bellman 残差范数已增至约 $1.060\times10^3$，后者的加权 Bellman 残差范数已降至 $7.375\times 10^{-3}$。
+
+由于 $\alpha\lambda_{\max}(C^TD_bC)\approx 0.112<2$，残差梯度法收敛到 $w_0$ 在 $\ker C=\ker\Phi$ 上的正交投影。该零空间由 $v=(1,1,1,1,1,1,4,-2)^T$ 张成，故权重范数的极限为 $|v^T w_0|/\|v\|_2=44/\sqrt{26}\approx 8.63$。
 \end{solution}

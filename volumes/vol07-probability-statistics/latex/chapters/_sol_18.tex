@@ -28,7 +28,7 @@
    = \frac{n_{k+1}(n - n_{k+1})}{n^3} \\
   &= \frac{\widehat{S}_n(t)\bigl(1 - \widehat{S}_n(t)\bigr)}{n}.
 \end{align*}
-当 $t < t_1$ 或 $t \ge t_m$ 时两端均为 $0$。因此无删失情形下 Greenwood 公式精确退化为二项比例估计 $\widehat{S}_n(t)$ 的标准抽样方差估计。
+当 $t < t_1$ 或 $t \ge t_m$ 时两端均为 $0$（在末次失效时，Greenwood 式按上一步已化简的表达式取极限）。因此无删失情形下 Greenwood 公式精确退化为二项比例估计 $\widehat{S}_n(t)$ 的标准抽样方差估计。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-2}]
@@ -114,13 +114,13 @@
   = \int_0^t K(s)^2\,\dd\langle M\rangle(s)
   = \int_0^t \left(\frac{\widehat{S}_{\mathrm{KM}}(s-)}{S(s)}\right)^2 \frac{J(s)}{Y(s)}\,\dd H(s).
 \]
-当 $n\to\infty$ 时，$\widehat{S}_{\mathrm{KM}}(s-)/S(s) \xrightarrow{\Prob} 1$，故 $\Var(\widehat{S}_{\mathrm{KM}}(t)) \approx S(t)^2 \int_0^t \frac{J(s)}{Y(s)}\,\dd H(s)$。在离散事件时刻 $t_j$，条件失效比例 $\widehat{q}_j = d_j/n_j$ 服从近似二项模型 $\mathrm{Bin}(n_j, q_j)/n_j$，其方差为 $q_j(1-q_j)/n_j$；由 Delta 方法，$\ln(1 - \widehat{q}_j)$ 的条件方差为
+若 $\Prob(\widetilde T_i\ge t)>0$ 且样本同分布，则当 $n\to\infty$ 时，$\widehat{S}_{\mathrm{KM}}(s-)/S(s) \xrightarrow{\Prob} 1$，故 $\Var(\widehat{S}_{\mathrm{KM}}(t)) \approx S(t)^2 \int_0^t \frac{J(s)}{Y(s)}\,\dd H(s)$。在离散事件时刻 $t_j$，条件失效比例 $\widehat{q}_j = d_j/n_j$ 服从近似二项模型 $\mathrm{Bin}(n_j, q_j)/n_j$，其方差为 $q_j(1-q_j)/n_j$；由 Delta 方法，$\ln(1 - \widehat{q}_j)$ 的条件方差为
 \[
   \Var\bigl(\ln(1 - \widehat{q}_j) \mid \mathcal{F}_{t_j-}\bigr)
   \approx \frac{q_j(1-q_j)/n_j}{(1-q_j)^2}
   = \frac{q_j}{n_j(1-q_j)}.
 \]
-代入 $\widehat{q}_j = d_j/n_j$ 恰得增量 $\frac{d_j}{n_j(n_j-d_j)}$：当 $d_j \ll n_j$ 时它与 Nelson--Aalen 替代增量 $d_j/n_j^2$ 一阶等价，且在有限样本出现结值或无删失情形时能够精确匹配二项方差（见习题~\ref{ex:ch18-1}）。
+代入 $\widehat{q}_j = d_j/n_j$ 恰得增量 $\frac{d_j}{n_j(n_j-d_j)}$：当 $d_j \ll n_j$ 时它与 Nelson--Aalen 替代增量 $d_j/n_j^2$ 一阶等价，且在无删失情形下即使出现结值也能够精确匹配二项方差（见习题~\ref{ex:ch18-1}）。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch18-5}]
@@ -198,6 +198,7 @@ def eval_step(ut, s, t0):
     i = np.searchsorted(ut, t0, side="right") - 1
     return 1.0 if i < 0 else float(s[i])
 
+ut0, s0_km = km_curve(Y[x == 0], d[x == 0])
 ut1, s1_km = km_curve(Y[x == 1], d[x == 1])
 
 # Cox 偏似然 Newton 求解器与 Breslow 基准累加风险
@@ -274,5 +275,5 @@ t=1.6: true=0.128 KM=0.117 (e=0.011) Cox=0.178 (e=0.050)
 LogRank full: chi2=2.70 p=0.100
 LogRank t<=t*: chi2=122.69 p=1.63e-28
 \end{verbatim}
-实测结果清晰揭示了违背比例风险假设时的双重失效：(1) 常系数 Cox 模型将早期的保护效应与晚期的超额风险强行折衷为近似零系数 $\widehat\beta = -0.098$，导致在交叉前 $t=0.4$ 处严重低估处理组生存率（Cox $0.819$ vs 真值 $0.938$，误差 $0.119$ 为 KM 误差 $0.010$ 的近 $12$ 倍），而在交叉后 $t=1.6$ 处又系统性高估生存率（Cox $0.178$ vs 真值 $0.128$，相对误差高达 $39\%$）；相反，完全非参数的 KM 曲线在两个时刻均保持约 $0.01$ 的高精度。(2) 全程 Log-rank 检验因正负鞅残差在 $t^* = 0.736$ 两侧相互抵消，统计量坍缩至 $\chi^2 = 2.70$（$p=0.100$），在 $5\%$ 显著性水平下甚至无法拒绝同分布零假设；而截断至早期窗口 $t\le t^*$ 的 Log-rank 检验立即可测出极强差异（$\chi^2 = 122.69,\, p=1.63\times 10^{-28}$）。
+实测结果清晰揭示了违背比例风险假设时的双重失效：(1) 常系数 Cox 模型将早期的保护效应与晚期的超额风险强行折衷为近似零系数 $\widehat\beta = -0.098$，导致在交叉前 $t=0.4$ 处严重低估处理组生存率（Cox $0.819$ vs 真值 $0.938$，误差 $0.119$ 为 KM 误差 $0.010$ 的近 $12$ 倍），而在交叉后 $t=1.6$ 处又系统性高估生存率（Cox $0.178$ vs 真值 $0.128$，相对误差高达 $39\%$）；相反，完全非参数的 KM 曲线在两个时刻均保持约 $0.01$ 的高精度。(2) 全程 Log-rank 检验因正负得分贡献在 $t^* = 0.736$ 两侧相互抵消，统计量坍缩至 $\chi^2 = 2.70$（$p=0.100$），在 $5\%$ 显著性水平下甚至无法拒绝同分布零假设；而截断至早期窗口 $t\le t^*$ 的 Log-rank 检验立即可测出极强差异（$\chi^2 = 122.69,\, p=1.63\times 10^{-28}$）。
 \end{solution}

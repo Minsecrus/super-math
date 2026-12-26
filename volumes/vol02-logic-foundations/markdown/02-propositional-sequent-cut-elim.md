@@ -212,7 +212,7 @@ $$
 
 ### Python：带归约轨迹统计的命题 **LK** 切消重写器
 
-下方纯标准库脚本以语法树表示命题 **LK** 推导，对 $(\land\mathrm{R})/(\land\mathrm{L})$、$(\to\mathrm{R})/(\to\mathrm{L})$ 及公理/弱化执行精确的切消（Mix 风格）重写，并统计消切前后推导高度与节点数。
+下方脚本用语法树表示命题 **LK** 推导，省略交换步骤。它演示合取、蕴含和否定的主规则对消及合取规则上的切上移，保留未实现的切，并核对两个例子在消切前后的结论。
 
 ```python
 from dataclasses import dataclass
@@ -280,7 +280,8 @@ def elim_top_cut(left: Proof, right: Proof, A: Form) -> Proof:
     if right.rule == "&R":
         s0 = elim_top_cut(left, right.subs[0], A)
         s1 = elim_top_cut(left, right.subs[1], A)
-        return Proof("&R", left.lhs + right.lhs[1:], right.rhs, (s0, s1))
+        return Proof("&R", left.lhs + right.lhs[1:],
+                     left.rhs[:-1] + right.rhs, (s0, s1))
     # 其余情形保留占位 (完整 LK 含全部交换与弱化)
     return Proof("Cut", left.lhs + right.lhs[1:], left.rhs[:-1] + right.rhs, (left, right), A)
 
@@ -294,7 +295,9 @@ A, B, C = atom("A"), atom("B"), atom("C")
 # 示范复合切: Cut on (A and B) with and-R and and-L1
 axA = Proof("Ax", (A,), (A,))
 axB = Proof("Ax", (B,), (B,))
-left_and = Proof("&R", (A, B), (conj(A, B),), (axA, axB))
+weakA = Proof("WL", (A, B), (A,), (axA,))
+weakB = Proof("WL", (A, B), (B,), (axB,))
+left_and = Proof("&R", (A, B), (conj(A, B),), (weakA, weakB))
 right_and = Proof("&L1", (conj(A, B),), (A,), (axA,))
 proof_and = Proof("Cut", (A, B), (A,), (left_and, right_and), conj(A, B))
 
@@ -308,11 +311,13 @@ id_ab = Proof("->R", (), (imp(conj(A, B), conj(A, B)),), (Proof("&R", (conj(A, B
 elim_ab = Proof("->L", (imp(conj(A, B), conj(A, B)), A, B), (A,), (left_and, right_and))
 nested = Proof("Cut", (A, B), (A,), (id_ab, elim_ab), imp(conj(A, B), conj(A, B)))
 cf_nested = cut_elim(nested)
+for p, q in [(proof_and, cf_and), (nested, cf_nested)]:
+    assert (p.lhs, p.rhs) == (q.lhs, q.rhs) and not has_cut(q)
 print(f"Nested before: size={size(nested)}, height={height(nested)}, has_cut={has_cut(nested)}")
 print(f"Nested after : size={size(cf_nested)}, height={height(cf_nested)}, has_cut={has_cut(cf_nested)}")
 ```
 
-  **运行结果与观察**：简单 $(\land\mathrm{R})/(\land\mathrm{L}_1)$ 带切推导从 `size=6, height=3` 直接约简为公理 $A\Rightarrow A$（`size=1, height=1`，`has_cut=False`），再作一次左弱化即得原结论 $A,B\Rightarrow A$；嵌套的 $(\to\mathrm{R})/(\to\mathrm{L})$ 推导经切降阶与右规则上移，从 `size=13, height=5` 约简为 `size=1, height=1` 且无任何切残留，直观印证了主规则对消如何逐步降低切公式复杂度。
+  两棵树先用左弱化把 $A\Rightarrow A$ 与 $B\Rightarrow B$ 的前件统一为 $A,B$，再用 $(\land\mathrm{R})$ 合并。第一棵树有 $8$ 个节点、高度为 $4$，嵌套切的第二棵树有 $15$ 个节点、高度为 $5$。消切后两者都只需由 $A\Rightarrow A$ 作一次左弱化得到 $A,B\Rightarrow A$，节点数和高度均为 $2$。
 
 ### Lean 4：无 `Classical` 公理的构造性命题自然演绎证明
 
@@ -363,5 +368,5 @@ end ConstructiveND
 2. **2.2** **[基础]**  (1) 在命题矢列演算 $\mathbf{LK}$ 中证明：由 $A\Rightarrow B$ 与 $\Rightarrow A$ 借助 Cut 规则可推出 $\Rightarrow B$（即 Cut 模拟分离规则 `MP`）；(2) 写出经典 Peirce 定律 $\Rightarrow ((P\to Q)\to P)\to P$ 的完整无切 $\mathbf{LK}$ 推导，并标明关键收缩规则的使用位置。
 3. **2.3** **[进阶]**  （**Maehara 分区法证明命题 Craig 插值**）对无切命题 $\mathbf{LK}$ 推导的任意矢列分区 $(\Gamma_1;\Gamma_2 \Rightarrow \Delta_1;\Delta_2)$（即 $\Gamma=\Gamma_1\cup\Gamma_2$、$\Delta=\Delta_1\cup\Delta_2$），证明必存在插值公式 $I$ 使：(a) $\Gamma_1\Rightarrow\Delta_1, I$ 与 $I,\Gamma_2\Rightarrow\Delta_2$ 皆可导；(b) $\mathrm{var}(I)\subseteq \mathrm{var}(\Gamma_1\cup\Delta_1)\cap\mathrm{var}(\Gamma_2\cup\Delta_2)$。据此推导出 $\models A\to B$ 的 Craig 插值定理。
 4. **2.4** **[进阶]**  补齐定理 2.4 基础秩 $r=2$ 情形下两个主规则对消分支的完整推导：(1) $A = B\to C$（左前提 $(\to\mathrm{R})$，右前提 $(\to\mathrm{L})$）；(2) $A = \neg B$（左前提 $(\neg\mathrm{R})$，右前提 $(\neg\mathrm{L})$）。明确指出每一步所调用的归纳假设是“降秩”还是“降度”。
-5. **2.5** **[挑战]**  考察鸽巢原理公式 $\mathrm{PHP}_n^{n+1}$（将 $n+1$ 只鸽子放入 $n$ 个洞，断言“每鸽至少一洞，且无两鸽同洞”导致矛盾）。(1) 说明为何它在引入辅助定义（或允许 Cut）后存在多项式规模证明，而直接用命题归结/树形无切 $\mathbf{LK}$ 反驳时呈现指数级下界直觉；(2) 设谓词 $A_0(x)$ 满足 $A_0(0)$ 与 $\forall x\,(A_0(x)\to A_0(x+1))$，递归令 $A_{k+1}(x)\coloneqq\forall y\,\bigl(A_k(y)\to A_k(y+2^x)\bigr)$。证明每个 $A_k$ 也满足这两条，由此说明为何 $O(n)$ 步带切推导即可得到 $A_0(2_n(0))$，而无切推导至少需要 $2_n(0)$ 步。
-6. **2.6** **[编程]**  用纯 Python 标准库编写完整命题归结（Resolution）证明搜索器（含重言子句过滤、子句去重与单位传播优先策略），在随机生成的 $3$-SAT 实例（变元数 $n=10$，子句密度 $m/n \in \{2.0, 4.3, 6.0\}$）上实测记录导出空子句或饱和停机的子句总数，观察相变阈值 $m/n\approx 4.26$ 附近的搜索峰现象。
+5. **2.5** **[挑战]**  考察鸽巢原理公式 $\mathrm{PHP}_n^{n+1}$（将 $n+1$ 只鸽子放入 $n$ 个洞，断言“每鸽至少一洞，且无两鸽同洞”导致矛盾）。(1) 说明为何它在引入辅助定义（或允许 Cut）后存在多项式规模证明，而直接用命题归结/树形无切 $\mathbf{LK}$ 反驳时呈现指数级下界直觉；(2) 在纯逻辑推导中以 $A_0$ 为未解释的一元谓词，项按自然数加法和幂的恒等式化简，按推理步数计长。设 $A_0(0)$ 与 $\forall x\,(A_0(x)\to A_0(x+1))$，递归令 $A_{k+1}(x)\coloneqq\forall y\,\bigl(A_k(y)\to A_k(y+2^x)\bigr)$。证明每个 $A_k$ 也满足这两条，由此说明为何 $O(n)$ 步带切推导即可得到 $A_0(2_n(0))$，而无切推导至少需要 $2_n(0)$ 步。
+6. **2.6** **[编程]**  用纯 Python 标准库编写完整命题归结（Resolution）证明搜索器（含重言子句过滤、子句去重与单位传播优先策略），在随机生成的 $3$-SAT 实例（变元数 $n=10$，子句密度 $m/n \in \{2.0, 4.3, 6.0\}$）上用逐变量归结消元法记录导出空子句或消去全部变元时的累计子句数，比较三组实例的搜索开销。

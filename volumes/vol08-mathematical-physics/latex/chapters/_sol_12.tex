@@ -7,7 +7,7 @@
   W_2(v_H) &\coloneqq (1 + v_H)^2 + (1 + v_H) + (q - 2) = v_H^2 + 3v_H + q && (\text{恰有两个相等}), \\
   W_1(v_H) &\coloneqq 3(1 + v_H) + (q - 3) = 3v_H + q && (\text{三者互异},\ q \ge 3).
 \end{align*}
-另一方面，对三角格 $\mathbb{T}$ 上以 $\sigma_a, \sigma_b, \sigma_c$ 为顶点的三角形单元（三条边权均为 $v_T$），对应三种模式的边权乘积分别为 $(1 + v_T)^3$、$1 + v_T$ 与 $1$。星--三角精确等价要求存在常数 $R > 0$ 使 $W_3 = R(1 + v_T)^3$、$W_2 = R(1 + v_T)$ 与 $W_1 = R$ 同时成立。
+另一方面，对三角格 $\mathbb{T}$ 上以 $\sigma_a, \sigma_b, \sigma_c$ 为顶点的三角形单元（三条边权均为 $v_T$），对应三种模式的边权乘积分别为 $(1 + v_T)^3$、$1 + v_T$ 与 $1$。星--三角精确等价要求存在常数 $R > 0$ 使 $W_3 = R(1 + v_T)^3$、$W_2 = R(1 + v_T)$ 与 $W_1 = R$ 同时成立。为涵盖 $q<3$ 或非整数的情形，直接在随机簇展开中按三个端点的连通分划比较。星形的全分离、指定一对连通、全连通三类权重分别为 $q+3v_H,v_H^2,v_H^3$，其中孤立中心点贡献 $q$。三角形的对应权重为 $1,v_T,3v_T^2+v_T^3$。这三组权重按同一比例匹配，正好给出上述三个等式，且不再依赖颜色数必须为整数。
 
 由后两式之比立得 $1 + v_T = \frac{W_2}{W_1} = 1 + \frac{v_H^2}{3v_H + q}$，即
 \[
@@ -25,7 +25,7 @@
       &= v_T(v_T + 3)^2\bigl(v_T^3 + 3v_T^2 + 3v_T + 1\bigr)
        = W_1 (1 + v_T)^3.
 \end{align*}
-因此星--三角变换在 $(v_T, v_H)$ 处对一切 $q \ge 1$ 严格闭合，将蜂窝格 Potts 模型经星--三角变换映回三角格，再经平面图对偶映回自身，锁定其唯一自映射临界点。
+这说明两条三次方程的正根给出唯一的星--三角自对偶权重。要把它们识别为临界权重，还需用 Duminil-Copin、Li 与 Manolescu 关于等半径圆内接格的随机簇临界性定理。该定理的标准权重满足平面对偶与星--三角关系，在正三角格和蜂窝格上各为常数，故由正根唯一性恰为上述权重。
 
 \textbf{二、特例核验。}(1) $q = 1$（键渗流，$v = \frac{p}{1-p}$）：$v_T^3 + 3v_T^2 = 1$ 代入 $v_T = \frac{p}{1-p}$ 化为 $p^3 + 3p^2(1-p) = (1-p)^3$，即 $p^3 - 3p + 1 = 0$。令 $p = 2\sin\theta$，利用三倍角公式 $3\sin\theta - 4\sin^3\theta = \sin 3\theta$ 得 $\sin 3\theta = \frac{1}{2}$，取落在 $(0,1)$ 内的唯一根 $\theta = \frac{\pi}{18}$ 得 $p_c(\mathbb{T}) = 2\sin\frac{\pi}{18} \approx 0.347296$，而对偶蜂窝格 $p_c(\mathbb{H}) = 1 - p_c(\mathbb{T}) \approx 0.652704$。(2) $q = 2$（Ising 模型，$v = e^{2\beta_{\mathrm{Ising}}} - 1$）：$v_T^3 + 3v_T^2 - 2 = (v_T + 1)(v_T^2 + 2v_T - 2) = 0$，取正根 $v_T = \sqrt{3} - 1$，故 $e^{2\beta_c(\mathbb{T})} = \sqrt{3} \implies \beta_c(\mathbb{T}) = \frac{1}{4}\ln 3$；对偶参数 $v_H = \frac{2}{\sqrt{3}-1} = \sqrt{3} + 1$，故 $e^{2\beta_c(\mathbb{H})} = 2 + \sqrt{3}$，从而 $\sinh(2\beta_c(\mathbb{H})) = \frac{(2+\sqrt{3}) - (2-\sqrt{3})}{2} = \sqrt{3}$。
 \end{solution}
@@ -36,7 +36,7 @@
   \psi(\beta) = \ln 2 + \ln c + \frac{1}{2}\int_{[-\pi,\pi]^2}
   \ln\Bigl[1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)\Bigr]\,\frac{\dd p_1\,\dd p_2}{(2\pi)^2}.
 \]
-对 $\beta$ 求导得内能 $u(\beta) = -\psi'(\beta)$。利用 $\frac{\dd}{\dd\beta}\ln c = \frac{2s}{c}$、$\frac{\dd\kappa}{\dd\beta} = \frac{4c^3 - 8s^2 c}{c^4} = -\frac{4\kappa'}{c}$ 以及 $\frac{\dd}{\dd\beta}\bigl(\frac{1}{2}\ln[1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)]\bigr) = \frac{\kappa'}{c}\frac{\cos p_1 + \cos p_2}{1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)}$，有
+在 $\beta\ne\beta_c$ 时对 $\beta$ 求导得内能 $u(\beta) = -\psi'(\beta)$。利用 $\frac{\dd}{\dd\beta}\ln c = \frac{2s}{c}$、$\frac{\dd\kappa}{\dd\beta} = \frac{4c^3 - 8s^2 c}{c^4} = -\frac{4\kappa'}{c}$ 以及 $\frac{\dd}{\dd\beta}\bigl(\frac{1}{2}\ln[1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)]\bigr) = \frac{\kappa'}{c}\frac{\cos p_1 + \cos p_2}{1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)}$，有
 \[
   u(\beta) = -\frac{2s}{c} - \frac{\kappa'}{c}\int_{[-\pi,\pi]^2}
   \frac{\cos p_1 + \cos p_2}{1 - \frac{\kappa}{2}(\cos p_1 + \cos p_2)}\,\frac{\dd p_1\,\dd p_2}{(2\pi)^2}.
@@ -55,7 +55,7 @@
   &= -\coth(2\beta)\Bigl[1 + \frac{2}{\pi}\bigl(2\tanh^2(2\beta) - 1\bigr)K(\kappa)\Bigr].
 \end{align*}
 
-\textbf{二、临界内能与比热对数发散系数。}当 $\beta \to \beta_c$（$s \to 1,\, c \to \sqrt{2}$）时，$\kappa' = \frac{s^2 - 1}{c^2} = 2\sqrt{2}(\beta - \beta_c) + O((\beta - \beta_c)^2)$，而 $K(\kappa) = \ln\frac{4}{|\kappa'|} + O((\kappa')^2\ln|\kappa'|)$。因 $\kappa'\ln|\kappa'| \to 0$，故 $u(\beta_c) = -\coth(2\beta_c) = -\sqrt{2}$。再对 $u(\beta)$ 求导计算 $c_v(\beta) = -\beta^2 u'(\beta)$：唯一发散项来自对 $\kappa' K(\kappa)$ 求导，
+\textbf{二、临界内能与比热对数发散系数。}当 $\beta \to \beta_c$（$s \to 1,\, c \to \sqrt{2}$）时，$\kappa' = \frac{s^2 - 1}{c^2} = 2\sqrt{2}(\beta - \beta_c) + O((\beta - \beta_c)^2)$，而 $K(\kappa) = \ln\frac{4}{|\kappa'|} + O((\kappa')^2\ln|\kappa'|)$。因 $\kappa'\ln|\kappa'| \to 0$，故 $u(\beta_c) = -\coth(2\beta_c) = -\sqrt{2}$。再对 $u(\beta)$ 求导计算 $c_v(\beta) = -\beta^2 u'(\beta)$：由 $\frac{\dd K}{\dd\kappa}=\frac{E(\kappa)}{\kappa(1-\kappa^2)}-\frac{K(\kappa)}{\kappa}$ 及 $E(\kappa)\to1$，唯一发散项来自对 $\kappa' K(\kappa)$ 求导，
 \[
   \frac{\dd}{\dd\beta}\bigl(\kappa' K(\kappa)\bigr)
   = \frac{\dd\kappa'}{\dd\beta}\Bigl(\ln\frac{4}{|\kappa'|} - 1\Bigr) + o(1)
@@ -100,7 +100,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-4}]
-\textbf{一、Simon--Lieb 不等式的随机电流推导。}在随机电流表示中，$\langle\sigma_x\sigma_y\rangle_G = Z_G(\{x,y\}) / Z_G(\emptyset)$。任取图 $G$ 上一条满足 $\partial\mathbf{n}_1 = \{x, y\}$ 的电流 $\mathbf{n}_1$，令 $C_B(\mathbf{n}_1) \subseteq B$ 为 $x$ 在限制子图电流 $\mathbf{n}_1|_{E(B)}$ 中的连通分支。因 $y \notin B$，顶点 $x$ 是 $\mathbf{n}_1$ 在 $C_B(\mathbf{n}_1)$ 内的唯一奇度源点，且没有 $\mathbf{n}_1|_{E(B)}$ 的开放边跨越 $C_B(\mathbf{n}_1)$ 与 $B \setminus C_B(\mathbf{n}_1)$；由握手引理，跨越边界 $\partial_e B$ 并连向 $C_B(\mathbf{n}_1)$ 的电流总和必为奇数，故至少存在一条边界边 $e = \{u, v\} \in \partial_e B$（$u \in B,\, v \notin B$）同时满足 $u \xleftrightarrow{\mathbf{n}_1|_{E(B)}} x$ 与 $n_{1,e} \ge 1$。对所有 $e \in \partial_e B$ 取并界，并两边乘以诱导子图 $G_B$ 上的无源配分函数 $Z_{G_B}(\emptyset) = \sum_{\partial\mathbf{n}_2 = \emptyset \text{ on } G_B} w(\mathbf{n}_2)$：
+\textbf{一、Simon--Lieb 不等式的随机电流推导。}以下源点对 $\{a,b\}$ 表示单点集的对称差 $\{a\}\triangle\{b\}$，当 $a=b$ 时为空集。在随机电流表示中，$\langle\sigma_x\sigma_y\rangle_G = Z_G(\{x,y\}) / Z_G(\emptyset)$。任取图 $G$ 上一条满足 $\partial\mathbf{n}_1 = \{x, y\}$ 的电流 $\mathbf{n}_1$，令 $C_B(\mathbf{n}_1) \subseteq B$ 为 $x$ 在限制子图电流 $\mathbf{n}_1|_{E(B)}$ 中的连通分支。因 $y \notin B$，顶点 $x$ 是 $\mathbf{n}_1$ 在 $C_B(\mathbf{n}_1)$ 内的唯一奇度源点，且没有 $\mathbf{n}_1|_{E(B)}$ 的开放边跨越 $C_B(\mathbf{n}_1)$ 与 $B \setminus C_B(\mathbf{n}_1)$；由握手引理，跨越边界 $\partial_e B$ 并连向 $C_B(\mathbf{n}_1)$ 的电流总和必为奇数，故至少存在一条边界边 $e = \{u, v\} \in \partial_e B$（$u \in B,\, v \notin B$）同时满足 $u \xleftrightarrow{\mathbf{n}_1|_{E(B)}} x$ 与 $n_{1,e} \ge 1$。对所有 $e \in \partial_e B$ 取并界，并两边乘以诱导子图 $G_B$ 上的无源配分函数 $Z_{G_B}(\emptyset) = \sum_{\partial\mathbf{n}_2 = \emptyset \text{ on } G_B} w(\mathbf{n}_2)$：
 \[
   Z_G(\{x,y\}) Z_{G_B}(\emptyset)
   \le \sum_{e=\{u,v\}\in\partial_e B} \sum_{\substack{\partial\mathbf{n}_1 = \{x,y\} \text{ on } G \\ \partial\mathbf{n}_2 = \emptyset \text{ on } G_B}}
@@ -117,7 +117,7 @@
 \]
 代入前式并两边除以 $Z_G(\emptyset) Z_{G_B}(\emptyset)$ 即得 Simon--Lieb 不等式。
 
-\textbf{二、指数衰减迭代。}设平移不变格点 $\Z^d$ 上存在半径 $R \ge 1$ 使得 $\theta \coloneqq \sum_{e=\{u,v\}\in\partial_e\Lambda_R} \tanh(\beta J_e)\langle\sigma_0\sigma_u\rangle_{\Lambda_R} < 1$。对任意 $\|y\|_\infty > R$，取 $B = \Lambda_R$ 应用 Simon--Lieb 不等式得 $\langle\sigma_0\sigma_y\rangle \le \theta \max_{v\in\partial_{\mathrm{ext}}\Lambda_R} \langle\sigma_v\sigma_y\rangle$；因每步使 $\|y - v\|_\infty$ 至多减少 $R + 1$，迭代 $k = \lfloor \|y\|_\infty / (R + 1) \rfloor$ 次即得 $\langle\sigma_0\sigma_y\rangle \le \theta^{\lfloor \|y\|_\infty / (R+1)\rfloor} \le \theta^{-1}\exp(-m\|y\|_\infty)$（$m \coloneqq \frac{-\ln\theta}{R+1} > 0$），严格确立高温指数衰减。
+\textbf{二、指数衰减迭代。}在 $\Z^d$ 的平移不变最近邻模型上，令 $\Lambda_R=\{x:\|x\|_\infty\le R\}$。设存在整数半径 $R \ge 1$ 使得 $\theta \coloneqq \sum_{e=\{u,v\}\in\partial_e\Lambda_R} \tanh(\beta J_e)\langle\sigma_0\sigma_u\rangle_{\Lambda_R} < 1$。若 $\theta=0$，盒外关联均为零。以下设 $\theta>0$。对任意 $\|y\|_\infty > R$，取 $B = \Lambda_R$ 应用 Simon--Lieb 不等式得 $\langle\sigma_0\sigma_y\rangle \le \theta \max_{v\in\partial_{\mathrm{ext}}\Lambda_R} \langle\sigma_v\sigma_y\rangle$；因每步使 $\|y - v\|_\infty$ 至多减少 $R + 1$，迭代 $k = \lfloor \|y\|_\infty / (R + 1) \rfloor$ 次即得 $\langle\sigma_0\sigma_y\rangle \le \theta^{\lfloor \|y\|_\infty / (R+1)\rfloor} \le \theta^{-1}\exp(-m\|y\|_\infty)$（$m \coloneqq \frac{-\ln\theta}{R+1} > 0$），严格确立高温指数衰减。
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-5}]
@@ -125,7 +125,7 @@
 \[
   -H_m(\phi) = A_+(\phi_+) + (\Theta A_+)(\phi_-) + \sum_{\substack{\{x,\vartheta x\}\in\Pi \\ x\in\T_+}} \phi_x\,(\Theta\phi_x),
 \]
-其中 $A_+(\phi_+) \coloneqq -\frac{1}{2}\sum_{\{x,y\}\subset\T_+}(\phi_x - \phi_y)^2 - \frac{1}{2}\sum_{\{x,\vartheta x\}\in\Pi, x\in\T_+}\phi_x^2 - \frac{m^2}{2}\sum_{x\in\T_+}\phi_x^2 \in \mathcal{F}_+$。全部跨面交叉项形如 $+c_\alpha C_\alpha\Theta C_\alpha$（系数 $c_\alpha = 1 > 0$），且 Lebesgue 测度为反射不变乘积测度，故由定义~\ref{def:ch12-rp} 的充分判准知该高斯自由场关于所有切边反射面均满足反射正性。
+其中 $A_+(\phi_+) \coloneqq -\frac{1}{2}\sum_{\{x,y\}\subset\T_+}(\phi_x - \phi_y)^2 - \frac{1}{2}\sum_{\{x,\vartheta x\}\in\Pi, x\in\T_+}\phi_x^2 - \frac{m^2}{2}\sum_{x\in\T_+}\phi_x^2 $。全部跨面交叉项形如 $+c_\alpha C_\alpha\Theta C_\alpha$（系数 $c_\alpha = 1 > 0$）。先把各格点的积分限制在 $[-R,R]$，由定义~\ref{def:ch12-rp} 的充分判准知截断测度反射正。再由高斯权可积和检验函数有界，令 $R\to\infty$，反射正性由控制收敛传至原测度。
 
 \textbf{(2) 平移配分函数精确闭式与高斯支配。}记 $B \coloneqq -\Delta$ 与 $A \coloneqq B + m^2 I$。平移配分函数的指数项为 $-\frac{\beta}{2}\langle\phi - h, B(\phi - h)\rangle - \frac{\beta m^2}{2}\langle\phi, \phi\rangle$。对 $\phi$ 配方（利用 $A$ 与 $B$ 可交换）：
 \[
@@ -140,7 +140,7 @@
 \]
 因为 $\varepsilon(k) \ge 0$ 且 $m > 0$，立即验证高斯支配不等式 $Z_m(\mathbf{h}) \le Z_m(\mathbf{0})$（等号当且仅当 $h$ 为常函数时成立）。
 
-\textbf{(3) 无质量极限红外界饱和与三维有限方差。}高斯测度 $\exp(-\frac{\beta}{2}\langle\phi, A\phi\rangle)$ 的协方差矩阵为 $(\beta A)^{-1}$，故对每个动量 $k \in \T_L^*$ 有精确 Fourier 两点函数 $\widehat{G}_{\beta, m, L}(k) = \frac{1}{\beta(\varepsilon(k) + m^2)}$（亦可通过对上述精确比值 $\ln Z_m(\varepsilon h)$ 在 $\varepsilon = 0$ 求二阶导直接读出）。令 $m \to 0^+$，对一切非零动量 $k \in \T_L^* \setminus \{0\}$ 立得
+\textbf{(3) 无质量极限红外界饱和与三维有限方差。}高斯测度 $\exp(-\frac{\beta}{2}\langle\phi, A\phi\rangle)$ 的协方差矩阵为 $(\beta A)^{-1}$，故对每个动量 $k \in \T_L^*$ 有精确 Fourier 两点函数 $\widehat{G}_{\beta, m, L}(k) = \frac{1}{\beta(\varepsilon(k) + m^2)}$（非零模也可通过对 $\ln Z_m(\varepsilon h)$ 求二阶导读出）。令 $m \to 0^+$，对一切非零动量 $k \in \T_L^* \setminus \{0\}$ 立得
 \[
   \lim_{m \to 0^+} \widehat{G}_{\beta, m, L}(k) = \frac{1}{\beta\,\varepsilon(k)},
 \]

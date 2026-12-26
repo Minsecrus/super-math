@@ -68,7 +68,7 @@ Kramers–Wannier 对偶确定了唯一候选临界点，但要严格证明 $\be
 >     \end{cases} \tag{12.6}
 > $$
 >
->   则偶子图生成函数精确等于该行列式的正平方根：
+>   则偶子图生成函数是下列行列式在 $x=0$ 处常数项为 $1$ 的多项式平方根：
 >
 > $$
 > \Bigl(\sum_{A \in \mathcal{E}(G)} \prod_{e\in A} x_e\Bigr)^2
@@ -90,7 +90,7 @@ Kramers–Wannier 对偶确定了唯一候选临界点，但要严格证明 $\be
 
   取 $G = C_4$（$|V| = 4,\, |E| = 4,\, |V^*| = 2$，含内外两面），$\mathcal{E}(C_4) = \{\emptyset, E\}$。高温展开给出 $Z_{C_4}^{\mathrm{free}}(\beta) = 16(\cosh\beta)^4(1 + x^4)$（$x = \tanh\beta$）；对偶图 $G^*$ 为由 4 条平行边连接的两顶点，故 $Z_{G^*}^{\mathrm{free}}(\beta^*) = 2(e^{4\beta^*} + e^{-4\beta^*}) = 2\tanh^{-2}\beta(1 + x^4)$，直接核验 (12.3) 右端 $2^{(4-2)/2}(\sinh 2\beta)^2 Z_{G^*}^{\mathrm{free}}(\beta^*) = 2(2\sinh\beta\cosh\beta)^2 \cdot 2\frac{\cosh^2\beta}{\sinh^2\beta}(1+x^4) = Z_{C_4}^{\mathrm{free}}(\beta)$。另一方面，$C_4$ 的 $8$ 条有向边分为逆时针与顺时针两个长度为 $4$ 的独立循环，每步转角分别为 $+\frac{\pi}{2}$ 与 $-\frac{\pi}{2}$，故 $T(C_4; x)$ 分解为两个 $4\times 4$ 循环块，每块特征多项式在 $1$ 处取值为 $1 - (x e^{\pm i\pi/4})^4 = 1 + x^4$，于是 $\det(I - T) = (1 + x^4)^2$，正平方根精确重现偶子图和 $1 + x^4$。
 
-将定理 12.2 应用于二维周期方格并用离散 Fourier 变换对角化，立即导出二维 Ising 模型的精确热力学解。
+环面上需区分沿两个周期方向的边界符号。对四种符号选择分别作离散 Fourier 变换，即可计算二维 Ising 模型的热力学极限。
 
 > [!IMPORTANT] 定理 12.4（Onsager 二维精确自由能与比热对数发散）
 > 在二维方格 ${\mathbb{Z}}^2$ 上，零外场均匀铁磁 Ising 模型的单位格点热力学自由能 $\psi(\beta) \coloneqq \lim_{L\to\infty}\frac{1}{L^2}\ln Z_{\Lambda_L}(\beta)$ 具有精确闭式积分表示：
@@ -136,7 +136,13 @@ $$
     = \cosh^2(2\beta) - \sinh(2\beta)(\cos p_1 + \cos p_2).
 $$
 
-  注意到周期环面上的配分函数由 4 个自旋结构（Pfaffian 边界符号）的线性组合给出，但在热力学极限 $L \to \infty$ 下其主导指数与周期块行列式的黎曼和一致（可由自由边界子图与周期环面配分函数的夹逼界严格验证），故对 $\frac{1}{L^2}\ln Z_{\Lambda_L}$ 取极限即得 (12.8)。
+  先设 $\beta\ne\beta_c$。由环面 Kac–Ward 公式，四种自旋结构对应的行列式平方根 $P_\delta$ 是带符号的偶子图和，动量网格分别平移 $\frac{2\pi}{L}\delta$（$\delta\in\{0,\frac12\}^2$）。无符号偶子图和 $P$ 为这四项以系数 $\pm\frac12$ 作的线性组合，故
+
+$$
+\max_\delta|P_\delta|\le P\le 2\max_\delta|P_\delta|.
+$$
+
+  四个网格上的对数被积函数均连续且有相同的积分极限，从而得 (12.8)。当 $\beta=\beta_c$ 时，周期网格的零动量块行列式为零，改由连续性取极限。气压因每格点能量有界而连续，下式表明临界附近对数奇性受可积的 $C+2|\ln|p||$ 控制。
 
   令 $m(\beta) \coloneqq \sinh(2\beta) - 1$，被积对数的宗量可改写为
 
@@ -144,7 +150,7 @@ $$
 \Delta(\beta, p) \coloneqq m(\beta)^2 + \sinh(2\beta)\bigl(2 - \cos p_1 - \cos p_2\bigr) \ge m(\beta)^2.
 $$
 
-  当 $\beta \neq \beta_c$ 时 $m(\beta) \neq 0$，被积函数在 $[-\pi,\pi]^2$ 上严格为正且可解析延拓至复邻域，故 $\psi(\beta)$ 实解析。在 $\beta \to \beta_c$ 时，$\Delta(\beta, p)$ 仅在 $p = (0,0)$ 处趋零，展开 $\Delta(\beta, p) = m(\beta)^2 + \frac{1}{2}|p|^2 + O(|m||p|^2 + |p|^4)$，其中 $m'(\beta_c) = 2\cosh(2\beta_c) = 2\sqrt{2}$。对 $\beta$ 求二阶导数并孤立小圆盘 $|p| \le \delta$ 的奇异贡献：
+  当 $\beta \neq \beta_c$ 时 $m(\beta) \neq 0$，对数的宗量在 $[-\pi,\pi]^2$ 上严格为正且可解析延拓至复邻域，故 $\psi(\beta)$ 实解析。在 $\beta \to \beta_c$ 时，$\Delta(\beta, p)$ 仅在 $p = (0,0)$ 处趋零，展开 $\Delta(\beta, p) = m(\beta)^2 + \frac{1}{2}|p|^2 + O(|m||p|^2 + |p|^4)$，其中 $m'(\beta_c) = 2\cosh(2\beta_c) = 2\sqrt{2}$。对 $\beta$ 求二阶导数并孤立小圆盘 $|p| \le \delta$ 的奇异贡献：
 
 $$
 \begin{aligned}
@@ -167,7 +173,7 @@ $$
 
   这立即给出二维 Ising 磁化临界指数 $\beta_{\mathrm{crit}} = \frac{1}{8}$。此外，式 (12.8) 的内层积分可由 $\int_{-\pi}^{\pi}\ln(A - B\cos\theta)\frac{\mathrm{d}\theta}{2\pi} = \ln\bigl(\frac{A + \sqrt{A^2 - B^2}}{2}\bigr)$ 降为一维积分，而内能与比热可用第一、二类完全椭圆积分 $K(\kappa), E(\kappa)$（模数 $\kappa \coloneqq \frac{2\sinh(2\beta)}{\cosh^2(2\beta)}$）精确闭合表达。
 
-在高维（$d \ge 3$）格点上，精确自由能不再存在，此时单调性与凹凸性**关联不等式**（correlation inequalities）以及随机电流几何表示成为分析相变与临界行为的决定性武器。
+在高维（$d \ge 3$）格点上，通常没有已知的自由能闭式解，此时单调性与凹凸性**关联不等式**（correlation inequalities）以及随机电流几何表示成为分析相变与临界行为的决定性武器。
 
 > [!IMPORTANT] 定理 12.6（GKS、FKG 与 GHS 关联不等式）
 > 考虑有限图 $G = (V, E)$ 上含铁磁耦合 $J_e \ge 0$ 的 Ising 模型 (12.1)（将 $\beta$ 吸收进 $J_e, h_x$），对任意子集 $A \subseteq V$ 记 $\sigma_A \coloneqq \prod_{x\in A}\sigma_x$。
@@ -180,7 +186,7 @@ $$
 >         \langle \sigma_A \sigma_B \rangle - \langle \sigma_A \rangle\langle \sigma_B \rangle \ge 0. \tag{12.11}
 > $$
 >
->       等价地，$\frac{\partial\langle \sigma_A \rangle}{\partial J_e} \ge 0$ 且 $\frac{\partial\langle \sigma_A \rangle}{\partial h_x} \ge 0$，所有自旋关联关于铁磁耦合与非负外场单调不减。
+>       特别地，$\frac{\partial\langle \sigma_A \rangle}{\partial J_e} \ge 0$ 且 $\frac{\partial\langle \sigma_A \rangle}{\partial h_x} \ge 0$，所有自旋关联关于铁磁耦合与非负外场单调不减。
 > 2. **FKG 正关联不等式**：对任意实外场 $h_x \in {\mathbb{R}}$（可负）及关于偏序 $\sigma \le \sigma'$（逐点 $\sigma_x \le \sigma'_x$）递增的任意函数 $f, g : \{\pm 1\}^V \to {\mathbb{R}}$，成立 $\langle fg \rangle \ge \langle f \rangle\langle g \rangle$。
 > 3. **GHS（Griffiths–Hurst–Sherman）不等式**：若所有 $J_e \ge 0$ 且 $h_x \ge 0$，则对任意 $x, y, z \in V$，三点截断关联（磁化率对外场的导数）满足
 >
@@ -234,7 +240,7 @@ w(\mathbf{n}) \coloneqq \prod_{e\in E}\frac{J_e^{n_e}}{n_e!},
   \partial\mathbf{n} \coloneqq \Bigl\{x\in V : \sum_{e \ni x} n_e \text{ 为奇数}\Bigr\}. \tag{12.13}
 $$
 
-对自旋求和即得对任意 $A \subseteq V$ 成立 $\sum_{\sigma}\sigma_A e^{-H_G(\sigma)} = 2^{|V|}\sum_{\partial\mathbf{n} = A} w(\mathbf{n})$，因而 $\langle \sigma_A \rangle = Z_G(A)/Z_G(\emptyset)$，其中 $Z_G(A) \coloneqq \sum_{\partial\mathbf{n} = A} w(\mathbf{n})$。对给定源点集 $A, B \subseteq V$，记 ${\mathbb{P}}_{A, B}$ 为两条独立随机电流 $(\mathbf{n}_1, \mathbf{n}_2)$ 的联合概率测度，权重正比于 $w(\mathbf{n}_1) w(\mathbf{n}_2)\mathbf{1}_{\{\partial\mathbf{n}_1 = A,\,\partial\mathbf{n}_2 = B\}}$。
+对自旋求和即得对任意 $A \subseteq V$ 成立 $\sum_{\sigma}\sigma_A e^{-H_G(\sigma)} = 2^{|V|}\sum_{\partial\mathbf{n} = A} w(\mathbf{n})$，因而 $\langle \sigma_A \rangle = Z_G(A)/Z_G(\emptyset)$，其中 $Z_G(A) \coloneqq \sum_{\partial\mathbf{n} = A} w(\mathbf{n})$。源点按奇偶性计数，重复出现的点成对抵消。对满足 $Z_G(A)Z_G(B)>0$ 的源点集 $A, B \subseteq V$，记 ${\mathbb{P}}_{A, B}$ 为两条独立随机电流 $(\mathbf{n}_1, \mathbf{n}_2)$ 的联合概率测度，权重正比于 $w(\mathbf{n}_1) w(\mathbf{n}_2)\mathbf{1}_{\{\partial\mathbf{n}_1 = A,\,\partial\mathbf{n}_2 = B\}}$。
 
 > [!IMPORTANT] 引理 12.7（随机电流切换引理）
 > 设 $A, B \subseteq V$，且 $F$ 为仅依赖于电流之和 $\mathbf{m} = \mathbf{n}_1 + \mathbf{n}_2$ 的任意函数。记 $\mathcal{F}_B$ 为多重图 $\mathbf{m}$ 中存在子电流 $\mathbf{k} \le \mathbf{m}$ 满足 $\partial\mathbf{k} = B$ 的事件（特别当 $B = \{x, y\}$ 时，$\mathbf{m} \in \mathcal{F}_{\{x,y\}}$ 当且仅当 $x$ 与 $y$ 在开放边集 $\{e\in E : m_e > 0\}$ 中连通，记作 $x \xleftrightarrow{\mathbf{m}} y$）。则成立**切换引理**（switching lemma）：
@@ -244,7 +250,7 @@ $$
 >     = \sum_{\substack{\partial\mathbf{n}_1 = A\triangle B \\ \partial\mathbf{n}_2 = \emptyset}} w(\mathbf{n}_1) w(\mathbf{n}_2) F(\mathbf{n}_1 + \mathbf{n}_2)\,\mathbf{1}_{\{\mathbf{n}_1+\mathbf{n}_2\in\mathcal{F}_B\}}. \tag{12.14}
 > $$
 >
->   作为直接推论，取 $F \equiv 1$ 立得 $\langle \sigma_A \rangle\langle \sigma_B \rangle = \langle \sigma_{A\triangle B} \rangle\,{\mathbb{P}}_{A\triangle B,\emptyset}(\mathbf{n}_1+\mathbf{n}_2\in\mathcal{F}_B) \le \langle \sigma_A \sigma_B \rangle$（即 GKS 第二不等式）。
+>   作为直接推论，当 $Z_G(A\triangle B)>0$ 时取 $F \equiv 1$ 立得 $\langle \sigma_A \rangle\langle \sigma_B \rangle = \langle \sigma_{A\triangle B} \rangle\,{\mathbb{P}}_{A\triangle B,\emptyset}(\mathbf{n}_1+\mathbf{n}_2\in\mathcal{F}_B) \le \langle \sigma_A \sigma_B \rangle$。若 $Z_G(A\triangle B)=0$，则切换式两边均为零，故 GKS 第二不等式仍成立。
 
 **证明.** 固定电流之和 $\mathbf{m} = \mathbf{n}_1 + \mathbf{n}_2$。由二项系数恒等式 $\frac{w(\mathbf{n}_1)w(\mathbf{n}_2)}{w(\mathbf{m})} = \prod_{e\in E}\binom{m_e}{n_{1,e}}$，可将 $\mathbf{m}$ 视为每条边 $e$ 带有 $m_e$ 条带标号平行边的多重图 $M(\mathbf{m})$，而满足 $\mathbf{n}_1 + \mathbf{n}_2 = \mathbf{m}$ 的加权求和等价于在 $M(\mathbf{m})$ 的全部边子集 $H \subseteq M(\mathbf{m})$ 上均匀计数（令 $n_{1,e}$ 为 $H$ 中落在边 $e$ 上的平行边数）。于是左端对应满足 $\partial H = A$ 且 $\partial(M(\mathbf{m})\setminus H) = B$ 的子集 $H$（此条件非空仅当 $\partial M(\mathbf{m}) = A \triangle B$ 且 $\mathbf{m} \in \mathcal{F}_B$）。当 $\mathbf{m} \in \mathcal{F}_B$ 时，在 $M(\mathbf{m})$ 中固定一条满足 $\partial K = B$ 的边子集 $K$；对称差映射 $H \mapsto H' \coloneqq H \triangle K$ 是从 $\{H \subseteq M(\mathbf{m}) : \partial H = A\}$ 到 $\{H' \subseteq M(\mathbf{m}) : \partial H' = A \triangle B\}$ 的双射（因 $\partial(H \triangle K) = \partial H \triangle \partial K = A \triangle B$，同时自动有 $\partial(M(\mathbf{m})\setminus H') = \emptyset$）。对一切 $\mathbf{m}$ 求和即得 (12.14)。 $\blacksquare$
 
@@ -271,9 +277,16 @@ $$
 >   \end{aligned} \tag{12.15}
 > $$
 >
->   在 $d \ge 4$ 维超立方格 ${\mathbb{Z}}^d$ 上，对任意紧支光滑测试函数 $f \in C_c^\infty({\mathbb{R}}^d)$ 考虑归一化的重标度宏观自旋场 $\Phi_a(f) \coloneqq \Sigma_a^{-1}\sum_{x\in{\mathbb{Z}}^d} f(ax)\sigma_x$（满足 $\langle \Phi_a(f)^2 \rangle_{\beta_a} = 1$）。则当晶格间距 $a \to 0$ 且 $\beta_a \le \beta_c$ 时，四点累积量 $U_4(\Phi_a(f)) \to 0$，从而 $d \ge 4$ 维铁磁 Ising 模型的任何临界或近临界标度极限皆为广义高斯自由场（标度极限平凡性）。
+>   对 ${\mathbb{Z}}^d$ 上零场最近邻铁磁 Ising 模型，令 $d\ge4$，$L=a^{-1}$，$\Lambda_L=[-L,L]^d\cap{\mathbb{Z}}^d$。对所有 $f\in C_c^\infty({\mathbb{R}}^d)$ 使用同一归一化
+>
+> $$
+> \Phi_a(f)=\Sigma_a^{-1}\sum_x f(ax)\sigma_x,\qquad
+>     \Sigma_a^2=\Bigl\langle\Bigl(\sum_{x\in\Lambda_L}\sigma_x\Bigr)^2\Bigr\rangle_{\beta_a}.
+> $$
+>
+>   当 $a\to0$，$\beta_a\le\beta_c$ 且 $L\le\xi(\beta_a)$ 时，四点累积量 $U_4(\Phi_a(f))\to0$，临界和近临界的标度极限均为高斯场。
 
-**证明.** 记 $S \coloneqq \{x_1, x_2, x_3, x_4\}$。在 ${\mathbb{P}}_{S,\emptyset}$ 下，$\mathbf{m} = \mathbf{n}_1 + \mathbf{n}_2$ 的奇度顶点恰为 $S$；由于每个连通分支必含偶数个奇度顶点，样本空间无交分解为四点全连通事件 $E_{\mathrm{all}}$ 与三种两两配对分离事件 $E_{12|34}, E_{13|24}, E_{14|23}$。由引理 12.7，$\langle\sigma_{x_1}\sigma_{x_2}\rangle\langle\sigma_{x_3}\sigma_{x_4}\rangle = \langle\sigma_S\rangle\,{\mathbb{P}}_{S,\emptyset}(x_3 \xleftrightarrow{\mathbf{m}} x_4)$，其中 $\mathbf{1}_{\{x_3\leftrightarrow x_4\}} = \mathbf{1}_{E_{12|34}} + \mathbf{1}_{E_{\mathrm{all}}}$。对三种配对分别应用并作差，利用 $1 - (\mathbf{1}_{E_{12|34}}+\mathbf{1}_{E_{13|24}}+\mathbf{1}_{E_{14|23}}+3\mathbf{1}_{E_{\mathrm{all}}}) = -2\mathbf{1}_{E_{\mathrm{all}}}$ 得 $u_4 = -2\langle\sigma_S\rangle\,{\mathbb{P}}_{S,\emptyset}(E_{\mathrm{all}})$。再对 $F = \mathbf{1}_{E_{\mathrm{all}}} \subseteq \mathcal{F}_{\{x_3,x_4\}}$ 反向施用切换引理，注意到在 ${\mathbb{P}}_{\{x_1,x_2\},\{x_3,x_4\}}$ 中 $x_1\leftrightarrow x_2$ 与 $x_3\leftrightarrow x_4$ 恒成立故 $E_{\mathrm{all}} = \{x_1 \xleftrightarrow{\mathbf{n}_1+\mathbf{n}_2} x_3\}$，即证 (12.15) 第一式。
+**证明.** 先设四点互异且正耦合边构成连通图，一般情形按源点的奇偶性或由耦合趋零取极限理解。记 $S \coloneqq \{x_1, x_2, x_3, x_4\}$。在 ${\mathbb{P}}_{S,\emptyset}$ 下，$\mathbf{m} = \mathbf{n}_1 + \mathbf{n}_2$ 的奇度顶点恰为 $S$；由于每个连通分支必含偶数个奇度顶点，样本空间无交分解为四点全连通事件 $E_{\mathrm{all}}$ 与三种两两配对分离事件 $E_{12|34}, E_{13|24}, E_{14|23}$。由引理 12.7，$\langle\sigma_{x_1}\sigma_{x_2}\rangle\langle\sigma_{x_3}\sigma_{x_4}\rangle = \langle\sigma_S\rangle\,{\mathbb{P}}_{S,\emptyset}(x_3 \xleftrightarrow{\mathbf{m}} x_4)$，其中 $\mathbf{1}_{\{x_3\leftrightarrow x_4\}} = \mathbf{1}_{E_{12|34}} + \mathbf{1}_{E_{\mathrm{all}}}$。对三种配对分别应用并作差，利用 $1 - (\mathbf{1}_{E_{12|34}}+\mathbf{1}_{E_{13|24}}+\mathbf{1}_{E_{14|23}}+3\mathbf{1}_{E_{\mathrm{all}}}) = -2\mathbf{1}_{E_{\mathrm{all}}}$ 得 $u_4 = -2\langle\sigma_S\rangle\,{\mathbb{P}}_{S,\emptyset}(E_{\mathrm{all}})$。再对 $F = \mathbf{1}_{E_{\mathrm{all}}}$（$E_{\mathrm{all}}\subseteq \mathcal{F}_{\{x_3,x_4\}}$） 反向施用切换引理，注意到在 ${\mathbb{P}}_{\{x_1,x_2\},\{x_3,x_4\}}$ 中 $x_1\leftrightarrow x_2$ 与 $x_3\leftrightarrow x_4$ 恒成立故 $E_{\mathrm{all}} = \{x_1 \xleftrightarrow{\mathbf{n}_1+\mathbf{n}_2} x_3\}$，即证 (12.15) 第一式。
 
   对第二式（Aizenman 树图界），在 $\mathbf{n}_1$ 中沿固定序探索从 $x_1$ 到 $x_2$ 的骨干自回避路径 $\gamma$（其余部分为补图 $G\setminus\overline{\gamma}$ 上的无源电流），当 $x_1 \xleftrightarrow{\mathbf{n}_1+\mathbf{n}_2} x_3$ 时，从 $x_3$ 出发的连通簇必在某顶点 $y \in \gamma$ 首次击中 $\gamma$；将 $\gamma$ 在 $y$ 处拆为两段并结合切换引理与子图耦合单调性对 $y\in V$ 求并界，即得 $|u_4| \le 2\sum_y \prod_{j=1}^4 \langle\sigma_{x_j}\sigma_y\rangle$。
 
@@ -307,7 +320,13 @@ $$
 >
 >   则 $\mu$ 必关于 $\Pi$ 反射正。
 
-充分判准 (12.17) 的证明极为明快：将交叉项指数按泰勒级数展开为 $\sum_{n=0}^\infty \frac{\beta^n}{n!} \sum_{\alpha_1,\dots,\alpha_n} \bigl(\prod c_{\alpha_k}\bigr)(C_{\alpha_1}\cdots C_{\alpha_n})\,\Theta(C_{\alpha_1}\cdots C_{\alpha_n})$；因参考乘积测度分解为 $\nu^{\otimes{\mathbb{T}}_L^d} = \nu_+ \otimes \nu_-$，对任意 $f \in \mathcal{F}_+$ 立得
+充分判准 (12.17) 可由交叉项指数的 Taylor 展开直接得到。展开式为
+
+$$
+\sum_{n=0}^\infty \frac{\beta^n}{n!} \sum_{\alpha_1,\dots,\alpha_n} \bigl(\prod c_{\alpha_k}\bigr)(C_{\alpha_1}\cdots C_{\alpha_n})\,\Theta(C_{\alpha_1}\cdots C_{\alpha_n}).
+$$
+
+因参考乘积测度分解为 $\nu^{\otimes{\mathbb{T}}_L^d} = \nu_+ \otimes \nu_-$，对任意 $f \in \mathcal{F}_+$ 立得
 
 $$
 \int_\Omega f(\Theta f) e^{-\beta H}\,\mathrm{d}\nu^{\otimes{\mathbb{T}}_L^d}
@@ -423,7 +442,7 @@ $$
     \ge 1 - \frac{N}{\beta}\cdot\frac{1}{|{\mathbb{T}}_L^d|}\sum_{k\in{\mathbb{T}}_L^*\setminus\{0\}} \frac{1}{\varepsilon(k)}.
 $$
 
-  因 $k\to 0$ 时 $\varepsilon(k) \sim |k|^2$，当且仅当 $d \ge 3$ 时 $\varepsilon(k)^{-1}$ 在 $[-\pi,\pi]^d$ 上 Lebesgue 可积，故当 $L \to \infty$ 时右端黎曼和收敛至有限 Watson 积分 $I_d$，即得 (12.21)。在平移不变周期极限定态中，$m_{\mathrm{LRO}}(\beta) > 0$ 表明该 Gibbs 态不具空间混合性，从而由 Choquet 极端分解（第 11 章）必可分解为非平凡连续族的破缺极值 Gibbs 态。 $\blacksquare$
+  因 $k\to 0$ 时 $\varepsilon(k) \sim |k|^2$，当且仅当 $d \ge 3$ 时 $\varepsilon(k)^{-1}$ 在 $[-\pi,\pi]^d$ 上 Lebesgue 可积，故当 $L \to \infty$ 时右端黎曼和收敛至有限 Watson 积分 $I_d$，即得 (12.21)。对固定盒 $B$，将其自旋平均在整个环面平移求平均，由 Jensen 不等式和周期平移不变性，盒平均的二阶矩不小于全环面平均的二阶矩。先沿子列取周期态的无限体极限，再令 $B$ 增大，均方遍历定理表明有正测度的遍历分量具有非零磁化。再作 Gibbs 极端分解即得破缺态，$N\ge2$ 时将其旋转可得连续族。 $\blacksquare$
 
 #### 例 12.12（三维与二维连续对称模型的红外界对照）
 
@@ -442,7 +461,7 @@ $$
 > 2. $y_i = 0$（$\Delta_i = d$）：**边缘算符**（marginal operator），线性阶不变，由高阶非线性流决定边缘相关或边缘无关；
 > 3. $y_i < 0$（$\Delta_i > d$）：**无关算符**（irrelevant operator），沿红外流按 $b^{-|y_i|}$ 指数衰减。
 >
->   所有流入 $S^*$ 的稳定流形 $\mathcal{W}^s(S^*)$ 称为**临界曲面**（critical surface），其余维数等于相关算符的个数。不同微观模型只要与 $\mathcal{W}^s(S^*)$ 相交，便在长波极限流向同一不动点 $S^*$，因而共享完全相同的临界指数（普适性机理）。
+>   所有流入 $S^*$ 的稳定流形 $\mathcal{W}^s(S^*)$ 称为**临界曲面**（critical surface），在双曲不动点处，其余维数等于相关方向的维数。不同微观模型只要与 $\mathcal{W}^s(S^*)$ 相交，便在长波极限流向同一不动点 $S^*$，因而共享完全相同的临界指数（普适性机理）。
 
 假设临界不动点 $S^*$ 仅有温度 $t$（偶算符，特征指数 $y_t > 0$）与外场 $h$（奇算符，特征指数 $y_h > 0$）两个相关标度场，其余无关耦合均流向零。由此立即导出临界指数的全部标度关系。
 
@@ -479,15 +498,15 @@ $$
 >   \end{aligned} \tag{12.23}
 > $$
 
-**证明.** 在 (12.22) 中取 $h = 0$ 并选尺度因子 $b = |t|^{-1/y_t}$（使 $b^{y_t}|t| = 1$）：由 $\xi(t, 0) = |t|^{-1/y_t}\xi(\pm 1, 0)$ 立得 $\nu = 1/y_t$；由 $f_s(t, 0) = |t|^{d/y_t} f_s(\pm 1, 0)$ 对 $t$ 求二阶导得 $c_v \propto \partial_t^2 f_s \sim |t|^{d/y_t - 2}$，故 $\alpha = 2 - d/y_t = 2 - d\nu$（Josephson 超标度）。对 $f_s(t, h)$ 关于 $h$ 求一阶与二阶导后再令 $h = 0$、取 $b = |t|^{-1/y_t}$：
+**证明.** 在 (12.22) 中取 $h = 0$ 并选尺度因子 $b = |t|^{-1/y_t}$（使 $b^{y_t}|t| = 1$）：由 $\xi(t, 0) = |t|^{-1/y_t}\xi(\pm 1, 0)$ 立得 $\nu = 1/y_t$；由 $f_s(t, 0) = |t|^{d/y_t} f_s(\pm 1, 0)$ 对 $t$ 求二阶导得 $c_v \propto \partial_t^2 f_s \sim |t|^{d/y_t - 2}$，故 $\alpha = 2 - d/y_t = 2 - d\nu$（Josephson 超标度）。对 $f_s(t, h)$ 关于 $h$ 求一阶与二阶导后再令 $h\downarrow 0$（低温下选取正磁化纯相）、取 $b = |t|^{-1/y_t}$：
 
 $$
-m = -\partial_h f_s(t, 0) = -|t|^{(d - y_h)/y_t}\,\partial_2 f_s(-1, 0) \implies \beta = \frac{d - y_h}{y_t},
+m = -\partial_h f_s(t, 0^+) = -|t|^{(d - y_h)/y_t}\,\partial_2 f_s(-1, 0^+) \implies \beta = \frac{d - y_h}{y_t},
 $$
 
 
 $$
-\chi = -\partial_h^2 f_s(t, 0) = -|t|^{(d - 2y_h)/y_t}\,\partial_2^2 f_s(\pm 1, 0) \implies \gamma = \frac{2y_h - d}{y_t}.
+\chi = -\partial_h^2 f_s(t, 0^+) = -|t|^{(d - 2y_h)/y_t}\,\partial_2^2 f_s(\pm 1, 0^+) \implies \gamma = \frac{2y_h - d}{y_t}.
 $$
 
   在临界温度 $t = 0$ 处改取 $b = |h|^{-1/y_h}$，得 $m(0, h) \sim |h|^{(d - y_h)/y_h}$，即 $\delta = \frac{y_h}{d - y_h}$。在 $t = h = 0$ 处取 $b = |x|$，由 $G(x; 0, 0) = |x|^{-2\Delta_\phi} G(\hat{x}; 0, 0)$ 与外场耦合 $\int \mathrm{d}^d x\,h\phi(x)$ 无量纲性（$\Delta_\phi + y_h = d$）得 $2(d - y_h) = d - 2 + \eta$，故 $y_h = \frac{d + 2 - \eta}{2}$。直接消去 $(y_t, y_h)$ 即验证 (12.23) 中的全部四条恒等式：$\alpha + 2\beta + \gamma = (2 - \frac{d}{y_t}) + \frac{2d - 2y_h}{y_t} + \frac{2y_h - d}{y_t} = 2$，$\beta(\delta - 1) = \frac{d - y_h}{y_t}\cdot\frac{2y_h - d}{d - y_h} = \gamma$，以及 $(2 - \eta)\nu = \frac{2y_h - d}{y_t} = \gamma$。 $\blacksquare$
@@ -512,7 +531,7 @@ $$
 >   由此得出：
 >
 > 1. **上临界维数机制**：在高斯不动点 $(\tilde{r}^*, \tilde{u}^*) = (0, 0)$ 处，四次耦合的特征指数为 $y_u = 4 - d = \varepsilon$；当 $d > 4$ 时 $\tilde{u}$ 无关（高斯不动点在临界曲面上红外稳定），当 $d = 4$ 时 $\tilde{u}$ 边缘无关（$\tilde{u}(s) \sim \frac{6}{(N+8)s} \to 0$），故 $d_u = 4$ 为上临界维数。
-> 2. **Wilson–Fisher 非高斯不动点**：当 $\varepsilon = 4 - d > 0$ 充分小时，存在红外稳定的非平凡不动点
+> 2. **Wilson–Fisher 非高斯不动点**：当 $\varepsilon = 4 - d > 0$ 充分小时，在临界曲面上存在红外稳定的非平凡不动点
 >
 > $$
 > \tilde{u}^* = \frac{6}{N + 8}\,\varepsilon + O(\varepsilon^2),
@@ -564,7 +583,7 @@ $$
         0 & \varepsilon - \frac{N+8}{3}\tilde{u}^*
       \end{pmatrix} + O(\varepsilon^2)
     = \begin{pmatrix}
-        2 - \frac{N+2}{N+8}\varepsilon & \frac{N+2}{6} \\
+        2 - \frac{N+2}{N+8}\varepsilon & \frac{N+2}{6}\left(1+\frac{N+2}{2(N+8)}\varepsilon\right) \\
         0 & -\varepsilon
       \end{pmatrix} + O(\varepsilon^2).
 $$
@@ -587,7 +606,7 @@ Wilson 连续动量壳层展开在非整数维 $d = 4 - \varepsilon$ 中仅是�
 >     \coloneqq \mathcal{N}\,e^{\frac{\beta}{2}\psi^2}\int_{\mathbb{R}} f\!\Bigl(\frac{\psi}{\sqrt{c}} + z\Bigr)\,f\!\Bigl(\frac{\psi}{\sqrt{c}} - z\Bigr)\,\mathrm{d} z, \tag{12.28}
 > $$
 >
->   其中 $\mathcal{N} > 0$ 为归一化常数。对每个 $\beta > 0$，$\mathcal{R}_c$ 具有唯一高斯不动点 $f_*(\phi) = \sqrt{\frac{a_*}{2\pi}} e^{-\frac{a_*}{2}\phi^2}$（$a_* = \frac{c\beta}{2 - c} > 0$），且线性化算子 $D\mathcal{R}_c|_{f_*}$ 在广义概率 Hermite 多项式基 $H_k^{(c)}(\psi) \coloneqq \mathrm{He}_k\bigl(\sqrt{\frac{2(c-1)}{c}a_*}\,\psi\bigr)$ 上精确对角化，特征值为
+>   其中 $\mathcal{N} > 0$ 为归一化常数。对每个 $\beta > 0$，$\mathcal{R}_c$ 具有唯一高斯不动点 $f_*(\phi) = \sqrt{\frac{a_*}{2\pi}} e^{-\frac{a_*}{2}\phi^2}$（$a_* = \frac{c\beta}{2 - c} > 0$）。将相对扰动按相差常数取商后，线性化算子在广义概率 Hermite 多项式基 $H_k^{(c)}(\psi) \coloneqq \mathrm{He}_k\bigl(\sqrt{\frac{2(c-1)}{c}a_*}\,\psi\bigr)$ 上精确对角化，特征值为
 >
 > $$
 > \lambda_k(c) = \frac{2}{c^{k/2}} \qquad (k = 1, 2, 3, \dots). \tag{12.29}
@@ -609,9 +628,9 @@ $$
     = G_{t/\sqrt{c}}(\alpha\psi).
 $$
 
-  因 $Y$ 与 $-Y$ 同分布，两端相加并比较 $t^k/k!$ 系数，即得 $(L_c H_k^{(c)})(\psi) = 2 c^{-k/2} H_k^{(c)}(\psi)$。 $\blacksquare$
+  因 $Y$ 与 $-Y$ 同分布，两端相加并比较 $t^k/k!$ 系数，即得 $(L_c H_k^{(c)})(\psi) = 2 c^{-k/2} H_k^{(c)}(\psi)$。若保留归一化条件，记 $\langle h\rangle_*=\int h f_*$，则导数作用于相对扰动为 $h\mapsto L_ch-\langle L_ch\rangle_*$，相应本征函数为 $H_k^{(c)}-\langle H_k^{(c)}\rangle_*$。 $\blacksquare$
 
-由特征值公式 (12.29) 可一目了然地透视严格 RG 相变机理：偶宇称二次质量算符 $\lambda_2 = 2/c > 1$ 始终相关；四次算符 $\lambda_4 = 2/c^2$ 在 $c > \sqrt{2}$（对应 $d > 4$）时严格小于 $1$（高斯不动点红外稳定），在 $c = \sqrt{2}$（对应 $d = 4$）时严格等于 $1$（边缘无关，二次非线性项产生对数流 $u_n \sim (An)^{-1} \to 0$），而在 $c = \sqrt{2} - \delta$（$d = 4 - \varepsilon$）处跨越临界值 $1$ 发生分岔——Bleher–Sinai 与 Collet–Eckmann 借此在加权 Banach 函数空间中以压缩映射定理严格构造出非高斯 Wilson–Fisher 不动点。在完整非层级欧氏格点 ${\mathbb{Z}}^4$ 上，Gawędzki–Kupiainen 进一步将自由传播子分解为有限程多尺度涨落协方差 $C = \sum_{j=0}^\infty \Gamma_j$，借助大场–小场聚合物团簇展开严格控制耦合与无关算符的余项，完成了弱耦合 $\phi^4_4$ 模型红外渐近自由与高斯平凡性的非微扰块自旋 RG 证明（详参第 14 章构造性场论）。
+由特征值公式 (12.29) 可一目了然地透视严格 RG 相变机理：偶宇称二次质量算符 $\lambda_2 = 2/c > 1$ 始终相关；四次算符 $\lambda_4 = 2/c^2$ 在 $c > \sqrt{2}$（对应 $d > 4$）时严格小于 $1$（高斯不动点在偶宇称临界曲面上红外稳定），在 $c = \sqrt{2}$（对应 $d = 4$）时严格等于 $1$（边缘无关，二次非线性项产生对数流 $u_n \sim (An)^{-1} \to 0$），而在 $c = \sqrt{2} - \delta$（$d = 4 - \varepsilon$）处跨越临界值 $1$ 发生分岔——Bleher–Sinai 与 Collet–Eckmann 借此在加权 Banach 函数空间中以压缩映射定理严格构造出非高斯 Wilson–Fisher 不动点。在完整非层级欧氏格点 ${\mathbb{Z}}^4$ 上，Gawędzki–Kupiainen 进一步将自由传播子分解为有限程多尺度涨落协方差 $C = \sum_{j=0}^\infty \Gamma_j$，借助大场–小场聚合物团簇展开严格控制耦合与无关算符的余项，完成了弱耦合 $\phi^4_4$ 模型红外渐近自由与高斯平凡性的非微扰块自旋 RG 证明（详参第 14 章构造性场论）。
 
 ## 12.4 Potts 模型相变二分与数值实验
 
@@ -648,7 +667,7 @@ $$
 > $$
 > 2. **连续相变与一级相变的严格二分**：在 ${\mathbb{Z}}^2$ 临界点 $\beta_c(q) = \ln(1 + \sqrt{q})$ 处，记自由与全连通边界条件的极值 FK 随机簇测度分别为 $\phi_{p_c, q}^0$ 与 $\phi_{p_c, q}^1$：
 >
-> - 当 $1 \le q \le 4$ 时，$\phi_{p_c, q}^0 = \phi_{p_c, q}^1$，相变为**连续（二级）相变**：临界潜热为零、自发磁化连续趋零、关联长度发散（$\xi(\beta_c) = \infty$），临界两点关联按幂律衰减；
+> - 当 $1 \le q \le 4$ 时，$\phi_{p_c, q}^0 = \phi_{p_c, q}^1$，相变为**连续（二级）相变**：临界潜热为零、自发磁化连续趋零、关联长度发散（$\xi(\beta_c) = \infty$），临界两点连接概率有幂律上下界；
 > - 当 $q > 4$ 时，$\phi_{p_c, q}^0 \neq \phi_{p_c, q}^1$，相变为**一级相变**：内能发生跳跃（潜热严格为正），有序相与无序相共存，且自由边界临界态的关联长度严格有限（$\xi(\beta_c) < \infty$，两点连接概率指数衰减）。
 
 **证明与二分机理概要.** (1) 对子图 $\omega \subseteq E$，定义对偶开边集 $\omega^* \coloneqq \{e^* \in E^* : e \notin \omega\}$（故 $|\omega^*| = |E| - |\omega|$）。由平面图 Euler 公式，子图 $(V, \omega)$ 的面数等于对偶子图 $(V^*, \omega^*)$ 的连通分支数 $k(\omega^*)$，故 $|V| - |\omega| + k(\omega^*) = k(\omega) + 1$。代入 (12.31)：
@@ -660,7 +679,7 @@ $$
 
   结合 Euler 公式 $|V| - 1 - |E|/2 = (|V| - |V^*|)/2$ 即证 (12.32)。
 
-  (2) 严格二分结果（Beffara–Duminil-Copin 确立临界点，Duminil-Copin 等人完备证明 $q \le 4$ 连续与 $q > 4$ 一级二分）的深层代数机理植根于卷八第 3 章的可积顶点模型：经 Temperley–Lieb 代数等价，二维临界 FK 随机簇配分函数可精确映射为对称六顶点模型（各向异性参数 $\Delta = -\frac{\sqrt{q}}{2}$）。当 $1 \le q \le 4$ 时 $|\Delta| \le 1$，转移矩阵处于无能隙临界区，由 Bethe 拟设导出发散关联长度与连续相变（标度极限由第 15 章中心荷 $c \in [0, 1]$ 的二维共形场论描述）；当 $q > 4$ 时 $|\Delta| > 1$，转移矩阵谱出现严格正能隙（由 Bethe 根分布精确控制），直接导致关联长度有限（在 $q \to 4^+$ 时呈本性奇点 $\xi(\beta_c) \sim \exp(\pi^2 / \sqrt{q - 4})$ 发散）与严格正潜热的一级相变。 $\blacksquare$
+  (2) 严格二分结果（Beffara–Duminil-Copin 确立临界点，Duminil-Copin 等人完备证明 $q \le 4$ 连续与 $q > 4$ 一级二分）的深层代数机理植根于卷八第 3 章的可积顶点模型：经 Temperley–Lieb 代数等价，二维临界 FK 随机簇配分函数可精确映射为对称六顶点模型（各向异性参数 $\Delta = -\frac{\sqrt{q}}{2}$）。当 $1 \le q \le 4$ 时 $|\Delta| \le 1$，转移矩阵处于无能隙临界区，由 Bethe 拟设导出发散关联长度与连续相变（标度极限由第 15 章中心荷 $c \in [0, 1]$ 的二维共形场论描述）；当 $q > 4$ 时 $|\Delta| > 1$，转移矩阵谱出现严格正能隙（由 Bethe 根分布精确控制），直接导致关联长度有限（在 $q \to 4^+$ 时呈本性奇点 $\ln\xi(\beta_c) \sim \pi^2 / \sqrt{q - 4}$ 发散）与严格正潜热的一级相变。 $\blacksquare$
 
 在实际计算与格点近似中，实空间 RG 的最简洁可解范例是 Migdal–Kadanoff 移键近似。它既保留了 Kramers–Wannier 对偶的几何结构，又可直接用初等函数迭代出近似不动点与临界指数。
 
@@ -754,7 +773,7 @@ assert 1.32 < nu_mk_cont < nu_mk_disc < 1.35
 
 ## 本章习题
 
-1. **12.1** **[基础]**  设二维三角格 $\mathbb{T}$ 与蜂窝格 $\mathbb{H}$ 互为平面几何对偶。令 $v \coloneqq e^\beta - 1$，结合式 (12.32) 的 Potts 平面图对偶 $v_T v_H = q$ 与星–三角变换（将蜂窝格的星形三边单元对中心自旋求迹，匹配三角格三角形三边权重），证明临界参数 $(v_T, v_H)$ 精确满足三次方程
+1. **12.1** **[基础]**  设二维三角格 $\mathbb{T}$ 与蜂窝格 $\mathbb{H}$ 互为平面几何对偶。令 $v \coloneqq e^\beta - 1$，结合式 (12.32) 的 Potts 平面图对偶 $v_T v_H = q$ 与星–三角变换（将蜂窝格的星形三边单元对中心自旋求迹，匹配三角格三角形三边权重），求出 $q\ge1$ 的星–三角自对偶参数。可引用等半径圆内接格上的随机簇临界性定理，说明临界参数 $(v_T, v_H)$ 精确满足三次方程
 
 $$
 v_T^3 + 3v_T^2 - q = 0, \qquad v_H^3 - 3q v_H - q^2 = 0,
@@ -770,6 +789,6 @@ $$
     \le \sum_{e=\{u,v\}\in\partial_e B} \tanh(\beta J_e)\,\langle \sigma_x \sigma_u \rangle_{G_B}\,\langle \sigma_v \sigma_y \rangle_G,
 $$
 
-  并说明当存在半径 $R$ 使 $\sum_{e\in\partial_e \Lambda_R}\tanh(\beta J_e)\langle\sigma_0\sigma_u\rangle_{\Lambda_R} < 1$ 时如何迭代导出两点关联函数的指数衰减。
+  再考虑 ${\mathbb{Z}}^d$ 上平移不变的最近邻模型及自由边界无限体极限，说明当存在半径 $R$ 使 $\sum_{e\in\partial_e \Lambda_R}\tanh(\beta J_e)\langle\sigma_0\sigma_u\rangle_{\Lambda_R} < 1$ 时如何迭代导出两点关联函数的指数衰减。
 5. **12.5** **[挑战]**  在偶数边长三维离散环面 ${\mathbb{T}}_L^3$（$L = 2M$）上考虑质量 $m > 0$ 的经典离散高斯自由场，其密度正比于 $\exp\bigl(-\frac{\beta}{2}\sum_{\{x,y\}\in E({\mathbb{T}}_L^3)}(\phi_x - \phi_y)^2 - \frac{\beta m^2}{2}\sum_{x\in{\mathbb{T}}_L^3}\phi_x^2\bigr)$。(1) 证明该测度关于任意切边反射超平面满足反射正性；(2) 通过配方法严格推导平移配分函数比值 $Z_m(\mathbf{h}) / Z_m(\mathbf{0})$ 的精确闭式并验证高斯支配界 $Z_m(\mathbf{h}) \le Z_m(\mathbf{0})$；(3) 证明在 $m \to 0^+$ 极限下其非零模 Fourier 两点函数精确饱和红外界 $\widehat{G}(k) = \frac{1}{\beta\varepsilon(k)}$，且去除零模后的单点方差在 $L \to \infty$ 时收敛至有限常数 $I_3 / \beta$。
-6. **12.6** **[编程]**  编写自包含 Python（NumPy）程序，在 $4\times 4$ 有限平面方格图（$16$ 顶点、$24$ 无向边、$48$ 有向边）上按式 (12.6) 显式构造 $48\times 48$ Kac–Ward 转移矩阵 $T(\beta)$。在三个逆温度 $\beta \in \{0.20, \beta_c, 0.70\}$ 处计算 $Z_{\mathrm{KW}}(\beta) = 2^{16}(\cosh\beta)^{24}\sqrt{\det(I - T(\beta))}$，并与全部 $2^{16} = 65536$ 个自旋构型的暴力精确枚举配分函数逐一比对（断言相对误差 $< 10^{-13}$ 且 $\det(I - T)$ 虚部 $< 10^{-14}$）；同时在 $L = 64$ 周期方格上计算 $4\times 4$ 动量块 Fourier 行列式并验证其单位格点自由能与 Onsager 精确解吻合至 $10^{-3}$ 以内。
+6. **12.6** **[编程]**  编写自包含 Python（NumPy）程序，在 $4\times 4$ 有限平面方格图（$16$ 顶点、$24$ 无向边、$48$ 有向边）上按式 (12.6) 显式构造 $48\times 48$ Kac–Ward 转移矩阵 $T(\beta)$。在三个逆温度 $\beta \in \{0.20, \beta_c, 0.70\}$ 处计算 $Z_{\mathrm{KW}}(\beta) = 2^{16}(\cosh\beta)^{24}\sqrt{\det(I - T(\beta))}$，并与全部 $2^{16} = 65536$ 个自旋构型的暴力精确枚举配分函数逐一比对（断言相对误差 $< 10^{-13}$ 且 $\det(I - T)$ 虚部 $< 10^{-14}$）；同时在 $L = 64$ 周期方格上采用双反周期动量网格计算 $4\times 4$ Fourier 块行列式，验证所得单位格点气压近似值与 Onsager 精确解吻合至 $10^{-3}$ 以内。

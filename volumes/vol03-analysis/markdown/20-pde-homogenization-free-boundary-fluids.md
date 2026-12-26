@@ -23,7 +23,7 @@ $$
 -\operatorname{div}\!\bigl(A(x/\varepsilon)\nabla u_\varepsilon\bigr) = f \;\text{ 于 } \Omega, \qquad u_\varepsilon \in H^1_0(\Omega). \tag{20.1}
 $$
 
-在**一维情形**（$\Omega = (0, 1)$），方程化为 $-(a(x/\varepsilon) u_\varepsilon')' = f$。记通量 $\sigma_\varepsilon \coloneqq a(x/\varepsilon) u_\varepsilon'$，则 $-\sigma_\varepsilon' = f$。由能量一致有界知 $u_\varepsilon \rightharpoonup u_0$ 于 $H^1_0$、$\sigma_\varepsilon \rightharpoonup \sigma_0$ 于 $L^2$，且因 $-\sigma_\varepsilon' = f$ 在 $H^{-1}$ 中强紧，由 Rellich–Kondrachov 知 $\sigma_\varepsilon \to \sigma_0$ 于 $L^2$ 强收敛（事实上若 $f \in L^2$ 则 $\sigma_\varepsilon \in H^1$ 强收敛于 $C([0,1])$）。于是除以 $a(x/\varepsilon)$ 得
+在**一维情形**（$\Omega = (0, 1)$），方程化为 $-(a(x/\varepsilon) u_\varepsilon')' = f$。记通量 $\sigma_\varepsilon \coloneqq a(x/\varepsilon) u_\varepsilon'$，则 $-\sigma_\varepsilon' = f$。由能量一致有界可取子列使 $u_\varepsilon \rightharpoonup u_0$ 于 $H^1_0$、$\sigma_\varepsilon \rightharpoonup \sigma_0$ 于 $L^2$，又因 $-\sigma_\varepsilon'=-\sigma_0'=f$，二者之差为常数，弱收敛迫使该常数趋零，故 $\sigma_\varepsilon \to \sigma_0$ 于 $L^2$ 强收敛（事实上若 $f \in L^2$ 则 $\sigma_\varepsilon \in H^1$ 强收敛于 $C([0,1])$）。于是除以 $a(x/\varepsilon)$ 得
 
 $$
 u_\varepsilon' = a(x/\varepsilon)^{-1} \sigma_\varepsilon \xrightharpoonup{\;L^2\;} \left(\int_0^1 \frac{\mathrm{d} y}{a(y)}\right) \sigma_0.
@@ -44,7 +44,7 @@ $$
 (A_{\mathrm{eff}})_{jk} \coloneqq \int_Y e_j^\top A(y)\bigl(e_k + \nabla_y \chi_k(y)\bigr)\,\mathrm{d} y. \tag{20.3}
 $$
 
-（当 $A$ 对称时，$(A_{\mathrm{eff}})_{jk}$ 满足 Voigt–Reuss 界：$\bigl(\int_Y A^{-1}\bigr)^{-1} \le A_{\mathrm{eff}} \le \int_Y A$，详见习题 20.2。）
+（当 $A$ 对称时，$(A_{\mathrm{eff}})_{jk}$ 满足 Voigt–Reuss 界：$\bigl(\int_Y A^{-1}\bigr)^{-1} \le A_{\mathrm{eff}} \le \int_Y A$，详见习题 20.3。）
 
 ### 20.1.2 Tartar 振荡测试函数、div–curl 引理与 $H$-收敛
 
@@ -109,7 +109,7 @@ $$
 
 ## 20.2 障碍问题、最优 $C^{1,1}$ 正则性与自由边界
 
-设 $\Omega \subset \mathbb{R}^n$ 为有界光滑域，$\psi \in C^2(\overline{\Omega})$ 为刚性**障碍物**（boundary 满足 $\psi < g$ 于 $\partial\Omega$），定义非空闭凸容许集
+设 $\Omega \subset \mathbb{R}^n$ 为有界光滑域，$\psi \in C^2(\overline{\Omega})$ 为刚性**障碍物**，边值 $g\in H^{1/2}(\partial\Omega)$ 满足 $g>\psi$ a.e.，定义非空闭凸容许集
 
 $$
 \mathcal{K} \coloneqq \bigl\{v \in H^1(\Omega) \;\big|\; v \ge \psi \text{ a.e. 于 } \Omega,\; v|_{\partial\Omega} = g\bigr\}.
@@ -123,7 +123,7 @@ $$
 
 在强意义下，这等价于互补问题：$-\Delta u \ge 0$、$u \ge \psi$ 且 $(-\Delta u)(u - \psi) = 0$。将领域分为**接触集** $\Lambda \coloneqq \{u = \psi\}$、**非接触集** $U \coloneqq \{u > \psi\}$（其上 $u$ 严格调和 $\Delta u = 0$）以及待求的**自由边界** $\Gamma \coloneqq \partial U \cap \Omega$。
 
-作标准化代换 $w \coloneqq u - \psi \ge 0$（设 $f \coloneqq -\Delta\psi \ge c_0 > 0$ 为严格凹障碍原型，如 $f \equiv 1$），则问题化为
+令 $w=u-\psi\ge0$，则在非接触区内 $\Delta w=-\Delta\psi$。下文取 $-\Delta\psi\equiv1$ 的标准模型
 
 $$
 w \ge 0, \qquad \Delta w = \mathbf{1}_{\{w > 0\}} \quad \text{（记 } \{w > 0\} = U,\; \{w = 0\} = \Lambda \text{）}. \tag{20.5}
@@ -133,22 +133,32 @@ $$
 > 设 $w \in H^1(B_1)$ 为 (20.5) 在单位球 $B_1 \subset \mathbb{R}^n$ 中的解，且 $0 \in \Gamma = \partial\{w > 0\}$。则存在仅依赖维数 $n$ 的常数 $C_n, c_n > 0$ 使：
 >
 > 1. **二次增长上界**：对一切 $r \in (0, 1/2)$，均有 $\sup_{B_r(0)} w \le C_n r^2$；
-> 2. **最优 $C^{1,1}$ 正则性**：$w \in C^{1,1}(B_{1/2})$，即 $\|D^2 w\|_{L^\infty(B_{1/2})} \le C_n$（注意 $\Delta w = \mathbf{1}_{\{w>0\}}$ 沿 $\Gamma$ 发生阶跃间断，故 $C^{1,1}$ 是**最优**正则性，不可提升至 $C^2$）；
+> 2. **最优 $C^{1,1}$ 正则性**：$w \in C^{1,1}(B_{1/2})$，即 $\|D^2 w\|_{L^\infty(B_{1/2})} \le C_n$（注意 $\Delta w = \mathbf{1}_{\{w>0\}}$ 沿 $\Gamma$ 可能发生阶跃间断，故 $C^{1,1}$ 是**最优**正则性，一般不可提升至 $C^2$）；
 > 3. **二次非退化下界**：对任意 $x_0 \in \overline{\{w > 0\}} \cap B_{1/2}$ 与 $B_r(x_0) \subset B_1$，均有
 >
 > $$
 > \sup_{B_r(x_0)} w \ge \frac{1}{2n}\,r^2.
 > $$
 
-**(3) 非退化性与 (1)–(2) 尺度缩放推导.** **先证 (3)（极值原理简洁证法）**：先取 $x_0 \in \{w > 0\}$，构造辅助函数 $v(x) \coloneqq w(x) - \frac{1}{2n}|x - x_0|^2$。在开集 $D \coloneqq \{w > 0\} \cap B_r(x_0)$ 内，由 $\Delta w = 1$ 与 $\Delta(|x-x_0|^2) = 2n$ 得 $\Delta v \equiv 0$（精确调和！）。因 $x_0 \in D$ 且 $v(x_0) = w(x_0) > 0$，由调和函数极值原理（第 7/16 章）知 $\max_{\partial D} v \ge v(x_0) > 0$。然而在自由边界部分 $\partial D \cap \{w = 0\}$ 上，$v(x) = -\frac{1}{2n}|x - x_0|^2 < 0$，故正极大值*只能*出现在 $\partial B_r(x_0) \cap \{w > 0\}$ 上！因此存在 $y \in \partial B_r(x_0)$ 使 $w(y) - \frac{1}{2n}r^2 > 0$，即 $\sup_{B_r(x_0)} w \ge \frac{1}{2n}r^2$。再由连续性取极限推广至一切 $x_0 \in \overline{\{w > 0\}}$。
+**(3) 非退化性与 (1)–(2) 尺度缩放推导.** 由 $\Delta w\in L^\infty$ 与椭圆内部估计，$w\in W^{2,p}_{\mathrm{loc}}$（$1<p<\infty$），从而 $w\in C^{1,\alpha}_{\mathrm{loc}}$（$0<\alpha<1$）。
 
-  **再证 (1)–(2)**：由惩罚逼近 $-\Delta w_\varepsilon + \beta_\varepsilon(w_\varepsilon) = 1$（$\beta_\varepsilon$ 单调光滑逼近阶跃函数）与 Harnack 不等式可先得 $w \in C^{1,\alpha}$ 与分布意义下 $0 \le \Delta w \le 1$；更进一步，证明存在 $C_n$ 使自由边界点 $0 \in \Gamma$ 附近满足 $\sup_{B_r} w \le C_n r^2$（若不成立，则用 $S_k = \sup_{B_{2^{-k}}} w$ 归一化后作抛物重标度 $w_k(x) = w(2^{-k}x)/S_k$ 抽出全局非负调和/次调和极限，结合 $w_k(0) = 0, \nabla w_k(0) = 0$ 与 Liouville/极值原理导出矛盾）。由此，在任意内点 $x \in \{w > 0\}$ 取到自由边界距离 $d = \operatorname{dist}(x, \Lambda)$，在球 $B_d(x)$ 内 $\Delta w = 1$ 且 $0 \le w \le C_n d^2$，代入椭圆内部二阶 Schauder/Cauchy 估计（第 16 章）立得 $|D^2 w(x)| \le \frac{C}{d^2}\sup_{B_d(x)} w \le C_n'$；而在接触集内部 $D^2 w = 0$ a.e.，故全域一致有界 $\|D^2 w\|_{L^\infty} \le C_n'$！ $\blacksquare$
+  **先证 (3)（极值原理简洁证法）**：先取 $x_0 \in \{w > 0\}$，构造辅助函数 $v(x) \coloneqq w(x) - \frac{1}{2n}|x - x_0|^2$。在开集 $D \coloneqq \{w > 0\} \cap B_r(x_0)$ 内，由 $\Delta w = 1$ 与 $\Delta(|x-x_0|^2) = 2n$ 得 $\Delta v \equiv 0$（精确调和！）。因 $x_0 \in D$ 且 $v(x_0) = w(x_0) > 0$，由调和函数极值原理（第 7/16 章）知 $\max_{\partial D} v \ge v(x_0) > 0$。然而在自由边界部分 $\partial D \cap \{w = 0\}$ 上，$v(x) = -\frac{1}{2n}|x - x_0|^2 < 0$，故正极大值*只能*出现在 $\partial B_r(x_0) \cap \{w > 0\}$ 上！因此存在 $y \in \partial B_r(x_0)$ 使 $w(y) - \frac{1}{2n}r^2 > 0$，即 $\sup_{B_r(x_0)} w \ge \frac{1}{2n}r^2$。再由连续性取极限推广至一切 $x_0 \in \overline{\{w > 0\}}$。
+
+  **再证 (1)–(2)**：在任意 $B_{2r}(z)\subset\subset B_1$ 中设 $h$ 为与 $w$ 同边值的调和函数。由 $0\le\Delta w\le1$ 和极值原理，
+
+$$
+0\le h-w\le\frac{4r^2-|x-z|^2}{2n}.
+$$
+
+  若 $w(z)=0$，由非负调和函数的 Harnack 不等式得 $\sup_{B_r(z)}w\le C_n h(z)\le C_n r^2$，取 $z=0$ 即得 (1)。同理在 $B_{7/8}$ 中作调和替换，得 $\sup_{B_{3/4}}w\le C_n$。
+
+  对 $x\in B_{1/2}\cap\{w>0\}$，取 $d=\operatorname{dist}(x,\Lambda)$。若 $d<1/16$，取最近接触点 $z$，由前式 $\sup_{B_d(x)}w\le\sup_{B_{2d}(z)}w\le C_n d^2$。在 $B_d(x)$ 内对调和函数 $w(y)-|y-x|^2/(2n)$ 用内部二阶导数估计，即得 $|D^2w(x)|\le C_n$。若 $d\ge1/16$，改用固定半径 $1/16$ 及 $B_{3/4}$ 上的一致界。又因 $\nabla w$ 在接触集上为零，其弱导数在那里几乎处处为零，故 $D^2w$ 在整个 $B_{1/2}$ 上本质有界。 $\blacksquare$
 
 > [!IMPORTANT] 定理 20.4（Caffarelli 爆破分类与自由边界正则性（核心陈述））
 > 设 $w$ 为 (20.5) 之解，$x_0 \in \Gamma = \partial\{w > 0\}$。考虑二次缩放族 $w_r(x) \coloneqq \frac{w(x_0 + rx)}{r^2}$。由定理 20.3 的 $C^{1,1}$ 一致上界与非退化下界，任一序列 $r_k \to 0^+$ 均存在子列在 $C^{1,\alpha}_{\mathrm{loc}}(\mathbb{R}^n)$ 中收敛至非平凡全局解 $w_0$。Caffarelli 证明了仅有两种可能的**爆破轮廓（blow-up profiles）**：
 >
 > 1. **正则点**（half-space solution）：$w_0(x) = \frac{1}{2}\bigl((x \cdot e)_+\bigr)^2$（某个单位向量 $e \in S^{n-1}$）。此时存在 $r_0 > 0$ 使 $\Gamma \cap B_{r_0}(x_0)$ 是 $C^{1,\alpha}$（进而由 Kinderlehrer–Nirenberg 提升为 $C^\infty$ 乃至实解析）光滑超曲面！
-> 2. **奇异点**（polynomial solution）：$w_0(x) = \frac{1}{2} x^\top Q x$（半正定对称矩阵 $Q \ge 0$ 且 $\operatorname{tr} Q = 1$）。奇异点集 $\Sigma$ 局部被包含于有限个低维 $C^1$ 流形的并集中（特别在二维中表现为尖点或孤立点）。
+> 2. **奇异点**（polynomial solution）：$w_0(x) = \frac{1}{2} x^\top Q x$（半正定对称矩阵 $Q \ge 0$ 且 $\operatorname{tr} Q = 1$）。按 $k=\dim\ker Q$ 对奇异点分层，则第 $k$ 层局部包含于一个 $k$ 维 $C^1$ 流形中。
 
 ## 20.3 三维不可压缩 Navier–Stokes 方程与平均爆破机制
 
@@ -160,12 +170,12 @@ $$
 
 **标度分析（量纲直觉）**：NS 方程在抛物伸缩 $u_\lambda(x, t) \coloneqq \lambda u(\lambda x, \lambda^2 t)$、$p_\lambda(x, t) \coloneqq \lambda^2 p(\lambda x, \lambda^2 t)$ 下严格不变。计算时空混合 Lebesgue 范数 $\|u_\lambda\|_{L^p_t L^q_x} = \lambda^{1 - 2/p - 3/q} \|u\|_{L^p_t L^q_x}$：
 
-- **能量守恒量** $\sup_t \|u\|_{L^2_x}^2 + 2\nu\int_0^T \|\nabla u\|_{L^2_x}^2\,\mathrm{d} t \le \|u_0\|_{L^2_x}^2$（$p=\infty, q=2$）对应指数 $1 - 0 - \frac{3}{2} = -\frac{1}{2} < 0$，属于**能量超临界**（放大微尺度 $\lambda \to \infty$ 时能量反而变小，无法自动控制高频奇性！）；
+- **能量估计** $\|u(t)\|_{L^2_x}^2 + 2\nu\int_0^t \|\nabla u\|_{L^2_x}^2\,\mathrm{d} t \le \|u_0\|_{L^2_x}^2$（$p=\infty, q=2$）对应指数 $1 - 0 - \frac{3}{2} = -\frac{1}{2} < 0$，属于**能量超临界**（放大微尺度 $\lambda \to \infty$ 时能量反而变小，无法自动控制高频奇性！）；
 - **临界（标度不变）空间**满足**Ladyzhenskaya–Prodi–Serrin（LPS）条件**：
   
 $$
 \frac{2}{p} + \frac{3}{q} = 1, \qquad 3 \le q \le \infty
-    \quad \text{（含端点 } L^\infty_t L^3_x,\; L^2_t L^\infty_x \text{ 与 } \dot{H}^{1/2} \text{）}.
+    \quad \text{（含端点 } L^\infty_t L^3_x,\; L^2_t L^\infty_x \text{）}.
 $$
 
 > [!IMPORTANT] 定理 20.5（Leray–Hopf 弱解与 Ladyzhenskaya–Prodi–Serrin 正则性判准）
@@ -203,9 +213,9 @@ $$
 \end{aligned}
 $$
 
-  注意到指数 $\frac{2q}{q-3} = \frac{2}{1 - 3/q} = p$！吸收 $\frac{\nu}{2}\|\Delta u\|_{L^2}^2$ 后得到微分不等式 $\frac{\mathrm{d}}{\mathrm{d} t}\|\nabla u\|_{L^2}^2 \le 2C_{\nu, q}\|u\|_{L^q}^p \|\nabla u\|_{L^2}^2$。因 $u \in L^p(0, T^*; L^q)$，应用 Gronwall 引理即知 $\sup_{t \in [0, T^*)}\|\nabla u(t)\|_{L^2} < \infty$（进而所有高阶 Sobolev 范数一致有界），从而光滑解延拓越过 $T^*$！ $\blacksquare$
+  注意到指数 $\frac{2q}{q-3} = \frac{2}{1 - 3/q} = p$！吸收 $\frac{\nu}{2}\|\Delta u\|_{L^2}^2$ 后得到微分不等式 $\frac{\mathrm{d}}{\mathrm{d} t}\|\nabla u\|_{L^2}^2 \le 2C_{\nu, q}\|u\|_{L^q}^p \|\nabla u\|_{L^2}^2$。因 $u \in L^p(0, T^*; L^q)$，从任意正时刻 $t_0<T^*$ 起应用 Gronwall 引理即知 $\sup_{t_0\le t<T^*}\|\nabla u(t)\|_2<\infty$。由 $H^1$ 局部适定性，解可延拓越过 $T^*$。 $\blacksquare$
 
-> **注 20.6（双线性结构平均化与平均三维 NS 有限时间爆破）**：记 Leray 投影 $\mathbb{P}$ 并将 NS 方程抽象写作 $\partial_t u + \nu A u = B(u, u)$（其中 $B(u, u) = -\mathbb{P}\operatorname{div}(u \otimes u)$ 为满足能量正交性 $\langle B(u, u), u \rangle = 0$ 且具备相同 $-1$ 阶标度与对称性的双线性算子）。Terence Tao（2016）证明了仅依赖这些抽象结构——*能量恒等式、标度对称性与局部频率交互*——不足以排除爆破：他对 $B$ 施加保持能量正交与标度律的群平均构造出平均双线性算子 $\tilde{B}$，在频域二进壳层上编码出**泵浦门、放大门与转子门**等二次逻辑电路，迫使单位能量波包依次沿几何级数高频壳层 $N_n \sim \lambda^n$ 无耗散地逐级传递并在有限时间 $T^* < \infty$ 内发生能量爆破（$\|u(t)\|_{\dot{H}^1} \to \infty$）。其启发在于：若三维真实 NS 方程全球正则，证明*必须*深度利用 $\tilde{B}$ 被抹平的具体几何相消与涡量结构；反之若要构造真实爆破，则需要超越壳层平均的物理空间涡旋编织机制。
+> **注 20.6（双线性结构平均化与平均三维 NS 有限时间爆破）**：记 $\mathbb P$ 为 Leray 投影，将方程写作 $\partial_t u-\nu\Delta u=B(u,u)$，其中 $B(u,u)=-\mathbb P\operatorname{div}(u\otimes u)$，满足 $\langle B(u,u),u\rangle=0$。Terence Tao（2016）利用旋转、伸缩及零阶 Fourier 乘子构造了平均双线性算子 $\widetilde B$，保留这一消去性质及相应的能量恒等式。在该平均模型中，频率壳层间的非线性相互作用能使能量向高频传递，快到粘性耗散不足以阻止光滑解在有限时间内爆破。爆破时总动能仍有界。这说明要证明原方程的全局正则性，还须利用平均过程未保留的结构。
 
 ## 20.4 数值实验：周期均匀化收敛与 PSOR 障碍自由边界
 
@@ -292,4 +302,4 @@ $$
 5. **20.5** **[挑战]**
     （**二维层状复合材料的精确有效张量**）设二维 $Y$-周期材料仅沿 $x_1$ 方向振荡：$A(y_1, y_2) = a(y_1) I_2$（各向同性标量函数 $a$ 仅依赖 $y_1$）。显式解出两个方向的单元校正子 $\chi_1, \chi_2$ 与有效矩阵 $A_{\mathrm{eff}}$，证明沿分层垂直方向 $e_1$ 取**调和平均** $\bigl(\int_0^1 a^{-1}\bigr)^{-1}$，而沿分层平行方向 $e_2$ 取**算术平均** $\int_0^1 a$——直观对应电路串联（等电流）与并联（等电压）。
 6. **20.6** **[编程]**
-    编写自包含 Python（NumPy / SciPy）脚本求解 Tao 简化级联爆破原型 ODE（二进壳层模型）：$\dot{X}_n = \lambda^{n-1} X_{n-1}^2 - \lambda^n X_n X_{n+1} - \nu \lambda^{2n} X_n$（$n = 0, 1, \dots, 18$，$\lambda = 2.0$，初值 $X_0(0) = 1$ 其余为 $0$，截断 $X_{19} \equiv 0$），在无粘（$\nu = 0$）与小粘性（$\nu = 10^{-3}$）下验证总能量 $E(t) = \frac{1}{2}\sum_n X_n(t)^2$ 守恒（或严格耗散），并比较能量质心壳层 $\bar{n}(t) = \sum n X_n^2 / (2E)$ 与拟能（enstrophy）$\sum \lambda^{2n} X_n^2$ 的急剧爆破前兆。
+    编写自包含 Python（NumPy / SciPy）脚本求解下列简化的二进壳层模型：$\dot{X}_n = \lambda^{n-1} X_{n-1}^2 - \lambda^n X_n X_{n+1} - \nu \lambda^{2n} X_n$（$n = 0, 1, \dots, 18$，$\lambda = 2.0$，初值 $X_0(0) = 1$ 其余为 $0$，截断 $X_{-1}=X_{19}\equiv 0$），在无粘（$\nu = 0$）与小粘性（$\nu = 10^{-3}$）下验证总能量 $E(t) = \frac{1}{2}\sum_n X_n(t)^2$ 守恒（或严格耗散），并比较能量质心壳层 $\bar{n}(t) = \sum n X_n^2 / (2E)$ 与拟能（enstrophy）$\sum \lambda^{2n} X_n^2$ 随时间的变化。

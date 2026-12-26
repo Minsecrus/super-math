@@ -23,7 +23,7 @@
 >
 >   仅依赖滞后 $h$，称 $\{X_t\}$ 为**宽平稳（二阶平稳）过程**（weakly stationary process）。当 $\gamma(0)>0$ 时，定义**自相关函数**（ACF）$\rho(h)\coloneqq\gamma(h)/\gamma(0)$。若 $\mu=0$、$\gamma(0)=\sigma^2>0$ 且 $\gamma(h)=0$（$h\neq 0$），称其为**白噪声**（white noise），记作 $\{Z_t\}\sim\mathrm{WN}(0,\sigma^2)$。
 
-具有有限二阶矩的严平稳过程必为宽平稳过程；反之一般不成立（例如均值为 $0$、方差为 $1$ 但奇偶时刻分别服从正态与 Rademacher 分布的独立列），两者仅在高斯过程下完全等价。对任意宽平稳过程，$\gamma$ 必为**非负定函数**（nonnegative definite）：对任意 $n\ge 1$、$a_1,\dots,a_n\in{\mathbb{C}}$ 与 $t_1,\dots,t_n\in{\mathbb{Z}}$，有
+具有有限二阶矩的严平稳过程必为宽平稳过程；反之一般不成立（例如均值为 $0$、方差为 $1$ 但奇偶时刻分别服从正态与 Rademacher 分布的独立列），对实值高斯过程，两者等价。对任意宽平稳过程，$\gamma$ 必为**非负定函数**（nonnegative definite）：对任意 $n\ge 1$、$a_1,\dots,a_n\in{\mathbb{C}}$ 与 $t_1,\dots,t_n\in{\mathbb{Z}}$，有
 
 $$
 \sum_{j=1}^{n}\sum_{k=1}^{n} a_j \bar{a}_k\,\gamma(t_j - t_k)
@@ -151,7 +151,7 @@ $$
 > $$
 >
 >   特别地，对 i.i.d. 白噪声有 $W=I_h$（$\sqrt{n}\widehat{\rho}(k)\xrightarrow{d}\mathcal{N}(0,1)$ 渐近独立）；对 $\mathrm{MA}(q)$ 在 $i>q$ 时有 $W_{ii}=1+2\sum_{k=1}^q\rho(k)^2$。
-> 2. **高斯准极大似然（QMLE）渐近正态性**：对因果可逆 $\mathrm{ARMA}(p,q)$（真参数 $\beta_0=(\phi_1,\dots,\phi_p,\theta_1,\dots,\theta_q)^\top$，仅需 $\mathbb{E}[Z_t^2]=\sigma^2<\infty$），最大化高斯对数似然
+> 2. **高斯准极大似然（QMLE）渐近正态性**：对零均值因果可逆 $\mathrm{ARMA}(p,q)$（真参数 $\beta_0=(\phi_1,\dots,\phi_p,\theta_1,\dots,\theta_q)^\top$，仅需 $\mathbb{E}[Z_t^2]=\sigma^2<\infty$），在可识别的因果可逆紧参数集上最大化高斯对数似然（真参数在其内部）
 >
 > $$
 > \ell_n(\beta,\sigma^2) = -\frac{n}{2}\ln(2\pi) - \frac{1}{2}\ln\det\Gamma_n(\beta,\sigma^2) - \frac{1}{2}X_{1:n}^\top\Gamma_n(\beta,\sigma^2)^{-1}X_{1:n}
@@ -167,9 +167,9 @@ $$
 >     \end{aligned} \tag{17.7}
 > $$
 
-**证明要点.** (1) 先作有限截断 $X_t^{(m)}=\sum_{|j|\le m}\psi_j Z_{t-j}$，其自协方差估计构成 $2m$-相依平稳和，由 $m$-相依中心极限定理导出 $\sqrt{n}(\widehat{\gamma}^{(m)}-\gamma^{(m)})$ 的渐近正态性（其协方差含创新四阶累积量 $\kappa_4\gamma(i)\gamma(j)$）。对商 $\widehat{\rho}(i)=\widehat{\gamma}(i)/\widehat{\gamma}(0)$ 应用 Delta 方法后，$\kappa_4$ 项在比值求导中精确抵消；再结合 $\sum|\psi_j|<\infty$ 在 $L^2$ 中令 $m\to\infty$，即得 (17.6)。
+**证明要点.** (1) 先作有限截断 $X_t^{(m)}=\sum_{|j|\le m}\psi_j Z_{t-j}$，已知均值时，滞后不超过 $h$ 的乘积向量构成 $(2m+h)$-相依平稳列，用样本均值代替真均值只引入 $O_p(n^{-1})$ 的误差，由 $m$-相依中心极限定理导出 $\sqrt{n}(\widehat{\gamma}^{(m)}-\gamma^{(m)})$ 的渐近正态性（其中含有与创新四阶累积量成正比的项）。对商 $\widehat{\rho}(i)=\widehat{\gamma}(i)/\widehat{\gamma}(0)$ 应用 Delta 方法后，$\kappa_4$ 项在比值求导中精确抵消；再结合 $\sum|\psi_j|<\infty$ 在 $L^2$ 中令 $m\to\infty$，即得 (17.6)。
 
-(2) 记因果可逆滤波反演残差 $Z_t(\beta)\coloneqq\theta_\beta(B)^{-1}\phi_\beta(B)X_t$。在 $\beta_0$ 邻域内，利用 Toeplitz 行列式渐近公式，精确高斯似然与条件残差平方和 $\frac{1}{2\sigma^2}\sum_{t=1}^n Z_t(\beta)^2$ 仅差 $O_p(1)$。由于 $\nabla_\beta Z_t(\beta_0)\in\mathcal{F}_{t-1}$ 与零均值独立创新 $Z_t=Z_t(\beta_0)$ 正交，得分向量 $\frac{1}{\sqrt{n}}\sum_{t=1}^n Z_t\nabla_\beta Z_t(\beta_0)$ 构成平方可积鞅差阵列（第 2 章），由鞅中心极限定理收敛于 $\mathcal{N}\bigl(0,\sigma^2 J(\beta_0)\bigr)$，其中 $J(\beta_0)\coloneqq\mathbb{E}[\nabla_\beta Z_t(\beta_0)\nabla_\beta Z_t(\beta_0)^\top]$。结合 Taylor 展开与遍历定理得 Hessian 极限为 $J(\beta_0)$，导出 (17.7) 首式；再由 Parseval 恒等式（卷三第 9 章）将时域内积转为频域积分 $\frac{1}{4\pi}\int_{-\pi}^\pi\nabla_\beta\ln f_\beta\nabla_\beta\ln f_\beta^\top\,\mathrm{d}\omega$（因子 $\frac{1}{4\pi}$ 源自实谱密度对数展开中正负频项各贡献 $\frac{1}{2}$）。 $\blacksquare$
+(2) 记因果可逆滤波反演残差 $Z_t(\beta)\coloneqq\theta_\beta(B)^{-1}\phi_\beta(B)X_t$。在 $\beta_0$ 邻域内，因滤波系数及其前两阶导数指数衰减，略去与 $\beta$ 无关的项后，$-\sigma^2\ell_n$ 与 $\frac{1}{2}\sum_{t=1}^n Z_t(\beta)^2$ 及其关于 $\beta$ 的前两阶导数均只相差 $O_p(1)$ 的边界项。由于 $\nabla_\beta Z_t(\beta_0)\in\mathcal{F}_{t-1}$ 与零均值独立创新 $Z_t=Z_t(\beta_0)$ 正交，得分向量 $\frac{1}{\sqrt{n}}\sum_{t=1}^n Z_t\nabla_\beta Z_t(\beta_0)$ 构成平方可积鞅差阵列（第 2 章），由鞅中心极限定理收敛于 $\mathcal{N}\bigl(0,\sigma^2 J(\beta_0)\bigr)$，其中 $J(\beta_0)\coloneqq\mathbb{E}[\nabla_\beta Z_t(\beta_0)\nabla_\beta Z_t(\beta_0)^\top]$。结合 Taylor 展开与遍历定理得上述缩放后目标的 Hessian 除以 $n$ 的极限为 $J(\beta_0)$，导出 (17.7) 首式；再由 Parseval 恒等式（卷三第 9 章）将时域内积转为频域积分 $\frac{1}{4\pi}\int_{-\pi}^\pi\nabla_\beta\ln f_\beta\nabla_\beta\ln f_\beta^\top\,\mathrm{d}\omega$（因子 $\frac{1}{4\pi}$ 源自实谱密度对数展开中正负频项各贡献 $\frac{1}{2}$）。 $\blacksquare$
 
 ## 17.2 频域谱分析、Szegő–Kolmogorov 公式与 GARCH 波动模型
 
@@ -201,7 +201,7 @@ $$
 >     \lim_{n\to\infty}\operatorname{Var}\bigl(I_n(\omega_r)\bigr) = f(\omega_r)^2 > 0 \tag{17.10}
 > $$
 >
->   （在端点 $\omega\in\{0,\pi\}$ 处极限为 $f(\omega)\chi_1^2$，方差趋于 $2f(\omega)^2$）。故 $I_n(\omega)$ 并非 $f(\omega)$ 的一致估计量。
+>   （用已知零均值时，在端点 $\omega\in\{0,\pi\}$ 处极限为 $f(\omega)\chi_1^2$，方差趋于 $2f(\omega)^2$。若先减去样本均值，则 $I_n(0)=0$）。故 $I_n(\omega)$ 并非 $f(\omega)$ 的一致估计量。
 > 2. **滞后窗谱估计的均方一致性**：若 $f\in C^2({\mathbb{T}})$，且窗宽满足 $M_n\to\infty$、$M_n/n\to 0$，则对 $\omega\in(0,\pi)$ 成立 $\mathrm{Bias}(\widehat{f}_n(\omega))\to 0$ 与
 >
 > $$
@@ -218,7 +218,7 @@ $$
 >     \coloneqq \frac{1}{2n}\sum_{k=1}^{n-1}\left[\ln f_\theta(\omega_k) + \frac{I_n(\omega_k)}{f_\theta(\omega_k)}\right] \tag{17.12}
 > $$
 >
->   所得估计 $\widehat{\theta}_W$ 在正则条件下与精确高斯 MLE 渐近等价（具相同渐近协方差 (17.7)），且每次求值仅需 $O(n\ln n)$ 浮点运算。
+>   所得估计 $\widehat{\theta}_W$ 在正则条件下与精确高斯 MLE 渐近等价（对因果可逆 ARMA 的动态参数，渐近协方差见 (17.7)），且每次求值仅需 $O(n\ln n)$ 浮点运算。
 
 **证明.** (1) 将 $J_X(\omega)$ 沿线性滤波器展开为 $J_X(\omega)=\psi(e^{-i\omega})J_Z(\omega)+R_n(\omega)$，其中边界溢项 $R_n(\omega)=\frac{1}{\sqrt{2\pi n}}\sum_{j\in{\mathbb{Z}}}\psi_j e^{-ij\omega}\bigl(\sum_{t=1-j}^{n-j}Z_t e^{-it\omega}-\sum_{t=1}^n Z_t e^{-it\omega}\bigr)$。由 $Z_t$ 正交性，每项方差界以 $\frac{\sigma^2}{\pi n}\min(|j|,n)$，利用 Minkowski 不等式与 $\sum|j|^{1/2}|\psi_j|<\infty$ 得 $\mathbb{E}[|R_n(\omega)|^2]^{1/2}\le \frac{\sigma}{\sqrt{\pi}}\sum_j|\psi_j|\min(|j|/n,1)^{1/2}\to 0$。对白噪声，分解 $J_Z(\omega)=A_n(\omega)-iB_n(\omega)$（实部余弦和、虚部正弦和）。因 $\omega\in(0,\pi)$ 时 $\sum_{t=1}^n\cos^2(t\omega)=\frac{n}{2}+O(1)$、$\sum_{t=1}^n\sin^2(t\omega)=\frac{n}{2}+O(1)$、$\sum_{t=1}^n\cos(t\omega)\sin(t\omega)=O(1)$，由 Lindeberg 中心极限定理知 $(A_n(\omega),B_n(\omega))\xrightarrow{d}\mathcal{N}\bigl(0,\frac{\sigma^2}{4\pi}I_2\bigr)$，不同频率间内积亦为 $O(1)$ 故渐近正交独立。从而 $I_{n,Z}(\omega)=A_n^2+B_n^2\xrightarrow{d}\frac{\sigma^2}{2\pi}\mathrm{Exp}(1)$，由 Slutsky 定理即得 $I_n(\omega)=|\psi(e^{-i\omega})|^2 I_{n,Z}(\omega)+o_p(1)\xrightarrow{d}f(\omega)\mathrm{Exp}(1)$。
 
@@ -234,7 +234,7 @@ $$
 (3) 由 Szegő Toeplitz 矩阵谱分布定理，Toeplitz 协方差矩阵 $\Gamma_n(\theta)$ 经酉 DFT 矩阵近似对角化为 $\operatorname{diag}(2\pi f_\theta(\omega_k))$，故 $\frac{1}{n}\ln\det\Gamma_n(\theta)\approx\frac{1}{n}\sum\ln(2\pi f_\theta(\omega_k))$ 且 $\frac{1}{n}X_{1:n}^\top\Gamma_n(\theta)^{-1}X_{1:n}\approx\frac{1}{n}\sum I_n(\omega_k)/f_\theta(\omega_k)$，忽略常数项即得 (17.12)，其得分与 Hessian 极限与精确高斯似然重合。 $\blacksquare$
 
 > [!WARNING] 周期图不一致性陷阱：加长样本并不会抚平原始谱图
-> 实践中极易误以为收集更长时间序列 $n$ 即可让原始周期图 $I_n(\omega)$ 变得平滑。由定理 17.7(1) 可知，增大 $n$ 仅仅加密了 Fourier 频率网格 $\omega_k=2\pi k/n$，却完全不缩减任意频率处的相对波动（标准差始终等于真谱高度 $f(\omega)$），结果原始周期图随 $n$ 增大反而呈现更密集的锯齿状剧烈抖动，且易将纯白噪声的 $\mathrm{Exp}(1)$ 随机极值误判为显著周期峰值。唯有通过滞后窗平滑、Welch 分段平均或 Thomson 多窗平均以有限带宽偏差换取方差下降，才能获得一致的谱密度估计。
+> 实践中极易误以为收集更长时间序列 $n$ 即可让原始周期图 $I_n(\omega)$ 变得平滑。由定理 17.7(1) 可知，增大 $n$ 仅仅加密了 Fourier 频率网格 $\omega_k=2\pi k/n$，却未使内点频率处的相对波动趋于零（标准差趋于真谱高度 $f(\omega)$），结果原始周期图随 $n$ 增大反而呈现更密集的锯齿状剧烈抖动，且易将纯白噪声的 $\mathrm{Exp}(1)$ 随机极值误判为显著周期峰值。唯有通过滞后窗平滑、Welch 分段平均或 Thomson 多窗平均以有限带宽偏差换取方差下降，才能获得一致的谱密度估计。
 
 Wold 分解中的一步预测误差方差 $\sigma^2$ 可直接由谱密度的对数几何平均精确测定，它将时域预测误差与复分析 Hardy 空间结构联系起来。
 
@@ -268,7 +268,7 @@ $$
 
 **上界与达等**：若 $\ln f\in L^1({\mathbb{T}})$，在单位圆盘 $\mathbb{D}$ 上构造外函数 $h(z)\coloneqq\exp\bigl(\frac{1}{4\pi}\int_{-\pi}^\pi\frac{e^{i\lambda}+z}{e^{i\lambda}-z}\ln f(\lambda)\,\mathrm{d}\lambda\bigr)\in H^2(\mathbb{D})$，其径向边值满足 $|h(e^{i\omega})|^2=f(\omega)$ a.e. 且 $|h(0)|^2=\exp\bigl(\frac{1}{2\pi}\int_{-\pi}^\pi\ln f(\lambda)\,\mathrm{d}\lambda\bigr)$。因 $h$ 为外函数，$h(0)/h(z)$ 可在加权 Hardy 空间中被归一化多项式 $Q_m(z)$（$Q_m(0)=1$）逼近，且同时可对任意 $\varepsilon>0$ 构造支集逼近奇异测度零集的外因子使 $\int|Q_m|^2\,\mathrm{d} F_s\to 0$，从而 $\int|Q_m|^2\,\mathrm{d} F\to 2\pi|h(0)|^2$，双侧夹逼证毕（若 $\int\ln f=-\infty$，对 $f_\delta\coloneqq f+\delta$ 应用上式再令 $\delta\downarrow 0$ 即得 $\sigma^2=0$）。 $\blacksquare$
 
-线性 ARMA 模型虽能精细刻画条件均值与谱密度，却默认条件方差恒定。金融收益序列常呈现“收益率自身几乎无自相关、而收益平方存在强烈持续性且无条件分布具重尾”的非线性特征，这由条件异方差模型刻画。
+以独立同分布创新驱动的因果可逆 ARMA 模型虽能精细刻画条件均值与谱密度，却默认条件方差恒定。金融收益序列常呈现“收益率自身几乎无自相关、而收益平方存在强烈持续性且无条件分布具重尾”的非线性特征，这由条件异方差模型刻画。
 
 > [!NOTE] 定义 17.9（$\mathrm{ARCH}(q)$ 与 $\mathrm{GARCH}(p,q)$ 条件异方差过程）
 > 设 $\{\eta_t\}_{t\in{\mathbb{Z}}}$ 为独立同分布零均值单位方差噪声（$\mathbb{E}[\eta_t]=0$、$\mathbb{E}[\eta_t^2]=1$），参数满足 $\omega>0$、$\alpha_i\ge 0$、$\beta_j\ge 0$。满足
@@ -280,7 +280,7 @@ $$
 >
 > 的非预期过程 $\{X_t\}$ 称为 **$\mathrm{GARCH}(p,q)$ 过程**（当 $p=0$ 时为 $\mathrm{ARCH}(q)$）。关于滤子 $\mathcal{F}_{t-1}\coloneqq\sigma(\eta_s:s\le t-1)$，有 $\mathbb{E}[X_t\mid\mathcal{F}_{t-1}]=0$ 与 $\operatorname{Var}(X_t\mid\mathcal{F}_{t-1})=\sigma_t^2$。
 
-由于 $\{X_t\}$ 是鞅差列，任何非零滞后均有 $\operatorname{Cov}(X_t,X_{t-h})=0$（白噪声二阶谱），但随机波动率 $\sigma_t^2$ 对过去极端冲击 $X_{t-i}^2$ 的正反馈生成了显著的**波动率聚集**（volatility clustering）与幂律重尾。其严平稳性与宽平稳性的精确分离是随机矩阵乘积遍历论的典范。
+在二阶矩有限时，由于 $\{X_t\}$ 是鞅差列，任何非零滞后均有 $\operatorname{Cov}(X_t,X_{t-h})=0$（白噪声二阶谱），但随机波动率 $\sigma_t^2$ 对过去极端冲击 $X_{t-i}^2$ 的正反馈可生成显著的**波动率聚集**（volatility clustering）与幂律重尾。其严平稳性与宽平稳性的精确分离是随机矩阵乘积遍历论的典范。
 
 > [!IMPORTANT] 定理 17.10（$\mathrm{GARCH}(p,q)$ 平稳性（Bougerol 判准）与 Kesten 幂律重尾）
 > 对 $p,q\ge 1$，将 (17.14) 写为 $d\coloneqq p+q-1$ 维非负随机仿射递推 $Y_t = A_t Y_{t-1} + B_t$（当 $p=0$ 即 $\mathrm{ARCH}(q)$ 时取 $d=q$ 维向量 $(X_t^2,\dots,X_{t-q+1}^2)^\top$，对应 $B_t=(\omega\eta_t^2,0,\dots,0)^\top$），其中 $p=q=1$ 时退化为标量递推 $\sigma_{t+1}^2 = a_t\sigma_t^2 + \omega$（$a_t\coloneqq\alpha_1\eta_t^2+\beta_1$），一般情形 $Y_t=(\sigma_{t+1}^2,\dots,\sigma_{t-p+2}^2, X_t^2,\dots,X_{t-q+2}^2)^\top$，$A_t$ 为仅含 $\eta_t^2$ 的 i.i.d. 非负随机矩阵，$B_t=(\omega,0,\dots,0)^\top$。定义**顶 Lyapunov 指数**（top Lyapunov exponent）：
@@ -298,7 +298,7 @@ $$
 > \gamma_L = \mathbb{E}\bigl[\ln(\alpha_1\eta_0^2 + \beta_1)\bigr] < 0, \tag{17.15}
 > $$
 >
->   严格弱于宽平稳条件 $\alpha_1+\beta_1 < 1$。
+>   一般弱于宽平稳条件 $\alpha_1+\beta_1 < 1$。
 > 3. **Kesten 幂律重尾**：对 $\mathrm{GARCH}(1,1)$，若 $\gamma_L < 0$、$\eta_0^2$ 在 $(0,\infty)$ 具连续正密度，且存在唯一 $\kappa_0>0$ 满足 $\mathbb{E}[(\alpha_1\eta_0^2+\beta_1)^{\kappa_0}]=1$ 与 $\mathbb{E}[a_0^{\kappa_0}\ln^+ a_0]<\infty$，则存在 $c_0>0$ 使严平稳解呈 Pareto 幂律尾：
 >
 > $$
@@ -307,7 +307,7 @@ $$
 >     \quad (x\to\infty). \tag{17.16}
 > $$
 
-**证明（含一般情形要点）.** (1) 设存在有限二阶矩平稳解，由独立性与 $\mathbb{E}[\eta_t^2]=1$ 对 (17.14) 两边取期望得 $\mathbb{E}[\sigma_t^2]=\omega + \bigl(\sum\alpha_i+\sum\beta_j\bigr)\mathbb{E}[\sigma_t^2]$，由 $\omega>0$ 必有 $\sum\alpha_i+\sum\beta_j<1$ 及所述方差公式。反之若该和小于 $1$，因 $A_t$ 非负且 $\mathbb{E}[A_t]$ 的谱半径 $\rho(\mathbb{E}[A_t])<1$（可由特征多项式在 $z=1$ 处正值验证），$\sum_{k=1}^\infty \mathbb{E}[A_t\cdots A_{t-k+1}B_{t-k}] = \sum_{k=1}^\infty (\mathbb{E}[A_0])^k B_0 < \infty$，级数在 $L^1$ 与 a.s. 收敛。
+**证明（含一般情形要点）.** (1) 设存在有限二阶矩平稳解，由独立性与 $\mathbb{E}[\eta_t^2]=1$ 对 (17.14) 两边取期望得 $\mathbb{E}[\sigma_t^2]=\omega + \bigl(\sum\alpha_i+\sum\beta_j\bigr)\mathbb{E}[\sigma_t^2]$，由 $\omega>0$ 必有 $\sum\alpha_i+\sum\beta_j<1$ 及所述方差公式。反之若该和小于 $1$，因 $A_t$ 非负且 $\mathbb{E}[A_t]$ 的谱半径 $\rho(\mathbb{E}[A_t])<1$（其各行和至多为 $1$，首行和严格小于 $1$，由移位结构知足够高次幂的各行和均严格小于 $1$），$\sum_{k=1}^\infty \mathbb{E}[A_t\cdots A_{t-k+1}B_{t-k}] = \sum_{k=1}^\infty (\mathbb{E}[A_0])^k \mathbb{E}[B_0] < \infty$，级数在 $L^1$ 与 a.s. 收敛。
 
 (2) 对 $\mathrm{GARCH}(1,1)$，递推展开为 $\sigma_t^2 = \omega\bigl(1 + \sum_{k=1}^\infty \prod_{j=1}^k a_{t-j}\bigr)$。若 $\gamma_L=\mathbb{E}[\ln a_0]<0$，由强大数律 $\frac{1}{k}\sum_{j=1}^k\ln a_{t-j}\to\gamma_L<0$ a.s.，按 Cauchy 根值审敛法该正项级数几乎必然绝对收敛，定义唯一的非预期严平稳遍历解。反之若 $\gamma_L\ge 0$，则随机游走 $S_k=\sum_{j=1}^k\ln a_{t-j}$ 满足 $\limsup_{k\to\infty}S_k\ge 0$ a.s.（当 $\gamma_L>0$ 由大数律推 $S_k\to+\infty$；当 $\gamma_L=0$ 且 $a_0$ 非常数时由 Chung–Fuchs 常返性推 $\limsup S_k=+\infty$），故通项 $\prod_{j=1}^k a_{t-j}=e^{S_k}$ 不趋于 $0$，不存在有限严平稳解。一般 $\mathrm{GARCH}(p,q)$ 中，Kingman 次可加遍历定理（第 1 章）保证 $\gamma_L$ 几乎必然存在，非负随机矩阵乘积的缩并性质将标量根值法推广为 Bougerol 充要判准。
 
@@ -315,7 +315,7 @@ $$
 
 #### 例 17.11（高斯 $\mathrm{GARCH}(1,1)$ 的显式无条件峰度与厚尾现象）
 
-设 $\eta_t\stackrel{\text{i.i.d.}}{\sim}\mathcal{N}(0,1)$（故 $\mathbb{E}[\eta_t^4]=3$）。由定理 17.10(3)，四阶矩 $\mathbb{E}[X_t^4]<\infty$ 当且仅当 $\kappa_0>2$，即 $\mathbb{E}[(\alpha_1\eta_0^2+\beta_1)^2] = 3\alpha_1^2 + 2\alpha_1\beta_1 + \beta_1^2 < 1$。在此条件下对 $\sigma_t^4=(\omega+a_{t-1}\sigma_{t-1}^2)^2$ 取期望解出 $\mathbb{E}[\sigma_t^4]$，结合 $\mathbb{E}[X_t^4]=3\mathbb{E}[\sigma_t^4]$ 与 $\mathbb{E}[X_t^2]=\frac{\omega}{1-\alpha_1-\beta_1}$ 得精确无条件峰度：
+设 $\eta_t\stackrel{\text{i.i.d.}}{\sim}\mathcal{N}(0,1)$（故 $\mathbb{E}[\eta_t^4]=3$）。设 $\alpha_1>0$ 且满足严平稳条件。由定理 17.10(3)，四阶矩 $\mathbb{E}[X_t^4]<\infty$ 当且仅当 $\kappa_0>2$，即 $\mathbb{E}[(\alpha_1\eta_0^2+\beta_1)^2] = 3\alpha_1^2 + 2\alpha_1\beta_1 + \beta_1^2 < 1$。在此条件下对 $\sigma_t^4=(\omega+a_{t-1}\sigma_{t-1}^2)^2$ 取期望解出 $\mathbb{E}[\sigma_t^4]$，结合 $\mathbb{E}[X_t^4]=3\mathbb{E}[\sigma_t^4]$ 与 $\mathbb{E}[X_t^2]=\frac{\omega}{1-\alpha_1-\beta_1}$ 得精确无条件峰度：
 
 $$
 \kappa_X \coloneqq \frac{\mathbb{E}[X_t^4]}{(\mathbb{E}[X_t^2])^2}
@@ -351,12 +351,12 @@ $$
 >     \end{aligned} \tag{17.18}
 > $$
 >
->   若时刻 $t$ 观测缺测，令 $K_t=0$（即 $\widehat{x}_{t|t}=\widehat{x}_{t|t-1}$、$P_{t|t}=P_{t|t-1}$）。当 $R\succ 0$、$(F,H)$ 可检测且 $(F,Q^{1/2})$ 可镇定时，$P_{t|t-1}$ 收敛于**离散代数 Riccati 方程（DARE）**的唯一半正定稳定解：
+>   若时刻 $t$ 的观测因预定采样安排而缺测，令 $K_t=0$（即 $\widehat{x}_{t|t}=\widehat{x}_{t|t-1}$、$P_{t|t}=P_{t|t-1}$）。在此后观测完整的情形下，当 $R\succ 0$、$(F,H)$ 可检测且 $(F,Q^{1/2})$ 可镇定时，$P_{t|t-1}$ 收敛于**离散代数 Riccati 方程（DARE）**的唯一半正定稳定解：
 >
 > $$
 > P_\infty = F P_\infty F^\top + Q - F P_\infty H^\top(H P_\infty H^\top + R)^{-1} H P_\infty F^\top.
 > $$
-> 2. **后向 Rauch–Tung–Striebel（RTS）平滑**（$t=n-1,\dots,0$）：全观测后验 $x_t\mid\mathcal{Y}_n\sim\mathcal{N}(\widehat{x}_{t|n},P_{t|n})$ 与滞后一阶交叉协方差 $P_{t,t-1|n}\coloneqq\operatorname{Cov}(x_t,x_{t-1}\mid\mathcal{Y}_n)$ 由增益 $G_t\coloneqq P_{t|t} F^\top P_{t+1|t}^{-1}$ 逆向递推：
+> 2. **后向 Rauch–Tung–Striebel（RTS）平滑**（$t=n-1,\dots,0$）：全观测后验 $x_t\mid\mathcal{Y}_n\sim\mathcal{N}(\widehat{x}_{t|n},P_{t|n})$ 与滞后一阶交叉协方差 $P_{t,t-1|n}\coloneqq\operatorname{Cov}(x_t,x_{t-1}\mid\mathcal{Y}_n)$ 由增益 $G_t\coloneqq P_{t|t} F^\top P_{t+1|t}^{-1}$ 逆向递推（若预测协方差奇异，则用 Moore–Penrose 伪逆）：
 >
 > $$
 > \begin{aligned}
@@ -371,9 +371,9 @@ $$
 > \ell(\Theta) = -\frac{1}{2}\sum_{t=1}^{n}\bigl(m\ln(2\pi) + \ln\det S_t + \nu_t^\top S_t^{-1}\nu_t\bigr). \tag{17.20}
 > $$
 >
->   对未知参数 $\Theta=(F,H,Q,R)$，EM 算法在 E 步由 (17.18)–(17.19) 计算充分统计量 $S_{11}\coloneqq\sum_{t=1}^n(P_{t|n}+\widehat{x}_{t|n}\widehat{x}_{t|n}^\top)$、$S_{00}\coloneqq\sum_{t=1}^n(P_{t-1|n}+\widehat{x}_{t-1|n}\widehat{x}_{t-1|n}^\top)$ 与 $S_{10}\coloneqq\sum_{t=1}^n(P_{t,t-1|n}+\widehat{x}_{t|n}\widehat{x}_{t-1|n}^\top)$；M 步具闭式更新 $F^{\mathrm{new}}=S_{10}S_{00}^{-1}$、$Q^{\mathrm{new}}=\frac{1}{n}(S_{11}-F^{\mathrm{new}}S_{10}^\top)$、$H^{\mathrm{new}}=\bigl(\sum_{t=1}^n y_t\widehat{x}_{t|n}^\top\bigr)S_{11}^{-1}$、$R^{\mathrm{new}}=\frac{1}{n}\sum_{t=1}^n\bigl[(y_t-H^{\mathrm{new}}\widehat{x}_{t|n})(\cdot)^\top+H^{\mathrm{new}}P_{t|n}(H^{\mathrm{new}})^\top\bigr]$，每步单调不降 $\ell(\Theta)$。
+>   以下假设观测完整，$S_{00},S_{11}$ 可逆，$Q,R$ 在更新前后均正定。对未知参数 $\Theta=(F,H,Q,R)$，EM 算法在 E 步由 (17.18)–(17.19) 计算充分统计量 $S_{11}\coloneqq\sum_{t=1}^n(P_{t|n}+\widehat{x}_{t|n}\widehat{x}_{t|n}^\top)$、$S_{00}\coloneqq\sum_{t=1}^n(P_{t-1|n}+\widehat{x}_{t-1|n}\widehat{x}_{t-1|n}^\top)$ 与 $S_{10}\coloneqq\sum_{t=1}^n(P_{t,t-1|n}+\widehat{x}_{t|n}\widehat{x}_{t-1|n}^\top)$；M 步具闭式更新 $F^{\mathrm{new}}=S_{10}S_{00}^{-1}$、$Q^{\mathrm{new}}=\frac{1}{n}(S_{11}-F^{\mathrm{new}}S_{10}^\top)$、$H^{\mathrm{new}}=\bigl(\sum_{t=1}^n y_t\widehat{x}_{t|n}^\top\bigr)S_{11}^{-1}$、$R^{\mathrm{new}}=\frac{1}{n}\sum_{t=1}^n\bigl[(y_t-H^{\mathrm{new}}\widehat{x}_{t|n})(\cdot)^\top+H^{\mathrm{new}}P_{t|n}(H^{\mathrm{new}})^\top\bigr]$，每步单调不降 $\ell(\Theta)$。
 
-**证明.** (1) 对 $t$ 归纳。给定 $\mathcal{Y}_{t-1}$，$(x_t,y_t)$ 联合高斯，均值 $(\widehat{x}_{t|t-1}, H\widehat{x}_{t|t-1})$，块协方差 $\bigl(\begin{smallmatrix}P_{t|t-1} & P_{t|t-1}H^\top \\ H P_{t|t-1} & S_t\end{smallmatrix}\bigr)$。应用多元正态条件分布公式（Schur 补）即得 $\widehat{x}_{t|t}=\widehat{x}_{t|t-1}+K_t\nu_t$ 与 $P_{t|t}=(I-K_t H)P_{t|t-1}$；代入 $K_t S_t = P_{t|t-1}H^\top$ 易验 Joseph 对称正定形式 $(I-K_t H)P_{t|t-1}(I-K_t H)^\top + K_t R K_t^\top = P_{t|t-1}-K_t H P_{t|t-1}$。
+**证明.** (1) 对 $t$ 归纳。给定 $\mathcal{Y}_{t-1}$，$(x_t,y_t)$ 联合高斯，均值 $(\widehat{x}_{t|t-1}, H\widehat{x}_{t|t-1})$，块协方差 $\bigl(\begin{smallmatrix}P_{t|t-1} & P_{t|t-1}H^\top \\ H P_{t|t-1} & S_t\end{smallmatrix}\bigr)$。应用多元正态条件分布公式（Schur 补）即得 $\widehat{x}_{t|t}=\widehat{x}_{t|t-1}+K_t\nu_t$ 与 $P_{t|t}=(I-K_t H)P_{t|t-1}$；代入 $K_t S_t = P_{t|t-1}H^\top$ 易验 Joseph 对称半正定形式 $(I-K_t H)P_{t|t-1}(I-K_t H)^\top + K_t R K_t^\top = P_{t|t-1}-K_t H P_{t|t-1}$。
 
 (2) 由状态空间 Markov 性，$p(x_t\mid x_{t+1},\mathcal{Y}_n)=p(x_t\mid x_{t+1},\mathcal{Y}_t)$。在给定 $\mathcal{Y}_t$ 下 $(x_t,x_{t+1})$ 联合高斯，互协方差 $\operatorname{Cov}(x_t,x_{t+1}\mid\mathcal{Y}_t)=P_{t|t}F^\top$，故条件均值 $\mathbb{E}[x_t\mid x_{t+1},\mathcal{Y}_n]=\widehat{x}_{t|t}+G_t(x_{t+1}-\widehat{x}_{t+1|t})$ 且条件方差 $P_{t|t}-G_t P_{t+1|t}G_t^\top$ 与 $x_{t+1}$ 无关。对 $\mathcal{Y}_n$ 应用塔性质与全协方差公式即得 (17.19) 前两式；同理对 $(x_t,x_{t-1})\mid\mathcal{Y}_n$ 先条件于 $x_t$，有 $\operatorname{Cov}(x_t,x_{t-1}\mid\mathcal{Y}_n)=\operatorname{Cov}\bigl(x_t,\mathbb{E}[x_{t-1}\mid x_t,\mathcal{Y}_n]\mid\mathcal{Y}_n\bigr)=\operatorname{Cov}(x_t, G_{t-1}x_t\mid\mathcal{Y}_n)=P_{t|n}G_{t-1}^\top$。
 
@@ -409,7 +409,7 @@ $$
 >   \end{aligned} \tag{17.21}
 > $$
 >
-> 若回归加入截距项，则上式积分形式中的被积函数 $B(s)$ 替换为去均值布朗运动 $B_\mu(s)\coloneqq B(s)-\int_0^1 B(u)\,\mathrm{d} u$（此时分子为 $\int_0^1 B_\mu(s)\,\mathrm{d} B(s)=\frac{1}{2}\bigl(B_\mu(1)^2 - B_\mu(0)^2 - 1\bigr)$）。
+> 若回归加入截距项，则上式积分形式中的被积函数 $B(s)$ 替换为去均值布朗运动 $B_\mu(s)\coloneqq B(s)-\int_0^1 B(u)\,\mathrm{d} u$（此时分子按左端点和的极限理解，为 $\int_0^1 B(s)\,\mathrm{d} B(s)-B(1)\int_0^1 B(u)\,\mathrm{d} u=\frac{1}{2}\bigl(B_\mu(1)^2 - B_\mu(0)^2 - 1\bigr)$）。
 
 **证明要点.** 构造阶梯过程 $B_n(s)\coloneqq\frac{1}{\sigma\sqrt{n}}X_{\lfloor ns\rfloor}$（$s\in[0,1]$）。由 Donsker 函数型中心极限定理（第 3 章），$B_n\Rightarrow B$ 于 Skorokhod 空间 $D[0,1]$。利用精确恒等式 $X_t^2 - X_{t-1}^2 = 2 X_{t-1} Z_t + Z_t^2$ 累加得 $\frac{1}{\sigma^2 n}\sum_{t=1}^n X_{t-1}Z_t = \frac{1}{2}B_n(1)^2 - \frac{1}{2n\sigma^2}\sum_{t=1}^n Z_t^2$，同时 $\frac{1}{\sigma^2 n^2}\sum_{t=1}^n X_{t-1}^2 = \int_0^1 B_n(s)^2\,\mathrm{d} s$。结合大数律 $\frac{1}{n\sigma^2}\sum Z_t^2\xrightarrow{{\mathbb{P}}} 1$、连续映射定理与 Itô 公式 $\int_0^1 B\,\mathrm{d} B=\frac{1}{2}(B(1)^2-1)$ 即得 (17.21)（残差方差一致性 $\widehat{\sigma}_n^2\xrightarrow{{\mathbb{P}}}\sigma^2$ 与含截距项的完整推导见习题 17.5）。 $\blacksquare$
 
@@ -425,19 +425,19 @@ $$
 > $$
 >
 >   且常规 $t$-统计量按 $n^{-1/2}t_{\widehat{\beta}}$ 收敛于非退化随机变量，即 $|t_{\widehat{\beta}}|=O_p(\sqrt{n})\to\infty$，导致显著性检验以趋近于 $1$ 的概率错误拒绝独立原假设。
-> 2. **Granger 协整与误差修正模型（VECM）**：称 $k$ 维 $I(1)$ 过程 $Y_t$ 为**协整**（cointegrated）的，若存在秩为 $r\in\{1,\dots,k-1\}$ 的 $k\times r$ 矩阵 $\beta$ 使线性组合 $\beta^\top Y_t$ 为平稳 $I(0)$ 过程（$\beta$ 的列称**协整向量**）。**Granger 表示定理**指出：具 $r$ 个协整关系的有限阶向量自回归 $I(1)$ 过程等价于**向量误差修正模型（VECM）**
+> 2. **Granger 协整与误差修正模型（VECM）**：称 $k$ 维 $I(1)$ 过程 $Y_t$ 为**协整**（cointegrated）的，若存在秩为 $r\in\{1,\dots,k-1\}$ 的 $k\times r$ 矩阵 $\beta$ 使线性组合 $\beta^\top Y_t$ 为平稳 $I(0)$ 过程（$\beta$ 的列称**协整向量**）。**Granger 表示定理**指出：在创新协方差正定、除 $1$ 外的特征根均位于单位圆外的 $I(1)$ 向量自回归模型中，协整秩为 $r$ 等价于具有如下秩为 $r$ 的**向量误差修正模型（VECM）**
 >
 > $$
 > \Delta Y_t = \alpha\beta^\top Y_{t-1} + \sum_{j=1}^{p-1}\Gamma_j\Delta Y_{t-j} + \varepsilon_t,
 > $$
 >
->   其中 $\Pi=\alpha\beta^\top$ 秩为 $r$，$\beta^\top Y_{t-1}$ 刻画偏离长期均衡的误差，$\alpha$ 为向均衡回调的调整矩阵。在协整回归中，OLS 估计 $\widehat{\beta}$ 以超一致速率 $O_p(n^{-1})$ 收敛于真协整向量。
+>   其中 $\Pi=\alpha\beta^\top$ 秩为 $r$，$\beta^\top Y_{t-1}$ 刻画偏离长期均衡的误差，$\alpha$ 为向均衡回调的调整矩阵。在单一协整关系已归一化、解释变量之间无协整且误差和解释变量增量满足通常的短记忆条件时，OLS 估计 $\widehat{\beta}$ 以超一致速率 $O_p(n^{-1})$ 收敛于真协整向量。
 
-**证明要点.** (1) 记去均值过程 $\widetilde{X}_t=X_t-\bar{X}$、$\widetilde{Y}_t=Y_t-\bar{Y}$。因 $n^{-2}\sum\widetilde{X}_t^2\Rightarrow\sigma_X^2\int\widetilde{B}_1^2$、$n^{-2}\sum\widetilde{X}_t\widetilde{Y}_t\Rightarrow\sigma_X\sigma_Y\int\widetilde{B}_1\widetilde{B}_2$，斜率与 $R^2$ 的极限立得；又残差方差 $s^2=\frac{1}{n-2}\sum(\widetilde{Y}_t-\widehat{\beta}\widetilde{X}_t)^2 = O_p(n)$（与方差同阶发散），故 $t_{\widehat{\beta}}=\widehat{\beta}\bigl(\sum\widetilde{X}_t^2 / s^2\bigr)^{1/2} = O_p(1)\cdot O_p(\sqrt{n^2/n}) = O_p(\sqrt{n})$。
+**证明要点.** (1) 记去均值过程 $\widetilde{X}_t=X_t-\bar{X}$、$\widetilde{Y}_t=Y_t-\bar{Y}$。因 $n^{-2}\sum\widetilde{X}_t^2\Rightarrow\sigma_X^2\int\widetilde{B}_1^2$、$n^{-2}\sum\widetilde{X}_t\widetilde{Y}_t\Rightarrow\sigma_X\sigma_Y\int\widetilde{B}_1\widetilde{B}_2$，斜率与 $R^2$ 的极限立得；由 $t_{\widehat{\beta}}^2=(n-2)R^2/(1-R^2)$，且 $R^2$ 的极限几乎必然在 $(0,1)$ 内（给定第一条路径，第二条独立高斯路径与它正交或共线的概率均为零），可知 $|t_{\widehat{\beta}}|/\sqrt n$ 有几乎必然为正的分布极限，故 $|t_{\widehat{\beta}}|$ 依概率趋于无穷。
 
-(2) 将 $\mathrm{VAR}(p)$ 算子 $\Phi(B)=I-\sum_{j=1}^p\Phi_j B^j$ 在 $B=1$ 处展开为 $\Phi(B)=\Phi(1)B + \Phi^*(B)(1-B)$，其中 $\Pi\coloneqq-\Phi(1)$。若 $Y_t\sim I(1)$，则 $\Delta Y_t$ 平稳而 $\Pi Y_{t-1}=\Delta Y_t - \sum_{j=1}^{p-1}\Gamma_j\Delta Y_{t-j}-\varepsilon_t$ 必平稳；满秩将推 $Y_t$ 平稳、零秩对应纯差分无协整，唯有降秩 $\operatorname{rank}(\Pi)=r\in(0,k)$ 容许满列秩分解 $\Pi=\alpha\beta^\top$，使 $\beta^\top Y_{t-1}\sim I(0)$。协整回归中误差 $u_t\sim I(0)$ 使分子 $\sum\widetilde{X}_t u_t = O_p(n)$ 而分母 $\sum\widetilde{X}_t^2 = O_p(n^2)$，故 $\widehat{\beta}-\beta=O_p(n^{-1})$。 $\blacksquare$
+(2) 将 $\mathrm{VAR}(p)$ 算子 $\Phi(B)=I-\sum_{j=1}^p\Phi_j B^j$ 在 $B=1$ 处展开为 $\Phi(B)=\Phi(1)B + \Phi^*(B)(1-B)$，其中 $\Pi\coloneqq-\Phi(1)$。若 $Y_t\sim I(1)$，则 $\Delta Y_t$ 平稳而 $\Pi Y_{t-1}=\Delta Y_t - \sum_{j=1}^{p-1}\Gamma_j\Delta Y_{t-j}-\varepsilon_t$ 必平稳；满秩将推 $Y_t$ 平稳、零秩对应纯差分无协整，唯有降秩 $\operatorname{rank}(\Pi)=r\in(0,k)$ 容许满列秩分解 $\Pi=\alpha\beta^\top$，使 $\beta^\top Y_{t-1}\sim I(0)$。协整回归中误差 $u_t\sim I(0)$ 使分子 $\sum\widetilde{X}_t u_t = O_p(n)$ 而分母 $n^{-2}\sum\widetilde{X}_t^2$ 依分布收敛于几乎必然为正的随机变量，故 $\widehat{\beta}-\beta=O_p(n^{-1})$。 $\blacksquare$
 
-介于短记忆平稳过程（自相关指数衰减，$\sum|\gamma(h)|<\infty$）与单位根 $I(1)$ 过程之间，还存在自相关按幂律缓慢衰减的**长记忆过程**（long-memory process）。
+介于短记忆平稳过程（例如自相关指数衰减的情形，$\sum|\gamma(h)|<\infty$）与单位根 $I(1)$ 过程之间，还存在自相关按幂律缓慢衰减的**长记忆过程**（long-memory process）。
 
 > [!IMPORTANT] 命题 17.16（分数布朗运动、$\mathrm{ARFIMA}(p,d,q)$ 与 Hurst 指数）
 > 1. **分数布朗运动（fBm）**：对 **Hurst 指数**（Hurst exponent）$H\in(0,1)$，存在唯一零均值连续高斯过程 $\{B_H(t)\}_{t\ge 0}$，其协方差函数为
@@ -446,8 +446,8 @@ $$
 > \operatorname{Cov}\bigl(B_H(t), B_H(s)\bigr) = \frac{1}{2}\bigl(t^{2H} + s^{2H} - |t - s|^{2H}\bigr). \tag{17.22}
 > $$
 >
->   它具有平稳增量与 $H$-自相似性 $B_H(ct)\stackrel{d}{=} c^H B_H(t)$，路径几乎必然 $\alpha$-Hölder 连续（$\forall\,\alpha<H$）。当 $H=1/2$ 时退化为标准布朗运动；其离散增量（分数高斯噪声 $\xi_k\coloneqq B_H(k)-B_H(k-1)$）自协方差满足 $\gamma_\xi(h)\sim H(2H-1)h^{2H-2}$（$h\to\infty$），当 $H\in(1/2,1)$ 时 $\sum_{h=1}^\infty\gamma_\xi(h)=\infty$（正持久长记忆），当 $H\in(0,1/2)$ 时增量负相关（反持久性）。
-> 2. **$\mathrm{ARFIMA}(p,d,q)$ 过程**：对分数阶 $d\in(-1/2,1/2)$，按广义二项级数定义 $(1-B)^d\coloneqq\sum_{k=0}^\infty (-1)^k\binom{d}{k}B^k$（$d\neq 0$ 时系数可表为 $\frac{\Gamma(k-d)}{\Gamma(-d)\Gamma(k+1)}$）。若 $\phi,\theta$ 无公根且根均在单位圆外，则 $\phi(B)(1-B)^d X_t=\theta(B)Z_t$ 具唯一因果可逆宽平稳解，其谱密度在零频呈幂律奇异性：
+>   它具有平稳增量与 $H$-自相似性 $B_H(ct)\stackrel{d}{=} c^H B_H(t)$，路径在每个紧区间上几乎必然 $\alpha$-Hölder 连续（$\forall\,\alpha<H$）。当 $H=1/2$ 时退化为标准布朗运动；当 $H\ne 1/2$ 时，其离散增量（分数高斯噪声 $\xi_k\coloneqq B_H(k)-B_H(k-1)$）自协方差满足 $\gamma_\xi(h)\sim H(2H-1)h^{2H-2}$（$h\to\infty$），当 $H\in(1/2,1)$ 时 $\sum_{h=1}^\infty\gamma_\xi(h)=\infty$（正持久长记忆），当 $H\in(0,1/2)$ 时增量负相关（反持久性）。
+> 2. 对**$\mathrm{ARFIMA}(p,d,q)$ 过程**，设 $|d|<1/2$，$\{Z_t\}\sim\mathrm{WN}(0,\sigma^2)$，$\phi,\theta$ 无公根且根均在单位圆外。按广义二项级数定义 $(1-B)^d\coloneqq\sum_{k=0}^\infty (-1)^k\binom{d}{k}B^k$。这里用均方收敛定义因果性与可逆性，即 $X_t$ 可由当前及过去的 $Z$ 线性逼近，$Z_t$ 亦可由当前及过去的 $X$ 线性逼近。方程 $\phi(B)(1-B)^d X_t=\theta(B)Z_t$ 有唯一的因果可逆宽平稳解，其谱密度满足
 >
 > $$
 > f(\omega) = \frac{\sigma^2}{2\pi}\frac{|\theta(e^{-i\omega})|^2}{|\phi(e^{-i\omega})|^2}
@@ -455,11 +455,13 @@ $$
 >     \sim C_f|\omega|^{-2d} \quad (\omega\to 0), \tag{17.23}
 > $$
 >
->   且当 $d\in(0,1/2)$ 时有 $\rho(h)\sim C_\rho\,h^{2d-1}$（$h\to\infty$），对应 Hurst 指数 $H = d + \frac{1}{2}\in(\frac{1}{2},1)$，部分和按非标准标度 $n^{-H}\sum_{t=1}^{\lfloor ns\rfloor}X_t\Rightarrow c\,B_H(s)$ 收敛。
+>   当 $0<d<1/2$ 时，$\rho(h)\sim C_\rho\,h^{2d-1}$（$h\to\infty$），对应 Hurst 指数 $H=d+1/2$。若再设 $Z_t$ 独立同分布，则对某个 $c>0$，在 $D[0,1]$ 中有 $n^{-H}\sum_{t=1}^{\lfloor ns\rfloor}X_t\Rightarrow c\,B_H(s)$。
 
 **证明要点.** (1) 协方差 (17.22) 的非负定性可由 Fourier 积分表示验证：令 $C_H>0$ 使 $C_H\int_{\mathbb{R}} |e^{i\xi}-1|^2|\xi|^{-2H-1}\,\mathrm{d}\xi=1$（因 $2H+1\in(1,3)$，原点附近 $|\xi|^{1-2H}$ 与无穷远处 $|\xi|^{-2H-1}$ 均可积），则直接展开恒等式验证 $\frac{1}{2}(t^{2H}+s^{2H}-|t-s|^{2H})=C_H\int_{\mathbb{R}}(e^{it\xi}-1)(e^{-is\xi}-1)|\xi|^{-2H-1}\,\mathrm{d}\xi$，对任意复权 $\{a_j\}$ 积分非负，由 Kolmogorov 扩张与连续性定理即得 $B_H$ 存在且满足 $\alpha$-Hölder 连续性（$\mathbb{E}[|B_H(t)-B_H(s)|^{2m}]=c_m|t-s|^{2mH}$）。对离散增量，二阶差分 Taylor 展开 $\gamma_\xi(h)=\frac{1}{2}\bigl(|h+1|^{2H}-2|h|^{2H}+|h-1|^{2H}\bigr)=H(2H-1)h^{2H-2}+O(h^{2H-4})$。
 
-(2) 对基本情形 $\mathrm{ARFIMA}(0,d,0)$（$d=0$ 平凡），当 $d\neq 0$ 时逆算子系数 $\psi_k=\frac{\Gamma(k+d)}{\Gamma(d)\Gamma(k+1)}$，由 Stirling 近似有 $\psi_k\sim\frac{k^{d-1}}{\Gamma(d)}$，故 $\sum_{k=0}^\infty\psi_k^2<\infty\iff 2(d-1)<-1\iff d<1/2$（同理可逆要求 $d>-1/2$）。谱密度由 $|1-e^{-i\omega}|=2|\sin(\omega/2)|\sim|\omega|$ 即得 (17.23)，结合 Tauberian 定理导出 $\rho(h)\sim C_\rho h^{2d-1}$，对比 $2H-2=2d-1$ 即见 $H=d+1/2$。 $\blacksquare$
+(2) 先设 $\phi=\theta=1$ 且 $d\neq 0$。由广义二项式与 Stirling 公式，$(1-B)^{-d}$ 的系数为 $\psi_k=\frac{\Gamma(k+d)}{\Gamma(d)\Gamma(k+1)}\sim\frac{k^{d-1}}{\Gamma(d)}$。当 $d<1/2$ 时系数平方可和，故 $X_t=\sum_{k\ge 0}\psi_k Z_{t-k}$ 依均方收敛。特别地，$d>0$ 时 $\sum_k|\psi_k|=\infty$。反向滤波器 $(1-B)^d$ 的系数在 $d>0$ 时绝对可和，在 $-1/2<d<0$ 时平方可和且此时 $X_t$ 的谱密度有界，故两种情形均可在均方意义下恢复 $Z_t$。一般情形只需复合互逆的有理滤波器 $\theta/\phi$ 与 $\phi/\theta$，其系数均指数衰减。传递函数 $\theta(z)(1-z)^{-d}/\phi(z)$ 唯一确定因果展开，取模平方并乘以 $\sigma^2/(2\pi)$ 即得 (17.23)。
+
+当 $0<d<1/2$ 时，因果系数满足 $\psi_k\sim C k^{d-1}$。将 $\gamma(h)=\sigma^2\sum_{k\ge0}\psi_k\psi_{k+h}$ 按 $k/h$ 作 Riemann 和，得 $\gamma(h)\sim \sigma^2 C^2 h^{2d-1}\int_0^\infty x^{d-1}(1+x)^{d-1}\,\mathrm{d} x$。于是部分和 $S_m\coloneqq\sum_{t=1}^m X_t$ 满足 $\operatorname{Var}(S_m)\sim c^2 m^{2H}$，由增量平稳性即得归一化部分和的协方差极限 $c^2\operatorname{Cov}(B_H(s),B_H(t))$。当创新独立同分布时，$n^{-H}S_m$（$m\le n$）中单个创新的系数绝对值至多为 $O(n^{d-H})=O(n^{-1/2})$，故由 Lindeberg 定理和 Cramér–Wold 方法得有限维高斯极限。线性插值后，增量二阶矩为 $O(|t-s|^{2H})$，因 $2H>1$ 得紧性。最大跳幅也依概率趋于零，故阶梯过程具有相同极限。 $\blacksquare$
 
 ## 17.4 数值实验：谱估计一致性、Kalman–RTS 滤波与 GARCH 模拟
 
@@ -467,7 +469,7 @@ $$
 
 1. **周期图不一致 vs 窗谱/Welch 一致收敛**：在因果 $\mathrm{AR}(2)$ 过程 $X_t=0.75 X_{t-1}-0.50 X_{t-2}+Z_t$（$\omega_0=\pi/4$ 处理论谱密度 $f(\omega_0)\approx 0.719$）上，随 $n=256,1024,4096$ 增长核验周期图标准差始终停留在 $f(\omega_0)$ 附近，而 Bartlett 滞后窗与 Welch 分段平均谱估计的均方根误差严格单调收敛至 $0$；
 2. **Kalman 滤波与 RTS 反向平滑（含缺测插补）**：在二维状态空间中注入连续 $20$ 步观测缺测，验证滤波预测协方差以机器精度收敛于离散代数 Riccati 方程（DARE）稳态解，标准化创新方差近 $1$，且 RTS 平滑显著压低全局与缺测段 RMSE；
-3. **$\mathrm{GARCH}(1,1)$ 重尾与波动聚集**：模拟 $\omega=0.10,\ \alpha_1=0.18,\ \beta_1=0.72$ 的高斯创新 $\mathrm{GARCH}(1,1)$ 序列，核验无条件方差贴合 $1.0$、峰度显著超越 $3$（贴合例 17.11 的 $4.553$），原序列滞后一阶自相关近零而平方序列自相关远超 $95\%$ 显著阈值。
+3. **$\mathrm{GARCH}(1,1)$ 重尾与波动聚集**：模拟 $\omega=0.10,\ \alpha_1=0.18,\ \beta_1=0.72$ 的高斯创新 $\mathrm{GARCH}(1,1)$ 序列，核验无条件方差贴合 $1.0$、峰度显著超越 $3$（贴合例 17.11 的 $4.553$），原序列滞后一阶自相关近零而平方序列自相关远超独立白噪声的 $95\%$ 参考阈值。
 
 ### AR(2) 一致谱估计、Kalman–RTS 缺测平滑与 GARCH(1,1) 验证
 
@@ -595,7 +597,7 @@ GARCH: var=1.016 (th=1.000) kurt=4.641 (th=4.553)
   acf1(X)=0.0018 acf1(X^2)=0.2552 (thr=0.0139)
 ```
 
-三组数值实验从不同维度精确印证了本章理论：(1) $\mathrm{AR}(2)$ 样本量扩大 $16$ 倍后，周期图标准差仍停留在真谱密度 $0.719$ 附近（$0.610\to 0.743\to 0.729$），印证其不一致性；而 Bartlett 滞后窗与 Welch 估计 RMSE 分别由 $0.162\to 0.059$ 与 $0.190\to 0.091$ 稳健收敛；(2) Kalman 滤波预测协方差与 DARE 稳态解误差仅 $1.11\times 10^{-14}$，RTS 反向平滑在全局将 RMSE 由 $0.767$ 降至 $0.307$，在连续 $20$ 步观测缺测区更由 $1.721$ 锐减至 $0.377$；(3) $\mathrm{GARCH}(1,1)$ 的样本方差 $1.016$ 与峰度 $4.641$ 贴合理论值 $1.000$ 与 $4.553$，原序列滞后一阶自相关 $0.0018$ 落入白噪声区间，而平方序列自相关 $0.2552$ 超过阈值 $0.0139$ 达 $18$ 倍以上，显著呈现条件波动率聚集。
+三组数值实验从不同维度精确印证了本章理论：(1) $\mathrm{AR}(2)$ 样本量扩大 $16$ 倍后，周期图标准差仍停留在真谱密度 $0.719$ 附近（$0.610\to 0.743\to 0.729$），印证其不一致性；而 Bartlett 滞后窗与 Welch 估计 RMSE 分别由 $0.162\to 0.059$ 与 $0.190\to 0.091$ 稳健收敛；(2) Kalman 滤波预测协方差与 DARE 稳态解误差仅 $1.11\times 10^{-14}$，RTS 反向平滑在全局将 RMSE 由 $0.767$ 降至 $0.307$，在连续 $20$ 步观测缺测区更由 $1.721$ 锐减至 $0.377$；(3) $\mathrm{GARCH}(1,1)$ 的样本方差 $1.016$ 与峰度 $4.641$ 贴合理论值 $1.000$ 与 $4.553$，原序列滞后一阶自相关 $0.0018$ 落入独立白噪声的参考区间，而平方序列自相关 $0.2552$ 超过阈值 $0.0139$ 达 $18$ 倍以上，呈现条件波动率聚集。这里的参考阈值并非 GARCH 模型下校准的检验临界值。
 
 > [!NOTE] 多维视角与跨卷贯通：调和分析、随机控制与现代序列推断
 > 1. **调和分析与算子谱论接口**：Herglotz 谱表示、Szegő–Kolmogorov 外函数预测公式与 Toeplitz 谱渐近直接承接卷三第 7、9、12 章的复分析 Hardy 空间、Fourier 变换与 Hilbert 酉算子谱定理；Levinson–Durbin 递推则与卷十第 2 章结构化 Toeplitz 快速求解器相通。

@@ -217,7 +217,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch1-6}]
-自包含 Python（NumPy）程序如下：在相等力求值代价下，对含慢变频率 $\omega(t) = 1 + 0.5\sin(\varepsilon t)$ 的一维谐振子对比 St\"ormer--Verlet（$h = 0.05$）与 RK4（$h = 0.20$）长达两个慢周期 $T = 4\pi/\varepsilon$ 的作用量绝热不变量保持精度。
+自包含 Python（NumPy）程序如下：在近似相等的力求值代价下，对含慢变频率 $\omega(t) = 1 + 0.5\sin(\varepsilon t)$ 的一维谐振子对比 St\"ormer--Verlet（$h = 0.05$）与 RK4（$h = 0.20$）长达两个慢周期 $T = 4\pi/\varepsilon$ 的作用量绝热不变量保持精度。
 \begin{pythoncode}
 import numpy as np
 
@@ -225,16 +225,20 @@ def omega_fn(t, eps):
     return 1.0 + 0.5 * np.sin(eps * t)
 
 def run_oscillator(method, eps, h, T):
-    steps = int(round(T / h))
+    steps = int(np.ceil(T / h))
+    h = T / steps
     q, p, w0 = 1.0, 0.0, omega_fn(0.0, eps)
     I0 = (0.5 * p * p + 0.5 * (w0 * q) ** 2) / w0
     max_dI, I_n = 0.0, I0
+    if method == "verlet":
+        force = -w0**2 * q
     for n in range(steps):
         t = n * h
         if method == "verlet":
-            p -= 0.5 * h * (omega_fn(t, eps) ** 2) * q
+            p += 0.5 * h * force
             q += h * p
-            p -= 0.5 * h * (omega_fn(t + h, eps) ** 2) * q
+            force = -(omega_fn(t + h, eps) ** 2) * q
+            p += 0.5 * h * force
         else:
             f = lambda tau, qv, pv: (pv, -(omega_fn(tau, eps) ** 2) * qv)
             k1q, k1p = f(t, q, p)
@@ -262,5 +266,5 @@ for eps in (0.02, 0.01, 0.005):
 assert sv_max[0] > 1.7 * sv_max[1] and sv_max[1] > 1.7 * sv_max[2]
 assert rk_max[2] > rk_max[1] > rk_max[0] and rk_max[2] > 10.0 * sv_max[2]
 \end{pythoncode}
-\textbf{数值结论}：当慢变参数 $\varepsilon$ 逐次减半（$0.02 \to 0.01 \to 0.005$）而总积分时长 $T = 4\pi/\varepsilon$ 加倍时，辛 St\"ormer--Verlet 格式的最大作用量偏差按 $O(\varepsilon)$ 近似减半（约 $4.35\times 10^{-3} \to 2.26\times 10^{-3} \to 1.21\times 10^{-3}$），且终端偏差回落至 $10^{-4}$ 量级；相反，非辛 RK4 格式在单步中引入 $O(h^6)$ 数值耗散，随时间尺度 $T \propto \varepsilon^{-1}$ 单调累积，最大偏差反由 $8.56\times 10^{-3}$ 劣化至 $1.85\times 10^{-2}$（超辛格式逾 $15$ 倍），彻底破坏了理论绝热不变量标度。
+\textbf{数值结论}：本例按步长上限选取整数步数，使两种方法都正好到达 $T$。当慢变参数 $\varepsilon$ 逐次减半（$0.02 \to 0.01 \to 0.005$）而总积分时长 $T = 4\pi/\varepsilon$ 加倍时，辛 St\"ormer--Verlet 格式的最大作用量偏差按 $O(\varepsilon)$ 近似减半（约 $4.35\times 10^{-3} \to 2.26\times 10^{-3} \to 1.21\times 10^{-3}$），且终端偏差回落至 $10^{-4}$ 量级；相反，非辛 RK4 格式在单步中引入 $O(h^6)$ 数值耗散，随时间尺度 $T \propto \varepsilon^{-1}$ 单调累积，最大偏差反由 $8.56\times 10^{-3}$ 劣化至 $1.85\times 10^{-2}$（超辛格式逾 $15$ 倍），在此范围内偏离了理论标度。这里的 $O(\varepsilon)$ 律针对连续系统，固定步长下不能忽略 Verlet 本身的离散化误差。
 \end{solution}

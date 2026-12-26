@@ -5,7 +5,7 @@
 >
 > 本章沿三条逐级深化的主线展开概率组合与随机图理论：
 >
-> 1. **一阶矩、删除法与二阶矩**：当坏结构期望数小于 $1$ 时，一阶矩立刻证明存在性；即便坏结构期望较大，只要低于对象规模，删除法也能剔除全部瑕疵；而当需证明某结构“以高概率出现”时，必须借二阶矩控制相对方差。
+> 1. **一阶矩、删除法与二阶矩**：当坏结构期望数小于 $1$ 时，一阶矩立刻证明存在性；即便坏结构期望较大，只要低于对象规模，删除法也能剔除全部瑕疵；而当需证明某结构“以高概率出现”时，可借二阶矩控制相对方差。
 > 2. **局部依赖与算法化重采样**：当数以百万计的坏事件各自概率微小、整体并界却大于 $1$ 时，只要坏事件之间仅具稀疏局部依赖，Lovász 局部引理便保证全部避开的概率仍为正；Moser–Tardos 重采样算法更借见证树分析将这一存在性转化为多项式期望时间内的构造算法。
 > 3. **随机图的急剧相变**：在 Erdős–Rényi 随机图 $G(n,p)$ 中，随着平均度 $c=np$ 穿过临界点 $1$，最大连通分量从 $O(\ln n)$ 跃变为占据正比例顶点的唯一巨分支；而当 $p$ 穿过 $\frac{\ln n}{n}$ 时，最后一批孤立点消失并同步触发整图连通。
 
@@ -172,7 +172,7 @@ $$
 
 ## 4.2 Lovász 局部引理与 Moser–Tardos 算法化构造
 
-当存在 $m$ 个坏事件 $A_1,\dots,A_m$，即便每个 $\mathbb{P}(A_i)$ 极小，只要 $m$ 极大以致 $\sum_{i=1}^m \mathbb{P}(A_i) \gg 1$，一阶矩并界就会失效。如果这些坏事件之间完全相互独立，则 $\mathbb{P}\bigl(\bigcap_{i=1}^m \overline{A_i}\bigr)=\prod_{i=1}^m(1-\mathbb{P}(A_i))>0$。Lovász 局部引理表明：只需每个坏事件与“绝大多数”其他坏事件相互独立，全避开概率依然严格为正。
+当存在 $m$ 个坏事件 $A_1,\dots,A_m$，即便每个 $\mathbb{P}(A_i)$ 极小，只要 $m$ 极大以致 $\sum_{i=1}^m \mathbb{P}(A_i) \gg 1$，一阶矩并界就会失效。如果这些坏事件之间完全相互独立，则 $\mathbb{P}\bigl(\bigcap_{i=1}^m \overline{A_i}\bigr)=\prod_{i=1}^m(1-\mathbb{P}(A_i))>0$。Lovász 局部引理表明：若事件概率与局部依赖程度满足适当的定量关系，全部避开的概率依然严格为正。
 
 > [!NOTE] 定义 4.7（依赖图）
 > 设 $A_1,\dots,A_m$ 为概率空间中的一组事件。称无向图 $\Gamma=([m], E_\Gamma)$ 为这组事件的**依赖图**（dependency graph），若对每个 $i\in[m]$，事件 $A_i$ 与事件族 $\{A_j : j\notin \Gamma(i)\cup\{i\}\}$ 相互独立（即 $A_i$ 独立于所有非邻接事件生成的 $\sigma$-代数），其中 $\Gamma(i)\coloneqq\{j\in[m] : ij\in E_\Gamma\}$ 为 $i$ 在依赖图中的开邻域，并记闭邻域 $\Gamma^+(i)\coloneqq\Gamma(i)\cup\{i\}$。
@@ -230,7 +230,7 @@ $$
 
 代入定理 4.8 即证。对 $k$-CNF，均匀随机赋值使每条子句为假的概率恰为 $p=2^{-k}$，共享变元的子句间连边即构成合法依赖图。 $\blacksquare$
 
-经典 LLL 的下界 $\prod_{i=1}^m(1-x_i)$ 虽严格为正，却随 $m$ 指数衰减，因此简单重随机采样需要指数时间才能撞中解。在变量模型下，Moser–Tardos 提出的局部重采样算法克服了这一障碍。
+经典 LLL 保证解存在，但全局重抽的期望次数可能随 $m$ 指数增长。例如，若 $m$ 个坏事件彼此独立且概率均为常数 $p\in(0,1)$，每轮成功的概率就只有 $(1-p)^m$。在变量模型下，Moser–Tardos 提出的局部重采样算法克服了这一障碍。
 
 > [!NOTE] 定义 4.10（变量模型下的 Moser–Tardos 重采样算法与见证树）
 > 设 $\mathcal{P}=\{P_1,\dots,P_n\}$ 为一族相互独立的离散随机变量，坏事件族 $\mathcal{A}=\{A_1,\dots,A_m\}$ 中每个事件 $A$ 仅由其依赖变量子集 $\mathrm{vbl}(A)\subseteq\mathcal{P}$ 决定。定义依赖邻域 $\Gamma(A)\coloneqq\{B\in\mathcal{A}\setminus\{A\} : \mathrm{vbl}(A)\cap\mathrm{vbl}(B)\neq\emptyset\}$ 与 $\Gamma^+(A)\coloneqq\Gamma(A)\cup\{A\}$。
@@ -409,7 +409,7 @@ $$
 
 对下尾（$\delta\in(0,1)$），取 $e^t=1-\delta$（$t<0$），同理由 Markov 不等式及 $(1-\delta)\ln(1-\delta)+\delta\ge \frac{\delta^2}{2}$ 得 $\mathbb{P}\bigl(Z\le (1-\delta)\mu\bigr)\le \exp\bigl(-\frac{\delta^2}{2}\mu\bigr)$。
 
-**(1) 亚临界相（$c<1$）**。构造独立同分布耦合上界序列 $\widetilde{X}_1,\widetilde{X}_2,\dots\sim\mathrm{Bin}(n,c/n)$：在 $t\le T$ 时将 $X_t$ 补足 $n-|U_{t-1}|$ 次独立 $\mathrm{Bern}(c/n)$ 试验使 $X_t\le\widetilde{X}_t$，在 $t>T$ 时继续独立采样。记 $Z_k\coloneqq\sum_{j=1}^k\widetilde{X}_j\sim\mathrm{Bin}(kn, c/n)$，其均值 $\mathbb{E}[Z_k]=ck$，且事件 $\{|C(v)|\ge k\}$ 蕴含 $Z_k\ge\sum_{j=1}^k X_j\ge k-1$。应用乘法 Chernoff 上界（$\mathbb{P}(Z_k\ge (1+\delta)ck)\le \exp(-\frac{\delta^2}{2+\delta}ck)$，令 $(1+\delta)c=1$ 即 $\delta=\frac{1-c}{c}$）：
+**(1) 亚临界相（$c<1$）**。构造独立同分布耦合上界序列 $\widetilde{X}_1,\widetilde{X}_2,\dots\sim\mathrm{Bin}(n,c/n)$：在 $t\le T$ 时将 $X_t$ 补足 $n-|U_{t-1}|$ 次独立 $\mathrm{Bern}(c/n)$ 试验使 $X_t\le\widetilde{X}_t$，在 $t>T$ 时继续独立采样。记 $Z_k\coloneqq\sum_{j=1}^k\widetilde{X}_j\sim\mathrm{Bin}(kn, c/n)$，其均值 $\mathbb{E}[Z_k]=ck$，且事件 $\{|C(v)|\ge k\}$ 蕴含 $Z_k\ge\sum_{j=1}^k X_j\ge k-1$。应用乘法 Chernoff 上界（$\mathbb{P}(Z_k\ge (1+\delta)ck)\le \exp(-\frac{\delta^2}{2+\delta}ck)$，对充分大的 $k$ 取 $\delta=\frac{k-1}{ck}-1>0$）：
 
 $$
 \mathbb{P}\bigl(|C(v)|\ge k\bigr)
@@ -424,7 +424,7 @@ $$
 
 - **第一步（排除中间规模分量）**：令 $m\coloneqq n-k_+$，当 $n$ 充分大时 $c'\coloneqq c m/n = c(1-k_+/n) > 1$。对固定顶点 $v$ 与 $k\in[k_-, k_+]$，按历史 $\mathcal{F}_{t-1}$ 逐步构造独立同分布下界序列 $Y_1,\dots,Y_k\sim\mathrm{Bin}(m, c/n)$：在第 $t$ 步，若 $Q_{t-1}\neq\emptyset$ 且 $|U_{t-1}|\ge m$，则从 $U_{t-1}$ 中确定性地选取大小为 $m$ 的子集 $W_{t-1}$，令 $Y_t$ 为 $u_t$ 连向 $W_{t-1}$ 的边数，于是 $Y_t\le X_t$ 且条件于 $\mathcal{F}_{t-1}$ 服从 $\mathrm{Bin}(m,c/n)$；若 $Q_{t-1}=\emptyset$ 或 $|U_{t-1}|<m$，则直接独立采样 $Y_t\sim\mathrm{Bin}(m,c/n)$。因为两种分支的条件分布相同，故 $Y_1,\dots,Y_k$ 严格独立同分布，其和 $S_k^-\coloneqq\sum_{t=1}^k Y_t\sim\mathrm{Bin}(km, c/n)$ 且 $\mathbb{E}[S_k^-]=c'k$。若事件 $\{|C(v)|=k\}$ 发生，则对一切 $1\le t\le k$ 均有 $Q_{t-1}\neq\emptyset$ 且 $|E_{t-1}\cup Q_{t-1}|\le |C(v)|=k\le k_+$，从而 $|U_{t-1}|\ge m$ 恒成立，迫使每步皆有 $Y_t\le X_t$，因此 $S_k^-\le \sum_{t=1}^k X_t = k-1$。这给出无条件事件包含 $\{|C(v)|=k\}\subseteq\{S_k^-\le k-1\}$。对 $S_k^-$ 应用下尾 Chernoff 界（取 $\delta=(c'-1)/c'$），立得 $\mathbb{P}(|C(v)|=k)\le \mathbb{P}(S_k^-\le k)\le \exp\bigl(-\frac{(c'-1)^2}{2c'}k\bigr)$；取 $B$ 充分大便使 $n\sum_{k=k_-}^{k_+}\mathbb{P}(|C(v)|=k) = o(1)$。因此以 $1-o(1)$ 概率，全图*没有任何*规模落于 $[k_-, k_+]$ 的分量。
 - **第二步（“洒边”保证大分量唯一）**：将 $G(n,p)$ 视为 $G_1\cup G_2$，其中 $G_1\sim G(n,p_1)$ 取 $p_1 = \frac{c-\varepsilon_n}{n}$（$\varepsilon_n=n^{-1/4}$），再独立洒入极稀疏边集 $G_2\sim G(n,p_2)$（$p_2\approx \frac{\varepsilon_n}{n}$）使 $1-(1-p_1)(1-p_2)=p$。由第一步，$G_1$ 的大分量均至少含 $k_+=n^{2/3}$ 个顶点（至多 $n^{1/3}$ 个大分量）。任意两个不相交大分量在 $G_2$ 中完全无边相连的概率至多为 $(1-p_2)^{k_+^2} \le \exp\bigl(-n^{-5/4}\cdot n^{4/3}\bigr) = \exp(-n^{1/12})$。对至多 $\binom{n^{1/3}}{2}$ 对大分量作并界，以 $1-o(1)$ 概率 $G_1$ 的所有大分量被 $G_2$ 合并为同一个连通分量。同时，将 $G_1$ 的每个小分量（大小 $<k_-$，至多 $n$ 个）视作超顶点，任意两超顶点间在 $G_2$ 中连边的概率至多为 $k_-^2 p_2=O\bigl((\ln n)^2 n^{-5/4}\bigr)$ 且不同无序超顶点对连边相互独立，故 $G_2$ 将任意 $6$ 个小分量连成生成树的期望数至多 $\binom{n}{6}\cdot 6^4(k_-^2 p_2)^5=O\bigl((\ln n)^{10}n^{-1/4}\bigr)\to 0$；由此以 $1-o(1)$ 概率，任意不含 $G_1$ 大分量的 $G$-分量至多由 $5$ 个 $G_1$ 小分量拼成，规模不超过 $5k_- < k_+$。再对 $G$ 自身应用第一步排除 $[k_-,k_+]$ 分量，即证 $G$ 至多含一个规模超过 $k_-$ 的大分量，余下分量全不超过 $k_-=O(\ln n)$。
-- **第三步（锁定巨分支比例 $\zeta(c)$）**：记 $W$ 为属于小分量（$|C(v)|\le k_-$）的顶点数，则 $L_1(G)=n-W$。在步数 $\le k_-=O(\ln n)$ 内，每步二项分布 $\mathrm{Bin}(n-O(\ln n), c/n)$ 与 $\mathrm{Poisson}(c)$ 的总变差距离为 $O(\frac{\ln n}{n})$，步内总耦合误差 $O(\frac{\ln^2 n}{n})\to 0$，从而每个顶点属于小分量的概率 $\mathbb{P}(|C(v)|\le k_-)\to q(c)$，即 $\mathbb{E}[W] = (q(c)+o(1))n$。再对两不同顶点 $u,v$ 的探索过程依次运行：先探索 $C(u)$（至多占 $k_-$ 点），再在余下 $n-k_-$ 点中探索 $C(v)$，两事件近乎独立，得 $\mathbb{E}[W^2] = \bigl(q(c)^2 + o(1)\bigr)n^2$，即 $\operatorname{Var}(W)=o(n^2)$。由 Chebyshev 不等式即证 $W=(q(c)+o_p(1))n$，进而 $L_1(G) = \bigl(1-q(c)+o_p(1)\bigr)n = \bigl(\zeta(c)+o_p(1)\bigr)n$。 $\blacksquare$
+- **第三步（锁定巨分支比例 $\zeta(c)$）**：记 $W$ 为属于小分量（$|C(v)|\le k_-$）的顶点数。从 $v$ 开始探索，一旦队列清空或已发现的顶点数超过 $k_-$ 即停止。这样至多探索 $k_-$ 步，且每步开始时只发现了 $O(\ln n)$ 个顶点。因此，每步二项分布 $\mathrm{Bin}(n-O(\ln n), c/n)$ 与 $\mathrm{Poisson}(c)$ 的总变差距离为 $O(\frac{\ln n}{n})$，步内总耦合误差 $O(\frac{\ln^2 n}{n})\to 0$，从而每个顶点属于小分量的概率 $\mathbb{P}(|C(v)|\le k_-)\to q(c)$，即 $\mathbb{E}[W] = (q(c)+o(1))n$。对两个不同顶点 $u,v$，以 $|C(u)|\le k_-$ 为条件，则由对称性，$v\in C(u)$ 的概率至多为 $k_-/(n-1)$。给定这个小分量后，余下 $n-|C(u)|$ 个顶点间的边仍各自独立以概率 $c/n$ 出现，故对其上的 $v$ 应用同一耦合，属于小分量的概率仍为 $q(c)+o(1)$。于是 $\mathbb{E}[W^2] = \bigl(q(c)^2 + o(1)\bigr)n^2$，即 $\operatorname{Var}(W)=o(n^2)$。由 Chebyshev 不等式即证 $W=(q(c)+o_p(1))n$。因 $q(c)<1$，以高概率有 $n-W>0$，结合第二步的唯一性得 $L_1(G)=n-W = \bigl(1-q(c)+o_p(1)\bigr)n = \bigl(\zeta(c)+o_p(1)\bigr)n$。 $\blacksquare$
 
 #### 例 4.17（连通性临界窗标定与超临界存活概率数值对照）
 
@@ -453,8 +453,8 @@ impl Rng {
     }
     fn f64(&mut self) -> f64 {
         // 生成严格落于 (0, 1) 的双精度随机数
-        let v = (self.next_u64() >> 11) as f64;
-        (v + 0.5) / ((1u64 << 53) as f64)
+        let v = (self.next_u64() >> 12) as f64;
+        (v + 0.5) / ((1u64 << 52) as f64)
     }
     fn bit(&mut self) -> bool {
         (self.next_u64() & 1) == 1

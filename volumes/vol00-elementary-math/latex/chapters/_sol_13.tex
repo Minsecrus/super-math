@@ -38,13 +38,13 @@
   \[
     y(t) = \frac{K y_0 e^{rt}}{K - y_0 + y_0 e^{rt}} = \frac{K}{1 + \left(\frac{K}{y_0} - 1\right)e^{-rt}}.
   \]
-  （$y_0 > K$ 时绝对值 $|\frac{y}{K-y}|$ 去掉后得完全相同的公式，因 $\frac{K}{y_0} - 1 < 0$；$y_0 = K$ 为常值解。）
+  令 $t_*=\frac1r\ln(K/y_0-1)$，上式便是 $y(t)=K/(1+e^{-r(t-t_*)})$，在 $t=t_*$ 时恰好达到半饱和。
 
   对 $y' = ry(1 - y/K)$ 关于 $t$ 再求导得
   \[
     y'' = r\!\left(1 - \frac{2y}{K}\right) y'.
   \]
-  当 $y > 0$ 且 $y \neq K$ 时 $y' \neq 0$，故 $y'' = 0 \iff 1 - \frac{2y}{K} = 0 \iff y = \frac{K}{2}$；且 $y < K/2$ 时 $y'' > 0$（加速上升），$K/2 < y < K$ 时 $y'' < 0$（减速逼近 $K$），确为拐点。
+  沿这条增长曲线始终有 $y'>0$，故 $y'' = 0 \iff 1 - \frac{2y}{K} = 0 \iff y = \frac{K}{2}$；且 $y < K/2$ 时 $y'' > 0$（加速上升），$K/2 < y < K$ 时 $y'' < 0$（减速逼近 $K$），确为拐点。
 
   \textbf{(b) 平衡解稳定性}：记 $f(y) = y(1 - y)(y - 2) = -y^3 + 3y^2 - 2y$，求导得 $f'(y) = -3y^2 + 6y - 2$。逐点检查符号：
   \begin{itemize}[leftmargin=1.6em]
@@ -96,7 +96,7 @@
   \[
     H_{xx} = \frac{\gamma}{x^2} > 0, \qquad H_{yy} = \frac{\alpha}{y^2} > 0, \qquad H_{xy} = 0.
   \]
-  因 Hessian 矩阵处处对角且对角元全正（$D = H_{xx} H_{yy} > 0$ 且 $H_{xx} > 0$），$(x^*, y^*)$ 是 $H$ 的严格局部（且因 $H$ 严格凸，为全局）极小点；又因 $(x, y)$ 趋于坐标轴或无穷远时 $H \to +\infty$，故 $H$ 的等高线簇全部围绕平衡点形成闭曲线。
+  因 Hessian 矩阵处处对角且对角元全正（$D = H_{xx} H_{yy} > 0$ 且 $H_{xx} > 0$），$(x^*, y^*)$ 是 $H$ 的严格局部（且因 $H$ 严格凸，为全局）极小点；又因 $(x, y)$ 趋于坐标轴或无穷远时 $H \to +\infty$，故高于最小值的等高线都围绕平衡点形成闭曲线。
 \end{solution}
 
 \begin{solution}[13.6]
@@ -149,5 +149,5 @@ for _ in range(int(30.0 / 0.02)):
     max_dH = max(max_dH, abs(H(x, y) - H0))
 print(f"LV t=30 RK4: H0={H0:.6f}, max |H-H0|={max_dH:.3e}")
 \end{pythoncode}
-  运行结果显示：到 $t = 50$ 时，前向 Euler 的最大能量偏差增长至 $5.572$（原能量仅 $0.5$），辛 Euler 仅在 $0.01282$ 左右有界微幅振荡不发散，而 RK4 最大偏差仅为 $1.085\times 10^{-7}$；Lotka--Volterra 系统经 RK4 积分至 $t = 30$ 后，守恒量 $H(x, y)$ 最大漂移量仅为 $1.472\times 10^{-9}$，印证了闭合周期轨的存在。
+  运行结果显示：到 $t = 50$ 时，前向 Euler 的最大能量偏差增长至 $5.572$（原能量仅 $0.5$），辛 Euler 仅在 $0.01282$ 左右有界微幅振荡不发散，而 RK4 最大偏差仅为 $1.085\times 10^{-7}$；Lotka--Volterra 系统经 RK4 积分至 $t = 30$ 后，守恒量 $H(x, y)$ 最大漂移量仅为 $1.472\times 10^{-9}$，与解析推导的守恒性相符。
 \end{solution}

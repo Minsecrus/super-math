@@ -140,14 +140,14 @@ $$
 > 2. **插入子**（inserter）$\mathrm{Ins}(f, g)$：对平行 1-胞 $f, g : a \rightrightarrows b$，它是对象 $e$ 配 1-胞 $p : e \to a$ 与泛 2-胞 $\alpha : f p \Rightarrow g p$（对任意带 2-胞 $\beta : f q \Rightarrow g q$ 的 $q : x \to a$ 唯一分解）；
 > 3. **等化 2-子**（equifier）$\mathrm{Eq}(\alpha, \beta)$：对平行 2-胞 $\alpha, \beta : f \Rightarrow g$（$f, g : a \to b$），它是对象 $e$ 配泛 1-胞 $p : e \to a$ 使 $\alpha * p = \beta * p$。
 >
->   **Street–Kelly 定理**表明：一个 2-范畴拥有所有有限加权 2-极限，**当且仅当**它具有所有有限锥极限（如终对象与拉回，或有限积与严格等化子）以及被箭头范畴 $\mathbf{2} = (0 \to 1)$ 余张量的幂对象 $c^{\mathbf{2}}$；而仅由有限积、插入子与等化 2-子生成的子类称为 **PIE-极限**（包含逗号对象、同构插入子与伪拉回，不含严格等化子，且恰好在伪代数范畴中被创造）。
+>   **Street–Kelly 定理**表明：一个 2-范畴拥有所有有限加权 2-极限，**当且仅当**它具有所有有限锥极限（如终对象与拉回，或有限积与严格等化子）以及被箭头范畴 $\mathbf{2} = (0 \to 1)$ 余张量的幂对象 $c^{\mathbf{2}}$；而由积、插入子与等化 2-子构造的 **PIE-极限**包含逗号对象、同构插入子与伪拉回，一般不含严格等化子。对下述 2-单子，这类极限能提升到严格代数与伪同态构成的 2-范畴中。
 
 同样地，将单子论丰富到 $\mathbf{Cat}$ 上便得**2-单子**理论，它以统一的方式解释了全书反复出现的“弱结构严格化”现象：
 
 > [!IMPORTANT] 命题 18.9（2-单子、伪代数与严格化定理（Blackwell–Kelly–Power））
 > 设 $(T, \eta, \mu)$ 为严格 2-范畴 $\mathcal{K}$ 上的**2-单子**（$\mathbf{Cat}$-丰富单子，例如 $\mathbf{Cat}$ 上的自由严格幺半范畴 2-单子）。其**严格 $T$-代数**严格满足 $a \circ \eta_A = \mathrm{id}_A$ 与 $a \circ Ta = a \circ \mu_A$，而**伪 $T$-代数**（pseudo-$T$-algebra）将两条等式松弛为满足五边形/三角形相干律的可逆 2-胞 $\iota : \mathrm{id}_A \xRightarrow{\sim} a \circ \eta_A$ 与 $\alpha : a \circ Ta \xRightarrow{\sim} a \circ \mu_A$（例如一般幺半范畴正是自由严格幺半 2-单子的伪代数）。
 >
->   **严格化定理（Blackwell–Kelly–Power / Power–Lack）**：对完备余完备 2-范畴上的任意可及 2-单子 $T$，严格同态嵌入 $T\text{-}\mathbf{Alg}_s \hookrightarrow T\text{-}\mathbf{Alg}_{\mathrm{ps}}$ 存在左 2-伴随实现同态严格化；进一步，当 $\mathcal{K} = \mathbf{Cat}$ 且 $T$ 为保持对象双射函子的有限元（可及）2-单子（或更一般地满足对应分解条件）时，严格代数嵌入 $T\text{-}\mathbf{Alg}_{\mathrm{ps}} \hookrightarrow \mathrm{Ps}\text{-}T\text{-}\mathbf{Alg}$ 亦存在单位分量为内部等价的左 2-伴随——换言之，**每一个伪 $T$-代数皆等价于一个严格 $T$-代数**。
+>   **严格化定理（Blackwell–Kelly–Power / Power–Lack）**：对完备余完备 2-范畴上的任意可及 2-单子 $T$，严格同态嵌入 $T\text{-}\mathbf{Alg}_s \hookrightarrow T\text{-}\mathbf{Alg}_{\mathrm{ps}}$ 存在左 2-伴随实现同态严格化；进一步，当 $\mathcal{K} = \mathbf{Cat}$ 且 $T$ 为保持对象双射函子的有限元（可及）2-单子（或更一般地满足对应分解条件）时，从严格代数与严格同态到伪代数与伪同态的嵌入 $T\text{-}\mathbf{Alg}_s \hookrightarrow \mathrm{Ps}\text{-}T\text{-}\mathbf{Alg}$ 亦存在单位分量为内部等价的左 2-伴随——换言之，**每一个伪 $T$-代数皆等价于一个严格 $T$-代数**。
 
 这一 2-范畴定理统一涵盖了第 12 章 Mac Lane–Kelly 幺半范畴严格化、本节双范畴严格化以及第 16 章 Grothendieck 纤维化分裂化等一系列相干定理。
 
@@ -265,7 +265,7 @@ $\mathbf{qCat}$、$\mathbf{CSS}$、Segal 范畴与笛卡尔纤维化宇宙均满
 
 ### 18.4.1 稳定 $\infty$-范畴与导出范畴的完善
 
-回想第 10 章的阿贝尔范畴与第 17 章的导出范畴：在经典 Verdier 三角范畴 $D(\mathbf{Mod}_R)$ 中，映射锥 $\operatorname{Cone}(f)$ 仅在非典范同构意义下存在，导致取映射锥**不具函子性**。**稳定 $\infty$-范畴**从根本上解决了这一问题。
+回想第 10 章的阿贝尔范畴与第 17 章的导出范畴：在经典 Verdier 三角范畴 $D(\mathbf{Mod}_R)$ 中，映射锥 $\operatorname{Cone}(f)$ 仅由三角结构确定到非典范同构，故在这个层次上**一般无法函子性地取锥**。**稳定 $\infty$-范畴**从根本上解决了这一问题。
 
 > [!NOTE] 定义 18.19（稳定 $\infty$-范畴）
 > 称 $\infty$-范畴 $\mathcal{C}$ 为**稳定的**（stable），若：(1) $\mathcal{C}$ 带基点（有零对象 $0$）；(2) 任意态射 $f : X \to Y$ 均存在**纤维** $\mathrm{fib}(f)$（沿 $0 \to Y$ 拉回）与**余纤维** $\mathrm{cofib}(f)$（沿 $X \to 0$ 推出）；(3) 交换方框是**拉回方框**当且仅当它是**推出方框**。等价地，$\mathcal{C}$ 带基点、有有限极限与余极限，且悬垂函子 $\Sigma$（$0 \leftarrow X \to 0$ 之推出）与环路函子 $\Omega$（$0 \to Y \leftarrow 0$ 之拉回）互为等价：$\Sigma : \mathcal{C} \simeq \mathcal{C} : \Omega$。
@@ -282,7 +282,7 @@ $\mathbf{qCat}$、$\mathbf{CSS}$、Segal 范畴与笛卡尔纤维化宇宙均满
 > [!NOTE] 定义 18.21（$\infty$-预层、$\infty$-层（Čech 下降与超下降）与 $\infty$-Topos）
 > 设 $\mathcal{C}$ 为小 $\infty$-范畴，其**$\infty$-预层范畴**定义为 $\mathcal{P}(\mathcal{C}) \coloneqq \operatorname{Fun}(\mathcal{C}^{\mathrm{op}}, \mathcal{S})$。设在 $h\mathcal{C}$ 上赋予 Grothendieck 拓扑 $J$：
 >
-> 1. 称 $F \in \mathcal{P}(\mathcal{C})$ 为**$\infty$-层**（满足**Čech 下降**），若对任意覆盖筛 $S \hookrightarrow \mathbf{y}(U)$，限制映射 $F(U) \to \lim_{V \in S^{\mathrm{op}}} F(V)$ 是 $\mathcal{S}$ 中的等价。具体对覆盖族 $\{U_i \to U\}$ 及其在 $\mathcal{P}(\mathcal{C})$ 中的 Čech 神经 $U_\bullet$（当 $\mathcal{C}$ 具拉回时 $U_n = \coprod \mathbf{y}(U_{i_0} \times_U \cdots \times_U U_{i_n})$，从而 $F(U_n) \simeq \prod F(U_{i_0} \times_U \cdots \times_U U_{i_n})$），这化为同伦极限总化条件：
+> 1. 称 $F \in \mathcal{P}(\mathcal{C})$ 为**$\infty$-层**（满足**Čech 下降**），若对任意覆盖筛 $S \hookrightarrow \mathbf{y}(U)$，限制映射 $F(U) \to \lim_{V \in S^{\mathrm{op}}} F(V)$ 是 $\mathcal{S}$ 中的等价。这里把筛视为 $\mathcal{C}_{/U}$ 的满子范畴，对预层 $V$ 约定 $F(V)=\operatorname{Map}_{\mathcal{P}(\mathcal{C})}(V,F)$。具体对覆盖族 $\{U_i \to U\}$ 及其在 $\mathcal{P}(\mathcal{C})$ 中的 Čech 神经 $U_\bullet$（当 $\mathcal{C}$ 具拉回时 $U_n = \coprod \mathbf{y}(U_{i_0} \times_U \cdots \times_U U_{i_n})$，从而 $F(U_n) \simeq \prod F(U_{i_0} \times_U \cdots \times_U U_{i_n})$），这化为同伦极限总化条件：
 >
 > $$
 > F(U) \;\xrightarrow{\;\sim\;}\; \lim_{[n] \in \mathbf{\Delta}} F(U_n).
@@ -378,7 +378,7 @@ $$
 > [!NOTE] 定义 18.29（同伦层级（$h$-levels）与 $n$-截断）
 > 对整数 $n \ge -2$，递归定义类型 $A : \mathcal{U}$ 为**$n$-类型**（$n$-truncated type）：
 >
-> - $(-2)$-类型（**可缩类型**，contractible）：$\mathrm{isContr}(A) \coloneqq \sum_{a : A} \prod_{x : A} (a =_A x)$（恰含唯一中心点且与一切点有道路相连）；
+> - $(-2)$-类型（**可缩类型**，contractible）：$\mathrm{isContr}(A) \coloneqq \sum_{a : A} \prod_{x : A} (a =_A x)$（给出一个中心点及从它到每一点的道路，整个类型等价于单位类型）；
 > - $(n+1)$-类型：$\mathrm{isType}_{n+1}(A) \coloneqq \prod_{x, y : A} \mathrm{isType}_n(x =_A y)$。
 >
 >   低维层级与经典数学对象精确对应：
@@ -431,7 +431,7 @@ $$
 
 #### 单纯神经检测器（TS）与路径归纳（Haskell）
 
-用 TypeScript 实现二维单纯集校验、有限范畴神经构造与 $\Lambda^1[2]$ 内号角分类：
+用 TypeScript 实现二维单纯集校验、有限范畴神经构造与 $\Lambda^1[2]$ 内号角分类。以下只检查二维号角，不能据此判定一般单纯集在更高维是否也有填补。
 
 ```typescript
 // 二维截断单纯集: d1(0,e)=cod, d1(1,e)=dom

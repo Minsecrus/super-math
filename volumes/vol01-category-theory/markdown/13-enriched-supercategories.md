@@ -123,7 +123,7 @@ M_Y = \begin{pmatrix} 0 & 4 & 3 \\ 3 & 0 & \infty \\ \infty & 4 & 0 \end{pmatrix
     d_Y = M_Y \star M_Y = \begin{pmatrix} 0 & 4 & 3 \\ 3 & 0 & 6 \\ 7 & 4 & 0 \end{pmatrix}.
 $$
 
-分析学中的 **Cauchy 完备性**同样可由丰富范畴论刻画。对 $\mathcal{V}$-范畴 $\mathcal{C}, \mathcal{D}$，一个**$\mathcal{V}$-副函子**（distributor） $\Phi : \mathcal{C} \nrightarrow \mathcal{D}$ 是 $\mathcal{V}$-函子 $\Phi : \mathcal{D}^{\mathrm{op}} \otimes \mathcal{C} \to \mathcal{V}$。在 $\mathbf{Cost}$ 上，$\Phi : X \nrightarrow Y$ 满足 $d_Y(y', y) + \Phi(y, x) + d_X(x, x') \ge \Phi(y', x')$，副函子复合恰为热带乘法 $(\Psi \odot \Phi)(z, x) = \inf_y (\Psi(z, y) + \Phi(y, x))$。每个点 $x \in X$（视为 $x : \mathbf{1} \to X$）诱导一对伴随副函子 $x_* = d(-, x) : \mathbf{1} \nrightarrow X$ 与 $x^* = d(x, -) : X \nrightarrow \mathbf{1}$。
+分析学中的 **Cauchy 完备性**同样可由丰富范畴论刻画。设丰富基 $\mathcal{V}$ 为对称闭幺半范畴。对 $\mathcal{V}$-范畴 $\mathcal{C}, \mathcal{D}$，一个**$\mathcal{V}$-副函子**（distributor） $\Phi : \mathcal{C} \nrightarrow \mathcal{D}$ 是 $\mathcal{V}$-函子 $\Phi : \mathcal{D}^{\mathrm{op}} \otimes \mathcal{C} \to \mathcal{V}$。在 $\mathbf{Cost}$ 上，$\Phi : X \nrightarrow Y$ 满足 $d_Y(y', y) + \Phi(y, x) + d_X(x, x') \ge \Phi(y', x')$，副函子复合恰为热带乘法 $(\Psi \odot \Phi)(z, x) = \inf_y (\Psi(z, y) + \Phi(y, x))$。每个点 $x \in X$（视为 $x : \mathbf{1} \to X$）诱导一对伴随副函子 $x_* = d(-, x) : \mathbf{1} \nrightarrow X$ 与 $x^* = d(x, -) : X \nrightarrow \mathbf{1}$。
 
 > [!IMPORTANT] 定理 13.8（Lawvere Cauchy 完备性定理）
 > 对称经典度量空间 $(X, d)$ **Cauchy 完备**，当且仅当每一对伴随 $\mathbf{Cost}$-副函子 $\Phi : \mathbf{1} \nrightarrow X$ 与 $\Psi : X \nrightarrow \mathbf{1}$（满足单位 $0 \ge \inf_y (\Psi(y) + \Phi(y))$ 与余单位 $\Phi(y) + \Psi(z) \ge d(y, z)$）都由某个点 $x \in X$ 表出（$\Phi = x_*,\; \Psi = x^*$）。
@@ -220,7 +220,7 @@ $$
 
   由 $F_{a,a} \circ j_a = j_{F(a)}$ 立得 $\Psi(\Phi(v)) = v$；反之对楔 $\theta$ 沿复合 $m_{a,a,c}$ 与单位 $j_a$ 使用外自然性立得 $\Phi(\Psi(\theta))_c = \theta_c$。由普通米田引理，两端在 $\mathcal{V}$ 中自然同构。 $\blacksquare$
 
-在一般 $\mathcal{V}$-范畴中，仅靠常值权 $I$ 定义的**普通锥形极限不再够用**。例如，即使指标 $\mathcal{J} = \mathbf{I}$ 只有单对象，我们仍需要用任意 $V \in \mathcal{V}$ 缩放对象 $X \in \mathcal{C}$——即**余张量 / 幂**（cotensor / power） $X^V$（文献中亦常记作 $\{V, X\}$）与**张量 / 余幂**（tensor / copower） $V \odot X$：
+在一般 $\mathcal{V}$-范畴中，仅靠普通指标范畴上的**锥形极限不再够用**。例如，即使指标 $\mathcal{J} = \mathbf{I}$ 只有单对象，我们仍需要用任意 $V \in \mathcal{V}$ 缩放对象 $X \in \mathcal{C}$——即**余张量 / 幂**（cotensor / power） $X^V$（文献中亦常记作 $\{V, X\}$）与**张量 / 余幂**（tensor / copower） $V \odot X$：
 
 $$
 \mathcal{C}(A, X^V) \cong [V, \mathcal{C}(A, X)], \qquad
@@ -239,7 +239,7 @@ $$
 > \end{aligned}
 > $$
 >
->   若 $\mathcal{C}$ 具幂/余幂与 $\mathcal{V}$-丰富端/余端（例如同时具全部小锥形极限/余极限），则有如下丰富端公式：
+>   若 $\mathcal{C}$ 具有所需的幂与丰富端（对偶地，余幂与丰富余端），则有如下丰富端公式：
 >
 > $$
 > \lim\nolimits^W D \;\cong\; \int_{j \in \mathcal{J}} D(j)^{W(j)}, \qquad

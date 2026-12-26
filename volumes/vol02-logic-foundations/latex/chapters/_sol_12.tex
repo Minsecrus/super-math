@@ -90,7 +90,7 @@
 \end{solution}
 
 \begin{solution}[\ref{ex:ch12-6}]
-  下面 Python 脚本定义含序数高度（使用 CNF 三元组编码）的微型 $\omega$-证明树节点，检查 $\mathrm{TI}(\omega^2)$ 阶梯割节点经过降秩归约与单步切消后的高度上界 $\omega^{\alpha_0}\#\omega^{\alpha_1} < \omega^\alpha$，并验证全部高度不等式。
+  以下用布尔值表示真、假文字，量词限于变元不自由出现的情形，故 $\omega$-规则的相同前提可共用一个节点。检查每步推理与高度标号，再按单步切消证明递推变换后的高度上界。
 \begin{pythoncode}
 # Minimal ordinal-labeled omega-proof cut-elimination height verifier
 def cnf_cmp(a, b):
@@ -146,10 +146,20 @@ class ProofNode:
 
 def elim_height(node, target_rank):
     # Check proof tree invariant and compute post-elimination height <= omega to height
-    if node.rule == "axiom":
-        h = cnf_omega_pow(())  # 1
-        assert cnf_cmp(h, cnf_omega_pow(node.height)) <= 0
-        return h
+    rule, seq, kids = node.rule, node.concl, node.children
+    assert all(cnf_cmp(c.height, node.height) < 0 for c in kids)
+    if rule == "axiom":
+        assert not kids and True in seq
+        return cnf_omega_pow(())
+    if rule == "cut":
+        assert len(kids) == 2
+        left, right = (c.concl - seq for c in kids)
+        assert len(left) == len(right) == 1
+        formula = next(iter(left))
+        assert right == {dual(formula)} and all(seq <= c.concl for c in kids)
+        assert rank(formula) == node.cut_rank <= target_rank
+    else:
+        assert any(valid_intro(rule, seq, p, kids) for p in seq if isinstance(p, tuple))
     ch = [elim_height(c, target_rank) for c in node.children]
     if node.rule == "cut" and node.cut_rank == target_rank:
         h = cnf_nsum(ch[0], ch[1])
@@ -169,17 +179,39 @@ W2 = ((cnf_add(ONE, ONE), 1),) # omega to 2
 W2_PLUS_1 = cnf_succ(W2)
 W2_PLUS_2 = cnf_succ(W2_PLUS_1)
 
-# Build a miniature TI(omega to 2) ladder with a rank-1 cut
-ax1 = ProofNode("axiom", "true", ZERO)
-step1 = ProofNode("omega", "forall x P(x)", W2, children=(ax1,))
-step2 = ProofNode("exists", "exists x ~P(x)", W2_PLUS_1, children=(ax1,))
-root = ProofNode("cut", "empty", W2_PLUS_2, cut_rank=1, children=(step1, step2))
+def rank(p):
+    return 0 if isinstance(p, bool) else 1 + max(rank(t) for t in p[1:])
+
+def dual(p):
+    if isinstance(p, bool): return not p
+    duals = {"and":"or", "or":"and", "omega":"exists", "exists":"omega"}
+    return (duals[p[0]], *(dual(t) for t in p[1:]))
+
+def valid_intro(rule, seq, formula, kids):
+    if rule != formula[0]: return False
+    ctx = seq - {formula}
+    args = formula[1:]
+    if rule == "or":
+        return len(kids) == 1 and any(kids[0].concl == ctx | {t} for t in args)
+    if rule not in ("and", "omega", "exists"): return False
+    return [c.concl for c in kids] == [ctx | {t} for t in args]
+
+# Common context: true or false. Both premises keep this context.
+D = ("or", True, False)
+A = ("omega", True)
+B = dual(A)
+ax1 = ProofNode("axiom", {D, True}, ZERO)
+ax2 = ProofNode("axiom", {True, False}, ZERO)
+disj = ProofNode("or", {D, False}, ONE, children=(ax2,))
+step1 = ProofNode("omega", {D, A}, W2, children=(ax1,))
+step2 = ProofNode("exists", {D, B}, W2_PLUS_1, children=(disj,))
+root = ProofNode("cut", {D}, W2_PLUS_2, cut_rank=1, children=(step1, step2))
 
 res_h = elim_height(root, 1)
 print("Original height:", cnf_str(root.height))
-print("Post-elim height:", cnf_str(res_h))
+print("Computed height bound:", cnf_str(res_h))
 print("Upper bound w^alpha:", cnf_str(cnf_omega_pow(root.height)))
 print("Strictly <= w^alpha?", cnf_cmp(res_h, cnf_omega_pow(root.height)) <= 0)
 \end{pythoncode}
-  输出确认：原始高度标号为 $\omega^2+2$ 的割节点在消去割秩 $1$ 后，有限截断树实际计算高度为 $4$（对应的理论最坏高度上界为 $\omega^{\omega^2+2}$），严格满足 $\alpha'\le\omega^\alpha$ 不等式。
+  割公式为 $\forall x\,\top$，两侧保留公共上下文 $\{\top\lor\bot\}$。根的原始标号为 $\omega^2+2$。程序在两侧分别算出高度上界 $2,3$，自然和为 $5<\omega^{\omega^2+2}$。此数只是上界，事实上由公理 $\{\top\}$ 一步引入析取就得到无割证明。
 \end{solution}

@@ -19,12 +19,12 @@
 \]
 从而 $\mathcal{M},w\models\Diamond\varphi \iff \exists u\in W\,(wRu \land \mathcal{M},u\models\varphi)$。若公式 $\varphi$ 在框架 $\mathcal{F}$ 的\emph{一切}赋值与一切世界上为真，称 $\varphi$ 在 $\mathcal{F}$ 上\term{有效}（valid），记作 $\mathcal{F}\models\varphi$。
 
-最小正规模态逻辑 $\mathbf{K}$ 由经典命题重言式、分配公理 $\mathbf{K}:\Box(\varphi\to\psi)\to(\Box\varphi\to\Box\psi)$ 及分离规则 \texttt{MP}、必然化规则 $\mathrm{Nec}: (\vdash\varphi \implies \vdash\Box\varphi)$ 生成。在 $\mathbf{K}$ 上添入不同公理，恰刻画可达关系的一阶几何性质：
+最小正规模态逻辑 $\mathbf{K}$ 由经典命题重言式、分配公理 $\mathbf{K}:\Box(\varphi\to\psi)\to(\Box\varphi\to\Box\psi)$ 及分离规则 \texttt{MP}、必然化规则 $\mathrm{Nec}: (\vdash\varphi \implies \vdash\Box\varphi)$ 生成。在 $\mathbf{K}$ 上添入不同公理，可刻画可达关系的不同性质：
 
 \begin{table}[H]
   \centering
   \footnotesize
-  \caption{正规模态公理、系统命名与 Kripke 框架一阶对应}
+  \caption{正规模态公理、系统命名与 Kripke 框架对应}
   \begin{tabular}{@{}llll@{}}
     \toprule
     公理名 & 公理模式 & 对应框架条件（$R$） & 典型逻辑系统 \\
@@ -137,10 +137,10 @@
 矢列推导存在大量无意义的规则交错（如对互不干扰分支先做 $\otimes$ 还是先做 $\mathbin{\wp}$）。\term{证明网}（proof net）去掉顺序外壳，仅保留公式语法树（$\otimes,\mathbin{\wp}$ 节点）与公理连线（\texttt{axiom links}，$A$ 与 $A^\perp$ 相连）构成的图结构（\term{proof structure}）。并非每张合法连线图都来自真正的 \textbf{MLL} 证明，必须检验无死锁与连通性：
 
 \begin{theorem}[Danos--Regnier 正确性判准]\label{thm:ch3-dr}\idxtarget{idx:ch3-proof-net}
-  给定一个 \textbf{MLL} 证明结构 $\mathcal{R}$。对 $\mathcal{R}$ 中的每一个 $\mathbin{\wp}$ 节点，任选保留其左前提边或右前提边（删去另一条），所得无向图称为 $\mathcal{R}$ 的一个\term{切换}（switching）。则 $\mathcal{R}$ 是对应于某个有效无切 \textbf{MLL} 推导的\term{证明网}，当且仅当 $\mathcal{R}$ 的\textbf{每一个切换都是连通且无环的图（即一棵树）}。
+  给定一个不含单位元与切的 \textbf{MLL} 证明结构 $\mathcal{R}$。对 $\mathcal{R}$ 中的每一个 $\mathbin{\wp}$ 节点，任选保留其左前提边或右前提边（删去另一条），所得无向图称为 $\mathcal{R}$ 的一个\term{切换}（switching）。则 $\mathcal{R}$ 是对应于某个有效无切 \textbf{MLL} 推导的\term{证明网}，当且仅当 $\mathcal{R}$ 的\textbf{每一个切换都是连通且无环的图（即一棵树）}。
 \end{theorem}
 
-如卷一第~12 章所述，线性逻辑在范畴论中精确对应\term{$*$-自治范畴}（symmetric monoidal closed category with a dualizing object $\bot$），证明网则是消除顺序语法冗余的弦图演算原型，直接连接线性类型系统与量子线路不可克隆定理（禁止对量子态做收缩复制与弱化丢弃）。
+如卷一第~12 章所述，线性逻辑在范畴论中精确对应\term{$*$-自治范畴}（symmetric monoidal closed category with a dualizing object $\bot$），证明网则是消除顺序语法冗余的弦图演算原型，也为量子线路的线性类型系统提供了直观解释。不可克隆定理排除了对任意未知量子态的统一复制（收缩），而丢弃子系统（弱化）可用偏迹实现。
 
 \subsection{亚结构逻辑光谱：相干逻辑与 Lambek 演算}
 

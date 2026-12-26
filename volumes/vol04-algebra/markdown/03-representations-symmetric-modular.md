@@ -17,7 +17,7 @@
 > $G$ 在 $k$ 上的一个**表示**（representation）是二元组 $(V, \rho)$，其中 $V$ 是 $k$-向量空间，$\rho\colon G \to \mathrm{GL}(V)$ 是群同态，$\dim V$ 称为表示的次数。两个表示之间的**同态**（intertwiner）是满足 $f\rho_V(g) = \rho_W(g) f$（$\forall g \in G$）的线性映射 $f\colon V \to W$，其全体记为 $\operatorname{Hom}_G(V, W)$。$G$-稳定的子空间称为子表示；若 $V \ne 0$ 且只有子表示 $0$ 与 $V$，则称 $V$ **不可约**（irreducible）；若 $V \ne 0$ 且不能写成两个非零子表示的直和，则称 $V$ **不可分解**（indecomposable）。**群代数**（group algebra）$k[G]$ 是以 $G$ 的元素为基的 $k$-向量空间，乘法由群乘法双线性延拓：$\bigl(\sum_g a_g g\bigr)\bigl(\sum_h b_h h\bigr) = \sum_x \bigl(\sum_{gh = x} a_g b_h\bigr) x$。
 
 > [!IMPORTANT] 命题 3.2（表示即 $k[G]$-模）
-> 对任意 $k$-代数 $A$，$k$-代数同态 $k[G] \to A$ 与群同态 $G \to A^\times$ 经限制一一对应。取 $A = \operatorname{End}_k(V)$ 即知：$G$ 的表示与左 $k[G]$-模一一对应，$(\sum_g a_g g)v = \sum_g a_g \rho(g)v$；表示的同态、子表示与不可约表示分别对应于模同态、子模与单模。于是有范畴同构 ${\mathbf{Rep}}_k(G) \cong k[G]\text{-}{\mathbf{Mod}}$。
+> 对任意 $k$-代数 $A$，$k$-代数同态 $k[G] \to A$ 与群同态 $G \to A^\times$ 经限制一一对应。取 $A = \operatorname{End}_k(V)$ 即知：$G$ 的表示与左 $k[G]$-模一一对应，$(\sum_g a_g g)v = \sum_g a_g \rho(g)v$；表示的同态、子表示与不可约表示分别对应于模同态、子模与单模。允许任意维数时有范畴同构 ${\mathbf{Rep}}_k(G) \cong k[G]\text{-}{\mathbf{Mod}}$；限制到有限维表示时，右侧相应取有限维模。
 
 **证明.** 群同态 $\varphi\colon G \to A^\times$ 唯一地线性延拓为线性映射 $\tilde\varphi\colon k[G] \to A$；乘法由基元素之积双线性确定，故 $\tilde\varphi$ 保持乘法与单位元。反之，代数同态把 $g$ 送到可逆元，限制到 $G$ 即得群同态。其余对应按定义逐条核对。 $\blacksquare$
 
@@ -351,7 +351,7 @@ $$
 > $$
 > 2. 令 $V_W$ 为 $\operatorname{Res}^G_N V$ 中同构于 $W$ 的全部不可约 $N$-子表示之和（$W$-同型分量）。则 $V_W$ 是 $I_G(W)$ 的不可约表示，满足 $\operatorname{Res}^{I_G(W)}_N V_W \cong W^{\oplus e}$，且 $V \cong \operatorname{Ind}_{I_G(W)}^G V_W$。
 
-**证明.** (1) $\sum_{g \in G} gW$ 是 $V$ 的非零 $G$-子表示，故等于 $V$；每个 $gW$ 作为 $N$-表示同构于 $W^g$，故 $\operatorname{Res}^G_N V$ 为诸 $W^g$ 之直和。按同构类归并为 $N$-同型分量 $V_{W^g}$；对任意 $h \in G$，左乘 $h$ 将 $V_W$ 线性同构地映至 $V_{W^h}$，因而 $G$ 在全部不同的同型分量上传递作用，且 $V_W$ 的稳定子恰为 $I_G(W)$。由此各同型分量维数相等，重数同为 $e$。
+**证明.** (1) $\sum_{g \in G} gW$ 是 $V$ 的非零 $G$-子表示，故等于 $V$；每个 $gW$ 作为 $N$-表示同构于 $W^g$，依次加入 $gW$ 时，它与已有之和的交是其子表示，由不可约性，或为零或等于 $gW$。舍去后一种情形，便把 $\operatorname{Res}^G_N V$ 写为部分 $gW$ 的直和。按同构类归并为 $N$-同型分量 $V_{W^g}$；对任意 $h \in G$，左乘 $h$ 将 $V_W$ 线性同构地映至 $V_{W^h}$，因而 $G$ 在全部不同的同型分量上传递作用，且 $V_W$ 的稳定子恰为 $I_G(W)$。由此各同型分量维数相等，重数同为 $e$。
 
   (2) $V_W$ 为 $I_G(W)$-子表示，且 $V = \bigoplus_{g \in G/I_G(W)} g V_W$，由命题 3.23 得 $V \cong \operatorname{Ind}_{I_G(W)}^G V_W$。若 $V_W$ 有非零真 $I_G(W)$-子表示 $U$，则 $\operatorname{Ind}_{I_G(W)}^G U$ 为 $V$ 的非零真 $G$-子表示，与 $V$ 不可约矛盾。 $\blacksquare$
 
@@ -734,7 +734,7 @@ end S3Table
 > - **完全不变量与群论应用**：$k$ 代数闭且 $\operatorname{char} k \nmid |G|$ 时，有限维表示由各不可约表示的重数向量 $(m_i)_i$ 完全分类；$k = {\mathbb{C}}$ 时 $m_i = \langle \chi_V, \chi_i \rangle$，特征标是完全不变量；不可约表示个数等于共轭类个数，$k[G] \cong \prod_i M_{d_i}(k)$，$\sum_i d_i^2 = |G|$，$d_i \mid |G|$。结合代数整数性质，第二正交关系导出 Burnside $p^a q^b$ 定理。特征标表本身不决定群（$D_4$ 与 $Q_8$），加上幂映射后可区分二者。
 > - **诱导、限制与射影表示**：诱导与余诱导是限制函子的左、右 Kan 扩张，Frobenius 互反律即伴随关系（卷一第 8 章）；限制到正规子群的分解由 Clifford 理论刻画，其延拓障碍由射影表示与 Schur 乘子 $H^2(G, {\mathbb{C}}^\times)$ 度量（衔接第 6.1 节）。非代数闭域还需记录可除代数 $\operatorname{End}_G(V_i)$ 及其 Brauer 类（第 4.2 节）。
 > - **对称群**：不可约表示 $\leftrightarrow$ $n$ 的分拆，维数由钩长公式给出，特征标由 Frobenius 公式给出，全部定义在 ${\mathbb{Q}}$ 上；Schur 多项式满足 Jacobi–Trudi 行列式公式，其乘积与张量/诱导重数由 Littlewood–Richardson 规则给出。经 Schur–Weyl 对偶，$\mathrm{GL}_N$ 在 $V^{\otimes n}$ 中的不可约成分 $\leftrightarrow$ 行数不超过 $N$ 的分拆（第 14 章最高权理论，第 15.3 节量子化版本）。
-> - **模表示**：$k$ 代数闭、$\operatorname{char} k = p \mid |G|$ 时单模个数等于 $p$-正则类个数；Brauer 特征标、分解矩阵 $D$ 与 Cartan 矩阵 $C = D^{\mathsf T} D$ 通过 Brauer 互反律联系特征 $0$ 与特征 $p$ 表示，并刻画块分解。Maschke 定理的失效由 $\operatorname{Ext}^1_{k[G]}(k, k) = H^1(G, k)$ 及高阶群上同调度量（第 6.1 节）。
+> - **模表示**：$k$ 代数闭、$\operatorname{char} k = p \mid |G|$ 时单模个数等于 $p$-正则类个数；Brauer 特征标、分解矩阵 $D$ 与 Cartan 矩阵 $C = D^{\mathsf T} D$ 通过 Brauer 互反律联系特征 $0$ 与特征 $p$ 表示，并刻画块分解。非分裂扩张由 $\operatorname{Ext}^1_{k[G]}(U, V)$ 的非零类刻画；只看 $\operatorname{Ext}^1_{k[G]}(k, k) = H^1(G, k)$ 并不足够，例如特征 $3$ 时 $S_3$ 的这个群为零，但上面的标准表示仍不分裂（第 6.1 节）。
 
 ## 本章习题
 

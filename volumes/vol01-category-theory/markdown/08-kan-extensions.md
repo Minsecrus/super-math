@@ -1,7 +1,7 @@
 # 第 8 章 Kan 扩张与端/余端演算
 
 > [!TIP] 从 $2^x$ 的延拓到范畴论的微积分
-> 数学中普遍存在**扩张问题**（extension problem）。一个初等引例来自指数函数：从自然数幂 $2^n$ 出发，按代数律依次延拓到整数 $\mathbb{Z}$ 和有理数 $\mathbb{Q}$，得到保序映射 $2^{(-)} \colon (\mathbb{Q}, \le) \to (\mathbb{R}_{>0}, \le)$。但如何将其进一步延拓为实数指数函数 $2^{(-)} \colon (\mathbb{R}, \le) \to (\mathbb{R}_{>0}, \le)$？此时已无有限算术公式可用，需依赖 $\mathbb{R}_{>0}$ 的完备性——从左侧用所有有理下界逼近（上确界 $\sup_{q \le x} 2^q$），或从右侧用所有有理上界逼近（下确界 $\inf_{x \le q} 2^q$）。
+> 数学中普遍存在**扩张问题**（extension problem）。一个初等引例来自指数函数：从自然数幂 $2^n$ 出发，按代数律依次延拓到整数 $\mathbb{Z}$ 和有理数 $\mathbb{Q}$，得到保序映射 $2^{(-)} \colon (\mathbb{Q}, \le) \to (\mathbb{R}_{>0}, \le)$。但如何将其进一步延拓为实数指数函数 $2^{(-)} \colon (\mathbb{R}, \le) \to (\mathbb{R}_{>0}, \le)$？此时已无有限算术公式可用，需依赖 实数的确界性质——从左侧用所有有理下界逼近（上确界 $\sup_{q \le x} 2^q$），或从右侧用所有有理上界逼近（下确界 $\inf_{x \le q} 2^q$）。
 >
 > 将这一思想提升到一般范畴中：给定函子 $F \colon \mathcal{C} \to \mathcal{E}$ 与 $K \colon \mathcal{C} \to \mathcal{D}$，在一般情形下沿着 $K$ 的“严格扩张”未必存在（例如 $K$ 可能把不同态射粘合在一起，或并非子范畴嵌入）。因此我们退一步，寻求“从左侧或右侧最贴近扩张的万有逼近”——即 **Kan 扩张**（Kan extension）。在范畴论中，Kan 扩张具有高度的统一性：极限、余极限、伴随、米田引理、单子以及同调代数中的导出函子，均可统一表述为 Kan 扩张的特例。
 >
@@ -40,9 +40,9 @@ $$
 
 #### 例 8.3（跨领域中的 Kan 扩张）
 
-1. **实数指数的左右逼近**：沿有理数包含 $K \colon (\mathbb{Q}, \le) \hookrightarrow (\mathbb{R}, \le)$ 扩张 $F(q) = 2^q \in \mathbb{R}_{>0}$，左 Kan 扩张给出 $\operatorname{Lan}_K F(x) = \sup_{q \le x} 2^q$，右 Kan 扩张给出 $\operatorname{Ran}_K F(x) = \inf_{x \le q} 2^q$，因 $2^q$ 连续单调两者恰好重合，均等于 $2^x$。
+1. **实数指数的左右逼近**：沿有理数包含 $K \colon (\mathbb{Q}, \le) \hookrightarrow (\mathbb{R}, \le)$ 扩张 $F(q) = 2^q \in \mathbb{R}_{>0}$，左 Kan 扩张给出 $\operatorname{Lan}_K F(x) = \sup_{q \le x} 2^q$，右 Kan 扩张给出 $\operatorname{Ran}_K F(x) = \inf_{x \le q} 2^q$。取有理数 $q\le x\le r$ 且 $r-q\le 1/n$，两个逼近值之比满足 $1\le 2^r/2^q\le 2^{1/n}\to1$，故两端确界重合，这个共同值就是 $2^x$。
 2. **群表示论中的诱导与余诱导表示**：设 $H \le G$ 为子群，包含函子 $\mathbf{B}H \hookrightarrow \mathbf{B}G$ 诱导的预复合函子正是表示限制函子 $\operatorname{res}_H^G \colon \operatorname{Fun}(\mathbf{B}G, \mathbf{Vect}_k) \to \operatorname{Fun}(\mathbf{B}H, \mathbf{Vect}_k)$。其左伴随 $\operatorname{Lan} = \operatorname{ind}_H^G$ 为**诱导表示**（代数上为 $k[G] \otimes_{k[H]} V$），右伴随 $\operatorname{Ran} = \operatorname{coin}_H^G$ 为**余诱导表示**（$\operatorname{Hom}_{k[H]}(k[G], V)$）。当 $[G : H] < \infty$ 时，因 $\mathbf{Vect}_k$ 中有限积与有限余积同构，诱导表示与余诱导表示自然同构。
-3. **严格扩张未必是 Kan 扩张**：考虑唯一函子 $! \colon \mathbf{1} \to \mathbf{B}G$，它把单对象选入 $G$ 的单对象范畴，从 $\mathbf{1}$ 到 $\mathcal{C}$ 的函子就是选出一个对象 $c \in \mathcal{C}$。给 $c$ 赋予*平凡 $G$-作用*的常值函子 $\Delta c \colon \mathbf{B}G \to \mathcal{C}$ 虽是 $c$ 沿 $!$ 的严格扩张（$\Delta c \circ ! = c$），但只要 $G$ 非平凡，它既不是 $\operatorname{Lan}_! c \cong \coprod_{g \in G} c$（自由左 $G$-作用），也不是 $\operatorname{Ran}_! c \cong \prod_{g \in G} c$（余自由左 $G$-作用）。
+3. **严格扩张未必是 Kan 扩张**：考虑唯一函子 $! \colon \mathbf{1} \to \mathbf{B}G$，它把单对象选入 $G$ 的单对象范畴，取 $\mathcal{C}=\mathbf{Set}$，令 $c\colon\mathbf{1}\to\mathbf{Set}$ 选出二元集 $\{0,1\}$。给 $c$ 赋予*平凡 $G$-作用*的常值函子 $\Delta c \colon \mathbf{B}G \to \mathcal{C}$ 虽是 $c$ 沿 $!$ 的严格扩张（$\Delta c \circ ! = c$），但只要 $G$ 非平凡，它既不是 $\operatorname{Lan}_! c \cong \coprod_{g \in G} c$（自由左 $G$-作用），也不是 $\operatorname{Ran}_! c \cong \prod_{g \in G} c$（余自由左 $G$-作用）。
 4. **拓扑层的茎**（Stalk of a Sheaf）：设 $i_p \colon \{p\} \hookrightarrow X$ 为拓扑空间一点的嵌入，诱导开集格之间的反像函子 $\mathcal{O}(i_p)^{\mathrm{op}} \colon \mathcal{O}(X)^{\mathrm{op}} \to \mathcal{O}(\{p\})^{\mathrm{op}}$。任意预层 $F \colon \mathcal{O}(X)^{\mathrm{op}} \to \mathbf{Set}$ 沿 $\mathcal{O}(i_p)^{\mathrm{op}}$ 的左 Kan 扩张在 $\{p\}$ 处的取值正是层论中经典的**茎**：$\operatorname{Lan}_{\mathcal{O}(i_p)^{\mathrm{op}}} F(\{p\}) \cong \operatorname{colim}_{U \ni p} F(U) = F_p$。
 
 ### 8.1.2 逗号范畴公式与逐点 Kan 扩张
@@ -273,7 +273,7 @@ $$
 ### 8.3.1 极限与余极限
 
 > [!IMPORTANT] 命题 8.11（极限与余极限即沿终范畴的 Kan 扩张）
-> 设 $! \colon \mathcal{C} \to \mathbf{1}$ 为到单对象终范畴 $\mathbf{1}$ 的唯一函子。则对任意图表 $F \colon \mathcal{C} \to \mathcal{E}$，其左 Kan 扩张 $\operatorname{Lan}_! F \colon \mathbf{1} \to \mathcal{E}$ 恰好选出余极限 $\operatorname{colim} F$，右 Kan 扩张 $\operatorname{Ran}_! F \colon \mathbf{1} \to \mathcal{E}$ 恰好选出极限 $\lim F$（二者存在性与彼此等价）。
+> 设 $! \colon \mathcal{C} \to \mathbf{1}$ 为到单对象终范畴 $\mathbf{1}$ 的唯一函子。则对任意图表 $F \colon \mathcal{C} \to \mathcal{E}$，其左 Kan 扩张 $\operatorname{Lan}_! F \colon \mathbf{1} \to \mathcal{E}$ 恰好选出余极限 $\operatorname{colim} F$，右 Kan 扩张 $\operatorname{Ran}_! F \colon \mathbf{1} \to \mathcal{E}$ 恰好选出极限 $\lim F$（各自存在时）。
 
 **证明.** 函子 $e \colon \mathbf{1} \to \mathcal{E}$ 对应于选出对象 $e \in \mathcal{E}$，且复合 $e \circ !$ 正是常值函子 $\Delta e \colon \mathcal{C} \to \mathcal{E}$。于是左 Kan 扩张的泛性质 $\operatorname{Fun}(\mathbf{1}, \mathcal{E})(\operatorname{Lan}_! F, e) \cong \operatorname{Fun}(\mathcal{C}, \mathcal{E})(F, \Delta e)$ 逐字翻译为：$\mathcal{E}(\operatorname{Lan}_! F(*), e) \cong \operatorname{Cocone}(F, e)$，且该双射由与 $\eta \colon F \Rightarrow \Delta(\operatorname{Lan}_! F(*))$ 复合实现。这正是余极限与余极限余锥的定义，极限完全对偶。 $\blacksquare$
 
@@ -354,7 +354,7 @@ $$
 
 #### Haskell 与 TypeScript 中的 $\operatorname{Ran}$、$\operatorname{Lan}$、自由函子与 Codensity 优化
 
-在 Haskell 中，借由参数多态性，端 $\int_c P(c,c)$ 对应全称量词 `forall c. p c c`，余端 $\int^c P(c,c)$ 对应存在量词 `exists c. p c c`（以 GADT 或存在构造子编码）。由此定理 8.10 的两个积分公式直接翻译为实用的程序库构造——不仅能自动为任意类型构造子生成“自由函子”（即 `Coyoneda`，可实现零开销的 `fmap` 融合），其特例 `Codensity m = Ran m m` 更能将左嵌套单子拼接的时间复杂度从 $O(n^2)$ 降至 $O(n)$。
+在 Haskell 中，借由参数多态性，端 $\int_c P(c,c)$ 对应全称量词 `forall c. p c c`，余端 $\int^c P(c,c)$ 对应存在量词 `exists c. p c c`（以 GADT 或存在构造子编码）。由此定理 8.10 的两个积分公式直接翻译为实用的程序库构造——不仅能自动为任意类型构造子生成“自由函子”（即 `Coyoneda`，可实现零开销的 `fmap` 融合），其特例 `Codensity m = Ran m m` 在习题 8.6 的自由单子中能将逐次向链尾追加操作的时间复杂度从 $O(n^2)$ 降至 $O(n)$。
 
 ```haskell
 {-# LANGUAGE RankNTypes, ExistentialQuantification #-}

@@ -180,7 +180,7 @@ Reimer 不等式突破了单调性限制（允许验证集同时包含开放边�
     \[
       \theta_n(p) = \Prob_p(0 \leftrightarrow \partial\Lambda_n) \le e^{-c_p n},
     \]
-    从而磁化率有限 $\chi(p) < \infty$（且进一步可由粗粒化导出体积指数衰减 $\Prob_p(|C(0)|\ge n)\le e^{-c'_p n}$）；
+    从而磁化率有限 $\chi(p) < \infty$（且进一步可由粗粒化导出体积指数衰减 $\Prob_p(|C(0)|\ge n)\le C_p e^{-c'_p n}$）；
     \item \textbf{超临界平均场下界与临界发散}：对一切 $p > p_c$ 均有
     \begin{equation}\label{eq:ch12-mf-lower}
       \theta(p) \ge \frac{p - p_c}{p(1 - p_c)},
@@ -250,9 +250,9 @@ Reimer 不等式突破了单调性限制（允许验证集同时包含开放边�
 \end{theorem}
 
 \begin{proof}[证明要点]
-  当 $p\in\{0,1\}$ 时结论平凡，下设 $p\in(0,1)$。若 $2\le N_\infty < \infty$ 几乎必然成立，则存在足够大的 $n$ 使“全部无穷团簇均与 $\Lambda_n$ 相交”的事件 $F_n$ 满足 $\Prob_p(F_n) > 0$。注意到 $F_n$ 的等价表述“$\Z^d\setminus\Lambda_n$ 内所有无穷团簇均与 $\partial\Lambda_n$ 相交”与 $E_n$ 内的边相互独立，故强制打开 $E_n$ 内全部边（概率 $p^{|E_n|}>0$）将所有无穷团簇粘合为一，导出 $\Prob_p(N_\infty = 1) \ge p^{|E_n|}\Prob_p(F_n) > 0$，与遍历性矛盾。
+  当 $p\in\{0,1\}$ 时结论平凡，下设 $p\in(0,1)$。若 $2\le N_\infty < \infty$ 几乎必然成立，则存在足够大的 $n$ 使“全部无穷团簇均与 $\Lambda_n$ 相交”的事件 $F_n$ 满足 $\Prob_p(F_n) > 0$。注意到 $F_n$ 的等价表述“删去 $E_n$ 中的边后所有无穷团簇均与 $\partial\Lambda_n$ 相交”与 $E_n$ 内的边相互独立，故强制打开 $E_n$ 内全部边（概率 $p^{|E_n|}>0$）将所有无穷团簇粘合为一，导出 $\Prob_p(N_\infty = 1) \ge p^{|E_n|}\Prob_p(F_n) > 0$，与遍历性矛盾。
 
-  再排除 $N_\infty = \infty$ 几乎必然的情形。称顶点 $x\in\Z^d$ 为\term{三分叉点}（trifurcation，记事件 $T_x$），若 $x$ 位于某无穷团簇中且删去 $x$ 后该团簇裂解为至少 $3$ 个互不连通的无穷分支。若 $N_\infty = \infty$ 几乎必然成立，可取大盒 $\Lambda_m$ 使多条互不相交的外部无穷团簇分别抵达 $\partial\Lambda_m$ 上充分分离的三个顶点，再在有限边集 $E_m$ 内以正概率 $[p(1-p)]^{|E_m|}$ 重连构型（打开通往原点的三条内部点不相交路径并关闭 $E_m$ 中其余边），便得到 $\Prob_p(T_0) > 0$。另一方面，对任意大盒 $\Lambda_n$（$n\ge 2$），先破除 $\omega|_{\Lambda_n}$ 中所有圈得到生成森林，再反复剪除不落在 $\partial\Lambda_n$ 上的度为 $1$ 的叶顶点；位于 $\Lambda_{n-1}$ 内的每个三分叉点在修剪后的森林中度数仍至少为 $3$，而所有叶顶点皆落于 $\partial\Lambda_n$。由有限森林的度数恒等式 $\sum_{k\ge 3}(k-2)|V_k| = |V_1| - 2c$，确定性地成立 $|T\cap\Lambda_{n-1}| \le |\partial\Lambda_n|$（详细构造与证明见习题~\ref{ex:ch12-4}）。利用平移不变性取期望得
+  再排除 $N_\infty = \infty$ 几乎必然的情形。称顶点 $x\in\Z^d$ 为\term{三分叉点}（trifurcation，记事件 $T_x$），若 $x$ 位于某无穷团簇中且删去 $x$ 后该团簇裂解为至少 $3$ 个互不连通的无穷分支。若 $N_\infty = \infty$ 几乎必然成立，可取大盒 $\Lambda_m$ 使至少三个不同无穷团簇与之相交的事件有正概率。沿各团簇的一条无穷自回避路径取最后离盒的边，便找到通往盒外三个不同无穷分支的出口。条件于盒外两端均在 $\Lambda_m$ 外的边，选定这样的三个出口，只打开这三条出边和盒内连接其内端点的一棵极小树，关闭其余与盒相接的边。这一有限修改有正概率，且三个出口在树中的汇合点为三分叉点。由平移不变性得 $\Prob_p(T_0)>0$。另一方面，对任意大盒 $\Lambda_n$（$n\ge 2$），先破除 $\omega|_{\Lambda_n}$ 中所有圈得到生成森林，再反复剪除不落在 $\partial\Lambda_n$ 上的度为 $1$ 的叶顶点并丢弃孤立点；位于 $\Lambda_{n-1}$ 内的每个三分叉点在修剪后的森林中度数仍至少为 $3$，而所有叶顶点皆落于 $\partial\Lambda_n$。由有限森林的度数恒等式 $\sum_{k\ge 3}(k-2)|V_k| = |V_1| - 2c$，确定性地成立 $|T\cap\Lambda_{n-1}| \le |\partial\Lambda_n|$（详细构造与证明见习题~\ref{ex:ch12-4}）。利用平移不变性取期望得
   \[
     \Prob_p(T_0) = \frac{\E_p[|T\cap\Lambda_{n-1}|]}{|\Lambda_{n-1}|}
     \le \frac{|\partial\Lambda_n|}{|\Lambda_{n-1}|}
@@ -262,7 +262,7 @@ Reimer 不等式突破了单调性限制（允许验证集同时包含开放边�
 \end{proof}
 
 \begin{example}[反例：非顺从正则树上的无穷多无穷团簇]\label{ex:ch12-tree-nonunique}
-  上述证明依赖 $\Z^d$ 的\term{顺从性}（amenability）：边界体积比 $|\partial\Lambda_n|/|\Lambda_{n-1}|\to 0$。考虑每个顶点度数为 $d+1$（$d\ge 2$）的无穷正则树 $\mathbb{T}_d$，其任意有限子树均满足 $|\partial F|/|F| \ge (d-1)/d > 0$（非顺从图）。在 $\mathbb{T}_d$ 上，原点沿 $d+1$ 条初边各自独立生长出子代分布为 $\mathrm{Bin}(d, p)$ 的 Galton--Watson 分枝树（见第~8 章），故临界概率为 $p_c(\mathbb{T}_d) = 1/d$；但对任意 $p\in(1/d, 1)$，删去任意关闭边都将树拆分为两个独立超临界分支，从而几乎必然存在无穷多个无穷团簇，唯一性阈值满足 $p_u(\mathbb{T}_d) = 1 > p_c(\mathbb{T}_d)$。
+  上述证明依赖 $\Z^d$ 的\term{顺从性}（amenability）：边界体积比 $|\partial\Lambda_n|/|\Lambda_{n-1}|\to 0$。考虑每个顶点度数为 $d+1$（$d\ge 2$）的无穷正则树 $\mathbb{T}_d$，其任意有限子树均满足 $|\partial F|/|F| \ge (d-1)/d > 0$（非顺从图）。在 $\mathbb{T}_d$ 上，原点沿 $d+1$ 条初边各自独立生长出子代分布为 $\mathrm{Bin}(d, p)$ 的 Galton--Watson 分枝树（见第~8 章），故临界概率为 $p_c(\mathbb{T}_d) = 1/d$；但对任意 $p\in(1/d, 1)$，可沿一条无穷射线选取无穷多个互不相交的侧枝。每条侧枝的入口边关闭且内部根点存活的概率为同一正常数，这些事件相互独立，故几乎必然存在无穷多个无穷团簇，唯一性阈值满足 $p_u(\mathbb{T}_d) = 1 > p_c(\mathbb{T}_d)$。
 \end{example}
 
 将锋利相变定理~\ref{thm:ch12-sharpness}、唯一性定理~\ref{thm:ch12-uniqueness} 与自对偶式 \eqref{eq:ch12-self-dual-half} 汇合，便一步得到平面渗流的里程碑定理。
@@ -360,19 +360,19 @@ RSW 理论表明临界二维渗流在任意宏观拓扑矩形内的穿越概率�
       (p - v)F^\delta(p) + (q - v)F^\delta(q) + (r - v)F^\delta(r) = 0.
     \]
     上式恰表明 $F^\delta$ 沿每个对偶基本三角形的离散围道积分为零，从而沿任意闭折线积分为零。
-    \item \textbf{预紧性}：借助三角格上的 RSW 穿越估计（定理~\ref{thm:ch12-rsw} 的位渗流版本），$|F_a^\delta(z) - F_a^\delta(z')|$ 受控于某界面恰好分离 $z$ 与 $z'$ 的事件概率，故存在 $\alpha > 0$ 使 $|F^\delta(z) - F^\delta(z')|\le C|z-z'|^\alpha$ 一致成立。由 Arzel\`a--Ascoli 定理，$(F^\delta)_{\delta>0}$ 在紧子集上一致预紧。
-    \item \textbf{极限唯一识别}：由离散围道积分归零及经典 Morera 定理，任意子列极限 $F$ 在 $\Omega$ 内全纯，且将 $\partial\Omega$ 连续单射地映至 $\partial T$ 并满足 $(a,b,c)\mapsto(1,j,j^2)$。由复分析边界对应原理，$F$ 必唯一等于共形映射 $\Phi$。比对 $z = d$ 在边 $[j^2, 1]$ 上的线性坐标即证 \eqref{eq:ch12-cardy}。
+    \item \textbf{预紧性}：借助三角格上的 RSW 穿越估计（定理~\ref{thm:ch12-rsw} 的位渗流版本），$|F_a^\delta(z) - F_a^\delta(z')|$ 受控于某界面恰好分离 $z$ 与 $z'$ 的事件概率，故在每个内部紧集上存在 $\alpha > 0$ 使 $|F^\delta(z) - F^\delta(z')|\le C|z-z'|^\alpha$ 一致成立。由 Arzel\`a--Ascoli 定理，$(F^\delta)_{\delta>0}$ 在紧子集上一致预紧。
+    \item \textbf{极限唯一识别}：由离散围道积分归零及经典 Morera 定理，任意子列极限 $F$ 在 $\Omega$ 内全纯。再由边界处的 RSW 估计控制跨越小横截线的振荡，得连续边界值，将三段边界弧分别映入对应三条边，且 $(a,b,c)\mapsto(1,j,j^2)$。故边界像绕三角形内每一点的绕数为一，由辐角原理，$F$ 是所求的共形映射 $\Phi$。比对 $z = d$ 在边 $[j^2, 1]$ 上的线性坐标即证 \eqref{eq:ch12-cardy}。
   \end{enumerate}
 \end{proof}
 
-由 Smirnov 定理出发，进一步可证三角格临界位渗流的探索界面在标度极限下收敛至第~13 章的 Schramm--Loewner 演化 $\mathrm{SLE}_6$，结合 Kesten 标度关系便可严格计算全部二维临界指数。
+由 Smirnov 定理出发，进一步可证三角格临界位渗流的探索界面在标度极限下收敛至第~13 章的 Schramm--Loewner 演化 $\mathrm{SLE}_6$，结合 Kesten 标度关系便可严格计算一系列二维临界指数。
 
 \begin{proposition}[二维临界渗流的臂指数与精确临界指数]\label{prop:ch12-critical-exponents}
   记 $\mathcal{A}_1(n) \coloneqq \{0\leftrightarrow\partial\Lambda_n\}$ 为单臂事件，$\mathcal{A}_4(n)$ 为原点邻域至 $\partial\Lambda_n$ 同时存在四条交错颜色（开放--关闭--开放--关闭）不相交路径的四臂关键事件。对三角格临界位渗流，借助 $\mathrm{SLE}_6$ 的鞅计算可得单臂与四臂指数分别为
   \[
     \alpha_1 = \frac{5}{48}, \qquad \alpha_4 = \frac{5}{4},
   \]
-  即 $\Prob_{1/2}(\mathcal{A}_1(n)) = n^{-5/48+o(1)}$、$\Prob_{1/2}(\mathcal{A}_4(n)) = n^{-5/4+o(1)}$。由此经由 Kesten 标度关系导出临界团簇分形维数 $d_f = 2 - \alpha_1 = \frac{91}{48}$，以及全部热力学与几何临界指数：
+  即 $\Prob_{1/2}(\mathcal{A}_1(n)) = n^{-5/48+o(1)}$、$\Prob_{1/2}(\mathcal{A}_4(n)) = n^{-5/4+o(1)}$。由此经由 Kesten 标度关系导出临界团簇分形维数 $d_f = 2 - \alpha_1 = \frac{91}{48}$，以及下列临界指数：
   \begin{align*}
     \nu &= \frac{1}{2 - \alpha_4} = \frac{4}{3},
     &\beta &= \alpha_1 \nu = \frac{5}{36},
@@ -381,7 +381,7 @@ RSW 理论表明临界二维渗流在任意宏观拓扑矩形内的穿越概率�
     &\delta &= \frac{2}{\alpha_1} - 1 = \frac{91}{5},
     &\tau &= 2 + \frac{1}{\delta} = \frac{187}{91}.
   \end{align*}
-  其中关联长度 $\xi(p) = |p-p_c|^{-\nu+o(1)}$，渗流概率 $\theta(p) = (p-p_c)^{\beta+o(1)}$（$p\downarrow p_c$），磁化率 $\chi(p) = (p_c-p)^{-\gamma+o(1)}$（$p\uparrow p_c$），临界两点函数 $\Prob_{p_c}(0\leftrightarrow x) = |x|^{-\eta+o(1)}$；单位体积内尺寸为 $s$ 的团簇数密度按 $n_s \approx s^{-\tau}$ 衰减，而原点所属团簇的尺寸尾概率满足 $\Prob_{p_c}(|C(0)|\ge s) = s^{-1/\delta+o(1)}$（两者相差尺寸加权因子 $s$）。
+  其中关联长度 $\xi(p) = |p-p_c|^{-\nu+o(1)}$，渗流概率 $\theta(p) = (p-p_c)^{\beta+o(1)}$（$p\downarrow p_c$），磁化率 $\chi(p) = (p_c-p)^{-\gamma+o(1)}$（$p\uparrow p_c$），临界两点函数 $\Prob_{p_c}(0\leftrightarrow x) = |x|^{-\eta+o(1)}$；单位体积内尺寸为 $s$ 的团簇数密度按 $n_s \approx s^{-\tau}$ 衰减，而原点所属团簇的尺寸尾概率满足 $\Prob_{p_c}(|C(0)|\ge s) = s^{-1/\delta+o(1)}$（由 $\Prob_{p_c}(|C(0)|\ge s)=\sum_{t\ge s}t\,n_t$ 得出指数关系）。
 \end{proposition}
 
 按普适性猜想，上述指数对二维方格 $\Z^2$ 键渗流同样精确成立（第~\ref{sec:ch12-code} 节将直接数值检验 $\tau = 187/91$）。
@@ -401,11 +401,11 @@ Bernoulli 渗流是边状态完全独立的乘积测度；统计物理中更广�
   其中 $|\omega| = \sum_{e\in E}\omega_e$ 为开放边数，$k^\xi(\omega)$ 为在边界条件 $\xi$ 下所得图 $(V,\omega)$ 的连通分支数，$Z^\xi(G,p,q)$ 为归一化配分函数。
 \end{definition}
 
-当 $q=1$ 时，$\phi_{G,p,1}^\xi$ 退化为独立 Bernoulli 键渗流 $\Prob_p$；当 $p, q\to 0^+$ 且 $q/p\to 0$ 时，测度收敛于连通图 $G$ 上的均匀生成树（与第~10 章行列式点过程相通）。当 $q\ge 1$ 时，由于图拟阵的秩函数 $r^\xi(\omega) \coloneqq |V^\xi| - k^\xi(\omega)$ 次模，连通分支数 $k^\xi(\omega)$ 满足\term{超模性}（supermodularity）：
+当 $q=1$ 时，$\phi_{G,p,1}^\xi$ 退化为独立 Bernoulli 键渗流 $\Prob_p$；当 $p, q\to 0^+$ 且 $q/p\to 0$ 时，自由边界测度收敛于连通图 $G$ 上的均匀生成树（与第~10 章行列式点过程相通）。当 $q\ge 1$ 时，由于图拟阵的秩函数 $r^\xi(\omega) \coloneqq |V^\xi| - k^\xi(\omega)$ 次模，连通分支数 $k^\xi(\omega)$ 满足\term{超模性}（supermodularity）：
 \[
   k^\xi(\omega\vee\omega') + k^\xi(\omega\wedge\omega') \ge k^\xi(\omega) + k^\xi(\omega'),
 \]
-再结合 $|\omega\vee\omega'| + |\omega\wedge\omega'| = |\omega| + |\omega'|$，立知当且仅当 $q\ge 1$ 时 $\phi_{G,p,q}^\xi$ 满足 FKG 格条件 \eqref{eq:ch12-fkg-lattice}。由此推出对一切 $q\ge 1$：(1) 测度 $\phi_{G,p,q}^\xi$ 满足 FKG 正关联不等式；(2) 关于边界条件单调 $\phi_{G,p,q}^0 \preceq_{\mathrm{st}} \phi_{G,p,q}^1$；(3) 在任意子图 $H\subset G$ 上满足\term{区域 Markov 性}（条件于外部构型 $\omega|_{E\setminus E(H)}$ 等价于施加外部连通诱导的边界条件）；(4) 沿递增盒 $\Lambda_n\uparrow\Z^d$ 存在极小与极大无限体积弱极限测度 $\phi_{p,q}^0 \preceq_{\mathrm{st}} \phi_{p,q}^1$。反之，当 $0 < q < 1$ 时 FKG 格条件反向，呈现负关联。
+再结合 $|\omega\vee\omega'| + |\omega\wedge\omega'| = |\omega| + |\omega'|$，立知当 $q\ge 1$ 时 $\phi_{G,p,q}^\xi$ 满足 FKG 格条件 \eqref{eq:ch12-fkg-lattice}。由此推出对一切 $q\ge 1$：(1) 测度 $\phi_{G,p,q}^\xi$ 满足 FKG 正关联不等式；(2) 关于边界条件单调 $\phi_{G,p,q}^0 \preceq_{\mathrm{st}} \phi_{G,p,q}^1$；(3) 在任意子图 $H\subset G$ 上满足\term{区域 Markov 性}（条件于外部构型 $\omega|_{E\setminus E(H)}$ 等价于施加外部连通诱导的边界条件）；(4) 沿递增盒 $\Lambda_n\uparrow\Z^d$ 存在极小与极大无限体积弱极限测度 $\phi_{p,q}^0 \preceq_{\mathrm{st}} \phi_{p,q}^1$。反之，当 $0 < q < 1$ 时 格条件的不等号反向，仅凭这一点无法推出负关联。
 
 对整数簇权 $q\in\{2,3,4,\dots\}$，随机簇模型与有限图 $G=(V,E)$ 上的铁磁 $q$-态 Potts 模型
 \[
@@ -425,7 +425,7 @@ Bernoulli 渗流是边状态完全独立的乘积测度；统计物理中更广�
   则：
   \begin{enumerate}
     \item $\mu_{\mathrm{ES}}$ 关于自旋 $\sigma$ 的边际分布恰为 Potts 测度 $\pi_{G,\beta,q}$，关于键构型 $\omega$ 的边际分布恰为自由边界随机簇测度 $\phi_{G,p,q}^0$；
-    \item 两个条件分布显式刻画为：(a) 给定 $\omega$，对 $\omega$ 的每个连通团簇独立等概率赋予 $\{1,\dots,q\}$ 中的同一种颜色；(b) 给定 $\sigma$，对每条同色边（$\sigma_u=\sigma_v$）以概率 $p$ 独立打开，其余异色边全部关闭。交替执行 (a)(b) 构成关于 $\mu_{\mathrm{ES}}$ 可逆的 \term{Swendsen--Wang 团簇采样链}；
+    \item 两个条件分布显式刻画为：(a) 给定 $\omega$，对 $\omega$ 的每个连通团簇独立等概率赋予 $\{1,\dots,q\}$ 中的同一种颜色；(b) 给定 $\sigma$，对每条同色边（$\sigma_u=\sigma_v$）以概率 $p$ 独立打开，其余异色边全部关闭。交替执行两步保持 $\mu_{\mathrm{ES}}$ 不变，每轮记录自旋构型便得到关于 $\pi_{G,\beta,q}$ 可逆的 \term{Swendsen--Wang 团簇采样链}；
     \item 对任意两顶点 $x,y\in V$，成立自旋--连通恒等式
     \begin{equation}\label{eq:ch12-spin-conn}
       \pi_{G,\beta,q}(\sigma_x = \sigma_y) - \frac{1}{q}
@@ -437,7 +437,7 @@ Bernoulli 渗流是边状态完全独立的乘积测度；统计物理中更广�
 \begin{proof}
   (1) 对 $\omega\in\{0,1\}^E$ 求和，每条边 $e=\{u,v\}$ 独立贡献因子 $(1-p) + p\mathbf{1}_{\{\sigma_u=\sigma_v\}} = e^{-\beta}\cdot e^{\beta\mathbf{1}_{\{\sigma_u=\sigma_v\}}}$，提出常数 $e^{-\beta|E|}$ 即得边际分布 $\pi_{G,\beta,q}(\sigma)$。反之，固定 $\omega$，乘积非零当且仅当 $\sigma$ 在 $\omega$ 的每个连通分支上取常数，共有 $q^{k^0(\omega)}$ 种兼容着色，每种权值均为 $p^{|\omega|}(1-p)^{|E|-|\omega|}$，故对 $\sigma$ 求和精确得 $\phi_{G,p,q}^0(\omega)$。
 
-  (2) 直接由联合权重除以两个边际分布即得条件分布 (a) 与 (b)；由 Gibbs 交替条件采样原理（第~8 章），Swendsen--Wang 转移核以 $\mu_{\mathrm{ES}}$ 为平稳分布且满足细致平衡。
+  (2) 由联合权重除以边际分布即得 (a) 与 (b)，两步各自保持联合分布不变。自旋链的一步转移概率 $P$ 满足 $\pi_{G,\beta,q}(\sigma)P(\sigma,\sigma')=\sum_\omega\phi_{G,p,q}^0(\omega)\mu_{\mathrm{ES}}(\sigma\mid\omega)\mu_{\mathrm{ES}}(\sigma'\mid\omega)$，右侧关于 $\sigma,\sigma'$ 对称，即得细致平衡。
 
   (3) 条件于 $\omega$：若 $x\leftrightarrow y$ 则 $\sigma_x=\sigma_y$ 必发生；若 $x\not\leftrightarrow y$ 则两团簇颜色独立均匀抽取，同色概率为 $1/q$。取期望得 $\pi_{G,\beta,q}(\sigma_x=\sigma_y) = \phi_{G,p,q}^0(x\leftrightarrow y) + \frac{1}{q}\bigl(1-\phi_{G,p,q}^0(x\leftrightarrow y)\bigr)$，移项即证 \eqref{eq:ch12-spin-conn}。
 \end{proof}
@@ -455,7 +455,7 @@ Bernoulli 渗流是边状态完全独立的乘积测度；统计物理中更广�
     \begin{equation}\label{eq:ch12-pc-q}
       p_c(q) = p_{\mathrm{sd}}(q) \coloneqq \frac{\sqrt{q}}{1 + \sqrt{q}},
     \end{equation}
-    特别在 $q=2$ 时由 $\beta_c^{\mathrm{Ising}} = -\frac{1}{2}\ln(1-p_c(2))$ 精确复现 Onsager 临界逆温 $\frac{1}{2}\ln(1+\sqrt{2})$。而且在任意维数 $d\ge 2$ 与 $q\ge 1$ 下相变皆锋利：对一切 $p < p_c(q)$，存在 $c(p,q)>0$ 使 $\phi_{p,q}^1(0\leftrightarrow\partial\Lambda_n) \le e^{-c(p,q)n}$ 对所有 $n\ge 1$ 成立。
+    特别在 $q=2$ 时由 $\beta_c^{\mathrm{Ising}} = -\frac{1}{2}\ln(1-p_c(2))$ 精确复现 Onsager 临界逆温 $\frac{1}{2}\ln(1+\sqrt{2})$。而且在任意维数 $d\ge 2$ 与 $q\ge 1$ 下相变皆锋利（此时 $p_c(q)$ 取对应维数的临界值）：对一切 $p < p_c(q)$，存在 $c(p,q)>0$ 使 $\phi_{p,q}^1(0\leftrightarrow\partial\Lambda_n) \le e^{-c(p,q)n}$ 对所有 $n\ge 1$ 成立。
     \item \textbf{连续与一级相变二分（Baxter 阈值 $q_c(2) = 4$）}：在二维临界点 $p = p_c(q)$ 处，
     \begin{itemize}[leftmargin=1.4em]
       \item 当 $1 \le q \le 4$ 时发生\term{连续相变}（二阶相变）：极限测度唯一 $\phi_{p_c,q}^0 = \phi_{p_c,q}^1$，临界无渗流 $\theta(p_c,q)=0$，且满足强 RSW 穿越界与多项式混合性，$c n^{-1} \le \phi_{p_c,q}^0(0\leftrightarrow\partial\Lambda_n) \le n^{-c}$；
@@ -490,11 +490,11 @@ Bernoulli 渗流是边状态完全独立的乘积测度；统计物理中更广�
   \[
     \nabla(p) \coloneqq \sum_{x,y\in\Z^d} \Prob_p(0\leftrightarrow x)\,\Prob_p(x\leftrightarrow y)\,\Prob_p(y\leftrightarrow 0).
   \]
-  若临界点满足\term{三角形条件} $\nabla(p_c) < \infty$，则必有临界无渗流 $\theta(p_c)=0$，且所有临界指数均取精确的平均场数值（与临界分枝树一致）：
+  若临界点满足\term{三角形条件} $\nabla(p_c) < \infty$，则必有临界无渗流 $\theta(p_c)=0$，且$\beta,\gamma,\delta$ 取平均场数值：
   \[
-    \beta = 1, \quad \gamma = 1, \quad \delta = 2, \quad \nu = \frac{1}{2}, \quad \eta = 0, \quad \tau = \frac{5}{2}.
+    \beta = 1, \quad \gamma = 1, \quad \delta = 2.
   \]
-  对最近邻超立方格 $\Z^d$，当 $d\ge 11$ 时，利用\term{蕾丝展开}（lace expansion）将两点函数 $\tau_p(x) = \Prob_p(0\leftrightarrow x)$ 围绕简单随机游走 Green 函数按关键边作容斥展开，可严格证明红外上界 $\widehat{\tau}_{p_c}(k) \le C|k|^{-2}$ 与三角形条件 $\nabla(p_c) < \infty$。
+  对最近邻超立方格 $\Z^d$，当 $d\ge 11$ 时，利用\term{蕾丝展开}（lace expansion）将两点函数 $\tau_p(x) = \Prob_p(0\leftrightarrow x)$ 围绕简单随机游走 Green 函数按关键边作容斥展开，可严格证明红外上界 $\widehat{\tau}_{p_c}(k) \le C|k|^{-2}$ 与三角形条件 $\nabla(p_c) < \infty$。进一步结合近临界两点函数估计，可得 $\nu=1/2$ 与 $\eta=0$。团簇数密度对应的标度指数为 $\tau=2+1/\delta=5/2$。
 \end{proposition}
 
 按量纲分析，若临界两点函数渐近为 $\tau_{p_c}(x) \asymp |x|^{2-d}$，则三角形和对应的双积分 $\iint |x|^{2-d}|y-x|^{2-d}|y|^{2-d}\,\dd x\,\dd y$ 在无穷远处收敛当且仅当 $2d - 3(d-2) < 0 \iff d > 6$，这表明渗流的\term{上临界维数}（upper critical dimension）为 $d_c = 6$。表~\ref{tab:ch12-exponents} 汇总了二维与高维平均场临界指数的定量对照。
@@ -502,7 +502,7 @@ Bernoulli 渗流是边状态完全独立的乘积测度；统计物理中更广�
 \begin{table}[H]
   \centering
   \footnotesize
-  \caption{Bernoulli 渗流在二维与高维平均场区的精确临界指数对照}\label{tab:ch12-exponents}
+  \caption{Bernoulli 渗流在二维与高维平均场区的临界指数对照（幂律仅表示指数，略去常数与次幂修正）}\label{tab:ch12-exponents}
   \begin{tabular}{@{}lcc@{}}
     \toprule
     临界指数与物理意义 & 二维（$d=2$，三角格位渗流） & 高维平均场（$d\ge 11$，键渗流） \\
@@ -517,13 +517,13 @@ Bernoulli 渗流是边状态完全独立的乘积测度；统计物理中更广�
   \end{tabular}
 \end{table}
 
-\begin{remark}[中维临界开放问题]\label{rem:ch12-open-problems}
-  虽然二维（$d=2$）与高维（$d\ge 11$）的临界无渗流均已严格确立，但三维至五维（$d\in\{3,4,5\}$）既缺乏平面自对偶又位于上临界维数 $d_c=6$ 以下（蕾丝展开失效），因此“$\Z^3$ 上是否成立 $\theta(p_c(\Z^3)) = 0$”至今仍是概率论与数学物理的核心公开难题之一（仅知半空间 $\N\times\Z^{d-1}$ 上临界无渗流）。类似地，对 $d\ge 3$ 的 FK 模型，虽已利用随机流证明 $q=2$（Ising）连续相变以及大 $q$ 一级相变，但对任意 $d\ge 3$ 判定临界簇权是否恒为 $q_c(d) = 2$ 亦尚未完全解决。
+\begin{remark}[中间维数的临界行为]\label{rem:ch12-open-problems}
+  二维的对偶论证和高维的蕾丝展开并未覆盖所有维数。以 $\Z^3$ 上的最近邻 Bernoulli 键渗流为例，若能给出单臂概率的上界 $\theta_n(p_c)\le Cn^{-\alpha}$，无论 $\alpha>0$ 多小，令 $n\to\infty$ 就得到 $\theta(p_c)=0$。要确定衰减指数，还需要相匹配的下界。对 $d\ge3$ 的 FK 模型，$q=2$（Ising）的连续相变可用随机流证明，而充分大的 $q$ 对应一级相变。
 \end{remark}
 
 \begin{pitfall}[三个高频误区：BK 不等式边界、团簇尺寸标度与弱一级相变]
   \begin{enumerate}
-    \item \textbf{误将 BK 不等式套用于相依 FK 测度}：定理~\ref{thm:ch12-bk-reimer} 的 BK 与 Reimer 不等式本质依赖乘积测度结构，对 $q > 1$ 的 FK 随机簇测度一般不成立（否则易与强正关联矛盾）。这也是证明相依模型相变锋利性必须改用 OSSS 决策树不等式 \eqref{eq:ch12-osss} 的根本原因。
+    \item \textbf{误将 BK 不等式套用于相依 FK 测度}：定理~\ref{thm:ch12-bk-reimer} 的 BK 与 Reimer 不等式本质依赖乘积测度结构，对 $q > 1$ 的 FK 随机簇测度一般不成立（否则易与强正关联矛盾）。对相依模型，可借助 OSSS 决策树不等式 \eqref{eq:ch12-osss} 证明相变的锋利性。
     \item \textbf{混淆团簇数密度指数 $\tau$ 与原点团簇尾指数 $1/\delta$}：遍历网格内所有连通分支并统计尺寸频数时，每个尺寸为 $s$ 的团簇仅计数一次，服从 $n_s\propto s^{-\tau}$（二维 $\tau=187/91\approx 2.055$，故互补累积分布按 $s^{-(\tau-1)} = s^{-96/91}$ 衰减）；而随机抽样一个顶点记录其所属团簇尺寸时，尺寸为 $s$ 的团簇被抽中的概率按 $s$ 加权，其尾概率按 $s^{-1/\delta} = s^{-5/91}\approx s^{-0.055}$ 极慢衰减。
     \item \textbf{以小网格数值模拟误判 $q=5$ 的相变阶数}：如例~\ref{ex:ch12-q5-weak-first-order} 所示，一级相变并不保证在任意小网格上出现剧烈跳变——当系统尺寸 $L\ll \xi(p_c,q)$ 时，有限尺度涨落会完全掩盖相共存的双峰结构。
   \end{enumerate}
@@ -537,7 +537,7 @@ Bernoulli 渗流是边状态完全独立的乘积测度；统计物理中更广�
 \begin{enumerate}
   \item \textbf{二维方格键渗流 S-曲线}：在自对偶近正方形 $R_L = [0,L]\times[0,L-1]$（$L=50,100,200$）上用单调耦合 $\omega_e^p = \mathbf{1}_{\{U_e\le p\}}$ 与路径压缩并查集同步评估 $p\in\{0.46,0.48,0.50,0.52,0.54\}$ 的水平穿越概率，检验 $p=0.50$ 处稳守 $1/2$ 且随 $L$ 增大呈现锋利跃迁；
   \item \textbf{三角格等边三角形位渗流 Cardy 公式}：在边长 $N=60$ 的等边三角格上划分四条互不相交边界弧，对 $x\in\{0.2,0.4,0.5,0.6,0.8\}$ 检验临界穿越概率精准贴合线性预测 $f(x) = x$；
-  \item \textbf{临界点团簇尺寸幂律指数}：在 $250\times 250$ 周期方格上于 $p=0.50$ 采样全部有限团簇尺寸（剔除每次实现的单一最大缠绕团簇以消除有限尺度平台效应），由对数--对数回归检验互补累积分布斜率 $-(\tau-1)$ 对应的 $\tau\approx 187/91\approx 2.055$。
+  \item \textbf{临界点团簇尺寸幂律指数}：在 $250\times 250$ 周期方格上于 $p=0.50$ 采样全部有限团簇尺寸（剔除每次实现的一个最大团簇以减弱有限尺度平台效应），由对数--对数回归检验互补累积分布斜率 $-(\tau-1)$ 对应的 $\tau\approx 187/91\approx 2.055$。
 \end{enumerate}
 
 \begin{codemirror}[二维键渗流 S-曲线、三角格 Cardy 线性律与临界团簇幂律检验]
@@ -659,7 +659,7 @@ slope, _ = np.polyfit(np.log(sg), np.log(ccdf), 1)
 tau_est = 1.0 - slope
 tau_th = 187.0 / 91.0
 assert abs(tau_est - tau_th) < 0.08
-print(f"Crit tau: est={tau_est:.3f} (exact={tau_th:.3f})")
+print(f"Crit tau: est={tau_est:.3f} (prediction={tau_th:.3f})")
 \end{pythoncode}
 \end{codemirror}
 
@@ -673,7 +673,7 @@ Cardy x=0.4: p_hat=0.387
 Cardy x=0.5: p_hat=0.473
 Cardy x=0.6: p_hat=0.568
 Cardy x=0.8: p_hat=0.753
-Crit tau: est=2.084 (exact=2.055)
+Crit tau: est=2.084 (prediction=2.055)
 \end{verbatim}
 实验结果从三个侧面清晰印证了本章理论：(1) 在 $p=0.50$ 处三条曲线始终钉扎于自对偶值 $1/2$ 附近，而在偏离临界点仅 $\pm 0.02$ 的 $p=0.48, 0.52$ 处，随格距从 $L=50$ 增至 $L=200$，穿越概率迅速由 $0.20, 0.85$ 锐化至 $0.02, 0.98$，直观呈现定理~\ref{thm:ch12-sharpness} 与定理~\ref{thm:ch12-kesten} 的锋利跃迁；(2) 三角格等边三角形的五个测试点全部落在 $f(x)=x$ 误差 $0.05$ 之内，印证了 Smirnov 共形不变性公式 \eqref{eq:ch12-cardy}；(3) 临界方格的团簇尺寸互补累积分布拟合得 $\widehat{\tau} = 2.084$，紧密贴合二维普适理论值 $\tau = 187/91 \approx 2.055$。
 
@@ -681,7 +681,7 @@ Crit tau: est=2.084 (exact=2.055)
   渗流与随机簇理论在整套十卷本体系中承前启后、横向联通四个分支：
   \begin{enumerate}
     \item \textbf{统计物理与场论接口}：经由命题~\ref{prop:ch12-edwards-sokal} 的 Edwards--Sokal 耦合，本章将卷八第~11--12 章中的 Gibbs/DLR 测度、Ising/Potts 自发磁化与相变阶数转化为纯粹的随机连通几何问题；六顶点传递矩阵与 Bethe 拟设回调卷八第~3 章量子可积系统，而临界标度极限的共形对称性呼应卷八第~15 章二维共形场论。
-    \item \textbf{随机几何与连续标度极限接口}：Smirnov 定理及探索界面收敛直接开启本卷第~13 章的 Schramm--Loewner 演化（$\mathrm{SLE}_6$ 与 Ising 的 $\mathrm{SLE}_3 / \mathrm{SLE}_{16/3}$）、高斯自由场与 Liouville 量子引力；同时 $q\to 0^+$ 的均匀生成树极限与第~10 章行列式点过程直接接轨，而树上临界行为与 Swendsen--Wang 混合时间回调第~8 章分枝过程与 Markov 链。
+    \item \textbf{随机几何与连续标度极限接口}：Smirnov 定理及探索界面收敛直接开启本卷第~13 章的 Schramm--Loewner 演化（$\mathrm{SLE}_6$ 与 Ising 的 $\mathrm{SLE}_3 / \mathrm{SLE}_{16/3}$）、高斯自由场与 Liouville 量子引力；同时 $p\to0^+$、$q/p\to 0^+$ 的均匀生成树极限与第~10 章行列式点过程直接接轨，而树上临界行为与 Swendsen--Wang 混合时间回调第~8 章分枝过程与 Markov 链。
     \item \textbf{组合与离散分析接口}：Margulis--Russo 微分公式、BKKKL 影响力界与 OSSS 决策树不等式是卷九第~4--5 章概率方法、随机图锋利阈值与布尔函数 Fourier 分析的核心工具，将在噪声敏感性分析中持续发挥作用。
   \end{enumerate}
 \end{masterbox}
@@ -698,5 +698,5 @@ Crit tau: est=2.084 (exact=2.055)
     \Prob_p(0\not\leftrightarrow\partial\Lambda_n),
   \]
   并积分推出对一切 $p > \tilde{p}_c$ 有 $\theta(p) \ge \frac{p-\tilde{p}_c}{p(1-\tilde{p}_c)}$；(2) 若存在含原点的有限集 $S$ 满足 $\varphi_p(S) < 1$，证明对任意 $n\ge 1$ 成立直接磁化率界 $\sum_{y\in\Lambda_n}\Prob_p(0\xleftrightarrow{\Lambda_n} y) \le \frac{|S|}{1-\varphi_p(S)}$，从而不依赖边界体积多项式增长即得 $\chi(p) < \infty$。
-  \item \label{ex:ch12-6}\codeex \textbf{Swendsen--Wang 耦合模拟二维随机簇相变阶数}：编写自包含 Python 程序，在 $40\times 40$ 周期方格上实现命题~\ref{prop:ch12-edwards-sokal} 的 Swendsen--Wang 团簇采样算法，分别对 $q = 2, 3, 5$ 以及强一级相变参照 $q = 10$ 在临界点 $p_c(q) = \frac{\sqrt{q}}{1+\sqrt{q}}$ 及其两侧 $p_c(q)\pm 0.03$ 处计算 Potts 序参量 $m = \frac{q\max_c n_c / N - 1}{q-1}$；在 $p_c(q)$ 处分别从完全有序与完全无序初态出发比较稳态差距，对比 $1\le q\le 4$ 连续相变与 $q > 4$ 一级相变滞后效应，并结合关联长度解释 $q=5$ 的有限尺度表现。
+  \item \label{ex:ch12-6}\codeex \textbf{Swendsen--Wang 耦合模拟二维随机簇相变阶数}：编写自包含 Python 程序，在 $40\times 40$ 周期方格上实现命题~\ref{prop:ch12-edwards-sokal} 的 Swendsen--Wang 团簇采样算法，分别对 $q = 2, 3, 5$ 以及强一级相变参照 $q = 10$ 在临界点 $p_c(q) = \frac{\sqrt{q}}{1+\sqrt{q}}$ 及其两侧 $p_c(q)\pm 0.03$ 处计算 Potts 序参量 $m = \frac{q\max_c n_c / N - 1}{q-1}$；在 $p_c(q)$ 处分别从完全有序与完全无序初态出发比较有限步平均值的差距，对比 $1\le q\le 4$ 连续相变与 $q > 4$ 一级相变滞后效应，并结合关联长度解释 $q=5$ 的有限尺度表现。
 \end{exercises}

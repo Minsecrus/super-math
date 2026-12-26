@@ -79,7 +79,7 @@ Martin-L\"of \term{恒等类型} $\mathrm{Id}_A(a, b)$ 只有单个引入构造�
 
 依值类型论作为证明系统与编程语言的可靠性依赖两大元理论支柱：
 \begin{enumerate}[leftmargin=2.0em, label=(\arabic*)]
-  \item \textbf{强正规化（Strong Normalization）}：在无递归失控的 CIC / MLTT 中，每个良类型项的一切 $\beta$-归约序列均在有限步内终止。证明沿用第~2 章之外延化的 \term{Tait/Girard 可归约候选法}（reducibility candidates）：为每个类型关联一组满足封闭性、中性项包含与强正规性的项集，将归纳步推广至依值族 $\Pi,\Sigma$ 与宇宙层次。强正规化保证了闭项逻辑相容性（空类型 $\bot$ 无任何闭项）与判断相等算法的可判定性。
+  \item \textbf{强正规化（Strong Normalization）}：在无递归失控的 CIC / MLTT 中，每个良类型项的一切 $\beta$-归约序列均在有限步内终止。证明沿用第~2 章之外延化的 \term{Tait/Girard 可归约候选法}（reducibility candidates）：为每个类型关联一组满足封闭性、中性项包含与强正规性的项集，将归纳步推广至依值族 $\Pi,\Sigma$ 与宇宙层次。在无额外公理的纯系统中，强正规化与典范形引理一起保证空类型 $\bot$ 无闭项；再结合合流性和正规形的有效比较，可判定判断相等。
   \item \textbf{非直谓 \texttt{Prop} 的大消去限制}：在 Lean~4 与 Coq 中，命题宇宙 \texttt{Prop} 是\term{非直谓的}（impredicative）：对 $P:A\to\mathrm{Prop}$，即使 $A:\mathrm{Type}_u$，全称量化 $\forall x:A,\,P(x)$ 仍落回 \texttt{Prop}。为避免与排中律或强选择公理合流产生不相容（例如 Berardi 悖论），系统禁止从 \texttt{Prop} 析取/存在命题向 \texttt{Type} 作\term{大消去}（large elimination）；允许大消去的是构造子至多一个，且其非参数的自变量或在 \texttt{Prop} 中、或已由结论的指标确定的命题，例如 \texttt{False}、\texttt{Eq} 与 \texttt{And}。
 \end{enumerate}
 

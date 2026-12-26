@@ -142,14 +142,14 @@ $$
 >   （对标准 ${\mathbb{C}}^n$，$g_{\alpha\bar\beta}=\frac{1}{2}\delta_{\alpha\beta}$，$\omega_0=\frac{i}{2}\sum\mathrm{d} z^\alpha\wedge\mathrm{d}\bar z^\alpha = \sum\mathrm{d} x^\alpha\wedge\mathrm{d} y^\alpha$。）
 > 2. 若 $J$ 可积且基本形式闭（$\mathrm{d}\omega=0$），则称 $(M,J,g)$ 为 **Kähler 流形**（Kähler manifold），$\omega$ 称为 **Kähler 形式**；由定理 18.5(1)，局部满足 $\omega=i\partial\bar{\partial}\Phi$ 的实函数 $\Phi$ 称为局部 **Kähler 势**。
 
-注意任何殆复流形都存在 Hermite 度规（任取 Riemann 度规 $\tilde g$，令 $g(X,Y)=\tilde g(X,Y)+\tilde g(JX,JY)$），但 Kähler 条件 $\mathrm{d}\omega=0$ 是一个很强的微分约束，它在微分几何中拥有如下四重等价刻画：
+注意任何殆复流形都存在 Hermite 度规（任取 Riemann 度规 $\tilde g$，令 $g(X,Y)=\tilde g(X,Y)+\tilde g(JX,JY)$），但 Kähler 条件 $\mathrm{d}\omega=0$ 是一个很强的微分约束，它在微分几何中拥有如下等价刻画：
 
 > [!IMPORTANT] 定理 18.7（Kähler 度规的等价刻画）
 > 设 $(M^{2n},J,g)$ 为复流形上的 Hermite 流形，$\nabla$ 为 $g$ 的 Levi–Civita 联络。以下条件等价：
 >
 > 1. $(M,J,g)$ 是 Kähler 流形（即 $\mathrm{d}\omega=0$）；
-> 2. 复结构平行：$\nabla J = 0$（等价地，$\nabla\omega=0$，或 Levi–Civita 联络的完整群归约至 $\mathrm{U}(n)$）；
-> 3. 任意点 $p\in M$ 附近存在**Kähler 法坐标**——局部全纯坐标 $(w^1,\dots,w^n)$（$w(p)=0$），使度规与标准 Euclid 度规二阶吻合：
+> 2. 复结构平行：$\nabla J = 0$（等价地，$\nabla\omega=0$，或 Levi–Civita 平行移动保持 $J$ 的酉标架）；
+> 3. 任意点 $p\in M$ 附近存在**Kähler 法坐标**——局部全纯坐标 $(w^1,\dots,w^n)$（$w(p)=0$），使度规与标准 Euclid 度规相差二阶小量：
 >
 > $$
 > g_{\alpha\bar\beta}(w) = \frac{1}{2}\delta_{\alpha\beta} + O(|w|^2).
@@ -189,7 +189,7 @@ $$
 
 检查两式相加的配对抵消：$B(Y,JZ,X)+B(JY,Z,X)=-B(Y,JX,Z)+B(Y,JX,Z)=0$，$B(JZ,X,Y)+B(Z,X,JY)=-B(Z,X,JY)+B(Z,X,JY)=0$，故两式之和恰化为 $2B(X,Y,JZ)=0$。因此 $B\equiv 0$，即 $\nabla J=0$。
 
-*(3)$\Rightarrow$(1)*：在二阶吻合坐标下，点 $p$ 处 $\partial g_{\alpha\bar\beta}/\partial w^\gamma = \partial g_{\alpha\bar\beta}/\partial\bar w^\gamma = 0$，故 $\mathrm{d}\omega|_p=0$；因 $p$ 任意，得 $\mathrm{d}\omega\equiv 0$。
+*(3)$\Rightarrow$(1)*：在上述坐标下，点 $p$ 处 $\partial g_{\alpha\bar\beta}/\partial w^\gamma = \partial g_{\alpha\bar\beta}/\partial\bar w^\gamma = 0$，故 $\mathrm{d}\omega|_p=0$；因 $p$ 任意，得 $\mathrm{d}\omega\equiv 0$。
 
 *(1)$\Rightarrow$(3)*：在 $p$ 处先通过线性变换选全纯坐标 $(z^1,\dots,z^n)$ 使 $z(p)=0$ 且 $g_{\alpha\bar\beta}(0)=\frac{1}{2}\delta_{\alpha\beta}$，作一阶 Taylor 展开：
 
@@ -221,7 +221,7 @@ $$
 
 #### 例 18.8（Fubini–Study 度规与射影子流形）
 
-在 ${\mathbb{CP}}^n$ 的仿射图卡 $U_k=\{z_k\neq 0\}$ 上，定义实函数 $\Phi_k \coloneqq \ln\bigl(\sum_{j=0}^n |z_j/z_k|^2\bigr)$。在重叠域 $U_k\cap U_\ell$ 上，$\Phi_k - \Phi_\ell = \ln|z_\ell/z_k|^2 = \ln(z_\ell/z_k) + \ln(\overline{z_\ell/z_k})$ 是全纯函数与反全纯函数之和，被算子 $\partial\bar{\partial}$ 严格湮没。故
+在 ${\mathbb{CP}}^n$ 的仿射图卡 $U_k=\{z_k\neq 0\}$ 上，定义实函数 $\Phi_k \coloneqq \ln\bigl(\sum_{j=0}^n |z_j/z_k|^2\bigr)$。在重叠域 $U_k\cap U_\ell$ 上，$\Phi_k - \Phi_\ell = \ln|z_\ell/z_k|^2 = \ln(z_\ell/z_k) + \ln(\overline{z_\ell/z_k})$ 局部是全纯函数与反全纯函数之和，被算子 $\partial\bar{\partial}$ 严格湮没。故
 
 $$
 \Omega_{\mathrm{FS}} \coloneqq i\partial\bar{\partial}\Phi_k = i\partial\bar{\partial}\ln|Z|^2,
@@ -335,7 +335,7 @@ $$
 
 **证明.** (1) 与 (2) 直接源于 $\Delta_{\mathrm{d}}=2\Delta_{\bar{\partial}}$：若 $\alpha=\sum_{p+q=k}\alpha^{p,q}$ 满足 $\Delta_{\mathrm{d}}\alpha=0$，则 $2\sum\Delta_{\bar{\partial}}\alpha^{p,q}=0$；因 $\Delta_{\bar{\partial}}$ 保持每个 $\Omega^{p,q}(M)$，立得每一分量 $\Delta_{\bar{\partial}}\alpha^{p,q}=0$，故 $\mathcal{H}^k_{\mathbb{C}}(M)=\bigoplus_{p+q=k}\mathcal{H}^{p,q}_{\bar{\partial}}(M)$。复共轭将 $\mathcal{H}^{p,q}_{\bar{\partial}}$ 同构映至 $\mathcal{H}^{q,p}_{\bar{\partial}}$，得 $h^{p,q}=h^{q,p}$，于是 $b_{2k+1} = 2\sum_{p<q,\,p+q=2k+1} h^{p,q}$ 必为偶数。由于 $\nabla\omega=0$，所有外幂 $\omega^p\in\Omega^{p,p}(M)$ 平行从而既闭又余闭（调和），且 $\omega^n = n!\,\mathrm{d}\operatorname{Vol}\neq 0$ 保证 $\omega^p\neq 0$，故 $h^{p,p}\ge 1$。
 
-(3) 设 $\alpha\in\Omega^{p,q}(M)$ 满足 $\mathrm{d}\alpha=0$ 且 $\alpha=\mathrm{d}\beta$。按 $\Delta_{\bar{\partial}}$-Hodge 分解写 $\alpha = H\alpha + \bar{\partial}\eta + \bar{\partial}^*\zeta$。因 $\mathcal{H}_{\bar{\partial}}=\mathcal{H}_{\mathrm{d}}$ 且 $\alpha$ 为 $\mathrm{d}$-恰当形式与调和空间正交，故 $H\alpha=0$；又 $\bar{\partial}\alpha=0$ 推出 $\bar{\partial}^*\zeta=0$，于是 $\alpha=\bar{\partial}\eta$。再对 $\eta$ 作 $\Delta_\partial$-Hodge 分解 $\eta = H\eta + \partial\gamma + \partial^*\xi$，取 $\bar{\partial}$ 得 $\alpha = \bar{\partial}\partial\gamma + \bar{\partial}\partial^*\xi$（因 $\bar{\partial} H\eta=0$）。由反交换性 $\bar{\partial}\partial^*=-\partial^*\bar{\partial}$ 及 $\partial\alpha=0$，有 $\partial\partial^*(\bar{\partial}\xi)=-\partial(\bar{\partial}\partial^*\xi)=-\partial(\alpha-\bar{\partial}\partial\gamma)=0$，与 $\bar{\partial}\xi$ 作内积得 $\|\partial^*(\bar{\partial}\xi)\|_{L^2}^2=0$，故 $\bar{\partial}\partial^*\xi=0$，从而 $\alpha=\bar{\partial}\partial\gamma=\partial\bar{\partial}(-\gamma)$。 $\blacksquare$
+(3) 设 $\alpha\in\Omega^{p,q}(M)$ 满足 $\mathrm{d}\alpha=0$ 且为 $\mathrm{d}$、$\partial$ 或 $\bar{\partial}$ 中任一算子的像。按 $\Delta_{\bar{\partial}}$-Hodge 分解写 $\alpha = H\alpha + \bar{\partial}\eta + \bar{\partial}^*\zeta$。因 $\mathcal{H}_{\bar{\partial}}=\mathcal{H}_{\partial}=\mathcal{H}_{\mathrm{d}}$，三种情形下 $\alpha$ 均与调和空间正交，故 $H\alpha=0$；又 $\bar{\partial}\alpha=0$ 推出 $\bar{\partial}^*\zeta=0$，于是 $\alpha=\bar{\partial}\eta$。再对 $\eta$ 作 $\Delta_\partial$-Hodge 分解 $\eta = H\eta + \partial\gamma + \partial^*\xi$，取 $\bar{\partial}$ 得 $\alpha = \bar{\partial}\partial\gamma + \bar{\partial}\partial^*\xi$（因 $\bar{\partial} H\eta=0$）。由反交换性 $\bar{\partial}\partial^*=-\partial^*\bar{\partial}$ 及 $\partial\alpha=0$，有 $\partial\partial^*(\bar{\partial}\xi)=-\partial(\bar{\partial}\partial^*\xi)=-\partial(\alpha-\bar{\partial}\partial\gamma)=0$，与 $\bar{\partial}\xi$ 作内积得 $\|\partial^*(\bar{\partial}\xi)\|_{L^2}^2=0$，故 $\bar{\partial}\partial^*\xi=0$，从而 $\alpha=\bar{\partial}\partial\gamma=\partial\bar{\partial}(-\gamma)$。 $\blacksquare$
 
 > [!WARNING] 非 Kähler 紧复流形经典反例：Hopf 曲面 $S^1\times S^3$
 > 令自由离散群 $\Gamma \coloneqq \{2^k I_2 \mid k\in{\mathbb{Z}}\}$ 通过伸缩作用在 ${\mathbb{C}}^2\setminus\{0\}$ 上，商空间 $M \coloneqq ({\mathbb{C}}^2\setminus\{0\})/\Gamma$ 称为**Hopf 曲面**。因为 $\Gamma$ 由全纯自同构生成，故 $M$ 是复 $2$ 维紧致复流形；极坐标分解 ${\mathbb{C}}^2\setminus\{0\}\cong {\mathbb{R}}_{>0}\times S^3$ 下 $\Gamma$ 仅作用于径向因子 ${\mathbb{R}}_{>0}/\langle 2^{\mathbb{Z}}\rangle\cong S^1$，故微分同胚于 $S^1\times S^3$。由 Künneth 公式计算 Betti 数：
@@ -373,7 +373,7 @@ Kähler 恒等式的另一项重要推论是将代数上的 ${\mathfrak{sl}}_2({
 本原分解与 Hodge 星算子结合，进一步给出控制相交形式符号差的两大经典定理：
 
 > [!IMPORTANT] 定理 18.12（Hodge–Riemann 双线性关系与 Hodge 指标定理）
-> 设 $(M^{2n},\omega)$ 为复 $n$ 维紧致 Kähler 流形，记 $k\le n$ 时的本原 $(p,q)$-上同调空间为 $P^{p,q}(M)\coloneqq P^k(M)\cap H^{p,q}_{\bar{\partial}}(M)$（$p+q=k$）。在 $H^k(M;{\mathbb{C}})$ 上定义双线性型
+> 设 $(M^{2n},\omega)$ 为复 $n$ 维紧致连通 Kähler 流形，记 $k\le n$ 时的本原 $(p,q)$-上同调空间为 $P^{p,q}(M)\coloneqq P^k(M)\cap H^{p,q}_{\bar{\partial}}(M)$（$p+q=k$）。在 $H^k(M;{\mathbb{C}})$ 上定义双线性型
 >
 > $$
 > Q(\alpha,\beta) \coloneqq (-1)^{k(k-1)/2}\int_M \alpha\wedge\beta\wedge\omega^{n-k}.
@@ -413,7 +413,7 @@ $$
 
 (2) 当 $n=2$ 时，由本原分解 $H^{1,1}(M;{\mathbb{R}}) = {\mathbb{R}}\cdot[\omega]\oplus P^{1,1}(M;{\mathbb{R}})$ 且两子空间关于 $I$ 正交。一方面 $I(\omega,\omega)=\int_M\omega^2=2\operatorname{Vol}(M)>0$；另一方面对任意非零实类 $\alpha\in P^{1,1}(M;{\mathbb{R}})$（$p=q=1,k=2$），(1) 给出 $h(\alpha,\alpha) = i^0(-1)^1\int_M \alpha\wedge\alpha = -I(\alpha,\alpha) > 0$，故 $I$ 在 $P^{1,1}(M;{\mathbb{R}})$ 上严格负定，符号差为 $(1, h^{1,1}-1)$。
 
-(3) 对 $n=2m$，按定理 18.11(2) 将中维上同调分解为 $H^{2m}(M;{\mathbb{C}})=\bigoplus_{r=0}^m\bigoplus_{p+q=2m-2r} L^r P^{p,q}(M)$。由 (1) 计算每个 $L^r P^{p,q}$ 上交截形式 $I$ 的正负惯性号，并结合 Hodge 对称性 $h^{p,q}=h^{q,p}$ 与 Serre 对偶 $h^{p,q}=h^{2m-p,2m-q}$ 消去非中维成对贡献，即得 (18.8)（例如在 $K3$ 曲面上立即验证 $b_2^+=2h^{2,0}+1=3$、$b_2^-=h^{1,1}-1=19$、$\sigma(K3)=1+1+1+1-20=-16$）。 $\blacksquare$
+(3) 对 $n=2m$，按定理 18.11(2) 将中维上同调分解为 $H^{2m}(M;{\mathbb{C}})=\bigoplus_{r=0}^m\bigoplus_{p+q=2m-2r} L^r P^{p,q}(M)$。由 (1)，每个 $L^r P^{p,q}$ 上的 Hermite 型 $I(\alpha,\bar\beta)$ 具有符号 $(-1)^q$。另一方面，$P^{p,q}$ 生成的整条 Lefschetz 链在右端的贡献为 $\sum_{j=0}^{2r}(-1)^{q+j}\dim P^{p,q}=(-1)^q\dim P^{p,q}$。逐链求和，即得 (18.8)（例如在 $K3$ 曲面上立即验证 $b_2^+=2h^{2,0}+1=3$、$b_2^-=h^{1,1}-1=19$、$\sigma(K3)=1+1+1+1-20=-16$）。 $\blacksquare$
 
 与控制内部同调对称性的 Lefschetz 硬定理相伴，**Lefschetz 超平面定理**（Lefschetz hyperplane theorem）揭示了光滑射影超曲面与环境空间在低维同伦与同调上的高度刚性。
 
@@ -446,9 +446,9 @@ $$
 
 设 $V_-\subset T_p U$ 为 $\operatorname{Hess}_{{\mathbb{R}}}(f)_p$ 的极大严格负定子空间（$\dim_{{\mathbb{R}}} V_- = \lambda(p)$）。上式表明 $V_-\cap J(V_-)=\{0\}$（若非零向量 $v\in V_-\cap J(V_-)$，则 $v$ 与 $-Jv$ 同属 $V_-$，导致左端严格为负，矛盾）。因此 $2\lambda(p) = \dim_{{\mathbb{R}}} V_- + \dim_{{\mathbb{R}}} J(V_-) \le \dim_{{\mathbb{R}}} T_p U = 2n$，即 $\lambda(p)\le n$。
 
-取充分大的正则值 $R$，使 $M\setminus\operatorname{int}(U^R)$ 恰同胚于 $Y$ 在 $M$ 中的闭管状邻域 $N(Y)\simeq Y$。在 $U^R$ 上考察反号 Morse 函数 $g \coloneqq -f$：其每个临界点的 Morse 指标变为 $2n - \lambda(p) \ge n$。由第 17 章第二 Morse 基本定理，$M = N(Y)\cup U^R$ 同伦等价于在 $Y$ 上依次附着若干维数 $\ge n$ 的胞腔所得的 CW 复形。由此立即得相对同伦群与相对同调群在低维全部消失：$\pi_k(M,Y)=0$ 与 $H_k(M,Y;{\mathbb{Z}})=0$（$\forall\,k\le n-1$）。代入空间对 $(M,Y)$ 的同伦与同调长正合列即证定理结论。 $\blacksquare$
+由横截性，$Y$ 附近可取局部法坐标 $w$ 使 $Y=\{w=0\}$，而 $1/f$ 形如 $a|w|^2$（$a$ 光滑且严格正）。故 $1/f$ 在法向上有非退化极小值，可取充分大的正则值 $R$，使 $M\setminus\operatorname{int}(U^R)$ 恰同胚于 $Y$ 在 $M$ 中的闭管状邻域 $N(Y)\simeq Y$。在 $U^R$ 上考察反号 Morse 函数 $g \coloneqq -f$：其每个临界点的 Morse 指标变为 $2n - \lambda(p) \ge n$。由第 17 章第二 Morse 基本定理，$M = N(Y)\cup U^R$ 同伦等价于在 $Y$ 上依次附着若干维数 $\ge n$ 的胞腔所得的 CW 复形。由此立即得相对同伦群与相对同调群在低维全部消失：$\pi_k(M,Y)=0$ 与 $H_k(M,Y;{\mathbb{Z}})=0$（$\forall\,k\le n-1$）。代入空间对 $(M,Y)$ 的同伦与同调长正合列即证定理结论。 $\blacksquare$
 
-特别地，任意 $d$ 次光滑射影超曲面 $X_d\subset{\mathbb{CP}}^N$ 经 $d$ 次 Veronese 嵌入 ${\mathbb{CP}}^N\hookrightarrow{\mathbb{CP}}^{\binom{N+d}{d}-1}$ 可实现为线性超平面截面；当 $N\ge 3$（即 $\dim_{\mathbb{C}} X_d = N-1\ge 2$）时，定理 18.13 给出 $\pi_1(X_d)\cong\pi_1({\mathbb{CP}}^N)=0$，严格保证了下节中 $K3$ 曲面与五次 Calabi–Yau 三折的单连通性。这一结论同样推广至下节定义 18.14 中的一般正全纯线丛 $L>0$：若 $Y = s^{-1}(0)$ 为全纯截面 $s\in H^0(M,L)$ 的光滑横截零点集，可直接在 $U=M\setminus Y$ 上取正曲率度规 $h$ 构造内蕴穷竭函数 $f \coloneqq -\ln|s|_h^2$。由 $s$ 在 $U$ 上无零点且全纯立得其复 Levi 型满足 $i\partial\bar{\partial} f = i\Theta_h > 0$；对 $f$ 在紧子水平集上作充分小的 $C^2$ 扰动即可在保持复 Levi 型严格正定的前提下化为 Morse 函数，上述指标界 $\lambda(p)\le n$ 与胞腔附着论证遂原样成立。等价地，借助下节 Kodaira 嵌入定理 18.16 取充分高次幂 $L^{\otimes k}$ 将 $M$ 全纯嵌入射影空间，亦可使 $s^{\otimes k}$ 的零点集 $Y$ 化为超平面截集，从而直接归约至射影情形。
+特别地，任意 $d$ 次光滑射影超曲面 $X_d\subset{\mathbb{CP}}^N$ 经 $d$ 次 Veronese 嵌入 ${\mathbb{CP}}^N\hookrightarrow{\mathbb{CP}}^{\binom{N+d}{d}-1}$ 可实现为线性超平面截面；当 $N\ge 3$（即 $\dim_{\mathbb{C}} X_d = N-1\ge 2$）时，定理 18.13 给出 $\pi_1(X_d)\cong\pi_1({\mathbb{CP}}^N)=0$，严格保证了下节中 $K3$ 曲面与五次 Calabi–Yau 三折的单连通性。这一结论同样推广至下节定义 18.14 中的一般正全纯线丛 $L>0$：若 $Y = s^{-1}(0)$ 为全纯截面 $s\in H^0(M,L)$ 的光滑横截零点集，可直接在 $U=M\setminus Y$ 上取正曲率度规 $h$ 构造内蕴穷竭函数 $f \coloneqq -\ln|s|_h^2$。由 $s$ 在 $U$ 上无零点且全纯立得其复 Levi 型满足 $i\partial\bar{\partial} f = i\Theta_h > 0$；对 $f$ 在紧子水平集上作充分小的 $C^2$ 扰动即可在保持复 Levi 型严格正定的前提下化为 Morse 函数，上述指标界 $\lambda(p)\le n$ 与胞腔附着论证遂原样成立。这里直接使用 $s$ 的横截性至关重要：当 $k>1$ 时，$s^{\otimes k}$ 虽与 $s$ 有相同的零点集，却在 $Y$ 上有重零点。
 
 ## 18.3 Kodaira 消没、射影嵌入与 Calabi–Yau 流形
 
@@ -524,7 +524,7 @@ Kodaira 消没定理建立了复微分几何与代数几何之间的直接联系
 > [!IMPORTANT] 定理 18.16（Kodaira 嵌入定理）
 > 紧致复流形 $M$ 可全纯嵌入某个复射影空间 ${\mathbb{CP}}^N$（从而由 Chow 定理成为光滑射影代数簇），当且仅当 $M$ 上存在正全纯线丛 $L>0$（等价地，存在 Kähler 形式 $\omega$ 使 $[\omega]\in H^2(M;{\mathbb{Z}})$，此类流形称为**Hodge 流形**）。
 
-其必要性已由例 18.8 给出（限制 ${\mathcal{O}}_{{\mathbb{CP}}^N}(1)|_M$ 即得正线丛）；充分性的证明思路如下：对任意两点 $p\neq q$ 作两点吹胀、对任意一点 $p$ 作单点吹胀 $\pi\colon\widetilde{M}\to M$（例外除子记为 $E$），利用 Kodaira 消没定理证得当 $k\gg 1$ 时 $H^1(\widetilde{M},\pi^*L^{\otimes k}\otimes {\mathcal{O}}(-E))=0$（两点情形）与 $H^1(\widetilde{M},\pi^*L^{\otimes k}\otimes {\mathcal{O}}(-2E))=0$（单点情形），并由紧性取一致的 $k$，从而长正合列保证全局全纯截面空间 $H^0(M,L^{\otimes k})$ 的基 $\{\sigma_0,\dots,\sigma_N\}$ 无公共零点、既能分离任意两点，又能分离每点的切向量，故映射 $x\mapsto[\sigma_0(x):\cdots:\sigma_N(x)]\in{\mathbb{CP}}^N$ 是全纯嵌入。
+其必要性已由例 18.8 给出（限制 ${\mathcal{O}}_{{\mathbb{CP}}^N}(1)|_M$ 即得正线丛）；充分性的证明思路如下：对任意两点 $p\neq q$ 作两点吹胀、对任意一点 $p$ 作单点吹胀 $\pi\colon\widetilde{M}\to M$（例外除子记为 $E$），利用 Kodaira 消没定理证得当 $k\gg 1$ 时 $H^1(\widetilde{M},\pi^*L^{\otimes k}\otimes {\mathcal{O}}(-E))=0$（两点情形）与 $H^1(\widetilde{M},\pi^*L^{\otimes k}\otimes {\mathcal{O}}(-2E))=0$（单点情形），由长正合列分别得到分离两点和分离一阶喷射的截面。先用单点情形与紧性取有限覆盖，把各次幂升到公倍数，得到无基点的全纯浸入，它已能分离对角线邻域内的不同点。再对 $M\times M$ 中该邻域的紧补集用两点情形取有限覆盖，再次取公倍数，就得到同时分离点和切向量的截面系。取此时 $H^0(M,L^{\otimes k})$ 的基 $\{\sigma_0,\dots,\sigma_N\}$，故映射 $x\mapsto[\sigma_0(x):\cdots:\sigma_N(x)]\in{\mathbb{CP}}^N$ 是全纯嵌入。
 
 现在转向 Kähler 流形的 Ricci 曲率。由 $\nabla J=0$，Riemann 曲率张量满足 $R(X,Y)JZ = JR(X,Y)Z$，从而 Ricci 张量满足 $\operatorname{Ric}(JX,JY)=\operatorname{Ric}(X,Y)$。定义 **Ricci 形式**为 $\rho(X,Y)\coloneqq\operatorname{Ric}(JX,Y)$。
 
@@ -552,7 +552,7 @@ $$
 > [!IMPORTANT] 定理 18.18（Calabi 猜想与 Yau 定理）
 > 设 $(M^{2n},\omega)$ 为紧致 Kähler 流形，$\rho$ 为其 Ricci 形式。则对任意代表 $2\pi c_1(M)$ 的闭实 $(1,1)$-形式 $\rho_1$，在同调类 $[\omega]$ 中存在**唯一** Kähler 度规，其 Kähler 形式 $\omega_1\in[\omega]$ 的 Ricci 形式恰好等于 $\rho_1$。
 
-**化归为复 Monge–Ampère 方程、唯一性与连续法骨架.** *第一步（化归为复 Monge–Ampère 方程）。*因 $[\rho_1]=[\rho]=2\pi c_1(M)$，由定理 18.10(3) 的全局 $\partial\bar{\partial}$-引理，存在实光滑函数 $F\in C^\infty(M,{\mathbb{R}})$ 使 $\rho_1 = \rho - i\partial\bar{\partial} F$，且通过加常数唯一规范化使 $\int_M e^F\omega^n = \int_M \omega^n$。同调类 $[\omega]$ 中任意 Kähler 形式皆可唯一写为 $\omega_1 = \omega + i\partial\bar{\partial}\varphi > 0$（$\int_M \varphi\,\omega^n = 0$）。由 (18.11)，两度规 Ricci 形式之差为
+**化归为复 Monge–Ampère 方程、唯一性与连续法骨架.** *第一步（化归为复 Monge–Ampère 方程）。*逐个连通分支论证，可设 $M$ 连通。因 $[\rho_1]=[\rho]=2\pi c_1(M)$，由定理 18.10(3) 的全局 $\partial\bar{\partial}$-引理，存在实光滑函数 $F\in C^\infty(M,{\mathbb{R}})$ 使 $\rho_1 = \rho - i\partial\bar{\partial} F$，且通过加常数唯一规范化使 $\int_M e^F\omega^n = \int_M \omega^n$。同调类 $[\omega]$ 中任意 Kähler 形式皆可唯一写为 $\omega_1 = \omega + i\partial\bar{\partial}\varphi > 0$（$\int_M \varphi\,\omega^n = 0$）。由 (18.11)，两度规 Ricci 形式之差为
 
 $$
 \rho_1 - \rho = -i\partial\bar{\partial}\ln\frac{\det(g_{j\bar k}+\partial_j\partial_{\bar k}\varphi)}{\det(g_{j\bar k})}
@@ -594,14 +594,14 @@ $$
   = \Lambda_{\omega_t}(i\partial\bar{\partial} v) = -\Delta_{\bar{\partial},\omega_t} v.
 $$
 
-由椭圆理论，Laplacian 在零均值光滑函数空间上是拓扑同构，由 Banach 隐函数定理即得可解参数集 $I\subset[0,1]$ 是开集。最困难的闭性证明由 Yau 完成：他建立了方程 (18.12) 解的一致 $C^0$ 估计（Moser 迭代）、$C^2$ 估计（构造极大值原理辅助函数）与 $C^{2,\alpha}$ 估计（Calabi 三阶导数估计或 Evans–Krylov 定理），由此用 Arzelà–Ascoli 紧性证明 $I$ 亦闭，从而 $I=[0,1]$，$t=1$ 存在唯一光滑解。 $\blacksquare$
+将方程右端的常数一并作为未知量。由椭圆理论，$-\Delta_{\bar{\partial},\omega_t}$ 从对 $\omega^n$ 零均值的 $C^{2,\alpha}$ 空间同构到对 $\omega_t^n$ 零均值的 $C^{0,\alpha}$ 空间，常数参数恰补足余下一维。故由 Banach 隐函数定理及积分归一化即得可解参数集 $I\subset[0,1]$ 是开集。最困难的闭性证明由 Yau 完成：他建立了方程 (18.12) 解的一致 $C^0$ 估计（Moser 迭代）、$C^2$ 估计（构造极大值原理辅助函数）与 $C^{2,\alpha}$ 估计（Calabi 三阶导数估计或 Evans–Krylov 定理），由此用 Arzelà–Ascoli 紧性证明 $I$ 亦闭，从而 $I=[0,1]$，$t=1$ 存在唯一光滑解。 $\blacksquare$
 
 > [!NOTE] 定义 18.19（Calabi–Yau 流形与 $\mathrm{SU}(n)$ 完整群）
 > 满足第一 Chern 类为零（$c_1(M)=0$，通常要求典范丛平凡 $K_M\cong{\mathcal{O}}_M$ 且基本群有限）的紧致 Kähler 流形称为 **Calabi–Yau 流形**。由定理 18.18（取 $\rho_1=0$），其每个 Kähler 类中存在唯一 **Ricci 平坦 Kähler 度规**（$\operatorname{Ric}=0$）。当 $M$ 单连通时，Ricci 平坦等价于 $K_M$ 的 Chern 联络平坦，等价于存在全局平行的非零全纯体积形式 $\Omega\in\Omega^{n,0}(M)$，等价于 Riemann 完整群归约至特殊酉群 $\operatorname{Hol}(M)\subseteq\mathrm{SU}(n)$。
 
 #### 例 18.20（经典 Calabi–Yau 实例：$K3$ 曲面与五次三折）
 
-设 $X\subset{\mathbb{CP}}^N$ 是由 $d$ 次齐次多项式定义的复 $(N-1)$ 维光滑射影超曲面。由 ${\mathbb{CP}}^N$ 上的 Euler 正合列知 $K_{{\mathbb{CP}}^N}\cong{\mathcal{O}}_{{\mathbb{CP}}^N}(-(N+1))$，而超曲面法丛为 $N_{X/{\mathbb{CP}}^N}\cong{\mathcal{O}}_{{\mathbb{CP}}^N}(d)|_X$。对切丛短正合列 $0\to TX\to T{\mathbb{CP}}^N|_X\to N_{X/{\mathbb{CP}}^N}\to 0$ 取最高次外幂，即得**伴随公式**（adjunction formula）：
+设 $X\subset{\mathbb{CP}}^N$ （$N\ge2$）是由 $d$ 次齐次多项式定义的复 $(N-1)$ 维光滑射影超曲面。由 ${\mathbb{CP}}^N$ 上的 Euler 正合列知 $K_{{\mathbb{CP}}^N}\cong{\mathcal{O}}_{{\mathbb{CP}}^N}(-(N+1))$，而超曲面法丛为 $N_{X/{\mathbb{CP}}^N}\cong{\mathcal{O}}_{{\mathbb{CP}}^N}(d)|_X$。对切丛短正合列 $0\to TX\to T{\mathbb{CP}}^N|_X\to N_{X/{\mathbb{CP}}^N}\to 0$ 取最高次外幂，即得**伴随公式**（adjunction formula）：
 
 $$
 K_X \cong K_{{\mathbb{CP}}^N}|_X \otimes N_{X/{\mathbb{CP}}^N} \cong {\mathcal{O}}_X(d - N - 1),
@@ -616,11 +616,11 @@ $$
 
 ### 18.3.1 Kähler–Einstein 度规、校准几何与复结构形变理论
 
-Yau 定理在 $c_1(M)=0$ 时给出了 Ricci 平坦度规的完备答案；更一般地，询问紧致 Kähler 流形何时容许**Kähler–Einstein 度规**（Kähler–Einstein metric，即 $\operatorname{Ric}(\omega) = \lambda\omega$，$\lambda\in\{-1,0,+1\}$）自然按第一 Chern 类的符号分化为三种截然不同的格局：
+Yau 定理在 $c_1(M)=0$ 时给出了 Ricci 平坦度规的完备答案；更一般地，询问紧致 Kähler 流形何时容许**Kähler–Einstein 度规**（Kähler–Einstein metric，即 $\operatorname{Ric}(\omega) = \lambda\omega$，$\lambda\in\{-1,0,+1\}$）首先要求第一 Chern 类为负、零或正；在这三种情形下，存在性问题分别如下：
 
 1. **负情形 $c_1(M)<0$（$K_M>0$，$\lambda=-1$）**：经 **Aubin–Yau 定理**，方程化归为 $\frac{(\omega+i\partial\bar{\partial}\varphi)^n}{\omega^n} = e^{\varphi+F}$，其中附加的 $+\varphi$ 项直接提供了极大值原理下的 $C^0$ 先验界，故唯一 Kähler–Einstein 度规*恒存在*；
 2. **零情形 $c_1(M)=0$（$\lambda=0$）**：即 Calabi–Yau 流形，由定理 18.18 每个 Kähler 类中存在唯一 Ricci 平坦度规；
-3. **正情形 $c_1(M)>0$（反典范丛 $K_M^{-1}>0$，称 **Fano 流形**，$\lambda=+1$）**：此时存在非平凡几何障碍——Matsushima 定理要求全纯自同构群 $\operatorname{Aut}(M)$ 必须为约化群（直接排除了 ${\mathbb{CP}}^2$ 吹胀 $1$ 点或 $2$ 点后的曲面），而 Futaki 不变量给出全纯向量场上的进一步积分障碍。历经数十年发展，**Yau–Tian–Donaldson 定理**（由 Chen–Donaldson–Sun 与 Tian 独立完成证明）最终确立了微分几何与代数几何之间的精确等价：Fano 流形 $M$ 容许 Kähler–Einstein 度规，当且仅当 $(M, K_M^{-1})$ 在代数几何意义下是 **K-多稳定**（K-polystable）的（即对一切非平凡代数测试构型，广义 Donaldson–Futaki 不变量严格为正，对乘积构型为零）。
+3. **正情形 $c_1(M)>0$（反典范丛 $K_M^{-1}>0$，称 **Fano 流形**，$\lambda=+1$）**：此时存在非平凡几何障碍——Matsushima 定理要求全纯自同构群 $\operatorname{Aut}(M)$ 必须为约化群（直接排除了 ${\mathbb{CP}}^2$ 吹胀 $1$ 点或 $2$ 点后的曲面），而 Futaki 不变量给出全纯向量场上的进一步积分障碍。历经数十年发展，**Yau–Tian–Donaldson 定理**（由 Chen–Donaldson–Sun 与 Tian 独立完成证明）最终确立了微分几何与代数几何之间的精确等价：Fano 流形 $M$ 容许 Kähler–Einstein 度规，当且仅当 $(M, K_M^{-1})$ 在代数几何意义下是 **K-多稳定**（K-polystable）的（即对一切非乘积的正规测试构型，广义 Donaldson–Futaki 不变量严格为正，对乘积构型为零）。
 
 在 Calabi–Yau 与特殊完整群流形内部，平行微分形式通过**校准几何**（calibrated geometry）系统地识别出全局体积极小的子流形。
 
@@ -641,8 +641,8 @@ $$ $\blacksquare$
 校准几何立即覆盖了复几何与特殊完整群中的三类核心对象：
 
 - **Kähler 校准**：在任意 Kähler 流形上，由 Wirtinger 不等式知 $\phi_k \coloneqq \frac{1}{k!}\omega^k$ 是 $2k$-校准形式，其校准子流形恰为复 $k$ 维全纯子流形——故紧 Kähler 流形中的每个紧复子流形在自身同调类中均全局体积极小；
-- **特殊拉格朗日子流形**（special Lagrangian submanifold）：在配以平行全纯体积形式 $\Omega\in\Omega^{n,0}(M)$（正规化使 $\frac{\omega^n}{n!} = (-1)^{n(n-1)/2}(\frac{i}{2})^n\Omega\wedge\bar\Omega$）的 Calabi–Yau $n$-折上，对任意相位 $\theta\in{\mathbb{R}}$，$\operatorname{Re}(e^{i\theta}\Omega)$ 是 $n$-校准形式；其校准子流形 $L^n\subset M$ 恰好等价于同时满足拉格朗日条件 $\omega|_L=0$ 与相位条件 $\operatorname{Im}(e^{i\theta}\Omega)|_L=0$。在 Strominger–Yau–Zaslow（SYZ）几何纲领中，一对镜像 Calabi–Yau 流形正表现为互相对偶的特殊拉格朗日环面纤维化；
-- **超 Kähler 几何**（hyperkähler geometry）：实 $4m$ 维 Riemann 流形若装备三个平行复结构 $I,J,K$ 满足四元数关系 $I^2=J^2=K^2=IJK=-\mathrm{id}$（等价于完整群归约至紧辛群 $\operatorname{Hol}(M)\subseteq\mathrm{Sp}(m)$），则对应三条 Kähler 形式 $(\omega_I,\omega_J,\omega_K)$ 与关于 $I$ 的全纯辛形式 $\Omega_I = \omega_J + i\omega_K$，且流形自动 Ricci 平坦（当 $m=1$ 时 $\mathrm{Sp}(1)=\mathrm{SU}(2)$，故 $K3$ 曲面是紧超 Kähler 四维流形；高维紧致例子包括 $K3$ 上点群的 Hilbert 概形，非紧致典范例子则包括余切丛 $T^*{\mathbb{CP}}^m$ 与第 15 章瞬子模空间）。
+- **特殊拉格朗日子流形**（special Lagrangian submanifold）：在配以平行全纯体积形式 $\Omega\in\Omega^{n,0}(M)$（正规化使 $\frac{\omega^n}{n!} = (-1)^{n(n-1)/2}(\frac{i}{2})^n\Omega\wedge\bar\Omega$）的 Calabi–Yau $n$-折上，对任意相位 $\theta\in{\mathbb{R}}$，$\operatorname{Re}(e^{i\theta}\Omega)$ 是 $n$-校准形式；其校准子流形 $L^n\subset M$ 恰好等价于同时满足拉格朗日条件 $\omega|_L=0$ 与相位条件 $\operatorname{Im}(e^{i\theta}\Omega)|_L=0$，并取使 $\operatorname{Re}(e^{i\theta}\Omega)|_L$ 为正的定向。在 Strominger–Yau–Zaslow（SYZ）几何纲领中，一对镜像 Calabi–Yau 流形正表现为互相对偶的特殊拉格朗日环面纤维化；
+- **超 Kähler 几何**（hyperkähler geometry）：实 $4m$ 维 Riemann 流形若装备三个与度规相容的平行复结构 $I,J,K$ 满足四元数关系 $I^2=J^2=K^2=IJK=-\mathrm{id}$（等价于完整群归约至紧辛群 $\operatorname{Hol}(M)\subseteq\mathrm{Sp}(m)$），则对应三条 Kähler 形式 $(\omega_I,\omega_J,\omega_K)$ 与关于 $I$ 的全纯辛形式 $\Omega_I = \omega_J + i\omega_K$，且流形自动 Ricci 平坦（当 $m=1$ 时 $\mathrm{Sp}(1)=\mathrm{SU}(2)$，故 $K3$ 曲面是紧超 Kähler 四维流形；高维紧致例子包括 $K3$ 上点群的 Hilbert 概形，非紧致典范例子则包括余切丛 $T^*{\mathbb{CP}}^m$ 与${\mathbb{R}}^4$ 上带标架的瞬子模空间）。
 
 最后，固定光滑紧流形 $X$ 后，其上全体复结构构成怎样的模空间？这一问题由 **Kodaira–Spencer 形变理论**（Kodaira–Spencer deformation theory）系统刻画。设 $\pi\colon\mathcal{X}\to B$ 是以 $(B,0)$ 为底空间的紧致复流形光滑全纯族，中心纤维 $X = \pi^{-1}(0)$。局部上可将邻近纤维 $X_t$ 视为固定光滑流形 $X$ 上由向量值 $(0,1)$-形式（**Beltrami 微分**）$\phi(t)\in\Omega^{0,1}(X, T^{1,0}X)$（$\phi(0)=0$）扭转后的反全纯切丛 $T^{0,1}_{X_t} = \{v + \phi(t)v \mid v\in T^{0,1}X\}$。由 Newlander–Nirenberg 定理 18.3，该殆复结构可积当且仅当 $\phi(t)$ 满足 **Maurer–Cartan 可积方程**：
 
@@ -656,11 +656,11 @@ $$
 > 设 $X$ 为紧致复流形，$T_X$ 为其全纯切丛。
 >
 > 1. **Kodaira–Nirenberg–Spencer 定理**：若障碍空间 $H^2(X, T_X) = 0$，则 $X$ 的复结构形变无障碍，存在以 $0\in H^1(X,T_X)$ 某开邻域为底空间的光滑完备形变族（例如亏格 $g\ge 2$ 的紧 Riemann 曲面 $\Sigma_g$ 自动有 $H^2=0$，其复形变维数 $h^1(\Sigma_g,T_{\Sigma_g}) = 3g-3$ 与第 13 章实 Teichmüller 维数 $6g-6$ 精确一致）。
-> 2. **Bogomolov–Tian–Todorov 定理**：若 $X$ 是紧致 Calabi–Yau 流形（$K_X\cong{\mathcal{O}}_X$），即使 $H^2(X,T_X)\neq 0$，其 Maurer–Cartan 方程的高阶障碍仍借 $\partial\bar{\partial}$-引理全部消去，从而复结构形变恒无障碍，局部模空间光滑且复维数等于 $h^1(X, T_X) = h^{n-1,1}(X)$（例如 $K3$ 曲面为 $h^{1,1}=20$，五次 Calabi–Yau 三折为 $h^{2,1}=101$）。
+> 2. **Bogomolov–Tian–Todorov 定理**：若 $X$ 是紧致 Calabi–Yau 流形（$K_X\cong{\mathcal{O}}_X$），即使 $H^2(X,T_X)\neq 0$，其 Maurer–Cartan 方程的高阶障碍仍借 $\partial\bar{\partial}$-引理全部消去，从而复结构形变恒无障碍，半普适形变的基空间光滑且复维数等于 $h^1(X, T_X) = h^{n-1,1}(X)$（例如 $K3$ 曲面为 $h^{1,1}=20$，五次 Calabi–Yau 三折为 $h^{2,1}=101$）。
 
 > [!NOTE] Kähler 几何的跨领域枢纽：从表示论到弦论紧致化
 > Kähler 几何构成现代数学五大分支的天然枢纽：
-> (1) **Riemann 与完整群几何**：$\nabla J=0$ 将完整群从 $\mathrm{SO}(2n)$ 压入 $\mathrm{U}(n)$，而 Calabi–Yau 的 Ricci 平坦条件进一步将其压入 $\mathrm{SU}(n)$（与第 15–16 章规范场结构群归约呼应）；
+> (1) **Riemann 与完整群几何**：$\nabla J=0$ 将完整群从 $\mathrm{SO}(2n)$ 压入 $\mathrm{U}(n)$，而 Calabi–Yau 的 Ricci 平坦条件进一步将限制完整群压入 $\mathrm{SU}(n)$（与第 15–16 章规范场结构群归约呼应）；
 > (2) **辛几何**：闭非退化 $(1,1)$-形式 $\omega$ 同时给出第 8 章意义下的辛结构，而 ${\mathfrak{sl}}_2$ 硬 Lefschetz 性质在一般非 Kähler 辛流形上可能失效；
 > (3) **偏微分方程**：Kodaira 消没基于线性椭圆 Bochner 恒等式，而 Calabi–Yau 度规的存在性归结为完全非线性复 Monge–Ampère 方程（无闭式初等表达式，却能由 Yau 理论严格保证存在唯一）；
 > (4) **代数几何与镜像对称**：Kodaira 嵌入定理刻画了何时紧 Kähler 流形为射影代数簇；而五次三折的 Hodge 数 $(h^{1,1},h^{2,1})=(1,101)$ 与其镜像族的 $(101,1)$ 互换（$\chi\mapsto -\chi$），成为超弦理论紧致化与镜像对称猜想的原点。
@@ -755,7 +755,7 @@ print(f'int_CP2 omega_FS^2={i_cp2:.12f}')
 5. **18.5** **[挑战]**  （$K3$ 曲面与五次三折的示性类及射影性）
   (1) 利用全 Chern 类 $c(T{\mathbb{CP}}^N)=(1+H)^{N+1}$ 与超曲面法丛 $c(N_{X/{\mathbb{CP}}^N})=1+dH$，对 $X_4\subset{\mathbb{CP}}^3$（$K3$ 曲面，$d=4$）与 $X_5\subset{\mathbb{CP}}^4$（五次 Calabi–Yau 三折，$d=5$），分别计算全部 Chern 类 $c_k(TX)$ 及拓扑 Euler 示性数 $\chi(X)=\int_X c_{\dim_{\mathbb{C}} X}(TX)$（提示：$\int_{X_d} H^{N-1}=d$）。
   (2) 证明任何复维数 $n\ge 3$ 的严格 Calabi–Yau 流形（完整群等于 $\mathrm{SU}(n)$）均满足 $h^{2,0}(M)=0$，从而由 Kodaira 嵌入定理必为射影代数流形（提示：考察 $\mathrm{SU}(n)$ 在 $\Lambda^{2,0}{\mathbb{C}}^n$ 上有无非零不动点，并在 $H^2(M;{\mathbb{R}})=H^{1,1}(M,{\mathbb{R}})$ 中用有理类逼近 $[\omega]$）。
-6. **18.6** **[编程]**  （二维复 Monge–Ampère 方程的谱 Newton 求解）考虑复二维环面 ${\mathbb{C}}^2/({\mathbb{Z}}+i{\mathbb{Z}})^2$ 上仅依赖于实坐标 $(x_1,x_2)\in({\mathbb{R}}/{\mathbb{Z}})^2$ 的 $T^2$-不变 Kähler 势 $\varphi(x_1,x_2)$。此时复 Monge–Ampère 方程 (18.12) 约化为二维周期区域上的完全非线性方程
+6. **18.6** **[编程]**  （二维复 Monge–Ampère 方程的谱 Newton 求解）考虑复二维环面 ${\mathbb{C}}^2/({\mathbb{Z}}+i{\mathbb{Z}})^2$ 上仅依赖于实坐标 $(x_1,x_2)\in({\mathbb{R}}/{\mathbb{Z}})^2$ 的 $T^2$-不变 Kähler 势函数（相对于标准平坦度规的势差） $\varphi(x_1,x_2)$。此时复 Monge–Ampère 方程 (18.12) 约化为二维周期区域上的完全非线性方程
   
 $$
 \det\!\Bigl(I_2 + \frac{1}{2}\operatorname{Hess}_x(\varphi)\Bigr) = e^{F(x_1,x_2)},

@@ -380,7 +380,7 @@ Killing 型有以下性质：(a) 若 $\fa$ 是理想，则 $\fa^\perp=\{x\mid K(
 \end{proposition}
 
 \begin{proof}
-  乘积等于 $4(\alpha,\beta)^2/((\alpha,\alpha)(\beta,\beta))=4\cos^2\theta$，是 $[0,4)$ 中的整数（$=4$ 意味着平行）。两因子同号，乘积 $\le3$ 时其一为 $\pm1$，比值 $\langle\alpha,\beta^\vee\rangle/\langle\beta,\alpha^\vee\rangle=(\alpha,\alpha)/(\beta,\beta)$ 给出长度比。若 $(\alpha,\beta)>0$，不妨 $\langle\alpha,\beta^\vee\rangle=1$，则 $s_\beta\alpha=\alpha-\beta\in\Phi$；另一情形 $s_\alpha\beta=\beta-\alpha\in\Phi$。以 $-\beta$ 代 $\beta$ 得后一断言。
+  乘积等于 $4(\alpha,\beta)^2/((\alpha,\alpha)(\beta,\beta))=4\cos^2\theta$，是 $[0,4)$ 中的整数（$=4$ 意味着平行）。乘积为零时两根正交。乘积非零时，两因子同号且至少一个为 $\pm1$，比值 $\langle\alpha,\beta^\vee\rangle/\langle\beta,\alpha^\vee\rangle=(\alpha,\alpha)/(\beta,\beta)$ 给出长度比。若 $(\alpha,\beta)>0$，不妨 $\langle\alpha,\beta^\vee\rangle=1$，则 $s_\beta\alpha=\alpha-\beta\in\Phi$；另一情形 $s_\alpha\beta=\beta-\alpha\in\Phi$。以 $-\beta$ 代 $\beta$ 得后一断言。
 \end{proof}
 
 \begin{lemma}[根串]\label{lem:ch14-root-string}
@@ -495,11 +495,11 @@ $G_2$ & \tikz[baseline=-0.6ex,x=3mm,y=3mm]{\draw (0,0)--(1,0) (0,0.18)--(1,0.18)
 \end{proof}
 
 \begin{theorem}[一般 Coxeter 群与有限 Coxeter 群]\label{thm:ch14-coxeter-general}
-  (1) 对任意 Coxeter 系，$W\to\GL(V)$ 是单射，且交换条件成立：若 $\ell(ws)<\ell(w)$，$w=s_1\cdots s_k$，则存在 $i$ 使 $ws=s_1\cdots\widehat{s_i}\cdots s_k$。(2) 反之，由对合元集 $S$ 生成且满足交换条件的群 $(W,S)$ 是 Coxeter 系，$m(s,t)$ 为 $st$ 的阶。(3) 特别地，根系的 Weyl 群关于单反射是 Coxeter 系，$m_{ij}=2,3,4,6$ 分别对应 $a_{ij}a_{ji}=0,1,2,3$。(4) $W$ 有限当且仅当 $B$ 正定；不可约有限 Coxeter 群恰为 $A_n,B_n,D_n,E_6,E_7,E_8,F_4,H_3,H_4,I_2(m)$（$m\ge5$；$G_2$ 的 Weyl 群即 $I_2(6)$），其中 $|H_3|=120$，$|H_4|=14\,400$，$|I_2(m)|=2m$。
+  (1) 对任意 Coxeter 系，$W\to\GL(V)$ 是单射，且交换条件成立：若 $\ell(ws)<\ell(w)$，$w=s_1\cdots s_k$，则存在 $i$ 使 $ws=s_1\cdots\widehat{s_i}\cdots s_k$。(2) 反之，设群 $W$ 由对合元集 $S$ 生成，且存在同态 $\varepsilon\colon W\to\{\pm1\}$ 将每个 $s\in S$ 送到 $-1$。若交换条件成立，则 $(W,S)$ 是 Coxeter 系，$m(s,t)$ 为 $st$ 的阶。(3) 特别地，根系的 Weyl 群关于单反射是 Coxeter 系，$m_{ij}=2,3,4,6$ 分别对应 $a_{ij}a_{ji}=0,1,2,3$。(4) $W$ 有限当且仅当 $B$ 正定；不可约有限 Coxeter 群恰为 $A_n,B_n,D_n,E_6,E_7,E_8,F_4,H_3,H_4,I_2(m)$（$m\ge5$；$G_2$ 的 Weyl 群即 $I_2(6)$），其中 $|H_3|=120$，$|H_4|=14\,400$，$|I_2(m)|=2m$。
 \end{theorem}
 
 \begin{proof}[证明要点]
-  (1) 在 $V$ 中令 $\Phi_W=\{we_s\}$，对长度归纳证明每个 $we_s$ 的坐标全非负或全非正，且 $\ell(ws)>\ell(w)$ 当且仅当 $we_s$ 为正（归纳中化归到秩 $2$ 子群 $\langle s,t\rangle$ 的二面体计算），然后逐字重复定理~\ref{thm:ch14-exchange} 的论证。(2) 由交换条件可证任意两个既约表达式可经辫关系 $sts\cdots=tst\cdots$（各 $m(s,t)$ 个因子）互相转化，从而 $W$ 中的一切关系由 $s^2=1$ 与辫关系推出。(3) 由 (2) 与定理~\ref{thm:ch14-exchange}(2)，夹角 $\pi-\pi/m_{ij}$ 由命题~\ref{prop:ch14-rank-two} 读出。(4) $W$ 有限时可平均出 $W$-不变的正定内积，与 $B$ 比较得正定；反之 $B$ 正定时 $W$ 落在紧群 $\Orth(V,B)$ 中，再用几何表示的基本区域论证 $W$ 离散，从而有限。分类与定理~\ref{thm:ch14-dynkin} 的容许组论证相同，只是边权取 $4\cos^2(\pi/m)$，允许 $m=5$。
+  (1) 在 $V$ 中令 $\Phi_W=\{we_s\}$，对长度归纳证明每个 $we_s$ 的坐标全非负或全非正，且 $\ell(ws)>\ell(w)$ 当且仅当 $we_s$ 为正（归纳中化归到秩 $2$ 子群 $\langle s,t\rangle$ 的二面体计算），然后逐字重复定理~\ref{thm:ch14-exchange} 的论证。(2) 因 $\varepsilon(w)=(-1)^{\ell(w)}$，右乘一个生成元必使长度增减 $1$。由交换条件可证任意两个既约表达式可经辫关系 $sts\cdots=tst\cdots$（各 $m(s,t)$ 个因子）互相转化，从而 $W$ 中的一切关系由 $s^2=1$ 与辫关系推出。(3) 由 (2) 与定理~\ref{thm:ch14-exchange}(2)，夹角 $\pi-\pi/m_{ij}$ 由命题~\ref{prop:ch14-rank-two} 读出。(4) $W$ 有限时可平均出 $W$-不变的正定内积，与 $B$ 比较得正定；反之 $B$ 正定时 $W$ 落在紧群 $\Orth(V,B)$ 中，再用几何表示的基本区域论证 $W$ 离散，从而有限。分类与定理~\ref{thm:ch14-dynkin} 的容许组论证相同，只是边权取 $4\cos^2(\pi/m)$，允许 $m=5$。
 \end{proof}
 
 \begin{pitfall}[Coxeter 图、Dynkin 图与晶体学限制]
@@ -582,7 +582,7 @@ $G_2$ & \tikz[baseline=-0.6ex,x=3mm,y=3mm]{\draw (0,0)--(1,0) (0,0.18)--(1,0.18)
 
 \subsection{根串算法与 SymPy 实现}\label{subsec:ch14-code-roots}
 
-对正根 $\beta=\sum_jk_j\alpha_j$，$\langle\beta,\alpha_i^\vee\rangle=\sum_jk_ja_{ji}$ 只依赖 Cartan 矩阵。按高度逐层生成：已知高度 $\le h$ 的全部正根后，对每个高度 $h$ 的 $\beta$ 与 $i$，数出 $r=\max\{k\mid\beta-k\alpha_i\in\Phi\}$，由引理~\ref{lem:ch14-root-string} 得 $q=r-\langle\beta,\alpha_i^\vee\rangle$，当 $q>0$ 时 $\beta+\alpha_i\in\Phi^+$；定理~\ref{thm:ch14-simple-roots}(5) 保证每个高度 $h+1$ 的正根都这样得到。对 Weyl 群，用\textbf{基本权}（fundamental weight）$\omega_j$（$\langle\omega_j,\alpha_i^\vee\rangle=\delta_{ij}$）作坐标：$\lambda=\sum c_j\omega_j$ 时 $c_j=\langle\lambda,\alpha_j^\vee\rangle$，而 $\alpha_i=\sum_ja_{ij}\omega_j$，故 $s_i$ 把 $c$ 变为 $c-c_i\cdot(a_{i1},\dots,a_{ir})$。由定理~\ref{thm:ch14-exchange}(5)，$\omega_r$ 的稳定子群由 $s_1,\dots,s_{r-1}$ 生成，它是删去第 $r$ 个顶点后的 Dynkin 图的 Weyl 群，于是 $|W|=|W\omega_r|\cdot|W(\Gamma\setminus\{r\})|$；而 $\sum_j\omega_j$ 的稳定子群平凡，其轨道长即 $|W|$，可作独立核对。
+对正根 $\beta=\sum_jk_j\alpha_j$，$\langle\beta,\alpha_i^\vee\rangle=\sum_jk_ja_{ji}$ 只依赖 Cartan 矩阵。按高度逐层生成：已知高度 $\le h$ 的全部正根后，对每个高度 $h$ 的 $\beta$ 与满足 $\alpha_i\ne\beta$ 的 $i$，数出 $r=\max\{k\mid\beta-k\alpha_i\in\Phi\}$，由引理~\ref{lem:ch14-root-string} 得 $q=r-\langle\beta,\alpha_i^\vee\rangle$，当 $q>0$ 时 $\beta+\alpha_i\in\Phi^+$；定理~\ref{thm:ch14-simple-roots}(5) 保证每个高度 $h+1$ 的正根都这样得到。对 Weyl 群，用\textbf{基本权}（fundamental weight）$\omega_j$（$\langle\omega_j,\alpha_i^\vee\rangle=\delta_{ij}$）作坐标：$\lambda=\sum c_j\omega_j$ 时 $c_j=\langle\lambda,\alpha_j^\vee\rangle$，而 $\alpha_i=\sum_ja_{ij}\omega_j$，故 $s_i$ 把 $c$ 变为 $c-c_i\cdot(a_{i1},\dots,a_{ir})$。由定理~\ref{thm:ch14-exchange}(5)，$\omega_r$ 的稳定子群由 $s_1,\dots,s_{r-1}$ 生成，它是删去第 $r$ 个顶点后的 Dynkin 图的 Weyl 群，于是 $|W|=|W\omega_r|\cdot|W(\Gamma\setminus\{r\})|$；而 $\sum_j\omega_j$ 的稳定子群平凡，其轨道长即 $|W|$，可作独立核对。
 
 \begin{codemirror}[Python / SymPy：由 Cartan 矩阵生成正根并计算 Weyl 群阶]
   脚本采用本章约定 $a_{ij}=\langle\alpha_i,\alpha_j^\vee\rangle$ 与通行的顶点编号（$B_2$ 中 $\alpha_1$ 长，$G_2$ 中 $\alpha_1$ 短，$D_4$ 中心为 $2$，$E_8$ 为链 $1$--$3$--$4$--$5$--$6$--$7$--$8$ 并在 $4$ 处接 $2$），输出行列式、正根数、最高根系数、Weyl 群阶，并对秩不超过 $4$ 的情形用正则权轨道核对。

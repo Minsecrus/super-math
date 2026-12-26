@@ -90,13 +90,13 @@
 > 2. 设 $L/K$ 是代数扩张，$\Omega$ 代数闭，$\sigma : K \to \Omega$ 为域同态，则 $\sigma$ 可延拓为 $L \to \Omega$。
 > 3. $K$ 的任意两个代数闭包之间存在 $K$-同构（一般不唯一）。
 
-**证明要点.** (1) 令 $\mathcal P$ 为 $K[x]$ 中非常数首一多项式的集合，$A = K[X_f : f \in \mathcal P]$ 为以 $\mathcal P$ 为指标的多元多项式环，$I$ 为由全体 $f(X_f)$ 生成的理想。若 $1 \in I$，则 $1 = \sum_{i=1}^r g_i f_i(X_{f_i})$ 只涉及有限个 $f_i$；由定理 7.11(1) 取一个使每个 $f_i$ 都有根 $\alpha_i$ 的有限扩张，令 $X_{f_i} \mapsto \alpha_i$、其余变元 $\mapsto 0$，得 $1 = 0$，矛盾。故 $I$ 含于某个极大理想 ${\mathfrak{m}}$（Zorn 引理，第 4.1 节）。$E_1 = A/{\mathfrak{m}}$ 是由 $K$ 上的代数元生成的域，由命题 7.5(4) 在 $K$ 上代数，且每个 $f \in \mathcal P$ 在 $E_1$ 中有根。对 $E_1$ 重复这一构造得 $E_2$，依此得到链 $E_1 \subseteq E_2 \subseteq \cdots$。并集 $E$ 是 $K$ 的代数扩张；$E[x]$ 中任一多项式的系数落在某个 $E_m$ 中，从而在 $E_{m+1}$ 中有根，故 $E$ 代数闭。
+**证明要点.** (1) 令 $\mathcal P$ 为 $K[x]$ 中非常数首一多项式的集合，$A = K[X_f : f \in \mathcal P]$ 为以 $\mathcal P$ 为指标的多元多项式环，$I$ 为由全体 $f(X_f)$ 生成的理想。若 $1 \in I$，则 $1 = \sum_{i=1}^r g_i f_i(X_{f_i})$ 只涉及有限个 $f_i$；由定理 7.11(1) 取一个使每个 $f_i$ 都有根 $\alpha_i$ 的有限扩张，令 $X_{f_i} \mapsto \alpha_i$、其余变元 $\mapsto 0$，得 $1 = 0$，矛盾。故 $I$ 含于某个极大理想 ${\mathfrak{m}}$（Zorn 引理，第 4.1 节）。$E_1 = A/{\mathfrak{m}}$ 是由 $K$ 上的代数元生成的域，由命题 7.5(4) 在 $K$ 上代数，且每个 $f \in \mathcal P$ 在 $E_1$ 中有根。对 $E_1$ 重复这一构造得 $E_2$，依此得到链 $E_1 \subseteq E_2 \subseteq \cdots$。并集 $E$ 是 $K$ 的代数扩张；$E[x]$ 中任一非常数多项式的系数落在某个 $E_m$ 中，从而在 $E_{m+1}$ 中有根，故 $E$ 代数闭。
 
   (2) 考虑二元组 $(M, \tau)$，其中 $K \subseteq M \subseteq L$，$\tau : M \to \Omega$ 延拓 $\sigma$，按“域包含且映射延拓”定义偏序。链的并给出上界，由 Zorn 引理有极大元 $(M, \tau)$。若有 $\alpha \in L \setminus M$，则 $\alpha$ 在 $M$ 上代数，对 $m_{\alpha,M}$ 的系数作用 $\tau$ 所得的多项式 $\tau m_{\alpha,M}$ 在代数闭域 $\Omega$ 中有根，由命题 7.8 可把 $\tau$ 延拓到 $M(\alpha)$，与极大性矛盾。故 $M = L$。
 
   (3) 设 $\Omega, \Omega'$ 都是 $K$ 的代数闭包，由 (2) 有 $K$-同态 $\tau : \Omega' \to \Omega$。$\tau(\Omega')$ 代数闭，而 $\Omega$ 在 $\tau(\Omega')$ 上代数，故 $\Omega = \tau(\Omega')$。 $\blacksquare$
 
-由命题 7.14，代数闭域 $\Omega$ 中 $K$ 的代数闭包（命题 7.5(4) 意义下）就是 $K$ 的一个代数闭包；例如 ${\overline{\mathbb{Q}}}$ 可取为 ${\mathbb{C}}$ 中全体代数数。有限域的代数闭包 $\overline{{\mathbb{F}}}_p$ 将在第 7.3 节具体描述；${\mathbb{C}}$ 是 ${\mathbb{R}}$ 的代数闭包，这是第 8.3 节实闭域理论（$K$ 实闭当且仅当 $K(\sqrt{-1})$ 代数闭）的特例。
+由命题 7.14，代数闭域 $\Omega$ 中 $K$ 的代数闭包（命题 7.5(4) 意义下）就是 $K$ 的一个代数闭包；例如 ${\overline{\mathbb{Q}}}$ 可取为 ${\mathbb{C}}$ 中全体代数数。有限域的代数闭包 $\overline{{\mathbb{F}}}_p$ 将在第 7.3 节具体描述；${\mathbb{C}}$ 是 ${\mathbb{R}}$ 的代数闭包，这是第 8.3 节实闭域理论（$K$ 实闭当且仅当 $-1$ 在 $K$ 中不是平方且 $K(\sqrt{-1})$ 代数闭）的特例。
 
 ### 7.1.3 超越基、交换引理与超越次数
 

@@ -191,7 +191,7 @@
   \max_{y\in\R^m} \left(-\frac{1}{2}\|y\|_2^2 - b^T y\right)
   \quad \text{s.t.}\quad \|A^T y\|_\infty \le \lambda.
 \]
-对任意迭代点 $x$ 及其残差 $r \coloneqq Ax - b$，只需按 $y \coloneqq r / \max(1, \|A^T r\|_\infty/\lambda)$ 缩放即得严格对偶可行点，从而实时计算原始-对偶间隙 $P(x)-D(y)$ 作为无偏停机证书。另一方面，由定理~\ref{thm:ch11-moreau-identity}(2)，$\prox_{\tau\lambda\|\cdot\|_1}(x) = x - \Proj_{[-\tau\lambda,\tau\lambda]^n}(x)$ 恰为逐分量\term{软阈值算子} $\mathcal{S}_{\tau\lambda}(x)_i = \operatorname{sign}(x_i)\max(|x_i|-\tau\lambda, 0)$。
+对任意迭代点 $x$ 及其残差 $r \coloneqq Ax - b$，只需按 $y \coloneqq r / \max(1, \|A^T r\|_\infty/\lambda)$ 缩放即得对偶可行点（可能落在边界上），从而实时计算原始-对偶间隙 $P(x)-D(y)$ 作为目标值误差的上界。另一方面，由定理~\ref{thm:ch11-moreau-identity}(2)，$\prox_{\tau\lambda\|\cdot\|_1}(x) = x - \Proj_{[-\tau\lambda,\tau\lambda]^n}(x)$ 恰为逐分量\term{软阈值算子} $\mathcal{S}_{\tau\lambda}(x)_i = \operatorname{sign}(x_i)\max(|x_i|-\tau\lambda, 0)$。
 \end{example}
 
 % ----------------------------------------------------------------------------
@@ -210,7 +210,7 @@
   \bar{c}_N \coloneqq c_N - A_N^T y,
   \quad y \coloneqq A_B^{-T} c_B.
 \]
-向量 $\bar{c}_N$ 称为非基变量的\term{约化成本}（reduced cost）。当 $\bar{c}_N\ge 0$ 时，任何 $x_N\ge 0$ 皆不降目标，同时 $y=A_B^{-T}c_B$ 自动满足对偶约束 $A^T y \le c$ 且 $b^T y = c_B^T x_B = c^T x$，直接提供强对偶证书；反之若某 $\bar{c}_j < 0$，则令 $x_j$ 沿方向 $d_B = -A_B^{-1}a_j$ 递增并按最小比值 $\min_{i:d_{B,i}<0}(-x_{B,i}/d_{B,i})$ 选离基变量完成换基（退化时按最小下标选入/离基的 Bland 规则保证有限步终止、永不循环）。
+向量 $\bar{c}_N$ 称为非基变量的\term{约化成本}（reduced cost）。对当前基本可行解，当 $\bar{c}_N\ge 0$ 时，任何 $x_N\ge 0$ 皆不降目标，同时 $y=A_B^{-T}c_B$ 自动满足对偶约束 $A^T y \le c$ 且 $b^T y = c_B^T x_B = c^T x$，直接提供强对偶证书；反之若某 $\bar{c}_j < 0$，则沿方向 $d_B = -A_B^{-1}a_j$ 调整基变量并令 $x_j$ 增大。若 $d_B\ge0$，可行射线上的目标趋于 $-\infty$；否则按最小比值 $\min_{i:d_{B,i}<0}(-x_{B,i}/d_{B,i})$ 选离基变量完成换基（退化时按最小下标选入/离基的 Bland 规则保证有限步终止、永不循环）。
 \end{definition}
 
 \begin{example}[单纯形终表的原始-对偶双读与右端灵敏度分析]\label{ex:ch11-simplex-tableau}
@@ -320,7 +320,7 @@
     &\qquad\quad\text{s.t.}\quad
     \sum_{i=1}^{m}(A_i^T u_i + c_i w_i) + F^T \nu = f,\;\; \|u_i\|_2 \le w_i\ (\forall i).
   \end{align*}
-  当存在严格可行点（$\|A_i\tilde{x}+b_i\|_2 < c_i^T\tilde{x}+d_i$ 且 $F\tilde{x}=g$）时强对偶成立。进一步，障碍函数 $\phi(u,t) = -\log(t^2 - \|u\|_2^2)$ 是参数恒为 $\nu=2$（与锥维数 $k$ 无关）的自协调障碍，故内点法复杂度仅按锥个数 $m$ 的平方根 $O(\sqrt{m}\log(1/\varepsilon))$ 增长，远快于转化为 SDP 求解。
+  当存在严格可行点（$\|A_i\tilde{x}+b_i\|_2 < c_i^T\tilde{x}+d_i$ 且 $F\tilde{x}=g$）且原始最优值有限时强对偶成立。进一步，障碍函数 $\phi(u,t) = -\log(t^2 - \|u\|_2^2)$ 是参数恒为 $\nu=2$（与锥维数 $k$ 无关）的自协调障碍，故从中心邻域出发的短步内点法迭代次数按锥个数 $m$ 的平方根 $O(\sqrt{m}\log(1/\varepsilon))$ 增长，单步运算量仍取决于维数与矩阵结构。
   \item \textbf{典型建模范例}：(a) \textbf{二次约束二次规划（QCQP）}：借助旋转二阶锥等价式 $\|u\|_2^2 \le st \iff \|(2u,\, s-t)\|_2 \le s+t$（$s,t\ge 0$），所有凸二次约束与双曲约束均化为标准 SOCP；(b) \textbf{椭球鲁棒线性规划}：要求线性不等式 $(a + P\delta)^T x \le b$ 对一切椭球不确定扰动 $\|\delta\|_2 \le 1$ 成立，等价于精确二阶锥约束 $a^T x + \|P^T x\|_2 \le b$（详见第~13 章鲁棒优化）；(c) \textbf{组 Lasso 与均值--方差投资组合}：带有分组欧氏范数惩罚 $\sum_g \lambda_g \|x_g\|_2$ 或风险标准差约束 $\sqrt{x^T \Sigma x} \le \sigma_{\max}$ 的优化问题均直接归入 SOCP。
 \end{enumerate}
 \end{proposition}
@@ -342,7 +342,7 @@
   \text{(D)}\quad &\max_{y\in\R^m,\, S\in\mathbb{S}^n}\; b^T y
   \quad\text{s.t.}\quad \mathcal{A}^*(y) + S = C,\;\; S\succeq 0.
 \end{align*}
-由 $\mathbb{S}^n_+$ 自对偶性，任意原始-对偶可行对 $(X,y,S)$ 满足 $\langle C,X\rangle - b^T y = \langle S, X\rangle \ge 0$；当存在 $X\succ 0$ 或 $S\succ 0$（锥形 Slater 条件）时强对偶成立，且最优解满足矩阵互补松弛 $XS = 0$。
+由 $\mathbb{S}^n_+$ 自对偶性，任意原始-对偶可行对 $(X,y,S)$ 满足 $\langle C,X\rangle - b^T y = \langle S, X\rangle \ge 0$。若原始问题严格可行（有可行 $X\succ 0$）且最优值有限，则强对偶成立且对偶最优值可达；交换两侧亦然。零间隙的可行对满足矩阵互补松弛 $XS=0$。
 \end{definition}
 
 \begin{example}[最大割（Max-Cut）SDP 松弛与 Goemans--Williamson 舍入]\label{ex:ch11-maxcut-gw}
@@ -363,9 +363,9 @@
 设 $p\in\R[x_1,\dots,x_n]$ 为次数不超过 $2d$ 的多元实多项式，$v_d(x)$ 为次数不超过 $d$ 的全体单项式列向量（维数 $N=\binom{n+d}{d}$）。则：
 \begin{enumerate}
   \item $p$ 可表示为有限个实多项式平方和 $p(x)=\sum_k q_k(x)^2$（称为 SOS 多项式），当且仅当存在半正定 Gram 矩阵 $Q\in\mathbb{S}^N_+$ 使 $p(x)\equiv v_d(x)^T Q v_d(x)$。展开比对各单项式系数，判定 SOS 归结为一个可行性 SDP。
-  \item 考察紧半代数集 $K=\{x\in\R^n : g_1(x)\ge 0,\dots,g_m(x)\ge 0\}$ 上的全局极小化 $p^*=\inf_{x\in K} p(x)$。若其二次模 $\mathcal{M}(g)\coloneqq\{\sigma_0+\sum_{i=1}^m\sigma_i g_i : \sigma_i\text{ 为 SOS}\}$ 满足\term{阿基米德条件}（存在 $R>0$ 使 $R-\|x\|_2^2\in\mathcal{M}(g)$），定义第 $r$ 阶 \term{Lasserre 下界}
+  \item 考察非空紧半代数集 $K=\{x\in\R^n : g_1(x)\ge 0,\dots,g_m(x)\ge 0\}$ 上的全局极小化 $p^*=\inf_{x\in K} p(x)$。若其二次模 $\mathcal{M}(g)\coloneqq\{\sigma_0+\sum_{i=1}^m\sigma_i g_i : \sigma_i\text{ 为 SOS}\}$ 满足\term{阿基米德条件}（存在 $R>0$ 使 $R-\|x\|_2^2\in\mathcal{M}(g)$），令 $g_0\equiv 1$，定义第 $r$ 阶 \term{Lasserre 下界}
   \[
-    \gamma_r \coloneqq \sup\left\{\gamma\in\R : p - \gamma = \sigma_0 + \sum_{i=1}^m \sigma_i g_i,\;\deg(\sigma_i g_i)\le 2r\right\},
+    \gamma_r \coloneqq \sup\left\{\gamma\in\R : p - \gamma = \sum_{i=0}^m \sigma_i g_i,\;\sigma_i\text{ 为 SOS},\;\deg(\sigma_i g_i)\le 2r\ (0\le i\le m)\right\},
   \]
   则每个 $\gamma_r$ 可由单个 SDP 计算，且由 Putinar 正性定理（Positivstellensatz）单调收敛于真值：$\gamma_r\uparrow p^*$（$r\to\infty$）。
 \end{enumerate}
@@ -388,7 +388,7 @@
 \begin{equation}\label{eq:ch11-self-conc}
   |g'''(0)| \le 2\bigl(g''(0)\bigr)^{3/2},
 \end{equation}
-称 $\phi$ 为\term{自协调函数}（self-concordant）；若进一步存在参数 $\nu>0$ 使
+称 $\phi$ 为\term{自协调函数}（self-concordant）；若进一步有 $\Hess\phi(x)\succ 0$ 且存在参数 $\nu>0$ 使
 \[
   \langle \grad\phi(x),\, [\Hess\phi(x)]^{-1}\grad\phi(x)\rangle \le \nu,
   \qquad \forall x\in\Omega,
@@ -432,17 +432,24 @@
      + \theta\sup_{\|v\|_x\le 1}\langle\grad\phi(x), v\rangle \\
   &\le (1+\theta)\lambda_t(x) + \theta\sqrt{\nu}.
 \end{align*}
-当 $\lambda_t(x)\le\frac{1}{4}$ 且取 $\theta=\frac{1}{15\sqrt{\nu}}$（$\nu\ge 1$）时，$\lambda_{t^+}(x)\le\frac{16}{15}\cdot\frac{1}{4}+\frac{1}{15}=\frac{1}{3}$，再由自协调二次收缩界得 $\lambda_{t^+}(x^+)\le\bigl(\frac{1/3}{1-1/3}\bigr)^2=\frac{1}{4}$，从而归纳维持在中心邻域内（结合 (1) 与邻域内 $\|x_K-x^*(t_K)\|_{x^*(t_K)}\le\frac{1}{2}$ 知 $c^T x_K - p^* \le 2\nu/t_K$）。经过 $K$ 次放大后 $t_K = t_0(1+\theta)^K$，欲使 $2\nu/t_K\le\varepsilon$，取对数并利用 $\log(1+u)\ge u/2$（$u\in(0,1]$）即得 $K = O(\sqrt{\nu}\log(\nu/(t_0\varepsilon)))$。
+先在等式约束的仿射空间内验证收缩。记 $H_x$ 为限制后的 Hessian，$h$ 为 Newton 步，$\lambda=\|h\|_x<1$。自协调函数的局部 Hessian 比较给出 $(1-s\lambda)^2H_x\preceq H_{x+sh}\preceq(1-s\lambda)^{-2}H_x$（$0\le s\le1$）。由于 $\grad F_t(x)+H_x h=0$，积分余项给出
+\[
+  \|\grad F_t(x+h)\|_{x,*}
+  \le \lambda\int_0^1\bigl((1-s\lambda)^{-2}-1\bigr)\,\dd s
+  =\frac{\lambda^2}{1-\lambda},
+\]
+其中 $\|\cdot\|_{x,*}$ 为局部对偶范数。再由 Hessian 下界转为 $x+h$ 处的对偶范数，即得 $\lambda_t(x+h)\le(\lambda/(1-\lambda))^2$。
+当 $\lambda_t(x)\le\frac{1}{4}$ 且取 $\theta=\frac{1}{15\sqrt{\nu}}$（$\nu\ge 1$）时，$\lambda_{t^+}(x)\le\frac{16}{15}\cdot\frac{1}{4}+\frac{1}{15}=\frac{1}{3}$，再由自协调二次收缩界得 $\lambda_{t^+}(x^+)\le\bigl(\frac{1/3}{1-1/3}\bigr)^2=\frac{1}{4}$，从而归纳维持在中心邻域内。事实上，沿 $d=x^*(t)-x$ 积分自协调下界 $\|d\|_{x+sd}\ge\|d\|_x/(1+s\|d\|_x)$ 得 $\lambda_t(x)\ge\|d\|_x/(1+\|d\|_x)$（$d\ne0$ 时用 $-\langle\grad F_t(x),d\rangle=\int_0^1\|d\|_{x+sd}^2\,\dd s$）。于是 $\|d\|_x\le1/3$，$\|d\|_{x^*(t)}\le1/2$。由中心点平稳性及障碍梯度界，$t c^T(x-x^*(t))\le\sqrt{\nu}/2$，结合 (1) 得 $c^T x-p^*\le 2\nu/t$。经过 $K$ 次放大后 $t_K = t_0(1+\theta)^K$，欲使 $2\nu/t_K\le\varepsilon$，取对数并利用 $\log(1+u)\ge u/2$（$u\in(0,1]$）即得 $K = O(\sqrt{\nu}\log(\nu/(t_0\varepsilon)))$。
 \end{proof}
 
 \begin{remark}[实用原始-对偶路径跟踪与正规方程消元]\label{rem:ch11-pd-ipm}
-理论短步法为维持严格中心邻域每步仅微增 $t$（系数 $1+O(1/\sqrt{\nu})$），而现代大规模 LP/SDP 求解器均采用\term{原始-对偶路径跟踪}（primal-dual path-following）框架：将原始可行性 $Ax=b$、对偶可行性 $A^T y + s = c$ 与扰动互补条件 $x\circ s = \mu_t\mathbf{1}$（$\mu_t = \sigma \frac{x^T s}{n}$，居中参数 $\sigma\in(0,1)$）联立为非线性系统，每步求解线性化 Newton 方程
+理论短步法为维持严格中心邻域每步仅微增 $t$（系数 $1+O(1/\sqrt{\nu})$），而许多大规模 LP/SDP 求解器采用\term{原始-对偶路径跟踪}（primal-dual path-following）框架。以标准形 LP 为例，将原始可行性 $Ax=b$、对偶可行性 $A^T y + s = c$ 与扰动互补条件 $x\circ s = \mu_t\mathbf{1}$（$\mu_t = \sigma \frac{x^T s}{n}$，居中参数 $\sigma\in(0,1)$）联立为非线性系统，每步求解线性化 Newton 方程
 \[
   A\Delta x = r_p,\qquad
   A^T\Delta y + \Delta s = r_d,\qquad
   s\circ\Delta x + x\circ\Delta s = \mu_t\mathbf{1} - x\circ s,
 \]
-并沿严格保持 $x>0, s>0$ 的最大比例步长前进。消去 $\Delta x,\Delta s$ 化归为对称正定正规方程 $(A D A^T)\Delta y = r_p + A\bigl((x\circ r_d - r_c)/s\bigr)$（其中 $D=\diag(x/s)$，$r_c=\mu_t\mathbf{1}-x\circ s$）。实用中仅需 $10$--$40$ 步即可将对偶间隙与可行残差同步压至机器精度，迭代次数几乎不随维数 $n$ 增长。
+并沿严格保持 $x>0, s>0$ 的最大比例步长前进。消去 $\Delta x,\Delta s$ 在 $A$ 满行秩时化归为对称正定正规方程 $(A D A^T)\Delta y = r_p + A\bigl((x\circ r_d - r_c)/s\bigr)$（其中 $D=\diag(x/s)$，$r_c=\mu_t\mathbf{1}-x\circ s$）。许多问题只需数十步，但迭代次数和最终精度也受条件数等因素影响。
 \end{remark}
 
 当决策变量叠加离散整性要求 $x\in\Z^n$ 时，便进入混合整数线性规划（MILP）领域：一般而言 MILP 是 NP-难的（卷九第~11 章），但当约束矩阵具有特殊组合结构时，其线性规划松弛自动给出整数最优解。
@@ -451,7 +458,7 @@
 \begin{enumerate}
   \item \textbf{全幺模矩阵}（TUM）：若整数矩阵 $A\in\Z^{m\times n}$ 的每一个方子矩阵行列式均属于 $\{-1, 0, +1\}$（特别地，其全部元素只能取 $0,\pm 1$），称 $A$ 是\term{全幺模}的。
   \item \textbf{分支定界}（Branch-and-Bound）：对 MILP $\min\{c^T x : Ax\le b, x\in\Z^n\}$，先求解 LP 松弛得下界 $z_{\mathrm{LP}}$ 与解 $x^*$；若某分量 $x_j^*\notin\Z$，则将可行域无损劈裂为两个子问题 $x_j\le\lfloor x_j^*\rfloor$ 与 $x_j\ge\lceil x_j^*\rceil$ 递归搜索，并用当前最优整数解上界 $z_{\mathrm{inc}}$ 剪除一切满足 $z_{\mathrm{LP}}\ge z_{\mathrm{inc}}$ 的子树。
-  \item \textbf{Gomory 分数割}：在纯整数 LP 松弛的最优单纯形表中，若某基变量行 $x_i + \sum_{j\in N} a_{ij} x_j = b_i$ 的右端 $b_i\notin\Z$，记小数部分 $\{u\}\coloneqq u-\lfloor u\rfloor\in[0,1)$。因可行整数解满足 $x_i + \sum_{j\in N}\lfloor a_{ij}\rfloor x_j \le b_i$ 且左端为整数，故必 $\le \lfloor b_i\rfloor$；与原等式相减即得\term{Gomory 割}
+  \item \textbf{Gomory 分数割}：在变量非负的纯整数规划的 LP 松弛的最优单纯形表中，若某基变量行 $x_i + \sum_{j\in N} a_{ij} x_j = b_i$ 的右端 $b_i\notin\Z$，记小数部分 $\{u\}\coloneqq u-\lfloor u\rfloor\in[0,1)$。因可行整数解满足 $x_i + \sum_{j\in N}\lfloor a_{ij}\rfloor x_j \le b_i$ 且左端为整数，故必 $\le \lfloor b_i\rfloor$；与原等式相减即得\term{Gomory 割}
   \begin{equation}\label{eq:ch11-gomory-cut}
     \sum_{j\in N} \{a_{ij}\}\, x_j \ge \{b_i\}.
   \end{equation}
@@ -466,7 +473,7 @@
 \end{theorem}
 
 \begin{proof}
-（$\Rightarrow$）设 $A$ 全幺模，$b\in\Z^m$。引入松弛向量 $s=b-Ax\ge 0$，将 $P(b)$ 化为标准形 $[A, I_m]\binom{x}{s}=b,\ x\ge 0, s\ge 0$。对 $[A, I_m]$ 的任意方子阵按单位阵块各列展开行列式，其值（至多差符号）等于 $A$ 的某个更小方子阵的行列式（或为 $1$），故 $[A,I_m]$ 亦全幺模。对 $P(b)$ 的任一顶点，其对应的 $m\times m$ 可逆基矩阵 $B$ 满足 $\det B\in\{+1,-1\}$。由 Cramer 法则与伴随矩阵公式，$B^{-1} = (\det B)^{-1}\operatorname{adj}(B)\in\Z^{m\times m}$。因此基本变量向量 $B^{-1}b\in\Z^m$，而非基变量为 $0$，故该顶点必为整数向量。
+（$\Rightarrow$）设 $A$ 全幺模，$b\in\Z^m$。引入松弛向量 $s=b-Ax\ge 0$，将 $P(b)$ 化为标准形 $[A, I_m]\binom{x}{s}=b,\ x\ge 0, s\ge 0$。对 $[A, I_m]$ 的任意方子阵按单位阵块各列展开行列式，若有全零列则值为零，否则其值（至多差符号）等于 $A$ 的某个更小方子阵的行列式（或为 $1$），故 $[A,I_m]$ 亦全幺模。对 $P(b)$ 的任一顶点，其对应的 $m\times m$ 可逆基矩阵 $B$ 满足 $\det B\in\{+1,-1\}$。由 Cramer 法则与伴随矩阵公式，$B^{-1} = (\det B)^{-1}\operatorname{adj}(B)\in\Z^{m\times m}$。因此基本变量向量 $B^{-1}b\in\Z^m$，而非基变量为 $0$，故该顶点必为整数向量。
 
 （$\Leftarrow$）假设对所有 $b\in\Z^m$，$P(b)$ 的每个顶点均为整数向量。任取 $A$ 的一个 $k\times k$ 非奇异方子阵 $M$，欲证 $|\det M|=1$，只需证明 $M^{-1}\in\Z^{k\times k}$（即对每个标准基向量 $e_j\in\Z^k$ 均有 $M^{-1}e_j\in\Z^k$，因为整数矩阵 $M, M^{-1}$ 满足 $\det(M)\det(M^{-1})=1$ 必有 $\det M\in\{\pm 1\}$）。
 
@@ -510,7 +517,7 @@
       \eta \ge (u^p)^T(b - A y), & \forall p\in\mathcal{P}\quad\text{（最优割）}.
     \end{cases}
   \end{equation}
-  \textbf{Benders 迭代}只维护当前已生成割子集求解松弛主问题得 $(\hat{y},\hat{\eta})$（提供下界），再固定 $\hat{y}$ 解对偶子问题：若对偶无界则沿极射线 $r^s$ 加一条可行割切去不可行 $\hat{y}$；若对偶取得最优顶点 $u^p$ 且 $(u^p)^T(b-A\hat{y}) > \hat{\eta}$ 则加一条最优割（并更新上界 $c^T\hat{y} + (u^p)^T(b-A\hat{y})$）；否则最优解已证毕。
+  \textbf{Benders 迭代}须先使松弛主问题有有限下界（例如 $Y$ 有限时先加入一条最优割）。每次求解当前主问题，若不可行则原问题不可行，否则得 $(\hat{y},\hat{\eta})$（提供下界），再固定 $\hat{y}$ 解对偶子问题：若对偶无界则沿极射线 $r^s$ 加一条可行割切去不可行 $\hat{y}$；若对偶取得最优顶点 $u^p$ 且 $(u^p)^T(b-A\hat{y}) > \hat{\eta}$ 则加一条最优割（并更新上界 $c^T\hat{y} + (u^p)^T(b-A\hat{y})$）；否则最优解已证毕。
   \item \textbf{Dantzig--Wolfe 分解与列生成（按凸包生成隐式变量）}：考虑分块角形大规模规划 $\min \sum_{k=1}^K c_k^T x_k$，满足少量全局耦合约束 $\sum_{k=1}^K A_k x_k = b$（$b\in\R^m$）以及 $K$ 个独立有界子块多面体 $x_k \in \mathcal{P}_k$。将每个子块表示为顶点凸组合 $x_k = \sum_{j} \lambda_{k,j} v_{k,j}$（$\lambda_{k,j}\ge 0,\ \sum_j \lambda_{k,j} = 1$），重写为含海量变量 $\lambda_{k,j}$ 的主问题。在\textbf{受限主问题（RMP）}中仅保留极少活跃列求解 LP，读出耦合约束对偶乘子 $\pi\in\R^m$ 与各块凸性约束对偶乘子 $\mu_k\in\R$；随后独立求解各块\textbf{定价子问题}（pricing subproblem）：
   \begin{equation}\label{eq:ch11-colgen-pricing}
     \bar{c}_k^* \coloneqq \min_{v\in\mathcal{P}_k}\; (c_k - A_k^T \pi)^T v - \mu_k,
@@ -521,7 +528,7 @@
 \end{proposition}
 
 \begin{proof}
-(1) 固定 $y\in Y$，在 $P_D\neq\emptyset$ 下（若 $P_D=\emptyset$，原问题或不可行或在任意可行 $y$ 处无界），由强对偶与 Farkas 引理，子问题 $\{x\ge 0 : Bx \ge b-Ay\}$ 可行当且仅当对偶问题有上界，即对一切极射线 $r^s\in\mathcal{R}$ 满足 $(r^s)^T(b-Ay)\le 0$；此时线性规划对偶最优值在有限顶点集 $\mathcal{P}$ 上达到，即 $\min_{x\ge 0, Bx\ge b-Ay} d^T x = \max_{p\in\mathcal{P}} (u^p)^T(b-Ay)$。引入辅助变量 $\eta$ 刻画上确界即证原问题与 \eqref{eq:ch11-benders-master} 精确等价；因 $|\mathcal{P}|+|\mathcal{R}|$ 有限且每步至少排除一个新顶点或射线，Benders 分解必在有限步内终止。
+(1) 固定 $y\in Y$，在 $P_D\neq\emptyset$ 下（若 $P_D=\emptyset$，原问题或不可行或在任意可行 $y$ 处无界），由强对偶与 Farkas 引理，子问题 $\{x\ge 0 : Bx \ge b-Ay\}$ 可行当且仅当对偶问题有上界，即对一切极射线 $r^s\in\mathcal{R}$ 满足 $(r^s)^T(b-Ay)\le 0$；此时线性规划对偶最优值在有限顶点集 $\mathcal{P}$ 上达到，即 $\min_{x\ge 0, Bx\ge b-Ay} d^T x = \max_{p\in\mathcal{P}} (u^p)^T(b-Ay)$。引入辅助变量 $\eta$ 刻画上确界即证原问题与 \eqref{eq:ch11-benders-master} 精确等价；在各轮主问题均有最优解或可判不可行的前提下，因 $|\mathcal{P}|+|\mathcal{R}|$ 有限且每步至少添加一条尚未使用的顶点割或射线割，Benders 分解必在有限步内终止。
 
 (2) 对变量 $\lambda_{k,j}$ 对应的第 $j$ 列，其目标成本为 $c_k^T v_{k,j}$、耦合约束列向量为 $A_k v_{k,j}$、凸性约束系数为 $1$，故由定义~\ref{def:ch11-simplex-lp} 其约化成本恰为 $c_k^T v_{k,j} - \pi^T (A_k v_{k,j}) - \mu_k = (c_k - A_k^T\pi)^T v_{k,j} - \mu_k$。因线性函数在有界多面体 $\mathcal{P}_k$ 上的极小值必在顶点处取得，条件 $\bar{c}_k^* \ge 0$（$\forall k$）充要保证全空间所有列的约化成本非负，从而证明 RMP 最优解已达全局最优。在数学结构上，Dantzig--Wolfe 列生成与 Benders 割平面互为精确的线性规划对偶。
 \end{proof}
@@ -536,10 +543,10 @@
     \toprule
     问题类型 & 可行域/锥 & 强对偶/整性条件 & 主流算法 \\
     \midrule
-    LP & $\R^n_+$ 多面体 & 可行即强对偶 & 单纯形 / 内点法 $O(\sqrt{n}\log\frac{1}{\varepsilon})$ \\
+    LP & $\R^n_+$ 多面体 & 可行且最优值有限 & 单纯形 / 内点法 $O(\sqrt{n}\log\frac{1}{\varepsilon})$ \\
     SDP & $\mathbb{S}^n_+$ 半正定锥 & 锥形 Slater 条件 & 对数行列式内点法 \\
-    SOS & Gram 阵 SDP & Putinar 阿基米德 & Lasserre 递增 SDP 层次 \\
-    MILP & 多面体 $\cap\Z^n$ & TUM（无间隙） & 分支定界 + Gomory 割 \\
+    SOS & Gram 阵 SDP & 阿基米德条件保证极限收敛 & Lasserre 递增 SDP 层次 \\
+    MILP & 多面体 $\cap\Z^n$ & TUM 及整数右端 & 分支定界 + Gomory 割 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -550,7 +557,7 @@
 
 工业建模环境中，\texttt{CVXPY} 等凸优化建模语言可将规范凸问题自动编译并派发至底层锥求解器；本节完全依靠纯 Python（NumPy / SciPy）从零实现两套核心算法并输出量化诊断：
 \begin{enumerate}
-  \item \textbf{标准形 LP 原始-对偶路径跟踪内点法}：在随机生成的可行有界 LP（$m=8, n=20$）上构造 Newton KKT 系统并执行阻尼中心路径迭代，追踪原始残差、对偶残差与对偶间隙 $x^T s = n\mu$ 降至 $10^{-11}$ 量级，与 \texttt{scipy.optimize.linprog} 交叉校验；
+  \item \textbf{标准形 LP 原始-对偶路径跟踪内点法}：在随机生成的可行且目标有下界的 LP（$m=8, n=20$）上构造 Newton KKT 系统并执行阻尼中心路径迭代，追踪原始残差、对偶残差与互补量 $x^T s = n\mu$ 降至 $10^{-11}$ 量级，与 \texttt{scipy.optimize.linprog} 交叉校验；
   \item \textbf{Petersen 图 Max-Cut SDP 对数行列式内点求解与 Goemans--Williamson 舍入}：对 $10$ 顶点 $15$ 边 Petersen 图，沿对偶对数行列式障碍 $\psi_\mu(\nu)=\mathbf{1}^T\nu-\mu\log\det(\diag(\nu)-\frac{1}{4}L)$ 精确执行 Newton 路径跟踪（梯度 $\mathbf{1}-\mu\diag(S^{-1})$，Hessian $\mu(S^{-1}\circ S^{-1})$），再以随机超平面舍入 $400$ 次并与 $2^{10}$ 全枚举真值对比。
 \end{enumerate}
 
@@ -580,7 +587,7 @@ for it in range(1, 25):
         print(f"LP it={it:2d} gap={gap:.2e} "
               f"rp={np.linalg.norm(rp):.1e} "
               f"rd={np.linalg.norm(rd):.1e}")
-    if gap < 1e-11 and np.linalg.norm(rp) < 1e-10:
+    if gap < 1e-11 and max(np.linalg.norm(rp), np.linalg.norm(rd)) < 1e-10:
         break
     mu_t = 0.15 * gap / n
     rc = mu_t - x * s
@@ -678,13 +685,13 @@ LP done it=19 diff=1.58e-12
 SDP=12.5000 dual=12.5000 gap=1.0e-05
 Exact=12 GW_best=12 GW_mean=11.00 ratio=0.8798
 \end{verbatim}
-实验结果从两个维度精确印证了本章理论：(1) 原始-对偶内点法仅经 $19$ 步便将 $20$ 维 LP 的原始残差压至 $5.1\times 10^{-14}$、对偶残差压至 $2.2\times 10^{-15}$、对偶间隙压至 $10^{-11}$ 以下，与 \texttt{linprog} 参考最优值相差仅 $1.58\times 10^{-12}$；(2) Petersen 图的精确最大割为 $12$，对偶对数行列式障碍 Newton 法无需外置 SDP 库即精确求得半定松弛上界 $12.5000$（原始-对偶间隙精确等于 $n\mu=1.0\times 10^{-5}$、对角约束误差 $<10^{-8}$），且 $400$ 次 Goemans--Williamson 随机超平面舍入平均割值达 $11.00$（近似比 $0.8798$，紧贴理论最坏下界 $\alpha_{\mathrm{GW}}\approx 0.8786$，因 Petersen 图最优 SDP 嵌入相邻边夹角 $\arccos(-2/3)$ 恰靠近最坏临界角），并在样本中直接命中精确整割 $12$。
+实验结果从两个维度精确印证了本章理论：(1) 原始-对偶内点法在第 $19$ 次检查时， $20$ 维 LP 的原始残差为 $3.4\times 10^{-14}$、对偶残差为 $2.8\times 10^{-15}$、对偶间隙压至 $10^{-11}$ 以下，与 \texttt{linprog} 参考最优值相差仅 $1.58\times 10^{-12}$；(2) Petersen 图的精确最大割为 $12$，对偶对数行列式障碍 Newton 法无需外置 SDP 库得到半定松弛上界 $12.5000$（原始-对偶间隙约为 $n\mu=1.0\times 10^{-5}$、对角约束误差 $<10^{-8}$），且 $400$ 次 Goemans--Williamson 随机超平面舍入平均割值达 $11.00$（与 SDP 值之比 $0.8798$，紧贴理论最坏下界 $\alpha_{\mathrm{GW}}\approx 0.8786$，因 Petersen 图最优 SDP 嵌入相邻边夹角 $\arccos(-2/3)$ 恰靠近最坏临界角），并在样本中直接命中精确整割 $12$。
 
 \begin{masterbox}[多维视角与跨卷贯通：对合对偶、实代数几何与离散精确性]
 本章建立的“支撑—对偶—松弛—割平面”谱系在全书中占据承上启下的枢纽位置：
 \begin{enumerate}
-  \item \textbf{范畴与分析接口}：Fenchel 共轭 $f\mapsto f^*$ 是有序函数格上的逆变 Galois 伴随（卷一第~6 章），而 Fenchel--Moreau 定理 $f^{**}=f$ 刻画了正常闭凸函数作为该伴随闭包不动点的精确地位。
-  \item \textbf{代数与组合接口}：命题~\ref{prop:ch11-sos-lasserre} 的 SOS/Lasserre 层次把卷四第~8 章实闭域上的非负多项式判定转化为半定规划；定理~\ref{thm:ch11-hoffman-kruskal} 的全幺模整性直接解释了卷九第~7 章网络流与二分图匹配中为何 LP 松弛零间隙且自动产出整数解。
+  \item \textbf{范畴与分析接口}：Fenchel 共轭 $f\mapsto f^*$ 是有序函数格上的逆变 Galois 伴随（卷一第~6 章），而 Fenchel--Moreau 定理 $f^{**}=f$ 刻画了正常闭凸函数作为该伴随所给下包络运算的不动点的精确地位。
+  \item \textbf{代数与组合接口}：命题~\ref{prop:ch11-sos-lasserre} 的 SOS/Lasserre 层次把平方和证书的搜索转化为半定规划，一般多元非负多项式未必为平方和；定理~\ref{thm:ch11-hoffman-kruskal} 的全幺模整性直接解释了卷九第~7 章整数容量和供给的网络流与二分图匹配为何有整数最优顶点。
   \item \textbf{后续优化与随机接口}：本节的近端算子 $\prox_{\tau f}$ 与 Moreau 包络将是第~12 章近端梯度（ISTA/FISTA）与 ADMM 算子分裂的核心原语；Slater 强对偶思想亦将在第~16 章升级为无穷维最优传输的 Kantorovich 对偶定理。
 \end{enumerate}
 \end{masterbox}

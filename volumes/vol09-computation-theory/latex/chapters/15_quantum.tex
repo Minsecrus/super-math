@@ -21,7 +21,7 @@
 \begin{definition}[量子比特、密度矩阵、约化态与 Kraus 信道]\label{def:ch16-states}\idxtarget{idx:ch16-pure-state}\idxtarget{idx:ch16-mixed-state}\idxtarget{idx:ch16-reduced-state}\idxtarget{idx:ch16-quantum-channel}
 \begin{enumerate}
   \item \textbf{纯态与量子比特}：单个量子比特的\term{纯态}是 $\C^2$ 中的单位向量 $\ket{\psi}=\alpha\ket{0}+\beta\ket{1}$（$|\alpha|^2+|\beta|^2=1$，相差全局相位 $e^{i\phi}$ 的向量等价）；$n$ 量子比特复合系统由张量积空间 $\mathcal{H}=(\C^2)^{\otimes n}\cong\C^{2^n}$ 承载，封闭演化由酉算子 $U$（$U^\dagger U=I$）给出。（注：本章采用物理 Dirac bra-ket 约定，复内积 $\braket{\phi}{\psi}$ 对第一变元共轭线性、对第二变元线性，与卷三第~12 章 Hilbert 空间约定一致，而与第~5 章第二变元共轭线性约定互换槽位。）
-  \item \textbf{密度矩阵与混态}：一般量子态（\term{混态}）由 $\mathcal{H}$ 上半正定、迹为 $1$ 的 Hermitian 算子 $\rho$（$\rho\succeq 0,\ \Tr(\rho)=1$）描述。若系综以概率 $p_k$ 处于纯态 $\ket{\psi_k}$，则 $\rho=\sum_k p_k\ket{\psi_k}\bra{\psi_k}$。$\rho$ 为纯态当且仅当 $\Tr(\rho^2)=1$（等价于 $\mathrm{rank}(\rho)=1$）。
+  \item \textbf{密度矩阵与混态}：一般量子态由 $\mathcal{H}$ 上半正定、迹为 $1$ 的 Hermitian 算子 $\rho$（$\rho\succeq 0,\ \Tr(\rho)=1$）描述。若系综以概率 $p_k$ 处于纯态 $\ket{\psi_k}$，则 $\rho=\sum_k p_k\ket{\psi_k}\bra{\psi_k}$。$\rho$ 为纯态当且仅当 $\Tr(\rho^2)=1$（等价于 $\mathrm{rank}(\rho)=1$），否则称为\term{混态}。
   \item \textbf{测量与偏迹}：广义测量由满足 $\sum_k M_k^\dagger M_k=I$ 的测量算子族 $\{M_k\}$ 定义，结果 $k$ 的概率为 $p_k=\Tr(M_k\rho M_k^\dagger)=\Tr(E_k\rho)$，其中半正定算子族 $E_k\coloneqq M_k^\dagger M_k\succeq 0$ 满足 $\sum_k E_k=I$，称为\term{正算子值测度}（POVM；投影测量为其特例，满足 $P_k^2=P_k=P_k^\dagger$，$p_k=\Tr(\rho P_k)$）。对二分系统 $\mathcal{H}_A\otimes\mathcal{H}_B$ 上的联合态 $\rho_{AB}$，子系统 $A$ 的\term{约化态}定义为\term{偏迹} $\rho_A\coloneqq\Tr_B(\rho_{AB})$，其唯一确定一切局域可观测量期望 $\Tr((O_A\otimes I_B)\rho_{AB})=\Tr(O_A\rho_A)$。
   \item \textbf{量子信道}（CPTP 映射）：开放量子系统的物理演化由完全正定保迹映射 $\mathcal{E}$ 描述，等价于存在\term{Kraus 表示}
   \[
@@ -85,7 +85,7 @@
 \begin{equation}\label{eq:ch16-holevo}
   I(X:Y) \le \chi(\{p_x,\rho_x\}) \le \log_2 d,
 \end{equation}
-其中 $d=\dim\mathcal{H}$ 为载体维度。特别地，$n$ 个量子比特（$d=2^n$）单次传递至多可提取 $n$ 比特经典信息。
+其中 $d=\dim\mathcal{H}$ 为载体维度。特别地，在无预共享纠缠的情形，$n$ 个量子比特（$d=2^n$）单次传递至多可提取 $n$ 比特经典信息。
 \end{theorem}
 
 \begin{proof}
@@ -103,7 +103,7 @@
 \end{proof}
 
 \begin{example}[Werner 含噪纠缠态的 CHSH 退相干阈值]\label{ex:ch16-werner}
-将 Bell 态混入比例 $1-v$ 的白噪声，得双比特\term{Werner 态} $\rho_v \coloneqq v\ket{\Phi^+}\bra{\Phi^+} + (1-v)\frac{I_4}{4}$（$v\in[0,1]$）。由于 Pauli 算子张量积均无迹（$\Tr(A_x\otimes B_y)=0$），白噪声项对 CHSH 关联期望贡献为 $0$，于是 $\Tr(\rho_v\mathcal{B}) = 2\sqrt{2}\,v$，对应量子胜率为 $\frac{1}{2}+\frac{v}{2\sqrt{2}}$。超越经典界 $\tfrac34$ 的精确可见度阈值为 $v > \frac{1}{\sqrt{2}}\approx 0.7071$。
+将 Bell 态混入比例 $1-v$ 的白噪声，得双比特\term{Werner 态} $\rho_v \coloneqq v\ket{\Phi^+}\bra{\Phi^+} + (1-v)\frac{I_4}{4}$（$v\in[0,1]$）。对上述达到量子界的测量，由于各局域算子均无迹（$\Tr(A_x\otimes B_y)=0$），白噪声项对 CHSH 关联期望贡献为 $0$，于是 $\Tr(\rho_v\mathcal{B}) = 2\sqrt{2}\,v$，对应量子胜率为 $\frac{1}{2}+\frac{v}{2\sqrt{2}}$。超越经典界 $\tfrac34$ 的精确可见度阈值为 $v > \frac{1}{\sqrt{2}}\approx 0.7071$。
 \end{example}
 
 纠缠不仅是检验非局域性的理论工具，更是量子通信协议的核心消耗资源。在卷一第~12 章匕首紧闭范畴的图形推导之上，下面给出量子隐形传态与超密编码的 Hilbert 空间显式协议，随后建立量子信源压缩、量子信道容量与量子密钥分发的信息论边界。
@@ -135,7 +135,7 @@
 
 \begin{theorem}[Schumacher 量子压缩与量子信道容量（HSW / LSD 定理）]\label{thm:ch16-schumacher-capacity}\idxtarget{idx:ch16-schumacher-hsw-lsd}
 \begin{enumerate}
-  \item \textbf{Schumacher 量子无损压缩定理}：设无记忆量子信源以概率 $p_x$ 独立输出纯态 $\ket{\psi_x}$，平均密度矩阵为 $\rho\coloneqq\sum_x p_x\ket{\psi_x}\bra{\psi_x}$。对任意压缩率 $R > S(\rho)$，存在将 $n$ 份信源态压缩至 $\lfloor Rn\rfloor$ 量子比特的编码/译码信道族使平均态保真度随 $n\to\infty$ 趋于 $1$；反之若 $R < S(\rho)$，任何压缩方案的平均保真度必趋于 $0$。
+  \item \textbf{Schumacher 量子无损压缩定理}：设无记忆量子信源以概率 $p_x$ 独立输出纯态 $\ket{\psi_x}$，平均密度矩阵为 $\rho\coloneqq\sum_x p_x\ket{\psi_x}\bra{\psi_x}$。对任意压缩率 $R > S(\rho)$，存在将 $n$ 份信源态压缩至 $\lfloor Rn\rfloor$ 量子比特的编码/译码信道族使各输入纯态与相应译码态的平均保真度随 $n\to\infty$ 趋于 $1$；反之若 $R < S(\rho)$，任何压缩方案的平均保真度必趋于 $0$。
   \item \textbf{HSW 经典容量定理}：对量子信道 $\mathcal{E}:\mathcal{L}(\mathcal{H}_A)\to\mathcal{L}(\mathcal{H}_B)$，定义单次 Holevo 容量 $\chi(\mathcal{E})\coloneqq\max_{\{p_x,\rho_x\}}\chi\bigl(\{p_x,\mathcal{E}(\rho_x)\}\bigr)$。则经由 $\mathcal{E}$ 可靠传输经典信息的经典容量（允许跨次纠缠输入态）为正则化极限
   \[
     C(\mathcal{E}) = \lim_{n\to\infty}\frac{1}{n}\,\chi(\mathcal{E}^{\otimes n})
@@ -157,7 +157,14 @@
 \[
   \mathcal{T}_\varepsilon^{(n)} \coloneqq \operatorname{span}\Bigl\{\ket{e_{i^n}} : 2^{-n(S(\rho)+\varepsilon)} \le \lambda_{i^n} \le 2^{-n(S(\rho)-\varepsilon)}\Bigr\},
 \]
-记其正交投影为 $\Pi_\varepsilon$。由弱大数定律，当 $n\to\infty$ 时有 $\Tr(\Pi_\varepsilon\rho^{\otimes n})\ge 1-\delta_n\to 1$，且维数满足 $\dim\mathcal{T}_\varepsilon^{(n)}=\Tr(\Pi_\varepsilon)\le 2^{n(S(\rho)+\varepsilon)}$。当 $R > S(\rho)$ 时取 $\varepsilon < R-S(\rho)$，编码器对输入态 $\ket{\psi_{x^n}}$ 执行二元投影测量 $\{\Pi_\varepsilon, I-\Pi_\varepsilon\}$：若落入典型子空间则通过等距映射压缩进 $\lfloor Rn\rfloor$ 量子比特，否则输出固定哑态 $\ket{0}^{\otimes \lfloor Rn\rfloor}$。直接由平均保真度界算得 $\bar{F}_n \ge \sum_{x^n} p_{x^n}\bra{\psi_{x^n}}\Pi_\varepsilon\ket{\psi_{x^n}}^2 \ge \bigl(\Tr(\Pi_\varepsilon\rho^{\otimes n})\bigr)^2 \ge (1-\delta_n)^2\to 1$；逆定理则利用维数不超过 $2^{nR}$ 的任意子空间投影与高概率典型子空间的重叠上界导出。
+记其正交投影为 $\Pi_\varepsilon$。由弱大数定律，当 $n\to\infty$ 时有 $\Tr(\Pi_\varepsilon\rho^{\otimes n})\ge 1-\delta_n\to 1$，且维数满足 $\dim\mathcal{T}_\varepsilon^{(n)}=\Tr(\Pi_\varepsilon)\le 2^{n(S(\rho)+\varepsilon)}$。当 $R > S(\rho)$ 时取 $\varepsilon < R-S(\rho)$，编码器对输入态 $\ket{\psi_{x^n}}$ 执行二元投影测量 $\{\Pi_\varepsilon, I-\Pi_\varepsilon\}$：若落入典型子空间则通过等距映射压缩进 $\lfloor Rn\rfloor$ 量子比特，否则输出固定哑态 $\ket{0}^{\otimes \lfloor Rn\rfloor}$。直接由平均保真度界算得 $\bar{F}_n \ge \sum_{x^n} p_{x^n}\bra{\psi_{x^n}}\Pi_\varepsilon\ket{\psi_{x^n}}^2 \ge \bigl(\Tr(\Pi_\varepsilon\rho^{\otimes n})\bigr)^2 \ge (1-\delta_n)^2\to 1$。
+
+反之，设压缩空间维数 $K\le 2^{nR}$，译码信道为 $\mathcal D$。任一译码态 $\sigma_{x^n}$ 都满足 $\sigma_{x^n}\preceq A=\mathcal D(I_K)$ 且 $\Tr A=K$。将输入向量按 $\Pi_\varepsilon$ 和 $I-\Pi_\varepsilon$ 分解，对两部分施加 $\sqrt{\sigma_{x^n}}$，再用 $\|u+v\|^2\le2\|u\|^2+2\|v\|^2$。典型部分用 $\sigma_{x^n}\preceq A$，其余部分用 $\sigma_{x^n}\preceq I$，平均得
+\[
+ \bar F_n\le 2\Tr(A\Pi_\varepsilon\rho^{\otimes n}\Pi_\varepsilon)+2\delta_n
+ \le 2K\,2^{-n(S(\rho)-\varepsilon)}+2\delta_n .
+\]
+取 $0<\varepsilon<S(\rho)-R$ 即得 $\bar F_n\to0$。
 \end{proof}
 
 量子态的不可克隆性与非正交测量扰动亦催生了信息论安全的密钥协商协议。
@@ -319,11 +326,11 @@
 已知基本包含链为 $\cP\subseteq\cBPP\subseteq\cBQP\subseteq\cP^{\sharpP}\subseteq\cPSPACE$，而在量子见证验证层面，$k$-局域哈密顿量问题扮演着量子版 $\mathrm{SAT}$ 的核心完全问题角色（定理~\ref{thm:ch16-kitaev-qma}）。下面先给出 $\cBQP$ 经典上界的 Feynman 路径求和证明，再给出 Kitaev 时钟构造的 $\cQMA$-完全性证明。
 
 \begin{proposition}[Feynman 路径求和与 $\cBQP\subseteq\cP^{\sharpP}\subseteq\cPSPACE$]\label{prop:ch16-bqp-upper}
-任意多项式规模量子线路的接受概率均可展开为指数多条计算路径的振幅之和，其中每条路径的有理振幅均可由确定性多项式时间精确算出，从而 $\cBQP\subseteq\cP^{\sharpP}\subseteq\cPSPACE$。
+在实通用门集 $\{H,\mathrm{Toffoli}\}$ 下，多项式规模量子线路的接受概率可展开为具有相同末态的路径对的振幅乘积之和。每对路径的贡献都是可在确定性多项式时间内精确算出的有理数，从而 $\cBQP\subseteq\cP^{\sharpP}\subseteq\cPSPACE$。
 \end{proposition}
 
 \begin{proof}
-不失一般性选用实通用门集 $\{H, \mathrm{Toffoli}\}$（将复数振幅拆为实部与虚部仅增 $1$ 比特，其中 $H$ 门矩阵元乘以 $\sqrt{2}$ 后与 $\mathrm{Toffoli}$ 门矩阵元均落入 $\{-1,0,1\}$）。设 $m$-比特量子线路含 $T=\poly(n)$ 个基本门 $U_1,\dots,U_T$，由矩阵乘法展开末态在计算基 $\ket{z}$ 上的振幅：
+先放大接受概率间隙，再用实通用门集 $\{H, \mathrm{Toffoli}\}$ 作足够精确的多项式规模模拟，保留 $2/3$ 与 $1/3$ 的判别阈值（将复数振幅拆为实部与虚部仅增 $1$ 比特，其中 $H$ 门矩阵元乘以 $\sqrt{2}$ 后与 $\mathrm{Toffoli}$ 门矩阵元均落入 $\{-1,0,1\}$）。设 $m$-比特量子线路含 $T=\poly(n)$ 个基本门 $U_1,\dots,U_T$，由矩阵乘法展开末态在计算基 $\ket{z}$ 上的振幅：
 \[
   \bra{z}U_T\cdots U_1\ket{x,0\cdots 0}
   = \sum_{y_1,\dots,y_{T-1}\in\{0,1\}^m}
@@ -337,7 +344,7 @@
 \end{theorem}
 
 \begin{proof}
-\textbf{成员性（$k$-LH $\in\cQMA$）}：给定见证态 $\ket{\psi}$，验证者均匀随机抽取下标 $j\in\{1,\dots,M\}$，利用仅涉及 $k$ 比特的小电路实现二元 POVM $\{H_j, I-H_j\}$ 并作用于 $\ket{\psi}$——测得 $H_j$ 时拒绝，测得 $I-H_j$ 时接受。验证者拒绝总概率精确等于 $\frac{1}{M}\sum_{j=1}^M \bra{\psi}H_j\ket{\psi} = \frac{1}{M}\bra{\psi}H\ket{\psi}$。于是是例存在基态 $\ket{\psi_0}$ 使接受率 $\ge 1-a/M$；否例对一切态接受率皆 $\le 1-b/M$。二者存在多项式倒数间隙 $(b-a)/M = 1/\poly(N)$，经多项式次独立重复放大即可拉大至 $(\tfrac23, \tfrac13)$。
+\textbf{成员性（$k$-LH $\in\cQMA$）}：给定见证态 $\ket{\psi}$，验证者均匀随机抽取下标 $j\in\{1,\dots,M\}$，利用仅涉及 $k$ 比特的小电路实现二元 POVM $\{H_j, I-H_j\}$ 并作用于 $\ket{\psi}$——测得 $H_j$ 时拒绝，测得 $I-H_j$ 时接受。验证者拒绝总概率精确等于 $\frac{1}{M}\sum_{j=1}^M \bra{\psi}H_j\ket{\psi} = \frac{1}{M}\bra{\psi}H\ket{\psi}$。于是是例存在基态 $\ket{\psi_0}$ 使接受率 $\ge 1-a/M$；否例对一切态接受率皆 $\le 1-b/M$。二者存在多项式倒数间隙 $(b-a)/M = 1/\poly(N)$。在有限门集下可将测量模拟误差控制在间隙的四分之一以内，再用 $\cQMA$ 放大定理得到 $(\tfrac23, \tfrac13)$ 的判别阈值。
 
 \textbf{困难性（Kitaev 一元时钟与历史态构造）}：任取 $L\in\cQMA$，设其验证线路对输入 $x$（$|x|=n$）由 $T=\poly(n)$ 个二比特门 $U_1,\dots,U_T$ 构成，作用于工作寄存器（含输入 $x$、见证态 $\ket{\xi}$ 及 $q$ 个辅助零比特 $\ket{0}^{\otimes q}$），末态测量输出比特 $\ket{1}_{\mathrm{out}}$ 接受；借预放大设是例接受率 $\ge 1-\varepsilon$、否例接受率 $\le \varepsilon$（其中 $\varepsilon \ll 1/T^2$）。引入 $T$ 比特\term{一元时钟寄存器} $C=(c_1,\dots,c_T)$，定义 $T+1$ 个合法时钟基态 $\ket{\hat{t}} \coloneqq \ket{1^t 0^{T-t}}_C$（$t=0,1,\dots,T$）。对任意见证 $\ket{\xi}$，令其第 $t$ 步演化态为 $\ket{\psi_t(\xi)}\coloneqq U_t\cdots U_1\ket{x,\xi,0^{\otimes q}}$，定义\term{Feynman--Kitaev 历史态}（history state）：
 \[
@@ -347,12 +354,12 @@
 \begin{enumerate}
   \item \textbf{时钟合法性惩罚}：$H_{\mathrm{clock}}\coloneqq\sum_{t=1}^{T-1}\ket{01}\bra{01}_{c_t, c_{t+1}}$（$2$-局域；仅当钟态不含 $01$ 子串、即恰为合法一元态 $\ket{\hat{t}}$ 时能量为 $0$）。
   \item \textbf{初态惩罚}：$H_{\mathrm{in}}\coloneqq\bigl(\sum_{j\in\mathrm{anc}}\ket{1}\bra{1}_j + \sum_{i=1}^n \ket{1-x_i}\bra{1-x_i}_{w_i}\bigr)\otimes\ket{0}\bra{0}_{c_1}$（$2$-局域；强制 $t=0$ 时输入恰为 $x$ 且全部辅助比特为 $\ket{0}$）。
-  \item \textbf{单步演化传播惩罚}：$H_{\mathrm{prop}}\coloneqq\frac{1}{2}\sum_{t=1}^T H_{\mathrm{prop},t}$，其中
+  \item \textbf{单步演化传播惩罚}：$H_{\mathrm{prop}}\coloneqq\frac{1}{2}\sum_{t=1}^T H_{\mathrm{prop},t}$，它在合法时钟空间上的表达式为
   \begin{align*}
     H_{\mathrm{prop},t} &\coloneqq I\otimes\ket{\hat{t}}\bra{\hat{t}} + I\otimes\ket{\widehat{t-1}}\bra{\widehat{t-1}} \\
     &\quad - U_t\otimes\ket{\hat{t}}\bra{\widehat{t-1}} - U_t^\dagger\otimes\ket{\widehat{t-1}}\bra{\hat{t}}.
   \end{align*}
-  关键局域性技巧在于：在合法时钟空间 $\Ker(H_{\mathrm{clock}})$ 内，只需检测三个相邻时钟位 $(c_{t-1}, c_t, c_{t+1})$ 处于 $\ket{100}$ 或 $\ket{110}$ 即可唯一标定 $\ket{\widehat{t-1}}\leftrightarrow\ket{\hat{t}}$ 跳变（端点 $t=1,T$ 仅需两位），连同二比特门 $U_t$ 每项至多为 $5$-局域。
+  关键局域性技巧在于：在合法时钟空间 $\Ker(H_{\mathrm{clock}})$ 内，只需检测三个相邻时钟位 $(c_{t-1}, c_t, c_{t+1})$ 处于 $\ket{100}$ 或 $\ket{110}$ 即可唯一标定 $\ket{\widehat{t-1}}\leftrightarrow\ket{\hat{t}}$ 跳变（端点 $t=1,T$ 仅需两位），全空间上将式中的两个时钟串分别换成这两个局部模式，对其余位取恒等。这样合法时钟空间保持不变，连同二比特门 $U_t$ 每项至多为 $5$-局域。
   \item \textbf{输出接受惩罚}：$H_{\mathrm{out}}\coloneqq \ket{0}\bra{0}_{\mathrm{out}}\otimes\ket{1}\bra{1}_{c_T}$（$2$-局域；仅在 $t=T$ 时惩罚输出比特为 $0$）。
 \end{enumerate}
 
@@ -364,7 +371,7 @@
     = \frac{1}{T+1}\bra{\psi_T(\xi)}\ket{0}\bra{0}_{\mathrm{out}}\ket{\psi_T(\xi)}
     \le \frac{\varepsilon}{T+1}.
   \]
-  \item \textbf{否例}：因各子项与合法时钟空间 $\mathcal{S}_{\mathrm{clk}}=\Ker(H_{\mathrm{clock}})$ 块对角化（非合法时钟态能量至少 $1$），仅需在 $\mathcal{S}_{\mathrm{clk}}$ 上界定 $\lambda_{\min}(H)$。施加酉基变换 $W\coloneqq\sum_{t=0}^T (U_t\cdots U_1)\otimes\ket{\hat{t}}\bra{\hat{t}}$ 把动态演化拉直：变换后 $W^\dagger H_{\mathrm{prop}} W = I_{\mathrm{work}}\otimes \frac{1}{2}L_{P_{T+1}}$，其中 $L_{P_{T+1}}$ 是 $(T+1)$-顶点路径图的 Laplacian 矩阵（第~6 章），其零能核为均匀时钟叠加态，最小非零特征值为 $\gamma_{\mathrm{prop}} = 1 - \cos\!\bigl(\frac{\pi}{T+1}\bigr) = \Omega(1/T^2)$。另一方面，将 $A\coloneqq W^\dagger H_{\mathrm{prop}} W$ 与 $B\coloneqq W^\dagger(H_{\mathrm{in}}+H_{\mathrm{out}})W$ 配对：若 $x\notin L$（对一切见证接受概率 $\le\varepsilon$），则任何满足 $A\ket{\phi}=0$ 的单位态（即某个完整历史态的拉直像）在 $t=0$ 与 $t=T$ 两端不可能同时使初态合法且终态高概率接受，从而在 $\Ker(A)$ 与 $\Ker(B)$ 之间形成角度下界 $\sin^2\theta \ge \frac{1-\sqrt{\varepsilon}}{T+1}$。应用 \textbf{Kitaev 几何引理}（对两正半定算子 $A,B\succeq 0$，若其非零特征值均 $\ge\gamma$ 且核空间夹角为 $\theta$，则 $\lambda_{\min}(A+B)\ge 2\gamma\sin^2(\theta/2)$），立得
+  \item \textbf{否例}：因各子项与合法时钟空间 $\mathcal{S}_{\mathrm{clk}}=\Ker(H_{\mathrm{clock}})$ 块对角化（非合法时钟态能量至少 $1$），仅需在 $\mathcal{S}_{\mathrm{clk}}$ 上界定 $\lambda_{\min}(H)$。施加酉基变换 $W\coloneqq\sum_{t=0}^T (U_t\cdots U_1)\otimes\ket{\hat{t}}\bra{\hat{t}}$ 把动态演化拉直：变换后 $W^\dagger H_{\mathrm{prop}} W = I_{\mathrm{work}}\otimes \frac{1}{2}L_{P_{T+1}}$，其中 $L_{P_{T+1}}$ 是 $(T+1)$-顶点路径图的 Laplacian 矩阵（第~6 章），其零能核为均匀时钟叠加态，最小非零特征值为 $\gamma_{\mathrm{prop}} = 1 - \cos\!\bigl(\frac{\pi}{T+1}\bigr) = \Omega(1/T^2)$。另一方面，将 $A\coloneqq W^\dagger H_{\mathrm{prop}} W$ 与 $B\coloneqq W^\dagger(H_{\mathrm{in}}+H_{\mathrm{out}})W$ 配对：若 $x\notin L$（对一切见证接受概率 $\le\varepsilon$），则任何满足 $A\ket{\phi}=0$ 的单位态（即某个完整历史态的拉直像）在 $t=0$ 与 $t=T$ 两端不可能同时使初态合法且终态高概率接受。记初态合法子空间及拉直后接受子空间的投影为 $P,Q$，则 $\|QP\|\le\sqrt{\varepsilon}$，故 $\|P+Q\|\le1+\sqrt{\varepsilon}$。在均匀时钟态上，初末两端投到各自允许子空间之外的总概率至少为 $(2-\|P+Q\|)/(T+1)$，故 $\Ker(A)$ 与 $\Ker(B)$ 之间有角度下界 $\sin^2\theta \ge \frac{1-\sqrt{\varepsilon}}{T+1}$。应用 \textbf{Kitaev 几何引理}（对两正半定算子 $A,B\succeq 0$，若其非零特征值均 $\ge\gamma$ 且核空间夹角为 $\theta$，则 $\lambda_{\min}(A+B)\ge 2\gamma\sin^2(\theta/2)$），立得
   \[
     \lambda_{\min}(H) \ge \Omega\!\left(\frac{1}{T^3}\right).
   \]
@@ -402,7 +409,7 @@
 量子纠错的核心刻画由 Knill--Laflamme 充要条件精确给出：错误必须把码空间等距映入相互正交（或可对角化重整）的误差子空间，且误差测量绝不泄露任何逻辑态信息。
 
 \begin{theorem}[Knill--Laflamme 量子纠错充要条件]\label{thm:ch16-kl}\idxtarget{idx:ch16-knill-laflamme-stabilizer}
-设码空间 $\mathcal{C}\subseteq\mathcal{H}$ 的正交投影算子为 $P_{\mathcal{C}}$，噪声信道的 Kraus 误差算子集合为 $\mathcal{E}=\{E_a\}$。则存在 CPTP 修复信道 $\mathcal{R}$ 使对一切支集在 $\mathcal{C}$ 上的态 $\rho$ 均有 $(\mathcal{R}\circ\mathcal{E})(\rho)\propto\rho$，当且仅当存在与逻辑态无关的 Hermitian 矩阵 $(c_{ab})$，满足
+设码空间 $\mathcal{C}\subseteq\mathcal{H}$ 的正交投影算子为 $P_{\mathcal{C}}$，噪声信道的 Kraus 误差算子集合为 $\mathcal{E}=\{E_a\}$。则存在 CPTP 修复信道 $\mathcal{R}$ 使对一切支集在 $\mathcal{C}$ 上的态 $\rho$ 均有 $(\mathcal{R}\circ\mathcal{E})(\rho)=\rho$，当且仅当存在与逻辑态无关的 Hermitian 矩阵 $(c_{ab})$，满足
 \begin{equation}\label{eq:ch16-kl}
   P_{\mathcal{C}} E_a^\dagger E_b P_{\mathcal{C}} = c_{ab}\, P_{\mathcal{C}},
   \qquad \forall a,b.
@@ -421,9 +428,9 @@
   P_k P_\ell
   = \frac{1}{\sqrt{d_k d_\ell}} U_k P_{\mathcal{C}} F_k^\dagger F_\ell P_{\mathcal{C}} U_\ell^\dagger = 0,
 \]
-即不同 $F_k$ 将 $\mathcal{C}$ 映入两两正交的子空间。令 $R_k \coloneqq U_k^\dagger P_k$（对 $d_k>0$），并补充残余投影 $R_0 \coloneqq I - \sum_{d_k>0} P_k$，易验 $\sum R_k^\dagger R_k = I$ 构成合法 CPTP 修复信道 $\mathcal{R}$。因为 $R_k F_\ell P_{\mathcal{C}} = \delta_{k\ell}\sqrt{d_k}\, P_{\mathcal{C}}$ 且 $R_0 F_\ell P_{\mathcal{C}} = 0$，对任意 $\rho=P_{\mathcal{C}}\rho P_{\mathcal{C}}$ 及 $\mathcal{E}(\rho)=\sum_k F_k\rho F_k^\dagger$，立得 $\mathcal{R}(\mathcal{E}(\rho))=\bigl(\sum_k d_k\bigr)\rho$，无损还原一切逻辑态。
+即不同 $F_k$ 将 $\mathcal{C}$ 映入两两正交的子空间。令 $R_k \coloneqq U_k^\dagger P_k$（对 $d_k>0$），并补充残余投影 $R_0 \coloneqq I - \sum_{d_k>0} P_k$，易验 $\sum R_k^\dagger R_k = I$ 构成合法 CPTP 修复信道 $\mathcal{R}$。因为 $R_k F_\ell P_{\mathcal{C}} = \delta_{k\ell}\sqrt{d_k}\, P_{\mathcal{C}}$ 且 $R_0 F_\ell P_{\mathcal{C}} = 0$，对任意 $\rho=P_{\mathcal{C}}\rho P_{\mathcal{C}}$ 及 $\mathcal{E}(\rho)=\sum_k F_k\rho F_k^\dagger$，立得 $\mathcal{R}(\mathcal{E}(\rho))=\bigl(\sum_k d_k\bigr)\rho=\rho$（由保迹性），无损还原一切逻辑态。
 
-\emph{必要性（$\Rightarrow$）}：设存在 CPTP 修复信道 $\mathcal{R}(\sigma)=\sum_r R_r\sigma R_r^\dagger$ 使 $\sum_{r,a} R_r E_a\rho E_a^\dagger R_r^\dagger = \kappa\rho$（$\kappa>0$）对所有支集在 $\mathcal{C}$ 上的态成立。特别地，任取纯态 $\ket{\psi}\in\mathcal{C}$，每个 Kraus 分支 $R_r E_a\ket{\psi}$ 必与 $\ket{\psi}$ 共线（否则正半定和的秩将 $>1$），即存在复标量 $\alpha_{ra}$ 使 $R_r E_a P_{\mathcal{C}} = \alpha_{ra} P_{\mathcal{C}}$（线性性保证 $\alpha_{ra}$ 与 $\ket{\psi}$ 无关）。利用完备性 $\sum_r R_r^\dagger R_r = I$，得
+\emph{必要性（$\Rightarrow$）}：设存在 CPTP 修复信道 $\mathcal{R}(\sigma)=\sum_r R_r\sigma R_r^\dagger$ 使 $\sum_{r,a} R_r E_a\rho E_a^\dagger R_r^\dagger = \kappa\rho$（保迹性给出 $\kappa=1$）对所有支集在 $\mathcal{C}$ 上的态成立。特别地，任取纯态 $\ket{\psi}\in\mathcal{C}$，每个 Kraus 分支 $R_r E_a\ket{\psi}$ 必与 $\ket{\psi}$ 共线（否则正半定和的秩将 $>1$），即存在复标量 $\alpha_{ra}$ 使 $R_r E_a P_{\mathcal{C}} = \alpha_{ra} P_{\mathcal{C}}$（线性性保证 $\alpha_{ra}$ 与 $\ket{\psi}$ 无关）。利用完备性 $\sum_r R_r^\dagger R_r = I$，得
 \[
   P_{\mathcal{C}} E_a^\dagger E_b P_{\mathcal{C}}
   = \sum_r P_{\mathcal{C}} E_a^\dagger R_r^\dagger R_r E_b P_{\mathcal{C}}
@@ -440,7 +447,7 @@ $n$ 量子比特\term{Pauli 群} $\mathcal{P}_n$ 由所有形如 $i^c P_1\otimes
 \[
   \mathcal{C}(\mathcal{S}) \coloneqq \bigl\{\ket{\psi}\in(\C^2)^{\otimes n} : g\ket{\psi}=\ket{\psi},\ \forall g\in\mathcal{S}\bigr\}.
 \]
-码空间投影算子可写为 $P_{\mathcal{C}}=\frac{1}{2^r}\prod_{j=1}^r(I+g_j)=\frac{1}{2^r}\sum_{g\in\mathcal{S}} g$。由于 $-I\notin\mathcal{S}$ 且 $(\pm iI)^2=-I$，稳定子群 $\mathcal{S}$ 不含任何非平凡标量阵 $-I,\pm iI$，因此除单位元 $I$ 外，$\mathcal{S}$ 中每个元素都至少含有一个取自 $\{X,Y,Z\}$ 的无迹张量因子，其迹必为 $0$；对 $P_{\mathcal{C}}$ 取迹立得 $\dim\mathcal{C}(\mathcal{S})=\Tr(P_{\mathcal{C}})=2^{n-r}$，可编码 $k\coloneqq n-r$ 个逻辑量子比特。记 $\mathcal{S}$ 在 $\mathcal{P}_n$ 中的中心化子为 $N(\mathcal{S})$，令 $\langle iI\rangle\mathcal{S}\coloneqq\{\pm 1,\pm i\}\mathcal{S}$；当 $k\ge 1$ 时码距定义为 $d\coloneqq\min\{\mathrm{wt}(E) : E\in N(\mathcal{S})\setminus\langle iI\rangle\mathcal{S}\}$（记作 $[[n,k,d]]$ 码）。若 Pauli 误差 $E$ 与某个生成元 $g_j$ 反对易，则 $g_j(E\ket{\psi})=-E\ket{\psi}$；测量全部生成元所得症状向量 $(s_1,\dots,s_r)\in\F_2^r$ 不坍缩逻辑态，并唯一确定误差在 $\mathcal{P}_n/N(\mathcal{S})$ 中的陪集。在非退化可纠误差集内，不同误差对应互异症状；在退化码中，相差稳定子因子的不同误差共享同一症状且对码空间作用等价，施加同陪集中的任一代表元即可修复，但若误差权重越界，则可能与相差非平凡逻辑算子的另一误差产生相同症状而引发误纠。
+码空间投影算子可写为 $P_{\mathcal{C}}=\frac{1}{2^r}\prod_{j=1}^r(I+g_j)=\frac{1}{2^r}\sum_{g\in\mathcal{S}} g$。由于 $-I\notin\mathcal{S}$ 且 $(\pm iI)^2=-I$，稳定子群 $\mathcal{S}$ 不含任何非平凡标量阵 $-I,\pm iI$，因此除单位元 $I$ 外，$\mathcal{S}$ 中每个元素都至少含有一个取自 $\{X,Y,Z\}$ 的无迹张量因子，其迹必为 $0$；对 $P_{\mathcal{C}}$ 取迹立得 $\dim\mathcal{C}(\mathcal{S})=\Tr(P_{\mathcal{C}})=2^{n-r}$，可编码 $k\coloneqq n-r$ 个逻辑量子比特。记 $\mathcal{S}$ 在 $\mathcal{P}_n$ 中的中心化子为 $N(\mathcal{S})$，令 $\langle iI\rangle\mathcal{S}\coloneqq\{\pm 1,\pm i\}\mathcal{S}$；当 $k\ge 1$ 时码距定义为 $d\coloneqq\min\{\mathrm{wt}(E) : E\in N(\mathcal{S})\setminus\langle iI\rangle\mathcal{S}\}$（记作 $[[n,k,d]]$ 码）。若 Pauli 误差 $E$ 与某个生成元 $g_j$ 反对易，则 $g_j(E\ket{\psi})=-E\ket{\psi}$；测量全部生成元所得症状向量 $(s_1,\dots,s_r)\in\F_2^r$ 不坍缩逻辑态，并唯一确定误差在 $\mathcal{P}_n/N(\mathcal{S})$ 中的陪集。在非退化可纠误差集内，不同误差对应互异症状；在退化码中，相差稳定子因子的不同误差共享同一症状且对码空间作用等价，在可纠误差集内选取相同症状的任一代表元，施加其逆即可修复，但若误差权重越界，则可能与相差非平凡逻辑算子的另一误差产生相同症状而引发误纠。
 \end{definition}
 
 \begin{proposition}[稳定子码的 Knill--Laflamme 纠错判准]\label{prop:ch16-stab-kl}
@@ -487,10 +494,10 @@ $n$ 量子比特\term{Pauli 群} $\mathcal{P}_n$ 由所有形如 $i^c P_1\otimes
 \end{enumerate}
 \end{example}
 
-稳定子形式化不仅支撑了量子纠错码构造，还从反面精确界定了“何种量子线路能被经典计算机高效模拟”，进而指明容错通用量子计算必须跨越的代数与物理门槛。
+稳定子形式化不仅支撑了量子纠错码构造，还从反面给出了一类能被经典计算机高效模拟的量子线路，进而指明容错通用量子计算必须跨越的代数与物理门槛。
 
 \begin{theorem}[Gottesman--Knill 定理]\label{thm:ch16-gottesman-knill}\idxtarget{idx:ch16-gottesman-knill}
-定义 $n$ 比特\term{Clifford 群}（Clifford group）$\mathcal{C}_n \coloneqq \{U\in\mathrm{U}(2^n) : U\mathcal{P}_n U^\dagger = \mathcal{P}_n\}$ 为 Pauli 群在酉群中的正规化子；在模去不可观测的整体相位中心 $\mathrm{U}(1)\cdot I = \{e^{i\theta}I : \theta\in\R\}$ 之后，商群 $\mathcal{C}_n/\mathrm{U}(1)$ 恰由有限基本门集 $\{H, S=\mathrm{diag}(1,i), \mathrm{CNOT}\}$ 生成。则任何仅由计算基初态 $\ket{0}^{\otimes n}$、$T$ 个 Clifford 门、Pauli 计算基测量以及依赖测量结果的经典条件控制构成的量子线路，均可在经典计算机上以 $O(n^2 T)$ 多项式时间精确模拟（精确按量子分布采样全部测量输出）。
+定义 $n$ 比特\term{Clifford 群}（Clifford group）$\mathcal{C}_n \coloneqq \{U\in\mathrm{U}(2^n) : U\mathcal{P}_n U^\dagger = \mathcal{P}_n\}$ 为 Pauli 群在酉群中的正规化子；在模去不可观测的整体相位中心 $\mathrm{U}(1)\cdot I = \{e^{i\theta}I : \theta\in\R\}$ 之后，商群 $\mathcal{C}_n/\mathrm{U}(1)$ 恰由有限基本门集 $\{H, S=\mathrm{diag}(1,i), \mathrm{CNOT}\}$ 生成。则任何仅由计算基初态 $\ket{0}^{\otimes n}$、基本 Clifford 门、计算基测量以及依赖测量结果的经典条件控制（操作总数为 $T\ge 1$）构成的量子线路，均可在经典计算机上以 $O(n^2 T)$ 多项式时间精确模拟（精确按量子分布采样全部测量输出）。
 \end{theorem}
 
 \begin{proof}
@@ -512,8 +519,8 @@ $n$ 量子比特\term{Pauli 群} $\mathcal{P}_n$ 由所有形如 $i^c P_1\otimes
 \begin{proposition}[横截逻辑门、Eastin--Knill 不可行定理与容错阈值定理]\label{prop:ch16-fault-tolerant}\idxtarget{idx:ch16-threshold-theorem}
 \begin{enumerate}
   \item \textbf{横截门与错误隔离}：若作用于 $m$ 个物理码块的逻辑门 $\overline{U}$ 可分解为仅跨码块对应位置并行执行的张量积 $\bigotimes_{j=1}^n U_j$（同码块内部无跨比特耦合），称 $\overline{U}$ 为\term{横截门}（transversal gate）。横截门保证了单次物理门故障至多在每个码块内引入 $1$ 个物理错误，从而杜绝错误雪崩扩散（例如 Steane $[[7,1,3]]$ 码天然支持全部 Clifford 门 $\{H, S, \mathrm{CNOT}\}$ 的横截实现）。
-  \item \textbf{Eastin--Knill 不可行定理}：不存在任何能够检测任意单比特局域错误的量子纠错码，能仅凭横截逻辑门实现一个\emph{通用}量子门集（本质在于保持码空间的局域横截酉群构成有限维紧李群，其单位连通分支的生成元均为单比特局域 Hermitian 算子之和，由纠错检测条件在码空间上恒退化为标量，故有效逻辑横截群必为有限群，无法在 $\mathrm{SU}(2^k)$ 中稠密）。
-  \item \textbf{魔术态蒸馏与容错阈值定理}（Threshold Theorem）：为在容错架构下补全非 Clifford 门 $T$，标准方法是借助横截 Clifford 门将预先制备的辅助\term{魔术态}（magic state）$\ket{A}\coloneqq T\ket{+}=\frac{\ket{0}+e^{i\pi/4}\ket{1}}{\sqrt{2}}$ 经态注入线路转化为逻辑 $T$ 门；而含噪魔术态可通过 Bravyi--Kitaev 魔术态蒸馏协议（基于 $[[15,1,3]]$ Reed--Muller 量子码）将 $15$ 份错误率 $p$ 的输入态提纯为 $1$ 份错误率 $O(p^3)$ 的高纯魔术态。在独立局域随机门故障模型下，只要单门物理错误率 $p$ 低于绝对常数\term{容错阈值} $p_{\mathrm{th}}$（对级联 Steane 码约 $10^{-4}$--$10^{-3}$，对二维表面码可达约 $1\%$），第 $L$ 层级联后的逻辑门错误率满足双指数压制
+  \item \textbf{Eastin--Knill 不可行定理}：不存在任何能够检测任意单比特局域错误的量子纠错码，能仅凭横截逻辑门实现一个\emph{通用}量子门集（本质在于保持码空间的局域横截酉群构成有限维紧李群，其单位连通分支的生成元均为单比特局域 Hermitian 算子之和，由纠错检测条件在码空间上恒退化为标量，故模去整体相位的有效逻辑横截群必为有限群，无法在 $\mathrm{SU}(2^k)$ 中稠密）。
+  \item \textbf{魔术态蒸馏与容错阈值定理}（Threshold Theorem）：为在容错架构下补全非 Clifford 门 $T$，标准方法是借助横截 Clifford 门将预先制备的辅助\term{魔术态}（magic state）$\ket{A}\coloneqq T\ket{+}=\frac{\ket{0}+e^{i\pi/4}\ket{1}}{\sqrt{2}}$ 经态注入线路转化为逻辑 $T$ 门；而含噪魔术态可通过 Bravyi--Kitaev 魔术态蒸馏协议（基于 $[[15,1,3]]$ Reed--Muller 量子码）将 $15$ 份错误率 $p$ 的输入态提纯为 $1$ 份错误率 $O(p^3)$ 的高纯魔术态。在独立局域随机故障模型下，对每一级能容忍一次低层故障的级联构造，若 $p_{\ell+1}\le c p_\ell^2$ 且 $p_0=p$，则 $p_{\mathrm{th}}=1/c$ 给出一个充分的\term{容错阈值}。当 $p<p_{\mathrm{th}}$ 时，迭代得
   \begin{equation}\label{eq:ch16-threshold}
     p_L \le \frac{1}{c}(c p)^{2^L} \qquad (c \coloneqq p_{\mathrm{th}}^{-1}),
   \end{equation}
